@@ -1,10 +1,10 @@
 {
- "measured_at": "2026-12-14T14Z",
+ "measured_at": "2026-12-15T19Z",
  "window_24h": {
-  "from": "2026-12-13T14:00:00Z",
-  "to": "2026-12-14T14:00:00Z",
-  "rowsRead": 1008727,
-  "rowsWritten": 7
+  "from": "2026-12-14T19:00:00Z",
+  "to": "2026-12-15T19:00:00Z",
+  "rowsRead": 632397,
+  "rowsWritten": 27
  },
  "target": {
   "rowsRead": 500000,
@@ -15,306 +15,625 @@
   "rowsWritten": 100000
  },
  "per_day_utc": {
-  "2026-12-14": {
-   "rowsRead": 759,
-   "rowsWritten": 0,
-   "readQueries": 307,
-   "writeQueries": 0,
-   "hours": 15
+  "2026-12-15": {
+   "rowsRead": 632066,
+   "rowsWritten": 5,
+   "readQueries": 734,
+   "writeQueries": 1,
+   "hours": 20
   },
-  "2026-12-13": {
-   "rowsRead": 1171651,
-   "rowsWritten": 7,
-   "readQueries": 1807,
-   "writeQueries": 2,
+  "2026-12-14": {
+   "rowsRead": 1083106,
+   "rowsWritten": 22,
+   "readQueries": 1648,
+   "writeQueries": 5,
    "hours": 24
   },
-  "2026-12-12": {
-   "rowsRead": 1064512,
-   "rowsWritten": 2,
-   "readQueries": 1356,
+  "2026-12-13": {
+   "rowsRead": 192606,
+   "rowsWritten": 5,
+   "readQueries": 195,
    "writeQueries": 1,
-   "hours": 10
+   "hours": 5
   }
  },
  "top_queries": [
   {
-   "count": 15,
+   "count": 10,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 359345 ORDER BY rowid LIMIT ?"
+    "query": "SELECT e.id AS slug,\n            (SELECT n.value FROM entity_names n WHERE n.entity_id = e.id AND n.lang='ru' AND n.kind='canonical' LIMIT ?) AS name,\n            e.tattva AS tattva,\n            e.note AS note,\n            ep.summary AS summary,\n            (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND (ec.category LIKE 'wave-%' OR ec.category LIKE 'rasa:%' OR ec.category LIKE 'bhag-%') LIMIT 1) AS sub,\n            (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND (ec.category LIKE 'w1-%' OR ec.category LIKE 'w2-%' OR ec.category LIKE 'ws-%' OR ec.category LIKE 'wi-%') LIMIT 1) AS grp,\n            (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND ec.category LIKE 'lila-%' LIMIT 1) AS lila,\n            (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND ec.category LIKE 'wave-%' LIMIT 1) AS wave,\n            (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND ec.category LIKE 'rasa:%' LIMIT 1) AS rasa,\n            (SELECT COUNT(*) FROM json_tree(COALESCE(ep.longform, '{}')) WHERE key = 'byId') AS n_quotes\n       FROM entities e\n       LEFT JOIN entity_profiles ep ON ep.entity_id = e.id\n      WHERE e.type = 'personality' AND e.status = 'published'\n      ORDER BY name"
    },
    "sum": {
-    "queryDurationMs": 54.126,
-    "rowsRead": 12000,
-    "rowsWritten": 0
-   }
-  },
-  {
-   "count": 15,
-   "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 261456 ORDER BY rowid LIMIT ?"
-   },
-   "sum": {
-    "queryDurationMs": 49.7505,
-    "rowsRead": 12000,
-    "rowsWritten": 0
-   }
-  },
-  {
-   "count": 15,
-   "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 299056 ORDER BY rowid LIMIT ?"
-   },
-   "sum": {
-    "queryDurationMs": 47.3085,
-    "rowsRead": 12000,
-    "rowsWritten": 0
-   }
-  },
-  {
-   "count": 15,
-   "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 344945 ORDER BY rowid LIMIT ?"
-   },
-   "sum": {
-    "queryDurationMs": 90.618,
-    "rowsRead": 12000,
+    "queryDurationMs": 3334.8430000000003,
+    "rowsRead": 810790,
     "rowsWritten": 0
    }
   },
   {
    "count": 12,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_texts\" WHERE rowid > 80937 ORDER BY rowid LIMIT ?"
+    "query": "SELECT d.id, d.parent_id, d.level, d.number,\n            json_extract(d.title,'$.ru') AS title_ru,\n            COUNT(v.id) AS verses\n     FROM divisions d\n     LEFT JOIN verses v ON v.division_id = d.id\n     WHERE d.work_id = ?\n     GROUP BY d.id\n     ORDER BY d.ordinal"
    },
    "sum": {
-    "queryDurationMs": 192.92520000000002,
-    "rowsRead": 9600,
+    "queryDurationMs": 290.4972,
+    "rowsRead": 324504,
     "rowsWritten": 0
    }
   },
   {
-   "count": 10,
+   "count": 12,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 408945 ORDER BY rowid LIMIT ?"
+    "query": "SELECT v.id, v.ref, v.devanagari, v.translit, vt.translation, vt.purport\n         FROM verses v\n         LEFT JOIN verse_texts vt ON vt.verse_id = v.id AND vt.edition_id = ?1\n         WHERE v.work_id = ?2 AND v.division_id = ?3\n         ORDER BY v.ordinal"
    },
    "sum": {
-    "queryDurationMs": 54.254,
-    "rowsRead": 8000,
+    "queryDurationMs": 372.8784,
+    "rowsRead": 156612,
     "rowsWritten": 0
    }
   },
   {
-   "count": 10,
+   "count": 2,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 75856 ORDER BY rowid LIMIT ?"
+    "query": "SELECT tg_message_id AS mid, images_json AS imgs FROM darshan WHERE tg_message_id IN (?,?,?,?,?,?,?,?,?,?,?,?,?)"
    },
    "sum": {
-    "queryDurationMs": 48.155,
-    "rowsRead": 8000,
+    "queryDurationMs": 3.347,
+    "rowsRead": 528,
     "rowsWritten": 0
    }
   },
   {
-   "count": 10,
+   "count": 2,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 336145 ORDER BY rowid LIMIT ?"
+    "query": "SELECT COUNT(*) AS n FROM darshan"
    },
    "sum": {
-    "queryDurationMs": 29.927999999999997,
-    "rowsRead": 8000,
+    "queryDurationMs": 0.5984,
+    "rowsRead": 528,
     "rowsWritten": 0
    }
   },
   {
-   "count": 10,
+   "count": 84,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 185456 ORDER BY rowid LIMIT ?"
+    "query": "SELECT value FROM app_config WHERE key = ?1"
    },
    "sum": {
-    "queryDurationMs": 42.956,
-    "rowsRead": 8000,
+    "queryDurationMs": 40.2699,
+    "rowsRead": 84,
     "rowsWritten": 0
    }
   },
   {
-   "count": 10,
+   "count": 74,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 302545 ORDER BY rowid LIMIT ?"
+    "query": "SELECT state FROM pipeline_state WHERE name='goswami-ingest'"
    },
    "sum": {
-    "queryDurationMs": 28.596,
-    "rowsRead": 8000,
+    "queryDurationMs": 52.08989999999999,
+    "rowsRead": 74,
     "rowsWritten": 0
    }
   },
   {
-   "count": 10,
+   "count": 1,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 288145 ORDER BY rowid LIMIT ?"
+    "query": "SELECT post_id FROM feed_video"
    },
    "sum": {
-    "queryDurationMs": 65.166,
-    "rowsRead": 8000,
+    "queryDurationMs": 0.8567,
+    "rowsRead": 52,
     "rowsWritten": 0
    }
   },
   {
-   "count": 10,
+   "count": 9,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 190256 ORDER BY rowid LIMIT ?"
+    "query": "SELECT idx, post_url FROM ig_darshan WHERE slug=?1 AND date=?2 ORDER BY idx ASC"
    },
    "sum": {
-    "queryDurationMs": 35.229,
-    "rowsRead": 8000,
+    "queryDurationMs": 31.1642,
+    "rowsRead": 50,
     "rowsWritten": 0
    }
   },
   {
-   "count": 10,
+   "count": 43,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 93456 ORDER BY rowid LIMIT ?"
+    "query": "SELECT user_id, endpoint, tz_offset, cats FROM push_subscriptions"
    },
    "sum": {
-    "queryDurationMs": 37.631,
-    "rowsRead": 8000,
+    "queryDurationMs": 23.695899999999998,
+    "rowsRead": 43,
     "rowsWritten": 0
    }
   },
   {
-   "count": 10,
+   "count": 18,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 55856 ORDER BY rowid LIMIT ?"
+    "query": "SELECT date FROM ig_darshan WHERE slug=?1 ORDER BY date DESC LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 64.89,
-    "rowsRead": 8000,
+    "queryDurationMs": 5.297499999999999,
+    "rowsRead": 18,
     "rowsWritten": 0
    }
   },
   {
-   "count": 10,
+   "count": 1,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 364145 ORDER BY rowid LIMIT ?"
+    "query": "SELECT post_id FROM feed_audio"
    },
    "sum": {
-    "queryDurationMs": 31.839,
-    "rowsRead": 8000,
+    "queryDurationMs": 0.3379,
+    "rowsRead": 17,
     "rowsWritten": 0
    }
   },
   {
-   "count": 10,
+   "count": 2,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 298256 ORDER BY rowid LIMIT ?"
+    "query": "INSERT INTO darshan (date,temple_slug,temple_name,deities,src_channel,src_post_id,images_json,caption,tg_message_id)\n              VALUES ('2026-12-14','vrindavan','ИСККОН Вриндаван · Шри Шри Кришна-Баларам Мандир','Джайа Гаура Нитай · Кришна Баларам · Лалита Вишакха Радхе Шьям','site:iskconvrindavan','2026-12-14/2','[\"https://cdn.iskconvrindavan.com/static/static-_986b1f96cb7d05a.jpg\",\"https://cdn.iskconvrindavan.com/static/static-_546b1f96cd1a230.jpg\",\"https://cdn.iskconvrindavan.com/static/static-_136b1f96d13d9f3.jpg\",\"https://cdn.iskconvrindavan.com/static/static-_866b1f96cfcdd7e.jpg\",\"https://cdn.iskconvrindavan.com/static/static-_706b1f96d416cba.jpg\",\"https://cdn.iskconvrindavan.com/static/static-_726b1f96d884b17.jpg\",\"https://cdn.iskconvrindavan.com/static/static-_576b1f96d9d9203.jpg\",\"https://cdn.iskconvrindavan.com/static/static-_926b1f96d58e584.jpg\",\"https://cdn.iskconvrindavan.com/static/static-_846b1f96d714b57.jpg\"]','<b>Джайа Гаура Нитай · Кришна Баларам · Лалита Вишакха Радхе Шьям</b>\n\nЕжедневный даршан\n\nИСККОН Вриндаван · Шри Шри Кришна-Баларам Мандир\n\n<a href=\"https://t.me/iskcone\">ISKCON ONE LOVE</a>',NULL)\n              ON CONFLICT(src_channel,src_post_id) DO UPDATE SET images_json=excluded.images_json, caption=excluded.caption, date=excluded.date"
    },
    "sum": {
-    "queryDurationMs": 46.631,
-    "rowsRead": 8000,
+    "queryDurationMs": 0.5502,
+    "rowsRead": 16,
+    "rowsWritten": 10
+   }
+  },
+  {
+   "count": 13,
+   "dimensions": {
+    "query": "SELECT post_id AS pid, src, title, presenter, kind_label AS kl FROM feed_audio WHERE post_id IN (?)"
+   },
+   "sum": {
+    "queryDurationMs": 3.5719,
+    "rowsRead": 13,
     "rowsWritten": 0
    }
   },
   {
-   "count": 10,
+   "count": 1,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 292145 ORDER BY rowid LIMIT ?"
+    "query": "SELECT post_id AS pid, src, thumb, duration FROM feed_video WHERE post_id IN (?,?,?,?,?,?)"
    },
    "sum": {
-    "queryDurationMs": 44.452999999999996,
-    "rowsRead": 8000,
+    "queryDurationMs": 0.2515,
+    "rowsRead": 12,
     "rowsWritten": 0
    }
   },
   {
-   "count": 10,
+   "count": 1,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 456145 ORDER BY rowid LIMIT ?"
+    "query": "SELECT post_id AS pid, src, thumb, duration FROM feed_video WHERE post_id IN (?,?,?,?,?)"
    },
    "sum": {
-    "queryDurationMs": 64.55,
-    "rowsRead": 8000,
+    "queryDurationMs": 0.2478,
+    "rowsRead": 10,
     "rowsWritten": 0
    }
   },
   {
-   "count": 10,
+   "count": 1,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 158256 ORDER BY rowid LIMIT ?"
+    "query": "SELECT post_id AS pid, src, title, presenter, kind_label AS kl FROM feed_audio WHERE post_id IN (?,?,?,?,?)"
    },
    "sum": {
-    "queryDurationMs": 36.52,
-    "rowsRead": 8000,
+    "queryDurationMs": 0.6534,
+    "rowsRead": 10,
     "rowsWritten": 0
    }
   },
   {
-   "count": 10,
+   "count": 4,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 52656 ORDER BY rowid LIMIT ?"
+    "query": "SELECT 1 FROM darshan WHERE temple_slug='vrindavan' AND date='2026-12-13' LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 34.258,
-    "rowsRead": 8000,
+    "queryDurationMs": 0.7284,
+    "rowsRead": 4,
     "rowsWritten": 0
    }
   },
   {
-   "count": 10,
+   "count": 4,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 335056 ORDER BY rowid LIMIT ?"
+    "query": "SELECT 1 FROM darshan WHERE temple_slug='vrindavan' AND date='2026-12-14' LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 36.877,
-    "rowsRead": 8000,
+    "queryDurationMs": 0.5542,
+    "rowsRead": 4,
     "rowsWritten": 0
    }
   },
   {
-   "count": 10,
+   "count": 3,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 100656 ORDER BY rowid LIMIT ?"
+    "query": "SELECT 1 FROM darshan WHERE temple_slug='mayapur' AND date='2026-12-14' LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 23.445999999999998,
-    "rowsRead": 8000,
+    "queryDurationMs": 1.5323,
+    "rowsRead": 3,
     "rowsWritten": 0
    }
   },
   {
-   "count": 10,
+   "count": 3,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 245456 ORDER BY rowid LIMIT ?"
+    "query": "SELECT 1 FROM darshan WHERE temple_slug='mayapur' AND date='2026-12-12' LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 28.089,
-    "rowsRead": 8000,
+    "queryDurationMs": 0.9291,
+    "rowsRead": 3,
     "rowsWritten": 0
    }
   },
   {
-   "count": 10,
+   "count": 2,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 221456 ORDER BY rowid LIMIT ?"
+    "query": "SELECT 1 FROM darshan WHERE src_channel='site:iskconvrindavan' AND src_post_id='2026-12-15/2' LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 63.707,
-    "rowsRead": 8000,
+    "queryDurationMs": 0.2828,
+    "rowsRead": 2,
     "rowsWritten": 0
    }
   },
   {
-   "count": 10,
+   "count": 2,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 95056 ORDER BY rowid LIMIT ?"
+    "query": "SELECT 1 FROM darshan WHERE temple_slug='mayapur' AND date='2026-12-13' LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 35.602000000000004,
-    "rowsRead": 8000,
+    "queryDurationMs": 0.3946,
+    "rowsRead": 2,
+    "rowsWritten": 0
+   }
+  },
+  {
+   "count": 8,
+   "dimensions": {
+    "query": "SELECT 1 FROM darshan WHERE src_channel='site:mayapur' AND src_post_id='album/775' LIMIT ?"
+   },
+   "sum": {
+    "queryDurationMs": 4.4746,
+    "rowsRead": 2,
+    "rowsWritten": 0
+   }
+  },
+  {
+   "count": 1,
+   "dimensions": {
+    "query": "SELECT img, ct FROM ig_darshan WHERE slug=?1 AND date=?2 AND idx=?3"
+   },
+   "sum": {
+    "queryDurationMs": 4.0823,
+    "rowsRead": 1,
     "rowsWritten": 0
    }
   }
  ],
  "hourly": [
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-15T19:00:00Z"
+   },
+   "sum": {
+    "readQueries": 18,
+    "rowsRead": 8,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-15T18:00:00Z"
+   },
+   "sum": {
+    "readQueries": 105,
+    "rowsRead": 82749,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-15T17:00:00Z"
+   },
+   "sum": {
+    "readQueries": 18,
+    "rowsRead": 8,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-15T16:00:00Z"
+   },
+   "sum": {
+    "readQueries": 18,
+    "rowsRead": 8,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-15T15:00:00Z"
+   },
+   "sum": {
+    "readQueries": 18,
+    "rowsRead": 8,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-15T14:00:00Z"
+   },
+   "sum": {
+    "readQueries": 28,
+    "rowsRead": 26,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-15T13:00:00Z"
+   },
+   "sum": {
+    "readQueries": 27,
+    "rowsRead": 280,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-15T12:00:00Z"
+   },
+   "sum": {
+    "readQueries": 18,
+    "rowsRead": 8,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-15T11:00:00Z"
+   },
+   "sum": {
+    "readQueries": 19,
+    "rowsRead": 60,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-15T10:00:00Z"
+   },
+   "sum": {
+    "readQueries": 18,
+    "rowsRead": 8,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-15T09:00:00Z"
+   },
+   "sum": {
+    "readQueries": 20,
+    "rowsRead": 9,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-15T08:00:00Z"
+   },
+   "sum": {
+    "readQueries": 110,
+    "rowsRead": 163267,
+    "rowsWritten": 5,
+    "writeQueries": 1
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-15T07:00:00Z"
+   },
+   "sum": {
+    "readQueries": 189,
+    "rowsRead": 385570,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-15T06:00:00Z"
+   },
+   "sum": {
+    "readQueries": 18,
+    "rowsRead": 8,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-15T05:00:00Z"
+   },
+   "sum": {
+    "readQueries": 18,
+    "rowsRead": 8,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-15T04:00:00Z"
+   },
+   "sum": {
+    "readQueries": 20,
+    "rowsRead": 9,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-15T03:00:00Z"
+   },
+   "sum": {
+    "readQueries": 18,
+    "rowsRead": 8,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-15T02:00:00Z"
+   },
+   "sum": {
+    "readQueries": 18,
+    "rowsRead": 8,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-15T01:00:00Z"
+   },
+   "sum": {
+    "readQueries": 18,
+    "rowsRead": 8,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-15T00:00:00Z"
+   },
+   "sum": {
+    "readQueries": 18,
+    "rowsRead": 8,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-14T23:00:00Z"
+   },
+   "sum": {
+    "readQueries": 18,
+    "rowsRead": 8,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-14T22:00:00Z"
+   },
+   "sum": {
+    "readQueries": 32,
+    "rowsRead": 306,
+    "rowsWritten": 20,
+    "writeQueries": 4
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-14T21:00:00Z"
+   },
+   "sum": {
+    "readQueries": 18,
+    "rowsRead": 8,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-14T20:00:00Z"
+   },
+   "sum": {
+    "readQueries": 18,
+    "rowsRead": 9,
+    "rowsWritten": 2,
+    "writeQueries": 1
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-14T19:00:00Z"
+   },
+   "sum": {
+    "readQueries": 18,
+    "rowsRead": 8,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-14T18:00:00Z"
+   },
+   "sum": {
+    "readQueries": 110,
+    "rowsRead": 348519,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-14T17:00:00Z"
+   },
+   "sum": {
+    "readQueries": 1090,
+    "rowsRead": 733456,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-14T16:00:00Z"
+   },
+   "sum": {
+    "readQueries": 18,
+    "rowsRead": 8,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-14T15:00:00Z"
+   },
+   "sum": {
+    "readQueries": 19,
+    "rowsRead": 25,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
   {
    "dimensions": {
     "datetimeHour": "2026-12-14T14:00:00Z"
@@ -533,325 +852,6 @@
     "rowsRead": 281,
     "rowsWritten": 5,
     "writeQueries": 1
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-13T18:00:00Z"
-   },
-   "sum": {
-    "readQueries": 18,
-    "rowsRead": 9,
-    "rowsWritten": 2,
-    "writeQueries": 1
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-13T17:00:00Z"
-   },
-   "sum": {
-    "readQueries": 18,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-13T16:00:00Z"
-   },
-   "sum": {
-    "readQueries": 900,
-    "rowsRead": 702437,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-13T15:00:00Z"
-   },
-   "sum": {
-    "readQueries": 290,
-    "rowsRead": 112908,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-13T14:00:00Z"
-   },
-   "sum": {
-    "readQueries": 20,
-    "rowsRead": 9,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-13T13:00:00Z"
-   },
-   "sum": {
-    "readQueries": 18,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-13T12:00:00Z"
-   },
-   "sum": {
-    "readQueries": 18,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-13T11:00:00Z"
-   },
-   "sum": {
-    "readQueries": 18,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-13T10:00:00Z"
-   },
-   "sum": {
-    "readQueries": 18,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-13T09:00:00Z"
-   },
-   "sum": {
-    "readQueries": 20,
-    "rowsRead": 9,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-13T08:00:00Z"
-   },
-   "sum": {
-    "readQueries": 19,
-    "rowsRead": 60,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-13T07:00:00Z"
-   },
-   "sum": {
-    "readQueries": 101,
-    "rowsRead": 162973,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-13T06:00:00Z"
-   },
-   "sum": {
-    "readQueries": 25,
-    "rowsRead": 269,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-13T05:00:00Z"
-   },
-   "sum": {
-    "readQueries": 19,
-    "rowsRead": 25,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-13T04:00:00Z"
-   },
-   "sum": {
-    "readQueries": 27,
-    "rowsRead": 9,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-13T03:00:00Z"
-   },
-   "sum": {
-    "readQueries": 18,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-13T02:00:00Z"
-   },
-   "sum": {
-    "readQueries": 29,
-    "rowsRead": 273,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-13T01:00:00Z"
-   },
-   "sum": {
-    "readQueries": 18,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-13T00:00:00Z"
-   },
-   "sum": {
-    "readQueries": 18,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-12T23:00:00Z"
-   },
-   "sum": {
-    "readQueries": 18,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-12T22:00:00Z"
-   },
-   "sum": {
-    "readQueries": 18,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-12T21:00:00Z"
-   },
-   "sum": {
-    "readQueries": 18,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-12T20:00:00Z"
-   },
-   "sum": {
-    "readQueries": 29,
-    "rowsRead": 273,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-12T19:00:00Z"
-   },
-   "sum": {
-    "readQueries": 109,
-    "rowsRead": 330729,
-    "rowsWritten": 2,
-    "writeQueries": 1
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-12T18:00:00Z"
-   },
-   "sum": {
-    "readQueries": 18,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-12T17:00:00Z"
-   },
-   "sum": {
-    "readQueries": 216,
-    "rowsRead": 153769,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-12T16:00:00Z"
-   },
-   "sum": {
-    "readQueries": 892,
-    "rowsRead": 579692,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-12T15:00:00Z"
-   },
-   "sum": {
-    "readQueries": 18,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-12T14:00:00Z"
-   },
-   "sum": {
-    "readQueries": 20,
-    "rowsRead": 9,
-    "rowsWritten": 0,
-    "writeQueries": 0
    }
   }
  ]
