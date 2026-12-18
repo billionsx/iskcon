@@ -14,9 +14,9 @@
   collective_vows: 1
   content_blocks: 1470
   content_items: 170
-  darshan: 265
+  darshan: 267
   deities: 4
-  deploy_checks: 3555
+  deploy_checks: 3556
   dhama_clusters: 35
   dhamas: 3
   divisions: 1084
@@ -83,6 +83,6 @@
   verses: 68816
   vraja_raw: 578
   works: 39
-✓ дамп готов за 297 c; строк всего: 733000
+✓ дамп готов за 584 c; строк всего: 733003
 rc=0
--rw-r--r-- 1 runner runner 42M Dec 17 08:31 d1.sql.gz
+-rw-r--r-- 1 runner runner 42M Dec 18 08:23 d1.sql.gz
