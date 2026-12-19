@@ -1,9 +1,9 @@
 {
- "measured_at": "2026-12-18T05Z",
+ "measured_at": "2026-12-19T05Z",
  "window_24h": {
-  "from": "2026-12-17T05:00:00Z",
-  "to": "2026-12-18T05:00:00Z",
-  "rowsRead": 1625374,
+  "from": "2026-12-18T05:00:00Z",
+  "to": "2026-12-19T05:00:00Z",
+  "rowsRead": 1103019,
   "rowsWritten": 12
  },
  "target": {
@@ -15,306 +15,570 @@
   "rowsWritten": 100000
  },
  "per_day_utc": {
-  "2026-12-18": {
-   "rowsRead": 245800,
+  "2026-12-19": {
+   "rowsRead": 101,
    "rowsWritten": 0,
-   "readQueries": 270,
+   "readQueries": 98,
    "writeQueries": 0,
    "hours": 6
   },
-  "2026-12-17": {
-   "rowsRead": 1460754,
+  "2026-12-18": {
+   "rowsRead": 1348718,
    "rowsWritten": 12,
-   "readQueries": 1885,
+   "readQueries": 1934,
    "writeQueries": 3,
    "hours": 24
   },
-  "2026-12-16": {
-   "rowsRead": 3020680,
-   "rowsWritten": 7,
-   "readQueries": 2506,
-   "writeQueries": 2,
+  "2026-12-17": {
+   "rowsRead": 1379582,
+   "rowsWritten": 12,
+   "readQueries": 1724,
+   "writeQueries": 3,
    "hours": 19
   }
  },
  "top_queries": [
   {
-   "count": 21,
+   "count": 10,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 155856 ORDER BY rowid LIMIT ?"
+    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 157456 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 60.8307,
-    "rowsRead": 16800,
+    "queryDurationMs": 28.032,
+    "rowsRead": 8000,
     "rowsWritten": 0
    }
   },
   {
-   "count": 21,
+   "count": 10,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 179056 ORDER BY rowid LIMIT ?"
+    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 148656 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 83.9601,
-    "rowsRead": 16800,
+    "queryDurationMs": 23.188,
+    "rowsRead": 8000,
     "rowsWritten": 0
    }
   },
   {
-   "count": 18,
+   "count": 10,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 76656 ORDER BY rowid LIMIT ?"
+    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 53456 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 70.7724,
-    "rowsRead": 14400,
+    "queryDurationMs": 38.954,
+    "rowsRead": 8000,
     "rowsWritten": 0
    }
   },
   {
-   "count": 18,
+   "count": 10,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"katha_tracks\" WHERE rowid > 3200 ORDER BY rowid LIMIT ?"
+    "query": "SELECT rowid AS _rid, * FROM \"sb_audio\" WHERE rowid > 16846 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 131.8806,
-    "rowsRead": 14400,
+    "queryDurationMs": 67.252,
+    "rowsRead": 8000,
     "rowsWritten": 0
    }
   },
   {
-   "count": 18,
+   "count": 10,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 292945 ORDER BY rowid LIMIT ?"
+    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 35056 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 35.2296,
-    "rowsRead": 14400,
+    "queryDurationMs": 23.942,
+    "rowsRead": 8000,
     "rowsWritten": 0
    }
   },
   {
-   "count": 18,
+   "count": 10,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 92656 ORDER BY rowid LIMIT ?"
+    "query": "SELECT rowid AS _rid, * FROM \"sb_audio\" WHERE rowid > -1 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 63.495,
-    "rowsRead": 14400,
+    "queryDurationMs": 74.194,
+    "rowsRead": 8000,
     "rowsWritten": 0
    }
   },
   {
-   "count": 18,
+   "count": 8,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"entity_categories\" WHERE rowid > 814 ORDER BY rowid LIMIT ?"
+    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 307856 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 38.2554,
-    "rowsRead": 14400,
+    "queryDurationMs": 21.0824,
+    "rowsRead": 6400,
     "rowsWritten": 0
    }
   },
   {
-   "count": 18,
+   "count": 8,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 321745 ORDER BY rowid LIMIT ?"
+    "query": "SELECT rowid AS _rid, * FROM \"verse_texts\" WHERE rowid > 80937 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 108.6354,
-    "rowsRead": 14400,
+    "queryDurationMs": 100.5824,
+    "rowsRead": 6400,
     "rowsWritten": 0
    }
   },
   {
-   "count": 18,
+   "count": 8,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 352145 ORDER BY rowid LIMIT ?"
+    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 317456 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 38.97,
-    "rowsRead": 14400,
+    "queryDurationMs": 18.108,
+    "rowsRead": 6400,
     "rowsWritten": 0
    }
   },
   {
-   "count": 18,
+   "count": 8,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 312145 ORDER BY rowid LIMIT ?"
+    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 251056 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 43.61579999999999,
-    "rowsRead": 14400,
+    "queryDurationMs": 17.784,
+    "rowsRead": 6400,
     "rowsWritten": 0
    }
   },
   {
-   "count": 18,
+   "count": 8,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"entity_relations\" WHERE rowid > -1 ORDER BY rowid LIMIT ?"
+    "query": "SELECT rowid AS _rid, * FROM \"verse_texts\" WHERE rowid > 65579 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 61.1316,
-    "rowsRead": 14400,
+    "queryDurationMs": 59.5608,
+    "rowsRead": 6400,
     "rowsWritten": 0
    }
   },
   {
-   "count": 18,
+   "count": 8,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 45456 ORDER BY rowid LIMIT ?"
+    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 214256 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 73.0746,
-    "rowsRead": 14400,
+    "queryDurationMs": 23.3256,
+    "rowsRead": 6400,
     "rowsWritten": 0
    }
   },
   {
-   "count": 18,
+   "count": 8,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 270545 ORDER BY rowid LIMIT ?"
+    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 456945 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 157.3434,
-    "rowsRead": 14400,
+    "queryDurationMs": 67.22,
+    "rowsRead": 6400,
     "rowsWritten": 0
    }
   },
   {
-   "count": 18,
+   "count": 8,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 350545 ORDER BY rowid LIMIT ?"
+    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 409745 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 48.581999999999994,
-    "rowsRead": 14400,
+    "queryDurationMs": 64.7552,
+    "rowsRead": 6400,
     "rowsWritten": 0
    }
   },
   {
-   "count": 18,
+   "count": 8,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 365745 ORDER BY rowid LIMIT ?"
+    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 362545 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 128.898,
-    "rowsRead": 14400,
+    "queryDurationMs": 28.1736,
+    "rowsRead": 6400,
     "rowsWritten": 0
    }
   },
   {
-   "count": 1,
+   "count": 8,
    "dimensions": {
-    "query": "SELECT v.id, v.ref, v.devanagari, v.translit, vt.translation, vt.purport\n         FROM verses v\n         LEFT JOIN verse_texts vt ON vt.verse_id = v.id AND vt.edition_id = ?1\n         WHERE v.work_id = ?2 AND v.division_id = ?3\n         ORDER BY v.ordinal"
+    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 327856 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 332.9155,
-    "rowsRead": 13041,
+    "queryDurationMs": 24.0128,
+    "rowsRead": 6400,
     "rowsWritten": 0
    }
   },
   {
-   "count": 15,
+   "count": 8,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 319856 ORDER BY rowid LIMIT ?"
+    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > -1 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 82.569,
-    "rowsRead": 12000,
+    "queryDurationMs": 30.144,
+    "rowsRead": 6400,
     "rowsWritten": 0
    }
   },
   {
-   "count": 15,
+   "count": 8,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 323056 ORDER BY rowid LIMIT ?"
+    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 324945 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 59.4585,
-    "rowsRead": 12000,
+    "queryDurationMs": 25.548,
+    "rowsRead": 6400,
     "rowsWritten": 0
    }
   },
   {
-   "count": 15,
+   "count": 8,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verses\" WHERE rowid > 5602 ORDER BY rowid LIMIT ?"
+    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 368145 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 143.7195,
-    "rowsRead": 12000,
+    "queryDurationMs": 22.8512,
+    "rowsRead": 6400,
     "rowsWritten": 0
    }
   },
   {
-   "count": 14,
+   "count": 8,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 300656 ORDER BY rowid LIMIT ?"
+    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 418545 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 34.473600000000005,
-    "rowsRead": 11200,
+    "queryDurationMs": 28.3256,
+    "rowsRead": 6400,
     "rowsWritten": 0
    }
   },
   {
-   "count": 14,
+   "count": 8,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 267856 ORDER BY rowid LIMIT ?"
+    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 460945 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 51.667,
-    "rowsRead": 11200,
+    "queryDurationMs": 64.0232,
+    "rowsRead": 6400,
     "rowsWritten": 0
    }
   },
   {
-   "count": 14,
+   "count": 8,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 261456 ORDER BY rowid LIMIT ?"
+    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 295056 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 36.9572,
-    "rowsRead": 11200,
+    "queryDurationMs": 25.732,
+    "rowsRead": 6400,
     "rowsWritten": 0
    }
   },
   {
-   "count": 12,
+   "count": 8,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 250256 ORDER BY rowid LIMIT ?"
+    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 276145 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 55.9476,
-    "rowsRead": 9600,
+    "queryDurationMs": 43.5912,
+    "rowsRead": 6400,
     "rowsWritten": 0
    }
   },
   {
-   "count": 12,
+   "count": 8,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 151856 ORDER BY rowid LIMIT ?"
+    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 44656 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 34.4268,
-    "rowsRead": 9600,
+    "queryDurationMs": 22.428,
+    "rowsRead": 6400,
     "rowsWritten": 0
    }
   },
   {
-   "count": 12,
+   "count": 8,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 420145 ORDER BY rowid LIMIT ?"
+    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 305456 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 48.571200000000005,
-    "rowsRead": 9600,
+    "queryDurationMs": 23.344,
+    "rowsRead": 6400,
     "rowsWritten": 0
    }
   }
  ],
  "hourly": [
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-19T05:00:00Z"
+   },
+   "sum": {
+    "readQueries": 10,
+    "rowsRead": 8,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-19T04:00:00Z"
+   },
+   "sum": {
+    "readQueries": 15,
+    "rowsRead": 9,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-19T03:00:00Z"
+   },
+   "sum": {
+    "readQueries": 18,
+    "rowsRead": 8,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-19T02:00:00Z"
+   },
+   "sum": {
+    "readQueries": 18,
+    "rowsRead": 8,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-19T01:00:00Z"
+   },
+   "sum": {
+    "readQueries": 19,
+    "rowsRead": 60,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-19T00:00:00Z"
+   },
+   "sum": {
+    "readQueries": 18,
+    "rowsRead": 8,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-18T23:00:00Z"
+   },
+   "sum": {
+    "readQueries": 18,
+    "rowsRead": 8,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-18T22:00:00Z"
+   },
+   "sum": {
+    "readQueries": 104,
+    "rowsRead": 204471,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-18T21:00:00Z"
+   },
+   "sum": {
+    "readQueries": 19,
+    "rowsRead": 60,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-18T20:00:00Z"
+   },
+   "sum": {
+    "readQueries": 28,
+    "rowsRead": 284,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-18T19:00:00Z"
+   },
+   "sum": {
+    "readQueries": 62,
+    "rowsRead": 8,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-18T18:00:00Z"
+   },
+   "sum": {
+    "readQueries": 41,
+    "rowsRead": 19,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-18T17:00:00Z"
+   },
+   "sum": {
+    "readQueries": 19,
+    "rowsRead": 60,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-18T16:00:00Z"
+   },
+   "sum": {
+    "readQueries": 31,
+    "rowsRead": 292,
+    "rowsWritten": 5,
+    "writeQueries": 1
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-18T15:00:00Z"
+   },
+   "sum": {
+    "readQueries": 18,
+    "rowsRead": 8,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-18T14:00:00Z"
+   },
+   "sum": {
+    "readQueries": 20,
+    "rowsRead": 9,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-18T13:00:00Z"
+   },
+   "sum": {
+    "readQueries": 21,
+    "rowsRead": 25,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-18T12:00:00Z"
+   },
+   "sum": {
+    "readQueries": 103,
+    "rowsRead": 163864,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-18T11:00:00Z"
+   },
+   "sum": {
+    "readQueries": 13,
+    "rowsRead": 8,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-18T10:00:00Z"
+   },
+   "sum": {
+    "readQueries": 30,
+    "rowsRead": 292,
+    "rowsWritten": 7,
+    "writeQueries": 2
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-18T09:00:00Z"
+   },
+   "sum": {
+    "readQueries": 10,
+    "rowsRead": 9,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-18T08:00:00Z"
+   },
+   "sum": {
+    "readQueries": 1090,
+    "rowsRead": 733468,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-18T07:00:00Z"
+   },
+   "sum": {
+    "readQueries": 18,
+    "rowsRead": 8,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-18T06:00:00Z"
+   },
+   "sum": {
+    "readQueries": 19,
+    "rowsRead": 25,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
   {
    "dimensions": {
     "datetimeHour": "2026-12-18T05:00:00Z"
@@ -586,270 +850,6 @@
    "sum": {
     "readQueries": 18,
     "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-17T04:00:00Z"
-   },
-   "sum": {
-    "readQueries": 20,
-    "rowsRead": 9,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-17T03:00:00Z"
-   },
-   "sum": {
-    "readQueries": 87,
-    "rowsRead": 81139,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-17T02:00:00Z"
-   },
-   "sum": {
-    "readQueries": 18,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-17T01:00:00Z"
-   },
-   "sum": {
-    "readQueries": 18,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-17T00:00:00Z"
-   },
-   "sum": {
-    "readQueries": 18,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-16T23:00:00Z"
-   },
-   "sum": {
-    "readQueries": 29,
-    "rowsRead": 332,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-16T22:00:00Z"
-   },
-   "sum": {
-    "readQueries": 18,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-16T21:00:00Z"
-   },
-   "sum": {
-    "readQueries": 26,
-    "rowsRead": 25,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-16T20:00:00Z"
-   },
-   "sum": {
-    "readQueries": 138,
-    "rowsRead": 512283,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-16T19:00:00Z"
-   },
-   "sum": {
-    "readQueries": 18,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-16T18:00:00Z"
-   },
-   "sum": {
-    "readQueries": 18,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-16T17:00:00Z"
-   },
-   "sum": {
-    "readQueries": 18,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-16T16:00:00Z"
-   },
-   "sum": {
-    "readQueries": 19,
-    "rowsRead": 60,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-16T15:00:00Z"
-   },
-   "sum": {
-    "readQueries": 28,
-    "rowsRead": 281,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-16T14:00:00Z"
-   },
-   "sum": {
-    "readQueries": 20,
-    "rowsRead": 10,
-    "rowsWritten": 2,
-    "writeQueries": 1
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-16T13:00:00Z"
-   },
-   "sum": {
-    "readQueries": 1691,
-    "rowsRead": 2180494,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-16T12:00:00Z"
-   },
-   "sum": {
-    "readQueries": 338,
-    "rowsRead": 326759,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-16T11:00:00Z"
-   },
-   "sum": {
-    "readQueries": 18,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-16T10:00:00Z"
-   },
-   "sum": {
-    "readQueries": 18,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-16T09:00:00Z"
-   },
-   "sum": {
-    "readQueries": 20,
-    "rowsRead": 9,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-16T08:00:00Z"
-   },
-   "sum": {
-    "readQueries": 26,
-    "rowsRead": 25,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-16T07:00:00Z"
-   },
-   "sum": {
-    "readQueries": 26,
-    "rowsRead": 286,
-    "rowsWritten": 5,
-    "writeQueries": 1
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-16T06:00:00Z"
-   },
-   "sum": {
-    "readQueries": 18,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-16T05:00:00Z"
-   },
-   "sum": {
-    "readQueries": 19,
-    "rowsRead": 60,
     "rowsWritten": 0,
     "writeQueries": 0
    }
