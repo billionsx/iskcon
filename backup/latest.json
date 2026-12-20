@@ -1,14 +1,14 @@
 {
- "stamp": "20261219",
- "utc": "2026-12-19T07:59:55.109565Z",
+ "stamp": "20261220",
+ "utc": "2026-12-20T08:15:43.898243Z",
  "files": {
-  "d1-20261219.sql.gz": {
-   "sha256": "5d841e1caf23029cd0d155cb01411a1438f9c07a7bd6071b4e68f99ee3e48da6",
-   "bytes": 43239574
+  "d1-20261220.sql.gz": {
+   "sha256": "807c7d8d950cc8121d5bb1e8e8d4f251cb88efc6c80c4b5e94ed077ddd939128",
+   "bytes": 43239661
   },
-  "repo-20261219.bundle.gz": {
-   "sha256": "ff14f4b01a440bed98a195de1d28b8cffc02837e2a7ba88bf5558150515d3ce4",
-   "bytes": 960190585
+  "repo-20261220.bundle.gz": {
+   "sha256": "a18842f205f424d738c6919f9a91d01c07dd5ca1c04ae55c5754ed0c72681077",
+   "bytes": 960206511
   }
  }
 }
