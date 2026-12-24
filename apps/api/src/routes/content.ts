@@ -287,15 +287,24 @@ contentRouter.get('/centers', async (c) => {
 
 // GET /v1/content/detail?slug=/... — единая карточка контента
 contentRouter.get('/detail', async (c) => {
-  const slug = c.req.query('slug');
-  if (!slug) return c.json({ error: { code: 'bad_request', message: 'slug required' } }, 400);
+  const asked = c.req.query('slug');
+  if (!asked) return c.json({ error: { code: 'bad_request', message: 'slug required' } }, 400);
 
-  const ci = (await c.env.DB.prepare(
-    `SELECT slug, name, type, subtype, hero_image FROM content_items WHERE slug = ?`,
-  )
-    .bind(slug)
-    .first()) as Row | null;
+  // Прямая ссылка даёт «mahabhava» или «/dasa/<имя>», а запись в базе названа «-mahabhava»,
+  // «-dasa-<имя>». 24.12.2026 страница brajs.com/mahabhava из-за этого отвечала «Не удалось
+  // загрузить». Сначала ищем как спросили, потом — в записи старого сайта.
+  const alt = '-' + asked.replace(/^[/-]+/, '').replace(/\/+$/, '').replace(/\//g, '-');
+  let ci: Row | null = null;
+  for (const cand of asked === alt ? [asked] : [asked, alt]) {
+    ci = (await c.env.DB.prepare(
+      `SELECT slug, name, type, subtype, hero_image FROM content_items WHERE slug = ?`,
+    )
+      .bind(cand)
+      .first()) as Row | null;
+    if (ci) break;
+  }
   if (!ci) return c.json({ error: { code: 'not_found', message: 'content not found' } }, 404);
+  const slug = ci.slug as string;
 
   // навигация по коллекции: родитель + соседние элементы (произведения, напр. Ставамала)
   let navParent: { slug: string; name: string } | null = null;
