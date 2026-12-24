@@ -91,7 +91,7 @@ function PullQuote({ text, ref, onPerson, onBook, onRef }: { text: string; ref: 
   const deep = !!ref?.workId && ["bg", "cc", "sb"].includes(ref.workId);
   return (
     <figure style={{ margin: "var(--space-8) 0 0", paddingLeft: "var(--space-5)", borderLeft: "2px solid color-mix(in srgb, var(--color-gold-deep) 55%, transparent)" }}>
-      <blockquote style={{ margin: 0, fontFamily: "var(--font-scripture)", fontStyle: "italic", fontSize: "var(--text-title2)", lineHeight: 1.42, letterSpacing: "0.1px", color: "var(--color-label)" }}>
+      <blockquote style={{ margin: 0, fontFamily: "var(--font-scripture)", fontStyle: "italic", fontSize: text.length > 220 ? "var(--text-headline)" : "var(--text-title2)", lineHeight: text.length > 220 ? 1.5 : 1.42, letterSpacing: "0.1px", color: "var(--color-label)" }}>
         {text}
       </blockquote>
       {ref && (hasStruct || ref.raw) && (
@@ -158,14 +158,14 @@ function Figure({ src }: { src: string }) {
 }
 
 /** Путь бхакти одной строкой («śraddhā → sādhu-saṅga → …») — ступенями, а не абзацем со стрелками. */
-function PathSteps({ text }: { text: string }) {
+function PathSteps({ text, bare }: { text: string; bare?: boolean }) {
   const parts = text.split("→").map((x) => x.replace(/\u00a0/g, " ").trim()).filter(Boolean);
   const head = parts[0].split(/\s+/);
   const lead = head.length > 1 ? head.slice(0, -1).join(" ") : "";
   if (lead) parts[0] = head[head.length - 1];
   return (
-    <div style={{ margin: "var(--space-6) 0 0" }}>
-      {lead && <div style={{ fontFamily: "var(--font-text)", fontSize: "var(--text-caption)", fontWeight: "var(--weight-semibold)", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--color-label-2)", marginBottom: "var(--space-3)" }}>{lead}</div>}
+    <div style={{ margin: bare ? "var(--space-4) 0 0" : "var(--space-6) 0 0" }}>
+      {lead && !bare && <div style={{ fontFamily: "var(--font-text)", fontSize: "var(--text-caption)", fontWeight: "var(--weight-semibold)", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--color-label-2)", marginBottom: "var(--space-3)" }}>{lead}</div>}
       <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexWrap: "wrap", gap: 6 }}>
         {parts.map((p, i) => {
           const last = i === parts.length - 1 && p !== "…";
@@ -389,7 +389,7 @@ export default function ContentDetailPage({ slug, onBack, onOpenContent, onOpenB
                     if (i === 0 && skipFirstHeading) return null;
                     if (pack.skip.has(i)) return null;
                     const next = blocks[i + 1];
-                    if ((b.kind === "heading" || b.kind === "para") && isPath(b.text)) return <PathSteps key={i} text={b.text as string} />;
+                    if ((b.kind === "heading" || b.kind === "para") && isPath(b.text)) return <PathSteps key={i} text={b.text as string} bare={i === 0} />;
                     switch (b.kind) {
                       case "heading":
                         // второй заголовок подряд и длиной в абзац — это вводка к главе, а не заголовок
@@ -402,6 +402,9 @@ export default function ContentDetailPage({ slug, onBack, onOpenContent, onOpenB
                           return <p key={i} style={{ margin: "var(--space-4) 0 0", fontFamily: "var(--font-text)", fontSize: "var(--text-title3)", fontWeight: "var(--weight-regular)", lineHeight: 1.4, color: "var(--color-label-2)" }}>{renderTerms(b.text)}</p>;
                         // секционная интерлюдия — по центру, с тонкой линией сверху; пара accent'ов подряд читается как один блок
                         const prevAccent = blocks[i - 1]?.kind === "accent";
+                        // по центру держится одна-две строки; абзац по центру читается рваным столбцом
+                        if ((b.text || "").length > 140)
+                          return <p key={i} style={{ margin: "var(--space-3) 0 0", fontFamily: "var(--font-text)", fontSize: "var(--text-body)", lineHeight: "var(--leading-normal)", color: "var(--color-label-2)" }}>{renderTerms(b.text ?? "")}</p>;
                         return (
                           <p key={i} style={{ margin: prevAccent ? "var(--space-2) 0 0" : "var(--space-8) 0 0", paddingTop: prevAccent ? 0 : "var(--space-6)", borderTop: prevAccent ? "none" : "0.5px solid var(--color-hairline)", textAlign: "center", fontFamily: "var(--font-display)", fontSize: "var(--text-title3)", fontWeight: "var(--weight-medium)", letterSpacing: 'var(--ls-title3)', lineHeight: 'var(--lh-title3)', color: "var(--color-label)" }}>{b.text}</p>
                         );
@@ -436,6 +439,9 @@ export default function ContentDetailPage({ slug, onBack, onOpenContent, onOpenB
                         // «В 2016 году…» без подписи — это веха истории, а не цитата из писаний
                         const ym = !(next && next.kind === "sign") ? (b.text || "").match(/^В (?:том же )?((?:19|20)\d\d) году,?\s+([\s\S]+)$/) : null;
                         if (ym) return <Milestone key={i} year={ym[1]} text={ym[2]} />;
+                        // длинный текст без подписи — рассказ, а не цитата: курсив на весь экран его только душит
+                        if (!(next && next.kind === "sign") && (b.text || "").length > 280)
+                          return <p key={i} style={{ margin: "var(--space-5) 0 0", fontFamily: "var(--font-text)", fontSize: "var(--text-body)", lineHeight: "var(--leading-normal)", color: "var(--color-label)" }}>{renderTerms(b.text ?? "")}</p>;
                         const ref = next && next.kind === "sign" ? (next.ref ?? null) : null;
                         return <PullQuote key={i} text={b.text ?? ""} ref={ref} onPerson={onOpenContent} onBook={onOpenBook} onRef={onOpenRef} />;
                       }
