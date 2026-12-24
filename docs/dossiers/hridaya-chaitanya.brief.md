@@ -1,0 +1,206 @@
+# Бриф куратора · hridaya-chaitanya
+
+Материал, который конвейер НЕ внёс в книгу автоматически.
+Он не выброшен (ЗКН-П009) — он ждёт решения человека.
+
+## Пустые упоминания — имя есть, факта нет: 117
+
+ЗКН-П016: факт, который не даёт ни события, ни труда, ни учения, ни славы,
+ни связи, в книгу о личности не входит. Он здесь — реши сам.
+
+- **ЧЧ Ади 12.18** — Kṛṣṇa Miśra was a son of Advaita Ācārya. Lord Caitanya Mahāprabhu always sat in his heart. | Of the six sons of Advaita Ācārya, three, Acyutānanda, Kṛ
+- **ЧЧ Ади 13.89** — Thus in the year 1407 of the Śaka Era [A.D. 1486], in the month of Phālguna [February-March], in the evening of the full-moon day, the desired auspici
+- **ЧЧ Ади 15.14** — “My dear mother and father,” the Lord said, “it is very good that Viśvarūpa has accepted the sannyāsa order, for thus He has delivered both His father
+- **ЧЧ Ади 17.103** — On another day an astrologer came who was said to know everything — past, present and future. Thus Śrī Caitanya Mahāprabhu received him with all honor
+- **ПЛ 1.35.82** — Поездка в Гейнсвилл была незапланированной — это была особая проповедническая поездка. Прабхупада оставил своего секретаря, Шьямасундару, в Нью-Йорке,
+- **БР 1.18** — You are the original embodiment of Mahaprabhu Krsna Caitanya and the only person who can fulfil the desires of mankind.17 | 
+- **БР 1.41** — Unlimited descriptions rush to mind in describing the characters of the devotees of Mahaprabhu Caitanya who was always inclined to fulfil the desires 
+- **БР 1.101** — I worship Sri Gopala Bhatta Prabhu who was the best of all brahmanas and was engaged with utmost sincerity in the service of Sri Caitanya Mahaprabhu.9
+- **БР 1.234** — The slokas by Thakura Mahasaya say: "When shall I be able to find Sri Caitanya deva, the ocean of kindness, within the range of my vision?  His aim wa
+- **БР 1.252** — He was an an associate of Sri Caitanya Mahaprabhu and he indulged in unrestrained san kirtana.252 | 
+- **БР 1.255** — According to Sri Caitanya Caritamrta (Madhya  91-92) "Mukunda dasa, Narahari, Sri Raghunandana, Chiranjiva of Khanda and Sulchama" were also his assoc
+- **БР 1.310** — Caitanya Mahaprabhu who was always bound by the love of his devotees, accepted the like of an ascetic and went to Nilacala to see Nilacala candra.309 
+- **БР 1.368** — With folded hands he humbly replied that he had already decided to accept Prabhu Hrdaya Caitanya of Ambika as his reliious guide. | 
+- **БР 1.369** — Hrdaya Caitanya belonged to the branch of Gauridasa Pandita and was a devout follower of Krsna Caitanya and NItya nanda.368 | 
+- **БР 1.381** — Accepting him as a disciple, Hrdaya Caitanya dedicated Dukhi Krsnadasa at the feet of Mahaprabhu, and thus all the desires of Krsnadasa were fulfilled
+- **БР 1.386** — Crying bitterly Dukhi Krsnadasa bowed at the feet of Hrdaya Caitanya and left the house.385 | 
+- **БР 1.387** — Dukhi Krsnadasa's eyes began to shed tears of love while he envisioned Prabhu Nityananda and Caitanya.386 | 
+- **БР 1.391** — Calling out the names of Nityananda, Advaita and Caitanya, Krsnadasa cried in bitter separation.390 | 
+- **БР 1.485** — Dwija Haridasa, giver of love and devotion was a disciple and associate of Sri Krsna Caitanya Mahaprabhu.485 | 
+- **БР 1.608** — A quote from Caitanya Caritamrta says that Prabhu spoke out, "Please check your humbleness.  I feel very sorry to see your mortified state of mind."62
+- **БР 1.635** — Sanatana then went to Kashi and there he met Prabhu.  Sri Caitanya Caritamrta has mentioned all these incidents.655 | 
+- **БР 1.645** — He was very happy in the service of Sri Caitanya Mahaprabhu who was Himself Raghunatha.  667 | 
+- **БР 1.675** — Although he tried to control himself he finally broke down and cried out, "O my Prabhu Sri Krsna Caitanya! O Nityananda! O my Prabhu Sri Advaita candr
+- **БР 1.772** — On his way he heard the news of the worldly disappearance of Prabhu Caitanya and sank into the depths of extreme misery.866 | 
+- **БР 2.21** — The narrative of Sri Caitanya Dasa | 
+- **БР 2.22** — There was a village named Cakkhandi on the bank of the Ganges where a brahmin named Sri Caitanya Dasa lived.21 | 
+- **БР 2.23** — Originally he was known by the name of Gangadhara Battacarya.  How he got the name Caitanya Dasa will be described here.22 | 
+- **БР 2.40** — Mahaprabhu was offered the name Sri Krsna Caitanya and when that name entered the ears of the brahmin Gangadhara he began to utter it repeatedly while
+- **БР 2.48** — The fame of Gangadhara as Caitanya Dasa | 
+- **БР 2.50** — Thereafter the villagers called him by the name Caitanya Dasa.57 | 
+- **БР 2.78** — By glancing from the corner of his eyes, Sri Krsna Caitanya Prabhu showered profuse mercy on the most fortunate brahmin.102 | 
+- **БР 2.89** — Mahaprabhu orders Caitanyadas to go to Gaudadesha | 
+- **БР 2.99** — "Srinivasa is the natural forearm of my pure love and he will give happiness to every human being.  Sri Caitanya ordered the brahmin Caitanyadasa to g
+- **БР 2.110** — After this Prabhu bid the brahmin farewell.  Caitanyadas bowed at the feet of the Lord and prepared to leave.134 | 
+- **БР 2.203** — Prabhu was happy to see Rupa and blessed him in various ways.  From Ramkeli Gosvami Sanatana clandestinely went to Vraja but met Prabhu in Kashi.  Sri
+- **БР 4.7** — Then he remembered the wonderful pastimes of Caitanya Mahaprabhu in Navadvipa and he grew impatient.7 | 
+- **БР 4.9** — While singing the wonderful glories of Caitanya Mahaprabhu, damsels of Navadvipa were moving here and there.9 | 
+- **БР 4.13** — In amazement Srinivasa went forward asking, "Where is the house of Caitanya Mahaprabhu?"13 | 
+- **БР 4.66** — Caitanya Mahaprabhu had kept his dear most devotees alive simply so they could bless Srinivasa.60 | 
+- **БР 4.75** — Because of separation from Caitanya Mahaprabhu they had all grown very thin and weak.69 | 
+- **БР 4.181** — After meeting all the devotees in the village of Agradwip Srinivasa went to Kantakanagar where Caitanya Mahaprabhu had taken sannyas.  Out of love he 
+- **БР 4.199** — It was in Gaya that Sri Caitanya Mahaprabhu had met Sri Iswarapuri and remembering that glorious pastime, Srinivasa shed profuse tears.179 | 
+- **БР 4.205** — After showing Srinivasa the place where Caitanya Mahaprabhu had stayed, he cared for Srinivasa for a few days.185 | 
+- **БР 4.215** — "In Nilacala Sri Caitanya Mahaprabhu disappeared from the world. | 
+- **БР 4.258** — By directing Srinivasa in various ways they blessed him and then remembering Caitanya Mahaprabhu they disappeared.231 | 
+- **БР 4.271** — "What more can we tell you about him?  Through this Srinivasa Sri Caitanya Mahaprabhu will perform many activities."243 | 
+- **БР 4.304** — Sri Caitanya Mahaprabhu's associate Krsna Pandita, was very glad to meet Srinivasa.272 | 
+- **БР 4.352** — Sri Caitanya Mahaprabhu ordered Sri Gopala Bhatta Gosvami to find Lord Hari in Salagrama Sila.316 | 
+- **БР 4.376** — In Gaura Ganoddesha Dipika  it has been described that Ananga manjari of Krsna's Vrndavana pastimes has appeared as Gopala Bhatta in Sri Caitanya Maha
+- **БР 5.10** — From time to time Raghava Pandita would visit the holy places in Vrndavana and at other times he stayed with Sri Dasa Gosvami.  Sometimes both of them
+- **БР 5.92** — O Srinivasa, Caitanya Mahaprabhu happily bathes in all 24 ghats of the Jamuna.  The pastimes which he performed at each ghat is beyond description.  M
+- **БР 5.128** — When they reached Bahula forest Raghava Pandita told them that this was the place where Sri Caitanya had come in ecstatic joy in a course of his pilgr
+- **БР 5.139** — Sri Raghava continued to describe the beauty of Radha Kunda.  After visiting the other forests of Vrndavana Caitanya Mahaprabhu came to Radha Kunda an
+- **БР 5.161** — In Saradi Kunda Indra was blessed by Lord Krsna.  In Rudra Kunda Mahadeva sat in meditation on Krsna.  In Kadamkhandi Sri Krsna watched the path by wh
+- **БР 6.15** — There he became a disciple of Hrdaya Thakura and dedicated himself to the service of his guru's feet.  He took diksha on the full moon day of the mont
+- **БР 6.36** — Syamananda was the disciple of Hrdaya Caitanya Thakura who had many uncommon qualities.40 | 
+- **БР 6.272** — In Caitanya Candradaya Sri Kavi Karnapura Gosvami states that Sri Rupa Gosvami is the most suitable person as the inheritor of Svarupa and of Sri Radh
+- **БР 6.274** — In Prema Bhakti Candrika Sri Narottama says that Sri Rupa has occupied a place in the heart of Sri Krsna Caitanya.  "O Prabhu Rupa when will you give 
+- **БР 6.327** — "Yoy are both very fortunate because Lord Caitanya has affection for you," said Haridasa.357 | 
+- **БР 6.331** — Afte speaking to his sons Haridasa Acarya left his home just as Sri Caitanya had ordered.361 | 
+
+## Кандидаты (голое имя — нужен взгляд куратора): 1044
+
+- **ЧЧ Ади 7.108** · `k1-books-app` — «Абсолютная Истина описана в Упанишадах и „Брахма-сутре“, однако стихи этих писаний следует понимать в прямом смысле. В этом — высшее совершенство понимания». | Со времен
+- **ЧЧ Ади 10.111** · `k1-books-app` — Субуддхи Мишра был шестьдесят второй ветвью того древа, Хридаянанда — шестьдесят третьей, Камала-наяна — шестьдесят четвертой, Махеша Пандит — шестьдесят пятой, Шрикара —
+- **ЧЧ Ади 11.26** · `k1-books-app` — Гауридас Пандит, олицетворение самого возвышенного преданного служения в любви к Богу, обладал величайшей силой: он мог получать и давать другим эту любовь. | Шрила Бхакт
+- **ЧЧ Ади 12.60** · `k1-books-app` — Джаганнатха дас, Бхаванатха дас, Хридаянанда Сен и Бхоланатха дас были пятнадцатой, шестнадцатой, семнадцатой и восемнадцатой ветвями Адвайты Ачарьи. | 
+- **ЧЧ Ади 12.88** · `k1-books-app` — Важной ветвью Гададхары Пандита считается Шивананда Чакраварти, тридцать третья ветвь. Он постоянно, с непоколебимой верой жил во Вриндаване. | В «Гаура-ганоддеша-дипике»
+- **ЧЧ Ади 14.18** · `k1-books-app` — “I propose to perform a name-giving ceremony. We should observe a festival and call for the brāhmaṇas because today is very auspicious. | It is a Vedic principle to obser
+- **ЧЧ Ади 16.44** · `k1-books-app` — The Lord replied, “By the grace of the Lord someone may become a great poet, and similarly by His grace someone else may become a great śruti-dhara who can memorize anyth
+- **ЧЧ Ади 17.141** · `k1-books-app` — The loud sound of the chanting of the Hare Kṛṣṇa mantra certainly made the Kazi very much afraid, and he hid himself within his room. Hearing the people thus protesting, 
+- **ЧЧ Ади 17.169** · `k1-books-app` — “My dear Nimāi Paṇḍita, what You have said is all true. Our scriptures have developed only recently, and they are certainly not logical and philosophical. | The śāstras o
+- **ШБ 1.14.28-29** · `k1-books-app` — Живы ли еще Уграсена, отец злокозненного Камсы, и его младший брат? Счастливы ли Хридика и его сын Критаварма? Счастливы ли Акрура, Джаянта, Гада, Сарана и Шатруджит? Как
+- **ШБ 3.1.35** · `k1-books-app` — О рассудительный, как обстоят дела у других — Хридики, Чарудешны, Гады и сына Сатьябхамы, которые видят в Господе Кришне свою душу и потому во всем безоговорочно следуют 
+- **ШБ 4.1.41** · `k1-books-app` — Этих мудрецов звали Читракету, Сурочи, Вираджа, Митра, Улбана, Васубхридьяна и Дьюман. Другая жена Васиштхи также родила ему несколько достойных сыновей. | Урджа, жена Ва
+- **ШБ 9.24.26** · `k1-books-app` — У Читраратхи был сын по имени Видуратха, У Видуратхи был сын по имени Шура, а у Шуры — сын по имени Бхаджамана. Сына Бхаджаманы звали Шини, сына Шини звали Бходжа, а сына
+- **ШБ 9.24.27** · `k1-books-app` — Троих сыновей Хридики звали Девамидха, Шатадхану и Критаварма. Шура, сын Девамидхи, женился на Марише. | 
+- **ПЛ 1.35.54** · `k1-books-app` — Услышав об этом, преданные из Гейнсвилла (Флорида) решили принять трансцендентный вызов Прабхупады. Президент храма, Хридаянанда, попросил неинициированного преданного, Д
+- **ПЛ 1.35.83** · `k1-books-app` — Прабхупада прошел по усыпанному цветочными лепестками проходу в храм — арендованное здание рядом со студенческим городком Университета Флориды. С минуту он постоял в алта
+- **ПЛ 1.35.91** · `k1-books-app` — Студенты все подходили, и слушателей собралось уже человек пятьсот. Прабхупада уже был готов начать лекцию, как вдруг заморосило, и Хридаянанда поднялся на сцену, чтобы д
+- **ПЛ 1.35.92** · `k1-books-app` — Сев на вьясасану, Прабхупада негромко сказал в микрофон: — Кто-то курит, — и студенты послушно потушили свои сигареты. Однако не успел он начать, как затявкала чья-то соб
+- **ПЛ 1.35.94** · `k1-books-app` — — Прабхупада, — сказал Хридаянанда, — лекция была удивительная. Всем понравилось: студентам, преданным, профессорам. | 
+- **ПЛ 1.35.154** · `k1-books-app` — Хридаянанда: Это была моя идея — привезти в аэропорт вьясасану. Я думал: «Как может мой духовный учитель сидеть на том же месте, где сидят карми?». У меня это просто в го
+- **ПЛ 1.35.156** · `k1-books-app` — Преданные расселись у стоп Прабхупады и запели молитвы «Гурваштака», посвященные духовному учителю. Хридаянанда начал проповедовать людям, которые подошли посмотреть на э
+- **ПЛ 2.40.69** · `k1-books-app` — Хридаянанда дас Госвами: В 1972 году, приехав в Лос-Анджелес, Прабхупада ввел традицию совместного повторения санскрита на лекциях по «Бхагаватам». Одним из последствий э
+- **ПЛ 2.40.120** · `k1-books-app` — Хридаянанда дас Госвами: Прабхупада принимал массаж, сидя на соломенной подстилке возле своей хижины. Вдруг к нему подкатились клубком два маленьких котенка, боровшихся д
+- **ПЛ 2.44.215** · `k1-books-app` — Шрила Прабхупада продолжал получать приглашения из разных мест — намечалось очередное кругосветное путешествие. Хридаянанде дасу Госвами, который приглашал его в Мехико и
+- **ПЛ 2.45.183** · `k1-books-app` — В 1974 году была сформирована еще одна группа санкиртаны, которая распространяла книги в библиотеках. Все началось с того, что Хридаянанда дас Госвами отправил нескольких
+- **ПЛ 2.45.207** · `k1-books-app` — «Издавайте в больших количествах книги на испанском», — просил Шрила Прабхупада. Когда Хридаянанда дас Госвами стал зональным лидером в Южной Америке, Шрила Прабхупада ве
+- **ПЛ 2.45.208** · `k1-books-app` — Хридаянанда дас Госвами организовал в Мехико испаноязычное отделение Би-би-ти и сделал распространение книг его первоочередной задачей. В начале 1974 года, когда это отде
+- **ПЛ 2.49.52** · `k1-books-app` — Еще на одной утренней прогулке Хридаянанда дас Госвами рассказал Прабхупаде о спорах между санньяси. | 
+- **ПЛ 2.49.53** · `k1-books-app` — Хридаянанда: «Мы думали, что было бы хорошо, если бы центры для проповедников находились в городах. А женщин и детей можно отправить на фермы. Там их гораздо легче содерж
+- **РКГД 8.23** · `k1-books-app` — Жёлтые одежды Кришны называются Нигамашобхана. Его корона, украшенная драгоценными каменьями, - Ратнапара, камень на её гребне - Чамара-дамари, корона с павлиньими перьям
+- **БР 1.4** · `k1-books-app` — I constantly worship the companions of Srinivasa Prabhu who is like the wishing tree of devotional love of Sri Krsna Caitanya Candra. 4 | 
+- **БР 1.7** · `k1-books-app` — All glories to Sri Krsna Caitanya, the God of Gods who was a lover of devotion and whose beautiful features fascinated the whole world.6 | 
+- **БР 1.12** · `k1-books-app` — I worship these Vaisnava gurus without considering their education and culture; Srivasa and his devotional companions, Advaita Prabhu and his devotional followers, Prabhu
+- **БР 1.16** · `k1-books-app` — All glories to Sri Guru Krsna Caitanya, the mine of valuable gems like kindness and the giver of devotional love.15 | 
+- **БР 1.20** · `k1-books-app` — You are a part (amsa avatar) of Krsna Caitanya.  I have not the audacity to attempt to describe your glory.19 | 
+- **БР 1.33** · `k1-books-app` — All glories to Sri Hrdayananda, son of Acarya, Ciranjiva Sena and Sri Raghunandana.32 | 
+- **БР 1.39** · `k1-books-app` — All glories to the innumerable devotees of Sri Caitanya candra.37 | 
+- **БР 1.40** · `k1-books-app` — Sri Krsna Caitanya was the life of all his devotees who were very fortunate, having received his favor. 38 | 
+- **БР 1.44** · `k1-books-app` — That beautiful lila of Sri Caitanya was divided into three segments beginning, middle and final.42 | 
+- **БР 1.45** · `k1-books-app` — The first portion dealt with Sri Caitanya as a scholar , middle portion dealt with the revealment of the glory of kirtana.43 | 
+- **БР 1.47** · `k1-books-app` — The Kali Yuga was grateful for the presence of Sri Krsna Caitanya as a glorious sannyasi along with His associates Nityananda and Advaita.45 | 
+- **БР 1.48** · `k1-books-app` — Prabhu Advaita and Nityananda, the incarnation of Haladhara Balarama, were the inseparable bodies of Sri Caitanya.46 | 
+- **БР 1.49** · `k1-books-app` — Who could realize the devotional sincerity of Nityananda and Advaita, who always used to swim in the ocean of love of Sri Caitanya?47 | 
+- **БР 1.51** · `k1-books-app` — Long live these two great devotees of Sri Caitanya!  I wish I had the power to sing their glories in countries near and far.49 | 
+- **БР 1.59** · `k1-books-app` — In Caitanya Bhagavata it is stated: Gaurarai is enacting His lila even today in Nadia, but only a fortunate person gets the opportunity to observe it.57 | 
+- **БР 1.61** · `k1-books-app` — Daily we worship that Caitanya, Advaita and Nityananda who revealed themselves wearing the Brahmasutra and existed  with their external companions in the abode of religio
+- **БР 1.73** · `k1-books-app` — O listeners, I request you again and again to think only of Sri Krsna Caitanya and nothing else.71 | 
+- **БР 1.89** · `k1-books-app` — In the book Caitanya Caritamrta, there was a beautiful description of the Lord's Southern tour.86 | 
+- **БР 1.90** · `k1-books-app` — There was no mention of Gopala Bhatta in the Caitanya Caritamrta but his family is mentioned.87 | 
+- **БР 1.91** · `k1-books-app` — In Caitanya Caritamrta (madhu kanda 9/82-83) there is mention of a Vaisnava named Sri Venkata Bhatta who respectfully invited Mahaprabhu to his house.88 | 
+- **БР 1.142** · `k1-books-app` — The great ascetic Sri Krsna Caitanya gratified the Kali Yuga with help of his devotees.138 | 
+- **БР 1.144** · `k1-books-app` — But in South India Sri Venkata Bhatta and his two brothers grew morose because of the separation from Sri Caitanya.140 | 
+- **БР 1.154** · `k1-books-app` — Whether awake or sleeping he never thinks of anyone but his Lord Sri Krsna Caitanya."150 | 
+- **БР 1.164** · `k1-books-app` — Sri Venkata Bhatta also told the brahmin how his son Gopala had shown sincerity in serving Sri Krsna Caitanya, the Absolute Being.161 | 
+- **БР 1.166** · `k1-books-app` — The parents of Gopala were certainly fortunate to have a son who had fully dedicated himself to the gracious feet of Sri Caitanya.163 | 
+- **БР 1.169** · `k1-books-app` — Although Sri Caitanya was in Nilacala at that time because he was God Himself He could understand that Gopala had gone to Vrndavana.166 | 
+- **БР 1.205** · `k1-books-app` — He liked to spend his days with Rupa Sanatana discussing the loving pastimes of Sri Krsna Caitanya.204 | 
+- **БР 1.254** · `k1-books-app` — The author of Sri Caitanya Caritamrta mentioned Chiranjiva Sena amongst the associates of Mahaprabhu.254 | 
+- **БР 1.280** · `k1-books-app` — Ordinary people could not understand the depth  of Narottama's character.  He had taken birth simply out of attraction for Sri Caitanya.280 | 
+- **БР 1.282** · `k1-books-app` — He took education in all scriptures and proved himself very efficent in them.  He used to absorb in the thought of the rare qualities of Sri Krsna Caitanya.282 | 
+- **БР 1.285** · `k1-books-app` — He continually prayed to Caitanya, Nityananda, Advaita and others to fulfil that desire.285 | 
+- **БР 1.370** · `k1-books-app` — Dukhi knew that Gaura Nitai were always present in the house of Hrdaya Caitanya and had decided to take his initiation from that saint if his parents gave their permissio
+- **БР 1.375** · `k1-books-app` — In Ambika, Hrdaya Caitanya warmly received him.374 | 
+- **БР 1.377** · `k1-books-app` — Sri Hrdaya Caitanya was deeply moved by Dukhi's story and gave him the name Krsnadasa.376 | 
+- **БР 1.380** · `k1-books-app` — For that sincere service, Hrdaya Caitanya was extremely satisfied.  379 | 
+- **БР 1.383** · `k1-books-app` — Shymananda lived happuly in the house of his guru but after sometime Hrdaya Caitanya ordered him to go to Vrndavana.382 | 
+- **БР 1.385** · `k1-books-app` — But with a loving embrace, Hrdaya Caitanya again insisted that Shymananda go to Vrndavana.384 | 
+- **БР 1.406** · `k1-books-app` — On hearing news of Shyamandna's activities in Vrndavana Sri Hrdaya Caitanya became very happy.405 | 
+- **БР 1.411** · `k1-books-app` — With these instructions Hrdaya Caitanya hoped to make Shyamananda cautious.  Shyamananda felt very fortunate to have such a religious guide.410 | 
+- **БР 1.493** · `k1-books-app` — He gave them advise in devotional subjects and tried to increase their attraction forthe qualities of Sri Krsna Caitanya.493 | 
+- **БР 1.510** · `k1-books-app` — Who can realize the true greatness of devotion?  For this purpose Sri Caitanya had appeared in this world as an incarnation to taste the real juice of devotion.514 | 
+- **БР 1.514** · `k1-books-app` — Who can acquire that salvation which even Brahma failed to get?  Yet it became available to all by the grace of Sri Krsna Caitanya.518 | 
+- **БР 1.594** · `k1-books-app` — And they retained an eager anticipation for meeting Sri Krsna Caitanya Candra who lilved in Nadia at that time.607 | 
+- **БР 1.599** · `k1-books-app` — Whoever got the mercy of Sri Caitanya developed humble behavior.  A devotee never considered himself great but took a most humble position.615-616 | 
+- **БР 1.600** · `k1-books-app` — Although Sri Krsna Caitanya was God Himself, He nevertheless maintained the humble mood of a devotee.617 | 
+- **БР 1.602** · `k1-books-app` — Only Sri Krsna Caitanya was able to understand the change that transpired in the minds of Sanatana and Rupa.619 | 
+- **БР 1.614** · `k1-books-app` — Sri Caitanya taught all people the four qualities of a devotee: continence, neutrality, pateince and humility.632 | 
+- **БР 1.649** · `k1-books-app` — Sri Caitanya, Advaita and aNitai all adored Sri Rupa.671 | 
+- **БР 1.651** · `k1-books-app` — In Gaura, he distributed the remianeder of his riches among his relatives, the brahmins and the holy places and being relieved of the burden, started fro Vraja.  All thes
+- **БР 1.656** · `k1-books-app` — At Vrndavana, Sanatana met Rupa and together they scrutinised and enlarged the book Caitanya Caritamrta.678 | 
+- **БР 1.657** · `k1-books-app` — Whoever could obtain the favor of these two brothers was sure to get the blessings of Sri Krsna Caitanya.679 | 
+- **БР 1.668** · `k1-books-app` — But another person replied, "My dear friend, this is natural.  It is the blessing of Lord Krsna which makes Sri Jiva behave like this.  He has become very reserved and do
+- **БР 1.688** · `k1-books-app` — Caitanya and Nitai were so bound by his love for them that they appeared to him in a dream.727 | 
+- **БР 1.768** · `k1-books-app` — He was born in the family of a brahmin named Caitanya who used to live in avillage named Sri Khanda on hte bank of the river Ganges.862 | 
+- **БР 1.770** · `k1-books-app` — When he came to know of the glory of Sri Krsna Caitanya he became so ecstatic that he at once started for Khetra via Sri Khanda.864 | 
+- **БР 1.771** · `k1-books-app` — He cherished the hope of meeting Sri Caitanya Candra and his associates in Nilacala.865 | 
+- **БР 2.13** · `k1-books-app` — All glories to Kasi Misra, Gopikanta and Sri Hrdaya Nanda.13 | 
+- **БР 2.19** · `k1-books-app` — I adore the numerous Caitanya devotees for whom Sri Krsna Caitanya is the life and soul.19 | 
+- **БР 2.42** · `k1-books-app` — He lost all interest in bathing or eating and simply repeated the name of Caitanya.43 | 
+- **БР 2.47** · `k1-books-app` — "Nimai Pandita of Nadia, who is an incarnation of God--a beautiful looking man, as effulgent as the Sun--left his house and went to Kantakanagara.  He renounced his fine 
+- **БР 2.49** · `k1-books-app` — Some said, "He is the servant of Caitanya, therefore only Caitanya can cure him."56 | 
+- **БР 2.53** · `k1-books-app` — Caitanyadasa's desire for a son | 
+- **БР 2.54** · `k1-books-app` — Caitanyadasa's wife Lakshmipriya was very devoted to her husband.  They had no children but were not sorry because of that.  Due to the plan of Mahaprabhu, the desire for
+- **БР 2.55** · `k1-books-app` — Sri Caitanyadasa asked his wife why such a desire should enter his mind.  He could not understand why he should suddenly be so eager to have a son.64-65 | 
+- **БР 2.56** · `k1-books-app` — Visit to Nilacala by Caitanyadasa and his wife | 
+- **БР 2.58** · `k1-books-app` — Caitanyadasawas pleased with with the suggestion and both of them started for Nilacala through Jajigrama.67 | 
+- **БР 2.63** · `k1-books-app` — Sri Caitanyadasa happily took leave of his father-in-law.71 | 
+- **БР 2.65** · `k1-books-app` — One night the couple began to lament their misfortune as they had made no effort so far to get the favor of Mahaprabhu.  They doubted whether they would get the darshan o
+- **БР 2.66** · `k1-books-app` — Caitanyadasa's dream | 
+- **БР 2.71** · `k1-books-app` — Then again, Caitanyadasasaw Gaura in another feature with a shaved head and holding a danda and kamandalu in his hand.  Again the Lord changed his features.  This time Ca
+
+## Омонимы (нарицательное, в книгу не идут): 70
+
+- БР 1.75 · `k1-books-app`
+- БР 7.320 · `k1-books-app`
+- ЧБ Мадхья 3.187 · `k1-books-app`
+- ЧБ Мадхья 5.24 · `k1-books-app`
+- ЧБ Мадхья 14.33 · `k1-books-app`
+- ЧБ Мадхья 23.240 · `k1-books-app`
+- ЧБ Антья 1.246 · `k1-books-app`
+- Чайтанья Чаритамрита, Мадхья-лила, 4.197 · `k1-books-app`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 62148 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 71466 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 78321 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 82336 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 137566 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 142478 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 154128 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 196614 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 232021 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 235610 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 254423 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 264993 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 305056 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 325826 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 335604 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 350273 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 355398 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 379957 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 446677 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 484893 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 639125 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 752003 · `k2-archive`
