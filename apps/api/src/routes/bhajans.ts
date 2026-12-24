@@ -93,7 +93,7 @@ bhajansRouter.get('/audio', async (c) => {
   const parseDur = (d: unknown): number | null => {
     const m = String(d ?? '').trim().match(/^(?:(\d+):)?(\d{1,2}):(\d{2})$/);
     if (!m) return null;
-    return (m[1] ? parseInt(m[1], 10) : 0) * 3600 + parseInt(m[2], 10) * 60 + parseInt(m[3], 10);
+    return (m[1] ? parseInt(m[1], 10) : 0) * 3600 + parseInt(m[2] ?? '0', 10) * 60 + parseInt(m[3] ?? '0', 10);
   };
 
   const pfx = wantLectures ? 'lec' : 'rec';

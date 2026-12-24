@@ -15,7 +15,7 @@ export const requireAuth: MiddlewareHandler<{ Bindings: Bindings; Variables: Var
   const token = header?.startsWith('Bearer ') ? header.slice(7) : null;
   if (!token) throw new HTTPException(401, { message: 'unauthorized' });
   try {
-    const payload = await verify(token, c.env.JWT_SECRET);
+    const payload = await verify(token, c.env.JWT_SECRET, 'HS256'); // hono ≥4.11 требует алгоритм явно — без него verify бросает, и любой запрос был 401
     const sub = (payload.sub ?? (payload as Record<string, unknown>).userId) as string | undefined;
     if (!sub) throw new Error('no subject');
     c.set('userId', String(sub));

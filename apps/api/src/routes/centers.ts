@@ -75,7 +75,7 @@ centersRouter.get('/', zValidator('query', listQuery), async (c) => {
     .bind(...binds, hasGeo ? 1000 : q.limit, hasGeo ? 0 : q.offset)
     .all();
 
-  let items = (results as Record<string, any>[]).map((r) => ({
+  let items: Record<string, any>[] = (results as Record<string, any>[]).map((r) => ({
     ...r,
     languages: parseJson<string[]>(r.languages, []),
     photos: parseJson<string[]>(r.photos, []),
