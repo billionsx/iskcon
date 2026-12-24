@@ -19,13 +19,14 @@ function Lightbox({ images, start, onClose }: { images: string[]; start: number;
     const el = ref.current;
     if (el) el.scrollLeft = start * el.clientWidth;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      // Escape закрывает просмотр, а не всю страницу под ним: у страницы свой слушатель той же клавиши.
+      if (e.key === "Escape") { e.stopImmediatePropagation(); onClose(); }
       if (el && (e.key === "ArrowRight" || e.key === "ArrowLeft")) el.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * el.clientWidth, behavior: "smooth" });
     };
-    window.addEventListener("keydown", onKey);
+    window.addEventListener("keydown", onKey, true);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = prev; };
+    return () => { window.removeEventListener("keydown", onKey, true); document.body.style.overflow = prev; };
   }, [start, onClose]);
   return (
     <div role="dialog" aria-modal="true" aria-label="Просмотр фотографий"
