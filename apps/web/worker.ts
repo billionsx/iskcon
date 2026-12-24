@@ -2193,6 +2193,114 @@ async function serveIgImg(env: Env, slug: string, date: string, idx: number): Pr
   } catch { return new Response("err", { status: 500 }); }
 }
 
+/* ─────────────────────────────────────────────────────────────────
+   ЛЕТОПИСЬ ИЗ INSTAGRAM: вся лента одного профиля (подписи, даты, ссылки на посты).
+   Нужна, чтобы свести посты @mahabhava со списком тех, кто приходил в Дхаму, и забрать
+   медиа на свои зеркала. Только чтение. Доступ — по ADMIN_TOKEN в заголовке (не в адресе:
+   адрес оседает в логах). Путь тот же, что у IG-даршана: сначала публичный web-API,
+   если он не отдал — настоящий браузер с сохранённой сессией и прокруткой ленты.
+   ───────────────────────────────────────────────────────────────── */
+const IG_PUB_HEADERS = (user: string): Record<string, string> => ({
+  "User-Agent": IG_UA, "x-ig-app-id": "936619743392459", "x-asbd-id": "129477", "x-requested-with": "XMLHttpRequest",
+  Accept: "*/*", "Accept-Language": "en-US,en;q=0.9", Referer: `https://www.instagram.com/${user}/`, Origin: "https://www.instagram.com",
+});
+
+async function igProfileDump(env: Env, request: Request, url: URL): Promise<Response> {
+  const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+  if (typeof env.ADMIN_TOKEN === "undefined") return json({ error: "admin_not_configured" }, 503);
+  if (request.headers.get("x-admin-token") !== env.ADMIN_TOKEN) return json({ error: "unauthorized" }, 401);
+  const user = (url.searchParams.get("user") || "").toLowerCase();
+  if (!/^[a-z0-9._]{1,30}$/.test(user)) return json({ error: "bad_user" }, 400);
+  const max = Math.min(Math.max(Number(url.searchParams.get("max")) || 60, 1), 800);
+  const posts: IgPost[] = [];
+  const seen = new Set<string>();
+  const add = (nodes: unknown) => {
+    if (!Array.isArray(nodes)) return;
+    for (const e of nodes) {
+      const p = igNodeToPost((e as { node?: Record<string, any> })?.node || (e as Record<string, any>));
+      if (!p || !p.shortcode || seen.has(p.shortcode)) continue;
+      seen.add(p.shortcode); posts.push(p);
+    }
+  };
+  const log: string[] = [];
+  let profile: Record<string, unknown> = {};
+  let source = "none";
+  const proxy = await igProxyTmpl(env);
+  // 1) Публичный путь: профиль + постраничная лента.
+  try {
+    const r = await fetch(igProxied(proxy, `https://www.instagram.com/api/v1/users/web_profile_info/?username=${encodeURIComponent(user)}`), { headers: IG_PUB_HEADERS(user), cf: { cacheTtl: 0 } } as RequestInit);
+    log.push(`profile_info http=${r.status}`);
+    const u = r.ok ? ((await r.json().catch(() => null)) as any)?.data?.user : null;
+    if (u) {
+      profile = { id: u.id, full_name: u.full_name, biography: u.biography, followers: u.edge_followed_by?.count, posts: u.edge_owner_to_timeline_media?.count, is_private: u.is_private };
+      add(u.edge_owner_to_timeline_media?.edges);
+      if (posts.length) source = "public";
+      let maxId = "";
+      for (let page = 0; page < 25 && posts.length < max && u.id; page++) {
+        const ep = `https://www.instagram.com/api/v1/feed/user/${u.id}/?count=33${maxId ? `&max_id=${encodeURIComponent(maxId)}` : ""}`;
+        const fr = await fetch(igProxied(proxy, ep), { headers: IG_PUB_HEADERS(user), cf: { cacheTtl: 0 } } as RequestInit);
+        if (!fr.ok) { log.push(`feed page=${page} http=${fr.status}`); break; }
+        const fj = (await fr.json().catch(() => null)) as any;
+        const before = posts.length;
+        add(fj?.items);
+        if (posts.length > before) source = "public";
+        if (!fj?.more_available || !fj?.next_max_id || posts.length === before) break;
+        maxId = String(fj.next_max_id);
+        await new Promise((res) => setTimeout(res, 900 + Math.floor(Math.random() * 700)));
+      }
+    }
+  } catch (e) { log.push("public " + String(e).slice(0, 80)); }
+  // 2) Браузер с сессией — если публичный путь дал мало.
+  if (posts.length < Math.min(max, 13)) {
+    const sid = await igSid(env);
+    if (!sid) log.push("browser: нет сохранённой сессии");
+    else {
+      let browser: Awaited<ReturnType<typeof puppeteer.launch>> | undefined;
+      try {
+        browser = await puppeteer.launch(env.BROWSER);
+        const page = await browser.newPage();
+        await page.setUserAgent(IG_UA);
+        await page.setViewport({ width: 1280, height: 2200 });
+        const uid = (sid.match(/\d+/) || ["0"])[0];
+        await page.setCookie(
+          { name: "sessionid", value: sid, domain: ".instagram.com", path: "/", httpOnly: true, secure: true },
+          { name: "ds_user_id", value: uid, domain: ".instagram.com", path: "/", secure: true },
+        );
+        page.on("response", async (r: { url(): string; json(): Promise<any> }) => {
+          try {
+            if (!/web_profile_info|graphql\/query|api\/v1\/feed\/user|user_timeline/.test(r.url())) return;
+            const j = await r.json();
+            const u = j?.data?.user;
+            if (u?.id && !profile.id) profile = { id: u.id, full_name: u.full_name, biography: u.biography, followers: u.edge_followed_by?.count, posts: u.edge_owner_to_timeline_media?.count, is_private: u.is_private };
+            add(u?.edge_owner_to_timeline_media?.edges);
+            add(j?.data?.xdt_api__v1__feed__user_timeline_graphql_connection?.edges);
+            add(j?.items);
+          } catch { /* ignore */ }
+        });
+        try { await page.goto(`https://www.instagram.com/${user}/`, { waitUntil: "domcontentloaded", timeout: 25000 }); } catch { /* ignore */ }
+        let still = 0;
+        for (let round = 0; round < 40 && posts.length < max && still < 6; round++) {
+          const before = posts.length;
+          try { await page.evaluate(() => window.scrollBy(0, 2600)); } catch { /* ignore */ }
+          await new Promise((res) => setTimeout(res, 1400));
+          still = posts.length === before ? still + 1 : 0;
+        }
+        try { log.push("browser url=" + page.url().slice(0, 60)); } catch { /* ignore */ }
+        if (posts.length) source = source === "public" ? "public+browser" : "browser";
+      } catch (e) { log.push("browser " + String(e).slice(0, 80)); }
+      finally { try { if (browser) await browser.close(); } catch { /* ignore */ } }
+    }
+  }
+  posts.sort((a, b) => b.ts - a.ts);
+  return json({
+    user, profile, source, count: posts.length, log,
+    posts: posts.slice(0, max).map((p) => ({
+      ts: p.ts, date: p.ts ? new Date(p.ts * 1000).toISOString() : null, shortcode: p.shortcode,
+      url: `https://www.instagram.com/p/${p.shortcode}/`, video: p.isVideo, n: p.urls.length, caption: p.caption, img: p.thumbs[0] || p.urls[0] || "",
+    })),
+  });
+}
+
 async function igRun(env: Env, url: URL): Promise<Response> {
   let want = "";
   try { want = ((await env.DB.prepare("SELECT v FROM ig_config WHERE k='run_key'").first()) as { v?: string } | null)?.v || ""; } catch { /* */ }
@@ -2452,6 +2560,7 @@ export default {
     const igImgM = url.pathname.match(/^\/api\/darshan\/igimg\/([a-z0-9_-]+)\/(\d{4}-\d{2}-\d{2})\/(\d+)$/i);
     if (igImgM) return serveIgImg(env, igImgM[1], igImgM[2], Number(igImgM[3]));
     if (url.pathname === "/api/ig/run") return igRun(env, url);
+    if (url.pathname === "/api/ig/profile") return igProfileDump(env, request, url);
 
     // ── Audio proxy: /audio/<ia-identifier>/<file>.mp3 → streamed from Internet Archive ──
     const audioM = url.pathname.match(/^\/audio\/([a-z0-9][a-z0-9._-]*)\/(.+\.(?:mp3|m4a|mp4|aac|ogg|oga|wav|flac))$/i);

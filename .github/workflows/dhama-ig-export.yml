@@ -1,0 +1,59 @@
+name: dhama-ig-export (летопись Дхамы из Instagram → git)
+
+# Просит сайт прочитать ленту профиля Instagram (/api/ig/profile, доступ по ADMIN_TOKEN)
+# и кладёт подписи, даты и ссылки постов в git (docs/data/dhama/). Только чтение.
+
+on:
+  workflow_dispatch:
+    inputs:
+      user:
+        description: "Профиль Instagram (без @)"
+        default: "mahabhava"
+      max:
+        description: "Сколько последних постов брать"
+        default: "600"
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Прочитать ленту
+        env:
+          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+          IG_USER: ${{ inputs.user }}
+          IG_MAX: ${{ inputs.max }}
+        run: |
+          SITE=$(grep -oE 'SITE_HOST = "[^"]+"' apps/web/src/routes.ts | head -1 | cut -d'"' -f2)
+          mkdir -p docs/data/dhama
+          OUT="docs/data/dhama/instagram-$IG_USER.json"
+          CODE=$(curl -s --max-time 170 -o /tmp/ig.json -w "%{http_code}" -H "x-admin-token: $ADMIN_TOKEN" "https://$SITE/api/ig/profile?user=$IG_USER&max=$IG_MAX")
+          echo "::notice::HTTP $CODE"
+          python3 - "$OUT" <<'PY'
+          import json, sys
+          try: d = json.load(open("/tmp/ig.json", encoding="utf-8"))
+          except Exception as e:
+              print("::error::ответ не JSON:", open("/tmp/ig.json", encoding="utf-8", errors="replace").read()[:300]); sys.exit(1)
+          print(f"::notice::источник={d.get('source')} постов={d.get('count')} профиль={json.dumps(d.get('profile'), ensure_ascii=False)[:200]} журнал={d.get('log')}")
+          if not d.get("count"):
+              print("::error::лента не прочитана"); sys.exit(1)
+          json.dump(d, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          PY
+      - name: В репозиторий
+        run: |
+          git config user.email "ceo@billionsx.com"
+          git config user.name "Billions X"
+          git add docs/data/dhama/
+          git commit -m "dhama: выгрузка Instagram ${{ inputs.user }} [skip ci]" || { echo "нечего коммитить"; exit 0; }
+          for i in 1 2 3 4 5 6; do
+            git fetch origin main -q
+            git merge-base --is-ancestor origin/main HEAD && break
+            GIT_EDITOR=true git rebase origin/main || true
+            sleep 4
+          done
+          git push origin HEAD:main
