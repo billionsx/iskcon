@@ -14,6 +14,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AudioShowcaseCard } from "./AudioShowcaseCard";
 import { DhamaGuests, type Guest } from "./dhama/DhamaGuests";
+import { Gallery } from "./ui/Gallery";
 import { api } from "./api";
 import { useFavorite } from "./cardActions";
 import { BackIcon, HeartIcon, ShareIcon, MoreIcon, LinkIcon, TopIcon, type IconProps } from "./ui/icons";
@@ -156,6 +157,61 @@ function Figure({ src }: { src: string }) {
   );
 }
 
+/** Путь бхакти одной строкой («śraddhā → sādhu-saṅga → …») — ступенями, а не абзацем со стрелками. */
+function PathSteps({ text }: { text: string }) {
+  const parts = text.split("→").map((x) => x.replace(/\u00a0/g, " ").trim()).filter(Boolean);
+  const head = parts[0].split(/\s+/);
+  const lead = head.length > 1 ? head.slice(0, -1).join(" ") : "";
+  if (lead) parts[0] = head[head.length - 1];
+  return (
+    <div style={{ margin: "var(--space-6) 0 0" }}>
+      {lead && <div style={{ fontFamily: "var(--font-text)", fontSize: "var(--text-caption)", fontWeight: "var(--weight-semibold)", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--color-label-2)", marginBottom: "var(--space-3)" }}>{lead}</div>}
+      <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexWrap: "wrap", gap: 6 }}>
+        {parts.map((p, i) => {
+          const last = i === parts.length - 1 && p !== "…";
+          return (
+            <li key={i} style={{ height: 30, display: "inline-flex", alignItems: "center", padding: "0 12px", borderRadius: 15,
+              fontFamily: "var(--font-scripture)", fontStyle: "italic", fontSize: "var(--text-subhead)",
+              color: last ? "var(--color-bg)" : "var(--color-label)", background: last ? "var(--color-gold-deep)" : "var(--color-fill-1)" }}>{p}</li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
+/** Веха истории: год крупно, рядом — что произошло. */
+function Milestone({ year, text }: { year: string; text: string }) {
+  const body = text.slice(0, 1).toLocaleUpperCase("ru") + text.slice(1);   // фраза начиналась с «В 2016 году …»
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "64px 1fr", columnGap: "var(--space-4)", margin: "var(--space-8) 0 0", paddingTop: "var(--space-5)", borderTop: "1px solid var(--color-hairline)" }}>
+      <div style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-title2)", fontWeight: "var(--weight-bold)", lineHeight: 1.15, color: "var(--color-gold-deep)", fontVariantNumeric: "tabular-nums" }}>{year}</div>
+      <p style={{ margin: 0, fontFamily: "var(--font-text)", fontSize: "var(--text-body)", lineHeight: "var(--leading-normal)", color: "var(--color-label)" }}>{renderTerms(body)}</p>
+    </div>
+  );
+}
+
+/** Длинный текст гостя (эссе): заголовок, автор, начало — и «Читать полностью». */
+function LongRead({ title, byline, paras }: { title: string | null; byline: string | null; paras: string[] }) {
+  const [open, setOpen] = useState(false);
+  const shown = open ? paras : paras.slice(0, 2);
+  return (
+    <article style={{ margin: "var(--space-8) 0 0", padding: "var(--space-5)", borderRadius: "var(--radius-lg)", background: "var(--color-bg-2)" }}>
+      {title && <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "var(--text-title3)", fontWeight: "var(--weight-bold)", letterSpacing: "var(--ls-title3)", lineHeight: "var(--lh-title3)", color: "var(--color-label)" }}>{title}</h3>}
+      {byline && <div style={{ marginTop: 4, fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", lineHeight: "var(--lh-footnote)", color: "var(--color-gold-deep)", fontWeight: "var(--weight-semibold)" }}>{byline}</div>}
+      {shown.map((p, i) => (
+        <p key={i} style={{ margin: "var(--space-4) 0 0", fontFamily: "var(--font-text)", fontSize: "var(--text-body)", lineHeight: "var(--leading-normal)", color: "var(--color-label)" }}>{renderTerms(p)}</p>
+      ))}
+      {paras.length > 2 && (
+        <button type="button" onClick={() => setOpen(!open)}
+          style={{ marginTop: "var(--space-4)", padding: 0, border: "none", background: "none", cursor: "pointer", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: "var(--weight-semibold)", color: "var(--color-gold-deep)" }}>
+          {open ? "Свернуть" : "Читать полностью"}
+        </button>
+      )}
+    </article>
+  );
+}
+
 /** Кнопка нижней навигации произведения — плоский pill (как в читалке). */
 function ContentNavAction({ arrow, disabled, onClick, children }: { arrow?: "prev" | "next"; disabled?: boolean; onClick: () => void; children: React.ReactNode }) {
   const [pressed, setPressed] = useState(false);
@@ -245,6 +301,33 @@ export default function ContentDetailPage({ slug, onBack, onOpenContent, onOpenB
     && (blocks[0].text || "").trim().toLowerCase() === (data?.name || "").trim().toLowerCase();
   // первый accent (сразу под именем) — дек/подзаголовок; последующие accent — секционные интерлюдии
   const firstAccentIdx = blocks.findIndex((b) => b.kind === "accent");
+  // ── Упаковка страницы (24.12.2026): серии снимков — лентой, длинный гостевой текст — статьёй. ──
+  // skip: блоки, уже нарисованные своей группой; run: первая фотография серии → все её снимки;
+  // read: первый абзац длинного текста → заголовок, автор и тело.
+  const pack = (() => {
+    const skip = new Set<number>(); const run = new Map<number, string[]>();
+    const read = new Map<number, { title: string | null; byline: string | null; paras: string[] }>();
+    for (let i = 0; i < blocks.length; i++) {
+      if (blocks[i].kind === "image" && blocks[i].image && !skip.has(i)) {
+        const imgs: string[] = []; let j = i;
+        while (j < blocks.length && blocks[j].kind === "image") { if (blocks[j].image) imgs.push(blocks[j].image as string); j++; }
+        if (imgs.length > 1) { run.set(i, imgs); for (let k = i + 1; k < j; k++) skip.add(k); }
+        i = j - 1; continue;
+      }
+      if (blocks[i].kind === "para") {
+        let j = i; while (j < blocks.length && blocks[j].kind === "para") j++;
+        if (j - i >= 8) {
+          const ps = blocks.slice(i, j).map((b) => (b.text || "").trim()).filter(Boolean);
+          const title = ps[0] && ps[0].length <= 48 ? ps.shift() as string : null;
+          const byline = ps[0] && ps[0].length <= 60 ? ps.shift() as string : null;
+          read.set(i, { title, byline, paras: ps }); for (let k = i + 1; k < j; k++) skip.add(k);
+        }
+        i = j - 1;
+      }
+    }
+    return { skip, run, read };
+  })();
+  const isPath = (t: string | null) => !!t && (t.match(/→/g) || []).length >= 4 && t.length < 160;
 
   return (
     <div style={{ position: "fixed", top: 0, bottom: 0, left: "var(--safe-l)", right: "var(--safe-r)", margin: "0 auto", width: "100%", maxWidth: "var(--read-max)", zIndex: 70, display: "flex", flexDirection: "column", background: "var(--color-bg)" }}>
@@ -304,9 +387,14 @@ export default function ContentDetailPage({ slug, onBack, onOpenContent, onOpenB
                   {blocks.map((b, i) => {
                     if (b.kind === "sign") return null;
                     if (i === 0 && skipFirstHeading) return null;
+                    if (pack.skip.has(i)) return null;
                     const next = blocks[i + 1];
+                    if ((b.kind === "heading" || b.kind === "para") && isPath(b.text)) return <PathSteps key={i} text={b.text as string} />;
                     switch (b.kind) {
                       case "heading":
+                        // второй заголовок подряд и длиной в абзац — это вводка к главе, а не заголовок
+                        if ((b.text || "").length > 90 && blocks[i - 1]?.kind === "heading")
+                          return <p key={i} style={{ margin: "var(--space-3) 0 0", fontFamily: "var(--font-text)", fontSize: "var(--text-body)", lineHeight: "var(--leading-normal)", color: "var(--color-label-2)" }}>{renderTerms(b.text ?? "")}</p>;
                         return <h2 key={i} style={{ margin: "var(--space-8) 0 0", fontFamily: "var(--font-display)", fontSize: "var(--text-title3)", fontWeight: "var(--weight-bold)", letterSpacing: 'var(--ls-title3)', lineHeight: 'var(--lh-title3)', color: "var(--color-label)" }}>{b.text}</h2>;
                       case "accent": {
                         // дек — крупный серый подзаголовок сразу под именем (стандарт страницы Кришны)
@@ -318,8 +406,11 @@ export default function ContentDetailPage({ slug, onBack, onOpenContent, onOpenB
                           <p key={i} style={{ margin: prevAccent ? "var(--space-2) 0 0" : "var(--space-8) 0 0", paddingTop: prevAccent ? 0 : "var(--space-6)", borderTop: prevAccent ? "none" : "0.5px solid var(--color-hairline)", textAlign: "center", fontFamily: "var(--font-display)", fontSize: "var(--text-title3)", fontWeight: "var(--weight-medium)", letterSpacing: 'var(--ls-title3)', lineHeight: 'var(--lh-title3)', color: "var(--color-label)" }}>{b.text}</p>
                         );
                       }
-                      case "image":
+                      case "image": {
+                        const imgs = pack.run.get(i);
+                        if (imgs) return <Gallery key={i} images={imgs} />;
                         return b.image ? <Figure key={i} src={b.image} /> : null;
+                      }
                       case "guests": {
                         let gs: Guest[] = [];
                         try { gs = JSON.parse(b.text || "[]") as Guest[]; } catch { gs = []; }
@@ -342,10 +433,14 @@ export default function ContentDetailPage({ slug, onBack, onOpenContent, onOpenB
                         );
                       }
                       case "quote": {
+                        // «В 2016 году…» без подписи — это веха истории, а не цитата из писаний
+                        const ym = !(next && next.kind === "sign") ? (b.text || "").match(/^В (?:том же )?((?:19|20)\d\d) году,?\s+([\s\S]+)$/) : null;
+                        if (ym) return <Milestone key={i} year={ym[1]} text={ym[2]} />;
                         const ref = next && next.kind === "sign" ? (next.ref ?? null) : null;
                         return <PullQuote key={i} text={b.text ?? ""} ref={ref} onPerson={onOpenContent} onBook={onOpenBook} onRef={onOpenRef} />;
                       }
                       default:
+                        if (pack.read.has(i)) { const lr = pack.read.get(i)!; return <LongRead key={i} title={lr.title} byline={lr.byline} paras={lr.paras} />; }
                         return <p key={i} style={{ margin: "var(--space-5) 0 0", fontFamily: "var(--font-text)", fontSize: "var(--text-body)", lineHeight: "var(--leading-normal)", color: "var(--color-label)" }}>{renderTerms(b.text)}</p>;
                     }
                   })}
