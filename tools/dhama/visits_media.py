@@ -152,6 +152,48 @@ async def collect(plan):
     return out, upload
 
 
+IG_URLS = ROOT / "docs" / "data" / "dhama" / "instagram-media-urls.json"
+IG_PER_GUEST = 3   # на страницу — не больше трёх рилсов гостя: в Instagram один визит часто нарезан на десяток
+
+
+def fetch(url, dest):
+    rq = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    try:
+        with urllib.request.urlopen(rq, timeout=180) as r, open(dest, "wb") as f:
+            while True:
+                chunk = r.read(1 << 20)
+                if not chunk: break
+                f.write(chunk)
+        return True
+    except urllib.error.HTTPError as e:
+        print(f"::warning::не скачалось {dest.name}: {e.code} {e.read().decode(errors='replace')[:120]}", flush=True); return False
+    except Exception as e:
+        print(f"::warning::не скачалось {dest.name}: {e}", flush=True); return False
+
+
+def add_instagram(guests):
+    """Рилсы гостей из @mahabhava (поле ig в visits.json) — в то же хранилище, тем же разделом."""
+    if not IG_URLS.exists(): return
+    media = json.loads(IG_URLS.read_text(encoding="utf-8"))["media"]
+    have = stored()
+    for g in guests:
+        for code in (g.get("ig") or [])[:IG_PER_GUEST]:
+            mi = media.get(code)
+            if not mi or mi.get("type") != "VIDEO" or not mi.get("url"): continue
+            name, poster = f"ig-{code}.mp4", f"ig-{code}-poster.jpg"
+            it = {"post": code, "kind": "video", "file": name, "poster": poster, "date": mi.get("date"), "duration": None, "from": "instagram"}
+            if not os.environ.get("DRY"):
+                if name not in have:
+                    if not fetch(mi["url"], DL / name): continue
+                    put({name: str(DL / name)}); (DL / name).unlink(missing_ok=True); have.add(name)
+                    print(f"готово: рилс {code} в хранилище", flush=True)
+                if poster not in have:
+                    if mi.get("thumb") and fetch(mi["thumb"], DL / poster):
+                        put({poster: str(DL / poster)}); (DL / poster).unlink(missing_ok=True); have.add(poster)
+                    else: it["poster"] = None
+            g["items"].append(it)
+
+
 def blocks_of(plan, guests):
     base = "/media/" + PREFIX   # адрес наш; где лежит файл — решает воркер (переезд без правки страниц)
     b = [("heading", "Гости Дхамы", None)]
@@ -172,6 +214,7 @@ def main():
     print(f"::notice::гостей {len(guests)} · медиа {n} · к загрузке файлов {len(upload)}")
     if os.environ.get("DRY"):
         print(json.dumps(guests, ensure_ascii=False)[:3000]); return
+    add_instagram(guests)
     have = stored()
     for g in guests:  # на страницу идёт только то, что реально лежит в хранилище
         g["items"] = [it for it in g["items"] if it["file"] in have or it["file"] in upload]
