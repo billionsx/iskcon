@@ -1,0 +1,52 @@
+name: dhama-tg-export (летопись Дхамы из Telegram → git)
+
+# Читает публичный канал слуги Mahābhāva Dhāma и кладёт тексты постов в git
+# (docs/data/dhama/). Медиа не скачивает. Только чтение Telegram.
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Канал (@username)"
+        default: "@anudasa"
+
+# Одна сессия Telegram — одна очередь (ЗКН-Пл003).
+concurrency:
+  group: tg-archive-session
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r tools/tg-archive/requirements.txt
+      - name: Выгрузить канал
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION_STRING: ${{ secrets.TG_SESSION_STRING }}
+          TG_CHANNEL: ${{ inputs.channel }}
+        run: |
+          NAME=$(echo "${{ inputs.channel }}" | tr -d '@' | tr -c 'a-zA-Z0-9_\n' '-')
+          EXPORT_OUT="docs/data/dhama/telegram-$NAME.json" python tools/dhama/tg_export.py
+      - name: В репозиторий
+        run: |
+          git config user.email "ceo@billionsx.com"
+          git config user.name "Billions X"
+          git add docs/data/dhama/
+          git commit -m "dhama: выгрузка Telegram ${{ inputs.channel }} [skip ci]" || { echo "нечего коммитить"; exit 0; }
+          for i in 1 2 3 4 5 6; do
+            git fetch origin main -q
+            git merge-base --is-ancestor origin/main HEAD && break
+            GIT_EDITOR=true git rebase origin/main || true
+            sleep 4
+          done
+          git push origin HEAD:main
