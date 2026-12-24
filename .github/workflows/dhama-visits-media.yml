@@ -23,13 +23,14 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q -r tools/tg-archive/requirements.txt
+      # cryptg — быстрая расшифровка Telegram: без неё скачивание видео идёт в разы медленнее.
+      - run: pip install -q -r tools/tg-archive/requirements.txt cryptg
       # ffmpeg — готовой сборкой из pip: установка через apt на раннере 24.12.2026 висела дольше 5 минут.
       - name: ffmpeg
         run: |
@@ -48,6 +49,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: d5cbe19470dc38599873eabfe148e6d1
           D1_DATABASE_ID: 6226aded-dd03-4e74-977f-9cd0b509e73d
           DRY: ${{ inputs.dry && '1' || '' }}
+          PYTHONUNBUFFERED: "1"
         run: python tools/dhama/visits_media.py
       - name: В репозиторий
         if: ${{ !inputs.dry }}

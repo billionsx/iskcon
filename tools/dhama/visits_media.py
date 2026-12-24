@@ -55,6 +55,16 @@ def d1(sql, params=()):
             raise SystemExit(f"D1 {e.code}: {body}")
 
 
+def ia_put(ident, part):
+    from internetarchive import upload as ia_upload
+    md = {"mediatype": "movies", "collection": "opensource_movies", "title": "Mahābhāva Dhāma — гости Дхамы",
+          "description": "Те, кто пришёл в Mahābhāva Dhāma лично. Летопись слуги Дхамы.", "language": "rus"}
+    rs = ia_upload(ident, files=part, metadata=md, access_key=os.environ["IA_ACCESS_KEY"],
+                   secret_key=os.environ["IA_SECRET_KEY"], retries=5, retries_sleep=20, verbose=False)
+    bad = [r for r in rs if getattr(r, "status_code", 200) not in (200, None)]
+    if bad: raise SystemExit(f"archive.org: не загрузилось {len(bad)} файлов")
+
+
 async def collect(plan):
     from tg_archive import build_client, ensure_faststart
     client = build_client(); await client.start()
@@ -87,7 +97,7 @@ async def collect(plan):
                 if need and not os.environ.get("DRY"):
                     dest = DL / name
                     if not dest.exists():
-                        print(f"качаю пост {m.id} ({k})"); await client.download_media(m, file=str(dest))
+                        print(f"качаю пост {m.id} ({k})", flush=True); await client.download_media(m, file=str(dest))
                     if k == "video":
                         try: ensure_faststart(dest)
                         except Exception as e: print(f"faststart {name}: {e}")
@@ -98,6 +108,12 @@ async def collect(plan):
                         if pp.exists(): upload[poster] = str(pp)
                         else: it["poster"] = None
                     upload[name] = str(dest)
+                    # Сразу на archive.org и долой с диска: первый запуск 24.12.2026 копил всё до конца,
+                    # за два часа не показал ни строки и при обрыве потерял бы скачанное.
+                    part = {k: upload[k] for k in ([name] + ([poster] if it["poster"] else []))}
+                    ia_put(plan["ia_identifier"], part)
+                    for fp in part.values(): Path(fp).unlink(missing_ok=True)
+                    print(f"готово: пост {m.id} ({k}) на archive.org", flush=True)
                 items.append(it)
         out.append({**g, "caption": caption, "items": items})
     await client.disconnect()
@@ -124,17 +140,6 @@ def main():
     print(f"::notice::гостей {len(guests)} · медиа {n} · к загрузке файлов {len(upload)}")
     if os.environ.get("DRY"):
         print(json.dumps(guests, ensure_ascii=False)[:3000]); return
-    if upload:
-        from internetarchive import upload as ia_upload
-        md = {"mediatype": "movies", "collection": "opensource_movies", "title": "Mahābhāva Dhāma — гости Дхамы",
-              "description": "Те, кто пришёл в Mahābhāva Dhāma лично. Летопись слуги Дхамы.", "language": "rus"}
-        names = sorted(upload)
-        for i in range(0, len(names), 6):
-            part = {k: upload[k] for k in names[i:i + 6]}
-            rs = ia_upload(plan["ia_identifier"], files=part, metadata=md, access_key=os.environ["IA_ACCESS_KEY"],
-                           secret_key=os.environ["IA_SECRET_KEY"], retries=5, retries_sleep=20, verbose=True)
-            bad = [r for r in rs if getattr(r, "status_code", 200) not in (200, None)]
-            if bad: raise SystemExit(f"archive.org: не загрузилось {len(bad)} файлов")
     have = ia_files(plan["ia_identifier"])
     for g in guests:  # на страницу идёт только то, что реально лежит на archive.org
         g["items"] = [it for it in g["items"] if it["file"] in have or it["file"] in upload]
