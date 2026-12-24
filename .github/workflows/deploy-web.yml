@@ -109,7 +109,7 @@ jobs:
       # блокирует деплой: при сбое сайт работает, скачивание падает на запасной
       # рендер-по-запросу + edge-кэш. Инкрементально: неизменные книги пропускаются.
       - name: Restore pre-generated PDFs (incremental cache)
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: apps/web/dist/books
           # СТАБИЛЬНЫЙ ключ: один кэш на неизменный набор книг и вёрстку, а не новая
@@ -118,9 +118,55 @@ jobs:
           # полная пересборка всех книг ~30 мин). Хэш инвалидирует кэш при правке
           # набора книг/вёрстки; правки текста книг ловит sig внутри genpdf и поле
           # force_pdf. restore-keys — фолбэк-сидинг с последнего кэша при смене хэша.
-          key: pdf-books-v4-${{ hashFiles('apps/web/scripts/genpdf.mts', 'apps/web/src/books.ts', 'apps/web/src/pdfCover.ts') }}
+          # v5 (инцидент 24.12.2026): restore и save разведены. Под v4 сломанная выкладка сохранила
+          # ПУСТОЙ каталог, а actions/cache существующий ключ не перезаписывает — каждая следующая
+          # выкладка восстанавливала пустоту и собирала всю библиотеку с нуля. Теперь ключ сохранения
+          # включает хэш манифеста (новая запись только когда книги реально изменились), а
+          # восстановление берёт самую свежую запись по префиксу.
+          key: pdf-books-v5-${{ hashFiles('apps/web/scripts/genpdf.mts', 'apps/web/src/books.ts', 'apps/web/src/pdfCover.ts') }}-none
           restore-keys: |
-            pdf-books-
+            pdf-books-v5-${{ hashFiles('apps/web/scripts/genpdf.mts', 'apps/web/src/books.ts', 'apps/web/src/pdfCover.ts') }}-
+            pdf-books-v5-
+      # ── ЗАСЕВ PDF С ПРОДА ──
+      # Кэша нет (первый запуск, вытеснение, смена ключа) — берём уже собранные PDF с прода:
+      # это статические ассеты, база не читается. Дальше genpdf пересоберёт только те книги,
+      # чья подпись изменилась или которых на проде нет. Без засева пустой кэш означал полную
+      # пересборку библиотеки (4–5 млн строк D1 — почти весь суточный предел).
+      - name: Засев PDF с прода (если кэш пуст)
+        continue-on-error: true
+        run: |
+          D=apps/web/dist/books
+          if [ -f "$D/manifest.json" ]; then echo "::notice::кэш PDF восстановлен — засев не нужен"; exit 0; fi
+          mkdir -p "$D"
+          curl -sf --max-time 30 "https://$SITE_HOST/books/manifest.json" -o /tmp/prod-manifest.json || { echo "::warning::манифеста на проде нет — засевать нечем"; exit 0; }
+          python3 - "$D" "https://$SITE_HOST" <<'PY'
+          import json, sys, os, subprocess, urllib.parse
+          out, origin = sys.argv[1], sys.argv[2]
+          try:
+              man = json.load(open("/tmp/prod-manifest.json"))
+              assert isinstance(man, dict) and man
+          except Exception:
+              print("::warning::манифест прода не JSON — засев пропущен"); sys.exit(0)
+          keep = {}
+          for work, e in man.items():
+              parts = [p for v in (e.get("volumes") or []) for p in (v.get("parts") or [])]
+              ok = bool(parts)
+              for p in parts:
+                  dst = os.path.join(out, os.path.basename(p))
+                  # curl, а не urllib: Cloudflare отвечает 403 на питоновский User-Agent
+                  rc = subprocess.run(["curl", "-sf", "--max-time", "180", "-o", dst, origin + urllib.parse.quote(p)]).returncode
+                  head = open(dst, "rb").read(4) if rc == 0 and os.path.exists(dst) else b""
+                  if head != b"%PDF":
+                      print(f"::warning::засев {work}: {p} — не скачан (curl rc={rc})"); ok = False
+                      try: os.remove(dst)
+                      except OSError: pass
+                      break
+              if ok: keep[work] = e
+          if keep:
+              json.dump(keep, open(os.path.join(out, "manifest.json"), "w"), ensure_ascii=False, indent=2)
+          print(f"::notice::засеяно с прода книг: {len(keep)} из {len(man)}")
+          PY
+
       - name: Pre-generate book PDFs (static, BBT typesetting)
         continue-on-error: true
         timeout-minutes: 55
@@ -134,8 +180,22 @@ jobs:
           # Ручной запуск (workflow_dispatch) может сузить набор через поле gen_works.
           GEN_WORKS: ${{ github.event.inputs.gen_works || '' }}
           GEN_FORCE: ${{ github.event.inputs.force_pdf == 'true' && '1' || '' }}
+          # «[skip pdf]» в сообщении коммита: выкладка без пересборки PDF (остаются засеянные/из кэша).
+          GEN_SKIP: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[skip pdf]')) && '1' || '' }}
         run: |
           set +e
+          if [ "$GEN_SKIP" = "1" ]; then
+            echo "::notice::[skip pdf] — пересборка PDF пропущена, в выкладку идут готовые файлы: $(ls dist/books/*.pdf 2>/dev/null | wc -l)"
+            exit 0
+          fi
+          # ── ПОЛНАЯ ПЕРЕСБОРКА С НУЛЯ — ТОЛЬКО ОСОЗНАННО (инцидент 24.12.2026) ──
+          # Ни кэша, ни засева: genpdf собрал бы всю библиотеку заново, читая базу целиком.
+          # На обычном push это запрещено; нужен ручной запуск с force_pdf или списком gen_works.
+          HAVE=$(python3 -c "import json;print(len(json.load(open('dist/books/manifest.json'))))" 2>/dev/null || echo 0)
+          if [ "${HAVE:-0}" -lt 1 ] && [ -z "$GEN_WORKS" ] && [ "$GEN_FORCE" != "1" ]; then
+            echo "::error::Готовых PDF нет ни в кэше, ни на проде — полная пересборка на push запрещена. Запусти вручную: force_pdf=true."
+            exit 0
+          fi
           echo "== шрифты (деванагари для санскрита) =="
           # timeout: зависшее зеркало apt не должно съедать деплой (было 21 мин)
           timeout 120 sudo apt-get update -y >/dev/null 2>&1
@@ -152,6 +212,14 @@ jobs:
           ls -la dist/books 2>/dev/null | sed -n '1,60p' || echo "нет dist/books"
           for f in dist/books/*.pdf; do [ -f "$f" ] && echo "::warning::PDF $(basename "$f") $(du -h "$f" | cut -f1)"; done
           [ -f dist/books/manifest.json ] && echo "::warning::MANIFEST $(tr -d '\n' < dist/books/manifest.json | cut -c1-500)" || echo "::warning::нет manifest.json"
+      - name: Save pre-generated PDFs (только непустой результат и только после генерации)
+        if: ${{ hashFiles('apps/web/dist/books/*.pdf') != '' && !(github.event_name == 'push' && contains(github.event.head_commit.message, '[skip pdf]')) }}
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: apps/web/dist/books
+          key: pdf-books-v5-${{ hashFiles('apps/web/scripts/genpdf.mts', 'apps/web/src/books.ts', 'apps/web/src/pdfCover.ts') }}-${{ hashFiles('apps/web/dist/books/manifest.json') }}
+
       - name: Apply ADMIN_TOKEN secret (before deploy, so it persists into the deployed version)
         working-directory: apps/web
         env:

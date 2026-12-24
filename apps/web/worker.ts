@@ -3006,11 +3006,14 @@ export default {
     if (divReadM) {
       const work = divReadM[1];
       const divId = divReadM[2];
+      // ЗКН-Ф027 (инцидент 24.12.2026): глава читается по индексу главы. Унарный плюс у +v.work_id
+      // запрещает D1 идти по idx_verse_work(work_id, ordinal) — иначе ради одной главы
+      // просматривалась вся книга (замер: 11,6 тыс. строк на вызов, 6,2 млн за час).
       const vres = await env.DB.prepare(
         `SELECT v.id, v.ref, v.devanagari, v.translit, vt.translation, vt.purport
          FROM verses v
          LEFT JOIN verse_texts vt ON vt.verse_id = v.id AND vt.edition_id = ?1
-         WHERE v.work_id = ?2 AND v.division_id = ?3
+         WHERE v.division_id = ?3 AND +v.work_id = ?2
          ORDER BY v.ordinal`
       ).bind(`${work}-ru`, work, divId).all<{ id: string; ref: string; devanagari: string | null; translit: string | null; translation: string | null; purport: string | null }>();
       const tres = await env.DB.prepare(

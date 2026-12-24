@@ -186,15 +186,21 @@ booksRouter.get('/:work/chapters/:number/verses', async (c) => {
               WHERE t.verse_id = v.id AND COALESCE(t.translation,'') <> ''
             ) AS has_text
      FROM verses v
-     JOIN divisions d ON d.id = v.division_id
-     WHERE v.work_id = ? AND d.number = ?
-     ORDER BY v.ordinal`,
+     WHERE v.division_id IN (SELECT id FROM divisions WHERE work_id = ? AND number = ?)
+       AND +v.work_id = ?
+     ORDER BY v.ordinal, v.id`,
   )
-    .bind(work, number)
+    .bind(work, number, work)
     .all();
   return c.json({ verses: results ?? [] });
 });
 
+// ── ЗКН-Ф027: глава читается ПО ГЛАВЕ, а не по всей книге (инцидент 24.12.2026) ──
+// Раньше условие было `v.work_id = ? AND d.number = ?` с ORDER BY v.ordinal: живой D1 брал
+// индекс idx_verse_work(work_id, ordinal) и просматривал ВСЕ стихи книги ради одной главы
+// (замер: 9–12 тыс. строк на вызов). Пересборка PDF библиотеки стоила 4–5 млн строк и
+// выбила суточный предел. Теперь стихи находятся через главу (idx_verses_division), а унарный
+// плюс у `+v.work_id` запрещает планировщику идти по индексу книги.
 // GET /v1/books/:work/chapters/:number/read — все стихи главы со слоями (для непрерывного чтения)
 booksRouter.get('/:work/chapters/:number/read', async (c) => {
   const work = c.req.param('work');
@@ -203,24 +209,24 @@ booksRouter.get('/:work/chapters/:number/read', async (c) => {
   const versesRes = await c.env.DB.prepare(
     `SELECT v.id, v.ref, v.ordinal, v.devanagari, v.translit, vt.translation, vt.purport
      FROM verses v
-     JOIN divisions d ON d.id = v.division_id
      LEFT JOIN verse_texts vt ON vt.verse_id = v.id AND vt.edition_id = ?
-     WHERE v.work_id = ? AND d.number = ?
-     ORDER BY v.ordinal`,
+     WHERE v.division_id IN (SELECT id FROM divisions WHERE work_id = ? AND number = ?)
+       AND +v.work_id = ?
+     ORDER BY v.ordinal, v.id`,
   )
-    .bind(`${work}-ru`, work, number)
+    .bind(`${work}-ru`, work, number, work)
     .all();
   const verses = (versesRes.results as Row[]) ?? [];
 
   const tokRes = await c.env.DB.prepare(
     `SELECT t.verse_id, t.term, t.gloss
-     FROM verse_tokens t
-     JOIN verses v ON v.id = t.verse_id
-     JOIN divisions d ON d.id = v.division_id
-     WHERE v.work_id = ? AND d.number = ?
+     FROM verses v
+     JOIN verse_tokens t ON t.verse_id = v.id
+     WHERE v.division_id IN (SELECT id FROM divisions WHERE work_id = ? AND number = ?)
+       AND +v.work_id = ?
      ORDER BY t.verse_id, t.ordinal`,
   )
-    .bind(work, number)
+    .bind(work, number, work)
     .all();
   const byVerse: Record<string, { term: string; gloss: string | null }[]> = {};
   for (const t of (tokRes.results as Row[]) ?? []) {
