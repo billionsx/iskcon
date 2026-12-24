@@ -1,10 +1,10 @@
 {
- "measured_at": "2026-12-24T06Z",
+ "measured_at": "2026-12-24T10Z",
  "window_24h": {
-  "from": "2026-12-23T06:00:00Z",
-  "to": "2026-12-24T06:00:00Z",
-  "rowsRead": 11061878,
-  "rowsWritten": 41
+  "from": "2026-12-23T10:00:00Z",
+  "to": "2026-12-24T10:00:00Z",
+  "rowsRead": 13541022,
+  "rowsWritten": 64
  },
  "target": {
   "rowsRead": 500000,
@@ -16,11 +16,11 @@
  },
  "per_day_utc": {
   "2026-12-24": {
-   "rowsRead": 10327175,
-   "rowsWritten": 34,
-   "readQueries": 2621,
-   "writeQueries": 18,
-   "hours": 7
+   "rowsRead": 13539923,
+   "rowsWritten": 57,
+   "readQueries": 4328,
+   "writeQueries": 30,
+   "hours": 11
   },
   "2026-12-23": {
    "rowsRead": 734992,
@@ -30,286 +30,286 @@
    "hours": 24
   },
   "2026-12-22": {
-   "rowsRead": 899265,
+   "rowsRead": 165663,
    "rowsWritten": 7,
-   "readQueries": 1574,
+   "readQueries": 425,
    "writeQueries": 2,
-   "hours": 18
+   "hours": 14
   }
  },
  "top_queries": [
   {
-   "count": 535,
+   "count": 680,
    "dimensions": {
     "query": "SELECT v.id, v.ref, v.devanagari, v.translit, vt.translation, vt.purport\n         FROM verses v\n         LEFT JOIN verse_texts vt ON vt.verse_id = v.id AND vt.edition_id = ?1\n         WHERE v.work_id = ?2 AND v.division_id = ?3\n         ORDER BY v.ordinal"
    },
    "sum": {
-    "queryDurationMs": 6381.4610999999995,
-    "rowsRead": 6219457,
+    "queryDurationMs": 7712.0636,
+    "rowsRead": 7725506,
     "rowsWritten": 0
    }
   },
   {
-   "count": 245,
+   "count": 291,
    "dimensions": {
     "query": "SELECT v.id, v.ref, v.ordinal, v.devanagari, v.translit, vt.translation, vt.purport\n     FROM verses v\n     JOIN divisions d ON d.id = v.division_id\n     LEFT JOIN verse_texts vt ON vt.verse_id = v.id AND vt.edition_id = ?\n     WHERE v.work_id = ? AND d.number = ?\n     ORDER BY v.ordinal"
    },
    "sum": {
-    "queryDurationMs": 1176.2725,
-    "rowsRead": 2277520,
+    "queryDurationMs": 1427.1771,
+    "rowsRead": 2499306,
     "rowsWritten": 0
    }
   },
   {
-   "count": 411,
+   "count": 444,
    "dimensions": {
     "query": "SELECT t.verse_id, t.term, t.gloss\n     FROM verse_tokens t\n     JOIN verses v ON v.id = t.verse_id\n     JOIN divisions d ON d.id = v.division_id\n     WHERE v.work_id = ? AND d.number = ?\n     ORDER BY t.verse_id, t.ordinal"
    },
    "sum": {
-    "queryDurationMs": 727.5985,
-    "rowsRead": 1728975,
+    "queryDurationMs": 842.0779,
+    "rowsRead": 2045558,
     "rowsWritten": 0
    }
   },
   {
-   "count": 475,
+   "count": 857,
    "dimensions": {
     "query": "SELECT t.verse_id, t.term, t.gloss FROM verse_tokens t\n         JOIN verses v ON v.id = t.verse_id\n         WHERE v.division_id = ?1 ORDER BY t.verse_id, t.ordinal"
    },
    "sum": {
-    "queryDurationMs": 901.8139000000001,
-    "rowsRead": 611323,
+    "queryDurationMs": 1758.2258000000006,
+    "rowsRead": 1161753,
     "rowsWritten": 0
    }
   },
   {
-   "count": 36,
+   "count": 121,
    "dimensions": {
     "query": "SELECT d.id, d.number,\n            json_extract(d.title,'$.ru') AS title_ru,\n            json_extract(d.title,'$.en') AS title_en,\n            d.source_url,\n            COUNT(v.id) AS verses\n     FROM divisions d\n     LEFT JOIN verses v ON v.division_id = d.id\n     WHERE d.work_id = ?\n     GROUP BY d.id\n     ORDER BY CAST(d.number AS INTEGER)"
    },
    "sum": {
-    "queryDurationMs": 582.7688999999999,
-    "rowsRead": 245682,
+    "queryDurationMs": 1195.8861000000002,
+    "rowsRead": 377058,
     "rowsWritten": 0
    }
   },
   {
-   "count": 18,
+   "count": 428,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 412145 ORDER BY rowid LIMIT ?"
+    "query": "SELECT v.id, v.ref, v.devanagari, v.translit, vt.translation, vt.purport\n         FROM verses v\n         LEFT JOIN verse_texts vt ON vt.verse_id = v.id AND vt.edition_id = ?1\n         WHERE v.division_id = ?3 AND +v.work_id = ?2\n         ORDER BY v.ordinal"
    },
    "sum": {
-    "queryDurationMs": 75.4596,
-    "rowsRead": 14400,
+    "queryDurationMs": 879.6458,
+    "rowsRead": 45836,
     "rowsWritten": 0
    }
   },
   {
-   "count": 18,
+   "count": 5,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 401745 ORDER BY rowid LIMIT ?"
+    "query": "SELECT id, artist_slug, identifier, file, title, duration, msg_id FROM kirtan_tracks ORDER BY artist_slug, file"
    },
    "sum": {
-    "queryDurationMs": 98.46,
-    "rowsRead": 14400,
+    "queryDurationMs": 83.60770000000001,
+    "rowsRead": 10620,
     "rowsWritten": 0
    }
   },
   {
-   "count": 18,
+   "count": 10,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"entity_categories\" WHERE rowid > 814 ORDER BY rowid LIMIT ?"
+    "query": "SELECT COUNT(*) AS n FROM centers"
    },
    "sum": {
-    "queryDurationMs": 63.7092,
-    "rowsRead": 14400,
+    "queryDurationMs": 16.1628,
+    "rowsRead": 9590,
     "rowsWritten": 0
    }
   },
   {
-   "count": 18,
+   "count": 32,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 437745 ORDER BY rowid LIMIT ?"
+    "query": "SELECT d.id, d.parent_id, d.level, d.number,\n            json_extract(d.title,'$.ru') AS title_ru,\n            COUNT(v.id) AS verses\n     FROM divisions d\n     LEFT JOIN verses v ON v.division_id = d.id\n     WHERE d.work_id = ?\n     GROUP BY d.id\n     ORDER BY d.ordinal"
    },
    "sum": {
-    "queryDurationMs": 58.2084,
-    "rowsRead": 14400,
+    "queryDurationMs": 181.1796,
+    "rowsRead": 5503,
     "rowsWritten": 0
    }
   },
   {
-   "count": 18,
+   "count": 8,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 444945 ORDER BY rowid LIMIT ?"
+    "query": "SELECT tg_message_id AS mid, images_json AS imgs FROM darshan WHERE tg_message_id IN (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
    },
    "sum": {
-    "queryDurationMs": 120.9834,
-    "rowsRead": 14400,
+    "queryDurationMs": 86.1512,
+    "rowsRead": 2200,
     "rowsWritten": 0
    }
   },
   {
-   "count": 18,
+   "count": 1,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"content_blocks\" WHERE rowid > -1 ORDER BY rowid LIMIT ?"
+    "query": "SELECT d.id, d.number,\n                json_extract(d.title,'$.ru') AS title_ru,\n                json_extract(d.title,'$.en') AS title_en,\n                d.source_url,\n                COUNT(v.id) AS verses\n         FROM divisions d\n         LEFT JOIN verses v ON v.division_id = d.id\n         WHERE d.work_id = 'bg'\n         GROUP BY d.id\n         ORDER BY CAST(d.number AS INTEGER)"
    },
    "sum": {
-    "queryDurationMs": 96.165,
-    "rowsRead": 14400,
+    "queryDurationMs": 16.9166,
+    "rowsRead": 1369,
     "rowsWritten": 0
    }
   },
   {
-   "count": 18,
+   "count": 4,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 450545 ORDER BY rowid LIMIT ?"
+    "query": "SELECT COUNT(*) AS n FROM darshan"
    },
    "sum": {
-    "queryDurationMs": 82.5822,
-    "rowsRead": 14400,
+    "queryDurationMs": 3.258,
+    "rowsRead": 1100,
     "rowsWritten": 0
    }
   },
   {
-   "count": 15,
+   "count": 1074,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 477745 ORDER BY rowid LIMIT ?"
+    "query": "SELECT value FROM app_config WHERE key = 'shot_token' LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 93.94800000000001,
-    "rowsRead": 12000,
+    "queryDurationMs": 157.8433,
+    "rowsRead": 1074,
     "rowsWritten": 0
    }
   },
   {
-   "count": 15,
+   "count": 3,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 28199 ORDER BY rowid LIMIT ?"
+    "query": "SELECT slug, name, author_name, hero_image, category,\n            EXISTS(SELECT 1 FROM prayer_media m WHERE m.slug = prayers.slug AND m.kind = 'recording') AS has_rec\n       FROM prayers\n      WHERE is_section = 0 AND is_catalog = 0\n      ORDER BY (author_name IS NULL), length(text) ASC"
    },
    "sum": {
-    "queryDurationMs": 60.37949999999999,
-    "rowsRead": 12000,
+    "queryDurationMs": 172.1731,
+    "rowsRead": 998,
     "rowsWritten": 0
    }
   },
   {
-   "count": 15,
+   "count": 3,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 179056 ORDER BY rowid LIMIT ?"
+    "query": "SELECT slug, name, full, role, era, origin, bio, mono, accent, entity_id\n           FROM kirtan_artists ORDER BY sort"
    },
    "sum": {
-    "queryDurationMs": 55.021499999999996,
-    "rowsRead": 12000,
+    "queryDurationMs": 4.1381,
+    "rowsRead": 496,
     "rowsWritten": 0
    }
   },
   {
-   "count": 15,
+   "count": 1,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 147056 ORDER BY rowid LIMIT ?"
+    "query": "SELECT name, sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' ORDER BY name"
    },
    "sum": {
-    "queryDurationMs": 47.138999999999996,
-    "rowsRead": 12000,
+    "queryDurationMs": 0.6555,
+    "rowsRead": 361,
     "rowsWritten": 0
    }
   },
   {
-   "count": 15,
+   "count": 4,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_texts\" WHERE rowid > 7185 ORDER BY rowid LIMIT ?"
+    "query": "SELECT dhama_id, cluster_id, title, note FROM dhama_clusters ORDER BY dhama_id, sort"
    },
    "sum": {
-    "queryDurationMs": 151.15050000000002,
-    "rowsRead": 12000,
+    "queryDurationMs": 3.084,
+    "rowsRead": 280,
     "rowsWritten": 0
    }
   },
   {
-   "count": 12,
+   "count": 1,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 247856 ORDER BY rowid LIMIT ?"
+    "query": "SELECT name FROM sqlite_master WHERE type='index' AND tbl_name='notes';"
    },
    "sum": {
-    "queryDurationMs": 44.832,
-    "rowsRead": 9600,
+    "queryDurationMs": 0.3287,
+    "rowsRead": 266,
     "rowsWritten": 0
    }
   },
   {
-   "count": 12,
+   "count": 4,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 43856 ORDER BY rowid LIMIT ?"
+    "query": "SELECT post_id FROM feed_video"
    },
    "sum": {
-    "queryDurationMs": 92.4288,
-    "rowsRead": 9600,
+    "queryDurationMs": 4.5922,
+    "rowsRead": 208,
     "rowsWritten": 0
    }
   },
   {
-   "count": 12,
+   "count": 9,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 86256 ORDER BY rowid LIMIT ?"
+    "query": "SELECT slug, name, full, role, era, origin, bio, mono, accent, entity_id\n             FROM katha_speakers ORDER BY sort, name"
    },
    "sum": {
-    "queryDurationMs": 36.1668,
-    "rowsRead": 9600,
+    "queryDurationMs": 8.6761,
+    "rowsRead": 80,
     "rowsWritten": 0
    }
   },
   {
-   "count": 12,
+   "count": 81,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 90256 ORDER BY rowid LIMIT ?"
+    "query": "SELECT value FROM app_config WHERE key = ?1"
    },
    "sum": {
-    "queryDurationMs": 105.87480000000001,
-    "rowsRead": 9600,
+    "queryDurationMs": 38.972899999999996,
+    "rowsRead": 76,
     "rowsWritten": 0
    }
   },
   {
-   "count": 12,
+   "count": 2,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 301456 ORDER BY rowid LIMIT ?"
+    "query": "SELECT CAST(number AS INTEGER) AS n, json_extract(title,'$.ru') AS title_ru\n     FROM divisions WHERE work_id='bg' ORDER BY n"
    },
    "sum": {
-    "queryDurationMs": 47.5692,
-    "rowsRead": 9600,
+    "queryDurationMs": 0.484,
+    "rowsRead": 74,
     "rowsWritten": 0
    }
   },
   {
-   "count": 12,
+   "count": 6,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 348145 ORDER BY rowid LIMIT ?"
+    "query": "SELECT id, group_key, kind, title, subtitle, price, cover, weight_g, emblem, book_id FROM shop_products ORDER BY group_key, sort"
    },
    "sum": {
-    "queryDurationMs": 28.046400000000002,
-    "rowsRead": 9600,
+    "queryDurationMs": 2.3478,
+    "rowsRead": 54,
     "rowsWritten": 0
    }
   },
   {
-   "count": 12,
+   "count": 3,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 275345 ORDER BY rowid LIMIT ?"
+    "query": "SELECT post_id FROM feed_audio"
    },
    "sum": {
-    "queryDurationMs": 62.5116,
-    "rowsRead": 9600,
+    "queryDurationMs": 2.6857,
+    "rowsRead": 51,
     "rowsWritten": 0
    }
   },
   {
-   "count": 12,
+   "count": 50,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 189456 ORDER BY rowid LIMIT ?"
+    "query": "SELECT state FROM pipeline_state WHERE name='goswami-ingest'"
    },
    "sum": {
-    "queryDurationMs": 41.971199999999996,
-    "rowsRead": 9600,
+    "queryDurationMs": 36.957800000000006,
+    "rowsRead": 50,
     "rowsWritten": 0
    }
   }
@@ -317,13 +317,57 @@
  "hourly": [
   {
    "dimensions": {
+    "datetimeHour": "2026-12-24T10:00:00Z"
+   },
+   "sum": {
+    "readQueries": 1173,
+    "rowsRead": 664335,
+    "rowsWritten": 19,
+    "writeQueries": 10
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-24T09:00:00Z"
+   },
+   "sum": {
+    "readQueries": 28,
+    "rowsRead": 961,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-24T08:00:00Z"
+   },
+   "sum": {
+    "readQueries": 14,
+    "rowsRead": 415,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-24T07:00:00Z"
+   },
+   "sum": {
+    "readQueries": 13,
+    "rowsRead": 19,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
     "datetimeHour": "2026-12-24T06:00:00Z"
    },
    "sum": {
-    "readQueries": 1967,
-    "rowsRead": 10175362,
-    "rowsWritten": 17,
-    "writeQueries": 9
+    "readQueries": 2446,
+    "rowsRead": 12722380,
+    "rowsWritten": 21,
+    "writeQueries": 11
    }
   },
   {
@@ -808,50 +852,6 @@
     "rowsRead": 9,
     "rowsWritten": 2,
     "writeQueries": 1
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-22T09:00:00Z"
-   },
-   "sum": {
-    "readQueries": 20,
-    "rowsRead": 9,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-22T08:00:00Z"
-   },
-   "sum": {
-    "readQueries": 1090,
-    "rowsRead": 733478,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-22T07:00:00Z"
-   },
-   "sum": {
-    "readQueries": 20,
-    "rowsRead": 77,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-22T06:00:00Z"
-   },
-   "sum": {
-    "readQueries": 19,
-    "rowsRead": 38,
-    "rowsWritten": 0,
-    "writeQueries": 0
    }
   }
  ]
