@@ -2,6 +2,11 @@ name: Deploy API (Cloudflare Workers)
 
 on:
   workflow_dispatch:
+    inputs:
+      rebuild_fts:
+        description: "Пересобрать поисковый индекс стихов (тяжело: ~70 тыс. строк записи при суточном пределе 100 тыс.)"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -10,7 +15,8 @@ on:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    # Образ закреплён (аудит 24.12.2026, К6).
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -66,11 +72,34 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: bunx wrangler d1 execute iskcon-db --remote --file migrations/0009_darshan.sql
 
-      - name: Ensure search FTS index (idempotent rebuild)
+      # ── ПОИСКОВЫЙ ИНДЕКС СТИХОВ: НЕ ПЕРЕСОБИРАЕТСЯ НА КАЖДОМ ДЕПЛОЕ ──
+      # 0010_search_fts.sql делает DELETE всего индекса и INSERT всех стихов заново: ~70 тыс.
+      # строк записи при суточном пределе D1 в 100 тыс. Раньше шаг шёл на КАЖДОМ деплое API —
+      # два деплоя в сутки выбивают предел записи (вероятная причина падения шага Verify 01.09.2026;
+      # лог того запуска истёк, подтвердить нельзя).
+      # Теперь на push только сверка: сколько стихов в базе и сколько в индексе. Пересборка —
+      # вручную (workflow_dispatch, rebuild_fts=true), осознанно и не чаще раза в сутки.
+      - name: Search FTS index — сверка (пересборка только вручную)
         working-directory: apps/api
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: bunx wrangler d1 execute iskcon-db --remote --file migrations/0010_search_fts.sql
+          REBUILD: ${{ github.event.inputs.rebuild_fts || 'false' }}
+        run: |
+          set +e
+          OUT=$(bunx wrangler d1 execute iskcon-db --remote --json \
+            --command "SELECT (SELECT COUNT(*) FROM verses) AS verses, (SELECT COUNT(*) FROM verse_fts) AS fts;" 2>&1)
+          V=$(echo "$OUT" | grep -oE '"verses": *[0-9]+' | grep -oE '[0-9]+' | head -1)
+          F=$(echo "$OUT" | grep -oE '"fts": *[0-9]+' | grep -oE '[0-9]+' | head -1)
+          echo "::notice::стихов в базе: ${V:-?} · в поисковом индексе: ${F:-?}"
+          if [ "$REBUILD" = "true" ]; then
+            echo "::notice::пересборка индекса запрошена вручную"
+            bunx wrangler d1 execute iskcon-db --remote --file migrations/0010_search_fts.sql || exit 1
+          elif [ -z "$V" ] || [ -z "$F" ]; then
+            echo "::warning::сверка индекса не удалась (таблицы verse_fts нет или база не ответила) — индекс НЕ тронут"
+          elif [ "$V" != "$F" ]; then
+            echo "::warning::поисковый индекс отстаёт от базы ($F из $V) — нужна ручная пересборка: rebuild_fts=true"
+          fi
+          exit 0
 
       - name: Verify notes table is live in D1
         working-directory: apps/api
