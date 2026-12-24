@@ -195,16 +195,20 @@ def add_instagram(guests):
 
 
 def blocks_of(plan, guests):
+    """Раздел — ОДИН блок kind="guests": строки гостей с узкой лентой кадров (DhamaGuests.tsx).
+    Первая вёрстка (24.12.2026) ставила каждое видео отдельным блоком во всю ширину — основатель
+    справедливо назвал это вёрсткой студента."""
     base = "/media/" + PREFIX   # адрес наш; где лежит файл — решает воркер (переезд без правки страниц)
-    b = [("heading", "Гости Дхамы", None)]
+    gs = []
     for g in guests:
-        if not g["items"]: continue
-        b.append(("accent", f'{g["who"]} · {g["when"]}', None))
+        items = []
         for it in g["items"]:
-            if it["kind"] == "video": b.append(("video", base + it["file"], base + it["poster"] if it["poster"] else None))
-            elif it["kind"] == "audio": b.append(("audio", base + it["file"], None))
-            else: b.append(("image", None, base + it["file"]))
-    return b
+            row = {"kind": "image" if it["kind"] == "photo" else it["kind"], "src": base + it["file"]}
+            if it.get("poster"): row["poster"] = base + it["poster"]
+            if it.get("duration"): row["dur"] = it["duration"]
+            items.append(row)
+        if items: gs.append({"who": g["who"], "when": g["when"], "items": items})
+    return [("guests", json.dumps(gs, ensure_ascii=False), None)] if gs else []
 
 
 def collect_offline(plan):

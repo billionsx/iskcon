@@ -13,6 +13,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { AudioShowcaseCard } from "./AudioShowcaseCard";
+import { DhamaGuests, type Guest } from "./dhama/DhamaGuests";
 import { api } from "./api";
 import { useFavorite } from "./cardActions";
 import { BackIcon, HeartIcon, ShareIcon, MoreIcon, LinkIcon, TopIcon, type IconProps } from "./ui/icons";
@@ -319,6 +320,11 @@ export default function ContentDetailPage({ slug, onBack, onOpenContent, onOpenB
                       }
                       case "image":
                         return b.image ? <Figure key={i} src={b.image} /> : null;
+                      case "guests": {
+                        let gs: Guest[] = [];
+                        try { gs = JSON.parse(b.text || "[]") as Guest[]; } catch { gs = []; }
+                        return <DhamaGuests key={i} guests={gs} />;
+                      }
                       case "video":
                         return b.text ? (
                           <video key={i} src={b.text} poster={b.image || undefined} controls playsInline preload="none"
