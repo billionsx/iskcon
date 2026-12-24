@@ -25,7 +25,8 @@ permissions:
 
 jobs:
   reocr:
-    runs-on: ubuntu-latest
+    # Образ закреплён (аудит 24.12.2026, К6): на ubuntu-latest (26.04) сломался deploy-web.
+    runs-on: ubuntu-24.04
     timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4

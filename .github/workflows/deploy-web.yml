@@ -378,6 +378,21 @@ jobs:
           echo "::error::Если оба STALE — трафик не переведён на новую версию воркера."
           exit 1
 
+      # ── СТОРОЖ PDF КНИГ ──
+      # Шаг пре-генерации намеренно не блокирует деплой (continue-on-error). 24.12.2026 он
+      # из-за смены образа раннера молча не собрал ни одной книги: деплой был зелёным, а
+      # готовые PDF с прода исчезли. Сторож стоит ПОСЛЕ выкладки: сайт уже обновлён, но
+      # запуск краснеет, если прод не отдаёт манифест PDF или в нём нет книг.
+      - name: Сторож PDF книг (манифест на проде)
+        run: |
+          N=$(curl -s --max-time 30 "https://$SITE_HOST/books/manifest.json" \
+            | python3 -c "import sys,json; print(len(json.load(sys.stdin)))" 2>/dev/null || echo 0)
+          echo "::notice::книг в манифесте PDF на проде: $N"
+          if [ "${N:-0}" -lt 1 ]; then
+            echo "::error::Прод не отдаёт манифест PDF книг — пре-генерация не дала ни одной книги. Смотри шаг «Pre-generate book PDFs»."
+            exit 1
+          fi
+
       - name: Гейт наполненности локатора (ЗКН-Пл021)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
