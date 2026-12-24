@@ -12,6 +12,7 @@
  * Источник: GET /content/detail?slug=… → { blocks[], paragraphs[] (fallback) }.
  */
 import { useEffect, useRef, useState } from "react";
+import { AudioShowcaseCard } from "./AudioShowcaseCard";
 import { api } from "./api";
 import { useFavorite } from "./cardActions";
 import { BackIcon, HeartIcon, ShareIcon, MoreIcon, LinkIcon, TopIcon, type IconProps } from "./ui/icons";
@@ -318,6 +319,22 @@ export default function ContentDetailPage({ slug, onBack, onOpenContent, onOpenB
                       }
                       case "image":
                         return b.image ? <Figure key={i} src={b.image} /> : null;
+                      case "video":
+                        return b.text ? (
+                          <video key={i} src={b.text} poster={b.image || undefined} controls playsInline preload="none"
+                            style={{ display: "block", width: "100%", margin: "var(--space-5) 0 0", borderRadius: "var(--radius-lg)", background: "var(--color-fill-1)", boxShadow: "var(--shadow-card)" }} />
+                        ) : null;
+                      case "audio": {
+                        if (!b.text) return null;
+                        // Звук рисует один компонент — ВКЗ (ЗКН-Д015). Заголовок — ближайшая строка-подпись выше.
+                        let ttl = data.name;
+                        for (let j = i - 1; j >= 0; j--) { if (blocks[j].kind === "accent" && blocks[j].text) { ttl = blocks[j].text as string; break; } }
+                        return (
+                          <div key={i} style={{ margin: "var(--space-5) 0 0" }}>
+                            <AudioShowcaseCard src={b.text} title={ttl} presenter={data.name} kindLabel="Аудио" favKey={`content-audio:${b.text}`} favMeta={{ t: ttl, s: data.name }} />
+                          </div>
+                        );
+                      }
                       case "quote": {
                         const ref = next && next.kind === "sign" ? (next.ref ?? null) : null;
                         return <PullQuote key={i} text={b.text ?? ""} ref={ref} onPerson={onOpenContent} onBook={onOpenBook} onRef={onOpenRef} />;

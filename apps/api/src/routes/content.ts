@@ -326,11 +326,33 @@ contentRouter.get('/detail', async (c) => {
   const paragraphs = body.split('\n').map((s) => s.trim()).filter((s) => s.length > 0);
 
   // structured layout blocks (heading/accent/para/quote/sign/image) — реальная вёрстка iskcone
-  const { results: brows } = await c.env.DB.prepare(
+  let { results: brows } = await c.env.DB.prepare(
     `SELECT ord, kind, text, image FROM content_blocks WHERE slug = ? ORDER BY ord`,
   )
     .bind(slug)
     .all();
+  // Вёрстка перенесённых страниц записана под адресом старого сайта («/mahabhava», «/dasa/<имя>»,
+  // «/ru/<имя>»), а сама запись — под «-mahabhava», «-dasa-<имя>». Без этого моста страница
+  // открывалась пустой: имя и обложка. Кандидаты перечисляем явно — поиск идёт по первичному ключу.
+  if (!brows?.length && /^-[^-]/.test(slug)) {
+    const rest = slug.slice(1);
+    const cands = ['/' + rest, '/ru/' + rest];
+    for (let i = rest.indexOf('-'); i > 0 && cands.length < 12; i = rest.indexOf('-', i + 1)) {
+      cands.push('/' + rest.slice(0, i) + '/' + rest.slice(i + 1));
+    }
+    const hit = (await c.env.DB.prepare(
+      `SELECT slug FROM content_blocks WHERE slug IN (${cands.map(() => '?').join(',')}) LIMIT 1`,
+    )
+      .bind(...cands)
+      .first()) as Row | null;
+    if (hit?.slug) {
+      ({ results: brows } = await c.env.DB.prepare(
+        `SELECT ord, kind, text, image FROM content_blocks WHERE slug = ? ORDER BY ord`,
+      )
+        .bind(hit.slug as string)
+        .all());
+    }
+  }
   const blocks = ((brows as Row[]) ?? []).map((b) => {
     const kind = b.kind as string;
     if (kind === 'sign') {
