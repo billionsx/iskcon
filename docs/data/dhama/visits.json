@@ -1,7 +1,6 @@
 {
  "_": "Гости Mahābhāva Dhāma — только те, о ком в подписи поста @anudasa прямо сказано, что пришли в Дхаму. Источник и цитаты: docs/DHAMA_VISITORS.md. posts — номера постов t.me/anudasa (альбом берётся целиком).",
  "channel": "@anudasa",
- "ia_identifier": "mahabhava-dhama-guests",
  "page_slug": "/mahabhava",
  "guests": [
   {
@@ -200,5 +199,6 @@
     "DguXE8BRrnr"
    ]
   }
- ]
+ ],
+ "storage": "R2 mahabhava-media/guests → /media/guests/"
 }
