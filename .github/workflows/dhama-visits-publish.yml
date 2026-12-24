@@ -1,0 +1,29 @@
+name: dhama-visits-publish (раздел «Гости Дхамы» из уже перенесённого)
+
+# Ставит на страницу Дхамы всё, что уже лежит в своём хранилище, не дожидаясь конца переноса.
+# Telegram не трогает (состав постов — из выгрузки канала), поэтому идёт вне очереди Telegram-сессии.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q boto3
+      - name: Раздел на страницу
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: d5cbe19470dc38599873eabfe148e6d1
+          D1_DATABASE_ID: 6226aded-dd03-4e74-977f-9cd0b509e73d
+          PUBLISH_ONLY: "1"
+          PYTHONUNBUFFERED: "1"
+        run: python tools/dhama/visits_media.py

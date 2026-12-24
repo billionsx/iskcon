@@ -182,7 +182,7 @@ def add_instagram(guests):
             if not mi or mi.get("type") != "VIDEO" or not mi.get("url"): continue
             name, poster = f"ig-{code}.mp4", f"ig-{code}-poster.jpg"
             it = {"post": code, "kind": "video", "file": name, "poster": poster, "date": mi.get("date"), "duration": None, "from": "instagram"}
-            if not os.environ.get("DRY"):
+            if not os.environ.get("DRY") and not os.environ.get("DRY_IG"):
                 if name not in have:
                     if not fetch(mi["url"], DL / name): continue
                     put({name: str(DL / name)}); (DL / name).unlink(missing_ok=True); have.add(name)
@@ -207,9 +207,41 @@ def blocks_of(plan, guests):
     return b
 
 
+def collect_offline(plan):
+    """Без Telegram: состав постов и альбомов берём из готовой выгрузки канала, а на страницу ставим
+    то, что уже лежит в хранилище. Нужен, чтобы раздел появлялся по мере переноса, а не в самом конце."""
+    ms = json.loads((ROOT / "docs" / "data" / "dhama" / "telegram-anudasa.json").read_text(encoding="utf-8"))["messages"]
+    by = {m["id"]: m for m in ms}
+    out = []
+    for g in plan["guests"]:
+        items = []
+        for pid in g["posts"]:
+            head = by.get(pid)
+            if not head: continue
+            grp = [m for m in ms if head.get("grouped_id") and m.get("grouped_id") == head["grouped_id"]] or [head]
+            for m in sorted(grp, key=lambda x: x["id"]):
+                k = m.get("media")
+                if k not in EXT: continue
+                names = [f"anudasa-{m['id']}.{e}" for e in ([EXT[k]] if k != "audio" else ["mp3", "m4a", "ogg", "oga", "aac", "wav", "flac"])]
+                items.append({"post": m["id"], "kind": k, "names": names, "file": names[0],
+                              "poster": f"anudasa-{m['id']}-poster.jpg" if k == "video" else None,
+                              "date": (m.get("date") or "")[:10], "duration": int(m.get("duration") or 0) or None})
+        out.append({**g, "caption": "", "items": items})
+    return out
+
+
 def main():
     plan = json.loads(PLAN.read_text(encoding="utf-8"))
-    guests, upload = asyncio.run(collect(plan))
+    if os.environ.get("PUBLISH_ONLY"):
+        guests, upload = collect_offline(plan), {}
+        have = stored()
+        for g in guests:
+            for it in g["items"]:
+                it["file"] = next((n for n in it.pop("names") if n in have), it["file"])
+                if it["poster"] and it["poster"] not in have: it["poster"] = None
+        os.environ["DRY_IG"] = "1"
+    else:
+        guests, upload = asyncio.run(collect(plan))
     n = sum(len(g["items"]) for g in guests)
     print(f"::notice::гостей {len(guests)} · медиа {n} · к загрузке файлов {len(upload)}")
     if os.environ.get("DRY"):
@@ -218,6 +250,8 @@ def main():
     have = stored()
     for g in guests:  # на страницу идёт только то, что реально лежит в хранилище
         g["items"] = [it for it in g["items"] if it["file"] in have or it["file"] in upload]
+        for it in g["items"]:
+            if it.get("poster") and it["poster"] not in have: it["poster"] = None
     blocks = blocks_of(plan, guests)
     slug = plan["page_slug"]
     base = d1("SELECT COUNT(*) AS n FROM content_blocks WHERE slug = ? AND ord < ?", (slug, ORD0))[0]["n"]
