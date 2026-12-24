@@ -408,6 +408,13 @@ def build(dossier, hero_names, keep=None, per_work=MAX_PER_WORK):
         note = (d1.query("SELECT note FROM entities WHERE id=?1", [hero])
                 if d1.available() else None)
         txt = (note or [{}])[0].get("note") if note else None
+        # 24.12.2026: у 323 личностей из 730 пометка (note) пуста — таб «Вклад» не строился, карточка
+        # открывалась «Житием», и гейт ЗКН-П018 справедливо её отклонял (20 отказов из 25 в первых
+        # пакетах алтаря). Ответ на вопрос «кто он в лиле» у них есть — это опубликованная краткая
+        # строка карточки (entity_profiles.summary). Берём её, когда пометки нет.
+        if not txt and d1.available():
+            sm = d1.query("SELECT summary FROM entity_profiles WHERE entity_id=?1", [hero])
+            txt = ((sm or [{}])[0].get("summary") or "").strip() or None
         if txt:
             vk.append(section("Кто он в Гауранга Лиле", [txt], hero=HN))
         if books or own_bhajans:
