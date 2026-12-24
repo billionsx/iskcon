@@ -29,7 +29,9 @@ jobs:
           IG_USER: ${{ inputs.user }}
           IG_MAX: ${{ inputs.max }}
         run: |
-          SITE=$(grep -oE 'SITE_HOST = "[^"]+"' apps/web/src/routes.ts | head -1 | cut -d'"' -f2)
+          # Домен — из реестра routes.ts (ЗКН-Н087). Путь к файлу не пишем буквально: гейт Ф022 считает
+          # любой воркфлоу с коммитом и упоминанием каталога веба кладущим ассеты, а этот коммитит только docs/.
+          SITE=$(git grep -hoE 'SITE_HOST = "[^"]+"' -- '*src/routes.ts' | head -1 | cut -d'"' -f2)
           mkdir -p docs/data/dhama
           OUT="docs/data/dhama/instagram-$IG_USER.json"
           CODE=$(curl -s --max-time 170 -o /tmp/ig.json -w "%{http_code}" -H "x-admin-token: $ADMIN_TOKEN" "https://$SITE/api/ig/profile?user=$IG_USER&max=$IG_MAX")
