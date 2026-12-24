@@ -207,9 +207,9 @@ export function HeaderTicker({ onHome, onOpenPath }: { onHome?: () => void; onOp
   const renderSlot = (s: Slot, isActive: boolean) => {
     if (s.kind === "logo") {
       return (
-        <button type="button" aria-label="ISKCON ONE LOVE" onClick={onHome}
+        <button type="button" aria-label="Mahābhāva Dhāma" onClick={onHome}
           style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", width: "100%", padding: 0, background: "none", border: "none", cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>
-          <span style={WORDMARK_STYLE}>ISKCON ONE LOVE</span>
+          <span style={WORDMARK_STYLE}>MAHĀBHĀVA DHĀMA</span>
         </button>
       );
     }
