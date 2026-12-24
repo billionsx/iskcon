@@ -30,7 +30,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q -r tools/tg-archive/requirements.txt
-      - run: ffmpeg -version >/dev/null 2>&1 || (sudo apt-get update -qq && sudo timeout 300 apt-get install -y -qq ffmpeg)
+      # ffmpeg — готовой сборкой из pip: установка через apt на раннере 24.12.2026 висела дольше 5 минут.
+      - name: ffmpeg
+        run: |
+          ffmpeg -version >/dev/null 2>&1 && exit 0
+          pip install -q imageio-ffmpeg
+          sudo ln -sf "$(python -c 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+          ffmpeg -version | head -1
       - name: Перенос
         env:
           TG_API_ID: ${{ secrets.TG_API_ID }}
