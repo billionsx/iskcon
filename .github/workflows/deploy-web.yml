@@ -24,7 +24,10 @@ permissions:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    # Образ закреплён. 24.12.2026 ubuntu-latest переехал на 26.04: Playwright не ставит
+    # туда Chromium (PDF книг не собрались вовсе), а установка шрифтов висела 21 минуту.
+    # Поднимать версию только вместе с проверкой шага пре-генерации PDF.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -134,9 +137,10 @@ jobs:
         run: |
           set +e
           echo "== шрифты (деванагари для санскрита) =="
-          sudo apt-get update -y >/dev/null 2>&1
-          sudo apt-get install -y --no-install-recommends fonts-noto-core fonts-noto-devanagari fonts-noto-cjk fonts-noto-color-emoji >/dev/null 2>&1 \
-            || sudo apt-get install -y fonts-noto >/dev/null 2>&1 || true
+          # timeout: зависшее зеркало apt не должно съедать деплой (было 21 мин)
+          timeout 120 sudo apt-get update -y >/dev/null 2>&1
+          timeout 300 sudo apt-get install -y --no-install-recommends fonts-noto-core fonts-noto-devanagari fonts-noto-cjk fonts-noto-color-emoji >/dev/null 2>&1 \
+            || timeout 300 sudo apt-get install -y fonts-noto >/dev/null 2>&1 || true
           echo "== книжный шрифт обложки (Gentium Book Plus: кириллица + IAST) =="
           mkdir -p ~/.fonts && cp fonts/*.ttf ~/.fonts/ 2>/dev/null && fc-cache -f >/dev/null 2>&1 || true
           echo "::warning::FONTS $(fc-list | grep -ci gentium) gentium faces installed"

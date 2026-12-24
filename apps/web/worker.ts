@@ -16,7 +16,7 @@ import { ROUTES, url, SITE_HOST, MAIL_HOST, API_ORIGIN, isServiceHost } from "./
 import { readingApi } from "./src/reading/server";
 import { downloaderApi } from "./src/downloader/server";
 import { storiesSyncApi } from "./src/stories/server";
-import { BOOKS, BOOK_ABOUT, bookShareTitle, bookShareImage, bookFullTitle, type BookData } from "./src/books";
+import { BOOKS, BOOK_ABOUT, bookShareTitle, bookShareImage, bookFullTitle, bookWork, type BookData } from "./src/books";
 import { albumById as kirtanAlbumById, artistBySlug as kirtanArtistBySlug } from "./src/kirtans";
 import { coverHtml } from "./src/pdfCover";
 import { PDF_CACHE_REV } from "./src/pdfRev";
@@ -529,17 +529,38 @@ interface OG { title: string; description: string; image: string; url: string; }
 
 /** Derive share metadata from the route. Books come straight from books.ts (single source);
  *  every other page falls back to the graphite ISKCON lockup on white. */
+/** Превью разделов: первый сегмент адреса → имя раздела и одна строка о нём.
+ *  Адреса берутся из реестра ROUTES, а не строками (ЗКН-Н020). */
+const OG_SECTIONS: Record<string, [string, string]> = {
+  [ROUTES.books()]: ["Книги", "Книги Шрилы Прабхупады и ачарьев: читайте и слушайте."],
+  [ROUTES.katha()]: ["Катха", "Лекции и катха вайшнавов: слушайте по голосам и циклам."],
+  [ROUTES.kirtans()]: ["Киртаны", "Киртаны вайшнавов: слушайте по исполнителям и альбомам."],
+  [ROUTES.bhajans()]: ["Бхаджаны", "Молитвы ачарьев: текст, перевод и запись."],
+  [ROUTES.hero()]: ["Личности", "Ачарьи, спутники Господа и вайшнавы: жизнь, наследие и связи."],
+  [ROUTES.dhama()]: ["Святые дхамы", "Святые места Враджа, Навадвипы и Пури."],
+  [ROUTES.prasad()]: ["Прасад", "Рецепты для предложения Господу."],
+  [ROUTES.calendar()]: ["Календарь", "Вайшнавский календарь: экадаши и праздники."],
+  [ROUTES.darshan()]: ["Даршан", "Ежедневный даршан Божеств."],
+  [ROUTES.iskcon()]: ["ИСККОН", "Храмы, центры и рестораны ИСККОН по всему миру."],
+};
+const OG_BRAND = "ISKCON ONE LOVE. ИСККОН.";
+
+/** Derive share metadata from the route. Books come straight from books.ts (single source);
+ *  sections get their own title; every other page falls back to the default lockup. */
 function ogFor(url: URL): OG {
   const origin = url.origin;
   const pageUrl = origin + url.pathname;
-  const m = url.pathname.match(/^\/book\/([^/]+)(?:\/.*)?$/);
-  if (m) {
-    const b = BOOKS[m[1]];
-    if (b) return { title: bookShareTitle(b), description: b.description, image: origin + bookShareImage(b), url: pageUrl };
-  }
+  const segs = url.pathname.split("/").filter(Boolean);
+  // Книга: канонический адрес — слаг в КОРНЕ (/bhagavad-gita/…); /book/<id> — прежний.
+  // Раньше узнавался только прежний, и после переезда книг в корень их превью
+  // стало общим (аудит 24.12.2026, В2).
+  const bookKey = segs[0] === "book" ? segs[1] : segs[0] ? bookWork(segs[0]) : null;
+  const b = bookKey ? BOOKS[bookKey] : undefined;
+  if (b) return { title: bookShareTitle(b), description: b.description, image: origin + bookShareImage(b), url: pageUrl };
+  const sec = segs[0] ? OG_SECTIONS["/" + segs[0]] : undefined;
   return {
-    title: "ISKCON ONE LOVE. ИСККОН.",
-    description: "Священные тексты в сознании Кришны: читайте, слушайте и делитесь.",
+    title: sec ? `${sec[0]}. ${OG_BRAND}` : OG_BRAND,
+    description: sec ? sec[1] : "Священные тексты в сознании Кришны: читайте, слушайте и делитесь.",
     image: origin + "/og-default.png",
     url: pageUrl,
   };
