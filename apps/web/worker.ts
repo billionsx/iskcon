@@ -38,6 +38,8 @@ interface Env {
   DB: D1Database;
   // Cloudflare Browser Rendering — серверный рендер PDF (headless Chrome)
   BROWSER: Fetcher;
+  // Своё хранилище медиа (R2): /media/<ключ>
+  MEDIA?: R2Bucket;
   // Секрет для CRM-загрузчика: wrangler secret put ADMIN_TOKEN
   ADMIN_TOKEN?: string;
   // Загрузчик аудио (/api/downloader/*): GitHub-токен для запуска tg-archive.yml.
@@ -1471,6 +1473,38 @@ async function kirtanManifest(env: Env, origin: string, albumId: string): Promis
   return json({ book: albumId, kind: "kirtan", modes: { plain: { identifier: album.archive, tracks } } });
 }
 
+// Файл из своего хранилища R2: /media/<ключ>. Range — чтобы видео и звук перематывались.
+const MEDIA_CT: Record<string, string> = {
+  mp4: "video/mp4", webm: "video/webm", mov: "video/quicktime", m4v: "video/mp4",
+  mp3: "audio/mpeg", m4a: "audio/mp4", ogg: "audio/ogg", oga: "audio/ogg", aac: "audio/aac", wav: "audio/wav", flac: "audio/flac",
+  jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", avif: "image/avif", gif: "image/gif",
+};
+async function serveMedia(request: Request, env: Env, key: string): Promise<Response> {
+  if (!env.MEDIA) return new Response("media storage not bound", { status: 503 });
+  if (request.method !== "GET" && request.method !== "HEAD") return new Response("method not allowed", { status: 405 });
+  let obj: R2ObjectBody | R2Object | null;
+  try {
+    obj = request.method === "HEAD" ? await env.MEDIA.head(key) : await env.MEDIA.get(key, { range: request.headers });
+  } catch {
+    return new Response("range not satisfiable", { status: 416 });
+  }
+  if (!obj) return new Response("not found", { status: 404, headers: { "Cache-Control": "no-store" } });
+  const h = new Headers();
+  const ext = (key.split(".").pop() || "").toLowerCase();
+  h.set("Content-Type", obj.httpMetadata?.contentType || MEDIA_CT[ext] || "application/octet-stream");
+  h.set("ETag", obj.httpEtag);
+  h.set("Accept-Ranges", "bytes");
+  h.set("Cache-Control", "public, max-age=31536000, immutable");
+  const r = obj.range as { offset?: number; length?: number } | undefined;
+  const partial = !!request.headers.get("range") && !!r && typeof r.offset === "number";
+  const start = partial ? (r!.offset as number) : 0;
+  const len = partial ? (r!.length ?? obj.size - start) : obj.size;
+  h.set("Content-Length", String(len));
+  if (partial) h.set("Content-Range", `bytes ${start}-${start + len - 1}/${obj.size}`);
+  const body = "body" in obj ? (obj as R2ObjectBody).body : null;
+  return new Response(body, { status: partial ? 206 : 200, headers: h });
+}
+
 // Stream one file from IA, forwarding Range (for seeking) and stamping an immutable cache.
 async function serveAudio(request: Request, identifier: string, filename: string): Promise<Response> {
   // Имя из пути приходит percent-кодированным. encodeURI поверх него удваивал бы
@@ -2561,6 +2595,10 @@ export default {
     if (igImgM) return serveIgImg(env, igImgM[1], igImgM[2], Number(igImgM[3]));
     if (url.pathname === "/api/ig/run") return igRun(env, url);
     if (url.pathname === "/api/ig/profile") return igProfileDump(env, request, url);
+
+    // ── Своё хранилище: /media/<папка>/<файл> → R2 ──
+    const mediaM = url.pathname.match(/^\/media\/([a-z0-9][a-z0-9._-]*(?:\/[a-z0-9][a-z0-9._-]*)*\.(?:mp4|webm|mov|m4v|mp3|m4a|ogg|oga|aac|wav|flac|jpe?g|png|webp|avif|gif))$/i);
+    if (mediaM) return serveMedia(request, env, mediaM[1]);
 
     // ── Audio proxy: /audio/<ia-identifier>/<file>.mp3 → streamed from Internet Archive ──
     const audioM = url.pathname.match(/^\/audio\/([a-z0-9][a-z0-9._-]*)\/(.+\.(?:mp3|m4a|mp4|aac|ogg|oga|wav|flac))$/i);
