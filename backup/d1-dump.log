@@ -1,0 +1,30 @@
+таблиц всего: 95; пропускаем FTS: ['katha_fts', 'katha_fts_config', 'katha_fts_data', 'katha_fts_docsize', 'katha_fts_idx', 'verse_fts', 'verse_fts_config', 'verse_fts_content', 'verse_fts_data', 'verse_fts_docsize', 'verse_fts_idx']
+  ! HTTP 400 {"messages":[],"result":[],"success":false,"errors":[{"code":7500,"message":"Your account has exceeded D1's free tier daily row read limit. Upgrade to a paid plan or wait until tomorrow (midnight UTC) to continue. See https://developers.cloudflare.com/d1/platform/limits/ for more details."}]}
+  ! HTTP 400 {"messages":[],"result":[],"success":false,"errors":[{"code":7500,"message":"Your account has exceeded D1's free tier daily row read limit. Upgrade to a paid plan or wait until tomorrow (midnight UTC) to continue. See https://developers.cloudflare.com/d1/platform/limits/ for more details."}]}
+  ! HTTP 400 {"messages":[],"result":[],"success":false,"errors":[{"code":7500,"message":"Your account has exceeded D1's free tier daily row read limit. Upgrade to a paid plan or wait until tomorrow (midnight UTC) to continue. See https://developers.cloudflare.com/d1/platform/limits/ for more details."}]}
+  ! HTTP 400 {"messages":[],"result":[],"success":false,"errors":[{"code":7500,"message":"Your account has exceeded D1's free tier daily row read limit. Upgrade to a paid plan or wait until tomorrow (midnight UTC) to continue. See https://developers.cloudflare.com/d1/platform/limits/ for more details."}]}
+  app_config: WITHOUT ROWID — обход через OFFSET
+  ! HTTP 400 {"messages":[],"result":[],"success":false,"errors":[{"code":7500,"message":"Your account has exceeded D1's free tier daily row read limit. Upgrade to a paid plan or wait until tomorrow (midnight UTC) to continue. See https://developers.cloudflare.com/d1/platform/limits/ for more details."}]}
+  ! HTTP 400 {"messages":[],"result":[],"success":false,"errors":[{"code":7500,"message":"Your account has exceeded D1's free tier daily row read limit. Upgrade to a paid plan or wait until tomorrow (midnight UTC) to continue. See https://developers.cloudflare.com/d1/platform/limits/ for more details."}]}
+  ! HTTP 400 {"messages":[],"result":[],"success":false,"errors":[{"code":7500,"message":"Your account has exceeded D1's free tier daily row read limit. Upgrade to a paid plan or wait until tomorrow (midnight UTC) to continue. See https://developers.cloudflare.com/d1/platform/limits/ for more details."}]}
+  ! HTTP 400 {"messages":[],"result":[],"success":false,"errors":[{"code":7500,"message":"Your account has exceeded D1's free tier daily row read limit. Upgrade to a paid plan or wait until tomorrow (midnight UTC) to continue. See https://developers.cloudflare.com/d1/platform/limits/ for more details."}]}
+Traceback (most recent call last):
+  File "<stdin>", line 88, in <module>
+  File "<stdin>", line 14, in q
+  File "/usr/lib/python3.14/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 493, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 400: Bad Request
+rc=1
