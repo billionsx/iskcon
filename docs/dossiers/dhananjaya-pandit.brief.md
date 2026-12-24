@@ -1,0 +1,206 @@
+# Бриф куратора · dhananjaya-pandit
+
+Материал, который конвейер НЕ внёс в книгу автоматически.
+Он не выброшен (ЗКН-П009) — он ждёт решения человека.
+
+## Пустые упоминания — имя есть, факта нет: 165
+
+ЗКН-П016: факт, который не даёт ни события, ни труда, ни учения, ни славы,
+ни связи, в книгу о личности не входит. Он здесь — реши сам.
+
+- **ЧЧ Ади 11.31** — Шестнадцатым по счету слугой Нитьянанды Прабху был Дхананджая Пандит. Он был очень дорог Нитьянанде. В высшей степени отрешенный, он всегда был поглощ
+- **ЧЧ Антья 6.62** — Там также были Дхананджая, Джагадиша, Парамешвара дас, Махеша, Гауридас и Хода Кришнадас. | 
+- **ПЛ 1.30.263** — Дхананджая: Я пытался массировать голову Прабхупады и параллельно с этим смотреть передачу. Вдруг, в тот момент, когда из корабля вышли люди, Прабхупа
+- **ПЛ 1.30.268** — Дхананджая: Прабхупада снова велел мне выйти вперед. Я обошел его и присел. Я думал, он хочет, чтобы я помассировал его спереди. Но он опять взялся за
+- **ЧМ Мадхья 1.21** — Преданные собирались вокруг Господа Гаурачандры и забывались от питья нектара премы. Вся их жизнь была этим нектаром, подобно птицам чакора, которые о
+- **БР 1.21** — All glories to Sri Gadadhara Pandita Gosvami who was the greatest inheritor of the Power of Mahaprabhu and whose devotional qualities overflowed their
+- **БР 1.22** — All glories to Srivasa Pandita who was the greatest of all the devotees and whose devotional character was unobtainable even by the Gods.21 | 
+- **БР 1.26** — All glories to Gadadhara Dasa Pandita, Jagadisa and Kashishwara.25 | 
+- **БР 1.34** — All glories to Kanu, Dhananjaya, Vijaya, Ramai, Sri Subuddhi Misra and Sri Jiva Gosvami.33 | 
+- **БР 1.174** — Srivasa Pandita always admired Sri Pandita Gadadhara and considered him more dear than his own life.  171 | 
+- **БР 1.176** — Nor could they grasp what sort of love prevailed between Pandita Sri Gadadhara and Dasa Gadadhara.173 | 
+- **БР 1.204** — Lokanatha, Bhugarva, Pandita Kasiwara, Sri Paramananda and the other devotees all showered thier love on Gopala Bhatta.202-203 | 
+- **БР 1.369** — Hrdaya Caitanya belonged to the branch of Gauridasa Pandita and was a devout follower of Krsna Caitanya and NItya nanda.368 | 
+- **БР 1.430** — Sri Jahnavi devi, the daughter of Swrya Pandita and the wife of Sri Nityananda, was adored by the whole world.430 | 
+- **БР 1.442** — As a scholar of Bhagavat and other scriptures views of Pandits on the subjects of Sankhya, Mimansaka and others.443 | 
+- **БР 1.517** — Sri Pandita Gadadhara and others were empowered by Prabhu Himself, also helped the people very kindly to obtain devotion to Krsna. 521 | 
+- **БР 1.709** — As he wondered, Sri Jiva saw many Vaisnavas who were happy to meet him and took him directly to the cottage of Srivasa Pandita where Nityananda Prabhu
+- **БР 1.777** — The news of the worldly disappearance of Pandita Gosvami | 
+- **БР 1.778** — Before he could reach Yajapura he came to know that Gadadhara Pandita Gosvami had disappeared from the world.871 | 
+- **БР 1.780** — Pandita Gosvami consoled him very much through a dream and advised him to go to Gaudadesa again.873 | 
+- **БР 2.3** — All glories to Gadadhara Pandita, Srivasa, Sri Svarupa, Vakreswara and Haridasa.3 | 
+- **БР 2.5** — All glories to Pundarika Vidyanidhi, Sri Jagadananda Pandita and Sanjaya.5 | 
+- **БР 2.8** — All glories to Sri Vasu Ghosh, Gauridasa, Dhananjaya, Banamali and Sri Garuda Mahasaya.8 | 
+- **БР 2.47** — "Nimai Pandita of Nadia, who is an incarnation of God--a beautiful looking man, as effulgent as the Sun--left his house and went to Kantakanagara.  He
+- **БР 2.166** — By chance a world renowned scholar paid a visit to Navadvipa.  He advertised himself as the representative of Sri Sarasvati devi by whose mercy he had
+- **БР 2.167** — The scholar had heard of the academic fame of Nimai Pandita but seeing that Nimai was merely a boy he did not consider him a competitor.  Nevertheless
+- **БР 2.169** — Mahaprabhu went to Gaya with many followers and returned from Gaya as a transformed person.  With the aim of teaching  entire mankind.  He began to de
+- **БР 2.170** — The people of Nadia had never identified Nimai as the Supreme Lord.  He gave his blessings to Srivasa and other devotees and they gradually came to un
+- **БР 2.175** — Some inferior students laughed at Nimai Pandita because he had delivered those two notorious brothers.  They always tried to criticise Nimai and find 
+- **БР 2.209** — In the book Sri Sadana Dipika written by Sri Radha Krsna Gosvami, the disciple of Sri Haridasa Pandita GOsvami of Vraja, the details of the above ment
+- **БР 2.225** — The service of Sri Gopinatha by Paramananda and Madhu Pandita | 
+- **БР 2.226** — Who can understand how Prabhu revealed himself to his devotees?  Paramananda Bhattacarya and Sri Madhu Pandita were two great devotees whose deep devo
+- **БР 2.227** — When Madhu Pandit saw Madan Mohan he fell at the feet of the Lord, lying flat on the ground.  Suddenly the Lord appeared before them and Madhu Pandita
+- **БР 3.1** — All glories to Sri Gaura Sundara, Nityananda Avadhuta-Haladhara, Advaita Iswara, the Lord of Santipura and Gaura's favorite Sri Pandita Gadadhara.1-2 
+- **БР 3.2** — All glories to Pandita Thakura Srinivasa, the Hari namamrtamagna Haridasa, Sri Svarupa Damodara and Sri Murari Gupta.3-4 | 
+- **БР 3.3** — All glories to Vasudeva Sarvbhauma Mahasaya, Rai Ramananda, the abode of love, Gouridasa, Sri Pandita Vakreswara, narahari, Sri Mukunda and Kashiswara
+- **БР 3.4** — All glories to Jagadisha, Gauridasa, Dhananjaya, Sanatana, Rupa, Jiva, Gopala, Bhujarva, Lokenatha and Raghunatha Bhatta. 7-8 | 
+- **БР 3.12** — Srinivasa was anxious to go to Nilacala.  He worried whether or not he would get the association of Prabhu, whether the associates of Prabhu would fav
+- **БР 3.36** — In his sleep Srinivasa dreamed that Prabhu Sri gauranga surrounded by his asscoiates looked like Purandara, the king of the demigods, sitting with his
+- **БР 3.41** — Sri Pandita Gosvami was sitting alone in a solitary place. His mental state was beyond description.  His moon-like face and beautiful body had grown p
+- **БР 3.42** — Gadadhara eagerly embraced Srinivasa and they cried madly in utter misery, soaking each other with tears.  Although Gadadhara was in a wretched state 
+- **БР 3.45** — Srinivas fell at the feet of Vakreswara Pandita who most affectionately embraced the boy.  He said, "It is good that you have come, my dear son.  Maha
+- **БР 3.67** — For a second time Srinivasa went to the house of Pandita Gosvami who permitted him to eat mahaprasad.  Srinivasa became emotional and began to cry.  H
+- **БР 3.71** — Meeting Srinivasa, Thakura Narahari embraced him affectionately and began to cry.  He asked Srinivas about the condition of the companions of Mahaprab
+- **БР 3.73** — Srinivasa asked them eagerly whether there was any news of Sri Gosvami but they not answer.  After a long time they could only say that Sri Pandita Go
+- **БР 4.64** — Sri Murari Gupta, Srivasa Pandita, Damodara, Sanjay, Vijay, Suklambhara Brahmacari, Gadadhara Dasa, and others who were dear associates of Mahaprabhu,
+- **БР 4.100** — Devotees like Surya Dasa, Pandita Gauri Dasa, Mahesh Pandita and others bestowed their mercy upon him.91 | 
+- **БР 4.185** — The wise Srinivasa attracted the hearts of all people of Ekchakra when he visited the house of Harai Pandita the father of Nityananda Prabhu.167 | 
+- **БР 4.238** — "My dear Sanatana my dear Rupa Raghunatha Bhatta, Sri Kasiswar Pandita you were the ocean of devotional qualities," he shouted. | 
+- **БР 4.303** — The affection of Sri Krsna Pandita for Srinivasa | 
+- **БР 4.304** — Sri Caitanya Mahaprabhu's associate Krsna Pandita, was very glad to meet Srinivasa.272 | 
+- **БР 4.307** — Who can describe the affection that Sri Krsna Pandita showed for Srinivasa.  He announced Srinivasa's arrival to everyone.275 | 
+- **БР 4.403** — Paranadana Puri and Sri Madhu Pandita became very happy to meet Srinivasa.363 | 
+- **БР 5.2** — Glory to Sri Pandita Gadadhara the mine of love.  Glory to Srivasa Panditathe friend of the poor.  Glory to all the devotees of Sri Mahaprabhu. | 
+- **БР 5.10** — From time to time Raghava Pandita would visit the holy places in Vrndavana and at other times he stayed with Sri Dasa Gosvami.  Sometimes both of them
+- **БР 5.51** — Explaining the glory of Mathura through these Puranic references, Raghava Pandita could not check his emotions.  After finishing the required morning 
+- **БР 5.52** — Sri Raghava Pandita said to Srinivasa, "Gaura Candra used to dance here in ecstasy.  Numerous people came to observe his dancing, and they all became 
+- **БР 5.53** — "A wise person once told them that Advaita Gosvami stayed in Mathura during his pilgrimage because of the beauty here," said Raghava Pandita.  "At tha
+- **БР 5.106** — Raghava Pandita, Srinivasa and Narottama then took darshan of Kesava's beautiful dvadasavanans which are auspicious, which removes sins, which bestows
+- **БР 5.114** — Sri Raghava Pandita pointed out to Srinivasa that there was another holy place named Daliha.  That name has been given by Vajranva and became famous a
+
+## Кандидаты (голое имя — нужен взгляд куратора): 142
+
+- **БГ 1.15** · `k1-books-app` — Господь Кришна затрубил в Свою раковину Панчаджанью, а Арджуна — в свою, Девадатту; ненасытный Бхима, славный своими богатырскими подвигами, затрубил в свою огромную рако
+- **БГ 2.49** · `k1-books-app` — О Дхананджая, силой преданного служения отбрось всю порочную деятельность и в таком умонастроении вручи себя Господу. Только скупцы стремятся к плодам своего труда. | Тот
+- **БГ 9.9** · `k1-books-app` — О Дхананджая, все это никак не связывает Меня. Находясь в стороне от этой материальной деятельности, Я остаюсь как бы непричастным к ней. | Из этих слов вовсе не следует,
+- **БГ 10.37** · `k1-books-app` — Из потомков Вришни Я Ва̄судева, а из Пандавов — Арджуна. Среди мудрецов Я Вьяса, а среди великих мыслителей — Ушана. | Кришна — это изначальная Верховная Личность Бога, а
+- **ЧЧ Антья 6.63** · `k1-books-app` — Уддхарана Датта Тхакур и многие другие ближайшие спутники Господа Нитьянанды также сидели вместе с Ним на возвышении. Никому не под силу перечислить их всех. | Шрила Бхак
+- **ШБ 3.6.7** · `k1-books-app` — Совокупная энергия махат-таттвы, принявшая форму гигантской вират-рупы, сама разделила Себя на сознание живых существ, жизнедеятельность и самоотождествление, которые в с
+- **ШБ 3.6.9** · `k1-books-app` — Гигантская вселенская форма представлена в трех, десяти и одном аспекте: Она — тело, ум и чувства, Она — сила, управляющая движением десяти видов жизненной энергии, и Она
+- **ШБ 5.24.31** · `k1-books-app` — А ниже Расаталы находится еще одна планетная система — Патала, или Нагалока, тоже населенная демонами в облике змеев. Нагалокой правят змеи Шанкха, Кулика, Махашанкха, Шв
+- **ШБ 6.3.12** · `k1-books-app` — Ямараджа сказал: О мои верные слуги, вы думаете, что я — Всевышний, но на самом деле это не так. Есть один верховный властелин, который превосходит и меня, и Индру, и Чан
+- **ШБ 7.15.42** · `k1-books-app` — Десять потоков жизненного воздуха в теле сравнивают со спицами колес колесницы, а верх и низ колеса называют религией и безбожием. Живое существо, отождествляющее себя с 
+- **ШБ 12.11.39** · `k1-books-app` — Месяцем тапас правят: как бог Солнца — Пуша, из нагов — Дхананджая, из ракшасов — Вата, из гандхарвов — Сушена, из якшей — Суручи, из апсар — Гхритачи, а из мудрецов — Га
+- **ПЛ 2.44.2** · `k1-books-app` — В своем турне по Европе Шрила Прабхупада планировал посетить сначала Рим и Женеву. В обоих городах преданные подготовили множество публичных программ, на которых он долже
+- **ЕОШ 20.6** · `k1-books-app` — Подручные Ямараджи заподозрили, что есть кто-то, кому подчиняется даже их господин. И Ямараджа тут же подтвердил их догадку, сказав: «Да, над всем сущим стоит один верхов
+- **БР 2.145** · `k1-books-app` — People were astonished by his capacity to quickly grasp Vyakarana, Kosha, Alankara and Tarka, etc.  His teacher Dhananjaya Vidyavacaspati taught him nost satisfactorily. 
+- **БР 3.44** · `k1-books-app` — Rai Ramananda used to come everyday to the house of Sarvabhauma where they would sing the glories of Sri Gaura.  Srinivasa went to Sarvabhauma's house where he met both o
+- **БР 3.59** · `k1-books-app` — Srinivasa went to the seashore and saw the tomb of Haridasa Thakura.  He paid his heartfelt homage before the tomb by throwing himself on the ground.  He remembered the a
+- **БР 5.103** · `k1-books-app` — O Srinivasa just see Mathua where Krsna enacted many pastimes.  This is the house of the gardener Sudama who was a favorite friend of Krsna.  Here Krsna killed the Kansa'
+- **БР 5.145** · `k1-books-app` — Raghunatha Dasa Gosvami had no desire for a house an dspent both day and night under a tree.  One day Sanatana Gosvami went to visit Gopala Bhatta's house and take his ba
+- **БР 5.151** · `k1-books-app` — A kunja called Saval was on the North side of Shyama Kunda near Manas Pavana ghat.  This place, where the five Pandavas stood as trees, is very dear to Radhika.  Srinivas
+- **БР 8.9** · `k1-books-app` — The brahmin went on to say that Nimai had deprieved the inhabitants of Nadia from his sweet association.  After visiting all the holy places Nimai had taken up residence 
+- **БР 8.32** · `k1-books-app` — Nityananda wanted to visit many places of religious importance and his pilgrimage has been described in Sri Caitanya Bhagavata.  He visited places on both banks of the Ga
+- **БР 9.62** · `k1-books-app` — Having learnded their program, Srinivasa happily went back to Jajigrama and met Ramacandra Kaviraja and the others.  He told Ramacandra everything and they selected a pla
+- **БР 9.80** · `k1-books-app` — It was decided that on that day Srinivasa would recite verses fromt he Bhagavatam and explain their meanings.  Raghunandana was happy with this decision and at once arran
+- **БР 10.52** · `k1-books-app` — The people of Khardaha heard about her journey and came out to meet her.  She entrusted responsibilities to the correct persons and then gave some important information t
+- **БР 10.55** · `k1-books-app` — As they approached Navadvipa, each member of the travelling party hoped to visit the holy place although the memory of Mahaprabhu saddened them.  As they entered the holy
+- **БР 10.57** · `k1-books-app` — In the morning the travelling party started for Kantaka Nagara and on their way Krsnadasa of Akaihata joined them.  Yadunandana and others warmly welcomed them to the hou
+- **БР 10.74** · `k1-books-app` — The manifestation of Mahaprabhu in the sankirtana pavilion       While listening to the sankirtana Lord Gaura Rai decided to reveal himself clearly in that place.  Within
+- **БР 10.76** · `k1-books-app` — The sudden appearance and disappearance of Mahaprabhu within that sankirtana created a sense of despair amongst the entire audience.  Upon the disappearnce of the Lord, p
+- **БР 11.21** · `k1-books-app` — Sri Jahnava visited the Mathura temples of Varaha and Kesava deva and left the next morning for Vrndavana.  The Vaisnavas of Mathura accompanied Sri Jahnava on her journe
+- **БР 11.28** · `k1-books-app` — Sridasa Gosvami lived at Radhakunda when Sri Isvari arrived in Vrndavana and although he wanted to meet her he did not have the strength to walk to Vrndavana.  Since the 
+- **БР 11.41** · `k1-books-app` — The Gosvamis fixed a date for Sri Isvari's return to Gauda mandir and Vaisnavas from all areas gathered to bid her farewell.  Sri Jahnava wept contiunously during her fin
+- **БР 11.63** · `k1-books-app` — Ojha performed the ceremony which celebrates the time that a Hindu child can take rice for the first time and other social ceremonies as the child grew and grew.  When it
+- **БР 11.77** · `k1-books-app` — The younger brother of Nitai also lamented, wanting to know why the sannyasi had not also taken him.  One brahmin anxiously asked the crowd which direction the sannyasi h
+- **БР 11.87** · `k1-books-app` — In hs madness Harai would call out to Nitai requesting him to come and sit on his lap for he had not seen him in such a long time.  Other times he would call Nitai to acc
+- **БР 11.95** · `k1-books-app` — Jahnava devi could not sleep that night.  Sitting in a lonely place she contemplated her misfortune that she could not see her father-in-law and mother-in-law.  She could
+- **БР 12.449** · `k1-books-app` — "Look sri Nivasa, this is the path from which Prabhu stgarted his nadia town.  During his travel in the streets of Nadia Prabhu halted at the house of Srivasa and being v
+- **БР 12.549** · `k1-books-app` — This was the place where Prabhu Gamachandra had been thinking that he had revealed in the earth for preaching devotional love for Krishna. So he had decided that coming b
+- **БР 12.598** · `k1-books-app` — Nityananda used to swim happily in the Ganges then run to the house of Srivasa to see his mother.  Gaurahari also visited the house of Srivasa regularly along with Nityan
+- **БР 12.691** · `k1-books-app` — After spending a pleasant time with his companions Prabhu returned home.  Prabhu ordered the people of Nadia to be absorbed in sankirtana and following the Lord's order t
+- **БР 12.783** · `k1-books-app` — Prabhu Nityananda, looking more beautiful than Cupid in His ornamental dress, reached Khardaha along with his followers. Narahari has explained in his songs that Prabhu N
+- **БР 12.796** · `k1-books-app` — At that time a brahmana named Suryadasa, who had earned the title of Sarkhela by serving in the court of the Yavana king, lived at Saligrama near Navadvipa.  He had four 
+- **БР 12.798** · `k1-books-app` — In the morning he went to the house of the brahmana and bowed to his feet saying, "I agree to your proposal.  Please don't delay."  The happy brahmana took four persons w
+- **ЧБ Мадхья 2.1-17** · `k1-books-app` — Глава 2 «Вайшнавы – духовные учители всего мира, а Я – духовный учитель вайшнавов. Так как Я духовный учитель каждого, то и преданные становятся духовными учителями каждо
+- **Джи-Би-Си и президент храма · 72-11 · 10** · `k1-books-app` — По поводу наших путешествующих групп: я получил жалобы из Лондона и некоторых других городов, поэтому дал Дхананджае такую установку: группа со стороны должна действовать
+- **Bhakti-Ratnakara.EN.txt, offset 110992** · `k2-archive` — The childhood sport of Srinivasa Everyone was pleased to see the child crawling on the ground.  By holding the finger of his mother, the boy learned to walk.  Sometimes h
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2055149** · `k2-archive` — Его Божественной Милости А.Ч. Бхактиведанте Свами Прабхупаде Основателю-ачарье Международного общества сознания Кришны O мой Господь, о Верховная Личность Бога, лелея в с
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2059881** · `k2-archive` — противопоставить свои взгляды наставлениям Адвайты Прабху, он стал учеником сына Шри Харихары Бхаттачарьи, жившего в Бандагхате. Когда три ученика Вирачандры прабху, кото
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2074222** · `k2-archive` — енного». Изучая концепцию чистого и неизменного духовного начала, они, находясь под влиянием иллюзии, считают, что личностные черты Сверхдуши – всего лишь порождение мате
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2189673** · `k2-archive` — за человека вылезают из орбит, а трахея наполняется слизью. Ему становится трудно дышать, и при каждом вздохе из его горла вырываются предсмертные хрипы: "Гхура-гхура"”. 
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2193786** · `k2-archive` — й зародыш принимает форму сливы, после чего он постепенно превращается либо в комочек плоти, либо в яйцо”. “В течение первого месяца у зародыша формируется голова, а к ко
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2200239** · `k2-archive` — омко вопит, оказавшись в объятиях майи”. “После того как ребёнок появился на свет, он попадает в руки людей, которые не способны понять, что ему нужно, и эти люди выхажив
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2275950** · `k2-archive` — й энергии. Те, кто, пребывая в этом мире, по-настоящему постиг Господа Кришну, видят во всех живых существах, как способных к передвижению, так и неподвижных, проявление 
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2317618** · `k2-archive` — и учёными (обретя по милости Шри Чайтаньи духовное знание, им было смешно глядеть на так называемых образованных людей которые считались серьёзными учёными)». «До явления
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2324439** · `k2-archive` — ногтями грудь. Только просьбы Гададхары смогли успокоить Его, а всей душой преданная своему сыну Шачидеви, тепло поблагодарила Гададхару. Вместо материнской привязанности
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2365994** · `k2-archive` — Стих 52 krsnere vecite pare bhakta bhakti-rase tara saksi satyabhama — dvaraka-nivase Преданные, погружённые во вкусы преданного служения, могут даже продать Кришну, дока
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2371986** · `k2-archive` — Стих 67-68 ki sannyasl, ki tapasvi, kiba jnani yata bada bada ei navadvipe ache kata keha na vakhane, bapa! krsnera kirtana nahi kare vyakhya ara ninde sarva-ksana «Мои д
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2375701** · `k2-archive` — хитросплетениях повторяющихся рождений и смертей, могут немедлительно освободиться, стоит им даже неосознанно произнести святое имя Кришны, которого боится сам олицетворё
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2390928** · `k2-archive` — дут изучать Веды на протяжении многих лет». В Алабандару-стотре (или Стотра-ратне 12 и 13) говорится: наивасурапракритаях прабхаванти боддхум – «Подверженные влиянию демо
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2432737** · `k2-archive` — Стих 261 garjite achaye yena matta-simha-sara vama-kakse tali diya karaye hunkara Ударив ладонью по Своему левому боку Господь, словно опьянённый лев, издал протяжный рёв
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2454312** · `k2-archive` — Стих 346 madhya-khanda-katha, bhai! suna eka-citte vatsareka kirtana karila yena mate О братья, пожалуйста, слушайте внимательно новый раздел Мадхья-кханды, в котором буд
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2473796** · `k2-archive` — ачакшух са шриноту акарнах – «Хотя Верховный Господь не обладает ни руками, ни ногами, Он принимает все жертвенные подношения. Хотя Он не обладает глазами, Он всё видит и
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2488334** · `k2-archive` — Стих 81-84 nyasi bale, — "eka bhiksa achaye amara" nityananda-pita bale, — "ye iccha tomara" nyasi bale, — "karibana tirtha-paryatana samhati amara bhala nahika brahmana 
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2537383** · `k2-archive` — Стих 21 visvambhara-kole matra gela nityananda samarpiya prana tane haila nispanda Как только Нитьянанда оказался на коленях Гауры, Он вручил Свою жизнь Господу и неподви
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2583801** · `k2-archive` — Стих 48 catur-dike rama-stuti pade bhakta-gana 'nada', nada', 'nada' prabhu bale anuksana Преданные окружив Господа со всех сторон, предлагали молитвы и прославляли Балар
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2600550** · `k2-archive` — Стих 84 "suna suna nityananda, ei mala dhara vacana padiya vyasadeve namaskara' «О Нитьянанда, пожалуйста выслушай. Когда произнесёшь положенные мантры, предложи эту гирл
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2603137** · `k2-archive` — селенной, стал учеником Верховной Личности Бога, Шри Кришны. Учеником Брахмы был Нарада, учеником Нарады – Вьяса. Знаменитый Мадхвачарья лично получил посвящение у Вьясад
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2606092** · `k2-archive` — Стих 97-98 murcha gela nityananda sad-bhuja dekhiya apane caitanya tole gaya hata diya "utha utha nityananda, sthira kara cita sankirtana sunaha tomara samihita Когда Нит
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2679832** · `k2-archive` — Стих 116 jaya jaya sindhu-suta-rupa-manorama jaya jaya srlvatsa-kaustubha-vibhusana Слава Господу, очарованному красотой богини Лакшми, дочери океана! Вся слава тому, кто
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2699616** · `k2-archive` — Стих 177 sarva-vaisnavera paye mora namaskara ithe aparadha kichu nahuka amara Я предлагаю свои почтительные поклоны у стоп всех ваишнавов, чтобы они избавили меня от оши
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2705114** · `k2-archive` — Стих 1 nacere caitanya guna-nidhi asadhane cintamani hate dila vidhi Танец Господа Чайтаньи, обители всех трансцендентных качеств, просто прекрасен. У меня нет возвышенны
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2747287** · `k2-archive` — Стих 145 advaita-devera age kari' namaskara yatha-yogya prema-bhakti karila sabara Он предложил свои поклоны Шри Адвайте Прабху, после чего выразил свою любовь и преданно
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2778175** · `k2-archive` — м, как Себе. Ты Сам обеспокоен и опьянён вкусами игр Кришны – поэтому решил, что все в мире такие же. Именно поэтому Ты и Меня посчитал беспокойным. Так Они беседовали, п
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2784044** · `k2-archive` — , скрытую в сердце.  Стих 76 madhya-khanda katha yena amrtera bhanda ye katha sunile ghuce antara pasanda Темы, затрагиваемые в Мадхья-кханде, подобны кувшинам, полным не
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2810911** · `k2-archive` — Стих 157 ksane ksane sarva ange haya mahakampa maha site baje yena balakera danta Иногда всё Его тело сотрясалось от приступов сильной дрожи, и Он напоминал сильно замёрз
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2876848** · `k2-archive` — е. Своей одной четвёртой частью Он постепенно создаёт творение, распространяя Себя во все формы одушевленных и неодушевленных объектов. om tasmad virad ajayata virajo adh
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3035918** · `k2-archive` — у — духовный учитель всех четырнадцати миров, а Ты говоришь, что кто-то является Его духовным учителем. Подтверждений этому нет ни в одном священном писании. Ветви Адвайт
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3040014** · `k2-archive` — Стих 150 bhala manda siva kichu bhangiya na kaya yara buddhi thake, sei citte bujhi' laya Господь Шива не раскрывает каждому, что для него хорошо, а что плохо, но имеющий
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3074999** · `k2-archive` — медитировать на Твои чудесные формы на протяжении миллионов кальп. Когда я служу Тебе, предлагаю Тебе поклоны, и пою Твои имена, моё счастье безбрежно. но как только я ос
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3173524** · `k2-archive` — Стих 42 keha nасе, keha gaya, keha gadi' yaya hunkara garjana keha karaye sadaya Выпив воду, кто-то танцевал, кто-то пел, кто-то катался по земле, а другие издавали громк
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3191628** · `k2-archive` — vmdavana-dasa-pade koti namaskara aiche grantha kari’ tenho tarila samsara  Я предлагаю миллионы поклонов лотосным стопам Шрилы Вриндавана даса Тхакура. Никто другой не с
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3254617** · `k2-archive` — Хотя они и числились брахманами, они постоянно употребляли вино, ели говядину, расхищали чужое имущество и поджигали дома жителей города.  Фраза дака-кури пдразумевает "к
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3275460** · `k2-archive` — Кази из провинции Амбуйя велел бить Шри Харидасу Тхакура до смерти. И всё же, не желая никому зла, Харидаса Тхакура являл смирение и думал о благе своих истязателей. (См.
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3286784** · `k2-archive` — мительные игры и является объектом служения в пяти расах. Он учит как отказаться от вредного общения и постоянно поклоняться Ему, как сач-чид-ананде, считая себя неотъемл
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3317292** · `k2-archive` — Услышав имя "Авадхута", Мадхай впал в ярость. Он схватил глиняный горшок и ударил им Господа по голове.  Слово мутаки означает "сломанный глиняный горшок".  Стих 179  phu
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3385549** · `k2-archive` — Без волеизъявления Господа, никто не мог их видеть. Только тот, к кому благоволит Господь, может обсуждать это с другими.  Стих 379  kоnа dina vasiya thakaye visvambhara 
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3395182** · `k2-archive` — Шри Чайтаньядева – адхокшаджа, или находящийся вне пределов материального чувственного восприятия. Полубоги, возглавляемые Брахмой и Шивой служили Шри Чайтаньядеве в их т
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3398259** · `k2-archive` — duta bale, — 'papa kare sei dui jane lekhaite bhara mora, more таrа kene  "Слуги могли бы возразить, "Эти двое совершают грехи, а наша обязанность записывать их, за что ж
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3463179** · `k2-archive` — Когда восторженное настроение Махапрабху исчезло, он спросил преданных, "Я нанёс кому-то вред Своим телом или умом? Если это произошло, то почему Я не умер в тот же миг?"
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3473414** · `k2-archive` — Когда Господь, притворяясь разгневанным, огласил эти истины, преданные окунулись в волны экстаза.   Стих 73  "tumi se karila curi, ami ki na pari hera, dekha, corera upar
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3550889** · `k2-archive` — Прежде, чем достичь освобождения, нужно избавиться от материальных привязанностей, чтобы затем получить возможность стать слугой Господа Кришны.  Не освободившись от оков
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3754964** · `k2-archive` — Материальные невзгоды живых существ, которые принимают прибежище у лотосных стоп Шри Гаурасундары уничтожаются. Шри Гаурасундара не поощряет любую форму мирских деятельно
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3773671** · `k2-archive` — От удовольствия, получаемого от слушания повествований о Господе, Махадева теряет свои одежды, пребывая в форме супруга Бхавани; безгранично могучий Анантадева, который п
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3779254** · `k2-archive` — Господь съел весь рис, предложенный Мурари. Ранним утром следующего дня, Господь отправился к нему домой. Когда Махапрабху вошёл, то застал сидящего Мурари Гупту, который
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3782170** · `k2-archive` — То, чего нельзя достичь са счёт образования, богатства, хорошего рождения и престижа, может быть обретено, благодаря милости вайшнавов, даже слугами таких преданных, как 
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3786001** · `k2-archive` — Кто-то в ликовании хлопал руками по бёдрам, а кто-то улыбаясь говорил, "Велика слава Господа".   Стих 92  "jaya jaya murari-vahana visvambhara" bahu tuli' keha dake kari'
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3798743** · `k2-archive` — обретения средств к существованию, названы в шастрах как бхандас, или шарлатанами. Так, даже достигнув высокого уровня, эти люди не понимая истинного смысла религиозных п
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3848645** · `k2-archive` — ривасы, подлежит осуждению?"  Стих 72  bujhilama, tumi se padao bhagavata kona janme na janaha grantha-abhimata  "Я полагаю, что хотя ты и преподаёшь Шримад Бхагаватам, т
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3851548** · `k2-archive` — Кришна проявлен в этом мире в четырёх формах, в виде Шримад Бхагаватам, туласи, Ганги и в образах преданных.  Шри Кришна в этом мире проявляет Свою личностную форму в чет
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3869734** · `k2-archive` — Говоря о Шачидеви, Адвайта Прабху сказал, "Добродетельная мать Шачи и Ганга – суть одно. Она не отличается от Деваки и Яшоды" и потерял связь с внешним сознанием.   Стих 
+- **VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3895159** · `k2-archive` — Преданные Нитьянанды всегда осторожны. Эти слуги Нитьянанды Прабху известны только Господу Чайтанье, который является их жизнью и сокровищем.  Стих 139  alpa bhagye nahi 
+
+## Омонимы (нарицательное, в книгу не идут): 43
+
+- БР 12.420 · `k1-books-app`
+- БР 12.578 · `k1-books-app`
+- БР 12.803 · `k1-books-app`
+- ЧБ Мадхья 2.25 · `k1-books-app`
+- ЧБ Мадхья 18.100 · `k1-books-app`
+- ЧБ Антья 8.34 · `k1-books-app`
+- Bhakti-Ratnakara.EN.txt, offset 791676 · `k2-archive`
+- Bhakti-Ratnakara.EN.txt, offset 847748 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2381316 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2423082 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2510201 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2594215 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2652764 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2655737 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2659722 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3099042 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3456610 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3514298 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3520187 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3533085 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3962104 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 4465877 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 4733457 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 4816170 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 4909169 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 4967507 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 5028248 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 5138594 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 5198504 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 5325149 · `k2-archive`
