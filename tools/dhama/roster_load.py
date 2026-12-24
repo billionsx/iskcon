@@ -16,7 +16,7 @@
          roster_load.py --sqlite FILE    применить к локальной копии (проверка на зеркале)
          roster_load.py                  применить к боевой D1 (нужны CLOUDFLARE_API_TOKEN и др.)
 """
-import csv, json, os, sys, urllib.request
+import csv, json, os, sys, time, urllib.error, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -74,12 +74,19 @@ def run_d1(st):
     def q(sql, params):
         rq = urllib.request.Request(url, data=json.dumps({"sql": sql, "params": params}).encode(),
                                     headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
-        try:
-            with urllib.request.urlopen(rq, timeout=60) as r: return json.loads(r.read().decode())["result"][0]["results"]
-        except urllib.error.HTTPError as e:
-            raise SystemExit(f"D1 HTTP {e.code}: {e.read().decode()[:300]}\n  на запросе: {sql[:120]} {params}")
+        # 24.12.2026: первая заливка шла 763 запросами подряд одновременно с четырьмя кузницами —
+        # D1 ответила 429 «overloaded», и прод на минуту начал отдавать 500. Поэтому: пауза между
+        # запросами и терпеливый повтор на 429/5xx. Скрипт идемпотентен, повтор безопасен.
+        for attempt in range(8):
+            try:
+                with urllib.request.urlopen(rq, timeout=60) as r: return json.loads(r.read().decode())["result"][0]["results"]
+            except urllib.error.HTTPError as e:
+                body = e.read().decode()[:300]
+                if e.code in (429, 500, 502, 503) and attempt < 7:
+                    time.sleep(5 * (attempt + 1)); continue
+                raise SystemExit(f"D1 HTTP {e.code}: {body}\n  на запросе: {sql[:120]} {params}")
     for i, (s, p) in enumerate(st, 1):
-        q(s, p)
+        q(s, p); time.sleep(0.2)
         if i % 100 == 0: print(f"  … {i}/{len(st)}", flush=True)
     return q
 
