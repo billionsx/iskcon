@@ -527,8 +527,6 @@ function esc(s: string): string {
 
 interface OG { title: string; description: string; image: string; url: string; }
 
-/** Derive share metadata from the route. Books come straight from books.ts (single source);
- *  every other page falls back to the graphite ISKCON lockup on white. */
 /** Превью разделов: первый сегмент адреса → имя раздела и одна строка о нём.
  *  Адреса берутся из реестра ROUTES, а не строками (ЗКН-Н020). */
 const OG_SECTIONS: Record<string, [string, string]> = {
@@ -544,6 +542,31 @@ const OG_SECTIONS: Record<string, [string, string]> = {
   [ROUTES.iskcon()]: ["ИСККОН", "Храмы, центры и рестораны ИСККОН по всему миру."],
 };
 const OG_BRAND = "ISKCON ONE LOVE. ИСККОН.";
+
+/** Превью страницы личности (/<id> в корне): имя и одна строка из карточки.
+ *  Дёргается только для односегментного адреса, который не книга и не раздел; читает
+ *  единицы строк по индексу. База недоступна или медлит дольше 500 мс — остаётся общее
+ *  превью: страница не должна ждать превью. */
+async function ogForEntity(url: URL, env: Env, base: OG): Promise<OG> {
+  const segs = url.pathname.split("/").filter(Boolean);
+  if (segs.length !== 1 || base.title !== OG_BRAND || !/^[a-z0-9][a-z0-9-]{1,80}$/.test(segs[0])) return base;
+  try {
+    const row = await Promise.race([
+      env.DB.prepare(
+        `SELECT (SELECT value FROM entity_names WHERE entity_id = ?1 AND lang = 'ru' AND kind = 'canonical' LIMIT 1) AS name,
+                (SELECT summary FROM entity_profiles WHERE entity_id = ?1) AS summary`
+      ).bind(segs[0]).first<{ name: string | null; summary: string | null }>(),
+      new Promise<null>((r) => setTimeout(() => r(null), 500)),
+    ]);
+    if (!row?.name) return base;
+    const sum = (row.summary || "").replace(/\s+/g, " ").trim();
+    return {
+      ...base,
+      title: `${row.name}. ${OG_BRAND}`,
+      description: sum ? (sum.length > 200 ? sum.slice(0, 197).replace(/[\s,;:—-]+\S*$/, "") + "…" : sum) : base.description,
+    };
+  } catch { return base; }
+}
 
 /** Derive share metadata from the route. Books come straight from books.ts (single source);
  *  sections get their own title; every other page falls back to the default lockup. */
@@ -3553,7 +3576,7 @@ export default {
     const res = await env.ASSETS.fetch(request);
     const ct = res.headers.get("content-type") || "";
     if (ct.includes("text/html")) {
-      const og = ogFor(url);
+      const og = await ogForEntity(url, env, ogFor(url));
       const transformed = new HTMLRewriter()
         .on("title", new TitleRewriter(og.title))
         .on("head", new HeadInjector(ogTagsHtml(og)))
