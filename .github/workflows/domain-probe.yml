@@ -1,0 +1,41 @@
+name: domain-probe (где живёт домен — только чтение)
+
+# Перед переездом сайта на новый домен: чей это DNS, есть ли зона в нашем Cloudflare,
+# что на домене отвечает сейчас. Ничего не меняет.
+
+on:
+  workflow_dispatch:
+    inputs:
+      domain:
+        description: "Домен"
+        default: "mahabhava.com"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Проба
+        env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          D: ${{ inputs.domain }}
+        run: |
+          set +e
+          API=https://api.cloudflare.com/client/v4; ACCT=d5cbe19470dc38599873eabfe148e6d1
+          echo "::notice::NS: $(dig +short NS "$D" | tr '\n' ' ')"
+          echo "::notice::A: $(dig +short A "$D" | tr '\n' ' ') · www: $(dig +short "www.$D" | tr '\n' ' ') · MX: $(dig +short MX "$D" | tr '\n' ' ')"
+          echo "::notice::whois: $(whois "$D" 2>/dev/null | grep -iE '^(registrar:|registry expiry|creation date|name server)' | head -8 | tr '\n' ';' )"
+          for u in "https://$D" "https://www.$D" "http://$D"; do
+            echo "::notice::$u → $(curl -s -m 15 -o /tmp/b.html -w '%{http_code} %{redirect_url} server=' "$u")$(curl -sI -m 15 "$u" | grep -i '^server:' | tr -d '\r') title=$(grep -oiE '<title>[^<]{0,80}' /tmp/b.html | head -1)"
+          done
+          Z=$(curl -s "$API/zones?name=$D" -H "Authorization: Bearer $T")
+          echo "::notice::зона в нашем Cloudflare: $(echo "$Z" | jq -c '[.result[]? | {status, paused, type, ns: .name_servers, acct: .account.id}]') ошибки: $(echo "$Z" | jq -c '.errors')"
+          ZID=$(echo "$Z" | jq -r '.result[0].id // empty')
+          if [ -n "$ZID" ]; then
+            echo "::notice::DNS зоны: $(curl -s "$API/zones/$ZID/dns_records?per_page=100" -H "Authorization: Bearer $T" | jq -c '[.result[]? | "\(.type) \(.name) → \(.content) proxied=\(.proxied)"]' | cut -c1-900)"
+          fi
+          echo "::notice::домены воркеров: $(curl -s "$API/accounts/$ACCT/workers/domains?per_page=100" -H "Authorization: Bearer $T" | jq -c '[.result[]? | "\(.hostname)→\(.service)"]' | cut -c1-600)"
+          echo "::notice::зоны, видимые токену: $(curl -s "$API/zones?per_page=50" -H "Authorization: Bearer $T" | jq -c '[.result[]? | "\(.name):\(.status)"]')"
