@@ -1,0 +1,1767 @@
+{
+ "refs": [
+  {
+   "id": "upendra-mishra",
+   "source_ref": "ГГД 35",
+   "note": null,
+   "was": "ГГД 34"
+  },
+  {
+   "id": "parjanya",
+   "source_ref": "ГГД 35",
+   "note": "тождество в Гауранга Лиле (ГГД 35)",
+   "was": "ГГД 34"
+  },
+  {
+   "id": "kamalavati-devi",
+   "source_ref": "ГГД 36",
+   "note": null,
+   "was": "ГГД 35"
+  },
+  {
+   "id": "variyasi-devi",
+   "source_ref": "ГГД 36",
+   "note": "тождество в Гауранга Лиле (ГГД 36)",
+   "was": "ГГД 35"
+  },
+  {
+   "id": "jagannatha-mishra",
+   "source_ref": "ГГД 37",
+   "note": null,
+   "was": "ГГД 36"
+  },
+  {
+   "id": "padmavati",
+   "source_ref": "ГГД 40",
+   "note": null,
+   "was": "ГГД 39"
+  },
+  {
+   "id": "rohini",
+   "source_ref": "ГГД 40",
+   "note": "тождество в Гауранга Лиле (ГГД 40)",
+   "was": "ГГД 39"
+  },
+  {
+   "id": "govinda-acharya",
+   "source_ref": "ГГД 41",
+   "note": null,
+   "was": "ГГД 40"
+  },
+  {
+   "id": "paurnamasi",
+   "source_ref": "ГГД 41",
+   "note": "тождество в Гауранга Лиле (ГГД 41)",
+   "was": "ГГД 40"
+  },
+  {
+   "id": "malini-devi",
+   "source_ref": "ГГД 42",
+   "note": null,
+   "was": "ГГД 41"
+  },
+  {
+   "id": "ambika-nurse",
+   "source_ref": "ГГД 42",
+   "note": "тождество в Гауранга Лиле (ГГД 42)",
+   "was": "ГГД 41"
+  },
+  {
+   "id": "lakshmipriya",
+   "source_ref": "ГГД 45",
+   "note": null,
+   "was": "ГГД 44"
+  },
+  {
+   "id": "janaki-rukmini",
+   "source_ref": "ГГД 45",
+   "note": "тождество в Гауранга Лиле (ГГД 45)",
+   "was": "ГГД 44"
+  },
+  {
+   "id": "sanatana-mishra",
+   "source_ref": "ГГД 47",
+   "note": null,
+   "was": "ГГД 46"
+  },
+  {
+   "id": "satrajit",
+   "source_ref": "ГГД 47",
+   "note": "тождество в Гауранга Лиле (ГГД 47)",
+   "was": "ГГД 46"
+  },
+  {
+   "id": "vanamali-acharya",
+   "source_ref": "ГГД 49",
+   "note": null,
+   "was": "ГГД 48"
+  },
+  {
+   "id": "jagadananda-pandit",
+   "source_ref": "ГГД 51",
+   "note": null,
+   "was": "ГГД 50"
+  },
+  {
+   "id": "keshava-bharati",
+   "source_ref": "ГГД 52",
+   "note": null,
+   "was": "ГГД 51"
+  },
+  {
+   "id": "sandipani",
+   "source_ref": "ГГД 52",
+   "note": "тождество в Гауранга Лиле (ГГД 52)",
+   "was": "ГГД 51"
+  },
+  {
+   "id": "gangadasa-pandit",
+   "source_ref": "ГГД 53",
+   "note": null,
+   "was": "ГГД 52"
+  },
+  {
+   "id": "sudarshana",
+   "source_ref": "ГГД 53",
+   "note": null,
+   "was": "ГГД 52"
+  },
+  {
+   "id": "pundarika-vidyanidhi",
+   "source_ref": "ГГД 54",
+   "note": null,
+   "was": "ГГД 53"
+  },
+  {
+   "id": "vrishabhanu",
+   "source_ref": "ГГД 54",
+   "note": "тождество в Гауранга Лиле (ГГД 54)",
+   "was": "ГГД 53"
+  },
+  {
+   "id": "ratnavati-devi",
+   "source_ref": "ГГД 57",
+   "note": null,
+   "was": "ГГД 56"
+  },
+  {
+   "id": "kirtida",
+   "source_ref": "ГГД 57",
+   "note": "тождество в Гауранга Лиле (ГГД 57)",
+   "was": "ГГД 56"
+  },
+  {
+   "id": "vasudha-devi",
+   "source_ref": "ГГД 65, 66",
+   "note": null,
+   "was": "ГГД 64"
+  },
+  {
+   "id": "varuni-devi",
+   "source_ref": "ГГД 65",
+   "note": "тождество в Гауранга Лиле (ГГД 65)",
+   "was": "ГГД 64"
+  },
+  {
+   "id": "jahnavi-devi",
+   "source_ref": "ГГД 65",
+   "note": null,
+   "was": "ГГД 64"
+  },
+  {
+   "id": "revati",
+   "source_ref": "ГГД 65",
+   "note": "тождество в Гауранга Лиле (ГГД 65)",
+   "was": "ГГД 64"
+  },
+  {
+   "id": "surya-das",
+   "source_ref": "ГГД 65",
+   "note": null,
+   "was": "ГГД 64"
+  },
+  {
+   "id": "kakudmi",
+   "source_ref": "ГГД 65",
+   "note": "тождество в Гауранга Лиле (ГГД 65)",
+   "was": "ГГД 64"
+  },
+  {
+   "id": "ananga-manjari",
+   "source_ref": "ГГД 66",
+   "note": "тождество в Гауранга Лиле (ГГД 66)",
+   "was": "ГГД 65"
+  },
+  {
+   "id": "shri-madhava-ganga",
+   "source_ref": "ГГД 69",
+   "note": null,
+   "was": "ГГД 68"
+  },
+  {
+   "id": "shantanu",
+   "source_ref": "ГГД 69",
+   "note": "тождество в Гауранга Лиле (ГГД 69)",
+   "was": "ГГД 68"
+  },
+  {
+   "id": "gopinatha-acharya",
+   "source_ref": "ГГД 75, 178",
+   "note": null,
+   "was": "ГГД 74"
+  },
+  {
+   "id": "sita-advaita",
+   "source_ref": "ГГД 86",
+   "note": "супруга Адвайты · Supruga Advayty",
+   "was": "ГГД 85"
+  },
+  {
+   "id": "yogamaya",
+   "source_ref": "ГГД 86",
+   "note": "тождество в Гауранга Лиле (ГГД 86)",
+   "was": "ГГД 85"
+  },
+  {
+   "id": "nandini",
+   "source_ref": "ГГД 89",
+   "note": null,
+   "was": "ГГД 88"
+  },
+  {
+   "id": "jaya",
+   "source_ref": "ГГД 89, 115",
+   "note": "тождество в Гауранга Лиле (ГГД 89, 115)",
+   "was": "ГГД 88"
+  },
+  {
+   "id": "jangali",
+   "source_ref": "ГГД 89",
+   "note": null,
+   "was": "ГГД 88"
+  },
+  {
+   "id": "vijaya",
+   "source_ref": "ГГД 89, 115",
+   "note": "тождество в Гауранга Лиле (ГГД 89, 115)",
+   "was": "ГГД 88"
+  },
+  {
+   "id": "rama-pandit",
+   "source_ref": "ГГД 90",
+   "note": null,
+   "was": "ГГД 89"
+  },
+  {
+   "id": "parvata-muni",
+   "source_ref": "ГГД 90",
+   "note": "тождество в Гауранга Лиле (ГГД 90)",
+   "was": "ГГД 89"
+  },
+  {
+   "id": "murari-gupta",
+   "source_ref": "ГГД 91",
+   "note": null,
+   "was": "ГГД 90"
+  },
+  {
+   "id": "purandara-acharya",
+   "source_ref": "ГГД 91",
+   "note": null,
+   "was": "ГГД 90"
+  },
+  {
+   "id": "angada",
+   "source_ref": "ГГД 91",
+   "note": "тождество в Гауранга Лиле (ГГД 91)",
+   "was": "ГГД 90"
+  },
+  {
+   "id": "govindananda",
+   "source_ref": "ГГД 91",
+   "note": null,
+   "was": "ГГД 90"
+  },
+  {
+   "id": "sugriva",
+   "source_ref": "ГГД 91",
+   "note": "тождество в Гауранга Лиле (ГГД 91)",
+   "was": "ГГД 90"
+  },
+  {
+   "id": "ramachandra-puri",
+   "source_ref": "ГГД 92",
+   "note": null,
+   "was": "ГГД 91"
+  },
+  {
+   "id": "vibhishana",
+   "source_ref": "ГГД 92",
+   "note": "тождество в Гауранга Лиле (ГГД 92)",
+   "was": "ГГД 91"
+  },
+  {
+   "id": "nilambara-chakravarti",
+   "source_ref": "ГГД 104",
+   "note": null,
+   "was": "ГГД 103"
+  },
+  {
+   "id": "garga-muni",
+   "source_ref": "ГГД 104",
+   "note": "тождество в Гауранга Лиле (ГГД 104)",
+   "was": "ГГД 103"
+  },
+  {
+   "id": "bhaguri-muni",
+   "source_ref": "ГГД 106",
+   "note": "тождество в Гауранга Лиле (ГГД 106)",
+   "was": "ГГД 105"
+  },
+  {
+   "id": "jagannatha-acharya",
+   "source_ref": "ГГД 111",
+   "note": "Гангадаса · Gangadasa",
+   "was": "ГГД 110"
+  },
+  {
+   "id": "chandrashekhara-acharya",
+   "source_ref": "ГГД 112",
+   "note": null,
+   "was": "ГГД 111"
+  },
+  {
+   "id": "bhaskara-thakura",
+   "source_ref": "ГГД 114",
+   "note": null,
+   "was": "ГГД 113"
+  },
+  {
+   "id": "vishvakarma",
+   "source_ref": "ГГД 114",
+   "note": "тождество в Гауранга Лиле (ГГД 114)",
+   "was": "ГГД 113"
+  },
+  {
+   "id": "vanamali-thakura",
+   "source_ref": "ГГД 114",
+   "note": null,
+   "was": "ГГД 113"
+  },
+  {
+   "id": "sudama-brahmana",
+   "source_ref": "ГГД 114",
+   "note": "тождество в Гауранга Лиле (ГГД 114)",
+   "was": "ГГД 113"
+  },
+  {
+   "id": "jagannatha-jv",
+   "source_ref": "ГГД 115",
+   "note": null,
+   "was": "ГГД 114"
+  },
+  {
+   "id": "madhava-jv",
+   "source_ref": "ГГД 115",
+   "note": null,
+   "was": "ГГД 114"
+  },
+  {
+   "id": "govinda-pk",
+   "source_ref": "ГГД 116",
+   "note": null,
+   "was": "ГГД 115"
+  },
+  {
+   "id": "pundarikaksha",
+   "source_ref": "ГГД 116",
+   "note": "тождество в Гауранга Лиле (ГГД 116)",
+   "was": "ГГД 115"
+  },
+  {
+   "id": "garuda-kumuda",
+   "source_ref": "ГГД 116",
+   "note": null,
+   "was": "ГГД 115"
+  },
+  {
+   "id": "kumuda",
+   "source_ref": "ГГД 116",
+   "note": "тождество в Гауранга Лиле (ГГД 116)",
+   "was": "ГГД 115"
+  },
+  {
+   "id": "paramananda-puri",
+   "source_ref": "ГГД 118",
+   "note": null,
+   "was": "ГГД 117"
+  },
+  {
+   "id": "prataparudra",
+   "source_ref": "ГГД 118",
+   "note": null,
+   "was": "ГГД 117"
+  },
+  {
+   "id": "indradyumna",
+   "source_ref": "ГГД 118",
+   "note": "тождество в Гауранга Лиле (ГГД 118)",
+   "was": "ГГД 117"
+  },
+  {
+   "id": "sundara-thakura",
+   "source_ref": "ГГД 127",
+   "note": null,
+   "was": "ГГД 126"
+  },
+  {
+   "id": "sudama-gopa",
+   "source_ref": "ГГД 127",
+   "note": "тождество в Гауранга Лиле (ГГД 127)",
+   "was": "ГГД 126"
+  },
+  {
+   "id": "dhananjaya-pandit",
+   "source_ref": "ГГД 127",
+   "note": null,
+   "was": "ГГД 126"
+  },
+  {
+   "id": "vasudama",
+   "source_ref": "ГГД 127",
+   "note": "тождество в Гауранга Лиле (ГГД 127)",
+   "was": "ГГД 126"
+  },
+  {
+   "id": "gauridasa-pandit",
+   "source_ref": "ГГД 128",
+   "note": null,
+   "was": "ГГД 127"
+  },
+  {
+   "id": "subala",
+   "source_ref": "ГГД 128",
+   "note": "тождество в Гауранга Лиле (ГГД 128)",
+   "was": "ГГД 127"
+  },
+  {
+   "id": "kamalakara-pippalai",
+   "source_ref": "ГГД 128",
+   "note": null,
+   "was": "ГГД 127"
+  },
+  {
+   "id": "mahabala",
+   "source_ref": "ГГД 128",
+   "note": "тождество в Гауранга Лиле (ГГД 128)",
+   "was": "ГГД 127"
+  },
+  {
+   "id": "uddharana-datta",
+   "source_ref": "ГГД 129",
+   "note": null,
+   "was": "ГГД 128"
+  },
+  {
+   "id": "subahu",
+   "source_ref": "ГГД 129",
+   "note": "тождество в Гауранга Лиле (ГГД 129)",
+   "was": "ГГД 128"
+  },
+  {
+   "id": "mahesha-pandit",
+   "source_ref": "ГГД 129",
+   "note": null,
+   "was": "ГГД 128"
+  },
+  {
+   "id": "mahabahu",
+   "source_ref": "ГГД 129",
+   "note": "тождество в Гауранга Лиле (ГГД 129)",
+   "was": "ГГД 128"
+  },
+  {
+   "id": "purushottama-dasa",
+   "source_ref": "ГГД 130",
+   "note": null,
+   "was": "ГГД 129"
+  },
+  {
+   "id": "stokakrishna",
+   "source_ref": "ГГД 130",
+   "note": "тождество в Гауранга Лиле (ГГД 130)",
+   "was": "ГГД 129"
+  },
+  {
+   "id": "nagara-purushottama",
+   "source_ref": "ГГД 131",
+   "note": null,
+   "was": "ГГД 130"
+  },
+  {
+   "id": "dama-gopa",
+   "source_ref": "ГГД 131",
+   "note": "тождество в Гауранга Лиле (ГГД 131)",
+   "was": "ГГД 130"
+  },
+  {
+   "id": "parameshvara-dasa",
+   "source_ref": "ГГД 132",
+   "note": null,
+   "was": "ГГД 131"
+  },
+  {
+   "id": "arjuna-gopa",
+   "source_ref": "ГГД 132",
+   "note": "тождество в Гауранга Лиле (ГГД 132)",
+   "was": "ГГД 131"
+  },
+  {
+   "id": "kholavecha-shridhara",
+   "source_ref": "ГГД 133",
+   "note": null,
+   "was": "ГГД 132"
+  },
+  {
+   "id": "kusumashava",
+   "source_ref": "ГГД 133",
+   "note": "тождество в Гауранга Лиле (ГГД 133)",
+   "was": "ГГД 132"
+  },
+  {
+   "id": "halayudha-thakura",
+   "source_ref": "ГГД 134",
+   "note": null,
+   "was": "ГГД 133"
+  },
+  {
+   "id": "prabala",
+   "source_ref": "ГГД 134",
+   "note": "тождество в Гауранга Лиле (ГГД 134)",
+   "was": "ГГД 133"
+  },
+  {
+   "id": "rudra-pandit",
+   "source_ref": "ГГД 135",
+   "note": null,
+   "was": "ГГД 134"
+  },
+  {
+   "id": "varuthapa",
+   "source_ref": "ГГД 135",
+   "note": "тождество в Гауранга Лиле (ГГД 135)",
+   "was": "ГГД 134"
+  },
+  {
+   "id": "kumudananda-pandit",
+   "source_ref": "ГГД 136",
+   "note": null,
+   "was": "ГГД 135"
+  },
+  {
+   "id": "gandharva-gopa",
+   "source_ref": "ГГД 136",
+   "note": "тождество в Гауранга Лиле (ГГД 136)",
+   "was": "ГГД 135"
+  },
+  {
+   "id": "kashishvara",
+   "source_ref": "ГГД 137",
+   "note": null,
+   "was": "ГГД 136"
+  },
+  {
+   "id": "bhringara",
+   "source_ref": "ГГД 137",
+   "note": "тождество в Гауранга Лиле (ГГД 137)",
+   "was": "ГГД 136"
+  },
+  {
+   "id": "govinda-servant",
+   "source_ref": "ГГД 137",
+   "note": null,
+   "was": "ГГД 136"
+  },
+  {
+   "id": "bhangura",
+   "source_ref": "ГГД 137",
+   "note": "тождество в Гауранга Лиле (ГГД 137)",
+   "was": "ГГД 136"
+  },
+  {
+   "id": "haridasa-servant",
+   "source_ref": "ГГД 138",
+   "note": null,
+   "was": "ГГД 137"
+  },
+  {
+   "id": "raktaka",
+   "source_ref": "ГГД 138",
+   "note": "тождество в Гауранга Лиле (ГГД 138)",
+   "was": "ГГД 137"
+  },
+  {
+   "id": "ramai",
+   "source_ref": "ГГД 139",
+   "note": null,
+   "was": "ГГД 138"
+  },
+  {
+   "id": "payoda",
+   "source_ref": "ГГД 139",
+   "note": "тождество в Гауранга Лиле (ГГД 139)",
+   "was": "ГГД 138"
+  },
+  {
+   "id": "nandai",
+   "source_ref": "ГГД 139",
+   "note": null,
+   "was": "ГГД 138"
+  },
+  {
+   "id": "varida",
+   "source_ref": "ГГД 139",
+   "note": "тождество в Гауранга Лиле (ГГД 139)",
+   "was": "ГГД 138"
+  },
+  {
+   "id": "mukunda-datta",
+   "source_ref": "ГГД 140",
+   "note": null,
+   "was": "ГГД 139"
+  },
+  {
+   "id": "madhukantha",
+   "source_ref": "ГГД 140",
+   "note": "тождество в Гауранга Лиле (ГГД 140)",
+   "was": "ГГД 139"
+  },
+  {
+   "id": "vasudeva-datta",
+   "source_ref": "ГГД 140",
+   "note": null,
+   "was": "ГГД 139"
+  },
+  {
+   "id": "madhuvrata",
+   "source_ref": "ГГД 140",
+   "note": "тождество в Гауранга Лиле (ГГД 140)",
+   "was": "ГГД 139"
+  },
+  {
+   "id": "makaradhvajakara",
+   "source_ref": "ГГД 141",
+   "note": null,
+   "was": "ГГД 140"
+  },
+  {
+   "id": "chandramukha",
+   "source_ref": "ГГД 141",
+   "note": "тождество в Гауранга Лиле (ГГД 141)",
+   "was": "ГГД 140"
+  },
+  {
+   "id": "shankara-ghosha",
+   "source_ref": "ГГД 142",
+   "note": null,
+   "was": "ГГД 141"
+  },
+  {
+   "id": "sudhakara",
+   "source_ref": "ГГД 142",
+   "note": "тождество в Гауранга Лиле (ГГД 142)",
+   "was": "ГГД 141"
+  },
+  {
+   "id": "jagadisha-pandit",
+   "source_ref": "ГГД 143",
+   "note": null,
+   "was": "ГГД 142"
+  },
+  {
+   "id": "chandrahasa",
+   "source_ref": "ГГД 143",
+   "note": "тождество в Гауранга Лиле (ГГД 143)",
+   "was": "ГГД 142"
+  },
+  {
+   "id": "vanamala-pandit",
+   "source_ref": "ГГД 144",
+   "note": null,
+   "was": "ГГД 143"
+  },
+  {
+   "id": "maladhara",
+   "source_ref": "ГГД 144",
+   "note": "тождество в Гауранга Лиле (ГГД 144)",
+   "was": "ГГД 143"
+  },
+  {
+   "id": "chaitanya-dasa",
+   "source_ref": "ГГД 145",
+   "note": null,
+   "was": "ГГД 144"
+  },
+  {
+   "id": "daksha-parrot",
+   "source_ref": "ГГД 145",
+   "note": "тождество в Гауранга Лиле (ГГД 145)",
+   "was": "ГГД 144"
+  },
+  {
+   "id": "rama-dasa",
+   "source_ref": "ГГД 145",
+   "note": null,
+   "was": "ГГД 144"
+  },
+  {
+   "id": "vichakshana-parrot",
+   "source_ref": "ГГД 145",
+   "note": "тождество в Гауранга Лиле (ГГД 145)",
+   "was": "ГГД 144"
+  },
+  {
+   "id": "dhruvananda-brahmachari",
+   "source_ref": "ГГД 152",
+   "note": null,
+   "was": "ГГД 151"
+  },
+  {
+   "id": "lalita",
+   "source_ref": "ГГД 152",
+   "note": "тождество в Гауранга Лиле (ГГД 152)",
+   "was": "ГГД 151"
+  },
+  {
+   "id": "gadadhara-dasa",
+   "source_ref": "ГГД 154",
+   "note": null,
+   "was": "ГГД 153"
+  },
+  {
+   "id": "chandrakanti",
+   "source_ref": "ГГД 154",
+   "note": "тождество в Гауранга Лиле (ГГД 154)",
+   "was": "ГГД 153"
+  },
+  {
+   "id": "sadashiva-kaviraja",
+   "source_ref": "ГГД 156",
+   "note": null,
+   "was": "ГГД 155"
+  },
+  {
+   "id": "chandravali",
+   "source_ref": "ГГД 156",
+   "note": "тождество в Гауранга Лиле (ГГД 156)",
+   "was": "ГГД 155"
+  },
+  {
+   "id": "jagannatha-tp",
+   "source_ref": "ГГД 158",
+   "note": null,
+   "was": "ГГД 157"
+  },
+  {
+   "id": "taraka-devi",
+   "source_ref": "ГГД 158",
+   "note": "тождество в Гауранга Лиле (ГГД 158)",
+   "was": "ГГД 157"
+  },
+  {
+   "id": "damodara-pandit",
+   "source_ref": "ГГД 159",
+   "note": null,
+   "was": "ГГД 158"
+  },
+  {
+   "id": "shaibya",
+   "source_ref": "ГГД 159",
+   "note": "тождество в Гауранга Лиле (ГГД 159)",
+   "was": "ГГД 158"
+  },
+  {
+   "id": "vishakha",
+   "source_ref": "ГГД 160",
+   "note": "тождество в Гауранга Лиле (ГГД 160)",
+   "was": "ГГД 159"
+  },
+  {
+   "id": "vanamali-chitra",
+   "source_ref": "ГГД 161",
+   "note": null,
+   "was": "ГГД 160"
+  },
+  {
+   "id": "chitra-devi",
+   "source_ref": "ГГД 161",
+   "note": "тождество в Гауранга Лиле (ГГД 161)",
+   "was": "ГГД 160"
+  },
+  {
+   "id": "raghava-goswami",
+   "source_ref": "ГГД 162",
+   "note": null,
+   "was": "ГГД 161"
+  },
+  {
+   "id": "champakalata",
+   "source_ref": "ГГД 162",
+   "note": "тождество в Гауранга Лиле (ГГД 162)",
+   "was": "ГГД 161"
+  },
+  {
+   "id": "prabodhananda-saraswati-thakur",
+   "source_ref": "ГГД 163",
+   "note": null,
+   "was": "ГГД 162"
+  },
+  {
+   "id": "tungavidya",
+   "source_ref": "ГГД 163",
+   "note": "тождество в Гауранга Лиле (ГГД 163)",
+   "was": "ГГД 162"
+  },
+  {
+   "id": "gadadhara-bhatta",
+   "source_ref": "ГГД 165",
+   "note": null,
+   "was": "ГГД 164"
+  },
+  {
+   "id": "rangadevi",
+   "source_ref": "ГГД 165",
+   "note": "тождество в Гауранга Лиле (ГГД 165)",
+   "was": "ГГД 164"
+  },
+  {
+   "id": "ananta-acharya",
+   "source_ref": "ГГД 165",
+   "note": null,
+   "was": "ГГД 164"
+  },
+  {
+   "id": "sudevi",
+   "source_ref": "ГГД 165",
+   "note": "тождество в Гауранга Лиле (ГГД 165)",
+   "was": "ГГД 164"
+  },
+  {
+   "id": "kashishvara-goswami",
+   "source_ref": "ГГД 166",
+   "note": null,
+   "was": "ГГД 165"
+  },
+  {
+   "id": "shashirekha",
+   "source_ref": "ГГД 166",
+   "note": "тождество в Гауранга Лиле (ГГД 166)",
+   "was": "ГГД 165"
+  },
+  {
+   "id": "raghava-pandit",
+   "source_ref": "ГГД 166",
+   "note": null,
+   "was": "ГГД 165"
+  },
+  {
+   "id": "dhanishtha",
+   "source_ref": "ГГД 166",
+   "note": "тождество в Гауранга Лиле (ГГД 166)",
+   "was": "ГГД 165"
+  },
+  {
+   "id": "damayanti-devi",
+   "source_ref": "ГГД 167",
+   "note": null,
+   "was": "ГГД 166"
+  },
+  {
+   "id": "gunamala",
+   "source_ref": "ГГД 167",
+   "note": "тождество в Гауранга Лиле (ГГД 167)",
+   "was": "ГГД 166"
+  },
+  {
+   "id": "krishnadas-rr",
+   "source_ref": "ГГД 167",
+   "note": null,
+   "was": "ГГД 166"
+  },
+  {
+   "id": "ratnarekha",
+   "source_ref": "ГГД 167",
+   "note": "тождество в Гауранга Лиле (ГГД 167)",
+   "was": "ГГД 166"
+  },
+  {
+   "id": "krishnananda-kv",
+   "source_ref": "ГГД 167",
+   "note": null,
+   "was": "ГГД 166"
+  },
+  {
+   "id": "kalavati",
+   "source_ref": "ГГД 167",
+   "note": "тождество в Гауранга Лиле (ГГД 167)",
+   "was": "ГГД 166"
+  },
+  {
+   "id": "narayana-vachaspati",
+   "source_ref": "ГГД 168",
+   "note": null,
+   "was": "ГГД 167"
+  },
+  {
+   "id": "gauraseni",
+   "source_ref": "ГГД 168",
+   "note": "тождество в Гауранга Лиле (ГГД 168)",
+   "was": "ГГД 167"
+  },
+  {
+   "id": "pitambara",
+   "source_ref": "ГГД 168",
+   "note": null,
+   "was": "ГГД 167"
+  },
+  {
+   "id": "kaveri",
+   "source_ref": "ГГД 168",
+   "note": "тождество в Гауранга Лиле (ГГД 168)",
+   "was": "ГГД 167"
+  },
+  {
+   "id": "makaradhvaja",
+   "source_ref": "ГГД 168",
+   "note": null,
+   "was": "ГГД 167"
+  },
+  {
+   "id": "sukeshi",
+   "source_ref": "ГГД 168",
+   "note": "тождество в Гауранга Лиле (ГГД 168)",
+   "was": "ГГД 167"
+  },
+  {
+   "id": "jiva-pandit",
+   "source_ref": "ГГД 169",
+   "note": null,
+   "was": "ГГД 168"
+  },
+  {
+   "id": "indira-gopi",
+   "source_ref": "ГГД 169",
+   "note": "тождество в Гауранга Лиле (ГГД 169)",
+   "was": "ГГД 168"
+  },
+  {
+   "id": "balabhadra-bhattacharya",
+   "source_ref": "ГГД 171",
+   "note": null,
+   "was": "ГГД 170"
+  },
+  {
+   "id": "madhurekshana",
+   "source_ref": "ГГД 171",
+   "note": "тождество в Гауранга Лиле (ГГД 171)",
+   "was": "ГГД 170"
+  },
+  {
+   "id": "shrinatha-mishra",
+   "source_ref": "ГГД 171",
+   "note": null,
+   "was": "ГГД 170"
+  },
+  {
+   "id": "chitrani",
+   "source_ref": "ГГД 171",
+   "note": "тождество в Гауранга Лиле (ГГД 171)",
+   "was": "ГГД 170"
+  },
+  {
+   "id": "kavichandra",
+   "source_ref": "ГГД 171",
+   "note": null,
+   "was": "ГГД 170"
+  },
+  {
+   "id": "manohara",
+   "source_ref": "ГГД 171",
+   "note": "тождество в Гауранга Лиле (ГГД 171)",
+   "was": "ГГД 170"
+  },
+  {
+   "id": "sharanga-thakura",
+   "source_ref": "ГГД 172",
+   "note": null,
+   "was": "ГГД 171"
+  },
+  {
+   "id": "nandimukhi",
+   "source_ref": "ГГД 172",
+   "note": "тождество в Гауранга Лиле (ГГД 172)",
+   "was": "ГГД 171"
+  },
+  {
+   "id": "ramananda-vasu",
+   "source_ref": "ГГД 173",
+   "note": null,
+   "was": "ГГД 172"
+  },
+  {
+   "id": "kalakantha",
+   "source_ref": "ГГД 173",
+   "note": "тождество в Гауранга Лиле (ГГД 173)",
+   "was": "ГГД 172"
+  },
+  {
+   "id": "satyaraja",
+   "source_ref": "ГГД 173",
+   "note": null,
+   "was": "ГГД 172"
+  },
+  {
+   "id": "sukantha",
+   "source_ref": "ГГД 173",
+   "note": "тождество в Гауранга Лиле (ГГД 173)",
+   "was": "ГГД 172"
+  },
+  {
+   "id": "shrikanta-sena",
+   "source_ref": "ГГД 174",
+   "note": null,
+   "was": "ГГД 173"
+  },
+  {
+   "id": "katyayani",
+   "source_ref": "ГГД 174",
+   "note": "тождество в Гауранга Лиле (ГГД 174)",
+   "was": "ГГД 173"
+  },
+  {
+   "id": "mukunda-dasa-shrikhanda",
+   "source_ref": "ГГД 175",
+   "note": "Шрикханда · Shrikhanda",
+   "was": "ГГД 174"
+  },
+  {
+   "id": "vrinda-devi",
+   "source_ref": "ГГД 175",
+   "note": "тождество в Гауранга Лиле (ГГД 175)",
+   "was": "ГГД 174"
+  },
+  {
+   "id": "narahari-sarakara-thakur",
+   "source_ref": "ГГД 177",
+   "note": null,
+   "was": "ГГД 176"
+  },
+  {
+   "id": "madhumati",
+   "source_ref": "ГГД 177",
+   "note": "тождество в Гауранга Лиле (ГГД 177)",
+   "was": "ГГД 176"
+  },
+  {
+   "id": "bhugarbha-goswami",
+   "source_ref": "ГГД 187",
+   "note": null,
+   "was": "ГГД 186"
+  },
+  {
+   "id": "prema-manjari",
+   "source_ref": "ГГД 187",
+   "note": "тождество в Гауранга Лиле (ГГД 187)",
+   "was": "ГГД 186"
+  },
+  {
+   "id": "kalidasa",
+   "source_ref": "ГГД 190",
+   "note": null,
+   "was": "ГГД 189"
+  },
+  {
+   "id": "malli-devi",
+   "source_ref": "ГГД 190",
+   "note": "тождество в Гауранга Лиле (ГГД 190)",
+   "was": "ГГД 189"
+  },
+  {
+   "id": "shuklambara-brahmachari",
+   "source_ref": "ГГД 191",
+   "note": null,
+   "was": "ГГД 190"
+  },
+  {
+   "id": "yajna-patni",
+   "source_ref": "ГГД 191",
+   "note": "тождество в Гауранга Лиле (ГГД 191)",
+   "was": "ГГД 190"
+  },
+  {
+   "id": "sukhananda-puri",
+   "source_ref": "ГГД 97",
+   "note": null,
+   "was": "ГГД 95"
+  },
+  {
+   "id": "eight-siddhis",
+   "source_ref": "ГГД 97",
+   "note": "анима и др. · Anima I Dr.",
+   "was": "ГГД 95"
+  },
+  {
+   "id": "govinda-puri",
+   "source_ref": "ГГД 97",
+   "note": null,
+   "was": "ГГД 95"
+  },
+  {
+   "id": "raghunatha-puri",
+   "source_ref": "ГГД 97",
+   "note": null,
+   "was": "ГГД 95"
+  },
+  {
+   "id": "krishnananda-puri",
+   "source_ref": "ГГД 97",
+   "note": null,
+   "was": "ГГД 95"
+  },
+  {
+   "id": "keshava-puri",
+   "source_ref": "ГГД 97",
+   "note": null,
+   "was": "ГГД 95"
+  },
+  {
+   "id": "damodara-puri",
+   "source_ref": "ГГД 97",
+   "note": null,
+   "was": "ГГД 95"
+  },
+  {
+   "id": "raghava-puri",
+   "source_ref": "ГГД 97",
+   "note": null,
+   "was": "ГГД 95"
+  },
+  {
+   "id": "purushottama-tirtha",
+   "source_ref": "ГГД 101",
+   "note": null,
+   "was": "ГГД 21"
+  },
+  {
+   "id": "nine-jayantas",
+   "source_ref": "ГГД 100, 101",
+   "note": null,
+   "was": "ГГД 98"
+  },
+  {
+   "id": "ratnakara-pandit",
+   "source_ref": "ГГД 102",
+   "note": null,
+   "was": "ГГД 101"
+  },
+  {
+   "id": "nine-treasures-kuvera",
+   "source_ref": "ГГД 102, 103",
+   "note": null,
+   "was": "ГГД 101"
+  },
+  {
+   "id": "rasa-manjari",
+   "source_ref": "ГГД 186",
+   "note": "тождество в Гауранга Лиле (ГГД 186)",
+   "was": "ГГД 185"
+  },
+  {
+   "id": "ganga-devi",
+   "source_ref": "ГГД 69",
+   "note": null,
+   "was": "ГГД 68"
+  },
+  {
+   "id": "ganga",
+   "source_ref": "ГГД 69",
+   "note": "тождество в Гауранга Лиле (ГГД 69)",
+   "was": "ГГД 68"
+  },
+  {
+   "id": "kuvera-pandit",
+   "source_ref": "ГГД 81",
+   "note": null,
+   "was": "ГГД 80"
+  },
+  {
+   "id": "garuda-pandit",
+   "source_ref": "ГГД 117",
+   "note": null,
+   "was": "ГГД 116"
+  },
+  {
+   "id": "garuda",
+   "source_ref": "ГГД 117",
+   "note": "тождество в Гауранга Лиле (ГГД 117)",
+   "was": "ГГД 116"
+  },
+  {
+   "id": "vamshi-dasa-thakura",
+   "source_ref": "ГГД 179",
+   "note": null,
+   "was": "ГГД 178"
+  },
+  {
+   "id": "krishna-flute",
+   "source_ref": "ГГД 179",
+   "note": "тождество в Гауранга Лиле (ГГД 179)",
+   "was": "ГГД 178"
+  },
+  {
+   "id": "rupa-manjari",
+   "source_ref": "ГГД 180",
+   "note": "тождество в Гауранга Лиле (ГГД 180)",
+   "was": "ГГД 179"
+  },
+  {
+   "id": "shachidevi",
+   "source_ref": "ГГД 37",
+   "note": null,
+   "was": "ГГД 36"
+  },
+  {
+   "id": "narayani-devi",
+   "source_ref": "ГГД 43",
+   "note": null,
+   "was": "ГГД 42"
+  },
+  {
+   "id": "kilambika",
+   "source_ref": "ГГД 43",
+   "note": "тождество в Гауранга Лиле (ГГД 43)",
+   "was": "ГГД 42"
+  },
+  {
+   "id": "vishnupriya",
+   "source_ref": "ГГД 47",
+   "note": null,
+   "was": "ГГД 46"
+  },
+  {
+   "id": "bhu-devi",
+   "source_ref": "ГГД 47",
+   "note": "тождество в Гауранга Лиле (ГГД 47)",
+   "was": "ГГД 46"
+  },
+  {
+   "id": "kashinatha",
+   "source_ref": "ГГД 50, 107",
+   "note": null,
+   "was": "ГГД 49"
+  },
+  {
+   "id": "kulaka",
+   "source_ref": "ГГД 50",
+   "note": "тождество в Гауранга Лиле (ГГД 50)",
+   "was": "ГГД 49"
+  },
+  {
+   "id": "four-kumaras",
+   "source_ref": "ГГД 107",
+   "note": null,
+   "was": "ГГД 106"
+  },
+  {
+   "id": "lokanatha-natha",
+   "source_ref": "ГГД 107",
+   "note": null,
+   "was": "ГГД 106"
+  },
+  {
+   "id": "ramanatha-natha",
+   "source_ref": "ГГД 107",
+   "note": null,
+   "was": "ГГД 106"
+  },
+  {
+   "id": "shrinatha-natha",
+   "source_ref": "ГГД 107",
+   "note": null,
+   "was": "ГГД 106"
+  },
+  {
+   "id": "virachandra",
+   "source_ref": "ГГД 67",
+   "note": null,
+   "was": "ГГД 66"
+  },
+  {
+   "id": "kshirodakashayi-vishnu",
+   "source_ref": "ГГД 67",
+   "note": "тождество в Гауранга Лиле (ГГД 67)",
+   "was": "ГГД 66"
+  },
+  {
+   "id": "raghunandana-thakura",
+   "source_ref": "ГГД 70",
+   "note": null,
+   "was": "ГГД 69"
+  },
+  {
+   "id": "pradyumna",
+   "source_ref": "ГГД 70",
+   "note": "тождество в Гауранга Лиле (ГГД 70)",
+   "was": "ГГД 69"
+  },
+  {
+   "id": "vakreshvara-pandit",
+   "source_ref": "ГГД 71",
+   "note": null,
+   "was": "ГГД 70"
+  },
+  {
+   "id": "aniruddha",
+   "source_ref": "ГГД 71",
+   "note": "тождество в Гауранга Лиле (ГГД 71)",
+   "was": "ГГД 70"
+  },
+  {
+   "id": "ratnavali-devi",
+   "source_ref": "ГГД 178",
+   "note": "тождество в Гауранга Лиле (ГГД 178)",
+   "was": "ГГД 177"
+  },
+  {
+   "id": "achyutananda",
+   "source_ref": "ГГД 88",
+   "note": null,
+   "was": "ГГД 86"
+  },
+  {
+   "id": "karttikeya",
+   "source_ref": "ГГД 88",
+   "note": "тождество в Гауранга Лиле (ГГД 88)",
+   "was": "ГГД 86"
+  },
+  {
+   "id": "ananta-puri",
+   "source_ref": "ГГД 97",
+   "note": null,
+   "was": "ГГД 95"
+  },
+  {
+   "id": "chidananda-tirtha",
+   "source_ref": "ГГД 100",
+   "note": null,
+   "was": "ГГД 98"
+  },
+  {
+   "id": "jagannatha-tirtha",
+   "source_ref": "ГГД 100",
+   "note": null,
+   "was": "ГГД 98"
+  },
+  {
+   "id": "nrisimha-tirtha",
+   "source_ref": "ГГД 100",
+   "note": null,
+   "was": "ГГД 98"
+  },
+  {
+   "id": "nrisimhananda-tirtha",
+   "source_ref": "ГГД 100",
+   "note": null,
+   "was": "ГГД 98"
+  },
+  {
+   "id": "satyananda-bharati",
+   "source_ref": "ГГД 100",
+   "note": null,
+   "was": "ГГД 98"
+  },
+  {
+   "id": "garuda-avadhuta",
+   "source_ref": "ГГД 101",
+   "note": "Гопендра Ашрама · Gopendra Ashrama",
+   "was": "ГГД 98"
+  },
+  {
+   "id": "rama-tirtha",
+   "source_ref": "ГГД 101",
+   "note": null,
+   "was": "ГГД 98"
+  },
+  {
+   "id": "vasudeva-tirtha",
+   "source_ref": "ГГД 101",
+   "note": null,
+   "was": "ГГД 98"
+  },
+  {
+   "id": "acharyaratna",
+   "source_ref": "ГГД 103",
+   "note": null,
+   "was": "ГГД 101"
+  },
+  {
+   "id": "gunanidhi",
+   "source_ref": "ГГД 103",
+   "note": null,
+   "was": "ГГД 101"
+  },
+  {
+   "id": "kaviratna",
+   "source_ref": "ГГД 103",
+   "note": null,
+   "was": "ГГД 101"
+  },
+  {
+   "id": "ratnabahu",
+   "source_ref": "ГГД 103",
+   "note": null,
+   "was": "ГГД 101"
+  },
+  {
+   "id": "shrigarbha",
+   "source_ref": "ГГД 103",
+   "note": null,
+   "was": "ГГД 101"
+  },
+  {
+   "id": "shrinidhi",
+   "source_ref": "ГГД 103",
+   "note": null,
+   "was": "ГГД 101"
+  },
+  {
+   "id": "sudhanidhi",
+   "source_ref": "ГГД 103",
+   "note": null,
+   "was": "ГГД 101"
+  },
+  {
+   "id": "vidyanidhi-gl",
+   "source_ref": "ГГД 103",
+   "note": null,
+   "was": "ГГД 101"
+  },
+  {
+   "id": "vishveshvara-acharya",
+   "source_ref": "ГГД 113",
+   "note": null,
+   "was": "ГГД 112"
+  },
+  {
+   "id": "gopinatha-simha",
+   "source_ref": "ГГД 117",
+   "note": null,
+   "was": "ГГД 116"
+  },
+  {
+   "id": "sarvabhauma-bhattacharya",
+   "source_ref": "ГГД 119",
+   "note": null,
+   "was": "ГГД 118"
+  },
+  {
+   "id": "brihaspati",
+   "source_ref": "ГГД 119",
+   "note": "тождество в Гауранга Лиле (ГГД 119)",
+   "was": "ГГД 118"
+  },
+  {
+   "id": "bhavananda-raya",
+   "source_ref": "ГГД 122",
+   "note": null,
+   "was": "ГГД 121"
+  },
+  {
+   "id": "pandu",
+   "source_ref": "ГГД 122",
+   "note": "тождество в Гауранга Лиле (ГГД 122)",
+   "was": "ГГД 121"
+  },
+  {
+   "id": "ramadasa-abhirama",
+   "source_ref": "ГГД 126",
+   "note": null,
+   "was": "ГГД 125"
+  },
+  {
+   "id": "shridama",
+   "source_ref": "ГГД 126",
+   "note": "тождество в Гауранга Лиле (ГГД 126)",
+   "was": "ГГД 125"
+  },
+  {
+   "id": "kalakrishna-dasa",
+   "source_ref": "ГГД 132",
+   "note": null,
+   "was": "ГГД 131"
+  },
+  {
+   "id": "lavanga-gopa",
+   "source_ref": "ГГД 132",
+   "note": "тождество в Гауранга Лиле (ГГД 132)",
+   "was": "ГГД 131"
+  },
+  {
+   "id": "brihachchhishu",
+   "source_ref": "ГГД 138",
+   "note": null,
+   "was": "ГГД 137"
+  },
+  {
+   "id": "patraka",
+   "source_ref": "ГГД 138",
+   "note": "тождество в Гауранга Лиле (ГГД 138)",
+   "was": "ГГД 137"
+  },
+  {
+   "id": "shankara-pandit",
+   "source_ref": "ГГД 157",
+   "note": null,
+   "was": "ГГД 156"
+  },
+  {
+   "id": "shribhadra",
+   "source_ref": "ГГД 157",
+   "note": "тождество в Гауранга Лиле (ГГД 157)",
+   "was": "ГГД 156"
+  },
+  {
+   "id": "gopala-tp",
+   "source_ref": "ГГД 158",
+   "note": null,
+   "was": "ГГД 157"
+  },
+  {
+   "id": "pali-devi",
+   "source_ref": "ГГД 158",
+   "note": "тождество в Гауранга Лиле (ГГД 158)",
+   "was": "ГГД 157"
+  },
+  {
+   "id": "krishnadasa-brahmachari",
+   "source_ref": "ГГД 164",
+   "note": null,
+   "was": "ГГД 163"
+  },
+  {
+   "id": "indulekha",
+   "source_ref": "ГГД 164",
+   "note": "тождество в Гауранга Лиле (ГГД 164)",
+   "was": "ГГД 163"
+  },
+  {
+   "id": "shivananda-sena",
+   "source_ref": "ГГД 176",
+   "note": null,
+   "was": "ГГД 175"
+  },
+  {
+   "id": "vira-devi",
+   "source_ref": "ГГД 176",
+   "note": "тождество в Гауранга Лиле (ГГД 176)",
+   "was": "ГГД 175"
+  },
+  {
+   "id": "lavanga-manjari",
+   "source_ref": "ГГД 181",
+   "note": "тождество в Гауранга Лиле (ГГД 181)",
+   "was": "ГГД 180"
+  },
+  {
+   "id": "kashi-mishra",
+   "source_ref": "ГГД 193",
+   "note": null,
+   "was": "ГГД 192"
+  },
+  {
+   "id": "kubja",
+   "source_ref": "ГГД 193",
+   "note": "тождество в Гауранга Лиле (ГГД 193)",
+   "was": "ГГД 192"
+  },
+  {
+   "id": "vilasa-manjari",
+   "source_ref": "ГГД 204",
+   "note": "Тождество Шри Дживы Госвами в Гауранга Лиле",
+   "was": "ГГД"
+  },
+  {
+   "id": "subhananda-dvija",
+   "source_ref": "ГГД 199",
+   "note": null,
+   "was": "ГГД 193"
+  },
+  {
+   "id": "sakhi-of-radharani",
+   "source_ref": "ГГД 199–207",
+   "note": "стих 193 · Stih 193",
+   "was": "ГГД 193"
+  },
+  {
+   "id": "shridhara-brahmachari",
+   "source_ref": "ГГД 199",
+   "note": null,
+   "was": "ГГД 193"
+  },
+  {
+   "id": "parananda-gupta",
+   "source_ref": "ГГД 199",
+   "note": null,
+   "was": "ГГД 193"
+  },
+  {
+   "id": "raghunatha-dvija",
+   "source_ref": "ГГД 200",
+   "note": null,
+   "was": "ГГД 193"
+  },
+  {
+   "id": "kamshari-sena",
+   "source_ref": "ГГД 200",
+   "note": null,
+   "was": "ГГД 193"
+  },
+  {
+   "id": "jagannatha-sena",
+   "source_ref": "ГГД 200",
+   "note": null,
+   "was": "ГГД 193"
+  },
+  {
+   "id": "subuddhi-mishra",
+   "source_ref": "ГГД 201",
+   "note": null,
+   "was": "ГГД 193"
+  },
+  {
+   "id": "shriharsha",
+   "source_ref": "ГГД 201",
+   "note": null,
+   "was": "ГГД 193"
+  },
+  {
+   "id": "raghu-mishra",
+   "source_ref": "ГГД 201",
+   "note": null,
+   "was": "ГГД 193"
+  },
+  {
+   "id": "jitamrita",
+   "source_ref": "ГГД 202",
+   "note": null,
+   "was": "ГГД 193"
+  },
+  {
+   "id": "bhagavatacharya",
+   "source_ref": "ГГД 203",
+   "note": null,
+   "was": "ГГД 193"
+  },
+  {
+   "id": "vaninatha-dvija",
+   "source_ref": "ГГД 204",
+   "note": null,
+   "was": "ГГД 193"
+  },
+  {
+   "id": "ishanacharya",
+   "source_ref": "ГГД 205",
+   "note": null,
+   "was": "ГГД 193"
+  },
+  {
+   "id": "kamala-gl",
+   "source_ref": "ГГД 205",
+   "note": null,
+   "was": "ГГД 193"
+  },
+  {
+   "id": "lakshminatha-pandit",
+   "source_ref": "ГГД 205",
+   "note": null,
+   "was": "ГГД 193"
+  },
+  {
+   "id": "ganga-mantri",
+   "source_ref": "ГГД 205",
+   "note": null,
+   "was": "ГГД 193"
+  },
+  {
+   "id": "jagannatha-mamu",
+   "source_ref": "ГГД 205",
+   "note": null,
+   "was": "ГГД 193"
+  },
+  {
+   "id": "shrikanthabharana-ananta",
+   "source_ref": "ГГД 206",
+   "note": null,
+   "was": "ГГД 193"
+  },
+  {
+   "id": "hastigopala",
+   "source_ref": "ГГД 206",
+   "note": null,
+   "was": "ГГД 193"
+  },
+  {
+   "id": "hari-acharya",
+   "source_ref": "ГГД 207",
+   "note": null,
+   "was": "ГГД 193"
+  },
+  {
+   "id": "shrinayana-mishra",
+   "source_ref": "ГГД 207",
+   "note": null,
+   "was": "ГГД 193"
+  },
+  {
+   "id": "kavidatta",
+   "source_ref": "ГГД 207",
+   "note": null,
+   "was": "ГГД 193"
+  },
+  {
+   "id": "sulochana",
+   "source_ref": "ГГД 207",
+   "note": null,
+   "was": "ГГД 193"
+  }
+ ],
+ "drop_relations": [
+  {
+   "id": 224,
+   "from": "madhva",
+   "to": "madhavi-gopi",
+   "why": "ГГД 169: mādhavī — mādhavācārya (Мадхава Ачарья), не Мадхвачарья"
+  },
+  {
+   "id": 291,
+   "from": "jiva-pandit",
+   "to": "sakhi-of-radharani",
+   "why": "ГГД 204: jīvaḥ śrī-vallabhātmajaḥ — Джива, сын Валлабхи (Джива Госвами); Джива Пандит — Индира, стих 169"
+  }
+ ],
+ "names": [
+  {
+   "entity": "jitamrita",
+   "ru": "Джитамитра",
+   "en": "Jitamitra",
+   "iast": "Jitāmitra",
+   "why": "ГГД 202: jitāmitraḥ"
+  }
+ ],
+ "set_ref": [
+  {
+   "id": "jiva-goswami",
+   "source_ref": "ГГД 195, 204"
+  }
+ ]
+}
