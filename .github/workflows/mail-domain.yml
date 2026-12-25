@@ -1,0 +1,26 @@
+name: mail-domain (почтовый домен отправителя — mahabhava.com)
+
+# Заводит домен в Resend, ставит его записи DNS в Cloudflare и просит проверку. Ключ не печатается.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q boto3
+      - name: Правки
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: d5cbe19470dc38599873eabfe148e6d1
+          D1_DATABASE_ID: 6226aded-dd03-4e74-977f-9cd0b509e73d
+          PYTHONUNBUFFERED: "1"
+        run: python tools/mail/resend_domain.py
