@@ -1,0 +1,31 @@
+name: library-snapshot (снимок библиотеки личностей для сверки)
+
+# Только чтение живой базы: сущности, имена, связи, профили, состав алтаря — одним файлом в релиз
+# `d1-mirror` (ассеты релиза доступны агенту). Нужен, когда ночной бэкап с archive.org недоступен.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q boto3 pdfminer.six
+      - name: Снимок
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: d5cbe19470dc38599873eabfe148e6d1
+          D1_DATABASE_ID: 6226aded-dd03-4e74-977f-9cd0b509e73d
+          PYTHONUNBUFFERED: "1"
+        run: python tools/library/export_snapshot.py
+      - name: В релиз
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload d1-mirror out/* --clobber
