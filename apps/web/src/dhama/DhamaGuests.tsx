@@ -50,13 +50,13 @@ function Tile({ item, label, onOpen }: { item: GuestItem; label: string; onOpen:
   );
 }
 
-export function DhamaGuests({ guests, title = "Гости Дхамы" }: { guests: Guest[]; title?: string }) {
+export function DhamaGuests({ guests, title = "Гости Дхамы" }: { guests: Guest[]; title?: string | null }) {
   const [viewer, setViewer] = useState<ViewerMedia | null>(null);
   const list = guests.filter((g) => g.items?.length);
   if (!list.length) return null;
   return (
-    <section aria-label={title} style={{ margin: "var(--space-8) 0 0" }}>
-      <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "var(--text-title3)", fontWeight: "var(--weight-bold)", letterSpacing: "var(--ls-title3)", lineHeight: "var(--lh-title3)", color: "var(--color-label)" }}>{title}</h2>
+    <section aria-label={title ?? "Гости Дхамы"} style={{ margin: title ? "var(--space-8) 0 0" : 0 }}>
+      {title && <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "var(--text-title3)", fontWeight: "var(--weight-bold)", letterSpacing: "var(--ls-title3)", lineHeight: "var(--lh-title3)", color: "var(--color-label)" }}>{title}</h2>}
       {list.map((g, gi) => {
         const frames = g.items.filter((it) => it.kind !== "audio");
         const sounds = g.items.filter((it) => it.kind === "audio");

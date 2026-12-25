@@ -186,7 +186,7 @@ export function MahabhavaShow({ name, blocks, onBack }: { name: string; blocks: 
     return () => { io.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
   }, [scenes]);
 
-  let afterChapter = false;
+  let afterChapter = false; let numsShown = false;
   const out: ReactNode[] = [];
   scenes.forEach((s, i) => {
     const tight = afterChapter && (s.t === "rail" || s.t === "figure" || s.t === "text" || s.t === "mile" || s.t === "statement");
@@ -201,12 +201,14 @@ export function MahabhavaShow({ name, blocks, onBack }: { name: string; blocks: 
               {s.steps.map((x, k) => <li key={k} className={k === s.steps.length - 1 ? "fin mds-gold" : undefined} style={vars({ "--i": k })}>{x}</li>)}
             </ol>
           </div></section>,
+        );
+        if (!numsShown) { numsShown = true; out.push(
           <section key={`${i}n`} className="mds-scene"><div className="mds-nums">
             <div className="mds-num mds-reveal"><Count to={150} suffix="+" /><span>Личностей на алтаре</span></div>
             <div className="mds-num mds-reveal" style={vars({ "--d": "120ms" })}><Count to={2010} /><span>Год, когда всё началось</span></div>
             {guests > 0 && <div className="mds-num mds-reveal" style={vars({ "--d": "240ms" })}><Count to={guests} /><span>Встреч с гостями Дхамы</span></div>}
           </div></section>,
-        );
+        ); }
         break;
       case "chapter":
         out.push(<section key={i} className="mds-scene"><div className="mds-col" style={{ maxWidth: 1024 }}>
@@ -220,7 +222,10 @@ export function MahabhavaShow({ name, blocks, onBack }: { name: string; blocks: 
       case "rail": out.push(<section key={i} className={cls} style={{ paddingTop: 0 }}><Rail images={s.images} /></section>); break;
       case "figure": out.push(<section key={i} className={cls} style={{ paddingTop: 0 }}><figure className="mds-figure mds-reveal"><img src={s.src} alt="" loading="lazy" decoding="async" /></figure></section>); break;
       case "text": out.push(<section key={i} className={cls}><div className="mds-col mds-reveal">{s.paras.map((p, k) => <p key={k} className="mds-text">{p}</p>)}</div></section>); break;
-      case "mile": out.push(<section key={i} className={cls}><div className="mds-col mds-mile mds-reveal" style={{ maxWidth: 1024 }}><b className="mds-gold">{s.year}</b><p>{s.text}</p></div></section>); break;
+      case "mile": out.push(<section key={i} className={cls}><div className="mds-col mds-mile mds-reveal" style={{ maxWidth: 1024 }}><b className="mds-gold">{s.year}</b>{(() => {
+        const m = s.text.match(/^([\s\S]{20,220}?[.!?])\s+([\s\S]+)$/);
+        return m ? <div><p>{m[1]}</p><p className="mds-text">{m[2]}</p></div> : <p>{s.text}</p>;
+      })()}</div></section>); break;
       case "quote":
         out.push(<section key={i} className="mds-scene"><figure className="mds-quote mds-reveal">
           <blockquote className={s.text.length > 260 ? "long" : undefined}>{s.text}</blockquote>
@@ -228,7 +233,10 @@ export function MahabhavaShow({ name, blocks, onBack }: { name: string; blocks: 
         </figure></section>);
         break;
       case "essay": out.push(<section key={i} className="mds-scene"><Essay title={s.title} byline={s.byline} paras={s.paras} /></section>); break;
-      case "guests": out.push(<section key={i} className="mds-scene"><div className="mds-guests mds-reveal"><DhamaGuests guests={s.guests} /></div></section>); break;
+      case "guests": out.push(<section key={i} className="mds-scene"><div className="mds-guests">
+        <h2 className="mds-headline mds-reveal">Гости Дхамы</h2>
+        <div className="mds-reveal" style={{ marginTop: "clamp(8px, 2vw, 24px)" }}><DhamaGuests guests={s.guests} title={null} /></div>
+      </div></section>); break;
     }
   });
 

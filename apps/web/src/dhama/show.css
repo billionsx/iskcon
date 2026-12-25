@@ -183,6 +183,7 @@
 /* веха */
 .mds-mile { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-top: clamp(28px, 4vw, 44px); border-top: 1px solid var(--mds-line); }
 .mds-mile b { font-family: var(--font-display); font-size: var(--mds-headline); line-height: 1; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.mds-mile p.mds-text { margin-top: 0.9em; font-size: var(--mds-body); line-height: 1.52; font-weight: 400; color: var(--mds-ink-2); }
 .mds-mile p { margin: 0; font-size: var(--mds-intro); line-height: 1.4; font-weight: 500; color: var(--mds-ink); text-wrap: pretty; }
 @media (min-width: 760px) { .mds-mile { grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: baseline; } }
 
