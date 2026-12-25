@@ -1,0 +1,40 @@
+name: page-snapshot (исходник страницы → git)
+
+# Сохраняет HTML внешней страницы в docs/data — чтобы сверять перенос с оригиналом
+# (песочница разработки до старого сайта не достаёт). Только чтение.
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Адрес страницы"
+        default: "https://iskcone.com/mahabhava"
+      out:
+        description: "Файл в docs/data/dhama/"
+        default: "source-mahabhava.html"
+
+permissions:
+  contents: write
+
+jobs:
+  snap:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Скачать
+        env:
+          U: ${{ inputs.url }}
+          O: ${{ inputs.out }}
+        run: |
+          mkdir -p docs/data/dhama
+          curl -sL -m 60 -A "Mozilla/5.0" "$U" -o "docs/data/dhama/$O"
+          echo "::notice::$(wc -c < "docs/data/dhama/$O") байт, заголовок: $(grep -oiE '<title>[^<]{0,90}' "docs/data/dhama/$O" | head -1)"
+      - name: В репозиторий
+        run: |
+          git config user.email "ceo@billionsx.com"; git config user.name "Billions X"
+          git add docs/data/dhama/
+          git commit -m "dhama: исходник страницы для сверки [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git fetch origin main -q; git merge-base --is-ancestor origin/main HEAD && break; GIT_EDITOR=true git rebase origin/main || true; sleep 3; done
+          git push origin HEAD:main

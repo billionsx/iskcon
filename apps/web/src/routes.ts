@@ -35,17 +35,16 @@
 export const SITE_HOST = "mahabhava.com";
 
 /** Прежние хосты, которые ЕЩЁ привязаны к воркеру и 301-ят на канонический.
- *  brajs.com — площадка разработки до 25.12.2026; в этот день основатель перевёл проект
- *  на mahabhava.com («давай полностью переносить все это на mahabhava.com»). Старые ссылки,
- *  закладки и QR-коды на brajs.com продолжают открываться — переадресацией.
- *  gaurangers.com снят с проекта решением основателя (18.07.2026) — он в списке снятых ниже. */
-export const ALIAS_HOSTS: readonly string[] = ["brajs.com"];
+ *  Пусто. brajs.com день (25.12.2026) прожил здесь переадресующим, а 26.12.2026 основатель
+ *  сказал: «нужно, чтобы все стало работать только на mahabhava.com. brajs.com мы не
+ *  используем больше» — он ушёл в список снятых ниже, как раньше gaurangers.com. */
+export const ALIAS_HOSTS: readonly string[] = [];
 
 /** Снятые с проекта хосты. Держим списком не для работы, а для ПАМЯТИ и гейта:
  *  снятый домен не должен вернуться в маршруты воркера случайно, а деплой пишет
  *  их состояние в `deploy_checks` — чтобы было видно, отвязались они на самом
  *  деле или всё ещё резолвятся. */
-export const RETIRED_HOSTS: readonly string[] = ["gaurangers.com", "www.gaurangers.com"];
+export const RETIRED_HOSTS: readonly string[] = ["gaurangers.com", "www.gaurangers.com", "brajs.com", "www.brajs.com"];
 
 /** Хост отправителя писем. Отдельно от SITE_HOST НАМЕРЕННО: почтовый домен
  *  считается рабочим только после верификации в Resend и включения Email Routing,

@@ -159,7 +159,7 @@ function Essay({ title, byline, paras }: { title: string | null; byline: string 
 
 export function MahabhavaShow({ name, blocks, onBack, cover }: { name: string; blocks: Block[]; onBack: () => void; cover?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
-  const { scenes, hero, lead, guests } = useMemo(() => build(blocks), [blocks]);
+  const { scenes, hero, lead } = useMemo(() => build(blocks), [blocks]);
 
   useEffect(() => {
     const el = root.current; if (!el) return;
@@ -206,7 +206,8 @@ export function MahabhavaShow({ name, blocks, onBack, cover }: { name: string; b
           <section key={`${i}n`} className="mds-scene"><div className="mds-nums">
             <div className="mds-num mds-reveal"><Count to={150} suffix="+" /><span>Личностей на алтаре</span></div>
             <div className="mds-num mds-reveal" style={vars({ "--d": "120ms" })}><Count to={2010} /><span>Год, когда всё началось</span></div>
-            {guests > 0 && <div className="mds-num mds-reveal" style={vars({ "--d": "240ms" })}><Count to={guests} /><span>Встреч с гостями Дхамы</span></div>}
+            {/* слово основателя 26.12.2026: встречи не считаются — их знак «бесконечность» */}
+            <div className="mds-num mds-reveal" style={vars({ "--d": "240ms" })}><b className="mds-gold">∞</b><span>Встреч с гостями Дхамы</span></div>
           </div></section>,
         ); }
         break;

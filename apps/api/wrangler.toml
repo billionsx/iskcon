@@ -36,7 +36,7 @@ preview_id = "cc34a9282bf14f5fb99f899cf3823d8d"
 enabled = true
 
 # Custom domain — api-поддомен КАНОНИЧЕСКОГО хоста из apps/web/src/routes.ts
-# (ЗКН-Н087·Г: pattern обязан равняться API_HOST реестра; зона brajs.com активна
+# (ЗКН-Н087·Г: pattern обязан равняться API_HOST реестра; зона mahabhava.com активна
 # в Cloudflare — на ней уже живёт custom_domain воркера iskcon-web).
 # 18.07.2026: gaurangers.com снят с проекта — прежний pattern умер вместе с зоной,
 # и /api-прокси сайта остался без апстрима (все витрины опустели).
@@ -45,10 +45,6 @@ enabled = true
 pattern = "api.mahabhava.com"
 custom_domain = true
 
-# Прежний api-хост держим привязанным: пока где-то жив старый адрес, он не должен бить в пустоту.
-[[routes]]
-pattern = "api.brajs.com"
-custom_domain = true
 
 # ---------------- staging ----------------
 [env.staging]
