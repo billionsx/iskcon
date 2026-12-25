@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Хроника Mahābhāva Dhāma: фото и видео канала слуги Дхамы и @mahabhava → своё хранилище → страница.
+
+Берёт всё, что не вошло в раздел «Гости Дхамы»: из выгрузки канала — фото и видео (видео не длиннее
+MAX_SEC), из Instagram — посты по адресам официального доступа владельца. Кладёт в хранилище R2
+(chronicle/…) и пишет на страницу Дхамы ОДИН блок kind="chronicle" (ord 9001): строки по месяцам,
+свежие сверху. Раздел переписывается по ходу переноса — страница наполняется, не дожидаясь конца.
+Идемпотентен: что уже лежит в хранилище — не качает.
+
+Env: как у visits_media.py · ONLY=ig|tg (по умолчанию оба) · LIMIT=N (сколько новых файлов за запуск)
+"""
+import asyncio, json, os, subprocess, sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import visits_media as vm
+
+ROOT = vm.ROOT
+PREFIX = "chronicle/"
+ORD = 9001
+MAX_SEC = 300
+DL = Path(os.environ.get("DL_DIR", "/tmp/dhama-chronicle"))
+MONTHS = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"]
+CT = {"mp4": "video/mp4", "jpg": "image/jpeg"}
+
+
+def stored():
+    out, tok = set(), None
+    while True:
+        kw = {"Bucket": vm.BUCKET, "Prefix": PREFIX, **({"ContinuationToken": tok} if tok else {})}
+        r = vm.s3().list_objects_v2(**kw)
+        out |= {o["Key"][len(PREFIX):] for o in r.get("Contents", [])}
+        if not r.get("IsTruncated"): return out
+        tok = r["NextContinuationToken"]
+
+
+def put(name, path):
+    vm.s3().upload_file(str(path), vm.BUCKET, PREFIX + name, ExtraArgs={"ContentType": CT[name.rsplit(".", 1)[-1]],
+                                                                       "CacheControl": "public, max-age=31536000, immutable"})
+    Path(path).unlink(missing_ok=True)
+
+
+def poster_of(video, dest):
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1", "-i", str(video), "-frames:v", "1",
+                    "-vf", "scale='min(1280,iw)':-2", "-q:v", "3", str(dest)], check=False)
+    if not dest.exists():  # ролик короче секунды — берём первый кадр
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-frames:v", "1", "-q:v", "3", str(dest)], check=False)
+    return dest.exists()
+
+
+def plan():
+    """Что должно быть в хронике: [{key, kind, date, file, poster, dur, src}] — свежие сверху."""
+    visits = json.loads(vm.PLAN.read_text(encoding="utf-8"))
+    ms = json.loads((ROOT / "docs" / "data" / "dhama" / "telegram-anudasa.json").read_text(encoding="utf-8"))["messages"]
+    by = {m["id"]: m for m in ms}
+    used, used_ig = set(), set()
+    for g in visits["guests"]:
+        used_ig |= set((g.get("ig") or [])[:vm.IG_PER_GUEST])
+        for pid in g["posts"]:
+            head = by.get(pid); used.add(pid)
+            if head and head.get("grouped_id"):
+                used |= {m["id"] for m in ms if m.get("grouped_id") == head["grouped_id"]}
+    items = []
+    for m in ms:
+        if m["id"] in used or m.get("fwd_from"): continue
+        if m.get("media") == "photo":
+            items.append({"key": f"tg-{m['id']}", "kind": "image", "date": m["date"][:10], "file": f"anudasa-{m['id']}.jpg", "tg": m["id"]})
+        elif m.get("media") == "video" and 0 < (m.get("duration") or 0) <= MAX_SEC:
+            items.append({"key": f"tg-{m['id']}", "kind": "video", "date": m["date"][:10], "file": f"anudasa-{m['id']}.mp4",
+                          "poster": f"anudasa-{m['id']}-poster.jpg", "dur": int(m["duration"]), "tg": m["id"]})
+    ig = json.loads(vm.IG_URLS.read_text(encoding="utf-8"))["media"]
+    for code, mi in ig.items():
+        if code in used_ig or not mi.get("date"): continue
+        if mi.get("type") == "VIDEO":
+            items.append({"key": f"ig-{code}", "kind": "video", "date": mi["date"], "file": f"ig-{code}.mp4", "poster": f"ig-{code}-poster.jpg",
+                          "url": mi.get("url"), "thumb": mi.get("thumb")})
+        else:
+            items.append({"key": f"ig-{code}", "kind": "image", "date": mi["date"], "file": f"ig-{code}.jpg", "url": mi.get("url")})
+    items.sort(key=lambda x: (x["date"], x["key"]), reverse=True)
+    return visits["page_slug"], items
+
+
+def publish(slug, items, have):
+    rows, cur = [], None
+    for it in items:
+        if it["file"] not in have: continue
+        y, mo = it["date"][:4], int(it["date"][5:7])
+        title = f"{MONTHS[mo - 1]} {y}"
+        if not cur or cur["who"] != title:
+            cur = {"who": title, "when": "", "items": []}; rows.append(cur)
+        row = {"kind": it["kind"], "src": "/media/" + PREFIX + it["file"]}
+        if it.get("poster") and it["poster"] in have: row["poster"] = "/media/" + PREFIX + it["poster"]
+        if it.get("dur"): row["dur"] = it["dur"]
+        cur["items"].append(row)
+    if not rows: return 0
+    vm.d1("DELETE FROM content_blocks WHERE slug = ? AND ord = ?", (slug, ORD))
+    vm.d1("INSERT INTO content_blocks (slug, ord, kind, text, image) VALUES (?,?,?,?,?)", (slug, ORD, "chronicle", json.dumps(rows, ensure_ascii=False), None))
+    n = sum(len(r["items"]) for r in rows)
+    print(f"::notice::хроника на странице: {n} кадров, месяцев {len(rows)}", flush=True)
+    return n
+
+
+async def main():
+    slug, items = plan()
+    only = os.environ.get("ONLY", ""); limit = int(os.environ.get("LIMIT") or 100000)
+    print(f"::notice::в хронике по плану {len(items)}: фото {sum(1 for i in items if i['kind'] == 'image')}, видео {sum(1 for i in items if i['kind'] == 'video')}", flush=True)
+    if os.environ.get("DRY"): return
+    have = stored(); DL.mkdir(parents=True, exist_ok=True); new = 0
+
+    def tick():
+        nonlocal new
+        new += 1
+        if new % 20 == 0: publish(slug, items, have)
+
+    # 1) Instagram — первым: адреса временные
+    if only in ("", "ig"):
+        for it in items:
+            if new >= limit: break
+            if "url" not in it or it["file"] in have or not it["url"]: continue
+            dest = DL / it["file"]
+            if not vm.fetch(it["url"], dest): continue
+            if it["kind"] == "video":
+                pp = DL / it["poster"]
+                if (it.get("thumb") and vm.fetch(it["thumb"], pp)) or poster_of(dest, pp): put(it["poster"], pp); have.add(it["poster"])
+            put(it["file"], dest); have.add(it["file"]); print(f"готово: {it['key']}", flush=True); tick()
+        publish(slug, items, have)
+    # 2) Telegram: сначала фото (лёгкие), потом видео, свежие первыми
+    if only in ("", "tg"):
+        todo = [it for it in items if "tg" in it and it["file"] not in have]
+        todo.sort(key=lambda x: x["kind"] != "image")   # устойчиво: порядок по дате сохраняется
+        if todo and new < limit:
+            from tg_archive import build_client, ensure_faststart
+            client = build_client(); await client.start()
+            ent = await client.get_entity(json.loads(vm.PLAN.read_text(encoding="utf-8"))["channel"])
+            for it in todo:
+                if new >= limit: break
+                m = await client.get_messages(ent, ids=it["tg"])
+                if not m or not (m.photo or m.video): print(f"::warning::поста {it['tg']} нет"); continue
+                dest = DL / it["file"]
+                try: await client.download_media(m, file=str(dest))
+                except Exception as e: print(f"::warning::не скачался пост {it['tg']}: {e}", flush=True); continue
+                if not dest.exists(): continue
+                if it["kind"] == "video":
+                    try: ensure_faststart(dest)
+                    except Exception as e: print(f"faststart {it['file']}: {e}")
+                    pp = DL / it["poster"]
+                    if poster_of(dest, pp): put(it["poster"], pp); have.add(it["poster"])
+                put(it["file"], dest); have.add(it["file"]); print(f"готово: {it['key']} ({it['kind']})", flush=True); tick()
+            await client.disconnect()
+    publish(slug, items, have)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

@@ -28,7 +28,8 @@ type Scene =
   | { t: "mile"; year: string; text: string }
   | { t: "quote"; text: string; sign: string | null }
   | { t: "essay"; title: string | null; byline: string | null; paras: string[] }
-  | { t: "guests"; guests: Guest[] };
+  | { t: "guests"; guests: Guest[] }
+  | { t: "chronicle"; months: Guest[] };
 
 interface RosterGroup { title: string; items: { name: string; id?: string }[] }
 interface Extras {
@@ -100,6 +101,10 @@ function build(blocks: Block[]) {
       if (signed) i++;
       continue;
     }
+    if (b.kind === "chronicle") {
+      try { const c = JSON.parse(b.text || "[]") as Guest[]; if (c.length) scenes.push({ t: "chronicle", months: c }); } catch { /* блок не разобран — сцены нет */ }
+      continue;
+    }
     if (b.kind === "guests") {
       try { const g = JSON.parse(b.text || "[]") as Guest[]; if (g.length) { scenes.push({ t: "guests", guests: g }); stat = g.length; } } catch { /* блок не разобран — сцены нет */ }
     }
@@ -153,12 +158,14 @@ function Rail({ images, caps }: { images: string[]; caps?: (string | null)[] }) 
 /** Фильм: обложка и кнопка; плеер подгружается только по нажатию. */
 function Film({ id }: { id: string }) {
   const [on, setOn] = useState(false);
+  const [small, setSmall] = useState(false);
   return (
     <div className="mds-film mds-reveal">
       {on
         ? <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1`} title="Видео" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
         : <button type="button" aria-label="Смотреть видео" onClick={() => setOn(true)}>
-            <img src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`} alt="" loading="lazy" decoding="async" />
+            <img src={`https://i.ytimg.com/vi/${id}/${small ? "hqdefault" : "maxresdefault"}.jpg`} alt="" loading="lazy" decoding="async"
+              onLoad={(e) => { if (!small && e.currentTarget.naturalWidth <= 120) setSmall(true); }} onError={() => setSmall(true)} />
             <span className="mds-film-play"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
           </button>}
     </div>
@@ -251,7 +258,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
   scenes.forEach((s, i) => {
     const tight = afterChapter && (s.t === "rail" || s.t === "figure" || s.t === "text" || s.t === "mile" || s.t === "statement" || s.t === "roster");
     const cls = "mds-scene" + (tight ? " mds-tight" : "");
-    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster";
+    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster";
     switch (s.t) {
       case "path":
         out.push(
@@ -312,6 +319,11 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
           </div>
         )}
         <div className="mds-reveal" style={{ marginTop: "clamp(8px, 2vw, 24px)" }}><DhamaGuests guests={s.guests} title={null} /></div>
+      </div></section>); break;
+      case "chronicle": out.push(<section key={i} className="mds-scene"><div className="mds-guests">
+        <div className="mds-eyebrow mds-reveal">Telegram · Instagram</div>
+        <h2 className="mds-headline mds-reveal">Хроника Дхамы</h2>
+        <div className="mds-reveal" style={{ marginTop: "clamp(8px, 2vw, 24px)" }}><DhamaGuests guests={s.months} title={null} /></div>
       </div></section>); break;
     }
   });

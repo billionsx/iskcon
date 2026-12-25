@@ -1,0 +1,55 @@
+name: dhama-chronicle (хроника Дхамы → хранилище R2 → страница Дхамы)
+
+# Фото и видео канала слуги Дхамы и @mahabhava, не вошедшие в «Гости Дхамы», переносятся в своё
+# хранилище R2 и встают на страницу разделом «Хроника». Раздел обновляется по ходу переноса.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "Только план (ничего не качать и не писать)"
+        type: boolean
+        default: false
+      only:
+        description: "ig | tg | пусто — оба"
+        type: string
+        default: ""
+
+# Telegram-сессия одна на все джобы — общая очередь, иначе сессию отзывают.
+concurrency:
+  group: tg-archive-session
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      # cryptg — быстрая расшифровка Telegram: без неё скачивание видео идёт в разы медленнее.
+      - run: pip install -q -r tools/tg-archive/requirements.txt cryptg boto3
+      # ffmpeg — готовой сборкой из pip: установка через apt на раннере 24.12.2026 висела дольше 5 минут.
+      - name: ffmpeg
+        run: |
+          ffmpeg -version >/dev/null 2>&1 && exit 0
+          pip install -q imageio-ffmpeg
+          sudo ln -sf "$(python -c 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+          ffmpeg -version | head -1
+      - name: Перенос
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION_STRING: ${{ secrets.TG_SESSION_STRING }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: d5cbe19470dc38599873eabfe148e6d1
+          D1_DATABASE_ID: 6226aded-dd03-4e74-977f-9cd0b509e73d
+          DRY: ${{ inputs.dry && '1' || '' }}
+          ONLY: ${{ inputs.only }}
+          PYTHONUNBUFFERED: "1"
+        run: python tools/dhama/chronicle_media.py

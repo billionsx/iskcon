@@ -260,10 +260,10 @@ def main():
     slug = plan["page_slug"]
     base = d1("SELECT COUNT(*) AS n FROM content_blocks WHERE slug = ? AND ord < ?", (slug, ORD0))[0]["n"]
     if not base: raise SystemExit(f"у страницы {slug} нет блоков — раздел некуда дописывать")
-    d1("DELETE FROM content_blocks WHERE slug = ? AND ord >= ?", (slug, ORD0))
+    d1("DELETE FROM content_blocks WHERE slug = ? AND ord >= ? AND kind = 'guests'", (slug, ORD0))  # хронику (ord 9001) ведёт chronicle_media.py
     for i, (kind, text, image) in enumerate(blocks):
         d1("INSERT INTO content_blocks (slug, ord, kind, text, image) VALUES (?,?,?,?,?)", (slug, ORD0 + i, kind, text, image))
-    got = d1("SELECT COUNT(*) AS n FROM content_blocks WHERE slug = ? AND ord >= ?", (slug, ORD0))[0]["n"]
+    got = d1("SELECT COUNT(*) AS n FROM content_blocks WHERE slug = ? AND ord >= ? AND kind = 'guests'", (slug, ORD0))[0]["n"]
     if got != len(blocks): raise SystemExit(f"записано {got} блоков из {len(blocks)}")
     OUT.write_text(json.dumps({"bucket": BUCKET, "prefix": PREFIX, "page_slug": slug, "blocks": len(blocks), "guests": guests},
                               ensure_ascii=False, indent=1), encoding="utf-8")
