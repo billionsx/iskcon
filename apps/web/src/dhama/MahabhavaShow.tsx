@@ -164,7 +164,7 @@ export function MahabhavaShow({ name, blocks, onBack }: { name: string; blocks: 
   useEffect(() => {
     const el = root.current; if (!el) return;
     // появления
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: el, threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: el, threshold: 0, rootMargin: "0px 0px -10% 0px" }   /* порог 0: высокая сцена (гости) никогда не наберёт долю видимости */);
     el.querySelectorAll(".mds-reveal").forEach((n) => io.observe(n));
     // прокрутка → --p
     let raf = 0;
