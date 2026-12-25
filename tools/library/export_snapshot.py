@@ -4,7 +4,7 @@
 Кладёт library-snapshot.json.gz: сущности, имена, связи, категории, профили, состав алтаря Дхамы.
 Рядом — текст «Гаура-ганоддеша-дипики» (санскрит, IAST) для сверки тождеств стих в стих.
 """
-import gzip, json, os, sys, urllib.request
+import gzip, json, os, sys, urllib.error, urllib.request
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "dhama"))
 import visits_media as vm
@@ -41,5 +41,7 @@ try:
     from pdfminer.high_level import extract_text
     (OUT / "ggd-sanskrit.txt").write_text(extract_text(str(pdf)), encoding="utf-8"); pdf.unlink()
     print("ggd text", (OUT / "ggd-sanskrit.txt").stat().st_size, flush=True)
+except urllib.error.HTTPError as e:
+    print(f"::warning::текст ГГД не получен: {e.code} {e.read().decode(errors='replace')[:200]}", flush=True)
 except Exception as e:
     print(f"::warning::текст ГГД не получен: {e}", flush=True)

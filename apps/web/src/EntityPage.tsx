@@ -23,6 +23,7 @@ const REALM_BASE: Record<string, string> = { krishna: "/krishna", chaitanya: "/g
 import { BackIcon } from "./ui/icons";
 import { PersonHeroCard } from "./PersonHeroCard";
 import { galleryFor } from "./personaGallery";
+import { GGD_VERSE } from "./ggdVerses";
 import { Rail } from "./AcharyaScreen";
 import { renderTerms } from "./ui/Skt";
 import { cleanCardText } from "./cardText";
@@ -1239,9 +1240,10 @@ export default function EntityPage({ id, onBack, onOpen, onNavigate, onOpenColle
     ...(data?.in ?? []).map((r) => ({ r, dir: "in" as const })),
   ].find((x) => x.r.relation === "gauranga-lila-identity" && x.r.id);
   // Тождество без источника читается выдумкой (основатель, 26.12.2026: «откуда ты это взял?»).
-  // Пары реестра взяты из «Гаура-ганоддеша-дипики» Кави Карнапуры — называем её прямо на карточке.
-  const idSrc = (data?.source_ref ?? "").startsWith("ГГД") ? " · по «Гаура-ганоддеша-дипике» Кави Карнапуры" : "";
-  const identity = idRel ? (idRel.dir === "out" ? `В Кришна Лиле — ${idRel.r.name_ru || idRel.r.id}` : `В Гауранга Лиле — ${idRel.r.name_ru || idRel.r.id}`) + idSrc : null;
+  // Источник называем только там, где пара найдена в самом тексте, — с номером стиха.
+  const idVerse = idRel ? GGD_VERSE[idRel.dir === "out" ? `${id}>${idRel.r.id}` : `${idRel.r.id}>${id}`] : undefined;
+  const identity = idRel ? (idRel.dir === "out" ? `В Кришна Лиле — ${idRel.r.name_ru || idRel.r.id}` : `В Гауранга Лиле — ${idRel.r.name_ru || idRel.r.id}`)
+    + (idVerse ? ` · Гаура-ганоддеша-дипика, ${idVerse}` : "") : null;
   // Классификация для ВКЛ: авторитетная «надпись» (eyebrow) + вторичные чипы без дублей.
   const { eyebrow, heroChips } = (() => {
     const cats = data?.categories ?? [];
