@@ -2,7 +2,7 @@
  "bucket": "mahabhava-media",
  "prefix": "guests/",
  "page_slug": "/mahabhava",
- "blocks": 52,
+ "blocks": 1,
  "guests": [
   {
    "who": "Шрила Бхакти Бринга Говинда Свами Махарадж и Дханурдхара Свами Махарадж",
@@ -57,6 +57,15 @@
      "poster": "anudasa-430-poster.jpg",
      "date": "2025-10-30",
      "duration": 21
+    },
+    {
+     "post": "DgzQrnHBtkK",
+     "kind": "video",
+     "file": "ig-DgzQrnHBtkK.mp4",
+     "poster": "ig-DgzQrnHBtkK-poster.jpg",
+     "date": "2026-12-11",
+     "duration": null,
+     "from": "instagram"
     }
    ]
   },
@@ -200,6 +209,33 @@
      "poster": "anudasa-1018-poster.jpg",
      "date": "2026-12-09",
      "duration": 322
+    },
+    {
+     "post": "DgueziBoR37",
+     "kind": "video",
+     "file": "ig-DgueziBoR37.mp4",
+     "poster": "ig-DgueziBoR37-poster.jpg",
+     "date": "2026-12-09",
+     "duration": null,
+     "from": "instagram"
+    },
+    {
+     "post": "DgugVEwheP2",
+     "kind": "video",
+     "file": "ig-DgugVEwheP2.mp4",
+     "poster": "ig-DgugVEwheP2-poster.jpg",
+     "date": "2026-12-09",
+     "duration": null,
+     "from": "instagram"
+    },
+    {
+     "post": "DguiEShhnKu",
+     "kind": "video",
+     "file": "ig-DguiEShhnKu.mp4",
+     "poster": "ig-DguiEShhnKu-poster.jpg",
+     "date": "2026-12-09",
+     "duration": null,
+     "from": "instagram"
     }
    ]
   },
@@ -334,6 +370,15 @@
      "poster": "anudasa-975-poster.jpg",
      "date": "2026-11-02",
      "duration": 89
+    },
+    {
+     "post": "DfP1H5HI4XA",
+     "kind": "video",
+     "file": "ig-DfP1H5HI4XA.mp4",
+     "poster": "ig-DfP1H5HI4XA-poster.jpg",
+     "date": "2026-11-02",
+     "duration": null,
+     "from": "instagram"
     }
    ]
   },
@@ -388,6 +433,15 @@
      "poster": "anudasa-966-poster.jpg",
      "date": "2026-10-30",
      "duration": 73
+    },
+    {
+     "post": "DfGPW8voJCw",
+     "kind": "video",
+     "file": "ig-DfGPW8voJCw.mp4",
+     "poster": "ig-DfGPW8voJCw-poster.jpg",
+     "date": "2026-10-30",
+     "duration": null,
+     "from": "instagram"
     }
    ]
   },
@@ -411,6 +465,15 @@
      "poster": null,
      "date": "2026-10-29",
      "duration": 2908
+    },
+    {
+     "post": "DfEhI1qR6K4",
+     "kind": "video",
+     "file": "ig-DfEhI1qR6K4.mp4",
+     "poster": "ig-DfEhI1qR6K4-poster.jpg",
+     "date": "2026-10-29",
+     "duration": null,
+     "from": "instagram"
     }
    ]
   },
@@ -453,6 +516,24 @@
      "poster": "anudasa-990-poster.jpg",
      "date": "2026-11-11",
      "duration": 40
+    },
+    {
+     "post": "DgI48ElIQPf",
+     "kind": "video",
+     "file": "ig-DgI48ElIQPf.mp4",
+     "poster": "ig-DgI48ElIQPf-poster.jpg",
+     "date": "2026-11-24",
+     "duration": null,
+     "from": "instagram"
+    },
+    {
+     "post": "DgI6fFQoIMH",
+     "kind": "video",
+     "file": "ig-DgI6fFQoIMH.mp4",
+     "poster": "ig-DgI6fFQoIMH-poster.jpg",
+     "date": "2026-11-24",
+     "duration": null,
+     "from": "instagram"
     }
    ]
   },
@@ -515,6 +596,24 @@
      "poster": "anudasa-1016-poster.jpg",
      "date": "2026-12-08",
      "duration": 179
+    },
+    {
+     "post": "Dgr6syRuaGs",
+     "kind": "video",
+     "file": "ig-Dgr6syRuaGs.mp4",
+     "poster": "ig-Dgr6syRuaGs-poster.jpg",
+     "date": "2026-12-08",
+     "duration": null,
+     "from": "instagram"
+    },
+    {
+     "post": "DguXE8BRrnr",
+     "kind": "video",
+     "file": "ig-DguXE8BRrnr.mp4",
+     "poster": "ig-DguXE8BRrnr-poster.jpg",
+     "date": "2026-12-09",
+     "duration": null,
+     "from": "instagram"
     }
    ]
   }
