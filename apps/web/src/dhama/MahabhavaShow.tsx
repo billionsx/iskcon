@@ -29,7 +29,8 @@ type Scene =
   | { t: "quote"; text: string; sign: string | null }
   | { t: "essay"; title: string | null; byline: string | null; paras: string[] }
   | { t: "guests"; guests: Guest[] }
-  | { t: "chronicle"; months: Guest[] };
+  | { t: "chronicle"; months: Guest[] }
+  | { t: "instagram"; feed: Guest[] };
 
 interface RosterGroup { title: string; items: { name: string; id?: string }[] }
 interface Extras {
@@ -103,6 +104,10 @@ function build(blocks: Block[]) {
     }
     if (b.kind === "chronicle") {
       try { const c = JSON.parse(b.text || "[]") as Guest[]; if (c.length) scenes.push({ t: "chronicle", months: c }); } catch { /* блок не разобран — сцены нет */ }
+      continue;
+    }
+    if (b.kind === "instagram") {
+      try { const f = JSON.parse(b.text || "[]") as Guest[]; if (f.length) scenes.push({ t: "instagram", feed: f.map((x) => ({ ...x, who: "" })) }); } catch { /* блок не разобран — сцены нет */ }
       continue;
     }
     if (b.kind === "guests") {
@@ -258,7 +263,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
   scenes.forEach((s, i) => {
     const tight = afterChapter && (s.t === "rail" || s.t === "figure" || s.t === "text" || s.t === "mile" || s.t === "statement" || s.t === "roster");
     const cls = "mds-scene" + (tight ? " mds-tight" : "");
-    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster";
+    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster";
     switch (s.t) {
       case "path":
         out.push(
@@ -320,8 +325,13 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         )}
         <div className="mds-reveal" style={{ marginTop: "clamp(8px, 2vw, 24px)" }}><DhamaGuests guests={s.guests} title={null} /></div>
       </div></section>); break;
+      case "instagram": out.push(<section key={i} className="mds-scene"><div className="mds-guests">
+        <div className="mds-eyebrow mds-reveal">Instagram</div>
+        <h2 className="mds-headline mds-reveal">@mahabhava</h2>
+        <div className="mds-reveal" style={{ marginTop: "clamp(8px, 2vw, 24px)" }}><DhamaGuests guests={s.feed} title={null} /></div>
+      </div></section>); break;
       case "chronicle": out.push(<section key={i} className="mds-scene"><div className="mds-guests">
-        <div className="mds-eyebrow mds-reveal">Telegram · Instagram</div>
+        <div className="mds-eyebrow mds-reveal">День за днём</div>
         <h2 className="mds-headline mds-reveal">Хроника Дхамы</h2>
         <div className="mds-reveal" style={{ marginTop: "clamp(8px, 2vw, 24px)" }}><DhamaGuests guests={s.months} title={null} /></div>
       </div></section>); break;

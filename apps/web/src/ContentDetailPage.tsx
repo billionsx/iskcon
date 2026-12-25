@@ -419,6 +419,7 @@ export default function ContentDetailPage({ slug, onBack, onOpenContent, onOpenB
                         return b.image ? <Figure key={i} src={b.image} /> : null;
                       }
                       case "chronicle":
+                      case "instagram":
                       case "extras": return null;   // данные презентации Дхамы, не текст
                       case "guests": {
                         let gs: Guest[] = [];

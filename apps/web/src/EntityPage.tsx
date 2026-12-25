@@ -1238,7 +1238,10 @@ export default function EntityPage({ id, onBack, onOpen, onNavigate, onOpenColle
     ...(data?.out ?? []).map((r) => ({ r, dir: "out" as const })),
     ...(data?.in ?? []).map((r) => ({ r, dir: "in" as const })),
   ].find((x) => x.r.relation === "gauranga-lila-identity" && x.r.id);
-  const identity = idRel ? (idRel.dir === "out" ? `В Кришна Лиле — ${idRel.r.name_ru || idRel.r.id}` : `В Гауранга Лиле — ${idRel.r.name_ru || idRel.r.id}`) : null;
+  // Тождество без источника читается выдумкой (основатель, 26.12.2026: «откуда ты это взял?»).
+  // Пары реестра взяты из «Гаура-ганоддеша-дипики» Кави Карнапуры — называем её прямо на карточке.
+  const idSrc = (data?.source_ref ?? "").startsWith("ГГД") ? " · по «Гаура-ганоддеша-дипике» Кави Карнапуры" : "";
+  const identity = idRel ? (idRel.dir === "out" ? `В Кришна Лиле — ${idRel.r.name_ru || idRel.r.id}` : `В Гауранга Лиле — ${idRel.r.name_ru || idRel.r.id}`) + idSrc : null;
   // Классификация для ВКЛ: авторитетная «надпись» (eyebrow) + вторичные чипы без дублей.
   const { eyebrow, heroChips } = (() => {
     const cats = data?.categories ?? [];

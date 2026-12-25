@@ -41,9 +41,26 @@ export const PERSONA_GALLERY: Record<string, string[]> = {
   ],
 };
 
-/** Галерея обложек личности: кураторский список или одиночное фото из реестра. */
+/** Образы личностей на алтаре Mahābhāva Dhāma — фото с исходной страницы Дхамы, подписи основателя. */
+export const DHAMA_MURTI: Record<string, string> = {
+  "raghunatha-das-goswami": "/media/site/ed05a505632343e3d060.jpeg",
+  "madhavendra-puri": "/media/site/a482dce257c7ce9c5b5b.jpeg",
+  "svarupa-damodara-goswami": "/media/site/6e3406e20ca83389bfc2.jpeg",
+  "ramananda-raya": "/media/site/e00272339d886fd7e3ce.jpeg",
+  "jahnavi-devi": "/media/site/49946a0ed07e08c37e5f.jpeg",
+  "yamuna-devi": "/media/site/d94145dd4de1a21542f4.jpeg",
+  "bhugarbha-goswami": "/media/site/598c099999d166cee97c.jpeg",
+  "baladeva-vidyabhushana": "/media/site/c2bcb6730573e2d738ba.jpeg",
+  "narahari-sarakara-thakur": "/media/site/3a652cbfd132376d1173.jpeg",
+  "prabodhananda-saraswati-thakur": "/media/site/6fdb8e34451497614d9d.jpeg",
+};
+
+/** Галерея обложек личности: кураторский список или фото из реестра; образ с алтаря Дхамы — следом. */
 export function galleryFor(id: string, fallbackImage?: string | null): string[] {
   const g = PERSONA_GALLERY[id];
   if (g && g.length) return g;
-  return fallbackImage ? [fallbackImage] : [];
+  const out = fallbackImage ? [fallbackImage] : [];
+  const m = DHAMA_MURTI[id];
+  if (m && !out.includes(m)) out.push(m);
+  return out;
 }

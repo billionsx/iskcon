@@ -63,13 +63,13 @@ export function DhamaGuests({ guests, title = "Гости Дхамы" }: { guest
         const sounds = g.items.filter((it) => it.kind === "audio");
         return (
           <div key={gi} style={{ marginTop: "var(--space-5)", paddingTop: "var(--space-5)", borderTop: "1px solid var(--color-hairline)" }}>
-            <div className="guest-who" style={{ fontFamily: "var(--font-text)", fontSize: "var(--guest-name, var(--text-headline))", lineHeight: "var(--lh-headline)", fontWeight: "var(--weight-semibold)", color: "var(--color-label)" }}>{g.who}</div>
+            {g.who && <div className="guest-who" style={{ fontFamily: "var(--font-text)", fontSize: "var(--guest-name, var(--text-headline))", lineHeight: "var(--lh-headline)", fontWeight: "var(--weight-semibold)", color: "var(--color-label)" }}>{g.who}</div>}
             {g.when && <div style={{ marginTop: 2, fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", lineHeight: "var(--lh-footnote)", color: "var(--color-label-2)" }}>{g.when}</div>}
             {frames.length > 0 && (
               <div style={{ display: "flex", gap: 8, marginTop: "var(--space-3)", overflowX: "auto", scrollSnapType: "x proximity", WebkitOverflowScrolling: "touch", scrollbarWidth: "none" }}>
                 {frames.map((it, ii) => (
-                  <Tile key={ii} item={it} label={g.who}
-                    onOpen={() => setViewer({ type: it.kind === "video" ? "video" : "image", url: it.src, title: g.who, subtitle: g.when })} />
+                  <Tile key={ii} item={it} label={g.who || "Mahābhāva Dhāma"}
+                    onOpen={() => setViewer({ type: it.kind === "video" ? "video" : "image", url: it.src, title: g.who || "Mahābhāva Dhāma", subtitle: g.when })} />
                 ))}
               </div>
             )}

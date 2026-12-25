@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Хроника Mahābhāva Dhāma: фото и видео канала слуги Дхамы и @mahabhava → своё хранилище → страница.
 
-Берёт всё, что не вошло в раздел «Гости Дхамы»: из выгрузки канала — фото и видео (видео не длиннее
-MAX_SEC), из Instagram — посты по адресам официального доступа владельца. Кладёт в хранилище R2
-(chronicle/…) и пишет на страницу Дхамы ОДИН блок kind="chronicle" (ord 9001): строки по месяцам,
-свежие сверху. Раздел переписывается по ходу переноса — страница наполняется, не дожидаясь конца.
+Берёт всё, что не вошло в раздел «Гости Дхамы»: из выгрузки канала — фото и видео любой длины, из Instagram — посты по
+адресам официального доступа владельца. Кладёт в хранилище R2 (chronicle/…) и пишет на страницу Дхамы
+ДВА блока: kind="chronicle" (ord 9001) — только Telegram, строки по месяцам, свежие сверху; и
+kind="instagram" (ord 9002) — лента @mahabhava одной строкой БЕЗ дат. Слово основателя 26.12.2026:
+«хроника и инстаграмная лента — не одно и то же, в инстаграм мы выкладываем не по порядку» — число
+поста Instagram днём события не считается. Раздел переписывается по ходу переноса — страница наполняется, не дожидаясь конца.
 Идемпотентен: что уже лежит в хранилище — не качает.
 
 Env: как у visits_media.py · ONLY=ig|tg (по умолчанию оба) · LIMIT=N (сколько новых файлов за запуск)
@@ -18,7 +20,7 @@ import visits_media as vm
 ROOT = vm.ROOT
 PREFIX = "chronicle/"
 ORD = 9001
-MAX_SEC = 300
+ORD_IG = 9002
 DL = Path(os.environ.get("DL_DIR", "/tmp/dhama-chronicle"))
 MONTHS = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"]
 CT = {"mp4": "video/mp4", "jpg": "image/jpeg"}
@@ -65,9 +67,9 @@ def plan():
         if m["id"] in used or m.get("fwd_from"): continue
         if m.get("media") == "photo":
             items.append({"key": f"tg-{m['id']}", "kind": "image", "date": m["date"][:10], "file": f"anudasa-{m['id']}.jpg", "tg": m["id"]})
-        elif m.get("media") == "video" and 0 < (m.get("duration") or 0) <= MAX_SEC:
+        elif m.get("media") == "video":
             items.append({"key": f"tg-{m['id']}", "kind": "video", "date": m["date"][:10], "file": f"anudasa-{m['id']}.mp4",
-                          "poster": f"anudasa-{m['id']}-poster.jpg", "dur": int(m["duration"]), "tg": m["id"]})
+                          "poster": f"anudasa-{m['id']}-poster.jpg", "dur": int(m.get("duration") or 0), "tg": m["id"]})
     ig = json.loads(vm.IG_URLS.read_text(encoding="utf-8"))["media"]
     for code, mi in ig.items():
         if code in used_ig or not mi.get("date"): continue
@@ -81,22 +83,25 @@ def plan():
 
 
 def publish(slug, items, have):
-    rows, cur = [], None
+    def row_of(it):
+        row = {"kind": it["kind"], "src": "/media/" + PREFIX + it["file"]}
+        if it.get("poster") and it["poster"] in have: row["poster"] = "/media/" + PREFIX + it["poster"]
+        if it.get("dur"): row["dur"] = it["dur"]
+        return row
+    rows, cur, feed = [], None, []
     for it in items:
         if it["file"] not in have: continue
+        if "tg" not in it: feed.append(row_of(it)); continue
         y, mo = it["date"][:4], int(it["date"][5:7])
         title = f"{MONTHS[mo - 1]} {y}"
         if not cur or cur["who"] != title:
             cur = {"who": title, "when": "", "items": []}; rows.append(cur)
-        row = {"kind": it["kind"], "src": "/media/" + PREFIX + it["file"]}
-        if it.get("poster") and it["poster"] in have: row["poster"] = "/media/" + PREFIX + it["poster"]
-        if it.get("dur"): row["dur"] = it["dur"]
-        cur["items"].append(row)
-    if not rows: return 0
-    vm.d1("DELETE FROM content_blocks WHERE slug = ? AND ord = ?", (slug, ORD))
-    vm.d1("INSERT INTO content_blocks (slug, ord, kind, text, image) VALUES (?,?,?,?,?)", (slug, ORD, "chronicle", json.dumps(rows, ensure_ascii=False), None))
+        cur["items"].append(row_of(it))
+    for ord_, kind, data in ((ORD, "chronicle", rows), (ORD_IG, "instagram", [{"who": "@mahabhava", "when": "", "items": feed}] if feed else [])):
+        vm.d1("DELETE FROM content_blocks WHERE slug = ? AND ord = ?", (slug, ord_))
+        if data: vm.d1("INSERT INTO content_blocks (slug, ord, kind, text, image) VALUES (?,?,?,?,?)", (slug, ord_, kind, json.dumps(data, ensure_ascii=False), None))
     n = sum(len(r["items"]) for r in rows)
-    print(f"::notice::хроника на странице: {n} кадров, месяцев {len(rows)}", flush=True)
+    print(f"::notice::на странице: хроника {n} кадров за {len(rows)} мес. · лента Instagram {len(feed)}", flush=True)
     return n
 
 
