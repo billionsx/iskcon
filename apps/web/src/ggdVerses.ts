@@ -2,6 +2,7 @@
  * Тождества Гауранга Лила ↔ Кришна Лила, подтверждённые по санскритскому тексту
  * «Гаура-ганоддеша-дипики» Кави Карнапуры (сверка 26.12.2026, docs/entity-registry/audit/).
  * Ключ — «id в Гауранга Лиле>id в Кришна Лиле», значение — номер стиха, где оба имени стоят вместе.
+ * Одноимённые и соседние стихи (Гаруда 116/117, Кувера, Рупа, Вамши, Ганга) прочитаны глазами.
  * Пары, которых здесь нет, на карточке источником НЕ подписываются: они ещё не сверены.
  */
 export const GGD_VERSE: Record<string, number> = {
@@ -22,7 +23,7 @@ export const GGD_VERSE: Record<string, number> = {
   "ganga-devi>ganga": 69,
   "gangadasa-pandit>vasishtha": 53,
   "garuda-kumuda>kumuda": 116,
-  "garuda-pandit>garuda": 116,
+  "garuda-pandit>garuda": 117,
   "gauridasa-pandit>subala": 128,
   "gopala-bhatta-goswami>guna-manjari": 184,
   "gopinatha-acharya>brahma": 75,
@@ -115,7 +116,7 @@ export const GGD_VERSE: Record<string, number> = {
   "uddharana-datta>subahu": 129,
   "upendra-mishra>parjanya": 35,
   "vallabhacharya>janaka": 44,
-  "vamshi-dasa-thakura>krishna-flute": 180,
+  "vamshi-dasa-thakura>krishna-flute": 179,
   "vanamala-pandit>maladhara": 144,
   "vanamali-acharya>vishvamitra": 49,
   "vanamali-chitra>chitra-devi": 161,
