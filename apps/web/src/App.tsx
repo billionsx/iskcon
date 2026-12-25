@@ -1123,6 +1123,9 @@ export default function App() {
   const [notesInitial, setNotesInitial] = useState<{ attach?: NoteAttach; openId?: string; nonce: number } | null>(null);
   const [openCatalog, setOpenCatalog] = useState(false);
   const [openContent, setOpenContent] = useState<string | null>(null);
+  // Главная (адрес «/») — презентация Mahābhāva Dhāma. Решение основателя 25.12.2026:
+  // «сразу презентация Махабхава Дхамы на главной». Приложение открывается из неё.
+  const [openCover, setOpenCover] = useState(false);
   const [openAdmin, setOpenAdmin] = useState(false);
   const [openDownloader, setOpenDownloader] = useState(false);
   const [openStoriesTool, setOpenStoriesTool] = useState(false);
@@ -1238,6 +1241,7 @@ const RESERVED: readonly string[] = [
      * а роутер — от корня (искал личность и не находил). Экран пуст, «назад» —
      * и молитва открывалась. Адрес состояния строит ТОТ ЖЕ словарь, что читает
      * роутер (ЗКН-Н041), и он всегда абсолютный. */
+    if (openCover) return ROUTES.home();
     if (openBhajan) return ROUTES.bhajan(openBhajan);
     if (openKirtanArtist) return "/kirtans/" + openKirtanArtist;
     if (openFavorites) return "/favorites";
@@ -1320,6 +1324,7 @@ const RESERVED: readonly string[] = [
     const clean = (path || "/").replace(/\/+$/, "") || "/";
     if (clean === "/donate") { setDonate(true); return; }   // оверлей доната — подложку не трогаем
     setDonate(false);
+    setOpenCover(false);
     setOpenBook(null); setBookTarget(null); setOpenBhajan(null); setOpenKirtanArtist(null); setOpenCatalog(false); setOpenContent(null); setOpenAdmin(false); setOpenEntity(null); setOpenCollection(null); setOpenFavorites(false); setOpenSearch(false); setOpenNotes(false); setOpenNoteId(null); setOpenCart(false); setOpenJapa(false); setOpenDiary(false); setOpenVow(false); setOpenDarshan(false); setOpenDailyVerse(false); setOpenPath(false); setOpenPuja(false); setOpenPrivacy(false); setOpenEkadashi(false); setOpenProgress(false); setPrasadamSection(null); setPrasadamRecipe(null); setOpenCookbook(false); setCookbookChapter(null); setOpenCenter(null); setOpenMyCenters(false); setOpenCenterNew(false); setOpenCenterEdit(null); setOpenCenterSchedule(null); setOpenCenterDeities(null); setOpenCenterEvents(null); setOpenCenterPhotos(null); setOpenModeration(false); setOpenDhama(null); setOpenTirtha(null); setOpenDownloader(false); setOpenStoriesTool(false); setOpenPost(null);
     const seg0 = clean.split("/")[1] ?? "";
 
@@ -1336,7 +1341,7 @@ const RESERVED: readonly string[] = [
       if (base) setTab(base);
     }
 
-    if (clean === "/") { setTab(HOME_TAB); return; }
+    if (clean === "/") { setTab(HOME_TAB); setOpenCover(true); return; }
     // ЗКН-Н005: разделы Садханы — свои адреса (Практика / Календарь / Кабинет)
     /* ЗКН-Н023 — САДХАНА: каждый инструмент в КОРНЕ (схема основателя).
      *   /sadhana /japa /story /verse /promise /progress /darshan /calendar /ekadashi /id */
@@ -1730,7 +1735,7 @@ const RESERVED: readonly string[] = [
     if (!next.startsWith("/")) return;
     if (window.location.pathname !== next) pushUrl(next);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [routeGen, tab, openBook, openBhajan, openKirtanArtist, openCatalog, openContent, openAdmin, openEntity, openCollection, openFavorites, openNotes, openNoteId, openCart, openJapa, openDiary, openVow, openDarshan, openDailyVerse, openEkadashi, openProgress, prasadamSection, prasadamRecipe, openCookbook, cookbookChapter, openCenter, openMyCenters, openCenterNew, openCenterEdit, openCenterSchedule, openCenterDeities, openCenterEvents, openCenterPhotos, openModeration, openDhama, openTirtha, openDownloader, openStoriesTool]);
+  }, [routeGen, tab, openBook, openBhajan, openKirtanArtist, openCatalog, openContent, openCover, openAdmin, openEntity, openCollection, openFavorites, openNotes, openNoteId, openCart, openJapa, openDiary, openVow, openDarshan, openDailyVerse, openEkadashi, openProgress, prasadamSection, prasadamRecipe, openCookbook, cookbookChapter, openCenter, openMyCenters, openCenterNew, openCenterEdit, openCenterSchedule, openCenterDeities, openCenterEvents, openCenterPhotos, openModeration, openDhama, openTirtha, openDownloader, openStoriesTool]);
 
   // «Назад»: единый стек. Если под нами есть запись приложения — pop; иначе (прямой
   // вход/QR на корневой записи) уходим к логическому родителю (главная), НЕ покидая сайт.
@@ -1866,7 +1871,7 @@ const RESERVED: readonly string[] = [
     // адрес личности — в КОРНЕ (ЗКН-Н023). pushUrl, чтобы «назад» вернул откуда пришёл.
     if (typeof window !== "undefined" && window.location.pathname !== "/" + id) pushUrl("/" + id);
   }
-  const tabBarVisible = !openAdmin && !openBook && !openBhajan && !openKirtanArtist && !openCatalog && !openContent && !openEntity && !openCollection && !openFavorites && !openSearch && !openNotes && !openNoteId && !openCart && !openJapa && !openDiary && !openVow && !openDarshan && !openDailyVerse && !openPath && !openPuja && !openPrivacy && !openEkadashi && !openProgress && !prasadamSection && !prasadamRecipe && !openCookbook && !cookbookChapter && !openCenter && !openMyCenters && !openCenterNew && !openCenterEdit && !openCenterSchedule && !openCenterDeities && !openCenterEvents && !openCenterPhotos && !openModeration && !openDhama && !openTirtha && !openDownloader && !openStoriesTool;
+  const tabBarVisible = !openCover && !openAdmin && !openBook && !openBhajan && !openKirtanArtist && !openCatalog && !openContent && !openEntity && !openCollection && !openFavorites && !openSearch && !openNotes && !openNoteId && !openCart && !openJapa && !openDiary && !openVow && !openDarshan && !openDailyVerse && !openPath && !openPuja && !openPrivacy && !openEkadashi && !openProgress && !prasadamSection && !prasadamRecipe && !openCookbook && !cookbookChapter && !openCenter && !openMyCenters && !openCenterNew && !openCenterEdit && !openCenterSchedule && !openCenterDeities && !openCenterEvents && !openCenterPhotos && !openModeration && !openDhama && !openTirtha && !openDownloader && !openStoriesTool;
   // Главное нижнее меню остаётся поверх страниц-оверлеев со скроллом (книга, ПКЛ,
   // контент, каталоги) — чтобы из любой главы/карточки можно было перейти в раздел.
   // Читалки (fixed, z70) и модалки перекрывают пилюлю (z40) сами → конфликта нет.
@@ -1928,6 +1933,17 @@ const RESERVED: readonly string[] = [
         ) : openDhama && getDhama(openDhama) ? (
           <main key={openDhama} style={{ position: "relative", height: "100dvh", overflow: "hidden" }}>
             <DhamaDetailPage dhama={getDhama(openDhama)!} onBack={goBack} onOpenTirtha={(tid) => navigate(ROUTES.tirtha(openDhama!, tid))} />
+          </main>
+        ) : openCover ? (
+          <main style={{ position: "relative", height: "100dvh", overflow: "hidden" }}>
+            <ContentDetailPage
+              slug="mahabhava"
+              cover
+              onBack={() => navigate(ROUTES.darshan())}
+              onOpenContent={(sl) => navigate("/" + String(sl).replace(/^\/+/, ""))}
+              onOpenBook={(workId) => openRef(`book:${workId}`)}
+              onOpenRef={(href) => openRef(href)}
+            />
           </main>
         ) : openContent ? (
           <main style={{ position: "relative", height: "100dvh", overflowX: "hidden", overflowY: "auto", overscrollBehavior: "contain" }}>

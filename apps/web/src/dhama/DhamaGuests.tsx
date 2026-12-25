@@ -9,6 +9,7 @@
  * Данные — один блок страницы (kind = "guests", text = JSON), файлы — своё хранилище.
  */
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { MediaViewer, type ViewerMedia } from "../MediaViewer";
 import { AudioShowcaseCard } from "../AudioShowcaseCard";
 
@@ -81,7 +82,8 @@ export function DhamaGuests({ guests, title = "Гости Дхамы" }: { guest
           </div>
         );
       })}
-      <MediaViewer media={viewer} onClose={() => setViewer(null)} />
+      {/* в тело документа: внутри сцены с transform просмотр вставал не на весь экран */}
+      {viewer && createPortal(<MediaViewer media={viewer} onClose={() => setViewer(null)} />, document.body)}
     </section>
   );
 }

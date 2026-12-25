@@ -157,7 +157,7 @@ function Essay({ title, byline, paras }: { title: string | null; byline: string 
   );
 }
 
-export function MahabhavaShow({ name, blocks, onBack }: { name: string; blocks: Block[]; onBack: () => void }) {
+export function MahabhavaShow({ name, blocks, onBack, cover }: { name: string; blocks: Block[]; onBack: () => void; cover?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const { scenes, hero, lead, guests } = useMemo(() => build(blocks), [blocks]);
 
@@ -244,9 +244,9 @@ export function MahabhavaShow({ name, blocks, onBack }: { name: string; blocks: 
     <div ref={root} className="mds">
       <div className="mds-progress" aria-hidden />
       <header className="mds-nav">
-        <button type="button" className="mds-nav-btn" aria-label="Назад" onClick={onBack}><Chevron dir="left" /></button>
+        {cover ? <span style={{ width: 36 }} /> : <button type="button" className="mds-nav-btn" aria-label="Назад" onClick={onBack}><Chevron dir="left" /></button>}
         <div className="mds-nav-title">{name}</div>
-        <span style={{ width: 36 }} />
+        {cover ? <button type="button" className="mds-pill" onClick={onBack}>Приложение</button> : <span style={{ width: 36 }} />}
       </header>
       <section className="mds-hero" data-p="hero">
         <div className="mds-hero-pin">
@@ -260,7 +260,16 @@ export function MahabhavaShow({ name, blocks, onBack }: { name: string; blocks: 
           <div className="mds-cue" aria-hidden><Chevron dir="down" /></div>
         </div>
       </section>
-      <main className="mds-main">{out}</main>
+      <main className="mds-main">
+        {out}
+        {cover && (
+          <section className="mds-scene mds-outro">
+            <div className="mds-eyebrow mds-reveal">ISKCON ONE LOVE</div>
+            <h2 className="mds-headline mds-reveal">Даршаны, книги, катха, киртаны и личности — в одном приложении.</h2>
+            <button type="button" className="mds-cta mds-reveal" onClick={onBack}>Открыть приложение</button>
+          </section>
+        )}
+      </main>
     </div>
   );
 }

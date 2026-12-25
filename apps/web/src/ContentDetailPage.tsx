@@ -228,7 +228,7 @@ function ContentNavAction({ arrow, disabled, onClick, children }: { arrow?: "pre
   );
 }
 
-export default function ContentDetailPage({ slug, onBack, onOpenContent, onOpenBook, onOpenRef }: { slug: string; onBack: () => void; onOpenContent: (slug: string) => void; onOpenBook: (workId: string) => void; onOpenRef: (href: string) => void }) {
+export default function ContentDetailPage({ slug, onBack, onOpenContent, onOpenBook, onOpenRef, cover }: { slug: string; cover?: boolean; onBack: () => void; onOpenContent: (slug: string) => void; onOpenBook: (workId: string) => void; onOpenRef: (href: string) => void }) {
   const [data, setData] = useState<ContentDetail | null>(null);
   const [err, setErr] = useState(false);
   const [t, setT] = useState(0); // 0..1 прогресс ухода hero под навбар
@@ -331,7 +331,7 @@ export default function ContentDetailPage({ slug, onBack, onOpenContent, onOpenB
   const isPath = (t: string | null) => !!t && (t.match(/→/g) || []).length >= 4 && t.length < 160;
 
   // Mahābhāva Dhāma — не статья, а презентация: тот же набор блоков, собранный сценами.
-  if (data && data.slug === "-mahabhava" && useBlocks) return <MahabhavaShow name={data.name} blocks={blocks} onBack={onBack} />;
+  if (data && data.slug === "-mahabhava" && useBlocks) return <MahabhavaShow name={data.name} blocks={blocks} onBack={onBack} cover={cover} />;
 
   return (
     <div style={{ position: "fixed", top: 0, bottom: 0, left: "var(--safe-l)", right: "var(--safe-r)", margin: "0 auto", width: "100%", maxWidth: "var(--read-max)", zIndex: 70, display: "flex", flexDirection: "column", background: "var(--color-bg)" }}>

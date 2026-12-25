@@ -93,6 +93,15 @@
 }
 .mds-progress { position: fixed; top: 0; left: 0; z-index: 41; height: 2px; width: calc(100% * var(--read, 0)); background: linear-gradient(90deg, var(--mds-gold-c), var(--mds-gold-a)); }
 
+.mds-pill { height: 30px; padding: 0 14px; border-radius: 15px; border: none; cursor: pointer; font-family: var(--font-text); font-size: var(--text-footnote); font-weight: 600; letter-spacing: -0.005em;
+  color: rgb(0, 0, 0); background: var(--mds-ink); transition: transform 0.2s var(--mds-ease), opacity 0.2s var(--mds-ease); }
+.mds-pill:active { transform: scale(0.95); }
+.mds-outro { text-align: center; padding-bottom: calc(var(--mds-gap) + env(safe-area-inset-bottom, 0px)); }
+.mds-outro .mds-headline { max-width: 15em; margin: 16px auto 0; }
+.mds-cta { margin-top: clamp(28px, 4vw, 44px); height: 52px; padding: 0 28px; border-radius: 26px; border: none; cursor: pointer; font-family: var(--font-text); font-size: var(--text-body); font-weight: 600;
+  color: rgb(0, 0, 0); background: var(--mds-ink); transition: transform 0.2s var(--mds-ease), opacity 0.2s var(--mds-ease); }
+.mds-cta:active { transform: scale(0.96); }
+
 /* ── герой: кадр во весь экран, медленно отъезжает и гаснет под текстом ── */
 /* кадр стоит на месте, а страница наезжает на него сверху, как занавес */
 .mds-hero { position: relative; height: 100svh; }

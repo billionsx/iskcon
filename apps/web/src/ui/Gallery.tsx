@@ -7,6 +7,7 @@
  * Человек листал экран за экраном и терял текст. Серия — одно место на странице.
  */
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 function CloseGlyph() {
   return <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" /></svg>;
@@ -28,7 +29,9 @@ export function Lightbox({ images, start, onClose }: { images: string[]; start: 
     document.body.style.overflow = "hidden";
     return () => { window.removeEventListener("keydown", onKey, true); document.body.style.overflow = prev; };
   }, [start, onClose]);
-  return (
+  // В тело документа: предок с transform/will-change (появление сцен презентации) становится опорой
+  // для position:fixed, и просмотр вставал «криво» — внутри ленты, а не на весь экран (25.12.2026).
+  return createPortal(
     <div role="dialog" aria-modal="true" aria-label="Просмотр фотографий"
       style={{ position: "fixed", inset: 0, zIndex: 120, background: "rgba(0,0,0,0.96)", display: "flex", flexDirection: "column", animation: "fadein .18s ease" }}>
       <div style={{ flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "calc(env(safe-area-inset-top,0px) + 6px) 8px 6px" }}>
@@ -47,7 +50,8 @@ export function Lightbox({ images, start, onClose }: { images: string[]; start: 
           </div>
         ))}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
