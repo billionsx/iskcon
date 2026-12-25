@@ -1,0 +1,656 @@
+{
+"list_ctx": "Этот стих стоит в перечне преданных, о которых Кави Карнапура говорит: сакхи и манджари, определённые Шримати Радхарани к подобающему каждой служению, вместе с Гаурой и его близкими приняли мужской облик (стихи 194–198).",
+"verses": {
+"35": {
+"ru": "Пастух по имени Парджанья, дед Кришны, родился в Шрихатте как Упендра Мишра, отец семерых сыновей.",
+"iast": "[CCN 10.73] parjanyo nāmā gopāla āsīt kṛṣṇa-pitāmahaḥ | upendra-miśraḥ san jātaḥ śrī-haṭṭe sapta-putravān"
+},
+"36": {
+"ru": "Варияси — гопи Враджа, которую называли высокочтимой, бабушка Кришны по отцу, — здесь носит имя Камалавати.",
+"iast": "mahāmanyābhidhā gopī vraje yāsīd varīyasī | kṛṣṇa-pitāmahī saiva nāmnātra kamalāvatī"
+},
+"37": {
+"ru": "Яшода и Нанда, царь Враджа, что прежде во Вриндаване были кладезем вкуса любви, стали Шачи и Джаганнатхой Пурандарой — в этом нет сомнения.",
+"iast": "purā yaśodā-vrajarāja-nandau vṛndāvane prema-rasākarau yau | śacī-jagannātha-purandarābhidhau babhūvatus tau na ca saṁśayo’tra"
+},
+"40": {
+"ru": "Рохини и Васудева, родители Рамы и Кришны, родились лучшими из брахманов — Падмавати и Мукундой. В них вошли также Шри Сумитра и Дашаратха.",
+"iast": "rohiṇī vasudevau yau pitarau rāma-kṛṣṇayoḥ | padmavatī-mukundau tau santau jātau dvijottamau | śrī-sumitrā-daśarathau tāv apy aviśatām amū"
+},
+"41": {
+"ru": "Паурнамаси, что во Врадже дарила радость Говинде, — это ачарья Шрила Говинда, слагавший песни и стихи.",
+"iast": "paurṇamāsī vraje yāsīd govindānanda-kāriṇī | ācāryaḥ śrīla-govindo gīta-padyādi-kārakaḥ"
+},
+"42": {
+"ru": "Амбика, кормилица, что прежде во Врадже давала грудное молоко, — это Малини, супруга Шривасы.",
+"iast": "nāmnāmbikā vraje dhātrī stanya-dātrī sthitā purā | saiveyaṁ malinī nāmnī śrīvāsa-gṛhiṇī matā"
+},
+"43": {
+"ru": "Сестра Амбики по имени Килимбика, вкушавшая остатки трапезы Кришны, — это Нараяни.",
+"iast": "ambikāyāḥ svasā yāsīn nāmnā śrīla kilimbikā | kṛṣṇocchiṣṭaṁ prabhuñjānā seyaṁ nārāyaṇī matā"
+},
+"44": {
+"ru": "Тот, кто прежде был великим царём Джанакой, владыкой Митхилы, ныне Валлабхачарья; его считают также и Бхишмакой.",
+"iast": "purāsīj janako rājā mithilādhipatir mahān | adhunā vallabhācāryo bhīṣmako’pi ca sammataḥ"
+},
+"45": {
+"ru": "Шри Джанаки и Рукмини — его дочь по имени Лакшми; о ней под именем Лакшми сказано в «Чайтанья-чарите».",
+"iast": "śrī-jānakī rukmiṇī ca lakṣmī nāmnī ca tat-sutā | caitanya-carite vyaktā lakṣmī-nāmnī ca sā yathā"
+},
+"47": {
+"ru": "Шри Санатана Мишра прежде был царём Сатраджитом; его дочь Вишнуприя, мать мира, — воплощение Бху.",
+"iast": "śrī sanātana miśro’yaṁ purā satrājito nṛpaḥ | viṣṇupriyā jagan-mātā yat-kanyā bhū-svarūpiṇī"
+},
+"49": {
+"ru": "Вишвамитра, устроивший свадьбу Шри Рамы, и брахман, которого Рукмини послала к Шри Кешаве, — это Ванамали, что тем же делом заслужил имя ачарьи.",
+"iast": "ity ādi | viśvāmitro’pi ghaṭakaḥ śrī-rāmodvaha-karmaṇi | rukmiṇyā preṣito vipro yaś ca śrī-keśavaṁ prati | tāvarāṁ vanamālī yat karmaṇācāryatāṁ gataḥ"
+},
+"50": {
+"ru": "Брахман Кулака, которого Сатраджит послал к Мадхаве устроить свадьбу Сатьи, — это Шри Кашинатха.",
+"iast": "yaś ca satrājitā vipraḥ prahito mādhavaṁ prati | satyodvāhāya kulakaḥ śrī-kāśīnātha eva saḥ"
+},
+"51": {
+"ru": "Джагадананда Пандит — проявление Сатьябхамы.",
+"iast": "kenāvāntarabhedena bhedaṁ kurvanti sātvatāḥ | satyabhāmā prakāśo'pi jagadānanda-paṇḍitaḥ"
+},
+"52": {
+"ru": "Мудрец Сандипани, что прежде в Матхуре дал Кришне священный шнур, ныне стал Кешавой Бхарати.",
+"iast": "mathurāyāṁ yajña sūtraṁ purā kṛṣṇāya yo muniḥ | dadau sāndīpaniḥ so’bhūd adya keśava bhāratī"
+},
+"53": {
+"ru": "Мудрец Васиштха, что прежде был гуру Рагхунатхи, в особом проявлении — Гангадаса и Сударшана.",
+"iast": "purāsīd raghunāthasya yo vaśiṣṭha munir guruḥ | sa prakāśa-viśeṣeṇa gaṅgādāsa-sudarśanau"
+},
+"54": {
+"ru": "Тот, кто прежде во Врадже был известен как Вришабхану, ныне почтенный Пундарика Видьянидхи.",
+"iast": "vṛṣabhānutayā khyātaḥ purā yo vraja-maṇḍale | adhunā puṇḍarīkākṣo vidyānidhi mahāśayaḥ"
+},
+"57": {
+"ru": "Его особым проявлением считают и Шри Мадхаву Мишру; а его супругу Ратнавати мудрые называют Киртидой.",
+"iast": "tat-prakāśa-viśeṣo'pi miśraḥ śrī-mādhavo mataḥ | ratnāvatī tu tat-patnī kīrtidā kīrtitā budhaiḥ"
+},
+"65": {
+"ru": "Шри Варуни и Ревати — две его возлюбленные, Васудха и Джахнави, дочери великого душой Шри Сурьядаса, сияющего как солнце, который есть сам Какудми.",
+"iast": "śrī vāruṇī revata vaṁśa sambhave tasya priye dve vasudhā ca jāhnavī | śrī sūrya dāsasya mahātmanaḥ sute kakudmī rūpasya ca sārya tejasaḥ"
+},
+"66": {
+"ru": "Одни называют Шри Васудху-деви Анангой-манджари, другие — Джахнави. Верно и то и другое — таково мнение святых.",
+"iast": "kecit śrī-vasudhā-devīṁ kalāv api vivṛṇvate | anaṅga mañjarīṁ kecij jāhnavīṁ ca pracakṣate | ubhayaṁ tu samīcīnaṁ pūrva nyāyāt satāṁ matam"
+},
+"67": {
+"ru": "Проявление Санкаршаны, именуемое Возлежащим на молочном океане, стало Вирачандрой, чей облик неотличен от Чайтаньи.",
+"iast": "saṅkarṣaṇasya yo vyūhaḥ payobdhi-śāyi-nāmakaḥ | sa eva vīracandro’bhūc caitanyābhinna-vigrahaḥ"
+},
+"69": {
+"ru": "Ганга, рождённая от стопы Вишну, под своим же именем родилась дочерью Нитьянанды; царь Шантану — это Мадхава.",
+"iast": "viṣṇu-pādodbhavā gaṅgā yāsīt sā nija nāmataḥ | nityānandātmajā jātā mādhavaḥ śantanur nṛpaḥ"
+},
+"70": {
+"ru": "Третье проявление, Прадьюмна, стал близким другом, что во Врадже помогал играм Радхи и Мадхавы; он — Рагхунандана, чьё тело неотлично от Шри Чайтаньи.",
+"iast": "vyūhas tṛtīyaḥ pradyumnaḥ priya-narma-sakho'bhavat | cakre līlā-sahāyaṁ yo rādhā mādhavayor vraje | śrī caitanyādvaita tanuḥ sa eva raghu-nandanaḥ"
+},
+"71": {
+"ru": "Четвёртое проявление, Анируддха, — это Вакрешвара Пандит; танцем, рождённым погружением в Кришну, он радовал Господа.",
+"iast": "vyūhas tūryo'niruddho yo sa vakreśvara-paṇḍitaḥ | kṛṣṇāveśaja nṛtyena prabhoḥ sukham ajījanat"
+},
+"75": {
+"ru": "Под именем Гопинатхи Ачарьи следует знать Брахму, владыку мира, которого знатоки тантры причисляют к девяти вьюхам.",
+"iast": "gopīnāthācārya-nāmnā brahmā jñeyo jagat-patiḥ | nava-vyūhe tu gaṇito yas tantre tantra-vedibhiḥ"
+},
+"81": {
+"ru": "Кувера, друг Махадевы и владыка гухьяков, ныне Кувера Пандит — отец [Адвайты], лучший из знающих.",
+"iast": "mahādevasya mitraṁ yaḥ kuvero guhyakeśvaraḥ | kuvera-paṇḍitaḥ so’dya janako’sya vidāmbaraḥ"
+},
+"86": {
+"ru": "Его супруга ныне — богиня Йогамайя, сошедшая в облике Ситы; а Шри — её проявление.",
+"iast": "yogamāyā bhagavatī gṛhiṇī tasya sāmpratam | sītā-rūpeṇāvatīrṇā śrī-nāmnā tat-prakāśataḥ"
+},
+"88": {
+"ru": "Одни говорят, что он прежде был Карттикеей; другие, знатоки расы, — что гопи по имени Ачьюта. Верно и то и другое, ибо оба соединились в одном.",
+"iast": "yaḥ kārttikeyaḥ prāg āsīd iti jalpanti kecana | kecid āhū rasa-vido’cyuta-nāmnī tu gopikā || ubhayaṁ tu samīcīnaṁ dvayor ekatra saṅgatāt | kārttikeyaḥ kṛṣṇa-miśras tat-sāmyād iti kecana"
+},
+"89": {
+"ru": "Нандини и Джангали следует знать, по порядку, как Джаю и Виджаю.",
+"iast": "nandinī jaṅgalī jñeyā jayā ca vijayā kramāt"
+},
+"90": {
+"ru": "Мудрый Шриваса Пандит прежде был мудрецом Нарадой. А лучший из мудрецов Парвата, друг Нарады, — это Шри Рама Пандит, его младший брат.",
+"iast": "śrīvāsa-paṇḍito dhīmān yaḥ purā nārado muniḥ | parvatākhyo muni-varo ya āsīn nārada-priyaḥ | sa rāma-paṇḍitaḥ śrīmāns tat-kaniṣṭha-sahodaraḥ"
+},
+"91": {
+"ru": "Мурари Гупта — Хануман, Шри Пурандара — Ангада, а тот, кто носил имя Сугривы, — это Говиндананда.",
+"iast": "murāri gupto hanumān aṅgadaḥ śrī-purandaraḥ | yaḥ śrī-sugrīva-nāmāsīd govindānanda eva saḥ"
+},
+"92": {
+"ru": "Тот, кто прежде был Вибхишаной, известен как Рамачандра Пури. Джатила, свекровь Радхики, по некой причине вошла в него; потому Махапрабху и стал ограничивать свою трапезу.",
+"iast": "vibhīṣaṇo yaḥ prāg āsīd rāmacandra-purī smṛtaḥ | uvācāto gaura-harir naitad rāmasya kāraṇam || jaṭilā rādhikā-śvaśrūḥ kāryato’viśad eva tam | ato mahāprabhur bhikṣā-saṅkocādi tato’karot"
+},
+"93": {
+"ru": "Сын мудреца Ричики по имени Брахма, великий подвижник, родился вместе с Прахладой — как тот, кого зовут Харидасом.",
+"iast": "ṛcīkasya muneḥ putro nāmnā brahmā mahātapāḥ | prahlādena samaṁ jāto haridāsākhyako'pi san"
+},
+"97": {
+"ru": "Ананта, Сукхананда, Говинда, Рагхунатха, Кришнананда, Кешава, Шри Дамодара и Рагхава — все с титулом Пури; в них по порядку следует узнавать восемь совершенств начиная с анимы, что прежде были во Вриндаване.",
+"iast": "anataś ca sukhānando govindo raghunāthakaḥ | kṛṣṇānandaḥ keśavaś ca śrī-dāmodara-rāghavau | pury-upādhi-kramāj jñeyā aṇimādy-aṣṭa-siddhayaḥ"
+},
+"100": {
+"ru": "Девять сыновей Джаянти, девять великих преданных, что некогда отвечали царю Джанаке, ныне стали санньяси и всегда рядом с Гаурой Хари: Шри Нрисимхананда Тиртха, Шри Сатьянанда Бхарати, Шри Нрисимха, Чидананда и Джаганнатха с титулом Тиртха…",
+"iast": "śrī-nṛsiṁhānanda-tīrthaḥ śrī-satyānanda-bhāratī | śrī-nṛsiṁha-cidānanda-jagannāthā hi tīrthakāḥ"
+},
+"101": {
+"ru": "…Васудева с титулом Тиртха, Шри Рама, Пурушоттама, авадхута по имени Гаруда и Шри Гопендра Ашрама — из девяти сыновей Джаянти, что ныне стали санньяси и всегда рядом с Гаурой Хари.",
+"iast": "tīrthābhidho vāsudevaḥ śrī-rāmaḥ puruṣottamaḥ | garuḍākhyāvadhūtaś ca śrī-gopendrākhya āśramaḥ"
+},
+"102": {
+"ru": "Девять сокровищ, известных в мире, — Падма, Шанкха и прочие — родились здесь любимцами Господа, с именами, в которых звучат «нидхи», «ратна» и «гарбха».",
+"iast": "loke ye nidhayaḥ khyātāḥ padma-śaṅkhādayo nava | atraiva nidhi-ratnākhya-garbha-jātāḥ prabhoḥ priyāḥ"
+},
+"103": {
+"ru": "Девять сокровищ, известных в мире, — Падма, Шанкха и прочие — родились здесь любимцами Господа: Шри Шринидхи, Шри Гарбха, Кавиратна, Судханидхи, Видьянидхи, Гунанидхи, Ратнабаху, лучший из брахманов, Шриман Ачарьяратна и Шри Ратнакара Пандит.",
+"iast": "śrī-śrīnidhiś ca śrī-garbhaḥ kavi-ratnaḥ sudhā-nidhiḥ | vidyā-nidhir guṇa-nidhī ratna-bāhur dvijāgraṇīḥ | śrīmān ācāryaratnaś ca śrī-ratnākara paṇḍitaḥ"
+},
+"104": {
+"ru": "Ниламбара Чакраварти в собрании предсказал грядущее рождение Гауры — потому его называют Гаргой.",
+"iast": "nīlāmbaras cakravartī gaurasya bhāvi-janma yat | sabhāyāṁ kathāyamāsa tenāsau garga ucyate"
+},
+"106": {
+"ru": "Шри Девананда Пандит, знаток смысла Пуран, прежде был мудрецом Бхагури, пандитом в собрании Нанды.",
+"iast": "purāṇānām artha-vettā śrī-devānanda paṇḍitaḥ | purāsīn nanda-pariṣat-paṇḍito bhāgurir muniḥ"
+},
+"107": {
+"ru": "Кашинатха, Локанатха, Шринатха и Раманатха — эти четверо преданных-гьяни, без сомнения, Санака и его братья.",
+"iast": "kāśīnātho lokanāthaḥ śrīnātho rāmanāthakaḥ | catvāro’mī jñānī-bhaktāḥ sanakādyā na saṁśayaḥ"
+},
+"109": {
+"ru": "Тот, кто был Ведавьясой, ныне Вриндаван дас; друг Кусумапида по некой причине вошёл в него.",
+"iast": "veda-vyāso ya evāsīd dāso vṛndāvano’dhunā | sakhā yaḥ kusumāpīḍaḥ kāryatas taṁ samāviśat"
+},
+"111": {
+"ru": "Ачарья Шри Джаганнатха, Ганга-даса, дорогой Господу, прежде в Нидхуване был Дурвасой, дорогим гопи.",
+"iast": "ācāryaḥ śrī-jagannātho gaṅgā-dāsaḥ prabhu-priyaḥ | āsīn nidhu-vane prāg yo durvāsā gopikā-priyaḥ"
+},
+"112": {
+"ru": "Чандрашекхару Ачарью мудрые знают как Чандру; и Шриман Уддхава дас — нисшествие, осенённое Чандрой.",
+"iast": "candraśekhara ācāryaś candro jñeyo vicakṣaṇaiḥ | śrīmān uddhava-dāso'pi candrāveśāvatārakaḥ"
+},
+"113": {
+"ru": "Шримад Вишвешвара Ачарья прежде был Дивакарой — Солнцем.",
+"iast": "ataś caitanya hariṇā kathito’yaṁ niśāpatiḥ | śrīmad viśveśvarācāryo yaḥ prāg āsīd divākaraḥ"
+},
+"114": {
+"ru": "Тот, кто прежде был Вишвакармой, ныне Бхаскара Тхакур. Нищий Ванамали прежде был брахманом Судамой: обретя богатство рядом с Господом, он счёл его горем и ушёл странствовать.",
+"iast": "viśvakarmā purā yo’bhūd adya bhāskara-ṭhakkuraḥ | bhikṣako vanamālī yaḥ sudāmāsīd dvijo purā | dhanaṁ prāpya prabhoḥ saṅge duḥkhaṁ matvābhramad yataḥ"
+},
+"115": {
+"ru": "Двое привратников Вайкунтхи, Джая и Виджая, ныне по своей воле родились как Шри Джаганнатха и Мадхава.",
+"iast": "vaikuṇṭhe dvāra-pālau yau jayādya-vijayāntakau | tāv adya jātau svecchātaḥ śrī-jagannātha-mādhavau"
+},
+"116": {
+"ru": "Пундарикакша и Кумуда, прославленные на Вайкунтхе, родились в Гауде под именами Говинда и Гаруда, дорогие Господу.",
+"iast": "puṇḍarīkākṣa-kumudau khyātau vaikuṇṭha-maṇḍale | govinda-garuḍākhyau tau jātau gauḍe prabhoḥ priyau"
+},
+"117": {
+"ru": "Гаруда Пандит ныне — тот, кто прежде был известен как Гаруда. Тот, кто прежде носил имя Акруры, — Гопинатха Симха; некоторые же говорят, что Акрура — это Кешава Бхарати.",
+"iast": "garuḍaḥ paṇḍitaḥ so’dya garuḍo yaḥ purā śrutaḥ | purā yo’krūra-nāmāsīt sa gopīnātha-siṁhakaḥ | iti kecit prabhāṣante’krūraḥ keśava bhāratī"
+},
+"118": {
+"ru": "Парамананда Пури прежде был Уддхавой. Махараджа Индрадьюмна, что прежде поклонялся Джаганнатхе, ныне родился Пратапарудрой, равным Индре.",
+"iast": "purī paramānando ya āsīd uddhavaḥ purā || indradyumno mahārājo jagannāthārcakaḥ purā | jātaḥ pratāparudraḥ san sama indreṇa so’dhunā"
+},
+"119": {
+"ru": "Сарвабхаума Бхаттачарья прежде был Брихаспати на небесах.",
+"iast": "bhaṭṭācāryaḥ sārvabhaumaḥ purāsīd gīṣpatir divi"
+},
+"120": {
+"ru": "Некий близкий друг по имени Арджуна и Пандава Арджуна, соединившись, стали Раманандой Раем, дорогим Господу.",
+"iast": "priya-narma-sakhā kaścid arjunaḥ pāṇḍavo’rjunaḥ | militvā samabhūd rāmānanda-rāyaḥ prabhoḥ priyaḥ"
+},
+"122": {
+"ru": "Гаура сказал Бхавананде: «Ты — супруг Притхи».",
+"iast": "lalitety āhur eke yat tad ekenānumanyante | bhavānandaṁ prati prāha gauro yat tvaṁ pṛthā-patiḥ"
+},
+"126": {
+"ru": "Тот, кто прежде носил имя Шридамы, ныне великий Абхирама, что поднял бревно, которое несли тридцать два человека.",
+"iast": "purā śrīdāma-nāmāsīd abhirāmo’dhunā mahān | dvātriṁśatā janair eva bāhyaṁ kāṣṭham uvāha yaḥ"
+},
+"127": {
+"ru": "Тот, кто прежде носил имя Судамы, ныне Сундара Тхакур; а друг Васудама — Шри Дхананджая Пандит.",
+"iast": "purā sudāma-nāmāsīd adya sundara-ṭhakkuraḥ | vasudāma-sakhā yaś ca paṇḍitaḥ śrī-dhanañjayaḥ"
+},
+"128": {
+"ru": "Субала, лучший из дорогих друзей, — это Гауридас Пандит; а Махабала — тот, кого звали Камалакара Пиппалаи.",
+"iast": "subalo yaḥ priya-śreṣṭhaḥ sa gaurīdāsa-paṇḍitaḥ | kamalākara-pippalāi-nāmnāsīd yo mahābalaḥ"
+},
+"129": {
+"ru": "Пастух Субаху из Враджа — это Уддхарана Датта; а друг Махабаху из Враджа — Шриман Махеша Пандит.",
+"iast": "subāhur yo vraje gopo datta uddhāraṇākhyakaḥ | maheśa paṇḍitaḥ śrīman mahābāhur vraje sakhā"
+},
+"130": {
+"ru": "Друг, что прежде был Стокакришной, — это Шри Пурушоттама дас.",
+"iast": "stokakṛṣṇaḥ sakhā prāg yo dāsaḥ śrī-puruṣottamaḥ"
+},
+"131": {
+"ru": "Сын Садашивы по имени Пурушоттама, Нагара, из рода врачей, — тот, кто во Врадже был пастухом по имени Дама.",
+"iast": "sadāśiva-suto nāmnā nāgaraḥ puruṣottamaḥ | vaidya-vaṁśodbhavo nāmnā dāmā yo ballavo vraje"
+},
+"132": {
+"ru": "Друг, что прежде носил имя Арджуны, — это Парамешвара дас. Кала Шри Кришнадас — тот, кто во Врадже был другом Лавангой.",
+"iast": "nāmnārjunaḥ sakhā prāg yo dāsaḥ sa parameśvaraḥ | kālaḥ śrī-kṛṣṇa-dāsaḥ sa yo lavaṅgaḥ sakhā vraje"
+},
+"133": {
+"ru": "Брахман Шридхара Пандит, известный как Кхолавеча, во Врадже был шутником по имени Кусумасава.",
+"iast": "kholāvecatayā khyātaḥ paṇḍitaḥ śrīdharo dvijaḥ | āsīd vraje hāsya-kārī yo nāmnā kusumāsavaḥ"
+},
+"134": {
+"ru": "Друг Баларамы, мальчик-пастух Прабала, что прежде был во Врадже, ныне Халаюдха Тхакур.",
+"iast": "balarāma-sakhā kaścit prabalo gopa-bālakaḥ | āsīd vraje purā yo’dya sa halāyudha-ṭhakkuraḥ"
+},
+"135": {
+"ru": "Друг Кришначандры во Врадже по имени Варутхапа — это Рудра Пандит, дорогой Гауранге.",
+"iast": "varūthapaḥ sakhā nāmnā kṛṣṇa-candrasya yo vraje | āsīt sa eva gaurāṅga-vallabho rudra-paṇḍitaḥ"
+},
+"136": {
+"ru": "Пастух Гандхарва из Враджа — это Кумудананда Пандит.",
+"iast": "gandharvo yo vraje gopaḥ kumudānanda-paṇḍitaḥ"
+},
+"137": {
+"ru": "Двое слуг, Бхрингара и Бхангура, что прежде были во Вриндаване, родились слугами Господа — Шри Кашишварой и Говиндой.",
+"iast": "purā vṛndāvane ceṭau sthitau bhṛṅgara-bhaṅgurau | śrī-kāśīśvara govindau tau jātau prabhu-sevakau"
+},
+"138": {
+"ru": "Двое слуг, Рактака и Патрака, что прежде были во Вриндаване, ныне слуги Гауранги — Харидас и Брихаччхишу.",
+"iast": "vṛndāvane sthitau prāg yau bhṛtyau raktaka-patrakau | gaurāṅga-sevakāv adya haridāsa-bṛhac-chiśū"
+},
+"139": {
+"ru": "Пайода и Варида, что прежде готовили воду, ныне слуги, известные как Рамаи и Нандаи.",
+"iast": "payoda-vāridau prāg yau nīra-saṁskāra-kāriṇau | tāv adya bhṛtyau rāmayir nandayiś ceti viśrutau"
+},
+"140": {
+"ru": "Двое певцов Враджа, Мадхукантха и Мадхуврата, — это Мукунда и Васудева Датта, певцы Гауранги.",
+"iast": "vraje sthitau gāyakau yau madhukaṇṭha madhuvratau | mukunda vāsudevau tau dattau gaurāṅga gāyakau"
+},
+"141": {
+"ru": "Актёр Чандрамукха, что был прежде, — это Макарадхваджа Кара.",
+"iast": "naṭaś candramukhaḥ prāg yaḥ sa kāro makaradhvajaḥ"
+},
+"142": {
+"ru": "Тот, кто прежде во Врадже был мридангистом по имени Шри Судхакара, ныне Шри Шанкара Гхош, искусный в игре на дампхе.",
+"iast": "purāsīd yo vraje nāmnā mṛdaṅgī śrī-sudhākaraḥ | sa śrī-śaṅkara-ghoṣo’dya dampha-vādya-viśāradaḥ"
+},
+"143": {
+"ru": "Во Врадже был танцор Чандрахаса, знаток расы; это Шри Джагадиша Пандит, радующийся танцу.",
+"iast": "āsīd vraje candrahāso nartako rasa-kovidaḥ | so’yaṁ nṛtya-vinodī śrī-jagadīśākhya-paṇḍitaḥ"
+},
+"144": {
+"ru": "Тот, кто во Врадже под именем Маладхара носил вену и мурали, ныне Ванамали Пандит, дорогой Гауре.",
+"iast": "veṇuṁ ca muralīṁ yo’dhan nāmnā mālādharo vraje | so’dhunā vanamālākhyaḥ paṇḍito gaura-vallabhaḥ"
+},
+"145": {
+"ru": "Двое попугаев, прославленных во Вриндаване, Дакша и Вичакшана, ныне родились моими старшими братьями — Чайтанья дасом и Рама дасом.",
+"iast": "vṛndāvane yau vikhyātau śukau dakṣa-vicakṣaṇau | tāv adya jātau maj-jyeṣṭhau caitanya-rāma-dāsakau"
+},
+"147": {
+"ru": "Та, что прежде была царицей Вриндавана, Шри Радха, воплощение любви, — это Шри Гададхара, именуемый Пандитом, дорогой Гауре.",
+"iast": "śrī-rādhā prema-rūpā yā purā vṛndāvaneśvarī | sā śrī-gadādharo gaura-vallabhaḥ paṇḍitākhyakaḥ"
+},
+"152": {
+"ru": "Другие говорили, что Лалита — это Дхрувананда Брахмачари; и это мнение верно — по различию её собственных проявлений.",
+"iast": "[CCN 3.44] dhruvānanda-brahmacārī lalitety apare jaguḥ | sva-prakāśa-vibhedena samīcīnaṁ mataṁ tu tat"
+},
+"154": {
+"ru": "Чандраканти, что прежде была проявлением могущества Радхи, ныне рядом с Гаурангой — Гададхара дас.",
+"iast": "rādhā-vibhūti-rūpā yā candrakāntiḥ purā sthitā | sādya gaurāṅga nikaṭe dāsa-vaṁśa-gadādharaḥ"
+},
+"156": {
+"ru": "Та, что прежде во Врадже была Чандравали, превосходной возлюбленной Кришны, ныне в Гауда-деше — Садашива Кавираджа.",
+"iast": "purā candrāvalī yāsīd vraje kṛṣṇa-priyā parā | adhunā gauḍa-deśe sā kavirājaḥ sadāśivaḥ"
+},
+"157": {
+"ru": "Та, на чьей груди во Вриндаване спал Кришна, Шри Бхадра, ныне Шанкара Пандит, дорогой Гауранге.",
+"iast": "yasyā vakṣasi suṣvāpa kṛṣṇo vṛndāvane purā | sā śrī-bhadrādya gaurāṅga priyaḥ śaṅkara-paṇḍitaḥ"
+},
+"158": {
+"ru": "Шри Тарака и Пали, что прежде жили во Врадже, ныне Джаганнатха и Шри Гопала, дорогие Господу.",
+"iast": "purā śrī-tārakā-pālyau ye sthite vraja-maṇḍale | te sāmprataṁ jagannātha-śrī-gopālau prabhoḥ priyau"
+},
+"159": {
+"ru": "Шайбья, что во Врадже была гневной, — это Дамодара Пандит; по некой причине в него вошла и богиня Сарасвати.",
+"iast": "śaibyā yāsīd vraje caṇḍī sa dāmodara-paṇḍitaḥ | kutaścit kāryato devī prāviśat taṁ sarasvatī"
+},
+"160": {
+"ru": "Вишакха, что прежде во Врадже учила Радху искусствам, ныне Сварупа Госвами, блистающий теми же настроениями.",
+"iast": "kalām aśikṣayad rādhāṁ yā viśākhā vraje purā | sādya svarūpa gosvāmī tat tad bhāva vilāsavān"
+},
+"161": {
+"ru": "Читра, что прежде во Врадже укладывала волосы Радхи, ныне Шри Ванамали Кавираджа, дорогой Господу.",
+"iast": "keśa-vinyāsam akarod rādhāṁ citrā vraje purā | sedanīṁ kavirājaḥ śrī-vanamālī prabhoḥ priyaḥ"
+},
+"162": {
+"ru": "Шри Чампакалата, что во Врадже была самой жизнью Шри Радхи, ныне Рагхава Госвами, поселившийся у Говардхана, автор книги «Бхакти-ратна-пракаша».",
+"iast": "śrī-rādhā-prāṇa-rūpā yā śrī-campakalatā vraje | sādya rāghava-gosvāmī govardhana-kṛta-sthitiḥ | bhaktiratna-prakāśākhya-grantho yena vinirmitaḥ"
+},
+"163": {
+"ru": "Тунгавидья, что во Врадже была сведуща во всех писаниях, — это санньяси Прабодхананда, чья речь воспевает Гауру.",
+"iast": "tuṅgavidyā vraje yāsīt sarva-śāstra-viśāradā | sā prabodhānanda-yatir gaurodgāna-sarasvatī"
+},
+"164": {
+"ru": "Индулекха, что прежде во Врадже была подругой Шри Радхи, — это Кришнадас Брахмачари, поселившийся во Вриндаване.",
+"iast": "indulekhā vraje yāsīc chrī-rādhāyāḥ sakhī purā | kṛṣṇa-dāsa-brahmacārī kṛta-vṛndāvana-sthitiḥ"
+},
+"165": {
+"ru": "Та, что прежде была Рангадеви, ныне Гададхара Бхатта; а та, что прежде во Врадже была Судеви, — Анантачарья Госвами.",
+"iast": "raṅgadevī purā yāsīd adya bhaṭṭo gadādharaḥ | anantācārya gosvāmī yā sudevī purā vraje"
+},
+"166": {
+"ru": "Шри Кашишвара Госвами прежде во Врадже был Шаширекхой. Дхаништха, что во Врадже подносила Кришне безмерные яства, ныне Рагхава Пандит, дорогой Гауранге.",
+"iast": "śrī-kāśīśvara-gosvāmī śaśirekhā purā vraje | dhaniṣṭhā bhakṣya-sāmagrīṁ kṛṣṇāyādād vraje’mitām | saiva samprati gaurāṅga-priyo rāghava-paṇḍitaḥ"
+},
+"167": {
+"ru": "Та, что во Врадже была Гунамалой, — Дамаянти, его сестра. Ратнарекха — Кришнадас, Калавати — Кришнананда.",
+"iast": "guṇamālā vraje yāsīd damayantī tu tat-svasā | ratnarekhā kṛṣṇadāsaḥ kṛṣṇānandaḥ kalāvatī"
+},
+"168": {
+"ru": "Гаурасени прежде — искусный Нараяна Вачаспати; Кавери — Питамбара; Сукеши — Макарадхваджа.",
+"iast": "gaurasenī purā nārāyaṇa-vācaspatiḥ kṛtī | pītāmbaras tu kāverī sukeśī makaradhvajaḥ"
+},
+"169": {
+"ru": "Мадхави — Мадхава Ачарья; Индира — Джива Пандит.",
+"iast": "mādhavī mādhavācārya indirā jīva-paṇḍitaḥ"
+},
+"171": {
+"ru": "Бхаттачарья по имени Балабхадра — Шри Мадхурекшана; Шринатха Мишра — Читранги; Кавичандра — Манохара.",
+"iast": "balabhadrākhyako bhaṭṭācāryaḥ śrī-madhurekṣaṇā | śrīnātha-miśras citrāṅgī kavicandro manoharā"
+},
+"172": {
+"ru": "Та, что во Врадже была Нандимукхи, ныне Саранга Тхакур. Некоторые считают его Прахладой, но мой отец так не считает.",
+"iast": "vraje nāndīmukhī yāsīt sādya sāraṅga-ṭhakkuraḥ | prahlādo manyate kaiścin mat-pitrā na sa manyate"
+},
+"173": {
+"ru": "Калакантхи и Сукантхи, искусные во Врадже в музыке и танце, — это, соответственно, Рамананда Васу и Сатьяраджа.",
+"iast": "kalakaṇṭhī-sukaṇṭhyau ye vraje gāndharva-nāṭike | rāmānanda-vasu-satyarājāś cāpi yathāyatham"
+},
+"174": {
+"ru": "Та, что во Врадже была Катьяяни, ныне Шриканта Сена.",
+"iast": "vraje katyāyanī yāsīd adya śrīkānta-senakaḥ"
+},
+"175": {
+"ru": "Та, что по имени Вринда-деви правила Враджем, ныне Шри Мукунда дас, житель Кханды, дорогой Господу.",
+"iast": "vrajādhikāriṇī yāsīd vṛndā-devī tu nāmataḥ | sā śrī-mukunda-dāso’dya khaṇḍa-vāsaḥ prabhu-priyaḥ"
+},
+"176": {
+"ru": "Вира, посланница, что прежде во Вриндаване приводила к Кришне всех гопи, ныне мой отец. Та, что во Врадже была Биндумати, ныне моя мать.",
+"iast": "purā vṛndāvane vīrā dūtī sarvāś ca gopikāḥ | nināya kṛṣṇa nikaraṁ sedānīṁ janako mama | vraje bindumatī yāsīd adya sā jānakī mama"
+},
+"177": {
+"ru": "Мадхумати, что прежде во Вриндаване была подругой, близкой как сама жизнь, ныне Нарахари Саракара, дорогой Господу.",
+"iast": "purā madhumatī prāṇa-sakhī vṛndāvane sthitā | adhunā narahary-ākhyaḥ sarakāraḥ prabhoḥ priyaḥ"
+},
+"178": {
+"ru": "Та, что прежде во Врадже была подругой, близкой как сама жизнь, по имени Ратнавали, — это ачарья по имени Гопинатха, прославленный своей чистотой.",
+"iast": "purā prāṇa-sakhī yāsīn nāmnā ratnāvalī vraje | gopīnāthākhyakācāryo nirmalatvena viśrutaḥ"
+},
+"179": {
+"ru": "Флейта-вамши, дорогая Кришне, — это Вамшидас Тхакур.",
+"iast": "vaṁśī kṛṣṇa-priyā yāsīt sā vaṁśīdāsa-ṭhakkuraḥ"
+},
+"180": {
+"ru": "Та, что прежде во Вриндаване была прославлена как Шри Рупа-манджари, ныне явилась, став Госвами по имени Рупа.",
+"iast": "śrī-rūpa-mañjarī khyātā yāsīd vṛndāvane purā | sādya rūpākhya-gosvāmī bhūtvā prakaṭatām iyāt"
+},
+"181": {
+"ru": "Рати-манджари, что прежде была дорога Рупе-манджари, мудрые называют и другим именем — Лаванга-манджари. Ныне она — Санатана, всеми почитаемый, чьё тело неотлично от Гауры.",
+"iast": "yā rūpa-mañjarī-preṣṭhā purāsīd rati-mañjarī | socyate nāma-bhedena lavaṅga-mañjarī budhaiḥ"
+},
+"184": {
+"ru": "Та, что была Анангой-манджари, ныне Гопал Бхатта. Некоторые же называют Бхатту Госвами Шри Гуна-манджари.",
+"iast": "anaṅga-mañjarī yāsīt sādya gopāla-bhaṭṭakaḥ | bhaṭṭa-gosvāminaṁ kecid āhuḥ śrī-guṇa-mañjarī"
+},
+"186": {
+"ru": "Прежнее имя Шри Рагхунатхи даса — Раса-манджари. Некоторые называют его Шримати Рати-манджари, а некоторые, по различию имён, — Бханумати.",
+"iast": "dāsa-śrī-raghunāthasya pūrvākhyā rasa-mañjarī | amuṁ kecit prabhāṣante śrīmatīṁ rati-mañjarīm | bhānumaty-ākhyayā kecid āhus taṁ nāma-bhedataḥ"
+},
+"187": {
+"ru": "Прежнее имя Бхугарбхи Тхакура — Према-манджари. Госвами по имени Локанатха прежде был Шри Лилой-манджари.",
+"iast": "bhūgarbha ṭhakkurasyāsīt pūrvākhyā prema mañjarī | lokanāthākhya gosvāmī śrī līlā mañjarī purā"
+},
+"190": {
+"ru": "Малли, дочь пулинды, ныне стала Калидасом.",
+"iast": "pulinda-tanayā mallī kālidāso’dhunābhavat"
+},
+"191": {
+"ru": "Шукламбара Брахмачари прежде был женой брахмана, совершавшего жертвоприношение; у него Шри Гауранга выпросил и съел пищу. Некоторые же говорят, что брахмачари прежде был самим брахманом-жрецом.",
+"iast": "śuklāmbaro brahmacārī purāsīd yajña-patnikā | prārthayitvā yad-annaṁ śrī-gaurāṅgo bhuktavān prabhuḥ | kecid āhur brahmacārī yājñika-brāhmaṇaḥ purā"
+},
+"193": {
+"ru": "Служанка-сайрандхри, что прежде в Матхуре была возлюбленной Кришны, ныне Каши Мишра, житель Нилачалы, дорогой Господу.",
+"iast": "mathurāyāṁ purā yāsīt sairandhrī kṛṣṇa-vallabhā | sādya nīlācalāvāsaḥ kāśī-miśraḥ prabhoḥ priyaḥ"
+},
+"199": {
+"ru": "Брахман Шубхананда; брахмачари по имени Шридхара; Парамананда Гупта, сложивший «Кришна-стававали».",
+"iast": "śubhānando dvijo brahmacārī śrīdhara nāmakaḥ | paramānanda-gupto yat kṛtā kṛṣṇa-stavāvalī"
+},
+"200": {
+"ru": "Некий брахман Рагхунатха, безраздельно служивший Гауранге; Камсари Сена; почтенный Шри Джаганнатха Сена.",
+"iast": "raghunātho dvijaḥ kaścid gaurāṅgānanya-sevakaḥ | kaṁsāri-senaḥ sena-śrī-jagannātho mahāśayaḥ"
+},
+"201": {
+"ru": "Субуддхи Мишра, Шри Харша и Рагху Мишра, лучший из брахманов.",
+"iast": "subuddhi-miśraḥ śrī-harṣo raghu-miśro dvijottamaḥ"
+},
+"202": {
+"ru": "Тот, кто победил и подчинил шесть врагов во главе с вожделением, получил от Гауры имя, отвечающее сути, — Джитамитра.",
+"iast": "ripavaḥ ṣaṭ-kāma-mukhyā jitā yena vaśīkṛtāḥ | yathārtha-nāma gaureṇa jitāmitraḥ sa nirmitaḥ"
+},
+"203": {
+"ru": "Шримад Бхагаватачарья, очень дорогой Гауранге, сложивший книгу «Кришна-према-тарангини».",
+"iast": "nirmitā pustikā yena kṛṣṇa-prema-taraṅgiṇī | śrīmad bhāgavatācāryo gaurāṅgātyanta-vallabhaḥ"
+},
+"204": {
+"ru": "Добронравный пандит Шриман Джива, сын Шри Валлабхи; брахман Ванинатха, житель Чампахатты, дорогой Господу.",
+"iast": "suśīlaḥ paṇḍitaḥ śrīmān jīvaḥ śrī-vallabhātmajaḥ | vāṇīnātha-dvijaś campahaṭṭa-vāsī prabhoḥ priyaḥ"
+},
+"205": {
+"ru": "Ишаначарья и Камала; пандит по имени Лакшминатха; Ганга-мантри; лучший из брахманов Джаганнатха с прозвищем Маму.",
+"iast": "īśānācārya-kamalau lakṣmīnāthākhya-paṇḍitaḥ | gaṅgā mantrī jagannātho māmūpādhir dvijottamaḥ"
+},
+"206": {
+"ru": "Ананта из рода Чатта с титулом Шрикантхабхарана; тот, кого зовут Хастигопала; Валлабха, житель Ранги.",
+"iast": "śrīkaṇṭhābharaṇopādhir anantaś caṭṭa-vaṁśajaḥ | hasti-gopāla-nāmā ca raṅgavāsī ca vallabhaḥ"
+},
+"207": {
+"ru": "Хари Ачарья, спутник Гауры; Шри Наяна Мишра; Кавидатта, Рама дас, Чиранджива и Сулочана.",
+"iast": "hary-ācāryo gaura-saṅgī miśraḥ śrī-nayanas tathā | kavidatto rāma-dāsaś cirañjīva-sulocanau"
+}
+},
+"pairs": {
+"upendra-mishra>parjanya": 35,
+"kamalavati-devi>variyasi-devi": 36,
+"jagannatha-mishra>nanda": 37,
+"padmavati>rohini": 40,
+"govinda-acharya>paurnamasi": 41,
+"malini-devi>ambika-nurse": 42,
+"vallabhacharya>janaka": 44,
+"lakshmipriya>janaki-rukmini": 45,
+"sanatana-mishra>satrajit": 47,
+"vanamali-acharya>vishvamitra": 49,
+"jagadananda-pandit>satyabhama": 51,
+"keshava-bharati>sandipani": 52,
+"gangadasa-pandit>vasishtha": 53,
+"sudarshana>vasishtha": 53,
+"pundarika-vidyanidhi>vrishabhanu": 54,
+"ratnavati-devi>kirtida": 57,
+"vasudha-devi>varuni-devi": 65,
+"jahnavi-devi>revati": 65,
+"surya-das>kakudmi": 65,
+"vasudha-devi>ananga-manjari": 66,
+"shri-madhava-ganga>shantanu": 69,
+"gopinatha-acharya>brahma": 75,
+"sita-advaita>yogamaya": 86,
+"nandini>jaya": 89,
+"jangali>vijaya": 89,
+"srivasa>narada": 90,
+"rama-pandit>parvata-muni": 90,
+"murari-gupta>hanuman": 91,
+"purandara-acharya>angada": 91,
+"govindananda>sugriva": 91,
+"ramachandra-puri>vibhishana": 92,
+"haridasa-thakura>prahlada": 93,
+"nilambara-chakravarti>garga-muni": 104,
+"devananda-pandit>bhaguri-muni": 106,
+"vrindavana-dasa-thakura>vyasadeva": 109,
+"jagannatha-acharya>durvasa": 111,
+"chandrashekhara-acharya>chandra": 112,
+"bhaskara-thakura>vishvakarma": 114,
+"vanamali-thakura>sudama-brahmana": 114,
+"jagannatha-jv>jaya": 115,
+"madhava-jv>vijaya": 115,
+"govinda-pk>pundarikaksha": 116,
+"garuda-kumuda>kumuda": 116,
+"paramananda-puri>uddhava": 118,
+"prataparudra>indradyumna": 118,
+"sundara-thakura>sudama-gopa": 127,
+"dhananjaya-pandit>vasudama": 127,
+"gauridasa-pandit>subala": 128,
+"kamalakara-pippalai>mahabala": 128,
+"uddharana-datta>subahu": 129,
+"mahesha-pandit>mahabahu": 129,
+"purushottama-dasa>stokakrishna": 130,
+"nagara-purushottama>dama-gopa": 131,
+"parameshvara-dasa>arjuna-gopa": 132,
+"kholavecha-shridhara>kusumashava": 133,
+"halayudha-thakura>prabala": 134,
+"rudra-pandit>varuthapa": 135,
+"kumudananda-pandit>gandharva-gopa": 136,
+"kashishvara>bhringara": 137,
+"govinda-servant>bhangura": 137,
+"haridasa-servant>raktaka": 138,
+"ramai>payoda": 139,
+"nandai>varida": 139,
+"mukunda-datta>madhukantha": 140,
+"vasudeva-datta>madhuvrata": 140,
+"makaradhvajakara>chandramukha": 141,
+"shankara-ghosha>sudhakara": 142,
+"jagadisha-pandit>chandrahasa": 143,
+"vanamala-pandit>maladhara": 144,
+"chaitanya-dasa>daksha-parrot": 145,
+"rama-dasa>vichakshana-parrot": 145,
+"dhruvananda-brahmachari>lalita": 152,
+"gadadhara-dasa>chandrakanti": 154,
+"sadashiva-kaviraja>chandravali": 156,
+"jagannatha-tp>taraka-devi": 158,
+"damodara-pandit>shaibya": 159,
+"svarupa-damodara-goswami>vishakha": 160,
+"vanamali-chitra>chitra-devi": 161,
+"raghava-goswami>champakalata": 162,
+"prabodhananda-saraswati-thakur>tungavidya": 163,
+"gadadhara-bhatta>rangadevi": 165,
+"ananta-acharya>sudevi": 165,
+"kashishvara-goswami>shashirekha": 166,
+"raghava-pandit>dhanishtha": 166,
+"damayanti-devi>gunamala": 167,
+"krishnadas-rr>ratnarekha": 167,
+"krishnananda-kv>kalavati": 167,
+"narayana-vachaspati>gauraseni": 168,
+"pitambara>kaveri": 168,
+"makaradhvaja>sukeshi": 168,
+"jiva-pandit>indira-gopi": 169,
+"balabhadra-bhattacharya>madhurekshana": 171,
+"shrinatha-mishra>chitrani": 171,
+"kavichandra>manohara": 171,
+"sharanga-thakura>nandimukhi": 172,
+"ramananda-vasu>kalakantha": 173,
+"satyaraja>sukantha": 173,
+"shrikanta-sena>katyayani": 174,
+"mukunda-dasa-shrikhanda>vrinda-devi": 175,
+"narahari-sarakara-thakur>madhumati": 177,
+"bhugarbha-goswami>prema-manjari": 187,
+"kalidasa>malli-devi": 190,
+"shuklambara-brahmachari>yajna-patni": 191,
+"sukhananda-puri>eight-siddhis": 97,
+"govinda-puri>eight-siddhis": 97,
+"raghunatha-puri>eight-siddhis": 97,
+"krishnananda-puri>eight-siddhis": 97,
+"keshava-puri>eight-siddhis": 97,
+"damodara-puri>eight-siddhis": 97,
+"raghava-puri>eight-siddhis": 97,
+"purushottama-tirtha>nine-jayantas": 101,
+"ratnakara-pandit>nine-treasures-kuvera": 102,
+"gopala-bhatta-goswami>guna-manjari": 184,
+"raghunatha-bhatta-goswami>rasa-manjari": 186,
+"ganga-devi>ganga": 69,
+"kuvera-pandit>kuvera": 81,
+"garuda-pandit>garuda": 117,
+"vamshi-dasa-thakura>krishna-flute": 179,
+"rupa-goswami>rupa-manjari": 180,
+"shachidevi>yashoda": 37,
+"narayani-devi>kilambika": 43,
+"vishnupriya>bhu-devi": 47,
+"kashinatha>kulaka": 50,
+"kashinatha>four-kumaras": 107,
+"lokanatha-natha>four-kumaras": 107,
+"ramanatha-natha>four-kumaras": 107,
+"shrinatha-natha>four-kumaras": 107,
+"virachandra>kshirodakashayi-vishnu": 67,
+"raghunandana-thakura>pradyumna": 70,
+"vakreshvara-pandit>aniruddha": 71,
+"gopinatha-acharya>ratnavali-devi": 178,
+"achyutananda>karttikeya": 88,
+"ananta-puri>eight-siddhis": 97,
+"chidananda-tirtha>nine-jayantas": 100,
+"jagannatha-tirtha>nine-jayantas": 100,
+"nrisimha-tirtha>nine-jayantas": 100,
+"nrisimhananda-tirtha>nine-jayantas": 100,
+"satyananda-bharati>nine-jayantas": 100,
+"garuda-avadhuta>nine-jayantas": 101,
+"rama-tirtha>nine-jayantas": 101,
+"vasudeva-tirtha>nine-jayantas": 101,
+"acharyaratna>nine-treasures-kuvera": 103,
+"gunanidhi>nine-treasures-kuvera": 103,
+"kaviratna>nine-treasures-kuvera": 103,
+"ratnabahu>nine-treasures-kuvera": 103,
+"shrigarbha>nine-treasures-kuvera": 103,
+"shrinidhi>nine-treasures-kuvera": 103,
+"sudhanidhi>nine-treasures-kuvera": 103,
+"vidyanidhi-gl>nine-treasures-kuvera": 103,
+"vishveshvara-acharya>surya": 113,
+"gopinatha-simha>akrura": 117,
+"sarvabhauma-bhattacharya>brihaspati": 119,
+"bhavananda-raya>pandu": 122,
+"ramadasa-abhirama>shridama": 126,
+"kalakrishna-dasa>lavanga-gopa": 132,
+"brihachchhishu>patraka": 138,
+"shankara-pandit>shribhadra": 157,
+"gopala-tp>pali-devi": 158,
+"krishnadasa-brahmachari>indulekha": 164,
+"shivananda-sena>vira-devi": 176,
+"sanatana-goswami>lavanga-manjari": 181,
+"kashi-mishra>kubja": 193,
+"gadadhara>radharani": 147,
+"ramananda-raya>arjuna": 120,
+"jiva-goswami>vilasa-manjari": 204,
+"subhananda-dvija>sakhi-of-radharani": 199,
+"shridhara-brahmachari>sakhi-of-radharani": 199,
+"parananda-gupta>sakhi-of-radharani": 199,
+"raghunatha-dvija>sakhi-of-radharani": 200,
+"kamshari-sena>sakhi-of-radharani": 200,
+"jagannatha-sena>sakhi-of-radharani": 200,
+"subuddhi-mishra>sakhi-of-radharani": 201,
+"shriharsha>sakhi-of-radharani": 201,
+"raghu-mishra>sakhi-of-radharani": 201,
+"jitamrita>sakhi-of-radharani": 202,
+"bhagavatacharya>sakhi-of-radharani": 203,
+"vaninatha-dvija>sakhi-of-radharani": 204,
+"ishanacharya>sakhi-of-radharani": 205,
+"kamala-gl>sakhi-of-radharani": 205,
+"lakshminatha-pandit>sakhi-of-radharani": 205,
+"ganga-mantri>sakhi-of-radharani": 205,
+"jagannatha-mamu>sakhi-of-radharani": 205,
+"shrikanthabharana-ananta>sakhi-of-radharani": 206,
+"hastigopala>sakhi-of-radharani": 206,
+"hari-acharya>sakhi-of-radharani": 207,
+"shrinayana-mishra>sakhi-of-radharani": 207,
+"kavidatta>sakhi-of-radharani": 207,
+"chiranjiva>sakhi-of-radharani": 207,
+"sulochana>sakhi-of-radharani": 207
+}
+}
