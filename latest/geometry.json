@@ -483,7 +483,6 @@
    "gotoStatus": 200,
    "logs": [],
    "errs": [
-    "Error: useAuth должен вызываться внутри <AuthProvider>",
     "Error: useAuth должен вызываться внутри <AuthProvider>"
    ]
   }
@@ -984,7 +983,7 @@
     "letterSpacing": "normal",
     "fontWeight": "400",
     "color": "rgb(255, 255, 255)",
-    "text": "Книги\nШрила Прабхупада\n1 / 7\nБхагавад-ги"
+    "text": "Книги\nШрила Прабхупада\n2 / 7\nБхагавад-ги"
    }
   ],
   ".amx-top": [
@@ -1088,7 +1087,7 @@
     "letterSpacing": "normal",
     "fontWeight": "400",
     "color": "rgb(255, 255, 255)",
-    "text": "1 / 7\nБхагавад-гита\nкак она есть\nBhagava"
+    "text": "2 / 7\nБхагавад-гита\nкак она есть\nBhagava"
    },
    {
     "left": 385,
@@ -1100,7 +1099,7 @@
     "letterSpacing": "normal",
     "fontWeight": "400",
     "color": "rgb(255, 255, 255)",
-    "text": "1 / 25\nШримад-\nБхагаватам\nЗрелый плод др"
+    "text": "2 / 25\nШримад-\nБхагаватам\nЗрелый плод др"
    },
    {
     "left": 750,
@@ -1112,7 +1111,7 @@
     "letterSpacing": "normal",
     "fontWeight": "400",
     "color": "rgb(255, 255, 255)",
-    "text": "1 / 20\nШри Чайтанья-\nчаритамрита\nНектар "
+    "text": "2 / 20\nШри Чайтанья-\nчаритамрита\nНектар "
    },
    {
     "left": 1115,
