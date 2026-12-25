@@ -1,1 +1,1 @@
-manifest http: 200
+manifest http: 301
