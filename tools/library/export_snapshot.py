@@ -13,10 +13,14 @@ OUT = Path(os.environ.get("OUT_DIR", "out")); OUT.mkdir(exist_ok=True)
 
 
 def table(name, cols="*", page=400):
-    rows, off = [], 0
+    """Листаем по ключу rowid (ЗКН-Ф027 §А): обход со смещением читает таблицу квадратично."""
+    rows, last = [], 0
     while True:
-        part = vm.d1(f"SELECT {cols} FROM {name} LIMIT {page} OFFSET {off}")
-        rows += part; off += page
+        part = vm.d1(f"SELECT rowid AS _rid, {cols} FROM {name} WHERE rowid > ? ORDER BY rowid LIMIT {page}", (last,))
+        if not part: return rows
+        last = part[-1]["_rid"]
+        for r in part: r.pop("_rid", None)
+        rows += part
         if len(part) < page: return rows
 
 
