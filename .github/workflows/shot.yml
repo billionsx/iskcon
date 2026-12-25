@@ -14,7 +14,7 @@ on:
         description: "Состояния через запятую: root,book,player,mini,lectures,kirtans,bhajans"
         default: "root,book,player"
       base:
-        description: "База: workers.dev не закрыт защитой зоны (1010), в отличие от brajs.com"
+        description: "База: workers.dev не закрыт защитой зоны (1010), в отличие от mahabhava.com"
         default: "https://iskcon-web.ceo-5cb.workers.dev"
 
 permissions:

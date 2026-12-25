@@ -23,13 +23,13 @@ jobs:
       - name: Hit live audio endpoints
         run: |
           mkdir -p .audio-verify
-          echo "manifest http: $(curl -s -o /dev/null -w '%{http_code}' --max-time 90 https://brajs.com/api/books/bg/audio)" | tee .audio-verify/status.txt
-          curl -s --max-time 90 "https://brajs.com/api/books/bg/audio" -o .audio-verify/manifest.json || true
+          echo "manifest http: $(curl -s -o /dev/null -w '%{http_code}' --max-time 90 https://mahabhava.com/api/books/bg/audio)" | tee .audio-verify/status.txt
+          curl -s --max-time 90 "https://mahabhava.com/api/books/bg/audio" -o .audio-verify/manifest.json || true
           # Sample audio file: a Range request should return 206 + Accept-Ranges + audio/mpeg.
           {
             echo "== HEAD-via-Range: /audio/iskcone-bg/01.obzor-armij-na-pole-Kurukshetra.mp3 =="
             curl -s -D - -o /dev/null --max-time 90 -H 'Range: bytes=0-99' \
-              "https://brajs.com/audio/iskcone-bg/01.obzor-armij-na-pole-Kurukshetra.mp3"
+              "https://mahabhava.com/audio/iskcone-bg/01.obzor-armij-na-pole-Kurukshetra.mp3"
           } > .audio-verify/audio-range.txt 2>&1 || true
           echo "---- manifest (first 1200 chars) ----"
           head -c 1200 .audio-verify/manifest.json || true

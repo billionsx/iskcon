@@ -21,7 +21,7 @@ katha_export.py — ВЫГРУЗКА ГОЛОСА КАТХИ В АРХИВ (zip 
 
 Список записей — витрина `/api/katha`: она отдаёт ровно то, что человек слышит
 в приложении (ЗКН-Ф021: считается только то, что реально лежит в архиве).
-Байты — из archive.org напрямую, мимо прокси `brajs.com/audio` (не жечь воркер
+Байты — из archive.org напрямую, мимо прокси `mahabhava.com/audio` (не жечь воркер
 на трёх гигабайтах), с проверкой размера и md5 по метаданным архива. Если
 archive.org не отдал — запасной путь через прокси приложения. Недостающая запись
 — это ОШИБКА, а не «сколько получилось» (ЗКН-Ф014: инструмент говорит, что
@@ -61,9 +61,9 @@ import zipfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-API = os.environ.get("KATHA_API", "https://brajs.com").rstrip("/")
+API = os.environ.get("KATHA_API", "https://mahabhava.com").rstrip("/")
 IA = "https://archive.org"
-UA = "ISKCON-ONE-LOVE-KathaExport/1.0 (+https://brajs.com)"
+UA = "ISKCON-ONE-LOVE-KathaExport/1.0 (+https://mahabhava.com)"
 CHUNK = 1 << 20
 ROOT_SUFFIX = "Катха"  # «<Рассказчик> · Катха/»
 
@@ -451,7 +451,7 @@ def main() -> int:
             src = adir / t["file"]
             tag(src, title="%s · %s" % (al["title"], t["title"]), album=al["title"], artist=sp["name"],
                 pos=pos, total=total, year=al.get("year") or "",
-                comment=(al.get("note") or "") + (" · " if al.get("note") else "") + "brajs.com · ISKCON ONE LOVE")
+                comment=(al.get("note") or "") + (" · " if al.get("note") else "") + "mahabhava.com · ISKCON ONE LOVE")
             items.append((src, "%s/%s/%s" % (root, atitle, track_name(pos, atitle, t["title"]))))
             rows.append((pos, t["title"], t["duration"], src.stat().st_size))
         cuts = split_parts([r[3] for r in rows], a.max_part_mb * 2 ** 20)
@@ -463,7 +463,7 @@ def main() -> int:
     all_bytes = sum(r[3] for _, _, rows, _, _, _ in plan for r in rows)
     check = ("байты сверены по md5 с archive.org" if verified == len(jobs)
              else "по md5 с archive.org сверено %d из %d записей" % (verified, len(jobs)))
-    head = "# %s · Катха\n\n%s\n\n%s · %s · %s · %s\n\nИсточник — https://brajs.com (Богатства → Катха); %s.\n\n" % (
+    head = "# %s · Катха\n\n%s\n\n%s · %s · %s · %s\n\nИсточник — https://mahabhava.com (Богатства → Катха); %s.\n\n" % (
         sp["name"], sp.get("bio") or sp.get("role") or "", cycles(len(albums)), records(n_total),
         hours_ru(all_secs), human(all_bytes), check)
     body = []
@@ -500,7 +500,7 @@ def main() -> int:
     notes.append("Один zip на цикл (крупнее %d МиБ — частями); все распаковываются в одну папку "
                  "«%s». Внутри — mp3 с человеческими именами и тегами (артист, альбом, номер, год) "
                  "и список «СОДЕРЖАНИЕ.md».\n" % (a.max_part_mb, root))
-    notes.append("Источник — те же записи, что играют в приложении: https://brajs.com (Богатства → Катха); %s.\n" % check)
+    notes.append("Источник — те же записи, что играют в приложении: https://mahabhava.com (Богатства → Катха); %s.\n" % check)
     notes.append("| Цикл | Записей | Длительность | Размер | Файл |\n|---|---|---|---|---|")
     for x in assets:
         notes.append("| %s | %d | %s | %s | `%s` |" % (x["album"], x["n"], hours_ru(x["secs"]), human(x["bytes"]), x["file"]))

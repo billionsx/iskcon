@@ -12,7 +12,7 @@ on:
       hostname:
         description: "Хост для привязки"
         required: false
-        default: "api.brajs.com"
+        default: "api.mahabhava.com"
       service:
         description: "Имя воркера"
         required: false
@@ -20,7 +20,7 @@ on:
       zone:
         description: "Зона Cloudflare"
         required: false
-        default: "brajs.com"
+        default: "mahabhava.com"
       probe_path:
         description: "Путь финальной пробы на хосте"
         required: false

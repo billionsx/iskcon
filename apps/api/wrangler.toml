@@ -40,6 +40,12 @@ enabled = true
 # в Cloudflare — на ней уже живёт custom_domain воркера iskcon-web).
 # 18.07.2026: gaurangers.com снят с проекта — прежний pattern умер вместе с зоной,
 # и /api-прокси сайта остался без апстрима (все витрины опустели).
+# 25.12.2026: проект переехал на mahabhava.com — api переезжает вместе с сайтом (Н087·Г).
+[[routes]]
+pattern = "api.mahabhava.com"
+custom_domain = true
+
+# Прежний api-хост держим привязанным: пока где-то жив старый адрес, он не должен бить в пустоту.
 [[routes]]
 pattern = "api.brajs.com"
 custom_domain = true
