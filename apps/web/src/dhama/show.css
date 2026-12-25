@@ -224,3 +224,45 @@
   .mds-words > span, .mds-path li { opacity: 1; }
   .mds-hero-img { transform: none; animation: none; } .mds-hero h1, .mds-hero-lead, .mds-hero .mds-eyebrow { animation: none; } .mds-cue { animation: none; }
 }
+
+/* подпись к личности на кадре ленты */
+.mds-shot { position: relative; }
+.mds-shot-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 44px 18px 16px; text-align: left; pointer-events: none;
+  font-family: var(--font-text); font-size: var(--mds-body); line-height: 1.2; font-weight: 600; letter-spacing: -0.008em; color: rgb(255, 255, 255);
+  background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.72)); text-wrap: balance; }
+
+/* фильм */
+.mds-film { position: relative; max-width: 1024px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: clamp(20px, 2.6vw, 30px); overflow: hidden; background: var(--mds-card); }
+.mds-film iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.mds-film button { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: none; cursor: pointer; background: none; }
+.mds-film img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--mds-ease); }
+@media (hover: hover) { .mds-film button:hover img { transform: scale(1.03); } }
+.mds-film-play { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; padding-left: 4px;
+  color: rgb(255, 255, 255); background: rgba(255, 255, 255, 0.22); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); transition: transform 0.3s var(--mds-ease); }
+.mds-film button:active .mds-film-play { transform: scale(0.92); }
+
+/* состав алтаря */
+.mds-roster { max-width: 1024px; margin: 0 auto; }
+.mds-roster-group { padding: clamp(28px, 4vw, 44px) 0 0; margin-top: clamp(28px, 4vw, 44px); border-top: 1px solid var(--mds-line); }
+.mds-roster-group:first-child { margin-top: clamp(8px, 2vw, 20px); }
+.mds-roster-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.mds-roster-n { font-family: var(--font-display); font-size: var(--mds-intro); font-weight: 600; color: var(--mds-ink-3); font-variant-numeric: tabular-nums; }
+.mds-roster ul { list-style: none; margin: clamp(14px, 2vw, 22px) 0 0; padding: 0; columns: 1; column-gap: 40px; }
+@media (min-width: 620px) { .mds-roster ul { columns: 2; } }
+@media (min-width: 960px) { .mds-roster ul { columns: 3; } }
+.mds-roster li { break-inside: avoid; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.mds-roster li > span, .mds-roster li > button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 46px; padding: 9px 0; text-align: left;
+  font-family: var(--font-text); font-size: var(--mds-body); line-height: 1.25; font-weight: 500; letter-spacing: -0.006em; color: var(--mds-ink); }
+.mds-roster li > button { border: none; background: none; cursor: pointer; transition: color 0.2s var(--mds-ease); }
+.mds-roster li > button svg { flex: 0 0 auto; width: 16px; height: 16px; color: var(--mds-ink-3); transition: transform 0.25s var(--mds-ease), color 0.2s var(--mds-ease); }
+@media (hover: hover) { .mds-roster li > button:hover { color: var(--mds-gold-a); } .mds-roster li > button:hover svg { transform: translateX(3px); color: var(--mds-gold-a); } }
+.mds-roster li > button:active { opacity: 0.6; }
+
+/* кто побывал */
+.mds-visitors { margin: 0 0 clamp(40px, 6vw, 72px); }
+.mds-visitors-grid { display: grid; grid-template-columns: 1fr; gap: clamp(28px, 4vw, 44px) 40px; margin-top: clamp(28px, 4vw, 48px); }
+@media (min-width: 620px) { .mds-visitors-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { .mds-visitors-grid { grid-template-columns: repeat(4, 1fr); } }
+.mds-visitors ul { list-style: none; margin: 14px 0 0; padding: 0; }
+.mds-visitors li { padding: 6px 0; font-size: var(--mds-body); line-height: 1.3; font-weight: 500; color: var(--mds-ink); }
+

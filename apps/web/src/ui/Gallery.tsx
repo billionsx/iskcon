@@ -14,7 +14,7 @@ function CloseGlyph() {
   return <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" /></svg>;
 }
 
-export function Lightbox({ images, start, onClose }: { images: string[]; start: number; onClose: () => void }) {
+export function Lightbox({ images, start, onClose, captions }: { images: string[]; start: number; onClose: () => void; captions?: (string | null)[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const [idx, setIdx] = useState(start);
   useEffect(() => {
@@ -51,6 +51,10 @@ export function Lightbox({ images, start, onClose }: { images: string[]; start: 
           </div>
         ))}
       </div>
+      {captions?.[idx] && (
+        <div style={{ flexShrink: 0, padding: "10px 20px calc(env(safe-area-inset-bottom,0px) + 16px)", textAlign: "center", color: "rgba(255,255,255,0.92)",
+          fontFamily: "var(--font-text)", fontSize: "var(--text-callout)", fontWeight: "var(--weight-semibold)" }}>{captions[idx]}</div>
+      )}
       {images.length > 1 && (["prev", "next"] as const).map((d) => (
         <button key={d} type="button" className="lb-arrow" aria-label={d === "prev" ? "Предыдущая" : "Следующая"}
           disabled={d === "prev" ? idx === 0 : idx >= images.length - 1}

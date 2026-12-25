@@ -20,13 +20,23 @@ type Scene =
   | { t: "path"; steps: string[] }
   | { t: "chapter"; title: string; lead: string | null }
   | { t: "statement"; text: string }
-  | { t: "rail"; images: string[] }
+  | { t: "rail"; images: string[]; caps: (string | null)[] }
+  | { t: "youtube"; id: string }
+  | { t: "roster"; groups: RosterGroup[] }
   | { t: "figure"; src: string }
   | { t: "text"; paras: string[] }
   | { t: "mile"; year: string; text: string }
   | { t: "quote"; text: string; sign: string | null }
   | { t: "essay"; title: string | null; byline: string | null; paras: string[] }
   | { t: "guests"; guests: Guest[] };
+
+interface RosterGroup { title: string; items: { name: string; id?: string }[] }
+interface Extras {
+  eyebrow?: string;
+  visitors?: { intro: string[]; groups: { title: string; names: string[] }[] };
+  roster?: RosterGroup[];
+  youtube?: { id: string; after: string }[];
+}
 
 const isPath = (s: string | null) => !!s && (s.match(/→/g) || []).length >= 4 && s.length < 160;
 const clean = (s: string | null) => (s || "").replace(/\u00a0/g, " ").trim();
@@ -35,6 +45,14 @@ const clean = (s: string | null) => (s || "").replace(/\u00a0/g, " ").trim();
 function build(blocks: Block[]) {
   const scenes: Scene[] = [];
   let hero: string | null = null; let lead: string | null = null; let stat = 0;
+  // то, что было на исходной странице и не легло в обычные блоки (подписи лежат прямо в фото-блоках)
+  let extras: Extras = {};
+  const xb = blocks.find((b) => b.kind === "extras");
+  if (xb?.text) { try { extras = JSON.parse(xb.text) as Extras; } catch { extras = {}; } }
+  const yt = [...(extras.youtube ?? [])];
+  const filmAfter = (text: string) => {
+    for (let k = yt.length - 1; k >= 0; k--) if (yt[k].after !== "__roster__" && text.includes(yt[k].after)) { scenes.push({ t: "youtube", id: yt[k].id }); yt.splice(k, 1); }
+  };
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i]; const next = blocks[i + 1]; const txt = clean(b.text);
     if ((b.kind === "heading" || b.kind === "para") && isPath(txt)) {
@@ -45,15 +63,20 @@ function build(blocks: Block[]) {
     if (b.kind === "heading") {
       let l: string | null = null;
       if (next && ((next.kind === "heading" && clean(next.text).length > 90) || next.kind === "accent")) { l = clean(next.text); i++; }
-      scenes.push({ t: "chapter", title: txt, lead: l }); continue;
+      scenes.push({ t: "chapter", title: txt, lead: l });
+      if (/150\s+Личност/i.test(txt) && extras.roster?.length) {
+        scenes.push({ t: "roster", groups: extras.roster });
+        yt.filter((y) => y.after === "__roster__").forEach((y) => scenes.push({ t: "youtube", id: y.id }));
+      }
+      continue;
     }
     if (b.kind === "accent") { if (lead === null) lead = txt; else scenes.push({ t: "statement", text: txt }); continue; }
     if (b.kind === "image") {
-      const imgs: string[] = []; let j = i;
-      while (j < blocks.length && blocks[j].kind === "image") { if (blocks[j].image) imgs.push(blocks[j].image as string); j++; }
+      const imgs: string[] = []; const caps: (string | null)[] = []; let j = i;
+      while (j < blocks.length && blocks[j].kind === "image") { if (blocks[j].image) { imgs.push(blocks[j].image as string); caps.push(clean(blocks[j].text) || null); } j++; }
       i = j - 1;
-      if (!hero && imgs.length) hero = imgs.shift() as string;
-      if (imgs.length > 1) scenes.push({ t: "rail", images: imgs }); else if (imgs.length === 1) scenes.push({ t: "figure", src: imgs[0] });
+      if (!hero && imgs.length) { hero = imgs.shift() as string; caps.shift(); }
+      if (imgs.length > 1) scenes.push({ t: "rail", images: imgs, caps }); else if (imgs.length === 1) scenes.push({ t: "figure", src: imgs[0] });
       continue;
     }
     if (b.kind === "para") {
@@ -73,6 +96,7 @@ function build(blocks: Block[]) {
       if (ym) scenes.push({ t: "mile", year: ym[1], text: ym[2].slice(0, 1).toLocaleUpperCase("ru") + ym[2].slice(1) });
       else if (!signed && txt.length > 280) scenes.push({ t: "text", paras: [txt] });
       else scenes.push({ t: "quote", text: txt, sign: signed ? clean(next.text) : null });
+      filmAfter(txt);
       if (signed) i++;
       continue;
     }
@@ -80,7 +104,7 @@ function build(blocks: Block[]) {
       try { const g = JSON.parse(b.text || "[]") as Guest[]; if (g.length) { scenes.push({ t: "guests", guests: g }); stat = g.length; } } catch { /* блок не разобран — сцены нет */ }
     }
   }
-  return { scenes, hero, lead, guests: stat };
+  return { scenes, hero, lead, guests: stat, extras };
 }
 
 function Chevron({ dir }: { dir: "left" | "right" | "down" }) {
@@ -96,7 +120,7 @@ function Words({ text }: { text: string }) {
   return <p className="mds-words" data-p style={vars({ "--n": w.length })}>{w.map((x, i) => <span key={i} style={vars({ "--i": i })}>{x}{" "}</span>)}</p>;
 }
 
-function Rail({ images }: { images: string[] }) {
+function Rail({ images, caps }: { images: string[]; caps?: (string | null)[] }) {
   const track = useRef<HTMLDivElement>(null);
   const [idx, setIdx] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
@@ -108,7 +132,8 @@ function Rail({ images }: { images: string[] }) {
       <div ref={track} className="mds-rail-track" onScroll={(e) => setIdx(Math.max(0, Math.min(n - 1, Math.round(e.currentTarget.scrollLeft / Math.max(1, step())))))}>
         {images.map((src, i) => (
           <button key={i} type="button" className="mds-shot" aria-label={`Фотография ${i + 1} из ${n}`} onClick={() => setOpen(i)}>
-            <img src={src} alt="" loading="lazy" decoding="async" />
+            <img src={src} alt={caps?.[i] ?? ""} loading="lazy" decoding="async" />
+            {caps?.[i] && <span className="mds-shot-cap">{caps[i]}</span>}
           </button>
         ))}
       </div>
@@ -120,7 +145,42 @@ function Rail({ images }: { images: string[] }) {
           <button type="button" className="mds-arrow" aria-label="Вперёд" disabled={idx >= n - 1} onClick={() => go(1)}><Chevron dir="right" /></button>
         </div>
       </div>
-      {open !== null && <Lightbox images={images} start={open} onClose={() => setOpen(null)} />}
+      {open !== null && <Lightbox images={images} captions={caps} start={open} onClose={() => setOpen(null)} />}
+    </div>
+  );
+}
+
+/** Фильм: обложка и кнопка; плеер подгружается только по нажатию. */
+function Film({ id }: { id: string }) {
+  const [on, setOn] = useState(false);
+  return (
+    <div className="mds-film mds-reveal">
+      {on
+        ? <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1`} title="Видео" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+        : <button type="button" aria-label="Смотреть видео" onClick={() => setOn(true)}>
+            <img src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`} alt="" loading="lazy" decoding="async" />
+            <span className="mds-film-play"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
+          </button>}
+    </div>
+  );
+}
+
+/** Состав алтаря: личности по группам; у кого есть карточка — открывается по нажатию. */
+function Roster({ groups, onOpen }: { groups: RosterGroup[]; onOpen?: (id: string) => void }) {
+  return (
+    <div className="mds-roster">
+      {groups.map((g, gi) => (
+        <div key={gi} className="mds-roster-group mds-reveal">
+          <div className="mds-roster-head"><span className="mds-eyebrow">{g.title}</span><span className="mds-roster-n">{g.items.length}</span></div>
+          <ul>
+            {g.items.map((it, k) => (
+              <li key={k}>{it.id && onOpen
+                ? <button type="button" onClick={() => onOpen(it.id as string)}>{it.name}<Chevron dir="right" /></button>
+                : <span>{it.name}</span>}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   );
 }
@@ -157,9 +217,9 @@ function Essay({ title, byline, paras }: { title: string | null; byline: string 
   );
 }
 
-export function MahabhavaShow({ name, blocks, onBack, cover }: { name: string; blocks: Block[]; onBack: () => void; cover?: boolean }) {
+export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: Block[]; onBack: () => void; cover?: boolean; onOpen?: (id: string) => void }) {
   const root = useRef<HTMLDivElement>(null);
-  const { scenes, hero, lead } = useMemo(() => build(blocks), [blocks]);
+  const { scenes, hero, lead, extras } = useMemo(() => build(blocks), [blocks]);
 
   useEffect(() => {
     const el = root.current; if (!el) return;
@@ -189,9 +249,9 @@ export function MahabhavaShow({ name, blocks, onBack, cover }: { name: string; b
   let afterChapter = false; let numsShown = false;
   const out: ReactNode[] = [];
   scenes.forEach((s, i) => {
-    const tight = afterChapter && (s.t === "rail" || s.t === "figure" || s.t === "text" || s.t === "mile" || s.t === "statement");
+    const tight = afterChapter && (s.t === "rail" || s.t === "figure" || s.t === "text" || s.t === "mile" || s.t === "statement" || s.t === "roster");
     const cls = "mds-scene" + (tight ? " mds-tight" : "");
-    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "path";
+    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster";
     switch (s.t) {
       case "path":
         out.push(
@@ -220,7 +280,9 @@ export function MahabhavaShow({ name, blocks, onBack, cover }: { name: string; b
       case "statement":
         out.push(<section key={i} className={cls}><div className="mds-col" style={{ maxWidth: 1024 }}>{s.text.length <= 420 ? <Words text={s.text} /> : <p className="mds-lead mds-reveal">{s.text}</p>}</div></section>);
         break;
-      case "rail": out.push(<section key={i} className={cls} style={tight ? { paddingTop: 0 } : undefined}><Rail images={s.images} /></section>); break;
+      case "rail": out.push(<section key={i} className={cls} style={tight ? { paddingTop: 0 } : undefined}><Rail images={s.images} caps={s.caps} /></section>); break;
+      case "youtube": out.push(<section key={i} className="mds-scene"><Film id={s.id} /></section>); break;
+      case "roster": out.push(<section key={i} className="mds-scene mds-tight"><Roster groups={s.groups} onOpen={onOpen} /></section>); break;
       case "figure": out.push(<section key={i} className={cls} style={tight ? { paddingTop: 0 } : undefined}><figure className="mds-figure mds-reveal"><img src={s.src} alt="" loading="lazy" decoding="async" /></figure></section>); break;
       case "text": out.push(<section key={i} className={cls}><div className="mds-col mds-reveal">{s.paras.map((p, k) => <p key={k} className="mds-text">{p}</p>)}</div></section>); break;
       case "mile": out.push(<section key={i} className={cls}><div className="mds-col mds-mile mds-reveal" style={{ maxWidth: 1024 }}><b className="mds-gold">{s.year}</b>{(() => {
@@ -236,6 +298,19 @@ export function MahabhavaShow({ name, blocks, onBack, cover }: { name: string; b
       case "essay": out.push(<section key={i} className="mds-scene"><Essay title={s.title} byline={s.byline} paras={s.paras} /></section>); break;
       case "guests": out.push(<section key={i} className="mds-scene"><div className="mds-guests">
         <h2 className="mds-headline mds-reveal">Гости Дхамы</h2>
+        {extras.visitors && (
+          <div className="mds-visitors">
+            {extras.visitors.intro.length > 0 && <p className="mds-lead mds-reveal">{extras.visitors.intro.join(" ")}</p>}
+            <div className="mds-visitors-grid">
+              {extras.visitors.groups.map((g, k) => (
+                <div key={k} className="mds-reveal" style={vars({ "--d": `${k * 80}ms` })}>
+                  <div className="mds-eyebrow">{g.title}</div>
+                  <ul>{g.names.map((n, q) => <li key={q}>{n}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
         <div className="mds-reveal" style={{ marginTop: "clamp(8px, 2vw, 24px)" }}><DhamaGuests guests={s.guests} title={null} /></div>
       </div></section>); break;
     }
@@ -254,7 +329,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover }: { name: string; b
           {hero && <img className="mds-hero-img" src={hero} alt="" fetchPriority="high" />}
           <div className="mds-hero-veil" aria-hidden />
           <div className="mds-hero-copy">
-            <div className="mds-eyebrow">Алтарь двух океанов любви</div>
+            <div className="mds-eyebrow">{extras.eyebrow || "Mahābhāva Dhāma"}</div>
             <h1>{name}</h1>
             {lead && <p className="mds-hero-lead">{lead}</p>}
           </div>

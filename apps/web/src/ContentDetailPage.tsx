@@ -331,7 +331,7 @@ export default function ContentDetailPage({ slug, onBack, onOpenContent, onOpenB
   const isPath = (t: string | null) => !!t && (t.match(/→/g) || []).length >= 4 && t.length < 160;
 
   // Mahābhāva Dhāma — не статья, а презентация: тот же набор блоков, собранный сценами.
-  if (data && data.slug === "-mahabhava" && useBlocks) return <MahabhavaShow name={data.name} blocks={blocks} onBack={onBack} cover={cover} />;
+  if (data && data.slug === "-mahabhava" && useBlocks) return <MahabhavaShow name={data.name} blocks={blocks} onBack={onBack} cover={cover} onOpen={(id) => onOpenContent(id)} />;
 
   return (
     <div style={{ position: "fixed", top: 0, bottom: 0, left: "var(--safe-l)", right: "var(--safe-r)", margin: "0 auto", width: "100%", maxWidth: "var(--read-max)", zIndex: 70, display: "flex", flexDirection: "column", background: "var(--color-bg)" }}>
@@ -418,6 +418,7 @@ export default function ContentDetailPage({ slug, onBack, onOpenContent, onOpenB
                         if (imgs) return <Gallery key={i} images={imgs} />;
                         return b.image ? <Figure key={i} src={b.image} /> : null;
                       }
+                      case "extras": return null;   // данные презентации Дхамы, не текст
                       case "guests": {
                         let gs: Guest[] = [];
                         try { gs = JSON.parse(b.text || "[]") as Guest[]; } catch { gs = []; }
