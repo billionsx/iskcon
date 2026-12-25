@@ -582,6 +582,16 @@ function ogFor(url: URL): OG {
   const bookKey = segs[0] === "book" ? segs[1] : segs[0] ? bookWork(segs[0]) : null;
   const b = bookKey ? BOOKS[bookKey] : undefined;
   if (b) return { title: bookShareTitle(b), description: b.description, image: origin + bookShareImage(b), url: pageUrl };
+  // Главная и страница Дхамы — презентация Mahābhāva Dhāma (главная с 25.12.2026): своё имя,
+  // своя строка и кадр алтаря, а не общая подпись приложения.
+  if (segs.length === 0 || (segs.length === 1 && segs[0] === "mahabhava")) {
+    return {
+      title: "Mahābhāva Dhāma",
+      description: "Странствующий, сокровенный и маленький храм — алтарь двух океанов любви: Радха Кришна Лилы и Гауранга Лилы.",
+      image: origin + "/media/site/9f5feb0637d2f6c112c6.png",
+      url: pageUrl,
+    };
+  }
   const sec = segs[0] ? OG_SECTIONS["/" + segs[0]] : undefined;
   return {
     title: sec ? `${sec[0]}. ${OG_BRAND}` : OG_BRAND,

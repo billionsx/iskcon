@@ -8,6 +8,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import "./gallery.css";
 
 function CloseGlyph() {
   return <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" /></svg>;
@@ -45,11 +46,20 @@ export function Lightbox({ images, start, onClose }: { images: string[]; start: 
         style={{ flex: 1, minHeight: 0, display: "flex", overflowX: "auto", overflowY: "hidden", scrollSnapType: "x mandatory", WebkitOverflowScrolling: "touch", scrollbarWidth: "none" }}>
         {images.map((src, i) => (
           <div key={i} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
-            style={{ flex: "0 0 100%", height: "100%", display: "grid", placeItems: "center", scrollSnapAlign: "center", scrollSnapStop: "always", padding: "0 0 calc(env(safe-area-inset-bottom,0px) + 12px)" }}>
-            {Math.abs(i - idx) <= 2 ? <img src={src} alt="" style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain", display: "block" }} /> : null}
+            style={{ flex: "0 0 100%", height: "100%", minHeight: 0, overflow: "hidden", scrollSnapAlign: "center", scrollSnapStop: "always", padding: "0 0 calc(env(safe-area-inset-bottom,0px) + 12px)" }}>
+            {Math.abs(i - idx) <= 2 ? <img src={src} alt="" style={{ width: "100%", height: "100%", minHeight: 0, objectFit: "contain", display: "block" }} /> : null}
           </div>
         ))}
       </div>
+      {images.length > 1 && (["prev", "next"] as const).map((d) => (
+        <button key={d} type="button" className="lb-arrow" aria-label={d === "prev" ? "Предыдущая" : "Следующая"}
+          disabled={d === "prev" ? idx === 0 : idx >= images.length - 1}
+          onClick={() => ref.current?.scrollBy({ left: (d === "prev" ? -1 : 1) * (ref.current?.clientWidth ?? 0), behavior: "smooth" })}
+          style={{ position: "absolute", top: "50%", [d === "prev" ? "left" : "right"]: 16, width: 44, height: 44, marginTop: -22, borderRadius: "50%", border: "none", cursor: "pointer",
+            placeItems: "center", background: "rgba(255,255,255,0.16)", color: "rgba(255,255,255,0.96)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)" }}>
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden><path d={d === "prev" ? "M14.5 5.5L8 12l6.5 6.5" : "M9.5 5.5L16 12l-6.5 6.5"} fill="none" stroke="currentColor" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+      ))}
     </div>,
     document.body,
   );

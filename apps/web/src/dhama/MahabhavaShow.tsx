@@ -219,8 +219,8 @@ export function MahabhavaShow({ name, blocks, onBack, cover }: { name: string; b
       case "statement":
         out.push(<section key={i} className={cls}><div className="mds-col" style={{ maxWidth: 1024 }}>{s.text.length <= 420 ? <Words text={s.text} /> : <p className="mds-lead mds-reveal">{s.text}</p>}</div></section>);
         break;
-      case "rail": out.push(<section key={i} className={cls} style={{ paddingTop: 0 }}><Rail images={s.images} /></section>); break;
-      case "figure": out.push(<section key={i} className={cls} style={{ paddingTop: 0 }}><figure className="mds-figure mds-reveal"><img src={s.src} alt="" loading="lazy" decoding="async" /></figure></section>); break;
+      case "rail": out.push(<section key={i} className={cls} style={tight ? { paddingTop: 0 } : undefined}><Rail images={s.images} /></section>); break;
+      case "figure": out.push(<section key={i} className={cls} style={tight ? { paddingTop: 0 } : undefined}><figure className="mds-figure mds-reveal"><img src={s.src} alt="" loading="lazy" decoding="async" /></figure></section>); break;
       case "text": out.push(<section key={i} className={cls}><div className="mds-col mds-reveal">{s.paras.map((p, k) => <p key={k} className="mds-text">{p}</p>)}</div></section>); break;
       case "mile": out.push(<section key={i} className={cls}><div className="mds-col mds-mile mds-reveal" style={{ maxWidth: 1024 }}><b className="mds-gold">{s.year}</b>{(() => {
         const m = s.text.match(/^([\s\S]{20,220}?[.!?])\s+([\s\S]+)$/);

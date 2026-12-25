@@ -1,0 +1,6 @@
+/* стрелки просмотра фотографий — только там, где есть указатель */
+.lb-arrow { display: none; transition: opacity 0.2s var(--ease-ios), transform 0.2s var(--ease-ios); }
+.lb-arrow:disabled { opacity: 0.25; cursor: default; }
+.lb-arrow:active { transform: scale(0.92); }
+@media (hover: hover) and (min-width: 760px) { .lb-arrow { display: grid; } }
+

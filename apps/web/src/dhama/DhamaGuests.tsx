@@ -36,7 +36,7 @@ function Tile({ item, label, onOpen }: { item: GuestItem; label: string; onOpen:
   return (
     <button type="button" aria-label={item.kind === "video" ? `Смотреть: ${label}` : `Открыть фото: ${label}`} onClick={onOpen}
       onPointerDown={() => setPressed(true)} onPointerUp={off} onPointerLeave={off} onPointerCancel={off}
-      style={{ position: "relative", flex: "0 0 auto", width: TILE_W, aspectRatio: "3 / 4", padding: 0, border: "none", cursor: "pointer",
+      style={{ position: "relative", flex: "0 0 auto", width: `var(--guest-tile, ${TILE_W}px)`, aspectRatio: "3 / 4", padding: 0, border: "none", cursor: "pointer",
         borderRadius: "var(--radius-md)", overflow: "hidden", background: "var(--color-fill-1)", scrollSnapAlign: "start",
         transform: pressed ? "scale(0.97)" : "none", transition: "transform .16s ease" }}>
       {pic ? <img src={pic} alt="" loading="lazy" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} /> : null}
@@ -63,7 +63,7 @@ export function DhamaGuests({ guests, title = "Гости Дхамы" }: { guest
         const sounds = g.items.filter((it) => it.kind === "audio");
         return (
           <div key={gi} style={{ marginTop: "var(--space-5)", paddingTop: "var(--space-5)", borderTop: "1px solid var(--color-hairline)" }}>
-            <div style={{ fontFamily: "var(--font-text)", fontSize: "var(--text-headline)", lineHeight: "var(--lh-headline)", fontWeight: "var(--weight-semibold)", color: "var(--color-label)" }}>{g.who}</div>
+            <div className="guest-who" style={{ fontFamily: "var(--font-text)", fontSize: "var(--guest-name, var(--text-headline))", lineHeight: "var(--lh-headline)", fontWeight: "var(--weight-semibold)", color: "var(--color-label)" }}>{g.who}</div>
             <div style={{ marginTop: 2, fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", lineHeight: "var(--lh-footnote)", color: "var(--color-label-2)" }}>{g.when}</div>
             {frames.length > 0 && (
               <div style={{ display: "flex", gap: 8, marginTop: "var(--space-3)", overflowX: "auto", scrollSnapType: "x proximity", WebkitOverflowScrolling: "touch", scrollbarWidth: "none" }}>

@@ -65,6 +65,8 @@
   --mds-read: 692px;
   --mds-gap: clamp(96px, 16vw, 200px);
   --mds-ease: var(--ease-out);
+  --guest-tile: clamp(132px, 15vw, 216px);
+  --guest-name: clamp(17px, 1.7vw, 22px);
 
   position: fixed; inset: 0; z-index: 70;
   overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
@@ -186,7 +188,7 @@
 /* рассказ */
 .mds-text { margin: 1.25em 0 0; font-size: var(--mds-body); line-height: 1.52; font-weight: 400; letter-spacing: 0.003em; color: var(--mds-ink-2); text-wrap: pretty; }
 .mds-text:first-child { margin-top: 0; }
-.mds-lead { margin: clamp(18px, 2.6vw, 28px) 0 0; font-size: var(--mds-intro); line-height: 1.38; font-weight: 500; color: var(--mds-ink-2); text-wrap: pretty; }
+.mds-lead { max-width: 760px; margin: clamp(18px, 2.6vw, 28px) 0 0; font-size: var(--mds-intro); line-height: 1.38; font-weight: 500; color: var(--mds-ink-2); text-wrap: pretty; }
 .mds-tight { padding-top: clamp(40px, 6vw, 72px); }
 
 /* веха */

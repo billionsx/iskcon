@@ -26,11 +26,13 @@ function ExtIcon() { return <svg width="18" height="18" viewBox="0 0 24 24" aria
 export function MediaViewer({ media, onClose }: { media: ViewerMedia | null; onClose: () => void }) {
   useEffect(() => {
     if (!media) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    window.addEventListener("keydown", onKey);
+    // Escape закрывает просмотр, а не экран под ним: у страниц свой слушатель той же клавиши
+    // (25.12.2026: закрытие видео на главной выбрасывало из презентации в приложение).
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { e.stopImmediatePropagation(); onClose(); } };
+    window.addEventListener("keydown", onKey, true);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = prev; };
+    return () => { window.removeEventListener("keydown", onKey, true); document.body.style.overflow = prev; };
   }, [media, onClose]);
 
   if (!media) return null;

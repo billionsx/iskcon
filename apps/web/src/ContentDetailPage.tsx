@@ -286,7 +286,7 @@ export default function ContentDetailPage({ slug, onBack, onOpenContent, onOpenB
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onBack();
+      if (e.key === "Escape" && !cover) onBack();   // главная — не оверлей: с неё Escape никуда не уводит
       else if (e.key === "ArrowLeft" && data?.nav?.prev) onOpenContent(data.nav.prev.slug);
       else if (e.key === "ArrowRight" && data?.nav?.next) onOpenContent(data.nav.next.slug);
     };
