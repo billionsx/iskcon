@@ -15,6 +15,7 @@ import { useEffect, useRef, useState } from "react";
 import { AudioShowcaseCard } from "./AudioShowcaseCard";
 import { DhamaGuests, type Guest } from "./dhama/DhamaGuests";
 import { Gallery } from "./ui/Gallery";
+import { MahabhavaShow } from "./dhama/MahabhavaShow";
 import { api } from "./api";
 import { useFavorite } from "./cardActions";
 import { BackIcon, HeartIcon, ShareIcon, MoreIcon, LinkIcon, TopIcon, type IconProps } from "./ui/icons";
@@ -328,6 +329,9 @@ export default function ContentDetailPage({ slug, onBack, onOpenContent, onOpenB
     return { skip, run, read };
   })();
   const isPath = (t: string | null) => !!t && (t.match(/→/g) || []).length >= 4 && t.length < 160;
+
+  // Mahābhāva Dhāma — не статья, а презентация: тот же набор блоков, собранный сценами.
+  if (data && data.slug === "-mahabhava" && useBlocks) return <MahabhavaShow name={data.name} blocks={blocks} onBack={onBack} />;
 
   return (
     <div style={{ position: "fixed", top: 0, bottom: 0, left: "var(--safe-l)", right: "var(--safe-r)", margin: "0 auto", width: "100%", maxWidth: "var(--read-max)", zIndex: 70, display: "flex", flexDirection: "column", background: "var(--color-bg)" }}>

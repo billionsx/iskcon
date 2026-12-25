@@ -1,0 +1,214 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   Mahābhāva Dhāma — презентация (MahabhavaShow.tsx).
+
+   Страница-фильм, а не статья: тёмный холст, крупная типографика, один смысл на
+   экран, движение привязано к прокрутке. Шкала — маркетинговая шкала apple.com
+   (headline-super 80/1.05/−0.015em · headline 48/1.08 · intro 21/1.38), сжатая
+   под телефон через clamp(). Всё живёт в области .mds и наружу не течёт.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.mds {
+  /* сцена всегда тёмная, какая бы тема ни стояла в приложении: общие компоненты
+     (гости, звук) берут цвета из токенов — здесь им возвращены тёмные значения */
+  --color-active: rgba(255, 255, 255, 0.10);
+  --color-bg: #000000;
+  --color-bg-2: #1c1c1e;
+  --color-bg-3: #2c2c2e;
+  --color-blue-system: #0a84ff;
+  --color-canvas: #000000;
+  --color-card: #1c1c1e;
+  --color-danger-surface: rgba(255, 69, 58, 0.16);
+  --color-danger-text: #ff453a;
+  --color-glass-nav: rgba(0, 0, 0, 0.72);
+  --color-glass-regular: rgba(255, 255, 255, 0.06);
+  --color-glass-stroke: rgba(255, 255, 255, 0.2);
+  --color-glass-thick: rgba(255, 255, 255, 0.09);
+  --color-glass-thin: rgba(255, 255, 255, 0.05);
+  --color-green: #30d158;
+  --color-hairline: rgba(255, 255, 255, 0.15);
+  --color-header-blur: rgba(0, 0, 0, 0.65);
+  --color-hover: rgba(255, 255, 255, 0.05);
+  --color-info-surface: rgba(156, 124, 21, 0.16);
+  --color-label: #ffffff;
+  --color-label-2: rgba(235, 235, 245, 0.6);
+  --color-label-3: rgba(235, 235, 245, 0.3);
+  --color-menu-glass: rgba(44, 44, 46, 0.86);
+  --color-orange: #ff9f0a;
+  --color-red: #ff453a;
+  --color-scrim-soft: rgba(0, 0, 0, 0.28);
+  --color-separator: #38383a;
+  --color-success-surface: rgba(48, 209, 88, 0.16);
+  --color-success-text: #30d158;
+  --color-tile: #8e8e93;
+  --color-warning-surface: rgba(255, 159, 10, 0.16);
+  --color-warning-text: #ff9f0a;
+  --color-yellow: #ffd60a;
+
+  --mds-ink: rgb(245, 245, 247);
+  --mds-ink-2: rgb(161, 161, 166);
+  --mds-ink-3: rgb(110, 110, 115);
+  --mds-card: rgb(22, 22, 23);
+  --mds-line: rgba(255, 255, 255, 0.14);
+  --mds-gold-a: rgb(244, 214, 122);
+  --mds-gold-b: rgb(210, 170, 27);
+  --mds-gold-c: rgb(156, 124, 21);
+
+  --mds-hero: clamp(46px, 12.4vw, 112px);
+  --mds-headline: clamp(34px, 7.4vw, 72px);
+  --mds-statement: clamp(25px, 5vw, 44px);
+  --mds-intro: clamp(19px, 2.3vw, 24px);
+  --mds-body: clamp(17px, 1.75vw, 21px);
+  --mds-number: clamp(60px, 15vw, 128px);
+  --mds-eyebrow: clamp(13px, 1.5vw, 17px);
+
+  --mds-gutter: max(22px, calc((100vw - 1024px) / 2));
+  --mds-read: 692px;
+  --mds-gap: clamp(96px, 16vw, 200px);
+  --mds-ease: var(--ease-out);
+
+  position: fixed; inset: 0; z-index: 70;
+  overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  background: rgb(0, 0, 0); color: var(--mds-ink);
+  font-family: var(--font-text); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+.mds *, .mds *::before, .mds *::after { box-sizing: border-box; }
+
+/* ── навигация: стекло проявляется, когда герой ушёл ── */
+.mds-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: calc(48px + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) 10px 0; display: flex; align-items: center; justify-content: space-between;
+  background: rgba(0, 0, 0, calc(0.72 * var(--nav, 0)));
+  -webkit-backdrop-filter: saturate(180%) blur(calc(20px * var(--nav, 0))); backdrop-filter: saturate(180%) blur(calc(20px * var(--nav, 0)));
+  border-bottom: 1px solid rgba(255, 255, 255, calc(0.12 * var(--nav, 0)));
+}
+.mds-nav-btn {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: none; cursor: pointer; color: var(--mds-ink);
+  background: rgba(255, 255, 255, calc(0.16 * (1 - var(--nav, 0)))); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  transition: transform 0.2s var(--mds-ease);
+}
+.mds-nav-btn:active { transform: scale(0.92); }
+.mds-nav-title {
+  position: absolute; left: 60px; right: 60px; text-align: center; pointer-events: none; opacity: var(--nav, 0);
+  font-family: var(--font-display); font-size: var(--text-subhead); font-weight: 600; letter-spacing: -0.01em; color: var(--mds-ink);
+}
+.mds-progress { position: fixed; top: 0; left: 0; z-index: 41; height: 2px; width: calc(100% * var(--read, 0)); background: linear-gradient(90deg, var(--mds-gold-c), var(--mds-gold-a)); }
+
+/* ── герой: кадр во весь экран, медленно отъезжает и гаснет под текстом ── */
+/* кадр стоит на месте, а страница наезжает на него сверху, как занавес */
+.mds-hero { position: relative; height: 100svh; }
+.mds-hero-pin { position: fixed; inset: 0; z-index: 0; overflow: hidden; visibility: var(--hero-vis, visible); }
+.mds-main { position: relative; z-index: 1; background: rgb(0, 0, 0); }
+.mds-main::before { content: ""; position: absolute; left: 0; right: 0; top: -22svh; height: 22svh; pointer-events: none; background: linear-gradient(to bottom, rgba(0,0,0,0), rgb(0,0,0)); }
+.mds-hero-img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transform: scale(calc(1.18 - 0.18 * var(--p, 0))); filter: brightness(calc(0.92 - 0.6 * var(--p, 0))) saturate(1.06);
+  will-change: transform, filter; animation: mds-hero-in 1.8s var(--mds-ease) both;
+}
+.mds-hero-veil { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.34) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0.18) 55%, rgba(0,0,0,0.9) 100%); }
+.mds-hero-copy {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 0 var(--mds-gutter) calc(env(safe-area-inset-bottom, 0px) + clamp(56px, 11svh, 120px));
+  text-align: center; transform: translateY(calc(-90px * var(--p, 0))); opacity: calc(1 - 1.7 * var(--p, 0)); will-change: transform, opacity;
+}
+.mds-eyebrow { font-family: var(--font-text); font-size: var(--mds-eyebrow); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mds-gold-a); }
+.mds-hero h1 {
+  margin: 14px 0 0; font-family: var(--font-display); font-size: var(--mds-hero); line-height: 1.02; font-weight: 700; letter-spacing: -0.028em; color: var(--mds-ink);
+  text-wrap: balance; animation: mds-rise 1.2s 0.15s var(--mds-ease) both;
+}
+.mds-hero .mds-eyebrow { animation: mds-rise 1.1s 0.05s var(--mds-ease) both; }
+.mds-hero-lead {
+  margin: 22px auto 0; max-width: 31em; font-size: var(--mds-intro); line-height: 1.38; font-weight: 500; letter-spacing: 0.004em; color: rgba(245, 245, 247, 0.82);
+  text-wrap: pretty; animation: mds-rise 1.2s 0.3s var(--mds-ease) both;
+}
+.mds-cue { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); width: 22px; height: 22px; margin-left: -11px; color: rgba(245,245,247,0.7); opacity: calc(1 - 4 * var(--p, 0)); animation: mds-bob 2.2s ease-in-out infinite; }
+
+/* ── сцены ── */
+.mds-scene { padding: var(--mds-gap) var(--mds-gutter) 0; }
+.mds-scene:last-of-type { padding-bottom: calc(var(--mds-gap) + env(safe-area-inset-bottom, 0px)); }
+.mds-col { max-width: var(--mds-read); margin: 0 auto; }
+.mds-headline {
+  margin: 0; font-family: var(--font-display); font-size: var(--mds-headline); line-height: 1.06; font-weight: 700; letter-spacing: -0.022em; color: var(--mds-ink); text-wrap: balance;
+}
+.mds-gold { background: linear-gradient(100deg, var(--mds-gold-a) 0%, var(--mds-gold-b) 55%, var(--mds-gold-a) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* появление: снизу, из лёгкого расфокуса */
+.mds-reveal { opacity: 0; transform: translateY(36px); filter: blur(6px); transition: opacity 1s var(--mds-ease), transform 1.1s var(--mds-ease), filter 1s var(--mds-ease); transition-delay: var(--d, 0ms); will-change: opacity, transform; }
+.mds-reveal.in { opacity: 1; transform: none; filter: none; }
+
+/* текст, который проявляется слово за словом вслед за прокруткой */
+.mds-words { margin: clamp(22px, 3.4vw, 40px) 0 0; font-family: var(--font-display); font-size: var(--mds-statement); line-height: 1.19; font-weight: 600; letter-spacing: -0.012em; color: var(--mds-ink); text-wrap: pretty; }
+.mds-words > span { opacity: clamp(0.2, calc(var(--p, 0) * (var(--n) + 6) - var(--i)), 1); transition: opacity 0.25s var(--ease-ios); }
+
+/* путь бхакти */
+.mds-path { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1em 0.55em; margin: clamp(22px, 3.4vw, 40px) 0 0; padding: 0; list-style: none;
+  font-family: var(--font-scripture); font-style: italic; font-size: var(--mds-statement); line-height: 1.28; color: var(--mds-ink); }
+.mds-path li { opacity: clamp(0.16, calc(var(--p, 0) * (var(--n) + 2.5) - var(--i)), 1); transition: opacity 0.3s var(--ease-ios); }
+.mds-path li::after { content: "→"; margin-left: 0.55em; font-style: normal; font-family: var(--font-text); color: var(--mds-ink-3); }
+.mds-path li:last-child::after { content: none; }
+.mds-path li.fin { font-size: 1.34em; font-weight: 600; }
+
+/* числа */
+.mds-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 5vw, 64px) 24px; max-width: 1024px; margin: 0 auto; text-align: center; }
+.mds-num b { display: block; font-family: var(--font-display); font-size: var(--mds-number); line-height: 1; font-weight: 700; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+.mds-num span { display: block; margin-top: 10px; font-size: var(--mds-body); line-height: 1.3; font-weight: 500; color: var(--mds-ink-2); }
+@media (max-width: 640px) { .mds-nums { grid-template-columns: 1fr; } }
+
+/* лента снимков — во всю ширину экрана, кадр выглядывает справа */
+.mds-rail { position: relative; margin: clamp(36px, 6vw, 72px) calc(-1 * var(--mds-gutter)) 0; }
+.mds-rail-track { display: flex; gap: clamp(10px, 1.6vw, 20px); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  padding: 0 var(--mds-gutter); scroll-padding-left: var(--mds-gutter); }
+.mds-rail-track::-webkit-scrollbar { display: none; }
+.mds-shot { flex: 0 0 auto; width: clamp(248px, 76vw, 460px); aspect-ratio: 4 / 5; padding: 0; border: none; cursor: pointer; scroll-snap-align: start; border-radius: clamp(20px, 2.6vw, 30px); overflow: hidden; background: var(--mds-card); transition: transform 0.5s var(--mds-ease); }
+.mds-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--mds-ease); }
+.mds-shot:active { transform: scale(0.985); }
+@media (hover: hover) { .mds-shot:hover img { transform: scale(1.045); } }
+.mds-rail-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; padding: 0 var(--mds-gutter); }
+.mds-rail-count { font-size: var(--text-footnote); font-weight: 500; color: var(--mds-ink-2); font-variant-numeric: tabular-nums; }
+.mds-rail-bar { position: relative; flex: 1; max-width: 220px; height: 2px; margin: 0 18px 0 0; border-radius: 1px; background: var(--mds-line); overflow: hidden; }
+.mds-rail-bar i { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--f, 0.05)); background: var(--mds-ink); transition: transform 0.3s var(--mds-ease); }
+.mds-arrows { display: none; gap: 12px; }
+.mds-arrow { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: none; cursor: pointer; color: var(--mds-ink); background: rgba(255,255,255,0.12); transition: background 0.2s, transform 0.2s var(--mds-ease), opacity 0.2s; }
+.mds-arrow:hover { background: rgba(255,255,255,0.2); } .mds-arrow:active { transform: scale(0.92); } .mds-arrow:disabled { opacity: 0.3; cursor: default; }
+@media (hover: hover) and (min-width: 760px) { .mds-arrows { display: flex; } }
+
+/* одиночный кадр */
+.mds-figure { margin: clamp(36px, 6vw, 72px) auto 0; max-width: 1024px; border-radius: clamp(20px, 2.6vw, 30px); overflow: hidden; background: var(--mds-card); }
+.mds-figure img { display: block; width: 100%; height: auto; }
+
+/* рассказ */
+.mds-text { margin: 1.25em 0 0; font-size: var(--mds-body); line-height: 1.52; font-weight: 400; letter-spacing: 0.003em; color: var(--mds-ink-2); text-wrap: pretty; }
+.mds-text:first-child { margin-top: 0; }
+.mds-lead { margin: clamp(18px, 2.6vw, 28px) 0 0; font-size: var(--mds-intro); line-height: 1.38; font-weight: 500; color: var(--mds-ink-2); text-wrap: pretty; }
+.mds-tight { padding-top: clamp(40px, 6vw, 72px); }
+
+/* веха */
+.mds-mile { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-top: clamp(28px, 4vw, 44px); border-top: 1px solid var(--mds-line); }
+.mds-mile b { font-family: var(--font-display); font-size: var(--mds-headline); line-height: 1; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.mds-mile p { margin: 0; font-size: var(--mds-intro); line-height: 1.4; font-weight: 500; color: var(--mds-ink); text-wrap: pretty; }
+@media (min-width: 760px) { .mds-mile { grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: baseline; } }
+
+/* цитата из писаний */
+.mds-quote { max-width: 860px; margin: 0 auto; text-align: center; }
+.mds-quote::before { content: ""; display: block; width: 44px; height: 2px; margin: 0 auto clamp(26px, 4vw, 44px); border-radius: 1px; background: linear-gradient(90deg, var(--mds-gold-c), var(--mds-gold-a)); }
+.mds-quote blockquote { margin: 0; font-family: var(--font-scripture); font-style: italic; font-size: var(--mds-statement); line-height: 1.3; letter-spacing: 0.002em; color: var(--mds-ink); text-wrap: pretty; }
+.mds-quote blockquote.long { font-size: var(--mds-intro); line-height: 1.5; }
+.mds-quote figcaption { margin-top: clamp(20px, 3vw, 32px); font-size: var(--text-footnote); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mds-ink-3); }
+
+/* эссе гостя */
+.mds-essay { max-width: 860px; margin: 0 auto; padding: clamp(26px, 5vw, 56px); border-radius: clamp(22px, 3vw, 34px); background: var(--mds-card); }
+.mds-essay h3 { margin: 10px 0 0; font-family: var(--font-display); font-size: var(--mds-statement); line-height: 1.1; font-weight: 700; letter-spacing: -0.018em; color: var(--mds-ink); }
+.mds-essay .mds-text { color: rgba(245, 245, 247, 0.78); }
+.mds-more { margin-top: 26px; padding: 0 20px; height: 44px; border-radius: 22px; border: none; cursor: pointer; font-family: var(--font-text); font-size: var(--text-callout); font-weight: 600; color: rgb(0,0,0); background: var(--mds-ink); transition: transform 0.2s var(--mds-ease), background 0.2s; }
+.mds-more:active { transform: scale(0.96); }
+
+/* гости: общий компонент на тёмной сцене, в колонке шире */
+.mds-guests { max-width: 1024px; margin: 0 auto; }
+
+@keyframes mds-hero-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mds-rise { from { opacity: 0; transform: translateY(28px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes mds-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-reveal { opacity: 1; transform: none; filter: none; transition: none; }
+  .mds-words > span, .mds-path li { opacity: 1; }
+  .mds-hero-img { transform: none; animation: none; } .mds-hero h1, .mds-hero-lead, .mds-hero .mds-eyebrow { animation: none; } .mds-cue { animation: none; }
+}
