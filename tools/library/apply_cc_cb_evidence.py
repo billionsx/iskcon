@@ -12,7 +12,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "dhama"))
 import visits_media as vm
 
-EV = json.loads((vm.ROOT / "docs" / "entity-registry" / "audit" / "cc-cb-evidence.json").read_text(encoding="utf-8"))
+EV = json.loads((vm.ROOT / "docs" / "entity-registry" / "audit" / (os.environ.get("FILE") or "cc-cb-evidence.json")).read_text(encoding="utf-8"))
+KEEP_REST = bool(os.environ.get("KEEP_REST"))   # второй проход (одиночные имена): прежние разделы с именами и событиями остаются
 GGD = "В «Гаура-ганоддеша-дипике»"
 HEAD = "В «Чайтанья-чаритамрите» и «Чайтанья-бхагавате»"
 dry = bool(os.environ.get("DRY")); n = skip = 0
@@ -25,9 +26,11 @@ for eid, ev in sorted(EV.items()):
     ggd = [x for x in lf if isinstance(x, dict) and x.get("h") == GGD]
     paras = [f"{v['text']} — {v['ref']}" for v in ev["verses"]]
     if ev["total"] > len(ev["verses"]): paras.append(f"Всего стихов с этим именем в двух книгах: {ev['total']}.")
-    new = ggd + [{"h": HEAD, "p": ["Стихи, где названо это имя."] + paras}]
+    lead = "Стихи, где названо это имя." if not ev.get("basis") else "Стихи, где это имя стоит рядом с теми же спутниками: " + ev["basis"] + "."
+    rest = [x for x in lf if isinstance(x, dict) and x.get("h") not in (GGD, HEAD)] if KEEP_REST else []
+    new = ggd + [{"h": HEAD, "p": [lead] + paras}] + rest
     first = ev["verses"][0]
-    summary = first["text"] if first["ref"].startswith("ЧЧ Ади 1") and first["text"].startswith(ev["name"].split()[0][:4]) and len(first["text"]) <= 320 else row[0]["summary"]
+    summary = row[0]["summary"] if KEEP_REST else first["text"] if first["ref"].startswith("ЧЧ Ади 1") and first["text"].startswith(ev["name"].split()[0][:4]) and len(first["text"]) <= 320 else row[0]["summary"]
     if not dry:
         vm.d1("UPDATE entity_profiles SET summary = ?, longform = ?, updated_at = datetime('now') WHERE entity_id = ?", (summary, json.dumps(new, ensure_ascii=False), eid))
     n += 1

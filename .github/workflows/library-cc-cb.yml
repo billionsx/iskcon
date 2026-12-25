@@ -5,6 +5,14 @@ name: library-cc-cb (карточки свода ГГД — стихи ЧЧ и �
 on:
   workflow_dispatch:
     inputs:
+      file:
+        description: "Файл свидетельств в docs/entity-registry/audit"
+        type: string
+        default: "cc-cb-evidence.json"
+      keep_rest:
+        description: "Оставить прежние разделы"
+        type: boolean
+        default: false
       dry:
         description: "Только посчитать"
         type: boolean
@@ -29,4 +37,6 @@ jobs:
           D1_DATABASE_ID: 6226aded-dd03-4e74-977f-9cd0b509e73d
           PYTHONUNBUFFERED: "1"
           DRY: ${{ inputs.dry && '1' || '' }}
+          FILE: ${{ inputs.file }}
+          KEEP_REST: ${{ inputs.keep_rest && '1' || '' }}
         run: python tools/library/apply_cc_cb_evidence.py
