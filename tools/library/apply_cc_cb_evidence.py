@@ -15,7 +15,8 @@ import visits_media as vm
 EV = json.loads((vm.ROOT / "docs" / "entity-registry" / "audit" / (os.environ.get("FILE") or "cc-cb-evidence.json")).read_text(encoding="utf-8"))
 KEEP_REST = bool(os.environ.get("KEEP_REST"))   # второй проход (одиночные имена): прежние разделы с именами и событиями остаются
 GGD = "В «Гаура-ганоддеша-дипике»"
-HEAD = "В «Чайтанья-чаритамрите» и «Чайтанья-бхагавате»"
+HEAD = os.environ.get("HEAD") or "В «Чайтанья-чаритамрите» и «Чайтанья-бхагавате»"
+LEAD = os.environ.get("LEAD") or "Стихи, где названо это имя."
 dry = bool(os.environ.get("DRY")); n = skip = 0
 for eid, ev in sorted(EV.items()):
     row = vm.d1("SELECT level, summary, longform FROM entity_profiles WHERE entity_id = ?", (eid,))
@@ -26,7 +27,7 @@ for eid, ev in sorted(EV.items()):
     ggd = [x for x in lf if isinstance(x, dict) and x.get("h") == GGD]
     paras = [f"{v['text']} — {v['ref']}" for v in ev["verses"]]
     if ev["total"] > len(ev["verses"]): paras.append(f"Всего стихов с этим именем в двух книгах: {ev['total']}.")
-    lead = "Стихи, где названо это имя." if not ev.get("basis") else "Стихи, где это имя стоит рядом с теми же спутниками: " + ev["basis"] + "."
+    lead = LEAD if not ev.get("basis") else "Стихи, где это имя стоит рядом с теми же спутниками: " + ev["basis"] + "."
     rest = [x for x in lf if isinstance(x, dict) and x.get("h") not in (GGD, HEAD)] if KEEP_REST else []
     new = ggd + [{"h": HEAD, "p": [lead] + paras}] + rest
     first = ev["verses"][0]

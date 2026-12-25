@@ -9,6 +9,14 @@ on:
         description: "Файл свидетельств в docs/entity-registry/audit"
         type: string
         default: "cc-cb-evidence.json"
+      head:
+        description: "Заголовок раздела (пусто — ЧЧ и ЧБ)"
+        type: string
+        default: ""
+      lead:
+        description: "Первая строка раздела"
+        type: string
+        default: ""
       keep_rest:
         description: "Оставить прежние разделы"
         type: boolean
@@ -38,5 +46,7 @@ jobs:
           PYTHONUNBUFFERED: "1"
           DRY: ${{ inputs.dry && '1' || '' }}
           FILE: ${{ inputs.file }}
+          HEAD: ${{ inputs.head }}
+          LEAD: ${{ inputs.lead }}
           KEEP_REST: ${{ inputs.keep_rest && '1' || '' }}
         run: python tools/library/apply_cc_cb_evidence.py
