@@ -27,7 +27,7 @@ def table(name, cols="*", page=400):
 snap = {}
 for t in ("entities", "entity_names", "entity_relations", "entity_categories"):
     snap[t] = table(t); print(t, len(snap[t]), flush=True)
-snap["entity_profiles"] = table("entity_profiles", "entity_id, summary, biography, contribution, level, reviewed_by, updated_at, length(longform) AS longform_len", 100)
+snap["entity_profiles"] = table("entity_profiles", "entity_id, summary, biography, contribution, level, reviewed_by, updated_at, longform", 50)
 print("entity_profiles", len(snap["entity_profiles"]), flush=True)
 names = {r["name"] for r in vm.d1("SELECT name FROM sqlite_master WHERE type='table'")}
 snap["tables"] = sorted(names)
