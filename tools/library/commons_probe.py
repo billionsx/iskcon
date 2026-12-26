@@ -36,15 +36,22 @@ def get(url):
 def strip(html): return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html or "")).strip()
 
 
+ALIAS = {}
+_ap = SRC.parent / "aliases.json"   # имена, под которыми личность стоит в Wikidata, — подобраны куратором
+if _ap.exists(): ALIAS = json.loads(_ap.read_text(encoding="utf-8"))
+
+
 def main():
     people = json.loads(SRC.read_text(encoding="utf-8"))
+    known = {p["id"] for p in people}
+    people += [{"id": i, "en": v[0], "iast": None, "ru": i, "dataset": "alias"} for i, v in ALIAS.items() if i not in known]
     only = set(filter(None, (os.environ.get("IDS") or "").split(",")))
     out = []
     for n, p in enumerate(people):
         if only and p["id"] not in only: continue
         bare = re.sub(r"\b(Maharaja|Maharaj|Muni|Thakura|Thakur|Prabhu|Lord|Sri|Srila|Goswami|Gosvami|Pandita|dasa|Swami)\b", "", p.get("en") or "").strip()
         bare = re.sub(r"\s+", " ", bare)
-        names = [x for x in dict.fromkeys([p.get("en"), bare, p.get("iast")]) if x]
+        names = [x for x in dict.fromkeys(ALIAS.get(p["id"], []) + [p.get("en"), bare, p.get("iast")]) if x]
         found = None
         for name in names:
             q = urllib.parse.quote(name)
