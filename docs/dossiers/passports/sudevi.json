@@ -1,0 +1,44 @@
+{
+  "entity_id": "sudevi",
+  "names": [
+    "Sudevi-Gopi",
+    "Sudevī-Gopī",
+    "Судеви-гопи"
+  ],
+  "short": "Судеви-гопи",
+  "full": "Судеви-гопи",
+  "gen": "Судеви-гопи",
+  "strict": [
+    "Судеви-гопи"
+  ],
+  "forms": [
+    "gopi",
+    "sudev",
+    "гопи",
+    "судев"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
