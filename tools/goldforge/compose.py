@@ -327,6 +327,12 @@ def build(dossier, hero_names, keep=None, per_work=MAX_PER_WORK):
     short = hero_names["short"]
     gen = hero_names.get("gen") or full
     HN = (short, full)
+    _sm = ""
+    if d1.available():
+        _r = d1.query("SELECT summary FROM entity_profiles WHERE entity_id=?1", [hero])
+        _sm = ((_r or [{}])[0].get("summary") or "")
+    fem = bool(re.search(r"(?i)(деви|даси|-гопи|манджари|шримати|госвамини|тхакурани)", full)
+               or re.match(r"(?i)\s*(приёмная |вечная |первая |вторая |главная |старшая |младшая )?(мать|мама|супруга|жена|царица|дочь|сестра|подруга|богиня|гопи|няня|кормилица|служанка|бабушка|племянница|царевна)\b", _sm))
     F = [f for f in dossier["findings"] if f.get("tier") != "homonym"]
     forms = dossier["passport"]["forms"]
     ids_ok = verified_ids([f.get("byId") for f in F] + [hero])
@@ -418,8 +424,16 @@ def build(dossier, hero_names, keep=None, per_work=MAX_PER_WORK):
         if not txt and d1.available():
             sm = d1.query("SELECT summary FROM entity_profiles WHERE entity_id=?1", [hero])
             txt = ((sm or [{}])[0].get("summary") or "").strip() or None
+        # 26.12.2026: у Яшоды стояло «Кто он в Гауранга Лиле» и «Слово шастры о нём». Род — по имени и
+        # краткой строке; лила — по своду, в котором личность стоит (Гауранга Лила только у спутников Гауранги).
+        ds = ""
+        if d1.available():
+            dr = d1.query("SELECT dataset FROM entities WHERE id=?1", [hero])
+            ds = ((dr or [{}])[0].get("dataset") or "")
+        who = "Кто она" if fem else "Кто он"
+        lila = " в Гауранга Лиле" if "Гауранга Лила" in ds or not ds else (" в Кришна Лиле" if "Кришна Лила" in ds else "")
         if txt:
-            vk.append(section("Кто он в Гауранга Лиле", [txt], hero=HN))
+            vk.append(section(who + lila, [txt], hero=HN))
         # 26.12.2026: разделы со стихами, записанные сверкой библиотеки (стих «Гаура-ганоддеша-дипики»
         # с переводом, стихи ЧЧ и ЧБ, места «Радха-Кришна-ганоддеша-дипики»), кузница стирала вместе
         # со всем прежним текстом. Это первоисточник о герое — переносим как есть.
@@ -440,10 +454,10 @@ def build(dossier, hero_names, keep=None, per_work=MAX_PER_WORK):
         if books or own_bhajans:
             cite = [({"ref": b["title"], "to": "/" + b["slug"]} if b.get("slug")
                      else {"ref": b["title"]}) for b in books]
-            vk.append(section("Что он оставил", [], cite=cite or None, hero=HN))
+            vk.append(section("Что она оставила" if fem else "Что он оставил", [], cite=cite or None, hero=HN))
         if top and hero != "prabhupada":
             vk.append(section(
-                "Слово шастры о нём", [],
+                "Слово шастры о ней" if fem else "Слово шастры о нём", [],
                 quotes=[quote_of(f, forms, ids_ok, used) for f in top], hero=HN))
         if vk:
             tabs.append({"id": "vklad-gauranga-lila", "label": "Вклад в Гауранга Лилу",
@@ -561,7 +575,7 @@ def build(dossier, hero_names, keep=None, per_work=MAX_PER_WORK):
                         hero=HN) for g, fs in groups.items()]
         subs.append({"id": slugify(book), "label": book, "sections": secs})
     if subs and hero != "prabhupada":
-        tabs.append({"id": "prabhupada", "label": "Шрила Прабхупада о нём",
+        tabs.append({"id": "prabhupada", "label": "Шрила Прабхупада о ней" if fem else "Шрила Прабхупада о нём",
                      "kicker": "КОММЕНТАРИИ", "subtabs": subs})
     elif subs:
         tabs.append({"id": "prabhupada", "label": "Его комментарии",
