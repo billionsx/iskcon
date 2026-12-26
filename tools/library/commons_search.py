@@ -6,7 +6,7 @@
 JPEG, меньшая сторона от 900 px. Выход — out/commons-candidates-search.json; на сайт идёт только то,
 что куратор посмотрел глазами.
 """
-import json, re, time, urllib.parse, urllib.request
+import json, re, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -19,6 +19,10 @@ def get(url):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=40) as r:
                 return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            print(f"::warning::{e.code} {url[:110]} {e.read()[:160]!r}", flush=True)
+            if e.code in (429, 503) and attempt < 3: time.sleep(6 * (attempt + 1)); continue
+            return None
         except Exception as e:
             if attempt < 3: time.sleep(4 * (attempt + 1)); continue
             print(f"::warning::{type(e).__name__} {url[:110]}", flush=True); return None
