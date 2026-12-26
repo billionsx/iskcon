@@ -1,0 +1,45 @@
+{
+  "entity_id": "ganesha",
+  "names": [
+    "Ganapati",
+    "Ganesha",
+    "Gaṇeśa",
+    "Ганеша"
+  ],
+  "short": "Ганеша",
+  "full": "Ганеша",
+  "gen": "Ганешы",
+  "strict": [
+    "Ганеша"
+  ],
+  "forms": [
+    "ganapat",
+    "ganes",
+    "ganesh",
+    "ганеш"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

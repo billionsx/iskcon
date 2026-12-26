@@ -1,0 +1,45 @@
+{
+  "entity_id": "parvati",
+  "names": [
+    "Parvati",
+    "Pārvatī",
+    "Гаури",
+    "Парвати",
+    "Ума"
+  ],
+  "short": "Парвати",
+  "full": "Парвати",
+  "gen": "Парвати",
+  "strict": [
+    "Парвати"
+  ],
+  "forms": [
+    "parvat",
+    "гаур",
+    "парват"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

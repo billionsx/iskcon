@@ -1,0 +1,47 @@
+{
+  "entity_id": "sanat-kumara",
+  "names": [
+    "Four Kumaras",
+    "Sanat-kumara",
+    "Sanat-kumāra",
+    "Санат-кумар"
+  ],
+  "short": "Санат-кумар",
+  "full": "Санат-кумар",
+  "gen": "Санат-кумара",
+  "strict": [
+    "Санат-кумар"
+  ],
+  "forms": [
+    "four",
+    "kumar",
+    "kumaras",
+    "sanat",
+    "кумар",
+    "санат"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
