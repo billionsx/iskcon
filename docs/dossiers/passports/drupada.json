@@ -1,0 +1,41 @@
+{
+  "entity_id": "drupada",
+  "names": [
+    "Drupada",
+    "Друпада"
+  ],
+  "short": "Друпада",
+  "full": "Друпада",
+  "gen": "Друпады",
+  "strict": [
+    "Друпада"
+  ],
+  "forms": [
+    "drupad",
+    "друпад"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
