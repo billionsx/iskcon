@@ -118,7 +118,7 @@ def tier(text, forms, quals, homs, strict=()):
 
 
 # ═══ k1 · книги приложения ════════════════════════════════════════════════
-def k1_books_app(strict, forms, quals, homs, works=()):
+def k1_books_app(strict, forms, quals, homs, works=(), names=()):
     """Стихи и комментарии по ВСЕМ книгам. Текст берётся ИЗ БД (ЗКН-П002):
     это и есть гарантия дословности — руками текст не набирается никогда."""
     if not d1.available():
@@ -137,6 +137,8 @@ def k1_books_app(strict, forms, quals, homs, works=()):
         if per_book[w] <= PER_WORK_FETCH:
             keep.append(i)
     ids = keep
+    ru = [n for n in names if re.search(r"[А-Яа-яЁё]", n or "")]
+    single = bool(ru) and all(len(re.split(r"[\s\-]+", n.strip())) == 1 for n in ru)
     out = []
     slugs = {r["id"]: (r["slug"], r["title"])
              for r in (d1.query("SELECT id, slug, title FROM book_catalog WHERE readable=1") or [])}
@@ -166,6 +168,11 @@ def k1_books_app(strict, forms, quals, homs, works=()):
                                    ("purport", "purport", wk.get("commentator"))):
                 txt = (r.get(col) or "").strip()
                 if not txt or not pattern(forms).search(fold(txt)):
+                    continue
+                # 26.12.2026: имя из одного слова искалось как кусок строки, и к Агни шли главы о Махарадже
+                # Агнидхре, к Ганге — Гангадас Пандит, к Варахе — Вараха-нагара, к Брахме — «Брахма-самхита».
+                # У таких героев имя должно стоять отдельным словом (см. namerule).
+                if single and not namerule.named(txt, names):
                     continue
                 if kind == "translation" and w in VERSE_WORKS and len(txt) > MAX_VERSE_LEN:
                     continue                   # ЗКН-П015: это не стих, это мусор импорта
@@ -338,7 +345,7 @@ def harvest(passport, only=None, net=True):
     out = []
     works = hero_works(hero)
     if "k1" in want or "k1-books-app" in want:
-        out += k1_books_app(strict, forms, quals, homs, works)
+        out += k1_books_app(strict, forms, quals, homs, works, names)
     if "k2" in want or "k2-archive" in want:
         out += k2_archive(strict, forms, quals, homs, ex)
     if "k4" in want or "k4-bhajans-app" in want:
