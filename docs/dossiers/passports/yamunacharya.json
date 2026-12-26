@@ -1,0 +1,45 @@
+{
+  "entity_id": "yamunacharya",
+  "names": [
+    "Yamunacharya",
+    "Yāmunācārya",
+    "Алавандар",
+    "Ямуначарья"
+  ],
+  "short": "Ямуначарья",
+  "full": "Ямуначарья",
+  "gen": "Ямуначарьи",
+  "strict": [
+    "Ямуначарья"
+  ],
+  "forms": [
+    "yamunacary",
+    "yamunachary",
+    "алавандар",
+    "ямуначарь"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
