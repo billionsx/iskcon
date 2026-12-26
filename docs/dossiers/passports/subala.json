@@ -1,0 +1,41 @@
+{
+  "entity_id": "subala",
+  "names": [
+    "Subala",
+    "Субала"
+  ],
+  "short": "Субала",
+  "full": "Субала",
+  "gen": "Субалы",
+  "strict": [
+    "Субала"
+  ],
+  "forms": [
+    "subal",
+    "субал"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
