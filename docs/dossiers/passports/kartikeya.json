@@ -1,0 +1,47 @@
+{
+  "entity_id": "kartikeya",
+  "names": [
+    "Kartikeya",
+    "Kārttikeya",
+    "Skanda",
+    "Subrahmanya",
+    "Картикея"
+  ],
+  "short": "Картикея",
+  "full": "Картикея",
+  "gen": "Картикеи",
+  "strict": [
+    "Картикея"
+  ],
+  "forms": [
+    "kartikey",
+    "karttikey",
+    "skand",
+    "subrahmany",
+    "картик"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
