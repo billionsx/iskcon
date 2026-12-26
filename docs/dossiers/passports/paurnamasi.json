@@ -1,0 +1,42 @@
+{
+  "entity_id": "paurnamasi",
+  "names": [
+    "Paurnamasi",
+    "Paurṇamāsī",
+    "Паурнамаси"
+  ],
+  "short": "Паурнамаси",
+  "full": "Паурнамаси",
+  "gen": "Паурнамаси",
+  "strict": [
+    "Паурнамаси"
+  ],
+  "forms": [
+    "paurnamas",
+    "паурнамас"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
