@@ -1,0 +1,43 @@
+{
+  "entity_id": "ishanacharya",
+  "names": [
+    "Ishanacharya",
+    "Īśānācārya",
+    "Ишаначарья"
+  ],
+  "short": "Ишаначарья",
+  "full": "Ишаначарья",
+  "gen": "Ишаначарьи",
+  "strict": [
+    "Ишаначарья"
+  ],
+  "forms": [
+    "isanacary",
+    "ishanachary",
+    "ишаначарь"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
