@@ -1,0 +1,41 @@
+{
+  "entity_id": "agni",
+  "names": [
+    "Agni",
+    "Агни"
+  ],
+  "short": "Агни",
+  "full": "Агни",
+  "gen": "Агни",
+  "strict": [
+    "Агни"
+  ],
+  "forms": [
+    "agni",
+    "агни"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

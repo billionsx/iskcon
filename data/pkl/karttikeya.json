@@ -1,0 +1,36 @@
+{
+ "tabs": [
+  {
+   "id": "vklad-gauranga-lila",
+   "label": "Вклад в Гауранга Лилу",
+   "kicker": "МИССИЯ",
+   "subtabs": [
+    {
+     "id": "missiya",
+     "label": "Миссия",
+     "sections": [
+      {
+       "h": "Кто она в Кришна Лиле",
+       "p": [
+        "тождество в Гауранга Лиле (ГГД 88)"
+       ]
+      },
+      {
+       "h": "В «Гаура-ганоддеша-дипике»",
+       "p": [
+        "Одни говорят, что он прежде был Карттикеей и Ачьюта-гопи. Другие, знатоки расы, — что гопи по имени Ачьюта. Верно и то и другое, ибо оба соединились в одном.",
+        "Стих 88: yaḥ kārttikeyaḥ prāg āsīd iti jalpanti kecana | kecid āhū rasa-vido’cyuta-nāmnī tu gopikā || ubhayaṁ tu samīcīnaṁ dvayor ekatra saṅgatāt | kārttikeyaḥ kṛṣṇa-miśras tat-sāmyād iti kecana"
+       ],
+       "see": [
+        {
+         "id": "achyutananda",
+         "t": "Ачьютананда"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
