@@ -18,8 +18,9 @@ TOPIC = re.compile(r"iskcon|hare krishna|krishna|vaishnav|gaudiya|hindu|vedic|de
                    r"mahabharata|ramayana|purana|bhagavata|mytholog|chaitanya|bhakti|monk|religious|spiritual|theolog|philosopher|poet|king of|character", re.I)
 # Святые места ищутся своим списком (SRC=places-names.json): у них описание — «храм в Пури», «озеро во Вриндаване».
 if os.environ.get("PLACES"):
-    TOPIC = re.compile(r"temple|lake|pond|tank|kund|hill|mount|town|city|village|forest|ghat|pilgrim|sacred|holy|shrine|island|"
-                       r"vrindavan|mathura|braj|puri|odisha|uttar pradesh|west bengal|nadia|mayapur|hindu|krishna", re.I)
+    # только Индия: «Барсана» первой находилась деревней в Румынии, «Пури» — Бостоном
+    TOPIC = re.compile(r"india|uttar pradesh|odisha|orissa|west bengal|rajasthan|mathura|vrindavan|braj|puri\b|nadia|mayapur", re.I)
+
 FREE = re.compile(r"^(public domain|pd\b|cc0|cc[ -]by([ -]sa)?[ -]\d)", re.I)
 
 
