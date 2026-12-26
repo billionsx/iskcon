@@ -143,8 +143,7 @@ def cmd_passport(a):
     if re.search(r"\bМахарадж[а]?\b", full) and short and len(short) >= 6:
         st = short[:-1] if short[-1] in "аяй" else short
         tails = ("а", "у", "ы", "е", "ой", "и") if short[-1] in "аяй" else ("", "а", "у", "е", "ом")
-        fronts = ("Махараджа", "Махараджу", "Махараджи", "Махарадже", "Махараджей", "Махараджей",
-                  "царь", "царя", "царю", "царём", "царе")
+        fronts = ("Махараджа", "Махараджу", "Махараджи", "царь")   # коротко: запрос к базе не резиновый
         strict = sorted(set(strict) | {"%s %s%s" % (f, st, t) for f in fronts for t in tails})
     doc = {
         "entity_id": a.entity_id, "names": sorted(set(names)),

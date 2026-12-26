@@ -29,7 +29,8 @@ jobs:
           PYTHONUNBUFFERED: "1"
           EID: ${{ inputs.id }}
         run: |
-          python3 tools/goldforge/goldforge.py passport "$EID" >/dev/null
+          set -o pipefail
+          python3 tools/goldforge/goldforge.py passport "$EID" | tail -4
           python3 tools/goldforge/goldforge.py harvest "$EID" | tail -14
           python3 tools/goldforge/goldforge.py compose "$EID" | tail -6
           python3 - <<'PY'
