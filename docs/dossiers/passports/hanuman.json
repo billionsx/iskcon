@@ -1,0 +1,46 @@
+{
+  "entity_id": "hanuman",
+  "names": [
+    "Anjaneya",
+    "Bajrangabali",
+    "Hanuman",
+    "Hanumān",
+    "Хануман"
+  ],
+  "short": "Хануман",
+  "full": "Хануман",
+  "gen": "Ханумана",
+  "strict": [
+    "Хануман"
+  ],
+  "forms": [
+    "anjaney",
+    "bajrangabal",
+    "hanuman",
+    "хануман"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

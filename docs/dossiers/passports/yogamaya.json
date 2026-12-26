@@ -1,0 +1,43 @@
+{
+  "entity_id": "yogamaya",
+  "names": [
+    "Yogamayya",
+    "Yogamāyā",
+    "Йогамайя"
+  ],
+  "short": "Йогамайя",
+  "full": "Йогамайя",
+  "gen": "Йогамайи",
+  "strict": [
+    "Йогамайя"
+  ],
+  "forms": [
+    "yogamay",
+    "yogamayy",
+    "иогам"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

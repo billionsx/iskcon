@@ -1,0 +1,42 @@
+{
+  "entity_id": "gandhari",
+  "names": [
+    "Gandhari",
+    "Gāndhārī",
+    "Гандхари"
+  ],
+  "short": "Гандхари",
+  "full": "Гандхари",
+  "gen": "Гандхари",
+  "strict": [
+    "Гандхари"
+  ],
+  "forms": [
+    "gandhar",
+    "гандхар"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
