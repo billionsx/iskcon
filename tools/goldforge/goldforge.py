@@ -61,6 +61,12 @@ def stem(tok):
     return t
 
 
+STOP_STEMS = {stem(w) for w in STOP | {"свами", "swami", "svami", "муни", "muni", "бхатта", "bhatta", "манджари",
+                                        "manjari", "гопи", "gopi", "сакхи", "sakhi", "гхош", "ghosh", "ghosa", "мишра",
+                                        "mishra", "misra", "pandit", "maharaj", "махараджа", "кавираджа", "царь",
+                                        "бабаджи", "babaji", "господь", "lord", "шримати", "srimati"}}
+
+
 def declensions(name):
     """«Джива Госвами» → Джива/Дживы/Дживе/Дживу/Дживой… + « Госвами»."""
     toks = name.split()
@@ -82,6 +88,11 @@ def build_forms(names, extra=()):
             if not f or f in STOP or len(f) < MIN_STEM:
                 continue
             s = stem(tok)
+            # 26.12.2026: «Махараджа» в списке не было (там «махарадж»), и основой Махараджи Панду
+            # становился титул — по нему находилась любая молитва со словом «Махараджа». Титул сверяем
+            # по основе: в любом падеже и написании он не имя.
+            if s in STOP_STEMS:
+                continue
             if len(s) >= MIN_STEM:
                 forms.add(s)
     for e in extra:

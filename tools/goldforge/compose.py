@@ -577,8 +577,8 @@ def build(dossier, hero_names, keep=None, per_work=MAX_PER_WORK):
     if by_song:
         mine = {k: v for k, v in by_song.items() if any(x.get("byId") == hero for x in v)}
         other = {k: v for k, v in by_song.items() if k not in mine}
-        for label, group, sid in (("Его сочинения", mine, "sochineniya"),
-                                  ("Молитвы к нему", other, "molitvy")):
+        for label, group, sid in (("Её сочинения" if fem else "Его сочинения", mine, "sochineniya"),
+                                  ("Молитвы к ней" if fem else "Молитвы к нему", other, "molitvy")):
             if not group:
                 continue
             secs = [section(

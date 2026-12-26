@@ -26,7 +26,7 @@ import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import d1, role, web
+from . import d1, namerule, role, web
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCES_DIR = ROOT / "docs" / "sources"
@@ -249,7 +249,7 @@ def k2_archive(strict, forms, quals, homs, excludes=()):
 
 
 # ═══ k4 · бхаджаны приложения ═════════════════════════════════════════════
-def k4_bhajans_app(strict, forms, quals, homs, hero_id=None):
+def k4_bhajans_app(strict, forms, quals, homs, hero_id=None, names=()):
     if not d1.available():
         return []
     out = []
@@ -276,7 +276,10 @@ def k4_bhajans_app(strict, forms, quals, homs, hero_id=None):
             "translit": (r.get("verse_translit") or "").strip() or None,
             "by": r.get("author_name"), "byId": r.get("author_slug"),
             "book": name, "div": "", "div_title": "", "ordinal": r["ord"],
-            "tier": tier(txt, forms, quals, homs, strict), "at": now()})
+            # куплет без имени героя — чужой (см. namerule): в книгу не идёт. Своя песня — всегда его.
+            "tier": (tier(txt, forms, quals, homs, strict)
+                     if (r.get("author_slug") == hero_id or namerule.named(txt, names)) else "homonym"),
+            "at": now()})
     for r in own:
         if not any(f["src"] == r["slug"] for f in out):
             out.append({"ch": "k4-bhajans-app", "src": r["slug"], "id": r["slug"],
@@ -339,7 +342,7 @@ def harvest(passport, only=None, net=True):
     if "k2" in want or "k2-archive" in want:
         out += k2_archive(strict, forms, quals, homs, ex)
     if "k4" in want or "k4-bhajans-app" in want:
-        out += k4_bhajans_app(strict, forms, quals, homs, hero)
+        out += k4_bhajans_app(strict, forms, quals, homs, hero, names)
     if net:
         for ch in ("k3-books-web", "k5-bhajans-web", "k6-wikipedia", "k7-iskcon-web"):
             if ch in want or ch[:2] in want:
