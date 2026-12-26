@@ -20,7 +20,7 @@ for f in json.loads((vm.ROOT / "docs" / "entity-registry" / "audit" / "card-fixe
     if f.get("level"): vm.d1("UPDATE entity_profiles SET level = ? WHERE entity_id = ?", (f["level"], f["id"]))
     if f.get("source_ref"): vm.d1("UPDATE entities SET source_ref = ?, updated_at = datetime('now') WHERE id = ?", (f["source_ref"], f["id"]))
     if f.get("force") or (isinstance(lf, list) and all(isinstance(x, dict) and "h" in x and "p" in x for x in lf)):
-        vm.d1("UPDATE entity_profiles SET longform = ? WHERE entity_id = ?", (json.dumps(f["longform"], ensure_ascii=False), f["id"]))
+        vm.d1("UPDATE entity_profiles SET longform = ? WHERE entity_id = ?", (json.dumps(f["longform"], ensure_ascii=False) if f["longform"] else "", f["id"]))
         print(f"::notice::{f['id']}: текст карточки заменён целиком", flush=True)
     else:
         print(f"::warning::{f['id']}: подробный текст устроен иначе — не тронут", flush=True)

@@ -452,6 +452,12 @@ def cmd_forge(a):
     print("=" * 70)
     print("КУЗНИЦА · %s" % a.entity_id)
     print("=" * 70)
+    # 27.12.2026: кузница сделана для личностей. У места (Годрумадвипа) она собрала вкладку «Вклад в Гауранга Лилу»
+    # с разделом «Кто он». Место и писание куются своим шаблоном, которого пока нет, — здесь им отказ.
+    if d1.available():
+        _t = (d1.query("SELECT type FROM entities WHERE id=?1", [a.entity_id]) or [{}])[0].get("type")
+        if _t and _t != "personality":
+            sys.exit("::error title=ГЕЙТ::✗ %s — не личность (%s): кузница куёт только личностей" % (a.entity_id, _t))
     print("\n[1/5] ПАСПОРТ ИМЁН")
     cmd_passport(a)
     print("\n[2/5] ЖАТВА · 7 каналов")
