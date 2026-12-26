@@ -1,0 +1,42 @@
+{
+  "entity_id": "garuda",
+  "names": [
+    "Garuda",
+    "Garuḍa",
+    "Гаруда"
+  ],
+  "short": "Гаруда",
+  "full": "Гаруда",
+  "gen": "Гаруды",
+  "strict": [
+    "Гаруда"
+  ],
+  "forms": [
+    "garud",
+    "гаруд"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
