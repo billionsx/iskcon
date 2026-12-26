@@ -835,12 +835,12 @@ export function bookFullTitle(b: BookData): string {
 
 /**
  * Стандартный share / Open-Graph заголовок книги:
- *   «<Полное название>. ISKCON ONE LOVE. ИСККОН.»
+ *   «<Полное название>. Mahābhāva Dhāma.»
  * Единый источник — клиентский шеринг и edge-инъектор OG.
  */
 
 export function bookShareTitle(b: BookData): string {
-  return `${bookFullTitle(b)}. ISKCON ONE LOVE. ИСККОН.`;
+  return `${bookFullTitle(b)}. Mahābhāva Dhāma.`;
 }
 
 /** Primary cover (absolute path on the site) used as the share/OG image for a book. */
