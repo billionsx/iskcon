@@ -1,0 +1,44 @@
+{
+  "entity_id": "vilasa-manjari",
+  "names": [
+    "Vilasa-Manjari",
+    "Vilāsa-Mañjarī",
+    "Виласа-манджари"
+  ],
+  "short": "Виласа-манджари",
+  "full": "Виласа-манджари",
+  "gen": "Виласа-манджари",
+  "strict": [
+    "Виласа-манджари"
+  ],
+  "forms": [
+    "manjar",
+    "vilas",
+    "вилас",
+    "манджар"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
