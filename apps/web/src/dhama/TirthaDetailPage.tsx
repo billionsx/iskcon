@@ -91,7 +91,8 @@ function withVerseLink(para: string, accent: string) {
   const m = para.match(/^(.*) — ((ЧЧ|ЧБ) (Ади|Мадхья|Антья) (\d+)\.(\d+)(?:[-–]\d+)?|ШБ (\d+)\.(\d+)\.(\d+)(?:[-–]\d+)?|НН (\d+))$/s);
   if (!m) return para;
   const lila = m[4] === "Ади" ? "adi" : m[4] === "Мадхья" ? "madhya" : "antya";
-  const href = m[3] ? ROUTES.book(m[3] === "ЧЧ" ? "cc" : "cb", lila, m[5], m[6]) : m[7] ? ROUTES.book("sb", m[7], m[8], m[9]) : ROUTES.book("noi", "1", m[10]);
+  const rel = m[3] ? ROUTES.book(m[3] === "ЧЧ" ? "cc" : "cb", lila, m[5], m[6]) : m[7] ? ROUTES.book("sb", m[7], m[8], m[9]) : ROUTES.book("noi", "1", m[10]);
+  const href = rel.startsWith("/") ? rel : "/" + rel;   // построитель отдаёт путь без ведущей черты
   return <>{m[1]} — <a href={href} style={{ color: accent, textDecoration: "none", fontWeight: 600, whiteSpace: "nowrap" }}>{m[2]}</a></>;
 }
 
