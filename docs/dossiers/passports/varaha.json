@@ -1,0 +1,42 @@
+{
+  "entity_id": "varaha",
+  "names": [
+    "Varaha",
+    "Varāha",
+    "Вараха"
+  ],
+  "short": "Вараха",
+  "full": "Вараха",
+  "gen": "Варахы",
+  "strict": [
+    "Вараха"
+  ],
+  "forms": [
+    "varah",
+    "варах"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
