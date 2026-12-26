@@ -143,6 +143,13 @@ def _title_follows(rest, title):
     return all(r.lower().startswith(t.lower().rstrip("аяыиеуой") or t.lower()) for t, r in zip(tw, rw))
 
 
+def _titled_before(left, title):
+    """Перед именем уже стоит титул («Махараджи Бхараты») или иное определение («царь Нанда», «Джада Бхарата»)."""
+    prev = re.findall(r"[А-Яа-яЁё-]+", left)[-len(title.split()):]
+    return bool(prev and (_title_follows(" ".join(prev), title)
+                          or prev[-1].lower()[:4] in ("царь", "царя", "царю", "царе", "царём", "джад")))
+
+
 def enforce_hero(s, short, full):
     """ЗКН-П003 крит.11 — имя героя в авторских полях ВСЕГДА полное.
 
@@ -173,8 +180,7 @@ def enforce_hero(s, short, full):
             # титул уже стоит ВПЕРЕДИ («Деяния Махараджи Бхараты») или имя идёт с другим определением
             # («царь Бхарата», «Джада Бхарата») — второй титул сзади не нужен:
             # выходило «Деяния Махараджи Бхараты Махараджа».
-            prev = re.findall(r"[А-Яа-яЁё-]+", s[:m.start()])[-len(title.split()):]
-            if prev and (_title_follows(" ".join(prev), title) or prev[-1].lower()[:4] in ("царь", "царя", "царю", "царе", "царём", "джад")):
+            if _titled_before(s[:m.start()], title):
                 return word
             return "%s %s" % (word, title)
         t = _decline(title, word)
@@ -209,7 +215,9 @@ def prose_violations(s, hero_short=None, hero_full=None):
         if len(stem) >= 4 and title:
             for m in re.finditer(r"(?<![А-Яа-я-])%s[а-я]{0,3}(?![А-Яа-я-])" % re.escape(stem), s):
                 word = m.group(0)
-                ok = (_title_follows(s[m.end():], title) if where == "after"
+                # гейт судит так же, как правит enforce_hero: титул впереди — тоже полное имя
+                # (иначе «Махараджу Нанду» в названии главы — «голое имя», и карточка не проходит)
+                ok = ((_title_follows(s[m.end():], title) or _titled_before(s[:m.start()], title)) if where == "after"
                       else s[:m.start()].rstrip().endswith(_decline(title, word)))
                 if not ok:
                     bad.append("ЗКН-П003/11 голое имя героя «%s»" % word)
