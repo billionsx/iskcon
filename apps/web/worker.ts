@@ -3504,20 +3504,25 @@ export default {
       // ядро — выше; алфавит — стабилизатор.
       /* Отбор — в базе (свёрнутые имена), порядок — здесь: та же лестница (точно → начало → внутри → короче),
        * но без свёртки «ядра» в ORDER BY, которая и роняла запрос. */
-      type ERow = { id: string; type: string | null; name_ru: string | null; name_iast: string | null };
+      type ERow = { id: string; type: string | null; name_ru: string | null; name_iast: string | null; best?: number | null };
       const coreOf = (n: string | null) => (n ?? "").replace(/^(Шри Шримати |Шри Шри |Шримати |Шрила |Господь |Шри )/, "").trim();
       const runEntities = async (etype: string, lim: number): Promise<{ results: ERow[] }> => {
         const { results } = await env.DB.prepare(
           `SELECT e.id AS id, e.type AS type,
              (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='ru' AND n.kind='canonical' LIMIT 1) AS name_ru,
-             (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='iast' AND n.kind='canonical' LIMIT 1) AS name_iast
+             (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='iast' AND n.kind='canonical' LIMIT 1) AS name_iast,
+             (SELECT MIN(length(x.nv)) FROM search_index x WHERE x.kind='name' AND x.id=e.id AND instr(x.nv, ?1) > 0) AS best
            FROM entities e
            WHERE e.type=?2 AND e.id IN (SELECT id FROM search_index WHERE kind='name' AND instr(nv, ?1) > 0)
            ORDER BY e.id LIMIT 400`,
         ).bind(needle, etype).all<ERow>();
         const rank = (r: ERow): number[] => {
           const core = normNeedle(coreOf(r.name_ru));
-          return [core === needle ? 0 : 1, core.startsWith(needle) ? 0 : 1, normNeedle(r.name_ru ?? "").includes(needle) ? 0 : 1,
+          /* 27.12.2026: на «прабхупада» первым стоял Бхакти Прабхупада-Врата Дамодара Свами — у Шрилы Прабхупады
+             основное имя — полный титул, и лестница по длине ставила его вторым. Если запрос целиком совпал с одним
+             из имён личности (самое короткое подходящее имя равно запросу) — она первая. */
+          const whole = (r.best ?? 0) === needle.length ? 0 : 1;
+          return [whole, core === needle ? 0 : 1, core.startsWith(needle) ? 0 : 1, normNeedle(r.name_ru ?? "").includes(needle) ? 0 : 1,
                   coreOf(r.name_ru).length, r.name_ru == null ? 1 : 0];
         };
         const sorted = [...(results ?? [])].sort((a, b) => {
