@@ -2459,7 +2459,28 @@ export default {
       ctx.waitUntil(igIngestAll(env).then(() => undefined).catch(() => undefined));
     }
   },
+  /* 26.12.2026: необработанная ошибка в /api/* уходила человеку страницей Cloudflare «Worker threw exception»,
+   * а причину было не узнать — так поиск простоял сломанным. Теперь у /api/* на ошибку есть ответ в JSON
+   * с текстом причины, а кратковременный сбой базы повторяется один раз. */
   async fetch(request: Request, env: Env, ctx: { waitUntil(p: Promise<unknown>): void }): Promise<Response> {
+    const isApi = new URL(request.url).pathname.startsWith("/api/");
+    if (!isApi) return this.handle(request, env, ctx);
+    const again = request.method === "GET" ? request.clone() : null;
+    try {
+      return await this.handle(request, env, ctx);
+    } catch (e1) {
+      if (again) {
+        try { return await this.handle(again, env, ctx); } catch (e2) {
+          return new Response(JSON.stringify({ error: { code: "internal", message: String((e2 as Error)?.message ?? e2).slice(0, 400) } }),
+            { status: 500, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
+        }
+      }
+      return new Response(JSON.stringify({ error: { code: "internal", message: String((e1 as Error)?.message ?? e1).slice(0, 400) } }),
+        { status: 500, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
+    }
+  },
+
+  async handle(request: Request, env: Env, ctx: { waitUntil(p: Promise<unknown>): void }): Promise<Response> {
     const reqStart = Date.now();   // замер обработки воркера (Server-Timing app) — диагностика TTFB
     const url = new URL(request.url);
 
