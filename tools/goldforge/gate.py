@@ -266,11 +266,22 @@ def containment(book, dossier):
     corpus = fold(" ".join(parts))
     book = machine_only(book)
     bad = []
+    # 26.12.2026: раздел «Кто он…» — это уже опубликованная краткая строка карточки, кузница её не сочиняет.
+    # У Нимбаркачарьи в ней стоит «Кумара-сампрадая», в текстах библиотеки этого слова нет — и вся книга падала.
+    who = ""
+    try:
+        s0 = book["tabs"][0]["subtabs"][0]["sections"][0]
+        if str(s0.get("h", "")).startswith(("Кто он", "Кто она")):
+            who = "tabs[0].subtabs[0].sections[0]."
+    except Exception:
+        who = ""
     for path, kind, v in walk(book):
         if kind != "authored" or not v:
             continue
         if path.endswith(NOT_A_CLAIM) or ".see[" in path:
             continue                    # навигация и подписи графа — не утверждения
+        if who and path.startswith(who):
+            continue
         for w in _proper(v):
             if w in STOP_CAPS or len(w) < 4:
                 continue
