@@ -275,12 +275,24 @@ def containment(book, dossier):
             who = "tabs[0].subtabs[0].sections[0]."
     except Exception:
         who = ""
+    # перенесённые разделы сверки («В „Гаура-ганоддеша-дипике“» со стихом и переводом, стихи ЧЧ, ЧБ, РКГД) —
+    # первоисточник, записанный и проверенный раньше; кузница их не сочиняет. У Йогамайи в стихе названа Сита,
+    # у Ишаначарьи стоят номера стихов — книга падала на собственном источнике.
+    carried = []
+    try:
+        for k, x in enumerate(book["tabs"][0]["subtabs"][0]["sections"]):
+            if str(x.get("h", "")).startswith("В «"):
+                carried.append("tabs[0].subtabs[0].sections[%d]." % k)
+    except Exception:
+        carried = []
     for path, kind, v in walk(book):
         if kind != "authored" or not v:
             continue
         if path.endswith(NOT_A_CLAIM) or ".see[" in path:
             continue                    # навигация и подписи графа — не утверждения
         if who and path.startswith(who):
+            continue
+        if any(path.startswith(c) for c in carried):
             continue
         for w in _proper(v):
             if w in STOP_CAPS or len(w) < 4:
