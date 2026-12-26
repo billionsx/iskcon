@@ -13,6 +13,8 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { BackIcon, HeartIcon, MoreIcon } from "../ui/icons";
 import { api } from "../api";
 import { mapsDir, mapsQuery, type Dhama, type Person, type Tirtha } from "./dhamas";
+import { getDhama } from "./dhamas";
+import { useDhamas } from "./dhamasHydrate";
 import { TirthaHeroCard } from "./TirthaHeroCard";
 import { useFavorite } from "../cardActions";
 import { BookMenuSheet } from "../BookMenuSheet";
@@ -84,7 +86,11 @@ function NotFound({ dhama, onBack }: { dhama: Dhama; onBack: () => void }) {
   );
 }
 
-export default function TirthaDetailPage({ dhama, tirthaId, onBack, onOpenEntity }: { dhama: Dhama; tirthaId: string; onBack: () => void; onOpenEntity: (id: string, type: string | null) => void }) {
+export default function TirthaDetailPage({ dhama: dhamaProp, tirthaId, onBack, onOpenEntity }: { dhama: Dhama; tirthaId: string; onBack: () => void; onOpenEntity: (id: string, type: string | null) => void }) {
+  /* 27.12.2026: по прямой ссылке страница показывала встроенный черновик места — данные из базы (описания
+     из священных книг, новые места) подтягивал только экран «Дхама». Теперь страница грузит их сама. */
+  useDhamas();
+  const dhama = getDhama(dhamaProp.id) ?? dhamaProp;
   const scrollRef = useRef<HTMLDivElement>(null);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);

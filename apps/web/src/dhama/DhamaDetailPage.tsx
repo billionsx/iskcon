@@ -11,6 +11,8 @@ import { BackIcon, HeartIcon, MoreIcon } from "../ui/icons";
 import { SectionSubTabs } from "../SectionSubTabs";
 import DhamaMap from "./DhamaMap";
 import { KIND_RU, mapsDir, tirthaCtx, type Dhama, type Tirtha } from "./dhamas";
+import { getDhama } from "./dhamas";
+import { useDhamas } from "./dhamasHydrate";
 import { CardActionBtns, favMetaFromCtx, useCardActions, useFavorite } from "../cardActions";
 import { DhamaHeroCard, dhamaMapsHref } from "./DhamaHeroCard";
 import { BookMenuSheet } from "../BookMenuSheet";
@@ -141,7 +143,11 @@ const KIND_PL: Record<string, [string, string, string]> = {
 };
 const KIND_ORDER = ["temple", "kunda", "ghat", "forest", "hill", "river", "samadhi", "village", "place", "island"];
 
-export default function DhamaDetailPage({ dhama, onBack, onOpenTirtha }: { dhama: Dhama; onBack: () => void; onOpenTirtha: (id: string) => void }) {
+export default function DhamaDetailPage({ dhama: dhamaProp, onBack, onOpenTirtha }: { dhama: Dhama; onBack: () => void; onOpenTirtha: (id: string) => void }) {
+  /* 27.12.2026: по прямой ссылке страница показывала встроенный черновик места — данные из базы (описания
+     из священных книг, новые места) подтягивал только экран «Дхама». Теперь страница грузит их сама. */
+  useDhamas();
+  const dhama = getDhama(dhamaProp.id) ?? dhamaProp;
   const [sub, setSub] = useState<"places" | "parikrama" | "map" | "about">("places");
   const scrollRef = useRef<HTMLDivElement>(null);
   const [qr, setQr] = useState(false);
