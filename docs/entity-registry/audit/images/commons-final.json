@@ -329,11 +329,6 @@
   "credit": "общественное достояние · Викисклад",
   "page": "https://commons.wikimedia.org/wiki/File:Krishna_and_Balarama_Being_Driven_by_Akrura_to_Mathura,_Folio_from_a_Bhagavata_Purana_(Ancient_Stories_of_the_Lord)_LACMA_M.71.49.1.jpg"
  },
- "bali": {
-  "src": "/media/personalities/commons/bali.jpg",
-  "credit": "общественное достояние · Викисклад",
-  "page": "https://commons.wikimedia.org/wiki/File:Vamana_Bali_Shukra.jpg"
- },
  "bhima": {
   "src": "/media/personalities/commons/bhima.jpg",
   "credit": "Ravi Varma Press B · общественное достояние · Викисклад",
@@ -353,11 +348,6 @@
   "src": "/media/personalities/commons/duryodhana.jpg",
   "credit": "Raja Ravi Varma · общественное достояние · Викисклад",
   "page": "https://commons.wikimedia.org/wiki/File:Duryodhana%E2%80%94Raja_Ravi_Varma.jpg"
- },
- "ekalavya": {
-  "src": "/media/personalities/commons/ekalavya.jpg",
-  "credit": "Author Sister Nivedita and Ananda Kentish Coomaraswamy Illustrator Nan · общественное достояние · Викисклад",
-  "page": "https://commons.wikimedia.org/wiki/File:Myths_of_the_Hindus_%26_Buddhists_-_Ekalavya.jpg"
  },
  "hidimbi": {
   "src": "/media/personalities/commons/hidimbi.jpg",
@@ -413,5 +403,15 @@
   "src": "/media/personalities/commons/sukadeva.jpg",
   "credit": "Gita Press Gorakhpur · общественное достояние · Викисклад",
   "page": "https://commons.wikimedia.org/wiki/File:Suka_Dev_and_Parikshit.jpg"
+ },
+ "markandeya": {
+  "src": "/media/personalities/commons/markandeya.jpg",
+  "credit": "Raja Ravi Varma · общественное достояние · Викисклад",
+  "page": "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma,_Markandeya.jpg"
+ },
+ "matsya": {
+  "src": "/media/personalities/commons/matsya.jpg",
+  "credit": "Ravi Varma Press · общественное достояние · Викисклад",
+  "page": "https://commons.wikimedia.org/wiki/File:Matsya_Avatar_of_Vishnu_Printed_by_Ravi_Varma_Press_-_Vintage_Poster.jpg"
  }
 }

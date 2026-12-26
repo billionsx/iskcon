@@ -1,0 +1,42 @@
+[
+ {
+  "id": "markandeya",
+  "en": null,
+  "iast": null,
+  "ru": "Маркандея",
+  "dataset": "Ядро",
+  "qid": "Q249381",
+  "label": "Mārkaṇḍeya",
+  "desc": "sage in Hindu scriptures",
+  "file": "Raja Ravi Varma, Markandeya.jpg",
+  "enwiki": "Markandeya",
+  "license": "Public domain",
+  "artist": "Raja Ravi Varma",
+  "credit": "http://www.columbia.edu/itc/mealac/pritchett/00routesdata/0400_0499/pantheon/kamdevburnt/kamdevburnt.html",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Raja_Ravi_Varma%2C_Markandeya.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Raja_Ravi_Varma%2C_Markandeya.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma,_Markandeya.jpg",
+  "w": 784,
+  "h": 1071
+ },
+ {
+  "id": "matsya",
+  "en": "Matsya",
+  "iast": null,
+  "ru": "matsya",
+  "dataset": "alias",
+  "qid": "Q328872",
+  "label": "Matsya",
+  "desc": "fish avatar of Vishnu",
+  "file": "Matsya Avatar of Vishnu Printed by Ravi Varma Press - Vintage Poster.jpg",
+  "enwiki": "Matsya",
+  "license": "Public domain",
+  "artist": "Anant Shivaji Desai, Ravi Varma Press",
+  "credit": "http://www.oldindianarts.in/2012/09/matsya-avatar-of-vishnu-printed-by-ravi.html",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Matsya_Avatar_of_Vishnu_Printed_by_Ravi_Varma_Press_-_Vintage_Poster.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Matsya_Avatar_of_Vishnu_Printed_by_Ravi_Varma_Press_-_Vintage_Poster.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "page": "https://commons.wikimedia.org/wiki/File:Matsya_Avatar_of_Vishnu_Printed_by_Ravi_Varma_Press_-_Vintage_Poster.jpg",
+  "w": 1048,
+  "h": 1470
+ }
+]

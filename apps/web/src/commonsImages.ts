@@ -48,6 +48,8 @@ export const COMMONS_IMAGES: Record<string, CommonsImage> = {
   "kumbhakarna": { src: "/media/personalities/commons/kumbhakarna.jpg", credit: "могольская школа · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Kumbhakarna_yawns_as_he_is_roused_from_sleep;.jpg" },
   "kuvera": { src: "/media/personalities/commons/kuvera.jpg", credit: "Zereshk · CC BY-SA 3.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:SAMA_Kubera_1.jpg" },
   "lakshmi": { src: "/media/personalities/commons/lakshmi.jpg", credit: "Raja Ravi Varma · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Lakshmi_by_Raja_Ravi_Varma.jpg" },
+  "markandeya": { src: "/media/personalities/commons/markandeya.jpg", credit: "Raja Ravi Varma · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma,_Markandeya.jpg" },
+  "matsya": { src: "/media/personalities/commons/matsya.jpg", credit: "Ravi Varma Press · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Matsya_Avatar_of_Vishnu_Printed_by_Ravi_Varma_Press_-_Vintage_Poster.jpg" },
   "mohini": { src: "/media/personalities/commons/mohini.jpg", credit: "Nomu420 · CC BY-SA 3.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Mohini_01.JPG" },
   "narada": { src: "/media/personalities/commons/narada.jpg", credit: "общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Narad_-_Vintage_Print.jpg" },
   "narayana": { src: "/media/personalities/commons/narayana.jpg", credit: "Manaku of Guler · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Vishnu_from_Gita_Govinda.jpg" },
