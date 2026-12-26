@@ -1,0 +1,44 @@
+{
+  "entity_id": "lalita",
+  "names": [
+    "Lalita-Gopi",
+    "Lalitā-Gopī",
+    "Лалита-гопи"
+  ],
+  "short": "Лалита-гопи",
+  "full": "Лалита-гопи",
+  "gen": "Лалита-гопи",
+  "strict": [
+    "Лалита-гопи"
+  ],
+  "forms": [
+    "gopi",
+    "lalit",
+    "гопи",
+    "лалит"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

@@ -1,0 +1,45 @@
+{
+  "entity_id": "vishakha",
+  "names": [
+    "Vishakha-Gopi",
+    "Viśākhā-Gopī",
+    "Вишакха-гопи"
+  ],
+  "short": "Вишакха-гопи",
+  "full": "Вишакха-гопи",
+  "gen": "Вишакха-гопи",
+  "strict": [
+    "Вишакха-гопи"
+  ],
+  "forms": [
+    "gopi",
+    "visakh",
+    "vishakh",
+    "вишакх",
+    "гопи"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
