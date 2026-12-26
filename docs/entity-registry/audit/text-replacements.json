@@ -1,32 +1,44 @@
 [
  {
   "old": "Кто он в Гауранга Лиле",
-  "new": "Кто она в Гауранга Лиле",
+  "new": "Кто он",
   "ids": [
-   "damayanti-devi"
+   "pariksit",
+   "bali",
+   "kamsa",
+   "maitreya",
+   "prithu",
+   "hiranyakashipu",
+   "bhishma",
+   "arjuna",
+   "markandeya",
+   "kapila",
+   "yudhishthira",
+   "narada",
+   "dhruva",
+   "prahlada",
+   "vidura",
+   "uddhava",
+   "ajamila",
+   "durvasa"
   ],
-  "why": "род героини"
+  "why": "герой «Бхагаватам» — не спутник Гауранги"
  },
  {
   "old": "Кто он в Гауранга Лиле",
-  "new": "Кто она в Кришна Лиле",
+  "new": "Кто она",
   "ids": [
-   "yashoda",
-   "devaki",
-   "rukmini",
-   "paurnamasi"
+   "kunti",
+   "draupadi"
   ],
-  "why": "род героини и её лила"
+  "why": "род героини"
  },
  {
   "old": "Слово шастры о нём",
   "new": "Слово шастры о ней",
   "ids": [
-   "yashoda",
-   "devaki",
-   "rukmini",
-   "damayanti-devi",
-   "paurnamasi"
+   "kunti",
+   "draupadi"
   ],
   "why": "род героини"
  },
@@ -34,23 +46,8 @@
   "old": "Шрила Прабхупада о нём",
   "new": "Шрила Прабхупада о ней",
   "ids": [
-   "yashoda",
-   "devaki",
-   "rukmini",
-   "damayanti-devi",
-   "paurnamasi"
-  ],
-  "why": "род героини"
- },
- {
-  "old": "Что он оставил",
-  "new": "Что она оставила",
-  "ids": [
-   "yashoda",
-   "devaki",
-   "rukmini",
-   "damayanti-devi",
-   "paurnamasi"
+   "kunti",
+   "draupadi"
   ],
   "why": "род героини"
  }
