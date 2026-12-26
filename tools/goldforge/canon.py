@@ -195,7 +195,9 @@ def prose_violations(s, hero_short=None, hero_full=None):
         bad.append("ЗКН-И004 «А.Ч.» — полусокращённый титул")
     if APOSTROPHE.search(s):
         bad.append("ЗКН-П003 прямой апостроф в прозе")
-    if hero_short and hero_full:
+    # титул — не имя (см. enforce_hero): у «Махараджи Парикшита» кратким именем выходил «Махараджа»,
+    # и гейт требовал героя после каждого «Махараджа» в заголовках — карточка не проходила вовсе
+    if hero_short and hero_full and hero_short.strip().lower() not in _TITLE_WORDS:
         stem = hero_short.rstrip("аяыиеуой")
         title, where = _title_of(hero_short, hero_full)
         if len(stem) >= 4 and title:
