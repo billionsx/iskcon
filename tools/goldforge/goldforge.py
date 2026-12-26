@@ -137,6 +137,15 @@ def cmd_passport(a):
     short, full = full_name(a.entity_id, names)
     strict = sorted({s for n in names if re.search(r"[А-Яа-я]", n) and len(n.split()) > 1
                      for s in declensions(n)})
+    # 26.12.2026: «Амбариша Махарадж» в текстах стоит как «Махараджа Амбариша» и «царь Амбариша» — титул
+    # ВПЕРЕДИ. Точные формы знали только порядок карточки, и 146 найденных мест уходили в «широкие»:
+    # в книгу не попадало ни одно. Для имён с титулом «Махарадж» добавляется и обратный порядок.
+    if re.search(r"\bМахарадж[а]?\b", full) and short and len(short) >= 6:
+        st = short[:-1] if short[-1] in "аяй" else short
+        tails = ("а", "у", "ы", "е", "ой", "и") if short[-1] in "аяй" else ("", "а", "у", "е", "ом")
+        fronts = ("Махараджа", "Махараджу", "Махараджи", "Махарадже", "Махараджей", "Махараджей",
+                  "царь", "царя", "царю", "царём", "царе")
+        strict = sorted(set(strict) | {"%s %s%s" % (f, st, t) for f in fronts for t in tails})
     doc = {
         "entity_id": a.entity_id, "names": sorted(set(names)),
         "short": short, "full": full, "gen": genitive(full),
