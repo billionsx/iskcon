@@ -21,6 +21,14 @@ on:
         description: "Оставить прежние разделы"
         type: boolean
         default: false
+      after:
+        description: "Поставить раздел после прежних"
+        type: boolean
+        default: false
+      total:
+        description: "Подпись к общему числу стихов"
+        type: string
+        default: ""
       dry:
         description: "Только посчитать"
         type: boolean
@@ -49,4 +57,6 @@ jobs:
           HEAD: ${{ inputs.head }}
           LEAD: ${{ inputs.lead }}
           KEEP_REST: ${{ inputs.keep_rest && '1' || '' }}
+          AFTER: ${{ inputs.after && '1' || '' }}
+          TOTAL: ${{ inputs.total }}
         run: python tools/library/apply_cc_cb_evidence.py

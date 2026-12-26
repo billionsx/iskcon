@@ -17,6 +17,8 @@ KEEP_REST = bool(os.environ.get("KEEP_REST"))   # второй проход (о�
 GGD = "В «Гаура-ганоддеша-дипике»"
 HEAD = os.environ.get("HEAD") or "В «Чайтанья-чаритамрите» и «Чайтанья-бхагавате»"
 LEAD = os.environ.get("LEAD") or "Стихи, где названо это имя."
+AFTER = bool(os.environ.get("AFTER"))           # раздел встаёт после прежних (для карточек вне свода ГГД — сначала «кто это»)
+TOTAL = os.environ.get("TOTAL") or "Всего стихов с этим именем в двух книгах"
 dry = bool(os.environ.get("DRY")); n = skip = 0
 for eid, ev in sorted(EV.items()):
     row = vm.d1("SELECT level, summary, longform FROM entity_profiles WHERE entity_id = ?", (eid,))
@@ -26,10 +28,11 @@ for eid, ev in sorted(EV.items()):
     if not isinstance(lf, list): skip += 1; continue
     ggd = [x for x in lf if isinstance(x, dict) and x.get("h") == GGD]
     paras = [f"{v['text']} — {v['ref']}" for v in ev["verses"]]
-    if ev["total"] > len(ev["verses"]): paras.append(f"Всего стихов с этим именем в двух книгах: {ev['total']}.")
+    if ev["total"] > len(ev["verses"]): paras.append(f"{TOTAL}: {ev['total']}.")
     lead = LEAD if not ev.get("basis") else "Стихи, где это имя стоит рядом с теми же спутниками: " + ev["basis"] + "."
+    if ev.get("basis_chapters"): lead = f"{LEAD} Чаще всего — в главах: {ev['basis_chapters']}."
     rest = [x for x in lf if isinstance(x, dict) and x.get("h") not in (GGD, HEAD)] if KEEP_REST else []
-    new = ggd + [{"h": HEAD, "p": [lead] + paras}] + rest
+    new = ggd + rest + [{"h": HEAD, "p": [lead] + paras}] if AFTER else ggd + [{"h": HEAD, "p": [lead] + paras}] + rest
     first = ev["verses"][0]
     summary = row[0]["summary"] if KEEP_REST else first["text"] if first["ref"].startswith("ЧЧ Ади 1") and first["text"].startswith(ev["name"].split()[0][:4]) and len(first["text"]) <= 320 else row[0]["summary"]
     if not dry:
