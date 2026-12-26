@@ -3520,9 +3520,9 @@ export default {
           const core = normNeedle(coreOf(r.name_ru));
           /* 27.12.2026: на «прабхупада» первым стоял Бхакти Прабхупада-Врата Дамодара Свами — у Шрилы Прабхупады
              основное имя — полный титул, и лестница по длине ставила его вторым. Если запрос целиком совпал с одним
-             из имён личности (самое короткое подходящее имя равно запросу) — она первая. */
+             из имён личности (самое короткое подходящее имя равно запросу) — она первая; дальше — у кого подходящее имя короче. */
           const whole = (r.best ?? 0) === needle.length ? 0 : 1;
-          return [whole, core === needle ? 0 : 1, core.startsWith(needle) ? 0 : 1, normNeedle(r.name_ru ?? "").includes(needle) ? 0 : 1,
+          return [whole, core === needle ? 0 : 1, r.best ?? 999, core.startsWith(needle) ? 0 : 1, normNeedle(r.name_ru ?? "").includes(needle) ? 0 : 1,
                   coreOf(r.name_ru).length, r.name_ru == null ? 1 : 0];
         };
         const sorted = [...(results ?? [])].sort((a, b) => {
