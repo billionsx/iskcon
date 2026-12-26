@@ -22,7 +22,7 @@ import { QrSheet } from "../QrSheet";
 import { requestNote } from "../notes";
 import { NotesAtSource } from "../NotesAtSource";
 
-import { SITE_HOST } from "../routes";
+import { ROUTES, SITE_HOST } from "../routes";
 const NAV_H = 52;
 
 const navBtn = (active: boolean): CSSProperties => ({ display: "grid", height: 44, width: 44, placeItems: "center", borderRadius: "50%", border: "none", background: "none", color: active ? "var(--color-red)" : "var(--color-label)", cursor: "pointer", WebkitTapHighlightColor: "transparent" });
@@ -91,7 +91,7 @@ function withVerseLink(para: string, accent: string) {
   const m = para.match(/^(.*) — ((ЧЧ|ЧБ) (Ади|Мадхья|Антья) (\d+)\.(\d+)(?:[-–]\d+)?|ШБ (\d+)\.(\d+)\.(\d+)(?:[-–]\d+)?|НН (\d+))$/s);
   if (!m) return para;
   const lila = m[4] === "Ади" ? "adi" : m[4] === "Мадхья" ? "madhya" : "antya";
-  const href = m[3] ? `/books/${m[3] === "ЧЧ" ? "cc" : "cb"}/${lila}/${m[5]}/${m[6]}` : m[7] ? `/books/sb/${m[7]}/${m[8]}/${m[9]}` : `/books/noi/1/${m[10]}`;
+  const href = m[3] ? ROUTES.book(m[3] === "ЧЧ" ? "cc" : "cb", lila, m[5], m[6]) : m[7] ? ROUTES.book("sb", m[7], m[8], m[9]) : ROUTES.book("noi", "1", m[10]);
   return <>{m[1]} — <a href={href} style={{ color: accent, textDecoration: "none", fontWeight: 600, whiteSpace: "nowrap" }}>{m[2]}</a></>;
 }
 
