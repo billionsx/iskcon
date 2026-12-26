@@ -9,7 +9,7 @@ def run(label, sql, params=()):
     try:
         r = vm.d1(sql, params)
         print(f"OK   {label}: {str(r)[:300]}", flush=True)
-    except Exception as e:  # noqa: BLE001
+    except BaseException as e:  # noqa: BLE001 — помощник завершает процесс при ошибке базы, а нам нужна вся картина
         print(f"FAIL {label}: {str(e)[:600]}", flush=True)
 
 run("таблицы", "SELECT name, type FROM sqlite_master WHERE name IN ('verse_fts','page_text','content_items','centers','divisions','verses','verse_texts','entities','entity_names','prayers','prayer_verses','entity_profiles') ORDER BY name")
@@ -41,6 +41,14 @@ ent = """SELECT id, type, name_ru, name_iast FROM (
  FROM entities e
  WHERE e.type=?2 AND EXISTS (SELECT 1 FROM entity_names n WHERE n.entity_id=e.id AND instr(%s, ?1) > 0))
  ORDER BY (%s = ?1) DESC, (instr(%s, ?1) = 1) DESC, (instr(%s, ?1) > 0) DESC, length(core), (name_ru IS NULL), name_ru LIMIT 20""" % (norm("n.value"), norm("core"), norm("core"), norm("name_ru"))
+run("личности: отбор без сортировки в SQL", "SELECT e.id, e.type FROM entities e WHERE e.type=?2 AND EXISTS (SELECT 1 FROM entity_names n WHERE n.entity_id=e.id AND instr(%s, ?1) > 0) ORDER BY e.id LIMIT 5" % norm("n.value"), ("бали", "personality"))
+run("главы", "SELECT d.id FROM divisions d WHERE instr(%s, ?1) > 0 ORDER BY d.work_id, d.ordinal LIMIT 3" % norm("json_extract(d.title,'$.ru')"), ("бали",))
+N = norm
+pr = """SELECT ci.slug FROM content_items ci WHERE ci.lang='ru' AND ci.type='prayer'
+ AND (instr(%s, ?1) > 0 OR instr(%s, ?1) > 0 OR EXISTS (SELECT 1 FROM page_text pt WHERE pt.slug=ci.slug AND instr(%s, ?1) > 0))
+ ORDER BY (%s = ?1) DESC, (instr(%s, ?1) = 1) DESC, (instr(%s, ?1) > 0) DESC, (instr(%s, ?1) > 0) DESC, length(ci.name), ci.name LIMIT 3""" % (N("ci.name"), N("ci.subtitle"), N("pt.text"), N("ci.name"), N("ci.name"), N("ci.name"), N("ci.subtitle"))
+run("молитвы", pr, ("бали",))
+run("центры", "SELECT slug FROM centers WHERE status='live' AND (instr(%s, ?1) > 0 OR instr(%s, ?1) > 0 OR instr(%s, ?1) > 0 OR instr(%s, ?1) > 0) LIMIT 3" % (N("name"), N("city"), N("country"), N("region")), ("москва",))
 run("личности: запрос поиска целиком", ent, ("бали", "personality"))
 run("места: запрос поиска целиком", ent, ("бали", "place"))
 run("страницы", "SELECT COUNT(*) AS n FROM content_items ci WHERE EXISTS (SELECT 1 FROM page_text pt WHERE pt.slug=ci.slug AND instr(%s, ?1) > 0)" % norm("pt.text"), ("бали",))
