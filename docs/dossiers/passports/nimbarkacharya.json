@@ -1,0 +1,45 @@
+{
+  "entity_id": "nimbarkacharya",
+  "names": [
+    "Nimbarka",
+    "Nimbarkacharya",
+    "Nimbārkācārya",
+    "Нимбаркачарья"
+  ],
+  "short": "Нимбаркачарья",
+  "full": "Нимбаркачарья",
+  "gen": "Нимбаркачарьи",
+  "strict": [
+    "Нимбаркачарья"
+  ],
+  "forms": [
+    "nimbark",
+    "nimbarkacary",
+    "nimbarkachary",
+    "нимбаркачарь"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
