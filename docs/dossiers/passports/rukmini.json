@@ -1,0 +1,42 @@
+{
+  "entity_id": "rukmini",
+  "names": [
+    "Rukmini",
+    "Rukmiṇī",
+    "Рукмини"
+  ],
+  "short": "Рукмини",
+  "full": "Рукмини",
+  "gen": "Рукмини",
+  "strict": [
+    "Рукмини"
+  ],
+  "forms": [
+    "rukmin",
+    "рукмин"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

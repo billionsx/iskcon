@@ -1,0 +1,42 @@
+{
+  "entity_id": "devaki",
+  "names": [
+    "Devaki",
+    "Devakī",
+    "Деваки"
+  ],
+  "short": "Деваки",
+  "full": "Деваки",
+  "gen": "Деваки",
+  "strict": [
+    "Деваки"
+  ],
+  "forms": [
+    "devak",
+    "девак"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
