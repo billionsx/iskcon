@@ -65,6 +65,15 @@ jobs:
           KEEP=""
           [ "${{ inputs.keep_old }}" = "true" ] && KEEP="--keep-old"
           IFS=',' read -ra ALL <<< "$IDS"
+          # 26.12.2026: остаток очереди пишется ДО ковки. Одна долгая личность (Джаядева, 55 минут) снимала
+          # весь пакет по времени, остаток не успевал записаться — и цепочка обрывалась.
+          PRE=""; j=0
+          for id in "${ALL[@]}"; do
+            id="$(echo "$id" | xargs)"; [ -z "$id" ] && continue
+            j=$((j+1)); [ "$j" -gt "$N" ] && PRE="$PRE,$id"
+          done
+          [ "${{ inputs.ids }}" = "auto" ] && PRE=",auto"
+          echo "rest=${PRE#,}" >> "$GITHUB_OUTPUT"
           DONE=""; REST=""; OK=0; FAIL=0; i=0
           for id in "${ALL[@]}"; do
             id="$(echo "$id" | xargs)"
@@ -72,7 +81,8 @@ jobs:
             i=$((i+1))
             if [ "$i" -gt "$N" ]; then REST="$REST,$id"; continue; fi
             echo "::group::кую $id"
-            if python3 tools/goldforge/goldforge.py forge "$id" $KEEP 2>&1 | tee "f-$id.log"; then
+            # не больше 15 минут на личность: кто не уложился — остаётся как был и идёт в отчёт, пакет живёт дальше
+            if timeout 15m python3 tools/goldforge/goldforge.py forge "$id" $KEEP 2>&1 | tee "f-$id.log"; then
               V=$(grep -oE "level=[a-z]+" "f-$id.log" | tail -1)
               C=$(grep -oE "· [0-9 ]+ симв\." "f-$id.log" | tail -1)
               echo "::notice::✓ $id $V $C"
@@ -85,8 +95,6 @@ jobs:
             fi
             echo "::endgroup::"
           done
-          if [ "${{ inputs.ids }}" = "auto" ]; then REST="auto"; fi
-          echo "rest=${REST#,}" >> "$GITHUB_OUTPUT"
           {
             echo "## Пакет: выковано $OK · не прошло гейт $FAIL"
             echo "Осталось в очереди: \`${REST#,}\`"
