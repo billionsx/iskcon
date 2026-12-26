@@ -53,6 +53,20 @@ export const DHAMA_MURTI: Record<string, string> = {
   "baladeva-vidyabhushana": "/media/site/c2bcb6730573e2d738ba.jpeg",
   "narahari-sarakara-thakur": "/media/site/3a652cbfd132376d1173.jpeg",
   "prabodhananda-saraswati-thakur": "/media/site/6fdb8e34451497614d9d.jpeg",
+  // 26.12.2026: образы на алтаре, подписанные основателем латиницей с диакритикой, — просмотрены глазами
+  "sacinandana-swami": "/media/site/a913c24718047f4bf276.jpg",
+  "bhakti-tirtha-swami": "/media/site/35b51c5e4033b8fca2f2.jpg",
+  "dhanurdhara-swami": "/media/site/551093851425bd3d4d2f.jpg",
+  "harikesa-swami": "/media/site/65b6270bdd47ad699038.jpg",
+  "kadamba-kanana-swami": "/media/site/e0d78888122c6bf4de2c.jpg",
+  "indradyumna-swami": "/media/site/707d9720e7f3211af54f.jpg",
+  "nrisimhananda-brahmachari": "/media/site/3abee59c680cf86c3239.jpg",
+  "shivananda-sena": "/media/site/427ae3733e7055c3dd22.jpg",
+  "vinod-bihari-das-babaji": "/media/site/7af5e6284d35e4375cae.jpg",
+  // гости Дхамы на фотографиях основателя (в кадре сам гость)
+  "lokanath-swami": "/media/site/51a47be919ecfafd14a8.png",
+  "bhakti-bhrnga-govinda-swami": "/media/site/4908c2edd40412ea5f1b.jpeg",
+  "audarya-dhama-das": "/media/site/fd9af166a57a7740c926.jpg",
 };
 
 /** Галерея обложек личности: кураторский список или фото из реестра; образ с алтаря Дхамы — следом. */
