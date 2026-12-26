@@ -1,0 +1,41 @@
+{
+  "entity_id": "bharata-dasharathi",
+  "names": [
+    "Bharata",
+    "Бхарата"
+  ],
+  "short": "Бхарата",
+  "full": "Бхарата",
+  "gen": "Бхараты",
+  "strict": [
+    "Бхарата"
+  ],
+  "forms": [
+    "bharat",
+    "бхарат"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
