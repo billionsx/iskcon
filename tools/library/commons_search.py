@@ -33,10 +33,20 @@ def strip(html): return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html or "")).
 
 out = []
 for eid, q in json.loads((ROOT / "docs/entity-registry/audit/images/places-search.json").read_text(encoding="utf-8")).items():
-    r = get("https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch="
+    base = ("https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch="
             + urllib.parse.quote(q + " filetype:bitmap") + "&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280&format=json")
-    time.sleep(0.3)
-    pages = sorted(((r or {}).get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    # сведения о файлах сервер отдаёт порциями: без дочитывания у большинства найденных снимков их нет
+    merged, cont = {}, {}
+    for _ in range(8):
+        r = get(base + "".join("&%s=%s" % (k, urllib.parse.quote(str(v))) for k, v in cont.items()))
+        time.sleep(0.3)
+        for pid, pg in (((r or {}).get("query") or {}).get("pages") or {}).items():
+            cur = merged.setdefault(pid, {})
+            for k, v in pg.items():
+                if k == "imageinfo" or k not in cur: cur[k] = v
+        cont = (r or {}).get("continue") or {}
+        if not cont: break
+    pages = sorted(merged.values(), key=lambda p: p.get("index", 99))
     n = 0
     for pg in pages:
         ii = (pg.get("imageinfo") or [None])[0]
