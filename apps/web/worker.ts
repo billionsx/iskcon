@@ -3333,10 +3333,18 @@ export default {
     if (entM) {
       const raw = entM[1].toLowerCase();
       const id = ENTITY_ALIAS[raw] ?? raw;
-      const ent = await env.DB.prepare(
+      const entP = env.DB.prepare(
         `SELECT id, type, tattva, dataset, note, source_ref FROM entities WHERE id = ?`,
       ).bind(id).first<{ id: string; type: string; tattva: string | null; dataset: string | null; note: string | null; source_ref: string | null }>();
-      if (!ent) return json({ error: "not_found" }, 404);
+      // фото личности из перенесённого контента (там, где есть): по слагу или по каноническому русскому имени
+      const IMG_ALIAS: Record<string, string> = { nrisimha: "narasimha", matsya: "matsia", "baladeva-vidyabhushana": "baladeva-vidiabhushana" };
+      const cslug = IMG_ALIAS[id] ?? id;
+      const imgP = env.DB.prepare(
+        `SELECT hero_image FROM content_items
+         WHERE type='personality' AND lang='ru' AND hero_image IS NOT NULL AND hero_image != ''
+           AND (slug = ?1 OR name = (SELECT value FROM entity_names n WHERE n.entity_id = ?2 AND n.lang='ru' AND n.kind='canonical' LIMIT 1))
+         ORDER BY (slug = ?1) DESC LIMIT 1`,
+      ).bind(cslug, id).first<{ hero_image: string }>().catch(() => null);
       const namesP = env.DB.prepare(
         `SELECT lang, value, kind FROM entity_names WHERE entity_id = ?`,
       ).bind(id).all<{ lang: string; value: string; kind: string }>();
@@ -3367,21 +3375,11 @@ export default {
         `SELECT kind, ref, title, subtitle FROM entity_links WHERE entity_id = ? ORDER BY kind, sort, ref`,
       ).bind(id).all<{ kind: string; ref: string; title: string | null; subtitle: string | null }>().then((r) => r.results ?? []).catch(() => []);
       /* 26.12.2026, аудит: девять запросов шли гуськом, и карточка открывалась до 1,8 с. Независимые идут вместе. */
-      const [namesRes, catsRes, prof, longform, outRes, inRes, linksEarly] = await Promise.all([namesP, catsP, profP, lfP, outP, inP, linksP]);
+      const [ent, imgRow, namesRes, catsRes, prof, longform, outRes, inRes, linksEarly] = await Promise.all([entP, imgP, namesP, catsP, profP, lfP, outP, inP, linksP]);
+      if (!ent) return json({ error: "not_found" }, 404);
       const names = namesRes.results ?? [];
       const canon = (lang: string) => names.find((n) => n.lang === lang && n.kind === "canonical")?.value ?? null;
       const nameRu = canon("ru");
-      // фото личности из перенесённого контента iskcone (там, где есть)
-      const IMG_ALIAS: Record<string, string> = { nrisimha: "narasimha", matsya: "matsia", "baladeva-vidyabhushana": "baladeva-vidiabhushana" };
-      // ЗКН-Н023: слаг — ИМЯ, а не путь. Префикс «/ru/» был чужим путём
-      // с сайта-источника, утёкшим в нашу базу. Слаги очищены.
-      const cslug = IMG_ALIAS[id] ?? id;
-      const imgRow = await env.DB.prepare(
-        `SELECT hero_image FROM content_items
-         WHERE type='personality' AND lang='ru' AND hero_image IS NOT NULL AND hero_image != ''
-           AND (slug = ?1 OR (?2 IS NOT NULL AND name = ?2))
-         ORDER BY (slug = ?1) DESC LIMIT 1`,
-      ).bind(cslug, nameRu).first<{ hero_image: string }>();
       // кросс-силос фасет-связи (блюда/киртаны/храмы/…). Таблица неразрушающая;
       // try/catch — чтобы гонка деплоя (воркер раньше загрузчика) не уронила выдачу.
       const linksRows: { kind: string; ref: string; title: string | null; subtitle: string | null }[] = linksEarly;
