@@ -1,0 +1,42 @@
+{
+  "entity_id": "damayanti-devi",
+  "names": [
+    "Damayanti-Devi",
+    "Damayantī-Devī",
+    "Дамаянти-деви"
+  ],
+  "short": "Дамаянти-деви",
+  "full": "Дамаянти-деви",
+  "gen": "Дамаянти-деви",
+  "strict": [
+    "Дамаянти-деви"
+  ],
+  "forms": [
+    "damayant",
+    "дамаянт"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
