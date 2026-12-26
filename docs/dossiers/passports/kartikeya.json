@@ -5,20 +5,26 @@
     "Kārttikeya",
     "Skanda",
     "Subrahmanya",
-    "Картикея"
+    "Картикея",
+    "Карттикея",
+    "Сканда"
   ],
   "short": "Картикея",
   "full": "Картикея",
   "gen": "Картикеи",
   "strict": [
-    "Картикея"
+    "Картикея",
+    "Карттикея",
+    "Сканда"
   ],
   "forms": [
     "kartikey",
     "karttikey",
     "skand",
     "subrahmany",
-    "картик"
+    "картик",
+    "карттик",
+    "сканд"
   ],
   "qualifiers": [
     "acarya",
@@ -43,5 +49,6 @@
     "тхакур"
   ],
   "homonyms": [],
-  "excludes": []
+  "excludes": [],
+  "curated": true
 }

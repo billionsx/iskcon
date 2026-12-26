@@ -1397,8 +1397,16 @@ const RESERVED: readonly string[] = [
      * «назад» на этот адрес открывал голую витрину — карточка исчезала. */
     if (seg0 === "hero") {
       const ck = clean.split("/")[2] ?? "";
+      /* 27.12.2026: /hero/kuvera показывал «Раздел не найден». Под /hero живут разделы, а личность — по /<имя>;
+         адрес, набранный по догадке, ведём к карточке, а не в тупик. */
       setTab("bogatstva");
-      if (ck) setOpenCollection(ck);
+      if (ck) {
+        // экран разделов грузится отдельным куском — список ключей берём из него же, а не держим копию
+        void import("./AcharyaScreen").then((m) => {
+          if (m.isHeroCollection(ck)) setOpenCollection(ck);
+          else { replaceUrl("/" + ck); applyPath("/" + ck); }
+        }).catch(() => setOpenCollection(ck));
+      }
       return;
     }
     if (LILA_ROOTS.includes(seg0)) { setTab("bogatstva"); return; }

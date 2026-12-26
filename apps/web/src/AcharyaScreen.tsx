@@ -216,6 +216,9 @@ function ResultRow({ item, onOpen }: { item: Item; onOpen: (id: string, type: st
 const GAURA_DS = encodeURIComponent("Гаура-ганоддеша-дипика · Гауранга Лила");
 
 interface Collection { title: string; subtitle: string; rails: { title: string; params: string; orderIds?: string[] }[] }
+/** Есть ли раздел с таким ключом: по адресу /hero/<имя> человек чаще ждёт карточку личности. */
+export function isHeroCollection(key: string): boolean { return Object.prototype.hasOwnProperty.call(COLLECTIONS, key); }
+
 const COLLECTIONS: Record<string, Collection> = {
   "radha-krishna": {
     title: "Радха-Кришна лила",
