@@ -3448,6 +3448,10 @@ export default {
       const needle = normNeedle(q);
       const m = ftsMatch(q);
 
+      // стих/глава → URL: id без префикса работы, точки → слэши (bg.4.9 → /book/bg/4/9).
+      // 26.12.2026: стояла НИЖЕ первого использования — запрос-ссылка («БГ 2.13», «ШБ 1.1.1») падал с 500.
+      const tail = (id: string, work: string) =>
+        (id.startsWith(work + ".") ? id.slice(work.length + 1) : id).replace(/\./g, "/");
       // 0) Прямая ссылка («БГ 2.13» → стих, «БГ 2» / «ЧЧ Ади 1» → глава) — карточка сверху.
       let exact: { kind: "verse" | "chapter"; book: string; ref?: string; snippet?: string; title?: string; level?: string | null; href: string } | null = null;
       const rr = resolveRef(q);
@@ -3503,8 +3507,7 @@ export default {
         });
         return { results: sorted.slice(0, lim) };
       };
-      const people = await runEntities("personality", 30);
-      const places = await runEntities("place", 20);
+      const [people, places] = await Promise.all([runEntities("personality", 30), runEntities("place", 20)]);
 
       // 2) Стихи — FTS5 по транслитерации, увадже, переводу и комментарию.
       // Строгий проход (все слова, префикс на последнем). Если совпадений мало —
@@ -3579,7 +3582,7 @@ export default {
       const verses = { results: uniq };
 
       // 3) Главы и части — по названию (хранится JSON {ru}).
-      const chapters = await env.DB.prepare(
+      const chaptersP = env.DB.prepare(
         `SELECT d.id, d.work_id, d.level, json_extract(d.title,'$.ru') AS title
          FROM divisions d
          WHERE instr(${normSql("json_extract(d.title,'$.ru')")}, ?1) > 0
@@ -3587,7 +3590,7 @@ export default {
       ).bind(needle).all<{ id: string; work_id: string; level: string | null; title: string | null }>();
 
       // 4) Молитвы и киртаны — content_items типа prayer (+ тело страницы page_text).
-      const prayers = await env.DB.prepare(
+      const prayersP = env.DB.prepare(
         `WITH ${PAGES_CTE}
          SELECT c.slug, c.name, c.subtitle,
                 (SELECT substr(pt.text,1,4000) FROM page_text pt WHERE pt.slug=c.slug) AS body
@@ -3599,7 +3602,7 @@ export default {
       ).bind(needle).all<{ slug: string; name: string | null; subtitle: string | null; body: string | null }>();
 
       // 5) Страницы и разделы — прочий контент (хабы, статьи).
-      const pages = await env.DB.prepare(
+      const pagesP = env.DB.prepare(
         `WITH ${PAGES_CTE}
          SELECT c.slug, c.name, c.subtitle, c.type,
                 (SELECT substr(pt.text,1,4000) FROM page_text pt WHERE pt.slug=c.slug) AS body
@@ -3611,16 +3614,15 @@ export default {
       ).bind(needle).all<{ slug: string; name: string | null; subtitle: string | null; type: string | null; body: string | null }>();
 
       // 6) Центры — опубликованные храмы/ятры.
-      const centers = await env.DB.prepare(
+      const centersP = env.DB.prepare(
         `SELECT slug, name, city FROM centers
          WHERE status='live' AND (instr(${normSql("name")}, ?1) > 0 OR instr(${normSql("city")}, ?1) > 0
               OR instr(${normSql("country")}, ?1) > 0 OR instr(${normSql("region")}, ?1) > 0)
          LIMIT 20`,
       ).bind(needle).all<{ slug: string; name: string; city: string | null }>();
+      // независимые запросы идут вместе, а не гуськом: поиск отвечал по две секунды
+      const [chapters, prayers, pages, centers] = await Promise.all([chaptersP, prayersP, pagesP, centersP]);
 
-      // стих/глава → URL: id без префикса работы, точки → слэши (bg.4.9 → /book/bg/4/9).
-      const tail = (id: string, work: string) =>
-        (id.startsWith(work + ".") ? id.slice(work.length + 1) : id).replace(/\./g, "/");
       const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
       const ql = q.toLowerCase();
 
