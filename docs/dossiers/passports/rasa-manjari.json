@@ -1,0 +1,46 @@
+{
+  "entity_id": "rasa-manjari",
+  "names": [
+    "Rasa/rati-Manjari",
+    "Rāsa-mañjarī / Rati-mañjarī",
+    "Раса-манджари"
+  ],
+  "short": "Раса-манджари",
+  "full": "Раса-манджари",
+  "gen": "Раса-манджари",
+  "strict": [
+    "Раса-манджари"
+  ],
+  "forms": [
+    "manjar",
+    "rasa",
+    "rasa/rat",
+    "rati",
+    "манджар",
+    "раса"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

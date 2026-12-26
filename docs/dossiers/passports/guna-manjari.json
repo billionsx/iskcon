@@ -1,0 +1,44 @@
+{
+  "entity_id": "guna-manjari",
+  "names": [
+    "Guna-Manjari",
+    "Guṇa-Mañjarī",
+    "Гуна-манджари"
+  ],
+  "short": "Гуна-манджари",
+  "full": "Гуна-манджари",
+  "gen": "Гуна-манджари",
+  "strict": [
+    "Гуна-манджари"
+  ],
+  "forms": [
+    "guna",
+    "manjar",
+    "гуна",
+    "манджар"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
