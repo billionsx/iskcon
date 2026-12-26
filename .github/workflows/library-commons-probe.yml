@@ -10,6 +10,10 @@ on:
         description: "Только эти id через запятую (пусто — все без образа)"
         type: string
         default: ""
+      places:
+        description: "Святые места (список places-names.json), а не личности"
+        type: boolean
+        default: false
       second:
         description: "Второй проход: главная картинка статьи, сторона от 500 px"
         type: boolean
@@ -30,9 +34,11 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
           IDS: ${{ inputs.ids }}
+          SRC: ${{ inputs.places && 'places-names.json' || '' }}
+          PLACES: ${{ inputs.places && '1' || '' }}
           PAGEIMAGE: ${{ inputs.second && '1' || '' }}
           MINSIDE: ${{ inputs.second && '500' || '' }}
-          OUT: ${{ inputs.second && 'commons-candidates-2.json' || 'commons-candidates.json' }}
+          OUT: ${{ inputs.places && 'commons-candidates-places.json' || (inputs.second && 'commons-candidates-2.json' || 'commons-candidates.json') }}
         run: python tools/library/commons_probe.py
       - name: В релиз
         env:

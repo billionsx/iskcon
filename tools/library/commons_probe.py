@@ -12,10 +12,14 @@ import json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / "docs" / "entity-registry" / "audit" / "images" / "noimg-names.json"
+SRC = ROOT / "docs" / "entity-registry" / "audit" / "images" / (os.environ.get("SRC") or "noimg-names.json")
 UA = "MahabhavaLibraryBot/1.0 (https://mahabhava.com; ceo@billionsx.com)"
 TOPIC = re.compile(r"iskcon|hare krishna|krishna|vaishnav|gaudiya|hindu|vedic|deity|goddess|\bgod\b|avatar|sage|rishi|saint|guru|swami|"
                    r"mahabharata|ramayana|purana|bhagavata|mytholog|chaitanya|bhakti|monk|religious|spiritual|theolog|philosopher|poet|king of|character", re.I)
+# Святые места ищутся своим списком (SRC=places-names.json): у них описание — «храм в Пури», «озеро во Вриндаване».
+if os.environ.get("PLACES"):
+    TOPIC = re.compile(r"temple|lake|pond|tank|kund|hill|mount|town|city|village|forest|ghat|pilgrim|sacred|holy|shrine|island|"
+                       r"vrindavan|mathura|braj|puri|odisha|uttar pradesh|west bengal|nadia|mayapur|hindu|krishna", re.I)
 FREE = re.compile(r"^(public domain|pd\b|cc0|cc[ -]by([ -]sa)?[ -]\d)", re.I)
 
 
