@@ -387,7 +387,10 @@ def cmd_gate(a):
     external = len(used & {"k2-archive", "k3-books-web", "k5-bhajans-web",
                            "k6-wikipedia", "k7-iskcon-web"})
     coverage = min(100.0, st["quotes"] / quotable * 100) if quotable else 0.0
-    verdict = ("gold" if (not bad and not (REQUIRED - used) and coverage >= 85 and external >= 2)
+    # 27.12.2026: «золото» получала книга из одной цитаты (Шригарбха — 172 знака, Картикея — одна цитата):
+    # покрытие 100% от одной улики. Золото — это полнота, а не отсутствие материала: меньше десяти цитат — серебро.
+    verdict = ("gold" if (not bad and not (REQUIRED - used) and coverage >= 85 and external >= 2
+                          and st["quotes"] >= 10)
                else ("silver" if not bad else "bronze"))
     print("  " + "─" * 62)
     print("  каналов %d/%d (внешних %d) · цитируемых улик %d · цитат %d · ПОКРЫТИЕ %.0f%%"
