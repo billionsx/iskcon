@@ -4,6 +4,8 @@ name: library-search-index (указатель поиска)
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "23 2 * * *"   # раз в сутки: новые имена, центры и страницы попадают в поиск не позже чем через день
 
 permissions:
   contents: read
