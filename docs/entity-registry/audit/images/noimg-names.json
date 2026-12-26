@@ -1,0 +1,5210 @@
+[
+{
+"id": "abhimanyu",
+"en": "Abhimanyu",
+"iast": "Abhimanyu",
+"ru": "Абхиманью",
+"dataset": "Ядро"
+},
+{
+"id": "acharyaratna",
+"en": "Acharyaratna",
+"iast": "Ācāryaratna",
+"ru": "Ачарьяратна",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "achyutananda",
+"en": "Achyutananda",
+"iast": "Acyutānanda",
+"ru": "Ачьютананда",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "achyutananda-swami",
+"en": "Achyutananda Swami Maharaja",
+"iast": "Acyutānanda Svāmī Mahārāja",
+"ru": "Ачьютананда Свами Махарадж",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "acyuta-priya-das",
+"en": "Acyuta Priya Das",
+"iast": "Acyuta Priya Dāsa",
+"ru": "Ачюта Прия Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "adi-kesava-swami",
+"en": "Adi Kesava Swami",
+"iast": "Ādi Keśava Svāmī",
+"ru": "Ади Кешава Свами",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "adi-rasa-das",
+"en": "Adi Rasa Das",
+"iast": null,
+"ru": "Ади Раса дас",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "adi-shankaracharya",
+"en": "Adi Shankaracharya",
+"iast": "Ādi Śańkarācārya",
+"ru": "Ади Шанкарачарья",
+"dataset": null
+},
+{
+"id": "adikarta-das",
+"en": "Adikarta Das",
+"iast": "Ādikartā Dāsa",
+"ru": "Адикарта Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "advaita",
+"en": "Advaita Acharya",
+"iast": "Advaita Ācārya",
+"ru": "Адвайта Ачарья",
+"dataset": "Ядро"
+},
+{
+"id": "advaita-acharya-das",
+"en": "Advaita Acharya Das",
+"iast": "Advaita Ācārya Dāsa",
+"ru": "Адвайта Ачарья Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "agni",
+"en": "Agni",
+"iast": "Agni",
+"ru": "Агни",
+"dataset": "Ядро"
+},
+{
+"id": "ahalya",
+"en": "Ahalya",
+"iast": "Ahalyā",
+"ru": "Ахалья",
+"dataset": "Рамаяна"
+},
+{
+"id": "aindra-das",
+"en": "Aindra Das",
+"iast": "Aindra Dāsa",
+"ru": "Аиндра дас",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "ajamila",
+"en": "Ajamila",
+"iast": "Ajāmila",
+"ru": "Аджамила",
+"dataset": "Ядро"
+},
+{
+"id": "akincana-krishnadasa-babaji",
+"en": "Akincana Krishnadasa Babaji Maharaja",
+"iast": "Akiñcana Kṛṣṇadāsa Bābājī Mahārāja",
+"ru": "Акинчана Кришнадас Бабаджи Махарадж",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "akrura",
+"en": "Akrura",
+"iast": "Akrūra",
+"ru": "Акрура",
+"dataset": "Ядро"
+},
+{
+"id": "akshobhya-tirtha",
+"en": "Akshobhya Tirtha",
+"iast": "Akṣobhya Tīrtha",
+"ru": "Акшобхья Тиртха",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "ambalika",
+"en": "Ambalika",
+"iast": "Ambālikā",
+"ru": "Амбалика",
+"dataset": "Махабхарата"
+},
+{
+"id": "ambarisa",
+"en": "Ambarisa Maharaja",
+"iast": "Ambarīṣa",
+"ru": "Амбариша Махарадж",
+"dataset": "Ядро"
+},
+{
+"id": "ambika",
+"en": "Ambika",
+"iast": "Ambikā",
+"ru": "Амбика",
+"dataset": "Махабхарата"
+},
+{
+"id": "ambika-nurse",
+"en": "Ambika",
+"iast": "Ambikā",
+"ru": "Амбика",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "ananda-vardhana-swami",
+"en": "Ananda Vardhana Swami",
+"iast": null,
+"ru": "Ананда Вардхана Свами Махарадж",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "ananga-manjari",
+"en": "Ananga-Manjari",
+"iast": "Anaṅga-Mañjarī",
+"ru": "Ананга-манджари",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "ananta-acharya",
+"en": "Ananta Acharya Gosvami",
+"iast": "Ananta Ācārya Gosvāmī",
+"ru": "Ананта Ачарья Госвами",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "ananta-das-babaji",
+"en": "Ananta Das Babaji",
+"iast": null,
+"ru": "Ананта дас Бабаджи",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "ananta-puri",
+"en": "Ananta",
+"iast": "Ananta",
+"ru": "Ананта",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "ananta-shanti-das",
+"en": "Ananta Santi Das",
+"iast": null,
+"ru": "Ананта Шанти дас",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "ananta-shesha",
+"en": "Ananta-Shesha",
+"iast": "Ananta-Śeṣa",
+"ru": "Ананта-Шеша",
+"dataset": "Ядро"
+},
+{
+"id": "angada",
+"en": "Angada",
+"iast": "Aṅgada",
+"ru": "Ангада",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "aniruddha",
+"en": "Aniruddha",
+"iast": "Aniruddha",
+"ru": "Анируддха",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "arjuna",
+"en": "Arjuna",
+"iast": "Arjuna",
+"ru": "Арджуна",
+"dataset": "Ядро"
+},
+{
+"id": "arjuna-gopa",
+"en": "Arjuna",
+"iast": "Arjuna",
+"ru": "Арджуна",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "ashwatthama",
+"en": "Ashwatthama",
+"iast": "Aśvatthāmā",
+"ru": "Ашваттхама",
+"dataset": "Махабхарата"
+},
+{
+"id": "asita-krishna-swami",
+"en": "Asita Krishna Swami Maharaja",
+"iast": "Asita Kṛṣṇa Svāmī Mahārāja",
+"ru": "Асита Кришна Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "atmanivedana-swami",
+"en": "Atmanivedana Swami Maharaja",
+"iast": "Ātmanivedana Svāmī Mahārāja",
+"ru": "Атманиведана Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "atri",
+"en": "Atri",
+"iast": "Atri",
+"ru": "Атри",
+"dataset": "Ядро"
+},
+{
+"id": "bada-haridas",
+"en": "Bada Haridas",
+"iast": "Baḍa Haridāsa",
+"ru": "Бада Харидас",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "balabhadra-bhattacharya",
+"en": "Balabhadra Bhattacharya",
+"iast": "Balabhadra Bhaṭṭācārya",
+"ru": "Балабхадра Бхаттачарья",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "balarama",
+"en": "Balarama",
+"iast": "Balarāma",
+"ru": "Баларама",
+"dataset": "Ядро"
+},
+{
+"id": "balavanta-das",
+"en": "Balavanta Das",
+"iast": "Balavanta Dāsa",
+"ru": "Балаванта дас",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "bali",
+"en": "Bali Maharaja",
+"iast": "Bali Mahārāja",
+"ru": "Бали Махарадж",
+"dataset": "Ядро"
+},
+{
+"id": "bali-mardan-das",
+"en": "Bali Mardan Das",
+"iast": "Bali Mardana Dāsa",
+"ru": "Бали Мардан дас",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "bhagavan-acharya",
+"en": "Bhagavan Acharya Khanja",
+"iast": "Bhagavān Ācārya Khañja",
+"ru": "Бхагаван Ачарья Кханджа",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "bhagavan-das-acharya",
+"en": "Bhagavan Das",
+"iast": "Bhagavān Dāsa",
+"ru": "Бхагаван дас",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "bhagavan-das-babaji",
+"en": "Bhagavan Das Babaji",
+"iast": null,
+"ru": "Бхагаван дас Бабаджи",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "bhagavatacharya",
+"en": "Bhagavatacharya",
+"iast": "Bhāgavatācārya",
+"ru": "Бхагаватачарья",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "bhaguri-muni",
+"en": "Bhaguri Muni",
+"iast": "Bhāguri Muni",
+"ru": "Бхагури Муни",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "bhakti-ananda-haridas-goswami",
+"en": "Bhakti Ananda Haridas Goswami Maharaja",
+"iast": "Bhakti Ānanda Haridāsa Gosvāmī Mahārāja",
+"ru": "Бхакти Ананда Харидас Госвами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhakti-anugraha-janardana-swami",
+"en": "Bhakti Anugraha Janardana Swami Maharaja",
+"iast": "Bhakti Anugraha Janārdana Svāmī Mahārāja",
+"ru": "Бхакти Ануграха Джанардана Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhakti-asraya-vaisnava-swami",
+"en": "Bhakti Asraya Vaisnava Swami Maharaja",
+"iast": "Bhakti Āśraya Vaiṣṇava Svāmī Mahārāja",
+"ru": "Бхакти Асрая Вайснава Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhakti-bhagavatamrita-kesava-swami",
+"en": "Bhakti Bhagavatamrita Kesava Swami Maharaja",
+"iast": "Bhakti Bhāgavatāmṛta Keśava Svāmī Mahārāja",
+"ru": "Бхакти Бхагаватамрита Кесава Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhakti-bhusana-swami",
+"en": "Bhakti-bhusana Swami Maharaja",
+"iast": "Bhakti-Bhūṣaṇa Svāmī Mahārāja",
+"ru": "Бхакти-Бхусана Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhakti-caitanya-swami",
+"en": "Bhakti Caitanya Swami Maharaja",
+"iast": "Bhakti Caitanya Svāmī Mahārāja",
+"ru": "Бхактичайтаня Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhakti-carudesna-swami",
+"en": "Bhakti Carudesna Swami Maharaja",
+"iast": "Bhakti Cārudeṣṇa Svāmī Mahārāja",
+"ru": "Бхактичарудесна Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhakti-charu-swami",
+"en": "Bhakti Charu Swami Maharaja",
+"iast": "Bhakti Cāru Svāmī Mahārāja",
+"ru": "Бхактичару Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhakti-dayita-adipurusha-swami",
+"en": "Bhakti Dayita Adipurusha Swami Maharaja",
+"iast": "Bhakti Dayita Ādipuruṣa Svāmī Mahārāja",
+"ru": "Бхакти Дайита Адипуруша Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhakti-dayita-madhava",
+"en": "Bhakti Dayita Madhava Maharaja",
+"iast": "Bhakti Dayita Mādhava Mahārāja",
+"ru": "Бхакти Дайита Мадхава Махарадж",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "bhakti-dhira-damodara-swami",
+"en": "Bhakti Dhira Damodara Swami Maharaja",
+"iast": "Bhakti Dhīra Dāmodara Svāmī Mahārāja",
+"ru": "Бхакти Дхира Дамодара Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhakti-gaurava-narayan-swami",
+"en": "Bhakti Gaurava Narayan Swami Maharaja",
+"iast": "Bhakti Gaurava Nārāyaṇa Svāmī Mahārāja",
+"ru": "Бхакти Гаурава Нараян Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhakti-gauravani-goswami",
+"en": "Bhakti Gauravani Goswami Maharaja",
+"iast": "Bhakti Gauravāṇī Gosvāmī Mahārāja",
+"ru": "Бхакти Гауравани Госвами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhakti-hridaya-bon",
+"en": "Bhakti Hridaya Bon Maharaja",
+"iast": "Bhakti Hṛdaya Bon Mahārāja",
+"ru": "Бхакти Хридай Бон Махарадж",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "bhakti-prabhava-swami",
+"en": "Bhakti Prabhava Swami Maharaja",
+"iast": "Bhakti Prabhāva Svāmī Mahārāja",
+"ru": "Бхакти Прабхава Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhakti-prabhupada-vrata-damodara-swami",
+"en": "Bhakti Prabhupada-vrata Damodara Swami",
+"iast": "Bhakti Prabhupāda-Vrata Dāmodara Svāmī",
+"ru": "Бхакти Прабхупада-Врата Дамодара Свами",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhakti-pradip-tirtha",
+"en": "Bhakti Pradip Tirtha Goswami Maharaja",
+"iast": "Bhakti Pradīpa Tīrtha Gosvāmī Mahārāja",
+"ru": "Бхакти Прадип Тиртха Махарадж",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "bhakti-prajnana-keshava",
+"en": "Bhakti Prajnana Keshava Maharaja",
+"iast": "Bhakti Prajñāna Keśava Mahārāja",
+"ru": "Бхакти Прагьяна Кешава Махарадж",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "bhakti-pramode-puri",
+"en": "Bhakti Pramode Puri Maharaja",
+"iast": "Bhakti Pramoda Purī Mahārāja",
+"ru": "Бхакти Прамод Пури Махарадж",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "bhakti-pran-gopinath-swami",
+"en": "Bhakti Pran Gopinath Swami Maharaja",
+"iast": "Bhakti Prāṇa Gopīnātha Svāmī Mahārāja",
+"ru": "Бхакти Пран Гопинатх Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhakti-prema-swami",
+"en": "Bhakti Prema Swami Maharaja",
+"iast": "Bhakti Prema Svāmī Mahārāja",
+"ru": "Бхакти Према Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhakti-raghava-swami",
+"en": "Bhakti Raghava Swami Maharaja",
+"iast": "Bhakti Rāghava Svāmī Mahārāja",
+"ru": "Бхакти Рагхава Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhakti-rakshak-sridhar",
+"en": "Bhakti Rakshak Sridhar Maharaja",
+"iast": "Bhakti Rakṣaka Śrīdhara Mahārāja",
+"ru": "Бхакти Ракшак Шридхар Махарадж",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "bhakti-ratnakara-ambarisa-swami",
+"en": "Bhakti Ratnakara Ambarisa Swami Maharaja",
+"iast": "Bhakti Ratnākara Ambarīṣa Svāmī Mahārāja",
+"ru": "Бхакти Ратнакара Амбариса Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhakti-saranga-goswami",
+"en": "Bhakti Saranga Goswami Maharaja",
+"iast": "Bhakti Sāraṅga Gosvāmī Mahārāja",
+"ru": "Бхакти Саранга Госвами Махарадж",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "bhakti-sundar-goswami",
+"en": "Bhakti Sundar Goswami Maharaja",
+"iast": "Bhakti Sundara Gosvāmī Mahārāja",
+"ru": "Бхакти Сундар Госвами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhakti-sundar-govinda",
+"en": "Bhakti Sundar Govinda Dev-Goswami Maharaja",
+"iast": "Bhakti Sundara Govinda Deva-Gosvāmī Mahārāja",
+"ru": "Бхакти Сундар Говинда Махарадж",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "bhakti-svarupa-damodara-swami",
+"en": "Bhakti Svarupa Damodara Swami",
+"iast": null,
+"ru": "Бхакти Сварупа Дамодара Свами Махарадж",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "bhakti-vasudeva-swami",
+"en": "Bhakti Vasudeva Swami Maharaja",
+"iast": "Bhakti Vāsudeva Svāmī Mahārāja",
+"ru": "Бхакти Васудева Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhakti-vijnana-goswami",
+"en": "Bhakti Vijnana Goswami Maharaja",
+"iast": "Bhakti Vijñāna Gosvāmī Mahārāja",
+"ru": "Бхакти Вигьяна Госвами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhakti-vikasa-swami",
+"en": "Bhakti Vikasa Swami Maharaja",
+"iast": "Bhakti Vikāsa Svāmī Mahārāja",
+"ru": "Бхакти Викаса Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhakti-vilas-tirtha",
+"en": "Bhakti Vilas Tirtha Goswami Maharaja",
+"iast": "Bhakti Vilāsa Tīrtha Gosvāmī Mahārāja",
+"ru": "Бхакти Вилас Тиртха Махарадж",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "bhakti-vishrambha-madhava-swami",
+"en": "Bhakti Vishrambha Madhava Swami",
+"iast": null,
+"ru": "Бхакти Вишрамбха Мадхава Свами Махарадж",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "bhakti-vv-narasimha-swami",
+"en": "Bhakti VV Narasimha Swami Maharaja",
+"iast": "Bhakti VV Narasiṁha Svāmī Mahārāja",
+"ru": "Бхакти Вв Нарасимха Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhaktimarga-swami",
+"en": "Bhaktimarga Swami Maharaja",
+"iast": "Bhaktimārga Svāmī Mahārāja",
+"ru": "Бхактимарга Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhaktipada-goswami",
+"en": "Bhaktipada Goswami Maharaja",
+"iast": "Bhaktipāda Gosvāmī Mahārāja",
+"ru": "Бхактипада Госвами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhaktisiddhanta-sarasvati",
+"en": "Bhaktisiddhanta Sarasvati Thakura",
+"iast": "Bhaktisiddhānta Sarasvatī Ṭhākura",
+"ru": "Бхактисиддханта Сарасвати Тхакур",
+"dataset": "Ядро"
+},
+{
+"id": "bhaktivaibhava-swami",
+"en": "Bhaktivaibhava Swami Maharaja",
+"iast": "Bhaktivaibhava Svāmī Mahārāja",
+"ru": "Бхактивайбхава Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhaktivedanta-narayana",
+"en": "Bhaktivedanta Narayana Gosvami Maharaja",
+"iast": "Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja",
+"ru": "Бхактиведанта Нараяна Махарадж",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "bhaktivedanta-trivikrama",
+"en": "Bhaktivedanta Trivikrama Gosvami Maharaja",
+"iast": "Bhaktivedānta Trivikrama Gosvāmī Mahārāja",
+"ru": "Бхактиведанта Тривикрама Махарадж",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "bhaktivedanta-vamana",
+"en": "Bhaktivedanta Vamana Gosvami Maharaja",
+"iast": "Bhaktivedānta Vāmana Gosvāmī Mahārāja",
+"ru": "Бхактиведанта Вамана Махарадж",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "bhaktivinoda-thakura",
+"en": "Bhaktivinoda Thakura",
+"iast": "Bhaktivinoda Ṭhākura",
+"ru": "Бхактивинода Тхакур",
+"dataset": "Ядро"
+},
+{
+"id": "bhaktivyasa-tirtha-swami",
+"en": "Bhaktivyasa Tirtha Swami Maharaja",
+"iast": "Bhaktivyāsa Tīrtha Svāmī Mahārāja",
+"ru": "Бхактивяса Тиртха Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bhangura",
+"en": "Bhangura",
+"iast": "Bhaṅgura",
+"ru": "Бхангура",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "bhanu-swami",
+"en": "Bhanu Swami Maharaja",
+"iast": "Bhānu Svāmī Mahārāja",
+"ru": "Бхану Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bharata-dasharathi",
+"en": "Bharata",
+"iast": "Bharata",
+"ru": "Бхарата",
+"dataset": "Рамаяна"
+},
+{
+"id": "bharata-maharaja",
+"en": "Bharata Maharaja",
+"iast": "Bharata Mahārāja",
+"ru": "Бхарата Махарадж",
+"dataset": "Ядро"
+},
+{
+"id": "bhaskara-thakura",
+"en": "Bhaskara Thakur",
+"iast": "Bhāskara Ṭhākura",
+"ru": "Бхаскара Тхакур",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "bhavananda-das",
+"en": "Bhavananda",
+"iast": "Bhavānanda",
+"ru": "Бхавананда",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "bhavananda-raya",
+"en": "Bhavananda Ray",
+"iast": "Bhavānanda Rāya",
+"ru": "Бхавананда Рай",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "bhima",
+"en": "Bhima",
+"iast": "Bhīma",
+"ru": "Бхима",
+"dataset": "Ядро"
+},
+{
+"id": "bhishma",
+"en": "Bhishma",
+"iast": "Bhīṣma",
+"ru": "Бхишма",
+"dataset": "Ядро"
+},
+{
+"id": "bhrigu",
+"en": "Bhrigu",
+"iast": "Bhṛgu",
+"ru": "Бхригу",
+"dataset": "Ядро"
+},
+{
+"id": "bhringara",
+"en": "Bhringara",
+"iast": "Bhṛṅgāra",
+"ru": "Бхрингара",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "bhu-devi",
+"en": "Bhu-Devi",
+"iast": "Bhū-Devī",
+"ru": "Бху-деви",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "bhurijana-das",
+"en": "Bhurijana Das",
+"iast": "Bhūrijana Dāsa",
+"ru": "Бхуриджана Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "bihari-das-babaji",
+"en": "Bihari Das Babaji",
+"iast": null,
+"ru": "Бихари дас Бабаджи Махарадж",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "bilvamangala",
+"en": "Bilvamangala Thakura",
+"iast": "Bilvamaṅgala Ṭhākura",
+"ru": "Билвамангала Тхакур",
+"dataset": "Гаудия-вайшнавы"
+},
+{
+"id": "bir-krsna-das-goswami",
+"en": "Bir Krsna Das Goswami Maharaja",
+"iast": "Bīra Kṛṣṇa Dāsa Gosvāmī Mahārāja",
+"ru": "Бир Кришна Дас Госвами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "brahma",
+"en": "Brahma",
+"iast": "Brahmā",
+"ru": "Брахма",
+"dataset": "Ядро"
+},
+{
+"id": "brahmananda-das",
+"en": "Brahmananda Das",
+"iast": "Brahmānanda Dāsa",
+"ru": "Брахмананда дас",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "brihachchhishu",
+"en": "Brihachchishu",
+"iast": "Bṛhacchiṣu",
+"ru": "Брихаччхишу",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "brihaspati",
+"en": "Brihaspati",
+"iast": "Bṛhaspati",
+"ru": "Брихаспати",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "buddha",
+"en": "Buddha",
+"iast": "Buddha",
+"ru": "Будда",
+"dataset": "Ядро"
+},
+{
+"id": "caitanya-avatari-das",
+"en": "Caitanya Avatari Das",
+"iast": "Caitanya Avatārī Dāsa",
+"ru": "Чайтаня Аватари Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "caitanya-candra-caran-das",
+"en": "Caitanya Candra Caran Das",
+"iast": "Caitanya Candra Caraṇa Dāsa",
+"ru": "Чайтанячандрачаран Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "candra-mukha-swami",
+"en": "Candra Mukha Swami Maharaja",
+"iast": "Candra Mukha Svāmī Mahārāja",
+"ru": "Чандра Муха Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "candramauli-swami",
+"en": "Candramauli Swami Maharaja",
+"iast": "Candramauli Svāmī Mahārāja",
+"ru": "Чандрамаули Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "chaitanya",
+"en": "Chaitanya Mahaprabhu",
+"iast": "Caitanya Mahāprabhu",
+"ru": "Шри Кришна Чайтанья Махапрабху",
+"dataset": "Ядро"
+},
+{
+"id": "chaitanya-das-babaji",
+"en": "Chaitanya Das Babaji",
+"iast": null,
+"ru": "Чайтанья дас Бабаджи",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "chaitanya-dasa",
+"en": "Chaytanya Das",
+"iast": "Caitanya Dāsa",
+"ru": "Чайтанья дас",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "champaka-manjari",
+"en": null,
+"iast": null,
+"ru": "Чампака-манджари",
+"dataset": "Кришна Лила"
+},
+{
+"id": "champakalata",
+"en": "Champakalata-Gopi",
+"iast": "Campakalatā-Gopī",
+"ru": "Чампакалата-гопи",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "chandra",
+"en": "Chandra",
+"iast": "Candra",
+"ru": "Чандра",
+"dataset": "Ядро"
+},
+{
+"id": "chandrahasa",
+"en": "Chandrahasa",
+"iast": "Candrahāsa",
+"ru": "Чандрахаса",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "chandrakanti",
+"en": "Chandrakanti-Devi I Purnananda-Gopi",
+"iast": "Candrakānti-devī / Pūrṇānanda-gopī",
+"ru": "Чандраканти-деви и Пурнананда-гопи",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "chandramukha",
+"en": "Chandramukha",
+"iast": "Candramukha",
+"ru": "Чандрамукха",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "chandrashekhara-acharya",
+"en": "Chandrashekhara Acharya",
+"iast": "Candraśekhara Ācārya",
+"ru": "Чандрашекхара Ачарья",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "chandravali",
+"en": "Chandravali-Gopi",
+"iast": "Candrāvalī-Gopī",
+"ru": "Чандравали-гопи",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "chidananda-tirtha",
+"en": "Chidananda Tirtha",
+"iast": "Cidānanda Tīrtha",
+"ru": "Чидананда Тиртха",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "chiranjiva",
+"en": "Chiranjiva",
+"iast": "Cirañjīva",
+"ru": "Чиранджива",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "chitra-devi",
+"en": "Chitra-Devi",
+"iast": "Citrā-Devī",
+"ru": "Читра-деви",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "chitrangada-kuru",
+"en": "Chitrangada",
+"iast": "Citrāṅgada",
+"ru": "Читрангада",
+"dataset": "Махабхарата"
+},
+{
+"id": "chitrani",
+"en": "Chitrani-Gopi",
+"iast": "Citrāṇī-Gopī",
+"ru": "Читрани-гопи",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "chota-haridasa",
+"en": "Chota Haridasa",
+"iast": "Choṭa Haridāsa",
+"ru": "Чхота Харидас",
+"dataset": "Гауранга Лила"
+},
+{
+"id": "daksha-parrot",
+"en": "Daksha",
+"iast": "Dakṣa",
+"ru": "Дакша",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "dama-gopa",
+"en": "Dama-Gopa",
+"iast": "Dāma-Gopa",
+"ru": "Дама-гопа",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "damayanti-devi",
+"en": "Damayanti-Devi",
+"iast": "Damayantī-Devī",
+"ru": "Дамаянти-деви",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "damodara-pandit",
+"en": "Damodara Pandit",
+"iast": "Dāmodara Paṇḍita",
+"ru": "Дамодара Пандит",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "damodara-puri",
+"en": "Damodara",
+"iast": "Dāmodara",
+"ru": "Дамодара",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "danavir-goswami",
+"en": "Danavir Goswami Maharaja",
+"iast": "Dānavīra Gosvāmī Mahārāja",
+"ru": "Данавир Госвами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "dasharatha",
+"en": "Dasharatha",
+"iast": "Daśaratha",
+"ru": "Дашаратха",
+"dataset": "Рамаяна"
+},
+{
+"id": "dattatreya",
+"en": "Dattatreya",
+"iast": "Dattātreya",
+"ru": "Даттатрея",
+"dataset": "Ядро"
+},
+{
+"id": "dayavan-swami",
+"en": "Dayavan Swami Maharaja",
+"iast": "Dayāvān Svāmī Mahārāja",
+"ru": "Даяван Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "devaki",
+"en": "Devaki",
+"iast": "Devakī",
+"ru": "Деваки",
+"dataset": "Ядро"
+},
+{
+"id": "devakinandan-das",
+"en": "Devakinandan Das",
+"iast": "Devakīnandana Dāsa",
+"ru": "Девакинандан Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "devamrita-swami",
+"en": "Devamrita Swami Maharaja",
+"iast": "Devāmṛta Svāmī Mahārāja",
+"ru": "Девамрита Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "devananda-pandit",
+"en": "Devananda Pandit",
+"iast": "Devānanda Paṇḍita",
+"ru": "Девананда Пандит",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "dhananjaya-pandit",
+"en": "Dhananjaya Pandit",
+"iast": "Dhanañjaya Paṇḍita",
+"ru": "Дхананджая Пандит",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "dhanishtha",
+"en": "Dhanishtha-Devi",
+"iast": "Dhaniṣṭhā-Devī",
+"ru": "Дхаништха-деви",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "dhanvantari",
+"en": "Dhanvantari",
+"iast": "Dhanvantari",
+"ru": "Дханвантари",
+"dataset": "Ядро"
+},
+{
+"id": "dhanvantari-swami",
+"en": "Dhanvantari Swami Maharaja",
+"iast": "Dhanvantari Svāmī Mahārāja",
+"ru": "Дханвантари Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "dhirasanta-das-goswami",
+"en": "Dhirasanta Das Goswami Maharaja",
+"iast": "Dhīraśānta Dāsa Gosvāmī Mahārāja",
+"ru": "Дхирасанта Дас Госвами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "dhrishtadyumna",
+"en": "Dhrishtadyumna",
+"iast": "Dhṛṣṭadyumna",
+"ru": "Дхриштадьюмна",
+"dataset": "Махабхарата"
+},
+{
+"id": "dhritarashtra",
+"en": "Dhritarashtra",
+"iast": "Dhṛtarāṣṭra",
+"ru": "Дхритараштра",
+"dataset": "Ядро"
+},
+{
+"id": "dhruva",
+"en": "Dhruva Maharaja",
+"iast": "Dhruva Mahārāja",
+"ru": "Дхрува Махарадж",
+"dataset": "Ядро"
+},
+{
+"id": "dhruvananda-brahmachari",
+"en": "Dhruvananda Brahmachari",
+"iast": "Dhruvānanda Brahmacārī",
+"ru": "Дхрувананда Брахмачари",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "dina-bandhu-das",
+"en": "Dina Bandhu Das",
+"iast": null,
+"ru": "Дина Бандху дас",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "dina-dukhi-krishna-dasa",
+"en": "Dina-dukhi Krishna dasa",
+"iast": "Dīna-duḥkhī Kṛṣṇa Dāsa",
+"ru": "Дина-дукхи Кришна дас",
+"dataset": null
+},
+{
+"id": "dina-krishna-dasa",
+"en": "Dina Krishna dasa",
+"iast": "Dīna Kṛṣṇa Dāsa",
+"ru": "Дина Кришна дас",
+"dataset": null
+},
+{
+"id": "draupadi",
+"en": "Draupadi",
+"iast": "Draupadī",
+"ru": "Драупади",
+"dataset": "Ядро"
+},
+{
+"id": "drona",
+"en": "Dronacharya",
+"iast": "Droṇācārya",
+"ru": "Дроначарья",
+"dataset": "Ядро"
+},
+{
+"id": "drupada",
+"en": "Drupada",
+"iast": "Drupada",
+"ru": "Друпада",
+"dataset": "Махабхарата"
+},
+{
+"id": "drutakarma-das",
+"en": "Drutakarma Das",
+"iast": "Drutakarma Dāsa",
+"ru": "Друтакарма Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "durvasa",
+"en": "Durvasa",
+"iast": "Durvāsā",
+"ru": "Дурваса",
+"dataset": "Ядро"
+},
+{
+"id": "duryodhana",
+"en": "Duryodhana",
+"iast": "Duryodhana",
+"ru": "Дурьодхана",
+"dataset": "Ядро"
+},
+{
+"id": "dushasana",
+"en": "Dushasana",
+"iast": "Duḥśāsana",
+"ru": "Духшасана",
+"dataset": "Махабхарата"
+},
+{
+"id": "eight-siddhis",
+"en": "Eight Siddhis",
+"iast": "Aṣṭa-siddhi",
+"ru": "Восемь сиддхи",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "ekalavya",
+"en": "Ekalavya",
+"iast": "Ekalavya",
+"ru": "Эклавья",
+"dataset": "Махабхарата"
+},
+{
+"id": "four-kumaras",
+"en": "Four Kumaras",
+"iast": "Catur-kumāra",
+"ru": "Четыре Кумара",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "gadadhara",
+"en": "Gadadhara Pandita",
+"iast": "Gadādhara Paṇḍita",
+"ru": "Гададхара Пандит",
+"dataset": "Ядро"
+},
+{
+"id": "gadadhara-bhatta",
+"en": "Gadadhara Bhatta",
+"iast": "Gadādhara Bhaṭṭa",
+"ru": "Гададхара Бхатта",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "gadadhara-dasa",
+"en": "Gadadhara Das",
+"iast": "Gadādhara Dāsa",
+"ru": "Гададхара дас",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "ganapati-swami",
+"en": "Ganapati Swami Maharaja",
+"iast": "Gaṇapati Svāmī Mahārāja",
+"ru": "Ганапати Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "gandhari",
+"en": "Gandhari",
+"iast": "Gāndhārī",
+"ru": "Гандхари",
+"dataset": "Махабхарата"
+},
+{
+"id": "gandharva-gopa",
+"en": "Gandharva",
+"iast": "Gandharva",
+"ru": "Гандхарва",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "ganesha",
+"en": "Ganesha",
+"iast": "Gaṇeśa",
+"ru": "Ганеша",
+"dataset": "Ядро"
+},
+{
+"id": "ganga",
+"en": "Ganga",
+"iast": "Gaṅgā",
+"ru": "Ганга",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "ganga-devi",
+"en": "Ganga-Devi",
+"iast": "Gaṅgā-Devī",
+"ru": "Ганга-деви",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "ganga-mantri",
+"en": "Ganga-Mantri",
+"iast": "Gaṅgā-Mantrī",
+"ru": "Ганга-мантри",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "gangadasa-pandit",
+"en": "Gangadasa Pandit",
+"iast": "Gaṅgādāsa Paṇḍita",
+"ru": "Гангадаса Пандит",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "gangamata-gosvamini",
+"en": "Gangamata Gosvamini",
+"iast": "Gaṅgāmātā Gosvāminī",
+"ru": "Гангамата Госвамини",
+"dataset": "Гаудия-вайшнавы"
+},
+{
+"id": "garbhodakashayi-vishnu",
+"en": "Garbhodakashayi Vishnu",
+"iast": "Garbhodakaśāyī Viṣṇu",
+"ru": "Гарбходакашайи Вишну",
+"dataset": "Аватары"
+},
+{
+"id": "garga-muni",
+"en": "Garga Muni",
+"iast": "Garga Muni",
+"ru": "Гарга Муни",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "gargamuni-swami",
+"en": "Gargamuni Swami Maharaja",
+"iast": "Gargamuni Svāmī Mahārāja",
+"ru": "Гаргамуни Свами Махарадж",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "garuda",
+"en": "Garuda",
+"iast": "Garuḍa",
+"ru": "Гаруда",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "garuda-avadhuta",
+"en": "Garuda Avadhuta",
+"iast": "Garuḍa Avadhūta",
+"ru": "Гаруда Авадхута",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "garuda-kumuda",
+"en": "Garuda",
+"iast": "Garuḍa",
+"ru": "Гаруда",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "garuda-pandit",
+"en": "Garuda Pandit",
+"iast": "Garuḍa Paṇḍita",
+"ru": "Гаруда Пандит",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "gaurakishora-dasa-babaji",
+"en": "Gaurakishora dasa Babaji",
+"iast": "Gaurakiśora dāsa Bābājī",
+"ru": "Гауракишора дас Бабаджи",
+"dataset": "Ядро"
+},
+{
+"id": "gauranga-prem-swami",
+"en": "Gauranga Prem Swami Maharaja",
+"iast": "Gaurāṅga Prema Svāmī Mahārāja",
+"ru": "Гауранга Прем Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "gauraseni",
+"en": "Gauraseni-Gopi",
+"iast": "Gauraseṇī-Gopī",
+"ru": "Гаурасени-гопи",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "gauridasa-pandit",
+"en": "Gauridasa Pandit",
+"iast": "Gaurīdāsa Paṇḍita",
+"ru": "Гауридаса Пандит",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "george-harrison",
+"en": "George Harrison",
+"iast": null,
+"ru": "Джордж Харрисон",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "ghanashyam-das-babaji",
+"en": "Ghanashyam Das Babaji",
+"iast": null,
+"ru": "Гханашьям дас Бабаджи",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "ghatotkacha",
+"en": "Ghatotkacha",
+"iast": "Ghaṭotkaca",
+"ru": "Гхатоткача",
+"dataset": "Махабхарата"
+},
+{
+"id": "giridhari-swami",
+"en": "Giridhari Swami Maharaja",
+"iast": "Giridhārī Svāmī Mahārāja",
+"ru": "Гиридхари Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "giriraja-swami",
+"en": "Giriraja Swami Maharaja",
+"iast": "Girirāja Svāmī Mahārāja",
+"ru": "Гирираджа Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "gopal-krishna-goswami",
+"en": "Gopal Krishna Goswami Maharaja",
+"iast": "Gopāla Kṛṣṇa Gosvāmī Mahārāja",
+"ru": "Гопал Кришна Госвами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "gopala-bhatta-goswami",
+"en": "Gopala Bhatta Goswami",
+"iast": "Gopāla Bhaṭṭa Gosvāmī",
+"ru": "Гопал Бхатта Госвами",
+"dataset": "Ядро"
+},
+{
+"id": "gopala-guru-goswami",
+"en": "Gopala Guru Goswami",
+"iast": "Gopāla Guru Gosvāmī",
+"ru": "Гопала Гуру Госвами",
+"dataset": "Гауранга Лила"
+},
+{
+"id": "gopala-tp",
+"en": "Gopala",
+"iast": "Gopāla",
+"ru": "Гопала",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "gopaswami-das",
+"en": "Gopaswami Das",
+"iast": "Gopasvāmī Dāsa",
+"ru": "Гопасвами Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "gopinatha-acharya",
+"en": "Gopinatha Acharya",
+"iast": "Gopīnātha Ācārya",
+"ru": "Гопинатха Ачарья",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "gopinatha-simha",
+"en": "Gopinatha Simha",
+"iast": "Gopīnātha Siṁha",
+"ru": "Гопинатха Симха",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "gopiparanadhana-das",
+"en": "Gopiparanadhana Das",
+"iast": null,
+"ru": "Гопипаранадхана дас",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "gopishvara-mahadeva",
+"en": "Gopishvara Mahadeva",
+"iast": "Gopīśvara Mahādeva",
+"ru": "Гопишвара Махадев",
+"dataset": "Кришна Лила · Вриндаван"
+},
+{
+"id": "gour-govinda-swami",
+"en": "Gour Govinda Swami Maharaja",
+"iast": "Gaura Govinda Svāmī Mahārāja",
+"ru": "Гоур Говинда Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "gour-mohan-de",
+"en": "Gour Mohan De",
+"iast": "Gaura Mohana De",
+"ru": "Гоур Мохан Де",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "govinda-acharya",
+"en": "Govinda Acharya",
+"iast": "Govinda Ācārya",
+"ru": "Говинда Ачарья",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "govinda-dasa-kaviraja",
+"en": "Govinda dasa Kaviraja",
+"iast": "Govinda Dāsa Kavirāja",
+"ru": "Говинда дас Кавираджа",
+"dataset": null
+},
+{
+"id": "govinda-dasi",
+"en": "Govinda Dasi",
+"iast": "Govinda Dāsī",
+"ru": "Говинда даси",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "govinda-ghosh",
+"en": "Govinda Ghosh",
+"iast": "Govinda Ghoṣa",
+"ru": "Говинда Гхош",
+"dataset": "Гаудия-вайшнавы"
+},
+{
+"id": "govinda-pk",
+"en": "Govinda",
+"iast": "Govinda",
+"ru": "Говинда",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "govinda-puri",
+"en": "Govinda",
+"iast": "Govinda",
+"ru": "Говинда",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "govinda-servant",
+"en": "Govinda",
+"iast": "Govinda",
+"ru": "Говинда",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "govindananda",
+"en": "Govindananda",
+"iast": "Govindānanda",
+"ru": "Говиндананда",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "guha",
+"en": "Guha",
+"iast": "Guha",
+"ru": "Гуха",
+"dataset": "Рамаяна"
+},
+{
+"id": "guna-manjari",
+"en": "Guna-Manjari",
+"iast": "Guṇa-Mañjarī",
+"ru": "Гуна-манджари",
+"dataset": "Кришна Лила"
+},
+{
+"id": "gunamala",
+"en": "Gunamala-Devi",
+"iast": "Guṇamālā-Devī",
+"ru": "Гунамала-деви",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "gunanidhi",
+"en": "Gunanidhi",
+"iast": "Guṇanidhi",
+"ru": "Гунанидхи",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "guru-prasad-swami",
+"en": "Guru Prasad Swami Maharaja",
+"iast": "Guru Prasāda Svāmī Mahārāja",
+"ru": "Гуру Прасад Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "gurudas",
+"en": "Gurudas",
+"iast": "Gurudāsa",
+"ru": "Гурудас",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "gurukripa-swami",
+"en": "Gurukrpa Swami",
+"iast": "Gurukṛpā Svāmī",
+"ru": "Гурукрипа Свами",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "haladhara-swami",
+"en": "Haladhara Swami Maharaja",
+"iast": "Halādhara Svāmī Mahārāja",
+"ru": "Халадхара Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "halayudha-thakura",
+"en": "Halayudha Thakur",
+"iast": "Halāyudha Ṭhākura",
+"ru": "Халаюдха Тхакур",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "hamsa",
+"en": "Hamsa",
+"iast": "Haṁsa",
+"ru": "Хамса",
+"dataset": "Ядро"
+},
+{
+"id": "hansadutta-das",
+"en": "Hansadutta",
+"iast": "Haṁsadūta",
+"ru": "Хамсадутта",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "hanuman",
+"en": "Hanuman",
+"iast": "Hanumān",
+"ru": "Хануман",
+"dataset": "Ядро"
+},
+{
+"id": "hanumatpresaka-swami",
+"en": "Hanumatpresaka Swami Maharaja",
+"iast": "Hanumatpreṣaka Svāmī Mahārāja",
+"ru": "Хануматпресака Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "hari-acharya",
+"en": "Hari Acharya",
+"iast": "Hari Ācārya",
+"ru": "Хари Ачарья",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "hari-sauri-das",
+"en": "Hari Sauri Das",
+"iast": "Hari-śauri Dāsa",
+"ru": "Хари Саури дас",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "haridasa-servant",
+"en": "Haridasa",
+"iast": "Haridāsa",
+"ru": "Харидаса",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "haridasa-thakura",
+"en": "Haridasa Thakura",
+"iast": "Haridāsa Ṭhākura",
+"ru": "Харидас Тхакур",
+"dataset": "Ядро"
+},
+{
+"id": "harivilas-das",
+"en": "Harivilas Das",
+"iast": "Harivilāsa Dāsa",
+"ru": "Харивилас Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "hastigopala",
+"en": "Hastigopala",
+"iast": "Hastigopāla",
+"ru": "Хастигопала",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "hayagriva",
+"en": "Hayagriva",
+"iast": "Hayagrīva",
+"ru": "Хаягрива",
+"dataset": "Ядро"
+},
+{
+"id": "hayagriva-das",
+"en": "Hayagriva Das",
+"iast": "Hayagrīva Dāsa",
+"ru": "Хаягрива дас",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "hidimbi",
+"en": "Hidimbi",
+"iast": "Hiḍimbā",
+"ru": "Хидимба",
+"dataset": "Махабхарата"
+},
+{
+"id": "hiranyakashipu",
+"en": "Hiranyakashipu",
+"iast": "Hiraṇyakaśipu",
+"ru": "Хираньякашипу",
+"dataset": "Ядро"
+},
+{
+"id": "hiranyaksha",
+"en": "Hiranyaksha",
+"iast": "Hiraṇyākṣa",
+"ru": "Хираньякша",
+"dataset": "Ядро"
+},
+{
+"id": "hrdayananda-dasa-goswami",
+"en": "Hrdayananda dasa Goswami Maharaja",
+"iast": "Hṛdayānanda Dāsa Gosvāmī Mahārāja",
+"ru": "Хрдаянанда Даса Госвами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "hridaya-chaitanya",
+"en": "Hridaya Chaitanya",
+"iast": "Hṛdaya Caitanya",
+"ru": "Хридая Чайтанья",
+"dataset": "Гауранга Лила"
+},
+{
+"id": "hridayananda-das-goswami",
+"en": "Hridayananda das Goswami",
+"iast": "Hṛdayānanda Dāsa Gosvāmī",
+"ru": "Хридаянанда Дас Госвами",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "indira-gopi",
+"en": "Indira-Gopi",
+"iast": "Indirā-Gopī",
+"ru": "Индира-гопи",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "indra",
+"en": "Indra",
+"iast": "Indra",
+"ru": "Индра",
+"dataset": "Ядро"
+},
+{
+"id": "indradyumna",
+"en": "Maharaja Indradyumna",
+"iast": "Mahārāja Indradyumna",
+"ru": "Махараджа Индрадьюмна",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "indrajit",
+"en": "Indrajit",
+"iast": "Indrajit",
+"ru": "Индраджит",
+"dataset": "Рамаяна"
+},
+{
+"id": "indulekha",
+"en": "Indulekha-Gopi",
+"iast": "Indulekhā-Gopī",
+"ru": "Индулекха-гопи",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "iravan",
+"en": "Iravan",
+"iast": "Irāvān",
+"ru": "Ираван",
+"dataset": "Махабхарата"
+},
+{
+"id": "ishanacharya",
+"en": "Ishanacharya",
+"iast": "Īśānācārya",
+"ru": "Ишаначарья",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "ishvara-puri",
+"en": "Ishvara Puri",
+"iast": "Īśvara Purī",
+"ru": "Ишвара Пури",
+"dataset": "Ядро"
+},
+{
+"id": "jadurani-devi-dasi",
+"en": "Jadurani Devi Dasi",
+"iast": "Jāḍurāṇī Devī Dāsī",
+"ru": "Джадурани деви даси",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "jagadananda-pandit",
+"en": "Jagadananda Pandit",
+"iast": "Jagadānanda Paṇḍita",
+"ru": "Джагадананда Пандит",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "jagadisha-pandit",
+"en": "Jagadisha Pandit",
+"iast": "Jagadīśa Paṇḍita",
+"ru": "Джагадиша Пандит",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "jagannatha-acharya",
+"en": "Jagannatha Acharya",
+"iast": "Jagannātha Ācārya",
+"ru": "Джаганнатха Ачарья",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "jagannatha-dasa-babaji",
+"en": "Jagannatha dasa Babaji",
+"iast": "Jagannātha dāsa Bābājī",
+"ru": "Джаганнатха дас Бабаджи",
+"dataset": "Гаудия-вайшнавы"
+},
+{
+"id": "jagannatha-deva",
+"en": "Lord Jagannatha",
+"iast": "Jagannātha",
+"ru": "Господь Джаганнатха",
+"dataset": "Ядро"
+},
+{
+"id": "jagannatha-jv",
+"en": "Jagannatha",
+"iast": "Jagannātha",
+"ru": "Джаганнатха",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "jagannatha-mamu",
+"en": "Jagannatha Mamu",
+"iast": "Jagannātha Māmu",
+"ru": "Джаганнатха Маму",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "jagannatha-mishra",
+"en": "Jagannatha Mishra Purandara",
+"iast": "Jagannātha Miśra Purandara",
+"ru": "Джаганнатха Мишра Пурандара",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "jagannatha-sena",
+"en": "Jagannatha Sena Mahashaya",
+"iast": "Jagannātha Sena Mahāśaya",
+"ru": "Джаганнатха Сена Махашая",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "jagannatha-tirtha",
+"en": "Jagannatha Tirtha",
+"iast": "Jagannātha Tīrtha",
+"ru": "Джаганнатха Тиртха",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "jagannatha-tp",
+"en": "Jagannatha",
+"iast": "Jagannātha",
+"ru": "Джаганнатха",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "jambavan",
+"en": "Jambavan",
+"iast": "Jāmbavān",
+"ru": "Джамбаван",
+"dataset": "Рамаяна"
+},
+{
+"id": "janaka",
+"en": "Janaka",
+"iast": "Janaka",
+"ru": "Джанака",
+"dataset": "Ядро"
+},
+{
+"id": "janaki-devi-dasi",
+"en": "Janaki Devi Dasi",
+"iast": "Jānakī Devī Dāsī",
+"ru": "Джанаки Деви Даси",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "janaki-rukmini",
+"en": "Janaki I Rukmini",
+"iast": "Jānakī / Rukmiṇī",
+"ru": "Джанаки и Рукмини",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "janananda-dasa-goswami",
+"en": "Janananda dasa Goswami Maharaja",
+"iast": "Janānanda Dāsa Gosvāmī Mahārāja",
+"ru": "Джанананда Даса Госвами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "jananivasa-das",
+"en": "Jananivasa Das",
+"iast": "Jananivāsa Dāsa",
+"ru": "Джананиваса дас",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "jangali",
+"en": "Jangali",
+"iast": "Jāṅgalī",
+"ru": "Джангали",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "jarasandha",
+"en": "Jarasandha",
+"iast": "Jarāsandha",
+"ru": "Джарасандха",
+"dataset": "Махабхарата"
+},
+{
+"id": "jatayu",
+"en": "Jatayu",
+"iast": "Jaṭāyu",
+"ru": "Джатаю",
+"dataset": "Рамаяна"
+},
+{
+"id": "jaya",
+"en": "Jaya",
+"iast": "Jaya",
+"ru": "Джая",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "jayadeva-gosvami",
+"en": "Jayadeva Gosvami",
+"iast": "Jayadeva Gosvāmī",
+"ru": "Джаядева Госвами",
+"dataset": "Гаудия-вайшнавы"
+},
+{
+"id": "jayadharma-muni",
+"en": "Jayadharma Muni",
+"iast": "Jayadharma Muni",
+"ru": "Джаядхарма Муни",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "jayadratha",
+"en": "Jayadratha",
+"iast": "Jayadratha",
+"ru": "Джаядратха",
+"dataset": "Махабхарата"
+},
+{
+"id": "jayadvaita-swami",
+"en": "Jayadvaita Swami Maharaja",
+"iast": "Jayādvaita Svāmī Mahārāja",
+"ru": "Джаядвайта Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "jayananda-dasa",
+"en": "Jayananda dasa",
+"iast": "Jayānanda dāsa",
+"ru": "Джаянанда дас",
+"dataset": "Гаудия-вайшнавы"
+},
+{
+"id": "jayapataka-swami",
+"en": "Jayapataka Swami Maharaja",
+"iast": "Jayapatākā Svāmī Mahārāja",
+"ru": "Джаяпатака Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "jayatirtha",
+"en": "Jayatirtha",
+"iast": "Jayatīrtha",
+"ru": "Джаятиртха",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "jayatirtha-das",
+"en": "Jayatirtha",
+"iast": "Jayatīrtha",
+"ru": "Джаятиртха",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "jitamrita",
+"en": "Jitamitra",
+"iast": "Jitāmitra",
+"ru": "Джитамитра",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "jiva-goswami",
+"en": "Jiva Goswami",
+"iast": "Jīva Gosvāmī",
+"ru": "Джива Госвами",
+"dataset": "Ядро"
+},
+{
+"id": "jiva-pandit",
+"en": "Jiva Pandit",
+"iast": "Jīva Paṇḍita",
+"ru": "Джива Пандит",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "jivananda-das",
+"en": "Jivananda Das",
+"iast": "Jīvānanda Dāsa",
+"ru": "Дживананда Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "jnanasindhu",
+"en": "Gyanasindhu",
+"iast": "Jñānasindhu",
+"ru": "Гьянасиндху",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "kaikeyi",
+"en": "Kaikeyi",
+"iast": "Kaikeyī",
+"ru": "Кайкейи",
+"dataset": "Рамаяна"
+},
+{
+"id": "kakudmi",
+"en": "Maharaja Kakudmi",
+"iast": "Mahārāja Kakudmī",
+"ru": "Махараджа Какудми",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "kalakantha",
+"en": "Kalakantha-Devi",
+"iast": "Kālakaṇṭha-Devī",
+"ru": "Калакантха-деви",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "kalakantha-das",
+"en": "Kalakantha Das",
+"iast": "Kālakaṇṭha Dāsa",
+"ru": "Калакантха Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "kalakrishna-dasa",
+"en": "Kalakrishna Das",
+"iast": "Kālakṛṣṇa Dāsa",
+"ru": "Калакришна дас",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "kalavati",
+"en": "Kalavati-Gopi",
+"iast": "Kalāvatī-Gopī",
+"ru": "Калавати-гопи",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "kalidasa",
+"en": "Kalidasa",
+"iast": "Kālidāsa",
+"ru": "Калидаса",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "kaliya-krishnadasa",
+"en": "Kaliya Krishnadasa",
+"iast": "Kāliya Kṛṣṇadāsa",
+"ru": "Калия Кришнадас",
+"dataset": "Гаудия-вайшнавы"
+},
+{
+"id": "kalki",
+"en": "Kalki",
+"iast": "Kalki",
+"ru": "Калки",
+"dataset": "Ядро"
+},
+{
+"id": "kamala-gl",
+"en": "Kamala",
+"iast": "Kamalā",
+"ru": "Камала",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "kamalakara-pippalai",
+"en": "Kamalakara Pippalai",
+"iast": "Kamalākara Pippalāi",
+"ru": "Камалакара Пиппалаи",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "kamalavati-devi",
+"en": "Kamalavati-Devi",
+"iast": "Kamalāvatī-Devī",
+"ru": "Камалавати-деви",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "kamsa",
+"en": "Kamsa",
+"iast": "Kaṁsa",
+"ru": "Камса",
+"dataset": "Ядро"
+},
+{
+"id": "kamshari-sena",
+"en": "Kamshari Sena",
+"iast": "Kaṁsāri Sena",
+"ru": "Камшари Сена",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "kapila",
+"en": "Kapila",
+"iast": "Kapila",
+"ru": "Капила",
+"dataset": "Ядро"
+},
+{
+"id": "karandhara-das",
+"en": "Karandhara Das",
+"iast": "Karandhara Dāsa",
+"ru": "Карандхара дас",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "karna",
+"en": "Karna",
+"iast": "Karṇa",
+"ru": "Карна",
+"dataset": "Ядро"
+},
+{
+"id": "kartikeya",
+"en": "Kartikeya",
+"iast": "Kārttikeya",
+"ru": "Картикея",
+"dataset": "Ядро"
+},
+{
+"id": "karttikeya",
+"en": "Karttikeya I Achyuta-Gopi",
+"iast": "Kārttikeya / Acyuta-gopī",
+"ru": "Карттикея и Ачьюта-гопи",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "kashi-mishra",
+"en": "Kashi Mishra",
+"iast": "Kāśī Miśra",
+"ru": "Каши Мишра",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "kashinatha",
+"en": "Kashinatha",
+"iast": "Kāśīnātha",
+"ru": "Кашинатха",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "kashishvara",
+"en": "Kashishvara",
+"iast": "Kāśīśvara",
+"ru": "Кашишвара",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "kashishvara-goswami",
+"en": "Kashishvara Gosvami",
+"iast": "Kāśīśvara Gosvāmī",
+"ru": "Кашишвара Госвами",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "kashyapa",
+"en": "Kashyapa",
+"iast": "Kaśyapa",
+"ru": "Кашьяпа",
+"dataset": "Ядро"
+},
+{
+"id": "kasturi-manjari",
+"en": "Kasturi-Manjari",
+"iast": "Kastūrī-Mañjarī",
+"ru": "Кастури-манджари",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "katyayani",
+"en": "Katyayani-Devi",
+"iast": "Kātyāyanī-Devī",
+"ru": "Катьяяни-деви",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "kausalya",
+"en": "Kausalya",
+"iast": "Kausalyā",
+"ru": "Каусалья",
+"dataset": "Рамаяна"
+},
+{
+"id": "kaveri",
+"en": "Kaveri-Gopi",
+"iast": "Kāverī-Gopī",
+"ru": "Кавери-гопи",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "kavi-karnapura",
+"en": "Kavi Karnapura",
+"iast": "Kavi Karṇapūra",
+"ru": "Кави Карнапура",
+"dataset": "Ядро"
+},
+{
+"id": "kavicandra-swami",
+"en": "Kavicandra Swami Maharaja",
+"iast": "Kavicandra Svāmī Mahārāja",
+"ru": "Кавичандра Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "kavichandra",
+"en": "Kavichandra",
+"iast": "Kavicandra",
+"ru": "Кавичандра",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "kavidatta",
+"en": "Kavidatta",
+"iast": "Kavidatta",
+"ru": "Кавидатта",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "kaviratna",
+"en": "Kaviratna",
+"iast": "Kaviratna",
+"ru": "Кавиратна",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "kesava-bharati-dasa-goswami",
+"en": "Kesava Bharati dasa Goswami Maharaja",
+"iast": "Keśava Bhāratī Dāsa Gosvāmī Mahārāja",
+"ru": "Кесава Бхарати Даса Госвами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "keshava-bharati",
+"en": "Keshava Bharati",
+"iast": "Keśava Bhāratī",
+"ru": "Кешава Бхарати",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "keshava-puri",
+"en": "Keshava",
+"iast": "Keśava",
+"ru": "Кешава",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "kholavecha-shridhara",
+"en": "Kholavecha Shridhara",
+"iast": "Kholāvecā Śrīdhara",
+"ru": "Кхолавеча Шридхара",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "kilambika",
+"en": "Kilambika-Devi",
+"iast": "Kilambikā-Devī",
+"ru": "Киламбика-деви",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "kirtanananda-swami",
+"en": "Kirtanananda Swami Maharaja",
+"iast": "Kīrtanānanda Svāmī Mahārāja",
+"ru": "Киртанананда Свами Махарадж",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "kirtida",
+"en": "Kirtida-Devi",
+"iast": "Kīrtidā-Devī",
+"ru": "Киртида-деви",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "kirtiraja-das",
+"en": "Kirtiraja Das",
+"iast": null,
+"ru": "Киртираджа дас",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "kratu-das",
+"en": "Kratu Das",
+"iast": "Kratu Dāsa",
+"ru": "Крату Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "kripacharya",
+"en": "Kripacharya",
+"iast": "Kṛpācārya",
+"ru": "Крипачарья",
+"dataset": "Махабхарата"
+},
+{
+"id": "kripamoya-das",
+"en": "Kripamoya Das",
+"iast": "Kṛpāmaya Dāsa",
+"ru": "Крипамоя Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "krishna-flute",
+"en": "Phleyta Gospoda Krishny",
+"iast": "Vaṁśī",
+"ru": "Флейта Господа Кришны",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "krishnadas-rr",
+"en": "Krishnadas",
+"iast": "Kṛṣṇadāsa",
+"ru": "Кришнадас",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "krishnadasa-brahmachari",
+"en": "Krishnadas Brahmachari",
+"iast": "Kṛṣṇadāsa Brahmacārī",
+"ru": "Кришнадас Брахмачари",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "krishnadasa-kaviraja",
+"en": "Krishnadasa Kaviraja Goswami",
+"iast": "Kṛṣṇadāsa Kavirāja Gosvāmī",
+"ru": "Кришнадас Кавираджа Госвами",
+"dataset": "Ядро"
+},
+{
+"id": "krishnananda-kv",
+"en": "Krishnananda",
+"iast": "Kṛṣṇānanda",
+"ru": "Кришнананда",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "krishnananda-puri",
+"en": "Krishnananda",
+"iast": "Kṛṣṇānanda",
+"ru": "Кришнананда",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "kritavarma",
+"en": "Kritavarma",
+"iast": "Kṛtavarmā",
+"ru": "Критаварма",
+"dataset": "Махабхарата"
+},
+{
+"id": "krsna-ksetra-swami",
+"en": "Krsna Ksetra Swami Maharaja",
+"iast": "Kṛṣṇa Kṣetra Svāmī Mahārāja",
+"ru": "Кришна Кшетра Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "kshirodakashayi-vishnu",
+"en": "Kshirodakashayi Vishnu",
+"iast": "Kṣīrodakaśāyī Viṣṇu",
+"ru": "Кширодакашайи Вишну",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "kubja",
+"en": "Kubja",
+"iast": "Kubjā",
+"ru": "Кубджа",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "kulaka",
+"en": "Brahman Kulaka",
+"iast": "Brāhmaṇa Kulaka",
+"ru": "брахман Кулака",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "kulashekhara",
+"en": null,
+"iast": null,
+"ru": "Махараджа Кулашекхара",
+"dataset": "Гаудия-вайшнавы"
+},
+{
+"id": "kumbhakarna",
+"en": "Kumbhakarna",
+"iast": "Kumbhakarṇa",
+"ru": "Кумбхакарна",
+"dataset": "Рамаяна"
+},
+{
+"id": "kumuda",
+"en": "Kumuda",
+"iast": "Kumuda",
+"ru": "Кумуда",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "kumudananda-pandit",
+"en": "Kumudananda Pandit",
+"iast": "Kumudānanda Paṇḍita",
+"ru": "Кумудананда Пандит",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "kundalata",
+"en": "Kundalata",
+"iast": "Kundalatā",
+"ru": "Кундалата Деви",
+"dataset": "Враджа-лила · Кришна Лила"
+},
+{
+"id": "kunti",
+"en": "Kunti",
+"iast": "Kuntī",
+"ru": "Кунти",
+"dataset": "Ядро"
+},
+{
+"id": "kurma-das",
+"en": "Kurma Das",
+"iast": "Kūrma Dāsa",
+"ru": "Курма дас",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "kusha",
+"en": "Kusha",
+"iast": "Kuśa",
+"ru": "Куша",
+"dataset": "Рамаяна"
+},
+{
+"id": "kusumashava",
+"en": "Kusumashava",
+"iast": "Kusumāśava",
+"ru": "Кусумашава",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "kuvera",
+"en": "Kuvera",
+"iast": "Kuvera",
+"ru": "Кувера",
+"dataset": "Ядро"
+},
+{
+"id": "kuvera-pandit",
+"en": "Kuvera Pandit",
+"iast": "Kuvera Paṇḍita",
+"ru": "Кувера Пандит",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "lakshmana",
+"en": "Lakshmana",
+"iast": "Lakṣmaṇa",
+"ru": "Лакшмана",
+"dataset": "Рамаяна"
+},
+{
+"id": "lakshmi",
+"en": "Lakshmi",
+"iast": "Lakṣmī",
+"ru": "Лакшми",
+"dataset": "Ядро"
+},
+{
+"id": "lakshminatha-pandit",
+"en": "Lakshminatha Pandit",
+"iast": "Lakṣmīnātha Paṇḍita",
+"ru": "Лакшминатха Пандит",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "lakshmipati-tirtha",
+"en": "Lakshmipati Tirtha",
+"iast": "Lakṣmīpati Tīrtha",
+"ru": "Лакшмипати Тиртха",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "lakshmipriya",
+"en": "Lakshmipriya",
+"iast": "Lakṣmīpriyā",
+"ru": "Лакшмиприя",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "lalita",
+"en": "Lalita-Gopi",
+"iast": "Lalitā-Gopī",
+"ru": "Лалита-гопи",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "lava",
+"en": "Lava",
+"iast": "Lava",
+"ru": "Лава",
+"dataset": "Рамаяна"
+},
+{
+"id": "lavanga-gopa",
+"en": "Lavanga",
+"iast": "Lavaṅga",
+"ru": "Лаванга",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "lavanga-manjari",
+"en": "Lavanga/rati-Manjari I Sanatana Kumar",
+"iast": "Lavaṅga-mañjarī / Rati-mañjarī",
+"ru": "Лаванга-манджари",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "lila-manjari",
+"en": "Lila-Manjari",
+"iast": "Līlā-Mañjarī",
+"ru": "Лила-манджари",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "lochana-dasa-thakura",
+"en": "Lochana dasa Thakura",
+"iast": "Locana Dāsa Ṭhākura",
+"ru": "Лочана дас Тхакур",
+"dataset": "Ядро"
+},
+{
+"id": "lokanatha-goswami",
+"en": "Lokanatha Gosvami",
+"iast": "Lokanātha Gosvāmī",
+"ru": "Локанатха Госвами",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "lokanatha-natha",
+"en": "Lokanatha",
+"iast": "Lokanātha",
+"ru": "Локанатха",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "madan-gopal-das",
+"en": "Madan Gopal Das",
+"iast": "Madana Gopāla Dāsa",
+"ru": "Мадан Гопал Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "madana-mohana-das",
+"en": "Madana-mohana Das",
+"iast": "Madana-Mohana Dāsa",
+"ru": "Мадана-Мохана Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "madhava-ghosh",
+"en": "Madhava Ghosh",
+"iast": "Mādhava Ghoṣa",
+"ru": "Мадхава Гхош",
+"dataset": "Гауранга Лила"
+},
+{
+"id": "madhava-jv",
+"en": "Madhava",
+"iast": "Mādhava",
+"ru": "Мадхава",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "madhava-mishra",
+"en": "Madhava Mishra",
+"iast": "Mādhava Miśra",
+"ru": "Мадхава Мишра",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "madhava-tirtha",
+"en": "Madhava Tirtha",
+"iast": "Mādhava Tīrtha",
+"ru": "Мадхава Тиртха",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "madhavi-devi",
+"en": null,
+"iast": null,
+"ru": "Мадхави Деви",
+"dataset": null
+},
+{
+"id": "madhavi-gopi",
+"en": "Madhavi-Gopi",
+"iast": "Mādhavī-Gopī",
+"ru": "Мадхави-гопи",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "madhu-pandita",
+"en": "Madhu Pandita",
+"iast": "Madhu Paṇḍita",
+"ru": "Мадху Пандит",
+"dataset": "Гаудия-вайшнавы"
+},
+{
+"id": "madhu-sevita-das",
+"en": "Madhu Sevita Das",
+"iast": "Madhu Sevita Dāsa",
+"ru": "Мадху Севита Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "madhudvisa-swami",
+"en": "Madhudvisa Swami",
+"iast": "Madhudviṣa Svāmī",
+"ru": "Мадхудвиша Свами",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "madhukantha",
+"en": "Madhukantha",
+"iast": "Madhukaṇṭha",
+"ru": "Мадхукантха",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "madhumangala",
+"en": "Madhumangala",
+"iast": "Madhumaṅgala",
+"ru": "Мадхумангала",
+"dataset": "Ядро"
+},
+{
+"id": "madhumati",
+"en": "Madhumati-Devi",
+"iast": "Madhumatī-Devī",
+"ru": "Мадхумати-деви",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "madhurekshana",
+"en": "Madhurekshana-Gopi",
+"iast": "Madhurekṣaṇā-Gopī",
+"ru": "Мадхурекшана-гопи",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "madhusudana-das-babaji",
+"en": "Madhusudana Das Babaji",
+"iast": null,
+"ru": "Мадхусудана дас Бабаджи",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "madhuvrata",
+"en": "Madhuvrata",
+"iast": "Madhuvrata",
+"ru": "Мадхуврата",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "madhva",
+"en": "Madhvacharya",
+"iast": "Madhvācārya",
+"ru": "Мадхвачарья",
+"dataset": "Ядро"
+},
+{
+"id": "madri",
+"en": "Madri",
+"iast": "Mādrī",
+"ru": "Мадри",
+"dataset": "Махабхарата"
+},
+{
+"id": "maha-vishnu",
+"en": "Maha-Vishnu",
+"iast": "Mahā-Viṣṇu",
+"ru": "Маха-Вишну",
+"dataset": "Аватары"
+},
+{
+"id": "mahabahu",
+"en": "Mahabahu",
+"iast": "Mahābāhu",
+"ru": "Махабаху",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "mahabala",
+"en": "Mahabala",
+"iast": "Mahābala",
+"ru": "Махабала",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "mahadyuti-swami",
+"en": "Mahadyuti Swami Maharaja",
+"iast": "Mahādyuti Svāmī Mahārāja",
+"ru": "Махадюти Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "mahaman-das",
+"en": "Mahaman Das",
+"iast": "Mahāmana Dāsa",
+"ru": "Махаман Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "mahanidhi",
+"en": "Mahanidhi",
+"iast": "Mahānidhi",
+"ru": "Маханидхи",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "mahaprabhu-swami",
+"en": "Mahaprabhu Swami Maharaja",
+"iast": "Mahāprabhu Svāmī Mahārāja",
+"ru": "Махапрабху Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "mahatma-das",
+"en": "Mahatma Das",
+"iast": "Mahātmā Dāsa",
+"ru": "Махатма Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "mahavisnu-swami",
+"en": "Mahavisnu Swami Maharaja",
+"iast": "Mahāviṣṇu Svāmī Mahārāja",
+"ru": "Махависну Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "mahesha-pandit",
+"en": "Mahesha Pandit",
+"iast": "Maheśa Paṇḍita",
+"ru": "Махеша Пандит",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "maitreya",
+"en": "Maitreya",
+"iast": "Maitreya",
+"ru": "Майтрея",
+"dataset": "Ядро"
+},
+{
+"id": "makaradhvaja",
+"en": "Makaradhvaja",
+"iast": "Makaradhvaja",
+"ru": "Макарадхваджа",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "makaradhvajakara",
+"en": "Makaradhvajakara",
+"iast": "Makaradhvajākara",
+"ru": "Макарадхваджакара",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "maladhara",
+"en": "Maladhara",
+"iast": "Mālādhara",
+"ru": "Маладхара",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "malati-dasi",
+"en": "Malati Devi Dasi",
+"iast": "Mālatī Devī Dāsī",
+"ru": "Малати даси",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "malini-devi",
+"en": "Malini-Devi",
+"iast": "Mālinī-Devī",
+"ru": "Малини-деви",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "malli-devi",
+"en": "Malli-Devi",
+"iast": "Mallī-Devī",
+"ru": "Малли-деви",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "mandakini-devi-dasi",
+"en": "Mandakini Devi Dasi",
+"iast": null,
+"ru": "Мандакини деви даси",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "mandodari",
+"en": "Mandodari",
+"iast": "Mandodarī",
+"ru": "Мандодари",
+"dataset": "Рамаяна"
+},
+{
+"id": "mani-bandha-das",
+"en": "Mani Bandha Das",
+"iast": "Maṇi Bandha Dāsa",
+"ru": "Мани Бандха Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "manjulali-manjari",
+"en": "Manjulali-Manjari",
+"iast": "Mañjulālī-Mañjarī",
+"ru": "Манджулали-манджари",
+"dataset": "Кришна Лила"
+},
+{
+"id": "manohar-das-babaji",
+"en": "Manohar Das Babaji",
+"iast": null,
+"ru": "Манохар дас Бабаджи",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "manohara",
+"en": "Manohara-Gopi",
+"iast": "Manoharā-Gopī",
+"ru": "Манохара-гопи",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "manonatha-das",
+"en": "Manonatha Das",
+"iast": "Manonātha Dāsa",
+"ru": "Манонатха Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "maricha",
+"en": "Maricha",
+"iast": "Mārīca",
+"ru": "Маричи",
+"dataset": "Рамаяна"
+},
+{
+"id": "markandeya",
+"en": null,
+"iast": null,
+"ru": "Маркандея",
+"dataset": "Ядро"
+},
+{
+"id": "matsya-avatara-das",
+"en": "Matsya Avatara Das",
+"iast": "Matsya Avatāra Dāsa",
+"ru": "Матся Аватара Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "medhavi-das",
+"en": "Medhavi Das",
+"iast": "Medhāvī Dāsa",
+"ru": "Медхави Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "mohini",
+"en": "Mohini",
+"iast": "Mohinī",
+"ru": "Мохини",
+"dataset": "Ядро"
+},
+{
+"id": "mukhara-devi",
+"en": "Mukhara",
+"iast": "Mukharā",
+"ru": "Мукхара Деви",
+"dataset": "Враджа-лила · Кришна Лила"
+},
+{
+"id": "mukunda-dasa-shrikhanda",
+"en": "Mukunda Das",
+"iast": "Mukunda Dāsa",
+"ru": "Мукунда дас",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "mukunda-datta",
+"en": "Mukunda Datta",
+"iast": "Mukunda Datta",
+"ru": "Мукунда Датта",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "mukunda-goswami",
+"en": "Mukunda Goswami Maharaja",
+"iast": "Mukunda Gosvāmī Mahārāja",
+"ru": "Мукунда Госвами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "mulaprakriti-devi-dasi",
+"en": "Mulaprakriti Devi Dasi",
+"iast": "Mūlaprakṛti Devī Dāsī",
+"ru": "Мулапракрити Деви Даси",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "murari-gupta",
+"en": "Murari Gupta",
+"iast": "Murāri Gupta",
+"ru": "Мурари Гупта",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "murari-mohan-das-babaji",
+"en": "Murari Mohan Das Babaji",
+"iast": null,
+"ru": "Мурари Мохан дас Бабаджи",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "nagara-purushottama",
+"en": "Nagara Purushottama",
+"iast": "Nāgara Puruṣottama",
+"ru": "Нагара Пурушоттама",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "nakula",
+"en": "Nakula",
+"iast": "Nakula",
+"ru": "Накула",
+"dataset": "Ядро"
+},
+{
+"id": "nakula-brahmachari",
+"en": "Nakula Brahmachari",
+"iast": "Nakula Brahmacārī",
+"ru": "Накула Брахмачари",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "nala-vanara",
+"en": "Nala",
+"iast": "Nala",
+"ru": "Нала",
+"dataset": "Рамаяна"
+},
+{
+"id": "nanda",
+"en": "Nanda Maharaja",
+"iast": "Nanda Mahārāja",
+"ru": "Нанда Махарадж",
+"dataset": "Ядро"
+},
+{
+"id": "nandai",
+"en": "Nanday",
+"iast": "Nandāi",
+"ru": "Нандай",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "nandi",
+"en": "Nandi",
+"iast": "Nandī",
+"ru": "Нанди",
+"dataset": "Полубоги · Пураны"
+},
+{
+"id": "nandimukhi",
+"en": "Nandimukhi-Devi",
+"iast": "Nandīmukhī-Devī",
+"ru": "Нандимукхи-деви",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "nandini",
+"en": "Nandini",
+"iast": "Nandinī",
+"ru": "Нандини",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "nara-narayana",
+"en": "Nara-Narayana",
+"iast": "Nara-Nārāyaṇa",
+"ru": "Нара-Нараяна",
+"dataset": "Ядро"
+},
+{
+"id": "narada",
+"en": "Narada Muni",
+"iast": "Nārada Muni",
+"ru": "Нарада Муни",
+"dataset": "Ядро"
+},
+{
+"id": "narahari-chakravarti",
+"en": "Narahari Chakravarti",
+"iast": "Narahari Cakravartī",
+"ru": "Нарахари Чакраварти Тхакур",
+"dataset": "Гаудия-вайшнавы"
+},
+{
+"id": "narahari-tirtha",
+"en": "Narahari Tirtha",
+"iast": "Narahari Tīrtha",
+"ru": "Нарахари Тиртха",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "narayan-bhattacharya-das-babaji",
+"en": "Narayan Bhattacharya Das Babaji",
+"iast": null,
+"ru": "Нараян Бхаттачарья дас Бабаджи",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "narayana",
+"en": "Narayana",
+"iast": "Nārāyaṇa",
+"ru": "Нараяна",
+"dataset": "Ядро"
+},
+{
+"id": "narayana-bhatta-goswami",
+"en": "Narayana Bhatta Goswami",
+"iast": "Nārāyaṇa Bhaṭṭa Gosvāmī",
+"ru": "Нараяна Бхатта Госвами",
+"dataset": "Гаудия-вайшнавы"
+},
+{
+"id": "narayana-vachaspati",
+"en": "Narayana Vachaspati",
+"iast": "Nārāyaṇa Vācaspati",
+"ru": "Нараяна Вачаспати",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "narayani-devi",
+"en": "Narayani-Devi",
+"iast": "Nārāyaṇī-Devī",
+"ru": "Нараяни-деви",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "narayani-devi-dasi",
+"en": "Narayani Devi Dasi",
+"iast": "Nārāyaṇī Devī Dāsī",
+"ru": "Нараяни Деви Даси",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "narottama-dasa-thakura",
+"en": "Narottama dasa Thakura",
+"iast": "Narottama dāsa Ṭhākura",
+"ru": "Нароттама дас Тхакур",
+"dataset": "Ядро"
+},
+{
+"id": "nava-kishor-das-babaji",
+"en": "Nava Kishor Das Babaji",
+"iast": null,
+"ru": "Нава Кишор дас Бабаджи",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "navayogendra-swami",
+"en": "Navayogendra Swami Maharaja",
+"iast": "Navayogendra Svāmī Mahārāja",
+"ru": "Наваёгендра Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "nilakantha-goswami",
+"en": "Nilakantha Goswami",
+"iast": "Nīlakaṇṭha Gosvāmī",
+"ru": "Нилакантха Госвами",
+"dataset": null
+},
+{
+"id": "nilambara-chakravarti",
+"en": "Nilambara Chakravarti",
+"iast": "Nīlāmbara Cakravartī",
+"ru": "Ниламбара Чакраварти",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "nimbarkacharya",
+"en": "Nimbarkacharya",
+"iast": "Nimbārkācārya",
+"ru": "Нимбаркачарья",
+"dataset": "Гаудия-вайшнавы"
+},
+{
+"id": "nine-jayantas",
+"en": "Nine Jayantas",
+"iast": "Nava Jayanta",
+"ru": "Девять Джаянт",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "nine-treasures-kuvera",
+"en": "Nine Treasures of Kuvera",
+"iast": "Nava-nidhi",
+"ru": "Девять сокровищ Куверы",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "niranjana-swami",
+"en": "Niranjana Swami Maharaja",
+"iast": "Nirañjana Svāmī Mahārāja",
+"ru": "Ниранджана Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "nityananda",
+"en": "Nityananda Prabhu",
+"iast": "Nityānanda Prabhu",
+"ru": "Нитьянанда Прабху",
+"dataset": "Ядро"
+},
+{
+"id": "nrisimha",
+"en": "Nrisimha",
+"iast": "Nṛsiṁha",
+"ru": "Нрисимха",
+"dataset": "Ядро"
+},
+{
+"id": "nrisimha-tirtha",
+"en": "Nrisimha Tirtha",
+"iast": "Nṛsiṁha Tīrtha",
+"ru": "Нрисимха Тиртха",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "nrisimhananda-tirtha",
+"en": "Nrisimhananda Tirtha",
+"iast": "Nṛsiṁhānanda Tīrtha",
+"ru": "Нрисимхананда Тиртха",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "om-tat-sat-das",
+"en": "Om Tat Sat Das",
+"iast": null,
+"ru": "Ом Тат Сат дас",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "padmanabha-tirtha",
+"en": "Padmanabha Tirtha",
+"iast": "Padmanābha Tīrtha",
+"ru": "Падманабха Тиртха",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "padmavati",
+"en": "Padmavati",
+"iast": "Padmāvatī",
+"ru": "Падмавати",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "pali-devi",
+"en": "Pali-Devi",
+"iast": "Pālī-Devī",
+"ru": "Пали-деви",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "pandu",
+"en": "Maharaja Pandu",
+"iast": "Mahārāja Pāṇḍu",
+"ru": "Махараджа Панду",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "pankajanghri-das",
+"en": "Pankajanghri Das",
+"iast": "Paṅkajāṅghri Dāsa",
+"ru": "Панкаджангхри дас",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "paramananda-puri",
+"en": "Paramananda Puri",
+"iast": "Paramānanda Purī",
+"ru": "Парамананда Пури",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "parameshvara-dasa",
+"en": "Parameshvara Das",
+"iast": "Parameśvara Dāsa",
+"ru": "Парамешвара дас",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "parameshvara-modaka",
+"en": "Paramesvara Modaka",
+"iast": null,
+"ru": "Парамешвара Модака",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "parananda-gupta",
+"en": "Paramananda Gupta",
+"iast": "Paramānanda Gupta",
+"ru": "Парамананда Гупта",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "parashara-muni",
+"en": null,
+"iast": null,
+"ru": "Парашара Муни",
+"dataset": "Ядро"
+},
+{
+"id": "parashurama",
+"en": "Parashurama",
+"iast": "Paraśurāma",
+"ru": "Парашурама",
+"dataset": "Ядро"
+},
+{
+"id": "pariksit",
+"en": "Pariksit Maharaja",
+"iast": "Parīkṣit",
+"ru": "Махараджа Парикшит",
+"dataset": "Ядро"
+},
+{
+"id": "parjanya",
+"en": "Parjanya",
+"iast": "Parjanya",
+"ru": "Парджанья",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "partha-sarathi-das-goswami",
+"en": "Partha Sarathi Das Goswami Maharaja",
+"iast": "Pārtha Sārathi Dāsa Gosvāmī Mahārāja",
+"ru": "Партха Саратхи Дас Госвами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "parvata-muni",
+"en": "Parvata Muni",
+"iast": "Parvata Muni",
+"ru": "Парвата Муни",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "parvati",
+"en": "Parvati",
+"iast": "Pārvatī",
+"ru": "Парвати",
+"dataset": "Полубоги · Пураны"
+},
+{
+"id": "patita-pavana-das",
+"en": "Patita Pavana Das",
+"iast": "Patita Pāvana Dāsa",
+"ru": "Патита Павана Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "patraka",
+"en": "Patraka",
+"iast": "Patraka",
+"ru": "Патрака",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "paurnamasi",
+"en": "Paurnamasi",
+"iast": "Paurṇamāsī",
+"ru": "Паурнамаси",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "payoda",
+"en": "Payoda",
+"iast": "Payoda",
+"ru": "Пайода",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "pishima-devi",
+"en": "Pishima Devi",
+"iast": null,
+"ru": "Пишима Деви",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "pitambara",
+"en": "Pitambara",
+"iast": "Pītāmbara",
+"ru": "Питамбара",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "prabala",
+"en": "Prabala",
+"iast": "Prabala",
+"ru": "Прабала",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "prabhavishnu-swami",
+"en": "Prabhavishnu Swami",
+"iast": null,
+"ru": "Прабхавишну Свами",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "prabhupada",
+"en": "A.C. Bhaktivedanta Swami Prabhupada",
+"iast": "A.C. Bhaktivedānta Svāmī Prabhupāda",
+"ru": "Его Божественная Милость Абхай Чаранаравинда Бхактиведанта Свами Шрила Прабхупада, Ачарья-основатель Международного общества сознания Кришны, ИСККОН",
+"dataset": "Ядро"
+},
+{
+"id": "prabodhananda-saraswati-swami",
+"en": "Prabodhananda Saraswati Swami Maharaja",
+"iast": "Prabodhānanda Sarasvatī Svāmī Mahārāja",
+"ru": "Прабодхананда Сарасвати Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "pradyumna",
+"en": "Pradyumna",
+"iast": "Pradyumna",
+"ru": "Прадьюмна",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "pradyumna-mishra",
+"en": "Pradyumna Mishra",
+"iast": "Pradyumna Miśra",
+"ru": "Прадьюмна Мишра",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "prahlada",
+"en": "Prahlada Maharaja",
+"iast": "Prahlāda Mahārāja",
+"ru": "Прахлада Махарадж",
+"dataset": "Ядро"
+},
+{
+"id": "prahladananda-swami",
+"en": "Prahladananda Swami Maharaja",
+"iast": "Prahlādānanda Svāmī Mahārāja",
+"ru": "Прахладананда Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "pran-krishna-das-babaji",
+"en": "Pran Krishna Das Babaji",
+"iast": null,
+"ru": "Пран Кришна дас Бабаджи",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "prataparudra",
+"en": "Maharaja Prataparudra",
+"iast": "Mahārāja Pratāparudra",
+"ru": "Махараджа Пратапарудра",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "prema-manjari",
+"en": "Prema-Manjari",
+"iast": "Prema-Mañjarī",
+"ru": "Према-манджари",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "prithu",
+"en": "Prithu",
+"iast": "Pṛthu",
+"ru": "Притху",
+"dataset": "Ядро"
+},
+{
+"id": "pundarika-vidyanidhi",
+"en": "Pundarika Vidyanidhi",
+"iast": "Puṇḍarīka Vidyānidhi",
+"ru": "Пундарика Видьянидхи",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "pundarikaksha",
+"en": "Pundarikaksha",
+"iast": "Puṇḍarīkākṣa",
+"ru": "Пундарикакша",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "purandara-acharya",
+"en": "Purandara",
+"iast": "Purandara",
+"ru": "Пурандара",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "purnacandra-goswami",
+"en": "Purnacandra Goswami",
+"iast": null,
+"ru": "Пурначандра дас Госвами Махарадж",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "purushatraya-swami",
+"en": "Purushatraya Swami Maharaja",
+"iast": "Puruṣatraya Svāmī Mahārāja",
+"ru": "Пурушатрая Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "purushottama-dasa",
+"en": "Purushottama Das",
+"iast": "Puruṣottama Dāsa",
+"ru": "Пурушоттама дас",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "purushottama-tirtha",
+"en": "Purushottama Tirtha",
+"iast": "Puruṣottama Tīrtha",
+"ru": "Пурушоттама Тиртха",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "putana",
+"en": "Putana",
+"iast": "Pūtanā",
+"ru": "Путана",
+"dataset": "Ядро"
+},
+{
+"id": "radha-govinda-das",
+"en": "Radha Govinda Das",
+"iast": "Rādhā Govinda Dāsa",
+"ru": "Радха Говинда Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "radha-govinda-swami",
+"en": "Radha Govinda Swami Maharaja",
+"iast": "Rādhā Govinda Svāmī Mahārāja",
+"ru": "Радха Говинда Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "radha-krishna-das",
+"en": "Radha Krishna Das",
+"iast": "Rādhā Kṛṣṇa Dāsa",
+"ru": "Радха Кришна Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "radha-ramana",
+"en": "Sri Sri Radha-ramana",
+"iast": "Śrī Śrī Rādhā-ramaṇa",
+"ru": "Шри Шри Радха-Раман",
+"dataset": "Гаудия-вайшнавы"
+},
+{
+"id": "radhacaran-das",
+"en": "Radhacaran Das",
+"iast": "Rādhācaraṇa Dāsa",
+"ru": "Радхачаран Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "radhanath-swami",
+"en": "Radhanath Swami Maharaja",
+"iast": "Rādhānātha Svāmī Mahārāja",
+"ru": "Радханатх Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "radharani-de",
+"en": "Radharani Devi",
+"iast": "Rādhārāṇī Devī",
+"ru": "Радхарани Деви",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "raga-manjari",
+"en": "Raga-Manjari",
+"iast": "Rāgā-Mañjarī",
+"ru": "Рага-манджари",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "raghava-goswami",
+"en": "Raghava Gosvami",
+"iast": "Rāghava Gosvāmī",
+"ru": "Рагхава Госвами",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "raghava-pandit",
+"en": "Raghava Pandit",
+"iast": "Rāghava Paṇḍita",
+"ru": "Рагхава Пандит",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "raghava-puri",
+"en": "Raghava",
+"iast": "Rāghava",
+"ru": "Рагхава",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "raghu-mishra",
+"en": "Raghu Mishra",
+"iast": "Raghu Miśra",
+"ru": "Рагху Мишра",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "raghunandana-thakura",
+"en": "Raghunandana Thakur",
+"iast": "Raghunandana Ṭhākura",
+"ru": "Рагхунандана Тхакур",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "raghunatha-bhatta-goswami",
+"en": "Raghunatha Bhatta Goswami",
+"iast": "Raghunātha Bhaṭṭa Gosvāmī",
+"ru": "Рагхунатха Бхатта Госвами",
+"dataset": "Ядро"
+},
+{
+"id": "raghunatha-dvija",
+"en": "Raghunatha Dvija",
+"iast": "Raghunātha Dvija",
+"ru": "Рагхунатха Двиджа",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "raghunatha-puri",
+"en": "Raghunatha",
+"iast": "Raghunātha",
+"ru": "Рагхунатха",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "rajani-de",
+"en": "Rajani Devi",
+"iast": "Rajanī Devī",
+"ru": "Раджани Деви",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "rajendra-tirtha",
+"en": "Rajendra Tirtha",
+"iast": "Rājendra Tīrtha",
+"ru": "Раджендра Тиртха",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "raktaka",
+"en": "Raktaka",
+"iast": "Raktaka",
+"ru": "Рактака",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "rama",
+"en": "Ramachandra",
+"iast": "Rāmacandra",
+"ru": "Рамачандра",
+"dataset": "Ядро"
+},
+{
+"id": "rama-dasa",
+"en": "Rama Das",
+"iast": "Rāma Dāsa",
+"ru": "Рама дас",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "rama-govinda-swami",
+"en": "Rama Govinda Swami Maharaja",
+"iast": "Rāma Govinda Svāmī Mahārāja",
+"ru": "Рама Говинда Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "rama-pandit",
+"en": "Rama Pandit",
+"iast": "Rāma Paṇḍita",
+"ru": "Рама Пандит",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "rama-tirtha",
+"en": "Rama Tirtha",
+"iast": "Rāma Tīrtha",
+"ru": "Рама Тиртха",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "ramachandra-kaviraja",
+"en": "Ramachandra Kaviraja",
+"iast": "Rāmacandra Kavirāja",
+"ru": "Рамачандра Кавираджа",
+"dataset": "Гаудия-вайшнавы"
+},
+{
+"id": "ramachandra-puri",
+"en": "Ramachandra Puri",
+"iast": "Rāmacandra Purī",
+"ru": "Рамачандра Пури",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "ramadasa-abhirama",
+"en": "Ramadasa Abhirama",
+"iast": "Rāmadāsa Abhirāma",
+"ru": "Рамадаса Абхирама",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "ramai",
+"en": "Ramay",
+"iast": "Rāmāi",
+"ru": "Рамай",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "ramananda-vasu",
+"en": "Ramananda Vasu",
+"iast": "Rāmānanda Vasu",
+"ru": "Рамананда Васу",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "ramanatha-natha",
+"en": "Ramanatha",
+"iast": "Rāmanātha",
+"ru": "Раманатха",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "ramanujacharya",
+"en": "Ramanujacharya",
+"iast": "Rāmānujācārya",
+"ru": "Рамануджачарья",
+"dataset": "Гаудия-вайшнавы"
+},
+{
+"id": "ramesvara-swami",
+"en": "Ramesvara Swami Maharaja",
+"iast": "Rāmeśvara Svāmī Mahārāja",
+"ru": "Рамешвара Свами Махарадж",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "rangadevi",
+"en": "Rangadevi-Gopi",
+"iast": "Raṅgadevī-Gopī",
+"ru": "Рангадеви-гопи",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "rasa-manjari",
+"en": "Rasa/rati-Manjari",
+"iast": "Rāsa-mañjarī / Rati-mañjarī",
+"ru": "Раса-манджари",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "rasikananda",
+"en": "Rasikananda Prabhu",
+"iast": "Rasikānanda",
+"ru": "Расикананда Прабху",
+"dataset": "Гаудия-вайшнавы"
+},
+{
+"id": "ratnabahu",
+"en": "Ratnabahu",
+"iast": "Ratnabāhu",
+"ru": "Ратнабаху",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "ratnakara-pandit",
+"en": "Ratnakara Pandit",
+"iast": "Ratnākara Paṇḍita",
+"ru": "Ратнакара Пандит",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "ratnarekha",
+"en": "Ratnarekha-Gopi",
+"iast": "Ratnarekhā-Gopī",
+"ru": "Ратнарекха-гопи",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "ratnavali-devi",
+"en": "Ratnavali-Devi",
+"iast": "Ratnāvalī-Devī",
+"ru": "Ратнавали-деви",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "ratnavati-devi",
+"en": "Ratnavati-Devi",
+"iast": "Ratnāvatī-Devī",
+"ru": "Ратнавати-деви",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "ravana",
+"en": "Ravana",
+"iast": "Rāvaṇa",
+"ru": "Равана",
+"dataset": "Ядро"
+},
+{
+"id": "ravindra-svarupa-das",
+"en": "Ravindra Svarupa Das",
+"iast": "Raviīndra Svarūpa Dāsa",
+"ru": "Равиндра Сварупа Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "rayarama-das",
+"en": "Rayarama Das",
+"iast": "Rāyarāma Dāsa",
+"ru": "Раярама дас",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "revati",
+"en": "Revati-Devi",
+"iast": "Revatī-Devī",
+"ru": "Ревати-деви",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "revati-raman-das",
+"en": "Revati Raman Das",
+"iast": "Revatī Ramaṇa Dāsa",
+"ru": "Ревати Раман Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "rishabha",
+"en": "Rishabhadeva",
+"iast": "Ṛṣabhadeva",
+"ru": "Ришабхадева",
+"dataset": "Ядро"
+},
+{
+"id": "rohini",
+"en": "Rohini",
+"iast": "Rohiṇī",
+"ru": "Рохини",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "romapada-swami",
+"en": "Romapada Swami Maharaja",
+"iast": "Romapāda Svāmī Mahārāja",
+"ru": "Ромапада Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "rtadhvaja-swami",
+"en": "Rtadhvaja Swami Maharaja",
+"iast": "Ṛtadhvaja Svāmī Mahārāja",
+"ru": "Ртадхваджа Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "rudra-pandit",
+"en": "Rudra Pandit",
+"iast": "Rudra Paṇḍita",
+"ru": "Рудра Пандит",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "rukmini",
+"en": "Rukmini",
+"iast": "Rukmiṇī",
+"ru": "Рукмини",
+"dataset": "Ядро"
+},
+{
+"id": "rupa-goswami",
+"en": "Rupa Goswami",
+"iast": "Rūpa Gosvāmī",
+"ru": "Рупа Госвами",
+"dataset": "Ядро"
+},
+{
+"id": "rupa-manjari",
+"en": "Rupa-Manjari",
+"iast": "Rūpa-Mañjarī",
+"ru": "Рупа-манджари",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "rupanuga-das",
+"en": "Rupanuga Das",
+"iast": "Rūpānuga Dāsa",
+"ru": "Рупануга дас",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "sadashiva-kaviraja",
+"en": "Sadashiva Kaviraja",
+"iast": "Sadāśiva Kavirāja",
+"ru": "Садашива Кавираджа",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "sahadeva",
+"en": "Sahadeva",
+"iast": "Sahadeva",
+"ru": "Сахадева",
+"dataset": "Ядро"
+},
+{
+"id": "sakhi-of-radharani",
+"en": "Sakhis of Radharani",
+"iast": "Sakhī",
+"ru": "Сакхи Радхарани",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "samik-rsi-das",
+"en": "Samik Rsi Das",
+"iast": "Śamīka Ṛṣi Dāsa",
+"ru": "Шамика Риши Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "sampati",
+"en": "Sampati",
+"iast": "Sampāti",
+"ru": "Сампати",
+"dataset": "Рамаяна"
+},
+{
+"id": "sanat-kumara",
+"en": "Sanat-kumara",
+"iast": "Sanat-kumāra",
+"ru": "Санат-кумар",
+"dataset": "Ядро"
+},
+{
+"id": "sanatana-goswami",
+"en": "Sanatana Goswami",
+"iast": "Sanātana Gosvāmī",
+"ru": "Санатана Госвами",
+"dataset": "Ядро"
+},
+{
+"id": "sanatana-mishra",
+"en": "Sanatana Mishra",
+"iast": "Sanātana Miśra",
+"ru": "Санатана Мишра",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "sandipani",
+"en": "Sandipani Muni",
+"iast": "Sāndīpani Muni",
+"ru": "Сандипани Муни",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "sanjaya",
+"en": "Sanjaya",
+"iast": "Sañjaya",
+"ru": "Санджая",
+"dataset": "Ядро"
+},
+{
+"id": "sankarsana-das",
+"en": "Sankarsana Das",
+"iast": "Saṅkarṣaṇa Dāsa",
+"ru": "Санкаршана Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "sankarshana",
+"en": "Sankarshana",
+"iast": "Saṅkarṣaṇa",
+"ru": "Санкаршана",
+"dataset": "Аватары"
+},
+{
+"id": "sarvabhauma-bhattacharya",
+"en": "Sarvabhauma Bhattacharya",
+"iast": "Sārvabhauma Bhaṭṭācārya",
+"ru": "Сарвабхаума Бхаттачарья",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "satrajit",
+"en": "Maharaja Satrajit",
+"iast": "Mahārāja Satrājit",
+"ru": "Махараджа Сатраджит",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "satsvarupa-das-goswami",
+"en": "Satsvarupa Das Goswami Maharaja",
+"iast": "Satsvarūpa Dāsa Gosvāmī Mahārāja",
+"ru": "Сатсварупа Дас Госвами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "satyabhama",
+"en": "Satyabhama",
+"iast": "Satyabhāmā",
+"ru": "Сатьябхама",
+"dataset": "Ядро"
+},
+{
+"id": "satyadeva-das",
+"en": "Satyadeva Das",
+"iast": "Satyadeva Dāsa",
+"ru": "Сатядева Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "satyaki",
+"en": "Satyaki",
+"iast": "Sātyaki",
+"ru": "Сатьяки",
+"dataset": "Махабхарата"
+},
+{
+"id": "satyananda-bharati",
+"en": "Satyananda Bharati",
+"iast": "Satyānanda Bhāratī",
+"ru": "Сатьянанда Бхарати",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "satyaraja",
+"en": "Satyaraja",
+"iast": "Satyarāja",
+"ru": "Сатьяраджа",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "satyavati",
+"en": "Satyavati",
+"iast": "Satyavatī",
+"ru": "Сатьявати",
+"dataset": "Махабхарата"
+},
+{
+"id": "satyavrata-muni",
+"en": "Satyavrata Muni",
+"iast": "Satyavrata Muni",
+"ru": "Сатьяврата Муни",
+"dataset": "Гаудия-вайшнавы"
+},
+{
+"id": "shabari",
+"en": "Shabari",
+"iast": "Śabarī",
+"ru": "Шабари",
+"dataset": "Рамаяна"
+},
+{
+"id": "shachidevi",
+"en": "Shachidevi",
+"iast": "Śacīdevī",
+"ru": "Шачидеви",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "shaibya",
+"en": "Shaybya-Gopi I Sarasvati",
+"iast": "Śaibyā-gopī / Sarasvatī",
+"ru": "Шайбья-гопи и Сарасвати",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "shakuni",
+"en": "Shakuni",
+"iast": "Śakuni",
+"ru": "Шакуни",
+"dataset": "Махабхарата"
+},
+{
+"id": "shalya",
+"en": "Shalya",
+"iast": "Śalya",
+"ru": "Шалья",
+"dataset": "Махабхарата"
+},
+{
+"id": "shandilya-muni",
+"en": "Shandilya Muni",
+"iast": "Śāṇḍilya Muni",
+"ru": "Шандилья Муни",
+"dataset": "Гаудия-вайшнавы"
+},
+{
+"id": "shankara-ghosha",
+"en": "Shankara Ghosh",
+"iast": "Śaṅkara Ghoṣa",
+"ru": "Шанкара Гхош",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "shankara-pandit",
+"en": "Shankara Pandit",
+"iast": "Śaṅkara Paṇḍita",
+"ru": "Шанкара Пандит",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "shantanu",
+"en": "Maharaja Shantanu",
+"iast": "Mahārāja Śāntanu",
+"ru": "Махараджа Шантану",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "sharanga-thakura",
+"en": "Sharanga Thakur",
+"iast": "Śāraṅga Ṭhākura",
+"ru": "Шаранга Тхакур",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "shashirekha",
+"en": "Shashirekha-Devi",
+"iast": "Śaśirekhā-Devī",
+"ru": "Шаширекха-деви",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "shatrughna",
+"en": "Shatrughna",
+"iast": "Śatrughna",
+"ru": "Шатругхна",
+"dataset": "Рамаяна"
+},
+{
+"id": "shikhandi",
+"en": "Shikhandi",
+"iast": "Śikhaṇḍī",
+"ru": "Шикханди",
+"dataset": "Махабхарата"
+},
+{
+"id": "shishupala",
+"en": "Shishupala",
+"iast": "Śiśupāla",
+"ru": "Шишупала",
+"dataset": "Махабхарата"
+},
+{
+"id": "shiva",
+"en": "Shiva",
+"iast": "Śiva",
+"ru": "Шива",
+"dataset": "Ядро"
+},
+{
+"id": "shivananda-chakravarti",
+"en": "Shivananda Chakravarti",
+"iast": "Śivānanda Cakravartī",
+"ru": "Шивананда Чакраварти",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "shri-madhava-ganga",
+"en": "Shri Madhava",
+"iast": "Śrī Mādhava",
+"ru": "Шри Мадхава",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "shribhadra",
+"en": "Shribhadra-Gopi",
+"iast": "Śrībhadrā-Gopī",
+"ru": "Шрибхадра-гопи",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "shridama",
+"en": "Shridama",
+"iast": "Śrīdāmā",
+"ru": "Шридама",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "shridhara-brahmachari",
+"en": "Shridhara Brahmachari",
+"iast": "Śrīdhara Brahmacārī",
+"ru": "Шридхара Брахмачари",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "shrigarbha",
+"en": "Shrigarbha",
+"iast": "Śrīgarbha",
+"ru": "Шригарбха",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "shriharsha",
+"en": "Shriharsha",
+"iast": "Śrīharṣa",
+"ru": "Шрихарша",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "shrikanta-sena",
+"en": "Shrikanta Sena",
+"iast": "Śrīkānta Sena",
+"ru": "Шриканта Сена",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "shrikanthabharana-ananta",
+"en": "Shrikanthabharana Ananta",
+"iast": "Śrīkaṇṭhābharaṇa Ananta",
+"ru": "Шрикантхабхарана Ананта",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "shrinatha-mishra",
+"en": "Shrinatha Mishra",
+"iast": "Śrīnātha Miśra",
+"ru": "Шринатха Мишра",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "shrinatha-natha",
+"en": "Shrinatha",
+"iast": "Śrīnātha",
+"ru": "Шринатха",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "shrinayana-mishra",
+"en": "Shrinayana Mishra",
+"iast": "Śrīnayana Miśra",
+"ru": "Шринаяна Мишра",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "shrinidhi",
+"en": "Shrinidhi",
+"iast": "Śrīnidhi",
+"ru": "Шринидхи",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "shuklambara-brahmachari",
+"en": "Shuklambara Brahmachari",
+"iast": "Śuklāmbara Brahmacārī",
+"ru": "Шукламбара Брахмачари",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "shyamananda-pandita",
+"en": "Shyamananda Pandita",
+"iast": "Śyāmānanda Paṇḍita",
+"ru": "Шьямананда Пандит",
+"dataset": "Гаудия-вайшнавы"
+},
+{
+"id": "shyamasundara-das",
+"en": "Shyamasundara Das",
+"iast": "Śyāmasundara Dāsa",
+"ru": "Шьямасундара дас",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "shyamasundara-das-babaji",
+"en": "Shyamasundara Das Babaji",
+"iast": null,
+"ru": "Шьямасундара дас Бабаджи",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "siddha-krishnadas-babaji",
+"en": "Siddha Krishnadas Babaji",
+"iast": null,
+"ru": "Сиддха Кришнадас Бабаджи",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "siddhartha-swami",
+"en": "Siddhartha Swami Maharaja",
+"iast": "Siddhārtha Svāmī Mahārāja",
+"ru": "Сиддхартха Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "sikhi-mahiti",
+"en": null,
+"iast": null,
+"ru": "Шикхи Махити",
+"dataset": null
+},
+{
+"id": "sikhi-mahiti-das",
+"en": "Sikhi Mahiti Das",
+"iast": "Śikhi Māhiti Dāsa",
+"ru": "Шикхи Махити Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "simantini-devi",
+"en": "Simantini Devi",
+"iast": "Sīmantinī Devī",
+"ru": "Симантини Деви",
+"dataset": "Навадвипа · Гауранга Лила"
+},
+{
+"id": "sita",
+"en": "Sita",
+"iast": "Sītā",
+"ru": "Сита",
+"dataset": "Ядро"
+},
+{
+"id": "sita-advaita",
+"en": "Sita-Devi",
+"iast": "Sītā-Devī",
+"ru": "Сита-деви",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "sivarama-swami",
+"en": "Sivarama Swami Maharaja",
+"iast": "Śivarāma Svāmī Mahārāja",
+"ru": "Шиварама Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "smita-krsna-swami",
+"en": "Smita Krsna Swami Maharaja",
+"iast": "Smita Kṛṣṇa Svāmī Mahārāja",
+"ru": "Смита Кришна Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "sridhama-das",
+"en": "Sridhama Das",
+"iast": "Śrīdhāma Dāsa",
+"ru": "Шридхама Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "sridhar-swami",
+"en": "Sridhar Swami",
+"iast": "Śrīdhara Svāmī",
+"ru": "Шридхар Свами",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "srinivasa-acharya",
+"en": "Srinivasa Acharya",
+"iast": "Śrīnivāsa Ācārya",
+"ru": "Шриниваса Ачарья",
+"dataset": "Гаудия-вайшнавы"
+},
+{
+"id": "srivas-das",
+"en": "Srivas Das",
+"iast": "Śrīvāsa Dāsa",
+"ru": "Шривас Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "srivasa",
+"en": "Srivasa Thakura",
+"iast": "Śrīvāsa Ṭhākura",
+"ru": "Шриваса Тхакур",
+"dataset": "Ядро"
+},
+{
+"id": "srutakirti-das",
+"en": "Srutakirti Das",
+"iast": "Śrutakīrti Dāsa",
+"ru": "Шрутакирти дас",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "stokakrishna",
+"en": "Stokakrishna",
+"iast": "Stokakṛṣṇa",
+"ru": "Стокакришна",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "subahu",
+"en": "Subahu",
+"iast": "Subāhu",
+"ru": "Субаху",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "subala",
+"en": "Subala",
+"iast": "Subala",
+"ru": "Субала",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "subala-das",
+"en": "Subala Das",
+"iast": "Subala Dāsa",
+"ru": "Субала дас",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "subhadra",
+"en": "Subhadra",
+"iast": "Subhadrā",
+"ru": "Субхадра",
+"dataset": "Ядро"
+},
+{
+"id": "subhadra-devi-dasi-radhakunda",
+"en": "Subhadra Devi Dasi",
+"iast": null,
+"ru": "Субхадра Деви Даси",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "subhaga-swami",
+"en": "Subhaga Swami Maharaja",
+"iast": "Subhaga Svāmī Mahārāja",
+"ru": "Субхага Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "subhananda-dvija",
+"en": "Subhananda Dvija",
+"iast": "Subhānanda Dvija",
+"ru": "Субхананда Двиджа",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "subuddhi-mishra",
+"en": "Subuddhi Mishra",
+"iast": "Subuddhi Miśra",
+"ru": "Субуддхи Мишра",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "subuddhi-raya",
+"en": "Subuddhi Raya",
+"iast": "Subuddhi Rāya",
+"ru": "Субуддхи Рай",
+"dataset": "Гауранга Лила"
+},
+{
+"id": "sudama-brahmana",
+"en": "Sudama",
+"iast": "Sudāmā",
+"ru": "Судама",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "sudama-gopa",
+"en": "Sudama",
+"iast": "Sudāmā",
+"ru": "Судама",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "sudarshana",
+"en": "Sudarshana",
+"iast": "Sudarśana",
+"ru": "Сударшана",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "sudevi",
+"en": "Sudevi-Gopi",
+"iast": "Sudevī-Gopī",
+"ru": "Судеви-гопи",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "sudhakara",
+"en": "Sudhakara",
+"iast": "Sudhākara",
+"ru": "Судхакара",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "sudhanidhi",
+"en": "Sudhanidhi",
+"iast": "Sudhānidhi",
+"ru": "Судханидхи",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "sugriva",
+"en": "Sugriva",
+"iast": "Sugrīva",
+"ru": "Сугрива",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "suhotra-swami",
+"en": "Suhotra Swami",
+"iast": null,
+"ru": "Сухотра Свами Махарадж",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "sukadeva",
+"en": "Shukadeva Goswami",
+"iast": "Śukadeva Gosvāmī",
+"ru": "Шукадева Госвами",
+"dataset": "Ядро"
+},
+{
+"id": "sukadeva-swami",
+"en": "Sukadeva Swami Maharaja",
+"iast": "Śukadeva Svāmī Mahārāja",
+"ru": "Шукадева Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "sukantha",
+"en": "Sukantha-Devi",
+"iast": "Sukaṇṭha-Devī",
+"ru": "Сукантха-деви",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "sukeshi",
+"en": "Sukeshi-Gopi",
+"iast": "Sukeśī-Gopī",
+"ru": "Сукеши-гопи",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "sukhananda-puri",
+"en": "Sukhananda",
+"iast": "Sukhānanda",
+"ru": "Сукхананда",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "sulochana",
+"en": "Sulochana",
+"iast": "Sulocana",
+"ru": "Сулочана",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "sulochana-das",
+"en": "Sulocana Das",
+"iast": null,
+"ru": "Сулочана дас",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "sumati-morarji",
+"en": "Sumati Morarji",
+"iast": "Sumati Morārjī",
+"ru": "Сумати Морарджи",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "sumitra",
+"en": "Sumitra",
+"iast": "Sumitrā",
+"ru": "Сумитра",
+"dataset": "Рамаяна"
+},
+{
+"id": "sundara-thakura",
+"en": "Sundara Thakur",
+"iast": "Sundara Ṭhākura",
+"ru": "Сундара Тхакур",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "sundarananda-das",
+"en": "Sundarananda Das",
+"iast": "Sundarānanda Dāsa",
+"ru": "Сундарананда Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "surdas",
+"en": "Surdas",
+"iast": "Sūradāsa",
+"ru": "Сурдас",
+"dataset": "Ачарьи-вайшнавы"
+},
+{
+"id": "surpanakha",
+"en": "Surpanakha",
+"iast": "Śūrpaṇakhā",
+"ru": "Шурпанакха",
+"dataset": "Рамаяна"
+},
+{
+"id": "surya",
+"en": "Surya",
+"iast": "Sūrya",
+"ru": "Сурья",
+"dataset": "Ядро"
+},
+{
+"id": "surya-das",
+"en": "Surya-Das",
+"iast": "Sūrya-Dāsa",
+"ru": "Сурья-дас",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "suta-goswami",
+"en": "Suta Goswami",
+"iast": "Sūta Gosvāmī",
+"ru": "Сута Госвами",
+"dataset": "Ядро"
+},
+{
+"id": "svayambhuva-manu",
+"en": "Svayambhuva Manu",
+"iast": "Svāyambhuva Manu",
+"ru": "Сваямбхува Ману",
+"dataset": "Ядро"
+},
+{
+"id": "tamal-krishna-goswami",
+"en": "Tamal Krishna Goswami Maharaja",
+"iast": "Tamāla Kṛṣṇa Gosvāmī Mahārāja",
+"ru": "Тамал Кришна Госвами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "tara-vanara",
+"en": "Tara",
+"iast": "Tārā",
+"ru": "Тара",
+"dataset": "Рамаяна"
+},
+{
+"id": "taraka-devi",
+"en": "Taraka-Devi",
+"iast": "Tārakā-Devī",
+"ru": "Тарака-деви",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "tarun-krishna-das-babaji",
+"en": "Tarun Krishna Das Babaji",
+"iast": null,
+"ru": "Тарун Кришна дас Бабаджи",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "tinkadi-goswami",
+"en": "Tinkadi Goswami",
+"iast": null,
+"ru": "Тинкади Госвами",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "tribhuvanatha-das",
+"en": "Tribhuvanatha Das",
+"iast": null,
+"ru": "Трибхуванатха дас",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "tripurari-swami",
+"en": "Tripurari Swami",
+"iast": "Tripurārī Svāmī",
+"ru": "Трипурари Свами",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "trivikrama-swami",
+"en": "Trivikrama Swami",
+"iast": null,
+"ru": "Тривикрама Свами Махарадж",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "tulasi-manjari",
+"en": "Tulasi-Manjari",
+"iast": "Tulasī-Mañjarī",
+"ru": "Туласи-манджари",
+"dataset": "Кришна Лила"
+},
+{
+"id": "tungavidya",
+"en": "Tungavidya-Gopi",
+"iast": "Tuṅgavidyā-Gopī",
+"ru": "Тунгавидья-гопи",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "uddharana-datta",
+"en": "Uddharana Datta",
+"iast": "Uddhāraṇa Datta",
+"ru": "Уддхарана Датта",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "uddhava",
+"en": "Uddhava",
+"iast": "Uddhava",
+"ru": "Уддхава",
+"dataset": "Ядро"
+},
+{
+"id": "ulupi",
+"en": "Ulupi",
+"iast": "Ulūpī",
+"ru": "Улупи",
+"dataset": "Махабхарата"
+},
+{
+"id": "umapati-das",
+"en": "Umapati Das",
+"iast": "Umāpati Dāsa",
+"ru": "Умапати Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "upananda",
+"en": "Upananda",
+"iast": "Upānanda",
+"ru": "Упананда",
+"dataset": "Ядро"
+},
+{
+"id": "upendra-mishra",
+"en": "Upendra Mishra",
+"iast": "Upendra Miśra",
+"ru": "Упендра Мишра",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "urmila",
+"en": "Urmila",
+"iast": "Ūrmilā",
+"ru": "Урмила",
+"dataset": "Рамаяна"
+},
+{
+"id": "uttara-devi",
+"en": "Uttara",
+"iast": "Uttarā",
+"ru": "Уттара",
+"dataset": "Махабхарата"
+},
+{
+"id": "vaisesika-das",
+"en": "Vaisesika Das",
+"iast": "Vaiśeṣika Dāsa",
+"ru": "Вайсесика Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "vakreshvara-pandit",
+"en": "Vakreshvara Pandit",
+"iast": "Vakreśvara Paṇḍita",
+"ru": "Вакрешвара Пандит",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "vali",
+"en": "Vali",
+"iast": "Vālī",
+"ru": "Вали",
+"dataset": "Рамаяна"
+},
+{
+"id": "vallabhacharya",
+"en": "Vallabhacharya",
+"iast": "Vallabhācārya",
+"ru": "Валлабхачарья",
+"dataset": "Гаудия-вайшнавы"
+},
+{
+"id": "valmiki",
+"en": "Valmiki",
+"iast": "Vālmīki",
+"ru": "Валмики",
+"dataset": "Рамаяна"
+},
+{
+"id": "vamana",
+"en": "Vamana",
+"iast": "Vāmana",
+"ru": "Вамана",
+"dataset": "Ядро"
+},
+{
+"id": "vamshi-dasa-thakura",
+"en": "Vamshi-Das Thakur",
+"iast": "Vaṁśī-Dāsa Ṭhākura",
+"ru": "Вамши-дас Тхакур",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "vamsidasa-babaji",
+"en": "Vamsidasa Babaji",
+"iast": "Vaṁśīdāsa Bābājī",
+"ru": "Вамшидас Бабаджи",
+"dataset": "Гаудия-вайшнавы"
+},
+{
+"id": "van-bihari-das-babaji",
+"en": "Van Bihari Das Babaji",
+"iast": null,
+"ru": "Ван Бихари дас Бабаджи Махарадж",
+"dataset": "Махабхава Дхама"
+},
+{
+"id": "vanamala-pandit",
+"en": "Vanamala Pandit",
+"iast": "Vanamālā Paṇḍita",
+"ru": "Ванамала Пандит",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "vanamali-acharya",
+"en": "Vanamali Acharya",
+"iast": "Vanamālī Ācārya",
+"ru": "Ванамали Ачарья",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "vanamali-chitra",
+"en": "Shri Vanamali",
+"iast": "Śrī Vanamālī",
+"ru": "Шри Ванамали",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "vanamali-thakura",
+"en": "Vanamali Thakur",
+"iast": "Vanamālī Ṭhākura",
+"ru": "Ванамали Тхакур",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "vaninatha-dvija",
+"en": "Vaninatha Dvija",
+"iast": "Vāṇīnātha Dvija",
+"ru": "Ванинатха Двиджа",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "varaha",
+"en": "Varaha",
+"iast": "Varāha",
+"ru": "Вараха",
+"dataset": "Ядро"
+},
+{
+"id": "varida",
+"en": "Varida",
+"iast": "Vārida",
+"ru": "Варида",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "variyasi-devi",
+"en": "Variyasi-Devi",
+"iast": "Varīyasī-Devī",
+"ru": "Варияси-деви",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "varsana-swami",
+"en": "Varsana Swami Maharaja",
+"iast": "Varṣāṇā Svāmī Mahārāja",
+"ru": "Варсана Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "varuna",
+"en": "Varuna",
+"iast": "Varuṇa",
+"ru": "Варуна",
+"dataset": "Ядро"
+},
+{
+"id": "varuni-devi",
+"en": "Varuni-Devi",
+"iast": "Vāruṇī-Devī",
+"ru": "Варуни-деви",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "varuthapa",
+"en": "Varuthapa",
+"iast": "Varūthapa",
+"ru": "Варутхапа",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "vasishtha",
+"en": "Vasishtha",
+"iast": "Vasiṣṭha",
+"ru": "Васиштха",
+"dataset": "Ядро"
+},
+{
+"id": "vasu-srestha-das",
+"en": "Vasu Srestha Das",
+"iast": "Vasu Śreṣṭha Dāsa",
+"ru": "Васу Шрештха Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "vasudama",
+"en": "Vasudama",
+"iast": "Vasudāma",
+"ru": "Васудама",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "vasudeva",
+"en": "Vasudeva",
+"iast": "Vasudeva",
+"ru": "Васудева",
+"dataset": "Ядро"
+},
+{
+"id": "vasudeva-datta",
+"en": "Vasudeva Datta",
+"iast": "Vāsudeva Datta",
+"ru": "Васудева Датта",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "vasudeva-ghosh",
+"en": "Vasudeva Ghosh",
+"iast": "Vāsudeva Ghoṣa",
+"ru": "Васудева Гхош",
+"dataset": "Гаудия-вайшнавы"
+},
+{
+"id": "vasudeva-tirtha",
+"en": "Vasudeva Tirtha",
+"iast": "Vāsudeva Tīrtha",
+"ru": "Васудева Тиртха",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "vasudeva-vyuha",
+"en": "Vasudeva",
+"iast": "Vāsudeva",
+"ru": "Васудева",
+"dataset": "Аватары"
+},
+{
+"id": "vasudha-devi",
+"en": "Vasudha-Devi",
+"iast": "Vasudhā-Devī",
+"ru": "Васудха-деви",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "vatsala-das",
+"en": "Vatsala Das",
+"iast": "Vatsala Dāsa",
+"ru": "Ватсала Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "vedanta-desika",
+"en": "Vedanta Desika",
+"iast": "Vedānta Deśika",
+"ru": "Веданта Дешика",
+"dataset": "Гаудия-вайшнавы"
+},
+{
+"id": "vedavyasapriya-swami",
+"en": "Vedavyasapriya Swami Maharaja",
+"iast": "Vedavyāsapriya Svāmī Mahārāja",
+"ru": "Ведавясаприя Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "vegavan-das",
+"en": "Vegavan Das",
+"iast": "Vegavān Dāsa",
+"ru": "Вегаван Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "vibhishana",
+"en": "Vibhishana",
+"iast": "Vibhīṣaṇa",
+"ru": "Вибхишана",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "vichakshana-parrot",
+"en": "Vichakshana",
+"iast": "Vicakṣaṇa",
+"ru": "Вичакшана",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "vichitravirya",
+"en": "Vichitravirya",
+"iast": "Vicitravīrya",
+"ru": "Вичитравирья",
+"dataset": "Махабхарата"
+},
+{
+"id": "vidura",
+"en": "Vidura",
+"iast": "Vidura",
+"ru": "Видура",
+"dataset": "Ядро"
+},
+{
+"id": "vidyanidhi-gl",
+"en": "Vidyanidhi",
+"iast": "Vidyānidhi",
+"ru": "Видьянидхи",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "vidyanidhi-tirtha",
+"en": "Vidyanidhi",
+"iast": "Vidyānidhi",
+"ru": "Видьянидхи",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "vidyavachaspati",
+"en": "Vidyavachaspati",
+"iast": "Vidyāvācaspati",
+"ru": "Видьявачаспати",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "vijaya",
+"en": "Vijaya",
+"iast": "Vijaya",
+"ru": "Виджая",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "vilasa-manjari",
+"en": "Vilasa-Manjari",
+"iast": "Vilāsa-Mañjarī",
+"ru": "Виласа-манджари",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "vira-devi",
+"en": "Vira-Devi I Duti-Devi",
+"iast": "Vīrā-devī / Dūtī-devī",
+"ru": "Вира-деви и Дути-деви",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "virabahu-das",
+"en": "Virabahu Das",
+"iast": "Vīrabāhu Dāsa",
+"ru": "Вирабаху Дас",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "virachandra",
+"en": "Virachandra Prabhu",
+"iast": "Vīracandra Prabhu",
+"ru": "Вирачандра Прабху",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "virata",
+"en": "Virata",
+"iast": "Virāṭa",
+"ru": "Вирата",
+"dataset": "Махабхарата"
+},
+{
+"id": "visakha-devi-dasi",
+"en": "Visakha Devi Dasi",
+"iast": "Viśākhā Devī Dāsī",
+"ru": "Вишакха Деви Даси",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "vishakha",
+"en": "Vishakha-Gopi",
+"iast": "Viśākhā-Gopī",
+"ru": "Вишакха-гопи",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "vishnu",
+"en": "Vishnu",
+"iast": "Viṣṇu",
+"ru": "Вишну",
+"dataset": "Ядро"
+},
+{
+"id": "vishnu-svami",
+"en": "Vishnusvami",
+"iast": "Viṣṇusvāmī",
+"ru": "Вишнусвами",
+"dataset": "Ачарьи-вайшнавы"
+},
+{
+"id": "vishnujana-swami",
+"en": "Vishnujana Swami Maharaja",
+"iast": "Viṣṇujana Svāmī Mahārāja",
+"ru": "Вишнуджана Свами Махарадж",
+"dataset": "Ядро"
+},
+{
+"id": "vishnupriya",
+"en": "Vishnupriya",
+"iast": "Viṣṇupriyā",
+"ru": "Вишнуприя",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "vishvakarma",
+"en": "Vishvakarma",
+"iast": "Viśvakarmā",
+"ru": "Вишвакарма",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "vishvamitra",
+"en": "Vishvamitra",
+"iast": "Viśvāmitra",
+"ru": "Вишвамитра",
+"dataset": "Ядро"
+},
+{
+"id": "vishvanatha-chakravarti",
+"en": "Vishvanatha Chakravarti Thakura",
+"iast": "Viśvanātha Cakravartī Ṭhākura",
+"ru": "Вишванатха Чакраварти Тхакур",
+"dataset": "Гаудия-вайшнавы"
+},
+{
+"id": "vishvarupa",
+"en": "Vishvarupa",
+"iast": "Viśvarūpa",
+"ru": "Вишварупа",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "vishveshvara-acharya",
+"en": "Vishveshvara Acharya",
+"iast": "Viśveśvara Ācārya",
+"ru": "Вишвешвара Ачарья",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "vrinda-devi",
+"en": "Vrinda-Devi",
+"iast": "Vṛndā-Devī",
+"ru": "Вринда-деви",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "vrindavana-dasa-thakura",
+"en": "Vrindavana dasa Thakura",
+"iast": "Vṛndāvana dāsa Ṭhākura",
+"ru": "Вриндаван дас Тхакур",
+"dataset": "Ядро"
+},
+{
+"id": "vrishabhanu",
+"en": "Maharaja Vrishabhanu",
+"iast": "Mahārāja Vṛṣabhānu",
+"ru": "Махараджа Вришабхану",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "vyasadeva",
+"en": "Vyasa",
+"iast": "Vyāsa",
+"ru": "Вьясадева",
+"dataset": "Ядро"
+},
+{
+"id": "vyasatirtha",
+"en": "Vyasatirtha",
+"iast": "Vyāsatīrtha",
+"ru": "Вьясатиртха",
+"dataset": "Гаура-ганоддеша-дипика · Гауранга Лила"
+},
+{
+"id": "yadubara-das",
+"en": "Yadubara Das",
+"iast": "Yadubara Dāsa",
+"ru": "Ядубара дас",
+"dataset": "Прабхупада-лиламрита"
+},
+{
+"id": "yadunandana-acharya",
+"en": "Yadunandana Acharya",
+"iast": "Yadunandana Ācārya",
+"ru": "Ядунандана Ачарья",
+"dataset": "Гауранга Лила"
+},
+{
+"id": "yadunandana-swami",
+"en": "Yadunandana Swami Maharaja",
+"iast": "Yadunandana Svāmī Mahārāja",
+"ru": "Ядунандана Свами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "yajna",
+"en": "Yajna",
+"iast": "Yajña",
+"ru": "Ягья",
+"dataset": "Ядро"
+},
+{
+"id": "yajna-patni",
+"en": "Yagya-Patni",
+"iast": "Yajña-patnī",
+"ru": "Ягья-патни",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "yamaraja",
+"en": "Yamaraja",
+"iast": "Yamarāja",
+"ru": "Ямараджа",
+"dataset": "Ядро"
+},
+{
+"id": "yamunacarya-das-goswami",
+"en": "Yamunacarya Das Goswami Maharaja",
+"iast": "Yamunācārya Dāsa Gosvāmī Mahārāja",
+"ru": "Ямуначаря Дас Госвами Махарадж",
+"dataset": "Гуру ИСККОН (GBC)"
+},
+{
+"id": "yamunacharya",
+"en": "Yamunacharya",
+"iast": "Yāmunācārya",
+"ru": "Ямуначарья",
+"dataset": "Гаудия-вайшнавы"
+},
+{
+"id": "yashoda",
+"en": "Yashoda",
+"iast": "Yaśodā",
+"ru": "Яшода",
+"dataset": "Ядро"
+},
+{
+"id": "yogamaya",
+"en": "Yogamayya",
+"iast": "Yogamāyā",
+"ru": "Йогамайя",
+"dataset": "Гаура-ганоддеша-дипика · Кришна Лила"
+},
+{
+"id": "yudhishthira",
+"en": "Yudhishthira",
+"iast": "Yudhiṣṭhira",
+"ru": "Юдхиштхира",
+"dataset": "Ядро"
+}
+]

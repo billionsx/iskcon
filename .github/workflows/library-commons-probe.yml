@@ -1,0 +1,33 @@
+name: library-commons-probe (образы для карточек — что есть на Викискладе)
+
+# Только чтение открытых API Wikidata и Wikimedia Commons; в базу и в хранилище не пишет.
+# Список кандидатов уходит файлом в релиз `d1-mirror` — куратор смотрит глазами.
+
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Только эти id через запятую (пусто — все без образа)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Поиск
+        env:
+          PYTHONUNBUFFERED: "1"
+          IDS: ${{ inputs.ids }}
+        run: python tools/library/commons_probe.py
+      - name: В релиз
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload d1-mirror out/commons-candidates.json --clobber
