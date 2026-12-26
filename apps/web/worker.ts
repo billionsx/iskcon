@@ -1194,6 +1194,19 @@ async function kirtanTracks(identifier: string, origin: string, artist: string, 
  * file) — иначе индекс, который шлёт витрина, укажет НЕ НА ТУ дорожку: человек
  * нажмёт одно, а заиграет другое.
  */
+/** Название записи без имени исполнителя впереди. В канале запись подписана
+ * «Исполнитель. Название», а на экране имя стоит отдельной строкой — в узкой
+ * строке оно съедало само название («Шрила Прабхупада. Бхаджа Бха…»). */
+function kirtanTitle(title: string, artist: string | null | undefined): string {
+  const t = (title || "").trim(), a = (artist || "").trim();
+  if (!a || t.length <= a.length + 2) return t;
+  if (t.toLowerCase().startsWith(a.toLowerCase())) {
+    const rest = t.slice(a.length).replace(/^[\s.,:;—–-]+/, "");
+    if (rest.length >= 2) return rest.slice(0, 1).toLocaleUpperCase("ru") + rest.slice(1);
+  }
+  return t;
+}
+
 async function kirtanAllManifest(env: Env, origin: string): Promise<Response> {
   const res = await env.DB.prepare(
     `SELECT t.identifier, t.file, t.title, t.duration, t.artist_slug, a.name AS artist, a.sort
@@ -1211,7 +1224,7 @@ async function kirtanAllManifest(env: Env, origin: string): Promise<Response> {
   // второй способ делать то же самое. Достаточно проставить дорожке раздел.
   const tracks: AudioTrack[] = (res.results || []).map((r, i) => ({
     kind: "song" as const, pos: i, chapter: null,
-    title: r.title, file: r.file,
+    title: kirtanTitle(r.title, r.artist), file: r.file,
     url: `${origin}/audio/${r.identifier}/${encodeURIComponent(r.file)}${AUDIO_CACHE_BUST}`,
     durationSec: r.duration || 0,
     artist: r.artist ?? "", album: "Коллекция Гауранга Лилы",
@@ -1422,7 +1435,7 @@ async function kirtanFindManifest(env: Env, origin: string, q: string): Promise<
   );
   const tracks: AudioTrack[] = hits.map((r, i) => ({
     kind: "song" as const, pos: i, chapter: null,
-    title: r.title, file: r.file,
+    title: kirtanTitle(r.title, r.artist), file: r.file,
     url: `${origin}/audio/${r.identifier}/${encodeURIComponent(r.file)}${AUDIO_CACHE_BUST}`,
     durationSec: r.duration || 0,
     artist: r.artist ?? "", album: `Найдено: ${q}`, authorSlug: r.artist_slug || "",
@@ -1447,7 +1460,7 @@ async function kirtanFolderManifest(env: Env, origin: string, slug: string): Pro
   const rows = res.results || [];
   const tracks: AudioTrack[] = rows.map((r, i) => ({
     kind: "song" as const, pos: i, chapter: null,
-    title: r.title, file: r.file,
+    title: kirtanTitle(r.title, r.artist), file: r.file,
     url: `${origin}/audio/${r.identifier}/${encodeURIComponent(r.file)}${AUDIO_CACHE_BUST}`,
     durationSec: r.duration || 0,
     artist: r.artist ?? "", album: r.artist ?? "Киртаны", authorSlug: slug,
@@ -1473,7 +1486,7 @@ async function kirtanFavManifest(env: Env, origin: string, ids: string): Promise
     if (!r) return;
     tracks.push({
       kind: "song", pos: tracks.length, chapter: null,
-      title: r.title, file: r.file,
+      title: kirtanTitle(r.title, r.artist), file: r.file,
       url: `${origin}/audio/${r.identifier}/${encodeURIComponent(r.file)}${AUDIO_CACHE_BUST}`,
       durationSec: r.duration || 0, artist: r.artist ?? "", album: "Избранное",
     });
@@ -2715,9 +2728,10 @@ export default {
       const tRes = await env.DB.prepare(
         `SELECT id, artist_slug, identifier, file, title, duration, msg_id FROM kirtan_tracks ORDER BY artist_slug, file`
       ).all<{ id: string; artist_slug: string; identifier: string; file: string; title: string; duration: number | null; msg_id: number | null }>();
+      const nameOf = new Map(artists.map((x) => [x.slug, x.name] as const));
       const tracks = (tRes.results || []).map((r) => ({
         id: r.id, artist: r.artist_slug, identifier: r.identifier, file: r.file,
-        title: r.title, duration: r.duration ?? 0, msgId: r.msg_id ?? 0,
+        title: kirtanTitle(r.title, nameOf.get(r.artist_slug)), duration: r.duration ?? 0, msgId: r.msg_id ?? 0,
       }));
       return json({ artists, albums, tracks });
     }
