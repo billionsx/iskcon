@@ -8,6 +8,7 @@
  *
  * Эстетика — светлый iOS-grouped-list на дизайн-токенах, как раздел книг.
  */
+import { useKirtans } from "./kirtansHydrate";
 import { CardActionBtns, favMetaFromCtx, useCardActions } from "./cardActions";
 import { useEffect, useState } from "react";
 import { api } from "./api";
@@ -109,9 +110,14 @@ function AlbumBlock({ album, artistSlug, artistName }: { album: KirtanAlbum; art
 }
 
 export default function KirtanArtistPage({ slug, onBack, onOpenEntity }: { slug: string; onBack: () => void; onOpenEntity?: (id: string, type: string | null) => void }) {
+  /* Прямая ссылка на исполнителя открывалась словами «Исполнитель не найден»: страница смотрела во встроенный
+     список и не ждала каталога из базы. Подписываемся на каталог и, пока он едет, не говорим «не найден». */
+  const kv = useKirtans();
   const artist = artistBySlug(slug);
   const albums = albumsByArtist(slug);
   const [scrolled, setScrolled] = useState(false);
+  const [waited, setWaited] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setWaited(true), 8000); return () => clearTimeout(t); }, [slug]);
 
   if (!artist) {
     return (
@@ -119,7 +125,7 @@ export default function KirtanArtistPage({ slug, onBack, onOpenEntity }: { slug:
         <header style={{ position: "sticky", top: 0, zIndex: 30, height: 56, display: "flex", alignItems: "center", gap: 6, padding: "0 8px", borderBottom: "0.5px solid var(--color-hairline)", background: "var(--color-bg)" }}>
           <button aria-label="Назад" onClick={onBack} style={{ display: "grid", height: 40, width: 40, placeItems: "center", borderRadius: "50%", border: "none", background: "none", cursor: "pointer", color: "var(--color-label)" }}><BackIcon /></button>
         </header>
-        <div style={{ padding: "48px 16px", textAlign: "center", color: "var(--color-label-2)", fontSize: "var(--text-subhead)" }}>Исполнитель не найден.</div>
+        <div style={{ padding: "48px 16px", textAlign: "center", color: "var(--color-label-2)", fontSize: "var(--text-subhead)" }}>{kv === 0 && !waited ? "Загрузка…" : "Исполнитель не найден."}</div>
       </div>
     );
   }

@@ -3683,8 +3683,12 @@ export default {
        * TTL 60с — правки книг в D1 доезжают за ≤1 мин (дев-цикл не ломается). Динамика
        * (me/push/заметки/обеты/мутации) — по-прежнему из сети (no-store). */
       const isBookRead = request.method === "GET" && /^\/api\/books\//.test(url.pathname);
+      /* 26.12.2026, аудит: справочник личностей (/api/content/pkl, 275 КБ) запрашивается при каждом открытии
+       * приложения и шёл без кэша — от 1 до 9 с, с нагрузкой на базу. Он одинаков для всех и меняется редко:
+       * пять минут на краю. Адрес с параметрами (обход кэша) идёт мимо. */
+      const isRefRead = request.method === "GET" && url.pathname === "/api/content/pkl" && !url.search;
       const cache = caches.default;
-      if (isBookRead) {
+      if (isBookRead || isRefRead) {
         const hit = await cache.match(request);
         if (hit) return hit;
       }
@@ -3702,8 +3706,9 @@ export default {
       out.headers.set("X-Robots-Tag", NOINDEX);
       out.headers.set("Server-Timing", `v1;dur=${v1ms}`);
       out.headers.set("Timing-Allow-Origin", "*");
-      if (isBookRead && upstream.status === 200) {
+      if ((isBookRead || isRefRead) && upstream.status === 200) {
         out.headers.set("Cache-Control", "public, max-age=60");
+        if (isRefRead) out.headers.set("Cache-Control", "public, max-age=300");
         ctx.waitUntil(cache.put(request, out.clone()));
       } else {
         out.headers.set("Cache-Control", "no-store");

@@ -244,7 +244,10 @@ contentRouter.get('/pkl', async (c) => {
             (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND ec.category LIKE 'lila-%' LIMIT 1) AS lila,
             (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND ec.category LIKE 'wave-%' LIMIT 1) AS wave,
             (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND ec.category LIKE 'rasa:%' LIMIT 1) AS rasa,
-            (SELECT COUNT(*) FROM json_tree(COALESCE(ep.longform, '{}')) WHERE key = 'byId') AS n_quotes
+            /* 26.12.2026: здесь стоял json_tree() по тексту КАЖДОЙ из 926 карточек (до 500 КБ каждая) — на каждое
+               открытие приложения, без кэша. Ответ шёл от 1 до 9 с и грузил базу всем остальным. Число цитат —
+               то же самое число ключей "byId", посчитанное по длине строки. */
+            (length(COALESCE(ep.longform, '')) - length(replace(COALESCE(ep.longform, ''), '"byId"', ''))) / 6 AS n_quotes
        FROM entities e
        LEFT JOIN entity_profiles ep ON ep.entity_id = e.id
       WHERE e.type = 'personality' AND e.status = 'published'
@@ -265,6 +268,7 @@ contentRouter.get('/pkl', async (c) => {
     sub: r.sub ?? null,
     grp: r.grp ?? null,
   }));
+  c.header('Cache-Control', 'public, max-age=300');   // справочник меняется редко — пять минут в кэше
   return c.json({ items });
 });
 

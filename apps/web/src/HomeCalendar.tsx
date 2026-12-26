@@ -418,7 +418,7 @@ export function HomeCalendar({ stickyTop, onOpenEntity }: { stickyTop: number; o
   // Ленивая карта личностей (лила/волна/описание) для МКСК — грузим один раз.
   useEffect(() => {
     let alive = true;
-    fetch(api("/content/pkl"), { cache: "no-store" }).then((r) => r.json()).then((d) => {
+    fetch(api("/content/pkl")).then((r) => r.json()).then((d) => {
       if (!alive) return;
       const m = new Map<string, EventBrief>();
       for (const p of (d.items ?? [])) m.set(p.slug, { name: p.name, note: p.note, summary: p.summary, lila: p.lila, sub: p.sub, grp: p.grp });
