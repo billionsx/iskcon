@@ -1,0 +1,41 @@
+{
+  "entity_id": "kapila",
+  "names": [
+    "Kapila",
+    "Капила"
+  ],
+  "short": "Капила",
+  "full": "Капила",
+  "gen": "Капилы",
+  "strict": [
+    "Капила"
+  ],
+  "forms": [
+    "kapil",
+    "капил"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
