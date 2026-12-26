@@ -143,6 +143,15 @@ def _title_follows(rest, title):
     return all(r.lower().startswith(t.lower().rstrip("аяыиеуой") or t.lower()) for t, r in zip(tw, rw))
 
 
+CITED_VERSE = re.compile(r" — (ШБ|ЧЧ|ЧБ|ЧМ|БГ|РКГД|ГГД|Лиламрита)[ ,][^—]{1,40}$")
+
+
+def is_cited_verse(s):
+    """Строка — дословный стих со ссылкой в конце («… — ШБ 9.5.2»). Писание не правим: титул героя в него
+    не вставляется (выходило «сострадательный Амбариша Махарадж, почувствовал себя ещё хуже»)."""
+    return bool(CITED_VERSE.search(s or ""))
+
+
 def _titled_before(left, title):
     """Перед именем уже стоит титул («Махараджи Бхараты») или иное определение («царь Нанда», «Джада Бхарата»)."""
     prev = re.findall(r"[А-Яа-яЁё-]+", left)[-len(title.split()):]

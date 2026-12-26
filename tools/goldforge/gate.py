@@ -129,7 +129,7 @@ def structure(book, hero_short, hero_full):
             # «Вклад в Гауранга Лилу» — название вкладки и каноническое понятие
             # проекта. Требовать в нём полного имени героя = требовать «Вклад в
             # Гауранга Махапрабху Лилу». Навигация не склоняется.
-            nav = path.endswith(NOT_A_CLAIM)
+            nav = path.endswith(NOT_A_CLAIM) or canon.is_cited_verse(v)   # дословный стих со ссылкой — не авторская проза
             for why in canon.prose_violations(v, None if nav else hero_short,
                                               None if nav else hero_full):
                 bad.append((path, why))

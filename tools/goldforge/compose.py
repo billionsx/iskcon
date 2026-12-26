@@ -465,7 +465,8 @@ def build(dossier, hero_names, keep=None, per_work=MAX_PER_WORK):
                     y = {k: x[k] for k in ("h", "p", "see") if x.get(k)}
                     # перенесённый раздел — тоже проза карточки: тот же канон имён, что и у выкованного текста (ЗКН-И001, ЗКН-П003/11)
                     y["p"] = [canon.BARE_RADHA.sub(lambda m: "Шримати " + m.group(0),   # ЗКН-И002: в перенесённом стихе тоже
-                                                   canon.clean_card_text(canon.enforce_hero(str(t), *HN))) for t in y["p"]]
+                                                   canon.clean_card_text(str(t) if canon.is_cited_verse(str(t))
+                                                                         else canon.enforce_hero(str(t), *HN))) for t in y["p"]]
                     vk.append(y)
         if books or own_bhajans:
             cite = [({"ref": b["title"], "to": "/" + b["slug"]} if b.get("slug")
