@@ -144,16 +144,31 @@ def cmd_passport(a):
     # глава Восьмой песни (там 74 стиха «Махараджа Бали»), у Нанды Махараджа вышло 2 тысячи знаков.
     # Титул впереди сам отсекает тёзок, поэтому порог — 4. Несклоняемое имя («Бали», «Притху», «Ними»)
     # идёт как есть, а склоняется титул: «Бали Махараджа», «Бали Махараджу».
-    if re.search(r"\bМахарадж[а]?\b", full) and short and len(short) >= 4:
-        if short[-1] in "аяй":
-            shapes = [short[:-1] + t for t in ("а", "у", "ы", "е", "ой", "и")]
-        elif short[-1] in "иуоеэю":
-            shapes = [short]
-            strict = sorted(set(strict) | {"%s Махарадж%s" % (short, t) for t in ("", "а", "у", "е", "ем", "и")})
+    # 26.12.2026, вечер: у «Махараджи Какудми» кратким именем выходит ТИТУЛ («Махараджа»), и формы строились
+    # из него: «царь Махараджа», «Махараджу Махараджа». По ним в карточки Какудми, Вришабхану и Кулашекхары
+    # легли стих о Махарадже Парикшите и двадцать чужих молитв. Имя — то слово, что не титул.
+    _TITLES = {"махараджа", "махарадж", "шри", "шрила", "шримати", "царь", "господь"}
+    _own = [w for w in full.split() if w.lower() not in _TITLES]
+    hero_word = short if short.lower() not in _TITLES else (_own[-1] if _own else "")
+    if re.search(r"\bМахарадж[а]?\b", full) and len(hero_word) >= 4:
+        if hero_word[-1] in "аяй":
+            shapes = [hero_word[:-1] + t for t in ("а", "у", "ы", "е", "ой", "и")]
+        elif hero_word[-1] in "иуоеэю":
+            shapes = [hero_word]
         else:
-            shapes = [short + t for t in ("", "а", "у", "е", "ом")]
+            shapes = [hero_word + t for t in ("", "а", "у", "е", "ом")]
         fronts = ("Махараджа", "Махараджу", "Махараджи", "Махарадже", "царь", "царя")
-        strict = sorted(set(strict) | {"%s %s" % (f, w) for f in fronts for w in shapes})
+        strict = sorted(set(strict) | {"%s %s" % (f, w) for f in fronts for w in shapes}
+                        | {"%s Махарадж%s" % (w, t) for w in shapes[:1] for t in ("", "а", "у", "е", "ем", "и")})
+
+    def _junk(form):
+        """Форма из одних титулов («царь Махараджа») — не имя: по ней находится кто угодно."""
+        return all(re.sub(r"(а|у|и|е|ы|ой|ом|ою|ем)$", "", w.lower()) in ("махарадж", "цар", "царь", "шри", "шрил", "господ", "госвам", "свам", "прабх", "тхакур")
+                   or w.lower() in _TITLES for w in form.split())
+    strict = [f for f in strict if not _junk(f)]
+    old["strict"] = [f for f in (old.get("strict") or []) if not _junk(f)]
+    if not strict and not old["strict"] and _junk(full):
+        sys.exit("паспорт: у «%s» нет имени, кроме титула — формы не строю" % full)
     doc = {
         "entity_id": a.entity_id, "names": sorted(set(names)),
         "short": short, "full": full, "gen": genitive(full),
