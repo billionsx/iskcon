@@ -10,6 +10,10 @@ on:
         description: "Только эти id через запятую (пусто — все без образа)"
         type: string
         default: ""
+      second:
+        description: "Второй проход: главная картинка статьи, сторона от 500 px"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -26,8 +30,11 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
           IDS: ${{ inputs.ids }}
+          PAGEIMAGE: ${{ inputs.second && '1' || '' }}
+          MINSIDE: ${{ inputs.second && '500' || '' }}
+          OUT: ${{ inputs.second && 'commons-candidates-2.json' || 'commons-candidates.json' }}
         run: python tools/library/commons_probe.py
       - name: В релиз
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload d1-mirror out/commons-candidates.json --clobber
+        run: gh release upload d1-mirror out/commons-candidates*.json --clobber

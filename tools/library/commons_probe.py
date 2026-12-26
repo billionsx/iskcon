@@ -42,7 +42,9 @@ def main():
     out = []
     for n, p in enumerate(people):
         if only and p["id"] not in only: continue
-        names = [x for x in dict.fromkeys([p.get("en"), p.get("iast")]) if x]
+        bare = re.sub(r"\b(Maharaja|Maharaj|Muni|Thakura|Thakur|Prabhu|Lord|Sri|Srila|Goswami|Gosvami|Pandita|dasa|Swami)\b", "", p.get("en") or "").strip()
+        bare = re.sub(r"\s+", " ", bare)
+        names = [x for x in dict.fromkeys([p.get("en"), bare, p.get("iast")]) if x]
         found = None
         for name in names:
             q = urllib.parse.quote(name)
@@ -55,6 +57,12 @@ def main():
                 time.sleep(0.15)
                 e = ((ent or {}).get("entities") or {}).get(hit["id"]) or {}
                 p18 = [c["mainsnak"]["datavalue"]["value"] for c in (e.get("claims") or {}).get("P18", []) if c.get("mainsnak", {}).get("datavalue")]
+                wiki = ((e.get("sitelinks") or {}).get("enwiki") or {}).get("title")
+                if wiki and os.environ.get("PAGEIMAGE"):   # второй проход: главная картинка статьи (API отдаёт только свободные)
+                    pi = get("https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=name&format=json&titles=" + urllib.parse.quote(wiki))
+                    time.sleep(0.15)
+                    nm = next((pg.get("pageimage") for pg in (((pi or {}).get("query") or {}).get("pages") or {}).values() if pg.get("pageimage")), None)
+                    if nm: p18 = [nm.replace("_", " ")] + p18
                 if not p18: continue
                 found = {"qid": hit["id"], "label": hit.get("label"), "desc": desc, "file": p18[0],
                          "enwiki": ((e.get("sitelinks") or {}).get("enwiki") or {}).get("title")}
@@ -70,12 +78,13 @@ def main():
         md = ii.get("extmetadata") or {}
         lic = strip((md.get("LicenseShortName") or {}).get("value"))
         if not FREE.search(lic): continue
+        if min(ii.get("width") or 0, ii.get("height") or 0) < int(os.environ.get("MINSIDE") or 0): continue
         out.append({**p, **found, "license": lic, "artist": strip((md.get("Artist") or {}).get("value"))[:160],
                     "credit": strip((md.get("Credit") or {}).get("value"))[:160], "thumb": ii.get("thumburl"), "url": ii.get("url"),
                     "page": ii.get("descriptionurl"), "w": ii.get("width"), "h": ii.get("height")})
         if len(out) % 20 == 0: print(f"… {n + 1}/{len(people)} просмотрено, кандидатов {len(out)}", flush=True)
     (ROOT / "out").mkdir(exist_ok=True)
-    (ROOT / "out" / "commons-candidates.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    (ROOT / "out" / (os.environ.get("OUT") or "commons-candidates.json")).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"::notice::кандидатов со свободной лицензией: {len(out)} из {len(people)}", flush=True)
 
 
