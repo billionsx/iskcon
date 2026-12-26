@@ -13,6 +13,7 @@
  *
  * Каждая карточка героя открывает EntityPage; книги-читалки уходят в ридер.
  */
+import { thumbFor } from "./personaGallery";
 import { CardActionBtns, favMetaFromCtx, useCardActions } from "./cardActions";
 import { renderTerms } from "./ui/Skt";
 import { useEffect, useRef, useState } from "react";
@@ -56,10 +57,11 @@ function MaskMark({ src, size = 56, pos = "center" }: { src: string; size?: numb
 /** Первая графема IAST (с диакритикой) для буквицы. Intl.Segmenter не рвёт диакритику. */
 
 function Avatar({ item, size }: { item: Item; size: number }) {
-  if (item.image) {
+  const src = thumbFor(item.id, item.image);
+  if (src) {
     return (
       <div style={{ flexShrink: 0, width: size, height: size, borderRadius: "50%", overflow: "hidden", background: "var(--color-fill-1)" }}>
-        <img src={item.image} alt="" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+        <img src={src} alt="" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
       </div>
     );
   }

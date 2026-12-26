@@ -82,3 +82,11 @@ export function galleryFor(id: string, fallbackImage?: string | null): string[] 
   if (c && !out.length) out.push(c);
   return out;
 }
+
+/** Миниатюра обложки для строк списков: свой портрет из базы как есть, образ из карт — квадрат 320 px из thumbs/. */
+export function thumbFor(id: string, image?: string | null): string | null {
+  if (image) return image;
+  const full = DHAMA_MURTI[id] || COMMONS_IMAGES[id]?.src;
+  if (!full) return null;
+  return full.replace(/^\/media\//, "/media/thumbs/").replace(/\.[A-Za-z0-9]+$/, ".jpg");
+}
