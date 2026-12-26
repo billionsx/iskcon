@@ -14,7 +14,7 @@ import { useEffect, useState } from "react";
 import { api } from "./api";
 import { usePlayer, fmtTime } from "./player/store";
 import { ArtistMono } from "./KirtansScreen";
-import { artistBySlug, albumsByArtist, albumCover, TYPE_LABEL, MOOD_LABEL, type KirtanAlbum } from "./kirtans";
+import { artistBySlug, albumsByArtist, albumCover, kirtanTracks, TYPE_LABEL, MOOD_LABEL, type KirtanAlbum } from "./kirtans";
 import { ROUTES, url } from "./routes";
 
 const GOLD = "var(--color-gold)";
@@ -116,6 +116,11 @@ export default function KirtanArtistPage({ slug, onBack, onOpenEntity }: { slug:
   const artist = artistBySlug(slug);
   const albums = albumsByArtist(slug);
   const [scrolled, setScrolled] = useState(false);
+  /* Записи голоса из канала. Очередь — та же, что у медиатеки («f:<исполнитель>»): место записи в списке
+     голоса = её номер в очереди, поэтому «следующая» ведёт к следующей записи того же голоса. */
+  const voiceTracks = kirtanTracks().filter((t) => t.artist === slug);
+  const player = usePlayer();
+  const queue = "f:" + slug;
   const [waited, setWaited] = useState(false);
   useEffect(() => { const t = setTimeout(() => setWaited(true), 8000); return () => clearTimeout(t); }, [slug]);
 
@@ -174,9 +179,34 @@ export default function KirtanArtistPage({ slug, onBack, onOpenEntity }: { slug:
         {/* Дискография */}
         <div style={{ marginTop: 28 }}>
           <div className="t-kicker2" style={{ fontWeight: 600, color: "var(--color-gold-deep)", marginBottom: 12 }}>
-            {albums.some((a) => a.archive) ? "Альбомы" : "Записи"}
+            {voiceTracks.length > 0 ? "Записи" : albums.some((a) => a.archive) ? "Альбомы" : "Записи"}
           </div>
-          {albums.length === 0 && (
+          {/* 27.12.2026: у голоса со 132 записями страница говорила «Записи готовятся» — она знала только альбомы.
+              Записи канала теперь стоят здесь списком и играют. */}
+          {voiceTracks.length > 0 && (
+            <div style={{ borderRadius: 16, overflow: "hidden", background: "var(--color-bg-2)", border: "0.5px solid var(--color-hairline)", marginBottom: 12 }}>
+              <button type="button" onClick={() => player.playKirtan(queue, 0)}
+                style={{ display: "flex", width: "100%", alignItems: "center", justifyContent: "space-between", gap: 10, minHeight: 52, padding: "0 14px", border: "none", cursor: "pointer", background: "none", fontFamily: "var(--font-text)", color: "var(--color-label)" }}>
+                <span style={{ fontSize: "var(--text-callout)", fontWeight: 700 }}>Слушать все · {voiceTracks.length}</span>
+                <span aria-hidden style={{ display: "grid", placeItems: "center", width: 36, height: 36, borderRadius: "50%", background: GOLD, color: "var(--color-on-gold, white)" }}>
+                  <svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
+                </span>
+              </button>
+              {voiceTracks.map((t, i) => {
+                const active = player.kind === "kirtan" && player.book === queue && player.index === i;
+                return (
+                  <div key={t.id} role="button" tabIndex={0} onClick={() => player.playKirtan(queue, i)}
+                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); player.playKirtan(queue, i); } }}
+                    style={{ display: "flex", width: "100%", boxSizing: "border-box", alignItems: "center", gap: 10, minHeight: 44, padding: "8px 14px", cursor: "pointer", background: active ? "rgba(210,170,27,0.12)" : "none", borderTop: "0.5px solid var(--color-hairline)" }}>
+                    <span style={{ width: 26, textAlign: "center", flexShrink: 0, fontSize: "var(--text-footnote)", fontWeight: 600, color: active ? GOLD : "var(--color-label-3)", fontVariantNumeric: "tabular-nums" }}>{i + 1}</span>
+                    <span style={{ flex: 1, minWidth: 0, fontSize: "var(--text-subhead)", fontWeight: active ? 600 : 400, color: "var(--color-label)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{t.title}</span>
+                    {t.duration ? <span style={{ flexShrink: 0, fontSize: "var(--text-caption)", color: "var(--color-label-3)", fontVariantNumeric: "tabular-nums" }}>{fmtTime(t.duration)}</span> : null}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+          {albums.length === 0 && voiceTracks.length === 0 && (
             <div style={{ padding: "16px", borderRadius: 16, background: "var(--color-bg-2)", border: "0.5px solid var(--color-hairline)", fontSize: "var(--text-subhead)", color: "var(--color-label-2)" }}>
               Записи готовятся.
             </div>
