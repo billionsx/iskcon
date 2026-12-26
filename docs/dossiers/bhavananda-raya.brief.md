@@ -1,0 +1,172 @@
+# Бриф куратора · bhavananda-raya
+
+Материал, который конвейер НЕ внёс в книгу автоматически.
+Он не выброшен (ЗКН-П009) — он ждёт решения человека.
+
+## Пустые упоминания — имя есть, факта нет: 36
+
+ЗКН-П016: факт, который не даёт ни события, ни труда, ни учения, ни славы,
+ни связи, в книгу о личности не входит. Он здесь — реши сам.
+
+- **ЧБ Ади 2.31** — Многие преданные Господа родились в Навадвипе. Среди них — Шрила Гададхар Пандит Госвами, Шри Джагадананда Пандит Госвами, Пандит Садашива, Гангадас, 
+- **ЧЧ Антья 9.15** — «Бхавананда Рай и вся его семья — Твои преданные слуги. Поэтому Тебе следует спасти его сына».
+- **ЧЧ Мадхья 10.54** — В «Бхагавад-гите» (5.18) сказано:видйа̄-винайа-сампанне бра̄хман̣е гави хастини ш́уни чаива ш́ва-па̄ке ча пан̣д̣ита̄х̣ сама-дарш́инах̣«Смиренные мудре
+- **ЧЧ Мадхья 10.55** — Прославив милосердие Шри Чайтаньи Махапрабху, Бхавананда Рай добавил: «Свой дом, богатство, слуг, пятерых сыновей и себя самого я приношу к Твоим лото
+- **ЧЧ Ади 10.134** — Шри Чайтанья Махапрабху сказал Бхавананде Раю: «Твои пять сыновей — дорогие Моему сердцу преданные. Рамананда Рай и Я суть одно, хотя мы и находимся в
+- **ЧЧ Мадхья 10.51** — Шри Чайтанья Махапрабху обнял Бхавананду Рая, с большим уважением отозвавшись о его сыне Рамананде Рае. | 
+- **ЧЧ Мадхья 10.52** — Шри Чайтанья Махапрабху выразил почтение и самому Бхавананде Раю, сказав: «В этом бренном мире невозможно найти подходящие слова, чтобы описать славу 
+- **ЧЧ Мадхья 10.58** — Шри Чайтанья Махапрабху принял подарок Бхавананды Рая со словами: «Я не колеблясь соглашаюсь, ибо ты для Меня не чужой. Вместе со своими домочадцами т
+- **ЧЧ Мадхья 10.60** — С этими словами Шри Чайтанья Махапрабху обнял Бхавананду Рая и коснулся Своими лотосными стопами голов его сыновей. | 
+- **ЧЧ Мадхья 10.61** — Затем Шри Чайтанья Махапрабху отправил Бхавананду Рая домой, а Ванинатху Паттанаяку оставил в качестве личного слуги. | 
+- **ЧЧ Антья 9.120** — „Сообщи Шри Чайтанье Махапрабху, что все сыновья Бхавананды Рая очень дороги мне. Для меня они как члены моей семьи“. | 
+- **ЧЧ Антья 9.145** — После этого все семейство Бхавананды Рая обсуждало милость Шри Чайтаньи Махапрабху. Эта милость стала очевидна для всех, хотя сначала они не распознал
+- **ЧЧ Антья 9.147** — Всех поразила та необычайная милость, которую Господь явил семье Бхавананды Рая. Никто не мог понять поведения Шри Чайтаньи Махапрабху. | 
+- **ПЛ 1.31.57** — В Бостоне стояла скверная погода. Дождь сменялся снегопадом, а когда снегопад прекращался, снова шел дождь. Прабхупада пробовал гулять во дворе перед 
+- **ПЛ 1.36.32** — Когда Бхавананда и Нара-Нараяна прибыли на место, Брахмананда Свами, проповедовавший в Восточной Африке всего лишь с одним помощником, был невероятно 
+- **ПЛ 1.36.55** — Бхавананда: Тогда господин Паттани пригласил Прабхупаду сесть на диван, покрытый чистой белой тканью. Прабхупада сел, и ему начали омывать стопы. Я вп
+- **ПЛ 2.37.27** — Тем временем в Лондоне Прабхупада встретился с некоторыми из своих учеников — профессиональными архитекторами и проектировщиками. Он хотел, чтобы они 
+- **ПЛ 2.38.132** — Еще в ноябре 1971 года, сразу после большого фестиваля ИСККОН в Дели, накануне первой поездки Прабхупады с учениками во Вриндаван, Ачьютананда Свами, 
+- **ПЛ 2.39.20** — Бхавананда: В своей хижине Прабхупада сидел на бамбуковом помосте. Внутри не было ничего, кроме кровати и нескольких циновок на полу. Там он чувствова
+- **ПЛ 2.40.164** — Хотя Гирираджа писал, что в настоящий момент он не собирается бросать свои обязанности, Прабхупада, прочитав письмо, пришел к выводу, что ему должны п
+- **ПЛ 2.41.13** — Тамала Кришна Госвами, Карандхара, Бхавананда, а также Шьямасундара решили обсудить все между собой, и чем дольше они говорили, тем яснее им становило
+- **ПЛ 2.42.6** — Иногда его раздражал стук молотков, которыми орудовали рабочие, но в общем на новом месте было спокойно. Преданных в Маяпуре было мало, и Прабхупада п
+- **ПЛ 2.42.9** — Однажды после сильного ливня со шквалистым ветром мраморная, трехметровой ширины веранда перед комнатой Прабхупады оказалась залита водой. Бхавананда 
+- **ПЛ 2.42.21** — Бхавананда: В Майяпуре Шрила Прабхупада открыл нам многие особенности индийской культуры. В 1970 году в Лос-Анджелесе он однажды попросил меня сшить в
+- **ПЛ 2.42.39** — Прабхупада стоял на крыше здания и смотрел на место рождения Чайтаньи Махапрабху, расположенное в километре от храма. — Им принадлежит место рождения 
+- **ПЛ 2.42.41** — — Конечно, Прабхупада! — воскликнул Бхавананда Госвами. — Здорово! | 
+- **ПЛ 2.42.73** — Старый кавираджа поставил диагноз: острая кровавая дизентерия. Он назначил лекарство, но оно не помогло. Тогда Прабхупада позвал Бхавананду и попросил
+- **ПЛ 2.43.181** — От предыдущего письма Шрилы Прабхупады Бхавананда и Джаяпатака слегка приуныли, посчитав, что духовный учитель ими недоволен. Но Прабхупада успокоил и
+- **ПЛ 2.46.14** — — Так что вы думаете? — спросил Прабхупада своих санньяси: Тамала Кришну, Бхавананду и Сатсварупу. — Написать? М-м? Сегодня ночью я набросал черновик.
+- **ПЛ 2.46.56** — Когда один преданный сказал Прабхупаде, что чувствует вялость после тяжелой зерновой пищи и потому предпочитает фрукты, Прабхупада ответил, что это но
+- **ПЛ 2.49.27** — Более пятидесяти взрослых преданных и тридцать бенгальских мальчиков — учеников гурукулы — ожидали Шрилу Прабхупаду у ворот. Прабхупада впервые увидел
+- **Наставления по поводу печати книг · 72-05 · 38** — Относительно литературы на хинди, меня очень вдохновило то, что ты вместе с Раманандой Прабху и Кширодакашайи Прабху озаботились такой серьезной работ
+- **Высшее образование, колледжи варнашрамы · 74-05 · 17** — Рад, что у вас получается поддерживать программу раздачи прасада по воскресеньям, и что объем этой программы уже достиг полутора тысяч человек. Надеюс
+- **Майяпур и Калькутта · 72-08 · 10** — Я сообщил Бхавананде и Тамала-Кришне Госвами, что они должны постараться расширить программу распространения прасада в Майяпуре, в противном случае, к
+- **Раздача пищи · 72-08 · 3** — Я сообщил Бхавананде и Тамала-Кришне Госвами, что они должны постараться расширить программу распространения прасада в Майяпуре, в противном случае, к
+- **Раздача пищи · 75-10 · 11** — В Бомбее я выплатил вперед 25000 рупий Бхавананде Махарадже для раздачи пищи голодающим по программе «Раздача пищи», так что все, что ты соберешь на п
+
+## Кандидаты (голое имя — нужен взгляд куратора): 289
+
+- **ЧЧ Ади 10.132** · `k1-books-app` — Как-то раз, обняв Рая Бхавананду, Господь сказал: «В прошлом ты рождался как царь Панду, а твои пять сыновей — как пять Пандавов». | 
+- **ЧЧ Ади 10.133** · `k1-books-app` — Пятерых сыновей Бхавананды Рая звали Рамананда Рай, Паттанаяка Гопинатха, Каланидхи, Судханидхи и Наяка Ванинатха. | 
+- **ЧЧ Ади 12.88** · `k1-books-app` — Важной ветвью Гададхары Пандита считается Шивананда Чакраварти, тридцать третья ветвь. Он постоянно, с непоколебимой верой жил во Вриндаване. | В «Гаура-ганоддеша-дипике»
+- **ЧЧ Мадхья 1.130** · `k1-books-app` — Позже Господь встретился со Сварупой Дамодарой Госвами и получил от этого огромное удовольствие. Затем Он встретился с Шикхи Махити и Бхаванандой Раем, отцом Рамананды Ра
+- **ЧЧ Мадхья 11.108** · `k1-books-app` — Царь сказал: «Сын Бхавананды Рая, Ванинатха, а с ним еще пять или семь человек пошли в храм, чтобы принести остатки трапезы Господа Джаганнатхи». | 
+- **ЧЧ Антья 9.13** · `k1-books-app` — Однажды к Шри Чайтанье Махапрабху прибежали люди и сообщили: «Гопинатха Паттанаяка, сын Бхавананды Рая, осужден на смерть старшим сыном царя, бара-джаной, и уже стоит на 
+- **ЧЧ Антья 9.61** · `k1-books-app` — «Члены семьи Бхавананды Рая состоят на службе у царя, но они расхищают собираемые для казны налоги». | 
+- **ЧЧ Антья 9.102** · `k1-books-app` — Царь сказал: «Я все равно прощу Гопинатхе Паттанаяке все его долги, но ты не сообщай об этом Господу. Просто скажи Ему, что все семейство Бхавананды Рая, включая Гопинатх
+- **ЧЧ Антья 9.103** · `k1-books-app` — «Я глубоко уважаю Бхавананду Рая и преклоняюсь перед ним. И потому, конечно же, я люблю его сыновей». | 
+- **ЧЧ Антья 9.125** · `k1-books-app` — „Царевич принял решение без моего ведома, но на самом деле для меня все сыновья Бхавананды Рая как родные“. | 
+- **ЧЧ Антья 9.126** · `k1-books-app` — «„Благодаря близким отношениям с ними я простил Гопинатхе Паттанаяке все его долги. Шри Чайтанья Махапрабху об этом не знает. Мое решение вызвано только близостью к семье
+- **ЧЧ Антья 13.111** · `k1-books-app` — Рамадас Вишваса стал жить в Джаганнатха-Пури и преподавать «Кавья-пракашу» семье Паттанаяков [потомкам Бхавананды Рая]. | 
+- **ПЛ 1.29.138** · `k1-books-app` — Бхавананда: Все как с ума посходили. Звук был такой, что под этим мостом просто уши закладывало. Прабхупада танцевал, прыгая на колеснице. | 
+- **ПЛ 1.29.147** · `k1-books-app` — Бхавананда: Многие из тех, кто пришел на Ратха-ятру, находились под воздействием наркотиков. Мы, разумеется, наркотиков не принимали, но кайф у нас был гораздо сильнее, ч
+- **ПЛ 1.31.64** · `k1-books-app` — Это был единственный храм, являющийся собственностью ИСККОН, — все остальные помещения снимались, — и Прабхупада захотел сам спроектировать его отделку. Услуги профессион
+- **ПЛ 1.31.65** · `k1-books-app` — Бхавананда: Мы прикинули, в какой части храма у нас будут апартаменты Прабхупады, и Карандхара сделал там ванную. Затем приехал Прабхупада и сказал: — Здесь будет моя гос
+- **ПЛ 1.31.72** · `k1-books-app` — Бхавананда: В первый раз войдя в алтарную комнату после утренней прогулки, он направился к алтарю Гуру-Гауранги и поклонился, Мы тоже поклонились. Затем он встал и подоше
+- **ПЛ 1.32.130** · `k1-books-app` — Написал он и Бхавананде, в Нью-Йорк: | 
+- **ПЛ 1.35.36** · `k1-books-app` — Бхавананда, президент нью-йоркского храма, оформил алтарную комнату бруклинского центра в ярких тонах. Вьясасана Прабхупады была настоящим шедевром из клетчатой и полосат
+- **ПЛ 1.36.31** · `k1-books-app` — Как-то раз, общаясь с индийцем, господином Р. Б. Пандьей из Момбасы, что в Восточной Африке, Прабхупада между прочим пожаловался ему на свое здоровье. Господин Пандья ска
+- **ПЛ 2.37.111** · `k1-books-app` — Бхавананда: Один человек, помогавший нам с организацией пандала, выразил свое несогласие: «О, Свамиджи разгневался. Это нехорошо». Однако Шрила Прабхупада, похоже, сделал
+- **ПЛ 2.39.21** · `k1-books-app` — Джананиваса: В первый раз придя посмотреть на Божества, Прабхупада спросил: «Кто одевает Божеств?». Кто-то ответил: «Джананиваса». Божества стояли на простом, ничем не ук
+- **ПЛ 2.42.10** · `k1-books-app` — К тем преданным, которые посвятили свою жизнь осуществлению маяпурского проекта, Прабхупада проявлял особую благосклонность и был глубоко признателен им. Однажды вечером 
+- **ПЛ 2.42.11** · `k1-books-app` — Бхавананда: Рабочие-мраморщики жили в домиках из пальмовых ветвей у самой стройплощадки. Возле строящегося здания гостиницы стояла колонка, здесь мы мылись, и отсюда же р
+- **ПЛ 2.42.13** · `k1-books-app` — Бхавананда: Мы могли выдержать столько испытаний, ибо воспринимали это как исполнение воли Шрилы Прабхупады. О дезертирстве никто не помышлял. А что еще мне было делать? 
+- **ПЛ 2.45.264** · `k1-books-app` — «Чайтанья-чаритамрита» полностью закончена, все двенадцать частей, а напечатаны пока только три. А теперь почти закончена еще и Пятая песнь. Почему эти книги до сих пор н
+- **БР 1.87** · `k1-books-app` — Formerly they were worshippers of Sri Laksmi Narayana, but by the favor of Mahaprabhu they later became great devotees of Radha Krsna.84 | 
+- **БР 1.272** · `k1-books-app` — Kaviraja and Narottama insiparable and people used to utter their names as though they were one person - like Nara-Narayan.272-273 | 
+- **БР 1.289** · `k1-books-app` — His loving mother Narayani, was a sweet natured woman.  289 | 
+- **БР 1.313** · `k1-books-app` — From Vrndavana Mahaprabhu started for Prayag and when Lokanath heard that he became extremely perturbed.312 | 
+- **БР 1.314** · `k1-books-app` — He resolved to go to Prayag on the following morning but Mahaprabhu appeared to him in a dream and ordered him to stay in Vrndavana. | 
+- **БР 1.394** · `k1-books-app` — The experts say that Sri Gauramandala was God Narayana Himself and from that holy dham all desires could be fulfilled.393 | 
+- **БР 1.397** · `k1-books-app` — "He who accepts the associates of gauranga as eternally accomplished devotees gets Sri Vrajendra Suta (Krsna) and whoever regards Sri Gauramandala as God narayana Himself
+- **БР 1.436** · `k1-books-app` — Many persons became his disciples, namely Ganga Narayana, Santosha and many others.  All credits went to Sri Narottama for this.436-437 | 
+- **БР 1.454** · `k1-books-app` — King Hari Narayana, a devout Vaisnava, did not so respect any other person except Ramacandra.454 | 
+- **БР 1.455** · `k1-books-app` — I check myself for going into details regarding the initiation of Hari Narayana by Ramacandra or the initiation of other people under Hari Narayana.455 | 
+- **БР 1.456** · `k1-books-app` — Sri Govinda dasa composed the book Sri Rama Carita and dedicated it to Hari Narayana.456 | 
+- **БР 1.461** · `k1-books-app` — "All glories to him who is worshipped by maruta nandana as the only God.  I Govinda dasa, always keep in my heart the truth that Raja Hari Narayana is his guardian."460 |
+- **БР 1.462** · `k1-books-app` — Being ordered by Sri Santosh Dutta, Raj Hari Narayana wrote the drama named Sangita Madhava.461 | 
+- **БР 1.556** · `k1-books-app` — The names of his five sons were Sri Purusottama, Jagannatha, Narayana, Murari and Mukunda.   559 | 
+- **БР 1.631** · `k1-books-app` — After Vrndavana Prabhu went to Prayaga where He met Rupa and Vallabha.651 | 
+- **БР 2.166** · `k1-books-app` — By chance a world renowned scholar paid a visit to Navadvipa.  He advertised himself as the representative of Sri Sarasvati devi by whose mercy he had become a great scho
+- **БР 2.202** · `k1-books-app` — In Ramkeli Rupa and Sanatana heard that Prabhu had gone to Vrndavana.  We do not know what motivated them but at that time they renounced everything related to wealth, kn
+- **БР 3.57** · `k1-books-app` — During the lifetime of Sri Krsna Caitanya, Pratapa Rudra Maharaja had entrusted his state to his son.  The king absorbed himself in singing the glories of Mahaprabhu with
+- **БР 4.197** · `k1-books-app` — Visit to Gaya, Kashi, Ayodhya, Prayaga and Mathura | 
+- **БР 4.207** · `k1-books-app` — From Kashi he travelled quickly to Ayodhya and Prayaga, two places which impressed him deeply.187 | 
+- **БР 5.42** · `k1-books-app` — In the Patala Khanda of Padma Purana states: Mathura is more glorious than the Vaikuntha dham of Narayana for anyone who spends even one day in Mathura he will become dev
+- **БР 5.68** · `k1-books-app` — This next place is called Ghuhya tirtha.  One who bathes in this place gains salvation and goes to Visnu tirtha.  (Adi Varaha Purana) This next place known as Prayaga thi
+- **БР 5.96** · `k1-books-app` — This place is called Asikunda Tirtha.  If anyone gets the darshan of the four deities - namely Varaha Devi, Narayani Devi, Yamana devi and the auspicious Langali Devi - a
+- **БР 5.121** · `k1-books-app` — Raghava also pointed out another place known as Garuda Govinda.  Once, just in play, Sridham transformed himself into Garuda and Sri Krsna also turned into Visnu Narayana
+- **БР 5.156** · `k1-books-app` — In the Govardhan Ashrayadasaka of Stavavali it is given in an inscription: this is Yasa Sthali where Radha, the lover of Krsna was worshipped by hundreds of Lakshmis.  It
+- **БР 5.260** · `k1-books-app` — The inhabitants of Gokul would rest under this tree and Mahaprabhu also sat here.  In the course of time Mahaprabhu came to Agravana from Prayaga and then went to see the
+- **БР 5.261** · `k1-books-app` — Mahaprabhu had darshan of Sri Madhavadeva in Prayaga and then danced with his followers in ecstatic devotional love.  After taking darshan of Skshayavata he bathed in the
+- **БР 6.847** · `k1-books-app` — Yadava Acarya, Narayana the fortunate, Sri Pundarikshya, Govinda, Ishana.513 | 
+- **БР 7.57** · `k1-books-app` — "Only Lord Narayana can bring good to such a person.  Just see how he favored me the entire Kali Yuga which is beyond anyones's power of description."64 | 
+- **БР 7.59** · `k1-books-app` — "In this Nadia lila Lord Narayana delivered these two notorious brothers who were once demons amongst the inhabitnts of Nadia."66 | 
+- **БР 8.12** · `k1-books-app` — The brahmin denigrated his own position saying that as a sophist he had not recognised Nimai whom he considered simply a human being.  According to the Vaisnava scripture
+- **БР 8.16** · `k1-books-app` — The brahmin informed Narottama that Navadvipa was a large town wherein he would find many companions of Nimai.  He directed Narottama to go Mayapur first and pointed out 
+- **БР 9.35** · `k1-books-app` — Srinivasa had preciously told Jiva Gosvami about Ramacandra, so Sri Jiva ordered his followers to bring Ramacandra to his place.  When Ramacandra arrived he bowed at the 
+- **БР 9.52** · `k1-books-app` — Acarya Prabhu's favor towards Hari Narayana | 
+- **БР 9.53** · `k1-books-app` — King Hari Narayana of Sikhara bhumi wanted to be a disciple of Srinivasa Acarya.  As he preferred the worship of Lord Ramacandra, he wanted to be initiated in Sri Rama ma
+- **БР 9.62** · `k1-books-app` — Having learnded their program, Srinivasa happily went back to Jajigrama and met Ramacandra Kaviraja and the others.  He told Ramacandra everything and they selected a pla
+- **БР 10.22** · `k1-books-app` — Sri Acarya was eager to see his favorite associate Narottama, and he travelled quickly from Kanchanagaria to Kheturi with his disciples.  I will mention the names of some
+- **БР 10.55** · `k1-books-app` — As they approached Navadvipa, each member of the travelling party hoped to visit the holy place although the memory of Mahaprabhu saddened them.  As they entered the holy
+- **БР 11.106** · `k1-books-app` — Absorbed in their discussions time passed deep into the night, they ate something and went to bed and in the morning Sri Isvari consoled the wife of Sri Acarya and left f
+- **БР 12.12** · `k1-books-app` — All glories to Sri Jiva and Sridasa Vrndavana.  Glories to Krsnadasa and Sri Gopala Narayana.13 | 
+- **БР 12.28** · `k1-books-app` — A song in Caitanya Bhagavat states; Jaya Sri Nadia, the abode of happiness.  Nadia is a wonderful place where Brahmacaris, grihasta, vanaparasta and sannyasis all lived p
+- **БР 12.77** · `k1-books-app` — Parvati folded her hands and answered him gladly, "I know that you will bendict the Kali Yuga by your incarnation.  You will easily destroy the tapa traya of the universe
+- **БР 12.155** · `k1-books-app` — Narada gladly told him, "I had gone to see Sri Narayana whom I found was engaged in discussing with is followers about Navadvipa all the time.  Navadvipa is hte most beau
+- **БР 12.158** · `k1-books-app` — This Navadvipa dharma was the best of all dharmas where the Sarvadharma Nath used to live.  I have come from Sri Vaikuntha Narayana.  Am I able to see him in this place?6
+- **БР 12.166** · `k1-books-app` — Then Prabhu disappeared leaving Narada in a perplexed state of mind.  He stayed for sometime in this Narayana Pitha and then started for a tour programme.  As Narada had 
+- **БР 12.167** · `k1-books-app` — As the riches of Sri Vaikuntha revealed itself here it came to be known as Vaikunthapura.  The king of this place was a very efficient man who manifested the worship of S
+- **БР 12.168** · `k1-books-app` — Some times he used to go to the house of Vallava Misra and privately favoured Vallava Misra very much.  As the brahmin favored Vallava Misra adored his gurudeva.  He had 
+- **БР 12.169** · `k1-books-app` — Due to the wish of Prabhu, he checked somehow his feelings.  He stayed that night there and then cme to his cottage. Entering into his poor cottage he began to weep over 
+- **БР 12.170** · `k1-books-app` — While the brahmin had been eulogising Prabhu, he saw the darshan of Prabhu and the Vaikuntha Vilasa of PRabhu in his hut.  He saw Sri Gaura Candra sitting on a ornamental
+- **БР 12.212** · `k1-books-app` — In Sri Krsna Caitany Carita - First chapter.  Henceforth, Sri Gauradeva who was an expert in scriptures and a great scholar also, gave him the name of Sri Pundara Misra. 
+- **БР 12.520** · `k1-books-app` — It was known that Hamsa had been the disciple of Sri Narayana whose disciples had been Sanka and the fowe others(Chatusama). | 
+- **БР 12.527** · `k1-books-app` — His (Swarupa) favorite diceiple had been Sri Madhavacharaya whose disciple had been Srimadbalavadracharya.    2260 | 
+- **БР 12.734** · `k1-books-app` — One day at the house of Srivasa, Prabhu bestowed His mercy upon a yavana tailor who lived by the side of Srivasa's house and used to stitch clothes for Srivasa.  The Lord
+- **БР 12.872** · `k1-books-app` — Srinivasa then awoke, but soon fell asleep once more and again saw Sacinandana sitting on another jeweled throne a different area of His house.  The Lord's elegant appear
+- **БР 13.39** · `k1-books-app` — Yadunandanacarya's wife, Lakxmi, was a very humble and submissive lady, she had two very beautiful daughters named Sreemati and Narayani.  By the arrangement of Sri Iswar
+- **БР 15.5** · `k1-books-app` — Syamananda traveled from Vraja to Gauramandala, then quickly went to Utkala via Amvika.  He halted at his birthplace, Dharenda village, in Dandeswara, and from there went
+- **БР 15.18** · `k1-books-app` — The character of Sri Ganganarayana prabhu. (from the branch of Srila Narottama) | 
+- **БР 15.19** · `k1-books-app` — Sri Thakura Narottama was regarded by all as the deliver of the sinful.  His disciple, Ganganarayana Chakravarty, was also a powerful preacher and scholar.  Many poets ha
+- **ЧБ Ади 1.170** · `k1-books-app` — В Антья-кханде Господь дарует спасение Шри Рамананде Раю и совершает игры в Матхуре. | Шри Рамананда Рай был губернатором Калинги, одного из княжеств, подчиненных Махарад
+- **ЧБ Мадхья 1.197** · `k1-books-app` — «Чандала не является чандалом, если он воспевает имена Кришны, а брахман, занятый греховной деятельностью, по сути не является брахманом». Даже если преданный Кришны прин
+- **ЧБ Мадхья 3.7** · `k1-books-app` — Все преданные отбросили мысли о своём состоянии, забыли о детях и домашнем хозяйстве, и день и ночь проводили киртан вместе с Господом. Постоянно заннимаясь киртаном вмес
+- **ЧБ Мадхья 5.27** · `k1-books-app` — svanubhavanande nасе prabhu dui-jana ksane kolakuli kari' karaye krandana Когда два Господа танцевали погружённые в трансцендентный экстаз любовных переживаний, Они время
+- **ЧБ Мадхья 7.38** · `k1-books-app` — asiya rahila navadvipe gudha-rupe раrата bhogira praya sarva-loke dekhe Он прибыл и скрытно проживал в Навадвипе, где каждый относился к нему как к закоренелому материали
+- **ЧБ Мадхья 10.245** · `k1-books-app` — "Всё сказанное тобой, безусловная истина. Никто без преданного служения не сможет достичь совершенства, даже если увидит Меня лицом к лицу". Шри Гаурасундара сказал: "О М
+- **ЧБ Мадхья 17.94** · `k1-books-app` — "Точно так же, Кришна является Царём царей, в то время как Брахма и Шива, создатель и разрушитель, это Его слуги". В Шримад-Бхагаватам (3.14.29) говорится: "Брахма и друг
+- **ЧБ Мадхья 18.36** · `k1-books-app` — sarva-bhave тасе maha-vidusaka-praya Полностью отрешённый Он танцевал в разных настроениях, купаясь в океане блаженства. | 
+- **ЧБ Мадхья 18.139** · `k1-books-app` — hena dadhaite keha nare kоnа jana kоn prakrtira bhave nасе narayana? Никто не был до конца уверен, в каком из супружеских настроений танцевал Господь Нараяна. Слово дадха
+- **ЧБ Мадхья 21.46** · `k1-books-app` — "hari-bola hari-bola jaya narayana" baliya anande nасе madyapera gana Пьяницы радостно танцевали и пели, "Хари бол! Хари бол! Джая Нараяна!" | 
+- **ЧБ Мадхья 25.40** · `k1-books-app` — Гаурачандра танцевал, охваченный экстатическими настроениями. По прошествии какого-то времени, Он и преданные завершили киртан. Слово сванубхавананда означает следующее: 
+- **ЧБ Антья 2.148** · `k1-books-app` — uttarila giya nаukа sri-prayaga-ghate nаukа haite mahaprabhu uthilena tate Когда лодка причалила у пирса Шри Праяг-гхаты, Махапрабху сошёл на берег. | 
+- **Цели общения · 71-01 · 9** · `k1-books-app` — Твое зимнее расписание очень хорошо. Я очень рад, что храмовое поклонение идет своим чередом, и что ты провел программу с обсуждением всех наших книг. Такое групповое обс
+- **Сотрудничество, благодарность и соревнование · 74-04 · 77** · `k1-books-app` — Пожалуйста, продолжайте, работайте вместе в духе сотрудничества, делайте все необходимое; тогда я наконец смогу прекратить тратить свою мыслительную энергию на такое множ
+- **Возвращение к Богу · 72-08 · 19** · `k1-books-app` — Мои особые благословения Палике Прабху и Каушалье Прабху, которые так много делают для нашего Господа. Должно быть, они имеют особое благословение вернуться домой, к Богу
+- **Желание Шрилы Прабхупады печатать книги · 75-05 · 19** · `k1-books-app` — Чайтанья-чаритамрита готова, все двенадцать частей, а опубликованы всего только три. Почти закончена Пятая Песнь Шримад-Бхагаватам, так почему же эти книги не публикуются
+
+## Омонимы (нарицательное, в книгу не идут): 20
+
+- ЧБ Мадхья 6.149 · `k1-books-app`
+- ЧБ Мадхья 16.103 · `k1-books-app`
+- ЧБ Мадхья 19.155 · `k1-books-app`
+- ЧБ Мадхья 23.498 · `k1-books-app`
+- ЧБ Мадхья 24.56 · `k1-books-app`
+- ЧБ Антья 2.3 · `k1-books-app`
+- ЧБ Антья 5.34 · `k1-books-app`
+- ЧБ Антья 5.286 · `k1-books-app`
+- ЧБ Антья 10.37 · `k1-books-app`
+- Bhakti-Ratnakara.excerpts.EN.txt, offset 46909 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3646866 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3992159 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 4001775 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 4061899 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 4083835 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 4915207 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 4972113 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 5060724 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 5438850 · `k2-archive`
+- Lives-of-the-Saints.EN.txt, offset 667548 · `k2-archive`
