@@ -433,7 +433,9 @@ def build(dossier, hero_names, keep=None, per_work=MAX_PER_WORK):
                 prev = [x for t in prev.get("tabs", [])[:1] for st in t.get("subtabs", []) for x in st.get("sections", [])]
             for x in prev if isinstance(prev, list) else []:
                 if isinstance(x, dict) and str(x.get("h", "")).startswith(SOURCE_HEADS) and x.get("p"):
-                    vk.append({k: x[k] for k in ("h", "p", "see") if x.get(k)})
+                    y = {k: x[k] for k in ("h", "p", "see") if x.get(k)}
+                    y["p"] = [str(t).replace("'", "\u2019") for t in y["p"]]   # ЗКН-П003: перенесённый стих — тоже проза карточки, прямой апостроф гейт не пропустит
+                    vk.append(y)
         if books or own_bhajans:
             cite = [({"ref": b["title"], "to": "/" + b["slug"]} if b.get("slug")
                      else {"ref": b["title"]}) for b in books]
