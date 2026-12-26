@@ -318,11 +318,13 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
     else onOpenEntity(b.id, "scripture");
   };
 
+  // труды ачарьев, у которых есть карточка, но нет в каталоге книг: показываем в «Книгах» следом за каталогом
+  const scriptRows: Person[] = (r.scriptures ?? []).filter((x) => !bookHits.some((b) => b.id === x.id || (b.title || "").toLowerCase() === (x.name_ru || "").toLowerCase()));
   // «Святые места»: карточки мест из библиотеки и места раздела «Дхама» (у тех свой адрес /dhama/<дхама>/<место>)
   const placeRows: Person[] = [...r.places, ...(r.tirthas ?? []).map((t) => ({ id: t.dhama + "/" + t.id, type: "tirtha", name_ru: t.name_ru, name_iast: t.name_iast }))];
   const goPlace = (p: Person) => (p.type === "tirtha" ? goNav("/dhama/" + p.id) : goEntity(p.id, p.type));
   const counts: Record<GroupKey, number> = {
-    people: r.personalities.length, books: bookHits.length, verses: r.verses.length,
+    people: r.personalities.length, books: bookHits.length + scriptRows.length, verses: r.verses.length,
     chapters: r.chapters.length, prayers: r.prayers.length, kirtans: kirtanHits.length,
     places: placeRows.length, centers: centresUnified.length, restaurants: restaurantsHits.length,
     cities: cityHits.length, recipes: recipeHits.length, tools: toolHits.length, pages: r.pages.length,
@@ -451,6 +453,9 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
           <Section title="Книги" count={counts.books}>
             {bookHits.slice(0, vis("books")).map((b) => (
               <Row key={"b" + b.id} active={activeId === "b:" + b.id} ch={mono(b.title)} title={b.title} iast={b.iast || null} sub={b.readable ? null : "скоро"} toks={toks} onTap={() => openBook(b)} />
+            ))}
+            {scriptRows.slice(0, Math.max(0, vis("books") - bookHits.length)).map((x) => (
+              <Row key={"bs" + x.id} active={activeId === "bs:" + x.id} ch={mono(x.name_ru || x.id)} title={x.name_ru || x.id} iast={x.name_iast} toks={toks} onTap={() => goEntity(x.id, "scripture")} />
             ))}
             {activeFilter === "all" && counts.books > PREVIEW && <MoreLink n={counts.books} active={activeId === "more:books"} onTap={() => setFilter("books")} />}
           </Section>

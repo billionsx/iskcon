@@ -222,6 +222,8 @@ function normNeedle(q: string): string {
   return q.toLowerCase()
     .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")   // снимает диакритику IAST разом
     .replace(/ё/g, "е")
+    // «уджвала» должна находить «Уджжвала», «удхава» — «Уддхаву»: двойные буквы пишут по-разному. Тот же свод — в указателе.
+    .replace(/(.)\1+/g, "$1")
     .trim();
 }
 
