@@ -1,0 +1,45 @@
+{
+  "entity_id": "champakalata",
+  "names": [
+    "Campakalatā-Gopī",
+    "Champakalata-Gopi",
+    "Чампакалата-гопи"
+  ],
+  "short": "Чампакалата-гопи",
+  "full": "Чампакалата-гопи",
+  "gen": "Чампакалата-гопи",
+  "strict": [
+    "Чампакалата-гопи"
+  ],
+  "forms": [
+    "campakalat",
+    "champakalat",
+    "gopi",
+    "гопи",
+    "чампакалат"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

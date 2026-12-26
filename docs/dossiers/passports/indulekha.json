@@ -1,0 +1,44 @@
+{
+  "entity_id": "indulekha",
+  "names": [
+    "Indulekha-Gopi",
+    "Indulekhā-Gopī",
+    "Индулекха-гопи"
+  ],
+  "short": "Индулекха-гопи",
+  "full": "Индулекха-гопи",
+  "gen": "Индулекха-гопи",
+  "strict": [
+    "Индулекха-гопи"
+  ],
+  "forms": [
+    "gopi",
+    "indulekh",
+    "гопи",
+    "индулекх"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
