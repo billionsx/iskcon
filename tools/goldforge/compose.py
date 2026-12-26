@@ -485,7 +485,13 @@ def build(dossier, hero_names, keep=None, per_work=MAX_PER_WORK):
     for f in sorted(actor, key=lambda x: (x["src"], x.get("div", ""), x.get("ordinal", 0))):
         zh.setdefault((f["src"], top_div(f)), {}).setdefault(chapter_label(f), []).append(f)
     subs = []
-    for (src, _t), chapters in zh.items():
+    # 26.12.2026: книги шли по алфавиту кода, и «Житие» Дхрувы Махараджа открывалось одной строкой из
+    # «Чайтанья-мангалы», а Четвёртая песнь «Бхагаватам» стояла второй. Первой идёт книга, где о герое
+    # сказано больше всего. Внутри книги порядок прежний — по песням и главам.
+    _w = {}
+    for f in actor:
+        _w[f["src"]] = _w.get(f["src"], 0) + 1
+    for (src, _t), chapters in sorted(zh.items(), key=lambda kv: -_w.get(kv[0][0], 0)):
         sample = next(iter(next(iter(chapters.values()))))
         secs = []
         for h, fs in chapters.items():
