@@ -107,7 +107,9 @@
 /* ── герой: кадр во весь экран, медленно отъезжает и гаснет под текстом ── */
 /* кадр стоит на месте, а страница наезжает на него сверху, как занавес */
 .mds-hero { position: relative; height: 100svh; }
-.mds-hero-pin { position: fixed; inset: 0; z-index: 0; overflow: hidden; visibility: var(--hero-vis, visible); }
+/* Закреплённый слой не ловит колесо и палец: прокрутка от закреплённого элемента уходит в окно, а не в ленту —
+   первый экран не листался, пока курсор или палец были на снимке. */
+.mds-hero-pin { position: fixed; inset: 0; z-index: 0; overflow: hidden; visibility: var(--hero-vis, visible); pointer-events: none; }
 .mds-main { position: relative; z-index: 1; background: rgb(0, 0, 0); }
 .mds-main::before { content: ""; position: absolute; left: 0; right: 0; top: -22svh; height: 22svh; pointer-events: none; background: linear-gradient(to bottom, rgba(0,0,0,0), rgb(0,0,0)); }
 .mds-hero-img {
