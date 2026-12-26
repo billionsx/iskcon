@@ -384,7 +384,7 @@ def cmd_publish(a):
     # прежний текст читается из базы как есть: prev_card отдаёт только выкованные книги, а карточка начального
     # уровня — простой список разделов, и первая версия этой проверки её не видела (Амбариша, Бхарата Махарадж)
     _raw = (d1.query("SELECT longform FROM entity_profiles WHERE entity_id=?1", [a.entity_id]) or [{}])[0].get("longform") or ""
-    if not a.force and len(longform) < 2500 and len(_raw) > len(longform):
+    if not a.force and len(longform) < 6000 and len(_raw) > len(longform):
         sys.exit("::error title=ГЕЙТ::✗ книга беднее прежней карточки (%d < %d симв.) — публикация отменена"
                  % (len(longform), len(_raw)))
     prevp = DOSSIERS / ("%s.prev.json" % a.entity_id)
