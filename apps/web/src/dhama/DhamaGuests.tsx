@@ -8,6 +8,7 @@
  *
  * Данные — один блок страницы (kind = "guests", text = JSON), файлы — своё хранилище.
  */
+import { lite, liteFallback } from "./lite";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { MediaViewer, type ViewerMedia } from "../MediaViewer";
@@ -39,7 +40,7 @@ function Tile({ item, label, onOpen }: { item: GuestItem; label: string; onOpen:
       style={{ position: "relative", flex: "0 0 auto", width: `var(--guest-tile, ${TILE_W}px)`, aspectRatio: "3 / 4", padding: 0, border: "none", cursor: "pointer",
         borderRadius: "var(--radius-md)", overflow: "hidden", background: "var(--color-fill-1)", scrollSnapAlign: "start",
         transform: pressed ? "scale(0.97)" : "none", transition: "transform .16s ease" }}>
-      {pic ? <img src={pic} alt="" loading="lazy" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} /> : null}
+      {pic ? <img src={lite(pic)} onError={liteFallback(pic)} alt="" loading="lazy" decoding="async" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} /> : null}
       {item.kind === "video" && (
         <span style={{ position: "absolute", left: 8, bottom: 8, display: "inline-flex", alignItems: "center", gap: 4, height: 22, padding: "0 8px 0 7px",
           borderRadius: 11, background: "rgba(0,0,0,0.52)", color: "rgba(255,255,255,0.96)", backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)",

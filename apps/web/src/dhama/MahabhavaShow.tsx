@@ -9,6 +9,7 @@
  * Движение привязано к прокрутке одним слушателем: он пишет в элементы CSS-переменную
  * --p (0…1), всё остальное считает CSS (show.css). Перерисовок React на прокрутке нет.
  */
+import { lite, liteFallback } from "./lite";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import "./show.css";
 import { DhamaGuests, type Guest } from "./DhamaGuests";
@@ -150,7 +151,7 @@ function Rail({ images, caps }: { images: string[]; caps?: (string | null)[] }) 
       <div ref={track} className="mds-rail-track" onScroll={(e) => setIdx(Math.max(0, Math.min(n - 1, Math.round(e.currentTarget.scrollLeft / Math.max(1, step())))))}>
         {images.map((src, i) => (
           <button key={i} type="button" className="mds-shot" aria-label={`Фотография ${i + 1} из ${n}`} onClick={() => setOpen(i)}>
-            <img src={src} alt={caps?.[i] ?? ""} loading="lazy" decoding="async" />
+            <img src={lite(src)} onError={liteFallback(src)} alt={caps?.[i] ?? ""} loading="lazy" decoding="async" />
             {caps?.[i] && <span className="mds-shot-cap">{caps[i]}</span>}
           </button>
         ))}
