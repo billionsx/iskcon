@@ -362,7 +362,15 @@ export default function ContentDetailPage({ slug, onBack, onOpenContent, onOpenB
 
       <div ref={scrollRef} style={{ flex: 1, minHeight: 0, overflowX: "hidden", overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch" }}>
         {!data && !err && <div style={{ textAlign: "center", color: "var(--color-label-2)", padding: "140px 0", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)" }}>Загрузка…</div>}
-        {err && <div style={{ textAlign: "center", color: "var(--color-label-2)", padding: "140px 16px", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)" }}>Не удалось загрузить.</div>}
+        {err && (
+          /* Сюда приходит и неизвестный адрес: пустой экран со словами «Не удалось загрузить» выглядел как сбой сети
+             и не давал выхода. Говорим как есть и ведём на главную. */
+          <div style={{ textAlign: "center", padding: "120px 16px", fontFamily: "var(--font-text)" }}>
+            <div style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-title-2)", fontWeight: 700, color: "var(--color-label)" }}>Такой страницы нет</div>
+            <div style={{ marginTop: 8, color: "var(--color-label-3)", fontSize: "var(--text-subhead)" }}>Адрес мог измениться, или в нём опечатка. Если пропала связь — попробуйте ещё раз.</div>
+            <a href="/" style={{ display: "inline-flex", alignItems: "center", marginTop: 20, minHeight: 44, padding: "0 22px", borderRadius: 999, background: "var(--color-label)", color: "var(--color-bg)", fontSize: "var(--text-subhead)", fontWeight: 600, textDecoration: "none" }}>На главную</a>
+          </div>
+        )}
 
         {data && (
           <>
