@@ -6,6 +6,8 @@
  * слайдер с авто-сменой раз в 3 секунды (см. CardCover). Если для личности
  * галереи нет — карточка показывает одиночное фото из data.image.
  */
+import { COMMONS_IMAGES } from "./commonsImages";
+
 export const PERSONA_GALLERY: Record<string, string[]> = {
   // Шри Кришна — Верховная Личность Бога. Главная обложка: krishna-0026.
   krishna: [
@@ -76,5 +78,7 @@ export function galleryFor(id: string, fallbackImage?: string | null): string[] 
   const out = fallbackImage ? [fallbackImage] : [];
   const m = DHAMA_MURTI[id];
   if (m && !out.includes(m)) out.push(m);
+  const c = COMMONS_IMAGES[id]?.src;   // свободный образ с Викисклада — когда своего нет
+  if (c && !out.length) out.push(c);
   return out;
 }

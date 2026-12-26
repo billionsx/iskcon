@@ -30,6 +30,7 @@ import { cleanCardText } from "./cardText";
 import { SectionSubTabs } from "./SectionSubTabs";
 import { COVER_FALLBACK } from "./ui/CoverFallback";
 import { ROUTES, url } from "./routes";
+import { COMMONS_IMAGES } from "./commonsImages";
 // ЗКН-Н092: адрес книги строит один модуль.
 import { bookPath } from "./bookPath";
 
@@ -1485,6 +1486,15 @@ export default function EntityPage({ id, onBack, onOpen, onNavigate, onOpenColle
                 context: `Герой · ${data.name_ru || id} · /entity/${id}`,
               })}
             />
+            {(() => {
+              const c = COMMONS_IMAGES[id];
+              if (!c || galleryFor(id, data.image)[0] !== c.src) return null;
+              return (
+                <a href={c.page} target="_blank" rel="noopener noreferrer" style={{ display: "block", marginTop: 8, padding: "0 4px", fontFamily: "var(--font-text)", fontSize: "var(--text-caption2)", letterSpacing: "var(--ls-caption2)", color: "var(--color-label-3)", textDecoration: "none" }}>
+                  Изображение: {c.credit}
+                </a>
+              );
+            })()}
 
             {dossier ? (
               <>
