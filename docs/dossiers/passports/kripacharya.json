@@ -1,0 +1,43 @@
+{
+  "entity_id": "kripacharya",
+  "names": [
+    "Kripacharya",
+    "Kṛpācārya",
+    "Крипачарья"
+  ],
+  "short": "Крипачарья",
+  "full": "Крипачарья",
+  "gen": "Крипачарьи",
+  "strict": [
+    "Крипачарья"
+  ],
+  "forms": [
+    "kripachary",
+    "krpacary",
+    "крипачарь"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
