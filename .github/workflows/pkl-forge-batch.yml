@@ -114,7 +114,7 @@ jobs:
       - name: Самоцепочка — следующий пакет
         if: always() && steps.batch.outputs.rest != ''
         env:
-          GH_TOKEN: ${{ secrets.GH_TOKEN || github.token }}
+          GH_TOKEN: ${{ github.token }}   # 26.12.2026, решение основателя: очередь идёт сама; секрет GH_TOKEN отозван
         run: |
           sleep 10
           gh workflow run pkl-forge-batch.yml -R "${{ github.repository }}" \
