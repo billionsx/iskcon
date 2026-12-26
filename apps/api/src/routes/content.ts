@@ -30,6 +30,12 @@ contentRouter.get('/resolve', async (c) => {
   if (ci) return c.json({ kind: 'content', type: ci.type });
   const pr = (await c.env.DB.prepare(`SELECT 1 AS x FROM prayers WHERE slug = ? LIMIT 1`).bind(slug).first()) as Row | null;
   if (pr) return c.json({ kind: 'bhajan' });
+  // 27.12.2026: место, писание, понятие — тоже карточки с адресом /{id}, но холодный вход по такой ссылке
+  // показывал «Такой страницы нет»: проверялись только личности. Статья и бхаджан с тем же адресом — раньше.
+  const any = (await c.env.DB.prepare(
+    `SELECT 1 AS x FROM entities WHERE id = ? AND status = 'published' LIMIT 1`,
+  ).bind(eid).first()) as Row | null;
+  if (any) return c.json({ kind: 'entity', id: eid });
   return c.json({ kind: 'none' });
 });
 
