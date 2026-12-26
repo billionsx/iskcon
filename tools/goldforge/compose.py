@@ -332,8 +332,18 @@ def build(dossier, hero_names, keep=None, per_work=MAX_PER_WORK):
     if d1.available():
         _r = d1.query("SELECT summary FROM entity_profiles WHERE entity_id=?1", [hero])
         _sm = ((_r or [{}])[0].get("summary") or "")
-    fem = bool(re.search(r"(?i)(деви|даси|-гопи|манджари|шримати|госвамини|тхакурани)", full)
-               or re.match(r"(?i)\s*(приёмная |вечная |первая |вторая |главная |старшая |младшая )?(мать|мама|супруга|жена|царица|дочь|сестра|подруга|богиня|гопи|няня|кормилица|служанка|бабушка|племянница|царевна)\b", _sm))
+    # род не всегда виден по имени и первой строке (Ганга, Йогамайя, Путана, Гандхари, Сатьябхама
+    # вышли с «Кто он») — такие героини названы поимённо.
+    FEM_IDS = {"ganga", "yamuna", "yogamaya", "putana", "gandhari", "satyabhama", "padmavati", "subhadra",
+               "rukmini", "devaki", "yashoda", "rohini", "kunti", "draupadi", "sita", "lakshmi", "radha",
+               "paurnamasi", "damayanti", "shachi", "vishnupriya", "lakshmipriya", "jahnava", "vasudha",
+               "lalita", "vishakha", "champakalata", "chitra", "tungavidya", "indulekha", "rangadevi", "sudevi",
+               "savitri", "sati", "parvati", "durga", "aditi", "diti", "devahuti", "anasuya", "arundhati",
+               "kubja", "trivakra", "mandodari", "shurpanakha", "tara", "ahalya", "shakuntala", "urvashi",
+               "jambavati", "kalindi", "mitravinda", "nagnajiti", "bhadra", "lakshmana-devi", "uttara",
+               "madri", "satyavati", "amba", "kaikeyi", "kaushalya", "sumitra", "mirabai", "gangamata-gosvamini"}
+    fem = bool(hero in FEM_IDS or re.search(r"(?i)(деви|даси|-гопи|манджари|шримати|госвамини|тхакурани)", full)
+               or re.match(r"(?i)\s*(приёмная |вечная |первая |вторая |главная |старшая |младшая )?(мать|мама|супруга|жена|царица|дочь|сестра|подруга|богиня|гопи|няня|кормилица|служанка|бабушка|племянница|царевна|ведьма|демоница|вдова|невеста|добродетельная царица|священная река)\b", _sm))
     F = [f for f in dossier["findings"] if f.get("tier") != "homonym"]
     forms = dossier["passport"]["forms"]
     ids_ok = verified_ids([f.get("byId") for f in F] + [hero])
@@ -418,6 +428,10 @@ def build(dossier, hero_names, keep=None, per_work=MAX_PER_WORK):
         note = (d1.query("SELECT note FROM entities WHERE id=?1", [hero])
                 if d1.available() else None)
         txt = (note or [{}])[0].get("note") if note else None
+        # 26.12.2026: у 22 карточек ответом на «кто он» стояла служебная пометка свода —
+        # «тождество в Гауранга Лиле (ГГД 86)». Это адрес, а не ответ: берём строку карточки.
+        if txt and re.match(r"\s*тождество в ", txt):
+            txt = None
         # 24.12.2026: у 323 личностей из 730 пометка (note) пуста — таб «Вклад» не строился, карточка
         # открывалась «Житием», и гейт ЗКН-П018 справедливо её отклонял (20 отказов из 25 в первых
         # пакетах алтаря). Ответ на вопрос «кто он в лиле» у них есть — это опубликованная краткая
