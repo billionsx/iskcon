@@ -736,7 +736,13 @@ def dedupe_headings(book):
                     seen[h] = 1
                     continue
                 seen[h] += 1
-                alt = "%s · %s" % (h, sub.get("label") or t.get("label") or "")
+                lab = sub.get("label") or t.get("label") or ""
+                # 26.12.2026: во вкладке Шрилы Прабхупады подраздел назван книгой, и второй заголовок той же
+                # главы выходил «Шримад-Бхагаватам · Глава · Шримад-Бхагаватам» (433 заголовка в 79 карточках).
+                # Там стоит комментарий к главе — так и называем.
+                if lab and h.startswith(lab + " · "):
+                    lab = "комментарий" if t.get("id") == "prabhupada" else (t.get("label") or lab)
+                alt = "%s · %s" % (h, lab)
                 if alt in seen:
                     alt = "%s (%d)" % (h, seen[h])
                 sec["h"] = alt.strip(" ·")
