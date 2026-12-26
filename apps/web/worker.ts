@@ -3460,7 +3460,7 @@ export default {
     // компактным таблицам. Каждая группа лимитирована; запросы — последовательно.
     if (url.pathname === "/api/search") {
       const q = (url.searchParams.get("q") || "").trim();
-      const empty = { q, exact: null, personalities: [], places: [], verses: [], chapters: [], prayers: [], pages: [], centers: [] };
+      const empty = { q, exact: null, personalities: [], places: [], scriptures: [], tirthas: [], verses: [], chapters: [], prayers: [], pages: [], centers: [] };
       if (q.length < 2) return noStore(json(empty));
       /* ЗКН-Ф023: игла одна на все запросы — нормализованный вид. Ранги считаются
        * не тремя разными шаблонами, а положением иглы: точно = / начало = 1 / внутри > 0. */
@@ -3525,7 +3525,14 @@ export default {
         });
         return { results: sorted.slice(0, lim) };
       };
-      const [people, places] = await Promise.all([runEntities("personality", 30), runEntities("place", 20)]);
+      /* 27.12.2026: писания-карточки (труды ачарьев) и места раздела «Дхама» общий поиск не находил.
+       * Писания идут в «Святые места и книги» следом за местами-карточками; место Дхамы открывается своим адресом. */
+      const tirthasP = env.DB.prepare(
+        `SELECT t.id AS id, t.dhama_id AS dhama, t.name AS name, t.iast AS iast FROM tirthas t
+          WHERE (t.dhama_id || '/' || t.id) IN (SELECT id FROM search_index WHERE kind='tirtha' AND instr(nv, ?1) > 0)
+          ORDER BY length(t.name) LIMIT 20`,
+      ).bind(needle).all<{ id: string; dhama: string; name: string; iast: string | null }>().catch(() => ({ results: [] as { id: string; dhama: string; name: string; iast: string | null }[] }));
+      const [people, places, scriptures, tirthas] = await Promise.all([runEntities("personality", 30), runEntities("place", 20), runEntities("scripture", 12), tirthasP]);
 
       // 2) Стихи — FTS5 по транслитерации, увадже, переводу и комментарию.
       // Строгий проход (все слова, префикс на последнем). Если совпадений мало —
@@ -3650,6 +3657,10 @@ export default {
         exact,
         personalities: (people.results ?? []).map((r) => ({ id: r.id, type: r.type ?? null, name_ru: r.name_ru, name_iast: r.name_iast })),
         places: (places.results ?? []).map((r) => ({ id: r.id, type: r.type ?? null, name_ru: r.name_ru, name_iast: r.name_iast })),
+        scriptures: (scriptures.results ?? []).map((r) => ({ id: r.id, type: r.type ?? null, name_ru: r.name_ru, name_iast: r.name_iast })),
+        // место Дхамы, у которого есть и карточка в библиотеке (Радха-кунда), вторым разом не показываем
+        tirthas: (tirthas.results ?? []).filter((t) => !(places.results ?? []).some((p) => (p.name_ru ?? "").toLowerCase() === t.name.toLowerCase()))
+          .map((t) => ({ id: t.id, dhama: t.dhama, name_ru: t.name, name_iast: t.iast })),
         verses: (verses.results ?? []).map((r) => {
           const full = WORK_TITLES[r.work_id];
           const sp = (r.ref || "").indexOf(" ");

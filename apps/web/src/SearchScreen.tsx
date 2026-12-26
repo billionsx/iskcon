@@ -28,7 +28,7 @@ type Center = { name: string; city: string | null; href: string };
 type ExactHit = { kind: "verse" | "chapter"; book: string; ref?: string; snippet?: string; title?: string; level?: string | null; href: string };
 type Results = {
   exact?: ExactHit | null;
-  personalities: Person[]; places: Person[]; verses: Verse[]; chapters: Chapter[];
+  personalities: Person[]; places: Person[]; scriptures?: Person[]; tirthas?: { id: string; dhama: string; name_ru: string; name_iast: string | null }[]; verses: Verse[]; chapters: Chapter[];
   prayers: Page[]; pages: Page[]; centers: Center[];
 };
 const EMPTY: Results = { exact: null, personalities: [], places: [], verses: [], chapters: [], prayers: [], pages: [], centers: [] };
@@ -318,10 +318,13 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
     else onOpenEntity(b.id, "scripture");
   };
 
+  // «Святые места»: карточки мест из библиотеки и места раздела «Дхама» (у тех свой адрес /dhama/<дхама>/<место>)
+  const placeRows: Person[] = [...r.places, ...(r.tirthas ?? []).map((t) => ({ id: t.dhama + "/" + t.id, type: "tirtha", name_ru: t.name_ru, name_iast: t.name_iast }))];
+  const goPlace = (p: Person) => (p.type === "tirtha" ? goNav("/dhama/" + p.id) : goEntity(p.id, p.type));
   const counts: Record<GroupKey, number> = {
     people: r.personalities.length, books: bookHits.length, verses: r.verses.length,
     chapters: r.chapters.length, prayers: r.prayers.length, kirtans: kirtanHits.length,
-    places: r.places.length, centers: centresUnified.length, restaurants: restaurantsHits.length,
+    places: placeRows.length, centers: centresUnified.length, restaurants: restaurantsHits.length,
     cities: cityHits.length, recipes: recipeHits.length, tools: toolHits.length, pages: r.pages.length,
   };
   const present = GROUP_ORDER.filter((k) => counts[k] > 0);
@@ -349,7 +352,7 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
   pushGroup("chapters", r.chapters, (_c, i) => "c:" + i, (c) => goNav(c.href));
   pushGroup("prayers", r.prayers, (_p, i) => "pr:" + i, (p) => goNav(p.href));
   pushGroup("kirtans", kirtanHits, (h) => "ki:" + h.id, (h) => goStatic(h));
-  pushGroup("places", r.places, (p) => "pl:" + p.id, (p) => goEntity(p.id, p.type));
+  pushGroup("places", placeRows, (p) => "pl:" + p.id, (p) => goPlace(p));
   pushGroup("centers", centresUnified, (h) => "ce:" + h.id, (h) => goNav(h.href));
   pushGroup("restaurants", restaurantsHits, (h) => "re:" + h.id, (h) => goNav(h.href));
   pushGroup("cities", cityHits, (h) => "ci:" + h.id, (h) => goStatic(h));
@@ -491,8 +494,8 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
 
         {show("places") && (
           <Section title="Святые места" count={counts.places}>
-            {r.places.slice(0, vis("places")).map((p) => (
-              <Row key={"pl" + p.id} active={activeId === "pl:" + p.id} ch={mono(p.name_ru || p.id)} title={p.name_ru || p.id} iast={p.name_iast} toks={toks} onTap={() => goEntity(p.id, p.type)} />
+            {placeRows.slice(0, vis("places")).map((p) => (
+              <Row key={"pl" + p.id} active={activeId === "pl:" + p.id} ch={mono(p.name_ru || p.id)} title={p.name_ru || p.id} iast={p.name_iast} toks={toks} onTap={() => goPlace(p)} />
             ))}
             {activeFilter === "all" && counts.places > PREVIEW && <MoreLink n={counts.places} active={activeId === "more:places"} onTap={() => setFilter("places")} />}
           </Section>

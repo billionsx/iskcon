@@ -86,6 +86,15 @@ function NotFound({ dhama, onBack }: { dhama: Dhama; onBack: () => void }) {
   );
 }
 
+/** Цитата из книг библиотеки кончается ссылкой « — ЧЧ Мадхья 18.75»: её хвост ведёт к самому стиху. */
+function withVerseLink(para: string, accent: string) {
+  const m = para.match(/^(.*) — ((ЧЧ|ЧБ) (Ади|Мадхья|Антья) (\d+)\.(\d+)(?:[-–]\d+)?|ШБ (\d+)\.(\d+)\.(\d+)(?:[-–]\d+)?|НН (\d+))$/s);
+  if (!m) return para;
+  const lila = m[4] === "Ади" ? "adi" : m[4] === "Мадхья" ? "madhya" : "antya";
+  const href = m[3] ? `/books/${m[3] === "ЧЧ" ? "cc" : "cb"}/${lila}/${m[5]}/${m[6]}` : m[7] ? `/books/sb/${m[7]}/${m[8]}/${m[9]}` : `/books/noi/1/${m[10]}`;
+  return <>{m[1]} — <a href={href} style={{ color: accent, textDecoration: "none", fontWeight: 600, whiteSpace: "nowrap" }}>{m[2]}</a></>;
+}
+
 export default function TirthaDetailPage({ dhama: dhamaProp, tirthaId, onBack, onOpenEntity }: { dhama: Dhama; tirthaId: string; onBack: () => void; onOpenEntity: (id: string, type: string | null) => void }) {
   /* 27.12.2026: по прямой ссылке страница показывала встроенный черновик места — данные из базы (описания
      из священных книг, новые места) подтягивал только экран «Дхама». Теперь страница грузит их сама. */
@@ -215,7 +224,7 @@ export default function TirthaDetailPage({ dhama: dhamaProp, tirthaId, onBack, o
                     para.startsWith("## ") ? (
                       <div key={j} style={{ margin: j ? "13px 0 0" : 0, fontFamily: "var(--font-display)", fontSize: "var(--text-subhead)", fontWeight: "var(--weight-bold)", color: "var(--color-label)" }}>{para.slice(3)}</div>
                     ) : (
-                      <p key={j} style={{ margin: j ? "10px 0 0" : 0, fontFamily: "var(--font-text)", fontSize: "var(--text-body)", lineHeight: "var(--leading-normal)", color: "var(--color-label)" }}>{para}</p>
+                      <p key={j} style={{ margin: j ? "10px 0 0" : 0, fontFamily: "var(--font-text)", fontSize: "var(--text-body)", lineHeight: "var(--leading-normal)", color: "var(--color-label)" }}>{withVerseLink(para, accent)}</p>
                     ),
                   )}
                   {src.footnotes && src.footnotes.length > 0 && (

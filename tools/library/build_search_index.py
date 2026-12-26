@@ -30,6 +30,9 @@ for r in vm.d1("SELECT d.id, json_extract(d.title,'$.ru') AS t FROM divisions d 
         rows.append(("div", r["id"], 0, fold(r["t"])))
 for r in vm.d1("SELECT slug, name, city, country, region FROM centers WHERE status = 'live' ORDER BY slug"):
     rows.append(("center", r["slug"], 0, fold(" · ".join(x for x in (r["name"], r.get("city"), r.get("country"), r.get("region")) if x))))
+# святые места раздела «Дхама»: общий поиск их не находил вовсе (только свой поиск внутри раздела)
+for r in vm.d1("SELECT id, dhama_id, name, iast FROM tirthas ORDER BY id"):
+    rows.append(("tirtha", r["dhama_id"] + "/" + r["id"], 0, fold(" · ".join(x for x in (r["name"], r.get("iast")) if x))))
 small = len(rows)
 texts = vm.d1("SELECT slug FROM page_text ORDER BY slug")
 print(f"строк указателя: {small} + текстов страниц {len(texts)}", flush=True)
