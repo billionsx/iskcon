@@ -4,6 +4,11 @@ name: library-commons-fetch (отобранные образы Викискла�
 
 on:
   workflow_dispatch:
+    inputs:
+      file:
+        description: "Файл отбора в docs/entity-registry/audit/images"
+        type: string
+        default: "commons-keep.json"
 
 permissions:
   contents: read
@@ -23,4 +28,5 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: d5cbe19470dc38599873eabfe148e6d1
           D1_DATABASE_ID: 6226aded-dd03-4e74-977f-9cd0b509e73d
           PYTHONUNBUFFERED: "1"
+          FILE: ${{ inputs.file }}
         run: python tools/library/commons_fetch.py

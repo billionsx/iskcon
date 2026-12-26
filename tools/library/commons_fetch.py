@@ -6,13 +6,13 @@
 в personalities/commons/<id>.jpg. В базу не пишет; показ включается картой в коде приложения.
 Env: как у visits_media.py.
 """
-import json, sys, time, urllib.error, urllib.parse, urllib.request
+import json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "dhama"))
 import visits_media as vm
 
 UA = "MahabhavaLibraryBot/1.0 (https://mahabhava.com; ceo@billionsx.com)"
-KEEP = json.loads((vm.ROOT / "docs" / "entity-registry" / "audit" / "images" / "commons-keep.json").read_text(encoding="utf-8"))
+KEEP = json.loads((vm.ROOT / "docs" / "entity-registry" / "audit" / "images" / (os.environ.get("FILE") or "commons-keep.json")).read_text(encoding="utf-8"))
 
 
 def get(url, raw=False):
