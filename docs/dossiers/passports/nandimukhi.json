@@ -1,0 +1,42 @@
+{
+  "entity_id": "nandimukhi",
+  "names": [
+    "Nandimukhi-Devi",
+    "Nandīmukhī-Devī",
+    "Нандимукхи-деви"
+  ],
+  "short": "Нандимукхи-деви",
+  "full": "Нандимукхи-деви",
+  "gen": "Нандимукхи-деви",
+  "strict": [
+    "Нандимукхи-деви"
+  ],
+  "forms": [
+    "nandimukh",
+    "нандимукх"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
