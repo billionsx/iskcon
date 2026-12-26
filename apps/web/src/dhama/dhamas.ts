@@ -792,6 +792,9 @@ const TIRTHA_COMMONS: Record<string, string> = {
 };
 function withCommons(list: Dhama[]): Dhama[] {
   for (const d of list) for (const t of d.tirthas) {
+    /* 130 мест ссылались на снимки чужого сайта (vrajapedia.com, © Шри Рупа Сева Кунджа): сайт их наружу не отдаёт,
+       карточка стояла пустым цветным полем, а права на показ у нас нет. Чужую ссылку не используем. */
+    if (t.hero_image && /^https?:\/\/(www\.)?vrajapedia\.com\//i.test(t.hero_image)) t.hero_image = undefined;
     const c = !t.hero_image ? COMMONS_IMAGES[TIRTHA_COMMONS[t.id] ?? ""] : undefined;
     if (c) { t.hero_image = c.src; t.hero_credit = c.credit; t.hero_page = c.page; }
   }

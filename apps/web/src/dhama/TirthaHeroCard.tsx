@@ -31,6 +31,8 @@ export function TirthaHeroCard({ dhamaId, tirtha, accent, dhamaName, clusterTitl
   flash?: (m: string) => void;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  // снимок не загрузился — фирменная заглушка, а не пустое цветное поле
+  const [broken, setBroken] = useState(false);
   const moreRef = useRef<HTMLSpanElement>(null);
   const t = tirtha;
   const mapsHref = tirthaMapsHref(t);
@@ -49,10 +51,10 @@ export function TirthaHeroCard({ dhamaId, tirtha, accent, dhamaName, clusterTitl
           display: "flex", flexDirection: "column", justifyContent: "flex-end",
         }}>
         {/* ЗКН-Д005: нет фото → тёмная фирменная заглушка (текст лежит поверх обложки) */}
-      {!t.hero_image && <CoverFallback dark />}
-      {t.hero_image && (
+      {(!t.hero_image || broken) && <CoverFallback dark />}
+      {t.hero_image && !broken && (
           <img src={t.hero_image} alt="" aria-hidden loading="lazy"
-            onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
+            onError={() => setBroken(true)}
             style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", zIndex: 0 }} />
         )}
         <div aria-hidden style={{ position: "absolute", insetInline: 0, top: 0, height: 120, zIndex: 1, pointerEvents: "none", background: "linear-gradient(to bottom, rgba(0,0,0,.42) 0%, rgba(0,0,0,0) 100%)" }} />
