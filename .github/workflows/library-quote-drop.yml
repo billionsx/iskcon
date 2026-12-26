@@ -1,6 +1,6 @@
 name: library-quote-drop (цитаты о тёзках)
 
-# Пишет в живую базу: снимает из выкованных карточек цитаты о тёзках по списку docs/audit/quote-drops.json.
+# Пишет в живую базу: снимает из выкованных карточек цитаты о тёзках по списку docs/entity-registry/audit/quote-drops.json.
 
 on:
   workflow_dispatch:

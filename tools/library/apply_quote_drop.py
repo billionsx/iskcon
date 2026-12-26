@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Снять из выкованной карточки цитаты о тёзке: по списку «личность → ссылки» (docs/audit/quote-drops.json).
+"""Снять из выкованной карточки цитаты о тёзке: по списку «личность → ссылки» (docs/entity-registry/audit/quote-drops.json).
 
 Кузница ищет по имени, а имя носят и другие: письмо Прабхупады ученику Карттикее попало к сыну Шивы,
 Сумитра — сын царя Самики — к царице Сумитре. Такую цитату правило имени не ловит: имя в ней стоит верно,
@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "dhama"))
 import visits_media as vm
 
 DRY = os.environ.get("DRY") == "1"
-drops = json.loads((vm.ROOT / "docs/audit/quote-drops.json").read_text(encoding="utf-8"))
+drops = json.loads((vm.ROOT / "docs/entity-registry/audit/quote-drops.json").read_text(encoding="utf-8"))
 total = 0
 for eid, refs in drops.items():
     rows = vm.d1("SELECT longform FROM entity_profiles WHERE entity_id = ?1", (eid,))
