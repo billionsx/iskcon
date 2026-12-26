@@ -1,0 +1,45 @@
+{
+  "entity_id": "yajna-patni",
+  "names": [
+    "Yagya-Patni",
+    "Yajña-patnī",
+    "Ягья-патни"
+  ],
+  "short": "Ягья-патни",
+  "full": "Ягья-патни",
+  "gen": "Ягья-патни",
+  "strict": [
+    "Ягья-патни"
+  ],
+  "forms": [
+    "patn",
+    "yagy",
+    "yajn",
+    "патн",
+    "ягья"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
