@@ -1,3 +1,4 @@
+import { COMMONS_IMAGES } from "../commonsImages";
 import { ROUTES, url } from "../routes";
 /**
  * dhamas — каталог святых дхам и их тиртх (святых мест).
@@ -62,6 +63,8 @@ export interface Tirtha {
   maps?: string;     // переопределение поискового запроса для карт
   source?: string;
   hero_image?: string;           // hero-фото (vrajapedia / рехост archive.org)
+  hero_credit?: string;          // автор и лицензия снимка — их требует свободная лицензия
+  hero_page?: string;            // страница файла на Викискладе
   gallery?: string[];            // дополнительные фото
   sources?: TirthaSource[];      // структурированные описания из священных книг
 }
@@ -777,6 +780,24 @@ export const DHAMAS: Dhama[] = [vrindavan, navadvipa, nilachala];
 // DHAMAS выше — сид/фолбэк. Внутренние _dhamas/_byId/_allTirthas хелперы читают живьём;
 // setDhamaData() подменяет их данными из БД, useDhamas() (dhamasHydrate.ts) даёт реактивность.
 let _dhamas: Dhama[] = DHAMAS;
+/* 27.12.2026: у 525 святых мест из 660 не было снимка — карточка стояла чёрной. Места, для которых отобран
+ * свободный снимок Викисклада (тот же, что у карточки места в библиотеке), получают его здесь. Своё фото места
+ * из базы всегда старше: подставляем только туда, где пусто. */
+const TIRTHA_COMMONS: Record<string, string> = {
+  "vishram-ghat": "mathura", "gokula": "gokula", "nidhuvan": "nidhuvana", "krishna-balaram-mandir": "vrindavana",
+  "govardhana-hill": "govardhana", "kusum-sarovara": "kusuma-sarovara", "radha-kunda": "radha-kunda",
+  "shri-radha-kunda-i-shri-shyama-kunda": "radha-kunda", "shriji-mandir": "barsana", "nanda-bhavan": "nandagrama",
+  "tovp": "navadvipa-dhama", "jagannath-mandir": "jagannatha-mandir", "gundicha": "gundicha",
+  "tota-gopinatha": "tota-gopinatha", "siddha-bakula": "siddha-bakula", "chataka-parvata": "chataka-parvata",
+};
+function withCommons(list: Dhama[]): Dhama[] {
+  for (const d of list) for (const t of d.tirthas) {
+    const c = !t.hero_image ? COMMONS_IMAGES[TIRTHA_COMMONS[t.id] ?? ""] : undefined;
+    if (c) { t.hero_image = c.src; t.hero_credit = c.credit; t.hero_page = c.page; }
+  }
+  return list;
+}
+withCommons(_dhamas);
 let _byId: Record<string, Dhama> = Object.fromEntries(_dhamas.map((d) => [d.id, d]));
 let _allTirthas: Tirtha[] = _dhamas.flatMap((d) => d.tirthas);
 let _version = 0;
@@ -786,7 +807,7 @@ export function dhamasNow(): Dhama[] { return _dhamas; }
 export function allTirthasNow(): Tirtha[] { return _allTirthas; }
 export function setDhamaData(dhamas: Dhama[]): void {
   if (!Array.isArray(dhamas) || !dhamas.length) return;
-  _dhamas = dhamas;
+  _dhamas = withCommons(dhamas);
   _byId = Object.fromEntries(_dhamas.map((d) => [d.id, d]));
   _allTirthas = _dhamas.flatMap((d) => d.tirthas);
   _version++;
@@ -844,7 +865,9 @@ export const ALL_TIRTHAS: Tirtha[] = DHAMAS.flatMap((d) => d.tirthas);
 
 /** Святое место дня — детерминированный выбор по календарной дате (UTC). */
 export function tirthaOfDay(date: Date = new Date()): { dhama: Dhama; tirtha: Tirtha } {
-  const all = _allTirthas;
+  // место дня открывает раздел — им становится место со снимком, пока такие есть
+  const pics = _allTirthas.filter((t) => t.hero_image);
+  const all = pics.length >= 7 ? pics : _allTirthas;
   const dayIndex = Math.floor(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()) / 86400000);
   const t = all[((dayIndex % all.length) + all.length) % all.length];
   return { dhama: getDhama(t.dhama)!, tirtha: t };

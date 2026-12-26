@@ -88,6 +88,13 @@ export function TirthaHeroCard({ dhamaId, tirtha, accent, dhamaName, clusterTitl
           )}
         </div>
       </article>
+      {t.hero_credit && (
+        <div style={{ margin: "6px 4px 0", fontFamily: "var(--font-text)", fontSize: "var(--text-caption2)", color: "var(--color-label-3)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+          {t.hero_page
+            ? <a href={t.hero_page} target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "none" }}>Изображение: {t.hero_credit}</a>
+            : <>Изображение: {t.hero_credit}</>}
+        </div>
+      )}
       {!presentational && (
         <BookMenuSheet open={menuOpen} onClose={() => setMenuOpen(false)} onSelect={(id) => onMenuSelect(id)} anchorRef={moreRef} variant="center" centerCanManage={false} centerHasMaps />
       )}
