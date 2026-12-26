@@ -20,3 +20,28 @@ run("page_text", "SELECT COUNT(*) AS n FROM page_text")
 run("centers", "SELECT slug, name, city FROM centers ORDER BY name LIMIT 2")
 run("prayers", "SELECT slug, name FROM prayers ORDER BY slug LIMIT 2")
 run("divisions title", "SELECT d.id, json_extract(d.title,'$.ru') AS t FROM divisions d ORDER BY d.id LIMIT 2")
+
+FOLD = [(c, c.lower()) for c in "АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ"] + [("Ё", "е"), ("ё", "е")] + [
+    ("Ā","a"),("ā","a"),("Ī","i"),("ī","i"),("Ū","u"),("ū","u"),("Ṛ","r"),("ṛ","r"),("Ṝ","r"),("ṝ","r"),("Ḷ","l"),("ḷ","l"),("Ḹ","l"),("ḹ","l"),
+    ("Ṅ","n"),("ṅ","n"),("Ñ","n"),("ñ","n"),("Ṭ","t"),("ṭ","t"),("Ḍ","d"),("ḍ","d"),("Ṇ","n"),("ṇ","n"),("Ś","s"),("ś","s"),("Ṣ","s"),("ṣ","s"),("Ḥ","h"),("ḥ","h"),
+    ("Ṁ","m"),("ṁ","m"),("Ṃ","m"),("ṃ","m")]
+def norm(col):
+    x = "lower(%s)" % col
+    for a, b in FOLD:
+        x = "replace(%s,'%s','%s')" % (x, a, b)
+    return x
+run("имена: одна свёртка", "SELECT COUNT(*) AS n FROM entity_names n WHERE instr(%s, ?1) > 0" % norm("n.value"), ("бали",))
+ent = """SELECT id, type, name_ru, name_iast FROM (
+ SELECT e.id AS id, e.type AS type,
+  (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='ru' AND n.kind='canonical' LIMIT 1) AS name_ru,
+  (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='iast' AND n.kind='canonical' LIMIT 1) AS name_iast,
+  trim(replace(replace(replace(replace(replace(replace(
+   (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='ru' AND n.kind='canonical' LIMIT 1),
+   'Шри Шримати ',''),'Шри Шри ',''),'Шримати ',''),'Шрила ',''),'Господь ',''),'Шри ','')) AS core
+ FROM entities e
+ WHERE e.type=?2 AND EXISTS (SELECT 1 FROM entity_names n WHERE n.entity_id=e.id AND instr(%s, ?1) > 0))
+ ORDER BY (%s = ?1) DESC, (instr(%s, ?1) = 1) DESC, (instr(%s, ?1) > 0) DESC, length(core), (name_ru IS NULL), name_ru LIMIT 20""" % (norm("n.value"), norm("core"), norm("core"), norm("name_ru"))
+run("личности: запрос поиска целиком", ent, ("бали", "personality"))
+run("места: запрос поиска целиком", ent, ("бали", "place"))
+run("страницы", "SELECT COUNT(*) AS n FROM content_items ci WHERE EXISTS (SELECT 1 FROM page_text pt WHERE pt.slug=ci.slug AND instr(%s, ?1) > 0)" % norm("pt.text"), ("бали",))
+run("fts snippet", "SELECT v.id, snippet(verse_fts, 1, '', '', '…', 12) AS hl FROM verse_fts f JOIN verses v ON v.id=f.verse_id WHERE verse_fts MATCH ?1 ORDER BY rank LIMIT 2", ("бали*",))
