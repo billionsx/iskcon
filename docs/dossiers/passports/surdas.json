@@ -1,0 +1,43 @@
+{
+  "entity_id": "surdas",
+  "names": [
+    "Surdas",
+    "Sūradāsa",
+    "Сурдас"
+  ],
+  "short": "Сурдас",
+  "full": "Сурдас",
+  "gen": "Сурдаса",
+  "strict": [
+    "Сурдас"
+  ],
+  "forms": [
+    "suradas",
+    "surdas",
+    "сурдас"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
