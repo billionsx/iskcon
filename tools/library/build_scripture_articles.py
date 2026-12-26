@@ -51,7 +51,7 @@ for w, ref, tr, pu in rows:
             cnt[i][w] += 1
             for s in sents:
                 s = s.strip()
-                if not (60 <= len(s) <= 380) or re.search(r"[\u0300-\u036f]", s) or s[-1] not in ".!?»)": continue
+                if not (60 <= len(s) <= 380) or re.search(r"[\u0300-\u036f]", s) or s[-1] not in ".!?)": continue
                 ks = [norm(re.sub(r"^(Шри|Шримад)[\s\-]+", "", m.group(1))) for m in TITLE.finditer(s)]
                 if any(k.startswith(x) and len(k) <= len(x) + 3 for k in ks for x in targets[i]):
                     hits[i].append((w, ref, s)); break
@@ -71,12 +71,10 @@ for i in targets:
             per[ch] += 1; chosen.append((hw, ref, s))
             if len(chosen) >= 8: break
         if len(chosen) >= 8: break
-    for (w, ref, s) in chosen: p.append("%s — %s" % (s, ref))
-    if i == 'subodhini': p = [x for x in p if ' — ЧБ ' not in x]
-    if len(p) < 2: continue
-    out[i] = [{"h": "В книгах библиотеки", "p": p}]
+    qs = [{"t": s, "ref": ref} for (w, ref, s) in chosen]
+    if i == 'subodhini': qs = [x for x in qs if not x["ref"].startswith("ЧБ ")]
+    if not qs: continue
+    out[i] = [{"h": "В книгах библиотеки", "p": p, "quotes": qs}]
+out.pop("brs", None)
 json.dump(out, open("lib/scripture-articles.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print(len(out), "карточек;", sum(len(v[0]["p"]) - 1 for v in out.values()), "цитат")
-for i in ("laghu-bhagavatamrita", "ujjvala-nilamani", "padyavali", "stava-mala"):
-    if i in out: print(i, json.dumps(out[i], ensure_ascii=False)[:900], "\n")
-print(sorted((sum(cnt[i].values()), i) for i in out))
+print(len(out), "карточек;", sum(len(v[0]["quotes"]) for v in out.values()), "цитат")
