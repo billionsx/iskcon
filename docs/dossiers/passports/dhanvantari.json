@@ -1,0 +1,41 @@
+{
+  "entity_id": "dhanvantari",
+  "names": [
+    "Dhanvantari",
+    "Дханвантари"
+  ],
+  "short": "Дханвантари",
+  "full": "Дханвантари",
+  "gen": "Дханвантари",
+  "strict": [
+    "Дханвантари"
+  ],
+  "forms": [
+    "dhanvantar",
+    "дханвантар"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
