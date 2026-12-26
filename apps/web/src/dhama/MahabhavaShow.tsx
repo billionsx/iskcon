@@ -41,7 +41,15 @@ interface Extras {
 }
 
 const isPath = (s: string | null) => !!s && (s.match(/→/g) || []).length >= 4 && s.length < 160;
-const clean = (s: string | null) => (s || "").replace(/\u00a0/g, " ").trim();
+// Текст исходной страницы приводится к канону проекта на лету: «Гауранга Лила» без дефиса (ЗКН-И003),
+// «Радха Кришна Лила», опечатка «преданнами». Слова основателя не переписываются — только написание.
+const LILA_CASE = (m: string, tail: string) => "Лил" + tail;
+const clean = (s: string | null) => (s || "").replace(/\u00a0/g, " ")
+  .replace(/Радха-Кришн[аы]-лил([а-яё]*)/g, (_m, t) => "Радха Кришна Лил" + t)
+  .replace(/Гауранга-лил([а-яё]*)/g, (_m, t) => "Гауранга " + LILA_CASE("", t))
+  .replace(/Кришна-лил([а-яё]*)/g, (_m, t) => "Кришна " + LILA_CASE("", t))
+  .replace(/преданнами/g, "преданными")
+  .trim();
 
 /** Блоки страницы → сцены. Первый кадр и вводка уходят в героя. */
 function build(blocks: Block[]) {
@@ -362,7 +370,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         {out}
         {cover && (
           <section className="mds-scene mds-outro">
-            <div className="mds-eyebrow mds-reveal">ISKCON ONE LOVE</div>
+            <div className="mds-eyebrow mds-reveal">Mahābhāva Dhāma</div>
             <h2 className="mds-headline mds-reveal">Даршаны, книги, катха, киртаны и личности — в одном приложении.</h2>
             <button type="button" className="mds-cta mds-reveal" onClick={onBack}>Открыть приложение</button>
           </section>
