@@ -370,6 +370,12 @@ def cmd_publish(a):
     card = CARDS / ("%s.json" % a.entity_id)
     longform = card.read_text(encoding="utf-8")
     old = prev_card(a.entity_id)
+    # 26.12.2026: у Сурдаса, Симантини-деви и Гопишвары в библиотеке не нашлось ничего — кузница собрала книгу
+    # из одной строки «Кто он», стёрла прежний текст карточки и поставила «серебро». Книга беднее прежней
+    # карточки не публикуется: прежний текст остаётся, личность идёт в отчёт как не выкованная.
+    if old and not a.force and len(longform) < 2500 and len(json.dumps(old, ensure_ascii=False)) > len(longform):
+        sys.exit("::error title=ГЕЙТ::✗ книга беднее прежней карточки (%d < %d симв.) — публикация отменена"
+                 % (len(longform), len(json.dumps(old, ensure_ascii=False))))
     prevp = DOSSIERS / ("%s.prev.json" % a.entity_id)
     # Резерв пишется ОДИН раз — это карточка ДО кузницы, работа человека.
     # Перековка не имеет права затереть её своей же прошлой сборкой.
