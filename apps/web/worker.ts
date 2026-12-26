@@ -230,27 +230,9 @@ function normNeedle(q: string): string {
  * или в длинном условии, D1 отвечал «Expression tree is too large (maximum depth 100)», воркер падал
  * (ошибка 1101), а человек видел пустой поиск. То же — фильтр ?q= у /api/entities.
  *
- * Лечение: свёртка в ДВА приёма, каждый — в своей материализованной подтаблице. Колонка из такой
- * подтаблицы для разборщика — лист, глубина не складывается. Вид строки тот же, что у normSql/normNeedle. */
-const FOLD_H = Math.ceil(FOLD.length / 2);
-function foldA(col: string): string {
-  let s = `lower(${col})`;
-  for (const [from, to] of FOLD.slice(0, FOLD_H)) s = `replace(${s},'${from}','${to}')`;
-  return s;
-}
-function foldB(col: string): string {
-  let s = col;
-  for (const [from, to] of FOLD.slice(FOLD_H)) s = `replace(${s},'${from}','${to}')`;
-  return s;
-}
-/** Имена сущностей в свёрнутом виде: nm(entity_id, nv). */
-const NAMES_CTE = `nm1 AS MATERIALIZED (SELECT entity_id, ${foldA("value")} AS a FROM entity_names),
-  nm AS MATERIALIZED (SELECT entity_id, ${foldB("a")} AS nv FROM nm1)`;
-/** Страницы контента и их тексты в свёрнутом виде: ci2(slug,name,subtitle,type,nn,sn), pt2(slug,tn). */
-const PAGES_CTE = `ci1 AS MATERIALIZED (SELECT slug, name, subtitle, type, ${foldA("name")} AS na, ${foldA("subtitle")} AS sa FROM content_items WHERE lang='ru'),
-  ci2 AS MATERIALIZED (SELECT slug, name, subtitle, type, ${foldB("na")} AS nn, ${foldB("sa")} AS sn FROM ci1),
-  pt1 AS MATERIALIZED (SELECT slug, ${foldA("text")} AS ta FROM page_text),
-  pt2 AS MATERIALIZED (SELECT slug, ${foldB("ta")} AS tn FROM pt1)`;
+ * Вторая причина — перегрузка: свёртка считалась по каждой строке каждой таблицы на каждый набранный символ,
+ * и D1 отвечал «DB is overloaded» — уже всему приложению. Свёрнутый вид теперь лежит в таблице search_index
+ * (миграция 0027, строит tools/library/build_search_index.py), запрос ищет подстроку в готовой колонке. */
 
 // FTS5 MATCH из пользовательского ввода: буквенно-цифровые токены, неявный AND,
 // префиксная «звёздочка» на последнем токене для поиска на лету. Операторы FTS
@@ -3304,12 +3286,12 @@ export default {
          * ограничителя, в отличие от `/api/search`. Копия разъехалась с оригиналом
          * (ЗКН-Д002), и на запросе длиннее 8 букв D1 отвечал «pattern too complex»,
          * воркер — 500, а человек видел «Ничего не найдено». Ищем нормализацией. */
-        where.push(`e.id IN (SELECT entity_id FROM nm WHERE instr(nv, ?) > 0)`);
+        where.push(`e.id IN (SELECT id FROM search_index WHERE kind='name' AND instr(nv, ?) > 0)`);
         binds.push(normNeedle(q));
       }
       const limit = Math.min(Math.max(parseInt(qp.get("limit") || "60", 10) || 60, 1), 200);
       const offset = Math.max(parseInt(qp.get("offset") || "0", 10) || 0, 0);
-      const sql = `${q ? "WITH " + NAMES_CTE : ""}
+      const sql = `
         SELECT e.id, e.type, e.tattva, e.dataset, e.note,
           (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='ru' AND n.kind='canonical' LIMIT 1) AS name_ru,
           (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='en' AND n.kind='canonical' LIMIT 1) AS name_en,
@@ -3508,12 +3490,11 @@ export default {
       const coreOf = (n: string | null) => (n ?? "").replace(/^(Шри Шримати |Шри Шри |Шримати |Шрила |Господь |Шри )/, "").trim();
       const runEntities = async (etype: string, lim: number): Promise<{ results: ERow[] }> => {
         const { results } = await env.DB.prepare(
-          `WITH ${NAMES_CTE}
-           SELECT e.id AS id, e.type AS type,
+          `SELECT e.id AS id, e.type AS type,
              (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='ru' AND n.kind='canonical' LIMIT 1) AS name_ru,
              (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='iast' AND n.kind='canonical' LIMIT 1) AS name_iast
            FROM entities e
-           WHERE e.type=?2 AND e.id IN (SELECT entity_id FROM nm WHERE instr(nv, ?1) > 0)
+           WHERE e.type=?2 AND e.id IN (SELECT id FROM search_index WHERE kind='name' AND instr(nv, ?1) > 0)
            ORDER BY e.id LIMIT 400`,
         ).bind(needle, etype).all<ERow>();
         const rank = (r: ERow): number[] => {
@@ -3606,39 +3587,40 @@ export default {
       const chaptersP = env.DB.prepare(
         `SELECT d.id, d.work_id, d.level, json_extract(d.title,'$.ru') AS title
          FROM divisions d
-         WHERE instr(${normSql("json_extract(d.title,'$.ru')")}, ?1) > 0
+         WHERE d.id IN (SELECT id FROM search_index WHERE kind='div' AND instr(nv, ?1) > 0)
          ORDER BY d.work_id, d.ordinal LIMIT 30`,
       ).bind(needle).all<{ id: string; work_id: string; level: string | null; title: string | null }>();
 
       // 4) Молитвы и киртаны — content_items типа prayer (+ тело страницы page_text).
       const prayersP = env.DB.prepare(
-        `WITH ${PAGES_CTE}
-         SELECT c.slug, c.name, c.subtitle,
+        `SELECT c.slug, c.name, c.subtitle,
                 (SELECT substr(pt.text,1,4000) FROM page_text pt WHERE pt.slug=c.slug) AS body
-         FROM ci2 c
-         WHERE c.type='prayer'
-           AND (instr(c.nn, ?1) > 0 OR instr(c.sn, ?1) > 0 OR c.slug IN (SELECT slug FROM pt2 WHERE instr(tn, ?1) > 0))
-         ORDER BY (c.nn = ?1) DESC, (instr(c.nn, ?1) = 1) DESC, (instr(c.nn, ?1) > 0) DESC, (instr(c.sn, ?1) > 0) DESC,
+         FROM content_items c
+         LEFT JOIN search_index sn ON sn.kind='ci_name' AND sn.id=c.slug AND sn.seq=0
+         LEFT JOIN search_index ss ON ss.kind='ci_sub' AND ss.id=c.slug AND ss.seq=0
+         WHERE c.lang='ru' AND c.type='prayer'
+           AND (instr(sn.nv, ?1) > 0 OR instr(ss.nv, ?1) > 0 OR c.slug IN (SELECT id FROM search_index WHERE kind='pt' AND instr(nv, ?1) > 0))
+         ORDER BY (sn.nv = ?1) DESC, (instr(sn.nv, ?1) = 1) DESC, (instr(sn.nv, ?1) > 0) DESC, (coalesce(instr(ss.nv, ?1), 0) > 0) DESC,
                   length(c.name), c.name LIMIT 20`,
       ).bind(needle).all<{ slug: string; name: string | null; subtitle: string | null; body: string | null }>();
 
       // 5) Страницы и разделы — прочий контент (хабы, статьи).
       const pagesP = env.DB.prepare(
-        `WITH ${PAGES_CTE}
-         SELECT c.slug, c.name, c.subtitle, c.type,
+        `SELECT c.slug, c.name, c.subtitle, c.type,
                 (SELECT substr(pt.text,1,4000) FROM page_text pt WHERE pt.slug=c.slug) AS body
-         FROM ci2 c
-         WHERE c.type IN ('hub','article')
-           AND (instr(c.nn, ?1) > 0 OR instr(c.sn, ?1) > 0 OR c.slug IN (SELECT slug FROM pt2 WHERE instr(tn, ?1) > 0))
-         ORDER BY (c.nn = ?1) DESC, (instr(c.nn, ?1) = 1) DESC, (instr(c.nn, ?1) > 0) DESC, (instr(c.sn, ?1) > 0) DESC,
+         FROM content_items c
+         LEFT JOIN search_index sn ON sn.kind='ci_name' AND sn.id=c.slug AND sn.seq=0
+         LEFT JOIN search_index ss ON ss.kind='ci_sub' AND ss.id=c.slug AND ss.seq=0
+         WHERE c.lang='ru' AND c.type IN ('hub','article')
+           AND (instr(sn.nv, ?1) > 0 OR instr(ss.nv, ?1) > 0 OR c.slug IN (SELECT id FROM search_index WHERE kind='pt' AND instr(nv, ?1) > 0))
+         ORDER BY (sn.nv = ?1) DESC, (instr(sn.nv, ?1) = 1) DESC, (instr(sn.nv, ?1) > 0) DESC, (coalesce(instr(ss.nv, ?1), 0) > 0) DESC,
                   length(c.name), c.name LIMIT 20`,
       ).bind(needle).all<{ slug: string; name: string | null; subtitle: string | null; type: string | null; body: string | null }>();
 
       // 6) Центры — опубликованные храмы/ятры.
       const centersP = env.DB.prepare(
         `SELECT slug, name, city FROM centers
-         WHERE status='live' AND (instr(${normSql("name")}, ?1) > 0 OR instr(${normSql("city")}, ?1) > 0
-              OR instr(${normSql("country")}, ?1) > 0 OR instr(${normSql("region")}, ?1) > 0)
+         WHERE status='live' AND slug IN (SELECT id FROM search_index WHERE kind='center' AND instr(nv, ?1) > 0)
          LIMIT 20`,
       ).bind(needle).all<{ slug: string; name: string; city: string | null }>();
       // независимые запросы идут вместе, а не гуськом: поиск отвечал по две секунды

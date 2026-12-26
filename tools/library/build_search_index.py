@@ -35,7 +35,7 @@ texts = vm.d1("SELECT slug FROM page_text ORDER BY slug")
 print(f"строк указателя: {small} + текстов страниц {len(texts)}", flush=True)
 
 keep = set()
-BATCH = 30   # 4 параметра на строку, предел D1 — 100 на запрос
+BATCH = 24   # 4 параметра на строку, предел D1 — 100 на запрос (30 строк = 120 — отказ)
 for i in range(0, len(rows), BATCH):
     part = rows[i:i + BATCH]
     vm.d1("INSERT INTO search_index (kind, id, seq, nv) VALUES " + ",".join("(?,?,?,?)" for _ in part)
