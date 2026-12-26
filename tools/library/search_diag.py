@@ -53,3 +53,27 @@ run("личности: запрос поиска целиком", ent, ("бал�
 run("места: запрос поиска целиком", ent, ("бали", "place"))
 run("страницы", "SELECT COUNT(*) AS n FROM content_items ci WHERE EXISTS (SELECT 1 FROM page_text pt WHERE pt.slug=ci.slug AND instr(%s, ?1) > 0)" % norm("pt.text"), ("бали",))
 run("fts snippet", "SELECT v.id, snippet(verse_fts, 1, '', '', '…', 12) AS hl FROM verse_fts f JOIN verses v ON v.id=f.verse_id WHERE verse_fts MATCH ?1 ORDER BY rank LIMIT 2", ("бали*",))
+
+H = len(FOLD) // 2
+def fa(col):
+    x = "lower(%s)" % col
+    for a, b in FOLD[:H]:
+        x = "replace(%s,'%s','%s')" % (x, a, b)
+    return x
+def fb(col):
+    x = col
+    for a, b in FOLD[H:]:
+        x = "replace(%s,'%s','%s')" % (x, a, b)
+    return x
+print("свёртка: всего замен", len(FOLD), flush=True)
+nm = "nm1 AS MATERIALIZED (SELECT entity_id, %s AS a FROM entity_names), nm AS MATERIALIZED (SELECT entity_id, %s AS nv FROM nm1)" % (fa("value"), fb("a"))
+run("НОВОЕ личности", "WITH " + nm + """ SELECT e.id, e.type,
+ (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='ru' AND n.kind='canonical' LIMIT 1) AS name_ru,
+ (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='iast' AND n.kind='canonical' LIMIT 1) AS name_iast
+ FROM entities e WHERE e.type=?2 AND e.id IN (SELECT entity_id FROM nm WHERE instr(nv, ?1) > 0) ORDER BY e.id LIMIT 200""", ("бали", "personality"))
+ci = ("ci1 AS MATERIALIZED (SELECT slug, name, subtitle, type, %s AS na, %s AS sa FROM content_items WHERE lang='ru'), "
+      "ci2 AS MATERIALIZED (SELECT slug, name, subtitle, type, %s AS nn, %s AS sn FROM ci1), "
+      "pt1 AS MATERIALIZED (SELECT slug, %s AS ta FROM page_text), pt2 AS MATERIALIZED (SELECT slug, %s AS tn FROM pt1)") % (fa("name"), fa("subtitle"), fb("na"), fb("sa"), fa("text"), fb("ta"))
+run("НОВОЕ молитвы", "WITH " + ci + """ SELECT c.slug, c.name, c.subtitle, (SELECT substr(pt.text,1,4000) FROM page_text pt WHERE pt.slug=c.slug) AS body
+ FROM ci2 c WHERE c.type='prayer' AND (instr(c.nn, ?1) > 0 OR instr(c.sn, ?1) > 0 OR c.slug IN (SELECT slug FROM pt2 WHERE instr(tn, ?1) > 0))
+ ORDER BY (c.nn = ?1) DESC, (instr(c.nn, ?1) = 1) DESC, (instr(c.nn, ?1) > 0) DESC, (instr(c.sn, ?1) > 0) DESC, length(c.name), c.name LIMIT 20""", ("говинд",))
