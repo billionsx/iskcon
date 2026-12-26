@@ -3337,36 +3337,37 @@ export default {
         `SELECT id, type, tattva, dataset, note, source_ref FROM entities WHERE id = ?`,
       ).bind(id).first<{ id: string; type: string; tattva: string | null; dataset: string | null; note: string | null; source_ref: string | null }>();
       if (!ent) return json({ error: "not_found" }, 404);
-      const namesRes = await env.DB.prepare(
+      const namesP = env.DB.prepare(
         `SELECT lang, value, kind FROM entity_names WHERE entity_id = ?`,
       ).bind(id).all<{ lang: string; value: string; kind: string }>();
-      const catsRes = await env.DB.prepare(
+      const catsP = env.DB.prepare(
         `SELECT category FROM entity_categories WHERE entity_id = ?`,
       ).bind(id).all<{ category: string }>();
-      const prof = await env.DB.prepare(
+      const profP = env.DB.prepare(
         `SELECT summary, biography, contribution, level FROM entity_profiles WHERE entity_id = ?`,
       ).bind(id).first<{ summary: string | null; biography: string | null; contribution: string | null; level: string | null }>();
-      let longform: string | null = null;
-      try {
-        const lf = await env.DB.prepare(
-          `SELECT longform FROM entity_profiles WHERE entity_id = ?`,
-        ).bind(id).first<{ longform: string | null }>();
-        longform = lf?.longform ?? null;
-      } catch { longform = null; }
-      const outRes = await env.DB.prepare(
+      const lfP = env.DB.prepare(
+        `SELECT longform FROM entity_profiles WHERE entity_id = ?`,
+      ).bind(id).first<{ longform: string | null }>().then((lf) => lf?.longform ?? null).catch(() => null);
+      const outP = env.DB.prepare(
         `SELECT r.relation, r.to_id AS id, e.type,
            (SELECT value FROM entity_names n WHERE n.entity_id=r.to_id AND n.lang='ru' AND n.kind='canonical' LIMIT 1) AS name_ru,
            (SELECT value FROM entity_names n WHERE n.entity_id=r.to_id AND n.lang='iast' AND n.kind='canonical' LIMIT 1) AS name_iast
          FROM entity_relations r LEFT JOIN entities e ON e.id=r.to_id
          WHERE r.from_id = ? ORDER BY r.relation`,
       ).bind(id).all<{ relation: string; id: string; type: string | null; name_ru: string | null; name_iast: string | null }>();
-      const inRes = await env.DB.prepare(
+      const inP = env.DB.prepare(
         `SELECT r.relation, r.from_id AS id, e.type,
            (SELECT value FROM entity_names n WHERE n.entity_id=r.from_id AND n.lang='ru' AND n.kind='canonical' LIMIT 1) AS name_ru,
            (SELECT value FROM entity_names n WHERE n.entity_id=r.from_id AND n.lang='iast' AND n.kind='canonical' LIMIT 1) AS name_iast
          FROM entity_relations r LEFT JOIN entities e ON e.id=r.from_id
          WHERE r.to_id = ? ORDER BY r.relation`,
       ).bind(id).all<{ relation: string; id: string; type: string | null; name_ru: string | null; name_iast: string | null }>();
+      const linksP = env.DB.prepare(
+        `SELECT kind, ref, title, subtitle FROM entity_links WHERE entity_id = ? ORDER BY kind, sort, ref`,
+      ).bind(id).all<{ kind: string; ref: string; title: string | null; subtitle: string | null }>().then((r) => r.results ?? []).catch(() => []);
+      /* 26.12.2026, аудит: девять запросов шли гуськом, и карточка открывалась до 1,8 с. Независимые идут вместе. */
+      const [namesRes, catsRes, prof, longform, outRes, inRes, linksEarly] = await Promise.all([namesP, catsP, profP, lfP, outP, inP, linksP]);
       const names = namesRes.results ?? [];
       const canon = (lang: string) => names.find((n) => n.lang === lang && n.kind === "canonical")?.value ?? null;
       const nameRu = canon("ru");
@@ -3383,13 +3384,7 @@ export default {
       ).bind(cslug, nameRu).first<{ hero_image: string }>();
       // кросс-силос фасет-связи (блюда/киртаны/храмы/…). Таблица неразрушающая;
       // try/catch — чтобы гонка деплоя (воркер раньше загрузчика) не уронила выдачу.
-      let linksRows: { kind: string; ref: string; title: string | null; subtitle: string | null }[] = [];
-      try {
-        const lr = await env.DB.prepare(
-          `SELECT kind, ref, title, subtitle FROM entity_links WHERE entity_id = ? ORDER BY kind, sort, ref`,
-        ).bind(id).all<{ kind: string; ref: string; title: string | null; subtitle: string | null }>();
-        linksRows = lr.results ?? [];
-      } catch { linksRows = []; }
+      const linksRows: { kind: string; ref: string; title: string | null; subtitle: string | null }[] = linksEarly;
       // «Даршан дня»: по связям kind=darshan берём свежий даршан каждого храма из таблицы darshan.
       // Таблица может быть пуста (ингест в dry-run) или отсутствовать — try/catch, тогда [].
       let darshansArr: { temple_slug: string; temple_name: string; deities: string | null; image: string | null; date: string; url: string | null }[] = [];
