@@ -487,6 +487,22 @@ jobs:
           fi
           echo "::notice::ЗКН-Пл021 OK — локатор отдаёт каталог"
 
+      - name: Гейт снимков сборки под /media
+        run: |
+          set -e
+          # 26.12.2026: снимки из public/media перестали отдаваться, когда /media ушёл в R2 — раздел «ИСККОН»
+          # стоял с пустыми рамками, и ни один шаг этого не видел. Один снимок сборки и один из хранилища.
+          for u in "/media/prabhupada-color.webp" "/media/site/temple-mayapur.webp"; do
+            ct=""
+            for i in 1 2 3 4 5; do
+              ct=$(curl -s -o /dev/null -w '%{http_code} %{content_type}' --max-time 25 "https://$SITE_HOST$u")
+              case "$ct" in "200 image/"*) break;; esac
+              sleep 8
+            done
+            echo "::notice::$u → $ct"
+            case "$ct" in "200 image/"*) ;; *) echo "::error::Снимок сборки $u не отдаётся ($ct)"; exit 1;; esac
+          done
+
       - name: Гейт живого поиска
         run: |
           set -e

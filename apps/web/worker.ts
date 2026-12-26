@@ -2638,7 +2638,16 @@ export default {
 
     // ── Своё хранилище: /media/<папка>/<файл> → R2 ──
     const mediaM = url.pathname.match(/^\/media\/([a-z0-9][a-z0-9._-]*(?:\/[a-z0-9][a-z0-9._-]*)*\.(?:mp4|webm|mov|m4v|mp3|m4a|ogg|oga|aac|wav|flac|jpe?g|png|webp|avif|gif))$/i);
-    if (mediaM) return serveMedia(request, env, mediaM[1]);
+    if (mediaM) {
+      /* 26.12.2026: адрес /media/* целиком ушёл в хранилище R2, а в сборке под тем же адресом лежат свои
+       * снимки (public/media: храмы, фестивали, прасад, Шрила Прабхупада). Их в R2 нет — раздел «ИСККОН»
+       * показывал 28 пустых рамок. Сначала хранилище, а чего в нём нет — из сборки. */
+      const fromStore = await serveMedia(request, env, mediaM[1]);
+      if (fromStore.status !== 404) return fromStore;
+      const built = await env.ASSETS.fetch(request);
+      const ct = built.headers.get("content-type") || "";
+      return built.ok && !ct.startsWith("text/html") ? built : fromStore;
+    }
 
     // ── Audio proxy: /audio/<ia-identifier>/<file>.mp3 → streamed from Internet Archive ──
     const audioM = url.pathname.match(/^\/audio\/([a-z0-9][a-z0-9._-]*)\/(.+\.(?:mp3|m4a|mp4|aac|ogg|oga|wav|flac))$/i);
