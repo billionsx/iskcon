@@ -1,0 +1,42 @@
+{
+  "entity_id": "koladvipa",
+  "names": [
+    "Koladvipa",
+    "Koladvīpa",
+    "Коладвипа"
+  ],
+  "short": "Коладвипа",
+  "full": "Коладвипа",
+  "gen": "Коладвипы",
+  "strict": [
+    "Коладвипа"
+  ],
+  "forms": [
+    "koladvip",
+    "коладвип"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
