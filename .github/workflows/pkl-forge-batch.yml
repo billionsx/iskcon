@@ -90,7 +90,7 @@ jobs:
             else
               echo "::error::✗ $id — гейт не пропустил (см. лог)"
               grep -E "✗|Traceback|Error" "f-$id.log" | tail -6 \
-                | while read -r l; do echo "::warning::$id: $l"; done
+                | while read -r l; do echo "::warning::$id: $l"; done || true   # пустой лог (снят по времени) не должен ронять пакет
               FAIL=$((FAIL+1))
             fi
             echo "::endgroup::"
