@@ -1,0 +1,43 @@
+{
+  "entity_id": "vasishtha",
+  "names": [
+    "Vasishtha",
+    "Vasiṣṭha",
+    "Васиштха"
+  ],
+  "short": "Васиштха",
+  "full": "Васиштха",
+  "gen": "Васиштхы",
+  "strict": [
+    "Васиштха"
+  ],
+  "forms": [
+    "vasishth",
+    "vasisth",
+    "васиштх"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
