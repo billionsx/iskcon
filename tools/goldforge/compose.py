@@ -482,7 +482,14 @@ def build(dossier, hero_names, keep=None, per_work=MAX_PER_WORK):
 
     # ── ТАБ · ЖИТИЕ — только там, где герой ДЕЙСТВУЕТ ─────────────────────
     zh = {}
-    for f in sorted(actor, key=lambda x: (x["src"], x.get("div", ""), x.get("ordinal", 0))):
+    # 26.12.2026: части шли как строки — «Песнь 10, 11, 2, 5, 6, 8» и «Антья-лила» раньше «Мадхья-лилы».
+    # Порядок книги: песни по номеру, лилы — Ади, Мадхья, Антья.
+    _LILA = {"sutra": 0, "adi": 1, "madhya": 2, "antya": 3, "sesha": 4, "uttara": 5}
+
+    def _divkey(d):
+        return [(0, int(t), "") if t.isdigit() else (1, _LILA.get(t, 9), t)
+                for t in re.split(r"[.\-_/]", d or "") if t]
+    for f in sorted(actor, key=lambda x: (x["src"], _divkey(x.get("div", "")), x.get("ordinal", 0))):
         zh.setdefault((f["src"], top_div(f)), {}).setdefault(chapter_label(f), []).append(f)
     subs = []
     # 26.12.2026: книги шли по алфавиту кода, и «Житие» Дхрувы Махараджа открывалось одной строкой из

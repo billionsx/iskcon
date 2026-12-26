@@ -12,6 +12,18 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "dhama"))
 import visits_media as vm
 
+LILA = {"Сутра": 0, "Ади": 1, "Мадхья": 2, "Антья": 3, "Шеша": 4, "Уттара": 5}
+
+
+def part(label):
+    """Место части в книге: «Песнь 10» → 10; «Мадхья-лила» → 2. Раньше шли как строки: 10, 11, 2, 5."""
+    m = re.search(r"(?:Песнь|Том|Глава) (\d+)", label)
+    if m:
+        return int(m.group(1))
+    m = re.search(r"· (Сутра|Ади|Мадхья|Антья|Шеша|Уттара)-", label)
+    return LILA[m.group(1)] if m else 0
+
+
 RX = re.compile(r'("h":\s*")((?P<b>[^"·]+) · [^"]+) · (?P=b)"')
 rows = vm.d1("SELECT entity_id FROM entity_profiles WHERE instr(longform, '\"tabs\"') > 0 ORDER BY entity_id")
 cards = heads = order = 0
@@ -31,7 +43,8 @@ for r in rows:
         for sub in t.get("subtabs", []):
             k = (sub.get("label") or "").split(" · ")[0]
             w[k] = w.get(k, 0) + sum(len(x.get("quotes") or []) for x in sub.get("sections", []))
-        new_order = sorted(t.get("subtabs", []), key=lambda sub: -w[(sub.get("label") or "").split(" · ")[0]])
+        new_order = sorted(t.get("subtabs", []), key=lambda sub: (-w[(sub.get("label") or "").split(" · ")[0]],
+                                                                 (sub.get("label") or "").split(" · ")[0], part(sub.get("label") or "")))
         if [x.get("id") for x in new_order] != [x.get("id") for x in t.get("subtabs", [])]:
             t["subtabs"] = new_order; moved = 1
     if moved:
