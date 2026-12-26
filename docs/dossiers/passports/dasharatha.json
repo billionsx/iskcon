@@ -1,0 +1,43 @@
+{
+  "entity_id": "dasharatha",
+  "names": [
+    "Dasharatha",
+    "Daśaratha",
+    "Дашаратха"
+  ],
+  "short": "Дашаратха",
+  "full": "Дашаратха",
+  "gen": "Дашаратхы",
+  "strict": [
+    "Дашаратха"
+  ],
+  "forms": [
+    "dasarath",
+    "dasharath",
+    "дашаратх"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
