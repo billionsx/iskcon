@@ -3,7 +3,7 @@
 
 На главной 500+ кадров; в плитках и лентах грузились оригиналы шириной 1000–1600 px — постеры хроники
 на телефоне появлялись по одному, чёрными прямоугольниками. Здесь каждому кадру из site/, guests/ и
-chronicle/ делается копия шириной 640 px: thumbs/<ключ>.jpg. Просмотр во весь экран берёт оригинал.
+chronicle/ делается копия шириной 640 px: t640/<ключ>.jpg. Просмотр во весь экран берёт оригинал.
 Идемпотентен: готовые копии пропускает. Env: как у visits_media.py · FORCE=1.
 """
 import io, os, re, sys
@@ -15,14 +15,14 @@ from PIL import Image, ImageOps
 s3 = vm.s3(); force = bool(os.environ.get("FORCE")); made = skip = bad = 0
 have = set()
 pg = s3.get_paginator("list_objects_v2")
-for page in pg.paginate(Bucket=vm.BUCKET, Prefix="thumbs/"):
+for page in pg.paginate(Bucket=vm.BUCKET, Prefix="t640/"):
     for o in page.get("Contents", []): have.add(o["Key"])
 for prefix in ("site/", "guests/", "chronicle/"):
     for page in pg.paginate(Bucket=vm.BUCKET, Prefix=prefix):
         for o in page.get("Contents", []):
             k = o["Key"]
             if not re.search(r"\.(jpe?g|png|webp)$", k, re.I): continue
-            tk = "thumbs/" + re.sub(r"\.[A-Za-z0-9]+$", "", k) + ".jpg"
+            tk = "t640/" + re.sub(r"\.[A-Za-z0-9]+$", "", k) + ".jpg"
             if tk in have and not force: skip += 1; continue
             try:
                 raw = s3.get_object(Bucket=vm.BUCKET, Key=k)["Body"].read()

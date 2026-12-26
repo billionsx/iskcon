@@ -1,6 +1,6 @@
 name: dhama-media-thumbs (уменьшенные копии кадров презентации)
 
-# Кадрам site/, guests/, chronicle/ в R2 делает копии шириной 640 px в thumbs/. В базу не пишет.
+# Кадрам site/, guests/, chronicle/ в R2 делает копии шириной 640 px в t640/. В базу не пишет.
 
 on:
   workflow_dispatch:
