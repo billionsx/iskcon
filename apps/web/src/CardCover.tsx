@@ -74,6 +74,8 @@ export function CoverImages({ images, alt, idx }: { images: string[]; alt: strin
           draggable={false}
           style={{
             position: "absolute", inset: 0, height: "100%", width: "100%", objectFit: "cover",
+            // образы с алтаря и с Викисклада — чаще портрет во весь рост: низ кадра закрыт подписью, лицо держим в верхней трети
+            objectPosition: /^\/media\/(personalities\/commons|site)\//.test(src) ? "center 14%" : undefined,
             opacity: i === idx ? 1 : 0, transition: `opacity ${COVER_FADE_MS}ms ease`,
           }}
         />

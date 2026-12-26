@@ -131,6 +131,18 @@ def _decline(title, word):
 _TITLE_WORDS = {"махараджа", "махарадж", "шри", "шрила", "шримати", "прабху", "тхакур", "госвами", "свами", "ачарья", "пандит", "деви", "дас"}
 
 
+def _title_follows(rest, title):
+    """Титул уже стоит после имени — в любом падеже: «Вриндавана даса Тхакура» = «Вриндаван дас Тхакур».
+
+    26.12.2026: точное сравнение не узнавало склонённый титул и достраивало второй:
+    «Вриндавана дас Тхакур даса Тхакура».
+    """
+    tw = title.split(); rw = re.findall(r"[А-Яа-яЁё-]+", rest)[:len(tw)]
+    if len(rw) < len(tw):
+        return False
+    return all(r.lower().startswith(t.lower().rstrip("аяыиеуой") or t.lower()) for t, r in zip(tw, rw))
+
+
 def enforce_hero(s, short, full):
     """ЗКН-П003 крит.11 — имя героя в авторских полях ВСЕГДА полное.
 
@@ -156,7 +168,7 @@ def enforce_hero(s, short, full):
     def sub(m):
         word = m.group(1)
         if where == "after":
-            if s[m.end():].lstrip().startswith(title):
+            if _title_follows(s[m.end():], title):
                 return word
             return "%s %s" % (word, title)
         t = _decline(title, word)
@@ -189,7 +201,7 @@ def prose_violations(s, hero_short=None, hero_full=None):
         if len(stem) >= 4 and title:
             for m in re.finditer(r"(?<![А-Яа-я-])%s[а-я]{0,3}(?![А-Яа-я-])" % re.escape(stem), s):
                 word = m.group(0)
-                ok = (s[m.end():].lstrip().startswith(title) if where == "after"
+                ok = (_title_follows(s[m.end():], title) if where == "after"
                       else s[:m.start()].rstrip().endswith(_decline(title, word)))
                 if not ok:
                     bad.append("ЗКН-П003/11 голое имя героя «%s»" % word)
