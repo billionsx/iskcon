@@ -225,6 +225,33 @@ function normNeedle(q: string): string {
     .trim();
 }
 
+/* 26.12.2026 · ПОИСК ОТДАВАЛ 500 НА ЛЮБОЙ ЗАПРОС ОТ ДВУХ БУКВ.
+ * Свёртка — 68 вложенных replace(). Сама по себе она проходит, но стоило ей оказаться внутри EXISTS
+ * или в длинном условии, D1 отвечал «Expression tree is too large (maximum depth 100)», воркер падал
+ * (ошибка 1101), а человек видел пустой поиск. То же — фильтр ?q= у /api/entities.
+ *
+ * Лечение: свёртка в ДВА приёма, каждый — в своей материализованной подтаблице. Колонка из такой
+ * подтаблицы для разборщика — лист, глубина не складывается. Вид строки тот же, что у normSql/normNeedle. */
+const FOLD_H = Math.ceil(FOLD.length / 2);
+function foldA(col: string): string {
+  let s = `lower(${col})`;
+  for (const [from, to] of FOLD.slice(0, FOLD_H)) s = `replace(${s},'${from}','${to}')`;
+  return s;
+}
+function foldB(col: string): string {
+  let s = col;
+  for (const [from, to] of FOLD.slice(FOLD_H)) s = `replace(${s},'${from}','${to}')`;
+  return s;
+}
+/** Имена сущностей в свёрнутом виде: nm(entity_id, nv). */
+const NAMES_CTE = `nm1 AS MATERIALIZED (SELECT entity_id, ${foldA("value")} AS a FROM entity_names),
+  nm AS MATERIALIZED (SELECT entity_id, ${foldB("a")} AS nv FROM nm1)`;
+/** Страницы контента и их тексты в свёрнутом виде: ci2(slug,name,subtitle,type,nn,sn), pt2(slug,tn). */
+const PAGES_CTE = `ci1 AS MATERIALIZED (SELECT slug, name, subtitle, type, ${foldA("name")} AS na, ${foldA("subtitle")} AS sa FROM content_items WHERE lang='ru'),
+  ci2 AS MATERIALIZED (SELECT slug, name, subtitle, type, ${foldB("na")} AS nn, ${foldB("sa")} AS sn FROM ci1),
+  pt1 AS MATERIALIZED (SELECT slug, ${foldA("text")} AS ta FROM page_text),
+  pt2 AS MATERIALIZED (SELECT slug, ${foldB("ta")} AS tn FROM pt1)`;
+
 // FTS5 MATCH из пользовательского ввода: буквенно-цифровые токены, неявный AND,
 // префиксная «звёздочка» на последнем токене для поиска на лету. Операторы FTS
 // (кавычки, скобки, двоеточия и т.п.) отсекаются токенизацией.
@@ -3256,12 +3283,12 @@ export default {
          * ограничителя, в отличие от `/api/search`. Копия разъехалась с оригиналом
          * (ЗКН-Д002), и на запросе длиннее 8 букв D1 отвечал «pattern too complex»,
          * воркер — 500, а человек видел «Ничего не найдено». Ищем нормализацией. */
-        where.push(`EXISTS (SELECT 1 FROM entity_names n WHERE n.entity_id=e.id AND instr(${normSql("n.value")}, ?) > 0)`);
+        where.push(`e.id IN (SELECT entity_id FROM nm WHERE instr(nv, ?) > 0)`);
         binds.push(normNeedle(q));
       }
       const limit = Math.min(Math.max(parseInt(qp.get("limit") || "60", 10) || 60, 1), 200);
       const offset = Math.max(parseInt(qp.get("offset") || "0", 10) || 0, 0);
-      const sql = `
+      const sql = `${q ? "WITH " + NAMES_CTE : ""}
         SELECT e.id, e.type, e.tattva, e.dataset, e.note,
           (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='ru' AND n.kind='canonical' LIMIT 1) AS name_ru,
           (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='en' AND n.kind='canonical' LIMIT 1) AS name_en,
@@ -3450,24 +3477,32 @@ export default {
       // справочные стабы). Ранжирование внутри типа: «ядро» имени без гоноративов
       // (Шри/Шримати/Шрила/Господь) — точное совпадение → префикс → подстрока; короче
       // ядро — выше; алфавит — стабилизатор.
-      const runEntities = (etype: string, lim: number) =>
-        env.DB.prepare(
-          `SELECT id, type, name_ru, name_iast FROM (
-             SELECT e.id AS id, e.type AS type,
-               (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='ru' AND n.kind='canonical' LIMIT 1) AS name_ru,
-               (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='iast' AND n.kind='canonical' LIMIT 1) AS name_iast,
-               trim(replace(replace(replace(replace(replace(replace(
-                 (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='ru' AND n.kind='canonical' LIMIT 1),
-                 'Шри Шримати ',''),'Шри Шри ',''),'Шримати ',''),'Шрила ',''),'Господь ',''),'Шри ','')) AS core
-             FROM entities e
-             WHERE e.type=?2 AND EXISTS (SELECT 1 FROM entity_names n WHERE n.entity_id=e.id AND instr(${normSql("n.value")}, ?1) > 0)
-           )
-           ORDER BY (${normSql("core")} = ?1) DESC,
-                    (instr(${normSql("core")}, ?1) = 1) DESC,
-                    (instr(${normSql("name_ru")}, ?1) > 0) DESC,
-                    length(core), (name_ru IS NULL), name_ru
-           LIMIT ${lim}`,
-        ).bind(needle, etype).all<{ id: string; type: string | null; name_ru: string | null; name_iast: string | null }>();
+      /* Отбор — в базе (свёрнутые имена), порядок — здесь: та же лестница (точно → начало → внутри → короче),
+       * но без свёртки «ядра» в ORDER BY, которая и роняла запрос. */
+      type ERow = { id: string; type: string | null; name_ru: string | null; name_iast: string | null };
+      const coreOf = (n: string | null) => (n ?? "").replace(/^(Шри Шримати |Шри Шри |Шримати |Шрила |Господь |Шри )/, "").trim();
+      const runEntities = async (etype: string, lim: number): Promise<{ results: ERow[] }> => {
+        const { results } = await env.DB.prepare(
+          `WITH ${NAMES_CTE}
+           SELECT e.id AS id, e.type AS type,
+             (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='ru' AND n.kind='canonical' LIMIT 1) AS name_ru,
+             (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='iast' AND n.kind='canonical' LIMIT 1) AS name_iast
+           FROM entities e
+           WHERE e.type=?2 AND e.id IN (SELECT entity_id FROM nm WHERE instr(nv, ?1) > 0)
+           ORDER BY e.id LIMIT 400`,
+        ).bind(needle, etype).all<ERow>();
+        const rank = (r: ERow): number[] => {
+          const core = normNeedle(coreOf(r.name_ru));
+          return [core === needle ? 0 : 1, core.startsWith(needle) ? 0 : 1, normNeedle(r.name_ru ?? "").includes(needle) ? 0 : 1,
+                  coreOf(r.name_ru).length, r.name_ru == null ? 1 : 0];
+        };
+        const sorted = [...(results ?? [])].sort((a, b) => {
+          const x = rank(a), y = rank(b);
+          for (let n = 0; n < x.length; n++) if (x[n] !== y[n]) return x[n] - y[n];
+          return (a.name_ru ?? "").localeCompare(b.name_ru ?? "", "ru");
+        });
+        return { results: sorted.slice(0, lim) };
+      };
       const people = await runEntities("personality", 30);
       const places = await runEntities("place", 20);
 
@@ -3553,32 +3588,26 @@ export default {
 
       // 4) Молитвы и киртаны — content_items типа prayer (+ тело страницы page_text).
       const prayers = await env.DB.prepare(
-        `SELECT ci.slug, ci.name, ci.subtitle,
-                (SELECT substr(pt.text,1,4000) FROM page_text pt WHERE pt.slug=ci.slug) AS body
-         FROM content_items ci
-         WHERE ci.lang='ru' AND ci.type='prayer'
-           AND (instr(${normSql("ci.name")}, ?1) > 0 OR instr(${normSql("ci.subtitle")}, ?1) > 0
-                OR EXISTS (SELECT 1 FROM page_text pt WHERE pt.slug=ci.slug AND instr(${normSql("pt.text")}, ?1) > 0))
-         ORDER BY (${normSql("ci.name")} = ?1) DESC,
-                  (instr(${normSql("ci.name")}, ?1) = 1) DESC,
-                  (instr(${normSql("ci.name")}, ?1) > 0) DESC,
-                  (instr(${normSql("ci.subtitle")}, ?1) > 0) DESC,
-                  length(ci.name), ci.name LIMIT 20`,
+        `WITH ${PAGES_CTE}
+         SELECT c.slug, c.name, c.subtitle,
+                (SELECT substr(pt.text,1,4000) FROM page_text pt WHERE pt.slug=c.slug) AS body
+         FROM ci2 c
+         WHERE c.type='prayer'
+           AND (instr(c.nn, ?1) > 0 OR instr(c.sn, ?1) > 0 OR c.slug IN (SELECT slug FROM pt2 WHERE instr(tn, ?1) > 0))
+         ORDER BY (c.nn = ?1) DESC, (instr(c.nn, ?1) = 1) DESC, (instr(c.nn, ?1) > 0) DESC, (instr(c.sn, ?1) > 0) DESC,
+                  length(c.name), c.name LIMIT 20`,
       ).bind(needle).all<{ slug: string; name: string | null; subtitle: string | null; body: string | null }>();
 
       // 5) Страницы и разделы — прочий контент (хабы, статьи).
       const pages = await env.DB.prepare(
-        `SELECT ci.slug, ci.name, ci.subtitle, ci.type,
-                (SELECT substr(pt.text,1,4000) FROM page_text pt WHERE pt.slug=ci.slug) AS body
-         FROM content_items ci
-         WHERE ci.lang='ru' AND ci.type IN ('hub','article')
-           AND (instr(${normSql("ci.name")}, ?1) > 0 OR instr(${normSql("ci.subtitle")}, ?1) > 0
-                OR EXISTS (SELECT 1 FROM page_text pt WHERE pt.slug=ci.slug AND instr(${normSql("pt.text")}, ?1) > 0))
-         ORDER BY (${normSql("ci.name")} = ?1) DESC,
-                  (instr(${normSql("ci.name")}, ?1) = 1) DESC,
-                  (instr(${normSql("ci.name")}, ?1) > 0) DESC,
-                  (instr(${normSql("ci.subtitle")}, ?1) > 0) DESC,
-                  length(ci.name), ci.name LIMIT 20`,
+        `WITH ${PAGES_CTE}
+         SELECT c.slug, c.name, c.subtitle, c.type,
+                (SELECT substr(pt.text,1,4000) FROM page_text pt WHERE pt.slug=c.slug) AS body
+         FROM ci2 c
+         WHERE c.type IN ('hub','article')
+           AND (instr(c.nn, ?1) > 0 OR instr(c.sn, ?1) > 0 OR c.slug IN (SELECT slug FROM pt2 WHERE instr(tn, ?1) > 0))
+         ORDER BY (c.nn = ?1) DESC, (instr(c.nn, ?1) = 1) DESC, (instr(c.nn, ?1) > 0) DESC, (instr(c.sn, ?1) > 0) DESC,
+                  length(c.name), c.name LIMIT 20`,
       ).bind(needle).all<{ slug: string; name: string | null; subtitle: string | null; type: string | null; body: string | null }>();
 
       // 6) Центры — опубликованные храмы/ятры.
