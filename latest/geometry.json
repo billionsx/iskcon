@@ -483,7 +483,6 @@
    "gotoStatus": 200,
    "logs": [],
    "errs": [
-    "Error: useAuth должен вызываться внутри <AuthProvider>",
     "Error: useAuth должен вызываться внутри <AuthProvider>"
    ]
   }
@@ -964,7 +963,7 @@
  "mini": {
   "__meta": {
    "href": "https://iskcon-web.ceo-5cb.workers.dev/music",
-   "title": "EFF:mini",
+   "title": "Mahābhāva Dhāma.",
    "bodyLen": 7529,
    "head": "Книги\nШрила Прабхупада\n1 / 7\nБхагавад-гита\nкак она есть\nBhagavad-gītā·Песнь Бога\n\nЕго Божественная Милость Абхай Чаранаравинда Бхактиведанта Свами Шрила Прабхупада, Ачарья-основатель Международного об",
    "amx": true,
