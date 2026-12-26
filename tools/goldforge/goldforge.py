@@ -373,9 +373,12 @@ def cmd_publish(a):
     # 26.12.2026: у Сурдаса, Симантини-деви и Гопишвары в библиотеке не нашлось ничего — кузница собрала книгу
     # из одной строки «Кто он», стёрла прежний текст карточки и поставила «серебро». Книга беднее прежней
     # карточки не публикуется: прежний текст остаётся, личность идёт в отчёт как не выкованная.
-    if old and not a.force and len(longform) < 2500 and len(json.dumps(old, ensure_ascii=False)) > len(longform):
+    # прежний текст читается из базы как есть: prev_card отдаёт только выкованные книги, а карточка начального
+    # уровня — простой список разделов, и первая версия этой проверки её не видела (Амбариша, Бхарата Махарадж)
+    _raw = (d1.query("SELECT longform FROM entity_profiles WHERE entity_id=?1", [a.entity_id]) or [{}])[0].get("longform") or ""
+    if not a.force and len(longform) < 2500 and len(_raw) > len(longform):
         sys.exit("::error title=ГЕЙТ::✗ книга беднее прежней карточки (%d < %d симв.) — публикация отменена"
-                 % (len(longform), len(json.dumps(old, ensure_ascii=False))))
+                 % (len(longform), len(_raw)))
     prevp = DOSSIERS / ("%s.prev.json" % a.entity_id)
     # Резерв пишется ОДИН раз — это карточка ДО кузницы, работа человека.
     # Перековка не имеет права затереть её своей же прошлой сборкой.
