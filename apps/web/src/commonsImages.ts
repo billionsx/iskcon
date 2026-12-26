@@ -107,6 +107,11 @@ export const COMMONS_IMAGES: Record<string, CommonsImage> = {
   "barsana": { src: "/media/personalities/commons/barsana.jpg", credit: "Kridha20 · CC BY-SA 4.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Radharani_Temple_Barsana_2.jpg" },
   "gundicha": { src: "/media/personalities/commons/gundicha.jpg", credit: "Aditya Mahar · CC BY-SA 3.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Gundicha_Temple,_Puri,_Odisha1.JPG" },
   "navadvipa-dhama": { src: "/media/personalities/commons/navadvipa-dhama.jpg", credit: "Wiki31user · CC BY-SA 4.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Mayapur-(Birthplace_of_Lord_Caitanya_Mahaprabhu).jpg" },
+  "keshi-ghata": { src: "/media/personalities/commons/keshi-ghata.jpg", credit: "Aliva Sahoo · CC BY-SA 3.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Keshi_Ghat_(17163).jpg" },
+  "nandagrama": { src: "/media/personalities/commons/nandagrama.jpg", credit: "Hemant Shesh · CC BY-SA 4.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:%E0%A4%A8%E0%A4%82%E0%A4%A6%E0%A4%97%E0%A4%BE%E0%A4%81%E0%A4%B5_%E0%A4%95%E0%A4%BE_%E0%A4%8F%E0%A4%95_%E0%A4%A6%E0%A5%83%E0%A4%B6%E0%A5%8D%E0%A4%AF.JPG" },
+  "gokula": { src: "/media/personalities/commons/gokula.jpg", credit: "Meyer · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:%22Great_Temple_at_Gokul_-a_small_town_near_Mathura-,%22_from_Meyer%27s_Universum,_1848.jpg" },
+  "siddha-bakula": { src: "/media/personalities/commons/siddha-bakula.jpg", credit: "Pinakpani · CC BY-SA 4.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Siddha_Bakula_Matha,_a_holy_residence_of_Javan_Haridas,_follower_of_Sri_Chaitanyadev_in_Puri_22.jpg" },
+  "chataka-parvata": { src: "/media/personalities/commons/chataka-parvata.jpg", credit: "Pinakpani · CC BY-SA 4.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Tota_Gopinath_Temple,_Chatak_Parbat_in_Puri_07.jpg" },
 };
 
 /** Где держать кадр обложки: по умолчанию верхняя треть (фигура во весь рост), у отдельных картин — своя точка. */
