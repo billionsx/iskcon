@@ -1,0 +1,42 @@
+{
+  "entity_id": "jambavan",
+  "names": [
+    "Jambavan",
+    "Jāmbavān",
+    "Джамбаван"
+  ],
+  "short": "Джамбаван",
+  "full": "Джамбаван",
+  "gen": "Джамбавана",
+  "strict": [
+    "Джамбаван"
+  ],
+  "forms": [
+    "jambavan",
+    "джамбаван"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
