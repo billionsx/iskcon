@@ -384,9 +384,13 @@ def cmd_publish(a):
     # прежний текст читается из базы как есть: prev_card отдаёт только выкованные книги, а карточка начального
     # уровня — простой список разделов, и первая версия этой проверки её не видела (Амбариша, Бхарата Махарадж)
     _raw = (d1.query("SELECT longform FROM entity_profiles WHERE entity_id=?1", [a.entity_id]) or [{}])[0].get("longform") or ""
-    if not a.force and len(longform) < 6000 and len(_raw) > len(longform):
-        sys.exit("::error title=ГЕЙТ::✗ книга беднее прежней карточки (%d < %d симв.) — публикация отменена"
-                 % (len(longform), len(_raw)))
+    # мерим так, как база хранит: без отступов и переносов. Файл книги с отступами казался длиннее,
+    # и четыре книги короче прежних карточек прошли (Шаранга Тхакур, Нимбаркачарья, две манджари).
+    _new = len(json.dumps(json.loads(longform), ensure_ascii=False, separators=(",", ":")))
+    _old = len(json.dumps(json.loads(_raw), ensure_ascii=False, separators=(",", ":"))) if _raw.strip() else 0
+    if not a.force and _new < 6000 and _old * 1.15 > _new:
+        sys.exit("::error title=ГЕЙТ::✗ книга беднее прежней карточки (%d против %d симв.) — публикация отменена"
+                 % (_new, _old))
     prevp = DOSSIERS / ("%s.prev.json" % a.entity_id)
     # Резерв пишется ОДИН раз — это карточка ДО кузницы, работа человека.
     # Перековка не имеет права затереть её своей же прошлой сборкой.
