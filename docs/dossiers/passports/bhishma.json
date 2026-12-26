@@ -1,0 +1,47 @@
+{
+  "entity_id": "bhishma",
+  "names": [
+    "Bhishma",
+    "Bhīṣma",
+    "Devavrata",
+    "Gangeya",
+    "Бхишма"
+  ],
+  "short": "Бхишма",
+  "full": "Бхишма",
+  "gen": "Бхишмы",
+  "strict": [
+    "Бхишма"
+  ],
+  "forms": [
+    "bhishm",
+    "bhism",
+    "devavrat",
+    "gangey",
+    "бхишм"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

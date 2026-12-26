@@ -1,0 +1,44 @@
+{
+  "entity_id": "kunti",
+  "names": [
+    "Kunti",
+    "Kuntī",
+    "Pritha",
+    "Кунти"
+  ],
+  "short": "Кунти",
+  "full": "Кунти",
+  "gen": "Кунти",
+  "strict": [
+    "Кунти"
+  ],
+  "forms": [
+    "kunt",
+    "prith",
+    "кунт"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

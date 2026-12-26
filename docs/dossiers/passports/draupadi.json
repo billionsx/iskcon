@@ -1,0 +1,44 @@
+{
+  "entity_id": "draupadi",
+  "names": [
+    "Draupadi",
+    "Draupadī",
+    "Panchali",
+    "Драупади"
+  ],
+  "short": "Драупади",
+  "full": "Драупади",
+  "gen": "Драупади",
+  "strict": [
+    "Драупади"
+  ],
+  "forms": [
+    "draupad",
+    "panchal",
+    "драупад"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
