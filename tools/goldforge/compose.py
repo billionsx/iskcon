@@ -309,6 +309,9 @@ def cap(pool, per_work=MAX_PER_WORK):
     return out, cut
 
 
+SOURCE_HEADS = ("В «Гаура-ганоддеша-дипике»", "В «Чайтанья-чаритамрите» и «Чайтанья-бхагавате»", "В «Радха-Кришна-ганоддеша-дипике»")
+
+
 def build(dossier, hero_names, keep=None, per_work=MAX_PER_WORK):
     """Досье → КНИГА О ЛИЧНОСТИ.
 
@@ -417,6 +420,20 @@ def build(dossier, hero_names, keep=None, per_work=MAX_PER_WORK):
             txt = ((sm or [{}])[0].get("summary") or "").strip() or None
         if txt:
             vk.append(section("Кто он в Гауранга Лиле", [txt], hero=HN))
+        # 26.12.2026: разделы со стихами, записанные сверкой библиотеки (стих «Гаура-ганоддеша-дипики»
+        # с переводом, стихи ЧЧ и ЧБ, места «Радха-Кришна-ганоддеша-дипики»), кузница стирала вместе
+        # со всем прежним текстом. Это первоисточник о герое — переносим как есть.
+        if d1.available():
+            old = d1.query("SELECT longform FROM entity_profiles WHERE entity_id=?1", [hero])
+            try:
+                prev = json.loads(((old or [{}])[0].get("longform")) or "[]")
+            except (ValueError, TypeError):
+                prev = []
+            if isinstance(prev, dict):   # уже выкованная книга: разделы лежат в первом табе
+                prev = [x for t in prev.get("tabs", [])[:1] for st in t.get("subtabs", []) for x in st.get("sections", [])]
+            for x in prev if isinstance(prev, list) else []:
+                if isinstance(x, dict) and str(x.get("h", "")).startswith(SOURCE_HEADS) and x.get("p"):
+                    vk.append({k: x[k] for k in ("h", "p", "see") if x.get(k)})
         if books or own_bhajans:
             cite = [({"ref": b["title"], "to": "/" + b["slug"]} if b.get("slug")
                      else {"ref": b["title"]}) for b in books]
