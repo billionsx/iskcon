@@ -170,6 +170,12 @@ def enforce_hero(s, short, full):
         if where == "after":
             if _title_follows(s[m.end():], title):
                 return word
+            # титул уже стоит ВПЕРЕДИ («Деяния Махараджи Бхараты») или имя идёт с другим определением
+            # («царь Бхарата», «Джада Бхарата») — второй титул сзади не нужен:
+            # выходило «Деяния Махараджи Бхараты Махараджа».
+            prev = re.findall(r"[А-Яа-яЁё-]+", s[:m.start()])[-len(title.split()):]
+            if prev and (_title_follows(" ".join(prev), title) or prev[-1].lower()[:4] in ("царь", "царя", "царю", "царе", "царём", "джад")):
+                return word
             return "%s %s" % (word, title)
         t = _decline(title, word)
         if s[:m.start()].rstrip().endswith(t):
