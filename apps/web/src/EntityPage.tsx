@@ -998,6 +998,7 @@ export default function EntityPage({ id, onBack, onOpen, onNavigate, onOpenColle
   const { openCardMenu } = useCardActions();
   const [data, setData] = useState<EntityDetail | null>(null);
   const [error, setError] = useState(false);
+  const [missing, setMissing] = useState(false);   // такой страницы нет — это не сбой сети
   const [centers, setCenters] = useState<CenterHit[]>([]);
   const [tab, setTab] = useState<string>("");
   const [sub, setSub] = useState<string>("");
@@ -1091,9 +1092,9 @@ export default function EntityPage({ id, onBack, onOpen, onNavigate, onOpenColle
 
   useEffect(() => {
     let alive = true;
-    setData(null); setError(false);
+    setData(null); setError(false); setMissing(false);
     fetch(api(`/entities/${encodeURIComponent(id)}`))
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("http " + r.status))))
+      .then((r) => { if (r.status === 404 && alive) setMissing(true); return r.ok ? r.json() : Promise.reject(new Error("http " + r.status)); })
       .then((d) => { if (alive) setData(d as EntityDetail); })
       .catch(() => { if (alive) setError(true); });
     return () => { alive = false; };
@@ -1460,7 +1461,19 @@ export default function EntityPage({ id, onBack, onOpen, onNavigate, onOpenColle
       )}
 
       <div style={{ padding: embedded ? "0 0 10px" : "12px 16px calc(48px + env(safe-area-inset-bottom,0px))" }}>
-        {error && (
+        {error && missing && (
+          /* Неизвестный адрес открывал пустой экран со словами «Не удалось загрузить» — будто сломалась сеть.
+             Говорим как есть и даём выход. */
+          <div style={{ marginTop: 56, textAlign: "center", fontFamily: "var(--font-text)" }}>
+            <div style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-title-2)", fontWeight: 700, color: "var(--color-label)" }}>Такой страницы нет</div>
+            <div style={{ marginTop: 8, color: "var(--color-label-3)", fontSize: "var(--text-subhead)" }}>Адрес мог измениться или в нём опечатка.</div>
+            <button type="button" onClick={() => onNavigate ? onNavigate("/") : onBack()}
+              style={{ marginTop: 20, minHeight: 44, padding: "0 22px", borderRadius: 999, border: "none", cursor: "pointer", background: "var(--color-label)", color: "var(--color-bg)", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: 600 }}>
+              На главную
+            </button>
+          </div>
+        )}
+        {error && !missing && (
           <div style={{ marginTop: 40, textAlign: "center", color: "var(--color-label-3)", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)" }}>
             Не удалось загрузить. Потяните назад и попробуйте снова.
           </div>
