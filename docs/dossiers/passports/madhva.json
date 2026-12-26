@@ -1,0 +1,47 @@
+{
+  "entity_id": "madhva",
+  "names": [
+    "Anandatirtha",
+    "Madhva",
+    "Madhvacharya",
+    "Madhvācārya",
+    "Мадхвачарья"
+  ],
+  "short": "Мадхвачарья",
+  "full": "Мадхвачарья",
+  "gen": "Мадхвачарьи",
+  "strict": [
+    "Мадхвачарья"
+  ],
+  "forms": [
+    "anandatirth",
+    "madhv",
+    "madhvacary",
+    "madhvachary",
+    "мадхвачарь"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
