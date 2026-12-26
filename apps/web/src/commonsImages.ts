@@ -5,7 +5,7 @@
  * и просмотрен глазами (26.12.2026); лежит в своём хранилище. Автор и лицензия выводятся под обложкой
  * со ссылкой на страницу файла — этого требует лицензия. Свод и отбор: docs/entity-registry/audit/images.
  */
-export interface CommonsImage { src: string; credit: string; page: string }
+export interface CommonsImage { src: string; credit: string; page: string; pos?: string }
 
 export const COMMONS_IMAGES: Record<string, CommonsImage> = {
   "abhimanyu": { src: "/media/personalities/commons/abhimanyu.jpg", credit: "общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Uttara_Abhimanyu.jpg" },
@@ -17,7 +17,7 @@ export const COMMONS_IMAGES: Record<string, CommonsImage> = {
   "aniruddha": { src: "/media/personalities/commons/aniruddha.jpg", credit: "Printed in Calcutta · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Anniruddha_Usha.jpg" },
   "arjuna": { src: "/media/personalities/commons/arjuna.jpg", credit: "Ilussion · CC BY 3.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Arjuna_statue.JPG" },
   "balarama": { src: "/media/personalities/commons/balarama.jpg", credit: "общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Balarama.jpg" },
-  "bali": { src: "/media/personalities/commons/bali.jpg", credit: "общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Vamana_Bali_Shukra.jpg" },
+  "bali": { src: "/media/personalities/commons/bali.jpg", credit: "общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Vamana_Bali_Shukra.jpg", pos: "center 78%" },
   "bhima": { src: "/media/personalities/commons/bhima.jpg", credit: "Ravi Varma Press · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Vintage_Bhim_oleograph_litho_Ravi_Varma_Press_B.jpg" },
   "bhishma": { src: "/media/personalities/commons/bhishma.jpg", credit: "Richard Friederisk · CC BY-SA 2.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Statue_of_Bhishma.jpg" },
   "brahma": { src: "/media/personalities/commons/brahma.jpg", credit: "общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Brahma_1820.jpg" },
@@ -32,7 +32,7 @@ export const COMMONS_IMAGES: Record<string, CommonsImage> = {
   "drona": { src: "/media/personalities/commons/drona.jpg", credit: "Myths of the Hindus & Buddhists, 1914 · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Myths_of_the_Hindus_%26_Buddhists_-_The_Trial_of_the_Princes.jpg" },
   "durvasa": { src: "/media/personalities/commons/durvasa.jpg", credit: "Chore Bagan Art Studio · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Durvasa_Shakuntala.jpg" },
   "duryodhana": { src: "/media/personalities/commons/duryodhana.jpg", credit: "Raja Ravi Varma · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Duryodhana%E2%80%94Raja_Ravi_Varma.jpg" },
-  "ekalavya": { src: "/media/personalities/commons/ekalavya.jpg", credit: "Myths of the Hindus & Buddhists, 1914 · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Myths_of_the_Hindus_%26_Buddhists_-_Ekalavya.jpg" },
+  "ekalavya": { src: "/media/personalities/commons/ekalavya.jpg", credit: "Myths of the Hindus & Buddhists, 1914 · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Myths_of_the_Hindus_%26_Buddhists_-_Ekalavya.jpg", pos: "center 85%" },
   "ganesha": { src: "/media/personalities/commons/ganesha.jpg", credit: "общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Ganesha_Basohli_miniature_circa_1730_Dubost_p73.jpg" },
   "ganga": { src: "/media/personalities/commons/ganga.jpg", credit: "Nomu420 · CC BY-SA 3.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Teracotta_made_Ganga_of_Gupta_era_01_at_National_Museum,_New_Delhi.jpg" },
   "garuda": { src: "/media/personalities/commons/garuda.jpg", credit: "Hideyuki Kamon · CC BY-SA 2.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Garuda_by_Hyougushi_in_Delhi.jpg" },
@@ -77,13 +77,13 @@ export const COMMONS_IMAGES: Record<string, CommonsImage> = {
   "surpanakha": { src: "/media/personalities/commons/surpanakha.jpg", credit: "Raja Ravi Press · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Surpanaka_ramayana.jpg" },
   "surya": { src: "/media/personalities/commons/surya.jpg", credit: "Ravi Varma Press · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Surya_Narayana.jpg" },
   "suta-goswami": { src: "/media/personalities/commons/suta-goswami.jpg", credit: "могольская школа · CC BY-SA 4.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Sauti_recites_the_slokas_of_the_Mahabharata.jpg" },
-  "uddhava": { src: "/media/personalities/commons/uddhava.jpg", credit: "общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Uddhava_the_messenger_of_Krishna.jpg" },
+  "uddhava": { src: "/media/personalities/commons/uddhava.jpg", credit: "общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Uddhava_the_messenger_of_Krishna.jpg", pos: "center 55%" },
   "uttara-devi": { src: "/media/personalities/commons/uttara-devi.jpg", credit: "Sunity Devee, Maharanee Artist - S. N. Das · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Uttara_crying_for_her_husband.jpg" },
   "vallabhacharya": { src: "/media/personalities/commons/vallabhacharya.jpg", credit: "రహ్మానుద్దీన్ · CC BY-SA 3.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Portrait_of_Vallabhacharyudu.JPG" },
   "vamana": { src: "/media/personalities/commons/vamana.jpg", credit: "общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Indian_-_Dwarf_Form_of_Vishnu_-_Walters_25260.jpg" },
   "varaha": { src: "/media/personalities/commons/varaha.jpg", credit: "Raja Ravi Varma · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Varaha_Raja_Ravi_Varma.jpg" },
   "varuna": { src: "/media/personalities/commons/varuna.jpg", credit: "общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Varunadeva.jpg" },
-  "vasishtha": { src: "/media/personalities/commons/vasishtha.jpg", credit: "могольская школа · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Vasistha_summons_Sabala,_the_cow_of_abundance,_to_provide_for_a_feast.jpg" },
+  "vasishtha": { src: "/media/personalities/commons/vasishtha.jpg", credit: "могольская школа · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Vasistha_summons_Sabala,_the_cow_of_abundance,_to_provide_for_a_feast.jpg", pos: "center 60%" },
   "vibhishana": { src: "/media/personalities/commons/vibhishana.jpg", credit: "общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Vibhishana_in_the_camp_of_Rama.jpg" },
   "vishnu": { src: "/media/personalities/commons/vishnu.jpg", credit: "Manaku of Guler · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Vishnu_from_Gita_Govinda.jpg" },
   "vishvamitra": { src: "/media/personalities/commons/vishvamitra.jpg", credit: "Raja Ravi Varma · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Varma_-_Vishvamitra_Meditation.jpg" },
@@ -92,3 +92,10 @@ export const COMMONS_IMAGES: Record<string, CommonsImage> = {
   "yashoda": { src: "/media/personalities/commons/yashoda.jpg", credit: "Raja Ravi Varma · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma,_Yasoda_Adorning_Krishna.jpg" },
   "yudhishthira": { src: "/media/personalities/commons/yudhishthira.jpg", credit: "Raja Ravi Varma · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Draupadi_and_Pandavas.jpg" },
 };
+
+/** Где держать кадр обложки: по умолчанию верхняя треть (фигура во весь рост), у отдельных картин — своя точка. */
+export function commonsPosition(src: string): string | undefined {
+  if (!src.startsWith("/media/personalities/commons/")) return undefined;
+  for (const k in COMMONS_IMAGES) if (COMMONS_IMAGES[k].src === src && COMMONS_IMAGES[k].pos) return COMMONS_IMAGES[k].pos;
+  return "center 14%";
+}
