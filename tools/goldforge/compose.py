@@ -434,7 +434,8 @@ def build(dossier, hero_names, keep=None, per_work=MAX_PER_WORK):
             for x in prev if isinstance(prev, list) else []:
                 if isinstance(x, dict) and str(x.get("h", "")).startswith(SOURCE_HEADS) and x.get("p"):
                     y = {k: x[k] for k in ("h", "p", "see") if x.get(k)}
-                    y["p"] = [str(t).replace("'", "\u2019") for t in y["p"]]   # ЗКН-П003: перенесённый стих — тоже проза карточки, прямой апостроф гейт не пропустит
+                    # перенесённый раздел — тоже проза карточки: тот же канон имён, что и у выкованного текста (ЗКН-И001, ЗКН-П003/11)
+                    y["p"] = [canon.clean_card_text(canon.enforce_hero(str(t), *HN)) for t in y["p"]]
                     vk.append(y)
         if books or own_bhajans:
             cite = [({"ref": b["title"], "to": "/" + b["slug"]} if b.get("slug")
