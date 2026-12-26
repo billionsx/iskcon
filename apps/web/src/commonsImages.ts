@@ -104,6 +104,9 @@ export const COMMONS_IMAGES: Record<string, CommonsImage> = {
   "radha-kunda": { src: "/media/personalities/commons/radha-kunda.jpg", credit: "Kridha20 · CC BY-SA 4.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Radha_Kund_3.jpg" },
   "tota-gopinatha": { src: "/media/personalities/commons/tota-gopinatha.jpg", credit: "Pinakpani · CC BY-SA 4.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Tota_Gopinath_Temple,_Chatak_Parbat_in_Puri_04.jpg" },
   "antardvipa": { src: "/media/personalities/commons/antardvipa.jpg", credit: "DJTikkaMasala · CC BY-SA 4.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Mayapur-India-2023.jpg" },
+  "barsana": { src: "/media/personalities/commons/barsana.jpg", credit: "Kridha20 · CC BY-SA 4.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Radharani_Temple_Barsana_2.jpg" },
+  "gundicha": { src: "/media/personalities/commons/gundicha.jpg", credit: "Aditya Mahar · CC BY-SA 3.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Gundicha_Temple,_Puri,_Odisha1.JPG" },
+  "navadvipa-dhama": { src: "/media/personalities/commons/navadvipa-dhama.jpg", credit: "Wiki31user · CC BY-SA 4.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Mayapur-(Birthplace_of_Lord_Caitanya_Mahaprabhu).jpg" },
 };
 
 /** Где держать кадр обложки: по умолчанию верхняя треть (фигура во весь рост), у отдельных картин — своя точка. */
