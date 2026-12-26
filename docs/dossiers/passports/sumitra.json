@@ -1,0 +1,42 @@
+{
+  "entity_id": "sumitra",
+  "names": [
+    "Sumitra",
+    "Sumitrā",
+    "Сумитра"
+  ],
+  "short": "Сумитра",
+  "full": "Сумитра",
+  "gen": "Сумитры",
+  "strict": [
+    "Сумитра"
+  ],
+  "forms": [
+    "sumitr",
+    "сумитр"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
