@@ -3790,6 +3790,12 @@ export default {
       // и Cloudflare-CDN-Cache-Control явно запрещают кэш на «крае» Cloudflare и
       // перебивают возможное правило «Cache Everything».
       out.headers.set("Cache-Control", "no-store, must-revalidate");
+      /* 26.12.2026, аудит: у страницы не было ни одного защитного заголовка. Ставим те, что ничего не ломают:
+       * только https на год, запрет подмены типа файла, показ в чужой рамке — нет, наружу — только адрес сайта. */
+      out.headers.set("Strict-Transport-Security", "max-age=31536000");
+      out.headers.set("X-Content-Type-Options", "nosniff");
+      out.headers.set("X-Frame-Options", "SAMEORIGIN");
+      out.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
       out.headers.set("CDN-Cache-Control", "no-store");
       out.headers.set("Cloudflare-CDN-Cache-Control", "no-store");
       return out;
