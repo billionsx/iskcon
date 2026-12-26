@@ -51,7 +51,7 @@ for w, ref, tr, pu in rows:
             cnt[i][w] += 1
             for s in sents:
                 s = s.strip()
-                if not (60 <= len(s) <= 380) or re.search(r"[\u0300-\u036f]", s) or s[-1] not in ".!?)": continue
+                if not (60 <= len(s) <= 380) or re.search(r"[\u0300-\u036f]", s) or s[-1] not in ".!?)" or s.count("«") != s.count("»") or s.count("„") != s.count("“") or s[0] in "«„": continue
                 ks = [norm(re.sub(r"^(Шри|Шримад)[\s\-]+", "", m.group(1))) for m in TITLE.finditer(s)]
                 if any(k.startswith(x) and len(k) <= len(x) + 3 for k in ks for x in targets[i]):
                     hits[i].append((w, ref, s)); break

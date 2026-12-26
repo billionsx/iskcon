@@ -4,6 +4,11 @@ name: library-scripture-articles (писания — где книга назв�
 
 on:
   workflow_dispatch:
+    inputs:
+      kind:
+        description: "scripture или place"
+        type: string
+        default: scripture
 
 permissions:
   contents: read
@@ -23,4 +28,5 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: d5cbe19470dc38599873eabfe148e6d1
           D1_DATABASE_ID: 6226aded-dd03-4e74-977f-9cd0b509e73d
           PYTHONUNBUFFERED: "1"
+          KIND: ${{ inputs.kind }}
         run: python tools/library/apply_scripture_articles.py
