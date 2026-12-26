@@ -15,6 +15,7 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { useAuth } from "./account/store";
 import { api } from "./api";
+import { BackIcon } from "./ui/icons";
 import { effectiveLevel } from "./devotee";
 import { LEVEL_TO_STAGE, PATH_STAGES, mergeServerPath, readPathDone, togglePathStep } from "./path";
 
@@ -66,10 +67,11 @@ export default function PathScreen({ onBack, onOpen }: { onBack: () => void; onO
 
   return (
     <div style={{ padding: "0 16px calc(96px + env(safe-area-inset-bottom))" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 4, padding: "10px 0 2px" }}>
+      {/* 27.12.2026: здесь стояла золотая ссылка «‹ Назад» — на всех остальных экранах назад ведёт круглая кнопка со стрелкой */}
+      <div style={{ display: "flex", alignItems: "center", height: 52, marginLeft: -8 }}>
         <button type="button" onClick={onBack} aria-label="Назад"
-          style={{ border: "none", background: "none", color: GOLD, fontFamily: FONT, fontSize: "var(--text-body)", fontWeight: 600, padding: "6px 8px 6px 0", cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>
-          ‹ Назад
+          style={{ display: "grid", height: 40, width: 40, placeItems: "center", borderRadius: "50%", border: "none", background: "none", color: "var(--color-label)", cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>
+          <BackIcon size={22} />
         </button>
       </div>
       <h1 style={{ margin: "2px 4px 0", fontFamily: FONT, fontSize: "var(--text-title1)", fontWeight: 700, color: INK }}>Путь ученика</h1>

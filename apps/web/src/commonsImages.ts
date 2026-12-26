@@ -93,6 +93,17 @@ export const COMMONS_IMAGES: Record<string, CommonsImage> = {
   "yamaraja": { src: "/media/personalities/commons/yamaraja.jpg", credit: "E. A. Rodrigues · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Yama_deva.JPG" },
   "yashoda": { src: "/media/personalities/commons/yashoda.jpg", credit: "Raja Ravi Varma · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma,_Yasoda_Adorning_Krishna.jpg" },
   "yudhishthira": { src: "/media/personalities/commons/yudhishthira.jpg", credit: "Raja Ravi Varma · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Draupadi_and_Pandavas.jpg" },
+  // святые места — фотографии со свободной лицензией, отобраны и просмотрены 27.12.2026
+  "vrindavana": { src: "/media/personalities/commons/vrindavana.jpg", credit: "Rishabh gaur · CC BY-SA 4.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Iskon_Temple,_Vrindawan.jpg" },
+  "govardhana": { src: "/media/personalities/commons/govardhana.jpg", credit: "Ekabhishek · CC BY-SA 4.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Govardhan_hill,_Govardhan.jpg" },
+  "jagannatha-mandir": { src: "/media/personalities/commons/jagannatha-mandir.jpg", credit: "Prachites · CC BY-SA 3.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Shri_Jagannath_temple.jpg" },
+  "kusuma-sarovara": { src: "/media/personalities/commons/kusuma-sarovara.jpg", credit: "Ashishsharmaaa · CC BY-SA 4.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Chhatris_of_Kusum_Sarovar.jpg" },
+  "manasi-ganga": { src: "/media/personalities/commons/manasi-ganga.jpg", credit: "Gyanendra_Singh_Chau… · CC BY 3.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Mansi_Ganga_near_shri_Girraj_Mandir_,Mathura_-_panoramio.jpg" },
+  "mathura": { src: "/media/personalities/commons/mathura.jpg", credit: "Umang108 · CC BY-SA 4.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Vishram_Ghat.jpg" },
+  "nidhuvana": { src: "/media/personalities/commons/nidhuvana.jpg", credit: "Kridha20 · CC BY-SA 4.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Nidhivan.jpg" },
+  "radha-kunda": { src: "/media/personalities/commons/radha-kunda.jpg", credit: "Kridha20 · CC BY-SA 4.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Radha_Kund_3.jpg" },
+  "tota-gopinatha": { src: "/media/personalities/commons/tota-gopinatha.jpg", credit: "Pinakpani · CC BY-SA 4.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Tota_Gopinath_Temple,_Chatak_Parbat_in_Puri_04.jpg" },
+  "antardvipa": { src: "/media/personalities/commons/antardvipa.jpg", credit: "DJTikkaMasala · CC BY-SA 4.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Mayapur-India-2023.jpg" },
 };
 
 /** Где держать кадр обложки: по умолчанию верхняя треть (фигура во весь рост), у отдельных картин — своя точка. */
