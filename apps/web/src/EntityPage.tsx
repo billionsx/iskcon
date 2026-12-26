@@ -193,6 +193,9 @@ function Eyebrow({ children, count }: { children: ReactNode; count?: number }) {
 /* Заголовок повествовательного раздела профиля: божественные таттвы → «Лила»,
    джива-таттва и без таттвы → «Жизнеописание». */
 function bioLabel(d: EntityDetail): string {
+  // у книги и у места нет жизнеописания: «О книге», «О месте»
+  if (d.type === "scripture") return "О книге";
+  if (d.type === "place") return "О месте";
   const t = d.tattva || "";
   const divine = t === "vishnu-tattva" || t === "shakti-tattva" || t === "shiva-tattva";
   return divine ? "Лила" : "Жизнеописание";
