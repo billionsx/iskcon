@@ -4,6 +4,495 @@
    "href": "https://iskcon-web.ceo-5cb.workers.dev/music",
    "title": "Mahābhāva Dhāma.",
    "bodyLen": 7529,
+   "head": "Книги\nШрила Прабхупада\n2 / 7\nБхагавад-гита\nкак она есть\nBhagavad-gītā·Песнь Бога\n\nЕго Божественная Милость Абхай Чаранаравинда Бхактиведанта Свами Шрила Прабхупада, Ачарья-основатель Международного об",
+   "amx": true,
+   "scripts": 2,
+   "gotoStatus": 200,
+   "logs": [],
+   "errs": []
+  },
+  ".amx": [
+   {
+    "left": 0,
+    "top": 0,
+    "width": 393,
+    "height": 852,
+    "fontSize": "16px",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "text": "Книги\nШрила Прабхупада\n2 / 7\nБхагавад-ги"
+   }
+  ],
+  ".amx-top": [
+   {
+    "left": 0,
+    "top": 10,
+    "width": 393,
+    "height": 58,
+    "fontSize": "16px",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "text": "Книги"
+   }
+  ],
+  ".amx-h1": [
+   {
+    "left": 20,
+    "top": 19.5,
+    "width": 111.7,
+    "height": 41,
+    "fontSize": "34px",
+    "lineHeight": "41px",
+    "letterSpacing": "-1px",
+    "fontWeight": "700",
+    "color": "rgb(255, 255, 255)",
+    "text": "Книги"
+   }
+  ],
+  ".amx-h2": [
+   {
+    "left": 0,
+    "top": 68,
+    "width": 393,
+    "height": 65,
+    "fontSize": "20px",
+    "lineHeight": "25px",
+    "letterSpacing": "-0.45px",
+    "fontWeight": "700",
+    "color": "rgb(255, 255, 255)",
+    "text": "Шрила Прабхупада"
+   },
+   {
+    "left": 0,
+    "top": 580.25,
+    "width": 393,
+    "height": 65,
+    "fontSize": "20px",
+    "lineHeight": "25px",
+    "letterSpacing": "-0.45px",
+    "fontWeight": "700",
+    "color": "rgb(255, 255, 255)",
+    "text": "Бхактивинода Тхакур"
+   },
+   {
+    "left": 0,
+    "top": 1141.33,
+    "width": 393,
+    "height": 65,
+    "fontSize": "20px",
+    "lineHeight": "25px",
+    "letterSpacing": "-0.45px",
+    "fontWeight": "700",
+    "color": "rgb(255, 255, 255)",
+    "text": "Гаудия-классика"
+   },
+   {
+    "left": 0,
+    "top": 1653.58,
+    "width": 393,
+    "height": 65,
+    "fontSize": "20px",
+    "lineHeight": "25px",
+    "letterSpacing": "-0.45px",
+    "fontWeight": "700",
+    "color": "rgb(255, 255, 255)",
+    "text": "Жизнеописания ачарьев"
+   },
+   {
+    "left": 0,
+    "top": 2260.86,
+    "width": 393,
+    "height": 65,
+    "fontSize": "20px",
+    "lineHeight": "25px",
+    "letterSpacing": "-0.45px",
+    "fontWeight": "700",
+    "color": "rgb(255, 255, 255)",
+    "text": "Современные учители"
+   }
+  ],
+  ".amx-showcase-i": [
+   {
+    "left": 20,
+    "top": 133,
+    "width": 353,
+    "height": 441.25,
+    "fontSize": "16px",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "text": "2 / 7\nБхагавад-гита\nкак она есть\nBhagava"
+   },
+   {
+    "left": 385,
+    "top": 133,
+    "width": 353,
+    "height": 441.25,
+    "fontSize": "16px",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "text": "2 / 25\nШримад-\nБхагаватам\nЗрелый плод др"
+   },
+   {
+    "left": 750,
+    "top": 133,
+    "width": 353,
+    "height": 441.25,
+    "fontSize": "16px",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "text": "2 / 20\nШри Чайтанья-\nчаритамрита\nНектар "
+   },
+   {
+    "left": 1115,
+    "top": 133,
+    "width": 353,
+    "height": 441.25,
+    "fontSize": "16px",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "text": "1 / 1\nНектар\nпреданности\nBhakti-rasāmṛta"
+   },
+   {
+    "left": 1480,
+    "top": 133,
+    "width": 353,
+    "height": 441.25,
+    "fontSize": "16px",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "text": "1 / 1\nНектар\nнаставлений\nUpadeśāmṛta·Нас"
+   },
+   {
+    "left": 1845,
+    "top": 133,
+    "width": 353,
+    "height": 441.25,
+    "fontSize": "16px",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "text": "1 / 1\nШри\nИшопанишад\nŚrī Īśopaniṣad·Мант"
+   },
+   {
+    "left": 2210,
+    "top": 133,
+    "width": 353,
+    "height": 441.25,
+    "fontSize": "16px",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "text": "1 / 0\nШри\nНамамрита\nŚrī Nāmāmṛta·Нектар "
+   },
+   {
+    "left": 2575,
+    "top": 133,
+    "width": 353,
+    "height": 441.25,
+    "fontSize": "16px",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "text": "1 / 0\nВриндаване\nбхаджана\nVṛndāvana-bhaj"
+   },
+   {
+    "left": 20,
+    "top": 645.25,
+    "width": 353,
+    "height": 441.25,
+    "fontSize": "16px",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "text": "1 / 0\nХаринама-\nчинтамани\nHarināma-cintā"
+   },
+   {
+    "left": 385,
+    "top": 645.25,
+    "width": 353,
+    "height": 441.25,
+    "fontSize": "16px",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "text": "1 / 0\nЧайтанья-\nшикшамрита\nCaitanya-śikṣ"
+   },
+   {
+    "left": 750,
+    "top": 645.25,
+    "width": 353,
+    "height": 441.25,
+    "fontSize": "16px",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "text": "1 / 0\nБхактьялока\nBhaktyāloka·Свет преда"
+   },
+   {
+    "left": 1115,
+    "top": 645.25,
+    "width": 353,
+    "height": 441.25,
+    "fontSize": "16px",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "text": "1 / 0\nБхакти-таттва-\nвивека\nBhakti-tattv"
+   }
+  ],
+  ".amx-dock": [
+   {
+    "left": 0,
+    "top": 713,
+    "width": 393,
+    "height": 139,
+    "fontSize": "16px",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "text": "Not Playing\nКниги\nЛекции\nКиртаны\nБхаджан"
+   }
+  ],
+  "[data-amx-mini]": [
+   {
+    "left": 21,
+    "top": 713,
+    "width": 351,
+    "height": 48,
+    "fontSize": "16px",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "text": "Not Playing"
+   }
+  ],
+  ".m-art": [
+   {
+    "left": 28,
+    "top": 719,
+    "width": 36,
+    "height": 36,
+    "fontSize": "16px",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "color": "rgba(235, 235, 245, 0.75)",
+    "text": ""
+   }
+  ],
+  ".m-t": [
+   {
+    "left": 76,
+    "top": 727.5,
+    "width": 186,
+    "height": 19,
+    "fontSize": "16px",
+    "lineHeight": "normal",
+    "letterSpacing": "-0.31px",
+    "fontWeight": "600",
+    "color": "rgb(255, 255, 255)",
+    "text": "Not Playing"
+   }
+  ],
+  ".m-b": [
+   {
+    "left": 274,
+    "top": 717,
+    "width": 40,
+    "height": 40,
+    "fontSize": "16px",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "text": ""
+   },
+   {
+    "left": 326,
+    "top": 717,
+    "width": 40,
+    "height": 40,
+    "fontSize": "16px",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "color": "rgba(235, 235, 245, 0.4)",
+    "text": ""
+   }
+  ],
+  ".amx-tab": [
+   {
+    "left": 29.69,
+    "top": 777.7,
+    "width": 65.91,
+    "height": 44.59,
+    "fontSize": "10px",
+    "lineHeight": "normal",
+    "letterSpacing": "0.12px",
+    "fontWeight": "600",
+    "color": "rgb(250, 45, 75)",
+    "text": "Книги"
+   },
+   {
+    "left": 95.59,
+    "top": 777.7,
+    "width": 65.91,
+    "height": 44.59,
+    "fontSize": "10px",
+    "lineHeight": "normal",
+    "letterSpacing": "0.12px",
+    "fontWeight": "500",
+    "color": "rgba(235, 235, 245, 0.85)",
+    "text": "Лекции"
+   },
+   {
+    "left": 161.5,
+    "top": 777.7,
+    "width": 65.91,
+    "height": 44.59,
+    "fontSize": "10px",
+    "lineHeight": "normal",
+    "letterSpacing": "0.12px",
+    "fontWeight": "500",
+    "color": "rgba(235, 235, 245, 0.85)",
+    "text": "Киртаны"
+   },
+   {
+    "left": 227.41,
+    "top": 777.7,
+    "width": 65.91,
+    "height": 44.59,
+    "fontSize": "10px",
+    "lineHeight": "normal",
+    "letterSpacing": "0.12px",
+    "fontWeight": "500",
+    "color": "rgba(235, 235, 245, 0.85)",
+    "text": "Бхаджаны"
+   }
+  ],
+  ".amx-tab span": [
+   {
+    "left": 45.17,
+    "top": 809.5,
+    "width": 34.92,
+    "height": 11,
+    "fontSize": "10px",
+    "lineHeight": "normal",
+    "letterSpacing": "0.12px",
+    "fontWeight": "600",
+    "color": "rgb(250, 45, 75)",
+    "text": "Книги"
+   },
+   {
+    "left": 108.42,
+    "top": 809.5,
+    "width": 40.25,
+    "height": 11,
+    "fontSize": "10px",
+    "lineHeight": "normal",
+    "letterSpacing": "0.12px",
+    "fontWeight": "500",
+    "color": "rgba(235, 235, 245, 0.85)",
+    "text": "Лекции"
+   },
+   {
+    "left": 170.86,
+    "top": 809.5,
+    "width": 47.19,
+    "height": 11,
+    "fontSize": "10px",
+    "lineHeight": "normal",
+    "letterSpacing": "0.12px",
+    "fontWeight": "500",
+    "color": "rgba(235, 235, 245, 0.85)",
+    "text": "Киртаны"
+   },
+   {
+    "left": 232.17,
+    "top": 809.5,
+    "width": 56.36,
+    "height": 11,
+    "fontSize": "10px",
+    "lineHeight": "normal",
+    "letterSpacing": "0.12px",
+    "fontWeight": "500",
+    "color": "rgba(235, 235, 245, 0.85)",
+    "text": "Бхаджаны"
+   }
+  ],
+  ".amx-scir": [
+   {
+    "left": 310,
+    "top": 769,
+    "width": 62,
+    "height": 62,
+    "fontSize": "16px",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "text": ""
+   }
+  ],
+  ".amx-cir": [
+   {
+    "left": 329,
+    "top": 18,
+    "width": 44,
+    "height": 44,
+    "fontSize": "16px",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "text": ""
+   }
+  ]
+ },
+ "book": {
+  "__meta": {
+   "href": "https://iskcon-web.ceo-5cb.workers.dev/play/book/bg",
+   "title": "Mahābhāva Dhāma.",
+   "bodyLen": 0,
+   "head": "",
+   "amx": false,
+   "scripts": 2,
+   "gotoStatus": 200,
+   "logs": [],
+   "errs": [
+    "Error: useAuth должен вызываться внутри <AuthProvider>",
+    "Error: useAuth должен вызываться внутри <AuthProvider>"
+   ]
+  }
+ },
+ "player": {
+  "__meta": {
+   "href": "https://iskcon-web.ceo-5cb.workers.dev/music",
+   "title": "Mahābhāva Dhāma.",
+   "bodyLen": 7529,
    "head": "Книги\nШрила Прабхупада\n1 / 7\nБхагавад-гита\nкак она есть\nBhagavad-gītā·Песнь Бога\n\nЕго Божественная Милость Абхай Чаранаравинда Бхактиведанта Свами Шрила Прабхупада, Ачарья-основатель Международного об",
    "amx": true,
    "scripts": 2,
@@ -471,36 +960,6 @@
     "text": ""
    }
   ]
- },
- "book": {
-  "__meta": {
-   "href": "https://iskcon-web.ceo-5cb.workers.dev/play/book/bg",
-   "title": "Mahābhāva Dhāma.",
-   "bodyLen": 0,
-   "head": "",
-   "amx": false,
-   "scripts": 2,
-   "gotoStatus": 200,
-   "logs": [],
-   "errs": [
-    "Error: useAuth должен вызываться внутри <AuthProvider>"
-   ]
-  }
- },
- "player": {
-  "__meta": {
-   "href": "https://iskcon-web.ceo-5cb.workers.dev/music",
-   "title": "EFF:player",
-   "bodyLen": 0,
-   "head": "",
-   "amx": false,
-   "scripts": 2,
-   "gotoStatus": 200,
-   "logs": [],
-   "errs": [
-    "Error: Minified React error #310; visit https://react.dev/errors/310 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
-   ]
-  }
  },
  "mini": {
   "__meta": {
@@ -1756,730 +2215,14 @@
   "__meta": {
    "href": "https://iskcon-web.ceo-5cb.workers.dev/music/radio",
    "title": "Mahābhāva Dhāma.",
-   "bodyLen": 814,
-   "head": "Киртаны\nИсполнители\nШП\nШрила Прабхупада\nАП\nАиндра Прабху\nМП\nМадхава Прабху\nИС\nИндрадьюмна Свами\nСС\nСачинандана Свами\nГВ\nГаура Вани\nКИ\nКиртания ИСККОН\nШрила Прабхупада\nБхаджаны с комментариями\n176 бхад",
-   "amx": true,
+   "bodyLen": 0,
+   "head": "",
+   "amx": false,
    "scripts": 2,
    "gotoStatus": 200,
    "logs": [],
    "errs": []
-  },
-  ".amx": [
-   {
-    "left": 0,
-    "top": 0,
-    "width": 393,
-    "height": 852,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": "Киртаны\nИсполнители\nШП\nШрила Прабхупада\n"
-   }
-  ],
-  ".amx-top": [
-   {
-    "left": 0,
-    "top": 10,
-    "width": 393,
-    "height": 58,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": "Киртаны"
-   }
-  ],
-  ".amx-h1": [
-   {
-    "left": 20,
-    "top": 19.5,
-    "width": 165.84,
-    "height": 41,
-    "fontSize": "34px",
-    "lineHeight": "41px",
-    "letterSpacing": "-1px",
-    "fontWeight": "700",
-    "color": "rgb(255, 255, 255)",
-    "text": "Киртаны"
-   }
-  ],
-  ".amx-h2": [
-   {
-    "left": 0,
-    "top": 68,
-    "width": 393,
-    "height": 65,
-    "fontSize": "20px",
-    "lineHeight": "25px",
-    "letterSpacing": "-0.45px",
-    "fontWeight": "700",
-    "color": "rgb(255, 255, 255)",
-    "text": "Исполнители"
-   },
-   {
-    "left": 0,
-    "top": 269.78,
-    "width": 393,
-    "height": 65,
-    "fontSize": "20px",
-    "lineHeight": "25px",
-    "letterSpacing": "-0.45px",
-    "fontWeight": "700",
-    "color": "rgb(255, 255, 255)",
-    "text": "Шрила Прабхупада"
-   },
-   {
-    "left": 0,
-    "top": 518.17,
-    "width": 393,
-    "height": 65,
-    "fontSize": "20px",
-    "lineHeight": "25px",
-    "letterSpacing": "-0.45px",
-    "fontWeight": "700",
-    "color": "rgb(255, 255, 255)",
-    "text": "Аиндра Прабху"
-   },
-   {
-    "left": 0,
-    "top": 752.56,
-    "width": 393,
-    "height": 65,
-    "fontSize": "20px",
-    "lineHeight": "25px",
-    "letterSpacing": "-0.45px",
-    "fontWeight": "700",
-    "color": "rgb(255, 255, 255)",
-    "text": "Мадхава Прабху"
-   },
-   {
-    "left": 0,
-    "top": 986.95,
-    "width": 393,
-    "height": 65,
-    "fontSize": "20px",
-    "lineHeight": "25px",
-    "letterSpacing": "-0.45px",
-    "fontWeight": "700",
-    "color": "rgb(255, 255, 255)",
-    "text": "Индрадьюмна Свами"
-   },
-   {
-    "left": 0,
-    "top": 1221.34,
-    "width": 393,
-    "height": 65,
-    "fontSize": "20px",
-    "lineHeight": "25px",
-    "letterSpacing": "-0.45px",
-    "fontWeight": "700",
-    "color": "rgb(255, 255, 255)",
-    "text": "Сачинандана Свами"
-   },
-   {
-    "left": 0,
-    "top": 1455.73,
-    "width": 393,
-    "height": 65,
-    "fontSize": "20px",
-    "lineHeight": "25px",
-    "letterSpacing": "-0.45px",
-    "fontWeight": "700",
-    "color": "rgb(255, 255, 255)",
-    "text": "Гаура Вани"
-   },
-   {
-    "left": 0,
-    "top": 1690.13,
-    "width": 393,
-    "height": 65,
-    "fontSize": "20px",
-    "lineHeight": "25px",
-    "letterSpacing": "-0.45px",
-    "fontWeight": "700",
-    "color": "rgb(255, 255, 255)",
-    "text": "Киртания ИСККОН"
-   }
-  ],
-  ".amx-dock": [
-   {
-    "left": 0,
-    "top": 713,
-    "width": 393,
-    "height": 139,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": "Not Playing\nКниги\nЛекции\nКиртаны\nБхаджан"
-   }
-  ],
-  "[data-amx-mini]": [
-   {
-    "left": 21,
-    "top": 713,
-    "width": 351,
-    "height": 48,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": "Not Playing"
-   }
-  ],
-  ".m-art": [
-   {
-    "left": 28,
-    "top": 719,
-    "width": 36,
-    "height": 36,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgba(235, 235, 245, 0.75)",
-    "text": ""
-   }
-  ],
-  ".m-t": [
-   {
-    "left": 76,
-    "top": 727.5,
-    "width": 186,
-    "height": 19,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "-0.31px",
-    "fontWeight": "600",
-    "color": "rgb(255, 255, 255)",
-    "text": "Not Playing"
-   }
-  ],
-  ".m-b": [
-   {
-    "left": 274,
-    "top": 717,
-    "width": 40,
-    "height": 40,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": ""
-   },
-   {
-    "left": 326,
-    "top": 717,
-    "width": 40,
-    "height": 40,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgba(235, 235, 245, 0.4)",
-    "text": ""
-   }
-  ],
-  ".amx-tab": [
-   {
-    "left": 29.69,
-    "top": 777.7,
-    "width": 65.91,
-    "height": 44.59,
-    "fontSize": "10px",
-    "lineHeight": "normal",
-    "letterSpacing": "0.12px",
-    "fontWeight": "500",
-    "color": "rgba(235, 235, 245, 0.85)",
-    "text": "Книги"
-   },
-   {
-    "left": 95.59,
-    "top": 777.7,
-    "width": 65.91,
-    "height": 44.59,
-    "fontSize": "10px",
-    "lineHeight": "normal",
-    "letterSpacing": "0.12px",
-    "fontWeight": "500",
-    "color": "rgba(235, 235, 245, 0.85)",
-    "text": "Лекции"
-   },
-   {
-    "left": 161.5,
-    "top": 777.7,
-    "width": 65.91,
-    "height": 44.59,
-    "fontSize": "10px",
-    "lineHeight": "normal",
-    "letterSpacing": "0.12px",
-    "fontWeight": "600",
-    "color": "rgb(250, 45, 75)",
-    "text": "Киртаны"
-   },
-   {
-    "left": 227.41,
-    "top": 777.7,
-    "width": 65.91,
-    "height": 44.59,
-    "fontSize": "10px",
-    "lineHeight": "normal",
-    "letterSpacing": "0.12px",
-    "fontWeight": "500",
-    "color": "rgba(235, 235, 245, 0.85)",
-    "text": "Бхаджаны"
-   }
-  ],
-  ".amx-tab span": [
-   {
-    "left": 46.39,
-    "top": 809.5,
-    "width": 32.5,
-    "height": 11,
-    "fontSize": "10px",
-    "lineHeight": "normal",
-    "letterSpacing": "0.12px",
-    "fontWeight": "500",
-    "color": "rgba(235, 235, 245, 0.85)",
-    "text": "Книги"
-   },
-   {
-    "left": 108.42,
-    "top": 809.5,
-    "width": 40.25,
-    "height": 11,
-    "fontSize": "10px",
-    "lineHeight": "normal",
-    "letterSpacing": "0.12px",
-    "fontWeight": "500",
-    "color": "rgba(235, 235, 245, 0.85)",
-    "text": "Лекции"
-   },
-   {
-    "left": 168.61,
-    "top": 809.5,
-    "width": 51.69,
-    "height": 11,
-    "fontSize": "10px",
-    "lineHeight": "normal",
-    "letterSpacing": "0.12px",
-    "fontWeight": "600",
-    "color": "rgb(250, 45, 75)",
-    "text": "Киртаны"
-   },
-   {
-    "left": 232.17,
-    "top": 809.5,
-    "width": 56.36,
-    "height": 11,
-    "fontSize": "10px",
-    "lineHeight": "normal",
-    "letterSpacing": "0.12px",
-    "fontWeight": "500",
-    "color": "rgba(235, 235, 245, 0.85)",
-    "text": "Бхаджаны"
-   }
-  ],
-  ".amx-scir": [
-   {
-    "left": 310,
-    "top": 769,
-    "width": 62,
-    "height": 62,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": ""
-   }
-  ],
-  ".amx-cir": [
-   {
-    "left": 329,
-    "top": 18,
-    "width": 44,
-    "height": 44,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": ""
-   }
-  ],
-  ".amx-cardw": [
-   {
-    "left": 0,
-    "top": 334.78,
-    "width": 141,
-    "height": 179.39,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": "Бхаджаны с комментариями\n176 бхаджанов с"
-   },
-   {
-    "left": 153,
-    "top": 334.78,
-    "width": 141,
-    "height": 179.39,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": "Киртаны · Шрила Прабхупада"
-   },
-   {
-    "left": 306,
-    "top": 334.78,
-    "width": 141,
-    "height": 179.39,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": "Джапа и киртан\nМаха-мантра Харе Кришна —"
-   },
-   {
-    "left": 20,
-    "top": 583.17,
-    "width": 141,
-    "height": 165.39,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": "Киртаны · Аиндра Прабху"
-   },
-   {
-    "left": 20,
-    "top": 817.56,
-    "width": 141,
-    "height": 165.39,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": "Киртаны · Мадхава Прабху"
-   },
-   {
-    "left": 20,
-    "top": 1051.95,
-    "width": 141,
-    "height": 165.39,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": "Киртаны · Индрадьюмна Свами"
-   },
-   {
-    "left": 20,
-    "top": 1286.34,
-    "width": 141,
-    "height": 165.39,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": "Киртаны · Сачинандана Свами"
-   },
-   {
-    "left": 20,
-    "top": 1520.73,
-    "width": 141,
-    "height": 165.39,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": "Киртаны · Гаура Вани"
-   },
-   {
-    "left": 20,
-    "top": 1755.13,
-    "width": 141,
-    "height": 179.39,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": "Киртаны · Киртания ИСККОН"
-   },
-   {
-    "left": 173,
-    "top": 1755.13,
-    "width": 141,
-    "height": 179.39,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": "Лучшие киртаны Харе Кришна\nСборник: Вайя"
-   }
-  ],
-  ".amx-cov": [
-   {
-    "left": 0,
-    "top": 334.78,
-    "width": 141,
-    "height": 141,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": ""
-   },
-   {
-    "left": 153,
-    "top": 334.78,
-    "width": 141,
-    "height": 141,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": ""
-   },
-   {
-    "left": 306,
-    "top": 334.78,
-    "width": 141,
-    "height": 141,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": ""
-   },
-   {
-    "left": 20,
-    "top": 583.17,
-    "width": 141,
-    "height": 141,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": ""
-   },
-   {
-    "left": 20,
-    "top": 817.56,
-    "width": 141,
-    "height": 141,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": ""
-   },
-   {
-    "left": 20,
-    "top": 1051.95,
-    "width": 141,
-    "height": 141,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": ""
-   },
-   {
-    "left": 20,
-    "top": 1286.34,
-    "width": 141,
-    "height": 141,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": ""
-   },
-   {
-    "left": 20,
-    "top": 1520.73,
-    "width": 141,
-    "height": 141,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": ""
-   },
-   {
-    "left": 20,
-    "top": 1755.13,
-    "width": 141,
-    "height": 141,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": ""
-   },
-   {
-    "left": 173,
-    "top": 1755.13,
-    "width": 141,
-    "height": 141,
-    "fontSize": "16px",
-    "lineHeight": "normal",
-    "letterSpacing": "normal",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": ""
-   }
-  ],
-  ".cw-t": [
-   {
-    "left": 0,
-    "top": 485.17,
-    "width": 141,
-    "height": 15,
-    "fontSize": "15px",
-    "lineHeight": "15px",
-    "letterSpacing": "-0.23px",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": "Бхаджаны с комментариями"
-   },
-   {
-    "left": 153,
-    "top": 485.17,
-    "width": 141,
-    "height": 15,
-    "fontSize": "15px",
-    "lineHeight": "15px",
-    "letterSpacing": "-0.23px",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": "Киртаны · Шрила Прабхупада"
-   },
-   {
-    "left": 306,
-    "top": 485.17,
-    "width": 141,
-    "height": 15,
-    "fontSize": "15px",
-    "lineHeight": "15px",
-    "letterSpacing": "-0.23px",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": "Джапа и киртан"
-   },
-   {
-    "left": 20,
-    "top": 733.56,
-    "width": 141,
-    "height": 15,
-    "fontSize": "15px",
-    "lineHeight": "15px",
-    "letterSpacing": "-0.23px",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": "Киртаны · Аиндра Прабху"
-   },
-   {
-    "left": 20,
-    "top": 967.95,
-    "width": 141,
-    "height": 15,
-    "fontSize": "15px",
-    "lineHeight": "15px",
-    "letterSpacing": "-0.23px",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": "Киртаны · Мадхава Прабху"
-   },
-   {
-    "left": 20,
-    "top": 1202.34,
-    "width": 141,
-    "height": 15,
-    "fontSize": "15px",
-    "lineHeight": "15px",
-    "letterSpacing": "-0.23px",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": "Киртаны · Индрадьюмна Свами"
-   },
-   {
-    "left": 20,
-    "top": 1436.73,
-    "width": 141,
-    "height": 15,
-    "fontSize": "15px",
-    "lineHeight": "15px",
-    "letterSpacing": "-0.23px",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": "Киртаны · Сачинандана Свами"
-   },
-   {
-    "left": 20,
-    "top": 1671.13,
-    "width": 141,
-    "height": 15,
-    "fontSize": "15px",
-    "lineHeight": "15px",
-    "letterSpacing": "-0.23px",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": "Киртаны · Гаура Вани"
-   },
-   {
-    "left": 20,
-    "top": 1905.52,
-    "width": 141,
-    "height": 15,
-    "fontSize": "15px",
-    "lineHeight": "15px",
-    "letterSpacing": "-0.23px",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": "Киртаны · Киртания ИСККОН"
-   },
-   {
-    "left": 173,
-    "top": 1905.52,
-    "width": 141,
-    "height": 15,
-    "fontSize": "15px",
-    "lineHeight": "15px",
-    "letterSpacing": "-0.23px",
-    "fontWeight": "400",
-    "color": "rgb(255, 255, 255)",
-    "text": "Лучшие киртаны Харе Кришна"
-   }
-  ]
+  }
  },
  "bhajans": {
   "__meta": {
