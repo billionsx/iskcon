@@ -22,7 +22,7 @@ import { replaceUrl, subscribeNav } from "./nav";
 const REALM_BASE: Record<string, string> = { krishna: "/krishna", chaitanya: "/gauranga" };
 import { BackIcon } from "./ui/icons";
 import { PersonHeroCard } from "./PersonHeroCard";
-import { galleryFor } from "./personaGallery";
+import { galleryFor, thumbFor } from "./personaGallery";
 import { GGD_VERSE } from "./ggdVerses";
 import { Rail } from "./AcharyaScreen";
 import { renderTerms } from "./ui/Skt";
@@ -907,7 +907,7 @@ function RelRows({ group, onOpen }: { group: { label: string; order: number; ite
         {group.items.map((it) => (
           <button key={it.relation + it.id} type="button" onClick={() => onOpen(it.id, it.type)}
             style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", textAlign: "left", padding: "10px 13px", borderRadius: 12, border: "0.5px solid var(--color-hairline)", background: "var(--color-bg-2)", cursor: "pointer", color: "inherit", font: "inherit" }}>
-            <img src={COVER_FALLBACK} alt="" loading="lazy" style={{ height: 34, width: 34, flexShrink: 0, borderRadius: "50%", objectFit: "cover", background: "var(--color-bg-2)", border: "0.5px solid var(--color-hairline)" }} />
+            <img src={thumbFor(it.id) || COVER_FALLBACK} alt="" loading="lazy" style={{ height: 34, width: 34, flexShrink: 0, borderRadius: "50%", objectFit: "cover", background: "var(--color-bg-2)", border: "0.5px solid var(--color-hairline)" }} />
             <span style={{ flex: 1, minWidth: 0, fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: 600, color: "var(--color-label)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{it.name_ru || it.id}</span>
             <span aria-hidden style={{ color: "var(--color-label-3)", fontSize: "var(--text-body)", flexShrink: 0 }}>›</span>
           </button>

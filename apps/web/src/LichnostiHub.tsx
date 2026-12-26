@@ -5,6 +5,7 @@ import { cleanCardText } from "./cardText";
 import { replaceUrl , subscribeNav } from "./nav";
 import { ScopeTitle, FilterChips, Disclosure, useDisclosure, type NavItem } from "./ui/nav4";
 import { COVER_FALLBACK } from "./ui/CoverFallback";
+import { thumbFor } from "./personaGallery";
 import { HubSearch } from "./ui/HubHeader";   // ЗКН-Н044: поиск — один на все витрины
 import { ROUTES, url } from "./routes";
 
@@ -176,9 +177,7 @@ function Row({ p, onOpen }: { p: Person; onOpen: (id: string, type: string | nul
   return (
     <div className="lh-row" role="button" tabIndex={0} onClick={() => onOpen(p.slug, null)}
       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOpen(p.slug, null); } }}>
-      {p.hero_image
-        ? <span className="lh-ava"><img src={p.hero_image} alt="" loading="lazy" /></span>
-        : <span className="lh-ava"><img src={COVER_FALLBACK} alt="" loading="lazy" /></span>}
+      <span className="lh-ava"><img src={thumbFor(p.slug, p.hero_image) || COVER_FALLBACK} alt="" loading="lazy" /></span>
       <span className="lh-tx">
         <span className="lh-nm">{p.name}</span>
         {desc ? <span className="lh-sub">{desc}</span> : null}
