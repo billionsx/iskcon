@@ -174,6 +174,14 @@ export default function RecipeDetail({ slug, onBack, onOpenRecipe, onOpenOfferin
           </section>
         )}
 
+        {/* 27.12.2026: блюдо помечено «Без глютена», а в составе асафетида — в магазинной её обычно разводят
+            пшеничной мукой. Кому глютен нельзя, должен это знать до готовки. */}
+        {recipe.diets.includes("glutenfree") && recipe.ingredients.some((i) => /асафетид/i.test(i.item)) && (
+          <p style={{ margin: "14px 4px 0", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", lineHeight: 1.5, color: "var(--color-label-3)" }}>
+            Без глютена — если асафетида чистая: готовую смесь часто разводят пшеничной мукой, смотрите состав на упаковке.
+          </p>
+        )}
+
         {/* Переход к подношению */}
         <button type="button" onClick={onOpenOffering}
           style={{ display: "flex", alignItems: "center", gap: 13, width: "100%", marginTop: 26, padding: "16px 16px", borderRadius: 18, border: "none", background: "var(--color-glass-thin)", color: "var(--color-label)", cursor: "pointer", textAlign: "left", WebkitTapHighlightColor: "transparent" }}>
