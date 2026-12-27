@@ -9,6 +9,7 @@
  */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { SCRIPTURE_VOICE } from "./ui/voice";
+import { plural } from "./ui/primitives";
 import { splitInsets } from "./ui/verseInset";
 
 /** Комментарий: проза абзацами, санскритский стих-вставка — отдельным блоком, строка под строкой (27.12.2026:
@@ -1226,7 +1227,7 @@ function Contents({ chapters, onOpenChapter, prose = false, flashId, onConsumeFl
   const flashCh = useChapterFlash(chapters ? flashId : null, onConsumeFlash, listRef);
   return (
     <div ref={listRef} style={{ padding: "24px 20px 12px" }}>
-      <SectionTitle>{chapters ? (prose ? `${chCount} глав` : `${chapters.length} глав`) : "Содержание"}</SectionTitle>
+      <SectionTitle>{chapters ? (prose ? `${chCount} ${plural(chCount, "глава", "главы", "глав")}` : `${chapters.length} ${plural(chapters.length, "глава", "главы", "глав")}`) : "Содержание"}</SectionTitle>
       {!chapters && <div style={{ fontSize: "var(--text-subhead)", color: INK2 }}>Загрузка оглавления…</div>}
       {chapters && (
         <ol style={{ margin: 0, padding: 0, listStyle: "none" }}>
@@ -1239,7 +1240,7 @@ function Contents({ chapters, onOpenChapter, prose = false, flashId, onConsumeFl
                   <span style={{ flexShrink: 0, width: 22, textAlign: "center", fontSize: "var(--text-subhead)", fontWeight: 700, fontVariantNumeric: "tabular-nums", color: GOLDT }}>{showNum ? c.number : ""}</span>
                   <span style={{ flex: 1, minWidth: 0 }}>
                     <span style={{ display: "block", fontSize: "var(--text-callout)", lineHeight: 1.3, fontWeight: 500, color: INK }}>{c.title_ru}</span>
-                    {!prose && <span style={{ display: "block", marginTop: 2, fontSize: "var(--text-footnote)", color: INK3 }}>{c.verses} стихов</span>}
+                    {!prose && <span style={{ display: "block", marginTop: 2, fontSize: "var(--text-footnote)", color: INK3 }}>{c.verses} {plural(c.verses, "стих", "стиха", "стихов")}</span>}
                   </span>
                   <span style={{ color: INK3 }}><ChevronIcon size={17} /></span>
                 </Pressable>
@@ -1328,7 +1329,7 @@ function CcContents({ work, onOpenChapter, flashId, onConsumeFlash }: { work: st
   return (
     <div style={{ paddingBottom: 12 }}>
       <div style={{ padding: "24px 20px 6px" }}>
-        <SectionTitle>{toc ? `${toc.divisions.length} ${partWord} · ${totalCh} глав` : "Содержание"}</SectionTitle>
+        <SectionTitle>{toc ? `${toc.divisions.length} ${partWord} · ${totalCh} ${plural(totalCh, "глава", "главы", "глав")}` : "Содержание"}</SectionTitle>
       </div>
       {!toc && !err && <div style={{ padding: "0 20px", fontSize: "var(--text-subhead)", color: INK2 }}>Загрузка оглавления…</div>}
       {err && <div style={{ padding: "0 20px", fontSize: "var(--text-subhead)", color: INK2 }}>Не удалось загрузить оглавление.</div>}
@@ -1350,7 +1351,7 @@ function CcContents({ work, onOpenChapter, flashId, onConsumeFlash }: { work: st
                   <span style={{ flexShrink: 0, width: 22, textAlign: "center", fontSize: "var(--text-subhead)", fontWeight: 700, fontVariantNumeric: "tabular-nums", color: GOLDT }}>{c.number}</span>
                   <span style={{ flex: 1, minWidth: 0 }}>
                     <span style={{ display: "block", fontSize: "var(--text-callout)", lineHeight: 1.3, fontWeight: 500, color: INK }}>{c.title_ru && !/глава/i.test(c.title_ru) ? c.title_ru : `Глава ${c.number}`}</span>
-                    <span style={{ display: "block", marginTop: 2, fontSize: "var(--text-footnote)", color: INK3 }}>{c.verses} стихов</span>
+                    <span style={{ display: "block", marginTop: 2, fontSize: "var(--text-footnote)", color: INK3 }}>{c.verses} {plural(c.verses, "стих", "стиха", "стихов")}</span>
                   </span>
                   <span style={{ color: INK3 }}><ChevronIcon size={17} /></span>
                 </Pressable>
@@ -1733,7 +1734,7 @@ function ChapterPage({ chapter, chapters, hierOrder, hierWeights, divisionInfo, 
           <div style={{ textAlign: "center", marginBottom: 2 }}>
             <div className="t-kicker" style={{ color: GOLDT, marginBottom: 12 }}>Глава {chapter.number}{divEyebrow ? ` · ${divEyebrow}` : ""}</div>
             <h1 style={{ margin: 0, fontSize: "var(--text-display)", lineHeight: 1.1, fontWeight: 800, letterSpacing: "-0.025em", color: INK }}>{renderTitle(chapter.title_ru)}</h1>
-            <div style={{ marginTop: 10, fontSize: "var(--text-footnote)", color: INK2 }}>{verses?.length ?? chapter.verses} стихов</div>
+            <div style={{ marginTop: 10, fontSize: "var(--text-footnote)", color: INK2 }}>{verses?.length ?? chapter.verses} {plural(verses?.length ?? chapter.verses, "стих", "стиха", "стихов")}</div>
           </div>
           <Ornament />
 
@@ -1944,7 +1945,7 @@ export function ChapterPrint({ chapter, verses, newPage }: { chapter: ChapterRow
       <div data-pdf-block style={{ textAlign: "center", margin: "0 0 8px" }}>
         <div style={{ fontSize: "var(--text-caption)", fontWeight: 700, letterSpacing: "2px", textTransform: "uppercase", color: GOLDT, marginBottom: 12 }}>Глава {chapter.number}</div>
         <h2 style={{ margin: 0, fontSize: "var(--text-title1)", lineHeight: 1.1, fontWeight: 800, letterSpacing: "-0.025em", color: INK }}>{renderTitle(chapter.title_ru)}</h2>
-        <div style={{ marginTop: 8, fontSize: "var(--text-footnote)", color: INK2 }}>{verses.length} стихов</div>
+        <div style={{ marginTop: 8, fontSize: "var(--text-footnote)", color: INK2 }}>{verses.length} {plural(verses.length, "стих", "стиха", "стихов")}</div>
         <Ornament />
       </div>
       {verses.length === 0
@@ -1976,7 +1977,7 @@ export function BookPrint({ book, chapters, versesByCh }: { book: BookData; chap
             <li key={c.id} style={{ display: "flex", alignItems: "baseline", gap: 12, padding: "7px 0", borderBottom: `0.5px solid ${LINE}` }}>
               <span style={{ width: 22, flexShrink: 0, textAlign: "center", fontSize: "var(--text-subhead)", fontWeight: 700, color: GOLDT }}>{c.number}</span>
               <span style={{ flex: 1, fontSize: "var(--text-callout)", color: INK }}>{c.title_ru}</span>
-              <span style={{ fontSize: "var(--text-footnote)", color: INK3 }}>{c.verses} стихов</span>
+              <span style={{ fontSize: "var(--text-footnote)", color: INK3 }}>{c.verses} {plural(c.verses, "стих", "стиха", "стихов")}</span>
             </li>
           ))}
         </ol>
@@ -2016,7 +2017,7 @@ export function LilaPrint({ book, lilaLabel, range, chapters, versesByCh, bare }
                 <li key={c.id} style={{ display: "flex", alignItems: "baseline", gap: 12, padding: "7px 0", borderBottom: `0.5px solid ${LINE}` }}>
                   <span style={{ width: 22, flexShrink: 0, textAlign: "center", fontSize: "var(--text-subhead)", fontWeight: 700, color: GOLDT }}>{c.number}</span>
                   <span style={{ flex: 1, fontSize: "var(--text-callout)", color: INK }}>{c.title_ru}</span>
-                  <span style={{ fontSize: "var(--text-footnote)", color: INK3 }}>{c.verses} стихов</span>
+                  <span style={{ fontSize: "var(--text-footnote)", color: INK3 }}>{c.verses} {plural(c.verses, "стих", "стиха", "стихов")}</span>
                 </li>
               ))}
             </ol>

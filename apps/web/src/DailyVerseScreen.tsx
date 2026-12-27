@@ -130,7 +130,7 @@ export default function DailyVerseScreen({ onBack, onOpenVerse }: { onBack: () =
                   <div style={{ width: `${pct}%`, height: "100%", background: GOLD, borderRadius: 3, transition: "width .3s" }} />
                 </div>
                 <div style={{ marginTop: 9, fontFamily: FT, fontSize: "var(--text-footnote)", color: INK2 }}>
-                  {unit.workName}{multi && <span style={{ color: INK3 }}> · {verses.length} стихов до комментария</span>}
+                  {unit.workName}{multi && <span style={{ color: INK3 }}> · {verses.length} {verses.length % 10 === 1 && verses.length % 100 !== 11 ? "стих" : verses.length % 10 >= 2 && verses.length % 10 <= 4 && (verses.length % 100 < 10 || verses.length % 100 >= 20) ? "стиха" : "стихов"} до комментария</span>}
                 </div>
               </div>
 
