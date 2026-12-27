@@ -490,7 +490,7 @@ function AcharyaLanding({ realm, onOpen, onOpenCollection, onOpenPath }: { realm
         />
         <SectionCard
           title="Кришна Лила"
-          subtitle="Свайам Бхагаван во Врадже. Спутники по расам — от покоя шанты до мадхурьи манджари"
+          subtitle="Сваям Бхагаван во Врадже. Спутники по расам — от покоя шанты до мадхурьи манджари"
           mark={<MaskMark src="/vraj.svg" size={48} />}
           onClick={() => onOpenPath?.("/krishna-lila")}
         />
