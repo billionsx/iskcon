@@ -33,8 +33,18 @@ export function Pin({ len, steps, className, label, chapter, children }: { len: 
 
 export type Draw = (g: CanvasRenderingContext2D, w: number, h: number, p: number, t: number) => void;
 
-/** Плотность холста под силу телефону: если кадры не успевают, она снижается сразу для всех сцен. */
-let grade = 0; const GRADES = [2, 1.5, 1.15, 0.9];
+/** Плотность холста под силу телефону. Кадры не успевают — рисунок становится легче. Если это не помогло, дело не в рисунке:
+ *  в режиме энергосбережения iPhone сам держит 30 кадров, — и чёткость возвращается. worn — тяжело даже на самой лёгкой ступени. */
+const pace = (max: number) => {
+  let n = 0, sum = 0, late = 0, from = -1, was = 0, rest = 0, long = 0; const me = { g: 0, worn: 0, tick(gap: number) {
+    if (gap < 120) long = 0; else if (++long < 3) return;   // одна долгая пауза — вкладка просыпалась, три подряд — сцена не по силам
+    n++; sum += gap; if (gap > 24) late++; if (n < 22 && sum < 900) return; const avg = sum / n, bad = late > n * 0.38; n = sum = late = 0; if (rest) rest--;
+    if (from >= 0) { if (avg < was * 0.84) from = -1; else if (me.g < max && me.g - from < 2) { me.g++; return; } else { me.g = from; from = -1; rest = 24; return; } }
+    if (bad && !rest && me.g < max) { from = me.g; was = avg; me.g++; }
+    me.worn = avg > 56 && (rest > 0 || me.g === max) ? me.worn + 1 : 0;
+  } }; return me;
+};
+const GRADES = [2, 1.5, 1.15, 0.9], flats = pace(GRADES.length - 1);
 /** Холст сцены: рисует только в кадре; пока страница стоит — через кадр; без движения — один спокойный кадр.
  *  Память берёт, только когда подходит к экрану, и отдаёт, когда уходит: телефон не держит два десятка полных холстов. */
 /** lead — доля действия, которая проходит, пока сцена въезжает в экран. Слово владельца 28.12.2026: «Некрасиво, когда
@@ -50,14 +60,14 @@ function Glass({ shade, className, lead, onFlat }: { shade: Shade; className?: s
   useEffect(() => {
     const box = ref.current; if (!box) return; const pin = box.closest("[data-p]"), still = calm();
     const aim = () => { const q = (pin && progress.get(pin)) ?? 0; return lead ? lead * smooth((pin && entry.get(pin)) ?? 0) + (1 - lead) * q : q; };
-    let c: HTMLCanvasElement | null = null, b: ReturnType<typeof brush> = null, raf = 0, shown = false, p = -1, last = 0, odd = false, late = 0, count = 0, g = 0, w = 0, h = 0, made = -1; const STEPS = [1, 0.8, 0.62, 0.48];
-    const size = () => { if (!c) return; w = box.clientWidth; h = box.clientHeight; if (!w || !h) return; made = g; const d = Math.min(shade.scale, window.devicePixelRatio || 1) * STEPS[g] * (w > 1100 ? 0.8 : 1); c.width = Math.max(1, Math.round(w * d)); c.height = Math.max(1, Math.round(h * d)); };
+    let c: HTMLCanvasElement | null = null, b: ReturnType<typeof brush> = null, raf = 0, shown = false, p = -1, last = 0, odd = false, w = 0, h = 0, made = -1; const STEPS = [1, 0.8, 0.62, 0.48], beat = pace(STEPS.length - 1);
+    const size = () => { if (!c) return; w = box.clientWidth; h = box.clientHeight; if (!w || !h) return; made = beat.g; const d = Math.min(shade.scale, window.devicePixelRatio || 1) * STEPS[made] * (w > 1100 ? 0.8 : 1); c.width = Math.max(1, Math.round(w * d)); c.height = Math.max(1, Math.round(h * d)); };
     const once = () => { if (!b?.ready() || !c) return; if (made < 0) size(); b.paint(w, h, still ? 1 : p < 0 ? (p = aim()) : p, still ? 20 : performance.now() / 1000); c.style.opacity = "1"; };
     const tick = (now: number) => {
       raf = 0; if (!shown || !c) return; raf = requestAnimationFrame(tick); if (!b?.ready()) return; const gap = last ? now - last : 16.7; last = now; const to = aim(), from = p; const f = Math.min(4, gap / 16.7), far = to - p;
       p = p < 0 || Math.abs(far) > 0.5 ? to : p + clamp(far * (1 - Math.pow(0.88, f)), -0.011 * f, 0.011 * f); if (Math.abs(to - p) < 0.00005) p = to;
-      odd = !odd; if (p === from && odd && made === g) return;
-      if (gap < 120) { count++; if (gap > 24) late++; } if (count >= 20) { if (late > 7 && g < STEPS.length - 1) g++; count = late = 0; } if (made !== g) size(); once();
+      odd = !odd; if (p === from && odd && made === beat.g) return;
+      beat.tick(gap); if (beat.worn > 3) { onFlat(); return; } if (made !== beat.g) size(); once();
     };
     const open = () => { if (c) return; c = document.createElement("canvas"); c.style.cssText = "position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 0.5s"; box.appendChild(c); made = -1; p = -1; b = brush(c, shade, () => { once(); if (shown && !raf) { last = 0; raf = requestAnimationFrame(tick); } }, onFlat); if (!b) onFlat(); };
     const shut = () => { cancelAnimationFrame(raf); raf = 0; b?.free(); b = null; c?.remove(); c = null; };
@@ -74,10 +84,10 @@ function Flat({ draw, className, lead }: { draw: Draw; className?: string; lead:
   useEffect(() => {
     const c = ref.current; const g = c?.getContext("2d"); if (!c || !g) return;
     const pin = c.closest("[data-p]"); const still = calm(); const now0 = () => { const q = (pin && progress.get(pin)) ?? 0; return lead ? lead * smooth((pin && entry.get(pin)) ?? 0) + (1 - lead) * q : q; };
-    let raf = 0, seen = false, p = -1, w = 0, h = 0, made = -1, last = 0, odd = false, late = 0, count = 0;
+    let raf = 0, seen = false, p = -1, w = 0, h = 0, made = -1, last = 0, odd = false;
     const size = () => {
-      w = c.clientWidth; h = c.clientHeight; if (!w || !h) return; made = grade;
-      const d = Math.min(GRADES[still ? 0 : grade], window.devicePixelRatio || 1);
+      w = c.clientWidth; h = c.clientHeight; if (!w || !h) return; made = flats.g;
+      const d = Math.min(GRADES[still ? 0 : made], window.devicePixelRatio || 1);
       c.width = Math.max(1, Math.round(w * d)); c.height = Math.max(1, Math.round(h * d)); g.setTransform(d, 0, 0, d, 0, 0);
     };
     const free = () => { c.width = c.height = 1; made = -1; };
@@ -88,10 +98,8 @@ function Flat({ draw, className, lead }: { draw: Draw; className?: string; lead:
       const f = Math.min(4, gap / 16.7), far = to - p;
       p = p < 0 || Math.abs(far) > 0.5 ? to : p + clamp(far * (1 - Math.pow(0.88, f)), -0.011 * f, 0.011 * f);   // ход догоняет палец плавно и не прыгает на быстром свайпе (слово владельца 28.12.2026)
       if (Math.abs(to - p) < 0.00005) p = to;
-      odd = !odd; if (p === from && odd && made === grade) return;   // страница стоит: живому свету хватает половины кадров
-      if (gap < 120) { count++; if (gap > 24) late++; }
-      if (count >= 24) { if (late > 9 && grade < GRADES.length - 1) grade++; count = late = 0; }
-      if (made !== grade) size();
+      odd = !odd; if (p === from && odd && made === flats.g) return;   // страница стоит: живому свету хватает половины кадров
+      flats.tick(gap); if (made !== flats.g) size();
       draw(g, w, h, p, now / 1000);
     };
     const io = new IntersectionObserver((es) => {
