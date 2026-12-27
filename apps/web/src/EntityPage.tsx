@@ -419,7 +419,10 @@ function QuoteBlock({ q, onOpen, onNavigate }: { q: LfQuote; onOpen: (id: string
           {stripWrap(q.translit)}
         </div>
       )}
-      <div style={{ ...SCRIPTURE_VOICE, fontSize: "var(--text-body)", lineHeight: 1.6, color: "var(--color-label)" }}>
+      {/* 27.12.2026: перевод в цитате рвался переносом почти в каждой строке («при-нят», «Го-лока», «Криш-на»).
+          Автоперенос нужен транслитерации (ЗКН-Д012: длинные слова через дефис); русскому тексту на узкой колонке
+          он вредит. За край строка всё равно не уйдёт — overflowWrap остаётся. */}
+      <div style={{ ...SCRIPTURE_VOICE, hyphens: "manual", fontSize: "var(--text-body)", lineHeight: 1.6, color: "var(--color-label)" }}>
         {stripWrap(q.t)}
       </div>
       <Attribution src={q} onOpen={onOpen} onNavigate={onNavigate} marginTop={12} />
