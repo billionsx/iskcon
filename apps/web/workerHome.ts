@@ -140,7 +140,11 @@ function filterPlaces(items: PlaceItem[], p: URLSearchParams): PlaceItem[] {
         .some((f) => f && f.toLowerCase().includes(q)) ||
       enQ.some((en) => x.country.toLowerCase() === en));
   }
-  const key = (x: PlaceItem) => `${x.country ? 0 : 1}|${x.countryRu}|${x.cityRu}|${x.nameRu}`;
+  /* 27.12.2026: каталог открывался Австралией — по алфавиту. Читатель русскоязычный: первыми идут Россия и
+     соседние страны, затем Индия (там святые дхамы), дальше — остальной мир по алфавиту. */
+  const FIRST = ["Россия", "Беларусь", "Украина", "Казахстан", "Индия"];
+  const rankOf = (x: PlaceItem) => { const k = FIRST.indexOf(x.countryRu || ""); return k < 0 ? FIRST.length : k; };
+  const key = (x: PlaceItem) => `${x.country ? 0 : 1}|${rankOf(x)}|${x.countryRu}|${x.cityRu}|${x.nameRu}`;
   return r.sort((a, b) => key(a).localeCompare(key(b), "ru"));
 }
 
