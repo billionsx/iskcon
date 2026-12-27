@@ -6,7 +6,7 @@
   дефис вместо тире между словами (« - ») → « — »;
   нет пробела после точки («Лалиты.Родителями») → есть;
   разорванное составное слово («пурва- рага») → «пурва-рага».
-Таблицы: prayers (name, text, translation), prayer_verses (verse_text), tirthas (name, blurb, about, lila).
+Таблицы: prayers (name, text, translation, translit), prayer_verses (verse_text, verse_translit), tirthas (name, blurb, about, lila).
 DRY=1 — только посчитать."""
 import os, re, sys
 from pathlib import Path
@@ -31,7 +31,7 @@ def fix(t):
     t = re.sub(rf"(?<=[{CYR}»)”]) +\.(?=\s+[А-ЯЁ«„]|\s*$|\s*<)", ".", t)
     t = re.sub(r"(?<=[а-яё])- (?!и\b|или\b)(?=[а-яё]{3,})", "-", t)
     return t
-JOBS = [("prayers", "slug", ("name", "text", "translation")), ("prayer_verses", "rowid", ("verse_text",)),
+JOBS = [("prayers", "slug", ("name", "text", "translation", "translit", "translit_name")), ("prayer_verses", "rowid", ("verse_text", "verse_translit", "signature")),
         ("tirthas", "id", ("name", "blurb", "about", "lila"))]
 total = 0
 for table, key, cols in JOBS:
