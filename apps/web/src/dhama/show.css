@@ -660,3 +660,13 @@
 .mds-links a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: clamp(18px, 2.6vw, 30px) 0; font-family: var(--font-display); font-size: clamp(30px, 6.4vw, 64px); line-height: 1.1; font-weight: 700; letter-spacing: -0.024em; color: var(--mds-ink); text-decoration: none; transition: color 0.3s var(--mds-ease); }
 .mds-links a svg { flex: none; color: var(--mds-gold-a); transition: transform 0.4s var(--mds-ease); }
 @media (hover: hover) { .mds-links a:hover { color: var(--mds-gold-a); } .mds-links a:hover svg { transform: translateX(6px); } }
+
+/* путешествие души и две части Голоки: имя мира — крупно, под ним стих */
+.mds-vision h3 { margin: 0 0 10px; font-family: var(--font-display); font-size: clamp(30px, 8vw, 60px); line-height: 1.06; font-weight: 700; letter-spacing: -0.026em; color: var(--mds-ink); text-wrap: balance; }
+.mds-vision:is(.is-journey, .is-goloka) blockquote { font-size: clamp(18px, 4.8vw, 25px); }
+.mds-vision:is(.is-journey, .is-goloka) blockquote.own { font-size: clamp(20px, 5.4vw, 30px); }
+.mds-vision:is(.is-journey, .is-goloka) .mds-src { margin-top: 14px; gap: 5px; }
+.mds-vision:is(.is-journey, .is-goloka) .mds-src cite { font-size: 14px; }
+@media (min-width: 760px) and (max-height: 1000px) { .mds-vision h3 { font-size: clamp(30px, 5.4svh, 52px); } .mds-vision:is(.is-journey, .is-goloka) blockquote { font-size: clamp(18px, 2.7svh, 25px); } }
+@media (max-height: 740px) and (max-width: 759px) { .mds-vision h3 { font-size: 27px; margin-bottom: 6px; } .mds-vision:is(.is-journey, .is-goloka) blockquote { font-size: 17px; } }
+

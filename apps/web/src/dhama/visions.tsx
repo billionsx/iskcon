@@ -10,6 +10,7 @@
  */
 import type { ReactNode } from "react";
 import { say } from "./dasa";
+import { drawGoloka, drawJourney } from "./journey";
 import { Canvas, Pin, clamp, glow, smooth, step, type Draw } from "./stage";
 import { typo } from "./canon";
 import { SCRIPTURE_VOICE } from "../ui/voice";
@@ -364,9 +365,9 @@ const drawOne: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
 };
 
-const SCENES = { wait: drawWait, hidden: drawHidden, dharma: drawDharma, braid: drawBraid, one: drawOne, tree: drawTree, oceans: drawOceans, drop: drawDrop, garland: drawGarland, name: drawName, hill: drawHill, years: drawYears };
+const SCENES = { journey: drawJourney, goloka: drawGoloka, wait: drawWait, hidden: drawHidden, dharma: drawDharma, braid: drawBraid, one: drawOne, tree: drawTree, oceans: drawOceans, drop: drawDrop, garland: drawGarland, name: drawName, hill: drawHill, years: drawYears };
 export type VisionFx = keyof typeof SCENES;
-export interface VisionPart { text: string; sign?: string | null; own?: boolean; key?: string; note?: string }
+export interface VisionPart { text: string; sign?: string | null; own?: boolean; key?: string; note?: string; name?: string }   // name — имя места или мира над словами
 
 /** Сцена: одна мысль на шаг. Одинокий стих идёт по предложениям, ссылка стоит всё время. */
 export function Vision({ fx, parts, legend, chapter, source, lit }: { fx: VisionFx; parts: VisionPart[]; legend?: string; chapter?: string; source: (sign: string) => ReactNode; lit: (text: string, key?: string) => ReactNode }) {
@@ -374,13 +375,14 @@ export function Vision({ fx, parts, legend, chapter, source, lit }: { fx: Vision
   const lines = only ? (only.text.match(/[^.!?]+(?:[.!?]+[»“]*)+/g) ?? [only.text]).map((x) => x.trim()) : null;
   const n = lines ? lines.length : parts.length;
   return (
-    <Pin len={2.4 + n * 0.7} steps={n} className={`mds-vision is-${fx}`} chapter={chapter && typo(chapter)}>
+    <Pin len={2.4 + n * (n > 6 ? 0.6 : 0.7)} steps={n} className={`mds-vision is-${fx}`} chapter={chapter && typo(chapter)}>
       <Canvas draw={SCENES[fx] ?? drawHill} className="mds-canvas-full" />
       <figure>
         <div className="mds-steps">
           {lines ? lines.map((x, k) => <blockquote key={k} {...step(k)} style={{ ...SCRIPTURE_VOICE, hyphens: "manual" }}>{typo(x)}</blockquote>)
             : parts.map((x, k) => (
               <div key={k} {...step(k)}>
+                {x.name && <h3>{typo(x.name)}</h3>}
                 <blockquote className={x.own ? "own" : undefined} style={x.own ? undefined : { ...SCRIPTURE_VOICE, hyphens: "manual" }}>{lit(typo(x.text), x.key && typo(x.key))}</blockquote>
                 {x.sign && (x.own ? <div className="mds-by">{say(x.sign)}</div> : source(x.sign))}
                 {x.note && <p className="mds-vision-note">{typo(x.note)}</p>}

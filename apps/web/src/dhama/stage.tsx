@@ -143,6 +143,14 @@ const drawGlobe: Draw = (g, w, h, p, t) => {
   }
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
 };
+/** Земля точками суши: долгота повёрнута к зрителю. Для путешествия души. */
+export function earth(g: CanvasRenderingContext2D, cx: number, cy: number, R: number, lon: number, a: number) {
+  if (a <= 0.01 || R < 2) return; const { land } = points(); const l0 = lon * DEG, cl = Math.cos(l0), sl = Math.sin(l0), cf = Math.cos(18 * DEG), sf = Math.sin(18 * DEG);
+  g.globalAlpha = a; const sea = g.createRadialGradient(cx - R * 0.4, cy - R * 0.45, R * 0.1, cx, cy, R); sea.addColorStop(0, "rgb(58,112,206)"); sea.addColorStop(0.55, "rgb(16,46,122)"); sea.addColorStop(1, "rgb(4,10,38)"); g.fillStyle = sea; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill();
+  const dot = Math.max(1, R / 74), skip = R < 70 ? 12 : 4;
+  for (let i = 0; i < land.length; i += skip) { const v = land[i], y = land[i + 1], b = land[i + 2]; const z1 = v * cl + b * sl; const zz = y * sf + z1 * cf; if (zz < 0.02) continue; const x = b * cl - v * sl; const yy = y * cf - z1 * sf; g.fillStyle = `rgba(${Math.round(120 + 90 * zz)},${Math.round(176 + 56 * zz)},${Math.round(120 + 20 * zz)},${(0.25 + 0.7 * zz).toFixed(2)})`; g.fillRect(cx + x * R - dot / 2, cy - yy * R - dot / 2, dot, dot); }
+  g.globalAlpha = 1;
+}
 export const GlobeCanvas = () => <Canvas draw={drawGlobe} className="mds-canvas-globe" />;
 
 /** Река имён: ряды имён плывут навстречу друг другу вслед за прокруткой. Полный список стоит ниже. */
