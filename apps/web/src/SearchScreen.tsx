@@ -185,7 +185,7 @@ function Section({ title, count, children }: { title: string; count?: number; ch
 
 const GROUP_LABEL = { people: "Личности", books: "Книги", verses: "Стихи", chapters: "Главы", prayers: "Молитвы", kirtans: "Киртаны", places: "Святые места", centers: "Центры", restaurants: "Рестораны", cities: "Города", recipes: "Рецепты", tools: "Разделы", pages: "Страницы" } as const;
 type GroupKey = keyof typeof GROUP_LABEL;
-const GROUP_ORDER: GroupKey[] = ["people", "books", "verses", "chapters", "prayers", "kirtans", "places", "centers", "restaurants", "cities", "recipes", "tools", "pages"];
+const GROUP_ORDER: GroupKey[] = ["people", "places", "books", "verses", "chapters", "prayers", "kirtans", "centers", "restaurants", "cities", "recipes", "tools", "pages"];
 type PlaceHit = { id: string; title: string; sub: string | null; href: string };
 
 function Chip({ label, count, active, onClick }: { label: string; count: number; active: boolean; onClick: () => void }) {
@@ -364,12 +364,12 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
     if (activeFilter === "all" && counts[k] > PREVIEW) navItems.push({ id: "more:" + k, go: () => setFilter(k) });
   };
   pushGroup("people", r.personalities, (p) => "p:" + p.id, (p) => goEntity(p.id, p.type));
+  pushGroup("places", placeRows, (p) => "pl:" + p.id, (p) => goPlace(p));
   pushGroup("books", bookHits, (b) => "b:" + b.id, (b) => openBook(b));
   pushGroup("verses", r.verses, (_v, i) => "v:" + i, (v) => goNav(v.href));
   pushGroup("chapters", r.chapters, (_c, i) => "c:" + i, (c) => goNav(c.href));
   pushGroup("prayers", r.prayers, (_p, i) => "pr:" + i, (p) => goNav(p.href));
   pushGroup("kirtans", kirtanHits, (h) => "ki:" + h.id, (h) => goStatic(h));
-  pushGroup("places", placeRows, (p) => "pl:" + p.id, (p) => goPlace(p));
   pushGroup("centers", centresUnified, (h) => "ce:" + h.id, (h) => goNav(h.href));
   pushGroup("restaurants", restaurantsHits, (h) => "re:" + h.id, (h) => goNav(h.href));
   pushGroup("cities", cityHits, (h) => "ci:" + h.id, (h) => goStatic(h));
@@ -464,6 +464,16 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
           </Section>
         )}
 
+        {/* 27.12.2026: святые места — сразу после личностей: «говардхан» — это прежде всего холм, а не 30 стихов */}
+        {show("places") && (
+          <Section title="Святые места" count={counts.places}>
+            {placeRows.slice(0, vis("places")).map((p) => (
+              <Row key={"pl" + p.id} active={activeId === "pl:" + p.id} ch="place" title={p.name_ru || p.id} iast={p.name_iast} toks={toks} onTap={() => goPlace(p)} />
+            ))}
+            {activeFilter === "all" && counts.places > PREVIEW && <MoreLink n={counts.places} active={activeId === "more:places"} onTap={() => setFilter("places")} />}
+          </Section>
+        )}
+
         {show("books") && (
           <Section title="Книги" count={counts.books}>
             {bookHits.slice(0, vis("books")).map((b) => (
@@ -509,15 +519,6 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
               <Row key={"ki" + h.id} active={activeId === "ki:" + h.id} ch="music" title={h.title} sub={h.subtitle} toks={toks} onTap={() => goStatic(h)} />
             ))}
             {activeFilter === "all" && counts.kirtans > PREVIEW && <MoreLink n={counts.kirtans} active={activeId === "more:kirtans"} onTap={() => setFilter("kirtans")} />}
-          </Section>
-        )}
-
-        {show("places") && (
-          <Section title="Святые места" count={counts.places}>
-            {placeRows.slice(0, vis("places")).map((p) => (
-              <Row key={"pl" + p.id} active={activeId === "pl:" + p.id} ch="place" title={p.name_ru || p.id} iast={p.name_iast} toks={toks} onTap={() => goPlace(p)} />
-            ))}
-            {activeFilter === "all" && counts.places > PREVIEW && <MoreLink n={counts.places} active={activeId === "more:places"} onTap={() => setFilter("places")} />}
           </Section>
         )}
 
