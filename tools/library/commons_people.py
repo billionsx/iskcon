@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Личности без образа: прямой поиск по файлам Викисклада.
+
+Вход — docs/entity-registry/audit/images/people-search.json: {id: [запросы]}. Берутся только общественное
+достояние, CC0, CC BY и CC BY-SA, меньшая сторона от 380 px. Выход: out/people-candidates.json.
+Только чтение: в базу и хранилище не пишет.
+"""
+import json, re, time, urllib.error, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+UA = "MahabhavaLibraryBot/1.0 (https://mahabhava.com)"
+FREE = re.compile(r"^(public domain|pd\b|cc0|cc[ -]by([ -]sa)?[ -]\d|no restrictions)", re.I)
+OUT = ROOT / "out"; OUT.mkdir(exist_ok=True)
+
+
+def get(url, raw=False):
+    for a in range(4):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=40) as r:
+                b = r.read(); return b if raw else json.loads(b)
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 503) and a < 3: time.sleep(5 * (a + 1)); continue
+            return None
+        except Exception:
+            time.sleep(2 * (a + 1))
+    return None
+
+
+def strip(h): return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h or "")).strip()
+
+
+def one(item):
+    eid, qs = item; seen, rows = set(), []
+    for q in qs:
+        base = ("https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=14&gsrsearch=" + urllib.parse.quote(q + " filetype:bitmap")
+                + "&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=330&format=json&maxlag=5")
+        merged, cont = {}, {}
+        for _ in range(4):
+            r = get(base + "".join(f"&{k}={urllib.parse.quote(str(v))}" for k, v in cont.items()))
+            for pid, pg in (((r or {}).get("query") or {}).get("pages") or {}).items():
+                cur = merged.setdefault(pid, {})
+                for k, v in pg.items():
+                    if k == "imageinfo" or k not in cur: cur[k] = v
+            cont = (r or {}).get("continue") or {}
+            if not cont: break
+        for pg in sorted(merged.values(), key=lambda p: p.get("index", 99)):
+            ii = (pg.get("imageinfo") or [None])[0]
+            if not ii or pg["title"] in seen or not str(ii.get("mime", "")).startswith("image/") or min(ii.get("width") or 0, ii.get("height") or 0) < 380: continue
+            md = ii.get("extmetadata") or {}; lic = strip((md.get("LicenseShortName") or {}).get("value"))
+            if not FREE.search(lic): continue
+            seen.add(pg["title"])
+            rows.append({"id": eid, "q": q, "file": pg["title"][5:], "license": lic, "artist": strip((md.get("Artist") or {}).get("value"))[:120],
+                         "desc": strip((md.get("ImageDescription") or {}).get("value"))[:400], "cats": strip((md.get("Categories") or {}).get("value"))[:300],
+                         "thumb": ii.get("thumburl"), "page": ii.get("descriptionurl"), "w": ii.get("width"), "h": ii.get("height")})
+        if len(rows) >= 14: break
+    return rows[:14]
+
+
+Q = json.loads((ROOT / "docs/entity-registry/audit/images/people-search.json").read_text(encoding="utf-8"))
+with ThreadPoolExecutor(3) as ex: res = [r for rs in ex.map(one, Q.items()) for r in rs]
+for n, r in enumerate(res): r["n"] = n
+(OUT / "people-candidates.json").write_text(json.dumps(res, ensure_ascii=False, indent=0), encoding="utf-8")
+print(f"::notice::личностей {len(Q)} · с находками {len({r['id'] for r in res})} · снимков {len(res)}", flush=True)

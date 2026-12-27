@@ -67,9 +67,15 @@ if not DRY:
         for r in n.get("relations") or []: add_rel(*r)
 
 ids = list(FIX) if os.environ.get("HEAL") != "1" else sorted({r["id"] for r in vm.d1("SELECT id FROM entities")} | set(FIX))
+ROWS = {}   # карточки читаем пачками по 40: по одной — слишком долго
+for k in range(0, len(ids), 40):
+    q = ",".join("'" + i.replace("'", "''") + "'" for i in ids[k:k + 40])
+    for r in vm.d1(f"SELECT e.id AS eid, e.note, e.source_ref, p.summary, p.biography, p.contribution, p.longform FROM entities e JOIN entity_profiles p ON p.entity_id = e.id WHERE e.id IN ({q})"):
+        ROWS[r.pop("eid")] = r
+print("прочитано карточек:", len(ROWS), flush=True)
 for eid in ids:
-    rows = vm.d1("SELECT e.note, e.source_ref, p.summary, p.biography, p.contribution, p.longform FROM entities e JOIN entity_profiles p ON p.entity_id = e.id WHERE e.id = ?1", (eid,))
-    if not rows: warn(eid, "нет карточки"); continue
+    if eid not in ROWS: warn(eid, "нет карточки"); continue
+    rows = [ROWS[eid]]
     row = rows[0]; new = dict(row)
     for x in FIX.get(eid) or [None]: new = curate.apply(new, x, lambda m: warn(eid, m)); 
     src = next((x["source_ref"] for x in FIX.get(eid, []) if x.get("source_ref")), None)
