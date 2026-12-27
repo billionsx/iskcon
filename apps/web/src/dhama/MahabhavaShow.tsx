@@ -75,6 +75,12 @@ interface Extras {
   proofs?: { at: Anchor; items: Proof[] }[];
   /** прежние цитаты базы, приведённые дословно к изданию библиотеки: примета → текст */
   scripture?: Record<string, string>;
+  /** слова владельца из базы, отредактированные по его просьбе 28.12.2026: начало абзаца → новый текст */
+  words?: Record<string, string>;
+  /** старые снимки — ниже, новые впереди: какая по счёту сцена этого вида куда встаёт */
+  moves?: { t: Scene["t"]; n: number; before: Anchor }[];
+  /** снимок первого экрана на телефоне */
+  hero_tall?: string;
   /** ширина и высота каждого снимка страницы */
   dims?: Record<string, number[]>;
 }
@@ -93,6 +99,8 @@ function build(blocks: Block[]) {
   const xb = blocks.find((b) => b.kind === "extras");
   if (xb?.text) { try { extras = JSON.parse(xb.text) as Extras; } catch { extras = {}; } }
   setDims(extras.dims);
+  const words = Object.entries(extras.words ?? {});
+  if (words.length) blocks = blocks.map((b) => { if (!b.text || b.kind === "extras" || b.text.length > 6000) return b; const t = clean(b.text); const w = words.find(([k]) => t.startsWith(k)); return w ? { ...b, text: w[1] } : b; });
   const yt = [...(extras.youtube ?? [])];
   const filmAfter = (text: string) => {
     for (let k = yt.length - 1; k >= 0; k--) if (yt[k].after !== "__roster__" && text.includes(yt[k].after)) { scenes.push({ t: "youtube", id: yt[k].id }); yt.splice(k, 1); }
@@ -186,6 +194,7 @@ function build(blocks: Block[]) {
       try { const g = JSON.parse(b.text || "[]") as Guest[]; if (g.length) { scenes.push({ t: "guests", guests: g }); stat = g.length; } } catch { /* блок не разобран — сцены нет */ }
     }
   }
+  const old = scenes.slice();   // сцены базы по порядку — по нему старые снимки находят новое место
   for (const x of extras.scenes ?? []) {
     const a = x.before ?? x.after; if (!a) continue;
     const at = scenes.findIndex((s) => s.t === a.t && (!a.has || JSON.stringify(s).includes(a.has)));
@@ -199,6 +208,14 @@ function build(blocks: Block[]) {
   }
   // у каждой ленты своя раскладка: по порядку на странице, без повторов подряд
   let g = 0; for (const s of scenes) if (s.t === "rail" && !s.look) s.look = LOOK_ORDER[g++ % LOOK_ORDER.length];
+  const find = (a: Anchor) => scenes.findIndex((s) => s.t === a.t && (!a.has || JSON.stringify(s).includes(a.has)));
+  for (const m of extras.moves ?? []) {
+    const s = old.filter((y) => y.t === m.t)[m.n]; const from = s ? scenes.indexOf(s) : -1; if (from < 0 || find(m.before) < 0) continue;
+    scenes.splice(from, 1); scenes.splice(find(m.before), 0, s);
+  }
+  // снимок, который стоит в галерее, в хронике не повторяется
+  const shown = new Set((extras.scenes ?? []).flatMap((x) => (x.scene.t === "rail" ? x.scene.images : []))); if (extras.hero_tall) shown.add(extras.hero_tall);
+  for (const s of scenes) if (s.t === "chronicle") s.months = s.months.map((m) => ({ ...m, items: m.items.filter((x) => !shown.has(x.src)) })).filter((m) => m.items.length);
   return { scenes, hero, lead, guests: stat, extras };
 }
 
@@ -254,7 +271,7 @@ function Wave({ s, onOpen }: { s: Extract<Scene, { t: "wave" }>; onOpen?: (id: s
         <div {...at(0)}><div className="mds-eyebrow">{typo(own(s.eyebrow))}</div><p className="mds-wave-intro">{typo(own(s.intro))}</p></div>
         {s.steps.map((x, k) => (
           <div key={k} {...at(k + 1)}>
-            {x.img && <figure className="mds-acharya" style={x.ar ? vars({ "--ar": x.ar[0] / x.ar[1] }) : undefined}><img src={x.img} alt={x.name} loading="lazy" decoding="async" />{x.credit && <figcaption>{x.credit}</figcaption>}</figure>}
+            {x.img && <figure className={"mds-acharya" + (x.ar && x.ar[0] > x.ar[1] ? " wide" : "")} style={x.ar ? vars({ "--ar": x.ar[0] / x.ar[1] }) : undefined}><img src={x.img} alt={x.name} loading="lazy" decoding="async" />{x.credit && <figcaption>{x.credit}</figcaption>}</figure>}
             <div className="mds-acharya-say">
               <span className="mds-gold">{x.verb}</span>
               {x.pre && <small>{typo(x.pre)}</small>}
@@ -370,7 +387,7 @@ function RosterList({ g, onOpen }: { g: RosterGroup; onOpen?: (id: string) => vo
   );
 }
 /** Главы в меню: те же заголовки, только длинные укорочены до сути. */
-const CHAPTER: Record<string, string> = { "Спутники Гауранги Махапрабху вновь проявляются в этом мире": "Спутники Гауранги Махапрабху", "История проявления Махабхава Дхамы": "История проявления", "С 2017 года проявлены более 150 Личностей": "Личности на алтаре" };
+const CHAPTER: Record<string, string> = { "Спутники Гауранги Махапрабху вновь проявляются в этом мире": "Спутники Гауранги Махапрабху", "История проявления Махабхава Дхамы": "История проявления", "С 2017 года проявлено более 150 Личностей": "Личности на алтаре" };
 const STATUS_ORDER: [AltarStatus, string][] = [["altar", "На алтаре"], ["way", "В пути к Дхаме"], ["plan", "В плане"]];
 function Roster({ groups, onOpen }: { groups: RosterGroup[]; onOpen?: (id: string) => void }) {
   const part = (st: AltarStatus) => groups.filter((g) => (g.status ?? "altar") === st);
@@ -599,7 +616,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
       <Menu name={name} root={root} onBack={cover ? undefined : onBack} />
       <section className="mds-hero" data-p="hero">
         <div className="mds-hero-pin">
-          {hero && <Hero wide={hero} tall={HERO_TALL} />}
+          {hero && <Hero wide={hero} tall={extras.hero_tall ?? HERO_TALL} />}
           <div className="mds-hero-veil" aria-hidden />
           <div className="mds-hero-copy">
             {extras.slogan ? <h1 className="mds-hero-logo"><img src="/mahabhava-dhama-logo-white.svg" width={1091} height={1080} alt={`ISKCON ${name}`} /></h1> : <h1>{name}</h1>}

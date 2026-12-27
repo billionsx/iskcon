@@ -81,7 +81,9 @@
 .mds-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 60; }
 .mds-nav-bar { position: relative; z-index: 2; display: flex; align-items: center; height: calc(52px + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) max(10px, calc((100vw - 1180px) / 2)) 0 max(22px, calc((100vw - 1180px) / 2));
   background: rgba(0, 0, 0, 0); transition: background 0.4s var(--mds-ease); }
-.mds-nav.lit .mds-nav-bar { background: rgba(0, 0, 0, 0.86); }
+.mds-nav.lit .mds-nav-bar { background: rgb(0, 0, 0); }   /* шапка сплошная: слова страницы не просвечивают сквозь имя */
+.mds-nav-bar::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 26px; pointer-events: none; opacity: 0; background: linear-gradient(to bottom, rgb(0, 0, 0), rgba(0, 0, 0, 0)); transition: opacity 0.4s var(--mds-ease); }
+.mds-nav.lit:not(.open) .mds-nav-bar::after { opacity: 1; }
 .mds-nav button { border: none; background: none; padding: 0; cursor: pointer; color: var(--mds-ink); font-family: var(--font-display); }
 .mds-nav-back { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -14px; }
 .mds-nav-name { min-height: 44px; margin-right: auto; font-size: 17px; font-weight: 600; letter-spacing: -0.018em; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity 0.3s var(--mds-ease); }
@@ -402,8 +404,8 @@
 .mds-canvas { position: absolute; display: block; pointer-events: none; }
 .mds-steps { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
 /* слова сменяются на одном месте: без сдвига вверх и вниз, старые гаснут раньше, чем проступают новые */
-.mds-step { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transition: opacity 0.26s var(--mds-ease), visibility 0s 0.26s; }
-.mds-step.on { opacity: 1; visibility: visible; transition: opacity 0.6s 0.2s var(--mds-ease), visibility 0s; }
+.mds-step { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transition: opacity 0.18s linear, visibility 0s 0.18s; }
+.mds-step.on { opacity: 1; visibility: visible; transition: opacity 0.5s 0.2s var(--mds-ease), visibility 0s 0.18s; }   /* прежние слова ушли совсем, и только тогда встают новые: на ходу они не накладываются */
 /* стих стоит целиком, свет идёт по его предложениям */
 .mds-lines span { opacity: 0.36; transition: opacity 0.7s var(--mds-ease); } .mds-lines :is(.on, .past), .mds-calm .mds-lines span { opacity: 1; }
 
@@ -449,6 +451,7 @@
 .mds-wave-intro { max-width: 20em; margin: 0; font-family: var(--font-display); font-size: var(--mds-statement); line-height: 1.19; font-weight: 600; letter-spacing: -0.014em; color: var(--mds-ink); text-wrap: balance; }
 .mds-acharya { flex: 0 1 44svh; min-height: 0; margin: 0; display: flex; flex-direction: column; align-items: center; }
 .mds-acharya img { display: block; min-height: 0; flex: 1 1 auto; height: 100%; width: auto; max-width: 78vw; aspect-ratio: var(--ar); object-fit: contain; border-radius: 22px; box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7), 0 0 90px rgba(210, 170, 27, 0.16); }
+.mds-acharya.wide { justify-content: flex-end; } .mds-acharya.wide img { flex: 0 1 auto; width: min(100vw - 2 * var(--mds-gutter), 44svh * var(--ar)); height: auto; max-width: none; }
 .mds-acharya figcaption { margin-top: 8px; font-size: 11px; line-height: 1.3; color: var(--mds-ink-3); }
 .mds-acharya-say { position: relative; flex: 0 0 auto; }
 .mds-acharya-say::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: 40px; background: rgba(0, 0, 0, 0.86); box-shadow: 0 0 34px 26px rgba(0, 0, 0, 0.86); }   /* огни волны не проходят сквозь имя */
@@ -461,6 +464,7 @@
 .mds-acharya-say p { max-width: 24em; margin: 10px auto 0; font-size: 15px; line-height: 1.4; color: rgba(245, 245, 247, 0.86); text-wrap: balance; }
 @media (min-width: 760px) {
   .mds-wave .mds-step:not(:first-child) { flex-direction: row; justify-content: center; gap: clamp(36px, 5vw, 84px); text-align: left; }
+  .mds-acharya.wide { justify-content: center; } .mds-acharya.wide img { width: min(46vw, 66svh * var(--ar)); }
   .mds-acharya { flex: 0 0 auto; height: 66svh; } .mds-acharya img { max-width: 40vw; }
   .mds-acharya-say { flex: 0 1 34em; } .mds-acharya-say b, .mds-acharya-say button, .mds-acharya-say small, .mds-acharya-say p { margin-left: 0; margin-right: 0; text-align: left; }
   .mds-acharya-say small { font-size: 17px; } .mds-acharya-say p { font-size: 19px; margin-top: 16px; }
@@ -534,6 +538,7 @@
 .mds-vision .mds-steps { align-items: start; justify-items: center; }   /* имя и первая строка всегда на одной высоте */
 .mds-vision blockquote { max-width: 28em; margin: 0 auto; font-size: clamp(19px, 2.9vw, 34px); line-height: 1.34; color: var(--mds-ink); text-wrap: balance; }
 .mds-vision blockquote.own { font-family: var(--font-display); font-weight: 600; font-size: clamp(19px, 2.4vw, 30px); line-height: 1.32; letter-spacing: -0.014em; text-wrap: balance; }
+.mds-vision blockquote.long { font-size: clamp(17px, 2.3vw, 27px); line-height: 1.32; }
 @media (min-width: 760px) and (max-height: 1000px) { .mds-vision blockquote { max-width: 32em; font-size: clamp(20px, 3.1svh, 30px); } .mds-vision blockquote.own { font-size: clamp(19px, 2.9svh, 27px); } }
 .mds-vision .mds-src { justify-items: center; }
 .mds-vision .mds-by { margin-top: 16px; }
@@ -582,10 +587,11 @@
 .mds-ribbon-bar i { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--f)); background: var(--mds-ink); transition: transform 0.3s var(--mds-ease); }
 
 /* 4 личности */
-.mds-faces { display: flex; align-items: flex-start; gap: 12px; padding: 0 var(--mds-gutter); max-width: 1180px; margin: 0 auto; } .mds-faces > div { flex: 1 1 0; min-width: 0; display: grid; gap: 28px; }
-.mds-faces figure { margin: 0; } .mds-faces .mds-pic { width: 100%; } .mds-faces .mds-pic img { border-radius: 20px; }
-.mds-faces figcaption { margin-top: 12px; font-size: clamp(16px, 1.7vw, 21px); line-height: 1.24; }
-@media (min-width: 760px) { .mds-faces { gap: 22px; } .mds-faces > div { gap: 40px; } }
+.mds-faces { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 12px; padding: 0 var(--mds-gutter); max-width: 1180px; margin: 0 auto; }
+.mds-faces figure { margin: 0; } .mds-face { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 20px; background: var(--mds-card); }
+.mds-face .mds-pic { width: 100%; height: 100%; } .mds-face .mds-pic img { width: 100%; height: 100%; object-fit: contain; background: none; }
+.mds-faces figcaption { margin-top: 12px; font-size: clamp(16px, 1.6vw, 20px); line-height: 1.24; }
+@media (min-width: 760px) { .mds-faces { grid-template-columns: repeat(4, 1fr); gap: 44px 20px; } }
 
 /* 5 течение */
 .mds-drift { display: flex; align-items: flex-start; gap: 6px; padding: 0 6px; }
@@ -682,3 +688,18 @@
 @media (min-width: 760px) and (max-height: 1000px) { .mds-vision h3 { font-size: clamp(30px, 5.4svh, 52px); } .mds-vision:is(.is-journey, .is-goloka) blockquote { font-size: clamp(18px, 2.7svh, 25px); } }
 @media (max-height: 740px) and (max-width: 759px) { .mds-vision h3 { font-size: 27px; margin-bottom: 6px; } .mds-vision:is(.is-journey, .is-goloka) blockquote { font-size: 17px; } }
 
+/* 15 Божества */
+.mds-deities { display: grid; gap: clamp(64px, 10vw, 120px) clamp(20px, 3vw, 44px); max-width: 1180px; margin: 0 auto; }
+.mds-deities figure { margin: 0; text-align: center; } .mds-deities .mds-pic { width: 100%; }
+.mds-deities figcaption { max-width: 19em; margin: 22px auto 0; padding: 0 var(--mds-gutter); font-size: clamp(22px, 2.3vw, 32px); line-height: 1.2; letter-spacing: -0.02em; }
+@media (min-width: 760px) { .mds-deities { grid-template-columns: 1fr 1fr; padding: 0 clamp(22px, 4vw, 60px); } .mds-deities .mds-pic img { border-radius: 28px; } .mds-deities figcaption { padding: 0; } }
+
+/* 16 такт */
+.mds-rhythm { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .mds-rhythm .mds-pic { width: 100%; } .mds-rhythm .big { grid-column: span 2; }
+@media (min-width: 760px) { .mds-rhythm { grid-template-columns: repeat(6, 1fr); gap: 10px; padding: 0 10px; grid-auto-flow: dense; } .mds-rhythm .big { grid-row: span 2; } }
+
+/* 17 полотна */
+.mds-triptych > div { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 52px); } .mds-triptych .mds-pic { width: 100%; }
+.mds-triptych > div + div .mds-pic { box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.55); }
+@media (min-width: 760px) { .mds-triptych { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 0 4px; } .mds-triptych > div { position: static; } .mds-triptych .mds-pic { box-shadow: none !important; } }
+.mds-calm .mds-triptych > div { position: static; }

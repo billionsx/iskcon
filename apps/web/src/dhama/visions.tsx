@@ -12,7 +12,7 @@ import type { ReactNode } from "react";
 import { say } from "./dasa";
 import { LEAVES, plant, sprig } from "./flora";
 import { drawGoloka, drawJourney } from "./journey";
-import { Canvas, Pin, clamp, glow, smooth, step, type Draw } from "./stage";
+import { Canvas, Pin, clamp, glow, smooth, stamp, step, type Draw } from "./stage";
 import { hotIn, typo } from "./canon";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 
@@ -377,9 +377,63 @@ const drawOne: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
 };
 
-const SCENES = { journey: drawJourney, goloka: drawGoloka, wait: drawWait, hidden: drawHidden, dharma: drawDharma, braid: drawBraid, one: drawOne, tree: drawTree, oceans: drawOceans, drop: drawDrop, garland: drawGarland, name: drawName, hill: drawHill, years: drawYears };
+/* ── светильники: от одного огня загораются остальные, и нить света связывает каждого с тем, от кого он принял огонь ── */
+const flame = () => stamp("flame", 256, (g) => {
+  const drop = (w: number, h: number, y: number) => { g.beginPath(); g.moveTo(128, y - h); g.bezierCurveTo(128 + w * 0.34, y - h * 0.62, 128 + w, y - h * 0.42, 128 + w * 0.86, y - h * 0.16); g.bezierCurveTo(128 + w * 0.66, y + h * 0.05, 128 - w * 0.66, y + h * 0.05, 128 - w * 0.86, y - h * 0.16); g.bezierCurveTo(128 - w, y - h * 0.42, 128 - w * 0.34, y - h * 0.62, 128, y - h); g.fill(); };
+  g.globalCompositeOperation = "lighter";
+  for (let i = 0; i < 20; i++) { const k = i / 19; g.fillStyle = `rgba(255,${Math.round(112 + 122 * k)},${Math.round(18 + 116 * k * k)},${(0.035 + 0.055 * k).toFixed(3)})`; drop(47 - 29 * k, 226 - 82 * k, 238 - 3 * k); }
+  for (let i = 0; i < 8; i++) { const k = i / 7; g.fillStyle = "rgba(255,247,220,0.13)"; drop(16 - 8 * k, 118 - 40 * k, 222); }
+  const b = g.createRadialGradient(128, 226, 0, 128, 226, 30); b.addColorStop(0, "rgba(96,132,255,0.36)"); b.addColorStop(1, "rgba(96,132,255,0)"); g.fillStyle = b; g.fillRect(90, 190, 76, 60);
+});
+const diya = () => stamp("diya", 256, (g) => {
+  const body = g.createLinearGradient(30, 0, 226, 0); body.addColorStop(0, "rgb(64,30,18)"); body.addColorStop(0.32, "rgb(168,92,54)"); body.addColorStop(0.52, "rgb(204,124,74)"); body.addColorStop(0.78, "rgb(128,64,38)"); body.addColorStop(1, "rgb(44,20,12)");
+  g.fillStyle = body; g.beginPath(); g.moveTo(24, 92); g.bezierCurveTo(34, 168, 86, 190, 128, 190); g.bezierCurveTo(170, 190, 222, 168, 232, 92); g.closePath(); g.fill();
+  const dark = g.createLinearGradient(0, 110, 0, 192); dark.addColorStop(0, "rgba(0,0,0,0)"); dark.addColorStop(1, "rgba(0,0,0,0.62)"); g.fillStyle = dark; g.fill();
+  g.fillStyle = "rgb(216,140,88)"; g.beginPath(); g.ellipse(128, 92, 104, 27, 0, 0, TAU); g.fill();
+  const oil = g.createRadialGradient(128, 88, 4, 128, 94, 92); oil.addColorStop(0, "rgb(255,226,146)"); oil.addColorStop(0.35, "rgb(206,132,44)"); oil.addColorStop(1, "rgb(74,34,14)"); g.fillStyle = oil; g.beginPath(); g.ellipse(128, 94, 90, 20, 0, 0, TAU); g.fill();
+});
+interface Lamp { x: number; y: number; s: number; from: number; at: number; f: number }
+let lamps: Lamp[] | null = null;
+function altar() {
+  if (lamps) return lamps;
+  const rnd = seeded(8); const out: Lamp[] = [{ x: 0, y: 0, s: 1, from: -1, at: -1, f: 0 }]; let prev = [0];
+  [4, 6, 9, 12, 15].forEach((n, r) => {
+    const now: number[] = [];
+    for (let i = 0; i < n; i++) {
+      const u = ((i + 0.5) / n) * 2 - 1 + (rnd() - 0.5) * 0.1; const x = u * (0.3 + 0.075 * r), y = -0.12 - r * 0.115 * (1 - 0.045 * r) + u * u * 0.055 + (rnd() - 0.5) * 0.018;
+      const from = prev.reduce((a, b) => (Math.hypot(out[b].x - x, out[b].y - y) < Math.hypot(out[a].x - x, out[a].y - y) ? b : a));
+      now.push(out.length); out.push({ x, y, s: 0.4 * Math.pow(0.8, r) * (0.92 + rnd() * 0.16), from, at: 0.05 + r * 0.155 + Math.abs(u) * 0.05 + rnd() * 0.05, f: rnd() * 10 });
+    }
+    prev = now;
+  });
+  lamps = out; return out;
+}
+const drawLamps: Draw = (g, w, h, p, t) => {
+  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h);
+  const wide = w > 760; const L = altar(); const U = wide ? Math.min(w * 0.62, h * 1.02) : Math.min(w * 1.12, h * 0.72); const cx = w / 2, cy = h * (wide ? 0.6 : 0.52), S0 = U * 0.24; const q = p * 1.12;
+  const X = (l: Lamp) => cx + l.x * U * (wide ? 1.3 : 1.12), Y = (l: Lamp) => cy + l.y * U * 0.92; const lit = (l: Lamp) => (l.from < 0 ? 1 : smooth((q - l.at - 0.09) / 0.07));
+  g.globalCompositeOperation = "lighter"; aura(g, cx, cy - S0 * 0.4, U * (0.5 + 0.35 * p), 0.34 + 0.24 * p); g.save(); g.translate(cx, cy + S0 * 0.34); g.scale(1, 0.24); aura(g, 0, 0, U * 0.52, 0.5); g.restore();
+  // нити света: от огня к огню
+  g.lineCap = "round";
+  for (const l of L) {
+    if (l.from < 0) continue; const k = clamp((q - l.at) / 0.1); if (k <= 0) continue; const a = L[l.from];
+    const x0 = X(a), y0 = Y(a) - a.s * S0 * 0.62, x1 = X(l), y1 = Y(l) - l.s * S0 * 0.5, mx = (x0 + x1) / 2, my = Math.min(y0, y1) - Math.abs(x1 - x0) * 0.16; const at = (e: number): [number, number] => { const i = 1 - e; return [i * i * x0 + 2 * i * e * mx + e * e * x1, i * i * y0 + 2 * i * e * my + e * e * y1]; };
+    g.globalAlpha = (0.5 - 0.3 * lit(l)) * (0.75 + 0.25 * Math.sin(t * 0.9 + l.f)); g.strokeStyle = "rgb(255,214,134)"; g.lineWidth = Math.max(0.7, l.s * S0 * 0.022); g.beginPath(); for (let i = 0; i <= 12 * k; i++) { const [x, y] = at(i / 12); if (i) g.lineTo(x, y); else g.moveTo(x, y); } g.stroke();
+    if (k < 1) { const [x, y] = at(k); light(g, x, y, S0 * 0.13, 0.95); } else { const e = (t * 0.11 + l.f) % 1; const [x, y] = at(e); light(g, x, y, S0 * 0.035, 0.55 * Math.sin(e * Math.PI)); }
+  }
+  // светильники: дальние сначала, ближний — последним
+  for (let i = L.length - 1; i >= 0; i--) {
+    const l = L[i], S = l.s * S0, x = X(l), y = Y(l), on = lit(l); const wide1 = S * 1.02;
+    g.globalCompositeOperation = "source-over"; g.globalAlpha = 0.4 + 0.6 * on; g.drawImage(diya(), x - wide1 / 2, y - wide1 * 0.36, wide1, wide1);
+    if (on <= 0.01) continue; const fl = 1 + 0.045 * Math.sin(t * 7.3 + l.f * 3) + 0.03 * Math.sin(t * 12.7 + l.f) + 0.03 * Math.sin(t * 2.1 + l.f * 5); const sway = 0.05 * Math.sin(t * 1.7 + l.f * 2) + 0.025 * Math.sin(t * 4.9 + l.f);
+    g.globalCompositeOperation = "lighter"; light(g, x, y - S * 0.42, S * 1.35, 0.32 * on); g.globalAlpha = on; g.save(); g.translate(x, y); g.transform(1, 0, sway, 1, 0, 0); const fh = S * 1.06 * fl * on, fw = S * 1.06 * (2 - fl) * (0.55 + 0.45 * on); g.drawImage(flame(), -fw / 2, -fh * 0.95, fw, fh); g.restore();
+  }
+  g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
+};
+
+const SCENES = { journey: drawJourney, goloka: drawGoloka, wait: drawWait, hidden: drawHidden, dharma: drawDharma, braid: drawBraid, one: drawOne, tree: drawTree, oceans: drawOceans, drop: drawDrop, garland: drawGarland, name: drawName, hill: drawHill, years: drawYears, lamps: drawLamps };
 /** Сколько действия проходит на входе: сцена встаёт уже живой, а не пустой. */
-const LEAD: Partial<Record<keyof typeof SCENES, number>> = { wait: 0.42, hidden: 0.42, dharma: 0.2, braid: 0.12, one: 0.1, tree: 0.36, oceans: 0.12, drop: 0.16, garland: 0.1, name: 0.14, hill: 0.24, years: 0.14 };
+const LEAD: Partial<Record<keyof typeof SCENES, number>> = { wait: 0.42, hidden: 0.42, dharma: 0.2, braid: 0.12, one: 0.1, tree: 0.36, oceans: 0.12, drop: 0.16, garland: 0.1, name: 0.14, hill: 0.24, years: 0.14, lamps: 0.16 };
 export type VisionFx = keyof typeof SCENES;
 export interface VisionPart { text: string; sign?: string | null; own?: boolean; key?: string; note?: string; name?: string }   // name — имя места или мира над словами
 
@@ -397,7 +451,7 @@ export function Vision({ fx, parts, legend, chapter, source, lit }: { fx: Vision
             : parts.map((x, k) => (
               <div key={k} {...step(k)}>
                 {x.name && <h3>{typo(x.name)}</h3>}
-                <blockquote className={x.own ? "own" : undefined} style={x.own ? undefined : { ...SCRIPTURE_VOICE, hyphens: "manual" }}>{lit(typo(x.text), hotIn(typo(x.text), x.key))}</blockquote>
+                <blockquote className={x.own ? "own" : x.text.length > 260 ? "long" : undefined} style={x.own ? undefined : { ...SCRIPTURE_VOICE, hyphens: "manual" }}>{lit(typo(x.text), hotIn(typo(x.text), x.key))}</blockquote>
                 {x.sign && (x.own ? <div className="mds-by">{say(x.sign)}</div> : source(x.sign))}
                 {x.note && <p className="mds-vision-note">{typo(x.note)}</p>}
               </div>
