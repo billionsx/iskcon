@@ -405,7 +405,7 @@ function synthDarshan(row: { id: number; date: string; temple_name: string; deit
   const ts = dateTs || Date.parse((row.created_at || "").replace(" ", "T") + "Z") || 0;
   if (!ts) return null;
   const dateIso = dateTs ? `${row.date}T12:00:00.000Z` : new Date(ts).toISOString();
-  const deities = (row.deities || "").trim();
+  const deities = (row.deities || "").trim().replace(/Джайа/g, "Джая");   // «Джая» — как во всей библиотеке
   const temple = (row.temple_name || "").trim();
   const text = [deities, "Ежедневный даршан", temple].filter(Boolean).join("\n\n");
   return {
