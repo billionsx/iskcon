@@ -22,7 +22,7 @@ export interface Guest { who: string; when: string; items: GuestItem[] }
 const HOME = "Mahābhāva Dhāma";
 const say = (s?: string | null) => typo(canon(s));
 
-function PlayGlyph() {
+export function PlayGlyph() {
   return <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden><path d="M7 4.5v15l13-7.5z" fill="currentColor" /></svg>;
 }
 

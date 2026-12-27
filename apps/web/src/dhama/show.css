@@ -242,7 +242,7 @@
 @media (prefers-reduced-motion: reduce) {
   .mds-reveal { opacity: 1; transform: none; filter: none; transition: none; }
   .mds-words span, .mds-path li { opacity: 1; }
-  .mds-hero-img { transform: none; animation: none; } .mds-hero h1, .mds-hero-lead, .mds-hero .mds-eyebrow { animation: none; } .mds-cue { animation: none; }
+  .mds-hero-img { transform: none; animation: none; } .mds-hero h1, .mds-hero-slogan, .mds-hero-lead, .mds-hero .mds-eyebrow { animation: none; } .mds-cue { animation: none; }
 }
 
 /* подпись к личности на кадре ленты */
@@ -289,6 +289,50 @@
 .mds-visitors ul { list-style: none; margin: 14px 0 0; padding: 0; }
 .mds-visitors li { padding: 6px 0; font-size: var(--mds-body); line-height: 1.3; font-weight: 500; color: var(--mds-ink); }
 
+
+/* ── слоган: имя храма — строкой, слово «Беспрецедентно» — во всю ширину кадра ── */
+.mds-hero h1.mds-hero-name { margin-top: 12px; font-size: clamp(24px, 5.4vw, 52px); line-height: 1.1; font-weight: 600; letter-spacing: -0.018em; }
+.mds-hero-slogan { margin: 6px calc(-1 * var(--mds-gutter) + 14px) 0; font-family: var(--font-display); font-size: clamp(38px, 11.2vw, 148px); line-height: 1.04; font-weight: 700; letter-spacing: -0.045em; white-space: nowrap; color: var(--mds-ink);
+  text-shadow: 0 2px 40px rgba(0,0,0,0.45); animation: mds-rise 1.2s 0.22s var(--mds-ease) both; }
+.mds-hero-slogan + .mds-hero-lead { margin-top: 18px; }
+
+/* ── слово даса из канала и @mahabhava: прямой шрифт, а не курсив писаний ── */
+.mds-by { margin-top: clamp(20px, 3vw, 32px); font-size: var(--text-subhead); line-height: 1.45; font-weight: 500; color: var(--mds-ink-2); }
+.mds-quote.mds-own blockquote { font-family: var(--font-display); font-style: normal; font-weight: 600; line-height: 1.22; letter-spacing: -0.014em; }
+.mds-quote.mds-own blockquote.long { font-size: clamp(22px, 3.4vw, 32px); line-height: 1.32; }
+.mds-quote.mds-big { max-width: 1024px; }
+.mds-quote.mds-big blockquote { font-size: var(--mds-headline); line-height: 1.12; text-wrap: balance; }
+
+/* волна: подготовил · начал · проявил */
+.mds-wave ol { list-style: none; display: grid; gap: clamp(28px, 5vw, 48px); margin: clamp(36px, 5vw, 64px) 0 0; padding: 0; }
+.mds-wave li { padding-top: clamp(20px, 2.4vw, 28px); border-top: 1px solid var(--mds-line); }
+.mds-wave li > span { display: inline-block; font-family: var(--font-display); font-size: clamp(32px, 4.2vw, 46px); line-height: 1.12; font-weight: 700; letter-spacing: -0.024em; }
+.mds-wave li > b, .mds-wave li > button { display: block; margin: 10px 0 0; padding: 0; border: none; background: none; text-align: left; font-family: var(--font-text); font-size: var(--mds-intro); line-height: 1.32; font-weight: 600; letter-spacing: -0.008em; color: var(--mds-ink); text-wrap: balance; }
+.mds-wave li > button { min-height: 44px; cursor: pointer; transition: color 0.2s var(--mds-ease); }
+@media (hover: hover) { .mds-wave li > button:hover { color: var(--mds-gold-a); } }
+.mds-wave li p { margin: 8px 0 0; font-size: var(--mds-body); line-height: 1.42; color: var(--mds-ink-2); text-wrap: pretty; }
+.mds-wave-close { margin: clamp(56px, 8vw, 104px) 0 0; font-family: var(--font-display); font-size: var(--mds-headline); line-height: 1.08; font-weight: 700; letter-spacing: -0.022em; color: var(--mds-ink); text-wrap: balance; }
+@media (min-width: 760px) { .mds-wave ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ролик с рассказом */
+.mds-clip { display: grid; gap: clamp(28px, 5vw, 72px); max-width: 1024px; margin: 0 auto; }
+.mds-clip-pic { position: relative; width: 100%; aspect-ratio: 9 / 14; padding: 0; border: none; cursor: pointer; overflow: hidden; border-radius: clamp(20px, 2.6vw, 30px); background: var(--mds-card); }
+.mds-clip-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mds-clip-pic:active .mds-film-play { transform: scale(0.92); }
+.mds-clip-say h3 { margin: 12px 0 0; font-family: var(--font-display); font-size: var(--mds-statement); line-height: 1.14; font-weight: 700; letter-spacing: -0.018em; color: var(--mds-ink); text-wrap: balance; }
+.mds-clip-say h3 + .mds-text { margin-top: 1.1em; }
+@media (min-width: 760px) { .mds-clip { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); align-items: center; } }
+
+/* дорога странствующего храма */
+.mds-road { list-style: none; display: grid; gap: 44px; margin: clamp(36px, 5vw, 64px) 0 0; padding: 0; }
+.mds-road button { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; border: none; cursor: pointer; overflow: hidden; border-radius: clamp(20px, 2.6vw, 30px); background: var(--mds-card); }
+.mds-road img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--mds-ease); }
+@media (hover: hover) { .mds-road button:hover img { transform: scale(1.03); } }
+.mds-road h3 { margin: 18px 0 0; font-family: var(--font-display); font-size: clamp(22px, 2.6vw, 28px); line-height: 1.16; font-weight: 700; letter-spacing: -0.016em; color: var(--mds-ink); }
+.mds-road-when { margin-top: 4px; font-size: var(--text-subhead); line-height: 1.4; font-weight: 500; color: var(--mds-gold-a); }
+.mds-road p { margin: 10px 0 0; font-size: var(--mds-body); line-height: 1.42; color: var(--mds-ink-2); text-wrap: pretty; }
+.mds-road .mds-tile-time { left: 14px; bottom: 14px; }
+@media (min-width: 760px) { .mds-road { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
 
 /* ── строки гостей, хроники и ленты: имя, день, лента кадров от края до края ── */
 .mds-rows { margin: 0; }

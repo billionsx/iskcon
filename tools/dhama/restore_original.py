@@ -21,7 +21,7 @@ for c in x["captions"]:
     for h in hit:
         vm.d1("UPDATE content_blocks SET text = ? WHERE slug = ? AND ord = ?", (c["caption"], SLUG, h["ord"])); n += 1
 print(f"::notice::подписей к фотографиям проставлено: {n} из {len(x['captions'])}")
-KEYS = ("eyebrow", "visitors", "roster", "youtube", "titles", "statement", "altar", "essay_link")
+KEYS = ("eyebrow", "visitors", "roster", "youtube", "titles", "statement", "altar", "essay_link", "slogan", "scenes")
 payload = json.dumps({k: x[k] for k in KEYS if x.get(k)}, ensure_ascii=False)
 vm.d1("DELETE FROM content_blocks WHERE slug = ? AND ord = ?", (SLUG, ORD))
 vm.d1("INSERT INTO content_blocks (slug, ord, kind, text, image) VALUES (?,?,?,?,?)", (SLUG, ORD, "extras", payload, None))
