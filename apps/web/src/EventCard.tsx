@@ -36,6 +36,18 @@ export const TYPE_LABEL: Record<CalType, string> = {
   ekadasi: "Экадаши", parana: "Парана", festival: "Праздник",
   appearance: "Явление", disappearance: "Уход", other: "Событие",
 };
+/* 27.12.2026: у всего, что не пост, не праздник и не день святого, стояло безликое «Событие» — и у махадвадаши
+ * (а это пост), и у месяцев Чатурмасьи, и у вех жизни Шрилы Прабхупады. Слово берём из самого названия. */
+export function typeLabel(e: { type: CalType; title: string }): string {
+  if (e.type !== "other") return TYPE_LABEL[e.type];
+  const t = e.title.toLowerCase();
+  if (t.includes("махадвадаши")) return "Махадвадаши";
+  if (t.includes("чатурмась")) return "Чатурмасья";
+  if (t.includes("врат") || t.includes("панчак")) return "Обет";
+  if (t.includes("прабхупад") || t.includes("исккон")) return "Памятная дата";
+  if (t.includes("пудж")) return "Поклонение";
+  return TYPE_LABEL.other;
+}
 export const TYPE_WORD: Record<CalType, string> = {
   ekadasi: "пост", parana: "парана", festival: "праздник",
   appearance: "явление", disappearance: "уход", other: "событие",
@@ -180,7 +192,7 @@ function EventRow({ e, brief, parana, first, today, picked, onOpenEntity, innerR
   const isBirth = e.type === "appearance" || e.type === "disappearance";
   const lilaLabel = brief?.lila ? LILA_L[brief.lila] : null;
   const rowTitle = isBirth ? (brief?.name || e.title.replace(/^(Уход|Явление)\s+/u, "")) : e.title;
-  const rowSub = isBirth && lilaLabel ? `${TYPE_LABEL[e.type]} \u203A ${lilaLabel}` : TYPE_LABEL[e.type];
+  const rowSub = isBirth && lilaLabel ? `${TYPE_LABEL[e.type]} \u203A ${lilaLabel}` : typeLabel(e);
   const rowStyle: React.CSSProperties = {
     position: "relative",
     display: "flex", alignItems: "center", gap: 12, padding: "13px 15px",
@@ -250,7 +262,7 @@ function EventFeedCard({ e, brief, parana, onOpenEntity }: {
         <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
           <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden style={{ color: GOLD }}><path d="M9 4h6l-1 6 4 4H6l4-4-1-6Z M12 14v6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round" /></svg>
           <span className="t-kicker2" style={{ color: GOLD }}>Закреплено · Сегодня</span>
-          <span style={{ fontFamily: "var(--font-text)", fontSize: "var(--text-caption2)", fontWeight: 600, color: "var(--color-label-3)" }}>· {TYPE_LABEL[e.type]}</span>
+          <span style={{ fontFamily: "var(--font-text)", fontSize: "var(--text-caption2)", fontWeight: 600, color: "var(--color-label-3)" }}>· {typeLabel(e)}</span>
         </div>
 
         <h3 style={{ margin: "11px 0 0", fontFamily: "var(--font-display)", fontSize: "var(--text-title2)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.2, color: "var(--color-label)", textWrap: "balance" }}>{e.title}</h3>
