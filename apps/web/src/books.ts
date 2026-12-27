@@ -359,7 +359,7 @@ export const BOOKS: Record<string, BookData> = {
     covers: [
       "/covers/owk-001.jpg?v=opt1",
     ],
-    chips: ["5 глав", "беседы Прабхупады", "XX век"],
+    chips: ["5 глав", "беседы Шрилы Прабхупады", "XX век"],
     hierarchical: false,
     uniformTitle: true,
     prose: true,
@@ -420,7 +420,7 @@ export const BOOKS: Record<string, BookData> = {
     covers: [
       "/covers/bbd-001.jpg?v=opt1",
     ],
-    chips: ["5 глав", "лекции Прабхупады", "XX век"],
+    chips: ["5 глав", "лекции Шрилы Прабхупады", "XX век"],
     hierarchical: false,
     uniformTitle: true,
     prose: true,

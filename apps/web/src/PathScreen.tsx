@@ -80,7 +80,7 @@ export default function PathScreen({ onBack, onOpen }: { onBack: () => void; onO
       </div>
 
       {/* Рекомендованное чтение — тизер, механизм живёт в /progress */}
-      <div style={label}>Чтение Прабхупады</div>
+      <div style={label}>Чтение книг Шрилы Прабхупады</div>
       <button type="button" onClick={() => onOpen("/progress")}
         style={{ display: "block", width: "100%", textAlign: "left", border: "none", cursor: "pointer", background: CARD, borderRadius: 14, padding: "14px 16px", WebkitTapHighlightColor: "transparent" }}>
         <span style={{ display: "block", fontFamily: FONT, fontSize: "var(--text-callout)", fontWeight: 600, color: INK }}>Системное чтение: Гита → Бхагаватам → Чайтанья-чаритамрита</span>

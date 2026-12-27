@@ -115,7 +115,7 @@ export default function MyProgressScreen({ onBack, onOpen }: { onBack: () => voi
             <div style={{ minWidth: 0, flex: 1 }}>
               <div className="t-kicker2" style={{ fontFamily: FT, color: GOLD }}>Системное чтение</div>
               <div style={{ marginTop: 4, fontFamily: FD, fontSize: "var(--text-title3)", fontWeight: 800, letterSpacing: "-0.02em", color: L1, lineHeight: 1.15 }}>
-                {planErr ? "Прабхупада" : `${fmt(corpusRead)} из ${fmt(corpusTotal || 25016)}`}
+                {planErr ? "Книги Шрилы Прабхупады" : `${fmt(corpusRead)} из ${fmt(corpusTotal || 25016)}`}
               </div>
               <div style={{ marginTop: 2, fontFamily: FT, fontSize: "var(--text-footnote)", lineHeight: 1.4, color: L2 }}>
                 {plan ? (corpusRead > 0 ? `Сейчас: ${plan.workName}` : "Стих за стихом: БГ → ШБ → ЧЧ") : "стихов прочитано"}

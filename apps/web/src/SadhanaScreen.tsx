@@ -229,7 +229,7 @@ function DayEditor({ day, initial, goal, onClose, onSaved }: { day: string; init
         </div>
         <p style={{ margin: "3px 0 16px", fontFamily: FT, fontSize: "var(--text-caption)", color: L3 }}>Круги берутся из счётчика и здесь не меняются.</p>
 
-        <label style={lbl}>Чтение Прабхупады</label>
+        <label style={lbl}>Чтение книг Шрилы Прабхупады</label>
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
           <button type="button" onClick={() => setRead((v) => Math.max(0, v - 15))} disabled={read <= 0} style={{ ...sheetBtn, opacity: read <= 0 ? 0.5 : 1 }}>−15</button>
           <span style={{ flex: 1, textAlign: "center", fontFamily: FD, fontSize: "var(--text-body)", fontWeight: 800, color: read > 0 ? L1 : L3 }}>{read > 0 ? fmtMin(read) : "—"}</span>
@@ -466,7 +466,7 @@ export default function SadhanaScreen({ onBack, onOpenPath }: { onBack: () => vo
                 <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                   <span style={{ flexShrink: 0, width: 38, height: 38, borderRadius: 11, display: "grid", placeItems: "center", background: `color-mix(in srgb, ${GOLD} 14%, transparent)`, color: GOLD }}><Book /></span>
                   <span style={{ minWidth: 0, flex: 1 }}>
-                    <span style={{ display: "block", fontFamily: FT, fontSize: "var(--text-subhead)", color: L1 }}>Чтение Прабхупады</span>
+                    <span style={{ display: "block", fontFamily: FT, fontSize: "var(--text-subhead)", color: L1 }}>Чтение книг Шрилы Прабхупады</span>
                     <span style={{ display: "block", marginTop: 1, fontFamily: FD, fontSize: "var(--text-callout)", fontWeight: 800, color: readMin > 0 ? L1 : L3 }}>{readMin > 0 ? fmtMin(readMin) : "—"}</span>
                   </span>
                   <span style={{ display: "inline-flex", gap: 6, flexShrink: 0 }}>
