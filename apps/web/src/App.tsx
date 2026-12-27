@@ -1590,7 +1590,23 @@ const RESERVED: readonly string[] = [
      *   /iskcon/education /iskcon/structure /iskcon/documents /iskcon/links
      * Было: вкладка держалась в sessionStorage, адрес не менялся — разделом
      * нельзя было поделиться. Экран без адреса — как будто его нет. */
-    if (seg0 === "iskcon") { setTab("iskcon"); return; }
+    /* 27.12.2026 · ЗКН-Н025 ещё раз: адрес центра переехал с /center/<имя> на /iskcon/centers/<имя>, а разбор
+     * ждал прежний — прямая ссылка на центр открывала общий каталог. Ресторан каталога открывается своей карточкой. */
+    if (seg0 === "iskcon") {
+      const parts = clean.split("/");        // ["", "iskcon", "centers", <slug>, "edit"?]
+      const cslug = parts[3] ?? "";
+      if (parts[2] === "centers" && cslug) {
+        if (parts[4] === "edit") setOpenCenterEdit(cslug);
+        else if (parts[4] === "schedule") setOpenCenterSchedule(cslug);
+        else if (parts[4] === "deities") setOpenCenterDeities(cslug);
+        else if (parts[4] === "events") setOpenCenterEvents(cslug);
+        else if (parts[4] === "photos") setOpenCenterPhotos(cslug);
+        else setOpenCenter(cslug);
+        return;
+      }
+      if (parts[2] === "restaurants" && cslug) { try { sessionStorage.setItem("open-place", cslug); } catch { /* noop */ } }
+      setTab("iskcon"); return;
+    }
 
     /* ЗКН-Н023 — КНИГА В КОРНЕ ПО ПОЛНОМУ ИМЕНИ.
      *
