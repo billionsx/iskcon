@@ -61,7 +61,7 @@ def one(item):
     return rows[:14]
 
 
-Q = json.loads((ROOT / "docs/entity-registry/audit/images/people-search.json").read_text(encoding="utf-8"))
+Q = json.loads((ROOT / f"docs/entity-registry/audit/images/{os.environ.get('LIST') or 'people-search'}.json").read_text(encoding="utf-8"))
 K, OF = map(int, (os.environ.get("SHARD") or "0/1").split("/"))   # доля списка: несколько прогонов рядом
 items = [x for j, x in enumerate(Q.items()) if j % OF == K]
 res, t0 = [], time.time()

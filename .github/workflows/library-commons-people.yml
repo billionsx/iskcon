@@ -4,6 +4,8 @@ name: library-commons-people (личности без образа — поис�
 
 on:
   workflow_dispatch:
+    inputs:
+      list: { description: "Файл запросов", type: string, default: "people-search" }
 
 permissions:
   contents: write
@@ -22,6 +24,7 @@ jobs:
       - name: Поиск
         env:
           PYTHONUNBUFFERED: "1"
+          LIST: ${{ inputs.list }}
           SHARD: ${{ matrix.shard }}/6
           GH_TOKEN: ${{ github.token }}
         run: python tools/library/commons_people.py && gh release upload d1-mirror out/people-candidates-${{ matrix.shard }}.json --clobber
