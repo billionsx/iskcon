@@ -1,0 +1,15 @@
+name: dhama-shade
+# Снимки сцен презентации (Земля, вода, корона, холм, капля) до публикации. Ничего не выкладывает.
+on: { workflow_dispatch: { inputs: { only: { description: "сцены через запятую", required: false, default: "" } } } }
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    container: { image: "mcr.microsoft.com/playwright:v1.57.0-noble", options: "--ipc=host" }
+    steps:
+      - uses: actions/checkout@v4
+      - env: { ONLY: "${{ inputs.only }}" }
+        run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && (npm i playwright@1.57.0 esbuild@0.25.0 2>&1 | tail -2) && cp "$GITHUB_WORKSPACE/tools/dhama/shade_shots.mjs" . && timeout 400 node shade_shots.mjs "$GITHUB_WORKSPACE" "$ONLY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: shade, path: /tmp/pw/shots, retention-days: 3, if-no-files-found: ignore }
