@@ -379,7 +379,7 @@ export const BOOKS: Record<string, BookData> = {
     covers: [
       "/covers/rv-001.jpg?v=opt1",
     ],
-    chips: ["8 глав", "по «Бхагавад-гите»", "5 000+ лет"],
+    chips: ["8 глав", "по «Бхагавад-гите»", "XX век"],
     hierarchical: false,
     prose: true,
   },
@@ -399,7 +399,7 @@ export const BOOKS: Record<string, BookData> = {
     covers: [
       "/covers/pop-001.jpg?v=opt1",
     ],
-    chips: ["11 глав", "по «Бхагавад-гите»", "5 000+ лет"],
+    chips: ["11 глав", "по «Бхагавад-гите»", "XX век"],
     hierarchical: false,
     uniformTitle: true,
     prose: true,
@@ -441,7 +441,7 @@ export const BOOKS: Record<string, BookData> = {
     covers: [
       "/covers/poy-001.jpg?v=opt1",
     ],
-    chips: ["8 глав", "по «Бхагавад-гите»", "5 000+ лет"],
+    chips: ["8 глав", "по «Бхагавад-гите»", "XX век"],
     hierarchical: false,
     uniformTitle: true,
     prose: true,
@@ -462,7 +462,7 @@ export const BOOKS: Record<string, BookData> = {
     covers: [
       "/covers/sc-001.jpg?v=opt1",
     ],
-    chips: ["23 главы", "по «Шримад-Бхагаватам»", "5 000+ лет"],
+    chips: ["23 главы", "по «Шримад-Бхагаватам»", "XX век"],
     hierarchical: false,
     uniformTitle: true,
     prose: true,
@@ -483,7 +483,7 @@ export const BOOKS: Record<string, BookData> = {
     covers: [
       "/covers/tqk-001.jpg?v=opt1",
     ],
-    chips: ["24 главы", "по «Шримад-Бхагаватам»", "5 000+ лет"],
+    chips: ["24 главы", "по «Шримад-Бхагаватам»", "XX век"],
     hierarchical: false,
     uniformTitle: true,
     prose: true,
@@ -504,7 +504,7 @@ export const BOOKS: Record<string, BookData> = {
     covers: [
       "/covers/lob-001.jpg?v=opt1",
     ],
-    chips: ["48 текстов", "по «Бхагаватам»", "5 000+ лет"],
+    chips: ["48 текстов", "по «Бхагаватам»", "XX век"],
     hierarchical: false,
     uniformTitle: true,
     prose: true,
