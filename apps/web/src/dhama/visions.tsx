@@ -356,7 +356,7 @@ const drawOne: Draw = (g, w, h, p, t) => {
     const k = smooth((p * 1.5 - l.b * 0.42) / 0.42); const x = l.x * c - l.z * s, z = l.x * s + l.z * c; const X1 = cx + x * R, Y1 = cy + (l.y * 0.98 + z * 0.12) * R;
     const X0 = l.sx * w + Math.sin(t * 0.4 + l.b * 20) * 9, Y0 = l.sy * h * 0.72 + Math.cos(t * 0.33 + l.b * 30) * 9; const X = X0 + (X1 - X0) * k, Y = Y0 + (Y1 - Y0) * k - Math.sin(k * Math.PI) * h * 0.05;
     const dep = k < 0.9 ? 0.75 : 0.28 + 0.72 * clamp((z + 1) / 1.7); const sz = R * (0.034 + 0.016 * l.b) * (0.75 + 0.35 * dep); const a = l.b * 6 + t * 0.2 * (1 - k) + k * Math.atan2(l.y, x);
-    const mix = clamp(warm * 0.9 + l.b * 0.25); g.globalAlpha = dep * (0.62 + 0.38 * k); g.fillStyle = `rgb(${(120 + 132 * mix) | 0},${(168 + 44 * mix) | 0},${(104 + 6 * mix) | 0})`;
+    const mix = clamp(warm * 0.9 + l.b * 0.25); g.globalAlpha = dep * (0.62 + 0.38 * k) * (k > 0.9 ? 1 : clamp(Y / (h * 0.1))); g.fillStyle = `rgb(${(120 + 132 * mix) | 0},${(168 + 44 * mix) | 0},${(104 + 6 * mix) | 0})`;
     const co = Math.cos(a) * sz, si = Math.sin(a) * sz; g.beginPath(); g.moveTo(X - co, Y - si); g.quadraticCurveTo(X - si * 0.75, Y + co * 0.75, X + co, Y + si); g.quadraticCurveTo(X + si * 0.75, Y - co * 0.75, X - co, Y - si); g.fill();
   }
   if (wind > 0) thread(g, Math.max(1.7, R * 0.012), coil(true));
