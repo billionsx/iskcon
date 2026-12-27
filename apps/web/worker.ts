@@ -3542,6 +3542,7 @@ export default {
       const coreOf = (n: string | null) => (n ?? "").replace(/^(Шри Шримати |Шри Шри |Шримати |Шрила |Господь |Шри )/, "").trim();
       const runEntities = async (etype: string, lim: number, needleArg?: string): Promise<{ results: ERow[] }> => {
         const needle = needleArg ?? needle0;
+        if (needle.length < 2) return { results: [] };   // «зззззз» сворачивается в одну букву — по ней не ищем
         const { results } = await env.DB.prepare(
           `SELECT e.id AS id, e.type AS type,
              (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='ru' AND n.kind='canonical' LIMIT 1) AS name_ru,
@@ -3577,7 +3578,7 @@ export default {
       const [people0, places, scriptures, tirthas] = await Promise.all([runEntities("personality", 30), runEntities("place", 20), runEntities("scripture", 12), tirthasP]);
       /* 27.12.2026 · ОПЕЧАТКА В ИМЕНИ. «прабупада», «бхактвинода», «нитянанда» не находили никого: имя ищется
        * точным вхождением. Если личностей нет — пробуем то же слово с одной поправкой: придыхание (бх, дх, тх…),
-       * пропущенная гласная или «ь», лишняя буква. Берём поправку, которой отвечает больше всего имён. */
+       * пропущенная гласная или «ь» (вычёркивание буквы не пробуем: «адвата» превращалось в «авата»). Берём поправку, которой отвечает больше всего имён. */
       let people = people0;
       if (!people0.results.length && !places.results.length && needle.length >= 5 && needle.length <= 24) {
         const vars = new Set<string>();
@@ -3585,7 +3586,6 @@ export default {
           const prev = needle[i - 1] ?? "";
           if ("бдгткпчж".includes(prev) && needle[i] !== "х") vars.add(needle.slice(0, i) + "х" + needle.slice(i));
           for (const ch of "аиуья") if (i > 0 && i < needle.length) vars.add(needle.slice(0, i) + ch + needle.slice(i));
-          if (i < needle.length && needle.length > 5) vars.add(needle.slice(0, i) + needle.slice(i + 1));
         }
         const list = [...vars].filter((v) => v !== needle).slice(0, 90);
         if (list.length) {
