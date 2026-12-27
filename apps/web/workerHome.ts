@@ -45,6 +45,14 @@ function shownAddress(r: RawPlace): string {
   return r.address_ru || r.address || "";
 }
 
+/* 27.12.2026: в справочнике Мурманск, Москва и Петербург стояли в «Азии», а Красноярск и Петропавловск-Камчатский —
+ * в «Европе»: страна разрезана случайно. Вкладки частей света нужны, чтобы найти страну, поэтому страна целиком
+ * лежит в одной вкладке: Россия — в Европе, Киргизия и Таджикистан — в Азии. */
+const WHOLE_COUNTRY_CONTINENT: Record<string, string> = { russia: "Европа", ukraine: "Европа", belarus: "Европа", kyrgyzstan: "Азия", tajikistan: "Азия" };
+function shownContinent(r: RawPlace): string {
+  return WHOLE_COUNTRY_CONTINENT[String(r.country || "").toLowerCase()] || r.continent || "Другое";
+}
+
 function normPlace(r: RawPlace): PlaceItem {
   let cats: string[] = [];
   if (Array.isArray(r.categories)) cats = r.categories;
@@ -54,7 +62,7 @@ function normPlace(r: RawPlace): PlaceItem {
     id: r.id, kind, name: r.name || "", nameRu: r.name_ru || r.name || "", category: catRu(kind, cats),
     address: r.address || "", addressRu: shownAddress(r), city: r.city || "", cityRu: r.city_ru || r.city || "",
     state: r.state || "", stateRu: r.state_ru || r.state || "",
-    country: r.country || "", countryRu: ruCountry(r.country || ""), continent: r.continent || "Другое",
+    country: r.country || "", countryRu: ruCountry(r.country || ""), continent: shownContinent(r),
     lat: r.lat ?? null, lng: r.lng ?? null,
     phone: r.phone || "", email: r.email || "", website: r.website || "", source: r.source || "",
   };
