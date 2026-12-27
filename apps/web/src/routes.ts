@@ -225,6 +225,13 @@ export const LEGACY: Array<[RegExp, (m: RegExpMatchArray) => string]> = [
   [/^\/books?\/([a-z0-9-]+)((?:\/.*)?)$/, (m) => "/" + m[1] + (m[2] || "")],
   [/^\/bhajan\/(.+)$/, (m) => "/bhajans/" + m[1]],
   [/^\/kirtan\/(.+)$/, (m) => "/kirtans/" + m[1]],
+  // единственное число без хвоста: /kirtan, /bhajan, /book, /center, /recipes — раньше открывали случайный раздел
+  [/^\/kirtan$/, () => "/kirtans"],
+  [/^\/bhajan$/, () => "/bhajans"],
+  [/^\/book$/, () => "/books"],
+  [/^\/center$/, () => "/iskcon/centers"],
+  [/^\/recipes?$/, () => "/prasad/recipes"],
+  [/^\/lectures?$/, () => "/katha"],
   [/^\/prasadam\/recipe\/(.+)$/, (m) => "/prasad/" + m[1]],
   [/^\/prasad\/recipe\/(.+)$/, (m) => "/prasad/" + m[1]],
   [/^\/prasadam(\/.*)?$/, (m) => "/prasad" + (m[1] || "")],

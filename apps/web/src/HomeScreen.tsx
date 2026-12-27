@@ -501,7 +501,7 @@ function IskconPresentation({ onChange, onOpenBook, onOpenEntity, onDonate, onBo
       {/* HERO */}
       <div id="hsec-about" style={{ paddingTop: 20 }} />
       <MaskMark src="/iskcon.svg" size={50} color={GOLD} />
-      <h1 style={{ margin: "16px 0 0", fontFamily: "var(--font-display)", fontSize: "clamp(27px, 7.8vw, 32px)", fontWeight: 800, letterSpacing: TR_HERO, lineHeight: 1.06, color: "var(--color-label)" }}>
+      <h1 style={{ margin: "16px 0 0", fontFamily: "var(--font-display)", fontSize: "clamp(27px, 7.8vw, 32px)", fontWeight: 800, letterSpacing: TR_HERO, wordSpacing: "0.14em", lineHeight: 1.06, color: "var(--color-label)" }}>
         Служение.<br />Преданность. Любовь.
       </h1>
       <Para mt={12}>Великая духовная традиция, существующая более 5000 лет, была возрождена и зарегистрирована святым Шрилой Прабхупадой 13 июля 1966 года. Это Всемирное Движение Харе Кришна, ИСККОН, предсказанное ведическими писаниями и развиваемое веками линией духовных учителей, — беспрецедентная волна Гауранга Лилы: деяний Господа Кришны, который в эпоху ссор, вражды и лицемерия, Кали-югу, нисходит как Гауранга Махапрабху, чтобы даровать миру святое имя. Его главная миссия — помочь каждой душе восстановить её вечную любовную связь с Богом.</Para>
