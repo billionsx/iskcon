@@ -86,8 +86,8 @@ export function stamp(key: string, size: number, make: (g: CanvasRenderingContex
 /* ── волна: поле огней, которое поднимается от ряби до гребня ── */
 const RAMP = Array.from({ length: 24 }, (_, i) => {
   const k = i / 23; const mix = (a: number, b: number, x: number) => Math.round(a + (b - a) * x);
-  const [r, gr, b] = k < 0.6 ? [mix(110, 240, k / 0.6), mix(84, 204, k / 0.6), mix(30, 104, k / 0.6)] : [mix(240, 255, (k - 0.6) / 0.4), mix(204, 247, (k - 0.6) / 0.4), mix(104, 222, (k - 0.6) / 0.4)];
-  return `rgba(${r},${gr},${b},${(0.16 + 0.84 * k).toFixed(3)})`;
+  const [r, gr, b] = k < 0.6 ? [mix(172, 240, k / 0.6), mix(136, 204, k / 0.6), mix(62, 104, k / 0.6)] : [mix(240, 255, (k - 0.6) / 0.4), mix(204, 247, (k - 0.6) / 0.4), mix(104, 222, (k - 0.6) / 0.4)];
+  return `rgba(${r},${gr},${b},${(0.34 + 0.66 * k).toFixed(3)})`;
 });
 const drawWave: Draw = (g, w, h, p, t) => {
   g.clearRect(0, 0, w, h);

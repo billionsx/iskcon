@@ -442,7 +442,7 @@
 /* волна: подготовил · начал · проявил */
 .mds-canvas-wave { inset: 0; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(to bottom, transparent 24%, rgb(0, 0, 0) 58%); mask-image: linear-gradient(to bottom, transparent 24%, rgb(0, 0, 0) 58%); }
 .mds-wave .mds-steps { position: absolute; inset: calc(env(safe-area-inset-top, 0px) + 60px) 0 calc(env(safe-area-inset-bottom, 0px) + 18px); padding: 0 var(--mds-gutter); }
-.mds-wave.mds-pin { margin-top: -12svh; }   /* верх волны пуст: она начинается под последними словами предыдущей сцены, без чёрного промежутка */
+.mds-wave.mds-pin { margin-top: -30svh; }   /* верх волны пуст: она начинается под последними словами предыдущей сцены, без чёрного промежутка */
 .mds-calm .mds-wave.mds-pin { margin-top: clamp(40px, 8vw, 120px); }
 .mds-wave .mds-step:first-child { justify-content: center; }
 .mds-wave .mds-step { display: flex; flex-direction: column; align-items: center; gap: clamp(14px, 2.2svh, 24px); min-height: 0; text-align: center; }
