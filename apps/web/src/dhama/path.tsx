@@ -29,18 +29,18 @@ export const STAGES: Stage[] = [
   { name: "āsakti", ru: "глубокая привязанность", vine: "«выходит за оболочки вселенной и пересекает реку Вираджу»", at: "Мадхья 19.153",
     text: "«Когда пробуждается вкус, возникает глубокая привязанность, а из этой привязанности в сердце прорастает семя любви к Кришне».", key: "в сердце прорастает семя любви к Кришне", sign: M + "23, стих 12" },
   { name: "bhāva", ru: "«подобно солнечному лучу любви к Кришне»", vine: "«находит прибежище под сенью древа желаний лотосных стоп Кришны»", at: "Мадхья 19.154",
-    text: "«…в поведении человека проявляются следующие девять признаков:", signs: ["всепрощение", "нежелание попусту тратить время", "отрешенность от мира", "отсутствие гордыни", "надежда", "устремленность", "вкус к повторению святого имени Господа", "привязанность к описанию трансцендентных качеств Господа", "влечение к тем местам, где пребывает Господь»"], sign: M + "23, стихи 5, 18–19" },
+    text: "«…в поведении человека проявляются следующие девять признаков:", signs: ["всепрощение", "нежелание попусту тратить время", "отрешенность от мира", "отсутствие гордыни", "надежда", "устремленность", "вкус к повторению святого имени Господа", "привязанность к описанию трансцендентных качеств Господа", "влечение к тем местам, где пребывает Господь»"], sign: M + "23, стихи 5 и 18–19" },
   { name: "prema", ru: "любовь к Богу", vine: "«лиана разрастается и приносит плод любви к Кришне»", at: "Мадхья 19.155",
     text: "«Человек, действительно достигший высокого уровня и находящий блаженство в святом имени своего возлюбленного Господа, с радостью и восторгом громко поет святое имя. При этом он смеется, плачет, не находит себе места и восклицает, как безумный, не заботясь о том, что подумают люди».", key: "он смеется, плачет, не находит себе места и восклицает, как безумный", sign: M + "23, стих 41" },
-  { name: "sneha", ru: "нежное чувство", vine: "«вкус любви к Богу усиливается по мере ее развития»", at: "Мадхья 23.44",
+  { name: "sneha", ru: "нежность", vine: "«вкус любви к Богу усиливается по мере ее развития»", at: "Мадхья 23.44",
     text: "«Когда сердце любящего тает от нежных чувств к объекту его любви, такое проявление премы называется снехой. Признаком снехи является то, что любящий не может провести без объекта своей любви даже мгновения».", key: "не может провести без объекта своей любви даже мгновения", sign: M + "19, стих 178" + BY },
   { name: "māna", ru: "любовное негодование", vine: "«вкус любви к Богу усиливается по мере ее развития»", at: "Мадхья 23.44",
     text: "«…если веселые сердечные беседы вызывают у влюбленного все новые и новые сладостные ощущения, но он пускается на хитрости, чтобы скрыть свои чувства, это называется мана».", key: "пускается на хитрости, чтобы скрыть свои чувства", sign: M + "2, стих 66" + BY },
-  { name: "praṇaya", ru: "близость", vine: "«вкус любви к Богу усиливается по мере ее развития»", at: "Мадхья 23.44",
+  { name: "praṇaya", ru: "любовь", vine: "«вкус любви к Богу усиливается по мере ее развития»", at: "Мадхья 23.44",
     text: "«…если кто-то из влюбленных достоин почитания, но избегает его, такая любовь называется праная».", key: "достоин почитания, но избегает его", sign: M + "2, стих 66" + BY },
   { name: "rāga", ru: "привязанность", vine: "«вкус любви к Богу усиливается по мере ее развития»", at: "Мадхья 23.44",
     text: "«Стадия, на которой нежные чувства к любимому превращают горе в счастье, называется рагой, привязанностью. Тот, кто обладает такой привязанностью к Кришне, готов пожертвовать ради Него собственной жизнью».", key: "превращают горе в счастье", sign: M + "19, стих 178" + BY },
-  { name: "anurāga", ru: "глубокая привязанность", vine: "«вкус любви к Богу усиливается по мере ее развития»", at: "Мадхья 23.44",
+  { name: "anurāga", ru: "следствие привязанности", vine: "«вкус любви к Богу усиливается по мере ее развития»", at: "Мадхья 23.44",
     text: "«…даже насладившись обществом своего возлюбленного, преданный не чувствует полного удовлетворения. В таком состоянии он видит Господа по-разному».", key: "не чувствует полного удовлетворения", sign: M + "6, стих 13" + BY },
   { name: "mahābhāva", ru: "высшее проявление экстатической любви", vine: "", at: "",
     text: "«Проявлять махабхаву способна только Радхарани, однако позднее, когда явился Шри Кришна Чайтанья, чтобы Самому испытать любовь, переживаемую Радхарани, Он тоже проявил все признаки махабхавы».", sign: "«Нектар преданности», глава 28" },
@@ -60,7 +60,7 @@ let foliage: Leaf[] | null = null;
 function leafage() {
   if (foliage) return foliage;
   const rnd = seeded(163); foliage = [];
-  for (let y = 0.05, i = 0; y < 5; y += 0.036 + rnd() * 0.014, i++) foliage.push({ y, side: i % 2 ? 1 : -1, size: 0.7 + rnd() * 0.55, tilt: rnd() - 0.5, tone: rnd(), twin: rnd() });
+  for (let y = 0.05, i = 0; y < 5; y += 0.025 + rnd() * 0.012, i++) foliage.push({ y, side: i % 2 ? 1 : -1, size: 0.7 + rnd() * 0.55, tilt: rnd() - 0.5, tone: rnd(), twin: rnd() });
   return foliage;
 }
 const spark = (g: CanvasRenderingContext2D, x: number, y: number, r: number, a: number) => { if (a <= 0.01 || r <= 0) return; g.globalAlpha = a > 1 ? 1 : a; g.drawImage(glow(), x - r, y - r, r * 2, r * 2); };
@@ -70,8 +70,9 @@ const drawPath: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h);
   const still = t === 0 && p === 1; const q = still ? 9.4 : p * SPAN; const wide = w >= 900;
   const flood = still ? 0 : smooth((q - LIGHT + 0.8) / 0.8); const tip = reach(q);
-  const u = Math.min(h, w * 1.9); const ox = wide ? w * 0.27 : w / 2; const top = h * (wide ? 0.3 : 0.27) + (wide ? h * 0.2 : h * 0.09) * (1 - smooth((q - 2) / 2.2));
-  const foot = wide ? h * 1.1 : h * 0.66;   // ниже — слова
+  const u = Math.min(h, w * 1.9); const ox = wide ? w * 0.27 : w / 2; const signs = wide ? 0 : smooth((q - 6.7) / 0.5) * (1 - smooth((q - 7.9) / 0.5));   // девять признаков бхавы занимают пол-экрана: лиана уступает им место
+  const top = h * (wide ? 0.3 : 0.27 - 0.045 * signs) + (wide ? h * 0.2 : h * 0.09) * (1 - smooth((q - 2) / 2.2));
+  const foot = wide ? h * 1.1 : h * (0.66 - 0.2 * signs);   // ниже — слова
   const A = Math.min(u * 0.1, w * 0.2); const Y = (y: number) => top + (tip - y) * u;
   const bend = (y: number) => { const k = clamp(y / 0.35); return ox + A * k * (0.62 * Math.sin(y * 6.2) + 0.5 * Math.sin(y * 2.7 + 0.8)) + Math.sin(t * 0.45 + y * 3) * u * 0.004; };
   const low = Math.max(0, tip - (foot - top) / u - 0.1);
@@ -93,11 +94,11 @@ const drawPath: Draw = (g, w, h, p, t) => {
   }
 
   /* сорняки: поднимаются рядом с ростком и на ступени очищения исчезают */
-  const weed = smooth((q - 2.1) / 0.7) * (1 - smooth((q - 3.25) / 0.55)); const fall = smooth((q - 3.25) / 0.55);
+  const weed = smooth((q - 1.9) / 0.7) * (1 - smooth((q - 3.5) / 0.45)); const fall = smooth((q - 3.4) / 0.5);
   if (weed > 0.01) {
     const rnd = seeded(9); g.lineCap = "round"; g.strokeStyle = "rgb(128,92,104)"; g.fillStyle = "rgb(112,80,96)";
     for (let i = 0; i < 9; i++) {
-      const side = i % 2 ? 1 : -1; const x0 = ox + side * u * (0.035 + 0.02 * i + rnd() * 0.015); const len = u * (0.08 + rnd() * 0.1) * smooth((q - 2.1) / 0.9); const lean = side * (0.2 + rnd() * 0.5) + fall * side * 1.1; const y0 = Y(0) + fall * u * 0.05;
+      const side = i % 2 ? 1 : -1; const x0 = ox + side * u * (0.035 + 0.02 * i + rnd() * 0.015); const len = u * (0.08 + rnd() * 0.1) * smooth((q - 1.9) / 0.9); const lean = side * (0.2 + rnd() * 0.5) + fall * side * 1.1; const y0 = Y(0) + fall * u * 0.05;
       g.globalAlpha = weed * 0.85; g.lineWidth = Math.max(1.1, u * 0.0032); g.beginPath(); g.moveTo(x0, y0);
       const x1 = x0 + Math.sin(lean) * len, y1 = y0 - Math.cos(lean) * len; g.quadraticCurveTo(x0 - side * len * 0.2, y0 - len * 0.5, x1, y1); g.stroke();
       for (let j = 1; j < 4; j++) { const k = j / 4; const lx = x0 + (x1 - x0) * k, ly = y0 + (y1 - y0) * k; const s = len * 0.11; g.beginPath(); g.moveTo(lx, ly); g.lineTo(lx + (j % 2 ? s : -s) * 1.7, ly - s * 0.9); g.lineTo(lx + (j % 2 ? s : -s) * 0.4, ly - s * 1.2); g.fill(); }
@@ -138,7 +139,7 @@ const drawPath: Draw = (g, w, h, p, t) => {
     const bx = x + cx * L * 0.16, by = y + sy * L * 0.16; const ex = bx + cx * L, ey = by + sy * L + L * 0.12; const nx = -sy * L * 0.34, ny = cx * L * 0.34;
     g.beginPath(); g.moveTo(x, y); g.lineTo(bx, by); g.bezierCurveTo(bx + nx * 1.5, by + ny * 1.5, ex - cx * L * 0.35 + nx, ey - sy * L * 0.35 + ny, ex, ey); g.bezierCurveTo(ex - cx * L * 0.35 - nx, ey - sy * L * 0.35 - ny, bx - nx * 1.5, by - ny * 1.5, bx, by); g.fill();
     if (L > 9) { g.strokeStyle = flood > 0.5 ? "rgba(96,62,10,0.5)" : "rgba(214,232,150,0.42)"; g.lineWidth = 0.8; g.beginPath(); g.moveTo(bx, by); g.lineTo(bx + (ex - bx) * 0.86, by + (ey - by) * 0.86); g.stroke(); }
-    if (i % 3 === 1 && q > 6.7) {   // бутон раскрывается на ступени бхавы
+    if (i % 4 === 1 && q > 6.7) {   // бутон раскрывается на ступени бхавы
       const b = bloom(f.y, 6.75) * clamp(d / 0.14); if (b > 0.01) {
         const fx = x - f.side * u * 0.03, fy = y - u * 0.012, r = u * 0.019 * f.size * b; g.strokeStyle = "rgb(120,150,70)"; g.lineWidth = 1; g.globalAlpha = b; g.beginPath(); g.moveTo(x, y); g.lineTo(fx, fy); g.stroke();
         g.fillStyle = mix([255, 246, 224], [255, 252, 240], flood);
@@ -170,7 +171,8 @@ const drawPath: Draw = (g, w, h, p, t) => {
 
   /* внизу лиана тает под словами */
   g.globalAlpha = 1;
-  if (!wide) { g.globalCompositeOperation = "destination-out"; const f = g.createLinearGradient(0, h * 0.44, 0, foot); f.addColorStop(0, "rgba(0,0,0,0)"); f.addColorStop(1, "rgba(0,0,0,1)"); g.fillStyle = f; g.fillRect(0, h * 0.44, w, h); }
+  if (!wide) { g.globalCompositeOperation = "destination-out"; const f = g.createLinearGradient(0, foot - h * 0.2, 0, foot); f.addColorStop(0, "rgba(0,0,0,0)"); f.addColorStop(1, "rgba(0,0,0,1)"); g.fillStyle = f; g.fillRect(0, foot - h * 0.2, w, h); }
+  if (flood > 0) { g.globalCompositeOperation = "destination-out"; g.globalAlpha = smooth((flood - 0.35) / 0.65); g.fillStyle = "rgb(0,0,0)"; g.fillRect(0, 0, w, h); g.globalAlpha = 1; }   // у махабхавы лиана вся становится светом
 
   /* сияние: искра у семени, лучи на ступени бхавы, а у махабхавы — весь экран */
   g.globalCompositeOperation = "destination-over"; const cx = tip > 0.2 ? bend(tip) * (1 - flood) + (wide ? w * 0.42 : w / 2) * flood : ox; const cy = top + (h * 0.44 - top) * flood;
@@ -198,7 +200,7 @@ export function BhaktiPath({ source, lit }: { source: (sign: string) => ReactNod
             <b style={verse}>{x.name}</b>
             <strong>{typo(x.ru)}</strong>
             <blockquote style={verse}>{x.signs ? typo(x.text) : lit(typo(x.text), x.key && typo(x.key))}</blockquote>
-            {x.signs && <ul style={verse}>{x.signs.map((y) => <li key={y}>{typo(y)}</li>)}</ul>}
+            {x.signs && <ul style={verse}>{x.signs.map((y, j) => <li key={y} style={{ "--i": j } as Record<string, number>}>{typo(y)}{j < x.signs!.length - 1 ? ", " : ""}</li>)}</ul>}
             {source(x.sign)}
           </li>
         );

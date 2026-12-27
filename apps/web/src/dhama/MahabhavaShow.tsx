@@ -10,6 +10,7 @@
  * --p (0…1), всё остальное считает CSS (show.css). Перерисовок React на прокрутке нет.
  */
 import { clock, liteFallback, ratioOf, setDims, sharp } from "./lite";
+import { say } from "./dasa";
 import { canon as clean, own, paras, typo } from "./canon";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import "./show.css";
@@ -213,13 +214,15 @@ const vars = (o: Record<string, string | number>) => o as unknown as CSSProperti
 function Words({ text }: { text: string }) {
   const blocks = paras(text).map((p) => typo(p).split(/ +/));   // только обычный пробел: неразрывный держит предлог при слове
   const n = blocks.reduce((a, w) => a + w.length, 0); let i = 0;
-  return <div className="mds-words" data-p style={vars({ "--n": n })}>{blocks.map((w, b) => <p key={b}>{w.map((x) => { const k = i++; return <span key={k} style={vars({ "--i": k })}>{x}{" "}</span>; })}</p>)}</div>;
+  return <div className="mds-words" data-p style={vars({ "--n": n })}>{blocks.map((w, b) => <p key={b}>{w.map((x) => { const k = i++; return <span key={k} style={vars({ "--i": k })}>{say(x)}{" "}</span>; })}</p>)}</div>;
 }
+
+const INSTAGRAM = "https://www.instagram.com/";
 
 /** Короткая мысль проявляется по словам, длинная — спокойными абзацами. */
 function Lead({ text }: { text: string }) {
   if (text.length <= 420) return <Words text={text} />;
-  return <>{paras(text).map((p, i) => <p key={i} className="mds-lead mds-reveal">{typo(p)}</p>)}</>;
+  return <>{paras(text).map((p, i) => <p key={i} className="mds-lead mds-reveal">{say(typo(p))}</p>)}</>;
 }
 
 /** Фильм: обложка и кнопка; плеер подгружается только по нажатию. */
@@ -281,7 +284,7 @@ function Prophecy({ s }: { s: Extract<Scene, { t: "prophecy" }> }) {
       </Pin>
       <section className="mds-scene"><div className="mds-col" style={{ maxWidth: 1024 }}>
         <Words text={own(s.close)} />
-        <div className="mds-by mds-reveal">{s.sign}</div>
+        <div className="mds-by mds-reveal">{say(s.sign)}</div>
       </div></section>
     </>
   );
@@ -313,8 +316,8 @@ function Clip({ s }: { s: Extract<Scene, { t: "clip" }> }) {
       <div className="mds-clip-say mds-reveal" style={vars({ "--d": "120ms" })}>
         {s.eyebrow && <div className="mds-eyebrow">{s.eyebrow}</div>}
         <h3>{title}</h3>
-        {s.paras.map((p, k) => <p key={k} className="mds-text">{typo(own(p))}</p>)}
-        <div className="mds-by">{s.sign}</div>
+        {s.paras.map((p, k) => <p key={k} className="mds-text">{say(typo(own(p)))}</p>)}
+        <div className="mds-by">{say(s.sign)}</div>
       </div>
       {open && <FilmViewer frames={[{ kind: "video", src: s.src, poster: s.poster, title, sub: s.eyebrow }]} start={0} onClose={() => setOpen(false)} />}
     </div>
@@ -327,7 +330,7 @@ function Road({ s }: { s: Extract<Scene, { t: "road" }> }) {
   const frames: Frame[] = s.stops.map((x) => ({ kind: x.kind, src: x.src, poster: x.poster, title: `${x.place}, ${x.when.toLocaleLowerCase("ru")}`, sub: typo(own(x.text)) }));
   return (
     <div className="mds-guests">
-      <h2 className="mds-headline mds-reveal">{typo(s.title)}</h2>
+      <h2 className="mds-headline mds-reveal">{say(typo(s.title))}</h2>
       <ul className="mds-road">{s.stops.map((x, k) => (
         <li key={k} className="mds-reveal" style={vars({ "--d": `${k * 120}ms` })}>
           <button type="button" aria-label={`${x.kind === "video" ? "Смотреть" : "Открыть фото"}: ${x.place}, ${x.when}`} onClick={() => setOpen(k)} style={vars({ "--ar": ratioOf(x.poster ?? x.src, 9 / 16) })}>
@@ -391,7 +394,7 @@ function Sign({ text, gloss }: { text: string; gloss?: Proof["gloss"] }) {
         if (/^(?:перевод|наш перевод|комментарий|объяснение)/i.test(x)) return <small key={i}>{typo(x.slice(0, 1).toLocaleUpperCase("ru") + x.slice(1))}</small>;
         const [y, by] = x.split(/,? (?=(?:комментарий|объяснение) )/); const m = y.match(/^(«[^»]+»|[^,«]+?)(?:,? (?=«)|, )([\s\S]+)$/);
         const place = m && m[2].split(", ").map((q) => (/^\d+$/.test(q) ? `стих ${q}` : q));
-        return <span key={i}><cite>{typo(m ? m[1] : y)}</cite>{place && <i>{place.map((q, k) => <span key={k}>{typo(q)}</span>)}</i>}{by && <small>{typo(by.slice(0, 1).toLocaleUpperCase("ru") + by.slice(1))}</small>}</span>;
+        return <span key={i}><cite>{say(typo(m ? m[1] : y))}</cite>{place && <i>{place.map((q, k) => <span key={k}>{typo(q)}</span>)}</i>}{by && <small>{typo(by.slice(0, 1).toLocaleUpperCase("ru") + by.slice(1))}</small>}</span>;
       })}</figcaption>
     </>
   );
@@ -539,7 +542,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         break;
       case "chapter":
         out.push(<section key={i} className="mds-scene" data-ch={typo(CHAPTER[s.title] ?? s.title)}><div className="mds-col" style={{ maxWidth: 1024 }}>
-          <h2 className="mds-headline mds-reveal">{typo(s.title)}</h2>
+          <h2 className="mds-headline mds-reveal">{say(typo(s.title))}</h2>
           {s.lead && <Lead text={s.lead} />}
         </div></section>);
         break;
@@ -554,16 +557,16 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
       case "youtube": out.push(<section key={i} className="mds-scene"><Film id={s.id} /></section>); break;
       case "roster": out.push(<section key={i} className={"mds-scene" + (scenes[i - 1]?.t === "quote" ? "" : " mds-tight")}><Roster groups={s.groups} onOpen={onOpen} /></section>); break;
       case "figure": out.push(<section key={i} className={cls} ><figure className={"mds-figure" + (ratioOf(s.src) > 1.2 ? " wide" : "")} data-p style={vars({ "--ar": ratioOf(s.src) })}><Pic src={s.src} alt={s.cap ?? ""} sizes="(min-width: 760px) 90vw, 100vw" />{s.cap && <figcaption>{typo(s.cap)}</figcaption>}</figure></section>); break;
-      case "text": out.push(<section key={i} className={cls}><div className="mds-col mds-reveal">{s.paras.map((p, k) => <p key={k} className="mds-text">{typo(p)}</p>)}</div></section>); break;
+      case "text": out.push(<section key={i} className={cls}><div className="mds-col mds-reveal">{s.paras.map((p, k) => <p key={k} className="mds-text">{say(typo(p))}</p>)}</div></section>); break;
       case "mile": out.push(<section key={i} className={cls}><div className="mds-col mds-mile mds-reveal" style={{ maxWidth: 1024 }}><b className="mds-gold">{s.year}</b>{(() => {
         const m = s.text.match(/^([\s\S]{20,220}?[а-яёa-z0-9»)][.!?])\s+([\s\S]+)$/)   /* точка после «Е.С.» фразу не заканчивает */;
-        return m ? <div><p>{typo(m[1])}</p><p className="mds-text">{typo(m[2])}</p></div> : <p>{typo(s.text)}</p>;
+        return m ? <div><p>{say(typo(m[1]))}</p><p className="mds-text">{say(typo(m[2]))}</p></div> : <p>{say(typo(s.text))}</p>;
       })()}</div></section>); break;
       case "quote":
         if (s.fx === "union") { out.push(<Union key={i} text={s.text} sign={s.sign} />); break; }
         if (s.fx === "names" && extras.roster) out.push(<section key={`${i}r`} className="mds-scene mds-tight"><River names={extras.roster.filter((g) => (g.status ?? "altar") === "altar").flatMap((g) => g.items.map((x) => x.name))} /></section>);
         out.push(<section key={i} className="mds-scene"><figure className={"mds-quote mds-reveal" + (s.own ? " mds-own" : "") + (s.big ? " mds-big" : "")}>
-          <blockquote className={s.text.length > 260 ? "long" : undefined}>{typo(s.text)}</blockquote>
+          <blockquote className={s.text.length > 260 ? "long" : undefined}>{say(typo(s.text))}</blockquote>
           {s.sign && <Sign text={s.sign} />}
         </figure></section>);
         break;
@@ -591,7 +594,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
       </div></section>); break;
       case "instagram": out.push(<section key={i} className="mds-scene" data-ch="Instagram"><div className="mds-guests">
         <div className="mds-eyebrow mds-reveal">Instagram</div>
-        <h2 className="mds-headline mds-reveal">@mahabhava</h2>
+        <h2 className="mds-headline mds-reveal"><a href={INSTAGRAM + "mahabhava"} target="_blank" rel="noopener noreferrer">@mahabhava</a></h2>
         <FeedGrid items={s.feed.flatMap((x) => x.items)} />
       </div></section>); break;
       case "chronicle": out.push(<section key={i} className="mds-scene" data-ch="Хроника Дхамы"><div className="mds-guests">
@@ -622,6 +625,12 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
       </section>
       <main className="mds-main">
         {out}
+        <section className="mds-scene" aria-label="Instagram"><div className="mds-col" style={{ maxWidth: 1024 }}>
+          <div className="mds-eyebrow mds-reveal">Instagram</div>
+          <ul className="mds-links">{["mahabhava", "gaurangers", "billions.x"].map((x, k) => (
+            <li key={x} className="mds-reveal" style={vars({ "--d": `${k * 90}ms` })}><a href={INSTAGRAM + x} target="_blank" rel="noopener noreferrer"><span>@{x}</span><Chevron dir="right" /></a></li>
+          ))}</ul>
+        </div></section>
         {cover && (
           <section className="mds-scene mds-outro">
             <div className="mds-eyebrow mds-reveal">Mahābhāva Dhāma</div>

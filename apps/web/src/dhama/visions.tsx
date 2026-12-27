@@ -9,6 +9,7 @@
  * нет холста или движение уменьшено — слова и ссылка на месте.
  */
 import type { ReactNode } from "react";
+import { say } from "./dasa";
 import { Canvas, Pin, clamp, glow, smooth, step, type Draw } from "./stage";
 import { typo } from "./canon";
 import { SCRIPTURE_VOICE } from "../ui/voice";
@@ -381,7 +382,7 @@ export function Vision({ fx, parts, legend, chapter, source, lit }: { fx: Vision
             : parts.map((x, k) => (
               <div key={k} {...step(k)}>
                 <blockquote className={x.own ? "own" : undefined} style={x.own ? undefined : { ...SCRIPTURE_VOICE, hyphens: "manual" }}>{lit(typo(x.text), x.key && typo(x.key))}</blockquote>
-                {x.sign && (x.own ? <div className="mds-by">{x.sign}</div> : source(x.sign))}
+                {x.sign && (x.own ? <div className="mds-by">{say(x.sign)}</div> : source(x.sign))}
                 {x.note && <p className="mds-vision-note">{typo(x.note)}</p>}
               </div>
             ))}

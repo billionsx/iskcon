@@ -18,8 +18,8 @@ for name, body in re.findall(r'\{ name: "([^"]+)"(.*?)\n(?=  \{ name|\];)', src,
     vine, at = re.search(r'vine: "([^"]*)", at: "([^"]*)"', body).groups()
     if vine: need(vine, ["ЧЧ " + at])
     text = re.search(r'text: "([^"]+)"', body).group(1); sign = re.search(r'sign: (.+?) \},?$', body.strip(), re.S).group(1)
-    m = re.search(r'M \+ "(\d+), стих\w* ([\d–, ]+)"', sign)
-    if m: refs = [f"ЧЧ Мадхья {m[1]}.{v.replace('–', '-')}" for v in m[2].split(", ")]
+    m = re.search(r'M \+ "(\d+), стих\w* ([\d–, и]+)"', sign)
+    if m: refs = [f"ЧЧ Мадхья {m[1]}.{v.replace('–', '-')}" for v in re.split(r", | и ", m[2])]
     elif "Бхагаватам" in sign: refs = ["ШБ " + re.search(r"[\d.]+", sign)[0]]
     else: refs = ["НП 28.54"]
     need(text, refs)
