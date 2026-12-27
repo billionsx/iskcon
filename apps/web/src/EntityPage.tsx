@@ -1257,15 +1257,22 @@ export default function EntityPage({ id, onBack, onOpen, onNavigate, onOpenColle
     : { on: false, label: "", go: () => {} };
 
   // тождество Гауранга Лила ↔ Кришна Лила одной строкой (для ВКЛ)
-  const idRel = [
-    ...(data?.out ?? []).map((r) => ({ r, dir: "out" as const })),
-    ...(data?.in ?? []).map((r) => ({ r, dir: "in" as const })),
-  ].find((x) => x.r.relation === "gauranga-lila-identity" && x.r.id);
+  const idRels = (() => {
+    const pick = (l: RelItem[] | undefined, dir: "out" | "in") =>
+      (l ?? []).filter((r) => r.relation === "gauranga-lila-identity" && r.id).map((r) => ({ r, dir }));
+    const out = pick(data?.out, "out");
+    return (out.length ? out : pick(data?.in, "in")).slice(0, 3);
+  })();
   // Тождество без источника читается выдумкой (основатель, 26.12.2026: «откуда ты это взял?»).
   // Источник называем только там, где пара найдена в самом тексте, — с номером стиха.
-  const idVerse = idRel ? GGD_VERSE[idRel.dir === "out" ? `${id}>${idRel.r.id}` : `${idRel.r.id}>${id}`] : undefined;
-  const identity = idRel ? (idRel.dir === "out" ? `В Кришна Лиле — ${idRel.r.name_ru || idRel.r.id}` : `В Гауранга Лиле — ${idRel.r.name_ru || idRel.r.id}`)
-    + (idVerse ? ` · Гаура-ганоддеша-дипика, ${idVerse}` : "") : null;
+  // 27.12.2026: стих может назвать двоих (ГГД 93: Харидас Тхакур — Брахма вместе с Прахладой) — называем всех.
+  const identity = (() => {
+    if (!idRels.length) return null;
+    const who = idRels.map(({ r }) => r.name_ru || r.id);
+    const verses = [...new Set(idRels.map(({ r, dir }) => GGD_VERSE[dir === "out" ? `${id}>${r.id}` : `${r.id}>${id}`]).filter(Boolean))];
+    return `${idRels[0].dir === "out" ? "В Кришна Лиле" : "В Гауранга Лиле"} — ${who.length > 1 ? `${who.slice(0, -1).join(", ")} и ${who[who.length - 1]}` : who[0]}`
+      + (verses.length ? ` · Гаура-ганоддеша-дипика, ${verses.join(", ")}` : "");
+  })();
   // Классификация для ВКЛ: авторитетная «надпись» (eyebrow) + вторичные чипы без дублей.
   const { eyebrow, heroChips } = (() => {
     const cats = data?.categories ?? [];
