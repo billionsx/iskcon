@@ -596,7 +596,18 @@ function ogFor(url: URL): OG {
   // стало общим (аудит 24.12.2026, В2).
   const bookKey = segs[0] === "book" ? segs[1] : segs[0] ? bookWork(segs[0]) : null;
   const b = bookKey ? BOOKS[bookKey] : undefined;
-  if (b) return { title: bookShareTitle(b), description: b.description, image: origin + bookShareImage(b), url: pageUrl };
+  if (b) {
+    // 27.12.2026: ссылка на стих или главу называлась как вся книга. Теперь в имени — само место:
+    // «Шримад-Бхагаватам 10.31.1», «Шри Чайтанья-чаритамрита, Мадхья 8.57».
+    const rest = (segs[0] === "book" ? segs.slice(2) : segs.slice(1)).map((x) => x.toLowerCase());
+    const LILA: Record<string, string> = { adi: "Ади", madhya: "Мадхья", antya: "Антья" };
+    const part = rest[0] && LILA[rest[0]] ? LILA[rest.shift() as string] : "";
+    const nums = rest.filter((x) => /^\d{1,3}(-\d{1,3})?$/.test(x)).slice(0, 3);
+    const ref = nums.length === rest.length && nums.length ? nums.join(".") : "";
+    const place = [part, ref].filter(Boolean).join(" ");
+    const title = place ? bookShareTitle(b).replace(". " + OG_BRAND, `${part ? "," : ""} ${place}. ${OG_BRAND}`) : bookShareTitle(b);
+    return { title, description: b.description, image: origin + bookShareImage(b), url: pageUrl };
+  }
   // Главная и страница Дхамы — презентация Mahābhāva Dhāma (главная с 25.12.2026): своё имя,
   // своя строка и кадр алтаря, а не общая подпись приложения.
   if (segs.length === 0 || (segs.length === 1 && segs[0] === "mahabhava")) {
@@ -619,7 +630,7 @@ function ogFor(url: URL): OG {
 function ogTagsHtml(o: OG): string {
   return [
     `<meta property="og:type" content="website">`,
-    `<meta property="og:site_name" content="ISKCON ONE LOVE">`,
+    `<meta property="og:site_name" content="Mahābhāva Dhāma">`,
     `<meta property="og:locale" content="ru_RU">`,
     `<meta property="og:title" content="${esc(o.title)}">`,
     `<meta property="og:description" content="${esc(o.description)}">`,
