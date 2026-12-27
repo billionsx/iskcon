@@ -3382,12 +3382,12 @@ export interface MatchResult {
 /* 27.12.2026: подбор считал каждое слово кладовой обязательным. С рисом и мунг-далом кичри выходил «18%» —
  * не хватало картофеля, моркови, горошка И цветной капусты, хотя в рецепте «овощи по желанию»; сладкий рис
  * требовал «Басмати» при отмеченном «Рис», лимонад — лимон И лайм, сахар И гур. Теперь взаимозаменяемое —
- * одна позиция: любой рис, лимон или лайм, сахар или гур, гхи или сливочное масло; «овощи» и «фрукты»
+ * одна позиция: любой рис, лимон или лайм, сахар или гур (гхи можно перетопить из сливочного масла); «овощи» и «фрукты»
  * в составе закрываются любым овощем или фруктом из кладовой. */
-const ALT_GROUPS: string[][] = [["rice", "basmati"], ["lemon", "lime"], ["sugar", "jaggery"], ["ghee", "butter"]];
+const ALT_GROUPS: string[][] = [["rice", "basmati"], ["lemon", "lime"], ["sugar", "jaggery"]];
 const VEG_KEYS = new Set(["potato", "cauliflower", "peas", "spinach", "carrot", "cabbage", "eggplant", "okra", "bellpepper"]);
 const FRUIT_KEYS = new Set(["banana", "mango", "apple"]);
-const ALT_LABEL: Record<string, string> = { rice: "Рис", lemon: "Лимон или лайм", sugar: "Сахар или гур", ghee: "Гхи" };
+const ALT_LABEL: Record<string, string> = { rice: "Рис", lemon: "Лимон или лайм", sugar: "Сахар или гур" };
 
 function pantrySlots(r: Recipe): { keys: string[]; label?: string }[] {
   const items = r.ingredients.map((i) => i.item.toLowerCase());
@@ -3400,6 +3400,8 @@ function pantrySlots(r: Recipe): { keys: string[]; label?: string }[] {
     if (used.has(k)) continue;
     if (anyVeg && VEG_KEYS.has(k)) { take([...VEG_KEYS], "Овощи"); continue; }
     if (anyFruit && FRUIT_KEYS.has(k)) { take([...FRUIT_KEYS], "Фрукты"); continue; }
+    // из сливочного масла гхи перетопить можно, обратно — нет: масло закрывает гхи, но не наоборот
+    if (k === "ghee") { used.add("ghee"); slots.push({ keys: ["ghee", "butter"], label: "Гхи" }); continue; }
     const g = ALT_GROUPS.find((x) => x.includes(k));
     if (g) { take(g, ALT_LABEL[g[0]]); continue; }
     take([k]);
