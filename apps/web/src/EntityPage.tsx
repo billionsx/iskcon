@@ -665,6 +665,12 @@ function LongformArticle({ sections, onOpen, onNavigate, onSub, onTab }: { secti
           {[...(s.quote ? [s.quote] : []), ...(s.quotes ?? [])].map((q, qi) => (
             <QuoteBlock key={qi} q={q} onOpen={onOpen} onNavigate={onNavigate} />
           ))}
+          {/* раздел, который и обещает связи, без самих связей был пустой строкой */}
+          {s.h === "Связи в лиле" && (s.see ?? []).length > 0 && (
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 14 }}>
+              {(s.see ?? []).map((x) => <Chip key={x.id} label={x.t} onClick={() => onOpen(x.id, null)} />)}
+            </div>
+          )}
           {(s.cite ?? []).length > 0 && (
             <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 6, marginTop: 16, paddingLeft: s.hierarchy && s.hierarchy.length > 0 ? 30 : 0 }}>
               {(s.cite ?? []).map((c, k) => {

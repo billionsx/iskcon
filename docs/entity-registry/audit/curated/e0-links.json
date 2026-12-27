@@ -1,0 +1,239 @@
+{
+ "_": "Раздел связей в конец вкладки, 27.12.2026",
+ "fixes": [
+  {
+   "id": "bhaktivinoda-thakura",
+   "sev": "style",
+   "why": "Раздел связей стоял первым",
+   "src": "—",
+   "move_last": [
+    "Связи в лиле"
+   ]
+  },
+  {
+   "id": "bhugarbha-goswami",
+   "sev": "style",
+   "why": "Раздел связей стоял первым",
+   "src": "—",
+   "move_last": [
+    "Связи в лиле"
+   ]
+  },
+  {
+   "id": "vegavan-das",
+   "sev": "style",
+   "why": "Раздел связей стоял первым",
+   "src": "—",
+   "move_last": [
+    "Связи в лиле"
+   ]
+  },
+  {
+   "id": "vibhishana",
+   "sev": "style",
+   "why": "Раздел связей стоял первым",
+   "src": "—",
+   "move_last": [
+    "Связи в лиле"
+   ]
+  },
+  {
+   "id": "eight-siddhis",
+   "sev": "style",
+   "why": "Раздел связей стоял первым",
+   "src": "—",
+   "move_last": [
+    "Связи в лиле"
+   ]
+  },
+  {
+   "id": "gopala-bhatta-goswami",
+   "sev": "style",
+   "why": "Раздел связей стоял первым",
+   "src": "—",
+   "move_last": [
+    "Связи в лиле"
+   ]
+  },
+  {
+   "id": "nine-jayantas",
+   "sev": "style",
+   "why": "Раздел связей стоял первым",
+   "src": "—",
+   "move_last": [
+    "Связи в лиле"
+   ]
+  },
+  {
+   "id": "nine-treasures-kuvera",
+   "sev": "style",
+   "why": "Раздел связей стоял первым",
+   "src": "—",
+   "move_last": [
+    "Связи в лиле"
+   ]
+  },
+  {
+   "id": "drona",
+   "sev": "style",
+   "why": "Раздел связей стоял первым",
+   "src": "—",
+   "move_last": [
+    "Связи в лиле"
+   ]
+  },
+  {
+   "id": "iravan",
+   "sev": "style",
+   "why": "Раздел связей стоял первым",
+   "src": "—",
+   "move_last": [
+    "Связи в лиле"
+   ]
+  },
+  {
+   "id": "kratu-das",
+   "sev": "style",
+   "why": "Раздел связей стоял первым",
+   "src": "—",
+   "move_last": [
+    "Связи в лиле"
+   ]
+  },
+  {
+   "id": "krishnadasa-kaviraja",
+   "sev": "style",
+   "why": "Раздел связей стоял первым",
+   "src": "—",
+   "move_last": [
+    "Связи в лиле"
+   ]
+  },
+  {
+   "id": "lokanatha-goswami",
+   "sev": "style",
+   "why": "Раздел связей стоял первым",
+   "src": "—",
+   "move_last": [
+    "Связи в лиле"
+   ]
+  },
+  {
+   "id": "madhu-sevita-das",
+   "sev": "style",
+   "why": "Раздел связей стоял первым",
+   "src": "—",
+   "move_last": [
+    "Связи в лиле"
+   ]
+  },
+  {
+   "id": "mahaman-das",
+   "sev": "style",
+   "why": "Раздел связей стоял первым",
+   "src": "—",
+   "move_last": [
+    "Связи в лиле"
+   ]
+  },
+  {
+   "id": "medhavi-das",
+   "sev": "style",
+   "why": "Раздел связей стоял первым",
+   "src": "—",
+   "move_last": [
+    "Связи в лиле"
+   ]
+  },
+  {
+   "id": "nakula",
+   "sev": "style",
+   "why": "Раздел связей стоял первым",
+   "src": "—",
+   "move_last": [
+    "Связи в лиле"
+   ]
+  },
+  {
+   "id": "narottama-dasa-thakura",
+   "sev": "style",
+   "why": "Раздел связей стоял первым",
+   "src": "—",
+   "move_last": [
+    "Связи в лиле"
+   ]
+  },
+  {
+   "id": "raghunatha-bhatta-goswami",
+   "sev": "style",
+   "why": "Раздел связей стоял первым",
+   "src": "—",
+   "move_last": [
+    "Связи в лиле"
+   ]
+  },
+  {
+   "id": "raghunatha-das-goswami",
+   "sev": "style",
+   "why": "Раздел связей стоял первым",
+   "src": "—",
+   "move_last": [
+    "Связи в лиле"
+   ]
+  },
+  {
+   "id": "ramananda-raya",
+   "sev": "style",
+   "why": "Раздел связей стоял первым",
+   "src": "—",
+   "move_last": [
+    "Связи в лиле"
+   ]
+  },
+  {
+   "id": "rupa-goswami",
+   "sev": "style",
+   "why": "Раздел связей стоял первым",
+   "src": "—",
+   "move_last": [
+    "Связи в лиле"
+   ]
+  },
+  {
+   "id": "sanatana-goswami",
+   "sev": "style",
+   "why": "Раздел связей стоял первым",
+   "src": "—",
+   "move_last": [
+    "Связи в лиле"
+   ]
+  },
+  {
+   "id": "svarupa-damodara-goswami",
+   "sev": "style",
+   "why": "Раздел связей стоял первым",
+   "src": "—",
+   "move_last": [
+    "Связи в лиле"
+   ]
+  },
+  {
+   "id": "subhadra",
+   "sev": "style",
+   "why": "Раздел связей стоял первым",
+   "src": "—",
+   "move_last": [
+    "Связи в лиле"
+   ]
+  },
+  {
+   "id": "chaitanya",
+   "sev": "style",
+   "why": "Раздел связей стоял первым",
+   "src": "—",
+   "move_last": [
+    "Связи в лиле"
+   ]
+  }
+ ]
+}

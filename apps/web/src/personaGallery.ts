@@ -80,6 +80,7 @@ export const DHAMA_MURTI: Record<string, string> = {
 /** Где держать кадр у снимков, на которых человек стоит не по центру. */
 export const MURTI_POS: Record<string, string> = {
   "/media/site/e47842c3bd5f209db33b.jpeg": "0% 50%",
+  "/media/site/70719119eb6652f1ac30.png": "50% 0%",
   "/media/site/145448b485a91b62eb9e.png": "50% 45%",
   "/media/site/b87f9b624693d4129bbb.jpeg": "100% 50%",
 };

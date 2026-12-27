@@ -41,6 +41,8 @@ def heal(o):
             m = re.search(r"(?:ШБ|Бхагаватам),? (\d+)\.(\d+)\.", r or "")
             if x.get("byId") == "prabhupada" and m and "коммент" in r and (int(m[1]) > 10 or (int(m[1]) == 10 and int(m[2]) > 13)):
                 x["by"] = DISC; x.pop("byId", None)
+            for s in x["see"] if isinstance(x.get("see"), list) else []:
+                if isinstance(s, dict) and s.get("id") == "prabhupada": s["t"] = "Шрила Прабхупада"
             for v in x.values(): q(v)
         elif isinstance(x, list):
             for v in x: q(v)
@@ -97,6 +99,10 @@ def apply(row, fix, warn):
                 if s.get("quotes"):
                     k = [q for q in s["quotes"] if q.get("ref") != ref]; n += len(s["quotes"]) - len(k); s["quotes"] = k
         if not n: warn(f"нет цитаты «{ref}»")
+    for h in fix.get("move_last") or []:   # раздел связей — в конец своей вкладки, а не первым
+        for secs in sections_of(lf):
+            tail = [s for s in secs if s.get("h") == h]
+            if tail: secs[:] = [s for s in secs if s.get("h") != h] + tail
     # старая строка обложки, повторённая в «Кто он», меняется вместе с обложкой
     if fix.get("summary"):
         olds = {norm(row.get("summary")), norm(row.get("note"))} - {""}
