@@ -15,6 +15,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNod
 import "./show.css";
 import { DhamaGuests, PlayGlyph, type Guest } from "./DhamaGuests";
 import { FilmViewer, type Frame } from "./FilmViewer";
+import { SCRIPTURE_VOICE } from "../ui/voice";
 
 interface Block { kind: string; text: string | null; image: string | null }
 
@@ -271,7 +272,7 @@ function Prophecy({ s }: { s: Extract<Scene, { t: "prophecy" }> }) {
     <div className="mds-col mds-prophecy" style={{ maxWidth: 1024 }}>
       <Words text={clean(s.say)} />
       <figure className="mds-reveal">
-        <p lang="bn-Cyrl">{s.translit.split("\n").map((x, k) => <span key={k}>{x}</span>)}</p>
+        <p lang="bn-Cyrl" style={SCRIPTURE_VOICE}>{s.translit.split("\n").map((x, k) => <span key={k}>{x}</span>)}</p>
         <blockquote>{typo(quoted(s.verse))}</blockquote>
         <Sign text={s.source} />
       </figure>
