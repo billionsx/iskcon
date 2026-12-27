@@ -61,8 +61,19 @@ let updateChecking = false;
  * ГЛУШИМ авто-обновление до конца сессии. Лучше устаревший экран, чем
  * бесконечный цикл, который iOS Safari показывает как краш страницы. */
 let reloadsBlocked = false;
+let reloadWaits = false;
 function safeReload(): void {
   if (reloadsBlocked) return;
+  // Человек листает презентацию: новая версия не должна выбрасывать его в начало посреди сцены.
+  // Перезагрузка ждёт, пока он уйдёт со вкладки.
+  const show = document.querySelector<HTMLElement>(".mds");
+  if (show && show.scrollTop > 40 && document.visibilityState === "visible") {
+    if (reloadWaits) return;
+    reloadWaits = true;
+    const later = () => { if (document.visibilityState !== "hidden") return; document.removeEventListener("visibilitychange", later); reloadWaits = false; safeReload(); };
+    document.addEventListener("visibilitychange", later);
+    return;
+  }
   try {
     const now = Date.now();
     const log = (JSON.parse(sessionStorage.getItem("__reload_log") || "[]") as number[]).filter((t) => now - t < 90000);
