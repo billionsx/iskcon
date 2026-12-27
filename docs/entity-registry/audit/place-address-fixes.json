@@ -148,5 +148,18 @@
  },
  "samara": {
   "address": "Аэропортовское шоссе, 122, пос. Зубчаниновка, Самара, Россия"
+ },
+ "almaty-govinda-s": {
+  "address": "«Говиндас», пр. Абылай хана, 39, Алматы, Казахстан, 050004"
+ },
+ "delhi-govinda-s-snacks-bar": {
+  "address": "41/77, Srila Prabhupada marg, Near Punjabi Bagh Club, West Punjabi Bagh, New Delhi, India – 110026",
+  "name": "Дели — «Говиндас», снек-бар"
+ },
+ "riga-rama-restaurant": {
+  "address": "ул. Кришьяня Барона, 56, Рига, Латвия, LV-1011"
+ },
+ "kaunas-radharani": {
+  "address": "ул. Панерю, 187, Каунас, Литва"
  }
 }
