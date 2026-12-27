@@ -19,6 +19,7 @@ import { SCRIPTURE_VOICE } from "../ui/voice";
 import { GlobeCanvas, Loop, Menu, Pin, River, WaveCanvas, calm, progress, step as at } from "./stage";
 import { FeedGrid, Gallery, GuestCards, LOOK_ORDER, PINNED, Pic, type LookName } from "./galleries";
 import { Vision, type VisionFx, type VisionPart } from "./visions";
+import { BhaktiPath } from "./path";
 
 interface Block { kind: string; text: string | null; image: string | null }
 
@@ -239,19 +240,6 @@ function Film({ id }: { id: string }) {
 }
 
 const PlayMark = () => <span className="mds-film-play"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>;
-
-/** Путь бхакти: ступень за ступенью, и с каждой прибывает света. */
-function Way({ steps }: { steps: string[] }) {
-  const n = steps.length;
-  return (
-    <Pin len={3.6} steps={n} className="mds-way" label="Путь" chapter="Путь">
-      <div className="mds-sun" aria-hidden />
-      <div className="mds-eyebrow mds-way-eyebrow">Путь</div>
-      <ol className="mds-steps" style={VERSE}>{steps.map((x, k) => <li key={k} {...at(k)}>{x}</li>)}</ol>
-      <div className="mds-way-line" aria-hidden>{steps.map((_, k) => <i key={k} style={vars({ "--i": k })} />)}</div>
-    </Pin>
-  );
-}
 
 /** Беспрецедентная волна: одна фраза даса, разложенная по трём ачарьям; у каждого — его снимок целиком и полное имя. */
 function Wave({ s, onOpen }: { s: Extract<Scene, { t: "wave" }>; onOpen?: (id: string) => void }) {
@@ -530,7 +518,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     const proofs = s.proofs ? <Proofs key={`${i}p`} items={s.proofs} center={s.t === "quote"} narrow={s.t === "text"} /> : null;
     switch (s.t) {
       case "path":
-        if (!numsShown && s.steps.length > 9) out.push(<Way key={i} steps={s.steps} />);
+        if (!numsShown && s.steps.length > 9) out.push(<BhaktiPath key={i} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />);
         else out.push(
           <section key={i} className="mds-scene"><div className="mds-col" style={{ maxWidth: 1024 }}>
             <div className="mds-eyebrow mds-reveal">Путь</div>

@@ -49,7 +49,7 @@ function tree() {
     if (end) return;
     const n = d < 2 ? 3 : rnd() < 0.3 ? 3 : 2; const open = d === 0 ? 0.62 : 0.5;
     for (let i = 0; i < n; i++) {
-      const s = n === 1 ? 0 : i / (n - 1) - 0.5;
+      const s = i / (n - 1) - 0.5;
       let to = a + s * open * 2 * (0.75 + rnd() * 0.5) + (rnd() - 0.5) * 0.24;
       to += (-Math.PI / 2 - to) * 0.06;   // ветви тянутся к свету
       grow(x1, y1, to, len * (0.7 + rnd() * 0.16), d + 1, at + 0.1 + rnd() * 0.02);
