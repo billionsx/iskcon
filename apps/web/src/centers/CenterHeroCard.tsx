@@ -4,6 +4,7 @@
  * Различаются только `topLeft` и `onOpen`. Действия: избранное · маршрут · ⋯.
  * Есть фото — обложка; нет — графит с подсветкой по типу центра.
  */
+import { COVER_FALLBACK_DARK } from "../ui/CoverFallback";
 import { ruCountry, langName } from "../placesShared";
 import { useRef, useState, type ReactNode } from "react";
 import { ActionBtn } from "../BookHeroCard";
@@ -82,7 +83,11 @@ export function CenterHeroCard({ center, topLeft, onOpen, presentational, onMenu
         }}>
         {photos.length
           ? <CoverImages images={photos} alt={center.name} idx={idx} />
-          : <div aria-hidden style={{ position: "absolute", inset: 0, pointerEvents: "none", background: `radial-gradient(130% 90% at 50% -8%, ${accent}45 0%, ${accent}16 34%, transparent 60%)` }} />}
+          : <>
+              <div aria-hidden style={{ position: "absolute", inset: 0, pointerEvents: "none", background: `radial-gradient(130% 90% at 50% -8%, ${accent}45 0%, ${accent}16 34%, transparent 60%)` }} />
+              {/* 27.12.2026: у центра без фото стояло пустое чёрное поле — теперь фирменные знаки, как на карточках личностей */}
+              <img src={COVER_FALLBACK_DARK} alt="" aria-hidden style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", pointerEvents: "none" }} />
+            </>}
         <div aria-hidden style={{ position: "absolute", insetInline: 0, top: 0, height: 120, pointerEvents: "none", background: "linear-gradient(to bottom, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 100%)" }} />
         <div aria-hidden style={{ position: "absolute", insetInline: 0, bottom: 0, height: "74%", pointerEvents: "none", background: "linear-gradient(to top, rgba(0,0,0,.86) 0%, rgba(0,0,0,.42) 46%, rgba(0,0,0,0) 100%)" }} />
 

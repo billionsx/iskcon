@@ -766,6 +766,17 @@ export async function centersApi(request: Request, env: DB, url: URL): Promise<R
       }
       // черновик/review виден только тем, кто может управлять (превью/модерация).
       if (center.status !== "live" && !canManage) return err("center_not_found", 404);
+      /* 27.12.2026: у зарубежного центра из справочника адрес — машинная транслитерация («Тялгум роуд»). Пока адрес
+       * никто не правил руками (совпадает с копией справочника), показываем исходное написание — как в каталоге.
+       * База не меняется. */
+      if (String(center.id).startsWith("plc_")) {
+        const pl = await env.DB.prepare(`SELECT address, address_ru, country FROM places WHERE id = ?1 LIMIT 1`)
+          .bind(String(center.id).slice(4)).first<{ address: string | null; address_ru: string | null; country: string | null }>().catch(() => null);
+        const CYR = ["russia", "ukraine", "belarus", "kazakhstan", "kyrgyzstan", "uzbekistan", "tajikistan", "moldova", "armenia", "georgia",
+          "azerbaijan", "latvia", "lithuania", "estonia", "bulgaria", "serbia", "mongolia", "north macedonia"];
+        const orig = String(pl?.address ?? "").trim().replace(/^"+|"+$/g, "").trim();
+        if (pl && orig && !CYR.includes(String(pl.country ?? "").toLowerCase()) && (center.address ?? "") === (pl.address_ru ?? "")) center.address = orig;
+      }
       const [programs, deities, events] = await Promise.all([
         env.DB.prepare(
           `SELECT id, type, days_of_week, start_time, end_time, notes_i18n, sort_order

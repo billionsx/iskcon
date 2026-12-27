@@ -14,6 +14,7 @@
  * полную карточку места ВНУТРИ приложения (шит с контактами и маршрутом);
  * наружу ведут только действия (позвонить / написать / сайт / маршрут).
  */
+import { pushUrl } from "./nav";
 import { CardActionBtns, favMetaFromCtx, useCardActions } from "./cardActions";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SectionSubTabs } from "./SectionSubTabs";
@@ -203,6 +204,15 @@ function PlaceSheet({ p, onClose, flash }: { p: PlaceItem | null; onClose: () =>
         <InfoRow k="Телефон" v={p.phone} />
         <InfoRow k="Email" v={p.email} last />
       </div>
+
+      {/* 27.12.2026: у центра есть своя страница (расписание, Божества, события) и адрес, которым можно поделиться —
+          из листа каталога к ней не было хода. */}
+      {p.kind === "centre" && (
+        <button type="button" onClick={() => { onClose(); const to = "/iskcon/centers/" + encodeURIComponent(p.id); pushUrl(to); }}
+          style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", marginTop: 14, padding: "14px 16px", border: "none", cursor: "pointer", fontFamily: "var(--font-text)", fontSize: "var(--text-callout)", fontWeight: 600, color: GOLD, WebkitTapHighlightColor: "transparent", ...fill }}>
+          <span>Открыть страницу центра</span><span aria-hidden>›</span>
+        </button>
+      )}
 
       <p style={{ margin: "16px 2px 0", fontFamily: "var(--font-text)", fontSize: "var(--text-caption)", lineHeight: 1.55, color: "var(--color-label-3)" }}>
         Данные — из нашей базы каталога ИСККОН; первоисточник — официальный справочник центров. Уточняйте расписание программ по контактам центра.
