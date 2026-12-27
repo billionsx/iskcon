@@ -9,7 +9,7 @@
 import type { ReactNode } from "react";
 import { Canvas, Pin, clamp, glow, smooth, stamp, step, type Draw } from "./stage";
 import { LEAVES, plant, shoot, sprig } from "./flora";
-import { typo } from "./canon";
+import { hotIn, typo } from "./canon";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 
 interface Stage { name: string; ru: string; text: string; key?: string; signs?: string[]; sign: string; vine: string; at: string }
@@ -214,10 +214,10 @@ export function BhaktiPath({ source, lit }: { source: (sign: string) => ReactNod
       <ol className="mds-steps mds-way-say">{STAGES.map((x, k) => {
         const s = step(k);
         return (
-          <li key={k} {...s} className={s.className + (k >= LIGHT ? " sun" : x.signs || x.text.length > 185 ? " long" : "")}>
+          <li key={k} {...s} className={s.className + (k >= LIGHT ? " sun" : "")}>
             <b style={verse}>{x.name}</b>
             <strong>{typo(x.ru)}</strong>
-            <blockquote style={verse}>{x.signs ? typo(x.text) : lit(typo(x.text), x.key && typo(x.key))}</blockquote>
+            <blockquote style={verse}>{x.signs ? typo(x.text) : lit(typo(x.text), hotIn(typo(x.text), x.key))}</blockquote>
             {x.signs && <ul style={verse}>{x.signs.map((y, j) => <li key={y} style={{ "--i": j } as Record<string, number>}>{typo(y)}{j < x.signs!.length - 1 ? ", " : ""}</li>)}</ul>}
             {source(x.sign)}
           </li>

@@ -92,7 +92,7 @@ const RAMP = Array.from({ length: 24 }, (_, i) => {
 const drawWave: Draw = (g, w, h, p, t) => {
   g.clearRect(0, 0, w, h);
   const small = w < 700; const cols = small ? 44 : 104; const rows = small ? 34 : 38;
-  const rise = 0.1 + 0.9 * smooth((p - 0.12) / 0.74); const top = h * 0.5; const at = -0.15 + 0.95 * smooth((p - 0.1) / 0.8);
+  const rise = 0.22 + 0.78 * smooth((p - 0.12) / 0.74); const top = h * 0.5; const at = 0.02 + 0.78 * smooth((p - 0.1) / 0.8);
   let last = -1;
   for (let r = 0; r < rows; r++) {
     const d = r / (rows - 1); const y0 = top + (h * 1.04 - top) * Math.pow(d, 1.55); const sx = 0.62 + 1.25 * d;
@@ -104,7 +104,7 @@ const drawWave: Draw = (g, w, h, p, t) => {
       const bow = 1 - 0.55 * u * u;   // гребень выше к середине
       const z = roll * (0.3 + 0.7 * rise) + crest * 1.9 * bow;
       const x = w / 2 + u * w * 0.62 * sx; if (x < -4 || x > w + 4) continue;
-      const k = clamp((0.3 + 0.2 * rise) * (0.55 + 0.45 * roll) + crest * bow * 0.95) * (0.35 + 0.65 * Math.min(1, d * 2.4 + 0.1));
+      const k = clamp((0.4 + 0.1 * rise) * (0.55 + 0.45 * roll) + crest * bow * 0.95) * (0.35 + 0.65 * Math.min(1, d * 2.4 + 0.1));
       const s = Math.min(23, Math.floor(k * 24)); if (s !== last) { g.fillStyle = RAMP[s]; last = s; }
       const q = dot * (0.8 + 0.7 * k); const y = y0 - z * amp;
       if (q < 1.9) g.fillRect(x - q / 2, y - q / 2, q, q); else { g.beginPath(); g.arc(x, y, q * 0.56, 0, 7); g.fill(); }

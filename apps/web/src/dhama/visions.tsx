@@ -13,7 +13,7 @@ import { say } from "./dasa";
 import { LEAVES, plant, sprig } from "./flora";
 import { drawGoloka, drawJourney } from "./journey";
 import { Canvas, Pin, clamp, glow, smooth, step, type Draw } from "./stage";
-import { typo } from "./canon";
+import { hotIn, typo } from "./canon";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 
 /** Повторяемая случайность: фигура одинакова на каждом заходе. */
@@ -397,7 +397,7 @@ export function Vision({ fx, parts, legend, chapter, source, lit }: { fx: Vision
             : parts.map((x, k) => (
               <div key={k} {...step(k)}>
                 {x.name && <h3>{typo(x.name)}</h3>}
-                <blockquote className={x.own ? "own" : undefined} style={x.own ? undefined : { ...SCRIPTURE_VOICE, hyphens: "manual" }}>{lit(typo(x.text), x.key && typo(x.key))}</blockquote>
+                <blockquote className={x.own ? "own" : undefined} style={x.own ? undefined : { ...SCRIPTURE_VOICE, hyphens: "manual" }}>{lit(typo(x.text), hotIn(typo(x.text), x.key))}</blockquote>
                 {x.sign && (x.own ? <div className="mds-by">{say(x.sign)}</div> : source(x.sign))}
                 {x.note && <p className="mds-vision-note">{typo(x.note)}</p>}
               </div>

@@ -11,7 +11,7 @@
  */
 import { clock, liteFallback, ratioOf, setDims, sharp } from "./lite";
 import { say } from "./dasa";
-import { canon as clean, own, paras, typo } from "./canon";
+import { canon as clean, hotIn, own, paras, typo } from "./canon";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import "./show.css";
 import { DhamaGuests, PlayGlyph, type Guest } from "./DhamaGuests";
@@ -415,7 +415,7 @@ function Proofs({ items, center, narrow }: { items: Proof[]; center: boolean; na
       <div className="mds-col" style={narrow ? undefined : { maxWidth: 1024 }}>
         <div className={`mds-proof-grid${items.length > 1 ? " many" : center ? " one" : ""}`}>{items.map((x, k) => (
           <figure key={k} className="mds-reveal" style={vars({ "--d": `${(k % 2) * 120}ms` })}>
-            <blockquote className={x.text.length < 100 ? "short" : undefined} style={VERSE}><Lit text={typo(x.text)} hot={x.key && typo(x.key)} /></blockquote>
+            <blockquote className={x.text.length < 100 ? "short" : undefined} style={VERSE}><Lit text={typo(x.text)} hot={hotIn(typo(x.text), x.key)} /></blockquote>
             <Sign text={x.sign} gloss={x.gloss} />
           </figure>
         ))}</div>
@@ -521,15 +521,15 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         if (!numsShown) { numsShown = true; out.push(
           <section key={`${i}n`} className="mds-scene"><div className="mds-nums">
             <div className="mds-num mds-reveal"><b className="mds-gold">150+</b><span>Личностей на алтаре</span></div>
-            <div className="mds-num mds-reveal" style={vars({ "--d": "120ms" })}><b className="mds-gold">2010</b><span>Год, когда всё началось</span></div>
+            <div className="mds-num mds-reveal"><b className="mds-gold">2010</b><span>Год, когда всё началось</span></div>
             {/* слово основателя 26.12.2026: встречи не считаются — их знак «бесконечность» */}
-            <div className="mds-num mds-reveal" style={vars({ "--d": "240ms" })}><b className="mds-gold">∞</b><span>Встреч с гостями Дхамы</span></div>
+            <div className="mds-num mds-reveal"><b className="mds-gold">∞</b><span>Встреч с гостями Дхамы</span></div>
           </div></section>,
         ); }
         break;
       case "chapter":
         out.push(<section key={i} className="mds-scene" data-ch={typo(CHAPTER[s.title] ?? s.title)}><div className="mds-col" style={{ maxWidth: 1024 }}>
-          <h2 className="mds-headline mds-reveal">{say(typo(s.title))}</h2>
+          <h2 className={"mds-headline mds-reveal" + (s.title.length > 60 ? " long" : "")}>{say(typo(s.title))}</h2>
           {s.lead && <Lead text={s.lead} />}
         </div></section>);
         break;
