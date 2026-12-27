@@ -1,6 +1,7 @@
 name: dhama-shade
 # Снимки сцен презентации (Земля, вода, корона, холм, капля) до публикации. Ничего не выкладывает.
 on: { workflow_dispatch: { inputs: { only: { description: "сцены через запятую", required: false, default: "" } } } }
+permissions: { contents: write }
 jobs:
   shots:
     runs-on: ubuntu-latest
@@ -10,6 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - env: { ONLY: "${{ inputs.only }}" }
         run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && (npm i playwright@1.57.0 esbuild@0.25.0 2>&1 | tail -2) && cp "$GITHUB_WORKSPACE/tools/dhama/shade_shots.mjs" . && timeout 400 node shade_shots.mjs "$GITHUB_WORKSPACE" "$ONLY"
-      - uses: actions/upload-artifact@v4
+      - name: Снимки — в пробную ветку dhama-shade-shots
         if: always()
-        with: { name: shade, path: /tmp/pw/shots, retention-days: 3, if-no-files-found: ignore }
+        env: { TOKEN: "${{ github.token }}" }
+        run: cd /tmp/pw/shots && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Снимки сцен [skip pdf]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" HEAD:refs/heads/dhama-shade-shots
