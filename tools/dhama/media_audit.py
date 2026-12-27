@@ -16,7 +16,7 @@ OUT = Path(os.environ.get("OUT", "/tmp/audit")); OUT.mkdir(parents=True, exist_o
 SLUG = "/mahabhava"
 rows = vm.d1("SELECT ord, kind, text, image FROM content_blocks WHERE slug = ? ORDER BY ord", (SLUG,))
 (OUT / "blocks.json").write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
-ppl = vm.d1("SELECT slug, title, hero_image FROM content_items WHERE hero_image IS NOT NULL AND (slug LIKE '%prabhupad%' OR slug LIKE '%bhaktivinod%' OR slug LIKE '%bhaktisiddh%' OR title LIKE '%Прабхупад%' OR title LIKE '%Бхактивинод%' OR title LIKE '%Бхактисиддх%')")
+ppl = []
 (OUT / "people.json").write_text(json.dumps(ppl, ensure_ascii=False), encoding="utf-8")
 s3 = vm.s3(); size = {}
 for page in s3.get_paginator("list_objects_v2").paginate(Bucket=vm.BUCKET):
