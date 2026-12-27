@@ -181,7 +181,7 @@
 .mds-shot:active { transform: scale(0.985); }
 @media (hover: hover) { .mds-shot:hover img { transform: scale(1.045); } }
 .mds-rail-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; padding: 0 var(--mds-gutter); }
-.mds-rail-count { font-size: var(--text-footnote); font-weight: 500; color: var(--mds-ink-2); font-variant-numeric: tabular-nums; }
+.mds-rail-count { margin-left: auto; font-size: var(--text-footnote); font-weight: 500; color: var(--mds-ink-2); font-variant-numeric: tabular-nums; }
 .mds-rail-bar { position: relative; flex: 1; max-width: 220px; height: 2px; margin: 0 18px 0 0; border-radius: 1px; background: var(--mds-line); overflow: hidden; }
 .mds-rail-bar i { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--f, 0.05)); background: var(--mds-ink); transition: transform 0.3s var(--mds-ease); }
 .mds-arrows { display: none; gap: 12px; }
