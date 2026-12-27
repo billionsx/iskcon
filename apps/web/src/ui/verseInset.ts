@@ -11,7 +11,8 @@ export type Piece = { kind: "prose" | "verse"; text: string };
 const MARK = /[\u0300-\u036f]/;
 const marks = (s: string) => (s.match(/[\u0300-\u036f]/g) || []).length;
 /** Строка транслитерации: диакритики много, кавычек-ёлочек нет. */
-const isTranslit = (s: string) => { const t = s.trim(); return t.length > 3 && !/[«»]/.test(t) && marks(t) / t.length > 0.035; };
+// Проза, густая санскритскими словами («Са̄на̄и — это медный духовой инструмент…»), начинается с заглавной — стих нет.
+const isTranslit = (s: string) => { const t = s.trim(); return t.length > 3 && !/^[А-ЯЁ]/.test(t) && !/[«»]/.test(t) && marks(t) / t.length > 0.035; };
 
 export function splitInsets(raw: string): Piece[] {
   const text = (raw || "").replace(/\r/g, "")
