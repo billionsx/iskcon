@@ -144,7 +144,7 @@ function PhotoLightbox({ photos, index, onIndex, onClose }: {
 /* ── медиа: 1 фото — натурально; 2+ — свайп-карусель с точками; видео ──
  *  Кадр показываем ЦЕЛИКОМ (contain) поверх размытой подложки — без обрезки и
  *  cover-увеличения. Счётчик «1/9» — слева сверху (справа сверху живут действия). */
-function PostMedia({ p, onOpen }: { p: TgPost; onOpen: (i: number) => void }) {
+function PostMedia({ p, onOpen, onGone }: { p: TgPost; onOpen: (i: number) => void; onGone?: () => void }) {
   // ВНУТРИ ленты показываем display-размер (photos, ~1440 — ровно под ширину карусели
   // даже при 3× DPR). Полноразмер (photosFull, ~2560) тянуть в ленту НЕЛЬЗЯ: на телефоне
   // ~380px это ×2 лишних пикселей и мегабайты трафика на LTE (был самый медленный запрос
@@ -172,7 +172,21 @@ function PostMedia({ p, onOpen }: { p: TgPost; onOpen: (i: number) => void }) {
   // затем слайд убирается — в ленте не должно быть чёрного прямоугольника.
   const [again, setAgain] = useState<number[]>([]);
   const [dead, setDead] = useState<number[]>([]);
-  const failed = (i: number) => { if (!again.includes(i)) setAgain((a) => [...a, i]); else if (!dead.includes(i)) setDead((d) => [...d, i]); };
+  const probed = useRef(false);
+  const failed = (i: number) => {
+    if (!again.includes(i)) { setAgain((a) => [...a, i]); return; }
+    if (!dead.includes(i)) setDead((d) => (d.includes(i) ? d : [...d, i]));
+    // Один кадр пропал — у источника обычно снят весь альбом: проверяем остальные разом,
+    // чтобы карусель не «таяла» по слайду на глазах.
+    if (probed.current) return;
+    probed.current = true;
+    display.forEach((u, k) => {
+      if (k === i) return;
+      const im = new Image();
+      im.onerror = () => setDead((d) => (d.includes(k) ? d : [...d, k]));
+      im.src = tiny(u);
+    });
+  };
   const srcOf = (i: number, u: string) => (again.includes(i) ? u + (u.includes("?") ? "&" : "?") + "r=1" : u);
   const [ar, setAr] = useState<number | null>(null);  // аспект кадра берём из ПЕРВОГО фото (как в Instagram)
   const scRef = useRef<HTMLDivElement | null>(null);
@@ -192,7 +206,9 @@ function PostMedia({ p, onOpen }: { p: TgPost; onOpen: (i: number) => void }) {
   };
 
   const order = display.map((_, i) => i).filter((i) => !dead.includes(i));
-  if (display.length && !order.length) return null;
+  const gone = display.length > 0 && !order.length;
+  useEffect(() => { if (gone) onGone?.(); }, [gone]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (gone) return null;
 
   if (display.length === 1) {
     return (
@@ -440,6 +456,7 @@ export function FeedPost({ p, open, onToggle, onDonate, flash }: {
   const favMeta = { t: head.slice(0, 140), s: fmtDate(p.date), h: `/post/${p.id}` };
   const long = p.text.length > 220;
   const hasMedia = p.photos.length > 0 || p.videos.length > 0;
+  const [mediaGone, setMediaGone] = useState(false);
   // Даршан-посты синтезируются из D1 и в Telegram-канале их нет — share/QR/report ведут
   // на пост в приложении, пункт «Открыть в Telegram» скрыт.
   const isDar = p.id.startsWith("d");
@@ -456,12 +473,14 @@ export function FeedPost({ p, open, onToggle, onDonate, flash }: {
     else if (id === "report") { setReport(true); }
   };
 
+  // Синтезированный даршан (id «d…») без единого живого кадра — это пустая подпись: пост скрываем.
+  if (mediaGone && /^d\d+$/.test(p.id)) return null;
   return (
     <article style={{ overflow: "hidden", ...fill }}>
       {/* медиа с действиями оверлеем — по эталону BookHeroCard (♥ + ⋯) */}
-      {hasMedia ? (
+      {hasMedia && !mediaGone ? (
         <div style={{ position: "relative" }}>
-          <PostMedia p={p} onOpen={setView} />
+          <PostMedia p={p} onOpen={setView} onGone={() => setMediaGone(true)} />
           {/* верхний скрим — читаемость стеклянных кнопок на светлых фото (как у эталона) */}
           <div aria-hidden style={{ position: "absolute", top: 0, left: 0, right: 0, height: 120, background: "linear-gradient(rgba(0,0,0,0.5), transparent)", pointerEvents: "none", zIndex: 2 }} />
           <div style={{ position: "absolute", top: 16, right: 16, zIndex: 4 }}>
