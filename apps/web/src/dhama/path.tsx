@@ -69,7 +69,7 @@ const spark = (g: CanvasRenderingContext2D, x: number, y: number, r: number, a: 
 const drawPath: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h);
   const still = t === 0 && p === 1; const q = still ? 9.4 : p * SPAN; const wide = w >= 900;
-  const flood = still ? 0 : smooth((q - LIGHT + 0.8) / 0.8); const tip = reach(q);
+  const flood = still ? 0 : smooth((q - LIGHT + 0.42) / 0.55); const tip = reach(q);
   const u = Math.min(h, w * 1.9); const ox = wide ? w * 0.27 : w / 2; const signs = wide ? 0 : smooth((q - 6.7) / 0.5) * (1 - smooth((q - 7.9) / 0.5));   // девять признаков бхавы занимают пол-экрана: лиана уступает им место
   const top = h * (wide ? 0.3 : 0.27 - 0.045 * signs) + (wide ? h * 0.2 : h * 0.09) * (1 - smooth((q - 2) / 2.2));
   const foot = wide ? h * 1.1 : h * (0.62 - 0.16 * signs);   // ниже — слова
@@ -152,9 +152,9 @@ const drawPath: Draw = (g, w, h, p, t) => {
     if (id % 7 === 2) tendril(x, y, u * 0.045 * f.size, -f.side, smooth((d - 0.05) / 0.4), Math.sin(t * 0.5 + i) * u * 0.002);
     if (id % 4 === 1 && q > 6.7) {   // бутон раскрывается на ступени бхавы
       const b = bloom(f.y, 6.75) * clamp(d / 0.14); if (b > 0.01) {
-        const sw = Math.sin(t * 0.5 + i) * 0.04; const fx = x - f.side * u * 0.04, fy = y - u * 0.02; shoot(g, [x, y, x - f.side * u * 0.022, y - u * 0.004, fx, fy], () => Math.max(1, u * 0.003 * b), ["rgb(74,86,42)", "rgb(142,156,86)", "rgb(196,204,144)"], b);
+        const sw = Math.sin(t * 0.5 + i) * 0.04; const go = smooth(b / 0.6), fx = x - f.side * u * 0.04 * go, fy = y - u * 0.02 * go; shoot(g, [x, y, x - f.side * u * 0.022 * go, y - u * 0.004 * go, fx, fy], () => Math.max(1, u * 0.003 * b), ["rgb(74,86,42)", "rgb(142,156,86)", "rgb(196,204,144)"], b);
         const wake = smooth((b - 0.35) / 0.65); const S = u * 0.072 * f.size;
-        if (wake < 1) sprig(g, "bud", x - f.side * u * 0.024, y - u * 0.006, S * 0.62 * (0.4 + 0.6 * smooth(b / 0.4)), -Math.PI / 2 - f.side * 0.95 + sw, 1 - smooth((wake - 0.45) / 0.55), 1);
+        if (wake < 1) sprig(g, "bud", x - f.side * u * 0.024 * go, y - u * 0.006 * go, S * 0.62 * (0.4 + 0.6 * smooth(b / 0.4)), -Math.PI / 2 - f.side * 0.95 + sw, smooth(b / 0.22) * (1 - smooth((wake - 0.45) / 0.55)), 1);
         if (wake > 0) plant(g, "flower", fx, fy, S * (0.35 + 0.65 * wake), smooth(wake / 0.5), f.twin * 6 + sw + (1 - wake) * -0.7, 0.8 + 0.16 * f.tone);
         sprig(g, "bud", x - f.side * u * 0.008, y - u * 0.012, S * 0.36 * smooth(b / 0.7), -Math.PI / 2 - f.side * 0.35 + sw, b, 0.9);
       }

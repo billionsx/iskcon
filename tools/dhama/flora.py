@@ -98,14 +98,14 @@ def lotus(only=None):
 def crowns(L):
     """Роща и остров: купол из сотен настоящих листьев, верх освещён."""
     out = {}
-    for name, seed, cnt in (("wood", 5, 420), ("isle", 9, 520)):
+    for name, seed, cnt in (("wood", 5, 1500), ("isle", 9, 1700)):
         q = 640; im = Image.new("RGBA", (q, q)); r = np.random.default_rng(seed); isle = name == "isle"; items = []
         hubs = [(0.5, 0.47, 0.25)] + [(0.5 + (0.27 if isle else 0.21) * np.cos(a), 0.52 + 0.13 * np.sin(a), 0.16 + 0.05 * r.random()) for a in np.linspace(0, 6.28, 9)[:-1]]
         for _ in range(cnt):
-            hx, hy, hr = hubs[r.integers(len(hubs))]; a, d = r.random() * 6.283, r.random() ** 0.6; x, y = hx + np.cos(a) * d * hr, hy + np.sin(a) * d * hr * 0.86; lit = np.clip(0.62 - (y - hy) / hr * 0.42 - (x - hx) / hr * 0.16 + (r.random() - 0.5) * 0.24, 0.16, 1.05); items.append((hy + d * 0.02 + (1 - d) * 0.05, x, y, lit, a))
+            hx, hy, hr = hubs[r.integers(len(hubs))]; a, d = r.random() * 6.283, r.random() ** 0.6; x, y = hx + np.cos(a) * d * hr, hy + np.sin(a) * d * hr * 0.86; lit = np.clip(0.56 - (y - hy) / hr * 0.5 - (x - hx) / hr * 0.2 - max(0, (y - 0.52) * 0.9) + (r.random() - 0.5) * 0.2, 0.1, 1.05); items.append((hy + d * 0.02 + (1 - d) * 0.05, x, y, lit, a))
         items.sort(key=lambda v: v[3] + v[0] * 0.6)
         for _, x, y, lit, a in items:
-            s = L[["leaf0", "leaf1", "leaf2", "young"][min(3, int(r.random() * 3.3))]]; z = int(q * (0.085 + 0.04 * r.random())); p = s.resize((z, z), Image.LANCZOS).rotate(np.degrees(-a) + (r.random() - 0.5) * 80, Image.BICUBIC); al = p.getchannel("A"); p = Image.eval(p.convert("RGB"), lambda v, k=lit: min(255, int(v * (0.42 + 0.95 * k)))); p.putalpha(al); im.alpha_composite(p, (max(0, min(q - z, int(x * q - z / 2))), max(0, min(q - z, int(y * q - z / 2)))))
+            s = L[["leaf0", "leaf1", "leaf2", "young"][min(3, int(r.random() * 3.3))]]; z = int(q * (0.04 + 0.024 * r.random())); p = s.resize((z, z), Image.LANCZOS).rotate(np.degrees(-a) + (r.random() - 0.5) * 80, Image.BICUBIC); al = p.getchannel("A"); p = Image.eval(p.convert("RGB"), lambda v, k=lit: min(255, int(v * (0.2 + 1.02 * k ** 1.5)))); p.putalpha(al); im.alpha_composite(p, (max(0, min(q - z, int(x * q - z / 2))), max(0, min(q - z, int(y * q - z / 2)))))
         out[name] = im.resize((320, 320), Image.LANCZOS)
     return out
 def main(to):

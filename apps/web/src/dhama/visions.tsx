@@ -71,13 +71,19 @@ const drawTree: Draw = (g, w, h, p, t) => {
   const sway = (y: number) => Math.sin(t * 0.5 + y * 3) * 0.006 * -y;
   g.lineJoin = "round"; const bark = [["rgb(58,42,28)", 1, 0], ["rgb(118,90,60)", 0.72, -0.12], ["rgb(172,140,98)", 0.2, -0.26]] as const;   // тень, тело и мягкий блик ствола
   for (const [tone, thick, off] of bark) for (let d = 0; d <= 8; d++) {
-    const wd = Math.max(1, u * 0.042 * Math.pow(0.63, d)); if (thick < 0.5 && wd < 3) break; const dx = off * wd; g.lineWidth = wd * thick; g.strokeStyle = tone; g.beginPath();
+    const wd = Math.max(1, u * 0.042 * Math.pow(0.63, d) * (0.24 + 0.76 * smooth((life - d * 0.105) / 0.75)));   // молодая ветвь тонкая и с годами крепнет
+    if (thick < 0.5 && wd < 3) break; const dx = off * wd; g.lineWidth = wd * thick; g.strokeStyle = tone; g.beginPath();
     for (const b of T) {
       if (b.d !== d) continue; const k = clamp((life - b.at) / 0.16); if (k <= 0) continue;
       const x0 = ox + (b.x0 + sway(b.y0)) * u + dx, y0 = oy + b.y0 * u, x1 = ox + (b.x1 + sway(b.y1)) * u + dx, y1 = oy + b.y1 * u, mx = ox + b.cx * u + dx, my = oy + b.cy * u;
       const ax = x0 + (mx - x0) * k, ay = y0 + (my - y0) * k; const bx = mx + (x1 - mx) * k, by = my + (y1 - my) * k; g.moveTo(x0, y0); g.quadraticCurveTo(ax, ay, ax + (bx - ax) * k, ay + (by - ay) * k);
     }
     g.stroke();
+  }
+  for (const b of T) {   // на каждом растущем конце — молодая почка из двух листьев
+    const k = (life - b.at) / 0.16; if (b.d < 1 || k <= 0.1 || k >= 1.5 || b.end) continue; const e = Math.min(1, k); const a = Math.sin(Math.min(1, (k - 0.1) / 0.7) * Math.PI * 0.5) * (1 - smooth((k - 1.1) / 0.4)); if (a <= 0.02) continue;
+    const ax = b.x0 + (b.cx - b.x0) * e, ay = b.y0 + (b.cy - b.y0) * e, bx = b.cx + (b.x1 - b.cx) * e, by = b.cy + (b.y1 - b.cy) * e; const x = ox + (ax + (bx - ax) * e + sway(b.y1)) * u, y = oy + (ay + (by - ay) * e) * u; const dir = Math.atan2(by - ay, bx - ax), S = u * 0.075 * Math.pow(0.86, b.d) * a;
+    sprig(g, "young", x, y, S, dir - 0.42, a, -0.62); sprig(g, "young", x, y, S * 0.88, dir + 0.36, a, 0.58);
   }
   let i = 0;
   for (const b of T) {   // листва: на каждом конце лист, ближние светлее
@@ -93,6 +99,7 @@ const drawTree: Draw = (g, w, h, p, t) => {
       const f = (t * 0.07 + (i % 97) / 97) % 1; g.globalCompositeOperation = "lighter"; light(g, ox + (b.x1 + Math.sin(f * 5 + i) * 0.03) * u, oy + (b.y1 + f * (0.1 - b.y1)) * u, u * 0.013, ripe * Math.sin(f * Math.PI) * 0.8); g.globalCompositeOperation = "source-over";
     }
   }
+  g.globalAlpha = 1; g.globalCompositeOperation = "destination-out"; const soil = g.createLinearGradient(0, oy - u * 0.12, 0, oy); soil.addColorStop(0, "rgba(0,0,0,0)"); soil.addColorStop(1, "rgba(0,0,0,1)"); g.fillStyle = soil; g.fillRect(ox - u * 0.1, oy - u * 0.12, u * 0.2, u * 0.16);   // ствол уходит в темноту мягко, без среза
   g.globalCompositeOperation = "lighter";
   aura(g, ox, oy - u * 0.62, u * 0.95, 0.2 * ripe);
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
@@ -364,7 +371,7 @@ const drawOne: Draw = (g, w, h, p, t) => {
     const X0 = l.sx * w + Math.sin(t * 0.4 + l.b * 20) * 9, Y0 = l.sy * h * 0.72 + Math.cos(t * 0.33 + l.b * 30) * 9; const X = X0 + (X1 - X0) * k, Y = Y0 + (Y1 - Y0) * k - Math.sin(k * Math.PI) * h * 0.05;
     const dep = k < 0.9 ? 0.75 : 0.28 + 0.72 * clamp((z + 1) / 1.7); const sz = R * (0.034 + 0.016 * l.b) * (0.75 + 0.35 * dep); const a = l.b * 6 + t * 0.2 * (1 - k) + k * Math.atan2(l.y, x);
     const roll = Math.sin(t * 0.7 * (1 - k) + l.b * 17) * (1 - k) + (0.55 + 0.4 * l.b) * k;   // лист в воздухе поворачивается, на дереве ложится
-    sprig(g, l.b > 0.86 ? "young" : LEAVES[Math.floor(l.b * 29) % 3], X, Y, sz * 3.1, a, dep * (0.62 + 0.38 * k) * (k > 0.9 ? 1 : clamp(Y / (h * 0.1))), Math.abs(roll) < 0.14 ? 0.14 : roll);
+    sprig(g, l.b > 0.86 ? "young" : LEAVES[Math.floor(l.b * 29) % 3], X, Y, sz * 3.1, a, (k > 0.9 ? dep : 0.82 + 0.1 * dep) * (k > 0.9 ? 1 : clamp(Y / (h * 0.1))), Math.abs(roll) < 0.34 ? 0.34 * (roll < 0 ? -1 : 1) : roll);
   }
   if (wind > 0) thread(g, Math.max(1.7, R * 0.012), coil(true));
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
