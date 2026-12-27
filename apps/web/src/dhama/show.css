@@ -295,12 +295,17 @@
 .mds-row:last-of-type { padding-bottom: 0; }
 .mds-row-who { margin: 0; font-family: var(--font-display); font-size: clamp(20px, 2.2vw, 28px); line-height: 1.2; font-weight: 600; letter-spacing: -0.014em; color: var(--color-label); text-wrap: balance; }
 .mds-row-when { margin-top: 6px; font-size: var(--text-subhead); line-height: 1.35; color: var(--color-label-2); }
-.mds-tiles { display: flex; gap: clamp(8px, 1vw, 14px); margin: clamp(16px, 2vw, 22px) calc(-1 * var(--mds-gutter, 0px)) 0; padding: 0 var(--mds-gutter, 0px); scroll-padding-left: var(--mds-gutter, 0px);
+.mds-tiles { display: flex; align-items: flex-start; gap: clamp(8px, 1vw, 14px); margin: clamp(16px, 2vw, 22px) calc(-1 * var(--mds-gutter, 0px)) 0; padding: 0 var(--mds-gutter, 0px); scroll-padding-left: var(--mds-gutter, 0px);
   overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .mds-tiles::-webkit-scrollbar { display: none; }
-.mds-tile { position: relative; flex: 0 0 auto; width: var(--mds-tile, 164px); aspect-ratio: 3 / 4; padding: 0; border: none; cursor: pointer; overflow: hidden; scroll-snap-align: start;
+.mds-cell { flex: 0 0 auto; width: var(--mds-tile, 164px); scroll-snap-align: start; }
+.mds-feed .mds-cell { width: var(--mds-tile-feed, 132px); }
+.mds-cell-note { margin: 10px 0 0; padding: 0 2px; font-size: var(--text-footnote); line-height: 1.35; color: var(--color-label-2); }
+.mds-cell-note b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-weight: 500; color: var(--color-label); overflow-wrap: anywhere; }
+.mds-cell-note span { display: block; }
+.mds-cell-note b + span { margin-top: 2px; }
+.mds-tile { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: none; cursor: pointer; overflow: hidden;
   border-radius: clamp(16px, 1.8vw, 22px); background: var(--color-card); transition: transform 0.3s var(--ease-out); }
-.mds-feed .mds-tile { width: var(--mds-tile-feed, 132px); }
 .mds-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .mds-tile:active { transform: scale(0.975); }
 .mds-tile-time { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px 0 8px; border-radius: 12px;
@@ -312,7 +317,7 @@
 .mds-sound { max-width: 640px; margin-top: clamp(16px, 2vw, 22px); }
 
 /* ── просмотр во весь экран ── */
-.mds-view { position: fixed; inset: 0; z-index: 120; display: flex; flex-direction: column; outline: none; color-scheme: dark; background: rgb(0, 0, 0); color: rgb(245, 245, 247); font-family: var(--font-text); animation: mds-hero-in 0.2s ease both; }
+.mds-view { position: fixed; inset: 0; z-index: 120; display: flex; flex-direction: column; outline: none; color-scheme: dark; background: rgb(0, 0, 0); color: rgb(245, 245, 247); font-family: var(--font-text); animation: mds-hero-in 0.2s var(--ease-ios) both; }
 .mds-view * { box-sizing: border-box; }
 .mds-view-bar { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: calc(env(safe-area-inset-top, 0px) + 8px) 12px 8px; }
 .mds-view-count { padding-right: 6px; font-size: var(--text-subhead); font-variant-numeric: tabular-nums; color: rgb(161, 161, 166); }

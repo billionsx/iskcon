@@ -16,7 +16,8 @@ export const canon = (s: string | null | undefined): string => (s || "").replace
 const NB = "\u00a0";
 export const typo = (s: string): string => {
   const glue = (x: string) => x.replace(/(^|[\s\u00a0(«„])([А-Яа-яЁё]{1,2}) (?=\S)/g, (_m, a, w) => a + w + NB);
-  return glue(glue(s)).replace(/ ([—–])/g, NB + "$1").replace(/(глава|стих|текст|том) (?=\d)/g, "$1" + NB);
+  return glue(glue(s)).replace(/ ([—–])/g, NB + "$1").replace(/(глава|стих|текст|том) (?=\d)/g, "$1" + NB)
+    .replace(/(Кришна|Гауранга|Радха) (?=Лил)/g, "$1" + NB);
 };
 
 /** Абзацы внутри одного блока базы (в исходнике — перенос строки). */

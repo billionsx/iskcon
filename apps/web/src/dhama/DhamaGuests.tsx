@@ -33,13 +33,24 @@ function words(g: Guest, it: GuestItem, feed: boolean): { title: string; sub: st
   return { title: say(it.who || g.who) || HOME, sub: sub || null };
 }
 
-function Tile({ item, label, onOpen }: { item: GuestItem; label: string; onOpen: () => void }) {
+/** Подпись прямо под плиткой: в хронике — слова поста и день, в строке гостя — только отличие от неё.
+ *  У альбома подпись одна на все кадры: повторять её под каждым незачем. */
+function under(it: GuestItem, prev: GuestItem | undefined, feed: boolean): { name: string; day: string } {
+  const same = !!prev && prev.cap === it.cap && prev.when === it.when && prev.who === it.who;
+  if (feed) return { name: same ? "" : say(it.cap), day: same ? "" : (it.when ?? "").replace(/ \d{4}$/, "") };
+  return same ? { name: "", day: "" } : { name: say(it.who || it.cap), day: it.who ? say(it.cap) : it.when ?? "" };
+}
+
+function Tile({ item, label, note, onOpen }: { item: GuestItem; label: string; note: { name: string; day: string }; onOpen: () => void }) {
   const pic = item.kind === "image" ? item.src : item.poster;
   return (
+    <div className="mds-cell">
     <button type="button" className="mds-tile" aria-label={`${item.kind === "video" ? "Смотреть" : "Открыть фото"}: ${label}`} onClick={onOpen}>
       {pic ? <img src={lite(pic)} onError={liteFallback(pic)} onLoad={unbox} alt="" loading="lazy" decoding="async" /> : null}
       {item.kind === "video" && <span className="mds-tile-time"><PlayGlyph />{clock(item.dur)}</span>}
     </button>
+    {(note.name || note.day) && <p className="mds-cell-note" aria-hidden>{note.name && <b>{note.name}</b>}{note.day && <span>{note.day}</span>}</p>}
+    </div>
   );
 }
 
@@ -65,7 +76,7 @@ export function DhamaGuests({ guests, title = "Гости Дхамы", label, fe
               <div className="mds-tiles">
                 {frames.map((it, ii) => {
                   const w = words(g, it, feed);
-                  return <Tile key={it.src} item={it} label={[w.title, w.sub].filter(Boolean).join(", ")} onOpen={() => setOpen({ row: gi, at: ii })} />;
+                  return <Tile key={it.src} item={it} label={[w.title, w.sub].filter(Boolean).join(", ")} note={under(it, frames[ii - 1], feed)} onOpen={() => setOpen({ row: gi, at: ii })} />;
                 })}
               </div>
             )}

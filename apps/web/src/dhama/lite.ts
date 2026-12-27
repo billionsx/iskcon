@@ -36,7 +36,7 @@ export function unbox(e: SyntheticEvent<HTMLImageElement>) {
     const bar = (at: (i: number, j: number) => boolean) => { let i = 0; while (i < N * 0.42) { let on = 0; for (let j = 0; j < N; j++) if (at(i, j)) on++; if (on > N * 0.04) return i / N; i++; } return 0; };   // темно до середины — это ночной кадр, а не поле
     const sides = [bar((i, j) => lit(i, j)), bar((i, j) => lit(N - 1 - i, j))];
     const ends = [bar((i, j) => lit(j, i)), bar((i, j) => lit(j, N - 1 - i))];
-    const pair = ([a, b]: number[]) => (Math.min(a, b) >= 0.08 && Math.abs(a - b) <= 0.05 ? Math.max(a, b) : 0);
+    const pair = ([a, b]: number[]) => (Math.min(a, b) >= 0.012 && Math.abs(a - b) <= 0.05 ? Math.max(a, b) : 0);
     const mx = pair(sides), my = pair(ends);
     if (!mx && !my) return;
     const tw = img.clientWidth, th = img.clientHeight, nw = img.naturalWidth, nh = img.naturalHeight;

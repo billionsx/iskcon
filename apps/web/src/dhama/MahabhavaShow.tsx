@@ -263,7 +263,7 @@ function Count({ to, suffix = "" }: { to: number; suffix?: string }) {
     const io = new IntersectionObserver((es) => {
       if (done || !es.some((e) => e.isIntersecting)) return;
       done = true; const t0 = performance.now(); const dur = 1400;
-      const tick = (t: number) => { const k = Math.min(1, (t - t0) / dur); setV(Math.round(to * (1 - Math.pow(1 - k, 4)))); if (k < 1) raf = requestAnimationFrame(tick); };
+      const tick = (t: number) => { const k = Math.max(0, Math.min(1, (t - t0) / dur));   /* первый кадр бывает раньше t0: число мелькало со знаком минус */ setV(Math.round(to * (1 - Math.pow(1 - k, 4)))); if (k < 1) raf = requestAnimationFrame(tick); };
       raf = requestAnimationFrame(tick);
     }, { threshold: 0.6 });
     io.observe(el);
