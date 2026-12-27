@@ -197,7 +197,10 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
   onOpenBook: (work: string) => void;
   onNavigate: (href: string) => void;
 }) {
-  const [q, setQ] = useState("");
+  // 27.12.2026: ссылка вида /search?q=… открывала пустой поиск — запросом нельзя было поделиться.
+  const [q, setQ] = useState(() => {
+    try { return (new URLSearchParams(window.location.search).get("q") || "").slice(0, 120); } catch { return ""; }
+  });
   const [res, setRes] = useState<Results | null>(null);
   const [loading, setLoading] = useState(false);
   const [filter, setFilter] = useState<GroupKey | "all">("all");
