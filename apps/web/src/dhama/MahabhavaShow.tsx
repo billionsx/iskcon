@@ -487,6 +487,9 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     // появления
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: el, threshold: 0, rootMargin: "0px 0px 0px 0px" }   /* порог 0: высокая сцена (гости) никогда не наберёт долю видимости */);
     el.querySelectorAll(".mds-reveal").forEach((n) => io.observe(n));
+    // узлы, появившиеся позже (поворот экрана пересобирает столбцы гостей), иначе остались бы невидимыми
+    const late = new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (!(n instanceof Element)) return; if (n.matches(".mds-reveal:not(.in)")) io.observe(n); n.querySelectorAll(".mds-reveal:not(.in)").forEach((x) => io.observe(x)); })));
+    late.observe(el, { childList: true, subtree: true });
     // прокрутка → --p
     let raf = 0;
     const paint = () => {
@@ -514,7 +517,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(paint); };
     el.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", onScroll);
     paint();
-    return () => { io.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+    return () => { io.disconnect(); late.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
   }, [scenes]);
 
   let afterChapter = false; let numsShown = false;
