@@ -154,9 +154,9 @@ function unbox(e: React.SyntheticEvent<HTMLImageElement>) {
     const dark = (x: number) => { let n = 0; for (let y = 0; y < H; y += 2) { const k = (y * W + x) * 4; if (d[k] + d[k + 1] + d[k + 2] < 36) n++; } return n >= (H / 2) * 0.96; };
     let l = 0; while (l < W / 2 && dark(l)) l++;
     let r = 0; while (r < W / 2 && dark(W - 1 - r)) r++;
-    const m = Math.min(l, r) / W;
-    if (m < 0.08 || Math.abs(l - r) > 4) return;
-    img.style.transformOrigin = "50% 12%";
+    if (Math.min(l, r) / W < 0.08 || Math.abs(l - r) > 4) return;
+    const m = Math.max(l, r) / W;
+    img.style.transformOrigin = "50% 0%";
     img.style.transform = `scale(${(1 / (1 - 2 * m) + 0.02).toFixed(3)})`;
   } catch { /* кадр остаётся как есть */ }
 }
