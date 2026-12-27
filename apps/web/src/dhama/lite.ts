@@ -37,7 +37,10 @@ export function unbox(e: SyntheticEvent<HTMLImageElement>) {
     const sides = [bar((i, j) => lit(i, j)), bar((i, j) => lit(N - 1 - i, j))];
     const ends = [bar((i, j) => lit(j, i)), bar((i, j) => lit(j, N - 1 - i))];
     const pair = ([a, b]: number[]) => (Math.min(a, b) >= 0.012 && Math.abs(a - b) <= 0.05 ? Math.max(a, b) : 0);
-    const mx = pair(sides), my = pair(ends);
+    // На одном поле бывает надпись («24 HOUR KIRTAN»): второе поле чистое, а напротив почти всё темно — это тоже поля.
+    const dim = (n: number, at: (i: number, j: number) => boolean) => { let on = 0, all = 0; for (let i = 0; i < n * N; i++) for (let j = 0; j < N; j++) { all++; if (at(i, j)) on++; } return all > 0 && on / all < 0.14; };
+    const top = pair(ends) || (ends[1] >= 0.1 && dim(ends[1] - 0.03, (i, j) => lit(j, i)) ? ends[1] : 0);
+    const mx = pair(sides), my = top;
     if (!mx && !my) return;
     const tw = img.clientWidth, th = img.clientHeight, nw = img.naturalWidth, nh = img.naturalHeight;
     if (!tw || !th || !nw || !nh) return;

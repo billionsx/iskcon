@@ -124,8 +124,8 @@ export function AudioShowcaseCard({
           {loading
             ? <span aria-hidden style={{ width: 17, height: 17, borderRadius: "50%", border: "2px solid color-mix(in srgb, var(--color-on-gold) 28%, transparent)", borderTopColor: "var(--color-on-gold)", animation: "iolspin .8s linear infinite" }} />
             : playing
-              ? <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden><path d="M7.5 5h3.2v14H7.5zM13.3 5h3.2v14h-3.2z" fill="currentColor" /></svg>
-              : <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden style={{ marginLeft: 2 }}><path d="M8 5v14l11-7z" fill="currentColor" /></svg>}
+              ? <svg width={bare ? 20 : 15} height={bare ? 20 : 15} viewBox="0 0 24 24" aria-hidden><path d="M7.5 5h3.2v14H7.5zM13.3 5h3.2v14h-3.2z" fill="currentColor" /></svg>
+              : <svg width={bare ? 20 : 15} height={bare ? 20 : 15} viewBox="0 0 24 24" aria-hidden style={{ marginLeft: 2 }}><path d="M8 5v14l11-7z" fill="currentColor" /></svg>}
         </button>
 
         <div role="slider" aria-label="Перемотка" aria-valuemin={0} aria-valuemax={Math.round(dur)} aria-valuenow={Math.round(cur)}
@@ -134,7 +134,7 @@ export function AudioShowcaseCard({
           onPointerMove={(e) => { if (e.buttons) seekTo(e.clientX, e.currentTarget); }}
           onPointerUp={() => setGrab(false)} onPointerCancel={() => setGrab(false)}
           style={{ position: "relative", flex: 1, height: 20, display: "flex", alignItems: "center", cursor: "pointer", touchAction: "none" }}>
-          <span style={{ position: "absolute", left: 0, right: 0, height: grab ? 6 : 4, borderRadius: 999, background: "var(--color-glass-thin)", transition: "height .16s" }} />
+          <span style={{ position: "absolute", left: 0, right: 0, height: grab ? 6 : 4, borderRadius: 999, background: bare ? "var(--color-hairline)" : "var(--color-glass-thin)", transition: "height .16s" }} />
           <span style={{ position: "absolute", left: 0, width: `${pct * 100}%`, height: grab ? 6 : 4, borderRadius: 999, background: GOLD, transition: "height .16s" }} />
           {live && <span aria-hidden style={{ position: "absolute", left: `calc(${pct * 100}% - ${grab ? 7 : 6}px)`, width: grab ? 14 : 12, height: grab ? 14 : 12, borderRadius: "50%", background: "var(--color-bg-2)", boxShadow: "0 1px 4px rgba(0,0,0,.28)", border: `1.5px solid ${GOLD}`, transition: "width .16s, height .16s" }} />}
         </div>
