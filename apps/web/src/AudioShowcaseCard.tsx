@@ -41,10 +41,13 @@ export interface AudioShowcaseCardProps {
   favMeta?: { t?: string; s?: string; h?: string };
   onMore?: () => void;
   flash?: (m: string) => void;
+  /** Только строка управления: имя, обложка и действия уже стоят рядом на самой странице
+   *  (строка гостя в презентации Дхамы). Звучит при этом одна запись на экране. */
+  bare?: boolean;
 }
 
 export function AudioShowcaseCard({
-  src, title, presenter, kindLabel, cover, durationHint, favKey, favMeta, onMore, flash,
+  src, title, presenter, kindLabel, cover, durationHint, favKey, favMeta, onMore, flash, bare,
 }: AudioShowcaseCardProps) {
   const ref = useRef<HTMLAudioElement>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -87,17 +90,19 @@ export function AudioShowcaseCard({
   const time = live ? `${fmtTime(cur)}${total ? ` / ${total}` : ""}` : total;
   const coverSrc = cover || AUDIO_FALLBACK_COVER_LIGHT;
 
+  const solo = () => { if (bare) document.querySelectorAll<HTMLMediaElement>("audio, video").forEach((m) => { if (m !== ref.current) m.pause(); }); };
+
   return (
-    <div ref={box} style={{ margin: "10px 0 0", padding: 10, borderRadius: 18, background: "var(--color-bg-2)", border: "0.5px solid var(--color-hairline)" }}>
+    <div ref={box} style={bare ? undefined : { margin: "10px 0 0", padding: 10, borderRadius: 18, background: "var(--color-bg-2)", border: "0.5px solid var(--color-hairline)" }}>
       <audio ref={ref} src={src} preload="none"
-        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
+        onPlay={() => { setPlaying(true); solo(); }} onPause={() => setPlaying(false)}
         onWaiting={() => setLoading(true)} onPlaying={() => setLoading(false)} onCanPlay={() => setLoading(false)}
         onEnded={() => { setPlaying(false); setCur(0); }}
         onLoadedMetadata={(e) => { const d = e.currentTarget.duration; if (isFinite(d)) setDur(d); }}
         onTimeUpdate={(e) => setCur(e.currentTarget.currentTime)} />
 
       {/* обложка честная: без скрима, с волосяным кольцом — она сама себе граница */}
-      <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+      {!bare && <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
         <img src={coverSrc} alt="" loading="lazy"
           style={{ width: 56, height: 56, flexShrink: 0, borderRadius: 13, objectFit: "cover", display: "block", background: "var(--color-bg-3)", boxShadow: "inset 0 0 0 0.5px var(--color-hairline)" }} />
 
@@ -110,12 +115,12 @@ export function AudioShowcaseCard({
         <span style={{ flexShrink: 0 }}>
           <CardActionBtns favKey={favKey} meta={favMeta} flash={flash} size={30} plain onMore={onMore || (() => {})} />
         </span>
-      </div>
+      </div>}
 
       {/* строка управления: кнопка — скраббер — время. Пустых слотов нет. */}
-      <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 12 }}>
-        <button type="button" aria-label={playing ? "Пауза" : "Слушать"} onClick={toggle}
-          style={{ width: 40, height: 40, flexShrink: 0, borderRadius: "50%", border: "none", padding: 0, cursor: "pointer", background: GOLD, color: "var(--color-on-gold)", display: "grid", placeItems: "center", boxShadow: "0 2px 10px color-mix(in srgb, var(--color-gold) 34%, transparent)", transition: "transform .16s cubic-bezier(.22,1,.36,1)", transform: playing ? "scale(0.94)" : "none", WebkitTapHighlightColor: "transparent" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: bare ? 16 : 12, marginTop: bare ? 0 : 12 }}>
+        <button type="button" aria-label={bare ? `${playing ? "Пауза" : "Слушать"}: ${title}` : playing ? "Пауза" : "Слушать"} onClick={toggle}
+          style={{ width: bare ? 48 : 40, height: bare ? 48 : 40, flexShrink: 0, borderRadius: "50%", border: "none", padding: 0, cursor: "pointer", background: GOLD, color: "var(--color-on-gold)", display: "grid", placeItems: "center", boxShadow: "0 2px 10px color-mix(in srgb, var(--color-gold) 34%, transparent)", transition: "transform .16s cubic-bezier(.22,1,.36,1)", transform: playing ? "scale(0.94)" : "none", WebkitTapHighlightColor: "transparent" }}>
           {loading
             ? <span aria-hidden style={{ width: 17, height: 17, borderRadius: "50%", border: "2px solid color-mix(in srgb, var(--color-on-gold) 28%, transparent)", borderTopColor: "var(--color-on-gold)", animation: "iolspin .8s linear infinite" }} />
             : playing
@@ -134,7 +139,7 @@ export function AudioShowcaseCard({
           {live && <span aria-hidden style={{ position: "absolute", left: `calc(${pct * 100}% - ${grab ? 7 : 6}px)`, width: grab ? 14 : 12, height: grab ? 14 : 12, borderRadius: "50%", background: "var(--color-bg-2)", boxShadow: "0 1px 4px rgba(0,0,0,.28)", border: `1.5px solid ${GOLD}`, transition: "width .16s, height .16s" }} />}
         </div>
 
-        <span style={{ flexShrink: 0, minWidth: 40, textAlign: "right", fontFamily: "var(--font-text)", fontSize: "var(--text-caption2)", fontVariantNumeric: "tabular-nums", color: "var(--color-label-3)" }}>{time}</span>
+        <span style={{ flexShrink: 0, minWidth: 40, textAlign: "right", fontFamily: "var(--font-text)", fontSize: bare ? "var(--text-footnote)" : "var(--text-caption2)", fontVariantNumeric: "tabular-nums", color: bare ? "var(--color-label-2)" : "var(--color-label-3)" }}>{time}</span>
       </div>
     </div>
   );

@@ -9,11 +9,12 @@
  * Движение привязано к прокрутке одним слушателем: он пишет в элементы CSS-переменную
  * --p (0…1), всё остальное считает CSS (show.css). Перерисовок React на прокрутке нет.
  */
-import { lite, liteFallback } from "./lite";
+import { lite, liteFallback, unbox } from "./lite";
+import { canon as clean, paras, typo } from "./canon";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import "./show.css";
 import { DhamaGuests, type Guest } from "./DhamaGuests";
-import { Lightbox } from "../ui/Gallery";
+import { FilmViewer } from "./FilmViewer";
 
 interface Block { kind: string; text: string | null; image: string | null }
 
@@ -21,14 +22,14 @@ type Scene =
   | { t: "path"; steps: string[] }
   | { t: "chapter"; title: string; lead: string | null }
   | { t: "statement"; text: string }
-  | { t: "rail"; images: string[]; caps: (string | null)[] }
+  | { t: "rail"; images: string[]; caps: (string | null)[]; eyebrow: string | null }
   | { t: "youtube"; id: string }
   | { t: "roster"; groups: RosterGroup[] }
-  | { t: "figure"; src: string }
+  | { t: "figure"; src: string; cap: string | null }
   | { t: "text"; paras: string[] }
   | { t: "mile"; year: string; text: string }
   | { t: "quote"; text: string; sign: string | null }
-  | { t: "essay"; title: string | null; byline: string | null; paras: string[] }
+  | { t: "essay"; title: string | null; byline: string | null; paras: string[]; link: string | null }
   | { t: "guests"; guests: Guest[] }
   | { t: "chronicle"; months: Guest[] }
   | { t: "instagram"; feed: Guest[] };
@@ -39,23 +40,24 @@ interface Extras {
   visitors?: { intro: string[]; groups: { title: string; names: string[] }[] };
   roster?: RosterGroup[];
   youtube?: { id: string; after: string }[];
+  /** заголовки, у которых при переносе потерялось начало: как в базе → как на исходной странице */
+  titles?: Record<string, string>;
+  /** текст, стоявший между двумя лентами алтаря: после какого снимка, сам текст, обращение под ним */
+  statement?: { after: string; text: string; quote?: string };
+  /** с какого снимка в ленте гостей начинаются фигуры алтаря */
+  altar?: { from: string; eyebrow: string };
+  essay_link?: string;
 }
 
 const isPath = (s: string | null) => !!s && (s.match(/→/g) || []).length >= 4 && s.length < 160;
-// Текст исходной страницы приводится к канону проекта на лету: «Гауранга Лила» без дефиса (ЗКН-И003),
-// «Радха Кришна Лила», опечатка «преданнами». Слова основателя не переписываются — только написание.
-const LILA_CASE = (m: string, tail: string) => "Лил" + tail;
-const clean = (s: string | null) => (s || "").replace(/\u00a0/g, " ")
-  .replace(/Радха-Кришн[аы]-лил([а-яё]*)/g, (_m, t) => "Радха Кришна Лил" + t)
-  .replace(/Гауранга-лил([а-яё]*)/g, (_m, t) => "Гауранга " + LILA_CASE("", t))
-  .replace(/Кришна-лил([а-яё]*)/g, (_m, t) => "Кришна " + LILA_CASE("", t))
-  .replace(/преданнами/g, "преданными")
-  .trim();
+/** Слова писаний и ачарьев — всегда в кавычках: часть цитат пришла без них. */
+const quoted = (s: string) => (/^[«„]/.test(s) ? s : `«${s.replace(/\.$/, "")}».`);
 
 /** Блоки страницы → сцены. Первый кадр и вводка уходят в героя. */
 function build(blocks: Block[]) {
   const scenes: Scene[] = [];
   let hero: string | null = null; let lead: string | null = null; let stat = 0;
+  let figCap: string | null = null;   // подпись, стоявшая абзацем перед снимком
   // то, что было на исходной странице и не легло в обычные блоки (подписи лежат прямо в фото-блоках)
   let extras: Extras = {};
   const xb = blocks.find((b) => b.kind === "extras");
@@ -64,6 +66,7 @@ function build(blocks: Block[]) {
   const filmAfter = (text: string) => {
     for (let k = yt.length - 1; k >= 0; k--) if (yt[k].after !== "__roster__" && text.includes(yt[k].after)) { scenes.push({ t: "youtube", id: yt[k].id }); yt.splice(k, 1); }
   };
+  const used = new Set<number>();   // снимок, который уже встал перед своим описанием
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i]; const next = blocks[i + 1]; const txt = clean(b.text);
     if ((b.kind === "heading" || b.kind === "para") && isPath(txt)) {
@@ -71,10 +74,11 @@ function build(blocks: Block[]) {
       const head = steps[0].split(/\s+/); steps[0] = head[head.length - 1];
       scenes.push({ t: "path", steps }); continue;
     }
+    if (used.has(i)) continue;
     if (b.kind === "heading") {
       let l: string | null = null;
       if (next && ((next.kind === "heading" && clean(next.text).length > 90) || next.kind === "accent")) { l = clean(next.text); i++; }
-      scenes.push({ t: "chapter", title: txt, lead: l });
+      scenes.push({ t: "chapter", title: extras.titles?.[txt] ?? txt, lead: l });
       if (/150\s+Личност/i.test(txt) && extras.roster?.length) {
         scenes.push({ t: "roster", groups: extras.roster });
         yt.filter((y) => y.after === "__roster__").forEach((y) => scenes.push({ t: "youtube", id: y.id }));
@@ -87,17 +91,42 @@ function build(blocks: Block[]) {
       while (j < blocks.length && blocks[j].kind === "image") { if (blocks[j].image) { imgs.push(blocks[j].image as string); caps.push(clean(blocks[j].text) || null); } j++; }
       i = j - 1;
       if (!hero && imgs.length) { hero = imgs.shift() as string; caps.shift(); }
-      if (imgs.length > 1) scenes.push({ t: "rail", images: imgs, caps }); else if (imgs.length === 1) scenes.push({ t: "figure", src: imgs[0] });
+      // одна серия в базе — это бывшие две-три ленты исходной страницы: режем там, где они стояли
+      let part: { images: string[]; caps: (string | null)[]; eyebrow: string | null } = { images: [], caps: [], eyebrow: null };
+      const flush = (eyebrow: string | null) => {
+        if (part.images.length > 1) scenes.push({ t: "rail", ...part });
+        else if (part.images.length === 1) scenes.push({ t: "figure", src: part.images[0], cap: part.caps[0] ?? figCap });
+        figCap = null; part = { images: [], caps: [], eyebrow };
+      };
+      imgs.forEach((src, k) => {
+        if (src === extras.altar?.from) flush(extras.altar.eyebrow);
+        part.images.push(src); part.caps.push(caps[k]);
+        if (src === extras.statement?.after) {
+          flush(null); scenes.push({ t: "statement", text: extras.statement.text });
+          if (extras.statement.quote) scenes.push({ t: "quote", text: extras.statement.quote, sign: null });
+        }
+      });
+      flush(null);
       continue;
     }
     if (b.kind === "para") {
       let j = i; const ps: string[] = [];
-      while (j < blocks.length && blocks[j].kind === "para" && !isPath(clean(blocks[j].text))) { const c = clean(blocks[j].text); if (c) ps.push(c); j++; }
+      while (j < blocks.length && blocks[j].kind === "para" && !isPath(clean(blocks[j].text))) { const c = clean(blocks[j].text); if (c) ps.push(...paras(c)); j++; }
       i = j - 1;
+      // «На фотографии…» — сначала сама фотография, потом рассказ о ней
+      if (/^На фотографии/.test(ps[0] ?? "")) {
+        let k = j; while (k < blocks.length && isPath(clean(blocks[k].text))) k++;
+        if (blocks[k]?.kind === "image" && blocks[k].image && blocks[k + 1]?.kind !== "image") {
+          scenes.push({ t: "figure", src: blocks[k].image as string, cap: clean(blocks[k].text) || null }); used.add(k);
+        }
+      }
       if (ps.length >= 8) {
         const title = ps[0].length <= 48 ? (ps.shift() as string) : null;
         const byline = ps[0] && ps[0].length <= 60 ? (ps.shift() as string) : null;
-        scenes.push({ t: "essay", title, byline, paras: ps });
+        if (blocks[j]?.kind === "image" && ps[ps.length - 1].length <= 120 && !/[.!?»]$/.test(ps[ps.length - 1])) figCap = ps.pop() as string;
+        const src = ps.findIndex((x) => /^Оригинал статьи$/i.test(x));
+        if (src >= 0) ps.splice(src, 1);
+        scenes.push({ t: "essay", title, byline, paras: ps, link: src >= 0 ? extras.essay_link ?? null : null });
       } else if (ps.length) scenes.push({ t: "text", paras: ps });
       continue;
     }
@@ -105,8 +134,8 @@ function build(blocks: Block[]) {
       const signed = next && next.kind === "sign";
       const ym = !signed ? txt.match(/^В (?:том же )?((?:19|20)\d\d) году,?\s+([\s\S]+)$/) : null;
       if (ym) scenes.push({ t: "mile", year: ym[1], text: ym[2].slice(0, 1).toLocaleUpperCase("ru") + ym[2].slice(1) });
-      else if (!signed && txt.length > 280) scenes.push({ t: "text", paras: [txt] });
-      else scenes.push({ t: "quote", text: txt, sign: signed ? clean(next.text) : null });
+      else if (!signed && txt.length > 280) scenes.push({ t: "text", paras: paras(txt) });
+      else scenes.push({ t: "quote", text: signed ? quoted(txt) : txt, sign: signed ? clean(next.text) : null });
       filmAfter(txt);
       if (signed) i++;
       continue;
@@ -135,33 +164,18 @@ const vars = (o: Record<string, string | number>) => o as unknown as CSSProperti
 
 /** Текст, проявляющийся слово за словом вслед за прокруткой. */
 function Words({ text }: { text: string }) {
-  const w = text.split(/\s+/);
-  return <p className="mds-words" data-p style={vars({ "--n": w.length })}>{w.map((x, i) => <span key={i} style={vars({ "--i": i })}>{x}{" "}</span>)}</p>;
+  const blocks = paras(text).map((p) => typo(p).split(/ +/));   // только обычный пробел: неразрывный держит предлог при слове
+  const n = blocks.reduce((a, w) => a + w.length, 0); let i = 0;
+  return <div className="mds-words" data-p style={vars({ "--n": n })}>{blocks.map((w, b) => <p key={b}>{w.map((x) => { const k = i++; return <span key={k} style={vars({ "--i": k })}>{x}{" "}</span>; })}</p>)}</div>;
 }
 
-/* Кадр из вертикального видео бывает сохранён с чёрными полями по бокам —
- * в карточке 4:5 это узкая полоса на чёрном. Меряем поля и приближаем кадр. */
-function unbox(e: React.SyntheticEvent<HTMLImageElement>) {
-  const img = e.currentTarget;
-  if (img.dataset.unboxed) return;
-  img.dataset.unboxed = "1";
-  try {
-    const W = 64, H = 80;
-    const c = document.createElement("canvas"); c.width = W; c.height = H;
-    const g = c.getContext("2d", { willReadFrequently: true }); if (!g) return;
-    g.drawImage(img, 0, 0, W, H);
-    const d = g.getImageData(0, 0, W, H).data;
-    const dark = (x: number) => { let n = 0; for (let y = 0; y < H; y += 2) { const k = (y * W + x) * 4; if (d[k] + d[k + 1] + d[k + 2] < 36) n++; } return n >= (H / 2) * 0.96; };
-    let l = 0; while (l < W / 2 && dark(l)) l++;
-    let r = 0; while (r < W / 2 && dark(W - 1 - r)) r++;
-    if (Math.min(l, r) / W < 0.08 || Math.abs(l - r) > 4) return;
-    const m = Math.max(l, r) / W;
-    img.style.transformOrigin = "50% 0%";
-    img.style.transform = `scale(${(1 / (1 - 2 * m) + 0.02).toFixed(3)})`;
-  } catch { /* кадр остаётся как есть */ }
+/** Короткая мысль проявляется по словам, длинная — спокойными абзацами. */
+function Lead({ text }: { text: string }) {
+  if (text.length <= 420) return <Words text={text} />;
+  return <>{paras(text).map((p, i) => <p key={i} className="mds-lead mds-reveal">{typo(p)}</p>)}</>;
 }
 
-function Rail({ images, caps }: { images: string[]; caps?: (string | null)[] }) {
+function Rail({ images, caps, eyebrow }: { images: string[]; caps?: (string | null)[]; eyebrow?: string | null }) {
   const track = useRef<HTMLDivElement>(null);
   const [idx, setIdx] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
@@ -170,11 +184,12 @@ function Rail({ images, caps }: { images: string[]; caps?: (string | null)[] }) 
   const go = (dir: number) => track.current?.scrollBy({ left: dir * step(), behavior: "smooth" });
   return (
     <div className="mds-rail mds-reveal">
+      {eyebrow && <div className="mds-eyebrow mds-rail-title">{eyebrow}</div>}
       <div ref={track} className="mds-rail-track" onScroll={(e) => setIdx(Math.max(0, Math.min(n - 1, Math.round(e.currentTarget.scrollLeft / Math.max(1, step())))))}>
         {images.map((src, i) => (
-          <button key={i} type="button" className="mds-shot" aria-label={`Фотография ${i + 1} из ${n}`} onClick={() => setOpen(i)}>
+          <button key={i} type="button" className="mds-shot" aria-label={caps?.[i] ? `Открыть фото: ${caps[i]}` : `Фотография ${i + 1} из ${n}`} onClick={() => setOpen(i)}>
             <img src={lite(src)} onError={liteFallback(src)} alt={caps?.[i] ?? ""} loading="lazy" decoding="async" onLoad={unbox} />
-            {caps?.[i] && <span className="mds-shot-cap">{caps[i]}</span>}
+            {caps?.[i] && <span className="mds-shot-cap">{typo(caps[i] as string)}</span>}
           </button>
         ))}
       </div>
@@ -186,7 +201,7 @@ function Rail({ images, caps }: { images: string[]; caps?: (string | null)[] }) 
           <button type="button" className="mds-arrow" aria-label="Вперёд" disabled={idx >= n - 1} onClick={() => go(1)}><Chevron dir="right" /></button>
         </div>
       </div>
-      {open !== null && <Lightbox images={images} captions={caps} start={open} onClose={() => setOpen(null)} />}
+      {open !== null && <FilmViewer frames={images.map((src, i) => ({ kind: "image", src, title: caps?.[i] ? typo(caps[i] as string) : null }))} start={open} onClose={() => setOpen(null)} />}
     </div>
   );
 }
@@ -208,24 +223,33 @@ function Film({ id }: { id: string }) {
   );
 }
 
-/** Состав алтаря: личности по группам; у кого есть карточка — открывается по нажатию. */
-function Roster({ groups, onOpen }: { groups: RosterGroup[]; onOpen?: (id: string) => void }) {
+/** Состав алтаря: личности по группам; у кого есть карточка — открывается по нажатию.
+ *  Полторы сотни имён подряд — это семь экранов телефона: группа раскрывается по желанию. */
+const ROSTER_HEAD = 12;
+function RosterList({ g, onOpen }: { g: RosterGroup; onOpen?: (id: string) => void }) {
+  const [all, setAll] = useState(g.items.length <= ROSTER_HEAD + 3);
+  const list = all ? g.items : g.items.slice(0, ROSTER_HEAD);
   return (
-    <div className="mds-roster">
-      {groups.map((g, gi) => (
-        <div key={gi} className="mds-roster-group mds-reveal">
-          <div className="mds-roster-head"><span className="mds-eyebrow">{g.title}</span><span className="mds-roster-n">{g.items.length}</span></div>
-          <ul>
-            {g.items.map((it, k) => (
-              <li key={k}>{it.id && onOpen
-                ? <button type="button" onClick={() => onOpen(it.id as string)}>{it.name}<Chevron dir="right" /></button>
-                : <span>{it.name}</span>}</li>
-            ))}
-          </ul>
-        </div>
-      ))}
+    <div className="mds-roster-group mds-reveal">
+      <div className="mds-roster-head"><h3 className="mds-eyebrow">{typo(clean(g.title))}</h3><span className="mds-roster-n">{g.items.length}</span></div>
+      <ul>
+        {list.map((it, k) => (
+          <li key={k}>{it.id && onOpen
+            ? <button type="button" onClick={() => onOpen(it.id as string)}>{it.name}<Chevron dir="right" /></button>
+            : <span>{it.name}</span>}</li>
+        ))}
+      </ul>
+      {!all && <button type="button" className="mds-more mds-more-quiet" onClick={() => setAll(true)}>Показать все {g.items.length}</button>}
     </div>
   );
+}
+function Roster({ groups, onOpen }: { groups: RosterGroup[]; onOpen?: (id: string) => void }) {
+  return <div className="mds-roster">{groups.map((g, gi) => <RosterList key={gi} g={g} onOpen={onOpen} />)}</div>;
+}
+
+/** Подпись под цитатой: каждый источник — своей строкой, слова с дефисом не рвутся. */
+function Sign({ text }: { text: string }) {
+  return <figcaption>{text.split(/\s+·\s+/).map((x, i) => <span key={i}>{typo(x).replace(/-/g, "-\u2060")}</span>)}</figcaption>;
 }
 
 /** Число, которое досчитывается, когда сцена вошла в кадр. */
@@ -248,14 +272,17 @@ function Count({ to, suffix = "" }: { to: number; suffix?: string }) {
   return <b ref={ref} className="mds-gold">{v}{suffix}</b>;
 }
 
-function Essay({ title, byline, paras }: { title: string | null; byline: string | null; paras: string[] }) {
+function Essay({ title, byline, text, link }: { title: string | null; byline: string | null; text: string[]; link: string | null }) {
   const [open, setOpen] = useState(false);
   return (
     <article className="mds-essay mds-reveal">
       {byline && <div className="mds-eyebrow">{byline}</div>}
       {title && <h3>{title}</h3>}
-      <div style={{ marginTop: "1.4em" }}>{(open ? paras : paras.slice(0, 2)).map((p, i) => <p key={i} className="mds-text">{p}</p>)}</div>
-      {paras.length > 2 && <button type="button" className="mds-more" onClick={() => setOpen(!open)}>{open ? "Свернуть" : "Читать полностью"}</button>}
+      <div style={{ marginTop: "1.4em" }}>{(open ? text : text.slice(0, 2)).map((p, i) => <p key={i} className="mds-text">{typo(p)}</p>)}</div>
+      <div className="mds-essay-foot">
+        {text.length > 2 && <button type="button" className="mds-more" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "Свернуть" : "Читать полностью"}</button>}
+        {link && <a className="mds-link" href={link} target="_blank" rel="noopener noreferrer">Оригинал статьи<Chevron dir="right" /></a>}
+      </div>
     </article>
   );
 }
@@ -316,55 +343,55 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         break;
       case "chapter":
         out.push(<section key={i} className="mds-scene"><div className="mds-col" style={{ maxWidth: 1024 }}>
-          <h2 className="mds-headline mds-reveal">{s.title}</h2>
-          {s.lead && (s.lead.length <= 420 ? <Words text={s.lead} /> : <p className="mds-lead mds-reveal">{s.lead}</p>)}
+          <h2 className="mds-headline mds-reveal">{typo(s.title)}</h2>
+          {s.lead && <Lead text={s.lead} />}
         </div></section>);
         break;
       case "statement":
-        out.push(<section key={i} className={cls}><div className="mds-col" style={{ maxWidth: 1024 }}>{s.text.length <= 420 ? <Words text={s.text} /> : <p className="mds-lead mds-reveal">{s.text}</p>}</div></section>);
+        out.push(<section key={i} className={cls}><div className="mds-col" style={{ maxWidth: 1024 }}><Lead text={s.text} /></div></section>);
         break;
-      case "rail": out.push(<section key={i} className={cls} style={tight ? { paddingTop: 0 } : undefined}><Rail images={s.images} caps={s.caps} /></section>); break;
+      case "rail": out.push(<section key={i} className={cls} style={tight ? { paddingTop: 0 } : undefined}><Rail images={s.images} caps={s.caps} eyebrow={s.eyebrow} /></section>); break;
       case "youtube": out.push(<section key={i} className="mds-scene"><Film id={s.id} /></section>); break;
       case "roster": out.push(<section key={i} className="mds-scene mds-tight"><Roster groups={s.groups} onOpen={onOpen} /></section>); break;
-      case "figure": out.push(<section key={i} className={cls} style={tight ? { paddingTop: 0 } : undefined}><figure className="mds-figure mds-reveal"><img src={s.src} alt="" loading="lazy" decoding="async" /></figure></section>); break;
-      case "text": out.push(<section key={i} className={cls}><div className="mds-col mds-reveal">{s.paras.map((p, k) => <p key={k} className="mds-text">{p}</p>)}</div></section>); break;
+      case "figure": out.push(<section key={i} className={cls} style={tight ? { paddingTop: 0 } : undefined}><figure className="mds-figure mds-reveal"><img src={s.src} alt={s.cap ?? ""} loading="lazy" decoding="async" />{s.cap && <figcaption>{typo(s.cap)}</figcaption>}</figure></section>); break;
+      case "text": out.push(<section key={i} className={cls}><div className="mds-col mds-reveal">{s.paras.map((p, k) => <p key={k} className="mds-text">{typo(p)}</p>)}</div></section>); break;
       case "mile": out.push(<section key={i} className={cls}><div className="mds-col mds-mile mds-reveal" style={{ maxWidth: 1024 }}><b className="mds-gold">{s.year}</b>{(() => {
         const m = s.text.match(/^([\s\S]{20,220}?[.!?])\s+([\s\S]+)$/);
-        return m ? <div><p>{m[1]}</p><p className="mds-text">{m[2]}</p></div> : <p>{s.text}</p>;
+        return m ? <div><p>{typo(m[1])}</p><p className="mds-text">{typo(m[2])}</p></div> : <p>{typo(s.text)}</p>;
       })()}</div></section>); break;
       case "quote":
         out.push(<section key={i} className="mds-scene"><figure className="mds-quote mds-reveal">
-          <blockquote className={s.text.length > 260 ? "long" : undefined}>{s.text}</blockquote>
-          {s.sign && <figcaption>{s.sign}</figcaption>}
+          <blockquote className={s.text.length > 260 ? "long" : undefined}>{typo(s.text)}</blockquote>
+          {s.sign && <Sign text={s.sign} />}
         </figure></section>);
         break;
-      case "essay": out.push(<section key={i} className="mds-scene"><Essay title={s.title} byline={s.byline} paras={s.paras} /></section>); break;
+      case "essay": out.push(<section key={i} className="mds-scene"><Essay title={s.title} byline={s.byline} text={s.paras} link={s.link} /></section>); break;
       case "guests": out.push(<section key={i} className="mds-scene"><div className="mds-guests">
         <h2 className="mds-headline mds-reveal">Гости Дхамы</h2>
         {extras.visitors && (
           <div className="mds-visitors">
-            {extras.visitors.intro.length > 0 && <p className="mds-lead mds-reveal">{extras.visitors.intro.join(" ")}</p>}
+            {extras.visitors.intro.length > 0 && <p className="mds-lead mds-reveal">{typo(extras.visitors.intro.join(" "))}</p>}
             <div className="mds-visitors-grid">
               {extras.visitors.groups.map((g, k) => (
                 <div key={k} className="mds-reveal" style={vars({ "--d": `${k * 80}ms` })}>
-                  <div className="mds-eyebrow">{g.title}</div>
+                  <h3 className="mds-eyebrow">{g.title}</h3>
                   <ul>{g.names.map((n, q) => <li key={q}>{n}</li>)}</ul>
                 </div>
               ))}
             </div>
           </div>
         )}
-        <div className="mds-reveal" style={{ marginTop: "clamp(8px, 2vw, 24px)" }}><DhamaGuests guests={s.guests} title={null} /></div>
+        <div className="mds-reveal"><DhamaGuests guests={s.guests} title={null} /></div>
       </div></section>); break;
       case "instagram": out.push(<section key={i} className="mds-scene"><div className="mds-guests">
         <div className="mds-eyebrow mds-reveal">Instagram</div>
         <h2 className="mds-headline mds-reveal">@mahabhava</h2>
-        <div className="mds-reveal" style={{ marginTop: "clamp(8px, 2vw, 24px)" }}><DhamaGuests guests={s.feed} title={null} /></div>
+        <div className="mds-reveal"><DhamaGuests guests={s.feed} title={null} label="Instagram @mahabhava" feed /></div>
       </div></section>); break;
       case "chronicle": out.push(<section key={i} className="mds-scene"><div className="mds-guests">
         <div className="mds-eyebrow mds-reveal">День за днём</div>
         <h2 className="mds-headline mds-reveal">Хроника Дхамы</h2>
-        <div className="mds-reveal" style={{ marginTop: "clamp(8px, 2vw, 24px)" }}><DhamaGuests guests={s.months} title={null} /></div>
+        <div className="mds-reveal"><DhamaGuests guests={s.months} title={null} label="Хроника Дхамы" feed /></div>
       </div></section>); break;
     }
   });
@@ -384,7 +411,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
           <div className="mds-hero-copy">
             <div className="mds-eyebrow">{extras.eyebrow || "Mahābhāva Dhāma"}</div>
             <h1>{name}</h1>
-            {lead && <p className="mds-hero-lead">{lead}</p>}
+            {lead && <p className="mds-hero-lead">{typo(lead)}</p>}
           </div>
           <div className="mds-cue" aria-hidden><Chevron dir="down" /></div>
         </div>

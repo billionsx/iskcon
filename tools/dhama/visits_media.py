@@ -206,6 +206,7 @@ def blocks_of(plan, guests):
             row = {"kind": "image" if it["kind"] == "photo" else it["kind"], "src": base + it["file"]}
             if it.get("poster"): row["poster"] = base + it["poster"]
             if it.get("duration"): row["dur"] = it["duration"]
+            row.update({k: v for k, v in ((g.get("frames") or {}).get(str(it["post"])) or {}).items() if k in ("who", "cap", "when")})
             items.append(row)
         if items: gs.append({"who": g["who"], "when": g["when"], "items": items})
     return [("guests", json.dumps(gs, ensure_ascii=False), None)] if gs else []

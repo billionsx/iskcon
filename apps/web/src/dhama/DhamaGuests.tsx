@@ -1,90 +1,83 @@
 /**
- * Гости Дхамы — те, кто пришёл в Mahābhāva Dhāma лично.
+ * Гости Дхамы — те, кто пришёл в Mahābhāva Dhāma лично; тем же строем — хроника и лента Instagram.
  *
  * Не лента роликов во всю ширину (так раздел читался свалкой: десяток вертикальных
- * видео подряд, имя теряется между ними), а строки гостей: имя и день встречи, под
- * ними — узкая горизонтальная лента кадров. Кадр открывает просмотр на весь экран;
- * страница при этом остаётся страницей, а не плеером.
+ * видео подряд, имя теряется между ними), а строки: имя и день, под ними — горизонтальная
+ * лента кадров от края до края. Кадр открывает просмотр на весь экран с тем же именем;
+ * остальные кадры строки листаются там же.
  *
  * Данные — один блок страницы (kind = "guests", text = JSON), файлы — своё хранилище.
  */
-import { lite, liteFallback } from "./lite";
 import { useState } from "react";
-import { createPortal } from "react-dom";
-import { MediaViewer, type ViewerMedia } from "../MediaViewer";
+import "./show.css";
+import { canon, typo } from "./canon";
+import { clock, lite, liteFallback, unbox } from "./lite";
 import { AudioShowcaseCard } from "../AudioShowcaseCard";
+import { FilmViewer, type Frame } from "./FilmViewer";
 
-export interface GuestItem { kind: "video" | "image" | "audio"; src: string; poster?: string | null; dur?: number | null }
+/** who / cap / when у кадра — когда он отличается от строки: свой человек, своя подпись, свой день. */
+export interface GuestItem { kind: "video" | "image" | "audio"; src: string; poster?: string | null; dur?: number | null; who?: string; cap?: string; when?: string }
 export interface Guest { who: string; when: string; items: GuestItem[] }
 
-const TILE_W = 132;
-
-function clock(sec?: number | null): string | null {
-  if (!sec || sec <= 0) return null;
-  const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
-  return `${m}:${s < 10 ? "0" : ""}${s}`;
-}
+const HOME = "Mahābhāva Dhāma";
+const say = (s?: string | null) => typo(canon(s));
 
 function PlayGlyph() {
   return <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden><path d="M7 4.5v15l13-7.5z" fill="currentColor" /></svg>;
 }
 
+/** Имя и подпись кадра. В строке гостя впереди имя, в хронике — слова поста, а месяц уступает дню. */
+function words(g: Guest, it: GuestItem, feed: boolean): { title: string; sub: string | null } {
+  if (feed) return { title: say(it.cap) || HOME, sub: it.when || g.who || null };
+  const sub = [say(it.cap), it.when ?? g.when].filter(Boolean).join(" · ");
+  return { title: say(it.who || g.who) || HOME, sub: sub || null };
+}
+
 function Tile({ item, label, onOpen }: { item: GuestItem; label: string; onOpen: () => void }) {
-  const [pressed, setPressed] = useState(false);
-  const off = () => setPressed(false);
   const pic = item.kind === "image" ? item.src : item.poster;
-  const t = clock(item.dur);
   return (
-    <button type="button" aria-label={item.kind === "video" ? `Смотреть: ${label}` : `Открыть фото: ${label}`} onClick={onOpen}
-      onPointerDown={() => setPressed(true)} onPointerUp={off} onPointerLeave={off} onPointerCancel={off}
-      style={{ position: "relative", flex: "0 0 auto", width: `var(--guest-tile, ${TILE_W}px)`, aspectRatio: "3 / 4", padding: 0, border: "none", cursor: "pointer",
-        borderRadius: "var(--radius-md)", overflow: "hidden", background: "var(--color-fill-1)", scrollSnapAlign: "start",
-        transform: pressed ? "scale(0.97)" : "none", transition: "transform .16s ease" }}>
-      {pic ? <img src={lite(pic)} onError={liteFallback(pic)} alt="" loading="lazy" decoding="async" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} /> : null}
-      {item.kind === "video" && (
-        <span style={{ position: "absolute", left: 8, bottom: 8, display: "inline-flex", alignItems: "center", gap: 4, height: 22, padding: "0 8px 0 7px",
-          borderRadius: 11, background: "rgba(0,0,0,0.52)", color: "rgba(255,255,255,0.96)", backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)",
-          fontFamily: "var(--font-text)", fontSize: "var(--text-caption2)", fontWeight: "var(--weight-semibold)", fontVariantNumeric: "tabular-nums" }}>
-          <PlayGlyph />{t}
-        </span>
-      )}
+    <button type="button" className="mds-tile" aria-label={`${item.kind === "video" ? "Смотреть" : "Открыть фото"}: ${label}`} onClick={onOpen}>
+      {pic ? <img src={lite(pic)} onError={liteFallback(pic)} onLoad={unbox} alt="" loading="lazy" decoding="async" /> : null}
+      {item.kind === "video" && <span className="mds-tile-time"><PlayGlyph />{clock(item.dur)}</span>}
     </button>
   );
 }
 
-export function DhamaGuests({ guests, title = "Гости Дхамы" }: { guests: Guest[]; title?: string | null }) {
-  const [viewer, setViewer] = useState<ViewerMedia | null>(null);
+export function DhamaGuests({ guests, title = "Гости Дхамы", label, feed = false }: { guests: Guest[]; title?: string | null; label?: string; feed?: boolean }) {
+  const [open, setOpen] = useState<{ row: number; at: number } | null>(null);
   const list = guests.filter((g) => g.items?.length);
   if (!list.length) return null;
+  const framesOf = (g: Guest) => g.items.filter((it) => it.kind !== "audio");
+  const shown: Frame[] = open ? framesOf(list[open.row]).map((it) => {
+    const w = words(list[open.row], it, feed);
+    return { kind: it.kind === "video" ? "video" : "image", src: it.src, poster: it.poster, title: w.title, sub: w.sub };
+  }) : [];
   return (
-    <section aria-label={title ?? "Гости Дхамы"} style={{ margin: title ? "var(--space-8) 0 0" : 0 }}>
-      {title && <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "var(--text-title3)", fontWeight: "var(--weight-bold)", letterSpacing: "var(--ls-title3)", lineHeight: "var(--lh-title3)", color: "var(--color-label)" }}>{title}</h2>}
+    <section className={feed ? "mds-rows mds-feed" : "mds-rows"} aria-label={title ?? label ?? "Гости Дхамы"}>
+      {title && <h2 className="mds-rows-title">{title}</h2>}
       {list.map((g, gi) => {
-        const frames = g.items.filter((it) => it.kind !== "audio");
-        const sounds = g.items.filter((it) => it.kind === "audio");
+        const frames = framesOf(g);
         return (
-          <div key={gi} style={{ marginTop: "var(--space-5)", paddingTop: "var(--space-5)", borderTop: "1px solid var(--color-hairline)" }}>
-            {g.who && <div className="guest-who" style={{ fontFamily: "var(--font-text)", fontSize: "var(--guest-name, var(--text-headline))", lineHeight: "var(--lh-headline)", fontWeight: "var(--weight-semibold)", color: "var(--color-label)" }}>{g.who}</div>}
-            {g.when && <div style={{ marginTop: 2, fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", lineHeight: "var(--lh-footnote)", color: "var(--color-label-2)" }}>{g.when}</div>}
+          <div key={gi} className="mds-row">
+            {g.who && <h3 className="mds-row-who">{say(g.who)}</h3>}
+            {g.when && <div className="mds-row-when">{typo(g.when)}</div>}
             {frames.length > 0 && (
-              <div style={{ display: "flex", gap: 8, marginTop: "var(--space-3)", overflowX: "auto", scrollSnapType: "x proximity", WebkitOverflowScrolling: "touch", scrollbarWidth: "none" }}>
-                {frames.map((it, ii) => (
-                  <Tile key={ii} item={it} label={g.who || "Mahābhāva Dhāma"}
-                    onOpen={() => setViewer({ type: it.kind === "video" ? "video" : "image", url: it.src, title: g.who || "Mahābhāva Dhāma", subtitle: g.when })} />
-                ))}
+              <div className="mds-tiles">
+                {frames.map((it, ii) => {
+                  const w = words(g, it, feed);
+                  return <Tile key={it.src} item={it} label={[w.title, w.sub].filter(Boolean).join(", ")} onOpen={() => setOpen({ row: gi, at: ii })} />;
+                })}
               </div>
             )}
-            {sounds.map((it, si) => (
-              <div key={si} style={{ marginTop: "var(--space-3)" }}>
-                <AudioShowcaseCard src={it.src} title={g.who} presenter={g.when} kindLabel="Аудио" durationHint={clock(it.dur) ?? undefined}
-                  favKey={`content-audio:${it.src}`} favMeta={{ t: g.who, s: g.when }} />
+            {g.items.filter((it) => it.kind === "audio").map((it) => (
+              <div key={it.src} className="mds-sound">
+                <AudioShowcaseCard bare src={it.src} title={say(g.who) || HOME} durationHint={clock(it.dur) ?? undefined} favKey={`content-audio:${it.src}`} />
               </div>
             ))}
           </div>
         );
       })}
-      {/* в тело документа: внутри сцены с transform просмотр вставал не на весь экран */}
-      {viewer && createPortal(<MediaViewer media={viewer} onClose={() => setViewer(null)} />, document.body)}
+      {open && <FilmViewer frames={shown} start={open.at} onClose={() => setOpen(null)} />}
     </section>
   );
 }

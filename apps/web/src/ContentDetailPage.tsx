@@ -333,6 +333,9 @@ export default function ContentDetailPage({ slug, onBack, onOpenContent, onOpenB
   // Mahābhāva Dhāma — не статья, а презентация: тот же набор блоков, собранный сценами.
   if (data && data.slug === "-mahabhava" && useBlocks) return <MahabhavaShow name={data.name} blocks={blocks} onBack={onBack} cover={cover} onOpen={(id) => onOpenContent(id)} />;
 
+  // Пока презентация грузится, экран уже тёмный: белая страница со словом «Загрузка…» вспыхивала перед фильмом.
+  if (!data && !err && /^[-/]?mahabhava$/.test(slug)) return <div role="status" aria-label="Загрузка" style={{ position: "fixed", inset: 0, zIndex: 70, background: "rgb(0,0,0)" }} />;
+
   return (
     <div style={{ position: "fixed", top: 0, bottom: 0, left: "var(--safe-l)", right: "var(--safe-r)", margin: "0 auto", width: "100%", maxWidth: "var(--read-max)", zIndex: 70, display: "flex", flexDirection: "column", background: "var(--color-bg)" }}>
       {/* nav bar: прозрачный над hero → liquid-glass со scroll-edge blur; заголовок проявляется */}

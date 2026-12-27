@@ -11,7 +11,7 @@ kind="instagram" (ord 9002) — лента @mahabhava одной строкой 
 
 Env: как у visits_media.py · ONLY=ig|tg (по умолчанию оба) · LIMIT=N (сколько новых файлов за запуск)
 """
-import asyncio, json, os, subprocess, sys
+import asyncio, json, os, re, subprocess, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -50,6 +50,41 @@ def poster_of(video, dest):
     return dest.exists()
 
 
+MONTHS_OF = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"]
+# Instagram подписан по-английски: гость, прямо названный в подписи, получает имя по-русски, как на всей странице.
+# Метка аккаунта (@…) именем не считается: она не говорит, кто в кадре.
+IG_NAMES = [
+    (r"departure of a prem[iī] Vai[sṣ][nṇ]ava", "Памяти Шрилы Нава Кишора даса Бабаджи Махараджа"),
+    (r"^Meeting in Mayapur with Śrīla Nirañjana Swāmī", "Встреча со Шрилой Ниранджаной Свами Махараджем в Маяпуре"),
+    (r"^Meeting with Śrīla Nirañjana Swāmī", "Встреча со Шрилой Ниранджаной Свами Махараджем"),
+    (r"Bhakti Vijñāna Goswāmī Mahārāja", "Шрила Бхакти Вигьяна Госвами Махарадж, последний даршан Картики"),
+    (r"^Last Kārtika Darśan of Mahābhāva Dhāma, V", "Последний даршан Картики в Махабхава Дхаме"),
+    (r"^About Indradyumna Swami", "Об Индрадьюмне Свами Махарадже. Дханурдхара Свами Махарадж"),
+    (r"^Radha Damodara Vilasa Bus", "Автобус «Радха Дамодара Виласа». Вишнуджана Свами, Тамал Кришна Госвами и Дханурдхара Свами Махараджи"),
+    (r"^Prāṇ Kṛṣṇa Dāsa Bābājī Mahārāja is", "Пран Кришна дас Бабаджи Махарадж в Махабхава Дхаме"),
+]
+
+
+def caption_of(text, limit=140):
+    """Подпись кадра — первая строка поста слугой Дхамы: без эмодзи, подписи «dāsa», ссылок и меток аккаунтов."""
+    t = re.sub(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200d]", "", text or "")
+    t = re.sub(r"(?im)^\s*d[aā]sa\s*$", "", t)
+    t = re.sub(r"\(?https?://\S+\)?|@[\w.]+|\*\*|__", "", t)
+    line = next((p.strip(" —-") for p in t.split("\n") if len(p.strip(" —-.")) > 2), "")
+    if re.fullmatch(r"\S(\s+\S)+", line): line = " ".join("".join(w.split()) for w in re.split(r"\s{2,}", line))   # «Ж И В О Й   А Л Т А Р Ь»
+    line = re.sub(r"\s+", " ", line)
+    if len(line) > limit:
+        ends = [m.end() for m in re.finditer(r"[.!?…]»?(?=\s)", line[:limit + 1])]
+        line = line[:ends[-1]] if ends and ends[-1] > 24 else line[:limit].rsplit(" ", 1)[0].rstrip(" ,;:—-") + "…"
+        if line.count("«") > line.count("»"): line += "»"
+    return line
+
+
+def ig_caption(text):
+    t = re.sub(r"@[\w.]+", "", text or "").strip()
+    return next((ru for rx, ru in IG_NAMES if re.search(rx, t)), None) or caption_of(text)
+
+
 def plan():
     """Что должно быть в хронике: [{key, kind, date, file, poster, dur, src}] — свежие сверху."""
     visits = json.loads(vm.PLAN.read_text(encoding="utf-8"))
@@ -57,27 +92,33 @@ def plan():
     by = {m["id"]: m for m in ms}
     used, used_ig = set(), set()
     for g in visits["guests"]:
-        used_ig |= set((g.get("ig") or [])[:vm.IG_PER_GUEST])
+        used_ig |= set((g.get("ig") or [])[:vm.IG_PER_GUEST]) | set(g.get("ig_dupes") or [])
         for pid in g["posts"]:
             head = by.get(pid); used.add(pid)
             if head and head.get("grouped_id"):
                 used |= {m["id"] for m in ms if m.get("grouped_id") == head["grouped_id"]}
+    album = {}   # подпись альбома стоит у одного его кадра — она относится ко всем
+    for m in ms:
+        if m.get("grouped_id") and (m.get("text") or "").strip(): album.setdefault(m["grouped_id"], m["text"])
+    text_of = lambda m: (m.get("text") or "").strip() or album.get(m.get("grouped_id"), "")
+    igt = json.loads((ROOT / "docs" / "data" / "dhama" / "instagram-mahabhava.json").read_text(encoding="utf-8"))["posts"]
+    igt = {p["shortcode"]: p.get("caption") or "" for p in igt}
     items = []
     for m in ms:
         if m["id"] in used or m.get("fwd_from"): continue
         if m.get("media") == "photo":
-            items.append({"key": f"tg-{m['id']}", "kind": "image", "date": m["date"][:10], "file": f"anudasa-{m['id']}.jpg", "tg": m["id"]})
+            items.append({"key": f"tg-{m['id']}", "kind": "image", "date": m["date"][:10], "file": f"anudasa-{m['id']}.jpg", "tg": m["id"], "cap": caption_of(text_of(m))})
         elif m.get("media") == "video":
             items.append({"key": f"tg-{m['id']}", "kind": "video", "date": m["date"][:10], "file": f"anudasa-{m['id']}.mp4",
-                          "poster": f"anudasa-{m['id']}-poster.jpg", "dur": int(m.get("duration") or 0), "tg": m["id"]})
+                          "poster": f"anudasa-{m['id']}-poster.jpg", "dur": int(m.get("duration") or 0), "tg": m["id"], "cap": caption_of(text_of(m))})
     ig = json.loads(vm.IG_URLS.read_text(encoding="utf-8"))["media"]
     for code, mi in ig.items():
         if code in used_ig or not mi.get("date"): continue
         if mi.get("type") == "VIDEO":
             items.append({"key": f"ig-{code}", "kind": "video", "date": mi["date"], "file": f"ig-{code}.mp4", "poster": f"ig-{code}-poster.jpg",
-                          "url": mi.get("url"), "thumb": mi.get("thumb")})
+                          "url": mi.get("url"), "thumb": mi.get("thumb"), "cap": ig_caption(igt.get(code))})
         else:
-            items.append({"key": f"ig-{code}", "kind": "image", "date": mi["date"], "file": f"ig-{code}.jpg", "url": mi.get("url")})
+            items.append({"key": f"ig-{code}", "kind": "image", "date": mi["date"], "file": f"ig-{code}.jpg", "url": mi.get("url"), "cap": ig_caption(igt.get(code))})
     items.sort(key=lambda x: (x["date"], x["key"]), reverse=True)
     return visits["page_slug"], items
 
@@ -87,6 +128,8 @@ def publish(slug, items, have):
         row = {"kind": it["kind"], "src": "/media/" + PREFIX + it["file"]}
         if it.get("poster") and it["poster"] in have: row["poster"] = "/media/" + PREFIX + it["poster"]
         if it.get("dur"): row["dur"] = it["dur"]
+        if it.get("cap"): row["cap"] = it["cap"]
+        if "tg" in it: row["when"] = f"{int(it['date'][8:])} {MONTHS_OF[int(it['date'][5:7]) - 1]} {it['date'][:4]}"   # у Instagram числа поста днём события не считаются
         return row
     rows, cur, feed = [], None, []
     for it in items:
