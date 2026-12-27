@@ -392,3 +392,14 @@
 .mds-view-prev { left: 20px; } .mds-view-next { right: 20px; }
 @media (hover: hover) and (min-width: 760px) { .mds-view-prev, .mds-view-next { display: grid; } }
 @media (prefers-reduced-motion: reduce) { .mds-view { animation: none; } }
+
+/* ── опора в писаниях: цитаты под словами даса ── */
+.mds-proofs { padding-top: clamp(44px, 6vw, 76px); }
+.mds-proof-grid { display: grid; gap: clamp(32px, 4.4vw, 56px) clamp(32px, 5vw, 64px); }
+.mds-proof-grid figure { margin: 0; padding-top: clamp(18px, 2vw, 24px); border-top: 1px solid var(--mds-line); }
+.mds-proof-grid blockquote { margin: 0; font-size: var(--mds-intro); line-height: 1.46; color: var(--mds-ink); text-wrap: pretty; }
+.mds-proof-grid figcaption { margin-top: 14px; font-size: var(--text-subhead); line-height: 1.45; font-weight: 500; color: var(--mds-ink-2); }
+.mds-proof-grid figcaption span { display: block; text-wrap: pretty; }
+.mds-proof-grid.one { max-width: 640px; margin: 0 auto; text-align: center; }
+@media (min-width: 760px) { .mds-proof-grid:has(> :nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .mds-proof-grid:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

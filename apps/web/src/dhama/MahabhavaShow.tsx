@@ -19,7 +19,9 @@ import { SCRIPTURE_VOICE } from "../ui/voice";
 
 interface Block { kind: string; text: string | null; image: string | null }
 
-type Scene =
+/** Опора в писаниях: цитата дословно и точная ссылка. Встаёт под словами даса. */
+interface Proof { text: string; sign: string }
+type Scene = { proofs?: Proof[] } & (
   | { t: "path"; steps: string[] }
   | { t: "chapter"; title: string; lead: string | null }
   | { t: "statement"; text: string }
@@ -37,7 +39,7 @@ type Scene =
   | { t: "essay"; title: string | null; byline: string | null; paras: string[]; link: string | null }
   | { t: "guests"; guests: Guest[] }
   | { t: "chronicle"; months: Guest[] }
-  | { t: "instagram"; feed: Guest[] };
+  | { t: "instagram"; feed: Guest[] });
 
 interface Stop { place: string; when: string; text: string; kind: "video" | "image"; src: string; poster?: string; dur?: number }
 /** Где встаёт сцена из постов: рядом со сценой этого вида, в которой есть эти слова. */
@@ -62,6 +64,10 @@ interface Extras {
   slogan?: string;
   /** сцены из канала даса и @mahabhava: слова дословно, источник каждой — в original-extras.json */
   scenes?: { before?: Anchor; after?: Anchor; scene: Scene }[];
+  /** слово основателя 27.12.2026: каждое утверждение подкреплено стихом или словом ачарьев */
+  proofs?: { at: Anchor; items: Proof[] }[];
+  /** прежние цитаты базы, приведённые дословно к изданию библиотеки: примета → текст */
+  scripture?: Record<string, string>;
 }
 
 const isPath = (s: string | null) => !!s && (s.match(/→/g) || []).length >= 4 && s.length < 160;
@@ -150,7 +156,10 @@ function build(blocks: Block[]) {
       const ym = !signed ? txt.match(/^В (?:том же )?((?:19|20)\d\d) году,?\s+([\s\S]+)$/) : null;
       if (ym) scenes.push({ t: "mile", year: ym[1], text: ym[2].slice(0, 1).toLocaleUpperCase("ru") + ym[2].slice(1) });
       else if (!signed && txt.length > 280) scenes.push({ t: "text", paras: paras(txt) });
-      else scenes.push({ t: "quote", text: signed ? quoted(txt) : txt, sign: signed ? clean(next.text) : null });
+      else {
+        const exact = signed ? Object.entries(extras.scripture ?? {}).find(([k]) => txt.includes(k))?.[1] : undefined;
+        scenes.push({ t: "quote", text: exact ?? (signed ? quoted(txt) : txt), sign: signed ? clean(next.text) : null });
+      }
       filmAfter(txt);
       if (signed) i++;
       continue;
@@ -173,6 +182,10 @@ function build(blocks: Block[]) {
     // места не нашлось (текст в базе поправили) — сцена встаёт перед гостями, а не пропадает
     const g = scenes.findIndex((s) => s.t === "guests");
     scenes.splice(a.t === "end" ? scenes.length : at >= 0 ? at + (x.before ? 0 : 1) : g >= 0 ? g : scenes.length, 0, x.scene);
+  }
+  for (const x of extras.proofs ?? []) {
+    const s = scenes.find((y) => y.t === x.at.t && !y.proofs && (!x.at.has || JSON.stringify(y).includes(x.at.has)));
+    if (s) s.proofs = x.items;
   }
   return { scenes, hero, lead, guests: stat, extras };
 }
@@ -364,6 +377,22 @@ function Sign({ text }: { text: string }) {
   return <figcaption>{text.split(/\s+·\s+/).map((x, i) => <span key={i}>{typo(x).replace(/-/g, "-\u2060")}</span>)}</figcaption>;
 }
 
+/** Опора под словами даса: одна цитата или несколько рядом, каждая со своей ссылкой. */
+function Proofs({ items, center, narrow }: { items: Proof[]; center: boolean; narrow: boolean }) {
+  return (
+    <section className="mds-scene mds-proofs">
+      <div className="mds-col" style={narrow ? undefined : { maxWidth: 1024 }}>
+        <div className={`mds-proof-grid${center && items.length === 1 ? " one" : ""}`}>{items.map((x, k) => (
+          <figure key={k} className="mds-reveal" style={vars({ "--d": `${(k % 2) * 120}ms` })}>
+            <blockquote style={SCRIPTURE_VOICE}>{typo(x.text)}</blockquote>
+            <Sign text={x.sign} />
+          </figure>
+        ))}</div>
+      </div>
+    </section>
+  );
+}
+
 /** Число, которое досчитывается, когда сцена вошла в кадр. */
 function Count({ to, suffix = "" }: { to: number; suffix?: string }) {
   const ref = useRef<HTMLElement>(null);
@@ -434,6 +463,8 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     const tight = afterChapter && (s.t === "rail" || s.t === "figure" || s.t === "text" || s.t === "mile" || s.t === "statement" || s.t === "roster");
     const cls = "mds-scene" + (tight ? " mds-tight" : "");
     afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road";
+    if (s.proofs) afterChapter = false;
+    const proofs = s.proofs ? <Proofs key={`${i}p`} items={s.proofs} center={s.t === "quote"} narrow={s.t === "text"} /> : null;
     switch (s.t) {
       case "path":
         out.push(
@@ -444,6 +475,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
             </ol>
           </div></section>,
         );
+        if (proofs) out.push(proofs);
         if (!numsShown) { numsShown = true; out.push(
           <section key={`${i}n`} className="mds-scene"><div className="mds-nums">
             <div className="mds-num mds-reveal"><Count to={150} suffix="+" /><span>Личностей на алтаре</span></div>
@@ -510,6 +542,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         <div className="mds-reveal"><DhamaGuests guests={s.months} title={null} label="Хроника Дхамы" feed /></div>
       </div></section>); break;
     }
+    if (proofs && s.t !== "path") out.push(proofs);
   });
 
   return (
