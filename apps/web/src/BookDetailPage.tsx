@@ -536,7 +536,7 @@ export function Author() {
           Его Божественная Милость · Ачарья-основатель Международного общества сознания Кришны (ИСККОН)
         </div>
         <div style={{ marginTop: 12, display: "inline-flex", alignItems: "center", padding: "5px 12px", borderRadius: 999, border: `0.5px solid ${LINE}`, fontSize: "var(--text-footnote)", fontWeight: 600, color: INK }}>
-          1896-1977
+          1896–1977
         </div>
       </header>
 
@@ -1225,22 +1225,25 @@ function Contents({ chapters, onOpenChapter, prose = false, flashId, onConsumeFl
   const chCount = chapters ? chapters.filter((c) => { const n = Number(c.number); return n >= 1 && n <= 999; }).length : 0;
   const listRef = useRef<HTMLDivElement | null>(null);
   const flashCh = useChapterFlash(chapters ? flashId : null, onConsumeFlash, listRef);
+  const single = !prose && !!chapters && chapters.length === 1;
   return (
     <div ref={listRef} style={{ padding: "24px 20px 12px" }}>
-      <SectionTitle>{chapters ? (prose ? `${chCount} ${plural(chCount, "глава", "главы", "глав")}` : `${chapters.length} ${plural(chapters.length, "глава", "главы", "глав")}`) : "Содержание"}</SectionTitle>
+      {/* 27.12.2026: у книги из одних стихов («Нектар наставлений», «Шикшаштака») стояло «1 глава · 1 · Стихи» —
+          глав в ней нет. Заголовок называет то, что внутри: число стихов. */}
+      <SectionTitle>{chapters ? (prose ? `${chCount} ${plural(chCount, "глава", "главы", "глав")}` : single ? `${chapters[0].verses} ${plural(chapters[0].verses, "стих", "стиха", "стихов")}` : `${chapters.length} ${plural(chapters.length, "глава", "главы", "глав")}`) : "Содержание"}</SectionTitle>
       {!chapters && <div style={{ fontSize: "var(--text-subhead)", color: INK2 }}>Загрузка оглавления…</div>}
       {chapters && (
         <ol style={{ margin: 0, padding: 0, listStyle: "none" }}>
           {chapters.map((c, i) => {
             const n = Number(c.number);
-            const showNum = !prose || (n >= 1 && n <= 999);
+            const showNum = !single && (!prose || (n >= 1 && n <= 999));
             return (
               <li key={c.id} data-chid={c.id} style={{ position: "relative", background: flashCh === c.id ? "rgba(210,170,27,0.13)" : "transparent", borderRadius: 12, transition: "background 0.5s var(--ease-ios)", scrollMarginTop: 80 }}>
                 <Pressable onClick={() => onOpenChapter(c)} style={{ display: "flex", alignItems: "center", gap: 16, padding: "14px 0" }}>
                   <span style={{ flexShrink: 0, width: 22, textAlign: "center", fontSize: "var(--text-subhead)", fontWeight: 700, fontVariantNumeric: "tabular-nums", color: GOLDT }}>{showNum ? c.number : ""}</span>
                   <span style={{ flex: 1, minWidth: 0 }}>
-                    <span style={{ display: "block", fontSize: "var(--text-callout)", lineHeight: 1.3, fontWeight: 500, color: INK }}>{c.title_ru}</span>
-                    {!prose && <span style={{ display: "block", marginTop: 2, fontSize: "var(--text-footnote)", color: INK3 }}>{c.verses} {plural(c.verses, "стих", "стиха", "стихов")}</span>}
+                    <span style={{ display: "block", fontSize: "var(--text-callout)", lineHeight: 1.3, fontWeight: 500, color: INK }}>{single ? "Читать с первого стиха" : c.title_ru}</span>
+                    {!prose && !single && <span style={{ display: "block", marginTop: 2, fontSize: "var(--text-footnote)", color: INK3 }}>{c.verses} {plural(c.verses, "стих", "стиха", "стихов")}</span>}
                   </span>
                   <span style={{ color: INK3 }}><ChevronIcon size={17} /></span>
                 </Pressable>
