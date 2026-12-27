@@ -6,21 +6,22 @@
  * «Брихад-Бхагаватамрита», часть 2, и ЧЧ Мадхья 21.50–54; слова каждой ступени лежат в original-extras.json.
  * Холсты рисуют только миры и свет: ни Божеств, ни личностей здесь нет.
  */
-import { clamp, earth, glow, smooth, type Draw } from "./stage";
+import { clamp, earth, glow, smooth, stamp, type Draw } from "./stage";
 
 const TAU = Math.PI * 2; type G = CanvasRenderingContext2D; type RGB = [number, number, number];
 const seeded = (s: number) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
 const css = (c: RGB, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${(a < 0 ? 0 : a > 1 ? 1 : a).toFixed(3)})`;
 const mix = (a: RGB, b: RGB, k: number): RGB => [0, 1, 2].map((i) => Math.round(a[i] + (b[i] - a[i]) * k)) as RGB;
 const spark = (g: G, x: number, y: number, r: number, a: number) => { if (a <= 0.01 || r <= 0) return; g.globalAlpha = a > 1 ? 1 : a; g.drawImage(glow(), x - r, y - r, r * 2, r * 2); };
-/** Мягкий свет любого цвета. */
-const halo = (g: G, x: number, y: number, r: number, c: RGB, a: number) => { if (a <= 0.01 || r <= 0) return; const f = g.createRadialGradient(x, y, 0, x, y, r); f.addColorStop(0, css(c, a)); f.addColorStop(0.35, css(c, a * 0.36)); f.addColorStop(1, css(c, 0)); g.globalAlpha = 1; g.fillStyle = f; g.fillRect(x - r, y - r, r * 2, r * 2); };
+/** Мягкий свет любого цвета: оттиск на цвет, дальше только копия. */
+const halo = (g: G, x: number, y: number, r: number, c: RGB, a: number) => { if (a <= 0.01 || r <= 0) return; const s = stamp("h" + c, 192, (q, n) => { const m = n / 2; const f = q.createRadialGradient(m, m, 0, m, m, m); f.addColorStop(0, css(c, 1)); f.addColorStop(0.35, css(c, 0.36)); f.addColorStop(0.7, css(c, 0.09)); f.addColorStop(1, css(c, 0)); q.fillStyle = f; q.fillRect(0, 0, n, n); }); g.globalAlpha = a > 1 ? 1 : a; g.drawImage(s, x - r, y - r, r * 2, r * 2); g.globalAlpha = 1; };
 /** Планета: свет падает сверху слева, край тает в сиянии. */
 const world = (g: G, x: number, y: number, r: number, lit: RGB, dark: RGB, a = 1) => {
-  if (a <= 0.01 || r < 0.5) return; g.globalAlpha = a; const f = g.createRadialGradient(x - r * 0.38, y - r * 0.44, r * 0.06, x, y, r); f.addColorStop(0, css(mix(lit, [255, 255, 255], 0.55))); f.addColorStop(0.32, css(lit)); f.addColorStop(1, css(dark)); g.fillStyle = f; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.globalAlpha = 1;
+  if (a <= 0.01 || r < 0.5) return; const big = r > 40; const s = stamp((big ? "W" : "w") + lit + dark, big ? 512 : 96, (q, n) => { const m = n / 2, R = m - 1; const f = q.createRadialGradient(m - R * 0.38, m - R * 0.44, R * 0.06, m, m, R); f.addColorStop(0, css(mix(lit, [255, 255, 255], 0.55))); f.addColorStop(0.32, css(lit)); f.addColorStop(1, css(dark)); q.fillStyle = f; q.beginPath(); q.arc(m, m, R, 0, TAU); q.fill(); });
+  g.globalAlpha = a > 1 ? 1 : a; g.drawImage(s, x - r, y - r, r * 2, r * 2); g.globalAlpha = 1;
 };
 /** Лотос, раскрытый к зрителю: ряды лепестков от внешних к внутренним. */
-const lotus = (g: G, x: number, y: number, R: number, open: number, rows: number, count: number, out: RGB, inn: RGB, a: number, turn = 0, tilt = 0.62, upTo = 1) => {
+const petals = (g: G, x: number, y: number, R: number, open: number, rows: number, count: number, out: RGB, inn: RGB, a: number, turn = 0, tilt = 0.62, upTo = 1) => {
   if (a <= 0.01 || R < 1) return;
   for (let r = 0; r < rows; r++) {
     const k = r / Math.max(1, rows - 1 || 1); const len = R * (1 - k * 0.62) * (0.35 + 0.65 * open); const n = Math.max(6, Math.round(count * (1 - k * 0.45))); const wd = (len * Math.PI) / n * (1.05 + 0.25 * k); const c = mix(out, inn, rows > 1 ? k : 0.35);
@@ -33,6 +34,13 @@ const lotus = (g: G, x: number, y: number, R: number, open: number, rows: number
     }
   }
   g.globalAlpha = 1;
+};
+
+/** Раскрытый лотос не меняется, только поворачивается: рисуется раз, дальше — копия под углом. */
+const lotus = (g: G, x: number, y: number, R: number, open: number, rows: number, count: number, out: RGB, inn: RGB, a: number, turn = 0, tilt = 0.62, upTo = 1) => {
+  if (a <= 0.01 || R < 1) return; if (upTo < 1) { petals(g, x, y, R, open, rows, count, out, inn, a, turn, tilt, upTo); return; }
+  const s = stamp(["L", rows, count, out, inn].join(), 768, (q, n) => petals(q, n / 2, n / 2, n / 2 - 2, 1, rows, count, out, inn, 1, 0, 1)); const k = R * (0.35 + 0.65 * open);
+  g.save(); g.globalAlpha = a > 1 ? 1 : a; g.translate(x, y); g.scale(1, tilt); g.rotate(turn - (1 - open) * 0.5); g.drawImage(s, -k, -k, k * 2, k * 2); g.restore(); g.globalAlpha = 1;
 };
 
 /* ════ путешествие ════ */

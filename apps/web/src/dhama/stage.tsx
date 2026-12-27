@@ -30,35 +30,52 @@ export function Pin({ len, steps, className, label, chapter, children }: { len: 
 
 export type Draw = (g: CanvasRenderingContext2D, w: number, h: number, p: number, t: number) => void;
 
-/** Холст сцены: плотность не выше 2, рисует только в кадре; без движения — один спокойный кадр. */
+/** Плотность холста под силу телефону: если кадры не успевают, она снижается сразу для всех сцен. */
+let grade = 0; const GRADES = [2, 1.5, 1.15, 0.9];
+/** Холст сцены: рисует только в кадре; пока страница стоит — через кадр; без движения — один спокойный кадр.
+ *  Память берёт, только когда подходит к экрану, и отдаёт, когда уходит: телефон не держит два десятка полных холстов. */
 export function Canvas({ draw, className }: { draw: Draw; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const c = ref.current; const g = c?.getContext("2d"); if (!c || !g) return;
     const pin = c.closest("[data-p]"); const still = calm();
-    let raf = 0, seen = false, p = -1, w = 0, h = 0;
+    let raf = 0, seen = false, p = -1, w = 0, h = 0, made = -1, last = 0, odd = false, late = 0, count = 0;
     const size = () => {
-      const r = c.getBoundingClientRect(); const d = Math.min(2, window.devicePixelRatio || 1);
-      w = c.clientWidth || r.width; h = c.clientHeight || r.height;
+      w = c.clientWidth; h = c.clientHeight; if (!w || !h) return; made = grade;
+      const d = Math.min(GRADES[still ? 0 : grade], window.devicePixelRatio || 1);
       c.width = Math.max(1, Math.round(w * d)); c.height = Math.max(1, Math.round(h * d)); g.setTransform(d, 0, 0, d, 0, 0);
-      if (still || !seen) draw(g, w, h, still ? 1 : Math.max(0, p), 0);
     };
+    const free = () => { c.width = c.height = 1; made = -1; };
     const tick = (now: number) => {
-      raf = 0; if (!seen) return;
-      const to = (pin && progress.get(pin)) ?? 0;
-      p = p < 0 ? to : p + (to - p) * 0.16;   // ход догоняет палец: рывки колеса не видны
+      raf = 0; if (!seen) return; raf = requestAnimationFrame(tick);
+      const gap = last ? now - last : 16.7; last = now;
+      const to = (pin && progress.get(pin)) ?? 0; const from = p;
+      p = p < 0 ? to : p + (to - p) * (1 - Math.pow(0.835, Math.min(4, gap / 16.7)));   // ход догоняет палец одинаково при любой частоте кадров
+      if (Math.abs(to - p) < 0.00005) p = to;
+      odd = !odd; if (p === from && odd && made === grade) return;   // страница стоит: живому свету хватает половины кадров
+      if (gap < 120) { count++; if (gap > 24) late++; }
+      if (count >= 24) { if (late > 9 && grade < GRADES.length - 1) grade++; count = late = 0; }
+      if (made !== grade) size();
       draw(g, w, h, p, now / 1000);
-      raf = requestAnimationFrame(tick);
     };
     const io = new IntersectionObserver((es) => {
-      seen = es[es.length - 1].isIntersecting && !still;
-      if (seen && !raf) raf = requestAnimationFrame(tick);
-    }, { rootMargin: "10% 0px" });
-    const ro = new ResizeObserver(size);
-    size(); ro.observe(c); io.observe(c);
+      const near = es[es.length - 1].isIntersecting;
+      if (still) { if (near && made < 0) { size(); draw(g, w, h, 1, 0); } return; }
+      seen = near; if (!near) { free(); return; }
+      last = 0; if (made < 0) { size(); draw(g, w, h, (pin && progress.get(pin)) ?? 0, performance.now() / 1000); } if (!raf) raf = requestAnimationFrame(tick);
+    }, { rootMargin: "25% 0px" });
+    const ro = new ResizeObserver(() => { if (made < 0 || (c.clientWidth === w && c.clientHeight === h)) return; size(); draw(g, w, h, still ? 1 : Math.max(0, p), still ? 0 : performance.now() / 1000); });
+    ro.observe(c); io.observe(c);
     return () => { io.disconnect(); ro.disconnect(); cancelAnimationFrame(raf); };
   }, [draw]);
-  return <canvas ref={ref} className={"mds-canvas" + (className ? ` ${className}` : "")} aria-hidden />;
+  return <canvas ref={ref} width={1} height={1} className={"mds-canvas" + (className ? ` ${className}` : "")} aria-hidden />;
+}
+
+/** Готовые кусочки света и форм: рисуются один раз, дальше только копируются — градиент на каждом кадре дорог. */
+const stamps = new Map<string, HTMLCanvasElement>();
+export function stamp(key: string, size: number, make: (g: CanvasRenderingContext2D, n: number) => void) {
+  let c = stamps.get(key); if (c) return c;
+  c = document.createElement("canvas"); c.width = c.height = size; const g = c.getContext("2d"); if (g) make(g, size); stamps.set(key, c); return c;
 }
 
 /* ── волна: поле огней, которое поднимается от ряби до гребня ── */

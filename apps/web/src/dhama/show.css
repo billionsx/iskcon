@@ -80,10 +80,12 @@
 /* ── шапка: имя слева, две черты справа; стекло проявляется, когда герой ушёл ── */
 .mds-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 60; }
 .mds-nav-bar { position: relative; z-index: 2; display: flex; align-items: center; height: calc(52px + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) max(10px, calc((100vw - 1180px) / 2)) 0 max(22px, calc((100vw - 1180px) / 2));
-  background: rgba(0, 0, 0, calc(0.72 * var(--nav, 0))); -webkit-backdrop-filter: saturate(calc(100% + 80% * var(--nav, 0))) blur(calc(20px * var(--nav, 0))); backdrop-filter: saturate(calc(100% + 80% * var(--nav, 0))) blur(calc(20px * var(--nav, 0))); transition: background 0.4s var(--mds-ease); }
+  background: rgba(0, 0, 0, 0); transition: background 0.4s var(--mds-ease); }
+.mds-nav.lit .mds-nav-bar { background: rgba(0, 0, 0, 0.86); }
 .mds-nav button { border: none; background: none; padding: 0; cursor: pointer; color: var(--mds-ink); font-family: var(--font-display); }
 .mds-nav-back { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -14px; }
-.mds-nav-name { min-height: 44px; margin-right: auto; font-size: 17px; font-weight: 600; letter-spacing: -0.018em; white-space: nowrap; opacity: var(--nav, 0); visibility: var(--nav-vis, hidden); transition: opacity 0.3s var(--mds-ease); }
+.mds-nav-name { min-height: 44px; margin-right: auto; font-size: 17px; font-weight: 600; letter-spacing: -0.018em; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity 0.3s var(--mds-ease); }
+.mds-nav.lit .mds-nav-name { opacity: 1; visibility: visible; }
 .mds-burger { position: relative; width: 48px; height: 48px; margin-left: auto; border-radius: 50%; }
 .mds-burger i { position: absolute; left: 14px; width: 20px; height: 2px; border-radius: 1px; background: var(--mds-ink); transition: transform 0.42s var(--mds-ease), top 0.42s var(--mds-ease); }
 .mds-burger i:nth-child(1) { top: 19px; } .mds-burger i:nth-child(2) { top: 27px; }
@@ -113,7 +115,7 @@
 }
 .mds-jump .mds-main { animation: mds-hero-in 0.7s var(--mds-ease) both; }
 @media (prefers-reduced-motion: reduce) { .mds-jump .mds-main { animation: none; } .mds-menu, .mds-menu li, .mds-nav.open .mds-menu, .mds-nav.open .mds-menu li, .mds-burger i { transition: none; } }
-.mds-progress { position: fixed; top: 0; left: 0; z-index: 61; height: 2px; width: calc(100% * var(--read, 0)); background: linear-gradient(90deg, rgb(150, 24, 18), rgb(232, 58, 44) 40%, rgb(255, 120, 74)); box-shadow: 0 0 8px rgba(255, 82, 54, 0.6); }
+.mds-progress { position: fixed; top: 0; left: 0; z-index: 61; height: 2px; width: 100%; transform: scaleX(0); transform-origin: 0 50%; will-change: transform; background: linear-gradient(90deg, rgb(150, 24, 18), rgb(232, 58, 44) 40%, rgb(255, 120, 74)); box-shadow: 0 0 8px rgba(255, 82, 54, 0.6); }
 
 .mds-outro { text-align: center; padding-bottom: calc(var(--mds-gap) + env(safe-area-inset-bottom, 0px)); }
 .mds-outro .mds-headline { max-width: 15em; margin: 16px auto 0; }
@@ -126,14 +128,15 @@
 .mds-hero { position: relative; height: 100svh; }
 /* Закреплённый слой не ловит колесо и палец: прокрутка от закреплённого элемента уходит в окно, а не в ленту —
    первый экран не листался, пока курсор или палец были на снимке. */
-.mds-hero-pin { position: fixed; inset: 0; z-index: 0; overflow: hidden; visibility: var(--hero-vis, visible); pointer-events: none; }
+.mds-hero-pin { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .mds-main { position: relative; z-index: 1; background: rgb(0, 0, 0); }
 .mds-main::before { content: ""; position: absolute; left: 0; right: 0; top: -22svh; height: 22svh; pointer-events: none; background: linear-gradient(to bottom, rgba(0,0,0,0), rgb(0,0,0)); }
 .mds-hero-img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  transform: scale(calc(1.18 - 0.18 * var(--p, 0))); filter: brightness(calc(0.92 - 0.6 * var(--p, 0))) saturate(1.06);
-  will-change: transform, filter; animation: mds-hero-in 1.8s var(--mds-ease) both;
+  transform: scale(calc(1.18 - 0.18 * var(--p, 0))); opacity: calc(0.94 - 0.6 * var(--p, 0));   /* над чёрным это та же яркость, но без фильтра на каждом кадре */
+  will-change: transform, opacity;
 }
+.mds-hero-pin picture { animation: mds-hero-in 1.8s var(--mds-ease) both; }
 .mds-hero-veil { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0.28) 48%, rgba(0,0,0,0.78) 74%, rgba(0,0,0,0.96) 100%); }
 .mds-hero-copy {
   position: absolute; left: 0; right: 0; bottom: 0; padding: 0 var(--mds-gutter) calc(env(safe-area-inset-bottom, 0px) + clamp(56px, 11svh, 120px));
@@ -162,19 +165,19 @@
 .mds-gold { background: linear-gradient(100deg, var(--mds-gold-a) 0%, var(--mds-gold-b) 55%, var(--mds-gold-a) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* появление: снизу, из лёгкого расфокуса */
-.mds-reveal { opacity: 0; transform: translateY(36px); filter: blur(6px); transition: opacity 0.7s var(--mds-ease), transform 0.9s var(--mds-ease), filter 0.6s var(--mds-ease); transition-delay: var(--d, 0ms); will-change: opacity, transform; }
-.mds-reveal.in { opacity: 1; transform: none; filter: none; }
+.mds-reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s var(--mds-ease), transform 0.9s var(--mds-ease); transition-delay: var(--d, 0ms); }
+.mds-reveal.in { opacity: 1; transform: none; }
 
 /* текст, который проявляется слово за словом вслед за прокруткой */
 .mds-words { margin: clamp(22px, 3.4vw, 40px) 0 0; font-family: var(--font-display); font-size: var(--mds-statement); line-height: 1.19; font-weight: 600; letter-spacing: -0.012em; color: var(--mds-ink); text-wrap: pretty; }
 .mds-words p { margin: 0; }
 .mds-words p + p { margin-top: 0.7em; }
-.mds-words span { opacity: clamp(0.2, calc(var(--p, 0) * (var(--n) + 6) - var(--i)), 1); transition: opacity 0.25s var(--ease-ios); }
+.mds-words span { opacity: clamp(0.2, calc(var(--p, 0) * (var(--n) + 6) - var(--i)), 1); }
 
 /* путь бхакти */
 .mds-path { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1em 0.55em; margin: clamp(22px, 3.4vw, 40px) 0 0; padding: 0; list-style: none;
   font-family: var(--font-scripture); font-style: italic; font-size: var(--mds-statement); line-height: 1.28; color: var(--mds-ink); }
-.mds-path li { opacity: clamp(0.16, calc(var(--p, 0) * (var(--n) + 2.5) - var(--i)), 1); transition: opacity 0.3s var(--ease-ios); }
+.mds-path li { opacity: clamp(0.16, calc(var(--p, 0) * (var(--n) + 2.5) - var(--i)), 1); }
 .mds-path li::after { content: "→"; margin-left: 0.55em; font-style: normal; font-family: var(--font-text); color: var(--mds-ink-3); }
 .mds-path li:last-child::after { content: none; }
 .mds-path li.fin { font-size: 1.34em; font-weight: 600; }
@@ -233,7 +236,7 @@
 .mds-guests > .mds-headline + .mds-reveal { margin-top: clamp(14px, 2vw, 28px); }
 
 @keyframes mds-hero-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes mds-rise { from { opacity: 0; transform: translateY(28px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes mds-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 @keyframes mds-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
 
 @media (prefers-reduced-motion: reduce) {

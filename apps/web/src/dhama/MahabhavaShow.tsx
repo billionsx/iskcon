@@ -481,34 +481,37 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     // узлы, появившиеся позже (поворот экрана пересобирает столбцы гостей), иначе остались бы невидимыми
     const late = new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (!(n instanceof Element)) return; if (n.matches(".mds-reveal:not(.in)")) io.observe(n); n.querySelectorAll(".mds-reveal:not(.in)").forEach((x) => io.observe(x)); })));
     late.observe(el, { childList: true, subtree: true });
-    // прокрутка → --p
+    // прокрутка → --p. Ход пишется только сценам у экрана и никогда — корню страницы: свойство на корне заставляло
+    // телефон пересчитывать стили всех узлов на каждом кадре, отсюда и рывки. Сначала все замеры, потом все записи.
     let raf = 0;
+    const nav = el.querySelector<HTMLElement>(".mds-nav"), bar = el.querySelector<HTMLElement>(".mds-progress"), first = el.querySelector<HTMLElement>(".mds-hero-pin");
+    const near = new Set<HTMLElement>(); const parts = new Map<HTMLElement, HTMLElement[]>();
+    let tall = el.scrollHeight; const grow = new ResizeObserver(() => { tall = el.scrollHeight; }); const main = el.querySelector(".mds-main"); if (main) grow.observe(main);
     const paint = () => {
       raf = 0; const vh = el.clientHeight; const top = el.scrollTop;
-      el.style.setProperty("--nav", String(Math.max(0, Math.min(1, (top - vh * 0.72) / (vh * 0.2)))));
-      el.style.setProperty("--nav-vis", top > vh * 0.78 ? "visible" : "hidden");
-      el.style.setProperty("--hero-vis", top > vh * 1.3 ? "hidden" : "visible");
-      el.style.setProperty("--read", String(Math.max(0, Math.min(1, top / Math.max(1, el.scrollHeight - vh)))));
-      el.querySelectorAll<HTMLElement>("[data-p]").forEach((n) => {
-        const r = n.getBoundingClientRect();
-        if (r.bottom < -vh || r.top > vh * 2) return;
+      const seen = [...near].map((n) => [n, n.getBoundingClientRect()] as const);
+      nav?.classList.toggle("lit", top > vh * 0.78);
+      if (first) first.style.visibility = top > vh * 1.3 ? "hidden" : "visible";
+      if (bar) bar.style.transform = `scaleX(${Math.max(0, Math.min(1, top / Math.max(1, tall - vh))).toFixed(4)})`;
+      for (const [n, r] of seen) {
         const kind = n.dataset.p;
         const raw = kind === "hero" ? top / Math.max(1, vh) : kind === "pin" ? -r.top / Math.max(1, r.height - vh) : (vh * 0.9 - r.top) / (r.height + vh * 0.42);
-        const p = Math.max(0, Math.min(1, raw));
-        n.style.setProperty("--p", p.toFixed(4));
-        if (kind !== "pin") return;
-        progress.set(n, p);
-        const all = Number(n.dataset.steps ?? 0); if (!all) return;
+        const p = Math.max(0, Math.min(1, raw)); const was = progress.get(n);
+        if (was === undefined || Math.abs(p - was) > 0.0004 || ((p === 0 || p === 1) && p !== was)) { progress.set(n, p); n.style.setProperty("--p", p.toFixed(4)); }
+        const all = kind === "pin" ? Number(n.dataset.steps ?? 0) : 0; if (!all) continue;
         const k = String(Math.min(all - 1, Math.floor(p * (all + 0.8))));   // последний шаг стоит дольше
-        if (n.dataset.k === k) return;
+        if (n.dataset.k === k) continue;
         n.dataset.k = k;
-        n.querySelectorAll<HTMLElement>("[data-step]").forEach((x) => { const d = Number(x.dataset.step) - Number(k); x.classList.toggle("on", d === 0); x.classList.toggle("past", d < 0); });
-      });
+        let steps = parts.get(n); if (!steps) parts.set(n, (steps = [...n.querySelectorAll<HTMLElement>("[data-step]")]));
+        steps.forEach((x) => { const d = Number(x.dataset.step) - Number(k); x.classList.toggle("on", d === 0); x.classList.toggle("past", d < 0); });
+      }
     };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    const watch = new IntersectionObserver((es) => { es.forEach((e) => { const n = e.target as HTMLElement; if (e.isIntersecting) near.add(n); else near.delete(n); }); onScroll(); }, { root: el, rootMargin: "80% 0px" });
+    const marked = el.querySelectorAll<HTMLElement>("[data-p]"); marked.forEach((n) => { near.add(n); watch.observe(n); });
+    function onScroll() { if (!raf) raf = requestAnimationFrame(paint); }
     el.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", onScroll);
     paint();
-    return () => { io.disconnect(); late.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+    return () => { io.disconnect(); late.disconnect(); watch.disconnect(); grow.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
   }, [scenes]);
 
   let afterChapter = false; let numsShown = false;
