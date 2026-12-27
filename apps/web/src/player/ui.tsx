@@ -536,8 +536,10 @@ export function ListCard({ children }: { children: ReactNode }) {
 /** Часы·минуты записи — «1 ч 24 мин» / «7 мин». Единица катхи — время, не число файлов. */
 export function fmtDur(sec: number): string {
   if (!sec || !isFinite(sec) || sec < 0) return "";
-  const h = Math.floor(sec / 3600);
-  const m = Math.round((sec % 3600) / 60);
+  // считаем от округлённых минут: иначе 40 ч 59 мин 40 с давало «40 ч 60 мин»
+  const total = Math.round(sec / 60);
+  const h = Math.floor(total / 60);
+  const m = total % 60;
   if (h > 0) return m > 0 ? `${h} ч ${m} мин` : `${h} ч`;
   return `${Math.max(1, m)} мин`;
 }
