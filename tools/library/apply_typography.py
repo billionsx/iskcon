@@ -12,8 +12,15 @@ import visits_media as vm
 
 DRY = os.environ.get("DRY") == "1"
 CYR = "А-Яа-яЁё"
+TWIN = str.maketrans("aceopxyABCEHKMOPTX", "асеорхуАВСЕНКМОРТХ")
+def _word(m):
+    # латинская буква-двойник внутри русского слова («cтотрам», «Мандaра») → русская
+    w = m.group(0); lat = re.findall(r"[A-Za-z]", w)
+    if lat and re.search(r"[А-Яа-яЁё]", w) and all(ch in "aceopxyABCEHKMOPTX" for ch in lat): return w.translate(TWIN)
+    return w
 def fix(t):
     if not isinstance(t, str) or not t: return t
+    t = re.sub(r"[А-Яа-яЁёA-Za-z]+", _word, t)
     t = re.sub(rf"(?<=[{CYR}»)\]”0-9]) - (?=[{CYR}«„(])", " — ", t)
     t = re.sub(r"([а-яё»)”])\.([А-ЯЁ][а-яё])", r"\1. \2", t)
     t = re.sub(rf"(?<=[{CYR}»)”]) (?=[,;:!?](?:\s|$))", "", t)
