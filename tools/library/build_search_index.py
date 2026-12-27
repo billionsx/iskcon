@@ -13,7 +13,9 @@ import visits_media as vm
 def fold(s):
     s = unicodedata.normalize("NFKD", (s or "").lower())
     s = "".join(c for c in s if not unicodedata.combining(c)).replace("ё", "е").strip()
-    return re.sub(r"(.)\1+", r"\1", s)   # двойные буквы сворачиваются — как в запросе (normNeedle в worker.ts)
+    s = re.sub(r"\s+", " ", re.sub(r"[-‐‑–—]+", " ", s))        # дефис равен пробелу: «бхагавад гита»
+    s = re.sub(r"[ьъ](?=[аеиоуюя])", "и", s)                    # «чайтанья» = «чайтания»
+    return re.sub(r"(.)\1+", r"\1", s).strip()   # двойные буквы сворачиваются — как в запросе (normNeedle в worker.ts)
 
 
 vm.d1("CREATE TABLE IF NOT EXISTS search_index (kind TEXT NOT NULL, id TEXT NOT NULL, seq INTEGER NOT NULL DEFAULT 0, nv TEXT NOT NULL, PRIMARY KEY (kind, id, seq))")
