@@ -269,13 +269,13 @@ export default function LichnostiHub({ onOpenEntity }: { onOpenEntity: (id: stri
     const known = new Set<string>();
     sections = subItems.filter(([sv]) => sv).map(([sv, label]) => { known.add(sv); return { gv: sv, label, rows: inLila.filter((p) => p.sub === sv) }; }).filter((s) => s.rows.length > 0);
     const rest = inLila.filter((p) => !p.sub || !known.has(p.sub));
-    if (rest.length) sections.push({ gv: "__rest", label: "Прочие", rows: rest });
+    if (rest.length) sections.push({ gv: "__rest", label: lila === "lila-gauranga" ? "Другие вайшнавы" : "Другие", rows: rest });
   } else if (subsubItems && !grpSel) {
     grouped = true;
     const known = new Set<string>();
     sections = subsubItems.filter(([gv]) => gv).map(([gv, label]) => { known.add(gv); return { gv, label, rows: results.filter((p) => p.grp === gv) }; }).filter((s) => s.rows.length > 0);
     const rest = results.filter((p) => !p.grp || !known.has(p.grp));
-    if (rest.length) sections.push({ gv: "__rest", label: "Прочие", rows: rest });
+    if (rest.length) sections.push({ gv: "__rest", label: lila === "lila-gauranga" ? "Другие вайшнавы" : "Другие", rows: rest });
   }
   const flat = subsubItems && grpSel ? results.filter((p) => p.grp === grpSel) : results;
   const shown = grouped ? sections.reduce((a, s) => a + s.rows.length, 0) : (subsubItems && grpSel ? flat.length : results.length);
