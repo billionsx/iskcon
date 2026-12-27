@@ -7,6 +7,7 @@
  * review — только админу центра (превью). Если статус ≠ live, значит зритель —
  * админ, поэтому показываем баннер превью и действия управления.
  */
+import { ruCountry, langName } from "../placesShared";
 import { useCallback, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import {
   centersClient,
@@ -330,7 +331,7 @@ export default function CenterScreen({
     );
   }
 
-  const place = [c.city, c.country].filter(Boolean).join(", ");
+  const place = [c.city, ruCountry(c.country ?? "")].filter(Boolean).join(", ");
   const mapsHref = c.lat != null && c.lng != null
     ? `https://www.google.com/maps/search/?api=1&query=${c.lat},${c.lng}`
     : c.address
@@ -435,7 +436,7 @@ export default function CenterScreen({
               {c.languages.length > 0 && (
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginTop: c.address ? 13 : 0 }}>
                   {c.languages.map((l) => (
-                    <span key={l} style={{ fontFamily: FT, fontSize: "var(--text-caption)", fontWeight: 600, padding: "4px 10px", borderRadius: 999, background: FILL2, color: L2, textTransform: "uppercase", letterSpacing: "0.3px" }}>{l}</span>
+                    <span key={l} style={{ fontFamily: FT, fontSize: "var(--text-caption)", fontWeight: 600, padding: "4px 10px", borderRadius: 999, background: FILL2, color: L2 }}>{langName(l)}</span>
                   ))}
                 </div>
               )}

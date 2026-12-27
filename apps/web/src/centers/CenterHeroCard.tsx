@@ -4,6 +4,7 @@
  * Различаются только `topLeft` и `onOpen`. Действия: избранное · маршрут · ⋯.
  * Есть фото — обложка; нет — графит с подсветкой по типу центра.
  */
+import { ruCountry, langName } from "../placesShared";
 import { useRef, useState, type ReactNode } from "react";
 import { ActionBtn } from "../BookHeroCard";
 import { BookMenuSheet } from "../BookMenuSheet";
@@ -64,7 +65,8 @@ export function CenterHeroCard({ center, topLeft, onOpen, presentational, onMenu
   const accent = centerAccent(center.type);
   const photos = center.photos ?? [];
   const { idx, next, prev } = useCoverSlider(photos.length);
-  const place = [center.city, center.region, center.country].filter(Boolean).join(" · ");
+  // 27.12.2026: «Москва · Москва · Russia» — повтор города и страна по-английски; код языка «RU» без пояснения убран ниже.
+  const place = [center.city, center.region, ruCountry(center.country ?? "")].filter((x, i, all) => Boolean(x) && all.indexOf(x) === i).join(" · ");
   const mapsHref = centerMapsHref(center);
   const { on: favorited, toggle: toggleFav } = useFavorite(`center:${center.slug}`, { t: center.name, s: place || CENTER_TYPE_LABEL[center.type], h: `/iskcon/centers/${center.slug}` });
 
@@ -118,7 +120,7 @@ export function CenterHeroCard({ center, topLeft, onOpen, presentational, onMenu
               </span>
             )}
             {(center.languages ?? []).slice(0, 3).map((l) => (
-              <span key={l} style={{ display: "inline-flex", alignItems: "center", borderRadius: 999, background: "rgba(255,255,255,.12)", height: 26, padding: "0 12px", fontSize: "var(--text-footnote)", lineHeight: 1, fontWeight: 500, textTransform: "uppercase", letterSpacing: "0.3px", color: "rgba(255,255,255,.78)" }}>{l}</span>
+              <span key={l} style={{ display: "inline-flex", alignItems: "center", borderRadius: 999, background: "rgba(255,255,255,.12)", height: 26, padding: "0 12px", fontSize: "var(--text-footnote)", lineHeight: 1, fontWeight: 500, textTransform: "uppercase", letterSpacing: "0.3px", color: "rgba(255,255,255,.78)" }}>{langName(l)}</span>
             ))}
           </div>
         </div>

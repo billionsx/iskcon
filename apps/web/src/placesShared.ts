@@ -78,3 +78,13 @@ export interface PlaceItem {
   lat: number | null; lng: number | null;
   phone: string; email: string; website: string; source: string;
 }
+
+/** Язык программ центра: код («ru») — словом. Неизвестный код остаётся как есть, заглавными. */
+const LANG_RU: Record<string, string> = { ru: "Русский", en: "Английский", hi: "Хинди", bn: "Бенгали", es: "Испанский", de: "Немецкий",
+  fr: "Французский", it: "Итальянский", pt: "Португальский", uk: "Украинский", kk: "Казахский", zh: "Китайский", ja: "Японский",
+  pl: "Польский", cs: "Чешский", hu: "Венгерский", lt: "Литовский", lv: "Латышский", et: "Эстонский", ta: "Тамильский", te: "Телугу",
+  gu: "Гуджарати", mr: "Маратхи", or: "Ория", ne: "Непальский", id: "Индонезийский", tr: "Турецкий", he: "Иврит", ar: "Арабский" };
+export function langName(code: string): string {
+  const c = (code || "").trim().toLowerCase();
+  return LANG_RU[c] || c.toUpperCase();
+}
