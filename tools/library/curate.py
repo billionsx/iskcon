@@ -31,7 +31,7 @@ def norm(s): return re.sub(r"[\s.,;:!—–-]+", " ", s or "").strip().lower()
 def heal(o):
     """Общие сбои: «!», опечатка в названии книги, подпись комментариев после 10.13."""
     def f(k, s):
-        s = BANG.sub("!", s)
+        s = re.sub(r"\[CCN [\d.]+\] ?", "", BANG.sub("!", s))   # [CCN 3.44] — внутренний шифр издания, читателю не нужен
         s = re.sub(r"!(?=[А-ЯЁ«О])", "! ", s) if "!" in s and k in ("t", "p") else s
         return s if k in ("t", "translit") else s.replace("Шри Гаура ганнодеша дипика", BOOK)
     o = walk(o, f)
