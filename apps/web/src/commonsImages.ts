@@ -8,6 +8,8 @@
 export interface CommonsImage { src: string; credit: string; page: string; pos?: string }
 
 export const COMMONS_IMAGES: Record<string, CommonsImage> = {
+  "malati-dasi": { src: "/media/personalities/commons/malati-dasi.jpg", credit: "Cinosaur · CC BY-SA 3.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Malati_Dasi_in_Mayapur_2011.jpg" },
+  "sanat-kumara": { src: "/media/personalities/commons/sanat-kumara.jpg", credit: "எஸ். பி. கிருஷ்ணமூர்த்தி · CC BY-SA 3.0 · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Sage_Sanathkumar_teaching_Narada_muni.jpg", pos: "0% 50%" },
   "karttikeya": { src: "/media/personalities/commons/karttikeya.jpg", credit: "Раджа Рави Варма · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Murugan_by_Raja_Ravi_Varma.jpg" },
   "satrajit": { src: "/media/personalities/commons/satrajit.jpg", credit: "общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Satrajit_Prasena_Syamantaka.jpg" },
   "shikhandi": { src: "/media/personalities/commons/shikhandi.jpg", credit: "Уорик Гобл · общественное достояние · Викисклад", page: "https://commons.wikimedia.org/wiki/File:Shikhandi.png" },
