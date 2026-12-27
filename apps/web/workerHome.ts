@@ -33,6 +33,18 @@ interface RawPlace {
   lat?: number | null; lng?: number | null; phone?: string; email?: string; website?: string; source?: string;
 }
 
+/* 27.12.2026: у зарубежных центров адрес показывался машинной транслитерацией исходного — «Некст то Палгхар
+ * Райлвай Статион», «Кумуто мейн роуд». По такой строке адрес не найти ни в картах, ни показать водителю.
+ * Там, где адрес на месте пишут не кириллицей, показываем исходное написание из справочника; города и страны
+ * остаются русскими. База не меняется — только показ. */
+const CYR_COUNTRIES = new Set(["russia", "ukraine", "belarus", "kazakhstan", "kyrgyzstan", "uzbekistan", "tajikistan", "moldova",
+  "armenia", "georgia", "azerbaijan", "latvia", "lithuania", "estonia", "bulgaria", "serbia", "mongolia", "north macedonia"]);
+function shownAddress(r: RawPlace): string {
+  const orig = String(r.address || "").trim().replace(/^"+|"+$/g, "").trim();
+  if (orig && !CYR_COUNTRIES.has(String(r.country || "").toLowerCase())) return orig;
+  return r.address_ru || r.address || "";
+}
+
 function normPlace(r: RawPlace): PlaceItem {
   let cats: string[] = [];
   if (Array.isArray(r.categories)) cats = r.categories;
@@ -40,7 +52,7 @@ function normPlace(r: RawPlace): PlaceItem {
   const kind = (r.kind === "restaurant" ? "restaurant" : "centre") as PlaceItem["kind"];
   return {
     id: r.id, kind, name: r.name || "", nameRu: r.name_ru || r.name || "", category: catRu(kind, cats),
-    address: r.address || "", addressRu: r.address_ru || r.address || "", city: r.city || "", cityRu: r.city_ru || r.city || "",
+    address: r.address || "", addressRu: shownAddress(r), city: r.city || "", cityRu: r.city_ru || r.city || "",
     state: r.state || "", stateRu: r.state_ru || r.state || "",
     country: r.country || "", countryRu: ruCountry(r.country || ""), continent: r.continent || "Другое",
     lat: r.lat ?? null, lng: r.lng ?? null,
