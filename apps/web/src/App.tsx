@@ -23,7 +23,10 @@ import { DonateModal } from "./DonateModal";
 import { BOOKS, bookFullTitle } from "./books";
 // ЗКН-Н092: единственный построитель/разборщик адреса книги.
 import { bookPath, parseBookPath } from "./bookPath";
-import { downloadBookPdf } from "./bookPdf";
+// 27.12.2026 · СКОРОСТЬ: «./bookPdf» тянет за собой всю читалку (188 КБ) — из-за одной строки она попадала
+// в первый скрипт каждой страницы. Грузим его в момент нажатия «PDF».
+const downloadBookPdf = (opts: Parameters<typeof import("./bookPdf")["downloadBookPdf"]>[0]) =>
+  import("./bookPdf").then((m) => m.downloadBookPdf(opts));
 import { QrSheet, type QrData } from "./QrSheet";
 import { ReportSheet } from "./ReportSheet";
 import { CardActionsProvider, useCardActions, useFavorite } from "./cardActions";
