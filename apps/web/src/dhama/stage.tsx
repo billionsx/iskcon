@@ -54,7 +54,8 @@ export function Canvas({ draw, className, lead = 0 }: { draw: Draw; className?: 
       raf = 0; if (!seen) return; raf = requestAnimationFrame(tick);
       const gap = last ? now - last : 16.7; last = now;
       const to = now0(); const from = p;
-      p = p < 0 ? to : p + (to - p) * (1 - Math.pow(0.835, Math.min(4, gap / 16.7)));   // ход догоняет палец одинаково при любой частоте кадров
+      const f = Math.min(4, gap / 16.7), far = to - p;
+      p = p < 0 || Math.abs(far) > 0.5 ? to : p + clamp(far * (1 - Math.pow(0.88, f)), -0.011 * f, 0.011 * f);   // ход догоняет палец плавно и не прыгает на быстром свайпе (слово владельца 28.12.2026)
       if (Math.abs(to - p) < 0.00005) p = to;
       odd = !odd; if (p === from && odd && made === grade) return;   // страница стоит: живому свету хватает половины кадров
       if (gap < 120) { count++; if (gap > 24) late++; }

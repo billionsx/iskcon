@@ -208,7 +208,7 @@ const drawPath: Draw = (g, w, h, p, t) => {
 export function BhaktiPath({ source, lit }: { source: (sign: string) => ReactNode; lit: (text: string, key?: string) => ReactNode }) {
   const verse = { ...SCRIPTURE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
   return (
-    <Pin len={2 + N * 0.62} steps={N} className="mds-way" label="Путь" chapter="Путь">
+    <Pin len={1.6 + N * 0.92} steps={N} className="mds-way" label="Путь" chapter="Путь">
       <Canvas draw={drawPath} className="mds-canvas-full" />
       <div className="mds-steps mds-way-vine">{STAGES.map((x, k) => <p key={k} {...step(k)}>{k < LIGHT && <><span style={verse}>{typo(x.vine)}</span><small>{x.at}</small></>}</p>)}</div>
       <ol className="mds-steps mds-way-say">{STAGES.map((x, k) => {

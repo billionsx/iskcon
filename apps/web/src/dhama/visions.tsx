@@ -443,7 +443,7 @@ export function Vision({ fx, parts, legend, chapter, source, lit }: { fx: Vision
   const lines = only ? (only.text.match(/[^.!?]+(?:[.!?]+[»“]*)+/g) ?? [only.text]).map((x) => x.trim()) : null;
   const n = lines ? lines.length : parts.length;
   return (
-    <Pin len={2 + n * (n > 6 ? 0.56 : 0.62)} steps={n} className={`mds-vision is-${fx}`} chapter={chapter && typo(chapter)}>
+    <Pin len={1.8 + n * (n > 6 ? 0.84 : 0.88)} steps={n} className={`mds-vision is-${fx}`} chapter={chapter && typo(chapter)}>
       <Canvas draw={SCENES[fx] ?? drawHill} lead={LEAD[fx] ?? 0} className="mds-canvas-full" />
       <figure>
         <div className={lines ? undefined : "mds-steps"}>

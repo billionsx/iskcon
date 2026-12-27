@@ -265,7 +265,7 @@ const PlayMark = () => <span className="mds-film-play"><svg width="26" height="2
 /** Беспрецедентная волна: одна фраза даса, разложенная по трём ачарьям; у каждого — его снимок целиком и полное имя. */
 function Wave({ s, onOpen }: { s: Extract<Scene, { t: "wave" }>; onOpen?: (id: string) => void }) {
   return (
-    <Pin len={4.6} steps={s.steps.length + 1} className="mds-wave" label={typo(own(s.eyebrow))} chapter="Беспрецедентная волна">
+    <Pin len={5.4} steps={s.steps.length + 1} className="mds-wave" label={typo(own(s.eyebrow))} chapter="Беспрецедентная волна">
       <WaveCanvas />
       <div className="mds-steps">
         <div {...at(0)}><div className="mds-eyebrow">{typo(own(s.eyebrow))}</div><p className="mds-wave-intro">{typo(own(s.intro))}</p></div>
@@ -484,12 +484,13 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     el.querySelectorAll("img[loading=lazy]").forEach((n) => early.observe(n));
     // прокрутка → --p. Ход пишется только сценам у экрана и никогда — корню страницы: свойство на корне заставляло
     // телефон пересчитывать стили всех узлов на каждом кадре, отсюда и рывки. Сначала все замеры, потом все записи.
-    let raf = 0;
+    let raf = 0; let lastTop = el.scrollTop, lastAt = performance.now(), rest = 0;
     const nav = el.querySelector<HTMLElement>(".mds-nav"), bar = el.querySelector<HTMLElement>(".mds-progress"), first = el.querySelector<HTMLElement>(".mds-hero-pin");
     const near = new Set<HTMLElement>(); const parts = new Map<HTMLElement, HTMLElement[]>();
     let tall = el.scrollHeight; const grow = new ResizeObserver(() => { tall = el.scrollHeight; }); const main = el.querySelector(".mds-main"); if (main) grow.observe(main);
     const paint = () => {
       raf = 0; const vh = el.clientHeight; const top = el.scrollTop;
+      const now = performance.now(); const quick = Math.abs(top - lastTop) / Math.max(1, now - lastAt) > vh * 0.0026; lastTop = top; lastAt = now;   // быстрый свайп: слова сцены ждут, пока ход успокоится
       const seen = [...near].map((n) => [n, n.getBoundingClientRect()] as const);
       nav?.classList.toggle("lit", top > vh * 0.78);
       if (first) first.style.visibility = top > vh * 1.3 ? "hidden" : "visible";
@@ -500,8 +501,11 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         const p = Math.max(0, Math.min(1, raw)); const was = progress.get(n);
         if (was === undefined || Math.abs(p - was) > 0.0004 || ((p === 0 || p === 1) && p !== was)) { progress.set(n, p); n.style.setProperty("--p", p.toFixed(4)); }
         const all = kind === "pin" ? Number(n.dataset.steps ?? 0) : 0; if (!all) continue;
-        const k = String(Math.min(all - 1, Math.floor(p * (all + 0.8))));   // последний шаг стоит дольше
-        if (n.dataset.k === k) continue;
+        const x = p * (all + 0.8); const cur = Number(n.dataset.k ?? -1); let to = Math.min(all - 1, Math.floor(x));   // последний шаг стоит дольше
+        if (Math.abs(to - cur) === 1 && (to > cur ? x - to : cur - x) < 0.07) to = cur;   // у самой границы шаг не мечется туда и обратно
+        if (to === cur) continue;
+        if (quick && cur >= 0 && p > 0 && p < 1) { clearTimeout(rest); rest = window.setTimeout(onScroll, 110); continue; }
+        const k = String(to);
         n.dataset.k = k;
         let steps = parts.get(n); if (!steps) parts.set(n, (steps = [...n.querySelectorAll<HTMLElement>("[data-step]")]));
         steps.forEach((x) => { const d = Number(x.dataset.step) - Number(k); x.classList.toggle("on", d === 0); x.classList.toggle("past", d < 0); });
@@ -512,7 +516,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     function onScroll() { if (!raf) raf = requestAnimationFrame(paint); }
     el.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", onScroll);
     paint();
-    return () => { clearTimeout(flora); io.disconnect(); late.disconnect(); early.disconnect(); watch.disconnect(); grow.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+    return () => { clearTimeout(flora); clearTimeout(rest); io.disconnect(); late.disconnect(); early.disconnect(); watch.disconnect(); grow.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
   }, [scenes]);
 
   let afterChapter = false; let numsShown = false;
