@@ -99,7 +99,7 @@ export default function MyProgressScreen({ onBack, onOpen }: { onBack: () => voi
       </header>
 
       <div style={{ flex: 1, overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch" }}>
-        <div style={{ maxWidth: 600, margin: "0 auto", padding: "18px 16px calc(40px + env(safe-area-inset-bottom,0px))" }}>
+        <div style={{ maxWidth: 600, margin: "0 auto", padding: "18px 16px calc(40px + env(safe-area-inset-bottom,0px) + var(--player-extra, 0px))" }}>
 
           {/* Системное чтение Прабхупады — кольцо корпуса */}
           <div style={{ ...card, display: "flex", alignItems: "center", gap: 18 }}>

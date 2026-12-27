@@ -472,7 +472,7 @@ export default function FavoritesScreen({ onBack, onNavigate }: { onBack: () => 
           </div>
 
           {/* список */}
-          <div style={{ padding: "4px 16px calc(40px + env(safe-area-inset-bottom,0px))" }}>
+          <div style={{ padding: "4px 16px calc(40px + env(safe-area-inset-bottom,0px) + var(--player-extra, 0px))" }}>
             {shown.length === 0 ? (
               <div style={{ textAlign: "center", padding: "48px 20px", color: INK3, fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)" }}>Ничего не найдено</div>
             ) : sel === "all" ? (

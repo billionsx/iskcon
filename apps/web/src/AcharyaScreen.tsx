@@ -390,7 +390,7 @@ export default function AcharyaScreen({ collection, realm, onBack, onOpen, onOpe
             <BackIcon size={22} />
           </button>
         </div>
-        <div style={{ padding: "8px 16px calc(48px + env(safe-area-inset-bottom,0px))" }}>
+        <div style={{ padding: "8px 16px calc(48px + env(safe-area-inset-bottom,0px) + var(--player-extra, 0px))" }}>
           {col ? (
             <>
               <span aria-hidden style={{ display: "block", width: 30, height: 3, borderRadius: 999, background: GOLD, marginBottom: 12 }} />

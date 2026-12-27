@@ -143,7 +143,7 @@ function Lightbox({ item, onClose }: { item: DarshanItem; onClose: () => void })
         style={{ position: "fixed", top: "max(14px, env(safe-area-inset-top,0px))", right: 14, zIndex: 2, width: 40, height: 40, borderRadius: "50%", border: "none", background: "rgba(255,255,255,0.14)", color: "#fff", cursor: "pointer", display: "grid", placeItems: "center", backdropFilter: "blur(8px)" }}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
       </button>
-      <div onClick={(e) => e.stopPropagation()} style={{ maxWidth: 560, margin: "0 auto", padding: "64px 16px calc(40px + env(safe-area-inset-bottom,0px))" }}>
+      <div onClick={(e) => e.stopPropagation()} style={{ maxWidth: 560, margin: "0 auto", padding: "64px 16px calc(40px + env(safe-area-inset-bottom,0px) + var(--player-extra, 0px))" }}>
         {item.images.map((src, i) => (
           <img key={i} src={px(src, 2560)} alt="Даршан" loading="lazy" style={{ width: "100%", height: "auto", display: "block", borderRadius: 14, marginBottom: 10 }} />
         ))}
@@ -226,7 +226,7 @@ export default function DarshanScreen({ onBack }: { onBack: () => void }) {
       </header>
 
       <div style={{ flex: 1, overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch" }}>
-        <div style={{ maxWidth: 540, margin: "0 auto", padding: "16px 16px calc(40px + env(safe-area-inset-bottom,0px))", display: "flex", flexDirection: "column", gap: 16 }}>
+        <div style={{ maxWidth: 540, margin: "0 auto", padding: "16px 16px calc(40px + env(safe-area-inset-bottom,0px) + var(--player-extra, 0px))", display: "flex", flexDirection: "column", gap: 16 }}>
 
           {loading && <div style={{ padding: "60px 0", textAlign: "center", color: L3, fontFamily: FT, fontSize: "var(--text-subhead)" }}>Загрузка…</div>}
 

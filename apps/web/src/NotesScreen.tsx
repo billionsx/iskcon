@@ -179,7 +179,7 @@ export default function NotesScreen({ onBack, onNavigate, initial }: { onBack: (
 
       {/* перо — новая заметка */}
       <button type="button" aria-label="Новая заметка" onClick={openNew}
-        style={{ position: "absolute", right: 18, bottom: "calc(24px + env(safe-area-inset-bottom,0px))", display: "grid", placeItems: "center", height: 56, width: 56, borderRadius: "50%",
+        style={{ position: "absolute", right: 18, bottom: "calc(24px + env(safe-area-inset-bottom,0px) + var(--player-extra, 0px))", display: "grid", placeItems: "center", height: 56, width: 56, borderRadius: "50%",
           border: "none", cursor: "pointer", color: "#fff", background: GOLD, boxShadow: "0 8px 26px rgba(210,170,27,0.5)", WebkitTapHighlightColor: "transparent" }}>
         <Compose size={25} />
       </button>

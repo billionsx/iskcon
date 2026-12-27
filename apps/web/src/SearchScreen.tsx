@@ -418,7 +418,7 @@ export default function SearchScreen({ onBack, onOpenEntity, onOpenBook, onNavig
         </div>
       )}
 
-      <div style={{ padding: "10px 16px calc(40px + env(safe-area-inset-bottom,0px))" }}>
+      <div style={{ padding: "10px 16px calc(40px + env(safe-area-inset-bottom,0px) + var(--player-extra, 0px))" }}>
         {!searching && recent.length > 0 && (
           <section style={{ marginTop: 16 }}>
             <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", margin: "0 0 10px" }}>

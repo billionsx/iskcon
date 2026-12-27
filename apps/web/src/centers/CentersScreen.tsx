@@ -125,7 +125,7 @@ export default function CentersScreen({ onBack, onOpenPath }: { onBack: () => vo
       </header>
 
       <div style={{ flex: 1, overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch" }}>
-        <div style={{ maxWidth: "var(--sheet-max)", margin: "0 auto", padding: "0 0 calc(40px + env(safe-area-inset-bottom,0px))" }}>
+        <div style={{ maxWidth: "var(--sheet-max)", margin: "0 auto", padding: "0 0 calc(40px + env(safe-area-inset-bottom,0px) + var(--player-extra, 0px))" }}>
           {/* поиск */}
           <div style={{ padding: "12px 16px 8px" }}>
             {/* ЗКН-Д019 — строка поиска = эталон App Store (ui/ios.tsx) */}
