@@ -1,10 +1,10 @@
 {
- "measured_at": "2026-12-26T06Z",
+ "measured_at": "2026-12-27T06Z",
  "window_24h": {
-  "from": "2026-12-25T06:00:00Z",
-  "to": "2026-12-26T06:00:00Z",
-  "rowsRead": 22689913,
-  "rowsWritten": 1763
+  "from": "2026-12-26T06:00:00Z",
+  "to": "2026-12-27T06:00:00Z",
+  "rowsRead": 47406429,
+  "rowsWritten": 39925
  },
  "target": {
   "rowsRead": 500000,
@@ -15,37 +15,48 @@
   "rowsWritten": 100000
  },
  "per_day_utc": {
-  "2026-12-26": {
-   "rowsRead": 10487412,
-   "rowsWritten": 636,
-   "readQueries": 9440,
-   "writeQueries": 492,
+  "2026-12-27": {
+   "rowsRead": 2708341,
+   "rowsWritten": 7683,
+   "readQueries": 13242,
+   "writeQueries": 1016,
    "hours": 7
   },
-  "2026-12-25": {
-   "rowsRead": 17500782,
-   "rowsWritten": 1924,
-   "readQueries": 16175,
-   "writeQueries": 1511,
+  "2026-12-26": {
+   "rowsRead": 56325070,
+   "rowsWritten": 32897,
+   "readQueries": 42679,
+   "writeQueries": 3459,
    "hours": 24
   },
-  "2026-12-24": {
-   "rowsRead": 20066200,
-   "rowsWritten": 2882,
-   "readQueries": 9868,
-   "writeQueries": 974,
+  "2026-12-25": {
+   "rowsRead": 13974077,
+   "rowsWritten": 1192,
+   "readQueries": 12610,
+   "writeQueries": 1029,
    "hours": 18
   }
  },
  "top_queries": [
   {
-   "count": 216,
+   "count": 109,
    "dimensions": {
     "query": "SELECT e.id AS slug,\n            (SELECT n.value FROM entity_names n WHERE n.entity_id = e.id AND n.lang='ru' AND n.kind='canonical' LIMIT ?) AS name,\n            e.tattva AS tattva,\n            e.note AS note,\n            ep.summary AS summary,\n            (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND (ec.category LIKE 'wave-%' OR ec.category LIKE 'rasa:%' OR ec.category LIKE 'bhag-%') LIMIT 1) AS sub,\n            (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND (ec.category LIKE 'w1-%' OR ec.category LIKE 'w2-%' OR ec.category LIKE 'ws-%' OR ec.category LIKE 'wi-%') LIMIT 1) AS grp,\n            (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND ec.category LIKE 'lila-%' LIMIT 1) AS lila,\n            (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND ec.category LIKE 'wave-%' LIMIT 1) AS wave,\n            (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND ec.category LIKE 'rasa:%' LIMIT 1) AS rasa,\n            (SELECT COUNT(*) FROM json_tree(COALESCE(ep.longform, '{}')) WHERE key = 'byId') AS n_quotes\n       FROM entities e\n       LEFT JOIN entity_profiles ep ON ep.entity_id = e.id\n      WHERE e.type = 'personality' AND e.status = 'published'\n      ORDER BY name"
    },
    "sum": {
-    "queryDurationMs": 30375.9424,
-    "rowsRead": 18259151,
+    "queryDurationMs": 9930.794300000001,
+    "rowsRead": 13530067,
+    "rowsWritten": 0
+   }
+  },
+  {
+   "count": 245,
+   "dimensions": {
+    "query": "SELECT v.id, v.work_id, v.ref, substr(vt.translation,1,160) AS trans, snippet(verse_fts, 1, '', '', '…', 12) AS hl, NULL AS vtext\n             FROM verse_fts f JOIN verses v ON v.id=f.verse_id LEFT JOIN verse_texts vt ON vt.verse_id=v.id\n             WHERE verse_fts MATCH ?1\n             ORDER BY (CASE WHEN v.work_id IN ('owk','sc','lob','tqk','pop','spl','rv','bbd','poy') THEN 1 ELSE 0 END), rank LIMIT ?"
+   },
+   "sum": {
+    "queryDurationMs": 26770.753600000007,
+    "rowsRead": 1815010,
     "rowsWritten": 0
    }
   },
@@ -61,255 +72,244 @@
    }
   },
   {
-   "count": 8,
+   "count": 12,
    "dimensions": {
-    "query": "SELECT v.id FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Акрура')>0) OR (instr(coalesce(vt.purport,''),'Акрура')>0) ORDER BY v.work_id, v.division_id, v.ordinal"
+    "query": "SELECT v.id FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Санатана Мишра')>0 OR instr(coalesce(vt.translation,''),'Санатане Мишра')>0 OR instr(coalesce(vt.translation,''),'Санатани Мишра')>0 OR instr(coalesce(vt.translation,''),'Санатаной Мишра')>0 OR instr(coalesce(vt.translation,''),'Санатаном Мишра')>0 OR instr(coalesce(vt.translation,''),'Санатаною Мишра')>0 OR instr(coalesce(vt.translation,''),'Санатану Мишра')>0 OR instr(coalesce(vt.translation,''),'Санатаны Мишра')>0) OR (instr(coalesce(vt.purport,''),'Санатана Мишра')>0 OR instr(coalesce(vt.purport,''),'Санатане Мишра')>0 OR instr(coalesce(vt.purport,''),'Санатани Мишра')>0 OR instr(coalesce(vt.purport,''),'Санатаной Мишра')>0 OR instr(coalesce(vt.purport,''),'Санатаном Мишра')>0 OR instr(coalesce(vt.purport,''),'Санатаною Мишра')>0 OR instr(coalesce(vt.purport,''),'Санатану Мишра')>0 OR instr(coalesce(vt.purport,''),'Санатаны Мишра')>0) ORDER BY v.work_id, v.division_id, v.ordinal"
    },
    "sum": {
-    "queryDurationMs": 3174.5096,
-    "rowsRead": 552688,
+    "queryDurationMs": 29244.6588,
+    "rowsRead": 826200,
     "rowsWritten": 0
    }
   },
   {
-   "count": 54,
+   "count": 12,
+   "dimensions": {
+    "query": "SELECT v.id, v.ref, v.work_id, substr(coalesce(vt.translation,'')||' | '||coalesce(vt.purport,''),1,400) AS snip FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'drupad')>0 OR instr(coalesce(vt.translation,''),'Drupad')>0 OR instr(coalesce(vt.translation,''),'друпад')>0 OR instr(coalesce(vt.translation,''),'Друпад')>0) OR (instr(coalesce(vt.purport,''),'drupad')>0 OR instr(coalesce(vt.purport,''),'Drupad')>0 OR instr(coalesce(vt.purport,''),'друпад')>0 OR instr(coalesce(vt.purport,''),'Друпад')>0) LIMIT ?"
+   },
+   "sum": {
+    "queryDurationMs": 8390.52,
+    "rowsRead": 825924,
+    "rowsWritten": 0
+   }
+  },
+  {
+   "count": 91,
    "dimensions": {
     "query": "SELECT b.id, b.speaker_slug, b.title, b.archive, b.year, b.note,\n                  COUNT(t.id) AS n, SUM(COALESCE(t.duration, 0)) AS secs\n             FROM katha_albums b LEFT JOIN katha_tracks t ON t.album_id = b.id\n            GROUP BY b.id ORDER BY b.sort, b.title"
    },
    "sum": {
-    "queryDurationMs": 1558.0285999999999,
-    "rowsRead": 425790,
+    "queryDurationMs": 2184.9798,
+    "rowsRead": 717535,
+    "rowsWritten": 0
+   }
+  },
+  {
+   "count": 10,
+   "dimensions": {
+    "query": "SELECT v.id FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Нимбаркачарья')>0) OR (instr(coalesce(vt.purport,''),'Нимбаркачарья')>0) ORDER BY v.work_id, v.division_id, v.ordinal"
+   },
+   "sum": {
+    "queryDurationMs": 7009.2766,
+    "rowsRead": 688180,
+    "rowsWritten": 0
+   }
+  },
+  {
+   "count": 8,
+   "dimensions": {
+    "query": "SELECT v.id FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Бали Махарадж')>0 OR instr(coalesce(vt.translation,''),'Бали Махараджа')>0 OR instr(coalesce(vt.translation,''),'Бали Махарадже')>0 OR instr(coalesce(vt.translation,''),'Бали Махараджем')>0 OR instr(coalesce(vt.translation,''),'Бали Махараджи')>0 OR instr(coalesce(vt.translation,''),'Бали Махараджу')>0 OR instr(coalesce(vt.translation,''),'Балиа Махарадж')>0 OR instr(coalesce(vt.translation,''),'Балие Махарадж')>0 OR instr(coalesce(vt.translation,''),'Балии Махарадж')>0 OR instr(coalesce(vt.translation,''),'Балиой Махарадж')>0 OR instr(coalesce(vt.translation,''),'Балиом Махарадж')>0 OR instr(coalesce(vt.translation,''),'Балиою Махарадж')>0 OR instr(coalesce(vt.translation,''),'Балиу Махарадж')>0 OR instr(coalesce(vt.translation,''),'Балиы Махарадж')>0 OR instr(coalesce(vt.translation,''),'Махараджа Бали')>0 OR instr(coalesce(vt.translation,''),'Махарадже Бали')>0 OR instr(coalesce(vt.translation,''),'Махараджи Бали')>0 OR instr(coalesce(vt.translation,''),'Махараджу Бали')>0 OR instr(coalesce(vt.translation,''),'царь Бали')>0 OR instr(coalesce(vt.translation,''),'Царь Бали')>0 OR instr(coalesce(vt.translation,''),'Царя Бали')>0 OR instr(coalesce(vt.translation,''),'царя Бали')>0) OR (instr(coalesce(vt.purport,''),'Бали Махарадж')>0 OR instr(coalesce(vt.purport,''),'Бали Махараджа')>0 OR instr(coalesce(vt.purport,''),'Бали Махарадже')>0 OR instr(coalesce(vt.purport,''),'Бали Махараджем')>0 OR instr(coalesce(vt.purport,''),'Бали Махараджи')>0 OR instr(coalesce(vt.purport,''),'Бали Махараджу')>0 OR instr(coalesce(vt.purport,''),'Балиа Махарадж')>0 OR instr(coalesce(vt.purport,''),'Балие Махарадж')>0 OR instr(coalesce(vt.purport,''),'Балии Махарадж')>0 OR instr(coalesce(vt.purport,''),'Балиой Махарадж')>0 OR instr(coalesce(vt.purport,''),'Балиом Махарадж')>0 OR instr(coalesce(vt.purport,''),'Балиою Махарадж')>0 OR instr(coalesce(vt.purport,''),'Балиу Махарадж')>0 OR instr(coalesce(vt.purport,''),'Балиы Махарадж')>0 OR instr(coalesce(vt.purport,''),'Махараджа Бали')>0 OR instr(coalesce(vt.purport,''),'Махарадже Бали')>0 OR instr(coalesce(vt.purport,''),'Махараджи Бали')>0 OR instr(coalesce(vt.purport,''),'Махараджу Бали')>0 OR instr(coalesce(vt.purport,''),'царь Бали')>0 OR instr(coalesce(vt.purport,''),'Царь Бали')>0 OR instr(coalesce(vt.purport,''),'Царя Бали')>0 OR instr(coalesce(vt.purport,''),'царя Бали')>0) ORDER BY v.work_id, v.division_id, v.ordinal"
+   },
+   "sum": {
+    "queryDurationMs": 35070.1656,
+    "rowsRead": 554192,
+    "rowsWritten": 0
+   }
+  },
+  {
+   "count": 8,
+   "dimensions": {
+    "query": "SELECT v.id FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Билвамангал Тхакур')>0 OR instr(coalesce(vt.translation,''),'Билвамангала Тхакур')>0 OR instr(coalesce(vt.translation,''),'Билвамангале Тхакур')>0 OR instr(coalesce(vt.translation,''),'Билвамангали Тхакур')>0 OR instr(coalesce(vt.translation,''),'Билвамангалой Тхакур')>0 OR instr(coalesce(vt.translation,''),'Билвамангалом Тхакур')>0 OR instr(coalesce(vt.translation,''),'Билвамангалою Тхакур')>0 OR instr(coalesce(vt.translation,''),'Билвамангалу Тхакур')>0 OR instr(coalesce(vt.translation,''),'Билвамангалы Тхакур')>0) OR (instr(coalesce(vt.purport,''),'Билвамангал Тхакур')>0 OR instr(coalesce(vt.purport,''),'Билвамангала Тхакур')>0 OR instr(coalesce(vt.purport,''),'Билвамангале Тхакур')>0 OR instr(coalesce(vt.purport,''),'Билвамангали Тхакур')>0 OR instr(coalesce(vt.purport,''),'Билвамангалой Тхакур')>0 OR instr(coalesce(vt.purport,''),'Билвамангалом Тхакур')>0 OR instr(coalesce(vt.purport,''),'Билвамангалою Тхакур')>0 OR instr(coalesce(vt.purport,''),'Билвамангалу Тхакур')>0 OR instr(coalesce(vt.purport,''),'Билвамангалы Тхакур')>0) ORDER BY v.work_id, v.division_id, v.ordinal"
+   },
+   "sum": {
+    "queryDurationMs": 18056.0984,
+    "rowsRead": 551392,
+    "rowsWritten": 0
+   }
+  },
+  {
+   "count": 8,
+   "dimensions": {
+    "query": "SELECT v.id FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Васиштха')>0) OR (instr(coalesce(vt.purport,''),'Васиштха')>0) ORDER BY v.work_id, v.division_id, v.ordinal"
+   },
+   "sum": {
+    "queryDurationMs": 5328.1512,
+    "rowsRead": 551360,
+    "rowsWritten": 0
+   }
+  },
+  {
+   "count": 8,
+   "dimensions": {
+    "query": "SELECT v.id FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Сандипани Муни')>0 OR instr(coalesce(vt.translation,''),'Сандипаниа Муни')>0 OR instr(coalesce(vt.translation,''),'Сандипание Муни')>0 OR instr(coalesce(vt.translation,''),'Сандипании Муни')>0 OR instr(coalesce(vt.translation,''),'Сандипаниой Муни')>0 OR instr(coalesce(vt.translation,''),'Сандипаниом Муни')>0 OR instr(coalesce(vt.translation,''),'Сандипаниою Муни')>0 OR instr(coalesce(vt.translation,''),'Сандипаниу Муни')>0 OR instr(coalesce(vt.translation,''),'Сандипаниы Муни')>0) OR (instr(coalesce(vt.purport,''),'Сандипани Муни')>0 OR instr(coalesce(vt.purport,''),'Сандипаниа Муни')>0 OR instr(coalesce(vt.purport,''),'Сандипание Муни')>0 OR instr(coalesce(vt.purport,''),'Сандипании Муни')>0 OR instr(coalesce(vt.purport,''),'Сандипаниой Муни')>0 OR instr(coalesce(vt.purport,''),'Сандипаниом Муни')>0 OR instr(coalesce(vt.purport,''),'Сандипаниою Муни')>0 OR instr(coalesce(vt.purport,''),'Сандипаниу Муни')>0 OR instr(coalesce(vt.purport,''),'Сандипаниы Муни')>0) ORDER BY v.work_id, v.division_id, v.ordinal"
+   },
+   "sum": {
+    "queryDurationMs": 15477.4232,
+    "rowsRead": 550944,
+    "rowsWritten": 0
+   }
+  },
+  {
+   "count": 8,
+   "dimensions": {
+    "query": "SELECT v.id, v.ref, v.work_id, substr(coalesce(vt.translation,'')||' | '||coalesce(vt.purport,''),1,400) AS snip FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Shrigarbh')>0 OR instr(coalesce(vt.translation,''),'shrigarbh')>0 OR instr(coalesce(vt.translation,''),'srigarbh')>0 OR instr(coalesce(vt.translation,''),'Srigarbh')>0 OR instr(coalesce(vt.translation,''),'Шригарбх')>0 OR instr(coalesce(vt.translation,''),'шригарбх')>0) OR (instr(coalesce(vt.purport,''),'Shrigarbh')>0 OR instr(coalesce(vt.purport,''),'shrigarbh')>0 OR instr(coalesce(vt.purport,''),'srigarbh')>0 OR instr(coalesce(vt.purport,''),'Srigarbh')>0 OR instr(coalesce(vt.purport,''),'Шригарбх')>0 OR instr(coalesce(vt.purport,''),'шригарбх')>0) LIMIT ?"
+   },
+   "sum": {
+    "queryDurationMs": 7467.5384,
+    "rowsRead": 550600,
+    "rowsWritten": 0
+   }
+  },
+  {
+   "count": 8,
+   "dimensions": {
+    "query": "SELECT v.id FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Ишаначарья')>0) OR (instr(coalesce(vt.purport,''),'Ишаначарья')>0) ORDER BY v.work_id, v.division_id, v.ordinal"
+   },
+   "sum": {
+    "queryDurationMs": 5675.5298,
+    "rowsRead": 550536,
+    "rowsWritten": 0
+   }
+  },
+  {
+   "count": 163,
+   "dimensions": {
+    "query": "SELECT e.id AS id, e.type AS type,\n             (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='ru' AND n.kind='canonical' LIMIT ?) AS name_ru,\n             (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='iast' AND n.kind='canonical' LIMIT 1) AS name_iast\n           FROM entities e\n           WHERE e.type=?2 AND e.id IN (SELECT id FROM search_index WHERE kind='name' AND instr(nv, ?1) > 0)\n           ORDER BY e.id LIMIT 400"
+   },
+   "sum": {
+    "queryDurationMs": 411.84819999999996,
+    "rowsRead": 548810,
+    "rowsWritten": 0
+   }
+  },
+  {
+   "count": 150,
+   "dimensions": {
+    "query": "SELECT e.id AS id, e.type AS type,\n             (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='ru' AND n.kind='canonical' LIMIT ?) AS name_ru,\n             (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='iast' AND n.kind='canonical' LIMIT 1) AS name_iast,\n             (SELECT MIN(length(x.nv)) FROM search_index x WHERE x.kind='name' AND x.id=e.id AND instr(x.nv, ?1) > 0) AS best\n           FROM entities e\n           WHERE e.type=?2 AND e.id IN (SELECT id FROM search_index WHERE kind='name' AND instr(nv, ?1) > 0)\n           ORDER BY e.id LIMIT 400"
+   },
+   "sum": {
+    "queryDurationMs": 341.1184,
+    "rowsRead": 515957,
+    "rowsWritten": 0
+   }
+  },
+  {
+   "count": 21,
+   "dimensions": {
+    "query": "SELECT e.id AS slug,\n            (SELECT n.value FROM entity_names n WHERE n.entity_id = e.id AND n.lang='ru' AND n.kind='canonical' LIMIT ?) AS name,\n            e.tattva AS tattva,\n            e.note AS note,\n            ep.summary AS summary,\n            (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND (ec.category LIKE 'wave-%' OR ec.category LIKE 'rasa:%' OR ec.category LIKE 'bhag-%') LIMIT 1) AS sub,\n            (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND (ec.category LIKE 'w1-%' OR ec.category LIKE 'w2-%' OR ec.category LIKE 'ws-%' OR ec.category LIKE 'wi-%') LIMIT 1) AS grp,\n            (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND ec.category LIKE 'lila-%' LIMIT 1) AS lila,\n            (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND ec.category LIKE 'wave-%' LIMIT 1) AS wave,\n            (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND ec.category LIKE 'rasa:%' LIMIT 1) AS rasa,\n            /* 26.12.2026: здесь стоял json_tree() по тексту КАЖДОЙ из 926 карточек (до 500 КБ каждая) — на каждое\n               открытие приложения, без кэша. Ответ шёл от 1 до 9 с и грузил базу всем остальным. Число цитат —\n               то же самое число ключей \"byId\", посчитанное по длине строки. */\n            (length(COALESCE(ep.longform, '')) - length(replace(COALESCE(ep.longform, ''), '\"byId\"', ''))) / 6 AS n_quotes\n       FROM entities e\n       LEFT JOIN entity_profiles ep ON ep.entity_id = e.id\n      WHERE e.type = 'personality' AND e.status = 'published'\n      ORDER BY name"
+   },
+   "sum": {
+    "queryDurationMs": 4437.7883999999995,
+    "rowsRead": 437052,
     "rowsWritten": 0
    }
   },
   {
    "count": 6,
    "dimensions": {
-    "query": "SELECT v.id FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Джагадананда Пандит')>0 OR instr(coalesce(vt.translation,''),'Джагадананде Пандит')>0 OR instr(coalesce(vt.translation,''),'Джагадананди Пандит')>0 OR instr(coalesce(vt.translation,''),'Джагаданандой Пандит')>0 OR instr(coalesce(vt.translation,''),'Джагаданандом Пандит')>0 OR instr(coalesce(vt.translation,''),'Джагаданандою Пандит')>0 OR instr(coalesce(vt.translation,''),'Джагадананду Пандит')>0 OR instr(coalesce(vt.translation,''),'Джагадананды Пандит')>0) OR (instr(coalesce(vt.purport,''),'Джагадананда Пандит')>0 OR instr(coalesce(vt.purport,''),'Джагадананде Пандит')>0 OR instr(coalesce(vt.purport,''),'Джагадананди Пандит')>0 OR instr(coalesce(vt.purport,''),'Джагаданандой Пандит')>0 OR instr(coalesce(vt.purport,''),'Джагаданандом Пандит')>0 OR instr(coalesce(vt.purport,''),'Джагаданандою Пандит')>0 OR instr(coalesce(vt.purport,''),'Джагадананду Пандит')>0 OR instr(coalesce(vt.purport,''),'Джагадананды Пандит')>0) ORDER BY v.work_id, v.division_id, v.ordinal"
+    "query": "SELECT v.id FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Шива')>0) OR (instr(coalesce(vt.purport,''),'Шива')>0) ORDER BY v.work_id, v.division_id, v.ordinal"
    },
    "sum": {
-    "queryDurationMs": 12837.664799999999,
-    "rowsRead": 414168,
+    "queryDurationMs": 3332.7893999999997,
+    "rowsRead": 426036,
     "rowsWritten": 0
    }
   },
   {
    "count": 6,
    "dimensions": {
-    "query": "SELECT v.id FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Каши Мишра')>0 OR instr(coalesce(vt.translation,''),'Кашиа Мишра')>0 OR instr(coalesce(vt.translation,''),'Кашие Мишра')>0 OR instr(coalesce(vt.translation,''),'Кашии Мишра')>0 OR instr(coalesce(vt.translation,''),'Кашиой Мишра')>0 OR instr(coalesce(vt.translation,''),'Кашиом Мишра')>0 OR instr(coalesce(vt.translation,''),'Кашиою Мишра')>0 OR instr(coalesce(vt.translation,''),'Кашиу Мишра')>0 OR instr(coalesce(vt.translation,''),'Кашиы Мишра')>0) OR (instr(coalesce(vt.purport,''),'Каши Мишра')>0 OR instr(coalesce(vt.purport,''),'Кашиа Мишра')>0 OR instr(coalesce(vt.purport,''),'Кашие Мишра')>0 OR instr(coalesce(vt.purport,''),'Кашии Мишра')>0 OR instr(coalesce(vt.purport,''),'Кашиой Мишра')>0 OR instr(coalesce(vt.purport,''),'Кашиом Мишра')>0 OR instr(coalesce(vt.purport,''),'Кашиою Мишра')>0 OR instr(coalesce(vt.purport,''),'Кашиу Мишра')>0 OR instr(coalesce(vt.purport,''),'Кашиы Мишра')>0) ORDER BY v.work_id, v.division_id, v.ordinal"
+    "query": "SELECT v.id, v.ref, v.work_id, substr(coalesce(vt.translation,'')||' | '||coalesce(vt.purport,''),1,400) AS snip FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'manjar')>0 OR instr(coalesce(vt.translation,''),'Manjar')>0 OR instr(coalesce(vt.translation,''),'rupa')>0 OR instr(coalesce(vt.translation,''),'Rupa')>0 OR instr(coalesce(vt.translation,''),'манджар')>0 OR instr(coalesce(vt.translation,''),'Манджар')>0 OR instr(coalesce(vt.translation,''),'рупа')>0 OR instr(coalesce(vt.translation,''),'Рупа')>0) OR (instr(coalesce(vt.purport,''),'manjar')>0 OR instr(coalesce(vt.purport,''),'Manjar')>0 OR instr(coalesce(vt.purport,''),'rupa')>0 OR instr(coalesce(vt.purport,''),'Rupa')>0 OR instr(coalesce(vt.purport,''),'манджар')>0 OR instr(coalesce(vt.purport,''),'Манджар')>0 OR instr(coalesce(vt.purport,''),'рупа')>0 OR instr(coalesce(vt.purport,''),'Рупа')>0) LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 11295.72,
-    "rowsRead": 413340,
+    "queryDurationMs": 9541.050599999999,
+    "rowsRead": 424176,
     "rowsWritten": 0
    }
   },
   {
    "count": 6,
    "dimensions": {
-    "query": "SELECT v.id FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Шукламбара Брахмачари')>0 OR instr(coalesce(vt.translation,''),'Шукламбаре Брахмачари')>0 OR instr(coalesce(vt.translation,''),'Шукламбари Брахмачари')>0 OR instr(coalesce(vt.translation,''),'Шукламбарой Брахмачари')>0 OR instr(coalesce(vt.translation,''),'Шукламбаром Брахмачари')>0 OR instr(coalesce(vt.translation,''),'Шукламбарою Брахмачари')>0 OR instr(coalesce(vt.translation,''),'Шукламбару Брахмачари')>0 OR instr(coalesce(vt.translation,''),'Шукламбары Брахмачари')>0) OR (instr(coalesce(vt.purport,''),'Шукламбара Брахмачари')>0 OR instr(coalesce(vt.purport,''),'Шукламбаре Брахмачари')>0 OR instr(coalesce(vt.purport,''),'Шукламбари Брахмачари')>0 OR instr(coalesce(vt.purport,''),'Шукламбарой Брахмачари')>0 OR instr(coalesce(vt.purport,''),'Шукламбаром Брахмачари')>0 OR instr(coalesce(vt.purport,''),'Шукламбарою Брахмачари')>0 OR instr(coalesce(vt.purport,''),'Шукламбару Брахмачари')>0 OR instr(coalesce(vt.purport,''),'Шукламбары Брахмачари')>0) ORDER BY v.work_id, v.division_id, v.ordinal"
+    "query": "SELECT v.id, v.ref, v.work_id, substr(coalesce(vt.translation,'')||' | '||coalesce(vt.purport,''),1,400) AS snip FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'gopi')>0 OR instr(coalesce(vt.translation,''),'Gopi')>0 OR instr(coalesce(vt.translation,''),'indulekh')>0 OR instr(coalesce(vt.translation,''),'Indulekh')>0 OR instr(coalesce(vt.translation,''),'Гопи')>0 OR instr(coalesce(vt.translation,''),'гопи')>0 OR instr(coalesce(vt.translation,''),'Индулекх')>0 OR instr(coalesce(vt.translation,''),'индулекх')>0) OR (instr(coalesce(vt.purport,''),'gopi')>0 OR instr(coalesce(vt.purport,''),'Gopi')>0 OR instr(coalesce(vt.purport,''),'indulekh')>0 OR instr(coalesce(vt.purport,''),'Indulekh')>0 OR instr(coalesce(vt.purport,''),'Гопи')>0 OR instr(coalesce(vt.purport,''),'гопи')>0 OR instr(coalesce(vt.purport,''),'Индулекх')>0 OR instr(coalesce(vt.purport,''),'индулекх')>0) LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 8626.3014,
-    "rowsRead": 413088,
+    "queryDurationMs": 7812.8874,
+    "rowsRead": 422580,
     "rowsWritten": 0
    }
   },
   {
    "count": 6,
    "dimensions": {
-    "query": "SELECT v.id, v.ref, v.work_id, substr(coalesce(vt.translation,'')||' | '||coalesce(vt.purport,''),1,400) AS snip FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Maitrey')>0 OR instr(coalesce(vt.translation,''),'maitrey')>0 OR instr(coalesce(vt.translation,''),'Маитр')>0 OR instr(coalesce(vt.translation,''),'маитр')>0) OR (instr(coalesce(vt.purport,''),'Maitrey')>0 OR instr(coalesce(vt.purport,''),'maitrey')>0 OR instr(coalesce(vt.purport,''),'Маитр')>0 OR instr(coalesce(vt.purport,''),'маитр')>0) LIMIT ?"
+    "query": "SELECT v.id, v.ref, v.work_id, substr(coalesce(vt.translation,'')||' | '||coalesce(vt.purport,''),1,400) AS snip FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Gopi')>0 OR instr(coalesce(vt.translation,''),'gopi')>0 OR instr(coalesce(vt.translation,''),'tungavidy')>0 OR instr(coalesce(vt.translation,''),'Tungavidy')>0 OR instr(coalesce(vt.translation,''),'Гопи')>0 OR instr(coalesce(vt.translation,''),'гопи')>0 OR instr(coalesce(vt.translation,''),'тунгавидь')>0 OR instr(coalesce(vt.translation,''),'Тунгавидь')>0) OR (instr(coalesce(vt.purport,''),'Gopi')>0 OR instr(coalesce(vt.purport,''),'gopi')>0 OR instr(coalesce(vt.purport,''),'tungavidy')>0 OR instr(coalesce(vt.purport,''),'Tungavidy')>0 OR instr(coalesce(vt.purport,''),'Гопи')>0 OR instr(coalesce(vt.purport,''),'гопи')>0 OR instr(coalesce(vt.purport,''),'тунгавидь')>0 OR instr(coalesce(vt.purport,''),'Тунгавидь')>0) LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 4377.9702,
-    "rowsRead": 412974,
+    "queryDurationMs": 8415.4128,
+    "rowsRead": 422574,
     "rowsWritten": 0
    }
   },
   {
    "count": 6,
    "dimensions": {
-    "query": "SELECT v.id FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Гопала Гуру Госвами')>0 OR instr(coalesce(vt.translation,''),'Гопале Гуру Госвами')>0 OR instr(coalesce(vt.translation,''),'Гопали Гуру Госвами')>0 OR instr(coalesce(vt.translation,''),'Гопалой Гуру Госвами')>0 OR instr(coalesce(vt.translation,''),'Гопалом Гуру Госвами')>0 OR instr(coalesce(vt.translation,''),'Гопалою Гуру Госвами')>0 OR instr(coalesce(vt.translation,''),'Гопалу Гуру Госвами')>0 OR instr(coalesce(vt.translation,''),'Гопалы Гуру Госвами')>0) OR (instr(coalesce(vt.purport,''),'Гопала Гуру Госвами')>0 OR instr(coalesce(vt.purport,''),'Гопале Гуру Госвами')>0 OR instr(coalesce(vt.purport,''),'Гопали Гуру Госвами')>0 OR instr(coalesce(vt.purport,''),'Гопалой Гуру Госвами')>0 OR instr(coalesce(vt.purport,''),'Гопалом Гуру Госвами')>0 OR instr(coalesce(vt.purport,''),'Гопалою Гуру Госвами')>0 OR instr(coalesce(vt.purport,''),'Гопалу Гуру Госвами')>0 OR instr(coalesce(vt.purport,''),'Гопалы Гуру Госвами')>0) ORDER BY v.work_id, v.division_id, v.ordinal"
+    "query": "SELECT v.id FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Индра')>0) OR (instr(coalesce(vt.purport,''),'Индра')>0) ORDER BY v.work_id, v.division_id, v.ordinal"
    },
    "sum": {
-    "queryDurationMs": 11246.562,
-    "rowsRead": 412920,
+    "queryDurationMs": 4859.624400000001,
+    "rowsRead": 419196,
     "rowsWritten": 0
    }
   },
   {
-   "count": 4,
+   "count": 6,
    "dimensions": {
-    "query": "SELECT v.id, v.ref, v.work_id, substr(coalesce(vt.translation,'')||' | '||coalesce(vt.purport,''),1,400) AS snip FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'balabhadr')>0 OR instr(coalesce(vt.translation,''),'Balabhadr')>0 OR instr(coalesce(vt.translation,''),'Bhattacary')>0 OR instr(coalesce(vt.translation,''),'bhattacary')>0 OR instr(coalesce(vt.translation,''),'bhattachary')>0 OR instr(coalesce(vt.translation,''),'Bhattachary')>0 OR instr(coalesce(vt.translation,''),'Балабхадр')>0 OR instr(coalesce(vt.translation,''),'балабхадр')>0 OR instr(coalesce(vt.translation,''),'Бхаттачарь')>0 OR instr(coalesce(vt.translation,''),'бхаттачарь')>0) OR (instr(coalesce(vt.purport,''),'balabhadr')>0 OR instr(coalesce(vt.purport,''),'Balabhadr')>0 OR instr(coalesce(vt.purport,''),'Bhattacary')>0 OR instr(coalesce(vt.purport,''),'bhattacary')>0 OR instr(coalesce(vt.purport,''),'bhattachary')>0 OR instr(coalesce(vt.purport,''),'Bhattachary')>0 OR instr(coalesce(vt.purport,''),'Балабхадр')>0 OR instr(coalesce(vt.purport,''),'балабхадр')>0 OR instr(coalesce(vt.purport,''),'Бхаттачарь')>0 OR instr(coalesce(vt.purport,''),'бхаттачарь')>0) LIMIT ?"
+    "query": "SELECT v.id, v.ref, v.work_id, substr(coalesce(vt.translation,'')||' | '||coalesce(vt.purport,''),1,400) AS snip FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Anant')>0 OR instr(coalesce(vt.translation,''),'anant')>0 OR instr(coalesce(vt.translation,''),'sesa')>0 OR instr(coalesce(vt.translation,''),'Sesa')>0 OR instr(coalesce(vt.translation,''),'shesh')>0 OR instr(coalesce(vt.translation,''),'Shesh')>0 OR instr(coalesce(vt.translation,''),'Анант')>0 OR instr(coalesce(vt.translation,''),'анант')>0 OR instr(coalesce(vt.translation,''),'шеша')>0 OR instr(coalesce(vt.translation,''),'Шеша')>0) OR (instr(coalesce(vt.purport,''),'Anant')>0 OR instr(coalesce(vt.purport,''),'anant')>0 OR instr(coalesce(vt.purport,''),'sesa')>0 OR instr(coalesce(vt.purport,''),'Sesa')>0 OR instr(coalesce(vt.purport,''),'shesh')>0 OR instr(coalesce(vt.purport,''),'Shesh')>0 OR instr(coalesce(vt.purport,''),'Анант')>0 OR instr(coalesce(vt.purport,''),'анант')>0 OR instr(coalesce(vt.purport,''),'шеша')>0 OR instr(coalesce(vt.purport,''),'Шеша')>0) LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 5621.19,
-    "rowsRead": 277520,
+    "queryDurationMs": 9323.005799999999,
+    "rowsRead": 416046,
     "rowsWritten": 0
    }
   },
   {
-   "count": 4,
+   "count": 6,
    "dimensions": {
-    "query": "SELECT v.id FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Майтрея')>0) OR (instr(coalesce(vt.purport,''),'Майтрея')>0) ORDER BY v.work_id, v.division_id, v.ordinal"
+    "query": "SELECT v.id FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Вараха')>0) OR (instr(coalesce(vt.purport,''),'Вараха')>0) ORDER BY v.work_id, v.division_id, v.ordinal"
    },
    "sum": {
-    "queryDurationMs": 1940.142,
-    "rowsRead": 276840,
+    "queryDurationMs": 3405.531,
+    "rowsRead": 414312,
     "rowsWritten": 0
    }
   },
   {
-   "count": 4,
+   "count": 6,
    "dimensions": {
-    "query": "SELECT v.id FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Махараджа Пратапарудра')>0 OR instr(coalesce(vt.translation,''),'Махарадже Пратапарудра')>0 OR instr(coalesce(vt.translation,''),'Махараджи Пратапарудра')>0 OR instr(coalesce(vt.translation,''),'Махараджой Пратапарудра')>0 OR instr(coalesce(vt.translation,''),'Махараджом Пратапарудра')>0 OR instr(coalesce(vt.translation,''),'Махараджою Пратапарудра')>0 OR instr(coalesce(vt.translation,''),'Махараджу Пратапарудра')>0 OR instr(coalesce(vt.translation,''),'Махараджы Пратапарудра')>0) OR (instr(coalesce(vt.purport,''),'Махараджа Пратапарудра')>0 OR instr(coalesce(vt.purport,''),'Махарадже Пратапарудра')>0 OR instr(coalesce(vt.purport,''),'Махараджи Пратапарудра')>0 OR instr(coalesce(vt.purport,''),'Махараджой Пратапарудра')>0 OR instr(coalesce(vt.purport,''),'Махараджом Пратапарудра')>0 OR instr(coalesce(vt.purport,''),'Махараджою Пратапарудра')>0 OR instr(coalesce(vt.purport,''),'Махараджу Пратапарудра')>0 OR instr(coalesce(vt.purport,''),'Махараджы Пратапарудра')>0) ORDER BY v.work_id, v.division_id, v.ordinal"
+    "query": "SELECT v.id FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Драупади')>0) OR (instr(coalesce(vt.purport,''),'Драупади')>0) ORDER BY v.work_id, v.division_id, v.ordinal"
    },
    "sum": {
-    "queryDurationMs": 6100.5256,
-    "rowsRead": 275512,
+    "queryDurationMs": 3420.3761999999997,
+    "rowsRead": 414084,
     "rowsWritten": 0
    }
   },
   {
-   "count": 3,
+   "count": 6,
    "dimensions": {
-    "query": "SELECT v.id, v.ref, v.work_id, substr(coalesce(vt.translation,'')||' | '||coalesce(vt.purport,''),1,400) AS snip FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'bharat')>0 OR instr(coalesce(vt.translation,''),'Bharat')>0 OR instr(coalesce(vt.translation,''),'kesav')>0 OR instr(coalesce(vt.translation,''),'Kesav')>0 OR instr(coalesce(vt.translation,''),'Keshav')>0 OR instr(coalesce(vt.translation,''),'keshav')>0 OR instr(coalesce(vt.translation,''),'бхарат')>0 OR instr(coalesce(vt.translation,''),'Бхарат')>0 OR instr(coalesce(vt.translation,''),'Кешав')>0 OR instr(coalesce(vt.translation,''),'кешав')>0) OR (instr(coalesce(vt.purport,''),'bharat')>0 OR instr(coalesce(vt.purport,''),'Bharat')>0 OR instr(coalesce(vt.purport,''),'kesav')>0 OR instr(coalesce(vt.purport,''),'Kesav')>0 OR instr(coalesce(vt.purport,''),'Keshav')>0 OR instr(coalesce(vt.purport,''),'keshav')>0 OR instr(coalesce(vt.purport,''),'бхарат')>0 OR instr(coalesce(vt.purport,''),'Бхарат')>0 OR instr(coalesce(vt.purport,''),'Кешав')>0 OR instr(coalesce(vt.purport,''),'кешав')>0) LIMIT ?"
+    "query": "SELECT v.id, v.ref, v.work_id, substr(coalesce(vt.translation,'')||' | '||coalesce(vt.purport,''),1,400) AS snip FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'draupad')>0 OR instr(coalesce(vt.translation,''),'Draupad')>0 OR instr(coalesce(vt.translation,''),'panchal')>0 OR instr(coalesce(vt.translation,''),'Panchal')>0 OR instr(coalesce(vt.translation,''),'Драупад')>0 OR instr(coalesce(vt.translation,''),'драупад')>0) OR (instr(coalesce(vt.purport,''),'draupad')>0 OR instr(coalesce(vt.purport,''),'Draupad')>0 OR instr(coalesce(vt.purport,''),'panchal')>0 OR instr(coalesce(vt.purport,''),'Panchal')>0 OR instr(coalesce(vt.purport,''),'Драупад')>0 OR instr(coalesce(vt.purport,''),'драупад')>0) LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 4298.4549,
-    "rowsRead": 209415,
-    "rowsWritten": 0
-   }
-  },
-  {
-   "count": 3,
-   "dimensions": {
-    "query": "SELECT v.id FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Кадамба Канана Свами Махарадж')>0 OR instr(coalesce(vt.translation,''),'Кадамбе Канана Свами Махарадж')>0 OR instr(coalesce(vt.translation,''),'Кадамби Канана Свами Махарадж')>0 OR instr(coalesce(vt.translation,''),'Кадамбой Канана Свами Махарадж')>0 OR instr(coalesce(vt.translation,''),'Кадамбом Канана Свами Махарадж')>0 OR instr(coalesce(vt.translation,''),'Кадамбою Канана Свами Махарадж')>0 OR instr(coalesce(vt.translation,''),'Кадамбу Канана Свами Махарадж')>0 OR instr(coalesce(vt.translation,''),'Кадамбы Канана Свами Махарадж')>0) OR (instr(coalesce(vt.purport,''),'Кадамба Канана Свами Махарадж')>0 OR instr(coalesce(vt.purport,''),'Кадамбе Канана Свами Махарадж')>0 OR instr(coalesce(vt.purport,''),'Кадамби Канана Свами Махарадж')>0 OR instr(coalesce(vt.purport,''),'Кадамбой Канана Свами Махарадж')>0 OR instr(coalesce(vt.purport,''),'Кадамбом Канана Свами Махарадж')>0 OR instr(coalesce(vt.purport,''),'Кадамбою Канана Свами Махарадж')>0 OR instr(coalesce(vt.purport,''),'Кадамбу Канана Свами Махарадж')>0 OR instr(coalesce(vt.purport,''),'Кадамбы Канана Свами Махарадж')>0) ORDER BY v.work_id, v.division_id, v.ordinal"
-   },
-   "sum": {
-    "queryDurationMs": 4822.3515,
-    "rowsRead": 206451,
-    "rowsWritten": 0
-   }
-  },
-  {
-   "count": 3,
-   "dimensions": {
-    "query": "SELECT v.id FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Дамаянти-деви')>0) OR (instr(coalesce(vt.purport,''),'Дамаянти-деви')>0) ORDER BY v.work_id, v.division_id, v.ordinal"
-   },
-   "sum": {
-    "queryDurationMs": 1422.0339,
-    "rowsRead": 206451,
-    "rowsWritten": 0
-   }
-  },
-  {
-   "count": 2,
-   "dimensions": {
-    "query": "SELECT v.id, v.ref, v.work_id, substr(coalesce(vt.translation,'')||' | '||coalesce(vt.purport,''),1,400) AS snip FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'pariksit')>0 OR instr(coalesce(vt.translation,''),'Pariksit')>0 OR instr(coalesce(vt.translation,''),'махарадж')>0 OR instr(coalesce(vt.translation,''),'Махарадж')>0 OR instr(coalesce(vt.translation,''),'Парикшит')>0 OR instr(coalesce(vt.translation,''),'парикшит')>0) OR (instr(coalesce(vt.purport,''),'pariksit')>0 OR instr(coalesce(vt.purport,''),'Pariksit')>0 OR instr(coalesce(vt.purport,''),'махарадж')>0 OR instr(coalesce(vt.purport,''),'Махарадж')>0 OR instr(coalesce(vt.purport,''),'Парикшит')>0 OR instr(coalesce(vt.purport,''),'парикшит')>0) LIMIT ?"
-   },
-   "sum": {
-    "queryDurationMs": 2133.1616,
-    "rowsRead": 144680,
-    "rowsWritten": 0
-   }
-  },
-  {
-   "count": 2,
-   "dimensions": {
-    "query": "SELECT v.id, v.ref, v.work_id, substr(coalesce(vt.translation,'')||' | '||coalesce(vt.purport,''),1,400) AS snip FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'govind')>0 OR instr(coalesce(vt.translation,''),'Govind')>0 OR instr(coalesce(vt.translation,''),'говинд')>0 OR instr(coalesce(vt.translation,''),'Говинд')>0 OR instr(coalesce(vt.translation,''),'говиндадас')>0 OR instr(coalesce(vt.translation,''),'Говиндадас')>0 OR instr(coalesce(vt.translation,''),'Кавирадж')>0 OR instr(coalesce(vt.translation,''),'кавирадж')>0) OR (instr(coalesce(vt.purport,''),'govind')>0 OR instr(coalesce(vt.purport,''),'Govind')>0 OR instr(coalesce(vt.purport,''),'говинд')>0 OR instr(coalesce(vt.purport,''),'Говинд')>0 OR instr(coalesce(vt.purport,''),'говиндадас')>0 OR instr(coalesce(vt.purport,''),'Говиндадас')>0 OR instr(coalesce(vt.purport,''),'Кавирадж')>0 OR instr(coalesce(vt.purport,''),'кавирадж')>0) LIMIT ?"
-   },
-   "sum": {
-    "queryDurationMs": 2597.825,
-    "rowsRead": 140526,
-    "rowsWritten": 0
-   }
-  },
-  {
-   "count": 2,
-   "dimensions": {
-    "query": "SELECT v.id FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Вриндаван дас Тхакур')>0 OR instr(coalesce(vt.translation,''),'Вриндавана дас Тхакур')>0 OR instr(coalesce(vt.translation,''),'Вриндаване дас Тхакур')>0 OR instr(coalesce(vt.translation,''),'Вриндавани дас Тхакур')>0 OR instr(coalesce(vt.translation,''),'Вриндаваной дас Тхакур')>0 OR instr(coalesce(vt.translation,''),'Вриндаваном дас Тхакур')>0 OR instr(coalesce(vt.translation,''),'Вриндаваною дас Тхакур')>0 OR instr(coalesce(vt.translation,''),'Вриндавану дас Тхакур')>0 OR instr(coalesce(vt.translation,''),'Вриндаваны дас Тхакур')>0) OR (instr(coalesce(vt.purport,''),'Вриндаван дас Тхакур')>0 OR instr(coalesce(vt.purport,''),'Вриндавана дас Тхакур')>0 OR instr(coalesce(vt.purport,''),'Вриндаване дас Тхакур')>0 OR instr(coalesce(vt.purport,''),'Вриндавани дас Тхакур')>0 OR instr(coalesce(vt.purport,''),'Вриндаваной дас Тхакур')>0 OR instr(coalesce(vt.purport,''),'Вриндаваном дас Тхакур')>0 OR instr(coalesce(vt.purport,''),'Вриндаваною дас Тхакур')>0 OR instr(coalesce(vt.purport,''),'Вриндавану дас Тхакур')>0 OR instr(coalesce(vt.purport,''),'Вриндаваны дас Тхакур')>0) ORDER BY v.work_id, v.division_id, v.ordinal"
-   },
-   "sum": {
-    "queryDurationMs": 2657.7076,
-    "rowsRead": 137860,
-    "rowsWritten": 0
-   }
-  },
-  {
-   "count": 2,
-   "dimensions": {
-    "query": "SELECT v.id, v.ref, v.work_id, substr(coalesce(vt.translation,'')||' | '||coalesce(vt.purport,''),1,400) AS snip FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'raya')>0 OR instr(coalesce(vt.translation,''),'Raya')>0 OR instr(coalesce(vt.translation,''),'subuddh')>0 OR instr(coalesce(vt.translation,''),'Subuddh')>0 OR instr(coalesce(vt.translation,''),'субуддх')>0 OR instr(coalesce(vt.translation,''),'Субуддх')>0 OR instr(coalesce(vt.translation,''),'субудх')>0 OR instr(coalesce(vt.translation,''),'Субудх')>0) OR (instr(coalesce(vt.purport,''),'raya')>0 OR instr(coalesce(vt.purport,''),'Raya')>0 OR instr(coalesce(vt.purport,''),'subuddh')>0 OR instr(coalesce(vt.purport,''),'Subuddh')>0 OR instr(coalesce(vt.purport,''),'субуддх')>0 OR instr(coalesce(vt.purport,''),'Субуддх')>0 OR instr(coalesce(vt.purport,''),'субудх')>0 OR instr(coalesce(vt.purport,''),'Субудх')>0) LIMIT ?"
-   },
-   "sum": {
-    "queryDurationMs": 2585.3164,
-    "rowsRead": 137838,
-    "rowsWritten": 0
-   }
-  },
-  {
-   "count": 2,
-   "dimensions": {
-    "query": "SELECT v.id, v.ref, v.work_id, substr(coalesce(vt.translation,'')||' | '||coalesce(vt.purport,''),1,400) AS snip FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Kashishvar')>0 OR instr(coalesce(vt.translation,''),'kashishvar')>0 OR instr(coalesce(vt.translation,''),'Kasisvar')>0 OR instr(coalesce(vt.translation,''),'kasisvar')>0 OR instr(coalesce(vt.translation,''),'Кашишвар')>0 OR instr(coalesce(vt.translation,''),'кашишвар')>0) OR (instr(coalesce(vt.purport,''),'Kashishvar')>0 OR instr(coalesce(vt.purport,''),'kashishvar')>0 OR instr(coalesce(vt.purport,''),'Kasisvar')>0 OR instr(coalesce(vt.purport,''),'kasisvar')>0 OR instr(coalesce(vt.purport,''),'Кашишвар')>0 OR instr(coalesce(vt.purport,''),'кашишвар')>0) LIMIT ?"
-   },
-   "sum": {
-    "queryDurationMs": 1867.1448,
-    "rowsRead": 137706,
-    "rowsWritten": 0
-   }
-  },
-  {
-   "count": 2,
-   "dimensions": {
-    "query": "SELECT v.id, v.ref, v.work_id, substr(coalesce(vt.translation,'')||' | '||coalesce(vt.purport,''),1,400) AS snip FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'kalidas')>0 OR instr(coalesce(vt.translation,''),'Kalidas')>0 OR instr(coalesce(vt.translation,''),'Калидас')>0 OR instr(coalesce(vt.translation,''),'калидас')>0) OR (instr(coalesce(vt.purport,''),'kalidas')>0 OR instr(coalesce(vt.purport,''),'Kalidas')>0 OR instr(coalesce(vt.purport,''),'Калидас')>0 OR instr(coalesce(vt.purport,''),'калидас')>0) LIMIT ?"
-   },
-   "sum": {
-    "queryDurationMs": 1280.0942,
-    "rowsRead": 137696,
-    "rowsWritten": 0
-   }
-  },
-  {
-   "count": 2,
-   "dimensions": {
-    "query": "SELECT v.id FROM verses v JOIN verse_texts vt ON vt.verse_id=v.id WHERE (instr(coalesce(vt.translation,''),'Лочан дас Тхакур')>0 OR instr(coalesce(vt.translation,''),'Лочана дас Тхакур')>0 OR instr(coalesce(vt.translation,''),'Лочане дас Тхакур')>0 OR instr(coalesce(vt.translation,''),'Лочани дас Тхакур')>0 OR instr(coalesce(vt.translation,''),'Лочаной дас Тхакур')>0 OR instr(coalesce(vt.translation,''),'Лочаном дас Тхакур')>0 OR instr(coalesce(vt.translation,''),'Лочаною дас Тхакур')>0 OR instr(coalesce(vt.translation,''),'Лочану дас Тхакур')>0 OR instr(coalesce(vt.translation,''),'Лочаны дас Тхакур')>0) OR (instr(coalesce(vt.purport,''),'Лочан дас Тхакур')>0 OR instr(coalesce(vt.purport,''),'Лочана дас Тхакур')>0 OR instr(coalesce(vt.purport,''),'Лочане дас Тхакур')>0 OR instr(coalesce(vt.purport,''),'Лочани дас Тхакур')>0 OR instr(coalesce(vt.purport,''),'Лочаной дас Тхакур')>0 OR instr(coalesce(vt.purport,''),'Лочаном дас Тхакур')>0 OR instr(coalesce(vt.purport,''),'Лочаною дас Тхакур')>0 OR instr(coalesce(vt.purport,''),'Лочану дас Тхакур')>0 OR instr(coalesce(vt.purport,''),'Лочаны дас Тхакур')>0) ORDER BY v.work_id, v.division_id, v.ordinal"
-   },
-   "sum": {
-    "queryDurationMs": 3391.4392,
-    "rowsRead": 137652,
-    "rowsWritten": 0
-   }
-  },
-  {
-   "count": 1,
-   "dimensions": {
-    "query": "SELECT (SELECT COUNT(*) FROM verses) AS verses, (SELECT COUNT(*) FROM verse_fts) AS fts;"
-   },
-   "sum": {
-    "queryDurationMs": 2490.125,
-    "rowsRead": 137632,
-    "rowsWritten": 0
-   }
-  },
-  {
-   "count": 22,
-   "dimensions": {
-    "query": "SELECT t.identifier, t.file, t.title, t.duration, t.album_id, t.speaker_slug,\n            b.title AS album, b.sort AS bsort, s.name AS speaker\n       FROM katha_tracks t\n       LEFT JOIN katha_albums b ON b.id = t.album_id\n       LEFT JOIN katha_speakers s ON s.slug = t.speaker_slug\n      WHERE t.speaker_slug='prabhupada'\n      ORDER BY COALESCE(b.sort, 9999), b.title, t.sort, t.file LIMIT ? OFFSET ?"
-   },
-   "sum": {
-    "queryDurationMs": 83.384,
-    "rowsRead": 108614,
-    "rowsWritten": 0
-   }
-  },
-  {
-   "count": 98,
-   "dimensions": {
-    "query": "SELECT DISTINCT c.id, c.type, c.name, c.slug, c.country, c.city, c.photos\n         FROM centers c\n         WHERE c.status = 'live' AND (\n           EXISTS (SELECT 1 FROM center_deities d WHERE d.center_id = c.id AND d.deity_entity_id = ?1)\n           OR EXISTS (SELECT 1 FROM center_events e WHERE e.center_id = c.id AND e.festival_entity_id = ?1)\n         )\n         ORDER BY c.name LIMIT ?"
-   },
-   "sum": {
-    "queryDurationMs": 356.0931,
-    "rowsRead": 94472,
+    "queryDurationMs": 4840.86,
+    "rowsRead": 413532,
     "rowsWritten": 0
    }
   }
@@ -317,13 +317,277 @@
  "hourly": [
   {
    "dimensions": {
+    "datetimeHour": "2026-12-27T06:00:00Z"
+   },
+   "sum": {
+    "readQueries": 3924,
+    "rowsRead": 740543,
+    "rowsWritten": 157,
+    "writeQueries": 82
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-27T05:00:00Z"
+   },
+   "sum": {
+    "readQueries": 5403,
+    "rowsRead": 812558,
+    "rowsWritten": 581,
+    "writeQueries": 359
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-27T04:00:00Z"
+   },
+   "sum": {
+    "readQueries": 1093,
+    "rowsRead": 175902,
+    "rowsWritten": 50,
+    "writeQueries": 26
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-27T03:00:00Z"
+   },
+   "sum": {
+    "readQueries": 549,
+    "rowsRead": 190061,
+    "rowsWritten": 25,
+    "writeQueries": 13
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-27T02:00:00Z"
+   },
+   "sum": {
+    "readQueries": 659,
+    "rowsRead": 363724,
+    "rowsWritten": 25,
+    "writeQueries": 13
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-27T01:00:00Z"
+   },
+   "sum": {
+    "readQueries": 1153,
+    "rowsRead": 234364,
+    "rowsWritten": 50,
+    "writeQueries": 26
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-27T00:00:00Z"
+   },
+   "sum": {
+    "readQueries": 461,
+    "rowsRead": 191189,
+    "rowsWritten": 6795,
+    "writeQueries": 497
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-26T23:00:00Z"
+   },
+   "sum": {
+    "readQueries": 2777,
+    "rowsRead": 1301826,
+    "rowsWritten": 12687,
+    "writeQueries": 920
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-26T22:00:00Z"
+   },
+   "sum": {
+    "readQueries": 1530,
+    "rowsRead": 786914,
+    "rowsWritten": 6915,
+    "writeQueries": 448
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-26T21:00:00Z"
+   },
+   "sum": {
+    "readQueries": 607,
+    "rowsRead": 70659,
+    "rowsWritten": 43,
+    "writeQueries": 31
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-26T20:00:00Z"
+   },
+   "sum": {
+    "readQueries": 3317,
+    "rowsRead": 583307,
+    "rowsWritten": 278,
+    "writeQueries": 218
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-26T19:00:00Z"
+   },
+   "sum": {
+    "readQueries": 3469,
+    "rowsRead": 1417304,
+    "rowsWritten": 101,
+    "writeQueries": 62
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-26T18:00:00Z"
+   },
+   "sum": {
+    "readQueries": 2962,
+    "rowsRead": 5864342,
+    "rowsWritten": 163,
+    "writeQueries": 102
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-26T17:00:00Z"
+   },
+   "sum": {
+    "readQueries": 4919,
+    "rowsRead": 5892256,
+    "rowsWritten": 390,
+    "writeQueries": 204
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-26T16:00:00Z"
+   },
+   "sum": {
+    "readQueries": 3892,
+    "rowsRead": 6057564,
+    "rowsWritten": 11057,
+    "writeQueries": 399
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-26T15:00:00Z"
+   },
+   "sum": {
+    "readQueries": 1599,
+    "rowsRead": 2739887,
+    "rowsWritten": 267,
+    "writeQueries": 265
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-26T14:00:00Z"
+   },
+   "sum": {
+    "readQueries": 795,
+    "rowsRead": 1671909,
+    "rowsWritten": 20,
+    "writeQueries": 20
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-26T13:00:00Z"
+   },
+   "sum": {
+    "readQueries": 681,
+    "rowsRead": 2947415,
+    "rowsWritten": 31,
+    "writeQueries": 31
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-26T12:00:00Z"
+   },
+   "sum": {
+    "readQueries": 698,
+    "rowsRead": 3284670,
+    "rowsWritten": 25,
+    "writeQueries": 25
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-26T11:00:00Z"
+   },
+   "sum": {
+    "readQueries": 687,
+    "rowsRead": 2995117,
+    "rowsWritten": 48,
+    "writeQueries": 44
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-26T10:00:00Z"
+   },
+   "sum": {
+    "readQueries": 759,
+    "rowsRead": 2735775,
+    "rowsWritten": 39,
+    "writeQueries": 38
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-26T09:00:00Z"
+   },
+   "sum": {
+    "readQueries": 466,
+    "rowsRead": 2041902,
+    "rowsWritten": 10,
+    "writeQueries": 10
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-26T08:00:00Z"
+   },
+   "sum": {
+    "readQueries": 1820,
+    "rowsRead": 1473611,
+    "rowsWritten": 28,
+    "writeQueries": 16
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-26T07:00:00Z"
+   },
+   "sum": {
+    "readQueries": 1789,
+    "rowsRead": 2833630,
+    "rowsWritten": 140,
+    "writeQueries": 115
+   }
+  },
+  {
+   "dimensions": {
     "datetimeHour": "2026-12-26T06:00:00Z"
    },
    "sum": {
-    "readQueries": 2992,
-    "rowsRead": 2263924,
-    "rowsWritten": 142,
-    "writeQueries": 82
+    "readQueries": 3464,
+    "rowsRead": 3403494,
+    "rowsWritten": 161,
+    "writeQueries": 101
    }
   },
   {
@@ -588,270 +852,6 @@
     "rowsRead": 1771576,
     "rowsWritten": 65,
     "writeQueries": 34
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-25T05:00:00Z"
-   },
-   "sum": {
-    "readQueries": 346,
-    "rowsRead": 595656,
-    "rowsWritten": 30,
-    "writeQueries": 15
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-25T04:00:00Z"
-   },
-   "sum": {
-    "readQueries": 1480,
-    "rowsRead": 726988,
-    "rowsWritten": 34,
-    "writeQueries": 18
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-25T03:00:00Z"
-   },
-   "sum": {
-    "readQueries": 1448,
-    "rowsRead": 896040,
-    "rowsWritten": 606,
-    "writeQueries": 439
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-25T02:00:00Z"
-   },
-   "sum": {
-    "readQueries": 20,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-25T01:00:00Z"
-   },
-   "sum": {
-    "readQueries": 45,
-    "rowsRead": 141117,
-    "rowsWritten": 1,
-    "writeQueries": 1
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-25T00:00:00Z"
-   },
-   "sum": {
-    "readQueries": 226,
-    "rowsRead": 1166896,
-    "rowsWritten": 61,
-    "writeQueries": 9
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-24T23:00:00Z"
-   },
-   "sum": {
-    "readQueries": 18,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-24T22:00:00Z"
-   },
-   "sum": {
-    "readQueries": 20,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-24T21:00:00Z"
-   },
-   "sum": {
-    "readQueries": 37,
-    "rowsRead": 374,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-24T20:00:00Z"
-   },
-   "sum": {
-    "readQueries": 18,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-24T19:00:00Z"
-   },
-   "sum": {
-    "readQueries": 198,
-    "rowsRead": 25,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-24T18:00:00Z"
-   },
-   "sum": {
-    "readQueries": 20,
-    "rowsRead": 8,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-24T17:00:00Z"
-   },
-   "sum": {
-    "readQueries": 30,
-    "rowsRead": 293,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-24T16:00:00Z"
-   },
-   "sum": {
-    "readQueries": 2862,
-    "rowsRead": 1969817,
-    "rowsWritten": 273,
-    "writeQueries": 119
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-24T15:00:00Z"
-   },
-   "sum": {
-    "readQueries": 558,
-    "rowsRead": 739093,
-    "rowsWritten": 64,
-    "writeQueries": 35
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-24T14:00:00Z"
-   },
-   "sum": {
-    "readQueries": 188,
-    "rowsRead": 172438,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-24T13:00:00Z"
-   },
-   "sum": {
-    "readQueries": 23,
-    "rowsRead": 250,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-24T12:00:00Z"
-   },
-   "sum": {
-    "readQueries": 1156,
-    "rowsRead": 470574,
-    "rowsWritten": 1682,
-    "writeQueries": 590
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-24T11:00:00Z"
-   },
-   "sum": {
-    "readQueries": 892,
-    "rowsRead": 3324047,
-    "rowsWritten": 804,
-    "writeQueries": 199
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-24T10:00:00Z"
-   },
-   "sum": {
-    "readQueries": 1347,
-    "rowsRead": 665482,
-    "rowsWritten": 38,
-    "writeQueries": 20
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-24T09:00:00Z"
-   },
-   "sum": {
-    "readQueries": 28,
-    "rowsRead": 961,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-24T08:00:00Z"
-   },
-   "sum": {
-    "readQueries": 14,
-    "rowsRead": 415,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-24T07:00:00Z"
-   },
-   "sum": {
-    "readQueries": 13,
-    "rowsRead": 19,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-24T06:00:00Z"
-   },
-   "sum": {
-    "readQueries": 2446,
-    "rowsRead": 12722380,
-    "rowsWritten": 21,
-    "writeQueries": 11
    }
   }
  ]
