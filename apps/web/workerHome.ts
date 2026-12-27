@@ -61,7 +61,7 @@ function normPlace(r: RawPlace): PlaceItem {
   return {
     id: r.id, kind, name: r.name || "", nameRu: r.name_ru || r.name || "", category: catRu(kind, cats),
     address: r.address || "", addressRu: shownAddress(r), city: r.city || "", cityRu: r.city_ru || r.city || "",
-    state: r.state || "", stateRu: r.state_ru || r.state || "",
+    state: r.state || "", stateRu: (r.state_ru || r.state || "").replace(/^Днепровская область$/, "Днепропетровская область"),
     country: r.country || "", countryRu: ruCountry(r.country || ""), continent: shownContinent(r),
     lat: r.lat ?? null, lng: r.lng ?? null,
     phone: r.phone || "", email: r.email || "", website: r.website || "", source: r.source || "",
