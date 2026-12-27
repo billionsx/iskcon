@@ -29,9 +29,10 @@ type Scene =
   | { t: "text"; paras: string[] }
   | { t: "mile"; year: string; text: string }
   | { t: "quote"; text: string; sign: string | null; own?: boolean; big?: boolean }   // own — слово самого даса, а не писаний
-  | { t: "wave"; eyebrow: string; intro: string; steps: { verb: string; name: string; note?: string; id?: string | null }[]; close: string; sign: string }
-  | { t: "clip"; src: string; poster: string; dur?: number; eyebrow: string; title: string; paras: string[]; sign: string }
-  | { t: "road"; eyebrow: string; title: string; lead: string; stops: Stop[] }
+  | { t: "wave"; eyebrow: string; intro: string; steps: { verb: string; name: string; note?: string; id?: string | null }[]; close?: string; sign: string }
+  | { t: "prophecy"; say: string; translit: string; verse: string; source: string; close: string; sign: string }
+  | { t: "clip"; src: string; poster: string; dur?: number; eyebrow?: string; title: string; paras: string[]; sign: string }
+  | { t: "road"; title: string; stops: Stop[] }
   | { t: "essay"; title: string | null; byline: string | null; paras: string[]; link: string | null }
   | { t: "guests"; guests: Guest[] }
   | { t: "chronicle"; months: Guest[] }
@@ -258,7 +259,23 @@ function Wave({ s, onOpen }: { s: Extract<Scene, { t: "wave" }>; onOpen?: (id: s
           {x.note && <p>{typo(x.note)}</p>}
         </li>
       ))}</ol>
-      <p className="mds-wave-close mds-reveal">{typo(clean(s.close))}</p>
+      {s.close && <p className="mds-wave-close mds-reveal">{typo(clean(s.close))}</p>}
+      <div className="mds-by mds-reveal">{s.sign}</div>
+    </div>
+  );
+}
+
+/** Предсказание: слово даса · стих, который он приводит · слово даса после стиха. */
+function Prophecy({ s }: { s: Extract<Scene, { t: "prophecy" }> }) {
+  return (
+    <div className="mds-col mds-prophecy" style={{ maxWidth: 1024 }}>
+      <Words text={clean(s.say)} />
+      <figure className="mds-reveal">
+        <p lang="bn-Cyrl">{s.translit.split("\n").map((x, k) => <span key={k}>{x}</span>)}</p>
+        <blockquote>{typo(quoted(s.verse))}</blockquote>
+        <Sign text={s.source} />
+      </figure>
+      {paras(clean(s.close)).map((p, k) => <p key={k} className="mds-lead mds-reveal">{typo(p)}</p>)}
       <div className="mds-by mds-reveal">{s.sign}</div>
     </div>
   );
@@ -274,7 +291,7 @@ function Clip({ s }: { s: Extract<Scene, { t: "clip" }> }) {
         <img src={s.poster} alt="" loading="lazy" decoding="async" /><PlayMark />
       </button>
       <div className="mds-clip-say mds-reveal" style={vars({ "--d": "120ms" })}>
-        <div className="mds-eyebrow">{s.eyebrow}</div>
+        {s.eyebrow && <div className="mds-eyebrow">{s.eyebrow}</div>}
         <h3>{title}</h3>
         {s.paras.map((p, k) => <p key={k} className="mds-text">{typo(clean(p))}</p>)}
         <div className="mds-by">{s.sign}</div>
@@ -284,15 +301,13 @@ function Clip({ s }: { s: Extract<Scene, { t: "clip" }> }) {
   );
 }
 
-/** Дорога странствующего храма: место, время и строка из поста того дня. */
+/** Даршаны Дхамы по местам: место, время и строка из поста того дня. */
 function Road({ s }: { s: Extract<Scene, { t: "road" }> }) {
   const [open, setOpen] = useState<number | null>(null);
   const frames: Frame[] = s.stops.map((x) => ({ kind: x.kind, src: x.src, poster: x.poster, title: `${x.place}, ${x.when.toLocaleLowerCase("ru")}`, sub: typo(clean(x.text)) }));
   return (
     <div className="mds-guests">
-      <div className="mds-eyebrow mds-reveal">{s.eyebrow}</div>
       <h2 className="mds-headline mds-reveal">{typo(s.title)}</h2>
-      <Words text={`«${clean(s.lead).replace(/\.$/, "")}».`} />
       <ul className="mds-road">{s.stops.map((x, k) => (
         <li key={k} className="mds-reveal" style={vars({ "--d": `${k * 120}ms` })}>
           <button type="button" aria-label={`${x.kind === "video" ? "Смотреть" : "Открыть фото"}: ${x.place}, ${x.when}`} onClick={() => setOpen(k)}>
@@ -417,7 +432,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
   scenes.forEach((s, i) => {
     const tight = afterChapter && (s.t === "rail" || s.t === "figure" || s.t === "text" || s.t === "mile" || s.t === "statement" || s.t === "roster");
     const cls = "mds-scene" + (tight ? " mds-tight" : "");
-    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "clip" && s.t !== "road";
+    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road";
     switch (s.t) {
       case "path":
         out.push(
@@ -462,6 +477,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         </figure></section>);
         break;
       case "wave": out.push(<section key={i} className="mds-scene"><Wave s={s} onOpen={onOpen} /></section>); break;
+      case "prophecy": out.push(<section key={i} className="mds-scene"><Prophecy s={s} /></section>); break;
       case "clip": out.push(<section key={i} className="mds-scene"><Clip s={s} /></section>); break;
       case "road": out.push(<section key={i} className="mds-scene"><Road s={s} /></section>); break;
       case "essay": out.push(<section key={i} className="mds-scene"><Essay title={s.title} byline={s.byline} text={s.paras} link={s.link} /></section>); break;

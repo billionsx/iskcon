@@ -315,6 +315,14 @@
 .mds-wave-close { margin: clamp(56px, 8vw, 104px) 0 0; font-family: var(--font-display); font-size: var(--mds-headline); line-height: 1.08; font-weight: 700; letter-spacing: -0.022em; color: var(--mds-ink); text-wrap: balance; }
 @media (min-width: 760px) { .mds-wave ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
+/* предсказание: слово даса, стих, слово даса */
+.mds-prophecy figure { margin: clamp(40px, 6vw, 72px) 0; padding: clamp(24px, 3.4vw, 40px) 0 0; border-top: 1px solid var(--mds-line); }
+.mds-prophecy figure p { margin: 0; font-size: var(--mds-body); line-height: 1.5; font-style: italic; color: var(--mds-ink-2); }
+.mds-prophecy figure p span { display: block; }
+.mds-prophecy blockquote { margin: 14px 0 0; font-family: var(--font-display); font-size: var(--mds-headline); line-height: 1.1; font-weight: 700; letter-spacing: -0.022em; color: var(--mds-gold-a); text-wrap: balance; }
+.mds-prophecy figcaption { margin-top: 18px; font-size: var(--text-subhead); line-height: 1.45; color: var(--mds-ink-2); }
+.mds-prophecy figcaption span { display: block; }
+
 /* ролик с рассказом */
 .mds-clip { display: grid; gap: clamp(28px, 5vw, 72px); max-width: 1024px; margin: 0 auto; }
 .mds-clip-pic { position: relative; width: 100%; aspect-ratio: 9 / 14; padding: 0; border: none; cursor: pointer; overflow: hidden; border-radius: clamp(20px, 2.6vw, 30px); background: var(--mds-card); }
