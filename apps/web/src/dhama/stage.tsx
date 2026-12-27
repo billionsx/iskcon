@@ -1,0 +1,152 @@
+/**
+ * Закреплённые сцены презентации: экран стоит, а прокрутка ведёт действие.
+ *
+ * Ход сцены (0…1) считает один слушатель в MahabhavaShow: пишет его в --p и в progress, а у сцен
+ * с шагами (data-steps) ставит классы on/past. Холсты рисуют только пока сцена в кадре.
+ * Запасной вид: при «уменьшении движения» сцена не закрепляется, все шаги стоят подряд, холст — один кадр.
+ */
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { CITIES, LAND, LAND_N } from "./globeData";
+
+/** Ход закреплённой сцены — для холстов, чтобы не читать стили на каждом кадре. */
+export const progress = new WeakMap<Element, number>();
+export const calm = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const vars = (o: Record<string, string | number>) => o as unknown as CSSProperties;
+const clamp = (x: number, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
+const smooth = (x: number) => { const k = clamp(x); return k * k * (3 - 2 * k); };
+
+/** Сцена длиной len экранов; внутри — неподвижный экран. */
+export function Pin({ len, steps, className, label, children }: { len: number; steps?: number; className?: string; label?: string; children: ReactNode }) {
+  return (
+    <section className={"mds-pin" + (className ? ` ${className}` : "")} data-p="pin" data-steps={steps} aria-label={label} style={vars({ "--len": len, "--n": steps ?? 1 })}>
+      <div className="mds-stage">{children}</div>
+    </section>
+  );
+}
+
+type Draw = (g: CanvasRenderingContext2D, w: number, h: number, p: number, t: number) => void;
+
+/** Холст сцены: плотность не выше 2, рисует только в кадре; без движения — один спокойный кадр. */
+function Canvas({ draw, className }: { draw: Draw; className?: string }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const c = ref.current; const g = c?.getContext("2d"); if (!c || !g) return;
+    const pin = c.closest("[data-p]"); const still = calm();
+    let raf = 0, seen = false, p = -1, w = 0, h = 0;
+    const size = () => {
+      const r = c.getBoundingClientRect(); const d = Math.min(2, window.devicePixelRatio || 1);
+      w = c.clientWidth || r.width; h = c.clientHeight || r.height;
+      c.width = Math.max(1, Math.round(w * d)); c.height = Math.max(1, Math.round(h * d)); g.setTransform(d, 0, 0, d, 0, 0);
+      if (still || !seen) draw(g, w, h, still ? 1 : Math.max(0, p), 0);
+    };
+    const tick = (now: number) => {
+      raf = 0; if (!seen) return;
+      const to = (pin && progress.get(pin)) ?? 0;
+      p = p < 0 ? to : p + (to - p) * 0.16;   // ход догоняет палец: рывки колеса не видны
+      draw(g, w, h, p, now / 1000);
+      raf = requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver((es) => {
+      seen = es[es.length - 1].isIntersecting && !still;
+      if (seen && !raf) raf = requestAnimationFrame(tick);
+    }, { rootMargin: "10% 0px" });
+    const ro = new ResizeObserver(size);
+    size(); ro.observe(c); io.observe(c);
+    return () => { io.disconnect(); ro.disconnect(); cancelAnimationFrame(raf); };
+  }, [draw]);
+  return <canvas ref={ref} className={"mds-canvas" + (className ? ` ${className}` : "")} aria-hidden />;
+}
+
+/* ── волна: поле огней, которое поднимается от ряби до гребня ── */
+const RAMP = Array.from({ length: 24 }, (_, i) => {
+  const k = i / 23; const mix = (a: number, b: number, x: number) => Math.round(a + (b - a) * x);
+  const [r, gr, b] = k < 0.6 ? [mix(110, 240, k / 0.6), mix(84, 204, k / 0.6), mix(30, 104, k / 0.6)] : [mix(240, 255, (k - 0.6) / 0.4), mix(204, 247, (k - 0.6) / 0.4), mix(104, 222, (k - 0.6) / 0.4)];
+  return `rgba(${r},${gr},${b},${(0.16 + 0.84 * k).toFixed(3)})`;
+});
+const drawWave: Draw = (g, w, h, p, t) => {
+  g.clearRect(0, 0, w, h);
+  const small = w < 700; const cols = small ? 44 : 104; const rows = small ? 34 : 38;
+  const rise = 0.1 + 0.9 * smooth((p - 0.12) / 0.74); const top = h * 0.5; const at = -0.15 + 0.95 * smooth((p - 0.1) / 0.8);
+  let last = -1;
+  for (let r = 0; r < rows; r++) {
+    const d = r / (rows - 1); const y0 = top + (h * 1.04 - top) * Math.pow(d, 1.55); const sx = 0.62 + 1.25 * d;
+    const crest = Math.exp(-Math.pow((d - at) / 0.2, 2)) * rise; const amp = h * (0.035 + 0.115 * d) * (0.35 + rise);
+    const dot = (small ? 1.1 : 1) + 1.9 * d;
+    for (let c = 0; c < cols; c++) {
+      const u = (c / (cols - 1) - 0.5) * 2;
+      const roll = Math.sin(u * 2.5 + d * 5 - t * 0.55) * 0.5 + Math.sin(u * 1.2 - d * 7.5 - t * 0.8) * 0.36 + Math.sin(u * 5.2 + d * 3 + t * 0.35) * 0.14;
+      const bow = 1 - 0.55 * u * u;   // гребень выше к середине
+      const z = roll * (0.3 + 0.7 * rise) + crest * 1.9 * bow;
+      const x = w / 2 + u * w * 0.62 * sx; if (x < -4 || x > w + 4) continue;
+      const k = clamp((0.14 + 0.3 * rise) * (0.55 + 0.45 * roll) + crest * bow * 0.95) * (0.35 + 0.65 * Math.min(1, d * 2.4 + 0.1));
+      const s = Math.min(23, Math.floor(k * 24)); if (s !== last) { g.fillStyle = RAMP[s]; last = s; }
+      const q = dot * (0.8 + 0.7 * k); g.fillRect(x - q / 2, y0 - z * amp - q / 2, q, q);
+    }
+  }
+};
+export const WaveCanvas = () => <Canvas draw={drawWave} className="mds-canvas-wave" />;
+
+/* ── глобус: от Маяпура свет расходится по городам, где есть храмы и центры ── */
+const DEG = Math.PI / 180; const MAYAPUR = [23.42 * DEG, 88.39 * DEG];
+let geo: { land: Float32Array; city: Float32Array } | null = null;
+const vec = (la: number, lo: number) => [Math.cos(la) * Math.cos(lo), Math.sin(la), Math.cos(la) * Math.sin(lo)];
+function points() {
+  if (geo) return geo;
+  const m = vec(MAYAPUR[0], MAYAPUR[1]); const far = (v: number[]) => Math.acos(clamp(v[0] * m[0] + v[1] * m[1] + v[2] * m[2], -1, 1));
+  const bits = atob(LAND); const land: number[] = []; const G = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < LAND_N; i++) {
+    if (!(bits.charCodeAt(i >> 3) & (1 << (i & 7)))) continue;
+    const y = 1 - (2 * (i + 0.5)) / LAND_N; const r = Math.sqrt(1 - y * y); const v = [Math.cos(i * G) * r, y, Math.sin(i * G) * r];
+    land.push(v[0], v[1], v[2], far(v));
+  }
+  const raw = atob(CITIES); const city: number[] = []; const u16 = (k: number) => raw.charCodeAt(k) | (raw.charCodeAt(k + 1) << 8);
+  for (let k = 0; k + 3 < raw.length; k += 4) { const v = vec((u16(k) / 2 - 90) * DEG, (u16(k + 2) / 2 - 180) * DEG); city.push(v[0], v[1], v[2], far(v)); }
+  geo = { land: Float32Array.from(land), city: Float32Array.from(city) };
+  return geo;
+}
+let spark: HTMLCanvasElement | null = null;
+function glow() {
+  if (spark) return spark;
+  spark = document.createElement("canvas"); spark.width = spark.height = 64; const g = spark.getContext("2d");
+  if (g) { const f = g.createRadialGradient(32, 32, 0, 32, 32, 32); f.addColorStop(0, "rgba(255,250,230,1)"); f.addColorStop(0.14, "rgba(255,226,140,0.95)"); f.addColorStop(0.4, "rgba(232,184,60,0.28)"); f.addColorStop(1, "rgba(210,170,27,0)"); g.fillStyle = f; g.fillRect(0, 0, 64, 64); }
+  return spark;
+}
+const drawGlobe: Draw = (g, w, h, p, t) => {
+  g.clearRect(0, 0, w, h);
+  const { land, city } = points(); const R = Math.min(w, h) * 0.44; const cx = w / 2; const cy = h / 2;
+  const turn = smooth((p - 0.06) / 0.86) * 2 * Math.PI; const l0 = MAYAPUR[1] - turn + Math.sin(t * 0.25) * 0.03; const f0 = 20 * DEG;
+  const front = p < 0.02 ? 0.03 : Math.min(Math.PI + 0.3, 0.05 + turn * 1.18);
+  const cl = Math.cos(l0), sl = Math.sin(l0), cf = Math.cos(f0), sf = Math.sin(f0);
+  const air = g.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.14); const lit = smooth(front / Math.PI);
+  air.addColorStop(0, "rgba(244,214,122,0)"); air.addColorStop(0.36, `rgba(244,214,122,${(0.05 + 0.2 * lit).toFixed(3)})`); air.addColorStop(1, "rgba(244,214,122,0)");
+  g.fillStyle = air; g.fillRect(0, 0, w, h);
+  g.fillStyle = "rgb(6,6,8)"; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill();
+  const dot = Math.max(1.3, R / 170);
+  for (let i = 0; i < land.length; i += 4) {
+    const a = land[i], y = land[i + 1], b = land[i + 2]; const z1 = a * cl + b * sl; const zz = y * sf + z1 * cf; if (zz < 0.02) continue;
+    const x = b * cl - a * sl; const yy = y * cf - z1 * sf; const edge = Math.abs(land[i + 3] - front) < 0.12; const on = land[i + 3] < front;
+    const k = 0.18 + 0.5 * zz; g.fillStyle = edge ? `rgba(255,236,176,${(0.55 + 0.4 * zz).toFixed(2)})` : on ? `rgba(206,176,104,${k.toFixed(2)})` : `rgba(150,152,166,${(k * 0.62).toFixed(2)})`;
+    g.fillRect(cx + x * R - dot / 2, cy - yy * R - dot / 2, dot, dot);
+  }
+  const s = glow(); g.globalCompositeOperation = "lighter";
+  for (let i = city.length - 4; i >= 0; i -= 4) {
+    const q = clamp((front - city[i + 3]) / 0.1); if (q <= 0 && i) continue;
+    const a = city[i], y = city[i + 1], b = city[i + 2]; const z1 = a * cl + b * sl; const zz = y * sf + z1 * cf; if (zz < 0.03) continue;
+    const pop = 1 + 1.4 * Math.exp(-Math.pow((front - city[i + 3] - 0.06) / 0.09, 2)); const home = i === 0;
+    const r = R * (home ? 0.13 + 0.015 * Math.sin(t * 2) : 0.036 * pop); g.globalAlpha = home ? 1 : (0.35 + 0.65 * zz) * q;
+    g.drawImage(s, cx + (b * cl - a * sl) * R - r, cy - (y * cf - z1 * sf) * R - r, r * 2, r * 2);
+  }
+  g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
+};
+export const GlobeCanvas = () => <Canvas draw={drawGlobe} className="mds-canvas-globe" />;
+
+/** Река имён: ряды имён плывут навстречу друг другу вслед за прокруткой. Полный список стоит ниже. */
+export function River({ names }: { names: string[] }) {
+  const rows = 5; const per = Math.ceil(names.length / rows);
+  return (
+    <div className="mds-river" data-p aria-hidden>{Array.from({ length: rows }, (_, r) => (
+      <div key={r} style={vars({ "--k": r % 2 ? -1 : 1 })}>{names.slice(r * per, r * per + per).map((x, i) => <span key={i}>{x}</span>)}</div>
+    ))}</div>
+  );
+}
