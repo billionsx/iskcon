@@ -1,57 +1,38 @@
 /**
- * Лёгкая копия кадра для плиток и лент презентации: /media/t640/<ключ>.jpg (ширина 640 px).
- * Делается для site/, guests/, chronicle/ (tools/dhama/media_thumbs.py). Просмотр во весь экран
- * берёт оригинал. Копии нет — плитка сама возвращается к оригиналу (liteFallback).
+ * Кадры и ролики презентации в нужном размере.
+ *
+ * t640/…jpg — для мелких плиток, t1280/…webp — для экранов с тройной плотностью (на телефоне кадр во всю
+ * ширину — это 1100–1200 точек, копия в 640 на нём мылила), v720/ и a96/ — видео и звук, которые открываются
+ * сразу. Копии делают tools/dhama/media_thumbs.py и media_fast.py; копии нет — берётся оригинал.
  */
 import type { SyntheticEvent } from "react";
 
+const OWN = /^\/media\/((?:site|guests|chronicle)\/.+)\.(?:jpe?g|png|webp)$/i;
 export function lite(src: string | null | undefined): string {
   if (!src) return "";
-  const m = /^\/media\/(site|guests|chronicle)\/(.+)\.(?:jpe?g|png|webp)$/i.exec(src);
-  return m ? `/media/t640/${m[1]}/${m[2]}.jpg` : src;
+  const m = OWN.exec(src);
+  return m && !m[1].startsWith("site/acharya/") ? `/media/t640/${m[1]}.jpg` : src;
 }
+/** Чёткая копия: до 1280 точек у вертикального кадра, до 1920 у широкого. */
+export function sharp(src: string | null | undefined): string {
+  if (!src) return "";
+  const m = OWN.exec(src);
+  return m && !m[1].startsWith("site/acharya/") ? `/media/t1280/${m[1]}.webp` : src;
+}
+/** Быстрая копия ролика или записи: указатель в начале файла, поток под мобильную сеть. */
+export const fast = (src: string): string => src.replace(/^\/media\/((?:guests|chronicle)\/.+\.mp4)$/, "/media/v720/$1").replace(/^\/media\/((?:guests|chronicle)\/.+\.mp3)$/, "/media/a96/$1");
+
+/** Размеры снимков страницы: место под кадр известно до загрузки — ничего не режется и не прыгает. */
+let dims: Record<string, [number, number]> = {};
+export const setDims = (d?: Record<string, [number, number]>) => { if (d) dims = d; };
+export const sizeOf = (src: string | null | undefined): [number, number] | null => (src ? dims[src.replace(/^\/media\//, "")] ?? null : null);
+export const ratioOf = (src: string | null | undefined, other = 0.75): number => { const d = sizeOf(src); return d ? d[0] / d[1] : other; };
 
 export function liteFallback(full: string | null | undefined) {
   return (e: SyntheticEvent<HTMLImageElement>) => {
     const el = e.currentTarget;
-    if (full && el.dataset.full !== "1") { el.dataset.full = "1"; el.src = full; }
+    if (full && el.dataset.full !== "1") { el.dataset.full = "1"; el.removeAttribute("srcset"); el.src = full; }
   };
-}
-
-/* Кадр из видео бывает сохранён с чёрными полями: по бокам (вертикальный в широком) или сверху и снизу
- * (широкий в вертикальном). В плитке это полоса снимка на чёрном. Меряем поля и приближаем кадр ровно
- * настолько, чтобы они ушли за край. */
-export function unbox(e: SyntheticEvent<HTMLImageElement>) {
-  const img = e.currentTarget;
-  if (img.dataset.unboxed === img.currentSrc) return;
-  img.dataset.unboxed = img.currentSrc;
-  img.style.transform = "";
-  try {
-    const N = 80;
-    const c = document.createElement("canvas"); c.width = N; c.height = N;
-    const g = c.getContext("2d", { willReadFrequently: true }); if (!g) return;
-    g.drawImage(img, 0, 0, N, N);
-    const d = g.getImageData(0, 0, N, N).data;
-    const lit = (x: number, y: number) => { const k = (y * N + x) * 4; return d[k] + d[k + 1] + d[k + 2] >= 36; };
-    const bar = (at: (i: number, j: number) => boolean) => { let i = 0; while (i < N * 0.42) { let on = 0; for (let j = 0; j < N; j++) if (at(i, j)) on++; if (on > N * 0.04) return i / N; i++; } return 0; };   // темно до середины — это ночной кадр, а не поле
-    const sides = [bar((i, j) => lit(i, j)), bar((i, j) => lit(N - 1 - i, j))];
-    const ends = [bar((i, j) => lit(j, i)), bar((i, j) => lit(j, N - 1 - i))];
-    const pair = ([a, b]: number[]) => (Math.min(a, b) >= 0.012 && Math.abs(a - b) <= 0.05 ? Math.max(a, b) : 0);
-    // На одном поле бывает надпись («24 HOUR KIRTAN»): второе поле чистое, а напротив почти всё темно — это тоже поля.
-    const dim = (n: number, at: (i: number, j: number) => boolean) => { let on = 0, all = 0; for (let i = 0; i < n * N; i++) for (let j = 0; j < N; j++) { all++; if (at(i, j)) on++; } return all > 0 && on / all < 0.14; };
-    const top = pair(ends) || (ends[1] >= 0.1 && dim(ends[1] - 0.03, (i, j) => lit(j, i)) ? ends[1] : 0);
-    const mx = pair(sides), my = top;
-    if (!mx && !my) return;
-    const tw = img.clientWidth, th = img.clientHeight, nw = img.naturalWidth, nh = img.naturalHeight;
-    if (!tw || !th || !nw || !nh) return;
-    const cover = Math.max(tw / nw, th / nh);
-    const need = Math.max(tw / (nw * (1 - 2 * mx)), th / (nh * (1 - 2 * my)));
-    const z = Math.min(3, need / cover + 0.02);
-    if (z < 1.03) return;
-    img.style.transition = "none";
-    img.style.transformOrigin = my ? "50% 50%" : "50% 0%";
-    img.style.transform = `scale(${z.toFixed(3)})`;
-  } catch { /* кадр остаётся как есть */ }
 }
 
 /** Длительность: 3:07, а у долгих киртанов — 1:55:25. */

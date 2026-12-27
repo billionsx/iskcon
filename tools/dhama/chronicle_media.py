@@ -61,6 +61,13 @@ IG_NAMES = [
     (r"^Last Kārtika Darśan of Mahābhāva Dhāma, V", "Последний даршан Картики в Махабхава Дхаме"),
     (r"^About Indradyumna Swami", "Об Индрадьюмне Свами Махарадже. Дханурдхара Свами Махарадж"),
     (r"^Radha Damodara Vilasa Bus", "Автобус «Радха Дамодара Виласа». Вишнуджана Свами, Тамал Кришна Госвами и Дханурдхара Свами Махараджи"),
+    (r"^Just Believe", "Встреча со Шрилой Ниранджаной Свами Махараджем"),
+    (r"^S P I R I T U A L", "Е.С. Бхакти Вигьяна Госвами Махарадж в Махабхава Дхаме"),
+    (r"^(B L E S S I N G S|Blessings)", "Благословения"),
+    (r"^Divine Darshan", "Божественный даршан"),
+    (r"^Kartika Devi", "Картика Деви"),
+    (r"^Kuṇḍeśvara", "Кундешвара Махадев в Махабхава Дхаме"),
+    (r"^Mahābhāva Dhāma — a Hare", "Махабхава Дхама"),
     (r"^Prāṇ Kṛṣṇa Dāsa Bābājī Mahārāja is", "Пран Кришна дас Бабаджи Махарадж в Махабхава Дхаме"),
 ]
 
@@ -104,9 +111,11 @@ def plan():
     text_of = lambda m: own.get(str(m["id"])) or (m.get("text") or "").strip() or album.get(m.get("grouped_id"), "")
     igt = json.loads((ROOT / "docs" / "data" / "dhama" / "instagram-mahabhava.json").read_text(encoding="utf-8"))["posts"]
     igt = {p["shortcode"]: p.get("caption") or "" for p in igt}
+    off = json.loads((ROOT / "docs" / "data" / "dhama" / "not-dhama.json").read_text(encoding="utf-8"))   # не о Дхаме — слово основателя 28.12.2026
+    off_tg = {i for v in off["telegram"].values() for i in v}; off_ig = {i for v in off["instagram"].values() for i in v}
     items = []
     for m in ms:
-        if m["id"] in used or m.get("fwd_from"): continue
+        if m["id"] in used or m["id"] in off_tg or m.get("fwd_from"): continue
         if m.get("media") == "photo":
             items.append({"key": f"tg-{m['id']}", "kind": "image", "date": m["date"][:10], "file": f"anudasa-{m['id']}.jpg", "tg": m["id"], "cap": caption_of(text_of(m))})
         elif m.get("media") == "video":
@@ -114,7 +123,7 @@ def plan():
                           "poster": f"anudasa-{m['id']}-poster.jpg", "dur": int(m.get("duration") or 0), "tg": m["id"], "cap": caption_of(text_of(m))})
     ig = json.loads(vm.IG_URLS.read_text(encoding="utf-8"))["media"]
     for code, mi in ig.items():
-        if code in used_ig or not mi.get("date"): continue
+        if code in used_ig or code in off_ig or not mi.get("date"): continue
         if mi.get("type") == "VIDEO":
             items.append({"key": f"ig-{code}", "kind": "video", "date": mi["date"], "file": f"ig-{code}.mp4", "poster": f"ig-{code}-poster.jpg",
                           "url": mi.get("url"), "thumb": mi.get("thumb"), "cap": ig_caption(igt.get(code))})

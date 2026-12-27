@@ -8,10 +8,10 @@
  *
  * Данные — один блок страницы (kind = "guests", text = JSON), файлы — своё хранилище.
  */
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import "./show.css";
-import { canon, typo } from "./canon";
-import { clock, lite, liteFallback, unbox } from "./lite";
+import { own, typo } from "./canon";
+import { clock, fast, lite, liteFallback, ratioOf } from "./lite";
 import { AudioShowcaseCard } from "../AudioShowcaseCard";
 import { FilmViewer, type Frame } from "./FilmViewer";
 
@@ -19,8 +19,8 @@ import { FilmViewer, type Frame } from "./FilmViewer";
 export interface GuestItem { kind: "video" | "image" | "audio"; src: string; poster?: string | null; dur?: number | null; who?: string; cap?: string; when?: string }
 export interface Guest { who: string; when: string; items: GuestItem[] }
 
-const HOME = "Mahābhāva Dhāma";
-const say = (s?: string | null) => typo(canon(s));
+const HOME = "Махабхава Дхама";
+const say = (s?: string | null) => typo(own(s));
 
 export function PlayGlyph() {
   return <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden><path d="M7 4.5v15l13-7.5z" fill="currentColor" /></svg>;
@@ -44,9 +44,9 @@ function under(it: GuestItem, prev: GuestItem | undefined, feed: boolean): { nam
 function Tile({ item, label, note, onOpen }: { item: GuestItem; label: string; note: { name: string; day: string }; onOpen: () => void }) {
   const pic = item.kind === "image" ? item.src : item.poster;
   return (
-    <div className="mds-cell">
+    <div className="mds-cell" style={{ "--ar": ratioOf(pic) } as CSSProperties}>
     <button type="button" className="mds-tile" aria-label={`${item.kind === "video" ? "Смотреть" : "Открыть фото"}: ${label}`} onClick={onOpen}>
-      {pic ? <img src={lite(pic)} onError={liteFallback(pic)} onLoad={unbox} alt="" loading="lazy" decoding="async" /> : null}
+      {pic ? <img src={lite(pic)} onError={liteFallback(pic)} alt="" loading="lazy" decoding="async" /> : null}
       {item.kind === "video" && <span className="mds-tile-time"><PlayGlyph />{clock(item.dur)}</span>}
     </button>
     {(note.name || note.day) && <p className="mds-cell-note" aria-hidden>{note.name && <b>{note.name}</b>}{note.day && <span>{note.day}</span>}</p>}
@@ -82,7 +82,7 @@ export function DhamaGuests({ guests, title = "Гости Дхамы", label, fe
             )}
             {g.items.filter((it) => it.kind === "audio").map((it) => (
               <div key={it.src} className="mds-sound">
-                <AudioShowcaseCard bare src={it.src} title={say(g.who) || HOME} durationHint={clock(it.dur) ?? undefined} favKey={`content-audio:${it.src}`} />
+                <AudioShowcaseCard bare src={fast(it.src)} title={say(g.who) || HOME} durationHint={clock(it.dur) ?? undefined} favKey={`content-audio:${it.src}`} />
               </div>
             ))}
           </div>

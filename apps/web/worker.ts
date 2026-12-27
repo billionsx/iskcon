@@ -1572,6 +1572,25 @@ async function serveMedia(request: Request, env: Env, key: string): Promise<Resp
   return new Response(body, { status: partial ? 206 : 200, headers: h });
 }
 
+/** Медиа с ближайшего к зрителю узла. Хранилище лежит в одном месте, и каждый кусок видео шёл оттуда:
+ *  ролик в Индии открывался секундами. Первый запрос кладёт файл на узел целиком, дальше куски отдаёт узел.
+ *  Большие записи (от 90 МБ) в кэш не идут: их читают частями прямо из хранилища. */
+async function serveMediaCached(request: Request, env: Env, ctx: { waitUntil(p: Promise<unknown>): void }, key: string): Promise<Response> {
+  if (request.method !== "GET") return serveMedia(request, env, key);
+  const edge = (caches as unknown as { default: Cache }).default;
+  const u = new URL(request.url); const full = new Request(`${u.origin}/media/${key}`);
+  const range = request.headers.get("range");
+  try { const hit = await edge.match(range ? new Request(full, { headers: { range } }) : full); if (hit) return hit; } catch { /* промах — читаем хранилище */ }
+  const res = await serveMedia(request, env, key);
+  const size = Number((res.headers.get("content-range") || "").split("/")[1] || res.headers.get("content-length") || 0);
+  if (!size || size > 90 * 1024 * 1024) return res;
+  if (res.status === 200) ctx.waitUntil(edge.put(full, res.clone()).catch(() => undefined));
+  else if (res.status === 206 && /^bytes 0-/.test(res.headers.get("content-range") || "")) {
+    ctx.waitUntil(serveMedia(full, env, key).then((all) => (all.status === 200 ? edge.put(full, all) : undefined)).catch(() => undefined));
+  }
+  return res;
+}
+
 // Stream one file from IA, forwarding Range (for seeking) and stamping an immutable cache.
 async function serveAudio(request: Request, identifier: string, filename: string): Promise<Response> {
   // Имя из пути приходит percent-кодированным. encodeURI поверх него удваивал бы
@@ -2690,7 +2709,7 @@ export default {
       /* 26.12.2026: адрес /media/* целиком ушёл в хранилище R2, а в сборке под тем же адресом лежат свои
        * снимки (public/media: храмы, фестивали, прасад, Шрила Прабхупада). Их в R2 нет — раздел «ИСККОН»
        * показывал 28 пустых рамок. Сначала хранилище, а чего в нём нет — из сборки. */
-      const fromStore = await serveMedia(request, env, mediaM[1]);
+      const fromStore = await serveMediaCached(request, env, ctx, mediaM[1]);
       if (fromStore.status !== 404) return fromStore;
       const built = await env.ASSETS.fetch(request);
       const ct = built.headers.get("content-type") || "";

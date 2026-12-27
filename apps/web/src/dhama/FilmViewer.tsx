@@ -7,6 +7,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import "./show.css";
+import { fast, liteFallback, sharp } from "./lite";
 
 export interface Frame { kind: "video" | "image"; src: string; poster?: string | null; title?: string | null; sub?: string | null }
 
@@ -85,8 +86,8 @@ export function FilmViewer({ frames, start, onClose }: { frames: Frame[]; start:
             <figure key={i} className="mds-view-slide" aria-hidden={i !== idx}>
               <div className="mds-view-media" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
                 {f.kind === "video" && i === idx
-                  ? <video src={f.src} poster={f.poster ?? undefined} controls autoPlay playsInline preload="metadata" aria-label={f.title ?? "Видео"} />
-                  : near && (f.kind === "image" || f.poster) ? <img src={f.kind === "image" ? f.src : (f.poster as string)} alt={f.title ?? ""} decoding="async" /> : null}
+                  ? <video src={fast(f.src)} poster={sharp(f.poster) || undefined} controls autoPlay playsInline preload="auto" aria-label={f.title ?? "Видео"} onError={(e) => { const v = e.currentTarget; if (v.dataset.full !== "1") { v.dataset.full = "1"; v.src = f.src; } }} />
+                  : near && (f.kind === "image" || f.poster) ? <img src={sharp(f.kind === "image" ? f.src : f.poster)} onError={liteFallback(f.kind === "image" ? f.src : f.poster)} alt={f.title ?? ""} decoding="async" /> : null}
               </div>
               {(f.title || f.sub) && <figcaption>{f.title && <b>{f.title}</b>}{f.sub && <span>{f.sub}</span>}</figcaption>}
             </figure>

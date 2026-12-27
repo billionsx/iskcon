@@ -13,8 +13,11 @@ export const progress = new WeakMap<Element, number>();
 export const calm = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const vars = (o: Record<string, string | number>) => o as unknown as CSSProperties;
-const clamp = (x: number, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
-const smooth = (x: number) => { const k = clamp(x); return k * k * (3 - 2 * k); };
+export const clamp = (x: number, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
+export const smooth = (x: number) => { const k = clamp(x); return k * k * (3 - 2 * k); };
+
+/** Шаги закреплённой сцены: на экране один, остальные ждут; при уменьшении движения стоят подряд. */
+export const step = (k: number) => ({ "data-step": k, className: "mds-step" + (k === 0 ? " on" : "") });
 
 /** Сцена длиной len экранов; внутри — неподвижный экран. */
 export function Pin({ len, steps, className, label, chapter, children }: { len: number; steps?: number; className?: string; label?: string; chapter?: string; children: ReactNode }) {
@@ -25,10 +28,10 @@ export function Pin({ len, steps, className, label, chapter, children }: { len: 
   );
 }
 
-type Draw = (g: CanvasRenderingContext2D, w: number, h: number, p: number, t: number) => void;
+export type Draw = (g: CanvasRenderingContext2D, w: number, h: number, p: number, t: number) => void;
 
 /** Холст сцены: плотность не выше 2, рисует только в кадре; без движения — один спокойный кадр. */
-function Canvas({ draw, className }: { draw: Draw; className?: string }) {
+export function Canvas({ draw, className }: { draw: Draw; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const c = ref.current; const g = c?.getContext("2d"); if (!c || !g) return;
@@ -107,7 +110,7 @@ function points() {
   return geo;
 }
 let spark: HTMLCanvasElement | null = null;
-function glow() {
+export function glow() {
   if (spark) return spark;
   spark = document.createElement("canvas"); spark.width = spark.height = 64; const g = spark.getContext("2d");
   if (g) { const f = g.createRadialGradient(32, 32, 0, 32, 32, 32); f.addColorStop(0, "rgba(255,250,230,1)"); f.addColorStop(0.14, "rgba(255,226,140,0.95)"); f.addColorStop(0.4, "rgba(232,184,60,0.28)"); f.addColorStop(1, "rgba(210,170,27,0)"); g.fillStyle = f; g.fillRect(0, 0, 64, 64); }
@@ -170,27 +173,36 @@ export function Loop({ src }: { src: string }) {
   return <video ref={ref} className={"mds-loop" + (live ? " on" : "")} muted loop playsInline preload="none" tabIndex={-1} aria-hidden onPlaying={() => setLive(true)} onError={() => setLive(false)} />;
 }
 
-/** Имя в шапке раскрывает оглавление: главы — это заголовки самой страницы, прочитанные с неё же. */
-export function Chapters({ name, root }: { name: string; root: RefObject<HTMLDivElement> }) {
-  const [list, setList] = useState<{ el: HTMLElement; title: string; now: boolean }[] | null>(null);
-  const box = useRef<HTMLDivElement>(null);
-  const open = () => {
+/** Шапка и меню. Имя слева, справа две черты, которые складываются в крест. Меню — весь экран: главы крупно,
+ *  одна под другой, текущая горит золотом. Главы — заголовки самой страницы, прочитанные с неё же. */
+export function Menu({ name, root, onBack }: { name: string; root: RefObject<HTMLDivElement>; onBack?: () => void }) {
+  const [list, setList] = useState<{ el: HTMLElement; title: string; now: boolean }[]>([]);
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLElement>(null);
+  const show = () => {
     const el = root.current; if (!el) return;
     const all = [...el.querySelectorAll<HTMLElement>("[data-ch]")]; const line = el.clientHeight * 0.4;
     const now = all.reduce((k, x, i) => (x.getBoundingClientRect().top <= line ? i : k), -1);
-    setList(all.map((x, i) => ({ el: x, title: x.dataset.ch ?? "", now: i === now })));
+    setList(all.map((x, i) => ({ el: x, title: x.dataset.ch ?? "", now: i === now }))); setOpen(true);
   };
   useEffect(() => {
-    if (!list) return;
-    const away = (e: Event) => { if (!box.current?.contains(e.target as Node)) setList(null); };
-    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setList(null); };
-    document.addEventListener("pointerdown", away); document.addEventListener("keydown", key);
-    return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", key); };
-  }, [list]);
-  const go = (to: HTMLElement) => {
-    setList(null); const el = root.current; if (!el) return;
-    const head = to.querySelector<HTMLElement>(".mds-headline");   // у глав сверху воздух: встаём так, чтобы заголовок был под шапкой
-    const land = () => { el.scrollTop += (head ?? to).getBoundingClientRect().top - (head ? Math.min(140, el.clientHeight * 0.16) : 0); };
+    if (!open) return;
+    const el = root.current; const was = el?.style.overflowY ?? ""; if (el) el.style.overflowY = "hidden";
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { e.preventDefault(); setOpen(false); box.current?.querySelector<HTMLElement>(".mds-burger")?.focus(); }
+      if (e.key !== "Tab") return;
+      const all = [...(box.current?.querySelectorAll<HTMLElement>("button") ?? [])]; if (!all.length) return;
+      const cur = document.activeElement, first = all[0], last = all[all.length - 1];
+      if (e.shiftKey && cur === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && cur === last) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", key);
+    return () => { if (el) el.style.overflowY = was; document.removeEventListener("keydown", key); };
+  }, [open, root]);
+  const go = (to: HTMLElement | null) => {
+    setOpen(false); const el = root.current; if (!el) return;
+    el.style.overflowY = "";
+    const head = to?.querySelector<HTMLElement>(".mds-headline");   // у глав сверху воздух: встаём так, чтобы заголовок был под шапкой
+    const land = () => { if (!to) { el.scrollTop = 0; return; } el.scrollTop += (head ?? to).getBoundingClientRect().top - (head ? Math.min(140, el.clientHeight * 0.16) : 0); };
     el.classList.remove("mds-jump"); void el.offsetWidth; el.classList.add("mds-jump"); land();
     // снимки выше доезжают уже после перехода и сдвигают страницу — первую секунду держим главу на месте
     let free = false; const stop = () => { free = true; };
@@ -199,13 +211,18 @@ export function Chapters({ name, root }: { name: string; root: RefObject<HTMLDiv
     setTimeout(() => el.classList.remove("mds-jump"), 1600);
   };
   return (
-    <div ref={box} className="mds-chapters">
-      <button type="button" className="mds-nav-title" aria-expanded={!!list} aria-label={`${name}: оглавление`} onClick={() => (list ? setList(null) : open())}>
-        {name}<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden><path d="M4.5 9L12 16l7.5-7" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" /></svg>
-      </button>
-      {list && <nav className="mds-chapters-list" aria-label="Оглавление"><ul>{list.map((x, i) => (
-        <li key={i}><button type="button" aria-current={x.now ? "true" : undefined} onClick={() => go(x.el)}>{x.title}</button></li>
-      ))}</ul></nav>}
-    </div>
+    <header ref={box} className={"mds-nav" + (open ? " open" : "")}>
+      <div className="mds-nav-bar">
+        {onBack && <button type="button" className="mds-nav-back" aria-label="Назад" onClick={onBack}><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /></svg></button>}
+        <button type="button" className="mds-nav-name" onClick={() => go(null)} aria-label={`${name}: в начало`}>{name}</button>
+        <button type="button" className="mds-burger" aria-expanded={open} aria-label={open ? "Закрыть меню" : "Меню"} onClick={() => (open ? setOpen(false) : show())}><i /><i /></button>
+      </div>
+      <nav className="mds-menu" aria-label="Главы" aria-hidden={!open}>
+        <ul>{list.map((x, i) => (
+          <li key={i} style={vars({ "--i": i })}><button type="button" tabIndex={open ? 0 : -1} aria-current={x.now ? "true" : undefined} onClick={() => go(x.el)}>{x.title}</button></li>
+        ))}</ul>
+      </nav>
+      <div className="mds-menu-veil" aria-hidden onClick={() => setOpen(false)} />
+    </header>
   );
 }
