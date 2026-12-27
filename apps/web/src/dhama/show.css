@@ -87,7 +87,7 @@
 .mds-nav-name { min-height: 44px; margin-right: auto; font-size: 17px; font-weight: 600; letter-spacing: -0.018em; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity 0.3s var(--mds-ease); }
 .mds-nav-name .mds-nav-lotus { display: inline-block; width: 34px; height: 21px; margin-right: 9px; vertical-align: -3px; background: var(--color-gold); -webkit-mask: url(/iskcon.svg) center / contain no-repeat; mask: url(/iskcon.svg) center / contain no-repeat; }
 .mds-hero h1.mds-hero-logo { margin: 0; line-height: 0; text-shadow: none; }
-.mds-hero-logo img { width: clamp(158px, 15vw, 216px); height: auto; filter: drop-shadow(0 1px 10px rgba(0, 0, 0, 0.7)); }
+.mds-hero-logo img { width: clamp(132px, min(32vw, 17.5svh), 176px); height: auto; filter: drop-shadow(0 1px 10px rgba(0, 0, 0, 0.7)); }
 .mds-hero-logo + .mds-eyebrow { margin-top: 18px; }
 .mds-sign { padding: 0 var(--mds-gutter) calc(var(--mds-gap) + env(safe-area-inset-bottom, 0px)); text-align: center; }
 .mds-sign img { display: block; width: clamp(270px, 28vw, 380px); height: auto; margin: 0 auto; }
@@ -295,6 +295,7 @@
 .mds-hero-slogan { margin: 6px calc(-1 * var(--mds-gutter) + 14px) 0; font-family: var(--font-display); font-size: clamp(38px, 11.2vw, 148px); line-height: 1.04; font-weight: 700; letter-spacing: -0.045em; white-space: nowrap; color: var(--mds-ink);
   text-shadow: 0 2px 40px rgba(0,0,0,0.45); animation: mds-rise 1.2s 0.22s var(--mds-ease) both; }
 .mds-hero-slogan + .mds-hero-lead { margin-top: 18px; }
+@media (min-width: 900px) { .mds-hero .mds-hero-slogan { font-size: clamp(64px, min(9.6vw, 14svh), 132px); } .mds-hero .mds-hero-lead { max-width: 44em; margin-top: 12px; } .mds-hero .mds-hero-copy { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(44px, 7svh, 84px)); } }   /* лотос знака не заходит на Божеств в середине снимка */
 
 /* ── слово даса из канала и @mahabhava: прямой шрифт, а не курсив писаний ── */
 .mds-by { margin-top: clamp(20px, 3vw, 32px); font-size: var(--text-subhead); line-height: 1.45; font-weight: 500; color: var(--mds-ink-2); }
