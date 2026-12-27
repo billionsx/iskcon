@@ -100,6 +100,12 @@ def apply(row, fix, warn):
                 if s.get("quotes"):
                     k = [q for q in s["quotes"] if q.get("ref") != ref]; n += len(s["quotes"]) - len(k); s["quotes"] = k
         if not n: warn(f"нет цитаты «{ref}»")
+    for h, ps in (fix.get("set_p") or {}).items():   # новый текст раздела вместо отписки
+        n = 0
+        for secs in sections_of(lf):
+            for s in secs:
+                if s.get("h") == h and not n: s["p"] = ps; n = 1
+        if not n: warn(f"нет раздела «{h}»")
     for h in fix.get("move_last") or []:   # раздел связей — в конец своей вкладки, а не первым
         for secs in sections_of(lf):
             tail = [s for s in secs if s.get("h") == h]
@@ -130,7 +136,7 @@ def apply(row, fix, warn):
             t = lf["tabs"][0]
             host = next((s for x in lf["tabs"] for s in x.get("subtabs") or [] if s.get("label") == fix.get("add_to")), None) if fix.get("add_to") else None
             if host is None: host = (t.get("subtabs") or [t])[0]
-            host.setdefault("sections", []); pos = min(1, len(host["sections"])); host["sections"][pos:pos] = add
+            host.setdefault("sections", []); pos = 0 if fix.get("add_first") else min(1, len(host["sections"])); host["sections"][pos:pos] = add
     for k in ("summary", "biography", "contribution", "note"):
         if k in fix: new[k] = fix[k]
     new["longform"] = json.dumps(lf, ensure_ascii=False, separators=(",", ":")) if lf else ""
