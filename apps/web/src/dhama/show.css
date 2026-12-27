@@ -264,7 +264,9 @@
 /* состав алтаря */
 .mds-roster { max-width: 1024px; margin: 0 auto; }
 .mds-roster-group { padding: clamp(28px, 4vw, 44px) 0 0; margin-top: clamp(28px, 4vw, 44px); border-top: 1px solid var(--mds-line); }
-.mds-roster-group:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+.mds-roster-part + .mds-roster-part { margin-top: clamp(56px, 8vw, 96px); }
+.mds-roster-status { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.mds-roster-status h3, .mds-roster-status b { margin: 0; font-family: var(--font-display); font-size: clamp(28px, 4.4vw, 44px); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .mds h3.mds-eyebrow { margin: 0; }
 .mds-roster-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
 .mds-roster-n { font-family: var(--font-display); font-size: var(--mds-intro); font-weight: 600; color: var(--mds-ink-3); font-variant-numeric: tabular-nums; }

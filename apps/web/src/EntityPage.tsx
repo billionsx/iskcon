@@ -73,6 +73,11 @@ export interface DarshanItem {
   date: string;
   url: string | null;
 }
+const DHAMA_STATUS: Record<string, string> = {
+  "dhama-altar": "На алтаре Махабхава Дхамы",
+  "dhama-way": "В пути к Махабхава Дхаме",
+  "dhama-plan": "В плане Махабхава Дхамы",
+};
 interface EntityDetail {
   id: string;
   type: string;
@@ -1532,6 +1537,16 @@ export default function EntityPage({ id, onBack, onOpen, onNavigate, onOpenColle
                 context: `Герой · ${data.name_ru || id} · /entity/${id}`,
               })}
             />
+            {(() => {
+              // Mahābhāva Dhāma: на алтаре · в пути · в плане (слово основателя 27.12.2026). Нет статуса — нет строки.
+              const st = (data.categories ?? []).find((c) => DHAMA_STATUS[c]);
+              return st ? (
+                <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 12, padding: "0 4px", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", fontWeight: 600, letterSpacing: "-0.01em", color: "var(--color-label)" }}>
+                  <span aria-hidden style={{ width: 8, height: 8, borderRadius: 999, flex: "none", background: st === "dhama-altar" ? "var(--color-gold-deep)" : "transparent", border: "1.5px solid var(--color-gold-deep)" }} />
+                  {DHAMA_STATUS[st]}
+                </div>
+              ) : null;
+            })()}
             {(() => {
               const c = COMMONS_IMAGES[id];
               if (!c || galleryFor(id, data.image)[0] !== c.src) return null;

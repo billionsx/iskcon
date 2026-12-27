@@ -25,4 +25,6 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: d5cbe19470dc38599873eabfe148e6d1
           D1_DATABASE_ID: 6226aded-dd03-4e74-977f-9cd0b509e73d
           PYTHONUNBUFFERED: "1"
-        run: python tools/dhama/restore_original.py
+        run: |
+          python tools/dhama/restore_original.py
+          python tools/dhama/altar_status.py

@@ -751,7 +751,8 @@
      "note": "река Ямуна; карточка yamuna-devi — ученица Шрилы Прабхупады, тёзка (сверка 26.12.2026)",
      "id": "yamuna"
     }
-   ]
+   ],
+   "status": "altar"
   },
   {
    "title": "Герои Гауранга Лилы",
@@ -956,7 +957,8 @@
      "name": "Мукунда дас",
      "id": "mukunda-dasa-shrikhanda"
     }
-   ]
+   ],
+   "status": "altar"
   },
   {
    "title": "Вторая и третья волны Гауранга Лилы",
@@ -989,7 +991,8 @@
      "name": "Баладева Видьябхушана",
      "id": "baladeva-vidyabhushana"
     }
-   ]
+   ],
+   "status": "altar"
   },
   {
    "title": "ИСККОН. Беспрецедентная волна Гауранга Лилы",
@@ -1019,6 +1022,13 @@
      "id": "prabhupada"
     },
     {
+     "name": "Вьясасана со львами для Шрилы Прабхупады"
+    },
+    {
+     "name": "Пишима Деви",
+     "id": "pishima-devi"
+    },
+    {
      "name": "Акинчана Кришна дас Бабаджи Махарадж",
      "id": "akincana-krishnadasa-babaji"
     },
@@ -1027,8 +1037,20 @@
      "id": "bhakti-prajnana-keshava"
     },
     {
+     "name": "Бхактиведанта Нараяна Госвами Махарадж",
+     "id": "bhaktivedanta-narayana"
+    },
+    {
+     "name": "Бхакти Ракшак Шридхар Свами Махарадж",
+     "id": "bhakti-rakshak-sridhar"
+    },
+    {
      "name": "Ямуна Деви",
      "id": "yamuna-devi"
+    },
+    {
+     "name": "Малати Деви",
+     "id": "malati-dasi"
     },
     {
      "name": "Гурудас Прабху",
@@ -1195,6 +1217,30 @@
      "id": "radhanath-swami"
     },
     {
+     "name": "Бхакти Викаша Свами Махарадж",
+     "id": "bhakti-vikasa-swami"
+    },
+    {
+     "name": "Бхакти Вишрамбха Мадхава Свами Махарадж",
+     "id": "bhakti-vishrambha-madhava-swami"
+    },
+    {
+     "name": "Прабхавишну Свами",
+     "id": "prabhavishnu-swami"
+    },
+    {
+     "name": "Киртирадж Прабху",
+     "id": "kirtiraja-das"
+    },
+    {
+     "name": "Джананивас Прабху",
+     "id": "jananivasa-das"
+    },
+    {
+     "name": "Панкаджангхри Прабху",
+     "id": "pankajanghri-das"
+    },
+    {
      "name": "Бхакти Вигьяна Госвами Махарадж",
      "id": "bhakti-vijnana-goswami"
     },
@@ -1211,13 +1257,19 @@
      "id": "acyuta-priya-das"
     },
     {
-     "name": "Сулочана Прабху"
+     "name": "Сулочана Прабху",
+     "id": "sulochana-das"
     },
     {
      "name": "Радха Говинда Прабху",
      "id": "radha-govinda-das"
+    },
+    {
+     "name": "Аударья Дхама Прабху",
+     "id": "audarya-dhama-das"
     }
-   ]
+   ],
+   "status": "altar"
   },
   {
    "title": "Скрытые герои Гауранга Лилы",
@@ -1251,6 +1303,10 @@
      "id": "pariksit"
     },
     {
+     "name": "Мадхава Ачарья и Удупи Кришна",
+     "id": "madhva"
+    },
+    {
      "name": "Билвамангала Тхакур",
      "id": "bilvamangala"
     },
@@ -1262,7 +1318,46 @@
      "name": "Падмавати Деви",
      "id": "padmavati-jayadeva"
     }
-   ]
+   ],
+   "status": "altar"
+  },
+  {
+   "title": "Садху Враджа",
+   "items": [
+    {
+     "name": "Гханашьям дас Бабаджи",
+     "id": "ghanashyam-das-babaji"
+    },
+    {
+     "name": "Винод Бихари дас Бабаджи",
+     "id": "vinod-bihari-das-babaji"
+    },
+    {
+     "name": "Ананта дас Бабаджи",
+     "id": "ananta-das-babaji"
+    },
+    {
+     "name": "Пран Кришна дас Бабаджи",
+     "id": "pran-krishna-das-babaji"
+    },
+    {
+     "name": "Нава Кишор дас Бабаджи",
+     "id": "nava-kishor-das-babaji"
+    },
+    {
+     "name": "Мурари Мохан дас Бабаджи",
+     "id": "murari-mohan-das-babaji"
+    },
+    {
+     "name": "Шьямасундара дас Бабаджи",
+     "id": "shyamasundara-das-babaji"
+    },
+    {
+     "name": "Чайтанья дас Бабаджи",
+     "id": "chaitanya-das-babaji"
+    }
+   ],
+   "status": "altar"
   }
  ],
  "youtube": [

@@ -34,7 +34,9 @@ type Scene =
   | { t: "chronicle"; months: Guest[] }
   | { t: "instagram"; feed: Guest[] };
 
-interface RosterGroup { title: string; items: { name: string; id?: string }[] }
+/** Слово основателя 27.12.2026: на алтаре · в пути (проявлен, но ещё не доехал) · в плане. */
+type AltarStatus = "altar" | "way" | "plan";
+interface RosterGroup { title: string; status?: AltarStatus; items: { name: string; id?: string }[] }
 interface Extras {
   eyebrow?: string;
   visitors?: { intro: string[]; groups: { title: string; names: string[] }[] };
@@ -243,8 +245,18 @@ function RosterList({ g, onOpen }: { g: RosterGroup; onOpen?: (id: string) => vo
     </div>
   );
 }
+const STATUS_ORDER: [AltarStatus, string][] = [["altar", "На алтаре"], ["way", "В пути к Дхаме"], ["plan", "В плане"]];
 function Roster({ groups, onOpen }: { groups: RosterGroup[]; onOpen?: (id: string) => void }) {
-  return <div className="mds-roster">{groups.map((g, gi) => <RosterList key={gi} g={g} onOpen={onOpen} />)}</div>;
+  const part = (st: AltarStatus) => groups.filter((g) => (g.status ?? "altar") === st);
+  return <div className="mds-roster">{STATUS_ORDER.map(([st, label]) => {
+    const list = part(st); if (!list.length) return null;
+    return (
+      <section key={st} className="mds-roster-part" aria-label={label}>
+        <div className="mds-roster-status mds-reveal"><h3>{label}</h3><b className="mds-gold">{list.reduce((n, g) => n + g.items.length, 0)}</b></div>
+        {list.map((g, gi) => <RosterList key={gi} g={g} onOpen={onOpen} />)}
+      </section>
+    );
+  })}</div>;
 }
 
 /** Подпись под цитатой: каждый источник — своей строкой, слова с дефисом не рвутся. */
