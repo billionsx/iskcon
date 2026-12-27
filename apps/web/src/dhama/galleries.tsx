@@ -62,13 +62,19 @@ const Cinema = ({ s, tap, n }: Look) => (
  *  ступенек (снимок владельца 28.12.2026: «Apple так криво не верстает»). aim — сколько ширин высоты помещается в ряд,
  *  по кругу; из ближайших кадров берётся тот, с которым ряд выходит точнее. */
 function pack(r: number[], aim: number[]): number[][] {
-  const left = r.map((_, k) => k), rows: number[][] = []; const sum = (a: number[]) => a.reduce((m, k) => m + r[k], 0);
-  while (left.length) {
-    const T = aim[rows.length % aim.length], row = [left.shift() as number];
-    while (left.length && sum(row) < T * 0.86) { const near = left.slice(0, 5); const best = near.reduce((m, k) => (Math.abs(sum(row) + r[k] - T) < Math.abs(sum(row) + r[m] - T) - 0.02 ? k : m)); left.splice(left.indexOf(best), 1); row.push(best); }
+  const left = r.map((_, k) => k), rows: number[][] = []; const sum = (a: number[]) => a.reduce((m, k) => m + r[k], 0), all = sum(left);
+  // Сколько рядов нужно, чтобы последний был не тоньше и не толще остальных.
+  let n = 1, need = aim[0]; while (all - need > aim[n % aim.length] / 2) need += aim[n++ % aim.length];
+  for (let i = 0; i < n && left.length; i++) {
+    if (i === n - 1) { rows.push(left.splice(0)); break; }
+    const T = (aim[i % aim.length] * all) / need, row = [left.shift() as number];
+    while (left.length > n - 1 - i) {
+      const near = left.slice(0, 5); const best = near.reduce((m, k) => (Math.abs(sum(row) + r[k] - T) < Math.abs(sum(row) + r[m] - T) - 0.02 ? k : m));
+      if (Math.abs(sum(row) + r[best] - T) >= Math.abs(sum(row) - T)) break;
+      left.splice(left.indexOf(best), 1); row.push(best);
+    }
     rows.push(row.sort((a, b) => a - b));
   }
-  const last = rows[rows.length - 1]; if (rows.length > 1 && sum(last) < aim[(rows.length - 1) % aim.length] * 0.7) { rows.pop(); rows[rows.length - 1].push(...last); }
   return rows;
 }
 function Rows({ s, tap, kind, aim, wide, caps }: Look & { kind: string; aim: number[]; wide: number[]; caps?: boolean }) {

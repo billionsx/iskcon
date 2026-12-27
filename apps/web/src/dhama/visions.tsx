@@ -485,16 +485,16 @@ const drawStars: Draw = (g, w, h, p, t) => {
 
 /* ── «в Моём сердце — в их сердце»: синий свет и золотой; в каждом живёт малый свет другого, и оба дышат одним дыханием ── */
 const orb = (key: string, [a, b, c]: [string, string, string]) => stamp("orb-" + key, 512, (g) => {
-  const f = g.createRadialGradient(256, 256, 0, 256, 256, 256); f.addColorStop(0, `rgba(${a},0.95)`); f.addColorStop(0.2, `rgba(${b},0.62)`); f.addColorStop(0.42, `rgba(${b},0.3)`); f.addColorStop(0.7, `rgba(${c},0.12)`); f.addColorStop(1, `rgba(${c},0)`); g.fillStyle = f; g.fillRect(0, 0, 512, 512);
+  const f = g.createRadialGradient(256, 256, 0, 256, 256, 256); f.addColorStop(0, `rgba(${a},0.95)`); f.addColorStop(0.07, `rgba(${a},0.72)`); f.addColorStop(0.17, `rgba(${b},0.46)`); f.addColorStop(0.4, `rgba(${b},0.2)`); f.addColorStop(0.7, `rgba(${c},0.08)`); f.addColorStop(1, `rgba(${c},0)`); g.fillStyle = f; g.fillRect(0, 0, 512, 512);
   g.globalCompositeOperation = "lighter"; const rnd = seeded(key === "gold" ? 5 : 9); for (let i = 0; i < 90; i++) { const u = rnd() * TAU, r = 60 + rnd() * 170, l = 0.25 + rnd() * 0.5; g.strokeStyle = `rgba(${b},${(0.05 * (1 - r / 256)).toFixed(3)})`; g.lineWidth = 1 + rnd() * 5; g.beginPath(); g.arc(256, 256, r, u, u + l); g.stroke(); }
 });
 const drawHeart: Draw = (g, w, h, p, t) => {
-  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const wide = w > 760, m = Math.min(w, h * 0.62), cx = w / 2, cy = h * (wide ? 0.38 : 0.31); const near = smooth(p / 0.42), beat = 0.5 + 0.5 * Math.sin(t * 1.5), turn = -0.5 + p * 2.4 + t * 0.06; const d = m * (0.46 - 0.27 * near), R = m * 0.46;
+  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const wide = w > 760, m = Math.min(w, h * 0.62), cx = w / 2, cy = h * (wide ? 0.38 : 0.31); const near = smooth(p / 0.42), beat = 0.5 + 0.5 * Math.sin(t * 1.5), turn = -0.5 + p * 2.4 + t * 0.06; const d = m * (0.46 - 0.18 * near), R = m * 0.42;
   const blue = orb("blue", ["226,240,255", "92,150,255", "40,70,220"]), gold = orb("gold", ["255,250,226", "255,196,92", "214,116,24"]); const put = (s: CanvasImageSource, x: number, y: number, r: number, a: number, spin = 0) => { g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(spin); g.drawImage(s, -r, -r, r * 2, r * 2); g.restore(); };
   const ax = cx - Math.cos(turn) * d, ay = cy - Math.sin(turn) * d * 0.42, bx = cx + Math.cos(turn) * d, by = cy + Math.sin(turn) * d * 0.42;
-  g.globalCompositeOperation = "lighter"; for (const k of [1.5, 1]) { put(blue, ax, ay, R * k * (1.02 + 0.03 * beat), 1, t * 0.05); put(gold, bx, by, R * k * (1.05 - 0.03 * beat), 1, -t * 0.05); }
+  g.globalCompositeOperation = "screen"; for (const [k, a] of [[1.6, 0.55], [0.95, 0.9]]) { put(blue, ax, ay, R * k * (1.02 + 0.03 * beat), a, t * 0.05); put(gold, bx, by, R * k * (1.05 - 0.03 * beat), a, -t * 0.05); }
   // малый свет другого — в самой середине каждого
-  const live = smooth((p - 0.06) / 0.3); put(gold, ax, ay, R * 0.5 * (1 + 0.06 * beat), live, t * 0.2); put(blue, bx, by, R * 0.5 * (1.06 - 0.06 * beat), live, -t * 0.2); light(g, ax, ay, R * 0.09, live); light(g, bx, by, R * 0.07, live * 0.7);
+  const live = smooth((p - 0.06) / 0.3); put(gold, ax, ay, R * 0.3 * (1 + 0.06 * beat), live * 0.9, t * 0.2); put(blue, bx, by, R * 0.3 * (1.06 - 0.06 * beat), live * 0.9, -t * 0.2); g.globalCompositeOperation = "lighter"; light(g, ax, ay, R * 0.07, live * 0.8); light(g, bx, by, R * 0.05, live * 0.6);
   // искры идут от сердца к сердцу и обратно, не прерываясь
   for (let i = 0; i < 26; i++) { const back = i % 2, u = (t * 0.11 + i / 26) % 1, s = smooth(u), k = Math.sin(u * Math.PI) * (((i * 37) % 13) / 13 - 0.5) * m * 0.5; const x0 = back ? bx : ax, y0 = back ? by : ay, x1 = back ? ax : bx, y1 = back ? ay : by; const l = Math.hypot(x1 - x0, y1 - y0) || 1; light(g, x0 + (x1 - x0) * s - ((y1 - y0) / l) * k, y0 + (y1 - y0) * s + ((x1 - x0) / l) * k * 0.7 + (back ? 1 : -1) * Math.sin(u * Math.PI) * m * 0.07, m * (0.008 + 0.007 * ((i * 11) % 5) / 5), live * Math.sin(u * Math.PI) * 0.85); }
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over";

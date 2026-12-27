@@ -409,10 +409,10 @@ function Sign({ text, gloss }: { text: string; gloss?: Proof["gloss"] }) {
   return (
     <>
       {gloss && <dl className="mds-gloss"><dt lang="bn-Cyrl">{typo(gloss.term)}</dt><dd>{typo(gloss.mean)}</dd></dl>}
-      <figcaption className="mds-src">{text.split(/\s+·\s+/).map((x, i) => {
+      <figcaption className="mds-src">{text.replace(/ · (?=«)/g, ", ").split(/\s+·\s+/).map((x, i) => {
         if (/^(?:перевод|наш перевод|комментарий|объяснение)/i.test(x)) return <small key={i}>{typo(x.slice(0, 1).toLocaleUpperCase("ru") + x.slice(1))}</small>;
         const [y, by] = x.split(/,? (?=(?:комментарий|объяснение) )/); const m = y.match(/^(«[^»]+»|[^,«]+?)(?:,? (?=«)|, )([\s\S]+)$/);
-        const place = m && m[2].split(", ").map((q) => (/^\d+$/.test(q) ? `стих ${q}` : q));
+        const place = m && m[2].split(", ").map((q) => (/^(?:1[4-9]|20)\d\d$/.test(q) ? `${q} год` : /^\d+$/.test(q) ? `стих ${q}` : q));
         const book = place && place.length > 1 && /^«/.test(place[0]) ? place.shift() : null;   // книга — своей строкой, место в ней — следующей
         return <span key={i}><cite>{say(typo(m ? m[1] : y))}</cite>{book && <i>{typo(book)}</i>}{place && <i>{place.map((q, k) => <span key={k}>{typo(q)}</span>)}</i>}{by && <small>{typo(by.slice(0, 1).toLocaleUpperCase("ru") + by.slice(1))}</small>}</span>;
       })}</figcaption>
