@@ -27,3 +27,16 @@ for slug, want in fx.items():
     n += 1
     if not DRY: vm.d1("UPDATE recipes SET ingredients = ?2 WHERE slug = ?1", (slug, json.dumps(items, ensure_ascii=False)))
 print(f"::notice::состав обновлён у рецептов: {n}" + (" (пробный прогон)" if DRY else ""))
+
+# названия и транслитерация: «рис с йогуртом», а не «творожный»; panīr, caṭnī — единым написанием
+nm = json.loads((vm.ROOT / "docs/entity-registry/audit/recipe-name-fixes.json").read_text(encoding="utf-8"))
+k = 0
+for slug, f in nm.items():
+    row = vm.d1("SELECT title, sanskrit, note FROM recipes WHERE slug = ?1", (slug,))
+    if not row: print(f"{slug}: нет записи"); continue
+    title = f.get("title", row[0]["title"]); sk = f.get("sanskrit", row[0]["sanskrit"])
+    note = (row[0]["note"] or "").replace("Кадзу катли", "Каджу катли")
+    if (title, sk, note) == (row[0]["title"], row[0]["sanskrit"], row[0]["note"] or ""): continue
+    k += 1
+    if not DRY: vm.d1("UPDATE recipes SET title = ?2, sanskrit = ?3, note = ?4 WHERE slug = ?1", (slug, title, sk, note))
+print(f"::notice::названий и транслитераций исправлено: {k}" + (" (пробный прогон)" if DRY else ""))

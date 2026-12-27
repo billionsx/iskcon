@@ -1332,7 +1332,7 @@ export const RECIPES: Recipe[] = [
   {
     slug: "chana-masala",
     title: "Чана масала",
-    sanskrit: "chanā masālā",
+    sanskrit: "canā masālā",
     subtitle: "Нут в густом пряном томатном соусе — без лука и чеснока.",
     category: "mains",
     diets: ["vegan", "glutenfree"],
@@ -1486,7 +1486,7 @@ export const RECIPES: Recipe[] = [
   {
     slug: "paneer-butter-masala",
     title: "Панир в томатно-сливочном соусе",
-    sanskrit: "paneer mākhanī",
+    sanskrit: "panīr makhanī",
     subtitle: "Кусочки панира в бархатном соусе из помидоров, кешью и сливок.",
     category: "mains",
     diets: ["glutenfree"],
@@ -1610,7 +1610,7 @@ export const RECIPES: Recipe[] = [
   {
     slug: "jeera-rice",
     title: "Рис с зирой",
-    sanskrit: "jīrā rice",
+    sanskrit: "jīrā cāval",
     subtitle: "Ароматный басмати, заправленный обжаренным кумином в гхи.",
     category: "rice-bread",
     diets: ["glutenfree", "quick"],
@@ -1880,7 +1880,7 @@ export const RECIPES: Recipe[] = [
   {
     slug: "green-coriander-chutney",
     title: "Зелёный чатни",
-    sanskrit: "dhaniyā chaṭnī",
+    sanskrit: "dhaniyā caṭnī",
     subtitle: "Свежий чатни из кориандра, чили и лайма.",
     category: "chutney",
     diets: ["vegan", "glutenfree", "raw", "quick"],
@@ -1909,7 +1909,7 @@ export const RECIPES: Recipe[] = [
   {
     slug: "tomato-chutney",
     title: "Томатный чатни",
-    sanskrit: "ṭamāṭar chaṭnī",
+    sanskrit: "ṭamāṭar caṭnī",
     subtitle: "Южный пряный томатный чатни с ароматной затравкой.",
     category: "chutney",
     diets: ["vegan", "glutenfree", "quick"],
@@ -1998,7 +1998,7 @@ export const RECIPES: Recipe[] = [
   {
     slug: "ekadashi-paneer-sabji",
     title: "Панир-сабджи на экадаши",
-    sanskrit: "ekādaśī paneer",
+    sanskrit: "ekādaśī panīr",
     subtitle: "Панир со сладким перцем и помидором — без злаков и бобовых.",
     category: "ekadashi",
     diets: ["ekadashi", "glutenfree", "keto", "quick"],
@@ -2260,7 +2260,7 @@ export const RECIPES: Recipe[] = [
   {
     slug: "mango-burfi",
     title: "Манговая бурфи",
-    sanskrit: "āmra barfī",
+    sanskrit: "āmra burfī",
     subtitle: "Молочная помадка со вкусом спелого манго.",
     category: "sweets",
     diets: ["glutenfree", "quick"],
@@ -2443,7 +2443,7 @@ export const RECIPES: Recipe[] = [
   {
     slug: "paneer-bhurji",
     title: "Панир бхурджи",
-    sanskrit: "paneer bhurjī",
+    sanskrit: "panīr bhurjī",
     subtitle: "Раскрошенный панир, обжаренный с перцем, помидором и специями.",
     category: "mains",
     diets: ["glutenfree", "quick"],
@@ -2620,7 +2620,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     slug: "curd-rice",
-    title: "Творожный рис",
+    title: "Рис с йогуртом",
     sanskrit: "dadhyanna",
     subtitle: "Прохладный рис с йогуртом и лёгкой ароматной затравкой — успокаивающий прасад юга.",
     category: "rice-bread",
@@ -2768,7 +2768,7 @@ export const RECIPES: Recipe[] = [
   {
     slug: "date-tamarind-chutney",
     title: "Финиково-тамариндовый чатни",
-    sanskrit: "khajūr imlī chaṭnī",
+    sanskrit: "khajūr imlī caṭnī",
     subtitle: "Сладко-кислый тёмный чатни — спутник чаата и пакор.",
     category: "chutney",
     diets: ["vegan", "glutenfree", "quick"],
@@ -2798,7 +2798,7 @@ export const RECIPES: Recipe[] = [
   {
     slug: "fruit-chaat",
     title: "Фруктовый чаат",
-    sanskrit: "phal chāṭ",
+    sanskrit: "phal cāṭ",
     subtitle: "Яркое праздничное ассорти фруктов с лаймом и щепоткой специй.",
     category: "festival",
     diets: ["vegan", "glutenfree", "raw", "quick"],
@@ -2915,7 +2915,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     slug: "kaju-katli",
-    title: "Кадзу катли",
+    title: "Каджу катли",
     sanskrit: "kājū katlī",
     subtitle: "Тонкие ромбики из кешью и сахара — праздничная сладость премиум-класса.",
     category: "sweets",
@@ -2939,7 +2939,7 @@ export const RECIPES: Recipe[] = [
       "Выложите массу на смазанную гхи поверхность и раскатайте тонким пластом.",
       "Дайте чуть остыть и нарежьте ромбиками.",
     ],
-    note: "Кадзу катли — самая нарядная из индийских сладостей. Её подносят в большие праздники и дарят дорогим гостям.",
+    note: "Каджу катли — самая нарядная из индийских сладостей. Её подносят в большие праздники и дарят дорогим гостям.",
     pantry: ["cashew", "sugar", "ghee", "cardamom"],
   },
 
@@ -3130,7 +3130,7 @@ export const RECIPES: Recipe[] = [
   {
     slug: "mango-chutney",
     title: "Манговый чатни",
-    sanskrit: "ām chaṭnī",
+    sanskrit: "ām caṭnī",
     subtitle: "Сладко-пряный чатни из зелёного манго с гуром и фенхелем.",
     category: "chutney",
     diets: ["vegan", "glutenfree", "quick"],
