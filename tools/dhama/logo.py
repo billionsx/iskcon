@@ -23,4 +23,4 @@ def line(text, weight, left, right, base, capx):
 name = line("MAHĀBHĀVA DHĀMA", "Medium", 133, 958, 1068, 48)   # слово ISKCON стоит от 133 до 958
 C = 545.5; founder = [p for t, w, wd, b in (("THE INTERNATIONAL SOCIETY", "Light", 1356, 1269), ("FOR KRISHNA CONSCIOUSNESS", "Light", 1421, 1357), ("FOUNDER-ĀCĀRYA HIS DIVINE GRACE", "Medium", 1755, 1446), ("A.C. BHAKTIVEDANTA SWAMI", "Bold", 1415, 1535), ("SHRILA PRABHUPADA", "Bold", 1049, 1624)) for p in line(t, w, C - wd / 2, C + wd / 2, b, 55)]
 def write(file, paths, x, w, h, fill): (PUB / file).write_text(f'<svg width="{w}" height="{h}" viewBox="{x} 0 {w} {h}" fill="none" xmlns="http://www.w3.org/2000/svg">\n<g fill="{fill}">\n' + "\n".join(f'<path d="{p}"/>' for p in paths) + "\n</g>\n</svg>\n")
-write("iskcon-mahabhava-dhama-white.svg", sign + name, 0, 1091, 1080, "white"); write("iskcon-mahabhava-dhama.svg", sign + name + founder, -345, 1781, 1640, "#D2AA1B")
+write("mahabhava-dhama-logo-white.svg", sign + name, 0, 1091, 1080, "white"); write("mahabhava-dhama-logo-gold.svg", sign + name + founder, -345, 1781, 1640, "#D2AA1B")

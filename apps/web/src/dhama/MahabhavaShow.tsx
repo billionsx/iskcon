@@ -620,7 +620,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
           {hero && <Hero wide={hero} tall={HERO_TALL} />}
           <div className="mds-hero-veil" aria-hidden />
           <div className="mds-hero-copy">
-            {extras.slogan ? <h1 className="mds-hero-logo"><img src="/iskcon-mahabhava-dhama-white.svg" width={1091} height={1080} alt={`ISKCON ${name}`} /></h1> : <h1>{name}</h1>}
+            {extras.slogan ? <h1 className="mds-hero-logo"><img src="/mahabhava-dhama-logo-white.svg" width={1091} height={1080} alt={`ISKCON ${name}`} /></h1> : <h1>{name}</h1>}
             {extras.eyebrow && <div className="mds-eyebrow">{extras.eyebrow}</div>}
             {extras.slogan && <p className="mds-hero-slogan">{extras.slogan}</p>}
             {lead && <p className="mds-hero-lead">{typo(lead)}</p>}
@@ -642,7 +642,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
             <button type="button" className="mds-cta mds-reveal" onClick={onBack}>Открыть приложение</button>
           </section>
         )}
-        <footer className="mds-sign mds-reveal"><img src="/iskcon-mahabhava-dhama.svg" width={1781} height={1640} loading="lazy" alt="ISKCON Mahābhāva Dhāma. The International Society for Krishna Consciousness. Founder-Ācārya His Divine Grace A.C. Bhaktivedanta Swami Shrila Prabhupada" /></footer>
+        <footer className="mds-sign mds-reveal"><img src="/mahabhava-dhama-logo-gold.svg" width={1781} height={1640} loading="lazy" alt="ISKCON Mahābhāva Dhāma. The International Society for Krishna Consciousness. Founder-Ācārya His Divine Grace A.C. Bhaktivedanta Swami Shrila Prabhupada" /></footer>
       </main>
     </div>
   );
