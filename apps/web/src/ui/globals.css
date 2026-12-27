@@ -25,7 +25,8 @@
 /* 27.12.2026 · СКОРОСТЬ. Три начертания весили 968 КБ: в файлах весь Юникод шрифта. Читателю нужны латиница
  * с диакритикой IAST, кириллица и комбинирующие знаки — это 260 КБ (файлы .sub.woff2, позиционирование знаков
  * mark/mkmk сохранено). Полный файл остаётся вторым объявлением: браузер берёт его, только если на странице
- * встретится знак вне набора. */
+ * встретится знак вне набора, который в шрифте есть (греческий, расширенная кириллица, фонетика). Деванагари
+ * в этом шрифте нет — её диапазон сюда не входит, иначе полный файл грузился бы на каждой странице со стихом. */
 @font-face {
   font-family: 'Gentium Book Plus';
   src: url('../../fonts/GentiumBookPlus-Regular.sub.woff2') format('woff2');
@@ -37,7 +38,7 @@
   src: url('../../fonts/GentiumBookPlus-Regular.woff2') format('woff2'),
        url('../../fonts/GentiumBookPlus-Regular.ttf') format('truetype');
   font-weight: 400; font-style: normal; font-display: swap;
-  unicode-range: U+0250-02AF, U+0370-03FF, U+0500-1DFF, U+1F00-1FFF, U+2070-209F, U+20C0-2115, U+2117-2121, U+2123-218F, U+2194-2211, U+2213-25CB, U+25CD-FEFE, U+FF00-FFFC;
+  unicode-range: U+0250-02AF, U+0370-03FF, U+0500-052F, U+1AB0-1AFF, U+1D00-1DFF, U+1F00-1FFF, U+2070-209F, U+2C60-2C7F, U+2DE0-2DFF, U+A640-A69F, U+A720-A7FF, U+FE20-FE2F;
 }
 @font-face {
   font-family: 'Gentium Book Plus';
@@ -50,7 +51,7 @@
   src: url('../../fonts/GentiumBookPlus-Italic.woff2') format('woff2'),
        url('../../fonts/GentiumBookPlus-Italic.ttf') format('truetype');
   font-weight: 400; font-style: italic; font-display: swap;
-  unicode-range: U+0250-02AF, U+0370-03FF, U+0500-1DFF, U+1F00-1FFF, U+2070-209F, U+20C0-2115, U+2117-2121, U+2123-218F, U+2194-2211, U+2213-25CB, U+25CD-FEFE, U+FF00-FFFC;
+  unicode-range: U+0250-02AF, U+0370-03FF, U+0500-052F, U+1AB0-1AFF, U+1D00-1DFF, U+1F00-1FFF, U+2070-209F, U+2C60-2C7F, U+2DE0-2DFF, U+A640-A69F, U+A720-A7FF, U+FE20-FE2F;
 }
 @font-face {
   font-family: 'Gentium Book Plus';
@@ -63,7 +64,7 @@
   src: url('../../fonts/GentiumBookPlus-Bold.woff2') format('woff2'),
        url('../../fonts/GentiumBookPlus-Bold.ttf') format('truetype');
   font-weight: 700; font-style: normal; font-display: swap;
-  unicode-range: U+0250-02AF, U+0370-03FF, U+0500-1DFF, U+1F00-1FFF, U+2070-209F, U+20C0-2115, U+2117-2121, U+2123-218F, U+2194-2211, U+2213-25CB, U+25CD-FEFE, U+FF00-FFFC;
+  unicode-range: U+0250-02AF, U+0370-03FF, U+0500-052F, U+1AB0-1AFF, U+1D00-1DFF, U+1F00-1FFF, U+2070-209F, U+2C60-2C7F, U+2DE0-2DFF, U+A640-A69F, U+A720-A7FF, U+FE20-FE2F;
 }
 
 
