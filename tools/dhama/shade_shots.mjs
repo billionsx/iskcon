@@ -7,14 +7,14 @@ const srv = http.createServer((q, r) => { const u = q.url.split("?")[0]; if (u =
 const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
 const sizes = { phone: [390, 700], wide: [1200, 720] };
 for (const [name, [w, h]] of Object.entries(sizes)) {
-  const p = await b.newPage({ viewport: { width: name === "phone" ? 5 * 396 : 2 * 1206, height: h } }); p.on("console", (m) => console.log("СТРАНИЦА", m.text().slice(0, 900))); p.on("pageerror", (e) => console.log("ОШИБКА", e.message));
+  const p = await b.newPage({ viewport: { width: name === "phone" ? 14 * 396 : 2 * 1206, height: h } }); p.on("console", (m) => console.log("СТРАНИЦА", m.text().slice(0, 900))); p.on("pageerror", (e) => console.log("ОШИБКА", e.message));
   await p.goto("http://localhost:8099/"); const keys = (await p.evaluate(() => Object.keys(window.SH))).filter((k) => !only.length || only.includes(k));
   for (const k of keys) {
     const ms = await p.evaluate(async ([k, w, h, ps]) => {
       document.querySelectorAll("canvas").forEach((c) => c.remove()); let sum = 0;
       for (const q of ps) { const c = document.createElement("canvas"); c.width = w; c.height = h; const s = window.SH[k]; let done; const wait = new Promise((r) => (done = r)); const br = window.brush(c, s, done, () => done("нет карт")); if (!br) return "НЕ СОБРАЛСЯ"; await wait; if (!br.ready()) return "НЕ СОБРАЛСЯ"; const t0 = performance.now(); br.paint(w, h, q, 12.3 + q * 9); const g = c.getContext("webgl2"); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); sum += performance.now() - t0; const i = document.createElement("canvas"); i.width = w; i.height = h; br.paint(w, h, q, 12.3 + q * 9); i.getContext("2d").drawImage(c, 0, 0); document.body.append(i); br.free(); }
       return Math.round(sum / ps.length);
-    }, [k, w, h, name === "phone" ? [0.12, 0.32, 0.52, 0.74, 1] : [0.45, 1]]);
+    }, [k, w, h, name === "phone" ? (/journey|mantra/.test(k) ? Array.from({ length: 14 }, (_, i) => (i + 0.62) / 14.8) : [0.12, 0.32, 0.52, 0.74, 1]) : [0.45, 1]]);
     console.log("СЦЕНА", name, k, ms, "мс программно"); await p.screenshot({ path: `shots/${k}-${name}.jpg`, type: "jpeg", quality: 80 });
   }
   // сцены обычного холста — те, что названы
@@ -23,7 +23,7 @@ for (const [name, [w, h]] of Object.entries(sizes)) {
     const ms = await p.evaluate(async ([k, w, h, ps]) => {
       document.querySelectorAll("canvas").forEach((c) => c.remove()); const draw = window.FLAT[k]; if (!draw) return "нет такой"; let sum = 0;
       for (const q of ps) { const c = document.createElement("canvas"); c.width = w; c.height = h; document.body.appendChild(c); const g = c.getContext("2d"); draw(g, w, h, q, 12.3); await new Promise((r) => setTimeout(r, 60)); const t0 = performance.now(); draw(g, w, h, q, 12.34); g.getImageData(0, 0, 1, 1); sum += performance.now() - t0; } return Math.round(sum / ps.length);
-    }, [k, w, h, name === "phone" ? [0.12, 0.32, 0.52, 0.74, 1] : [0.45, 1]]);
+    }, [k, w, h, name === "phone" ? (/journey|mantra/.test(k) ? Array.from({ length: 14 }, (_, i) => (i + 0.62) / 14.8) : [0.12, 0.32, 0.52, 0.74, 1]) : [0.45, 1]]);
     console.log("СЦЕНА", name, k, ms, "мс холст"); await p.screenshot({ path: `shots/${k}-${name}.jpg`, type: "jpeg", quality: 80 });
   }
   await p.close();

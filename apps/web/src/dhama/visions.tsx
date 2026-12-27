@@ -11,7 +11,7 @@
 import type { ReactNode } from "react";
 import { say } from "./dasa";
 import { LEAVES, plant, sprig } from "./flora";
-import { drawGoloka, drawJourney } from "./journey";
+import { drawGoloka, drawJourney, drawMantra } from "./journey";
 import { Canvas, Pin, clamp, glow, smooth, stamp, step, type Draw } from "./stage";
 import { hotIn, typo } from "./canon";
 import { SHADES, type Shade } from "./shade";
@@ -492,15 +492,15 @@ const drawHeart: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const wide = w > 760, m = Math.min(w, h * 0.62), cx = w / 2, cy = h * (wide ? 0.38 : 0.31); const near = smooth(p / 0.42), beat = 0.5 + 0.5 * Math.sin(t * 1.5), turn = -0.5 + p * 2.4 + t * 0.06; const d = m * (0.46 - 0.27 * near), R = m * 0.46;
   const blue = orb("blue", ["226,240,255", "92,150,255", "40,70,220"]), gold = orb("gold", ["255,250,226", "255,196,92", "214,116,24"]); const put = (s: CanvasImageSource, x: number, y: number, r: number, a: number, spin = 0) => { g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(spin); g.drawImage(s, -r, -r, r * 2, r * 2); g.restore(); };
   const ax = cx - Math.cos(turn) * d, ay = cy - Math.sin(turn) * d * 0.42, bx = cx + Math.cos(turn) * d, by = cy + Math.sin(turn) * d * 0.42;
-  g.globalCompositeOperation = "lighter"; put(blue, ax, ay, R * (1.02 + 0.03 * beat), 0.85, t * 0.05); put(gold, bx, by, R * (1.05 - 0.03 * beat), 0.85, -t * 0.05);
+  g.globalCompositeOperation = "lighter"; for (const k of [1.5, 1]) { put(blue, ax, ay, R * k * (1.02 + 0.03 * beat), 1, t * 0.05); put(gold, bx, by, R * k * (1.05 - 0.03 * beat), 1, -t * 0.05); }
   // малый свет другого — в самой середине каждого
-  const live = smooth((p - 0.06) / 0.3); put(gold, ax, ay, R * 0.34 * (1 + 0.06 * beat), live, t * 0.2); put(blue, bx, by, R * 0.34 * (1.06 - 0.06 * beat), live, -t * 0.2); light(g, ax, ay, R * 0.09, live); light(g, bx, by, R * 0.07, live * 0.7);
+  const live = smooth((p - 0.06) / 0.3); put(gold, ax, ay, R * 0.5 * (1 + 0.06 * beat), live, t * 0.2); put(blue, bx, by, R * 0.5 * (1.06 - 0.06 * beat), live, -t * 0.2); light(g, ax, ay, R * 0.09, live); light(g, bx, by, R * 0.07, live * 0.7);
   // искры идут от сердца к сердцу и обратно, не прерываясь
   for (let i = 0; i < 26; i++) { const back = i % 2, u = (t * 0.11 + i / 26) % 1, s = smooth(u), k = Math.sin(u * Math.PI) * (((i * 37) % 13) / 13 - 0.5) * m * 0.5; const x0 = back ? bx : ax, y0 = back ? by : ay, x1 = back ? ax : bx, y1 = back ? ay : by; const l = Math.hypot(x1 - x0, y1 - y0) || 1; light(g, x0 + (x1 - x0) * s - ((y1 - y0) / l) * k, y0 + (y1 - y0) * s + ((x1 - x0) / l) * k * 0.7 + (back ? 1 : -1) * Math.sin(u * Math.PI) * m * 0.07, m * (0.008 + 0.007 * ((i * 11) % 5) / 5), live * Math.sin(u * Math.PI) * 0.85); }
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
 };
 
-export const SCENES = { journey: drawJourney, goloka: drawGoloka, wait: drawWait, hidden: drawHidden, dharma: drawDharma, braid: drawBraid, one: drawOne, tree: drawTree, oceans: drawOceans, drop: drawDrop, garland: drawGarland, name: drawName, hill: drawHill, years: drawYears, lamps: drawLamps, waves: drawWaves, stars: drawStars, heart: drawHeart };
+export const SCENES = { journey: drawJourney, mantra: drawMantra, goloka: drawGoloka, wait: drawWait, hidden: drawHidden, dharma: drawDharma, braid: drawBraid, one: drawOne, tree: drawTree, oceans: drawOceans, drop: drawDrop, garland: drawGarland, name: drawName, hill: drawHill, years: drawYears, lamps: drawLamps, waves: drawWaves, stars: drawStars, heart: drawHeart };
 /** Сколько действия проходит на входе: сцена встаёт уже живой, а не пустой. */
 const LEAD: Partial<Record<keyof typeof SCENES, number>> = { wait: 0.42, hidden: 0.42, dharma: 0.2, braid: 0.12, one: 0.1, tree: 0.36, oceans: 0.12, drop: 0.16, garland: 0.1, name: 0.14, hill: 0.24, years: 0.14, lamps: 0.16, waves: 0.05, stars: 0.12, heart: 0.2 };
 export type VisionFx = keyof typeof SCENES;
@@ -514,6 +514,7 @@ export function Vision({ fx, parts, legend, chapter, source, lit }: { fx: Vision
   return (
     <Pin len={1.8 + n * (n > 6 ? 0.84 : 0.88)} steps={n} className={`mds-vision is-${fx}`} chapter={chapter && typo(chapter)}>
       <Canvas draw={SCENES[fx] ?? drawHill} shade={(SHADES as Partial<Record<string, Shade>>)[fx]} lead={LEAD[fx] ?? 0} className="mds-canvas-full" />
+      {fx === "journey" && <Canvas draw={drawMantra} className="mds-canvas-full" />}
       <figure>
         <div className={lines ? undefined : "mds-steps"}>
           {lines ? <blockquote className="mds-lines" style={{ ...SCRIPTURE_VOICE, hyphens: "manual" }}>{lines.map((x, k) => <span key={k} data-step={k} className={k ? undefined : "on"}>{typo(x)} </span>)}</blockquote>

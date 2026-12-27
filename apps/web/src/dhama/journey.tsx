@@ -7,6 +7,7 @@
  * Холсты рисуют только миры и свет: ни Божеств, ни личностей здесь нет.
  */
 import { plant, sprig } from "./flora";
+import { aloft } from "./shade";
 import { clamp, earth, glow, smooth, stamp, type Draw } from "./stage";
 
 const TAU = Math.PI * 2; type G = CanvasRenderingContext2D; type RGB = [number, number, number];
@@ -28,7 +29,7 @@ const stream = (g: G, at: (u: number) => [number, number], upTo: number, R: numb
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
 };
 /* ════ путешествие ════ */
-const STEPS = 13, SPAN = STEPS + 0.8;
+const LAST = 13;   // ступеней в прежнем рисунке; первая ступень новой сцены — слова о пути, под ними та же Земля
 interface Star { x: number; y: number; d: number; b: number }
 let sky: Star[] | null = null, way: Star[] | null = null, wheel: { r: number; a: number; l: number; b: number }[] | null = null, abodes: Star[] | null = null, eggs: Star[] | null = null;
 function seedAll() {
@@ -59,7 +60,7 @@ const waves = (g: G, w: number, y: number, h: number, a: number, t: number, c: R
 };
 
 export const drawJourney: Draw = (g, w, h, p, t) => {
-  seedAll(); const still = t === 0 && p === 1; const q = still ? 12.5 : p * SPAN; const wide = w > 760; const m = Math.min(w, h * 0.72);
+  seedAll(); const still = t === 0 && p === 1; const q = still ? LAST - 0.5 : aloft(p); const wide = w > 760; const m = Math.min(w, h * 0.72);
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h);
   const cx = w / 2, cy = h * (wide ? 0.33 : 0.3); const out = smooth((q - 5.1) / 0.8);   // out — душа уже за пределами вселенной
   /** Мир ступени k приходит сверху, стоит в середине своего шага и уходит вниз. */
@@ -134,13 +135,35 @@ export const drawJourney: Draw = (g, w, h, p, t) => {
     g.save(); g.beginPath(); g.arc(cx, yy, R, 0, TAU); g.clip(); for (let r = 0; r < 8; r++) { g.globalAlpha = a * (0.5 - r * 0.04); g.strokeStyle = "rgb(206,230,255)"; g.lineWidth = 1; g.beginPath(); for (let i = 0; i <= 30; i++) { const x = cx - R + (i / 30) * 2 * R, y1 = yy - R * 0.5 + r * R * 0.19 + Math.sin(i * 0.7 + r * 1.9 + t * 1.6) * R * 0.018; if (i) g.lineTo(x, y1); else g.moveTo(x, y1); } g.stroke(); } g.restore();
   });
 
+  g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
+};
+
+/* ════ дорога из святых имён ════
+ * Слово владельца 28.12.2026: «Путь от планеты к планетам должен соединяться посредством повторения и слушания Маха Мантры
+ * Харе Кришна». Шестнадцать имён по порядку лежат на пути от этого мира к следующему; душа идёт по ним, и каждое имя
+ * загорается, когда она его повторяет, а от него расходятся круги звука. */
+const NAMES = "Харе Кришна Харе Кришна Кришна Кришна Харе Харе Харе Рама Харе Рама Рама Рама Харе Харе".split(" ");
+const nameArt = (word: string, hot: boolean) => stamp("nm" + word + hot, 480, (g, n) => {
+  g.textAlign = "center"; g.textBaseline = "middle"; g.font = "italic 600 92px Georgia, 'Times New Roman', serif"; g.lineJoin = "round"; const m = n / 2;
+  g.shadowColor = "rgba(46,22,0,0.95)"; g.shadowBlur = 20; g.fillStyle = "rgba(46,22,0,0.9)"; for (let i = 0; i < 2; i++) g.fillText(word, m, m);   // тёмная кромка: имя читается и на воде, и в сиянии Брахмана
+  g.shadowColor = hot ? "rgba(255,196,84,1)" : "rgba(255,186,80,0.75)"; g.shadowBlur = hot ? 46 : 22; g.fillStyle = hot ? "rgb(255,236,186)" : "rgb(255,214,140)"; for (let i = 0; i < (hot ? 3 : 1); i++) g.fillText(word, m, m);
+  g.shadowBlur = 0; const f = g.createLinearGradient(0, m - 44, 0, m + 40); f.addColorStop(0, "rgb(255,255,250)"); f.addColorStop(1, hot ? "rgb(255,236,180)" : "rgb(255,216,140)"); g.fillStyle = f; g.fillText(word, m, m);
+});
+export const drawMantra: Draw = (g, w, h, p, t) => {
+  seedAll(); const still = t === 0 && p === 1; const q = still ? LAST - 0.5 : aloft(p); const wide = w > 760, m = Math.min(w, h * 0.72), cx = w / 2, cy = h * (wide ? 0.34 : 0.3), R = m * (wide ? 0.33 : 0.31); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h);
   /* Голока: лотос с тысячью лепестков */
   if (q > 11.5) { const o = smooth((q - 11.6) / 1.5), y = cy - (1 - smooth((q - 11.5) / 0.9)) * h * 0.7; const R = m * 0.46; g.globalCompositeOperation = "lighter"; halo(g, cx, y, Math.max(w, h) * (0.35 + 0.35 * o), [255, 214, 136], 0.85 * o); g.globalCompositeOperation = "source-over"; plant(g, "lotus_pink", cx, y, R * 2.06 * (0.4 + 0.6 * o), 1, t * 0.012 + (o - 1) * 0.4, 0.7); g.globalCompositeOperation = "lighter"; halo(g, cx, y, R * 0.5, [255, 240, 200], 0.55 * o); spark(g, cx, y, R * 0.26, 0.9 * o); g.globalCompositeOperation = "source-over"; }
 
-  /* сама душа — искра, за которой тянется её путь */
-  const home = smooth((q - 12.1) / 0.9); const swing = (v: number) => cx + Math.sin(v * 1.7 + 0.4) * w * (wide ? 0.05 : 0.1) * (1 - home); const sy = h * 0.45 + (cy - h * 0.45) * home; g.globalCompositeOperation = "lighter"; g.lineCap = "round";
-  for (let i = 0; i < 46; i++) { const u = i / 46; const v = q - u * 0.62; if (v < 0.05) break; const y = sy + u * h * 0.56; spark(g, swing(v) + Math.sin(t * 2 + i) * 0.8, y, m * 0.017 * (1 - u) + 1.2, (1 - u) * 0.75 * (1 - home)); }
-  const beat = 1 + 0.08 * Math.sin(t * 2.6); spark(g, swing(q), sy, m * 0.075 * beat * (1 - 0.5 * home), smooth(q / 0.25 + 0.4)); spark(g, swing(q), sy, m * 0.022 * beat, 1); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
+  /* путь: снизу, мимо мира, вокруг него — и вдаль, к следующему */
+  const pts: [number, number, number][] = wide ? [[cx - R * 2.3, h * 0.6, 1.25], [cx - R * 0.5, cy + R * 1.42, 1.15], [cx + R * 1.3, cy + R * 0.72, 0.92], [cx + R * 1.34, cy - R * 0.55, 0.6], [w * 0.56, h * 0.13, 0.2]] : [[w * -0.06, h * 0.545, 1.05], [w * 0.4, cy + R * 1.34, 1], [cx + R * 1.12, cy + R * 0.72, 0.84], [cx + R * 1.16, cy - R * 0.56, 0.56], [w * 0.56, h * 0.13, 0.2]];
+  const at = (u: number): [number, number, number] => { const s = clamp(u) * 4, i = Math.min(3, Math.floor(s)), k = s - i; const P = (n: number) => pts[Math.max(0, Math.min(4, n))]; const c = (a: number) => { const A = P(i - 1)[a], B = P(i)[a], C = P(i + 1)[a], D = P(i + 2)[a]; return 0.5 * (2 * B + (C - A) * k + (2 * A - 5 * B + 4 * C - D) * k * k + (3 * B - A - 3 * C + D) * k * k * k); }; return [c(0), c(1), c(2)]; };
+  const home = smooth((q - LAST + 1.2) / 0.9), live = smooth(p * 14.8 / 0.5 + 0.35) * (1 - home * 0.0); const SEEN = wide ? 13 : 9, soulAt = 0.36; const flow = p * 14.8 * 6 + t * 0.42; const F = wide ? 34 : 25;
+  g.globalCompositeOperation = "lighter"; for (let i = 0; i <= 60; i++) { const u = i / 60; const [x, y, s] = at(u); const pulse = 0.5 + 0.5 * Math.sin(u * 40 - t * 3.2); spark(g, x, y, F * 0.42 * s, live * (0.1 + 0.16 * pulse) * Math.min(1, u * 8, (1 - u) * 5)); }
+  const [sx, sy, ss] = at(soulAt); const first = Math.ceil(flow - soulAt * SEEN); const beat = 1 - (flow - Math.floor(flow));   // 1 — имя только что прозвучало
+  for (let i = 0; i < 3; i++) { const u = (1 - beat + i) / 3; const r = m * (0.03 + 0.34 * u); g.globalAlpha = live * 0.5 * Math.pow(1 - u, 1.8); g.strokeStyle = "rgb(255,226,160)"; g.lineWidth = 1.4 * (1 - u) + 0.3; g.beginPath(); g.ellipse(sx, sy, r, r * 0.5, -0.32, 0, TAU); g.stroke(); }
+  for (let i = first + SEEN; i >= first; i--) { const u = soulAt + (i - flow) / SEEN; if (u < 0 || u > 1) continue; const [x, y, s] = at(u); const word = NAMES[((i % 16) + 16) % 16]; const near = Math.exp(-Math.pow((i - flow) * 1.5, 2)), done = i < flow; const a = Math.min(1, u * 7, (1 - u) * 4.5) * (done ? 0.8 : 0.62 + 0.38 * near); const z = F * s * (1 + 0.28 * near) * (480 / 92); g.globalCompositeOperation = "source-over"; g.globalAlpha = live * a; g.drawImage(nameArt(word, false), x - z / 2, y - z / 2, z, z); if (near > 0.04) { g.globalCompositeOperation = "lighter"; g.globalAlpha = live * near; g.drawImage(nameArt(word, true), x - z / 2, y - z / 2, z, z); } }
+  /* душа */
+  g.globalCompositeOperation = "lighter"; const by = sy + F * 1.05 * ss; for (let i = 0; i < 16; i++) { const [x, y, s] = at(soulAt - i * 0.013); spark(g, x, y + F * 1.05 * s, m * 0.022 * (1 - i / 16), live * (1 - i / 16) * 0.7); } spark(g, sx, by, m * 0.085 * (1 + 0.14 * beat), live * 0.9); spark(g, sx, by, m * 0.024, live); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
 };
 
 /* ════ Голока: две части ════ */
