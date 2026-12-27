@@ -4,7 +4,7 @@
  * Ключ — «id в Гауранга Лиле>id в Кришна Лиле», значение — номер стиха, где оба имени стоят вместе.
  * 26.12.2026, второй проход: 70 пар, не найденных автоматически, прочитаны по стихам глазами.
  * Одноимённые и соседние стихи (Гаруда 116/117, Кувера, Рупа, Вамши, Ганга) прочитаны глазами.
- * 27.12.2026, кураторская сверка: добавлены 10 пар, сняты 3 (тёзки Кришнадасы и Валлабхачарьи; Кашишвара — Бхрингара).
+ * 27.12.2026, кураторская сверка: добавлены 13 пар, сняты 7 (тёзки, соседние стихи).
  * Пары, которых здесь нет, на карточке источником НЕ подписываются: они ещё не сверены.
  */
 export const GGD_VERSE: Record<string, number> = {
@@ -56,7 +56,6 @@ export const GGD_VERSE: Record<string, number> = {
   "haridasa-thakura>brahma": 93,
   "haridasa-thakura>prahlada": 93,
   "hastigopala>sakhi-of-radharani": 206,
-  "ishanacharya>sakhi-of-radharani": 205,
   "jagadananda-pandit>satyabhama": 51,
   "jagadisha-pandit>chandrahasa": 143,
   "jagadisha-pandit>yajna-patni": 192,
@@ -69,7 +68,6 @@ export const GGD_VERSE: Record<string, number> = {
   "jagannatha-tp>taraka-devi": 158,
   "jahnavi-devi>ananga-manjari": 66,
   "jahnavi-devi>revati": 65,
-  "jangali>vijaya": 89,
   "jitamrita>sakhi-of-radharani": 202,
   "jiva-goswami>vilasa-manjari": 204,
   "jiva-pandit>indira-gopi": 169,
@@ -101,6 +99,7 @@ export const GGD_VERSE: Record<string, number> = {
   "lokanatha-natha>four-kumaras": 107,
   "madhava-ghosh>rasollasa": 188,
   "madhava-jv>vijaya": 115,
+  "madhava-mishra>vrishabhanu": 57,
   "mahesha-pandit>mahabahu": 129,
   "makaradhvaja>sukeshi": 168,
   "makaradhvajakara>chandramukha": 141,
@@ -110,7 +109,6 @@ export const GGD_VERSE: Record<string, number> = {
   "murari-gupta>hanuman": 91,
   "nagara-purushottama>dama-gopa": 131,
   "nandai>varida": 139,
-  "nandini>jaya": 89,
   "narahari-sarakara-thakur>madhumati": 177,
   "narayana-vachaspati>gauraseni": 168,
   "narayani-devi>kilambika": 43,
@@ -127,7 +125,6 @@ export const GGD_VERSE: Record<string, number> = {
   "pundarika-vidyanidhi>vrishabhanu": 54,
   "purandara-acharya>angada": 91,
   "purushottama-dasa>stokakrishna": 130,
-  "purushottama-tirtha>nine-jayantas": 101,
   "raghava-goswami>champakalata": 162,
   "raghava-pandit>dhanishtha": 166,
   "raghava-puri>eight-siddhis": 97,
@@ -161,6 +158,7 @@ export const GGD_VERSE: Record<string, number> = {
   "shankara-pandit>shribhadra": 157,
   "sharanga-thakura>nandimukhi": 172,
   "shivananda-sena>vira-devi": 176,
+  "shri-madhava-ganga>madhavi-gopi": 169,
   "shri-madhava-ganga>shantanu": 69,
   "shridhara-brahmachari>sakhi-of-radharani": 199,
   "shrigarbha>nine-treasures-kuvera": 103,
@@ -202,6 +200,7 @@ export const GGD_VERSE: Record<string, number> = {
   "vidyanidhi-gl>nine-treasures-kuvera": 103,
   "virachandra>kshirodakashayi-vishnu": 67,
   "vishnupriya>bhu-devi": 47,
+  "vishvarupa>sankarshana": 58,
   "vishveshvara-acharya>surya": 113,
   "vrindavana-dasa-thakura>vyasadeva": 109,
 };

@@ -20,7 +20,7 @@ for f in filter(None, (x.strip() for x in (os.environ.get("FILES") or "").split(
     for x in j.get("fixes", []): FIX.setdefault(x["id"], []).append(x)
     NEW += j.get("new_entities", []); ROST += j.get("roster", [])
 
-cnt = dict(cards=0, healed=0, names=0, rel_add=0, rel_drop=0, new=0, warn=0)
+cnt = dict(cards=0, healed=0, names=0, rel_add=0, rel_drop=0, new=0, marks=0, warn=0)
 before = []
 
 
@@ -96,6 +96,15 @@ for eid in ids:
             for q in g:
                 before.append({"id": eid, "rel": r}); w("DELETE FROM entity_relations WHERE id = ?1", (q["id"],)); cnt["rel_drop"] += 1
         for r in x.get("rel_add") or []: add_rel(r["from"], r["relation"], r["to"])
+        if x.get("tattva"):
+            old = vm.d1("SELECT tattva FROM entities WHERE id = ?1", (eid,))[0]["tattva"]
+            if old != x["tattva"]: before.append({"id": eid, "tattva": old}); w("UPDATE entities SET tattva = ?2 WHERE id = ?1", (eid, x["tattva"])); cnt["marks"] += 1
+        for c in x.get("cat_drop") or []:
+            if vm.d1("SELECT 1 AS x FROM entity_categories WHERE entity_id = ?1 AND category = ?2", (eid, c)):
+                before.append({"id": eid, "cat": c}); w("DELETE FROM entity_categories WHERE entity_id = ?1 AND category = ?2", (eid, c)); cnt["marks"] += 1
+        for a in x.get("alias_drop") or []:
+            for q in vm.d1("SELECT id, lang, value FROM entity_names WHERE entity_id = ?1 AND value = ?2 AND kind != 'canonical'", (eid, a)):
+                before.append({"id": eid, "alias": q}); w("DELETE FROM entity_names WHERE id = ?1", (q["id"],)); cnt["names"] += 1
 for r in ROST:
     before.append({"roster": r})
     w("UPDATE dhama_roster SET entity_id = ?1 WHERE list = ?2 AND n = ?3 AND entity_id = ?4", (r["to"], r["list"], r["n"], r["from"]))
