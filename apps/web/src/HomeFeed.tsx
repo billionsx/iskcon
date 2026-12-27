@@ -168,6 +168,12 @@ function PostMedia({ p, onOpen }: { p: TgPost; onOpen: (i: number) => void }) {
     return u.replace(/([?&])w=(\d+)/, (_m, s, w) => s + "w=" + Math.min(Number(w), want));
   };
   const [idx, setIdx] = useState(0);
+  // Кадр, который источник не отдал (сбой у храма-источника): одна повторная попытка,
+  // затем слайд убирается — в ленте не должно быть чёрного прямоугольника.
+  const [again, setAgain] = useState<number[]>([]);
+  const [dead, setDead] = useState<number[]>([]);
+  const failed = (i: number) => { if (!again.includes(i)) setAgain((a) => [...a, i]); else if (!dead.includes(i)) setDead((d) => [...d, i]); };
+  const srcOf = (i: number, u: string) => (again.includes(i) ? u + (u.includes("?") ? "&" : "?") + "r=1" : u);
   const [ar, setAr] = useState<number | null>(null);  // аспект кадра берём из ПЕРВОГО фото (как в Instagram)
   const scRef = useRef<HTMLDivElement | null>(null);
   const downRef = useRef<{ x: number; y: number; t: number } | null>(null);
@@ -185,11 +191,14 @@ function PostMedia({ p, onOpen }: { p: TgPost; onOpen: (i: number) => void }) {
     const w = el.clientWidth; if (w) setIdx(Math.round(el.scrollLeft / w));
   };
 
+  const order = display.map((_, i) => i).filter((i) => !dead.includes(i));
+  if (display.length && !order.length) return null;
+
   if (display.length === 1) {
     return (
       <div onPointerDown={onDown} onClick={(e) => tryOpen(0, e)}
         style={{ background: "var(--color-bg)", backgroundImage: preview[0] && preview[0] !== display[0] ? `url("${preview[0]}")` : undefined, backgroundSize: "cover", backgroundPosition: "center" }}>
-        <img src={fitW(display[0])} alt="" loading="lazy" decoding="async"
+        <img src={srcOf(0, fitW(display[0]))} alt="" loading="lazy" decoding="async" onError={() => failed(0)}
           style={{ width: "100%", height: "auto", display: "block", cursor: "zoom-in", imageOrientation: "from-image" }} />
       </div>
     );
@@ -208,27 +217,28 @@ function PostMedia({ p, onOpen }: { p: TgPost; onOpen: (i: number) => void }) {
       <div style={{ position: "relative", width: "100%", paddingBottom: (100 / frame).toFixed(3) + "%", background: "#000", overflow: "hidden" }}>
         <div ref={scRef} onScroll={onScroll} onPointerDown={onDown} className="iol-feed-carousel"
           style={{ position: "absolute", inset: 0, display: "flex", overflowX: "auto", scrollSnapType: "x mandatory", WebkitOverflowScrolling: "touch", scrollbarWidth: "none" }}>
-          {display.map((src, i) => {
+          {order.map((i, j) => {
+            const src = display[i];
             // Слайд рендерим (подложка+резкое фото) только для текущего±1: дальние
             // слайды ЗА кадром горизонтального скролла — их не видно, но их подложки
             // и фото раньше грузились сразу (лавина запросов на LTE). Пустой дальний
             // слайд = чёрный фон карусели; при свайпе кадр подгружается точно вовремя.
-            const near = Math.abs(i - idx) <= 1;
+            const near = Math.abs(j - idx) <= 1;
             return (
             <div key={i} style={{ flex: "0 0 100%", scrollSnapAlign: "center", scrollSnapStop: "always", position: "relative", height: "100%", overflow: "hidden" }}>
               {near && preview[i] && <div aria-hidden style={{ position: "absolute", inset: 0, backgroundImage: `url("${tiny(preview[i])}")`, backgroundSize: "cover", backgroundPosition: "center", filter: "blur(30px) brightness(0.55)", transform: "scale(1.15)" }} />}
               {near && (
-                <img src={fitW(src)} alt="" loading="lazy" decoding="async" onClick={(e) => tryOpen(i, e)}
-                  onLoad={i === 0 ? (e) => { const n = e.currentTarget; if (n.naturalWidth && n.naturalHeight) setAr(n.naturalWidth / n.naturalHeight); } : undefined}
+                <img src={srcOf(i, fitW(src))} alt="" loading="lazy" decoding="async" onClick={(e) => tryOpen(i, e)} onError={() => failed(i)}
+                  onLoad={j === 0 ? (e) => { const n = e.currentTarget; if (n.naturalWidth && n.naturalHeight) setAr(n.naturalWidth / n.naturalHeight); } : undefined}
                   style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain", objectPosition: "center", cursor: "zoom-in", imageOrientation: "from-image" }} />
               )}
             </div>
             );
           })}
         </div>
-        <span style={{ position: "absolute", top: 16, left: 16, padding: "3px 9px", borderRadius: 999, background: "rgba(0,0,0,0.5)", backdropFilter: "blur(4px)", color: "#fff", fontSize: "var(--text-caption)", fontWeight: 700, fontFamily: "var(--font-text)", letterSpacing: "0.2px", zIndex: 3 }}>{idx + 1}/{display.length}</span>
-        <div aria-hidden style={{ position: "absolute", left: 0, right: 0, bottom: 14, display: "flex", justifyContent: "center", gap: 5, pointerEvents: "none", zIndex: 3 }}>
-          {display.map((_, i) => (
+        <span style={{ position: "absolute", top: 16, left: 16, padding: "3px 9px", borderRadius: 999, background: "rgba(0,0,0,0.5)", backdropFilter: "blur(4px)", color: "#fff", fontSize: "var(--text-caption)", fontWeight: 700, fontFamily: "var(--font-text)", letterSpacing: "0.2px", zIndex: 3, display: order.length > 1 ? undefined : "none" }}>{Math.min(idx, order.length - 1) + 1}/{order.length}</span>
+        <div aria-hidden style={{ position: "absolute", left: 0, right: 0, bottom: 14, display: order.length > 1 ? "flex" : "none", justifyContent: "center", gap: 5, pointerEvents: "none", zIndex: 3 }}>
+          {order.map((_, i) => (
             <span key={i} style={{ width: 6, height: 6, borderRadius: "50%", background: i === idx ? "#fff" : "rgba(255,255,255,0.5)", boxShadow: "0 0 2px rgba(0,0,0,0.4)", transition: "background .2s" }} />
           ))}
         </div>
