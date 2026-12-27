@@ -23,18 +23,38 @@ function toAudioProxy(u: unknown): string | null {
   return m ? `/audio/${m[1]}/${m[2]}` : s;
 }
 
+/* 27.12.2026 · ИМЯ И ПОВТОРЫ. В названии стояло имя автора («Хари! Хари! Нароттам дас Тхакур» под подписью
+ * «Нароттам дас Тхакур»), «вигьяпти» писалось «Вигхьяпти», а восемь песен лежали на витрине дважды — полная
+ * запись и короткая из песенника. Имя чистим при выдаче; на витрине из тёзок остаётся запись с записями
+ * голоса, иначе — с более полным текстом. Обе страницы по прямым адресам открываются, каталог не тронут. */
+function tidyName(name: unknown, author: unknown): string {
+  let n = String(name ?? '').replace(/Вигхьяпти/g, 'Вигьяпти').trim();
+  const a = String(author ?? '').trim();
+  if (a && n.length > a.length + 3 && n.endsWith(a)) n = n.slice(0, -a.length).replace(/[\s—–·,:-]+$/, '').trim();
+  return n;
+}
+const nameKey = (n: string) => n.toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]/g, '');
+
 // GET /v1/bhajans — витрина: только записи с реальным текстом (наполненные)
 bhajansRouter.get('/', async (c) => {
   const { results } = await c.env.DB.prepare(
-    `SELECT slug, name, author_name, hero_image, category,
+    `SELECT slug, name, author_name, hero_image, category, length(COALESCE(text,'')) AS tlen,
             EXISTS(SELECT 1 FROM prayer_media m WHERE m.slug = prayers.slug AND m.kind = 'recording') AS has_rec
        FROM prayers
       WHERE is_section = 0 AND is_catalog = 0
       ORDER BY (author_name IS NULL), length(text) ASC`,
   ).all();
-  const bhajans = ((results as Row[]) ?? []).map((r) => ({
+  const rows = (results as Row[]) ?? [];
+  const best = new Map<string, Row>();
+  const score = (r: Row) => (r.has_rec ? 1e9 : 0) + Number(r.tlen || 0);
+  for (const r of rows) {
+    const k = nameKey(tidyName(r.name, r.author_name));
+    const cur = best.get(k);
+    if (!cur || score(r) > score(cur)) best.set(k, r);
+  }
+  const bhajans = rows.filter((r) => best.get(nameKey(tidyName(r.name, r.author_name))) === r).map((r) => ({
     slug: r.slug,
-    name: r.name,
+    name: tidyName(r.name, r.author_name),
     author: r.author_name ?? null,
     hero_image: r.hero_image ?? null,
     category: r.category ?? null,
@@ -55,7 +75,7 @@ bhajansRouter.get('/catalog', async (c) => {
   ).all();
   const items = ((results as Row[]) ?? []).map((r) => ({
     slug: r.slug,
-    name: r.name,
+    name: tidyName(r.name, r.author_name),
     author: r.author_name ?? null,
     source_text: r.source_text ?? null,
     category: r.category ?? null,
@@ -111,7 +131,7 @@ bhajansRouter.get('/audio', async (c) => {
 
   return c.json({
     book: slug,
-    title: meta?.name ?? 'Бхаджан',
+    title: meta?.name ? tidyName(meta.name, meta.author_name) : 'Бхаджан',
     cover: meta?.hero_image ?? '',
     artist: meta?.author_name ?? '',
     modes: { plain: { identifier: slug, tracks } },
@@ -190,7 +210,7 @@ bhajansRouter.get('/detail', async (c) => {
 
   return c.json({
     slug: row.slug,
-    name: row.name,
+    name: tidyName(row.name, row.author_name),
     author: row.author_name ?? null,
     author_entity: authorEntity,
     author_entity_title: authorEntityTitle,
