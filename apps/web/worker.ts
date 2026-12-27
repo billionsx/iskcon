@@ -605,7 +605,8 @@ function ogFor(url: URL): OG {
     const nums = rest.filter((x) => /^\d{1,3}(-\d{1,3})?$/.test(x)).slice(0, 3);
     const ref = nums.length === rest.length && nums.length ? nums.join(".") : "";
     const place = [part, ref].filter(Boolean).join(" ");
-    const title = place ? bookShareTitle(b).replace(". " + OG_BRAND, `${part ? "," : ""} ${place}. ${OG_BRAND}`) : bookShareTitle(b);
+    const sep = part ? ", " : nums.length === 1 ? ", глава " : " ";
+    const title = place ? bookShareTitle(b).replace(". " + OG_BRAND, `${sep}${place}. ${OG_BRAND}`) : bookShareTitle(b);
     return { title, description: b.description, image: origin + bookShareImage(b), url: pageUrl };
   }
   // Главная и страница Дхамы — презентация Mahābhāva Dhāma (главная с 25.12.2026): своё имя,
