@@ -73,11 +73,6 @@ export interface DarshanItem {
   date: string;
   url: string | null;
 }
-const DHAMA_STATUS: Record<string, string> = {
-  "dhama-altar": "На алтаре Махабхава Дхамы",
-  "dhama-way": "В пути к Махабхава Дхаме",
-  "dhama-plan": "В плане Махабхава Дхамы",
-};
 interface EntityDetail {
   id: string;
   type: string;
@@ -1538,12 +1533,11 @@ export default function EntityPage({ id, onBack, onOpen, onNavigate, onOpenColle
               })}
             />
             {(() => {
-              // Mahābhāva Dhāma: на алтаре · в пути · в плане (слово основателя 27.12.2026). Нет статуса — нет строки.
-              const st = (data.categories ?? []).find((c) => DHAMA_STATUS[c]);
-              return st ? (
+              // Mahābhāva Dhāma: строка есть только у тех, кто уже там (слово владельца 28.12.2026).
+              return (data.categories ?? []).includes("dhama-altar") ? (
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 12, padding: "0 4px", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", fontWeight: 600, letterSpacing: "-0.01em", color: "var(--color-label)" }}>
-                  <span aria-hidden style={{ width: 8, height: 8, borderRadius: 999, flex: "none", background: st === "dhama-altar" ? "var(--color-gold-deep)" : "transparent", border: "1.5px solid var(--color-gold-deep)" }} />
-                  {DHAMA_STATUS[st]}
+                  <span aria-hidden style={{ width: 8, height: 8, borderRadius: 999, flex: "none", background: "var(--color-gold-deep)" }} />
+                  В Махабхава Дхаме
                 </div>
               ) : null;
             })()}

@@ -614,6 +614,7 @@
      "Шрила Нава Кишор дас Бабаджи Махарадж",
      "Шрила Пран Кришна дас Бабаджи Махарадж",
      "Шрила Вайшнавапад дас Бабаджи Махарадж",
+     "Шрила Чайтанья дас Бабаджи Махарадж",
      "Шрила Кришна дас Бабаджи Махарадж"
     ]
    },
@@ -751,8 +752,7 @@
      "note": "река Ямуна; карточка yamuna-devi — ученица Шрилы Прабхупады, тёзка (сверка 26.12.2026)",
      "id": "yamuna"
     }
-   ],
-   "status": "altar"
+   ]
   },
   {
    "title": "Герои Гауранга Лилы",
@@ -957,8 +957,7 @@
      "name": "Шрила Мукунда дас",
      "id": "mukunda-dasa-shrikhanda"
     }
-   ],
-   "status": "altar"
+   ]
   },
   {
    "title": "Вторая и третья волны Гауранга Лилы",
@@ -991,8 +990,7 @@
      "name": "Шрила Баладева Видьябхушана",
      "id": "baladeva-vidyabhushana"
     }
-   ],
-   "status": "altar"
+   ]
   },
   {
    "title": "ИСККОН. Беспрецедентная волна Гауранга Лилы",
@@ -1249,8 +1247,7 @@
      "name": "Е.М. Аударья Дхама Прабху",
      "id": "audarya-dhama-das"
     }
-   ],
-   "status": "altar"
+   ]
   },
   {
    "title": "Скрытые герои Гауранга Лилы",
@@ -1295,8 +1292,7 @@
      "name": "Падмавати Деви",
      "id": "padmavati-jayadeva"
     }
-   ],
-   "status": "altar"
+   ]
   },
   {
    "title": "Ачарьи сампрадай",
@@ -1305,8 +1301,7 @@
      "name": "Шрипад Мадхвачарья и Удупи Кришна",
      "id": "madhva"
     }
-   ],
-   "status": "altar"
+   ]
   },
   {
    "title": "Садху Враджа",
@@ -1343,365 +1338,7 @@
      "name": "Шрила Чайтанья дас Бабаджи Махарадж",
      "id": "chaitanya-das-babaji"
     }
-   ],
-   "status": "altar"
-  },
-  {
-   "title": "ИСККОН. Беспрецедентная волна Гауранга Лилы",
-   "items": [
-    {
-     "name": "Шрила Бхактиведанта Нараяна Госвами Махарадж",
-     "id": "bhaktivedanta-narayana"
-    },
-    {
-     "name": "Шрила Бхакти Ракшака Шридхара Госвами Махарадж",
-     "id": "bhakti-rakshak-sridhar"
-    },
-    {
-     "name": "Е.М. Киртирадж Прабху",
-     "id": "kirtiraja-das"
-    },
-    {
-     "name": "Вьясасана со львами для Шрилы Прабхупады"
-    },
-    {
-     "name": "Прабхавишну Свами",
-     "id": "prabhavishnu-swami"
-    }
-   ],
-   "status": "way"
-  },
-  {
-   "title": "Герои Радха Кришна Лилы",
-   "items": [
-    {
-     "name": "Виласа Манджари",
-     "id": "vilasa-manjari"
-    },
-    {
-     "name": "Рупа Манджари",
-     "id": "rupa-manjari"
-    },
-    {
-     "name": "Лаванга Манджари",
-     "id": "lavanga-manjari"
-    },
-    {
-     "name": "Раса Манджари",
-     "id": "rasa-manjari"
-    },
-    {
-     "name": "Туласи Манджари",
-     "id": "tulasi-manjari"
-    },
-    {
-     "name": "Гуна Манджари",
-     "id": "guna-manjari"
-    },
-    {
-     "name": "Манджулали Манджари",
-     "id": "manjulali-manjari"
-    },
-    {
-     "name": "Кастури Манджари",
-     "id": "kasturi-manjari"
-    }
-   ],
-   "status": "plan"
-  },
-  {
-   "title": "Герои Гауранга Лилы",
-   "items": [
-    {
-     "name": "Шрила Чандрашекхар",
-     "id": "chandrashekhara-acharya"
-    },
-    {
-     "name": "Шрила Кешава Бхарати",
-     "id": "keshava-bharati"
-    },
-    {
-     "name": "Шрила Говинда Ачарья",
-     "id": "govinda-acharya"
-    },
-    {
-     "name": "Шрила Девананда Пандит",
-     "id": "devananda-pandit"
-    },
-    {
-     "name": "Шрила Васудев Гош",
-     "id": "vasudeva-ghosh"
-    },
-    {
-     "name": "Шрила Мадхава Гош",
-     "id": "madhava-ghosh"
-    },
-    {
-     "name": "Шрила Говинда Гош",
-     "id": "govinda-ghosh"
-    },
-    {
-     "name": "Шрила Джагадиш Пандит",
-     "id": "jagadisha-pandit"
-    },
-    {
-     "name": "Шрила Шукламбара Брахмачарья",
-     "id": "shuklambara-brahmachari"
-    },
-    {
-     "name": "Шрила Кашимишра",
-     "id": "kashi-mishra"
-    },
-    {
-     "name": "Шрила Балабхадра Бхаттачарья",
-     "id": "balabhadra-bhattacharya"
-    },
-    {
-     "name": "Шрила Уддхаран Дутта Тхакур",
-     "id": "uddharana-datta"
-    },
-    {
-     "name": "Шрила Калия Кришна дас",
-     "id": "kaliya-krishnadasa"
-    },
-    {
-     "name": "Шрила Дхананджая Пандит",
-     "id": "dhananjaya-pandit"
-    },
-    {
-     "name": "Шрила Парамешвара дас",
-     "id": "parameshvara-dasa"
-    },
-    {
-     "name": "Шрила Кашишвара Госвами",
-     "id": "kashishvara-goswami"
-    },
-    {
-     "name": "Шрила Ядунандана Ачарья",
-     "id": "yadunandana-acharya"
-    },
-    {
-     "name": "Шрила Бхагаван Ачарья",
-     "id": "bhagavan-acharya"
-    },
-    {
-     "name": "Шрила Прадьюмна Мишра",
-     "id": "pradyumna-mishra"
-    },
-    {
-     "name": "Шрила Субудхи Рай",
-     "id": "subuddhi-raya"
-    },
-    {
-     "name": "Шрила Вамши дас Тхакур",
-     "id": "vamshi-dasa-thakura"
-    },
-    {
-     "name": "Шрила Парамешвара",
-     "id": "parameshvara-modaka"
-    },
-    {
-     "name": "Шрила Гопала Гуру Госвами",
-     "id": "gopala-guru-goswami"
-    },
-    {
-     "name": "Шрила Саранга Тхакур",
-     "id": "sharanga-thakura"
-    },
-    {
-     "name": "Шрила Гададхара дас Тхакур",
-     "id": "gadadhara-dasa"
-    },
-    {
-     "name": "Шрила Ишан Тхакур",
-     "id": "ishanacharya"
-    },
-    {
-     "name": "Шрила Вриндаван дас Тхакур",
-     "id": "vrindavana-dasa-thakura"
-    },
-    {
-     "name": "Шримати Малини Деви",
-     "id": "malini-devi"
-    },
-    {
-     "name": "Шрила Джагадананда Тхакур",
-     "id": "jagadananda-pandit"
-    },
-    {
-     "name": "Шрила Гауридас Пандит",
-     "id": "gauridasa-pandit"
-    },
-    {
-     "name": "Шрила Хридой Чайтанья Тхакур",
-     "id": "hridaya-chaitanya"
-    },
-    {
-     "name": "Шрила Рамадас Абхирам Тхакур",
-     "id": "ramadasa-abhirama"
-    },
-    {
-     "name": "Махараджа Пратапарудра",
-     "id": "prataparudra"
-    }
-   ],
-   "status": "plan"
-  },
-  {
-   "title": "Вторая и третья волны Гауранга Лилы",
-   "items": [
-    {
-     "name": "Шримати Гангамата Госвамини",
-     "id": "gangamata-gosvamini"
-    },
-    {
-     "name": "Шрила Мадху Пандит",
-     "id": "madhu-pandita"
-    },
-    {
-     "name": "Шрила Говинда дас Кавирадж Госвами",
-     "id": "govinda-dasa-kaviraja"
-    },
-    {
-     "name": "Шрила Нараяна Бхатта Госвами",
-     "id": "narayana-bhatta-goswami"
-    },
-    {
-     "name": "Шрила Нарахари Чакраварти Тхакур",
-     "id": "narahari-chakravarti"
-    },
-    {
-     "name": "Шрила Гададхара Бхатта Госвами",
-     "id": "gadadhara-bhatta"
-    }
-   ],
-   "status": "plan"
-  },
-  {
-   "title": "ИСККОН. Беспрецедентная волна Гауранга Лилы",
-   "items": [
-    {
-     "name": "Е.М. Хари Шаури Прабху",
-     "id": "hari-sauri-das"
-    },
-    {
-     "name": "Е.С. Тривикрама Свами Махарадж",
-     "id": "trivikrama-swami"
-    },
-    {
-     "name": "Бхагаван Свами",
-     "id": "bhagavan-das-acharya"
-    },
-    {
-     "name": "Джаятиртха Свами",
-     "id": "jayatirtha-das"
-    },
-    {
-     "name": "Киртананда Свами",
-     "id": "kirtanananda-swami"
-    },
-    {
-     "name": "Е.М. Мандакини Деви Даси",
-     "id": "mandakini-devi-dasi"
-    },
-    {
-     "name": "Джордж Харрисон",
-     "id": "george-harrison"
-    },
-    {
-     "name": "Е.С. Бхакти Вайбхава Свами Махарадж",
-     "id": "bhaktivaibhava-swami"
-    },
-    {
-     "name": "Е.М. Ом Тат Сат Прабху",
-     "id": "om-tat-sat-das"
-    },
-    {
-     "name": "Е.М. Бада Харидас Прабху",
-     "id": "bada-haridas"
-    },
-    {
-     "name": "Е.М. Ананта Шанти Прабху",
-     "id": "ananta-shanti-das"
-    },
-    {
-     "name": "Е.М. Ади Раса Прабху",
-     "id": "adi-rasa-das"
-    }
-   ],
-   "status": "plan"
-  },
-  {
-   "title": "Ачарьи сампрадай",
-   "items": [
-    {
-     "name": "Шрипад Рамануджачарья",
-     "id": "ramanujacharya"
-    },
-    {
-     "name": "Шрипад Нимбаркачарья",
-     "id": "nimbarkacharya"
-    },
-    {
-     "name": "Шрипад Вишнусвами Ачарья",
-     "id": "vishnu-svami"
-    },
-    {
-     "name": "Шрипад Валлабхачарья",
-     "id": "vallabhacharya"
-    },
-    {
-     "name": "Сурдас",
-     "id": "surdas"
-    }
-   ],
-   "status": "plan"
-  },
-  {
-   "title": "Садху Враджа и Бенгалии",
-   "items": [
-    {
-     "name": "Шрила Бхагаван дас Бабаджи Махарадж",
-     "id": "bhagavan-das-babaji"
-    },
-    {
-     "name": "Шрила Мадхусудана дас Бабаджи Махарадж",
-     "id": "madhusudana-das-babaji"
-    },
-    {
-     "name": "Шрила Тинкади Госвами",
-     "id": "tinkadi-goswami"
-    },
-    {
-     "name": "Шримати Субхадра Деви Даси",
-     "id": "subhadra-devi-dasi-radhakunda"
-    },
-    {
-     "name": "Шрила Манохар дас Бабаджи Махарадж",
-     "id": "manohar-das-babaji"
-    },
-    {
-     "name": "Шрила Сиддха Кришнадас Бабаджи Махарадж",
-     "id": "siddha-krishnadas-babaji"
-    },
-    {
-     "name": "Шрила Ван Бихари дас Бабаджи Махарадж",
-     "id": "van-bihari-das-babaji"
-    },
-    {
-     "name": "Шрила Нараян Бхаттачарья дас Бабаджи Махарадж",
-     "id": "narayan-bhattacharya-das-babaji"
-    },
-    {
-     "name": "Шрила Тарун Кришна дас Бабаджи Махарадж",
-     "id": "tarun-krishna-das-babaji"
-    },
-    {
-     "name": "Шрила Бихари дас Бабаджи Махарадж",
-     "id": "bihari-das-babaji"
-    }
-   ],
-   "status": "plan"
+   ]
   }
  ],
  "youtube": [

@@ -56,9 +56,7 @@ interface Stop { place: string; when: string; text: string; kind: "video" | "ima
 /** Где встаёт сцена из постов: рядом со сценой этого вида, в которой есть эти слова. */
 interface Anchor { t: Scene["t"] | "end"; has?: string }
 
-/** Слово основателя 27.12.2026: на алтаре · в пути (проявлен, но ещё не доехал) · в плане. */
-type AltarStatus = "altar" | "way" | "plan";
-interface RosterGroup { title: string; status?: AltarStatus; items: { name: string; id?: string }[] }
+interface RosterGroup { title: string; items: { name: string; id?: string }[] }
 interface Extras {
   eyebrow?: string;
   visitors?: { intro: string[]; groups: { title: string; names: string[] }[] };
@@ -397,18 +395,12 @@ function RosterList({ g, onOpen }: { g: RosterGroup; onOpen?: (id: string) => vo
 }
 /** Главы в меню: те же заголовки, только длинные укорочены до сути. */
 const CHAPTER: Record<string, string> = { "Спутники Гауранги Махапрабху вновь проявляются в этом мире": "Спутники Гауранги Махапрабху", "История проявления Махабхава Дхамы": "История проявления", "С 2017 года проявлено более 150 Личностей": "Личности на алтаре" };
-const STATUS_ORDER: [AltarStatus, string][] = [["altar", "В Махабхава Дхаме"], ["way", "В пути к Дхаме"], ["plan", "В плане"]];
+/** Только те, кто уже в Махабхава Дхаме: остальные отметки владельца — его личная часть и на сайт не попадают (28.12.2026). */
 function Roster({ groups, onOpen }: { groups: RosterGroup[]; onOpen?: (id: string) => void }) {
-  const part = (st: AltarStatus) => groups.filter((g) => (g.status ?? "altar") === st);
-  return <div className="mds-roster">{STATUS_ORDER.map(([st, label]) => {
-    const list = part(st); if (!list.length) return null;
-    return (
-      <section key={st} className="mds-roster-part" aria-label={label}>
-        <div className="mds-roster-status mds-reveal"><h3>{label}</h3><b className="mds-gold">{list.reduce((n, g) => n + g.items.length, 0)}</b></div>
-        {list.map((g, gi) => <RosterList key={gi} g={g} onOpen={onOpen} />)}
-      </section>
-    );
-  })}</div>;
+  return <div className="mds-roster"><section className="mds-roster-part" aria-label="В Махабхава Дхаме">
+    <div className="mds-roster-status mds-reveal"><h3>В Махабхава Дхаме</h3><b className="mds-gold">{groups.reduce((n, g) => n + g.items.length, 0)}</b></div>
+    {groups.map((g, gi) => <RosterList key={gi} g={g} onOpen={onOpen} />)}
+  </section></div>;
 }
 
 /** Источник: книга — крупно, место в ней — золотом, чей перевод или комментарий — тихой строкой.
@@ -599,7 +591,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
       })()}</div></section>); break;
       case "quote":
         if (s.fx === "union") { out.push(<Union key={i} text={s.text} sign={s.sign} />); break; }
-        if (s.fx === "names" && extras.roster) out.push(<section key={`${i}r`} className="mds-scene mds-tight"><River names={extras.roster.filter((g) => (g.status ?? "altar") === "altar").flatMap((g) => g.items.map((x) => x.name))} /></section>);
+        if (s.fx === "names" && extras.roster) out.push(<section key={`${i}r`} className="mds-scene mds-tight"><River names={extras.roster.flatMap((g) => g.items.map((x) => x.name))} /></section>);
         out.push(<section key={i} className="mds-scene"><figure className={"mds-quote mds-reveal" + (s.own ? " mds-own" : "") + (s.big ? " mds-big" : "")}>
           {iconOf(s.text, extras.icons)}
           <blockquote className={s.text.length > 260 ? "long" : s.text.length > 130 ? "mid" : undefined}>{say(typo(s.text))}</blockquote>
