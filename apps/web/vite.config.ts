@@ -17,7 +17,7 @@ function preloadRegularFont(): Plugin {
       const bundle = ctx?.bundle;
       if (!bundle) return html; // dev-режим — бандла ещё нет
       const font = Object.keys(bundle).find((f) =>
-        /GentiumBookPlus-Regular-[^/]*\.woff2$/.test(f)
+        /GentiumBookPlus-Regular\.sub-[^/]*\.woff2$/.test(f) // 27.12.2026: набор 84 КБ, а не полный файл 307 КБ
       );
       if (!font) return html;
       return {
