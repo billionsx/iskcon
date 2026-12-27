@@ -2,11 +2,10 @@
 """Личности без образа: прямой поиск по файлам Викисклада.
 
 Вход — docs/entity-registry/audit/images/people-search.json: {id: [запросы]}. Берутся только общественное
-достояние, CC0, CC BY и CC BY-SA, меньшая сторона от 380 px. Выход: out/people-candidates.json.
+достояние, CC0, CC BY и CC BY-SA, меньшая сторона от 380 px. Выход: out/people-candidates-N.json.
 Только чтение: в базу и хранилище не пишет.
 """
-import json, re, time, urllib.error, urllib.parse, urllib.request
-from concurrent.futures import ThreadPoolExecutor
+import json, os, re, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -63,7 +62,11 @@ def one(item):
 
 
 Q = json.loads((ROOT / "docs/entity-registry/audit/images/people-search.json").read_text(encoding="utf-8"))
-with ThreadPoolExecutor(2) as ex: res = [r for rs in ex.map(one, Q.items()) for r in rs]
-for n, r in enumerate(res): r["n"] = n
-(OUT / "people-candidates.json").write_text(json.dumps(res, ensure_ascii=False, indent=0), encoding="utf-8")
-print(f"::notice::личностей {len(Q)} · с находками {len({r['id'] for r in res})} · снимков {len(res)} · запросов без ответа {len(BAD)}", flush=True)
+K, OF = map(int, (os.environ.get("SHARD") or "0/1").split("/"))   # доля списка: несколько прогонов рядом
+items = [x for j, x in enumerate(Q.items()) if j % OF == K]
+res, t0 = [], time.time()
+for item in items:
+    if time.time() - t0 > 1500: print("::warning::время вышло, остаток не просмотрен", flush=True); break
+    res += one(item)
+(OUT / f"people-candidates-{K}.json").write_text(json.dumps(res, ensure_ascii=False, indent=0), encoding="utf-8")
+print(f"::notice::личностей {len(items)} · с находками {len({r['id'] for r in res})} · снимков {len(res)} · запросов без ответа {len(BAD)}", flush=True)
