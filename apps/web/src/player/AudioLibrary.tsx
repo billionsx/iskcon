@@ -225,12 +225,20 @@ export function AudioLibrary({ domain, view, onView, onOpenPath, header }: {
           </section>
         )}
 
-        {topVoices.length > 0 && topVoices.length <= VOICES_INLINE && (
+        {/* 27.12.2026: голосов больше шести (82 киртания) — витрина не показывала ни одного: три строки и пусто.
+            Теперь первые шесть по числу записей и «Все N», как у циклов. */}
+        {topVoices.length > 0 && (
           <section style={{ marginTop: 24 }}>
-            <GroupTitle>{domain.voicesTitle}</GroupTitle>
+            <GroupTitle action={topVoices.length > VOICES_INLINE ? (
+              <button type="button" onClick={() => onView({ name: "voices" })}
+                style={{ border: "none", background: "none", cursor: "pointer", padding: 0,
+                  fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", color: ACCENT }}>
+                Все {topVoices.length}
+              </button>
+            ) : undefined}>{domain.voicesTitle}</GroupTitle>
             <ListCard>
-              {topVoices.map((v, i) => (
-                <VoiceRow key={v.slug} voice={v} last={i === topVoices.length - 1}
+              {topVoices.slice(0, VOICES_INLINE).map((v, i, shown) => (
+                <VoiceRow key={v.slug} voice={v} last={i === shown.length - 1}
                   onClick={() => (domain.voiceHref && onOpenPath
                     ? onOpenPath(domain.voiceHref(v.slug))
                     : onView({ name: "voice", slug: v.slug }))} />
