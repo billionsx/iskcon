@@ -100,7 +100,8 @@ def plan():
     album = {}   # подпись альбома стоит у одного его кадра — она относится ко всем
     for m in ms:
         if m.get("grouped_id") and (m.get("text") or "").strip(): album.setdefault(m["grouped_id"], m["text"])
-    text_of = lambda m: (m.get("text") or "").strip() or album.get(m.get("grouped_id"), "")
+    own = visits.get("chronicle_caps") or {}   # слово основателя к кадру без подписи
+    text_of = lambda m: own.get(str(m["id"])) or (m.get("text") or "").strip() or album.get(m.get("grouped_id"), "")
     igt = json.loads((ROOT / "docs" / "data" / "dhama" / "instagram-mahabhava.json").read_text(encoding="utf-8"))["posts"]
     igt = {p["shortcode"]: p.get("caption") or "" for p in igt}
     items = []
