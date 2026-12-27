@@ -3379,13 +3379,45 @@ export interface MatchResult {
   coverage: number; // 0..1
 }
 
+/* 27.12.2026: подбор считал каждое слово кладовой обязательным. С рисом и мунг-далом кичри выходил «18%» —
+ * не хватало картофеля, моркови, горошка И цветной капусты, хотя в рецепте «овощи по желанию»; сладкий рис
+ * требовал «Басмати» при отмеченном «Рис», лимонад — лимон И лайм, сахар И гур. Теперь взаимозаменяемое —
+ * одна позиция: любой рис, лимон или лайм, сахар или гур, гхи или сливочное масло; «овощи» и «фрукты»
+ * в составе закрываются любым овощем или фруктом из кладовой. */
+const ALT_GROUPS: string[][] = [["rice", "basmati"], ["lemon", "lime"], ["sugar", "jaggery"], ["ghee", "butter"]];
+const VEG_KEYS = new Set(["potato", "cauliflower", "peas", "spinach", "carrot", "cabbage", "eggplant", "okra", "bellpepper"]);
+const FRUIT_KEYS = new Set(["banana", "mango", "apple"]);
+const ALT_LABEL: Record<string, string> = { rice: "Рис", lemon: "Лимон или лайм", sugar: "Сахар или гур", ghee: "Гхи" };
+
+function pantrySlots(r: Recipe): { keys: string[]; label?: string }[] {
+  const items = r.ingredients.map((i) => i.item.toLowerCase());
+  const anyVeg = items.some((t) => /(^|\s)овощи/.test(t));
+  const anyFruit = items.some((t) => /(^|\s)фрукты/.test(t)) || r.slug === "fruit-offering";
+  const slots: { keys: string[]; label?: string }[] = [];
+  const used = new Set<string>();
+  const take = (keys: string[], label?: string) => { keys.forEach((k) => used.add(k)); slots.push({ keys, label }); };
+  for (const k of r.pantry) {
+    if (used.has(k)) continue;
+    if (anyVeg && VEG_KEYS.has(k)) { take([...VEG_KEYS], "Овощи"); continue; }
+    if (anyFruit && FRUIT_KEYS.has(k)) { take([...FRUIT_KEYS], "Фрукты"); continue; }
+    const g = ALT_GROUPS.find((x) => x.includes(k));
+    if (g) { take(g, ALT_LABEL[g[0]]); continue; }
+    take([k]);
+  }
+  return slots;
+}
+
 export function matchByPantry(selectedKeys: string[]): MatchResult[] {
   const sel = new Set(selectedKeys);
   if (sel.size === 0) return [];
   const results: MatchResult[] = _recipes.map((r) => {
-    const have = r.pantry.filter((k) => sel.has(k));
-    const missing = r.pantry.filter((k) => !sel.has(k));
-    return { recipe: r, have, missing, coverage: r.pantry.length ? have.length / r.pantry.length : 0 };
+    const slots = pantrySlots(r);
+    const have: string[] = []; const missing: string[] = [];
+    for (const sl of slots) {
+      const hit = sl.keys.find((k) => sel.has(k));
+      if (hit) have.push(hit); else missing.push(sl.label ?? sl.keys[0]);
+    }
+    return { recipe: r, have, missing, coverage: slots.length ? have.length / slots.length : 0 };
   })
     .filter((m) => m.have.length > 0)
     .sort((a, b) => {
