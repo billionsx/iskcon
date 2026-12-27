@@ -5,6 +5,12 @@ name: dhama-media-audit (ревизия медиа презентации)
 
 on:
   workflow_dispatch:
+    inputs:
+      what:
+        description: "audit — ревизия, trim — убрать поля у снимков"
+        default: audit
+        type: choice
+        options: [audit, trim]
 
 permissions:
   contents: write
@@ -27,7 +33,7 @@ jobs:
           D1_DATABASE_ID: 6226aded-dd03-4e74-977f-9cd0b509e73d
           PYTHONUNBUFFERED: "1"
           OUT: /tmp/audit
-        run: python tools/dhama/media_audit.py
+        run: python tools/dhama/media_${{ inputs.what || 'audit' }}.py
       - name: Во временную ветку
         run: |
           git checkout --orphan media-audit-tmp && git rm -rfq . && cp /tmp/audit/* . && git add -A
