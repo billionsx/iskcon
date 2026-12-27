@@ -1605,6 +1605,7 @@ const RESERVED: readonly string[] = [
         return;
       }
       if (parts[2] === "restaurants" && cslug) { try { sessionStorage.setItem("open-place", cslug); } catch { /* noop */ } }
+      if (parts[2] === "documents" && cslug) { try { sessionStorage.setItem("open-doc", cslug); } catch { /* noop */ } }
       setTab("iskcon"); return;
     }
 

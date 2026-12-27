@@ -14,7 +14,7 @@
  * полную карточку места ВНУТРИ приложения (шит с контактами и маршрутом);
  * наружу ведут только действия (позвонить / написать / сайт / маршрут).
  */
-import { pushUrl } from "./nav";
+import { pushUrl, replaceUrl } from "./nav";
 import { CardActionBtns, favMetaFromCtx, useCardActions } from "./cardActions";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SectionSubTabs } from "./SectionSubTabs";
@@ -230,7 +230,13 @@ export function HomePlaces({ kind, stickyTop, flash, openSig }: { kind: "centre"
   const [q, setQ] = useState("");
   const [cont, setCont] = useState("all");
   const [ctry, setCtry] = useState("all");
-  const [open, setOpen] = useState<PlaceItem | null>(null);
+  const [open, setOpenRaw] = useState<PlaceItem | null>(null);
+  // 27.12.2026: лист центра или ресторана получает свой адрес — /iskcon/centers|restaurants/<id>; закрытие возвращает каталог.
+  const setOpen = (p: PlaceItem | null) => {
+    setOpenRaw(p);
+    const base = kind === "restaurant" ? "/iskcon/restaurants" : "/iskcon/centers";
+    replaceUrl(p ? base + "/" + encodeURIComponent(p.id) : base);
+  };
   const [loadingMore, setLoadingMore] = useState(false);
   const t2Ref = useRef<HTMLElement | null>(null);
   const [t2H, setT2H] = useState(44);

@@ -6,6 +6,7 @@
  *   · Ссылки ИСККОН — официальные ресурсы общества по группам.
  * Все ссылки — на официальные источники (gbc.iskcon.org, iskcon.org, vedabase…).
  */
+import { replaceUrl } from "./nav";
 import { CardActionBtns, favMetaFromCtx, useCardActions } from "./cardActions";
 import { plural } from "./ui/primitives";
 import { useEffect, useMemo, useState } from "react";
@@ -123,7 +124,13 @@ export function HomeDocuments({ stickyTop, flash, openSig }: { stickyTop: number
   const [type, setType] = useState<"all" | DocType>("all");
   const [docs, setDocs] = useState<IskconDoc[] | null>(null);
   const [failed, setFailed] = useState(false);
-  const [open, setOpen] = useState<IskconDoc | null>(null);
+  const [open, setOpenRaw] = useState<IskconDoc | null>(null);
+  /* 27.12.2026: у открытого документа не было своего адреса — им нельзя было поделиться. Лист ставит адрес
+   * /iskcon/documents/<id> и возвращает прежний при закрытии; прямая ссылка открывает тот же лист. */
+  const setOpen = (d: IskconDoc | null) => {
+    setOpenRaw(d);
+    replaceUrl(d ? "/iskcon/documents/" + encodeURIComponent(d.id) : "/iskcon/documents");
+  };
 
   useEffect(() => {
     let alive = true;
