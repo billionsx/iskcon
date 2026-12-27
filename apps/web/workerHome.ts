@@ -18,6 +18,7 @@ import { catRu, enCountriesFor, ruCountry, CONTINENT_ORDER, type PlaceItem } fro
 export interface HomeEnv {
   DB: D1Database;
   ASSETS: { fetch: (req: Request) => Promise<Response> };
+  MEDIA?: R2Bucket;
 }
 
 const jh = { "Content-Type": "application/json; charset=utf-8" };
@@ -370,7 +371,21 @@ function parseTgBlock(b: string): TgPost | null {
      иначе оригинал (всё равно надёжно);
    • кэшируется на крае Cloudflare (повторные загрузки мгновенные). */
 const IMG_HOSTS = /(^|\.)(iskconvrindavan\.com|mayapur\.com|iskconchowpatty\.com|archive\.org|telesco\.pe|cdn-telegram\.org|telegram-cdn\.org|iskconnews\.org|iskcon\.org|dandavats\.com|wp\.com|gravatar\.com|ytimg\.com|ggpht\.com)$/i;
-async function imgProxy(url: URL): Promise<Response> {
+/* Копия кадра в своём хранилище: храм со временем снимает альбомы у себя (ответ 404), и пост
+   даршана оставался чёрным. Копии кладёт tools/library/darshan_mirror.py под ключ
+   darshan/<sha1 адреса>.jpg; сюда приходим, только когда источник кадр не отдал. */
+async function imgMirror(env: HomeEnv, raw: string): Promise<Response | null> {
+  if (!env.MEDIA) return null;
+  try {
+    const d = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(raw));
+    const hex = [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    const obj = await env.MEDIA.get(`darshan/${hex}.jpg`);
+    if (!obj) return null;
+    return new Response(obj.body, { status: 200, headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=86400, immutable", "x-content-type-options": "nosniff", "X-Robots-Tag": "noindex", "x-img-from": "mirror" } });
+  } catch { return null; }
+}
+
+async function imgProxy(url: URL, env: HomeEnv): Promise<Response> {
   const raw = url.searchParams.get("u") || "";
   let target: URL;
   try { target = new URL(raw); } catch { return new Response("bad url", { status: 400 }); }
@@ -385,9 +400,9 @@ async function imgProxy(url: URL): Promise<Response> {
   } catch {
     try {
       r = await fetch(target.toString(), { headers: hdr, cf: { cacheEverything: true, cacheTtl: 86400 } } as RequestInit);
-    } catch { return new Response("proxy error", { status: 502 }); }
+    } catch { return (await imgMirror(env, raw)) ?? new Response("proxy error", { status: 502 }); }
   }
-  if (!r.ok) return new Response(`upstream ${r.status}`, { status: 502 });
+  if (!r.ok) return (await imgMirror(env, raw)) ?? new Response(`upstream ${r.status}`, { status: 502 });
   const ct = r.headers.get("content-type") || "image/jpeg";
   return new Response(r.body, { status: 200, headers: { "content-type": ct, "cache-control": "public, max-age=86400, immutable", "x-content-type-options": "nosniff", "X-Robots-Tag": "noindex", "Server-Timing": `img;dur=${Date.now() - t0}`, "Timing-Allow-Origin": "*" } });
 }
@@ -681,7 +696,7 @@ export async function homeApi(request: Request, env: HomeEnv): Promise<Response 
   if (p === "/api/documents") return documentsList(env, url);
   if (p === "/api/news") return newsList(env, url);
   if (p === "/api/media") return mediaList(env, url);
-  if (p === "/api/img") return imgProxy(url);
+  if (p === "/api/img") return imgProxy(url, env);
   const tg = p.match(/^\/api\/tg\/([a-z0-9_]+)$/i);
   if (tg) {
     const one = url.searchParams.get("post");
