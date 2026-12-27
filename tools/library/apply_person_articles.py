@@ -30,3 +30,18 @@ for eid, sec in arts.items():
         vm.d1("UPDATE entity_profiles SET longform = ?2, updated_at = datetime('now') WHERE entity_id = ?1",
               (eid, json.dumps(new, ensure_ascii=False, separators=(",", ":"))))
 print(f"::notice::карточек личностей дополнено: {done} из {len(arts)}" + (" (пробный прогон)" if DRY else ""))
+
+# свой раздел снимается там, где карточки в списке больше нет (у неё уже есть «В „Шримад-Бхагаватам“» и т. п. —
+# тот же стих дважды на одной странице не нужен)
+for r in vm.d1("SELECT p.entity_id AS id, p.longform FROM entity_profiles p JOIN entities e ON e.id = p.entity_id "
+               "WHERE e.type = 'personality' AND instr(p.longform, ?1) > 0", (H,)):
+    if r["id"] in arts: continue
+    try: own = json.loads(r["longform"])
+    except ValueError: continue
+    if not isinstance(own, list): continue
+    new = [x for x in own if not (isinstance(x, dict) and x.get("h") == H)]
+    if len(new) == len(own): continue
+    print(f"{r['id']}: повтор снят", flush=True)
+    if not DRY:
+        vm.d1("UPDATE entity_profiles SET longform = ?2, updated_at = datetime('now') WHERE entity_id = ?1",
+              (r["id"], json.dumps(new, ensure_ascii=False, separators=(",", ":")) if new else ""))
