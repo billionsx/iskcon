@@ -819,8 +819,13 @@ export function setDhamaData(dhamas: Dhama[]): void {
 export function subscribeDhamas(cb: () => void): () => void { _subs.add(cb); return () => { _subs.delete(cb); }; }
 export function dhamaDataVersion(): number { return _version; }
 
+/* Адрес дхамы набирают и по-санскритски: /dhama/vrindavana, /dhama/navadvipa-dhama, /dhama/puri —
+ * раньше такой адрес молча открывал общий список. */
+const DHAMA_ALIAS: Record<string, string> = { vrindavana: "vrindavan", vraja: "vrindavan", vraj: "vrindavan", braj: "vrindavan",
+  navadwip: "navadvipa", navadvip: "navadvipa", mayapur: "navadvipa", "navadvipa-dhama": "navadvipa",
+  puri: "nilachala", "jagannatha-puri": "nilachala", nilacala: "nilachala" };
 export function getDhama(id: string): Dhama | undefined {
-  return _byId[id];
+  return _byId[id] ?? _byId[DHAMA_ALIAS[String(id || "").toLowerCase()] ?? ""];
 }
 
 export function getTirtha(dhamaId: string, tirthaId: string): Tirtha | undefined {

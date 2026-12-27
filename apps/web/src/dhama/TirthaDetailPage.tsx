@@ -282,7 +282,7 @@ export default function TirthaDetailPage({ dhama: dhamaProp, tirthaId, onBack, o
 
       {toast && <div style={{ position: "fixed", left: "50%", bottom: "calc(40px + env(safe-area-inset-bottom,0px))", transform: "translateX(-50%)", zIndex: 90, padding: "11px 18px", borderRadius: "var(--radius-pill)", maxWidth: "86vw", textAlign: "center", background: "var(--color-label)", color: "var(--color-bg)", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: "var(--weight-medium)", boxShadow: "var(--shadow-card)" }}>{toast}</div>}
       {qr && typeof window !== "undefined" && (
-        <QrSheet url={`${window.location.origin}/dhama/${dhama.id}/${t.id}`} data={{ kind: "card", title: t.name, subtitle: [dhama.name, clusterTitle].filter(Boolean).join(" · ") }} onClose={() => setQr(false)} />
+        <QrSheet url={`${window.location.origin}/dhama/${dhama.id}/${t.id}`} data={{ kind: "card", title: t.name, subtitle: [dhama.name, clusterTitle].filter((x, i, all) => Boolean(x) && all.indexOf(x) === i).join(" · ") }} onClose={() => setQr(false)} />
       )}
       <BookMenuSheet open={menuOpen} onClose={() => setMenuOpen(false)} onSelect={(id) => onMenu(id)} anchorRef={moreRef} variant="center" centerCanManage={false} centerHasMaps />
     </div>

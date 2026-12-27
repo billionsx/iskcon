@@ -36,7 +36,7 @@ export function TirthaHeroCard({ dhamaId, tirtha, accent, dhamaName, clusterTitl
   const moreRef = useRef<HTMLSpanElement>(null);
   const t = tirtha;
   const mapsHref = tirthaMapsHref(t);
-  const place = [dhamaName, clusterTitle].filter(Boolean).join(" · ");
+  const place = [dhamaName, clusterTitle].filter((x, i, all) => Boolean(x) && all.indexOf(x) === i).join(" · ");
   const { on: favorited, toggle: toggleFav } = useFavorite(`tirtha:${t.id}`, { t: t.name, s: t.iast || KIND_RU[t.kind], h: `/dhama/${dhamaId}/${t.id}` });
 
   return (
