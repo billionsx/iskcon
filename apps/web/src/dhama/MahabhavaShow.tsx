@@ -464,7 +464,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         break;
       case "rail": out.push(<section key={i} className={cls} style={tight ? { paddingTop: 0 } : undefined}><Rail images={s.images} caps={s.caps} eyebrow={s.eyebrow} /></section>); break;
       case "youtube": out.push(<section key={i} className="mds-scene"><Film id={s.id} /></section>); break;
-      case "roster": out.push(<section key={i} className="mds-scene mds-tight"><Roster groups={s.groups} onOpen={onOpen} /></section>); break;
+      case "roster": out.push(<section key={i} className={"mds-scene" + (scenes[i - 1]?.t === "quote" ? "" : " mds-tight")}><Roster groups={s.groups} onOpen={onOpen} /></section>); break;
       case "figure": out.push(<section key={i} className={cls} style={tight ? { paddingTop: 0 } : undefined}><figure className="mds-figure mds-reveal"><img src={s.src} alt={s.cap ?? ""} loading="lazy" decoding="async" />{s.cap && <figcaption>{typo(s.cap)}</figcaption>}</figure></section>); break;
       case "text": out.push(<section key={i} className={cls}><div className="mds-col mds-reveal">{s.paras.map((p, k) => <p key={k} className="mds-text">{typo(p)}</p>)}</div></section>); break;
       case "mile": out.push(<section key={i} className={cls}><div className="mds-col mds-mile mds-reveal" style={{ maxWidth: 1024 }}><b className="mds-gold">{s.year}</b>{(() => {
