@@ -774,7 +774,7 @@ export async function centersApi(request: Request, env: DB, url: URL): Promise<R
           .bind(String(center.id).slice(4)).first<{ address: string | null; address_ru: string | null; country: string | null }>().catch(() => null);
         const CYR = ["russia", "ukraine", "belarus", "kazakhstan", "kyrgyzstan", "uzbekistan", "tajikistan", "moldova", "armenia", "georgia",
           "azerbaijan", "latvia", "lithuania", "estonia", "bulgaria", "serbia", "mongolia", "north macedonia"];
-        const orig = String(pl?.address ?? "").trim().replace(/^"+|"+$/g, "").trim();
+        const orig = String(pl?.address ?? "").trim().replace(/^"+|"+$/g, "").replace(/"\s*,\s*"/g, "; ").replace(/\u200b/g, "").trim();
         if (pl && orig && !CYR.includes(String(pl.country ?? "").toLowerCase()) && (center.address ?? "") === (pl.address_ru ?? "")) center.address = orig;
       }
       const [programs, deities, events] = await Promise.all([

@@ -40,7 +40,7 @@ interface RawPlace {
 const CYR_COUNTRIES = new Set(["russia", "ukraine", "belarus", "kazakhstan", "kyrgyzstan", "uzbekistan", "tajikistan", "moldova",
   "armenia", "georgia", "azerbaijan", "latvia", "lithuania", "estonia", "bulgaria", "serbia", "mongolia", "north macedonia"]);
 function shownAddress(r: RawPlace): string {
-  const orig = String(r.address || "").trim().replace(/^"+|"+$/g, "").trim();
+  const orig = String(r.address || "").trim().replace(/^"+|"+$/g, "").replace(/"\s*,\s*"/g, "; ").replace(/\u200b/g, "").trim();
   if (orig && !CYR_COUNTRIES.has(String(r.country || "").toLowerCase())) return orig;
   return r.address_ru || r.address || "";
 }
