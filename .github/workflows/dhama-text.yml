@@ -5,10 +5,11 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     timeout-minutes: 9
+    container: mcr.microsoft.com/playwright:v1.57.0-noble   # движок Safari уже внутри
     strategy: { fail-fast: false, matrix: { size: ["390 664", "375 553", "430 740"], part: [0, 1, 2] } }
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && (npm i playwright@1.57.0 2>&1 | tail -3) && (npx playwright install --with-deps webkit 2>&1 | tail -4) && cp "$GITHUB_WORKSPACE/tools/dhama/text_probe.mjs" . && timeout 280 node text_probe.mjs https://mahabhava.com/ ${{ matrix.size }} ${{ matrix.part }} 3
+      - run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && (npm i playwright@1.57.0 2>&1 | tail -3) && cp "$GITHUB_WORKSPACE/tools/dhama/text_probe.mjs" . && timeout 280 node text_probe.mjs https://mahabhava.com/ ${{ matrix.size }} ${{ matrix.part }} 3
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "shots-${{ strategy.job-index }}", path: /tmp/pw/shots, retention-days: 3, if-no-files-found: ignore }
