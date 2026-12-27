@@ -17,6 +17,7 @@
  * Данные — с воркера /api/tg/iskcone (парсинг t.me/s, кеш 5 мин), бесконечная лента.
  */
 import { useEffect, useRef, useState } from "react";
+import { plural } from "./ui/primitives";
 import { ORIGIN } from "./routes";
 import { api } from "./api";
 import { CardActionBtns } from "./cardActions";
@@ -482,7 +483,7 @@ export function FeedPost({ p, open, onToggle, onDonate, flash }: {
         {p.link && <TgLinkCard l={p.link} />}
         {(p.date || p.views) && (
           <div style={{ marginTop: 8, fontFamily: "var(--font-text)", fontSize: "var(--text-caption)", fontWeight: 400, lineHeight: 1.3, color: "var(--color-label-3)" }}>
-            {fmtDate(p.date)}{p.date && p.views ? " · " : ""}{p.views ? `${p.views} просмотров` : ""}
+            {fmtDate(p.date)}{p.date && p.views ? " · " : ""}{p.views ? `${p.views} ${plural(Number(p.views) || 0, "просмотр", "просмотра", "просмотров")}` : ""}
           </div>
         )}
       </div>

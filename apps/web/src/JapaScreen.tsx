@@ -18,6 +18,7 @@
  * пользователя — кросс-устройство и сводка кабинета. Никогда не блокирует UX.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { plural } from "./ui/primitives";
 import { SCRIPTURE_VOICE } from "./ui/voice";
 import { recordJapa, type JapaRoundDTO } from "./account/track";
 
@@ -471,7 +472,7 @@ export default function JapaScreen({ onBack }: { onBack: () => void }) {
               <div style={{ marginTop: 18, padding: 14, borderRadius: 16, background: FILL }}>
                 <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between" }}>
                   <span style={{ fontFamily: FT, fontSize: "var(--text-footnote)", fontWeight: 600, color: L2 }}>Цель сегодня</span>
-                  <span style={{ fontFamily: FD, fontSize: "var(--text-subhead)", fontWeight: 800, color: roundsToday >= st.goal ? GREEN : L1 }}>{roundsToday} / {st.goal} кругов</span>
+                  <span style={{ fontFamily: FD, fontSize: "var(--text-subhead)", fontWeight: 800, color: roundsToday >= st.goal ? GREEN : L1 }}>{roundsToday} / {st.goal} {plural(st.goal, "круг", "круга", "кругов")}</span>
                 </div>
                 <div style={{ marginTop: 9, height: 9, borderRadius: 999, background: "color-mix(in srgb, var(--color-label) 9%, transparent)", overflow: "hidden" }}>
                   <div style={{ width: `${goalPct * 100}%`, height: "100%", borderRadius: 999, background: roundsToday >= st.goal ? GREEN : GOLD, transition: "width .35s var(--ease-ios)" }} />

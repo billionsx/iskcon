@@ -7,6 +7,7 @@
  * Все ссылки — на официальные источники (gbc.iskcon.org, iskcon.org, vedabase…).
  */
 import { CardActionBtns, favMetaFromCtx, useCardActions } from "./cardActions";
+import { plural } from "./ui/primitives";
 import { useEffect, useMemo, useState } from "react";
 import { SectionSubTabs } from "./SectionSubTabs";
 import { HomeSheet } from "./HomeSheet";
@@ -176,7 +177,7 @@ export function HomeDocuments({ stickyTop, flash, openSig }: { stickyTop: number
           <div style={{ padding: "26px 8px", textAlign: "center", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", color: "var(--color-label-3)" }}>Не удалось загрузить документы. Проверьте связь и обновите страницу.</div>
         ) : (
           <>
-            <div style={{ margin: "0 2px 10px", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", color: "var(--color-label-3)" }}>{filtered.length} документов</div>
+            <div style={{ margin: "0 2px 10px", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", color: "var(--color-label-3)" }}>{filtered.length} {plural(filtered.length, "документ", "документа", "документов")}</div>
             {filtered.length === 0 ? (
               <div style={{ padding: "26px 8px", textAlign: "center", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", color: "var(--color-label-3)" }}>Ничего не найдено.</div>
             ) : (
