@@ -391,8 +391,30 @@ export function trackIndex(id: string): number {
 }
 
 /** Подменить каталог данными из D1 (вызывает kirtansHydrate). */
+/* 27.12.2026: записи канала пришли со своими исполнителями — «Шрила Прабхупада · Киртания», «Аиндра Дас» —
+ * рядом с записями реестра, где у тех же людей настоящая подпись («Ачарья-основатель ИСККОН»). Подпись берём
+ * у тёзки из реестра; «дас/даси» в духовном имени пишется со строчной; подпись «Киртания» в списке киртания
+ * ничего не сообщает — такую оставляем как есть в данных, а экран её не показывает (см. plainRole). */
+function tidyArtists(list: KirtanArtist[]): KirtanArtist[] {
+  const fixName = (n: string) => String(n || "").replace(/ Дас(и?)(?=$|[\s,·])/g, (_m, i) => " дас" + i);
+  const best = new Map<string, string>();
+  for (const a of list) {
+    const k = fixName(a.name).toLowerCase();
+    if (a.role && a.role !== "Киртания" && !best.has(k)) best.set(k, a.role);
+  }
+  return list.map((a) => {
+    const name = fixName(a.name);
+    const role = a.role === "Киртания" || !a.role ? (best.get(name.toLowerCase()) ?? a.role) : a.role;
+    return name === a.name && role === a.role ? a : { ...a, name, role };
+  });
+}
+/** Подпись, которая что-то сообщает: «Киртания» в списке киртания — пустое слово. */
+export function plainRole(role: string | undefined): string {
+  return role && role !== "Киртания" ? role : "";
+}
+
 export function setKirtanData(artists: KirtanArtist[], albums: KirtanAlbum[], tracks?: KirtanTrack[]): void {
-  if (Array.isArray(artists) && artists.length) _artists = artists;
+  if (Array.isArray(artists) && artists.length) _artists = tidyArtists(artists);
   if (Array.isArray(albums) && albums.length) _albums = albums;
   if (Array.isArray(tracks)) _tracks = tracks;
   _version++;

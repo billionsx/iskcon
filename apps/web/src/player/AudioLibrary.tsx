@@ -526,10 +526,12 @@ function VoiceRow({ voice, onClick, last }: { voice: LibVoice; onClick: () => vo
             overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
             {voice.name}
           </span>
-          <span style={{ display: "block", marginTop: 2, fontSize: "var(--text-subhead)",
-            color: INK2, lineHeight: 1.3, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-            {voice.role}
-          </span>
+          {voice.role ? (
+            <span style={{ display: "block", marginTop: 2, fontSize: "var(--text-subhead)",
+              color: INK2, lineHeight: 1.3, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+              {voice.role}
+            </span>
+          ) : null}
         </span>
         <span style={{ flexShrink: 0, textAlign: "right" }}>
           <span style={{ display: "block", fontSize: "var(--text-subhead)", color: "var(--color-label)",

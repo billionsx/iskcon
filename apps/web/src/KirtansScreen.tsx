@@ -16,7 +16,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePlayer, kirtanTrackKey } from "./player/store";
 import { AudioLibrary, type LibDomain, type LibView } from "./player/AudioLibrary";
-import { kirtanTracks, artistBySlug, kirtanArtists, type KirtanArtist } from "./kirtans";
+import { kirtanTracks, artistBySlug, kirtanArtists, plainRole, type KirtanArtist } from "./kirtans";
 import { useKirtans } from "./kirtansHydrate";
 import { pushUrl, replaceUrl, subscribeNav } from "./nav";
 import { COVER_FALLBACK } from "./ui/CoverFallback";
@@ -123,7 +123,7 @@ export default function KirtansScreen({ onOpenArtist, onOpenBhajan, onOpenCatalo
       voicesTitle: "Киртания", voiceOne: "Исполнитель", homeLabel: "Киртаны",
       itemsTitle: "Записи",
       voices: artists.map((a) => ({
-        slug: a.slug, name: a.name, role: a.role, mono: a.mono, accent: a.accent,
+        slug: a.slug, name: a.name, role: plainRole(a.role), mono: a.mono, accent: a.accent,
         count: items.filter((x) => x.voiceSlug === a.slug).length,
         seconds: items.reduce((s, x) => (x.voiceSlug === a.slug ? s + x.seconds : s), 0),
       })).filter((v) => v.count > 0),
