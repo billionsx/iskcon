@@ -61,7 +61,7 @@ let foliage: Leaf[] | null = null;
 function leafage() {
   if (foliage) return foliage;
   const rnd = seeded(163); foliage = [];
-  for (let y = 0.045, i = 0; y < 5; y += 0.03 + rnd() * 0.016, i++) foliage.push({ y, side: i % 2 ? 1 : -1, size: 0.7 + rnd() * 0.55, tilt: rnd() - 0.5, tone: rnd(), twin: rnd() });
+  for (let y = 0.045, i = 0; y < 5; y += 0.025 + rnd() * 0.013, i++) foliage.push({ y, side: i % 2 ? 1 : -1, size: 0.7 + rnd() * 0.55, tilt: rnd() - 0.5, tone: rnd(), twin: rnd() });
   return foliage;
 }
 const spark = (g: CanvasRenderingContext2D, x: number, y: number, r: number, a: number) => { if (a <= 0.01 || r <= 0) return; g.globalAlpha = a > 1 ? 1 : a; g.drawImage(glow(), x - r, y - r, r * 2, r * 2); };
@@ -72,7 +72,7 @@ const drawPath: Draw = (g, w, h, p, t) => {
   const flood = still ? 0 : smooth((q - LIGHT + 0.8) / 0.8); const tip = reach(q);
   const u = Math.min(h, w * 1.9); const ox = wide ? w * 0.27 : w / 2; const signs = wide ? 0 : smooth((q - 6.7) / 0.5) * (1 - smooth((q - 7.9) / 0.5));   // девять признаков бхавы занимают пол-экрана: лиана уступает им место
   const top = h * (wide ? 0.3 : 0.27 - 0.045 * signs) + (wide ? h * 0.2 : h * 0.09) * (1 - smooth((q - 2) / 2.2));
-  const foot = wide ? h * 1.1 : h * (0.66 - 0.2 * signs);   // ниже — слова
+  const foot = wide ? h * 1.1 : h * (0.62 - 0.16 * signs);   // ниже — слова
   const A = Math.min(u * 0.1, w * 0.2); const Y = (y: number) => top + (tip - y) * u;
   const bend = (y: number) => { const k = clamp(y / 0.35); return ox + A * k * (0.62 * Math.sin(y * 6.2) + 0.5 * Math.sin(y * 2.7 + 0.8)) + Math.sin(t * 0.45 + y * 3) * u * 0.004; };
   const low = Math.max(0, tip - (foot - top) / u - 0.1);
@@ -100,7 +100,7 @@ const drawPath: Draw = (g, w, h, p, t) => {
     for (let i = 0; i < 9; i++) {
       const side = i % 2 ? 1 : -1; const x0 = ox + side * u * (0.045 + 0.021 * i + rnd() * 0.015); const len = u * (0.09 + rnd() * 0.1) * smooth((q - 1.9 - i * 0.04) / 0.9); const lean = side * (0.15 + rnd() * 0.45) + fall * side * 1.2 + Math.sin(t * 0.7 + i * 1.9) * 0.03; const y0 = Y(0) + u * 0.012 + fall * u * 0.03; if (len < 3) continue;
       const pts: number[] = []; for (let j = 0; j <= 12; j++) { const k = j / 12; const an = lean * k * 1.5; pts.push(x0 + Math.sin(an) * len * k, y0 - Math.cos(an) * len * k); }
-      shoot(g, pts, (j, n) => u * 0.0052 * (1 - 0.72 * (j / n)), ["rgb(52,44,30)", "rgb(98,86,58)", "rgb(146,132,94)"], weed);
+      shoot(g, pts, (j, n) => u * 0.0056 * (1 - 0.72 * (j / n)) * smooth((j + 0.8) / 4), ["rgb(52,44,30)", "rgb(98,86,58)", "rgb(146,132,94)"], weed);
       for (let j = 3; j <= 12; j += 3) { const sd = (j / 3) % 2 ? 1 : -1; const an = lean * (j / 12) * 1.5 - Math.PI / 2 + (j === 12 ? 0 : sd * (0.85 + 0.5 * fall)); sprig(g, "dry", pts[j * 2], pts[j * 2 + 1], len * (0.42 - j * 0.014), an + Math.sin(t * 0.9 + i + j) * 0.05, weed, 0.9 - 0.35 * fall); }
     }
   }
@@ -139,7 +139,7 @@ const drawPath: Draw = (g, w, h, p, t) => {
   const bloom = (y: number, from: number) => smooth((q - from - (y * 7 % 1) * 0.35) / 0.7);
   const F = leafage().filter((f) => tip - f.y > 0 && f.y >= low); const base = u * 0.082;
   const leaf = (f: Leaf, i: number) => {
-    const d = tip - f.y; const k = smooth(d / 0.3); if (k <= 0.01) return; const x = bend(f.y), y = Y(f.y); const L = base * f.size * (0.12 + 0.88 * k);
+    const d = tip - f.y; const k = smooth(d / 0.24); if (k <= 0.01) return; const x = bend(f.y), y = Y(f.y); const L = base * f.size * (0.12 + 0.88 * k);
     const sw = Math.sin(t * 0.62 + i * 1.3) * 0.045 + Math.sin(t * 0.27 + i) * 0.03; const a = -Math.PI / 2 + f.side * (0.42 + (0.78 + f.tilt * 0.55) * k) + sw; const px = x + Math.cos(a - f.side * 0.3) * L * 0.2, py = y + Math.sin(a - f.side * 0.3) * L * 0.2;
     if (L > 8) shoot(g, [x, y, (x + px) / 2 - f.side * L * 0.012, (y + py) / 2 - L * 0.02, px, py], () => Math.max(1, L * 0.042), ["rgb(62,70,38)", "rgb(122,130,78)", "rgb(178,182,126)"]);
     const open = (0.22 + 0.78 * k) * (0.86 + 0.14 * Math.sin(f.twin * 9 + t * 0.4)) * f.side; const fresh = 1 - smooth((d - 0.16) / 0.3); const at = a + f.side * 0.16 * k;
@@ -159,7 +159,7 @@ const drawPath: Draw = (g, w, h, p, t) => {
         sprig(g, "bud", x - f.side * u * 0.008, y - u * 0.012, S * 0.36 * smooth(b / 0.7), -Math.PI / 2 - f.side * 0.35 + sw, b, 0.9);
       }
     }
-    if (id % 5 === 2 && q > 7.8) {   // плод премы: чем дальше ступень, тем он спелее
+    if (id % 7 < 2 && q > 7.8) {   // плод премы: чем дальше ступень, тем он спелее
       const b = bloom(f.y, 7.8) * clamp(d / 0.12); if (b > 0.01) {
         const ripe = smooth((q - 8.4) / 5); const S = u * (0.036 + 0.02 * ripe) * b, fx = x + f.side * u * 0.045 + Math.sin(t * 0.7 + i) * u * 0.002, fy = y + u * 0.042;
         g.globalCompositeOperation = "lighter"; spark(g, fx, fy, S * (1 + 0.7 * ripe), b * (0.14 + 0.24 * ripe) * (1 - flood)); g.globalCompositeOperation = "source-over";
@@ -177,7 +177,7 @@ const drawPath: Draw = (g, w, h, p, t) => {
   const sy = Y(0); g.globalCompositeOperation = "lighter";
   if (sy < h + 40) {
     const beat = 1 + 0.07 * Math.pow(Math.max(0, Math.sin(t * 3.1)), 6); const s = u * 0.012 * (1 + 0.3 * smooth(q)) * beat; spark(g, ox, sy, s * 5.5, 0.9); g.globalCompositeOperation = "source-over";
-    g.globalAlpha = 1; g.fillStyle = "rgb(255,240,196)"; g.beginPath(); g.ellipse(ox, sy, s * 0.72, s, 0.3, 0, TAU); g.fill(); g.globalCompositeOperation = "lighter";
+    g.globalAlpha = 1 - 0.85 * smooth((tip - 0.03) / 0.25); g.fillStyle = "rgb(255,240,196)"; g.beginPath(); g.ellipse(ox, sy, s * 0.72, s, 0.3, 0, TAU); g.fill(); g.globalCompositeOperation = "lighter";
   }
   const rain = smooth((q - 1.7) / 0.5) * (1 - smooth((q - 5.4) / 1)) * (q > 3 ? 0.55 : 1);
   if (rain > 0.01) for (let i = 0; i < 26; i++) { const f = (t * (0.24 + (i % 5) * 0.03) + i * 0.137) % 1; const x = ox + Math.sin(i * 12.9) * u * 0.1 * (1 - f * 0.75); spark(g, x, sy - u * 0.42 * (1 - f), u * 0.0075, rain * Math.sin(f * Math.PI)); }
@@ -191,7 +191,8 @@ const drawPath: Draw = (g, w, h, p, t) => {
   g.globalCompositeOperation = "destination-over"; const cx = tip > 0.2 ? bend(tip) * (1 - flood) + (wide ? w * 0.42 : w / 2) * flood : ox; const cy = top + (h * 0.44 - top) * flood;
   const rays = smooth((q - 6.8) / 0.9) * (1 - flood);
   const far = Math.max(w, h); const R = far * (0.1 + 0.32 * smooth(q / 9) + 0.12 * smooth((q - 8) / 6) + 1.5 * flood); const a = 0.4 + 0.45 * smooth(q / 9);
-  if (rays > 0.01) { g.fillStyle = "rgb(255,222,140)"; for (let i = 0; i < 18; i++) { const an = (i / 18) * TAU + t * 0.03; const wd = 0.035 + 0.02 * Math.sin(i * 2.4 + t * 0.7); g.globalAlpha = rays * (0.05 + 0.03 * Math.sin(i * 1.9 + t * 0.9)); g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(an - wd) * R * 0.95, cy + Math.sin(an - wd) * R * 0.95); g.lineTo(cx + Math.cos(an + wd) * R * 0.95, cy + Math.sin(an + wd) * R * 0.95); g.fill(); } }
+  if (rays > 0.01) { const beam = g.createRadialGradient(cx, cy, 0, cx, cy, R * 0.95); beam.addColorStop(0, "rgba(255,226,152,1)"); beam.addColorStop(0.35, "rgba(255,214,128,0.55)"); beam.addColorStop(1, "rgba(255,206,110,0)"); g.fillStyle = beam;   // луч мягкий: тает к концу и к краям
+    for (let i = 0; i < 54; i++) { const an = (Math.floor(i / 3) / 18) * TAU + t * 0.03 + Math.sin(Math.floor(i / 3) * 5.1) * 0.06; const wd = (0.05 + 0.024 * Math.sin(Math.floor(i / 3) * 2.4 + t * 0.7)) * [1, 0.62, 0.28][i % 3]; g.globalAlpha = rays * (0.034 + 0.016 * Math.sin(Math.floor(i / 3) * 1.9 + t * 0.9)); g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(an - wd) * R * 0.95, cy + Math.sin(an - wd) * R * 0.95); g.lineTo(cx + Math.cos(an + wd) * R * 0.95, cy + Math.sin(an + wd) * R * 0.95); g.fill(); } }
   g.globalAlpha = 1; const f = g.createRadialGradient(cx, cy, 0, cx, cy, R); const al = (k: number) => (k * (a + (1 - a) * flood)).toFixed(3);
   f.addColorStop(0, `rgba(255,${Math.round(214 + 36 * flood)},${Math.round(122 + 108 * flood)},${al(0.62 + 0.38 * flood)})`); f.addColorStop(0.16, `rgba(244,190,84,${al(0.36 + 0.64 * flood)})`.replace("244,190,84", flood > 0.02 ? `${Math.round(244 + 11 * flood)},${Math.round(190 + 44 * flood)},${Math.round(84 + 92 * flood)}` : "244,190,84"));
   f.addColorStop(0.4, `rgba(${Math.round(190 + 54 * flood)},${Math.round(132 + 72 * flood)},${Math.round(34 + 66 * flood)},${al(0.13 + 0.87 * flood)})`); f.addColorStop(1, `rgba(${Math.round(120 + 90 * flood)},${Math.round(80 + 70 * flood)},${Math.round(14 + 30 * flood)},${al(flood)})`);

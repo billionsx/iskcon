@@ -85,6 +85,11 @@
 .mds-nav button { border: none; background: none; padding: 0; cursor: pointer; color: var(--mds-ink); font-family: var(--font-display); }
 .mds-nav-back { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -14px; }
 .mds-nav-name { min-height: 44px; margin-right: auto; font-size: 17px; font-weight: 600; letter-spacing: -0.018em; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity 0.3s var(--mds-ease); }
+.mds-nav-name .mds-nav-lotus { display: inline-block; width: 34px; height: 21px; margin-right: 9px; vertical-align: -3px; background: var(--color-gold); -webkit-mask: url(/iskcon.svg) center / contain no-repeat; mask: url(/iskcon.svg) center / contain no-repeat; }
+.mds-hero-logo { display: block; width: clamp(92px, 9.4vw, 136px); height: auto; margin: 0 auto; filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.55)); animation: mds-rise 1.1s 0.05s var(--mds-ease) both; }
+.mds-hero-name + .mds-eyebrow { margin-top: 10px; }
+.mds-sign { padding: 0 var(--mds-gutter) calc(var(--mds-gap) + env(safe-area-inset-bottom, 0px)); text-align: center; }
+.mds-sign img { display: block; width: clamp(190px, 22vw, 280px); height: auto; margin: 0 auto; }
 .mds-nav.lit .mds-nav-name { opacity: 1; visibility: visible; }
 .mds-burger { position: relative; width: 48px; height: 48px; margin-left: auto; border-radius: 50%; }
 .mds-burger i { position: absolute; left: 14px; width: 20px; height: 2px; border-radius: 1px; background: var(--mds-ink); transition: transform 0.42s var(--mds-ease), top 0.42s var(--mds-ease); }
@@ -242,7 +247,7 @@
 @media (prefers-reduced-motion: reduce) {
   .mds-reveal { opacity: 1; transform: none; filter: none; transition: none; }
   .mds-words span, .mds-path li { opacity: 1; }
-  .mds-hero-img { transform: none; animation: none; } .mds-hero h1, .mds-hero-slogan, .mds-hero-lead, .mds-hero .mds-eyebrow { animation: none; } .mds-cue { animation: none; }
+  .mds-hero-img { transform: none; animation: none; } .mds-hero-logo, .mds-hero h1, .mds-hero-slogan, .mds-hero-lead, .mds-hero .mds-eyebrow { animation: none; } .mds-cue { animation: none; }
 }
 
 /* фильм */

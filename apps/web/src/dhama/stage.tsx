@@ -240,7 +240,7 @@ export function Menu({ name, root, onBack }: { name: string; root: RefObject<HTM
     <header ref={box} className={"mds-nav" + (open ? " open" : "")}>
       <div className="mds-nav-bar">
         {onBack && <button type="button" className="mds-nav-back" aria-label="Назад" onClick={onBack}><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /></svg></button>}
-        <button type="button" className="mds-nav-name" onClick={() => go(null)} aria-label={`${name}: в начало`}>{name}</button>
+        <button type="button" className="mds-nav-name" onClick={() => go(null)} aria-label={`ISKCON ${name}: в начало`}><i className="mds-nav-lotus" aria-hidden />{name}</button>
         <button type="button" className="mds-burger" aria-expanded={open} aria-label={open ? "Закрыть меню" : "Меню"} onClick={() => (open ? setOpen(false) : show())}><i /><i /></button>
       </div>
       <nav className="mds-menu" aria-label="Главы" aria-hidden={!open}>

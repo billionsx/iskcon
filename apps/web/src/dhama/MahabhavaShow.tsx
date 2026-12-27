@@ -620,8 +620,9 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
           {hero && <Hero wide={hero} tall={HERO_TALL} />}
           <div className="mds-hero-veil" aria-hidden />
           <div className="mds-hero-copy">
-            <div className="mds-eyebrow">{extras.eyebrow || "Mahābhāva Dhāma"}</div>
+            <img className="mds-hero-logo" src="/iskcon-logo.svg" width={1091} height={924} alt="ISKCON" />
             <h1 className={extras.slogan ? "mds-hero-name" : undefined}>{name}</h1>
+            {extras.eyebrow && <div className="mds-eyebrow">{extras.eyebrow}</div>}
             {extras.slogan && <p className="mds-hero-slogan">{extras.slogan}</p>}
             {lead && <p className="mds-hero-lead">{typo(lead)}</p>}
           </div>
@@ -638,11 +639,11 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         </div></section>
         {cover && (
           <section className="mds-scene mds-outro">
-            <div className="mds-eyebrow mds-reveal">Mahābhāva Dhāma</div>
             <h2 className="mds-headline mds-reveal">Даршаны, книги, катха, киртаны и личности — в одном приложении.</h2>
             <button type="button" className="mds-cta mds-reveal" onClick={onBack}>Открыть приложение</button>
           </section>
         )}
+        <footer className="mds-sign mds-reveal"><img src="/iskcon-mahabhava-dhama.svg" width={1091} height={1076} loading="lazy" alt="ISKCON Mahābhāva Dhāma" /></footer>
       </main>
     </div>
   );
