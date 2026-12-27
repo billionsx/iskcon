@@ -3500,6 +3500,7 @@ export default {
       /* ЗКН-Ф023: игла одна на все запросы — нормализованный вид. Ранги считаются
        * не тремя разными шаблонами, а положением иглы: точно = / начало = 1 / внутри > 0. */
       const needle = normNeedle(q);
+      const needle0 = needle;
       const m = ftsMatch(q);
 
       // стих/глава → URL: id без префикса работы, точки → слэши (bg.4.9 → /book/bg/4/9).
@@ -3539,7 +3540,8 @@ export default {
        * но без свёртки «ядра» в ORDER BY, которая и роняла запрос. */
       type ERow = { id: string; type: string | null; name_ru: string | null; name_iast: string | null; best?: number | null };
       const coreOf = (n: string | null) => (n ?? "").replace(/^(Шри Шримати |Шри Шри |Шримати |Шрила |Господь |Шри )/, "").trim();
-      const runEntities = async (etype: string, lim: number): Promise<{ results: ERow[] }> => {
+      const runEntities = async (etype: string, lim: number, needleArg?: string): Promise<{ results: ERow[] }> => {
+        const needle = needleArg ?? needle0;
         const { results } = await env.DB.prepare(
           `SELECT e.id AS id, e.type AS type,
              (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='ru' AND n.kind='canonical' LIMIT 1) AS name_ru,
@@ -3572,7 +3574,29 @@ export default {
           WHERE (t.dhama_id || '/' || t.id) IN (SELECT id FROM search_index WHERE kind='tirtha' AND instr(nv, ?1) > 0)
           ORDER BY length(t.name) LIMIT 20`,
       ).bind(needle).all<{ id: string; dhama: string; name: string; iast: string | null }>().catch(() => ({ results: [] as { id: string; dhama: string; name: string; iast: string | null }[] }));
-      const [people, places, scriptures, tirthas] = await Promise.all([runEntities("personality", 30), runEntities("place", 20), runEntities("scripture", 12), tirthasP]);
+      const [people0, places, scriptures, tirthas] = await Promise.all([runEntities("personality", 30), runEntities("place", 20), runEntities("scripture", 12), tirthasP]);
+      /* 27.12.2026 · ОПЕЧАТКА В ИМЕНИ. «прабупада», «бхактвинода», «нитянанда» не находили никого: имя ищется
+       * точным вхождением. Если личностей нет — пробуем то же слово с одной поправкой: придыхание (бх, дх, тх…),
+       * пропущенная гласная или «ь», лишняя буква. Берём поправку, которой отвечает больше всего имён. */
+      let people = people0;
+      if (!people0.results.length && !places.results.length && needle.length >= 5 && needle.length <= 24) {
+        const vars = new Set<string>();
+        for (let i = 0; i <= needle.length; i++) {
+          const prev = needle[i - 1] ?? "";
+          if ("бдгткпчж".includes(prev) && needle[i] !== "х") vars.add(needle.slice(0, i) + "х" + needle.slice(i));
+          for (const ch of "аиуья") if (i > 0 && i < needle.length) vars.add(needle.slice(0, i) + ch + needle.slice(i));
+          if (i < needle.length && needle.length > 5) vars.add(needle.slice(0, i) + needle.slice(i + 1));
+        }
+        const list = [...vars].filter((v) => v !== needle).slice(0, 90);
+        if (list.length) {
+          const { results: hits } = await env.DB.prepare(
+            `SELECT nv FROM search_index WHERE kind='name' AND (${list.map((_v, i) => `instr(nv, ?${i + 1}) > 0`).join(" OR ")}) LIMIT 300`,
+          ).bind(...list).all<{ nv: string }>().catch(() => ({ results: [] as { nv: string }[] }));
+          let bestV = "", bestN = 0;
+          for (const v of list) { const n = (hits ?? []).filter((h) => h.nv.includes(v)).length; if (n > bestN) { bestN = n; bestV = v; } }
+          if (bestV) people = await runEntities("personality", 12, bestV);
+        }
+      }
 
       // 2) Стихи — FTS5 по транслитерации, увадже, переводу и комментарию.
       // Строгий проход (все слова, префикс на последнем). Если совпадений мало —
