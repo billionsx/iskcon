@@ -10,6 +10,7 @@
  */
 import type { ReactNode } from "react";
 import { say } from "./dasa";
+import { LEAVES, plant, sprig } from "./flora";
 import { drawGoloka, drawJourney } from "./journey";
 import { Canvas, Pin, clamp, glow, smooth, step, type Draw } from "./stage";
 import { typo } from "./canon";
@@ -68,27 +69,31 @@ const drawTree: Draw = (g, w, h, p, t) => {
   const life = p * 1.5; const ripe = smooth((p - 0.42) / 0.42);
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.lineCap = "round";
   const sway = (y: number) => Math.sin(t * 0.5 + y * 3) * 0.006 * -y;
-  for (let d = 0; d <= 8; d++) {
-    g.lineWidth = Math.max(0.7, u * 0.03 * Math.pow(0.62, d)); g.strokeStyle = d < 3 ? "rgb(176,132,52)" : d < 6 ? "rgb(204,162,76)" : "rgb(232,198,118)"; g.beginPath();
+  g.lineJoin = "round"; const bark = [["rgb(58,42,28)", 1, 0], ["rgb(118,90,60)", 0.72, -0.12], ["rgb(172,140,98)", 0.2, -0.26]] as const;   // тень, тело и мягкий блик ствола
+  for (const [tone, thick, off] of bark) for (let d = 0; d <= 8; d++) {
+    const wd = Math.max(1, u * 0.042 * Math.pow(0.63, d)); if (thick < 0.5 && wd < 3) break; const dx = off * wd; g.lineWidth = wd * thick; g.strokeStyle = tone; g.beginPath();
     for (const b of T) {
       if (b.d !== d) continue; const k = clamp((life - b.at) / 0.16); if (k <= 0) continue;
-      const x0 = b.x0 + sway(b.y0), x1 = b.x1 + sway(b.y1);
-      g.moveTo(ox + x0 * u, oy + b.y0 * u);
-      if (k >= 1) g.quadraticCurveTo(ox + b.cx * u, oy + b.cy * u, ox + x1 * u, oy + b.y1 * u);
-      else g.lineTo(ox + (x0 + (x1 - x0) * k) * u, oy + (b.y0 + (b.y1 - b.y0) * k) * u);
+      const x0 = ox + (b.x0 + sway(b.y0)) * u + dx, y0 = oy + b.y0 * u, x1 = ox + (b.x1 + sway(b.y1)) * u + dx, y1 = oy + b.y1 * u, mx = ox + b.cx * u + dx, my = oy + b.cy * u;
+      const ax = x0 + (mx - x0) * k, ay = y0 + (my - y0) * k; const bx = mx + (x1 - mx) * k, by = my + (y1 - my) * k; g.moveTo(x0, y0); g.quadraticCurveTo(ax, ay, ax + (bx - ax) * k, ay + (by - ay) * k);
     }
     g.stroke();
   }
-  g.globalCompositeOperation = "lighter"; let i = 0;
-  for (const b of T) {
-    if (!b.end) continue; i++;
-    const born = clamp((life - b.at - 0.1) / 0.2); if (born <= 0) continue;
-    const beat = 0.75 + 0.25 * Math.sin(t * 1.3 + i * 1.7); const big = i % 7 === 0; const r = u * (0.008 + (big ? 0.022 : 0.006) * ripe);
-    light(g, ox + (b.x1 + sway(b.y1)) * u, oy + b.y1 * u, r * 1.4, born * (big ? 0.3 + 0.6 * ripe : 0.16 + 0.14 * ripe) * beat);
+  let i = 0;
+  for (const b of T) {   // листва: на каждом конце лист, ближние светлее
+    if (b.d < 6) continue; i++; if (i % 3) continue; const born = smooth((life - b.at - 0.08) / 0.22); if (born <= 0) continue; const r = (Math.sin(i * 127.1) + 1) / 2;
+    const an = Math.atan2(b.y1 - b.y0, b.x1 - b.x0) + (r - 0.5) * 1.9 + Math.sin(t * 0.6 + i) * 0.06; sprig(g, r > 0.82 ? "young" : LEAVES[i % 9 / 3], ox + (b.x1 + sway(b.y1)) * u, oy + b.y1 * u, u * (0.056 + 0.026 * r) * born, an, 1, (0.62 + 0.3 * Math.sin(i * 3.7)) * (i % 2 ? 1 : -1));
+  }
+  i = 0;
+  for (const b of T) {   // цветы, а за ними спелые плоды любви
+    if (!b.end) continue; i++; const x = ox + (b.x1 + sway(b.y1)) * u, y = oy + b.y1 * u; const born = clamp((life - b.at - 0.1) / 0.2); if (born <= 0) continue;
+    if (i % 11 === 4) { const o = smooth((p - 0.3 - (i % 5) * 0.02) / 0.2); plant(g, "flower", x, y, u * 0.044 * o, o * born, i, 0.85); }
+    if (i % 9 === 0) { const o = ripe * born; const S = u * 0.056 * (0.3 + 0.7 * o); g.globalCompositeOperation = "lighter"; light(g, x, y + S * 0.4, S * 1.1, o * 0.3 * (0.8 + 0.2 * Math.sin(t * 1.3 + i))); g.globalCompositeOperation = "source-over"; plant(g, "fruit", x, y + S * 0.4, S, o, Math.sin(t * 0.6 + i) * 0.06); }
     if (i % 9 === 0 && ripe > 0.3) {   // плоды раздаются: часть света тихо опускается к зрителю
-      const f = (t * 0.07 + (i % 97) / 97) % 1; light(g, ox + (b.x1 + Math.sin(f * 5 + i) * 0.03) * u, oy + (b.y1 + f * (0.1 - b.y1)) * u, u * 0.013, ripe * Math.sin(f * Math.PI) * 0.8);
+      const f = (t * 0.07 + (i % 97) / 97) % 1; g.globalCompositeOperation = "lighter"; light(g, ox + (b.x1 + Math.sin(f * 5 + i) * 0.03) * u, oy + (b.y1 + f * (0.1 - b.y1)) * u, u * 0.013, ripe * Math.sin(f * Math.PI) * 0.8); g.globalCompositeOperation = "source-over";
     }
   }
+  g.globalCompositeOperation = "lighter";
   aura(g, ox, oy - u * 0.62, u * 0.95, 0.2 * ripe);
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
 };
@@ -358,8 +363,8 @@ const drawOne: Draw = (g, w, h, p, t) => {
     const k = smooth((p * 1.5 - l.b * 0.42) / 0.42); const x = l.x * c - l.z * s, z = l.x * s + l.z * c; const X1 = cx + x * R, Y1 = cy + (l.y * 0.98 + z * 0.12) * R;
     const X0 = l.sx * w + Math.sin(t * 0.4 + l.b * 20) * 9, Y0 = l.sy * h * 0.72 + Math.cos(t * 0.33 + l.b * 30) * 9; const X = X0 + (X1 - X0) * k, Y = Y0 + (Y1 - Y0) * k - Math.sin(k * Math.PI) * h * 0.05;
     const dep = k < 0.9 ? 0.75 : 0.28 + 0.72 * clamp((z + 1) / 1.7); const sz = R * (0.034 + 0.016 * l.b) * (0.75 + 0.35 * dep); const a = l.b * 6 + t * 0.2 * (1 - k) + k * Math.atan2(l.y, x);
-    const mix = clamp(warm * 0.9 + l.b * 0.25); g.globalAlpha = dep * (0.62 + 0.38 * k) * (k > 0.9 ? 1 : clamp(Y / (h * 0.1))); g.fillStyle = `rgb(${(120 + 132 * mix) | 0},${(168 + 44 * mix) | 0},${(104 + 6 * mix) | 0})`;
-    const co = Math.cos(a) * sz, si = Math.sin(a) * sz; g.beginPath(); g.moveTo(X - co, Y - si); g.quadraticCurveTo(X - si * 0.75, Y + co * 0.75, X + co, Y + si); g.quadraticCurveTo(X + si * 0.75, Y - co * 0.75, X - co, Y - si); g.fill();
+    const roll = Math.sin(t * 0.7 * (1 - k) + l.b * 17) * (1 - k) + (0.55 + 0.4 * l.b) * k;   // лист в воздухе поворачивается, на дереве ложится
+    sprig(g, l.b > 0.86 ? "young" : LEAVES[Math.floor(l.b * 29) % 3], X, Y, sz * 3.1, a, dep * (0.62 + 0.38 * k) * (k > 0.9 ? 1 : clamp(Y / (h * 0.1))), Math.abs(roll) < 0.14 ? 0.14 : roll);
   }
   if (wind > 0) thread(g, Math.max(1.7, R * 0.012), coil(true));
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over";

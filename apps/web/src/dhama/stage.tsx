@@ -65,8 +65,9 @@ export function Canvas({ draw, className }: { draw: Draw; className?: string }) 
       last = 0; if (made < 0) { size(); draw(g, w, h, (pin && progress.get(pin)) ?? 0, performance.now() / 1000); } if (!raf) raf = requestAnimationFrame(tick);
     }, { rootMargin: "25% 0px" });
     const ro = new ResizeObserver(() => { if (made < 0 || (c.clientWidth === w && c.clientHeight === h)) return; size(); draw(g, w, h, still ? 1 : Math.max(0, p), still ? 0 : performance.now() / 1000); });
+    const grown = () => { if (still && made >= 0) draw(g, w, h, 1, 0); }; window.addEventListener("mds-flora", grown);   // сцена в покое дорисует листву, когда файл пришёл
     ro.observe(c); io.observe(c);
-    return () => { io.disconnect(); ro.disconnect(); cancelAnimationFrame(raf); };
+    return () => { window.removeEventListener("mds-flora", grown); io.disconnect(); ro.disconnect(); cancelAnimationFrame(raf); };
   }, [draw]);
   return <canvas ref={ref} width={1} height={1} className={"mds-canvas" + (className ? ` ${className}` : "")} aria-hidden />;
 }

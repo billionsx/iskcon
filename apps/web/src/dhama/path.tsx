@@ -8,6 +8,7 @@
  */
 import type { ReactNode } from "react";
 import { Canvas, Pin, clamp, glow, smooth, step, type Draw } from "./stage";
+import { LEAVES, plant, shoot, sprig } from "./flora";
 import { typo } from "./canon";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 
@@ -60,11 +61,10 @@ let foliage: Leaf[] | null = null;
 function leafage() {
   if (foliage) return foliage;
   const rnd = seeded(163); foliage = [];
-  for (let y = 0.05, i = 0; y < 5; y += 0.025 + rnd() * 0.012, i++) foliage.push({ y, side: i % 2 ? 1 : -1, size: 0.7 + rnd() * 0.55, tilt: rnd() - 0.5, tone: rnd(), twin: rnd() });
+  for (let y = 0.045, i = 0; y < 5; y += 0.03 + rnd() * 0.016, i++) foliage.push({ y, side: i % 2 ? 1 : -1, size: 0.7 + rnd() * 0.55, tilt: rnd() - 0.5, tone: rnd(), twin: rnd() });
   return foliage;
 }
 const spark = (g: CanvasRenderingContext2D, x: number, y: number, r: number, a: number) => { if (a <= 0.01 || r <= 0) return; g.globalAlpha = a > 1 ? 1 : a; g.drawImage(glow(), x - r, y - r, r * 2, r * 2); };
-const mix = (a: number[], b: number[], k: number) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(",")})`;
 
 const drawPath: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h);
@@ -93,15 +93,15 @@ const drawPath: Draw = (g, w, h, p, t) => {
     }
   }
 
-  /* сорняки: поднимаются рядом с ростком и на ступени очищения исчезают */
-  const weed = smooth((q - 1.9) / 0.7) * (1 - smooth((q - 3.5) / 0.45)); const fall = smooth((q - 3.4) / 0.5);
+  /* сорняки: поднимаются рядом с ростком, а на ступени очищения вянут и ложатся */
+  const weed = smooth((q - 1.9) / 0.7) * (1 - smooth((q - 3.55) / 0.5)); const fall = smooth((q - 3.35) / 0.65);
   if (weed > 0.01) {
-    const rnd = seeded(9); g.lineCap = "round"; g.strokeStyle = "rgb(128,92,104)"; g.fillStyle = "rgb(112,80,96)";
+    const rnd = seeded(9);
     for (let i = 0; i < 9; i++) {
-      const side = i % 2 ? 1 : -1; const x0 = ox + side * u * (0.035 + 0.02 * i + rnd() * 0.015); const len = u * (0.08 + rnd() * 0.1) * smooth((q - 1.9) / 0.9); const lean = side * (0.2 + rnd() * 0.5) + fall * side * 1.1; const y0 = Y(0) + fall * u * 0.05;
-      g.globalAlpha = weed * 0.85; g.lineWidth = Math.max(1.1, u * 0.0032); g.beginPath(); g.moveTo(x0, y0);
-      const x1 = x0 + Math.sin(lean) * len, y1 = y0 - Math.cos(lean) * len; g.quadraticCurveTo(x0 - side * len * 0.2, y0 - len * 0.5, x1, y1); g.stroke();
-      for (let j = 1; j < 4; j++) { const k = j / 4; const lx = x0 + (x1 - x0) * k, ly = y0 + (y1 - y0) * k; const s = len * 0.11; g.beginPath(); g.moveTo(lx, ly); g.lineTo(lx + (j % 2 ? s : -s) * 1.7, ly - s * 0.9); g.lineTo(lx + (j % 2 ? s : -s) * 0.4, ly - s * 1.2); g.fill(); }
+      const side = i % 2 ? 1 : -1; const x0 = ox + side * u * (0.045 + 0.021 * i + rnd() * 0.015); const len = u * (0.09 + rnd() * 0.1) * smooth((q - 1.9 - i * 0.04) / 0.9); const lean = side * (0.15 + rnd() * 0.45) + fall * side * 1.2 + Math.sin(t * 0.7 + i * 1.9) * 0.03; const y0 = Y(0) + u * 0.012 + fall * u * 0.03; if (len < 3) continue;
+      const pts: number[] = []; for (let j = 0; j <= 12; j++) { const k = j / 12; const an = lean * k * 1.5; pts.push(x0 + Math.sin(an) * len * k, y0 - Math.cos(an) * len * k); }
+      shoot(g, pts, (j, n) => u * 0.0052 * (1 - 0.72 * (j / n)), ["rgb(52,44,30)", "rgb(98,86,58)", "rgb(146,132,94)"], weed);
+      for (let j = 3; j <= 12; j += 3) { const sd = (j / 3) % 2 ? 1 : -1; const an = lean * (j / 12) * 1.5 - Math.PI / 2 + (j === 12 ? 0 : sd * (0.85 + 0.5 * fall)); sprig(g, "dry", pts[j * 2], pts[j * 2 + 1], len * (0.42 - j * 0.014), an + Math.sin(t * 0.9 + i + j) * 0.05, weed, 0.9 - 0.35 * fall); }
     }
   }
 
@@ -117,47 +117,60 @@ const drawPath: Draw = (g, w, h, p, t) => {
   };
   ring(false);
 
-  /* стебли: главный и второй, что обвивает его */
+  /* стебли: главный и второй, что обвивает его; у обоих мягкий объём и округлый живой кончик */
   if (tip > 0.004) {
-    const N1 = 90; const wood = mix([104, 128, 58], [112, 74, 14], flood), vine = mix([158, 178, 84], [140, 96, 24], flood);
-    const strand = (off: number, thick: number, from: number, color: string) => {
-      g.strokeStyle = color; g.lineCap = "round"; const a = Math.max(low, from); if (tip <= a) return; let px = 0, py = 0;
-      for (let i = 0; i <= N1; i++) { const y = a + (tip - a) * (i / N1); const d = tip - y; const x = bend(y) + Math.sin(y * 21) * u * off * clamp(d / 0.25); const sy = Y(y); if (i) { g.lineWidth = Math.max(0.9, u * thick * (0.18 + 0.82 * clamp(d / 0.7))); g.beginPath(); g.moveTo(px, py); g.lineTo(x, sy); g.stroke(); } px = x; py = sy; }
+    const strand = (off: number, thick: number, from: number, tone: [string, string, string]) => {
+      const a = Math.max(low, from); const n = 64; if (tip - a < 0.006) return; const pts: number[] = [];
+      for (let i = 0; i <= n; i++) { const y = a + (tip - a) * (i / n); const d = tip - y; pts.push(bend(y) + Math.sin(y * 17) * u * off * clamp(d / 0.3), Y(y)); }
+      shoot(g, pts, (i) => u * thick * (0.2 + 0.8 * Math.pow(clamp((tip - a) * (1 - i / n) / 0.9), 0.7)) * (0.35 + 0.65 * smooth(tip / 0.3)) * (1 + 0.05 * Math.sin((a + (tip - a) * (i / n)) * 60)), tone);
     };
-    g.globalAlpha = 1; strand(0.017, 0.0065, 0.5, wood); strand(-0.004, 0.0115, 0, vine);
-    // завиток на самой верхушке тянется к свету
-    const hx = bend(tip), c = u * 0.026 * clamp(tip / 0.2); g.strokeStyle = vine; g.lineWidth = Math.max(1, u * 0.0028); g.beginPath(); for (let i = 0; i <= 26; i++) { const a = i / 26; const r = c * (1 - a * 0.82); const x = hx + Math.sin(a * 7.4) * r, y = top - a * c * 1.5 + (Math.cos(a * 7.4) - 1) * r * 0.5; if (i) g.lineTo(x, y); else g.moveTo(x, y); } g.stroke();
+    strand(0.02, 0.0088, 0.42, ["rgb(46,52,30)", "rgb(98,104,62)", "rgb(158,162,112)"]);
+    strand(-0.004, 0.0165, 0, ["rgb(50,54,32)", "rgb(112,114,70)", "rgb(176,176,128)"]);
   }
 
-  /* листья, цветы, плоды */
+  /* усики: тонкие, закручиваются мягкой спиралью и ищут опору */
+  const tendril = (x: number, y: number, R: number, side: number, k: number, sw: number) => {
+    if (k <= 0.02 || R < 2) return; const pts: number[] = []; const m = 30;
+    for (let i = 0; i <= m * k; i++) { const e = i / m; const an = -0.5 + e * 9.4; const r = R * 0.34 * Math.pow(1 - e, 1.15) + R * 0.03; const go = smooth(e / 0.42); pts.push(x + side * (R * go + Math.cos(an) * r * go * 0.9 + sw * e), y - R * 0.55 * go + Math.sin(an) * r * go); }
+    shoot(g, pts, (i, n) => Math.max(1, u * 0.0034 * (1 - 0.62 * (i / n))), ["rgb(74,86,42)", "rgb(142,156,86)", "rgb(196,204,144)"]);
+  };
+
+  /* листья, бутоны, цветы, плоды */
   const bloom = (y: number, from: number) => smooth((q - from - (y * 7 % 1) * 0.35) / 0.7);
-  leafage().forEach((f, i) => {
-    const d = tip - f.y; if (d <= 0 || f.y < low) return; const k = smooth(d / 0.26); const x = bend(f.y), y = Y(f.y);
-    const L = u * 0.046 * f.size * k; const a = -Math.PI / 2 + f.side * (1.02 + f.tilt * 0.5) + Math.sin(t * 0.8 + i) * 0.05; const cx = Math.cos(a), sy = Math.sin(a);
-    const near = 1 - clamp(d / 0.8); g.globalAlpha = 1;
-    g.fillStyle = mix([[38, 92, 44], [58, 120, 52], [86, 142, 58]][Math.floor(f.tone * 2.99)].map((v, j) => v + near * [54, 40, 14][j]), [168, 122, 36], flood * 0.85);
-    const bx = x + cx * L * 0.16, by = y + sy * L * 0.16; const ex = bx + cx * L, ey = by + sy * L + L * 0.12; const nx = -sy * L * 0.34, ny = cx * L * 0.34;
-    g.beginPath(); g.moveTo(x, y); g.lineTo(bx, by); g.bezierCurveTo(bx + nx * 1.5, by + ny * 1.5, ex - cx * L * 0.35 + nx, ey - sy * L * 0.35 + ny, ex, ey); g.bezierCurveTo(ex - cx * L * 0.35 - nx, ey - sy * L * 0.35 - ny, bx - nx * 1.5, by - ny * 1.5, bx, by); g.fill();
-    if (L > 9) { g.strokeStyle = flood > 0.5 ? "rgba(96,62,10,0.5)" : "rgba(214,232,150,0.42)"; g.lineWidth = 0.8; g.beginPath(); g.moveTo(bx, by); g.lineTo(bx + (ex - bx) * 0.86, by + (ey - by) * 0.86); g.stroke(); }
-    if (i % 4 === 1 && q > 6.7) {   // бутон раскрывается на ступени бхавы
+  const F = leafage().filter((f) => tip - f.y > 0 && f.y >= low); const base = u * 0.082;
+  const leaf = (f: Leaf, i: number) => {
+    const d = tip - f.y; const k = smooth(d / 0.3); if (k <= 0.01) return; const x = bend(f.y), y = Y(f.y); const L = base * f.size * (0.12 + 0.88 * k);
+    const sw = Math.sin(t * 0.62 + i * 1.3) * 0.045 + Math.sin(t * 0.27 + i) * 0.03; const a = -Math.PI / 2 + f.side * (0.42 + (0.78 + f.tilt * 0.55) * k) + sw; const px = x + Math.cos(a - f.side * 0.3) * L * 0.2, py = y + Math.sin(a - f.side * 0.3) * L * 0.2;
+    if (L > 8) shoot(g, [x, y, (x + px) / 2 - f.side * L * 0.012, (y + py) / 2 - L * 0.02, px, py], () => Math.max(1, L * 0.042), ["rgb(62,70,38)", "rgb(122,130,78)", "rgb(178,182,126)"]);
+    const open = (0.22 + 0.78 * k) * (0.86 + 0.14 * Math.sin(f.twin * 9 + t * 0.4)) * f.side; const fresh = 1 - smooth((d - 0.16) / 0.3); const at = a + f.side * 0.16 * k;
+    if (fresh < 1) sprig(g, LEAVES[Math.floor(f.tone * 2.99)], px, py, L, at, 1, open); if (fresh > 0.01) sprig(g, "young", px, py, L * 0.92, at, fresh, open);
+  };
+  F.forEach((f) => { if (f.twin < 0.45) leaf(f, Math.round(f.y * 1000)); });
+  F.forEach((f) => { if (f.twin >= 0.45) leaf(f, Math.round(f.y * 1000)); });
+  F.forEach((f) => {
+    const d = tip - f.y; const x = bend(f.y), y = Y(f.y); const id = Math.round(f.y * 1000), i = id;
+    if (id % 7 === 2) tendril(x, y, u * 0.045 * f.size, -f.side, smooth((d - 0.05) / 0.4), Math.sin(t * 0.5 + i) * u * 0.002);
+    if (id % 4 === 1 && q > 6.7) {   // бутон раскрывается на ступени бхавы
       const b = bloom(f.y, 6.75) * clamp(d / 0.14); if (b > 0.01) {
-        const fx = x - f.side * u * 0.03, fy = y - u * 0.012, r = u * 0.019 * f.size * b; g.strokeStyle = "rgb(120,150,70)"; g.lineWidth = 1; g.globalAlpha = b; g.beginPath(); g.moveTo(x, y); g.lineTo(fx, fy); g.stroke();
-        g.fillStyle = mix([255, 246, 224], [255, 252, 240], flood);
-        for (let j = 0; j < 5; j++) { const pa = (j / 5) * TAU + f.twin * 2 + Math.sin(t * 0.5 + i) * 0.04; const qx = fx + Math.cos(pa) * r * 0.72, qy = fy + Math.sin(pa) * r * 0.62; g.beginPath(); g.ellipse(qx, qy, r * 0.62, r * 0.36, pa, 0, TAU); g.fill(); }
-        g.fillStyle = "rgb(238,186,62)"; g.beginPath(); g.arc(fx, fy, r * 0.24, 0, TAU); g.fill();
+        const sw = Math.sin(t * 0.5 + i) * 0.04; const fx = x - f.side * u * 0.04, fy = y - u * 0.02; shoot(g, [x, y, x - f.side * u * 0.022, y - u * 0.004, fx, fy], () => Math.max(1, u * 0.003 * b), ["rgb(74,86,42)", "rgb(142,156,86)", "rgb(196,204,144)"], b);
+        const wake = smooth((b - 0.35) / 0.65); const S = u * 0.072 * f.size;
+        if (wake < 1) sprig(g, "bud", x - f.side * u * 0.024, y - u * 0.006, S * 0.62 * (0.4 + 0.6 * smooth(b / 0.4)), -Math.PI / 2 - f.side * 0.95 + sw, 1 - smooth((wake - 0.45) / 0.55), 1);
+        if (wake > 0) plant(g, "flower", fx, fy, S * (0.35 + 0.65 * wake), smooth(wake / 0.5), f.twin * 6 + sw + (1 - wake) * -0.7, 0.8 + 0.16 * f.tone);
+        sprig(g, "bud", x - f.side * u * 0.008, y - u * 0.012, S * 0.36 * smooth(b / 0.7), -Math.PI / 2 - f.side * 0.35 + sw, b, 0.9);
       }
     }
-    if (i % 5 === 2 && q > 7.8) {   // плод премы: чем дальше ступень, тем он спелее
+    if (id % 5 === 2 && q > 7.8) {   // плод премы: чем дальше ступень, тем он спелее
       const b = bloom(f.y, 7.8) * clamp(d / 0.12); if (b > 0.01) {
-        const ripe = smooth((q - 8.4) / 5); const r = u * (0.0125 + 0.006 * ripe) * b, fx = x + f.side * u * 0.038, fy = y + u * 0.024 + Math.sin(t * 0.9 + i) * u * 0.0016;
-        g.globalAlpha = b; g.strokeStyle = "rgb(140,150,70)"; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(fx, y - u * 0.006, fx, fy - r); g.stroke();
-        g.fillStyle = mix([214, 128, 40], [236, 96, 44], ripe); g.beginPath(); g.arc(fx, fy, r, 0, TAU); g.fill(); g.fillStyle = "rgba(255,232,170,0.75)"; g.beginPath(); g.arc(fx - r * 0.32, fy - r * 0.34, r * 0.3, 0, TAU); g.fill();
-        g.globalCompositeOperation = "lighter"; spark(g, fx, fy, r * (2.6 + 1.6 * ripe), b * (0.3 + 0.35 * ripe) * (1 - flood) * (0.85 + 0.15 * Math.sin(t * 1.6 + i)));
-        const fl = (t * 0.16 + f.twin) % 1; if (ripe > 0.12) spark(g, fx, fy + r + fl * u * 0.14, u * 0.006, ripe * Math.sin(fl * Math.PI) * (1 - flood));   // сок плода
-        g.globalCompositeOperation = "source-over";
+        const ripe = smooth((q - 8.4) / 5); const S = u * (0.036 + 0.02 * ripe) * b, fx = x + f.side * u * 0.045 + Math.sin(t * 0.7 + i) * u * 0.002, fy = y + u * 0.042;
+        g.globalCompositeOperation = "lighter"; spark(g, fx, fy, S * (1 + 0.7 * ripe), b * (0.14 + 0.24 * ripe) * (1 - flood)); g.globalCompositeOperation = "source-over";
+        shoot(g, [x, y, (x + fx) / 2 + f.side * u * 0.008, y - u * 0.004, fx, fy - S * 0.36], () => Math.max(1, u * 0.0032 * b), ["rgb(70,66,36)", "rgb(132,124,72)", "rgb(186,178,126)"], b);
+        plant(g, "fruit", fx, fy, S, b, Math.sin(t * 0.7 + i) * 0.05); sprig(g, "young", fx, fy - S * 0.36, S * 0.62, -0.35 * f.side + (f.side > 0 ? 0.6 : Math.PI - 0.6), b, 0.8 * f.side);
+        const fl = (t * 0.16 + f.twin) % 1; if (ripe > 0.12) { g.globalCompositeOperation = "lighter"; spark(g, fx, fy + S * 0.4 + fl * u * 0.14, u * 0.006, ripe * Math.sin(fl * Math.PI) * (1 - flood)); g.globalCompositeOperation = "source-over"; }   // сок плода
       }
     }
   });
+  /* верхушка: два сложенных молодых листа и усик тянутся к свету */
+  if (tip > 0.012) { const x = bend(tip), S = u * 0.05 * (0.35 + 0.65 * smooth(tip / 0.25)); const sw = Math.sin(t * 0.7) * 0.05; tendril(x, top, S * 0.7, 1, smooth((tip - 0.2) / 0.3), 0); sprig(g, "young", x, top + 1, S, -Math.PI / 2 - 0.42 + sw, 1, -0.62); sprig(g, "young", x, top + 1, S * 0.86, -Math.PI / 2 + 0.36 + sw, 1, 0.56); }
   ring(true);
 
   /* семя, вода слушания и повторения */

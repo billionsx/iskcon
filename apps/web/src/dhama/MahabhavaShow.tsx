@@ -20,6 +20,7 @@ import { SCRIPTURE_VOICE } from "../ui/voice";
 import { GlobeCanvas, Loop, Menu, Pin, River, WaveCanvas, calm, progress, step as at } from "./stage";
 import { FeedGrid, Gallery, GuestCards, LOOK_ORDER, PINNED, Pic, type LookName } from "./galleries";
 import { Vision, type VisionFx, type VisionPart } from "./visions";
+import { warmFlora } from "./flora";
 import { BhaktiPath } from "./path";
 
 interface Block { kind: string; text: string | null; image: string | null }
@@ -473,6 +474,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
   const { scenes, hero, lead, extras } = useMemo(() => build(blocks), [blocks]);
 
   useEffect(() => {
+    const flora = window.setTimeout(warmFlora, 2500);   // листва приходит заранее, но не раньше первого экрана
     const el = root.current; if (!el) return;
     el.classList.toggle("mds-calm", calm());   // «уменьшение движения»: сцены не закрепляются, шаги стоят подряд
     // появления
@@ -511,7 +513,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     function onScroll() { if (!raf) raf = requestAnimationFrame(paint); }
     el.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", onScroll);
     paint();
-    return () => { io.disconnect(); late.disconnect(); watch.disconnect(); grow.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+    return () => { clearTimeout(flora); io.disconnect(); late.disconnect(); watch.disconnect(); grow.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
   }, [scenes]);
 
   let afterChapter = false; let numsShown = false;

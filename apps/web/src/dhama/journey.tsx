@@ -6,6 +6,7 @@
  * «Брихад-Бхагаватамрита», часть 2, и ЧЧ Мадхья 21.50–54; слова каждой ступени лежат в original-extras.json.
  * Холсты рисуют только миры и свет: ни Божеств, ни личностей здесь нет.
  */
+import { plant, sprig } from "./flora";
 import { clamp, earth, glow, smooth, stamp, type Draw } from "./stage";
 
 const TAU = Math.PI * 2; type G = CanvasRenderingContext2D; type RGB = [number, number, number];
@@ -20,44 +21,12 @@ const world = (g: G, x: number, y: number, r: number, lit: RGB, dark: RGB, a = 1
   if (a <= 0.01 || r < 0.5) return; const big = r > 40; const s = stamp((big ? "W" : "w") + lit + dark, big ? 512 : 96, (q, n) => { const m = n / 2, R = m - 1; const f = q.createRadialGradient(m - R * 0.38, m - R * 0.44, R * 0.06, m, m, R); f.addColorStop(0, css(mix(lit, [255, 255, 255], 0.55))); f.addColorStop(0.32, css(lit)); f.addColorStop(1, css(dark)); q.fillStyle = f; q.beginPath(); q.arc(m, m, R, 0, TAU); q.fill(); });
   g.globalAlpha = a > 1 ? 1 : a; g.drawImage(s, x - r, y - r, r * 2, r * 2); g.globalAlpha = 1;
 };
-/** Лотос, раскрытый к зрителю: ряды лепестков от внешних к внутренним, у каждого свет идёт от сердцевины к краю. */
-const petals = (g: G, x: number, y: number, R: number, open: number, rows: number, count: number, out: RGB, inn: RGB, a: number, turn = 0, tilt = 0.62, upTo = 1) => {
-  if (a <= 0.01 || R < 1) return; g.save(); g.translate(x, y); g.scale(1, tilt);
-  for (let r = 0; r < rows; r++) {
-    const k = rows > 1 ? r / (rows - 1) : 0.3; const len = R * (1 - k * 0.64) * (0.35 + 0.65 * open); const n = Math.max(6, Math.round(count * (1 - k * 0.5))); const wd = Math.tan(Math.PI / n) * (n < 12 ? 1.16 : 1.7) * len; const c = mix(out, inn, k);
-    const f = g.createRadialGradient(0, 0, len * 0.06, 0, 0, len); f.addColorStop(0, css(mix(c, [255, 252, 240], 0.72))); f.addColorStop(0.42, css(mix(c, [255, 250, 238], 0.2))); f.addColorStop(0.8, css(mix(c, [0, 0, 0], 0.16))); f.addColorStop(1, css(mix(c, [255, 246, 226], 0.5)));
-    for (let i = 0; i < n; i++) {
-      const o = clamp(upTo * n * 1.15 - i); if (o <= 0) continue; const an = (i / n) * TAU + turn + (r % 2) * (Math.PI / n); const L = len * (0.35 + 0.65 * o); g.save(); g.rotate(an);
-      g.beginPath(); g.moveTo(L * 0.04, 0); g.bezierCurveTo(L * 0.34, wd * 0.62, L * 0.78, wd * 0.72, L, 0); g.bezierCurveTo(L * 0.78, -wd * 0.72, L * 0.34, -wd * 0.62, L * 0.04, 0);
-      g.globalAlpha = a * o; g.fillStyle = "rgba(0,0,0,0.42)"; g.save(); g.translate(0, L * 0.012); g.fill(); g.restore(); g.globalAlpha = a * o * 0.94; g.fillStyle = f; g.fill();
-      g.globalAlpha = a * o * 0.5; g.strokeStyle = css(mix(c, [255, 250, 236], 0.6)); g.lineWidth = Math.max(0.6, L * 0.004); g.stroke();
-      if (L > 60) { g.globalAlpha = a * o * 0.2; g.beginPath(); for (const v of [-0.24, 0, 0.24]) { g.moveTo(L * 0.2, 0); g.quadraticCurveTo(L * 0.6, wd * v * 1.5, L * 0.9, wd * v * 0.42); } g.stroke(); }
-      g.restore();
-    }
-  }
-  g.restore(); g.globalAlpha = 1;
-};
-/** Роща или остров из точек света: сгусток, у которого верх ярче. */
-const grove = (g: G, x: number, y: number, r: number, a: number, kind: "wood" | "isle") => {
-  if (a <= 0.01) return; const s = stamp("G" + kind, 320, (q, n) => {
-    const rnd = seeded(kind === "wood" ? 12 : 9), m = n / 2; const isle = kind === "isle"; const count = isle ? 900 : 420;
-    if (isle) { const f = q.createRadialGradient(m, m, 0, m, m, m * 0.94); f.addColorStop(0, "rgba(120,150,60,0.55)"); f.addColorStop(0.7, "rgba(52,74,26,0.6)"); f.addColorStop(1, "rgba(20,26,8,0)"); q.fillStyle = f; q.save(); q.translate(0, m * 0.38); q.scale(1, 0.62); q.beginPath(); q.arc(m, m, m * 0.94, 0, TAU); q.fill(); q.restore(); }
-    for (let i = 0; i < count; i++) { const an = rnd() * TAU, d = Math.pow(rnd(), isle ? 0.55 : 0.8); const h = Math.sqrt(1 - d * d); const X = m + Math.cos(an) * d * m * 0.9, Y = m + Math.sin(an) * d * m * 0.55 - h * m * (isle ? 0.26 : 0.4) + (isle ? 0 : m * 0.12); const lit = clamp(0.35 + h * 0.5 - Math.sin(an) * d * 0.3 + (rnd() - 0.5) * 0.4); const gold = rnd() > 0.8; q.fillStyle = gold ? css([255, 226, 150], 0.55 + 0.45 * lit) : css(mix([24, 74, 44], isle ? [176, 206, 108] : [138, 214, 140], lit), 0.92); const z = n * (0.006 + 0.011 * rnd()); q.beginPath(); q.arc(X, Y, z, 0, TAU); q.fill(); }
-  }); g.globalAlpha = a > 1 ? 1 : a; g.drawImage(s, x - r, y - r, r * 2, r * 2); g.globalAlpha = 1;
-};
 /** Река из бегущих искр по кривой. */
 const stream = (g: G, at: (u: number) => [number, number], upTo: number, R: number, c: RGB, a: number, t: number) => {
   if (a <= 0.01 || upTo <= 0.01) return; g.globalCompositeOperation = "lighter"; for (let i = 0; i <= 13; i++) { const u = i / 13; if (u > upTo) break; const [x, y] = at(u); halo(g, x, y, R * 0.24, c, 0.2 * a); }
   for (let i = 0; i < 190; i++) { const v = (Math.sin(i * 91.7) + 1) / 2, k = (Math.sin(i * 47.3) + 1) / 2; const u = (i / 190 + t * (0.028 + 0.03 * k)) % 1; if (u > upTo) continue; const [x, y] = at(u); const off = (v - 0.5) * R * 0.1; const z = 0.8 + 1.5 * k * (1 - Math.abs(v - 0.5)); g.globalAlpha = a * (0.3 + 0.7 * k) * Math.min(1, u * 12, (1 - u) * 12 + (upTo < 1 ? 1 : 0)); g.fillStyle = css(mix(c, [255, 255, 255], 0.25 + 0.6 * k)); g.fillRect(x + off * 0.5, y + off, z, z); }
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
 };
-/** Раскрытый лотос не меняется, только поворачивается: рисуется раз, дальше — копия под углом. */
-const lotus = (g: G, x: number, y: number, R: number, open: number, rows: number, count: number, out: RGB, inn: RGB, a: number, turn = 0, tilt = 0.62, upTo = 1) => {
-  if (a <= 0.01 || R < 1) return; if (upTo < 1) { petals(g, x, y, R, open, rows, count, out, inn, a, turn, tilt, upTo); return; }
-  const s = stamp(["L", rows, count, out, inn].join(), 900, (q, n) => petals(q, n / 2, n / 2, n / 2 - 2, 1, rows, count, out, inn, 1, 0, 1)); const k = R * (0.35 + 0.65 * open);
-  g.save(); g.globalAlpha = a > 1 ? 1 : a; g.translate(x, y); g.scale(1, tilt); g.rotate(turn - (1 - open) * 0.5); g.drawImage(s, -k, -k, k * 2, k * 2); g.restore(); g.globalAlpha = 1;
-};
-
 /* ════ путешествие ════ */
 const STEPS = 13, SPAN = STEPS + 0.8;
 interface Star { x: number; y: number; d: number; b: number }
@@ -128,7 +97,7 @@ export const drawJourney: Draw = (g, w, h, p, t) => {
 
   /* Сатьялока: высшая планета вселенной на лотосе */
   at(4, (y, s, a) => {
-    const R = m * 0.17 * s; halo(g, cx, y, R * 3, [255, 236, 206], 0.6 * a); lotus(g, cx, y + R * 0.62, R * 2, smooth((q - 3.9) / 0.7), 2, 14, [196, 112, 146], [255, 206, 196], a * 0.95, 0, 0.42); world(g, cx, y, R, [255, 238, 210], [176, 120, 92], a);
+    const R = m * 0.17 * s; halo(g, cx, y, R * 3, [255, 236, 206], 0.6 * a); plant(g, "lotus_pink", cx, y + R * 0.62, R * 4 * (0.4 + 0.6 * smooth((q - 3.9) / 0.7)), a, (smooth((q - 3.9) / 0.7) - 1) * 0.4, 0.42); world(g, cx, y, R, [255, 238, 210], [176, 120, 92], a);
     g.strokeStyle = "rgb(255,246,226)"; for (let i = 0; i < 3; i++) { g.globalAlpha = a * (0.5 - i * 0.14); g.lineWidth = 1; g.beginPath(); g.ellipse(cx, y, R * (1.5 + i * 0.32), R * (0.42 + i * 0.09), -0.2, 0, TAU); g.stroke(); const an = t * (0.5 - i * 0.1) + i * 2; spark(g, cx + Math.cos(an) * R * (1.5 + i * 0.32) * 0.98, y + Math.sin(an) * R * (0.42 + i * 0.09) - Math.cos(an) * R * 0.28, R * 0.12, a); }
   });
 
@@ -166,7 +135,7 @@ export const drawJourney: Draw = (g, w, h, p, t) => {
   });
 
   /* Голока: лотос с тысячью лепестков */
-  if (q > 11.5) { const o = smooth((q - 11.6) / 1.5), y = cy - (1 - smooth((q - 11.5) / 0.9)) * h * 0.7; const R = m * 0.46; g.globalCompositeOperation = "lighter"; halo(g, cx, y, Math.max(w, h) * (0.35 + 0.35 * o), [255, 214, 136], 0.85 * o); g.globalCompositeOperation = "source-over"; lotus(g, cx, y, R, o, 7, 26, [184, 66, 124], [255, 214, 176], 0.95, t * 0.012); g.globalCompositeOperation = "lighter"; halo(g, cx, y, R * 0.5, [255, 240, 200], 0.55 * o); spark(g, cx, y, R * 0.26, 0.9 * o); g.globalCompositeOperation = "source-over"; }
+  if (q > 11.5) { const o = smooth((q - 11.6) / 1.5), y = cy - (1 - smooth((q - 11.5) / 0.9)) * h * 0.7; const R = m * 0.46; g.globalCompositeOperation = "lighter"; halo(g, cx, y, Math.max(w, h) * (0.35 + 0.35 * o), [255, 214, 136], 0.85 * o); g.globalCompositeOperation = "source-over"; plant(g, "lotus_pink", cx, y, R * 2.06 * (0.4 + 0.6 * o), 1, t * 0.012 + (o - 1) * 0.4, 0.7); g.globalCompositeOperation = "lighter"; halo(g, cx, y, R * 0.5, [255, 240, 200], 0.55 * o); spark(g, cx, y, R * 0.26, 0.9 * o); g.globalCompositeOperation = "source-over"; }
 
   /* сама душа — искра, за которой тянется её путь */
   const home = smooth((q - 12.1) / 0.9); const swing = (v: number) => cx + Math.sin(v * 1.7 + 0.4) * w * (wide ? 0.05 : 0.1) * (1 - home); const sy = h * 0.45 + (cy - h * 0.45) * home; g.globalCompositeOperation = "lighter"; g.lineCap = "round";
@@ -178,16 +147,17 @@ export const drawJourney: Draw = (g, w, h, p, t) => {
 const PARTS = 9;
 /** Вриндаван: лотос Гокулы, двенадцать лесов и Ямуна. */
 const vrindavan = (g: G, x: number, y: number, R: number, a: number, t: number, grow: number) => {
-  if (a <= 0.01) return; g.globalCompositeOperation = "lighter"; halo(g, x, y, R * 2.1, [58, 92, 240], 0.55 * a); g.globalCompositeOperation = "source-over"; lotus(g, x, y, R, 1, 5, 22, [44, 50, 146], [150, 176, 255], a, t * 0.012);
-  for (let i = 0; i < 12; i++) { const an = (i / 12) * TAU + 0.26, o = clamp(grow * 14 - i); if (o <= 0) continue; const X = x + Math.cos(an) * R * 0.68, Y = y + Math.sin(an) * R * 0.42; grove(g, X, Y - R * 0.03, R * 0.115 * (0.5 + 0.5 * o), a * o, "wood"); g.globalCompositeOperation = "lighter"; halo(g, X, Y, R * 0.2, [120, 220, 150], a * o * (0.3 + 0.1 * Math.sin(t * 1.2 + i * 2))); g.globalCompositeOperation = "source-over"; }
+  if (a <= 0.01) return; g.globalCompositeOperation = "lighter"; halo(g, x, y, R * 2.1, [58, 92, 240], 0.55 * a); g.globalCompositeOperation = "source-over"; plant(g, "lotus_blue", x, y, R * 2.06, a, t * 0.012, 0.66);
+  for (let i = 0; i < 12; i++) { const an = (i / 12) * TAU + 0.26, o = clamp(grow * 14 - i); if (o <= 0) continue; const X = x + Math.cos(an) * R * 0.68, Y = y + Math.sin(an) * R * 0.42; plant(g, "wood", X, Y - R * 0.03, R * 0.3 * (0.5 + 0.5 * o), a * o); g.globalCompositeOperation = "lighter"; halo(g, X, Y, R * 0.2, [120, 220, 150], a * o * (0.3 + 0.1 * Math.sin(t * 1.2 + i * 2))); g.globalCompositeOperation = "source-over"; }
   stream(g, (u) => [x + (u - 0.5) * R * 2.3, y + (Math.sin(u * 7.4 + 0.9) * 0.2 - 0.02) * R], grow, R, [86, 150, 255], a, t);
   g.globalCompositeOperation = "lighter"; halo(g, x, y, R * 0.42, [214, 226, 255], 0.55 * a); spark(g, x, y, R * 0.2, a); g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
 };
 /** Маяпур: лотос о восьми лепестках, девять островов, вокруг — Ганга и Ямуна. made — сколько уже создано. */
 const mayapur = (g: G, x: number, y: number, R: number, a: number, t: number, made: number) => {
   if (a <= 0.01) return; const T = 0.62; g.globalCompositeOperation = "lighter"; halo(g, x, y, R * 2.1, [255, 172, 56], 0.6 * a * (0.25 + 0.75 * made)); g.globalCompositeOperation = "source-over";
-  const flow = clamp((made - 0.45) / 0.45); lotus(g, x, y, R, 1, 1, 8, [214, 138, 40], [255, 214, 130], a, Math.PI / 8, T, clamp(made / 0.6));
-  for (let i = 0; i < 9; i++) { const o = clamp(made * 11 - i); if (o <= 0) continue; const mid = i === 0; const an = ((i - 1) / 8) * TAU + Math.PI / 8; const X = mid ? x : x + Math.cos(an) * R * 0.6, Y = mid ? y : y + Math.sin(an) * R * 0.6 * T; const r = R * (mid ? 0.21 : 0.15) * (0.55 + 0.45 * o); grove(g, X, Y, r, a * o, "isle"); g.globalCompositeOperation = "lighter"; halo(g, X, Y - r * 0.1, r * 1.7, [255, 206, 112], a * o * (0.42 + 0.1 * Math.sin(t * 1.4 + i))); if (mid) spark(g, X, Y - r * 0.2, r * 0.9, a * o); g.globalCompositeOperation = "source-over"; }
+  const flow = clamp((made - 0.45) / 0.45); const kids = clamp(made / 0.6);
+  g.save(); g.translate(x, y); g.scale(1, T); for (const j of [0, 2, 4, 6, 1, 3, 5, 7]) { const o = smooth(kids * 9.2 - j); if (o > 0) sprig(g, "petal", 0, 0, R * 1.04 * (0.4 + 0.6 * o), (j / 8) * TAU + Math.PI / 8, a * smooth(o / 0.4), 0.55 + 0.45 * o); } g.restore();
+  for (let i = 0; i < 9; i++) { const o = clamp(made * 11 - i); if (o <= 0) continue; const mid = i === 0; const an = ((i - 1) / 8) * TAU + Math.PI / 8; const X = mid ? x : x + Math.cos(an) * R * 0.6, Y = mid ? y : y + Math.sin(an) * R * 0.6 * T; const r = R * (mid ? 0.21 : 0.15) * (0.55 + 0.45 * o); plant(g, "isle", X, Y, r * 2.1, a * o); g.globalCompositeOperation = "lighter"; halo(g, X, Y - r * 0.1, r * 1.7, [255, 206, 112], a * o * (0.42 + 0.1 * Math.sin(t * 1.4 + i))); if (mid) spark(g, X, Y - r * 0.2, r * 0.9, a * o); g.globalCompositeOperation = "source-over"; }
   const bank = (side: number) => (u: number): [number, number] => { const an = -Math.PI / 2 + side * u * Math.PI; const r = R * (1.13 + 0.03 * Math.sin(u * 13 + side)); return [x + Math.cos(an) * r, y + Math.sin(an) * r * T]; };
   stream(g, bank(-1), flow, R, [236, 232, 214], a, t); stream(g, bank(1), flow, R, [84, 136, 255], a, t + 9);
   if (made > 0.2) { g.globalCompositeOperation = "lighter"; for (let i = 0; i < 14; i++) { const an = t * (0.2 + (i % 4) * 0.05) + i * 1.9; const r = R * (0.4 + 0.5 * Math.abs(Math.sin(i * 3.1 + t * 0.21))); spark(g, x + Math.cos(an) * r, y + Math.sin(an) * r * T - R * 0.14 - R * 0.04 * Math.sin(t * 2 + i), R * 0.022, a * made); } g.globalCompositeOperation = "source-over"; }
@@ -202,7 +172,7 @@ export const drawGoloka: Draw = (g, w, h, p, t) => {
   halo(g, cx, cy, Math.max(w, h) * 0.7, [190, 140, 60], 0.26);
   for (const s of abodes!) { g.globalCompositeOperation = "lighter"; spark(g, s.x * w, ((s.y + t * 0.003 * s.d + p * 0.16 * s.d) % 1) * h, 1.5 + 7 * s.d, 0.35 + 0.3 * s.b); } g.globalCompositeOperation = "source-over";
 
-  if (split < 1) { lotus(g, cx, cy, big * 1.08, 1, 7, 26, [184, 66, 124], [255, 214, 176], 0.95 * (1 - split), t * 0.012); g.globalCompositeOperation = "lighter"; halo(g, cx, cy, big * 0.54, [255, 240, 200], 0.55 * (1 - split)); g.globalCompositeOperation = "source-over"; }
+  if (split < 1) { plant(g, "lotus_pink", cx, cy, big * 2.2, 1 - split, t * 0.012, 0.72); g.globalCompositeOperation = "lighter"; halo(g, cx, cy, big * 0.54, [255, 240, 200], 0.55 * (1 - split)); g.globalCompositeOperation = "source-over"; }
   const apart = gap * (1 - one); const vx = cx - apart * (1 - V) * (1 - nowV), mx = cx + apart * (1 - M) * (1 - make); const rV = half + (big - half) * Math.max(V, nowV * 0.7, one), rM = half + (big - half) * Math.max(M, make, one);
   const aV = split * clamp(1 - M - make), aM = split * clamp(1 - V - tell + make); const made = q > 5.6 && q < 8.05 ? smooth((q - 6.05) / 1.25) : 1;
   if (nowV > 0.01) for (let i = 0; i < 46; i++) { const u = (t * 0.045 + i / 46) % 1; const an = i * 2.4; const r = big * (0.3 + u * 2.3); const X = cx + Math.cos(an) * r, Y = cy + Math.sin(an) * r * 0.72; const s = big * 0.03 + big * 0.075 * u; const k = nowV * Math.sin(u * Math.PI) * smooth((q - 4) / 0.8); halo(g, X, Y, s * 1.7, [110, 140, 236], 0.34 * k); g.globalAlpha = k * 0.85; g.strokeStyle = i % 3 ? "rgb(190,206,255)" : "rgb(255,220,150)"; g.lineWidth = 1; g.beginPath(); g.arc(X, Y, s, 0, TAU); g.stroke(); g.globalAlpha = 1; }
