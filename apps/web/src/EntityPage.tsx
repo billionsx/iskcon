@@ -11,6 +11,8 @@
 import { CATEGORY_RU, RASA_RU } from "./entityLabels";
 import { bookSlug } from "./books";
 import { SCRIPTURE_VOICE } from "./ui/voice";
+import { withInsetBreaks } from "./ui/verseInset";
+const MARKS = /[\u0300-\u036f]/;
 import { CardActionBtns, useCardActions, favMetaFromCtx, type CardCtx } from "./cardActions";
 import { useEffect, useRef, useState, Fragment, type ReactNode } from "react";
 import { api } from "./api";
@@ -364,8 +366,7 @@ function stripWrap(t: string): string {
      «Рупа Госвами говорит:ш́рӣ-вишн̣ох̣…» и «…валлабха̄«Радха необычайно дорога…». Возвращаем разрыв строки:
      после двоеточия, за которым без пробела идёт строчная буква, и после слова с диакритикой, к которому
      вплотную примыкает кавычка или заглавная буква. */
-  s = s.replace(/:(?=[а-яё])/g, ":\n").replace(/([\u0300-\u036f][а-яё\u0300-\u036f]*)(?=[«„А-ЯЁ])/g, "$1\n");
-  return s;
+  return MARKS.test(s) ? withInsetBreaks(s) : s;
 }
 // Единая ссылка-источник: для стихов и для cite. Серый текст + шеврон (если кликабельно).
 function SourceLink({ parts, onNavigate, size = 12.5 }: { parts: RefParts; onNavigate?: (href: string) => void; size?: number }) {

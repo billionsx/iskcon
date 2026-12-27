@@ -9,6 +9,22 @@
  */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { SCRIPTURE_VOICE } from "./ui/voice";
+import { splitInsets } from "./ui/verseInset";
+
+/** Комментарий: проза абзацами, санскритский стих-вставка — отдельным блоком, строка под строкой (27.12.2026:
+ *  раньше стих слипался с прозой — «…сказано:нӯнам̇ праматтах̣ куруте…асанн апи клеш́ада а̄са дехах̣«Человек…»). */
+function PurportBody({ text }: { text: string }) {
+  const pieces = text.split(/\n\n+/).flatMap((para) => splitInsets(para));
+  return (
+    <>
+      {pieces.map((p, i) => p.kind === "verse" ? (
+        <p key={i} style={{ ...SCRIPTURE_VOICE, margin: i === 0 ? 0 : "14px 0 0", whiteSpace: "pre-line", textAlign: "center", lineHeight: 1.55, color: "var(--color-label-2)" }}>{p.text}</p>
+      ) : (
+        <p key={i} style={{ margin: i === 0 ? 0 : "14px 0 0" }}>{renderTerms(p.text)}</p>
+      ))}
+    </>
+  );
+}
 import type { SVGProps, ReactNode, CSSProperties } from "react";
 import type { BookData } from "./books";
 import { resolveVerseRef } from "./bookVerseRef";
@@ -1914,9 +1930,7 @@ export function VerseBody({ v }: { v: ChapterVerse }) {
         <section>
           <CommentaryLabel />
           <div style={{ fontSize: "var(--text-body)", lineHeight: 1.8, color: INK }}>
-            {r.purport!.split(/\n\n+/).map((para, i) => (
-              <p key={i} style={{ margin: i === 0 ? 0 : "14px 0 0" }}>{renderTerms(para)}</p>
-            ))}
+            <PurportBody text={r.purport!} />
           </div>
         </section>
       )}
@@ -2547,9 +2561,7 @@ function VerseReader({ refStr, bookTitle, work = "bg", chapters, hierOrder, hier
                 <section style={{ marginBottom: 8 }}>
                   <CommentaryLabel demo={purportIsDemo} />
                   <div style={{ fontSize: "var(--text-body)", lineHeight: 1.8, color: INK }}>
-                    {evPurport!.split(/\n\n+/).map((para, i) => (
-                      <p key={i} style={{ margin: i === 0 ? 0 : "14px 0 0" }}>{renderTerms(para)}</p>
-                    ))}
+                    <PurportBody text={evPurport!} />
                   </div>
                 </section>
               )}
