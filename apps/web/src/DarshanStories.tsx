@@ -125,7 +125,20 @@ const ringBtn: CSSProperties = {
 };
 
 /* ── одно кольцо храма ── */
-function Ring({ item, seen, onClick }: { item: DarshanItem; seen: boolean; onClick: () => void }) {
+/* 27.12.2026: кольца Нойды, Насика и ГЭВ стояли в ряду «свежих» с кадрами июля–октября — золотой ободок обещал
+ * сегодняшний даршан. У даршана старше двух дней ободок спокойный, а под именем храма — его дата. */
+const RU_MON_SHORT = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+function staleDate(ymd: string): string {
+  const [y, m, d] = (ymd || "").split("-").map(Number);
+  if (!y || !m || !d) return "";
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const age = Math.round((today.getTime() - new Date(y, m - 1, d).getTime()) / 86400000);
+  if (age <= 2) return "";
+  return `${d} ${RU_MON_SHORT[m - 1]}${y !== today.getFullYear() ? " " + y : ""}`;
+}
+function Ring({ item, seen: seenRaw, onClick }: { item: DarshanItem; seen: boolean; onClick: () => void }) {
+  const stale = staleDate(item.date);
+  const seen = seenRaw || !!stale;
   const [ok, setOk] = useState(true);
   const cover = px(item.images[0], 220);
   return (
@@ -139,6 +152,7 @@ function Ring({ item, seen, onClick }: { item: DarshanItem; seen: boolean; onCli
         </span>
       </span>
       <span style={ringLabel(!seen)}>{shortTemple(item.templeSlug, item.templeName)}</span>
+      {stale && <span style={{ marginTop: -5, fontFamily: FT, fontSize: "var(--text-caption2)", color: L3, fontVariantNumeric: "tabular-nums" }}>{stale}</span>}
     </button>
   );
 }

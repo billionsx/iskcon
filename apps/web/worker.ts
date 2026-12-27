@@ -1215,14 +1215,24 @@ async function kirtanTracks(identifier: string, origin: string, artist: string, 
 /** Название записи без имени исполнителя впереди. В канале запись подписана
  * «Исполнитель. Название», а на экране имя стоит отдельной строкой — в узкой
  * строке оно съедало само название («Шрила Прабхупада. Бхаджа Бха…»). */
-function kirtanTitle(title: string, artist: string | null | undefined): string {
-  const t = (title || "").trim(), a = (artist || "").trim();
-  if (!a || t.length <= a.length + 2) return t;
-  if (t.toLowerCase().startsWith(a.toLowerCase())) {
-    const rest = t.slice(a.length).replace(/^[\s.,:;—–-]+/, "");
-    if (rest.length >= 2) return rest.slice(0, 1).toLocaleUpperCase("ru") + rest.slice(1);
-  }
+/* 27.12.2026: записи канала названы с даты — «2005.09.11 Радхаштами», «2008.03.12 Майапур». В списке глаз читал
+ * столбец цифр, а не названия. Дата уходит в конец в привычном виде («Радхаштами · 11.09.2005»), «Майапур» —
+ * по-русски «Маяпур». Порядок записей от названия не зависит (сортировка по файлу). */
+function kirtanDate(t: string): string {
+  let m = t.match(/^(\d{4})[.\-_](\d{2})[.\-_](\d{2})[\s.,:—–-]+(.{2,})$/);
+  if (m) return `${m[4].trim()} · ${m[3]}.${m[2]}.${m[1]}`;
+  m = t.match(/^((?:19|20)\d{2})\s+(\D.{1,})$/);
+  if (m) return `${m[2].trim()} · ${m[1]}`;
   return t;
+}
+function kirtanTitle(title: string, artist: string | null | undefined): string {
+  let t = (title || "").trim();
+  const a = (artist || "").trim();
+  if (a && t.length > a.length + 2 && t.toLowerCase().startsWith(a.toLowerCase())) {
+    const rest = t.slice(a.length).replace(/^[\s.,:;—–-]+/, "");
+    if (rest.length >= 2) t = rest.slice(0, 1).toLocaleUpperCase("ru") + rest.slice(1);
+  }
+  return kirtanDate(t).replace(/Майапур/g, "Маяпур").replace(/майапур/g, "маяпур");
 }
 
 async function kirtanAllManifest(env: Env, origin: string): Promise<Response> {
