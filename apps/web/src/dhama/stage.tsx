@@ -5,8 +5,9 @@
  * с шагами (data-steps) ставит классы on/past. Холсты рисуют только пока сцена в кадре.
  * Запасной вид: при «уменьшении движения» сцена не закрепляется, все шаги стоят подряд, холст — один кадр.
  */
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { CITIES, LAND, LAND_N } from "./globeData";
+import { SHADES, brush, globe, type Shade } from "./shade";
 
 /** Ход закреплённой сцены — для холстов, чтобы не читать стили на каждом кадре. */
 export const progress = new WeakMap<Element, number>();
@@ -38,7 +39,37 @@ let grade = 0; const GRADES = [2, 1.5, 1.15, 0.9];
  *  Память берёт, только когда подходит к экрану, и отдаёт, когда уходит: телефон не держит два десятка полных холстов. */
 /** lead — доля действия, которая проходит, пока сцена въезжает в экран. Слово владельца 28.12.2026: «Некрасиво, когда
  *  до анимации виден просто пустой экран»: к мигу, когда сцена встала, на ней уже есть что видеть. */
-export function Canvas({ draw, className, lead = 0 }: { draw: Draw; className?: string; lead?: number }) {
+export function Canvas({ draw, className, lead = 0, shade }: { draw: Draw; className?: string; lead?: number; shade?: Shade }) {
+  const [flat, setFlat] = useState(false); const toFlat = useCallback(() => setFlat(true), []);
+  return shade && !flat ? <Glass shade={shade} className={className} lead={lead} onFlat={toFlat} /> : <Flat draw={draw} className={className} lead={lead} />;
+}
+/** Сцена видеопроцессора. Холст появляется задолго до экрана, чтобы шейдер собрался заранее, и исчезает, когда сцена
+ *  ушла: телефон держит немного таких холстов. Не вышло — onFlat, и сцену рисует прежний холст. */
+function Glass({ shade, className, lead, onFlat }: { shade: Shade; className?: string; lead: number; onFlat: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = ref.current; if (!box) return; const pin = box.closest("[data-p]"), still = calm();
+    const aim = () => { const q = (pin && progress.get(pin)) ?? 0; return lead ? lead * smooth((pin && entry.get(pin)) ?? 0) + (1 - lead) * q : q; };
+    let c: HTMLCanvasElement | null = null, b: ReturnType<typeof brush> = null, raf = 0, shown = false, p = -1, last = 0, odd = false, late = 0, count = 0, g = 0, w = 0, h = 0, made = -1; const STEPS = [1, 0.8, 0.62, 0.48];
+    const size = () => { if (!c) return; w = box.clientWidth; h = box.clientHeight; if (!w || !h) return; made = g; const d = Math.min(shade.scale, window.devicePixelRatio || 1) * STEPS[g] * (w > 1100 ? 0.8 : 1); c.width = Math.max(1, Math.round(w * d)); c.height = Math.max(1, Math.round(h * d)); };
+    const once = () => { if (!b?.ready() || !c) return; if (made < 0) size(); b.paint(w, h, still ? 1 : p < 0 ? (p = aim()) : p, still ? 20 : performance.now() / 1000); c.style.opacity = "1"; };
+    const tick = (now: number) => {
+      raf = 0; if (!shown || !c) return; raf = requestAnimationFrame(tick); if (!b?.ready()) return; const gap = last ? now - last : 16.7; last = now; const to = aim(), from = p; const f = Math.min(4, gap / 16.7), far = to - p;
+      p = p < 0 || Math.abs(far) > 0.5 ? to : p + clamp(far * (1 - Math.pow(0.88, f)), -0.011 * f, 0.011 * f); if (Math.abs(to - p) < 0.00005) p = to;
+      odd = !odd; if (p === from && odd && made === g) return;
+      if (gap < 120) { count++; if (gap > 24) late++; } if (count >= 20) { if (late > 7 && g < STEPS.length - 1) g++; count = late = 0; } if (made !== g) size(); once();
+    };
+    const open = () => { if (c) return; c = document.createElement("canvas"); c.style.cssText = "position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 0.5s"; box.appendChild(c); made = -1; p = -1; b = brush(c, shade, () => { once(); if (shown && !raf) { last = 0; raf = requestAnimationFrame(tick); } }, onFlat); if (!b) onFlat(); };
+    const shut = () => { cancelAnimationFrame(raf); raf = 0; b?.free(); b = null; c?.remove(); c = null; };
+    const io = new IntersectionObserver((es) => { if (es[es.length - 1].isIntersecting) open(); else shut(); }, { rootMargin: "120% 0px" });
+    const eye = new IntersectionObserver((es) => { shown = es[es.length - 1].isIntersecting && !still; if (shown && !raf) { last = 0; raf = requestAnimationFrame(tick); } }, { rootMargin: "12% 0px" });
+    const ro = new ResizeObserver(() => { if (!c || made < 0 || (box.clientWidth === w && box.clientHeight === h)) return; size(); once(); });
+    io.observe(box); eye.observe(box); ro.observe(box);
+    return () => { io.disconnect(); eye.disconnect(); ro.disconnect(); shut(); };
+  }, [shade, lead, onFlat]);
+  return <div ref={ref} className={"mds-canvas" + (className ? ` ${className}` : "")} aria-hidden />;
+}
+function Flat({ draw, className, lead }: { draw: Draw; className?: string; lead: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const c = ref.current; const g = c?.getContext("2d"); if (!c || !g) return;
@@ -112,7 +143,7 @@ const drawWave: Draw = (g, w, h, p, t) => {
     }
   }
 };
-export const WaveCanvas = () => <Canvas draw={drawWave} lead={0.3} className="mds-canvas-wave" />;
+export const WaveCanvas = () => <Canvas draw={drawWave} shade={SHADES.wave} lead={0.3} className="mds-canvas-wave" />;
 
 /* ── глобус: от Маяпура свет расходится по городам, где есть храмы и центры ── */
 const DEG = Math.PI / 180; const MAYAPUR = [23.42 * DEG, 88.39 * DEG];
@@ -168,13 +199,15 @@ const drawGlobe: Draw = (g, w, h, p, t) => {
 };
 /** Земля точками суши: долгота повёрнута к зрителю. Для путешествия души. */
 export function earth(g: CanvasRenderingContext2D, cx: number, cy: number, R: number, lon: number, a: number) {
-  if (a <= 0.01 || R < 2) return; const { land } = points(); const l0 = lon * DEG, cl = Math.cos(l0), sl = Math.sin(l0), cf = Math.cos(18 * DEG), sf = Math.sin(18 * DEG);
+  if (a <= 0.01 || R < 2) return;
+  const disc = globe(82, 14); if (disc) { g.globalAlpha = a; g.drawImage(disc, cx - R, cy - R, R * 2, R * 2); g.globalAlpha = 1; return; }   // снимок Земли; пока он не пришёл — точки суши
+  const { land } = points(); const l0 = lon * DEG, cl = Math.cos(l0), sl = Math.sin(l0), cf = Math.cos(18 * DEG), sf = Math.sin(18 * DEG);
   g.globalAlpha = a; const sea = g.createRadialGradient(cx - R * 0.4, cy - R * 0.45, R * 0.1, cx, cy, R); sea.addColorStop(0, "rgb(58,112,206)"); sea.addColorStop(0.55, "rgb(16,46,122)"); sea.addColorStop(1, "rgb(4,10,38)"); g.fillStyle = sea; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill();
   const dot = Math.max(1, R / 74), skip = R < 70 ? 12 : 4;
   for (let i = 0; i < land.length; i += skip) { const v = land[i], y = land[i + 1], b = land[i + 2]; const z1 = v * cl + b * sl; const zz = y * sf + z1 * cf; if (zz < 0.02) continue; const x = b * cl - v * sl; const yy = y * cf - z1 * sf; g.fillStyle = `rgba(${Math.round(120 + 90 * zz)},${Math.round(176 + 56 * zz)},${Math.round(120 + 20 * zz)},${(0.25 + 0.7 * zz).toFixed(2)})`; g.fillRect(cx + x * R - dot / 2, cy - yy * R - dot / 2, dot, dot); }
   g.globalAlpha = 1;
 }
-export const GlobeCanvas = () => <Canvas draw={drawGlobe} lead={0.14} className="mds-canvas-globe" />;
+export const GlobeCanvas = () => <Canvas draw={drawGlobe} shade={SHADES.globe} lead={0.14} className="mds-canvas-globe" />;
 
 /** Река имён: ряды имён плывут навстречу друг другу вслед за прокруткой. Полный список стоит ниже. */
 export function River({ names }: { names: string[] }) {

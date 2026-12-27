@@ -50,7 +50,17 @@ export const own = (s: string | null | undefined): string => mahaprabhu(canon(s)
   .replace(/(?:Е\.М\. )?Шьямешвари Радхе(?: Деви Даси)?/g, "Е.М. Шьямешвари Радхе Деви Даси");
 
 const NB = "\u00a0"; const WJ = "\u2060";
-export const typo = (s: string): string => {
+/** Склейка не длиннее строки телефона: из длинной цепочки уходят мягкие пробелы, остаются предлоги, числа и тире. Иначе
+ *  браузер рвёт её посреди слова или уносит точку на новую строку (снимки владельца 28.12.2026). */
+const FIT = 16;
+const loosen = (s: string): string => s.split(" ").map((c) => {
+  if (c.replace(/\u2060/g, "").length <= FIT) return c;
+  const w = c.split(NB); let out = w[0];
+  for (let i = 1; i < w.length; i++) out += (/^[«„(]*(?:[А-Яа-яЁёA-Za-z]{1,2}|Е\.[СМ]\.|глава|стихи?|тексты?|том|№|\d+)$/.test(w[i - 1]) || /^(?:[—–]|\d|(?:же|ли|бы|ж|б)(?![а-яё]))/.test(w[i]) ? NB : " ") + w[i];
+  return out.split(" ").map((x) => (x.replace(/\u2060/g, "").length > FIT + 2 ? x.replace(/-\u2060/g, "-") : x)).join(" ");
+}).join(" ");
+export const typo = (s: string): string => loosen(knit(s));
+const knit = (s: string): string => {
   const glue = (x: string) => x.replace(/(^|[\s\u00a0(«„])([А-Яа-яЁё]{1,2}) (?=\S)/g, (_m, a, w) => a + w + NB);
   // в подписи и короткой фразе имя не рвётся; в длинном абзаце склеенные имена оставляют рваный край, там они переносятся как обычные слова
   const names = (x: string) => (s.length > 170 ? x : x.replace(/Шримати (?=[А-ЯЁ])/g, "Шримати" + NB)

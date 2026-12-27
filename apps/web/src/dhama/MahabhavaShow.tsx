@@ -40,6 +40,7 @@ type Scene = { proofs?: Proof[] } & (
   | { t: "quote"; text: string; sign: string | null; own?: boolean; big?: boolean; fx?: "union" | "names" }   // own — слово самого даса, а не писаний
   | { t: "wave"; eyebrow: string; intro: string; steps: { verb: string; pre?: string; name: string; post?: string; note?: string; id?: string | null; img?: string; ar?: [number, number]; credit?: string }[]; close?: string; sign: string }
   | { t: "vision"; fx: VisionFx; parts: VisionPart[]; legend?: string; chapter?: string }
+  | { t: "chain"; eyebrow: string; title: string; names: string[]; marks: Record<string, string>; sign: string }   // парампара: marks — какое звено подняло волну
   | { t: "prophecy"; say: string; translit: string; verse: string; source: string; close: string; sign: string }
   | { t: "clip"; src: string; poster: string; dur?: number; eyebrow?: string; title: string; paras: string[]; sign: string }
   | { t: "road"; title: string; stops: Stop[] }
@@ -47,6 +48,9 @@ type Scene = { proofs?: Proof[] } & (
   | { t: "guests"; guests: Guest[] }
   | { t: "chronicle"; months: Guest[] }
   | { t: "instagram"; feed: Guest[] });
+
+interface Icon { has: string; src: string; alt: string; ar: [number, number] }
+const iconOf = (text: string, icons?: Icon[]) => { const x = icons?.find((y) => text.includes(y.has)); return x ? <img className="mds-icon" src={sharp(x.src)} alt={x.alt} width={x.ar[0]} height={x.ar[1]} loading="lazy" decoding="async" onError={liteFallback(x.src)} /> : null; };
 
 interface Stop { place: string; when: string; text: string; kind: "video" | "image"; src: string; poster?: string; dur?: number }
 /** Где встаёт сцена из постов: рядом со сценой этого вида, в которой есть эти слова. */
@@ -79,6 +83,10 @@ interface Extras {
   words?: Record<string, string>;
   /** старые снимки — ниже, новые впереди: какая по счёту сцена этого вида куда встаёт */
   moves?: { t: Scene["t"]; n: number; before: Anchor }[];
+  /** образ над цитатой: слова, по которым она узнаётся, и сам снимок */
+  icons?: Icon[];
+  /** цитаты базы, которые уступили место другой сцене: слова, по которым они узнаются */
+  skip?: string[];
   /** снимок первого экрана на телефоне */
   hero_tall?: string;
   /** ширина и высота каждого снимка страницы */
@@ -213,6 +221,7 @@ function build(blocks: Block[]) {
     const s = old.filter((y) => y.t === m.t)[m.n]; const from = s ? scenes.indexOf(s) : -1; if (from < 0 || find(m.before) < 0) continue;
     scenes.splice(from, 1); scenes.splice(find(m.before), 0, s);
   }
+  for (const x of extras.skip ?? []) { const k = scenes.findIndex((s) => s.t === "quote" && s.text.includes(x)); if (k >= 0) scenes.splice(k, 1); }
   // снимок, который стоит в галерее, в хронике не повторяется
   const shown = new Set((extras.scenes ?? []).flatMap((x) => (x.scene.t === "rail" ? x.scene.images : []))); if (extras.hero_tall) shown.add(extras.hero_tall);
   for (const s of scenes) if (s.t === "chronicle") s.months = s.months.map((m) => ({ ...m, items: m.items.filter((x) => !shown.has(x.src)) })).filter((m) => m.items.length);
@@ -388,7 +397,7 @@ function RosterList({ g, onOpen }: { g: RosterGroup; onOpen?: (id: string) => vo
 }
 /** Главы в меню: те же заголовки, только длинные укорочены до сути. */
 const CHAPTER: Record<string, string> = { "Спутники Гауранги Махапрабху вновь проявляются в этом мире": "Спутники Гауранги Махапрабху", "История проявления Махабхава Дхамы": "История проявления", "С 2017 года проявлено более 150 Личностей": "Личности на алтаре" };
-const STATUS_ORDER: [AltarStatus, string][] = [["altar", "На алтаре"], ["way", "В пути к Дхаме"], ["plan", "В плане"]];
+const STATUS_ORDER: [AltarStatus, string][] = [["altar", "В Махабхава Дхаме"], ["way", "В пути к Дхаме"], ["plan", "В плане"]];
 function Roster({ groups, onOpen }: { groups: RosterGroup[]; onOpen?: (id: string) => void }) {
   const part = (st: AltarStatus) => groups.filter((g) => (g.status ?? "altar") === st);
   return <div className="mds-roster">{STATUS_ORDER.map(([st, label]) => {
@@ -412,7 +421,8 @@ function Sign({ text, gloss }: { text: string; gloss?: Proof["gloss"] }) {
         if (/^(?:перевод|наш перевод|комментарий|объяснение)/i.test(x)) return <small key={i}>{typo(x.slice(0, 1).toLocaleUpperCase("ru") + x.slice(1))}</small>;
         const [y, by] = x.split(/,? (?=(?:комментарий|объяснение) )/); const m = y.match(/^(«[^»]+»|[^,«]+?)(?:,? (?=«)|, )([\s\S]+)$/);
         const place = m && m[2].split(", ").map((q) => (/^\d+$/.test(q) ? `стих ${q}` : q));
-        return <span key={i}><cite>{say(typo(m ? m[1] : y))}</cite>{place && <i>{place.map((q, k) => <span key={k}>{typo(q)}</span>)}</i>}{by && <small>{typo(by.slice(0, 1).toLocaleUpperCase("ru") + by.slice(1))}</small>}</span>;
+        const book = place && place.length > 1 && /^«/.test(place[0]) ? place.shift() : null;   // книга — своей строкой, место в ней — следующей
+        return <span key={i}><cite>{say(typo(m ? m[1] : y))}</cite>{book && <i>{typo(book)}</i>}{place && <i>{place.map((q, k) => <span key={k}>{typo(q)}</span>)}</i>}{by && <small>{typo(by.slice(0, 1).toLocaleUpperCase("ru") + by.slice(1))}</small>}</span>;
       })}</figcaption>
     </>
   );
@@ -425,14 +435,31 @@ function Lit({ text, hot }: { text: string; hot?: string }) {
   return <span className="mds-dim">{text.slice(0, i)}<em>{hot}</em>{text.slice(i + hot.length)}</span>;
 }
 
+/** Парампара: 32 звена на одной золотой нити, и нить загорается вслед за прокруткой. Где поднялась волна — имя крупнее. */
+function Chain({ s }: { s: Extract<Scene, { t: "chain" }> }) {
+  const n = s.names.length;
+  return (
+    <section className="mds-scene"><div className="mds-col">
+      <div className="mds-eyebrow mds-reveal">{s.eyebrow}</div>
+      <h2 className="mds-headline mds-reveal">{typo(s.title)}</h2>
+      <ol className="mds-chain" data-p style={vars({ "--n": n })}>{s.names.map((x, k) => {
+        const m = x.match(/^(.+?) (\(.+\))$/); const mark = s.marks[k];
+        return <li key={k} className={k === n - 1 ? "fin" : mark ? "wave" : undefined} style={vars({ "--i": k })}><i>{k + 1}</i><div>{mark && <small>{typo(mark)}</small>}<b>{typo(m ? m[1] : x)}</b>{m && <span>{typo(m[2])}</span>}</div></li>;
+      })}</ol>
+      <figure className="mds-chain-src"><Sign text={s.sign} /></figure>
+    </div></section>
+  );
+}
+
 /** Опора под словами даса: одна цитата или несколько рядом, каждая со своей ссылкой. */
-function Proofs({ items, center, narrow }: { items: Proof[]; center: boolean; narrow: boolean }) {
+function Proofs({ items, center, narrow, icons }: { items: Proof[]; center: boolean; narrow: boolean; icons?: Icon[] }) {
   return (
     <section className="mds-scene mds-proofs">
       <div className="mds-col" style={narrow ? undefined : { maxWidth: 1024 }}>
         <div className={`mds-proof-grid${items.length > 1 ? " many" : center ? " one" : ""}`}>{items.map((x, k) => (
           <figure key={k} className="mds-reveal" style={vars({ "--d": `${(k % 2) * 120}ms` })}>
-            <blockquote className={x.text.length < 100 ? "short" : undefined} style={VERSE}><Lit text={typo(x.text)} hot={hotIn(typo(x.text), x.key)} /></blockquote>
+            {iconOf(x.text, icons)}
+            <blockquote className={x.text.length < 90 ? "short" : x.text.length > 230 ? "long" : undefined} style={VERSE}><Lit text={typo(x.text)} hot={hotIn(typo(x.text), x.key)} /></blockquote>
             <Sign text={x.sign} gloss={x.gloss} />
           </figure>
         ))}</div>
@@ -524,9 +551,9 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
   scenes.forEach((s, i) => {
     const tight = afterChapter && (s.t === "rail" || s.t === "figure" || s.t === "text" || s.t === "mile" || s.t === "statement" || s.t === "roster");
     const cls = "mds-scene" + (tight ? " mds-tight" : "");
-    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road" && s.t !== "vision";
+    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road" && s.t !== "vision" && s.t !== "chain";
     if (s.proofs) afterChapter = false;
-    const proofs = s.proofs ? <Proofs key={`${i}p`} items={s.proofs} center={s.t === "quote"} narrow={s.t === "text"} /> : null;
+    const proofs = s.proofs ? <Proofs key={`${i}p`} items={s.proofs} center={s.t === "quote"} narrow={s.t === "text"} icons={extras.icons} /> : null;
     switch (s.t) {
       case "path":
         if (!numsShown && s.steps.length > 9) out.push(<BhaktiPath key={i} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />);
@@ -541,7 +568,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         if (proofs) out.push(proofs);
         if (!numsShown) { numsShown = true; out.push(
           <section key={`${i}n`} className="mds-scene"><div className="mds-nums">
-            <div className="mds-num mds-reveal"><b className="mds-gold">150+</b><span>Личностей на алтаре</span></div>
+            <div className="mds-num mds-reveal"><b className="mds-gold">150+</b><span>Личностей в Махабхава Дхаме</span></div>
             <div className="mds-num mds-reveal"><b className="mds-gold">2010</b><span>Год, когда всё началось</span></div>
             {/* слово основателя 26.12.2026: встречи не считаются — их знак «бесконечность» */}
             <div className="mds-num mds-reveal"><b className="mds-gold">∞</b><span>Встреч с гостями Дхамы</span></div>
@@ -574,11 +601,13 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         if (s.fx === "union") { out.push(<Union key={i} text={s.text} sign={s.sign} />); break; }
         if (s.fx === "names" && extras.roster) out.push(<section key={`${i}r`} className="mds-scene mds-tight"><River names={extras.roster.filter((g) => (g.status ?? "altar") === "altar").flatMap((g) => g.items.map((x) => x.name))} /></section>);
         out.push(<section key={i} className="mds-scene"><figure className={"mds-quote mds-reveal" + (s.own ? " mds-own" : "") + (s.big ? " mds-big" : "")}>
-          <blockquote className={s.text.length > 260 ? "long" : undefined}>{say(typo(s.text))}</blockquote>
+          {iconOf(s.text, extras.icons)}
+          <blockquote className={s.text.length > 260 ? "long" : s.text.length > 130 ? "mid" : undefined}>{say(typo(s.text))}</blockquote>
           {s.sign && <Sign text={s.sign} />}
         </figure></section>);
         break;
       case "wave": out.push(<Wave key={i} s={s} onOpen={onOpen} />); break;
+      case "chain": out.push(<Chain key={i} s={s} />); break;
       case "prophecy": out.push(<Prophecy key={i} s={s} />); break;
       case "clip": out.push(<section key={i} className="mds-scene"><Clip s={s} /></section>); break;
       case "road": out.push(<section key={i} className="mds-scene" data-ch="Врадж и Маяпур"><Road s={s} /></section>); break;

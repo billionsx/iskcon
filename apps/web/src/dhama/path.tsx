@@ -12,7 +12,7 @@ import { LEAVES, plant, shoot, sprig } from "./flora";
 import { hotIn, typo } from "./canon";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 
-interface Stage { name: string; ru: string; text: string; key?: string; signs?: string[]; sign: string; vine: string; at: string }
+interface Stage { name: string; ru: string; text: string; key?: string; signs?: string[]; sign: string; vine: string; at: string; img?: string; ar?: [number, number]; alt?: string }
 const M = "Шри Чайтанья Чаритамрита, Мадхья-лила, глава ", BY = " · комментарий Шрилы Прабхупады";
 export const STAGES: Stage[] = [
   { name: "śraddhā", ru: "вера", vine: "«семя преданного служения»", at: "Мадхья 19.151",
@@ -44,9 +44,9 @@ export const STAGES: Stage[] = [
   { name: "anurāga", ru: "следствие привязанности", vine: "«вкус любви к Богу усиливается по мере ее развития»", at: "Мадхья 23.44",
     text: "«…даже насладившись обществом своего возлюбленного, преданный не чувствует полного удовлетворения. В таком состоянии он видит Господа по-разному».", key: "не чувствует полного удовлетворения", sign: M + "6, стих 13" + BY },
   { name: "mahābhāva", ru: "высшее проявление экстатической любви", vine: "", at: "",
-    text: "«Проявлять махабхаву способна только Радхарани, однако позднее, когда явился Шри Кришна Чайтанья, чтобы Самому испытать любовь, переживаемую Радхарани, Он тоже проявил все признаки махабхавы».", sign: "«Нектар преданности», глава 28" },
+    text: "«Проявлять махабхаву способна только Радхарани, однако позднее, когда явился Шри Кришна Чайтанья, чтобы Самому испытать любовь, переживаемую Радхарани, Он тоже проявил все признаки махабхавы».", sign: "«Нектар преданности», глава 28", img: "/media/radharani.webp", ar: [1400, 1400], alt: "Шримати Радхарани" },
   { name: "mahābhāva", ru: "признаки, которые явил Гауранга Махапрабху", vine: "", at: "",
-    text: "«Он цепенел, Его бросало в дрожь, Он покрывался испариной, бледнел, проливал потоки слез, и голос Его прерывался. Все Его существование было пронизано духовным счастьем».", sign: M + "2, стих 72" },
+    text: "«Он цепенел, Его бросало в дрожь, Он покрывался испариной, бледнел, проливал потоки слез, и голос Его прерывался. Все Его существование было пронизано духовным счастьем».", sign: M + "2, стих 72", img: "/media/site/acharya/gauranga-arati.jpg", ar: [1544, 1004], alt: "Гауранга Махапрабху" },
 ];
 const N = STAGES.length, SPAN = N + 0.8, LIGHT = N - 2;   // LIGHT — ступень, с которой экран залит сиянием
 
@@ -215,6 +215,7 @@ export function BhaktiPath({ source, lit }: { source: (sign: string) => ReactNod
         const s = step(k);
         return (
           <li key={k} {...s} className={s.className + (k >= LIGHT ? " sun" : "")}>
+            {x.img && <img className="mds-way-pic" src={x.img} alt={x.alt} width={x.ar?.[0]} height={x.ar?.[1]} loading="lazy" decoding="async" />}
             <b style={verse}>{x.name}</b>
             <strong>{typo(x.ru)}</strong>
             <blockquote style={verse}>{x.signs ? typo(x.text) : lit(typo(x.text), hotIn(typo(x.text), x.key))}</blockquote>

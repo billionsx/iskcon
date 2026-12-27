@@ -14,6 +14,16 @@ import visits_media as vm
 
 SLUG = "/mahabhava"; ORD = 8999
 x = json.loads((vm.ROOT / "docs" / "data" / "dhama" / "original-extras.json").read_text(encoding="utf-8"))
+# снимки со страниц владельца, которых ещё нет в своём хранилище: целиком, без обрезки, шириной до 1600
+if x.get("fetch"):
+    import io, urllib.request
+    from PIL import Image
+    s3 = vm.s3()
+    for key, url in x["fetch"].items():
+        if s3.list_objects_v2(Bucket=vm.BUCKET, Prefix=key).get("KeyCount"): continue
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=90) as r: im = Image.open(io.BytesIO(r.read())).convert("RGB")
+        im.thumbnail((1600, 1600), Image.LANCZOS); b = io.BytesIO(); im.save(b, "JPEG", quality=88, optimize=True, progressive=True)
+        s3.put_object(Bucket=vm.BUCKET, Key=key, Body=b.getvalue(), ContentType="image/jpeg", CacheControl="public, max-age=31536000, immutable"); print(f"::notice::{key}: {im.size}, {len(b.getvalue()) // 1024} КБ")
 n = 0
 for c in x["captions"]:
     ph = ",".join("?" * len(c["keys"]))
@@ -21,7 +31,7 @@ for c in x["captions"]:
     for h in hit:
         vm.d1("UPDATE content_blocks SET text = ? WHERE slug = ? AND ord = ?", (c["caption"], SLUG, h["ord"])); n += 1
 print(f"::notice::подписей к фотографиям проставлено: {n} из {len(x['captions'])}")
-KEYS = ("eyebrow", "visitors", "roster", "youtube", "titles", "statement", "altar", "essay_link", "slogan", "scenes", "proofs", "scripture", "words", "moves", "hero_tall", "dims")
+KEYS = ("eyebrow", "visitors", "roster", "youtube", "titles", "statement", "altar", "essay_link", "slogan", "scenes", "proofs", "scripture", "words", "moves", "hero_tall", "dims", "icons")
 payload = json.dumps({k: x[k] for k in KEYS if x.get(k)}, ensure_ascii=False)
 vm.d1("DELETE FROM content_blocks WHERE slug = ? AND ord = ?", (SLUG, ORD))
 vm.d1("INSERT INTO content_blocks (slug, ord, kind, text, image) VALUES (?,?,?,?,?)", (SLUG, ORD, "extras", payload, None))

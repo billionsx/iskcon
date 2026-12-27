@@ -29,10 +29,23 @@ await p.evaluate(() => {
     }
     return bad;
   };
+  // набор: слово, разорванное посередине; точка или разделитель в начале строки; строка из одного короткого слова посреди текста
+  window.__set = () => {
+    const bad = []; const step = [...root.querySelectorAll(".mds-step")]; const was = step.map((e) => e.style.cssText); step.forEach((e) => { e.style.visibility = "visible"; });
+    for (const e of root.querySelectorAll(".mds-main :is(blockquote, h2, h3, h4, p, figcaption, cite, small, b, .mds-src i)")) {
+      if (e.closest("[aria-hidden=true]") || !e.getClientRects().length) continue; const chars = []; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let n;
+      while ((n = w.nextNode())) for (let i = 0; i < n.length; i++) { const c = n.data[i]; if (c === "\u2060") continue; const g = document.createRange(); g.setStart(n, i); g.setEnd(n, i + 1); const r = g.getClientRects()[0]; chars.push([c, r && r.width ? r.top + r.height / 2 : null, r ? r.right : 0]); }
+      const say = (kind, i) => bad.push({ kind, at: place(e), a: chars.slice(Math.max(0, i - 24), i + 24).map((x) => x[0]).join("") }); let prev = null;
+      for (let i = 0; i < chars.length; i++) { const [c, y] = chars[i]; if (y === null || /\s/.test(c)) { prev = null; continue; } if (prev && y - prev[1] > 8 && !/[-—–]/.test(prev[0])) { say("разрыв внутри слова", i); break; } prev = chars[i]; }
+      if (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display === "block") bad.push({ kind: "шире своего места", at: place(e), a: e.textContent.slice(0, 60) });
+    }
+    step.forEach((e, i) => { e.style.cssText = was[i]; }); return bad;
+  };
   // едем, как палец: по нескольку пикселей на кадр, взгляд — каждый третий кадр
   window.__run = (from, to, px) => new Promise((done) => { collect(); let y = from, k = 0; const f = () => { y += px; root.scrollTop = y; if (++k % 3 === 0) { const bad = window.__look(); if (bad.length) return done({ y, bad }); } if (y < to) requestAnimationFrame(f); else done({ y, bad: [] }); }; root.scrollTop = from; setTimeout(() => requestAnimationFrame(f), 250); });
 });
 const end = await p.evaluate(() => { const r = document.querySelector(".mds"); return r.scrollHeight - r.clientHeight; });
+if (part === 0) for (const x of await p.evaluate(() => window.__set())) console.log("НАБОР", JSON.stringify(x));
 const t0 = Date.now(); let y = (end * part) / parts, n = 0; const stop = (end * (part + 1)) / parts;
 while (y < stop && Date.now() - t0 < 200000) {
   const r = await p.evaluate(([a, z]) => window.__run(a, z, 34), [y, stop]); y = r.y;

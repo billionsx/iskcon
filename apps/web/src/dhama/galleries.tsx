@@ -7,7 +7,7 @@
  * Второе правило — слово владельца 28.12.2026: «Галерея, когда я не могу пролистать вниз, пока не пролистаю
  * все фото — глупость». Ни одна галерея не держит страницу: вбок листает палец, вниз — всегда страница.
  */
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type TouchEvent } from "react";
 import { FilmViewer, type Frame } from "./FilmViewer";
 import { AudioShowcaseCard } from "../AudioShowcaseCard";
 import type { Guest, GuestItem } from "./DhamaGuests";
@@ -58,8 +58,28 @@ const Cinema = ({ s, tap, n }: Look) => (
   ))}</Swipe>
 );
 
+/** Ровные ряды: в каждом ряду кадры одной высоты, ряд заполняет ширину точно от края до края. Ни полей, ни обрезки, ни
+ *  ступенек (снимок владельца 28.12.2026: «Apple так криво не верстает»). aim — сколько ширин высоты помещается в ряд,
+ *  по кругу; из ближайших кадров берётся тот, с которым ряд выходит точнее. */
+function pack(r: number[], aim: number[]): number[][] {
+  const left = r.map((_, k) => k), rows: number[][] = []; const sum = (a: number[]) => a.reduce((m, k) => m + r[k], 0);
+  while (left.length) {
+    const T = aim[rows.length % aim.length], row = [left.shift() as number];
+    while (left.length && sum(row) < T * 0.86) { const near = left.slice(0, 5); const best = near.reduce((m, k) => (Math.abs(sum(row) + r[k] - T) < Math.abs(sum(row) + r[m] - T) - 0.02 ? k : m)); left.splice(left.indexOf(best), 1); row.push(best); }
+    rows.push(row.sort((a, b) => a - b));
+  }
+  const last = rows[rows.length - 1]; if (rows.length > 1 && sum(last) < aim[(rows.length - 1) % aim.length] * 0.7) { rows.pop(); rows[rows.length - 1].push(...last); }
+  return rows;
+}
+function Rows({ s, tap, kind, aim, wide, caps }: Look & { kind: string; aim: number[]; wide: number[]; caps?: boolean }) {
+  const big = useColumns() > 2; const rows = pack(s.images.map((x) => ratioOf(x)), big ? wide : aim);
+  return <div className={`mds-rows is-${kind}`}>{rows.map((row, i) => <div key={i} className="mds-reveal">{row.map((k) => {
+    const st = { flex: `${ratioOf(s.images[k])} 1 0` }, sz = big ? "40vw" : row.length > 2 ? "34vw" : row.length > 1 ? "50vw" : "100vw";
+    return caps ? <figure key={k} style={st}>{tap(k, undefined, undefined, sz)}{s.caps[k] && <figcaption>{typo(s.caps[k] as string)}</figcaption>}</figure> : tap(k, undefined, st, sz);
+  })}</div>)}</div>;
+}
 /** 2 · Стена: двадцать даршанов рядом, одним взглядом. */
-const Wall = ({ s, tap }: Look) => <div className="mds-wall-grid">{s.images.slice(0, 20).map((_, k) => tap(k, "mds-reveal", vars({ "--d": `${(k % 4) * 60}ms` }), "(min-width: 760px) 14vw, 25vw"))}</div>;
+const Wall = (x: Look) => <Rows {...x} s={{ ...x.s, images: x.s.images.slice(0, 20) }} kind="wall" aim={[2.6]} wide={[6]} />;
 
 /** 3 · Лента гостей: кадры одной высоты, каждый своей ширины, имя под снимком. */
 function Ribbon({ s, tap, n }: Look) {
@@ -74,42 +94,34 @@ function Ribbon({ s, tap, n }: Look) {
   );
 }
 
-/** 4 · Личности: ровная сетка. Рамка у всех одна, портрет в ней целиком, имена стоят на одной линии. */
-const Faces = ({ s, tap }: Look) => <div className="mds-faces">{s.images.map((src, k) => (
-  <figure key={k} className="mds-reveal" style={vars({ "--d": `${(k % 2) * 80}ms` })}><div className="mds-face"><img className="mds-show-air" src={lite(src)} alt="" aria-hidden loading="lazy" decoding="async" />{tap(k, undefined, undefined, "(min-width: 760px) 24vw, 48vw")}</div>{s.caps[k] && <figcaption>{typo(s.caps[k] as string)}</figcaption>}</figure>
-))}</div>;
+/** 4 · Личности: портреты целиком, в ряду одной высоты, имена стоят на одной линии. */
+const Faces = (x: Look) => <Rows {...x} kind="faces" aim={[1.3]} wide={[3.4]} caps />;
 
-/** 5 · Течение: столбцы плывут с разной скоростью. */
-function Drift({ s, tap }: Look) {
-  const cols: number[][] = [[], [], []]; const high = [0, 0, 0];
-  s.images.forEach((src, k) => { const c = high.indexOf(Math.min(...high)); cols[c].push(k); high[c] += 1 / ratioOf(src); });
-  return <div className="mds-drift" data-p>{cols.map((c, i) => <div key={i} style={vars({ "--k": [0, -1, 0.6][i] })}>{c.map((k) => tap(k, undefined, undefined, "(min-width: 760px) 33vw, 50vw"))}</div>)}</div>;
-}
+/** 5 · Течение: крупный ряд, за ним мельче и ещё мельче. */
+const Drift = (x: Look) => <Rows {...x} kind="drift" aim={[1.33, 2.1]} wide={[2.7, 4]} />;
 
-/** 6 · Витрина: большой кадр и ряд маленьких под ним. */
-function Showcase({ s, tap }: Look) {
-  const [at, setAt] = useState(0);
+/** 6 · Витрина: кадр целиком, под ним лента миниатюр одной высоты; листается пальцем и касанием, как «Фото» на iPhone. */
+function Showcase({ s, tap, n }: Look) {
+  const [at, setAt] = useState(0); const row = useRef<HTMLDivElement>(null); const x0 = useRef<number>(0);
+  const go = (k: number) => { const j = Math.max(0, Math.min(n - 1, k)); setAt(j); const el = row.current, b = el?.children[j] as HTMLElement | undefined; if (el && b) el.scrollTo({ left: b.offsetLeft - (el.clientWidth - b.offsetWidth) / 2, behavior: "smooth" }); };
   return (
     <div className="mds-show mds-reveal">
-      <div className="mds-show-main">{s.images.map((src, k) => <div key={k} className={k === at ? "on" : undefined} aria-hidden={k !== at}><img className="mds-show-air" src={lite(src)} alt="" aria-hidden loading="lazy" decoding="async" />{tap(k, undefined, undefined, "(min-width: 760px) 60vw, 100vw")}</div>)}</div>
-      <div className="mds-show-row">{s.images.map((src, k) => <button key={k} type="button" aria-label={`Показать фото ${k + 1}`} aria-pressed={k === at} onClick={() => setAt(k)}><Pic src={src} sizes="96px" /></button>)}</div>
+      <div className="mds-show-main" style={vars({ "--ar": ratioOf(s.images[at]) })} onTouchStart={(e: TouchEvent) => { x0.current = e.touches[0].clientX; }} onTouchEnd={(e: TouchEvent) => { const d = e.changedTouches[0].clientX - x0.current; if (Math.abs(d) > 44) go(at + (d < 0 ? 1 : -1)); }}>
+        {s.images.map((_, k) => <div key={k} className={k === at ? "on" : undefined} aria-hidden={k !== at}>{tap(k, undefined, undefined, "(min-width: 760px) 60vw, 100vw")}</div>)}
+      </div>
+      <div ref={row} className="mds-show-row">{s.images.map((src, k) => <button key={k} type="button" style={vars({ "--ar": ratioOf(src) })} aria-label={`Показать фото ${k + 1}`} aria-pressed={k === at} onClick={() => go(k)}><Pic src={src} sizes="96px" /></button>)}</div>
     </div>
   );
 }
 
-/** 7 · Полотно: ряды от края до края без зазоров, ширина каждого кадра — по его пропорции. */
-const Canvas4 = ({ s, tap }: Look) => {
-  const rows: number[][] = []; let row: number[] = [], sum = 0;
-  s.images.forEach((src, k) => { row.push(k); sum += ratioOf(src); if (sum >= 1.3) { rows.push(row); row = []; sum = 0; } });
-  if (row.length) rows.push(row);
-  return <div className="mds-cloth">{rows.map((r, i) => <div key={i} className="mds-reveal">{r.map((k) => tap(k, undefined, { flex: `${ratioOf(s.images[k])} 1 0` }, "(min-width: 760px) 50vw, 60vw"))}</div>)}</div>;
-};
+/** 7 · Полотно: ряды от края до края почти без зазоров. */
+const Cloth = (x: Look) => <Rows {...x} kind="cloth" aim={[1.33, 1.5]} wide={[3.2]} />;
 
 /** 8 · Прогулка: картина одной высоты тянется вбок свободно, без остановок. */
 const Walk = ({ s, tap }: Look) => <div className="mds-walk mds-reveal">{s.images.map((src, k) => tap(k, undefined, vars({ "--ar": ratioOf(src) }), "(min-width: 760px) 50vw, 80vw"))}</div>;
 
-/** 9 · Разворот: крупные и малые кадры чередуются слева и справа и расходятся на ходу. */
-const Spread = ({ s, tap }: Look) => <div className="mds-spread">{s.images.map((src, k) => <div key={k} data-p className={ratioOf(src) > 1 ? "w" : "t"}>{tap(k, "mds-reveal", undefined, "(min-width: 760px) 55vw, 84vw")}</div>)}</div>;
+/** 9 · Разворот: крупные кадры в полях страницы, с воздухом между ними. */
+const Spread = (x: Look) => <Rows {...x} kind="spread" aim={[1.33]} wide={[2.4]} />;
 
 /** 10 · Две реки: ряды плывут навстречу друг другу вслед за прокруткой. */
 const Rivers = ({ s, tap, n }: Look) => {
@@ -120,14 +132,11 @@ const Rivers = ({ s, tap, n }: Look) => {
 /** 11 · Колода: средний кадр впереди, соседние стоят за ним, как карты в руке. */
 const Deck = ({ s, tap, n }: Look) => <Swipe kind="deck" n={n}>{s.images.map((src, k) => <figure key={k} style={vars({ "--ar": ratioOf(src) })}>{tap(k, undefined, undefined, "(min-width: 760px) 40vw, 76vw")}</figure>)}</Swipe>;
 
-/** 12 · Створки: высокие полотна поднимаются одно за другим. */
-const Panels = ({ s, tap }: Look) => <div className="mds-panels" data-p>{s.images.map((_, k) => tap(k, undefined, vars({ "--i": k }), "(min-width: 760px) 25vw, 50vw"))}</div>;
+/** 12 · Створки: высокие полотна рядом. */
+const Panels = (x: Look) => <Rows {...x} kind="panels" aim={[1]} wide={[2.2]} />;
 
-/** 13 · Мозаика: крупные и мелкие плитки одной пропорции. */
-function Bento({ s, tap }: Look) {
-  const wide = s.images.map((src, k) => ({ k, r: ratioOf(src) })); const order = [...wide.filter((x) => x.r > 1.1), ...wide.filter((x) => x.r <= 1.1).sort((a, b) => a.r - b.r)];
-  return <div className="mds-bento">{order.map((x, i) => tap(x.k, "mds-reveal" + (x.r > 1.1 && i % 7 === 0 ? " big" : x.r > 0.9 && x.r <= 1.1 ? " big" : ""), vars({ "--d": `${(i % 3) * 70}ms` }), "(min-width: 760px) 50vw, 100vw"))}</div>;
-}
+/** 13 · Мозаика: крупный ряд сменяется мелким. */
+const Bento = (x: Look) => <Rows {...x} kind="bento" aim={[1.5, 1.33, 2.2]} wide={[3, 4.4]} />;
 
 /** 14 · Альбом: развороты по три кадра, большой и два малых; листаются, как страницы. */
 const Album = ({ s, tap }: Look) => {
@@ -148,7 +157,7 @@ const Rhythm = ({ s, tap }: Look) => <div className="mds-rhythm">{s.images.map((
 /** 17 · Полотна: на телефоне каждое следующее ложится поверх прежнего, на широком экране стоят рядом. */
 const Triptych = ({ s, tap }: Look) => <div className="mds-triptych">{s.images.map((_, k) => <div key={k}>{tap(k, undefined, undefined, "(min-width: 760px) 33vw, 100vw")}</div>)}</div>;
 
-const LOOKS = { cinema: Cinema, wall: Wall, ribbon: Ribbon, stack: Faces, drift: Drift, showcase: Showcase, cloth: Canvas4, walk: Walk, spread: Spread, rivers: Rivers, deck: Deck, panels: Panels, bento: Bento, depth: Album, deities: Deities, rhythm: Rhythm, triptych: Triptych };
+const LOOKS = { cinema: Cinema, wall: Wall, ribbon: Ribbon, stack: Faces, drift: Drift, showcase: Showcase, cloth: Cloth, walk: Walk, spread: Spread, rivers: Rivers, deck: Deck, panels: Panels, bento: Bento, depth: Album, deities: Deities, rhythm: Rhythm, triptych: Triptych };
 export type LookName = keyof typeof LOOKS;
 /** Порядок раскладок по ходу страницы: соседние не похожи. */
 export const LOOK_ORDER: LookName[] = ["cinema", "wall", "ribbon", "stack", "drift", "showcase", "cloth", "walk", "spread", "rivers", "deck", "panels", "bento", "depth"];
