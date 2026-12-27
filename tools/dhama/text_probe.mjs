@@ -8,8 +8,14 @@ const b = await webkit.launch(); const c = await b.newContext({ viewport: { widt
 const p = await c.newPage(); let at = 0;
 await p.addInitScript((gl) => { const was = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { if (/webgl/.test(k)) { if (!gl) return null; const g = was.call(this, k, ...a); console.log("webgl " + (g ? "есть" : "нет") + " · " + (this.parentElement?.closest("section")?.className || "")); return g; } return was.call(this, k, ...a); }; }, process.env.GL !== "0"); p.on("crash", () => { console.log("СТРАНИЦА УПАЛА", W, H, "часть", part, "у", Math.round(at), mem()); process.exit(1); }); p.on("console", (m) => { if (/webgl|context|memory|shade/i.test(m.text())) console.log("КОНСОЛЬ", Math.round(at), m.text().slice(0, 160)); });
 const mem = () => execSync("ps -eo rss,comm --sort=-rss | head -4").toString().replace(/\s+/g, " ");
+// без чего страница перестаёт падать: 2d — холстов нет, img — снимков, vid — роликов, css — нового набора строк, look — самой проверки
+const off = process.env.OFF || "";
+if (off === "2d") await p.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
+if (off === "img") await c.route(/\.(webp|jpe?g|png|avif)(\?|$)/, (r) => r.abort());
+if (off === "vid") await c.route(/\.(mp4|mov|webm|m4v)(\?|$)/, (r) => r.abort());
 await p.goto(url, { waitUntil: "load" }); await p.waitForSelector(".mds-pin", { timeout: 60000 }); await p.waitForTimeout(2500);
 fs.mkdirSync("shots", { recursive: true });
+if (off === "css") await p.addStyleTag({ content: "* { text-wrap: wrap !important; hyphens: manual !important; }" });
 await p.evaluate(() => {
   const root = document.querySelector(".mds"); const nav = root.querySelector(".mds-nav");
   const own = (e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
@@ -45,8 +51,9 @@ await p.evaluate(() => {
     step.forEach((e, i) => { e.style.cssText = was[i]; }); return bad;
   };
   // едем, как палец: по нескольку пикселей на кадр, взгляд — каждый третий кадр
-  window.__run = (from, to, px) => new Promise((done) => { collect(); let y = from, k = 0; const f = () => { y += px; root.scrollTop = y; if (++k % 3 === 0) { const bad = window.__look(); if (bad.length) return done({ y, bad }); } if (y < to) requestAnimationFrame(f); else done({ y, bad: [] }); }; root.scrollTop = from; setTimeout(() => requestAnimationFrame(f), 250); });
+  window.__still = false; window.__run = (from, to, px) => new Promise((done) => { collect(); let y = from, k = 0; const f = () => { y += px; root.scrollTop = y; if (++k % 3 === 0 && !window.__still) { const bad = window.__look(); if (bad.length) return done({ y, bad }); } if (y < to) requestAnimationFrame(f); else done({ y, bad: [] }); }; root.scrollTop = from; setTimeout(() => requestAnimationFrame(f), 250); });
 });
+if (off === "look") await p.evaluate(() => { window.__still = true; });
 const end = await p.evaluate(() => { const r = document.querySelector(".mds"); return r.scrollHeight - r.clientHeight; });
 if (part === 0) for (const x of await p.evaluate(() => window.__set())) console.log("НАБОР", JSON.stringify(x));
 let told = 0; const t0 = Date.now(); let y = (end * part) / parts, n = 0; const stop = (end * (part + 1)) / parts;
