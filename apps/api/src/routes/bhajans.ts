@@ -66,14 +66,27 @@ bhajansRouter.get('/', async (c) => {
 // GET /v1/bhajans/catalog — каталог заполненных молитв, сгруппирован
 bhajansRouter.get('/catalog', async (c) => {
   const { results } = await c.env.DB.prepare(
-    `SELECT slug, name, author_name, source_text, category, section, ord
+    `SELECT slug, name, author_name, source_text, category, section, ord, length(COALESCE(text,'')) AS tlen
        FROM prayers
       WHERE is_section = 0 AND is_catalog = 0 AND length(COALESCE(text,'')) > 0
       ORDER BY (author_name IS NULL), author_name,
                (source_text IS NULL), source_text,
                (ord IS NULL), ord, name`,
   ).all();
-  const items = ((results as Row[]) ?? []).map((r) => ({
+  // Одна песня — одна строка каталога: из тёзок остаётся запись с полным текстом, а место в песеннике
+  // (раздел и порядок) она берёт у короткой, если своего нет.
+  const all = (results as Row[]) ?? [];
+  const keep = new Map<string, Row>();
+  for (const r of all) {
+    const k = nameKey(tidyName(r.name, r.author_name));
+    const cur = keep.get(k);
+    if (!cur) { keep.set(k, r); continue; }
+    const [win, lose] = Number(r.tlen || 0) > Number(cur.tlen || 0) ? [r, cur] : [cur, r];
+    if (!win.section && lose.section) { win.section = lose.section; win.ord = win.ord ?? lose.ord; }
+    if (!win.source_text && lose.source_text) win.source_text = lose.source_text;
+    keep.set(k, win);
+  }
+  const items = all.filter((r) => keep.get(nameKey(tidyName(r.name, r.author_name))) === r).map((r) => ({
     slug: r.slug,
     name: tidyName(r.name, r.author_name),
     author: r.author_name ?? null,
