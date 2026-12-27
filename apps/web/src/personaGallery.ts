@@ -69,6 +69,19 @@ export const DHAMA_MURTI: Record<string, string> = {
   "lokanath-swami": "/media/site/51a47be919ecfafd14a8.png",
   "bhakti-bhrnga-govinda-swami": "/media/site/4908c2edd40412ea5f1b.jpeg",
   "audarya-dhama-das": "/media/site/fd9af166a57a7740c926.jpg",
+  // 27.12.2026: ещё пятеро с подписанных основателем снимков, просмотрены глазами
+  "bhakti-vijnana-goswami": "/media/site/e47842c3bd5f209db33b.jpeg",
+  "nava-kishor-das-babaji": "/media/site/70719119eb6652f1ac30.png",
+  "pran-krishna-das-babaji": "/media/site/145448b485a91b62eb9e.png",
+  "dina-bandhu-das": "/media/site/32f0a0639900c430b97f.jpeg",
+  "ananda-vardhana-swami": "/media/site/b87f9b624693d4129bbb.jpeg",
+};
+
+/** Где держать кадр у снимков, на которых человек стоит не по центру. */
+export const MURTI_POS: Record<string, string> = {
+  "/media/site/e47842c3bd5f209db33b.jpeg": "0% 50%",
+  "/media/site/145448b485a91b62eb9e.png": "50% 45%",
+  "/media/site/b87f9b624693d4129bbb.jpeg": "100% 50%",
 };
 
 /** Галерея обложек личности: кураторский список или фото из реестра; образ с алтаря Дхамы — следом. */

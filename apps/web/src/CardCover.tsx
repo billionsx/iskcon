@@ -14,6 +14,7 @@
  *  • CoverCounter — пилюля «n / N».
  */
 import { commonsPosition } from "./commonsImages";
+import { MURTI_POS } from "./personaGallery";
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent as ReactMouseEvent } from "react";
 
@@ -77,7 +78,7 @@ export function CoverImages({ images, alt, idx }: { images: string[]; alt: strin
             position: "absolute", inset: 0, height: "100%", width: "100%", objectFit: "cover",
             // образы с Викисклада — чаще фигура во весь рост: низ кадра закрыт подписью, лицо держим в верхней трети.
             // Фото с алтаря Дхамы не трогаем: там образ снят на переднем плане, в середине кадра.
-            objectPosition: commonsPosition(src),
+            objectPosition: MURTI_POS[src] ?? commonsPosition(src),
             opacity: i === idx ? 1 : 0, transition: `opacity ${COVER_FADE_MS}ms ease`,
           }}
         />
