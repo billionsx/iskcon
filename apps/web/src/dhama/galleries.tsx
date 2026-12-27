@@ -4,7 +4,7 @@
  * Правило одно на всех: кадр виден целиком. Пропорции берутся из самого снимка (lite.sizeOf), поэтому
  * лики и вайшнавы не обрезаются ни в одной раскладке. Нажатие открывает снимок во весь экран.
  */
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { FilmViewer, type Frame } from "./FilmViewer";
 import { AudioShowcaseCard } from "../AudioShowcaseCard";
 import type { Guest, GuestItem } from "./DhamaGuests";
@@ -78,7 +78,7 @@ function Showcase({ s, tap }: Look) {
   const [at, setAt] = useState(0);
   return (
     <div className="mds-show mds-reveal">
-      <div className="mds-show-main">{s.images.map((_, k) => <div key={k} className={k === at ? "on" : undefined} aria-hidden={k !== at}>{tap(k, undefined, undefined, "(min-width: 760px) 60vw, 100vw")}</div>)}</div>
+      <div className="mds-show-main">{s.images.map((src, k) => <div key={k} className={k === at ? "on" : undefined} aria-hidden={k !== at}><img className="mds-show-air" src={lite(src)} alt="" aria-hidden loading="lazy" decoding="async" />{tap(k, undefined, undefined, "(min-width: 760px) 60vw, 100vw")}</div>)}</div>
       <div className="mds-show-row">{s.images.map((src, k) => <button key={k} type="button" aria-label={`Показать фото ${k + 1}`} aria-pressed={k === at} onClick={() => setAt(k)}><Pic src={src} sizes="96px" /></button>)}</div>
     </div>
   );
@@ -157,15 +157,25 @@ export function Gallery({ look, ...s }: Shots & { look: LookName }) {
 
 const many = (n: number, a: string, b: string, c: string) => { const d = n % 10, h = n % 100; return `${n} ${d === 1 && h !== 11 ? a : d > 1 && d < 5 && (h < 12 || h > 14) ? b : c}`; };
 
+function useColumns() {
+  const [n, setN] = useState(2);
+  useEffect(() => { const q = window.matchMedia("(min-width: 760px)"); const on = () => setN(q.matches ? 3 : 2); on(); q.addEventListener?.("change", on); return () => q.removeEventListener?.("change", on); }, []);
+  return n;
+}
+
 /** Гости: у каждого своя карточка с обложкой целиком; записи киртанов — отдельным списком. */
 export function GuestCards({ guests }: { guests: Guest[] }) {
   const [open, setOpen] = useState<number | null>(null);
   const seen = (g: Guest) => g.items.filter((x) => x.kind !== "audio"); const cards = guests.filter((g) => seen(g).length);
   const sound = guests.flatMap((g) => g.items.filter((x) => x.kind === "audio").map((x) => ({ g, x })));
+  // карточки разной высоты ложатся в столбцы без пустот, порядок — слева направо
+  const face = (g: Guest) => { const it = seen(g); const f = it.find((x) => x.poster || x.kind === "image") ?? it[0]; return f.kind === "image" ? f.src : f.poster; };
+  const cols: number[][] = Array.from({ length: useColumns() }, () => []); const high = cols.map(() => 0);
+  cards.forEach((g, k) => { const c = high.indexOf(Math.min(...high)); cols[c].push(k); high[c] += 1 / ratioOf(face(g), 0.5625) + 0.42; });
   const frames: Frame[] = open === null ? [] : seen(cards[open]).map((x) => ({ kind: x.kind === "video" ? "video" : "image", src: x.src, poster: x.poster, title: typo(own(x.who || cards[open].who)), sub: typo([own(x.cap), x.when ?? cards[open].when].filter(Boolean).join(" · ")) }));
   return (
     <>
-      <ul className="mds-people">{cards.map((g, k) => {
+      <div className="mds-people">{cols.map((col, c) => <ul key={c}>{col.map((k) => { const g = cards[k];
         const it = seen(g); const first = it.find((x) => x.poster || x.kind === "image") ?? it[0]; const pic = first.kind === "image" ? first.src : first.poster; const v = it.filter((x) => x.kind === "video").length; const f = it.length - v;
         return (
           <li key={k} className="mds-reveal" style={vars({ "--d": `${(k % 2) * 90}ms` })}>
@@ -177,7 +187,7 @@ export function GuestCards({ guests }: { guests: Guest[] }) {
             <p>{typo(g.when)}</p>
           </li>
         );
-      })}</ul>
+      })}</ul>)}</div>
       {sound.length > 0 && <div className="mds-kirtans"><h3 className="mds-eyebrow mds-reveal">Записи киртанов</h3>{sound.map(({ g, x }) => (
         <div key={x.src} className="mds-reveal"><h4>{typo(own(g.who))}</h4><p>{typo(g.when)}</p><AudioShowcaseCard bare src={fast(x.src)} title={own(g.who)} durationHint={clock(x.dur) ?? undefined} favKey={`content-audio:${x.src}`} /></div>
       ))}</div>}

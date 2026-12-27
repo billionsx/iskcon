@@ -113,7 +113,7 @@
 }
 .mds-jump .mds-main { animation: mds-hero-in 0.7s var(--mds-ease) both; }
 @media (prefers-reduced-motion: reduce) { .mds-jump .mds-main { animation: none; } .mds-menu, .mds-menu li, .mds-nav.open .mds-menu, .mds-nav.open .mds-menu li, .mds-burger i { transition: none; } }
-.mds-progress { position: fixed; top: 0; left: 0; z-index: 61; height: 2px; width: calc(100% * var(--read, 0)); background: linear-gradient(90deg, var(--mds-gold-c), var(--mds-gold-a)); }
+.mds-progress { position: fixed; top: 0; left: 0; z-index: 61; height: 2px; width: calc(100% * var(--read, 0)); background: linear-gradient(90deg, rgb(150, 24, 18), rgb(232, 58, 44) 40%, rgb(255, 120, 74)); box-shadow: 0 0 8px rgba(255, 82, 54, 0.6); }
 
 .mds-outro { text-align: center; padding-bottom: calc(var(--mds-gap) + env(safe-area-inset-bottom, 0px)); }
 .mds-outro .mds-headline { max-width: 15em; margin: 16px auto 0; }
@@ -139,7 +139,7 @@
   position: absolute; left: 0; right: 0; bottom: 0; padding: 0 var(--mds-gutter) calc(env(safe-area-inset-bottom, 0px) + clamp(56px, 11svh, 120px));
   text-align: center; transform: translateY(calc(-90px * var(--p, 0))); opacity: calc(1 - 1.7 * var(--p, 0)); will-change: transform, opacity;
 }
-.mds-eyebrow { font-family: var(--font-text); font-size: var(--mds-eyebrow); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mds-gold-a); }
+.mds-eyebrow { font-family: var(--font-text); font-size: var(--mds-eyebrow); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; text-wrap: balance; color: var(--mds-gold-a); }
 .mds-hero h1 {
   margin: 14px 0 0; font-family: var(--font-display); font-size: var(--mds-hero); line-height: 1.02; font-weight: 700; letter-spacing: -0.028em; color: var(--mds-ink);
   text-wrap: balance; text-shadow: 0 2px 40px rgba(0,0,0,0.45); animation: mds-rise 1.2s 0.15s var(--mds-ease) both;
@@ -265,7 +265,7 @@
 .mds-roster ul { list-style: none; margin: clamp(14px, 2vw, 22px) 0 0; padding: 0; columns: 1; column-gap: 40px; }
 @media (min-width: 620px) { .mds-roster ul { columns: 2; } }
 @media (min-width: 960px) { .mds-roster ul { columns: 3; } }
-.mds-roster li { break-inside: avoid; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.mds-roster li { break-inside: avoid; text-wrap: balance; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
 .mds-roster li > span, .mds-roster li > button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 46px; padding: 9px 0; text-align: left;
   font-family: var(--font-text); font-size: var(--mds-body); line-height: 1.25; font-weight: 500; letter-spacing: -0.006em; color: var(--mds-ink); }
 .mds-roster li > button { border: none; background: none; cursor: pointer; transition: color 0.2s var(--mds-ease); }
@@ -279,7 +279,7 @@
 @media (min-width: 620px) { .mds-visitors-grid { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 960px) { .mds-visitors-grid { grid-template-columns: repeat(4, 1fr); } }
 .mds-visitors ul { list-style: none; margin: 14px 0 0; padding: 0; }
-.mds-visitors li { padding: 6px 0; font-size: var(--mds-body); line-height: 1.3; font-weight: 500; color: var(--mds-ink); }
+.mds-visitors li { padding: 6px 0; text-wrap: balance; font-size: var(--mds-body); line-height: 1.3; font-weight: 500; color: var(--mds-ink); }
 
 
 /* ── слоган: имя храма — строкой, слово «Беспрецедентно» — во всю ширину кадра ── */
@@ -413,7 +413,9 @@
 .mds-acharya { flex: 0 1 46svh; min-height: 0; margin: 0; display: flex; flex-direction: column; align-items: center; }
 .mds-acharya img { display: block; min-height: 0; flex: 1 1 auto; height: 100%; width: auto; max-width: 78vw; aspect-ratio: var(--ar); object-fit: contain; border-radius: 22px; box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7), 0 0 90px rgba(210, 170, 27, 0.16); }
 .mds-acharya figcaption { margin-top: 8px; font-size: 11px; line-height: 1.3; color: var(--mds-ink-3); }
-.mds-acharya-say { flex: 0 0 auto; }
+.mds-acharya-say { position: relative; flex: 0 0 auto; }
+.mds-acharya-say::before { content: ""; position: absolute; z-index: -1; inset: -20px -46px -30px; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.92) 52%, rgba(0, 0, 0, 0)); }
+.mds-wave .mds-step { isolation: isolate; }
 .mds-acharya-say > span { display: block; font-family: var(--font-display); font-size: clamp(34px, 9.4vw, 104px); line-height: 1.08; font-weight: 700; letter-spacing: -0.035em; }
 .mds-acharya-say small { display: block; max-width: 30em; margin: 6px auto 0; font-size: 14px; line-height: 1.36; font-weight: 500; color: var(--mds-ink-2); text-wrap: balance; }
 .mds-acharya-say b, .mds-acharya-say button { display: block; max-width: 22em; margin: 4px auto 0; padding: 0; border: none; background: none; font-family: var(--font-display); font-size: clamp(19px, 2.3vw, 30px); line-height: 1.22; font-weight: 600; letter-spacing: -0.014em; color: var(--mds-ink); text-wrap: balance; }
@@ -498,6 +500,7 @@
 .mds-vision blockquote.own { font-family: var(--font-display); font-weight: 600; font-size: clamp(19px, 2.4vw, 30px); line-height: 1.3; letter-spacing: -0.014em; text-wrap: pretty; }
 .mds-vision .mds-src { justify-items: center; }
 .mds-vision .mds-by { margin-top: 16px; }
+.mds-vision-note { max-width: 30em; margin: 12px auto 0; font-family: var(--font-text); font-size: 12px; line-height: 1.42; color: rgb(134, 134, 139); text-wrap: balance; }
 .mds-vision figure > small { display: block; max-width: 30em; margin: 18px auto 0; font-size: 12px; line-height: 1.42; color: rgb(134, 134, 139); text-wrap: balance; }
 /* гирлянда обнимает слова: текст стоит внутри круга */
 .mds-vision.is-garland figure { inset: 0; display: grid; place-content: center; padding: 0 14vw; background: none; }
@@ -556,9 +559,11 @@
 /* 6 витрина */
 .mds-show { max-width: 1024px; margin: 0 auto; }
 .mds-show-main { display: grid; padding: 0 var(--mds-gutter); }
-.mds-show-main > div { grid-area: 1 / 1; display: grid; place-items: center; opacity: 0; visibility: hidden; transform: scale(1.03); transition: opacity 0.6s var(--mds-ease), transform 0.9s var(--mds-ease), visibility 0s 0.6s; }
+.mds-show-main > div { grid-area: 1 / 1; position: relative; overflow: hidden; border-radius: clamp(20px, 2.6vw, 30px); display: grid; place-items: center; opacity: 0; visibility: hidden; transform: scale(1.03); transition: opacity 0.6s var(--mds-ease), transform 0.9s var(--mds-ease), visibility 0s 0.6s; }
 .mds-show-main > div.on { opacity: 1; visibility: visible; transform: none; transition: opacity 0.6s var(--mds-ease), transform 0.9s var(--mds-ease); }
-.mds-show-main .mds-pic img { width: auto; max-width: 100%; height: clamp(380px, 64svh, 720px); border-radius: clamp(20px, 2.6vw, 30px); object-fit: contain; }
+.mds-show-main .mds-pic img { width: auto; max-width: 100%; height: auto; max-height: clamp(380px, 64svh, 720px); object-fit: contain; background: none; }
+.mds-show-main > div { height: clamp(380px, 64svh, 720px); }
+.mds-show-air { position: absolute; inset: -12%; width: 124%; height: 124%; object-fit: cover; filter: blur(40px) saturate(1.2) brightness(0.45); }
 .mds-show-row { display: flex; justify-content: center; gap: 8px; margin-top: 18px; padding: 0 12px; }
 .mds-show-row button { flex: 0 1 56px; padding: 0; border: none; background: none; cursor: pointer; opacity: 0.42; transition: opacity 0.3s var(--mds-ease), transform 0.3s var(--mds-ease); } .mds-show-row button[aria-pressed="true"] { opacity: 1; transform: translateY(-5px); }
 .mds-show-row img { display: block; width: 100%; height: auto; border-radius: 10px; }
@@ -603,16 +608,17 @@
 /* 14 глубина */
 .mds-depth .mds-stage > div { position: absolute; inset: 0; }
 .mds-depth .mds-pic { --t: calc(clamp(0, calc((var(--p, 0) - 0.02) * 1.05), 1) * (var(--n) - 1) - var(--i)); --w: min(78vw, calc(70svh * var(--ar))); position: absolute; left: 50%; top: 50%; width: var(--w); margin-left: calc(var(--w) / -2); margin-top: calc(var(--w) / var(--ar) / -2);
-  opacity: calc(clamp(0, calc((var(--t) + 2.6) * 0.62), 1) * clamp(0, calc((0.78 - var(--t)) * 2.6), 1)); transform: translateX(calc(clamp(-2, var(--t), 0) * var(--k) * -11vw)) scale(clamp(0.24, calc(1 + 0.36 * var(--t)), 1.5)); will-change: transform, opacity; }
+  opacity: clamp(0, calc((0.5 - max(var(--t), calc(-1 * var(--t)))) * 5), 1); transform: scale(calc(1 + 0.26 * var(--t))); will-change: transform, opacity; }
 .mds-depth .mds-pic img { border-radius: clamp(20px, 2.4vw, 30px); box-shadow: 0 0 90px rgba(0, 0, 0, 0.9); }
 
 /* гости: карточка на человека */
-.mds-people { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 30px 12px; margin: clamp(24px, 4vw, 48px) 0 0; padding: 0; }
+.mds-people { display: flex; align-items: flex-start; gap: 12px; margin: clamp(24px, 4vw, 48px) 0 0; }
+.mds-people ul { flex: 1 1 0; min-width: 0; list-style: none; display: grid; gap: 30px; margin: 0; padding: 0; }
 .mds-people button { position: relative; display: block; width: 100%; padding: 0; border: none; background: none; cursor: pointer; } .mds-people button:active { opacity: 0.8; }
 .mds-people img { display: block; width: 100%; height: auto; border-radius: 20px; background: var(--mds-card); }
 .mds-people h3 { margin: 12px 0 0; font-family: var(--font-display); font-size: clamp(16px, 1.7vw, 21px); line-height: 1.24; font-weight: 600; letter-spacing: -0.014em; color: var(--mds-ink); text-wrap: balance; }
 .mds-people p { margin: 4px 0 0; font-size: 13px; line-height: 1.38; color: var(--mds-ink-2); text-wrap: balance; }
-@media (min-width: 760px) { .mds-people { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 22px; } }
+@media (min-width: 760px) { .mds-people { gap: 22px; } .mds-people ul { gap: 44px; } }
 .mds-kirtans { margin-top: clamp(48px, 7vw, 84px); } .mds-kirtans > div { padding: 22px 0; border-top: 1px solid var(--mds-line); } .mds-kirtans > h3 { margin-bottom: 18px !important; }
 .mds-kirtans h4 { margin: 0; font-family: var(--font-display); font-size: 19px; line-height: 1.26; font-weight: 600; letter-spacing: -0.014em; color: var(--mds-ink); text-wrap: balance; } .mds-kirtans p { margin: 4px 0 14px; font-size: 14px; color: var(--mds-ink-2); }
 

@@ -36,7 +36,7 @@ type Scene = { proofs?: Proof[] } & (
   | { t: "mile"; year: string; text: string }
   | { t: "quote"; text: string; sign: string | null; own?: boolean; big?: boolean; fx?: "union" | "names" }   // own — слово самого даса, а не писаний
   | { t: "wave"; eyebrow: string; intro: string; steps: { verb: string; pre?: string; name: string; post?: string; note?: string; id?: string | null; img?: string; ar?: [number, number]; credit?: string }[]; close?: string; sign: string }
-  | { t: "vision"; fx: VisionFx; parts: VisionPart[]; legend?: string }
+  | { t: "vision"; fx: VisionFx; parts: VisionPart[]; legend?: string; chapter?: string }
   | { t: "prophecy"; say: string; translit: string; verse: string; source: string; close: string; sign: string }
   | { t: "clip"; src: string; poster: string; dur?: number; eyebrow?: string; title: string; paras: string[]; sign: string }
   | { t: "road"; title: string; stops: Stop[] }
@@ -73,7 +73,7 @@ interface Extras {
   /** прежние цитаты базы, приведённые дословно к изданию библиотеки: примета → текст */
   scripture?: Record<string, string>;
   /** ширина и высота каждого снимка страницы */
-  dims?: Record<string, [number, number]>;
+  dims?: Record<string, number[]>;
 }
 
 const isPath = (s: string | null) => !!s && (s.match(/→/g) || []).length >= 4 && s.length < 160;
@@ -401,8 +401,9 @@ function Sign({ text, gloss }: { text: string; gloss?: Proof["gloss"] }) {
       {gloss && <dl className="mds-gloss"><dt lang="bn-Cyrl">{typo(gloss.term)}</dt><dd>{typo(gloss.mean)}</dd></dl>}
       <figcaption className="mds-src">{text.split(/\s+·\s+/).map((x, i) => {
         if (/^(?:перевод|наш перевод|комментарий|объяснение)/i.test(x)) return <small key={i}>{typo(x.slice(0, 1).toLocaleUpperCase("ru") + x.slice(1))}</small>;
-        const m = x.match(/^(«[^»]+»|[^,«]+?)(?:,? (?=«)|, )([\s\S]+)$/);
-        return <span key={i}><cite>{typo(m ? m[1] : x)}</cite>{m && <i>{typo(m[2].replace(/ (комментарий .+)$/, " $1")).split(", ").map((q, k) => <span key={k}>{q}</span>)}</i>}</span>;
+        const [y, by] = x.split(/,? (?=(?:комментарий|объяснение) )/); const m = y.match(/^(«[^»]+»|[^,«]+?)(?:,? (?=«)|, )([\s\S]+)$/);
+        const place = m && m[2].split(", ").map((q) => (/^\d+$/.test(q) ? `стих ${q}` : q));
+        return <span key={i}><cite>{typo(m ? m[1] : y)}</cite>{place && <i>{place.map((q, k) => <span key={k}>{typo(q)}</span>)}</i>}{by && <small>{typo(by.slice(0, 1).toLocaleUpperCase("ru") + by.slice(1))}</small>}</span>;
       })}</figcaption>
     </>
   );
@@ -558,13 +559,13 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         const look = s.look ?? "ribbon"; const g = <Gallery key={i} look={look} images={s.images} caps={s.caps} eyebrow={s.eyebrow} />;
         out.push(PINNED.has(look) && !s.eyebrow ? g : <section key={i} className={"mds-look" + (tight ? " mds-tight" : "")}>{g}</section>); break;
       }
-      case "vision": out.push(<Vision key={i} fx={s.fx} parts={s.parts.map((x) => (x.own ? { ...x, text: own(x.text) } : x))} legend={s.legend} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break;
+      case "vision": out.push(<Vision key={i} fx={s.fx} parts={s.parts.map((x) => (x.own ? { ...x, text: own(x.text) } : x))} legend={s.legend} chapter={s.chapter} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break;
       case "youtube": out.push(<section key={i} className="mds-scene"><Film id={s.id} /></section>); break;
       case "roster": out.push(<section key={i} className={"mds-scene" + (scenes[i - 1]?.t === "quote" ? "" : " mds-tight")}><Roster groups={s.groups} onOpen={onOpen} /></section>); break;
       case "figure": out.push(<section key={i} className={cls} ><figure className={"mds-figure" + (ratioOf(s.src) > 1.2 ? " wide" : "")} data-p style={vars({ "--ar": ratioOf(s.src) })}><Pic src={s.src} alt={s.cap ?? ""} sizes="(min-width: 760px) 90vw, 100vw" />{s.cap && <figcaption>{typo(s.cap)}</figcaption>}</figure></section>); break;
       case "text": out.push(<section key={i} className={cls}><div className="mds-col mds-reveal">{s.paras.map((p, k) => <p key={k} className="mds-text">{typo(p)}</p>)}</div></section>); break;
       case "mile": out.push(<section key={i} className={cls}><div className="mds-col mds-mile mds-reveal" style={{ maxWidth: 1024 }}><b className="mds-gold">{s.year}</b>{(() => {
-        const m = s.text.match(/^([\s\S]{20,220}?[.!?])\s+([\s\S]+)$/);
+        const m = s.text.match(/^([\s\S]{20,220}?[а-яёa-z0-9»)][.!?])\s+([\s\S]+)$/)   /* точка после «Е.С.» фразу не заканчивает */;
         return m ? <div><p>{typo(m[1])}</p><p className="mds-text">{typo(m[2])}</p></div> : <p>{typo(s.text)}</p>;
       })()}</div></section>); break;
       case "quote":

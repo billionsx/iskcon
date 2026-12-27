@@ -7,25 +7,27 @@
  */
 import type { SyntheticEvent } from "react";
 
-const OWN = /^\/media\/((?:site|guests|chronicle)\/.+)\.(?:jpe?g|png|webp)$/i;
+/** У части снимков чёрные поля вшиты в саму картинку: для них есть чистая копия (media_trim.py), в dims третьим числом стоит 1. */
+let dims: Record<string, number[]> = {};
+const clean = (key: string, ext: string) => (dims[`${key}.${ext}`]?.[2] ? "clean/" : "");
+const OWN = /^\/media\/((?:site|guests|chronicle)\/.+)\.(jpe?g|png|webp)$/i;
 export function lite(src: string | null | undefined): string {
   if (!src) return "";
   const m = OWN.exec(src);
-  return m && !m[1].startsWith("site/acharya/") ? `/media/t640/${m[1]}.jpg` : src;
+  return m && !m[1].startsWith("site/acharya/") ? `/media/t640/${clean(m[1], m[2])}${m[1]}.jpg` : src;
 }
 /** Чёткая копия: до 1280 точек у вертикального кадра, до 1920 у широкого. */
 export function sharp(src: string | null | undefined): string {
   if (!src) return "";
   const m = OWN.exec(src);
-  return m && !m[1].startsWith("site/acharya/") ? `/media/t1280/${m[1]}.webp` : src;
+  return m && !m[1].startsWith("site/acharya/") ? `/media/t1280/${clean(m[1], m[2])}${m[1]}.webp` : src;
 }
 /** Быстрая копия ролика или записи: указатель в начале файла, поток под мобильную сеть. */
 export const fast = (src: string): string => src.replace(/^\/media\/((?:guests|chronicle)\/.+\.mp4)$/, "/media/v720/$1").replace(/^\/media\/((?:guests|chronicle)\/.+\.mp3)$/, "/media/a96/$1");
 
 /** Размеры снимков страницы: место под кадр известно до загрузки — ничего не режется и не прыгает. */
-let dims: Record<string, [number, number]> = {};
-export const setDims = (d?: Record<string, [number, number]>) => { if (d) dims = d; };
-export const sizeOf = (src: string | null | undefined): [number, number] | null => (src ? dims[src.replace(/^\/media\//, "")] ?? null : null);
+export const setDims = (d?: Record<string, number[]>) => { if (d) dims = d; };
+export const sizeOf = (src: string | null | undefined): number[] | null => (src ? dims[src.replace(/^\/media\//, "")] ?? null : null);
 export const ratioOf = (src: string | null | undefined, other = 0.75): number => { const d = sizeOf(src); return d ? d[0] / d[1] : other; };
 
 export function liteFallback(full: string | null | undefined) {

@@ -16,6 +16,10 @@ s3 = vm.s3(); OUT = Path(os.environ.get("OUT", "/tmp/audit")); OUT.mkdir(parents
 CACHE = "public, max-age=31536000, immutable"
 
 
+# у этих снимков поле не ровное: полоса с кнопками телефона внизу
+HAND = {"site/19e5b579b57b483d727c.jpeg": (0, 0, 0, 0.049)}
+
+
 def band(g, side):
     """Ширина ровного поля с одной стороны (в долях) или 0."""
     r = {"l": 0, "t": 90, "r": 180, "b": 270}[side]; a = g.rotate(r, expand=True) if r else g   # поле всегда слева
@@ -40,6 +44,7 @@ def one(k):
         im = ImageOps.exif_transpose(Image.open(io.BytesIO(s3.get_object(Bucket=vm.BUCKET, Key=k)["Body"].read()))).convert("RGB")
         g = im.convert("L"); g.thumbnail((700, 700), Image.BILINEAR); l, r = band(g, "l"), band(g, "r")
         g = g.crop((round(l * g.width), 0, g.width - round(r * g.width), g.height)); t, b = band(g, "t"), band(g, "b")
+        if k in HAND: l, t, r, b = HAND[k]
         if not (l or r or t or b): return k, None
         W, H = im.size; c = im.crop((round(l * W), round(t * H), W - round(r * W), H - round(b * H)))
         stem = re.sub(r"\.[A-Za-z0-9]+$", "", k); buf = io.BytesIO(); a = c.copy()
