@@ -2,10 +2,12 @@
 // одна на другой и не уходит ли текст закреплённой сцены за край экрана. Слово владельца 28.12.2026:
 // «При скроле сейчас текст накладывается один на другой и получается криво».
 // Запуск: node text_probe.mjs адрес ширина высота часть частей. Снимки — в папку shots.
-import { webkit } from "playwright"; import fs from "node:fs";
+import { webkit } from "playwright"; import fs from "node:fs"; import { execSync } from "node:child_process";
 const [url, W, H, part, parts] = [process.argv[2], ...process.argv.slice(3).map(Number)];
 const b = await webkit.launch(); const c = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
-const p = await c.newPage(); await p.goto(url, { waitUntil: "load" }); await p.waitForSelector(".mds-pin", { timeout: 60000 }); await p.waitForTimeout(2500);
+const p = await c.newPage(); let at = 0; p.on("crash", () => { console.log("СТРАНИЦА УПАЛА", W, H, "часть", part, "у", Math.round(at), mem()); process.exit(1); }); p.on("console", (m) => { if (/webgl|context|memory/i.test(m.text())) console.log("КОНСОЛЬ", Math.round(at), m.text().slice(0, 160)); });
+const mem = () => execSync("ps -eo rss,comm --sort=-rss | head -4").toString().replace(/\s+/g, " ");
+await p.goto(url, { waitUntil: "load" }); await p.waitForSelector(".mds-pin", { timeout: 60000 }); await p.waitForTimeout(2500);
 fs.mkdirSync("shots", { recursive: true });
 await p.evaluate(() => {
   const root = document.querySelector(".mds"); const nav = root.querySelector(".mds-nav");
@@ -33,8 +35,8 @@ await p.evaluate(() => {
   window.__set = () => {
     const bad = []; const step = [...root.querySelectorAll(".mds-step")]; const was = step.map((e) => e.style.cssText); step.forEach((e) => { e.style.visibility = "visible"; });
     for (const e of root.querySelectorAll(".mds-main :is(blockquote, h2, h3, h4, p, figcaption, cite, small, b, .mds-src i)")) {
-      if (e.closest("[aria-hidden=true]") || !e.getClientRects().length) continue; const chars = []; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let n;
-      while ((n = w.nextNode())) for (let i = 0; i < n.length; i++) { const c = n.data[i]; if (c === "\u2060") continue; const g = document.createRange(); g.setStart(n, i); g.setEnd(n, i + 1); const r = g.getClientRects()[0]; chars.push([c, r && r.width ? r.top + r.height / 2 : null, r ? r.right : 0]); }
+      if (e.closest("[aria-hidden=true]") || !e.getClientRects().length) continue; const chars = []; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let n, box = null;
+      while ((n = w.nextNode())) { let q = n.parentElement; while (q !== e && getComputedStyle(q).display === "inline") q = q.parentElement; if (q !== box) { box = q; chars.push([" ", null, 0]); } for (let i = 0; i < n.length; i++) { const c = n.data[i]; if (c === "\u2060") continue; const g = document.createRange(); g.setStart(n, i); g.setEnd(n, i + 1); const r = g.getClientRects()[0]; chars.push([c, r && r.width ? r.top + r.height / 2 : null, r ? r.right : 0]); } }
       const say = (kind, i) => bad.push({ kind, at: place(e), a: chars.slice(Math.max(0, i - 24), i + 24).map((x) => x[0]).join("") }); let prev = null;
       for (let i = 0; i < chars.length; i++) { const [c, y] = chars[i]; if (y === null || /\s/.test(c)) { prev = null; continue; } if (prev && y - prev[1] > 8 && !/[-—–]/.test(prev[0])) { say("разрыв внутри слова", i); break; } prev = chars[i]; }
       if (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display === "block") bad.push({ kind: "шире своего места", at: place(e), a: e.textContent.slice(0, 60) });
@@ -46,9 +48,10 @@ await p.evaluate(() => {
 });
 const end = await p.evaluate(() => { const r = document.querySelector(".mds"); return r.scrollHeight - r.clientHeight; });
 if (part === 0) for (const x of await p.evaluate(() => window.__set())) console.log("НАБОР", JSON.stringify(x));
-const t0 = Date.now(); let y = (end * part) / parts, n = 0; const stop = (end * (part + 1)) / parts;
+let told = 0; const t0 = Date.now(); let y = (end * part) / parts, n = 0; const stop = (end * (part + 1)) / parts;
 while (y < stop && Date.now() - t0 < 200000) {
-  const r = await p.evaluate(([a, z]) => window.__run(a, z, 34), [y, stop]); y = r.y;
+  at = y; if (Date.now() - told > 8000) { told = Date.now(); console.log("ПАМЯТЬ", Math.round(y), mem()); }
+  const r = await p.evaluate(([a, z]) => window.__run(a, z, 34), [y, Math.min(stop, y + 6000)]); y = r.y;
   if (r.bad.length) { for (const x of r.bad) console.log("НАЙДЕНО", Math.round(y), JSON.stringify(x)); if (n < 24) await p.screenshot({ path: `shots/${W}x${H}-${part}-${String(n++).padStart(2, "0")}-${Math.round(y)}.png` }).catch(() => {}); }
 }
 console.log("ПРОЙДЕНО", W, H, "часть", part, "до", Math.round(y), "из", Math.round(stop), "за", Math.round((Date.now() - t0) / 1000), "с");
