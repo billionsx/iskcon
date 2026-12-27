@@ -486,7 +486,7 @@ export default function JapaScreen({ onBack }: { onBack: () => void }) {
                 <Tile value={fmt(namesToday)} label="Имён сегодня" accent={GOLDT} />
               </div>
               <div style={{ marginTop: 8, fontFamily: FT, fontSize: "var(--text-caption)", color: L3, textAlign: "center" }}>
-                Время сегодня: {fmtDur(secToday)} · стрик {liveStreak} {liveStreak === 1 ? "день" : "дн."}
+                Время сегодня: {fmtDur(secToday)} · подряд: {liveStreak} {plural(liveStreak, "день", "дня", "дней")}
               </div>
 
               {/* метроном Маха-мантры */}

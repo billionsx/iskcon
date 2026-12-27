@@ -136,7 +136,7 @@ export default function MyProgressScreen({ onBack, onOpen }: { onBack: () => voi
               <div style={{ marginTop: 10 }}><Bar pct={goalPct} /></div>
             </div>
             <div style={{ ...card, flex: 1 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 7, color: GOLDT }}><Flame /><span style={{ fontFamily: FT, fontSize: "var(--text-caption)", fontWeight: 600, color: L2 }}>Стрик</span></div>
+              <div style={{ display: "flex", alignItems: "center", gap: 7, color: GOLDT }}><Flame /><span style={{ fontFamily: FT, fontSize: "var(--text-caption)", fontWeight: 600, color: L2 }}>Дней подряд</span></div>
               <div style={{ marginTop: 8, fontFamily: FD, fontSize: "var(--text-title2)", fontWeight: 800, letterSpacing: "-0.02em", color: L1 }}>{streak} <span style={{ fontSize: "var(--text-footnote)", color: L3, fontWeight: 600 }}>{streak % 10 === 1 && streak % 100 !== 11 ? "день" : (streak % 10 >= 2 && streak % 10 <= 4 && (streak % 100 < 10 || streak % 100 >= 20)) ? "дня" : "дней"}</span></div>
               <div style={{ marginTop: 8, fontFamily: FT, fontSize: "var(--text-caption)", lineHeight: 1.4, color: L3 }}>дней подряд с выполненной целью</div>
             </div>
@@ -174,7 +174,7 @@ export default function MyProgressScreen({ onBack, onOpen }: { onBack: () => voi
           )}
 
           <p style={{ margin: "22px 4px 0", fontFamily: FT, fontSize: "var(--text-caption)", lineHeight: 1.5, color: L3 }}>
-            Прогресс хранится на этом устройстве. Цель и стрик чтения настраиваются в дневнике садханы.
+            Прогресс хранится на этом устройстве. Цель чтения и дни подряд настраиваются в дневнике садханы.
           </p>
         </div>
       </div>

@@ -386,7 +386,7 @@ export default function SadhanaScreen({ onBack, onOpenPath }: { onBack: () => vo
               <div style={{ width: 56, height: 56, margin: "0 auto 14px", borderRadius: 16, display: "grid", placeItems: "center", background: `color-mix(in srgb, ${GOLD} 14%, transparent)`, color: GOLD }}><Flame /></div>
               <div style={{ fontFamily: FD, fontSize: "var(--text-title3)", fontWeight: 800, letterSpacing: "-0.02em", color: L1 }}>Ведите дневник садханы</div>
               <p style={{ margin: "8px auto 18px", maxWidth: 320, fontFamily: FT, fontSize: "var(--text-footnote)", lineHeight: 1.55, color: L2 }}>
-                Круги джапы, чтение книг и время подъёма — со стриками, статистикой и историей. Войдите, чтобы практика сохранялась на всех устройствах.
+                Круги джапы, чтение книг и время подъёма — с днями подряд, статистикой и историей. Войдите, чтобы практика сохранялась на всех устройствах.
               </p>
               <button type="button" onClick={() => requireAuth()}
                 style={{ padding: "11px 26px", borderRadius: 999, border: "none", background: GOLD, color: "#fff", fontFamily: FT, fontSize: "var(--text-subhead)", fontWeight: 700, cursor: "pointer", boxShadow: "0 8px 22px rgba(210,170,27,0.4)", WebkitTapHighlightColor: "transparent" }}>
