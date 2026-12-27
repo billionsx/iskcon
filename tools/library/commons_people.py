@@ -12,20 +12,24 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 UA = "MahabhavaLibraryBot/1.0 (https://mahabhava.com)"
 FREE = re.compile(r"^(public domain|pd\b|cc0|cc[ -]by([ -]sa)?[ -]\d|no restrictions)", re.I)
-OUT = ROOT / "out"; OUT.mkdir(exist_ok=True)
+BAD = []; OUT = ROOT / "out"; OUT.mkdir(exist_ok=True)
 
 
 def get(url, raw=False):
-    for a in range(4):
+    for a in range(6):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=40) as r:
-                b = r.read(); return b if raw else json.loads(b)
+                b = r.read()
+            if raw: return b
+            j = json.loads(b)
+            if j.get("error"): raise RuntimeError(j["error"].get("code"))
+            time.sleep(0.25); return j
         except urllib.error.HTTPError as e:
-            if e.code in (429, 503) and a < 3: time.sleep(5 * (a + 1)); continue
-            return None
+            if e.code in (429, 503): time.sleep(int(e.headers.get("Retry-After") or 0) or 8 * (a + 1)); continue
+            print(f"::warning::{e.code} {url[60:200]}", flush=True); return None
         except Exception:
             time.sleep(2 * (a + 1))
-    return None
+    BAD.append(url); return None
 
 
 def strip(h): return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h or "")).strip()
@@ -35,7 +39,7 @@ def one(item):
     eid, qs = item; seen, rows = set(), []
     for q in qs:
         base = ("https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=14&gsrsearch=" + urllib.parse.quote(q + " filetype:bitmap")
-                + "&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=330&format=json&maxlag=5")
+                + "&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=330&format=json")
         merged, cont = {}, {}
         for _ in range(4):
             r = get(base + "".join(f"&{k}={urllib.parse.quote(str(v))}" for k, v in cont.items()))
@@ -59,7 +63,7 @@ def one(item):
 
 
 Q = json.loads((ROOT / "docs/entity-registry/audit/images/people-search.json").read_text(encoding="utf-8"))
-with ThreadPoolExecutor(3) as ex: res = [r for rs in ex.map(one, Q.items()) for r in rs]
+with ThreadPoolExecutor(2) as ex: res = [r for rs in ex.map(one, Q.items()) for r in rs]
 for n, r in enumerate(res): r["n"] = n
 (OUT / "people-candidates.json").write_text(json.dumps(res, ensure_ascii=False, indent=0), encoding="utf-8")
-print(f"::notice::личностей {len(Q)} · с находками {len({r['id'] for r in res})} · снимков {len(res)}", flush=True)
+print(f"::notice::личностей {len(Q)} · с находками {len({r['id'] for r in res})} · снимков {len(res)} · запросов без ответа {len(BAD)}", flush=True)
