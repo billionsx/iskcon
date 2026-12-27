@@ -22,23 +22,48 @@
  * Georgia их не умеет → знаки «съезжают». Транслитерация и термины писания
  * рендерятся этим шрифтом (--font-scripture). Файлы: apps/web/fonts/.
  * ───────────────────────────────────────────────────────────────────────── */
+/* 27.12.2026 · СКОРОСТЬ. Три начертания весили 968 КБ: в файлах весь Юникод шрифта. Читателю нужны латиница
+ * с диакритикой IAST, кириллица и комбинирующие знаки — это 260 КБ (файлы .sub.woff2, позиционирование знаков
+ * mark/mkmk сохранено). Полный файл остаётся вторым объявлением: браузер берёт его, только если на странице
+ * встретится знак вне набора. */
+@font-face {
+  font-family: 'Gentium Book Plus';
+  src: url('../../fonts/GentiumBookPlus-Regular.sub.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+  unicode-range: U+0000-024F, U+02B0-02FF, U+0300-036F, U+0400-04FF, U+1E00-1EFF, U+2000-206F, U+20A0-20BF, U+2116, U+2122, U+2190-2193, U+2212, U+25CC, U+FEFF, U+FFFD;
+}
 @font-face {
   font-family: 'Gentium Book Plus';
   src: url('../../fonts/GentiumBookPlus-Regular.woff2') format('woff2'),
        url('../../fonts/GentiumBookPlus-Regular.ttf') format('truetype');
   font-weight: 400; font-style: normal; font-display: swap;
+  unicode-range: U+0250-02AF, U+0370-03FF, U+0500-1DFF, U+1F00-1FFF, U+2070-209F, U+20C0-2115, U+2117-2121, U+2123-218F, U+2194-2211, U+2213-25CB, U+25CD-FEFE, U+FF00-FFFC;
+}
+@font-face {
+  font-family: 'Gentium Book Plus';
+  src: url('../../fonts/GentiumBookPlus-Italic.sub.woff2') format('woff2');
+  font-weight: 400; font-style: italic; font-display: swap;
+  unicode-range: U+0000-024F, U+02B0-02FF, U+0300-036F, U+0400-04FF, U+1E00-1EFF, U+2000-206F, U+20A0-20BF, U+2116, U+2122, U+2190-2193, U+2212, U+25CC, U+FEFF, U+FFFD;
 }
 @font-face {
   font-family: 'Gentium Book Plus';
   src: url('../../fonts/GentiumBookPlus-Italic.woff2') format('woff2'),
        url('../../fonts/GentiumBookPlus-Italic.ttf') format('truetype');
   font-weight: 400; font-style: italic; font-display: swap;
+  unicode-range: U+0250-02AF, U+0370-03FF, U+0500-1DFF, U+1F00-1FFF, U+2070-209F, U+20C0-2115, U+2117-2121, U+2123-218F, U+2194-2211, U+2213-25CB, U+25CD-FEFE, U+FF00-FFFC;
+}
+@font-face {
+  font-family: 'Gentium Book Plus';
+  src: url('../../fonts/GentiumBookPlus-Bold.sub.woff2') format('woff2');
+  font-weight: 700; font-style: normal; font-display: swap;
+  unicode-range: U+0000-024F, U+02B0-02FF, U+0300-036F, U+0400-04FF, U+1E00-1EFF, U+2000-206F, U+20A0-20BF, U+2116, U+2122, U+2190-2193, U+2212, U+25CC, U+FEFF, U+FFFD;
 }
 @font-face {
   font-family: 'Gentium Book Plus';
   src: url('../../fonts/GentiumBookPlus-Bold.woff2') format('woff2'),
        url('../../fonts/GentiumBookPlus-Bold.ttf') format('truetype');
   font-weight: 700; font-style: normal; font-display: swap;
+  unicode-range: U+0250-02AF, U+0370-03FF, U+0500-1DFF, U+1F00-1FFF, U+2070-209F, U+20C0-2115, U+2117-2121, U+2123-218F, U+2194-2211, U+2213-25CB, U+25CD-FEFE, U+FF00-FFFC;
 }
 
 
