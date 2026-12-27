@@ -139,6 +139,28 @@ function Words({ text }: { text: string }) {
   return <p className="mds-words" data-p style={vars({ "--n": w.length })}>{w.map((x, i) => <span key={i} style={vars({ "--i": i })}>{x}{" "}</span>)}</p>;
 }
 
+/* Кадр из вертикального видео бывает сохранён с чёрными полями по бокам —
+ * в карточке 4:5 это узкая полоса на чёрном. Меряем поля и приближаем кадр. */
+function unbox(e: React.SyntheticEvent<HTMLImageElement>) {
+  const img = e.currentTarget;
+  if (img.dataset.unboxed) return;
+  img.dataset.unboxed = "1";
+  try {
+    const W = 64, H = 80;
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
+    const g = c.getContext("2d", { willReadFrequently: true }); if (!g) return;
+    g.drawImage(img, 0, 0, W, H);
+    const d = g.getImageData(0, 0, W, H).data;
+    const dark = (x: number) => { let n = 0; for (let y = 0; y < H; y += 2) { const k = (y * W + x) * 4; if (d[k] + d[k + 1] + d[k + 2] < 36) n++; } return n >= (H / 2) * 0.96; };
+    let l = 0; while (l < W / 2 && dark(l)) l++;
+    let r = 0; while (r < W / 2 && dark(W - 1 - r)) r++;
+    const m = Math.min(l, r) / W;
+    if (m < 0.08 || Math.abs(l - r) > 4) return;
+    img.style.transformOrigin = "50% 12%";
+    img.style.transform = `scale(${(1 / (1 - 2 * m) + 0.02).toFixed(3)})`;
+  } catch { /* кадр остаётся как есть */ }
+}
+
 function Rail({ images, caps }: { images: string[]; caps?: (string | null)[] }) {
   const track = useRef<HTMLDivElement>(null);
   const [idx, setIdx] = useState(0);
@@ -151,7 +173,7 @@ function Rail({ images, caps }: { images: string[]; caps?: (string | null)[] }) 
       <div ref={track} className="mds-rail-track" onScroll={(e) => setIdx(Math.max(0, Math.min(n - 1, Math.round(e.currentTarget.scrollLeft / Math.max(1, step())))))}>
         {images.map((src, i) => (
           <button key={i} type="button" className="mds-shot" aria-label={`Фотография ${i + 1} из ${n}`} onClick={() => setOpen(i)}>
-            <img src={lite(src)} onError={liteFallback(src)} alt={caps?.[i] ?? ""} loading="lazy" decoding="async" />
+            <img src={lite(src)} onError={liteFallback(src)} alt={caps?.[i] ?? ""} loading="lazy" decoding="async" onLoad={unbox} />
             {caps?.[i] && <span className="mds-shot-cap">{caps[i]}</span>}
           </button>
         ))}
