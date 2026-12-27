@@ -1,0 +1,42 @@
+// Наложение текста на mahabhava.com: iPhone, страница прокручивается, и на ходу проверяется, не стоят ли две надписи
+// одна на другой и не уходит ли текст закреплённой сцены за край экрана. Слово владельца 28.12.2026:
+// «При скроле сейчас текст накладывается один на другой и получается криво».
+// Запуск: node text_probe.mjs адрес ширина высота часть частей. Снимки — в папку shots.
+import { webkit } from "playwright"; import fs from "node:fs";
+const [url, W, H, part, parts] = [process.argv[2], ...process.argv.slice(3).map(Number)];
+const b = await webkit.launch(); const c = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+const p = await c.newPage(); await p.goto(url, { waitUntil: "load" }); await p.waitForSelector(".mds-pin", { timeout: 60000 }); await p.waitForTimeout(2500);
+fs.mkdirSync("shots", { recursive: true });
+await p.evaluate(() => {
+  const root = document.querySelector(".mds"); const nav = root.querySelector(".mds-nav");
+  const own = (e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+  let list = []; const collect = () => { list = [...root.querySelectorAll(".mds-main *")].filter((e) => own(e) && !e.closest("[aria-hidden=true],canvas,svg")); };
+  const dim = (e) => { let o = 1; for (let n = e; n && n !== root; n = n.parentElement) { const s = getComputedStyle(n); if (s.visibility === "hidden" || s.display === "none") return 0; o *= Number(s.opacity); if (o < 0.12) return 0; } return o; };
+  const place = (e) => { const s = e.closest(".mds-pin,section,.mds-look"); return (s?.className || "поток").toString().slice(0, 60); };
+  const seen = new Set();
+  window.__look = () => {
+    const vh = root.clientHeight, vw = root.clientWidth; const boxes = []; const bad = [];
+    for (const e of list) {
+      const r = e.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw || !r.width) continue; if (!dim(e)) continue;
+      for (const n of e.childNodes) { if (n.nodeType !== 3 || !n.textContent.trim()) continue; const g = document.createRange(); g.selectNodeContents(n); for (const q of g.getClientRects()) if (q.width > 6 && q.bottom > 0 && q.top < vh && q.right > 0 && q.left < vw) boxes.push({ e, l: q.left, r: q.right, t: q.top + q.height * 0.2, b: q.bottom - q.height * 0.2 }); }
+      const st = e.closest(".mds-stage"); if (st) { const s = st.getBoundingClientRect(); if (Math.abs(s.top) < 2 && (r.bottom > s.bottom + 1 || r.top < 50)) { const id = "край|" + place(e) + e.textContent.slice(0, 20); if (!seen.has(id)) { seen.add(id); bad.push({ kind: r.top < 50 ? "за верхним краем" : "за нижним краем", at: place(e), a: e.textContent.trim().slice(0, 50), top: Math.round(r.top), bottom: Math.round(r.bottom) }); } } }
+    }
+    for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+      const x = boxes[i], y = boxes[j]; if (x.e === y.e || x.e.contains(y.e) || y.e.contains(x.e)) continue;
+      if (Math.min(x.r, y.r) - Math.max(x.l, y.l) < 8 || Math.min(x.b, y.b) - Math.max(x.t, y.t) < 3) continue;
+      const id = place(x.e) + "|" + place(y.e) + "|" + x.e.tagName + y.e.tagName + "|" + (x.e.closest("[data-step]")?.dataset.step ?? "") + (y.e.closest("[data-step]")?.dataset.step ?? ""); if (seen.has(id)) continue; seen.add(id);
+      bad.push({ kind: "наложение", at: place(x.e), on: place(y.e), a: x.e.textContent.trim().slice(0, 50), b: y.e.textContent.trim().slice(0, 50), oa: +dim(x.e).toFixed(2), ob: +dim(y.e).toFixed(2) });
+    }
+    return bad;
+  };
+  // едем, как палец: по нескольку пикселей на кадр, взгляд — каждый третий кадр
+  window.__run = (from, to, px) => new Promise((done) => { collect(); let y = from, k = 0; const f = () => { y += px; root.scrollTop = y; if (++k % 3 === 0) { const bad = window.__look(); if (bad.length) return done({ y, bad }); } if (y < to) requestAnimationFrame(f); else done({ y, bad: [] }); }; root.scrollTop = from; setTimeout(() => requestAnimationFrame(f), 250); });
+});
+const end = await p.evaluate(() => { const r = document.querySelector(".mds"); return r.scrollHeight - r.clientHeight; });
+const t0 = Date.now(); let y = (end * part) / parts, n = 0; const stop = (end * (part + 1)) / parts;
+while (y < stop && Date.now() - t0 < 200000) {
+  const r = await p.evaluate(([a, z]) => window.__run(a, z, 34), [y, stop]); y = r.y;
+  if (r.bad.length) { for (const x of r.bad) console.log("НАЙДЕНО", Math.round(y), JSON.stringify(x)); if (n < 24) await p.screenshot({ path: `shots/${W}x${H}-${part}-${String(n++).padStart(2, "0")}-${Math.round(y)}.png` }).catch(() => {}); }
+}
+console.log("ПРОЙДЕНО", W, H, "часть", part, "до", Math.round(y), "из", Math.round(stop), "за", Math.round((Date.now() - t0) / 1000), "с");
+await b.close();

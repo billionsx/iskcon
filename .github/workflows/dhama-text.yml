@@ -1,0 +1,14 @@
+name: dhama-text
+# Не накладываются ли надписи при прокрутке mahabhava.com на iPhone (движок Safari). Снимки найденного — в приложении к запуску.
+on: { workflow_dispatch: {} }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    strategy: { fail-fast: false, matrix: { size: ["390 664", "375 553", "430 740"], part: [0, 1, 2] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.49.1 >/dev/null 2>&1 && npx playwright install --with-deps webkit >/dev/null 2>&1 && cp "$GITHUB_WORKSPACE/tools/dhama/text_probe.mjs" . && timeout 280 node text_probe.mjs https://mahabhava.com/ ${{ matrix.size }} ${{ matrix.part }} 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "shots-${{ strategy.job-index }}", path: /tmp/pw/shots, retention-days: 3, if-no-files-found: ignore }
