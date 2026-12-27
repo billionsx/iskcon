@@ -7,7 +7,7 @@
  * Цитаты дословны; их сверяет с библиотекой tools/dhama/path_check.py.
  */
 import type { ReactNode } from "react";
-import { Canvas, Pin, clamp, glow, smooth, step, type Draw } from "./stage";
+import { Canvas, Pin, clamp, glow, smooth, stamp, step, type Draw } from "./stage";
 import { LEAVES, plant, shoot, sprig } from "./flora";
 import { typo } from "./canon";
 import { SCRIPTURE_VOICE } from "../ui/voice";
@@ -64,6 +64,11 @@ function leafage() {
   for (let y = 0.045, i = 0; y < 5; y += 0.025 + rnd() * 0.013, i++) foliage.push({ y, side: i % 2 ? 1 : -1, size: 0.7 + rnd() * 0.55, tilt: rnd() - 0.5, tone: rnd(), twin: rnd() });
   return foliage;
 }
+/** Веер мягких лучей считается один раз; на кадре два веера медленно плывут навстречу друг другу. */
+const rayfan = () => stamp("rayfan", 768, (g, n) => {
+  const m = n / 2; const f = g.createRadialGradient(m, m, 0, m, m, m); f.addColorStop(0, "rgba(255,226,152,1)"); f.addColorStop(0.35, "rgba(255,214,128,0.55)"); f.addColorStop(1, "rgba(255,206,110,0)"); g.fillStyle = f;
+  for (let i = 0; i < 13; i++) { const an = (i / 13) * TAU + Math.sin(i * 5.1) * 0.1, wd = 0.055 + 0.026 * Math.sin(i * 2.4); for (let k = 1; k <= 6; k++) { const b = (wd * k) / 6; g.globalAlpha = 0.026 + 0.01 * Math.sin(i * 1.9); g.beginPath(); g.moveTo(m, m); g.lineTo(m + Math.cos(an - b) * m, m + Math.sin(an - b) * m); g.lineTo(m + Math.cos(an + b) * m, m + Math.sin(an + b) * m); g.fill(); } }
+});
 const spark = (g: CanvasRenderingContext2D, x: number, y: number, r: number, a: number) => { if (a <= 0.01 || r <= 0) return; g.globalAlpha = a > 1 ? 1 : a; g.drawImage(glow(), x - r, y - r, r * 2, r * 2); };
 
 const drawPath: Draw = (g, w, h, p, t) => {
@@ -191,8 +196,7 @@ const drawPath: Draw = (g, w, h, p, t) => {
   g.globalCompositeOperation = "destination-over"; const cx = tip > 0.2 ? bend(tip) * (1 - flood) + (wide ? w * 0.42 : w / 2) * flood : ox; const cy = top + (h * 0.44 - top) * flood;
   const rays = smooth((q - 6.8) / 0.9) * (1 - flood);
   const far = Math.max(w, h); const R = far * (0.1 + 0.32 * smooth(q / 9) + 0.12 * smooth((q - 8) / 6) + 1.5 * flood); const a = 0.4 + 0.45 * smooth(q / 9);
-  if (rays > 0.01) { const beam = g.createRadialGradient(cx, cy, 0, cx, cy, R * 0.95); beam.addColorStop(0, "rgba(255,226,152,1)"); beam.addColorStop(0.35, "rgba(255,214,128,0.55)"); beam.addColorStop(1, "rgba(255,206,110,0)"); g.fillStyle = beam;   // луч мягкий: тает к концу и к краям
-    for (let i = 0; i < 54; i++) { const an = (Math.floor(i / 3) / 18) * TAU + t * 0.03 + Math.sin(Math.floor(i / 3) * 5.1) * 0.06; const wd = (0.05 + 0.024 * Math.sin(Math.floor(i / 3) * 2.4 + t * 0.7)) * [1, 0.62, 0.28][i % 3]; g.globalAlpha = rays * (0.034 + 0.016 * Math.sin(Math.floor(i / 3) * 1.9 + t * 0.9)); g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(an - wd) * R * 0.95, cy + Math.sin(an - wd) * R * 0.95); g.lineTo(cx + Math.cos(an + wd) * R * 0.95, cy + Math.sin(an + wd) * R * 0.95); g.fill(); } }
+  if (rays > 0.01) for (const dir of [1, -0.6]) { const s = rayfan(); const r = R * 0.95; g.save(); g.translate(cx, cy); g.rotate(t * 0.03 * dir + dir); g.globalAlpha = rays * (0.5 + 0.12 * Math.sin(t * 0.8 + dir * 2)); g.drawImage(s, -r, -r, r * 2, r * 2); g.restore(); }
   g.globalAlpha = 1; const f = g.createRadialGradient(cx, cy, 0, cx, cy, R); const al = (k: number) => (k * (a + (1 - a) * flood)).toFixed(3);
   f.addColorStop(0, `rgba(255,${Math.round(214 + 36 * flood)},${Math.round(122 + 108 * flood)},${al(0.62 + 0.38 * flood)})`); f.addColorStop(0.16, `rgba(244,190,84,${al(0.36 + 0.64 * flood)})`.replace("244,190,84", flood > 0.02 ? `${Math.round(244 + 11 * flood)},${Math.round(190 + 44 * flood)},${Math.round(84 + 92 * flood)}` : "244,190,84"));
   f.addColorStop(0.4, `rgba(${Math.round(190 + 54 * flood)},${Math.round(132 + 72 * flood)},${Math.round(34 + 66 * flood)},${al(0.13 + 0.87 * flood)})`); f.addColorStop(1, `rgba(${Math.round(120 + 90 * flood)},${Math.round(80 + 70 * flood)},${Math.round(14 + 30 * flood)},${al(flood)})`);

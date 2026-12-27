@@ -50,6 +50,10 @@ export function sprig(g: G, k: Plant, x: number, y: number, len: number, angle: 
 /** Побег: плавно сужается к округлому кончику; тень, тело и мягкий блик ложатся одной формой, без стыков. */
 export function shoot(g: G, pts: number[], wide: (i: number, n: number) => number, tone: [string, string, string], a = 1) {
   const n = pts.length / 2; if (n < 3) return; g.globalAlpha = a > 1 ? 1 : a;
+  if (n === 3) {   // короткий черешок: два мягких штриха с круглыми концами, их на лиане больше сотни
+    const w = wide(1, 3); g.lineCap = "round"; g.beginPath(); g.moveTo(pts[0], pts[1]); g.quadraticCurveTo(pts[2], pts[3], pts[4], pts[5]);
+    g.strokeStyle = tone[w > 2 ? 0 : 1]; g.lineWidth = w; g.stroke(); if (w > 2) { g.strokeStyle = tone[1]; g.lineWidth = w * 0.6; g.stroke(); } g.lineCap = "butt"; return;
+  }
   const layer = (k: number, off: number, fill: string) => {
     const L: number[] = [], R: number[] = [];
     for (let i = 0; i < n; i++) {
