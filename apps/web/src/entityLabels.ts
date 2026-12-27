@@ -36,7 +36,7 @@ export const CATEGORY_RU: Record<string, string> = {
   "gauranga-lila": "Гауранга Лила",
   "krishna-lila": "Кришна Лила",
   "krishna-family": "Семья Кришны",
-  "founder-acharya": "Основатель-ачарья",
+  "founder-acharya": "Ачарья-основатель",
   "initiating-guru": "Дикша-гуру ИСККОН",
   "zonal-acharya-1977": "Зональный ачарья (1977)",
   "founding-disciple": "Ученик-основатель",

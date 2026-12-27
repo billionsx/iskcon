@@ -1295,7 +1295,7 @@ export default function EntityPage({ id, onBack, onOpen, onNavigate, onOpenColle
       else primary = "Святое место";
     }
     else {
-      if (has("founder-acharya")) { primary = "Основатель-ачарья"; eat("founder-acharya"); }
+      if (has("founder-acharya")) { primary = "Ачарья-основатель"; eat("founder-acharya"); }
       else if (has("acharya") || has("vaishnava-acharya")) { primary = "Ачарья"; eat("acharya", "vaishnava-acharya"); }
       else if (has("six-goswamis")) { primary = "Шесть Госвами Вриндавана"; eat("six-goswamis"); }
       else if (has("chaitanya-associate")) { primary = "Спутник Шри Чайтаньи"; eat("chaitanya-associate"); }
