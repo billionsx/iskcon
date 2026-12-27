@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Листы для просмотра снимков Викисклада глазами: номер кандидата под каждым снимком.
 
-NS — номера из people-candidates.json через запятую. Выход: out/people-sheet-NN.jpg (по 24 снимка).
+Список — docs/entity-registry/audit/images/people-sheet.json (номер, личность, файл, превью). Выход: out/people-sheet-NN.jpg (по 24 снимка).
 """
-import io, json, os, time, urllib.request
+import io, json, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-OUT = Path("out"); ALL = {r["n"]: r for r in json.loads((OUT / "people-candidates.json").read_text(encoding="utf-8"))}
-want = [ALL[int(x)] for x in os.environ["NS"].replace(" ", "").split(",") if x]
+OUT = Path("out"); OUT.mkdir(exist_ok=True)
+want = json.loads(Path("docs/entity-registry/audit/images/people-sheet.json").read_text(encoding="utf-8"))
 W, H, COLS, ROWS = 300, 330, 6, 4
 
 
