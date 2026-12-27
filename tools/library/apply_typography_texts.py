@@ -32,7 +32,9 @@ def fix(t):
     t = re.sub(r"(?<=[а-яё])- (?!и\b|или\b)(?=[а-яё]{3,})", "-", t)
     return t
 JOBS = [("prayers", "slug", ("name", "text", "translation", "translit", "translit_name")), ("prayer_verses", "rowid", ("verse_text", "verse_translit", "signature")),
-        ("tirthas", "id", ("name", "blurb", "about", "lila"))]
+        ("tirthas", "id", ("name", "blurb", "about", "lila")),
+        ("content_items", "rowid", ("name", "subtitle")), ("content_blocks", "rowid", ("text",)), ("page_text", "rowid", ("text",)),
+        ("katha_tracks", "id", ("title",)), ("katha_albums", "id", ("title", "note")), ("entities", "id", ("note",))]
 total = 0
 for table, key, cols in JOBS:
     n = 0
