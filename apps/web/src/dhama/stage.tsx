@@ -10,6 +10,8 @@ import { CITIES, LAND, LAND_N } from "./globeData";
 
 /** Ход закреплённой сцены — для холстов, чтобы не читать стили на каждом кадре. */
 export const progress = new WeakMap<Element, number>();
+/** Вход сцены: 0 — её верх у нижнего края экрана, 1 — сцена заняла экран. */
+export const entry = new WeakMap<Element, number>();
 export const calm = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const vars = (o: Record<string, string | number>) => o as unknown as CSSProperties;
@@ -34,11 +36,13 @@ export type Draw = (g: CanvasRenderingContext2D, w: number, h: number, p: number
 let grade = 0; const GRADES = [2, 1.5, 1.15, 0.9];
 /** Холст сцены: рисует только в кадре; пока страница стоит — через кадр; без движения — один спокойный кадр.
  *  Память берёт, только когда подходит к экрану, и отдаёт, когда уходит: телефон не держит два десятка полных холстов. */
-export function Canvas({ draw, className }: { draw: Draw; className?: string }) {
+/** lead — доля действия, которая проходит, пока сцена въезжает в экран. Слово владельца 28.12.2026: «Некрасиво, когда
+ *  до анимации виден просто пустой экран»: к мигу, когда сцена встала, на ней уже есть что видеть. */
+export function Canvas({ draw, className, lead = 0 }: { draw: Draw; className?: string; lead?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const c = ref.current; const g = c?.getContext("2d"); if (!c || !g) return;
-    const pin = c.closest("[data-p]"); const still = calm();
+    const pin = c.closest("[data-p]"); const still = calm(); const now0 = () => { const q = (pin && progress.get(pin)) ?? 0; return lead ? lead * smooth((pin && entry.get(pin)) ?? 0) + (1 - lead) * q : q; };
     let raf = 0, seen = false, p = -1, w = 0, h = 0, made = -1, last = 0, odd = false, late = 0, count = 0;
     const size = () => {
       w = c.clientWidth; h = c.clientHeight; if (!w || !h) return; made = grade;
@@ -49,7 +53,7 @@ export function Canvas({ draw, className }: { draw: Draw; className?: string }) 
     const tick = (now: number) => {
       raf = 0; if (!seen) return; raf = requestAnimationFrame(tick);
       const gap = last ? now - last : 16.7; last = now;
-      const to = (pin && progress.get(pin)) ?? 0; const from = p;
+      const to = now0(); const from = p;
       p = p < 0 ? to : p + (to - p) * (1 - Math.pow(0.835, Math.min(4, gap / 16.7)));   // ход догоняет палец одинаково при любой частоте кадров
       if (Math.abs(to - p) < 0.00005) p = to;
       odd = !odd; if (p === from && odd && made === grade) return;   // страница стоит: живому свету хватает половины кадров
@@ -62,13 +66,13 @@ export function Canvas({ draw, className }: { draw: Draw; className?: string }) 
       const near = es[es.length - 1].isIntersecting;
       if (still) { if (near && made < 0) { size(); draw(g, w, h, 1, 0); } return; }
       seen = near; if (!near) { free(); return; }
-      last = 0; if (made < 0) { size(); draw(g, w, h, (pin && progress.get(pin)) ?? 0, performance.now() / 1000); } if (!raf) raf = requestAnimationFrame(tick);
+      last = 0; if (made < 0) { size(); p = now0(); draw(g, w, h, p, performance.now() / 1000); } if (!raf) raf = requestAnimationFrame(tick);
     }, { rootMargin: "25% 0px" });
     const ro = new ResizeObserver(() => { if (made < 0 || (c.clientWidth === w && c.clientHeight === h)) return; size(); draw(g, w, h, still ? 1 : Math.max(0, p), still ? 0 : performance.now() / 1000); });
     const grown = () => { if (still && made >= 0) draw(g, w, h, 1, 0); }; window.addEventListener("mds-flora", grown);   // сцена в покое дорисует листву, когда файл пришёл
     ro.observe(c); io.observe(c);
     return () => { window.removeEventListener("mds-flora", grown); io.disconnect(); ro.disconnect(); cancelAnimationFrame(raf); };
-  }, [draw]);
+  }, [draw, lead]);
   return <canvas ref={ref} width={1} height={1} className={"mds-canvas" + (className ? ` ${className}` : "")} aria-hidden />;
 }
 
@@ -107,7 +111,7 @@ const drawWave: Draw = (g, w, h, p, t) => {
     }
   }
 };
-export const WaveCanvas = () => <Canvas draw={drawWave} className="mds-canvas-wave" />;
+export const WaveCanvas = () => <Canvas draw={drawWave} lead={0.3} className="mds-canvas-wave" />;
 
 /* ── глобус: от Маяпура свет расходится по городам, где есть храмы и центры ── */
 const DEG = Math.PI / 180; const MAYAPUR = [23.42 * DEG, 88.39 * DEG];
@@ -169,7 +173,7 @@ export function earth(g: CanvasRenderingContext2D, cx: number, cy: number, R: nu
   for (let i = 0; i < land.length; i += skip) { const v = land[i], y = land[i + 1], b = land[i + 2]; const z1 = v * cl + b * sl; const zz = y * sf + z1 * cf; if (zz < 0.02) continue; const x = b * cl - v * sl; const yy = y * cf - z1 * sf; g.fillStyle = `rgba(${Math.round(120 + 90 * zz)},${Math.round(176 + 56 * zz)},${Math.round(120 + 20 * zz)},${(0.25 + 0.7 * zz).toFixed(2)})`; g.fillRect(cx + x * R - dot / 2, cy - yy * R - dot / 2, dot, dot); }
   g.globalAlpha = 1;
 }
-export const GlobeCanvas = () => <Canvas draw={drawGlobe} className="mds-canvas-globe" />;
+export const GlobeCanvas = () => <Canvas draw={drawGlobe} lead={0.14} className="mds-canvas-globe" />;
 
 /** Река имён: ряды имён плывут навстречу друг другу вслед за прокруткой. Полный список стоит ниже. */
 export function River({ names }: { names: string[] }) {

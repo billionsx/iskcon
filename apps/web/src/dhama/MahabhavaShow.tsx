@@ -17,8 +17,8 @@ import "./show.css";
 import { DhamaGuests, PlayGlyph, type Guest } from "./DhamaGuests";
 import { FilmViewer, type Frame } from "./FilmViewer";
 import { SCRIPTURE_VOICE } from "../ui/voice";
-import { GlobeCanvas, Loop, Menu, Pin, River, WaveCanvas, calm, progress, step as at } from "./stage";
-import { FeedGrid, Gallery, GuestCards, LOOK_ORDER, PINNED, Pic, type LookName } from "./galleries";
+import { GlobeCanvas, Loop, Menu, Pin, River, WaveCanvas, calm, entry, progress, step as at } from "./stage";
+import { FeedGrid, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName } from "./galleries";
 import { Vision, type VisionFx, type VisionPart } from "./visions";
 import { warmFlora } from "./flora";
 import { BhaktiPath } from "./path";
@@ -298,7 +298,7 @@ function Union({ text, sign }: { text: string; sign: string | null }) {
     <Pin len={3} steps={parts.length} className="mds-union">
       <div className="mds-lights" aria-hidden><i /><i /><b /></div>
       <figure>
-        <blockquote className="mds-steps" style={VERSE}>{parts.map((x, k) => <p key={k} {...at(k)}>{typo(x)}</p>)}</blockquote>
+        <blockquote className="mds-lines" style={VERSE}>{parts.map((x, k) => <span key={k} data-step={k} className={k ? undefined : "on"}>{typo(x)} </span>)}</blockquote>
         {sign && <Sign text={sign} />}
       </figure>
     </Pin>
@@ -424,27 +424,6 @@ function Proofs({ items, center, narrow }: { items: Proof[]; center: boolean; na
   );
 }
 
-/** Число, которое досчитывается, когда сцена вошла в кадр. */
-function Count({ to, suffix = "" }: { to: number; suffix?: string }) {
-  const ref = useRef<HTMLElement>(null);
-  const [v, setV] = useState(to);   // без движения и без наблюдателя стоит готовое число
-  useEffect(() => {
-    const el = ref.current; if (!el || to > 1900) return;
-    if (calm() || !("IntersectionObserver" in window)) return;
-    setV(0);
-    let raf = 0; let done = false;
-    const io = new IntersectionObserver((es) => {
-      if (done || !es.some((e) => e.isIntersecting)) return;
-      done = true; const t0 = performance.now(); const dur = 1400;
-      const tick = (t: number) => { const k = Math.max(0, Math.min(1, (t - t0) / dur));   /* первый кадр бывает раньше t0: число мелькало со знаком минус */ setV(Math.round(to * (1 - Math.pow(1 - k, 4)))); if (k < 1) raf = requestAnimationFrame(tick); };
-      raf = requestAnimationFrame(tick);
-    }, { threshold: 0.6 });
-    io.observe(el);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); };
-  }, [to]);
-  return <b ref={ref} className="mds-gold">{v}{suffix}</b>;
-}
-
 function Essay({ title, byline, text, link }: { title: string | null; byline: string | null; text: string[]; link: string | null }) {
   const [open, setOpen] = useState(false);
   return (
@@ -478,11 +457,14 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     const el = root.current; if (!el) return;
     el.classList.toggle("mds-calm", calm());   // «уменьшение движения»: сцены не закрепляются, шаги стоят подряд
     // появления
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: el, threshold: 0, rootMargin: "0px 0px 0px 0px" }   /* порог 0: высокая сцена (гости) никогда не наберёт долю видимости */);
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: el, threshold: 0, rootMargin: "0px 0px 30% 0px" }   /* порог 0: высокая сцена (гости) никогда не наберёт долю видимости */);
     el.querySelectorAll(".mds-reveal").forEach((n) => io.observe(n));
     // узлы, появившиеся позже (поворот экрана пересобирает столбцы гостей), иначе остались бы невидимыми
     const late = new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (!(n instanceof Element)) return; if (n.matches(".mds-reveal:not(.in)")) io.observe(n); n.querySelectorAll(".mds-reveal:not(.in)").forEach((x) => io.observe(x)); })));
     late.observe(el, { childList: true, subtree: true });
+    // снимки просятся за два экрана: к ним подходят, когда они уже на месте
+    const early = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; (e.target as HTMLImageElement).loading = "eager"; early.unobserve(e.target); }), { root: el, rootMargin: "200% 60%" });
+    el.querySelectorAll("img[loading=lazy]").forEach((n) => early.observe(n));
     // прокрутка → --p. Ход пишется только сценам у экрана и никогда — корню страницы: свойство на корне заставляло
     // телефон пересчитывать стили всех узлов на каждом кадре, отсюда и рывки. Сначала все замеры, потом все записи.
     let raf = 0;
@@ -496,7 +478,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
       if (first) first.style.visibility = top > vh * 1.3 ? "hidden" : "visible";
       if (bar) bar.style.transform = `scaleX(${Math.max(0, Math.min(1, top / Math.max(1, tall - vh))).toFixed(4)})`;
       for (const [n, r] of seen) {
-        const kind = n.dataset.p;
+        const kind = n.dataset.p; if (kind === "pin") entry.set(n, Math.max(0, Math.min(1, 1 - r.top / Math.max(1, vh))));
         const raw = kind === "hero" ? top / Math.max(1, vh) : kind === "pin" ? -r.top / Math.max(1, r.height - vh) : (vh * 0.9 - r.top) / (r.height + vh * 0.42);
         const p = Math.max(0, Math.min(1, raw)); const was = progress.get(n);
         if (was === undefined || Math.abs(p - was) > 0.0004 || ((p === 0 || p === 1) && p !== was)) { progress.set(n, p); n.style.setProperty("--p", p.toFixed(4)); }
@@ -513,7 +495,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     function onScroll() { if (!raf) raf = requestAnimationFrame(paint); }
     el.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", onScroll);
     paint();
-    return () => { clearTimeout(flora); io.disconnect(); late.disconnect(); watch.disconnect(); grow.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+    return () => { clearTimeout(flora); io.disconnect(); late.disconnect(); early.disconnect(); watch.disconnect(); grow.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
   }, [scenes]);
 
   let afterChapter = false; let numsShown = false;
@@ -538,8 +520,8 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         if (proofs) out.push(proofs);
         if (!numsShown) { numsShown = true; out.push(
           <section key={`${i}n`} className="mds-scene"><div className="mds-nums">
-            <div className="mds-num mds-reveal"><Count to={150} suffix="+" /><span>Личностей на алтаре</span></div>
-            <div className="mds-num mds-reveal" style={vars({ "--d": "120ms" })}><Count to={2010} /><span>Год, когда всё началось</span></div>
+            <div className="mds-num mds-reveal"><b className="mds-gold">150+</b><span>Личностей на алтаре</span></div>
+            <div className="mds-num mds-reveal" style={vars({ "--d": "120ms" })}><b className="mds-gold">2010</b><span>Год, когда всё началось</span></div>
             {/* слово основателя 26.12.2026: встречи не считаются — их знак «бесконечность» */}
             <div className="mds-num mds-reveal" style={vars({ "--d": "240ms" })}><b className="mds-gold">∞</b><span>Встреч с гостями Дхамы</span></div>
           </div></section>,
@@ -556,7 +538,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         break;
       case "rail": {
         const look = s.look ?? "ribbon"; const g = <Gallery key={i} look={look} images={s.images} caps={s.caps} eyebrow={s.eyebrow} />;
-        out.push(PINNED.has(look) && !s.eyebrow ? g : <section key={i} className={"mds-look" + (tight ? " mds-tight" : "")}>{g}</section>); break;
+        out.push(<section key={i} className={"mds-look" + (tight ? " mds-tight" : "")}>{g}</section>); break;
       }
       case "vision": out.push(<Vision key={i} fx={s.fx} parts={s.parts.map((x) => (x.own ? { ...x, text: own(x.text) } : x))} legend={s.legend} chapter={s.chapter} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break;
       case "youtube": out.push(<section key={i} className="mds-scene"><Film id={s.id} /></section>); break;

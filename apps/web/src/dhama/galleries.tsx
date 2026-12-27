@@ -3,15 +3,17 @@
  *
  * Правило одно на всех: кадр виден целиком. Пропорции берутся из самого снимка (lite.sizeOf), поэтому
  * лики и вайшнавы не обрезаются ни в одной раскладке. Нажатие открывает снимок во весь экран.
+ *
+ * Второе правило — слово владельца 28.12.2026: «Галерея, когда я не могу пролистать вниз, пока не пролистаю
+ * все фото — глупость». Ни одна галерея не держит страницу: вбок листает палец, вниз — всегда страница.
  */
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { FilmViewer, type Frame } from "./FilmViewer";
 import { AudioShowcaseCard } from "../AudioShowcaseCard";
 import type { Guest, GuestItem } from "./DhamaGuests";
 import { PlayGlyph } from "./DhamaGuests";
 import { clock, fast, lite, liteFallback, ratioOf, sharp, sizeOf } from "./lite";
 import { own, typo } from "./canon";
-import { Pin, step } from "./stage";
 
 const vars = (o: Record<string, string | number>) => o as unknown as CSSProperties;
 
@@ -25,26 +27,39 @@ export interface Shots { images: string[]; caps: (string | null)[]; eyebrow?: st
 type Tap = (i: number, cls?: string, style?: CSSProperties, sizes?: string) => ReactNode;
 interface Look { s: Shots; tap: Tap; n: number }
 
-/** 1 · Кино: один герой на экран, кадры перетекают друг в друга, имя меняется вместе с ними. */
+/** Лента, которую листают вбок: точки показывают место, на компьютере есть стрелки. Кадр знает, как далеко он от середины. */
+function Swipe({ kind, n, children }: { kind: string; n: number; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null); const [at, setAt] = useState(0);
+  const paint = () => {
+    const el = ref.current; if (!el) return; const mid = el.getBoundingClientRect().left + el.clientWidth / 2; let best = 0, near = Infinity;
+    const boxes = [...el.children].map((c) => { const r = c.getBoundingClientRect(); return [c as HTMLElement, (r.left + r.width / 2 - mid) / Math.max(1, r.width)] as const; });
+    boxes.forEach(([c, d], k) => { if (Math.abs(d) < near) { near = Math.abs(d); best = k; } if (kind === "deck") { const t = Math.max(-1, Math.min(1, d)); c.style.setProperty("--t", t.toFixed(3)); c.style.zIndex = String(20 - Math.round(Math.abs(d) * 4)); } });
+    setAt(best);
+  };
+  useEffect(() => { paint(); window.addEventListener("resize", paint); return () => window.removeEventListener("resize", paint); }, []);
+  const raf = useRef(0); const on = () => { if (!raf.current) raf.current = requestAnimationFrame(() => { raf.current = 0; paint(); }); };
+  const go = (k: number) => { const el = ref.current; const c = el?.children[k] as HTMLElement | undefined; if (el && c) el.scrollTo({ left: c.offsetLeft - (el.clientWidth - c.offsetWidth) / 2, behavior: "smooth" }); };
+  return (
+    <div className={`mds-swipe is-${kind} mds-reveal`}>
+      <div ref={ref} className="mds-swipe-track" onScroll={on}>{children}</div>
+      {n > 1 && <div className="mds-swipe-bar">
+        <button type="button" className="mds-arrow" aria-label="Предыдущее фото" disabled={at === 0} onClick={() => go(at - 1)}><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+        <span className="mds-dots" aria-hidden>{Array.from({ length: n }, (_, k) => <i key={k} className={k === at ? "on" : undefined} />)}</span>
+        <button type="button" className="mds-arrow" aria-label="Следующее фото" disabled={at >= n - 1} onClick={() => go(at + 1)}><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+      </div>}
+    </div>
+  );
+}
+
+/** 1 · Кино: один герой на экран, имя под ним; следующий выглядывает сбоку. */
 const Cinema = ({ s, tap, n }: Look) => (
-  <Pin len={1 + n * 0.62} steps={n} className="mds-cinema">
-    <div className="mds-steps">{s.images.map((src, k) => (
-      <figure key={k} {...step(k)}>
-        <img className="mds-cinema-air" src={lite(src)} alt="" aria-hidden loading="lazy" decoding="async" />
-        {tap(k, undefined, vars({ "--ar": ratioOf(src) }), "(min-width: 760px) 80vw, 100vw")}
-        {s.caps[k] && <figcaption>{typo(s.caps[k] as string)}</figcaption>}
-      </figure>
-    ))}</div>
-    <div className="mds-ticks" aria-hidden>{s.images.map((_, k) => <i key={k} style={vars({ "--i": k })} />)}</div>
-  </Pin>
+  <Swipe kind="film" n={n}>{s.images.map((src, k) => (
+    <figure key={k} style={vars({ "--ar": ratioOf(src) })}>{tap(k, undefined, undefined, "(min-width: 760px) 70vw, 100vw")}{s.caps[k] && <figcaption>{typo(s.caps[k] as string)}</figcaption>}</figure>
+  ))}</Swipe>
 );
 
-/** 2 · Отъезд: один кадр во весь экран отдаляется, и вокруг открывается вся стена. */
-const Wall = ({ s, tap }: Look) => (
-  <Pin len={2.6} className="mds-wall">
-    <div className="mds-wall-grid">{s.images.slice(0, 20).map((_, k) => tap(k, undefined, undefined, k === 9 ? "100vw" : "(min-width: 760px) 14vw, 25vw"))}</div>
-  </Pin>
-);
+/** 2 · Стена: двадцать даршанов рядом, одним взглядом. */
+const Wall = ({ s, tap }: Look) => <div className="mds-wall-grid">{s.images.slice(0, 20).map((_, k) => tap(k, "mds-reveal", vars({ "--d": `${(k % 4) * 60}ms` }), "(min-width: 760px) 14vw, 25vw"))}</div>;
 
 /** 3 · Лента гостей: кадры одной высоты, каждый своей ширины, имя под снимком. */
 function Ribbon({ s, tap, n }: Look) {
@@ -59,12 +74,12 @@ function Ribbon({ s, tap, n }: Look) {
   );
 }
 
-/** 4 · Стопка: каждая личность ложится поверх предыдущей, как карта. */
-const Stack = ({ s, tap }: Look) => (
-  <ul className="mds-stack">{s.images.map((src, k) => (
-    <li key={k} style={vars({ "--i": k })}><figure>{tap(k, undefined, vars({ "--ar": ratioOf(src) }), "(min-width: 760px) 40vw, 80vw")}{s.caps[k] && <figcaption>{typo(s.caps[k] as string)}</figcaption>}</figure></li>
-  ))}</ul>
-);
+/** 4 · Личности: портреты двумя столбцами, имя под каждым. */
+function Faces({ s, tap }: Look) {
+  const cols: number[][] = Array.from({ length: useColumns() }, () => []); const high = cols.map(() => 0);
+  s.images.forEach((src, k) => { const c = high.indexOf(Math.min(...high)); cols[c].push(k); high[c] += 1 / ratioOf(src) + 0.34; });
+  return <div className="mds-faces">{cols.map((c, i) => <div key={i}>{c.map((k) => <figure key={k} className="mds-reveal">{tap(k, undefined, undefined, "(min-width: 760px) 32vw, 48vw")}{s.caps[k] && <figcaption>{typo(s.caps[k] as string)}</figcaption>}</figure>)}</div>)}</div>;
+}
 
 /** 5 · Течение: столбцы плывут с разной скоростью. */
 function Drift({ s, tap }: Look) {
@@ -92,12 +107,8 @@ const Canvas4 = ({ s, tap }: Look) => {
   return <div className="mds-cloth">{rows.map((r, i) => <div key={i} className="mds-reveal">{r.map((k) => tap(k, undefined, { flex: `${ratioOf(s.images[k])} 1 0` }, "(min-width: 760px) 50vw, 60vw"))}</div>)}</div>;
 };
 
-/** 8 · Прогулка: страница стоит, а картина проходит мимо вбок. */
-const Walk = ({ s, tap, n }: Look) => (
-  <Pin len={1 + n * 0.42} className="mds-walk">
-    <div className="mds-walk-track">{s.images.map((src, k) => tap(k, undefined, vars({ "--ar": ratioOf(src) }), "(min-width: 760px) 70vw, 90vw"))}</div>
-  </Pin>
-);
+/** 8 · Прогулка: картина одной высоты тянется вбок свободно, без остановок. */
+const Walk = ({ s, tap }: Look) => <div className="mds-walk mds-reveal">{s.images.map((src, k) => tap(k, undefined, vars({ "--ar": ratioOf(src) }), "(min-width: 760px) 50vw, 80vw"))}</div>;
 
 /** 9 · Разворот: крупные и малые кадры чередуются слева и справа и расходятся на ходу. */
 const Spread = ({ s, tap }: Look) => <div className="mds-spread">{s.images.map((src, k) => <div key={k} data-p className={ratioOf(src) > 1 ? "w" : "t"}>{tap(k, "mds-reveal", undefined, "(min-width: 760px) 55vw, 84vw")}</div>)}</div>;
@@ -108,12 +119,8 @@ const Rivers = ({ s, tap, n }: Look) => {
   return <div className="mds-two" data-p>{[0, 1].map((r) => <div key={r}>{s.images.slice(r * half, r * half + half).map((src, k) => tap(r * half + k, undefined, vars({ "--ar": ratioOf(src) }), "(min-width: 760px) 30vw, 60vw"))}</div>)}</div>;
 };
 
-/** 11 · Колода: верхний кадр уходит в сторону и открывает следующий. */
-const Deck = ({ s, tap, n }: Look) => (
-  <Pin len={1 + n * 0.36} className="mds-deck">
-    <div style={vars({ "--n": n })}>{s.images.map((src, k) => tap(k, undefined, vars({ "--i": k, "--k": k % 2 ? 1 : -1, "--ar": ratioOf(src), zIndex: n - k }), "(min-width: 760px) 50vw, 86vw"))}</div>
-  </Pin>
-);
+/** 11 · Колода: средний кадр впереди, соседние стоят за ним, как карты в руке. */
+const Deck = ({ s, tap, n }: Look) => <Swipe kind="deck" n={n}>{s.images.map((src, k) => <figure key={k} style={vars({ "--ar": ratioOf(src) })}>{tap(k, undefined, undefined, "(min-width: 760px) 40vw, 76vw")}</figure>)}</Swipe>;
 
 /** 12 · Створки: высокие полотна поднимаются одно за другим. */
 const Panels = ({ s, tap }: Look) => <div className="mds-panels" data-p>{s.images.map((_, k) => tap(k, undefined, vars({ "--i": k }), "(min-width: 760px) 25vw, 50vw"))}</div>;
@@ -124,20 +131,20 @@ function Bento({ s, tap }: Look) {
   return <div className="mds-bento">{order.map((x, i) => tap(x.k, "mds-reveal" + (x.r > 1.1 && i % 7 === 0 ? " big" : x.r > 0.9 && x.r <= 1.1 ? " big" : ""), vars({ "--d": `${(i % 3) * 70}ms` }), "(min-width: 760px) 50vw, 100vw"))}</div>;
 }
 
-/** 14 · Глубина: кадры приближаются из темноты и проходят мимо. */
-const Depth = ({ s, tap, n }: Look) => (
-  <Pin len={1 + n * 0.5} className="mds-depth">
-    <div style={vars({ "--n": n })}>{s.images.map((src, k) => tap(k, undefined, vars({ "--i": k, "--k": k % 2 ? 1 : -1, "--ar": ratioOf(src), zIndex: n - k }), "(min-width: 760px) 50vw, 80vw"))}</div>
-  </Pin>
-);
+/** 14 · Альбом: развороты по три кадра, большой и два малых; листаются, как страницы. */
+const Album = ({ s, tap }: Look) => {
+  const pages: number[][] = []; s.images.forEach((_, k) => { if (k % 3 === 0) pages.push([]); pages[pages.length - 1].push(k); });
+  return <Swipe kind="album" n={pages.length}>{pages.map((g, i) => {
+    const r = g.map((k) => ratioOf(s.images[k])); const side = g.length > 1 ? 1 / r.slice(1).reduce((m, x) => m + 1 / x, 0) : 0;   // доли ширины таковы, что оба столбца одной высоты и ни один кадр не режется
+    const big = <div key="a" style={{ flex: `${r[0]} 1 0` }}>{tap(g[0], undefined, undefined, "(min-width: 760px) 40vw, 60vw")}</div>; const few = side ? <div key="b" style={{ flex: `${side} 1 0` }}>{g.slice(1).map((k) => tap(k, undefined, undefined, "(min-width: 760px) 24vw, 34vw"))}</div> : null;
+    return <div key={i} className="mds-page" style={vars({ "--ar": r[0] + side })}>{i % 2 ? [few, big] : [big, few]}</div>;
+  })}</Swipe>;
+};
 
-const LOOKS = { cinema: Cinema, wall: Wall, ribbon: Ribbon, stack: Stack, drift: Drift, showcase: Showcase, cloth: Canvas4, walk: Walk, spread: Spread, rivers: Rivers, deck: Deck, panels: Panels, bento: Bento, depth: Depth };
+const LOOKS = { cinema: Cinema, wall: Wall, ribbon: Ribbon, stack: Faces, drift: Drift, showcase: Showcase, cloth: Canvas4, walk: Walk, spread: Spread, rivers: Rivers, deck: Deck, panels: Panels, bento: Bento, depth: Album };
 export type LookName = keyof typeof LOOKS;
 /** Порядок раскладок по ходу страницы: соседние не похожи. */
 export const LOOK_ORDER: LookName[] = ["cinema", "wall", "ribbon", "stack", "drift", "showcase", "cloth", "walk", "spread", "rivers", "deck", "panels", "bento", "depth"];
-/** Раскладки, которые сами занимают экран: отступ и рамка им не нужны. */
-export const PINNED = new Set<LookName>(["cinema", "wall", "walk", "deck", "depth"]);
-
 export function Gallery({ look, ...s }: Shots & { look: LookName }) {
   const [open, setOpen] = useState<number | null>(null);
   const n = s.images.length; const V = LOOKS[look] ?? Ribbon;

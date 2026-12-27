@@ -77,7 +77,7 @@ const drawPath: Draw = (g, w, h, p, t) => {
   const flood = still ? 0 : smooth((q - LIGHT + 0.42) / 0.55); const tip = reach(q);
   const u = Math.min(h, w * 1.9); const ox = wide ? w * 0.27 : w / 2; const signs = wide ? 0 : smooth((q - 6.7) / 0.5) * (1 - smooth((q - 7.9) / 0.5));   // девять признаков бхавы занимают пол-экрана: лиана уступает им место
   const top = h * (wide ? 0.3 : 0.27 - 0.045 * signs) + (wide ? h * 0.2 : h * 0.09) * (1 - smooth((q - 2) / 2.2));
-  const foot = wide ? h * 1.1 : h * (0.62 - 0.16 * signs);   // ниже — слова
+  const foot = wide ? h * 1.1 : h * (0.57 - 0.11 * signs);   // ниже — слова
   const A = Math.min(u * 0.1, w * 0.2); const Y = (y: number) => top + (tip - y) * u;
   const bend = (y: number) => { const k = clamp(y / 0.35); return ox + A * k * (0.62 * Math.sin(y * 6.2) + 0.5 * Math.sin(y * 2.7 + 0.8)) + Math.sin(t * 0.45 + y * 3) * u * 0.004; };
   const low = Math.max(0, tip - (foot - top) / u - 0.1);
@@ -181,7 +181,7 @@ const drawPath: Draw = (g, w, h, p, t) => {
   /* семя, вода слушания и повторения */
   const sy = Y(0); g.globalCompositeOperation = "lighter";
   if (sy < h + 40) {
-    const beat = 1 + 0.07 * Math.pow(Math.max(0, Math.sin(t * 3.1)), 6); const s = u * 0.012 * (1 + 0.3 * smooth(q)) * beat; spark(g, ox, sy, s * 5.5, 0.9); g.globalCompositeOperation = "source-over";
+    const beat = 1 + 0.07 * Math.pow(Math.max(0, Math.sin(t * 3.1)), 6); const s = u * 0.012 * (2.1 - 0.8 * smooth(q / 1.6)) * beat;   // сцена открывается крупным живым семенем spark(g, ox, sy, s * 5.5, 0.9); g.globalCompositeOperation = "source-over";
     g.globalAlpha = 1 - 0.85 * smooth((tip - 0.03) / 0.25); g.fillStyle = "rgb(255,240,196)"; g.beginPath(); g.ellipse(ox, sy, s * 0.72, s, 0.3, 0, TAU); g.fill(); g.globalCompositeOperation = "lighter";
   }
   const rain = smooth((q - 1.7) / 0.5) * (1 - smooth((q - 5.4) / 1)) * (q > 3 ? 0.55 : 1);
@@ -195,7 +195,7 @@ const drawPath: Draw = (g, w, h, p, t) => {
   /* сияние: искра у семени, лучи на ступени бхавы, а у махабхавы — весь экран */
   g.globalCompositeOperation = "destination-over"; const cx = tip > 0.2 ? bend(tip) * (1 - flood) + (wide ? w * 0.42 : w / 2) * flood : ox; const cy = top + (h * 0.44 - top) * flood;
   const rays = smooth((q - 6.8) / 0.9) * (1 - flood);
-  const far = Math.max(w, h); const R = far * (0.1 + 0.32 * smooth(q / 9) + 0.12 * smooth((q - 8) / 6) + 1.5 * flood); const a = 0.4 + 0.45 * smooth(q / 9);
+  const far = Math.max(w, h); const R = far * (0.24 + 0.18 * smooth(q / 9) + 0.12 * smooth((q - 8) / 6) + 1.5 * flood); const a = 0.62 + 0.23 * smooth(q / 9);
   if (rays > 0.01) for (const dir of [1, -0.6]) { const s = rayfan(); const r = R * 0.95; g.save(); g.translate(cx, cy); g.rotate(t * 0.03 * dir + dir); g.globalAlpha = rays * (0.5 + 0.12 * Math.sin(t * 0.8 + dir * 2)); g.drawImage(s, -r, -r, r * 2, r * 2); g.restore(); }
   g.globalAlpha = 1; const f = g.createRadialGradient(cx, cy, 0, cx, cy, R); const al = (k: number) => (k * (a + (1 - a) * flood)).toFixed(3);
   f.addColorStop(0, `rgba(255,${Math.round(214 + 36 * flood)},${Math.round(122 + 108 * flood)},${al(0.62 + 0.38 * flood)})`); f.addColorStop(0.16, `rgba(244,190,84,${al(0.36 + 0.64 * flood)})`.replace("244,190,84", flood > 0.02 ? `${Math.round(244 + 11 * flood)},${Math.round(190 + 44 * flood)},${Math.round(84 + 92 * flood)}` : "244,190,84"));
@@ -214,7 +214,7 @@ export function BhaktiPath({ source, lit }: { source: (sign: string) => ReactNod
       <ol className="mds-steps mds-way-say">{STAGES.map((x, k) => {
         const s = step(k);
         return (
-          <li key={k} {...s} className={s.className + (k >= LIGHT ? " sun" : "")}>
+          <li key={k} {...s} className={s.className + (k >= LIGHT ? " sun" : x.signs || x.text.length > 185 ? " long" : "")}>
             <b style={verse}>{x.name}</b>
             <strong>{typo(x.ru)}</strong>
             <blockquote style={verse}>{x.signs ? typo(x.text) : lit(typo(x.text), x.key && typo(x.key))}</blockquote>

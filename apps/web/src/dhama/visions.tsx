@@ -142,7 +142,7 @@ const drawDrop: Draw = (g, w, h, p, t) => {
       const k = r / rings; const n = Math.round(6 + k * (small ? 62 : 96));
       const on = k < front; const edge = Math.exp(-Math.pow((k - front) / 0.07, 2)) * (fill > 0 && fill < 1 ? 1 : 0);
       const wave = Math.sin(k * 26 - t * 3.2) * (on ? 1 : 0); const lift = (edge * 0.11 + wave * 0.013) * rx;
-      const a = on ? 0.74 + 0.24 * wave : 0.32; const s = (small ? 1.8 : 2) * (on ? 1.15 : 0.9) + edge * 1.6;
+      const a = on ? 0.74 + 0.24 * wave : 0.46; const s = (small ? 1.8 : 2) * (on ? 1.15 : 0.9) + edge * 1.6;
       g.fillStyle = edge > 0.3 ? `rgba(255,246,214,${(0.5 + 0.5 * edge).toFixed(2)})` : on ? `rgba(240,204,108,${a.toFixed(2)})` : `rgba(126,134,168,${a})`;
       for (let i = 0; i < n; i++) { const f = (i / n) * TAU + m * 0.4 + r * 0.7 + t * 0.03; g.fillRect(cx + Math.cos(f) * rx * k - s / 2, cy + Math.sin(f) * ry * k - lift - s / 2, s, s); }
     }
@@ -278,7 +278,7 @@ const drawWait: Draw = (g, w, h, p, t) => {
   for (const s of seats) {
     const on = clamp((reach - s.k) / 0.1); const x = cx + Math.cos(s.a) * rx * s.k, y = cy + Math.sin(s.a) * ry * s.k; const near = 0.75 + 0.35 * Math.sin(s.a);
     const beat = 0.82 + 0.18 * Math.sin(t * (1.1 + s.j) + s.j * 30); const r = rx * 0.013 * near;
-    g.globalCompositeOperation = "source-over"; g.globalAlpha = (0.34 + 0.56 * on) * beat; g.fillStyle = on > 0.5 ? "rgb(255,226,152)" : "rgb(132,142,178)"; g.beginPath(); g.ellipse(x, y - r * 0.6, r * 0.72, r * 1.15, 0, 0, TAU); g.fill();
+    g.globalCompositeOperation = "source-over"; g.globalAlpha = (0.62 + 0.3 * on) * beat; g.fillStyle = on > 0.5 ? "rgb(255,226,152)" : "rgb(150,160,198)"; g.beginPath(); g.ellipse(x, y - r * 0.6, r * 0.72, r * 1.15, 0, 0, TAU); g.fill();
     g.globalCompositeOperation = "lighter"; light(g, x, y - r, r * 4.2, on * 0.5 * beat);
   }
   thread(g, Math.max(1.6, rx * 0.007), () => { g.moveTo(cx, top); for (let i = 1; i <= 24; i++) { const k = i / 24; g.lineTo(cx + Math.sin(k * 7 - t * 0.9) * rx * 0.03 * (1 - k * come), top + (y1 - top) * k); } });
@@ -313,7 +313,7 @@ const drawDharma: Draw = (g, w, h, p, t) => {
   const wide = w > 760; const R = wide ? w * 0.78 : w * 1.02, cx = w / 2, crest = h * (wide ? 0.34 : 0.33), cy = crest + R; const half = Math.asin(Math.min(1, (w * 0.56) / R));
   const one = clamp(p / 0.44), two = clamp((p - 0.5) / 0.44);
   const go = (k: number) => smooth(k / 0.36), run = (k: number) => clamp((k - 0.3) / 0.62) * 1.25; const a1 = -0.34 * half, a2 = 0.34 * half;
-  const body = g.createLinearGradient(0, crest, 0, crest + h * 0.34); body.addColorStop(0, "rgb(13,14,20)"); body.addColorStop(1, "rgb(0,0,0)");
+  const body = g.createLinearGradient(0, crest, 0, crest + h * 0.34); body.addColorStop(0, "rgb(20,23,38)"); body.addColorStop(1, "rgb(0,0,0)");
   const sun = (k: number, a: number, gold: boolean) => {
     if (k <= 0 || go(k) >= 1) return; const s = go(k); const x = cx + Math.sin(a) * R, y0 = h * 0.12, y1 = cy - Math.cos(a) * R + R * 0.03; const y = y0 + (y1 - y0) * s; const r = Math.min(w, h) * 0.1;
     g.globalCompositeOperation = "lighter"; g.globalAlpha = clamp(k / 0.05);
@@ -323,12 +323,12 @@ const drawDharma: Draw = (g, w, h, p, t) => {
   sun(one, a1, false); sun(two, a2, true);
   const day = Math.max(smooth(run(one)) * 0.55, smooth(run(two)));   // кромка воздуха светлеет вместе с огнями
   const rim = g.createRadialGradient(cx, cy, R * 0.985, cx, cy, R * 1.09); const gold = smooth(run(two)); const tone = `${(96 + 154 * gold) | 0},${(130 + 74 * gold) | 0},${(246 - 138 * gold) | 0}`;
-  rim.addColorStop(0, `rgba(${tone},0)`); rim.addColorStop(0.15, `rgba(${tone},${(0.1 + 0.42 * day).toFixed(3)})`); rim.addColorStop(1, `rgba(${tone},0)`); g.fillStyle = rim; g.fillRect(0, 0, w, h);
+  rim.addColorStop(0, `rgba(${tone},0)`); rim.addColorStop(0.15, `rgba(${tone},${(0.26 + 0.3 * day).toFixed(3)})`); rim.addColorStop(1, `rgba(${tone},0)`); g.fillStyle = rim; g.fillRect(0, 0, w, h);
   g.fillStyle = body; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.fill();
   g.globalCompositeOperation = "lighter";
   for (const s of lamps) {
     const a = s.a * half; const d = R * (0.012 + s.d * 0.3); const x = cx + Math.sin(a) * (R - d), y = cy - Math.cos(a) * (R - d); if (y > h * 0.72) continue;
-    const q1 = clamp((run(one) - Math.abs(a - a1) / (half * 1.34) - s.d * 0.12) / 0.08), q2 = clamp((run(two) - Math.abs(a - a2) / (half * 1.34) - s.d * 0.12) / 0.08); if (q1 <= 0 && q2 <= 0) continue;
+    const q1 = clamp((run(one) - Math.abs(a - a1) / (half * 1.34) - s.d * 0.12) / 0.08), q2 = clamp((run(two) - Math.abs(a - a2) / (half * 1.34) - s.d * 0.12) / 0.08); if (q1 <= 0 && q2 <= 0) { g.globalAlpha = 0.34 * (0.5 + 0.5 * s.b); g.fillStyle = "rgb(126,138,180)"; g.fillRect(x - 0.8, y - 0.8, 1.6, 1.6); continue; }   // ждущие огни видны с самого начала
     const tw = 0.7 + 0.3 * Math.sin(t * (0.8 + s.b) + s.b * 50); const sz = (wide ? 2.1 : 1.8) * (0.8 + s.b * 0.7);
     g.globalAlpha = (q2 > 0 ? 0.9 : 0.75) * Math.max(q1, q2) * tw; g.fillStyle = q2 > 0.5 ? "rgb(255,212,118)" : "rgb(140,166,255)"; g.fillRect(x - sz / 2, y - sz / 2, sz, sz); if (s.b > 0.72) light(g, x, y, sz * 4, q2 * 0.7 * tw);
   }
@@ -378,20 +378,22 @@ const drawOne: Draw = (g, w, h, p, t) => {
 };
 
 const SCENES = { journey: drawJourney, goloka: drawGoloka, wait: drawWait, hidden: drawHidden, dharma: drawDharma, braid: drawBraid, one: drawOne, tree: drawTree, oceans: drawOceans, drop: drawDrop, garland: drawGarland, name: drawName, hill: drawHill, years: drawYears };
+/** Сколько действия проходит на входе: сцена встаёт уже живой, а не пустой. */
+const LEAD: Partial<Record<keyof typeof SCENES, number>> = { wait: 0.42, hidden: 0.42, dharma: 0.2, braid: 0.12, one: 0.1, tree: 0.36, oceans: 0.12, drop: 0.16, garland: 0.1, name: 0.14, hill: 0.24, years: 0.14 };
 export type VisionFx = keyof typeof SCENES;
 export interface VisionPart { text: string; sign?: string | null; own?: boolean; key?: string; note?: string; name?: string }   // name — имя места или мира над словами
 
-/** Сцена: одна мысль на шаг. Одинокий стих идёт по предложениям, ссылка стоит всё время. */
+/** Сцена: одна мысль на шаг. Одинокий стих стоит целиком, а свет идёт по его предложениям: текст не прыгает. */
 export function Vision({ fx, parts, legend, chapter, source, lit }: { fx: VisionFx; parts: VisionPart[]; legend?: string; chapter?: string; source: (sign: string) => ReactNode; lit: (text: string, key?: string) => ReactNode }) {
   const only = parts.length === 1 ? parts[0] : null;
   const lines = only ? (only.text.match(/[^.!?]+(?:[.!?]+[»“]*)+/g) ?? [only.text]).map((x) => x.trim()) : null;
   const n = lines ? lines.length : parts.length;
   return (
-    <Pin len={2.4 + n * (n > 6 ? 0.6 : 0.7)} steps={n} className={`mds-vision is-${fx}`} chapter={chapter && typo(chapter)}>
-      <Canvas draw={SCENES[fx] ?? drawHill} className="mds-canvas-full" />
+    <Pin len={2 + n * (n > 6 ? 0.56 : 0.62)} steps={n} className={`mds-vision is-${fx}`} chapter={chapter && typo(chapter)}>
+      <Canvas draw={SCENES[fx] ?? drawHill} lead={LEAD[fx] ?? 0} className="mds-canvas-full" />
       <figure>
-        <div className="mds-steps">
-          {lines ? lines.map((x, k) => <blockquote key={k} {...step(k)} style={{ ...SCRIPTURE_VOICE, hyphens: "manual" }}>{typo(x)}</blockquote>)
+        <div className={lines ? undefined : "mds-steps"}>
+          {lines ? <blockquote className="mds-lines" style={{ ...SCRIPTURE_VOICE, hyphens: "manual" }}>{lines.map((x, k) => <span key={k} data-step={k} className={k ? undefined : "on"}>{typo(x)} </span>)}</blockquote>
             : parts.map((x, k) => (
               <div key={k} {...step(k)}>
                 {x.name && <h3>{typo(x.name)}</h3>}
