@@ -393,9 +393,9 @@ const diya = () => stamp("diya", 256, (g) => {
   const oil = g.createRadialGradient(128, 88, 4, 128, 94, 92); oil.addColorStop(0, "rgb(255,226,146)"); oil.addColorStop(0.35, "rgb(206,132,44)"); oil.addColorStop(1, "rgb(74,34,14)"); g.fillStyle = oil; g.beginPath(); g.ellipse(128, 94, 90, 20, 0, 0, TAU); g.fill();
 });
 interface Lamp { x: number; y: number; s: number; from: number; at: number; f: number }
-let lamps: Lamp[] | null = null;
+let fires: Lamp[] | null = null;
 function altar() {
-  if (lamps) return lamps;
+  if (fires) return fires;
   const rnd = seeded(8); const out: Lamp[] = [{ x: 0, y: 0, s: 1, from: -1, at: -1, f: 0 }]; let prev = [0];
   [4, 6, 9, 12, 15].forEach((n, r) => {
     const now: number[] = [];
@@ -406,7 +406,7 @@ function altar() {
     }
     prev = now;
   });
-  lamps = out; return out;
+  fires = out; return out;
 }
 const drawLamps: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h);
