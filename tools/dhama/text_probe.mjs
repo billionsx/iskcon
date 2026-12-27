@@ -11,6 +11,14 @@ const mem = () => execSync("ps -eo rss,comm --sort=-rss | head -4").toString().r
 // без чего страница перестаёт падать: 2d — холстов нет, img — снимков, vid — роликов, css — нового набора строк, look — самой проверки
 const off = process.env.OFF || "";
 if (off === "2d") await p.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
+// cpu — холсты без видеопамяти; keep — холст не ужимается до точки; comp — без режимов наложения; draw — без drawImage
+if (/^(cpu|keep|comp|draw)$/.test(off)) await p.addInitScript((off) => {
+  const H = HTMLCanvasElement.prototype, G = CanvasRenderingContext2D.prototype;
+  if (off === "cpu") { const was = H.getContext; H.getContext = function (k, a) { return was.call(this, k, k === "2d" ? { ...a, willReadFrequently: true } : a); }; }
+  if (off === "keep") for (const k of ["width", "height"]) { const d = Object.getOwnPropertyDescriptor(H, k); Object.defineProperty(H, k, { ...d, set(v) { if (v === 1 && d.get.call(this) > 1) return; d.set.call(this, v); } }); }
+  if (off === "comp") { const d = Object.getOwnPropertyDescriptor(G, "globalCompositeOperation"); Object.defineProperty(G, "globalCompositeOperation", { ...d, set() {} }); }
+  if (off === "draw") G.drawImage = () => {};
+}, off);
 if (off === "img") await c.route(/\.(webp|jpe?g|png|avif)(\?|$)/, (r) => r.abort());
 if (off === "vid") await c.route(/\.(mp4|mov|webm|m4v)(\?|$)/, (r) => r.abort());
 await p.goto(url, { waitUntil: "load" }); await p.waitForSelector(".mds-pin", { timeout: 60000 }); await p.waitForTimeout(2500);
