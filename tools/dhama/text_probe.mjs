@@ -5,7 +5,8 @@
 import { webkit } from "playwright"; import fs from "node:fs"; import { execSync } from "node:child_process";
 const [url, W, H, part, parts] = [process.argv[2], ...process.argv.slice(3).map(Number)];
 const b = await webkit.launch(); const c = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
-const p = await c.newPage(); let at = 0; p.on("crash", () => { console.log("СТРАНИЦА УПАЛА", W, H, "часть", part, "у", Math.round(at), mem()); process.exit(1); }); p.on("console", (m) => { if (/webgl|context|memory/i.test(m.text())) console.log("КОНСОЛЬ", Math.round(at), m.text().slice(0, 160)); });
+const p = await c.newPage(); let at = 0;
+await p.addInitScript((gl) => { const was = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { if (/webgl/.test(k)) { if (!gl) return null; const g = was.call(this, k, ...a); console.log("webgl " + (g ? "есть" : "нет") + " · " + (this.parentElement?.closest("section")?.className || "")); return g; } return was.call(this, k, ...a); }; }, process.env.GL !== "0"); p.on("crash", () => { console.log("СТРАНИЦА УПАЛА", W, H, "часть", part, "у", Math.round(at), mem()); process.exit(1); }); p.on("console", (m) => { if (/webgl|context|memory|shade/i.test(m.text())) console.log("КОНСОЛЬ", Math.round(at), m.text().slice(0, 160)); });
 const mem = () => execSync("ps -eo rss,comm --sort=-rss | head -4").toString().replace(/\s+/g, " ");
 await p.goto(url, { waitUntil: "load" }); await p.waitForSelector(".mds-pin", { timeout: 60000 }); await p.waitForTimeout(2500);
 fs.mkdirSync("shots", { recursive: true });
@@ -50,8 +51,8 @@ const end = await p.evaluate(() => { const r = document.querySelector(".mds"); r
 if (part === 0) for (const x of await p.evaluate(() => window.__set())) console.log("НАБОР", JSON.stringify(x));
 let told = 0; const t0 = Date.now(); let y = (end * part) / parts, n = 0; const stop = (end * (part + 1)) / parts;
 while (y < stop && Date.now() - t0 < 200000) {
-  at = y; if (Date.now() - told > 8000) { told = Date.now(); console.log("ПАМЯТЬ", Math.round(y), mem()); }
-  const r = await p.evaluate(([a, z]) => window.__run(a, z, 34), [y, Math.min(stop, y + 6000)]); y = r.y;
+  at = y; if (Date.now() - told > 5000) { told = Date.now(); console.log("ПАМЯТЬ", Math.round(y), mem()); }
+  const r = await p.evaluate(([a, z]) => window.__run(a, z, 34), [y, Math.min(stop, y + 1500)]); y = r.y;
   if (r.bad.length) { for (const x of r.bad) console.log("НАЙДЕНО", Math.round(y), JSON.stringify(x)); if (n < 24) await p.screenshot({ path: `shots/${W}x${H}-${part}-${String(n++).padStart(2, "0")}-${Math.round(y)}.png` }).catch(() => {}); }
 }
 console.log("ПРОЙДЕНО", W, H, "часть", part, "до", Math.round(y), "из", Math.round(stop), "за", Math.round((Date.now() - t0) / 1000), "с");
