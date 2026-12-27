@@ -69,6 +69,8 @@ jobs:
           grep BUILD_SHA apps/web/src/buildStamp.ts | tail -1
       - name: Гейт чужого голоса (ЗКН-Д013)
         run: python3 tools/voice-lint.py
+      - name: Гейт переменных оформления (нет var(--…) без объявления)
+        run: python3 tools/css-vars-lint.py
       - name: Гейт навигации (ЗКН-Н059 · Н060)
         run: |
           python3 - <<'PY'

@@ -231,7 +231,7 @@ function CommentaryCard({ c, onView }: { c: MediaItem; onView: (m: ViewerMedia) 
   return (
     <div style={{ ...MCARD, padding: "var(--space-5)" }}>
       <div style={{ fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: "var(--weight-semibold)", color: "var(--color-label)", overflowWrap: "anywhere" }}>{c.title || "Комментарий"}</div>
-      {(c.subtitle || c.date) ? <div style={{ marginTop: 2, fontFamily: "var(--font-text)", fontSize: "var(--text-caption1)", color: "var(--color-label-2)" }}>{[c.subtitle, c.date].filter(Boolean).join(" · ")}</div> : null}
+      {(c.subtitle || c.date) ? <div style={{ marginTop: 2, fontFamily: "var(--font-text)", fontSize: "var(--text-caption)", color: "var(--color-label-2)" }}>{[c.subtitle, c.date].filter(Boolean).join(" · ")}</div> : null}
       {text ? <div style={{ marginTop: "var(--space-3)", fontFamily: "var(--font-text)", fontSize: "var(--text-body)", lineHeight: "var(--leading-normal)", color: "var(--color-label)", whiteSpace: "pre-line", overflowWrap: "break-word" }}>{shown}</div> : null}
       {text && long ? <button onClick={() => setOpen((o) => !o)} style={{ marginTop: "var(--space-2)", padding: 0, border: "none", background: "transparent", cursor: "pointer", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", fontWeight: "var(--weight-semibold)", color: "var(--color-gold-deep)" }}>{open ? "Свернуть" : "Читать полностью"}</button> : null}
       {hasUrl ? (
@@ -274,9 +274,9 @@ function MediaSections({ media, slug, onView }: { media: BhajanMedia; slug: stri
                   <span style={{ display: "grid", placeItems: "center", width: 34, height: 34, borderRadius: "50%", background: "var(--color-gold-deep)", color: "#fff", flexShrink: 0 }}>{on ? <PauseIcon /> : <PlayIcon />}</span>
                   <span style={{ flex: 1, minWidth: 0 }}>
                     <span style={{ display: "block", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: "var(--weight-medium)", color: isCur ? "var(--color-gold-deep)" : "var(--color-label)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.title || "Запись"}</span>
-                    {r.subtitle ? <span style={{ display: "block", fontFamily: "var(--font-text)", fontSize: "var(--text-caption1)", color: "var(--color-label-2)" }}>{r.subtitle}</span> : null}
+                    {r.subtitle ? <span style={{ display: "block", fontFamily: "var(--font-text)", fontSize: "var(--text-caption)", color: "var(--color-label-2)" }}>{r.subtitle}</span> : null}
                   </span>
-                  {r.duration ? <span style={{ fontFamily: "var(--font-text)", fontSize: "var(--text-caption1)", color: "var(--color-label-2)", flexShrink: 0 }}>{r.duration}</span> : null}
+                  {r.duration ? <span style={{ fontFamily: "var(--font-text)", fontSize: "var(--text-caption)", color: "var(--color-label-2)", flexShrink: 0 }}>{r.duration}</span> : null}
                 </button>
               );
             })}
@@ -309,7 +309,7 @@ function MediaSections({ media, slug, onView }: { media: BhajanMedia; slug: stri
                   <span style={{ display: "grid", placeItems: "center", width: 34, height: 34, borderRadius: "50%", background: isYt ? "#FF453A" : "var(--color-gold-deep)", color: "#fff", flexShrink: 0 }}>{on ? <PauseIcon size={16} /> : <PlayIcon size={16} />}</span>
                   <span style={{ flex: 1, minWidth: 0 }}>
                     <span style={{ display: "block", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: "var(--weight-medium)", color: isCur ? "var(--color-gold-deep)" : "var(--color-label)", overflowWrap: "anywhere" }}>{l.title || "Лекция"}</span>
-                    {(l.subtitle || l.date) ? <span style={{ display: "block", fontFamily: "var(--font-text)", fontSize: "var(--text-caption1)", color: "var(--color-label-2)" }}>{[l.subtitle, l.date].filter(Boolean).join(" · ")}</span> : null}
+                    {(l.subtitle || l.date) ? <span style={{ display: "block", fontFamily: "var(--font-text)", fontSize: "var(--text-caption)", color: "var(--color-label-2)" }}>{[l.subtitle, l.date].filter(Boolean).join(" · ")}</span> : null}
                   </span>
                   <span style={{ fontFamily: "var(--font-text)", fontSize: "var(--text-caption2)", color: "var(--color-label-2)", textTransform: "uppercase", letterSpacing: 'var(--ls-caption2)', flexShrink: 0 }}>{label}</span>
                 </button>
@@ -339,7 +339,7 @@ function MediaSections({ media, slug, onView }: { media: BhajanMedia; slug: stri
                   </span>
                   <span style={{ flex: 1, minWidth: 0 }}>
                     <span style={{ display: "block", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: "var(--weight-medium)", color: "var(--color-label)", overflowWrap: "anywhere" }}>{s.title || "Ноты"}</span>
-                    {s.description ? <span style={{ display: "block", fontFamily: "var(--font-text)", fontSize: "var(--text-caption1)", color: "var(--color-label-2)" }}>{s.description}</span> : null}
+                    {s.description ? <span style={{ display: "block", fontFamily: "var(--font-text)", fontSize: "var(--text-caption)", color: "var(--color-label-2)" }}>{s.description}</span> : null}
                   </span>
                   <span style={{ fontFamily: "var(--font-text)", fontSize: "var(--text-caption2)", color: "var(--color-label-2)", textTransform: "uppercase", letterSpacing: 'var(--ls-caption2)', flexShrink: 0 }}>{isPdf ? "PDF" : "Изобр."}</span>
                 </button>

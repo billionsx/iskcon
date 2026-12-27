@@ -15,11 +15,11 @@ import { ROUTES } from "./routes";
 import { ARATI_ITEMS, ARATI_SONGS, BHOGA, MORNING, type PujaLink } from "./puja";
 
 const FONT = "var(--font-text)";
-const INK = "var(--color-ink)";
-const INK2 = "var(--color-ink-2)";
-const INK3 = "var(--color-ink-3)";
+const INK = "var(--color-label)";
+const INK2 = "var(--color-label-2)";
+const INK3 = "var(--color-label-3)";
 const GOLD = "var(--color-gold)";
-const CARD = "var(--color-surface-2)";
+const CARD = "var(--color-glass-thin)";
 const HAIR = "var(--color-hairline)";
 
 interface Deity { id: string; name_ru: string | null; about_ru: string | null; entity_id: string | null; pranama_slug: string | null }
@@ -67,7 +67,7 @@ export default function PujaScreen({ onBack, onOpen }: { onBack: () => void; onO
           {deities.map((d) => (
             <div key={d.id} style={{ background: CARD, borderRadius: 14, padding: "14px 16px", marginBottom: 10 }}>
               <div style={{ fontFamily: FONT, fontSize: "var(--text-callout)", fontWeight: 700, color: INK }}>{d.name_ru}</div>
-              {d.about_ru && <div style={{ marginTop: 5, fontFamily: FONT, fontSize: "var(--text-footnote)", color: INK2 }}>{d.about_ru}</div>}
+              {d.about_ru && <div style={{ marginTop: 5, fontFamily: FONT, fontSize: "var(--text-subhead)", lineHeight: 1.45, color: INK2 }}>{d.about_ru}</div>}
               <div style={{ display: "flex", gap: 16, marginTop: 8, flexWrap: "wrap" }}>
                 {d.pranama_slug && (
                   <button type="button" onClick={() => onOpen(ROUTES.bhajans(d.pranama_slug as string))}

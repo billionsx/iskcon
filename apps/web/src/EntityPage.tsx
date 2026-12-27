@@ -1485,7 +1485,7 @@ export default function EntityPage({ id, onBack, onOpen, onNavigate, onOpenColle
           /* Неизвестный адрес открывал пустой экран со словами «Не удалось загрузить» — будто сломалась сеть.
              Говорим как есть и даём выход. */
           <div style={{ marginTop: 56, textAlign: "center", fontFamily: "var(--font-text)" }}>
-            <div style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-title-2)", fontWeight: 700, color: "var(--color-label)" }}>Такой страницы нет</div>
+            <div style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-title2)", fontWeight: 700, color: "var(--color-label)" }}>Такой страницы нет</div>
             <div style={{ marginTop: 8, color: "var(--color-label-3)", fontSize: "var(--text-subhead)" }}>Адрес мог измениться или в нём опечатка.</div>
             <button type="button" onClick={() => onNavigate ? onNavigate("/") : onBack()}
               style={{ marginTop: 20, minHeight: 44, padding: "0 22px", borderRadius: 999, border: "none", cursor: "pointer", background: "var(--color-label)", color: "var(--color-bg)", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: 600 }}>

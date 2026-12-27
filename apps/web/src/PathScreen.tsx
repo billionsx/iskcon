@@ -20,11 +20,11 @@ import { effectiveLevel } from "./devotee";
 import { LEVEL_TO_STAGE, PATH_STAGES, mergeServerPath, readPathDone, togglePathStep } from "./path";
 
 const FONT = "var(--font-text)";
-const INK = "var(--color-ink)";
-const INK2 = "var(--color-ink-2)";
-const INK3 = "var(--color-ink-3)";
+const INK = "var(--color-label)";
+const INK2 = "var(--color-label-2)";
+const INK3 = "var(--color-label-3)";
 const GOLD = "var(--color-gold)";
-const CARD = "var(--color-surface-2)";
+const CARD = "var(--color-glass-thin)";
 const HAIR = "var(--color-hairline)";
 const GREEN = "var(--color-success-text, #2a9c68)";
 
