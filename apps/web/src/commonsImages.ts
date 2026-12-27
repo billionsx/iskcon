@@ -3,7 +3,7 @@
  *
  * Только общественное достояние и свободные лицензии CC BY / CC BY-SA. Каждый файл отобран куратором
  * и просмотрен глазами (26 и 27.12.2026); лежит в своём хранилище. Автор и лицензия выводятся под обложкой
- * со ссылкой на страницу файла — этого требует лицензия. Свод и отбор: docs/entity-registry/audit/images.
+ * со ссылкой на страницу файла — этого требует лицензия. Свод и отбор: docs/entity-registry/audit/images (commons-keep*.json).
  */
 export interface CommonsImage { src: string; credit: string; page: string; pos?: string }
 
