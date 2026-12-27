@@ -4,7 +4,8 @@ import { chromium } from "playwright";
 const url = process.argv[2] || "https://mahabhava.com/"; const old = process.argv[3] === "old";   // old — с прежним обработчиком прокрутки поверх: видно, сколько стоил он один
 const b = await chromium.launch({ args: ["--enable-gpu-rasterization", "--ignore-gpu-blocklist"] });
 const c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
-const p = await c.newPage(); await p.goto(url, { waitUntil: "load" }); await p.waitForSelector(".mds-pin", { timeout: 60000 }); await p.waitForTimeout(3000);
+const p = await c.newPage(); if (process.argv[3] === "flat") await p.addInitScript(() => { const was = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : was.call(this, k, ...a); }; });   // flat — без видеопроцессора: здесь его нет, и шейдеры считает процессор
+await p.goto(url, { waitUntil: "load" }); await p.waitForSelector(".mds-pin", { timeout: 60000 }); await p.waitForTimeout(3000);
 const cdp = await c.newCDPSession(p); await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 }); await cdp.send("Performance.enable");
 const met = async () => Object.fromEntries((await cdp.send("Performance.getMetrics")).metrics.map((m) => [m.name, m.value]));
 const m0 = await met();
