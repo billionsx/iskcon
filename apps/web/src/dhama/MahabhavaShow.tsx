@@ -16,7 +16,7 @@ import "./show.css";
 import { DhamaGuests, PlayGlyph, type Guest } from "./DhamaGuests";
 import { FilmViewer, type Frame } from "./FilmViewer";
 import { SCRIPTURE_VOICE } from "../ui/voice";
-import { GlobeCanvas, Pin, River, WaveCanvas, calm, progress } from "./stage";
+import { Chapters, GlobeCanvas, Loop, Pin, River, WaveCanvas, calm, progress } from "./stage";
 
 interface Block { kind: string; text: string | null; image: string | null }
 
@@ -268,7 +268,7 @@ const at = (k: number) => ({ "data-step": k, className: "mds-step" + (k === 0 ? 
 function Way({ steps }: { steps: string[] }) {
   const n = steps.length;
   return (
-    <Pin len={3.6} steps={n} className="mds-way" label="Путь">
+    <Pin len={3.6} steps={n} className="mds-way" label="Путь" chapter="Путь">
       <div className="mds-sun" aria-hidden />
       <div className="mds-eyebrow mds-way-eyebrow">Путь</div>
       <ol className="mds-steps" style={SCRIPTURE_VOICE}>{steps.map((x, k) => <li key={k} {...at(k)}>{x}</li>)}</ol>
@@ -280,7 +280,7 @@ function Way({ steps }: { steps: string[] }) {
 /** Беспрецедентная волна: одна фраза даса, разложенная по трём ачарьям; под ней растёт волна света. */
 function Wave({ s, onOpen }: { s: Extract<Scene, { t: "wave" }>; onOpen?: (id: string) => void }) {
   return (
-    <Pin len={3.8} steps={s.steps.length + 1} className="mds-wave" label={typo(clean(s.eyebrow))}>
+    <Pin len={3.8} steps={s.steps.length + 1} className="mds-wave" label={typo(clean(s.eyebrow))} chapter={typo(clean(s.eyebrow))}>
       <WaveCanvas />
       <div className="mds-wave-say">
         <div className="mds-eyebrow">{typo(clean(s.eyebrow))}</div>
@@ -343,7 +343,7 @@ function Clip({ s }: { s: Extract<Scene, { t: "clip" }> }) {
   return (
     <div className="mds-clip">
       <button type="button" className="mds-clip-pic mds-reveal" aria-label={`Смотреть видео: ${title}`} onClick={() => setOpen(true)}>
-        <img src={s.poster} alt="" loading="lazy" decoding="async" /><PlayMark />
+        <img src={s.poster} alt="" loading="lazy" decoding="async" /><Loop src={s.src} /><PlayMark />
       </button>
       <div className="mds-clip-say mds-reveal" style={vars({ "--d": "120ms" })}>
         {s.eyebrow && <div className="mds-eyebrow">{s.eyebrow}</div>}
@@ -367,6 +367,7 @@ function Road({ s }: { s: Extract<Scene, { t: "road" }> }) {
         <li key={k} className="mds-reveal" style={vars({ "--d": `${k * 120}ms` })}>
           <button type="button" aria-label={`${x.kind === "video" ? "Смотреть" : "Открыть фото"}: ${x.place}, ${x.when}`} onClick={() => setOpen(k)}>
             <img src={x.poster ?? x.src} alt="" loading="lazy" decoding="async" />
+            {x.kind === "video" && <Loop src={x.src} />}
             {x.kind === "video" && <span className="mds-tile-time"><PlayGlyph />{clock(x.dur)}</span>}
           </button>
           <h3>{x.place}</h3>
@@ -432,7 +433,7 @@ function Proofs({ items, center, narrow }: { items: Proof[]; center: boolean; na
       <div className="mds-col" style={narrow ? undefined : { maxWidth: 1024 }}>
         <div className={`mds-proof-grid${items.length > 1 ? " many" : center ? " one" : ""}`}>{items.map((x, k) => (
           <figure key={k} className="mds-reveal" style={vars({ "--d": `${(k % 2) * 120}ms` })}>
-            <blockquote style={SCRIPTURE_VOICE}><Lit text={typo(x.text)} hot={x.key && typo(x.key)} /></blockquote>
+            <blockquote className={x.text.length < 100 ? "short" : undefined} style={SCRIPTURE_VOICE}><Lit text={typo(x.text)} hot={x.key && typo(x.key)} /></blockquote>
             <Sign text={x.sign} />
           </figure>
         ))}</div>
@@ -444,10 +445,11 @@ function Proofs({ items, center, narrow }: { items: Proof[]; center: boolean; na
 /** Число, которое досчитывается, когда сцена вошла в кадр. */
 function Count({ to, suffix = "" }: { to: number; suffix?: string }) {
   const ref = useRef<HTMLElement>(null);
-  const [v, setV] = useState(to > 1900 ? to : 0);
+  const [v, setV] = useState(to);   // без движения и без наблюдателя стоит готовое число
   useEffect(() => {
     const el = ref.current; if (!el || to > 1900) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setV(to); return; }
+    if (calm() || !("IntersectionObserver" in window)) return;
+    setV(0);
     let raf = 0; let done = false;
     const io = new IntersectionObserver((es) => {
       if (done || !es.some((e) => e.isIntersecting)) return;
@@ -491,6 +493,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     const paint = () => {
       raf = 0; const vh = el.clientHeight; const top = el.scrollTop;
       el.style.setProperty("--nav", String(Math.max(0, Math.min(1, (top - vh * 0.72) / (vh * 0.2)))));
+      el.style.setProperty("--nav-vis", top > vh * 0.78 ? "visible" : "hidden");
       el.style.setProperty("--hero-vis", top > vh * 1.3 ? "hidden" : "visible");
       el.style.setProperty("--read", String(Math.max(0, Math.min(1, top / Math.max(1, el.scrollHeight - vh)))));
       el.querySelectorAll<HTMLElement>("[data-p]").forEach((n) => {
@@ -545,7 +548,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         ); }
         break;
       case "chapter":
-        out.push(<section key={i} className="mds-scene"><div className="mds-col" style={{ maxWidth: 1024 }}>
+        out.push(<section key={i} className="mds-scene" data-ch={typo(s.title)}><div className="mds-col" style={{ maxWidth: 1024 }}>
           <h2 className="mds-headline mds-reveal">{typo(s.title)}</h2>
           {s.lead && <Lead text={s.lead} />}
         </div></section>);
@@ -573,9 +576,9 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
       case "wave": out.push(<Wave key={i} s={s} onOpen={onOpen} />); break;
       case "prophecy": out.push(<Prophecy key={i} s={s} />); break;
       case "clip": out.push(<section key={i} className="mds-scene"><Clip s={s} /></section>); break;
-      case "road": out.push(<section key={i} className="mds-scene"><Road s={s} /></section>); break;
+      case "road": out.push(<section key={i} className="mds-scene" data-ch={typo(s.title)}><Road s={s} /></section>); break;
       case "essay": out.push(<section key={i} className="mds-scene"><Essay title={s.title} byline={s.byline} text={s.paras} link={s.link} /></section>); break;
-      case "guests": out.push(<section key={i} className="mds-scene"><div className="mds-guests">
+      case "guests": out.push(<section key={i} className="mds-scene" data-ch="Гости Дхамы"><div className="mds-guests">
         <h2 className="mds-headline mds-reveal">Гости Дхамы</h2>
         {extras.visitors && (
           <div className="mds-visitors">
@@ -592,12 +595,12 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         )}
         <div className="mds-reveal"><DhamaGuests guests={s.guests} title={null} /></div>
       </div></section>); break;
-      case "instagram": out.push(<section key={i} className="mds-scene"><div className="mds-guests">
+      case "instagram": out.push(<section key={i} className="mds-scene" data-ch="Instagram @mahabhava"><div className="mds-guests">
         <div className="mds-eyebrow mds-reveal">Instagram</div>
         <h2 className="mds-headline mds-reveal">@mahabhava</h2>
         <div className="mds-reveal"><DhamaGuests guests={s.feed} title={null} label="Instagram @mahabhava" feed /></div>
       </div></section>); break;
-      case "chronicle": out.push(<section key={i} className="mds-scene"><div className="mds-guests">
+      case "chronicle": out.push(<section key={i} className="mds-scene" data-ch="Хроника Дхамы"><div className="mds-guests">
         <div className="mds-eyebrow mds-reveal">День за днём</div>
         <h2 className="mds-headline mds-reveal">Хроника Дхамы</h2>
         <div className="mds-reveal"><DhamaGuests guests={s.months} title={null} label="Хроника Дхамы" feed /></div>
@@ -611,7 +614,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
       <div className="mds-progress" aria-hidden />
       <header className="mds-nav">
         {cover ? <span style={{ width: 36 }} /> : <button type="button" className="mds-nav-btn" aria-label="Назад" onClick={onBack}><Chevron dir="left" /></button>}
-        <div className="mds-nav-title">{name}</div>
+        <Chapters name={name} root={root} />
         {cover ? <button type="button" className="mds-pill" onClick={onBack}>Приложение</button> : <span style={{ width: 36 }} />}
       </header>
       <section className="mds-hero" data-p="hero">

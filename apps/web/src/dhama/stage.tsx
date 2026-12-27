@@ -5,7 +5,7 @@
  * с шагами (data-steps) ставит классы on/past. Холсты рисуют только пока сцена в кадре.
  * Запасной вид: при «уменьшении движения» сцена не закрепляется, все шаги стоят подряд, холст — один кадр.
  */
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { CITIES, LAND, LAND_N } from "./globeData";
 
 /** Ход закреплённой сцены — для холстов, чтобы не читать стили на каждом кадре. */
@@ -17,9 +17,9 @@ const clamp = (x: number, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
 const smooth = (x: number) => { const k = clamp(x); return k * k * (3 - 2 * k); };
 
 /** Сцена длиной len экранов; внутри — неподвижный экран. */
-export function Pin({ len, steps, className, label, children }: { len: number; steps?: number; className?: string; label?: string; children: ReactNode }) {
+export function Pin({ len, steps, className, label, chapter, children }: { len: number; steps?: number; className?: string; label?: string; chapter?: string; children: ReactNode }) {
   return (
-    <section className={"mds-pin" + (className ? ` ${className}` : "")} data-p="pin" data-steps={steps} aria-label={label} style={vars({ "--len": len, "--n": steps ?? 1 })}>
+    <section className={"mds-pin" + (className ? ` ${className}` : "")} data-p="pin" data-steps={steps} data-ch={chapter} aria-label={label} style={vars({ "--len": len, "--n": steps ?? 1 })}>
       <div className="mds-stage">{children}</div>
     </section>
   );
@@ -79,9 +79,10 @@ const drawWave: Draw = (g, w, h, p, t) => {
       const bow = 1 - 0.55 * u * u;   // гребень выше к середине
       const z = roll * (0.3 + 0.7 * rise) + crest * 1.9 * bow;
       const x = w / 2 + u * w * 0.62 * sx; if (x < -4 || x > w + 4) continue;
-      const k = clamp((0.14 + 0.3 * rise) * (0.55 + 0.45 * roll) + crest * bow * 0.95) * (0.35 + 0.65 * Math.min(1, d * 2.4 + 0.1));
+      const k = clamp((0.3 + 0.2 * rise) * (0.55 + 0.45 * roll) + crest * bow * 0.95) * (0.35 + 0.65 * Math.min(1, d * 2.4 + 0.1));
       const s = Math.min(23, Math.floor(k * 24)); if (s !== last) { g.fillStyle = RAMP[s]; last = s; }
-      const q = dot * (0.8 + 0.7 * k); g.fillRect(x - q / 2, y0 - z * amp - q / 2, q, q);
+      const q = dot * (0.8 + 0.7 * k); const y = y0 - z * amp;
+      if (q < 1.9) g.fillRect(x - q / 2, y - q / 2, q, q); else { g.beginPath(); g.arc(x, y, q * 0.56, 0, 7); g.fill(); }
     }
   }
 };
@@ -126,7 +127,7 @@ const drawGlobe: Draw = (g, w, h, p, t) => {
   for (let i = 0; i < land.length; i += 4) {
     const a = land[i], y = land[i + 1], b = land[i + 2]; const z1 = a * cl + b * sl; const zz = y * sf + z1 * cf; if (zz < 0.02) continue;
     const x = b * cl - a * sl; const yy = y * cf - z1 * sf; const edge = Math.abs(land[i + 3] - front) < 0.12; const on = land[i + 3] < front;
-    const k = 0.18 + 0.5 * zz; g.fillStyle = edge ? `rgba(255,236,176,${(0.55 + 0.4 * zz).toFixed(2)})` : on ? `rgba(206,176,104,${k.toFixed(2)})` : `rgba(150,152,166,${(k * 0.62).toFixed(2)})`;
+    const k = 0.24 + 0.56 * zz; g.fillStyle = edge ? `rgba(255,236,176,${(0.55 + 0.4 * zz).toFixed(2)})` : on ? `rgba(206,176,104,${k.toFixed(2)})` : `rgba(150,152,166,${(k * 0.78).toFixed(2)})`;
     g.fillRect(cx + x * R - dot / 2, cy - yy * R - dot / 2, dot, dot);
   }
   const s = glow(); g.globalCompositeOperation = "lighter";
@@ -148,5 +149,63 @@ export function River({ names }: { names: string[] }) {
     <div className="mds-river" data-p aria-hidden>{Array.from({ length: rows }, (_, r) => (
       <div key={r} style={vars({ "--k": r % 2 ? -1 : 1 })}>{names.slice(r * per, r * per + per).map((x, i) => <span key={i}>{x}</span>)}</div>
     ))}</div>
+  );
+}
+
+/** Живая обложка: несколько беззвучных секунд ролика, пока он в кадре. Нет петли, движение уменьшено или
+ *  включена экономия трафика — остаётся обычный кадр. Сам ролик со звуком открывается по нажатию. */
+export function Loop({ src }: { src: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [live, setLive] = useState(false);
+  useEffect(() => {
+    const v = ref.current; const net = (navigator as unknown as { connection?: { saveData?: boolean } }).connection;
+    if (!v || calm() || net?.saveData || !("IntersectionObserver" in window)) return;
+    v.muted = true; v.defaultMuted = true;   // iOS запускает сам только то, что беззвучно и по свойству, и по разметке
+    const io = new IntersectionObserver((es) => {
+      if (es[es.length - 1].isIntersecting) { if (!v.src) v.src = src.replace(/^\/media\//, "/media/loops/"); v.play().catch(() => { /* не дали запустить — стоит кадр */ }); } else v.pause();
+    }, { threshold: 0.3 });
+    io.observe(v);
+    return () => { io.disconnect(); v.pause(); };
+  }, [src]);
+  return <video ref={ref} className={"mds-loop" + (live ? " on" : "")} muted loop playsInline preload="none" tabIndex={-1} aria-hidden onPlaying={() => setLive(true)} onError={() => setLive(false)} />;
+}
+
+/** Имя в шапке раскрывает оглавление: главы — это заголовки самой страницы, прочитанные с неё же. */
+export function Chapters({ name, root }: { name: string; root: RefObject<HTMLDivElement> }) {
+  const [list, setList] = useState<{ el: HTMLElement; title: string; now: boolean }[] | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const open = () => {
+    const el = root.current; if (!el) return;
+    const all = [...el.querySelectorAll<HTMLElement>("[data-ch]")]; const line = el.clientHeight * 0.4;
+    const now = all.reduce((k, x, i) => (x.getBoundingClientRect().top <= line ? i : k), -1);
+    setList(all.map((x, i) => ({ el: x, title: x.dataset.ch ?? "", now: i === now })));
+  };
+  useEffect(() => {
+    if (!list) return;
+    const away = (e: Event) => { if (!box.current?.contains(e.target as Node)) setList(null); };
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setList(null); };
+    document.addEventListener("pointerdown", away); document.addEventListener("keydown", key);
+    return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", key); };
+  }, [list]);
+  const go = (to: HTMLElement) => {
+    setList(null); const el = root.current; if (!el) return;
+    const head = to.querySelector<HTMLElement>(".mds-headline");   // у глав сверху воздух: встаём так, чтобы заголовок был под шапкой
+    const land = () => { el.scrollTop += (head ?? to).getBoundingClientRect().top - (head ? Math.min(140, el.clientHeight * 0.16) : 0); };
+    el.classList.remove("mds-jump"); void el.offsetWidth; el.classList.add("mds-jump"); land();
+    // снимки выше доезжают уже после перехода и сдвигают страницу — первую секунду держим главу на месте
+    let free = false; const stop = () => { free = true; };
+    el.addEventListener("wheel", stop, { once: true, passive: true }); el.addEventListener("touchstart", stop, { once: true, passive: true });
+    [60, 200, 450, 900, 1500].forEach((ms) => setTimeout(() => { if (!free) land(); }, ms));
+    setTimeout(() => el.classList.remove("mds-jump"), 1600);
+  };
+  return (
+    <div ref={box} className="mds-chapters">
+      <button type="button" className="mds-nav-title" aria-expanded={!!list} aria-label={`${name}: оглавление`} onClick={() => (list ? setList(null) : open())}>
+        {name}<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden><path d="M4.5 9L12 16l7.5-7" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </button>
+      {list && <nav className="mds-chapters-list" aria-label="Оглавление"><ul>{list.map((x, i) => (
+        <li key={i}><button type="button" aria-current={x.now ? "true" : undefined} onClick={() => go(x.el)}>{x.title}</button></li>
+      ))}</ul></nav>}
+    </div>
   );
 }
