@@ -730,7 +730,7 @@ function ContentSection({ eyebrow, title, endpoint, onOpen }: { eyebrow: string;
                   <span style={{ fontSize: "var(--text-callout)", fontWeight: "var(--weight-semibold)", lineHeight: 1.3, color: "var(--color-label)", overflow: "hidden", textOverflow: "ellipsis", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>{it.name}</span>
                   {(it.kind || it.n_quotes) ? (
                     <span style={{ display: "block", marginTop: 2, fontSize: "var(--text-footnote)", color: "var(--color-label-2)" }}>
-                      {[it.kind, it.n_quotes ? `${it.n_quotes} цитат` : null].filter(Boolean).join(" · ")}
+                      {[it.kind, it.n_quotes ? `${it.n_quotes} ${plural(it.n_quotes, "цитата", "цитаты", "цитат")}` : null].filter(Boolean).join(" · ")}
                     </span>
                   ) : null}
                 </span>

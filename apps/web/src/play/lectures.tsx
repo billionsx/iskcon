@@ -13,6 +13,7 @@
  */
 
 import React, { useEffect, useMemo, useState } from "react";
+import { plural } from "../ui/primitives";
 import { Ava, Cover, H2, I, Scr, VoiceDot, initials } from "./core";
 import type { UI } from "./MusicApp";
 import { api } from "../api";
@@ -199,7 +200,7 @@ export function KAlbumScreen({ ui, id }: { ui: UI; id: string }) {
         <Cover id={a.id} title={a.title} style={{ width: 232, height: 232, margin: "0 auto", borderRadius: 10, boxShadow: "0 14px 40px rgba(0,0,0,.5)" }} />
         <div style={{ fontSize: 22, fontWeight: 700, letterSpacing: "-.26px", marginTop: 16 }}>{a.title}</div>
         {sp ? <div style={{ fontSize: 15, color: "var(--red)", marginTop: 2 }} onClick={() => ui.push({ k: "speaker", slug: sp.slug })}>{sp.name}</div> : null}
-        <div style={{ fontSize: 13, color: "var(--g2)", marginTop: 4 }}>{[a.year, `${a.n} записей`, fmtH(albumHours(a.id))].filter(Boolean).join(" · ")}</div>
+        <div style={{ fontSize: 13, color: "var(--g2)", marginTop: 4 }}>{[a.year, `${a.n} ${plural(a.n, "запись", "записи", "записей")}`, fmtH(albumHours(a.id))].filter(Boolean).join(" · ")}</div>
         <div style={{ display: "flex", gap: 9, marginTop: 16 }}>
           <button className="amx-capsule" onClick={() => core.playKatha(a.id, 0, true)}>
             {I.play({ s: 18 })}<span>Слушать</span>
