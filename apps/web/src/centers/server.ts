@@ -384,7 +384,13 @@ export async function centersApi(request: Request, env: DB, url: URL): Promise<R
     const sql =
       `SELECT id, type, name, slug, country, region, city, lat, lng, address, timezone,
               languages, phone, whatsapp, email, website, photos
-       FROM centers WHERE ${where.join(" AND ")} LIMIT ? OFFSET ?`;
+       FROM centers WHERE ${where.join(" AND ")}
+       /* 27.12.2026: порядка не было вовсе — каталог открывался Австралией (порядок заливки). Читатель
+          русскоязычный: сначала Россия и соседи, затем Индия, дальше страны по алфавиту. */
+       ORDER BY CASE upper(country) WHEN 'RU' THEN 0 WHEN 'RUSSIA' THEN 0 WHEN 'BY' THEN 1 WHEN 'BELARUS' THEN 1
+                WHEN 'UA' THEN 2 WHEN 'UKRAINE' THEN 2 WHEN 'KZ' THEN 3 WHEN 'KAZAKHSTAN' THEN 3
+                WHEN 'IN' THEN 4 WHEN 'INDIA' THEN 4 ELSE 5 END, country, city, name
+       LIMIT ? OFFSET ?`;
     const { results } = await env.DB.prepare(sql)
       .bind(...binds, hasGeo ? 1000 : limit, hasGeo ? 0 : offset)
       .all();
