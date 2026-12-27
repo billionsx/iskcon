@@ -146,6 +146,11 @@
 }
 .mds-hero-pin picture { animation: mds-hero-in 1.8s var(--mds-ease) both; }
 .mds-hero-veil { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0.42) 50%, rgba(0,0,0,0.78) 74%, rgba(0,0,0,0.96) 100%); }
+/* Телефон: Божества стоят целиком над знаком и словами, ни знак, ни текст Их не закрывают */
+@media (max-aspect-ratio: 4/5) {
+  .mds-hero-img { inset: auto; left: 0; top: calc(9svh - 46vw); height: 177.8vw; object-position: 50% 0; transform-origin: 50% 46%; transform: scale(calc(1.05 - 0.05 * var(--p, 0))); -webkit-mask-image: linear-gradient(to bottom, rgb(0, 0, 0) 56%, transparent 88%); mask-image: linear-gradient(to bottom, rgb(0, 0, 0) 56%, transparent 88%); }
+  .mds-hero-veil { background: linear-gradient(to bottom, rgba(0,0,0,0.34) 0%, rgba(0,0,0,0) 16%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.6) 52%, rgba(0,0,0,0.86) 68%, rgb(0,0,0) 88%); }
+}
 .mds-hero-copy {
   position: absolute; left: 0; right: 0; bottom: 0; padding: 0 var(--mds-gutter) calc(env(safe-area-inset-bottom, 0px) + clamp(56px, 11svh, 120px));
   text-align: center; transform: translateY(calc(-90px * var(--p, 0))); opacity: calc(1 - 1.7 * var(--p, 0)); will-change: transform, opacity;
