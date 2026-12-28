@@ -666,6 +666,16 @@
 @media (min-width: 760px) { .mds-insta { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-left: 0; margin-right: 0; } .mds-insta button { border-radius: 14px; overflow: hidden; } }
 .mds-insta-more { display: block; margin-left: auto; margin-right: auto; }
 
+/* лента Махабхава Дхамы: ряды одной высоты во всю ширину, под кадром слова и день */
+.mds-stream { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; margin: clamp(28px, 4vw, 48px) calc(-1 * var(--mds-gutter) + 14px) 0; }
+.mds-stream > div { display: flex; align-items: flex-start; gap: 8px; } .mds-stream i { min-width: 0; }
+.mds-stream figure { min-width: 0; margin: 0; }
+.mds-stream button { position: relative; display: block; width: 100%; aspect-ratio: var(--ar); padding: 0; border: none; border-radius: 16px; overflow: hidden; background: var(--mds-card); cursor: pointer; } .mds-stream button:active { opacity: 0.8; }
+.mds-stream img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mds-stream figcaption { margin-top: 9px; padding: 0 2px; font-size: 13px; line-height: 1.35; color: var(--mds-ink-2); }
+.mds-stream figcaption b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-bottom: 2px; font-weight: 600; color: var(--mds-ink); text-wrap: balance; } .mds-stream figcaption span { display: block; }
+@media (min-width: 760px) { .mds-stream { gap: 40px; margin-left: 0; margin-right: 0; } .mds-stream > div { gap: 14px; } .mds-stream button { border-radius: 20px; } .mds-stream figcaption { font-size: 15px; } }
+
 /* dāsa и инстаграмы */
 .mds-dasa { color: inherit; text-decoration: underline; text-decoration-color: rgba(244, 214, 122, 0.6); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .mds-headline a { color: inherit; text-decoration: none; }

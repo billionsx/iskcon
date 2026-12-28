@@ -14,11 +14,11 @@ import { say } from "./dasa";
 import { canon as clean, hotIn, own, paras, typo } from "./canon";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import "./show.css";
-import { DhamaGuests, PlayGlyph, type Guest } from "./DhamaGuests";
+import { PlayGlyph, type Guest } from "./DhamaGuests";
 import { FilmViewer, type Frame } from "./FilmViewer";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 import { GlobeCanvas, Loop, Menu, Pin, River, WaveCanvas, calm, entry, progress, step as at } from "./stage";
-import { FeedGrid, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName } from "./galleries";
+import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName } from "./galleries";
 import { Vision, type VisionFx, type VisionPart } from "./visions";
 import { warmFlora } from "./flora";
 import { BhaktiPath } from "./path";
@@ -421,6 +421,8 @@ const ROSTER_HEAD = 12;
 /** Имена на этой странице пока стоят простым текстом: «Пока не делай ссылки» (владелец, 28.12.2026). Код и данные карточек целы;
  *  true вернёт и ссылки, и стрелки. */
 const NAMES_OPEN: boolean = false;
+/** «Блок про приложение пока убери» (владелец, 28.12.2026): блок цел и вернётся с true. */
+const APP_BLOCK: boolean = false;
 function RosterList({ g, onOpen }: { g: RosterGroup; onOpen?: (id: string) => void }) {
   const [all, setAll] = useState(g.items.length <= ROSTER_HEAD + 3);
   const list = all ? g.items : g.items.slice(0, ROSTER_HEAD);
@@ -684,10 +686,9 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         <h2 className="mds-headline mds-reveal"><a href={INSTAGRAM + "mahabhava"} target="_blank" rel="noopener noreferrer">@mahabhava</a></h2>
         <FeedGrid items={s.feed.flatMap((x) => x.items)} />
       </div></section>); break;
-      case "chronicle": out.push(<section key={i} className="mds-scene mds-after" data-ch="Хроника Махабхава Дхамы"><div className="mds-guests">
-        <div className="mds-eyebrow mds-reveal">День за днём</div>
-        <h2 className="mds-headline mds-reveal">{typo("Хроника Махабхава Дхамы")}</h2>
-        <div className="mds-reveal"><DhamaGuests guests={s.months} title={null} label="Хроника Махабхава Дхамы" feed /></div>
+      case "chronicle": out.push(<section key={i} className="mds-scene mds-after" data-ch="Лента Махабхава Дхамы"><div className="mds-guests">
+        <h2 className="mds-headline mds-reveal">{typo("Лента Махабхава Дхамы")}</h2>
+        <Stream items={s.months.flatMap((m) => m.items)} />
       </div></section>); break;
     }
     if (proofs && s.t !== "path") out.push(proofs);
@@ -718,7 +719,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
             <li key={x} className="mds-reveal" style={vars({ "--d": `${k * 90}ms` })}><a href={INSTAGRAM + x} target="_blank" rel="noopener noreferrer"><span>@{x}</span><Chevron dir="right" /></a></li>
           ))}</ul>
         </div></section>
-        {cover && (
+        {APP_BLOCK && cover && (
           <section className="mds-scene mds-outro">
             <h2 className="mds-headline mds-reveal">Даршаны, книги, катха, киртаны и личности — в одном приложении.</h2>
             <button type="button" className="mds-cta mds-reveal" onClick={onBack}>Открыть приложение</button>

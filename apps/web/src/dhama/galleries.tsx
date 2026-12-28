@@ -240,3 +240,30 @@ export function FeedGrid({ items }: { items: GuestItem[] }) {
     </>
   );
 }
+
+/** Лента Махабхава Дхамы: одна, без месяцев, от новых дней к прежним (слово владельца 28.12.2026). Порядок дней строгий; кадры
+ *  ряда одной высоты и вместе занимают всю ширину. Ряды прибавляются по кнопке, поэтому до конца страницы легко дойти. */
+export function Stream({ items }: { items: GuestItem[] }) {
+  const big = useColumns() > 2; const step = big ? 4 : 8; const [open, setOpen] = useState<number | null>(null); const [n, setN] = useState(1);
+  const list = items.filter((x) => x.kind !== "audio"); const ar = (x: GuestItem) => ratioOf(x.kind === "image" ? x.src : x.poster, 0.5625), aim = big ? 2.55 : 1.18;
+  const rows: number[][] = []; let sum = 0;
+  list.forEach((x, k) => { const r = ar(x), row = rows[rows.length - 1]; if (row && Math.abs(sum + r - aim) <= Math.abs(sum - aim)) { row.push(k); sum += r; } else { rows.push([k]); sum = r; } });
+  const now = new Date().getFullYear(); const day = (x: GuestItem) => (x.when ?? "").replace(` ${now}`, "");
+  const frames: Frame[] = list.map((x) => ({ kind: x.kind === "video" ? "video" : "image", src: x.src, poster: x.poster, title: typo(own(x.cap)) || "Махабхава Дхама", sub: x.when ?? null }));
+  return (
+    <>
+      <div className="mds-stream">{rows.slice(0, n * step).map((row, i) => { const s = row.reduce((m, k) => m + ar(list[k]), 0), rest = i === rows.length - 1 ? Math.max(0, aim - s) : 0; return (
+        <div key={i}>{row.map((k) => { const x = list[k], pic = x.kind === "image" ? x.src : x.poster, last = list[k - 1], same = !!last && row.includes(k - 1) && last.cap === x.cap && last.when === x.when; return (
+          <figure key={x.src} style={{ flex: `${ar(x) * 10} 1 0` }}>
+            <button type="button" style={vars({ "--ar": ar(x) })} aria-label={`${x.kind === "video" ? "Смотреть" : "Открыть фото"}: ${[own(x.cap) || "Махабхава Дхама", x.when].filter(Boolean).join(", ")}`} onClick={() => setOpen(k)}>
+              {pic && <Pic src={pic} sizes="(min-width: 760px) 26vw, 50vw" />}{x.kind === "video" && <span className="mds-tile-time"><PlayGlyph />{clock(x.dur)}</span>}
+            </button>
+            {!same && <figcaption>{x.cap && <b>{typo(own(x.cap))}</b>}<span>{typo(day(x))}</span></figcaption>}
+          </figure>
+        ); })}{rest > 0.15 && <i style={{ flex: `${rest * 10} 1 0` }} />}</div>
+      ); })}</div>
+      {n * step < rows.length && <button type="button" className="mds-more mds-more-quiet mds-insta-more" onClick={() => setN(n + 1)}>Показать ещё</button>}
+      {open !== null && <FilmViewer frames={frames} start={open} onClose={() => setOpen(null)} />}
+    </>
+  );
+}
