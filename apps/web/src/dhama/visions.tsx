@@ -647,7 +647,7 @@ const LEAD: Partial<Record<keyof typeof SCENES, number>> = { orbit: 0.08, vines:
  *  этот край пришёлся ровно над первой строкой, сколько бы строк ни было и какой бы ни был телефон. */
 const FOOT: Partial<Record<keyof typeof SCENES, [number, number]>> = { orbit: [0.62, 1], vines: [0.56, 1], souls: [0.66, 0.68], wait: [0.62, 1], waves: [0.5, 0.52], tree: [0.61, 1], one: [0.61, 1], lamps: [0.7, 0.7], drop: [0.62, 1], hill: [0.62, 0.68], oceans: [0.84, 0.84], heart: [0.64, 0.64], journey: [0.6, 1], goloka: [0.56, 1], name: [0.6, 1], voyage: [0.6, 1], seed: [0.58, 1], pillars: [0.6, 1], dawn: [0.64, 1], };
 /** Картины, которые на iPad стоя встают над словами, а лёжа и на Маке — рядом с ними. */
-const UPRIGHT = new Set<string>(["orbit", "wait", "pillars", "seed", "drop", "dawn", "tree", "one", "journey", "name"]);
+const UPRIGHT = new Set<string>(["orbit", "wait", "pillars", "seed", "drop", "dawn", "tree", "one", "journey"]);
 export type VisionFx = keyof typeof SCENES;
 /** Репетиция: первый раз видеопроцессор собирает каждый приём рисунка заново, и на этот миг страница замирала посреди листания.
  *  Поэтому сцены страницы заранее, пока читают первый экран, по разу рисуются на невидимом холсте — по одной и только в покое. */
