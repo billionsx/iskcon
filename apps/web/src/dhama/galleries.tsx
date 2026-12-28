@@ -38,6 +38,12 @@ function Swipe({ kind, n, children }: { kind: string; n: number; children: React
     setAt(best);
   };
   useEffect(() => { paint(); window.addEventListener("resize", paint); return () => window.removeEventListener("resize", paint); }, []);
+  // колода на iPad и Маке открывается с третьего снимка: слева от первого стояла пустая половина экрана
+  useEffect(() => {
+    const el = ref.current; if (kind !== "deck" || !el || n < 5 || window.innerWidth < 735) return;
+    const io = new IntersectionObserver((es) => { const c = el.children[2] as HTMLElement | undefined; if (!es.some((e) => e.isIntersecting) || !c || !c.offsetWidth) return; io.disconnect(); if (el.scrollLeft < 2) el.scrollTo({ left: c.offsetLeft - (el.clientWidth - c.offsetWidth) / 2, behavior: "instant" }); paint(); }, { root: el.closest(".mds"), rootMargin: "60% 0px" });
+    io.observe(el); return () => io.disconnect();
+  }, []);
   const raf = useRef(0); const on = () => { if (!raf.current) raf.current = requestAnimationFrame(() => { raf.current = 0; paint(); }); };
   const go = (k: number) => { const el = ref.current; const c = el?.children[k] as HTMLElement | undefined; if (el && c) el.scrollTo({ left: c.offsetLeft - (el.clientWidth - c.offsetWidth) / 2, behavior: "smooth" }); };
   return (

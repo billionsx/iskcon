@@ -197,7 +197,7 @@ function letters(W: number, two: boolean) {
   return (sung = { key, on, font: (font * W) / w, W, H: (h * W) / w, lines });
 }
 const drawName: Draw = (g, w, h, p, t) => {
-  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const holy = sprite(holyCut); const wide = w >= 735, q = p * 3.8; const cx = wide ? w * 0.7 : w / 2, W = wide ? Math.min(w * 0.4, 620) : w * 0.84, S = letters(W, true);
+  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const holy = sprite(holyCut); const wide = w >= 735 && window.innerWidth > window.innerHeight, q = p * 3.8; const cx = wide ? w * 0.7 : w / 2, W = wide ? Math.min(w * 0.4, 620) : w * 0.84, S = letters(W, true);
   const top = wide ? 58 : 60, low = wide ? h : h * 0.6, tall = wide ? (h - top) * 0.97 : low - top, fat = holy ? (tall * holy.naturalWidth) / holy.naturalHeight : 0, cy = wide ? h * 0.5 : (top + low) / 2;
   const K = smooth((q - 0.42) / 0.85), full = smooth((q - 1.02) / 0.5), F = smooth((q - 1.96) / 0.5), him = smooth((q - 2.04) / 0.66), amp = S.H * 0.2, step = S.H / ROWS, x0 = cx - W / 2, y0 = cy - S.H / 2;
   g.globalCompositeOperation = "lighter"; aura(g, cx, cy, W * (0.62 + 0.3 * F), 0.12 + 0.3 * K); aura(g, cx, cy, W * 0.95, 0.95 * Math.sin(Math.PI * clamp((q - 1.9) / 0.95))); g.globalCompositeOperation = "source-over";

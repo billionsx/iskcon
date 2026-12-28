@@ -58,7 +58,7 @@ const LAST = STOPS.length - 1;
 /** Ход сцены по ступеням: на −1…0 стоят слова о пути, под ними та же Земля. */
 const STEPS = 14, aloft = (p: number) => p * (STEPS + 0.8) - 1;
 export const drawJourney: Draw = (g, w, h, p, t) => {
-  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const wide = w >= 735, still = t === 0 && p === 1; const j = still ? LAST + 0.86 : clamp(aloft(p), 0, LAST + 0.999);
+  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const wide = w >= 735 && window.innerWidth > window.innerHeight, still = t === 0 && p === 1; const j = still ? LAST + 0.86 : clamp(aloft(p), 0, LAST + 0.999);
   const top = wide ? 52 : 50, bot = wide ? h : h * 0.6 - 24, box = bot - top, cx = wide ? w * 0.705 : w / 2, most = wide ? 27 : h < 640 ? 16 : 19, A = wide ? Math.min(w * 0.225, Math.min(box * 0.226, w * 0.14) * 1.86) : w * 0.465, B = A * 0.2;
   const r = wide ? Math.min(box * 0.226, w * 0.14) : Math.min(w * 0.255, (box - B - most * 3.2 - 4) / 2.26), lift = r * 0.16, S = box * 1.08, down = wide ? r * 1.1 : r * 1.04 - B + most, up = wide ? r * 1.5 : r * 1.06 + B + most * 0.6;   // на телефоне над миром и под ним — по четыре имени сразу: строка сменяет строку целиком на том же месте
   const cy = wide ? (top + bot) / 2 : bot - 2 - (r * 1.04 + most * 1.5) - Math.max(0, box - B - most * 3.2 - 4 - r * 2.26) / 2;
