@@ -54,6 +54,9 @@ const ownRu = (s: string | null | undefined): string => mahaprabhu(canon(s))
 setCanon(ownRu);
 
 const NB = "\u00a0"; const WJ = "\u2060";
+/** Дефис, который не рвётся. Дефис со склейкой U+2060 Safari понимал неверно: переносил следующую скобку, «[низойти в Кали-югу» и «],»
+ *  стояли на разных строках (снимок владельца 28.12.2026, повторено в настоящем Safari). */
+const HY = "\u2011";
 /** Склейка не длиннее строки телефона: из длинной цепочки уходят мягкие пробелы, остаются предлоги, числа и тире. Иначе
  *  браузер рвёт её посреди слова или уносит точку на новую строку (снимки владельца 28.12.2026). */
 const FIT = 16;
@@ -61,13 +64,13 @@ const loosen = (s: string): string => s.split(" ").map((c) => {
   if (c.replace(/\u2060/g, "").length <= FIT) return c;
   const w = c.split(NB); let out = w[0];
   for (let i = 1; i < w.length; i++) out += (/^[«„(]*(?:[А-Яа-яЁёA-Za-z]{1,2}|Е\.[СМ]\.|глава|стихи?|тексты?|том|№|\d+)$/.test(w[i - 1]) || /^(?:[—–]|\d|(?:же|ли|бы|ж|б)(?![а-яё])|Дхам[а-яё]+(?![а-яё]))/.test(w[i]) ? NB : " ") + w[i];
-  return out.split(" ").map((x) => (x.replace(/\u2060/g, "").length > FIT + 3 ? x.replace(/-\u2060/g, "-") : x)).join(" ");
+  return out.split(" ").map((x) => (x.replace(/\u2060/g, "").length > FIT + 3 ? x.replace(/\u2011/g, "-") : x)).join(" ");
 }).join(" ");
 /** Скобка не отрывается от своего слова: Safari ставил «]» в начало новой строки. */
 const clasp = (s: string): string => s.replace(/(\S)([\])][,.;:!?»]*)/g, "$1\u2060$2");
 export const typo = (s: string): string => clasp(english() ? knitEn(t(s)) : loosen(knit(s)));
 /** Английский набор: обращение не отрывается от имени, тире не начинает строку, короткое слово не остаётся в ней одно. */
-const knitEn = (s: string): string => s.replace(/(^|[\s\u00a0(“])(A|An|The|I|a) (?=\S)/g, "$1$2" + NB).replace(/(H\.[HG]\.|Śrīla|Śrī|Lord|Text|Chapter) (?=[A-ZĀĪŚṚṬḌṆ\d])/g, "$1" + NB).replace(/ (—)/g, NB + "$1").replace(/-(?=(?:yuga|līlā|kuṇḍa|mantra|dharma|kīrtana|tattva|khaṇḍa|rūpa|bhakti|Bhāgavatam|Kṛṣṇa|Govinda)(?![a-z]))/g, "-" + WJ).replace(/ (dāsa)(?= [A-ZĀĪŚṬ])/g, NB + "$1").replace(/([A-Z][a-z]+) (\d{1,2}), (\d{4})/g, `$1${NB}$2,${NB}$3`).replace(/(\S{3,}) (\S{1,7})$/, "$1" + NB + "$2");
+const knitEn = (s: string): string => s.replace(/(^|[\s\u00a0(“])(A|An|The|I|a) (?=\S)/g, "$1$2" + NB).replace(/(H\.[HG]\.|Śrīla|Śrī|Lord|Text|Chapter) (?=[A-ZĀĪŚṚṬḌṆ\d])/g, "$1" + NB).replace(/ (—)/g, NB + "$1").replace(/-(?=(?:yuga|līlā|kuṇḍa|mantra|dharma|kīrtana|tattva|khaṇḍa|rūpa|bhakti|Bhāgavatam|Kṛṣṇa|Govinda)(?![a-z]))/g, HY).replace(/ (dāsa)(?= [A-ZĀĪŚṬ])/g, NB + "$1").replace(/([A-Z][a-z]+) (\d{1,2}), (\d{4})/g, `$1${NB}$2,${NB}$3`).replace(/(\S{3,}) (\S{1,7})$/, "$1" + NB + "$2");
 const knit = (s: string): string => {
   const glue = (x: string) => x.replace(/(^|[\s\u00a0(«„])([А-Яа-яЁё]{1,2}) (?=\S)/g, (_m, a, w) => a + w + NB);
   // в подписи и короткой фразе имя не рвётся; в длинном абзаце склеенные имена оставляют рваный край, там они переносятся как обычные слова
@@ -80,12 +83,12 @@ const knit = (s: string): string => {
     .replace(/ (же|ли|бы|ж|б)(?=[\s.,:;!?»]|$)/g, NB + "$1").replace(/(^|[\s\u00a0(«„])(для|при|над|под|без|про|или|что|как|где|это|все|Все|Это|Как|его|Его|её|Ее|Её|чем|кто) (?=\S)/g, "$1$2" + NB).replace(/([Пп]режде) чем\u00a0/g, "$1" + NB + "чем ")
     .replace(/(\S{3,}) (\S{1,7})$/, "$1" + NB + "$2")   // короткое слово не остаётся одно в последней строке
     .replace(/([а-яё])- ?(и|или)[ \u00a0](?=[а-яё]+-)/g, "$1-" + WJ + NB + "$2" + NB)   // «бхава- и преми-вайшнавы»
-    .replace(/([а-яёa-zāīūṛṣṇṅñṭḍśḥṁ])-(?=[а-яёa-zA-ZА-ЯЁāīūṛṣṇṅñṭḍśḥṁ])/gi, "$1-" + WJ);
+    .replace(/([а-яёa-zāīūṛṣṇṅñṭḍśḥṁ])-(?=[а-яёa-zA-ZА-ЯЁāīūṛṣṇṅñṭḍśḥṁ])/gi, "$1" + HY);
 };
 
 /** Главные слова стиха внутри набранной строки: ищутся по словам, неразрывные пробелы не мешают. */
 export const hotIn = (text: string, key?: string): string | undefined => key
-  ? text.match(new RegExp(key.split(/[\s\u00a0]+/).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[\\s\\u00a0]+").replace(/-/g, "-\\u2060*").replace(/\\[\])]/g, "\\u2060*$&")))?.[0]
+  ? text.match(new RegExp(key.split(/[\s\u00a0]+/).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[\\s\\u00a0]+").replace(/-/g, "[-\\u2011]").replace(/\\[\])]/g, "\\u2060*$&")))?.[0]
   : undefined;
 
 /** Абзацы внутри одного блока базы (в исходнике — перенос строки). */
