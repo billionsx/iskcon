@@ -94,7 +94,7 @@ const seat = (s: Seat, w: number, h: number, near: number): Pick<Params, "A" | "
 const make = (key: string, frag: string, pics: () => string[], s: Seat, set: (p: number) => number[]): Shade => ({ get key() { return wide() ? `${key}-d` : `${key}-m`; }, frag, scale: 2, dense: true, pics: () => pics().map(bitmap), set: (w, h, p) => ({ ...seat(s, w, h, sm(p)), B: [...set(p).slice(0, 3), s.sky ?? 80] }) });
 
 /** Час меняется у начала каждой новой мысли и успевает прийти, пока её читают. */
-const hourOf = (p: number) => { const x = p * 4.8; return sm((x - 0.75) / 0.75) + sm((x - 1.75) / 0.75) + sm((x - 2.75) / 0.8); };
+const hourOf = (p: number) => { const x = p * 4.8; return sm((x - 0.92) / 0.6) + sm((x - 1.92) / 0.6) + sm((x - 2.92) / 0.6); };
 export const PLATES: Record<string, Shade> = {
   wait: make("grove", GROVE, () => [wide() ? groveD : groveM], { m: [1080, 1326], d: [1760, 1856], at: { m: [0.55, 0.52], d: [0.6, 0.5] }, foot: 0.62, size: 0.62, shift: 0, low: 0, dark: 0, field: 0.56 }, (p) => [sm((p - 0.08) / 0.7), 0, 0, 0]),
   pillars: make("pillars", PILLARS, () => [wide() ? pillarsD : pillarsM], { m: [1300, 1082], d: [2400, 1326], at: { m: [0.5, 0.5], d: [0.5, 0.5] }, foot: 0.6, size: 1, shift: 0.07, low: 0, dark: 0.1, field: 0.5 }, (p) => [sm((p - 0.3) / 0.22), sm((p - 0.57) / 0.2), 0, 0]),
@@ -102,8 +102,8 @@ export const PLATES: Record<string, Shade> = {
   seed: make("bimba", BIMBA, () => (wide() ? [sproutD, bimbaD] : [sproutM, bimbaM]), { m: [1206, 1421], d: [2400, 1326], at: { m: [0.5, 0], d: [0.5, 0] }, foot: 0.58, size: 1, shift: 0.03, low: 34, dark: 0.08, field: 0.5, sky: 26 }, (p) => [sm((p - 0.34) / 0.34), 0, 0, 0]),
 };
 PLATES.dawn = make("dawn", DAWN, () => [wide() ? dawnD : dawnM], { m: [900, 1250], d: [1800, 994], at: { m: [0.5, 0.3], d: [0.5, 0.36] }, foot: 0.64, size: 1, shift: 0.14, low: 0, dark: 0.05, field: 0.56, sky: 60 }, (p) => [hourOf(p), 0, 0, 0]);
-PLATES.one = make("tree", TREE, () => (wide() ? [treeD, fruitD] : [treeM, fruitM]), { m: [1180, 1290], d: [1760, 1100], at: { m: [0.5, 0.55], d: [0.5, 0.5] }, foot: 0.61, size: 1, shift: 0.17, low: 0, dark: 0, field: 0.44, sky: 10, pull: 0.015 }, (p) => [sm((p - 0.34) / 0.44), sm((p + 0.05) / 0.3), 0, 0]);
-PLATES.tree = make("crown", TREE, () => (wide() ? [crownD, ripeD] : [crownM, ripeM]), { m: [1180, 1240], d: [1760, 1100], at: { m: [0.5, 0.45], d: [0.5, 0.5] }, foot: 0.61, size: 1, shift: 0.17, low: 0, dark: 0, field: 0.44, sky: 10, pull: 0.015 }, (p) => [sm((p - 0.3) / 0.4), sm((p + 0.05) / 0.3), 0, 0]);
+PLATES.one = make("tree", TREE, () => (wide() ? [treeD, fruitD] : [treeM, fruitM]), { m: [1180, 1290], d: [1760, 1100], at: { m: [0.5, 0.55], d: [0.5, 0.5] }, foot: 0.61, size: 1, shift: 0.22, low: 0, dark: 0, field: 0.44, sky: 10, pull: 0.015 }, (p) => [sm((p - 0.34) / 0.44), sm((p + 0.05) / 0.3), 0, 0]);
+PLATES.tree = make("crown", TREE, () => (wide() ? [crownD, ripeD] : [crownM, ripeM]), { m: [1180, 1240], d: [1760, 1100], at: { m: [0.5, 0.45], d: [0.5, 0.5] }, foot: 0.61, size: 1, shift: 0.22, low: 0, dark: 0, field: 0.44, sky: 10, pull: 0.015 }, (p) => [sm((p - 0.3) / 0.4), sm((p + 0.05) / 0.3), 0, 0]);
 /** Простой холст: та же картина без движения воды. */
 const still = new Map<string, HTMLImageElement>();
 const load = (src: string) => { let i = still.get(src); if (!i) { i = new Image(); i.src = src; i.onload = () => window.dispatchEvent(new Event("mds-flora")); still.set(src, i); } return i; };
