@@ -660,7 +660,8 @@ export const flatDraws = (fx: string[]) => [...new Set(fx)].filter((x) => x in S
 export interface VisionPart { text: string; sign?: string | null; own?: boolean; key?: string; note?: string; name?: string; eyebrow?: string; honor?: string; img?: string; ar?: [number, number]; alt?: string; who?: { name: string; sign: string; img?: string } }   // honor — полный титул мелкой строкой над именем; name — имя места или мира над словами, who — кто там живёт
 
 /** Английская ссылка разбита чертами на книгу, место и примечание; в одной строке остаются книга и место. */
-const flat = (s: string) => s.split("|").filter((x) => !/^~/.test(x)).join(", ");
+/** Источник одной строкой, без сокращений: «Что за Мадхья? Это стандарт???» (владелец, 28.12.2026). */
+const flat = (s: string) => { const x = s.split("|").filter((y) => !/^~/.test(y)).join(", "); return english() ? x : x.replace(/(\d+)\.(\d+)\.(\d+)/g, "песнь $1 · глава $2 · стих $3").replace(/(\d+)\.(\d+)/g, "глава $1 · стих $2").replace(/, /g, " · ").replace(" · ", "\n").replace(" и песнь", "\nпеснь").replace(" · комментари", "\nКомментари"); };
 
 /** Сцена: одна мысль на шаг. Одинокий стих стоит целиком, а свет идёт по его предложениям: текст не прыгает. */
 export function Vision({ fx, parts, legend, chapter, part, source, lit }: { fx: VisionFx; parts: VisionPart[]; legend?: string; chapter?: string; part?: number; source: (sign: string) => ReactNode; lit: (text: string, key?: string) => ReactNode }) {
