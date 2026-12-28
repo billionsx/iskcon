@@ -73,7 +73,7 @@ function Aside({ s, k }: { s: Extract<Life, { t: "aside" }>; k: Kit }) {
 export function LifeScene({ s, k }: { s: Life; k: Kit }) {
   switch (s.t) {
     case "story": return (
-      <Pin len={1.6 + s.steps.length * 0.95} steps={s.steps.length} className="mds-story" chapter={s.chapter && typo(s.chapter)}>
+      <Pin len={1 + (s.steps.length + 0.15) * 0.8} steps={s.steps.length} className="mds-story" chapter={s.chapter && typo(s.chapter)}>
         <div className="mds-story-in">
           <div className="mds-story-pic" style={vars({ "--ar": Math.max(...s.photos.map((x) => x.ar[0] / x.ar[1])) })} aria-hidden={!s.photos[0].alt}>{s.photos.map((x, i) => {
             const at = s.steps.flatMap((q, j) => (q.photo === i ? [j] : []));   // снимок виден на своих шагах: стили берут их из класса

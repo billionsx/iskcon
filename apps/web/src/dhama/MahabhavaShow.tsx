@@ -315,7 +315,7 @@ const PlayMark = () => <span className="mds-film-play"><svg width="26" height="2
 /** Беспрецедентная волна: одна фраза даса, разложенная по трём ачарьям; у каждого — его снимок целиком и полное имя. */
 function Wave({ s, onOpen }: { s: Extract<Scene, { t: "wave" }>; onOpen?: (id: string) => void }) {
   return (
-    <Pin len={5.4} steps={s.steps.length + 1} className="mds-wave" label={typo(own(s.eyebrow))} chapter={t("Беспрецедентная волна")}>
+    <Pin len={1 + (s.steps.length + 1.15) * 0.8} steps={s.steps.length + 1} className="mds-wave" label={typo(own(s.eyebrow))} chapter={t("Беспрецедентная волна")}>
       <WaveCanvas />
       <div className="mds-steps">
         <div {...at(0)}><div className="mds-eyebrow">{typo(own(s.eyebrow))}</div><p className="mds-wave-intro">{typo(own(s.intro))}</p>{s.turn && <p className="mds-wave-turn mds-gold">{typo(s.turn)}</p>}</div>
@@ -659,7 +659,8 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     const steps = (n: HTMLElement, p: number) => {
         const kind = n.dataset.p;
         const all = kind === "pin" ? Number(n.dataset.steps ?? 0) : 0; if (!all) return;
-        const x = p * (all + 0.8); const cur = Number(n.dataset.k ?? -1); let to = Math.min(all - 1, Math.floor(x));   // последний шаг стоит дольше
+        const tail = n.classList.contains("mds-story") || n.classList.contains("mds-wave") ? 0.15 : 0.8;   // снимок не стоит после последних слов
+        const x = p * (all + tail); const cur = Number(n.dataset.k ?? -1); let to = Math.min(all - 1, Math.floor(x));   // последний шаг стоит дольше
         if (Math.abs(to - cur) === 1 && (to > cur ? x - to : cur - x) < 0.07) to = cur;   // у самой границы шаг не мечется туда и обратно
         if (to === cur) return;
         if (quick && cur >= 0 && p > 0 && p < 1) { clearTimeout(rest); rest = window.setTimeout(onScroll, 110); return; }
