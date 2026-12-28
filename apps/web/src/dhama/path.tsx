@@ -92,7 +92,7 @@ export const drawPath: Draw = (g, w, h, p, t) => {
   if (q > 5.4 && q < 7.6) {
     const R = Math.max(w, h) * 1.25; g.lineWidth = 1.2;
     for (let i = 0; i < 7; i++) { const y = Y(2.06 + i * 0.05); if (y < -30 || y > h + 30) continue; g.globalAlpha = (0.5 - i * 0.05) * (1 - smooth((q - 7) / 0.5)); g.strokeStyle = "rgb(168,150,112)"; g.beginPath(); g.arc(ox, y + R, R, -Math.PI / 2 - 0.62, -Math.PI / 2 + 0.62); g.stroke(); }
-    const yv = Y(2.62); const small = w < 700; const cols = small ? 60 : 130;
+    const yv = Y(2.62); const small = w < 735; const cols = small ? 60 : 130;
     for (let r = 0; r < 9; r++) for (let c = 0; c < cols; c++) {
       const x = ((c + (r % 2) * 0.5) / cols) * w; const y = yv + r * h * 0.011 + Math.sin(c * 0.42 + r * 0.9 - t * 1.6) * h * 0.006; if (y < -4 || y > h + 4) continue;
       const k = 0.5 + 0.5 * Math.sin(c * 0.8 - r * 1.3 + t * 1.9); g.globalAlpha = (0.24 + 0.6 * k) * Math.sin(((r + 0.7) / 9.4) * Math.PI) * smooth((y - h * 0.18) / (h * 0.05)); g.fillStyle = "rgb(132,176,255)"; const s = 1.2 + 1.3 * k; g.fillRect(x, y, s, s);

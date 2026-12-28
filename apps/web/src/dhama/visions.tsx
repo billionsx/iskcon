@@ -15,7 +15,7 @@ import { english, t as word } from "./lang";
 import { LEAVES, plant, shoot, sprig } from "./flora";
 import { WORLDS, drawJourney, dropPlates, plate } from "./ascent";
 import holyCut from "./worlds/holy.webp"; import diyaPlate from "./worlds/diya.webp"; import flameSheet from "./worlds/flame.webp";
-import { drawGoloka } from "./journey"; import { drawDamodar, drawPillars, drawSeed, drawVoyage } from "./gift";
+import { film } from "./film"; import { drawDamodar, drawPillars, drawSeed, drawVoyage } from "./gift";
 import { Canvas, Pin, clamp, glow, smooth, stamp, step, type Draw } from "./stage";
 import { hotIn, typo } from "./canon";
 import { SHADES, type Shade } from "./shade";
@@ -85,7 +85,7 @@ function canopy() {
 }
 const drawTree: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h);
-  const M = canopy(), wide = w > 760, oy = h * 0.6, u = Math.min((oy - Math.max(h * 0.11, 78)) / tall, (w * 0.46) / span), ox = w / 2; const life = 0.22 + p * 1.7, ripe = smooth((p - 0.34) / 0.4), q0 = wide ? 1.7 : 1.45;
+  const M = canopy(), wide = w >= 735, oy = h * 0.6, u = Math.min((oy - Math.max(h * 0.11, 78)) / tall, (w * 0.46) / span), ox = w / 2; const life = 0.22 + p * 1.7, ripe = smooth((p - 0.34) / 0.4), q0 = wide ? 1.7 : 1.45;
   g.globalCompositeOperation = "lighter"; aura(g, ox, oy - u * tall * 0.6, u * 0.95, 0.12 + 0.3 * ripe); g.save(); g.translate(ox, oy); g.scale(1, 0.12); aura(g, 0, 0, u * 0.6, 0.4 * smooth(life / 0.5)); g.restore(); g.globalCompositeOperation = "source-over";
   for (let i = 0; i < M.length; i += 5) {
     const k = smooth((life - M[i + 2]) / 0.16); if (k <= 0) continue; const x = M[i], y = M[i + 1], d = M[i + 3], z = M[i + 4], leaf = d > 8; const sway = Math.sin(t * 0.5 + y * 2.6 + (leaf ? z * 4 : 0)) * (leaf ? 0.012 : 0.007) * -y; const tw = 0.74 + 0.26 * Math.sin(t * 1.5 + z * 40);
@@ -102,7 +102,7 @@ const drawTree: Draw = (g, w, h, p, t) => {
 /* ── два океана: синий и золотой идут навстречу и смешиваются ── */
 const drawOceans: Draw = (g, w, h, p, t) => {
   g.clearRect(0, 0, w, h);
-  const small = w < 700; const cols = small ? 66 : 128, rows = small ? 48 : 44;
+  const small = w < 735; const cols = small ? 66 : 128, rows = small ? 48 : 44;
   const meet = smooth((p - 0.06) / 0.5), blend = smooth((p - 0.42) / 0.46); const top = h * 0.27, bot = h * 0.9;
   for (let r = 0; r < rows; r++) {
     const d = r / (rows - 1); const y0 = top + (bot - top) * Math.pow(d, 1.5); const sx = 0.62 + 0.9 * d; const q = (small ? 1.5 : 1.4) + 1.9 * d;
@@ -131,7 +131,7 @@ function golden(src: string, im: HTMLCanvasElement) {   // тот же мир, �
   let c = nectar.get(src); if (c) return c; c = easel(); c.width = c.height = 640; const g = c.getContext("2d"); if (!g) return c; g.drawImage(im, 0, 0, 640, 640); g.globalCompositeOperation = "color"; g.fillStyle = "rgb(238,152,52)"; g.fillRect(0, 0, 640, 640); g.globalCompositeOperation = "soft-light"; const f = g.createRadialGradient(270, 250, 20, 320, 320, 300); f.addColorStop(0, "rgb(255,246,214)"); f.addColorStop(1, "rgb(196,140,60)"); g.fillStyle = f; g.fillRect(0, 0, 640, 640); g.globalCompositeOperation = "destination-in"; g.drawImage(im, 0, 0, 640, 640); nectar.set(src, c); return c;
 }
 const drawDrop: Draw = (g, w, h, p, t) => {
-  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const wide = w > 760, top = wide ? 58 : 56, bot = wide ? h - 14 : h * 0.62, box = bot - top, cx = wide ? w * 0.665 : w * 0.38, r = Math.min(box * 0.138, w * 0.17), gap = (box - r * 6) / 4, Y = [0, 1, 2].map((i) => top + gap + r + i * (r * 2 + gap)); const fall = clamp(p / 0.24), rise = smooth((p - 0.25) / 0.52), level = bot - gap * 0.2 - rise * (box + 10), end = smooth((p - 0.72) / 0.2);
+  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const wide = w >= 735, top = wide ? 58 : 56, bot = wide ? h - 14 : h * 0.62, box = bot - top, r = Math.min(box * 0.138, w * 0.17), under = wide && w * 0.665 + r * 1.42 + 190 > w, cx = under ? w * 0.71 : wide ? w * 0.665 : w * 0.38, gap = (box - r * 6) / 4, Y = [0, 1, 2].map((i) => top + gap + r + i * (r * 2 + gap)); const fall = clamp(p / 0.24), rise = smooth((p - 0.25) / 0.52), level = bot - gap * 0.2 - rise * (box + 10), end = smooth((p - 0.72) / 0.2);
   for (const s of DUST) { g.globalAlpha = 0.12 + 0.5 * s.b * s.b; g.fillStyle = "rgb(214,222,255)"; const z = 0.5 + s.b * 0.8, x = wide ? w * (0.44 + 0.56 * s.x) : s.x * w; g.beginPath(); g.arc(x, top + s.y * box, z, 0, TAU); g.fill(); }
   const edge = (x: number) => level + Math.sin(x * 0.03 + t * 1.5) * r * 0.035 + Math.sin(x * 0.071 - t * 2.1) * r * 0.018;
   if (rise > 0) { const wd = r * 4.4, f = g.createRadialGradient(0, 0, 0, 0, 0, wd); f.addColorStop(0, `rgba(226,150,44,${(0.3 * rise).toFixed(3)})`); f.addColorStop(1, "rgba(226,150,44,0)"); g.save(); g.beginPath(); g.moveTo(cx - wd, bot + 20); for (let x = cx - wd; x <= cx + wd; x += 8) g.lineTo(x, edge(x)); g.lineTo(cx + wd, bot + 20); g.closePath(); g.clip(); g.globalAlpha = 1; g.translate(cx, bot); g.scale(1, (box * 1.05) / wd); g.fillStyle = f; g.fillRect(-wd, -wd, wd * 2, wd * 2); g.restore(); }
@@ -143,7 +143,7 @@ const drawDrop: Draw = (g, w, h, p, t) => {
       g.globalAlpha = 0.62; g.drawImage(im, cx - z, y - z, z * 2, z * 2);
       if (level < y + z) { g.save(); g.beginPath(); g.moveTo(cx - z, y + z); for (let x = cx - z; x <= cx + z + 5; x += 5) g.lineTo(x, Math.max(y - z, edge(x))); g.lineTo(cx + z + 5, y + z); g.closePath(); g.clip(); g.globalAlpha = 1; g.drawImage(golden(src, im), cx - z, y - z, z * 2, z * 2); g.restore(); }
     }
-    g.globalAlpha = 0.78 + 0.22 * full; g.fillStyle = full > 0.5 ? "rgb(255,222,150)" : "rgb(208,212,224)"; g.textAlign = "left"; g.textBaseline = "middle"; g.font = `600 ${wide ? 21 : 16}px ${face()}`; g.fillText(word(["Высшие планеты", "Средние планеты", "Низшие планеты"][i]), cx + r * 1.42, y);
+    g.globalAlpha = 0.78 + 0.22 * full; g.fillStyle = full > 0.5 ? "rgb(255,222,150)" : "rgb(208,212,224)"; g.textAlign = under ? "center" : "left"; g.textBaseline = "middle"; g.font = `600 ${wide ? 21 : 16}px ${face()}`; g.fillText(word(["Высшие планеты", "Средние планеты", "Низшие планеты"][i]), under ? cx : cx + r * 1.42, under ? y + r + gap * 0.5 : y);   // на iPad стоя имя мира под ним: сбоку ему нет места
   });
   if (rise > 0 && rise < 1) { g.globalCompositeOperation = "lighter"; const wd = r * 4.2; for (let i = 0; i <= 44; i++) { const u = i / 44 - 0.5, x = cx + u * 2 * wd; light(g, x, edge(x), r * 0.13, 0.5 * Math.pow(Math.cos(u * Math.PI), 1.5) * (0.7 + 0.3 * Math.sin(t * 3 + i * 1.9))); } }
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
@@ -160,7 +160,7 @@ function beads() {
 }
 const drawGarland: Draw = (g, w, h, p, t) => {
   g.clearRect(0, 0, w, h);
-  const small = w < 700; const [dark, gold] = beads(); const rx = small ? w * 0.455 : Math.min(w * 0.4, h * 0.72), ry = small ? h * 0.36 : h * 0.4; const cx = w / 2, cy = h * 0.5;
+  const small = w < 735; const [dark, gold] = beads(); const rx = small ? w * 0.455 : Math.min(w * 0.4, h * 0.72), ry = small ? h * 0.36 : h * 0.4; const cx = w / 2, cy = h * 0.5;
   const len = Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry))); const size = len / 109.4; const lit = p * 1.12 * 108;
   // бусины стоят через равные промежутки, а не гуще на изгибах; круг замыкается ровно на головной бусине
   let f = Math.PI / 2 + p * 0.5; const gapA = TAU / 1440; let run = 0, k = 0, hx = 0, hy = 0;
@@ -197,7 +197,7 @@ function letters(W: number, two: boolean) {
   return (sung = { key, on, font: (font * W) / w, W, H: (h * W) / w, lines });
 }
 const drawName: Draw = (g, w, h, p, t) => {
-  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const holy = sprite(holyCut); const wide = w > 760, q = p * 3.8; const cx = wide ? w * 0.7 : w / 2, W = wide ? Math.min(w * 0.4, 620) : w * 0.84, S = letters(W, true);
+  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const holy = sprite(holyCut); const wide = w >= 735, q = p * 3.8; const cx = wide ? w * 0.7 : w / 2, W = wide ? Math.min(w * 0.4, 620) : w * 0.84, S = letters(W, true);
   const top = wide ? 58 : 60, low = wide ? h : h * 0.6, tall = wide ? (h - top) * 0.97 : low - top, fat = holy ? (tall * holy.naturalWidth) / holy.naturalHeight : 0, cy = wide ? h * 0.5 : (top + low) / 2;
   const K = smooth((q - 0.42) / 0.85), full = smooth((q - 1.02) / 0.5), F = smooth((q - 1.96) / 0.5), him = smooth((q - 2.04) / 0.66), amp = S.H * 0.2, step = S.H / ROWS, x0 = cx - W / 2, y0 = cy - S.H / 2;
   g.globalCompositeOperation = "lighter"; aura(g, cx, cy, W * (0.62 + 0.3 * F), 0.12 + 0.3 * K); aura(g, cx, cy, W * 0.95, 0.95 * Math.sin(Math.PI * clamp((q - 1.9) / 0.95))); g.globalCompositeOperation = "source-over";
@@ -235,8 +235,8 @@ function slope() {
 }
 const drawHill: Draw = (g, w, h, p, t) => {
   g.clearRect(0, 0, w, h);
-  const H = slope(); const u = Math.min(w * 0.8, h * 0.62); const cx = w / 2, cy = h * (w > 760 ? 0.6 : 0.52); const a = -0.5 + smooth(p) * 1; const c = Math.cos(a), s = Math.sin(a);
-  const rise = 0.3 + 0.7 * smooth((p - 0.02) / 0.45), dawn = smooth((p - 0.2) / 0.6); const small = w < 700;
+  const H = slope(); const u = Math.min(w * 0.8, h * 0.62); const cx = w / 2, cy = h * (w >= 735 ? 0.6 : 0.52); const a = -0.5 + smooth(p) * 1; const c = Math.cos(a), s = Math.sin(a);
+  const rise = 0.3 + 0.7 * smooth((p - 0.02) / 0.45), dawn = smooth((p - 0.2) / 0.6); const small = w < 735;
   g.globalCompositeOperation = "lighter"; aura(g, cx, cy - u * (0.1 + 0.2 * dawn), u * (0.55 + 0.14 * dawn), 0.8 * dawn); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
   for (let i = 0; i < H.length; i += 4) {
     const x = H[i] * c - H[i + 2] * s, z = H[i] * s + H[i + 2] * c; const y = H[i + 1] * rise; const f = 1 / (1 + z * 0.32);
@@ -275,7 +275,7 @@ let seats: { a: number; k: number; j: number }[] | null = null;
 const drawWait: Draw = (g, w, h, p, t) => {
   g.clearRect(0, 0, w, h);
   if (!seats) { seats = []; const rnd = seeded(41); for (let r = 1; r <= 8; r++) { const n = 10 + r * 9; for (let i = 0; i < n; i++) seats.push({ a: ((i + (r % 2) * 0.5) / n) * TAU, k: 0.16 + (r / 8) * 0.84, j: rnd() }); } }
-  const rx = Math.min(w * 0.48, h * 0.56), ry = rx * 0.4; const cx = w / 2, cy = h * (w > 760 ? 0.42 : 0.4);
+  const rx = Math.min(w * 0.48, h * 0.56), ry = rx * 0.4; const cx = w / 2, cy = h * (w >= 735 ? 0.42 : 0.4);
   const come = smooth(p / 0.34), reach = clamp((p - 0.3) / 0.52) * 1.15; const top = -h * 0.05; const y1 = top + (cy - top) * come;
   g.globalCompositeOperation = "lighter"; aura(g, cx, cy, rx * 1.05, 0.34 * smooth(reach));
   g.lineWidth = 1;
@@ -298,7 +298,7 @@ let rays: { a: number; l: number; b: number }[] | null = null;
 const drawHidden: Draw = (g, w, h, p, t) => {
   g.clearRect(0, 0, w, h);
   if (!rays) { rays = []; const rnd = seeded(77); for (let i = 0; i < 340; i++) rays.push({ a: rnd() * TAU, l: 0.25 + Math.pow(rnd(), 2.2) * 1.15, b: rnd() }); }
-  const R = Math.min(w * 0.25, h * 0.17), cx = w / 2, cy = h * (w > 760 ? 0.4 : 0.36); const crown = smooth((p - 0.24) / 0.46), hem = clamp(p / 0.3), jewel = smooth((p - 0.66) / 0.14);
+  const R = Math.min(w * 0.25, h * 0.17), cx = w / 2, cy = h * (w >= 735 ? 0.4 : 0.36); const crown = smooth((p - 0.24) / 0.46), hem = clamp(p / 0.3), jewel = smooth((p - 0.66) / 0.14);
   g.globalCompositeOperation = "lighter";
   const blue = g.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 2); const bl = 0.34 * (1 - 0.7 * crown); blue.addColorStop(0, `rgba(84,118,246,${bl.toFixed(3)})`); blue.addColorStop(1, "rgba(30,50,160,0)"); g.fillStyle = blue; g.fillRect(0, 0, w, h);
   aura(g, cx, cy, R * (1.5 + 2.5 * crown), 0.95 * crown);
@@ -318,7 +318,7 @@ let lamps: { a: number; d: number; b: number }[] | null = null;
 const drawDharma: Draw = (g, w, h, p, t) => {
   g.clearRect(0, 0, w, h);
   if (!lamps) { lamps = []; const rnd = seeded(19); for (let i = 0; i < 620; i++) lamps.push({ a: (rnd() - 0.5) * 2, d: Math.pow(rnd(), 1.5), b: rnd() }); }
-  const wide = w > 760; const R = wide ? w * 0.78 : w * 1.02, cx = w / 2, crest = h * (wide ? 0.34 : 0.33), cy = crest + R; const half = Math.asin(Math.min(1, (w * 0.56) / R));
+  const wide = w >= 735; const R = wide ? w * 0.78 : w * 1.02, cx = w / 2, crest = h * (wide ? 0.34 : 0.33), cy = crest + R; const half = Math.asin(Math.min(1, (w * 0.56) / R));
   const one = clamp(p / 0.44), two = clamp((p - 0.5) / 0.44);
   const go = (k: number) => smooth(k / 0.36), run = (k: number) => clamp((k - 0.3) / 0.62) * 1.25; const a1 = -0.34 * half, a2 = 0.34 * half;
   const body = g.createLinearGradient(0, crest, 0, crest + h * 0.34); body.addColorStop(0, "rgb(20,23,38)"); body.addColorStop(1, "rgb(0,0,0)");
@@ -352,7 +352,7 @@ const silk = (g: CanvasRenderingContext2D, pts: [number, number][]) => { g.begin
 /** Четыре реки света из тонких шёлковых нитей сходятся в одну золотую. Нить гладкая, концов у неё не видно. */
 const drawBraid: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h);
-  const wide = w > 760, cx = w / 2, top = -h * 0.04, knot = h * (wide ? 0.4 : 0.4), end = h * (wide ? 0.9 : 0.8), m = Math.min(w, h), n = 40; const step = p * 6, one = smooth((p - 0.72) / 0.18); g.lineCap = g.lineJoin = "round";
+  const wide = w >= 735, cx = w / 2, top = -h * 0.04, knot = h * (wide ? 0.4 : 0.4), end = h * (wide ? 0.9 : 0.8), m = Math.min(w, h), n = 40; const step = p * 6, one = smooth((p - 0.72) / 0.18); g.lineCap = g.lineJoin = "round";
   g.globalCompositeOperation = "lighter"; aura(g, cx, knot, m * (0.42 + 0.06 * one), 0.12 + 0.42 * one);
   for (let i = 0; i < 4; i++) {
     const hot = Math.max(0, 1 - Math.abs(step - 1.5 - i) / 0.85), on = Math.max(0.5 + 0.16 * smooth((step - 1 - i) / 0.5), 0.5 + 0.5 * smooth(hot), one * 0.9); const x0 = w * (wide ? 0.16 + 0.68 * (i / 3) : 0.05 + 0.9 * (i / 3)), band = m * (0.15 + 0.05 * hot);
@@ -420,7 +420,7 @@ const burn = (g: CanvasRenderingContext2D, x: number, y: number, H: number, t: n
 const breath = (t: number, id: number) => 0.92 + 0.05 * Math.sin(t * 5.3 + id * 3.1) * Math.sin(t * 1.1 + id) + 0.03 * Math.sin(t * 9.7 + id * 1.7);
 const drawLamps: Draw = (g, w, h, p, t) => {   // один большой огонь; от него по одному загораются восемь малых — и только тогда становятся видны
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h);
-  const wide = w > 760; const U = Math.min(w, h * (wide ? 1.15 : 0.92)); const cx = w / 2, cy = h * 0.56, S0 = U * 0.27, q = p * 1.1;
+  const wide = w >= 735; const U = Math.min(w, h * (wide ? 1.15 : 0.92)); const cx = w / 2, cy = h * 0.56, S0 = U * 0.27, q = p * 1.1;
   const at = (i: number) => { const n = Math.ceil(i / 2), k = i % 2 ? -1 : 1; return i ? { x: cx + k * U * (0.085 + 0.082 * n), y: cy - U * (0.2 - 0.012 * n * n), S: S0 * (0.3 + 0.035 * n), on: smooth((q - 0.1 - i * 0.092) / 0.07) } : { x: cx, y: cy, S: S0, on: 1 }; };
   g.globalCompositeOperation = "lighter"; aura(g, cx, cy - S0 * 0.5, U * (0.42 + 0.22 * p), 0.36 + 0.2 * p); g.save(); g.translate(cx, cy + S0 * 0.42); g.scale(1, 0.16); aura(g, 0, 0, U * 0.42, 0.55); g.restore();
   for (let i = 1; i <= 8; i++) {   // искра несёт огонь к следующему светильнику
@@ -457,7 +457,7 @@ const climb = (d: number) => (d < 0 ? Math.exp(-Math.pow(-d / 0.56, 1.55)) : 1);
 const beams = () => stamp("beams", 512, (g) => { const rnd = seeded(32); g.translate(256, 256); g.globalCompositeOperation = "lighter"; for (let j = 0; j < 46; j++) { const a = (j / 46) * TAU + rnd() * 0.1, half = 0.012 + rnd() * 0.045, len = 150 + rnd() * 104; const f = g.createRadialGradient(0, 0, 10, 0, 0, len); f.addColorStop(0, `rgba(255,226,150,${(0.12 + rnd() * 0.16).toFixed(3)})`); f.addColorStop(0.45, "rgba(255,190,84,0.06)"); f.addColorStop(1, "rgba(255,170,60,0)"); g.fillStyle = f; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, len, a - half, a + half); g.closePath(); g.fill(); } });
 const SPRAY = (() => { const rnd = seeded(1965); return Array.from({ length: 84 }, () => ({ at: rnd(), side: rnd() * 2 - 1, up: 0.3 + rnd() * 0.7, r: 0.5 + rnd() * rnd() * 1.6, v: 0.7 + rnd() * 0.6 })); })();
 const drawWaves: Draw = (g, w, h, p, t) => {
-  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const wide = w > 760; const q = Math.min(8.999, Math.max(0, (p - 0.05) / 0.95) * 9.75), i = Math.floor(q), k = smooth(((q - i) - 0.74) / 0.26), back = smooth((p - 0.9) / 0.09), G = smooth((p - 0.61) / 0.15);
+  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const wide = w >= 735; const q = Math.min(8.999, Math.max(0, (p - 0.05) / 0.95) * 9.75), i = Math.floor(q), k = smooth(((q - i) - 0.74) / 0.26), back = smooth((p - 0.9) / 0.09), G = smooth((p - 0.61) / 0.15);
   const eye = EYE[i] + (EYE[i + 1] - EYE[i]) * k, u0 = wide ? Math.min(w * 0.2, h * 0.34) : w * 0.46, unit = u0 + (w * (wide ? 0.085 : 0.112) - u0) * back; const base = h * ((wide ? 0.46 : 0.38) + (wide ? 0.035 : 0.075) * G), rise = h * (wide ? 0.4 : 0.32) * (1 - 0.6 * back);
   const X = (x: number) => w / 2 + (x - eye) * unit, gx = X(7.5), gw = w * (wide ? 0.3 : 0.52) * (1 - 0.42 * back), top = h * (wide ? 0.2 : 0.24), gh = (base - top) * G, ro = gh * (wide ? 0.27 : 0.25), Cy = base - gh + ro;
   const hum = (x: number) => Math.sin(t * 0.5 + x * 1.3) * h * 0.005, Y = (x: number) => { const sx = X(x); return base - swell(x) * rise * (1 - 0.7 * G * smooth((sx - gx + gw) / gw)) - (sx < gx + 1 ? gh * climb((sx - gx) / gw) : 0) + hum(x) * (1 - G * climb((sx - gx) / gw)); }; const lit = (x: number) => (p > 0.97 ? 1 : smooth((eye + 0.75 - x) / 0.7)), cy = Y(7.5);
@@ -521,7 +521,7 @@ const drawWaves: Draw = (g, w, h, p, t) => {
 let orbit: { r: number; a: number; s: number; f: number; fall: number }[] | null = null;
 const drawStars: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); if (!orbit) { const rnd = seeded(108); orbit = []; [9, 15, 22, 30].forEach((n, k) => { for (let i = 0; i < n; i++) orbit!.push({ r: 0.32 + k * 0.215 + (rnd() - 0.5) * 0.05, a: (i / n) * TAU + rnd() * 0.18, s: 0.55 + rnd() * 0.75, f: rnd() * 10, fall: k > 0 && (i * 7 + k * 3) % 11 === 4 ? 0.36 + rnd() * 0.16 : 0 }); }); }
-  const wide = w > 760, R = wide ? Math.min(w * 0.42, h * 0.62) : w * 0.5, cx = w / 2, cy = h * (wide ? 0.4 : 0.34), tilt = 0.52; const come = smooth(p / 0.16); const place = (o: { r: number; a: number }): [number, number, number] => { const a = o.a + t * 0.02 * (1.2 - o.r) + p * 0.7; return [cx + Math.cos(a) * o.r * R, cy + Math.sin(a) * o.r * R * tilt, Math.sin(a)]; };
+  const wide = w >= 735, R = wide ? Math.min(w * 0.42, h * 0.62) : w * 0.5, cx = w / 2, cy = h * (wide ? 0.4 : 0.34), tilt = 0.52; const come = smooth(p / 0.16); const place = (o: { r: number; a: number }): [number, number, number] => { const a = o.a + t * 0.02 * (1.2 - o.r) + p * 0.7; return [cx + Math.cos(a) * o.r * R, cy + Math.sin(a) * o.r * R * tilt, Math.sin(a)]; };
   g.globalCompositeOperation = "lighter"; aura(g, cx, cy, R * 1.25, 0.34);
   g.lineWidth = 1; g.strokeStyle = "rgb(255,214,140)"; for (let k = 0; k < 4; k++) { g.globalAlpha = 0.1 * come; g.beginPath(); g.ellipse(cx, cy, (0.32 + k * 0.215) * R, (0.32 + k * 0.215) * R * tilt, 0, 0, TAU); g.stroke(); }
   const dot = (o: NonNullable<typeof orbit>[number]) => {
@@ -544,7 +544,7 @@ const orb = (key: string, [a, b, c]: [string, string, string]) => stamp("orb-" +
   const f = g.createRadialGradient(256, 256, 0, 256, 256, 256); f.addColorStop(0, `rgba(${a},0.95)`); f.addColorStop(0.07, `rgba(${a},0.72)`); f.addColorStop(0.17, `rgba(${b},0.46)`); f.addColorStop(0.4, `rgba(${b},0.2)`); f.addColorStop(0.7, `rgba(${c},0.08)`); f.addColorStop(1, `rgba(${c},0)`); g.fillStyle = f; g.fillRect(0, 0, 512, 512);
 });
 const drawHeart: Draw = (g, w, h, p, t) => {
-  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const wide = w > 760, m = Math.min(w, h * 0.5), cx = w / 2, cy = h * 0.37; const near = smooth(p / 0.42), beat = 0.5 + 0.5 * Math.sin(t * 1.5), turn = -0.5 + p * 2.4 + t * 0.06; const d = m * (0.33 - 0.11 * near), R = m * 0.28;
+  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const wide = w >= 735, m = Math.min(w, h * 0.5), cx = w / 2, cy = h * 0.37; const near = smooth(p / 0.42), beat = 0.5 + 0.5 * Math.sin(t * 1.5), turn = -0.5 + p * 2.4 + t * 0.06; const d = m * (0.33 - 0.11 * near), R = m * 0.28;
   const blue = orb("blue", ["226,240,255", "92,150,255", "40,70,220"]), gold = orb("gold", ["255,250,226", "255,196,92", "214,116,24"]); const put = (s: CanvasImageSource, x: number, y: number, r: number, a: number, spin = 0) => { g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(spin); g.drawImage(s, -r, -r, r * 2, r * 2); g.restore(); };
   const ax = cx - Math.cos(turn) * d, ay = cy - Math.sin(turn) * d * 0.42, bx = cx + Math.cos(turn) * d, by = cy + Math.sin(turn) * d * 0.42;
   g.globalCompositeOperation = "screen"; for (const [k, a] of [[1.6, 0.55], [0.95, 0.9]]) { put(blue, ax, ay, R * k * (1.02 + 0.03 * beat), a, t * 0.05); put(gold, bx, by, R * k * (1.05 - 0.03 * beat), a, -t * 0.05); }
@@ -575,7 +575,7 @@ const VEIL: typeof ARCH = [   // телефон: полог над словам�
 ];
 let arch: { key: string; U: number; all: Vine[] } | null = null;
 function vines(w: number, h: number) {
-  const key = `${w | 0}x${h | 0}`; if (arch?.key === key) return arch; const wide = w > 760, U = wide ? Math.min(h, w * 0.62) : Math.min(w * 1.35, h * 0.86), rnd = seeded(151); const all: Vine[] = [];
+  const key = `${w | 0}x${h | 0}`; if (arch?.key === key) return arch; const wide = w >= 735, U = wide ? Math.min(h, w * 0.62) : Math.min(w * 1.35, h * 0.86), rnd = seeded(151); const all: Vine[] = [];
   for (const row of wide ? ARCH : VEIL) for (const m of [0, 1]) {
     const [from, dur, thick, size, far, ...P] = row; const Q = P.map(([x, y], i): [number, number] => [(m ? 1 - x : x) * w + (i && m ? (rnd() - 0.5) * U * 0.035 : 0), y * h + (i && m ? (rnd() - 0.5) * U * 0.05 : 0)]);
     const N = 26 * (Q.length - 1), x = new Float32Array(N + 1), y = new Float32Array(N + 1), a = new Float32Array(N + 1); let len = 0;
@@ -588,7 +588,7 @@ function vines(w: number, h: number) {
 }
 const BARK: [string, string, string] = ["rgb(50,54,32)", "rgb(112,114,70)", "rgb(178,178,130)"];
 const drawVines: Draw = (g, w, h, p, t) => {
-  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const { U, all } = vines(w, h), wide = w > 760; const grow = p * 1.32, sun = smooth(p / 0.5);
+  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const { U, all } = vines(w, h), wide = w >= 735; const grow = p * 1.32, sun = smooth(p / 0.5);
   g.globalCompositeOperation = "lighter"; aura(g, w / 2, wide ? h * 0.02 : h * 0.12, U * (0.62 + 0.12 * sun), 0.2 + 0.26 * sun); aura(g, w * 0.1, h * 0.16, U * 0.42, 0.16 * sun); aura(g, w * 0.9, h * 0.16, U * 0.42, 0.16 * sun); g.globalCompositeOperation = "source-over";
   for (const far of [1, 0]) for (const v of all) {
     if (v.far !== far) continue; const N = v.x.length - 1, tip = N * smooth((grow - v.from) / v.dur); if (tip < 1.5) continue; const dim = far ? 0.5 : 1, L = U * 0.088 * v.size;
@@ -617,7 +617,7 @@ const drawVines: Draw = (g, w, h, p, t) => {
 interface Soul { x: number; y: number; r: number; z: number; q: number; f: number }
 const SOULS: Soul[] = (() => { const rnd = seeded(206), all: Soul[] = []; const N = 210; for (let i = 0; i < N; i++) { const r = i ? Math.sqrt((i + 0.4) / N) : 0, a = i * 2.39996 + (i ? (rnd() - 0.5) * 0.2 : 0); const k = i ? 0.94 + rnd() * 0.12 : 0; const x = Math.cos(a) * r * k, y = Math.sin(a) * r * k; let q = 0, best = 9; for (let j = 0; j < i; j++) { if (all[j].r > r - 0.03) continue; const d = Math.hypot(all[j].x - x, all[j].y - y); if (d < best) { best = d; q = j; } } all.push({ x, y, r, z: 0.62 + 0.5 * (y * 0.5 + 0.5), q, f: rnd() }); } return all; })();
 const drawSouls: Draw = (g, w, h, p, t) => {
-  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const wide = w > 760, R = wide ? Math.min(w * 0.4, h * 0.86) : w * 0.47, cx = w / 2, cy = h * (wide ? 0.38 : 0.385), k = wide ? 0.38 : 0.7, u = R * (wide ? 0.0115 : 0.0155); const front = 0.02 + 1.2 * Math.pow(p, 1.25);
+  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const wide = w >= 735, R = wide ? Math.min(w * 0.4, h * 0.86) : w * 0.47, cx = w / 2, cy = h * (wide ? 0.38 : 0.385), k = wide ? 0.38 : 0.7, u = R * (wide ? 0.0115 : 0.0155); const front = 0.02 + 1.2 * Math.pow(p, 1.25);
   const X = (s: Soul) => cx + s.x * R, Y = (s: Soul) => cy + s.y * R * k - Math.sin(t * 0.5 + s.f * 6.3 + s.x * 3) * u * 0.55; const lit = (s: Soul) => smooth((front - s.r - s.f * 0.05) / 0.06);
   g.globalCompositeOperation = "lighter"; const all = smooth(front); g.save(); g.translate(cx, cy); g.scale(1, k * 1.25); light(g, 0, 0, R * (0.2 + 1.15 * Math.min(1, front)), 0.16 + 0.22 * all); g.restore(); light(g, cx, cy, R * 0.24, 0.35);
   for (const s of SOULS) {
@@ -630,13 +630,18 @@ const drawSouls: Draw = (g, w, h, p, t) => {
 };
 
 drawDrop.drop = () => { nectar.forEach((c) => { c.width = c.height = 1; }); nectar.clear(); dropPlates(); };
+/** Голока Дхама: тысячелепестковый лотос раскрывается розовым, потом золотеет — Навадвипа, — и в конце золото обнимает розовую сердцевину:
+ *  «два проявления одной истины». Кадры сняты с настоящим светом. Середина превращения (55–117) ждёт своих кадров: розовое переходит в золотое наплывом. */
+const LOTUS = [...Array.from({ length: 55 }, (_, i) => i), ...Array.from({ length: 42 }, (_, i) => 118 + i)];
+const lotusTime = (p: number) => (p < 0.29 ? (p / 0.29) * 54 : p < 0.4 ? 54 + smooth((p - 0.29) / 0.11) : 55 + ((p - 0.4) / 0.6) * 41) / 96;
+const drawGoloka = film("goloka", LOTUS, lotusTime, (w, h) => { const land = window.innerWidth > window.innerHeight; if (w >= 735 && land) { const s = Math.min(h * 1.02, w * 0.51); return [w * 0.738 - s / 2, h * 0.52 - s / 2, s]; } if (w >= 735) { const s = Math.min(w * 1.02, h * 1.2); return [(w - s) / 2, h * 0.54 - s / 2, s]; } const s = Math.min(w * 1.04, h * 0.72); return [(w - s) / 2, h * 0.31 - s / 2, s]; });
 export const SCENES = { vines: drawVines, souls: drawSouls, journey: drawJourney, goloka: drawGoloka, wait: drawWait, hidden: drawHidden, dharma: drawDharma, braid: drawBraid, one: drawOne, tree: drawTree, oceans: drawOceans, drop: drawDrop, garland: drawGarland, name: drawName, hill: drawHill, years: drawYears, lamps: drawLamps, waves: drawWaves, stars: drawStars, heart: drawHeart, damodar: drawDamodar, voyage: drawVoyage, seed: drawSeed, pillars: drawPillars, };
 /** Сколько действия проходит на входе: сцена встаёт уже живой, а не пустой. */
 const LEAD: Partial<Record<keyof typeof SCENES, number>> = { vines: 0.34, souls: 0.1, wait: 0.42, hidden: 0.42, dharma: 0.2, braid: 0.12, one: 0.1, tree: 0.36, oceans: 0.12, drop: 0.16, garland: 0.1, name: 0.03, hill: 0.24, years: 0.14, lamps: 0.16, waves: 0.05, stars: 0.12, heart: 0.2, damodar: 0.06, voyage: 0.04, seed: 0.05, pillars: 0.08, };
 /** Где кончается рисунок сцены, в долях её холста: [телефон, широкий экран]. Слово владельца 28.12.2026 о древе и светильниках:
  *  «Наляписто» — слова лежали на рисунке. Теперь на экране один образ, а под ним слова: холст растягивается так, чтобы
  *  этот край пришёлся ровно над первой строкой, сколько бы строк ни было и какой бы ни был телефон. */
-const FOOT: Partial<Record<keyof typeof SCENES, [number, number]>> = { vines: [0.56, 1], souls: [0.66, 0.68], waves: [0.5, 0.52], tree: [0.61, 0.61], lamps: [0.7, 0.7], drop: [0.62, 1], hill: [0.62, 0.68], oceans: [0.84, 0.84], heart: [0.64, 0.64], journey: [0.6, 1], goloka: [0.56, 0.58], name: [0.6, 1], damodar: [0.6, 0.62], voyage: [0.6, 1], seed: [0.56, 0.6], pillars: [0.6, 0.62], };
+const FOOT: Partial<Record<keyof typeof SCENES, [number, number]>> = { vines: [0.56, 1], souls: [0.66, 0.68], waves: [0.5, 0.52], tree: [0.61, 0.61], lamps: [0.7, 0.7], drop: [0.62, 1], hill: [0.62, 0.68], oceans: [0.84, 0.84], heart: [0.64, 0.64], journey: [0.6, 1], goloka: [0.56, 1], name: [0.6, 1], damodar: [0.6, 0.62], voyage: [0.6, 1], seed: [0.56, 0.6], pillars: [0.6, 0.62], };
 export type VisionFx = keyof typeof SCENES;
 /** Репетиция: первый раз видеопроцессор собирает каждый приём рисунка заново, и на этот миг страница замирала посреди листания.
  *  Поэтому сцены страницы заранее, пока читают первый экран, по разу рисуются на невидимом холсте — по одной и только в покое. */
@@ -648,8 +653,8 @@ export function rehearseScenes(draws: Draw[], w: number, h: number, quiet: () =>
   const next = () => { if (i >= list.length) { end(); return; } if (quiet()) { const from = performance.now(); do { const [d, p] = list[i++]; g.setTransform(0.5, 0, 0, 0.5, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); g.save(); try { d(g, w, h, p, 3); } catch { /* сцена без репетиции */ } g.restore(); } while (i < list.length && performance.now() - from < 6); } at = window.setTimeout(next, 40); };
   at = window.setTimeout(next, 0); return end;
 }
-/** Чем рисуют сцены этой страницы на простом холсте. */
-export const flatDraws = (fx: string[]) => [...new Set(fx)].filter((x) => x in SCENES && !(x in SHADES)).map((x) => SCENES[x as VisionFx]);
+/** Чем рисуют сцены этой страницы на простом холсте. Фильм Голоки на репетицию не идёт: его кадры грузятся, когда он близко. */
+export const flatDraws = (fx: string[]) => [...new Set(fx)].filter((x) => x in SCENES && !(x in SHADES) && x !== "goloka").map((x) => SCENES[x as VisionFx]);
 export interface VisionPart { text: string; sign?: string | null; own?: boolean; key?: string; note?: string; name?: string; eyebrow?: string; img?: string; ar?: [number, number]; alt?: string; who?: { name: string; sign: string; img?: string } }   // name — имя места или мира над словами, who — кто там живёт
 
 /** Английская ссылка разбита чертами на книгу, место и примечание; в одной строке остаются книга и место. */

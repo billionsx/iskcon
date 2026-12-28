@@ -95,12 +95,12 @@ export const WATERS: Record<"name" | "voyage", Shade> = {
   name: {
     get key() { return english() ? "name-en" : "name"; }, frag: NAME, scale: 2, dense: true, pics: () => [image(holy), letters(), voice()],
     set: (w, h, p) => {
-      const wide = w > 700, low = wide ? h : h * 0.6, top = wide ? 58 : 56; const q = p * 3.8, tall = wide ? Math.min(h - 62, (w * 0.96) / 0.7368) : low - top + 26, fat = tall * 0.7368; const W = wide ? Math.min(w * 0.74, 660) : w * 0.86, cx = w / 2, cy = wide ? h * 0.5 : (top + low) / 2; const him = cl((q - 2.0) / 0.95), z = 1.03 - 0.03 * sm((q - 2) / 1.6);
+      const wide = w >= 735, low = wide ? h : h * 0.6, top = wide ? 58 : 56; const q = p * 3.8, tall = wide ? Math.min(h - 62, (w * 0.96) / 0.7368) : low - top + 26, fat = tall * 0.7368; const W = wide ? Math.min(w * 0.74, 660) : w * 0.86, cx = w / 2, cy = wide ? h * 0.5 : (top + low) / 2; const him = cl((q - 2.0) / 0.95), z = 1.03 - 0.03 * sm((q - 2) / 1.6);
       return { A: [cx, cy, W, (W * LETTERS[1]) / LETTERS[0]], B: [sm((q - 0.5) / 0.85), sm((q - 1.8) / 0.55), him, sm((q - 0.35) / 0.9)], D: [cx - (fat * z) / 2, top - (tall * z - tall), fat * z, tall * z] };
     },
   },
   voyage: {
     key: "sea", frag: SEA, scale: 1.7, over: true,
-    set: (w, h, p, _t, y = 0, room = h) => { const wide = w > 760, hz = y + room * (wide ? 0.55 : 0.33); const storm = sm((p - 0.16) / 0.12) * (1 - sm((p - 0.42) / 0.12)), dream = sm((p - 0.42) / 0.12) * (1 - 0.72 * sm((p - 0.68) / 0.12)), city = sm((p - 0.72) / 0.2); return { A: [hz, w * (0.3 + 0.36 * p), Math.min(w * 0.42, 330) * (1 - 0.14 * p), w * (wide ? 0.72 : 0.76)], B: [storm, dream, city, y + room * (wide ? 1 : 0.64)] }; },
+    set: (w, h, p, _t, y = 0, room = h) => { const wide = w >= 735, hz = y + room * (wide ? 0.55 : 0.33); const storm = sm((p - 0.16) / 0.12) * (1 - sm((p - 0.42) / 0.12)), dream = sm((p - 0.42) / 0.12) * (1 - 0.72 * sm((p - 0.68) / 0.12)), city = sm((p - 0.72) / 0.2); return { A: [hz, w * (0.3 + 0.36 * p), Math.min(w * 0.42, 330) * (1 - 0.14 * p), w * (wide ? 0.72 : 0.76)], B: [storm, dream, city, y + room * (wide ? 1 : 0.64)] }; },
   },
 };

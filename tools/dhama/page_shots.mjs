@@ -39,6 +39,24 @@ if (only.includes("rows")) {
     } return out; });
   for (const x of bad) console.log("СЦЕНА криво", W, JSON.stringify(x)); console.log("СЦЕНА рядов криво:", bad.length); process.exit(0);
 }
+// вмещается ли: fit — на каждой ширине от iPhone до большого Мака ни одно слово не выходит за край и не ложится на соседнее.
+if (only.includes("fit")) {
+  if (Number(process.env.PART)) process.exit(0); let sum = 0;
+  for (const w of [375, 390, 430, 735, 744, 768, 820, 834, 1024, 1068, 1069, 1180, 1280, 1440, 1680]) {
+    await p.setViewportSize({ width: w, height: w < 735 ? 800 : w < 1069 ? Math.round(w * 1.4) : Math.round(w * 0.6) }); await p.waitForTimeout(1200);
+    const bad = await p.evaluate(() => {
+      document.querySelectorAll(".mds-main > *").forEach((n) => { n.style.contentVisibility = "visible"; n.style.height = ""; }); const W = innerWidth, out = [], L = [];
+      const roll = (n) => { for (let x = n; x && !x.matches(".mds"); x = x.parentElement) { if (/auto|scroll|hidden|clip/.test(getComputedStyle(x).overflowX)) return true; } return false; };
+      for (const n of document.querySelectorAll(".mds-main h1, .mds-main h2, .mds-main h3, .mds-main h4, .mds-main p, .mds-main blockquote, .mds-main small, .mds-main cite, .mds-main b, .mds-main dt, .mds-main dd, .mds-main li, .mds-main figcaption, .mds-main button")) {
+        if (![...n.childNodes].some((x) => x.nodeType === 3 && x.textContent.trim()) && !n.querySelector(":scope > span")) continue; if (n.closest(".mds-pin, .mds-run, canvas, svg")) continue; const r = document.createRange(); r.selectNodeContents(n); const q = r.getBoundingClientRect(); if (q.width < 2 || q.height < 2) continue; if (roll(n)) continue;
+        const sect = (n.closest(".mds-main > *")?.className ?? "").replace(/mds-/g, "").slice(0, 30), text = n.textContent.trim().slice(0, 44); if (q.right > W + 1 || q.left < -1) out.push(["за край", Math.round(q.right - W), sect, text]); L.push([n, q, sect, text]);
+      }
+      L.sort((a, b) => a[1].top - b[1].top); for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length && L[j][1].top < L[i][1].bottom; j++) { const [a, x, s, t] = L[i], [c, y, , u] = L[j]; if (a.contains(c) || c.contains(a)) continue; const w = Math.min(x.right, y.right) - Math.max(x.left, y.left), h = Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top); if (w > 3 && h > 7) out.push(["друг на друге", Math.round(w) + "x" + Math.round(h), s, t, u]); }
+      return out; });
+    sum += bad.length; console.log("СЦЕНА fit", w, bad.length); for (const x of bad.slice(0, 40)) console.log("СЦЕНА fit", w, JSON.stringify(x));
+  }
+  console.log("СЦЕНА fit всего:", sum); process.exit(0);
+}
 // чёткость: density — каждый снимок, ролик и холст: сколько в нём настоящих точек против точек экрана (двойная плотность Мака).
 // Слово владельца 28.12.2026: «Что это за четкость?»
 if (only.includes("density")) {

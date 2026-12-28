@@ -239,16 +239,25 @@ function useColumns() {
   return n;
 }
 
+/** Ширина ряда гостей в формах снимков: на телефоне своя раскладка, на iPad снимков в ряду меньше, чем на Маке. */
+function useSpan() {
+  const at = () => (typeof window === "undefined" ? 2.75 : window.matchMedia("(min-width: 1069px)").matches ? 2.75 : window.matchMedia("(min-width: 735px)").matches ? 1.9 : 0); const [n, setN] = useState(at);
+  useEffect(() => { const q = ["(min-width: 1069px)", "(min-width: 735px)"].map((x) => window.matchMedia(x)); const on = () => setN(at()); on(); q.forEach((x) => x.addEventListener?.("change", on)); return () => q.forEach((x) => x.removeEventListener?.("change", on)); }, []);
+  return n;
+}
+
 /** Ряды одной высоты. На телефоне по два узких снимка, широкий стоит один; на Маке снимки меняются местами, пока ряды не сравняются. */
-function rowsOf(r: number[], big: boolean): number[][] {
+function rowsOf(r: number[], big: number): number[][] {
   if (!big) {
     const slim = r.map((_, k) => k).filter((k) => r[k] <= 1), solo = slim.length % 2 ? slim.reduce((m, k) => (r[k] > r[m] ? k : m)) : -1, out: number[][] = []; let wait = -1;
     r.forEach((x, k) => { if (x > 1 || k === solo) out.push([k]); else if (wait < 0) { wait = out.length; out.push([k]); } else { out[wait].push(k); wait = -1; } }); return out;
   }
-  const n = Math.max(1, Math.round(r.reduce((a, b) => a + b, 0) / 2.75)), rows: number[][] = Array.from({ length: n }, () => []), sum = (a: number[]) => a.reduce((m, k) => m + r[k], 0);
+  const n = Math.max(1, Math.round(r.reduce((a, b) => a + b, 0) / big)), rows: number[][] = Array.from({ length: n }, () => []), sum = (a: number[]) => a.reduce((m, k) => m + r[k], 0);
   r.map((_, k) => k).sort((a, b) => r[b] - r[a] || a - b).forEach((k) => { rows.reduce((m, x) => (sum(x) < sum(m) - 0.001 ? x : m)).push(k); });
   return rows.map((x) => x.sort((a, b) => a - b)).sort((a, b) => a[0] - b[0]);
 }
+/** Имя в узкой карточке: длинные слова могут уйти на новую строку, короткие остаются со своим именем. */
+const loose = (x: string) => x.replace(/([^\s\u00a0]{3,})\u00a0(?=[^\s\u00a0]{3,})/g, "$1 ");
 /** Гости: у каждого своя карточка с обложкой целиком; записи киртанов — отдельным списком. */
 export function GuestCards({ guests }: { guests: Guest[] }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -256,7 +265,7 @@ export function GuestCards({ guests }: { guests: Guest[] }) {
   const sound = guests.flatMap((g) => g.items.filter((x) => x.kind === "audio").map((x) => ({ g, x })));
   // ровные ряды: у всех снимков ряда одна высота, ширина каждого идёт за его формой, имена стоят на одной строке
   const face = (g: Guest) => { const it = seen(g); const f = it.find((x) => x.poster || x.kind === "image") ?? it[0]; return f.kind === "image" ? f.src : f.poster; };
-  const ar = cards.map((g) => ratioOf(face(g), 0.5625)), rows = rowsOf(ar, useColumns() > 2);
+  const ar = cards.map((g) => ratioOf(face(g), 0.5625)), rows = rowsOf(ar, useSpan());
   const frames: Frame[] = open === null ? [] : seen(cards[open]).map((x) => ({ kind: x.kind === "video" ? "video" : "image", src: x.src, poster: x.poster, title: typo(own(x.who || cards[open].who)), sub: typo([own(x.cap), x.when ?? cards[open].when].filter(Boolean).join(" · ")) }));
   return (
     <>
@@ -268,7 +277,7 @@ export function GuestCards({ guests }: { guests: Guest[] }) {
               {pic && <Pic src={pic} sizes="(min-width: 735px) 32vw, 48vw" />}
               <span className="mds-tile-time"><PlayGlyph />{it.length === 1 ? clock(first.dur) ?? t("Видео") : english() ? `${v} video${v === 1 ? "" : "s"}${f ? `, ${f} photo${f === 1 ? "" : "s"}` : ""}` : many(v, "видео", "видео", "видео") + (f ? `, ${f} фото` : "")}</span>
             </button>
-            <h3>{typo(own(g.who))}</h3>
+            <h3>{loose(typo(own(g.who)))}</h3>
             <p>{typo(g.when)}</p>
           </li>
         );
@@ -314,7 +323,7 @@ export function Stream({ items }: { items: GuestItem[] }) {
             <button type="button" style={vars({ "--ar": ar(x) })} aria-label={`${x.kind === "video" ? (english() ? "Watch" : "Смотреть") : english() ? "Open photo" : "Открыть фото"}: ${[own(x.cap) || t("Махабхава Дхама"), x.when].filter(Boolean).join(", ")}`} onClick={() => setOpen(k)}>
               {pic && <Pic src={pic} sizes="(min-width: 735px) 26vw, 50vw" />}{x.kind === "video" && <span className="mds-tile-time"><PlayGlyph />{clock(x.dur)}</span>}
             </button>
-            {!same && <figcaption>{x.cap && <b>{typo(own(x.cap))}</b>}<span>{typo(day(x))}</span></figcaption>}
+            {!same && <figcaption>{x.cap && <b>{loose(typo(own(x.cap)))}</b>}<span>{typo(day(x))}</span></figcaption>}
           </figure>
         ); })}{rest > 0.15 && <i style={{ flex: `${rest * 10} 1 0` }} />}</div>
       ); })}</div>

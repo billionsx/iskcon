@@ -41,7 +41,7 @@ const arch = (g: G, x: number, base: number, W: number, H: number) => {
   g.lineTo(x + w, base); g.closePath();
 };
 export const drawDamodar: Draw = (g, w, h, p, t) => {
-  calm(g); g.clearRect(0, 0, w, h); const wide = w > 760, foot = h * (wide ? 0.62 : 0.6), H = foot * (wide ? 0.6 : 0.5), W = H * 0.56, cx = w / 2, base = foot * 0.86;
+  calm(g); g.clearRect(0, 0, w, h); const wide = w >= 735, foot = h * (wide ? 0.62 : 0.6), H = foot * (wide ? 0.6 : 0.5), W = H * 0.56, cx = w / 2, base = foot * 0.86;
   const years = smooth((p - 0.46) / 0.22), open = smooth(p / 0.16), breath = 1 + 0.018 * Math.sin(t * 1.1);
   sky(g, cx, base, Math.max(w, foot) * 0.78, 0.2 + p * 0.25 + years * 1.5, 0.75, base - 4, t);
   const box = W * 3.8, tall = H * 1.7, up = H * 1.2, art = once("damodar", box, tall, (q) => {
@@ -69,7 +69,7 @@ export const drawDamodar: Draw = (g, w, h, p, t) => {
 
 /* ── плавание: простой вид для браузера без шейдеров ── */
 export const drawVoyage: Draw = (g, w, h, p, t) => {
-  calm(g); g.clearRect(0, 0, w, h); const low = h * (w > 760 ? 0.44 : 0.4); sky(g, w / 2, low, Math.max(w, h) * 0.7, 0.4 + p * 0.1, 0.7, low - 6, t); const mx = w * 0.62, my = low * 0.48; g.globalCompositeOperation = "lighter"; light(g, mx, my, h * 0.3, 0.3); light(g, mx, my, h * 0.05, 1); g.globalCompositeOperation = "source-over";
+  calm(g); g.clearRect(0, 0, w, h); const low = h * (w >= 735 ? 0.44 : 0.4); sky(g, w / 2, low, Math.max(w, h) * 0.7, 0.4 + p * 0.1, 0.7, low - 6, t); const mx = w * 0.62, my = low * 0.48; g.globalCompositeOperation = "lighter"; light(g, mx, my, h * 0.3, 0.3); light(g, mx, my, h * 0.05, 1); g.globalCompositeOperation = "source-over";
   g.fillStyle = "rgb(120,140,190)"; for (let i = 0; i < 260; i++) { const k = i / 260, y = low + k * k * h * 0.2, z = 1 + k * 3, x = mx + Math.sin(i * 12.9898) * w * (0.05 + k * 0.42) + Math.sin(t * 0.8 + i) * 6; g.globalAlpha = 0.5 * (1 - k) * (0.5 + 0.5 * Math.sin(t * 2 + i * 1.7)); g.fillRect(x, y, 6 + k * 26, z); }
   const S = Math.min(w * 0.3, h * 0.22), x = w * (0.2 + 0.36 * p), y = low + 2 + Math.sin(t * 0.7) * 2; g.globalAlpha = 1; g.fillStyle = "rgb(12,14,20)"; g.fillRect(x - S / 2, y - S * 0.1, S, S * 0.1); g.fillRect(x - S * 0.4, y - S * 0.24, S * 0.16, S * 0.15); g.fillRect(x - S * 0.34, y - S * 0.34, S * 0.05, S * 0.11); g.fillRect(x + S * 0.12, y - S * 0.32, S * 0.014, S * 0.22); g.globalCompositeOperation = "lighter"; light(g, x - S * 0.32, y - S * 0.17, S * 0.05, 1); light(g, x - S * 0.32, y - S * 0.17, S * 0.2, 0.3); calm(g);
 };
@@ -79,7 +79,7 @@ interface Bloom { u: number; k: number; lean: number; f: number; q: number }
 const BED: Bloom[] = (() => { const r = seeded(1966), out: Bloom[] = []; const N = 25; for (let i = 0; i < N; i++) { const s = (i / (N - 1) - 0.5) * 2; const u = s * (0.86 + 0.14 * Math.abs(s)) + (r() - 0.5) * 0.045; out.push({ u, k: (0.72 + r() * 0.5) * (1 - 0.5 * Math.abs(u)), lean: (r() - 0.5) * 0.5 + u * 0.18, f: r(), q: r() }); } return out.sort((a, b) => Math.abs(b.u) - Math.abs(a.u)); })();
 const STEM: [string, string, string] = ["rgb(48,62,34)", "rgb(104,124,70)", "rgb(176,188,130)"];
 export const drawSeed: Draw = (g, w, h, p, t) => {
-  calm(g); g.clearRect(0, 0, w, h); const wide = w > 760, foot = h * (wide ? 0.6 : 0.56), R = wide ? w * 0.82 : w * 1.35, cx = w / 2, top = foot * (wide ? 0.8 : 0.82), cy = top + R, U = wide ? Math.min(foot * 0.46, w * 0.15) : Math.min(foot * 0.38, w * 0.31);
+  calm(g); g.clearRect(0, 0, w, h); const wide = w >= 735, foot = h * (wide ? 0.6 : 0.56), R = wide ? w * 0.82 : w * 1.35, cx = w / 2, top = foot * (wide ? 0.8 : 0.82), cy = top + R, U = wide ? Math.min(foot * 0.46, w * 0.15) : Math.min(foot * 0.38, w * 0.31);
   sky(g, cx, top, Math.max(w, foot), 0.1 + p * 0.12, 0.55, top - 3, t);
   // земля: тёмная, с тонким живым краем; слова потом стоят на её тёмном теле
   const ow = w, oh = Math.ceil(foot * 0.62 + (h - foot) * 0.5), oy = top - foot * 0.16; const land = once("earth", ow, oh, (q) => {
@@ -106,7 +106,7 @@ export const drawSeed: Draw = (g, w, h, p, t) => {
 /* ── четыре опоры дхармы (ШБ 1.17.24) ── */
 const FOUR = { ru: ["аскетизм", "чистота", "милосердие", "правдивость"], en: ["austerity", "cleanliness", "mercy", "truthfulness"] };
 export const drawPillars: Draw = (g, w, h, p, t) => {
-  calm(g); g.clearRect(0, 0, w, h); const wide = w > 760, foot = h * (wide ? 0.62 : 0.6), span = Math.min(w * (wide ? 0.62 : 0.94), foot * 1.5), cx = w / 2, base = foot * 0.82, H = Math.min(foot * 0.58, span * 0.72), W = span * 0.082, topY = base - H;
+  calm(g); g.clearRect(0, 0, w, h); const wide = w >= 735, foot = h * (wide ? 0.62 : 0.6), span = Math.min(w * (wide ? 0.62 : 0.94), foot * 1.5), cx = w / 2, base = foot * 0.82, H = Math.min(foot * 0.58, span * 0.72), W = span * 0.082, topY = base - H;
   const make = (on: boolean) => once(on ? "pillar1" : "pillar0", W * 2.6, H + W, (q) => {   // ствол с каннелюрами, база и капитель
     const x = W * 1.3; const body = q.createLinearGradient(x - W / 2, 0, x + W / 2, 0); const C = on ? ["rgb(92,58,22)", "rgb(255,236,186)", "rgb(238,186,96)", "rgb(96,56,20)"] : ["rgb(16,17,21)", "rgb(74,77,88)", "rgb(48,50,58)", "rgb(13,14,17)"]; body.addColorStop(0, C[0]); body.addColorStop(0.34, C[1]); body.addColorStop(0.62, C[2]); body.addColorStop(1, C[3]);
     q.fillStyle = body; q.beginPath(); q.moveTo(x - W * 0.42, W * 0.7); q.quadraticCurveTo(x - W * 0.52, H * 0.6, x - W * 0.5, H - W * 0.1); q.lineTo(x + W * 0.5, H - W * 0.1); q.quadraticCurveTo(x + W * 0.52, H * 0.6, x + W * 0.42, W * 0.7); q.closePath(); q.fill();

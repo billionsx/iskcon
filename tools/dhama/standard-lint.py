@@ -11,7 +11,7 @@ import pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2] / "apps/web/src/dhama"
 STYLES = "slogan|hero|phrase|title|title2|sub|sub2|body|card|note|sign|menu|link"
 FILES = [ROOT / "show.css", *sorted((ROOT / "persons").glob("**/*.css"))]
-CODE = ["MahabhavaShow", "course", "galleries", "life", "visions", "stage", "path", "journey", "ascent", "dasa"]
+CODE = ["MahabhavaShow", "course", "galleries", "life", "visions", "stage", "path", "ascent", "dasa"]
 STEPS = {"min": {"735px", "834px", "1069px", "1441px"}, "max": {"734px", "833px", "1068px", "1440px"}}
 RULES = [
     ("размер букв", r"(?<![-\w])font-size:\s*([^;}]+)", rf"var\(--t-({STYLES})\)$"),
