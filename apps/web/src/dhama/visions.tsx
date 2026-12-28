@@ -170,7 +170,8 @@ const drawGarland: Draw = (g, w, h, p, t) => {
  * Одни и те же точки света проходят три состояния. Форма не нарисована: это Шьямасундара Махабхава Дхамы на своей
  * фотографии (сайт, 2017), точки берут место и цвет с неё, и в конце сквозь них проступает Он Сам. */
 type Dot = { x: number; y: number; lx: number; ly: number; c: number; r: number };
-let holy: { im: HTMLImageElement; dots: Dot[]; tone: [number, number, number][] } | null = null, asked = false;
+let holy: { im: HTMLImageElement | null; dots: Dot[]; tone: [number, number, number][] } | null = null, asked = false;
+const born = (x: NonNullable<typeof holy>) => { holy = x; window.dispatchEvent(new Event("mds-flora")); };   // событие дорисует и сцену в покое
 const HOLY = "/media/dhama/syamasundara.webp";
 function letters(n: number) {
   const c = document.createElement("canvas"); c.width = 720; c.height = 220; const g = c.getContext("2d", { willReadFrequently: true }); const all: [number, number][] = []; if (!g) return all;
@@ -179,24 +180,32 @@ function letters(n: number) {
   return all.sort((a, b) => a[0] - b[0]);
 }
 function askHoly() {
-  if (asked) return; asked = true; const im = new Image(); im.decoding = "async"; im.onload = () => {
-    const W = 254, H = Math.round((W * im.naturalHeight) / im.naturalWidth), c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d", { willReadFrequently: true }); if (!g) return; g.drawImage(im, 0, 0, W, H); const d = g.getImageData(0, 0, W, H).data;
+  if (asked) return; asked = true; const im = new Image(); im.decoding = "async"; im.onerror = () => born({ im: null, dots: [], tone: [] }); im.onload = () => { try { weigh(im); } catch { born({ im, dots: [], tone: [] }); } }; im.src = HOLY;
+}
+/** Точки берут место и цвет с фотографии. Браузер, который не даёт читать холст, покажет то же без точек: волну, слово и Его Самого. */
+function weigh(im: HTMLImageElement) {
+    const W = 254, H = Math.round((W * im.naturalHeight) / im.naturalWidth), c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d", { willReadFrequently: true }); if (!g) throw new Error("2d"); g.drawImage(im, 0, 0, W, H); const d = g.getImageData(0, 0, W, H).data;
     const lum = (x: number, y: number) => { const o = (y * W + x) * 4; return (d[o] * 0.4 + d[o + 1] * 0.4 + d[o + 2] * 0.2) / 255; }; const N = window.innerWidth > 760 ? 7600 : 5400, rnd = seeded(41), got: Dot[] = [], keys = new Map<string, number>(), tone: [number, number, number][] = [];
     for (let i = 0; i < N * 40 && got.length < N; i++) {
       const x = 1 + ((rnd() * (W - 2)) | 0), y = 1 + ((rnd() * (H - 2)) | 0), o = (y * W + x) * 4; if (d[o + 3] < 170) continue; const l = lum(x, y), edge = Math.abs(l - lum(x + 1, y)) + Math.abs(l - lum(x, y + 1)); if (rnd() > 0.26 + l * 0.6 + edge * 2.2) continue;
       const up = Math.max(1, 118 / Math.max(24, d[o], d[o + 1], d[o + 2])); const q = [0, 1, 2].map((k) => Math.min(255, Math.round((d[o + k] * up) / 42) * 42)) as [number, number, number]; const id = q.join(); if (!keys.has(id)) { keys.set(id, tone.length); tone.push(q); }
       got.push({ x: (x + rnd()) / W - 0.5, y: (y + rnd()) / H - 0.5, lx: 0, ly: 0, c: keys.get(id)!, r: rnd() });
     }
-    got.sort((a, b) => a.x - b.x); const L = letters(got.length); got.forEach((q, i) => { const l = L[Math.min(L.length - 1, Math.floor((i * L.length) / got.length))] ?? [0, 0]; q.lx = l[0]; q.ly = l[1]; }); got.forEach((q, i) => { (q as Dot & { u: number }).u = (i / (got.length - 1) - 0.5) * 2; });
-    got.sort((a, b) => a.c - b.c); void im.decode().catch(() => undefined).then(() => { holy = { im, dots: got, tone }; });
-  }; im.src = HOLY;
+    if (got.length < 500) throw new Error("points"); got.sort((a, b) => a.x - b.x); const L = letters(got.length); if (L.length < 500) throw new Error("letters"); got.forEach((q, i) => { const l = L[Math.min(L.length - 1, Math.floor((i * L.length) / got.length))] ?? [0, 0]; q.lx = l[0]; q.ly = l[1]; }); got.forEach((q, i) => { (q as Dot & { u: number }).u = (i / (got.length - 1) - 0.5) * 2; });
+    got.sort((a, b) => a.c - b.c); born({ im, dots: got, tone });
 }
 const drawName: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); askHoly(); if (!holy) return;
-  const wide = w > 760, q = p * 3.8, cx = w / 2, top = Math.max(76, h * 0.12), low = h * 0.572, cy = (top + low) / 2; const half = Math.min(w * 0.37, 380), tall = low - top, fat = (tall * holy.im.naturalWidth) / holy.im.naturalHeight, dip = 0.007;
-  const K = smooth((q - 1) / 0.5), F = smooth((q - 2) / 0.62), him = smooth((q - 2.5) / 0.3), amp = Math.min(tall * 0.3, half * 0.52), reach = w * (wide ? 0.34 : 0.42);
+  const wide = w > 760, q = p * 3.8, cx = w / 2, top = Math.max(76, h * 0.12), low = h * 0.572, cy = (top + low) / 2; const half = Math.min(w * 0.37, 380), tall = low - top, fat = holy.im ? (tall * holy.im.naturalWidth) / holy.im.naturalHeight : 0, dip = 0.007;
+  const K = smooth((q - 1) / 0.5), F = smooth((q - 2) / 0.62), him = smooth((q - (holy.dots.length ? 2.5 : 2.1)) / 0.3), amp = Math.min(tall * 0.3, half * 0.52), reach = w * (wide ? 0.34 : 0.42);
   g.globalCompositeOperation = "lighter"; aura(g, cx, cy, half * 1.5, 0.3 * K * (1 - F)); aura(g, cx, cy - tall * 0.1, tall * 0.74, 0.5 * F); aura(g, cx, low - tall * 0.05, tall * 0.34, 0.62 * F);
-  g.globalCompositeOperation = "source-over"; if (him > 0) { g.globalAlpha = him; g.drawImage(holy.im, cx - fat / 2, top, fat, tall); }
+  g.globalCompositeOperation = "source-over"; if (him > 0 && holy.im) { g.globalAlpha = him; g.drawImage(holy.im, cx - fat / 2, top, fat, tall); }
+  if (!holy.dots.length) {
+    const word = holy.im ? K * (1 - F) : K; g.lineWidth = 1.2; g.strokeStyle = "rgb(186,200,240)";
+    if (K < 1) for (let r = 0; r < 7; r++) { g.globalAlpha = 0.6 * (1 - K); g.beginPath(); for (let i = 0; i <= 90; i++) { const u = (i / 90 - 0.5) * 2, env = Math.pow(Math.cos(u * 1.5), 1.6); const x = cx + u * reach, y = cy + (Math.sin(u * 9 - t * 2.6) * 0.62 + Math.sin(u * 17 + t * 1.7) * 0.3) * env * amp * (0.35 + (r / 6 - 0.5) * 1.5); if (i) g.lineTo(x, y); else g.moveTo(x, y); } g.stroke(); }
+    if (word > 0) { g.globalAlpha = word; g.fillStyle = "rgb(248,216,136)"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `400 ${Math.round(half * 0.52)}px Georgia, 'Times New Roman', serif`; g.fillText("Кришна", cx, cy, half * 2); }
+    g.globalAlpha = 1; return;
+  }
   const size = wide ? 1.9 : 1.45, wake = (1 - 0.86 * him); let now = -1;
   for (const o of holy.dots as (Dot & { u: number })[]) {
     if (o.c !== now) { now = o.c; const c = holy.tone[now], a = [170 + 78 * K, 186 + 30 * K, 232 - 96 * K]; g.fillStyle = `rgb(${a.map((v, k) => Math.round(v + (c[k] - v) * F)).join()})`; }
