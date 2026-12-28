@@ -1155,3 +1155,5 @@
   .mds-deities { gap: 20px; padding: 0 var(--mds-gutter); } .mds-deities figcaption { font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
   .mds.mds .mds-vision:is(.is-name, .is-journey) figure .mds-rest { margin-left: auto; margin-right: auto; }
 }
+/* страница без движения («Уменьшение движения»): шаги одной сцены стоят с воздухом, слова махабхавы читаются на чёрном, кнопка не ложится на стих */
+.mds.mds-calm .mds-vision .mds-steps { gap: 44px; } .mds.mds-calm .mds-way-say > .sun :is(strong, .mds-src i) { color: var(--mds-gold-a); } .mds.mds-calm .mds-way-say > .sun .mds-src small { color: var(--mds-ink-2); } .mds.mds-calm .mds-tide-all { position: static; transform: none; display: block; margin: 0 auto 24px; }
