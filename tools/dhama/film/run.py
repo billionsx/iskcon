@@ -20,11 +20,12 @@ def bloom(im):
 s3 = None
 if not sheet:
     sys.path.insert(0, str(HERE.parent)); import visits_media as vm; s3 = vm.s3()
-for i in range(part, n, of):
+want = [i for a in (E.get("ONLY") or f"0-{n - 1}").split(",") for i in range(int(a.split("-")[0]), int(a.split("-")[-1]) + 1)]   # фильм снимается частями: только эти кадры
+for i in want[part::of]:
     png = OUT / f"{i:03d}.png"; r = subprocess.run([sys.executable, str(HERE / f"{scene}.py"), "--", f"t={i / (n - 1):.5f}", f"w={w}", f"h={h}", f"spp={spp}", f"out={png}"], capture_output=True, text=True)
     if not png.exists(): print(r.stdout[-1500:], r.stderr[-1500:]); raise SystemExit(f"кадр {i} не вышел")
     im = bloom(Image.open(png)); png.unlink(); print("кадр", i, [x for x in r.stdout.split("\n") if x.startswith("сек")], flush=True)
     if sheet: im.save(OUT / f"{i:03d}.jpg", quality=88); continue
     side = round(im.height * 0.96); x = (im.width - side) // 2; phone = im.crop((x, 0, x + side, im.height)); phone = phone.resize((800, round(800 * phone.height / phone.width)), Image.LANCZOS)
-    for key, pic, q in (("d", im, 74), ("m", phone, 66)):
+    for key, pic, q in (("d", im, 64), ("m", phone, 60)):
         b = io.BytesIO(); pic.save(b, "WEBP", quality=q, method=6); s3.put_object(Bucket=vm.BUCKET, Key=f"film/{scene}{E.get('VER', '')}/{key}/{i:03d}.webp", Body=b.getvalue(), ContentType="image/webp", CacheControl="public, max-age=31536000, immutable")

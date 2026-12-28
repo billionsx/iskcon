@@ -169,7 +169,12 @@ export function studio(): Studio | null {
 }
 report(() => ({ contexts: shop ? 1 : 0, ...shop?.count() }));
 /** Собрать всё заранее, пока человек смотрит на первый экран. */
-export const warmShades = (all: boolean) => { const s = studio(); if (!s) return; s.want(SHADES.hidden); setTimeout(() => { if (all) s.want(SHADES.globe); }, 700); setTimeout(() => { s.want(SHADES.voyage); }, 3200); setTimeout(() => { if (all) s.want(SHADES.name); }, 5200); };
+/** Собирать шейдеры — работа графического чипа на полсекунды и больше, и всё это время страница на Маке стоит. Поэтому — по одному и только в тишине:
+ *  человек читает, прокрутки нет уже секунду. Не успели — сцена соберёт свой сама, когда до неё останется экран. */
+export const warmShades = (all: boolean, quiet: () => boolean) => {
+  const s = studio(); if (!s) return () => { /* нечего собирать */ }; const list = [SHADES.hidden, ...(all ? [SHADES.globe] : []), SHADES.voyage, ...(all ? [SHADES.name] : [])]; let at = 0, calmFor = 0;
+  const next = () => { calmFor = quiet() ? calmFor + 1 : 0; if (calmFor >= 3) { const x = list.shift(); if (!x) return; s.want(x); calmFor = -6; } at = window.setTimeout(next, 300); }; at = window.setTimeout(next, 300); return () => clearTimeout(at);
+};
 
 /** Земля для путешествия души: готовый диск из тех же снимков, посчитанный один раз. */
 const globes = new Map<number, HTMLCanvasElement>(); let asked = false;

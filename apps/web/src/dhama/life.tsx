@@ -6,14 +6,14 @@
  * «есть два типа преданных»; «Према давно танцует среди преданных Искон». У каждой мысли свой вид, одна мысль на экран.
  * Снимки — из раздела хранилища sp/ (перенесены с iskcone.com), цифры и слова — с годом и источником в original-extras.json.
  */
-import type { CSSProperties, ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { hotIn, own, typo } from "./canon";
 import { say } from "./dasa";
 import { Loop, Pin, step } from "./stage";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 
-export interface Shot { src: string; ar: [number, number]; alt?: string }
-interface Said { text: string; key?: string; sign?: string; own?: boolean }
+export interface Shot { src: string; ar: [number, number]; alt?: string; at?: string }
+interface Said { text: string; key?: string; sign?: string; own?: boolean; note?: string }
 export type Life =
   | { t: "story"; photos: Shot[]; steps: (Said & { photo: number })[]; chapter?: string }   // снимки сменяют друг друга в одной раме, слова идут рядом
   | { t: "dates"; photo?: Shot; items: { date: string; text: string; quote?: string; sign: string }[] }
@@ -26,7 +26,11 @@ export type Life =
    *  снимок, имя, обстоятельство и день со ссылкой на запись. Одно слово стоит на самой крупной ступени, фраза — на ступень ниже. */
   | { t: "saying"; text: string; who: string; about: string; date: string; link: string; photo?: Shot }
   /** Тихая глава истории: слово и рядом стих или снимок, помногу воздуха. */
-  | { t: "tale"; rows: { text: string; lead?: boolean; quote?: Said; photo?: Shot; link?: string; more?: string }[] }
+  | { t: "tale"; rows: { text: string; lead?: boolean; quote?: Said; quotes?: Said[]; photo?: Shot; link?: string; more?: string }[] }
+  /** Снимок стоит, слова проходят мимо него родной прокруткой; снимок сменяется, когда к середине экрана подходит его строка. */
+  | { t: "aside"; photos: Shot[]; steps: (Said & { photo: number })[] }
+  /** Кому и где Гауранга Махапрабху сказал о Своём приходе: место, кому, слова. */
+  | { t: "heard"; say: Said; photo: Shot; rows: (Said & { name: string; eyebrow: string })[] }
   | { t: "forms"; say: Said; items: (Said & { name: string; photo: Shot })[] }
   | { t: "aims"; title: string; items: string[]; hot: number; note: string; sign: string }
   | { t: "summit"; paras: string[]; quote: Said; thanks: string[]; sign: string };
@@ -42,6 +46,19 @@ function Quote({ x, k, big }: { x: Said; k: Kit; big?: boolean }) {
   return <><blockquote className={(x.own ? "own" : "") + (big ? " big" : "")} style={x.own ? undefined : VERSE}>{x.own ? say(text) : k.lit(text, hotIn(text, x.key))}</blockquote>{x.sign && (x.own ? <div className="mds-by">{say(x.sign)}</div> : k.source(x.sign))}</>;
 }
 const Photo = ({ x, className }: { x: Shot; className?: string }) => <img className={className} src={x.src} alt={x.alt ? typo(x.alt) : ""} width={x.ar[0]} height={x.ar[1]} style={vars({ "--ar": x.ar[0] / x.ar[1] })} {...lazy} />;
+
+/** Слова идут, снимок стоит. Ни одного кадра рисования: прокрутка родная, меняется только непрозрачность снимка. */
+function Aside({ s, k }: { s: Extract<Life, { t: "aside" }>; k: Kit }) {
+  const box = useRef<HTMLDivElement>(null), [at, setAt] = useState(0);
+  useEffect(() => { const el = box.current; if (!el) return; const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) setAt(Number((e.target as HTMLElement).dataset.i)); }, { rootMargin: "-49% 0px -49% 0px" }); el.querySelectorAll("[data-i]").forEach((n) => io.observe(n)); return () => io.disconnect(); }, []);
+  const pic = s.steps[at]?.photo ?? 0;
+  return (
+    <section className="mds-scene"><div ref={box} className={"mds-aside" + (s.photos.every((x) => x.ar[0] > x.ar[1]) ? " wide" : "")}>
+      <div className="mds-aside-pic"><div>{s.photos.map((x, i) => <img key={i} className={i === pic ? "on" : undefined} src={x.src} alt={x.alt ? typo(x.alt) : ""} width={x.ar[0]} height={x.ar[1]} style={{ objectPosition: x.at }} loading="lazy" decoding="async" />)}</div></div>
+      <div className="mds-aside-say">{s.steps.map((x, i) => <figure key={i} data-i={i} className={i === at ? "on" : undefined}><Quote x={x} k={k} />{x.note && <p className="mds-aside-note">{typo(own(x.note))}</p>}</figure>)}</div>
+    </div></section>
+  );
+}
 
 export function LifeScene({ s, k }: { s: Life; k: Kit }) {
   switch (s.t) {
@@ -73,7 +90,7 @@ export function LifeScene({ s, k }: { s: Life; k: Kit }) {
       <section className="mds-scene"><div className="mds-ways">
         {k.words(own(s.say.text))}
         <div className="mds-by mds-reveal">{say(s.say.sign ?? "dāsa")}</div>
-        <div className="mds-ways-two">{s.ways.map((x, i) => <figure key={i} className="mds-reveal"><span className={i ? "mds-flame give" : "mds-flame"} aria-hidden><i />{i ? [0, 1, 2, 3, 4, 5].map((q) => <i key={q} style={vars({ "--q": q })} />) : null}</span><Quote x={x} k={k} /><div className="mds-ways-more"><Quote x={x.more} k={k} /></div></figure>)}</div>
+        <div className="mds-ways-two">{s.ways.map((x, i) => <figure key={i} className="mds-reveal"><Quote x={x} k={k} /><div className="mds-ways-more"><Quote x={x.more} k={k} /></div></figure>)}</div>
         <figure className="mds-ways-note mds-reveal"><Quote x={s.note} k={k} /></figure>
       </div></section>
     );
@@ -119,8 +136,16 @@ export function LifeScene({ s, k }: { s: Life; k: Kit }) {
             {x.photo && <Photo x={x.photo} />}
             <div><p>{say(typo(own(x.text)))}</p>{x.link && <a className="mds-tale-more" href={x.link} target="_blank" rel="noopener">{typo(x.more ?? "")}<i aria-hidden /></a>}</div>
             {x.quote && <figure><Quote x={x.quote} k={k} /></figure>}
+            {x.quotes && <div className="mds-tale-many">{x.quotes.map((y, j) => <figure key={j}><Quote x={y} k={k} />{y.note && <p className="mds-aside-note">{typo(own(y.note))}</p>}</figure>)}</div>}
           </div>
         ))}
+      </div></section>
+    );
+    case "aside": return <Aside s={s} k={k} />;
+    case "heard": return (
+      <section className="mds-scene"><div className="mds-heard">
+        <div className="mds-heard-top"><figure className="mds-reveal"><Quote x={s.say} k={k} big /></figure><Photo x={s.photo} className="mds-reveal" /></div>
+        <ol data-free>{s.rows.map((x, i) => <li key={i} className="mds-reveal"><div><small>{typo(x.eyebrow)}</small><h3>{typo(x.name)}</h3></div><figure><Quote x={x} k={k} />{x.note && <p className="mds-aside-note">{typo(own(x.note))}</p>}</figure></li>)}</ol>
       </div></section>
     );
     case "forms": return (
@@ -145,5 +170,5 @@ export function LifeScene({ s, k }: { s: Life; k: Kit }) {
     );
   }
 }
-export const LIFE = new Set<string>(["story", "dates", "books", "twoways", "dance", "world", "voices", "saying", "tale", "forms", "aims", "summit"]);
+export const LIFE = new Set<string>(["story", "dates", "books", "twoways", "dance", "world", "voices", "saying", "tale", "aside", "heard", "forms", "aims", "summit"]);
 

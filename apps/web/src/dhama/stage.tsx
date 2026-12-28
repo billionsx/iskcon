@@ -78,9 +78,8 @@ function Glass({ shade, className, lead, onFlat }: { shade: Shade; className?: s
     const once = () => { const s = st(); if (!s?.ready(shade)) return; take(s.canvas); if (made < 0) size(s.canvas); if (!w) return; s.paint(shade, w, H, still ? 1 : p < 0 ? (p = aim()) : p, still ? 20 : performance.now() / 1000, top, h); if (still) keep(s.canvas); else s.canvas.style.opacity = "1"; };
     const keep = (c: HTMLCanvasElement) => { const q = easel(); q.width = c.width; q.height = c.height; q.style.cssText = "position:absolute;inset:0;width:100%;height:100%"; q.getContext("2d")?.drawImage(c, 0, 0); box.replaceChildren(q); owner = null; done = true; };   // без движения сцене хватает одного снимка
     const tick = (now: number) => {
-      raf = 0; if (!shown) return; raf = requestAnimationFrame(tick); const s = st(); if (!s || s.dead(shade)) { onFlat(); return; } if (!s.ready(shade)) { s.want(shade); return; } const gap = last ? now - last : 16.7; last = now; const to = aim(), from = p; const f = Math.min(4, gap / 16.7), far = to - p;
-      p = p < 0 || Math.abs(far) > 0.5 ? to : p + clamp(far * (1 - Math.pow(0.88, f)), -0.011 * f, 0.011 * f); if (Math.abs(to - p) < 0.00005) p = to;
-      odd = !odd; if (p === from && odd && owner === me) return;
+      raf = 0; if (!shown) return; raf = requestAnimationFrame(tick); const s = st(); if (!s || s.dead(shade)) { onFlat(); return; } if (!s.ready(shade)) { s.want(shade); return; } const gap = last ? now - last : 16.7; last = now; const from = p; p = aim();   // ход уже сглажен в MahabhavaShow
+      odd = !odd; if (p === from && odd && w < 760 && owner === me) return;
       beat.tick(gap); if (beat.worn > 4) { onFlat(); return; } once();
     };
     const io = new IntersectionObserver((es) => { if (!es[es.length - 1].isIntersecting) return; const s = st(); if (!s || s.dead(shade)) { onFlat(); return; } bye ??= s.on(() => { if (s.dead(shade)) onFlat(); else if (still && !done && box.isConnected) once(); }); s.want(shade); if (still && !done) once(); }, { rootMargin: "120% 0px" });
@@ -91,42 +90,46 @@ function Glass({ shade, className, lead, onFlat }: { shade: Shade; className?: s
   }, [shade, lead, onFlat]);
   return <div ref={ref} className={"mds-canvas" + (className ? ` ${className}` : "")} aria-hidden />;
 }
+/** Холсты сцен — общие, их два-три на всю страницу. Новый холст в полную плотность Мака — это новая память видеопроцессора: сцена вставала
+ *  с заминкой в пятую долю секунды, какой бы ни была (замер на Маке владельца 28.12.2026). Теперь сцена берёт готовый холст, а уходя отдаёт следующей. */
+const spare: HTMLCanvasElement[] = [];
+const lend = () => { const c = spare.pop() ?? easel(); c.style.cssText = "position:absolute;inset:0;width:100%;height:100%"; return c; };
+const back = (c: HTMLCanvasElement) => { c.remove(); if (spare.length < 3) spare.push(c); else c.width = c.height = 1; };
 function Flat({ draw, className, lead }: { draw: Draw; className?: string; lead: number }) {
-  const ref = useRef<HTMLCanvasElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const c = ref.current; const g = c?.getContext("2d"); if (!c || !g) return;
-    const pin = c.closest("[data-p]"); const still = calm(); const now0 = () => { const q = (pin && progress.get(pin)) ?? 0; return lead ? lead * smooth((pin && entry.get(pin)) ?? 0) + (1 - lead) * q : q; };
+    const box = ref.current; if (!box) return; let c: HTMLCanvasElement | null = null, g: CanvasRenderingContext2D | null = null;
+    const pin = box.closest("[data-p]"); const still = calm(); const now0 = () => { const q = (pin && progress.get(pin)) ?? 0; return lead ? lead * smooth((pin && entry.get(pin)) ?? 0) + (1 - lead) * q : q; };
     let raf = 0, seen = false, eyed = false, p = -1, w = 0, h = 0, made = -1, last = 0, odd = false;
+    const paint = (q: number, t: number) => { if (g) draw(g, w, h, q, t); };
     const size = () => {
-      w = c.clientWidth; h = c.clientHeight; if (!w || !h) return; if (first) { first = false; if (w > 1100) flats.g = 1; } if (made < 0) made = flats.step();
-      const d = fit(w, h, Math.min(GRADES[still ? 0 : made], window.devicePixelRatio || 1));
-      c.width = Math.max(1, Math.round(w * d)); c.height = Math.max(1, Math.round(h * d)); g.setTransform(d, 0, 0, d, 0, 0);
+      w = box.clientWidth; h = box.clientHeight; if (!w || !h) return; if (first) { first = false; if (w > 1100) flats.g = 0; } if (made < 0) made = flats.step();
+      if (!c) { c = lend(); g = c.getContext("2d"); box.appendChild(c); } if (!g) return;
+      const d = fit(w, h, Math.min(GRADES[still ? 0 : made], window.devicePixelRatio || 1)), W = Math.max(1, Math.round(w * d)), H = Math.max(1, Math.round(h * d));
+      if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } else { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, W, H); } g.setTransform(d, 0, 0, d, 0, 0);
     };
-    let leave = 0; const free = () => { c.width = c.height = 1; made = -1; clearTimeout(leave); if (draw.drop) leave = window.setTimeout(draw.drop, 5000); };
+    let leave = 0; const free = () => { if (c) back(c); c = g = null; made = -1; clearTimeout(leave); if (draw.drop) leave = window.setTimeout(draw.drop, 5000); };
     const tick = (now: number) => {
       raf = 0; if (!seen || !eyed) return; raf = requestAnimationFrame(tick);
       const gap = last ? now - last : 16.7; last = now;
-      const to = now0(); const from = p;
-      const f = Math.min(4, gap / 16.7), far = to - p;
-      p = p < 0 || Math.abs(far) > 0.5 ? to : p + clamp(far * (1 - Math.pow(0.88, f)), -0.011 * f, 0.011 * f);   // ход догоняет палец плавно и не прыгает на быстром свайпе (слово владельца 28.12.2026)
-      if (Math.abs(to - p) < 0.00005) p = to;
-      odd = !odd; if (p === from && odd) return;   // страница стоит: живому свету хватает половины кадров
+      const from = p; p = now0();   // ход сглаживает MahabhavaShow, один на рисунок, слова и свет: на быстром свайпе он не прыгает (слово владельца 28.12.2026)
+      odd = !odd; if (p === from && odd && w < 760) return;   // телефон в покое бережёт заряд: живому свету хватает половины кадров; на Маке движение всегда во все кадры
       flats.tick(gap);
-      draw(g, w, h, p, now / 1000);
+      paint(p, now / 1000);
     };
     const io = new IntersectionObserver((es) => {
       const near = es[es.length - 1].isIntersecting;
-      if (still) { if (near && made < 0) { size(); draw(g, w, h, 1, 0); } return; }
+      if (still) { if (near && made < 0) { size(); paint(1, 0); } return; }
       seen = near; if (!near) { free(); return; }
-      clearTimeout(leave); last = 0; if (made < 0) { size(); p = now0(); draw(g, w, h, p, performance.now() / 1000); } if (!raf) raf = requestAnimationFrame(tick);
+      clearTimeout(leave); last = 0; if (made < 0) { size(); p = now0(); paint(p, performance.now() / 1000); } if (!raf) raf = requestAnimationFrame(tick);
     }, { rootMargin: "40% 0px" });
-    const eye = new IntersectionObserver((es) => { eyed = es[es.length - 1].isIntersecting; if (eyed && seen && !raf) { last = 0; raf = requestAnimationFrame(tick); } }, { rootMargin: "2% 0px" }); eye.observe(c);   // холст готов заранее, но рисует, только пока он на экране
-    const ro = new ResizeObserver(() => { if (made < 0 || (c.clientWidth === w && c.clientHeight === h)) return; size(); draw(g, w, h, still ? 1 : Math.max(0, p), still ? 0 : performance.now() / 1000); });
-    const grown = () => { if (still && made >= 0) draw(g, w, h, 1, 0); }; window.addEventListener("mds-flora", grown);   // сцена в покое дорисует листву, когда файл пришёл
-    ro.observe(c); io.observe(c);
-    return () => { window.removeEventListener("mds-flora", grown); clearTimeout(leave); io.disconnect(); eye.disconnect(); ro.disconnect(); cancelAnimationFrame(raf); };
+    const eye = new IntersectionObserver((es) => { eyed = es[es.length - 1].isIntersecting; if (eyed && seen && !raf) { last = 0; raf = requestAnimationFrame(tick); } }, { rootMargin: "2% 0px" }); eye.observe(box);   // холст готов заранее, но рисует, только пока он на экране
+    const ro = new ResizeObserver(() => { if (made < 0 || (box.clientWidth === w && box.clientHeight === h)) return; size(); paint(still ? 1 : Math.max(0, p), still ? 0 : performance.now() / 1000); });
+    const grown = () => { if (still && made >= 0) paint(1, 0); }; window.addEventListener("mds-flora", grown);   // сцена в покое дорисует листву, когда файл пришёл
+    ro.observe(box); io.observe(box);
+    return () => { window.removeEventListener("mds-flora", grown); clearTimeout(leave); io.disconnect(); eye.disconnect(); ro.disconnect(); cancelAnimationFrame(raf); if (c) back(c); };
   }, [draw, lead]);
-  return <canvas ref={ref} width={1} height={1} className={"mds-canvas" + (className ? ` ${className}` : "")} aria-hidden />;
+  return <div ref={ref} className={"mds-canvas" + (className ? ` ${className}` : "")} aria-hidden />;
 }
 
 /** Готовые кусочки света и форм: рисуются один раз, дальше только копируются — градиент на каждом кадре дорог. */

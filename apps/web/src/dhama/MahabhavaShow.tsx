@@ -17,7 +17,7 @@ import "./show.css";
 import { PlayGlyph, type Guest } from "./DhamaGuests";
 import { FilmViewer, type Frame } from "./FilmViewer";
 import { SCRIPTURE_VOICE } from "../ui/voice";
-import { GlobeCanvas, Loop, Pin, River, WaveCanvas, calm, drawWave, entry, progress, step as at } from "./stage";
+import { meter } from "./meter"; import { GlobeCanvas, Loop, Pin, River, WaveCanvas, calm, drawWave, entry, progress, step as at } from "./stage";
 import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName } from "./galleries";
 import { Course } from "./course";
 import { Vision, flatDraws, rehearseScenes, type VisionFx, type VisionPart } from "./visions";
@@ -235,7 +235,8 @@ function build(blocks: Block[]) {
   for (const x of extras.skip ?? []) { const k = scenes.findIndex((s) => s.t === "quote" && s.text.includes(x)); if (k >= 0) scenes.splice(k, 1); }
   // снимок, который стоит в галерее, в хронике не повторяется
   const shown = new Set((extras.scenes ?? []).flatMap((x) => (x.scene.t === "rail" ? x.scene.images : []))); if (extras.hero_tall) shown.add(extras.hero_tall);
-  for (const s of scenes) if (s.t === "chronicle") s.months = s.months.map((m) => ({ ...m, items: m.items.filter((x) => !shown.has(x.src)) })).filter((m) => m.items.length);
+  const told = new Set((extras.scenes ?? []).flatMap((x) => (x.scene.t === "aside" ? x.scene.photos.map((q) => q.src) : x.scene.t === "heard" ? [x.scene.photo.src] : [])));   // снимок, который стоит рядом со словами, в лентах не повторяется
+  for (const s of scenes) if (s.t === "rail" && s.images.length > 3) { const keep = s.images.map((x) => !told.has(x)); s.images = s.images.filter((_, i) => keep[i]); s.caps = s.caps.filter((_, i) => keep[i]); } else if (s.t === "chronicle") s.months = s.months.map((m) => ({ ...m, items: m.items.filter((x) => !shown.has(x.src)) })).filter((m) => m.items.length);
   if (hero && extras.hero_tall) scenes.push({ t: "figure", src: hero, cap: null });   // широкий снимок всей Дхамы стоит дальше, в свою величину: на весь экран Мака его точек не хватает
   return { scenes: extras.plot ? follow(scenes, extras.plot) : scenes, hero, lead, guests: stat, extras };
 }
@@ -397,7 +398,7 @@ function Road({ s }: { s: Extract<Scene, { t: "road" }> }) {
     <div className="mds-guests">
       <h2 className="mds-headline mds-reveal">{say(typo(s.title))}</h2>
       <ul className="mds-road">{s.stops.map((x, k) => (
-        <li key={k} className="mds-reveal" style={vars({ "--d": `${k * 120}ms` })}>
+        <li key={k} className="mds-reveal" style={vars({ "--d": `${k * 120}ms`, "--ar": ratioOf(x.poster ?? x.src, 9 / 16) })}>
           <button type="button" aria-label={`${english() ? (x.kind === "video" ? "Watch" : "Open photo") : x.kind === "video" ? "Смотреть" : "Открыть фото"}: ${x.place}, ${x.when}`} onClick={() => setOpen(k)} style={vars({ "--ar": ratioOf(x.poster ?? x.src, 9 / 16) })}>
             <Pic src={x.poster ?? x.src} sizes="(min-width: 760px) 33vw, 100vw" />
             {x.kind === "video" && <Loop src={x.src} />}
@@ -514,7 +515,7 @@ function Proofs({ items, center, narrow, free, icons }: { items: Proof[]; center
     <section className="mds-scene mds-proofs">
       <div className="mds-col" style={narrow ? undefined : { maxWidth: 1024 }}>
         <div className={`mds-proof-grid${items.length > 1 ? " many" : center ? " one" : ""}${free ? " free" : ""}`} style={vars({ "--cols": cols })}>{list.map((x, k) => (
-          <figure key={k} className={"mds-reveal" + (items.length > 1 && !row.includes(x) ? " full" : "")} style={vars({ "--d": `${(k % 2) * 120}ms` })}>
+          <figure key={k} className={"mds-reveal" + (items.length > 1 && !row.includes(x) ? " full" : "") + (icons?.some((y) => x.text.includes(y.has)) ? " with" : "")} style={vars({ "--d": `${(k % 2) * 120}ms` })}>
             {iconOf(x.text, icons)}
             <blockquote className={x.text.length < 90 ? "short" : x.text.length > 230 ? "long" : undefined} style={VERSE}><Lit text={typo(x.text)} hot={hotIn(typo(x.text), x.key)} /></blockquote>
             <Sign text={x.sign} gloss={x.gloss} />
@@ -572,8 +573,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
   useEffect(() => {
     const flora = window.setTimeout(warmFlora, 900);   // листва приходит заранее, но не раньше первого экрана
     const el = root.current; if (!el) return;
-    const glass = window.setTimeout(() => warmShades(el.clientWidth > 1100), 1500);
-    let hush = 0; const still = () => performance.now() - hush > 420; const stir = () => { hush = performance.now(); }; el.addEventListener("scroll", stir, { passive: true }); let undo: (() => void) | null = null;
+    let hush = 0; const still = () => performance.now() - hush > 420; const stir = () => { hush = performance.now(); }; el.addEventListener("scroll", stir, { passive: true }); let undo: (() => void) | null = null, cool = () => { /* ещё не начинали */ }; const glass = window.setTimeout(() => { cool = warmShades(el.clientWidth > 1100, still); }, 1500);
     const drill = calm() ? 0 : window.setTimeout(() => { undo = rehearseScenes([drawPath, drawWave, ...flatDraws(scenes.map((s) => ("fx" in s ? String(s.fx) : "")))], el.clientWidth, el.clientHeight, still); }, 2600);
     el.classList.toggle("mds-calm", calm());   // «уменьшение движения»: сцены не закрепляются, шаги стоят подряд
     // появления
@@ -594,7 +594,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     const turned = () => { if (el.clientWidth === wide) return; wide = el.clientWidth; calmly.disconnect(); kids.forEach(show); clearTimeout(again); again = window.setTimeout(() => { if (able) kids.forEach((n) => calmly.observe(n)); }, 600); }; window.addEventListener("resize", turned);
     // прокрутка → --p. Ход пишется только сценам у экрана и никогда — корню страницы: свойство на корне заставляло
     // телефон пересчитывать стили всех узлов на каждом кадре, отсюда и рывки. Сначала все замеры, потом все записи.
-    let raf = 0; let lastTop = el.scrollTop, lastAt = performance.now(), rest = 0;
+    let raf = 0, quick = false; let lastTop = el.scrollTop, lastAt = performance.now(), rest = 0;
     const nav = el.querySelector<HTMLElement>(".mds-nav"), bar = el.querySelector<HTMLElement>(".mds-progress");
     const near = new Set<HTMLElement>(); const parts = new Map<HTMLElement, HTMLElement[]>();
     let tall = el.scrollHeight; const grow = new ResizeObserver(() => { tall = el.scrollHeight; }); const main = el.querySelector(".mds-main"); if (main) grow.observe(main);
@@ -603,32 +603,49 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     const moved = (n: HTMLElement) => { let k = mine.get(n); if (k === undefined) mine.set(n, (k = n.matches(MOVED) || !!n.querySelector(MOVED))); return k; };
     const paint = () => {
       raf = 0; const vh = el.clientHeight; const top = el.scrollTop;
-      const now = performance.now(); const quick = Math.abs(top - lastTop) / Math.max(1, now - lastAt) > vh * 0.0026; lastTop = top; lastAt = now;   // быстрый свайп: слова сцены ждут, пока ход успокоится
+      const now = performance.now(); quick = Math.abs(top - lastTop) / Math.max(1, now - lastAt) > vh * 0.0026; lastTop = top; lastAt = now;   // быстрый свайп: слова сцены ждут, пока ход успокоится
       const seen = [...near].map((n) => [n, n.getBoundingClientRect()] as const);
-      nav?.toggleAttribute("data-lit", top > vh * 0.78);
+      nav?.toggleAttribute("data-lit", top > 6);
       if (bar) bar.style.transform = `scaleX(${Math.max(0, Math.min(1, top / Math.max(1, tall - vh))).toFixed(4)})`;
       for (const [n, r] of seen) {
-        const kind = n.dataset.p; if (kind === "pin") { const e = Math.max(0, Math.min(1, 1 - r.top / Math.max(1, vh))); entry.set(n, e); n.classList.toggle("soon", e < 0.86); }
-        const raw = kind === "hero" ? top / Math.max(1, vh) : kind === "pin" ? -r.top / Math.max(1, r.height - vh) : (vh * 0.9 - r.top) / (r.height + vh * 0.42);
-        const p = Math.max(0, Math.min(1, raw)); const was = progress.get(n);
-        if (was === undefined || Math.abs(p - was) > 0.0004 || ((p === 0 || p === 1) && p !== was)) { progress.set(n, p); if (moved(n)) n.style.setProperty("--p", p.toFixed(4)); }
-        const all = kind === "pin" ? Number(n.dataset.steps ?? 0) : 0; if (!all) continue;
+        const kind = n.dataset.p; let e = 1; if (kind === "pin") { e = Math.max(0, Math.min(1, 1 - r.top / Math.max(1, vh))); n.classList.toggle("soon", e < 0.86); }
+        const raw = kind === "hero" ? Math.min(1, top / Math.max(1, vh)) : kind === "pin" ? -r.top / Math.max(1, r.height - vh) : (vh * 0.9 - r.top) / (r.height + vh * 0.42);
+        const to0 = Math.max(0, Math.min(1, raw)); let m = ways.get(n); if (!m) { ways.set(n, (m = { p: to0, v: 0, to: to0, e, ev: 0, et: e, w: -1 })); progress.set(n, to0); entry.set(n, e); } m.to = to0; m.et = e; if (direct || Math.abs(to0 - m.p) > 0.5) { m.p = to0; m.v = 0; m.e = e; m.ev = 0; } live.add(n);
+      }
+      if (!run) { run = requestAnimationFrame(glide); clock = 0; }
+    };
+    /* Ход сцен. Прокрутка остаётся родной, а рисунок, слова и свет мягко догоняют её по времени, а не по числу кадров: колесо мыши идёт
+       ступенями, и всё, что привязано к прокрутке прямо, дёргается вместе с ним. Слово владельца 28.12.2026: «На маке анимация дерганная не
+       плавная и не как apple». Это пружина без отскока: скорость тоже меняется плавно, без толчка на каждой ступени. Один ход на всех. */
+    type Way = { p: number; v: number; to: number; e: number; ev: number; et: number; w: number }; const ways = new Map<HTMLElement, Way>(), live = new Set<HTMLElement>(); let run = 0, clock = 0; const direct = calm(), W0 = window.matchMedia("(pointer: coarse)").matches ? 26 : 13;
+    const pull = (x: number, v: number, to: number, dt: number): [number, number] => { const k = Math.exp(-W0 * dt), d = x - to, q = (v + W0 * d) * dt; return [to + (d + q) * k, (v - W0 * q) * k]; };
+    const glide = (t: number) => {
+      run = 0; const dt = Math.min(0.05, clock ? (t - clock) / 1000 : 1 / 60); clock = t; const top = 0.7 * dt;
+      for (const n of live) {
+        const m = ways.get(n)!; if (!direct) { let [p, v] = pull(m.p, m.v, m.to, dt); if (Math.abs(p - m.p) > top) { p = m.p + Math.sign(p - m.p) * top; v = Math.sign(v) * 0.7; } m.p = Math.abs(m.to - p) < 0.00004 && Math.abs(v) < 0.0006 ? m.to : p; m.v = m.p === m.to ? 0 : v; [m.e, m.ev] = pull(m.e, m.ev, m.et, dt); if (Math.abs(m.et - m.e) < 0.0004) { m.e = m.et; m.ev = 0; } }
+        const p = Math.max(0, Math.min(1, m.p)); progress.set(n, p); entry.set(n, m.e); if (Math.abs(p - m.w) > 0.0002 || (p === m.to && p !== m.w)) { m.w = p; if (moved(n)) n.style.setProperty("--p", p.toFixed(5)); }
+        steps(n, p); if (m.p === m.to && m.e === m.et) live.delete(n);
+      }
+      if (live.size) run = requestAnimationFrame(glide);
+    };
+    const steps = (n: HTMLElement, p: number) => {
+        const kind = n.dataset.p;
+        const all = kind === "pin" ? Number(n.dataset.steps ?? 0) : 0; if (!all) return;
         const x = p * (all + 0.8); const cur = Number(n.dataset.k ?? -1); let to = Math.min(all - 1, Math.floor(x));   // последний шаг стоит дольше
         if (Math.abs(to - cur) === 1 && (to > cur ? x - to : cur - x) < 0.07) to = cur;   // у самой границы шаг не мечется туда и обратно
-        if (to === cur) continue;
-        if (quick && cur >= 0 && p > 0 && p < 1) { clearTimeout(rest); rest = window.setTimeout(onScroll, 110); continue; }
+        if (to === cur) return;
+        if (quick && cur >= 0 && p > 0 && p < 1) { clearTimeout(rest); rest = window.setTimeout(onScroll, 110); return; }
         const k = String(to);
         n.dataset.k = k;
-        let steps = parts.get(n); if (!steps) parts.set(n, (steps = [...n.querySelectorAll<HTMLElement>("[data-step]")]));
-        steps.forEach((x) => { const a = Number(x.dataset.step), z = Number(x.dataset.until ?? a); x.classList.toggle("on", to >= a && to <= z); x.classList.toggle("past", to > z); });
-      }
+        let list = parts.get(n); if (!list) parts.set(n, (list = [...n.querySelectorAll<HTMLElement>("[data-step]")]));
+        list.forEach((x) => { const a = Number(x.dataset.step), z = Number(x.dataset.until ?? a); x.classList.toggle("on", to >= a && to <= z); x.classList.toggle("past", to > z); });
     };
     const watch = new IntersectionObserver((es) => { es.forEach((e) => { const n = e.target as HTMLElement; if (e.isIntersecting) near.add(n); else near.delete(n); }); onScroll(); }, { root: el, rootMargin: "80% 0px" });
     const marked = el.querySelectorAll<HTMLElement>("[data-p]"); marked.forEach((n) => { near.add(n); watch.observe(n); });
     function onScroll() { if (!raf) raf = requestAnimationFrame(paint); }
     el.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", onScroll);
-    paint();
-    return () => { clearTimeout(drill); undo?.(); el.removeEventListener("scroll", stir); clearTimeout(flora); clearTimeout(glass); clearTimeout(settle); clearTimeout(again); calmly.disconnect(); kids.forEach(show); window.removeEventListener("resize", turned); clearTimeout(rest); io.disconnect(); late.disconnect(); early.disconnect(); watch.disconnect(); grow.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+    paint(); const unmeter = meter(el);
+    return () => { clearTimeout(drill); undo?.(); el.removeEventListener("scroll", stir); clearTimeout(flora); clearTimeout(glass); cool(); clearTimeout(settle); clearTimeout(again); calmly.disconnect(); kids.forEach(show); window.removeEventListener("resize", turned); clearTimeout(rest); io.disconnect(); late.disconnect(); early.disconnect(); watch.disconnect(); grow.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); cancelAnimationFrame(run); unmeter?.(); };
   }, [scenes]);
 
   let afterChapter = false; let numsShown = scenes.some((s) => s.t === "nums");

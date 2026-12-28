@@ -133,7 +133,7 @@ const Spread = (x: Look) => <Rows {...x} kind="spread" aim={[1.33]} wide={[2.4]}
 /** 10 · Две реки: ряды плывут навстречу друг другу вслед за прокруткой. */
 const Rivers = ({ s, tap, n }: Look) => {
   const half = Math.ceil(n / 2);
-  return <div className="mds-two" data-p>{[0, 1].map((r) => <div key={r}>{s.images.slice(r * half, r * half + half).map((src, k) => tap(r * half + k, undefined, vars({ "--ar": ratioOf(src) }), "(min-width: 760px) 30vw, 60vw"))}</div>)}</div>;
+  return <div className="mds-two" data-p data-free>{[0, 1].map((r) => <div key={r}>{s.images.slice(r * half, r * half + half).map((src, k) => tap(r * half + k, undefined, vars({ "--ar": ratioOf(src) }), "(min-width: 760px) 30vw, 60vw"))}</div>)}</div>;
 };
 
 /** 11 · Колода: средний кадр впереди, соседние стоят за ним, как карты в руке. */
@@ -159,7 +159,7 @@ const Album = ({ s, tap }: Look) => {
 const Deities = ({ s, tap }: Look) => <div className="mds-deities">{s.images.map((_, k) => <figure key={k}>{tap(k, "mds-reveal", undefined, "(min-width: 760px) 46vw, 100vw")}{s.caps[k] && <figcaption className="mds-reveal">{typo(s.caps[k] as string)}</figcaption>}</figure>)}</div>;
 
 /** 16 · Такт: крупный лик, за ним два рядом, и снова крупный. */
-const Rhythm = ({ s, tap }: Look) => <div className="mds-rhythm">{s.images.map((_, k) => tap(k, "mds-reveal" + (k % 3 === 0 ? " big" : ""), vars({ "--d": `${(k % 3) * 80}ms` }), k % 3 === 0 ? "(min-width: 760px) 34vw, 100vw" : "(min-width: 760px) 17vw, 50vw"))}</div>;
+const Rhythm = ({ s, tap }: Look) => <div className="mds-rhythm" data-free>{s.images.map((_, k) => tap(k, "mds-reveal" + (k % 3 === 0 ? " big" : ""), vars({ "--d": `${(k % 3) * 80}ms` }), k % 3 === 0 ? "(min-width: 760px) 34vw, 100vw" : "(min-width: 760px) 17vw, 50vw"))}</div>;
 
 /** 17 · Полотна: на телефоне каждое следующее ложится поверх прежнего, на широком экране стоят рядом. */
 const Triptych = ({ s, tap }: Look) => <div className="mds-triptych">{s.images.map((_, k) => <div key={k}>{tap(k, undefined, undefined, "(min-width: 760px) 33vw, 100vw")}</div>)}</div>;

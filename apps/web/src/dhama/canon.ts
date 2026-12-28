@@ -63,7 +63,9 @@ const loosen = (s: string): string => s.split(" ").map((c) => {
   for (let i = 1; i < w.length; i++) out += (/^[«„(]*(?:[А-Яа-яЁёA-Za-z]{1,2}|Е\.[СМ]\.|глава|стихи?|тексты?|том|№|\d+)$/.test(w[i - 1]) || /^(?:[—–]|\d|(?:же|ли|бы|ж|б)(?![а-яё])|Дхам[а-яё]+(?![а-яё]))/.test(w[i]) ? NB : " ") + w[i];
   return out.split(" ").map((x) => (x.replace(/\u2060/g, "").length > FIT + 3 ? x.replace(/-\u2060/g, "-") : x)).join(" ");
 }).join(" ");
-export const typo = (s: string): string => (english() ? knitEn(t(s)) : loosen(knit(s)));
+/** Скобка не отрывается от своего слова: Safari ставил «]» в начало новой строки. */
+const clasp = (s: string): string => s.replace(/(\S)([\])][,.;:!?»]*)/g, "$1\u2060$2");
+export const typo = (s: string): string => clasp(english() ? knitEn(t(s)) : loosen(knit(s)));
 /** Английский набор: обращение не отрывается от имени, тире не начинает строку, короткое слово не остаётся в ней одно. */
 const knitEn = (s: string): string => s.replace(/(H\.[HG]\.|Śrīla|Śrī|Lord|Text|Chapter) (?=[A-ZĀĪŚṚṬḌṆ\d])/g, "$1" + NB).replace(/ (—)/g, NB + "$1").replace(/-(?=(?:yuga|līlā|kuṇḍa|mantra|dharma|kīrtana|tattva|khaṇḍa|rūpa|bhakti|Bhāgavatam|Kṛṣṇa|Govinda)(?![a-z]))/g, "-" + WJ).replace(/ (dāsa)(?= [A-ZĀĪŚṬ])/g, NB + "$1").replace(/([A-Z][a-z]+) (\d{1,2}), (\d{4})/g, `$1${NB}$2,${NB}$3`).replace(/(\S{3,}) (\S{1,7})$/, "$1" + NB + "$2");
 const knit = (s: string): string => {
@@ -83,7 +85,7 @@ const knit = (s: string): string => {
 
 /** Главные слова стиха внутри набранной строки: ищутся по словам, неразрывные пробелы не мешают. */
 export const hotIn = (text: string, key?: string): string | undefined => key
-  ? text.match(new RegExp(key.split(/[\s\u00a0]+/).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[\\s\\u00a0]+").replace(/-/g, "-\\u2060*")))?.[0]
+  ? text.match(new RegExp(key.split(/[\s\u00a0]+/).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[\\s\\u00a0]+").replace(/-/g, "-\\u2060*").replace(/\\[\])]/g, "\\u2060*$&")))?.[0]
   : undefined;
 
 /** Абзацы внутри одного блока базы (в исходнике — перенос строки). */
