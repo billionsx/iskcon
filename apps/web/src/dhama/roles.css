@@ -13,7 +13,7 @@
 
 /* свои слова */
 .mds.mds .mds-head { display: block; margin: 0; max-width: none; font-family: var(--font-display); font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); font-weight: 600; color: var(--mds-ink); text-wrap: balance; }
-.mds.mds .mds-rest { display: block; margin: 0; max-width: 34em; font-family: var(--font-text); font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); font-weight: 400; color: var(--mds-ink); text-wrap: pretty; }
+.mds.mds .mds-rest { display: block; margin: 0; max-width: 34em; font-family: var(--font-text); font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); font-weight: 400; color: var(--mds-ink); text-wrap: balance; }
 .mds.mds .mds-pin .mds-rest { text-wrap: balance; }   /* имя Гауранга Махапрабху не рвётся, поэтому строки сцен делятся поровну */
 .mds.mds .mds-head + .mds-rest { margin-top: 20px; } .mds.mds .mds-rest + .mds-head { margin-top: 32px; }
 /* «Комментарий…» под стихом всегда одна мелкая серая строка, на двух языках */
