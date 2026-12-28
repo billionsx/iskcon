@@ -998,8 +998,8 @@
 /* рассказ, где к одной мысли идут несколько стихов: мысль стоит, стихи проходят */
 /* снимок над словами рассказа: на телефоне от края до края, на Маке во всю колонку; облик Божеств виден целиком */
 .mds-tale-wide { margin: 0; } .mds-tale-wide img { display: block; width: 100%; height: auto; aspect-ratio: var(--ar); object-fit: cover; border-radius: var(--radius); } .mds .mds-tale-wide figcaption { margin: 12px 0 0; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--mds-ink-2); text-wrap: balance; }
-@media (max-width: 734px) { .mds-tale-wide { margin: 0 calc(-1 * var(--mds-gutter)); } .mds-tale-wide img { border-radius: 0; } .mds .mds-tale-wide figcaption { padding: 0 var(--mds-gutter); } }
-@media (min-width: 735px) { .mds-tale-row.shot > .mds-tale-wide { grid-column: 1 / -1; } .mds-tale-row.shot:not(.lead) .mds-tale-wide { width: min(100%, 980px); } }
+@media (max-width: 734px) { .mds .mds-tale-row .mds-tale-wide { margin: 0 calc(-1 * var(--mds-gutter)); } .mds-tale-wide img { border-radius: 0; } .mds .mds-tale-wide figcaption { padding: 0 var(--mds-gutter); } }
+@media (min-width: 735px) { .mds-tale-row.shot > .mds-tale-wide { grid-column: 1 / -1; } .mds-tale-row.shot .mds-tale-wide { width: min(100%, 78svh * 1.45); } }
 .mds-tale-many { display: grid; gap: clamp(36px, 4.4vw, 64px); } 
 /* ── Соседи по ряду стоят вровень: цитаты и источники начинаются на одних строках, какой бы длины ни были слова. Проверка: look rows ── */
 @media (min-width: 735px) {
@@ -1118,7 +1118,7 @@
 @media (min-width: 1069px) {
   .mds-tide-say { top: calc(var(--bar) + 9svh); right: auto; width: 47vw; height: 62svh; text-align: left; padding-right: 0; } .mds-tide .beat :is(h2, p, blockquote, small) { margin-left: 0; margin-right: 0; } .mds-tide .mds-src { justify-items: start; }
   .mds-tide .beat.roll { align-self: start; padding-top: 12svh; } .mds-tide .roll li { justify-content: start; font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); transform-origin: 0 50%; }
-  .mds-tide ul { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); } .mds-tide ul.few { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } .mds-tide ul.many { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); }
+  .mds-tide ul { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); } .mds-tide ul.few { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } .mds-tide ul.many { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); }
   .mds-tide-all { left: var(--mds-gutter); transform: none; }
 }
 .mds-calm .mds-tide-say { position: relative; height: auto; display: block; padding-top: 40px; } .mds-calm .mds-tide .beat { opacity: 1; visibility: visible; transform: none; margin-bottom: 48px; } .mds-calm .mds-tide .roll ol { height: auto; } .mds-calm .mds-tide .roll li { position: static; visibility: visible; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
