@@ -66,6 +66,8 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js: string): string {
   const h = p.head, u = (k: string) => ui[k][lang], c: Ctx = { p, lang, base: mediaBase(h), ui: u }, other = ALL.filter((l) => l !== lang), url = ORIGIN + pathOf(h, lang);
   const chapters = p.story.filter((s) => s.chapter), cites = [...new Set(p.story.flatMap(citesOf))], eds = [...new Set(cites.map((k) => p.sources[k].edition))];
+  /* одно издание называется один раз: если короткая строка целиком стоит внутри более полной, остаётся полная */
+  const all = eds.map((k) => p.editions[k]), books = all.filter((v) => !all.some((x) => x !== v && x[lang].includes(v[lang].replace(/\.$/, ""))));
   const share = `${ORIGIN}${mediaBase(h)}/share-${lang}.jpg`, home = lang === "en" ? ROUTES.home() : ROUTES.homeRu(), hero = p.media[p.story[0].media!], img = widthsOf(hero).map((x) => `${c.base}/${p.story[0].media}-${x}.webp ${x}w`).join(", ");
   const t = (k: string) => set(u(k), lang), line = (v: Words) => set(v[lang].replace(/\n/g, " · "), lang);
   const extra = (s: Scene) => (s.water ? ` data-water="${esc(JSON.stringify(Object.fromEntries(["wide", "tall"].map((k) => { const m = p.media[`${s.water}-${k}`]; return [k, { ...m.cam, map: `${c.base}/${s.water}-${k}.webp` }]; }))))}"` : "");
@@ -87,7 +89,7 @@ function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js
 ${p.story.map((s) => `<section id="${s.id}" class="b-${s.block}"${extra(s)}>${BLOCKS[s.block](c, s)}</section>`).join("\n")}
 </main>
 <footer class="end"><div class="end-go"><a class="pill" href="${home}">${t("toHome")}</a><button type="button" class="pill quiet share" data-done="${esc(u("copied"))}">${t("share")}</button></div>
-<details><summary>${t("sources")}</summary><ul>${cites.map((k) => `<li>${line(p.sources[k].ref)}</li>`).join("")}</ul>${eds.map((k) => `<p>${line(p.editions[k])}</p>`).join("")}${Object.values(p.notes).map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.media).some((m) => m.drawn) ? `<p>${t("drawn")}</p>` : ""}</details></footer>
+<details><summary>${t("sources")}</summary><ul>${cites.map((k) => `<li>${line(p.sources[k].ref)}</li>`).join("")}</ul>${books.map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.notes).map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.media).some((m) => m.drawn) ? `<p>${t("drawn")}</p>` : ""}</details></footer>
 <dialog><video controls playsinline></video><button type="button" aria-label="${esc(u("close"))}"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></dialog>
 <script src="${js}" defer></script>
 </body>
