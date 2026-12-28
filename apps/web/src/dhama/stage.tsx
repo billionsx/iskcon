@@ -5,6 +5,7 @@
  * с шагами (data-steps) ставит классы on/past. Холсты рисуют только пока сцена в кадре.
  * Запасной вид: при «уменьшении движения» сцена не закрепляется, все шаги стоят подряд, холст — один кадр.
  */
+import { english, t } from "./lang";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { CITIES, LAND, LAND_N } from "./globeData";
 import { SHADES, brush, globe, type Shade } from "./shade";
@@ -248,7 +249,7 @@ export function Loop({ src }: { src: string }) {
 
 /** Шапка и меню. Имя слева, справа две черты, которые складываются в крест. Меню — весь экран: главы крупно,
  *  одна под другой, текущая горит золотом. Главы — заголовки самой страницы, прочитанные с неё же. */
-export function Menu({ name, root, onBack }: { name: string; root: RefObject<HTMLDivElement>; onBack?: () => void }) {
+export function Menu({ name, root, onBack, onLang }: { name: string; root: RefObject<HTMLDivElement>; onBack?: () => void; onLang: () => void }) {
   const [list, setList] = useState<{ el: HTMLElement; title: string; now: boolean; part: boolean }[]>([]);
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLElement>(null);
@@ -286,11 +287,12 @@ export function Menu({ name, root, onBack }: { name: string; root: RefObject<HTM
   return (
     <header ref={box} className={"mds-nav" + (open ? " open" : "")}>
       <div className="mds-nav-bar">
-        {onBack && <button type="button" className="mds-nav-back" aria-label="Назад" onClick={onBack}><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /></svg></button>}
-        <button type="button" className="mds-nav-name" onClick={() => go(null)} aria-label={`ISKCON ${name}: в начало`}><i className="mds-nav-lotus" aria-hidden />{name}</button>
-        <button type="button" className="mds-burger" aria-expanded={open} aria-label={open ? "Закрыть меню" : "Меню"} onClick={() => (open ? setOpen(false) : show())}><i /><i /></button>
+        {onBack && <button type="button" className="mds-nav-back" aria-label={t("Назад")} onClick={onBack}><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /></svg></button>}
+        <button type="button" className="mds-nav-name" onClick={() => go(null)} aria-label={english() ? `ISKCON ${name}: back to the top` : `ISKCON ${name}: в начало`}><i className="mds-nav-lotus" aria-hidden />{name}</button>
+        <button type="button" className="mds-lang" lang={english() ? "ru" : "en"} aria-label={english() ? "Читать по-русски" : "Read in English"} onClick={() => { setOpen(false); onLang(); }}>{english() ? "RU" : "EN"}</button>
+        <button type="button" className="mds-burger" aria-expanded={open} aria-label={open ? t("Закрыть меню") : t("Меню")} onClick={() => (open ? setOpen(false) : show())}><i /><i /></button>
       </div>
-      <nav className="mds-menu" aria-label="Главы" aria-hidden={!open}>
+      <nav className="mds-menu" aria-label={t("Главы")} aria-hidden={!open}>
         <ul className={list.some((x) => x.part) ? "path" : undefined}>{list.map((x, i) => (
           <li key={i} className={x.part ? "part" : undefined} style={vars({ "--i": i })}><button type="button" tabIndex={open ? 0 : -1} aria-current={x.now ? "true" : undefined} onClick={() => go(x.el)}>{x.title}</button></li>
         ))}</ul>

@@ -94,7 +94,8 @@
 .mds-sign { padding: 0 var(--mds-gutter) calc(var(--mds-gap) + env(safe-area-inset-bottom, 0px)); text-align: center; }
 .mds-sign img { display: block; width: clamp(270px, 28vw, 380px); height: auto; margin: 0 auto; }
 .mds-nav.lit .mds-nav-name { opacity: 1; visibility: visible; }
-.mds-burger { position: relative; width: 48px; height: 48px; margin-left: auto; border-radius: 50%; }
+.mds-lang { min-width: 44px; height: 44px; margin-left: auto; font-size: 15px; font-weight: 600; letter-spacing: 0.02em; opacity: 0.92; }
+.mds-burger { position: relative; width: 48px; height: 48px; border-radius: 50%; }
 .mds-burger i { position: absolute; left: 14px; width: 20px; height: 2px; border-radius: 1px; background: var(--mds-ink); transition: transform 0.42s var(--mds-ease), top 0.42s var(--mds-ease); }
 .mds-burger i:nth-child(1) { top: 19px; } .mds-burger i:nth-child(2) { top: 27px; }
 .mds-nav.open .mds-burger i:nth-child(1) { top: 23px; transform: rotate(45deg); }
@@ -161,8 +162,8 @@
   .mds-hero-side ~ .mds-hero-veil { background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 14%); }
   .mds-hero-side ~ .mds-hero-copy { top: 0; right: 46vw; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 52px 0 0 max(22px, calc((100vw - 1180px) / 2)) !important; text-align: left; }
   .mds-hero .mds-hero-side ~ .mds-hero-copy .mds-hero-logo img { width: clamp(120px, 22svh, 190px); filter: none; }
-  .mds-hero .mds-hero-side ~ .mds-hero-copy .mds-hero-slogan { margin: 14px 0 0 -0.05em; font-size: clamp(44px, 6.1vw, 118px); }
-  .mds-hero .mds-hero-side ~ .mds-hero-copy .mds-hero-lead { max-width: 25em; margin: 16px 0 0; }
+  .mds-hero .mds-hero-side ~ .mds-hero-copy .mds-hero-slogan { margin: 14px 0 0 -0.05em; font-size: clamp(40px, 5.05vw, 98px); }
+  .mds-hero .mds-hero-side ~ .mds-hero-copy .mds-hero-lead { max-width: min(25em, 38vw); margin: 16px 0 0; }
 }
 .mds-hero-copy {
   position: absolute; left: 0; right: 0; bottom: 0; padding: 0 var(--mds-gutter) calc(env(safe-area-inset-bottom, 0px) + clamp(56px, 11svh, 120px));
@@ -441,7 +442,7 @@
 .mds-way-say { position: absolute; left: 0; right: 0; top: 57svh; bottom: 0; padding: 0 var(--mds-gutter) calc(env(safe-area-inset-bottom, 0px) + clamp(44px, 6svh, 64px)); grid-template-rows: minmax(0, 1fr); align-items: end; justify-items: center; text-align: center; }
 .mds-way-say > li { width: 100%; max-width: 34em; min-height: 100%; }   /* имя всегда на одной высоте; слова длиннее своего места растут вверх, а не за край экрана */
 .mds-way-say b { display: block; font-weight: 500; font-size: clamp(36px, 10vw, 60px); line-height: 1.08; letter-spacing: -0.012em; color: var(--mds-ink); }
-.mds-way-say strong { display: block; margin-top: 6px; font-family: var(--font-display); font-size: 17px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; color: var(--mds-gold-a); text-wrap: balance; }
+.mds-way-say strong { display: block; margin-top: 9px; font-family: var(--font-display); font-size: 17px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; color: var(--mds-gold-a); text-wrap: balance; }
 .mds-way-say blockquote { margin: 12px 0 0; font-size: clamp(17px, 4.6vw, 22px); line-height: 1.32; color: var(--mds-ink); text-wrap: balance; }
 .mds-way-say ul { margin: 6px 0 0; padding: 0; list-style: none; font-size: clamp(16px, 4.3vw, 21px); line-height: 1.34; color: var(--mds-ink); text-wrap: balance; }
 .mds-way-say ul li { display: inline; opacity: 0.2; transition: opacity 0.6s var(--mds-ease); }
@@ -461,6 +462,8 @@
   .mds-way-say b { font-size: clamp(52px, 5.4vw, 88px); } .mds-way-say strong { font-size: 20px; } .mds-way-say blockquote { margin-top: 22px; font-size: clamp(21px, 1.9vw, 28px); }
   .mds-way-say ul { font-size: clamp(20px, 1.7vw, 25px); } .mds-way-say .mds-src { justify-items: start; margin-top: 20px; }
   .mds-way-say > .sun { width: min(48em, 100vw - 2 * var(--mds-gutter)); max-width: none; margin-left: calc(-1 * (min(48em, 100vw - 2 * var(--mds-gutter))) / 2); text-align: center; } .mds-way-say > .sun .mds-src { justify-items: center; }
+  .mds-way-say strong { margin-top: 14px; }   /* хвосты букв p, j, y не касаются подписи */
+  .mds-way-say > .sun { padding: 66px 0 78px; } .mds-way-say > .sun .mds-way-pic { max-height: 25svh; margin-bottom: 10px; } .mds-way-say > .sun b { font-size: clamp(44px, 9svh, 88px); } .mds-way-say > .sun strong { margin-top: 6px; } .mds-way-say > .sun blockquote { margin-top: 14px; font-size: clamp(20px, 3.5svh, 32px); } .mds-way-say > .sun .mds-src { margin-top: 14px; }   /* невысокий экран MacBook Air: образ целиком под шапкой, ссылка над чёрным краем */
 }
 @media (max-height: 740px) and (max-width: 899px) { .mds-way-say b { font-size: 38px; } .mds-way-say strong { font-size: 15px; } .mds-way-say blockquote, .mds-way-say ul { margin-top: 8px; font-size: 17px; } .mds-way-say .mds-src { margin-top: 10px; } }
 
@@ -479,7 +482,7 @@
 .mds-acharya-say { position: relative; flex: 0 0 auto; }
 .mds-acharya-say::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: 40px; background: rgba(0, 0, 0, 0.86); box-shadow: 0 0 34px 26px rgba(0, 0, 0, 0.86); }   /* огни волны не проходят сквозь имя */
 .mds-wave .mds-step { isolation: isolate; }
-.mds-acharya-say > span { display: block; font-family: var(--font-display); font-size: clamp(25px, 7vw, 76px); line-height: 1.08; font-weight: 700; letter-spacing: -0.035em; }
+.mds-acharya-say > span { display: block; text-wrap: balance; font-family: var(--font-display); font-size: clamp(25px, 7vw, 76px); line-height: 1.08; font-weight: 700; letter-spacing: -0.035em; }
 .mds-acharya-say small { display: block; max-width: 30em; margin: 6px auto 0; font-size: 14px; line-height: 1.36; font-weight: 500; color: var(--mds-ink-2); text-wrap: balance; }
 .mds-acharya-say b, .mds-acharya-say button { display: block; max-width: 22em; margin: 4px auto 0; padding: 0; border: none; background: none; font-family: var(--font-display); font-size: clamp(19px, 2.3vw, 30px); line-height: 1.22; font-weight: 600; letter-spacing: -0.014em; color: var(--mds-ink); text-wrap: balance; }
 .mds-acharya-say button { cursor: pointer; }
@@ -561,6 +564,7 @@
 .mds-pin :is(figure > *) { transition: opacity 0.45s var(--mds-ease); } .mds-pin.soon :is(.mds-stage > figure > *) { opacity: 0; }
 .mds-calm .mds-stage::before, .mds-wave .mds-stage::before, .mds-way .mds-stage::before { display: none; }
 .mds-way .mds-stage::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 128px; background: linear-gradient(to top, rgb(0, 0, 0) 12%, rgba(0, 0, 0, 0)); pointer-events: none; }   /* золотой свет махабхавы уходит вверх растворяясь, а не обрывается линией */ .mds-calm .mds-way .mds-stage::after { display: none; }
+@media (min-width: 900px) { .mds-way .mds-stage::after { height: 72px; } }
 .mds-calm .mds-pin.soon :is(.mds-stage > figure > *) { opacity: 1; }
 /* маха-мантра: шестнадцать имён по порядку, каждое загорается в свой черёд */
 @keyframes mds-name { 0% { opacity: 0.66; color: var(--mds-gold-a); } 2% { opacity: 1; color: rgb(255, 255, 255); text-shadow: 0 0 18px rgba(255, 214, 120, 0.95); } 7% { opacity: 1; color: rgb(255, 246, 220); text-shadow: 0 0 10px rgba(255, 214, 120, 0.6); } 13% { opacity: 0.66; color: var(--mds-gold-a); text-shadow: none; } }

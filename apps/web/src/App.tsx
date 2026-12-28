@@ -52,6 +52,7 @@ import { api } from "./api";
 import { useCartCount } from "./shop/cart";
 import { getDhama } from "./dhama/dhamas";
 import { ROUTES, url, canonicalPath, ROOTS } from "./routes";
+import { homePath, readLang } from "./dhama/lang";
 import { HUB_TOP } from "./ui/HubHeader";
 import { ErrorBoundary } from "./ui/ErrorBoundary";
 
@@ -1204,7 +1205,7 @@ export default function App() {
 const RESERVED: readonly string[] = [
   ...ROOTS,
   // служебные, не разделы
-  "kirtan", "book", "bhajan", "read", "admin", "downloader", "stories-tool",
+  "en", "kirtan", "book", "bhajan", "read", "admin", "downloader", "stories-tool",
   "entity", "person", "note", "center", "centers", "passport", "dhana", "acharya",
   "prasadam", "donate", "share",
 ];
@@ -1244,7 +1245,7 @@ const RESERVED: readonly string[] = [
      * а роутер — от корня (искал личность и не находил). Экран пуст, «назад» —
      * и молитва открывалась. Адрес состояния строит ТОТ ЖЕ словарь, что читает
      * роутер (ЗКН-Н041), и он всегда абсолютный. */
-    if (openCover) return ROUTES.home();
+    if (openCover) return homePath();
     if (openBhajan) return ROUTES.bhajan(openBhajan);
     if (openKirtanArtist) return "/kirtans/" + openKirtanArtist;
     if (openFavorites) return "/favorites";
@@ -1325,6 +1326,7 @@ const RESERVED: readonly string[] = [
   function applyPath(path: string) {
     fromPop.current = true;
     const clean = (path || "/").replace(/\/+$/, "") || "/";
+    readLang();   // язык презентации читается с адреса: /en — английская
     if (clean === "/donate") { setDonate(true); return; }   // оверлей доната — подложку не трогаем
     setDonate(false);
     setOpenCover(false);
@@ -1344,7 +1346,7 @@ const RESERVED: readonly string[] = [
       if (base) setTab(base);
     }
 
-    if (clean === "/") { setTab(HOME_TAB); setOpenCover(true); return; }
+    if (clean === ROUTES.home() || clean === ROUTES.homeEn()) { setTab(HOME_TAB); setOpenCover(true); return; }
     // ЗКН-Н005: разделы Садханы — свои адреса (Практика / Календарь / Кабинет)
     /* ЗКН-Н023 — САДХАНА: каждый инструмент в КОРНЕ (схема основателя).
      *   /sadhana /japa /story /verse /promise /progress /darshan /calendar /ekadashi /id */

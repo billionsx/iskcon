@@ -12,7 +12,7 @@
 import { clock, liteFallback, ratioOf, setDims, sharp } from "./lite";
 import { say } from "./dasa";
 import { canon as clean, hotIn, own, paras, typo } from "./canon";
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import "./show.css";
 import { PlayGlyph, type Guest } from "./DhamaGuests";
 import { FilmViewer, type Frame } from "./FilmViewer";
@@ -20,6 +20,7 @@ import { SCRIPTURE_VOICE } from "../ui/voice";
 import { GlobeCanvas, Loop, Menu, Pin, River, WaveCanvas, calm, entry, progress, step as at } from "./stage";
 import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName } from "./galleries";
 import { Vision, type VisionFx, type VisionPart } from "./visions";
+import { english, setLang, t, tr, useLang } from "./lang";
 import { warmFlora } from "./flora";
 import { BhaktiPath } from "./path";
 
@@ -102,7 +103,7 @@ interface Extras {
 
 const isPath = (s: string | null) => !!s && (s.match(/→/g) || []).length >= 4 && s.length < 160;
 /** Слова писаний и ачарьев — всегда в кавычках: часть цитат пришла без них. */
-const quoted = (s: string) => (/^[«„]/.test(s) ? s : `«${s.replace(/\.$/, "")}».`);
+const quoted = (s: string) => (!/[А-Яа-яЁё]/.test(s) ? `“${s.replace(/[“”]|\.$/g, "")}.”` : /^[«„]/.test(s) ? s : `«${s.replace(/\.$/, "")}».`);
 
 /** Блоки страницы → сцены. Первый кадр и вводка уходят в героя. */
 function build(blocks: Block[]) {
@@ -292,8 +293,8 @@ function Film({ id }: { id: string }) {
   return (
     <div className="mds-film mds-reveal">
       {on
-        ? <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1`} title="Видео" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
-        : <button type="button" aria-label="Смотреть видео" onClick={() => setOn(true)}>
+        ? <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1`} title={t("Видео")} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+        : <button type="button" aria-label={t("Смотреть видео")} onClick={() => setOn(true)}>
             <img src={`https://i.ytimg.com/vi/${id}/${small ? "hqdefault" : "maxresdefault"}.jpg`} alt="" loading="lazy" decoding="async"
               onLoad={(e) => { if (!small && e.currentTarget.naturalWidth <= 120) setSmall(true); }} onError={() => setSmall(true)} />
             <PlayMark />
@@ -307,7 +308,7 @@ const PlayMark = () => <span className="mds-film-play"><svg width="26" height="2
 /** Беспрецедентная волна: одна фраза даса, разложенная по трём ачарьям; у каждого — его снимок целиком и полное имя. */
 function Wave({ s, onOpen }: { s: Extract<Scene, { t: "wave" }>; onOpen?: (id: string) => void }) {
   return (
-    <Pin len={5.4} steps={s.steps.length + 1} className="mds-wave" label={typo(own(s.eyebrow))} chapter="Беспрецедентная волна">
+    <Pin len={5.4} steps={s.steps.length + 1} className="mds-wave" label={typo(own(s.eyebrow))} chapter={t("Беспрецедентная волна")}>
       <WaveCanvas />
       <div className="mds-steps">
         <div {...at(0)}><div className="mds-eyebrow">{typo(own(s.eyebrow))}</div><p className="mds-wave-intro">{typo(own(s.intro))}</p></div>
@@ -336,10 +337,10 @@ function Prophecy({ s }: { s: Extract<Scene, { t: "prophecy" }> }) {
       <Pin len={3} className="mds-earth">
         <GlobeCanvas />
         <figure>
-          <p lang="bn-Cyrl" style={VERSE}>{s.translit.split("\n").map((x, k) => <span key={k}>{x}</span>)}</p>
+          <p lang={english() ? "bn-Latn" : "bn-Cyrl"} style={VERSE}>{s.translit.split("\n").map((x, k) => <span key={k}>{x}</span>)}</p>
           <blockquote className="mds-gold">{typo(quoted(s.verse))}</blockquote>
           <Sign text={s.source} />
-          <small>Огни на карте — города, где есть храмы и центры ИСККОН</small>
+          <small>{typo("Огни на карте — города, где есть храмы и центры ИСККОН")}</small>
         </figure>
       </Pin>
       <section className="mds-scene"><div className="mds-col" style={{ maxWidth: 1024 }}>
@@ -352,7 +353,7 @@ function Prophecy({ s }: { s: Extract<Scene, { t: "prophecy" }> }) {
 
 /** Двое соединяются в Одного: стих идёт по предложениям, а два света сходятся в золотой. */
 function Union({ text, sign }: { text: string; sign: string | null }) {
-  const parts = (text.match(/[^.!?]+[.!?]+/g) ?? [text]).map((x) => x.trim());
+  const parts = (text.match(/[^.!?]+(?:[.!?]+[»“”’]*)+/g) ?? [text]).map((x) => x.trim());
   return (
     <Pin len={3} steps={parts.length} className="mds-union">
       <div className="mds-lights" aria-hidden><i /><i /><b /></div>
@@ -370,7 +371,7 @@ function Clip({ s }: { s: Extract<Scene, { t: "clip" }> }) {
   const title = typo(own(s.title));
   return (
     <div className="mds-clip">
-      <button type="button" className="mds-clip-pic mds-reveal" aria-label={`Смотреть видео: ${title}`} onClick={() => setOpen(true)} style={vars({ "--ar": ratioOf(s.poster, 9 / 16) })}>
+      <button type="button" className="mds-clip-pic mds-reveal" aria-label={`${t("Смотреть видео")}: ${title}`} onClick={() => setOpen(true)} style={vars({ "--ar": ratioOf(s.poster, 9 / 16) })}>
         <Pic src={s.poster} sizes="(min-width: 760px) 420px, 100vw" /><Loop src={s.src} /><PlayMark />
       </button>
       <div className="mds-clip-say mds-reveal" style={vars({ "--d": "120ms" })}>
@@ -387,13 +388,13 @@ function Clip({ s }: { s: Extract<Scene, { t: "clip" }> }) {
 /** Даршаны Дхамы по местам: место, время и строка из поста того дня. */
 function Road({ s }: { s: Extract<Scene, { t: "road" }> }) {
   const [open, setOpen] = useState<number | null>(null);
-  const frames: Frame[] = s.stops.map((x) => ({ kind: x.kind, src: x.src, poster: x.poster, title: `${x.place}, ${x.when.toLocaleLowerCase("ru")}`, sub: typo(own(x.text)) }));
+  const frames: Frame[] = s.stops.map((x) => ({ kind: x.kind, src: x.src, poster: x.poster, title: `${x.place}, ${english() ? x.when : x.when.toLocaleLowerCase("ru")}`, sub: typo(own(x.text)) }));
   return (
     <div className="mds-guests">
       <h2 className="mds-headline mds-reveal">{say(typo(s.title))}</h2>
       <ul className="mds-road">{s.stops.map((x, k) => (
         <li key={k} className="mds-reveal" style={vars({ "--d": `${k * 120}ms` })}>
-          <button type="button" aria-label={`${x.kind === "video" ? "Смотреть" : "Открыть фото"}: ${x.place}, ${x.when}`} onClick={() => setOpen(k)} style={vars({ "--ar": ratioOf(x.poster ?? x.src, 9 / 16) })}>
+          <button type="button" aria-label={`${english() ? (x.kind === "video" ? "Watch" : "Open photo") : x.kind === "video" ? "Смотреть" : "Открыть фото"}: ${x.place}, ${x.when}`} onClick={() => setOpen(k)} style={vars({ "--ar": ratioOf(x.poster ?? x.src, 9 / 16) })}>
             <Pic src={x.poster ?? x.src} sizes="(min-width: 760px) 33vw, 100vw" />
             {x.kind === "video" && <Loop src={x.src} />}
             {x.kind === "video" && <span className="mds-tile-time"><PlayGlyph />{clock(x.dur)}</span>}
@@ -437,16 +438,17 @@ function RosterList({ g, onOpen }: { g: RosterGroup; onOpen?: (id: string) => vo
             : <span>{typo(it.name)}</span>}</li>
         ))}
       </ul>
-      {!all && <button type="button" className="mds-more mds-more-quiet" onClick={() => setAll(true)}>Показать все {g.items.length}</button>}
+      {!all && <button type="button" className="mds-more mds-more-quiet" onClick={() => setAll(true)}>{english() ? "Show all" : "Показать все"} {g.items.length}</button>}
     </div>
   );
 }
 /** Главы в меню: те же заголовки, только длинные укорочены до сути. */
 const CHAPTER: Record<string, string> = { "Спутники Гауранги Махапрабху вновь проявляются в этом мире": "Спутники Гауранги Махапрабху", "История проявления Махабхава Дхамы": "История проявления", "С 2017 года проявлено более 150 Личностей": "Личности Махабхава Дхамы" };
+const chapterOf = (title: string): string => { if (!english()) return CHAPTER[title] ?? title; const x = Object.keys(CHAPTER).find((k) => t(k) === title); return x ? t(CHAPTER[x]) : title; };
 /** Только те, кто уже в Махабхава Дхаме: остальные отметки владельца — его личная часть и на сайт не попадают (28.12.2026). */
 function Roster({ groups, onOpen }: { groups: RosterGroup[]; onOpen?: (id: string) => void }) {
-  return <div className="mds-roster"><section className="mds-roster-part" aria-label="В Махабхава Дхаме">
-    <div className="mds-roster-status mds-reveal"><h3>В Махабхава Дхаме</h3><b className="mds-gold">{groups.reduce((n, g) => n + g.items.length, 0)}</b></div>
+  return <div className="mds-roster"><section className="mds-roster-part" aria-label={t("В Махабхава Дхаме")}>
+    <div className="mds-roster-status mds-reveal"><h3>{typo("В Махабхава Дхаме")}</h3><b className="mds-gold">{groups.reduce((n, g) => n + g.items.length, 0)}</b></div>
     {groups.map((g, gi) => <RosterList key={gi} g={g} onOpen={onOpen} />)}
   </section></div>;
 }
@@ -454,9 +456,11 @@ function Roster({ groups, onOpen }: { groups: RosterGroup[]; onOpen?: (id: strin
 /** Источник: книга — крупно, место в ней — золотом, чей перевод или комментарий — тихой строкой.
  *  Слово оригинала и его значение — не источник: у них своя плашка между цитатой и ссылкой. */
 function Sign({ text, gloss }: { text: string; gloss?: Proof["gloss"] }) {
+  /* английская ссылка в словаре уже разобрана: «кто или книга|место|~примечание», источники разделены двойной чертой */
+  if (english()) return <figcaption className="mds-src">{t(text).split("||").map((x, i) => { const q = x.split("|"), by = q.filter((y) => y[0] === "~"), [first, ...rest] = q.filter((y) => y[0] !== "~"); return <span key={i}><cite>{say(typo(first))}</cite>{rest.length > 0 && <i>{typo(rest.reduce((a, y) => a + (/^\d/.test(y) ? "\u00a0" : ", ") + y))}</i>}{by.map((y, k) => <small key={k}>{typo(y.slice(1))}</small>)}</span>; })}</figcaption>;
   return (
     <>
-      {gloss && <dl className="mds-gloss"><dt lang="bn-Cyrl">{typo(gloss.term)}</dt><dd>{typo(gloss.mean)}</dd></dl>}
+      {gloss && <dl className="mds-gloss"><dt lang={english() ? "bn-Latn" : "bn-Cyrl"}>{typo(gloss.term)}</dt><dd>{typo(gloss.mean)}</dd></dl>}
       <figcaption className="mds-src">{text.replace(/ · (?=«)/g, ", ").split(/\s+·\s+/).map((x, i) => {
         if (/^(?:перевод|наш перевод|комментарий|объяснение)/i.test(x)) return <small key={i}>{typo(x.slice(0, 1).toLocaleUpperCase("ru") + x.slice(1))}</small>;
         const [y, by] = x.split(/,? (?=(?:комментарий|объяснение) )/); const m = y.match(/^(«[^»]+»|[^,«]+?)(?:,? (?=«)|, )([\s\S]+)$/);
@@ -525,8 +529,8 @@ function Essay({ title, byline, text, link }: { title: string | null; byline: st
       {title && <h3>{title}</h3>}
       <div style={{ marginTop: "1.4em" }}>{(open ? text : text.slice(0, 2)).map((p, i) => <p key={i} className="mds-text">{typo(p)}</p>)}</div>
       <div className="mds-essay-foot">
-        {text.length > 2 && <button type="button" className="mds-more" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "Свернуть" : "Читать полностью"}</button>}
-        {link && <a className="mds-link" href={link} target="_blank" rel="noopener noreferrer">Оригинал статьи<Chevron dir="right" /></a>}
+        {text.length > 2 && <button type="button" className="mds-more" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? t("Свернуть") : t("Читать полностью")}</button>}
+        {link && <a className="mds-link" href={link} target="_blank" rel="noopener noreferrer">{t("Оригинал статьи")}<Chevron dir="right" /></a>}
       </div>
     </article>
   );
@@ -543,7 +547,20 @@ const Hero = ({ wide, tall, side }: { wide: string; tall: string; side: boolean 
 
 export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: Block[]; onBack: () => void; cover?: boolean; onOpen?: (id: string) => void }) {
   const root = useRef<HTMLDivElement>(null);
-  const { scenes, hero, lead, extras } = useMemo(() => build(blocks), [blocks]);
+  const lang = useLang(); const { scenes, hero, lead, extras } = useMemo(() => tr(build(blocks)), [blocks, lang]);
+  /* язык меняется на том же месте страницы: запоминаем сцену под глазами и долю её высоты, после смены слов возвращаемся туда же */
+  const seat = useRef<{ i: number; f: number } | null>(null);
+  const swap = () => {
+    const el = root.current, all = [...(el?.querySelector(".mds-main")?.children ?? [])]; const i = all.findIndex((n) => n.getBoundingClientRect().bottom > 80);
+    if (el && el.scrollTop > el.clientHeight * 0.6 && i >= 0) { const r = all[i].getBoundingClientRect(); seat.current = { i, f: (80 - r.top) / Math.max(1, r.height) }; } else seat.current = null;
+    setLang(english() ? "ru" : "en");
+  };
+  useLayoutEffect(() => {
+    document.documentElement.lang = lang === "en" ? "en" : "ru"; const el = root.current, at = seat.current; if (!el || !at || lang === "wait") return; seat.current = null;
+    const land = () => { const n = el.querySelector(".mds-main")?.children[at.i]; if (!n) return; const r = n.getBoundingClientRect(); el.scrollTop += r.top + r.height * at.f - 80; };
+    land(); requestAnimationFrame(land); const late = setTimeout(land, 250); return () => clearTimeout(late);
+  }, [lang]);
+  useEffect(() => () => { document.documentElement.lang = "ru"; }, []);
 
   useEffect(() => {
     const flora = window.setTimeout(warmFlora, 2500);   // листва приходит заранее, но не раньше первого экрана
@@ -598,8 +615,8 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
   let afterChapter = false; let numsShown = scenes.some((s) => s.t === "nums");
   const nums = (key: string) => (
     <section key={key} className="mds-scene"><div className="mds-nums">
-      <div className="mds-num mds-reveal"><b className="mds-gold">150+</b><span>Личностей в Махабхава Дхаме</span></div>
-      <div className="mds-num mds-reveal"><b className="mds-gold">2010</b><span>Год, когда всё началось</span></div>
+      <div className="mds-num mds-reveal"><b className="mds-gold">150+</b><span>{typo("Личностей в Махабхава Дхаме")}</span></div>
+      <div className="mds-num mds-reveal"><b className="mds-gold">2010</b><span>{typo("Год, когда всё началось")}</span></div>
       {/* слово основателя 26.12.2026: встречи не считаются — их знак «бесконечность» */}
       <div className="mds-num mds-reveal"><b className="mds-gold">∞</b><span>{typo("Встреч с гостями Махабхава Дхамы")}</span></div>
     </div></section>
@@ -616,7 +633,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         if (s.steps.length > 9) out.push(<BhaktiPath key={i} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />);
         else out.push(
           <section key={i} className="mds-scene"><div className="mds-col" style={{ maxWidth: 1024 }}>
-            <div className="mds-eyebrow mds-reveal">Путь</div>
+            <div className="mds-eyebrow mds-reveal">{t("Путь")}</div>
             <ol className="mds-path" data-p style={vars({ "--n": s.steps.length })}>
               {s.steps.map((x, k) => <li key={k} className={k === s.steps.length - 1 ? "fin mds-gold" : undefined} style={vars({ "--i": k })}>{x}</li>)}
             </ol>
@@ -629,7 +646,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
       case "nums": out.push(nums(`${i}n`)); break;
       case "verses": out.push(<Proofs key={i} items={s.items} center={false} narrow={false} free icons={extras.icons} />); break;
       case "chapter":
-        out.push(<section key={i} className="mds-scene" data-ch={typo(CHAPTER[s.title] ?? s.title)}><div className="mds-col" style={{ maxWidth: 1024 }}>
+        out.push(<section key={i} className="mds-scene" data-ch={typo(chapterOf(s.title))}><div className="mds-col" style={{ maxWidth: 1024 }}>
           <h2 className={"mds-headline mds-reveal" + (s.title.length > 60 ? " long" : "")}>{say(typo(s.title))}</h2>
           {s.lead && <Lead text={s.lead} />}
         </div></section>);
@@ -647,7 +664,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
       case "figure": out.push(<section key={i} className={cls} ><figure className={"mds-figure" + (ratioOf(s.src) > 1.2 ? " wide" : "")} data-p style={vars({ "--ar": ratioOf(s.src) })}><Pic src={s.src} alt={s.cap ?? ""} sizes="(min-width: 760px) 90vw, 100vw" />{s.cap && <figcaption>{typo(s.cap)}</figcaption>}</figure></section>); break;
       case "text": out.push(<section key={i} className={cls}><div className="mds-col mds-reveal">{s.paras.map((p, k) => <p key={k} className="mds-text">{say(typo(p))}</p>)}</div></section>); break;
       case "mile": out.push(<section key={i} className={cls}><div className="mds-col mds-mile mds-reveal" style={{ maxWidth: 1024 }}><b className="mds-gold">{s.year}</b>{(() => {
-        const m = s.text.match(/^([\s\S]{20,220}?[а-яёa-z0-9»)][.!?])\s+([\s\S]+)$/)   /* точка после «Е.С.» фразу не заканчивает */;
+        const m = s.text.match(/^([\s\S]{20,220}?[а-яёa-zāīūṛṣṇṅñṭḍśṁ0-9»”)][.!?])\s+([\s\S]+)$/)   /* точка после «Е.С.» фразу не заканчивает */;
         return m ? <div><p>{say(typo(m[1]))}</p><p className="mds-text">{say(typo(m[2]))}</p></div> : <p>{say(typo(s.text))}</p>;
       })()}</div></section>); break;
       case "quote":
@@ -663,9 +680,9 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
       case "chain": out.push(<Chain key={i} s={s} />); break;
       case "prophecy": out.push(<Prophecy key={i} s={s} />); break;
       case "clip": out.push(<section key={i} className="mds-scene"><Clip s={s} /></section>); break;
-      case "road": out.push(<section key={i} className="mds-scene" data-ch="Врадж и Маяпур"><Road s={s} /></section>); break;
+      case "road": out.push(<section key={i} className="mds-scene" data-ch={typo("Врадж и Маяпур")}><Road s={s} /></section>); break;
       case "essay": out.push(<section key={i} className="mds-scene"><Essay title={s.title} byline={s.byline} text={s.paras} link={s.link} /></section>); break;
-      case "guests": out.push(<section key={i} className="mds-scene" data-ch="Гости Махабхава Дхамы"><div className="mds-guests">
+      case "guests": out.push(<section key={i} className="mds-scene" data-ch={typo("Гости Махабхава Дхамы")}><div className="mds-guests">
         <h2 className="mds-headline mds-reveal">{typo("Гости Махабхава Дхамы")}</h2>
         {extras.visitors && (
           <div className="mds-visitors">
@@ -687,7 +704,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         <h2 className="mds-headline mds-reveal"><a href={INSTAGRAM + "mahabhava"} target="_blank" rel="noopener noreferrer">@mahabhava</a></h2>
         <FeedGrid items={s.feed.flatMap((x) => x.items)} />
       </div></section>); break;
-      case "chronicle": out.push(<section key={i} className="mds-scene mds-after" data-ch="Лента Махабхава Дхамы"><div className="mds-guests">
+      case "chronicle": out.push(<section key={i} className="mds-scene mds-after" data-ch={typo("Лента Махабхава Дхамы")}><div className="mds-guests">
         <h2 className="mds-headline mds-reveal">{typo("Лента Махабхава Дхамы")}</h2>
         <Stream items={s.months.flatMap((m) => m.items)} />
       </div></section>); break;
@@ -696,14 +713,14 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
   });
 
   return (
-    <div ref={root} className="mds">
+    <div ref={root} className="mds" lang={lang === "en" ? "en" : "ru"} aria-busy={lang === "wait" || undefined}>
       <div className="mds-progress" aria-hidden />
-      <Menu name={name} root={root} onBack={cover ? undefined : onBack} />
+      <Menu name={name} root={root} onBack={cover ? undefined : onBack} onLang={swap} />
       <section className="mds-hero" data-p="hero">
         <div className="mds-hero-pin">
           {hero && <Hero wide={extras.hero_tall ?? hero} tall={extras.hero_tall ?? HERO_TALL} side={!!extras.hero_tall} />}
           <div className="mds-hero-veil" aria-hidden />
-          <div className="mds-hero-copy">
+          <div className="mds-hero-copy" style={lang === "wait" ? { visibility: "hidden" } : undefined}>
             {extras.slogan ? <h1 className="mds-hero-logo"><img src="/mahabhava-dhama-logo-white.svg" width={1091} height={1080} alt={`ISKCON ${name}`} /></h1> : <h1>{name}</h1>}
             {extras.eyebrow && <div className="mds-eyebrow">{extras.eyebrow}</div>}
             {extras.slogan && <p className="mds-hero-slogan">{extras.slogan}</p>}
@@ -712,8 +729,8 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
           <div className="mds-cue" aria-hidden><Chevron dir="down" /></div>
         </div>
       </section>
-      <main className="mds-main">
-        {out}
+      <main className="mds-main" key={lang}>
+        {lang === "wait" ? null : out}
         <section className="mds-scene" aria-label="Instagram"><div className="mds-col" style={{ maxWidth: 1024 }}>
           {!scenes.some((s) => s.t === "instagram") && <div className="mds-eyebrow mds-reveal">Instagram</div>}
           <ul className="mds-links">{["mahabhava", "gaurangers", "billions.x"].map((x, k) => (

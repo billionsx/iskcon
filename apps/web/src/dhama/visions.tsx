@@ -10,6 +10,7 @@
  */
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { say } from "./dasa";
+import { english, t as word } from "./lang";
 import { LEAVES, plant, shoot, sprig } from "./flora";
 import { WORLDS, drawJourney, plate } from "./ascent";
 import diyaPlate from "./worlds/diya.webp"; import flameSheet from "./worlds/flame.webp";
@@ -141,7 +142,7 @@ const drawDrop: Draw = (g, w, h, p, t) => {
       g.globalAlpha = 0.62; g.drawImage(im, cx - z, y - z, z * 2, z * 2);
       if (level < y + z) { g.save(); g.beginPath(); g.moveTo(cx - z, y + z); for (let x = cx - z; x <= cx + z + 5; x += 5) g.lineTo(x, Math.max(y - z, edge(x))); g.lineTo(cx + z + 5, y + z); g.closePath(); g.clip(); g.globalAlpha = 1; g.drawImage(golden(src, im), cx - z, y - z, z * 2, z * 2); g.restore(); }
     }
-    g.globalAlpha = 0.78 + 0.22 * full; g.fillStyle = full > 0.5 ? "rgb(255,222,150)" : "rgb(208,212,224)"; g.textAlign = "left"; g.textBaseline = "middle"; g.font = `600 ${wide ? 21 : 16}px ${face()}`; g.fillText(["Высшие планеты", "Средние планеты", "Низшие планеты"][i], cx + r * 1.42, y);
+    g.globalAlpha = 0.78 + 0.22 * full; g.fillStyle = full > 0.5 ? "rgb(255,222,150)" : "rgb(208,212,224)"; g.textAlign = "left"; g.textBaseline = "middle"; g.font = `600 ${wide ? 21 : 16}px ${face()}`; g.fillText(word(["Высшие планеты", "Средние планеты", "Низшие планеты"][i]), cx + r * 1.42, y);
   });
   if (rise > 0 && rise < 1) { g.globalCompositeOperation = "lighter"; const wd = r * 4.2; for (let i = 0; i <= 44; i++) { const u = i / 44 - 0.5, x = cx + u * 2 * wd; light(g, x, edge(x), r * 0.13, 0.5 * Math.pow(Math.cos(u * Math.PI), 1.5) * (0.7 + 0.3 * Math.sin(t * 3 + i * 1.9))); } }
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
@@ -200,7 +201,7 @@ const ROWS = 58, COLS = 260;
 let sung: { key: string; on: Uint8Array; font: number; W: number; H: number; lines: string[] } | null = null;
 /** Где на струнах лежат буквы: слово рисуется один раз на свой холст и читается по клеткам. */
 function letters(W: number, two: boolean) {
-  const key = `${W | 0}${two}`; if (sung?.key === key) return sung; const lines = two ? ["Харе", "Кришна"] : ["Харе Кришна"]; const c = document.createElement("canvas"); const w = (c.width = 900); const g = c.getContext("2d", { willReadFrequently: true })!;
+  const en = english(), key = `${W | 0}${two}${en}`; if (sung?.key === key) return sung; const lines = en ? (two ? ["Hare", "Krishna"] : ["Hare Krishna"]) : two ? ["Харе", "Кришна"] : ["Харе Кришна"]; const c = document.createElement("canvas"); const w = (c.width = 900); const g = c.getContext("2d", { willReadFrequently: true })!;
   const face = (n: number) => `400 ${n}px Georgia, "Times New Roman", serif`; g.font = face(100); const font = (100 * w * 0.985) / Math.max(...lines.map((x) => g.measureText(x).width)); const h = (c.height = Math.round(font * (two ? 2.02 : 1.16)));
   g.font = face(font); g.textAlign = "center"; g.textBaseline = "middle"; lines.forEach((x, i) => g.fillText(x, w / 2, font * (0.57 + i * 0.95)));
   const on = new Uint8Array(ROWS * COLS); const d = g.getImageData(0, 0, w, h).data; for (let r = 0; r < ROWS; r++) for (let k = 0; k < COLS; k++) on[r * COLS + k] = d[((Math.floor(((r + 0.5) / ROWS) * h) * w + Math.floor(((k + 0.5) / COLS) * w)) << 2) + 3] > 120 ? 1 : 0;
@@ -473,7 +474,7 @@ const drawWaves: Draw = (g, w, h, p, t) => {
   }
   // свет под нитью — тело прежних волн
   const l0 = eye - (w / 2 + 40) / unit, l1 = eye + (w / 2 + 40) / unit, ls = G > 0.01 ? Math.min(l1, 7.5) : l1; const n = 120; g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; const under = g.createLinearGradient(0, base - rise * 0.7, 0, base + h * 0.16); under.addColorStop(0, "rgba(236,170,62,0.30)"); under.addColorStop(0.55, "rgba(150,84,20,0.13)"); under.addColorStop(1, "rgba(0,0,0,0)");
-  for (let layer = 0; layer < 3; layer++) { g.globalAlpha = (0.75 - layer * 0.18) * (1 - 0.5 * G); g.fillStyle = under; g.beginPath(); g.moveTo(X(l0), base + h * 0.2); for (let j = 0; j <= n; j++) { const x = l0 + ((ls - l0) * j) / n; g.lineTo(X(x), Math.max(Y(x), base - rise * 0.7) + layer * Math.max(unit * 0.1, 7) + Math.sin(x * 4 + t * (0.6 + layer * 0.2) + layer * 2) * unit * 0.022); } g.lineTo(X(ls), base + h * 0.2); g.closePath(); g.fill(); }
+  for (let layer = 0; layer < 3; layer++) { g.globalAlpha = (0.75 - layer * 0.18) * (1 - 0.5 * G); g.fillStyle = under; g.beginPath(); g.moveTo(X(l0), base + h * 0.2); for (let j = 0; j <= n; j++) { const x = l0 + ((ls - l0) * j) / n; g.lineTo(X(x), Math.max(Y(x), base - rise * 0.7) + layer * Math.max(unit * 0.1, 7) + Math.sin(x * 4 + t * (0.6 + layer * 0.2) + layer * 2) * unit * 0.022); } if (G > 0.01 && ls >= 7.5) { for (let j = 1; j <= 16; j++) { const f = (j / 16) * Math.PI / 2, x = xr - (xr - xl) * Math.cos(f); if (x > X(ls)) g.lineTo(x, Math.max(base - rise * 0.7, Cy + (base - Cy) * Math.sin(f))); } g.lineTo(xr, base + h * 0.2); }   /* под камнем свет кончается по лицу волны, а не отвесной чертой */ g.lineTo(X(ls), base + h * 0.2); g.closePath(); g.fill(); }
   const line = () => { for (let j = 0; j <= n; j++) { const x = l0 + ((ls - l0) * j) / n; if (j) g.lineTo(X(x), Y(x)); else g.moveTo(X(x), Y(x)); } };
   if (G > 0.01) {
     /* тело беспрецедентной волны: спина, завиток и лицо одной формой; свет идёт сквозь воду сверху */
@@ -508,14 +509,14 @@ const drawWaves: Draw = (g, w, h, p, t) => {
   const write = (name: string, x: number, y: number, f: number, a: number, color: string, al: CanvasTextAlign = "center") => { if (a < 0.02) return; const L = name.split("\n"); g.font = `600 ${f}px ${face()}`; g.textAlign = al; g.textBaseline = "alphabetic"; g.globalAlpha = a; g.lineJoin = "round"; g.strokeStyle = "rgba(0,0,0,0.75)"; g.lineWidth = 4; L.forEach((q, i) => g.strokeText(q, x, y - (L.length - 1 - i) * f * 1.24)); g.fillStyle = color; L.forEach((q, i) => g.fillText(q, x, y - (L.length - 1 - i) * f * 1.24)); g.globalAlpha = 1; };
   const px = wide ? 14 : 12, taken: number[][] = []; const crown = X(7.5), cw = Math.min(w, 620) * 0.08; if (G > 0.02) taken.push([crown - cw - (wide ? 130 : 104), cy - (wide ? 50 : 46), crown + cw, cy + 4]); { const sx = X(7), y = Y(7); if (lit(7) > 0.02) taken.push([sx - (wide ? 134 : 118), y - (wide ? 62 : 52), sx, y + 2]); }
   [...SEERS.keys()].sort((a, b) => Math.abs(SEERS[a][0] - eye) - Math.abs(SEERS[b][0] - eye)).forEach((j) => {   // ближние к взгляду имена встают первыми; если соседу не хватает места, он ждёт своей очереди
-    const [x, name] = SEERS[j], sx = X(x), y = Y(x); if (j === SEERS.length - 1) { write(name, crown - cw, y - (wide ? 6 : 14), wide ? 22 : 17, G * (1 - back) * smooth((G - 0.5) / 0.4), "rgb(255,232,178)", "right"); return; }
+    const [x, ru] = SEERS[j], name = word(ru), sx = X(x), y = Y(x); if (j === SEERS.length - 1) { write(name, crown - cw, y - (wide ? 6 : 14), wide ? 22 : 17, G * (1 - back) * smooth((G - 0.5) / 0.4), "rgb(255,232,178)", "right"); return; }
     if (j === SEERS.length - 2) { const a = lit(x) * smooth((sx - 116) / 20) * (1 - back); write(name, sx - (wide ? 16 : 13), y - (wide ? 4 : 2), px, a, "rgb(245,245,247)", "right"); return; }   // у крутого гребня имя стоит слева от камня
     if (j === SEERS.length - 3 && G > 0.02) { write(name, sx, y + px * 2.9 + (wide ? 8 : 6), px, lit(x) * smooth((sx - 62) / 20) * (1 - back), "rgb(245,245,247)"); return; }   // а у подножия гребня — под нитью
     const L = name.split("\n"); g.font = `600 ${px}px ${face()}`; const half = Math.max(...L.map((q) => g.measureText(q).width)) / 2, near = smooth((Math.min(sx, w - sx) - half - 4) / 26) * (1 - back) * lit(x) * smooth((h * 0.52 - y) / 14); if (near < 0.02) return; const tallness = L.length * px * 1.24; let hi = 24; const over = (d: number) => { for (let k = -6; k <= 6; k++) { const q = Y((sx + (half + 4) * (k / 6) - sx) / unit + x); if (Math.abs(k) > 1 && q < y - d + 12 && q > y - d - tallness - 4) return true; } return false; }; const hit = (d: number) => over(d) || taken.some((q) => sx - half - 6 < q[2] && sx + half + 6 > q[0] && y - d - tallness < q[3] && y - d + 5 > q[1]); while (hi < 96 && hit(hi)) hi += 12; if (hit(hi) || y - hi - tallness < 58) return; taken.push([sx - half, y - hi - tallness, sx + half, y - hi + 5]);
     g.globalAlpha = near * 0.5; g.fillStyle = "rgb(255,214,140)"; g.fillRect(sx - 0.5, y - hi + 6, 1, Math.max(0, hi - 16)); write(name, sx, y - hi, px, near, "rgb(245,245,247)");
   });
-  if (back > 0.02) { TIDES.forEach(([x, name], j) => write(name, clamp(X(x), 44, w - (wide ? 90 : 62)), j === 3 ? cy - Math.min(w, 620) * 0.09 : Y(x) - 22, wide ? 15 : 12, back, j === 3 ? "rgb(255,226,160)" : "rgb(245,245,247)")); }
-  if (G > 0.3) { const a = smooth((G - 0.3) / 0.5), from = Math.min(Math.max(xr, gx + gw * 0.4), w * 0.94); g.globalCompositeOperation = "lighter"; for (let j = 0; j < 4; j++) { const f = (t * 0.12 + j / 4) % 1; light(g, from + (w + 20 - from) * f, base + Math.sin(t * 0.5 + (from + (w + 20 - from) * f) * 0.03) * 2, 8 * (0.7 + 0.3 * f), a * Math.min(1, f * 6)); } g.globalCompositeOperation = "source-over"; write("и дальше", w - (wide ? 40 : 14), base - 16, wide ? 15 : 13, a, "rgb(255,214,140)", "right"); }
+  if (back > 0.02) { TIDES.forEach(([x, name], j) => write(word(name), clamp(X(x), 44, w - (wide ? 90 : 62)), j === 3 ? cy - Math.min(w, 620) * 0.09 : Y(x) - 22, wide ? 15 : 12, back, j === 3 ? "rgb(255,226,160)" : "rgb(245,245,247)")); }
+  if (G > 0.3) { const a = smooth((G - 0.3) / 0.5), from = Math.min(Math.max(xr, gx + gw * 0.4), w * 0.94); g.globalCompositeOperation = "lighter"; for (let j = 0; j < 4; j++) { const f = (t * 0.12 + j / 4) % 1; light(g, from + (w + 20 - from) * f, base + Math.sin(t * 0.5 + (from + (w + 20 - from) * f) * 0.03) * 2, 8 * (0.7 + 0.3 * f), a * Math.min(1, f * 6)); } g.globalCompositeOperation = "source-over"; write(word("и дальше"), w - (wide ? 40 : 14), base - 16, wide ? 15 : 13, a, "rgb(255,214,140)", "right"); }
   g.globalAlpha = 1;
 };
 
@@ -641,10 +642,13 @@ const FOOT: Partial<Record<keyof typeof SCENES, [number, number]>> = { vines: [0
 export type VisionFx = keyof typeof SCENES;
 export interface VisionPart { text: string; sign?: string | null; own?: boolean; key?: string; note?: string; name?: string; eyebrow?: string; img?: string; ar?: [number, number]; alt?: string; who?: { name: string; sign: string; img?: string } }   // name — имя места или мира над словами, who — кто там живёт
 
+/** Английская ссылка разбита чертами на книгу, место и примечание; в одной строке остаются книга и место. */
+const flat = (s: string) => s.split("|").filter((x) => !/^~/.test(x)).join(", ");
+
 /** Сцена: одна мысль на шаг. Одинокий стих стоит целиком, а свет идёт по его предложениям: текст не прыгает. */
 export function Vision({ fx, parts, legend, chapter, source, lit }: { fx: VisionFx; parts: VisionPart[]; legend?: string; chapter?: string; source: (sign: string) => ReactNode; lit: (text: string, key?: string) => ReactNode }) {
   const only = parts.length === 1 ? parts[0] : null;
-  const lines = only ? (only.text.match(/[^.!?]+(?:[.!?]+[»“]*)+/g) ?? [only.text]).map((x) => x.trim()) : null;
+  const lines = only ? (only.text.match(/[^.!?]+(?:[.!?]+[»“”’]*)+/g) ?? [only.text]).map((x) => x.trim()) : null;
   const n = lines ? lines.length : parts.length; const fig = useRef<HTMLElement>(null); const foot = FOOT[fx] ?? [0.6, 0.6];
   useEffect(() => {   // --room — от верха экрана до первой строки: столько места у рисунка
     const f = fig.current, st = f?.closest<HTMLElement>(".mds-stage"); if (!f || !st || typeof ResizeObserver === "undefined") return;
@@ -662,7 +666,7 @@ export function Vision({ fx, parts, legend, chapter, source, lit }: { fx: Vision
                 {x.eyebrow && <h2 className="mds-eyebrow">{typo(x.eyebrow)}</h2>}{x.name && <h3>{typo(x.name)}</h3>}
                 <blockquote className={x.own ? "own" : x.text.length > 260 ? "long" : undefined} style={x.own ? undefined : { ...SCRIPTURE_VOICE, hyphens: "manual" }}>{lit(typo(x.text), hotIn(typo(x.text), x.key))}</blockquote>
                 {x.sign && (x.own ? <div className="mds-by">{say(x.sign)}</div> : source(x.sign))}
-                {x.who && <div className="mds-dwell">{x.who.img && <img src={x.who.img} alt="" loading="lazy" decoding="async" />}<p><small>{typo("Кто здесь обитает")}</small><b>{typo(x.who.name)}</b><cite>{typo(x.who.sign)}</cite></p></div>}
+                {x.who && <div className="mds-dwell">{x.who.img && <img src={x.who.img} alt="" loading="lazy" decoding="async" />}<p><small>{typo("Кто здесь обитает")}</small><b>{typo(x.who.name)}</b><cite>{typo(flat(x.who.sign))}</cite></p></div>}
                 {x.note && <p className="mds-vision-note">{typo(x.note)}</p>}
               </div>
             ))}

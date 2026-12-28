@@ -542,7 +542,7 @@ function esc(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-interface OG { title: string; description: string; image: string; url: string; }
+interface OG { title: string; description: string; image: string; url: string; locale?: string; }
 
 /** Превью разделов: первый сегмент адреса → имя раздела и одна строка о нём.
  *  Адреса берутся из реестра ROUTES, а не строками (ЗКН-Н020). */
@@ -626,6 +626,16 @@ function ogFor(url: URL): OG {
       url: pageUrl,
     };
   }
+  // Она же по-английски: /en
+  if (segs.length === 1 && segs[0] === "en") {
+    return {
+      title: "Mahābhāva Dhāma",
+      description: "A small traveling temple where two oceans of divine love meet: the pastimes of Rādhā and Kṛṣṇa and the pastimes of Gaurāṅga Mahāprabhu.",
+      image: origin + "/media/site/9f5feb0637d2f6c112c6.png",
+      url: pageUrl,
+      locale: "en_US",
+    };
+  }
   const sec = segs[0] ? OG_SECTIONS["/" + segs[0]] : undefined;
   return {
     title: sec ? `${sec[0]}. ${OG_BRAND}` : OG_BRAND,
@@ -639,7 +649,7 @@ function ogTagsHtml(o: OG): string {
   return [
     `<meta property="og:type" content="website">`,
     `<meta property="og:site_name" content="Mahābhāva Dhāma">`,
-    `<meta property="og:locale" content="ru_RU">`,
+    `<meta property="og:locale" content="${o.locale ?? "ru_RU"}">`,
     `<meta property="og:title" content="${esc(o.title)}">`,
     `<meta property="og:description" content="${esc(o.description)}">`,
     `<meta property="og:url" content="${esc(o.url)}">`,
@@ -3888,6 +3898,7 @@ export default {
     if (ct.includes("text/html")) {
       const og = await ogForEntity(url, env, ogFor(url));
       const transformed = new HTMLRewriter()
+        .on("html", { element(el: Element) { if (og.locale === "en_US") el.setAttribute("lang", "en"); } })
         .on("title", new TitleRewriter(og.title))
         .on("head", new HeadInjector(ogTagsHtml(og)))
         .transform(res);

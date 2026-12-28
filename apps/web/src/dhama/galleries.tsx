@@ -7,6 +7,7 @@
  * Второе правило — слово владельца 28.12.2026: «Галерея, когда я не могу пролистать вниз, пока не пролистаю
  * все фото — глупость». Ни одна галерея не держит страницу: вбок листает палец, вниз — всегда страница.
  */
+import { english, t } from "./lang";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type TouchEvent } from "react";
 import { FilmViewer, type Frame } from "./FilmViewer";
 import { AudioShowcaseCard } from "../AudioShowcaseCard";
@@ -43,9 +44,9 @@ function Swipe({ kind, n, children }: { kind: string; n: number; children: React
     <div className={`mds-swipe is-${kind} mds-reveal`}>
       <div ref={ref} className="mds-swipe-track" onScroll={on}>{children}</div>
       {n > 1 && <div className="mds-swipe-bar">
-        <button type="button" className="mds-arrow" aria-label="Предыдущее фото" disabled={at === 0} onClick={() => go(at - 1)}><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+        <button type="button" className="mds-arrow" aria-label={t("Предыдущее фото")} disabled={at === 0} onClick={() => go(at - 1)}><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /></svg></button>
         <span className="mds-dots" aria-hidden>{Array.from({ length: n }, (_, k) => <i key={k} className={k === at ? "on" : undefined} />)}</span>
-        <button type="button" className="mds-arrow" aria-label="Следующее фото" disabled={at >= n - 1} onClick={() => go(at + 1)}><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+        <button type="button" className="mds-arrow" aria-label={t("Следующее фото")} disabled={at >= n - 1} onClick={() => go(at + 1)}><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /></svg></button>
       </div>}
     </div>
   );
@@ -115,7 +116,7 @@ function Showcase({ s, tap, n }: Look) {
       <div className="mds-show-main" style={vars({ "--ar": ratioOf(s.images[at]) })} onTouchStart={(e: TouchEvent) => { x0.current = e.touches[0].clientX; }} onTouchEnd={(e: TouchEvent) => { const d = e.changedTouches[0].clientX - x0.current; if (Math.abs(d) > 44) go(at + (d < 0 ? 1 : -1)); }}>
         {s.images.map((_, k) => <div key={k} className={k === at ? "on" : undefined} aria-hidden={k !== at}>{tap(k, undefined, undefined, "(min-width: 760px) 60vw, 100vw")}</div>)}
       </div>
-      <div ref={row} className="mds-show-row">{s.images.map((src, k) => <button key={k} type="button" style={vars({ "--ar": ratioOf(src) })} aria-label={`Показать фото ${k + 1}`} aria-pressed={k === at} onClick={() => go(k)}><Pic src={src} sizes="96px" /></button>)}</div>
+      <div ref={row} className="mds-show-row">{s.images.map((src, k) => <button key={k} type="button" style={vars({ "--ar": ratioOf(src) })} aria-label={english() ? `Show photo ${k + 1}` : `Показать фото ${k + 1}`} aria-pressed={k === at} onClick={() => go(k)}><Pic src={src} sizes="96px" /></button>)}</div>
     </div>
   );
 }
@@ -171,7 +172,7 @@ export function Gallery({ look, ...s }: Shots & { look: LookName }) {
   const [open, setOpen] = useState<number | null>(null);
   const n = s.images.length; const V = LOOKS[look] ?? Ribbon;
   const tap: Tap = (i, cls, style, sizes) => (
-    <button key={i} type="button" className={"mds-pic" + (cls ? ` ${cls}` : "")} style={style} aria-label={s.caps[i] ? `Открыть фото: ${s.caps[i]}` : `Открыть фото ${i + 1} из ${n}`} onClick={() => setOpen(i)}>
+    <button key={i} type="button" className={"mds-pic" + (cls ? ` ${cls}` : "")} style={style} aria-label={english() ? (s.caps[i] ? `Open photo: ${s.caps[i]}` : `Open photo ${i + 1} of ${n}`) : s.caps[i] ? `Открыть фото: ${s.caps[i]}` : `Открыть фото ${i + 1} из ${n}`} onClick={() => setOpen(i)}>
       <Pic src={s.images[i]} sizes={sizes} alt={s.caps[i] ?? ""} />
     </button>
   );
@@ -208,16 +209,16 @@ export function GuestCards({ guests }: { guests: Guest[] }) {
         const it = seen(g); const first = it.find((x) => x.poster || x.kind === "image") ?? it[0]; const pic = first.kind === "image" ? first.src : first.poster; const v = it.filter((x) => x.kind === "video").length; const f = it.length - v;
         return (
           <li key={k} className="mds-reveal" style={vars({ "--d": `${(k % 2) * 90}ms` })}>
-            <button type="button" aria-label={`Открыть: ${own(g.who)}, ${g.when}`} onClick={() => setOpen(k)}>
+            <button type="button" aria-label={`${english() ? "Open" : "Открыть"}: ${own(g.who)}, ${g.when}`} onClick={() => setOpen(k)}>
               {pic && <Pic src={pic} sizes="(min-width: 760px) 32vw, 48vw" />}
-              <span className="mds-tile-time"><PlayGlyph />{it.length === 1 ? clock(first.dur) ?? "Видео" : many(v, "видео", "видео", "видео") + (f ? `, ${f} фото` : "")}</span>
+              <span className="mds-tile-time"><PlayGlyph />{it.length === 1 ? clock(first.dur) ?? t("Видео") : english() ? `${v} video${v === 1 ? "" : "s"}${f ? `, ${f} photo${f === 1 ? "" : "s"}` : ""}` : many(v, "видео", "видео", "видео") + (f ? `, ${f} фото` : "")}</span>
             </button>
             <h3>{typo(own(g.who))}</h3>
             <p>{typo(g.when)}</p>
           </li>
         );
       })}</ul>)}</div>
-      {sound.length > 0 && <div className="mds-kirtans"><h3 className="mds-eyebrow mds-reveal">Записи киртанов</h3>{sound.map(({ g, x }) => (
+      {sound.length > 0 && <div className="mds-kirtans"><h3 className="mds-eyebrow mds-reveal">{t("Записи киртанов")}</h3>{sound.map(({ g, x }) => (
         <div key={x.src} className="mds-reveal"><h4>{typo(own(g.who))}</h4><p>{typo(g.when)}</p><AudioShowcaseCard bare src={fast(x.src)} title={own(g.who)} durationHint={clock(x.dur) ?? undefined} favKey={`content-audio:${x.src}`} /></div>
       ))}</div>}
       {open !== null && <FilmViewer frames={frames} start={0} onClose={() => setOpen(null)} />}
@@ -229,13 +230,13 @@ export function GuestCards({ guests }: { guests: Guest[] }) {
 const FEED = 12;
 export function FeedGrid({ items }: { items: GuestItem[] }) {
   const [open, setOpen] = useState<number | null>(null); const [n, setN] = useState(FEED);
-  const frames: Frame[] = items.map((x) => ({ kind: x.kind === "video" ? "video" : "image", src: x.src, poster: x.poster, title: typo(own(x.cap)) || "Махабхава Дхама", sub: "@mahabhava" }));
+  const frames: Frame[] = items.map((x) => ({ kind: x.kind === "video" ? "video" : "image", src: x.src, poster: x.poster, title: typo(own(x.cap)) || t("Махабхава Дхама"), sub: "@mahabhava" }));
   return (
     <>
       <ul className="mds-insta">{items.slice(0, n).map((x, k) => { const pic = x.kind === "image" ? x.src : x.poster; return (
-        <li key={x.src}><button type="button" aria-label={`${x.kind === "video" ? "Смотреть" : "Открыть фото"}: ${own(x.cap) || "Махабхава Дхама"}`} onClick={() => setOpen(k)}>{pic && <Pic src={pic} sizes="(min-width: 760px) 17vw, 34vw" />}{x.kind === "video" && <PlayGlyph />}</button></li>
+        <li key={x.src}><button type="button" aria-label={`${x.kind === "video" ? (english() ? "Watch" : "Смотреть") : english() ? "Open photo" : "Открыть фото"}: ${own(x.cap) || t("Махабхава Дхама")}`} onClick={() => setOpen(k)}>{pic && <Pic src={pic} sizes="(min-width: 760px) 17vw, 34vw" />}{x.kind === "video" && <PlayGlyph />}</button></li>
       ); })}</ul>
-      {n < items.length && <button type="button" className="mds-more mds-more-quiet mds-insta-more" onClick={() => setN(n + 24)}>Показать ещё</button>}
+      {n < items.length && <button type="button" className="mds-more mds-more-quiet mds-insta-more" onClick={() => setN(n + 24)}>{t("Показать ещё")}</button>}
       {open !== null && <FilmViewer frames={frames} start={open} onClose={() => setOpen(null)} />}
     </>
   );
@@ -248,21 +249,21 @@ export function Stream({ items }: { items: GuestItem[] }) {
   const list = items.filter((x) => x.kind !== "audio"); const ar = (x: GuestItem) => ratioOf(x.kind === "image" ? x.src : x.poster, 0.5625), aim = big ? 2.55 : 1.18;
   const rows: number[][] = []; let sum = 0;
   list.forEach((x, k) => { const r = ar(x), row = rows[rows.length - 1]; if (row && Math.abs(sum + r - aim) <= Math.abs(sum - aim)) { row.push(k); sum += r; } else { rows.push([k]); sum = r; } });
-  const now = new Date().getFullYear(); const day = (x: GuestItem) => (x.when ?? "").replace(` ${now}`, "");
-  const frames: Frame[] = list.map((x) => ({ kind: x.kind === "video" ? "video" : "image", src: x.src, poster: x.poster, title: typo(own(x.cap)) || "Махабхава Дхама", sub: x.when ?? null }));
+  const now = new Date().getFullYear(); const day = (x: GuestItem) => (x.when ?? "").replace(new RegExp(`,? ${now}$`), "");
+  const frames: Frame[] = list.map((x) => ({ kind: x.kind === "video" ? "video" : "image", src: x.src, poster: x.poster, title: typo(own(x.cap)) || t("Махабхава Дхама"), sub: x.when ?? null }));
   return (
     <>
       <div className="mds-stream">{rows.slice(0, n * step).map((row, i) => { const s = row.reduce((m, k) => m + ar(list[k]), 0), rest = i === rows.length - 1 ? Math.max(0, aim - s) : 0; return (
         <div key={i}>{row.map((k) => { const x = list[k], pic = x.kind === "image" ? x.src : x.poster, last = list[k - 1], same = !!last && row.includes(k - 1) && last.cap === x.cap && last.when === x.when; return (
           <figure key={x.src} style={{ flex: `${ar(x) * 10} 1 0` }}>
-            <button type="button" style={vars({ "--ar": ar(x) })} aria-label={`${x.kind === "video" ? "Смотреть" : "Открыть фото"}: ${[own(x.cap) || "Махабхава Дхама", x.when].filter(Boolean).join(", ")}`} onClick={() => setOpen(k)}>
+            <button type="button" style={vars({ "--ar": ar(x) })} aria-label={`${x.kind === "video" ? (english() ? "Watch" : "Смотреть") : english() ? "Open photo" : "Открыть фото"}: ${[own(x.cap) || t("Махабхава Дхама"), x.when].filter(Boolean).join(", ")}`} onClick={() => setOpen(k)}>
               {pic && <Pic src={pic} sizes="(min-width: 760px) 26vw, 50vw" />}{x.kind === "video" && <span className="mds-tile-time"><PlayGlyph />{clock(x.dur)}</span>}
             </button>
             {!same && <figcaption>{x.cap && <b>{typo(own(x.cap))}</b>}<span>{typo(day(x))}</span></figcaption>}
           </figure>
         ); })}{rest > 0.15 && <i style={{ flex: `${rest * 10} 1 0` }} />}</div>
       ); })}</div>
-      {n * step < rows.length && <button type="button" className="mds-more mds-more-quiet mds-insta-more" onClick={() => setN(n + 1)}>Показать ещё</button>}
+      {n * step < rows.length && <button type="button" className="mds-more mds-more-quiet mds-insta-more" onClick={() => setN(n + 1)}>{t("Показать ещё")}</button>}
       {open !== null && <FilmViewer frames={frames} start={open} onClose={() => setOpen(null)} />}
     </>
   );

@@ -9,6 +9,7 @@
 import type { ReactNode } from "react";
 import { Canvas, Pin, clamp, glow, smooth, stamp, step, type Draw } from "./stage";
 import { LEAVES, plant, shoot, sprig } from "./flora";
+import { english, t, tr } from "./lang";
 import { hotIn, typo } from "./canon";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 
@@ -206,12 +207,13 @@ const drawPath: Draw = (g, w, h, p, t) => {
 
 /** Сцена пути. source и lit — те же, что у остальных цитат страницы. */
 export function BhaktiPath({ source, lit }: { source: (sign: string) => ReactNode; lit: (text: string, key?: string) => ReactNode }) {
+  const stages = tr(STAGES);
   const verse = { ...SCRIPTURE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
   return (
-    <Pin len={1.6 + N * 0.92} steps={N} className="mds-way" label="Путь" chapter="Путь">
+    <Pin len={1.6 + N * 0.92} steps={N} className="mds-way" label={t("Путь")} chapter={t("Путь")}>
       <Canvas draw={drawPath} className="mds-canvas-full" />
-      <div className="mds-steps mds-way-vine">{STAGES.map((x, k) => <p key={k} {...step(k)}>{k < LIGHT && <><span style={verse}>{typo(x.vine)}</span><small>{x.at}</small></>}</p>)}</div>
-      <ol className="mds-steps mds-way-say">{STAGES.map((x, k) => {
+      <div className="mds-steps mds-way-vine">{stages.map((x, k) => <p key={k} {...step(k)}>{k < LIGHT && <><span style={verse}>{typo(x.vine)}</span><small>{english() ? x.at.replace("Мадхья", "Madhya") : x.at}</small></>}</p>)}</div>
+      <ol className="mds-steps mds-way-say">{stages.map((x, k) => {
         const s = step(k);
         return (
           <li key={k} {...s} className={s.className + (k >= LIGHT ? " sun" : "")}>

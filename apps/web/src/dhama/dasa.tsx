@@ -4,6 +4,9 @@ import type { ReactNode } from "react";
 export const CHANNEL = "https://t.me/anudasa";
 /** Текст, в котором каждое «dāsa» — ссылка на канал. */
 export function say(text: string): ReactNode {
-  const parts = text.split("dāsa"); if (parts.length === 1) return text;
+  // в английских именах есть своё «dāsa» (Raghunātha dāsa Gosvāmī): ссылка — только там, где слово стоит само
+  const parts: string[] = [""]; let from = 0;
+  for (const m of text.matchAll(/dāsa/g)) { const at = m.index ?? 0, before = text.slice(0, at), after = text.slice(at + 4); if (/[A-Za-zÀ-ỹ]$/.test(before) || /[A-ZĀĪŚṚṬ][A-Za-zÀ-ỹ]*[ \u00a0]$/.test(before) || /^[ \u00a0][A-ZĀĪŚṬ]/.test(after)) continue; parts[parts.length - 1] += text.slice(from, at); parts.push(""); from = at + 4; }
+  parts[parts.length - 1] += text.slice(from); if (parts.length === 1) return text;
   return parts.map((x, i) => <span key={i}>{i > 0 && <a className="mds-dasa" href={CHANNEL} target="_blank" rel="noopener noreferrer" lang="sa-Latn">dāsa</a>}{x}</span>);
 }

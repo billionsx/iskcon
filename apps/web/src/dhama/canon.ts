@@ -8,6 +8,8 @@
  * преданных. Цитаты писаний и ачарьев через own не проходят: чужой голос не правится (STANDARD_canonical_names).
  * typo — неразрывные пробелы: предлог не висит в конце строки, тире не начинает новую, слово с дефисом не рвётся.
  */
+import { english, t, setCanon } from "./lang";
+
 export const canon = (s: string | null | undefined): string => (s || "").replace(/\u00a0/g, " ")
   .replace(/Радха[-\s]Кришн[аы][-\s][Лл]ил([а-яё]*)/g, (_m, t) => "Радха Кришна Лил" + t)
   .replace(/Гаур(?:анг)?а[-\s][Лл]ил([а-яё]*)/g, (_m, t) => "Гауранга Лил" + t)
@@ -38,7 +40,8 @@ const mahaprabhu = (s: string) => s
   .replace(/Спутники Махапрабху/g, "Спутники Гауранги Махапрабху")
   .replace(/(^|[^А-Яа-яЁё])((?:Нитай )?)(Гауранг(?:а|и|е|у|ой))(?! (?:Махапрабху|Лил|Махабхава|Шри Рад))(?![а-яё])/g, (m, a, n, w) => (n ? m : `${a}${w} Махапрабху`));
 
-export const own = (s: string | null | undefined): string => mahaprabhu(canon(s))
+export const own = (s: string | null | undefined): string => (english() ? t((s ?? "").trim()) : ownRu(s));
+const ownRu = (s: string | null | undefined): string => mahaprabhu(canon(s))
   .replace(RX.swami, (_m, a, n) => `${a}Е.С. ${n}`)
   .replace(RX.prabhu, (_m, a, n) => `${a}Е.М. ${n}`)
   .replace(RX.baba, (m, a, n: string, t?: string, at?: number, all?: string) => (/Шрил[а-яё]+ ?$/.test((all ?? "").slice(0, (at ?? 0) + a.length)) ? m : `${a}${BABA[t ?? ""] ?? "Шрила"} ${n}`))
@@ -48,6 +51,7 @@ export const own = (s: string | null | undefined): string => mahaprabhu(canon(s)
   .replace(/(^|[ (])([Сс])о? (?=Е\.[СМ]\.)/g, "$1$2 ").replace(/(^|[ (])([Сс]) (?=Шрил)/g, "$1$2о ")
   .replace(/^(Рупа|Рагхунатх дас) Госвами/, "Шрила $1 Госвами").replace(/Bobby Brazier/g, "Бобби Брейзер")
   .replace(/(?:Е\.М\. )?Шьямешвари Радхе(?: Деви Даси)?/g, "Е.М. Шьямешвари Радхе Деви Даси");
+setCanon(ownRu);
 
 const NB = "\u00a0"; const WJ = "\u2060";
 /** Склейка не длиннее строки телефона: из длинной цепочки уходят мягкие пробелы, остаются предлоги, числа и тире. Иначе
@@ -59,7 +63,9 @@ const loosen = (s: string): string => s.split(" ").map((c) => {
   for (let i = 1; i < w.length; i++) out += (/^[«„(]*(?:[А-Яа-яЁёA-Za-z]{1,2}|Е\.[СМ]\.|глава|стихи?|тексты?|том|№|\d+)$/.test(w[i - 1]) || /^(?:[—–]|\d|(?:же|ли|бы|ж|б)(?![а-яё]))/.test(w[i]) ? NB : " ") + w[i];
   return out.split(" ").map((x) => (x.replace(/\u2060/g, "").length > FIT + 2 ? x.replace(/-\u2060/g, "-") : x)).join(" ");
 }).join(" ");
-export const typo = (s: string): string => loosen(knit(s));
+export const typo = (s: string): string => (english() ? knitEn(t(s)) : loosen(knit(s)));
+/** Английский набор: обращение не отрывается от имени, тире не начинает строку, короткое слово не остаётся в ней одно. */
+const knitEn = (s: string): string => s.replace(/(H\.[HG]\.|Śrīla|Śrī|Lord|Text|Chapter) (?=[A-ZĀĪŚṚṬḌṆ\d])/g, "$1" + NB).replace(/ (—)/g, NB + "$1").replace(/-(?=(?:yuga|līlā|kuṇḍa|mantra|dharma|kīrtana|tattva|khaṇḍa|rūpa|bhakti|Bhāgavatam|Kṛṣṇa|Govinda)(?![a-z]))/g, "-" + WJ).replace(/ (dāsa)(?= [A-ZĀĪŚṬ])/g, NB + "$1").replace(/([A-Z][a-z]+) (\d{1,2}), (\d{4})/g, `$1${NB}$2,${NB}$3`).replace(/(\S{3,}) (\S{1,7})$/, "$1" + NB + "$2");
 const knit = (s: string): string => {
   const glue = (x: string) => x.replace(/(^|[\s\u00a0(«„])([А-Яа-яЁё]{1,2}) (?=\S)/g, (_m, a, w) => a + w + NB);
   // в подписи и короткой фразе имя не рвётся; в длинном абзаце склеенные имена оставляют рваный край, там они переносятся как обычные слова

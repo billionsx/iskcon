@@ -100,6 +100,8 @@ export const isServiceHost = (host: string): boolean => host.endsWith(".workers.
  */
 export const ROUTES = {
   home: () => "/",
+  /** Та же первая страница по-английски (слово владельца 28.12.2026). */
+  homeEn: () => "/en",
 
   // ── API-адреса, уходящие НАРУЖУ (в консоли OAuth-провайдеров) ──
   // Redirect URI регистрируется у Apple/Google/Яндекс/VK буквально: смена пути
@@ -260,7 +262,7 @@ export function url(path: string): string {
 /** Все канонические пути — для аудита живости ссылок (tools/links-audit.py). */
 export function allCanonicalPaths(): string[] {
   return [
-    ROUTES.home(), ROUTES.practice(), ROUTES.calendar(), ROUTES.account(),
+    ROUTES.home(), ROUTES.homeEn(), ROUTES.practice(), ROUTES.calendar(), ROUTES.account(),
     ROUTES.dhana(), ROUTES.books(), ROUTES.katha(), ROUTES.bhajans(), ROUTES.kirtans(),
     ROUTES.prasad(), ROUTES.dhama(), ROUTES.iskcon(),
     ROUTES.krishna(), ROUTES.gauranga(), ROUTES.cookbook(),

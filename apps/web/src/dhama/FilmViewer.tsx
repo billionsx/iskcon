@@ -6,6 +6,7 @@
  */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { english, t } from "./lang";
 import "./show.css";
 import { fast, liteFallback, sharp } from "./lite";
 
@@ -74,10 +75,10 @@ export function FilmViewer({ frames, start, onClose }: { frames: Frame[]; start:
   const free = () => { goal.current = null; };
 
   return createPortal(
-    <div ref={box} className="mds-view" role="dialog" aria-modal="true" aria-label="Просмотр" tabIndex={-1}>
+    <div ref={box} className="mds-view" role="dialog" aria-modal="true" aria-label={t("Просмотр")} tabIndex={-1}>
       <div className="mds-view-bar">
-        <button type="button" className="mds-view-btn" aria-label="Закрыть" onClick={onClose}><Glyph d="M6 6l12 12M18 6L6 18" /></button>
-        {n > 1 && <div className="mds-view-count" aria-live="polite">{idx + 1} из {n}</div>}
+        <button type="button" className="mds-view-btn" aria-label={t("Закрыть")} onClick={onClose}><Glyph d="M6 6l12 12M18 6L6 18" /></button>
+        {n > 1 && <div className="mds-view-count" aria-live="polite">{idx + 1} {english() ? "of" : "из"} {n}</div>}
       </div>
       <div ref={track} className="mds-view-track" onScroll={onScroll} onPointerDown={free} onWheel={free} onTouchStart={free}>
         {frames.map((f, i) => {
@@ -86,7 +87,7 @@ export function FilmViewer({ frames, start, onClose }: { frames: Frame[]; start:
             <figure key={i} className="mds-view-slide" aria-hidden={i !== idx}>
               <div className="mds-view-media" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
                 {f.kind === "video" && i === idx
-                  ? <video src={fast(f.src)} poster={sharp(f.poster) || undefined} controls autoPlay playsInline preload="auto" aria-label={f.title ?? "Видео"} onError={(e) => { const v = e.currentTarget; if (v.dataset.full !== "1") { v.dataset.full = "1"; v.src = f.src; } }} />
+                  ? <video src={fast(f.src)} poster={sharp(f.poster) || undefined} controls autoPlay playsInline preload="auto" aria-label={f.title ?? t("Видео")} onError={(e) => { const v = e.currentTarget; if (v.dataset.full !== "1") { v.dataset.full = "1"; v.src = f.src; } }} />
                   : near && (f.kind === "image" || f.poster) ? <img src={sharp(f.kind === "image" ? f.src : f.poster)} onError={liteFallback(f.kind === "image" ? f.src : f.poster)} alt={f.title ?? ""} decoding="async" /> : null}
               </div>
               {(f.title || f.sub) && <figcaption>{f.title && <b>{f.title}</b>}{f.sub && <span>{f.sub}</span>}</figcaption>}
@@ -94,8 +95,8 @@ export function FilmViewer({ frames, start, onClose }: { frames: Frame[]; start:
           );
         })}
       </div>
-      {n > 1 && <button type="button" className="mds-view-btn mds-view-prev" aria-label="Предыдущий кадр" disabled={idx === 0} onClick={() => show(idx - 1)}><Glyph d="M14.5 5.5L8 12l6.5 6.5" /></button>}
-      {n > 1 && <button type="button" className="mds-view-btn mds-view-next" aria-label="Следующий кадр" disabled={idx >= n - 1} onClick={() => show(idx + 1)}><Glyph d="M9.5 5.5L16 12l-6.5 6.5" /></button>}
+      {n > 1 && <button type="button" className="mds-view-btn mds-view-prev" aria-label={t("Предыдущий кадр")} disabled={idx === 0} onClick={() => show(idx - 1)}><Glyph d="M14.5 5.5L8 12l6.5 6.5" /></button>}
+      {n > 1 && <button type="button" className="mds-view-btn mds-view-next" aria-label={t("Следующий кадр")} disabled={idx >= n - 1} onClick={() => show(idx + 1)}><Glyph d="M9.5 5.5L16 12l-6.5 6.5" /></button>}
     </div>,
     document.body,   /* предок с transform стал бы опорой для position:fixed */
   );
