@@ -32,5 +32,5 @@
   "banyan-night": {"kind": "image", "w": 1920, "h": 1200, "drawn": true, "alt": {"en": "The banyan by the road at night", "ru": "Баньян у дороги ночью"}},
   "navadvipa": {"kind": "image", "w": 3360, "h": 1856, "drawn": true, "alt": {"en": "The nine islands of Navadvīpa and the Gaṅgā", "ru": "Девять островов Навадвипы и Ганга"}},
   "birth": {"kind": "video", "w": 1080, "h": 1350, "drawn": true},
-  "old-temple": {"kind": "image", "w": 1920, "h": 1200, "drawn": true, "alt": {"en": "Old Māyāpur at dawn", "ru": "Старый Маяпур на рассвете"}}
+  "old-temple": {"kind": "image", "w": 1440, "h": 900, "drawn": true, "alt": {"en": "Old Māyāpur at dawn", "ru": "Старый Маяпур на рассвете"}}
 }
