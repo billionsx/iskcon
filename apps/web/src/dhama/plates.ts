@@ -21,10 +21,8 @@ import treeM from "./worlds/tree-m.webp";
 import treeD from "./worlds/tree-d.webp";
 import fruitM from "./worlds/fruit-m.webp";
 import fruitD from "./worlds/fruit-d.webp";
-import crownM from "./worlds/crown-m.webp";
-import crownD from "./worlds/crown-d.webp";
-import ripeM from "./worlds/ripe-m.webp";
-import ripeD from "./worlds/ripe-d.webp";
+import isleM from "./worlds/isle-m.webp";
+import isleD from "./worlds/isle-d.webp";
 import vrajaM from "./worlds/vraja-m.webp";
 import vrajaD from "./worlds/vraja-d.webp";
 import navaM from "./worlds/nava-m.webp";
@@ -79,6 +77,15 @@ void main() {
   vec3 a = plate(u + wind), b = texture(tY, u + wind).rgb; vec2 g = (u - vec2(.5, .42)) * vec2(A.z / A.w, 1.); float edge = length(g) + (fbm(u * 6.) - .5) * .22, on = smoothstep(edge - .09, edge + .09, B.x * 1.1 - .1);
   vec3 c = mix(a, b, on); float l = dot(c, vec3(.3, .59, .11)); c = mix(vec3(l) * vec3(.42, .5, .72) * .55, c, B.y); c += vec3(1., .62, .2) * exp(-dot(g, g) * 5.) * .05 * B.y * (.7 + .3 * sin(T * .5)); done(c, q);
 }`;
+/* древо на острове: крону трогает ветер, вода под ней дышит, по листве от сердца к краям расходится свет. B.x — сколько света пришло, B.y — вход; кадр телефона вырезан из того же снимка */
+const ISLE = TOP + `
+void main() {
+  vec2 q = at(), u = place(q), g = D.z > .5 ? u : vec2(.452 + u.x * .474, .09 + u.y * .91); float wet = smoothstep(.735, .80, g.y), crown = smoothstep(.62, .5, g.y) * smoothstep(.20, .26, g.y) * smoothstep(.27, .2, abs(g.x - .686));
+  vec2 k = D.z > .5 ? vec2(1.) : vec2(2.1, 1.1), wind = vec2(sin(T * .62 + g.x * 19. + g.y * 5.) + .6 * sin(T * 1.37 + g.x * 43. - g.y * 11.), .5 * sin(T * .9 + g.x * 31.)) * vec2(.0008, .0008) * crown; wind += (vec2(vn(g * vec2(70., 40.) + vec2(T * .5, 0.)), vn(g * vec2(64., 38.) + vec2(4., T * .45))) - .5) * vec2(.0014, .002) * crown;
+  wind += (vec2(vn(vec2(g.x * 42., g.y * 220. - T * .8)), vn(vec2(g.x * 34. + 4., g.y * 180. - T * .6))) - .5) * wet * vec2(.004, .003);
+  vec3 c = plate(u + wind * k); float l = dot(c, vec3(.3, .59, .11)); vec2 e = (g - vec2(.686, .46)) * vec2(1.81, 1.); float far = length(e) + (fbm(g * vec2(11., 7.)) - .5) * .16, on = smoothstep(far - .16, far + .16, B.x * .95 - .06);
+  vec3 dusk = mix(vec3(l), c, .45) * vec3(.42, .46, .62); c = mix(dusk, c * 1.04, on); c += c * vec3(1., .7, .3) * exp(-pow((far - B.x * .95 + .06) / .08, 2.)) * .5 * sat(l * 2.2) * smoothstep(.75, .3, far) * step(.002, B.x); c *= mix(.3, 1., B.y); done(c, q);
+}`;
 /* рассвет над Гангой: четыре часа утра лежат на одном листе два на два, B.x — который час (0..3) */
 const DAWN = TOP + `
 vec3 hour(float n, vec2 u) { vec2 c = vec2(mod(n, 2.), floor(n / 2.)); return texture(tX, (c + clamp(u, .0015, .9985)) * .5).rgb; }
@@ -118,13 +125,13 @@ export const PLATES: Record<string, Shade> = {
 };
 PLATES.dawn = make("dawn", DAWN, () => [wide() ? dawnD : dawnM], { m: [900, 1250], d: [1800, 994], at: { m: [0.5, 0.3], d: [0.5, 0.36] }, foot: 0.64, size: 1, shift: 0.14, low: 0, dark: 0.05, field: 0.56, sky: 60 }, (p) => [hourOf(p), 0, 0, 0]);
 PLATES.one = make("tree", TREE, () => (wide() ? [treeD, fruitD] : [treeM, fruitM]), { m: [1300, 1420], d: [1760, 1100], at: { m: [0.5, 0.55], d: [0.5, 0.5] }, foot: 0.61, size: 1, shift: 0.22, low: 0, dark: 0, field: 0.44, sky: 10, pull: 0.015 }, (p) => [sm((p - 0.3) / 0.7), sm((p + 0.05) / 0.3), 0, 0]);
-PLATES.tree = make("crown", TREE, () => (wide() ? [crownD, ripeD] : [crownM, ripeM]), { m: [1180, 1240], d: [1760, 1100], at: { m: [0.5, 0.45], d: [0.5, 0.5] }, foot: 0.61, size: 1, shift: 0.27, low: 0, dark: 0, field: 0.44, sky: 10, pull: 0.015 }, (p) => [sm((p - 0.2) / 0.8), sm((p + 0.05) / 0.3), 0, 0]);
+PLATES.tree = make("isle", ISLE, () => [wide() ? isleD : isleM], { m: [1300, 1379], d: [2400, 1326], at: { m: [0.5, 0.42], d: [0.98, 0.52] }, foot: 0.61, size: 1, shift: 0.05, low: 0, dark: 0, field: 0.4, sky: 10, pull: 0.03 }, (p) => [sm((p - 0.16) / 0.7), sm((p + 0.05) / 0.3), 0, 0]);
 PLATES.lotuses = make("lotuses", LOTUSES, () => (wide() ? [vrajaD, navaD] : [vrajaM, navaM]), { m: [1300, 1650], d: [2880, 1800], at: { m: [0.5, 0.5], d: [0.98, 0.48] }, foot: 0.6, size: 1, shift: 0, low: 0, dark: 0, field: 0.36, sky: 10, pull: 0.012 }, (p) => [sm((p - 0.4) / 0.26), sm((p + 0.06) / 0.2), 0, 0]);
 /** Простой холст: та же картина без движения воды. */
 const still = new Map<string, HTMLImageElement>();
 const load = (src: string) => { let i = still.get(src); if (!i) { i = new Image(); i.src = src; i.onload = () => window.dispatchEvent(new Event("mds-flora")); still.set(src, i); } return i; };
 export const flatPlate = (fx: string): Draw => (g, w, h, p) => {
-  const big = wide(), files: Record<string, string[]> = { wait: [big ? groveD : groveM], pillars: [big ? pillarsD : pillarsM], drop: [big ? dropD : dropM], seed: big ? [sproutD, bimbaD] : [sproutM, bimbaM], one: big ? [treeD, fruitD] : [treeM, fruitM], tree: big ? [crownD, ripeD] : [crownM, ripeM], lotuses: big ? [vrajaD, navaD] : [vrajaM, navaM] }; const v = PLATES[fx].set(w, h, p, 0), [x, y, W, V] = v.A; g.clearRect(0, 0, w, h);
+  const big = wide(), files: Record<string, string[]> = { wait: [big ? groveD : groveM], pillars: [big ? pillarsD : pillarsM], drop: [big ? dropD : dropM], seed: big ? [sproutD, bimbaD] : [sproutM, bimbaM], one: big ? [treeD, fruitD] : [treeM, fruitM], tree: [big ? isleD : isleM], lotuses: big ? [vrajaD, navaD] : [vrajaM, navaM] }; const v = PLATES[fx].set(w, h, p, 0), [x, y, W, V] = v.A; g.clearRect(0, 0, w, h);
   if (fx === "dawn") { const im = load(big ? dawnD : dawnM), t = v.B![0], a = Math.min(2, Math.floor(t)); if (im.complete && im.naturalWidth) { const iw = im.naturalWidth / 2, ih = im.naturalHeight / 2; [a, a + 1].forEach((n, i) => { g.globalAlpha = i ? t - a : 1; g.drawImage(im, (n % 2) * iw, Math.floor(n / 2) * ih, iw, ih, x, y, W, V); }); } }
   files[fx]?.forEach((f, i) => { const im = load(f); if (!im.complete || !im.naturalWidth) return; g.globalAlpha = i ? v.B![0] : 1; g.drawImage(im, x, y, W, V); }); g.globalAlpha = 1; const low = v.D![1], fade = g.createLinearGradient(0, low - h * 0.17, 0, low); fade.addColorStop(0, "rgba(0,0,0,0)"); fade.addColorStop(1, "rgb(0,0,0)"); g.fillStyle = fade; g.fillRect(0, low - h * 0.17, w, h);
   if (big) { const side = g.createLinearGradient(0, 0, w * v.D![0], 0); side.addColorStop(0, "rgb(0,0,0)"); side.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = side; g.fillRect(0, 0, w * v.D![0], h); }
