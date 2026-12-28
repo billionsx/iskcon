@@ -138,7 +138,7 @@ function cities() {
  *  собираются один раз, пока открыт первый экран, снимки Земли ложатся в видеопамять по одному, а сцены передают холст друг другу. */
 /** area — часть холста (снизу слева), на которой стоит сцена; fix — холст в размер экрана, один на все сцены широкого экрана. */
 export interface Studio { canvas: HTMLCanvasElement; fix: () => boolean; area: (w: number, h: number) => void; want: (s: Shade) => void; ready: (s: Shade) => boolean; dead: (s?: Shade) => boolean; on: (f: () => void) => () => void; paint: (s: Shade, w: number, h: number, p: number, t: number, y?: number, room?: number, grow?: number) => void; free: () => void; count: () => Record<string, unknown> }
-interface Kit { pr: WebGLProgram; f: WebGLShader; built: boolean; tex: boolean; own?: WebGLTexture[]; wait: number; D?: WebGLUniformLocation | null; S?: WebGLUniformLocation | null; K?: WebGLUniformLocation | null; P?: WebGLUniformLocation | null; T?: WebGLUniformLocation | null; A?: WebGLUniformLocation | null; B?: WebGLUniformLocation | null }
+interface Kit { pr: WebGLProgram; f: WebGLShader; built: boolean; tex: boolean; own?: WebGLTexture[]; wait: number; at?: number; cold?: boolean; D?: WebGLUniformLocation | null; S?: WebGLUniformLocation | null; K?: WebGLUniformLocation | null; P?: WebGLUniformLocation | null; T?: WebGLUniformLocation | null; A?: WebGLUniformLocation | null; B?: WebGLUniformLocation | null }
 let shop: Studio | null | undefined;
 export function studio(): Studio | null {
   if (shop !== undefined) return shop; const canvas = easel(); canvas.width = canvas.height = 1; canvas.setAttribute("aria-hidden", "true");
@@ -161,11 +161,13 @@ export function studio(): Studio | null {
         for (const [k, v] of [[g.TEXTURE_WRAP_S, i === 2 ? g.REPEAT : g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, i === 2 ? g.LINEAR : g.LINEAR_MIPMAP_LINEAR]]) g.texParameteri(g.TEXTURE_2D, k, v);
         if (typeof ImageBitmap !== "undefined" && im instanceof ImageBitmap) im.close(); kit.own.push(t);
       }
-      g.useProgram(kit.pr); using = null; ["tX", "tY", "tZ"].forEach((n, i) => g.uniform1i(U(n), 3 + i)); kit.wait = 0; tell();
+      g.useProgram(kit.pr); using = null; ["tX", "tY", "tZ"].forEach((n, i) => g.uniform1i(U(n), 3 + i)); kit.wait = 0; kit.at = performance.now(); spareRoom(kit); tell();
     } catch { kit.wait = 2; lost.add(s.key); tell(); }
   };
+  /** Картины далёких сцен уходят из видеопамяти: на телефоне держатся две последние, на Маке четыре. Вернулся читатель — они лягут снова, за четыре экрана до сцены. */
+  const spareRoom = (mine: Kit) => { const held = [...kits.values()].filter((k) => k !== mine && k !== using && k.own?.length && !k.wait).sort((x, y) => (x.at ?? 0) - (y.at ?? 0)); while (held.length > (window.innerWidth < 735 ? 1 : 3)) { const k = held.shift()!; k.own!.forEach((x) => g.deleteTexture(x)); k.own = []; k.wait = 1; k.cold = true; } };
   const want = (s: Shade) => {
-    if (gone) return; if (s.tex) load(); if (kits.has(s.key)) return;
+    if (gone) return; if (s.tex) load(); const had = kits.get(s.key); if (had) { if (had.cold && s.pics) { had.cold = false; const pr = had.pr; void dress(s, had, (n) => g.getUniformLocation(pr, n)); } return; }
     const pr = g.createProgram(), v = make(g.VERTEX_SHADER, "#version 300 es\nvoid main() { vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2. - 1., 0., 1.); }"), f = make(g.FRAGMENT_SHADER, HEAD + s.frag); if (!pr) { fail(); return; } g.attachShader(pr, v); g.attachShader(pr, f); g.linkProgram(pr); g.flush(); const kit: Kit = { pr, f, built: false, tex: !!s.tex, wait: s.pics ? 1 : 0 }; kits.set(s.key, kit);
     const wait = () => {   // первый вопрос видеопроцессору — не сразу: любой ответ страница ждёт стоя
       if (gone) return; if (side && !g.getProgramParameter(pr, side.COMPLETION_STATUS_KHR)) { setTimeout(wait, 120); return; }
@@ -178,7 +180,7 @@ export function studio(): Studio | null {
     canvas, want, area: (w, h) => { aw = w; ah = h; },
     fix: () => { const w = window.innerWidth, h = window.innerHeight; if (w < 1069) return false; const k = `${w}x${h}`; if (k !== fixed) { fixed = k; const d = Math.min(window.devicePixelRatio || 1, Math.sqrt(2.4e6 / (w * h))); canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); } return true; },
     dead: (s) => gone || (!!s && lost.has(s.key)), ready: (s) => { const k = kits.get(s.key); return !gone && !!k?.built && (!k.tex || maps === 3) && !k.wait; }, on: (f) => { ears.add(f); return () => { ears.delete(f); }; },
-    paint: (s, w, h, p, t, y, room, grow = 1) => { const k = kits.get(s.key); if (!k?.built || gone) return; const m = s.set(w, s.over ? h : h * grow, p, t, y, (room ?? h) * grow); if (using !== k) { g.useProgram(k.pr); using = k; k.own?.forEach((x, i) => { g.activeTexture(g.TEXTURE3 + i); g.bindTexture(g.TEXTURE_2D, x); }); } g.viewport(0, 0, aw, ah); g.uniform2f(k.S!, w, h); g.uniform1f(k.K!, ah / h); g.uniform1f(k.P!, p); g.uniform1f(k.T!, t % 900); g.uniform4fv(k.A!, m.A.concat([0, 0, 0, 0]).slice(0, 4)); g.uniform4fv(k.B!, (m.B ?? []).concat([0, 0, 0, 0]).slice(0, 4)); if (m.D && k.D) g.uniform4fv(k.D, m.D); g.drawArrays(g.TRIANGLES, 0, 3); },
+    paint: (s, w, h, p, t, y, room, grow = 1) => { const k = kits.get(s.key); if (!k?.built || gone) return; const m = s.set(w, s.over ? h : h * grow, p, t, y, (room ?? h) * grow); k.at = t * 1000; if (using !== k) { g.useProgram(k.pr); using = k; k.own?.forEach((x, i) => { g.activeTexture(g.TEXTURE3 + i); g.bindTexture(g.TEXTURE_2D, x); }); } g.viewport(0, 0, aw, ah); g.uniform2f(k.S!, w, h); g.uniform1f(k.K!, ah / h); g.uniform1f(k.P!, p); g.uniform1f(k.T!, t % 900); g.uniform4fv(k.A!, m.A.concat([0, 0, 0, 0]).slice(0, 4)); g.uniform4fv(k.B!, (m.B ?? []).concat([0, 0, 0, 0]).slice(0, 4)); if (m.D && k.D) g.uniform4fv(k.D, m.D); g.drawArrays(g.TRIANGLES, 0, 3); },
     count: () => ({ lost: gone, scenes: [...kits].filter(([, k]) => k.built).map(([n]) => n), waiting: [...kits].filter(([, k]) => !k.built || k.wait).map(([n]) => n), textures: maps + [...kits.values()].reduce((n, k) => n + (k.own?.length ?? 0), 0) }),
     free: () => { gone = true; ears.clear(); canvas.remove(); g.getExtension("WEBGL_lose_context")?.loseContext(); shop = undefined; },
   });
