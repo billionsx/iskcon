@@ -10,7 +10,7 @@
  */
 import { easel } from "./gauge";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
-import { say } from "./dasa";
+import { mind, say } from "./dasa";
 import { english, t as word } from "./lang";
 import { LEAVES, plant, shoot, sprig } from "./flora";
 import { WORLDS, drawJourney, dropPlates, plate } from "./ascent";
@@ -686,7 +686,7 @@ export function Vision({ fx, parts, legend, chapter, part, source, lit }: { fx: 
               <div key={k} {...step(k)}>
                 {x.img && <img className="mds-vision-pic" src={x.img} alt={x.alt ?? ""} width={x.ar?.[0]} height={x.ar?.[1]} style={{ "--ar": x.ar ? x.ar[0] / x.ar[1] : 1 } as CSSProperties} loading="lazy" decoding="async" />}
                 {x.eyebrow && <h2 className="mds-eyebrow">{typo(x.eyebrow)}</h2>}{x.name && <h3>{typo(x.name)}</h3>}
-                <blockquote className={x.own ? "own" : x.text.length > 260 ? "long" : undefined} style={x.own ? undefined : { ...SCRIPTURE_VOICE, hyphens: "manual" }}>{lit(typo(x.text), hotIn(typo(x.text), x.key))}</blockquote>
+                <blockquote className={x.own ? "own" : x.text.length > 260 ? "long" : undefined} style={x.own ? undefined : { ...SCRIPTURE_VOICE, hyphens: "manual" }}>{x.own ? mind(x.text) : lit(typo(x.text), hotIn(typo(x.text), x.key))}</blockquote>
                 {x.honor && <p className="mds-honor">{typo(x.honor)}</p>}{x.sign && (x.own ? <div className="mds-by">{say(x.sign)}</div> : source(x.sign))}
                 {x.who && <div className="mds-dwell">{x.who.img && <img src={x.who.img} alt="" loading="lazy" decoding="async" />}<p><small>{typo("Кто здесь обитает")}</small><b>{typo(x.who.name)}</b><cite>{typo(flat(x.who.sign))}</cite></p></div>}
                 {x.note && <p className="mds-vision-note">{typo(x.note)}</p>}
