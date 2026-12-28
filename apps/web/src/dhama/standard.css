@@ -21,9 +21,12 @@
   /* второй заголовок */
   --t-title2: 28px; --l-title2: 32px; --k-title2: 0.196px;
   /* подзаголовок */
-  --t-sub: 19px; --l-sub: 23px; --k-sub: 0.228px;
+  --t-sub: 21px; --l-sub: 25px; --k-sub: 0.231px;
   /* малый подзаголовок: длинный стих, вступление */
   --t-sub2: 19px; --l-sub2: 27px; --k-sub2: 0.228px;
+  /* надзаголовок и крупное число: одна мерка на всех экранах */
+  --t-eyebrow: 21px; --l-eyebrow: 25px; --k-eyebrow: 0.231px;
+  --t-number: 48px; --l-number: 52px; --k-number: -0.144px;
   /* основной текст */
   --t-body: 17px; --l-body: 25px; --k-body: -0.374px;
   /* текст карточки */
@@ -57,8 +60,8 @@
   :root {
     --t-hero: 64px; --l-hero: 68px; --k-hero: -0.576px;
     --t-phrase: 64px; --l-phrase: 68px; --k-phrase: -0.576px;
-    --t-title: 48px; --l-title: 52px; --k-title: -0.144px;
-    --t-title2: 40px; --l-title2: 44px; --k-title2: 0px;
+    --t-title: 40px; --l-title: 44px; --k-title: 0px;
+    --t-title2: 32px; --l-title2: 36px; --k-title2: 0.128px;
     --t-sub: 24px; --l-sub: 28px; --k-sub: 0.216px;
     --t-sub2: 21px; --l-sub2: 29px; --k-sub2: 0.231px;
     --t-card: 17px; --l-card: 21px; --k-card: -0.374px;
@@ -73,8 +76,8 @@
   :root {
     --t-hero: 80px; --l-hero: 84px; --k-hero: -1.2px;
     --t-phrase: 80px; --l-phrase: 84px; --k-phrase: -1.2px;
-    --t-title: 56px; --l-title: 60px; --k-title: -0.28px;
-    --t-title2: 48px; --l-title2: 52px; --k-title2: -0.144px;
+    --t-title: 48px; --l-title: 52px; --k-title: -0.144px;
+    --t-title2: 40px; --l-title2: 44px; --k-title2: 0px;
     --t-sub: 28px; --l-sub: 32px; --k-sub: 0.196px;
     --section: 144px;
   }

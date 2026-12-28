@@ -73,7 +73,7 @@ export const typo = (s: string): string => clasp(english() ? knitEn(t(s)) : loos
 /** Английский набор: обращение не отрывается от имени, тире не начинает строку, короткое слово не остаётся в ней одно. */
 const knitEn = (s: string): string => s.replace(/(^|[\s\u00a0(“])(A|An|The|I|a|an|the) (?=\S)/g, "$1$2" + NB).replace(/(H\.[HG]\.|Śrīla|Śrīmatī|Śrī|Lord|Text|Chapter) (?=[A-ZĀĪŚṚṬḌṆ\d])/g, "$1" + NB).replace(/ (—)/g, NB + "$1").replace(/-(?=(?:yuga|līlā|kuṇḍa|mantra|dharma|kīrtana|tattva|khaṇḍa|rūpa|bhakti|Bhāgavatam|Kṛṣṇa|Govinda)(?![a-z]))/g, HY).replace(/ (dāsa)(?= [A-ZĀĪŚṬ])/g, NB + "$1").replace(/([A-Z][a-z]+) (\d{1,2}), (\d{4})/g, `$1${NB}$2,${NB}$3`).replace(/(\S{3,}) (\S{1,7})$/, "$1" + NB + "$2");
 const knit = (s: string): string => {
-  const glue = (x: string) => x.replace(/(^|[\s\u00a0(«„])([А-Яа-яЁё]{1,2}) (?=\S)/g, (_m, a, w) => a + w + NB);
+  const glue = (x: string) => x.replace(/(^|[\s\u00a0(«„])([А-Яа-яЁё]{1,2}) (?=\S)/g, (m, a, w) => (/^(?:же|ли|ль|бы)$/.test(w) ? m : a + w + NB));   // частица держится за слово перед собой
   // в подписи и короткой фразе имя не рвётся; в длинном абзаце склеенные имена оставляют рваный край, там они переносятся как обычные слова
   const names = (x: string) => (s.length > 170 ? x : x.replace(/(Кришна|Гауранга|Радха|Юга|Абхай) (?=Лил|Дхарм|Чаран)/g, "$1" + NB).replace(/(Гауранг(?:а|и|е|у|ой)) (?=Махапрабху)/g, "$1" + NB)
     .replace(/ дас(?= [А-ЯЁ])/g, NB + "дас").replace(/(Бабаджи|Свами|Госвами) (?=Махарадж)/g, "$1" + NB).replace(/Деви (?=Даси)/g, "Деви" + NB).replace(/Майя (?=Деви)/g, "Майя" + NB).replace(/Махабхава (?=Дхам)/g, "Махабхава" + NB).replace(/([А-ЯЁ][а-яё]+) (?=Тхакур|Прабху(?![а-яё]))/g, "$1" + NB));   // имя рвётся только между именем и титулом: «Шрила Рагхунатх дас / Госвами»
@@ -99,6 +99,8 @@ export const paras = (s: string): string[] => s.split(/\n+/).map((x) => x.trim()
  * шрифта на всем лендинге не соответствуют стандарту apple». Раньше полужирным шли и мысль, и весь абзац: главного не было видно.
  */
 export const thought = (s: string): [head: string, rest: string] => {
-  if (s.length <= 96) return [s, ""];
-  const m = /^(.{8,72}?[.!?]) (?=[«“A-ZА-ЯЁŚĀ])(.{12,})$/s.exec(s); return m ? [m[1], m[2]] : ["", s];
+  for (const m of s.matchAll(/[.!?] (?=[«“A-ZА-ЯЁŚĀ])/g)) {   // первая фраза; точка после Е.С., Е.М., H.H. фразу не кончает
+    const at = m.index + 1; if (at > 72) break; if (at >= 8 && s.length - at > 12 && !/[A-ZА-Я]\.[A-ZА-Я]\.$/.test(s.slice(0, at))) return [s.slice(0, at), s.slice(at + 1)];
+  }
+  return s.length <= 104 ? [s, ""] : ["", s];
 };
