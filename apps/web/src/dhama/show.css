@@ -738,18 +738,18 @@
 .mds-calm .mds-chain li { opacity: 1; } .mds-calm .mds-chain::after { transform: none; }
 
 /* ровные ряды: кадры ряда одной высоты, края стоят на одной линии */
-.mds-rows { --gap: 6px; --r: 0px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); max-width: 1280px; margin: 0 auto; }
-.mds-rows > div { display: flex; align-items: stretch; gap: var(--gap); }
-.mds-rows > div > * { min-width: 0; margin: 0; } .mds-rows .mds-pic { display: block; min-width: 0; } .mds-rows .mds-pic img { display: block; width: 100%; height: auto; border-radius: var(--r); }
-.mds-rows > div > .mds-pic img { height: 100%; object-fit: cover; }   /* ряд уже одной высоты; это убирает лишь доли точки */
-.mds-rows.is-wall { --gap: 3px; } .mds-rows.is-cloth { --gap: 4px; }
-.mds-rows.is-drift { --gap: 6px; --r: 14px; padding: 0 6px; }
-.mds-rows.is-bento { --gap: 8px; --r: clamp(16px, 1.8vw, 24px); padding: 0 var(--mds-gutter); }
-.mds-rows.is-spread { --gap: 14px; --r: clamp(20px, 2.4vw, 30px); padding: 0 var(--mds-gutter); }
-.mds-rows.is-panels { --gap: 10px; --r: 20px; padding: 0 var(--mds-gutter); }
-.mds-rows.is-faces { --gap: 12px; --r: 20px; gap: 32px; padding: 0 var(--mds-gutter); } .mds-rows.is-faces .mds-pic { width: 100%; }
-.mds-rows figcaption { min-height: 2.52em; margin-top: 12px; font-size: clamp(15px, 1.6vw, 20px); line-height: 1.26; text-align: left; text-wrap: balance; }   /* у соседей подпись одной высоты: две строки */
-@media (min-width: 760px) { .mds-rows:is(.is-drift, .is-wall, .is-cloth) { max-width: none; } .mds-rows.is-faces { --gap: 20px; gap: 44px; } }
+.mds-mosaic { --gap: 6px; --r: 0px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); max-width: 1280px; margin: 0 auto; }
+.mds-mosaic > div { display: flex; align-items: stretch; gap: var(--gap); }
+.mds-mosaic > div > * { min-width: 0; margin: 0; } .mds-mosaic .mds-pic { display: block; min-width: 0; } .mds-mosaic .mds-pic img { display: block; width: 100%; height: auto; border-radius: var(--r); }
+.mds-mosaic > div > .mds-pic img { height: 100%; object-fit: cover; }   /* ряд уже одной высоты; это убирает лишь доли точки */
+.mds-mosaic.is-wall { --gap: 3px; } .mds-mosaic.is-cloth { --gap: 4px; }
+.mds-mosaic.is-drift { --gap: 6px; --r: 14px; padding: 0 6px; }
+.mds-mosaic.is-bento { --gap: 8px; --r: clamp(16px, 1.8vw, 24px); padding: 0 var(--mds-gutter); }
+.mds-mosaic.is-spread { --gap: 14px; --r: clamp(20px, 2.4vw, 30px); padding: 0 var(--mds-gutter); }
+.mds-mosaic.is-panels { --gap: 10px; --r: 20px; padding: 0 var(--mds-gutter); }
+.mds-mosaic.is-faces { --gap: 12px; --r: 20px; gap: 32px; padding: 0 var(--mds-gutter); } .mds-mosaic.is-faces .mds-pic { width: 100%; }
+.mds-mosaic figcaption { min-height: 2.52em; margin-top: 12px; font-size: clamp(15px, 1.6vw, 20px); line-height: 1.26; text-align: left; text-wrap: balance; }   /* у соседей подпись одной высоты: две строки */
+@media (min-width: 760px) { .mds-mosaic:is(.is-drift, .is-wall, .is-cloth) { max-width: none; } .mds-mosaic.is-faces { --gap: 20px; gap: 44px; } }
 
 /* витрина */
 .mds-show { max-width: 1024px; margin: 0 auto; }
