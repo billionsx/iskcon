@@ -646,7 +646,7 @@
 .mds-mark { height: 0; }
 @media (min-width: 735px) { .mds .mds-vision:is(.is-name, .is-journey, .is-drop, .is-vines) .mds-step::before { display: none; } } @media (min-width: 735px) and (orientation: landscape) { .mds .mds-vision.is-goloka .mds-step::before { display: none; } }   /* слова слева от образа: под ними нечего гасить */
 .mds-pin + :is(.mds-scene, .mds-look) { padding-top: calc(var(--mds-gap) - 24px); }   /* под словами сцены уже есть её нижнее поле */
-.mds-vision.is-garland figure { inset: 0; display: grid; place-content: center; padding: 0 14vw; background: none; }
+.mds-vision.is-garland figure { inset: 0; display: grid; place-content: center; padding: 0 17vw; background: none; }
 .mds-vision.is-garland .mds-steps { align-items: center; }
 .mds-vision.is-garland blockquote { max-width: 19em; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
 @media (min-width: 735px) { .mds-vision.is-garland figure { padding: 0 24vw; } }
