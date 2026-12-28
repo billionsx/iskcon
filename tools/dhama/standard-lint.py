@@ -9,14 +9,15 @@
 import pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2] / "apps/web/src/dhama"
-STYLES = "slogan|hero|phrase|title|title2|sub|sub2|body|card|note|sign|menu|link"
-FILES = [ROOT / "show.css", *sorted((ROOT / "persons").glob("**/*.css"))]
+STYLES = "eyebrow|number|slogan|hero|phrase|title|title2|sub|sub2|body|card|note|sign|menu|link"
+FILES = [ROOT / "show.css", ROOT / "roles.css", *sorted((ROOT / "persons").glob("**/*.css"))]
 CODE = ["MahabhavaShow", "course", "galleries", "life", "visions", "stage", "path", "ascent", "dasa"]
 STEPS = {"min": {"735px", "834px", "1069px", "1441px"}, "max": {"734px", "833px", "1068px", "1440px"}}
 RULES = [
     ("размер букв", r"(?<![-\w])font-size:\s*([^;}]+)", rf"var\(--t-({STYLES})\)$"),
     ("высота строки", r"(?<![-\w])line-height:\s*([^;}]+)", rf"(var\(--l-({STYLES})\)|0|1)$"),
     ("между буквами", r"(?<![-\w])letter-spacing:\s*([^;}]+)", rf"(var\(--k-({STYLES})\)|0|normal)$"),
+    ("вес букв (только 600 и 400)", r"(?<![-\w])font-weight:\s*([^;}]+)", r"(400|600|inherit)$"),
     ("угол карточки", r"(?<![-\w])border-radius:\s*(clamp\([^;}]+)", r"$^"),
 ]
 bad = []
@@ -37,7 +38,7 @@ for n in CODE:
     f = ROOT / f"{n}.tsx"
     if not f.exists(): continue
     for i, line in enumerate(f.read_text().split("\n"), 1):
-        for m in re.finditer(r"\b(fontSize|lineHeight|letterSpacing):\s*([^,}]+)", line):
+        for m in re.finditer(r"\b(fontSize|lineHeight|letterSpacing|fontWeight):\s*([^,}]+)", line):
             if "var(--" not in m[2]: bad.append(f"{f.name}:{i}  размер в коде: {m[0]}")
 if "--count" in sys.argv: print(len(bad)); sys.exit(0)
 if bad:
