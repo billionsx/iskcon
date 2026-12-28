@@ -40,6 +40,7 @@ export function Pin({ len, steps, className, label, chapter, part, style, childr
 /** drop — отдать заготовки сцены, когда она осталась далеко позади. */
 export type Draw = { (g: CanvasRenderingContext2D, w: number, h: number, p: number, t: number): void; drop?: () => void };
 
+/* Наблюдатель смотрит от самой страницы (.mds): она прокручивается внутри окна, и без root запас rootMargin не действует — сцены начинали готовиться, только когда уже въехали, и въезжали чёрными. */
 /** Плотность холста под силу устройству. Каждая новая плотность — новый холст в памяти видеопроцессора, на ноутбуке это четверть
  *  секунды без кадров, поэтому плотность меняется только на входе сцены (step), а не посреди листания. Стало не быстрее — дело
  *  не в рисунке, и чёткость возвращается. Совсем тяжело (меньше 15 кадров) — worn, и сцена видеопроцессора уходит к простому холсту. */
@@ -95,8 +96,8 @@ function Glass({ shade, className, lead, onFlat }: { shade: Shade; className?: s
       odd = !odd; if (p === from && had === grow && odd && w < 735 && owner === me) return;
       beat.tick(gap); if (beat.worn > 4) { onFlat(); return; } once();
     };
-    const io = new IntersectionObserver((es) => { if (!es[es.length - 1].isIntersecting) return; const s = st(); if (!s || s.dead(shade)) { onFlat(); return; } bye ??= s.on(() => { if (s.dead(shade)) onFlat(); else if (still && !done && box.isConnected) once(); }); s.want(shade); if (still && !done) once(); }, { rootMargin: "450% 0px" });   // сборка на телефоне идёт до двух секунд: начинаем за четыре экрана, иначе сцена въезжает чёрной
-    const eye = new IntersectionObserver((es) => { shown = es[es.length - 1].isIntersecting && !still; if (shown && !raf) { last = 0; raf = requestAnimationFrame(tick); } else if (!shown) drop(); }, { rootMargin: "12% 0px" });
+    const io = new IntersectionObserver((es) => { if (!es[es.length - 1].isIntersecting) return; const s = st(); if (!s || s.dead(shade)) { onFlat(); return; } bye ??= s.on(() => { if (s.dead(shade)) onFlat(); else if (still && !done && box.isConnected) once(); }); s.want(shade); if (still && !done) once(); }, { root: box.closest(".mds"), rootMargin: "450% 0px" });   // сборка на телефоне идёт до двух секунд: начинаем за четыре экрана, иначе сцена въезжает чёрной
+    const eye = new IntersectionObserver((es) => { shown = es[es.length - 1].isIntersecting && !still; if (shown && !raf) { last = 0; raf = requestAnimationFrame(tick); } else if (!shown) drop(); }, { root: box.closest(".mds"), rootMargin: "12% 0px" });
     const ro = new ResizeObserver(() => { const s = st(); if (!s || owner !== me || made < 0 || (box.clientWidth === w && box.clientHeight === h)) return; size(s.canvas); once(); });
     io.observe(box); eye.observe(box); ro.observe(box);
     return () => { io.disconnect(); eye.disconnect(); ro.disconnect(); bye?.(); cancelAnimationFrame(raf); drop(); };
@@ -136,8 +137,8 @@ function Flat({ draw, className, lead }: { draw: Draw; className?: string; lead:
       if (still) { if (near && made < 0) { size(); paint(1, 0); } return; }
       seen = near; if (!near) { free(); return; }
       clearTimeout(leave); last = 0; if (made < 0) { size(); p = now0(); paint(p, performance.now() / 1000); } if (!raf) raf = requestAnimationFrame(tick);
-    }, { rootMargin: "40% 0px" });
-    const eye = new IntersectionObserver((es) => { eyed = es[es.length - 1].isIntersecting; if (eyed && seen && !raf) { last = 0; raf = requestAnimationFrame(tick); } }, { rootMargin: "2% 0px" }); eye.observe(box);   // холст готов заранее, но рисует, только пока он на экране
+    }, { root: box.closest(".mds"), rootMargin: "40% 0px" });
+    const eye = new IntersectionObserver((es) => { eyed = es[es.length - 1].isIntersecting; if (eyed && seen && !raf) { last = 0; raf = requestAnimationFrame(tick); } }, { root: box.closest(".mds"), rootMargin: "2% 0px" }); eye.observe(box);   // холст готов заранее, но рисует, только пока он на экране
     const ro = new ResizeObserver(() => { if (made < 0 || (box.clientWidth === w && box.clientHeight === h)) return; size(); paint(still ? 1 : Math.max(0, p), still ? 0 : performance.now() / 1000); });
     const grown = () => { if (still && made >= 0) paint(1, 0); }; window.addEventListener("mds-flora", grown);   // сцена в покое дорисует листву, когда файл пришёл
     ro.observe(box); io.observe(box);

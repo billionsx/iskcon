@@ -463,6 +463,7 @@
 /* ════ закреплённые сцены: экран стоит, прокрутка ведёт действие (stage.tsx) ════ */
 .mds-pin { position: relative; height: calc(100svh * var(--len, 3)); margin-top: clamp(0px, 5vw - 20px, 72px); }
 .mds .mds-pin:is(.is-waves, .is-seed, .is-hill) { margin-top: -10svh; } .mds .mds-pin:is(.is-waves, .is-seed, .is-hill) .mds-stage::before { display: none; }   /* рисунок этих сцен стоит низко: они въезжают раньше, а верх у них прозрачен, и последние слова перед ними видны целиком */
+.mds .mds-deeds + .mds-pin.is-stars { margin-top: -34svh; } .mds-calm .mds-deeds + .mds-pin.is-stars { margin-top: 0; } .mds .mds-deeds + .is-stars .mds-stage::before { display: none; }   /* последние слова об учениках стоят на чёрном: свет учеников поднимается сразу под ними */
 @media (max-width: 734px) { .mds .mds-pin:is(.is-stars, .is-goloka) { margin-top: -8svh; } .mds .mds-pin:is(.is-stars, .is-goloka) .mds-stage::before { display: none; } }
 .mds-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .mds-canvas { position: absolute; display: block; pointer-events: none; }

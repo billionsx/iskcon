@@ -21,7 +21,7 @@ const VOICE = "JyokIiUuPyspHx4gICopUFVNOkFNNExDPDQuS08/MDpAPDU8Sp2dmXBUkV9+U2hLQ
 const NAME = `
 uniform vec4 D;
 float voice(float s) { return texture(tZ, vec2(fract(s / 10.6667), .5)).r; }
-float ring(vec2 d, float k, float w, float lag) { float r = length(d); float e = voice(T - lag - r * 1.5) * .92 + .08; return sin(r * k - T * w) * e * exp(-r * 1.15) / (1. + r * 1.4); }
+float ring(vec2 d, float k, float w, float lag) { float r = length(d); float e = voice(T - lag - r * 1.5) * .74 + .26; return sin(r * k - T * w) * e * exp(-r * 1.15) / (1. + r * 1.4); }
 void main() {
   vec2 q = at(), c = A.xy; float K = B.x, F = B.y, him = B.z; float R = A.z * .62;
   vec2 d = (q - c) / R; d.y /= mix(.36, 1., B.w); float r = length(d); vec2 warp = vec2(vn(d * 2.6 + T * .13), vn(d * 2.6 + 9. - T * .11)) - .5; vec2 e = d + warp * .1;
@@ -29,7 +29,7 @@ void main() {
   float slope = (h - (ring(e * .982, 46., 7.6, 0.) + .5 * ring(e * .982, 93., 13., .02))) * 2.2; float crest = pow(sat(.4 + h * 1.6), 5.), edge = smoothstep(2.3, .5, r);
   float open = 1. - F, still = (1. - K * .86) * (1. - K * exp(-r * r * 2.6)); float vg = smoothstep(1., .42, length((q - c) / vec2(S.x * .5, min(c.y, S.y - c.y)))); vec3 cold = vec3(.10, .2, .62), warm = vec3(1., .72, .3);
   vec3 col = mix(cold, warm, sat(.25 + h * 1.6 + exp(-r * 2.2) * .7)) * (crest * 1.5 + sat(slope) * .5) * edge * still * open;
-  col += vec3(1., .78, .4) * exp(-r * r * 9.) * voice(T) * .8 * still * open + vec3(.03, .05, .17) * exp(-r * r * .9) * .12 * open; col *= vg;
+  col += vec3(1., .78, .4) * exp(-r * r * 9.) * (.3 + .7 * voice(T)) * .8 * still * open + vec3(.03, .05, .17) * exp(-r * r * .9) * .12 * open; col *= vg;
   /* свет кругов собирается в буквы: сперва мягкие пятна там, где круги проходят сквозь имя, потом чёткий край */
   vec2 u = (q - c) / vec2(A.z, A.w) / (1. + F * .34) + .5; float in_ = step(0., u.x) * step(u.x, 1.) * step(0., u.y) * step(u.y, 1.);
   float soft = textureLod(tY, u, 4.6).r, mid = textureLod(tY, u, 2.6 + F * 3.4).r, ink = textureLod(tY, u, F * 5.).r * in_; soft *= in_; mid *= in_;
