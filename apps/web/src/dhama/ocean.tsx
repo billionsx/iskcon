@@ -51,7 +51,7 @@ void main() {
   float dep = sat((pc.y - 1752.) / 700.); vec2 r = vec2(vn(vec2(pc.x * .011, pc.y * .055 - T * .8)), vn(vec2(pc.x * .009 + 7., pc.y * .07 - T * 1.05))) - .5; vec2 rip = r * dep * vec2(46., 22.) * step(1752., pc.y);
   vec3 c = water(pc + rip); if (A.w > .5) c = mix(c, water(vec2(pc.x * .93 + 811., pc.y) + rip.yx * vec2(1., .5)), smoothstep(.3, .7, vn(pc * vec2(.0021, .006) + 3.)) * step(1752., pc.y));
   c *= 1. + r.x * dep * .5;
-  float up = (A.y - q.y) / S.y; vec3 dawn = vec3(1., .66, .3); c += dawn * B.w * (.30 * exp(-abs(up - .06) * 5.) + .10 * exp(-abs(up) * 1.6)) * (up > 0. ? 1. : .35);
+  float up = (A.y - q.y) / S.y; vec3 dawn = vec3(1., .66, .3); c += dawn * B.w * (.42 * exp(-abs(up - .06) * 4.4) + .10 * exp(-abs(up) * 1.6)) * (up > 0. ? 1. : .35);
   if (k > .002) {
     float Z = s * D.x; vec2 w = (q - A.xy) / Z; if (B.y > .5 && B.y < 1.5) w.x = -w.x; float n = w.x / 603.; float hill = 1.;
     if (B.y > .5 && B.y < 1.5) n += .15 * (1. - n * n); if (B.y > 1.5) { n = n * .9 - .13 * (1. - n * n); hill = 1. - .16 * exp(-pow((n + .28) / .16, 2.)); }
@@ -72,7 +72,7 @@ const place = (w: number, h: number, far: number) => {
 };
 const glass = (P: Plan): Shade => ({
   key: "tide", frag: OCEAN, scale: 2, dense: true, pics: () => [bitmap(calmSea), bitmap(waveSea)],
-  set: (w, h, p, time) => { const v = sea(P, p), a = place(w, h, v.far); return { A: [a.x + Math.sin(time * 0.17) * w * 0.006, a.y + Math.sin(time * 0.5) * 2, a.s, a.wide || a.s * 1206 < w ? 1 : 0], B: [v.k * (1 + 0.012 * Math.sin(time * 0.6)), v.form, v.far, v.gold], D: [a.big, 0, 0, 0] }; },
+  set: (w, h, p, time) => { const v = sea(P, p), a = place(w, h, v.far); a.big += 0.34 * v.far * v.gold; return { A: [a.x + Math.sin(time * 0.17) * w * 0.006, a.y + Math.sin(time * 0.5) * 2, a.s, a.wide || a.s * 1206 < w ? 1 : 0], B: [v.k * (1 + 0.012 * Math.sin(time * 0.6)), v.form, v.far, v.gold], D: [a.big, 0, 0, 0] }; },
 });
 /* ── два океана: одна вода, два света над ней, синий и золотой; с прокруткой они сходятся, и вода становится одной.
  *  A: уровень горизонта, точек экрана в точке кадра, где два света; B: сближение, где кончается рисунок ── */
@@ -123,7 +123,7 @@ export function Ocean({ s, lit, source }: { s: Tide; lit: (x: string, key?: stri
             {i === 0 && <h2>{typo(s.title)}</h2>}
             {b.label && <span className="mds-gold">{typo(b.label)}</span>}
             {b.honor && <small>{typo(b.honor)}</small>}
-            {b.roll && <ol>{b.roll.map((x, j) => <li key={j} data-roll>{typo(x)}</li>)}</ol>}
+            {b.roll && <ol>{b.roll.map((x, j) => <li key={j} data-roll className={x.length > 27 ? "long" : undefined}>{typo(x)}</li>)}</ol>}
             {b.names && <ul className={b.names.length > 4 ? "many" : b.names.length > 1 ? "few" : undefined}>{b.names.map((x, j) => <li key={j}>{typo(x)}</li>)}</ul>}
             {b.after && <small>{typo(b.after)}</small>}
             {b.text && (b.own ? <p>{mind(own(b.text))}</p> : <figure><blockquote style={VERSE}>{lit(typo(b.text), hotIn(typo(b.text), b.key))}</blockquote>{b.sign && source(b.sign)}{b.note && <small>{typo(own(b.note))}</small>}</figure>)}
