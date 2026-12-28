@@ -102,8 +102,8 @@ export const PLATES: Record<string, Shade> = {
   seed: make("bimba", BIMBA, () => (wide() ? [sproutD, bimbaD] : [sproutM, bimbaM]), { m: [1206, 1421], d: [2400, 1326], at: { m: [0.5, 0], d: [0.5, 0] }, foot: 0.58, size: 1, shift: 0.12, low: 34, dark: 0, field: 0.64, sky: 26 }, (p) => [sm((p - 0.34) / 0.34), 0, 0, 0]),
 };
 PLATES.dawn = make("dawn", DAWN, () => [wide() ? dawnD : dawnM], { m: [900, 1250], d: [1800, 994], at: { m: [0.5, 0.3], d: [0.5, 0.36] }, foot: 0.64, size: 1, shift: 0.14, low: 0, dark: 0.05, field: 0.56, sky: 60 }, (p) => [hourOf(p), 0, 0, 0]);
-PLATES.one = make("tree", TREE, () => (wide() ? [treeD, fruitD] : [treeM, fruitM]), { m: [1180, 1290], d: [1760, 1100], at: { m: [0.5, 0.55], d: [0.5, 0.5] }, foot: 0.61, size: 1, shift: 0.22, low: 0, dark: 0, field: 0.44, sky: 10, pull: 0.015 }, (p) => [sm((p - 0.34) / 0.44), sm((p + 0.05) / 0.3), 0, 0]);
-PLATES.tree = make("crown", TREE, () => (wide() ? [crownD, ripeD] : [crownM, ripeM]), { m: [1180, 1240], d: [1760, 1100], at: { m: [0.5, 0.45], d: [0.5, 0.5] }, foot: 0.61, size: 1, shift: 0.27, low: 0, dark: 0, field: 0.44, sky: 10, pull: 0.015 }, (p) => [sm((p - 0.3) / 0.4), sm((p + 0.05) / 0.3), 0, 0]);
+PLATES.one = make("tree", TREE, () => (wide() ? [treeD, fruitD] : [treeM, fruitM]), { m: [1180, 1290], d: [1760, 1100], at: { m: [0.5, 0.55], d: [0.5, 0.5] }, foot: 0.61, size: 1, shift: 0.22, low: 0, dark: 0, field: 0.44, sky: 10, pull: 0.015 }, (p) => [sm((p - 0.3) / 0.7), sm((p + 0.05) / 0.3), 0, 0]);
+PLATES.tree = make("crown", TREE, () => (wide() ? [crownD, ripeD] : [crownM, ripeM]), { m: [1180, 1240], d: [1760, 1100], at: { m: [0.5, 0.45], d: [0.5, 0.5] }, foot: 0.61, size: 1, shift: 0.27, low: 0, dark: 0, field: 0.44, sky: 10, pull: 0.015 }, (p) => [sm((p - 0.2) / 0.8), sm((p + 0.05) / 0.3), 0, 0]);
 /** Простой холст: та же картина без движения воды. */
 const still = new Map<string, HTMLImageElement>();
 const load = (src: string) => { let i = still.get(src); if (!i) { i = new Image(); i.src = src; i.onload = () => window.dispatchEvent(new Event("mds-flora")); still.set(src, i); } return i; };

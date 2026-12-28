@@ -73,7 +73,7 @@ void main() {
 }`;
 const bitmap = (src: string): Promise<TexImageSource> => fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(src)))).then((b) => createImageBitmap(b, { premultiplyAlpha: "premultiply" }));
 const place = (w: number, h: number, far: number) => {
-  const wide = w >= 1069; const s = wide ? h / 1250 : Math.min(w / 1206, h / 1900), base = h * (wide ? 0.74 : 0.745) + h * (wide ? 0.13 : 0.1) * far;
+  const wide = w >= 1069; const s = wide ? h / 1250 : Math.min(w / 1206, h / 1900), base = h * (wide ? 0.74 : h < 690 ? 0.8 : 0.745) + h * (wide ? 0.13 : 0.1) * far;
   return { x: w * (wide ? 0.7 + 0.11 * far : 0.5), y: base, s: wide ? s : Math.max(s, w / 1206), wide, big: 1 + (wide ? 0.56 : 0.62) * far };
 };
 const glass = (P: Plan): Shade => ({
