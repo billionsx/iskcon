@@ -531,11 +531,18 @@ function CardQuote({ x, row }: { x: Proof; row: boolean }) {
 function Proofs({ items, center, narrow, free, icons }: { items: Proof[]; center: boolean; narrow: boolean; free?: boolean; icons?: Icon[] }) {
   // рядом — только короткие; длинный стих, или короткий без пары, занимает всю ширину
   const cap = narrow ? 120 : 150, few = items.filter((x) => x.text.length <= cap); const cols = few.length < 2 ? 1 : few.length === 3 && few.every((x) => x.text.length <= 95) ? 3 : 2;
+  /* ряд телефона высотой с карточки, которые сейчас видны: длинная соседка за краем не держит под короткой пустоту */
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = box.current; if (!el || items.length < 2 || typeof ResizeObserver === "undefined") return; const cards = [...el.children] as HTMLElement[];
+    const fit = () => { if (getComputedStyle(el).display !== "flex") { el.style.height = ""; return; } const a = el.scrollLeft + 6, z = a + el.clientWidth - 12; const high = Math.max(...cards.filter((c) => c.offsetLeft < z && c.offsetLeft + c.offsetWidth > a).map((c) => c.offsetHeight), 0); if (high) el.style.height = `${high}px`; };
+    const ro = new ResizeObserver(fit); ro.observe(el); cards.forEach((c) => ro.observe(c)); el.addEventListener("scroll", fit, { passive: true }); fit(); return () => { ro.disconnect(); el.removeEventListener("scroll", fit); };
+  }, [items]);
   const row = cols === 1 ? [] : cols === 2 && few.length % 2 ? few.slice(0, -1) : few; const list = [...row, ...items.filter((x) => !row.includes(x))];
   return (
     <section className="mds-scene mds-proofs">
       <div className="mds-col" style={narrow ? undefined : { maxWidth: "var(--column)" }}>
-        <div className={`mds-proof-grid${items.length > 1 ? " many" : center ? " one" : ""}${free ? " free" : ""}`} style={vars({ "--cols": cols })}>{list.map((x, k) => (
+        <div ref={box} className={`mds-proof-grid${items.length > 1 ? " many" : center ? " one" : ""}${free ? " free" : ""}`} style={vars({ "--cols": cols })}>{list.map((x, k) => (
           <figure key={k} className={"mds-reveal" + (items.length > 1 && !row.includes(x) ? " full" : "") + (icons?.some((y) => x.text.includes(y.has)) ? " with" : "")} style={vars({ "--d": `${(k % 2) * 120}ms` })}>
             {iconOf(x.text, icons)}
             <CardQuote x={x} row={items.length > 1} />

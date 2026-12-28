@@ -236,7 +236,7 @@ function slope() {
 const drawHill: Draw = (g, w, h, p, t) => {
   g.clearRect(0, 0, w, h);
   const H = slope(); const u = Math.min(w * (w >= 735 ? 0.5 : 0.8), h * 0.62); const cx = w / 2, cy = h * (w >= 735 ? 0.6 : 0.52); const a = -0.5 + smooth(p) * 1; const c = Math.cos(a), s = Math.sin(a);
-  const rise = 0.3 + 0.7 * smooth((p - 0.02) / 0.45), dawn = smooth((p - 0.2) / 0.6); const small = w < 735;
+  const rise = (w < 735 ? 1.5 : 1) * (0.5 + 0.5 * smooth((p - 0.02) / 0.45)), dawn = smooth((p - 0.2) / 0.6); const small = w < 735;
   const mid = cx + u * 0.625 * c * (1 / (1 - 0.4 * s) - 1 / (1 + 0.4 * s));   // ближний склон в перспективе длиннее: сдвиг держит холм ровно посередине, под светом
   g.globalCompositeOperation = "lighter"; aura(g, cx, cy - u * (0.1 + 0.2 * dawn), u * (0.6 + 0.16 * dawn), 0.16 + 0.84 * dawn); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
   for (let i = 0; i < H.length; i += 4) {
@@ -421,7 +421,7 @@ const burn = (g: CanvasRenderingContext2D, x: number, y: number, H: number, t: n
 const breath = (t: number, id: number) => 0.92 + 0.05 * Math.sin(t * 5.3 + id * 3.1) * Math.sin(t * 1.1 + id) + 0.03 * Math.sin(t * 9.7 + id * 1.7);
 const drawLamps: Draw = (g, w, h, p, t) => {   // один большой огонь; от него по одному загораются восемь малых — и только тогда становятся видны
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h);
-  const wide = w >= 735; const U = Math.min(w, h * (wide ? 1.15 : 0.92)); const cx = w / 2, cy = h * 0.56, S0 = U * 0.27, q = p * 1.1;
+  const wide = w >= 735; const U = Math.min(w, h * (wide ? 1.15 : 0.92)); const cx = w / 2, cy = wide ? h * 0.56 : Math.min(h * 0.56, 24 + h * 0.35 + U * 0.12), S0 = U * (wide ? 0.27 : 0.3), q = p * 1.1;   // телефон: круг огней стоит посередине между шапкой и словами
   const at = (i: number) => { const n = Math.ceil(i / 2), k = i % 2 ? -1 : 1; return i ? { x: cx + k * U * (0.085 + 0.082 * n), y: cy - U * (0.2 - 0.012 * n * n), S: S0 * (0.3 + 0.035 * n), on: smooth((q - 0.1 - i * 0.092) / 0.07) } : { x: cx, y: cy, S: S0, on: 1 }; };
   g.globalCompositeOperation = "lighter"; aura(g, cx, cy - S0 * 0.5, U * (0.42 + 0.22 * p), 0.36 + 0.2 * p); g.save(); g.translate(cx, cy + S0 * 0.42); g.scale(1, 0.16); aura(g, 0, 0, U * 0.42, 0.55); g.restore();
   for (let i = 1; i <= 8; i++) {   // искра несёт огонь к следующему светильнику
@@ -545,7 +545,7 @@ const orb = (key: string, [a, b, c]: [string, string, string]) => stamp("orb-" +
   const f = g.createRadialGradient(256, 256, 0, 256, 256, 256); f.addColorStop(0, `rgba(${a},0.95)`); f.addColorStop(0.07, `rgba(${a},0.72)`); f.addColorStop(0.17, `rgba(${b},0.46)`); f.addColorStop(0.4, `rgba(${b},0.2)`); f.addColorStop(0.7, `rgba(${c},0.08)`); f.addColorStop(1, `rgba(${c},0)`); g.fillStyle = f; g.fillRect(0, 0, 512, 512);
 });
 const drawHeart: Draw = (g, w, h, p, t) => {
-  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const wide = w >= 735, m = Math.min(w, h * 0.5), cx = w / 2, cy = h * 0.37; const near = smooth(p / 0.42), beat = 0.5 + 0.5 * Math.sin(t * 1.5), turn = -0.5 + p * 2.4 + t * 0.06; const d = m * (0.33 - 0.11 * near), R = m * 0.28;
+  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const wide = w >= 735, m = wide ? Math.min(w, h * 0.5) : Math.min(w * 1.08, h * 0.62), cx = w / 2, cy = h * 0.37; const near = smooth(p / 0.42), beat = 0.5 + 0.5 * Math.sin(t * 1.5), turn = -0.5 + p * 2.4 + t * 0.06; const d = m * (0.33 - 0.11 * near), R = m * 0.28;
   const blue = orb("blue", ["226,240,255", "92,150,255", "40,70,220"]), gold = orb("gold", ["255,250,226", "255,196,92", "214,116,24"]); const put = (s: CanvasImageSource, x: number, y: number, r: number, a: number, spin = 0) => { g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(spin); g.drawImage(s, -r, -r, r * 2, r * 2); g.restore(); };
   const ax = cx - Math.cos(turn) * d, ay = cy - Math.sin(turn) * d * 0.42, bx = cx + Math.cos(turn) * d, by = cy + Math.sin(turn) * d * 0.42;
   g.globalCompositeOperation = "screen"; for (const [k, a] of [[1.6, 0.55], [0.95, 0.9]]) { put(blue, ax, ay, R * k * (1.02 + 0.03 * beat), a, t * 0.05); put(gold, bx, by, R * k * (1.05 - 0.03 * beat), a, -t * 0.05); }
@@ -639,7 +639,7 @@ const lotusTime = (p: number) => (p < 0.29 ? (p / 0.29) * 54 : p < 0.4 ? 54 + sm
 const drawGoloka = film("goloka", LOTUS, lotusTime, (w, h) => { const land = window.innerWidth > window.innerHeight; if (w >= 735 && land) { const s = Math.min(h * 1.02, w * 0.51); return [w * 0.738 - s / 2, h * 0.52 - s / 2, s]; } if (w >= 735) { const s = Math.min(w * 1.02, h * 1.2); return [(w - s) / 2, h * 0.54 - s / 2, s]; } const s = Math.min(w * 1.04, h * 0.72); return [(w - s) / 2, h * 0.31 - s / 2, s]; });
 export const SCENES = { vines: drawVines, souls: drawSouls, journey: drawJourney, goloka: drawGoloka, wait: drawWait, hidden: drawHidden, dharma: drawDharma, braid: drawBraid, one: drawOne, tree: drawTree, oceans: drawOceans, drop: drawDrop, garland: drawGarland, name: drawName, hill: drawHill, years: drawYears, lamps: drawLamps, waves: drawWaves, stars: drawStars, heart: drawHeart, voyage: drawVoyage, seed: drawSeed, pillars: drawPillars, };
 /** Сколько действия проходит на входе: сцена встаёт уже живой, а не пустой. */
-const LEAD: Partial<Record<keyof typeof SCENES, number>> = { vines: 0.34, souls: 0.1, wait: 0.42, hidden: 0.42, dharma: 0.2, braid: 0.12, one: 0.1, tree: 0.36, oceans: 0.12, drop: 0.16, garland: 0.1, name: 0.03, hill: 0.24, years: 0.14, lamps: 0.16, waves: 0.05, stars: 0.12, heart: 0.2, voyage: 0.04, seed: 0.24, pillars: 0.08, };
+const LEAD: Partial<Record<keyof typeof SCENES, number>> = { vines: 0.34, souls: 0.1, wait: 0.42, hidden: 0.42, dharma: 0.2, braid: 0.12, one: 0.1, tree: 0.36, oceans: 0.12, drop: 0.16, garland: 0.1, name: 0.12, hill: 0.42, years: 0.14, lamps: 0.16, waves: 0.05, stars: 0.12, heart: 0.2, voyage: 0.04, seed: 0.24, pillars: 0.08, };
 /** Где кончается рисунок сцены, в долях её холста: [телефон, широкий экран]. Слово владельца 28.12.2026 о древе и светильниках:
  *  «Наляписто» — слова лежали на рисунке. Теперь на экране один образ, а под ним слова: холст растягивается так, чтобы
  *  этот край пришёлся ровно над первой строкой, сколько бы строк ни было и какой бы ни был телефон. */

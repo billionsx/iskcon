@@ -56,7 +56,7 @@
 
   --mds-gutter: var(--gutter);
   --mds-read: 692px;
-  --mds-gap: var(--section);
+  --mds-gap: calc(var(--section) - 28px);   /* мера раздела — от строки до строки: воздух самих строк уже внутри неё. «Расстояния конские» (владелец, 28.12.2026) */
   --mds-ease: var(--ease-out);
   --mds-tile: clamp(164px, 42vw, 248px);
   --mds-tile-feed: clamp(132px, 34vw, 208px);
@@ -270,7 +270,7 @@
 .mds-tight { padding-top: clamp(40px, 6vw, 72px); }
 
 /* веха */
-.mds-mile { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-top: clamp(28px, 4vw, 44px); border-top: 1px solid var(--mds-line); }
+.mds-mile { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: -20px; padding-top: 28px; border-top: 1px solid var(--mds-line); }
 .mds-mile b { font-family: var(--font-display); font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); font-weight: 600; font-variant-numeric: tabular-nums; }
 .mds-mile p.mds-text { margin-top: 0.9em; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 400; color: var(--mds-ink-2); }
 .mds-mile p { margin: 0; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); font-weight: 400; color: var(--mds-ink); text-wrap: pretty; }
@@ -447,7 +447,7 @@
 .mds-dim em { font-style: inherit; color: var(--mds-ink); }
 /* на телефоне несколько цитат — не стена, а карточки в сторону: следующая видна краем */
 @media (max-width: 734px) {
-  .mds-proof-grid.many { display: flex; gap: 12px; margin: 0 calc(-1 * var(--mds-gutter)); padding: 0 var(--mds-gutter); scroll-padding-left: var(--mds-gutter); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .mds-proof-grid.many { display: flex; gap: 12px; margin: 0 calc(-1 * var(--mds-gutter)); padding: 0 var(--mds-gutter); scroll-padding-left: var(--mds-gutter); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; transition: height 0.4s var(--mds-ease); }
   /* карточка по высоте своих слов, верх у всех на одной линии: «Зачем такая пустота снизу?» (владелец, 28.12.2026) */ .mds-proof-grid.many { align-items: flex-start; }
   .mds-proof-grid.many::-webkit-scrollbar { display: none; }
   .mds-proof-grid.many figure { flex: 0 0 min(82%, 400px); padding: 24px 22px; border: none; border-radius: var(--radius); background: var(--mds-card); scroll-snap-align: start; }
@@ -603,6 +603,7 @@
 .mds-pin .mds-stage::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 132px; background: linear-gradient(to bottom, rgb(0, 0, 0) 34%, rgba(0, 0, 0, 0)); pointer-events: none; }
 .mds-pin .mds-stage > :is(figure, .mds-steps, .mds-way-say) { z-index: 2; }
 .mds-pin :is(figure > *) { transition: opacity 0.45s var(--mds-ease); } .mds-pin.soon :is(.mds-stage > figure > *) { opacity: 0; }
+.mds-pin.soon .mds-stage > figure > .mds-steps:has(> .mds-step.on > .mds-vision-pic) { opacity: 1; }   /* первым шагом снимок: он въезжает вместе со сценой, а не после чёрного экрана */
 .mds-calm .mds-stage::before, .mds-wave .mds-stage::before, .mds-way .mds-stage::before { display: none; }
 .mds-way .mds-stage::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 128px; background: linear-gradient(to top, rgb(0, 0, 0) 12%, rgba(0, 0, 0, 0)); pointer-events: none; }   /* золотой свет махабхавы уходит вверх растворяясь, а не обрывается линией */ .mds-calm .mds-way .mds-stage::after { display: none; }
 @media (min-width: 1069px) { .mds-way .mds-stage::after { height: 72px; } }
@@ -641,6 +642,7 @@
 @media (min-width: 735px) { .mds-vision.is-vines .mds-canvas-full { height: 100%; } .mds-vision.is-vines figure { inset: 0; display: grid; place-content: center; padding: 12svh 20vw 0; } .mds-vision.is-vines .mds-steps { align-items: center; } .mds-vision.is-vines blockquote.own { max-width: 19em; } }
 /* гирлянда обнимает слова: текст стоит внутри круга */
 .mds-mark { height: 0; }
+.mds-pin + :is(.mds-scene, .mds-look) { padding-top: calc(var(--mds-gap) - 24px); }   /* под словами сцены уже есть её нижнее поле */
 .mds-vision.is-garland figure { inset: 0; display: grid; place-content: center; padding: 0 14vw; background: none; }
 .mds-vision.is-garland .mds-steps { align-items: center; }
 .mds-vision.is-garland blockquote { max-width: 19em; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
@@ -954,7 +956,7 @@
 .mds-thanks { margin-top: clamp(80px, 13vw, 190px); } .mds-thanks p { max-width: 20em; margin: 0 0 clamp(20px, 2.6vw, 36px); font-family: var(--font-display); font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); font-weight: 600; color: var(--mds-ink); text-wrap: balance; } .mds-thanks p:first-child { max-width: 15em; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); }
 .mds-wave-turn { margin: clamp(18px, 3svh, 34px) 0 0; font-family: var(--font-display); font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); font-weight: 600; text-wrap: balance; } .mds-acharya-say cite { display: block; margin-top: 10px; font-style: normal; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--mds-ink-2); text-wrap: balance; }
 @media (min-width: 735px) { .mds-vision:is(.is-name) .mds-canvas-full { left: 42vw; width: 58vw; } }
-@media (max-width: 734px) { .mds-pin .mds-src, .mds-pin .mds-by { box-sizing: border-box; padding-right: 62px; } .mds-pin:is(.mds-earth, .is-garland) :is(.mds-src, .mds-by) { padding: 0; } .mds-pin:is(.mds-earth, .is-garland) .mds-src { justify-items: center; } }   /* кнопка «дальше» не ложится на подпись */
+@media (max-width: 734px) { .mds-pin .mds-src, .mds-pin .mds-by { box-sizing: border-box; padding-right: 62px; } .mds-pin:is(.mds-earth, .is-garland) :is(.mds-src, .mds-by) { padding: 0; } .mds-pin:is(.mds-earth, .is-garland) .mds-src { justify-items: center; } }   /* кнопка «дальше» не ложится на подпись */ @media (max-width: 734px) { .mds-vision:not(.is-garland) .mds-step > :is(blockquote, .mds-vision-note, .mds-dwell):last-child { box-sizing: border-box; padding-right: 62px; } }
 
 /* тихая глава: слово слева, стих справа; на телефоне одно под другим */
 .mds-tale { max-width: var(--column); margin: 0 auto; display: grid; gap: clamp(64px, 9vw, 128px); } .mds-tale-row { display: grid; gap: 30px; } .mds-tale-row p { max-width: 21em; margin: 0; font-family: var(--font-display); font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; color: var(--mds-ink); text-wrap: pretty; } .mds-tale-row.lead p { max-width: 14em; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); text-wrap: balance; } .mds-tale-row figure { margin: 0; } .mds-tale-row blockquote { max-width: 25em; margin: 0; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: rgb(214, 214, 219); text-wrap: pretty; } .mds-tale-row figure .mds-src { margin-top: 16px; }
