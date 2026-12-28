@@ -292,16 +292,18 @@ function Lead({ text }: { text: string }) {
 }
 
 /** Фильм: обложка и кнопка; плеер подгружается только по нажатию. */
+const COVERS = ["maxresdefault", "hq720", "sddefault", "hqdefault"] as const;
 function Film({ id }: { id: string }) {
   const [on, setOn] = useState(false);
-  const [small, setSmall] = useState(false);
+  const [step, setStep] = useState(0);   // не у каждого видео есть обложка 1280 точек: берётся следующая по величине
+  const next = () => setStep((k) => Math.min(k + 1, COVERS.length - 1));
   return (
     <div className="mds-film mds-reveal">
       {on
         ? <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1`} title={t("Видео")} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
         : <button type="button" aria-label={t("Смотреть видео")} onClick={() => setOn(true)}>
-            <img src={`https://i.ytimg.com/vi/${id}/${small ? "hqdefault" : "maxresdefault"}.jpg`} alt="" loading="lazy" decoding="async"
-              onLoad={(e) => { if (!small && e.currentTarget.naturalWidth <= 120) setSmall(true); }} onError={() => setSmall(true)} />
+            <img src={`https://i.ytimg.com/vi/${id}/${COVERS[step]}.jpg`} alt="" loading="lazy" decoding="async"
+              onLoad={(e) => { if (e.currentTarget.naturalWidth <= 120) next(); }} onError={next} />
             <PlayMark />
           </button>}
     </div>
