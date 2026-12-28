@@ -54,7 +54,7 @@ void main() {
   c *= 1. + r.x * dep * .5;
   float up = (A.y - q.y) / S.y; vec3 dawn = vec3(1., .66, .3); c += dawn * B.w * (.42 * exp(-abs(up - .06) * 4.4) + .10 * exp(-abs(up) * 1.6)) * (up > 0. ? 1. : .35);
   if (D.y > .5 && B.z > .002) {   // Мак: беспрецедентная волна во всю ширину экрана встаёт из воды
-    float f = B.z, z = max(S.x / 2560., S.y / 1440.) * (1.04 + .05 * B.w), yb = mix(S.y * .76, max(S.y * .83, S.y * .43 + 605. * z), f), up2 = q.y < yb ? mix(.05, 1., f) : 1.; vec2 u = vec2((q.x - S.x) / (2560. * z) + 1., .66 + (q.y - yb) / (1440. * z) / up2); float high = sat((.66 - u.y) * 3.), low = sat((u.y - .66) * 3.);
+    float f = B.z, z = max(S.x / 2560., S.y / 1440.) * (1.04 + .05 * B.w), yb = mix(S.y * .76, max(S.y * .83, S.y * .46 + 605. * z), f), up2 = q.y < yb ? mix(.05, 1., f) : 1.; vec2 u = vec2((q.x - S.x) / (2560. * z) + 1., .66 + (q.y - yb) / (1440. * z) / up2); float high = sat((.66 - u.y) * 3.), low = sat((u.y - .66) * 3.);
     u += (vec2(vn(u * 16. + vec2(T * .5, 0.)), vn(u * 18. + vec2(5., T * .65))) - .5) * vec2(.011, .009) * high * step(.1, u.y) + (vec2(vn(vec2(u.x * 14., u.y * 60. - T * .8)), vn(vec2(u.x * 11. + 7., u.y * 80. - T))) - .5) * vec2(.022, .012) * low;
     vec3 g = texture(tZ, clamp(u, vec2(.002), vec2(.998))).rgb; g *= 1. + .16 * B.w; g += dawn * B.w * .16 * exp(-length((q - vec2(S.x * .62, S.y * .4)) / S.x) * 3.); g *= mix(.62, 1., smoothstep(.02, .56, q.x / S.x + max(0., q.y / S.y - .42))); c = mix(c, g, smoothstep(0., .4, f)); k = D.y > .5 ? k * (1. - smoothstep(0., .4, f)) : k;
   }
