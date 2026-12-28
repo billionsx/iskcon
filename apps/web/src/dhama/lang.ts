@@ -28,7 +28,7 @@ export function readLang() {
 }
 export function setLang(to: Lang) {
   try { localStorage.setItem(KEEP, to); } catch { /* память браузера закрыта — язык живёт в адресе */ }
-  const go = () => { lang = to; const at = here(); if (at === "/" || at === RU_AT) history.replaceState(history.state, "", (to === "en" ? "/" : RU_AT) + location.hash); tell(); };
+  const go = () => { lang = to; const at = here(); if (at === "/" || at === RU_AT) history.replaceState(history.state, "", (to === "en" ? "/" : RU_AT) + location.hash); document.title = to === "en" ? "Mahābhāva Dhāma" : "Mahābhāva Dhāma: Махабхава Дхама"; tell(); };
   if (to === "en" && !dict) void load().then(() => { if (dict) go(); }); else go();   // английские слова сначала приходят, потом страница меняется
 }
 let source = false;
