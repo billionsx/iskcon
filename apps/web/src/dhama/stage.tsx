@@ -95,7 +95,7 @@ function Glass({ shade, className, lead, onFlat }: { shade: Shade; className?: s
       odd = !odd; if (p === from && had === grow && odd && w < 735 && owner === me) return;
       beat.tick(gap); if (beat.worn > 4) { onFlat(); return; } once();
     };
-    const io = new IntersectionObserver((es) => { if (!es[es.length - 1].isIntersecting) return; const s = st(); if (!s || s.dead(shade)) { onFlat(); return; } bye ??= s.on(() => { if (s.dead(shade)) onFlat(); else if (still && !done && box.isConnected) once(); }); s.want(shade); if (still && !done) once(); }, { rootMargin: "120% 0px" });
+    const io = new IntersectionObserver((es) => { if (!es[es.length - 1].isIntersecting) return; const s = st(); if (!s || s.dead(shade)) { onFlat(); return; } bye ??= s.on(() => { if (s.dead(shade)) onFlat(); else if (still && !done && box.isConnected) once(); }); s.want(shade); if (still && !done) once(); }, { rootMargin: "450% 0px" });   // сборка на телефоне идёт до двух секунд: начинаем за четыре экрана, иначе сцена въезжает чёрной
     const eye = new IntersectionObserver((es) => { shown = es[es.length - 1].isIntersecting && !still; if (shown && !raf) { last = 0; raf = requestAnimationFrame(tick); } else if (!shown) drop(); }, { rootMargin: "12% 0px" });
     const ro = new ResizeObserver(() => { const s = st(); if (!s || owner !== me || made < 0 || (box.clientWidth === w && box.clientHeight === h)) return; size(s.canvas); once(); });
     io.observe(box); eye.observe(box); ro.observe(box);
