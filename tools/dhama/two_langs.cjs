@@ -61,7 +61,7 @@ const set = (en) => {
  *   node tools/dhama/two_langs.cjs файл --accept "слова владельца и дата"
  */
 function accepted(scenes) {
-  const file = ROOT + "/docs/dhama/accepted.json", first = (o) => { let r = ""; const go = (v, k) => { if (r) return; if (typeof v === "string") { if (!["t", "fx", "look", "kind", "id"].includes(k) && v.trim()) r = v; } else if (Array.isArray(v)) v.forEach((x) => go(x, k)); else if (v && typeof v === "object") for (const [q, x] of Object.entries(v)) go(x, q); }; go(o, ""); return (r || o.id || "").replace(/[\u00a0\u2060]/g, (c) => (c === "\u2060" ? "" : " ")).slice(0, 70); };
+  const file = ROOT + "/docs/dhama/accepted.json", first = (o) => { let r = ""; const go = (v, k) => { if (r) return; if (typeof v === "string") { v = v.replace(/-l\.webp$/, ".webp"); /* тот же снимок крупнее */ if (!["t", "fx", "look", "kind", "id"].includes(k) && v.trim()) r = v; } else if (Array.isArray(v)) v.forEach((x) => go(x, k)); else if (v && typeof v === "object") for (const [q, x] of Object.entries(v)) go(x, q); }; go(o, ""); return (r || o.id || "").replace(/[\u00a0\u2060]/g, (c) => (c === "\u2060" ? "" : " ")).slice(0, 70); };
   const steps = (s) => { const v = s.parts ?? s.steps ?? s.rows ?? s.items ?? s.images ?? s.photos ?? s.quotes ?? s.more; return Array.isArray(v) ? v.length : 0; };
   const now = scenes.map((s) => ({ t: s.t, ...(s.fx ? { fx: s.fx } : {}), has: first(s), n: steps(s), proofs: (s.proofs ?? []).reduce((m, p) => m + (p.items?.length ?? 1), 0) })), id = (x) => `${x.t}${x.fx ? ":" + x.fx : ""}|${x.has}`;
   const say = process.argv.indexOf("--accept"); const was = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : { words: [], near: [], blocks: [] };
@@ -74,6 +74,10 @@ function accepted(scenes) {
   for (const [p, q] of was.near) { const j = now.findIndex((x) => `${x.t}${x.fx ? ":" + x.fx : ""}` === p); if (j < 0 || now[j + 1]?.t !== q) out.push(`сразу за «${p}» должен стоять «${q}»`); }
   const used = new Set(scenes.map((s) => s.fx).filter(Boolean)), keys = (/export const SCENES = \{([^}]*)\}/.exec(fs.readFileSync(D + "visions.tsx", "utf8"))?.[1] ?? "").split(",").map((x) => x.split(":")[0].trim()).filter(Boolean);
   for (const k of keys) if (!used.has(k)) out.push(`сцена «${k}» нарисована, но на странице её нет`);
+  // ряд иконок принят 28.12.2026: «Да, ставь». Стоит сразу за первым экраном, до определения с лианами; те же знаки стоят в меню
+  const show = fs.readFileSync(D + "MahabhavaShow.tsx", "utf8"), nav = fs.readFileSync(D + "course.tsx", "utf8"), parts = [.../const PARTS = \[(.*?)\] as const/.exec(nav)?.[1].matchAll(/\["(\w+)"/g) ?? []].map((m) => m[1]);
+  if (!/<\/section>\s*<Lineup \/>\s*<main /.test(show)) out.push("ряд иконок должен стоять сразу за первым экраном"); if ((nav.match(/<Face n=/g) ?? []).length < 2) out.push("иконки должны стоять и в ряду, и в меню");
+  if (parts.length !== 7) out.push(`в ряду семь частей, а не ${parts.length}`); for (const k of parts) if (!fs.existsSync(`${ROOT}/apps/web/public/signs/${k}.svg`)) out.push(`нет иконки «${k}»`);
   if (!out.length) console.log(`ПРИНЯТОЕ: все ${was.blocks.length} блоков на месте`); return out;
 }
 const ODD = [];
