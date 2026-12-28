@@ -101,7 +101,7 @@
   .mds-parts button:hover, .mds-parts button[aria-current] { color: rgb(255, 255, 255); } .mds-parts button[aria-current] { font-weight: 600; }
 }
 /* лист: выходит из-под шапки за 0.24 с, строки приходят на 4 точки сверху, каждая чуть позже прежней */
-.mds-menu { position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 100svh; overflow-y: auto; overscroll-behavior: contain; padding: calc(env(safe-area-inset-top, 0px) + var(--bar) + 20px) 22px calc(env(safe-area-inset-bottom, 0px) + 36px); background: rgb(22, 22, 23);
+.mds-menu { position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 100svh; overflow-y: auto; overscroll-behavior: contain; padding: calc(env(safe-area-inset-top, 0px) + var(--bar) + 20px) var(--gutter) calc(env(safe-area-inset-bottom, 0px) + 36px); background: rgb(22, 22, 23);
   visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path 0.24s 0.12s var(--apple-ease), visibility 0s 0.36s; }
 .mds-nav.open .mds-menu { visibility: visible; clip-path: inset(0); transition: clip-path 0.24s var(--apple-ease), visibility 0s; }
 .mds-menu ul { margin: 0; padding: 0; list-style: none; } .mds-menu-more { display: none; }
@@ -109,8 +109,8 @@
 .mds-nav.open .mds-menu li { opacity: 1; transform: none; transition: opacity 0.32s calc(0.08s + var(--i) * 0.02s) var(--apple-ease), transform 0.32s calc(0.08s + var(--i) * 0.02s) var(--apple-ease); }
 .mds-nav.open .mds-menu :is(h4, section button) { opacity: 1; transform: none; transition: opacity 0.32s calc(0.16s + var(--c) * 0.04s + var(--i, 0) * 0.02s) var(--apple-ease), transform 0.32s calc(0.16s + var(--c) * 0.04s + var(--i, 0) * 0.02s) var(--apple-ease), color 0.32s var(--apple-ease); }
 .mds-menu .big { display: flex; align-items: center; gap: 16px; width: 100%; min-height: var(--step-menu); padding: 9px 0; text-align: left; font-size: var(--t-menu); line-height: var(--l-menu); letter-spacing: var(--k-menu); font-weight: 600; text-wrap: balance; color: rgba(255, 255, 255, 0.8); transition: color 0.32s var(--apple-ease); }
-.mds-menu .big .mds-face { flex: none; width: 72px; height: 53px; margin: -6px -6px 0 -14px; opacity: 0.86; transition: opacity 0.32s var(--apple-ease); } .mds-menu .big:is(:hover, [aria-current]) { color: rgb(255, 255, 255); } .mds-menu .big:is(:hover, [aria-current]) .mds-face { opacity: 1; }
-.mds-menu li > div { display: none; padding: 0 0 10px; } .mds-menu li:is(.now, .tail) > div { display: block; } .mds-menu li.tail > div { margin-top: 12px; padding: 12px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.mds-menu .big .mds-face { flex: none; width: 72px; height: 53px; margin: -6px -6px 0 -14px; opacity: 0.86; transition: opacity 0.32s var(--apple-ease); } .mds-menu .big .mds-face[src*="home"] { transform: scale(0.8); } .mds-menu .big:is(:hover, [aria-current]) { color: rgb(255, 255, 255); } .mds-menu .big:is(:hover, [aria-current]) .mds-face { opacity: 1; }
+.mds-menu li > div { display: none; padding: 0 0 10px 68px; } .mds-menu li:is(.now, .tail) > div { display: block; } .mds-menu li.tail > div { margin-top: 12px; padding: 12px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.12); }
 .mds-menu li > div button { display: block; width: 100%; min-height: 44px; padding: 10px 0; text-align: left; font-family: var(--font-text); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 400; color: rgba(255, 255, 255, 0.8); text-wrap: pretty; } .mds-menu li > div button[aria-current] { color: rgb(255, 255, 255); }
 .mds-menu button:active { opacity: 0.6; }
 .mds-menu-veil { display: none; }

@@ -85,11 +85,11 @@ function canopy() {
 }
 const drawTree: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h);
-  const M = canopy(), wide = w >= 735, oy = h * 0.6, u = Math.min((oy - Math.max(h * 0.11, 78)) / tall, (w * 0.46) / span), ox = w / 2; const life = 0.22 + p * 1.7, ripe = smooth((p - 0.34) / 0.4), q0 = wide ? 1.7 : 1.45;
+  const M = canopy(), wide = w >= 735, oy = h * 0.6, u = Math.min((oy - Math.max(h * 0.11, 78)) / tall, (w * 0.46) / span), ox = w / 2; const life = 0.22 + p * 1.7, ripe = smooth((p - 0.34) / 0.4), q0 = wide ? 1.95 : 1.6;
   g.globalCompositeOperation = "lighter"; aura(g, ox, oy - u * tall * 0.6, u * 0.95, 0.12 + 0.3 * ripe); g.save(); g.translate(ox, oy); g.scale(1, 0.12); aura(g, 0, 0, u * 0.6, 0.4 * smooth(life / 0.5)); g.restore(); g.globalCompositeOperation = "source-over";
   for (let i = 0; i < M.length; i += 5) {
     const k = smooth((life - M[i + 2]) / 0.16); if (k <= 0) continue; const x = M[i], y = M[i + 1], d = M[i + 3], z = M[i + 4], leaf = d > 8; const sway = Math.sin(t * 0.5 + y * 2.6 + (leaf ? z * 4 : 0)) * (leaf ? 0.012 : 0.007) * -y; const tw = 0.74 + 0.26 * Math.sin(t * 1.5 + z * 40);
-    const s = q0 * (leaf ? 0.8 + 0.9 * z : 1.05), warm = leaf ? clamp(0.15 + z * 0.5 + ripe * 0.5) : clamp(0.55 + 0.45 * z); g.fillStyle = leaf ? `rgba(${(96 + 156 * warm) | 0},${(158 + 58 * warm) | 0},${(104 + 24 * warm) | 0},${(k * tw * (0.5 + 0.45 * z)).toFixed(2)})` : `rgba(${(176 + 78 * warm) | 0},${(124 + 84 * warm) | 0},${(62 + 72 * warm) | 0},${(k * (0.42 + 0.5 * z)).toFixed(2)})`;
+    const s = q0 * (leaf ? 0.8 + 0.9 * z : 1.05), warm = leaf ? clamp(0.15 + z * 0.5 + ripe * 0.5) : clamp(0.55 + 0.45 * z); g.fillStyle = leaf ? `rgba(${(108 + 147 * warm) | 0},${(182 + 44 * warm) | 0},${(112 + 34 * warm) | 0},${clamp(k * tw * (0.72 + 0.42 * z)).toFixed(2)})` : `rgba(${(176 + 78 * warm) | 0},${(124 + 84 * warm) | 0},${(62 + 72 * warm) | 0},${clamp(k * (0.66 + 0.42 * z)).toFixed(2)})`;
     g.fillRect(ox + (x + sway) * u - s / 2, oy + (y * (0.9 + 0.1 * k)) * u - s / 2, s, s);
   }
   g.globalCompositeOperation = "lighter"; fruit.forEach((b, i) => {   // плоды любви: свет некоторых тихо опускается к людям
@@ -237,13 +237,13 @@ const drawHill: Draw = (g, w, h, p, t) => {
   g.clearRect(0, 0, w, h);
   const H = slope(); const u = Math.min(w * 0.8, h * 0.62); const cx = w / 2, cy = h * (w >= 735 ? 0.6 : 0.52); const a = -0.5 + smooth(p) * 1; const c = Math.cos(a), s = Math.sin(a);
   const rise = 0.3 + 0.7 * smooth((p - 0.02) / 0.45), dawn = smooth((p - 0.2) / 0.6); const small = w < 735;
-  g.globalCompositeOperation = "lighter"; aura(g, cx, cy - u * (0.1 + 0.2 * dawn), u * (0.55 + 0.14 * dawn), 0.8 * dawn); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
+  g.globalCompositeOperation = "lighter"; aura(g, cx, cy - u * (0.1 + 0.2 * dawn), u * (0.6 + 0.16 * dawn), 0.16 + 0.84 * dawn); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
   for (let i = 0; i < H.length; i += 4) {
     const x = H[i] * c - H[i + 2] * s, z = H[i] * s + H[i + 2] * c; const y = H[i + 1] * rise; const f = 1 / (1 + z * 0.32);
     const X = cx + x * u * f, Y = cy + (0.2 * f + z * 0.1 - y * f * 0.94) * u; if (X < 0 || X > w) continue;
     const hgt = clamp(H[i + 1] / 0.6); const tw = 0.7 + 0.3 * Math.sin(t * 1.4 + H[i + 3] * 40); const warm = clamp(hgt * 0.75 + dawn * 0.5 - 0.15);
-    const k = clamp((0.42 + 0.5 * hgt * (0.4 + 0.6 * dawn) + 0.24 * (1 - z)) * tw); const q = (small ? 1.9 : 2.1) * f * (0.8 + 0.5 * hgt);
-    g.fillStyle = `rgba(${(78 + 170 * warm) | 0},${(138 + 72 * warm) | 0},${(104 + 8 * warm) | 0},${k.toFixed(2)})`; g.fillRect(X - q / 2, Y - q / 2, q, q);
+    const k = clamp((0.66 + 0.5 * hgt * (0.5 + 0.5 * dawn) + 0.24 * (1 - z)) * tw); const q = (small ? 2 : 2.3) * f * (0.84 + 0.5 * hgt) * (H[i + 3] > 0.965 ? 1.7 : 1);
+    g.fillStyle = `rgba(${(92 + 163 * warm) | 0},${(172 + 52 * warm) | 0},${(116 + 20 * warm) | 0},${k.toFixed(2)})`; g.fillRect(X - q / 2, Y - q / 2, q, q);
   }
   g.globalCompositeOperation = "lighter";
   for (let i = 0; i < 18; i++) {   // слёзы: капли света опускаются на камень
