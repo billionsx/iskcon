@@ -10,6 +10,11 @@ for p in [x for x in paths if x.endswith("@sheet")]:   # лист кадров: 
     p = p[:-6]; name = os.path.splitext(os.path.basename(p))[0]; u = "https://mahabhava.com" + p; d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", u], capture_output=True, text=True).stdout or 0)
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", u, "-vf", f"fps={16 / max(d, 1)},scale=-2:300,tile=8x2", "-frames:v", "1", "-q:v", "4", f"{out}/{name}-sheet.jpg"], capture_output=True, text=True); print("ЛИСТ", name, round(d, 1), r.stderr[:200])
 paths = [x for x in paths if not x.endswith("@sheet")]
+for p in [x for x in paths if "@frame," in x]:   # один кадр ролика в полном размере: путь.mp4@frame,секунда
+    import subprocess
+    p, _, at = p.partition("@frame,"); name = os.path.splitext(os.path.basename(p))[0]
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", at, "-i", "https://mahabhava.com" + p, "-frames:v", "1", "-q:v", "2", f"{out}/{name}-{at}.jpg"], capture_output=True, text=True); print("КАДР", name, at, r.stderr[:200])
+paths = [x for x in paths if "@frame," not in x]
 for p in [x for x in paths if ".mp4" in x or ".m4a" in x]:   # голос киртана: громкость по кадрам, из неё сцена берёт рисунок волн
     import json, subprocess, struct, math
     p, _, at = p.partition("@"); a, _, n = (at or "0,60").partition(","); name = os.path.splitext(os.path.basename(p))[0]
