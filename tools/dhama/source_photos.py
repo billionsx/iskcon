@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Фотографии главной страницы iskcone.com: отобраны владельцем (28.12.2026: «Фото тоже там отобранные хорошие»).
+
+view — скачать все в полном размере, сложить уменьшенные копии листами и размеры: выбрать, что встанет в презентацию.
+put имя=адрес … — положить выбранные оригиналы в своё хранилище (/media/site/…), без ссылок на чужой сервер.
+"""
+import io, json, re, sys, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+SRC = Path("docs/data/dhama/source-iskcone-main.html")
+RX = re.compile(r"https://(?:static|thb|optim)\.tildacdn\.\w+/[^\"')\s\\&]+\.(?:jpe?g|png|webp|JPE?G)")
+
+
+def grab(u):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=90) as r: return r.read()
+    except Exception as e:
+        print("::warning::", u, e); return None
+
+
+def view(out):
+    from PIL import Image, ImageDraw, ImageOps
+    out.mkdir(parents=True, exist_ok=True); urls = []
+    for u in RX.findall(SRC.read_text(errors="replace")):
+        if "thb.tildacdn" in u or "/js/" in u or "/css/" in u: continue
+        if u not in urls: urls.append(u)
+    with ThreadPoolExecutor(8) as ex: got = list(ex.map(grab, urls))
+    rows = []
+    for u, d in zip(urls, got):
+        if not d: continue
+        try: im = ImageOps.exif_transpose(Image.open(io.BytesIO(d))).convert("RGB")
+        except Exception: continue
+        rows.append({"n": len(rows), "u": u, "w": im.width, "h": im.height, "kb": len(d) // 1024}); im.thumbnail((420, 420)); rows[-1]["im"] = im
+    for s in range(0, len(rows), 24):
+        sh = Image.new("RGB", (6 * 430, 4 * 450), (40, 40, 40)); dr = ImageDraw.Draw(sh)
+        for k, r in enumerate(rows[s:s + 24]):
+            x, y = (k % 6) * 430 + 5, (k // 6) * 450 + 5; sh.paste(r["im"], (x, y + 18)); dr.text((x, y), f"{r['n']}  {r['w']}x{r['h']}  {r['kb']}k", fill=(255, 255, 255))
+        sh.save(out / f"sheet-{s // 24}.jpg", quality=84)
+    (out / "list.json").write_text(json.dumps([{k: v for k, v in r.items() if k != "im"} for r in rows], ensure_ascii=False, indent=0)); print("снимков", len(rows))
+
+
+def put(pairs):
+    sys.path.insert(0, str(Path(__file__).resolve().parent)); import visits_media as vm
+    from PIL import Image, ImageOps
+    s3 = vm.s3()
+    for p in pairs:
+        name, u = p.split("=", 1); d = grab(u)
+        if not d: raise SystemExit(f"нет снимка {u}")
+        im = ImageOps.exif_transpose(Image.open(io.BytesIO(d))).convert("RGB"); b = io.BytesIO(); w = im.width
+        if max(im.size) > 2880: im.thumbnail((2880, 2880), Image.LANCZOS)
+        im.save(b, "JPEG", quality=90, progressive=True, optimize=True)
+        s3.put_object(Bucket=vm.BUCKET, Key=f"site/{name}.jpg", Body=b.getvalue(), ContentType="image/jpeg", CacheControl="public, max-age=31536000, immutable"); print(f"/media/site/{name}.jpg", im.size, "было", w, len(b.getvalue()) // 1024, "КБ")
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "view": view(Path(sys.argv[2]))
+    else: put(sys.argv[2:])
