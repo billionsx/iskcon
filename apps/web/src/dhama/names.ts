@@ -79,7 +79,7 @@ uniform vec4 D;
 const vec3 GOLD = vec3(1., .60, .20), BLUE = vec3(.12, .38, 1.), PALE = vec3(1., .93, .82);
 ${CORD}void main() {
   vec2 q = at(); float U = D.x, form = B.x, meet = B.y, born = B.z, u1 = U * D.y, u2 = U * D.z; vec2 a = vec2(A.x, mix(A.y, A.w, meet)), b = vec2(A.x, mix(A.z, A.w, meet)), f = vec2(A.x, A.w);
-  float open = form * (1. - sm(meet * 1.7)), rise = sm(born * 1.15 - .15), turn = sm(meet * 1.7 - .6), one = sm(born * 1.6), big = U * (.12 + .10 * sin(3.14159 * sm(meet))); vec3 cool = turn < .5 ? mix(BLUE, vec3(.80, .86, 1.), turn * 2.) : mix(vec3(.80, .86, 1.), GOLD, turn * 2. - 1.);
+  float open = form * (1. - sm(meet * 1.7)), rise = sm(born * 1.15 - .15), turn = sm(meet * 1.7 - .6), one = sm(born * 1.6), big = U * (.12 + .06 * sin(3.14159 * sm(meet))); vec3 cool = turn < .5 ? mix(BLUE, vec3(.80, .86, 1.), turn * 2.) : mix(vec3(.80, .86, 1.), GOLD, turn * 2. - 1.);
   vec3 c = vec3(0.), ca = vec3(0.), cb = ca, cf = ca; if (one < 1.) { ca = cord(q, a, U, u1, 0, open, U * D.y * 1.86, big, 0., 0.) * (1. - one); cb = cord(q, b, U, u1, 1, open, U * .415, big, 1.7, 0.) * (1. - one); } if (one > 0.) cf = cord(q, f, U, u2, 2, rise, U * .425, big * 1.1, .6, 0.) * one;
   c += mix(GOLD, PALE, .15) * (ca.x + cf.x) * .62 + mix(GOLD, PALE, .27) * (ca.y + cf.y) * 1.25 + GOLD * (ca.z + cf.z); c += mix(cool, PALE, .10) * cb.x * .72 + mix(cool, vec3(.82, .92, 1.), .34) * cb.y * 1.35 + cool * cb.z * 1.4;
   c *= smoothstep(0., 24., q.x) * smoothstep(S.x, S.x - 24., q.x) * smoothstep(D.w, D.w - 40., q.y); fin(c * 1.25);
@@ -102,7 +102,7 @@ export const flatNames = (l: Tongue, foot: () => number): Draw => (g, w, h, p) =
     if (a < 0.01) return; g.strokeStyle = color; g.lineWidth = 0.7;
     for (let i = 0; i < 24; i++) { const k = i / 23, lean = 1 - 0.85 * open; g.globalAlpha = a * (open * 0.4 * (1 - Math.pow(Math.abs(k * 2 - 1), 3)) + (1 - open) * 0.6 * (1 - 0.7 * k)); g.beginPath(); for (let q = 0; q <= 160; q++) { const X = (q / 160) * w, x = (X - s.x) / s.U, side = Math.max(Math.abs(X - s.x) - half, 0) / s.U, fan = open * Math.exp(-side * side * 90), env = ((1 - open) * Math.exp(-x * x * 5) + open * (0.045 + 0.955 * (1 - Math.exp(-side * side * 200)))) * Math.exp(-side * 1.6); const Y = y + amp * env * (1 - 0.85 * k * lean) * (Math.sin(x * 11 + seed + 2 * k) + 0.38 * Math.sin(x * 23 + seed * 2 + 3.2 * k)) + (k - 0.5) * u * 1.42 * fan; if (q) g.lineTo(X, Y); else g.moveTo(X, Y); } g.stroke(); }
   };
-  const open = t.form * (1 - sm(t.meet * 1.7)), one = sm(t.born * 1.6), wave = s.U * (0.12 + 0.1 * Math.sin(Math.PI * sm(t.meet)));
+  const open = t.form * (1 - sm(t.meet * 1.7)), one = sm(t.born * 1.6), wave = s.U * (0.12 + 0.06 * Math.sin(Math.PI * sm(t.meet)));
   cord(s.y - gap, s.U * s.k, open, s.U * s.k * 1.86, wave, 0, "rgb(236,184,84)", 1 - one); cord(s.y + gap, s.U * s.k, open, s.U * 0.415, wave, 1.7, "rgb(96,150,255)", 1 - one); cord(s.y, s.U * s.n, sm(t.born * 1.15 - 0.15), s.U * 0.425, wave * 1.1, 0.6, "rgb(236,184,84)", one);
   put(WORDS[l][0], s.y - gap, s.U * s.k, "rgb(255,205,110)", open); put(WORDS[l][1], s.y + gap, s.U * s.k, "rgb(150,190,255)", open); put(WORDS[l][2], s.y, s.U * s.n, "rgb(255,214,130)", t.born);
   g.globalAlpha = 1;
