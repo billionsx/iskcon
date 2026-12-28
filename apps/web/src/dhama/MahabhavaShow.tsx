@@ -19,10 +19,10 @@ import "./roles.css";
 import { PlayGlyph, type Guest } from "./DhamaGuests";
 import { FilmViewer, type Frame } from "./FilmViewer";
 import { SCRIPTURE_VOICE } from "../ui/voice";
-import { meter } from "./meter"; import { Wave, type Turn } from "./turn"; import { Ocean, type Tide } from "./ocean"; import { GlobeCanvas, Loop, Pin, River, calm, entry, progress, step as at } from "./stage";
+import { meter } from "./meter"; import { Wave, type Turn } from "./turn"; import { Ocean, type Tide } from "./ocean"; import { Canvas, GlobeCanvas, Loop, Pin, River, calm, entry, progress, step as at } from "./stage";
 import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName, useColumns } from "./galleries";
 import { Course, Lineup } from "./course";
-import { Numbers } from "./numbers";
+import { Numbers } from "./numbers"; import { flatNames, names } from "./names";
 import { Vision, flatDraws, rehearseScenes, type VisionFx, type VisionPart } from "./visions";
 import { english, setLang, t, tr, useLang, inRussian } from "./lang";
 import { warmFlora } from "./flora"; import { warmShades } from "./shade"; import { warmBrushes } from "./brushes";
@@ -341,13 +341,15 @@ function Prophecy({ s }: { s: Extract<Scene, { t: "prophecy" }> }) {
   );
 }
 
-/** Двое соединяются в Одного: стих идёт по предложениям, а два света сходятся в золотой. */
+/** Двое соединяются в Одного: стих идёт по предложениям, а два имени, золотое и синее, сходятся в одну золотую вибрацию (names.ts). */
 function Union({ text, sign }: { text: string; sign: string | null }) {
-  const parts = (text.match(/[^.!?]+(?:[.!?]+[»“”’]*)+/g) ?? [text]).map((x) => x.trim());
+  const parts = (text.match(/[^.!?]+(?:[.!?]+[»“”’]*)+/g) ?? [text]).map((x) => x.trim()), l = english() ? "en" : "ru", fig = useRef<HTMLElement>(null), foot = useRef<number>(0.55);
+  useEffect(() => { const f = fig.current, st = f?.parentElement; if (!f || !st) return; const see = () => { foot.current = Math.min(0.74, Math.max(0.36, (f.offsetTop + parseFloat(getComputedStyle(f).paddingTop)) / Math.max(1, st.clientHeight))); }; const ro = new ResizeObserver(see); ro.observe(f); ro.observe(st); see(); return () => ro.disconnect(); }, [text]);
+  const [shade, draw] = useMemo(() => [names(l, () => foot.current), flatNames(l, () => foot.current)] as const, [l]);
   return (
-    <Pin len={3} steps={parts.length} className="mds-union">
-      <div className="mds-lights" aria-hidden><i /><i /><b /></div>
-      <figure>
+    <Pin len={3.7} steps={parts.length} className="mds-union" label={typo(l === "en" ? "Hare Krishna. Gauranga" : "Харе Кришна. Гауранга")}>
+      <Canvas draw={draw} shade={shade} className="mds-canvas-full" lead={0.1} />
+      <figure ref={fig}>
         <blockquote className="mds-lines" style={VERSE}>{parts.map((x, k) => <span key={k} data-step={k} className={k ? undefined : "on"}>{typo(x)} </span>)}</blockquote>
         {sign && <Sign text={sign} />}
       </figure>
@@ -589,7 +591,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     const near = new Set<HTMLElement>(); const parts = new Map<HTMLElement, HTMLElement[]>();
     let tall = el.scrollHeight; const grow = new ResizeObserver(() => { tall = el.scrollHeight; }); const main = el.querySelector(".mds-main"); if (main) grow.observe(main);
     // --p нужен только тем, кого двигают стили; сцене на холсте он ни к чему, а каждая его запись — пересчёт стилей всего блока
-    const MOVED = ".mds-words, .mds-path, .mds-figure.wide, .mds-way-line, .mds-union, .mds-river, .mds-drift, .mds-two, .mds-thread, .mds-now-pic", mine = new Map<HTMLElement, boolean>();
+    const MOVED = ".mds-words, .mds-path, .mds-figure.wide, .mds-way-line, .mds-river, .mds-drift, .mds-two, .mds-thread, .mds-now-pic", mine = new Map<HTMLElement, boolean>();
     const moved = (n: HTMLElement) => { let k = mine.get(n); if (k === undefined) mine.set(n, (k = n.matches(MOVED) || !!n.querySelector(MOVED))); return k; };
     const paint = () => {
       raf = 0; const vh = el.clientHeight; const top = el.scrollTop;
