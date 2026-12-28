@@ -18,7 +18,7 @@ import holyCut from "./worlds/holy.webp"; import diyaPlate from "./worlds/diya.w
 import { film } from "./film"; import { drawPillars, drawSeed, drawVoyage } from "./gift";
 import { Canvas, earth, Pin, calm, clamp, glow, smooth, stamp, step, type Draw, sky } from "./stage";
 import { hotIn, typo, wholePlace } from "./canon";
-import { twin } from "./ocean"; import { PLATES, flatPlate } from "./plates"; import { ROUNDS, SHADES, rounds, type Shade } from "./shade";
+import { twin } from "./ocean"; import { PLATES, flatPlate, streams } from "./plates"; import { ROUNDS, SHADES, rounds, type Shade } from "./shade";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 
 /** Повторяемая случайность: фигура одинакова на каждом заходе. */
@@ -254,21 +254,14 @@ const drawHill: Draw = (g, w, h, p, t) => {
 };
 
 /* ── десять тысяч лет: точка — год; сначала виден один огонь, потом весь простор впереди ── */
-const drawYears: Draw = (g, w, h, p, t) => {
-  g.clearRect(0, 0, w, h);
-  const wide = w > h; const cols = wide ? 160 : w < 735 ? 110 : 80, rows = Math.ceil(10000 / cols); const past = new Date().getFullYear() - 1486;
-  const box = wide ? { x: w * 0.06, y: h * 0.13, w: w * 0.88 } : { x: w * 0.05, y: h * 0.13, w: w * 0.9 }; const cell = Math.min(box.w / cols, (h * (wide ? 0.44 : 0.5)) / rows); const left = (w - cell * cols) / 2;
-  const back = smooth((p - 0.12) / 0.62); const zoom = Math.exp(Math.log(26) * (1 - back)); const fx = ((past - 0.5) % cols) * cell, fy = Math.floor(past / cols) * cell;
-  const X = (x: number) => { const near = w / 2 + (x - fx) * zoom; return back >= 1 ? left + x : near + (left + x - near) * back; }; const Yy = (y: number) => { const near = h * 0.34 + (y - fy) * zoom; return back >= 1 ? box.y + y : near + (box.y + y - near) * back; };
-  const s = Math.max(1, cell * 0.56 * Math.pow(zoom, 0.72));
-  const paint = (from: number, to: number, style: string) => { g.fillStyle = style; for (let i = from; i < to; i++) { const x = X((i % cols + 0.5) * cell), y = Yy((Math.floor(i / cols) + 0.5) * cell); if (x < -s || x > w + s || y < -s || y > h * 0.66) continue; if (s > 3.4) { g.globalAlpha = smooth((Math.min(x, w - x) / w - 0.03) / 0.16); g.beginPath(); g.arc(x, y, s / 2, 0, TAU); g.fill(); g.globalAlpha = 1; } else g.fillRect(x - s / 2, y - s / 2, s, s); } };
-  g.globalCompositeOperation = "source-over";
-  if (back >= 1) {   // поле встало: десять тысяч точек — одна готовая картинка, а не десять тысяч рисунков на каждом кадре
-    const d = Math.min(2, window.devicePixelRatio || 1), W = cell * cols, V = cell * rows; const f = stamp(`years${Math.round(W)}x${Math.round(V)}`, 1, () => { /* размер ниже */ });
-    if (f.width === 1) { f.width = Math.ceil(W * d); f.height = Math.ceil(V * d); const q = f.getContext("2d"); if (q) { q.scale(d, d); for (let i = 0; i < 10000; i++) { q.fillStyle = i < past ? "rgb(244,208,112)" : "rgba(140,146,170,0.42)"; q.fillRect((i % cols + 0.5) * cell - s / 2, (Math.floor(i / cols) + 0.5) * cell - s / 2, s, s); } } }
-    g.globalAlpha = 1; g.drawImage(f, left, box.y, W, V);
-  } else { paint(past, 10000, `rgba(140,146,170,${(0.3 + 0.12 * back).toFixed(2)})`); paint(0, past, "rgb(244,208,112)"); }
-  g.globalCompositeOperation = "lighter"; light(g, X(((past - 1) % cols + 0.5) * cell), Yy((Math.floor((past - 1) / cols) + 0.5) * cell), Math.max(9, s * 2.4) * (1 + 0.1 * Math.sin(t * 2.4)), 1); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
+const drawYears: Draw = (g, w, h, p, t) => {   // одна линия времени: сперва видны прошедшие годы, потом взгляд отходит, и видно, как мало прошло
+  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const big = w >= 735, m = big ? Math.max(w * 0.0625, (w - 1260) / 2) : 24, L = w - 2 * m, past = new Date().getFullYear() - 1486, k = smooth((p - 0.3) / 0.42), span = 640 * Math.pow(10000 / 640, k), X = (y: number) => m + (y / span) * L, y0 = h * (big ? 0.44 : 0.4), grow = smooth(p / 0.24), lit = X(past * grow);
+  const face = (n: number, b: number) => `${b} ${n}px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", sans-serif`, year = (n: number) => { const s = Math.round(n), x = s >= 10000 ? (english() ? "10,000" : "10\u00a0000") : english() ? s.toLocaleString("en-US") : s >= 1000 ? `${Math.floor(s / 1000)}\u00a0${String(s % 1000).padStart(3, "0")}` : String(s); if (english()) return `${x} years`; const a = s % 100, c = s % 10; return `${x}\u00a0${a > 10 && a < 15 ? "лет" : c === 1 ? "год" : c > 1 && c < 5 ? "года" : "лет"}`; };
+  g.lineCap = "round"; g.textBaseline = "alphabetic"; g.textAlign = "left"; g.strokeStyle = "rgb(66,66,69)"; g.lineWidth = 3; g.beginPath(); g.moveTo(m, y0); g.lineTo(m + L, y0); g.stroke();
+  for (const [d, tall, a] of [[100, 8, 1 - smooth(k * 2.2)], [1000, 12, smooth((k - 0.35) / 0.4)]] as const) { if (a < 0.02) continue; g.globalAlpha = a; g.lineWidth = 1.5; g.strokeStyle = "rgb(110,110,115)"; g.beginPath(); for (let y = d; X(y) <= m + L + 1; y += d) { g.moveTo(X(y), y0 + 12); g.lineTo(X(y), y0 + 12 + tall); } g.stroke(); } g.globalAlpha = 1;
+  const c = g.createLinearGradient(m, 0, Math.max(lit, m + 1), 0); c.addColorStop(0, "rgb(176,126,44)"); c.addColorStop(1, "rgb(255,220,132)"); g.strokeStyle = c; g.lineWidth = 5; g.beginPath(); g.moveTo(m, y0); g.lineTo(Math.max(lit, m + 0.1), y0); g.stroke(); g.globalCompositeOperation = "lighter"; const r = 46 + 4 * Math.sin(t * 1.6), s = glow(); g.drawImage(s, lit - r, y0 - r, r * 2, r * 2); g.globalCompositeOperation = "source-over"; g.fillStyle = "rgb(255,248,226)"; g.beginPath(); g.arc(lit, y0, 5, 0, TAU); g.fill();
+  const size = big ? Math.min(120, w * 0.075) : Math.min(60, w * 0.148), show = k < 0.02 ? past * grow : past * Math.pow(10000 / past, k); g.fillStyle = "rgb(245,245,247)"; g.font = face(size, 600); g.fillText(year(show), m - size * 0.03, y0 - (big ? 58 : 44));
+  g.font = face(14, 400); g.fillStyle = "rgb(134,134,139)"; g.fillText("1486", m, y0 + 46); const now = String(1486 + past), at = Math.min(m + L - g.measureText(now).width, Math.max(m + 48, lit - g.measureText(now).width / 2)); g.globalAlpha = smooth((grow - 0.8) / 0.2); g.fillStyle = "rgb(244,214,122)"; g.fillText(now, at, y0 + 46); g.globalAlpha = 1; g.textAlign = "left";
 };
 
 /* ── мудрецы ждут: сотни огней сидят кругом, нить нисходит в середину, и они зажигаются один за другим ── */
@@ -648,7 +641,7 @@ const FLATS: Record<string, Draw> = Object.fromEntries(Object.keys(PLATES).map((
 const drawPlain: Draw = (g, w, h) => { g.clearRect(0, 0, w, h); };
 export const SCENES = { plain: drawPlain, orbit: drawOrbit, vines: drawVines, souls: drawSouls, journey: drawJourney, goloka: drawGoloka, wait: drawWait, hidden: drawHidden, dharma: drawDharma, braid: drawBraid, one: drawOne, tree: drawTree, oceans: drawOceans, drop: drawDrop, garland: drawGarland, name: drawName, hill: drawHill, years: drawYears, lamps: drawLamps, waves: drawWaves, stars: drawStars, heart: drawHeart, voyage: drawVoyage, seed: drawSeed, pillars: drawPillars, };
 /** Сколько действия проходит на входе: сцена встаёт уже живой, а не пустой. */
-const LEAD: Partial<Record<keyof typeof SCENES, number>> = { orbit: 0.08, vines: 0.34, souls: 0.1, wait: 0.12, hidden: 0.42, dharma: 0.2, braid: 0.12, one: 0.1, tree: 0.36, oceans: 0.12, drop: 0.16, garland: 0.1, name: 0.12, hill: 0.42, years: 0.14, lamps: 0.16, waves: 0.05, stars: 0.12, heart: 0.2, voyage: 0.04, seed: 0.06, pillars: 0.08, };
+const LEAD: Partial<Record<keyof typeof SCENES, number>> = { orbit: 0.08, vines: 0.34, souls: 0.1, wait: 0.12, hidden: 0.42, dharma: 0.2, braid: 0.12, one: 0.1, tree: 0.36, oceans: 0.12, drop: 0.16, garland: 0.1, name: 0.12, hill: 0.42, years: 0.06, lamps: 0.16, waves: 0.05, stars: 0.12, heart: 0.2, voyage: 0.04, seed: 0.06, pillars: 0.08, };
 /** Где кончается рисунок сцены, в долях её холста: [телефон, широкий экран]. Слово владельца 28.12.2026 о древе и светильниках:
  *  «Наляписто» — слова лежали на рисунке. Теперь на экране один образ, а под ним слова: холст растягивается так, чтобы
  *  этот край пришёлся ровно над первой строкой, сколько бы строк ни было и какой бы ни был телефон. */
@@ -665,7 +658,7 @@ export function rehearseScenes(draws: Draw[], w: number, h: number, quiet: () =>
   at = window.setTimeout(next, 0); return end;
 }
 /** Чем рисуют сцены этой страницы на простом холсте. Фильм Голоки на репетицию не идёт: его кадры грузятся, когда он близко. */
-export const flatDraws = (fx: string[]) => [...new Set(fx)].filter((x) => x in SCENES && !(x in SHADES) && !(x in PLATES) && x !== "oceans" && x !== "goloka" && x !== "plain").map((x) => SCENES[x as VisionFx]);
+export const flatDraws = (fx: string[]) => [...new Set(fx)].filter((x) => x in SCENES && !(x in SHADES) && !(x in PLATES) && x !== "oceans" && x !== "braid" && x !== "goloka" && x !== "plain").map((x) => SCENES[x as VisionFx]);
 export interface VisionPart { text: string; sign?: string | null; own?: boolean; key?: string; note?: string; name?: string; count?: boolean; eyebrow?: string; honor?: string; img?: string; ar?: [number, number]; alt?: string; who?: { name: string; sign: string; img?: string } }   // honor — полный титул мелкой строкой над именем; name — имя места или мира над словами, who — кто там живёт
 
 /** «1 раз», «2 раза», «14 раз». */
@@ -689,7 +682,7 @@ export function Vision({ fx, parts, legend, chapter, part, source, lit }: { fx: 
   }, []);
   return (
     <Pin len={1.8 + n * (n > 6 ? 0.84 : 0.88)} steps={n} className={`mds-vision is-${fx}`} chapter={chapter && typo(chapter)} part={part} style={{ "--foot": foot[0], "--foot-w": foot[1] } as CSSProperties}>
-      {fx !== "plain" && <Canvas draw={PLATES[fx] ? FLATS[fx] : SCENES[fx] ?? drawHill} shade={fx === "oceans" ? twin : PLATES[fx] ?? (SHADES as Partial<Record<string, Shade>>)[fx]} lead={LEAD[fx] ?? 0} className="mds-canvas-full" />}
+      {fx !== "plain" && <Canvas draw={PLATES[fx] ? FLATS[fx] : SCENES[fx] ?? drawHill} shade={fx === "oceans" ? twin : fx === "braid" ? streams : PLATES[fx] ?? (SHADES as Partial<Record<string, Shade>>)[fx]} lead={LEAD[fx] ?? 0} className="mds-canvas-full" />}
       <figure ref={fig}>
         <div className={lines ? undefined : "mds-steps"}>
           {lines ? <blockquote className="mds-lines" style={{ ...SCRIPTURE_VOICE, hyphens: "manual" }}>{lines.map((x, k) => <span key={k} data-step={k} className={k ? undefined : "on"}>{typo(x)} </span>)}</blockquote>

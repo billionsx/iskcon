@@ -822,7 +822,8 @@
 
 /* 16 такт */
 .mds-rhythm { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .mds-rhythm .mds-pic { width: 100%; } .mds-rhythm .big { grid-column: span 2; } @media (max-width: 734px) { .mds-rhythm .last { grid-column: span 2; } }
-@media (min-width: 735px) { .mds-rhythm { grid-template-columns: repeat(6, 1fr); gap: 10px; padding: 0 10px; grid-auto-flow: dense; } .mds-rhythm .big { grid-row: span 2; } }
+.mds-rhythm .row { display: contents; }
+@media (min-width: 735px) { .mds-rhythm .row { display: flex; grid-column: 1 / -1; gap: 10px; } .mds-rhythm .row > * { flex: var(--ar) 1 0; width: auto; aspect-ratio: var(--ar); } .mds-rhythm .row img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: auto; } .mds-rhythm { grid-template-columns: repeat(6, 1fr); gap: 10px; padding: 0 10px; grid-auto-flow: dense; } .mds-rhythm .big { grid-row: span 2; } }
 
 /* 17 полотна */
 .mds-triptych .mds-pic { width: 100%; }
@@ -1130,6 +1131,6 @@
 
 /* мысль без рисунка: стих стоит в середине чистого экрана, крупно */
 .mds-vision.is-plain figure { top: 0; display: grid; align-content: center; background: none; } .mds .mds-vision.is-plain .mds-stage::before, .mds .mds-vision.is-plain .mds-step::before { display: none; } .mds-vision.is-plain .mds-steps { align-items: center; }
-.mds .mds-vision.is-plain blockquote { max-width: 22em; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
-@media (min-width: 735px) { .mds .mds-vision.is-plain blockquote { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
+.mds .mds-vision.is-plain blockquote { max-width: 22em; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
+@media (min-width: 735px) { .mds .mds-vision.is-plain blockquote { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } }
 .mds-tale-row.bare .mds-tale-many blockquote { max-width: 24em; } @media (min-width: 735px) { .mds .mds-tale-row.bare { grid-template-columns: minmax(0, 1fr); } .mds-tale-row.bare .mds-tale-many { grid-template-columns: 1fr 1fr; } }

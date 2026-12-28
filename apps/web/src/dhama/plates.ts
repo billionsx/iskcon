@@ -80,3 +80,19 @@ export const flatPlate = (fx: string): Draw => (g, w, h, p) => {
   files[fx].forEach((f, i) => { const im = load(f); if (!im.complete || !im.naturalWidth) return; g.globalAlpha = i ? v.B![0] : 1; g.drawImage(im, x, y, W, V); }); g.globalAlpha = 1; const low = v.D![1], fade = g.createLinearGradient(0, low - h * 0.17, 0, low); fade.addColorStop(0, "rgba(0,0,0,0)"); fade.addColorStop(1, "rgb(0,0,0)"); g.fillStyle = fade; g.fillRect(0, low - h * 0.17, w, h);
   if (big) { const side = g.createLinearGradient(0, 0, w * v.D![0], 0); side.addColorStop(0, "rgb(0,0,0)"); side.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = side; g.fillRect(0, 0, w * v.D![0], h); }
 };
+
+/* ── четыре сампрадаи: четыре шёлковые струи света разного тона сходятся в одну золотую. A: середина, узел, где кончается рисунок, размах; B: чья очередь, слияние ── */
+const STREAMS = `
+vec3 tint(float i) { return i < .5 ? vec3(1., .80, .52) : i < 1.5 ? vec3(1., .46, .34) : i < 2.5 ? vec3(.55, .72, 1.) : vec3(.48, .92, .74); }
+void main() {
+  vec2 q = at(); float y = q.y / S.y, knot = A.y, one = B.y; vec3 c = vec3(0.); float u = A.w;
+  for (int n = 0; n < 4; n++) {
+    float i = float(n), side = (i - 1.5) / 1.5, down = smoothstep(-.12, knot, y); float bend = (1. - down) * (1. - down * .35); float x0 = A.x + side * u * bend + sin(y * 7. + i * 1.9 + T * .16) * u * .035 * (1. - down * .5) + side * u * .035 * smoothstep(knot, knot + .3, y) * (1. - one);
+    float wide = u * mix(.17, .06, down) * mix(1., 1.5, smoothstep(knot, A.z, y)); float d = (q.x - x0) / wide; if (abs(d) > 2.6) continue;
+    float body = exp(-d * d * 1.5), flow = fbm(vec2(d * 1.4 + i * 9., y * 5. - T * .22)), silk = pow(.5 + .5 * sin(d * 11. + flow * 8. + y * 5.), 4.), thread = pow(.5 + .5 * sin(d * 25. - flow * 13. + i), 10.);
+    float mine = 1. - smoothstep(.45, .95, abs(B.x - i - 1.)), on = max(.26 + .1 * step(i + 1.5, B.x), mine) ; on = mix(on, 1., one); vec3 k = mix(tint(i), vec3(1., .74, .34), one * smoothstep(knot * .2, knot * 1.05, y) + (1. - one) * .45 * smoothstep(knot * .8, knot * 1.3, y));
+    c += k * body * (silk * .85 + thread * 1.1 + .07) * on * (.55 + .9 * flow);
+  }
+  float r = length((q - vec2(A.x, knot * S.y)) / u); c += vec3(1., .72, .32) * (exp(-r * 5.) * .5 + exp(-r * r * 60.) * 1.6) * one * (.94 + .06 * sin(T * 1.7)); c *= smoothstep(-.02, .12, y) * smoothstep(A.z * S.y, (A.z - .24) * S.y, q.y); fin(c * 1.5);
+}`;
+export const streams: Shade = { key: "streams", frag: STREAMS, scale: 2, set: (w, h, p) => { const big = w >= 735, x = p * 6.8; return { A: [w / 2, 0.36, big ? 0.6 : 0.6, big ? Math.min(w * 0.3, 520) : w * 0.44], B: [x < 0.6 ? 0 : x, sm((p - 0.72) / 0.16)] }; } };
