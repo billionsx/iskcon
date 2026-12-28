@@ -18,7 +18,7 @@ import holyCut from "./worlds/holy.webp"; import diyaPlate from "./worlds/diya.w
 import { film } from "./film"; import { drawPillars, drawSeed, drawVoyage } from "./gift";
 import { Canvas, earth, Pin, calm, clamp, glow, smooth, stamp, step, type Draw, sky } from "./stage";
 import { hotIn, typo, wholePlace } from "./canon";
-import { twin } from "./ocean"; import { ROUNDS, SHADES, rounds, type Shade } from "./shade";
+import { twin } from "./ocean"; import { PLATES, flatPlate } from "./plates"; import { ROUNDS, SHADES, rounds, type Shade } from "./shade";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 
 /** Повторяемая случайность: фигура одинакова на каждом заходе. */
@@ -643,6 +643,7 @@ const drawOrbit: Draw = (g, w, h, p, t) => {
   for (let k = 0; k < n; k++) { const go = clamp(n - k), a = 0.14 + 0.84 * ((k * 5 / 14 + 0.3) % 1), az = k * 2.4 + t * 0.012; let was: [number, number] | null = null; for (let j = 0; j <= 90 * go; j++) { const f = (j / 90) * TAU, x = Math.cos(f), y = Math.sin(f) * Math.sin(a), z = Math.sin(f) * Math.cos(a), X = x * Math.cos(az) + z * Math.sin(az), Z = z * Math.cos(az) - x * Math.sin(az), at: [number, number] = [cx + X * R * 1.06, cy - y * R * 1.06], show = Z > 0 || Math.hypot(X, y) * 1.06 > 1; if (was && show) { g.strokeStyle = `rgba(255,206,110,${Z > 0 ? 0.85 : 0.3})`; g.beginPath(); g.moveTo(was[0], was[1]); g.lineTo(at[0], at[1]); g.stroke(); } was = at; } }
   g.globalCompositeOperation = "source-over";
 };
+const FLATS: Record<string, Draw> = Object.fromEntries(Object.keys(PLATES).map((x) => [x, flatPlate(x)]));
 /** Без рисунка: крупная мысль на чистом экране. */
 const drawPlain: Draw = (g, w, h) => { g.clearRect(0, 0, w, h); };
 export const SCENES = { plain: drawPlain, orbit: drawOrbit, vines: drawVines, souls: drawSouls, journey: drawJourney, goloka: drawGoloka, wait: drawWait, hidden: drawHidden, dharma: drawDharma, braid: drawBraid, one: drawOne, tree: drawTree, oceans: drawOceans, drop: drawDrop, garland: drawGarland, name: drawName, hill: drawHill, years: drawYears, lamps: drawLamps, waves: drawWaves, stars: drawStars, heart: drawHeart, voyage: drawVoyage, seed: drawSeed, pillars: drawPillars, };
@@ -651,7 +652,7 @@ const LEAD: Partial<Record<keyof typeof SCENES, number>> = { orbit: 0.08, vines:
 /** Где кончается рисунок сцены, в долях её холста: [телефон, широкий экран]. Слово владельца 28.12.2026 о древе и светильниках:
  *  «Наляписто» — слова лежали на рисунке. Теперь на экране один образ, а под ним слова: холст растягивается так, чтобы
  *  этот край пришёлся ровно над первой строкой, сколько бы строк ни было и какой бы ни был телефон. */
-const FOOT: Partial<Record<keyof typeof SCENES, [number, number]>> = { orbit: [0.62, 1], vines: [0.56, 1], souls: [0.66, 0.68], waves: [0.5, 0.52], tree: [0.61, 0.61], lamps: [0.7, 0.7], drop: [0.62, 1], hill: [0.62, 0.68], oceans: [0.84, 0.84], heart: [0.64, 0.64], journey: [0.6, 1], goloka: [0.56, 1], name: [0.6, 1], voyage: [0.6, 1], seed: [0.56, 0.6], pillars: [0.6, 0.62], };
+const FOOT: Partial<Record<keyof typeof SCENES, [number, number]>> = { orbit: [0.62, 1], vines: [0.56, 1], souls: [0.66, 0.68], wait: [0.62, 1], waves: [0.5, 0.52], tree: [0.61, 0.61], lamps: [0.7, 0.7], drop: [0.62, 1], hill: [0.62, 0.68], oceans: [0.84, 0.84], heart: [0.64, 0.64], journey: [0.6, 1], goloka: [0.56, 1], name: [0.6, 1], voyage: [0.6, 1], seed: [0.58, 1], pillars: [0.6, 1], };
 export type VisionFx = keyof typeof SCENES;
 /** Репетиция: первый раз видеопроцессор собирает каждый приём рисунка заново, и на этот миг страница замирала посреди листания.
  *  Поэтому сцены страницы заранее, пока читают первый экран, по разу рисуются на невидимом холсте — по одной и только в покое. */
@@ -664,7 +665,7 @@ export function rehearseScenes(draws: Draw[], w: number, h: number, quiet: () =>
   at = window.setTimeout(next, 0); return end;
 }
 /** Чем рисуют сцены этой страницы на простом холсте. Фильм Голоки на репетицию не идёт: его кадры грузятся, когда он близко. */
-export const flatDraws = (fx: string[]) => [...new Set(fx)].filter((x) => x in SCENES && !(x in SHADES) && x !== "goloka" && x !== "plain").map((x) => SCENES[x as VisionFx]);
+export const flatDraws = (fx: string[]) => [...new Set(fx)].filter((x) => x in SCENES && !(x in SHADES) && !(x in PLATES) && x !== "oceans" && x !== "goloka" && x !== "plain").map((x) => SCENES[x as VisionFx]);
 export interface VisionPart { text: string; sign?: string | null; own?: boolean; key?: string; note?: string; name?: string; count?: boolean; eyebrow?: string; honor?: string; img?: string; ar?: [number, number]; alt?: string; who?: { name: string; sign: string; img?: string } }   // honor — полный титул мелкой строкой над именем; name — имя места или мира над словами, who — кто там живёт
 
 /** «1 раз», «2 раза», «14 раз». */
@@ -688,7 +689,7 @@ export function Vision({ fx, parts, legend, chapter, part, source, lit }: { fx: 
   }, []);
   return (
     <Pin len={1.8 + n * (n > 6 ? 0.84 : 0.88)} steps={n} className={`mds-vision is-${fx}`} chapter={chapter && typo(chapter)} part={part} style={{ "--foot": foot[0], "--foot-w": foot[1] } as CSSProperties}>
-      {fx !== "plain" && <Canvas draw={SCENES[fx] ?? drawHill} shade={fx === "oceans" ? twin : (SHADES as Partial<Record<string, Shade>>)[fx]} lead={LEAD[fx] ?? 0} className="mds-canvas-full" />}
+      {fx !== "plain" && <Canvas draw={PLATES[fx] ? FLATS[fx] : SCENES[fx] ?? drawHill} shade={fx === "oceans" ? twin : PLATES[fx] ?? (SHADES as Partial<Record<string, Shade>>)[fx]} lead={LEAD[fx] ?? 0} className="mds-canvas-full" />}
       <figure ref={fig}>
         <div className={lines ? undefined : "mds-steps"}>
           {lines ? <blockquote className="mds-lines" style={{ ...SCRIPTURE_VOICE, hyphens: "manual" }}>{lines.map((x, k) => <span key={k} data-step={k} className={k ? undefined : "on"}>{typo(x)} </span>)}</blockquote>

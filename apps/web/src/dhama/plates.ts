@@ -1,0 +1,82 @@
+/**
+ * Сцены из одного снимка: картина с настоящим светом и объёмом (сняты заранее, tools/dhama/film), а движение считает видеопроцессор:
+ * медленный наезд, вода идёт рябью, туман плывёт, свет приходит вместе с прокруткой. Текст никогда не лежит на образе: на телефоне он
+ * под ним, на Маке слева, где у картины тёмное поле.
+ */
+import type { Draw } from "./stage";
+import type { Params, Shade } from "./shade";
+import groveM from "./worlds/grove-m.webp";
+import groveD from "./worlds/grove-d.webp";
+import pillarsM from "./worlds/pillars-m.webp";
+import pillarsD from "./worlds/pillars-d.webp";
+import dropM from "./worlds/drop-m.webp";
+import dropD from "./worlds/drop-d.webp";
+import sproutM from "./worlds/sprout-m.webp";
+import sproutD from "./worlds/sprout-d.webp";
+import bimbaM from "./worlds/bimba-m.webp";
+import bimbaD from "./worlds/bimba-d.webp";
+
+const cl = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
+const sm = (x: number) => { const k = cl(x); return k * k * (3 - 2 * k); };
+const wide = () => typeof window !== "undefined" && window.innerWidth >= 735;
+const bitmap = (src: string): Promise<TexImageSource> => fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(src)))).then((b) => createImageBitmap(b, { premultiplyAlpha: "premultiply" }));
+
+/* A: левый верхний угол картины, её ширина и высота в точках экрана; B: ход света и свои числа сцены; D: где тёмное поле под слова, где кончается рисунок, широкий экран */
+const TOP = `
+uniform vec4 D;
+vec2 place(vec2 q) { return (q - A.xy) / A.zw; }
+vec3 plate(vec2 u) { return texture(tX, u).rgb; }
+float rim(vec2 u) { return smoothstep(0., .1, u.x) * smoothstep(0., .02, u.y) * smoothstep(1., .985, u.y); }
+void done(vec3 c, vec2 q) { c *= smoothstep(0., 80., q.y) * smoothstep(D.y, D.y - S.y * .17, q.y); if (D.z > .5) c *= mix(D.w, 1., smoothstep(.06, D.x, q.x / S.x)); c += (h1(gl_FragCoord.xy + fract(T) * 61.) - .5) / 220.; o = vec4(max(c, 0.), 1.); }
+`;
+const GROVE = TOP + `
+void main() {
+  vec2 q = at(), u = place(q); float dawn = B.x, wet = smoothstep(.635, .72, u.y); vec2 r = vec2(vn(vec2(u.x * 14., u.y * 90. - T * .7)), vn(vec2(u.x * 11. + 5., u.y * 70. - T * .55))) - .5; u += r * wet * vec2(.012, .004) * (.4 + 2. * sat(u.y - .64));
+  u.x += (vn(vec2(u.y * 7., T * .35)) - .5) * .0016 * step(u.y, .55);   // листва дышит
+  vec3 c = plate(u); float l = dot(c, vec3(.3, .59, .11)); vec3 night = vec3(l) * vec3(.26, .36, .62) * .62; c = mix(night, c * vec3(1.06, 1., .95), dawn);
+  float mist = fbm(vec2(u.x * 3.2 - T * .018, u.y * 9.) + 3.) * exp(-pow((u.y - .6) / .085, 2.)); c = mix(c, mix(vec3(.20, .25, .38), vec3(.93, .78, .66), dawn), mist * .5);
+  float ray = exp(-length((u - vec2(1.02, .34)) * vec2(1., 1.3)) * 2.3); c += vec3(1., .72, .42) * ray * dawn * .32; done(c * rim(u), q);
+}`;
+const PILLARS = TOP + `
+float post(float x, float a, float b) { return smoothstep(a - .022, a + .012, x) * smoothstep(b + .022, b - .012, x); }
+void main() {
+  vec2 q = at(), u = place(q); vec2 g = D.z > .5 ? u : vec2(.336 + u.x * .664, u.y); float wet = smoothstep(.79, .86, g.y); u += (vec2(vn(vec2(g.x * 20., g.y * 120. - T * .5)), 0.) - .5) * wet * vec2(.005, 0.); vec3 c = plate(u);
+  float a = post(g.x, .395, .465), b = post(g.x, .487, .555), d = post(g.x, .586, .678), fall = B.x * (1. - B.y); float dark = max(a * sat(fall * 3.), max(b * sat(fall * 3. - 1.), d * sat(fall * 3. - 2.))) * smoothstep(.06, .4, g.y);
+  float l = dot(c, vec3(.3, .59, .11)); c = mix(c, vec3(l) * vec3(.30, .32, .42) * .42, dark * .94); c *= 1. - .3 * fall; c += c * vec3(.34, .2, .06) * B.y * smoothstep(.36, .5, g.x); done(c * smoothstep(0., .02, u.y), q);
+}`;
+const DROP = TOP + `
+void main() {
+  vec2 q = at(), u = place(q); vec2 g = D.z > .5 ? u : vec2(.58 + u.x * .42, u.y); vec2 e = (g - vec2(.768, .93)) * vec2(1.81, 3.4); float r = length(e), wet = smoothstep(.31, .4, g.y) * smoothstep(.06, .16, abs(g.x - .768) + step(g.y, .4) * .2 + sat(.52 - g.y) * .3);
+  float w = sin(r * 34. - T * 2.6) * exp(-r * 1.1) * B.x; u += normalize(e + 1e-4) * w * .0042 * wet; u += (vec2(vn(vec2(g.x * 26., g.y * 130. - T * .9)), vn(vec2(g.x * 22. + 4., g.y * 110. - T * .8))) - .5) * wet * vec2(.006, .003);
+  vec3 c = plate(u); c *= 1. + w * wet * .22; float l = dot(c, vec3(.3, .59, .11)); c = mix(c * .62, c * vec3(1.12, 1.03, .92) + smoothstep(.62, 1., l) * vec3(.22, .14, .05), B.x); done(c * rim(u + vec2(.1, 0.)), q);
+}`;
+const BIMBA = TOP + `
+void main() {
+  vec2 q = at(), u = place(q); float k = B.x; vec2 g = D.z > .5 ? u : vec2(u.x, u.y);
+  vec2 sway = vec2(sin(T * .7 + u.y * 5.) * .0022 * smoothstep(.75, .1, u.y), 0.); vec3 a = plate(u), b = texture(tY, u + sway).rgb;
+  vec2 root = D.z > .5 ? vec2(.565, .45) : vec2(.52, .36); float far = length((g - root) * (D.z > .5 ? vec2(1.81, 1.) : vec2(1., 1.4))); float edge = far + (fbm(g * vec2(9., 7.)) - .5) * .5; float on = smoothstep(edge - .05, edge + .05, k * 1.75 - .12);
+  vec3 c = mix(a, b, on); c += vec3(.5, .8, .3) * exp(-pow((edge - k * 1.75 + .12) / .035, 2.)) * .22 * step(.01, k) * (1. - step(.995, k)) * dot(b, vec3(.5)); done(c, q);
+}`;
+
+/** Картина закрывает место от верха сцены до первой строки (foot) и остаётся в своих пропорциях; fx, fy — какая её точка стоит в середине. */
+interface Seat { m: [number, number]; d: [number, number]; at: { m: [number, number]; d: [number, number] }; foot: number; size: number; from: number; dark: number; field: number }
+const seat = (s: Seat, w: number, h: number, near: number): Pick<Params, "A" | "D"> => {
+  const big = w >= 735, H = big ? h : h * s.foot, [iw, ih] = big ? s.d : s.m, box = big ? w * s.size : w; const k = Math.max(box / iw, H / ih) * (1.07 - 0.07 * near), W = iw * k, V = ih * k, [fx, fy] = big ? s.at.d : s.at.m; const cx = big ? w * (1 - s.size / 2) : w / 2;
+  const x = Math.min(big ? w - s.size * w : 0, Math.max(w - W, cx - fx * W)), y = Math.min(0, Math.max(H - V, H / 2 - fy * V)); return { A: [x, y, W, V], D: [s.field, big ? h : H * 1.02, big ? 1 : 0, s.dark] };
+};
+const make = (key: string, frag: string, pics: () => string[], s: Seat, set: (p: number) => number[]): Shade => ({ get key() { return wide() ? `${key}-d` : `${key}-m`; }, frag, scale: 2, dense: true, pics: () => pics().map(bitmap), set: (w, h, p) => ({ ...seat(s, w, h, sm(p)), B: set(p) }) });
+
+export const PLATES: Record<string, Shade> = {
+  wait: make("grove", GROVE, () => [wide() ? groveD : groveM], { m: [1080, 1326], d: [1760, 1856], at: { m: [0.55, 0.52], d: [0.6, 0.5] }, foot: 0.62, size: 0.62, from: 0, dark: 0, field: 0.56 }, (p) => [sm((p - 0.08) / 0.7), 0, 0, 0]),
+  pillars: make("pillars", PILLARS, () => [wide() ? pillarsD : pillarsM], { m: [1300, 1082], d: [2400, 1326], at: { m: [0.5, 0.5], d: [0.5, 0.5] }, foot: 0.6, size: 1, from: 0, dark: 0.3, field: 0.44 }, (p) => [sm((p - 0.3) / 0.22), sm((p - 0.66) / 0.2), 0, 0]),
+  drop: make("nectar", DROP, () => [wide() ? dropD : dropM], { m: [1080, 1422], d: [2400, 1326], at: { m: [0.46, 0.56], d: [0.5, 0.5] }, foot: 0.62, size: 1, from: 0, dark: 0.34, field: 0.52 }, (p) => [sm((p - 0.1) / 0.75), 0, 0, 0]),
+  seed: make("bimba", BIMBA, () => (wide() ? [sproutD, bimbaD] : [sproutM, bimbaM]), { m: [1080, 1507], d: [2400, 1326], at: { m: [0.5, 0.42], d: [0.5, 0.5] }, foot: 0.58, size: 1, from: 0, dark: 0.12, field: 0.46 }, (p) => [sm((p - 0.26) / 0.62), 0, 0, 0]),
+};
+/** Простой холст: та же картина без движения воды. */
+const still = new Map<string, HTMLImageElement>();
+const load = (src: string) => { let i = still.get(src); if (!i) { i = new Image(); i.src = src; i.onload = () => window.dispatchEvent(new Event("mds-flora")); still.set(src, i); } return i; };
+export const flatPlate = (fx: string): Draw => (g, w, h, p) => {
+  const big = w >= 735, files: Record<string, string[]> = { wait: [big ? groveD : groveM], pillars: [big ? pillarsD : pillarsM], drop: [big ? dropD : dropM], seed: big ? [sproutD, bimbaD] : [sproutM, bimbaM] }; const v = PLATES[fx].set(w, h, p, 0), [x, y, W, V] = v.A; g.clearRect(0, 0, w, h);
+  files[fx].forEach((f, i) => { const im = load(f); if (!im.complete || !im.naturalWidth) return; g.globalAlpha = i ? v.B![0] : 1; g.drawImage(im, x, y, W, V); }); g.globalAlpha = 1; const low = v.D![1], fade = g.createLinearGradient(0, low - h * 0.17, 0, low); fade.addColorStop(0, "rgba(0,0,0,0)"); fade.addColorStop(1, "rgb(0,0,0)"); g.fillStyle = fade; g.fillRect(0, low - h * 0.17, w, h);
+  if (big) { const side = g.createLinearGradient(0, 0, w * v.D![0], 0); side.addColorStop(0, "rgb(0,0,0)"); side.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = side; g.fillRect(0, 0, w * v.D![0], h); }
+};
