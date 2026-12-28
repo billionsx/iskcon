@@ -1062,7 +1062,7 @@
   .mds:not(.mds-calm) .mds-way-say .brief { display: block; margin-top: 12px; max-width: 34em; }
   .mds:not(.mds-calm) .mds-way-plus { display: block; position: absolute; right: 0; top: 0; width: 44px; height: 44px; padding: 0; border: none; border-radius: 50%; background: rgb(44, 44, 46); cursor: pointer; }
   .mds-way-plus::before, .mds-way-plus::after, .mds-way-full > button::before, .mds-way-full > button::after { content: ""; position: absolute; left: 50%; top: 50%; width: 15px; height: 2px; margin: -1px 0 0 -7.5px; border-radius: 1px; background: var(--mds-ink); } .mds-way-plus::after { transform: rotate(90deg); } .mds-way-full > button::before { transform: rotate(45deg); } .mds-way-full > button::after { transform: rotate(-45deg); }
-  .mds:not(.mds-calm) .mds-way-say > .sun { position: absolute; left: 0; right: 0; width: auto; top: calc(env(safe-area-inset-top, 0px) + var(--bar) + 12px - 61.5svh); margin: 0; }
+  .mds:not(.mds-calm) .mds-way-say > .sun { position: absolute; left: 0; right: var(--mds-gutter); width: auto; top: calc(env(safe-area-inset-top, 0px) + var(--bar) + 12px - 61.5svh); margin: 0; }
   .mds:not(.mds-calm) .mds-way-pic { width: 34svh; height: 34svh; max-width: none; max-height: none; object-fit: cover; object-position: 50% 20%; margin: 0 0 18px; }
   .mds:not(.mds-calm) .mds-way-say > .sun blockquote { margin-top: 12px; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); }
   .mds-way:has(.sun.on) .mds-way-line i { background: rgb(60, 36, 4); } .mds:not(.mds-calm) .mds-way-line { bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); }
