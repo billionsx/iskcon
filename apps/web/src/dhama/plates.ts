@@ -54,8 +54,8 @@ const BIMBA = TOP + `
 void main() {
   vec2 q = at(), u = place(q); float k = B.x; vec2 g = D.z > .5 ? u : vec2(u.x, u.y);
   vec2 sway = vec2(sin(T * .7 + u.y * 5.) * .0022 * smoothstep(.75, .1, u.y), 0.); vec3 a = plate(u), b = texture(tY, u + sway).rgb;
-  vec2 root = D.z > .5 ? vec2(.565, .45) : vec2(.52, .43); float far = length((g - root) * (D.z > .5 ? vec2(1.81, 1.) : vec2(1., 1.4))); float edge = far + (fbm(g * vec2(9., 7.)) - .5) * .5; float on = smoothstep(edge - .05, edge + .05, k * 1.75 - .12);
-  vec3 c = mix(a, b, on); c += vec3(.5, .8, .3) * exp(-pow((edge - k * 1.75 + .12) / .035, 2.)) * .22 * step(.01, k) * (1. - step(.995, k)) * dot(b, vec3(.5)); done(c, q);
+  vec2 root = D.z > .5 ? vec2(.565, .45) : vec2(.52, .43); float far = length((g - root) * (D.z > .5 ? vec2(1.81, 1.) : vec2(1., 1.4))); float edge = far + (fbm(g * vec2(9., 7.)) - .5) * .3; float on = smoothstep(edge - .05, edge + .05, k * 1.75 - .16);
+  vec3 c = mix(a, b, on); c += vec3(.5, .8, .3) * exp(-pow((edge - k * 1.75 + .16) / .035, 2.)) * .22 * step(.01, k) * (1. - step(.995, k)) * dot(b, vec3(.5)); done(c, q);
 }`;
 
 /** Картина закрывает место от верха сцены до первой строки (foot) и остаётся в своих пропорциях; fx, fy — какая её точка стоит в середине. */
