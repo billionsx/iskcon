@@ -68,11 +68,11 @@ void main() {
 const bitmap = (src: string): Promise<TexImageSource> => fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(src)))).then((b) => createImageBitmap(b, { premultiplyAlpha: "premultiply" }));
 const place = (w: number, h: number, far: number) => {
   const wide = w >= 1069; const s = wide ? h / 1250 : Math.min(w / 1206, h / 1900), base = h * (wide ? 0.74 : 0.745) + h * (wide ? 0.13 : 0.1) * far;
-  return { x: w * (wide ? 0.7 - 0.12 * far : 0.5), y: base, s: wide ? s : Math.max(s, w / 1206), wide, big: 1 + (wide ? 0.95 : 0.62) * far };
+  return { x: w * (wide ? 0.7 + 0.11 * far : 0.5), y: base, s: wide ? s : Math.max(s, w / 1206), wide, big: 1 + (wide ? 0.56 : 0.62) * far };
 };
 const glass = (P: Plan): Shade => ({
   key: "tide", frag: OCEAN, scale: 2, dense: true, pics: () => [bitmap(calmSea), bitmap(waveSea)],
-  set: (w, h, p, time) => { const v = sea(P, p), a = place(w, h, v.far); a.big += 0.34 * v.far * v.gold; return { A: [a.x + Math.sin(time * 0.17) * w * 0.006, a.y + Math.sin(time * 0.5) * 2, a.s, a.wide || a.s * 1206 < w ? 1 : 0], B: [v.k * (1 + 0.012 * Math.sin(time * 0.6)), v.form, v.far, v.gold], D: [a.big, 0, 0, 0] }; },
+  set: (w, h, p, time) => { const v = sea(P, p), a = place(w, h, v.far); a.big += (a.wide ? 0.14 : 0.34) * v.far * v.gold; return { A: [a.x + Math.sin(time * 0.17) * w * 0.006, a.y + Math.sin(time * 0.5) * 2, a.s, a.wide || a.s * 1206 < w ? 1 : 0], B: [v.k * (1 + 0.012 * Math.sin(time * 0.6)), v.form, v.far, v.gold], D: [a.big, 0, 0, 0] }; },
 });
 /* ── два океана: одна вода, два света над ней, синий и золотой; с прокруткой они сходятся, и вода становится одной.
  *  A: уровень горизонта, точек экрана в точке кадра, где два света; B: сближение, где кончается рисунок ── */
@@ -124,9 +124,9 @@ export function Ocean({ s, lit, source }: { s: Tide; lit: (x: string, key?: stri
             {b.label && <span className="mds-gold">{typo(b.label)}</span>}
             {b.honor && <small>{typo(b.honor)}</small>}
             {b.roll && <ol>{b.roll.map((x, j) => <li key={j} data-roll className={x.length > 27 ? "long" : undefined}>{typo(x)}</li>)}</ol>}
-            {b.names && <ul className={b.names.length > 4 ? "many" : b.names.length > 1 ? "few" : undefined}>{b.names.map((x, j) => <li key={j}>{typo(x)}</li>)}</ul>}
+            {b.names && <ul className={b.names.length > 4 ? "many" : b.names.length > 1 ? "few" : b.names[0].length > 24 ? "full" : undefined}>{b.names.map((x, j) => <li key={j}>{typo(x)}</li>)}</ul>}
             {b.after && <small>{typo(b.after)}</small>}
-            {b.text && (b.own ? <p>{mind(own(b.text))}</p> : <figure><blockquote style={VERSE}>{lit(typo(b.text), hotIn(typo(b.text), b.key))}</blockquote>{b.sign && source(b.sign)}{b.note && <small>{typo(own(b.note))}</small>}</figure>)}
+            {b.text && (b.own ? <p>{mind(own(b.text))}</p> : <figure><blockquote className={b.text.length > 210 ? "long" : undefined} style={VERSE}>{lit(typo(b.text), hotIn(typo(b.text), b.key))}</blockquote>{b.sign && source(b.sign)}{b.note && <small>{typo(own(b.note))}</small>}</figure>)}
           </div>
         ))}
       </div>
