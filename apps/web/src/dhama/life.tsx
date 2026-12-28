@@ -140,10 +140,10 @@ export function LifeScene({ s, k }: { s: Life; k: Kit }) {
     case "tale": return (
       <section className="mds-scene is-tale" data-ch={s.chapter && typo(s.chapter)}><div className="mds-tale">
         {s.rows.map((x, i) => (
-          <div key={i} className={"mds-tale-row mds-reveal" + (x.lead ? " lead" : "") + (x.photo ? " pic" : "") + (x.wide ? " shot" : "")}>
+          <div key={i} className={"mds-tale-row mds-reveal" + (x.lead ? " lead" : "") + (x.photo ? " pic" : "") + (x.wide ? " shot" : "") + (x.text ? "" : " bare")}>
             {x.wide && <figure className="mds-tale-wide"><Photo x={x.wide} /><figcaption>{typo(x.wide.credit)}</figcaption></figure>}
             {x.photo && <Photo x={x.photo} />}
-            <div><p>{mind(own(x.text))}</p>{x.note && <small className="mds-aside-note">{typo(own(x.note))}</small>}{x.link && <a className="mds-tale-more" href={x.link} target="_blank" rel="noopener">{typo(x.more ?? "")}<i aria-hidden /></a>}</div>
+            {x.text && <div><p>{mind(own(x.text))}</p>{x.note && <small className="mds-aside-note">{typo(own(x.note))}</small>}{x.link && <a className="mds-tale-more" href={x.link} target="_blank" rel="noopener">{typo(x.more ?? "")}<i aria-hidden /></a>}</div>}
             {x.quote && <figure><Quote x={x.quote} k={k} /></figure>}
             {x.quotes && <div className="mds-tale-many">{x.quotes.map((y, j) => <figure key={j}><Quote x={y} k={k} />{y.note && <p className="mds-aside-note">{typo(own(y.note))}</p>}</figure>)}</div>}
           </div>

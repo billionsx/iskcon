@@ -643,7 +643,9 @@ const drawOrbit: Draw = (g, w, h, p, t) => {
   for (let k = 0; k < n; k++) { const go = clamp(n - k), a = 0.14 + 0.84 * ((k * 5 / 14 + 0.3) % 1), az = k * 2.4 + t * 0.012; let was: [number, number] | null = null; for (let j = 0; j <= 90 * go; j++) { const f = (j / 90) * TAU, x = Math.cos(f), y = Math.sin(f) * Math.sin(a), z = Math.sin(f) * Math.cos(a), X = x * Math.cos(az) + z * Math.sin(az), Z = z * Math.cos(az) - x * Math.sin(az), at: [number, number] = [cx + X * R * 1.06, cy - y * R * 1.06], show = Z > 0 || Math.hypot(X, y) * 1.06 > 1; if (was && show) { g.strokeStyle = `rgba(255,206,110,${Z > 0 ? 0.85 : 0.3})`; g.beginPath(); g.moveTo(was[0], was[1]); g.lineTo(at[0], at[1]); g.stroke(); } was = at; } }
   g.globalCompositeOperation = "source-over";
 };
-export const SCENES = { orbit: drawOrbit, vines: drawVines, souls: drawSouls, journey: drawJourney, goloka: drawGoloka, wait: drawWait, hidden: drawHidden, dharma: drawDharma, braid: drawBraid, one: drawOne, tree: drawTree, oceans: drawOceans, drop: drawDrop, garland: drawGarland, name: drawName, hill: drawHill, years: drawYears, lamps: drawLamps, waves: drawWaves, stars: drawStars, heart: drawHeart, voyage: drawVoyage, seed: drawSeed, pillars: drawPillars, };
+/** Без рисунка: крупная мысль на чистом экране. */
+const drawPlain: Draw = (g, w, h) => { g.clearRect(0, 0, w, h); };
+export const SCENES = { plain: drawPlain, orbit: drawOrbit, vines: drawVines, souls: drawSouls, journey: drawJourney, goloka: drawGoloka, wait: drawWait, hidden: drawHidden, dharma: drawDharma, braid: drawBraid, one: drawOne, tree: drawTree, oceans: drawOceans, drop: drawDrop, garland: drawGarland, name: drawName, hill: drawHill, years: drawYears, lamps: drawLamps, waves: drawWaves, stars: drawStars, heart: drawHeart, voyage: drawVoyage, seed: drawSeed, pillars: drawPillars, };
 /** Сколько действия проходит на входе: сцена встаёт уже живой, а не пустой. */
 const LEAD: Partial<Record<keyof typeof SCENES, number>> = { orbit: 0.08, vines: 0.34, souls: 0.1, wait: 0.42, hidden: 0.42, dharma: 0.2, braid: 0.12, one: 0.1, tree: 0.36, oceans: 0.12, drop: 0.16, garland: 0.1, name: 0.12, hill: 0.42, years: 0.14, lamps: 0.16, waves: 0.05, stars: 0.12, heart: 0.2, voyage: 0.04, seed: 0.36, pillars: 0.08, };
 /** Где кончается рисунок сцены, в долях её холста: [телефон, широкий экран]. Слово владельца 28.12.2026 о древе и светильниках:
@@ -662,7 +664,7 @@ export function rehearseScenes(draws: Draw[], w: number, h: number, quiet: () =>
   at = window.setTimeout(next, 0); return end;
 }
 /** Чем рисуют сцены этой страницы на простом холсте. Фильм Голоки на репетицию не идёт: его кадры грузятся, когда он близко. */
-export const flatDraws = (fx: string[]) => [...new Set(fx)].filter((x) => x in SCENES && !(x in SHADES) && x !== "goloka").map((x) => SCENES[x as VisionFx]);
+export const flatDraws = (fx: string[]) => [...new Set(fx)].filter((x) => x in SCENES && !(x in SHADES) && x !== "goloka" && x !== "plain").map((x) => SCENES[x as VisionFx]);
 export interface VisionPart { text: string; sign?: string | null; own?: boolean; key?: string; note?: string; name?: string; count?: boolean; eyebrow?: string; honor?: string; img?: string; ar?: [number, number]; alt?: string; who?: { name: string; sign: string; img?: string } }   // honor — полный титул мелкой строкой над именем; name — имя места или мира над словами, who — кто там живёт
 
 /** «1 раз», «2 раза», «14 раз». */
@@ -680,13 +682,13 @@ export function Vision({ fx, parts, legend, chapter, part, source, lit }: { fx: 
     const pin = st.closest(".mds-pin"), list = [...f.querySelectorAll<HTMLElement>(".mds-step")];
     const on = () => {   // слова стоят у нижнего поля; чем их меньше, тем больше места рисунку: «Пустые места!!!!!» (владелец, 28.12.2026)
       const top = f.offsetTop + parseFloat(getComputedStyle(f).paddingTop); st.style.setProperty("--room", `${Math.round(top)}px`); if (!pin) return;
-      const aside = fx === "garland" || f.offsetTop < 2 || calm(), box = f.querySelector<HTMLElement>(".mds-steps"), full = st.clientHeight; if (aside || !box || list.length < 2) { sky.delete(pin); st.style.removeProperty("--sky"); return; }
+      const aside = fx === "garland" || fx === "plain" || f.offsetTop < 2 || calm(), box = f.querySelector<HTMLElement>(".mds-steps"), full = st.clientHeight; if (aside || !box || list.length < 2) { sky.delete(pin); st.style.removeProperty("--sky"); return; }
       const ends = list.map((x) => top + (x.querySelector(".mds-vision-pic") ? 0 : Math.max(0, box.offsetHeight - x.offsetHeight))), most = Math.max(...ends), k = full && st.clientWidth >= 735 ? foot[1] : foot[0], tall = Math.min(full * 1.4, most / k); st.style.setProperty("--sky", `${Math.round(most)}px`); sky.set(pin, ends.map((y) => Math.min(1, y / k / tall)));
     }; const ro = new ResizeObserver(on); ro.observe(f); ro.observe(st); list.forEach((x) => ro.observe(x)); on(); return () => ro.disconnect();
   }, []);
   return (
     <Pin len={1.8 + n * (n > 6 ? 0.84 : 0.88)} steps={n} className={`mds-vision is-${fx}`} chapter={chapter && typo(chapter)} part={part} style={{ "--foot": foot[0], "--foot-w": foot[1] } as CSSProperties}>
-      <Canvas draw={SCENES[fx] ?? drawHill} shade={(SHADES as Partial<Record<string, Shade>>)[fx]} lead={LEAD[fx] ?? 0} className="mds-canvas-full" />
+      {fx !== "plain" && <Canvas draw={SCENES[fx] ?? drawHill} shade={(SHADES as Partial<Record<string, Shade>>)[fx]} lead={LEAD[fx] ?? 0} className="mds-canvas-full" />}
       <figure ref={fig}>
         <div className={lines ? undefined : "mds-steps"}>
           {lines ? <blockquote className="mds-lines" style={{ ...SCRIPTURE_VOICE, hyphens: "manual" }}>{lines.map((x, k) => <span key={k} data-step={k} className={k ? undefined : "on"}>{typo(x)} </span>)}</blockquote>
