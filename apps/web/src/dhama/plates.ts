@@ -90,7 +90,7 @@ void main() {
     float i = float(n), side = (i - 1.5) / 1.5, down = smoothstep(-.12, knot, y); float bend = (1. - down) * (1. - down * .35); float x0 = A.x + side * u * bend + sin(y * 7. + i * 1.9 + T * .16) * u * .035 * (1. - down * .5) + side * u * .035 * smoothstep(knot, knot + .3, y) * (1. - one);
     float wide = u * mix(.17, .06, down) * mix(1., 1.5, smoothstep(knot, A.z, y)); float d = (q.x - x0) / wide; if (abs(d) > 2.6) continue;
     float body = exp(-d * d * 1.5), flow = fbm(vec2(d * 1.4 + i * 9., y * 5. - T * .22)), silk = pow(.5 + .5 * sin(d * 11. + flow * 8. + y * 5.), 4.), thread = pow(.5 + .5 * sin(d * 25. - flow * 13. + i), 10.);
-    float mine = 1. - smoothstep(.45, .95, abs(B.x - i - 1.)), on = max(.26 + .1 * step(i + 1.5, B.x), mine) ; on = mix(on, 1., one); vec3 k = mix(tint(i), vec3(1., .74, .34), one * smoothstep(knot * .2, knot * 1.05, y) + (1. - one) * .45 * smoothstep(knot * .8, knot * 1.3, y));
+    float mine = 1. - smoothstep(.42, .8, abs(B.x - i - 1.5)), on = max(.26 + .1 * step(i + 2., B.x), mine) ; on = mix(on, 1., one); vec3 k = mix(tint(i), vec3(1., .74, .34), one * smoothstep(knot * .2, knot * 1.05, y) + (1. - one) * .45 * smoothstep(knot * .8, knot * 1.3, y));
     c += k * body * (silk * .85 + thread * 1.1 + .07) * on * (.55 + .9 * flow);
   }
   float r = length((q - vec2(A.x, knot * S.y)) / u); c += vec3(1., .72, .32) * (exp(-r * 5.) * .5 + exp(-r * r * 60.) * 1.6) * one * (.94 + .06 * sin(T * 1.7)); c *= smoothstep(-.02, .12, y) * smoothstep(A.z * S.y, (A.z - .24) * S.y, q.y); fin(c * 1.5);
