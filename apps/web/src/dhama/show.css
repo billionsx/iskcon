@@ -152,8 +152,8 @@
 .mds-skip.on { opacity: 1; visibility: visible; transform: none; transition: opacity 0.6s 0.5s var(--mds-ease), transform 0.6s 0.5s var(--mds-ease), visibility 0s 0.5s; } .mds-skip:hover { color: rgb(255, 255, 255); background: rgba(72, 72, 74, 0.86); } .mds-skip:active { transform: scale(0.94); }
 /* вернувшийся читатель продолжает с того же места */
 .mds-resume { position: fixed; z-index: 50; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 10px); height: 38px; padding: 0 18px; border: none; border-radius: 19px; cursor: pointer; transform: translateX(-50%); white-space: nowrap; font-family: var(--font-text); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 400; color: rgba(245, 245, 247, 0.86); background: rgb(44, 44, 46); animation: mds-hero-in 0.7s 0.6s var(--mds-ease) both; }
-.mds-resume.gone { visibility: hidden; opacity: 0; animation: none; }
-@media (min-width: 735px) and (max-width: 1068px) and (min-aspect-ratio: 4/5) { .mds-resume { bottom: calc(6svh + 12px); } .mds:has(.mds-resume:not(.gone)) .mds-cue { visibility: hidden; } }   /* кнопка стоит на снимке, над рядом знаков, и не ложится на него */
+.mds-resume.gone { visibility: hidden; opacity: 0; animation: none; } .mds:has(.mds-resume:not(.gone)) .mds-cue { visibility: hidden; }   /* стрелка не ложится на слова кнопки */
+@media (min-width: 735px) and (max-width: 1068px) and (min-aspect-ratio: 4/5) { .mds-resume { bottom: calc(6svh + 12px); } }   /* кнопка стоит на снимке, над рядом знаков, и не ложится на него */
 .mds-resume::after { content: ""; position: absolute; inset: -6px 0; } .mds-resume b { font-weight: 600; color: rgb(255, 255, 255); }
 @media (prefers-reduced-motion: reduce) { .mds-nav, .mds-menu, .mds-nav.open .mds-menu, .mds-burger i, .mds-cut, .mds-cut.on, .mds-skip, .mds-skip.on { transition: none; } .mds-resume { animation: none; } }
 /* узлы красной нити: начала семи частей */
@@ -462,8 +462,7 @@
 
 /* ════ закреплённые сцены: экран стоит, прокрутка ведёт действие (stage.tsx) ════ */
 .mds-pin { position: relative; height: calc(100svh * var(--len, 3)); margin-top: clamp(0px, 5vw - 20px, 72px); }
-@media (max-width: 734px) { .mds-scene + .mds-pin:not(.mds-wave) { margin-top: -44px; } }   /* верх сцены на телефоне пуст под шапку: эта пустота входит в меру между блоками, а не прибавляется к ней */
-.mds .mds-pin:is(.is-waves, .is-seed, .is-hill) { margin-top: -10svh; }   /* рисунок этих сцен стоит низко: они въезжают раньше, чтобы под последними словами не было чёрного экрана */
+.mds .mds-pin:is(.is-waves, .is-seed, .is-hill) { margin-top: 0; }   /* рисунок этих сцен стоит низко. Отрицательный отступ нельзя: сцена непрозрачна и закроет последние слова перед собой */
 .mds-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .mds-canvas { position: absolute; display: block; pointer-events: none; }
 .mds-steps { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
@@ -568,7 +567,7 @@
 .mds-river > div:nth-child(even) { transform: translateX(calc(-38% + var(--k) * (0.5 - var(--p, 0.5)) * 30%)); }
 
 /* без движения: сцены не закреплены, все шаги стоят подряд, ничего не спрятано */
-.mds-calm .mds-pin { height: auto; } .mds-calm .mds-pin:is(.is-waves, .is-seed, .is-hill) { margin-top: 0; }
+.mds-calm .mds-pin { height: auto; }
 .mds-calm .mds-stage { position: relative; height: auto; min-height: 0; overflow: visible; }
 .mds-calm .mds-step { grid-area: auto; opacity: 1; visibility: visible; transform: none; transition: none; }
 .mds-calm .mds-steps { gap: 0.6em; }
