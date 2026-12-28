@@ -99,6 +99,8 @@ export const paras = (s: string): string[] => s.split(/\n+/).map((x) => x.trim()
  * шрифта на всем лендинге не соответствуют стандарту apple». Раньше полужирным шли и мысль, и весь абзац: главного не было видно.
  */
 export const thought = (s: string): [head: string, rest: string] => {
-  if (s.length <= 96) return [s, ""];
-  const m = /^(.{8,72}?[.!?]) (?=[«“A-ZА-ЯЁŚĀ])(.{12,})$/s.exec(s); return m ? [m[1], m[2]] : ["", s];
+  for (const m of s.matchAll(/[.!?] (?=[«“A-ZА-ЯЁŚĀ])/g)) {   // первая фраза; точка после Е.С., Е.М., H.H. фразу не кончает
+    const at = m.index + 1; if (at > 72) break; if (at >= 8 && s.length - at > 12 && !/[A-ZА-Я]\.[A-ZА-Я]\.$/.test(s.slice(0, at))) return [s.slice(0, at), s.slice(at + 1)];
+  }
+  return s.length <= 104 ? [s, ""] : ["", s];
 };
