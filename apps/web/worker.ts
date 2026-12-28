@@ -617,11 +617,11 @@ function ogFor(url: URL): OG {
     return { title, description: b.description, image: origin + bookShareImage(b), url: pageUrl };
   }
   // Главная и страница Дхамы — презентация Mahābhāva Dhāma (главная с 25.12.2026): своё имя,
-  // своя строка и кадр алтаря, а не общая подпись приложения.
+  // своя строка и свой кадр, а не общая подпись приложения.
   if (segs.length === 0 || (segs.length === 1 && segs[0] === "mahabhava")) {
     return {
       title: "Mahābhāva Dhāma",
-      description: "Странствующий, сокровенный и маленький храм — алтарь двух океанов любви: Радха Кришна Лилы и Гауранга Лилы.",
+      description: "Маленький странствующий храм, где встречаются два океана любви к Богу: игры Радхи и Кришны и игры Гауранги Махапрабху.",
       image: origin + "/media/site/9f5feb0637d2f6c112c6.png",
       url: pageUrl,
     };
