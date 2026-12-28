@@ -463,6 +463,7 @@
 /* ════ закреплённые сцены: экран стоит, прокрутка ведёт действие (stage.tsx) ════ */
 .mds-pin { position: relative; height: calc(100svh * var(--len, 3)); margin-top: clamp(0px, 5vw - 20px, 72px); }
 @media (max-width: 734px) { .mds-scene + .mds-pin:not(.mds-wave) { margin-top: -44px; } }   /* верх сцены на телефоне пуст под шапку: эта пустота входит в меру между блоками, а не прибавляется к ней */
+.mds .mds-pin:is(.is-waves, .is-seed, .is-hill) { margin-top: -10svh; }   /* рисунок этих сцен стоит низко: они въезжают раньше, чтобы под последними словами не было чёрного экрана */
 .mds-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .mds-canvas { position: absolute; display: block; pointer-events: none; }
 .mds-steps { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
@@ -567,7 +568,7 @@
 .mds-river > div:nth-child(even) { transform: translateX(calc(-38% + var(--k) * (0.5 - var(--p, 0.5)) * 30%)); }
 
 /* без движения: сцены не закреплены, все шаги стоят подряд, ничего не спрятано */
-.mds-calm .mds-pin { height: auto; }
+.mds-calm .mds-pin { height: auto; } .mds-calm .mds-pin:is(.is-waves, .is-seed, .is-hill) { margin-top: 0; }
 .mds-calm .mds-stage { position: relative; height: auto; min-height: 0; overflow: visible; }
 .mds-calm .mds-step { grid-area: auto; opacity: 1; visibility: visible; transform: none; transition: none; }
 .mds-calm .mds-steps { gap: 0.6em; }
