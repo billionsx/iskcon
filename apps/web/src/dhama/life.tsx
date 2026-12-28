@@ -30,6 +30,8 @@ export type Life =
   /** Снимок стоит, слова проходят мимо него родной прокруткой; снимок сменяется, когда к середине экрана подходит его строка. */
   | { t: "aside"; photos: Shot[]; steps: (Said & { photo: number })[]; kin?: (Said & { from: string; name: string; photo?: Shot })[] }   // kin — кем был спутник и кем пришёл
   /** Одна мысль во весь экран: снимок хроники от края до края или рядом, мысль, главные слова крупно, продолжение и стихи. */
+  /** Знаки золотого века (слово владельца 28.12.2026): каждый знак — свой тихий экран, под словом стих, рядом настоящий снимок. Последняя мысль стоит одна. */
+  | { t: "signs"; title: string; sub: string; items: { name: string; text?: string; own?: boolean; photo?: Shot; cap?: string; credit?: { text: string; href: string }; near?: Shot; nearCap?: string; quotes: (Said & { head?: string })[] }[]; end: string }
   | { t: "full"; photo?: Shot; side?: boolean; cap?: string; lead: string; big: string; rest?: string; quotes: Said[] }
   /** Рассуждение по шагам: каждый следующий вывод опирается на стих под предыдущим. */
   | { t: "reason"; steps: { text: string; quotes: Said[] }[] }
@@ -165,6 +167,18 @@ export function LifeScene({ s, k }: { s: Life; k: Kit }) {
         <div className="mds-full-quotes" style={vars({ "--n": s.quotes.length })}>{s.quotes.map((x, i) => <figure key={i} className="mds-reveal"><Quote x={x} k={k} /></figure>)}</div>
       </section>
     );
+    case "signs": return (
+      <section className="mds-scene mds-signs">
+        <header><h2 className="mds-headline mds-reveal">{typo(own(s.title))}</h2><p className="mds-reveal">{typo(own(s.sub))}</p></header>
+        <ol>{s.items.map((x, i) => (
+          <li key={i} className={x.photo ? (x.photo.ar[0] > x.photo.ar[1] ? "wide" : "tall") : x.text ? "word" : "said"}>
+            {x.photo && <figure className="mds-signs-pic mds-reveal"><Photo x={x.photo} />{x.cap && <figcaption>{typo(x.cap)}{x.credit && <> <a href={x.credit.href} target="_blank" rel="noopener license">{typo(x.credit.text)}</a></>}</figcaption>}{x.near && <><Photo x={x.near} />{x.nearCap && <figcaption>{typo(x.nearCap)}</figcaption>}</>}</figure>}
+            {x.name && <div className="mds-signs-say"><h3 className="mds-reveal">{typo(own(x.name))}</h3>{x.text && <p className="mds-reveal">{typo(own(x.text))}</p>}{x.own && <div className="mds-by mds-reveal">{say("dāsa")}</div>}</div>}
+            <div className="mds-signs-proof" style={vars({ "--n": x.quotes.length })}>{x.quotes.map((y, j) => <figure key={j} className="mds-reveal">{y.head && <h3>{typo(y.head)}</h3>}<Quote x={y} k={k} /></figure>)}</div>
+          </li>))}</ol>
+        <figure className="mds-signs-end"><blockquote className="mds-reveal">{typo(own(s.end))}</blockquote><div className="mds-by mds-reveal">{say("dāsa")}</div></figure>
+      </section>
+    );
     case "reason": return (
       <section className="mds-scene"><ol className="mds-reason">
         {s.steps.map((x, i) => <li key={i} className="mds-reveal"><p>{say(typo(own(x.text)))}</p><div>{x.quotes.map((y, j) => <figure key={j}><Quote x={y} k={k} /></figure>)}</div></li>)}
@@ -198,5 +212,5 @@ export function LifeScene({ s, k }: { s: Life; k: Kit }) {
     );
   }
 }
-export const LIFE = new Set<string>(["story", "dates", "books", "twoways", "dance", "world", "voices", "saying", "tale", "aside", "heard", "forms", "aims", "summit", "full", "reason"]);
+export const LIFE = new Set<string>(["story", "dates", "books", "twoways", "dance", "world", "voices", "saying", "tale", "aside", "heard", "forms", "aims", "summit", "full", "signs", "reason"]);
 
