@@ -7,6 +7,7 @@
  * и загораются по порядку, пока душа поднимается. Нижняя строка — «Харе Кришна…», верхняя — «Харе Рама…». Кто живёт
  * на каждой планете, говорят слова рядом (visions.tsx); личностей холст не рисует.
  */
+import { easel } from "./gauge";
 import { clamp, glow, smooth, stamp, type Draw } from "./stage";
 import { english, t as word } from "./lang";
 import earth from "./worlds/earth.webp"; import fire from "./worlds/fire.webp"; import wheel from "./worlds/wheel.webp"; import mahar from "./worlds/mahar.webp"; import satya from "./worlds/satya.webp"; import egg from "./worlds/egg.webp"; import river from "./worlds/river.webp"; import light from "./worlds/light.webp"; import shiva from "./worlds/shiva.webp"; import vaikuntha from "./worlds/vaikuntha.webp"; import ayodhya from "./worlds/ayodhya.webp"; import dvaraka from "./worlds/dvaraka.webp"; import goloka from "./worlds/goloka.webp"; import lower from "./worlds/lower.webp";
@@ -24,8 +25,10 @@ const got = new Map<string, HTMLCanvasElement | null>();
  *  что видно. Пока её нет, на её месте ровное сияние. */
 export function plate(src: string) {
   const x = got.get(src); if (x !== undefined) return x; got.set(src, null); if (typeof Image === "undefined") return null; const im = new Image(); im.decoding = "async";
-  im.onload = () => { const n = window.innerWidth > 760 ? im.naturalWidth : 640, c = document.createElement("canvas"); c.width = c.height = n; const g = c.getContext("2d"); if (!g) return; g.imageSmoothingQuality = "high"; g.drawImage(im, 0, 0, n, n); im.onerror = null; im.src = ""; got.set(src, c); window.dispatchEvent(new Event("mds-flora")); }; im.onerror = () => { if (!got.get(src)) got.delete(src); }; im.src = src; return null;
+  im.onload = () => { const n = window.innerWidth > 760 ? im.naturalWidth : 640, c = easel(); c.width = c.height = n; const g = c.getContext("2d"); if (!g) return; g.imageSmoothingQuality = "high"; g.drawImage(im, 0, 0, n, n); im.onerror = null; im.src = ""; got.set(src, c); window.dispatchEvent(new Event("mds-flora")); }; im.onerror = () => { if (!got.get(src)) got.delete(src); }; im.src = src; return null;
 }
+/** Миры, которые уже позади, отдают память; понадобятся снова — придут из запаса браузера. */
+export const dropPlates = () => { for (const [k, c] of got) if (c) { c.width = c.height = 1; got.delete(k); } };
 const spark = (g: G, x: number, y: number, r: number, a: number) => { if (a <= 0.01 || r <= 0) return; g.globalAlpha = a > 1 ? 1 : a; g.drawImage(glow(), x - r, y - r, r * 2, r * 2); };
 export const halo = (g: G, x: number, y: number, r: number, c: string, a: number) => { if (a <= 0.01 || r <= 0) return; const s = stamp("air" + c, 256, (q, n) => { const m = n / 2, f = q.createRadialGradient(m, m, 0, m, m, m); for (let i = 0; i <= 12; i++) { const k = i / 12; f.addColorStop(k, `rgba(${c},${Math.pow(1 - k, 2.2).toFixed(3)})`); } q.fillStyle = f; q.fillRect(0, 0, n, n); }); g.globalAlpha = a > 1 ? 1 : a; g.drawImage(s, x - r, y - r, r * 2, r * 2); };
 const seeded = (s: number) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
@@ -46,7 +49,7 @@ function letters(g: G, A: number, B: number, lift: number, most: number, two: bo
   const angle = (s: number) => { let i = 1; while (i < n && tab[i] < s) i++; const k = (s - tab[i - 1]) / Math.max(1e-3, tab[i] - tab[i - 1]); return -EDGE + (2 * EDGE * (i - 1 + k)) / n; };
   const rows = halves.map((h) => h.map((names): Row => {
     const text = names.join(" "), len = g.measureText(text).width, from = (L - len) / 2, gap = g.measureText(" ").width; let at = 0; const cut = (s: number) => W / 2 + A * Math.sin(angle(s)); const marks = names.map((x) => { const a = from + g.measureText(text.slice(0, at)).width, b = a + g.measureText(x).width; at += x.length + 1; return { x0: cut(a - gap / 2), x1: cut(b + gap / 2), s: (a + b) / 2 }; }); marks[0].x0 = 0; marks[marks.length - 1].x1 = W;
-    const make = (color: string) => { const c = document.createElement("canvas"); c.width = Math.ceil(W * d); c.height = Math.ceil(H * d); const e = c.getContext("2d")!; e.scale(d, d); e.font = font(f); e.textAlign = "center"; e.textBaseline = "alphabetic"; e.fillStyle = color; [...text].forEach((x, i) => { if (x === " ") return; const a = angle(from + g.measureText(text.slice(0, i)).width + g.measureText(x).width / 2), [px, py] = pt(a); e.save(); e.translate(W / 2 + px, mid + py); e.rotate(Math.atan2(-B * Math.sin(a) - lift / (2 * EDGE), A * Math.cos(a))); e.fillText(x, 0, f * 0.34); e.restore(); }); return c; };
+    const make = (color: string) => { const c = easel(); c.width = Math.ceil(W * d); c.height = Math.ceil(H * d); const e = c.getContext("2d")!; e.scale(d, d); e.font = font(f); e.textAlign = "center"; e.textBaseline = "alphabetic"; e.fillStyle = color; [...text].forEach((x, i) => { if (x === " ") return; const a = angle(from + g.measureText(text.slice(0, i)).width + g.measureText(x).width / 2), [px, py] = pt(a); e.save(); e.translate(W / 2 + px, mid + py); e.rotate(Math.atan2(-B * Math.sin(a) - lift / (2 * EDGE), A * Math.cos(a))); e.fillText(x, 0, f * 0.34); e.restore(); }); return c; };
     return { f, from, len, names: marks, art: [make("rgb(206,212,232)"), make("rgb(255,214,134)")] };
   }));
   return (road = { key, rows, f, tab, L, W, H, mid });
@@ -91,3 +94,4 @@ export const drawJourney: Draw = (g, w, h, p, t) => {
   });
   if (on > 0.01) me(); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
 };
+drawJourney.drop = () => { dropPlates(); road?.rows.flat().forEach((x) => x.art.forEach((c) => { c.width = c.height = 1; })); road = null; };

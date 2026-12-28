@@ -1326,7 +1326,7 @@ const RESERVED: readonly string[] = [
   function applyPath(path: string) {
     fromPop.current = true;
     const clean = (path || "/").replace(/\/+$/, "") || "/";
-    readLang();   // язык презентации читается с адреса: /en — английская
+    readLang();   // язык презентации читается с адреса: главная — английская, /ru — русская
     if (clean === "/donate") { setDonate(true); return; }   // оверлей доната — подложку не трогаем
     setDonate(false);
     setOpenCover(false);
@@ -1346,7 +1346,7 @@ const RESERVED: readonly string[] = [
       if (base) setTab(base);
     }
 
-    if (clean === ROUTES.home() || clean === ROUTES.homeEn()) { setTab(HOME_TAB); setOpenCover(true); return; }
+    if (clean === ROUTES.home() || clean === ROUTES.homeRu()) { setTab(HOME_TAB); setOpenCover(true); return; }
     // ЗКН-Н005: разделы Садханы — свои адреса (Практика / Календарь / Кабинет)
     /* ЗКН-Н023 — САДХАНА: каждый инструмент в КОРНЕ (схема основателя).
      *   /sadhana /japa /story /verse /promise /progress /darshan /calendar /ekadashi /id */

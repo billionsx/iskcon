@@ -3,13 +3,15 @@
  * переключением языка».
  *
  * Русский текст остаётся источником: он живёт в базе и в коде. en.json — словарь «русская строка → английская», он приходит
- * только тому, кто читает по-английски. Цитаты в нём — изданные английские тексты, а не обратный перевод. Адрес английской
- * страницы — /en: его можно послать. Выбор запоминается, и главная потом открывается на том же языке.
+ * только тому, кто читает по-английски. Цитаты в нём — изданные английские тексты, а не обратный перевод.
+ * Слово владельца 28.12.2026: «В главной странице делаем английскую версию, а русскую уже переходить». Главная — английская,
+ * русская живёт по адресу /ru: его можно послать. Кто выбрал русский, получит его и в следующий раз; язык браузера ничего не решает.
+ * Прежний адрес английской страницы /en ведёт на главную.
  */
 import { useSyncExternalStore } from "react";
 
 export type Lang = "ru" | "en";
-const KEEP = "mds-lang", EN = "/en";
+const KEEP = "mds-lang", RU_AT = "/ru", OLD_EN = "/en";
 let dict: Record<string, string> | null = null, lang: Lang = "ru", asked: Promise<void> | null = null;
 const ears = new Set<() => void>();
 const tell = () => ears.forEach((f) => f());
@@ -19,13 +21,14 @@ const load = () => (asked ??= import("./en.json").then((m) => { dict = m.default
 
 /** Язык по адресу; на главной — по прошлому выбору. Зовётся до первой отрисовки. */
 export function readLang() {
-  const at = here(); const want: Lang = at === EN || ((at === "/" || at === "/mahabhava") && kept() === "en") ? "en" : "ru";
-  if (want === "en") { if (at === "/") history.replaceState(history.state, "", EN + location.search + location.hash); void load(); }
+  const at = here(); const want: Lang = at === OLD_EN || ((at === "/" || at === "/mahabhava") && kept() !== "ru") ? "en" : "ru";
+  const home = want === "en" ? "/" : RU_AT; if ((at === "/" || at === OLD_EN) && at !== home) history.replaceState(history.state, "", home + location.search + location.hash);
+  if (want === "en") void load();
   if (want !== lang) { lang = want; tell(); }
 }
 export function setLang(to: Lang) {
   try { localStorage.setItem(KEEP, to); } catch { /* память браузера закрыта — язык живёт в адресе */ }
-  const go = () => { lang = to; const at = here(); if (at === "/" || at === EN) history.replaceState(history.state, "", (to === "en" ? EN : "/") + location.hash); tell(); };
+  const go = () => { lang = to; const at = here(); if (at === "/" || at === RU_AT) history.replaceState(history.state, "", (to === "en" ? "/" : RU_AT) + location.hash); tell(); };
   if (to === "en" && !dict) void load().then(() => { if (dict) go(); }); else go();   // английские слова сначала приходят, потом страница меняется
 }
 let source = false;
@@ -34,7 +37,7 @@ export const english = () => lang === "en" && dict !== null && !source;
  *  уезжала в другую часть (нашлось 28.12.2026). */
 export function inRussian<T>(f: () => T): T { source = true; try { return f(); } finally { source = false; } }
 /** Адрес первой страницы на языке читателя. */
-export const homePath = () => (lang === "en" ? EN : "/");
+export const homePath = () => (lang === "en" ? "/" : RU_AT);
 /** ru · en · wait — английские слова ещё в пути. */
 export const useLang = (): Lang | "wait" => useSyncExternalStore((f) => { ears.add(f); return () => { ears.delete(f); }; }, () => (lang === "en" && !dict ? "wait" : lang), () => "ru");
 

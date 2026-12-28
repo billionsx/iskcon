@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Короткие беззвучные петли для живых обложек презентации.
 
-Сцены с роликом (clip) и места Дхамы (road) из original-extras.json: из каждого видео берётся несколько
+Сцены с роликом (clip), танец (dance) и места Дхамы (road) из original-extras.json: из каждого видео берётся несколько
 секунд без звука — loops/<папка>/<имя>.mp4, ширина 720 px. Само видео не меняется, целиком оно
 открывается по нажатию. Готовые пропускает. Env: как у visits_media.py · FORCE=1.
 """
@@ -16,6 +16,7 @@ todo = []
 for x in ex.get("scenes", []):
     s = x["scene"]
     if s["t"] == "clip": todo.append((s["src"], s.get("loop_from", 1)))
+    if s["t"] == "dance": todo.append((s["film"]["src"], s["film"].get("loop_from", 1)))
     if s["t"] == "road": todo += [(q["src"], q.get("loop_from", 1)) for q in s["stops"] if q["kind"] == "video"]
 
 s3 = vm.s3(); made = 0

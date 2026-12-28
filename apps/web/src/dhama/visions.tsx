@@ -8,13 +8,14 @@
  * Все фигуры считаются один раз, на кадре только положение и свет. Текст — обычная вёрстка поверх:
  * нет холста или движение уменьшено — слова и ссылка на месте.
  */
+import { easel } from "./gauge";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { say } from "./dasa";
 import { english, t as word } from "./lang";
 import { LEAVES, plant, shoot, sprig } from "./flora";
-import { WORLDS, drawJourney, plate } from "./ascent";
-import diyaPlate from "./worlds/diya.webp"; import flameSheet from "./worlds/flame.webp";
-import { drawGoloka } from "./journey";
+import { WORLDS, drawJourney, dropPlates, plate } from "./ascent";
+import holyCut from "./worlds/holy.webp"; import diyaPlate from "./worlds/diya.webp"; import flameSheet from "./worlds/flame.webp";
+import { drawGoloka } from "./journey"; import { drawDamodar, drawPillars, drawSeed, drawVoyage } from "./gift";
 import { Canvas, Pin, clamp, glow, smooth, stamp, step, type Draw } from "./stage";
 import { hotIn, typo } from "./canon";
 import { SHADES, type Shade } from "./shade";
@@ -33,7 +34,7 @@ const sprite = (src: string) => { const x = sheets.get(src); if (x !== undefined
 let mist: HTMLCanvasElement | null = null;
 function haze() {
   if (mist) return mist;
-  mist = document.createElement("canvas"); mist.width = mist.height = 256; const g = mist.getContext("2d");
+  mist = easel(); mist.width = mist.height = 256; const g = mist.getContext("2d");
   if (g) { const f = g.createRadialGradient(128, 128, 0, 128, 128, 128); for (let i = 0; i <= 12; i++) { const k = i / 12; f.addColorStop(k, `rgba(255,206,98,${(Math.pow(1 - k, 2.4)).toFixed(3)})`); } g.fillStyle = f; g.fillRect(0, 0, 256, 256); }
   return mist;
 }
@@ -127,7 +128,7 @@ const drawOceans: Draw = (g, w, h, p, t) => {
  * планеты стоят одна под другой с первого кадра; капля падает мимо них, и золотой нектар поднимается снизу и заполняет все три. */
 const nectar = new Map<string, HTMLCanvasElement>();
 function golden(src: string, im: HTMLCanvasElement) {   // тот же мир, но весь из золотого света
-  let c = nectar.get(src); if (c) return c; c = document.createElement("canvas"); c.width = c.height = 640; const g = c.getContext("2d"); if (!g) return c; g.drawImage(im, 0, 0, 640, 640); g.globalCompositeOperation = "color"; g.fillStyle = "rgb(238,152,52)"; g.fillRect(0, 0, 640, 640); g.globalCompositeOperation = "soft-light"; const f = g.createRadialGradient(270, 250, 20, 320, 320, 300); f.addColorStop(0, "rgb(255,246,214)"); f.addColorStop(1, "rgb(196,140,60)"); g.fillStyle = f; g.fillRect(0, 0, 640, 640); g.globalCompositeOperation = "destination-in"; g.drawImage(im, 0, 0, 640, 640); nectar.set(src, c); return c;
+  let c = nectar.get(src); if (c) return c; c = easel(); c.width = c.height = 640; const g = c.getContext("2d"); if (!g) return c; g.drawImage(im, 0, 0, 640, 640); g.globalCompositeOperation = "color"; g.fillStyle = "rgb(238,152,52)"; g.fillRect(0, 0, 640, 640); g.globalCompositeOperation = "soft-light"; const f = g.createRadialGradient(270, 250, 20, 320, 320, 300); f.addColorStop(0, "rgb(255,246,214)"); f.addColorStop(1, "rgb(196,140,60)"); g.fillStyle = f; g.fillRect(0, 0, 640, 640); g.globalCompositeOperation = "destination-in"; g.drawImage(im, 0, 0, 640, 640); nectar.set(src, c); return c;
 }
 const drawDrop: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const wide = w > 760, top = wide ? 58 : 56, bot = wide ? h - 14 : h * 0.62, box = bot - top, cx = wide ? w * 0.665 : w * 0.38, r = Math.min(box * 0.138, w * 0.17), gap = (box - r * 6) / 4, Y = [0, 1, 2].map((i) => top + gap + r + i * (r * 2 + gap)); const fall = clamp(p / 0.24), rise = smooth((p - 0.25) / 0.52), level = bot - gap * 0.2 - rise * (box + 10), end = smooth((p - 0.72) / 0.2);
@@ -154,7 +155,7 @@ let facing = ""; const face = () => facing || (facing = (typeof document !== "un
 let bead: [HTMLCanvasElement, HTMLCanvasElement] | null = null;
 function beads() {
   if (bead) return bead;
-  const make = (a: string, b: string, c: string) => { const e = document.createElement("canvas"); e.width = e.height = 64; const g = e.getContext("2d"); if (g) { const f = g.createRadialGradient(24, 20, 2, 32, 32, 31); f.addColorStop(0, a); f.addColorStop(0.45, b); f.addColorStop(1, c); g.fillStyle = f; g.beginPath(); g.arc(32, 32, 31, 0, TAU); g.fill(); } return e; };
+  const make = (a: string, b: string, c: string) => { const e = easel(); e.width = e.height = 64; const g = e.getContext("2d"); if (g) { const f = g.createRadialGradient(24, 20, 2, 32, 32, 31); f.addColorStop(0, a); f.addColorStop(0.45, b); f.addColorStop(1, c); g.fillStyle = f; g.beginPath(); g.arc(32, 32, 31, 0, TAU); g.fill(); } return e; };
   return (bead = [make("rgb(122,96,62)", "rgb(74,54,32)", "rgb(26,18,10)"), make("rgb(255,248,220)", "rgb(240,196,88)", "rgb(146,98,20)")]);
 }
 const drawGarland: Draw = (g, w, h, p, t) => {
@@ -184,32 +185,20 @@ const drawGarland: Draw = (g, w, h, p, t) => {
  * Слова владельца 28.12.2026: «Вначале звук, потом имя Кришны, а затем форма Его», «Криво вырезан Кришна. Лучше сделать надпись
  * Харе Кришна из вибрации и затем Радху и Кришну наших». Звук — десятки тонких струн; там, где проходит буква, струна
  * успокаивается и светится, и имя складывается из самой вибрации. Потом имя уходит в свет, и сквозь свет проступает
- * фотография Радхи и Кришны Махабхава Дхамы (5 октября 2026): целая, не вырезанная и не перерисованная, гаснут только её края. */
-const HOLY = "/media/chronicle/anudasa-912-poster.jpg";
-let holy: HTMLCanvasElement | null = null, asked = false;
-function askHoly() {
-  if (asked || typeof Image === "undefined") return; asked = true; const im = new Image(); im.decoding = "async"; im.onerror = () => { asked = false; };
-  im.onload = () => {
-    const c = document.createElement("canvas"); const W = (c.width = im.naturalWidth), H = (c.height = im.naturalHeight); const g = c.getContext("2d"); if (!g) return; g.drawImage(im, 0, 0); g.globalCompositeOperation = "destination-in";
-    const melt = (x: number, y: number, stops: [number, number][]) => { const f = g.createLinearGradient(0, 0, x, y); for (const [k, a] of stops) f.addColorStop(k, `rgba(0,0,0,${a})`); g.fillStyle = f; g.fillRect(0, 0, W, H); };
-    const ease = (from: number, to: number): [number, number][] => [0, 0.14, 0.28, 0.42, 0.56, 0.7, 0.84, 1].map((k) => [from + (to - from) * k, Number(smooth(k).toFixed(3))]); melt(W, 0, [...ease(0, 0.13), ...ease(1, 0.76).reverse()]); melt(0, H, [...ease(0, 0.15), ...ease(1, 0.68).reverse()]);
-    holy = c; window.dispatchEvent(new Event("mds-flora"));
-  };
-  im.src = HOLY;
-}
+ * фотография Радхи и Кришны Махабхава Дхамы (5 октября 2026): не перерисована, убран только фон (tools/dhama/cut_out.py). */
 const ROWS = 58, COLS = 260;
 let sung: { key: string; on: Uint8Array; font: number; W: number; H: number; lines: string[] } | null = null;
 /** Где на струнах лежат буквы: слово рисуется один раз на свой холст и читается по клеткам. */
 function letters(W: number, two: boolean) {
-  const en = english(), key = `${W | 0}${two}${en}`; if (sung?.key === key) return sung; const lines = en ? (two ? ["Hare", "Krishna"] : ["Hare Krishna"]) : two ? ["Харе", "Кришна"] : ["Харе Кришна"]; const c = document.createElement("canvas"); const w = (c.width = 900); const g = c.getContext("2d", { willReadFrequently: true })!;
+  const en = english(), key = `${W | 0}${two}${en}`; if (sung?.key === key) return sung; const lines = en ? (two ? ["Hare", "Krishna"] : ["Hare Krishna"]) : two ? ["Харе", "Кришна"] : ["Харе Кришна"]; const c = easel(); const w = (c.width = 900); const g = c.getContext("2d", { willReadFrequently: true })!;
   const face = (n: number) => `400 ${n}px Georgia, "Times New Roman", serif`; g.font = face(100); const font = (100 * w * 0.985) / Math.max(...lines.map((x) => g.measureText(x).width)); const h = (c.height = Math.round(font * (two ? 2.02 : 1.16)));
   g.font = face(font); g.textAlign = "center"; g.textBaseline = "middle"; lines.forEach((x, i) => g.fillText(x, w / 2, font * (0.57 + i * 0.95)));
   const on = new Uint8Array(ROWS * COLS); const d = g.getImageData(0, 0, w, h).data; for (let r = 0; r < ROWS; r++) for (let k = 0; k < COLS; k++) on[r * COLS + k] = d[((Math.floor(((r + 0.5) / ROWS) * h) * w + Math.floor(((k + 0.5) / COLS) * w)) << 2) + 3] > 120 ? 1 : 0;
   return (sung = { key, on, font: (font * W) / w, W, H: (h * W) / w, lines });
 }
 const drawName: Draw = (g, w, h, p, t) => {
-  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); askHoly(); const wide = w > 760, q = p * 3.8; const cx = wide ? w * 0.7 : w / 2, W = wide ? Math.min(w * 0.4, 620) : w * 0.84, S = letters(W, true);
-  const top = wide ? 58 : 60, low = wide ? h : h * 0.6, tall = wide ? (h - top) * 1.12 : (low - top) / 0.8, fat = holy ? (tall * holy.width) / holy.height : 0, cy = wide ? h * 0.5 : (top + low) / 2;
+  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const holy = sprite(holyCut); const wide = w > 760, q = p * 3.8; const cx = wide ? w * 0.7 : w / 2, W = wide ? Math.min(w * 0.4, 620) : w * 0.84, S = letters(W, true);
+  const top = wide ? 58 : 60, low = wide ? h : h * 0.6, tall = wide ? (h - top) * 0.97 : low - top, fat = holy ? (tall * holy.naturalWidth) / holy.naturalHeight : 0, cy = wide ? h * 0.5 : (top + low) / 2;
   const K = smooth((q - 0.42) / 0.85), full = smooth((q - 1.02) / 0.5), F = smooth((q - 1.96) / 0.5), him = smooth((q - 2.04) / 0.66), amp = S.H * 0.2, step = S.H / ROWS, x0 = cx - W / 2, y0 = cy - S.H / 2;
   g.globalCompositeOperation = "lighter"; aura(g, cx, cy, W * (0.62 + 0.3 * F), 0.12 + 0.3 * K); aura(g, cx, cy, W * 0.95, 0.95 * Math.sin(Math.PI * clamp((q - 1.9) / 0.95))); g.globalCompositeOperation = "source-over";
   if (F < 1) {
@@ -398,7 +387,7 @@ function grown() {
   return (oak = { limbs, leaf, tips, x, y });
 }
 function trunk(u: number, d: number) {
-  const key = `${u | 0}x${d}`; if (bark?.key === key) return bark.c; const T = grown(), c = document.createElement("canvas"); c.width = Math.ceil((T.x * 2 + 0.1) * u * d); c.height = Math.ceil((T.y + 0.16) * u * d); const g = c.getContext("2d")!; g.setTransform(u * d, 0, 0, u * d, c.width / 2, (T.y + 0.05) * u * d);
+  const key = `${u | 0}x${d}`; if (bark?.key === key) return bark.c; const T = grown(), c = easel(); c.width = Math.ceil((T.x * 2 + 0.1) * u * d); c.height = Math.ceil((T.y + 0.16) * u * d); const g = c.getContext("2d")!; g.setTransform(u * d, 0, 0, u * d, c.width / 2, (T.y + 0.05) * u * d);
   const tone: [string, string, string] = ["rgb(44,30,20)", "rgb(112,80,52)", "rgb(186,146,100)"];
   for (const [a, l] of [[2.5, 0.16], [0.62, 0.17], [2.95, 0.12], [0.2, 0.13], [1.5, 0.05]]) shoot(g, [0, -0.05, Math.cos(a) * l * 0.4, Math.sin(a) * l * 0.18 - 0.012, Math.cos(a) * l * 0.75, Math.sin(a) * l * 0.32, Math.cos(a) * l, Math.sin(a) * l * 0.4 + 0.004], (i, n) => 0.05 * (1 - (0.86 * i) / (n - 1)), tone);   // корни
   for (const b of [...T.limbs].sort((p, q) => q.d - p.d)) shoot(g, b.P, (i, n) => { const k = i / (n - 1); return (b.w0 + (b.w1 - b.w0) * k) * (b.d ? 1 : 1 + 0.55 * Math.pow(1 - k, 4)); }, tone);
@@ -640,18 +629,19 @@ const drawSouls: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
 };
 
-export const SCENES = { vines: drawVines, souls: drawSouls, journey: drawJourney, goloka: drawGoloka, wait: drawWait, hidden: drawHidden, dharma: drawDharma, braid: drawBraid, one: drawOne, tree: drawTree, oceans: drawOceans, drop: drawDrop, garland: drawGarland, name: drawName, hill: drawHill, years: drawYears, lamps: drawLamps, waves: drawWaves, stars: drawStars, heart: drawHeart };
+drawDrop.drop = () => { nectar.forEach((c) => { c.width = c.height = 1; }); nectar.clear(); dropPlates(); };
+export const SCENES = { vines: drawVines, souls: drawSouls, journey: drawJourney, goloka: drawGoloka, wait: drawWait, hidden: drawHidden, dharma: drawDharma, braid: drawBraid, one: drawOne, tree: drawTree, oceans: drawOceans, drop: drawDrop, garland: drawGarland, name: drawName, hill: drawHill, years: drawYears, lamps: drawLamps, waves: drawWaves, stars: drawStars, heart: drawHeart, damodar: drawDamodar, voyage: drawVoyage, seed: drawSeed, pillars: drawPillars };
 /** Сколько действия проходит на входе: сцена встаёт уже живой, а не пустой. */
-const LEAD: Partial<Record<keyof typeof SCENES, number>> = { vines: 0.34, souls: 0.1, wait: 0.42, hidden: 0.42, dharma: 0.2, braid: 0.12, one: 0.1, tree: 0.36, oceans: 0.12, drop: 0.16, garland: 0.1, name: 0.03, hill: 0.24, years: 0.14, lamps: 0.16, waves: 0.05, stars: 0.12, heart: 0.2 };
+const LEAD: Partial<Record<keyof typeof SCENES, number>> = { vines: 0.34, souls: 0.1, wait: 0.42, hidden: 0.42, dharma: 0.2, braid: 0.12, one: 0.1, tree: 0.36, oceans: 0.12, drop: 0.16, garland: 0.1, name: 0.03, hill: 0.24, years: 0.14, lamps: 0.16, waves: 0.05, stars: 0.12, heart: 0.2, damodar: 0.06, voyage: 0.04, seed: 0.05, pillars: 0.08 };
 /** Где кончается рисунок сцены, в долях её холста: [телефон, широкий экран]. Слово владельца 28.12.2026 о древе и светильниках:
  *  «Наляписто» — слова лежали на рисунке. Теперь на экране один образ, а под ним слова: холст растягивается так, чтобы
  *  этот край пришёлся ровно над первой строкой, сколько бы строк ни было и какой бы ни был телефон. */
-const FOOT: Partial<Record<keyof typeof SCENES, [number, number]>> = { vines: [0.56, 1], souls: [0.66, 0.68], waves: [0.5, 0.52], tree: [0.61, 0.61], lamps: [0.7, 0.7], drop: [0.62, 1], hill: [0.62, 0.68], oceans: [0.84, 0.84], heart: [0.64, 0.64], journey: [0.6, 1], goloka: [0.56, 0.58], name: [0.6, 1] };
+const FOOT: Partial<Record<keyof typeof SCENES, [number, number]>> = { vines: [0.56, 1], souls: [0.66, 0.68], waves: [0.5, 0.52], tree: [0.61, 0.61], lamps: [0.7, 0.7], drop: [0.62, 1], hill: [0.62, 0.68], oceans: [0.84, 0.84], heart: [0.64, 0.64], journey: [0.6, 1], goloka: [0.56, 0.58], name: [0.6, 1], damodar: [0.6, 0.62], voyage: [0.6, 1], seed: [0.56, 0.6], pillars: [0.6, 0.62] };
 export type VisionFx = keyof typeof SCENES;
 /** Репетиция: первый раз видеопроцессор собирает каждый приём рисунка заново, и на этот миг страница замирала посреди листания.
  *  Поэтому сцены страницы заранее, пока читают первый экран, по разу рисуются на невидимом холсте — по одной и только в покое. */
 export function rehearseScenes(draws: Draw[], w: number, h: number, quiet: () => boolean) {
-  const c = document.createElement("canvas"); c.width = Math.round(w * 0.5); c.height = Math.round(h * 0.5); const g = c.getContext("2d"); if (!g) return () => { /* нечего снимать */ };
+  const c = easel(); c.width = Math.round(w * 0.5); c.height = Math.round(h * 0.5); const g = c.getContext("2d"); if (!g) return () => { /* нечего снимать */ };
   c.setAttribute("aria-hidden", "true"); c.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;opacity:0.01;pointer-events:none;z-index:-1"; document.body.appendChild(c);
   const list = draws.flatMap((d) => [0.3, 0.72, 0.98].map((p) => [d, p] as const)); let i = 0, at = 0; const end = () => { clearTimeout(at); c.remove(); c.width = c.height = 1; };
   const next = () => { if (i >= list.length) { end(); return; } if (quiet()) { const [d, p] = list[i++]; g.setTransform(0.5, 0, 0, 0.5, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); g.save(); try { d(g, w, h, p, 3); } catch { /* сцена без репетиции */ } g.restore(); } at = window.setTimeout(next, 90); };

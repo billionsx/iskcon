@@ -5,6 +5,7 @@
  * с шагами (data-steps) ставит классы on/past. Холсты рисуют только пока сцена в кадре.
  * Запасной вид: при «уменьшении движения» сцена не закрепляется, все шаги стоят подряд, холст — один кадр.
  */
+import { easel } from "./gauge";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { CITIES, LAND, LAND_N } from "./globeData";
 import { SHADES, globe, studio, type Shade } from "./shade";
@@ -31,7 +32,8 @@ export function Pin({ len, steps, className, label, chapter, part, style, childr
   );
 }
 
-export type Draw = (g: CanvasRenderingContext2D, w: number, h: number, p: number, t: number) => void;
+/** drop — отдать заготовки сцены, когда она осталась далеко позади. */
+export type Draw = { (g: CanvasRenderingContext2D, w: number, h: number, p: number, t: number): void; drop?: () => void };
 
 /** Плотность холста под силу устройству. Каждая новая плотность — новый холст в памяти видеопроцессора, на ноутбуке это четверть
  *  секунды без кадров, поэтому плотность меняется только на входе сцены (step), а не посреди листания. Стало не быстрее — дело
@@ -71,17 +73,17 @@ function Glass({ shade, className, lead, onFlat }: { shade: Shade; className?: s
     let raf = 0, shown = false, p = -1, last = 0, odd = false, w = 0, h = 0, H = 0, top = 0, made = -1, bye: (() => void) | null = null, done = false; const beat = glass;
     const st = () => studio();
     // over — небо сцены идёт во весь экран, от края до края, а мир стоит на своём месте: ни звёзды, ни сияние не обрываются линией
-    const size = (c: HTMLCanvasElement) => { w = box.clientWidth; h = box.clientHeight; if (!w || !h) return; made = beat.step(); const all = shade.over && !still ? box.closest<HTMLElement>(".mds-stage") : null; top = all ? box.offsetTop : 0; H = all ? all.clientHeight : h; if (all) { c.style.bottom = "auto"; c.style.top = `${-top}px`; c.style.height = `${H}px`; } const d = fit(w, H, Math.min(shade.scale, window.devicePixelRatio || 1)) * GLASS[made] * (w > 1100 ? 0.75 : 1); const W = Math.max(1, Math.round(w * d)), V = Math.max(1, Math.round(H * d)); if (c.width !== W) c.width = W; if (c.height !== V) c.height = V; };
+    const size = (c: HTMLCanvasElement) => { w = box.clientWidth; h = box.clientHeight; if (!w || !h) return; made = beat.step(); const all = shade.over && !still ? box.closest<HTMLElement>(".mds-stage") : null; top = all ? box.offsetTop : 0; H = all ? all.clientHeight : h; if (all) { c.style.bottom = "auto"; c.style.top = `${-top}px`; c.style.height = `${H}px`; } const d = fit(w, H, Math.min(shade.scale, window.devicePixelRatio || 1)) * (shade.dense ? Math.max(0.8, GLASS[made]) : GLASS[made] * (w > 1100 ? 0.75 : 1)); const W = Math.max(1, Math.round(w * d)), V = Math.max(1, Math.round(H * d)); if (c.width !== W) c.width = W; if (c.height !== V) c.height = V; };
     const take = (c: HTMLCanvasElement) => { if (owner === me) return; owner = me; c.style.cssText = "position:absolute;inset:0;width:100%;height:100%;opacity:0"; box.appendChild(c); made = -1; requestAnimationFrame(() => { if (owner === me) c.style.transition = "opacity 0.5s"; }); };
     const once = () => { const s = st(); if (!s?.ready(shade)) return; take(s.canvas); if (made < 0) size(s.canvas); if (!w) return; s.paint(shade, w, H, still ? 1 : p < 0 ? (p = aim()) : p, still ? 20 : performance.now() / 1000, top, h); if (still) keep(s.canvas); else s.canvas.style.opacity = "1"; };
-    const keep = (c: HTMLCanvasElement) => { const q = document.createElement("canvas"); q.width = c.width; q.height = c.height; q.style.cssText = "position:absolute;inset:0;width:100%;height:100%"; q.getContext("2d")?.drawImage(c, 0, 0); box.replaceChildren(q); owner = null; done = true; };   // без движения сцене хватает одного снимка
+    const keep = (c: HTMLCanvasElement) => { const q = easel(); q.width = c.width; q.height = c.height; q.style.cssText = "position:absolute;inset:0;width:100%;height:100%"; q.getContext("2d")?.drawImage(c, 0, 0); box.replaceChildren(q); owner = null; done = true; };   // без движения сцене хватает одного снимка
     const tick = (now: number) => {
-      raf = 0; if (!shown) return; raf = requestAnimationFrame(tick); const s = st(); if (!s || s.dead()) { onFlat(); return; } if (!s.ready(shade)) return; const gap = last ? now - last : 16.7; last = now; const to = aim(), from = p; const f = Math.min(4, gap / 16.7), far = to - p;
+      raf = 0; if (!shown) return; raf = requestAnimationFrame(tick); const s = st(); if (!s || s.dead(shade)) { onFlat(); return; } if (!s.ready(shade)) { s.want(shade); return; } const gap = last ? now - last : 16.7; last = now; const to = aim(), from = p; const f = Math.min(4, gap / 16.7), far = to - p;
       p = p < 0 || Math.abs(far) > 0.5 ? to : p + clamp(far * (1 - Math.pow(0.88, f)), -0.011 * f, 0.011 * f); if (Math.abs(to - p) < 0.00005) p = to;
       odd = !odd; if (p === from && odd && owner === me) return;
       beat.tick(gap); if (beat.worn > 4) { onFlat(); return; } once();
     };
-    const io = new IntersectionObserver((es) => { if (!es[es.length - 1].isIntersecting) return; const s = st(); if (!s || s.dead()) { onFlat(); return; } bye ??= s.on(() => { if (s.dead()) onFlat(); else if (still && !done && box.isConnected) once(); }); s.want(shade); if (still && !done) once(); }, { rootMargin: "120% 0px" });
+    const io = new IntersectionObserver((es) => { if (!es[es.length - 1].isIntersecting) return; const s = st(); if (!s || s.dead(shade)) { onFlat(); return; } bye ??= s.on(() => { if (s.dead(shade)) onFlat(); else if (still && !done && box.isConnected) once(); }); s.want(shade); if (still && !done) once(); }, { rootMargin: "120% 0px" });
     const eye = new IntersectionObserver((es) => { shown = es[es.length - 1].isIntersecting && !still; if (shown && !raf) { last = 0; raf = requestAnimationFrame(tick); } else if (!shown && owner === me) { owner = null; const c = st()?.canvas; if (c) { c.remove(); c.width = c.height = 1; } } }, { rootMargin: "12% 0px" });
     const ro = new ResizeObserver(() => { const s = st(); if (!s || owner !== me || made < 0 || (box.clientWidth === w && box.clientHeight === h)) return; size(s.canvas); once(); });
     io.observe(box); eye.observe(box); ro.observe(box);
@@ -100,7 +102,7 @@ function Flat({ draw, className, lead }: { draw: Draw; className?: string; lead:
       const d = fit(w, h, Math.min(GRADES[still ? 0 : made], window.devicePixelRatio || 1));
       c.width = Math.max(1, Math.round(w * d)); c.height = Math.max(1, Math.round(h * d)); g.setTransform(d, 0, 0, d, 0, 0);
     };
-    const free = () => { c.width = c.height = 1; made = -1; };
+    let leave = 0; const free = () => { c.width = c.height = 1; made = -1; clearTimeout(leave); if (draw.drop) leave = window.setTimeout(draw.drop, 5000); };
     const tick = (now: number) => {
       raf = 0; if (!seen || !eyed) return; raf = requestAnimationFrame(tick);
       const gap = last ? now - last : 16.7; last = now;
@@ -116,13 +118,13 @@ function Flat({ draw, className, lead }: { draw: Draw; className?: string; lead:
       const near = es[es.length - 1].isIntersecting;
       if (still) { if (near && made < 0) { size(); draw(g, w, h, 1, 0); } return; }
       seen = near; if (!near) { free(); return; }
-      last = 0; if (made < 0) { size(); p = now0(); draw(g, w, h, p, performance.now() / 1000); } if (!raf) raf = requestAnimationFrame(tick);
+      clearTimeout(leave); last = 0; if (made < 0) { size(); p = now0(); draw(g, w, h, p, performance.now() / 1000); } if (!raf) raf = requestAnimationFrame(tick);
     }, { rootMargin: "40% 0px" });
     const eye = new IntersectionObserver((es) => { eyed = es[es.length - 1].isIntersecting; if (eyed && seen && !raf) { last = 0; raf = requestAnimationFrame(tick); } }, { rootMargin: "2% 0px" }); eye.observe(c);   // холст готов заранее, но рисует, только пока он на экране
     const ro = new ResizeObserver(() => { if (made < 0 || (c.clientWidth === w && c.clientHeight === h)) return; size(); draw(g, w, h, still ? 1 : Math.max(0, p), still ? 0 : performance.now() / 1000); });
     const grown = () => { if (still && made >= 0) draw(g, w, h, 1, 0); }; window.addEventListener("mds-flora", grown);   // сцена в покое дорисует листву, когда файл пришёл
     ro.observe(c); io.observe(c);
-    return () => { window.removeEventListener("mds-flora", grown); io.disconnect(); eye.disconnect(); ro.disconnect(); cancelAnimationFrame(raf); };
+    return () => { window.removeEventListener("mds-flora", grown); clearTimeout(leave); io.disconnect(); eye.disconnect(); ro.disconnect(); cancelAnimationFrame(raf); };
   }, [draw, lead]);
   return <canvas ref={ref} width={1} height={1} className={"mds-canvas" + (className ? ` ${className}` : "")} aria-hidden />;
 }
@@ -131,7 +133,7 @@ function Flat({ draw, className, lead }: { draw: Draw; className?: string; lead:
 const stamps = new Map<string, HTMLCanvasElement>();
 export function stamp(key: string, size: number, make: (g: CanvasRenderingContext2D, n: number) => void) {
   let c = stamps.get(key); if (c) return c;
-  c = document.createElement("canvas"); c.width = c.height = size; const g = c.getContext("2d"); if (g) make(g, size); stamps.set(key, c); return c;
+  c = easel(); c.width = c.height = size; const g = c.getContext("2d"); if (g) make(g, size); stamps.set(key, c); return c;
 }
 
 /* ── волна: поле огней, которое поднимается от ряби до гребня ── */
@@ -187,7 +189,7 @@ function points() {
 let spark: HTMLCanvasElement | null = null;
 export function glow() {
   if (spark) return spark;
-  spark = document.createElement("canvas"); spark.width = spark.height = 64; const g = spark.getContext("2d");
+  spark = easel(); spark.width = spark.height = 64; const g = spark.getContext("2d");
   if (g) { const f = g.createRadialGradient(32, 32, 0, 32, 32, 32); f.addColorStop(0, "rgba(255,250,230,1)"); f.addColorStop(0.14, "rgba(255,226,140,0.95)"); f.addColorStop(0.4, "rgba(232,184,60,0.28)"); f.addColorStop(1, "rgba(210,170,27,0)"); g.fillStyle = f; g.fillRect(0, 0, 64, 64); }
   return spark;
 }

@@ -6,7 +6,9 @@
  * основной поток свободен. Нет WebGL2 или шейдер не собрался — сцену рисует прежний холст (Canvas в stage.tsx).
  * Земля — снимки NASA (Blue Marble, рельеф и маска воды), общественное достояние. Божеств и личностей здесь нет.
  */
+import { easel, report } from "./gauge";
 import { CITIES } from "./globeData";
+import { WATERS } from "./waters";
 
 const TAU = Math.PI * 2, DEG = Math.PI / 180;
 const cl = (x: number, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
@@ -14,7 +16,7 @@ const sm = (x: number) => { const k = cl(x); return k * k * (3 - 2 * k); };
 
 /* ── общее для всех шейдеров: точка экрана в пикселях страницы, шум, свет и мягкая плёнка ── */
 const HEAD = `#version 300 es
-precision highp float; uniform vec2 S; uniform float K, P, T; uniform vec4 A, B; uniform sampler2D tL, tF, tC; out vec4 o;
+precision highp float; uniform vec2 S; uniform float K, P, T; uniform vec4 A, B; uniform sampler2D tL, tF, tC, tX, tY, tZ; out vec4 o;
 #define TAU 6.2831853
 vec2 at() { return vec2(gl_FragCoord.x, S.y * K - gl_FragCoord.y) / K; }
 float sat(float x) { return clamp(x, 0., 1.); }
@@ -95,10 +97,12 @@ void main() {
 
 
 
-export type Params = { A: number[]; B?: number[] };
-export interface Shade { key: string; frag: string; tex?: boolean; scale: number; over?: boolean; set: (w: number, h: number, p: number, t: number, y?: number, room?: number) => Params }
+export type Params = { A: number[]; B?: number[]; D?: number[] };
+/** pics — свои картинки сцены (tX, tY, tZ): они приходят вместе с ней; dense — точность холста не уменьшается: на нём фотография. */
+export interface Shade { key: string; frag: string; tex?: boolean; scale: number; over?: boolean; dense?: boolean; pics?: () => Promise<TexImageSource>[]; set: (w: number, h: number, p: number, t: number, y?: number, room?: number) => Params }
 
-export const SHADES: Record<"globe" | "dharma" | "hidden", Shade> = {
+export const SHADES: Record<"globe" | "dharma" | "hidden" | "name" | "voyage", Shade> = {
+  ...WATERS,
   globe: { key: "earth", frag: EARTH, tex: true, scale: 2, over: true, set: (w, h, p, t, y = 0, room = h) => { const turn = sm((p - 0.06) / 0.86) * TAU; return { A: [w / 2, y + room / 2, Math.min(w, room) * 0.455, 1], B: [88.39 * DEG - turn + Math.sin(t * 0.25) * 0.03, 20 * DEG, Math.min(Math.PI + 0.3, 0.05 + 0.3 * sm(p / 0.14) + turn * 1.5), 0] }; } },
   dharma: { key: "earth", frag: EARTH, tex: true, scale: 1.5, set: (w, h, p, t) => { const wide = w > 760, R = wide ? w * 0.78 : w * 1.02; const run = (k: number) => cl((k - 0.3) / 0.62) * 1.9; const one = run(cl(p / 0.44)), two = run(cl((p - 0.5) / 0.44)); return { A: [w / 2, h * (wide ? 0.34 : 0.33) + R, R, 1], B: [80 * DEG + t * 0.006, (wide ? -24 : -8) * DEG, two > 0 ? 4 + two : one, 1] }; } },
   hidden: { key: "crown", frag: CROWN, scale: 1.5, set: (w, h, p) => { const hem = cl(p / 0.3); return { A: [w / 2, h * (w > 760 ? 0.4 : 0.36), Math.min(w * 0.2, h * 0.14), sm((p - 0.24) / 0.46)], B: [cl(hem / 0.4), cl((hem - 0.4) / 0.6), sm((p - 0.66) / 0.14), 0] }; } },
@@ -110,7 +114,7 @@ const picture = (src: string) => new Promise<HTMLImageElement>((ok, no) => { con
 const LANDS = ["/media/earth/land.webp", "/media/earth/form.webp"] as const;
 const plain = (src: string): Promise<TexImageSource> => (typeof createImageBitmap === "function" ? fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(src)))).then((x) => createImageBitmap(x, { premultiplyAlpha: "none", colorSpaceConversion: "none" }).catch(() => createImageBitmap(x))).catch(() => picture(src)) : picture(src));
 function cities() {
-  const c = document.createElement("canvas"); c.width = 2048; c.height = 1024; const g = c.getContext("2d"); if (!g) return c; g.fillStyle = "rgb(0,0,0)"; g.fillRect(0, 0, 2048, 1024); g.globalCompositeOperation = "lighter";
+  const c = easel(); c.width = 2048; c.height = 1024; const g = c.getContext("2d"); if (!g) return c; g.fillStyle = "rgb(0,0,0)"; g.fillRect(0, 0, 2048, 1024); g.globalCompositeOperation = "lighter";
   const raw = atob(CITIES); const u16 = (k: number) => raw.charCodeAt(k) | (raw.charCodeAt(k + 1) << 8);
   for (let k = 0; k + 3 < raw.length; k += 4) { const la = u16(k) / 2 - 90, lo = u16(k + 2) / 2 - 180; const x = ((lo + 180) / 360) * 2048, y = ((90 - la) / 180) * 1024; g.save(); g.translate(x, y); g.scale(1 / Math.max(0.2, Math.cos(la * DEG)), 1);   // красный — сама точка, зелёный — её мягкое сияние: огни рядом не сливаются в пятно
     for (const [R, c0, a0] of [[3.4, "255,0,0", 1], [15, "0,255,0", 0.3]] as [number, string, number][]) { const f = g.createRadialGradient(0, 0, 0, 0, 0, R); f.addColorStop(0, `rgba(${c0},${a0})`); f.addColorStop(0.35, `rgba(${c0},${a0 * 0.55})`); f.addColorStop(0.65, `rgba(${c0},${a0 * 0.14})`); f.addColorStop(1, `rgba(${c0},0)`); g.fillStyle = f; g.fillRect(-R, -R, R * 2, R * 2); }
@@ -120,13 +124,13 @@ function cities() {
 /** Мастерская видеопроцессора — одна на всю страницу. Слово владельца 28.12.2026: «На макбуке презентация зависает»: раньше
  *  каждая сцена у экрана заводила свой холст и собирала шейдер посреди листания, и страница ждала до полусекунды. Теперь шейдеры
  *  собираются один раз, пока открыт первый экран, снимки Земли ложатся в видеопамять по одному, а сцены передают холст друг другу. */
-export interface Studio { canvas: HTMLCanvasElement; want: (s: Shade) => void; ready: (s: Shade) => boolean; dead: () => boolean; on: (f: () => void) => () => void; paint: (s: Shade, w: number, h: number, p: number, t: number, y?: number, room?: number) => void; free: () => void }
-interface Kit { pr: WebGLProgram; f: WebGLShader; built: boolean; tex: boolean; S?: WebGLUniformLocation | null; K?: WebGLUniformLocation | null; P?: WebGLUniformLocation | null; T?: WebGLUniformLocation | null; A?: WebGLUniformLocation | null; B?: WebGLUniformLocation | null }
+export interface Studio { canvas: HTMLCanvasElement; want: (s: Shade) => void; ready: (s: Shade) => boolean; dead: (s?: Shade) => boolean; on: (f: () => void) => () => void; paint: (s: Shade, w: number, h: number, p: number, t: number, y?: number, room?: number) => void; free: () => void; count: () => Record<string, unknown> }
+interface Kit { pr: WebGLProgram; f: WebGLShader; built: boolean; tex: boolean; own?: WebGLTexture[]; wait: number; D?: WebGLUniformLocation | null; S?: WebGLUniformLocation | null; K?: WebGLUniformLocation | null; P?: WebGLUniformLocation | null; T?: WebGLUniformLocation | null; A?: WebGLUniformLocation | null; B?: WebGLUniformLocation | null }
 let shop: Studio | null | undefined;
 export function studio(): Studio | null {
-  if (shop !== undefined) return shop; const canvas = document.createElement("canvas"); canvas.width = canvas.height = 1; canvas.setAttribute("aria-hidden", "true");
+  if (shop !== undefined) return shop; const canvas = easel(); canvas.width = canvas.height = 1; canvas.setAttribute("aria-hidden", "true");
   const g = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "high-performance" }); if (!g) return (shop = null);
-  const kits = new Map<string, Kit>(), ears = new Set<() => void>(); let gone = false, maps = 0, asked = false, pics: Promise<TexImageSource>[] | null = null, using: Kit | null = null; const side = g.getExtension("KHR_parallel_shader_compile") as { COMPLETION_STATUS_KHR: number } | null;
+  const kits = new Map<string, Kit>(), lost = new Set<string>(), ears = new Set<() => void>(); let gone = false, maps = 0, asked = false, pics: Promise<TexImageSource>[] | null = null, using: Kit | null = null; const side = g.getExtension("KHR_parallel_shader_compile") as { COMPLETION_STATUS_KHR: number } | null;
   const tell = () => ears.forEach((f) => f()), fail = () => { if (gone) return; gone = true; tell(); };
   canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); fail(); });
   const make = (type: number, src: string) => { const x = g.createShader(type)!; g.shaderSource(x, src); g.compileShader(x); return x; };
@@ -135,32 +139,45 @@ export function studio(): Studio | null {
   const earth = async () => {   // только когда шейдер уже собран: иначе загрузка снимка стоит в очереди за ним, а вместе с ней и страница
     if (asked) return; asked = true; const rest = () => new Promise((ok) => { setTimeout(ok, 90); }); try { for (const [i, x] of load().entries()) { const im = await x; await rest(); if (gone) return; lay(im, i); } await rest(); const c = cities(); await rest(); if (!gone) lay(c, 2); } catch { fail(); }
   };
+  /** Картинки сцены ложатся в видеопамять по одной, с передышкой: страница этого не замечает. */
+  const dress = async (s: Shade, kit: Kit, U: (n: string) => WebGLUniformLocation | null) => {
+    try {
+      kit.own = []; for (const [i, x] of s.pics!().entries()) {
+        const im = await x; await new Promise((ok) => { setTimeout(ok, 60); }); if (gone) return; const t = g.createTexture(); g.activeTexture(g.TEXTURE3 + i); g.bindTexture(g.TEXTURE_2D, t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im); g.generateMipmap(g.TEXTURE_2D);
+        for (const [k, v] of [[g.TEXTURE_WRAP_S, i === 2 ? g.REPEAT : g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, i === 2 ? g.LINEAR : g.LINEAR_MIPMAP_LINEAR]]) g.texParameteri(g.TEXTURE_2D, k, v);
+        if (typeof ImageBitmap !== "undefined" && im instanceof ImageBitmap) im.close(); kit.own.push(t);
+      }
+      g.useProgram(kit.pr); using = null; ["tX", "tY", "tZ"].forEach((n, i) => g.uniform1i(U(n), 3 + i)); kit.wait = 0; tell();
+    } catch { kit.wait = 2; lost.add(s.key); tell(); }
+  };
   const want = (s: Shade) => {
     if (gone) return; if (s.tex) load(); if (kits.has(s.key)) return;
-    const pr = g.createProgram(), v = make(g.VERTEX_SHADER, "#version 300 es\nvoid main() { vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2. - 1., 0., 1.); }"), f = make(g.FRAGMENT_SHADER, HEAD + s.frag); if (!pr) { fail(); return; } g.attachShader(pr, v); g.attachShader(pr, f); g.linkProgram(pr); g.flush(); const kit: Kit = { pr, f, built: false, tex: !!s.tex }; kits.set(s.key, kit);
+    const pr = g.createProgram(), v = make(g.VERTEX_SHADER, "#version 300 es\nvoid main() { vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2. - 1., 0., 1.); }"), f = make(g.FRAGMENT_SHADER, HEAD + s.frag); if (!pr) { fail(); return; } g.attachShader(pr, v); g.attachShader(pr, f); g.linkProgram(pr); g.flush(); const kit: Kit = { pr, f, built: false, tex: !!s.tex, wait: s.pics ? 1 : 0 }; kits.set(s.key, kit);
     const wait = () => {   // первый вопрос видеопроцессору — не сразу: любой ответ страница ждёт стоя
       if (gone) return; if (side && !g.getProgramParameter(pr, side.COMPLETION_STATUS_KHR)) { setTimeout(wait, 120); return; }
       if (!g.getProgramParameter(pr, g.LINK_STATUS)) { if (!g.isContextLost()) console.warn("shade", s.key, g.getShaderInfoLog(f)); fail(); return; }
-      const U = (n: string) => g.getUniformLocation(pr, n); Object.assign(kit, { S: U("S"), K: U("K"), P: U("P"), T: U("T"), A: U("A"), B: U("B") }); g.useProgram(pr); using = kit; if (s.tex) ["tL", "tF", "tC"].forEach((n, i) => g.uniform1i(U(n), i)); g.viewport(0, 0, canvas.width, canvas.height); g.drawArrays(g.TRIANGLES, 0, 3); kit.built = true; if (s.tex) void earth(); tell();   // один кадр в точку: первый настоящий уже ничего не собирает
+      const U = (n: string) => g.getUniformLocation(pr, n); Object.assign(kit, { S: U("S"), K: U("K"), P: U("P"), T: U("T"), A: U("A"), B: U("B"), D: U("D") }); if (s.pics) void dress(s, kit, U); g.useProgram(pr); using = kit; if (s.tex) ["tL", "tF", "tC"].forEach((n, i) => g.uniform1i(U(n), i)); g.viewport(0, 0, canvas.width, canvas.height); g.drawArrays(g.TRIANGLES, 0, 3); kit.built = true; if (s.tex) void earth(); tell();   // один кадр в точку: первый настоящий уже ничего не собирает
     };
     setTimeout(wait, 900);
   };
   return (shop = {
-    canvas, want, dead: () => gone, ready: (s) => { const k = kits.get(s.key); return !gone && !!k?.built && (!k.tex || maps === 3); }, on: (f) => { ears.add(f); return () => { ears.delete(f); }; },
-    paint: (s, w, h, p, t, y, room) => { const k = kits.get(s.key); if (!k?.built || gone) return; const m = s.set(w, h, p, t, y, room); if (using !== k) { g.useProgram(k.pr); using = k; } g.viewport(0, 0, canvas.width, canvas.height); g.uniform2f(k.S!, w, h); g.uniform1f(k.K!, canvas.height / h); g.uniform1f(k.P!, p); g.uniform1f(k.T!, t % 900); g.uniform4fv(k.A!, m.A.concat([0, 0, 0, 0]).slice(0, 4)); g.uniform4fv(k.B!, (m.B ?? []).concat([0, 0, 0, 0]).slice(0, 4)); g.drawArrays(g.TRIANGLES, 0, 3); },
+    canvas, want, dead: (s) => gone || (!!s && lost.has(s.key)), ready: (s) => { const k = kits.get(s.key); return !gone && !!k?.built && (!k.tex || maps === 3) && !k.wait; }, on: (f) => { ears.add(f); return () => { ears.delete(f); }; },
+    paint: (s, w, h, p, t, y, room) => { const k = kits.get(s.key); if (!k?.built || gone) return; const m = s.set(w, h, p, t, y, room); if (using !== k) { g.useProgram(k.pr); using = k; k.own?.forEach((x, i) => { g.activeTexture(g.TEXTURE3 + i); g.bindTexture(g.TEXTURE_2D, x); }); } g.viewport(0, 0, canvas.width, canvas.height); g.uniform2f(k.S!, w, h); g.uniform1f(k.K!, canvas.height / h); g.uniform1f(k.P!, p); g.uniform1f(k.T!, t % 900); g.uniform4fv(k.A!, m.A.concat([0, 0, 0, 0]).slice(0, 4)); g.uniform4fv(k.B!, (m.B ?? []).concat([0, 0, 0, 0]).slice(0, 4)); if (m.D && k.D) g.uniform4fv(k.D, m.D); g.drawArrays(g.TRIANGLES, 0, 3); },
+    count: () => ({ lost: gone, scenes: [...kits].filter(([, k]) => k.built).map(([n]) => n), waiting: [...kits].filter(([, k]) => !k.built || k.wait).map(([n]) => n), textures: maps + [...kits.values()].reduce((n, k) => n + (k.own?.length ?? 0), 0) }),
     free: () => { gone = true; ears.clear(); canvas.remove(); g.getExtension("WEBGL_lose_context")?.loseContext(); shop = undefined; },
   });
 }
+report(() => ({ contexts: shop ? 1 : 0, ...shop?.count() }));
 /** Собрать всё заранее, пока человек смотрит на первый экран. */
-export const warmShades = (all: boolean) => { const s = studio(); if (!s) return; s.want(SHADES.hidden); setTimeout(() => { if (all) s.want(SHADES.globe); }, 700); };
+export const warmShades = (all: boolean) => { const s = studio(); if (!s) return; s.want(SHADES.hidden); setTimeout(() => { if (all) s.want(SHADES.globe); }, 700); setTimeout(() => { s.want(SHADES.voyage); }, 3200); setTimeout(() => { if (all) s.want(SHADES.name); }, 5200); };
 
 /** Земля для путешествия души: готовый диск из тех же снимков, посчитанный один раз. */
 const globes = new Map<number, HTMLCanvasElement>(); let asked = false;
 export function globe(lon: number, lat: number): HTMLCanvasElement | null {
   const key = Math.round(lon * 10); const have = globes.get(key); if (have) return have; if (asked) return null; asked = true;
   picture(LANDS[0]).then((land) => {
-    const W = 1024, H = 512, src = document.createElement("canvas"); src.width = W; src.height = H; const q = src.getContext("2d", { willReadFrequently: true }); if (!q) return; q.drawImage(land, 0, 0, W, H); const d = q.getImageData(0, 0, W, H).data;
-    const N = 560, out = document.createElement("canvas"); out.width = out.height = N; const g = out.getContext("2d"); if (!g) return; const im = g.createImageData(N, N), o = im.data; const c0 = Math.cos(lon * DEG), s0 = Math.sin(lon * DEG), c1 = Math.cos(lat * DEG), s1 = Math.sin(lat * DEG), M = N / 2, R = M - 1;
+    const W = 1024, H = 512, src = easel(); src.width = W; src.height = H; const q = src.getContext("2d", { willReadFrequently: true }); if (!q) return; q.drawImage(land, 0, 0, W, H); const d = q.getImageData(0, 0, W, H).data;
+    const N = 560, out = easel(); out.width = out.height = N; const g = out.getContext("2d"); if (!g) return; const im = g.createImageData(N, N), o = im.data; const c0 = Math.cos(lon * DEG), s0 = Math.sin(lon * DEG), c1 = Math.cos(lat * DEG), s1 = Math.sin(lat * DEG), M = N / 2, R = M - 1;
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
       const a = (x + 0.5 - M) / R, b = -(y + 0.5 - M) / R, r2 = a * a + b * b; if (r2 > 1.02) continue; const z = Math.sqrt(Math.max(0, 1 - r2)); const wy = b * c1 + z * s1, zz = z * c1 - b * s1, wx = zz * c0 - a * s0, wz = zz * s0 + a * c0;
       const u = (Math.atan2(wz, wx) / TAU + 0.5) * W, v = (0.5 - Math.asin(cl(wy, -1, 1)) / Math.PI) * H; const i = ((Math.min(H - 1, v) | 0) * W + (Math.min(W - 1, u) | 0)) * 4, k = (y * N + x) * 4;

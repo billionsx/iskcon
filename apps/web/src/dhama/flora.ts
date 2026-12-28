@@ -6,6 +6,7 @@
  * светом (tools/dhama/flora.py) и лежат одним файлом; здесь он режется на рисунки и их уменьшенные копии,
  * чтобы мелкий лист не рябил и на кадре была только копия готового.
  */
+import { easel } from "./gauge";
 import sheet from "./flora.webp";
 
 /** Где лежит каждый рисунок и его уменьшенные копии: левый край, верх, сторона (tools/dhama/flora_mips.py). */
@@ -18,7 +19,7 @@ let sheetIm: HTMLImageElement | null = null, asked = false;
 /** Репетиция: видеопроцессор один раз пробует всё, чем рисуют сцены, пока человек смотрит на первый экран. Иначе первая же
  *  сцена на телефоне ждала до полусекунды, пока он примет файл с листвой и соберёт свои кисти. */
 function rehearse(im: HTMLImageElement) {
-  const c = document.createElement("canvas"); c.width = c.height = 600; const g = c.getContext("2d"); if (!g) return; c.setAttribute("aria-hidden", "true"); c.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;opacity:0.01;pointer-events:none;z-index:-1"; document.body.appendChild(c);
+  const c = easel(); c.width = c.height = 600; const g = c.getContext("2d"); if (!g) return; c.setAttribute("aria-hidden", "true"); c.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;opacity:0.01;pointer-events:none;z-index:-1"; document.body.appendChild(c);
   const steps = [() => { g.drawImage(im, 0, 0, 560, 560, 0, 0, 300, 300); g.save(); g.translate(300, 300); g.rotate(0.4); g.scale(1, 0.7); g.globalAlpha = 0.5; g.drawImage(im, 1012, 564, 300, 300, 0, 0, 120, 120); g.restore(); },
     () => { g.globalCompositeOperation = "lighter"; const f = g.createRadialGradient(300, 300, 0, 300, 300, 300); f.addColorStop(0, "rgba(255,220,150,0.6)"); f.addColorStop(1, "rgba(255,220,150,0)"); g.fillStyle = f; g.fillRect(0, 0, 600, 600); g.drawImage(im, 304, 928, 300, 300, 80, 80, 90, 90); g.beginPath(); g.arc(200, 200, 40, 0, 6.3); g.fill(); g.globalCompositeOperation = "source-over"; },
     () => { const f = g.createLinearGradient(0, 0, 600, 0); f.addColorStop(0, "rgb(160,184,255)"); f.addColorStop(1, "rgb(255,236,190)"); g.strokeStyle = f; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 300); g.bezierCurveTo(200, 100, 400, 500, 600, 300); g.stroke(); g.fillStyle = f; g.beginPath(); g.moveTo(10, 10); g.quadraticCurveTo(300, 60, 500, 400); g.lineTo(60, 500); g.fill(); g.font = "600 24px sans-serif"; g.fillText("Харе Кришна", 60, 60); for (let i = 0; i < 60; i++) g.fillRect(i * 9, 420, 2, 2); }];

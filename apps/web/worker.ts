@@ -542,7 +542,7 @@ function esc(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-interface OG { title: string; description: string; image: string; url: string; locale?: string; }
+interface OG { title: string; description: string; image: string; url: string; locale?: string; twins?: [string, string][]; }
 
 /** Превью разделов: первый сегмент адреса → имя раздела и одна строка о нём.
  *  Адреса берутся из реестра ROUTES, а не строками (ЗКН-Н020). */
@@ -616,24 +616,19 @@ function ogFor(url: URL): OG {
     const title = place ? bookShareTitle(b).replace(". " + OG_BRAND, `${sep}${place}. ${OG_BRAND}`) : bookShareTitle(b);
     return { title, description: b.description, image: origin + bookShareImage(b), url: pageUrl };
   }
-  // Главная и страница Дхамы — презентация Mahābhāva Dhāma (главная с 25.12.2026): своё имя,
-  // своя строка и свой кадр, а не общая подпись приложения.
-  if (segs.length === 0 || (segs.length === 1 && segs[0] === "mahabhava")) {
+  // Главная — презентация Mahābhāva Dhāma: английская на / (и на прежнем /mahabhava), русская на /ru (слово владельца 28.12.2026).
+  // Имя, строка и кадр превью идут за языком страницы.
+  const home = segs.length === 0 || (segs.length === 1 && (segs[0] === "mahabhava" || segs[0] === "en")), ru = segs.length === 1 && segs[0] === "ru";
+  if (home || ru) {
     return {
-      title: "Mahābhāva Dhāma",
-      description: "Маленький странствующий храм, где встречаются два океана любви к Богу: игры Радхи и Кришны и игры Гауранги Махапрабху.",
+      title: ru ? "Mahābhāva Dhāma: Махабхава Дхама" : "Mahābhāva Dhāma",
+      description: ru
+        ? "Маленький странствующий храм, где встречаются два океана любви к Богу: игры Радхи и Кришны и игры Гауранги Махапрабху."
+        : "A small traveling temple where two oceans of divine love meet: the pastimes of Rādhā and Kṛṣṇa and the pastimes of Gaurāṅga Mahāprabhu.",
       image: origin + "/media/site/9f5feb0637d2f6c112c6.png",
-      url: pageUrl,
-    };
-  }
-  // Она же по-английски: /en
-  if (segs.length === 1 && segs[0] === "en") {
-    return {
-      title: "Mahābhāva Dhāma",
-      description: "A small traveling temple where two oceans of divine love meet: the pastimes of Rādhā and Kṛṣṇa and the pastimes of Gaurāṅga Mahāprabhu.",
-      image: origin + "/media/site/9f5feb0637d2f6c112c6.png",
-      url: pageUrl,
-      locale: "en_US",
+      url: ru ? origin + "/ru" : origin + "/",
+      locale: ru ? "ru_RU" : "en_US",
+      twins: [["en", origin + "/"], ["ru", origin + "/ru"], ["x-default", origin + "/"]],
     };
   }
   const sec = segs[0] ? OG_SECTIONS["/" + segs[0]] : undefined;
@@ -654,6 +649,8 @@ function ogTagsHtml(o: OG): string {
     `<meta property="og:description" content="${esc(o.description)}">`,
     `<meta property="og:url" content="${esc(o.url)}">`,
     `<meta property="og:image" content="${esc(o.image)}">`,
+    `<meta name="description" content="${esc(o.description)}">`,
+    ...(o.twins ?? []).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${esc(u)}">`),
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${esc(o.title)}">`,
     `<meta name="twitter:description" content="${esc(o.description)}">`,
@@ -3883,6 +3880,8 @@ export default {
         } }
       );
     }
+
+    if (/^\/en\/?$/.test(url.pathname)) return Response.redirect(url.origin + "/" + url.search, 301);   // английская страница стала главной (28.12.2026)
 
     if (url.pathname === "/sw.js") {
       const swRes = await env.ASSETS.fetch(request);

@@ -24,12 +24,14 @@ import { Vision, flatDraws, rehearseScenes, type VisionFx, type VisionPart } fro
 import { english, setLang, t, tr, useLang, inRussian } from "./lang";
 import { warmFlora } from "./flora"; import { warmShades } from "./shade";
 import { drawPath, BhaktiPath } from "./path";
+import { LIFE, LifeScene, type Life } from "./life";
 
 interface Block { kind: string; text: string | null; image: string | null }
 
 /** Опора в писаниях: цитата дословно и точная ссылка. Встаёт под словами даса. */
 interface Proof { text: string; sign: string; key?: string; gloss?: { term: string; mean: string } }   // key — слова цитаты, ради которых она стоит: они светлее; gloss — слово оригинала и его значение
 type Scene = { proofs?: Proof[] } & (
+  | Life   // рассказ о Шриле Прабхупаде и его плодах (life.tsx)
   | { t: "path"; steps: string[] }
   | { t: "chapter"; title: string; lead: string | null }
   | { t: "statement"; text: string }
@@ -40,7 +42,7 @@ type Scene = { proofs?: Proof[] } & (
   | { t: "text"; paras: string[] }
   | { t: "mile"; year: string; text: string }
   | { t: "quote"; text: string; sign: string | null; own?: boolean; big?: boolean; fx?: "union" | "names" }   // own — слово самого даса, а не писаний
-  | { t: "wave"; eyebrow: string; intro: string; steps: { verb: string; pre?: string; name: string; post?: string; note?: string; id?: string | null; img?: string; ar?: [number, number]; credit?: string }[]; close?: string; sign: string }
+  | { t: "wave"; eyebrow: string; intro: string; turn?: string; steps: { verb: string; pre?: string; name: string; post?: string; note?: string; from?: string; id?: string | null; img?: string; ar?: [number, number]; credit?: string }[]; close?: string; sign: string }
   | { t: "vision"; fx: VisionFx; parts: VisionPart[]; legend?: string; chapter?: string }
   | { t: "chain"; eyebrow: string; title: string; names: string[]; say?: { text: string; key?: string; sign: string }; titles?: Record<string, string>; full?: Record<string, string>; marks: Record<string, string>; sign: string; next?: { title: string; text: string; quote: string; key?: string; sign: string } }   // парампара: marks — какое звено подняло волну
   | { t: "prophecy"; say: string; translit: string; verse: string; source: string; close: string; sign: string }
@@ -312,7 +314,7 @@ function Wave({ s, onOpen }: { s: Extract<Scene, { t: "wave" }>; onOpen?: (id: s
     <Pin len={5.4} steps={s.steps.length + 1} className="mds-wave" label={typo(own(s.eyebrow))} chapter={t("Беспрецедентная волна")}>
       <WaveCanvas />
       <div className="mds-steps">
-        <div {...at(0)}><div className="mds-eyebrow">{typo(own(s.eyebrow))}</div><p className="mds-wave-intro">{typo(own(s.intro))}</p></div>
+        <div {...at(0)}><div className="mds-eyebrow">{typo(own(s.eyebrow))}</div><p className="mds-wave-intro">{typo(own(s.intro))}</p>{s.turn && <p className="mds-wave-turn mds-gold">{typo(s.turn)}</p>}</div>
         {s.steps.map((x, k) => (
           <div key={k} {...at(k + 1)}>
             {x.img && <figure className={"mds-acharya" + (x.ar && x.ar[0] > x.ar[1] ? " wide" : "")} style={x.ar ? vars({ "--ar": x.ar[0] / x.ar[1] }) : undefined}><img src={x.img} alt={x.name} loading="lazy" decoding="async" />{x.credit && <figcaption>{x.credit}</figcaption>}</figure>}
@@ -322,6 +324,7 @@ function Wave({ s, onOpen }: { s: Extract<Scene, { t: "wave" }>; onOpen?: (id: s
               {NAMES_OPEN && x.id && onOpen ? <button type="button" onClick={() => onOpen(x.id as string)}>{typo(x.name)}</button> : <b>{typo(x.name)}</b>}
               {x.post && <small>{typo(x.post)}</small>}
               {x.note && <p>{typo(x.note)}</p>}
+              {x.from && <cite>{typo(x.from)}</cite>}
             </div>
           </div>
         ))}
@@ -596,7 +599,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     const near = new Set<HTMLElement>(); const parts = new Map<HTMLElement, HTMLElement[]>();
     let tall = el.scrollHeight; const grow = new ResizeObserver(() => { tall = el.scrollHeight; }); const main = el.querySelector(".mds-main"); if (main) grow.observe(main);
     // --p нужен только тем, кого двигают стили; сцене на холсте он ни к чему, а каждая его запись — пересчёт стилей всего блока
-    const MOVED = ".mds-hero, .mds-words, .mds-path, .mds-figure.wide, .mds-way-line, .mds-union, .mds-river, .mds-two, .mds-chain, .mds-thread", mine = new Map<HTMLElement, boolean>();
+    const MOVED = ".mds-hero, .mds-words, .mds-path, .mds-figure.wide, .mds-way-line, .mds-union, .mds-river, .mds-drift, .mds-two, .mds-chain, .mds-thread", mine = new Map<HTMLElement, boolean>();
     const moved = (n: HTMLElement) => { let k = mine.get(n); if (k === undefined) mine.set(n, (k = n.matches(MOVED) || !!n.querySelector(MOVED))); return k; };
     const paint = () => {
       raf = 0; const vh = el.clientHeight; const top = el.scrollTop;
@@ -618,7 +621,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         const k = String(to);
         n.dataset.k = k;
         let steps = parts.get(n); if (!steps) parts.set(n, (steps = [...n.querySelectorAll<HTMLElement>("[data-step]")]));
-        steps.forEach((x) => { const d = Number(x.dataset.step) - Number(k); x.classList.toggle("on", d === 0); x.classList.toggle("past", d < 0); });
+        steps.forEach((x) => { const a = Number(x.dataset.step), z = Number(x.dataset.until ?? a); x.classList.toggle("on", to >= a && to <= z); x.classList.toggle("past", to > z); });
       }
     };
     const watch = new IntersectionObserver((es) => { es.forEach((e) => { const n = e.target as HTMLElement; if (e.isIntersecting) near.add(n); else near.delete(n); }); onScroll(); }, { root: el, rootMargin: "80% 0px" });
@@ -633,7 +636,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
   const nums = (key: string) => (
     <section key={key} className="mds-scene"><div className="mds-nums">
       <div className="mds-num mds-reveal"><b className="mds-gold">150+</b><span>{typo("Личностей в Махабхава Дхаме")}</span></div>
-      <div className="mds-num mds-reveal"><b className="mds-gold">2010</b><span>{typo("Год, когда всё началось")}</span></div>
+      <div className="mds-num mds-reveal"><b className="mds-gold">2009</b><span>{typo("Год, когда всё началось")}</span></div>
       {/* слово основателя 26.12.2026: встречи не считаются — их знак «бесконечность» */}
       <div className="mds-num mds-reveal"><b className="mds-gold">∞</b><span>{typo("Встреч с гостями Махабхава Дхамы")}</span></div>
     </div></section>
@@ -642,7 +645,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
   scenes.forEach((s, i) => {
     const tight = afterChapter && (s.t === "rail" || s.t === "figure" || s.t === "text" || s.t === "mile" || s.t === "statement" || s.t === "roster");
     const cls = "mds-scene" + (tight ? " mds-tight" : "");
-    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road" && s.t !== "vision" && s.t !== "chain" && s.t !== "bridge" && s.t !== "nums" && s.t !== "verses";
+    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road" && s.t !== "vision" && s.t !== "chain" && s.t !== "bridge" && s.t !== "nums" && s.t !== "verses" && !LIFE.has(s.t);
     if (s.proofs) afterChapter = false;
     const proofs = s.proofs ? <Proofs key={`${i}p`} items={s.proofs} center={s.t === "quote"} narrow={s.t === "text"} icons={extras.icons} /> : null;
     switch (s.t) {
@@ -726,6 +729,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         <Stream items={s.months.flatMap((m) => m.items)} />
       </div></section>); break;
     }
+    if (LIFE.has(s.t)) out.push(<LifeScene key={i} s={s as Life} k={{ source: (x) => <Sign text={x} />, lit: (x, key) => <Lit text={x} hot={key} />, words: (x) => <Words text={x} /> }} />);
     if (proofs && s.t !== "path") out.push(proofs);
   });
 

@@ -1,0 +1,136 @@
+/**
+ * Рассказ о Шриле Прабхупаде и о плодах семени, которое он дал.
+ *
+ * Слова владельца 28.12.2026: «Важно учесть все важные блоки с главной страницы iskcone.com в презентации. Фото тоже там отобранные
+ * хорошие»; «про прему высшего порядка, которая есть у Прабхупады и он дал ее в форме семечка. Теперь это семечко дает плоды»;
+ * «есть два типа преданных»; «Према давно танцует среди преданных Искон». У каждой мысли свой вид, одна мысль на экран.
+ * Снимки — из раздела хранилища sp/ (перенесены с iskcone.com), цифры и слова — с годом и источником в original-extras.json.
+ */
+import type { CSSProperties, ReactNode } from "react";
+import { hotIn, own, typo } from "./canon";
+import { say } from "./dasa";
+import { Loop, Pin, step } from "./stage";
+import { SCRIPTURE_VOICE } from "../ui/voice";
+
+export interface Shot { src: string; ar: [number, number]; alt?: string }
+interface Said { text: string; key?: string; sign?: string; own?: boolean }
+export type Life =
+  | { t: "story"; photos: Shot[]; steps: (Said & { photo: number })[]; chapter?: string }   // снимки сменяют друг друга в одной раме, слова идут рядом
+  | { t: "dates"; photo?: Shot; items: { date: string; text: string; quote?: string; sign: string }[] }
+  | { t: "books"; covers: (Shot & { name: string })[]; say: Said; facts: { n: string; text: string; sign: string }[] }
+  | { t: "twoways"; say: Said; ways: (Said & { more: Said })[]; note: Said }
+  | { t: "dance"; say: Said; photos: Shot[]; film: { src: string; poster: string; ar: [number, number] }; quotes: Said[] }
+  | { t: "world"; rows: { n: string; text: string; sign: string; photos: Shot[] }[]; more: string }
+  | { t: "voices"; title: string; note?: string; items: { text: string; who: string; when: string }[] }
+  /** Слова гостей и духовного учителя. Слово владельца 28.12.2026: «Все эти цитаты … нужно сделать в одном стиле»: сами слова — картина, под ними
+   *  снимок, имя, обстоятельство и день со ссылкой на запись. Одно слово стоит на самой крупной ступени, фраза — на ступень ниже. */
+  | { t: "saying"; text: string; who: string; about: string; date: string; link: string; photo?: Shot }
+  | { t: "forms"; say: Said; items: (Said & { name: string; photo: Shot })[] }
+  | { t: "aims"; title: string; items: string[]; hot: number; note: string; sign: string }
+  | { t: "summit"; paras: string[]; quote: Said; thanks: string[]; sign: string };
+
+type Kit = { source: (x: string) => ReactNode; lit: (x: string, key?: string) => ReactNode; words: (x: string) => ReactNode };
+const VERSE = { ...SCRIPTURE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
+const vars = (o: Record<string, string | number>) => o as unknown as CSSProperties;
+const lazy = { loading: "lazy", decoding: "async" } as const;
+
+/** Слова со ссылкой: писание — своим голосом, слово даса — прямым. */
+function Quote({ x, k, big }: { x: Said; k: Kit; big?: boolean }) {
+  const text = typo(x.own ? own(x.text) : x.text);
+  return <><blockquote className={(x.own ? "own" : "") + (big ? " big" : "")} style={x.own ? undefined : VERSE}>{x.own ? say(text) : k.lit(text, hotIn(text, x.key))}</blockquote>{x.sign && (x.own ? <div className="mds-by">{say(x.sign)}</div> : k.source(x.sign))}</>;
+}
+const Photo = ({ x, className }: { x: Shot; className?: string }) => <img className={className} src={x.src} alt={x.alt ? typo(x.alt) : ""} width={x.ar[0]} height={x.ar[1]} style={vars({ "--ar": x.ar[0] / x.ar[1] })} {...lazy} />;
+
+export function LifeScene({ s, k }: { s: Life; k: Kit }) {
+  switch (s.t) {
+    case "story": return (
+      <Pin len={1.6 + s.steps.length * 0.95} steps={s.steps.length} className="mds-story" chapter={s.chapter && typo(s.chapter)}>
+        <div className="mds-story-in">
+          <div className="mds-story-pic" style={vars({ "--ar": Math.max(...s.photos.map((x) => x.ar[0] / x.ar[1])) })} aria-hidden={!s.photos[0].alt}>{s.photos.map((x, i) => {
+            const at = s.steps.flatMap((q, j) => (q.photo === i ? [j] : []));   // снимок виден на своих шагах: стили берут их из класса
+            return <div key={i} className={at.includes(0) ? "on" : undefined} data-step={at[0]} data-until={at[at.length - 1]}><Photo x={x} /></div>;
+          })}</div>
+          <div className="mds-steps">{s.steps.map((x, i) => <div key={i} {...step(i)}><Quote x={x} k={k} /></div>)}</div>
+        </div>
+      </Pin>
+    );
+    case "dates": return (
+      <section className="mds-scene"><div className="mds-dates">
+        {s.photo && <Photo x={s.photo} className="mds-dates-pic mds-reveal" />}
+        <ol>{s.items.map((x, i) => <li key={i} className="mds-reveal" style={vars({ "--d": `${i * 120}ms` })}><b className="mds-gold">{typo(x.date)}</b><div><p>{typo(x.text)}</p>{x.quote && <blockquote style={VERSE}>{typo(x.quote)}</blockquote>}{k.source(x.sign)}</div></li>)}</ol>
+      </div></section>
+    );
+    case "books": return (
+      <section className="mds-scene"><div className="mds-books">
+        <div className="mds-shelf mds-reveal">{s.covers.map((x, i) => <figure key={i} style={vars({ "--i": i })}><Photo x={x} /><figcaption>{typo(x.name).replace(/\u2060/g, "")}</figcaption></figure>)}</div>
+        <div className="mds-books-say mds-reveal"><Quote x={s.say} k={k} /></div>
+        <dl className="mds-facts">{s.facts.map((x, i) => <div key={i} className="mds-reveal" style={vars({ "--d": `${i * 110}ms` })}><dt className="mds-gold">{typo(x.n)}</dt><dd>{typo(x.text)}<small>{typo(x.sign)}</small></dd></div>)}</dl>
+      </div></section>
+    );
+    case "twoways": return (
+      <section className="mds-scene"><div className="mds-ways">
+        {k.words(own(s.say.text))}
+        <div className="mds-by mds-reveal">{say(s.say.sign ?? "dāsa")}</div>
+        <div className="mds-ways-two">{s.ways.map((x, i) => <figure key={i} className="mds-reveal"><span className={i ? "mds-flame give" : "mds-flame"} aria-hidden><i />{i ? [0, 1, 2, 3, 4, 5].map((q) => <i key={q} style={vars({ "--q": q })} />) : null}</span><Quote x={x} k={k} /><div className="mds-ways-more"><Quote x={x.more} k={k} /></div></figure>)}</div>
+        <figure className="mds-ways-note mds-reveal"><Quote x={s.note} k={k} /></figure>
+      </div></section>
+    );
+    case "dance": return (
+      <section className="mds-scene"><div className="mds-dance">
+        <h2 className="mds-dance-say mds-reveal">{say(typo(own(s.say.text)))}</h2>
+        <div className="mds-by mds-reveal">{say(s.say.sign ?? "dāsa")}</div>
+        <div className="mds-dance-pics mds-reveal">{s.photos.map((x, i) => <Photo key={i} x={x} />)}<div className="mds-dance-film" style={vars({ "--ar": s.film.ar[0] / s.film.ar[1] })}><img src={s.film.poster} alt="" {...lazy} /><Loop src={s.film.src} /></div></div>
+        <div className="mds-dance-quotes">{s.quotes.map((x, i) => <figure key={i} className="mds-reveal"><Quote x={x} k={k} /></figure>)}</div>
+      </div></section>
+    );
+    case "world": return (
+      <section className="mds-scene mds-world">
+        {s.rows.map((x, i) => (
+          <div key={i} className="mds-world-row">
+            <div className="mds-world-say mds-reveal"><b className="mds-gold">{typo(x.n).replace(/(\d) (?=\d{3})/g, "$1\u00a0").replace(/(\d) (?=[а-яa-z])/g, "$1\u00a0")}</b><p>{typo(x.text)}</p><small>{typo(x.sign)}</small></div>
+            <div className="mds-drift" data-p style={vars({ "--k": i % 2 ? -1 : 1 })} aria-hidden><div>{x.photos.map((q, j) => <Photo key={j} x={q} />)}</div></div>
+          </div>
+        ))}
+        <p className="mds-world-more mds-reveal">{typo(s.more)}</p>
+      </section>
+    );
+    case "voices": return (
+      <section className="mds-scene"><div className="mds-voices">
+        <h2 className="mds-headline mds-reveal">{typo(s.title)}</h2>
+        <div>{s.items.map((x, i) => <figure key={i} className="mds-reveal"><blockquote style={VERSE}>{typo(x.text)}</blockquote><figcaption><b>{typo(x.who)}</b><span>{typo(x.when)}</span></figcaption></figure>)}</div>
+        {s.note && <small className="mds-voices-note">{typo(s.note)}</small>}
+      </div></section>
+    );
+    case "saying": return (
+      <section className="mds-scene mds-saying-screen"><figure className={"mds-saying" + (s.text.length < 30 ? " word" : "")}>
+        <blockquote className="mds-reveal">{(own(s.text).match(/[^.!?]+[.!?]*/g) ?? [s.text]).map((x, i) => <span key={i}>{typo(x.trim())} </span>)}</blockquote>
+        <figcaption className="mds-reveal" style={vars({ "--d": "160ms" })}>
+          {s.photo && <Photo x={s.photo} />}
+          <div><b>{typo(own(s.who))}</b><span>{say(typo(own(s.about)))}</span><a href={s.link} target="_blank" rel="noopener">{typo(s.date)}<i aria-hidden /></a></div>
+        </figcaption>
+      </figure></section>
+    );
+    case "forms": return (
+      <section className="mds-scene"><div className="mds-forms">
+        <figure className="mds-forms-say mds-reveal"><Quote x={s.say} k={k} big /></figure>
+        <ul>{s.items.map((x, i) => <li key={i} className="mds-reveal"><Photo x={x.photo} /><h3>{typo(x.name)}</h3><Quote x={x} k={k} /></li>)}</ul>
+      </div></section>
+    );
+    case "aims": return (
+      <section className="mds-scene"><div className="mds-aims">
+        <h2 className="mds-headline mds-reveal">{typo(s.title)}</h2>
+        <ol>{s.items.map((x, i) => <li key={i} className={"mds-reveal" + (i === s.hot ? " hot" : "")}><i>{i + 1}</i><div><p>{typo(x)}</p>{i === s.hot && <strong>{typo(own(s.note))}</strong>}</div></li>)}</ol>
+        <div className="mds-reveal">{k.source(s.sign)}</div>
+      </div></section>
+    );
+    case "summit": return (
+      <section className="mds-scene"><div className="mds-summit">
+        {s.paras.map((x, i) => <div key={i}>{k.words(own(x))}</div>)}
+        <figure className="mds-reveal"><Quote x={s.quote} k={k} /></figure>
+        <div className="mds-thanks mds-reveal">{s.thanks.map((x, i) => <p key={i} className={i ? undefined : "mds-gold"}>{typo(own(x))}</p>)}<div className="mds-by">{say(s.sign)}</div></div>
+      </div></section>
+    );
+  }
+}
+export const LIFE = new Set<string>(["story", "dates", "books", "twoways", "dance", "world", "voices", "saying", "forms", "aims", "summit"]);
+

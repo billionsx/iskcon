@@ -100,8 +100,8 @@ export const isServiceHost = (host: string): boolean => host.endsWith(".workers.
  */
 export const ROUTES = {
   home: () => "/",
-  /** Та же первая страница по-английски (слово владельца 28.12.2026). */
-  homeEn: () => "/en",
+  /** Главная — английская, та же страница по-русски живёт на своём адресе (слово владельца 28.12.2026). */
+  homeRu: () => "/ru",
 
   // ── API-адреса, уходящие НАРУЖУ (в консоли OAuth-провайдеров) ──
   // Redirect URI регистрируется у Apple/Google/Яндекс/VK буквально: смена пути
@@ -223,6 +223,7 @@ export const LEGACY: Array<[RegExp, (m: RegExpMatchArray) => string]> = [
   [/^\/gauranga-lila\/4-volna(\/.*)?$/, (m) => "/gauranga-lila/fourth-wave" + (m[1] || "")],
   [/^\/gauranga-lila\/5-volna(\/.*)?$/, (m) => "/gauranga-lila/fifth-wave" + (m[1] || "")],
 
+  [/^\/en$/, () => "/"],   // английская страница стала главной
   // книги, бхаджаны, киртаны, прасад, центры
   [/^\/books?\/([a-z0-9-]+)((?:\/.*)?)$/, (m) => "/" + m[1] + (m[2] || "")],
   [/^\/bhajan\/(.+)$/, (m) => "/bhajans/" + m[1]],
@@ -262,7 +263,7 @@ export function url(path: string): string {
 /** Все канонические пути — для аудита живости ссылок (tools/links-audit.py). */
 export function allCanonicalPaths(): string[] {
   return [
-    ROUTES.home(), ROUTES.homeEn(), ROUTES.practice(), ROUTES.calendar(), ROUTES.account(),
+    ROUTES.home(), ROUTES.homeRu(), ROUTES.practice(), ROUTES.calendar(), ROUTES.account(),
     ROUTES.dhana(), ROUTES.books(), ROUTES.katha(), ROUTES.bhajans(), ROUTES.kirtans(),
     ROUTES.prasad(), ROUTES.dhama(), ROUTES.iskcon(),
     ROUTES.krishna(), ROUTES.gauranga(), ROUTES.cookbook(),
