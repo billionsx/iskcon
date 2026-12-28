@@ -19,7 +19,7 @@ float calm=smoothstep(13.,5.,far),e=.02;float a0=w(g,calm),ax=w(g+vec2(e,0.),cal
 vec2 off=gr*wet*(.0008+.0016*calm)*vec2(.5,1.);vec2 q=u+off;vec3 mq=texture2D(M,q).rgb;float hq=s<1.?mq.r:mq.g;float ok=1.-smoothstep(L+.02,L+.08,hq);q=mix(u,q,ok);
 vec3 a=texture2D(A,q).rgb,b=texture2D(B,q).rgb,c=texture2D(C,q).rgb;
 float drown=step(.045,m.r)*(1.-smoothstep(.567*up1-.03,.567*up1+.004,m.r)),bare=step(.045,m.g)*(1.-smoothstep(L-.03,L+.004,m.g));
-vec3 o=s<1.?mix(a,b,max(smoothstep(0.,1.,up1),drown)):mix(b,c,smoothstep(0.,1.,dn)*(1.-bare*(1.-dn)));
+vec3 o=s<1.?mix(a,b,max(smoothstep(0.,1.,up1),drown)):mix(b,c,smoothstep(.3,.95,dn)*(1.-bare*(1.-dn)));
 float sl=dot(gr,normalize(vec2(.96,.20)));o*=1.+wet*clamp(sl*(.012+.030*calm),-.10,.16);
 float edge=(s<1.?up1*(1.-up1):dn*(1.-dn))*4.*smoothstep(.045,.0,abs(hh-L))*step(.045,hh);o+=edge*vec3(.055,.047,.04);
 gl_FragColor=vec4(o,1.);}`;
@@ -32,7 +32,7 @@ gl_FragColor=vec4(o,1.);}`;
     const y = f.getBoundingClientRect().top + scrollY; tops = steps.map((e) => y + e.offsetTop + e.offsetHeight); gl.viewport(0, 0, cv.width, cv.height);
   };
   const want = () => { // между двумя словами картина переходит из своего состояния в следующее
-    const y = scrollY + innerHeight; let v = +steps[0].dataset.to; for (let i = 1; i < steps.length; i++) { const a = tops[i - 1], b = tops[i] - innerHeight * .35, k = Math.min(1, Math.max(0, (y - a) / (b - a))); v += (+steps[i].dataset.to - +steps[i - 1].dataset.to) * k; } return v; };
+    const y = scrollY + innerHeight; let v = +steps[0].dataset.level; for (let i = 1; i < steps.length; i++) { const a = tops[i - 1], b = tops[i] - innerHeight * .35, k = Math.min(1, Math.max(0, (y - a) / (b - a))); v += (+steps[i].dataset.level - +steps[i - 1].dataset.level) * k; } return v; };
   const draw = (now) => { raf = 0; if (!on) return; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; t += dt; s += (want() - s) * (1 - Math.exp(-dt * 7));
     gl.uniform2f(U.res, cv.width, cv.height); gl.uniform2f(U.org, box[0], box[1]); gl.uniform2f(U.size, box[2], box[3]); gl.uniform1f(U.t, t); gl.uniform1f(U.s, Math.min(1.9999, Math.max(0, s))); gl.drawArrays(gl.TRIANGLES, 0, 3); raf = requestAnimationFrame(draw); };
   const begin = async () => {

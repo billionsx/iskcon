@@ -4,36 +4,35 @@
  * Слова живут в content/, вид — в persona.css, движение — в persona.client.js.
  */
 import type { Head, Lang, Words } from "./heads";
+import { hotIn, typeset } from "../type";
 
 export interface Media { kind: "image" | "video" | "audio" | "data"; cam?: Record<string, number[]>; w?: number; h?: number; focus?: string; whole?: boolean; small?: boolean; drawn?: boolean; sound?: boolean; seconds?: number; peaks?: number[]; alt?: Words; from?: { episode?: number; at?: string; telegram?: number } }
-export interface Cite { ref: Words; who: Words; text: Words; edition: string }
+/** by: чьё это слово (ачарья или книга); who: кто говорит в самом стихе; key: слова, ради которых стих стоит здесь. */
+export interface Cite { ref: Words; by?: Words; who: Words; text: Words; key?: Words; edition: string }
 export interface Step { cite?: string; text?: Words; source?: string }
 export interface Scene {
   id: string; block: string; chapter?: Words; title?: Words; text?: Words; date?: Words; quote?: Words; note?: Words; who?: Words; play?: Words;
   media?: string; side?: "left" | "right"; flip?: boolean; whole?: boolean; plain?: boolean; tall?: boolean; quiet?: boolean; sound?: boolean | string; dasa?: boolean;
   cite?: string; source?: string; episode?: number; clip?: string; clock?: string; film?: string[]; steps?: Step[]; before?: string; after?: string; labels?: Words[];
-  lines?: (Partial<Words> & { bn?: string })[]; items?: { title?: Words; text: Words; media?: string }[]; cites?: string[]; water?: string; map?: string; places?: Place[];
+  lines?: (Partial<Words> & { bn?: string })[]; items?: { title?: Words; text: Words; media?: string }[]; cites?: string[]; water?: string; levels?: number[]; map?: string; places?: Place[];
 }
 export interface Place { id: string; name: Words; at: [number, number]; top: [number, number]; text: Words; cite: string }
 export interface Episode { n: number; code: string; title: Words; media: string }
 export interface Persona { head: Head; story: Scene[]; sources: Record<string, Cite>; notes: Record<string, Words>; media: Record<string, Media>; series: Episode[]; editions: Record<string, Words> }
 export interface Ctx { p: Persona; lang: Lang; base: string; ui: (k: string) => string }
 
-const NB = "\u00a0", WJ = "\u2060";
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-/** Набор: предлог не висит в конце строки, тире не начинает новую, имя с титулом и число со словом не рвутся. */
-export const set = (s: string, lang: Lang): string => {
-  let x = s;
-  if (lang === "ru") {
-    for (let i = 0; i < 2; i++) x = x.replace(/(^|[\s\u00a0(«„])([А-Яа-яЁё]{1,2}|для|при|над|под|без|про|или|что) (?=\S)/g, `$1$2${NB}`);
-    x = x.replace(/(Е\.[СМ]\.|Шрил[аыеу]|Шри) (?=[А-ЯЁ])/g, `$1${NB}`).replace(/ (?=(?:Прабху|Деви|Махарадж[а-я]*|Дхам[а-я]*)(?![а-яё]))/g, NB).replace(/ (–|—)/g, `${NB}$1`).replace(/(стихи?|глава|песнь) (?=\d)/g, `$1${NB}`).replace(/(\d) (?=[а-я])/g, `$1${NB}`).replace(/([а-яё])-([а-яё])/gi, `$1-${WJ}$2`);
-  } else x = x.replace(/(H\.[HG]\.|Śrīla|Lord) (?=[A-ZĀĪŚṚṬ])/g, `$1${NB}`).replace(/ (?=(?:Devī|Prabhu|Dhāma|Śiva)(?![a-z]))/g, NB).replace(/(Verses?|Chapter|Canto) (?=\d)/g, `$1${NB}`).replace(/([A-Z][a-z]+) (\d{1,2}), (\d{4})/g, `$1${NB}$2,${NB}$3`);
-  return esc(x);
-};
+/** Набор общий с презентацией: ../type.ts. */
+export const set = (s: string, lang: Lang): string => esc(typeset(s, lang === "en"));
 const w = (c: Ctx, v?: Words) => (v ? set(v[c.lang], c.lang) : "");
-const quoted = (c: Ctx, k: string) => { const t = c.p.sources[k].text[c.lang].replace(/\.$/, ""), end = /[?!…]$/.test(t) ? "" : "."; return c.lang === "ru" ? `«${set(t, "ru")}»${end}` : `“${set(t.replace(/“/g, "‘").replace(/”/g, "’"), "en")}${end}”`; };
-/** Источник пишется целиком: писание, под ним своей строкой часть, глава и стих. */
-const by = (c: Ctx, k: string) => { const s = c.p.sources[k], [book, ...place] = s.ref[c.lang].split("\n"); return `<footer class="by"><b>${w(c, s.who)}</b><cite>${set(book, c.lang)}${place.map((x) => `<span>${set(x, c.lang)}</span>`).join("")}</cite></footer>`; };
+/** Стих целиком, а слова, ради которых он стоит, светлее остальных. */
+const quoted = (c: Ctx, k: string) => {
+  const s = c.p.sources[k], t = s.text[c.lang].replace(/\.$/, ""), end = /[?!…]$/.test(t) ? "" : ".", ru = c.lang === "ru";
+  const line = typeset(ru ? `«${t}»${end}` : `“${t.replace(/“/g, "‘").replace(/”/g, "’")}${end}”`, !ru), hot = hotIn(line, s.key?.[c.lang]), i = hot ? line.indexOf(hot) : -1;
+  return hot && i >= 0 ? `<span class="dim">${esc(line.slice(0, i))}<em>${esc(hot)}</em>${esc(line.slice(i + hot.length))}</span>` : esc(line);
+};
+/** Источник пишется целиком: чьё слово, писание, под ним своей строкой часть, глава и стих, последней кто говорит в самом стихе. */
+const by = (c: Ctx, k: string) => { const s = c.p.sources[k], head = (s.by ?? s.who)[c.lang], rows = s.ref[c.lang].split("\n").filter((x) => x !== head); return `<footer class="by"><cite>${set(head, c.lang)}</cite>${rows.map((x) => `<i>${x.split(" · ").map((q) => `<span>${set(q, c.lang)}</span>`).join("")}</i>`).join("")}${s.by ? `<small>${w(c, s.who)}</small>` : ""}</footer>`; };
 const verse = (c: Ctx, k: string) => `<blockquote class="verse"><p>${quoted(c, k)}</p>${by(c, k)}</blockquote>`;
 const date = (c: Ctx, s: Scene) => (s.date ? `<p class="date">${w(c, s.date)}</p>` : "");
 const src = (c: Ctx, id: string, size: number | string, ext: string) => `${c.base}/${id}-${size}.${ext}`;
@@ -58,22 +57,22 @@ export const BLOCKS: Record<string, Block> = {
   hero: (c, s) => `<div class="hero-art">${picture(c, s.media!, "(max-width: 734px) 100vw, 62vw", { eager: true })}</div><div class="hero-words"><h1>${s.title![c.lang].split("\n").map((x) => `<span>${set(x, c.lang)}</span>`).join(" ")}</h1><p class="intro">${w(c, s.text)}</p></div>`,
   /** Стих. Рядом может стоять снимок. */
   verse: (c, s) => {
-    const q = `<blockquote class="verse"><p>${quoted(c, s.cite!)}</p>${by(c, s.cite!)}</blockquote>`;
+    const q = verse(c, s.cite!);
     if (!s.media) return `<div class="wrap narrow rise">${q}</div>`;
     const whole = c.p.media[s.media].whole;
     return `<div class="duo${s.side === "left" ? " flip" : ""}${whole ? " whole" : ""}"><div class="duo-art">${picture(c, s.media, "(max-width: 734px) 100vw, 50vw")}</div><div class="duo-words rise">${q}</div></div>`;
   },
-  say: (c, s) => `<div class="wrap narrow rise">${date(c, s)}<h2 class="big">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p></div>`,
+  say: (c, s) => `<div class="wrap narrow rise">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p></div>`,
   /** Фильм: сцена стоит на месте, кадры сменяют друг друга, слова проходят поверх нижнего края. */
   film: (c, s) => {
     const names = s.film ?? [], uniq = [...new Set(names)];
-    return `<div class="stage">${uniq.map((f, i) => picture(c, `${f}-wide`, "100vw", { cls: `shot${i ? "" : " on"}`, tall: `${f}-tall` })).join("")}</div><div class="steps"><div class="step" data-to="0"></div>${(s.steps ?? []).map((x, i) => `<div class="step" data-to="${uniq.indexOf(names[i + 1] ?? names[names.length - 1])}"><div class="step-words">${x.cite ? `<blockquote class="verse"><p>${quoted(c, x.cite)}</p>${by(c, x.cite)}</blockquote>` : `<p class="tale">${w(c, x.text)}</p>`}</div></div>`).join("")}</div>`;
+    return `<div class="stage">${uniq.map((f, i) => picture(c, `${f}-wide`, "100vw", { cls: `shot${i ? "" : " on"}`, tall: `${f}-tall` })).join("")}</div><div class="steps"><div class="step" data-to="0" data-level="0"></div>${(s.steps ?? []).map((x, i) => `<div class="step" data-to="${uniq.indexOf(names[i + 1] ?? names[names.length - 1])}" data-level="${s.levels?.[i + 1] ?? uniq.indexOf(names[i + 1] ?? names[names.length - 1])}"><div class="step-words">${x.cite ? verse(c, x.cite) : `<p class="tale">${w(c, x.text)}</p>`}</div></div>`).join("")}</div>`;
   },
   /** Карта: земля Навадвипы стоит на месте, взгляд переходит от одного места к другому, путь проявляется между ними. */
   map: (c, s) => {
     const ps = s.places ?? [], m = c.p.media[s.map!], X = m.w!, Y = m.h!, a = ps[0].at, b = ps[ps.length - 1].at, line = `M${a[0] * X} ${a[1] * Y}Q${((a[0] + b[0]) / 2 + .02) * X} ${(Math.max(a[1], b[1]) + .035) * Y} ${b[0] * X} ${b[1] * Y}`;
     const eye = (q: [number, number]) => `--mx:${((.5 - q[0]) * 100).toFixed(2)}%`, mid: [number, number] = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-    return `<div class="stage" data-at="0"><div class="land" style="--ar:${(X / Y).toFixed(4)};${eye(mid)}">${picture(c, s.map!, "(max-width: 734px) 200vw, 160vw")}<svg viewBox="0 0 ${X} ${Y}" aria-hidden="true"><path d="${line}" pathLength="1"/></svg>${ps.map((q, i) => `<p class="pin" data-pin="${i + 1}" style="left:${q.top[0] * 100}%;top:${q.top[1] * 100}%"><b>${w(c, q.name)}</b></p>`).join("")}</div></div><div class="steps"><div class="step" data-to="0"></div>${ps.map((q, i) => `<div class="step" data-to="${i + 1}"><div class="step-words"><p class="tale">${w(c, q.text)}</p>${`<blockquote class="verse small"><p>${quoted(c, q.cite)}</p>${by(c, q.cite)}</blockquote>`}</div></div>`).join("")}</div>`;
+    return `<div class="stage" data-at="0"><div class="land" style="--ar:${(X / Y).toFixed(4)};${eye(mid)}">${picture(c, s.map!, "(max-width: 734px) 200vw, 160vw")}<svg viewBox="0 0 ${X} ${Y}" aria-hidden="true"><path d="${line}" pathLength="1"/></svg>${ps.map((q, i) => `<p class="pin" data-pin="${i + 1}" style="left:${q.top[0] * 100}%;top:${q.top[1] * 100}%"><b>${w(c, q.name)}</b></p>`).join("")}</div></div><div class="steps"><div class="step" data-to="0"></div>${ps.map((q, i) => `<div class="step" data-to="${i + 1}"><div class="step-words"><p class="tale">${w(c, q.text)}</p>${verse(c, q.cite)}</div></div>`).join("")}</div>`;
   },
   /** Огонь в сосуде, потом шила: огонь построен нами, шила настоящая и показана целиком. */
   birth: (c, s) => `<div class="stage"><div class="flame">${film(c, s.clip!, { once: true })}</div><div class="born">${picture(c, s.media!, "(max-width: 734px) 92vw, 1000px")}</div></div>`,
@@ -92,13 +91,13 @@ export const BLOCKS: Record<string, Block> = {
     const a = c.p.media[s.sound as string], peaks = a.peaks ?? [], lo = Math.min(...peaks), n = peaks.length;
     const bars = peaks.map((v, i) => { const h = 6 + 44 * ((v - lo) / (1 - lo)) ** 2.2; return `<rect x="${(i * 5).toFixed(0)}" y="${(28 - h / 2).toFixed(1)}" width="2.6" height="${h.toFixed(1)}" rx="1.3"/>`; }).join("");
     const wave = (cls: string) => `<svg class="${cls}" viewBox="0 0 ${n * 5 - 2} 56" preserveAspectRatio="none" aria-hidden="true">${bars}</svg>`;
-    return `<div class="wrap night"><p class="date rise">${w(c, s.date)}</p><p class="clock" aria-label="${s.clock}">${s.clock}</p><p class="lead rise">${w(c, s.text)}</p><div class="voice" data-audio="${c.base}/${s.sound}.m4a"><button type="button" class="voice-play" aria-label="${w(c, s.play)}">${PLAY}</button><div class="voice-wave">${wave("under")}${wave("over")}</div><span class="voice-name">${w(c, s.play)}</span></div><div class="lines">${(s.lines ?? []).map((l) => `<p class="line rise">${l.bn ? `<i lang="bn-Latn">${esc(l.bn)}</i>` : ""}${set(l[c.lang] ?? "", c.lang)}</p>`).join("")}</div></div>`;
+    return `<div class="wrap night"><p class="date rise">${w(c, s.date)}</p><p class="clock" aria-label="${s.clock}">${s.clock}</p><p class="lead rise">${w(c, s.text)}</p><div class="voice" data-audio="${c.base}/${s.sound}.m4a" data-seconds="${a.seconds ?? 0}"><button type="button" class="voice-play" aria-label="${w(c, s.play)}">${PLAY}</button><div class="voice-wave">${wave("under")}${wave("over")}</div><span class="voice-name">${w(c, s.play)}</span></div><div class="lines">${(s.lines ?? []).map((l) => `<p class="line rise">${l.bn ? `<i lang="bn-Latn">${esc(l.bn)}</i>` : ""}${set(l[c.lang] ?? "", c.lang)}</p>`).join("")}</div></div>`;
   },
-  vision: (c, s) => `<div class="vision-art${c.p.media[s.media!].small ? " soft" : ""}">${picture(c, s.media!, "100vw")}</div><div class="wrap narrow vision-words rise">${date(c, s)}${s.title ? `<h2 class="big">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p>` : `<p class="tale">${w(c, s.text)}</p>`}${s.quote ? `<p class="cry">${c.lang === "ru" ? `«${set(s.quote.ru.replace(/\.$/, ""), "ru")}».` : `“${set(s.quote.en, "en")}”`}</p>` : ""}</div>`,
+  vision: (c, s) => `<div class="vision-art${c.p.media[s.media!].small ? " soft" : ""}">${picture(c, s.media!, "100vw")}</div><div class="wrap narrow vision-words rise">${date(c, s)}${s.title ? `<h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p>` : `<p class="tale">${w(c, s.text)}</p>`}${s.quote ? `<p class="cry">${c.lang === "ru" ? `«${set(s.quote.ru.replace(/\.$/, ""), "ru")}».` : `“${set(s.quote.en, "en")}”`}</p>` : ""}</div>`,
   clip: (c, s) => `<div class="wrap clip${s.tall ? " tall" : ""}${s.sound ? " heard" : ""}"><div class="words rise"><h2>${w(c, s.title)}</h2><p>${w(c, s.text)}</p></div><figure class="card reel">${film(c, s.clip!, { sound: !!s.sound })}${s.sound ? `<button type="button" class="hear" aria-pressed="false">${SPEAKER}<span>${c.ui("sound")}</span></button>` : ""}<figcaption>${w(c, s.note)}</figcaption></figure></div>`,
   /** Тогда и сегодня: край ведут пальцем в сторону, вниз страница листается как обычно. */
   pair: (c, s) => `<div class="wrap"><div class="words center rise"><h2>${w(c, s.title)}</h2><p>${w(c, s.text)}</p></div><div class="then"><div class="then-frame" style="--x:50%">${picture(c, s.after!, "(max-width: 734px) 92vw, 980px", { cls: "after" })}${picture(c, s.before!, "(max-width: 734px) 92vw, 980px", { cls: "before" })}<i class="edge" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="${w(c, s.labels?.[0])} / ${w(c, s.labels?.[1])}"></div><div class="then-names"><span>${w(c, s.labels?.[0])}</span><span>${w(c, s.labels?.[1])}</span></div></div></div>`,
   word: (c, s) => `<div class="wrap narrow rise"><p class="${s.quiet ? "tale" : "big"}">${s.block === "word" && s.who && !s.quiet ? (c.lang === "ru" ? `«${set(s.text!.ru.replace(/\.$/, ""), "ru")}».` : `“${set(s.text!.en, "en")}”`) : w(c, s.text)}</p>${s.who ? `<p class="who">${w(c, s.who)}</p>` : ""}${s.dasa ? `<p class="who">${dasa}</p>` : ""}</div>`,
-  close: (c, s) => `<div class="vision-art close-art">${picture(c, s.media!, "100vw")}</div><div class="wrap narrow rise"><blockquote class="verse"><p>${quoted(c, s.cite!)}</p>${by(c, s.cite!)}</blockquote></div>`,
+  close: (c, s) => `<div class="vision-art close-art">${picture(c, s.media!, "100vw")}</div><div class="wrap narrow rise">${verse(c, s.cite!)}</div>`,
   episodes: (c, s) => `<div class="wrap"><h2 class="rise">${w(c, s.title)}</h2></div><div class="row" tabindex="0" role="region" aria-label="${w(c, s.title)}"><ol>${c.p.series.map((e) => `<li><a href="https://www.instagram.com/reel/${e.code}/" target="_blank" rel="noopener noreferrer" data-film="/media/chronicle/ig-${e.code}.mp4">${picture(c, e.media, "260px")}<span class="n">${e.n}</span><span class="t">${w(c, e.title)}</span></a></li>`).join("")}</ol></div>`,
 };

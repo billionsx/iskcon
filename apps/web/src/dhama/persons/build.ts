@@ -57,7 +57,7 @@ export function check(ps: Persona[], repo?: string): string[] {
       if (s.episode && !p.series.some((e) => e.n === s.episode)) bad.push(`${at}: серия ${s.episode} не вышла`);
     }
     p.series.forEach((e) => pic(e.media, `${id}.series.${e.n}`)); pic(h.share, `${id}.share`);
-    Object.entries(p.sources).forEach(([k, c]) => { if (!p.editions[c.edition]) bad.push(`${id}.${k}: не названо издание`); });
+    Object.entries(p.sources).forEach(([k, c]) => { for (const l of ALL) if (!c.key?.[l] || !c.text[l].includes(c.key[l])) bad.push(`${id}.${k}: главные слова стиха не найдены в нём самом («${l}»)`); if (!p.editions[c.edition]) bad.push(`${id}.${k}: не названо издание`); });
   }
   return bad;
 }
