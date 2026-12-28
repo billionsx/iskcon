@@ -44,3 +44,23 @@ export function clock(sec?: number | null): string | null {
   const two = (n: number) => (n < 10 ? "0" : "") + n;
   return h ? `${h}:${two(m)}:${two(s)}` : `${m}:${two(s)}`;
 }
+
+/** Снимок, который не дошёл по мобильной сети, просится ещё дважды; не дошёл совсем — его рамка уходит со страницы вместе с подписью.
+ *  Слово владельца 28.12.2026: на iPhone вместо фото Шрилы Прабхупады стояла пустая рамка со знаком вопроса. */
+export function guardShots(root: HTMLElement): () => void {
+  const wait = new Set<number>();
+  const hide = (el: HTMLImageElement) => {
+    el.dataset.broken = "1"; const box = el.closest<HTMLElement>("[data-shot]"); if (box && ![...box.querySelectorAll("img")].some((x) => x.dataset.broken !== "1")) box.hidden = true;
+  };
+  const fail = (e: Event) => {
+    const el = e.target; if (!(el instanceof HTMLImageElement)) return; const was = el.getAttribute("src") ?? ""; el.dataset.lost = "1";
+    const id = window.setTimeout(() => {   // сначала отвечает сам снимок: у многих есть запасная копия (liteFallback)
+      wait.delete(id); if (!el.isConnected || (el.getAttribute("src") ?? "") !== was) return;
+      const n = Number(el.dataset.again ?? 0); if (n >= 2 || !/^\/media\//.test(was)) { hide(el); return; }
+      el.dataset.again = String(n + 1); el.removeAttribute("srcset"); el.src = `${was.split("?")[0]}?again=${n + 1}`;
+    }, Number(el.dataset.again ?? 0) ? 2600 : 700); wait.add(id);
+  };
+  const come = (e: Event) => { const el = e.target; if (el instanceof HTMLImageElement && el.dataset.lost) { delete el.dataset.lost; delete el.dataset.broken; const box = el.closest<HTMLElement>("[data-shot]"); if (box) box.hidden = false; } };
+  root.addEventListener("error", fail, true); root.addEventListener("load", come, true);
+  return () => { wait.forEach((x) => clearTimeout(x)); root.removeEventListener("error", fail, true); root.removeEventListener("load", come, true); };
+}
