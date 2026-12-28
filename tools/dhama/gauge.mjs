@@ -48,6 +48,16 @@ const go = async (y, wait = SETTLE) => { await p.evaluate(async (y) => { const e
   for (let k = 0; k < 24; k++) { if (await p.evaluate(() => [...document.images].every((n) => { const r = n.getBoundingClientRect(); return r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth || !r.width || n.complete; }))) break; await p.waitForTimeout(250); } };
 const map = () => p.evaluate(() => { const el = document.querySelector(".mds"), t = el.scrollTop; return { tall: el.scrollHeight, vh: el.clientHeight, pins: [...el.querySelectorAll(".mds-pin")].filter((n) => n.getBoundingClientRect().height > el.clientHeight * 1.2).map((n) => { const r = n.getBoundingClientRect(); return { scene: G.scene(n), a: r.top + t, z: r.bottom + t, n: +(n.dataset.steps ?? 1) }; }), tops: [...el.querySelector(".mds-main").children].map((n) => { const r = n.getBoundingClientRect(); return { scene: G.scene(n), cls: n.className, a: r.top + t, z: r.bottom + t }; }).filter((x) => x.z > x.a) }; });
 
+// запись сцены кадр за кадром: film:<класс>. Прокрутка и движение идут по часам записи, поэтому кадры ровные, как на самом iPhone
+if (mode === "shots" && P1.startsWith("film:")) {
+  const cls = P1.slice(5), FPS = 24, IN = 3.8, HOLD = +(process.env.HOLD || 9), OUTRO = 2.2; fs.mkdirSync("out/film", { recursive: true });
+  const at = await p.evaluate((s) => { const el = document.querySelector(".mds"), n = el.querySelector("." + s), r = n.getBoundingClientRect(); return [r.top + el.scrollTop, r.height]; }, cls), a = at[0] - H * 0.92, b1 = at[0] - Math.max(H * 0.12, (H - at[1]) / 2), b2 = Math.max(b1, at[0] + at[1] - H * 0.94);
+  await go(a, 1500); const ease = (x) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); }, N = Math.round((IN + HOLD + OUTRO) * FPS);
+  for (let k = 0; k < N; k++) { const t = k / FPS, y = a + (b1 - a) * ease(t / IN) + (b2 - b1) * ease((t - IN - HOLD * 0.5) / OUTRO);
+    await p.evaluate(async ([y, ms]) => { document.querySelector(".mds").scrollTop = y; await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))); for (const x of document.getAnimations()) { if (x.timeline !== document.timeline) continue; window.G0 ??= new Map(); if (!G0.has(x)) G0.set(x, ms); x.pause(); const end = x.effect.getComputedTiming().endTime, c = ms - G0.get(x); if (Number.isFinite(end) && c >= end) x.finish(); else x.currentTime = c; } }, [Math.round(y * 2) / 2, t * 1000]);
+    await p.screenshot({ path: `out/film/${lang}-${W}-${String(k).padStart(4, "0")}.jpg`, type: "jpeg", quality: 74 }); }
+  console.log("ИТОГ кадров", N, Math.round((Date.now() - T0) / 1000), "с"); await b.close(); process.exit(0);
+}
 if (mode === "shots") {
   const M = await map(), want = (P1 || "all").split(",").filter(Boolean), list = []; fs.mkdirSync("out/shots", { recursive: true });
   if (want[0] === "all") { for (let y = 0; y < M.tall - H; y += Math.round(H * +(process.env.STEP || 0.9))) list.push([y, (M.pins.find((x) => y + H / 2 >= x.a && y + H / 2 < x.z) ?? M.tops.find((x) => y + H / 2 >= x.a && y + H / 2 < x.z))?.scene ?? ""]); const k = +(P2.split("/")[0] || 0), n = +(P2.split("/")[1] || 1); list.splice(0, list.length, ...list.map((x, i) => [...x, i]).filter((_, i) => i >= (list.length * k) / n && i < (list.length * (k + 1)) / n)); }

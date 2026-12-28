@@ -22,6 +22,7 @@ import { SCRIPTURE_VOICE } from "../ui/voice";
 import { meter } from "./meter"; import { GlobeCanvas, Loop, Pin, River, WaveCanvas, calm, drawWave, entry, progress, step as at } from "./stage";
 import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName, useColumns } from "./galleries";
 import { Course, Lineup } from "./course";
+import { Numbers } from "./numbers";
 import { Vision, flatDraws, rehearseScenes, type VisionFx, type VisionPart } from "./visions";
 import { english, setLang, t, tr, useLang, inRussian } from "./lang";
 import { warmFlora } from "./flora"; import { warmShades } from "./shade"; import { warmBrushes } from "./brushes";
@@ -681,14 +682,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
   }, [scenes]);
 
   let afterChapter = false; let numsShown = scenes.some((s) => s.t === "nums");
-  const nums = (key: string) => (
-    <section key={key} className="mds-scene"><div className="mds-nums">
-      <div className="mds-num mds-reveal"><b className="mds-gold">150+</b><span>{typo("Личностей в Махабхава Дхаме")}</span></div>
-      <div className="mds-num mds-reveal"><b className="mds-gold">2009</b><span>{typo("Год, когда всё началось")}</span></div>
-      {/* слово основателя 26.12.2026: встречи не считаются — их знак «бесконечность» */}
-      <div className="mds-num mds-reveal"><b className="mds-gold">∞</b><span>{typo("Встреч с гостями Махабхава Дхамы")}</span></div>
-    </div></section>
-  );
+  const nums = (key: string) => <Numbers key={key} guests={scenes.flatMap((s) => (s.t === "guests" ? s.guests : []))} />;
   const out: ReactNode[] = [];
   scenes.forEach((s, i) => {
     const tight = afterChapter && (s.t === "rail" || s.t === "figure" || s.t === "text" || s.t === "mile" || s.t === "statement" || s.t === "roster");

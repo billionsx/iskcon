@@ -248,10 +248,25 @@
 .mds-path li.fin { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); font-weight: 600; }
 
 /* числа */
-.mds-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 5vw, 64px) clamp(24px, 5vw, 72px); max-width: var(--column); margin: 0 auto; text-align: center; }
-.mds-num b { display: block; font-family: var(--font-display); font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); font-weight: 600; font-variant-numeric: tabular-nums; }
-.mds-num span { display: block; margin-top: 10px; text-wrap: balance; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); font-weight: 400; color: var(--mds-ink-2); }
-@media (max-width: 734px) { .mds-nums { grid-template-columns: 1fr; } }
+.mds-nums { display: grid; gap: 14px; max-width: var(--column); margin: 0 auto; }
+.mds-num { overflow: clip; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 14px; border-radius: var(--radius); background: var(--mds-card); text-align: left; }
+.mds-num p { margin: 0; padding: 6px 10px 8px; } .mds-num b { display: block; font-family: var(--font-display); font-variant-numeric: tabular-nums; } .mds-num.year { justify-content: end; } .mds-num.met b { width: max-content; transform: scale(1.6); transform-origin: 0 62%; }
+.mds-num span { display: block; margin-top: 6px; text-wrap: balance; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); font-weight: 400; color: var(--mds-ink); }
+.mds-num ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.mds-num li { position: relative; overflow: hidden; border-radius: var(--radius-s); opacity: 0; transform: translateY(26px) scale(0.94); transition: opacity 0.7s var(--mds-ease), transform 0.9s var(--mds-ease); transition-delay: calc(var(--c) * 60ms); }
+.mds-num.in li { opacity: 1; transform: none; } .mds-num.all li { grid-column: calc(var(--c) - (var(--r) - 1) * 3 + 1); grid-row: var(--r); aspect-ratio: 744 / 784; } .mds-num.met li { grid-column: calc(var(--c) + 1); grid-row: 1; aspect-ratio: 9 / 16; }
+.mds-num li img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mds-num.in li.next { opacity: 0; animation: mds-turn 14s calc(3.4s + (var(--i) - 9) * 0.7s) var(--mds-ease) infinite; } .mds-num.met.in li.next { animation-duration: 15s; animation-delay: calc(2.4s + (var(--i) - 3) * 2.4s); }
+@keyframes mds-turn { 0% { opacity: 0; } 8%, 50% { opacity: 1; } 58%, 100% { opacity: 0; } }
+/* портреты сходятся в стену вслед за пальцем: движение ведёт сам Safari, без счёта на странице */
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .mds-num li:not(.next), .mds-num.in li:not(.next) { opacity: 1; transition: none; animation: mds-gather linear both; animation-timeline: view(); animation-range: entry 0% cover calc(30% + var(--c) * 1.4%); }
+} }
+@keyframes mds-gather { from { opacity: 0; transform: translate(var(--fx, 0px), 56px) scale(0.72); } }
+.mds-num li:nth-child(3n + 1) { --fx: -34px; } .mds-num li:nth-child(3n) { --fx: 34px; }
+@media (min-width: 735px) { .mds-nums { grid-template-columns: 6fr 7fr; grid-template-rows: auto 1fr; gap: 20px; } .mds-num { padding: 20px; } .mds-num.all { grid-row: 1 / span 2; } }
+@media (min-width: 735px) and (max-width: 1068px) { .mds-nums { grid-template-columns: 1fr 1fr; } }
+@media (prefers-reduced-motion: reduce) { .mds-num li { opacity: 1; transform: none; transition: none; } .mds-num.in li.next, .mds-num li.next { display: none; } }
 
 /* одиночный кадр */
 /* снимок виден целиком: о нём рассказывает текст рядом, резать его нельзя */
