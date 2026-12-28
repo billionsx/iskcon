@@ -24,7 +24,7 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 export const set = (s: string, lang: Lang): string => {
   let x = s;
   if (lang === "ru") {
-    for (let i = 0; i < 2; i++) x = x.replace(/(^|[\s\u00a0(«„])([А-Яа-яЁё]{1,2}|для|при|над|под|без|про|или|что|как|где|это|его|её) (?=\S)/g, `$1$2${NB}`);
+    for (let i = 0; i < 2; i++) x = x.replace(/(^|[\s\u00a0(«„])([А-Яа-яЁё]{1,2}|для|при|над|под|без|про|или|что) (?=\S)/g, `$1$2${NB}`);
     x = x.replace(/(Е\.[СМ]\.|Шрил[аыеу]|Шри) (?=[А-ЯЁ])/g, `$1${NB}`).replace(/ (?=(?:Прабху|Деви|Махарадж[а-я]*|Дхам[а-я]*)(?![а-яё]))/g, NB).replace(/ (–|—)/g, `${NB}$1`).replace(/(\d) (?=[а-я])/g, `$1${NB}`).replace(/([а-яё])-([а-яё])/gi, `$1-${WJ}$2`);
   } else x = x.replace(/(H\.[HG]\.|Śrīla|Lord) (?=[A-ZĀĪŚṚṬ])/g, `$1${NB}`).replace(/ (?=(?:Devī|Prabhu|Dhāma|Śiva)(?![a-z]))/g, NB).replace(/([A-Z][a-z]+) (\d{1,2}), (\d{4})/g, `$1${NB}$2,${NB}$3`);
   return esc(x);

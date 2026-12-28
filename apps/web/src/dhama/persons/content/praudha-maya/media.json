@@ -1,7 +1,7 @@
 {
   "devi-close": { "kind": "image", "w": 1440, "h": 1545, "focus": "62% 92%", "alt": { "en": "Prauḍhā Māyā Devī in a golden crown, a parrot in Her hand", "ru": "Праудха Майя Деви в золотой короне, в руке попугай" }, "from": { "episode": 8, "at": "1:15" } },
   "devi-front": { "kind": "image", "w": 1440, "h": 1600, "focus": "50% 45%", "alt": { "en": "Prauḍhā Māyā Devī, darśana", "ru": "Праудха Майя Деви, даршан" }, "from": { "episode": 8, "at": "2:13" } },
-  "devi-side": { "kind": "image", "w": 1440, "h": 1524, "focus": "10% 88%", "alt": { "en": "Prauḍhā Māyā Devī in profile, with a white flower", "ru": "Праудха Майя Деви в профиль, с белым цветком" }, "from": { "episode": 8, "at": "2:27" } },
+  "devi-side": { "kind": "image", "w": 1440, "h": 900, "focus": "4% 50%", "alt": { "en": "Prauḍhā Māyā Devī in profile, with a white flower", "ru": "Праудха Майя Деви в профиль, с белым цветком" }, "from": { "episode": 8, "at": "2:27" } },
   "devi-hibiscus": { "kind": "image", "w": 1440, "h": 900, "focus": "50% 40%", "alt": { "en": "Prauḍhā Māyā Devī in a red sari among hibiscus flowers", "ru": "Праудха Майя Деви в красном сари среди гибискусов" }, "from": { "episode": 1, "at": "2:27" } },
   "devi-red": { "kind": "image", "w": 1440, "h": 820, "focus": "52% 45%", "alt": { "en": "Prauḍhā Māyā Devī in a red sari", "ru": "Праудха Майя Деви в красном сари" }, "from": { "episode": 1, "at": "2:12" } },
   "devi-found": { "kind": "image", "small": true, "w": 1440, "h": 900, "focus": "45% 40%", "alt": { "en": "Prauḍhā Māyā Devī on the day She was found", "ru": "Праудха Майя Деви в день, когда Её нашли" }, "from": { "episode": 1, "at": "1:45" } },
