@@ -257,7 +257,7 @@ function rowsOf(r: number[], big: number): number[][] {
   return rows.map((x) => x.sort((a, b) => a - b)).sort((a, b) => a[0] - b[0]);
 }
 /** Имя в узкой карточке: длинные слова могут уйти на новую строку, короткие остаются со своим именем. */
-const loose = (x: string) => x.replace(/([^\s\u00a0]{3,})\u00a0(?=[^\s\u00a0]{3,})/g, "$1 ");
+const loose = (x: string) => x.replace(/([^\s\u00a0]{3,})\u00a0(?=[^\s\u00a0]{3,})/g, (m, a: string) => (/^(?:Шрил[а-я]{1,2}|Шримати|Śrīla|Śrīmatī|Е\.[СМ]\.|H\.[HG]\.)$/.test(a) ? m : a + " "));   // обращение остаётся с именем
 /** Гости: у каждого своя карточка с обложкой целиком; записи киртанов — отдельным списком. */
 export function GuestCards({ guests }: { guests: Guest[] }) {
   const [open, setOpen] = useState<number | null>(null);

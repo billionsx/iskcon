@@ -12,23 +12,26 @@
    Берут все страницы Махабхава Дхамы: презентация (.mds) и страницы личностей (.dhs).
    ════════════════════════════════════════════════════════════════════════════ */
 :root {
+  /* крупные строки на узком iPhone чуть меньше, чтобы ни одна не вышла за поле: 375 и 402 измерены в Safari 28.12.2026 */
   /* главный заголовок страницы */
-  --t-hero: 48px; --l-hero: 52px; --k-hero: -0.144px;
+  --t-hero: min(48px, 11.6vw); --l-hero: 52px; --k-hero: -0.144px;
   /* крупная фраза на тёмном */
-  --t-phrase: 40px; --l-phrase: 44px; --k-phrase: 0px;
+  --t-phrase: min(40px, 9.9vw); --l-phrase: 44px; --k-phrase: 0px;
   /* заголовок раздела */
-  --t-title: 32px; --l-title: 36px; --k-title: 0.128px;
+  --t-title: min(32px, 7.7vw); --l-title: 36px; --k-title: 0.128px;
   /* второй заголовок */
-  --t-title2: 28px; --l-title2: 32px; --k-title2: 0.196px;
+  --t-title2: min(28px, 6.97vw); --l-title2: 32px; --k-title2: 0.196px;
   /* подзаголовок */
   --t-sub: 21px; --l-sub: 25px; --k-sub: 0.231px;
   /* малый подзаголовок: длинный стих, вступление */
   --t-sub2: 19px; --l-sub2: 27px; --k-sub2: 0.228px;
   /* надзаголовок и крупное число: одна мерка на всех экранах */
   --t-eyebrow: 21px; --l-eyebrow: 25px; --k-eyebrow: 0.231px;
-  --t-number: 48px; --l-number: 52px; --k-number: -0.144px;
+  --t-number: min(48px, 11.6vw); --l-number: 52px; --k-number: -0.144px;
   /* основной текст */
   --t-body: 17px; --l-body: 25px; --k-body: -0.374px;
+  /* имя под снимком в половину экрана iPhone */
+  --t-name: min(17px, 4.2vw); --l-name: 23px; --k-name: -0.374px;
   /* текст карточки */
   --t-card: 14px; --l-card: 18px; --k-card: -0.224px;
   /* подпись */
@@ -58,7 +61,7 @@
 }
 @media (min-width: 735px) {
   :root {
-    --t-hero: 64px; --l-hero: 68px; --k-hero: -0.576px;
+    --t-number: 48px; --t-hero: 64px; --l-hero: 68px; --k-hero: -0.576px;
     --t-phrase: 64px; --l-phrase: 68px; --k-phrase: -0.576px;
     --t-title: 40px; --l-title: 44px; --k-title: 0px;
     --t-title2: 32px; --l-title2: 36px; --k-title2: 0.128px;
