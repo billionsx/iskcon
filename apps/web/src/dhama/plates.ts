@@ -68,7 +68,7 @@ const make = (key: string, frag: string, pics: () => string[], s: Seat, set: (p:
 
 export const PLATES: Record<string, Shade> = {
   wait: make("grove", GROVE, () => [wide() ? groveD : groveM], { m: [1080, 1326], d: [1760, 1856], at: { m: [0.55, 0.52], d: [0.6, 0.5] }, foot: 0.62, size: 0.62, from: 0, dark: 0, field: 0.56 }, (p) => [sm((p - 0.08) / 0.7), 0, 0, 0]),
-  pillars: make("pillars", PILLARS, () => [wide() ? pillarsD : pillarsM], { m: [1300, 1082], d: [2400, 1326], at: { m: [0.5, 0.5], d: [0.5, 0.5] }, foot: 0.6, size: 1, from: 0, dark: 0.3, field: 0.44 }, (p) => [sm((p - 0.3) / 0.22), sm((p - 0.66) / 0.2), 0, 0]),
+  pillars: make("pillars", PILLARS, () => [wide() ? pillarsD : pillarsM], { m: [1300, 1082], d: [2400, 1326], at: { m: [0.5, 0.5], d: [0.5, 0.5] }, foot: 0.6, size: 1, from: 0, dark: 0.3, field: 0.44 }, (p) => [sm((p - 0.3) / 0.22), sm((p - 0.57) / 0.2), 0, 0]),
   drop: make("nectar", DROP, () => [wide() ? dropD : dropM], { m: [1080, 1422], d: [2400, 1326], at: { m: [0.46, 0.56], d: [0.5, 0.5] }, foot: 0.62, size: 1, from: 0, dark: 0.34, field: 0.52 }, (p) => [sm((p - 0.1) / 0.75), 0, 0, 0]),
   seed: make("bimba", BIMBA, () => (wide() ? [sproutD, bimbaD] : [sproutM, bimbaM]), { m: [1080, 1507], d: [2400, 1326], at: { m: [0.5, 0.42], d: [0.5, 0.5] }, foot: 0.58, size: 1, from: 0, dark: 0.12, field: 0.46 }, (p) => [sm((p - 0.26) / 0.62), 0, 0, 0]),
 };
