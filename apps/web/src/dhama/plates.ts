@@ -25,6 +25,10 @@ import crownM from "./worlds/crown-m.webp";
 import crownD from "./worlds/crown-d.webp";
 import ripeM from "./worlds/ripe-m.webp";
 import ripeD from "./worlds/ripe-d.webp";
+import vrajaM from "./worlds/vraja-m.webp";
+import vrajaD from "./worlds/vraja-d.webp";
+import navaM from "./worlds/nava-m.webp";
+import navaD from "./worlds/nava-d.webp";
 
 const cl = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
 const sm = (x: number) => { const k = cl(x); return k * k * (3 - 2 * k); };
@@ -85,6 +89,17 @@ void main() {
   vec3 c = mix(c0, c1, k); float glint = pow(vn(vec2(u.x * 60., u.y * 240. - T * 1.1)), 5.); c += c * glint * wet * 1.4; done(c * smoothstep(1., .985, u.y), q);
 }`;
 
+/* два лотоса: Врадж в ночной воде (tX) раскрывается от сердцевины в Навадвипу на рассвете (tY). B.x — переход, B.y — свет */
+const LOTUSES = TOP + `
+void main() {
+  vec2 q = at(), u = place(q), heart = D.z > .5 ? vec2(.70, .46) : vec2(.5, .46); vec2 g = (u - heart) * vec2(A.z / A.w, 1.4);
+  vec3 a0 = plate(u); float la = dot(a0, vec3(.3, .59, .11)), wet = 1. - smoothstep(.05, .22, la); vec2 r = vec2(vn(vec2(u.x * 40., u.y * 210. - T * .8)), vn(vec2(u.x * 33. + 5., u.y * 170. - T * .6))) - .5; vec3 a = plate(u + r * wet * vec2(.006, .002));
+  a *= mix(1., .72 + .75 * vn(u * 260. + vec2(T * .9, -T * .7)), smoothstep(.5, .95, la)); a += a * vec3(.5, .34, .14) * exp(-dot(g, g) * 5.) * (.5 + .5 * sin(T * .8)) * .16;   // огни мерцают, сердце дышит светом
+  vec3 b = texture(tY, u).rgb; float lb = dot(b, vec3(.3, .59, .11)); float mist = fbm(vec2(u.x * 3.4 - T * .02, u.y * 7. + T * .008)); b += b * vec3(1., .82, .6) * smoothstep(.42, .8, mist) * .55; b *= .82 + .3 * vn(vec2(u.x * 2.2 - T * .05, u.y * 2.6));
+  float edge = length(g) + (fbm(u * 7.) - .5) * .26, x = B.x * 1.75 - .2, on = smoothstep(edge - .1, edge + .1, x);
+  vec3 c = mix(a, b, on); c += vec3(1., .72, .3) * (max(la, lb) * .8 + .015) * exp(-pow((edge - x) / .09, 2.)) * step(.002, B.x) * (1. - step(.998, B.x)) * smoothstep(1.2, .3, length(g)); c *= mix(.25, 1., B.y); done(c, q);
+}`;
+
 /** Картина закрывает место от верха сцены до первой строки (foot) и остаётся в своих пропорциях; fx, fy — какая её точка стоит в середине. */
 interface Seat { m: [number, number]; d: [number, number]; at: { m: [number, number]; d: [number, number] }; foot: number; size: number; shift: number; low: number; dark: number; field: number; sky?: number; pull?: number }
 const seat = (s: Seat, w: number, h: number, near: number): Pick<Params, "A" | "D"> => {
@@ -104,11 +119,12 @@ export const PLATES: Record<string, Shade> = {
 PLATES.dawn = make("dawn", DAWN, () => [wide() ? dawnD : dawnM], { m: [900, 1250], d: [1800, 994], at: { m: [0.5, 0.3], d: [0.5, 0.36] }, foot: 0.64, size: 1, shift: 0.14, low: 0, dark: 0.05, field: 0.56, sky: 60 }, (p) => [hourOf(p), 0, 0, 0]);
 PLATES.one = make("tree", TREE, () => (wide() ? [treeD, fruitD] : [treeM, fruitM]), { m: [1300, 1420], d: [1760, 1100], at: { m: [0.5, 0.55], d: [0.5, 0.5] }, foot: 0.61, size: 1, shift: 0.22, low: 0, dark: 0, field: 0.44, sky: 10, pull: 0.015 }, (p) => [sm((p - 0.3) / 0.7), sm((p + 0.05) / 0.3), 0, 0]);
 PLATES.tree = make("crown", TREE, () => (wide() ? [crownD, ripeD] : [crownM, ripeM]), { m: [1180, 1240], d: [1760, 1100], at: { m: [0.5, 0.45], d: [0.5, 0.5] }, foot: 0.61, size: 1, shift: 0.27, low: 0, dark: 0, field: 0.44, sky: 10, pull: 0.015 }, (p) => [sm((p - 0.2) / 0.8), sm((p + 0.05) / 0.3), 0, 0]);
+PLATES.lotuses = make("lotuses", LOTUSES, () => (wide() ? [vrajaD, navaD] : [vrajaM, navaM]), { m: [1300, 1385], d: [2400, 1326], at: { m: [0.5, 0.5], d: [0.98, 0.46] }, foot: 0.6, size: 1, shift: 0, low: 0, dark: 0, field: 0.36, sky: 10, pull: 0.012 }, (p) => [sm((p - 0.4) / 0.26), sm((p + 0.06) / 0.2), 0, 0]);
 /** Простой холст: та же картина без движения воды. */
 const still = new Map<string, HTMLImageElement>();
 const load = (src: string) => { let i = still.get(src); if (!i) { i = new Image(); i.src = src; i.onload = () => window.dispatchEvent(new Event("mds-flora")); still.set(src, i); } return i; };
 export const flatPlate = (fx: string): Draw => (g, w, h, p) => {
-  const big = wide(), files: Record<string, string[]> = { wait: [big ? groveD : groveM], pillars: [big ? pillarsD : pillarsM], drop: [big ? dropD : dropM], seed: big ? [sproutD, bimbaD] : [sproutM, bimbaM], one: big ? [treeD, fruitD] : [treeM, fruitM], tree: big ? [crownD, ripeD] : [crownM, ripeM] }; const v = PLATES[fx].set(w, h, p, 0), [x, y, W, V] = v.A; g.clearRect(0, 0, w, h);
+  const big = wide(), files: Record<string, string[]> = { wait: [big ? groveD : groveM], pillars: [big ? pillarsD : pillarsM], drop: [big ? dropD : dropM], seed: big ? [sproutD, bimbaD] : [sproutM, bimbaM], one: big ? [treeD, fruitD] : [treeM, fruitM], tree: big ? [crownD, ripeD] : [crownM, ripeM], lotuses: big ? [vrajaD, navaD] : [vrajaM, navaM] }; const v = PLATES[fx].set(w, h, p, 0), [x, y, W, V] = v.A; g.clearRect(0, 0, w, h);
   if (fx === "dawn") { const im = load(big ? dawnD : dawnM), t = v.B![0], a = Math.min(2, Math.floor(t)); if (im.complete && im.naturalWidth) { const iw = im.naturalWidth / 2, ih = im.naturalHeight / 2; [a, a + 1].forEach((n, i) => { g.globalAlpha = i ? t - a : 1; g.drawImage(im, (n % 2) * iw, Math.floor(n / 2) * ih, iw, ih, x, y, W, V); }); } }
   files[fx]?.forEach((f, i) => { const im = load(f); if (!im.complete || !im.naturalWidth) return; g.globalAlpha = i ? v.B![0] : 1; g.drawImage(im, x, y, W, V); }); g.globalAlpha = 1; const low = v.D![1], fade = g.createLinearGradient(0, low - h * 0.17, 0, low); fade.addColorStop(0, "rgba(0,0,0,0)"); fade.addColorStop(1, "rgb(0,0,0)"); g.fillStyle = fade; g.fillRect(0, low - h * 0.17, w, h);
   if (big) { const side = g.createLinearGradient(0, 0, w * v.D![0], 0); side.addColorStop(0, "rgb(0,0,0)"); side.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = side; g.fillRect(0, 0, w * v.D![0], h); }
