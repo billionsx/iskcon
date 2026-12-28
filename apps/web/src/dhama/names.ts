@@ -1,8 +1,8 @@
 /**
  * «Здесь по слиянии двух имен Харе Кришна — должно появляться имя ГАУРАНГА и все из звуковых вибраций: золотая вибрация и синяя и остается
  * одна золотая вибрация ГАУРАНГА. На Английском тоже GAURANGA» (владелец, 28.12.2026); о первом виде: «вибрация непрофессиональная и имена
- * выглядят просто как шрифт». Поэтому имя здесь не набрано шрифтом: буквы проведены одной линией, а видны зёрнами света, которые собирает
- * звук. Круги идут от каждого имени, золотые и синие; имена рассыпаются в зёрна, сходятся, и из одной золотой вибрации встаёт ГАУРАНГА.
+ * выглядят просто как шрифт». Поэтому имя здесь не набрано шрифтом: звучат две струны из тонких нитей, золотая и синяя; в середине струна
+ * раскрывается на высоту букв, и нити загораются там, где проходит имя. Струны сходятся, и одна золотая поёт имя ГАУРАНГА.
  */
 import { clamp, type Draw } from "./stage";
 import type { Shade } from "./shade";
@@ -53,7 +53,7 @@ export const sheet = (l: Tongue): Promise<TexImageSource> => {   // лист р�
   return s.then((x) => createImageBitmap(x, { premultiplyAlpha: "none" }));
 };
 
-/* A: середина, строка первого имени, строка второго, строка последнего. B: собралось, сошлось, встала ГАУРАНГА, круг. D: ширина слова на экране, буква первых двух имён, буква последнего, где кончается рисунок */
+/* A: середина, строка первого имени, строка второго, строка последнего. B: собралось, сошлось, встала ГАУРАНГА. D: ширина слова на экране, буква первых двух имён, буква последнего, где кончается рисунок */
 /** Пучок струн и имя в нём: общий для двух сцен. Перед ним шейдер объявляет SHEET, лист с буквами. */
 export const CORD = `const int N = 28;
 float away(vec2 q, vec2 c, float u, int ch) { vec2 v = (q - c) / u / vec2(${BOX[0].toFixed(1)}, ${BOX[1].toFixed(1)}) + .5; if (v.x < 0. || v.x > 1. || v.y < 0. || v.y > 1.) return ${REACH.toFixed(2)}; vec3 m = texture(SHEET, v).rgb; return (1. - (ch == 0 ? m.r : ch == 1 ? m.g : m.b)) * ${REACH.toFixed(2)}; }
@@ -88,17 +88,22 @@ ${CORD}void main() {
 const seat = (l: Tongue, w: number, h: number, foot: number) => {
   const top = 54, end = h * foot, U = Math.min(w * 0.93, (end - top) * 2.05, 980), y = top + (end - top) / 2; return { x: w / 2, y, U, k: 0.8 / wide(WORDS[l][1]), n: 0.82 / wide(WORDS[l][2]), end };
 };
-const beat = (p: number) => ({ form: sm((p - 0.02) / 0.2), meet: sm((p - 0.36) / 0.32), born: sm((p - 0.52) / 0.27), ring: sm((p - 0.68) / 0.22) });
+const beat = (p: number) => ({ form: sm((p - 0.02) / 0.2), meet: sm((p - 0.36) / 0.32), born: sm((p - 0.52) / 0.27) });
 /** foot — где на сцене начинаются слова: рисунок кончается над ними. */
 export const names = (l: Tongue, foot: () => number): Shade => ({
   key: `names-${l}`, frag: NAMES, scale: 2, dense: true, pics: () => [sheet(l)],
-  set: (w, h, p) => { const s = seat(l, w, h, foot()), t = beat(p), gap = s.U * s.k * 0.82; return { A: [s.x, s.y - gap, s.y + gap, s.y], B: [t.form, t.meet, t.born, t.ring], D: [s.U, s.k, s.n, Math.min(h, s.end + h * 0.05)] }; },
+  set: (w, h, p) => { const s = seat(l, w, h, foot()), t = beat(p), gap = s.U * s.k * 0.82; return { A: [s.x, s.y - gap, s.y + gap, s.y], B: [t.form, t.meet, t.born, 0], D: [s.U, s.k, s.n, Math.min(h, s.end + h * 0.05)] }; },
 });
 /** Простой холст: те же имена той же линией, когда видеопроцессор сцене не по силам или движение выключено. */
 export const flatNames = (l: Tongue, foot: () => number): Draw => (g, w, h, p) => {
   const s = seat(l, w, h, foot()), t = beat(p), gap = s.U * s.k * 0.82 * (1 - t.meet); g.setTransform(g.getTransform()); g.clearRect(0, 0, w, h); g.lineCap = g.lineJoin = "round";
   const put = (word: string, y: number, u: number, color: string, a: number) => { if (a < 0.01) return; const path = line(word); g.save(); g.translate(s.x, y); g.scale(u, u); for (const [width, k] of [[0.3, 0.07], [0.16, 0.16], [0.05, 0.9]]) { g.globalAlpha = a * k; g.lineWidth = width; g.strokeStyle = color; g.stroke(path); } g.restore(); };
-  g.globalAlpha = 1; for (let i = 1; i < 14; i++) { g.globalAlpha = 0.2 * (1 - i / 14); g.strokeStyle = "rgb(230,170,70)"; g.lineWidth = 1; g.beginPath(); g.arc(s.x, s.y, s.U * 0.05 * i, 0, Math.PI * 2); g.stroke(); }
-  put(WORDS[l][0], s.y - gap, s.U * s.k, "rgb(255,205,110)", t.form * (1 - t.meet)); put(WORDS[l][1], s.y + gap, s.U * s.k, "rgb(96,150,255)", t.form * (1 - t.meet)); put(WORDS[l][2], s.y, s.U * s.n, "rgb(255,214,130)", t.born);
-  if (t.ring > 0) { g.globalAlpha = 0.9; g.strokeStyle = "rgb(236,180,72)"; g.lineWidth = 1.6; g.beginPath(); g.arc(s.x, s.y, s.U * 0.515, -Math.PI / 2 - Math.PI * t.ring, -Math.PI / 2 + Math.PI * t.ring); g.stroke(); } g.globalAlpha = 1;
+  const cord = (y: number, u: number, open: number, half: number, amp: number, seed: number, color: string, a: number) => {
+    if (a < 0.01) return; g.strokeStyle = color; g.lineWidth = 0.7;
+    for (let i = 0; i < 24; i++) { const k = i / 23, lean = 1 - 0.85 * open; g.globalAlpha = a * (open * 0.4 * (1 - Math.pow(Math.abs(k * 2 - 1), 3)) + (1 - open) * 0.6 * (1 - 0.7 * k)); g.beginPath(); for (let q = 0; q <= 160; q++) { const X = (q / 160) * w, x = (X - s.x) / s.U, side = Math.max(Math.abs(X - s.x) - half, 0) / s.U, fan = open * Math.exp(-side * side * 90), env = ((1 - open) * Math.exp(-x * x * 5) + open * (0.045 + 0.955 * (1 - Math.exp(-side * side * 200)))) * Math.exp(-side * 1.6); const Y = y + amp * env * (1 - 0.85 * k * lean) * (Math.sin(x * 11 + seed + 2 * k) + 0.38 * Math.sin(x * 23 + seed * 2 + 3.2 * k)) + (k - 0.5) * u * 1.42 * fan; if (q) g.lineTo(X, Y); else g.moveTo(X, Y); } g.stroke(); }
+  };
+  const open = t.form * (1 - sm(t.meet * 1.7)), one = sm(t.born * 1.6), wave = s.U * (0.12 + 0.1 * Math.sin(Math.PI * sm(t.meet)));
+  cord(s.y - gap, s.U * s.k, open, s.U * s.k * 1.86, wave, 0, "rgb(236,184,84)", 1 - one); cord(s.y + gap, s.U * s.k, open, s.U * 0.415, wave, 1.7, "rgb(96,150,255)", 1 - one); cord(s.y, s.U * s.n, sm(t.born * 1.15 - 0.15), s.U * 0.425, wave * 1.1, 0.6, "rgb(236,184,84)", one);
+  put(WORDS[l][0], s.y - gap, s.U * s.k, "rgb(255,205,110)", open); put(WORDS[l][1], s.y + gap, s.U * s.k, "rgb(150,190,255)", open); put(WORDS[l][2], s.y, s.U * s.n, "rgb(255,214,130)", t.born);
+  g.globalAlpha = 1;
 };
