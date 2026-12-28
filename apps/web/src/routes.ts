@@ -149,6 +149,8 @@ export const ROUTES = {
 
   // ── Личность: КОРЕНЬ ──
   entity: (id: string) => `/${id}`,
+  /** Личность со своей страницей (src/dhama/persons): английская в корне, у остальных языков впереди код языка. */
+  persona: (slug: string, prefix = "") => `${prefix}/${slug}`,
 
   // ── ИСККОН ──
   iskcon: (sub?: string) => (sub ? `/iskcon/${sub}` : "/iskcon"),
@@ -186,7 +188,7 @@ export const ROOTS = [
   // разделы
   "iskcon", "krishna", "gauranga",
   // служебные
-  "search", "favorites", "notes", "cart", "donate", "feed", "map", "admin", "my",
+  "search", "favorites", "notes", "cart", "donate", "feed", "map", "admin", "my", "persona", "app",
 ] as const;
 
 /** ЗКН-Н023 §6: старый адрес → новый. Ломать чужую ссылку = ломать обещание. */
