@@ -25,6 +25,8 @@ export type Life =
   /** Слова гостей и духовного учителя. Слово владельца 28.12.2026: «Все эти цитаты … нужно сделать в одном стиле»: сами слова — картина, под ними
    *  снимок, имя, обстоятельство и день со ссылкой на запись. Одно слово стоит на самой крупной ступени, фраза — на ступень ниже. */
   | { t: "saying"; text: string; who: string; about: string; date: string; link: string; photo?: Shot }
+  /** Тихая глава истории: слово и рядом стих или снимок, помногу воздуха. */
+  | { t: "tale"; rows: { text: string; lead?: boolean; quote?: Said; photo?: Shot; link?: string; more?: string }[] }
   | { t: "forms"; say: Said; items: (Said & { name: string; photo: Shot })[] }
   | { t: "aims"; title: string; items: string[]; hot: number; note: string; sign: string }
   | { t: "summit"; paras: string[]; quote: Said; thanks: string[]; sign: string };
@@ -79,7 +81,7 @@ export function LifeScene({ s, k }: { s: Life; k: Kit }) {
       <section className="mds-scene"><div className="mds-dance">
         <h2 className="mds-dance-say mds-reveal">{say(typo(own(s.say.text)))}</h2>
         <div className="mds-by mds-reveal">{say(s.say.sign ?? "dāsa")}</div>
-        <div className="mds-dance-pics mds-reveal">{s.photos.map((x, i) => <Photo key={i} x={x} />)}<div className="mds-dance-film" style={vars({ "--ar": s.film.ar[0] / s.film.ar[1] })}><img src={s.film.poster} alt="" {...lazy} /><Loop src={s.film.src} /></div></div>
+        <div className="mds-dance-pics mds-reveal"><Photo x={s.photos[0]} /><div className="mds-dance-film" style={vars({ "--ar": s.film.ar[0] / s.film.ar[1] })}><img src={s.film.poster} alt="" {...lazy} /><Loop src={s.film.src} /></div>{s.photos.slice(1).map((x, i) => <Photo key={i} className="mds-dance-more" x={x} />)}</div>
         <div className="mds-dance-quotes">{s.quotes.map((x, i) => <figure key={i} className="mds-reveal"><Quote x={x} k={k} /></figure>)}</div>
       </div></section>
     );
@@ -110,6 +112,17 @@ export function LifeScene({ s, k }: { s: Life; k: Kit }) {
         </figcaption>
       </figure></section>
     );
+    case "tale": return (
+      <section className="mds-scene is-tale"><div className="mds-tale">
+        {s.rows.map((x, i) => (
+          <div key={i} className={"mds-tale-row mds-reveal" + (x.lead ? " lead" : "") + (x.photo ? " pic" : "")}>
+            {x.photo && <Photo x={x.photo} />}
+            <div><p>{say(typo(own(x.text)))}</p>{x.link && <a className="mds-tale-more" href={x.link} target="_blank" rel="noopener">{typo(x.more ?? "")}<i aria-hidden /></a>}</div>
+            {x.quote && <figure><Quote x={x.quote} k={k} /></figure>}
+          </div>
+        ))}
+      </div></section>
+    );
     case "forms": return (
       <section className="mds-scene"><div className="mds-forms">
         <figure className="mds-forms-say mds-reveal"><Quote x={s.say} k={k} big /></figure>
@@ -132,5 +145,5 @@ export function LifeScene({ s, k }: { s: Life; k: Kit }) {
     );
   }
 }
-export const LIFE = new Set<string>(["story", "dates", "books", "twoways", "dance", "world", "voices", "saying", "forms", "aims", "summit"]);
+export const LIFE = new Set<string>(["story", "dates", "books", "twoways", "dance", "world", "voices", "saying", "tale", "forms", "aims", "summit"]);
 
