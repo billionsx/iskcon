@@ -10,11 +10,17 @@
     new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); $$("img", f).forEach((i) => { i.loading = "eager"; }); } }, { rootMargin: "150% 0px" }).observe(f);
   });
 
+  // карта: слово на экране ведёт взгляд к своему месту
+  $$(".b-map").forEach((f) => { const st = $(".stage", f), io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) st.dataset.at = e.target.dataset.to; }), { rootMargin: "-50% 0px -50% 0px" }); $$(".step", f).forEach((s) => io.observe(s)); });
+  // огонь горит один раз, за ним шила; нет видео или просят меньше движения: шила сразу
+  $$(".b-birth").forEach((f) => { const st = $(".stage", f), v = $("video", f), lit = () => st.classList.add("lit"); if (still || saves) { lit(); return; } v.addEventListener("ended", lit); v.addEventListener("error", lit); v.addEventListener("timeupdate", () => { if (v.duration && v.currentTime > v.duration - .7) lit(); });
+    new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setTimeout(() => { if (v.paused) lit(); }, 2500); else if (e.boundingClientRect.top < 0) lit(); }), { threshold: .6 }).observe(st); });
+
   // съёмка идёт, пока она на экране
   const vids = $$("video[data-src]"), hush = (keep) => vids.forEach((v) => { if (v !== keep && !v.muted) { v.muted = true; label(v); } });
   const label = (v) => { const b = v.parentElement.querySelector(".hear"); if (b) { b.setAttribute("aria-pressed", String(!v.muted)); b.lastElementChild.textContent = v.muted ? document.body.dataset.sound : document.body.dataset.mute; } };
   const near = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !e.target.src) { e.target.src = e.target.dataset.src; e.target.preload = "auto"; } }), { rootMargin: "80% 0px" });
-  const seen = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting) { if (!still && !saves) v.play().catch(() => {}); } else { v.pause(); if (!v.muted) { v.muted = true; label(v); } } }), { threshold: .35 });
+  const seen = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting) { if (!still && !saves && !v.ended) v.play().catch(() => {}); } else { v.pause(); if (!v.muted) { v.muted = true; label(v); } } }), { threshold: .35 });
   vids.forEach((v) => { near.observe(v); seen.observe(v); });
   $$(".hear").forEach((b) => b.addEventListener("click", () => { const v = b.parentElement.querySelector("video"); v.muted = !v.muted; if (!v.muted) { hush(v); stopVoice(); v.currentTime = 0; v.play().catch(() => {}); } label(v); }));
 
