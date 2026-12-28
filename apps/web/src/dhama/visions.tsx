@@ -14,7 +14,7 @@ import { say } from "./dasa";
 import { english, t as word } from "./lang";
 import { LEAVES, plant, shoot, sprig } from "./flora";
 import { WORLDS, drawJourney, dropPlates, plate } from "./ascent";
-import holyCut from "./worlds/holy.webp"; import diyaPlate from "./worlds/diya.webp"; import flameSheet from "./worlds/flame.webp";
+import { drawIsles, drawLines, drawReturn, drawSpark, drawTwice } from "./coming"; import holyCut from "./worlds/holy.webp"; import diyaPlate from "./worlds/diya.webp"; import flameSheet from "./worlds/flame.webp";
 import { drawGoloka } from "./journey"; import { drawDamodar, drawPillars, drawSeed, drawVoyage } from "./gift";
 import { Canvas, Pin, clamp, glow, smooth, stamp, step, type Draw } from "./stage";
 import { hotIn, typo } from "./canon";
@@ -630,13 +630,13 @@ const drawSouls: Draw = (g, w, h, p, t) => {
 };
 
 drawDrop.drop = () => { nectar.forEach((c) => { c.width = c.height = 1; }); nectar.clear(); dropPlates(); };
-export const SCENES = { vines: drawVines, souls: drawSouls, journey: drawJourney, goloka: drawGoloka, wait: drawWait, hidden: drawHidden, dharma: drawDharma, braid: drawBraid, one: drawOne, tree: drawTree, oceans: drawOceans, drop: drawDrop, garland: drawGarland, name: drawName, hill: drawHill, years: drawYears, lamps: drawLamps, waves: drawWaves, stars: drawStars, heart: drawHeart, damodar: drawDamodar, voyage: drawVoyage, seed: drawSeed, pillars: drawPillars };
+export const SCENES = { vines: drawVines, souls: drawSouls, journey: drawJourney, goloka: drawGoloka, wait: drawWait, hidden: drawHidden, dharma: drawDharma, braid: drawBraid, one: drawOne, tree: drawTree, oceans: drawOceans, drop: drawDrop, garland: drawGarland, name: drawName, hill: drawHill, years: drawYears, lamps: drawLamps, waves: drawWaves, stars: drawStars, heart: drawHeart, damodar: drawDamodar, voyage: drawVoyage, seed: drawSeed, pillars: drawPillars, isles: drawIsles, twice: drawTwice, spark: drawSpark, lines: drawLines, home: drawReturn };
 /** Сколько действия проходит на входе: сцена встаёт уже живой, а не пустой. */
-const LEAD: Partial<Record<keyof typeof SCENES, number>> = { vines: 0.34, souls: 0.1, wait: 0.42, hidden: 0.42, dharma: 0.2, braid: 0.12, one: 0.1, tree: 0.36, oceans: 0.12, drop: 0.16, garland: 0.1, name: 0.03, hill: 0.24, years: 0.14, lamps: 0.16, waves: 0.05, stars: 0.12, heart: 0.2, damodar: 0.06, voyage: 0.04, seed: 0.05, pillars: 0.08 };
+const LEAD: Partial<Record<keyof typeof SCENES, number>> = { vines: 0.34, souls: 0.1, wait: 0.42, hidden: 0.42, dharma: 0.2, braid: 0.12, one: 0.1, tree: 0.36, oceans: 0.12, drop: 0.16, garland: 0.1, name: 0.03, hill: 0.24, years: 0.14, lamps: 0.16, waves: 0.05, stars: 0.12, heart: 0.2, damodar: 0.06, voyage: 0.04, seed: 0.05, pillars: 0.08, isles: 0.02, twice: 0.03, spark: 0.02, lines: 0.03, home: 0.03 };
 /** Где кончается рисунок сцены, в долях её холста: [телефон, широкий экран]. Слово владельца 28.12.2026 о древе и светильниках:
  *  «Наляписто» — слова лежали на рисунке. Теперь на экране один образ, а под ним слова: холст растягивается так, чтобы
  *  этот край пришёлся ровно над первой строкой, сколько бы строк ни было и какой бы ни был телефон. */
-const FOOT: Partial<Record<keyof typeof SCENES, [number, number]>> = { vines: [0.56, 1], souls: [0.66, 0.68], waves: [0.5, 0.52], tree: [0.61, 0.61], lamps: [0.7, 0.7], drop: [0.62, 1], hill: [0.62, 0.68], oceans: [0.84, 0.84], heart: [0.64, 0.64], journey: [0.6, 1], goloka: [0.56, 0.58], name: [0.6, 1], damodar: [0.6, 0.62], voyage: [0.6, 1], seed: [0.56, 0.6], pillars: [0.6, 0.62] };
+const FOOT: Partial<Record<keyof typeof SCENES, [number, number]>> = { vines: [0.56, 1], souls: [0.66, 0.68], waves: [0.5, 0.52], tree: [0.61, 0.61], lamps: [0.7, 0.7], drop: [0.62, 1], hill: [0.62, 0.68], oceans: [0.84, 0.84], heart: [0.64, 0.64], journey: [0.6, 1], goloka: [0.56, 0.58], name: [0.6, 1], damodar: [0.6, 0.62], voyage: [0.6, 1], seed: [0.56, 0.6], pillars: [0.6, 0.62], isles: [0.6, 1], twice: [0.6, 0.62], spark: [0.6, 0.62], lines: [0.56, 0.6], home: [0.57, 0.6] };
 export type VisionFx = keyof typeof SCENES;
 /** Репетиция: первый раз видеопроцессор собирает каждый приём рисунка заново, и на этот миг страница замирала посреди листания.
  *  Поэтому сцены страницы заранее, пока читают первый экран, по разу рисуются на невидимом холсте — по одной и только в покое. */

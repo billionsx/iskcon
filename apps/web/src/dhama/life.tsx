@@ -106,7 +106,7 @@ export function LifeScene({ s, k }: { s: Life; k: Kit }) {
         <blockquote className="mds-reveal">{(own(s.text).match(/[^.!?]+[.!?]*/g) ?? [s.text]).map((x, i) => <span key={i}>{typo(x.trim())} </span>)}</blockquote>
         <figcaption className="mds-reveal" style={vars({ "--d": "160ms" })}>
           {s.photo && <Photo x={s.photo} />}
-          <div><b>{typo(own(s.who))}</b><span>{say(typo(own(s.about)))}</span><a href={s.link} target="_blank" rel="noopener">{typo(s.date)}<i aria-hidden /></a></div>
+          <div><b>{typo(own(s.who))}</b><span>{say(typo(own(s.about)).replace(/ (?=dāsa)/, "\u00a0"))}</span><a href={s.link} target="_blank" rel="noopener">{typo(s.date)}<i aria-hidden /></a></div>
         </figcaption>
       </figure></section>
     );
