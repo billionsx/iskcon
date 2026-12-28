@@ -47,7 +47,7 @@ interface Bloom { u: number; k: number; lean: number; f: number; q: number }
 const BED: Bloom[] = (() => { const r = seeded(1966), out: Bloom[] = []; const N = 25; for (let i = 0; i < N; i++) { const s = (i / (N - 1) - 0.5) * 2; const u = s * (0.86 + 0.14 * Math.abs(s)) + (r() - 0.5) * 0.045; out.push({ u, k: (0.72 + r() * 0.5) * (1 - 0.5 * Math.abs(u)), lean: (r() - 0.5) * 0.5 + u * 0.18, f: r(), q: r() }); } return out.sort((a, b) => Math.abs(b.u) - Math.abs(a.u)); })();
 const STEM: [string, string, string] = ["rgb(48,62,34)", "rgb(104,124,70)", "rgb(176,188,130)"];
 export const drawSeed: Draw = (g, w, h, p, t) => {
-  calm(g); g.clearRect(0, 0, w, h); const wide = w >= 735, foot = h * (wide ? 0.6 : 0.56), R = wide ? w * 0.82 : w * 1.35, cx = w / 2, top = foot * (wide ? 0.8 : 0.82), cy = top + R, U = wide ? Math.min(foot * 0.46, w * 0.15) : Math.min(foot * 0.38, w * 0.31);
+  calm(g); g.clearRect(0, 0, w, h); const wide = w >= 735, foot = h * (wide ? 0.6 : 0.56), R = wide ? w * 0.82 : w * 1.35, cx = w / 2, top = foot * (wide ? 0.8 : 0.82), cy = top + R, U = wide ? Math.min(foot * 0.46, w * 0.15) : Math.min(foot * 0.46, w * 0.4);
   sky(g, cx, top, Math.max(w, foot), 0.1 + p * 0.12, 0.55, top - 3, t);
   // земля: тёмная, с тонким живым краем; слова потом стоят на её тёмном теле
   const ow = w, oh = Math.ceil(foot * 0.62 + (h - foot) * 0.5), oy = top - foot * 0.16; const land = once("earth", ow, oh, (q) => {
