@@ -235,12 +235,13 @@ function slope() {
 }
 const drawHill: Draw = (g, w, h, p, t) => {
   g.clearRect(0, 0, w, h);
-  const H = slope(); const u = Math.min(w * 0.8, h * 0.62); const cx = w / 2, cy = h * (w >= 735 ? 0.6 : 0.52); const a = -0.5 + smooth(p) * 1; const c = Math.cos(a), s = Math.sin(a);
+  const H = slope(); const u = Math.min(w * (w >= 735 ? 0.5 : 0.8), h * 0.62); const cx = w / 2, cy = h * (w >= 735 ? 0.6 : 0.52); const a = -0.5 + smooth(p) * 1; const c = Math.cos(a), s = Math.sin(a);
   const rise = 0.3 + 0.7 * smooth((p - 0.02) / 0.45), dawn = smooth((p - 0.2) / 0.6); const small = w < 735;
+  const mid = cx + u * 0.625 * c * (1 / (1 - 0.4 * s) - 1 / (1 + 0.4 * s));   // ближний склон в перспективе длиннее: сдвиг держит холм ровно посередине, под светом
   g.globalCompositeOperation = "lighter"; aura(g, cx, cy - u * (0.1 + 0.2 * dawn), u * (0.6 + 0.16 * dawn), 0.16 + 0.84 * dawn); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
   for (let i = 0; i < H.length; i += 4) {
     const x = H[i] * c - H[i + 2] * s, z = H[i] * s + H[i + 2] * c; const y = H[i + 1] * rise; const f = 1 / (1 + z * 0.32);
-    const X = cx + x * u * f, Y = cy + (0.2 * f + z * 0.1 - y * f * 0.94) * u; if (X < 0 || X > w) continue;
+    const X = mid + x * u * f, Y = cy + (0.2 * f + z * 0.1 - y * f * 0.94) * u; if (X < 0 || X > w) continue;
     const hgt = clamp(H[i + 1] / 0.6); const tw = 0.7 + 0.3 * Math.sin(t * 1.4 + H[i + 3] * 40); const warm = clamp(hgt * 0.75 + dawn * 0.5 - 0.15);
     const k = clamp((0.66 + 0.5 * hgt * (0.5 + 0.5 * dawn) + 0.24 * (1 - z)) * tw); const q = (small ? 2 : 2.3) * f * (0.84 + 0.5 * hgt) * (H[i + 3] > 0.965 ? 1.7 : 1);
     g.fillStyle = `rgba(${(92 + 163 * warm) | 0},${(172 + 52 * warm) | 0},${(116 + 20 * warm) | 0},${k.toFixed(2)})`; g.fillRect(X - q / 2, Y - q / 2, q, q);
