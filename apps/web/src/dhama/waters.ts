@@ -32,9 +32,10 @@ void main() {
   vec2 pc = D.xy + D.zw * vec2(.5, .42); float g = length((q - pc) / D.w), bloom = sin(3.14159 * sat((F * .5 + him * .5) * 1.02)); vec3 lit = vec3(1., .66, .28) * exp(-g * g * 9.) * .34 * bloom; float after = sm(him * 1.2 - .1); lit += (vec3(.16, .05, .11) * exp(-g * g * 7.) + vec3(.46, .22, .08) * exp(-g * g * 15.) * .7) * after * (.34 + .12 * voice(T));
   float side = S.x > 700. ? S.x * .16 : 24.; fin((col + lit) * smoothstep(0., side, q.x) * smoothstep(S.x, S.x - side, q.x) * 1.25);
   vec2 v = (q - D.xy) / D.zw; if (him > 0. && v.x > 0. && v.x < 1. && v.y > 0. && v.y < 1.) {
-    float off = 1. - him, lod = pow(off, .8) * 5.6; vec4 ph = textureLod(tX, v, lod); float n = fbm(v * vec2(5., 7.) + T * .05);
-    float born = smoothstep(0., .34, him * 1.5 - (1. - ph.a) * .3 - n * .5 * off), real = sm((him - .34) / .5); float a2 = ph.a * born;
-    vec3 light = mix(vec3(1., .74, .36), vec3(1., .95, .8), sat(dot(ph.rgb, vec3(.34)) * 1.8)) * ph.a * .8; float sweep = exp(-pow((v.x * .8 + v.y * .5 - (fract(T * .055) * 2.6 - .5)) / .12, 2.));
+    float off = 1. - him, lod = off * off * 1.6; vec4 ph = textureLod(tX, v, lod); float n = fbm(v * vec2(5., 7.) + T * .05);
+    float born = smoothstep(0., .5, him * 1.25 - n * .12 * off), real = sm((him - .34) / .5); float a2 = ph.a * born;
+    vec3 light = ph.rgb * vec3(1.22, 1., .74) + vec3(.26, .15, .05) * ph.a * dot(ph.rgb, vec3(.34)) * 1.6;   // облик виден сразу своим, снимок только согрет светом имени
+    float sweep = exp(-pow((v.x * .8 + v.y * .5 - (fract(T * .055) * 2.6 - .5)) / .12, 2.));
     vec3 pic = ph.rgb * (1. + .13 * sweep * real); o.rgb = o.rgb * (1. - a2) + mix(light, pic, real) * born; }
   o.rgb *= smoothstep(10., 96., q.y) * smoothstep(S.y, S.y - 60., q.y);
 }`;
