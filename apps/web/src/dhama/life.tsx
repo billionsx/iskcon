@@ -173,8 +173,9 @@ export function LifeScene({ s, k }: { s: Life; k: Kit }) {
         <ol>{s.items.map((x, i) => (
           <li key={i} className={x.photo ? (x.photo.ar[0] > x.photo.ar[1] ? "wide" : "tall") : x.text ? "word" : "said"}>
             {x.photo && <figure className="mds-signs-pic mds-reveal"><Photo x={x.photo} />{x.cap && <figcaption>{typo(x.cap)}{x.credit && <> <a href={x.credit.href} target="_blank" rel="noopener license">{typo(x.credit.text)}</a></>}</figcaption>}{x.near && <><Photo x={x.near} />{x.nearCap && <figcaption>{typo(x.nearCap)}</figcaption>}</>}</figure>}
+            <div className="mds-signs-text">
             {x.name && <div className="mds-signs-say"><h3 className="mds-reveal">{typo(own(x.name))}</h3>{x.text && <p className="mds-reveal">{typo(own(x.text))}</p>}{x.own && <div className="mds-by mds-reveal">{say("dāsa")}</div>}</div>}
-            <div className="mds-signs-proof" style={vars({ "--n": x.quotes.length })}>{x.quotes.map((y, j) => <figure key={j} className="mds-reveal">{y.head && <h3>{typo(y.head)}</h3>}<Quote x={y} k={k} /></figure>)}</div>
+            <div className="mds-signs-proof" style={vars({ "--n": x.quotes.length })}>{x.quotes.map((y, j) => <figure key={j} className="mds-reveal">{y.head && <h3>{typo(y.head)}</h3>}<Quote x={y} k={k} /></figure>)}</div></div>
           </li>))}</ol>
         <figure className="mds-signs-end"><blockquote className="mds-reveal">{typo(own(s.end))}</blockquote><div className="mds-by mds-reveal">{say("dāsa")}</div></figure>
       </section>

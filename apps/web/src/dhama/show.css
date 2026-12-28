@@ -1026,3 +1026,5 @@
 .mds-signs-pic figcaption + img { margin-top: 28px; }
 @media (min-width: 1069px) { .mds-signs .tall .mds-signs-pic { justify-self: center; } .mds-signs .tall .mds-signs-pic img { width: auto; max-width: 100%; max-height: calc(100svh - 128px); margin-inline: auto; } .mds-signs .tall .mds-signs-pic figcaption { text-align: center; } }
 @media (min-width: 735px) and (max-width: 1068px) { .mds-signs .said .mds-signs-proof { grid-template-columns: minmax(0, 1fr); } .mds-signs .said blockquote { max-width: 32em; } }
+.mds-signs-text { display: contents; }
+@media (min-width: 1069px) { .mds-signs .tall .mds-signs-text { display: grid; gap: 40px; align-content: start; align-self: start; position: sticky; top: 48px; grid-column: 1; grid-row: 1 / -1; } }
