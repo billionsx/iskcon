@@ -1062,7 +1062,7 @@
 .mds-way-plus, .mds-way-say .brief, .mds-way-full { display: none; }
 @media (max-width: 1068px) {
   .mds:not(.mds-calm) .mds-way-vine, .mds:not(.mds-calm) .mds-way .mds-stage::after { display: none; }
-  .mds:not(.mds-calm) .mds-way-say { top: 63.5svh; padding-bottom: 0; align-items: start; justify-items: stretch; text-align: left; }
+  .mds:not(.mds-calm) .mds-way-say { top: 61.5svh; padding-bottom: 0; align-items: start; justify-items: stretch; text-align: left; }
   .mds:not(.mds-calm) .mds-way-say > li { max-width: none; } .mds:not(.mds-calm) .mds-way-say .mds-src { justify-items: start; margin-top: 12px; }
   .mds:not(.mds-calm) .mds-way-say > li:not(.sun) { position: relative; } .mds:not(.mds-calm) .mds-way-say > li:not(.sun) b::before { display: none; }
   .mds:not(.mds-calm) .mds-way-say > li:not(.sun) :is(b, strong) { padding-right: 56px; } .mds:not(.mds-calm) .mds-way-say strong { margin-top: 4px; text-wrap: balance; }
@@ -1070,11 +1070,11 @@
   .mds:not(.mds-calm) .mds-way-say .brief { display: block; margin-top: 12px; max-width: 34em; }
   .mds:not(.mds-calm) .mds-way-plus { display: block; position: absolute; right: 0; top: 0; width: 44px; height: 44px; padding: 0; border: none; border-radius: 50%; background: rgb(44, 44, 46); cursor: pointer; }
   .mds-way-plus::before, .mds-way-plus::after, .mds-way-full > button::before, .mds-way-full > button::after { content: ""; position: absolute; left: 50%; top: 50%; width: 15px; height: 2px; margin: -1px 0 0 -7.5px; border-radius: 1px; background: var(--mds-ink); } .mds-way-plus::after { transform: rotate(90deg); } .mds-way-full > button::before { transform: rotate(45deg); } .mds-way-full > button::after { transform: rotate(-45deg); }
-  .mds:not(.mds-calm) .mds-way-say > .sun { position: absolute; left: var(--mds-gutter); right: var(--mds-gutter); width: auto; top: calc(env(safe-area-inset-top, 0px) + var(--bar) + 20px - 63.5svh); margin: 0; }
-  .mds:not(.mds-calm) .mds-way-pic { width: 35svh; height: 35svh; max-width: none; max-height: none; object-fit: cover; object-position: 50% 20%; margin: 0 0 18px; }
+  .mds:not(.mds-calm) .mds-way-say > .sun { position: absolute; left: 0; right: 0; width: auto; top: calc(env(safe-area-inset-top, 0px) + var(--bar) + 12px - 61.5svh); margin: 0; }
+  .mds:not(.mds-calm) .mds-way-pic { width: 34svh; height: 34svh; max-width: none; max-height: none; object-fit: cover; object-position: 50% 20%; margin: 0 0 18px; }
   .mds:not(.mds-calm) .mds-way-say > .sun blockquote { margin-top: 12px; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); }
-  .mds-way:has(.sun.on) .mds-way-line i { background: rgb(60, 36, 4); }
-  .mds:not(.mds-calm) .mds-way::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 100%; height: 112px; background: linear-gradient(to bottom, rgb(250, 218, 134), rgba(250, 218, 134, 0)); pointer-events: none; }
+  .mds-way:has(.sun.on) .mds-way-line i { background: rgb(60, 36, 4); } .mds:not(.mds-calm) .mds-way-line { bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); }
+  .mds:not(.mds-calm) .mds-way::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 100%; height: 56px; background: linear-gradient(to bottom, rgb(250, 218, 134), rgba(250, 218, 134, 0)); pointer-events: none; }
   .mds-way-full { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: center; padding: calc(env(safe-area-inset-top, 0px) + var(--bar) + 16px) var(--mds-gutter) 96px; background: rgb(0, 0, 0); text-align: left; animation: mds-way-full 0.32s var(--apple-ease); }
   .mds-way-full b { display: block; margin-top: 28px; font-weight: 400; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); color: var(--mds-ink); } .mds-way-full strong { display: block; margin-top: 4px; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 600; color: var(--mds-gold-a); }
   .mds-way-full :is(blockquote, ul) { margin: 14px 0 0; padding: 0; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--mds-ink); } .mds-way-full ul { margin-top: 6px; } .mds-way-full li { display: inline; } .mds-way-full .mds-src { margin-top: 16px; justify-items: start; }
