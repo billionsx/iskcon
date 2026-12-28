@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q pillow boto3
+      - run: pip install -q pillow boto3 && (command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)) >/dev/null
       - if: inputs.put == ''
         run: python tools/dhama/source_photos.py view /tmp/src && cd /tmp/src && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Листы снимков [skip pdf]" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/dhama-source
       - if: inputs.put != ''
