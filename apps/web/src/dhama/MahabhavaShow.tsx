@@ -19,7 +19,7 @@ import "./roles.css";
 import { PlayGlyph, type Guest } from "./DhamaGuests";
 import { FilmViewer, type Frame } from "./FilmViewer";
 import { SCRIPTURE_VOICE } from "../ui/voice";
-import { meter } from "./meter"; import { GlobeCanvas, Loop, Pin, River, WaveCanvas, calm, drawWave, entry, progress, step as at } from "./stage";
+import { meter } from "./meter"; import { Wave, type Turn } from "./turn"; import { Ocean, type Tide } from "./ocean"; import { GlobeCanvas, Loop, Pin, River, calm, entry, progress, step as at } from "./stage";
 import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName, useColumns } from "./galleries";
 import { Course, Lineup } from "./course";
 import { Numbers } from "./numbers";
@@ -45,9 +45,9 @@ type Scene = { proofs?: Proof[] } & (
   | { t: "text"; paras: string[] }
   | { t: "mile"; year: string; text: string }
   | { t: "quote"; text: string; sign: string | null; own?: boolean; big?: boolean; fx?: "union" | "names" }   // own — слово самого даса, а не писаний
-  | { t: "wave"; eyebrow: string; intro: string; turn?: string; steps: { verb: string; pre?: string; name: string; post?: string; note?: string; from?: string; id?: string | null; img?: string; ar?: [number, number]; credit?: string }[]; close?: string; sign: string }
+  | Turn
   | { t: "vision"; fx: VisionFx; parts: VisionPart[]; legend?: string; chapter?: string }
-  | { t: "chain"; eyebrow: string; title: string; names: string[]; say?: { text: string; key?: string; sign: string }; titles?: Record<string, string>; full?: Record<string, string>; marks: Record<string, string>; sign: string; next?: { title: string; text: string; quote: string; key?: string; sign: string } }   // парампара: marks — какое звено подняло волну
+  | Tide
   | { t: "prophecy"; say: string; more: string; translit: string; verse: string; source: string; close: string; sign: string }
   | { t: "clip"; src: string; poster: string; dur?: number; eyebrow?: string; title: string; paras: string[]; sign: string }
   | { t: "road"; title: string; stops: Stop[] }
@@ -314,31 +314,6 @@ function Film({ id }: { id: string }) {
 
 const PlayMark = () => <span className="mds-film-play"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>;
 
-/** Беспрецедентная волна: одна фраза даса, разложенная по трём ачарьям; у каждого — его снимок целиком и полное имя. */
-function Wave({ s, onOpen }: { s: Extract<Scene, { t: "wave" }>; onOpen?: (id: string) => void }) {
-  return (
-    <Pin len={1 + (s.steps.length + 1.15) * 0.8} steps={s.steps.length + 1} className="mds-wave" label={typo(own(s.eyebrow))} chapter={t("Беспрецедентная волна")}>
-      <WaveCanvas />
-      <div className="mds-steps">
-        <div {...at(0)}><div className="mds-eyebrow">{typo(own(s.eyebrow))}</div><p className="mds-wave-intro">{mind(own(s.intro))}</p>{s.turn && <p className="mds-wave-turn mds-gold">{typo(s.turn)}</p>}</div>
-        {s.steps.map((x, k) => (
-          <div key={k} {...at(k + 1)}>
-            {x.img && <figure className={"mds-acharya" + (x.ar && x.ar[0] > x.ar[1] ? " wide" : "")} style={x.ar ? vars({ "--ar": x.ar[0] / x.ar[1] }) : undefined}><img src={x.img} alt={x.name} loading="lazy" decoding="async" />{x.credit && <figcaption>{x.credit}</figcaption>}</figure>}
-            <div className="mds-acharya-say">
-              <span className="mds-gold">{x.verb}</span>
-              {x.pre && <small>{typo(x.pre)}</small>}
-              {NAMES_OPEN && x.id && onOpen ? <button type="button" onClick={() => onOpen(x.id as string)}>{typo(x.name)}</button> : <b>{typo(x.name)}</b>}
-              {x.post && <small>{typo(x.post)}</small>}
-              {x.note && <p>{typo(x.note)}</p>}
-              {x.from && <cite>{typo(x.from)}</cite>}
-            </div>
-          </div>
-        ))}
-      </div>
-    </Pin>
-  );
-}
-
 /** Предсказание в две ступени (слово владельца 28.12.2026): стих, пока огни загораются; когда они обошли всю Землю, его исполнение. */
 function Prophecy({ s }: { s: Extract<Scene, { t: "prophecy" }> }) {
   return (
@@ -494,28 +469,6 @@ function Lit({ text, hot }: { text: string; hot?: string }) {
   return <span className="mds-dim">{text.slice(0, i)}<em>{hot}</em>{text.slice(i + hot.length)}</span>;
 }
 
-/** Парампара: звенья на одной золотой нити, и нить загорается вслед за прокруткой. Где поднялась волна — имя крупнее. */
-function Chain({ s }: { s: Extract<Scene, { t: "chain" }> }) {
-  const n = s.names.length;
-  return (
-    <section className="mds-scene"><div className="mds-col" style={{ maxWidth: "var(--column)" }}>
-      <div className="mds-eyebrow mds-reveal">{s.eyebrow}</div>
-      <h2 className="mds-headline mds-reveal">{typo(s.title)}</h2>
-      {s.say && <figure className="mds-chain-say mds-reveal"><blockquote style={VERSE}><Lit text={typo(s.say.text)} hot={hotIn(typo(s.say.text), s.say.key)} /></blockquote><Sign text={s.say.sign} /></figure>}
-      <ol className="mds-chain" data-p style={vars({ "--n": n })}>{s.names.map((x, k) => {
-        const m = x.match(/^(.+?) (\(.+\))$/); const mark = s.marks[k];
-        return <li key={k} className={k === n - 1 ? "fin" : mark ? "wave" : undefined} style={vars({ "--i": k })}><i>{k + 1}</i><div>{mark && <small>{typo(mark)}</small>}<b>{typo(m ? m[1] : x)}</b>{m && <span>{typo(m[2])}</span>}{s.titles?.[k] && <strong>{typo(s.titles[k])}</strong>}{s.full?.[k] && <em>{typo(s.full[k])}</em>}</div></li>;
-      })}</ol>
-      <figure className="mds-chain-src"><Sign text={s.sign} /></figure>
-      {s.next && <div className="mds-chain-next">
-        {[0, 1, 2].map((k) => <i key={k} style={vars({ "--i": k })} aria-hidden />)}
-        <b>{typo(s.next.title)}</b><p>{typo(s.next.text)}</p>
-        <figure><blockquote style={VERSE}><Lit text={typo(s.next.quote)} hot={hotIn(typo(s.next.quote), s.next.key)} /></blockquote><Sign text={s.next.sign} /></figure>
-      </div>}
-    </div></section>
-  );
-}
-
 /** Длинная цитата в ряду карточек телефона: предложения вокруг главных слов, а целиком — по нажатию. Иначе одна карточка в три экрана
  *  держит пустоту под соседними: «Конченные пустые места» (владелец, 28.12.2026). */
 const LONG = 190;
@@ -606,7 +559,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     const flora = window.setTimeout(warmFlora, 900);   // листва приходит заранее, но не раньше первого экрана
     const el = root.current; if (!el) return;
     let hush = 0; const still = () => performance.now() - hush > 420; const stir = () => { hush = performance.now(); }; el.addEventListener("scroll", stir, { passive: true }); let undo: (() => void) | null = null, cool = () => { /* ещё не начинали */ }; let wash = () => { /* ещё не начинали */ }; const paints = calm() ? 0 : window.setTimeout(() => { wash = warmBrushes(el); }, 700); const glass = window.setTimeout(() => { cool = warmShades(el.clientWidth > 1100); }, 500);
-    const drill = calm() ? 0 : window.setTimeout(() => { undo = rehearseScenes([drawPath, drawWave, ...flatDraws(scenes.map((s) => ("fx" in s ? String(s.fx) : "")))], el.clientWidth, el.clientHeight, still); }, 1500);
+    const drill = calm() ? 0 : window.setTimeout(() => { undo = rehearseScenes([drawPath, ...flatDraws(scenes.map((s) => ("fx" in s ? String(s.fx) : "")))], el.clientWidth, el.clientHeight, still); }, 1500);
     const unguard = guardShots(el); el.classList.toggle("mds-calm", calm());   // «уменьшение движения»: сцены не закрепляются, шаги стоят подряд
     // появления
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: el, threshold: 0, rootMargin: "0px 0px 30% 0px" }   /* порог 0: высокая сцена (гости) никогда не наберёт долю видимости */);
@@ -631,7 +584,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     const near = new Set<HTMLElement>(); const parts = new Map<HTMLElement, HTMLElement[]>();
     let tall = el.scrollHeight; const grow = new ResizeObserver(() => { tall = el.scrollHeight; }); const main = el.querySelector(".mds-main"); if (main) grow.observe(main);
     // --p нужен только тем, кого двигают стили; сцене на холсте он ни к чему, а каждая его запись — пересчёт стилей всего блока
-    const MOVED = ".mds-words, .mds-path, .mds-figure.wide, .mds-way-line, .mds-union, .mds-river, .mds-drift, .mds-two, .mds-chain, .mds-thread", mine = new Map<HTMLElement, boolean>();
+    const MOVED = ".mds-words, .mds-path, .mds-figure.wide, .mds-way-line, .mds-union, .mds-river, .mds-drift, .mds-two, .mds-thread, .mds-now-pic", mine = new Map<HTMLElement, boolean>();
     const moved = (n: HTMLElement) => { let k = mine.get(n); if (k === undefined) mine.set(n, (k = n.matches(MOVED) || !!n.querySelector(MOVED))); return k; };
     const paint = () => {
       raf = 0; const vh = el.clientHeight; const top = el.scrollTop;
@@ -663,7 +616,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     const steps = (n: HTMLElement, p: number) => {
         const kind = n.dataset.p;
         const all = kind === "pin" ? Number(n.dataset.steps ?? 0) : 0; if (!all) return;
-        const tail = n.classList.contains("mds-story") || n.classList.contains("mds-wave") ? 0.15 : 0.8;   // снимок не стоит после последних слов
+        const tail = n.classList.contains("mds-story") || n.classList.contains("mds-turn") ? 0.15 : 0.8;   // снимок не стоит после последних слов
         const x = p * (all + tail); const cur = Number(n.dataset.k ?? -1); let to = Math.min(all - 1, Math.floor(x));   // последний шаг стоит дольше
         if (Math.abs(to - cur) === 1 && (to > cur ? x - to : cur - x) < 0.07) to = cur;   // у самой границы шаг не мечется туда и обратно
         if (to === cur) return;
@@ -687,7 +640,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
   scenes.forEach((s, i) => {
     const tight = afterChapter && (s.t === "rail" || s.t === "figure" || s.t === "text" || s.t === "mile" || s.t === "statement" || s.t === "roster");
     const cls = "mds-scene" + (tight ? " mds-tight" : "");
-    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road" && s.t !== "vision" && s.t !== "chain" && s.t !== "bridge" && s.t !== "nums" && s.t !== "verses" && !LIFE.has(s.t);
+    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road" && s.t !== "vision" && s.t !== "tide" && s.t !== "bridge" && s.t !== "nums" && s.t !== "verses" && !LIFE.has(s.t);
     if (s.proofs) afterChapter = false;
     const proofs = s.proofs ? <Proofs key={`${i}p`} items={s.proofs} center={s.t === "quote"} narrow={s.t === "text"} icons={extras.icons} /> : null;
     switch (s.t) {
@@ -738,8 +691,8 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
           {s.sign && <Sign text={s.sign} />}
         </figure></section>);
         break;
-      case "wave": out.push(<Wave key={i} s={s} onOpen={onOpen} />); break;
-      case "chain": out.push(<Chain key={i} s={s} />); break;
+      case "wave": out.push(<Wave key={i} s={s} />); break;
+      case "tide": out.push(<Ocean key={i} s={s} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break;
       case "prophecy": out.push(<Prophecy key={i} s={s} />); break;
       case "clip": out.push(<section key={i} className="mds-scene"><Clip s={s} /></section>); break;
       case "road": out.push(<section key={i} className="mds-scene" data-ch={typo("Врадж и Маяпур")}><Road s={s} /></section>); break;

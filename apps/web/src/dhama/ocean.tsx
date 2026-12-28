@@ -1,0 +1,129 @@
+/**
+ * Парампара и волны Гауранга Лилы одной сценой: имена сменяют друг друга над океаном премы, а волны поднимаются из него.
+ *
+ * Слово владельца 28.12.2026: «Этот блок можно сделать креативнее и не таким громоздким, а анимированным и взаимозаменяемым при скролле»
+ * и «не ясно, почему и кто выше кого в этих волнах». Поэтому ачарьи одной волны стоят одной строкой и одним размером, три волны одной
+ * высоты, а беспрецедентная выходит за края экрана и не опускается: она идёт сейчас. Вода и волна сняты заранее с настоящим светом
+ * (сцены: worlds/ocean-*.webp), движение воды и подъём волны считает видеопроцессор. Полный список из «Введения» открывается касанием.
+ */
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Canvas, Pin, calm, progress, type Draw } from "./stage";
+import type { Shade } from "./shade";
+import { hotIn, own, typo } from "./canon";
+import { mind } from "./dasa";
+import { t } from "./lang";
+import { SCRIPTURE_VOICE } from "../ui/voice";
+import calmSea from "./worlds/ocean-calm.webp";
+import waveSea from "./worlds/ocean-wave.webp";
+
+const VERSE = { ...SCRIPTURE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
+type Said = { text: string; key?: string; sign?: string; note?: string; own?: boolean };
+/** len — сколько экранов прокрутки живёт кадр; wave — с этого кадра поднимается волна такой формы, hold — стоит дальше, пусто — вода спокойна. */
+export interface Beat extends Partial<Said> { len: number; roll?: string[]; label?: string; names?: string[]; honor?: string; after?: string; wave?: 0 | 1 | 2 | "swell" | "beyond"; hold?: boolean }
+export interface Tide { t: "tide"; chapter: string; title: string; beats: Beat[]; whole: { title: string; names: string[]; full?: Record<string, string>; marks: Record<string, string>; sign: string } }
+
+const cl = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
+const sm = (x: number) => { const k = cl(x); return k * k * (3 - 2 * k); };
+
+/* ── ход: где начинается каждый кадр и что в этот миг делает вода ── */
+interface Plan { at: number[]; end: number; swells: { from: number; to: number; form: number; high: number }[]; beyond: number }
+const PACE = 0.78;   // экранов прокрутки на единицу длины
+function plan(beats: Beat[]): Plan {
+  const at: number[] = [], swells: Plan["swells"] = []; let u = 0, beyond = 1e9;
+  beats.forEach((b, i) => {
+    at.push(u); if (b.wave === "beyond") beyond = u; else if (b.wave !== undefined) { let to = u + b.len * PACE; for (let j = i + 1; j < beats.length && beats[j].hold; j++) to += beats[j].len * PACE; swells.push({ from: u, to, form: b.wave === "swell" ? 0 : b.wave, high: b.wave === "swell" ? 0.34 : 1 }); }
+    u += b.len * PACE;
+  });
+  return { at, end: u, swells, beyond };
+}
+const sea = (P: Plan, p: number) => {
+  const u = p * P.end; let k = 0, form = 0; for (const s of P.swells) { const v = s.high * sm((u - s.from + 0.18) / 0.5) * (1 - sm((u - s.to + 0.14) / 0.3)); if (v > 0.001 || u >= s.from - 0.18) { if (u < s.to + 0.2) form = s.form; k = Math.max(k, v); } }
+  const far = sm((u - P.beyond + 0.2) / 0.9); return { u, k: Math.max(k, far), form: far > 0 ? 0 : form, far, gold: sm((u - P.beyond) / Math.max(0.5, P.end - P.beyond)) };
+};
+
+/* ── tX — спокойная вода, tY — волна с прозрачным небом. A: середина волны, уровень воды, точек экрана в точке кадра, широкий экран;
+ *  B: подъём, форма, за края, золото; D: размах волны ── */
+const OCEAN = `
+uniform vec4 D;
+vec3 water(vec2 x) { x.x = A.w > .5 ? abs(mod(x.x + 1206., 2412.) - 1206.) : x.x; return texture(tX, x / vec2(1206., 2622.)).rgb; }
+void main() {
+  vec2 q = at(); float s = A.z, k = B.x; vec2 pc = vec2((q.x - S.x * .5) / s + 603., (q.y - A.y) / s + 1890.);
+  float dep = sat((pc.y - 1752.) / 700.); vec2 r = vec2(vn(vec2(pc.x * .011, pc.y * .055 - T * .8)), vn(vec2(pc.x * .009 + 7., pc.y * .07 - T * 1.05))) - .5; vec2 rip = r * dep * vec2(46., 22.) * step(1752., pc.y);
+  vec3 c = water(pc + rip); if (A.w > .5) c = mix(c, water(vec2(pc.x * .93 + 811., pc.y) + rip.yx * vec2(1., .5)), smoothstep(.3, .7, vn(pc * vec2(.0021, .006) + 3.)) * step(1752., pc.y));
+  c *= 1. + r.x * dep * .5;
+  float up = (A.y - q.y) / S.y; vec3 dawn = vec3(1., .66, .3); c += dawn * B.w * (.30 * exp(-abs(up - .06) * 5.) + .10 * exp(-abs(up) * 1.6)) * (up > 0. ? 1. : .35);
+  if (k > .002) {
+    float Z = s * D.x; vec2 w = (q - A.xy) / Z; if (B.y > .5 && B.y < 1.5) w.x = -w.x; float n = w.x / 603.; float hill = 1.;
+    if (B.y > .5 && B.y < 1.5) n += .15 * (1. - n * n); if (B.y > 1.5) { n = n * .9 - .13 * (1. - n * n); hill = 1. - .16 * exp(-pow((n + .28) / .16, 2.)); }
+    float side = B.z > .5 ? 1. : smoothstep(1., .72, abs(n)); w.x = n * 603.;
+    float lift = max(k * hill * (.35 + .65 * side), .02); if (w.y < 0.) w.y /= lift; float top = sat(-w.y / 480.);
+    w += (vec2(vn(w * .021 + vec2(T * .55, 0.)), vn(w * .024 + vec2(5., T * .7))) - .5) * vec2(20., 16.) * (.3 + top);   // вода живёт: гребень дышит, пена бежит
+    vec2 uv = vec2(w.x + 603., w.y + 1890. - 1300.); float e = smoothstep(0., 60., uv.x) * smoothstep(1206., 1130., uv.x) * step(0., uv.y) * smoothstep(1322., 1000., uv.y); if (B.z > .5) e = step(0., uv.y) * smoothstep(1322., 1000., uv.y);
+    e *= mix(1., side, step(0., w.y)) * smoothstep(0., .16, k); vec4 m = texture(tY, uv / vec2(1206., 1322.));
+    c += dawn * B.z * exp(-length((q - vec2(A.x, A.y - 380. * Z)) / S.x) * 3.2) * .26;
+    c = c * (1. - m.a * e) + m.rgb * e * (1. + .16 * B.w);
+  }
+  c *= smoothstep(0., 104., q.y) * smoothstep(S.y, S.y - 90., q.y); c += (h1(gl_FragCoord.xy + fract(T) * 61.) - .5) / 220.; o = vec4(c, 1.);
+}`;
+const bitmap = (src: string): Promise<TexImageSource> => fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(src)))).then((b) => createImageBitmap(b, { premultiplyAlpha: "premultiply" }));
+const place = (w: number, h: number, far: number) => {
+  const wide = w >= 1069; const s = wide ? h / 1250 : Math.min(w / 1206, h / 1900), base = h * (wide ? 0.74 : 0.745) + h * (wide ? 0.13 : 0.1) * far;
+  return { x: w * (wide ? 0.7 - 0.12 * far : 0.5), y: base, s: wide ? s : Math.max(s, w / 1206), wide, big: 1 + (wide ? 0.95 : 0.62) * far };
+};
+const glass = (P: Plan): Shade => ({
+  key: "tide", frag: OCEAN, scale: 2, dense: true, pics: () => [bitmap(calmSea), bitmap(waveSea)],
+  set: (w, h, p, time) => { const v = sea(P, p), a = place(w, h, v.far); return { A: [a.x + Math.sin(time * 0.17) * w * 0.006, a.y + Math.sin(time * 0.5) * 2, a.s, a.wide || a.s * 1206 < w ? 1 : 0], B: [v.k * (1 + 0.012 * Math.sin(time * 0.6)), v.form, v.far, v.gold], D: [a.big, 0, 0, 0] }; },
+});
+/** Простой холст: те же два снимка, когда видеопроцессор сцене не по силам. */
+let pics: HTMLImageElement[] | null = null;
+const flat = (P: Plan): Draw => (g, w, h, p) => {
+  pics ??= [calmSea, waveSea].map((x) => { const i = new Image(); i.src = x; i.onload = () => window.dispatchEvent(new Event("mds-flora")); return i; }); const v = sea(P, p), a = place(w, h, v.far); g.clearRect(0, 0, w, h); const [c, m] = pics; if (!c.complete || !m.complete) return;
+  const W = 1206 * a.s; for (let i = -2; i <= 2; i++) { g.save(); g.translate(w / 2 + i * W, 0); if (i % 2) g.scale(-1, 1); if (Math.abs(i) * W < w / 2 + W / 2) g.drawImage(c, -W / 2, a.y - 1890 * a.s, W + 1, 2622 * a.s); g.restore(); }
+  if (v.k > 0.02) { const z = a.s * a.big; g.save(); g.translate(a.x, a.y); if (v.form === 1) g.scale(-1, 1); g.drawImage(m, 0, 0, 1206, 590, -603 * z, -590 * z * v.k, 1206 * z, 590 * z * v.k); g.restore(); }
+};
+
+export function Ocean({ s, lit, source }: { s: Tide; lit: (x: string, key?: string) => ReactNode; source: (x: string) => ReactNode }) {
+  const P = useMemo(() => plan(s.beats), [s]), shade = useMemo(() => glass(P), [P]), draw = useMemo(() => flat(P), [P]); const box = useRef<HTMLDivElement>(null); const [whole, setWhole] = useState(false);
+  useEffect(() => {
+    const el = box.current, pin = el?.closest("[data-p]"); if (!el || !pin || calm()) return; const beats = [...el.children] as HTMLElement[], rolls = beats.map((b) => [...b.querySelectorAll<HTMLElement>("[data-roll]")]); let raf = 0, seen = false, was = -1;
+    const tick = () => {
+      raf = 0; if (!seen) return; raf = requestAnimationFrame(tick); const p = progress.get(pin) ?? 0; if (p === was) return; was = p; const u = p * P.end; let i = 0; while (i < P.at.length - 1 && u >= P.at[i + 1]) i++;
+      beats.forEach((b, j) => b.classList.toggle("on", j === i)); const list = rolls[i]; if (!list.length) return; const n = list.length, len = (P.at[i + 1] ?? P.end) - P.at[i], x = cl((u - P.at[i] - 0.06) / Math.max(0.01, len - 0.12)) * (n - 1), near = Math.round(x), y = near + Math.sign(x - near) * Math.pow(Math.abs(x - near) * 2, 2.4) / 2;   // имя задерживается в середине и быстро уступает место следующему
+      list.forEach((e, j) => { const d = j - y, f = Math.abs(d); if (f > 2.2) { if (e.style.visibility !== "hidden") e.style.visibility = "hidden"; return; } e.style.visibility = "visible"; e.style.opacity = f < 0.5 ? "1" : Math.max(0, 0.62 - 0.5 * (f - 0.5)).toFixed(3); e.style.transform = `translate3d(0,${(d * (f < 1 ? 74 : 74 - 14 * (f - 1))).toFixed(1)}px,0) scale(${(1 - 0.42 * Math.min(1, f)).toFixed(3)})`; });
+    };
+    const eye = new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; if (seen && !raf) { was = -1; raf = requestAnimationFrame(tick); } }, { root: el.closest(".mds"), rootMargin: "12% 0px" }); eye.observe(pin);
+    return () => { eye.disconnect(); cancelAnimationFrame(raf); };
+  }, [P]);
+  return (
+    <Pin len={1 + P.end} className="mds-tide" label={typo(s.title)} chapter={typo(s.chapter)}>
+      <Canvas draw={draw} shade={shade} className="mds-canvas-full" />
+      <div className="mds-tide-say" ref={box}>
+        {s.beats.map((b, i) => (
+          <div key={i} className={"beat" + (i === 0 ? " on" : "") + (b.roll ? " roll" : "")}>
+            {i === 0 && <h2>{typo(s.title)}</h2>}
+            {b.label && <span className="mds-gold">{typo(b.label)}</span>}
+            {b.honor && <small>{typo(b.honor)}</small>}
+            {b.roll && <ol>{b.roll.map((x, j) => <li key={j} data-roll>{typo(x)}</li>)}</ol>}
+            {b.names && <ul className={b.names.length > 4 ? "many" : b.names.length > 1 ? "few" : undefined}>{b.names.map((x, j) => <li key={j}>{typo(x)}</li>)}</ul>}
+            {b.after && <small>{typo(b.after)}</small>}
+            {b.text && (b.own ? <p>{mind(own(b.text))}</p> : <figure><blockquote style={VERSE}>{lit(typo(b.text), hotIn(typo(b.text), b.key))}</blockquote>{b.sign && source(b.sign)}{b.note && <small>{typo(own(b.note))}</small>}</figure>)}
+          </div>
+        ))}
+      </div>
+      <button type="button" className="mds-tide-all" onClick={() => setWhole(true)}>{t("Вся парампара")}</button>
+      {whole && <Whole s={s.whole} source={source} onClose={() => setWhole(false)} />}
+    </Pin>
+  );
+}
+
+/** Полный список из «Введения», тридцать два звена: листок поверх сцены. */
+function Whole({ s, source, onClose }: { s: Tide["whole"]; source: (x: string) => ReactNode; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null); useEffect(() => { const d = ref.current; if (d && !d.open) d.showModal(); return () => d?.close(); }, []);
+  return (
+    <dialog ref={ref} className="mds-sheet" aria-label={typo(s.title)} onClose={onClose} onClick={(e: { target: unknown }) => { if (e.target === ref.current) ref.current?.close(); }}>
+      <div><header><h2>{typo(s.title)}</h2><button type="button" aria-label={t("Закрыть")} onClick={() => ref.current?.close()}><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button></header>
+        <ol>{s.names.map((x, k) => { const m = x.match(/^(.+?) (\(.+\))$/); return <li key={k}><i>{k + 1}</i><div>{s.marks[k] && <small className="mds-gold">{typo(s.marks[k])}</small>}<b>{typo(m ? m[1] : x)}</b>{m && <span>{typo(m[2])}</span>}{s.full?.[k] && <span>{typo(s.full[k])}</span>}</div></li>; })}</ol>
+        {source(s.sign)}</div>
+    </dialog>
+  );
+}

@@ -27,7 +27,7 @@ export type Life =
    *  снимок, имя, обстоятельство и день со ссылкой на запись. Одно слово стоит на самой крупной ступени, фраза — на ступень ниже. */
   | { t: "saying"; text: string; who: string; about: string; date: string; link: string; photo?: Shot }
   /** Тихая глава истории: слово и рядом стих или снимок, помногу воздуха. */
-  | { t: "tale"; chapter?: string; rows: { text: string; note?: string; lead?: boolean; quote?: Said; quotes?: Said[]; photo?: Shot; link?: string; more?: string }[] }
+  | { t: "tale"; chapter?: string; rows: { text: string; note?: string; lead?: boolean; quote?: Said; quotes?: Said[]; photo?: Shot; wide?: Shot & { credit: string }; link?: string; more?: string }[] }
   /** Снимок и мысли со стихами рядом. */
   | { t: "aside"; photos: Shot[]; steps: (Said & { photo: number })[]; kin?: (Said & { from: string; name: string; photo?: Shot })[] }   // kin — кем был спутник и кем пришёл
   /** Одна мысль во весь экран: снимок хроники от края до края или рядом, мысль, главные слова крупно, продолжение и стихи. */
@@ -140,7 +140,8 @@ export function LifeScene({ s, k }: { s: Life; k: Kit }) {
     case "tale": return (
       <section className="mds-scene is-tale" data-ch={s.chapter && typo(s.chapter)}><div className="mds-tale">
         {s.rows.map((x, i) => (
-          <div key={i} className={"mds-tale-row mds-reveal" + (x.lead ? " lead" : "") + (x.photo ? " pic" : "")}>
+          <div key={i} className={"mds-tale-row mds-reveal" + (x.lead ? " lead" : "") + (x.photo ? " pic" : "") + (x.wide ? " shot" : "")}>
+            {x.wide && <figure className="mds-tale-wide"><Photo x={x.wide} /><figcaption>{typo(x.wide.credit)}</figcaption></figure>}
             {x.photo && <Photo x={x.photo} />}
             <div><p>{mind(own(x.text))}</p>{x.note && <small className="mds-aside-note">{typo(own(x.note))}</small>}{x.link && <a className="mds-tale-more" href={x.link} target="_blank" rel="noopener">{typo(x.more ?? "")}<i aria-hidden /></a>}</div>
             {x.quote && <figure><Quote x={x.quote} k={k} /></figure>}

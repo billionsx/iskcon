@@ -28,7 +28,7 @@ float stars(vec2 q, float n) { vec2 g = q / n, i = floor(g), f = fract(g) - .5; 
 void fin(vec3 c) { c = max(c, 0.) * .7; float l = dot(c, vec3(.3, .59, .11)); c = max(mix(vec3(l), c, 1.24), 0.); c = c * (2.51 * c + .03) / (c * (2.43 * c + .59) + .14); c = pow(clamp(c, 0., 1.), vec3(.4545)); c += (h1(gl_FragCoord.xy + fract(T) * 61.) - .5) / 200.; o = vec4(c * step(.0042, max(c.r, max(c.g, c.b))), 1.); }
 `;
 
-/* ── Земля. A — середина, радиус и сила края; B — долгота и широта к зрителю, ход света, вид: 0 — имя по городам, 1 — дхарма, 2 — просто Земля ── */
+/* ── Земля. A — середина, радиус и сила края; B — долгота и широта к зрителю, ход света, вид: 0 — имя по городам, 1 — дхарма, 2 — Земля и четырнадцать кругосветных путей (ход света — сколько пройдено) ── */
 const EARTH = `
 vec3 spin(vec3 v) { float c = cos(B.x), s = sin(B.x), d = cos(B.y), e = sin(B.y); float y = v.y * d + v.z * e, z = v.z * d - v.y * e; return vec3(z * c - v.x * s, y, z * s + v.x * c); }
 vec3 view(vec3 w) { float c = cos(B.x), s = sin(B.x), d = cos(B.y), e = sin(B.y); float z = w.x * c + w.z * s; return vec3(w.z * c - w.x * s, w.y * d - z * e, w.y * e + z * d); }
@@ -66,9 +66,17 @@ void main() {
       k += body * (vec3(.3, .5, 1.5) * o1 * (1. - o2) + vec3(1.6, 1., .36) * o2) * .5; k += z * (vec3(.42, .62, 1.) * o1 * (1. - o2) * 1.7 + vec3(1., .72, .28) * o2 * 2.3);
       k += vec3(.3, .5, 1.) * exp(-pow((f1 - g1) / .04, 2.)) * .12 * step(.01, g1) * step(g1, 2.9) + vec3(1., .7, .28) * exp(-pow((f2 - g2) / .045, 2.)) * .16 * step(.01, g2);
     }
+    if (B.w > 1.5) k *= .72;
     float rim = pow(1. - n.z, 3.2); k += air * rim * ((name ? .34 : .16) + .95 * smoothstep(-.5, .7, dot(n, L))) * A.w; c = mix(k, c, smoothstep(1. - px, 1. + px, r));
   }
   if (r > 1.) { float z = (r - 1.) * (A.z > S.x * .7 ? 20. : 12.); float s = (name ? .4 : .22) + .9 * smoothstep(-.6, .8, dot(vec3(d / r, 0), L)); c += air * (exp(-z * 1.7) * .55 + exp(-z * .5) * .1) * s * A.w; }
+  if (B.w > 1.5) for (int i = 0; i < 14; i++) {   // путь за путём вокруг земного шара: золотая линия над поверхностью, дальняя сторона видна только за краем
+    float f = float(i), go = sat(B.z - f); if (go <= 0.) break; float inc = mix(.14, .98, fract(f * 5. / 14. + .3)), az = f * 2.39996 + .9; vec3 N = vec3(sin(inc) * cos(az), cos(inc), sin(inc) * sin(az)), M = view(N), U = normalize(cross(N, vec3(.31, .12, .94))), V = cross(N, U);
+    float R2 = 1.05 + .011 * mod(f, 5.); R2 *= R2; if (r * r >= R2) continue;
+    for (int s = 0; s < 2; s++) { if (s == 1 && r < 1.) break; vec3 Q = vec3(d, sqrt(R2 - r * r) * (s == 0 ? 1. : -1.)); float D = dot(Q, M); vec2 slope = M.xy - M.z * d / (sign(Q.z) * max(abs(Q.z), .06)); float e = abs(D) / max(length(slope), .05) * A.z; if (e > 26.) continue;
+      vec3 G = spin(Q); float way = atan(dot(G, V), dot(G, U)) / TAU + .5; if (way > go) continue; float tip = go < 1. ? exp(-(go - way) * 14.) : 0.;
+      c += vec3(1., .76, .36) * (exp(-e * e * .85) * (1.05 + 2.6 * tip) + exp(-e * .3) * (.1 + .5 * tip)) * (s == 0 ? 1. : .34); }
+  }
   if (B.w > .5 && B.w < 1.5) {   // свет уходит за край Земли: сперва синий, потом золотой
     vec2 s1 = A.xy + vec2(-.3, -.954) * A.z, s2 = A.xy + vec2(.3, -.954) * A.z; float k1 = P / .44, k2 = (P - .5) / .44;
     vec2 p1 = mix(vec2(s1.x, S.y * .1), s1 + vec2(0, A.z * .05), sm(k1 / .36)), p2 = mix(vec2(s2.x, S.y * .1), s2 + vec2(0, A.z * .05), sm(k2 / .36)); float hide = smoothstep(1. - px, 1. + px, r);
@@ -97,13 +105,17 @@ void main() {
 
 
 
+/** Четырнадцать раз вокруг земного шара: первый круг идёт под первыми двумя мыслями, остальные — под третьей. Число в словах сцены идёт вместе с ними. */
+export const ROUNDS = 14; let told = -1;
+export const rounds = (p: number): number => { const n = p < 0.56 ? cl(p / 0.5) : 1 + (ROUNDS - 1) * cl((p - 0.56) / 0.32); const k = Math.max(1, Math.floor(n + 0.001)); if (k !== told) { told = k; document.querySelectorAll("[data-rounds]").forEach((x) => { x.textContent = x.getAttribute("data-rounds")!.split("|")[k === 1 ? 0 : k < 5 ? 1 : 2].replace("#", String(k)); }); } return n; };
 export type Params = { A: number[]; B?: number[]; D?: number[] };
 /** pics — свои картинки сцены (tX, tY, tZ): они приходят вместе с ней; dense — точность холста не уменьшается: на нём фотография. */
 export interface Shade { key: string; frag: string; tex?: boolean; scale: number; over?: boolean; dense?: boolean; pics?: () => Promise<TexImageSource>[]; set: (w: number, h: number, p: number, t: number, y?: number, room?: number) => Params }
 
-export const SHADES: Record<"globe" | "dharma" | "hidden" | "name" | "voyage", Shade> = {
+export const SHADES: Record<"orbit" | "globe" | "dharma" | "hidden" | "name" | "voyage", Shade> = {
   ...WATERS,
   globe: { key: "earth", frag: EARTH, tex: true, scale: 2, over: true, set: (w, h, p, t, y = 0, room = h) => { const turn = sm((p - 0.06) / 0.86) * TAU; return { A: [w / 2, y + room / 2, Math.min(w, room) * 0.455, 1], B: [88.39 * DEG - turn + Math.sin(t * 0.25) * 0.03, 20 * DEG, Math.min(Math.PI + 0.3, 0.05 + 0.3 * sm(p / 0.14) + turn * 1.5), 0] }; } },
+  orbit: { key: "earth", frag: EARTH, tex: true, scale: 2, set: (w, h, p, t) => { const wide = w >= 735; return { A: [w * (wide ? 0.735 : 0.5), h * (wide ? 0.52 : 0.325), wide ? Math.min(w * 0.225, h * 0.39) : Math.min(w * 0.425, h * 0.26), 1], B: [(82 - 300 * (1 - p)) * DEG + t * 0.012, 16 * DEG, rounds(p), 2] }; } },
   dharma: { key: "earth", frag: EARTH, tex: true, scale: 1.5, set: (w, h, p, t) => { const wide = w >= 735, R = wide ? w * 0.78 : w * 1.02; const run = (k: number) => cl((k - 0.3) / 0.62) * 1.9; const one = run(cl(p / 0.44)), two = run(cl((p - 0.5) / 0.44)); return { A: [w / 2, h * (wide ? 0.34 : 0.33) + R, R, 1], B: [80 * DEG + t * 0.006, (wide ? -24 : -8) * DEG, two > 0 ? 4 + two : one, 1] }; } },
   hidden: { key: "crown", frag: CROWN, scale: 1.5, set: (w, h, p) => { const hem = cl(p / 0.3); return { A: [w / 2, h * (w >= 735 ? 0.4 : 0.36), Math.min(w * 0.2, h * 0.14), sm((p - 0.24) / 0.46)], B: [cl(hem / 0.4), cl((hem - 0.4) / 0.6), sm((p - 0.66) / 0.14), 0] }; } },
 };
