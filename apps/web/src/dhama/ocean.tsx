@@ -15,6 +15,7 @@ import { t } from "./lang";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 import calmSea from "./worlds/ocean-calm.webp";
 import waveSea from "./worlds/ocean-wave.webp";
+import greatSea from "./worlds/ocean-great.webp";
 
 const VERSE = { ...SCRIPTURE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
 type Said = { text: string; key?: string; sign?: string; note?: string; own?: boolean };
@@ -52,6 +53,11 @@ void main() {
   vec3 c = water(pc + rip); if (A.w > .5) c = mix(c, water(vec2(pc.x * .93 + 811., pc.y) + rip.yx * vec2(1., .5)), smoothstep(.3, .7, vn(pc * vec2(.0021, .006) + 3.)) * step(1752., pc.y));
   c *= 1. + r.x * dep * .5;
   float up = (A.y - q.y) / S.y; vec3 dawn = vec3(1., .66, .3); c += dawn * B.w * (.42 * exp(-abs(up - .06) * 4.4) + .10 * exp(-abs(up) * 1.6)) * (up > 0. ? 1. : .35);
+  if (D.y > .5 && B.z > .002) {   // Мак: беспрецедентная волна во всю ширину экрана встаёт из воды
+    float f = B.z, z = max(S.x / 2560., S.y / 1440.) * (1.04 + .05 * B.w), yb = S.y * mix(.76, .83, f), up2 = q.y < yb ? mix(.05, 1., f) : 1.; vec2 u = vec2((q.x - S.x) / (2560. * z) + 1., .66 + (q.y - yb) / (1440. * z) / up2); float high = sat((.66 - u.y) * 3.), low = sat((u.y - .66) * 3.);
+    u += (vec2(vn(u * 16. + vec2(T * .5, 0.)), vn(u * 18. + vec2(5., T * .65))) - .5) * vec2(.011, .009) * high * step(.1, u.y) + (vec2(vn(vec2(u.x * 14., u.y * 60. - T * .8)), vn(vec2(u.x * 11. + 7., u.y * 80. - T))) - .5) * vec2(.022, .012) * low;
+    vec3 g = texture(tZ, clamp(u, vec2(.002), vec2(.998))).rgb; g *= 1. + .16 * B.w; g += dawn * B.w * .16 * exp(-length((q - vec2(S.x * .62, S.y * .4)) / S.x) * 3.); g *= mix(.62, 1., smoothstep(.02, .56, q.x / S.x + max(0., q.y / S.y - .42))); c = mix(c, g, smoothstep(0., .4, f)); k = D.y > .5 ? k * (1. - smoothstep(0., .4, f)) : k;
+  }
   if (k > .002) {
     float Z = s * D.x; vec2 w = (q - A.xy) / Z; if (B.y > .5 && B.y < 1.5) w.x = -w.x; float n = w.x / 603.; float hill = 1.;
     if (B.y > .5 && B.y < 1.5) n += .15 * (1. - n * n); if (B.y > 1.5) { n = n * .9 - .13 * (1. - n * n); hill = 1. - .16 * exp(-pow((n + .28) / .16, 2.)); }
@@ -71,8 +77,8 @@ const place = (w: number, h: number, far: number) => {
   return { x: w * (wide ? 0.7 + 0.11 * far : 0.5), y: base, s: wide ? s : Math.max(s, w / 1206), wide, big: 1 + (wide ? 0.56 : 0.62) * far };
 };
 const glass = (P: Plan): Shade => ({
-  key: "tide", frag: OCEAN, scale: 2, dense: true, pics: () => [bitmap(calmSea), bitmap(waveSea)],
-  set: (w, h, p, time) => { const v = sea(P, p), a = place(w, h, v.far); a.big += (a.wide ? 0.14 : 0.34) * v.far * v.gold; return { A: [a.x + Math.sin(time * 0.17) * w * 0.006, a.y + Math.sin(time * 0.5) * 2, a.s, a.wide || a.s * 1206 < w ? 1 : 0], B: [v.k * (1 + 0.012 * Math.sin(time * 0.6)), v.form, v.far, v.gold], D: [a.big, 0, 0, 0] }; },
+  get key() { return window.innerWidth >= 1069 ? "tide-d" : "tide"; }, frag: OCEAN, scale: 2, dense: true, pics: () => (window.innerWidth >= 1069 ? [calmSea, waveSea, greatSea] : [calmSea, waveSea]).map(bitmap),
+  set: (w, h, p, time) => { const v = sea(P, p), a = place(w, h, v.far); a.big += (a.wide ? 0.14 : 0.34) * v.far * v.gold; return { A: [a.x + Math.sin(time * 0.17) * w * 0.006, a.y + Math.sin(time * 0.5) * 2, a.s, a.wide || a.s * 1206 < w ? 1 : 0], B: [v.k * (1 + 0.012 * Math.sin(time * 0.6)), v.form, v.far, v.gold], D: [a.big, a.wide ? 1 : 0, 0, 0] }; },
 });
 /* ── два океана: одна вода, два света над ней, синий и золотой; с прокруткой они сходятся, и вода становится одной.
  *  A: уровень горизонта, точек экрана в точке кадра, где два света; B: сближение, где кончается рисунок ── */
