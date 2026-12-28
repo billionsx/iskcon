@@ -21,7 +21,7 @@ if (mode === "report") {
 const { webkit, chromium } = await import("playwright"); const sharp = (await import("sharp")).default;
 const [url, w, h, lang, P1 = "", P2 = ""] = A, W = +w, H = +h, phone = W < 735, GAP = +(process.env.GAP || (phone ? 112 : W < 1069 ? 120 : 144)), SETTLE = +(process.env.SETTLE || 550), DPR = +(process.env.DPR || 2), T0 = Date.now();
 fs.mkdirSync("out", { recursive: true }); const b = await (process.env.ENGINE === "chromium" ? chromium : webkit).launch();
-const c = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: DPR, isMobile: W < 1200, hasTouch: W < 1200 }); let p, down = false;
+const c = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: DPR, isMobile: W < 1200, hasTouch: W < 1200, reducedMotion: P1.startsWith("calm:") ? "reduce" : "no-preference" }); let p, down = false;
 
 // ── что мерка умеет внутри страницы
 const LIB = () => {
@@ -71,7 +71,7 @@ if (mode === "shots" && P1.startsWith("film:")) {
   console.log("ИТОГ кадров", N, Math.round((Date.now() - T0) / 1000), "с"); await b.close(); process.exit(0);
 }
 if (mode === "shots") {
-  const M = await map(), want = (P1 || "all").split(",").filter(Boolean), list = []; fs.mkdirSync("out/shots", { recursive: true });
+  const M = await map(), want = (P1.replace(/^calm:/, "") || "all").split(",").filter(Boolean), list = []; fs.mkdirSync("out/shots", { recursive: true });
   if (want[0] === "all") { for (let y = 0; y < M.tall - H; y += Math.round(H * +(process.env.STEP || 0.9))) list.push([y, (M.pins.find((x) => y + H / 2 >= x.a && y + H / 2 < x.z) ?? M.tops.find((x) => y + H / 2 >= x.a && y + H / 2 < x.z))?.scene ?? ""]); const k = +(P2.split("/")[0] || 0), n = +(P2.split("/")[1] || 1); list.splice(0, list.length, ...list.map((x, i) => [...x, i]).filter((_, i) => i >= (list.length * k) / n && i < (list.length * (k + 1)) / n)); }
   else for (const s of want) { const hit = await p.evaluate((s) => { const el = document.querySelector(".mds"), t = el.scrollTop; return [...el.querySelectorAll("." + s.replace(/^\./, ""))].filter((n) => !n.closest(".mds-menu")).map((n) => { const q = n.matches(".mds-pin") ? n : n.querySelector(".mds-pin") ?? n.closest(".mds-pin") ?? n, r = q.getBoundingClientRect(); return { pin: q.matches(".mds-pin"), n: +(q.dataset.steps ?? 1), a: r.top + t, z: r.bottom + t }; }); }, s); if (!hit.length) console.log("нет такой сцены", s);
     for (const x of hit) { const hold = x.z - x.a - H; if (x.pin && hold > 0) { const n = Math.min(24, Math.max(3, x.n)); list.push([x.a - H * 0.5, s + "-въезд"]); for (let k = 0; k < n; k++) list.push([x.a + (hold * (k + 0.72)) / (n + 0.8), s + "-" + k]); list.push([x.z - H * 0.5, s + "-выезд"]); } else for (let y = x.a - H * 0.35; y < x.z - H * 0.3; y += H * +(process.env.STEP || 0.8)) list.push([y, s]); } }
