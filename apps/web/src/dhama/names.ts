@@ -70,7 +70,7 @@ vec3 cord(vec2 q, vec2 c, float U, float u, int ch, float open, float halfw, flo
     sum += hit * mix(1. - .72 * t, .5 * (1. - e * e * abs(e)), open); name += hit; k += dk; y += dy; t += g1;
     r1 = vec2(r1.x * t1.y + r1.y * t1.x, r1.y * t1.y - r1.x * t1.x); r2 = vec2(r2.x * t2.y + r2.y * t2.x, r2.y * t2.y - r2.x * t2.x);
   }
-  float span = tall * .5 + a * .25 * lean, off = abs(q.y - c.y - mid * .8) / (span + 16.), glow = .10 * exp(-off * off * 1.1) / (1. + span / 14.);
+  float span = tall * .5 + a * .25 * lean, off = abs(q.y - c.y - mid * .8) / (span + 16.), glow = .10 * mix(1., .12, open) * exp(-off * off * 1.1) / (1. + span / 14.);
   return vec3(sum * mix(1., .42, open * exp(-side * 30.)) * (1. - ink), ink * (.16 + name * 1.05), glow + max(exp(-d / u * 7.) - .046, 0.) * .20 * smoothstep(.45, 1., open));
 }
 `;
