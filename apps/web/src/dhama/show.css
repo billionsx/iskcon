@@ -925,7 +925,7 @@
 .mds-books { max-width: var(--column); margin: 0 auto; } .mds-shelf { display: flex; justify-content: center; gap: clamp(12px, 3.4vw, 52px); perspective: 1600px; }
 .mds-shelf figure { flex: 0 1 266px; min-width: 0; margin: 0; } .mds-shelf img { display: block; width: 100%; height: auto; border-radius: 3px 8px 8px 3px; transform: rotateY(calc((var(--i) - 1) * -9deg)); }
 .mds-shelf figcaption { margin-top: 22px; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); text-align: center; color: var(--mds-ink-2); text-wrap: balance; }
-.mds-books-say { max-width: 860px; margin: clamp(48px, 7vw, 96px) auto 0; } .mds-books-say blockquote { margin: 0; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--mds-ink); text-wrap: pretty; }
+.mds-books-say { margin: clamp(48px, 7vw, 96px) 0 0; max-width: 860px; } .mds-books-say blockquote { margin: 0; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--mds-ink); text-wrap: pretty; }
 .mds-facts { display: grid; gap: 34px; margin: clamp(48px, 7vw, 92px) auto 0; max-width: var(--column); } .mds-facts dt { font-family: var(--font-display); font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); font-weight: 600; white-space: nowrap; } .mds-facts dd { margin: 8px 0 0; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--mds-ink); text-wrap: balance; } .mds-facts small { display: block; margin-top: 8px; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--mds-ink-2); }
 @media (min-width: 735px) { .mds-facts { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px; } }
 
