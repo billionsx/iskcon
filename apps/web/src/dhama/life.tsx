@@ -9,6 +9,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { hotIn, own, typo } from "./canon";
 import { say } from "./dasa";
+import { t } from "./lang";
 import { Loop, Pin, step } from "./stage";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 
@@ -37,6 +38,8 @@ export type Life =
   | { t: "reason"; steps: { text: string; quotes: Said[] }[] }
   /** Кому и где Гауранга Махапрабху сказал о Своём приходе: место, кому, слова. */
   | { t: "heard"; say: Said; photo: Shot; rows: (Said & { name: string; eyebrow: string })[] }
+  /** Дела учеников Шрилы Прабхупады: сменяют друг друга на месте, снимок от края до края (слово владельца 28.12.2026: «Здесь нужно добавить, что они делали»). */
+  | { t: "deeds"; items: { name: string; text: string; place: string; by: string; href: string; photo: Shot }[]; end: string; rest: string }
   | { t: "forms"; say: Said; items: (Said & { name: string; photo: Shot })[] }
   | { t: "aims"; title: string; items: string[]; hot: number; note: string; sign: string }
   | { t: "summit"; paras: string[]; quote: Said; thanks: string[]; sign: string };
@@ -188,6 +191,15 @@ export function LifeScene({ s, k }: { s: Life; k: Kit }) {
         <ol data-free>{s.rows.map((x, i) => <li key={i} className="mds-reveal"><div><small>{typo(x.eyebrow)}</small><h3>{typo(x.name)}</h3></div><figure><Quote x={x} k={k} />{x.note && <p className="mds-aside-note">{typo(own(x.note))}</p>}</figure></li>)}</ol>
       </div></section>
     );
+    case "deeds": return (
+      <Pin len={1.2 + s.items.length * 0.95} steps={s.items.length + 1} className="mds-deeds" chapter={t("Дела учеников Шрилы Прабхупады")}>
+        <div className="mds-deeds-pic" aria-hidden>{s.items.map((x, i) => <div key={i} data-step={i} className={i ? undefined : "on"}><img src={x.photo.src} alt="" width={x.photo.ar[0]} height={x.photo.ar[1]} style={{ objectPosition: x.photo.at }} {...lazy} /></div>)}</div>
+        <div className="mds-steps">
+          {s.items.map((x, i) => <div key={i} {...step(i)}><h2>{typo(x.name)}</h2><p>{typo(x.text)}</p><small>{typo(x.place)}<br /><a href={x.href} target="_blank" rel="noopener license">{typo(x.by)}</a></small></div>)}
+          <div {...step(s.items.length)} className={step(s.items.length).className + " end"}><h2>{typo(own(s.end))}</h2><p>{typo(own(s.rest))}</p></div>
+        </div>
+      </Pin>
+    );
     case "forms": return (
       <section className="mds-scene"><div className="mds-forms">
         <figure className="mds-forms-say mds-reveal"><Quote x={s.say} k={k} big /></figure>
@@ -210,5 +222,5 @@ export function LifeScene({ s, k }: { s: Life; k: Kit }) {
     );
   }
 }
-export const LIFE = new Set<string>(["story", "dates", "books", "twoways", "dance", "world", "voices", "saying", "tale", "aside", "heard", "forms", "aims", "summit", "full", "signs", "reason"]);
+export const LIFE = new Set<string>(["story", "dates", "books", "twoways", "dance", "world", "voices", "saying", "tale", "aside", "heard", "deeds", "forms", "aims", "summit", "full", "signs", "reason"]);
 
