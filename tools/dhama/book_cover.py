@@ -10,7 +10,7 @@ async def main(post, name):
     from tg_archive import build_client, load_dotenv_if_present
     import visits_media as vm
     from PIL import Image
-    load_dotenv_if_present(); c = build_client(); await c.start(); m = await c.get_messages("anudasa", ids=int(post)); f = Path(await c.download_media(m, file="/tmp/book/")); await c.disconnect()
+    load_dotenv_if_present(); c = build_client(); await c.start(); m = await c.get_messages("anudasa", ids=int(post)); f = Path(await c.download_media(m, file="/tmp/book/book.pdf")); await c.disconnect()
     print(f.name, f.stat().st_size // 1024, "КБ"); out = Path("/tmp/cut"); out.mkdir(exist_ok=True)
     if f.suffix.lower() == ".pdf": subprocess.run(["pdftoppm", "-r", "150", "-f", "1", "-l", "3", "-png", str(f), str(out / "page")], check=True)
     pages = sorted(out.glob("page*.png")); im = Image.open(pages[0]).convert("RGB"); print("страница", im.size); im.thumbnail((1100, 1500)); b = io.BytesIO(); im.save(b, "WEBP", quality=88, method=6)
