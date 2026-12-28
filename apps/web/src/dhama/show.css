@@ -925,3 +925,7 @@
 /* острова Навадвипы: место мелко, к кому Он пришёл — крупно */
 .mds-vision.is-isles .mds-eyebrow { margin: 0 0 8px; } .mds-vision.is-isles h3 { font-size: clamp(27px, 7.4vw, 50px); }
 @media (min-width: 760px) { .mds-vision.is-isles .mds-canvas-full { left: 46vw; width: 54vw; } .mds-vision.is-isles figure { width: 46vw; } .mds-vision.is-isles .mds-vision-note { margin: 16px 0 0; } }
+/* шапка над светлым снимком: мягкая тень сверху, слова читаются, пока подложка не включилась */
+.mds-nav-bar::after { content: ""; position: absolute; inset: 0 0 -52px; z-index: -2; pointer-events: none; background: linear-gradient(rgba(0, 0, 0, 0.86), rgba(0, 0, 0, 0.66) 46%, rgba(0, 0, 0, 0.26) 76%, rgba(0, 0, 0, 0)); transition: opacity 0.3s var(--mds-ease); }
+.mds-nav:is([data-lit], [data-away], .open) .mds-nav-bar::after { opacity: 0; }
+@media (min-width: 1100px) { .mds-nav:not([data-lit]) .mds-parts button { color: rgba(245, 245, 247, 0.94); } }

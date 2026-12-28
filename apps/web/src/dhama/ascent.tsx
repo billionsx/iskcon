@@ -4,7 +4,7 @@
  * Слова владельца 28.12.2026: «Визуализация очень низкого качества, это не Apple», «При визуализации планетных систем нужно
  * отображать там, кто там обитает. И путь идёт маха-мантрой». Миры посчитаны заранее как настоящие шары под одним светом
  * (tools/dhama/worlds.py) и лежат картинками с запасом точек. Дорога — сама мантра: её слова идут витком вокруг каждого мира
- * и загораются по порядку, пока душа поднимается. Нижняя строка — «Харе Кришна…», верхняя — «Харе Рама…». Кто живёт
+ * и загораются по порядку, пока душа поднимается. Мантра читается сверху вниз: верхняя дуга — «Харе Кришна…», нижняя — «Харе Рама…». Кто живёт
  * на каждой планете, говорят слова рядом (visions.tsx); личностей холст не рисует.
  */
 import { easel } from "./gauge";
@@ -34,7 +34,7 @@ export const halo = (g: G, x: number, y: number, r: number, c: string, a: number
 const seeded = (s: number) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
 const STARS = (() => { const r = seeded(108); return Array.from({ length: 260 }, () => ({ x: r(), y: r(), d: 0.15 + r() * r() * 0.85, b: r(), c: r() })); })();
 const FAR = (() => { const r = seeded(29); return Array.from({ length: 15 }, () => ({ x: r(), y: r(), d: 0.25 + r() * 0.75, k: (r() * 4) | 0 })); })();
-/** Половины мантры: нижний виток и верхний. */
+/** Половины мантры: верхняя дуга, потом нижняя. */
 const ROAD = ["Харе Кришна Харе Кришна Кришна Кришна Харе Харе", "Харе Рама Харе Рама Рама Рама Харе Харе"];
 const EDGE = 1.08;   // до какого угла виток виден спереди: дуга пологая, слова на ней не ломаются
 /** Строка витка: буквы на своих местах и слова целиком — слово загорается и гаснет только всё сразу. */
@@ -70,10 +70,11 @@ export const drawJourney: Draw = (g, w, h, p, t) => {
   /* где сейчас душа: виток спереди внизу, за миром, виток спереди вверху, переход к следующему миру */
   const n = Math.min(LAST, Math.max(0, Math.floor(j + 0.12))), f = j - n; const v1 = clamp((f - 0.08) / 0.32), v2 = clamp((f - 0.48) / 0.34);
   const low = (k: number) => Yk(k) + down, high = (k: number) => Yk(k) - up; 
-  const front = (u: number, v: number): [number, number, number] => { const i = Math.min(many - 1, Math.floor(v * many)), e = v * many - i, row = R.rows[u][i], s = row.from + e * row.len; let m = 1; while (m < 160 && R.tab[m] < s) m++; const c = (s - R.tab[m - 1]) / Math.max(1e-3, R.tab[m] - R.tab[m - 1]), q = -EDGE + (2 * EDGE * (m - 1 + c)) / 160; return [cx + A * Math.sin(q), (u ? high(n) : low(n)) + B * Math.cos(q) - (lift * (q + EDGE)) / (2 * EDGE), Math.min(1, e * 9, (1 - e) * 9)]; };
+  const front = (u: number, v: number): [number, number, number] => { const i = Math.min(many - 1, Math.floor(v * many)), e = v * many - i, row = R.rows[u][i], s = row.from + e * row.len; let m = 1; while (m < 160 && R.tab[m] < s) m++; const c = (s - R.tab[m - 1]) / Math.max(1e-3, R.tab[m] - R.tab[m - 1]), q = -EDGE + (2 * EDGE * (m - 1 + c)) / 160; return [cx + A * Math.sin(q), (u ? low(n) : high(n)) + B * Math.cos(q) - (lift * (q + EDGE)) / (2 * EDGE), Math.min(1, e * 9, (1 - e) * 9)]; };
   const seen = [n - 1, n, n + 1, n + 2].filter((k) => k >= 0 && k <= LAST && Math.abs(k - cam) < 1.25); for (let k = Math.max(0, n - 1); k <= Math.min(LAST, n + 2); k++) plate(STOPS[k].src);
   const veil = (k: number) => 1 - smooth((Math.abs(k - cam) - 0.45) / 0.75);
-  const up2 = f >= 0.44, soul = front(up2 ? 1 : 0, up2 ? v2 : v1), on = soul[2];   // за миром душа скрыта: сама дорога — имена, и линий поверх них нет
+  const up2 = f >= 0.44, soul = front(up2 ? 1 : 0, up2 ? v2 : v1), on = soul[2]; soul[1] += R.f * 1.05;   // огонь души идёт под строкой: ни один слог имени он не закрывает
+  //   // за миром душа скрыта: сама дорога — имена, и линий поверх них нет
   const me = () => { g.globalCompositeOperation = "lighter"; const beat = (t * 0.9) % 1; for (let i = 0; i < 2; i++) { const e = (beat + i / 2) % 1; g.globalAlpha = on * 0.5 * (1 - e) * (1 - e); g.strokeStyle = "rgb(255,226,170)"; g.lineWidth = 1.2; g.beginPath(); g.ellipse(soul[0], soul[1], r * (0.05 + 0.2 * e), r * (0.02 + 0.08 * e), 0, 0, TAU); g.stroke(); } spark(g, soul[0], soul[1], r * 0.2, 0.75 * on); spark(g, soul[0], soul[1], r * 0.075, on); g.globalCompositeOperation = "source-over"; };
   for (const k of seen) {
     const s = STOPS[k], a = veil(k), y = Yk(k), z = r * s.size * (1 - 0.1 * Math.abs(k - cam)), im = plate(s.src); if (a <= 0) continue; g.globalCompositeOperation = "lighter"; halo(g, cx, y, z * (k === 6 || k === 7 ? 1.2 : 2.3), s.air, 0.32 * a * (im ? 1 : 1.6)); g.globalCompositeOperation = "source-over"; if (!im) continue;
@@ -88,7 +89,7 @@ export const drawJourney: Draw = (g, w, h, p, t) => {
   }
   /* сама дорога: имена стоят спереди целиком; зажжено то, что душа уже пропела. У края кадра строка гаснет вся, раньше, чем её срежет */
   for (const k of seen) for (const u of [0, 1]) R.rows[u].forEach((row, i) => {
-    const y = u ? high(k) : low(k), sung = (k < n ? 1 : k > n ? 0 : u ? v2 : v1) * many, v = clamp(sung - i), turn = many < 2 ? 1 : i ? smooth((sung - 1) / 0.12) : 1 - smooth((sung - 0.94) / 0.08), a = turn * veil(k) * smooth((y - lift - R.f * 0.5 - top + (wide ? 0 : 12)) / 20) * smooth((bot + (wide ? 0 : 12) - (y + B + R.f * 0.5)) / 20); if (a <= 0.02) return;
+    const y = u ? low(k) : high(k), sung = (k < n ? 1 : k > n ? 0 : u ? v2 : v1) * many, v = clamp(sung - i), turn = many < 2 ? 1 : i ? smooth((sung - 1) / 0.12) : 1 - smooth((sung - 0.94) / 0.08), a = turn * veil(k) * smooth((y - lift - R.f * 0.5 - top + (wide ? 0 : 12)) / 20) * smooth((bot + (wide ? 0 : 12) - (y + B + R.f * 0.5)) / 20); if (a <= 0.02) return;
     const x0 = cx - R.W / 2, y0 = y - R.mid, z = row.art[0].width / R.W, head = row.from + v * row.len;
     for (const m of row.names) { const lit = v >= 1 ? 1 : v <= 0 ? 0 : smooth((head - m.s) / (R.f * 1.6) + 0.5), copy = (im: HTMLCanvasElement, o: number) => { if (o <= 0.01) return; g.globalAlpha = o; g.drawImage(im, m.x0 * z, 0, (m.x1 - m.x0) * z, im.height, x0 + m.x0, y0, m.x1 - m.x0, R.H); }; copy(row.art[0], a * 0.62 * (1 - lit)); copy(row.art[1], a * lit); }
   });
