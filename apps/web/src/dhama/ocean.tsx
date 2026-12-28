@@ -74,6 +74,26 @@ const glass = (P: Plan): Shade => ({
   key: "tide", frag: OCEAN, scale: 2, dense: true, pics: () => [bitmap(calmSea), bitmap(waveSea)],
   set: (w, h, p, time) => { const v = sea(P, p), a = place(w, h, v.far); return { A: [a.x + Math.sin(time * 0.17) * w * 0.006, a.y + Math.sin(time * 0.5) * 2, a.s, a.wide || a.s * 1206 < w ? 1 : 0], B: [v.k * (1 + 0.012 * Math.sin(time * 0.6)), v.form, v.far, v.gold], D: [a.big, 0, 0, 0] }; },
 });
+/* ── два океана: одна вода, два света над ней, синий и золотой; с прокруткой они сходятся, и вода становится одной.
+ *  A: уровень горизонта, точек экрана в точке кадра, где два света; B: сближение, где кончается рисунок ── */
+const TWIN = `
+void main() {
+  vec2 q = at(); float s = A.y, k = B.x; vec2 pc = vec2((q.x - S.x * .5) / s + 603., (q.y - A.x) / s + 1760.); float below = step(A.x, q.y), dep = sat((pc.y - 1760.) / 760.);
+  vec2 r = vec2(vn(vec2(pc.x * .011, pc.y * .055 - T * .8)), vn(vec2(pc.x * .009 + 7., pc.y * .07 - T * 1.05))) - .5; vec2 x = pc + r * dep * vec2(46., 22.) * below; x.x = abs(mod(x.x + 1206., 2412.) - 1206.);
+  vec3 w = texture(tX, x / vec2(1206., 2622.)).rgb; float glint = sat(dot(w, vec3(.5, .4, .1)) * 1.9 - .16), body = dot(w, vec3(.2, .3, .5));
+  vec3 blue = vec3(.24, .46, 1.), gold = vec3(1., .68, .28); float a = A.z, b = A.w, u = min(S.x, 900.); vec3 c = vec3(.004, .007, .02) + vec3(stars(q, 24.)) * .7 * (1. - below) * sat(1.1 - q.y / A.x);
+  float da = length((q - vec2(a, A.x - u * .03)) / u), db = length((q - vec2(b, A.x - u * .03)) / u); float mixd = smoothstep(-.5, .5, (q.x - (a + b) * .5) / (u * .5) + (vn(pc * .006 + 2.) - .5) * .5 * below); vec3 tone = mix(mix(blue, gold, mixd), vec3(1., .74, .38), k * .8);
+  if (below < .5) { c += blue * (exp(-da * 15.) * 1.5 + exp(-da * 4.2) * .42) * (1. - k * .55) + gold * (exp(-db * 15.) * 1.5 + exp(-db * 4.2) * .42); c += tone * exp(-(A.x - q.y) / u * 9.) * .22; }
+  else {
+    float y = (q.y - A.x) / u, wa = (q.x - a) / (u * (.055 + y * .5)), wb = (q.x - b) / (u * (.055 + y * .5)); c += tone * body * .55 * exp(-y * 1.1); c += tone * glint * .34 * exp(-y * 1.6);
+    c += blue * glint * exp(-wa * wa) * 1.7 * (1. - k * .5) + gold * glint * exp(-wb * wb) * 1.9; c += tone * exp(-y * 26.) * .3;
+  }
+  c *= smoothstep(0., 90., q.y) * smoothstep(B.y, B.y - S.y * .2, q.y); fin(c * 1.25);
+}`;
+export const twin: Shade = {
+  key: "twin", frag: TWIN, scale: 2, dense: true, pics: () => [bitmap(calmSea)],
+  set: (w, h, p) => { const wide = w >= 735, near = sm((p - 0.1) / 0.75), gap = Math.min(w * (wide ? 0.24 : 0.29), 420) * (1 - near); return { A: [h * (wide ? 0.4 : 0.37), Math.max(w / 1206, h / 1500), w / 2 - gap, w / 2 + gap], B: [near, h * 0.84] }; },
+};
 /** Простой холст: те же два снимка, когда видеопроцессор сцене не по силам. */
 let pics: HTMLImageElement[] | null = null;
 const flat = (P: Plan): Draw => (g, w, h, p) => {
