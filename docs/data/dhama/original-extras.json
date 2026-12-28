@@ -2661,7 +2661,7 @@
    "src": "ISKCON: 13 июля 1966; NYT 10.10.1966, James R. Sikes, с. 24",
    "scene": {
     "t": "dates",
-    "photo": {"src": "/media/sp/arms.webp", "ar": [1500, 985]},
+    "photo": {"src": "/media/sp/arms-l.webp", "ar": [1680, 1103]},
     "items": [
      {
       "date": "13 июля 1966",
@@ -2873,14 +2873,14 @@
       "text": "От Майяпура и Вриндавана до больших городов на всех континентах.",
       "sign": "ISKCON News, июль 2026",
       "photos": [
-       {"src": "/media/sp/temple-1.webp", "ar": [1100, 638]},
-       {"src": "/media/sp/temple-2.webp", "ar": [1100, 619]},
-       {"src": "/media/sp/temple-3.webp", "ar": [1100, 619]},
-       {"src": "/media/sp/temple-4.webp", "ar": [1100, 537]},
-       {"src": "/media/sp/temple-5.webp", "ar": [1100, 619]},
-       {"src": "/media/sp/temple-6.webp", "ar": [1100, 825]},
-       {"src": "/media/sp/temple-7.webp", "ar": [1100, 825]},
-       {"src": "/media/sp/temple-8.webp", "ar": [1100, 731]}
+       {"src": "/media/sp/temple-1-l.webp", "ar": [1600, 928]},
+       {"src": "/media/sp/temple-2-l.webp", "ar": [1600, 900]},
+       {"src": "/media/sp/temple-3-l.webp", "ar": [1680, 945]},
+       {"src": "/media/sp/temple-4-l.webp", "ar": [1680, 820]},
+       {"src": "/media/sp/temple-5-l.webp", "ar": [1920, 1080]},
+       {"src": "/media/sp/temple-6-l.webp", "ar": [1680, 1260]},
+       {"src": "/media/sp/temple-7-l.webp", "ar": [1600, 1200]},
+       {"src": "/media/sp/temple-8-l.webp", "ar": [1200, 797]}
       ]
      },
      {
@@ -2894,7 +2894,7 @@
        {"src": "/media/sp/fest-4.webp", "ar": [712, 453]},
        {"src": "/media/sp/fest-5.webp", "ar": [718, 466]},
        {"src": "/media/sp/fest-6.webp", "ar": [720, 472]},
-       {"src": "/media/sp/fest-7.webp", "ar": [1100, 734]},
+       {"src": "/media/sp/fest-7-l.webp", "ar": [1280, 854]},
        {"src": "/media/sp/fest-8.webp", "ar": [719, 475]}
       ]
      }
@@ -3091,7 +3091,7 @@
       "sign": "Шри Чайтанья Чаритамрита, Антья-лила, глава 11, стих 20 · комментарий Шрилы Прабхупады",
       "key": "неотличен от Кришны",
       "name": "Прасад",
-      "photo": {"src": "/media/sp/form-prasad.webp", "ar": [1280, 1280]}
+      "photo": {"src": "/media/sp/form-prasad-l.webp", "ar": [1920, 1920]}
      },
      {
       "text": "«Все богооткровенные писания утверждают, что духовный учитель неотличен от Господа Кришны».",
