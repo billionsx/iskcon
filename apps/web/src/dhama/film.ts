@@ -25,7 +25,7 @@ const nearest = (have: (i: number) => boolean, at: number, n: number) => { for (
 export function film(name: string, n: number, time: (p: number) => number = (p) => p): Draw {
   let r: Reel | null = null;
   const draw: Draw = (g, w, h, p) => {
-    const key = `${BASE}${name}/${window.innerWidth >= 760 ? "d" : "m"}/`; if (!r || r.path !== key) { draw.drop?.(); r = { path: key, n, blobs: [], open: new Map(), busy: new Set(), asked: false }; } const q = r; void load(q);
+    const key = `${BASE}${name}/${window.innerWidth >= 735 ? "d" : "m"}/`; if (!r || r.path !== key) { draw.drop?.(); r = { path: key, n, blobs: [], open: new Map(), busy: new Set(), asked: false }; } const q = r; void load(q);
     const x = clamp(time(p)) * (n - 1), a = Math.floor(x), f = x - a;
     for (const i of [a, a + 1, a - 1, a + 2, a - 2, a + 3]) { if (i < 0 || i >= n) continue; if (q.blobs[i]) unfold(q, i); }
     if (!q.open.has(a)) { const near = nearest((i) => !!q.blobs[i], a, n); if (near >= 0) unfold(q, near); }

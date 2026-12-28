@@ -55,7 +55,7 @@ function Swipe({ kind, n, children }: { kind: string; n: number; children: React
 /** 1 · Кино: один герой на экран, имя под ним; следующий выглядывает сбоку. */
 const Cinema = ({ s, tap, n }: Look) => (
   <Swipe kind="film" n={n}>{s.images.map((src, k) => (
-    <figure key={k} style={vars({ "--ar": ratioOf(src) })}>{tap(k, undefined, undefined, "(min-width: 760px) 70vw, 100vw")}{s.caps[k] && <figcaption>{typo(s.caps[k] as string)}</figcaption>}</figure>
+    <figure key={k} style={vars({ "--ar": ratioOf(src) })}>{tap(k, undefined, undefined, "(min-width: 735px) 70vw, 100vw")}{s.caps[k] && <figcaption>{typo(s.caps[k] as string)}</figcaption>}</figure>
   ))}</Swipe>
 );
 
@@ -94,7 +94,7 @@ function Ribbon({ s, tap, n }: Look) {
   return (
     <div className="mds-ribbon mds-reveal">
       <div className="mds-ribbon-track" onScroll={(e) => { const el = e.currentTarget; const k = el.scrollLeft / Math.max(1, el.scrollWidth - el.clientWidth); setAt(Math.round(k * (n - 1))); }}>
-        {s.images.map((src, k) => <figure key={k} style={vars({ "--ar": ratioOf(src) })}>{tap(k, undefined, undefined, "(min-width: 760px) 50vw, 86vw")}{s.caps[k] && <figcaption>{typo(s.caps[k] as string)}</figcaption>}</figure>)}
+        {s.images.map((src, k) => <figure key={k} style={vars({ "--ar": ratioOf(src) })}>{tap(k, undefined, undefined, "(min-width: 735px) 50vw, 86vw")}{s.caps[k] && <figcaption>{typo(s.caps[k] as string)}</figcaption>}</figure>)}
       </div>
       <div className="mds-ribbon-bar" aria-hidden style={vars({ "--f": (at + 1) / n })}><i /></div>
     </div>
@@ -114,7 +114,7 @@ function Showcase({ s, tap, n }: Look) {
   return (
     <div className="mds-show mds-reveal">
       <div className="mds-show-main" style={vars({ "--ar": ratioOf(s.images[at]) })} onTouchStart={(e: TouchEvent) => { x0.current = e.touches[0].clientX; }} onTouchEnd={(e: TouchEvent) => { const d = e.changedTouches[0].clientX - x0.current; if (Math.abs(d) > 44) go(at + (d < 0 ? 1 : -1)); }}>
-        {s.images.map((_, k) => <div key={k} className={k === at ? "on" : undefined} aria-hidden={k !== at}>{tap(k, undefined, undefined, "(min-width: 760px) 60vw, 100vw")}</div>)}
+        {s.images.map((_, k) => <div key={k} className={k === at ? "on" : undefined} aria-hidden={k !== at}>{tap(k, undefined, undefined, "(min-width: 735px) 60vw, 100vw")}</div>)}
       </div>
       <div ref={row} className="mds-show-row">{s.images.map((src, k) => <button key={k} type="button" style={vars({ "--ar": ratioOf(src) })} aria-label={english() ? `Show photo ${k + 1}` : `Показать фото ${k + 1}`} aria-pressed={k === at} onClick={() => go(k)}><Pic src={src} sizes="96px" /></button>)}</div>
     </div>
@@ -125,7 +125,7 @@ function Showcase({ s, tap, n }: Look) {
 const Cloth = (x: Look) => <Rows {...x} kind="cloth" aim={[1.33, 1.5]} wide={[3.2]} />;
 
 /** 8 · Прогулка: картина одной высоты тянется вбок свободно, без остановок. */
-const Walk = ({ s, tap }: Look) => <div className="mds-walk mds-reveal">{s.images.map((src, k) => tap(k, undefined, vars({ "--ar": ratioOf(src) }), "(min-width: 760px) 50vw, 80vw"))}</div>;
+const Walk = ({ s, tap }: Look) => <div className="mds-walk mds-reveal">{s.images.map((src, k) => tap(k, undefined, vars({ "--ar": ratioOf(src) }), "(min-width: 735px) 50vw, 80vw"))}</div>;
 
 /** 9 · Разворот: крупные кадры в полях страницы, с воздухом между ними. */
 const Spread = (x: Look) => <Rows {...x} kind="spread" aim={[1.33]} wide={[2.4]} />;
@@ -133,11 +133,11 @@ const Spread = (x: Look) => <Rows {...x} kind="spread" aim={[1.33]} wide={[2.4]}
 /** 10 · Две реки: ряды плывут навстречу друг другу вслед за прокруткой. */
 const Rivers = ({ s, tap, n }: Look) => {
   const half = Math.ceil(n / 2);
-  return <div className="mds-two" data-p data-free>{[0, 1].map((r) => <div key={r}>{s.images.slice(r * half, r * half + half).map((src, k) => tap(r * half + k, undefined, vars({ "--ar": ratioOf(src) }), "(min-width: 760px) 30vw, 60vw"))}</div>)}</div>;
+  return <div className="mds-two" data-p data-free>{[0, 1].map((r) => <div key={r}>{s.images.slice(r * half, r * half + half).map((src, k) => tap(r * half + k, undefined, vars({ "--ar": ratioOf(src) }), "(min-width: 735px) 30vw, 60vw"))}</div>)}</div>;
 };
 
 /** 11 · Колода: средний кадр впереди, соседние стоят за ним, как карты в руке. */
-const Deck = ({ s, tap, n }: Look) => <Swipe kind="deck" n={n}>{s.images.map((src, k) => <figure key={k} style={vars({ "--ar": ratioOf(src) })}>{tap(k, undefined, undefined, "(min-width: 760px) 40vw, 76vw")}</figure>)}</Swipe>;
+const Deck = ({ s, tap, n }: Look) => <Swipe kind="deck" n={n}>{s.images.map((src, k) => <figure key={k} style={vars({ "--ar": ratioOf(src) })}>{tap(k, undefined, undefined, "(min-width: 735px) 40vw, 76vw")}</figure>)}</Swipe>;
 
 /** 12 · Створки: высокие полотна рядом. */
 const Panels = (x: Look) => <Rows {...x} kind="panels" aim={[1]} wide={[2.2]} />;
@@ -150,19 +150,19 @@ const Album = ({ s, tap }: Look) => {
   const pages: number[][] = []; s.images.forEach((_, k) => { if (k % 3 === 0) pages.push([]); pages[pages.length - 1].push(k); });
   return <Swipe kind="album" n={pages.length}>{pages.map((g, i) => {
     const r = g.map((k) => ratioOf(s.images[k])); const side = g.length > 1 ? 1 / r.slice(1).reduce((m, x) => m + 1 / x, 0) : 0;   // доли ширины таковы, что оба столбца одной высоты и ни один кадр не режется
-    const big = <div key="a" style={{ flex: `${r[0]} 1 0` }}>{tap(g[0], undefined, undefined, "(min-width: 760px) 40vw, 60vw")}</div>; const few = side ? <div key="b" style={{ flex: `${side} 1 0` }}>{g.slice(1).map((k) => tap(k, undefined, undefined, "(min-width: 760px) 24vw, 34vw"))}</div> : null;
+    const big = <div key="a" style={{ flex: `${r[0]} 1 0` }}>{tap(g[0], undefined, undefined, "(min-width: 735px) 40vw, 60vw")}</div>; const few = side ? <div key="b" style={{ flex: `${side} 1 0` }}>{g.slice(1).map((k) => tap(k, undefined, undefined, "(min-width: 735px) 24vw, 34vw"))}</div> : null;
     return <div key={i} className="mds-page" style={vars({ "--ar": r[0] + side })}>{i % 2 ? [few, big] : [big, few]}</div>;
   })}</Swipe>;
 };
 
 /** 15 · Божества: каждый лик крупно и целиком, под ним — полное имя. */
-const Deities = ({ s, tap }: Look) => <div className="mds-deities">{s.images.map((_, k) => <figure key={k}>{tap(k, "mds-reveal", undefined, "(min-width: 760px) 46vw, 100vw")}{s.caps[k] && <figcaption className="mds-reveal">{typo(s.caps[k] as string)}</figcaption>}</figure>)}</div>;
+const Deities = ({ s, tap }: Look) => <div className="mds-deities">{s.images.map((_, k) => <figure key={k}>{tap(k, "mds-reveal", undefined, "(min-width: 735px) 46vw, 100vw")}{s.caps[k] && <figcaption className="mds-reveal">{typo(s.caps[k] as string)}</figcaption>}</figure>)}</div>;
 
 /** 16 · Такт: крупный лик, за ним два рядом, и снова крупный. */
-const Rhythm = ({ s, tap }: Look) => <div className="mds-rhythm" data-free>{s.images.map((_, k) => tap(k, "mds-reveal" + (k % 3 === 0 ? " big" : ""), vars({ "--d": `${(k % 3) * 80}ms` }), k % 3 === 0 ? "(min-width: 760px) 34vw, 100vw" : "(min-width: 760px) 17vw, 50vw"))}</div>;
+const Rhythm = ({ s, tap }: Look) => <div className="mds-rhythm" data-free>{s.images.map((_, k) => tap(k, "mds-reveal" + (k % 3 === 0 ? " big" : ""), vars({ "--d": `${(k % 3) * 80}ms` }), k % 3 === 0 ? "(min-width: 735px) 34vw, 100vw" : "(min-width: 735px) 17vw, 50vw"))}</div>;
 
 /** 17 · Полотна: на телефоне каждое следующее ложится поверх прежнего, на широком экране стоят рядом. */
-const Triptych = ({ s, tap }: Look) => <div className="mds-triptych">{s.images.map((_, k) => <div key={k}>{tap(k, undefined, undefined, "(min-width: 760px) 33vw, 100vw")}</div>)}</div>;
+const Triptych = ({ s, tap }: Look) => <div className="mds-triptych">{s.images.map((_, k) => <div key={k}>{tap(k, undefined, undefined, "(min-width: 735px) 33vw, 100vw")}</div>)}</div>;
 
 /**
  * 18 · Личности, как модели у Apple: ровные карточки, фигура крупно и чётко, вокруг мягко уходит из резкости фон её же снимка
@@ -234,8 +234,8 @@ export function Gallery({ look, ...s }: Shots & { look: LookName }) {
 const many = (n: number, a: string, b: string, c: string) => { const d = n % 10, h = n % 100; return `${n} ${d === 1 && h !== 11 ? a : d > 1 && d < 5 && (h < 12 || h > 14) ? b : c}`; };
 
 function useColumns() {
-  const [n, setN] = useState(() => (typeof window !== "undefined" && window.matchMedia("(min-width: 760px)").matches ? 3 : 2));
-  useEffect(() => { const q = window.matchMedia("(min-width: 760px)"); const on = () => setN(q.matches ? 3 : 2); on(); q.addEventListener?.("change", on); return () => q.removeEventListener?.("change", on); }, []);
+  const [n, setN] = useState(() => (typeof window !== "undefined" && window.matchMedia("(min-width: 735px)").matches ? 3 : 2));
+  useEffect(() => { const q = window.matchMedia("(min-width: 735px)"); const on = () => setN(q.matches ? 3 : 2); on(); q.addEventListener?.("change", on); return () => q.removeEventListener?.("change", on); }, []);
   return n;
 }
 
@@ -265,7 +265,7 @@ export function GuestCards({ guests }: { guests: Guest[] }) {
         return (
           <li key={k} className="mds-reveal" style={vars({ "--ar": ar[k] })}>
             <button type="button" aria-label={`${english() ? "Open" : "Открыть"}: ${own(g.who)}, ${g.when}`} onClick={() => setOpen(k)}>
-              {pic && <Pic src={pic} sizes="(min-width: 760px) 32vw, 48vw" />}
+              {pic && <Pic src={pic} sizes="(min-width: 735px) 32vw, 48vw" />}
               <span className="mds-tile-time"><PlayGlyph />{it.length === 1 ? clock(first.dur) ?? t("Видео") : english() ? `${v} video${v === 1 ? "" : "s"}${f ? `, ${f} photo${f === 1 ? "" : "s"}` : ""}` : many(v, "видео", "видео", "видео") + (f ? `, ${f} фото` : "")}</span>
             </button>
             <h3>{typo(own(g.who))}</h3>
@@ -289,7 +289,7 @@ export function FeedGrid({ items }: { items: GuestItem[] }) {
   return (
     <>
       <ul className="mds-insta">{items.slice(0, n).map((x, k) => { const pic = x.kind === "image" ? x.src : x.poster; return (
-        <li key={x.src}><button type="button" aria-label={`${x.kind === "video" ? (english() ? "Watch" : "Смотреть") : english() ? "Open photo" : "Открыть фото"}: ${own(x.cap) || t("Махабхава Дхама")}`} onClick={() => setOpen(k)}>{pic && <Pic src={pic} sizes="(min-width: 760px) 17vw, 34vw" />}{x.kind === "video" && <PlayGlyph />}</button></li>
+        <li key={x.src}><button type="button" aria-label={`${x.kind === "video" ? (english() ? "Watch" : "Смотреть") : english() ? "Open photo" : "Открыть фото"}: ${own(x.cap) || t("Махабхава Дхама")}`} onClick={() => setOpen(k)}>{pic && <Pic src={pic} sizes="(min-width: 735px) 17vw, 34vw" />}{x.kind === "video" && <PlayGlyph />}</button></li>
       ); })}</ul>
       {n < items.length && <button type="button" className="mds-more mds-more-quiet mds-insta-more" onClick={() => setN(n + 24)}>{t("Показать ещё")}</button>}
       {open !== null && <FilmViewer frames={frames} start={open} onClose={() => setOpen(null)} />}
@@ -312,7 +312,7 @@ export function Stream({ items }: { items: GuestItem[] }) {
         <div key={i}>{row.map((k) => { const x = list[k], pic = x.kind === "image" ? x.src : x.poster, last = list[k - 1], same = !!last && row.includes(k - 1) && last.cap === x.cap && last.when === x.when; return (
           <figure key={x.src} style={{ flex: `${ar(x) * 10} 1 0` }}>
             <button type="button" style={vars({ "--ar": ar(x) })} aria-label={`${x.kind === "video" ? (english() ? "Watch" : "Смотреть") : english() ? "Open photo" : "Открыть фото"}: ${[own(x.cap) || t("Махабхава Дхама"), x.when].filter(Boolean).join(", ")}`} onClick={() => setOpen(k)}>
-              {pic && <Pic src={pic} sizes="(min-width: 760px) 26vw, 50vw" />}{x.kind === "video" && <span className="mds-tile-time"><PlayGlyph />{clock(x.dur)}</span>}
+              {pic && <Pic src={pic} sizes="(min-width: 735px) 26vw, 50vw" />}{x.kind === "video" && <span className="mds-tile-time"><PlayGlyph />{clock(x.dur)}</span>}
             </button>
             {!same && <figcaption>{x.cap && <b>{typo(own(x.cap))}</b>}<span>{typo(day(x))}</span></figcaption>}
           </figure>

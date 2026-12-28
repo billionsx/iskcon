@@ -56,7 +56,7 @@ export function Course({ name, root, page, onBack, onLang }: { name: string; roo
     const el = root.current; const main = el?.querySelector(".mds-main"); if (!el || !main || page === "wait") return;
     const m = chart(el); setMap(m); if (!m.parts.length) return; const kids = [...main.children] as HTMLElement[]; const room = (x: HTMLElement) => kids.findIndex((k) => k === x || k.contains(x)); const starts = m.parts.map((x) => room(x.el));
     const partOf = (i: number) => starts.reduce((k, s, j) => (s <= i ? j : k), -1); let here = -1, part = -1, idle = 0;
-    const call = (hash: string) => { const j = PARTS.findIndex((x) => `#${x[0]}` === hash); return j < 0 ? null : m.parts.find((x) => x.n === j + 1) ?? null; };
+    const find = (hash: string) => { const j = PARTS.findIndex((x) => `#${x[0]}` === hash); return j < 0 ? null : m.parts.find((x) => x.n === j + 1) ?? null; };
     const line = new IntersectionObserver((es) => {
       const e = es.filter((x) => x.isIntersecting).pop(); if (!e) { if (el.scrollTop < el.clientHeight * 0.5) { here = part = -1; setAt(-1); setSkip(null); setInner(""); } return; }
       here = kids.indexOf(e.target as HTMLElement); part = partOf(here); setAt(part); const tall = e.boundingClientRect.height > el.clientHeight * 3.4; setSkip(tall ? kids[here + 1] ?? null : null);
@@ -68,16 +68,16 @@ export function Course({ name, root, page, onBack, onLang }: { name: string; roo
     /* шапка уходит вниз по чтению и возвращается вверх; место и адрес пишутся, когда страница встала */
     let last = el.scrollTop, run = 0, away = false; const bar = box.current;
     const note = () => {
-      const p = m.parts[part]; const hash = p ? `#${PARTS[p.n - 1]?.[0] ?? ""}` : ""; if (window.location.hash !== hash && (hash || call(window.location.hash))) history.replaceState(history.state, "", window.location.pathname + window.location.search + hash);
+      const p = m.parts[part]; const hash = p ? `#${PARTS[p.n - 1]?.[0] ?? ""}` : ""; if (window.location.hash !== hash && (hash || find(window.location.hash))) history.replaceState(history.state, "", window.location.pathname + window.location.search + hash);
       const k = kids[here]; try { if (!k || here < 1) return; const r = k.getBoundingClientRect(); localStorage.setItem(KEEP, JSON.stringify({ v: kids.length, i: here, f: +Math.max(0, (80 - r.top) / Math.max(1, r.height)).toFixed(4), n: p?.n ?? 0 })); } catch { /* память браузера закрыта */ }
     };
     const on = () => {
       const y = el.scrollTop, d = y - last; last = y; run = (run > 0) === (d > 0) ? run + d : d; leaving.current?.classList.toggle("gone", y > 24); const want = !flying.current && y > el.clientHeight * 0.9 && (away ? run > -14 : run > 46);
       if (want !== away) { away = want; bar?.toggleAttribute("data-away", away); } clearTimeout(idle); idle = window.setTimeout(note, 450);
     };
-    el.addEventListener("scroll", on, { passive: true }); const hop = () => { const p = call(window.location.hash); if (p) fly(p.el); }; window.addEventListener("hashchange", hop);
+    el.addEventListener("scroll", on, { passive: true }); const hop = () => { const p = find(window.location.hash); if (p) fly(p.el); }; window.addEventListener("hashchange", hop);
     /* пришли по адресу части — сразу она; вернулись — на первом экране предлагаем продолжить */
-    const p = call(window.location.hash);
+    const p = find(window.location.hash);
     if (p && el.scrollTop < 10) fly(p.el, 0, true); else if (el.scrollTop < 10) {
       try { const s = JSON.parse(localStorage.getItem(KEEP) ?? "null") as { v: number; i: number; f: number; n: number } | null; const q = s && m.parts.find((x) => x.n === s.n); if (s && q) setBack({ title: t(PARTS[q.n - 1]?.[1] ?? q.title), go: () => { setBack(null); const k = kids[s.i]; if (s.v === kids.length && k && s.f < 1) fly(k, s.f || 0.0001); else fly(q.el); } }); } catch { /* нечего продолжать */ }
     }
@@ -110,10 +110,14 @@ export function Course({ name, root, page, onBack, onLang }: { name: string; roo
         <nav className="mds-menu" aria-label={t("Главы")} aria-hidden={!open}>
           <ul>{map.parts.map((x, j) => (
             <li key={x.n} className={j === at ? "now" : undefined} style={vars({ "--i": j })}>
-              <button type="button" className="big" tabIndex={open ? 0 : -1} aria-current={j === at ? "true" : undefined} onClick={() => fly(x.el)}><i>{x.n}</i><span>{x.title}</span></button>
+              <button type="button" className="big" tabIndex={open ? 0 : -1} aria-current={j === at ? "true" : undefined} onClick={() => fly(x.el)}><span>{x.title}</span></button>
               {x.inner.length > 0 && <div>{x.inner.map((y, k) => <button key={k} type="button" tabIndex={open ? 0 : -1} aria-current={j === at && y.title === inner ? "true" : undefined} onClick={() => fly(y.el)}>{y.title}</button>)}</div>}
             </li>
           ))}{map.tail.length > 0 && <li className="tail" style={vars({ "--i": 7 })}><div>{map.tail.map((y, k) => <button key={k} type="button" tabIndex={open ? 0 : -1} onClick={() => fly(y.el)}>{y.title}</button>)}</div></li>}</ul>
+          {/* Мак: слева семь частей крупно, справа главы малыми строками под серыми заголовками, как в листе apple.com */}
+          <div className="mds-menu-more">{map.parts.filter((x) => x.inner.length > 0).map((x, c) => (
+            <section key={x.n} style={vars({ "--c": c })}><h4>{t(PARTS[x.n - 1]?.[1] ?? x.title)}</h4>{x.inner.map((y, k) => <button key={k} type="button" style={vars({ "--i": k })} tabIndex={open ? 0 : -1} aria-current={x.n - 1 === at && y.title === inner ? "true" : undefined} onClick={() => fly(y.el)}>{y.title}</button>)}</section>
+          ))}{map.tail.length > 0 && <section style={vars({ "--c": 5 })}><h4>{name}</h4>{map.tail.map((y, k) => <button key={k} type="button" style={vars({ "--i": k })} tabIndex={open ? 0 : -1} onClick={() => fly(y.el)}>{y.title}</button>)}</section>}</div>
         </nav>
         <div className="mds-menu-veil" aria-hidden onClick={() => setOpen(false)} />
       </header>

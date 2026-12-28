@@ -7,6 +7,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { english, t } from "./lang";
+import "./standard.css";
 import "./show.css";
 import { fast, liteFallback, sharp } from "./lite";
 

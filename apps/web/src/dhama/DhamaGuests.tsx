@@ -9,6 +9,7 @@
  * Данные — один блок страницы (kind = "guests", text = JSON), файлы — своё хранилище.
  */
 import { useState, type CSSProperties } from "react";
+import "./standard.css";
 import "./show.css";
 import { own, typo } from "./canon";
 import { clock, fast, lite, liteFallback, ratioOf } from "./lite";

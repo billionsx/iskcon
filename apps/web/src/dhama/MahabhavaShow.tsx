@@ -13,6 +13,7 @@ import { clock, liteFallback, ratioOf, setDims, sharp } from "./lite";
 import { say } from "./dasa";
 import { canon as clean, hotIn, own, paras, typo } from "./canon";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import "./standard.css";
 import "./show.css";
 import { PlayGlyph, type Guest } from "./DhamaGuests";
 import { FilmViewer, type Frame } from "./FilmViewer";
@@ -338,7 +339,7 @@ function Wave({ s, onOpen }: { s: Extract<Scene, { t: "wave" }>; onOpen?: (id: s
 function Prophecy({ s }: { s: Extract<Scene, { t: "prophecy" }> }) {
   return (
     <>
-      <section className="mds-scene"><div className="mds-col" style={{ maxWidth: 1024 }}><Words text={own(s.say)} /></div></section>
+      <section className="mds-scene"><div className="mds-col" style={{ maxWidth: "var(--column)" }}><Words text={own(s.say)} /></div></section>
       <Pin len={3} className="mds-earth">
         <GlobeCanvas />
         <figure>
@@ -348,7 +349,7 @@ function Prophecy({ s }: { s: Extract<Scene, { t: "prophecy" }> }) {
           <small>{typo("Огни на карте — города, где есть храмы и центры ИСККОН")}</small>
         </figure>
       </Pin>
-      <section className="mds-scene"><div className="mds-col" style={{ maxWidth: 1024 }}>
+      <section className="mds-scene"><div className="mds-col" style={{ maxWidth: "var(--column)" }}>
         <Words text={own(s.close)} />
         <div className="mds-by mds-reveal">{say(s.sign)}</div>
       </div></section>
@@ -416,7 +417,7 @@ function Road({ s }: { s: Extract<Scene, { t: "road" }> }) {
 
 /** Связка частей: красная нить входит сверху, на ней узел и одна-две фразы, из которых вытекает дальнейшее. */
 const Bridge = ({ n, title, say: text }: { n: number; title: string; say: string }) => (
-  <section className="mds-scene mds-bridge" data-ch={typo(title)} data-part={n} data-p><div className="mds-col" style={{ maxWidth: 1024 }}>
+  <section className="mds-scene mds-bridge" data-ch={typo(title)} data-part={n} data-p><div className="mds-col" style={{ maxWidth: "var(--column)" }}>
     <i className="mds-thread" aria-hidden><b /></i>
     <div className="mds-reveal"><h2 className="mds-eyebrow">{n}. {typo(title)}</h2><p>{say(typo(text))}</p></div>
   </div></section>
@@ -488,7 +489,7 @@ function Lit({ text, hot }: { text: string; hot?: string }) {
 function Chain({ s }: { s: Extract<Scene, { t: "chain" }> }) {
   const n = s.names.length;
   return (
-    <section className="mds-scene"><div className="mds-col" style={{ maxWidth: 1024 }}>
+    <section className="mds-scene"><div className="mds-col" style={{ maxWidth: "var(--column)" }}>
       <div className="mds-eyebrow mds-reveal">{s.eyebrow}</div>
       <h2 className="mds-headline mds-reveal">{typo(s.title)}</h2>
       {s.say && <figure className="mds-chain-say mds-reveal"><blockquote style={VERSE}><Lit text={typo(s.say.text)} hot={hotIn(typo(s.say.text), s.say.key)} /></blockquote><Sign text={s.say.sign} /></figure>}
@@ -513,7 +514,7 @@ function Proofs({ items, center, narrow, free, icons }: { items: Proof[]; center
   const row = cols === 1 ? [] : cols === 2 && few.length % 2 ? few.slice(0, -1) : few; const list = [...row, ...items.filter((x) => !row.includes(x))];
   return (
     <section className="mds-scene mds-proofs">
-      <div className="mds-col" style={narrow ? undefined : { maxWidth: 1024 }}>
+      <div className="mds-col" style={narrow ? undefined : { maxWidth: "var(--column)" }}>
         <div className={`mds-proof-grid${items.length > 1 ? " many" : center ? " one" : ""}${free ? " free" : ""}`} style={vars({ "--cols": cols })}>{list.map((x, k) => (
           <figure key={k} className={"mds-reveal" + (items.length > 1 && !row.includes(x) ? " full" : "") + (icons?.some((y) => x.text.includes(y.has)) ? " with" : "")} style={vars({ "--d": `${(k % 2) * 120}ms` })}>
             {iconOf(x.text, icons)}
@@ -668,7 +669,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
       case "path":
         if (s.steps.length > 9) out.push(<BhaktiPath key={i} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />);
         else out.push(
-          <section key={i} className="mds-scene"><div className="mds-col" style={{ maxWidth: 1024 }}>
+          <section key={i} className="mds-scene"><div className="mds-col" style={{ maxWidth: "var(--column)" }}>
             <div className="mds-eyebrow mds-reveal">{t("Путь")}</div>
             <ol className="mds-path" data-p style={vars({ "--n": s.steps.length })}>
               {s.steps.map((x, k) => <li key={k} className={k === s.steps.length - 1 ? "fin mds-gold" : undefined} style={vars({ "--i": k })}>{x}</li>)}
@@ -682,13 +683,13 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
       case "nums": out.push(nums(`${i}n`)); break;
       case "verses": out.push(<Proofs key={i} items={s.items} center={false} narrow={false} free icons={extras.icons} />); break;
       case "chapter":
-        out.push(<section key={i} className="mds-scene" data-ch={typo(chapterOf(s.title))}><div className="mds-col" style={{ maxWidth: 1024 }}>
+        out.push(<section key={i} className="mds-scene" data-ch={typo(chapterOf(s.title))}><div className="mds-col" style={{ maxWidth: "var(--column)" }}>
           <h2 className={"mds-headline mds-reveal" + (s.title.length > 60 ? " long" : "")}>{say(typo(s.title))}</h2>
           {s.lead && <Lead text={s.lead} />}
         </div></section>);
         break;
       case "statement":
-        out.push(<section key={i} className={cls}><div className="mds-col" style={{ maxWidth: 1024 }}><Lead text={s.text} /></div></section>);
+        out.push(<section key={i} className={cls}><div className="mds-col" style={{ maxWidth: "var(--column)" }}><Lead text={s.text} /></div></section>);
         break;
       case "rail": {
         const look = s.look ?? "ribbon"; const g = <Gallery key={i} look={look} images={s.images} caps={s.caps} eyebrow={s.eyebrow} />;
@@ -699,7 +700,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
       case "roster": out.push(<section key={i} className={"mds-scene" + (scenes[i - 1]?.t === "quote" ? "" : " mds-tight")}><Roster groups={s.groups} onOpen={onOpen} /></section>); break;
       case "figure": out.push(<section key={i} className={cls} ><figure className={"mds-figure" + (ratioOf(s.src) > 1.2 ? " wide" : "")} data-p style={vars({ "--ar": ratioOf(s.src) })}><Pic src={s.src} alt={s.cap ?? ""} sizes="(min-width: 760px) 90vw, 100vw" />{s.cap && <figcaption>{typo(s.cap)}</figcaption>}</figure></section>); break;
       case "text": out.push(<section key={i} className={cls}><div className="mds-col mds-reveal">{s.paras.map((p, k) => <p key={k} className="mds-text">{say(typo(p))}</p>)}</div></section>); break;
-      case "mile": out.push(<section key={i} className={cls}><div className="mds-col mds-mile mds-reveal" style={{ maxWidth: 1024 }}><b className="mds-gold">{s.year}</b>{(() => {
+      case "mile": out.push(<section key={i} className={cls}><div className="mds-col mds-mile mds-reveal" style={{ maxWidth: "var(--column)" }}><b className="mds-gold">{s.year}</b>{(() => {
         const m = s.text.match(/^([\s\S]{20,220}?[а-яёa-zāīūṛṣṇṅñṭḍśṁ0-9»”)][.!?])\s+([\s\S]+)$/)   /* точка после «Е.С.» фразу не заканчивает */;
         return m ? <div><p>{say(typo(m[1]))}</p><p className="mds-text">{say(typo(m[2]))}</p></div> : <p>{say(typo(s.text))}</p>;
       })()}</div></section>); break;
@@ -768,7 +769,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
       </section>
       <main className="mds-main" key={lang}>
         {lang === "wait" ? null : out}
-        <section className="mds-scene" aria-label="Instagram"><div className="mds-col" style={{ maxWidth: 1024 }}>
+        <section className="mds-scene" aria-label="Instagram"><div className="mds-col" style={{ maxWidth: "var(--column)" }}>
           {!scenes.some((s) => s.t === "instagram") && <div className="mds-eyebrow mds-reveal">Instagram</div>}
           <ul className="mds-links">{["mahabhava", "gaurangers", "billions.x"].map((x, k) => (
             <li key={x} className="mds-reveal" style={vars({ "--d": `${k * 90}ms` })}><a href={INSTAGRAM + x} target="_blank" rel="noopener noreferrer"><span>@{x}</span><Chevron dir="right" /></a></li>
