@@ -56,18 +56,21 @@ export const sheet = (l: Tongue) => {
 
 /* A: середина, строка первого имени, строка второго, строка последнего. B: собралось, сошлось, встала ГАУРАНГА, круг. D: ширина слова на экране, буква первых двух имён, буква последнего, где кончается рисунок */
 /** Пучок струн и имя в нём: общий для двух сцен. Перед ним шейдер объявляет SHEET, лист с буквами. */
-export const CORD = `const int N = 30;
+export const CORD = `const int N = 28;
 float away(vec2 q, vec2 c, float u, int ch) { vec2 v = (q - c) / u / vec2(${BOX[0].toFixed(1)}, ${BOX[1].toFixed(1)}) + .5; if (v.x < 0. || v.x > 1. || v.y < 0. || v.y > 1.) return ${REACH.toFixed(2)}; vec3 m = texture(SHEET, v).rgb; return (1. - (ch == 0 ? m.r : ch == 1 ? m.g : m.b)) * ${REACH.toFixed(2)}; }
 // струна из тонких нитей. Звуча, она раскрывается в середине на всю высоту букв, и нити загораются там, где проходит имя: x — сами нити, y — имя в них, z — мягкий свет
 vec3 cord(vec2 q, vec2 c, float U, float u, int ch, float open, float halfw, float amp, float seed, float more) {
   float x = (q.x - c.x) / U, side = max(abs(q.x - c.x) - halfw, 0.) / U, fan = open * exp(-side * side * 90.), tall = u * 1.42 * fan + more * exp(-side * side * 6.), env = mix(exp(-x * x * 5.), .045 + .955 * (1. - exp(-side * side * 200.)), open) * exp(-side * 1.6);
   float a = amp * env, lean = 1. - .85 * open; if (abs(q.y - c.y) > a * 1.5 + tall * .5 + 60.) return vec3(0.);
   float a1 = x * 11. - T * 1.5 + seed, a2 = x * 23. + T * 1.1 + seed * 2., mid = a * (1. - .42 * lean) * (sin(a1 + 1.0) + .38 * sin(a2 + 1.6)), d = away(vec2(q.x, c.y + (q.y - c.y - mid) / max(fan, .04)), c, u, ch) * u, ink = smoothstep(u * .088, u * .050, d) * smoothstep(.45, .95, open);
-  vec2 r1 = vec2(sin(a1), cos(a1)), r2 = vec2(sin(a2), cos(a2)), t1 = vec2(sin(2. / float(N - 1)), cos(2. / float(N - 1))), t2 = vec2(sin(3.2 / float(N - 1)), cos(3.2 / float(N - 1))); float sum = 0., name = 0., glow = 0., thin = mix(.27, .52, ink) * max(1., U / 420.);
-  for (int i = 0; i < N; i++) {
-    float t = float(i) / float(N - 1), k = a * (1. - .85 * t * lean), h = k * (r1.x + .38 * r2.x) + (t - .5) * tall, s = k * (r1.y * 11. + 8.7 * r2.y) / U, dy = (q.y - c.y - h) / sqrt(1. + s * s), hit = exp(-dy * dy / thin), rim = mix(1. - .72 * t, .5 * (1. - pow(abs(t * 2. - 1.), 3.)), open);
-    sum += hit * rim; name += hit; glow += exp(-abs(dy) / 6.) * .007 * rim; r1 = vec2(r1.x * t1.y + r1.y * t1.x, r1.y * t1.y - r1.x * t1.x); r2 = vec2(r2.x * t2.y + r2.y * t2.x, r2.y * t2.y - r2.x * t2.x);
+  float g1 = 1. / float(N - 1), sl = a * (1. - .42 * lean) * (cos(a1 + 1.) * 11. + 8.7 * cos(a2 + 1.6)) / U, thin = (1. + sl * sl) * mix(.27, .52, ink) * max(1., U / 420.), wide1 = 1. / (thin * 5.), sum = 0., name = 0.; vec2 t1 = vec2(sin(2. * g1), cos(2. * g1)), t2 = vec2(sin(3.2 * g1), cos(3.2 * g1)), r1 = vec2(sin(a1), cos(a1)), r2 = vec2(sin(a2), cos(a2));
+  float k = a, dk = -a * .85 * lean * g1, y = c.y - .5 * tall - q.y, dy = tall * g1, t = 0.;
+  for (int i = 0; i < N; i++) {   // нить за нитью: синусы не считаются заново, а поворачиваются на один шаг
+    float d1 = y + k * (r1.x + .38 * r2.x), hit = max(0., 1. - d1 * d1 * wide1); hit *= hit; hit *= hit; float e = t * 2. - 1.;
+    sum += hit * mix(1. - .72 * t, .5 * (1. - e * e * abs(e)), open); name += hit; k += dk; y += dy; t += g1;
+    r1 = vec2(r1.x * t1.y + r1.y * t1.x, r1.y * t1.y - r1.x * t1.x); r2 = vec2(r2.x * t2.y + r2.y * t2.x, r2.y * t2.y - r2.x * t2.x);
   }
+  float span = tall * .5 + a * .25 * lean, off = abs(q.y - c.y - mid * .8) / (span + 16.), glow = .10 * exp(-off * off * 1.1) / (1. + span / 14.);
   return vec3(sum * mix(1., .42, open * exp(-side * 30.)) * (1. - ink), ink * (.16 + name * 1.05), glow + max(exp(-d / u * 7.) - .046, 0.) * .20 * smoothstep(.45, 1., open));
 }
 `;
