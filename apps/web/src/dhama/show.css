@@ -1132,7 +1132,7 @@
 
 /* мысль без рисунка: стих стоит в середине чистого экрана, крупно */
 .mds-vision.is-plain figure { top: 0; display: grid; align-content: center; background: none; } .mds .mds-vision.is-plain .mds-stage::before, .mds .mds-vision.is-plain .mds-step::before { display: none; } .mds-vision.is-plain .mds-steps { align-items: center; }
-.mds .mds-vision.is-plain blockquote { max-width: 22em; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
-@media (min-width: 735px) { .mds .mds-vision.is-plain blockquote { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } }
+.mds.mds.mds .mds-vision.is-plain blockquote { max-width: 22em; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
+@media (min-width: 735px) { .mds.mds.mds .mds-vision.is-plain blockquote { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } }
 .mds-tale-row.bare .mds-tale-many blockquote { max-width: 24em; } @media (min-width: 735px) { .mds .mds-tale-row.bare { grid-template-columns: minmax(0, 1fr); } .mds-tale-row.bare .mds-tale-many { grid-template-columns: 1fr 1fr; } }
 .mds .mds-tide .mds-dim { color: rgba(245, 245, 247, 0.72); } .mds .mds-tide .mds-dim em { color: var(--mds-ink); } .mds .mds-tide .mds-src small { color: rgba(245, 245, 247, 0.72); } .mds .mds-tide .roll li.long { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
