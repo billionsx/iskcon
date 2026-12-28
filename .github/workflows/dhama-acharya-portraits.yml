@@ -3,7 +3,7 @@ name: dhama-acharya-portraits (портреты ачарьев для сцены
 on:
   workflow_dispatch:
     inputs:
-      mode: { description: "sheet — посмотреть · store — положить в хранилище", type: string, default: "sheet" }
+      mode: { description: "sheet — посмотреть · frames — кадры ролика · frame — положить кадр · store — положить в хранилище", type: string, default: "sheet" }
       picks: { description: "имя=Файл.jpg|имя=Файл.jpg", type: string, default: "" }
 
 permissions:
@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q boto3 pillow
+      - run: pip install -q boto3 pillow imageio-ffmpeg
       - env:
           MODE: ${{ inputs.mode }}
           PICKS: ${{ inputs.picks }}
@@ -25,7 +25,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: d5cbe19470dc38599873eabfe148e6d1
           D1_DATABASE_ID: 6226aded-dd03-4e74-977f-9cd0b509e73d
         run: python tools/dhama/acharya_portraits.py
-      - if: inputs.mode == 'sheet'
+      - if: inputs.mode == 'sheet' || inputs.mode == 'frames'
         run: |
           git checkout --orphan t && git rm -rfq . && cp out/* . && rm -rf out && git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "портреты [skip ci]"

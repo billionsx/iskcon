@@ -2,6 +2,7 @@
 """Портреты трёх ачарьев для сцены «Беспрецедентная волна»: лучшие снимки Викисклада.
 
 MODE=sheet — ищет снимки, пишет таблицу и листы с размерами и лицензиями (в базу и хранилище не пишет);
+MODE=frames — кадры ролика из хранилища (PICKS: ключ) листом, каждые 2 с; MODE=frame — кладёт кадр (PICKS: имя=ключ@секунда);
 MODE=store — кладёт выбранные (PICKS: имя=Файл) в R2 site/acharya/ целиком, без обрезки и правки.
 """
 import io, json, os, sys, urllib.parse, urllib.request
@@ -40,6 +41,25 @@ if os.environ.get("MODE", "sheet") == "sheet":
                 d.text((x + 5, y + 320), f"{s + k} {m['title'][5:52]}\n{m['w']}x{m['h']} {m['lic']}", fill=(230, 230, 230))
             sh.save(out / f"acharya-{who}-{s // 20}.jpg", quality=85)
     (out / "acharya.json").write_text(json.dumps(allm, ensure_ascii=False, indent=1), encoding="utf-8")
+elif os.environ["MODE"].startswith("frame"):
+    import subprocess, imageio_ffmpeg
+    sys.path.insert(0, str(Path(__file__).resolve().parent)); import visits_media as vm
+    ff = imageio_ffmpeg.get_ffmpeg_exe(); out = Path("out"); out.mkdir(exist_ok=True)
+    def grab(key, sec, to): subprocess.run([ff, "-v", "error", "-y", "-ss", str(sec), "-i", key, "-frames:v", "1", "-q:v", "1", str(to)], check=True)
+    for pick in filter(None, os.environ["PICKS"].split("|")):
+        name, _, rest = pick.partition("="); key, _, sec = (rest or name).partition("@"); src = Path("/tmp") / key.replace("/", "_")
+        if not src.exists(): src.write_bytes(vm.s3().get_object(Bucket=vm.BUCKET, Key=key)["Body"].read())
+        if os.environ["MODE"] == "frame":
+            to = Path("/tmp") / f"{name}.jpg"; grab(str(src), sec, to); im = Image.open(to).convert("RGB"); b = io.BytesIO(); im.save(b, "JPEG", quality=93)
+            vm.s3().put_object(Bucket=vm.BUCKET, Key=f"site/acharya/{name}.jpg", Body=b.getvalue(), ContentType="image/jpeg", CacheControl="public, max-age=31536000, immutable"); print(f"::notice::{name}: {im.size}"); continue
+        sh = Image.new("RGB", (1960, 1500), (24, 24, 24)); d = ImageDraw.Draw(sh)
+        for k in range(28):
+            to = Path("/tmp") / f"f{k}.jpg"; t = 0.4 + k * 2
+            try: to.unlink(missing_ok=True); grab(str(src), t, to); im = Image.open(to).convert("RGB")
+            except Exception: break
+            im.thumbnail((274, 470)); x, y = (k % 7) * 280, (k // 7) * 375 if im.height < 370 else (k // 7) * 490; sh.paste(im, (x, y)); d.text((x + 6, y + 6), f"{t}", fill=(255, 255, 255))
+            im2 = Image.open(to).convert("RGB"); im2.thumbnail((540, 960)); im2.save(out / f"f{int(t * 10):04d}.jpg", quality=86)
+        sh.save(out / ("frames-" + src.stem + ".jpg"), quality=86)
 else:
     sys.path.insert(0, str(Path(__file__).resolve().parent)); import visits_media as vm
     for pair in filter(None, os.environ["PICKS"].split("|")):
