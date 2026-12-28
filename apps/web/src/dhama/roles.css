@@ -13,8 +13,8 @@
 
 /* свои слова */
 .mds.mds .mds-head { display: block; margin: 0; max-width: none; font-family: var(--font-display); font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); font-weight: 600; color: var(--mds-ink); text-wrap: balance; }
-.mds.mds .mds-rest { display: block; margin: 0; max-width: 34em; font-family: var(--font-text); font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); font-weight: 400; color: var(--mds-ink); text-wrap: pretty; }
-.mds.mds .mds-head + .mds-rest { margin-top: 20px; }
+.mds.mds .mds-rest { display: block; margin: 0; max-width: 34em; font-family: var(--font-text); font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); font-weight: 400; color: var(--mds-ink); text-wrap: wrap; }
+.mds.mds .mds-head + .mds-rest { margin-top: 20px; } .mds.mds .mds-rest + .mds-head { margin-top: 32px; }
 /* «Комментарий…» под стихом всегда одна мелкая серая строка, на двух языках */
 .mds.mds .mds-src:not(.sun *) small { font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: rgb(134, 134, 139); }
 /* где слова стоят по центру, продолжение стоит по той же середине */
