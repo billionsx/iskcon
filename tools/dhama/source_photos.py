@@ -13,6 +13,9 @@ RX = re.compile(r"https://(?:static|thb|optim)\.tildacdn\.\w+/[^\"')\s\\&]+\.(?:
 
 
 def grab(u):
+    if u.startswith("frame:"):   # кадр собственного ролика: frame:/media/…mp4,секунда
+        import subprocess; src, sec = u[6:].split(","); return subprocess.run(["ffmpeg", "-v", "error", "-ss", sec, "-i", "https://mahabhava.com" + src, "-frames:v", "1", "-f", "image2pipe", "-c:v", "png", "-"], capture_output=True).stdout or None
+    if u.startswith("/media/"): u = "https://mahabhava.com" + u
     try:
         with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=90) as r: return r.read()
     except Exception as e:
@@ -45,9 +48,11 @@ def put(pairs):
     from PIL import Image, ImageOps
     s3 = vm.s3()
     for p in pairs:
-        name, u = p.split("=", 1); d = grab(u)
+        name, u = p.split("=", 1); u, _, box = u.partition("#"); d = grab(u)   # адрес#слева,сверху,справа,снизу — часть снимка
         if not d: raise SystemExit(f"нет снимка {u}")
-        im = ImageOps.exif_transpose(Image.open(io.BytesIO(d))).convert("RGB"); b = io.BytesIO(); w = im.width
+        im = ImageOps.exif_transpose(Image.open(io.BytesIO(d))).convert("RGB"); b = io.BytesIO()
+        if box: im = im.crop(tuple(map(int, box.split(","))))
+        w = im.width
         if "/" in name:   # свой раздел хранилища: ширина под место на странице, больше исходной не бывает
             key, _, most = name.partition("@"); k = min(1, int(most or w) / w); im = im.resize((round(w * k), round(im.height * k)), Image.LANCZOS) if k < 1 else im; im.save(b, "WEBP", quality=86, method=6)
             s3.put_object(Bucket=vm.BUCKET, Key=f"{key}.webp", Body=b.getvalue(), ContentType="image/webp", CacheControl="public, max-age=31536000, immutable"); print(f"/media/{key}.webp", im.size, "было", w, len(b.getvalue()) // 1024, "КБ"); continue
