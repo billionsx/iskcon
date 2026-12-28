@@ -580,9 +580,17 @@
 .mds-earth + .mds-scene { padding-top: clamp(56px, 8vw, 104px); }
 
 /* двое соединяются в Одного: синий и золотой свет сходятся в золотой */
-.mds-union .mds-stage { display: grid; align-content: end; } .mds-union .mds-canvas-full { inset: 0; height: 100%; } .mds-calm .mds-union .mds-stage { padding-top: 62svh; } .mds-calm .mds-union .mds-canvas-full { position: absolute; height: 100%; }
-.mds-union figure { position: relative; z-index: 2; box-sizing: border-box; width: 100%; margin: 0; padding: 0 var(--mds-gutter) calc(env(safe-area-inset-bottom, 0px) + clamp(40px, 8svh, 84px)); text-align: center; }
+.mds-union { --m: clamp(0, calc((var(--p, 1) - 0.16) * 2.1), 1); --f: clamp(0, calc((var(--p, 1) - 0.56) * 4), 1); }
+.mds-union .mds-stage { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+.mds-lights { position: relative; container-type: size; } .mds-lights > * { --d: min(52vw, 34svh, calc(100cqh - 20px)); }
+.mds-lights i, .mds-lights b { position: absolute; left: 50%; top: calc(50% + 34px); width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); border-radius: 50%; will-change: transform, opacity; }
+.mds-lights i { opacity: calc(1 - 0.7 * var(--f)); }
+.mds-lights i:nth-child(1) { transform: translateX(calc(var(--d) * -0.41 * (1 - var(--m)))) scale(calc(0.86 + 0.14 * var(--m))); background: radial-gradient(circle, rgba(196, 214, 255, 0.95) 0%, rgba(84, 124, 246, 0.85) 16%, rgba(34, 62, 190, 0.6) 36%, rgba(16, 28, 104, 0.26) 54%, rgba(0, 0, 0, 0) 70%); }
+.mds-lights i:nth-child(2) { transform: translateX(calc(var(--d) * 0.41 * (1 - var(--m)))) scale(calc(0.86 + 0.14 * var(--m))); background: radial-gradient(circle, rgba(255, 249, 226, 0.98) 0%, rgba(250, 212, 104, 0.88) 16%, rgba(206, 146, 34, 0.56) 36%, rgba(112, 74, 10, 0.24) 54%, rgba(0, 0, 0, 0) 70%); }
+.mds-lights b { opacity: var(--f); transform: scale(calc(0.7 + 0.5 * var(--f))); background: radial-gradient(circle, rgb(255, 252, 240) 0%, rgba(255, 228, 142, 0.96) 13%, rgba(236, 184, 62, 0.72) 30%, rgba(150, 102, 18, 0.32) 50%, rgba(0, 0, 0, 0) 70%); }
+.mds-union figure { box-sizing: border-box; width: 100%; margin: 0; padding: 0 var(--mds-gutter) calc(env(safe-area-inset-bottom, 0px) + clamp(40px, 8svh, 84px)); text-align: center; }
 .mds-union blockquote { max-width: 34em; margin: 0 auto; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--mds-ink); text-wrap: balance; }
+@media (min-width: 1069px) { .mds-union .mds-lights > * { --d: min(40vw, 42svh, calc(100cqh - 84px)); } } .mds-calm .mds-lights { height: 60svh; }
 
 /* река имён */
 /* все имена равны; свет стоит посередине, и каждое имя проходит через него */
