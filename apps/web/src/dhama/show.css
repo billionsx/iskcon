@@ -154,6 +154,16 @@
   .mds-hero .mds-hero-logo img { width: clamp(100px, min(30vw, 15svh), 168px); } .mds-hero .mds-hero-logo + .mds-eyebrow { margin-top: 12px; font-size: 12px; }
   .mds-hero .mds-hero-slogan { margin-top: 3px; } .mds-hero .mds-hero-slogan + .mds-hero-lead { margin-top: 12px; font-size: clamp(15px, min(4.1vw, 2.3svh), 21px); line-height: 1.36; }
 }
+/* Широкий экран: вертикальный снимок стоит справа в свою полную чёткость, слева на чёрном — знак и слова. «Фото не качественное
+   на главной» (снимок владельца с Мака 28.12.2026): прежний кадр в 2000 точек растягивался на экран в 2880. */
+@media (min-aspect-ratio: 4/5) {
+  .mds-hero-side .mds-hero-img { left: auto; right: 0; width: 52vw; object-position: 50% 34%; transform-origin: 50% 40%; transform: scale(calc(1.06 - 0.06 * var(--p, 0))); -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0, 0, 0, 0.5) 13%, rgb(0, 0, 0) 30%), linear-gradient(to top, transparent 0, rgb(0, 0, 0) 22%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, rgba(0, 0, 0, 0.5) 13%, rgb(0, 0, 0) 30%), linear-gradient(to top, transparent 0, rgb(0, 0, 0) 22%); mask-composite: intersect; }
+  .mds-hero-side ~ .mds-hero-veil { background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 14%); }
+  .mds-hero-side ~ .mds-hero-copy { top: 0; right: 46vw; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 52px 0 0 max(22px, calc((100vw - 1180px) / 2)) !important; text-align: left; }
+  .mds-hero .mds-hero-side ~ .mds-hero-copy .mds-hero-logo img { width: clamp(120px, 22svh, 190px); filter: none; }
+  .mds-hero .mds-hero-side ~ .mds-hero-copy .mds-hero-slogan { margin: 14px 0 0 -0.05em; font-size: clamp(44px, 6.1vw, 118px); }
+  .mds-hero .mds-hero-side ~ .mds-hero-copy .mds-hero-lead { max-width: 25em; margin: 16px 0 0; }
+}
 .mds-hero-copy {
   position: absolute; left: 0; right: 0; bottom: 0; padding: 0 var(--mds-gutter) calc(env(safe-area-inset-bottom, 0px) + clamp(56px, 11svh, 120px));
   text-align: center; transform: translateY(calc(-90px * var(--p, 0))); opacity: calc(1 - 1.7 * var(--p, 0)); will-change: transform, opacity;
@@ -575,6 +585,10 @@
 .mds-vision .mds-by { margin-top: 16px; }
 .mds-vision-note { max-width: 30em; margin: 12px auto 0; font-family: var(--font-text); font-size: 12px; line-height: 1.42; color: rgb(134, 134, 139); text-wrap: balance; }
 .mds-vision figure > small { display: block; max-width: 30em; margin: 18px auto 0; font-size: 12px; line-height: 1.42; color: rgb(134, 134, 139); text-wrap: balance; }
+/* арка из лиан: слова в просвете, под пологом */
+.mds-vision.is-vines .mds-eyebrow { margin: 0 0 18px; } .mds-vision.is-vines blockquote.own { font-size: clamp(23px, 3.2vw, 44px); line-height: 1.2; }
+.mds-vision.is-vines figure { background: none; }
+@media (min-width: 760px) { .mds-vision.is-vines .mds-canvas-full { height: 100%; } .mds-vision.is-vines figure { inset: 0; display: grid; place-content: center; padding: 12svh 20vw 0; } .mds-vision.is-vines .mds-steps { align-items: center; } .mds-vision.is-vines blockquote.own { max-width: 19em; } }
 /* гирлянда обнимает слова: текст стоит внутри круга */
 .mds-vision.is-garland figure { inset: 0; display: grid; place-content: center; padding: 0 14vw; background: none; }
 .mds-vision.is-garland .mds-steps { align-items: center; }

@@ -46,7 +46,7 @@ type Scene = { proofs?: Proof[] } & (
   | { t: "road"; title: string; stops: Stop[] }
   | { t: "essay"; title: string | null; byline: string | null; paras: string[]; link: string | null }
   | { t: "guests"; guests: Guest[] }
-  | { t: "bridge"; n: number; title: string; say: string }   // связка: чем часть вытекает из прежней
+  | { t: "bridge"; n: number; title: string; say: string; fx?: VisionFx; more?: VisionPart[] }   // связка: чем часть вытекает из прежней
   | { t: "nums" }
   | { t: "verses"; items: Proof[] }   // несколько цитат об одном — одним блоком
   | { t: "chronicle"; months: Guest[] }
@@ -62,7 +62,7 @@ interface Anchor { t: Scene["t"] | "end"; has?: string }
 /** Путь читателя — слово владельца 28.12.2026: «единой красной нитью, путем, который знакомит читателя с Махабхава Дхамой».
  *  Часть: имя для меню, связка и блоки по порядку. Имя блока — вид и слова или снимок, по которым он узнаётся. */
 interface Pick { t: Scene["t"]; has?: string; look?: LookName }
-interface Plot { parts: { ch: string; say: string; of: (Pick | { look: LookName; of: Pick[] } | { verses: Pick[] } | "*")[] }[]; after?: Scene["t"][]; drop?: Pick[] }
+interface Plot { parts: { ch: string; say: string; fx?: VisionFx; more?: VisionPart[]; of: (Pick | { look: LookName; of: Pick[] } | { verses: Pick[] } | "*")[] }[]; after?: Scene["t"][]; drop?: Pick[] }
 
 interface RosterGroup { title: string; items: { name: string; id?: string }[] }
 interface Extras {
@@ -232,6 +232,7 @@ function build(blocks: Block[]) {
   // снимок, который стоит в галерее, в хронике не повторяется
   const shown = new Set((extras.scenes ?? []).flatMap((x) => (x.scene.t === "rail" ? x.scene.images : []))); if (extras.hero_tall) shown.add(extras.hero_tall);
   for (const s of scenes) if (s.t === "chronicle") s.months = s.months.map((m) => ({ ...m, items: m.items.filter((x) => !shown.has(x.src)) })).filter((m) => m.items.length);
+  if (hero && extras.hero_tall) scenes.push({ t: "figure", src: hero, cap: null });   // широкий снимок всей Дхамы стоит дальше, в свою величину: на весь экран Мака его точек не хватает
   return { scenes: extras.plot ? follow(scenes, extras.plot) : scenes, hero, lead, guests: stat, extras };
 }
 
@@ -242,7 +243,7 @@ function follow(scenes: Scene[], plot: Plot): Scene[] {
   for (const q of plot.drop ?? []) take(q);
   const tail = (plot.after ?? []).map((t) => take({ t })).filter((x): x is Scene => !!x);
   plot.parts.forEach((p, k) => {
-    out.push({ t: "bridge", n: k + 1, title: p.ch, say: p.say });
+    out.push({ t: "bridge", n: k + 1, title: p.ch, say: p.say, fx: p.fx, more: p.more });
     for (const q of p.of) {
       if (q === "*") { rest = out.length; continue; }
       if ("verses" in q) {
@@ -533,10 +534,10 @@ function Essay({ title, byline, text, link }: { title: string | null; byline: st
 
 /** Первый кадр: телефону — вертикальный снимок алтаря целиком, широкому экрану — широкий. */
 const HERO_TALL = "/media/site/725dd5451b3c0f1d2cda.jpeg";
-const Hero = ({ wide, tall }: { wide: string; tall: string }) => (
-  <picture>
+const Hero = ({ wide, tall, side }: { wide: string; tall: string; side: boolean }) => (
+  <picture className={side ? "mds-hero-side" : undefined}>
     <source media="(max-aspect-ratio: 4/5)" srcSet={sharp(tall)} />
-    <img className="mds-hero-img" src={sharp(wide)} alt="" fetchPriority="high" decoding="async" onError={liteFallback(wide)} />
+    <img className="mds-hero-img" src={side ? wide : sharp(wide)} alt="" fetchPriority="high" decoding="async" onError={liteFallback(wide)} />
   </picture>
 );
 
@@ -624,7 +625,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         if (proofs) out.push(proofs);
         if (!numsShown) { numsShown = true; out.push(nums(`${i}n`)); }
         break;
-      case "bridge": out.push(<Bridge key={i} n={s.n} title={s.title} say={s.say} />); break;
+      case "bridge": if (s.fx) { out.push(<Vision key={i} fx={s.fx} chapter={s.title} parts={[{ text: s.say, own: true, eyebrow: `${s.n}. ${s.title}` }, ...(s.more ?? [])]} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break; } out.push(<Bridge key={i} n={s.n} title={s.title} say={s.say} />); break;
       case "nums": out.push(nums(`${i}n`)); break;
       case "verses": out.push(<Proofs key={i} items={s.items} center={false} narrow={false} free icons={extras.icons} />); break;
       case "chapter":
@@ -700,7 +701,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
       <Menu name={name} root={root} onBack={cover ? undefined : onBack} />
       <section className="mds-hero" data-p="hero">
         <div className="mds-hero-pin">
-          {hero && <Hero wide={hero} tall={extras.hero_tall ?? HERO_TALL} />}
+          {hero && <Hero wide={extras.hero_tall ?? hero} tall={extras.hero_tall ?? HERO_TALL} side={!!extras.hero_tall} />}
           <div className="mds-hero-veil" aria-hidden />
           <div className="mds-hero-copy">
             {extras.slogan ? <h1 className="mds-hero-logo"><img src="/mahabhava-dhama-logo-white.svg" width={1091} height={1080} alt={`ISKCON ${name}`} /></h1> : <h1>{name}</h1>}

@@ -10,7 +10,7 @@
  */
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { say } from "./dasa";
-import { LEAVES, plant, sprig } from "./flora";
+import { LEAVES, plant, shoot, sprig } from "./flora";
 import { drawGoloka, drawJourney, drawMantra } from "./journey";
 import { Canvas, Pin, clamp, glow, smooth, stamp, step, type Draw } from "./stage";
 import { hotIn, typo } from "./canon";
@@ -514,17 +514,74 @@ const drawHeart: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
 };
 
-export const SCENES = { journey: drawJourney, mantra: drawMantra, goloka: drawGoloka, wait: drawWait, hidden: drawHidden, dharma: drawDharma, braid: drawBraid, one: drawOne, tree: drawTree, oceans: drawOceans, drop: drawDrop, garland: drawGarland, name: drawName, hill: drawHill, years: drawYears, lamps: drawLamps, waves: drawWaves, stars: drawStars, heart: drawHeart };
+
+/* ── лианы первого экрана ──
+ * Слово владельца 28.12.2026: «Сейчас начало презентации стало скучным, нужно вернуть лианы в начало куда-то». Живая арка: лианы
+ * поднимаются с двух сторон, смыкаются над словами и расцветают (ЧЧ Мадхья 19.151–155). Слова стоят в просвете и на рисунок не
+ * заходят. Лиана ступеней бхакти в шестой части — другая: там одна лиана растёт из семени по шестнадцати ступеням. */
+interface Vine { x: Float32Array; y: Float32Array; a: Float32Array; len: number; from: number; dur: number; thick: number; size: number; far: number; leaf: { i: number; side: number; k: number; t: number; f: number; b: number }[] }
+const ARCH: [number, number, number, number, number, ...[number, number][]][] = [   // начало, длительность, толщина, лист, даль, затем точки в долях экрана
+  [0, 0.5, 0.62, 0.72, 1, [0.17, 1.12], [0.115, 0.93], [0.15, 0.74], [0.085, 0.55], [0.125, 0.36], [0.075, 0.2], [0.15, 0.06], [0.23, -0.05]],
+  [0.02, 0.62, 1, 1, 0, [0.03, 1.12], [0.085, 0.9], [0.028, 0.68], [0.092, 0.46], [0.045, 0.27], [0.12, 0.115], [0.25, 0.085], [0.37, 0.035], [0.47, 0.062]],
+  [0.2, 0.5, 0.6, 0.8, 0, [-0.03, 0.42], [0.05, 0.33], [0.13, 0.245], [0.2, 0.2], [0.265, 0.235], [0.285, 0.3]],
+  [0.3, 0.45, 0.5, 0.7, 0, [0.31, -0.05], [0.325, 0.06], [0.375, 0.13], [0.365, 0.2]],
+];
+const VEIL: typeof ARCH = [   // телефон: полог над словами
+  [0, 0.5, 0.62, 0.74, 1, [-0.06, 0.02], [0.14, 0.07], [0.3, 0.025], [0.47, 0.08], [0.6, 0.06]],
+  [0.02, 0.6, 1, 1, 0, [-0.06, 0.5], [0.07, 0.43], [0.025, 0.33], [0.12, 0.24], [0.08, 0.15], [0.24, 0.095], [0.42, 0.125], [0.52, 0.1]],
+  [0.2, 0.5, 0.66, 0.84, 0, [-0.05, 0.2], [0.12, 0.17], [0.23, 0.205], [0.27, 0.28], [0.22, 0.335]],
+  [0.3, 0.45, 0.5, 0.74, 0, [0.4, -0.02], [0.37, 0.09], [0.43, 0.17], [0.4, 0.24]],
+];
+let arch: { key: string; U: number; all: Vine[] } | null = null;
+function vines(w: number, h: number) {
+  const key = `${w | 0}x${h | 0}`; if (arch?.key === key) return arch; const wide = w > 760, U = wide ? Math.min(h, w * 0.62) : Math.min(w * 1.35, h * 0.86), rnd = seeded(151); const all: Vine[] = [];
+  for (const row of wide ? ARCH : VEIL) for (const m of [0, 1]) {
+    const [from, dur, thick, size, far, ...P] = row; const Q = P.map(([x, y], i): [number, number] => [(m ? 1 - x : x) * w + (i && m ? (rnd() - 0.5) * U * 0.035 : 0), y * h + (i && m ? (rnd() - 0.5) * U * 0.05 : 0)]);
+    const N = 26 * (Q.length - 1), x = new Float32Array(N + 1), y = new Float32Array(N + 1), a = new Float32Array(N + 1); let len = 0;
+    for (let i = 0; i <= N; i++) { const s = Math.min(Q.length - 1.0001, i / 26), j = Math.floor(s), k = s - j; const G = (n: number) => Q[Math.max(0, Math.min(Q.length - 1, n))]; const c = (d: 0 | 1) => { const A = G(j - 1)[d], B = G(j)[d], C = G(j + 1)[d], D = G(j + 2)[d]; return 0.5 * (2 * B + (C - A) * k + (2 * A - 5 * B + 4 * C - D) * k * k + (3 * B - A - 3 * C + D) * k * k * k); }; x[i] = c(0); y[i] = c(1); if (i) len += Math.hypot(x[i] - x[i - 1], y[i] - y[i - 1]); }
+    for (let i = 0; i <= N; i++) { const p = Math.max(0, i - 1), q = Math.min(N, i + 1); a[i] = Math.atan2(y[q] - y[p], x[q] - x[p]); }
+    const L = U * 0.088 * size, gap = Math.max(1.4, (N * L * 0.36) / len); const leaf: Vine["leaf"] = []; for (let i = 2 + rnd() * 2, n = 0; i < N - 1; i += gap * (0.75 + rnd() * 0.5), n++) leaf.push({ i, side: n % 2 ? 1 : -1, k: 0.66 + rnd() * 0.56, t: rnd(), f: rnd(), b: rnd() });
+    all.push({ x, y, a, len, from: from + m * 0.03, dur, thick, size, far, leaf });
+  }
+  return (arch = { key, U, all });
+}
+const BARK: [string, string, string] = ["rgb(50,54,32)", "rgb(112,114,70)", "rgb(178,178,130)"];
+const drawVines: Draw = (g, w, h, p, t) => {
+  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const { U, all } = vines(w, h), wide = w > 760; const grow = p * 1.32, sun = smooth(p / 0.5);
+  g.globalCompositeOperation = "lighter"; aura(g, w / 2, wide ? h * 0.02 : h * 0.12, U * (0.62 + 0.12 * sun), 0.2 + 0.26 * sun); aura(g, w * 0.1, h * 0.16, U * 0.42, 0.16 * sun); aura(g, w * 0.9, h * 0.16, U * 0.42, 0.16 * sun); g.globalCompositeOperation = "source-over";
+  for (const far of [1, 0]) for (const v of all) {
+    if (v.far !== far) continue; const N = v.x.length - 1, tip = N * smooth((grow - v.from) / v.dur); if (tip < 1.5) continue; const dim = far ? 0.5 : 1, L = U * 0.088 * v.size;
+    const sw = (i: number) => Math.sin(t * 0.55 + i * 0.05 + v.from * 40) * U * 0.0035 * Math.min(1, i / 26), X = (i: number) => { const j = Math.min(N - 1, i | 0), k = i - j; return v.x[j] + (v.x[j + 1] - v.x[j]) * k + sw(i); }, Y = (i: number) => { const j = Math.min(N - 1, i | 0), k = i - j; return v.y[j] + (v.y[j + 1] - v.y[j]) * k; }; const per = v.len / N;
+    const n = Math.max(6, Math.min(70, Math.round(tip / 1.6))), pts: number[] = []; for (let i = 0; i <= n; i++) { const s = (tip * i) / n; pts.push(X(s), Y(s)); }
+    shoot(g, pts, (i) => U * 0.0125 * v.thick * (0.16 + 0.84 * Math.pow(clamp((tip * (1 - i / n) * per) / (U * 0.75)), 0.62)) * (1 + 0.06 * Math.sin(i * 1.7)), BARK, dim);
+    const one = (q: Vine["leaf"][number], id: number) => {
+      const d = ((tip - q.i) * per) / L; if (d <= 0.05) return; const k = smooth(d / 2.4), x = X(q.i), y = Y(q.i), a0 = v.a[Math.min(N, q.i | 0)]; const S = L * q.k * (0.14 + 0.86 * k); const wave = Math.sin(t * 0.7 + id * 1.7 + v.from * 9) * 0.05 + Math.sin(t * 0.31 + id) * 0.035; const a = a0 + q.side * (0.35 + (0.72 + q.t * 0.5) * k) + wave;
+      const px = x + Math.cos(a - q.side * 0.3) * S * 0.2, py = y + Math.sin(a - q.side * 0.3) * S * 0.2; if (S > 9) shoot(g, [x, y, (x + px) / 2, (y + py) / 2 - S * 0.02, px, py], () => Math.max(1, S * 0.042), ["rgb(62,70,38)", "rgb(122,130,78)", "rgb(178,182,126)"], dim);
+      const open = (0.24 + 0.76 * k) * (0.84 + 0.16 * Math.sin(q.t * 9 + t * 0.45)) * q.side, fresh = 1 - smooth((d - 1.4) / 2.6); if (fresh < 1) sprig(g, LEAVES[Math.floor(q.f * 2.99)], px, py, S, a + q.side * 0.14 * k, dim, open); if (fresh > 0.01) sprig(g, "young", px, py, S * 0.94, a + q.side * 0.14 * k, dim * fresh, open);
+    };
+    v.leaf.forEach((q, i) => { if (q.b < 0.5) one(q, i); }); v.leaf.forEach((q, i) => { if (q.b >= 0.5) one(q, i); });
+    v.leaf.forEach((q, i) => {   // цветы раскрываются там, где лиана уже окрепла
+      if (i % 5 !== 2) return; const d = ((tip - q.i) * per) / L, b = clamp((d - 2.2) / 5) * smooth((grow - 0.3 - q.t * 0.25) / 0.3); if (b <= 0.02) return; const wake = smooth((b - 0.25) / 0.6), S = L * (0.74 + 0.34 * q.f), x0 = X(q.i), y0 = Y(q.i), a = v.a[q.i | 0] - q.side * 1.25, x = x0 + Math.cos(a) * L * 0.42, y = y0 + Math.sin(a) * L * 0.42 + S * 0.05; const sway = Math.sin(t * 0.6 + i * 2.1) * 0.05;
+      shoot(g, [x0, y0, (x0 + x) / 2, (y0 + y) / 2 - L * 0.04, x, y], () => Math.max(1, L * 0.035), ["rgb(74,86,42)", "rgb(142,156,86)", "rgb(196,204,144)"], dim * b); if (wake < 1) sprig(g, "bud", x, y, S * 0.6, a + sway, dim * smooth(b / 0.2) * (1 - smooth((wake - 0.45) / 0.55)), 1);
+      if (wake > 0) { plant(g, "flower", x, y, S * (0.36 + 0.64 * wake), dim * smooth(wake / 0.5), q.t * 6 + sway - (1 - wake) * 0.7, 0.8 + 0.18 * q.k); if (!far) { g.globalCompositeOperation = "lighter"; light(g, x, y, S * 0.8, 0.12 * wake); g.globalCompositeOperation = "source-over"; } }
+    });
+    if (tip < N - 0.5 || p < 1) { const a = v.a[Math.min(N, tip | 0)], x = X(Math.min(N - 0.01, tip)), y = Y(Math.min(N - 0.01, tip)); sprig(g, "young", x, y, L * 0.56, a - 0.34 + Math.sin(t * 0.8) * 0.05, dim, -0.6); sprig(g, "young", x, y, L * 0.48, a + 0.4, dim, 0.56); }
+  }
+  g.globalCompositeOperation = "lighter"; for (let i = 0; i < 22; i++) { const u = (t * (0.018 + (i % 5) * 0.004) + i * 0.137) % 1, x = w * (((i * 0.618) % 1) + 0.02 * Math.sin(t * 0.3 + i)), y = h * (wide ? 1.02 - u * 1.05 : 0.5 - u * 0.5); light(g, x, y, U * (0.004 + 0.004 * (i % 3)), 0.55 * sun * Math.sin(u * Math.PI)); }   // пыльца в свете
+  g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
+};
+
+export const SCENES = { vines: drawVines, journey: drawJourney, mantra: drawMantra, goloka: drawGoloka, wait: drawWait, hidden: drawHidden, dharma: drawDharma, braid: drawBraid, one: drawOne, tree: drawTree, oceans: drawOceans, drop: drawDrop, garland: drawGarland, name: drawName, hill: drawHill, years: drawYears, lamps: drawLamps, waves: drawWaves, stars: drawStars, heart: drawHeart };
 /** Сколько действия проходит на входе: сцена встаёт уже живой, а не пустой. */
-const LEAD: Partial<Record<keyof typeof SCENES, number>> = { wait: 0.42, hidden: 0.42, dharma: 0.2, braid: 0.12, one: 0.1, tree: 0.36, oceans: 0.12, drop: 0.16, garland: 0.1, name: 0.03, hill: 0.24, years: 0.14, lamps: 0.16, waves: 0.05, stars: 0.12, heart: 0.2 };
+const LEAD: Partial<Record<keyof typeof SCENES, number>> = { vines: 0.34, wait: 0.42, hidden: 0.42, dharma: 0.2, braid: 0.12, one: 0.1, tree: 0.36, oceans: 0.12, drop: 0.16, garland: 0.1, name: 0.03, hill: 0.24, years: 0.14, lamps: 0.16, waves: 0.05, stars: 0.12, heart: 0.2 };
 /** Где кончается рисунок сцены, в долях её холста: [телефон, широкий экран]. Слово владельца 28.12.2026 о древе и светильниках:
  *  «Наляписто» — слова лежали на рисунке. Теперь на экране один образ, а под ним слова: холст растягивается так, чтобы
  *  этот край пришёлся ровно над первой строкой, сколько бы строк ни было и какой бы ни был телефон. */
-const FOOT: Partial<Record<keyof typeof SCENES, [number, number]>> = { waves: [0.5, 0.52], tree: [0.61, 0.61], lamps: [0.7, 0.7], drop: [0.7, 0.7], hill: [0.62, 0.68], oceans: [0.84, 0.84], heart: [0.64, 0.64], journey: [0.6, 0.6], goloka: [0.56, 0.58] };
+const FOOT: Partial<Record<keyof typeof SCENES, [number, number]>> = { vines: [0.56, 1], waves: [0.5, 0.52], tree: [0.61, 0.61], lamps: [0.7, 0.7], drop: [0.7, 0.7], hill: [0.62, 0.68], oceans: [0.84, 0.84], heart: [0.64, 0.64], journey: [0.6, 0.6], goloka: [0.56, 0.58] };
 /** Маха-мантра целиком и по порядку: каждое имя по очереди загорается, пока душа поднимается от мира к миру. */
 const MANTRA = ["Харе Кришна Харе Кришна", "Кришна Кришна Харе Харе", "Харе Рама Харе Рама", "Рама Рама Харе Харе"];
 export type VisionFx = keyof typeof SCENES;
-export interface VisionPart { text: string; sign?: string | null; own?: boolean; key?: string; note?: string; name?: string; img?: string; ar?: [number, number]; alt?: string }   // name — имя места или мира над словами
+export interface VisionPart { text: string; sign?: string | null; own?: boolean; key?: string; note?: string; name?: string; eyebrow?: string; img?: string; ar?: [number, number]; alt?: string }   // name — имя места или мира над словами
 
 /** Сцена: одна мысль на шаг. Одинокий стих стоит целиком, а свет идёт по его предложениям: текст не прыгает. */
 export function Vision({ fx, parts, legend, chapter, source, lit }: { fx: VisionFx; parts: VisionPart[]; legend?: string; chapter?: string; source: (sign: string) => ReactNode; lit: (text: string, key?: string) => ReactNode }) {
@@ -546,7 +603,7 @@ export function Vision({ fx, parts, legend, chapter, source, lit }: { fx: Vision
             : parts.map((x, k) => (
               <div key={k} {...step(k)}>
                 {x.img && <img className="mds-vision-pic" src={x.img} alt={x.alt ?? ""} width={x.ar?.[0]} height={x.ar?.[1]} style={{ "--ar": x.ar ? x.ar[0] / x.ar[1] : 1 } as CSSProperties} loading="lazy" decoding="async" />}
-                {x.name && <h3>{typo(x.name)}</h3>}
+                {x.eyebrow && <h2 className="mds-eyebrow">{typo(x.eyebrow)}</h2>}{x.name && <h3>{typo(x.name)}</h3>}
                 <blockquote className={x.own ? "own" : x.text.length > 260 ? "long" : undefined} style={x.own ? undefined : { ...SCRIPTURE_VOICE, hyphens: "manual" }}>{lit(typo(x.text), hotIn(typo(x.text), x.key))}</blockquote>
                 {x.sign && (x.own ? <div className="mds-by">{say(x.sign)}</div> : source(x.sign))}
                 {x.note && <p className="mds-vision-note">{typo(x.note)}</p>}
