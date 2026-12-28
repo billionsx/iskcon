@@ -15,11 +15,20 @@ export const LEAVES: Plant[] = ["leaf0", "leaf1", "leaf2"];
 type G = CanvasRenderingContext2D;
 
 let sheetIm: HTMLImageElement | null = null, asked = false;
+/** Репетиция: видеопроцессор один раз пробует всё, чем рисуют сцены, пока человек смотрит на первый экран. Иначе первая же
+ *  сцена на телефоне ждала до полусекунды, пока он примет файл с листвой и соберёт свои кисти. */
+function rehearse(im: HTMLImageElement) {
+  const c = document.createElement("canvas"); c.width = c.height = 600; const g = c.getContext("2d"); if (!g) return; c.setAttribute("aria-hidden", "true"); c.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;opacity:0.01;pointer-events:none;z-index:-1"; document.body.appendChild(c);
+  const steps = [() => { g.drawImage(im, 0, 0, 560, 560, 0, 0, 300, 300); g.save(); g.translate(300, 300); g.rotate(0.4); g.scale(1, 0.7); g.globalAlpha = 0.5; g.drawImage(im, 1012, 564, 300, 300, 0, 0, 120, 120); g.restore(); },
+    () => { g.globalCompositeOperation = "lighter"; const f = g.createRadialGradient(300, 300, 0, 300, 300, 300); f.addColorStop(0, "rgba(255,220,150,0.6)"); f.addColorStop(1, "rgba(255,220,150,0)"); g.fillStyle = f; g.fillRect(0, 0, 600, 600); g.drawImage(im, 304, 928, 300, 300, 80, 80, 90, 90); g.beginPath(); g.arc(200, 200, 40, 0, 6.3); g.fill(); g.globalCompositeOperation = "source-over"; },
+    () => { const f = g.createLinearGradient(0, 0, 600, 0); f.addColorStop(0, "rgb(160,184,255)"); f.addColorStop(1, "rgb(255,236,190)"); g.strokeStyle = f; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 300); g.bezierCurveTo(200, 100, 400, 500, 600, 300); g.stroke(); g.fillStyle = f; g.beginPath(); g.moveTo(10, 10); g.quadraticCurveTo(300, 60, 500, 400); g.lineTo(60, 500); g.fill(); g.font = "600 24px sans-serif"; g.fillText("Харе Кришна", 60, 60); for (let i = 0; i < 60; i++) g.fillRect(i * 9, 420, 2, 2); }];
+  steps.forEach((f, i) => { window.setTimeout(f, 60 + i * 140); }); window.setTimeout(() => { c.remove(); c.width = c.height = 1; }, 1200);
+}
 /** Файл просится один раз, заранее, и раскрывается в стороне от прокрутки; когда готов, сцены в покое перерисуют себя по
  *  событию «mds-flora». Копии уже лежат в файле: браузер ничего не режет и не считает. */
 export function warmFlora() {
   if (asked || typeof Image === "undefined") return; asked = true;
-  const im = new Image(); im.decoding = "async"; const done = () => { sheetIm = im; window.dispatchEvent(new Event("mds-flora")); };
+  const im = new Image(); im.decoding = "async"; const done = () => { sheetIm = im; rehearse(im); window.dispatchEvent(new Event("mds-flora")); };
   im.onload = () => { im.decode().then(done, done); }; im.onerror = () => { asked = false; }; im.src = sheet;
 }
 /** Рисунок нужного размера: ближайшая копия не меньше того, что видно на экране. */

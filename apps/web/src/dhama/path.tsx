@@ -95,7 +95,7 @@ const drawPath: Draw = (g, w, h, p, t) => {
     const yv = Y(2.62); const small = w < 700; const cols = small ? 60 : 130;
     for (let r = 0; r < 9; r++) for (let c = 0; c < cols; c++) {
       const x = ((c + (r % 2) * 0.5) / cols) * w; const y = yv + r * h * 0.011 + Math.sin(c * 0.42 + r * 0.9 - t * 1.6) * h * 0.006; if (y < -4 || y > h + 4) continue;
-      const k = 0.5 + 0.5 * Math.sin(c * 0.8 - r * 1.3 + t * 1.9); g.globalAlpha = (0.24 + 0.6 * k) * Math.sin(((r + 0.7) / 9.4) * Math.PI); g.fillStyle = "rgb(132,176,255)"; const s = 1.2 + 1.3 * k; g.fillRect(x, y, s, s);
+      const k = 0.5 + 0.5 * Math.sin(c * 0.8 - r * 1.3 + t * 1.9); g.globalAlpha = (0.24 + 0.6 * k) * Math.sin(((r + 0.7) / 9.4) * Math.PI) * smooth((y - h * 0.18) / (h * 0.05)); g.fillStyle = "rgb(132,176,255)"; const s = 1.2 + 1.3 * k; g.fillRect(x, y, s, s);
     }
   }
 
@@ -210,7 +210,7 @@ export function BhaktiPath({ source, lit }: { source: (sign: string) => ReactNod
   const stages = tr(STAGES);
   const verse = { ...SCRIPTURE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
   return (
-    <Pin len={1.6 + N * 0.92} steps={N} className="mds-way" label={t("Путь")} chapter={t("Путь")}>
+    <Pin len={1.6 + N * 0.74} steps={N} className="mds-way" label={t("Путь")} chapter={t("Путь")}>
       <Canvas draw={drawPath} className="mds-canvas-full" />
       <div className="mds-steps mds-way-vine">{stages.map((x, k) => <p key={k} {...step(k)}>{k < LIGHT && <><span style={verse}>{typo(x.vine)}</span><small>{english() ? x.at.replace("Мадхья", "Madhya") : x.at}</small></>}</p>)}</div>
       <ol className="mds-steps mds-way-say">{stages.map((x, k) => {
