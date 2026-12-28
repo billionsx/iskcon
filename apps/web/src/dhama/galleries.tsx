@@ -101,7 +101,7 @@ function Ribbon({ s, tap, n }: Look) {
 }
 
 /** 4 · Личности: портреты целиком, в ряду одной высоты, имена стоят на одной линии. */
-const Faces = (x: Look) => <Rows {...x} kind="faces" aim={[1.12]} wide={[3.4]} caps />;
+const Faces = (x: Look) => <Rows {...x} kind="faces" aim={[1.12]} wide={[2]} caps />;
 
 /** 5 · Течение: крупный ряд, за ним мельче и ещё мельче. */
 const Drift = (x: Look) => <Rows {...x} kind="drift" aim={[1.33, 2.1]} wide={[2.7, 4]} />;

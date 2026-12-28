@@ -76,7 +76,7 @@ const drawPath: Draw = (g, w, h, p, t) => {
   const still = t === 0 && p === 1; const q = still ? 9.4 : p * SPAN; const wide = w >= 900;
   const flood = still ? 0 : smooth((q - LIGHT + 0.42) / 0.55); const tip = reach(q);
   const u = Math.min(h, w * 1.9); const ox = wide ? w * 0.27 : w / 2; const signs = wide ? 0 : smooth((q - 6.7) / 0.5) * (1 - smooth((q - 7.9) / 0.5));   // девять признаков бхавы занимают пол-экрана: лиана уступает им место
-  const top = h * (wide ? 0.3 : 0.27 - 0.045 * signs) + (wide ? h * 0.2 : h * 0.09) * (1 - smooth((q - 2) / 2.2));
+  const top = h * (wide ? 0.3 : 0.27 - 0.018 * signs) + (wide ? h * 0.2 : h * 0.09) * (1 - smooth((q - 2) / 2.2));
   const foot = wide ? h * 1.1 : h * (0.57 - 0.11 * signs);   // ниже — слова
   const A = Math.min(u * 0.1, w * 0.2); const Y = (y: number) => top + (tip - y) * u;
   const bend = (y: number) => { const k = clamp(y / 0.35); return ox + A * k * (0.62 * Math.sin(y * 6.2) + 0.5 * Math.sin(y * 2.7 + 0.8)) + Math.sin(t * 0.45 + y * 3) * u * 0.004; };

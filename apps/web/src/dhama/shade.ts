@@ -154,7 +154,7 @@ void main() {
   if (br > .01) { vec2 u = (q - mid) / S.x; float a = atan(u.y, u.x), l = length(u); float ray = fbm(vec2(a * 5., T * .05)) * .6 + fbm(vec2(a * 14. + 3., -T * .07)) * .4; c = mix(c, vec3(1., .84, .54) * (.2 + 1.5 * exp(-l * 2.3) + 1.1 * pow(ray, 2.) * exp(-l * .9)) + vec3(1., .97, .9) * exp(-l * 5.) * 1.6, br); }
   float sp = sm((j - 7.8) / .6);
   if (sp > .01) { vec2 u = (q - vp) / S.y; float n = fbm(u * 2.2 + vec2(j * .12, T * .01)), z = fbm(u * 5. + n * 2.); float si = 1. - sm((j - 8.6) / .5); vec3 a = mix(vec3(.13, .05, .035), vec3(.04, .06, .18), si), b = mix(vec3(.75, .33, .16), vec3(.35, .5, .95), si); c = mix(c, a * (.4 + .9 * n) + b * pow(z, 3.) * .9 + vec3(1., .78, .46) * exp(-length(u) * 3.6) * .3, sp); c += rush(q, vp, 95., run * .8, 6.) * mix(vec3(1., .72, .3), vec3(.7, .82, 1.), si) * .8 * sp + rush(q, vp, 42., run + .2, 1.8) * vec3(1., .92, .76) * sp; }
-  c *= 1. - smoothstep(.06, .165, abs(q.y / S.y - .45));   /* небо сияет вокруг мира и растворяется, а не лежит плитой от края до края */
+  { float e = 1. - smoothstep(.03, .15, abs(q.y / S.y - .45)); c *= e * e; }   /* небо сияет вокруг мира и растворяется, а не лежит плитой от края до края */
   put(c, q, B); put(c, q, A);
   if (j > 11.4) { float g = sm((j - 11.5) / 1.3); vec2 u = (q - mid) / S.x; c = mix(c, vec3(.05, .025, .07), g * .94) + (vec3(1., .66, .4) * exp(-length(u) * 3.2) * .55 + vec3(.72, .2, .42) * exp(-length(u) * 1.7) * .3) * g * (1. - smoothstep(.04, .2, abs(q.y / S.y - .43))); }
   fin(c);
@@ -165,7 +165,7 @@ export const STAGES_OF_FLIGHT = 14;
 export const aloft = (p: number) => Math.max(0, p * (STAGES_OF_FLIGHT + 0.8) - 1);
 const BIG: Record<number, number> = { 0: 1.18, 1: 0.82, 2: 1.35, 3: 1, 4: 0.78, 8: 1, 9: 0.92, 10: 1.02, 11: 1.02 };
 /** Середина и размер мира: сверху над ним стоит маха-мантра, снизу — слова. */
-export const midair = (w: number, h: number): [number, number] => [h * (w > 760 ? 0.405 : 0.42), Math.min(w, h * 0.72) * (w > 760 ? 0.25 : 0.265)];
+export const midair = (w: number, h: number): [number, number] => { if (w > 760) return [h * 0.405, Math.min(w, h * 0.72) * 0.25]; const free = Math.max(80, h * 0.6 - 180); return [Math.max(h * 0.42, 180 + free / 2), Math.min(w * 0.265, h * 0.1908, free * 0.45)]; };
 export function place(k: number, w: number, h: number, p: number): number[] {
   const none = [0, 0, 0, -1]; if (!(k in BIG)) return none; const j = aloft(p), dz = k + 0.5 - j; const wide = w > 760, [cy, R1] = midair(w, h), R0 = R1 * BIG[k], cx = w / 2; if (k === 0 && dz > 0) return [cx, cy, R0, 0];
   if (dz > 0.2) { const e = Math.min(1, (dz - 0.2) / 1.3), s = Math.pow(e, 0.7); return [cx + (w * 0.56 - cx) * s, cy + (h * 0.15 - cy) * s, R0 * Math.exp(-4.4 * e), k]; }
