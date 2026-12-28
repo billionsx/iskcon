@@ -19,7 +19,7 @@ import { PlayGlyph, type Guest } from "./DhamaGuests";
 import { FilmViewer, type Frame } from "./FilmViewer";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 import { meter } from "./meter"; import { GlobeCanvas, Loop, Pin, River, WaveCanvas, calm, drawWave, entry, progress, step as at } from "./stage";
-import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName } from "./galleries";
+import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName, useColumns } from "./galleries";
 import { Course, Lineup } from "./course";
 import { Vision, flatDraws, rehearseScenes, type VisionFx, type VisionPart } from "./visions";
 import { english, setLang, t, tr, useLang, inRussian } from "./lang";
@@ -512,6 +512,21 @@ function Chain({ s }: { s: Extract<Scene, { t: "chain" }> }) {
   );
 }
 
+/** Длинная цитата в ряду карточек телефона: предложения вокруг главных слов, а целиком — по нажатию. Иначе одна карточка в три экрана
+ *  держит пустоту под соседними: «Конченные пустые места» (владелец, 28.12.2026). */
+const LONG = 190;
+function brief(text: string, hot?: string): string {
+  if (text.length <= LONG + 50) return text; const bits = text.match(/[^.!?…]+(?:[.!?…]+[»“”’)\]⁠]*\s*|$)/g) ?? [text]; if (bits.join("") !== text || bits.length < 2) return text;
+  let a = 0, z = 0; if (hot) { const at = text.indexOf(hot); let sum = 0; for (let i = 0; i < bits.length; i++) { if (sum <= at) a = i; if (sum < at + hot.length) z = i; sum += bits[i].length; } }
+  const size = () => bits.slice(a, z + 1).join("").length; for (let go = true; go;) { go = false; if (z < bits.length - 1 && size() + bits[z + 1].length <= LONG) { z++; go = true; } else if (a > 0 && size() + bits[a - 1].length <= LONG) { a--; go = true; } }
+  if (size() > text.length - 50) return text; const open = /^[«“]/.test(text) ? text[0] : "", shut = /[»”]\.?$/.exec(text)?.[0] ?? "";
+  return (a ? open + "…" : "") + bits.slice(a, z + 1).join("").trim() + (z < bits.length - 1 ? " …" + shut : "");
+}
+function CardQuote({ x, row }: { x: Proof; row: boolean }) {
+  const small = useColumns() < 3, [open, setOpen] = useState(false); const all = typo(x.text), hot = hotIn(all, x.key), short = row && small && !open ? brief(all, hot) : all;
+  return <><blockquote className={short.length < 90 ? "short" : short.length > 230 ? "long" : undefined} style={VERSE}><Lit text={short} hot={hot} /></blockquote>{short !== all && <button type="button" className="mds-card-more" onClick={() => setOpen(true)}>{t("Читать полностью")}</button>}</>;
+}
+
 /** Опора под словами даса: одна цитата или несколько рядом, каждая со своей ссылкой. */
 function Proofs({ items, center, narrow, free, icons }: { items: Proof[]; center: boolean; narrow: boolean; free?: boolean; icons?: Icon[] }) {
   // рядом — только короткие; длинный стих, или короткий без пары, занимает всю ширину
@@ -523,7 +538,7 @@ function Proofs({ items, center, narrow, free, icons }: { items: Proof[]; center
         <div className={`mds-proof-grid${items.length > 1 ? " many" : center ? " one" : ""}${free ? " free" : ""}`} style={vars({ "--cols": cols })}>{list.map((x, k) => (
           <figure key={k} className={"mds-reveal" + (items.length > 1 && !row.includes(x) ? " full" : "") + (icons?.some((y) => x.text.includes(y.has)) ? " with" : "")} style={vars({ "--d": `${(k % 2) * 120}ms` })}>
             {iconOf(x.text, icons)}
-            <blockquote className={x.text.length < 90 ? "short" : x.text.length > 230 ? "long" : undefined} style={VERSE}><Lit text={typo(x.text)} hot={hotIn(typo(x.text), x.key)} /></blockquote>
+            <CardQuote x={x} row={items.length > 1} />
             <Sign text={x.sign} gloss={x.gloss} />
           </figure>
         ))}</div>
@@ -684,7 +699,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         if (proofs) out.push(proofs);
         if (!numsShown) { numsShown = true; out.push(nums(`${i}n`)); }
         break;
-      case "bridge": if (s.fx) { out.push(<Vision key={i} fx={s.fx} chapter={s.title} part={s.n} parts={[{ text: s.say, own: true, eyebrow: `${s.n}. ${s.title}` }, ...(s.more ?? [])]} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break; } out.push(<Bridge key={i} n={s.n} title={s.title} say={s.say} bare={s.bare} />); break;
+      case "bridge": if (s.fx) { out.push(<Vision key={i} fx={s.fx} chapter={s.title} part={s.n} parts={[...(s.say ? [{ text: s.say, own: true, eyebrow: `${s.n}. ${s.title}` }] : []), ...(s.more ?? [])]} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break; } if (!s.say) { out.push(<div key={i} className="mds-mark" data-ch={typo(s.title)} data-part={s.n} />); break; }   /* вступление части снято словом владельца 28.12.2026: в меню часть остаётся и ведёт к первому блоку */ out.push(<Bridge key={i} n={s.n} title={s.title} say={s.say} bare={s.bare} />); break;
       case "nums": out.push(nums(`${i}n`)); break;
       case "verses": out.push(<Proofs key={i} items={s.items} center={false} narrow={false} free icons={extras.icons} />); break;
       case "chapter":

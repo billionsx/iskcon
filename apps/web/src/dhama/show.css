@@ -461,7 +461,7 @@
 @media (min-width: 1069px) { .mds-union .mds-lights > * { --d: min(40vw, 42svh, calc(100cqh - 84px)); } }
 
 /* ════ закреплённые сцены: экран стоит, прокрутка ведёт действие (stage.tsx) ════ */
-.mds-pin { position: relative; height: calc(100svh * var(--len, 3)); margin-top: clamp(40px, 8vw, 120px); }
+.mds-pin { position: relative; height: calc(100svh * var(--len, 3)); margin-top: clamp(0px, 5vw - 20px, 72px); }
 .mds-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .mds-canvas { position: absolute; display: block; pointer-events: none; }
 .mds-steps { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
@@ -593,6 +593,7 @@
 .mds-gloss dd { margin: 0; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--mds-ink-2); }
 .mds-quote .mds-gloss, .mds-proof-grid.one .mds-gloss { margin-left: auto; margin-right: auto; text-align: center; }
 .mds-proof-grid.many .mds-src { margin-top: 20px; }
+.mds-card-more { justify-self: start; align-self: flex-start; margin: 10px 0 0; padding: 0; border: 0; background: none; font-family: var(--font-text); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--mds-gold-a); cursor: pointer; }
 /* слова не рвутся посередине: перенос — только между словами */
 .mds, .mds * { hyphens: manual; -webkit-hyphens: manual; }
 .mds, .mds * { overflow-wrap: normal; word-break: normal; }
@@ -612,11 +613,12 @@
 /* ════ живые сцены: слово и стих, которые видно (visions.tsx) ════ */
 .mds-canvas-full { inset: 0; width: 100%; height: 100%; }
 /* рисунок стоит над словами и под ними не лежит: край образа приходится на первую строку, ниже — чистый чёрный */
-.mds-vision .mds-canvas-full { bottom: auto; height: min(140svh, calc(var(--room, 56svh) / var(--foot, 0.6))); }
-@media (min-width: 735px) { .mds-vision .mds-canvas-full { height: min(140svh, calc(var(--room, 60svh) / var(--foot-w, 0.6))); } }
+.mds-vision .mds-canvas-full { bottom: auto; height: min(140svh, calc(var(--sky, var(--room, 56svh)) / var(--foot, 0.6))); }
+@media (min-width: 735px) { .mds-vision .mds-canvas-full { height: min(140svh, calc(var(--sky, var(--room, 60svh)) / var(--foot-w, 0.6))); } }
 .mds-vision.is-garland .mds-canvas-full { height: 100%; }   /* слова стоят внутри гирлянды */
 .mds-vision figure { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 56px var(--mds-gutter) calc(env(safe-area-inset-bottom, 0px) + clamp(30px, 5svh, 64px)); text-align: center; background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgb(0, 0, 0) 46px); }
-.mds-vision .mds-steps { align-items: start; justify-items: center; }   /* имя и первая строка всегда на одной высоте */
+.mds-vision .mds-steps { align-items: end; justify-items: center; }   /* слова стоят у нижнего поля, рисунок над ними растёт до самых слов */
+.mds-vision:not(.is-garland):has(.mds-step) figure { background: none; } .mds-vision:not(.is-garland):not(.mds-calm *) .mds-step:not(:has(> .mds-vision-pic))::before { content: ""; position: absolute; z-index: -1; left: -100vw; right: -100vw; top: -46px; bottom: -100px; background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgb(0, 0, 0) 46px); }
 .mds-vision blockquote { max-width: 28em; margin: 0 auto; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--mds-ink); text-wrap: balance; }
 .mds-vision blockquote.own { font-family: var(--font-display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); text-wrap: balance; }
 .mds-vision blockquote.long { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); }
@@ -638,10 +640,12 @@
 .mds-vision.is-vines figure { background: none; }
 @media (min-width: 735px) { .mds-vision.is-vines .mds-canvas-full { height: 100%; } .mds-vision.is-vines figure { inset: 0; display: grid; place-content: center; padding: 12svh 20vw 0; } .mds-vision.is-vines .mds-steps { align-items: center; } .mds-vision.is-vines blockquote.own { max-width: 19em; } }
 /* гирлянда обнимает слова: текст стоит внутри круга */
+.mds-mark { height: 0; }
 .mds-vision.is-garland figure { inset: 0; display: grid; place-content: center; padding: 0 14vw; background: none; }
 .mds-vision.is-garland .mds-steps { align-items: center; }
 .mds-vision.is-garland blockquote { max-width: 19em; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
 @media (min-width: 735px) { .mds-vision.is-garland figure { padding: 0 24vw; } }
+@media (max-width: 734px) { .mds-vision.is-garland figure { padding-top: 46px; } }
 
 /* ════ галереи: четырнадцать раскладок, кадр везде целиком, ни одна не держит страницу (galleries.tsx) ════ */
 .mds-look { padding: var(--mds-gap) 0 0; }

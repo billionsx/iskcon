@@ -233,7 +233,7 @@ export function Gallery({ look, ...s }: Shots & { look: LookName }) {
 
 const many = (n: number, a: string, b: string, c: string) => { const d = n % 10, h = n % 100; return `${n} ${d === 1 && h !== 11 ? a : d > 1 && d < 5 && (h < 12 || h > 14) ? b : c}`; };
 
-function useColumns() {
+export function useColumns() {
   const [n, setN] = useState(() => (typeof window !== "undefined" && window.matchMedia("(min-width: 735px)").matches ? 3 : 2));
   useEffect(() => { const q = window.matchMedia("(min-width: 735px)"); const on = () => setN(q.matches ? 3 : 2); on(); q.addEventListener?.("change", on); return () => q.removeEventListener?.("change", on); }, []);
   return n;

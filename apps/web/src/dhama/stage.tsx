@@ -14,6 +14,11 @@ import { SHADES, globe, studio, type Shade } from "./shade";
 export const progress = new WeakMap<Element, number>();
 /** Вход сцены: 0 — её верх у нижнего края экрана, 1 — сцена заняла экран. */
 export const entry = new WeakMap<Element, number>();
+/** Сколько места у рисунка на каждом шаге сцены, доля холста: слова короче — рисунок растёт и занимает экран до самых слов (visions.tsx). */
+export const sky = new WeakMap<Element, number[]>();
+const skyAt = (pin: Element | null) => { const L = pin && sky.get(pin); return L?.length ? L[Math.min(L.length - 1, Math.max(0, Number((pin as HTMLElement).dataset.k ?? 0)))] ?? 1 : 1; };
+/** Рисунок идёт к своей новой величине мягко, за полсекунды. */
+const glide = (from: number, to: number, gap: number) => (Math.abs(to - from) < 0.002 ? to : from + (to - from) * (1 - Math.exp(-Math.min(gap, 64) / 170)));
 export const calm = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const vars = (o: Record<string, string | number>) => o as unknown as CSSProperties;
@@ -70,7 +75,7 @@ function Glass({ shade, className, lead, onFlat }: { shade: Shade; className?: s
   useEffect(() => {
     const box = ref.current; if (!box) return; const pin = box.closest("[data-p]"), still = calm(), me = {};
     const aim = () => { const q = (pin && progress.get(pin)) ?? 0; return lead ? lead * smooth((pin && entry.get(pin)) ?? 0) + (1 - lead) * q : q; };
-    let raf = 0, shown = false, p = -1, last = 0, odd = false, w = 0, h = 0, H = 0, top = 0, made = -1, bye: (() => void) | null = null, done = false; const beat = glass;
+    let raf = 0, shown = false, p = -1, last = 0, odd = false, w = 0, h = 0, H = 0, top = 0, made = -1, grow = -1, bye: (() => void) | null = null, done = false; const beat = glass;
     const st = () => studio();
     // over — небо сцены идёт во весь экран, от края до края, а мир стоит на своём месте: ни звёзды, ни сияние не обрываются линией
     // На широком экране холст один и того же размера: сцена занимает на нём свой угол, а рамка (hull) показывает только его. Менять размер нельзя: страница ждёт весь видеопроцессор.
@@ -82,12 +87,12 @@ function Glass({ shade, className, lead, onFlat }: { shade: Shade; className?: s
       const d = Math.min(shade.scale, window.devicePixelRatio || 1) * (shade.dense ? Math.max(0.8, GLASS[made]) : GLASS[made]), W = Math.max(1, Math.round(w * d)), V = Math.max(1, Math.round(H * d)); if (c.width !== W) c.width = W; if (c.height !== V) c.height = V; s.area(W, V); c.style.width = "100%"; c.style.height = "100%";
     };
     const take = (c: HTMLCanvasElement) => { if (owner === me) return; owner = me; hull?.remove(); hull = document.createElement("div"); hull.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;opacity:0"; c.style.cssText = "position:absolute;left:0;bottom:0"; hull.appendChild(c); box.appendChild(hull); made = -1; const mine = hull; requestAnimationFrame(() => { mine.style.transition = "opacity 0.5s"; }); };
-    const once = () => { const s = st(); if (!s?.ready(shade)) return; take(s.canvas); if (made < 0) size(s.canvas); if (!w) return; s.paint(shade, w, H, still ? 1 : p < 0 ? (p = aim()) : p, still ? 20 : performance.now() / 1000, top, h); if (still) keep(s.canvas); else if (hull) hull.style.opacity = "1"; };
+    const once = () => { const s = st(); if (!s?.ready(shade)) return; take(s.canvas); if (made < 0) size(s.canvas); if (!w) return; s.paint(shade, w, H, still ? 1 : p < 0 ? (p = aim()) : p, still ? 20 : performance.now() / 1000, top, h, grow < 0 ? (grow = skyAt(pin)) : grow); if (still) keep(s.canvas); else if (hull) hull.style.opacity = "1"; };
     const drop = () => { if (owner !== me) return; owner = null; hull?.remove(); hull = null; const s = st(); if (s && !s.fix()) s.canvas.width = s.canvas.height = 1; };
     const keep = (c: HTMLCanvasElement) => { const q = easel(), k = c.width / (parseFloat(c.style.width) || c.width), wide = c.style.width.endsWith("px"), W = wide ? Math.round(w * k) : c.width, V = wide ? Math.round(H * k) : c.height; q.width = W; q.height = V; q.style.cssText = "position:absolute;inset:0;width:100%;height:100%"; q.getContext("2d")?.drawImage(c, 0, c.height - V, W, V, 0, 0, W, V); box.replaceChildren(q); owner = null; hull = null; done = true; };   // без движения сцене хватает одного снимка
     const tick = (now: number) => {
-      raf = 0; if (!shown) return; raf = requestAnimationFrame(tick); const s = st(); if (!s || s.dead(shade)) { onFlat(); return; } if (!s.ready(shade)) { s.want(shade); return; } const gap = last ? now - last : 16.7; last = now; const from = p; p = aim();   // ход уже сглажен в MahabhavaShow
-      odd = !odd; if (p === from && odd && w < 735 && owner === me) return;
+      raf = 0; if (!shown) return; raf = requestAnimationFrame(tick); const s = st(); if (!s || s.dead(shade)) { onFlat(); return; } if (!s.ready(shade)) { s.want(shade); return; } const gap = last ? now - last : 16.7; last = now; const had = grow; if (grow >= 0) grow = glide(grow, skyAt(pin), gap); const from = p; p = aim();   // ход уже сглажен в MahabhavaShow
+      odd = !odd; if (p === from && had === grow && odd && w < 735 && owner === me) return;
       beat.tick(gap); if (beat.worn > 4) { onFlat(); return; } once();
     };
     const io = new IntersectionObserver((es) => { if (!es[es.length - 1].isIntersecting) return; const s = st(); if (!s || s.dead(shade)) { onFlat(); return; } bye ??= s.on(() => { if (s.dead(shade)) onFlat(); else if (still && !done && box.isConnected) once(); }); s.want(shade); if (still && !done) once(); }, { rootMargin: "120% 0px" });
@@ -108,20 +113,21 @@ function Flat({ draw, className, lead }: { draw: Draw; className?: string; lead:
   useEffect(() => {
     const box = ref.current; if (!box) return; let c: HTMLCanvasElement | null = null, g: CanvasRenderingContext2D | null = null;
     const pin = box.closest("[data-p]"); const still = calm(); const now0 = () => { const q = (pin && progress.get(pin)) ?? 0; return lead ? lead * smooth((pin && entry.get(pin)) ?? 0) + (1 - lead) * q : q; };
-    let raf = 0, seen = false, eyed = false, p = -1, w = 0, h = 0, made = -1, last = 0, odd = false;
-    const paint = (q: number, t: number) => { if (g) draw(g, w, h, q, t); };
+    let raf = 0, seen = false, eyed = false, p = -1, w = 0, h = 0, made = -1, last = 0, odd = false, grow = -1;
+    const paint = (q: number, t: number) => { if (!g) return; if (grow < 0) grow = skyAt(pin); if (grow < 1) g.clearRect(0, 0, w, h); draw(g, w, h * grow, q, t); };
     const size = () => {
       w = box.clientWidth; h = box.clientHeight; if (!w || !h) return; if (first) { first = false; if (w > 1100) flats.g = 0; } if (made < 0) made = flats.step();
       if (!c) { c = lend(); g = c.getContext("2d"); box.appendChild(c); } if (!g) return;
       const d = fit(w, h, Math.min(GRADES[still ? 0 : made], window.devicePixelRatio || 1)), W = Math.max(1, Math.round(w * d)), H = Math.max(1, Math.round(h * d));
       if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } else { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, W, H); } g.setTransform(d, 0, 0, d, 0, 0);
     };
-    let leave = 0; const free = () => { if (c) back(c); c = g = null; made = -1; clearTimeout(leave); if (draw.drop) leave = window.setTimeout(draw.drop, 5000); };
+    let leave = 0; const free = () => { if (c) back(c); c = g = null; made = grow = -1; clearTimeout(leave); if (draw.drop) leave = window.setTimeout(draw.drop, 5000); };
     const tick = (now: number) => {
       raf = 0; if (!seen || !eyed) return; raf = requestAnimationFrame(tick);
       const gap = last ? now - last : 16.7; last = now;
+      const want = skyAt(pin), had = grow; if (grow >= 0) grow = glide(grow, want, gap);
       const from = p; p = now0();   // ход сглаживает MahabhavaShow, один на рисунок, слова и свет: на быстром свайпе он не прыгает (слово владельца 28.12.2026)
-      odd = !odd; if (p === from && odd && w < 735) return;   // телефон в покое бережёт заряд: живому свету хватает половины кадров; на Маке движение всегда во все кадры
+      odd = !odd; if (p === from && had === grow && odd && w < 735) return;   // телефон в покое бережёт заряд: живому свету хватает половины кадров; на Маке движение всегда во все кадры
       flats.tick(gap);
       paint(p, now / 1000);
     };
