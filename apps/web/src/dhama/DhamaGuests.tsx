@@ -54,7 +54,7 @@ function Tile({ item, label, note, onOpen }: { item: GuestItem; label: string; n
   );
 }
 
-export function DhamaGuests({ guests, title = "Гости Дхамы", label, feed = false }: { guests: Guest[]; title?: string | null; label?: string; feed?: boolean }) {
+export function DhamaGuests({ guests, title = "Гости Махабхава Дхамы", label, feed = false }: { guests: Guest[]; title?: string | null; label?: string; feed?: boolean }) {
   const [open, setOpen] = useState<{ row: number; at: number } | null>(null);
   const list = guests.filter((g) => g.items?.length);
   if (!list.length) return null;
@@ -64,7 +64,7 @@ export function DhamaGuests({ guests, title = "Гости Дхамы", label, fe
     return { kind: it.kind === "video" ? "video" : "image", src: it.src, poster: it.poster, title: w.title, sub: w.sub };
   }) : [];
   return (
-    <section className={feed ? "mds-rows mds-feed" : "mds-rows"} aria-label={title ?? label ?? "Гости Дхамы"}>
+    <section className={feed ? "mds-rows mds-feed" : "mds-rows"} aria-label={title ?? label ?? "Гости Махабхава Дхамы"}>
       {title && <h2 className="mds-rows-title">{title}</h2>}
       {list.map((g, gi) => {
         const frames = framesOf(g);

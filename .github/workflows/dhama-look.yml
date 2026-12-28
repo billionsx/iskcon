@@ -1,6 +1,6 @@
 name: dhama-look
 # Вся страница презентации со словами до публикации, на размерах телефона и широкого экрана. Ничего не выкладывает.
-on: { workflow_dispatch: { inputs: { only: { description: "классы сцен через запятую", required: false, default: "" }, sizes: { default: '["402 710"]' } } } }
+on: { workflow_dispatch: { inputs: { only: { description: "классы сцен через запятую", required: false, default: "" }, sizes: { default: '["402 710"]' }, engine: { description: "webkit — движок Safari", default: "chromium" } } } }
 permissions: { contents: write }
 jobs:
   look:
@@ -10,7 +10,7 @@ jobs:
     strategy: { fail-fast: false, matrix: { size: "${{ fromJSON(inputs.sizes) }}", part: [0, 1, 2, 3] } }
     steps:
       - uses: actions/checkout@v4
-      - env: { ONLY: "${{ inputs.only }}", PART: "${{ matrix.part }}" }
+      - env: { ONLY: "${{ inputs.only }}", PART: "${{ matrix.part }}", ENGINE: "${{ inputs.engine }}" }
         run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && (npm i playwright@1.57.0 esbuild@0.25.0 react@19 react-dom@19 2>&1 | tail -2) && cp "$GITHUB_WORKSPACE/tools/dhama/page_shots.mjs" . && timeout 560 node page_shots.mjs "$GITHUB_WORKSPACE" ${{ matrix.size }} "$ONLY"
       - name: Ленты — в пробную ветку dhama-look-N
         if: always()
