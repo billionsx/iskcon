@@ -22,6 +22,16 @@ const c = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFac
 const open = async () => { down = false; p = await c.newPage(); p.on("crash", () => { down = true; console.log("страница упала, открываю заново", LAST); }); p.on("pageerror", (e) => console.log("ОШИБКА", e.message.slice(0, 300)));
 await p.goto("http://localhost:8098/" + (EN ? "" : "ru")); await p.waitForSelector(".mds-pin", { timeout: 40000 }); await p.waitForTimeout(3500); };
 await open();
+// лента прокрутки: strip — первые три экрана через равный шаг, вниз и обратно; заодно — что движется само и сколько холстов живо
+if (only.includes("strip")) {
+  if (Number(process.env.PART)) process.exit(0); const gap = Math.round(H / 5);
+  for (const [dir, list] of [["d", Array.from({ length: 18 }, (_, i) => i * gap)], ["u", [H * 1.2, H * 0.8, H * 0.4, 0].map(Math.round)]]) for (const y of list) {
+    const from = await p.evaluate(() => document.querySelector(".mds").scrollTop); for (let i = 1; i <= 8; i++) { await p.evaluate((v) => { document.querySelector(".mds").scrollTop = v; }, from + ((y - from) * i) / 8); await p.waitForTimeout(16); } await p.waitForTimeout(260);
+    console.log("СЦЕНА ход", dir, y, JSON.stringify(await p.evaluate(() => ({ само: document.getAnimations().filter((a) => a.playState === "running" && a.effect?.getComputedTiming().iterations === Infinity).map((a) => a.animationName + ":" + a.effect.target?.className).slice(0, 12), холсты: [...document.querySelectorAll("canvas")].filter((c) => c.width > 1).map((c) => c.parentElement?.closest("section")?.className.slice(0, 40) + " " + c.width + "x" + c.height) }))));
+    await p.screenshot({ path: `shots/strip-${dir}-${String(y).padStart(5, "0")}-${W}.jpg`, type: "jpeg", quality: 80 });
+  }
+  process.exit(0);
+}
 // проход по навигации: первый экран, шапка вниз и вверх, лист, переход в каждую часть, адрес части, пропуск сцены, возвращение
 if (only.includes("nav")) {
   if (Number(process.env.PART)) process.exit(0); let k = 0; const snap = async (n) => { await p.screenshot({ path: `shots/nav-${String(k++).padStart(2, "0")}-${n}-${W}.jpg`, type: "jpeg", quality: 84 }); };

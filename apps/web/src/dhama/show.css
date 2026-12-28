@@ -139,13 +139,14 @@
 .mds-skip.on { opacity: 1; visibility: visible; transform: none; transition: opacity 0.6s 0.5s var(--mds-ease), transform 0.6s 0.5s var(--mds-ease), visibility 0s 0.5s; } .mds-skip:hover { color: rgb(255, 255, 255); background: rgba(72, 72, 74, 0.86); } .mds-skip:active { transform: scale(0.94); }
 /* вернувшийся читатель продолжает с того же места */
 .mds-resume { position: fixed; z-index: 50; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 10px); height: 38px; padding: 0 18px; border: none; border-radius: 19px; cursor: pointer; transform: translateX(-50%); white-space: nowrap; font-family: var(--font-text); font-size: 15px; font-weight: 400; letter-spacing: -0.01em; color: rgba(245, 245, 247, 0.86); background: rgb(44, 44, 46); animation: mds-hero-in 0.7s 0.6s var(--mds-ease) both; }
+.mds-resume.gone { visibility: hidden; opacity: 0; animation: none; }
 .mds-resume::after { content: ""; position: absolute; inset: -6px 0; } .mds-resume b { font-weight: 600; color: rgb(255, 255, 255); }
 @media (prefers-reduced-motion: reduce) { .mds-nav, .mds-menu, .mds-nav.open .mds-menu, .mds-burger i, .mds-cut, .mds-cut.on, .mds-skip, .mds-skip.on { transition: none; } .mds-resume { animation: none; } }
 /* узлы красной нити: начала семи частей */
 .mds-knots { position: fixed; top: 0; left: 0; right: 0; z-index: 62; height: 0; pointer-events: none; } .mds-knots i { position: absolute; left: -20px; top: -1px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: rgb(255, 214, 200); }
 .mds-hero h1.mds-hero-logo { margin: 0; line-height: 0; text-shadow: none; }
-.mds-hero-logo img { width: clamp(132px, min(32vw, 17.5svh), 176px); height: auto; filter: drop-shadow(0 1px 10px rgba(0, 0, 0, 0.7)); }
-.mds-hero-logo + .mds-eyebrow { margin-top: 18px; }
+.mds-hero-logo img { width: clamp(132px, min(32vw, 17.5svh), 184px); height: auto; filter: drop-shadow(0 1px 10px rgba(0, 0, 0, 0.7)); }
+.mds-hero-logo + .mds-hero-slogan { margin-top: 26px; }
 .mds-sign { padding: 0 var(--mds-gutter) calc(var(--mds-gap) + env(safe-area-inset-bottom, 0px)); text-align: center; }
 .mds-sign img { display: block; width: clamp(270px, 28vw, 380px); height: auto; margin: 0 auto; }
 .mds-progress { position: fixed; top: 0; left: 0; z-index: 61; height: 2px; width: 100%; transform: scaleX(0); transform-origin: 0 50%; will-change: transform; background: linear-gradient(90deg, rgb(150, 24, 18), rgb(232, 58, 44) 40%, rgb(255, 120, 74)); box-shadow: 0 0 8px rgba(255, 82, 54, 0.6); }
@@ -157,41 +158,39 @@
 .mds-cta:active { transform: scale(0.96); }
 
 /* ── герой: кадр во весь экран, медленно отъезжает и гаснет под текстом ── */
-/* кадр стоит на месте, а страница наезжает на него сверху, как занавес */
+/* Первый экран идёт за пальцем целиком: снимок, знак и слова одним листом, один к одному. Слово владельца 28.12.2026: «На маке уже первый
+   и второй экран криво скролятся» — снимок стоял, слова ползли, а край страницы резал и слова, и Божеств. */
 .mds-hero { position: relative; height: 100svh; }
 /* Закреплённый слой не ловит колесо и палец: прокрутка от закреплённого элемента уходит в окно, а не в ленту —
    первый экран не листался, пока курсор или палец были на снимке. */
-.mds-hero-pin { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.mds-hero-pin { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .mds-main { position: relative; z-index: 1; background: rgb(0, 0, 0); }
-.mds-main::before { content: ""; position: absolute; left: 0; right: 0; top: -22svh; height: 22svh; pointer-events: none; background: linear-gradient(to bottom, rgba(0,0,0,0), rgb(0,0,0)); }
 .mds-hero-img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  transform: scale(calc(1.18 - 0.18 * var(--p, 0))); opacity: calc(0.94 - 0.6 * var(--p, 0));   /* над чёрным это та же яркость, но без фильтра на каждом кадре */
-  will-change: transform, opacity;
 }
 .mds-hero-pin picture { animation: mds-hero-in 1.8s var(--mds-ease) both; }
 .mds-hero-veil { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0.42) 50%, rgba(0,0,0,0.78) 74%, rgba(0,0,0,0.96) 100%); }
 /* Телефон: Божества стоят целиком над знаком и словами, ни знак, ни текст Их не закрывают */
 @media (max-aspect-ratio: 4/5) {
-  .mds-hero-img { inset: auto; left: 0; top: calc(6svh - 49vw); height: 177.8vw; object-position: 50% 0; transform-origin: 50% 46%; transform: scale(calc(1.05 - 0.05 * var(--p, 0))); -webkit-mask-image: linear-gradient(to bottom, rgb(0, 0, 0) 56%, transparent 88%); mask-image: linear-gradient(to bottom, rgb(0, 0, 0) 56%, transparent 88%); }
+  .mds-hero-img { inset: auto; left: 0; top: calc(6svh - 49vw); height: 177.8vw; object-position: 50% 0; -webkit-mask-image: linear-gradient(to bottom, rgb(0, 0, 0) 56%, transparent 88%); mask-image: linear-gradient(to bottom, rgb(0, 0, 0) 56%, transparent 88%); }
   .mds-hero-veil { background: linear-gradient(to bottom, rgba(0,0,0,0.34) 0%, rgba(0,0,0,0) 16%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.6) 52%, rgba(0,0,0,0.86) 68%, rgb(0,0,0) 88%); }
   .mds-hero .mds-hero-copy { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(46px, 7.6svh, 96px)); }
-  .mds-hero .mds-hero-logo img { width: clamp(100px, min(30vw, 15svh), 168px); } .mds-hero .mds-hero-logo + .mds-eyebrow { margin-top: 12px; font-size: 12px; }
-  .mds-hero .mds-hero-slogan { margin-top: 3px; } .mds-hero .mds-hero-slogan + .mds-hero-lead { margin-top: 12px; font-size: clamp(15px, min(4.1vw, 2.3svh), 21px); line-height: 1.36; }
+  .mds-hero .mds-hero-logo img { width: clamp(118px, min(35vw, 17.6svh), 184px); }
+  .mds-hero .mds-hero-slogan { margin-top: clamp(14px, 2.4svh, 22px); } .mds-hero .mds-hero-slogan + .mds-hero-lead { margin-top: 12px; font-size: clamp(15px, min(4.1vw, 2.3svh), 21px); line-height: 1.36; }
 }
 /* Широкий экран: вертикальный снимок стоит справа в свою полную чёткость, слева на чёрном — знак и слова. «Фото не качественное
    на главной» (снимок владельца с Мака 28.12.2026): прежний кадр в 2000 точек растягивался на экран в 2880. */
 @media (min-aspect-ratio: 4/5) {
-  .mds-hero-side .mds-hero-img { left: auto; right: 0; width: 52vw; object-position: 50% 34%; transform-origin: 50% 40%; transform: scale(calc(1.06 - 0.06 * var(--p, 0))); -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0, 0, 0, 0.5) 13%, rgb(0, 0, 0) 30%), linear-gradient(to top, transparent 0, rgb(0, 0, 0) 22%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, rgba(0, 0, 0, 0.5) 13%, rgb(0, 0, 0) 30%), linear-gradient(to top, transparent 0, rgb(0, 0, 0) 22%); mask-composite: intersect; }
+  .mds-hero-side .mds-hero-img { left: auto; right: 0; width: 52vw; object-position: 50% 34%; -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0, 0, 0, 0.5) 13%, rgb(0, 0, 0) 30%), linear-gradient(to top, transparent 0, rgb(0, 0, 0) 15%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, rgba(0, 0, 0, 0.5) 13%, rgb(0, 0, 0) 30%), linear-gradient(to top, transparent 0, rgb(0, 0, 0) 15%); mask-composite: intersect; }
   .mds-hero-side ~ .mds-hero-veil { background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 14%); }
   .mds-hero-side ~ .mds-hero-copy { top: 0; right: 46vw; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 52px 0 0 max(22px, calc((100vw - 1180px) / 2)) !important; text-align: left; }
-  .mds-hero .mds-hero-side ~ .mds-hero-copy .mds-hero-logo img { width: clamp(120px, 22svh, 190px); filter: none; }
-  .mds-hero .mds-hero-side ~ .mds-hero-copy .mds-hero-slogan { margin: 14px 0 0 -0.05em; font-size: clamp(40px, 5.05vw, 98px); }
+  .mds-hero .mds-hero-side ~ .mds-hero-copy .mds-hero-logo img { width: clamp(132px, 23svh, 214px); filter: none; }
+  .mds-hero .mds-hero-side ~ .mds-hero-copy .mds-hero-slogan { margin: clamp(24px, 4.2svh, 42px) 0 0 -0.05em; font-size: clamp(40px, 5.05vw, 98px); }
   .mds-hero .mds-hero-side ~ .mds-hero-copy .mds-hero-lead { max-width: min(25em, 38vw); margin: 16px 0 0; }
 }
 .mds-hero-copy {
   position: absolute; left: 0; right: 0; bottom: 0; padding: 0 var(--mds-gutter) calc(env(safe-area-inset-bottom, 0px) + clamp(56px, 11svh, 120px));
-  text-align: center; transform: translateY(calc(-90px * var(--p, 0))); opacity: calc(1 - 1.7 * var(--p, 0)); will-change: transform, opacity;
+  text-align: center;
 }
 .mds-eyebrow { font-family: var(--font-text); font-size: var(--mds-eyebrow); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; text-wrap: balance; color: var(--mds-gold-a); }
 .mds-hero h1 {
@@ -203,7 +202,7 @@
   margin: 22px auto 0; max-width: 31em; font-size: var(--mds-intro); line-height: 1.38; font-weight: 400; letter-spacing: 0.004em; color: rgba(245, 245, 247, 0.82);
   text-wrap: balance; animation: mds-rise 1.2s 0.3s var(--mds-ease) both;
 }
-.mds-cue { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); width: 22px; height: 22px; margin-left: -11px; color: rgba(245,245,247,0.7); opacity: calc(1 - 4 * var(--p, 0)); animation: mds-bob 2.2s ease-in-out infinite; }
+.mds-cue { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); width: 22px; height: 22px; margin-left: -11px; color: rgba(245,245,247,0.7); animation: mds-bob 2.2s ease-in-out infinite; }
 
 /* ── сцены ── */
 .mds-scene { padding: var(--mds-gap) var(--mds-gutter) 0; }
@@ -837,6 +836,7 @@
 .mds-bridge .mds-col > div::before { content: ""; position: absolute; left: calc(-1 * clamp(26px, 4vw, 56px) - 1px); top: 0.24em; width: 10px; height: 10px; border-radius: 50%; background: rgb(255, 150, 110); box-shadow: 0 0 14px 3px rgba(255, 82, 54, 0.75); }
 .mds-bridge p { max-width: 21em; margin: clamp(12px, 1.6vw, 20px) 0 0; font-family: var(--font-display); font-size: var(--mds-statement); line-height: 1.19; font-weight: 600; letter-spacing: -0.014em; color: var(--mds-ink); text-wrap: balance; }
 .mds-bridge h2.mds-eyebrow { margin: 0; letter-spacing: 0.08em; }
+.mds-main > .mds-bridge:first-child .mds-col { padding-top: clamp(28px, 6svh, 56px); padding-bottom: clamp(36px, 7svh, 72px); }
 .mds-bridge + .mds-look, .mds-bridge + .mds-scene { padding-top: clamp(24px, 4vw, 56px); }
 /* меню: части нанизаны на ту же нить, хроника и Instagram стоят под ними тише */
 .mds-menu ul.path { position: relative; } .mds-menu ul.path li { position: relative; padding-left: 28px; } .mds-menu ul.path li:not(.part) button { min-height: 44px; font-size: 19px; font-weight: 500; letter-spacing: -0.01em; color: var(--mds-ink-2); }

@@ -31,7 +31,7 @@ function chart(el: HTMLElement): { parts: Part[]; tail: Stop[] } {
 export function Course({ name, root, page, onBack, onLang }: { name: string; root: RefObject<HTMLDivElement>; page: string; onBack?: () => void; onLang: () => void }) {
   const [map, setMap] = useState<{ parts: Part[]; tail: Stop[] }>({ parts: [], tail: [] });
   const [at, setAt] = useState(-1), [inner, setInner] = useState(""), [open, setOpen] = useState(false), [skip, setSkip] = useState<HTMLElement | null>(null), [back, setBack] = useState<{ title: string; go: () => void } | null>(null);
-  const box = useRef<HTMLElement>(null), veil = useRef<HTMLDivElement>(null), knots = useRef<HTMLDivElement>(null), flying = useRef<number>(0);
+  const box = useRef<HTMLElement>(null), veil = useRef<HTMLDivElement>(null), knots = useRef<HTMLDivElement>(null), flying = useRef<number>(0), leaving = useRef<HTMLButtonElement>(null);
 
   /** Встать точно в начало места. Сцена к этому мигу уже нарисована: экран на полсекунды темнеет и открывается сразу на ней. */
   const fly = useCallback((to: HTMLElement | null, f = 0, now = false) => {
@@ -72,7 +72,7 @@ export function Course({ name, root, page, onBack, onLang }: { name: string; roo
       const k = kids[here]; try { if (!k || here < 1) return; const r = k.getBoundingClientRect(); localStorage.setItem(KEEP, JSON.stringify({ v: kids.length, i: here, f: +Math.max(0, (80 - r.top) / Math.max(1, r.height)).toFixed(4), n: p?.n ?? 0 })); } catch { /* память браузера закрыта */ }
     };
     const on = () => {
-      const y = el.scrollTop, d = y - last; last = y; run = (run > 0) === (d > 0) ? run + d : d; const want = !flying.current && y > el.clientHeight * 0.9 && (away ? run > -14 : run > 46);
+      const y = el.scrollTop, d = y - last; last = y; run = (run > 0) === (d > 0) ? run + d : d; leaving.current?.classList.toggle("gone", y > 24); const want = !flying.current && y > el.clientHeight * 0.9 && (away ? run > -14 : run > 46);
       if (want !== away) { away = want; bar?.toggleAttribute("data-away", away); } clearTimeout(idle); idle = window.setTimeout(note, 450);
     };
     el.addEventListener("scroll", on, { passive: true }); const hop = () => { const p = call(window.location.hash); if (p) fly(p.el); }; window.addEventListener("hashchange", hop);
@@ -117,7 +117,7 @@ export function Course({ name, root, page, onBack, onLang }: { name: string; roo
         </nav>
         <div className="mds-menu-veil" aria-hidden onClick={() => setOpen(false)} />
       </header>
-      {back && at < 0 && <button type="button" className="mds-resume" onClick={back.go}>{t("Продолжить")}: <b>{back.title}</b></button>}
+      {back && at < 0 && <button type="button" ref={leaving} className="mds-resume" onClick={back.go}>{t("Продолжить")}: <b>{back.title}</b></button>}
       <button type="button" className={"mds-skip" + (skip && !open ? " on" : "")} tabIndex={skip && !open ? 0 : -1} aria-hidden={!skip || open} aria-label={t("К следующей сцене")} onClick={() => { if (skip) fly(skip); }}>{down}</button>
       <div ref={veil} className="mds-cut" aria-hidden />
     </>

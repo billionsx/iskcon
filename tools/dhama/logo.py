@@ -21,6 +21,10 @@ def line(text, weight, left, right, base, capx):
         if pen.getCommands(): out.append(pen.getCommands())
     print(f"{text}: просвет {gap / capx:.2f} высоты буквы"); return out
 name = line("MAHĀBHĀVA DHĀMA", "Medium", 133, 958, 1068, 48)   # слово ISKCON стоит от 133 до 958
+# Год основания: третья строка знака, теми же краями, что ISKCON и имя Дхамы, и тем же шагом 99, что от нижней черты до имени. Серый Apple.
+# Слово владельца 28.12.2026: «Founded in 2009 нужно по ширине как махабхава Дхама и с нужным расстоянием от логотипа. И не золотым, а серым Apple»
+year = line("FOUNDED IN 2009", "Regular", 133, 958, 1068 + 99 + 46, 46)
 C = 545.5; founder = [p for t, w, wd, b in (("THE INTERNATIONAL SOCIETY", "Light", 1356, 1269), ("FOR KRISHNA CONSCIOUSNESS", "Light", 1421, 1357), ("FOUNDER-ĀCĀRYA HIS DIVINE GRACE", "Medium", 1755, 1446), ("A.C. BHAKTIVEDANTA SWAMI", "Bold", 1415, 1535), ("SHRILA PRABHUPADA", "Bold", 1049, 1624)) for p in line(t, w, C - wd / 2, C + wd / 2, b, 55)]
 def write(file, paths, x, w, h, fill): (PUB / file).write_text(f'<svg width="{w}" height="{h}" viewBox="{x} 0 {w} {h}" fill="none" xmlns="http://www.w3.org/2000/svg">\n<g fill="{fill}">\n' + "\n".join(f'<path d="{p}"/>' for p in paths) + "\n</g>\n</svg>\n")
-write("mahabhava-dhama-logo-white.svg", sign + name, 0, 1091, 1080, "white"); write("mahabhava-dhama-logo-gold.svg", sign + name + founder, -345, 1781, 1640, "#D2AA1B")
+write("mahabhava-dhama-logo-gold.svg", sign + name + founder, -345, 1781, 1640, "#D2AA1B")
+write("mahabhava-dhama-logo-2009-white.svg", sign + name, 0, 1091, 1222, "white"); f = PUB / "mahabhava-dhama-logo-2009-white.svg"; f.write_text(f.read_text().replace("</g>\n</svg>", '</g>\n<g fill="#86868b">\n' + "\n".join(f'<path d="{p}"/>' for p in year) + "\n</g>\n</svg>"))

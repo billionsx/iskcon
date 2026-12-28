@@ -595,18 +595,17 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     // прокрутка → --p. Ход пишется только сценам у экрана и никогда — корню страницы: свойство на корне заставляло
     // телефон пересчитывать стили всех узлов на каждом кадре, отсюда и рывки. Сначала все замеры, потом все записи.
     let raf = 0; let lastTop = el.scrollTop, lastAt = performance.now(), rest = 0;
-    const nav = el.querySelector<HTMLElement>(".mds-nav"), bar = el.querySelector<HTMLElement>(".mds-progress"), first = el.querySelector<HTMLElement>(".mds-hero-pin");
+    const nav = el.querySelector<HTMLElement>(".mds-nav"), bar = el.querySelector<HTMLElement>(".mds-progress");
     const near = new Set<HTMLElement>(); const parts = new Map<HTMLElement, HTMLElement[]>();
     let tall = el.scrollHeight; const grow = new ResizeObserver(() => { tall = el.scrollHeight; }); const main = el.querySelector(".mds-main"); if (main) grow.observe(main);
     // --p нужен только тем, кого двигают стили; сцене на холсте он ни к чему, а каждая его запись — пересчёт стилей всего блока
-    const MOVED = ".mds-hero, .mds-words, .mds-path, .mds-figure.wide, .mds-way-line, .mds-union, .mds-river, .mds-drift, .mds-two, .mds-chain, .mds-thread", mine = new Map<HTMLElement, boolean>();
+    const MOVED = ".mds-words, .mds-path, .mds-figure.wide, .mds-way-line, .mds-union, .mds-river, .mds-drift, .mds-two, .mds-chain, .mds-thread", mine = new Map<HTMLElement, boolean>();
     const moved = (n: HTMLElement) => { let k = mine.get(n); if (k === undefined) mine.set(n, (k = n.matches(MOVED) || !!n.querySelector(MOVED))); return k; };
     const paint = () => {
       raf = 0; const vh = el.clientHeight; const top = el.scrollTop;
       const now = performance.now(); const quick = Math.abs(top - lastTop) / Math.max(1, now - lastAt) > vh * 0.0026; lastTop = top; lastAt = now;   // быстрый свайп: слова сцены ждут, пока ход успокоится
       const seen = [...near].map((n) => [n, n.getBoundingClientRect()] as const);
       nav?.toggleAttribute("data-lit", top > vh * 0.78);
-      if (first) first.style.visibility = top > vh * 1.3 ? "hidden" : "visible";
       if (bar) bar.style.transform = `scaleX(${Math.max(0, Math.min(1, top / Math.max(1, tall - vh))).toFixed(4)})`;
       for (const [n, r] of seen) {
         const kind = n.dataset.p; if (kind === "pin") { const e = Math.max(0, Math.min(1, 1 - r.top / Math.max(1, vh))); entry.set(n, e); n.classList.toggle("soon", e < 0.86); }
@@ -742,8 +741,8 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
           {hero && <Hero wide={extras.hero_tall ?? hero} tall={extras.hero_tall ?? HERO_TALL} side={!!extras.hero_tall} />}
           <div className="mds-hero-veil" aria-hidden />
           <div className="mds-hero-copy" style={lang === "wait" ? { visibility: "hidden" } : undefined}>
-            {extras.slogan ? <h1 className="mds-hero-logo"><img src="/mahabhava-dhama-logo-white.svg" width={1091} height={1080} alt={`ISKCON ${name}`} /></h1> : <h1>{name}</h1>}
-            {extras.eyebrow && <div className="mds-eyebrow">{extras.eyebrow}</div>}
+            {extras.slogan ? <h1 className="mds-hero-logo"><img src="/mahabhava-dhama-logo-2009-white.svg" width={1091} height={1222} alt={`ISKCON ${name}. ${extras.eyebrow ?? ""}`} /></h1> : <h1>{name}</h1>}
+            {extras.eyebrow && !extras.slogan && <div className="mds-eyebrow">{extras.eyebrow}</div>}
             {extras.slogan && <p className="mds-hero-slogan">{extras.slogan}</p>}
             {lead && <p className="mds-hero-lead">{typo(lead)}</p>}
           </div>
