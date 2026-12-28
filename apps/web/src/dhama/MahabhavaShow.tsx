@@ -535,7 +535,7 @@ function Proofs({ items, center, narrow, free, icons }: { items: Proof[]; center
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = box.current; if (!el || items.length < 2 || typeof ResizeObserver === "undefined") return; const cards = [...el.children] as HTMLElement[];
-    const fit = () => { if (getComputedStyle(el).display !== "flex") { el.style.height = ""; return; } const a = el.scrollLeft + 6, z = a + el.clientWidth - 12; const high = Math.max(...cards.filter((c) => c.offsetLeft < z && c.offsetLeft + c.offsetWidth > a).map((c) => c.offsetHeight), 0); if (high) el.style.height = `${high}px`; };
+    const fit = () => { if (getComputedStyle(el).display !== "flex") { el.style.height = ""; return; } const b = el.getBoundingClientRect(); const high = Math.max(...cards.filter((c) => { const r = c.getBoundingClientRect(); return r.left < b.right - 6 && r.right > b.left + 6; }).map((c) => c.offsetHeight), 0); if (high) el.style.height = `${high}px`; };
     const ro = new ResizeObserver(fit); ro.observe(el); cards.forEach((c) => ro.observe(c)); el.addEventListener("scroll", fit, { passive: true }); fit(); return () => { ro.disconnect(); el.removeEventListener("scroll", fit); };
   }, [items]);
   const row = cols === 1 ? [] : cols === 2 && few.length % 2 ? few.slice(0, -1) : few; const list = [...row, ...items.filter((x) => !row.includes(x))];
