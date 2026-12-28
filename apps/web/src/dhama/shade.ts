@@ -34,9 +34,9 @@ vec2 map(vec3 w) { return vec2(atan(w.z, w.x) / TAU + .5, .5 - asin(clamp(w.y, -
 float high(vec2 u) { return textureLod(tF, vec2(u.x, clamp(u.y, .004, .996) * .5), 0.).r; }
 float lamp(vec3 w, float n) { vec2 u = map(w); u.x *= 2.; vec2 g = u * n, i = floor(g), f = fract(g); float r = h1(i); vec2 d = (f - .5 - (vec2(h1(i + 5.), h1(i + 9.)) - .5) * .6) * vec2(max(.25, sqrt(max(0., 1. - w.y * w.y))), 1.); return step(.3, r) * (exp(-dot(d, d) * 150.) + .22 * exp(-dot(d, d) * 26.)) * (.35 + .8 * h1(i + 31.)) * smoothstep(.34, .66, vn(g * .13 + 5.)) * (.75 + .25 * sin(T * (1. + r) + r * 50.)); }
 void main() {
-  vec2 q = at(), d = (q - A.xy) / A.z * vec2(1, -1); float r = length(d); vec3 c = vec3(stars(q, 26.) * vec3(.7, .8, 1.) * .55);
+  vec2 q = at(), d = (q - A.xy) / A.z * vec2(1, -1); float r = length(d); vec3 c = vec3(stars(q, 26.) * vec3(.7, .8, 1.) * .55); bool name = B.w < .5; if (name) c *= smoothstep(0., 110., q.y) * (.25 + .75 * smoothstep(A.y + A.z * 1.9, A.y + A.z * 1.05, q.y)) * smoothstep(S.y, S.y - 90., q.y) * 1.5;
   float lit = sm(B.z / 3.1), gold = B.w > .5 && B.w < 1.5 ? sm(B.z - 4.) : B.w > 1.5 ? 0. : lit * .75;
-  vec3 air = mix(vec3(.16, .38, 1.), vec3(1., .66, .22), gold); vec3 L = normalize(B.w > .5 && B.w < 1.5 ? vec3(-.5, .74, -.18) : vec3(-.62, .52, .58));
+  vec3 air = mix(vec3(.16, .38, 1.), vec3(1., .66, .22), gold); vec3 L = normalize(B.w > .5 && B.w < 1.5 ? vec3(-.5, .74, -.18) : name ? vec3(-.62, .4, -.7) : vec3(-.62, .52, .58));
   float px = 1.5 / (A.z * K);
   if (r < 1. + px) {
     vec3 n = vec3(d, sqrt(max(0., 1. - r * r))); vec3 w = spin(n); vec2 u = map(w);
@@ -49,20 +49,24 @@ void main() {
     float cloud = smoothstep(.5, .86, fbm(w.xz * 3.6 + w.yy * vec2(2.7, -1.9) + 40. + T * .004 + fbm(w.zx * 5. + w.yy * vec2(-3.1, 2.3) + 60.) * 1.4));
     vec3 body = day * vec3(1.05, 1., .98) + sea * vec3(.002, .012, .045); body = mix(body, vec3(.62, .66, .72), cloud * .34);
     float shade = B.w > .5 && B.w < 1.5 ? .05 + .5 * lum : .055 + 1.25 * lum; vec3 k = body * shade + spec * vec3(1., .86, .62) * .5;
-    if (B.w < .5) {   // свет Имени идёт от Маяпура, и загораются города, где есть храмы и центры
-      vec3 home = vec3(.02578, .39747, .91726); float far = acos(clamp(dot(w, home), -1., 1.)); float on = smoothstep(.1, -.05, far - B.z), edge = exp(-pow((far - B.z) / .05, 2.)) * smoothstep(2.9, 2.2, B.z);
-      k += body * vec3(1.5, .96, .36) * on * .55 * (1. - sea * .6) + vec3(1., .74, .32) * edge * (.1 + .22 * (1. - sea));
-      float t = textureLod(tC, u, 0.).r * on; k += (vec3(1., .72, .3) * t * 1.6 + vec3(1., .95, .8) * t * t * 1.8) * (.65 + .5 * (1. - lum));
-      k += (vec3(1., .78, .36) * exp(-far * far * 260.) * 1.5 + vec3(1., .97, .88) * exp(-far * far * 2600.) * 3.) * (.92 + .08 * sin(T * 2.));
+    if (name) {   // ночная Земля под луной, рассвет на краю; свет Имени идёт от Маяпура, и загораются города, где есть храмы и центры
+      vec3 home = vec3(.02578, .39747, .91726); float far = acos(clamp(dot(w, home), -1., 1.)), back = B.z - far, on = smoothstep(-.03, .1, back), end = smoothstep(3.3, 2.6, B.z), dark = 1. - lum * .55;
+      float relief = .55 + .9 * sat(dot(m, normalize(vec3(-.45, .6, .66)))); vec3 moon = mix(vec3(dot(day, vec3(.3, .59, .11))), day, .5) * vec3(.62, .78, 1.2) * (1. - sea * .72) + sea * vec3(.003, .012, .042) + cloud * vec3(.035, .045, .07);
+      k = moon * relief * (.1 + .2 * n.z) + body * lum * 1.05 + body * vec3(1.3, .55, .2) * exp(-pow((sun - .06) / .17, 2.)) * .5 + pow(max(dot(n, normalize(vec3(-.3, .5, 1.75))), 0.), 40.) * sea * vec3(.03, .05, .1);
+      k += day * vec3(1.6, .92, .32) * on * .2 * (1. - sea) * dark;   // земля, по которой прошёл свет, теплеет
+      k += (vec3(1., .72, .28) * exp(-pow(back / .022, 2.)) * .42 + vec3(1., .6, .18) * exp(-max(back, 0.) * 5.5) * step(0., back) * .13) * end * (.55 + .45 * (1. - sea));
+      vec2 t = textureLod(tC, u, 0.).rg * on; float pop = 1. + 2.2 * exp(-pow((back - .09) / .08, 2.)) * end, live = .86 + .14 * sin(T * 1.7 + h1(floor(u * vec2(512., 256.))) * 50.);
+      k += (vec3(1., .56, .16) * (1. - exp(-t.y * 1.5)) * .5 + vec3(1., .74, .3) * t.x * 3.2 * live + vec3(1., .95, .82) * t.x * t.x * 5.) * pop * dark;
+      k += (vec3(1., .66, .22) * exp(-far * far * 150.) * .9 + vec3(1., .85, .5) * exp(-far * far * 900.) * 2.2 + vec3(1., .98, .92) * exp(-far * far * 5200.) * 7.) * (.92 + .08 * sin(T * 2.));
     } else if (B.w < 1.5) {   // дважды от одного места: синий свет, потом золотой
       vec3 a1 = normalize(vec3(-.3, .86, .42)), a2 = normalize(vec3(.26, .8, .54)); float f1 = acos(clamp(dot(n, a1), -1., 1.)), f2 = acos(clamp(dot(n, a2), -1., 1.)); float g1 = min(B.z, 3.), g2 = B.z - 4.;
       float land = 1. - smoothstep(.3, .7, sea), z = (1.5 * lamp(w, 58.) + 1.2 * lamp(w, 97.) + .8 * lamp(w, 151.)) * land; float o1 = smoothstep(.08, -.04, f1 - g1), o2 = smoothstep(.08, -.04, f2 - g2);
       k += body * (vec3(.3, .5, 1.5) * o1 * (1. - o2) + vec3(1.6, 1., .36) * o2) * .5; k += z * (vec3(.42, .62, 1.) * o1 * (1. - o2) * 1.7 + vec3(1., .72, .28) * o2 * 2.3);
       k += vec3(.3, .5, 1.) * exp(-pow((f1 - g1) / .04, 2.)) * .12 * step(.01, g1) * step(g1, 2.9) + vec3(1., .7, .28) * exp(-pow((f2 - g2) / .045, 2.)) * .16 * step(.01, g2);
     }
-    float rim = pow(1. - n.z, 3.2); k += air * rim * (.16 + .95 * smoothstep(-.5, .7, dot(n, L))) * A.w; c = mix(k, c, smoothstep(1. - px, 1. + px, r));
+    float rim = pow(1. - n.z, 3.2); k += air * rim * ((name ? .34 : .16) + .95 * smoothstep(-.5, .7, dot(n, L))) * A.w; c = mix(k, c, smoothstep(1. - px, 1. + px, r));
   }
-  if (r > 1.) { float z = (r - 1.) * (A.z > S.x * .7 ? 20. : 12.); float s = .22 + .9 * smoothstep(-.6, .8, dot(vec3(d / r, 0), L)); c += air * (exp(-z * 1.7) * .55 + exp(-z * .5) * .1) * s * A.w; }
+  if (r > 1.) { float z = (r - 1.) * (A.z > S.x * .7 ? 20. : 12.); float s = (name ? .4 : .22) + .9 * smoothstep(-.6, .8, dot(vec3(d / r, 0), L)); c += air * (exp(-z * 1.7) * .55 + exp(-z * .5) * .1) * s * A.w; }
   if (B.w > .5 && B.w < 1.5) {   // свет уходит за край Земли: сперва синий, потом золотой
     vec2 s1 = A.xy + vec2(-.3, -.954) * A.z, s2 = A.xy + vec2(.3, -.954) * A.z; float k1 = P / .44, k2 = (P - .5) / .44;
     vec2 p1 = mix(vec2(s1.x, S.y * .1), s1 + vec2(0, A.z * .05), sm(k1 / .36)), p2 = mix(vec2(s2.x, S.y * .1), s2 + vec2(0, A.z * .05), sm(k2 / .36)); float hide = smoothstep(1. - px, 1. + px, r);
@@ -239,10 +243,10 @@ export function place(k: number, w: number, h: number, p: number): number[] {
 }
 
 export type Params = { A: number[]; B?: number[] };
-export interface Shade { key: string; frag: string; tex?: boolean; scale: number; set: (w: number, h: number, p: number, t: number) => Params }
+export interface Shade { key: string; frag: string; tex?: boolean; scale: number; over?: boolean; set: (w: number, h: number, p: number, t: number, y?: number, room?: number) => Params }
 
 export const SHADES: Record<"globe" | "dharma" | "wave" | "oceans" | "hidden" | "hill" | "drop" | "journey", Shade> = {
-  globe: { key: "earth", frag: EARTH, tex: true, scale: 2, set: (w, h, p, t) => { const turn = sm((p - 0.06) / 0.86) * TAU; return { A: [w / 2, h / 2, Math.min(w, h) * 0.44, 1], B: [88.39 * DEG - turn + Math.sin(t * 0.25) * 0.03, 20 * DEG, p < 0.02 ? 0.03 : Math.min(Math.PI + 0.3, 0.05 + turn * 1.18), 0] }; } },
+  globe: { key: "earth", frag: EARTH, tex: true, scale: 2, over: true, set: (w, h, p, t, y = 0, room = h) => { const turn = sm((p - 0.06) / 0.86) * TAU; return { A: [w / 2, y + room / 2, Math.min(w, room) * 0.455, 1], B: [88.39 * DEG - turn + Math.sin(t * 0.25) * 0.03, 20 * DEG, Math.min(Math.PI + 0.3, 0.05 + 0.3 * sm(p / 0.14) + turn * 1.5), 0] }; } },
   dharma: { key: "earth", frag: EARTH, tex: true, scale: 1.5, set: (w, h, p, t) => { const wide = w > 760, R = wide ? w * 0.78 : w * 1.02; const run = (k: number) => cl((k - 0.3) / 0.62) * 1.9; const one = run(cl(p / 0.44)), two = run(cl((p - 0.5) / 0.44)); return { A: [w / 2, h * (wide ? 0.34 : 0.33) + R, R, 1], B: [80 * DEG + t * 0.006, (wide ? -24 : -8) * DEG, two > 0 ? 4 + two : one, 1] }; } },
   wave: { key: "sea", frag: SEA, scale: 1, set: (_w, _h, p) => { const rise = sm((p - 0.06) / 0.8); return { A: [0.47, 0.1 + 0.24 * rise, 0.04 + 0.86 * rise, 7 - 3.3 * rise], B: [0, 0, 0, 0] }; } },
   oceans: { key: "sea", frag: SEA, scale: 1, set: (_w, _h, p) => { const meet = sm((p - 0.02) / 0.5), blend = sm((p - 0.42) / 0.46); return { A: [0.24, 0.36, 0.2 * meet * (1 - 0.5 * blend) + 0.001, 0], B: [meet, blend, 1, 0] }; } },
@@ -258,12 +262,14 @@ const picture = (src: string) => new Promise<HTMLImageElement>((ok, no) => { con
 function cities() {
   const c = document.createElement("canvas"); c.width = 2048; c.height = 1024; const g = c.getContext("2d"); if (!g) return c; g.fillStyle = "rgb(0,0,0)"; g.fillRect(0, 0, 2048, 1024); g.globalCompositeOperation = "lighter";
   const raw = atob(CITIES); const u16 = (k: number) => raw.charCodeAt(k) | (raw.charCodeAt(k + 1) << 8);
-  for (let k = 0; k + 3 < raw.length; k += 4) { const la = u16(k) / 2 - 90, lo = u16(k + 2) / 2 - 180; const x = ((lo + 180) / 360) * 2048, y = ((90 - la) / 180) * 1024; g.save(); g.translate(x, y); g.scale(1 / Math.max(0.2, Math.cos(la * DEG)), 1); const f = g.createRadialGradient(0, 0, 0, 0, 0, 11); f.addColorStop(0, "rgba(255,255,255,1)"); f.addColorStop(0.2, "rgba(255,255,255,0.7)"); f.addColorStop(0.45, "rgba(255,255,255,0.16)"); f.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = f; g.fillRect(-11, -11, 22, 22); g.restore(); }
+  for (let k = 0; k + 3 < raw.length; k += 4) { const la = u16(k) / 2 - 90, lo = u16(k + 2) / 2 - 180; const x = ((lo + 180) / 360) * 2048, y = ((90 - la) / 180) * 1024; g.save(); g.translate(x, y); g.scale(1 / Math.max(0.2, Math.cos(la * DEG)), 1);   // красный — сама точка, зелёный — её мягкое сияние: огни рядом не сливаются в пятно
+    for (const [R, c0, a0] of [[3.4, "255,0,0", 1], [15, "0,255,0", 0.3]] as [number, string, number][]) { const f = g.createRadialGradient(0, 0, 0, 0, 0, R); f.addColorStop(0, `rgba(${c0},${a0})`); f.addColorStop(0.35, `rgba(${c0},${a0 * 0.55})`); f.addColorStop(0.65, `rgba(${c0},${a0 * 0.14})`); f.addColorStop(1, `rgba(${c0},0)`); g.fillStyle = f; g.fillRect(-R, -R, R * 2, R * 2); }
+    g.restore(); }
   return c;
 }
 export const earthMaps = () => (maps ??= Promise.all([picture("/media/earth/land.webp"), picture("/media/earth/form.webp"), Promise.resolve(cities())]));
 
-export interface Brush { ready: () => boolean; paint: (w: number, h: number, p: number, t: number) => void; free: () => void }
+export interface Brush { ready: () => boolean; paint: (w: number, h: number, p: number, t: number, y?: number, room?: number) => void; free: () => void }
 /** Кисть сцены: собирает шейдер на своём холсте. null — видеопроцессор не взялся, рисует прежний холст.
  *  Сборка идёт в стороне (KHR_parallel_shader_compile), и прокрутка её не ждёт. */
 export function brush(c: HTMLCanvasElement, s: Shade, onReady?: () => void, onFail?: () => void): Brush | null {
@@ -288,7 +294,7 @@ export function brush(c: HTMLCanvasElement, s: Shade, onReady?: () => void, onFa
   setTimeout(wait, 0);
   return {
     ready: () => built && seen && !dead,
-    paint: (w, h, p, t) => { if (!built || !seen || dead || g.isContextLost()) return; const m = s.set(w, h, p, t); g.viewport(0, 0, c.width, c.height); g.uniform2f(uS, w, h); g.uniform1f(uK, c.height / h); g.uniform1f(uP, p); g.uniform1f(uT, t % 900); g.uniform4fv(uA, m.A.concat([0, 0, 0, 0]).slice(0, 4)); g.uniform4fv(uB, (m.B ?? []).concat([0, 0, 0, 0]).slice(0, 4)); g.drawArrays(g.TRIANGLES, 0, 3); },
+    paint: (w, h, p, t, y, room) => { if (!built || !seen || dead || g.isContextLost()) return; const m = s.set(w, h, p, t, y, room); g.viewport(0, 0, c.width, c.height); g.uniform2f(uS, w, h); g.uniform1f(uK, c.height / h); g.uniform1f(uP, p); g.uniform1f(uT, t % 900); g.uniform4fv(uA, m.A.concat([0, 0, 0, 0]).slice(0, 4)); g.uniform4fv(uB, (m.B ?? []).concat([0, 0, 0, 0]).slice(0, 4)); g.drawArrays(g.TRIANGLES, 0, 3); },
     free: () => { dead = true; lose(); },
   };
 }

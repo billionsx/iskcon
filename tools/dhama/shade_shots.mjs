@@ -12,9 +12,9 @@ for (const [name, [w, h]] of Object.entries(sizes)) {
   for (const k of keys) {
     const ms = await p.evaluate(async ([k, w, h, ps]) => {
       document.querySelectorAll("canvas").forEach((c) => c.remove()); let sum = 0;
-      for (const q of ps) { const c = document.createElement("canvas"); c.width = w; c.height = h; const s = window.SH[k]; let done; const wait = new Promise((r) => (done = r)); const br = window.brush(c, s, done, () => done("нет карт")); if (!br) return "НЕ СОБРАЛСЯ"; await wait; if (!br.ready()) return "НЕ СОБРАЛСЯ"; const t0 = performance.now(); br.paint(w, h, q, 12.3 + q * 9); const g = c.getContext("webgl2"); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); sum += performance.now() - t0; const i = document.createElement("canvas"); i.width = w; i.height = h; br.paint(w, h, q, 12.3 + q * 9); i.getContext("2d").drawImage(c, 0, 0); document.body.append(i); br.free(); }
+      for (const q of ps) { const c = document.createElement("canvas"); c.width = w; c.height = h; const s = window.SH[k]; let done; const wait = new Promise((r) => (done = r)); const br = window.brush(c, s, done, () => done("нет карт")); if (!br) return "НЕ СОБРАЛСЯ"; await wait; if (!br.ready()) return "НЕ СОБРАЛСЯ"; const t0 = performance.now(); br.paint(w, h, q, 12.3 + q * 9, ...(s.over ? (w < 700 ? [112, 308] : [56, h * 0.52]) : [])); const g = c.getContext("webgl2"); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); sum += performance.now() - t0; const i = document.createElement("canvas"); i.width = w; i.height = h; br.paint(w, h, q, 12.3 + q * 9, ...(s.over ? (w < 700 ? [112, 308] : [56, h * 0.52]) : [])); i.getContext("2d").drawImage(c, 0, 0); document.body.append(i); br.free(); }
       return Math.round(sum / ps.length);
-    }, [k, w, h, name === "phone" ? (/journey|mantra/.test(k) ? Array.from({ length: 14 }, (_, i) => (i + 0.62) / 14.8) : [0.12, 0.32, 0.52, 0.74, 1]) : [0.45, 1]]);
+    }, [k, w, h, name === "phone" ? (k === "globe" ? [0.02, 0.1, 0.2, 0.34, 0.5, 0.7, 1] : /journey|mantra/.test(k) ? Array.from({ length: 14 }, (_, i) => (i + 0.62) / 14.8) : [0.12, 0.32, 0.52, 0.74, 1]) : [0.45, 1]]);
     console.log("СЦЕНА", name, k, ms, "мс программно"); await p.screenshot({ path: `shots/${k}-${name}.jpg`, type: "jpeg", quality: 80 });
   }
   // сцены обычного холста — те, что названы

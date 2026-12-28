@@ -30,6 +30,8 @@ export function warmFlora() {
   im.onerror = () => { asked = false; };
   im.src = sheet;
 }
+/** Рисунки готовы: из них уже можно собирать крону. */
+export const inLeaf = () => { if (!cuts) warmFlora(); return !!cuts; };
 /** Рисунок нужного размера: ближайшая копия не меньше того, что видно на экране. */
 function cut(k: Plant, px: number) {
   if (!cuts) { warmFlora(); return null; }

@@ -10,7 +10,7 @@
  */
 import type { ReactNode } from "react";
 import { say } from "./dasa";
-import { LEAVES, plant, sprig } from "./flora";
+import { LEAVES, inLeaf, plant, sprig } from "./flora";
 import { drawGoloka, drawJourney, drawMantra } from "./journey";
 import { Canvas, Pin, clamp, glow, smooth, stamp, step, type Draw } from "./stage";
 import { hotIn, typo } from "./canon";
@@ -55,55 +55,46 @@ function tree() {
     for (let i = 0; i < n; i++) {
       const s = i / (n - 1) - 0.5;
       let to = a + s * open * 2 * (0.75 + rnd() * 0.5) + (rnd() - 0.5) * 0.24;
-      to += (-Math.PI / 2 - to) * 0.06;   // ветви тянутся к свету
+      to += (-Math.PI / 2 - to) * 0.15;   // ветви тянутся к свету
       grow(x1, y1, to, len * (0.7 + rnd() * 0.16), d + 1, at + 0.1 + rnd() * 0.02);
     }
   };
   grow(0, 0, -Math.PI / 2, 0.25, 0, 0);
   return (twigs = out);
 }
-let span = 0;
+/** Кроны: пучки мелкой листвы, собранные один раз, — дальние тёмные, ближние под мягким светом сверху. Слово владельца
+ *  28.12.2026 о прежнем древе: «Наляписто». Поэтому здесь нет цветов и россыпи плодов: ствол, листва в глубину и несколько огней любви. */
+const tuft = (k: number, far: boolean) => stamp(`tuft${k}${far ? "f" : ""}`, 240, (g) => {
+  const rnd = seeded(31 + k * 7), L = Array.from({ length: 120 }, () => { const a = rnd() * TAU, d = Math.sqrt(rnd()) * 88; return [120 + Math.cos(a) * d, 124 + Math.sin(a) * d * 0.8, a, rnd()]; }).sort((x, y) => y[1] - x[1]);
+  for (const [x, y, a, z] of L) sprig(g, LEAVES[Math.floor(z * 2.99)], x, y, 20 + 13 * z, a * 0.35 - Math.PI / 2 + (x - 120) * 0.012 + (z - 0.5) * 1.5, 1, 0.7 + 0.3 * z);
+  g.globalAlpha = 1; g.globalCompositeOperation = "source-atop"; const f = g.createLinearGradient(70, 20, 150, 220); if (far) { f.addColorStop(0, "rgba(26,30,14,0.74)"); f.addColorStop(1, "rgba(6,8,4,0.92)"); } else { f.addColorStop(0, "rgba(255,226,140,0.2)"); f.addColorStop(0.4, "rgba(40,46,18,0.34)"); f.addColorStop(1, "rgba(8,10,4,0.86)"); } g.fillStyle = f; g.fillRect(0, 0, 240, 240); g.globalCompositeOperation = "source-over";
+});
+let crown: { span: number; tall: number; near: Twig[]; far: Twig[]; fruit: Twig[] } | null = null;
+function crowned() {
+  if (crown) return crown; const T = tree(), ends = T.filter((b) => b.d >= 5); const pick = (gap: number, from: Twig[]) => { const out: Twig[] = []; for (const b of from) if (out.every((o) => Math.hypot(o.x1 - b.x1, o.y1 - b.y1) > gap)) out.push(b); return out; };
+  const near = pick(0.082, ends.filter((_, i) => i % 3 === 0)), far = pick(0.1, ends.filter((_, i) => i % 3 === 1)); near.sort((a, b) => a.y1 - b.y1); const tall = T.reduce((m, b) => Math.max(m, -b.y1), 0.1);
+  return (crown = { span: T.reduce((m, b) => Math.max(m, Math.abs(b.x1)), 0.1), tall, near, far, fruit: pick(0.2, near.filter((b) => Math.abs(b.x1) < 0.62)) });
+}
 const drawTree: Draw = (g, w, h, p, t) => {
-  g.clearRect(0, 0, w, h);
-  const wide = w > 760; const T = tree(); if (!span) span = T.reduce((m, b) => Math.max(m, Math.abs(b.x1)), 0.1);
-  const u = Math.min(wide ? h * 0.78 : h * 0.62, (w * 0.485) / span); const ox = w / 2, oy = wide ? h * 0.96 : h * 0.66;
-  const life = p * 1.5; const ripe = smooth((p - 0.42) / 0.42);
-  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.lineCap = "round";
-  const sway = (y: number) => Math.sin(t * 0.5 + y * 3) * 0.006 * -y;
-  g.lineJoin = "round"; const bark = [["rgb(58,42,28)", 1, 0], ["rgb(118,90,60)", 0.72, -0.12], ["rgb(172,140,98)", 0.2, -0.26]] as const;   // тень, тело и мягкий блик ствола
-  for (const [tone, thick, off] of bark) for (let d = 0; d <= 8; d++) {
-    const wd = Math.max(1, u * 0.042 * Math.pow(0.63, d) * (0.24 + 0.76 * smooth((life - d * 0.105) / 0.75)));   // молодая ветвь тонкая и с годами крепнет
-    if (thick < 0.5 && wd < 3) break; const dx = off * wd; g.lineWidth = wd * thick; g.strokeStyle = tone; g.beginPath();
-    for (const b of T) {
-      if (b.d !== d) continue; const k = clamp((life - b.at) / 0.16); if (k <= 0) continue;
-      const x0 = ox + (b.x0 + sway(b.y0)) * u + dx, y0 = oy + b.y0 * u, x1 = ox + (b.x1 + sway(b.y1)) * u + dx, y1 = oy + b.y1 * u, mx = ox + b.cx * u + dx, my = oy + b.cy * u;
-      const ax = x0 + (mx - x0) * k, ay = y0 + (my - y0) * k; const bx = mx + (x1 - mx) * k, by = my + (y1 - my) * k; g.moveTo(x0, y0); g.quadraticCurveTo(ax, ay, ax + (bx - ax) * k, ay + (by - ay) * k);
-    }
+  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h);
+  const wide = w > 760; const T = tree(), C = crowned(); const oy = h * (wide ? 0.6 : 0.5), room = oy - Math.max(h * 0.1, 84); const u = Math.min(room / (C.tall + 0.1), (w * 0.43) / (C.span + 0.08)); const ox = w / 2;
+  const life = 0.25 + p * 1.6, ripe = smooth((p - 0.4) / 0.4); const sway = (y: number) => Math.sin(t * 0.45 + y * 2.4) * 0.007 * -y; const px = (b: Twig) => ox + (b.x1 + sway(b.y1)) * u, py = (b: Twig) => oy + b.y1 * u;
+  /* свет за кроной отделяет её от темноты, под стволом — тихий круг света */
+  g.globalCompositeOperation = "lighter"; aura(g, ox, oy - u * C.tall * 0.62, u * 1.05, 0.2 + 0.24 * ripe); g.save(); g.translate(ox, oy); g.scale(1, 0.13); aura(g, 0, 0, u * 0.62, 0.34 * smooth(life / 0.6)); g.restore(); g.globalCompositeOperation = "source-over";
+  const leafy = (list: Twig[], far: boolean) => list.forEach((b, i) => { const k = smooth((life - b.at - 0.05) / 0.4); if (k <= 0.02) return; const S = u * (far ? 0.34 : 0.27) * (0.86 + 0.28 * ((i * 0.618) % 1)) * (0.35 + 0.65 * k); g.save(); g.translate(px(b), py(b)); g.rotate(b.x1 * 0.5 + Math.sin(t * 0.5 + i) * 0.02); g.globalAlpha = k * (far ? 0.9 : 1); g.drawImage(tuft(i % 3, far), -S / 2, -S / 2, S, S); g.restore(); });
+  if (inLeaf()) leafy(C.far, true);
+  g.globalAlpha = 1; g.lineCap = g.lineJoin = "round"; const bark = [["rgb(44,32,22)", 1, 0], ["rgb(104,80,54)", 0.66, -0.14], ["rgb(190,154,104)", 0.16, -0.3]] as const;   // тень, тело и мягкий блик ствола
+  for (const [tone, thick, off] of bark) for (let d = 0; d <= 6; d++) {
+    const wd = Math.max(0.8, u * 0.052 * Math.pow(0.62, d) * (0.24 + 0.76 * smooth((life - d * 0.105) / 0.75))); if (thick < 0.5 && wd < 3) break; const dx = off * wd; g.lineWidth = wd * thick; g.strokeStyle = tone; g.beginPath();
+    for (const b of T) { if (b.d !== d) continue; const k = clamp((life - b.at) / 0.16); if (k <= 0) continue; const x0 = ox + (b.x0 + sway(b.y0)) * u + dx, y0 = oy + b.y0 * u, x1 = px(b) + dx, y1 = py(b), mx = ox + b.cx * u + dx, my = oy + b.cy * u; const ax = x0 + (mx - x0) * k, ay = y0 + (my - y0) * k; const bx = mx + (x1 - mx) * k, by = my + (y1 - my) * k; g.moveTo(x0, y0); g.quadraticCurveTo(ax, ay, ax + (bx - ax) * k, ay + (by - ay) * k); }
     g.stroke();
   }
-  for (const b of T) {   // на каждом растущем конце — молодая почка из двух листьев
-    const k = (life - b.at) / 0.16; if (b.d < 1 || k <= 0.1 || k >= 1.5 || b.end) continue; const e = Math.min(1, k); const a = Math.sin(Math.min(1, (k - 0.1) / 0.7) * Math.PI * 0.5) * (1 - smooth((k - 1.1) / 0.4)); if (a <= 0.02) continue;
-    const ax = b.x0 + (b.cx - b.x0) * e, ay = b.y0 + (b.cy - b.y0) * e, bx = b.cx + (b.x1 - b.cx) * e, by = b.cy + (b.y1 - b.cy) * e; const x = ox + (ax + (bx - ax) * e + sway(b.y1)) * u, y = oy + (ay + (by - ay) * e) * u; const dir = Math.atan2(by - ay, bx - ax), S = u * 0.075 * Math.pow(0.86, b.d) * a;
-    sprig(g, "young", x, y, S, dir - 0.42, a, -0.62); sprig(g, "young", x, y, S * 0.88, dir + 0.36, a, 0.58);
-  }
-  let i = 0;
-  for (const b of T) {   // листва: на каждом конце лист, ближние светлее
-    if (b.d < 6) continue; i++; if (i % 3) continue; const born = smooth((life - b.at - 0.08) / 0.22); if (born <= 0) continue; const r = (Math.sin(i * 127.1) + 1) / 2;
-    const an = Math.atan2(b.y1 - b.y0, b.x1 - b.x0) + (r - 0.5) * 1.9 + Math.sin(t * 0.6 + i) * 0.06; sprig(g, r > 0.82 ? "young" : LEAVES[i % 9 / 3], ox + (b.x1 + sway(b.y1)) * u, oy + b.y1 * u, u * (0.056 + 0.026 * r) * born, an, 1, (0.62 + 0.3 * Math.sin(i * 3.7)) * (i % 2 ? 1 : -1));
-  }
-  i = 0;
-  for (const b of T) {   // цветы, а за ними спелые плоды любви
-    if (!b.end) continue; i++; const x = ox + (b.x1 + sway(b.y1)) * u, y = oy + b.y1 * u; const born = clamp((life - b.at - 0.1) / 0.2); if (born <= 0) continue;
-    if (i % 11 === 4) { const o = smooth((p - 0.3 - (i % 5) * 0.02) / 0.2); plant(g, "flower", x, y, u * 0.044 * o, o * born, i, 0.85); }
-    if (i % 9 === 0) { const o = ripe * born; const S = u * 0.056 * (0.3 + 0.7 * o); g.globalCompositeOperation = "lighter"; light(g, x, y + S * 0.4, S * 1.1, o * 0.3 * (0.8 + 0.2 * Math.sin(t * 1.3 + i))); g.globalCompositeOperation = "source-over"; plant(g, "fruit", x, y + S * 0.4, S, o, Math.sin(t * 0.6 + i) * 0.06); }
-    if (i % 9 === 0 && ripe > 0.3) {   // плоды раздаются: часть света тихо опускается к зрителю
-      const f = (t * 0.07 + (i % 97) / 97) % 1; g.globalCompositeOperation = "lighter"; light(g, ox + (b.x1 + Math.sin(f * 5 + i) * 0.03) * u, oy + (b.y1 + f * (0.1 - b.y1)) * u, u * 0.013, ripe * Math.sin(f * Math.PI) * 0.8); g.globalCompositeOperation = "source-over";
-    }
-  }
-  g.globalAlpha = 1; g.globalCompositeOperation = "destination-out"; const soil = g.createLinearGradient(0, oy - u * 0.12, 0, oy); soil.addColorStop(0, "rgba(0,0,0,0)"); soil.addColorStop(1, "rgba(0,0,0,1)"); g.fillStyle = soil; g.fillRect(ox - u * 0.1, oy - u * 0.12, u * 0.2, u * 0.16);   // ствол уходит в темноту мягко, без среза
-  g.globalCompositeOperation = "lighter";
-  aura(g, ox, oy - u * 0.62, u * 0.95, 0.2 * ripe);
-  g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
+  if (inLeaf()) leafy(C.near, false);
+  C.fruit.forEach((b, i) => {   // плоды любви: их немного, каждый светится, и свет тихо опускается к людям
+    const o = smooth((ripe - (i % 6) * 0.1) / 0.5); if (o <= 0) return; const x = px(b), y = py(b) + u * 0.05, S = u * 0.05 * (0.4 + 0.6 * o); g.globalCompositeOperation = "lighter"; light(g, x, y, S * 1.9, o * (0.5 + 0.12 * Math.sin(t * 1.2 + i * 1.7))); g.globalCompositeOperation = "source-over"; plant(g, "fruit", x, y, S, o, Math.sin(t * 0.6 + i) * 0.05);
+    if (i % 2) return; const f = (t * 0.055 + i * 0.137) % 1; g.globalCompositeOperation = "lighter"; light(g, x + Math.sin(f * 4 + i) * u * 0.03, y + f * (oy - y), u * 0.014, o * Math.sin(f * Math.PI) * 0.9); g.globalCompositeOperation = "source-over";
+  });
+  g.globalAlpha = 1; g.globalCompositeOperation = "destination-out"; const soil = g.createLinearGradient(0, oy - u * 0.05, 0, oy + u * 0.02); soil.addColorStop(0, "rgba(0,0,0,0)"); soil.addColorStop(1, "rgba(0,0,0,0.9)"); g.fillStyle = soil; g.fillRect(ox - u * 0.08, oy - u * 0.05, u * 0.16, u * 0.1); g.globalCompositeOperation = "source-over";
 };
 
 /* ── два океана: синий и золотой идут навстречу и смешиваются ── */
@@ -437,7 +428,7 @@ const drawLamps: Draw = (g, w, h, p, t) => {
 };
 
 /* ── парампара: 32 камня на красной нити идут волнами; каждая волна выше прежней, и последний камень венчает нить ── */
-const CREST = [[1.7, 0.2], [3.5, 0.3], [5.3, 0.4], [7.5, 0.66]] as const;   // середина и высота четырёх волн
+const CREST = [[1.7, 0.3], [3.5, 0.38], [5.3, 0.46]] as const;   // середина и высота трёх волн; четвёртая — беспрецедентная, у неё своя природа
 const swell = (x: number) => CREST.reduce((s, [c, a]) => s + a * Math.exp(-Math.pow((x - c) / 0.62, 2)), 0) + 0.03 * Math.sin(x * 5.2);
 const STONES = [...Array.from({ length: 21 }, (_, i) => -4.2 + i * 0.235), 1.1, 1.45, 1.8, 2.15, 3.5, 5.1, 5.6, 6.55, 6.85, 7.16, 7.5];
 const gem = () => stamp("gem", 256, (g) => {   // огранённый камень: площадка, короны граней и блики
@@ -446,17 +437,54 @@ const gem = () => stamp("gem", 256, (g) => {   // огранённый каме�
   for (let i = 0; i < 8; i++) { const j = (i + 1) % 8; face([rim[i], rim[j], mid[j]], 0.4); face([mid[j], rim[i], mid[i]], -0.9); face([mid[i], table[i], mid[j]], 1.3); face([table[i], table[j], mid[j]], 0.1); }
   const f = g.createLinearGradient(84, 76, 172, 180); f.addColorStop(0, "rgb(255,252,232)"); f.addColorStop(0.45, "rgb(255,216,120)"); f.addColorStop(0.55, "rgb(224,150,44)"); f.addColorStop(1, "rgb(255,232,164)"); g.fillStyle = f; g.beginPath(); table.forEach((x, i) => (i ? g.lineTo(x[0], x[1]) : g.moveTo(x[0], x[1]))); g.closePath(); g.fill();
 });
-const EYE = [-1.6, 1.45, 2.5, 3.5, 3.7, 5.3, 7.2, 7.5, 7.5, 1.75];   // куда смотрит каждый шаг; в конце видна вся нить
+const EYE = [-1.6, 1.45, 2.5, 3.5, 3.7, 5.3, 7.35, 7.35, 7.35, 7.35, 4.7];   // куда смотрит каждый шаг; в конце видна вся нить
+/** Беспрецедентная волна. Слово владельца 28.12.2026: «Беспрецедентная волна должна значительно отличаться от всех остальных.
+ *  Потому что вклад Шрилы Прабхупады потрясающий». Прежние волны — гребни одной нити. Эта поднимается во весь экран: тело из
+ *  света и струй, лучи от камня, брызги летят во все стороны. Свет прежних ачарьев по нити вливается в неё, и в конце все волны стоят внутри её сияния. */
+const climb = (d: number) => (d < 0 ? Math.exp(-Math.pow(-d / 0.56, 1.55)) : 1);
+const beams = () => stamp("beams", 512, (g) => { const rnd = seeded(32); g.translate(256, 256); g.globalCompositeOperation = "lighter"; for (let j = 0; j < 46; j++) { const a = (j / 46) * TAU + rnd() * 0.1, half = 0.012 + rnd() * 0.045, len = 150 + rnd() * 104; const f = g.createRadialGradient(0, 0, 10, 0, 0, len); f.addColorStop(0, `rgba(255,226,150,${(0.12 + rnd() * 0.16).toFixed(3)})`); f.addColorStop(0.45, "rgba(255,190,84,0.06)"); f.addColorStop(1, "rgba(255,170,60,0)"); g.fillStyle = f; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, len, a - half, a + half); g.closePath(); g.fill(); } });
+const SPRAY = (() => { const rnd = seeded(1965); return Array.from({ length: 84 }, () => ({ at: rnd(), side: rnd() * 2 - 1, up: 0.3 + rnd() * 0.7, r: 0.5 + rnd() * rnd() * 1.6, v: 0.7 + rnd() * 0.6 })); })();
 const drawWaves: Draw = (g, w, h, p, t) => {
-  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const wide = w > 760; const q = Math.min(8.999, p * 9.8), i = Math.floor(q), k = smooth(((q - i) - 0.55) / 0.45); const back = smooth((p - 0.9) / 0.1);
-  const eye = EYE[i] + (EYE[Math.min(9, i + 1)] - EYE[i]) * k; const unit = (wide ? Math.min(w * 0.2, h * 0.34) : w * 0.46) * (1 - 0.84 * back); const base = h * (wide ? 0.5 : 0.36), rise = h * (wide ? 0.42 : 0.3) * (1 - 0.35 * back);
-  const X = (x: number) => w / 2 + (x - eye) * unit, Y = (x: number) => base - swell(x) * rise + Math.sin(t * 0.5 + x * 1.3) * h * 0.005; const lit = (x: number) => (p > 0.97 ? 1 : smooth((eye + 0.75 - x) / 0.7));
-  g.globalCompositeOperation = "lighter"; for (const [c, a] of CREST) { const x = X(c); if (x > -w * 0.6 && x < w * 1.6) aura(g, x, Y(c) + unit * 0.1, Math.max(unit, w * 0.12) * (0.9 + a), (0.1 + 0.42 * a) * lit(c)); }
-  // свет под нитью — тело волны
-  const l0 = eye - (w / 2 + 40) / unit, l1 = eye + (w / 2 + 40) / unit; const n = 96; g.globalCompositeOperation = "source-over"; const under = g.createLinearGradient(0, base - rise * 0.7, 0, base + h * 0.16); under.addColorStop(0, "rgba(236,170,62,0.30)"); under.addColorStop(0.55, "rgba(150,84,20,0.13)"); under.addColorStop(1, "rgba(0,0,0,0)");
-  for (let layer = 0; layer < 3; layer++) { g.globalAlpha = 0.75 - layer * 0.18; g.fillStyle = under; g.beginPath(); g.moveTo(X(l0), base + h * 0.2); for (let j = 0; j <= n; j++) { const x = l0 + ((l1 - l0) * j) / n; g.lineTo(X(x), Y(x) + layer * unit * 0.1 + Math.sin(x * 4 + t * (0.6 + layer * 0.2) + layer * 2) * unit * 0.022); } g.lineTo(X(l1), base + h * 0.2); g.closePath(); g.fill(); }
-  g.globalAlpha = 1; thread(g, Math.max(1.4, unit * 0.011), () => { for (let j = 0; j <= n; j++) { const x = l0 + ((l1 - l0) * j) / n; if (j) g.lineTo(X(x), Y(x)); else g.moveTo(X(x), Y(x)); } });
-  STONES.forEach((x, j) => { const sx = X(x); if (sx < -unit || sx > w + unit) return; const last = j === 31, head = last || j === 21 || j === 25 || j === 26; const on = lit(x); const r = Math.max(unit * (last ? 0.2 : head ? 0.1 : 0.055), Math.min(w, 620) * (last ? 0.05 : head ? 0.024 : 0.013)) * (0.8 + 0.2 * on), y = Y(x); g.globalCompositeOperation = "lighter"; light(g, sx, y, r * (last ? 4 : 3.2), on * (last ? 0.85 : 0.5) * (0.9 + 0.1 * Math.sin(t * 1.6 + j))); g.globalCompositeOperation = "source-over"; g.save(); g.translate(sx, y); g.rotate(Math.sin(t * 0.3 + j) * 0.12); g.globalAlpha = 0.3 + 0.7 * on; g.drawImage(gem(), -r, -r, r * 2, r * 2); g.restore(); g.globalAlpha = 1;
+  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const wide = w > 760; const q = Math.min(9.999, p * 10.8), i = Math.floor(q), k = smooth(((q - i) - 0.55) / 0.45), back = smooth((p - 0.9) / 0.09), G = smooth((p - 0.555) / 0.15);
+  const eye = EYE[i] + (EYE[i + 1] - EYE[i]) * k, u0 = wide ? Math.min(w * 0.2, h * 0.34) : w * 0.46, unit = u0 + (w * 0.05 - u0) * back; const base = h * ((wide ? 0.46 : 0.36) + 0.12 * G), rise = h * (wide ? 0.4 : 0.32) * (1 - 0.6 * back);
+  const X = (x: number) => w / 2 + (x - eye) * unit, gx = X(7.5), gw = w * (wide ? 0.3 : 0.52) * (1 - 0.42 * back), top = Math.max(h * 0.2, 128), gh = (base - top) * G, ro = gh * (wide ? 0.27 : 0.25), Cy = base - gh + ro;
+  const hum = (x: number) => Math.sin(t * 0.5 + x * 1.3) * h * 0.005, Y = (x: number) => { const sx = X(x); return base - swell(x) * rise * (1 - 0.7 * G * smooth((sx - gx + gw) / gw)) - (sx < gx + 1 ? gh * climb((sx - gx) / gw) : 0) + hum(x) * (1 - G * climb((sx - gx) / gw)); }; const lit = (x: number) => (p > 0.97 ? 1 : smooth((eye + 0.75 - x) / 0.7)), cy = Y(7.5);
+  /* гребень закручивается вперёд: точка завитка на радиусе r под углом a от вершины; лицо волны — вогнутая дуга под ним */
+  const cx1 = (a: number, z: number) => gx + Math.sin(a) * z * 1.28, cy1 = (a: number, z: number) => Cy - Math.cos(a) * z; const IN = 0.6, xl = gx - ro * IN * 1.28, xr = gx + (Math.min(w * 1.04, gx + gw * 1.05) - gx) * G;
+  g.globalCompositeOperation = "lighter"; for (const [c, a] of CREST) { const x = X(c); if (x > -w * 0.6 && x < w * 1.6) aura(g, x, Y(c) + unit * 0.1, Math.max(unit, w * 0.12) * (0.9 + a), (0.14 + 0.46 * a) * lit(c)); }
+  if (G > 0.01) {   // небо светлеет, от камня расходятся лучи
+    const R = Math.min(w * 0.62, h * 0.5); aura(g, gx, cy + gh * 0.25, R * 1.25, 0.5 * G); aura(g, gx - gw * 0.4, base, R * 1.2, 0.36 * G);
+    for (const [v, a, m] of [[0.03, 0.62, 1.2], [-0.021, 0.45, 0.95]] as const) { g.save(); g.translate(gx, cy); g.rotate(t * v); g.globalAlpha = a * G * G; const z = R * m; g.drawImage(beams(), -z, -z, z * 2, z * 2); g.restore(); }
+  }
+  // свет под нитью — тело прежних волн
+  const l0 = eye - (w / 2 + 40) / unit, l1 = eye + (w / 2 + 40) / unit, ls = G > 0.01 ? Math.min(l1, 7.5) : l1; const n = 120; g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; const under = g.createLinearGradient(0, base - rise * 0.7, 0, base + h * 0.16); under.addColorStop(0, "rgba(236,170,62,0.30)"); under.addColorStop(0.55, "rgba(150,84,20,0.13)"); under.addColorStop(1, "rgba(0,0,0,0)");
+  for (let layer = 0; layer < 3; layer++) { g.globalAlpha = (0.75 - layer * 0.18) * (1 - 0.5 * G); g.fillStyle = under; g.beginPath(); g.moveTo(X(l0), base + h * 0.2); for (let j = 0; j <= n; j++) { const x = l0 + ((ls - l0) * j) / n; g.lineTo(X(x), Math.max(Y(x), base - rise * 0.7) + layer * Math.max(unit * 0.1, 7) + Math.sin(x * 4 + t * (0.6 + layer * 0.2) + layer * 2) * unit * 0.022); } g.lineTo(X(ls), base + h * 0.2); g.closePath(); g.fill(); }
+  const line = () => { for (let j = 0; j <= n; j++) { const x = l0 + ((ls - l0) * j) / n; if (j) g.lineTo(X(x), Y(x)); else g.moveTo(X(x), Y(x)); } };
+  if (G > 0.01) {
+    /* тело беспрецедентной волны: спина, завиток и лицо одной формой; свет идёт сквозь воду сверху */
+    const sea = g.createLinearGradient(0, cy, 0, base + h * 0.14); sea.addColorStop(0, "rgba(255,240,196,0.92)"); sea.addColorStop(0.12, "rgba(255,205,104,0.7)"); sea.addColorStop(0.42, "rgba(206,120,28,0.42)"); sea.addColorStop(0.72, "rgba(120,58,10,0.26)"); sea.addColorStop(1, "rgba(0,0,0,0)");
+    g.globalAlpha = 1; g.fillStyle = sea; g.beginPath(); g.moveTo(-20, base + h * 0.2); for (let j = 0; j <= 50; j++) { const sx = -20 + ((gx + 20) * j) / 50; g.lineTo(sx, base - gh * climb((sx - gx) / gw)); }
+    const tip = 1.92 + 0.07 * Math.sin(t * 0.7); for (let j = 1; j <= 18; j++) { const a = (tip * j) / 18; g.lineTo(cx1(a, ro * (1 - 0.05 * a)), cy1(a, ro * (1 - 0.05 * a))); }
+    for (let j = 0; j <= 22; j++) { const a = tip - (tip + Math.PI / 2) * (j / 22), z = ro * (IN + (0.9 - IN) * Math.pow(Math.max(0, a / tip), 3)); g.lineTo(cx1(a, z), cy1(a, z)); }
+    for (let j = 1; j <= 24; j++) { const f = (j / 24) * Math.PI / 2; g.lineTo(xr - (xr - xl) * Math.cos(f), Cy + (base - Cy) * Math.sin(f)); } g.lineTo(xr, base + h * 0.2); g.closePath(); g.fill();
+    /* струи: вода поднимается по спине, переходит через гребень и уходит в завиток */
+    g.globalCompositeOperation = "lighter"; g.lineCap = g.lineJoin = "round"; const N = 11;
+    for (let m = 0; m <= N; m++) { const s = m / N, z = ro * (1 - s * (1 - IN)); g.globalAlpha = G * (0.6 * Math.pow(1 - s, 1.3) + 0.1) * (0.8 + 0.2 * Math.sin(t * 0.8 + m * 1.7)); g.strokeStyle = m % 3 ? "rgb(255,196,96)" : "rgb(255,240,200)"; g.lineWidth = m ? (m % 3 ? 0.8 : 1.3) : 1.8; g.beginPath(); const foot = base + s * h * 0.075, H = foot - (Cy - z);
+      for (let j = 0; j <= 48; j++) { const sx = -20 + ((gx + 20) * j) / 48, d = (sx - gx) / gw; const y = foot - H * climb(d * (1 + s * 0.5)) + Math.sin(sx * 0.02 + t * 0.9 - m * 0.6) * (1 + 4 * s) * (1 - climb(d)); if (j) g.lineTo(sx, y); else g.moveTo(sx, y); }
+      const end = 1.9 + 0.5 * s; for (let j = 1; j <= 16; j++) { const a = (end * j) / 16; g.lineTo(cx1(a, z * (1 - 0.05 * a)), cy1(a, z * (1 - 0.05 * a))); } g.stroke(); }
+    for (let m = 0; m < 9; m++) { const s = m / 9, x0 = xl - s * ro * 0.55, y0 = Cy + s * ro * 0.5; g.globalAlpha = G * (0.34 - 0.24 * s) * (0.75 + 0.25 * Math.sin(t * 1.1 - m)); g.strokeStyle = "rgb(255,206,120)"; g.lineWidth = m ? 0.9 : 1.6; g.beginPath(); for (let j = 0; j <= 26; j++) { const f = (j / 26) * Math.PI / 2, x = xr - (xr - x0) * Math.cos(f), y = y0 + (base + s * h * 0.05 - y0) * Math.sin(f); if (j) g.lineTo(x, y); else g.moveTo(x, y); } g.stroke(); }
+    g.globalCompositeOperation = "source-over";
+  }
+  thread(g, Math.max(1.4, unit * 0.011), line); if (G > 0.01 && xr < w) { g.save(); thread(g, 1.6, () => { g.moveTo(xr, base); for (let sx = xr + 8; sx < w + 30; sx += 8) g.lineTo(sx, base + Math.sin(t * 0.5 + sx * 0.03) * 2); }); g.restore(); }
+  if (G > 0.01) {   // гребень раскаляется, свет прежних волн бежит по нити в беспрецедентную, с завитка летят брызги
+    const hot = g.createLinearGradient(gx - gw * 1.1, 0, gx, 0); hot.addColorStop(0, "rgba(255,206,110,0)"); hot.addColorStop(1, `rgba(255,244,210,${G.toFixed(3)})`); g.globalCompositeOperation = "lighter"; g.globalAlpha = 1; g.strokeStyle = hot; g.lineWidth = 2.4; g.beginPath(); line(); g.stroke(); g.globalAlpha = 0.22; g.lineWidth = 12; g.stroke();
+    g.globalAlpha = G; g.strokeStyle = "rgb(255,242,206)"; g.lineWidth = 2.4; g.beginPath(); for (let j = 0; j <= 20; j++) { const a = (1.95 * j) / 20, z = ro * (1 - 0.05 * a); if (j) g.lineTo(cx1(a, z), cy1(a, z)); else g.moveTo(cx1(a, z), cy1(a, z)); } g.stroke(); g.globalAlpha = 0.2 * G; g.lineWidth = 11; g.stroke();
+    for (let j = 0; j < 9; j++) { const f = (t * 0.075 + j / 9) % 1, x = -4.2 + 11.7 * Math.pow(f, 0.8), sx = X(x); if (sx > -20 && sx < w + 20) light(g, sx, Y(x), 7 + 8 * f, G * 0.8 * smooth(f * 6)); }
+    SPRAY.forEach((s, j) => { const f = (s.at + t * 0.085 * s.v) % 1, a = 0.25 + ((j * 0.37) % 1) * 1.7, ox = cx1(a, ro), oy = cy1(a, ro); const sx = ox + (0.25 + Math.abs(s.side)) * (j % 4 ? 1 : -1) * w * 0.5 * Math.pow(f, 0.85), y = oy - s.up * h * 0.13 * Math.sin(Math.min(1, f * 1.5) * Math.PI * 0.7) + f * f * h * 0.26; if (sx < -10 || sx > w + 10) return; light(g, sx, y, (1.8 + 3.2 * s.r) * (1 - f * 0.35), G * smooth(f * 9) * smooth((1 - f) * 2.6) * (0.7 + 0.3 * Math.sin(t * 3 + s.at * 60))); });
+    for (let j = 0; j < 7; j++) light(g, cx1(1.94, ro * (0.9 - j * 0.045)) + Math.sin(t + j) * 2, cy1(1.94, ro * (0.9 - j * 0.045)), ro * (0.09 + 0.03 * Math.sin(t * 2 + j * 2)), G * 0.7);
+    g.globalCompositeOperation = "source-over";
+  }
+  STONES.forEach((x, j) => { const sx = X(x); if (sx < -unit || sx > w + unit) return; const last = j === 31, head = last || j === 21 || j === 25 || j === 26; const on = lit(x); const r = Math.max(unit * (last ? 0.16 : head ? 0.1 : 0.055), Math.min(w, 620) * (last ? 0.05 + 0.014 * G : head ? 0.026 : 0.013)) * (0.8 + 0.2 * on), y = Y(x); g.globalCompositeOperation = "lighter"; light(g, sx, y, r * (last ? 3.4 + G : 3.2), on * (last ? 0.9 : 0.5) * (0.9 + 0.1 * Math.sin(t * 1.6 + j))); g.globalCompositeOperation = "source-over"; g.save(); g.translate(sx, y); g.rotate(Math.sin(t * 0.3 + j) * 0.12); g.globalAlpha = 0.3 + 0.7 * on; g.drawImage(gem(), -r, -r, r * 2, r * 2); g.restore(); g.globalAlpha = 1;
     if (on > 0.4) { const f = Math.pow(Math.max(0, Math.sin(t * 0.9 + j * 2.3)), 14); g.globalCompositeOperation = "lighter"; light(g, sx - r * 0.35, y - r * 0.4, r * (0.9 + f), 0.55 + 0.45 * f); g.globalCompositeOperation = "source-over"; } });
   g.globalAlpha = 1;
 };

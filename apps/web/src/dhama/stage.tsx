@@ -60,9 +60,10 @@ function Glass({ shade, className, lead, onFlat }: { shade: Shade; className?: s
   useEffect(() => {
     const box = ref.current; if (!box) return; const pin = box.closest("[data-p]"), still = calm();
     const aim = () => { const q = (pin && progress.get(pin)) ?? 0; return lead ? lead * smooth((pin && entry.get(pin)) ?? 0) + (1 - lead) * q : q; };
-    let c: HTMLCanvasElement | null = null, b: ReturnType<typeof brush> = null, raf = 0, shown = false, p = -1, last = 0, odd = false, w = 0, h = 0, made = -1; const STEPS = [1, 0.8, 0.62, 0.48], beat = pace(STEPS.length - 1);
-    const size = () => { if (!c) return; w = box.clientWidth; h = box.clientHeight; if (!w || !h) return; made = beat.g; const d = Math.min(shade.scale, window.devicePixelRatio || 1) * STEPS[made] * (w > 1100 ? 0.8 : 1); c.width = Math.max(1, Math.round(w * d)); c.height = Math.max(1, Math.round(h * d)); };
-    const once = () => { if (!b?.ready() || !c) return; if (made < 0) size(); b.paint(w, h, still ? 1 : p < 0 ? (p = aim()) : p, still ? 20 : performance.now() / 1000); c.style.opacity = "1"; };
+    let c: HTMLCanvasElement | null = null, b: ReturnType<typeof brush> = null, raf = 0, shown = false, p = -1, last = 0, odd = false, w = 0, h = 0, H = 0, top = 0, made = -1; const STEPS = [1, 0.8, 0.62, 0.48], beat = pace(STEPS.length - 1);
+    // over — небо сцены идёт во весь экран, от края до края, а мир стоит на своём месте: ни звёзды, ни сияние не обрываются линией
+    const size = () => { if (!c) return; w = box.clientWidth; h = box.clientHeight; if (!w || !h) return; made = beat.g; const all = shade.over && !still ? box.closest<HTMLElement>(".mds-stage") : null; top = all ? box.offsetTop : 0; H = all ? all.clientHeight : h; if (all) { c.style.bottom = "auto"; c.style.top = `${-top}px`; c.style.height = `${H}px`; } const d = Math.min(shade.scale, window.devicePixelRatio || 1) * STEPS[made] * (w > 1100 ? 0.8 : 1); c.width = Math.max(1, Math.round(w * d)); c.height = Math.max(1, Math.round(H * d)); };
+    const once = () => { if (!b?.ready() || !c) return; if (made < 0) size(); b.paint(w, H, still ? 1 : p < 0 ? (p = aim()) : p, still ? 20 : performance.now() / 1000, top, h); c.style.opacity = "1"; };
     const tick = (now: number) => {
       raf = 0; if (!shown || !c) return; raf = requestAnimationFrame(tick); if (!b?.ready()) return; const gap = last ? now - last : 16.7; last = now; const to = aim(), from = p; const f = Math.min(4, gap / 16.7), far = to - p;
       p = p < 0 || Math.abs(far) > 0.5 ? to : p + clamp(far * (1 - Math.pow(0.88, f)), -0.011 * f, 0.011 * f); if (Math.abs(to - p) < 0.00005) p = to;
