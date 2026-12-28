@@ -1,0 +1,17 @@
+/media/personalities/commons/brahma.jpg
+/media/personalities/commons/agni.jpg
+/media/personalities/commons/bhrigu.jpg
+/media/personalities/commons/four-kumaras.jpg
+/media/personalities/commons/vishnu.jpg
+/media/personalities/commons/lakshmi.jpg
+/media/personalities/commons/shiva.jpg
+/media/personalities/commons/rama.jpg
+/media/personalities/commons/sita.jpg
+/media/personalities/commons/hanuman.jpg
+/media/personalities/commons/rukmini.jpg
+/media/personalities/commons/dhruva.jpg
+/media/personalities/commons/garuda.jpg
+/media/personalities/commons/sudama-brahmana.jpg
+/media/personalities/commons/narada.jpg
+/media/personalities/commons/surya.jpg
+/media/personalities/commons/lakshmana.jpg
