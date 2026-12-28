@@ -17,7 +17,7 @@ import { WORLDS, drawJourney, dropPlates, plate } from "./ascent";
 import holyCut from "./worlds/holy.webp"; import diyaPlate from "./worlds/diya.webp"; import flameSheet from "./worlds/flame.webp";
 import { film } from "./film"; import { drawPillars, drawSeed, drawVoyage } from "./gift";
 import { Canvas, Pin, calm, clamp, glow, smooth, stamp, step, type Draw, sky } from "./stage";
-import { hotIn, typo } from "./canon";
+import { hotIn, typo, wholePlace } from "./canon";
 import { SHADES, type Shade } from "./shade";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 
@@ -660,7 +660,7 @@ export const flatDraws = (fx: string[]) => [...new Set(fx)].filter((x) => x in S
 export interface VisionPart { text: string; sign?: string | null; own?: boolean; key?: string; note?: string; name?: string; eyebrow?: string; honor?: string; img?: string; ar?: [number, number]; alt?: string; who?: { name: string; sign: string; img?: string } }   // honor — полный титул мелкой строкой над именем; name — имя места или мира над словами, who — кто там живёт
 
 /** Английская ссылка разбита чертами на книгу, место и примечание; в одной строке остаются книга и место. */
-const flat = (s: string) => s.split("|").filter((x) => !/^~/.test(x)).join(", ");
+const flat = (s: string) => { const x = s.split("|").filter((y) => !/^~/.test(y)).join(", "); return english() ? x : wholePlace(x); };
 
 /** Сцена: одна мысль на шаг. Одинокий стих стоит целиком, а свет идёт по его предложениям: текст не прыгает. */
 export function Vision({ fx, parts, legend, chapter, part, source, lit }: { fx: VisionFx; parts: VisionPart[]; legend?: string; chapter?: string; part?: number; source: (sign: string) => ReactNode; lit: (text: string, key?: string) => ReactNode }) {

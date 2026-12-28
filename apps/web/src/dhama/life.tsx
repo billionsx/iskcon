@@ -73,7 +73,7 @@ export function LifeScene({ s, k }: { s: Life; k: Kit }) {
     case "story": return (
       <Pin len={1 + (s.steps.length + 0.15) * 0.8} steps={s.steps.length} className="mds-story" chapter={s.chapter && typo(s.chapter)}>
         <div className="mds-story-in">
-          <div className="mds-story-pic" style={vars({ "--ar": Math.max(...s.photos.map((x) => x.ar[0] / x.ar[1])) })} aria-hidden={!s.photos[0].alt}>{s.photos.map((x, i) => {
+          <div className={"mds-story-pic" + (((r) => Math.min(...r) > Math.max(...r) * 0.94)(s.photos.map((x) => x.ar[0] / x.ar[1])) ? " same" : "")} style={vars({ "--ar": Math.max(...s.photos.map((x) => x.ar[0] / x.ar[1])) })} aria-hidden={!s.photos[0].alt}>{s.photos.map((x, i) => {
             const at = s.steps.flatMap((q, j) => (q.photo === i ? [j] : []));   // снимок виден на своих шагах: стили берут их из класса
             return <div key={i} className={at.includes(0) ? "on" : undefined} data-step={at[0]} data-until={at[at.length - 1]}><Photo x={x} /></div>;
           })}</div>
