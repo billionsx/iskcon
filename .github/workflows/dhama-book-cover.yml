@@ -4,6 +4,7 @@ on:
     inputs:
       post: { description: "номер поста", required: true }
       name: { description: "имя снимка", required: true }
+      box: { description: "часть листа долями", required: false, default: "" }
 concurrency: { group: tg-archive-session, cancel-in-progress: false }
 permissions: { contents: write }
 jobs:
@@ -23,5 +24,6 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: d5cbe19470dc38599873eabfe148e6d1
           POST: ${{ inputs.post }}
           NAME: ${{ inputs.name }}
-        run: python tools/dhama/book_cover.py "$POST" "$NAME"
+          BOX: ${{ inputs.box }}
+        run: python tools/dhama/book_cover.py "$POST" "$NAME" "$BOX"
       - run: cd /tmp/cut && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Обложка [skip pdf]" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/dhama-cut
