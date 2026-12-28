@@ -58,7 +58,7 @@ export const drawUnion: Draw = (g, w, h, p, t) => {
   g.setLineDash([]); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h);
   const still = t === 0 && p === 1, q = p * 5; const wide = w >= 1069; const names = english() ? ["HARE", "KRISHNA", "GAURANGA"] : ["ХАРЕ", "КРИШНА", "ГАУРАНГА"];
   const mid = h * (wide ? 0.36 : 0.235), W = Math.min(w, 1500), x0 = (w - W) / 2; const cap = wide ? Math.min(w * 0.6, 880) : w - 48;
-  const rows = wide ? 64 : 40, big = word(names[2], cap, rows), unit = big.h * (wide ? 1.05 : 1.35);   // высота букв у «Харе» и «Кришна» одна
+  const rows = wide ? 92 : 44, big = word(names[2], cap, rows), unit = big.h * (wide ? 1.05 : 1.35);   // высота букв у «Харе» и «Кришна» одна
   const fit = (s: string) => { const c = word(s, 100, rows); return word(s, Math.min(cap, (100 * unit) / c.h), rows); }; const A = fit(names[0]), B = fit(names[1]);
   const join = smooth((q - 2.1) / 1.1), cover = smooth((q - 3) / 0.7), born = still ? 1 : smooth((q - 3.7) / 0.9);
   const gap = Math.max(unit * 1.25, h * (wide ? 0.13 : 0.115)), up = mid - gap / 2, down = mid + gap / 2;
