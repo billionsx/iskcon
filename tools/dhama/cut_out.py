@@ -5,7 +5,13 @@ from PIL import Image
 out, models, paths = sys.argv[1], [m for m in sys.argv[2].split(",") if m], sys.argv[3:]
 os.makedirs(out, exist_ok=True)
 pics = {}
-for p in paths:
+for p in [x for x in paths if ".mp4" in x or ".m4a" in x]:   # голос киртана: громкость по кадрам, из неё сцена берёт рисунок волн
+    import json, subprocess, struct, math
+    p, _, at = p.partition("@"); a, _, n = (at or "0,60").partition(","); name = os.path.splitext(os.path.basename(p))[0]
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", a, "-t", n or "60", "-i", "https://mahabhava.com" + p, "-vn", "-ac", "1", "-ar", "12000", "-f", "s16le", "-"], capture_output=True).stdout
+    v = struct.unpack(f"<{len(raw) // 2}h", raw[: len(raw) // 2 * 2]); step = 200; env = [round(math.sqrt(sum(x * x for x in v[i:i + step]) / step)) for i in range(0, len(v) - step, step)]
+    json.dump(env, open(f"{out}/{name}.json", "w")); print("ГОЛОС", name, len(env), max(env or [0]))
+for p in [x for x in paths if ".mp4" not in x and ".m4a" not in x]:
     p, _, box = p.partition("@"); name = os.path.splitext(os.path.basename(p))[0] + ("-" + box.replace(",", "_") if box else "")   # путь@слева,сверху,справа,снизу — кусок в полном размере
     try:
         q = urllib.request.Request("https://mahabhava.com" + p, headers={"User-Agent": "Mozilla/5.0"}); raw = urllib.request.urlopen(q, timeout=60).read()
