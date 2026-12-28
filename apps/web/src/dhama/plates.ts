@@ -15,6 +15,16 @@ import sproutM from "./worlds/sprout-m.webp";
 import sproutD from "./worlds/sprout-d.webp";
 import bimbaM from "./worlds/bimba-m.webp";
 import bimbaD from "./worlds/bimba-d.webp";
+import dawnM from "./worlds/dawn-m.webp";
+import dawnD from "./worlds/dawn-d.webp";
+import treeM from "./worlds/tree-m.webp";
+import treeD from "./worlds/tree-d.webp";
+import fruitM from "./worlds/fruit-m.webp";
+import fruitD from "./worlds/fruit-d.webp";
+import crownM from "./worlds/crown-m.webp";
+import crownD from "./worlds/crown-d.webp";
+import ripeM from "./worlds/ripe-m.webp";
+import ripeD from "./worlds/ripe-d.webp";
 
 const cl = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
 const sm = (x: number) => { const k = cl(x); return k * k * (3 - 2 * k); };
@@ -58,26 +68,49 @@ void main() {
   vec3 c = mix(a, b, on); c += vec3(.5, .8, .3) * exp(-pow((edge - k * 1.75 + .16) / .035, 2.)) * .22 * step(.01, k) * (1. - step(.995, k)) * dot(b, vec3(.5)); done(c, q);
 }`;
 
+/* древо любви к Богу: живое дерево, листву трогает ветер, плоды спеют от ствола к краям кроны. tX — без плодов, tY — с плодами; B.x — спелость, B.y — свет */
+const TREE = TOP + `
+void main() {
+  vec2 q = at(), u = place(q); float crown = smoothstep(.80, .55, u.y); vec2 wind = vec2(sin(T * .62 + u.x * 9. + u.y * 5.) + .6 * sin(T * 1.37 + u.x * 23. - u.y * 11.), .5 * sin(T * .9 + u.x * 17.)) * vec2(.0011, .0006) * crown; wind += (vec2(vn(u * 34. + vec2(T * .5, 0.)), vn(u * 31. + vec2(4., T * .45))) - .5) * .0022 * crown;
+  vec3 a = plate(u + wind), b = texture(tY, u + wind).rgb; vec2 g = (u - vec2(.5, .42)) * vec2(A.z / A.w, 1.); float edge = length(g) + (fbm(u * 6.) - .5) * .22, on = smoothstep(edge - .09, edge + .09, B.x * 1.1 - .1);
+  vec3 c = mix(a, b, on); float l = dot(c, vec3(.3, .59, .11)); c = mix(vec3(l) * vec3(.42, .5, .72) * .55, c, B.y); c += vec3(1., .62, .2) * exp(-dot(g, g) * 5.) * .05 * B.y * (.7 + .3 * sin(T * .5)); done(c, q);
+}`;
+/* рассвет над Гангой: четыре часа утра лежат на одном листе два на два, B.x — который час (0..3) */
+const DAWN = TOP + `
+vec3 hour(float n, vec2 u) { vec2 c = vec2(mod(n, 2.), floor(n / 2.)); return texture(tX, (c + clamp(u, .0015, .9985)) * .5).rgb; }
+void main() {
+  vec2 q = at(), u = place(q); float t = B.x, a = floor(min(t, 2.999)), f = t - a, wet = smoothstep(.505, .56, u.y);
+  vec2 r = vec2(vn(vec2(u.x * 16., u.y * 110. - T * .6)), vn(vec2(u.x * 13. + 5., u.y * 86. - T * .5))) - .5; vec2 v = u + r * wet * vec2(.009, .004) * (.3 + 1.7 * sat(u.y - .52));
+  vec3 c0 = hour(a, v), c1 = hour(a + 1., v); float day = dot(c1, vec3(.3, .59, .11)), k = smoothstep(0., 1., f * 1.7 - (1. - sat(day * 1.6)) * .7);   // свет приходит сначала туда, где он ярче
+  vec3 c = mix(c0, c1, k); float glint = pow(vn(vec2(u.x * 60., u.y * 240. - T * 1.1)), 5.); c += c * glint * wet * 1.4; done(c * smoothstep(1., .985, u.y), q);
+}`;
+
 /** Картина закрывает место от верха сцены до первой строки (foot) и остаётся в своих пропорциях; fx, fy — какая её точка стоит в середине. */
-interface Seat { m: [number, number]; d: [number, number]; at: { m: [number, number]; d: [number, number] }; foot: number; size: number; shift: number; low: number; dark: number; field: number; sky?: number }
+interface Seat { m: [number, number]; d: [number, number]; at: { m: [number, number]; d: [number, number] }; foot: number; size: number; shift: number; low: number; dark: number; field: number; sky?: number; pull?: number }
 const seat = (s: Seat, w: number, h: number, near: number): Pick<Params, "A" | "D"> => {
-  const big = wide(), H = big ? h : h * s.foot, [iw, ih] = big ? s.d : s.m, box = big ? w * s.size : w; const k = Math.max(box / iw, H / ih) * (1.07 - 0.07 * near), W = iw * k, V = ih * k, [fx, fy] = big ? s.at.d : s.at.m; const cx = big ? w * (1 - s.size / 2 + s.shift) : w / 2;
+  const big = wide(), H = big ? h : h * s.foot, [iw, ih] = big ? s.d : s.m, box = big ? w * s.size : w; const k = Math.max(box / iw, H / ih) * (1 + (s.pull ?? 0.07) * (1 - near)), W = iw * k, V = ih * k, [fx, fy] = big ? s.at.d : s.at.m; const cx = big ? w * (1 - s.size / 2 + s.shift) : w / 2;
   const x = Math.min(big ? w - s.size * w + s.shift * w : 0, Math.max(w - W, cx - fx * W)), y = Math.min(big ? s.low : 0, Math.max(H - V, H / 2 - fy * V)); return { A: [x, y, W, V], D: [s.field, big ? h : H * 1.02, big ? 1 : 0, s.dark] };
 };
 const make = (key: string, frag: string, pics: () => string[], s: Seat, set: (p: number) => number[]): Shade => ({ get key() { return wide() ? `${key}-d` : `${key}-m`; }, frag, scale: 2, dense: true, pics: () => pics().map(bitmap), set: (w, h, p) => ({ ...seat(s, w, h, sm(p)), B: [...set(p).slice(0, 3), s.sky ?? 80] }) });
 
+/** Час меняется у начала каждой новой мысли и успевает прийти, пока её читают. */
+const hourOf = (p: number) => { const x = p * 4.8; return sm((x - 0.75) / 0.75) + sm((x - 1.75) / 0.75) + sm((x - 2.75) / 0.8); };
 export const PLATES: Record<string, Shade> = {
   wait: make("grove", GROVE, () => [wide() ? groveD : groveM], { m: [1080, 1326], d: [1760, 1856], at: { m: [0.55, 0.52], d: [0.6, 0.5] }, foot: 0.62, size: 0.62, shift: 0, low: 0, dark: 0, field: 0.56 }, (p) => [sm((p - 0.08) / 0.7), 0, 0, 0]),
   pillars: make("pillars", PILLARS, () => [wide() ? pillarsD : pillarsM], { m: [1300, 1082], d: [2400, 1326], at: { m: [0.5, 0.5], d: [0.5, 0.5] }, foot: 0.6, size: 1, shift: 0.07, low: 0, dark: 0.1, field: 0.5 }, (p) => [sm((p - 0.3) / 0.22), sm((p - 0.57) / 0.2), 0, 0]),
   drop: make("nectar", DROP, () => [wide() ? dropD : dropM], { m: [1300, 1244], d: [2400, 1326], at: { m: [0.5, 0.5], d: [0.5, 0.5] }, foot: 0.62, size: 1, shift: 0, low: 0, dark: 0.3, field: 0.52 }, (p) => [sm((p - 0.1) / 0.75), 0, 0, 0]),
   seed: make("bimba", BIMBA, () => (wide() ? [sproutD, bimbaD] : [sproutM, bimbaM]), { m: [1206, 1421], d: [2400, 1326], at: { m: [0.5, 0], d: [0.5, 0] }, foot: 0.58, size: 1, shift: 0.03, low: 34, dark: 0.08, field: 0.5, sky: 26 }, (p) => [sm((p - 0.34) / 0.34), 0, 0, 0]),
 };
+PLATES.dawn = make("dawn", DAWN, () => [wide() ? dawnD : dawnM], { m: [900, 1250], d: [1800, 994], at: { m: [0.5, 0.3], d: [0.5, 0.36] }, foot: 0.64, size: 1, shift: 0.14, low: 0, dark: 0.05, field: 0.56, sky: 60 }, (p) => [hourOf(p), 0, 0, 0]);
+PLATES.one = make("tree", TREE, () => (wide() ? [treeD, fruitD] : [treeM, fruitM]), { m: [1180, 1290], d: [1760, 1100], at: { m: [0.5, 0.55], d: [0.5, 0.5] }, foot: 0.61, size: 1, shift: 0.17, low: 0, dark: 0, field: 0.44, sky: 10, pull: 0.015 }, (p) => [sm((p - 0.34) / 0.44), sm((p + 0.05) / 0.3), 0, 0]);
+PLATES.tree = make("crown", TREE, () => (wide() ? [crownD, ripeD] : [crownM, ripeM]), { m: [1180, 1240], d: [1760, 1100], at: { m: [0.5, 0.45], d: [0.5, 0.5] }, foot: 0.61, size: 1, shift: 0.17, low: 0, dark: 0, field: 0.44, sky: 10, pull: 0.015 }, (p) => [sm((p - 0.3) / 0.4), sm((p + 0.05) / 0.3), 0, 0]);
 /** Простой холст: та же картина без движения воды. */
 const still = new Map<string, HTMLImageElement>();
 const load = (src: string) => { let i = still.get(src); if (!i) { i = new Image(); i.src = src; i.onload = () => window.dispatchEvent(new Event("mds-flora")); still.set(src, i); } return i; };
 export const flatPlate = (fx: string): Draw => (g, w, h, p) => {
-  const big = wide(), files: Record<string, string[]> = { wait: [big ? groveD : groveM], pillars: [big ? pillarsD : pillarsM], drop: [big ? dropD : dropM], seed: big ? [sproutD, bimbaD] : [sproutM, bimbaM] }; const v = PLATES[fx].set(w, h, p, 0), [x, y, W, V] = v.A; g.clearRect(0, 0, w, h);
-  files[fx].forEach((f, i) => { const im = load(f); if (!im.complete || !im.naturalWidth) return; g.globalAlpha = i ? v.B![0] : 1; g.drawImage(im, x, y, W, V); }); g.globalAlpha = 1; const low = v.D![1], fade = g.createLinearGradient(0, low - h * 0.17, 0, low); fade.addColorStop(0, "rgba(0,0,0,0)"); fade.addColorStop(1, "rgb(0,0,0)"); g.fillStyle = fade; g.fillRect(0, low - h * 0.17, w, h);
+  const big = wide(), files: Record<string, string[]> = { wait: [big ? groveD : groveM], pillars: [big ? pillarsD : pillarsM], drop: [big ? dropD : dropM], seed: big ? [sproutD, bimbaD] : [sproutM, bimbaM], one: big ? [treeD, fruitD] : [treeM, fruitM], tree: big ? [crownD, ripeD] : [crownM, ripeM] }; const v = PLATES[fx].set(w, h, p, 0), [x, y, W, V] = v.A; g.clearRect(0, 0, w, h);
+  if (fx === "dawn") { const im = load(big ? dawnD : dawnM), t = v.B![0], a = Math.min(2, Math.floor(t)); if (im.complete && im.naturalWidth) { const iw = im.naturalWidth / 2, ih = im.naturalHeight / 2; [a, a + 1].forEach((n, i) => { g.globalAlpha = i ? t - a : 1; g.drawImage(im, (n % 2) * iw, Math.floor(n / 2) * ih, iw, ih, x, y, W, V); }); } }
+  files[fx]?.forEach((f, i) => { const im = load(f); if (!im.complete || !im.naturalWidth) return; g.globalAlpha = i ? v.B![0] : 1; g.drawImage(im, x, y, W, V); }); g.globalAlpha = 1; const low = v.D![1], fade = g.createLinearGradient(0, low - h * 0.17, 0, low); fade.addColorStop(0, "rgba(0,0,0,0)"); fade.addColorStop(1, "rgb(0,0,0)"); g.fillStyle = fade; g.fillRect(0, low - h * 0.17, w, h);
   if (big) { const side = g.createLinearGradient(0, 0, w * v.D![0], 0); side.addColorStop(0, "rgb(0,0,0)"); side.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = side; g.fillRect(0, 0, w * v.D![0], h); }
 };
 

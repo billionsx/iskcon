@@ -58,7 +58,7 @@ void main() {
     float side = B.z > .5 ? 1. : smoothstep(1., .72, abs(n)); w.x = n * 603.;
     float lift = max(k * hill * (.35 + .65 * side), .02); if (w.y < 0.) w.y /= lift; float top = sat(-w.y / 480.);
     w += (vec2(vn(w * .021 + vec2(T * .55, 0.)), vn(w * .024 + vec2(5., T * .7))) - .5) * vec2(20., 16.) * (.3 + top);   // вода живёт: гребень дышит, пена бежит
-    vec2 uv = vec2(w.x + 603., w.y + 1890. - 1300.); float e = smoothstep(0., 60., uv.x) * smoothstep(1206., 1130., uv.x) * step(0., uv.y) * smoothstep(1322., 1000., uv.y); if (B.z > .5) e = step(0., uv.y) * smoothstep(1322., 1000., uv.y);
+    vec2 uv = vec2(w.x + 603., w.y + 1890. - 1300.); float e = smoothstep(0., 60., uv.x) * smoothstep(1206., 1130., uv.x) * step(0., uv.y) * smoothstep(1322., 1000., uv.y); if (B.z > .5) e = smoothstep(0., 240., uv.x) * smoothstep(1206., 1080., uv.x) * step(0., uv.y) * smoothstep(1322., 1000., uv.y);   // у края снимка волна уходит в спокойную воду, а не тянется полосами
     e *= mix(1., side, step(0., w.y)) * smoothstep(0., .16, k); vec4 m = texture(tY, uv / vec2(1206., 1322.));
     c += dawn * B.z * exp(-length((q - vec2(A.x, A.y - 380. * Z)) / S.x) * 3.2) * .26;
     c = c * (1. - m.a * e) + m.rgb * e * (1. + .16 * B.w);

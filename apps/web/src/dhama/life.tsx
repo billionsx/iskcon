@@ -32,7 +32,7 @@ export type Life =
   | { t: "aside"; photos: Shot[]; steps: (Said & { photo: number })[]; kin?: (Said & { from: string; name: string; photo?: Shot })[] }   // kin — кем был спутник и кем пришёл
   /** Одна мысль во весь экран: снимок хроники от края до края или рядом, мысль, главные слова крупно, продолжение и стихи. */
   /** Знаки золотого века (слово владельца 28.12.2026): каждый знак — свой тихий экран, под словом стих, рядом настоящий снимок. Последняя мысль стоит одна. */
-  | { t: "signs"; title: string; sub: string; items: { name: string; text?: string; own?: boolean; photo?: Shot; cap?: string; credit?: { text: string; href: string }; near?: Shot; nearCap?: string; quotes: (Said & { head?: string })[] }[]; end: string }
+  | { t: "signs"; title?: string; sub?: string; items: { name: string; text?: string; own?: boolean; photo?: Shot; cap?: string; credit?: { text: string; href: string }; near?: Shot; nearCap?: string; quotes: (Said & { head?: string })[] }[]; end: string }
   | { t: "full"; photo?: Shot; side?: boolean; cap?: string; lead: string; big: string; rest?: string; quotes: Said[] }
   /** Рассуждение по шагам: каждый следующий вывод опирается на стих под предыдущим. */
   | { t: "reason"; steps: { text: string; quotes: Said[] }[] }
@@ -165,7 +165,7 @@ export function LifeScene({ s, k }: { s: Life; k: Kit }) {
     );
     case "signs": return (
       <section className="mds-scene mds-signs">
-        <header><h2 className="mds-headline mds-reveal">{typo(own(s.title))}</h2><p className="mds-reveal">{mind(own(s.sub))}</p></header>
+        {s.title && <header><h2 className="mds-headline mds-reveal">{typo(own(s.title))}</h2><p className="mds-reveal">{mind(own(s.sub ?? ""))}</p></header>}
         <ol>{s.items.map((x, i) => (
           <li key={i} className={x.photo ? (x.photo.ar[0] > x.photo.ar[1] ? "wide" : "tall") : x.text ? "word" : "said"}>
             {x.photo && <figure className="mds-signs-pic mds-reveal"><Photo x={x.photo} />{x.cap && <figcaption>{typo(x.cap)}{x.credit && <> <a href={x.credit.href} target="_blank" rel="noopener license">{typo(x.credit.text)}</a></>}</figcaption>}{x.near && <><Photo x={x.near} />{x.nearCap && <figcaption>{typo(x.nearCap)}</figcaption>}</>}</figure>}
@@ -188,7 +188,7 @@ export function LifeScene({ s, k }: { s: Life; k: Kit }) {
       </div></section>
     );
     case "deeds": return (
-      <Pin len={1.2 + s.items.length * 0.95} steps={s.items.length + 1} className="mds-deeds" chapter={t("Дела учеников Шрилы Прабхупады")}>
+      <Pin len={1 + (s.items.length + 1.15) * 0.84} steps={s.items.length + 1} className="mds-deeds" chapter={t("Дела учеников Шрилы Прабхупады")}>
         <div className="mds-deeds-pic" aria-hidden>{s.items.map((x, i) => <div key={i} data-step={i} className={i ? undefined : "on"}><img src={x.photo.src} alt="" width={x.photo.ar[0]} height={x.photo.ar[1]} style={{ objectPosition: x.photo.at }} {...lazy} /></div>)}</div>
         <div className="mds-steps">
           {s.items.map((x, i) => <div key={i} {...step(i)}><h2>{typo(x.name)}</h2><p>{typo(x.text)}</p><small>{typo(x.place)}<br /><a href={x.href} target="_blank" rel="noopener license">{typo(x.by)}</a></small></div>)}
