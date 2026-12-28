@@ -63,7 +63,7 @@ if (mode === "pack") {
   await Promise.all(Array.from({ length: 10 }, async () => { for (let u = all.pop(); u; u = all.pop()) await one(u); }));
   for (const f of ["x.js", "x.css"]) fs.writeFileSync("raw/" + f, Buffer.from(await (await fetch(`${at}/${f}`)).arrayBuffer())); fs.writeFileSync("raw/D.json", JSON.stringify(D));
   console.log("ИТОГ папка", want.size, "файлов", (sum / 1e6).toFixed(1), "МБ, нет:", JSON.stringify(miss).slice(0, 1500));
-  const { execSync } = await import("node:child_process"), http = await import("node:http"); console.log(String(execSync("python3 packpage.py raw out/pack")));
+  const { execSync } = await import("node:child_process"), http = await import("node:http"); execSync('cp "$GITHUB_WORKSPACE"/tools/dhama/pack.json out/pack.json 2>/dev/null || true'); console.log(String(execSync("python3 packpage.py raw out/pack")));
   const TYPE = { html: "text/html; charset=utf-8", js: "text/javascript", css: "text/css", json: "application/json", svg: "image/svg+xml", webp: "image/webp", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png" };
   http.createServer((q, r) => { const u = decodeURI(q.url.split("?")[0]); if (u === "/") { r.setHeader("content-type", TYPE.html); return r.end('<body style="margin:0"><iframe sandbox="allow-scripts" style="border:0;width:100vw;height:100vh;display:block" src="/a/index.html"></iframe>'); } const f = "out/pack" + u.replace(/^\/a/, ""); if (!fs.existsSync(f)) { r.statusCode = 404; return r.end(); } r.setHeader("access-control-allow-origin", "*"); r.setHeader("content-type", TYPE[f.split(".").pop()] ?? "text/plain"); r.end(fs.readFileSync(f)); }).listen(8099);
   fs.mkdirSync("out/shots", { recursive: true });
