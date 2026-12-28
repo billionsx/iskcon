@@ -632,7 +632,7 @@ const lotusTime = (p: number) => (p < 0.29 ? (p / 0.29) * 54 : p < 0.4 ? 54 + sm
 const drawGoloka = film("goloka", LOTUS, lotusTime, (w, h) => { const land = window.innerWidth > window.innerHeight; if (w >= 735 && land) { const s = Math.min(h * 1.02, w * 0.51); return [w * 0.738 - s / 2, h * 0.52 - s / 2, s]; } if (w >= 735) { const s = Math.min(w * 1.02, h * 1.2); return [(w - s) / 2, h * 0.54 - s / 2, s]; } const s = Math.min(w * 1.04, h * 0.72); return [(w - s) / 2, h * 0.285 - s / 2, s]; });
 /** Простой холст: та же Земля и те же пути, когда видеопроцессор сцене не по силам. */
 const drawOrbit: Draw = (g, w, h, p, t) => {
-  g.clearRect(0, 0, w, h); const wide = w >= 735, R = wide ? Math.min(w * 0.225, h * 0.39) : Math.min(w * 0.425, h * 0.26), cx = w * (wide ? 0.735 : 0.5), cy = h * (wide ? 0.52 : 0.325), n = rounds(p); earth(g, cx, cy, R, 82, 1); g.lineWidth = 1.4; g.globalCompositeOperation = "lighter";
+  g.clearRect(0, 0, w, h); const wide = w >= 735 && window.innerWidth > window.innerHeight, R = wide ? Math.min(w * 0.225, h * 0.39) : Math.min(w * 0.425, h * 0.26), cx = w * (wide ? 0.735 : 0.5), cy = h * (wide ? 0.52 : 0.325), n = rounds(p); earth(g, cx, cy, R, 82, 1); g.lineWidth = 1.4; g.globalCompositeOperation = "lighter";
   for (let k = 0; k < n; k++) { const go = clamp(n - k), a = 0.14 + 0.84 * ((k * 5 / 14 + 0.3) % 1), az = k * 2.4 + t * 0.012; let was: [number, number] | null = null; for (let j = 0; j <= 90 * go; j++) { const f = (j / 90) * TAU, x = Math.cos(f), y = Math.sin(f) * Math.sin(a), z = Math.sin(f) * Math.cos(a), X = x * Math.cos(az) + z * Math.sin(az), Z = z * Math.cos(az) - x * Math.sin(az), at: [number, number] = [cx + X * R * 1.06, cy - y * R * 1.06], show = Z > 0 || Math.hypot(X, y) * 1.06 > 1; if (was && show) { g.strokeStyle = `rgba(255,206,110,${Z > 0 ? 0.85 : 0.3})`; g.beginPath(); g.moveTo(was[0], was[1]); g.lineTo(at[0], at[1]); g.stroke(); } was = at; } }
   g.globalCompositeOperation = "source-over";
 };
@@ -646,6 +646,8 @@ const LEAD: Partial<Record<keyof typeof SCENES, number>> = { orbit: 0.08, vines:
  *  «Наляписто» — слова лежали на рисунке. Теперь на экране один образ, а под ним слова: холст растягивается так, чтобы
  *  этот край пришёлся ровно над первой строкой, сколько бы строк ни было и какой бы ни был телефон. */
 const FOOT: Partial<Record<keyof typeof SCENES, [number, number]>> = { orbit: [0.62, 1], vines: [0.56, 1], souls: [0.66, 0.68], wait: [0.62, 1], waves: [0.5, 0.52], tree: [0.61, 0.61], lamps: [0.7, 0.7], drop: [0.62, 1], hill: [0.62, 0.68], oceans: [0.84, 0.84], heart: [0.64, 0.64], journey: [0.6, 1], goloka: [0.56, 1], name: [0.6, 1], voyage: [0.6, 1], seed: [0.58, 1], pillars: [0.6, 1], };
+/** Картины, которые на iPad стоя встают над словами, а лёжа и на Маке — рядом с ними. */
+const UPRIGHT = new Set<string>(["orbit", "wait", "pillars", "seed", "drop"]);
 export type VisionFx = keyof typeof SCENES;
 /** Репетиция: первый раз видеопроцессор собирает каждый приём рисунка заново, и на этот миг страница замирала посреди листания.
  *  Поэтому сцены страницы заранее, пока читают первый экран, по разу рисуются на невидимом холсте — по одной и только в покое. */
@@ -677,11 +679,11 @@ export function Vision({ fx, parts, legend, chapter, part, source, lit }: { fx: 
     const on = () => {   // слова стоят у нижнего поля; чем их меньше, тем больше места рисунку: «Пустые места!!!!!» (владелец, 28.12.2026)
       const top = f.offsetTop + parseFloat(getComputedStyle(f).paddingTop); st.style.setProperty("--room", `${Math.round(top)}px`); if (!pin) return;
       const aside = fx === "garland" || fx === "plain" || f.offsetTop < 2 || calm(), box = f.querySelector<HTMLElement>(".mds-steps"), full = st.clientHeight; if (aside || !box || list.length < 2) { sky.delete(pin); st.style.removeProperty("--sky"); return; }
-      const ends = list.map((x) => top + (x.querySelector(".mds-vision-pic") ? 0 : Math.max(0, box.offsetHeight - x.offsetHeight))), most = Math.max(...ends), k = full && st.clientWidth >= 735 ? foot[1] : foot[0], tall = Math.min(full * 1.4, most / k); st.style.setProperty("--sky", `${Math.round(most)}px`); sky.set(pin, ends.map((y) => Math.min(1, y / k / tall)));
+      const ends = list.map((x) => top + (x.querySelector(".mds-vision-pic") ? 0 : Math.max(0, box.offsetHeight - x.offsetHeight))), most = Math.max(...ends), k = full && st.clientWidth >= 735 ? (full > st.clientWidth && foot[1] === 1 && UPRIGHT.has(fx) ? foot[0] : foot[1]) : foot[0], tall = Math.min(full * 1.4, most / k); st.style.setProperty("--sky", `${Math.round(most)}px`); sky.set(pin, ends.map((y) => Math.min(1, y / k / tall)));
     }; const ro = new ResizeObserver(on); ro.observe(f); ro.observe(st); list.forEach((x) => ro.observe(x)); on(); return () => ro.disconnect();
   }, []);
   return (
-    <Pin len={1.8 + n * (n > 6 ? 0.84 : 0.88)} steps={n} className={`mds-vision is-${fx}`} chapter={chapter && typo(chapter)} part={part} style={{ "--foot": foot[0], "--foot-w": foot[1] } as CSSProperties}>
+    <Pin len={1.8 + n * (n > 6 ? 0.84 : 0.88)} steps={n} className={`mds-vision is-${fx}`} chapter={chapter && typo(chapter)} part={part} style={{ "--foot": foot[0], "--foot-w": foot[1], "--foot-p": foot[1] === 1 && UPRIGHT.has(fx) ? foot[0] : foot[1] } as CSSProperties}>
       {fx !== "plain" && <Canvas draw={PLATES[fx] ? FLATS[fx] : SCENES[fx] ?? drawHill} shade={fx === "oceans" ? twin : fx === "braid" ? streams : PLATES[fx] ?? (SHADES as Partial<Record<string, Shade>>)[fx]} lead={LEAD[fx] ?? 0} className="mds-canvas-full" />}
       <figure ref={fig}>
         <div className={lines ? undefined : "mds-steps"}>
