@@ -15,7 +15,7 @@ out = Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
 (out / "live.json").write_text(get("https://mahabhava.com/api/content/detail?slug=-mahabhava"), encoding="utf-8")
 from bs4 import BeautifulSoup
 for p in Path(sys.argv[1]).read_text().split():
-    h = get("https://vedabase.io/en/library/" + p)
+    h = get(p if p.startswith("http") else "https://vedabase.io/en/library/" + p)
     s = BeautifulSoup(h, "lxml"); main = s.find("main") or s.find(id="content") or s.body
     t = "\n".join(x for x in (y.strip() for y in main.get_text("\n").split("\n")) if x) if main else h[:200]
-    (out / (p.strip("/").replace("/", "_") + ".txt")).write_text(t[:60000], encoding="utf-8"); print(p, len(t)); time.sleep(0.4)
+    (out / (re.sub(r"[^\w.-]+", "_", re.sub(r"^https?://", "", p)).strip("_")[:120] + ".txt")).write_text(t[:400000], encoding="utf-8"); print(p, len(t)); time.sleep(0.4)
