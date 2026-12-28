@@ -143,7 +143,7 @@ function build(blocks: Block[]) {
     if (b.kind === "accent") { if (lead === null) lead = mine; else scenes.push({ t: "statement", text: mine }); continue; }
     if (b.kind === "image") {
       const imgs: string[] = []; const caps: (string | null)[] = []; let j = i;
-      while (j < blocks.length && blocks[j].kind === "image") { if (blocks[j].image) { imgs.push(blocks[j].image as string); caps.push(own(blocks[j].text) || null); } j++; }
+      while (j < blocks.length && blocks[j].kind === "image") { if (blocks[j].image && blocks[j].image !== TWIN) { imgs.push(blocks[j].image as string); caps.push(own(blocks[j].text) || null); } j++; }
       i = j - 1;
       if (!hero && imgs.length) { hero = imgs.shift() as string; caps.shift(); const k = imgs.indexOf(HERO_TALL); if (k >= 0) { imgs.splice(k, 1); caps.splice(k, 1); } }
       // одна серия в базе — это бывшие две-три ленты исходной страницы: режем там, где они стояли
@@ -538,6 +538,8 @@ function Essay({ title, byline, text, link }: { title: string | null; byline: st
 
 /** Первый кадр: телефону — вертикальный снимок алтаря целиком, широкому экрану — широкий. */
 const HERO_TALL = "/media/site/725dd5451b3c0f1d2cda.jpeg";
+/** Один и тот же снимок лежит в базе дважды под разными именами файлов: на странице он стоит один раз. */
+const TWIN = "/media/site/1db683a9399f618d6622.jpg";
 const Hero = ({ wide, tall, side }: { wide: string; tall: string; side: boolean }) => (
   <picture className={side ? "mds-hero-side" : undefined}>
     <source media="(max-aspect-ratio: 4/5)" srcSet={sharp(tall)} />

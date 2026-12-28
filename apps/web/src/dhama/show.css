@@ -490,7 +490,7 @@
 .mds-acharya-say p { max-width: 24em; margin: 10px auto 0; font-size: 15px; line-height: 1.4; color: rgba(245, 245, 247, 0.86); text-wrap: balance; }
 @media (min-width: 760px) {
   .mds-wave .mds-step:not(:first-child) { flex-direction: row; justify-content: center; gap: clamp(36px, 5vw, 84px); text-align: left; }
-  .mds-acharya.wide { justify-content: center; } .mds-acharya.wide img { width: min(46vw, 66svh * var(--ar)); }
+  .mds-acharya.wide { justify-content: center; } .mds-acharya.wide img { width: min(38vw, 66svh * var(--ar)); }
   .mds-acharya { flex: 0 0 auto; height: 66svh; } .mds-acharya img { max-width: 40vw; }
   .mds-acharya-say { flex: 0 1 34em; } .mds-acharya-say b, .mds-acharya-say button, .mds-acharya-say small, .mds-acharya-say p { margin-left: 0; margin-right: 0; text-align: left; }
   .mds-acharya-say small { font-size: 17px; } .mds-acharya-say p { font-size: 19px; margin-top: 16px; }
@@ -691,7 +691,7 @@
 .mds-stream button { position: relative; display: block; width: 100%; aspect-ratio: var(--ar); padding: 0; border: none; border-radius: 16px; overflow: hidden; background: var(--mds-card); cursor: pointer; } .mds-stream button:active { opacity: 0.8; }
 .mds-stream img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .mds-stream figcaption { margin-top: 9px; padding: 0 2px; font-size: 13px; line-height: 1.35; color: var(--mds-ink-2); }
-.mds-stream figcaption b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-bottom: 2px; font-weight: 600; color: var(--mds-ink); text-wrap: balance; } .mds-stream figcaption span { display: block; }
+.mds-stream figcaption b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin-bottom: 2px; font-weight: 600; color: var(--mds-ink); text-wrap: balance; } .mds-stream figcaption span { display: block; }
 @media (min-width: 760px) { .mds-stream { gap: 40px; margin-left: 0; margin-right: 0; } .mds-stream > div { gap: 14px; } .mds-stream button { border-radius: 20px; } .mds-stream figcaption { font-size: 15px; } }
 
 /* dāsa и инстаграмы */
