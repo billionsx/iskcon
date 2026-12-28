@@ -4,10 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       url: { description: "Адрес", default: "https://mahabhava.com/" }
+      os: { description: "macos-15 или macos-15-intel", default: "macos-15" }
       runs: { description: "движок режим ширина высота плотность часть частей", default: '["webkit scroll 1440 780 2 0 3","webkit scroll 1440 780 2 1 3","webkit scroll 1440 780 2 2 3","webkit hold 1440 780 2 0 2","webkit hold 1440 780 2 1 2"]' }
 jobs:
   probe:
-    runs-on: macos-15
+    runs-on: ${{ inputs.os }}
     timeout-minutes: 14
     strategy: { fail-fast: false, matrix: { run: "${{ fromJSON(inputs.runs) }}" } }
     steps:
