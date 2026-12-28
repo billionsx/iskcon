@@ -1102,7 +1102,7 @@
 /* ════ океан премы: парампара и волны одной сценой (ocean.tsx) ════ */
 .mds-tide .mds-stage::before { display: none; }
 .mds-tide-say { position: absolute; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + var(--bar) + 20px); height: 41svh; padding: 0 var(--mds-gutter); display: grid; text-align: center; }
-.mds-tide .beat { grid-area: 1 / 1; min-width: 0; align-self: start; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity 0.22s linear, transform 0s 0.22s, visibility 0s 0.22s; }
+.mds-tide .beat { grid-area: 1 / 1; min-width: 0; align-self: start; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity 0.18s linear, transform 0s 0.18s, visibility 0s 0.18s; }
 .mds-tide .beat.on { opacity: 1; visibility: visible; transform: none; transition: opacity 0.5s 0.16s var(--mds-ease), transform 0.6s 0.16s var(--mds-ease), visibility 0s; }
 .mds-tide h2 { max-width: 13em; margin: 0 auto 18px; font-family: var(--font-display); font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); font-weight: 600; color: var(--mds-ink); text-wrap: balance; }
 .mds-tide .beat > span { display: block; margin-bottom: 10px; font-family: var(--font-display); font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); font-weight: 600; }
