@@ -398,6 +398,7 @@
 /* на телефоне несколько цитат — не стена, а карточки в сторону: следующая видна краем */
 @media (max-width: 759px) {
   .mds-proof-grid.many { display: flex; gap: 12px; margin: 0 calc(-1 * var(--mds-gutter)); padding: 0 var(--mds-gutter); scroll-padding-left: var(--mds-gutter); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  /* разные по длине стихи одного блока: карточка по своему тексту, без пустого поля */ .mds-proof-grid.free { align-items: flex-start; }
   .mds-proof-grid.many::-webkit-scrollbar { display: none; }
   .mds-proof-grid.many figure { flex: 0 0 min(82%, 400px); padding: 24px 22px 22px; border: none; border-radius: 24px; background: var(--mds-card); scroll-snap-align: start; }
   .mds-proof-grid.many blockquote { font-size: 20px; line-height: 1.4; } .mds-proof-grid.many blockquote.short { font-size: clamp(23px, 6.2vw, 27px); line-height: 1.3; } .mds-proof-grid.many blockquote.long { font-size: 18px; line-height: 1.42; }
@@ -760,3 +761,19 @@
 .mds-show-row { display: flex; gap: 6px; width: fit-content; max-width: 100%; margin: 16px auto 0; padding: 4px var(--mds-gutter); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; } .mds-show-row::-webkit-scrollbar { display: none; }
 .mds-show-row button { flex: 0 0 auto; height: 60px; width: calc(60px * var(--ar)); padding: 0; border: none; border-radius: 10px; overflow: hidden; background: none; cursor: pointer; opacity: 0.45; transition: opacity 0.3s var(--mds-ease); } .mds-show-row button[aria-pressed="true"] { opacity: 1; box-shadow: 0 0 0 2px var(--mds-ink); }
 .mds-show-row img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ── Связки частей: красная нить проходит сквозь страницу. Она входит сверху, на ней загорается узел, рядом одна-две фразы. ── */
+.mds-bridge .mds-col { position: relative; padding: clamp(64px, 13svh, 128px) 0 clamp(64px, 13svh, 128px) clamp(26px, 4vw, 56px); }
+.mds-thread { position: absolute; top: 0; bottom: 0; left: 3px; width: 2px; border-radius: 1px; background: linear-gradient(to bottom, rgba(232, 58, 44, 0), rgb(232, 58, 44) 22%, rgb(255, 120, 74) 78%, rgba(255, 120, 74, 0)); transform-origin: 50% 0; transform: scaleY(clamp(0.24, calc(var(--p, 1) * 1.9), 1)); }
+.mds-bridge .mds-col > div { position: relative; }
+.mds-bridge .mds-col > div::before { content: ""; position: absolute; left: calc(-1 * clamp(26px, 4vw, 56px) - 1px); top: 0.24em; width: 10px; height: 10px; border-radius: 50%; background: rgb(255, 150, 110); box-shadow: 0 0 14px 3px rgba(255, 82, 54, 0.75); }
+.mds-bridge p { max-width: 21em; margin: clamp(12px, 1.6vw, 20px) 0 0; font-family: var(--font-display); font-size: var(--mds-statement); line-height: 1.19; font-weight: 600; letter-spacing: -0.014em; color: var(--mds-ink); text-wrap: balance; }
+.mds-bridge h2.mds-eyebrow { margin: 0; letter-spacing: 0.08em; }
+.mds-bridge + .mds-look, .mds-bridge + .mds-scene { padding-top: clamp(24px, 4vw, 56px); }
+/* меню: части нанизаны на ту же нить, хроника и Instagram стоят под ними тише */
+.mds-menu ul.path { position: relative; } .mds-menu ul.path li { position: relative; padding-left: 28px; } .mds-menu ul.path li:not(.part) button { min-height: 44px; font-size: 19px; font-weight: 500; letter-spacing: -0.01em; color: var(--mds-ink-2); }
+.mds-menu ul.path .part::before { content: ""; position: absolute; left: 4px; top: 0; bottom: 0; width: 2px; background: rgb(232, 58, 44); } .mds-menu ul.path .part:first-child::before { top: 24px; } .mds-menu ul.path .part:has(+ li:not(.part))::before { bottom: auto; height: 24px; }
+.mds-menu ul.path .part::after { content: ""; position: absolute; left: 0; top: 19px; width: 10px; height: 10px; border-radius: 50%; background: rgb(255, 150, 110); box-shadow: 0 0 0 4px rgb(0, 0, 0); }
+.mds-menu ul.path .part button { font-size: clamp(22px, 5.9vw, 28px); } .mds-menu ul.path .part + li:not(.part) { margin-top: 16px; }
+@media (min-width: 760px) { .mds-menu ul.path { columns: 1; } .mds-menu ul.path .part button { font-size: 26px; padding: 9px 0; } .mds-menu ul.path .part::after { box-shadow: 0 0 0 4px rgb(22, 22, 23); } }
+@media (prefers-reduced-motion: reduce) { .mds-thread { transform: none; } }

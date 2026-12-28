@@ -249,14 +249,14 @@ export function Loop({ src }: { src: string }) {
 /** Шапка и меню. Имя слева, справа две черты, которые складываются в крест. Меню — весь экран: главы крупно,
  *  одна под другой, текущая горит золотом. Главы — заголовки самой страницы, прочитанные с неё же. */
 export function Menu({ name, root, onBack }: { name: string; root: RefObject<HTMLDivElement>; onBack?: () => void }) {
-  const [list, setList] = useState<{ el: HTMLElement; title: string; now: boolean }[]>([]);
+  const [list, setList] = useState<{ el: HTMLElement; title: string; now: boolean; part: boolean }[]>([]);
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLElement>(null);
   const show = () => {
     const el = root.current; if (!el) return;
-    const all = [...el.querySelectorAll<HTMLElement>("[data-ch]")]; const line = el.clientHeight * 0.4;
+    const every = [...el.querySelectorAll<HTMLElement>("[data-ch]")], path = every.filter((x) => x.matches(".mds-bridge, .mds-after")); const all = path.length ? path : every;   /* меню повторяет путь страницы: части по порядку */ const line = el.clientHeight * 0.4;
     const now = all.reduce((k, x, i) => (x.getBoundingClientRect().top <= line ? i : k), -1);
-    setList(all.map((x, i) => ({ el: x, title: x.dataset.ch ?? "", now: i === now }))); setOpen(true);
+    setList(all.map((x, i) => ({ el: x, title: x.dataset.ch ?? "", now: i === now, part: x.matches(".mds-bridge") }))); setOpen(true);
   };
   useEffect(() => {
     if (!open) return;
@@ -291,8 +291,8 @@ export function Menu({ name, root, onBack }: { name: string; root: RefObject<HTM
         <button type="button" className="mds-burger" aria-expanded={open} aria-label={open ? "Закрыть меню" : "Меню"} onClick={() => (open ? setOpen(false) : show())}><i /><i /></button>
       </div>
       <nav className="mds-menu" aria-label="Главы" aria-hidden={!open}>
-        <ul>{list.map((x, i) => (
-          <li key={i} style={vars({ "--i": i })}><button type="button" tabIndex={open ? 0 : -1} aria-current={x.now ? "true" : undefined} onClick={() => go(x.el)}>{x.title}</button></li>
+        <ul className={list.some((x) => x.part) ? "path" : undefined}>{list.map((x, i) => (
+          <li key={i} className={x.part ? "part" : undefined} style={vars({ "--i": i })}><button type="button" tabIndex={open ? 0 : -1} aria-current={x.now ? "true" : undefined} onClick={() => go(x.el)}>{x.title}</button></li>
         ))}</ul>
       </nav>
       <div className="mds-menu-veil" aria-hidden onClick={() => setOpen(false)} />

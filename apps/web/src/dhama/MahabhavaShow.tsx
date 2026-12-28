@@ -46,6 +46,9 @@ type Scene = { proofs?: Proof[] } & (
   | { t: "road"; title: string; stops: Stop[] }
   | { t: "essay"; title: string | null; byline: string | null; paras: string[]; link: string | null }
   | { t: "guests"; guests: Guest[] }
+  | { t: "bridge"; n: number; title: string; say: string }   // связка: чем часть вытекает из прежней
+  | { t: "nums" }
+  | { t: "verses"; items: Proof[] }   // несколько цитат об одном — одним блоком
   | { t: "chronicle"; months: Guest[] }
   | { t: "instagram"; feed: Guest[] });
 
@@ -55,6 +58,11 @@ const iconOf = (text: string, icons?: Icon[]) => { const x = icons?.find((y) => 
 interface Stop { place: string; when: string; text: string; kind: "video" | "image"; src: string; poster?: string; dur?: number }
 /** Где встаёт сцена из постов: рядом со сценой этого вида, в которой есть эти слова. */
 interface Anchor { t: Scene["t"] | "end"; has?: string }
+
+/** Путь читателя — слово владельца 28.12.2026: «единой красной нитью, путем, который знакомит читателя с Махабхава Дхамой».
+ *  Часть: имя для меню, связка и блоки по порядку. Имя блока — вид и слова или снимок, по которым он узнаётся. */
+interface Pick { t: Scene["t"]; has?: string; look?: LookName }
+interface Plot { parts: { ch: string; say: string; of: (Pick | { look: LookName; of: Pick[] } | { verses: Pick[] } | "*")[] }[]; after?: Scene["t"][]; drop?: Pick[] }
 
 interface RosterGroup { title: string; items: { name: string; id?: string }[] }
 interface Extras {
@@ -83,6 +91,7 @@ interface Extras {
   moves?: { t: Scene["t"]; n: number; before: Anchor }[];
   /** образ над цитатой: слова, по которым она узнаётся, и сам снимок */
   icons?: Icon[];
+  plot?: Plot;
   /** цитаты базы, которые уступили место другой сцене: слова, по которым они узнаются */
   skip?: string[];
   /** снимок первого экрана на телефоне */
@@ -223,7 +232,32 @@ function build(blocks: Block[]) {
   // снимок, который стоит в галерее, в хронике не повторяется
   const shown = new Set((extras.scenes ?? []).flatMap((x) => (x.scene.t === "rail" ? x.scene.images : []))); if (extras.hero_tall) shown.add(extras.hero_tall);
   for (const s of scenes) if (s.t === "chronicle") s.months = s.months.map((m) => ({ ...m, items: m.items.filter((x) => !shown.has(x.src)) })).filter((m) => m.items.length);
-  return { scenes, hero, lead, guests: stat, extras };
+  return { scenes: extras.plot ? follow(scenes, extras.plot) : scenes, hero, lead, guests: stat, extras };
+}
+
+/** Блоки — по пути читателя. Каждый берётся один раз; блок, которому место не назначено, не пропадает: он встаёт на «*». */
+function follow(scenes: Scene[], plot: Plot): Scene[] {
+  const left = new Set(scenes); const out: Scene[] = []; let rest = -1;
+  const take = (q: Pick) => { const s = [...left].find((x) => x.t === q.t && (!q.has || q.has.split("|").some((h) => JSON.stringify(x).includes(h)))); if (s) left.delete(s); return s; };
+  for (const q of plot.drop ?? []) take(q);
+  const tail = (plot.after ?? []).map((t) => take({ t })).filter((x): x is Scene => !!x);
+  plot.parts.forEach((p, k) => {
+    out.push({ t: "bridge", n: k + 1, title: p.ch, say: p.say });
+    for (const q of p.of) {
+      if (q === "*") { rest = out.length; continue; }
+      if ("verses" in q) {
+        const items = q.verses.map(take).flatMap((s) => (s?.t === "quote" ? [{ text: s.text, sign: s.sign ?? "" }] : [])); if (items.length) out.push({ t: "verses", items }); continue;
+      }
+      if ("of" in q) {   // соседние ленты об одном — одна галерея
+        const all = q.of.map(take).filter((s): s is Extract<Scene, { t: "rail" }> => s?.t === "rail");
+        if (all.length) out.push({ t: "rail", look: q.look, eyebrow: all[0].eyebrow, images: all.flatMap((s) => s.images), caps: all.flatMap((s) => s.caps), proofs: all.flatMap((s) => s.proofs ?? []).slice(0) }); continue;
+      }
+      if (q.t === "nums") { out.push({ t: "nums" }); continue; }
+      const s = take(q); if (s) out.push(s.t === "rail" && q.look ? { ...s, look: q.look } : s);
+    }
+  });
+  out.splice(rest < 0 ? out.length : rest, 0, ...left);
+  return [...out, ...tail];
 }
 
 function Chevron({ dir }: { dir: "left" | "right" | "down" }) {
@@ -373,6 +407,14 @@ function Road({ s }: { s: Extract<Scene, { t: "road" }> }) {
   );
 }
 
+/** Связка частей: красная нить входит сверху, на ней узел и одна-две фразы, из которых вытекает дальнейшее. */
+const Bridge = ({ n, title, say: text }: { n: number; title: string; say: string }) => (
+  <section className="mds-scene mds-bridge" data-ch={typo(title)} data-p><div className="mds-col" style={{ maxWidth: 1024 }}>
+    <i className="mds-thread" aria-hidden><b /></i>
+    <div className="mds-reveal"><h2 className="mds-eyebrow">{n}. {typo(title)}</h2><p>{say(typo(text))}</p></div>
+  </div></section>
+);
+
 /** Состав алтаря: личности по группам; у кого есть карточка — открывается по нажатию.
  *  Полторы сотни имён подряд — это семь экранов телефона: группа раскрывается по желанию. */
 const ROSTER_HEAD = 12;
@@ -445,11 +487,11 @@ function Chain({ s }: { s: Extract<Scene, { t: "chain" }> }) {
 }
 
 /** Опора под словами даса: одна цитата или несколько рядом, каждая со своей ссылкой. */
-function Proofs({ items, center, narrow, icons }: { items: Proof[]; center: boolean; narrow: boolean; icons?: Icon[] }) {
+function Proofs({ items, center, narrow, free, icons }: { items: Proof[]; center: boolean; narrow: boolean; free?: boolean; icons?: Icon[] }) {
   return (
     <section className="mds-scene mds-proofs">
       <div className="mds-col" style={narrow ? undefined : { maxWidth: 1024 }}>
-        <div className={`mds-proof-grid${items.length > 1 ? " many" : center ? " one" : ""}`}>{items.map((x, k) => (
+        <div className={`mds-proof-grid${items.length > 1 ? " many" : center ? " one" : ""}${free ? " free" : ""}`}>{items.map((x, k) => (
           <figure key={k} className="mds-reveal" style={vars({ "--d": `${(k % 2) * 120}ms` })}>
             {iconOf(x.text, icons)}
             <blockquote className={x.text.length < 90 ? "short" : x.text.length > 230 ? "long" : undefined} style={VERSE}><Lit text={typo(x.text)} hot={hotIn(typo(x.text), x.key)} /></blockquote>
@@ -539,17 +581,25 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     return () => { clearTimeout(flora); clearTimeout(rest); io.disconnect(); late.disconnect(); early.disconnect(); watch.disconnect(); grow.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
   }, [scenes]);
 
-  let afterChapter = false; let numsShown = false;
+  let afterChapter = false; let numsShown = scenes.some((s) => s.t === "nums");
+  const nums = (key: string) => (
+    <section key={key} className="mds-scene"><div className="mds-nums">
+      <div className="mds-num mds-reveal"><b className="mds-gold">150+</b><span>Личностей в Махабхава Дхаме</span></div>
+      <div className="mds-num mds-reveal"><b className="mds-gold">2010</b><span>Год, когда всё началось</span></div>
+      {/* слово основателя 26.12.2026: встречи не считаются — их знак «бесконечность» */}
+      <div className="mds-num mds-reveal"><b className="mds-gold">∞</b><span>Встреч с гостями Дхамы</span></div>
+    </div></section>
+  );
   const out: ReactNode[] = [];
   scenes.forEach((s, i) => {
     const tight = afterChapter && (s.t === "rail" || s.t === "figure" || s.t === "text" || s.t === "mile" || s.t === "statement" || s.t === "roster");
     const cls = "mds-scene" + (tight ? " mds-tight" : "");
-    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road" && s.t !== "vision" && s.t !== "chain";
+    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road" && s.t !== "vision" && s.t !== "chain" && s.t !== "bridge" && s.t !== "nums" && s.t !== "verses";
     if (s.proofs) afterChapter = false;
     const proofs = s.proofs ? <Proofs key={`${i}p`} items={s.proofs} center={s.t === "quote"} narrow={s.t === "text"} icons={extras.icons} /> : null;
     switch (s.t) {
       case "path":
-        if (!numsShown && s.steps.length > 9) out.push(<BhaktiPath key={i} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />);
+        if (s.steps.length > 9) out.push(<BhaktiPath key={i} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />);
         else out.push(
           <section key={i} className="mds-scene"><div className="mds-col" style={{ maxWidth: 1024 }}>
             <div className="mds-eyebrow mds-reveal">Путь</div>
@@ -559,15 +609,11 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
           </div></section>,
         );
         if (proofs) out.push(proofs);
-        if (!numsShown) { numsShown = true; out.push(
-          <section key={`${i}n`} className="mds-scene"><div className="mds-nums">
-            <div className="mds-num mds-reveal"><b className="mds-gold">150+</b><span>Личностей в Махабхава Дхаме</span></div>
-            <div className="mds-num mds-reveal"><b className="mds-gold">2010</b><span>Год, когда всё началось</span></div>
-            {/* слово основателя 26.12.2026: встречи не считаются — их знак «бесконечность» */}
-            <div className="mds-num mds-reveal"><b className="mds-gold">∞</b><span>Встреч с гостями Дхамы</span></div>
-          </div></section>,
-        ); }
+        if (!numsShown) { numsShown = true; out.push(nums(`${i}n`)); }
         break;
+      case "bridge": out.push(<Bridge key={i} n={s.n} title={s.title} say={s.say} />); break;
+      case "nums": out.push(nums(`${i}n`)); break;
+      case "verses": out.push(<Proofs key={i} items={s.items} center={false} narrow={false} free icons={extras.icons} />); break;
       case "chapter":
         out.push(<section key={i} className="mds-scene" data-ch={typo(CHAPTER[s.title] ?? s.title)}><div className="mds-col" style={{ maxWidth: 1024 }}>
           <h2 className={"mds-headline mds-reveal" + (s.title.length > 60 ? " long" : "")}>{say(typo(s.title))}</h2>
@@ -622,12 +668,12 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         )}
         <GuestCards guests={s.guests} />
       </div></section>); break;
-      case "instagram": out.push(<section key={i} className="mds-scene" data-ch="Instagram"><div className="mds-guests">
+      case "instagram": out.push(<section key={i} className="mds-scene mds-after" data-ch="Instagram"><div className="mds-guests">
         <div className="mds-eyebrow mds-reveal">Instagram</div>
         <h2 className="mds-headline mds-reveal"><a href={INSTAGRAM + "mahabhava"} target="_blank" rel="noopener noreferrer">@mahabhava</a></h2>
         <FeedGrid items={s.feed.flatMap((x) => x.items)} />
       </div></section>); break;
-      case "chronicle": out.push(<section key={i} className="mds-scene" data-ch="Хроника Дхамы"><div className="mds-guests">
+      case "chronicle": out.push(<section key={i} className="mds-scene mds-after" data-ch="Хроника Дхамы"><div className="mds-guests">
         <div className="mds-eyebrow mds-reveal">День за днём</div>
         <h2 className="mds-headline mds-reveal">Хроника Дхамы</h2>
         <div className="mds-reveal"><DhamaGuests guests={s.months} title={null} label="Хроника Дхамы" feed /></div>
@@ -656,7 +702,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
       <main className="mds-main">
         {out}
         <section className="mds-scene" aria-label="Instagram"><div className="mds-col" style={{ maxWidth: 1024 }}>
-          <div className="mds-eyebrow mds-reveal">Instagram</div>
+          {!scenes.some((s) => s.t === "instagram") && <div className="mds-eyebrow mds-reveal">Instagram</div>}
           <ul className="mds-links">{["mahabhava", "gaurangers", "billions.x"].map((x, k) => (
             <li key={x} className="mds-reveal" style={vars({ "--d": `${k * 90}ms` })}><a href={INSTAGRAM + x} target="_blank" rel="noopener noreferrer"><span>@{x}</span><Chevron dir="right" /></a></li>
           ))}</ul>
