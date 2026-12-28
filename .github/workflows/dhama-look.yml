@@ -15,4 +15,4 @@ jobs:
       - name: Ленты — в пробную ветку dhama-look-N
         if: always()
         env: { TOKEN: "${{ github.token }}" }
-        run: cd /tmp/pw/shots && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Снимки страницы [skip pdf]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" HEAD:refs/heads/dhama-look-${{ strategy.job-index }}
+        run: mkdir -p /tmp/pw/shots && cd /tmp/pw/shots && (curl -s "https://mahabhava.com/api/content/detail?slug=-mahabhava" -A Mozilla/5.0 -o live.json || true) && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Снимки страницы [skip pdf]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" HEAD:refs/heads/dhama-fix-${{ strategy.job-index }}
