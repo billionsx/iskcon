@@ -12,10 +12,13 @@ for d,L in reels.items():
     with open(os.path.join(O,n),'wb') as o:
         for f in L: b=open(os.path.join(S,f),'rb').read(); o.write(b); marks[d]['cut'][os.path.basename(f)]=[at,at+len(b)]; at+=len(b)
     files=[f for f in files if f not in L]
-# короткое имя по содержимому: при новой сборке заново кладутся только изменившиеся файлы
-name={f:'i/'+hashlib.sha1(open(os.path.join(S,f),'rb').read()).hexdigest()[:6]+os.path.splitext(f)[1] for f in files}
-os.makedirs(O+'/i',exist_ok=True)
-for f in files: shutil.copy(os.path.join(S,f),os.path.join(O,name[f]))
+# короткий номер по содержимому (номера.json рядом с папкой итога): при новой сборке заново кладутся только изменившиеся файлы
+book=O.rstrip('/')+'.json'; seen=json.load(open(book)) if os.path.exists(book) else {}; name={}; new=[]
+for f in files:
+    h=hashlib.sha1(open(os.path.join(S,f),'rb').read()).hexdigest()
+    if h not in seen: seen[h]=str(len(seen)+1)+os.path.splitext(f)[1]; new.append(seen[h])
+    name[f]=seen[h]; shutil.copy(os.path.join(S,f),os.path.join(O,name[f]))
+json.dump(seen,open(book,'w')); print('новые:',len(new),' '.join(new) if len(new)<80 else '')
 css=open(S+'/x.css').read(); css=re.sub(r'url\((["\']?)/',r'url(\1',css); open(O+'/x.css','w').write(css)
 js=open(S+'/x.js').read(); a='location.pathname.replace(/\\/+$/, "")'; print('язык:',js.count(a)); js=js.replace(a,'"/ru"'); open(O+'/x.js','w').write(js); open(O+'/data.json','w').write(open(S+'/D.json').read())
 shim='''
