@@ -642,6 +642,7 @@
 @media (min-width: 735px) { .mds-vision.is-vines .mds-canvas-full { height: 100%; } .mds-vision.is-vines figure { inset: 0; display: grid; place-content: center; padding: 12svh 20vw 0; } .mds-vision.is-vines .mds-steps { align-items: center; } .mds-vision.is-vines blockquote.own { max-width: 19em; } }
 /* гирлянда обнимает слова: текст стоит внутри круга */
 .mds-mark { height: 0; }
+@media (min-width: 735px) { .mds .mds-vision:is(.is-name, .is-journey, .is-drop, .is-vines) .mds-step::before { display: none; } } @media (min-width: 735px) and (orientation: landscape) { .mds .mds-vision.is-goloka .mds-step::before { display: none; } }   /* слова слева от образа: под ними нечего гасить */
 .mds-pin + :is(.mds-scene, .mds-look) { padding-top: calc(var(--mds-gap) - 24px); }   /* под словами сцены уже есть её нижнее поле */
 .mds-vision.is-garland figure { inset: 0; display: grid; place-content: center; padding: 0 14vw; background: none; }
 .mds-vision.is-garland .mds-steps { align-items: center; }
@@ -970,7 +971,7 @@
 }
 /* ── Слова проходят, снимок стоит ── */
 .mds-aside { max-width: var(--column); margin: 0 auto; } .mds-aside figure { margin: 0; } .mds-aside blockquote { margin: 0; max-width: 25em; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--mds-ink); text-wrap: pretty; } .mds-aside blockquote.own { max-width: 21em; font-family: var(--font-display); font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; }
-.mds .mds-aside-note { max-width: 30em; margin: 14px 0 0; font-family: var(--font-text); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); font-weight: 400; color: var(--mds-ink-2); text-wrap: pretty; }
+.mds .mds-aside-note { display: block; max-width: 30em; margin: 14px 0 0; font-family: var(--font-text); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); font-weight: 400; color: var(--mds-ink-2); text-wrap: pretty; }
 .mds-aside-pic img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
 .mds-aside { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
 @media (max-width: 734px) { .mds-aside-pic { margin: 0 calc(-1 * var(--mds-gutter)); } .mds-aside-pic img { border-radius: 0; } }

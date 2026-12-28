@@ -235,8 +235,8 @@ function slope() {
 }
 const drawHill: Draw = (g, w, h, p, t) => {
   g.clearRect(0, 0, w, h);
-  const H = slope(); const u = Math.min(w * (w >= 735 ? 0.5 : 0.8), h * 0.62); const cx = w / 2, cy = h * (w >= 735 ? 0.6 : 0.52); const a = -0.5 + smooth(p) * 1; const c = Math.cos(a), s = Math.sin(a);
-  const rise = (w < 735 ? 1.5 : 1) * (0.5 + 0.5 * smooth((p - 0.02) / 0.45)), dawn = smooth((p - 0.2) / 0.6); const small = w < 735;
+  const H = slope(), slim = w < 735 || h > w; const u = Math.min(w * (slim ? 0.8 : 0.5), h * 0.62); const cx = w / 2, cy = h * (w >= 735 ? 0.6 : 0.52); const a = -0.5 + smooth(p) * 1; const c = Math.cos(a), s = Math.sin(a);
+  const rise = (slim ? 1.5 : 1) * (0.5 + 0.5 * smooth((p - 0.02) / 0.45)), dawn = smooth((p - 0.2) / 0.6); const small = w < 735;
   const mid = cx + u * 0.625 * c * (1 / (1 - 0.4 * s) - 1 / (1 + 0.4 * s));   // ближний склон в перспективе длиннее: сдвиг держит холм ровно посередине, под светом
   g.globalCompositeOperation = "lighter"; aura(g, cx, cy - u * (0.1 + 0.2 * dawn), u * (0.6 + 0.16 * dawn), 0.16 + 0.84 * dawn); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
   for (let i = 0; i < H.length; i += 4) {
@@ -256,7 +256,7 @@ const drawHill: Draw = (g, w, h, p, t) => {
 /* ── десять тысяч лет: точка — год; сначала виден один огонь, потом весь простор впереди ── */
 const drawYears: Draw = (g, w, h, p, t) => {
   g.clearRect(0, 0, w, h);
-  const wide = w > h; const cols = wide ? 160 : 80, rows = Math.ceil(10000 / cols); const past = new Date().getFullYear() - 1486;
+  const wide = w > h; const cols = wide ? 160 : w < 735 ? 110 : 80, rows = Math.ceil(10000 / cols); const past = new Date().getFullYear() - 1486;
   const box = wide ? { x: w * 0.06, y: h * 0.13, w: w * 0.88 } : { x: w * 0.05, y: h * 0.13, w: w * 0.9 }; const cell = Math.min(box.w / cols, (h * (wide ? 0.44 : 0.5)) / rows); const left = (w - cell * cols) / 2;
   const back = smooth((p - 0.12) / 0.62); const zoom = Math.exp(Math.log(26) * (1 - back)); const fx = ((past - 0.5) % cols) * cell, fy = Math.floor(past / cols) * cell;
   const X = (x: number) => { const near = w / 2 + (x - fx) * zoom; return back >= 1 ? left + x : near + (left + x - near) * back; }; const Yy = (y: number) => { const near = h * 0.34 + (y - fy) * zoom; return back >= 1 ? box.y + y : near + (box.y + y - near) * back; };
@@ -395,7 +395,7 @@ function trunk(u: number, d: number) {
   bark = { key, c }; return c;
 }
 const drawOne: Draw = (g, w, h, p, t) => {
-  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const T = grown(), oy = h * 0.572, u = Math.min((oy - Math.max(62, h * 0.075)) / T.y, (w * 0.485) / T.x), ox = w / 2; const warm = smooth((p - 0.46) / 0.36), stand = smooth((p + 0.06) / 0.2);
+  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const T = grown(), low = h * 0.572, crown = Math.max(62, h * 0.075), u = Math.min((low - crown) / T.y, (w * 0.485) / T.x), oy = w < 735 ? (low + crown + u * T.y) / 2 : low, ox = w / 2; const warm = smooth((p - 0.46) / 0.36), stand = smooth((p + 0.06) / 0.2);
   g.globalCompositeOperation = "lighter"; aura(g, ox, oy - u * T.y * 0.6, u * 1.12, 0.16 + 0.42 * warm); g.save(); g.translate(ox, oy); g.scale(1, 0.13); aura(g, 0, 0, u * 0.62, 0.34 + 0.4 * warm); g.restore(); g.globalCompositeOperation = "source-over";
   const d = Math.min(2, window.devicePixelRatio || 1), c = trunk(u, d); g.globalAlpha = 0.42 + 0.58 * stand; g.drawImage(c, ox - c.width / d / 2, oy - (T.y + 0.05) * u, c.width / d, c.height / d); g.globalAlpha = 1;
   const wind = clamp((p - 0.4) / 0.44), far = 1.35 * wind;   // нить поднимается от корня и расходится по всем ветвям
@@ -459,7 +459,7 @@ const beams = () => stamp("beams", 512, (g) => { const rnd = seeded(32); g.trans
 const SPRAY = (() => { const rnd = seeded(1965); return Array.from({ length: 84 }, () => ({ at: rnd(), side: rnd() * 2 - 1, up: 0.3 + rnd() * 0.7, r: 0.5 + rnd() * rnd() * 1.6, v: 0.7 + rnd() * 0.6 })); })();
 const drawWaves: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const wide = w >= 735; const q = Math.min(8.999, Math.max(0, (p - 0.05) / 0.95) * 9.75), i = Math.floor(q), k = smooth(((q - i) - 0.74) / 0.26), back = smooth((p - 0.9) / 0.09), G = smooth((p - 0.61) / 0.15);
-  const eye = EYE[i] + (EYE[i + 1] - EYE[i]) * k, u0 = wide ? Math.min(w * 0.2, h * 0.34) : w * 0.46, unit = u0 + (w * (wide ? 0.085 : 0.112) - u0) * back; const base = h * ((wide ? 0.46 : 0.38) + (wide ? 0.035 : 0.075) * G), rise = h * (wide ? 0.4 : 0.32) * (1 - 0.6 * back);
+  const eye = EYE[i] + (EYE[i + 1] - EYE[i]) * k, u0 = wide ? Math.min(w * 0.2, h * 0.34) : w * 0.46, unit = u0 + (w * (wide ? 0.085 : 0.112) - u0) * back; const base = h * ((wide ? 0.46 : 0.345) + (wide ? 0.035 : 0.075) * G), rise = h * (wide ? 0.4 : 0.32) * (1 - 0.6 * back);
   const X = (x: number) => w / 2 + (x - eye) * unit, gx = X(7.5), gw = w * (wide ? 0.3 : 0.52) * (1 - 0.42 * back), top = h * (wide ? 0.2 : 0.24), gh = (base - top) * G, ro = gh * (wide ? 0.27 : 0.25), Cy = base - gh + ro;
   const hum = (x: number) => Math.sin(t * 0.5 + x * 1.3) * h * 0.005, Y = (x: number) => { const sx = X(x); return base - swell(x) * rise * (1 - 0.7 * G * smooth((sx - gx + gw) / gw)) - (sx < gx + 1 ? gh * climb((sx - gx) / gw) : 0) + hum(x) * (1 - G * climb((sx - gx) / gw)); }; const lit = (x: number) => (p > 0.97 ? 1 : smooth((eye + 0.75 - x) / 0.7)), cy = Y(7.5);
   /* гребень закручивается вперёд: точка завитка на радиусе r под углом a от вершины; лицо волны — вогнутая дуга под ним */
@@ -508,7 +508,7 @@ const drawWaves: Draw = (g, w, h, p, t) => {
   const px = wide ? 14 : 12, taken: number[][] = []; const crown = X(7.5), cw = Math.min(w, 620) * 0.08; if (G > 0.02) taken.push([crown - cw - (wide ? 130 : 104), cy - (wide ? 50 : 46), crown + cw, cy + 4]); { const sx = X(7), y = Y(7); if (lit(7) > 0.02) taken.push([sx - (wide ? 134 : 118), y - (wide ? 62 : 52), sx, y + 2]); }
   [...SEERS.keys()].sort((a, b) => Math.abs(seat(a) - eye) - Math.abs(seat(b) - eye)).forEach((j) => {   // ближние к взгляду имена встают первыми; если соседу не хватает места, он ждёт своей очереди
     const x = seat(j), ru = SEERS[j][1], name = word(ru), sx = X(x), y = Y(x); if (j === SEERS.length - 1) { write(name, crown - cw, y - (wide ? 6 : 14), wide ? 22 : 17, G * (1 - back) * smooth((G - 0.5) / 0.4), "rgb(255,232,178)", "right"); return; }
-    if (j === SEERS.length - 2) { const a = lit(x) * smooth((sx - 116) / 20) * (1 - back); write(name, sx - (wide ? 16 : 13), y - (wide ? 4 : 2), px, a, "rgb(245,245,247)", "right"); return; }   // у крутого гребня имя стоит слева от камня
+    if (j === SEERS.length - 2) { const a = lit(x) * smooth((sx - (wide ? 134 : 128)) / 16) * (1 - back); write(name, sx - (wide ? 16 : 13), y - (wide ? 4 : 2), px, a, "rgb(245,245,247)", "right"); return; }   // у крутого гребня имя стоит слева от камня
     if (j === SEERS.length - 3 && G > 0.02 && !wide) { write(name, sx, y + px * 2.9 + (wide ? 8 : 6), px, lit(x) * smooth((sx - 62) / 20) * (1 - back), "rgb(245,245,247)"); return; }   // а у подножия гребня — под нитью
     const L = name.split("\n"); g.font = `600 ${px}px ${face()}`; const half = Math.max(...L.map((q) => g.measureText(q).width)) / 2, near = smooth((Math.min(sx, w - sx) - half - 4) / 26) * (1 - back) * lit(x) * smooth((h * 0.52 - y) / 14); if (near < 0.02) return; const tallness = L.length * px * 1.24; let hi = Math.max(24, Math.round(Math.max(unit * (j === 0 || j === 4 ? 0.075 : 0.055), Math.min(w, 620) * 0.024) + 11)); const over = (d: number) => { for (let k = -6; k <= 6; k++) { const q = Y((sx + (half + 4) * (k / 6) - sx) / unit + x); if (Math.abs(k) > 1 && q < y - d + 12 && q > y - d - tallness - 4) return true; } return false; }; const hit = (d: number) => over(d) || taken.some((q) => sx - half - 6 < q[2] && sx + half + 6 > q[0] && y - d - tallness < q[3] && y - d + 5 > q[1]); while (hi < 96 && hit(hi)) hi += 12; if (hit(hi) || y - hi - tallness < 58) return; taken.push([sx - half, y - hi - tallness, sx + half, y - hi + 5]);
     g.globalAlpha = near * 0.5; g.fillStyle = "rgb(255,214,140)"; g.fillRect(sx - 0.5, y - hi + 6, 1, Math.max(0, hi - 16)); write(name, sx, y - hi, px, near, "rgb(245,245,247)");
@@ -522,7 +522,7 @@ const drawWaves: Draw = (g, w, h, p, t) => {
 let orbit: { r: number; a: number; s: number; f: number; fall: number }[] | null = null;
 const drawStars: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); if (!orbit) { const rnd = seeded(108); orbit = []; [9, 15, 22, 30].forEach((n, k) => { for (let i = 0; i < n; i++) orbit!.push({ r: 0.32 + k * 0.215 + (rnd() - 0.5) * 0.05, a: (i / n) * TAU + rnd() * 0.18, s: 0.55 + rnd() * 0.75, f: rnd() * 10, fall: k > 0 && (i * 7 + k * 3) % 11 === 4 ? 0.36 + rnd() * 0.16 : 0 }); }); }
-  const wide = w >= 735, R = wide ? Math.min(w * 0.42, h * 0.62) : w * 0.5, cx = w / 2, cy = h * (wide ? 0.4 : 0.34), tilt = 0.52; const come = smooth(p / 0.16); const place = (o: { r: number; a: number }): [number, number, number] => { const a = o.a + t * 0.02 * (1.2 - o.r) + p * 0.7; return [cx + Math.cos(a) * o.r * R, cy + Math.sin(a) * o.r * R * tilt, Math.sin(a)]; };
+  const wide = w >= 735, R = wide ? Math.min(w * 0.42, h * 0.62) : w * 0.5, cx = w / 2, cy = h * (wide ? 0.4 : 0.32), tilt = 0.52; const come = smooth(p / 0.16); const place = (o: { r: number; a: number }): [number, number, number] => { const a = o.a + t * 0.02 * (1.2 - o.r) + p * 0.7; return [cx + Math.cos(a) * o.r * R, cy + Math.sin(a) * o.r * R * tilt, Math.sin(a)]; };
   g.globalCompositeOperation = "lighter"; aura(g, cx, cy, R * 1.25, 0.34);
   g.lineWidth = 1; g.strokeStyle = "rgb(255,214,140)"; for (let k = 0; k < 4; k++) { g.globalAlpha = 0.1 * come; g.beginPath(); g.ellipse(cx, cy, (0.32 + k * 0.215) * R, (0.32 + k * 0.215) * R * tilt, 0, 0, TAU); g.stroke(); }
   const dot = (o: NonNullable<typeof orbit>[number]) => {
@@ -636,10 +636,10 @@ drawDrop.drop = () => { nectar.forEach((c) => { c.width = c.height = 1; }); nect
  *  «два проявления одной истины». Кадры сняты с настоящим светом. Середина превращения (55–117) ждёт своих кадров: розовое переходит в золотое наплывом. */
 const LOTUS = [...Array.from({ length: 55 }, (_, i) => i), ...Array.from({ length: 42 }, (_, i) => 118 + i)];
 const lotusTime = (p: number) => (p < 0.29 ? (p / 0.29) * 54 : p < 0.4 ? 54 + smooth((p - 0.29) / 0.11) : 55 + ((p - 0.4) / 0.6) * 41) / 96;
-const drawGoloka = film("goloka", LOTUS, lotusTime, (w, h) => { const land = window.innerWidth > window.innerHeight; if (w >= 735 && land) { const s = Math.min(h * 1.02, w * 0.51); return [w * 0.738 - s / 2, h * 0.52 - s / 2, s]; } if (w >= 735) { const s = Math.min(w * 1.02, h * 1.2); return [(w - s) / 2, h * 0.54 - s / 2, s]; } const s = Math.min(w * 1.04, h * 0.72); return [(w - s) / 2, h * 0.31 - s / 2, s]; });
+const drawGoloka = film("goloka", LOTUS, lotusTime, (w, h) => { const land = window.innerWidth > window.innerHeight; if (w >= 735 && land) { const s = Math.min(h * 1.02, w * 0.51); return [w * 0.738 - s / 2, h * 0.52 - s / 2, s]; } if (w >= 735) { const s = Math.min(w * 1.02, h * 1.2); return [(w - s) / 2, h * 0.54 - s / 2, s]; } const s = Math.min(w * 1.04, h * 0.72); return [(w - s) / 2, h * 0.285 - s / 2, s]; });
 export const SCENES = { vines: drawVines, souls: drawSouls, journey: drawJourney, goloka: drawGoloka, wait: drawWait, hidden: drawHidden, dharma: drawDharma, braid: drawBraid, one: drawOne, tree: drawTree, oceans: drawOceans, drop: drawDrop, garland: drawGarland, name: drawName, hill: drawHill, years: drawYears, lamps: drawLamps, waves: drawWaves, stars: drawStars, heart: drawHeart, voyage: drawVoyage, seed: drawSeed, pillars: drawPillars, };
 /** Сколько действия проходит на входе: сцена встаёт уже живой, а не пустой. */
-const LEAD: Partial<Record<keyof typeof SCENES, number>> = { vines: 0.34, souls: 0.1, wait: 0.42, hidden: 0.42, dharma: 0.2, braid: 0.12, one: 0.1, tree: 0.36, oceans: 0.12, drop: 0.16, garland: 0.1, name: 0.12, hill: 0.42, years: 0.14, lamps: 0.16, waves: 0.05, stars: 0.12, heart: 0.2, voyage: 0.04, seed: 0.24, pillars: 0.08, };
+const LEAD: Partial<Record<keyof typeof SCENES, number>> = { vines: 0.34, souls: 0.1, wait: 0.42, hidden: 0.42, dharma: 0.2, braid: 0.12, one: 0.1, tree: 0.36, oceans: 0.12, drop: 0.16, garland: 0.1, name: 0.12, hill: 0.42, years: 0.14, lamps: 0.16, waves: 0.05, stars: 0.12, heart: 0.2, voyage: 0.04, seed: 0.36, pillars: 0.08, };
 /** Где кончается рисунок сцены, в долях её холста: [телефон, широкий экран]. Слово владельца 28.12.2026 о древе и светильниках:
  *  «Наляписто» — слова лежали на рисунке. Теперь на экране один образ, а под ним слова: холст растягивается так, чтобы
  *  этот край пришёлся ровно над первой строкой, сколько бы строк ни было и какой бы ни был телефон. */
