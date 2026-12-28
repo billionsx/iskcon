@@ -214,6 +214,9 @@ export const drawPath: Draw = (g, w, h, p, t) => {
   g.globalCompositeOperation = "source-over";
 };
 
+/** «Мадхья 19.151» — полностью: писание не сокращается (слово владельца 28.12.2026: «Что за Мадхья? Это стандарт?»). */
+const where = (at: string) => { const [, c, v] = /(\d+)\.(\d+)/.exec(at) ?? ["", "", ""]; return english() ? `Madhya-līlā ${c}.${v}` : `Мадхья-лила\u00a0· глава\u00a0${c}\u00a0· стих\u00a0${v}`; };
+
 /** Сцена пути. source и lit — те же, что у остальных цитат страницы. */
 export function BhaktiPath({ source, lit }: { source: (sign: string) => ReactNode; lit: (text: string, key?: string) => ReactNode }) {
   const stages = tr(STAGES), [open, setOpen] = useState(-1);
@@ -222,7 +225,7 @@ export function BhaktiPath({ source, lit }: { source: (sign: string) => ReactNod
     if (open < 0) return; const shut = () => setOpen(-1), key = (e: KeyboardEvent) => { if (e.key === "Escape") shut(); };
     document.addEventListener("scroll", shut, { capture: true, passive: true }); document.addEventListener("keydown", key); return () => { document.removeEventListener("scroll", shut, { capture: true }); document.removeEventListener("keydown", key); };
   }, [open]);
-  const vine = (x: Stage) => <><span style={verse}>{typo(x.vine)}</span><small>{english() ? x.at.replace("Мадхья", "Madhya") : x.at}</small></>;
+  const vine = (x: Stage) => <><span style={verse}>{typo(x.vine)}</span><small><span>{english() ? "Śrī Caitanya-caritāmṛta" : "Шри Чайтанья Чаритамрита"}</span><span>{where(x.at)}</span></small></>;
   const words = (x: Stage) => <>
     <blockquote style={verse}>{x.signs ? typo(x.text) : lit(typo(x.text), hotIn(typo(x.text), x.key))}</blockquote>
     {x.signs && <ul style={verse}>{x.signs.map((y, j) => <li key={y} style={{ "--i": j } as Record<string, number>}>{typo(y)}{j < x.signs!.length - 1 ? ", " : ""}</li>)}</ul>}

@@ -476,7 +476,7 @@
 .mds-way .mds-canvas-full { z-index: 0; }
 .mds-way-vine { position: absolute; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + clamp(66px, 10svh, 96px)); padding: 0 var(--mds-gutter); justify-items: center; text-align: center; }
 .mds-way-vine p { max-width: 22em; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: rgb(244, 222, 160); text-wrap: balance; }
-.mds-way-vine p > span { display: block; }
+.mds-way-vine p > span, .mds-way-vine small > span { display: block; }
 .mds-way-vine small { display: block; margin-top: 5px; font-family: var(--font-text); font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: rgba(235, 235, 245, 0.66); }
 .mds-way-say { position: absolute; left: 0; right: 0; top: 57svh; bottom: 0; padding: 0 var(--mds-gutter) calc(env(safe-area-inset-bottom, 0px) + clamp(44px, 6svh, 64px)); grid-template-rows: minmax(0, 1fr); align-items: end; justify-items: center; text-align: center; }
 .mds-way-say > li { width: 100%; max-width: 34em; min-height: 100%; }   /* имя всегда на одной высоте; слова длиннее своего места растут вверх, а не за край экрана */
@@ -918,7 +918,8 @@
 .mds-dance { max-width: var(--column); margin: 0 auto; } .mds-dance-say { max-width: 13em; margin: 0; font-family: var(--font-display); font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); font-weight: 600; color: var(--mds-ink); text-wrap: balance; }
 /* снимки танца: в каждом ряду одна высота, каждый кадр целиком, ширина по его пропорции */
 .mds-dance-pics { display: flex; flex-wrap: wrap; align-items: flex-start; gap: clamp(10px, 1.2vw, 18px); margin-top: clamp(36px, 5vw, 72px); } .mds-dance-pics > * { flex: var(--ar) 1 calc(var(--ar) * 58%); min-width: 0; border-radius: var(--radius-s); } .mds-dance-pics img { display: block; width: 100%; height: auto; }
-@media (min-width: 735px) { .mds-dance-pics { max-width: 780px; } .mds-dance-pics > * { flex-basis: calc(var(--ar) * 37%); } }
+@media (min-width: 735px) { .mds-dance-pics > * { flex-basis: calc(var(--ar) * 37%); } }
+@media (min-width: 1069px) { .mds-dance-pics { flex-wrap: nowrap; } .mds-dance-pics > * { flex-basis: 0; } }   /* на Маке четыре снимка одним рядом во всю ширину сетки, справа нет пустоты */
 .mds-dance-film { position: relative; overflow: hidden; border-radius: var(--radius-s); aspect-ratio: var(--ar); } .mds-dance-film img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .mds-dance-quotes { display: grid; gap: 44px; margin-top: clamp(44px, 6vw, 84px); } .mds-dance-quotes figure { margin: 0; } .mds-dance-quotes blockquote { max-width: 26em; margin: 0; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--mds-ink); text-wrap: pretty; } @media (min-width: 735px) { .mds-dance-quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; } }
 
