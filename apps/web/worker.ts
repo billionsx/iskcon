@@ -2713,7 +2713,11 @@ export default {
       if (fromStore.status !== 404) return fromStore;
       const built = await env.ASSETS.fetch(request);
       const ct = built.headers.get("content-type") || "";
-      return built.ok && !ct.startsWith("text/html") ? built : fromStore;
+      /* 28.12.2026: при повторном визите браузер спрашивает «не изменилось ли», и сборка отвечает 304. Это не
+       * «ok», и вместо снимка уходило 404: на втором заходе пропадали карты планеты и форма в сцене святого имени. */
+      if (built.status === 304) return built;
+      if (!built.ok || ct.startsWith("text/html")) return fromStore;
+      const h = new Headers(built.headers); h.set("Cache-Control", "public, max-age=86400, stale-while-revalidate=604800"); return new Response(built.body, { status: built.status, headers: h });
     }
 
     // ── Audio proxy: /audio/<ia-identifier>/<file>.mp3 → streamed from Internet Archive ──
