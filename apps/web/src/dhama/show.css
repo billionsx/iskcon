@@ -586,6 +586,7 @@
 .mds-vision-note { max-width: 30em; margin: 12px auto 0; font-family: var(--font-text); font-size: 12px; line-height: 1.42; color: rgb(134, 134, 139); text-wrap: balance; }
 .mds-vision figure > small { display: block; max-width: 30em; margin: 18px auto 0; font-size: 12px; line-height: 1.42; color: rgb(134, 134, 139); text-wrap: balance; }
 /* арка из лиан: слова в просвете, под пологом */
+@media (min-width: 760px) { .mds-vision.is-name .mds-canvas-full { height: 100%; } .mds-vision.is-name figure { inset: 0 auto 0 0; width: 50vw; display: grid; align-content: center; background: none; text-align: left; padding: 52px 2vw 0 max(22px, calc((100vw - 1180px) / 2)); } .mds-vision.is-name .mds-steps { align-items: center; justify-items: start; } .mds-vision.is-name blockquote { margin: 0; max-width: 21em; } .mds-vision.is-name .mds-src { justify-items: start; } }   /* слева слова, справа Они Сами во весь рост экрана */
 .mds-vision.is-vines .mds-eyebrow { margin: 0 0 18px; } .mds-vision.is-vines blockquote.own { font-size: clamp(23px, 3.2vw, 44px); line-height: 1.2; }
 .mds-vision.is-vines figure { background: none; }
 @media (min-width: 760px) { .mds-vision.is-vines .mds-canvas-full { height: 100%; } .mds-vision.is-vines figure { inset: 0; display: grid; place-content: center; padding: 12svh 20vw 0; } .mds-vision.is-vines .mds-steps { align-items: center; } .mds-vision.is-vines blockquote.own { max-width: 19em; } }
