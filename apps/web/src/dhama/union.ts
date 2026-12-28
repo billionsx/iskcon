@@ -57,13 +57,13 @@ const halo = (g: G, x: number, y: number, r: number, c: string, a: number) => { 
 export const drawUnion: Draw = (g, w, h, p, t) => {
   g.setLineDash([]); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h);
   const still = t === 0 && p === 1, q = p * 5; const wide = w >= 1069; const names = english() ? ["HARE", "KRISHNA", "GAURANGA"] : ["ХАРЕ", "КРИШНА", "ГАУРАНГА"];
-  const mid = h * (wide ? 0.36 : 0.35), W = Math.min(w, 1500), x0 = (w - W) / 2; const cap = wide ? Math.min(w * 0.6, 880) : w - 48;
+  const mid = h * (wide ? 0.36 : 0.235), W = Math.min(w, 1500), x0 = (w - W) / 2; const cap = wide ? Math.min(w * 0.6, 880) : w - 48;
   const rows = wide ? 64 : 40, big = word(names[2], cap, rows), unit = big.h * (wide ? 1.05 : 1.35);   // высота букв у «Харе» и «Кришна» одна
   const fit = (s: string) => { const c = word(s, 100, rows); return word(s, Math.min(cap, (100 * unit) / c.h), rows); }; const A = fit(names[0]), B = fit(names[1]);
   const join = smooth((q - 2.1) / 1.1), cover = smooth((q - 3) / 0.7), born = still ? 1 : smooth((q - 3.7) / 0.9);
-  const gap = Math.max(unit * 1.25, h * 0.13), up = mid - gap / 2, down = mid + gap / 2;
+  const gap = Math.max(unit * 1.25, h * (wide ? 0.13 : 0.115)), up = mid - gap / 2, down = mid + gap / 2;
   const f1 = smooth((q - 0.35) / 0.6) * (1 - smooth((q - 1.85) / 0.55)), f2 = smooth((q - 1.05) / 0.6) * (1 - smooth((q - 1.85) / 0.55));
-  const in1 = smooth(q / 0.3), in2 = smooth((q - 0.75) / 0.35), amp = h * (wide ? 1.35 : 1) * (0.07 + 0.075 * join) * (1 - 0.25 * born);
+  const in1 = smooth(q / 0.3), in2 = smooth((q - 0.75) / 0.35), amp = h * (wide ? 1.35 : 0.72) * (0.07 + 0.075 * join) * (1 - 0.25 * born);
   halo(g, w / 2, up + (mid - up) * join, h * (0.26 + 0.16 * join), GOLD.soft, 0.2 * in1 + 0.12 * cover + 0.1 * born); halo(g, w / 2, down + (mid - down) * join, h * 0.26, BLUE.soft, 0.26 * in2 * (1 - cover));
   if (!still) {
     strand(g, W, x0, B, (w - B.w) / 2, down + (mid - down) * join, amp * (1 - 0.45 * cover), f2, BLUE, in2 * (1 - cover), t, 2.2 - 1.6 * join);
