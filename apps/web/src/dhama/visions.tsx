@@ -609,6 +609,7 @@ const drawVines: Draw = (g, w, h, p, t) => {
     if (tip < N - 0.5 || p < 1) { const a = v.a[Math.min(N, tip | 0)], x = X(Math.min(N - 0.01, tip)), y = Y(Math.min(N - 0.01, tip)); sprig(g, "young", x, y, L * 0.56, a - 0.34 + Math.sin(t * 0.8) * 0.05, dim, -0.6); sprig(g, "young", x, y, L * 0.48, a + 0.4, dim, 0.56); }
   }
   g.globalCompositeOperation = "lighter"; for (let i = 0; i < 22; i++) { const u = (t * (0.018 + (i % 5) * 0.004) + i * 0.137) % 1, x = w * (((i * 0.618) % 1) + 0.02 * Math.sin(t * 0.3 + i)), y = h * (wide ? 1.02 - u * 1.05 : 0.5 - u * 0.5); light(g, x, y, U * (0.004 + 0.004 * (i % 3)), 0.55 * sun * Math.sin(u * Math.PI)); }   // пыльца в свете
+  if (wide) { g.globalAlpha = 1; g.globalCompositeOperation = "destination-out"; const f = g.createLinearGradient(0, h * 0.8, 0, h); f.addColorStop(0, "rgba(0,0,0,0)"); f.addColorStop(1, "rgba(0,0,0,1)"); g.fillStyle = f; g.fillRect(0, h * 0.8, w, h * 0.2 + 1); }   // внизу лианы тают: при прокрутке нет прямого среза
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
 };
 
