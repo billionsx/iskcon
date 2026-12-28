@@ -80,7 +80,7 @@ void main() {
 /* древо на острове: крону трогает ветер, вода под ней дышит, по листве от сердца к краям расходится свет. B.x — сколько света пришло, B.y — вход; кадр телефона вырезан из того же снимка */
 const ISLE = TOP + `
 void main() {
-  vec2 q = at(), u = place(q), g = D.z > .5 ? u : vec2(.452 + u.x * .474, .09 + u.y * .91); float wet = smoothstep(.735, .80, g.y), crown = smoothstep(.62, .5, g.y) * smoothstep(.20, .26, g.y) * smoothstep(.27, .2, abs(g.x - .686));
+  vec2 q = at(), u = place(q), g = D.z > .5 ? vec2((u.x * 2880. - 5.) / 3050., (u.y * 1800. - 115.) / 1685.) : vec2(.452 + u.x * .474, .09 + u.y * .91); float wet = smoothstep(.735, .80, g.y), crown = smoothstep(.62, .5, g.y) * smoothstep(.20, .26, g.y) * smoothstep(.27, .2, abs(g.x - .686));
   vec2 k = D.z > .5 ? vec2(1.) : vec2(2.1, 1.1), wind = vec2(sin(T * .62 + g.x * 19. + g.y * 5.) + .6 * sin(T * 1.37 + g.x * 43. - g.y * 11.), .5 * sin(T * .9 + g.x * 31.)) * vec2(.0008, .0008) * crown; wind += (vec2(vn(g * vec2(70., 40.) + vec2(T * .5, 0.)), vn(g * vec2(64., 38.) + vec2(4., T * .45))) - .5) * vec2(.0014, .002) * crown;
   wind += (vec2(vn(vec2(g.x * 42., g.y * 220. - T * .8)), vn(vec2(g.x * 34. + 4., g.y * 180. - T * .6))) - .5) * wet * vec2(.004, .003);
   vec3 c = plate(u + wind * k); float l = dot(c, vec3(.3, .59, .11)); vec2 e = (g - vec2(.686, .46)) * vec2(1.81, 1.); float far = length(e) + (fbm(g * vec2(11., 7.)) - .5) * .16, on = smoothstep(far - .16, far + .16, B.x * .95 - .06);
@@ -125,7 +125,7 @@ export const PLATES: Record<string, Shade> = {
 };
 PLATES.dawn = make("dawn", DAWN, () => [wide() ? dawnD : dawnM], { m: [900, 1250], d: [1800, 994], at: { m: [0.5, 0.3], d: [0.5, 0.36] }, foot: 0.64, size: 1, shift: 0.14, low: 0, dark: 0.05, field: 0.56, sky: 60 }, (p) => [hourOf(p), 0, 0, 0]);
 PLATES.one = make("tree", TREE, () => (wide() ? [treeD, fruitD] : [treeM, fruitM]), { m: [1300, 1420], d: [1760, 1100], at: { m: [0.5, 0.55], d: [0.5, 0.5] }, foot: 0.61, size: 1, shift: 0.22, low: 0, dark: 0, field: 0.44, sky: 10, pull: 0.015 }, (p) => [sm((p - 0.3) / 0.7), sm((p + 0.05) / 0.3), 0, 0]);
-PLATES.tree = make("isle", ISLE, () => [wide() ? isleD : isleM], { m: [1300, 1379], d: [2400, 1326], at: { m: [0.5, 0.42], d: [0.98, 0.52] }, foot: 0.61, size: 1, shift: 0.05, low: 0, dark: 0, field: 0.4, sky: 10, pull: 0.03 }, (p) => [sm((p - 0.16) / 0.7), sm((p + 0.05) / 0.3), 0, 0]);
+PLATES.tree = make("isle", ISLE, () => [wide() ? isleD : isleM], { m: [1300, 1379], d: [2880, 1800], at: { m: [0.5, 0.42], d: [0.98, 0.5] }, foot: 0.61, size: 1, shift: 0, low: 0, dark: 0, field: 0.44, sky: 64, pull: 0.03 }, (p) => [sm((p - 0.16) / 0.7), sm((p + 0.05) / 0.3), 0, 0]);
 PLATES.lotuses = make("lotuses", LOTUSES, () => (wide() ? [vrajaD, navaD] : [vrajaM, navaM]), { m: [1300, 1650], d: [2880, 1800], at: { m: [0.5, 0.5], d: [0.98, 0.48] }, foot: 0.6, size: 1, shift: 0, low: 0, dark: 0, field: 0.36, sky: 10, pull: 0.012 }, (p) => [sm((p - 0.4) / 0.26), sm((p + 0.06) / 0.2), 0, 0]);
 /** Простой холст: та же картина без движения воды. */
 const still = new Map<string, HTMLImageElement>();
