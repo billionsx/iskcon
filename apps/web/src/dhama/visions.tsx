@@ -165,34 +165,49 @@ const drawGarland: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
 };
 
-/* ── Имя: звуковая волна собирается в слово «Кришна» ── */
-let glyphs: { x: number; y: number; s: number }[] | null = null;
-function letters() {
-  if (glyphs) return glyphs;
-  const c = document.createElement("canvas"); c.width = 640; c.height = 200; const g = c.getContext("2d", { willReadFrequently: true }); const all: { x: number; y: number; s: number }[] = [];
-  if (g) {
-    g.fillStyle = "rgb(255,255,255)"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "700 172px Georgia, 'Times New Roman', serif"; g.fillText("Кришна", 320, 104, 630);
-    const d = g.getImageData(0, 0, 640, 200).data;
-    for (let y = 0; y < 200; y += 4) for (let x = 0; x < 640; x += 4) if (d[(y * 640 + x) * 4 + 3] > 120) all.push({ x: (x - 320) / 320, y: (y - 100) / 320, s: 0 });
-  }
-  const rnd = seeded(16); all.forEach((q) => { q.s = rnd(); }); all.sort((a, b) => a.x - b.x || a.s - b.s);
-  return (glyphs = all);
+/* ── Святое имя: сначала звук, потом имя, а затем Его форма ──
+ * Слово владельца 28.12.2026: «Вначале звук, потом имя Кришны, а затем форма Его, изогнутая в трёх местах, с флейтой».
+ * Одни и те же точки света проходят три состояния. Форма не нарисована: это Шьямасундара Махабхава Дхамы на своей
+ * фотографии (сайт, 2017), точки берут место и цвет с неё, и в конце сквозь них проступает Он Сам. */
+type Dot = { x: number; y: number; lx: number; ly: number; c: number; r: number };
+let holy: { im: HTMLImageElement; dots: Dot[]; tone: [number, number, number][] } | null = null, asked = false;
+const HOLY = "/media/dhama/syamasundara.webp";
+function letters(n: number) {
+  const c = document.createElement("canvas"); c.width = 720; c.height = 220; const g = c.getContext("2d", { willReadFrequently: true }); const all: [number, number][] = []; if (!g) return all;
+  g.fillStyle = "rgb(255,255,255)"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "400 186px Georgia, 'Times New Roman', serif"; g.fillText("Кришна", 360, 112, 712); const d = g.getImageData(0, 0, 720, 220).data; const rnd = seeded(16);
+  for (let i = 0; i < n * 60 && all.length < n; i++) { const x = rnd() * 720, y = rnd() * 220; if (d[((y | 0) * 720 + (x | 0)) * 4 + 3] > 150) all.push([(x - 360) / 360, (y - 110) / 360]); }
+  return all.sort((a, b) => a[0] - b[0]);
+}
+function askHoly() {
+  if (asked) return; asked = true; const im = new Image(); im.decoding = "async"; im.onload = () => {
+    const W = 254, H = Math.round((W * im.naturalHeight) / im.naturalWidth), c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d", { willReadFrequently: true }); if (!g) return; g.drawImage(im, 0, 0, W, H); const d = g.getImageData(0, 0, W, H).data;
+    const lum = (x: number, y: number) => { const o = (y * W + x) * 4; return (d[o] * 0.4 + d[o + 1] * 0.4 + d[o + 2] * 0.2) / 255; }; const N = window.innerWidth > 760 ? 7600 : 5400, rnd = seeded(41), got: Dot[] = [], keys = new Map<string, number>(), tone: [number, number, number][] = [];
+    for (let i = 0; i < N * 40 && got.length < N; i++) {
+      const x = 1 + ((rnd() * (W - 2)) | 0), y = 1 + ((rnd() * (H - 2)) | 0), o = (y * W + x) * 4; if (d[o + 3] < 170) continue; const l = lum(x, y), edge = Math.abs(l - lum(x + 1, y)) + Math.abs(l - lum(x, y + 1)); if (rnd() > 0.26 + l * 0.6 + edge * 2.2) continue;
+      const up = Math.max(1, 118 / Math.max(24, d[o], d[o + 1], d[o + 2])); const q = [0, 1, 2].map((k) => Math.min(255, Math.round((d[o + k] * up) / 42) * 42)) as [number, number, number]; const id = q.join(); if (!keys.has(id)) { keys.set(id, tone.length); tone.push(q); }
+      got.push({ x: (x + rnd()) / W - 0.5, y: (y + rnd()) / H - 0.5, lx: 0, ly: 0, c: keys.get(id)!, r: rnd() });
+    }
+    got.sort((a, b) => a.x - b.x); const L = letters(got.length); got.forEach((q, i) => { const l = L[Math.min(L.length - 1, Math.floor((i * L.length) / got.length))] ?? [0, 0]; q.lx = l[0]; q.ly = l[1]; }); got.forEach((q, i) => { (q as Dot & { u: number }).u = (i / (got.length - 1) - 0.5) * 2; });
+    got.sort((a, b) => a.c - b.c); void im.decode().catch(() => undefined).then(() => { holy = { im, dots: got, tone }; });
+  }; im.src = HOLY;
 }
 const drawName: Draw = (g, w, h, p, t) => {
-  g.clearRect(0, 0, w, h);
-  const L = letters(); const n = L.length; const half = Math.min(w * 0.45, 560), cx = w / 2, cy = h * (w > 760 ? 0.36 : 0.33); const dot = Math.max(1.5, half / 118);
-  const shine = smooth((p - 0.66) / 0.22);
-  g.globalCompositeOperation = "source-over";
-  for (let i = 0; i < n; i++) {
-    const q = L[i]; const u = (i / (n - 1) - 0.5) * 2; const k = smooth((p * 1.75 - 0.32 - (q.x + 1) * 0.22 - q.s * 0.12) / 0.42);
-    const env = Math.pow(Math.cos(u * 1.45), 2); const band = (q.s - 0.5) * 2;
-    const wy = (Math.sin(u * 13 - t * 3.4) * 0.6 + Math.sin(u * 29 + t * 2.3) * 0.28) * env * band * half * 0.42; const wx = u * w * 0.56;
-    const arc = Math.sin(k * Math.PI) * (q.s - 0.5) * half * 0.5;
-    const x = cx + wx + (q.x * half - wx) * k, y = cy + wy + (q.y * half - wy) * k + arc; const a = 0.4 + 0.5 * k + 0.1 * Math.sin(t * 2 + i);
-    g.fillStyle = k > 0.96 && shine > 0.4 ? `rgba(255,236,172,${a.toFixed(2)})` : `rgba(${(168 + 76 * k) | 0},${(178 + 34 * k) | 0},${(214 - 92 * k) | 0},${a.toFixed(2)})`;
-    g.fillRect(x - dot / 2, y - dot / 2, dot, dot);
+  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); askHoly(); if (!holy) return;
+  const wide = w > 760, q = p * 3.8, cx = w / 2, top = Math.max(76, h * 0.12), low = h * 0.572, cy = (top + low) / 2; const half = Math.min(w * 0.37, 380), tall = low - top, fat = (tall * holy.im.naturalWidth) / holy.im.naturalHeight, dip = 0.007;
+  const K = smooth((q - 1) / 0.5), F = smooth((q - 2) / 0.62), him = smooth((q - 2.5) / 0.3), amp = Math.min(tall * 0.3, half * 0.52), reach = w * (wide ? 0.34 : 0.42);
+  g.globalCompositeOperation = "lighter"; aura(g, cx, cy, half * 1.5, 0.3 * K * (1 - F)); aura(g, cx, cy - tall * 0.1, tall * 0.74, 0.5 * F); aura(g, cx, low - tall * 0.05, tall * 0.34, 0.62 * F);
+  g.globalCompositeOperation = "source-over"; if (him > 0) { g.globalAlpha = him; g.drawImage(holy.im, cx - fat / 2, top, fat, tall); }
+  const size = wide ? 1.9 : 1.45, wake = (1 - 0.86 * him); let now = -1;
+  for (const o of holy.dots as (Dot & { u: number })[]) {
+    if (o.c !== now) { now = o.c; const c = holy.tone[now], a = [170 + 78 * K, 186 + 30 * K, 232 - 96 * K]; g.fillStyle = `rgb(${a.map((v, k) => Math.round(v + (c[k] - v) * F)).join()})`; }
+    const k = smooth((q - 0.98 - (o.u + 1) * 0.09 - o.r * 0.1) / 0.36), f = smooth((q - 1.98 - (o.y + 0.5) * 0.16 - o.r * 0.12) / 0.4);
+    let x = 0, y = 0, a = 1;
+    if (k < 1) { const env = Math.pow(Math.cos(o.u * 1.5), 1.6), s = Math.sin(o.u * 9 - t * 2.6) * 0.62 + Math.sin(o.u * 17 + t * 1.7) * 0.3, row = Math.round(o.r * 6) / 6 - 0.5; const sx = o.u * reach, sy = s * env * amp * (0.35 + row * 1.5) * (0.92 + 0.08 * Math.sin(t * 5)); x = sx + (o.lx * half - sx) * k; y = sy + (o.ly * half - sy) * k; a = 0.62 + 0.24 * k; }
+    else { x = o.lx * half; y = o.ly * half + Math.sin(t * 1.2 + o.lx * 4) * half * dip * (1 - f); a = 0.86; }
+    if (f > 0) { const arc = Math.sin(f * Math.PI); x += (o.x * fat - x) * f + arc * (o.r - 0.5) * tall * 0.34; y += (o.y * tall - y) * f - arc * tall * 0.1 * (o.r - 0.3); a = (a + (1 - a) * f) * wake * (him > 0 ? 0.6 + 0.4 * Math.sin(t * 2 + o.r * 60) : 1); }
+    if (a < 0.03) continue; g.globalAlpha = a; const e = size * (0.7 + 0.6 * o.r); g.fillRect(cx + x - e / 2, cy + y - e / 2, e, e);
   }
-  g.globalCompositeOperation = "lighter"; aura(g, cx, cy, half * 1.4, 0.36 * shine); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
+  g.globalAlpha = 1;
 };
 
 /* ── Говардхан: холм из огней, над которым всходит свет ── */
@@ -231,11 +246,11 @@ const drawHill: Draw = (g, w, h, p, t) => {
 const drawYears: Draw = (g, w, h, p, t) => {
   g.clearRect(0, 0, w, h);
   const wide = w > h; const cols = wide ? 160 : 80, rows = Math.ceil(10000 / cols); const past = new Date().getFullYear() - 1486;
-  const box = wide ? { x: w * 0.06, y: h * 0.13, w: w * 0.88 } : { x: w * 0.05, y: h * 0.1, w: w * 0.9 }; const cell = Math.min(box.w / cols, (h * (wide ? 0.44 : 0.5)) / rows); const left = (w - cell * cols) / 2;
+  const box = wide ? { x: w * 0.06, y: h * 0.13, w: w * 0.88 } : { x: w * 0.05, y: h * 0.13, w: w * 0.9 }; const cell = Math.min(box.w / cols, (h * (wide ? 0.44 : 0.5)) / rows); const left = (w - cell * cols) / 2;
   const back = smooth((p - 0.12) / 0.62); const zoom = Math.exp(Math.log(26) * (1 - back)); const fx = ((past - 0.5) % cols) * cell, fy = Math.floor(past / cols) * cell;
   const X = (x: number) => { const near = w / 2 + (x - fx) * zoom; return back >= 1 ? left + x : near + (left + x - near) * back; }; const Yy = (y: number) => { const near = h * 0.34 + (y - fy) * zoom; return back >= 1 ? box.y + y : near + (box.y + y - near) * back; };
   const s = Math.max(1, cell * 0.56 * Math.pow(zoom, 0.72));
-  const paint = (from: number, to: number, style: string) => { g.fillStyle = style; for (let i = from; i < to; i++) { const x = X((i % cols + 0.5) * cell), y = Yy((Math.floor(i / cols) + 0.5) * cell); if (x < -s || x > w + s || y < -s || y > h * 0.66) continue; if (s > 3.4) { g.beginPath(); g.arc(x, y, s / 2, 0, TAU); g.fill(); } else g.fillRect(x - s / 2, y - s / 2, s, s); } };
+  const paint = (from: number, to: number, style: string) => { g.fillStyle = style; for (let i = from; i < to; i++) { const x = X((i % cols + 0.5) * cell), y = Yy((Math.floor(i / cols) + 0.5) * cell); if (x < -s || x > w + s || y < -s || y > h * 0.66) continue; if (s > 3.4) { g.globalAlpha = smooth((Math.min(x, w - x) / w - 0.03) / 0.16); g.beginPath(); g.arc(x, y, s / 2, 0, TAU); g.fill(); g.globalAlpha = 1; } else g.fillRect(x - s / 2, y - s / 2, s, s); } };
   g.globalCompositeOperation = "source-over"; paint(past, 10000, `rgba(140,146,170,${(0.3 + 0.12 * back).toFixed(2)})`); paint(0, past, "rgb(244,208,112)");
   g.globalCompositeOperation = "lighter"; light(g, X(((past - 1) % cols + 0.5) * cell), Yy((Math.floor((past - 1) / cols) + 0.5) * cell), Math.max(9, s * 2.4) * (1 + 0.1 * Math.sin(t * 2.4)), 1); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
 };
@@ -323,7 +338,7 @@ const silk = (g: CanvasRenderingContext2D, pts: [number, number][]) => { g.begin
 const drawBraid: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h);
   const wide = w > 760, cx = w / 2, top = -h * 0.04, knot = h * (wide ? 0.4 : 0.4), end = h * (wide ? 0.9 : 0.8), m = Math.min(w, h), n = 40; const step = p * 6, one = smooth((p - 0.72) / 0.18); g.lineCap = g.lineJoin = "round";
-  g.globalCompositeOperation = "lighter"; aura(g, cx, knot, m * (0.62 + 0.3 * one), 0.12 + 0.5 * one);
+  g.globalCompositeOperation = "lighter"; aura(g, cx, knot, m * (0.42 + 0.06 * one), 0.12 + 0.42 * one);
   for (let i = 0; i < 4; i++) {
     const hot = Math.max(0, 1 - Math.abs(step - 1.5 - i) / 0.85), on = Math.max(0.5 + 0.16 * smooth((step - 1 - i) / 0.5), 0.5 + 0.5 * smooth(hot), one * 0.9); const x0 = w * (wide ? 0.16 + 0.68 * (i / 3) : 0.05 + 0.9 * (i / 3)), band = m * (0.15 + 0.05 * hot);
     const at = (y: number, f: number): number => { const s = smooth((y - top) / (knot - top)), a = smooth((y - knot * 0.8) / (knot * 0.36)); const tw = a * m * (0.052 - 0.026 * smooth((y - knot) / (end - knot))); return x0 + (cx - x0) * s + Math.sin((y / h) * 9 - t * 0.42 + i * 1.571) * tw + f * band * (1 - 0.84 * s) + Math.sin((y / h) * 7.5 + f * 4.2 + t * 0.55 + i * 2.1) * band * (0.2 - 0.13 * s) + Math.sin((y / h) * 3 + t * 0.3 + i) * m * 0.012 * (1 - s); };
@@ -334,7 +349,7 @@ const drawBraid: Draw = (g, w, h, p, t) => {
     const dim = ink(0.42 * on), lit = ink(0.95 * on); for (let j = 0; j < 9; j++) { const f = (j - 4) / 8; const core = j === 4 || j === 1 || j === 6; g.strokeStyle = core ? lit : dim; g.lineWidth = core ? 1.5 + 0.7 * hot : 0.9; silk(g, path(f)); g.stroke(); }
     for (let j = 0; j < 4; j++) { const u = (t * 0.05 + j * 0.25 + i * 0.09) % 1, y = top + (end - top) * u; light(g, at(y, (j - 1.5) / 5), y, m * (0.012 + 0.012 * on), on * Math.sin(u * Math.PI)); }
   }
-  light(g, cx, knot * 1.06, m * (0.1 + 0.16 * one), 0.25 + 0.75 * one);
+  light(g, cx, knot, m * (0.1 + 0.09 * one), 0.25 + 0.65 * one);
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
 };
 
@@ -492,7 +507,7 @@ const drawHeart: Draw = (g, w, h, p, t) => {
 
 export const SCENES = { journey: drawJourney, mantra: drawMantra, goloka: drawGoloka, wait: drawWait, hidden: drawHidden, dharma: drawDharma, braid: drawBraid, one: drawOne, tree: drawTree, oceans: drawOceans, drop: drawDrop, garland: drawGarland, name: drawName, hill: drawHill, years: drawYears, lamps: drawLamps, waves: drawWaves, stars: drawStars, heart: drawHeart };
 /** Сколько действия проходит на входе: сцена встаёт уже живой, а не пустой. */
-const LEAD: Partial<Record<keyof typeof SCENES, number>> = { wait: 0.42, hidden: 0.42, dharma: 0.2, braid: 0.12, one: 0.1, tree: 0.36, oceans: 0.12, drop: 0.16, garland: 0.1, name: 0.14, hill: 0.24, years: 0.14, lamps: 0.16, waves: 0.05, stars: 0.12, heart: 0.2 };
+const LEAD: Partial<Record<keyof typeof SCENES, number>> = { wait: 0.42, hidden: 0.42, dharma: 0.2, braid: 0.12, one: 0.1, tree: 0.36, oceans: 0.12, drop: 0.16, garland: 0.1, name: 0.03, hill: 0.24, years: 0.14, lamps: 0.16, waves: 0.05, stars: 0.12, heart: 0.2 };
 /** Где кончается рисунок сцены, в долях её холста: [телефон, широкий экран]. Слово владельца 28.12.2026 о древе и светильниках:
  *  «Наляписто» — слова лежали на рисунке. Теперь на экране один образ, а под ним слова: холст растягивается так, чтобы
  *  этот край пришёлся ровно над первой строкой, сколько бы строк ни было и какой бы ни был телефон. */

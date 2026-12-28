@@ -154,8 +154,9 @@ void main() {
   if (br > .01) { vec2 u = (q - mid) / S.x; float a = atan(u.y, u.x), l = length(u); float ray = fbm(vec2(a * 5., T * .05)) * .6 + fbm(vec2(a * 14. + 3., -T * .07)) * .4; c = mix(c, vec3(1., .84, .54) * (.2 + 1.5 * exp(-l * 2.3) + 1.1 * pow(ray, 2.) * exp(-l * .9)) + vec3(1., .97, .9) * exp(-l * 5.) * 1.6, br); }
   float sp = sm((j - 7.8) / .6);
   if (sp > .01) { vec2 u = (q - vp) / S.y; float n = fbm(u * 2.2 + vec2(j * .12, T * .01)), z = fbm(u * 5. + n * 2.); float si = 1. - sm((j - 8.6) / .5); vec3 a = mix(vec3(.13, .05, .035), vec3(.04, .06, .18), si), b = mix(vec3(.75, .33, .16), vec3(.35, .5, .95), si); c = mix(c, a * (.4 + .9 * n) + b * pow(z, 3.) * .9 + vec3(1., .78, .46) * exp(-length(u) * 3.6) * .3, sp); c += rush(q, vp, 95., run * .8, 6.) * mix(vec3(1., .72, .3), vec3(.7, .82, 1.), si) * .8 * sp + rush(q, vp, 42., run + .2, 1.8) * vec3(1., .92, .76) * sp; }
+  c *= 1. - smoothstep(.06, .165, abs(q.y / S.y - .45));   /* небо сияет вокруг мира и растворяется, а не лежит плитой от края до края */
   put(c, q, B); put(c, q, A);
-  if (j > 11.4) { float g = sm((j - 11.5) / 1.3); vec2 u = (q - mid) / S.x; c = mix(c, vec3(.05, .025, .07), g * .94) + (vec3(1., .66, .4) * exp(-length(u) * 3.2) * .55 + vec3(.72, .2, .42) * exp(-length(u) * 1.7) * .3) * g; }
+  if (j > 11.4) { float g = sm((j - 11.5) / 1.3); vec2 u = (q - mid) / S.x; c = mix(c, vec3(.05, .025, .07), g * .94) + (vec3(1., .66, .4) * exp(-length(u) * 3.2) * .55 + vec3(.72, .2, .42) * exp(-length(u) * 1.7) * .3) * g * (1. - smoothstep(.04, .2, abs(q.y / S.y - .43))); }
   fin(c);
 }`;
 

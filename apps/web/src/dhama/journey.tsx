@@ -64,7 +64,7 @@ export const drawJourney: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h);
   const cx = w / 2, cy = midair(w, h)[0]; const out = smooth((q - 5.1) / 0.8);   // out — душа уже за пределами вселенной
   /** Мир ступени k приходит сверху, стоит в середине своего шага и уходит вниз. */
-  const at = (k: number, fn: (y: number, s: number, a: number) => void) => { const d = q - k - 0.5; if (d < -1 || d > 1) return; const e = Math.sign(d) * Math.pow(Math.abs(d), 1.5); fn(cy + e * h * 0.86, 1 - 0.28 * Math.abs(d), 1 - smooth((Math.abs(d) - 0.45) / 0.5)); };
+  const at = (k: number, fn: (y: number, s: number, a: number) => void) => { const d = q - k - 0.5; if (d < -1 || d > 1) return; const e = Math.sign(d) * Math.pow(Math.abs(d), 2.6) * 1.1;   /* пока слова читают, мир стоит на месте и виден целиком */ fn(cy + e * h * 0.86, 1 - 0.28 * Math.abs(d), 1 - smooth((Math.abs(d) - 0.45) / 0.5)); };
 
   /* звёзды вселенной проходят тремя глубинами */
   if (out < 1) { g.fillStyle = "rgb(220,226,255)"; for (const s of sky!) { const y = ((s.y + q * s.d * 0.42) % 1.06) * h - h * 0.03; g.globalAlpha = (1 - out) * (0.25 + 0.65 * s.b) * (0.75 + 0.25 * Math.sin(t * 1.3 + s.x * 60)); const z = 0.7 + s.d * 2; g.fillRect(s.x * w, y, z, z); } }
@@ -116,7 +116,7 @@ export const drawJourney: Draw = (g, w, h, p, t) => {
 
   /* сияние Брахмана */
   const br = smooth((q - 6.75) / 0.6) * (1 - smooth((q - 8.05) / 0.7));
-  if (br > 0.01) { const R = m * (0.62 + 0.24 * br); const f = g.createRadialGradient(cx, cy, 0, cx, cy, R); f.addColorStop(0, `rgba(255,255,250,${br.toFixed(3)})`); f.addColorStop(0.3, `rgba(255,246,218,${(0.86 * br).toFixed(3)})`); f.addColorStop(0.7, `rgba(226,206,164,${(0.5 * br).toFixed(3)})`); f.addColorStop(1, `rgba(120,110,120,${(0.2 * br).toFixed(3)})`); g.globalAlpha = 1; g.fillStyle = f; g.fillRect(0, 0, w, h); }
+  if (br > 0.01) { const R = m * (0.4 + 0.12 * br); const f = g.createRadialGradient(cx, cy, 0, cx, cy, R); f.addColorStop(0, `rgba(255,255,250,${br.toFixed(3)})`); f.addColorStop(0.3, `rgba(255,246,218,${(0.86 * br).toFixed(3)})`); f.addColorStop(0.7, `rgba(226,206,164,${(0.32 * br).toFixed(3)})`); f.addColorStop(1, `rgba(120,110,120,0)`); g.globalAlpha = 1; g.fillStyle = f; g.fillRect(0, 0, w, h); }
 
   /* обитель Господа Шивы: серебряная планета, полумесяц, нить Ганги */
   at(8, (y, s, a) => {
