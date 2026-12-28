@@ -1,5 +1,5 @@
 # закрытый просмотр пробной сборки: index.html (по-русски) и en.html. python3 packpage.py <папка pack> <папка итога>
-import sys,os,shutil,json,re
+import sys,os,shutil,json,re,hashlib
 S,O=sys.argv[1],sys.argv[2]; os.makedirs(O,exist_ok=True)
 files=sorted(os.path.relpath(os.path.join(d,f),S) for d,_,L in os.walk(S) for f in L if f not in('x.js','x.css','D.json','index.html','data.json') and not f.endswith('.bin'))
 # меньше отдельных файлов: малые копии снимков заменяет большая, а кадры фильма лежат одной лентой
@@ -12,13 +12,16 @@ for d,L in reels.items():
     with open(os.path.join(O,n),'wb') as o:
         for f in L: b=open(os.path.join(S,f),'rb').read(); o.write(b); marks[d]['cut'][os.path.basename(f)]=[at,at+len(b)]; at+=len(b)
     files=[f for f in files if f not in L]
-for f in files: os.makedirs(os.path.dirname(os.path.join(O,f)) or O,exist_ok=True); shutil.copy(os.path.join(S,f),os.path.join(O,f))
+# короткое имя по содержимому: при новой сборке заново кладутся только изменившиеся файлы
+name={f:'i/'+hashlib.sha1(open(os.path.join(S,f),'rb').read()).hexdigest()[:6]+os.path.splitext(f)[1] for f in files}
+os.makedirs(O+'/i',exist_ok=True)
+for f in files: shutil.copy(os.path.join(S,f),os.path.join(O,name[f]))
 css=open(S+'/x.css').read(); css=re.sub(r'url\((["\']?)/',r'url(\1',css); open(O+'/x.css','w').write(css)
 js=open(S+'/x.js').read(); a='location.pathname.replace(/\\/+$/, "")'; print('язык:',js.count(a)); js=js.replace(a,'"/ru"'); open(O+'/x.js','w').write(js); open(O+'/data.json','w').write(open(S+'/D.json').read())
 shim='''
 (() => {
   // страница живёт в рамке просмотра: её файлы лежат рядом, адрес страницы один
-  const have = new Set(HAVE), near = (u) => { const p = u.split(/[?#]/)[0].slice(1); if (have.has(p)) return p; const small = /^media\\/t640\\/(.+)\\.\\w+$/.exec(p); if (small && have.has(`media/t1280/${small[1]}.webp`)) return `media/t1280/${small[1]}.webp`; const m = /^media\\/((?:guests|chronicle|site|sp|instagram)\\/.+?)\\.\\w+$/.exec(p); if (m) { const tail = m[1]; for (const f of have) if (f.includes(tail)) return f; } return p; };
+  const SHORT = HAVE, have = new Set(Object.keys(SHORT)), near = (u) => { const p = find(u); return SHORT[p] ?? p; }, find = (u) => { const p = u.split(/[?#]/)[0].slice(1); if (have.has(p)) return p; const small = /^media\\/t640\\/(.+)\\.\\w+$/.exec(p); if (small && have.has(`media/t1280/${small[1]}.webp`)) return `media/t1280/${small[1]}.webp`; const m = /^media\\/((?:guests|chronicle|site|sp|instagram)\\/.+?)\\.\\w+$/.exec(p); if (m) { const tail = m[1]; for (const f of have) if (f.includes(tail)) return f; } return p; };
   const fix = (v) => (typeof v === "string" && /^\\/(?!\\/)/.test(v) ? near(v) : v), many = (v) => (typeof v === "string" ? v.split(/,\\s+/).map((x) => { const [u, ...w] = x.trim().split(/\\s+/); return [fix(u), ...w].join(" "); }).join(", ") : v);
   const set = Element.prototype.setAttribute; Element.prototype.setAttribute = function (n, v) { if (n === "src" || n === "poster" || (n === "href" && this instanceof SVGElement)) v = fix(String(v)); if (n === "srcset" || n === "srcSet") v = many(String(v)); return set.call(this, n, v); };
   for (const [C, n, f] of [[HTMLImageElement, "src", fix], [HTMLImageElement, "srcset", many], [HTMLSourceElement, "srcset", many], [HTMLSourceElement, "src", fix], [HTMLMediaElement, "src", fix], [HTMLVideoElement, "poster", fix]]) { const d = Object.getOwnPropertyDescriptor(C.prototype, n); if (d?.set) Object.defineProperty(C.prototype, n, { ...d, set(v) { d.set.call(this, f(v)); } }); }
@@ -29,7 +32,7 @@ shim='''
 '''
 desc={'ru':'Пробная сборка презентации Махабхава Дхамы целиком: тёмная страница с крупными снимками и живыми сценами, читается прокруткой сверху вниз, есть английская версия по кнопке. Ролики здесь не проигрываются.','en':'Trial build of the whole Mahābhāva Dhāma presentation: a dark page with large photographs and living scenes, read by scrolling, with a Russian version. Videos do not play here.'}
 for l,f in (('ru','index.html'),):
-    sh=shim.replace('HAVE',json.dumps([x for x in files]),1).replace('MARKS',json.dumps(marks),1)
+    sh=shim.replace('HAVE',json.dumps(name),1).replace('MARKS',json.dumps(marks),1)
     open(O+'/'+f,'w').write(f'''<!DOCTYPE html>
 <html lang="{l}" data-theme="dark"><head><meta charset="utf-8"><title>Махабхава Дхама, пробная сборка</title>
 <meta name="claude:search" content="{desc[l]}">
@@ -37,4 +40,4 @@ for l,f in (('ru','index.html'),):
 <body><div id="root"></div><script>{sh}</script><script>
 fetch("data.json").then((r) => r.json()).then((d) => {{ window.D = d; const s = document.createElement("script"); s.src = "x.js"; document.body.append(s); }});
 </script></body></html>''')
-print(len(files)+len(marks)+4)
+print(len(set(name.values()))+len(marks)+4)
