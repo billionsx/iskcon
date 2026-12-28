@@ -2,7 +2,7 @@
 """Фотографии главной страницы iskcone.com: отобраны владельцем (28.12.2026: «Фото тоже там отобранные хорошие»).
 
 view — скачать все в полном размере, сложить уменьшенные копии листами и размеры: выбрать, что встанет в презентацию.
-put имя=адрес … — положить выбранные оригиналы в своё хранилище (/media/site/…), без ссылок на чужой сервер.
+put папка/имя@ширина=адрес … — WebP нужной ширины; put имя=адрес … — положить выбранные оригиналы в своё хранилище (/media/site/…), без ссылок на чужой сервер.
 """
 import io, json, re, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -48,6 +48,9 @@ def put(pairs):
         name, u = p.split("=", 1); d = grab(u)
         if not d: raise SystemExit(f"нет снимка {u}")
         im = ImageOps.exif_transpose(Image.open(io.BytesIO(d))).convert("RGB"); b = io.BytesIO(); w = im.width
+        if "/" in name:   # свой раздел хранилища: ширина под место на странице, больше исходной не бывает
+            key, _, most = name.partition("@"); k = min(1, int(most or w) / w); im = im.resize((round(w * k), round(im.height * k)), Image.LANCZOS) if k < 1 else im; im.save(b, "WEBP", quality=86, method=6)
+            s3.put_object(Bucket=vm.BUCKET, Key=f"{key}.webp", Body=b.getvalue(), ContentType="image/webp", CacheControl="public, max-age=31536000, immutable"); print(f"/media/{key}.webp", im.size, "было", w, len(b.getvalue()) // 1024, "КБ"); continue
         if max(im.size) > 2880: im.thumbnail((2880, 2880), Image.LANCZOS)
         im.save(b, "JPEG", quality=90, progressive=True, optimize=True)
         s3.put_object(Bucket=vm.BUCKET, Key=f"site/{name}.jpg", Body=b.getvalue(), ContentType="image/jpeg", CacheControl="public, max-age=31536000, immutable"); print(f"/media/site/{name}.jpg", im.size, "было", w, len(b.getvalue()) // 1024, "КБ")
