@@ -39,19 +39,18 @@ export const WORDS = { ru: ["ХАРЕ", "КРИШНА", "ГАУРАНГА"], en:
 type Tongue = keyof typeof WORDS;
 
 /** Три имени в трёх красках одного листа: в каждой точке записано, насколько она близко к линии буквы. */
-const sheets = new Map<Tongue, Promise<TexImageSource>>();
-export const sheet = (l: Tongue) => {
-  let s = sheets.get(l); if (s) return s;
-  s = Promise.resolve().then(() => {
+const sheets = new Map<Tongue, Promise<ImageData>>();
+export const sheet = (l: Tongue): Promise<TexImageSource> => {   // лист рисуется один раз, а картинка каждый раз своя: сцена закрывает её, как только положит в видеопамять
+  let s = sheets.get(l); if (!s) { s = Promise.resolve().then(() => {
     const W = BOX[0] * DOT, H = BOX[1] * DOT, out = new ImageData(W, H);
     WORDS[l].forEach((w, ch) => {
       const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d", { willReadFrequently: true }); if (!g) return; g.fillStyle = "rgb(0,0,0)"; g.fillRect(0, 0, W, H); g.setTransform(DOT, 0, 0, DOT, W / 2, H / 2); g.lineCap = g.lineJoin = "round"; const p = line(w);
       for (let i = 63; i >= 0; i--) { const v = Math.round(255 * (1 - i / 64)); g.lineWidth = Math.max(0.004, 2 * REACH * (i / 64)); g.strokeStyle = `rgb(${v},${v},${v})`; g.stroke(p); }
       const d = g.getImageData(0, 0, W, H).data; for (let i = 0; i < d.length; i += 4) { out.data[i + ch] = d[i]; out.data[i + 3] = 255; }
     });
-    return createImageBitmap(out, { premultiplyAlpha: "none" });
-  });
-  sheets.set(l, s); return s;
+    return out;
+  }); sheets.set(l, s); }
+  return s.then((x) => createImageBitmap(x, { premultiplyAlpha: "none" }));
 };
 
 /* A: середина, строка первого имени, строка второго, строка последнего. B: собралось, сошлось, встала ГАУРАНГА, круг. D: ширина слова на экране, буква первых двух имён, буква последнего, где кончается рисунок */

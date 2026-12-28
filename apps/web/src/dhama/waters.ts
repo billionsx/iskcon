@@ -30,7 +30,7 @@ void main() {
   vec3 one = cord(q, a, U, u, 0, open, u * 1.90, amp, 0., more), two = cord(q, b, U, u, 1, open, U * .415, amp * .92, 1.9, more); vec3 sum = one + two;
   vec3 col = mix(GOLD, PALE, .16) * sum.x * .60 * quiet * (1. - .35 * F) + mix(GOLD, PALE, .30) * sum.y * 1.25 + GOLD * sum.z * quiet;
   vec2 pc = D.xy + D.zw * vec2(.5, .42); float g = length((q - pc) / D.w), bloom = sin(3.14159 * sat((F * .5 + him * .5) * 1.02)); vec3 lit = vec3(1., .66, .28) * exp(-g * g * 9.) * .34 * bloom; float after = sm(him * 1.2 - .1); lit += (vec3(.16, .05, .11) * exp(-g * g * 7.) + vec3(.46, .22, .08) * exp(-g * g * 15.) * .7) * after * (.34 + .12 * voice(T));
-  col *= smoothstep(0., 24., q.x) * smoothstep(S.x, S.x - 24., q.x); fin((col + lit) * 1.25);
+  float side = S.x > 700. ? S.x * .16 : 24.; fin((col + lit) * smoothstep(0., side, q.x) * smoothstep(S.x, S.x - side, q.x) * 1.25);
   vec2 v = (q - D.xy) / D.zw; if (him > 0. && v.x > 0. && v.x < 1. && v.y > 0. && v.y < 1.) {
     float off = 1. - him, lod = pow(off, .8) * 5.6; vec4 ph = textureLod(tX, v, lod); float n = fbm(v * vec2(5., 7.) + T * .05);
     float born = smoothstep(0., .34, him * 1.5 - (1. - ph.a) * .3 - n * .5 * off), real = sm((him - .34) / .5); float a2 = ph.a * born;
@@ -78,8 +78,8 @@ export const WATERS: Record<"name" | "voyage", Shade> = {
   name: {
     get key() { return english() ? "name-en" : "name"; }, frag: NAME, scale: 2, dense: true, pics: () => [image(holy), sheet(english() ? "en" : "ru"), voice()],
     set: (w, h, p) => {
-      const wide = w >= 735, low = wide ? h : h * 0.6, top = wide ? 58 : 56; const q = p * 3.8, tall = wide ? Math.min(h - 62, (w * 0.96) / 0.7368) : low - top + 26, fat = tall * 0.7368; const U = Math.min(w * 0.93, wide ? 760 : 460), u = (U * 0.8) / widthOf(WORDS[english() ? "en" : "ru"][1]), cx = w / 2, cy = wide ? h * 0.5 : (top + low) / 2; const him = cl((q - 2.0) / 0.95), z = 1.03 - 0.03 * sm((q - 2) / 1.6);
-      return { A: [cx, cy, U, u], B: [sm((q - 0.5) / 0.85), sm((q - 1.75) / 0.7), him, u * 0.82], D: [cx - (fat * z) / 2, top - (tall * z - tall), fat * z, tall * z] };
+      const wide = w >= 735, low = wide ? h : h * 0.6, top = wide ? 58 : 56; const q = p * 3.8, tall = wide ? Math.min(h - 62, (w * 0.96) / 0.7368) : low - top + 26, fat = tall * 0.7368; const U = Math.min(w * 0.93, wide ? 760 : 460), u = (U * 0.8) / widthOf(WORDS[english() ? "en" : "ru"][1]), cx = w / 2, cy = wide ? h * 0.5 : (top + low) / 2; const him = cl((q - 2.3) / 0.8), z = 1.03 - 0.03 * sm((q - 2.3) / 1.3);
+      return { A: [cx, cy, U, u], B: [sm((q - 0.1) / 0.5), sm((q - 2.05) / 0.65), him, u * 0.82], D: [cx - (fat * z) / 2, top - (tall * z - tall), fat * z, tall * z] };
     },
   },
   voyage: {
