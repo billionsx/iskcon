@@ -193,22 +193,31 @@ function useColumns() {
   return n;
 }
 
+/** Ряды одной высоты. На телефоне по два узких снимка, широкий стоит один; на Маке снимки меняются местами, пока ряды не сравняются. */
+function rowsOf(r: number[], big: boolean): number[][] {
+  if (!big) {
+    const slim = r.map((_, k) => k).filter((k) => r[k] <= 1), solo = slim.length % 2 ? slim.reduce((m, k) => (r[k] > r[m] ? k : m)) : -1, out: number[][] = []; let wait = -1;
+    r.forEach((x, k) => { if (x > 1 || k === solo) out.push([k]); else if (wait < 0) { wait = out.length; out.push([k]); } else { out[wait].push(k); wait = -1; } }); return out;
+  }
+  const n = Math.max(1, Math.round(r.reduce((a, b) => a + b, 0) / 2.75)), rows: number[][] = Array.from({ length: n }, () => []), sum = (a: number[]) => a.reduce((m, k) => m + r[k], 0);
+  r.map((_, k) => k).sort((a, b) => r[b] - r[a] || a - b).forEach((k) => { rows.reduce((m, x) => (sum(x) < sum(m) - 0.001 ? x : m)).push(k); });
+  return rows.map((x) => x.sort((a, b) => a - b)).sort((a, b) => a[0] - b[0]);
+}
 /** Гости: у каждого своя карточка с обложкой целиком; записи киртанов — отдельным списком. */
 export function GuestCards({ guests }: { guests: Guest[] }) {
   const [open, setOpen] = useState<number | null>(null);
   const seen = (g: Guest) => g.items.filter((x) => x.kind !== "audio"); const cards = guests.filter((g) => seen(g).length);
   const sound = guests.flatMap((g) => g.items.filter((x) => x.kind === "audio").map((x) => ({ g, x })));
-  // карточки разной высоты ложатся в столбцы без пустот, порядок — слева направо
+  // ровные ряды: у всех снимков ряда одна высота, ширина каждого идёт за его формой, имена стоят на одной строке
   const face = (g: Guest) => { const it = seen(g); const f = it.find((x) => x.poster || x.kind === "image") ?? it[0]; return f.kind === "image" ? f.src : f.poster; };
-  const cols: number[][] = Array.from({ length: useColumns() }, () => []); const high = cols.map(() => 0);
-  cards.forEach((g, k) => { const c = high.indexOf(Math.min(...high)); cols[c].push(k); high[c] += 1 / ratioOf(face(g), 0.5625) + 0.42; });
+  const ar = cards.map((g) => ratioOf(face(g), 0.5625)), rows = rowsOf(ar, useColumns() > 2);
   const frames: Frame[] = open === null ? [] : seen(cards[open]).map((x) => ({ kind: x.kind === "video" ? "video" : "image", src: x.src, poster: x.poster, title: typo(own(x.who || cards[open].who)), sub: typo([own(x.cap), x.when ?? cards[open].when].filter(Boolean).join(" · ")) }));
   return (
     <>
-      <div className="mds-people">{cols.map((col, c) => <ul key={c}>{col.map((k) => { const g = cards[k];
+      <div className="mds-people">{rows.map((row, c) => <ul key={c}>{row.map((k) => { const g = cards[k];
         const it = seen(g); const first = it.find((x) => x.poster || x.kind === "image") ?? it[0]; const pic = first.kind === "image" ? first.src : first.poster; const v = it.filter((x) => x.kind === "video").length; const f = it.length - v;
         return (
-          <li key={k} className="mds-reveal" style={vars({ "--d": `${(k % 2) * 90}ms` })}>
+          <li key={k} className="mds-reveal" style={vars({ "--ar": ar[k] })}>
             <button type="button" aria-label={`${english() ? "Open" : "Открыть"}: ${own(g.who)}, ${g.when}`} onClick={() => setOpen(k)}>
               {pic && <Pic src={pic} sizes="(min-width: 760px) 32vw, 48vw" />}
               <span className="mds-tile-time"><PlayGlyph />{it.length === 1 ? clock(first.dur) ?? t("Видео") : english() ? `${v} video${v === 1 ? "" : "s"}${f ? `, ${f} photo${f === 1 ? "" : "s"}` : ""}` : many(v, "видео", "видео", "видео") + (f ? `, ${f} фото` : "")}</span>

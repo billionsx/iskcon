@@ -28,7 +28,11 @@ export type Life =
   /** Тихая глава истории: слово и рядом стих или снимок, помногу воздуха. */
   | { t: "tale"; rows: { text: string; lead?: boolean; quote?: Said; quotes?: Said[]; photo?: Shot; link?: string; more?: string }[] }
   /** Снимок стоит, слова проходят мимо него родной прокруткой; снимок сменяется, когда к середине экрана подходит его строка. */
-  | { t: "aside"; photos: Shot[]; steps: (Said & { photo: number })[] }
+  | { t: "aside"; photos: Shot[]; steps: (Said & { photo: number })[]; kin?: (Said & { from: string; name: string; photo?: Shot })[] }   // kin — кем был спутник и кем пришёл
+  /** Одна мысль во весь экран: снимок хроники от края до края или рядом, мысль, главные слова крупно, продолжение и стихи. */
+  | { t: "full"; photo?: Shot; side?: boolean; cap?: string; lead: string; big: string; rest?: string; quotes: Said[] }
+  /** Рассуждение по шагам: каждый следующий вывод опирается на стих под предыдущим. */
+  | { t: "reason"; steps: { text: string; quotes: Said[] }[] }
   /** Кому и где Гауранга Махапрабху сказал о Своём приходе: место, кому, слова. */
   | { t: "heard"; say: Said; photo: Shot; rows: (Said & { name: string; eyebrow: string })[] }
   | { t: "forms"; say: Said; items: (Said & { name: string; photo: Shot })[] }
@@ -47,6 +51,11 @@ function Quote({ x, k, big }: { x: Said; k: Kit; big?: boolean }) {
 }
 const Photo = ({ x, className }: { x: Shot; className?: string }) => <img className={className} src={x.src} alt={x.alt ? typo(x.alt) : ""} width={x.ar[0]} height={x.ar[1]} style={vars({ "--ar": x.ar[0] / x.ar[1] })} {...lazy} />;
 
+/** Короткая первая мысль даса — отдельной крупной строкой, остальное под ней. */
+function Lead({ x, k }: { x: Said; k: Kit }) {
+  const all = own(x.text), cut = x.own ? /^([^.!?]{8,46}[.!?]) (.{20,})$/.exec(all) : null;
+  return cut ? <><h2>{typo(cut[1])}</h2><Quote x={{ ...x, text: cut[2] }} k={k} /></> : <Quote x={x} k={k} />;
+}
 /** Слова идут, снимок стоит. Ни одного кадра рисования: прокрутка родная, меняется только непрозрачность снимка. */
 function Aside({ s, k }: { s: Extract<Life, { t: "aside" }>; k: Kit }) {
   const box = useRef<HTMLDivElement>(null), [at, setAt] = useState(0);
@@ -55,8 +64,10 @@ function Aside({ s, k }: { s: Extract<Life, { t: "aside" }>; k: Kit }) {
   return (
     <section className="mds-scene"><div ref={box} className={"mds-aside" + (s.photos.every((x) => x.ar[0] > x.ar[1]) ? " wide" : "")}>
       <div className="mds-aside-pic"><div>{s.photos.map((x, i) => <img key={i} className={i === pic ? "on" : undefined} src={x.src} alt={x.alt ? typo(x.alt) : ""} width={x.ar[0]} height={x.ar[1]} style={{ objectPosition: x.at }} loading="lazy" decoding="async" />)}</div></div>
-      <div className="mds-aside-say">{s.steps.map((x, i) => <figure key={i} data-i={i} className={i === at ? "on" : undefined}><Quote x={x} k={k} />{x.note && <p className="mds-aside-note">{typo(own(x.note))}</p>}</figure>)}</div>
-    </div></section>
+      <div className="mds-aside-say">{s.steps.map((x, i) => <figure key={i} data-i={i} className={i === at ? "on" : undefined}><Lead x={x} k={k} />{x.note && <p className="mds-aside-note">{typo(own(x.note))}</p>}</figure>)}</div>
+    </div>
+    {s.kin && <ul className="mds-kin">{s.kin.map((x, i) => <li key={i} className={"mds-reveal" + (x.photo ? "" : " word")}>{x.photo ? <Photo x={x.photo} /> : null}<div><small>{typo(x.from)}</small><h3>{typo(x.name)}</h3></div><figure><Quote x={x} k={k} /></figure></li>)}</ul>}
+    </section>
   );
 }
 
@@ -142,6 +153,23 @@ export function LifeScene({ s, k }: { s: Life; k: Kit }) {
       </div></section>
     );
     case "aside": return <Aside s={s} k={k} />;
+    case "full": return (
+      <section className={"mds-scene mds-full" + (s.side ? " side" : "")}>
+        {s.photo && <div className="mds-full-pic mds-reveal"><Photo x={s.photo} />{s.cap && <small>{typo(s.cap)}</small>}</div>}
+        <div className="mds-full-say">
+          <p className="mds-reveal">{typo(own(s.lead))}</p>
+          <h2 className="mds-reveal">{typo(own(s.big))}</h2>
+          {s.rest && <p className="mds-reveal">{typo(own(s.rest))}</p>}
+          <div className="mds-by mds-reveal">{say("dāsa")}</div>
+        </div>
+        <div className="mds-full-quotes" style={vars({ "--n": s.quotes.length })}>{s.quotes.map((x, i) => <figure key={i} className="mds-reveal"><Quote x={x} k={k} /></figure>)}</div>
+      </section>
+    );
+    case "reason": return (
+      <section className="mds-scene"><ol className="mds-reason">
+        {s.steps.map((x, i) => <li key={i} className="mds-reveal"><p>{say(typo(own(x.text)))}</p><div>{x.quotes.map((y, j) => <figure key={j}><Quote x={y} k={k} /></figure>)}</div></li>)}
+      </ol></section>
+    );
     case "heard": return (
       <section className="mds-scene"><div className="mds-heard">
         <div className="mds-heard-top"><figure className="mds-reveal"><Quote x={s.say} k={k} big /></figure><Photo x={s.photo} className="mds-reveal" /></div>
@@ -170,5 +198,5 @@ export function LifeScene({ s, k }: { s: Life; k: Kit }) {
     );
   }
 }
-export const LIFE = new Set<string>(["story", "dates", "books", "twoways", "dance", "world", "voices", "saying", "tale", "aside", "heard", "forms", "aims", "summit"]);
+export const LIFE = new Set<string>(["story", "dates", "books", "twoways", "dance", "world", "voices", "saying", "tale", "aside", "heard", "forms", "aims", "summit", "full", "reason"]);
 
