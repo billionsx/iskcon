@@ -18,9 +18,9 @@ def petal(seed,nu=18,nv=34):
     r=random.Random(seed); V=[];F=[];UV=[]
     wav=r.uniform(0.6,1.4); ph=r.uniform(0,6); tw=r.uniform(-0.06,0.06); wd=r.uniform(0.9,1.1)
     for j in range(nv+1):
-        v=j/nv; w=0.30*wd*(math.sin(math.pi*min(1,v**0.78))**0.72)*(1-0.15*v) if v<1 else 0; w=max(w,0.045*(1-v),0.0025); tip=v**5*0.05
+        q=j/nv; v=0.986*(1-(1-q)**1.6); w=0.30*wd*(math.sin(math.pi*min(1,v**0.78))**0.72)*(1-0.15*v) ; w=max(w,0.045*(1-v))*(1-0.62*sm(q,0.86,1.0)**2); tip=v**5*0.05
         for i in range(nu+1):
-            u=i/nu*2-1; x=w*u; cup=0.52*(1-0.45*v); z=cup*w*u*u*1.5
+            u=i/nu*2-1; x=w*u; cup=0.52*(1-0.45*v)*(1-sm(q,0.72,0.97)); z=cup*w*u*u*1.5
             y=v; bend=0.20*math.sin(math.pi*v*0.9)+0.12*v**3
             z+= -bend*0.55+0.22*v*v+0.012*math.sin(v*9*wav+ph)*abs(u)**2+tip; x+=tw*v*v+0.01*math.sin(v*7+ph)*u
             z+=0.004*math.cos(u*22)*(1-v)   # продольные жилки
@@ -190,4 +190,5 @@ if air>0.01:
     N,L=w.node_tree.nodes,w.node_tree.links; tc=N.new('ShaderNodeTexCoord'); sx=N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Generated'],sx.inputs[0]); rp=ramp(N,[(0,(1.0,0.74,0.46)),(0.10,(1.0,0.66,0.46)),(0.24,(0.72,0.36,0.40)),(0.42,(0.22,0.10,0.24)),(0.72,(0.018,0.012,0.045))]); L.new(sx.outputs[2],rp.inputs[0]); L.new(rp.outputs[0],bg.inputs[0]); bg.inputs[1].default_value=0.95*air
 S.render.engine='CYCLES'; S.cycles.device='CPU'; S.cycles.samples=SPP; S.cycles.use_adaptive_sampling=True; S.cycles.adaptive_threshold=0.03; S.cycles.use_denoising=True; S.cycles.max_bounces=6; S.cycles.transmission_bounces=4; S.cycles.caustics_reflective=False; S.cycles.caustics_refractive=False; S.cycles.sample_clamp_indirect=6
 S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - High Contrast'; S.view_settings.exposure=float(A.get('ev',0)); S.render.resolution_x=W; S.render.resolution_y=H; S.render.filepath=OUT; S.render.image_settings.file_format='PNG'
+if 'crop' in A: S.render.use_border=True; S.render.border_min_x,S.render.border_max_x,S.render.border_min_y,S.render.border_max_y=map(float,A['crop'].split(','))
 import time; t0=time.time(); bpy.ops.render.render(write_still=True); print('сек',round(time.time()-t0,1))
