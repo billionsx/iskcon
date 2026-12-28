@@ -18,13 +18,13 @@ for f in files:
     if h not in seen: seen[h]=str(len(seen)+1)+os.path.splitext(f)[1]; new.append(seen[h])
     name[f]=seen[h]; shutil.copy(os.path.join(S,f),os.path.join(O,name[f]))
 json.dump(seen,open(book,'w')); print('новые:',len(new),' '.join(new) if len(new)<80 else '')
-css=open(S+'/x.css').read(); css=re.sub(r'url\((["\']?)/',r'url(\1',css); open(O+'/x.css','w').write(css)
+css=open(S+'/x.css').read(); css=re.sub(r'url\(["\']?/iskcon\.svg["\']?\)','url(data:image/svg+xml;base64,'+base64.b64encode(open(S+'/iskcon.svg','rb').read()).decode()+')',css); css=re.sub(r'url\((["\']?)/',r'url(\1',css); open(O+'/x.css','w').write(css)
 js=open(S+'/x.js').read(); a='location.pathname.replace(/\\/+$/, "")'; print('язык:',js.count(a)); js=js.replace(a,'"/ru"'); open(O+'/x.js','w').write(js); open(O+'/data.json','w').write(open(S+'/D.json').read())
 shim='''
 (() => {
   // страница живёт в рамке просмотра: её файлы лежат рядом, адрес страницы один
   const SHORT = HAVE, have = new Set(Object.keys(SHORT)), near = (u) => { const p = find(u); return SHORT[p] ?? p; }, find = (u) => { const p = u.split(/[?#]/)[0].slice(1); if (have.has(p)) return p; const small = /^media\\/t640\\/(.+)\\.\\w+$/.exec(p); if (small && have.has(`media/t1280/${small[1]}.webp`)) return `media/t1280/${small[1]}.webp`; const m = /^media\\/((?:guests|chronicle|site|sp|instagram)\\/.+?)\\.\\w+$/.exec(p); if (m) { const tail = m[1]; for (const f of have) if (f.includes(tail)) return f; } return p; };
-  const fix = (v) => (typeof v === "string" && /^\\/(?!\\/)/.test(v) ? near(v) : v), many = (v) => (typeof v === "string" ? v.split(/,\\s+/).map((x) => { const [u, ...w] = x.trim().split(/\\s+/); return [fix(u), ...w].join(" "); }).join(", ") : v);
+  const tube = (v) => { const m = typeof v === "string" && /i\\.ytimg\\.com\\/vi\\/([\\w-]+)\\//.exec(v); return m && SHORT[`media/yt/${m[1]}.jpg`]; }, fix = (v) => tube(v) || (typeof v === "string" && /^\\/(?!\\/)/.test(v) ? near(v) : v), many = (v) => (typeof v === "string" ? v.split(/,\\s+/).map((x) => { const [u, ...w] = x.trim().split(/\\s+/); return [fix(u), ...w].join(" "); }).join(", ") : v);
   const set = Element.prototype.setAttribute; Element.prototype.setAttribute = function (n, v) { if (n === "src" || n === "poster" || (n === "href" && this instanceof SVGElement)) v = fix(String(v)); if (n === "srcset" || n === "srcSet") v = many(String(v)); return set.call(this, n, v); };
   for (const [C, n, f] of [[HTMLImageElement, "src", fix], [HTMLImageElement, "srcset", many], [HTMLSourceElement, "srcset", many], [HTMLSourceElement, "src", fix], [HTMLMediaElement, "src", fix], [HTMLVideoElement, "poster", fix]]) { const d = Object.getOwnPropertyDescriptor(C.prototype, n); if (d?.set) Object.defineProperty(C.prototype, n, { ...d, set(v) { d.set.call(this, f(v)); } }); }
   const get = window.fetch, REELS = MARKS, tape = {};
