@@ -38,7 +38,7 @@ uniform vec4 D;
 vec2 place(vec2 q) { return (q - A.xy) / A.zw; }
 vec3 plate(vec2 u) { return texture(tX, u).rgb; }
 float rim(vec2 u) { return smoothstep(0., .1, u.x) * smoothstep(0., .02, u.y) * smoothstep(1., .985, u.y); }
-void done(vec3 c, vec2 q) { c *= smoothstep(0., max(B.w, 1.), q.y) * smoothstep(D.y, D.y - S.y * .17, q.y); if (D.z > .5) c *= mix(D.w, 1., smoothstep(.06, D.x, q.x / S.x)); c += (h1(gl_FragCoord.xy + fract(T) * 61.) - .5) / 220.; o = vec4(max(c, 0.), 1.); }
+void done(vec3 c, vec2 q) { c *= smoothstep(0., max(B.w, 1.), q.y) * smoothstep(D.y, D.y - S.y * .17, q.y); if (D.z > .5) c *= mix(D.w, 1., smoothstep(max(.06, D.x - .36), D.x, q.x / S.x)); c += (h1(gl_FragCoord.xy + fract(T) * 61.) - .5) / 220.; o = vec4(max(c, 0.), 1.); }
 `;
 const GROVE = TOP + `
 void main() {
@@ -99,7 +99,7 @@ export const PLATES: Record<string, Shade> = {
   wait: make("grove", GROVE, () => [wide() ? groveD : groveM], { m: [1080, 1326], d: [1760, 1856], at: { m: [0.55, 0.52], d: [0.6, 0.5] }, foot: 0.62, size: 0.62, shift: 0, low: 0, dark: 0, field: 0.56 }, (p) => [sm((p - 0.08) / 0.7), 0, 0, 0]),
   pillars: make("pillars", PILLARS, () => [wide() ? pillarsD : pillarsM], { m: [1300, 1082], d: [2400, 1326], at: { m: [0.5, 0.5], d: [0.5, 0.5] }, foot: 0.6, size: 1, shift: 0.1, low: 0, dark: 0.03, field: 0.56 }, (p) => [sm((p - 0.3) / 0.22), sm((p - 0.57) / 0.2), 0, 0]),
   drop: make("nectar", DROP, () => [wide() ? dropD : dropM], { m: [1300, 1244], d: [2400, 1326], at: { m: [0.5, 0.5], d: [0.5, 0.5] }, foot: 0.62, size: 1, shift: 0, low: 0, dark: 0.3, field: 0.52 }, (p) => [sm((p - 0.1) / 0.75), 0, 0, 0]),
-  seed: make("bimba", BIMBA, () => (wide() ? [sproutD, bimbaD] : [sproutM, bimbaM]), { m: [1206, 1421], d: [2400, 1326], at: { m: [0.5, 0], d: [0.5, 0] }, foot: 0.58, size: 1, shift: 0.12, low: 34, dark: 0, field: 0.6, sky: 26 }, (p) => [sm((p - 0.34) / 0.34), 0, 0, 0]),
+  seed: make("bimba", BIMBA, () => (wide() ? [sproutD, bimbaD] : [sproutM, bimbaM]), { m: [1206, 1421], d: [2400, 1326], at: { m: [0.5, 0], d: [0.5, 0] }, foot: 0.58, size: 1, shift: 0.12, low: 34, dark: 0, field: 0.64, sky: 26 }, (p) => [sm((p - 0.34) / 0.34), 0, 0, 0]),
 };
 PLATES.dawn = make("dawn", DAWN, () => [wide() ? dawnD : dawnM], { m: [900, 1250], d: [1800, 994], at: { m: [0.5, 0.3], d: [0.5, 0.36] }, foot: 0.64, size: 1, shift: 0.14, low: 0, dark: 0.05, field: 0.56, sky: 60 }, (p) => [hourOf(p), 0, 0, 0]);
 PLATES.one = make("tree", TREE, () => (wide() ? [treeD, fruitD] : [treeM, fruitM]), { m: [1180, 1290], d: [1760, 1100], at: { m: [0.5, 0.55], d: [0.5, 0.5] }, foot: 0.61, size: 1, shift: 0.22, low: 0, dark: 0, field: 0.44, sky: 10, pull: 0.015 }, (p) => [sm((p - 0.34) / 0.44), sm((p + 0.05) / 0.3), 0, 0]);
