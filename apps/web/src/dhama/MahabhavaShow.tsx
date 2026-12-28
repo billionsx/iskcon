@@ -20,7 +20,7 @@ import { FilmViewer, type Frame } from "./FilmViewer";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 import { meter } from "./meter"; import { GlobeCanvas, Loop, Pin, River, WaveCanvas, calm, drawWave, entry, progress, step as at } from "./stage";
 import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName } from "./galleries";
-import { Course } from "./course";
+import { Course, Lineup } from "./course";
 import { Vision, flatDraws, rehearseScenes, type VisionFx, type VisionPart } from "./visions";
 import { english, setLang, t, tr, useLang, inRussian } from "./lang";
 import { warmFlora } from "./flora"; import { warmShades } from "./shade"; import { warmBrushes } from "./brushes";
@@ -767,6 +767,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
           <div className="mds-cue" aria-hidden><Chevron dir="down" /></div>
         </div>
       </section>
+      <Lineup />
       <main className="mds-main" key={lang}>
         {lang === "wait" ? null : out}
         <section className="mds-scene" aria-label="Instagram"><div className="mds-col" style={{ maxWidth: "var(--column)" }}>
