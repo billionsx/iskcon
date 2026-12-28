@@ -104,9 +104,11 @@ export const SHADES: Record<"globe" | "dharma" | "hidden", Shade> = {
   hidden: { key: "crown", frag: CROWN, scale: 1.5, set: (w, h, p) => { const hem = cl(p / 0.3); return { A: [w / 2, h * (w > 760 ? 0.4 : 0.36), Math.min(w * 0.2, h * 0.14), sm((p - 0.24) / 0.46)], B: [cl(hem / 0.4), cl((hem - 0.4) / 0.6), sm((p - 0.66) / 0.14), 0] }; } },
 };
 
-/* ── карты Земли: одна загрузка на страницу; города — огни, нарисованные из списка центров ── */
-let maps: Promise<[ImageBitmap | HTMLImageElement, ImageBitmap | HTMLImageElement, HTMLCanvasElement]> | null = null;
+/* ── карты Земли: одна загрузка на страницу; города — огни, нарисованные из списка центров. Снимок раскрывается в стороне от
+ *  основного потока (createImageBitmap), прокрутка его не ждёт ── */
 const picture = (src: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.decoding = "async"; i.onload = () => i.decode().then(() => ok(i), () => ok(i)); i.onerror = no; i.src = src; });
+const LANDS = ["/media/earth/land.webp", "/media/earth/form.webp"] as const;
+const plain = (src: string): Promise<TexImageSource> => (typeof createImageBitmap === "function" ? fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(src)))).then((x) => createImageBitmap(x, { premultiplyAlpha: "none", colorSpaceConversion: "none" }).catch(() => createImageBitmap(x))).catch(() => picture(src)) : picture(src));
 function cities() {
   const c = document.createElement("canvas"); c.width = 2048; c.height = 1024; const g = c.getContext("2d"); if (!g) return c; g.fillStyle = "rgb(0,0,0)"; g.fillRect(0, 0, 2048, 1024); g.globalCompositeOperation = "lighter";
   const raw = atob(CITIES); const u16 = (k: number) => raw.charCodeAt(k) | (raw.charCodeAt(k + 1) << 8);
@@ -115,43 +117,48 @@ function cities() {
     g.restore(); }
   return c;
 }
-export const earthMaps = () => (maps ??= Promise.all([picture("/media/earth/land.webp"), picture("/media/earth/form.webp"), Promise.resolve(cities())]));
-
-export interface Brush { ready: () => boolean; paint: (w: number, h: number, p: number, t: number, y?: number, room?: number) => void; free: () => void }
-/** Кисть сцены: собирает шейдер на своём холсте. null — видеопроцессор не взялся, рисует прежний холст.
- *  Сборка идёт в стороне (KHR_parallel_shader_compile), и прокрутка её не ждёт. */
-export function brush(c: HTMLCanvasElement, s: Shade, onReady?: () => void, onFail?: () => void): Brush | null {
-  const g = c.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "high-performance" }); if (!g) return null;
-  const make = (type: number, src: string) => { const x = g.createShader(type); if (!x) return null; g.shaderSource(x, src); g.compileShader(x); return x; };
-  const pr = g.createProgram(), v = make(g.VERTEX_SHADER, "#version 300 es\nvoid main() { vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2. - 1., 0., 1.); }"), f = make(g.FRAGMENT_SHADER, HEAD + s.frag); if (!pr || !v || !f) return null;
-  g.attachShader(pr, v); g.attachShader(pr, f); g.linkProgram(pr); const side = g.getExtension("KHR_parallel_shader_compile") as { COMPLETION_STATUS_KHR: number } | null;
-  let built = false, seen = !s.tex, dead = false, told = false; const U = (n: string) => g.getUniformLocation(pr, n); let uS: WebGLUniformLocation | null = null, uK: WebGLUniformLocation | null = null, uP: WebGLUniformLocation | null = null, uT: WebGLUniformLocation | null = null, uA: WebGLUniformLocation | null = null, uB: WebGLUniformLocation | null = null; let all: TexImageSource[] | null = null;
-  const lose = () => g.getExtension("WEBGL_lose_context")?.loseContext();
-  const tell = () => { if (built && seen && !told && !dead) { told = true; onReady?.(); } };
-  const dress = () => {   // карты Земли ложатся в видеопамять, когда готовы и шейдер, и снимки
-    if (!built || !all || seen || dead || g.isContextLost()) return;
-    all.forEach((im, i) => { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, g.createTexture()); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im); g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.REPEAT); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); g.uniform1i(U(["tL", "tF", "tC"][i]), i); });
-    seen = true;
+/** Мастерская видеопроцессора — одна на всю страницу. Слово владельца 28.12.2026: «На макбуке презентация зависает»: раньше
+ *  каждая сцена у экрана заводила свой холст и собирала шейдер посреди листания, и страница ждала до полусекунды. Теперь шейдеры
+ *  собираются один раз, пока открыт первый экран, снимки Земли ложатся в видеопамять по одному, а сцены передают холст друг другу. */
+export interface Studio { canvas: HTMLCanvasElement; want: (s: Shade) => void; ready: (s: Shade) => boolean; dead: () => boolean; on: (f: () => void) => () => void; paint: (s: Shade, w: number, h: number, p: number, t: number, y?: number, room?: number) => void; free: () => void }
+interface Kit { pr: WebGLProgram; f: WebGLShader; built: boolean; tex: boolean; S?: WebGLUniformLocation | null; K?: WebGLUniformLocation | null; P?: WebGLUniformLocation | null; T?: WebGLUniformLocation | null; A?: WebGLUniformLocation | null; B?: WebGLUniformLocation | null }
+let shop: Studio | null | undefined;
+export function studio(): Studio | null {
+  if (shop !== undefined) return shop; const canvas = document.createElement("canvas"); canvas.width = canvas.height = 1; canvas.setAttribute("aria-hidden", "true");
+  const g = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "high-performance" }); if (!g) return (shop = null);
+  const kits = new Map<string, Kit>(), ears = new Set<() => void>(); let gone = false, maps = 0, asked = false, pics: Promise<TexImageSource>[] | null = null, using: Kit | null = null; const side = g.getExtension("KHR_parallel_shader_compile") as { COMPLETION_STATUS_KHR: number } | null;
+  const tell = () => ears.forEach((f) => f()), fail = () => { if (gone) return; gone = true; tell(); };
+  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); fail(); });
+  const make = (type: number, src: string) => { const x = g.createShader(type)!; g.shaderSource(x, src); g.compileShader(x); return x; };
+  const lay = (im: TexImageSource, i: number) => { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, g.createTexture()); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im); g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.REPEAT); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); if (typeof ImageBitmap !== "undefined" && im instanceof ImageBitmap) im.close(); maps++; if (maps === 3) tell(); };
+  const load = () => { if (!pics) { pics = LANDS.map(plain); pics.forEach((x) => { x.catch(() => { /* ответ ждёт earth */ }); }); } return pics; };
+  const earth = async () => {   // только когда шейдер уже собран: иначе загрузка снимка стоит в очереди за ним, а вместе с ней и страница
+    if (asked) return; asked = true; const rest = () => new Promise((ok) => { setTimeout(ok, 90); }); try { for (const [i, x] of load().entries()) { const im = await x; await rest(); if (gone) return; lay(im, i); } await rest(); const c = cities(); await rest(); if (!gone) lay(c, 2); } catch { fail(); }
   };
-  const wait = () => {
-    if (dead) return; if (side && !g.getProgramParameter(pr, side.COMPLETION_STATUS_KHR)) { setTimeout(wait, 24); return; }
-    if (!g.getProgramParameter(pr, g.LINK_STATUS)) { if (!g.isContextLost()) console.warn("shade", s.key, g.getShaderInfoLog(f)); dead = true; lose(); onFail?.(); return; }
-    g.useProgram(pr); uS = U("S"); uK = U("K"); uP = U("P"); uT = U("T"); uA = U("A"); uB = U("B"); built = true; dress(); tell();
+  const want = (s: Shade) => {
+    if (gone) return; if (s.tex) load(); if (kits.has(s.key)) return;
+    const pr = g.createProgram(), v = make(g.VERTEX_SHADER, "#version 300 es\nvoid main() { vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2. - 1., 0., 1.); }"), f = make(g.FRAGMENT_SHADER, HEAD + s.frag); if (!pr) { fail(); return; } g.attachShader(pr, v); g.attachShader(pr, f); g.linkProgram(pr); g.flush(); const kit: Kit = { pr, f, built: false, tex: !!s.tex }; kits.set(s.key, kit);
+    const wait = () => {   // первый вопрос видеопроцессору — не сразу: любой ответ страница ждёт стоя
+      if (gone) return; if (side && !g.getProgramParameter(pr, side.COMPLETION_STATUS_KHR)) { setTimeout(wait, 120); return; }
+      if (!g.getProgramParameter(pr, g.LINK_STATUS)) { if (!g.isContextLost()) console.warn("shade", s.key, g.getShaderInfoLog(f)); fail(); return; }
+      const U = (n: string) => g.getUniformLocation(pr, n); Object.assign(kit, { S: U("S"), K: U("K"), P: U("P"), T: U("T"), A: U("A"), B: U("B") }); g.useProgram(pr); using = kit; if (s.tex) ["tL", "tF", "tC"].forEach((n, i) => g.uniform1i(U(n), i)); g.viewport(0, 0, canvas.width, canvas.height); g.drawArrays(g.TRIANGLES, 0, 3); kit.built = true; if (s.tex) void earth(); tell();   // один кадр в точку: первый настоящий уже ничего не собирает
+    };
+    setTimeout(wait, 900);
   };
-  if (s.tex) earthMaps().then((x) => { all = x; dress(); tell(); }).catch(() => { if (!dead) { dead = true; onFail?.(); } });
-  setTimeout(wait, 0);
-  return {
-    ready: () => built && seen && !dead,
-    paint: (w, h, p, t, y, room) => { if (!built || !seen || dead || g.isContextLost()) return; const m = s.set(w, h, p, t, y, room); g.viewport(0, 0, c.width, c.height); g.uniform2f(uS, w, h); g.uniform1f(uK, c.height / h); g.uniform1f(uP, p); g.uniform1f(uT, t % 900); g.uniform4fv(uA, m.A.concat([0, 0, 0, 0]).slice(0, 4)); g.uniform4fv(uB, (m.B ?? []).concat([0, 0, 0, 0]).slice(0, 4)); g.drawArrays(g.TRIANGLES, 0, 3); },
-    free: () => { dead = true; lose(); },
-  };
+  return (shop = {
+    canvas, want, dead: () => gone, ready: (s) => { const k = kits.get(s.key); return !gone && !!k?.built && (!k.tex || maps === 3); }, on: (f) => { ears.add(f); return () => { ears.delete(f); }; },
+    paint: (s, w, h, p, t, y, room) => { const k = kits.get(s.key); if (!k?.built || gone) return; const m = s.set(w, h, p, t, y, room); if (using !== k) { g.useProgram(k.pr); using = k; } g.viewport(0, 0, canvas.width, canvas.height); g.uniform2f(k.S!, w, h); g.uniform1f(k.K!, canvas.height / h); g.uniform1f(k.P!, p); g.uniform1f(k.T!, t % 900); g.uniform4fv(k.A!, m.A.concat([0, 0, 0, 0]).slice(0, 4)); g.uniform4fv(k.B!, (m.B ?? []).concat([0, 0, 0, 0]).slice(0, 4)); g.drawArrays(g.TRIANGLES, 0, 3); },
+    free: () => { gone = true; ears.clear(); canvas.remove(); g.getExtension("WEBGL_lose_context")?.loseContext(); shop = undefined; },
+  });
 }
+/** Собрать всё заранее, пока человек смотрит на первый экран. */
+export const warmShades = (all: boolean) => { const s = studio(); if (!s) return; s.want(SHADES.hidden); setTimeout(() => { if (all) s.want(SHADES.globe); }, 700); };
 
 /** Земля для путешествия души: готовый диск из тех же снимков, посчитанный один раз. */
 const globes = new Map<number, HTMLCanvasElement>(); let asked = false;
 export function globe(lon: number, lat: number): HTMLCanvasElement | null {
   const key = Math.round(lon * 10); const have = globes.get(key); if (have) return have; if (asked) return null; asked = true;
-  earthMaps().then(([land]) => {
+  picture(LANDS[0]).then((land) => {
     const W = 1024, H = 512, src = document.createElement("canvas"); src.width = W; src.height = H; const q = src.getContext("2d", { willReadFrequently: true }); if (!q) return; q.drawImage(land, 0, 0, W, H); const d = q.getImageData(0, 0, W, H).data;
     const N = 560, out = document.createElement("canvas"); out.width = out.height = N; const g = out.getContext("2d"); if (!g) return; const im = g.createImageData(N, N), o = im.data; const c0 = Math.cos(lon * DEG), s0 = Math.sin(lon * DEG), c1 = Math.cos(lat * DEG), s1 = Math.sin(lat * DEG), M = N / 2, R = M - 1;
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {

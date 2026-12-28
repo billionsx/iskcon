@@ -64,10 +64,10 @@ let reloadsBlocked = false;
 let reloadWaits = false;
 function safeReload(): void {
   if (reloadsBlocked) return;
-  // Человек листает презентацию: новая версия не должна выбрасывать его в начало посреди сцены.
+  // Человек листает презентацию: новая версия не должна ни выбрасывать его в начало, ни собирать страницу заново при открытии.
   // Перезагрузка ждёт, пока он уйдёт со вкладки.
   const show = document.querySelector<HTMLElement>(".mds");
-  if (show && show.scrollTop > 40 && document.visibilityState === "visible") {
+  if (show && document.visibilityState === "visible") {
     if (reloadWaits) return;
     reloadWaits = true;
     const later = () => { if (document.visibilityState !== "hidden") return; document.removeEventListener("visibilitychange", later); reloadWaits = false; safeReload(); };

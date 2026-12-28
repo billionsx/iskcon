@@ -15,6 +15,7 @@ const srv = http.createServer(async (q, r) => {
   if (/\.(mp4|mov|m4v)$/.test(u)) { r.statusCode = 404; return r.end(); }
   try { const a = await fetch(live + q.url); r.statusCode = a.status; r.setHeader("content-type", a.headers.get("content-type") || ""); r.end(Buffer.from(await a.arrayBuffer())); } catch { r.statusCode = 502; r.end(); }
 }).listen(8098);
+if (process.env.SERVE) { console.log("страница готова"); await new Promise(() => {}); }   // только раздать страницу: её меряет mac_probe.mjs
 const SAFARI = process.env.ENGINE === "webkit"; const b = SAFARI ? await webkit.launch() : await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });   // webkit — движок Safari: снимок владельца с Мака 28.12.2026
 const c = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, isMobile: W < 760, hasTouch: W < 760 }); let p, LAST = "", down = false, again = 0;
 // движок Safari на Linux иногда роняет страницу посреди долгого показа: открываем её заново и повторяем ту же сцену

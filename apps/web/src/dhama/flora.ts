@@ -8,44 +8,36 @@
  */
 import sheet from "./flora.webp";
 
-const AT = { lotus_pink: [0, 0, 560], lotus_blue: [564, 0, 560], lotus_gold: [1128, 0, 560], petal: [0, 564, 360], wood: [364, 564, 320], isle: [688, 564, 320], leaf0: [1012, 564, 300], leaf1: [1316, 564, 300], leaf2: [0, 928, 300], flower: [304, 928, 300], fruit: [608, 928, 260], young: [872, 928, 240], dry: [1116, 928, 240], bud: [1360, 928, 240] } as const;
+/** Где лежит каждый рисунок и его уменьшенные копии: левый край, верх, сторона (tools/dhama/flora_mips.py). */
+const AT = { lotus_pink: [[0, 0, 560], [0, 1232, 280], [308, 1516, 140], [79, 1670, 70], [867, 1670, 35], [1288, 1670, 18]], lotus_blue: [[564, 0, 560], [284, 1232, 280], [452, 1516, 140], [153, 1670, 70], [906, 1670, 35], [1310, 1670, 18]], lotus_gold: [[1128, 0, 560], [568, 1232, 280], [596, 1516, 140], [227, 1670, 70], [945, 1670, 35], [1332, 1670, 18]], petal: [[0, 564, 360], [852, 1232, 180], [1246, 1516, 90], [562, 1670, 45], [1122, 1670, 22]], wood: [[364, 564, 320], [1036, 1232, 160], [1340, 1516, 80], [611, 1670, 40], [1148, 1670, 20]], isle: [[688, 564, 320], [1200, 1232, 160], [1424, 1516, 80], [655, 1670, 40], [1172, 1670, 20]], leaf0: [[1012, 564, 300], [1364, 1232, 150], [1508, 1516, 75], [699, 1670, 38], [1196, 1670, 19]], leaf1: [[1316, 564, 300], [1518, 1232, 150], [1587, 1516, 75], [741, 1670, 38], [1219, 1670, 19]], leaf2: [[0, 928, 300], [0, 1516, 150], [1666, 1516, 75], [783, 1670, 38], [1242, 1670, 19]], flower: [[304, 928, 300], [154, 1516, 150], [0, 1670, 75], [825, 1670, 38], [1265, 1670, 19]], fruit: [[608, 928, 260], [740, 1516, 130], [301, 1670, 65], [984, 1670, 32]], young: [[872, 928, 240], [874, 1516, 120], [370, 1670, 60], [1020, 1670, 30]], dry: [[1116, 928, 240], [998, 1516, 120], [434, 1670, 60], [1054, 1670, 30]], bud: [[1360, 928, 240], [1122, 1516, 120], [498, 1670, 60], [1088, 1670, 30]] } as const;
 export type Plant = keyof typeof AT;
 export const LEAVES: Plant[] = ["leaf0", "leaf1", "leaf2"];
 type G = CanvasRenderingContext2D;
 
-let cuts: Map<Plant, HTMLCanvasElement[]> | null = null, asked = false;
-/** Файл просится один раз, заранее; когда готов, сцены в покое перерисуют себя по событию «mds-flora». */
+let sheetIm: HTMLImageElement | null = null, asked = false;
+/** Файл просится один раз, заранее, и раскрывается в стороне от прокрутки; когда готов, сцены в покое перерисуют себя по
+ *  событию «mds-flora». Копии уже лежат в файле: браузер ничего не режет и не считает. */
 export function warmFlora() {
   if (asked || typeof Image === "undefined") return; asked = true;
-  const im = new Image(); im.decoding = "async";
-  im.onload = () => {
-    const made = new Map<Plant, HTMLCanvasElement[]>();
-    for (const k of Object.keys(AT) as Plant[]) {
-      const [x, y, n] = AT[k]; const row: HTMLCanvasElement[] = []; let from: CanvasImageSource = im, sx = x, sy = y, sn: number = n;
-      for (let s: number = n; s >= 18; s = Math.round(s / 2)) { const c = document.createElement("canvas"); c.width = c.height = s; const g = c.getContext("2d"); if (!g) return; g.imageSmoothingQuality = "high"; g.drawImage(from, sx, sy, sn, sn, 0, 0, s, s); row.push(c); from = c; sx = sy = 0; sn = s; }
-      made.set(k, row);
-    }
-    cuts = made; window.dispatchEvent(new Event("mds-flora"));
-  };
-  im.onerror = () => { asked = false; };
-  im.src = sheet;
+  const im = new Image(); im.decoding = "async"; const done = () => { sheetIm = im; window.dispatchEvent(new Event("mds-flora")); };
+  im.onload = () => { im.decode().then(done, done); }; im.onerror = () => { asked = false; }; im.src = sheet;
 }
 /** Рисунок нужного размера: ближайшая копия не меньше того, что видно на экране. */
 function cut(k: Plant, px: number) {
-  if (!cuts) { warmFlora(); return null; }
-  const row = cuts.get(k)!; let i = 0; while (i + 1 < row.length && row[i + 1].width >= px * 1.7) i++; return row[i];
+  if (!sheetIm) { warmFlora(); return null; }
+  const row = AT[k]; let i = 0; while (i + 1 < row.length && row[i + 1][2] >= px * 1.7) i++; return row[i];
 }
 /** Цветок, плод или крона: середина в точке, размер — поперечник. */
 export function plant(g: G, k: Plant, x: number, y: number, size: number, a = 1, turn = 0, flat = 1) {
   if (a <= 0.01 || size < 0.6) return; const c = cut(k, size); if (!c) return;
   g.globalAlpha = a > 1 ? 1 : a;
-  if (!turn && flat === 1) { g.drawImage(c, x - size / 2, y - size / 2, size, size); return; }
-  g.save(); g.translate(x, y); if (flat !== 1) g.scale(1, flat); if (turn) g.rotate(turn); g.drawImage(c, -size / 2, -size / 2, size, size); g.restore();
+  if (!turn && flat === 1) { g.drawImage(sheetIm!, c[0], c[1], c[2], c[2], x - size / 2, y - size / 2, size, size); return; }
+  g.save(); g.translate(x, y); if (flat !== 1) g.scale(1, flat); if (turn) g.rotate(turn); g.drawImage(sheetIm!, c[0], c[1], c[2], c[2], -size / 2, -size / 2, size, size); g.restore();
 }
 /** Лист, бутон или лепесток: растёт из точки в сторону угла; open — насколько он развёрнут. */
 export function sprig(g: G, k: Plant, x: number, y: number, len: number, angle: number, a = 1, open = 1) {
   if (a <= 0.01 || len < 0.6) return; const c = cut(k, len); if (!c) return;
-  g.globalAlpha = a > 1 ? 1 : a; g.save(); g.translate(x, y); g.rotate(angle); if (open !== 1) g.scale(1, open); g.drawImage(c, -len * 0.04, -len / 2, len, len); g.restore();
+  g.globalAlpha = a > 1 ? 1 : a; g.save(); g.translate(x, y); g.rotate(angle); if (open !== 1) g.scale(1, open); g.drawImage(sheetIm!, c[0], c[1], c[2], c[2], -len * 0.04, -len / 2, len, len); g.restore();
 }
 /** Побег: плавно сужается к округлому кончику; тень, тело и мягкий блик ложатся одной формой, без стыков. */
 export function shoot(g: G, pts: number[], wide: (i: number, n: number) => number, tone: [string, string, string], a = 1) {

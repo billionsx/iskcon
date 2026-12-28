@@ -1908,7 +1908,7 @@ const RESERVED: readonly string[] = [
   const overlayTabBar = !donate && (!!openBook || !!openBhajan || !!openCatalog || !!openCollection || !!openEntity || !!openContent);
   return (
     <AuthProvider>
-    <PlayerProvider>
+    <PlayerProvider quiet={openCover}>
     {/* ЗКН-Н084 — оболочка приколота к динамическому вьюпорту (100dvh), body/#root не скроллят.
         ЗКН-Н085 — в ландшафте телефона приложение предъявляется спроектированным центрированным
         «листом», а не ломается. Вся вёрстка оболочки — в globals.css (.app-viewport / .app-shell). */}
@@ -2116,11 +2116,11 @@ const RESERVED: readonly string[] = [
         {overlayTabBar && <TabBar active={tab} onChange={(k) => navigate("/" + k)} scrollRef={overlayScrollRef} />}
         {donate && <DonateModal onClose={closeDonate} />}
         {showOnboarding && <Onboarding navigate={navigate} onClose={() => setShowOnboarding(false)} />}
-        <MiniPlayer tabBarVisible={tabBarVisible || overlayTabBar} />
-        <NowPlaying
+        {!openCover && <MiniPlayer tabBarVisible={tabBarVisible || overlayTabBar} />}
+        {!openCover && <NowPlaying
           onOpenPath={(path) => navigate(path)}
           onOpenBhajan={(slug) => navigate("/bhajans/" + slug)}
-          onDonate={openDonate} />
+          onDonate={openDonate} />}
         {appToast && (
           <div role="status" aria-live="polite" style={{ position: "fixed", left: "50%", bottom: "calc(94px + env(safe-area-inset-bottom,0px))", transform: "translateX(-50%)", zIndex: 4000, maxWidth: 360, padding: "11px 18px", borderRadius: 999, background: "color-mix(in srgb, var(--color-label) 92%, transparent)", color: "var(--color-bg)", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: 600, lineHeight: 1.35, boxShadow: "var(--shadow-card)", pointerEvents: "none", textAlign: "center" }}>
             {appToast}

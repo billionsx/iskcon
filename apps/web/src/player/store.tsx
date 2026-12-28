@@ -254,7 +254,11 @@ function absUrl(u: string): string {
   catch { return u; }
 }
 
-export function PlayerProvider({ children }: { children: ReactNode }) {
+/** Адреса презентации Махабхава Дхамы. Слово владельца 28.12.2026: «Почему сразу всплывает плеер на презентации? Пока не показываем его». */
+const onCover = () => typeof location !== "undefined" && /^\/(?:en|mahabhava)?\/?$/.test(location.pathname);
+
+/** quiet — открыта презентация: последняя запись не вспоминается и не грузится, пока человек не перейдёт в само приложение. */
+export function PlayerProvider({ children, quiet = false }: { children: ReactNode; quiet?: boolean }) {
   const [manifest, setManifest] = useState<Manifest | null>(null);
   const [bookId, setBookId] = useState("bg");
   const [source, setSource] = useState<Source>("book");
@@ -386,7 +390,21 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       if (ch) playChapter(bk, ch, "plain", lila); else playBook({ book: bk, mode: "plain" });
       return () => eng.destroy();
     }
-    // восстановить последнюю позицию (пауза) — мини-плеер появится сразу
+    if (onCover()) recallRef.current = true; else recall();
+    return () => eng.destroy();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // презентация открыта — звук приложения молчит; ушли с неё — последняя запись возвращается на место
+  const recallRef = useRef(false), quietRef = useRef(false);
+  useEffect(() => {
+    if (quiet) { quietRef.current = true; engineRef.current?.pause(); return; }
+    if (quietRef.current && recallRef.current) { recallRef.current = false; recall(); }
+    quietRef.current = false;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [quiet]);
+
+  /** Восстановить последнюю позицию (пауза) — мини-плеер появится сразу. */
+  function recall() {
     try {
       const raw = localStorage.getItem(PERSIST_KEY) ?? localStorage.getItem("iol.player.bg.v1");
       if (raw) {
@@ -436,9 +454,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
       timeRef.current = sv.positionSec; setCurrentTime(sv.positionSec);
     });
 
-    return () => eng.destroy();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }
 
   /* Ц12·остаток: какие очереди приходят СТРАНИЦАМИ. Только большие ленты катхи —
    * «всё», голос, найденное. Цикл (`a:`) целый: ≤50 дорожек. */

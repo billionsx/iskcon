@@ -21,7 +21,7 @@ import { GlobeCanvas, Loop, Menu, Pin, River, WaveCanvas, calm, entry, progress,
 import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName } from "./galleries";
 import { Vision, type VisionFx, type VisionPart } from "./visions";
 import { english, setLang, t, tr, useLang } from "./lang";
-import { warmFlora } from "./flora";
+import { warmFlora } from "./flora"; import { warmShades } from "./shade";
 import { BhaktiPath } from "./path";
 
 interface Block { kind: string; text: string | null; image: string | null }
@@ -565,8 +565,9 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
   useEffect(() => () => { document.documentElement.lang = "ru"; }, []);
 
   useEffect(() => {
-    const flora = window.setTimeout(warmFlora, 2500);   // листва приходит заранее, но не раньше первого экрана
+    const flora = window.setTimeout(warmFlora, 900);   // листва приходит заранее, но не раньше первого экрана
     const el = root.current; if (!el) return;
+    const glass = window.setTimeout(() => warmShades(el.clientWidth > 1100), 1500);
     el.classList.toggle("mds-calm", calm());   // «уменьшение движения»: сцены не закрепляются, шаги стоят подряд
     // появления
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: el, threshold: 0, rootMargin: "0px 0px 30% 0px" }   /* порог 0: высокая сцена (гости) никогда не наберёт долю видимости */);
@@ -577,6 +578,13 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     // снимки просятся за два экрана: к ним подходят, когда они уже на месте
     const early = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; (e.target as HTMLImageElement).loading = "eager"; early.unobserve(e.target); }), { root: el, rootMargin: "200% 60%" });
     el.querySelectorAll("img[loading=lazy]").forEach((n) => early.observe(n));
+    // в работе только то, что рядом с экраном. Страница длинная, под две сотни экранов; браузер держал её всю и на каждом кадре
+    // заново перебирал слои. Блок, ушедший дальше двух экранов, сохраняет свою высоту, а его содержимое браузер не трогает.
+    const kids = [...(el.querySelector(".mds-main")?.children ?? [])].filter((n): n is HTMLElement => n instanceof HTMLElement), able = "contentVisibility" in document.documentElement.style; let wide = el.clientWidth, again = 0;
+    const show = (n: HTMLElement) => { n.style.removeProperty("content-visibility"); n.style.removeProperty("height"); };
+    const calmly = new IntersectionObserver((es) => { const off = es.filter((e) => !e.isIntersecting && (e.target as HTMLElement).style.contentVisibility !== "auto").map((e) => [e.target as HTMLElement, e.target.getBoundingClientRect().height] as const).filter((x) => x[1] > 0); es.forEach((e) => { if (e.isIntersecting) show(e.target as HTMLElement); }); off.forEach(([n, h]) => { n.style.height = `${h}px`; n.style.setProperty("content-visibility", "auto"); }); }, { root: el, rootMargin: "230% 0px" });
+    const settle = window.setTimeout(() => { if (able) kids.forEach((n) => calmly.observe(n)); }, 700);
+    const turned = () => { if (el.clientWidth === wide) return; wide = el.clientWidth; calmly.disconnect(); kids.forEach(show); clearTimeout(again); again = window.setTimeout(() => { if (able) kids.forEach((n) => calmly.observe(n)); }, 600); }; window.addEventListener("resize", turned);
     // прокрутка → --p. Ход пишется только сценам у экрана и никогда — корню страницы: свойство на корне заставляло
     // телефон пересчитывать стили всех узлов на каждом кадре, отсюда и рывки. Сначала все замеры, потом все записи.
     let raf = 0; let lastTop = el.scrollTop, lastAt = performance.now(), rest = 0;
@@ -611,7 +619,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     function onScroll() { if (!raf) raf = requestAnimationFrame(paint); }
     el.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", onScroll);
     paint();
-    return () => { clearTimeout(flora); clearTimeout(rest); io.disconnect(); late.disconnect(); early.disconnect(); watch.disconnect(); grow.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+    return () => { clearTimeout(flora); clearTimeout(glass); clearTimeout(settle); clearTimeout(again); calmly.disconnect(); kids.forEach(show); window.removeEventListener("resize", turned); clearTimeout(rest); io.disconnect(); late.disconnect(); early.disconnect(); watch.disconnect(); grow.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
   }, [scenes]);
 
   let afterChapter = false; let numsShown = scenes.some((s) => s.t === "nums");
