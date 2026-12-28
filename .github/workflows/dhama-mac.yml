@@ -5,12 +5,14 @@ on:
     inputs:
       url: { description: "Адрес", default: "https://mahabhava.com/" }
       os: { description: "macos-15 или macos-15-intel", default: "macos-15" }
+      sample: { description: "1 — снимать стеки", default: "" }
       runs: { description: "движок режим ширина высота плотность часть частей", default: '["webkit scroll 1440 780 2 0 3","webkit scroll 1440 780 2 1 3","webkit scroll 1440 780 2 2 3","webkit hold 1440 780 2 0 2","webkit hold 1440 780 2 1 2"]' }
 jobs:
   probe:
     runs-on: ${{ inputs.os }}
     timeout-minutes: 14
     strategy: { fail-fast: false, matrix: { run: "${{ fromJSON(inputs.runs) }}" } }
+    env: { SAMPLE: "${{ inputs.sample }}" }
     steps:
       - uses: actions/checkout@v4
       - run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.57.0 >/dev/null 2>&1 && npx playwright install $(echo "${{ matrix.run }}" | cut -d' ' -f1) >/dev/null 2>&1 && cp "$GITHUB_WORKSPACE/tools/dhama/mac_probe.mjs" . && sysctl -n machdep.cpu.brand_string && node mac_probe.mjs ${{ inputs.url }} ${{ matrix.run }}
