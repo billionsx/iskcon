@@ -59,7 +59,7 @@ const TIP = [0, 0, 0.03, 0.24, 0.56, 1.05, 1.8, 2.75, 3.45, 3.95, 4.12, 4.28, 4.
 /** Телефон и iPad: земля стоит на месте, и лиана видна вся, от семени до верхушки. Высота верхушки над землёй в долях экрана. */
 const GROW = [0, 0, 0.035, 0.12, 0.22, 0.31, 0.38, 0.43, 0.465, 0.48, 0.486, 0.492, 0.498, 0.503, 0.508, 0.512, 0.514, 0.516];
 const lift = (q: number) => { const i = Math.min(GROW.length - 2, Math.floor(q)); return GROW[i] + (GROW[i + 1] - GROW[i]) * smooth(q - i); };
-const EARTH = 0.6;   // высота земли на телефоне и iPad, в долях экрана; ниже — слова
+const EARTH = 0.585;   // высота земли на телефоне и iPad, в долях экрана; ниже — слова
 const reach = (q: number) => { const i = Math.min(TIP.length - 2, Math.floor(q)); return TIP[i] + (TIP[i + 1] - TIP[i]) * clamp(q - i); };
 interface Leaf { y: number; side: number; size: number; tilt: number; tone: number; twin: number }
 let foliage: Leaf[] | null = null;
@@ -108,7 +108,7 @@ export const drawPath: Draw = (g, w, h, p, t) => {
   if (weed > 0.01) {
     const rnd = seeded(9);
     for (let i = 0; i < 9; i++) {
-      const side = i % 2 ? 1 : -1; const x0 = ox + side * u * (0.045 + 0.021 * i + rnd() * 0.015); const len = u * (0.09 + rnd() * 0.1) * smooth((q - 1.9 - i * 0.04) / 0.9); const lean = side * (0.15 + rnd() * 0.45) + fall * side * 1.2 + Math.sin(t * 0.7 + i * 1.9) * 0.03; const y0 = Y(0) + u * 0.012 + fall * u * 0.03; if (len < 3) continue;
+      const side = i % 2 ? 1 : -1; const x0 = ox + side * u * (0.045 + 0.021 * i + rnd() * 0.015); const len = u * (0.09 + rnd() * 0.1) * smooth((q - 1.9 - i * 0.04) / 0.9); const lean = side * (0.15 + rnd() * 0.45) + fall * side * 1.2 + Math.sin(t * 0.7 + i * 1.9) * 0.03; const y0 = Y(0) + u * 0.012 + fall * u * (wide ? 0.03 : 0.004); if (len < 3) continue;
       const pts: number[] = []; for (let j = 0; j <= 12; j++) { const k = j / 12; const an = lean * k * 1.5; pts.push(x0 + Math.sin(an) * len * k, y0 - Math.cos(an) * len * k); }
       shoot(g, pts, (j, n) => u * 0.0056 * (1 - 0.72 * (j / n)) * smooth((j + 0.8) / 4), ["rgb(52,44,30)", "rgb(98,86,58)", "rgb(146,132,94)"], weed);
       for (let j = 3; j <= 12; j += 3) { const sd = (j / 3) % 2 ? 1 : -1; const an = lean * (j / 12) * 1.5 - Math.PI / 2 + (j === 12 ? 0 : sd * (0.85 + 0.5 * fall)); sprig(g, "dry", pts[j * 2], pts[j * 2 + 1], len * (0.42 - j * 0.014), an + Math.sin(t * 0.9 + i + j) * 0.05, weed, 0.9 - 0.35 * fall); }
