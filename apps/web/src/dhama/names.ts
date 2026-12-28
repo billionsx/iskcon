@@ -30,8 +30,11 @@ const LETTERS: Record<string, [number, (c: Pen) => void]> = {
 };
 for (const [a, b] of [["X", "Х"], ["H", "Н"], ["A", "А"], ["E", "Е"], ["K", "К"]]) LETTERS[a] = LETTERS[b];
 const GAP = 0.32, BOX = [9.6, 2], REACH = 0.44, DOT = 170;
-const wide = (s: string) => [...s].reduce((n, x) => n + LETTERS[x][0], 0) + GAP * (s.length - 1);
-const line = (s: string) => { const all = new Path2D(); let x = -wide(s) / 2; for (const a of s) { const p = new Path2D(); LETTERS[a][1](p); all.addPath(p, new DOMMatrix([1, 0, 0, 1, x, -0.5])); x += LETTERS[a][0] + GAP; } return all; };
+/** Просветы между буквами на глаз ровные: у открытых пар они меньше. */
+const KERN: Record<string, number> = { "ХА": -0.08, "АР": 0.02, "ГА": -0.17, "АУ": -0.15, "УР": -0.02, "РА": -0.09, "НГ": 0.05, "ИШ": 0.04, "ШН": 0.04, "HA": -0.03, "AR": -0.03, "KR": -0.04, "AU": -0.06, "RA": -0.05, "GA": -0.06, "HN": 0.03, "NA": -0.03, "NG": -0.02 };
+const step = (s: string[], i: number) => LETTERS[s[i]][0] + (i < s.length - 1 ? GAP + (KERN[s[i] + s[i + 1]] ?? 0) : 0);
+const wide = (s: string) => [...s].reduce((n, _, i, all) => n + step(all, i), 0);
+const line = (s: string) => { const all = new Path2D(), chars = [...s]; let x = -wide(s) / 2; chars.forEach((a, i) => { const p = new Path2D(); LETTERS[a][1](p); all.addPath(p, new DOMMatrix([1, 0, 0, 1, x, -0.5])); x += step(chars, i); }); return all; };
 const WORDS = { ru: ["ХАРЕ", "КРИШНА", "ГАУРАНГА"], en: ["HARE", "KRISHNA", "GAURANGA"] };
 type Tongue = keyof typeof WORDS;
 
@@ -54,38 +57,31 @@ const sheet = (l: Tongue) => {
 /* A: середина, строка первого имени, строка второго, строка последнего. B: собралось, сошлось, встала ГАУРАНГА, круг. D: ширина слова на экране, буква первых двух имён, буква последнего, где кончается рисунок */
 const NAMES = `
 uniform vec4 D;
-const vec3 GOLD = vec3(1., .66, .24), BLUE = vec3(.16, .42, 1.);
-float away(vec2 q, vec2 c, float u, int ch) { vec2 v = (q - c) / u / vec2(${BOX[0].toFixed(1)}, ${BOX[1].toFixed(1)}) + .5; if (v.x < 0. || v.x > 1. || v.y < 0. || v.y > 1.) return 1.; vec3 m = texture(tX, v).rgb; return (1. - (ch == 0 ? m.r : ch == 1 ? m.g : m.b)) * ${REACH.toFixed(2)}; }
-float wave(vec2 q, vec2 c, float len, float speed) { float r = length(q - c); return pow(.5 + .5 * cos(TAU * (r / len - T * speed)), 10.); }
+const vec3 GOLD = vec3(1., .60, .20), BLUE = vec3(.12, .38, 1.), PALE = vec3(1., .93, .82);
+const int N = 30;
+float away(vec2 q, vec2 c, float u, int ch) { vec2 v = (q - c) / u / vec2(${BOX[0].toFixed(1)}, ${BOX[1].toFixed(1)}) + .5; if (v.x < 0. || v.x > 1. || v.y < 0. || v.y > 1.) return ${REACH.toFixed(2)}; vec3 m = texture(tX, v).rgb; return (1. - (ch == 0 ? m.r : ch == 1 ? m.g : m.b)) * ${REACH.toFixed(2)}; }
+// струна из тонких нитей. Звуча, она раскрывается в середине на всю высоту букв, и нити загораются там, где проходит имя: x — сами нити, y — имя в них, z — мягкий свет
+vec3 cord(vec2 q, vec2 c, float u, int ch, float open, float halfw, float amp, float seed) {
+  float U = D.x, x = (q.x - c.x) / U, side = max(abs(q.x - c.x) - halfw, 0.) / U, fan = open * exp(-side * side * 90.), tall = u * 1.42 * fan, env = mix(exp(-x * x * 5.), .045 + .955 * (1. - exp(-side * side * 200.)), open) * exp(-side * 1.6);
+  float a = amp * env, lean = 1. - .85 * open; if (abs(q.y - c.y) > a * 1.5 + tall * .5 + 60.) return vec3(0.);
+  float a1 = x * 11. - T * 1.5 + seed, a2 = x * 23. + T * 1.1 + seed * 2., mid = a * (1. - .42 * lean) * (sin(a1 + 1.0) + .38 * sin(a2 + 1.6)), d = away(vec2(q.x, c.y + (q.y - c.y - mid) / max(fan, .04)), c, u, ch) * u, ink = smoothstep(u * .088, u * .050, d) * smoothstep(.45, .95, open);
+  vec2 r1 = vec2(sin(a1), cos(a1)), r2 = vec2(sin(a2), cos(a2)), t1 = vec2(sin(2. / float(N - 1)), cos(2. / float(N - 1))), t2 = vec2(sin(3.2 / float(N - 1)), cos(3.2 / float(N - 1))); float sum = 0., name = 0., glow = 0., thin = mix(.27, .52, ink);
+  for (int i = 0; i < N; i++) {
+    float t = float(i) / float(N - 1), k = a * (1. - .85 * t * lean), h = k * (r1.x + .38 * r2.x) + (t - .5) * tall, s = k * (r1.y * 11. + 8.7 * r2.y) / U, dy = (q.y - c.y - h) / sqrt(1. + s * s), hit = exp(-dy * dy / thin), rim = mix(1. - .72 * t, .5 * (1. - pow(abs(t * 2. - 1.), 3.)), open);
+    sum += hit * rim; name += hit; glow += exp(-abs(dy) / 6.) * .007 * rim; r1 = vec2(r1.x * t1.y + r1.y * t1.x, r1.y * t1.y - r1.x * t1.x); r2 = vec2(r2.x * t2.y + r2.y * t2.x, r2.y * t2.y - r2.x * t2.x);
+  }
+  return vec3(sum * mix(1., .42, open * exp(-side * 30.)) * (1. - ink), ink * (.16 + name * 1.05), glow + max(exp(-d / u * 7.) - .046, 0.) * .20 * smoothstep(.45, 1., open));
+}
 void main() {
-  vec2 q = at(); float U = D.x, u1 = U * D.y, u2 = U * D.z, form = B.x, meet = B.y, born = B.z; vec2 a = vec2(A.x, mix(A.y, A.w, meet * .8)), b = vec2(A.x, mix(A.z, A.w, meet * .8)), f = vec2(A.x, A.w);
-  float loose = max(1. - form, sm(meet * 1.25)), there = 1. - sm((meet - .55) / .4), sand = 1. - born, here = sm(born * 2.2);
-  float g = 1.75; vec2 id = floor(q / g), h = vec2(h1(id + 3.1), h1(id + 71.7)), dot0 = (id + .5 + (h - .5) * .6) * g; float r = h1(id + 19.3), tw = .55 + .45 * sin(T * (1.5 + r * 4.) + r * 60.), spot = exp(-dot(q - dot0, q - dot0) * 1.5);
-  vec2 drift = (vec2(vn(dot0 * .018 + vec2(T * .25, 0.)), vn(dot0 * .018 + vec2(9., -T * .22))) - .5), burst = h - .5;
-  vec2 hum = vec2(0., sin(q.x * .045 - T * 5.2) * .9);   // имя звучит: линия едва заметно дрожит, как струна
-  vec2 p1 = dot0 + hum + drift * loose * U * .42 + burst * loose * loose * U * .3, p2 = dot0 + hum + drift * sand * U * .42 + burst * sand * sand * U * .26;
-  float da = away(p1, a, u1, 0), db = away(p1, b, u1, 1), df = away(p2, f, u2, 2), ga = away(q + hum, a, u1, 0), gb = away(q + hum, b, u1, 1), gf = away(q + hum, f, u2, 2);
-  vec3 c = vec3(0.), cool = mix(BLUE, GOLD, sm(meet * 1.5 - .3));
-  // круги звука: от каждого имени свои, и там, где они встречаются, видна их сетка
-  float low = mix(sm((q.y - (A.y + A.z) * .5) / (U * .14) + .5), 0., sm(meet * 1.4)); vec2 ca = mix(a, f, born), cb = mix(b, f, born); float len = U * .047;
-  float ra = length(q - ca) / U, rb = length(q - cb) / U; float wa = wave(q, ca, len, .42) + .55 * (wave(q, ca - vec2(U * .62, 0.), len * 1.25, .3) + wave(q, ca + vec2(U * .62, 0.), len * 1.25, .3)), wb = wave(q, cb, len, .38) + .55 * (wave(q, cb - vec2(U * .62, 0.), len * 1.25, .28) + wave(q, cb + vec2(U * .62, 0.), len * 1.25, .28));
-  float quiet = 1. - .82 * max(exp(-min(ga, gb) * 6.) * (1. - loose), exp(-gf * 6.) * born); float ea = exp(-ra * 1.9) * quiet, eb = exp(-rb * 1.9) * quiet, rise = .35 + .65 * form;
-  c += (GOLD * wa * ea * (1. - low) + cool * wb * eb * low * 1.25) * (.10 + 1.5 * spot * step(r, .5) * tw) * rise;
-  c += (GOLD * ea * (1. - low) + cool * eb * low) * pow(r, 26.) * spot * 5. * tw;   // редкие яркие искры
-  // имена: зёрна садятся на линию, под ними живёт ровный свет
-  float la = smoothstep(.12, .0, da), lb = smoothstep(.12, .0, db), lf = smoothstep(.11, .0, df), pick = .55 + .45 * h.x;
-  c += GOLD * there * (step(r, la * 1.1) * spot * 2.6 * pick * (.5 + .5 * tw) + (exp(-ga * ga * 1600.) * 1.1 + exp(-ga * 11.) * .30) * (1. - sm(loose * 1.4)));
-  c += cool * there * (step(r, lb * 1.1) * spot * 2.8 * pick * (.5 + .5 * tw) + (exp(-gb * gb * 1600.) * 1.2 + exp(-gb * 11.) * .36) * (1. - sm(loose * 1.4)));
-  c += mix(GOLD, vec3(1., .82, .5), .3) * here * (step(r, lf * 1.1) * spot * 2.8 * pick * (.5 + .5 * tw) + (exp(-gf * gf * 1700.) * 1.35 + exp(-gf * 9.) * .42) * sm(born * 1.6 - .5));
-  // одна золотая вибрация: круг замыкается вокруг имени и дышит
-  float R = U * .515, rr = length(q - f), turn = abs(atan(q.x - f.x, -(q.y - f.y))) / 3.14159, arc = smoothstep(B.w * 1.04, B.w * 1.04 - .04, turn), wob = sin(turn * 40. + T * 2.) * .7;
-  c += GOLD * arc * (exp(-pow((rr - R - wob) / 1.3, 2.)) * 1.5 + exp(-abs(rr - R) / 9.) * .16 + step(r, .5 * exp(-abs(rr - R) / 5.)) * spot * 1.8 * tw) * step(.001, B.w);
-  float out2 = fract(T * .16); c += GOLD * B.w * exp(-pow((rr - R - out2 * U * .5) / 2.2, 2.)) * .35 * (1. - out2) * (1. - out2);
-  c *= smoothstep(0., 90., q.y) * smoothstep(D.w, D.w - S.y * .13, q.y) * smoothstep(0., 18., q.x) * smoothstep(S.x, S.x - 18., q.x); fin(c * 1.25);
+  vec2 q = at(); float U = D.x, form = B.x, meet = B.y, born = B.z, u1 = U * D.y, u2 = U * D.z; vec2 a = vec2(A.x, mix(A.y, A.w, meet)), b = vec2(A.x, mix(A.z, A.w, meet)), f = vec2(A.x, A.w);
+  float open = form * (1. - sm(meet * 1.7)), rise = sm(born * 1.15 - .15), turn = sm(meet * 1.7 - .6), one = sm(born * 1.6), big = U * (.12 + .10 * sin(3.14159 * sm(meet))); vec3 cool = turn < .5 ? mix(BLUE, vec3(.80, .86, 1.), turn * 2.) : mix(vec3(.80, .86, 1.), GOLD, turn * 2. - 1.);
+  vec3 c = vec3(0.), ca = vec3(0.), cb = ca, cf = ca; if (one < 1.) { ca = cord(q, a, u1, 0, open, U * D.y * 1.86, big, 0.) * (1. - one); cb = cord(q, b, u1, 1, open, U * .415, big, 1.7) * (1. - one); } if (one > 0.) cf = cord(q, f, u2, 2, rise, U * .425, big * 1.1, .6) * one;
+  c += mix(GOLD, PALE, .15) * (ca.x + cf.x) * .62 + mix(GOLD, PALE, .27) * (ca.y + cf.y) * 1.25 + GOLD * (ca.z + cf.z); c += mix(cool, PALE, .10) * cb.x * .72 + mix(cool, vec3(.82, .92, 1.), .34) * cb.y * 1.35 + cool * cb.z * 1.4;
+  c *= smoothstep(0., 24., q.x) * smoothstep(S.x, S.x - 24., q.x) * smoothstep(D.w, D.w - 40., q.y); fin(c * 1.25);
 }`;
 
 const seat = (l: Tongue, w: number, h: number, foot: number) => {
-  const top = 54, end = h * foot, U = Math.min(w * 0.93, (end - top) * 0.97, 760), y = top + (end - top) / 2; return { x: w / 2, y, U, k: 0.88 / wide(WORDS[l][1]), n: 0.9 / wide(WORDS[l][2]), end };
+  const top = 54, end = h * foot, U = Math.min(w * 0.93, (end - top) * 2.05, 980), y = top + (end - top) / 2; return { x: w / 2, y, U, k: 0.8 / wide(WORDS[l][1]), n: 0.82 / wide(WORDS[l][2]), end };
 };
 const beat = (p: number) => ({ form: sm((p - 0.02) / 0.2), meet: sm((p - 0.36) / 0.32), born: sm((p - 0.52) / 0.27), ring: sm((p - 0.68) / 0.22) });
 /** foot — где на сцене начинаются слова: рисунок кончается над ними. */
