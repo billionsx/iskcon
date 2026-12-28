@@ -25,7 +25,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: d5cbe19470dc38599873eabfe148e6d1
           D1_DATABASE_ID: 6226aded-dd03-4e74-977f-9cd0b509e73d
         run: python tools/dhama/acharya_portraits.py
-      - if: inputs.mode == 'sheet' || inputs.mode == 'frames'
+      - if: inputs.mode == 'sheet' || inputs.mode == 'frames' || inputs.mode == 'photos'
         run: |
           git checkout --orphan t && git rm -rfq . && cp out/* . && rm -rf out && git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "портреты [skip ci]"

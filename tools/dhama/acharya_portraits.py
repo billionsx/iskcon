@@ -3,6 +3,7 @@
 
 MODE=sheet — ищет снимки, пишет таблицу и листы с размерами и лицензиями (в базу и хранилище не пишет);
 MODE=frames — кадры ролика из хранилища (PICKS: ключ) листом, каждые 2 с; MODE=frame — кладёт кадр (PICKS: имя=ключ@секунда);
+MODE=photos — снимки самой страницы листами с ключами (PICKS: ключи через |; пусто — все, что без имён);
 MODE=store — кладёт выбранные (PICKS: имя=Файл) в R2 site/acharya/ целиком, без обрезки и правки.
 """
 import io, json, os, sys, urllib.parse, urllib.request
@@ -41,6 +42,20 @@ if os.environ.get("MODE", "sheet") == "sheet":
                 d.text((x + 5, y + 320), f"{s + k} {m['title'][5:52]}\n{m['w']}x{m['h']} {m['lic']}", fill=(230, 230, 230))
             sh.save(out / f"acharya-{who}-{s // 20}.jpg", quality=85)
     (out / "acharya.json").write_text(json.dumps(allm, ensure_ascii=False, indent=1), encoding="utf-8")
+elif os.environ["MODE"] == "photos":
+    import re
+    out = Path("out"); out.mkdir(exist_ok=True); raw = get("https://mahabhava.com/api/content/detail?slug=-mahabhava").decode(); ex = (Path(__file__).resolve().parents[2] / "docs/data/dhama/original-extras.json").read_text()
+    keys = [k for k in os.environ["PICKS"].split("|") if k] or [k for k in dict.fromkeys(re.findall(r"/media/[\w./-]+?\.(?:jpe?g|png|webp)", raw)) if k not in ex and "-w" not in k]
+    print(len(keys)); n = 40 if len(keys) > 4 else 4
+    for s in range(0, len(keys), n):
+        cw, ch, per = (250, 370, 8) if n == 40 else (980, 1500, 2); sh = Image.new("RGB", (cw * per, ch * (n // per)), (24, 24, 24)); d = ImageDraw.Draw(sh)
+        for k, u in enumerate(keys[s:s + n]):
+            x, y = (k % per) * cw, (k // per) * ch
+            try: im = Image.open(io.BytesIO(get("https://mahabhava.com" + u))).convert("RGB"); wh = im.size; im.thumbnail((cw - 8, ch - 30)); sh.paste(im, (x, y))
+            except Exception as e: wh = str(e)[:20]
+            d.text((x + 4, y + ch - 26), f"{s + k} {u.split('/')[-1][:26]}\n{wh}", fill=(230, 230, 230))
+        sh.save(out / f"photos-{s // n}.jpg", quality=88)
+    (out / "photos.txt").write_text("\n".join(keys))
 elif os.environ["MODE"].startswith("frame"):
     import subprocess, imageio_ffmpeg
     sys.path.insert(0, str(Path(__file__).resolve().parent)); import visits_media as vm
