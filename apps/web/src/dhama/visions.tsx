@@ -644,7 +644,8 @@ export function rehearseScenes(draws: Draw[], w: number, h: number, quiet: () =>
   const c = easel(); c.width = Math.round(w * 0.5); c.height = Math.round(h * 0.5); const g = c.getContext("2d"); if (!g) return () => { /* нечего снимать */ };
   c.setAttribute("aria-hidden", "true"); c.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;opacity:0.01;pointer-events:none;z-index:-1"; document.body.appendChild(c);
   const list = draws.flatMap((d) => [0.3, 0.72, 0.98].map((p) => [d, p] as const)); let i = 0, at = 0; const end = () => { clearTimeout(at); c.remove(); c.width = c.height = 1; };
-  const next = () => { if (i >= list.length) { end(); return; } if (quiet()) { const [d, p] = list[i++]; g.setTransform(0.5, 0, 0, 0.5, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); g.save(); try { d(g, w, h, p, 3); } catch { /* сцена без репетиции */ } g.restore(); } at = window.setTimeout(next, 90); };
+  // по нескольку рисунков за раз, пока шаг короче шести тысячных: вся репетиция укладывается в первые три секунды на первом экране
+  const next = () => { if (i >= list.length) { end(); return; } if (quiet()) { const from = performance.now(); do { const [d, p] = list[i++]; g.setTransform(0.5, 0, 0, 0.5, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); g.save(); try { d(g, w, h, p, 3); } catch { /* сцена без репетиции */ } g.restore(); } while (i < list.length && performance.now() - from < 6); } at = window.setTimeout(next, 40); };
   at = window.setTimeout(next, 0); return end;
 }
 /** Чем рисуют сцены этой страницы на простом холсте. */

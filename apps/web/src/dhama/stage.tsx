@@ -73,20 +73,28 @@ function Glass({ shade, className, lead, onFlat }: { shade: Shade; className?: s
     let raf = 0, shown = false, p = -1, last = 0, odd = false, w = 0, h = 0, H = 0, top = 0, made = -1, bye: (() => void) | null = null, done = false; const beat = glass;
     const st = () => studio();
     // over — небо сцены идёт во весь экран, от края до края, а мир стоит на своём месте: ни звёзды, ни сияние не обрываются линией
-    const size = (c: HTMLCanvasElement) => { w = box.clientWidth; h = box.clientHeight; if (!w || !h) return; made = beat.step(); const all = shade.over && !still ? box.closest<HTMLElement>(".mds-stage") : null; top = all ? box.offsetTop : 0; H = all ? all.clientHeight : h; if (all) { c.style.bottom = "auto"; c.style.top = `${-top}px`; c.style.height = `${H}px`; } const d = fit(w, H, Math.min(shade.scale, window.devicePixelRatio || 1)) * (shade.dense ? Math.max(0.8, GLASS[made]) : GLASS[made] * (w > 1100 ? 0.75 : 1)); const W = Math.max(1, Math.round(w * d)), V = Math.max(1, Math.round(H * d)); if (c.width !== W) c.width = W; if (c.height !== V) c.height = V; };
-    const take = (c: HTMLCanvasElement) => { if (owner === me) return; owner = me; c.style.cssText = "position:absolute;inset:0;width:100%;height:100%;opacity:0"; box.appendChild(c); made = -1; requestAnimationFrame(() => { if (owner === me) c.style.transition = "opacity 0.5s"; }); };
-    const once = () => { const s = st(); if (!s?.ready(shade)) return; take(s.canvas); if (made < 0) size(s.canvas); if (!w) return; s.paint(shade, w, H, still ? 1 : p < 0 ? (p = aim()) : p, still ? 20 : performance.now() / 1000, top, h); if (still) keep(s.canvas); else s.canvas.style.opacity = "1"; };
-    const keep = (c: HTMLCanvasElement) => { const q = easel(); q.width = c.width; q.height = c.height; q.style.cssText = "position:absolute;inset:0;width:100%;height:100%"; q.getContext("2d")?.drawImage(c, 0, 0); box.replaceChildren(q); owner = null; done = true; };   // без движения сцене хватает одного снимка
+    // На широком экране холст один и того же размера: сцена занимает на нём свой угол, а рамка (hull) показывает только его. Менять размер нельзя: страница ждёт весь видеопроцессор.
+    let hull: HTMLDivElement | null = null;
+    const size = (c: HTMLCanvasElement) => {
+      w = box.clientWidth; h = box.clientHeight; if (!w || !h) return; made = beat.step(); const all = shade.over && !still ? box.closest<HTMLElement>(".mds-stage") : null; top = all ? box.offsetTop : 0; H = all ? all.clientHeight : h; const s = st(); if (!s || !hull) return;
+      hull.style.top = `${-top}px`; hull.style.height = `${H}px`;
+      if (s.fix()) { const d = Math.min(c.width / w, c.height / H) * (shade.dense ? Math.max(0.8, GLASS[made]) : GLASS[made]); s.area(Math.round(w * d), Math.round(H * d)); c.style.width = `${c.width / d}px`; c.style.height = `${c.height / d}px`; return; }
+      const d = Math.min(shade.scale, window.devicePixelRatio || 1) * (shade.dense ? Math.max(0.8, GLASS[made]) : GLASS[made]), W = Math.max(1, Math.round(w * d)), V = Math.max(1, Math.round(H * d)); if (c.width !== W) c.width = W; if (c.height !== V) c.height = V; s.area(W, V); c.style.width = "100%"; c.style.height = "100%";
+    };
+    const take = (c: HTMLCanvasElement) => { if (owner === me) return; owner = me; hull?.remove(); hull = document.createElement("div"); hull.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;opacity:0"; c.style.cssText = "position:absolute;left:0;bottom:0"; hull.appendChild(c); box.appendChild(hull); made = -1; const mine = hull; requestAnimationFrame(() => { mine.style.transition = "opacity 0.5s"; }); };
+    const once = () => { const s = st(); if (!s?.ready(shade)) return; take(s.canvas); if (made < 0) size(s.canvas); if (!w) return; s.paint(shade, w, H, still ? 1 : p < 0 ? (p = aim()) : p, still ? 20 : performance.now() / 1000, top, h); if (still) keep(s.canvas); else if (hull) hull.style.opacity = "1"; };
+    const drop = () => { if (owner !== me) return; owner = null; hull?.remove(); hull = null; const s = st(); if (s && !s.fix()) s.canvas.width = s.canvas.height = 1; };
+    const keep = (c: HTMLCanvasElement) => { const q = easel(), k = c.width / (parseFloat(c.style.width) || c.width), wide = c.style.width.endsWith("px"), W = wide ? Math.round(w * k) : c.width, V = wide ? Math.round(H * k) : c.height; q.width = W; q.height = V; q.style.cssText = "position:absolute;inset:0;width:100%;height:100%"; q.getContext("2d")?.drawImage(c, 0, c.height - V, W, V, 0, 0, W, V); box.replaceChildren(q); owner = null; hull = null; done = true; };   // без движения сцене хватает одного снимка
     const tick = (now: number) => {
       raf = 0; if (!shown) return; raf = requestAnimationFrame(tick); const s = st(); if (!s || s.dead(shade)) { onFlat(); return; } if (!s.ready(shade)) { s.want(shade); return; } const gap = last ? now - last : 16.7; last = now; const from = p; p = aim();   // ход уже сглажен в MahabhavaShow
       odd = !odd; if (p === from && odd && w < 760 && owner === me) return;
       beat.tick(gap); if (beat.worn > 4) { onFlat(); return; } once();
     };
     const io = new IntersectionObserver((es) => { if (!es[es.length - 1].isIntersecting) return; const s = st(); if (!s || s.dead(shade)) { onFlat(); return; } bye ??= s.on(() => { if (s.dead(shade)) onFlat(); else if (still && !done && box.isConnected) once(); }); s.want(shade); if (still && !done) once(); }, { rootMargin: "120% 0px" });
-    const eye = new IntersectionObserver((es) => { shown = es[es.length - 1].isIntersecting && !still; if (shown && !raf) { last = 0; raf = requestAnimationFrame(tick); } else if (!shown && owner === me) { owner = null; const c = st()?.canvas; if (c) { c.remove(); c.width = c.height = 1; } } }, { rootMargin: "12% 0px" });
+    const eye = new IntersectionObserver((es) => { shown = es[es.length - 1].isIntersecting && !still; if (shown && !raf) { last = 0; raf = requestAnimationFrame(tick); } else if (!shown) drop(); }, { rootMargin: "12% 0px" });
     const ro = new ResizeObserver(() => { const s = st(); if (!s || owner !== me || made < 0 || (box.clientWidth === w && box.clientHeight === h)) return; size(s.canvas); once(); });
     io.observe(box); eye.observe(box); ro.observe(box);
-    return () => { io.disconnect(); eye.disconnect(); ro.disconnect(); bye?.(); cancelAnimationFrame(raf); if (owner === me) { owner = null; st()?.canvas.remove(); } };
+    return () => { io.disconnect(); eye.disconnect(); ro.disconnect(); bye?.(); cancelAnimationFrame(raf); drop(); };
   }, [shade, lead, onFlat]);
   return <div ref={ref} className={"mds-canvas" + (className ? ` ${className}` : "")} aria-hidden />;
 }
@@ -168,6 +176,8 @@ export const drawWave: Draw = (g, w, h, p, t) => {
       const m = q * 1.24; g.drawImage(sheet, s * 32, 0, 32, 32, x - m / 2, y - m / 2, m, m);
     }
   }
+  // волна поднимается под словами, а не за ними: верх гаснет в самом рисунке, без маски страницы
+  g.globalAlpha = 1; g.globalCompositeOperation = "destination-out"; const up = g.createLinearGradient(0, h * 0.6, 0, h * 0.84); up.addColorStop(0, "rgb(0,0,0)"); up.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = up; g.fillRect(0, 0, w, h * 0.84); g.globalCompositeOperation = "source-over";
 };
 export const WaveCanvas = () => <Canvas draw={drawWave} lead={0.3} className="mds-canvas-wave" />;
 

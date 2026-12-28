@@ -124,13 +124,15 @@ function cities() {
 /** Мастерская видеопроцессора — одна на всю страницу. Слово владельца 28.12.2026: «На макбуке презентация зависает»: раньше
  *  каждая сцена у экрана заводила свой холст и собирала шейдер посреди листания, и страница ждала до полусекунды. Теперь шейдеры
  *  собираются один раз, пока открыт первый экран, снимки Земли ложатся в видеопамять по одному, а сцены передают холст друг другу. */
-export interface Studio { canvas: HTMLCanvasElement; want: (s: Shade) => void; ready: (s: Shade) => boolean; dead: (s?: Shade) => boolean; on: (f: () => void) => () => void; paint: (s: Shade, w: number, h: number, p: number, t: number, y?: number, room?: number) => void; free: () => void; count: () => Record<string, unknown> }
+/** area — часть холста (снизу слева), на которой стоит сцена; fix — холст в размер экрана, один на все сцены широкого экрана. */
+export interface Studio { canvas: HTMLCanvasElement; fix: () => boolean; area: (w: number, h: number) => void; want: (s: Shade) => void; ready: (s: Shade) => boolean; dead: (s?: Shade) => boolean; on: (f: () => void) => () => void; paint: (s: Shade, w: number, h: number, p: number, t: number, y?: number, room?: number) => void; free: () => void; count: () => Record<string, unknown> }
 interface Kit { pr: WebGLProgram; f: WebGLShader; built: boolean; tex: boolean; own?: WebGLTexture[]; wait: number; D?: WebGLUniformLocation | null; S?: WebGLUniformLocation | null; K?: WebGLUniformLocation | null; P?: WebGLUniformLocation | null; T?: WebGLUniformLocation | null; A?: WebGLUniformLocation | null; B?: WebGLUniformLocation | null }
 let shop: Studio | null | undefined;
 export function studio(): Studio | null {
   if (shop !== undefined) return shop; const canvas = easel(); canvas.width = canvas.height = 1; canvas.setAttribute("aria-hidden", "true");
   const g = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "high-performance" }); if (!g) return (shop = null);
   const kits = new Map<string, Kit>(), lost = new Set<string>(), ears = new Set<() => void>(); let gone = false, maps = 0, asked = false, pics: Promise<TexImageSource>[] | null = null, using: Kit | null = null; const side = g.getExtension("KHR_parallel_shader_compile") as { COMPLETION_STATUS_KHR: number } | null;
+  let aw = 1, ah = 1, fixed = "";
   const tell = () => ears.forEach((f) => f()), fail = () => { if (gone) return; gone = true; tell(); };
   canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); fail(); });
   const make = (type: number, src: string) => { const x = g.createShader(type)!; g.shaderSource(x, src); g.compileShader(x); return x; };
@@ -156,24 +158,25 @@ export function studio(): Studio | null {
     const wait = () => {   // первый вопрос видеопроцессору — не сразу: любой ответ страница ждёт стоя
       if (gone) return; if (side && !g.getProgramParameter(pr, side.COMPLETION_STATUS_KHR)) { setTimeout(wait, 120); return; }
       if (!g.getProgramParameter(pr, g.LINK_STATUS)) { if (!g.isContextLost()) console.warn("shade", s.key, g.getShaderInfoLog(f)); fail(); return; }
-      const U = (n: string) => g.getUniformLocation(pr, n); Object.assign(kit, { S: U("S"), K: U("K"), P: U("P"), T: U("T"), A: U("A"), B: U("B"), D: U("D") }); if (s.pics) void dress(s, kit, U); g.useProgram(pr); using = kit; if (s.tex) ["tL", "tF", "tC"].forEach((n, i) => g.uniform1i(U(n), i)); g.viewport(0, 0, canvas.width, canvas.height); g.drawArrays(g.TRIANGLES, 0, 3); kit.built = true; if (s.tex) void earth(); tell();   // один кадр в точку: первый настоящий уже ничего не собирает
+      const U = (n: string) => g.getUniformLocation(pr, n); Object.assign(kit, { S: U("S"), K: U("K"), P: U("P"), T: U("T"), A: U("A"), B: U("B"), D: U("D") }); if (s.pics) void dress(s, kit, U); g.useProgram(pr); using = kit; if (s.tex) ["tL", "tF", "tC"].forEach((n, i) => g.uniform1i(U(n), i)); g.viewport(0, 0, 1, 1); g.drawArrays(g.TRIANGLES, 0, 3); kit.built = true; if (s.tex) void earth(); tell();   // один кадр в точку: первый настоящий уже ничего не собирает
     };
     setTimeout(wait, 900);
   };
   return (shop = {
-    canvas, want, dead: (s) => gone || (!!s && lost.has(s.key)), ready: (s) => { const k = kits.get(s.key); return !gone && !!k?.built && (!k.tex || maps === 3) && !k.wait; }, on: (f) => { ears.add(f); return () => { ears.delete(f); }; },
-    paint: (s, w, h, p, t, y, room) => { const k = kits.get(s.key); if (!k?.built || gone) return; const m = s.set(w, h, p, t, y, room); if (using !== k) { g.useProgram(k.pr); using = k; k.own?.forEach((x, i) => { g.activeTexture(g.TEXTURE3 + i); g.bindTexture(g.TEXTURE_2D, x); }); } g.viewport(0, 0, canvas.width, canvas.height); g.uniform2f(k.S!, w, h); g.uniform1f(k.K!, canvas.height / h); g.uniform1f(k.P!, p); g.uniform1f(k.T!, t % 900); g.uniform4fv(k.A!, m.A.concat([0, 0, 0, 0]).slice(0, 4)); g.uniform4fv(k.B!, (m.B ?? []).concat([0, 0, 0, 0]).slice(0, 4)); if (m.D && k.D) g.uniform4fv(k.D, m.D); g.drawArrays(g.TRIANGLES, 0, 3); },
+    canvas, want, area: (w, h) => { aw = w; ah = h; },
+    fix: () => { const w = window.innerWidth, h = window.innerHeight; if (w <= 1100) return false; const k = `${w}x${h}`; if (k !== fixed) { fixed = k; const d = Math.min(window.devicePixelRatio || 1, Math.sqrt(2.4e6 / (w * h))); canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); } return true; },
+    dead: (s) => gone || (!!s && lost.has(s.key)), ready: (s) => { const k = kits.get(s.key); return !gone && !!k?.built && (!k.tex || maps === 3) && !k.wait; }, on: (f) => { ears.add(f); return () => { ears.delete(f); }; },
+    paint: (s, w, h, p, t, y, room) => { const k = kits.get(s.key); if (!k?.built || gone) return; const m = s.set(w, h, p, t, y, room); if (using !== k) { g.useProgram(k.pr); using = k; k.own?.forEach((x, i) => { g.activeTexture(g.TEXTURE3 + i); g.bindTexture(g.TEXTURE_2D, x); }); } g.viewport(0, 0, aw, ah); g.uniform2f(k.S!, w, h); g.uniform1f(k.K!, ah / h); g.uniform1f(k.P!, p); g.uniform1f(k.T!, t % 900); g.uniform4fv(k.A!, m.A.concat([0, 0, 0, 0]).slice(0, 4)); g.uniform4fv(k.B!, (m.B ?? []).concat([0, 0, 0, 0]).slice(0, 4)); if (m.D && k.D) g.uniform4fv(k.D, m.D); g.drawArrays(g.TRIANGLES, 0, 3); },
     count: () => ({ lost: gone, scenes: [...kits].filter(([, k]) => k.built).map(([n]) => n), waiting: [...kits].filter(([, k]) => !k.built || k.wait).map(([n]) => n), textures: maps + [...kits.values()].reduce((n, k) => n + (k.own?.length ?? 0), 0) }),
     free: () => { gone = true; ears.clear(); canvas.remove(); g.getExtension("WEBGL_lose_context")?.loseContext(); shop = undefined; },
   });
 }
 report(() => ({ contexts: shop ? 1 : 0, ...shop?.count() }));
-/** Собрать всё заранее, пока человек смотрит на первый экран. */
-/** Собирать шейдеры — работа графического чипа на полсекунды и больше, и всё это время страница на Маке стоит. Поэтому — по одному и только в тишине:
- *  человек читает, прокрутки нет уже секунду. Не успели — сцена соберёт свой сама, когда до неё останется экран. */
-export const warmShades = (all: boolean, quiet: () => boolean) => {
-  const s = studio(); if (!s) return () => { /* нечего собирать */ }; const list = [SHADES.hidden, ...(all ? [SHADES.globe] : []), SHADES.voyage, ...(all ? [SHADES.name] : [])]; let at = 0, calmFor = 0;
-  const next = () => { calmFor = quiet() ? calmFor + 1 : 0; if (calmFor >= 3) { const x = list.shift(); if (!x) return; s.want(x); calmFor = -6; } at = window.setTimeout(next, 300); }; at = window.setTimeout(next, 300); return () => clearTimeout(at);
+/** Собрать всё заранее, пока открыт первый экран: сборка идёт в стороне от кадров (KHR_parallel_shader_compile), ответа никто не ждёт стоя.
+ *  Холст сразу встаёт в свой полный размер и больше его не меняет: смена размера заставляла страницу ждать весь видеопроцессор, на Маке по две десятых секунды у каждой сцены. */
+export const warmShades = (all: boolean) => {
+  const s = studio(); if (!s) return () => { /* нечего собирать */ }; const list = [SHADES.hidden, ...(all ? [SHADES.globe] : []), SHADES.voyage, ...(all ? [SHADES.name] : [])]; let at = 0;
+  if (all) s.fix(); const next = () => { const x = list.shift(); if (!x) return; s.want(x); at = window.setTimeout(next, 160); }; next(); return () => clearTimeout(at);
 };
 
 /** Земля для путешествия души: готовый диск из тех же снимков, посчитанный один раз. */
