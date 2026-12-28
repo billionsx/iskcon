@@ -1,0 +1,15 @@
+name: dhama-mac
+# Плавность страницы mahabhava.com на настоящем macOS: движок Safari, экран MacBook Air, двойная плотность (слово владельца 28.12.2026: «На макбуке презентация зависает»).
+on:
+  workflow_dispatch:
+    inputs:
+      url: { description: "Адрес", default: "https://mahabhava.com/" }
+      runs: { description: "движок режим ширина высота плотность часть частей", default: '["webkit scroll 1440 780 2 0 3","webkit scroll 1440 780 2 1 3","webkit scroll 1440 780 2 2 3","webkit hold 1440 780 2 0 2","webkit hold 1440 780 2 1 2"]' }
+jobs:
+  probe:
+    runs-on: macos-15
+    timeout-minutes: 14
+    strategy: { fail-fast: false, matrix: { run: "${{ fromJSON(inputs.runs) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.57.0 >/dev/null 2>&1 && npx playwright install $(echo "${{ matrix.run }}" | cut -d' ' -f1) >/dev/null 2>&1 && cp "$GITHUB_WORKSPACE/tools/dhama/mac_probe.mjs" . && sysctl -n machdep.cpu.brand_string && node mac_probe.mjs ${{ inputs.url }} ${{ matrix.run }}
