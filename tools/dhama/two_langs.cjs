@@ -28,6 +28,7 @@ const set = (en) => {
     const blocks = (live.page ?? live.item ?? live).blocks ?? live.blocks, eb = blocks.find((b) => b.kind === "extras"); eb.text = JSON.stringify({ ...JSON.parse(eb.text), ...JSON.parse(fs.readFileSync(ROOT + "/docs/data/dhama/original-extras.json", "utf8")) });
     const ru = set(false), a = ru.show.build(structuredClone(blocks)), en = set(true); await new Promise((r) => setTimeout(r, 50));
     const e = en.lang.tr(en.lang.inRussian(() => en.show.build(structuredClone(blocks)))); if (!en.lang.english()) bad.push("английские слова не загрузились");
+    bad.push(...accepted(a.scenes));
     if (a.scenes.length !== e.scenes.length) bad.push(`блоков по-русски ${a.scenes.length}, по-английски ${e.scenes.length}`);
     a.scenes.forEach((s, i) => { if (s.t !== e.scenes[i]?.t) bad.push(`блок ${i}: ${s.t} против ${e.scenes[i]?.t}`); });
     let n = 0; const walk = (p, v, k) => {
@@ -53,6 +54,28 @@ const set = (en) => {
   console.log(`русских надписей в коде ${k}`); bad.push(...ODD.filter((x) => !KNOWN.some((r) => r.test(x))).map((x) => "надпись в коде без английской: " + x));
   if (bad.length) { bad.forEach((x) => console.log("::error::" + x)); console.log(`ДВА ЯЗЫКА: разошлось ${bad.length}`); process.exit(1); } console.log("ДВА ЯЗЫКА: одно и то же");
 })();
+/**
+ * Принятые владельцем блоки. Слово владельца 28.12.2026: «Кто тебя просил с первых экранов убрать определение Махабхавы Дхаммы с лианами?»
+ * docs/dhama/accepted.json хранит блоки страницы по порядку, со сценой каждого. Блок или его сцена исчезли, сменили порядок либо между двумя
+ * соседями из «рядом» встало другое — выкладка останавливается. Новый блок добавить можно. Убрать принятое можно только по слову владельца:
+ *   node tools/dhama/two_langs.cjs файл --accept "слова владельца и дата"
+ */
+function accepted(scenes) {
+  const file = ROOT + "/docs/dhama/accepted.json", first = (o) => { let r = ""; const go = (v, k) => { if (r) return; if (typeof v === "string") { if (!["t", "fx", "look", "kind", "id"].includes(k) && v.trim()) r = v; } else if (Array.isArray(v)) v.forEach((x) => go(x, k)); else if (v && typeof v === "object") for (const [q, x] of Object.entries(v)) go(x, q); }; go(o, ""); return (r || o.id || "").replace(/[\u00a0\u2060]/g, (c) => (c === "\u2060" ? "" : " ")).slice(0, 70); };
+  const steps = (s) => { const v = s.parts ?? s.steps ?? s.rows ?? s.items ?? s.images ?? s.photos ?? s.quotes ?? s.more; return Array.isArray(v) ? v.length : 0; };
+  const now = scenes.map((s) => ({ t: s.t, ...(s.fx ? { fx: s.fx } : {}), has: first(s), n: steps(s), proofs: (s.proofs ?? []).reduce((m, p) => m + (p.items?.length ?? 1), 0) })), id = (x) => `${x.t}${x.fx ? ":" + x.fx : ""}|${x.has}`;
+  const say = process.argv.indexOf("--accept"); const was = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : { words: [], near: [], blocks: [] };
+  if (say > 0) { if (!process.argv[say + 1]) throw new Error("--accept: нужны слова владельца"); was.words.push(process.argv[say + 1]); was.blocks = now; fs.writeFileSync(file, JSON.stringify({ words: was.words, near: was.near, blocks: 0 }, null, 1).replace('"blocks": 0', '"blocks": [\n' + now.map((x) => "  " + JSON.stringify(x)).join(",\n") + "\n ]") + "\n"); console.log(`принято блоков: ${now.length}`); return []; }
+  const out = [], ids = now.map(id); let at = -1;
+  for (const x of was.blocks) {
+    const j = ids.indexOf(id(x)); if (j < 0) { out.push(`принятый блок исчез или изменился: ${id(x)}`); continue; } if (j < at) out.push(`принятый блок сменил место: ${id(x)}`); at = Math.max(at, j);
+    if (now[j].n < x.n) out.push(`в принятом блоке стало меньше: ${id(x)}: ${x.n} → ${now[j].n}`); if (now[j].proofs < x.proofs) out.push(`у принятого блока пропали стихи: ${id(x)}: ${x.proofs} → ${now[j].proofs}`);
+  }
+  for (const [p, q] of was.near) { const j = now.findIndex((x) => `${x.t}${x.fx ? ":" + x.fx : ""}` === p); if (j < 0 || now[j + 1]?.t !== q) out.push(`сразу за «${p}» должен стоять «${q}»`); }
+  const used = new Set(scenes.map((s) => s.fx).filter(Boolean)), keys = (/export const SCENES = \{([^}]*)\}/.exec(fs.readFileSync(D + "visions.tsx", "utf8"))?.[1] ?? "").split(",").map((x) => x.split(":")[0].trim()).filter(Boolean);
+  for (const k of keys) if (!used.has(k)) out.push(`сцена «${k}» нарисована, но на странице её нет`);
+  if (!out.length) console.log(`ПРИНЯТОЕ: все ${was.blocks.length} блоков на месте`); return out;
+}
 const ODD = [];
 /** Русские слова, которых читатель не видит: по ним код узнаёт место в тексте базы. */
 const KNOWN = [/: vec|: float|: uniform/, /MahabhavaShow\.tsx:\d+: (С 2017 года проявлено более 150 Личностей|стихи?|песнь|глава)$/, /path\.tsx:\d+: (Мадхья [\d.]+|\d+, стихи? .*|Шри Чайтанья Чаритамрита, Мадхья-лила, глава|· комментарий Шрилы Прабхупады)$/];   // ссылки собираются из частей и переводятся целиком

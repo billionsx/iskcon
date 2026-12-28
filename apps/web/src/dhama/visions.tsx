@@ -662,7 +662,7 @@ const flat = (s: string) => s.split("|").filter((x) => !/^~/.test(x)).join(", ")
 
 /** Сцена: одна мысль на шаг. Одинокий стих стоит целиком, а свет идёт по его предложениям: текст не прыгает. */
 export function Vision({ fx, parts, legend, chapter, part, source, lit }: { fx: VisionFx; parts: VisionPart[]; legend?: string; chapter?: string; part?: number; source: (sign: string) => ReactNode; lit: (text: string, key?: string) => ReactNode }) {
-  const only = parts.length === 1 ? parts[0] : null;
+  const only = parts.length === 1 && !parts[0].eyebrow ? parts[0] : null;   // слова с именем части стоят как есть, не построчно
   const lines = only ? (only.text.match(/[^.!?]+(?:[.!?]+[»“”’]*)+/g) ?? [only.text]).map((x) => x.trim()) : null;
   const n = lines ? lines.length : parts.length; const fig = useRef<HTMLElement>(null); const foot = FOOT[fx] ?? [0.6, 0.6];
   useEffect(() => {   // --room — от верха экрана до первой строки: столько места у рисунка
