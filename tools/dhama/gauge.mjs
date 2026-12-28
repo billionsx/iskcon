@@ -52,8 +52,8 @@ const map = () => p.evaluate(() => { const el = document.querySelector(".mds"), 
 if (mode === "shots" && P1.startsWith("film:")) {
   const cls = P1.slice(5), FPS = 24, IN = 3.8, HOLD = +(process.env.HOLD || 9), OUTRO = 2.2; fs.mkdirSync("out/film", { recursive: true });
   const at = await p.evaluate((s) => { const el = document.querySelector(".mds"), n = el.querySelector("." + s), r = n.getBoundingClientRect(); return [r.top + el.scrollTop, r.height]; }, cls), a = at[0] - H * 0.92, b1 = at[0] - Math.max(H * 0.12, (H - at[1]) / 2), b2 = Math.max(b1, at[0] + at[1] - H * 0.94);
-  await go(a, 1500); const ease = (x) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); }, N = Math.round((IN + HOLD + OUTRO) * FPS);
-  for (let k = 0; k < N; k++) { const t = k / FPS, y = a + (b1 - a) * ease(t / IN) + (b2 - b1) * ease((t - IN - HOLD * 0.5) / OUTRO);
+  await go(a, 1500); const ease = (x) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); }, LONG = at[1] > H * 2.2 ? Math.min(34, (at[1] / H) * 1.9) : 0, N = Math.round((LONG || IN + HOLD + OUTRO) * FPS);
+  for (let k = 0; k < N; k++) { const t = k / FPS, y = LONG ? a + (at[0] + at[1] - H * 0.4 - a) * Math.min(1, t / LONG) : a + (b1 - a) * ease(t / IN) + (b2 - b1) * ease((t - IN - HOLD * 0.5) / OUTRO);
     await p.evaluate(async ([y, ms]) => { document.querySelector(".mds").scrollTop = y; await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))); for (const x of document.getAnimations()) { if (x.timeline !== document.timeline) continue; window.G0 ??= new Map(); if (!G0.has(x)) G0.set(x, ms); x.pause(); const end = x.effect.getComputedTiming().endTime, c = ms - G0.get(x); if (Number.isFinite(end) && c >= end) x.finish(); else x.currentTime = c; } }, [Math.round(y * 2) / 2, t * 1000]);
     await p.screenshot({ path: `out/film/${lang}-${W}-${String(k).padStart(4, "0")}.jpg`, type: "jpeg", quality: 74 }); }
   console.log("ИТОГ кадров", N, Math.round((Date.now() - T0) / 1000), "с"); await b.close(); process.exit(0);
