@@ -40,7 +40,7 @@ type Scene = { proofs?: Proof[] } & (
   | { t: "quote"; text: string; sign: string | null; own?: boolean; big?: boolean; fx?: "union" | "names" }   // own — слово самого даса, а не писаний
   | { t: "wave"; eyebrow: string; intro: string; steps: { verb: string; pre?: string; name: string; post?: string; note?: string; id?: string | null; img?: string; ar?: [number, number]; credit?: string }[]; close?: string; sign: string }
   | { t: "vision"; fx: VisionFx; parts: VisionPart[]; legend?: string; chapter?: string }
-  | { t: "chain"; eyebrow: string; title: string; names: string[]; marks: Record<string, string>; sign: string }   // парампара: marks — какое звено подняло волну
+  | { t: "chain"; eyebrow: string; title: string; names: string[]; say?: { text: string; key?: string; sign: string }; titles?: Record<string, string>; full?: Record<string, string>; marks: Record<string, string>; sign: string }   // парампара: marks — какое звено подняло волну
   | { t: "prophecy"; say: string; translit: string; verse: string; source: string; close: string; sign: string }
   | { t: "clip"; src: string; poster: string; dur?: number; eyebrow?: string; title: string; paras: string[]; sign: string }
   | { t: "road"; title: string; stops: Stop[] }
@@ -412,7 +412,7 @@ function Sign({ text, gloss }: { text: string; gloss?: Proof["gloss"] }) {
       <figcaption className="mds-src">{text.replace(/ · (?=«)/g, ", ").split(/\s+·\s+/).map((x, i) => {
         if (/^(?:перевод|наш перевод|комментарий|объяснение)/i.test(x)) return <small key={i}>{typo(x.slice(0, 1).toLocaleUpperCase("ru") + x.slice(1))}</small>;
         const [y, by] = x.split(/,? (?=(?:комментарий|объяснение) )/); const m = y.match(/^(«[^»]+»|[^,«]+?)(?:,? (?=«)|, )([\s\S]+)$/);
-        const place = m && m[2].split(", ").map((q) => (/^(?:1[4-9]|20)\d\d$/.test(q) ? `${q} год` : /^\d+$/.test(q) ? `стих ${q}` : q));
+        const place = m && m[2].split(", ").map((q) => (/^(?:1[4-9]|20)\d\d$/.test(q) ? [`${q} год`] : /^\d+$/.test(q) ? [`стих ${q}`] : /^\d+\.\d+\.\d+/.test(q) ? q.split(".").map((n, k) => (k === 2 ? (/[–,-]/.test(n) ? "стихи " : "стих ") : ["песнь ", "глава "][k]) + n) : [q])).flat();
         const book = place && place.length > 1 && /^«/.test(place[0]) ? place.shift() : null;   // книга — своей строкой, место в ней — следующей
         return <span key={i}><cite>{say(typo(m ? m[1] : y))}</cite>{book && <i>{typo(book)}</i>}{place && <i>{place.map((q, k) => <span key={k}>{typo(q)}</span>)}</i>}{by && <small>{typo(by.slice(0, 1).toLocaleUpperCase("ru") + by.slice(1))}</small>}</span>;
       })}</figcaption>
@@ -427,16 +427,17 @@ function Lit({ text, hot }: { text: string; hot?: string }) {
   return <span className="mds-dim">{text.slice(0, i)}<em>{hot}</em>{text.slice(i + hot.length)}</span>;
 }
 
-/** Парампара: 32 звена на одной золотой нити, и нить загорается вслед за прокруткой. Где поднялась волна — имя крупнее. */
+/** Парампара: звенья на одной золотой нити, и нить загорается вслед за прокруткой. Где поднялась волна — имя крупнее. */
 function Chain({ s }: { s: Extract<Scene, { t: "chain" }> }) {
   const n = s.names.length;
   return (
     <section className="mds-scene"><div className="mds-col">
       <div className="mds-eyebrow mds-reveal">{s.eyebrow}</div>
       <h2 className="mds-headline mds-reveal">{typo(s.title)}</h2>
+      {s.say && <figure className="mds-chain-say mds-reveal"><blockquote style={VERSE}><Lit text={typo(s.say.text)} hot={hotIn(typo(s.say.text), s.say.key)} /></blockquote><Sign text={s.say.sign} /></figure>}
       <ol className="mds-chain" data-p style={vars({ "--n": n })}>{s.names.map((x, k) => {
         const m = x.match(/^(.+?) (\(.+\))$/); const mark = s.marks[k];
-        return <li key={k} className={k === n - 1 ? "fin" : mark ? "wave" : undefined} style={vars({ "--i": k })}><i>{k + 1}</i><div>{mark && <small>{typo(mark)}</small>}<b>{typo(m ? m[1] : x)}</b>{m && <span>{typo(m[2])}</span>}</div></li>;
+        return <li key={k} className={k === n - 1 ? "fin" : mark ? "wave" : undefined} style={vars({ "--i": k })}><i>{k + 1}</i><div>{mark && <small>{typo(mark)}</small>}<b>{typo(m ? m[1] : x)}</b>{m && <span>{typo(m[2])}</span>}{s.titles?.[k] && <strong>{typo(s.titles[k])}</strong>}{s.full?.[k] && <em>{typo(s.full[k])}</em>}</div></li>;
       })}</ol>
       <figure className="mds-chain-src"><Sign text={s.sign} /></figure>
     </div></section>
@@ -515,7 +516,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
       if (first) first.style.visibility = top > vh * 1.3 ? "hidden" : "visible";
       if (bar) bar.style.transform = `scaleX(${Math.max(0, Math.min(1, top / Math.max(1, tall - vh))).toFixed(4)})`;
       for (const [n, r] of seen) {
-        const kind = n.dataset.p; if (kind === "pin") entry.set(n, Math.max(0, Math.min(1, 1 - r.top / Math.max(1, vh))));
+        const kind = n.dataset.p; if (kind === "pin") { const e = Math.max(0, Math.min(1, 1 - r.top / Math.max(1, vh))); entry.set(n, e); n.classList.toggle("soon", e < 0.86); }
         const raw = kind === "hero" ? top / Math.max(1, vh) : kind === "pin" ? -r.top / Math.max(1, r.height - vh) : (vh * 0.9 - r.top) / (r.height + vh * 0.42);
         const p = Math.max(0, Math.min(1, raw)); const was = progress.get(n);
         if (was === undefined || Math.abs(p - was) > 0.0004 || ((p === 0 || p === 1) && p !== was)) { progress.set(n, p); n.style.setProperty("--p", p.toFixed(4)); }

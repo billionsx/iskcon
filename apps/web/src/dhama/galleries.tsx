@@ -80,7 +80,7 @@ function pack(r: number[], aim: number[]): number[][] {
 function Rows({ s, tap, kind, aim, wide, caps }: Look & { kind: string; aim: number[]; wide: number[]; caps?: boolean }) {
   const big = useColumns() > 2; const rows = pack(s.images.map((x) => ratioOf(x)), big ? wide : aim);
   return <div className={`mds-rows is-${kind}`}>{rows.map((row, i) => <div key={i} className="mds-reveal">{row.map((k) => {
-    const st = { flex: `${ratioOf(s.images[k])} 1 0` }, sz = big ? "40vw" : row.length > 2 ? "34vw" : row.length > 1 ? "50vw" : "100vw";
+    const st = { flex: `${ratioOf(s.images[k]) * 10} 1 0` }, sz = big ? "40vw" : row.length > 2 ? "34vw" : row.length > 1 ? "50vw" : "100vw";
     return caps ? <figure key={k} style={st}>{tap(k, undefined, undefined, sz)}{s.caps[k] && <figcaption>{typo(s.caps[k] as string)}</figcaption>}</figure> : tap(k, undefined, st, sz);
   })}</div>)}</div>;
 }
@@ -101,7 +101,7 @@ function Ribbon({ s, tap, n }: Look) {
 }
 
 /** 4 · Личности: портреты целиком, в ряду одной высоты, имена стоят на одной линии. */
-const Faces = (x: Look) => <Rows {...x} kind="faces" aim={[1.3]} wide={[3.4]} caps />;
+const Faces = (x: Look) => <Rows {...x} kind="faces" aim={[1.12]} wide={[3.4]} caps />;
 
 /** 5 · Течение: крупный ряд, за ним мельче и ещё мельче. */
 const Drift = (x: Look) => <Rows {...x} kind="drift" aim={[1.33, 2.1]} wide={[2.7, 4]} />;

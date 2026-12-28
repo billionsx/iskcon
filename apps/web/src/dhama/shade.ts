@@ -34,9 +34,9 @@ vec2 map(vec3 w) { return vec2(atan(w.z, w.x) / TAU + .5, .5 - asin(clamp(w.y, -
 float high(vec2 u) { return textureLod(tF, vec2(u.x, clamp(u.y, .004, .996) * .5), 0.).r; }
 float lamp(vec3 w, float n) { vec2 u = map(w); u.x *= 2.; vec2 g = u * n, i = floor(g), f = fract(g); float r = h1(i); vec2 d = (f - .5 - (vec2(h1(i + 5.), h1(i + 9.)) - .5) * .6) * vec2(max(.25, sqrt(max(0., 1. - w.y * w.y))), 1.); return step(.3, r) * (exp(-dot(d, d) * 150.) + .22 * exp(-dot(d, d) * 26.)) * (.35 + .8 * h1(i + 31.)) * smoothstep(.34, .66, vn(g * .13 + 5.)) * (.75 + .25 * sin(T * (1. + r) + r * 50.)); }
 void main() {
-  vec2 q = at(), d = (q - A.xy) / A.z * vec2(1, -1); float r = length(d); vec3 c = vec3(stars(q, 26.) * vec3(.7, .8, 1.) * .55);
+  vec2 q = at(), d = (q - A.xy) / A.z * vec2(1, -1); float r = length(d); vec3 c = vec3(stars(q, 26.) * vec3(.7, .8, 1.) * .55); bool name = B.w < .5; if (name) c *= smoothstep(0., 110., q.y) * (.25 + .75 * smoothstep(A.y + A.z * 1.9, A.y + A.z * 1.05, q.y)) * smoothstep(S.y, S.y - 90., q.y) * 1.5;
   float lit = sm(B.z / 3.1), gold = B.w > .5 && B.w < 1.5 ? sm(B.z - 4.) : B.w > 1.5 ? 0. : lit * .75;
-  vec3 air = mix(vec3(.16, .38, 1.), vec3(1., .66, .22), gold); vec3 L = normalize(B.w > .5 && B.w < 1.5 ? vec3(-.5, .74, -.18) : vec3(-.62, .52, .58));
+  vec3 air = mix(vec3(.16, .38, 1.), vec3(1., .66, .22), gold); vec3 L = normalize(B.w > .5 && B.w < 1.5 ? vec3(-.5, .74, -.18) : name ? vec3(-.62, .4, -.7) : vec3(-.62, .52, .58));
   float px = 1.5 / (A.z * K);
   if (r < 1. + px) {
     vec3 n = vec3(d, sqrt(max(0., 1. - r * r))); vec3 w = spin(n); vec2 u = map(w);
@@ -49,20 +49,24 @@ void main() {
     float cloud = smoothstep(.5, .86, fbm(w.xz * 3.6 + w.yy * vec2(2.7, -1.9) + 40. + T * .004 + fbm(w.zx * 5. + w.yy * vec2(-3.1, 2.3) + 60.) * 1.4));
     vec3 body = day * vec3(1.05, 1., .98) + sea * vec3(.002, .012, .045); body = mix(body, vec3(.62, .66, .72), cloud * .34);
     float shade = B.w > .5 && B.w < 1.5 ? .05 + .5 * lum : .055 + 1.25 * lum; vec3 k = body * shade + spec * vec3(1., .86, .62) * .5;
-    if (B.w < .5) {   // свет Имени идёт от Маяпура, и загораются города, где есть храмы и центры
-      vec3 home = vec3(.02578, .39747, .91726); float far = acos(clamp(dot(w, home), -1., 1.)); float on = smoothstep(.1, -.05, far - B.z), edge = exp(-pow((far - B.z) / .05, 2.)) * smoothstep(2.9, 2.2, B.z);
-      k += body * vec3(1.5, .96, .36) * on * .55 * (1. - sea * .6) + vec3(1., .74, .32) * edge * (.1 + .22 * (1. - sea));
-      float t = textureLod(tC, u, 0.).r * on; k += (vec3(1., .72, .3) * t * 1.6 + vec3(1., .95, .8) * t * t * 1.8) * (.65 + .5 * (1. - lum));
-      k += (vec3(1., .78, .36) * exp(-far * far * 260.) * 1.5 + vec3(1., .97, .88) * exp(-far * far * 2600.) * 3.) * (.92 + .08 * sin(T * 2.));
+    if (name) {   // ночная Земля под луной, рассвет на краю; свет Имени идёт от Маяпура, и загораются города, где есть храмы и центры
+      vec3 home = vec3(.02578, .39747, .91726); float far = acos(clamp(dot(w, home), -1., 1.)), back = B.z - far, on = smoothstep(-.03, .1, back), end = smoothstep(3.3, 2.6, B.z), dark = 1. - lum * .55;
+      float relief = .55 + .9 * sat(dot(m, normalize(vec3(-.45, .6, .66)))); vec3 moon = mix(vec3(dot(day, vec3(.3, .59, .11))), day, .5) * vec3(.62, .78, 1.2) * (1. - sea * .72) + sea * vec3(.003, .012, .042) + cloud * vec3(.035, .045, .07);
+      k = moon * relief * (.1 + .2 * n.z) + body * lum * 1.05 + body * vec3(1.3, .55, .2) * exp(-pow((sun - .06) / .17, 2.)) * .5 + pow(max(dot(n, normalize(vec3(-.3, .5, 1.75))), 0.), 40.) * sea * vec3(.03, .05, .1);
+      k += day * vec3(1.6, .92, .32) * on * .2 * (1. - sea) * dark;   // земля, по которой прошёл свет, теплеет
+      k += (vec3(1., .72, .28) * exp(-pow(back / .022, 2.)) * .42 + vec3(1., .6, .18) * exp(-max(back, 0.) * 5.5) * step(0., back) * .13) * end * (.55 + .45 * (1. - sea));
+      vec2 t = textureLod(tC, u, 0.).rg * on; float pop = 1. + 2.2 * exp(-pow((back - .09) / .08, 2.)) * end, live = .86 + .14 * sin(T * 1.7 + h1(floor(u * vec2(512., 256.))) * 50.);
+      k += (vec3(1., .56, .16) * (1. - exp(-t.y * 1.5)) * .5 + vec3(1., .74, .3) * t.x * 3.2 * live + vec3(1., .95, .82) * t.x * t.x * 5.) * pop * dark;
+      k += (vec3(1., .66, .22) * exp(-far * far * 150.) * .9 + vec3(1., .85, .5) * exp(-far * far * 900.) * 2.2 + vec3(1., .98, .92) * exp(-far * far * 5200.) * 7.) * (.92 + .08 * sin(T * 2.));
     } else if (B.w < 1.5) {   // дважды от одного места: синий свет, потом золотой
       vec3 a1 = normalize(vec3(-.3, .86, .42)), a2 = normalize(vec3(.26, .8, .54)); float f1 = acos(clamp(dot(n, a1), -1., 1.)), f2 = acos(clamp(dot(n, a2), -1., 1.)); float g1 = min(B.z, 3.), g2 = B.z - 4.;
       float land = 1. - smoothstep(.3, .7, sea), z = (1.5 * lamp(w, 58.) + 1.2 * lamp(w, 97.) + .8 * lamp(w, 151.)) * land; float o1 = smoothstep(.08, -.04, f1 - g1), o2 = smoothstep(.08, -.04, f2 - g2);
       k += body * (vec3(.3, .5, 1.5) * o1 * (1. - o2) + vec3(1.6, 1., .36) * o2) * .5; k += z * (vec3(.42, .62, 1.) * o1 * (1. - o2) * 1.7 + vec3(1., .72, .28) * o2 * 2.3);
       k += vec3(.3, .5, 1.) * exp(-pow((f1 - g1) / .04, 2.)) * .12 * step(.01, g1) * step(g1, 2.9) + vec3(1., .7, .28) * exp(-pow((f2 - g2) / .045, 2.)) * .16 * step(.01, g2);
     }
-    float rim = pow(1. - n.z, 3.2); k += air * rim * (.16 + .95 * smoothstep(-.5, .7, dot(n, L))) * A.w; c = mix(k, c, smoothstep(1. - px, 1. + px, r));
+    float rim = pow(1. - n.z, 3.2); k += air * rim * ((name ? .34 : .16) + .95 * smoothstep(-.5, .7, dot(n, L))) * A.w; c = mix(k, c, smoothstep(1. - px, 1. + px, r));
   }
-  if (r > 1.) { float z = (r - 1.) * (A.z > S.x * .7 ? 20. : 12.); float s = .22 + .9 * smoothstep(-.6, .8, dot(vec3(d / r, 0), L)); c += air * (exp(-z * 1.7) * .55 + exp(-z * .5) * .1) * s * A.w; }
+  if (r > 1.) { float z = (r - 1.) * (A.z > S.x * .7 ? 20. : 12.); float s = (name ? .4 : .22) + .9 * smoothstep(-.6, .8, dot(vec3(d / r, 0), L)); c += air * (exp(-z * 1.7) * .55 + exp(-z * .5) * .1) * s * A.w; }
   if (B.w > .5 && B.w < 1.5) {   // свет уходит за край Земли: сперва синий, потом золотой
     vec2 s1 = A.xy + vec2(-.3, -.954) * A.z, s2 = A.xy + vec2(.3, -.954) * A.z; float k1 = P / .44, k2 = (P - .5) / .44;
     vec2 p1 = mix(vec2(s1.x, S.y * .1), s1 + vec2(0, A.z * .05), sm(k1 / .36)), p2 = mix(vec2(s2.x, S.y * .1), s2 + vec2(0, A.z * .05), sm(k2 / .36)); float hide = smoothstep(1. - px, 1. + px, r);
@@ -73,33 +77,6 @@ void main() {
   fin(c);
 }`;
 
-/* ── вода. A: высота горизонта, волнение, гребень, его даль; B: встреча, смешение, вид (0 — золотая волна, 1 — два океана) ── */
-const SEA = `
-float swell(vec2 p, int n) { float f = 1., a = 1., s = 0., w = 0., g = 0.; for (int i = 0; i < 12; i++) { if (i >= n) break; vec2 d = vec2(sin(g), cos(g)); float x = dot(d, p) * f + T * (.7 + .55 * sqrt(f)); float e = exp(sin(x) - 1.), k = e * cos(x); p -= d * k * a * .3; s += e * a; w += a; a *= .81; f *= 1.23; g += 2.399; } return s / w; }
-float lift(vec2 p) { float x = p.x / (1.1 + .22 * p.y); if (B.z < .5) { float z = p.y - A.w - .1 * x * x + .22 * sin(p.x * .7 + T * .3); return A.z * exp(-z * z / (z > 0. ? 1.5 : .5)) * (1. - .22 * x * x); } return A.z * exp(-x * x * 6.) * (.75 + .25 * sin(p.y * 1.7 - T * 1.1)); }
-float top(vec2 p, int n) { return A.y * swell(p * (B.z < .5 ? 2.1 : 2.5), n) + lift(p); }
-float side(float x, float z) { float n = (fbm(vec2(x * 3.2 - T * .06, z * .5 + T * .1)) - .5); return smoothstep(-1., 1., (x + n * (.12 + 1.1 * B.y)) / (.05 + 1.1 * B.y)); }
-vec3 sky(vec3 d, float k) {
-  float y = max(d.y, 0.); if (B.z < .5) return vec3(.012, .008, .006) + vec3(1., .5, .13) * exp(-y * 9. - d.x * d.x * 7.) * (.16 + .34 * P) + vec3(1., .74, .38) * exp(-y * y * 190. - d.x * d.x * 120.) * 1.5 * (.4 + .6 * P);
-  float c = .4 * (1. - B.x); vec3 b = vec3(.05, .17, .95) * exp(-y * 6. - pow(d.x + c, 2.) * 7.) * .42 + vec3(.62, .78, 1.) * exp(-y * y * 260. - pow(d.x + c, 2.) * 260.) * 1.5, g = vec3(1., .5, .12) * exp(-y * 6. - pow(d.x - c, 2.) * 7.) * .42 + vec3(1., .8, .46) * exp(-y * y * 230. - pow(d.x - c, 2.) * 230.) * 1.8;
-  return vec3(.006, .009, .02) + mix(b, g, k) * (1. - .35 * B.y) + vec3(1., .72, .42) * exp(-y * 5. - d.x * d.x * 6.) * B.y * .3; }
-void main() {
-  vec2 q = at(); vec2 u = vec2(q.x - S.x * .5, S.y * A.x - q.y) / min(S.y, S.x * 1.7); vec3 d = normalize(vec3(u, .95)); float k = side(u.x, 3.); vec3 c;
-  if (d.y > -.004) { c = sky(d, B.z < .5 ? 0. : side(d.x, 6.)); if (B.z > .5) c += stars(q, 24.) * .4 * smoothstep(0., .2, d.y); }
-  else {
-    vec3 e = vec3(0, B.z < .5 ? 1.15 + A.z * .62 : 1.75, 0); float hi = A.y + A.z, t = max(0., (e.y - hi) / -d.y), far = e.y / -d.y, dt = (far - t) / 26., was = t; float h = 0.;
-    if (far > 60.) { t = min(far, 90.); }
-    else { for (int i = 0; i < 26; i++) { vec3 s = e + d * t; h = top(s.xz, 5); if (s.y < h) break; was = t; t += max(dt, .012); } float lo = was, up = t; for (int i = 0; i < 4; i++) { float m = (lo + up) * .5; vec3 s = e + d * m; if (s.y < top(s.xz, 6)) up = m; else lo = m; } t = up; }
-    vec3 s = e + d * t; float ep = .006 + t * .0035; float a = top(s.xz, 11); vec3 n = normalize(vec3(a - top(s.xz + vec2(ep, 0), 11), ep, a - top(s.xz + vec2(0, ep), 11))); vec2 rp = vec2(fbm(s.xz * 5. + vec2(T * .5, 0.)) - fbm(s.xz * 5. + vec2(.22 + T * .5, 0.)), fbm(s.zx * 5. - vec2(T * .42, 0.)) - fbm(s.zx * 5. + vec2(.22 - T * .42, 0.))); n = normalize(mix(n, vec3(0, 1, 0), sat(t / 46.)) + vec3(rp.x, 0., rp.y) * 1.5 * exp(-t * .16));
-    float x = s.x / max(s.z, .6); k = B.z < .5 ? 1. : side(x, s.z); vec3 r = reflect(d, n); r.y = abs(r.y); float fr = .025 + .975 * pow(1. - max(dot(n, -d), 0.), 5.); float rel = sat((a - lift(s.xz)) / max(A.y, .01)), up = lift(s.xz) / max(A.z, .01);
-    vec3 deep = mix(vec3(.004, .03, .16), vec3(.105, .042, .006), k), glowc = mix(vec3(.02, .24, .74), vec3(1., .47, .055), k);
-    c = deep + glowc * (.05 + pow(rel, 2.4) * .5 + up * up * min(A.z, 1.) * .13) * (.45 + .55 * max(0., -d.z * n.z + .5)); c = mix(c, sky(r, k), fr); vec3 sun = normalize(vec3(B.z < .5 ? 0. : mix(-.46, .46, k) * (1. - B.x), .2, 1.)); c += mix(vec3(.6, .78, 1.), vec3(1., .84, .5), k) * pow(max(dot(r, sun), 0.), 160.) * 1.7;
-    float foam = smoothstep(.6, .92, rel + .34 * up * step(.2, A.z)) * smoothstep(.4, .72, fbm(s.xz * 11. + T * .16)) * (.4 + .6 * vn(s.xz * 46.)); c += mix(vec3(.62, .78, 1.), vec3(1., .9, .68), k) * foam * .34 * exp(-t * .12);
-    if (B.z > .5) { float mixd = 4. * k * (1. - k); c += vec3(1., .93, .78) * mixd * B.x * (B.y * .06 + up * .1) * (.25 + rel); float gap = smoothstep(0., .16, abs(u.x) - (1. - B.x) * .32); c *= mix(.16, 1., max(gap, sat(B.x * 1.6 - .5))); }
-    vec3 hz = sky(normalize(vec3(d.x, .01, d.z)), k); c = mix(c, hz, 1. - exp(-t * t * .0016));
-  }
-  float foot = B.z < .5 ? 1. : smoothstep(1., .72, q.y / S.y); fin(c * (.12 + .88 * foot));
-}`;
 
 /* ── солнце, закрытое тёмным кругом. A: середина, радиус, корона; B: нить сверху, нить по кругу, самоцвет ── */
 const CROWN = `
@@ -116,52 +93,7 @@ void main() {
   fin(c);
 }`;
 
-/* ── Говардхан: живой холм на рассвете. A: середина по высоте, мера, подъём солнца, поворот ── */
-const HILL = `
-float ridge(vec2 p) { float a = .5, s = 0.; for (int i = 0; i < 4; i++) { s += a * (1. - abs(2. * vn(p) - 1.)); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 3.3; a *= .46; } return s; }
-float land(vec2 p) { vec2 a = p - vec2(-.1, 0), b = p - vec2(.62, .12), c = p - vec2(-.78, .08); float m = .62 * exp(-dot(a * a, vec2(3.9, 5.6))) + .36 * exp(-dot(b * b, vec2(5.4, 7.))) + .3 * exp(-dot(c * c, vec2(5.4, 7.))); return m * (.66 + .5 * ridge(p * 3.1 + 1.7)) + .02 * vn(p * 9.); }
-float tall(vec2 p) { float h = land(p); return h + (.012 * vn(p * 34.) + .006 * vn(p * 71.)) * smoothstep(.02, .1, h); }
-vec3 dawn(vec3 d, vec3 L) { float y = max(d.y, 0.), s = max(dot(d, L), 0.); return mix(vec3(.004, .007, .018), vec3(.018, .05, .15), A.z) * (.35 + .65 * exp(-y * 1.8)) + vec3(1., .3, .07) * exp(-y * 8.) * (.03 + .34 * A.z) * (.3 + .7 * pow(s, 4.)) + vec3(1., .6, .22) * (pow(s, 60.) * .34 + pow(s, 900.) * 3.4) * A.z; }
-void main() {
-  vec2 q = at(), u = vec2(q.x - S.x * .5, A.x - q.y) / A.y * .92; float c1 = cos(A.w), s1 = sin(A.w); mat2 m = mat2(c1, s1, -s1, c1); vec3 d = normalize(vec3(u.x, u.y + .05, 1.75)); vec3 e = vec3(0, .3, -2.9);
-  vec3 L = normalize(vec3(.22 - .12 * A.z, .05 + .115 * A.z, .8)); vec3 c = dawn(d, L) + stars(q, 24.) * .5 * (1. - A.z) * smoothstep(.0, .2, d.y); vec3 back = c;
-  float t = 1.5, h = 0.; bool hit = false; for (int i = 0; i < 64; i++) { vec3 s = e + d * t; h = s.y - land(m * s.xz); if (h < .0016 * t) { hit = true; break; } t += max(h * .52, .012); if (t > 6.5 || s.y > .95) break; }
-  if (hit) {
-    vec3 s = e + d * t; vec2 p = m * s.xz; float ep = .004, b = tall(p); vec3 n = normalize(vec3(b - tall(p + m * vec2(ep, 0)), ep, b - tall(p + m * vec2(0, ep)))); float alt = land(p);
-    float wood = smoothstep(.56, .82, n.y + .28 * fbm(p * 13.) - .1); vec3 rock = mix(vec3(.17, .12, .085), vec3(.33, .245, .16), fbm(p * 21.)), green = mix(vec3(.022, .06, .02), vec3(.09, .15, .04), vn(p * 46.)); vec3 al = mix(rock, green, wood);
-    float sh = 1.; float g = .03; for (int i = 0; i < 9; i++) { vec3 z = s + L * g; sh = min(sh, 7. * (z.y - land(m * z.xz)) / g); g *= 1.55; } sh = sat(sh);
-    float sun = max(dot(n, L), 0.), wrap = max(dot(n, normalize(vec3(-.5, .75, -.55))), 0.); vec3 k = al * (vec3(1., .56, .22) * sun * sh * 7. * A.z + vec3(.17, .23, .38) * (.36 + .5 * n.y) + vec3(.95, .72, .45) * wrap * (.1 + .5 * A.z)); k += vec3(1., .7, .34) * pow(1. - max(dot(n, -d), 0.), 4.) * .28 * A.z * (.4 + .6 * sh);
-    float mist = exp(-s.y * 11.) * (.45 + .65 * fbm(p * 2.6 + vec2(T * .035, 0))); vec3 fog = mix(vec3(.014, .02, .04), vec3(.36, .2, .1), A.z * .8); c = mix(k, fog, sat(mist * .5 + (t - 2.) * .05)); }
-  else { float low = exp(-max(d.y + .06, 0.) * 14.); c = mix(c, mix(vec3(.02, .028, .05), vec3(.34, .17, .08), A.z * .8), sat(low * .6)); }
-  for (int i = 0; i < 14; i++) { float j = float(i), f = fract(T * (.07 + .05 * h1(vec2(j, 9.))) + h1(vec2(j, 2.)) * 7.), x = (h1(vec2(j, 5.)) - .5) * .95; vec2 z = u - vec2(x, .74 - f * (.44 + .16 * abs(x))); z.y *= z.y > 0. ? .32 : 1.; c += vec3(1., .86, .58) * exp(-dot(z, z) * 52000.) * 1.3 * sin(f * 3.1416) * A.z; }   // слёзы любви опускаются на камень
-  c *= smoothstep(.735, .56, q.y / S.y); fin(c);
-}`;
 
-/* ── капля и три мира: вода в трёх чашах, свет переливается из одной в другую. A: полуоси чаши ── */
-const DROP = `
-vec3 pool(vec2 d, float r, float fill, float m, float lit) {
-  vec2 e = d / max(r, .001); float front = fill * 1.14, on = smoothstep(.03, -.03, r - front) * step(.001, fill), edge = exp(-pow((r - front) / .05, 2.)) * step(.001, fill) * step(fill, .999); float w = r * 30. - T * 3.;
-  float s = (cos(w) * exp(-r * 1.1) * .34 + cos(w * .53 + 1.3) * .16) * on + edge * 1.2 * clamp((r - front) * 40., -1., 1.) + (vn(d * vec2(7., 7.) + T * .35 + m * 9.) - .5) * .16; s *= smoothstep(0., .05, r); vec3 n = normalize(vec3(-e.x * s * .34, 1., -e.y * s * .34));
-  vec3 v = vec3(d.x * .16, -.32, -.95); vec3 z = reflect(v, n); float fr = .04 + .96 * pow(1. - max(dot(n, -normalize(v)), 0.), 4.); vec3 night = vec3(.012, .018, .05) + vec3(.1, .15, .34) * exp(-abs(z.y) * 3.) * .45;
-  vec3 gold = vec3(.52, .25, .035) * (.22 + .7 * exp(-r * r * 2.6)) + vec3(1., .74, .32) * exp(-r * r * 22.) * .8; vec3 sky = night + vec3(1., .78, .4) * lit * (pow(max(dot(normalize(z), normalize(vec3(0, .55, -.8))), 0.), 14.) * 1.5 + .1);
-  vec3 c = mix(mix(vec3(.004, .008, .026), gold, on), sky, fr * .72); c += vec3(1., .9, .62) * edge * .9 + vec3(1., .88, .58) * on * pow(sat(s * 1.7), 3.) * .7; return c; }
-void main() {
-  vec2 q = at(); float rx = A.x, ry = A.y, cx = S.x * .5; vec3 c = vec3(stars(q, 26.) * .35); float px = 1.4 / K;
-  for (int j = 2; j >= 0; j--) {   // нижний мир первым, верхний ложится поверх
-    float m = float(j), cy = S.y * (.3 + .17 * m), fill = sat((P - .2 - m * .23) / .24), run = sat((P - .2 - m * .23 - .16) / .1); vec2 d = vec2((q.x - cx) / rx, (q.y - cy) / ry); float r = length(d), dx = d.x;
-    c += vec3(1., .66, .24) * exp(-max(r - 1., 0.) * 5.5) * .13 * fill;
-    if (abs(dx) < 1.) { float lip = cy + ry * sqrt(1. - dx * dx), y = q.y - lip; float th = rx * .035; 
-      if (y > 0. && y < th) c = mix(vec3(.05, .06, .11), vec3(.75, .46, .14), fill) * (.35 + .65 * pow(sat(1. - y / th), 1.5)) * (.5 + .5 * abs(dx));
-      if (j < 2 && y > 0. && run > 0.) { float len = S.y * .17 * (.94 + .12 * vn(vec2(dx * 9., m))); float f = y / len; if (f < run * 1.05) { float strand = pow(vn(vec2(dx * 62., y * .012 - T * 1.7 + m * 5.)), 2.2) * 1.5 + pow(vn(vec2(dx * 150. + 7., y * .03 - T * 3.1)), 4.) * 1.7; c += vec3(1., .72, .3) * strand * run * smoothstep(run * 1.05, run * .5, f) * .42 * sqrt(1. - dx * dx); } } }
-    if (r < 1.) { float a = smoothstep(1., 1. - px / rx * 3., r); c = mix(c, pool(d, r, fill, m, max(fill, sat(P * 5. - .4) * step(m, .5))), a); }
-    c += mix(vec3(.24, .3, .5), vec3(1., .82, .48), fill) * exp(-pow((r - 1.) * ry / 1.1, 2.)) * (.35 + .4 * smoothstep(-1., 1., d.y));
-  }
-  float f = sat(P / .2); float y = mix(S.y * .08, S.y * .3, f * f); if (f < 1.) {   // капля: округлая, мягко вытянутая, с бликом и светом внутри
-    float R = rx * .062; vec2 d = (q - vec2(cx, y)) / R; float v = d.y < 0. ? d.y / 1.75 : d.y, half1 = sqrt(max(0., 1. - v * v)) * (d.y < 0. ? 1. - .55 * v * v : 1.), g = abs(d.x) / max(half1, .001), l = length(d); c += vec3(1., .62, .2) * exp(-l * .42) * .3;
-    if (abs(v) < 1.) { float a = smoothstep(1., 1. - 2. / (R * K * max(half1, .2)), g), z = sqrt(max(0., 1. - min(g, 1.) * min(g, 1.))) * half1; vec3 k = mix(vec3(1., .5, .08) * .4, vec3(1., .8, .4), pow(z, 1.6)) * (.4 + .75 * smoothstep(-.7, .9, d.y)) + vec3(1., .9, .66) * pow(sat(1. - z), 3.) * .5; k += vec3(1.) * exp(-dot(d - vec2(-.34, -.35), d - vec2(-.34, -.35)) * 16.) * 1.9 + vec3(1., .86, .5) * exp(-dot(d - vec2(.26, .52), d - vec2(.26, .52)) * 9.) * .7; c = mix(c, k, a); } }
-  else { float s = (P - .2) * 9.; vec2 d = (q - vec2(cx, S.y * .3)); c += vec3(1., .85, .5) * exp(-dot(d, d) / (rx * rx) * 60.) * .7 * exp(-s * .3); }
-  fin(c);
-}`;
 
 /* ── полёт души сквозь миры. A и B — ближний мир и тот, что впереди: середина, радиус, какой это мир; ход полёта считается из P ── */
 const FLY = `
@@ -223,7 +155,7 @@ void main() {
   float sp = sm((j - 7.8) / .6);
   if (sp > .01) { vec2 u = (q - vp) / S.y; float n = fbm(u * 2.2 + vec2(j * .12, T * .01)), z = fbm(u * 5. + n * 2.); float si = 1. - sm((j - 8.6) / .5); vec3 a = mix(vec3(.13, .05, .035), vec3(.04, .06, .18), si), b = mix(vec3(.75, .33, .16), vec3(.35, .5, .95), si); c = mix(c, a * (.4 + .9 * n) + b * pow(z, 3.) * .9 + vec3(1., .78, .46) * exp(-length(u) * 3.6) * .3, sp); c += rush(q, vp, 95., run * .8, 6.) * mix(vec3(1., .72, .3), vec3(.7, .82, 1.), si) * .8 * sp + rush(q, vp, 42., run + .2, 1.8) * vec3(1., .92, .76) * sp; }
   put(c, q, B); put(c, q, A);
-  if (j > 11.4) { float g = sm((j - 11.5) / 1.3); vec2 u = (q - mid) / S.x; c = mix(c, vec3(.2, .07, .06), g * .5) + vec3(1., .62, .36) * exp(-length(u) * 3.4) * g * .8; }
+  if (j > 11.4) { float g = sm((j - 11.5) / 1.3); vec2 u = (q - mid) / S.x; c = mix(c, vec3(.05, .025, .07), g * .94) + (vec3(1., .66, .4) * exp(-length(u) * 3.2) * .55 + vec3(.72, .2, .42) * exp(-length(u) * 1.7) * .3) * g; }
   fin(c);
 }`;
 
@@ -231,25 +163,23 @@ void main() {
 export const STAGES_OF_FLIGHT = 14;
 export const aloft = (p: number) => Math.max(0, p * (STAGES_OF_FLIGHT + 0.8) - 1);
 const BIG: Record<number, number> = { 0: 1.18, 1: 0.82, 2: 1.35, 3: 1, 4: 0.78, 8: 1, 9: 0.92, 10: 1.02, 11: 1.02 };
+/** Середина и размер мира: сверху над ним стоит маха-мантра, снизу — слова. */
+export const midair = (w: number, h: number): [number, number] => [h * (w > 760 ? 0.405 : 0.42), Math.min(w, h * 0.72) * (w > 760 ? 0.25 : 0.265)];
 export function place(k: number, w: number, h: number, p: number): number[] {
-  const none = [0, 0, 0, -1]; if (!(k in BIG)) return none; const j = aloft(p), dz = k + 0.5 - j; const wide = w > 760, R0 = Math.min(w, h * 0.72) * (wide ? 0.33 : 0.31) * BIG[k], cx = w / 2, cy = h * (wide ? 0.34 : 0.3); if (k === 0 && dz > 0) return [cx, cy, R0, 0];
+  const none = [0, 0, 0, -1]; if (!(k in BIG)) return none; const j = aloft(p), dz = k + 0.5 - j; const wide = w > 760, [cy, R1] = midair(w, h), R0 = R1 * BIG[k], cx = w / 2; if (k === 0 && dz > 0) return [cx, cy, R0, 0];
   if (dz > 0.2) { const e = Math.min(1, (dz - 0.2) / 1.3), s = Math.pow(e, 0.7); return [cx + (w * 0.56 - cx) * s, cy + (h * 0.15 - cy) * s, R0 * Math.exp(-4.4 * e), k]; }
   if (dz > -0.2) return [cx, cy, R0, k];
   const u = Math.min(1.4, (-0.2 - dz) / 0.3), side = k % 2 ? 1 : -1; if (u > 1.3) return none; return [cx + side * w * 1.35 * Math.pow(u, 1.7), cy + h * 0.2 * u * u, R0 * Math.exp(1.15 * u), k];
 }
 
 export type Params = { A: number[]; B?: number[] };
-export interface Shade { key: string; frag: string; tex?: boolean; scale: number; set: (w: number, h: number, p: number, t: number) => Params }
+export interface Shade { key: string; frag: string; tex?: boolean; scale: number; over?: boolean; set: (w: number, h: number, p: number, t: number, y?: number, room?: number) => Params }
 
-export const SHADES: Record<"globe" | "dharma" | "wave" | "oceans" | "hidden" | "hill" | "drop" | "journey", Shade> = {
-  globe: { key: "earth", frag: EARTH, tex: true, scale: 2, set: (w, h, p, t) => { const turn = sm((p - 0.06) / 0.86) * TAU; return { A: [w / 2, h / 2, Math.min(w, h) * 0.44, 1], B: [88.39 * DEG - turn + Math.sin(t * 0.25) * 0.03, 20 * DEG, p < 0.02 ? 0.03 : Math.min(Math.PI + 0.3, 0.05 + turn * 1.18), 0] }; } },
+export const SHADES: Record<"globe" | "dharma" | "hidden" | "journey", Shade> = {
+  globe: { key: "earth", frag: EARTH, tex: true, scale: 2, over: true, set: (w, h, p, t, y = 0, room = h) => { const turn = sm((p - 0.06) / 0.86) * TAU; return { A: [w / 2, y + room / 2, Math.min(w, room) * 0.455, 1], B: [88.39 * DEG - turn + Math.sin(t * 0.25) * 0.03, 20 * DEG, Math.min(Math.PI + 0.3, 0.05 + 0.3 * sm(p / 0.14) + turn * 1.5), 0] }; } },
   dharma: { key: "earth", frag: EARTH, tex: true, scale: 1.5, set: (w, h, p, t) => { const wide = w > 760, R = wide ? w * 0.78 : w * 1.02; const run = (k: number) => cl((k - 0.3) / 0.62) * 1.9; const one = run(cl(p / 0.44)), two = run(cl((p - 0.5) / 0.44)); return { A: [w / 2, h * (wide ? 0.34 : 0.33) + R, R, 1], B: [80 * DEG + t * 0.006, (wide ? -24 : -8) * DEG, two > 0 ? 4 + two : one, 1] }; } },
-  wave: { key: "sea", frag: SEA, scale: 1, set: (_w, _h, p) => { const rise = sm((p - 0.06) / 0.8); return { A: [0.47, 0.1 + 0.24 * rise, 0.04 + 0.86 * rise, 7 - 3.3 * rise], B: [0, 0, 0, 0] }; } },
-  oceans: { key: "sea", frag: SEA, scale: 1, set: (_w, _h, p) => { const meet = sm((p - 0.02) / 0.5), blend = sm((p - 0.42) / 0.46); return { A: [0.24, 0.36, 0.2 * meet * (1 - 0.5 * blend) + 0.001, 0], B: [meet, blend, 1, 0] }; } },
-  hidden: { key: "crown", frag: CROWN, scale: 1.5, set: (w, h, p) => { const hem = cl(p / 0.3); return { A: [w / 2, h * (w > 760 ? 0.4 : 0.36), Math.min(w * 0.25, h * 0.17), sm((p - 0.24) / 0.46)], B: [cl(hem / 0.4), cl((hem - 0.4) / 0.6), sm((p - 0.66) / 0.14), 0] }; } },
-  hill: { key: "hill", frag: HILL, scale: 1, set: (w, h, p) => ({ A: [h * (w > 760 ? 0.6 : 0.5), Math.min(w * 0.92, h * 0.7), sm((p - 0.1) / 0.62), -0.32 + 0.64 * sm(p)] }) },
+  hidden: { key: "crown", frag: CROWN, scale: 1.5, set: (w, h, p) => { const hem = cl(p / 0.3); return { A: [w / 2, h * (w > 760 ? 0.4 : 0.36), Math.min(w * 0.2, h * 0.14), sm((p - 0.24) / 0.46)], B: [cl(hem / 0.4), cl((hem - 0.4) / 0.6), sm((p - 0.66) / 0.14), 0] }; } },
   journey: { key: "fly", frag: FLY, tex: true, scale: 1.25, set: (w, h, p) => { const k = Math.min(12, Math.floor(aloft(p))); return { A: place(k, w, h, p), B: place(k + 1, w, h, p) }; } },
-  drop: { key: "drop", frag: DROP, scale: 1.5, set: (w, h) => { const rx = Math.min(w * 0.46, h * 0.5); return { A: [rx, rx * 0.25, 0, 0] }; } },
 };
 
 /* ── карты Земли: одна загрузка на страницу; города — огни, нарисованные из списка центров ── */
@@ -258,12 +188,14 @@ const picture = (src: string) => new Promise<HTMLImageElement>((ok, no) => { con
 function cities() {
   const c = document.createElement("canvas"); c.width = 2048; c.height = 1024; const g = c.getContext("2d"); if (!g) return c; g.fillStyle = "rgb(0,0,0)"; g.fillRect(0, 0, 2048, 1024); g.globalCompositeOperation = "lighter";
   const raw = atob(CITIES); const u16 = (k: number) => raw.charCodeAt(k) | (raw.charCodeAt(k + 1) << 8);
-  for (let k = 0; k + 3 < raw.length; k += 4) { const la = u16(k) / 2 - 90, lo = u16(k + 2) / 2 - 180; const x = ((lo + 180) / 360) * 2048, y = ((90 - la) / 180) * 1024; g.save(); g.translate(x, y); g.scale(1 / Math.max(0.2, Math.cos(la * DEG)), 1); const f = g.createRadialGradient(0, 0, 0, 0, 0, 11); f.addColorStop(0, "rgba(255,255,255,1)"); f.addColorStop(0.2, "rgba(255,255,255,0.7)"); f.addColorStop(0.45, "rgba(255,255,255,0.16)"); f.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = f; g.fillRect(-11, -11, 22, 22); g.restore(); }
+  for (let k = 0; k + 3 < raw.length; k += 4) { const la = u16(k) / 2 - 90, lo = u16(k + 2) / 2 - 180; const x = ((lo + 180) / 360) * 2048, y = ((90 - la) / 180) * 1024; g.save(); g.translate(x, y); g.scale(1 / Math.max(0.2, Math.cos(la * DEG)), 1);   // красный — сама точка, зелёный — её мягкое сияние: огни рядом не сливаются в пятно
+    for (const [R, c0, a0] of [[3.4, "255,0,0", 1], [15, "0,255,0", 0.3]] as [number, string, number][]) { const f = g.createRadialGradient(0, 0, 0, 0, 0, R); f.addColorStop(0, `rgba(${c0},${a0})`); f.addColorStop(0.35, `rgba(${c0},${a0 * 0.55})`); f.addColorStop(0.65, `rgba(${c0},${a0 * 0.14})`); f.addColorStop(1, `rgba(${c0},0)`); g.fillStyle = f; g.fillRect(-R, -R, R * 2, R * 2); }
+    g.restore(); }
   return c;
 }
 export const earthMaps = () => (maps ??= Promise.all([picture("/media/earth/land.webp"), picture("/media/earth/form.webp"), Promise.resolve(cities())]));
 
-export interface Brush { ready: () => boolean; paint: (w: number, h: number, p: number, t: number) => void; free: () => void }
+export interface Brush { ready: () => boolean; paint: (w: number, h: number, p: number, t: number, y?: number, room?: number) => void; free: () => void }
 /** Кисть сцены: собирает шейдер на своём холсте. null — видеопроцессор не взялся, рисует прежний холст.
  *  Сборка идёт в стороне (KHR_parallel_shader_compile), и прокрутка её не ждёт. */
 export function brush(c: HTMLCanvasElement, s: Shade, onReady?: () => void, onFail?: () => void): Brush | null {
@@ -288,7 +220,7 @@ export function brush(c: HTMLCanvasElement, s: Shade, onReady?: () => void, onFa
   setTimeout(wait, 0);
   return {
     ready: () => built && seen && !dead,
-    paint: (w, h, p, t) => { if (!built || !seen || dead || g.isContextLost()) return; const m = s.set(w, h, p, t); g.viewport(0, 0, c.width, c.height); g.uniform2f(uS, w, h); g.uniform1f(uK, c.height / h); g.uniform1f(uP, p); g.uniform1f(uT, t % 900); g.uniform4fv(uA, m.A.concat([0, 0, 0, 0]).slice(0, 4)); g.uniform4fv(uB, (m.B ?? []).concat([0, 0, 0, 0]).slice(0, 4)); g.drawArrays(g.TRIANGLES, 0, 3); },
+    paint: (w, h, p, t, y, room) => { if (!built || !seen || dead || g.isContextLost()) return; const m = s.set(w, h, p, t, y, room); g.viewport(0, 0, c.width, c.height); g.uniform2f(uS, w, h); g.uniform1f(uK, c.height / h); g.uniform1f(uP, p); g.uniform1f(uT, t % 900); g.uniform4fv(uA, m.A.concat([0, 0, 0, 0]).slice(0, 4)); g.uniform4fv(uB, (m.B ?? []).concat([0, 0, 0, 0]).slice(0, 4)); g.drawArrays(g.TRIANGLES, 0, 3); },
     free: () => { dead = true; lose(); },
   };
 }
