@@ -589,7 +589,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     const near = new Set<HTMLElement>(); const parts = new Map<HTMLElement, HTMLElement[]>();
     let tall = el.scrollHeight; const grow = new ResizeObserver(() => { tall = el.scrollHeight; }); const main = el.querySelector(".mds-main"); if (main) grow.observe(main);
     // --p нужен только тем, кого двигают стили; сцене на холсте он ни к чему, а каждая его запись — пересчёт стилей всего блока
-    const MOVED = ".mds-words, .mds-path, .mds-figure.wide, .mds-way-line, .mds-river, .mds-drift, .mds-two, .mds-thread, .mds-now-pic", mine = new Map<HTMLElement, boolean>();
+    const MOVED = ".mds-words, .mds-path, .mds-figure.wide, .mds-way-line, .mds-union, .mds-river, .mds-drift, .mds-two, .mds-thread, .mds-now-pic", mine = new Map<HTMLElement, boolean>();
     const moved = (n: HTMLElement) => { let k = mine.get(n); if (k === undefined) mine.set(n, (k = n.matches(MOVED) || !!n.querySelector(MOVED))); return k; };
     const paint = () => {
       raf = 0; const vh = el.clientHeight; const top = el.scrollTop;
