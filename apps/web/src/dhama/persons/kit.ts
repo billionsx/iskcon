@@ -6,7 +6,7 @@
 import type { Head, Lang, Words } from "./heads";
 
 export interface Media { kind: "image" | "video" | "audio" | "data"; cam?: Record<string, number[]>; w?: number; h?: number; focus?: string; whole?: boolean; small?: boolean; drawn?: boolean; sound?: boolean; seconds?: number; peaks?: number[]; alt?: Words; from?: { episode?: number; at?: string; telegram?: number } }
-export interface Cite { ref: Words; who: Words; text: Words; translated?: Lang; edition: string }
+export interface Cite { ref: Words; who: Words; text: Words; edition: string }
 export interface Step { cite?: string; text?: Words; source?: string }
 export interface Scene {
   id: string; block: string; chapter?: Words; title?: Words; text?: Words; date?: Words; quote?: Words; note?: Words; who?: Words; play?: Words;
@@ -26,12 +26,12 @@ export const set = (s: string, lang: Lang): string => {
   let x = s;
   if (lang === "ru") {
     for (let i = 0; i < 2; i++) x = x.replace(/(^|[\s\u00a0(«„])([А-Яа-яЁё]{1,2}|для|при|над|под|без|про|или|что) (?=\S)/g, `$1$2${NB}`);
-    x = x.replace(/(Е\.[СМ]\.|Шрил[аыеу]|Шри) (?=[А-ЯЁ])/g, `$1${NB}`).replace(/ (?=(?:Прабху|Деви|Махарадж[а-я]*|Дхам[а-я]*)(?![а-яё]))/g, NB).replace(/ (–|—)/g, `${NB}$1`).replace(/(\d) (?=[а-я])/g, `$1${NB}`).replace(/([а-яё])-([а-яё])/gi, `$1-${WJ}$2`);
-  } else x = x.replace(/(H\.[HG]\.|Śrīla|Lord) (?=[A-ZĀĪŚṚṬ])/g, `$1${NB}`).replace(/ (?=(?:Devī|Prabhu|Dhāma|Śiva)(?![a-z]))/g, NB).replace(/([A-Z][a-z]+) (\d{1,2}), (\d{4})/g, `$1${NB}$2,${NB}$3`);
+    x = x.replace(/(Е\.[СМ]\.|Шрил[аыеу]|Шри) (?=[А-ЯЁ])/g, `$1${NB}`).replace(/ (?=(?:Прабху|Деви|Махарадж[а-я]*|Дхам[а-я]*)(?![а-яё]))/g, NB).replace(/ (–|—)/g, `${NB}$1`).replace(/(стихи?|глава|песнь) (?=\d)/g, `$1${NB}`).replace(/(\d) (?=[а-я])/g, `$1${NB}`).replace(/([а-яё])-([а-яё])/gi, `$1-${WJ}$2`);
+  } else x = x.replace(/(H\.[HG]\.|Śrīla|Lord) (?=[A-ZĀĪŚṚṬ])/g, `$1${NB}`).replace(/ (?=(?:Devī|Prabhu|Dhāma|Śiva)(?![a-z]))/g, NB).replace(/(Verses?|Chapter|Canto) (?=\d)/g, `$1${NB}`).replace(/([A-Z][a-z]+) (\d{1,2}), (\d{4})/g, `$1${NB}$2,${NB}$3`);
   return esc(x);
 };
 const w = (c: Ctx, v?: Words) => (v ? set(v[c.lang], c.lang) : "");
-const quoted = (c: Ctx, k: string) => { const t = c.p.sources[k].text[c.lang].replace(/\.$/, ""); return c.lang === "ru" ? `«${set(t, "ru")}».` : `“${set(t, "en")}.”`; };
+const quoted = (c: Ctx, k: string) => { const t = c.p.sources[k].text[c.lang].replace(/\.$/, ""), end = /[?!…]$/.test(t) ? "" : "."; return c.lang === "ru" ? `«${set(t, "ru")}»${end}` : `“${set(t.replace(/“/g, "‘").replace(/”/g, "’"), "en")}${end}”`; };
 /** Источник пишется целиком: писание, под ним своей строкой часть, глава и стих. */
 const by = (c: Ctx, k: string) => { const s = c.p.sources[k], [book, ...place] = s.ref[c.lang].split("\n"); return `<footer class="by"><b>${w(c, s.who)}</b><cite>${set(book, c.lang)}${place.map((x) => `<span>${set(x, c.lang)}</span>`).join("")}</cite></footer>`; };
 const verse = (c: Ctx, k: string) => `<blockquote class="verse"><p>${quoted(c, k)}</p>${by(c, k)}</blockquote>`;
