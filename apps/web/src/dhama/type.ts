@@ -20,7 +20,7 @@ const loosen = (s: string): string => s.split(" ").map((c, k, all) => {
 }).join(" ");
 /** Скобка не отрывается от своего слова: Safari ставил «]» в начало новой строки. */
 const clasp = (s: string): string => s.replace(/(\S)([\])][,.;:!?»]*)/g, "$1\u2060$2");
-export const typeset = (s: string, en: boolean): string => clasp(en ? loosenEn(knitEn(s)) : loosen(knit(s)));
+export const typeset = (s: string, en: boolean): string => clasp(en ? loosenEn(knitEn(s)) : PRESS(loosen(knit(s))));
 /** Английский набор: обращение не отрывается от имени, тире не начинает строку, короткое слово не остаётся в ней одно. */
 /** Связка на английском не длиннее строки телефона: «Śrīla Prabhupāda’s books.» целиком выходило за поле на iPhone. Держатся артикль,
  *  обращение, число и тире; короткий хвост и «dāsa» отпускаются первыми. */
