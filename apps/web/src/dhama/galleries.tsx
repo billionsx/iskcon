@@ -159,7 +159,7 @@ const Album = ({ s, tap }: Look) => {
 const Deities = ({ s, tap }: Look) => <div className="mds-deities">{s.images.map((_, k) => <figure key={k}>{tap(k, "mds-reveal", undefined, "(min-width: 735px) 46vw, 100vw")}{s.caps[k] && <figcaption className="mds-reveal">{typo(s.caps[k] as string)}</figcaption>}</figure>)}</div>;
 
 /** 16 · Такт: крупный лик, за ним два рядом, и снова крупный. */
-const Rhythm = ({ s, tap }: Look) => <div className="mds-rhythm" data-free>{s.images.map((_, k) => tap(k, "mds-reveal" + (k % 3 === 0 ? " big" : ""), vars({ "--d": `${(k % 3) * 80}ms` }), k % 3 === 0 ? "(min-width: 735px) 34vw, 100vw" : "(min-width: 735px) 17vw, 50vw"))}</div>;
+const Rhythm = ({ s, tap }: Look) => <div className="mds-rhythm" data-free>{s.images.map((_, k) => tap(k, "mds-reveal" + (k % 3 === 0 ? " big" : k % 3 === 1 && k === s.images.length - 1 ? " last" : ""), vars({ "--d": `${(k % 3) * 80}ms` }), k % 3 === 0 ? "(min-width: 735px) 34vw, 100vw" : k % 3 === 1 && k === s.images.length - 1 ? "(min-width: 735px) 17vw, 100vw" : "(min-width: 735px) 17vw, 50vw"))}</div>;
 
 /** 17 · Полотна: на телефоне каждое следующее ложится поверх прежнего, на широком экране стоят рядом. */
 const Triptych = ({ s, tap }: Look) => <div className="mds-triptych">{s.images.map((_, k) => <div key={k}>{tap(k, undefined, undefined, "(min-width: 735px) 33vw, 100vw")}</div>)}</div>;
@@ -258,6 +258,8 @@ function rowsOf(r: number[], big: number): number[][] {
 }
 /** Имя в узкой карточке: длинные слова могут уйти на новую строку, короткие остаются со своим именем. */
 const loose = (x: string) => x.replace(/([^\s\u00a0]{3,})\u00a0(?=[^\s\u00a0]{3,})/g, (m, a: string) => (/^(?:Шрил[а-я]{1,2}|Шримати|Śrīla|Śrīmatī|Е\.[СМ]\.|H\.[HG]\.)$/.test(a) ? m : a + " "));   // обращение остаётся с именем
+/** Обложка, где над кадром вшита чёрная полоса с титром: показывается сам кадр, 4:3 у нижнего края. */
+const BARE = /-966-poster/;
 /** Гости: у каждого своя карточка с обложкой целиком; записи киртанов — отдельным списком. */
 export function GuestCards({ guests }: { guests: Guest[] }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -265,14 +267,14 @@ export function GuestCards({ guests }: { guests: Guest[] }) {
   const sound = guests.flatMap((g) => g.items.filter((x) => x.kind === "audio").map((x) => ({ g, x })));
   // ровные ряды: у всех снимков ряда одна высота, ширина каждого идёт за его формой, имена стоят на одной строке
   const face = (g: Guest) => { const it = seen(g); const f = it.find((x) => x.poster || x.kind === "image") ?? it[0]; return f.kind === "image" ? f.src : f.poster; };
-  const ar = cards.map((g) => ratioOf(face(g), 0.5625)), rows = rowsOf(ar, useSpan());
+  const ar = cards.map((g) => (BARE.test(face(g) ?? "") ? 4 / 3 : ratioOf(face(g), 0.5625))), rows = rowsOf(ar, useSpan());
   const frames: Frame[] = open === null ? [] : seen(cards[open]).map((x) => ({ kind: x.kind === "video" ? "video" : "image", src: x.src, poster: x.poster, title: typo(own(x.who || cards[open].who)), sub: typo([own(x.cap), x.when ?? cards[open].when].filter(Boolean).join(" · ")) }));
   return (
     <>
       <div className="mds-people">{rows.map((row, c) => <ul key={c}>{row.map((k) => { const g = cards[k];
         const it = seen(g); const first = it.find((x) => x.poster || x.kind === "image") ?? it[0]; const pic = first.kind === "image" ? first.src : first.poster; const v = it.filter((x) => x.kind === "video").length; const f = it.length - v;
         return (
-          <li key={k} className="mds-reveal" style={vars({ "--ar": ar[k] })}>
+          <li key={k} className={BARE.test(pic ?? "") ? "mds-reveal low" : "mds-reveal"} style={vars({ "--ar": ar[k] })}>
             <button type="button" aria-label={`${english() ? "Open" : "Открыть"}: ${own(g.who)}, ${g.when}`} onClick={() => setOpen(k)}>
               {pic && <Pic src={pic} sizes="(min-width: 735px) 32vw, 48vw" />}
               <span className="mds-tile-time"><PlayGlyph />{it.length === 1 ? clock(first.dur) ?? t("Видео") : english() ? `${v} video${v === 1 ? "" : "s"}${f ? `, ${f} photo${f === 1 ? "" : "s"}` : ""}` : many(v, "видео", "видео", "видео") + (f ? `, ${f} фото` : "")}</span>
