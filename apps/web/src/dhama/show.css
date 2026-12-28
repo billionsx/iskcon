@@ -625,6 +625,21 @@
 
 /* ════ галереи: четырнадцать раскладок, кадр везде целиком, ни одна не держит страницу (galleries.tsx) ════ */
 .mds-look { padding: var(--mds-gap) 0 0; }
+/* личности, как модели у Apple */
+.mds-cast { --edge: max(22px, calc((100vw - 1180px) / 2)); } .mds-cast-head { padding: 0 var(--edge); } .mds-cast .mds-headline { margin: 0; max-width: none; text-align: left; }
+.mds-cast-pills { display: flex; gap: 8px; margin: clamp(18px, 2.2vw, 30px) 0 clamp(18px, 2.2vw, 28px); padding: 0 var(--edge); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; } .mds-cast-pills::-webkit-scrollbar { display: none; }
+.mds-cast-pills button { flex: none; height: 44px; padding: 0 20px; border: none; border-radius: 22px; cursor: pointer; white-space: nowrap; color: rgba(245, 245, 247, 0.86); background: rgba(255, 255, 255, 0.1); font-family: var(--font-text); font-size: 15px; font-weight: 500; letter-spacing: -0.012em; transition: color 0.25s var(--mds-ease), background-color 0.25s var(--mds-ease); }
+.mds-cast-pills button[aria-pressed="true"] { color: rgb(0, 0, 0); background: rgb(245, 245, 247); } .mds-cast button:focus-visible { outline: 2px solid var(--mds-gold-a); outline-offset: 3px; }
+.mds-cast ul { display: flex; gap: 14px; margin: 0; padding: 0 var(--edge) 4px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: var(--edge); scrollbar-width: none; } .mds-cast ul::-webkit-scrollbar { display: none; }
+.mds-cast li { flex: 0 0 min(66vw, 372px); scroll-snap-align: start; }
+.mds-cast li button { display: block; width: 100%; padding: 0; border: none; background: none; cursor: pointer; text-align: left; color: var(--mds-ink); border-radius: 28px; }
+.mds-cast li i { display: block; overflow: hidden; border-radius: 28px; aspect-ratio: 744 / 784; background: rgb(28, 14, 22); transform: translateZ(0); } .mds-cast li img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--mds-ease); }
+.mds-cast li strong { display: block; margin: 18px 4px 0; font-family: var(--font-display); font-size: 21px; line-height: 1.2; font-weight: 600; letter-spacing: -0.018em; text-wrap: balance; } .mds-cast li span { display: block; margin: 6px 4px 0; font-family: var(--font-text); font-size: 15px; line-height: 1.38; font-weight: 400; letter-spacing: -0.008em; color: rgba(245, 245, 247, 0.62); text-wrap: pretty; }
+.mds-cast-ways { display: flex; justify-content: flex-end; gap: 12px; margin-top: 22px; padding: 0 var(--edge); }
+@media (hover: hover) { .mds-cast li button:hover img { transform: scale(1.035); } }
+@media (min-width: 760px) { .mds-cast ul { gap: 20px; } .mds-cast li { flex-basis: min(31vw, 372px); } }
+@media (prefers-reduced-motion: no-preference) { .mds-cast li { animation: mds-lineup 0.6s calc(var(--i) * 0.05s) var(--mds-ease) both; } }
+@keyframes mds-lineup { from { opacity: 0; transform: translateY(14px) scale(0.94); } to { opacity: 1; transform: none; } }
 .mds-look-title { margin-bottom: clamp(18px, 2.4vw, 30px); padding: 0 var(--mds-gutter); text-align: center; }
 .mds-pic { position: relative; display: block; padding: 0; border: none; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .mds-pic img { display: block; width: 100%; height: auto; background: var(--mds-card); }
@@ -957,7 +972,7 @@
 .mds-kin { max-width: 1180px; margin: clamp(56px, 8vw, 120px) auto 0; padding: 0; list-style: none; display: grid; gap: 56px; } .mds-kin li { min-width: 0; } .mds-kin img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; border-radius: clamp(18px, 2vw, 26px); } .mds-kin figure { margin: 0; }
 .mds-kin small { display: block; margin-top: 20px; font-family: var(--font-text); font-size: clamp(15px, 1.2vw, 18px); line-height: 1.35; color: var(--mds-gold-a); } .mds-kin .word small { margin-top: 0; padding-top: 22px; border-top: 1px solid var(--mds-line); }
 .mds-kin h3 { margin: 4px 0 0; font-family: var(--font-display); font-size: clamp(23px, 1.9vw, 30px); line-height: 1.14; font-weight: 600; letter-spacing: -0.02em; color: var(--mds-ink); text-wrap: balance; } .mds-kin blockquote { max-width: 25em; margin: 12px 0 0; font-size: clamp(17px, 1.25vw, 20px); line-height: 1.42; color: rgb(214, 214, 219); text-wrap: pretty; } .mds-kin .mds-src { margin-top: 14px; }
-@media (min-width: 760px) { .mds-kin { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; } .mds-kin li { display: grid; grid-template-rows: subgrid; align-content: start; grid-row: span 3; padding-bottom: 72px; } .mds-kin li.word { grid-row: span 2; } }
+@media (min-width: 760px) { .mds-kin { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; } .mds-kin li { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; align-content: start; grid-row: span 3; padding-bottom: 72px; } .mds-kin li.word { grid-row: span 2; } }
 @media (min-width: 1000px) { .mds-kin { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mds-kin li:nth-last-child(-n + 3) { padding-bottom: 0; } }
 
 /* одна мысль во весь экран */

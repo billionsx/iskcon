@@ -164,7 +164,53 @@ const Rhythm = ({ s, tap }: Look) => <div className="mds-rhythm" data-free>{s.im
 /** 17 · Полотна: на телефоне каждое следующее ложится поверх прежнего, на широком экране стоят рядом. */
 const Triptych = ({ s, tap }: Look) => <div className="mds-triptych">{s.images.map((_, k) => <div key={k}>{tap(k, undefined, undefined, "(min-width: 760px) 33vw, 100vw")}</div>)}</div>;
 
-const LOOKS = { cinema: Cinema, wall: Wall, ribbon: Ribbon, stack: Faces, drift: Drift, showcase: Showcase, cloth: Cloth, walk: Walk, spread: Spread, rivers: Rivers, deck: Deck, panels: Panels, bento: Bento, depth: Album, deities: Deities, rhythm: Rhythm, triptych: Triptych };
+/**
+ * 18 · Личности, как модели у Apple: ровные карточки, фигура крупно и чётко, вокруг мягко уходит из резкости фон её же снимка
+ * (tools/dhama/who.py; лики и формы не меняются). Сверху — группы из полного списка. Нажатие открывает сам снимок целиком.
+ * Слово владельца 28.12.2026: «Например, как там отображены модели. Модели iPhone, MacBook». Имя → [снимок, группа, кто это].
+ */
+const WAVES = ["Герои Гауранга Лилы", "Вторая и третья волны", "Беспрецедентная волна"] as const;
+const WHO: Record<string, [string, 0 | 1 | 2, string]> = {
+  "Шрила Мадхавендра Пури": ["madhavendra", 0, "Духовный учитель Шрилы Ишвары Пури"],
+  "Шримати Джахнава Тхакурани": ["jahnava", 0, "Дорогая супруга Нитьянанды Прабху"],
+  "Шрила Сварупа Дамодара Госвами": ["svarupa", 0, "Секретарь и неразлучный спутник Гауранги Махапрабху"],
+  "Шрила Рамананда Рай": ["ramananda", 0, "Собеседник Гауранги Махапрабху в разговоре о высшей любви"],
+  "Шрила Рагхунатх дас Госвами": ["raghunatha-dasa", 0, "Один из шести Госвами Вриндавана"],
+  "Шрила Прабодхананда Сарасвати Тхакур": ["prabodhananda", 0, "Автор «Шри Чайтанья-чандрамриты»"],
+  "Шрила Бхугарбха Госвами": ["bhugarbha", 0, "Близкий друг Шрилы Локанатхи Госвами"],
+  "Шрила Нарахари Саркар Тхакур": ["narahari", 0, "Из Шрикханды. Его очень любил Гауранга Махапрабху"],
+  "Шрила Шивананда Сена": ["shivananda", 0, "Каждый год вёл преданных из Бенгалии в Джаганнатха Пури"],
+  "Шрила Нрисимхананда Брахмачари": ["nrisimhananda", 0, "В уме украсил дорогу Гауранги Махапрабху во Вриндаван"],
+  "Шрила Баладева Видьябхушана": ["baladeva", 1, "Автор «Говинда-бхашьи»"],
+  "Е.М. Ямуна Деви Даси": ["yamuna", 2, "Ученица Шрилы Прабхупады. Её голос звучит в молитвах «Говиндам»"],
+  "Е.С. Индрадьюмна Свами Махарадж": ["indradyumna", 2, "Ученик Шрилы Прабхупады. Проводит фестивали в Польше"],
+  "Е.С. Шачинандана Свами Махарадж": ["sacinandana", 2, "Ученик Шрилы Прабхупады. Учит глубокому повторению святого имени"],
+  "Е.С. Бхакти Тиртха Свами Махарадж": ["bhakti-tirtha", 2, "Ученик Шрилы Прабхупады. Проповедовал в Африке и Америке"],
+  "Е.С. Дханурдхара Свами Махарадж": ["dhanurdhara", 2, "Ученик Шрилы Прабхупады. Автор книги «Волны преданности»"],
+  "Е.С. Харикеша Свами Махарадж": ["harikesha", 2, "Ученик Шрилы Прабхупады. Издавал его книги на многих языках Европы"],
+  "Е.С. Кадамба Канана Свами Махарадж": ["kadamba-kanana", 2, "Киртания и проповедник. Был президентом храма Кришны и Баларамы во Вриндаване"],
+};
+const Way = ({ d }: { d: string }) => <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden><path d={d} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /></svg>;
+function Cast({ s, show }: { s: Shots; show: (i: number) => void }) {
+  const row = useRef<HTMLUListElement>(null); const [g, setG] = useState(-1), [end, setEnd] = useState([true, false]);
+  const all = Object.entries(WHO).map(([name, w]) => ({ name, img: w[0], g: w[1], line: w[2], i: s.caps.findIndex((c) => c === name || c === t(name)) })).filter((x) => x.i >= 0);
+  const list = g < 0 ? all : all.filter((x) => x.g === g);
+  const look = () => { const el = row.current; if (el) setEnd([el.scrollLeft < 8, el.scrollLeft > el.scrollWidth - el.clientWidth - 8]); };
+  useEffect(() => { const el = row.current; if (el) el.scrollLeft = 0; look(); window.addEventListener("resize", look); return () => window.removeEventListener("resize", look); }, [g]);
+  const go = (k: number) => { const el = row.current, c = el?.children[0] as HTMLElement | undefined; if (el && c) el.scrollBy({ left: k * Math.max(1, Math.floor((el.clientWidth - 40) / (c.offsetWidth + 20)) - 1) * (c.offsetWidth + 20), behavior: "smooth" }); };
+  return (
+    <div className="mds-cast">
+      <div className="mds-cast-head"><h2 className="mds-headline mds-reveal">{typo(s.eyebrow ?? "")}</h2></div>
+      <div className="mds-cast-pills" role="group" aria-label={t("Группы")}>{["Все", ...WAVES].map((x, k) => <button key={x} type="button" aria-pressed={g === k - 1} onClick={() => setG(k - 1)}>{typo(x)}</button>)}</div>
+      <ul ref={row} key={g} onScroll={look}>{list.map((x, k) => (
+        <li key={x.name} style={vars({ "--i": Math.min(k, 5) })}><button type="button" aria-label={english() ? `Open photo: ${t(x.name)}` : `Открыть фото: ${x.name}`} onClick={() => show(x.i)}><i><img src={`/who/${x.img}.webp`} width={744} height={784} alt="" loading="lazy" decoding="async" draggable={false} /></i><strong>{typo(x.name)}</strong><span>{typo(x.line)}</span></button></li>
+      ))}</ul>
+      <div className="mds-cast-ways"><button type="button" className="mds-arrow" aria-label={t("Предыдущее фото")} disabled={end[0]} onClick={() => go(-1)}><Way d="M14.5 5.5L8 12l6.5 6.5" /></button><button type="button" className="mds-arrow" aria-label={t("Следующее фото")} disabled={end[1]} onClick={() => go(1)}><Way d="M9.5 5.5L16 12l-6.5 6.5" /></button></div>
+    </div>
+  );
+}
+
+const LOOKS = { cinema: Cinema, wall: Wall, ribbon: Ribbon, stack: Faces, drift: Drift, showcase: Showcase, cloth: Cloth, walk: Walk, spread: Spread, rivers: Rivers, deck: Deck, panels: Panels, bento: Bento, depth: Album, deities: Deities, rhythm: Rhythm, triptych: Triptych, cast: Ribbon };
 export type LookName = keyof typeof LOOKS;
 /** Порядок раскладок по ходу страницы: соседние не похожи. */
 export const LOOK_ORDER: LookName[] = ["cinema", "wall", "ribbon", "stack", "drift", "showcase", "cloth", "walk", "spread", "rivers", "deck", "panels", "bento", "depth"];
@@ -178,8 +224,8 @@ export function Gallery({ look, ...s }: Shots & { look: LookName }) {
   );
   return (
     <>
-      {s.eyebrow && <div className="mds-eyebrow mds-look-title mds-reveal">{typo(s.eyebrow)}</div>}
-      <V s={s} tap={tap} n={n} />
+      {look !== "cast" && s.eyebrow && <div className="mds-eyebrow mds-look-title mds-reveal">{typo(s.eyebrow)}</div>}
+      {look === "cast" ? <Cast s={s} show={setOpen} /> : <V s={s} tap={tap} n={n} />}
       {open !== null && <FilmViewer frames={s.images.map((src, i) => ({ kind: "image", src, title: s.caps[i] ? typo(s.caps[i] as string) : null }))} start={open} onClose={() => setOpen(null)} />}
     </>
   );

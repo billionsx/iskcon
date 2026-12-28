@@ -66,7 +66,7 @@ function Aside({ s, k }: { s: Extract<Life, { t: "aside" }>; k: Kit }) {
       <div className="mds-aside-pic"><div>{s.photos.map((x, i) => <img key={i} className={i === pic ? "on" : undefined} src={x.src} alt={x.alt ? typo(x.alt) : ""} width={x.ar[0]} height={x.ar[1]} style={{ objectPosition: x.at }} loading="lazy" decoding="async" />)}</div></div>
       <div className="mds-aside-say">{s.steps.map((x, i) => <figure key={i} data-i={i} className={i === at ? "on" : undefined}><Lead x={x} k={k} />{x.note && <p className="mds-aside-note">{typo(own(x.note))}</p>}</figure>)}</div>
     </div>
-    {s.kin && <ul className="mds-kin">{s.kin.map((x, i) => <li key={i} className={"mds-reveal" + (x.photo ? "" : " word")}>{x.photo ? <Photo x={x.photo} /> : null}<div><small>{typo(x.from)}</small><h3>{typo(x.name)}</h3></div><figure><Quote x={x} k={k} /></figure></li>)}</ul>}
+    {s.kin && <ul className="mds-kin">{s.kin.map((x, i) => <li key={i} className={"mds-reveal" + (x.photo ? "" : " word")}>{x.photo ? <Photo x={x.photo} /> : null}<div><small>{typo(x.from)}</small><h3>{typo(x.name).replace(/\u00a0/g, " ")}</h3></div><figure><Quote x={x} k={k} /></figure></li>)}</ul>}
     </section>
   );
 }
