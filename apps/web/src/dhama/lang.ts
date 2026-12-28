@@ -25,10 +25,14 @@ export function readLang() {
 }
 export function setLang(to: Lang) {
   try { localStorage.setItem(KEEP, to); } catch { /* память браузера закрыта — язык живёт в адресе */ }
-  const go = () => { lang = to; const at = here(); if (at === "/" || at === EN) history.replaceState(history.state, "", to === "en" ? EN : "/"); tell(); };
+  const go = () => { lang = to; const at = here(); if (at === "/" || at === EN) history.replaceState(history.state, "", (to === "en" ? EN : "/") + location.hash); tell(); };
   if (to === "en" && !dict) void load().then(() => { if (dict) go(); }); else go();   // английские слова сначала приходят, потом страница меняется
 }
-export const english = () => lang === "en" && dict !== null;
+let source = false;
+export const english = () => lang === "en" && dict !== null && !source;
+/** Страница собирается по-русски и только потом переводится: порядок частей держится на русских словах, и на английской странице история
+ *  уезжала в другую часть (нашлось 28.12.2026). */
+export function inRussian<T>(f: () => T): T { source = true; try { return f(); } finally { source = false; } }
 /** Адрес первой страницы на языке читателя. */
 export const homePath = () => (lang === "en" ? EN : "/");
 /** ru · en · wait — английские слова ещё в пути. */

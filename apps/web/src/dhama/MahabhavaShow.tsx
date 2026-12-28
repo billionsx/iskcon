@@ -17,12 +17,13 @@ import "./show.css";
 import { PlayGlyph, type Guest } from "./DhamaGuests";
 import { FilmViewer, type Frame } from "./FilmViewer";
 import { SCRIPTURE_VOICE } from "../ui/voice";
-import { GlobeCanvas, Loop, Menu, Pin, River, WaveCanvas, calm, entry, progress, step as at } from "./stage";
+import { GlobeCanvas, Loop, Pin, River, WaveCanvas, calm, drawWave, entry, progress, step as at } from "./stage";
 import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName } from "./galleries";
-import { Vision, type VisionFx, type VisionPart } from "./visions";
-import { english, setLang, t, tr, useLang } from "./lang";
+import { Course } from "./course";
+import { Vision, flatDraws, rehearseScenes, type VisionFx, type VisionPart } from "./visions";
+import { english, setLang, t, tr, useLang, inRussian } from "./lang";
 import { warmFlora } from "./flora"; import { warmShades } from "./shade";
-import { BhaktiPath } from "./path";
+import { drawPath, BhaktiPath } from "./path";
 
 interface Block { kind: string; text: string | null; image: string | null }
 
@@ -411,7 +412,7 @@ function Road({ s }: { s: Extract<Scene, { t: "road" }> }) {
 
 /** Связка частей: красная нить входит сверху, на ней узел и одна-две фразы, из которых вытекает дальнейшее. */
 const Bridge = ({ n, title, say: text }: { n: number; title: string; say: string }) => (
-  <section className="mds-scene mds-bridge" data-ch={typo(title)} data-p><div className="mds-col" style={{ maxWidth: 1024 }}>
+  <section className="mds-scene mds-bridge" data-ch={typo(title)} data-part={n} data-p><div className="mds-col" style={{ maxWidth: 1024 }}>
     <i className="mds-thread" aria-hidden><b /></i>
     <div className="mds-reveal"><h2 className="mds-eyebrow">{n}. {typo(title)}</h2><p>{say(typo(text))}</p></div>
   </div></section>
@@ -549,18 +550,19 @@ const Hero = ({ wide, tall, side }: { wide: string; tall: string; side: boolean 
 
 export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: Block[]; onBack: () => void; cover?: boolean; onOpen?: (id: string) => void }) {
   const root = useRef<HTMLDivElement>(null);
-  const lang = useLang(); const { scenes, hero, lead, extras } = useMemo(() => tr(build(blocks)), [blocks, lang]);
+  const lang = useLang(); const { scenes, hero, lead, extras } = useMemo(() => tr(inRussian(() => build(blocks))), [blocks, lang]);
   /* язык меняется на том же месте страницы: запоминаем сцену под глазами и долю её высоты, после смены слов возвращаемся туда же */
-  const seat = useRef<{ i: number; f: number } | null>(null);
+  const seat = useRef<{ i: number; f: number; by: string; d: number } | null>(null); const mark = (n: Element) => n.getAttribute("data-part") ?? n.querySelector("img")?.getAttribute("src") ?? "";   // на двух языках блоков бывает поровну не всегда: место узнаём по снимку или по номеру части
   const swap = () => {
     const el = root.current, all = [...(el?.querySelector(".mds-main")?.children ?? [])]; const i = all.findIndex((n) => n.getBoundingClientRect().bottom > 80);
-    if (el && el.scrollTop > el.clientHeight * 0.6 && i >= 0) { const r = all[i].getBoundingClientRect(); seat.current = { i, f: (80 - r.top) / Math.max(1, r.height) }; } else seat.current = null;
+    if (el && el.scrollTop > el.clientHeight * 0.6 && i >= 0) { const r = all[i].getBoundingClientRect(); let d = 0; while (d < i && !mark(all[i - d])) d++; seat.current = { i, f: (80 - r.top) / Math.max(1, r.height), by: mark(all[i - d]), d }; } else seat.current = null;
     setLang(english() ? "ru" : "en");
   };
   useLayoutEffect(() => {
     document.documentElement.lang = lang === "en" ? "en" : "ru"; const el = root.current, at = seat.current; if (!el || !at || lang === "wait") return; seat.current = null;
-    const land = () => { const n = el.querySelector(".mds-main")?.children[at.i]; if (!n) return; const r = n.getBoundingClientRect(); el.scrollTop += r.top + r.height * at.f - 80; };
-    land(); requestAnimationFrame(land); const late = setTimeout(land, 250); return () => clearTimeout(late);
+    const land = () => { const all = [...(el.querySelector(".mds-main")?.children ?? [])], k = at.by ? all.findIndex((x) => mark(x) === at.by) : -1; const n = k < 0 ? all[at.i] : all[k + at.d]; if (!n) return; const r = n.getBoundingClientRect(); el.scrollTop += r.top + r.height * at.f - 80; };
+    let free = false; const stop = () => { free = true; }; el.addEventListener("wheel", stop, { once: true, passive: true }); el.addEventListener("touchstart", stop, { once: true, passive: true });
+    land(); requestAnimationFrame(land); const late = [120, 300, 600, 1000, 1600].map((ms) => setTimeout(() => { if (!free) land(); }, ms)); return () => { late.forEach(clearTimeout); el.removeEventListener("wheel", stop); el.removeEventListener("touchstart", stop); };
   }, [lang]);
   useEffect(() => () => { document.documentElement.lang = "ru"; }, []);
 
@@ -568,6 +570,8 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     const flora = window.setTimeout(warmFlora, 900);   // листва приходит заранее, но не раньше первого экрана
     const el = root.current; if (!el) return;
     const glass = window.setTimeout(() => warmShades(el.clientWidth > 1100), 1500);
+    let hush = 0; const still = () => performance.now() - hush > 420; const stir = () => { hush = performance.now(); }; el.addEventListener("scroll", stir, { passive: true }); let undo: (() => void) | null = null;
+    const drill = calm() ? 0 : window.setTimeout(() => { undo = rehearseScenes([drawPath, drawWave, ...flatDraws(scenes.map((s) => ("fx" in s ? String(s.fx) : "")))], el.clientWidth, el.clientHeight, still); }, 2600);
     el.classList.toggle("mds-calm", calm());   // «уменьшение движения»: сцены не закрепляются, шаги стоят подряд
     // появления
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: el, threshold: 0, rootMargin: "0px 0px 30% 0px" }   /* порог 0: высокая сцена (гости) никогда не наберёт долю видимости */);
@@ -575,9 +579,9 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     // узлы, появившиеся позже (поворот экрана пересобирает столбцы гостей), иначе остались бы невидимыми
     const late = new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (!(n instanceof Element)) return; if (n.matches(".mds-reveal:not(.in)")) io.observe(n); n.querySelectorAll(".mds-reveal:not(.in)").forEach((x) => io.observe(x)); })));
     late.observe(el, { childList: true, subtree: true });
-    // снимки просятся за два экрана: к ним подходят, когда они уже на месте
-    const early = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; (e.target as HTMLImageElement).loading = "eager"; early.unobserve(e.target); }), { root: el, rootMargin: "200% 60%" });
-    el.querySelectorAll("img[loading=lazy]").forEach((n) => early.observe(n));
+    // снимки просятся целым блоком и задолго: ряд, который листается вбок, сам свои дальние снимки не попросит, и вместо фото стояли пустые рамки
+    const early = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; early.unobserve(e.target); e.target.querySelectorAll<HTMLImageElement>("img[loading=lazy]").forEach((x) => { x.loading = "eager"; }); }), { root: el, rootMargin: el.clientWidth > 760 ? "700% 0px" : "500% 0px" });
+    [...(el.querySelector(".mds-main")?.children ?? [])].forEach((n) => early.observe(n));
     // в работе только то, что рядом с экраном. Страница длинная, под две сотни экранов; браузер держал её всю и на каждом кадре
     // заново перебирал слои. Блок, ушедший дальше двух экранов, сохраняет свою высоту, а его содержимое браузер не трогает.
     const kids = [...(el.querySelector(".mds-main")?.children ?? [])].filter((n): n is HTMLElement => n instanceof HTMLElement), able = "contentVisibility" in document.documentElement.style; let wide = el.clientWidth, again = 0;
@@ -591,18 +595,21 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     const nav = el.querySelector<HTMLElement>(".mds-nav"), bar = el.querySelector<HTMLElement>(".mds-progress"), first = el.querySelector<HTMLElement>(".mds-hero-pin");
     const near = new Set<HTMLElement>(); const parts = new Map<HTMLElement, HTMLElement[]>();
     let tall = el.scrollHeight; const grow = new ResizeObserver(() => { tall = el.scrollHeight; }); const main = el.querySelector(".mds-main"); if (main) grow.observe(main);
+    // --p нужен только тем, кого двигают стили; сцене на холсте он ни к чему, а каждая его запись — пересчёт стилей всего блока
+    const MOVED = ".mds-hero, .mds-words, .mds-path, .mds-figure.wide, .mds-way-line, .mds-union, .mds-river, .mds-two, .mds-chain, .mds-thread", mine = new Map<HTMLElement, boolean>();
+    const moved = (n: HTMLElement) => { let k = mine.get(n); if (k === undefined) mine.set(n, (k = n.matches(MOVED) || !!n.querySelector(MOVED))); return k; };
     const paint = () => {
       raf = 0; const vh = el.clientHeight; const top = el.scrollTop;
       const now = performance.now(); const quick = Math.abs(top - lastTop) / Math.max(1, now - lastAt) > vh * 0.0026; lastTop = top; lastAt = now;   // быстрый свайп: слова сцены ждут, пока ход успокоится
       const seen = [...near].map((n) => [n, n.getBoundingClientRect()] as const);
-      nav?.classList.toggle("lit", top > vh * 0.78);
+      nav?.toggleAttribute("data-lit", top > vh * 0.78);
       if (first) first.style.visibility = top > vh * 1.3 ? "hidden" : "visible";
       if (bar) bar.style.transform = `scaleX(${Math.max(0, Math.min(1, top / Math.max(1, tall - vh))).toFixed(4)})`;
       for (const [n, r] of seen) {
         const kind = n.dataset.p; if (kind === "pin") { const e = Math.max(0, Math.min(1, 1 - r.top / Math.max(1, vh))); entry.set(n, e); n.classList.toggle("soon", e < 0.86); }
         const raw = kind === "hero" ? top / Math.max(1, vh) : kind === "pin" ? -r.top / Math.max(1, r.height - vh) : (vh * 0.9 - r.top) / (r.height + vh * 0.42);
         const p = Math.max(0, Math.min(1, raw)); const was = progress.get(n);
-        if (was === undefined || Math.abs(p - was) > 0.0004 || ((p === 0 || p === 1) && p !== was)) { progress.set(n, p); n.style.setProperty("--p", p.toFixed(4)); }
+        if (was === undefined || Math.abs(p - was) > 0.0004 || ((p === 0 || p === 1) && p !== was)) { progress.set(n, p); if (moved(n)) n.style.setProperty("--p", p.toFixed(4)); }
         const all = kind === "pin" ? Number(n.dataset.steps ?? 0) : 0; if (!all) continue;
         const x = p * (all + 0.8); const cur = Number(n.dataset.k ?? -1); let to = Math.min(all - 1, Math.floor(x));   // последний шаг стоит дольше
         if (Math.abs(to - cur) === 1 && (to > cur ? x - to : cur - x) < 0.07) to = cur;   // у самой границы шаг не мечется туда и обратно
@@ -619,7 +626,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     function onScroll() { if (!raf) raf = requestAnimationFrame(paint); }
     el.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", onScroll);
     paint();
-    return () => { clearTimeout(flora); clearTimeout(glass); clearTimeout(settle); clearTimeout(again); calmly.disconnect(); kids.forEach(show); window.removeEventListener("resize", turned); clearTimeout(rest); io.disconnect(); late.disconnect(); early.disconnect(); watch.disconnect(); grow.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+    return () => { clearTimeout(drill); undo?.(); el.removeEventListener("scroll", stir); clearTimeout(flora); clearTimeout(glass); clearTimeout(settle); clearTimeout(again); calmly.disconnect(); kids.forEach(show); window.removeEventListener("resize", turned); clearTimeout(rest); io.disconnect(); late.disconnect(); early.disconnect(); watch.disconnect(); grow.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
   }, [scenes]);
 
   let afterChapter = false; let numsShown = scenes.some((s) => s.t === "nums");
@@ -652,7 +659,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         if (proofs) out.push(proofs);
         if (!numsShown) { numsShown = true; out.push(nums(`${i}n`)); }
         break;
-      case "bridge": if (s.fx) { out.push(<Vision key={i} fx={s.fx} chapter={s.title} parts={[{ text: s.say, own: true, eyebrow: `${s.n}. ${s.title}` }, ...(s.more ?? [])]} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break; } out.push(<Bridge key={i} n={s.n} title={s.title} say={s.say} />); break;
+      case "bridge": if (s.fx) { out.push(<Vision key={i} fx={s.fx} chapter={s.title} part={s.n} parts={[{ text: s.say, own: true, eyebrow: `${s.n}. ${s.title}` }, ...(s.more ?? [])]} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break; } out.push(<Bridge key={i} n={s.n} title={s.title} say={s.say} />); break;
       case "nums": out.push(nums(`${i}n`)); break;
       case "verses": out.push(<Proofs key={i} items={s.items} center={false} narrow={false} free icons={extras.icons} />); break;
       case "chapter":
@@ -725,7 +732,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
   return (
     <div ref={root} className="mds" lang={lang === "en" ? "en" : "ru"} aria-busy={lang === "wait" || undefined}>
       <div className="mds-progress" aria-hidden />
-      <Menu name={name} root={root} onBack={cover ? undefined : onBack} onLang={swap} />
+      <Course name={name} root={root} page={lang} onBack={cover ? undefined : onBack} onLang={swap} />
       <section className="mds-hero" data-p="hero">
         <div className="mds-hero-pin">
           {hero && <Hero wide={extras.hero_tall ?? hero} tall={extras.hero_tall ?? HERO_TALL} side={!!extras.hero_tall} />}

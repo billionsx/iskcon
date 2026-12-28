@@ -72,7 +72,7 @@ const rayfan = () => stamp("rayfan", 768, (g, n) => {
 });
 const spark = (g: CanvasRenderingContext2D, x: number, y: number, r: number, a: number) => { if (a <= 0.01 || r <= 0) return; g.globalAlpha = a > 1 ? 1 : a; g.drawImage(glow(), x - r, y - r, r * 2, r * 2); };
 
-const drawPath: Draw = (g, w, h, p, t) => {
+export const drawPath: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h);
   const still = t === 0 && p === 1; const q = still ? 9.4 : p * SPAN; const wide = w >= 900;
   const flood = still ? 0 : smooth((q - LIGHT + 0.42) / 0.55); const tip = reach(q);

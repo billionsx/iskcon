@@ -31,7 +31,7 @@ const run = p.evaluate(async ([mode, part, parts]) => {
   const add = (k, i, d, j) => { const q = by.get(i) ?? { k, i, n: 0, sum: 0, slow: 0, max: 0, js: 0 }; q.n++; q.sum += d; q.js += j; if (d > 34) q.slow++; if (d > q.max) q.max = d; by.set(i, q); if (d > 100) worst.push([Math.round(d), Math.round(performance.timeOrigin + performance.now()), Math.round(j), window.__etc.join("+"), `${window.__im[0]} сн ${window.__im[1].toFixed(1)} Мп`, i, k]); window.__etc.length = 0; window.__im[0] = window.__im[1] = 0; };
   const census = () => { let px = 0; for (const w of window.__cv) { const c = w.deref(); if (c && c.isConnected) px += c.width * c.height; } if (px > peak) peak = px; const v = [...document.querySelectorAll("video")].filter((x) => !x.paused).length; if (v > played) played = v; };
   if (mode === "scroll") {
-    let y = end0 * part / parts, stop = end0 * (part + 1) / parts, last = 0, js = window.__js, f = 0; el.scrollTop = y; await new Promise((ok) => setTimeout(ok, 1500));
+    let y = end0 * part / parts, stop = end0 * (part + 1) / parts, last = 0, js = window.__js, f = 0; el.scrollTop = y; await new Promise((ok) => setTimeout(ok, /Chrome/.test(navigator.userAgent) ? 9000 : 1500));
     while (y < stop) { const t = await frame(); const j = window.__js - js; js = window.__js; if (last) { const mid = y + vh / 2; const i = pins.findIndex((x) => mid >= x.a && mid < x.z); add(i < 0 ? "поток" : pins[i].k, i, t - last, j); y += Math.min(160, (t - last)) * vh / 900; el.scrollTop = y; } last = t; if (++f % 20 === 0) census(); }
   } else {
     const list = pins.map((x, i) => ({ ...x, i })).filter((x) => x.pin).filter((_, k) => k % parts === part);

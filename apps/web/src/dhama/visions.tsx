@@ -272,7 +272,12 @@ const drawYears: Draw = (g, w, h, p, t) => {
   const X = (x: number) => { const near = w / 2 + (x - fx) * zoom; return back >= 1 ? left + x : near + (left + x - near) * back; }; const Yy = (y: number) => { const near = h * 0.34 + (y - fy) * zoom; return back >= 1 ? box.y + y : near + (box.y + y - near) * back; };
   const s = Math.max(1, cell * 0.56 * Math.pow(zoom, 0.72));
   const paint = (from: number, to: number, style: string) => { g.fillStyle = style; for (let i = from; i < to; i++) { const x = X((i % cols + 0.5) * cell), y = Yy((Math.floor(i / cols) + 0.5) * cell); if (x < -s || x > w + s || y < -s || y > h * 0.66) continue; if (s > 3.4) { g.globalAlpha = smooth((Math.min(x, w - x) / w - 0.03) / 0.16); g.beginPath(); g.arc(x, y, s / 2, 0, TAU); g.fill(); g.globalAlpha = 1; } else g.fillRect(x - s / 2, y - s / 2, s, s); } };
-  g.globalCompositeOperation = "source-over"; paint(past, 10000, `rgba(140,146,170,${(0.3 + 0.12 * back).toFixed(2)})`); paint(0, past, "rgb(244,208,112)");
+  g.globalCompositeOperation = "source-over";
+  if (back >= 1) {   // поле встало: десять тысяч точек — одна готовая картинка, а не десять тысяч рисунков на каждом кадре
+    const d = Math.min(2, window.devicePixelRatio || 1), W = cell * cols, V = cell * rows; const f = stamp(`years${Math.round(W)}x${Math.round(V)}`, 1, () => { /* размер ниже */ });
+    if (f.width === 1) { f.width = Math.ceil(W * d); f.height = Math.ceil(V * d); const q = f.getContext("2d"); if (q) { q.scale(d, d); for (let i = 0; i < 10000; i++) { q.fillStyle = i < past ? "rgb(244,208,112)" : "rgba(140,146,170,0.42)"; q.fillRect((i % cols + 0.5) * cell - s / 2, (Math.floor(i / cols) + 0.5) * cell - s / 2, s, s); } } }
+    g.globalAlpha = 1; g.drawImage(f, left, box.y, W, V);
+  } else { paint(past, 10000, `rgba(140,146,170,${(0.3 + 0.12 * back).toFixed(2)})`); paint(0, past, "rgb(244,208,112)"); }
   g.globalCompositeOperation = "lighter"; light(g, X(((past - 1) % cols + 0.5) * cell), Yy((Math.floor((past - 1) / cols) + 0.5) * cell), Math.max(9, s * 2.4) * (1 + 0.1 * Math.sin(t * 2.4)), 1); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
 };
 
@@ -446,6 +451,8 @@ const CREST = [[1.7, 0.3], [3.5, 0.38], [5.3, 0.46]] as const;   // середи
 const swell = (x: number) => CREST.reduce((s, [c, a]) => s + a * Math.exp(-Math.pow((x - c) / 0.62, 2)), 0) + 0.03 * Math.sin(x * 5.2);
 /** Камни нити — ачарьи. Слово владельца 28.12.2026: «Лучше в этой шкале показывать подписи ачарьев». */
 const SEERS: [number, string][] = [[0.8, "Гауранга\nМахапрабху"], [1.4, "Шрила Рупа\nГосвами"], [2, "Шрила Рагхунатха дас\nи Шрила Джива\nГосвами"], [2.6, "Шрила Кришнадаса\nКавираджа Госвами"], [3.2, "Шрила Шринивас\nАчарья"], [3.8, "Шрила Нароттам дас\nТхакур"], [5, "Шрила Вишванатха\nЧакраварти Тхакур"], [5.6, "Шрила Баладева\nВидьябхушана и Шрила\nДжаганнатха дас Бабаджи"], [6.1, "Шрила Бхактивинода\nТхакур"], [6.55, "Шрила Гаура Кишора\nдас Бабаджи"], [7, "Шрила\nБхактисиддханта\nСарасвати Тхакур"], [7.5, "Шрила\nПрабхупада"]];
+/** На широком экране последние камни стоят просторнее: имена не касаются ни друг друга, ни соседних камней. */
+const ROOMY: Record<number, number> = { 6: 4.7, 7: 5.24, 8: 5.72, 9: 6.22 };
 const TIDES: [number, string][] = [[1.7, "Первая\nволна"], [3.5, "Вторая\nволна"], [5.3, "Третья\nволна"], [7.5, "Беспрецедентная\nволна"]];
 const gem = () => stamp("gem", 256, (g) => {   // огранённый камень: площадка, короны граней и блики
   const P = (n: number, r: number, turn: number) => Array.from({ length: n }, (_, i) => { const a = (i / n) * TAU + turn; return [128 + Math.cos(a) * r, 128 + Math.sin(a) * r] as const; }); const rim = P(8, 118, TAU / 16), mid = P(8, 84, 0), table = P(8, 56, TAU / 16);
@@ -500,19 +507,20 @@ const drawWaves: Draw = (g, w, h, p, t) => {
     for (let j = 0; j < 7; j++) light(g, cx1(1.94, ro * (0.9 - j * 0.045)) + Math.sin(t + j) * 2, cy1(1.94, ro * (0.9 - j * 0.045)), ro * (0.09 + 0.03 * Math.sin(t * 2 + j * 2)), G * 0.7);
     g.globalCompositeOperation = "source-over";
   }
-  SEERS.forEach(([x], j) => {
-    const sx = X(x); if (sx < -unit || sx > w + unit) return; const last = j === SEERS.length - 1, head = j === 0 || j === 4, on = lit(x); const r = Math.max(unit * (last ? 0.16 : head ? 0.075 : 0.055), Math.min(w, 620) * (last ? 0.05 + 0.014 * G : head ? 0.024 : 0.018)) * (0.8 + 0.2 * on), y = Y(x); g.globalCompositeOperation = "lighter"; light(g, sx, y, r * (last ? 3.4 + G : 3.2), on * (last ? 0.9 : 0.5) * (0.9 + 0.1 * Math.sin(t * 1.6 + j))); g.globalCompositeOperation = "source-over";
+  const seat = (j: number) => (wide && ROOMY[j]) || SEERS[j][0];
+  SEERS.forEach((_, j) => {
+    const x = seat(j), sx = X(x); if (sx < -unit || sx > w + unit) return; const last = j === SEERS.length - 1, head = j === 0 || j === 4, on = lit(x); const r = Math.max(unit * (last ? 0.16 : head ? 0.075 : 0.055), Math.min(w, 620) * (last ? 0.05 + 0.014 * G : head ? 0.024 : 0.018)) * (0.8 + 0.2 * on), y = Y(x); g.globalCompositeOperation = "lighter"; light(g, sx, y, r * (last ? 3.4 + G : 3.2), on * (last ? 0.9 : 0.5) * (0.9 + 0.1 * Math.sin(t * 1.6 + j))); g.globalCompositeOperation = "source-over";
     if (on < 0.98) { g.globalAlpha = 1 - on * on; g.fillStyle = "rgb(8,7,6)"; g.beginPath(); g.arc(sx, y, r * 0.94, 0, TAU); g.fill(); } g.save(); g.translate(sx, y); g.rotate(Math.sin(t * 0.3 + j) * 0.12); g.globalAlpha = 0.3 + 0.7 * on; g.drawImage(gem(), -r, -r, r * 2, r * 2); g.restore(); g.globalAlpha = 1;
     if (on > 0.4) { const f = Math.pow(Math.max(0, Math.sin(t * 0.9 + j * 2.3)), 14); g.globalCompositeOperation = "lighter"; light(g, sx - r * 0.35, y - r * 0.4, r * (0.9 + f), 0.55 + 0.45 * f); g.globalCompositeOperation = "source-over"; }
   });
   /* подписи: имя над своим камнем, соседние — на двух высотах, чтобы не теснились; у края экрана имя тает */
   const write = (name: string, x: number, y: number, f: number, a: number, color: string, al: CanvasTextAlign = "center") => { if (a < 0.02) return; const L = name.split("\n"); g.font = `600 ${f}px ${face()}`; g.textAlign = al; g.textBaseline = "alphabetic"; g.globalAlpha = a; g.lineJoin = "round"; g.strokeStyle = "rgba(0,0,0,0.75)"; g.lineWidth = 4; L.forEach((q, i) => g.strokeText(q, x, y - (L.length - 1 - i) * f * 1.24)); g.fillStyle = color; L.forEach((q, i) => g.fillText(q, x, y - (L.length - 1 - i) * f * 1.24)); g.globalAlpha = 1; };
   const px = wide ? 14 : 12, taken: number[][] = []; const crown = X(7.5), cw = Math.min(w, 620) * 0.08; if (G > 0.02) taken.push([crown - cw - (wide ? 130 : 104), cy - (wide ? 50 : 46), crown + cw, cy + 4]); { const sx = X(7), y = Y(7); if (lit(7) > 0.02) taken.push([sx - (wide ? 134 : 118), y - (wide ? 62 : 52), sx, y + 2]); }
-  [...SEERS.keys()].sort((a, b) => Math.abs(SEERS[a][0] - eye) - Math.abs(SEERS[b][0] - eye)).forEach((j) => {   // ближние к взгляду имена встают первыми; если соседу не хватает места, он ждёт своей очереди
-    const [x, ru] = SEERS[j], name = word(ru), sx = X(x), y = Y(x); if (j === SEERS.length - 1) { write(name, crown - cw, y - (wide ? 6 : 14), wide ? 22 : 17, G * (1 - back) * smooth((G - 0.5) / 0.4), "rgb(255,232,178)", "right"); return; }
+  [...SEERS.keys()].sort((a, b) => Math.abs(seat(a) - eye) - Math.abs(seat(b) - eye)).forEach((j) => {   // ближние к взгляду имена встают первыми; если соседу не хватает места, он ждёт своей очереди
+    const x = seat(j), ru = SEERS[j][1], name = word(ru), sx = X(x), y = Y(x); if (j === SEERS.length - 1) { write(name, crown - cw, y - (wide ? 6 : 14), wide ? 22 : 17, G * (1 - back) * smooth((G - 0.5) / 0.4), "rgb(255,232,178)", "right"); return; }
     if (j === SEERS.length - 2) { const a = lit(x) * smooth((sx - 116) / 20) * (1 - back); write(name, sx - (wide ? 16 : 13), y - (wide ? 4 : 2), px, a, "rgb(245,245,247)", "right"); return; }   // у крутого гребня имя стоит слева от камня
-    if (j === SEERS.length - 3 && G > 0.02) { write(name, sx, y + px * 2.9 + (wide ? 8 : 6), px, lit(x) * smooth((sx - 62) / 20) * (1 - back), "rgb(245,245,247)"); return; }   // а у подножия гребня — под нитью
-    const L = name.split("\n"); g.font = `600 ${px}px ${face()}`; const half = Math.max(...L.map((q) => g.measureText(q).width)) / 2, near = smooth((Math.min(sx, w - sx) - half - 4) / 26) * (1 - back) * lit(x) * smooth((h * 0.52 - y) / 14); if (near < 0.02) return; const tallness = L.length * px * 1.24; let hi = 24; const over = (d: number) => { for (let k = -6; k <= 6; k++) { const q = Y((sx + (half + 4) * (k / 6) - sx) / unit + x); if (Math.abs(k) > 1 && q < y - d + 12 && q > y - d - tallness - 4) return true; } return false; }; const hit = (d: number) => over(d) || taken.some((q) => sx - half - 6 < q[2] && sx + half + 6 > q[0] && y - d - tallness < q[3] && y - d + 5 > q[1]); while (hi < 96 && hit(hi)) hi += 12; if (hit(hi) || y - hi - tallness < 58) return; taken.push([sx - half, y - hi - tallness, sx + half, y - hi + 5]);
+    if (j === SEERS.length - 3 && G > 0.02 && !wide) { write(name, sx, y + px * 2.9 + (wide ? 8 : 6), px, lit(x) * smooth((sx - 62) / 20) * (1 - back), "rgb(245,245,247)"); return; }   // а у подножия гребня — под нитью
+    const L = name.split("\n"); g.font = `600 ${px}px ${face()}`; const half = Math.max(...L.map((q) => g.measureText(q).width)) / 2, near = smooth((Math.min(sx, w - sx) - half - 4) / 26) * (1 - back) * lit(x) * smooth((h * 0.52 - y) / 14); if (near < 0.02) return; const tallness = L.length * px * 1.24; let hi = Math.max(24, Math.round(Math.max(unit * (j === 0 || j === 4 ? 0.075 : 0.055), Math.min(w, 620) * 0.024) + 11)); const over = (d: number) => { for (let k = -6; k <= 6; k++) { const q = Y((sx + (half + 4) * (k / 6) - sx) / unit + x); if (Math.abs(k) > 1 && q < y - d + 12 && q > y - d - tallness - 4) return true; } return false; }; const hit = (d: number) => over(d) || taken.some((q) => sx - half - 6 < q[2] && sx + half + 6 > q[0] && y - d - tallness < q[3] && y - d + 5 > q[1]); while (hi < 96 && hit(hi)) hi += 12; if (hit(hi) || y - hi - tallness < 58) return; taken.push([sx - half, y - hi - tallness, sx + half, y - hi + 5]);
     g.globalAlpha = near * 0.5; g.fillStyle = "rgb(255,214,140)"; g.fillRect(sx - 0.5, y - hi + 6, 1, Math.max(0, hi - 16)); write(name, sx, y - hi, px, near, "rgb(245,245,247)");
   });
   if (back > 0.02) { TIDES.forEach(([x, name], j) => write(word(name), clamp(X(x), 44, w - (wide ? 90 : 62)), j === 3 ? cy - Math.min(w, 620) * 0.09 : Y(x) - 22, wide ? 15 : 12, back, j === 3 ? "rgb(255,226,160)" : "rgb(245,245,247)")); }
@@ -640,13 +648,24 @@ const LEAD: Partial<Record<keyof typeof SCENES, number>> = { vines: 0.34, souls:
  *  этот край пришёлся ровно над первой строкой, сколько бы строк ни было и какой бы ни был телефон. */
 const FOOT: Partial<Record<keyof typeof SCENES, [number, number]>> = { vines: [0.56, 1], souls: [0.66, 0.68], waves: [0.5, 0.52], tree: [0.61, 0.61], lamps: [0.7, 0.7], drop: [0.62, 1], hill: [0.62, 0.68], oceans: [0.84, 0.84], heart: [0.64, 0.64], journey: [0.6, 1], goloka: [0.56, 0.58], name: [0.6, 1] };
 export type VisionFx = keyof typeof SCENES;
+/** Репетиция: первый раз видеопроцессор собирает каждый приём рисунка заново, и на этот миг страница замирала посреди листания.
+ *  Поэтому сцены страницы заранее, пока читают первый экран, по разу рисуются на невидимом холсте — по одной и только в покое. */
+export function rehearseScenes(draws: Draw[], w: number, h: number, quiet: () => boolean) {
+  const c = document.createElement("canvas"); c.width = Math.round(w * 0.5); c.height = Math.round(h * 0.5); const g = c.getContext("2d"); if (!g) return () => { /* нечего снимать */ };
+  c.setAttribute("aria-hidden", "true"); c.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;opacity:0.01;pointer-events:none;z-index:-1"; document.body.appendChild(c);
+  const list = draws.flatMap((d) => [0.3, 0.72, 0.98].map((p) => [d, p] as const)); let i = 0, at = 0; const end = () => { clearTimeout(at); c.remove(); c.width = c.height = 1; };
+  const next = () => { if (i >= list.length) { end(); return; } if (quiet()) { const [d, p] = list[i++]; g.setTransform(0.5, 0, 0, 0.5, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); g.save(); try { d(g, w, h, p, 3); } catch { /* сцена без репетиции */ } g.restore(); } at = window.setTimeout(next, 90); };
+  at = window.setTimeout(next, 0); return end;
+}
+/** Чем рисуют сцены этой страницы на простом холсте. */
+export const flatDraws = (fx: string[]) => [...new Set(fx)].filter((x) => x in SCENES && !(x in SHADES)).map((x) => SCENES[x as VisionFx]);
 export interface VisionPart { text: string; sign?: string | null; own?: boolean; key?: string; note?: string; name?: string; eyebrow?: string; img?: string; ar?: [number, number]; alt?: string; who?: { name: string; sign: string; img?: string } }   // name — имя места или мира над словами, who — кто там живёт
 
 /** Английская ссылка разбита чертами на книгу, место и примечание; в одной строке остаются книга и место. */
 const flat = (s: string) => s.split("|").filter((x) => !/^~/.test(x)).join(", ");
 
 /** Сцена: одна мысль на шаг. Одинокий стих стоит целиком, а свет идёт по его предложениям: текст не прыгает. */
-export function Vision({ fx, parts, legend, chapter, source, lit }: { fx: VisionFx; parts: VisionPart[]; legend?: string; chapter?: string; source: (sign: string) => ReactNode; lit: (text: string, key?: string) => ReactNode }) {
+export function Vision({ fx, parts, legend, chapter, part, source, lit }: { fx: VisionFx; parts: VisionPart[]; legend?: string; chapter?: string; part?: number; source: (sign: string) => ReactNode; lit: (text: string, key?: string) => ReactNode }) {
   const only = parts.length === 1 ? parts[0] : null;
   const lines = only ? (only.text.match(/[^.!?]+(?:[.!?]+[»“”’]*)+/g) ?? [only.text]).map((x) => x.trim()) : null;
   const n = lines ? lines.length : parts.length; const fig = useRef<HTMLElement>(null); const foot = FOOT[fx] ?? [0.6, 0.6];
@@ -655,7 +674,7 @@ export function Vision({ fx, parts, legend, chapter, source, lit }: { fx: Vision
     const on = () => st.style.setProperty("--room", `${Math.round(f.offsetTop + parseFloat(getComputedStyle(f).paddingTop))}px`); const ro = new ResizeObserver(on); ro.observe(f); ro.observe(st); on(); return () => ro.disconnect();
   }, []);
   return (
-    <Pin len={1.8 + n * (n > 6 ? 0.84 : 0.88)} steps={n} className={`mds-vision is-${fx}`} chapter={chapter && typo(chapter)} style={{ "--foot": foot[0], "--foot-w": foot[1] } as CSSProperties}>
+    <Pin len={1.8 + n * (n > 6 ? 0.84 : 0.88)} steps={n} className={`mds-vision is-${fx}`} chapter={chapter && typo(chapter)} part={part} style={{ "--foot": foot[0], "--foot-w": foot[1] } as CSSProperties}>
       <Canvas draw={SCENES[fx] ?? drawHill} shade={(SHADES as Partial<Record<string, Shade>>)[fx]} lead={LEAD[fx] ?? 0} className="mds-canvas-full" />
       <figure ref={fig}>
         <div className={lines ? undefined : "mds-steps"}>
