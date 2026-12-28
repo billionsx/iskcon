@@ -19,13 +19,14 @@ import "./roles.css";
 import { PlayGlyph, type Guest } from "./DhamaGuests";
 import { FilmViewer, type Frame } from "./FilmViewer";
 import { SCRIPTURE_VOICE } from "../ui/voice";
-import { meter } from "./meter"; import { GlobeCanvas, Loop, Pin, River, WaveCanvas, calm, drawWave, entry, progress, step as at } from "./stage";
+import { meter } from "./meter"; import { Canvas, GlobeCanvas, Loop, Pin, River, WaveCanvas, calm, drawWave, entry, progress, step as at } from "./stage";
 import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName, useColumns } from "./galleries";
 import { Course, Lineup } from "./course";
 import { Vision, flatDraws, rehearseScenes, type VisionFx, type VisionPart } from "./visions";
 import { english, setLang, t, tr, useLang, inRussian } from "./lang";
 import { warmFlora } from "./flora"; import { warmShades } from "./shade"; import { warmBrushes } from "./brushes";
 import { drawPath, BhaktiPath } from "./path";
+import { drawUnion } from "./union";
 import { LIFE, LifeScene, type Life } from "./life";
 
 interface Block { kind: string; text: string | null; image: string | null }
@@ -362,12 +363,12 @@ function Prophecy({ s }: { s: Extract<Scene, { t: "prophecy" }> }) {
   );
 }
 
-/** Двое соединяются в Одного: стих идёт по предложениям, а два света сходятся в золотой. */
+/** Двое соединяются в Одного: стих идёт по предложениям, а две волны звука, золотая и синяя, сходятся в золотое имя Гауранга. */
 function Union({ text, sign }: { text: string; sign: string | null }) {
   const parts = (text.match(/[^.!?]+(?:[.!?]+[»“”’]*)+/g) ?? [text]).map((x) => x.trim());
   return (
-    <Pin len={3} steps={parts.length} className="mds-union">
-      <div className="mds-lights" aria-hidden><i /><i /><b /></div>
+    <Pin len={4} steps={parts.length} className="mds-union">
+      <Canvas draw={drawUnion} className="mds-canvas-full" />
       <figure>
         <blockquote className="mds-lines" style={VERSE}>{parts.map((x, k) => <span key={k} data-step={k} className={k ? undefined : "on"}>{typo(x)} </span>)}</blockquote>
         {sign && <Sign text={sign} />}
