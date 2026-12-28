@@ -65,12 +65,24 @@ const loosen = (s: string): string => s.split(" ").map((c, k, all) => {
   const w = c.split(NB); let out = w[0];
   // обращение не отрывается от имени («Шримати / Радхарани»), а «как», «для», «или» не висят в конце строки, пока связка коротка
   for (let i = 1; i < w.length; i++) out += (/^[«„([]*(?:Шримати|Шрил[а-я]{1,2}|Господ[а-я]{1,2})$/.test(w[i - 1]) || (w[i - 1] === "Гауранга" && /^Лил/.test(w[i])) || /^Прабху(?![а-яё])/.test(w[i]) || (k === all.length - 1 && i === w.length - 1 && w[i].length < 8 && w[i - 1].length + w[i].length < 22) || (/^[«„([]*[А-Яа-яЁё]{3}$/.test(w[i - 1]) && w[i - 1].length + w[i].length < 17) || /^[«„([]*(?:[А-Яа-яЁёA-Za-z]{1,2}|Е\.[СМ]\.|глава|стихи?|тексты?|том|№|\d+)$/.test(w[i - 1]) || /^(?:[—–]|\d|(?:же|ли|бы|ж|б)(?![а-яё])|Дхам[а-яё]+(?![а-яё]))/.test(w[i]) ? NB : " ") + w[i];
-  return out.split(" ").map((x) => (x.replace(/\u2060/g, "").length > FIT + 6 ? x.replace(/\u2011/g, "-") : x)).join(" ");
+  return out.split(" ").map((x) => {   // «Шриле Джаядеве Госвами» одной связкой не входит в крупную строку iPhone: титул уходит на новую строку
+    const n = x.lastIndexOf(NB), y = x.replace(/\u2060/g, "").length > 20 && n > 0 && /[А-Яа-яЁё]{4,}$/.test(x.slice(0, n)) && !/(?:Шримати|Шрил[а-я]{1,2}|Господ[а-я]{1,2})$/.test(x.slice(0, n)) && !/^[—–]/.test(x.slice(n + 1)) ? x.slice(0, n) + " " + x.slice(n + 1) : x;
+    return y.replace(/\u2060/g, "").length > FIT + 6 ? y.replace(/\u2011/g, "-") : y; }).join(" ");
 }).join(" ");
 /** Скобка не отрывается от своего слова: Safari ставил «]» в начало новой строки. */
 const clasp = (s: string): string => s.replace(/(\S)([\])][,.;:!?»]*)/g, "$1\u2060$2");
-export const typo = (s: string): string => clasp(english() ? knitEn(t(s)) : loosen(knit(s)));
+export const typo = (s: string): string => clasp(english() ? loosenEn(knitEn(t(s))) : loosen(knit(s)));
 /** Английский набор: обращение не отрывается от имени, тире не начинает строку, короткое слово не остаётся в ней одно. */
+/** Связка на английском не длиннее строки телефона: «Śrīla Prabhupāda’s books.» целиком выходило за поле на iPhone. Держатся артикль,
+ *  обращение, число и тире; короткий хвост и «dāsa» отпускаются первыми. */
+const FIT_EN = 22;
+const size = (x: string) => x.replace(/\u2060/g, "").length;
+const loosenEn = (s: string): string => s.split(/([ |\n])/).map((c) => {
+  if (size(c) <= FIT_EN) return c;
+  const w = c.split(NB); let out = w[0];
+  for (let i = 1; i < w.length; i++) { const last = out.split(" ").pop() ?? "", hold = /^[(“"[]*(?:A|An|The|I|a|an|the|H\.[HG]\.|Śrīla|Śrīmatī|Śrī|Lord|Text|Chapter|\d{1,2},?)$/.test(w[i - 1]) || /^\d/.test(w[i]); out += ((hold && size(last) + 1 + size(w[i]) <= FIT_EN + 2) || /^[—–]/.test(w[i]) ? NB : " ") + w[i]; }
+  return out.split(" ").map((x) => (size(x) > FIT_EN + 2 ? x.replace(/\u2011/g, "-") : x)).join(" ");
+}).join("");
 const knitEn = (s: string): string => s.replace(/(^|[\s\u00a0(“])(A|An|The|I|a|an|the) (?=\S)/g, "$1$2" + NB).replace(/(H\.[HG]\.|Śrīla|Śrīmatī|Śrī|Lord|Text|Chapter) (?=[A-ZĀĪŚṚṬḌṆ\d])/g, "$1" + NB).replace(/ (—)/g, NB + "$1").replace(/-(?=(?:yuga|līlā|kuṇḍa|mantra|dharma|kīrtana|tattva|khaṇḍa|rūpa|bhakti|Bhāgavatam|Kṛṣṇa|Govinda)(?![a-z]))/g, HY).replace(/ (dāsa)(?= [A-ZĀĪŚṬ])/g, NB + "$1").replace(/([A-Z][a-z]+) (\d{1,2}), (\d{4})/g, `$1${NB}$2,${NB}$3`).replace(/(\S{3,}) (\S{1,7})$/, "$1" + NB + "$2");
 const knit = (s: string): string => {
   const glue = (x: string) => x.replace(/(^|[\s\u00a0(«„])([А-Яа-яЁё]{1,2}) (?=\S)/g, (m, a, w) => (/^(?:же|ли|ль|бы)$/.test(w) ? m : a + w + NB));   // частица держится за слово перед собой
