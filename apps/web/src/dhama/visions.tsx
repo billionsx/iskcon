@@ -440,7 +440,7 @@ const drawLamps: Draw = (g, w, h, p, t) => {   // один большой ого
 const CREST = [[1.7, 0.3], [3.5, 0.38], [5.3, 0.46]] as const;   // середина и высота трёх волн; четвёртая — беспрецедентная, у неё своя природа
 const swell = (x: number) => CREST.reduce((s, [c, a]) => s + a * Math.exp(-Math.pow((x - c) / 0.62, 2)), 0) + 0.03 * Math.sin(x * 5.2);
 /** Камни нити — ачарьи. Слово владельца 28.12.2026: «Лучше в этой шкале показывать подписи ачарьев». */
-const SEERS: [number, string][] = [[0.8, "Гауранга\nМахапрабху"], [1.4, "Шрила Рупа\nГосвами"], [2, "Шрила Рагхунатха дас\nи Шрила Джива\nГосвами"], [2.6, "Шрила Кришнадаса\nКавираджа Госвами"], [3.2, "Шрила Шринивас\nАчарья"], [3.8, "Шрила Нароттам дас\nТхакур"], [5, "Шрила Вишванатха\nЧакраварти Тхакур"], [5.6, "Шрила Баладева\nВидьябхушана и Шрила\nДжаганнатха дас Бабаджи"], [6.1, "Шрила Бхактивинода\nТхакур"], [6.55, "Шрила Гаура Кишора\nдас Бабаджи"], [7, "Шрила\nБхактисиддханта\nСарасвати Тхакур"], [7.5, "Шрила\nПрабхупада"]];
+const SEERS: [number, string][] = [[0.8, "Гауранга\nМахапрабху"], [1.4, "Шрила Рупа\nГосвами"], [2, "Шрила Рагхунатха дас\nи Шрила Джива\nГосвами"], [2.6, "Шрила Кришнадаса\nКавираджа Госвами"], [3.2, "Шрила Шринивас\nАчарья"], [3.8, "Шрила Нароттам дас\nТхакур"], [5, "Шрила Вишванатха\nЧакраварти Тхакур"], [5.6, "Шрила Баладева\nВидьябхушана и Шрила\nДжаганнатха дас Бабаджи"], [6.1, "Шрила Бхактивинода\nТхакур"], [6.55, "Шрила Гаура Кишора\nдас Бабаджи"], [7, "Шрила\nБхактисиддханта\nСарасвати Тхакур\nПрабхупада"], [7.5, "Шрила\nПрабхупада"]];
 /** На широком экране последние камни стоят просторнее: имена не касаются ни друг друга, ни соседних камней. */
 const ROOMY: Record<number, number> = { 6: 4.7, 7: 5.24, 8: 5.72, 9: 6.22 };
 const TIDES: [number, string][] = [[1.7, "Первая\nволна"], [3.5, "Вторая\nволна"], [5.3, "Третья\nволна"], [7.5, "Беспрецедентная\nволна"]];
@@ -657,7 +657,7 @@ export function rehearseScenes(draws: Draw[], w: number, h: number, quiet: () =>
 }
 /** Чем рисуют сцены этой страницы на простом холсте. Фильм Голоки на репетицию не идёт: его кадры грузятся, когда он близко. */
 export const flatDraws = (fx: string[]) => [...new Set(fx)].filter((x) => x in SCENES && !(x in SHADES) && x !== "goloka").map((x) => SCENES[x as VisionFx]);
-export interface VisionPart { text: string; sign?: string | null; own?: boolean; key?: string; note?: string; name?: string; eyebrow?: string; img?: string; ar?: [number, number]; alt?: string; who?: { name: string; sign: string; img?: string } }   // name — имя места или мира над словами, who — кто там живёт
+export interface VisionPart { text: string; sign?: string | null; own?: boolean; key?: string; note?: string; name?: string; eyebrow?: string; honor?: string; img?: string; ar?: [number, number]; alt?: string; who?: { name: string; sign: string; img?: string } }   // honor — полный титул мелкой строкой над именем; name — имя места или мира над словами, who — кто там живёт
 
 /** Английская ссылка разбита чертами на книгу, место и примечание; в одной строке остаются книга и место. */
 const flat = (s: string) => s.split("|").filter((x) => !/^~/.test(x)).join(", ");
@@ -682,7 +682,7 @@ export function Vision({ fx, parts, legend, chapter, part, source, lit }: { fx: 
                 {x.img && <img className="mds-vision-pic" src={x.img} alt={x.alt ?? ""} width={x.ar?.[0]} height={x.ar?.[1]} style={{ "--ar": x.ar ? x.ar[0] / x.ar[1] : 1 } as CSSProperties} loading="lazy" decoding="async" />}
                 {x.eyebrow && <h2 className="mds-eyebrow">{typo(x.eyebrow)}</h2>}{x.name && <h3>{typo(x.name)}</h3>}
                 <blockquote className={x.own ? "own" : x.text.length > 260 ? "long" : undefined} style={x.own ? undefined : { ...SCRIPTURE_VOICE, hyphens: "manual" }}>{lit(typo(x.text), hotIn(typo(x.text), x.key))}</blockquote>
-                {x.sign && (x.own ? <div className="mds-by">{say(x.sign)}</div> : source(x.sign))}
+                {x.honor && <p className="mds-honor">{typo(x.honor)}</p>}{x.sign && (x.own ? <div className="mds-by">{say(x.sign)}</div> : source(x.sign))}
                 {x.who && <div className="mds-dwell">{x.who.img && <img src={x.who.img} alt="" loading="lazy" decoding="async" />}<p><small>{typo("Кто здесь обитает")}</small><b>{typo(x.who.name)}</b><cite>{typo(flat(x.who.sign))}</cite></p></div>}
                 {x.note && <p className="mds-vision-note">{typo(x.note)}</p>}
               </div>

@@ -9,7 +9,7 @@
  * Движение привязано к прокрутке одним слушателем: он пишет в элементы CSS-переменную
  * --p (0…1), всё остальное считает CSS (show.css). Перерисовок React на прокрутке нет.
  */
-import { clock, liteFallback, ratioOf, setDims, sharp } from "./lite";
+import { clock, guardShots, liteFallback, ratioOf, setDims, sharp } from "./lite";
 import { say } from "./dasa";
 import { canon as clean, hotIn, own, paras, typo } from "./canon";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
@@ -51,7 +51,7 @@ type Scene = { proofs?: Proof[] } & (
   | { t: "road"; title: string; stops: Stop[] }
   | { t: "essay"; title: string | null; byline: string | null; paras: string[]; link: string | null }
   | { t: "guests"; guests: Guest[] }
-  | { t: "bridge"; n: number; title: string; say: string; fx?: VisionFx; more?: VisionPart[] }   // связка: чем часть вытекает из прежней
+  | { t: "bridge"; n: number; title: string; say: string; bare?: boolean; fx?: VisionFx; more?: VisionPart[] }   // связка: чем часть вытекает из прежней
   | { t: "nums" }
   | { t: "verses"; items: Proof[] }   // несколько цитат об одном — одним блоком
   | { t: "chronicle"; months: Guest[] }
@@ -67,7 +67,7 @@ interface Anchor { t: Scene["t"] | "end"; has?: string }
 /** Путь читателя — слово владельца 28.12.2026: «единой красной нитью, путем, который знакомит читателя с Махабхава Дхамой».
  *  Часть: имя для меню, связка и блоки по порядку. Имя блока — вид и слова или снимок, по которым он узнаётся. */
 interface Pick { t: Scene["t"]; has?: string; look?: LookName }
-interface Plot { parts: { ch: string; say: string; fx?: VisionFx; more?: VisionPart[]; of: (Pick | { look: LookName; of: Pick[] } | { verses: Pick[] } | "*")[] }[]; after?: Scene["t"][]; drop?: Pick[] }
+interface Plot { parts: { ch: string; say: string; bare?: boolean; fx?: VisionFx; more?: VisionPart[]; of: (Pick | { look: LookName; of: Pick[] } | { verses: Pick[] } | "*")[] }[]; after?: Scene["t"][]; drop?: Pick[] }
 
 interface RosterGroup { title: string; items: { name: string; id?: string }[] }
 interface Extras {
@@ -249,7 +249,7 @@ function follow(scenes: Scene[], plot: Plot): Scene[] {
   for (const q of plot.drop ?? []) take(q);
   const tail = (plot.after ?? []).map((t) => take({ t })).filter((x): x is Scene => !!x);
   plot.parts.forEach((p, k) => {
-    out.push({ t: "bridge", n: k + 1, title: p.ch, say: p.say, fx: p.fx, more: p.more });
+    out.push({ t: "bridge", n: k + 1, title: p.ch, say: p.say, ...(p.bare ? { bare: true } : {}), fx: p.fx, more: p.more });
     for (const q of p.of) {
       if (q === "*") { rest = out.length; continue; }
       if ("verses" in q) {
@@ -418,7 +418,10 @@ function Road({ s }: { s: Extract<Scene, { t: "road" }> }) {
 }
 
 /** Связка частей: красная нить входит сверху, на ней узел и одна-две фразы, из которых вытекает дальнейшее. */
-const Bridge = ({ n, title, say: text }: { n: number; title: string; say: string }) => (
+/** bare — одни слова, без имени части, узла и нити: «Эту фразу убери» о строке «4. Как проявилась Махабхава Дхама» (владелец, 28.12.2026). В меню часть остаётся. */
+const Bridge = ({ n, title, say: text, bare }: { n: number; title: string; say: string; bare?: boolean }) => bare ? (
+  <section className="mds-scene mds-bare" data-ch={typo(title)} data-part={n}><div className="mds-col" style={{ maxWidth: "var(--column)" }}><p className="mds-reveal">{say(typo(text))}</p></div></section>
+) : (
   <section className="mds-scene mds-bridge" data-ch={typo(title)} data-part={n} data-p><div className="mds-col" style={{ maxWidth: "var(--column)" }}>
     <i className="mds-thread" aria-hidden><b /></i>
     <div className="mds-reveal"><h2 className="mds-eyebrow">{n}. {typo(title)}</h2><p>{say(typo(text))}</p></div>
@@ -578,7 +581,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     const el = root.current; if (!el) return;
     let hush = 0; const still = () => performance.now() - hush > 420; const stir = () => { hush = performance.now(); }; el.addEventListener("scroll", stir, { passive: true }); let undo: (() => void) | null = null, cool = () => { /* ещё не начинали */ }; let wash = () => { /* ещё не начинали */ }; const paints = calm() ? 0 : window.setTimeout(() => { wash = warmBrushes(el); }, 700); const glass = window.setTimeout(() => { cool = warmShades(el.clientWidth > 1100); }, 500);
     const drill = calm() ? 0 : window.setTimeout(() => { undo = rehearseScenes([drawPath, drawWave, ...flatDraws(scenes.map((s) => ("fx" in s ? String(s.fx) : "")))], el.clientWidth, el.clientHeight, still); }, 1500);
-    el.classList.toggle("mds-calm", calm());   // «уменьшение движения»: сцены не закрепляются, шаги стоят подряд
+    const unguard = guardShots(el); el.classList.toggle("mds-calm", calm());   // «уменьшение движения»: сцены не закрепляются, шаги стоят подряд
     // появления
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: el, threshold: 0, rootMargin: "0px 0px 30% 0px" }   /* порог 0: высокая сцена (гости) никогда не наберёт долю видимости */);
     el.querySelectorAll(".mds-reveal").forEach((n) => io.observe(n));
@@ -648,7 +651,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     function onScroll() { if (!raf) raf = requestAnimationFrame(paint); }
     el.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", onScroll);
     paint(); const unmeter = meter(el);
-    return () => { clearTimeout(drill); undo?.(); el.removeEventListener("scroll", stir); clearTimeout(flora); clearTimeout(glass); cool(); clearTimeout(paints); wash(); clearTimeout(settle); clearTimeout(again); calmly.disconnect(); kids.forEach(show); window.removeEventListener("resize", turned); clearTimeout(rest); io.disconnect(); late.disconnect(); early.disconnect(); watch.disconnect(); grow.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); cancelAnimationFrame(run); unmeter?.(); };
+    return () => { unguard(); clearTimeout(drill); undo?.(); el.removeEventListener("scroll", stir); clearTimeout(flora); clearTimeout(glass); cool(); clearTimeout(paints); wash(); clearTimeout(settle); clearTimeout(again); calmly.disconnect(); kids.forEach(show); window.removeEventListener("resize", turned); clearTimeout(rest); io.disconnect(); late.disconnect(); early.disconnect(); watch.disconnect(); grow.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); cancelAnimationFrame(run); unmeter?.(); };
   }, [scenes]);
 
   let afterChapter = false; let numsShown = scenes.some((s) => s.t === "nums");
@@ -681,7 +684,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         if (proofs) out.push(proofs);
         if (!numsShown) { numsShown = true; out.push(nums(`${i}n`)); }
         break;
-      case "bridge": if (s.fx) { out.push(<Vision key={i} fx={s.fx} chapter={s.title} part={s.n} parts={[{ text: s.say, own: true, eyebrow: `${s.n}. ${s.title}` }, ...(s.more ?? [])]} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break; } out.push(<Bridge key={i} n={s.n} title={s.title} say={s.say} />); break;
+      case "bridge": if (s.fx) { out.push(<Vision key={i} fx={s.fx} chapter={s.title} part={s.n} parts={[{ text: s.say, own: true, eyebrow: `${s.n}. ${s.title}` }, ...(s.more ?? [])]} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break; } out.push(<Bridge key={i} n={s.n} title={s.title} say={s.say} bare={s.bare} />); break;
       case "nums": out.push(nums(`${i}n`)); break;
       case "verses": out.push(<Proofs key={i} items={s.items} center={false} narrow={false} free icons={extras.icons} />); break;
       case "chapter":

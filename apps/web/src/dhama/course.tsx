@@ -62,7 +62,7 @@ export function Course({ name, root, page, onBack, onLang }: { name: string; roo
     const land = () => {
       if (!to) { el.scrollTop = 0; return; } const room = to.closest<HTMLElement>(".mds-main > *") ?? to; room.style.removeProperty("content-visibility"); room.style.removeProperty("height");
       const r = to.getBoundingClientRect(); if (f) { el.scrollTop += r.top + r.height * f - 80; return; }
-      const head = to.matches(".mds-pin") ? null : to.querySelector<HTMLElement>(".mds-headline, .mds-eyebrow"); el.scrollTop += (head ?? to).getBoundingClientRect().top - (head ? Math.min(150, el.clientHeight * 0.17) : -2);
+      const head = to.matches(".mds-pin") ? null : to.querySelector<HTMLElement>(".mds-headline, .mds-eyebrow, .mds-bare p"); el.scrollTop += (head ?? to).getBoundingClientRect().top - (head ? Math.min(150, el.clientHeight * 0.17) : -2);
     };
     const mine = ++flying.current, quiet = calm(); box.current?.removeAttribute("data-away"); if (v) { v.style.transitionDuration = now || quiet ? "0s" : ""; v.classList.add("on"); }
     window.setTimeout(() => {

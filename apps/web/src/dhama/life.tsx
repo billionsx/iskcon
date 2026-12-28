@@ -6,20 +6,20 @@
  * «есть два типа преданных»; «Према давно танцует среди преданных Искон». У каждой мысли свой вид, одна мысль на экран.
  * Снимки — из раздела хранилища sp/ (перенесены с iskcone.com), цифры и слова — с годом и источником в original-extras.json.
  */
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { hotIn, own, typo } from "./canon";
 import { say } from "./dasa";
 import { Loop, Pin, step } from "./stage";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 
-export interface Shot { src: string; ar: [number, number]; alt?: string; at?: string }
+export interface Shot { src: string; ar: [number, number]; alt?: string; at?: string; small?: string }   // small — та же картина шириной 1280, для телефона
 interface Said { text: string; key?: string; sign?: string; own?: boolean; note?: string }
 export type Life =
   | { t: "story"; photos: Shot[]; steps: (Said & { photo: number })[]; chapter?: string }   // снимки сменяют друг друга в одной раме, слова идут рядом
   | { t: "dates"; photo?: Shot; items: { date: string; text: string; quote?: string; sign: string }[] }
   | { t: "books"; covers: (Shot & { name: string })[]; say: Said; facts: { n: string; text: string; sign: string }[] }
   | { t: "twoways"; say: Said; ways: (Said & { more: Said })[]; note: Said }
-  | { t: "dance"; say: Said; photos: Shot[]; film: { src: string; poster: string; ar: [number, number] }; quotes: Said[] }
+  | { t: "dance"; say: Said; photos: Shot[]; film?: { src: string; poster: string; ar: [number, number] }; quotes: Said[] }
   | { t: "world"; rows: { n: string; text: string; sign: string; photos: Shot[] }[]; more: string }
   | { t: "voices"; title: string; note?: string; items: { text: string; who: string; when: string }[] }
   /** Слова гостей и духовного учителя. Слово владельца 28.12.2026: «Все эти цитаты … нужно сделать в одном стиле»: сами слова — картина, под ними
@@ -27,7 +27,7 @@ export type Life =
   | { t: "saying"; text: string; who: string; about: string; date: string; link: string; photo?: Shot }
   /** Тихая глава истории: слово и рядом стих или снимок, помногу воздуха. */
   | { t: "tale"; rows: { text: string; lead?: boolean; quote?: Said; quotes?: Said[]; photo?: Shot; link?: string; more?: string }[] }
-  /** Снимок стоит, слова проходят мимо него родной прокруткой; снимок сменяется, когда к середине экрана подходит его строка. */
+  /** Снимок и мысли со стихами рядом. */
   | { t: "aside"; photos: Shot[]; steps: (Said & { photo: number })[]; kin?: (Said & { from: string; name: string; photo?: Shot })[] }   // kin — кем был спутник и кем пришёл
   /** Одна мысль во весь экран: снимок хроники от края до края или рядом, мысль, главные слова крупно, продолжение и стихи. */
   /** Знаки золотого века (слово владельца 28.12.2026): каждый знак — свой тихий экран, под словом стих, рядом настоящий снимок. Последняя мысль стоит одна. */
@@ -51,22 +51,19 @@ function Quote({ x, k, big }: { x: Said; k: Kit; big?: boolean }) {
   const text = typo(x.own ? own(x.text) : x.text);
   return <><blockquote className={(x.own ? "own" : "") + (big ? " big" : "")} style={x.own ? undefined : VERSE}>{x.own ? say(text) : k.lit(text, hotIn(text, x.key))}</blockquote>{x.sign && (x.own ? <div className="mds-by">{say(x.sign)}</div> : k.source(x.sign))}</>;
 }
-const Photo = ({ x, className }: { x: Shot; className?: string }) => <img className={className} src={x.src} alt={x.alt ? typo(x.alt) : ""} width={x.ar[0]} height={x.ar[1]} style={vars({ "--ar": x.ar[0] / x.ar[1] })} {...lazy} />;
+const Photo = ({ x, className }: { x: Shot; className?: string }) => <img className={className} src={x.src} srcSet={x.small ? `${x.small} 1280w, ${x.src} ${x.ar[0]}w` : undefined} sizes={x.small ? "100vw" : undefined} alt={x.alt ? typo(x.alt) : ""} width={x.ar[0]} height={x.ar[1]} style={vars({ "--ar": x.ar[0] / x.ar[1] })} {...lazy} />;
 
 /** Короткая первая мысль даса — отдельной крупной строкой, остальное под ней. */
 function Lead({ x, k }: { x: Said; k: Kit }) {
   const all = own(x.text), cut = x.own ? /^([^.!?]{8,46}[.!?]) (.{20,})$/.exec(all) : null;
   return cut ? <><h2>{typo(cut[1])}</h2><Quote x={{ ...x, text: cut[2] }} k={k} /></> : <Quote x={x} k={k} />;
 }
-/** Слова идут, снимок стоит. Ни одного кадра рисования: прокрутка родная, меняется только непрозрачность снимка. */
+/** Снимок и слова идут вместе со страницей. Прежде снимок стоял, а слова уходили под него: «Фото застряла» (владелец, 28.12.2026). */
 function Aside({ s, k }: { s: Extract<Life, { t: "aside" }>; k: Kit }) {
-  const box = useRef<HTMLDivElement>(null), [at, setAt] = useState(0);
-  useEffect(() => { const el = box.current; if (!el) return; const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) setAt(Number((e.target as HTMLElement).dataset.i)); }, { rootMargin: "-49% 0px -49% 0px" }); el.querySelectorAll("[data-i]").forEach((n) => io.observe(n)); return () => io.disconnect(); }, []);
-  const pic = s.steps[at]?.photo ?? 0;
   return (
-    <section className="mds-scene"><div ref={box} className={"mds-aside" + (s.photos.every((x) => x.ar[0] > x.ar[1]) ? " wide" : "")}>
-      <div className="mds-aside-pic"><div>{s.photos.map((x, i) => <img key={i} className={i === pic ? "on" : undefined} src={x.src} alt={x.alt ? typo(x.alt) : ""} width={x.ar[0]} height={x.ar[1]} style={{ objectPosition: x.at }} loading="lazy" decoding="async" />)}</div></div>
-      <div className="mds-aside-say">{s.steps.map((x, i) => <figure key={i} data-i={i} className={i === at ? "on" : undefined}><Lead x={x} k={k} />{x.note && <p className="mds-aside-note">{typo(own(x.note))}</p>}</figure>)}</div>
+    <section className="mds-scene"><div className={"mds-aside" + (s.photos.every((x) => x.ar[0] > x.ar[1]) ? " wide" : "")}>
+      <div className="mds-aside-pic mds-reveal" data-shot>{s.photos.map((x, i) => <Photo key={i} x={x} />)}</div>
+      {s.steps.map((x, i) => <figure key={i} className="mds-reveal"><Lead x={x} k={k} />{x.note && <p className="mds-aside-note">{typo(own(x.note))}</p>}</figure>)}
     </div>
     {s.kin && <ul className="mds-kin">{s.kin.map((x, i) => <li key={i} className={"mds-reveal" + (x.photo ? "" : " word")}>{x.photo ? <Photo x={x.photo} /> : null}<div><small>{typo(x.from)}</small><h3>{typo(x.name).replace(/\u00a0/g, " ")}</h3></div><figure><Quote x={x} k={k} /></figure></li>)}</ul>}
     </section>
@@ -111,7 +108,7 @@ export function LifeScene({ s, k }: { s: Life; k: Kit }) {
       <section className="mds-scene"><div className="mds-dance">
         <h2 className="mds-dance-say mds-reveal">{say(typo(own(s.say.text)))}</h2>
         <div className="mds-by mds-reveal">{say(s.say.sign ?? "dāsa")}</div>
-        <div className="mds-dance-pics mds-reveal"><Photo x={s.photos[0]} /><div className="mds-dance-film" style={vars({ "--ar": s.film.ar[0] / s.film.ar[1] })}><img src={s.film.poster} alt="" {...lazy} /><Loop src={s.film.src} /></div>{s.photos.slice(1).map((x, i) => <Photo key={i} className="mds-dance-more" x={x} />)}</div>
+        <div className="mds-dance-pics mds-reveal"><Photo x={s.photos[0]} />{s.film && <div className="mds-dance-film" style={vars({ "--ar": s.film.ar[0] / s.film.ar[1] })}><img src={s.film.poster} alt="" {...lazy} /><Loop src={s.film.src} /></div>}{s.photos.slice(1).map((x, i) => <Photo key={i} className="mds-dance-more" x={x} />)}</div>
         <div className="mds-dance-quotes">{s.quotes.map((x, i) => <figure key={i} className="mds-reveal"><Quote x={x} k={k} /></figure>)}</div>
       </div></section>
     );
@@ -157,7 +154,7 @@ export function LifeScene({ s, k }: { s: Life; k: Kit }) {
     case "aside": return <Aside s={s} k={k} />;
     case "full": return (
       <section className={"mds-scene mds-full" + (s.side ? " side" : "")}>
-        {s.photo && <div className="mds-full-pic mds-reveal"><Photo x={s.photo} />{s.cap && <small>{typo(s.cap)}</small>}</div>}
+        {s.photo && <div className="mds-full-pic mds-reveal" data-shot><Photo x={s.photo} />{s.cap && <small>{typo(s.cap)}</small>}</div>}
         <div className="mds-full-say">
           <p className="mds-reveal">{typo(own(s.lead))}</p>
           <h2 className="mds-reveal">{typo(own(s.big))}</h2>
