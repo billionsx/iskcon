@@ -1,5 +1,5 @@
 # закрытый просмотр пробной сборки: index.html (по-русски) и en.html. python3 packpage.py <папка pack> <папка итога>
-import sys,os,shutil,json,re,hashlib
+import sys,os,shutil,json,re,hashlib,base64
 S,O=sys.argv[1],sys.argv[2]; os.makedirs(O,exist_ok=True)
 files=sorted(os.path.relpath(os.path.join(d,f),S) for d,_,L in os.walk(S) for f in L if f not in('x.js','x.css','D.json','index.html','data.json') and not f.endswith('.bin'))
 # меньше отдельных файлов: малые копии снимков заменяет большая, а кадры фильма лежат одной лентой
@@ -8,9 +8,8 @@ reels={}
 for f in [x for x in files if x.startswith('media/film/')]: reels.setdefault(os.path.dirname(f),[]).append(f)
 marks={}
 for d,L in reels.items():
-    n=d.replace('/','-')+'.bin'; at=0; marks[d]={'src':n,'cut':{}}
-    with open(os.path.join(O,n),'wb') as o:
-        for f in L: b=open(os.path.join(S,f),'rb').read(); o.write(b); marks[d]['cut'][os.path.basename(f)]=[at,at+len(b)]; at+=len(b)
+    n=d.replace('/','-')+'.json'; marks[d]=n
+    json.dump({os.path.basename(f):base64.b64encode(open(os.path.join(S,f),'rb').read()).decode() for f in L},open(os.path.join(O,n),'w'))
     files=[f for f in files if f not in L]
 # короткий номер по содержимому (номера.json рядом с папкой итога): при новой сборке заново кладутся только изменившиеся файлы
 book=O.rstrip('/')+'.json'; seen=json.load(open(book)) if os.path.exists(book) else {}; name={}; new=[]
@@ -29,7 +28,7 @@ shim='''
   const set = Element.prototype.setAttribute; Element.prototype.setAttribute = function (n, v) { if (n === "src" || n === "poster" || (n === "href" && this instanceof SVGElement)) v = fix(String(v)); if (n === "srcset" || n === "srcSet") v = many(String(v)); return set.call(this, n, v); };
   for (const [C, n, f] of [[HTMLImageElement, "src", fix], [HTMLImageElement, "srcset", many], [HTMLSourceElement, "srcset", many], [HTMLSourceElement, "src", fix], [HTMLMediaElement, "src", fix], [HTMLVideoElement, "poster", fix]]) { const d = Object.getOwnPropertyDescriptor(C.prototype, n); if (d?.set) Object.defineProperty(C.prototype, n, { ...d, set(v) { d.set.call(this, f(v)); } }); }
   const get = window.fetch, REELS = MARKS, tape = {};
-  window.fetch = (u, o) => { const m = typeof u === "string" && /^\\/(media\\/film\\/.+)\\/([^/]+)$/.exec(u.split(/[?#]/)[0]), r = m && REELS[m[1]]; if (r?.cut[m[2]]) { tape[m[1]] ??= get(r.src).then((x) => x.blob()); return tape[m[1]].then((b) => new Response(b.slice(...r.cut[m[2]], "image/webp"))); } return get(typeof u === "string" ? fix(u) : u, o); };
+  window.fetch = (u, o) => { const m = typeof u === "string" && /^\\/(media\\/film\\/.+)\\/([^/]+)$/.exec(u.split(/[?#]/)[0]), r = m && REELS[m[1]]; if (r) { tape[m[1]] ??= get(r).then((x) => x.json()); return tape[m[1]].then((all) => new Response(Uint8Array.from(atob(all[m[2]]), (c) => c.charCodeAt(0)), { headers: { "content-type": "image/webp" } })); } return get(typeof u === "string" ? fix(u) : u, o); };
   for (const k of ["replaceState", "pushState"]) { const was = history[k].bind(history); history[k] = (s, t, u) => { try { was(s, t, typeof u === "string" && u.includes("#") ? "#" + u.split("#")[1] : undefined); } catch { /* адрес в рамке не меняется */ } }; }
 })();
 '''
