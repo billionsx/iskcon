@@ -2145,13 +2145,13 @@
    "after": {
     "t": "path"
    },
-   "src": "t.me/anudasa/944 (20.10.2026), 858, 859, 862 (21.09.2026); имена — слово владельца 28.12.2026",
+   "src": "медиатека mahabhava.com (снимок 1 листа «Махабхава Дхама», вместо t.me/anudasa/944: «Не лучшая фото МД», владелец 28.12.2026), 858, 859, 862 (21.09.2026); имена — слово владельца 28.12.2026",
    "scene": {
     "t": "rail",
     "look": "deities",
     "eyebrow": null,
     "images": [
-     "/media/chronicle/anudasa-944.jpg"
+     "/media/site/bfb4739018bd5efdcd6a.jpg"
     ],
     "caps": [
      "Махабхава Сварупини Гауранги Шри Радха и Ее возлюбленный Расика Шекхар Расарадж Шьямасундара"
@@ -3655,7 +3655,7 @@
   {
    "at": {
     "t": "rail",
-    "has": "anudasa-944.jpg"
+    "has": "bfb4739018bd5efdcd6a"
    },
    "claim": "махабхава — суть любви к Богу · Шримати Радхарани — её олицетворение",
    "items": [
@@ -4548,7 +4548,7 @@
     "say": "",
     "of": [
      { "t": "path", "has": "mahābhāva" },
-     { "t": "rail", "has": "anudasa-944" },
+     { "t": "rail", "has": "bfb4739018bd5efdcd6a" },
      { "t": "vision", "has": "\"fx\":\"oceans\"" },
      { "t": "figure", "has": "9f5feb0637d2f6c112c6" },
      { "t": "nums" },
@@ -4769,6 +4769,7 @@
   "site/acharya/bvg-maharaj.jpg": "https://static.tildacdn.net/tild3039-3636-4163-a238-643965316136/F3mCb7mlWCY-min_waif.png",
   "site/acharya/gauranga-arati.jpg": "https://static.tildacdn.com/tild3463-6431-4866-a461-373230356265/gaura_arati_painting.jpg"
  },
+ "trade": { "/media/site/bfb4739018bd5efdcd6a.jpg": "/media/chronicle/anudasa-944.jpg" },
  "skip": [
   "Святые — это Мое сердце"
  ]

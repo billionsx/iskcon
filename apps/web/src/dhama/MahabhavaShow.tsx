@@ -101,6 +101,8 @@ interface Extras {
   plot?: Plot;
   /** цитаты базы, которые уступили место другой сцене: слова, по которым они узнаются */
   skip?: string[];
+  /** снимок базы, который встал на главное место; в прежней галерее вместо него другой: повторов на странице нет */
+  trade?: Record<string, string>;
   /** снимок первого экрана на телефоне */
   hero_tall?: string;
   /** ширина и высота каждого снимка страницы */
@@ -216,6 +218,7 @@ function build(blocks: Block[]) {
       try { const g = JSON.parse(b.text || "[]") as Guest[]; if (g.length) { scenes.push({ t: "guests", guests: g }); stat = g.length; } } catch { /* блок не разобран — сцены нет */ }
     }
   }
+  if (extras.trade) for (const x of scenes) if (x.t === "rail") x.images = x.images.map((y) => extras.trade![y] ?? y);
   const old = scenes.slice();   // сцены базы по порядку — по нему старые снимки находят новое место
   for (const x of extras.scenes ?? []) {
     const a = x.before ?? x.after; if (!a) continue;
