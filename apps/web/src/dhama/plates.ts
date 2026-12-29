@@ -4,7 +4,8 @@
  * под ним, на Маке слева, где у картины тёмное поле.
  */
 import type { Draw } from "./stage";
-import type { Params, Shade } from "./shade";
+import { REELS } from "./tape";
+import type { Params, Roll, Shade } from "./shade";
 import groveM from "./worlds/grove-m.webp";
 import groveD from "./worlds/grove-d.webp";
 import pillarsM from "./worlds/pillars-m.webp";
@@ -27,12 +28,15 @@ import vrajaM from "./worlds/vraja-m.webp";
 import vrajaD from "./worlds/vraja-d.webp";
 import navaM from "./worlds/nava-m.webp";
 import navaD from "./worlds/nava-d.webp";
+import vrajaReel from "./reels/vraja-d.mp4";
+import treeReelM from "./reels/tree-m.mp4";
+import treeReelD from "./reels/tree-d.mp4";
 
 const cl = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
 const sm = (x: number) => { const k = cl(x); return k * k * (3 - 2 * k); };
 /** Слова сбоку от картины только на лежачем экране: на iPad стоя картина сверху, слова под ней, как на телефоне. */
 const wide = () => typeof window !== "undefined" && window.innerWidth >= 735 && window.innerWidth > window.innerHeight;
-const bitmap = (src: string): Promise<TexImageSource> => fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(src)))).then((b) => createImageBitmap(b, { premultiplyAlpha: "premultiply" }));
+export const bitmap = (src: string): Promise<TexImageSource> => fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(src)))).then((b) => createImageBitmap(b, { premultiplyAlpha: "premultiply" }));
 
 /* A: левый верхний угол картины, её ширина и высота в точках экрана; B: ход света и свои числа сцены; D: где тёмное поле под слова, где кончается рисунок, широкий экран */
 const TOP = `
@@ -78,12 +82,13 @@ void main() {
   vec3 c = mix(a, b, on); float l = dot(c, vec3(.3, .59, .11)); c = mix(vec3(l) * vec3(.42, .5, .72) * .55, c, B.y); c += vec3(1., .62, .2) * exp(-dot(g, g) * 5.) * .05 * B.y * (.7 + .3 * sin(T * .5)); done(c, q);
 }`;
 /* древо на острове: крону трогает ветер, вода под ней дышит, по листве от сердца к краям расходится свет. B.x — сколько света пришло, B.y — вход; кадр телефона вырезан из того же снимка */
-const ISLE = TOP + `
+const ISLE = TOP + REELS + `
 void main() {
   vec2 q = at(), u = place(q), g = D.z > .5 ? vec2((u.x * 2880. - 5.) / 3050., (u.y * 1800. - 115.) / 1685.) : vec2(.452 + u.x * .474, .09 + u.y * .91); float wet = smoothstep(.735, .80, g.y), crown = smoothstep(.62, .5, g.y) * smoothstep(.20, .26, g.y) * smoothstep(.27, .2, abs(g.x - .686));
   vec2 k = D.z > .5 ? vec2(1.) : vec2(2.1, 1.1), wind = vec2(sin(T * .62 + g.x * 19. + g.y * 5.) + .6 * sin(T * 1.37 + g.x * 43. - g.y * 11.), .5 * sin(T * .9 + g.x * 31.)) * vec2(.0008, .0008) * crown; wind += (vec2(vn(g * vec2(70., 40.) + vec2(T * .5, 0.)), vn(g * vec2(64., 38.) + vec2(4., T * .45))) - .5) * vec2(.0014, .002) * crown;
   wind += (vec2(vn(vec2(g.x * 42., g.y * 220. - T * .8)), vn(vec2(g.x * 34. + 4., g.y * 180. - T * .6))) - .5) * wet * vec2(.004, .003);
-  vec3 c = plate(u + wind * k); float l = dot(c, vec3(.3, .59, .11)); vec2 e = (g - vec2(.686, .46)) * vec2(1.81, 1.); float far = length(e) + (fbm(g * vec2(11., 7.)) - .5) * .16, on = smoothstep(far - .16, far + .16, B.x * .95 - .06);
+  vec3 c = plate(u + wind * k); if (F.y > 0.) c = mix(c, reel1(D.z > .5 ? g : vec2((u.x + .031) / 1.0172, (u.y * 1.0608 + .075) / 1.263)), F.y);   // снятая петля: ветер в листве, спелые плоды, лепестки падают на воду
+  float l = dot(c, vec3(.3, .59, .11)); vec2 e = (g - vec2(.686, .46)) * vec2(1.81, 1.); float far = length(e) + (fbm(g * vec2(11., 7.)) - .5) * .16, on = smoothstep(far - .16, far + .16, B.x * .95 - .06);
   vec3 dusk = mix(vec3(l), c, .45) * vec3(.42, .46, .62); c = mix(dusk, c * 1.04, on); c += c * vec3(1., .7, .3) * exp(-pow((far - B.x * .95 + .06) / .08, 2.)) * .5 * sat(l * 2.2) * smoothstep(.75, .3, far) * step(.002, B.x); c *= mix(.3, 1., B.y); done(c, q);
 }`;
 /* рассвет над Гангой: четыре часа утра лежат на одном листе два на два, B.x — который час (0..3) */
@@ -97,10 +102,11 @@ void main() {
 }`;
 
 /* два лотоса: Врадж в ночной воде (tX) раскрывается от сердцевины в Навадвипу на рассвете (tY). B.x — переход, B.y — свет */
-const LOTUSES = TOP + `
+const LOTUSES = TOP + REELS + `
 void main() {
   vec2 q = at(), u = place(q), heart = D.z > .5 ? vec2(.737, .47) : vec2(.5, .46); vec2 g = (u - heart) * vec2(A.z / A.w, 1.4);
   vec3 a0 = plate(u); float la = dot(a0, vec3(.3, .59, .11)), wet = 1. - smoothstep(.05, .22, la); vec2 r = vec2(vn(vec2(u.x * 40., u.y * 210. - T * .8)), vn(vec2(u.x * 33. + 5., u.y * 170. - T * .6))) - .5; vec3 a = plate(u + r * wet * vec2(.006, .002));
+  if (F.y > 0.) { vec2 f = (u * vec2(2880., 1800.) - vec2(1045., 393.5)) / vec2(1835., 1013.4); float m = smoothstep(0., .07, f.x) * smoothstep(0., .1, f.y) * smoothstep(1., .92, f.y); a = mix(a * mix(1., mix(.16, 1., B.z), F.y), reel1(f), m * F.y); la = dot(a, vec3(.3, .59, .11)); }   // бутон раскрывается за рукой, последний кадр ленты и есть картина
   a *= mix(1., .72 + .75 * vn(u * 260. + vec2(T * .9, -T * .7)), smoothstep(.5, .95, la)); a += a * vec3(.5, .34, .14) * exp(-dot(g, g) * 5.) * (.5 + .5 * sin(T * .8)) * .16;   // огни мерцают, сердце дышит светом
   vec3 b = texture(tY, u).rgb; float lb = dot(b, vec3(.3, .59, .11)); float mist = fbm(vec2(u.x * 3.4 - T * .02, u.y * 7. + T * .008)); b += b * vec3(1., .82, .6) * smoothstep(.42, .8, mist) * .55; b *= .82 + .3 * vn(vec2(u.x * 2.2 - T * .05, u.y * 2.6));
   float edge = length(g) + (fbm(u * 7.) - .5) * .26, x = B.x * 1.75 - .2, on = smoothstep(edge - .1, edge + .1, x);
@@ -113,10 +119,12 @@ const seat = (s: Seat, w: number, h: number, near: number): Pick<Params, "A" | "
   const big = wide(), H = big ? h : h * s.foot, [iw, ih] = big ? s.d : s.m, box = big ? w * s.size : w; const k = Math.max(box / iw, H / ih) * (1 + (s.pull ?? 0.07) * (1 - near)), W = iw * k, V = ih * k, [fx, fy] = big ? s.at.d : s.at.m; const cx = big ? w * (1 - s.size / 2 + s.shift) : w / 2;
   const x = Math.min(big ? w - s.size * w + s.shift * w : 0, Math.max(w - W, cx - fx * W)), y = Math.min(big ? s.low : 0, Math.max(H - V, H / 2 - fy * V)); return { A: [x, y, W, V], D: [s.field, big ? h : H * 1.02, big ? 1 : 0, s.dark] };
 };
-const make = (key: string, frag: string, pics: () => string[], s: Seat, set: (p: number) => number[]): Shade => ({ get key() { return wide() ? `${key}-d` : `${key}-m`; }, frag, scale: 2, dense: true, pics: () => pics().map(bitmap), set: (w, h, p) => ({ ...seat(s, w, h, sm(p)), B: [...set(p).slice(0, 3), s.sky ?? 80] }) });
+const make = (key: string, frag: string, pics: () => string[], s: Seat, set: (p: number) => number[], reels?: () => string[], roll?: (p: number, t: number) => Roll | null): Shade => ({ get key() { return wide() ? `${key}-d` : `${key}-m`; }, frag, scale: 2, dense: true, pics: () => pics().map(bitmap), reels, set: (w, h, p, t) => ({ ...seat(s, w, h, sm(p)), B: [...set(p).slice(0, 3), s.sky ?? 80], R: roll ? [roll(p, t)] : undefined }) });
 
 /** Час меняется у начала каждой новой мысли и успевает прийти, пока её читают. */
 const hourOf = (p: number) => { const x = p * 4.8; return sm((x - 0.92) / 0.6) + sm((x - 1.92) / 0.6) + sm((x - 2.92) / 0.6); };
+/** Врадж раскрывается, пока сцена входит и пока читают первые слова; дальше стоит чёткая картина. */
+const openAt = (p: number) => { const x = cl((p - 0.015) / 0.335); return x * (1.6 - 0.6 * x); };
 export const PLATES: Record<string, Shade> = {
   wait: make("grove", GROVE, () => [wide() ? groveD : groveM], { m: [1080, 1326], d: [1760, 1856], at: { m: [0.55, 0.52], d: [0.6, 0.5] }, foot: 0.62, size: 0.62, shift: 0, low: 0, dark: 0, field: 0.56 }, (p) => [sm((p - 0.08) / 0.7), 0, 0, 0]),
   pillars: make("pillars", PILLARS, () => [wide() ? pillarsD : pillarsM], { m: [1300, 1082], d: [2400, 1326], at: { m: [0.5, 0.5], d: [0.5, 0.5] }, foot: 0.6, size: 1, shift: 0.1, low: 0, dark: 0.03, field: 0.56 }, (p) => [sm((p - 0.3) / 0.22), sm((p - 0.57) / 0.2), 0, 0]),
@@ -125,8 +133,8 @@ export const PLATES: Record<string, Shade> = {
 };
 PLATES.dawn = make("dawn", DAWN, () => [wide() ? dawnD : dawnM], { m: [900, 1250], d: [1800, 994], at: { m: [0.5, 0.3], d: [0.5, 0.36] }, foot: 0.64, size: 1, shift: 0.14, low: 0, dark: 0.05, field: 0.56, sky: 60 }, (p) => [hourOf(p), 0, 0, 0]);
 PLATES.one = make("tree", TREE, () => (wide() ? [treeD, fruitD] : [treeM, fruitM]), { m: [1300, 1420], d: [1760, 1100], at: { m: [0.5, 0.55], d: [0.5, 0.5] }, foot: 0.61, size: 1, shift: 0.22, low: 0, dark: 0, field: 0.44, sky: 10, pull: 0.015 }, (p) => [sm((p - 0.3) / 0.7), sm((p + 0.05) / 0.3), 0, 0]);
-PLATES.tree = make("isle", ISLE, () => [wide() ? isleD : isleM], { m: [1300, 1379], d: [2880, 1800], at: { m: [0.5, 0.42], d: [0.98, 0.5] }, foot: 0.61, size: 1, shift: 0, low: 0, dark: 0, field: 0.44, sky: 64, pull: 0.03 }, (p) => [sm((p - 0.16) / 0.7), sm((p + 0.05) / 0.3), 0, 0]);
-PLATES.lotuses = make("lotuses", LOTUSES, () => (wide() ? [vrajaD, navaD] : [vrajaM, navaM]), { m: [1300, 1650], d: [2880, 1800], at: { m: [0.5, 0.5], d: [0.98, 0.48] }, foot: 0.6, size: 1, shift: 0, low: 0, dark: 0, field: 0.36, sky: 10, pull: 0.012 }, (p) => [sm((p - 0.4) / 0.26), sm((p + 0.06) / 0.2), 0, 0]);
+PLATES.tree = make("isle", ISLE, () => [wide() ? isleD : isleM], { m: [1300, 1379], d: [2880, 1800], at: { m: [0.5, 0.42], d: [0.98, 0.5] }, foot: 0.61, size: 1, shift: 0, low: 0, dark: 0, field: 0.44, sky: 64, pull: 0.03 }, (p) => [sm((p - 0.16) / 0.7), sm((p + 0.05) / 0.3), 0, 0], () => [wide() ? treeReelD : treeReelM], (_, t) => [0, t * 30, 1, true]);
+PLATES.lotuses = make("lotuses", LOTUSES, () => (wide() ? [vrajaD, navaD] : [vrajaM, navaM]), { m: [1300, 1650], d: [2880, 1800], at: { m: [0.5, 0.5], d: [0.98, 0.48] }, foot: 0.6, size: 1, shift: 0, low: 0, dark: 0, field: 0.36, sky: 10, pull: 0.012 }, (p) => [sm((p - 0.42) / 0.26), sm((p + 0.06) / 0.2), openAt(p), 0], () => (wide() ? [vrajaReel] : []), (p) => (wide() ? [0, 90 * openAt(p), 1 - sm((p - 0.36) / 0.05)] : null));
 /** Простой холст: та же картина без движения воды. */
 const still = new Map<string, HTMLImageElement>();
 const load = (src: string) => { let i = still.get(src); if (!i) { i = new Image(); i.src = src; i.onload = () => window.dispatchEvent(new Event("mds-flora")); still.set(src, i); } return i; };
