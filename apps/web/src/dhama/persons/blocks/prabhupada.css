@@ -16,7 +16,7 @@
 .sp-stand { margin-top: 10px !important; -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); }
 .sp-full { padding: 22px var(--side) var(--pad); }
 .sp-full p { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); text-wrap: balance; }
-.sp-full i { display: block; width: min(62vw, 300px); margin-top: 30px; background: var(--ink); -webkit-mask: var(--ink-of) 0 0 / 100% 100% no-repeat; mask: var(--ink-of) 0 0 / 100% 100% no-repeat; }
+.sp-full i { display: block; width: min(62vw, 100%, 300px); margin-top: 30px; background: var(--ink); -webkit-mask: var(--ink-of) 0 0 / 100% 100% no-repeat; mask: var(--ink-of) 0 0 / 100% 100% no-repeat; }
 .sp-stand img { animation: open 2.4s var(--soft) both; transform-origin: 46% 20%; }
 @media (min-width: 735px) and (max-width: 1068px) {
   .b-sp-hero h1 { text-align: center; } .b-sp-hero h1 span { display: inline; }
@@ -105,7 +105,7 @@
 /* ── поездки: снимок накрывает снимок. На iPhone подпись стоит под снимком, на широком экране на нём ── */
 .sp-deck figure { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #000; color: #fff; }
 .sp-deck figure + figure { margin-top: 34svh !important; }
-.sp-deck picture { height: 74svh; overflow: hidden; -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent); }
+.sp-deck picture { height: 80svh; overflow: hidden; -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent); }
 .sp-deck img { height: 100% !important; object-fit: cover; }
 .b-sp-lands .sp-deck figcaption { padding: 6px var(--side) 0; color: #fff; margin: 0; }
 .sp-deck b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
@@ -235,8 +235,8 @@
 .lf-all li span { display: block; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
 @media (min-width: 735px) {
   .lf-wave { height: 200px; }
-  .lf-main li { display: grid; grid-template-columns: 180px 1fr; align-items: baseline; padding: 20px 0; } .lf-main span { margin: 0; }
-  .lf-days > li { display: grid; grid-template-columns: 180px 1fr; } .lf-days p:first-child { margin-top: 0; }
+  .lf-main li { display: grid; grid-template-columns: 180px 1fr; column-gap: 20px; align-items: baseline; padding: 20px 0; } .lf-main span { margin: 0; }
+  .lf-days > li { display: grid; grid-template-columns: 180px 1fr; column-gap: 20px; } .lf-days p:first-child { margin-top: 0; }
   .lf-all section { display: grid; grid-template-columns: 180px 1fr; } .lf-all section { border-top: .5px solid var(--line); margin-top: 20px; padding-top: 20px; } .lf-all li:last-child { border: 0; }
   .lf-next { text-align: center; }
   .lf-months button { padding: 0 11px; }
