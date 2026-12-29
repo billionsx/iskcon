@@ -18,7 +18,7 @@ import mala from "./worlds/mala.webp"; import diyaPlate from "./worlds/diya.webp
 import { film } from "./film"; import { drawPillars, drawSeed, drawVoyage } from "./gift";
 import { Canvas, earth, Pin, calm, clamp, glow, smooth, stamp, step, type Draw, sky } from "./stage";
 import { hotIn, typo, wholePlace } from "./canon";
-import { twin } from "./ocean"; import { PLATES, flatPlate, streams } from "./plates"; import { ROUNDS, SHADES, rounds, type Shade } from "./shade";
+import { twin } from "./ocean"; import { PLATES, flatPlate, streams } from "./plates"; import { SHADES, type Shade } from "./shade";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 
 /** Повторяемая случайность: фигура одинакова на каждом заходе. */
@@ -479,12 +479,8 @@ drawDrop.drop = () => { nectar.forEach((c) => { c.width = c.height = 1; }); nect
 const LOTUS = [...Array.from({ length: 55 }, (_, i) => i), ...Array.from({ length: 42 }, (_, i) => 118 + i)];
 const lotusTime = (p: number) => (p < 0.29 ? (p / 0.29) * 54 : p < 0.4 ? 54 + smooth((p - 0.29) / 0.11) : 55 + ((p - 0.4) / 0.6) * 41) / 96;
 const drawGoloka = film("goloka", LOTUS, lotusTime, (w, h) => { const land = window.innerWidth > window.innerHeight; if (w >= 735 && land) { const s = Math.min(h * 1.02, w * 0.51); return [w * 0.738 - s / 2, h * 0.52 - s / 2, s]; } if (w >= 735) { const s = Math.min(w * 1.02, h * 1.2); return [(w - s) / 2, h * 0.54 - s / 2, s]; } const s = Math.min(w * 1.04, h * 0.72); return [(w - s) / 2, h * 0.285 - s / 2, s]; });
-/** Простой холст: та же Земля и те же пути, когда видеопроцессор сцене не по силам. */
-const drawOrbit: Draw = (g, w, h, p, t) => {
-  g.clearRect(0, 0, w, h); const wide = w >= 735 && window.innerWidth > window.innerHeight, R = wide ? Math.min(w * 0.225, h * 0.39) : Math.min(w * 0.425, h * 0.26), cx = w * (wide ? 0.735 : 0.5), cy = h * (wide ? 0.52 : 0.325), n = rounds(p); earth(g, cx, cy, R, 82, 1); g.lineWidth = 1.4; g.globalCompositeOperation = "lighter";
-  for (let k = 0; k < n; k++) { const go = clamp(n - k), a = 0.14 + 0.84 * ((k * 5 / 14 + 0.3) % 1), az = k * 2.4 + t * 0.012; let was: [number, number] | null = null; for (let j = 0; j <= 90 * go; j++) { const f = (j / 90) * TAU, x = Math.cos(f), y = Math.sin(f) * Math.sin(a), z = Math.sin(f) * Math.cos(a), X = x * Math.cos(az) + z * Math.sin(az), Z = z * Math.cos(az) - x * Math.sin(az), at: [number, number] = [cx + X * R * 1.06, cy - y * R * 1.06], show = Z > 0 || Math.hypot(X, y) * 1.06 > 1; if (was && show) { g.strokeStyle = `rgba(255,206,110,${Z > 0 ? 0.85 : 0.3})`; g.beginPath(); g.moveTo(was[0], was[1]); g.lineTo(at[0], at[1]); g.stroke(); } was = at; } }
-  g.globalCompositeOperation = "source-over";
-};
+/** Простой холст: та же Земля, когда видеопроцессор сцене не по силам. Путь Шрилы Прабхупады по ней — следующая сцена (trip.tsx). */
+const drawOrbit: Draw = (g, w, h) => { g.clearRect(0, 0, w, h); const wide = w >= 735 && window.innerWidth > window.innerHeight; earth(g, w * (wide ? 0.735 : 0.5), h * (wide ? 0.52 : 0.325), wide ? Math.min(w * 0.225, h * 0.39) : Math.min(w * 0.425, h * 0.26), 82, 1); };
 const FLATS: Record<string, Draw> = Object.fromEntries(Object.keys(PLATES).map((x) => [x, flatPlate(x)]));
 /** Без рисунка: крупная мысль на чистом экране. */
 const drawPlain: Draw = (g, w, h) => { g.clearRect(0, 0, w, h); };
@@ -511,10 +507,8 @@ export function rehearseScenes(draws: Draw[], w: number, h: number, quiet: () =>
 /** Чем рисуют сцены этой страницы на простом холсте. Фильм Голоки на репетицию не идёт: его кадры грузятся, когда он близко. */
 export const flatDraws = (fx: string[]) => [...new Set(fx)].filter((x) => x in SCENES && !(x in SHADES) && !(x in PLATES) && x !== "oceans" && x !== "braid" && x !== "goloka" && x !== "plain").map((x) => SCENES[x as VisionFx]);
 interface Dweller { name: string; sign?: string; img?: string }
-export interface VisionPart { text: string; sign?: string | null; own?: boolean; key?: string; note?: string; name?: string; count?: boolean; eyebrow?: string; honor?: string; img?: string; ar?: [number, number]; alt?: string; who?: Dweller | Dweller[] }   // honor — полный титул мелкой строкой над именем; name — имя места или мира над словами, who — кто там живёт
+export interface VisionPart { text: string; sign?: string | null; own?: boolean; key?: string; note?: string; name?: string; eyebrow?: string; honor?: string; img?: string; ar?: [number, number]; alt?: string; who?: Dweller | Dweller[] }   // honor — полный титул мелкой строкой над именем; name — имя места или мира над словами, who — кто там живёт
 
-/** «1 раз», «2 раза», «14 раз». */
-const ROUND_WORDS = () => (english() ? "# time|# times|# times" : "#\u00a0раз|#\u00a0раза|#\u00a0раз");
 /** Английская ссылка разбита чертами на книгу, место и примечание; в одной строке остаются книга и место. */
 const flat = (s: string) => { const x = s.split("|").filter((y) => !/^~/.test(y)).join(", "); return english() ? x : wholePlace(x); };
 
@@ -542,7 +536,7 @@ export function Vision({ fx, parts, legend, chapter, part, of, source, lit }: { 
             : parts.map((x, k) => (
               <div key={k} {...step(k)}>
                 {x.img && <img className="mds-vision-pic" src={x.img} alt={x.alt ?? ""} width={x.ar?.[0]} height={x.ar?.[1]} style={{ "--ar": x.ar ? x.ar[0] / x.ar[1] : 1 } as CSSProperties} loading="lazy" decoding="async" />}
-                {x.eyebrow && <h2 className="mds-eyebrow">{typo(x.eyebrow)}</h2>}{x.count && <h3 className="mds-rounds" data-rounds={ROUND_WORDS()}>{ROUND_WORDS().split("|")[2].replace("#", String(ROUNDS))}</h3>}{x.name && <h3>{typo(x.name).replace(/\u00a0(?![—–])/g, " ")}</h3>}
+                {x.eyebrow && <h2 className="mds-eyebrow">{typo(x.eyebrow)}</h2>}{x.name && <h3>{typo(x.name).replace(/\u00a0(?![—–])/g, " ")}</h3>}
                 <blockquote className={x.own ? "own" : x.text.length > 260 ? "long" : undefined} style={x.own ? undefined : { ...SCRIPTURE_VOICE, hyphens: "manual" }}>{x.own ? mind(x.text) : lit(typo(x.text), hotIn(typo(x.text), x.key))}</blockquote>
                 {x.honor && <p className="mds-honor">{typo(x.honor)}</p>}{x.sign && (x.own ? <div className="mds-by">{say(x.sign)}</div> : source(x.sign))}
                 {x.who && !Array.isArray(x.who) && <div className="mds-dwell">{x.who.img && <img src={x.who.img} alt="" loading="lazy" decoding="async" />}<p><small>{typo("Кто здесь обитает")}</small><b>{typo(x.who.name)}</b>{x.who.sign && <cite>{typo(flat(x.who.sign))}</cite>}</p></div>}

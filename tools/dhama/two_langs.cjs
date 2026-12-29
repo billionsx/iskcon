@@ -46,7 +46,7 @@ const set = (en) => {
   }
   // надписи внутри сцен и кнопки: русская строка в коде обязана стоять рядом с английской или лежать в словаре
   const flat = (s) => s.replace(/\u2060/g, "").replace(/\u00a0/g, " ").trim(), { canon } = set(false); let k = 0;
-  for (const f of ["MahabhavaShow.tsx", "beyond.tsx", "pages.ts", "ascent.tsx", "course.tsx", "galleries.tsx", "gift.ts", "journey.tsx", "life.tsx", "path.tsx", "stage.tsx", "visions.tsx", "waters.ts", "shade.ts", "dasa.tsx", "FilmViewer.tsx", "blocks/blocks.tsx", "turn.tsx", "numbers.tsx"]) {
+  for (const f of ["MahabhavaShow.tsx", "beyond.tsx", "pages.ts", "ascent.tsx", "course.tsx", "galleries.tsx", "gift.ts", "journey.tsx", "life.tsx", "path.tsx", "stage.tsx", "visions.tsx", "waters.ts", "shade.ts", "dasa.tsx", "FilmViewer.tsx", "blocks/blocks.tsx", "turn.tsx", "numbers.tsx", "trip.tsx", "travels.ts"]) {
     if (!fs.existsSync(D + f)) continue; const text = fs.readFileSync(D + f, "utf8"), sf = ts.createSourceFile(f, text, 99, true, f.endsWith("x") ? 4 : 3);
     const go = (nd) => {
       if ((ts.isStringLiteral(nd) || ts.isNoSubstitutionTemplateLiteral(nd) || ts.isJsxText(nd)) && RU.test(nd.text)) {
