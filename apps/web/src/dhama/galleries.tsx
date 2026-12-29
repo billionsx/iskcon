@@ -38,6 +38,12 @@ function Swipe({ kind, n, children }: { kind: string; n: number; children: React
     setAt(best);
   };
   useEffect(() => { paint(); window.addEventListener("resize", paint); return () => window.removeEventListener("resize", paint); }, []);
+  // колода на iPad и Маке открывается с третьего снимка: слева от первого стояла пустая половина экрана
+  useEffect(() => {
+    const el = ref.current; if (kind !== "deck" || !el || n < 5 || window.innerWidth < 735) return;
+    const io = new IntersectionObserver((es) => { const c = el.children[2] as HTMLElement | undefined; if (!es.some((e) => e.isIntersecting) || !c || !c.offsetWidth) return; io.disconnect(); if (el.scrollLeft < 2) el.scrollTo({ left: c.offsetLeft - (el.clientWidth - c.offsetWidth) / 2, behavior: "instant" }); paint(); }, { root: el.closest(".mds"), rootMargin: "60% 0px" });
+    io.observe(el); return () => io.disconnect();
+  }, []);
   const raf = useRef(0); const on = () => { if (!raf.current) raf.current = requestAnimationFrame(() => { raf.current = 0; paint(); }); };
   const go = (k: number) => { const el = ref.current; const c = el?.children[k] as HTMLElement | undefined; if (el && c) el.scrollTo({ left: c.offsetLeft - (el.clientWidth - c.offsetWidth) / 2, behavior: "smooth" }); };
   return (
@@ -159,7 +165,12 @@ const Album = ({ s, tap }: Look) => {
 const Deities = ({ s, tap }: Look) => <div className="mds-deities">{s.images.map((_, k) => <figure key={k}>{tap(k, "mds-reveal", undefined, "(min-width: 735px) 46vw, 100vw")}{s.caps[k] && <figcaption className="mds-reveal">{typo(s.caps[k] as string)}</figcaption>}</figure>)}</div>;
 
 /** 16 · Такт: крупный лик, за ним два рядом, и снова крупный. */
-const Rhythm = ({ s, tap }: Look) => <div className="mds-rhythm" data-free>{s.images.map((_, k) => tap(k, "mds-reveal" + (k % 3 === 0 ? " big" : k % 3 === 1 && k === s.images.length - 1 ? " last" : ""), vars({ "--d": `${(k % 3) * 80}ms` }), k % 3 === 0 ? "(min-width: 735px) 34vw, 100vw" : k % 3 === 1 && k === s.images.length - 1 ? "(min-width: 735px) 17vw, 100vw" : "(min-width: 735px) 17vw, 50vw"))}</div>;
+/** Ритм по шесть снимков: крупный и два малых. Остаток на iPad и Маке встаёт ровным рядом: одна высота, ширина по самому снимку, поэтому ни чёрных дыр, ни срезанных краёв. */
+const Rhythm = ({ s, tap }: Look) => {
+  const n = s.images.length, left = n % 6, tail = left && left < 3 && n > 6 ? left + 6 : left, head = n - tail, rows: number[][] = []; const cut = tail > 4 ? Math.ceil(tail / 2) : tail; for (let k = head; k < n; k += cut) rows.push(Array.from({ length: Math.min(cut, n - k) }, (_, j) => k + j));
+  const one = (k: number) => tap(k, "mds-reveal" + (k % 3 === 0 ? " big" : k % 3 === 1 && k === n - 1 ? " last" : ""), vars({ "--d": `${(k % 3) * 80}ms`, "--ar": ratioOf(s.images[k]) }), k % 3 === 0 || (k % 3 === 1 && k === n - 1) ? "(min-width: 735px) 34vw, 100vw" : "(min-width: 735px) 30vw, 50vw");
+  return <div className="mds-rhythm" data-free>{s.images.slice(0, head).map((_, k) => one(k))}{rows.map((r) => <div key={r[0]} className="row">{r.map(one)}</div>)}</div>;
+};
 
 /** 17 · Полотна: на телефоне каждое следующее ложится поверх прежнего, на широком экране стоят рядом. */
 const Triptych = ({ s, tap }: Look) => <div className="mds-triptych">{s.images.map((_, k) => <div key={k}>{tap(k, undefined, undefined, "(min-width: 735px) 33vw, 100vw")}</div>)}</div>;

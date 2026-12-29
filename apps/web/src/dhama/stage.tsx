@@ -70,13 +70,20 @@ export function Canvas({ draw, className, lead = 0, shade }: { draw: Draw; class
 }
 /** Сцена видеопроцессора. Холст один на всю страницу (studio в shade.ts): сцена берёт его, когда подходит к экрану, следующая
  *  забирает себе. Не вышло — onFlat, и сцену рисует прежний холст. */
-let owner: object | null = null;
+/** Две сцены рядом видны обе, а холст один: он у той, что занимает больше экрана, соседняя стоит своим последним кадром. Раньше следующая
+ *  сцена забирала холст, ещё не показавшись, и на месте прежней оставалась чернота (снимки 28.12.2026). */
+interface Holder { part: () => number; leave: () => void }
+let owner: Holder | null = null;
 function Glass({ shade, className, lead, onFlat }: { shade: Shade; className?: string; lead: number; onFlat: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const box = ref.current; if (!box) return; const pin = box.closest("[data-p]"), still = calm(), me = {};
+    const box = ref.current; if (!box) return; const pin = box.closest("[data-p]"), still = calm();
     const aim = () => { const q = (pin && progress.get(pin)) ?? 0; return lead ? lead * smooth((pin && entry.get(pin)) ?? 0) + (1 - lead) * q : q; };
-    let raf = 0, shown = false, p = -1, last = 0, odd = false, w = 0, h = 0, H = 0, top = 0, made = -1, grow = -1, bye: (() => void) | null = null, done = false; const beat = glass;
+    let raf = 0, shown = false, p = -1, last = 0, odd = false, w = 0, h = 0, H = 0, top = 0, made = -1, grow = -1, bye: (() => void) | null = null, done = false, pic: HTMLCanvasElement | null = null; const beat = glass;
+    const me: Holder = {
+      part: () => { const r = box.getBoundingClientRect(), v = window.innerHeight; return Math.max(0, Math.min(r.bottom, v) - Math.max(r.top, 0)) / Math.max(1, Math.min(r.height, v)); },
+      leave: () => { if (owner !== me) return; const s = st(); if (s && w && s.ready(shade)) { s.paint(shade, w, H, Math.max(0, p), performance.now() / 1000, top, h, grow < 0 ? 1 : grow); pic ??= easel(); copy(s.canvas, pic); if (!pic.parentNode) box.prepend(pic); pic.style.top = `${-top}px`; pic.style.height = `${H}px`; } owner = null; hull?.remove(); hull = null; },
+    };
     const st = () => studio();
     // over — небо сцены идёт во весь экран, от края до края, а мир стоит на своём месте: ни звёзды, ни сияние не обрываются линией
     // На широком экране холст один и того же размера: сцена занимает на нём свой угол, а рамка (hull) показывает только его. Менять размер нельзя: страница ждёт весь видеопроцессор.
@@ -89,12 +96,15 @@ function Glass({ shade, className, lead, onFlat }: { shade: Shade; className?: s
     };
     const take = (c: HTMLCanvasElement) => { if (owner === me) return; owner = me; hull?.remove(); hull = document.createElement("div"); hull.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;opacity:0"; c.style.cssText = "position:absolute;left:0;bottom:0"; hull.appendChild(c); box.appendChild(hull); made = -1; const mine = hull; requestAnimationFrame(() => { mine.style.transition = "opacity 0.5s"; }); };
     const once = () => { const s = st(); if (!s?.ready(shade)) return; take(s.canvas); if (made < 0) size(s.canvas); if (!w) return; s.paint(shade, w, H, still ? 1 : p < 0 ? (p = aim()) : p, still ? 20 : performance.now() / 1000, top, h, grow < 0 ? (grow = skyAt(pin)) : grow); if (still) keep(s.canvas); else if (hull) hull.style.opacity = "1"; };
-    const drop = () => { if (owner !== me) return; owner = null; hull?.remove(); hull = null; const s = st(); if (s && !s.fix()) s.canvas.width = s.canvas.height = 1; };
-    const keep = (c: HTMLCanvasElement) => { const q = easel(), k = c.width / (parseFloat(c.style.width) || c.width), wide = c.style.width.endsWith("px"), W = wide ? Math.round(w * k) : c.width, V = wide ? Math.round(H * k) : c.height; q.width = W; q.height = V; q.style.cssText = "position:absolute;inset:0;width:100%;height:100%"; q.getContext("2d")?.drawImage(c, 0, c.height - V, W, V, 0, 0, W, V); box.replaceChildren(q); owner = null; hull = null; done = true; };   // без движения сцене хватает одного снимка
+    const drop = () => { if (pic) { pic.remove(); pic.width = pic.height = 1; pic = null; } if (owner !== me) return; owner = null; hull?.remove(); hull = null; const s = st(); if (s && !s.fix()) s.canvas.width = s.canvas.height = 1; };
+    const copy = (c: HTMLCanvasElement, q: HTMLCanvasElement) => { const k = c.width / (parseFloat(c.style.width) || c.width), wide = c.style.width.endsWith("px"), W = wide ? Math.round(w * k) : c.width, V = wide ? Math.round(H * k) : c.height; if (q.width !== W) q.width = W; if (q.height !== V) q.height = V; q.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%"; q.getContext("2d")?.drawImage(c, 0, c.height - V, W, V, 0, 0, W, V); };
+    const keep = (c: HTMLCanvasElement) => { const q = easel(); copy(c, q); box.replaceChildren(q); owner = null; hull = null; done = true; };
     const tick = (now: number) => {
       raf = 0; if (!shown) return; raf = requestAnimationFrame(tick); const s = st(); if (!s || s.dead(shade)) { onFlat(); return; } if (!s.ready(shade)) { s.want(shade); return; } const gap = last ? now - last : 16.7; last = now; const had = grow; if (grow >= 0) grow = glide(grow, skyAt(pin), gap); const from = p; p = aim();   // ход уже сглажен в MahabhavaShow
       odd = !odd; if (p === from && had === grow && odd && w < 735 && owner === me) return;
-      beat.tick(gap); if (beat.worn > 4) { onFlat(); return; } once();
+      beat.tick(gap); if (beat.worn > 4) { onFlat(); return; }
+      const rival = owner && owner !== me ? owner : null; if (!rival) { once(); return; }
+      const his = rival.part(); if (pic && me.part() <= his + 0.12) return; rival.leave(); once(); if (me.part() <= his) me.leave();   // показала первый кадр и ждёт, пока её станет больше
     };
     const io = new IntersectionObserver((es) => { if (!es[es.length - 1].isIntersecting) return; const s = st(); if (!s || s.dead(shade)) { onFlat(); return; } bye ??= s.on(() => { if (s.dead(shade)) onFlat(); else if (still && !done && box.isConnected) once(); }); s.want(shade); if (still && !done) once(); }, { root: box.closest(".mds"), rootMargin: "450% 0px" });   // сборка на телефоне идёт до двух секунд: начинаем за четыре экрана, иначе сцена въезжает чёрной
     const eye = new IntersectionObserver((es) => { shown = es[es.length - 1].isIntersecting && !still; if (shown && !raf) { last = 0; raf = requestAnimationFrame(tick); } else if (!shown) drop(); }, { root: box.closest(".mds"), rootMargin: "12% 0px" });
