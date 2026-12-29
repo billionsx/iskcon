@@ -181,3 +181,5 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 .hero-about:empty { display: none; }
 /* Два полных имени в заголовке полки. */
 .lib-long h1 { font-size: var(--text-title1) !important; line-height: 1.15 !important; }
+/* Стих без перевода в списке главы: каждая строка стиха с новой строки. */
+.lib-own [data-vref] .t-kicker + span { white-space: pre-line; }

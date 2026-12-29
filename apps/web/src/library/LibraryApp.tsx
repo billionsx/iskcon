@@ -28,7 +28,7 @@ import LibSearch from "./LibSearch";
 import LibShelf from "./LibShelf";
 import LibSide from "./LibSide";
 import { SiteBar, SiteFoot, placeOf } from "./SiteBar";
-import { SHELF_NAME, facts, twin } from "./shell";
+import { SHELF_NAME, facts, own, twin } from "./shell";
 
 const TABS = [
   { id: "books", label: tx("Книги"), src: "/library-icons/books.svg", wide: false, href: BASE },
@@ -142,7 +142,7 @@ function Library() {
         {wide && <LibSide tabs={TABS} tab={view.tab} work={view.book ?? null} path={path} go={go} foot={<Theme />} />}
         <div className={"app-shell lib-pane" + (bar ? " has-overlay-tabbar" : "")}>
           <CardActionsProvider onDonate={() => {}}>
-            <main ref={main} className="lib-main" key={view.book ?? view.note ?? view.tab}>{screen}</main>
+            <main ref={main} className={own ? "lib-main lib-own" : "lib-main"} key={view.book ?? view.note ?? view.tab}>{screen}</main>
           </CardActionsProvider>
           {bar && <TabBar tabs={TABS} label={tx("Разделы библиотеки")} active={view.tab} onChange={(id) => go(TABS.find((t) => t.id === id)!.href)} scrollRef={main} />}
           <MiniPlayer tabBarVisible={bar} />
