@@ -9,7 +9,7 @@
  * нет холста или движение уменьшено — слова и ссылка на месте.
  */
 import { easel } from "./gauge";
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from "react";
 import { mind, say } from "./dasa";
 import { english, t as word } from "./lang";
 import { LEAVES, plant, shoot, sprig } from "./flora";
@@ -544,10 +544,11 @@ const ROUND_WORDS = () => (english() ? "# time|# times|# times" : "#\u00a0раз
 const flat = (s: string) => { const x = s.split("|").filter((y) => !/^~/.test(y)).join(", "); return english() ? x : wholePlace(x); };
 
 /** Сцена: одна мысль на шаг. Одинокий стих стоит целиком, а свет идёт по его предложениям: текст не прыгает. */
-export function Vision({ fx, parts, legend, chapter, part, source, lit }: { fx: VisionFx; parts: VisionPart[]; legend?: string; chapter?: string; part?: number; source: (sign: string) => ReactNode; lit: (text: string, key?: string) => ReactNode }) {
+/** of — сколько мыслей у целой сцены, если здесь стоят только первые (короткий рассказ на главной): рисунок идёт в том же ходе, что и на странице части. */
+export function Vision({ fx, parts, legend, chapter, part, of, source, lit }: { fx: VisionFx; parts: VisionPart[]; of?: number; legend?: string; chapter?: string; part?: number; source: (sign: string) => ReactNode; lit: (text: string, key?: string) => ReactNode }) {
   const only = parts.length === 1 && !parts[0].eyebrow ? parts[0] : null;   // слова с именем части стоят как есть, не построчно
   const lines = only ? (only.text.match(/[^.!?]+(?:[.!?]+[»“”’]*)+/g) ?? [only.text]).map((x) => x.trim()) : null;
-  const n = lines ? lines.length : parts.length; const fig = useRef<HTMLElement>(null); const foot = FOOT[fx] ?? [0.6, 0.6];
+  const n = lines ? lines.length : parts.length, base = PLATES[fx] ? FLATS[fx] : SCENES[fx] ?? drawHill; const draw = useMemo<Draw>(() => { if (!of || of <= n) return base; const k = (n + 0.8) / (of + 0.8), d: Draw = (g, w, h, p, t) => base(g, w, h, t === 0 && p === 1 ? p : p * k, t); d.drop = base.drop; return d; }, [base, n, of]); const fig = useRef<HTMLElement>(null); const foot = FOOT[fx] ?? [0.6, 0.6];
   useEffect(() => {   // --room — от верха экрана до первой строки: столько места у рисунка
     const f = fig.current, st = f?.closest<HTMLElement>(".mds-stage"); if (!f || !st || typeof ResizeObserver === "undefined") return;
     const pin = st.closest(".mds-pin"), list = [...f.querySelectorAll<HTMLElement>(".mds-step")];
@@ -559,7 +560,7 @@ export function Vision({ fx, parts, legend, chapter, part, source, lit }: { fx: 
   }, []);
   return (
     <Pin len={fx === "plain" ? 1 + (n + 0.15) * 0.8 : 1.5 + n * (n > 2 ? 0.66 : 0.72)} steps={n} className={`mds-vision is-${fx}`} chapter={chapter && typo(chapter)} part={part} style={{ "--foot": foot[0], "--foot-w": foot[1], "--foot-p": foot[1] === 1 && UPRIGHT.has(fx) ? foot[0] : foot[1] } as CSSProperties}>
-      {fx !== "plain" && <Canvas draw={PLATES[fx] ? FLATS[fx] : SCENES[fx] ?? drawHill} shade={fx === "oceans" ? twin : fx === "braid" ? streams : PLATES[fx] ?? (SHADES as Partial<Record<string, Shade>>)[fx]} lead={LEAD[fx] ?? 0} className="mds-canvas-full" />}
+      {fx !== "plain" && <Canvas draw={draw} shade={fx === "oceans" ? twin : fx === "braid" ? streams : PLATES[fx] ?? (SHADES as Partial<Record<string, Shade>>)[fx]} lead={LEAD[fx] ?? 0} className="mds-canvas-full" />}
       <figure ref={fig}>
         <div className={lines ? undefined : "mds-steps"}>
           {lines ? <blockquote className="mds-lines" style={{ ...SCRIPTURE_VOICE, hyphens: "manual" }}>{lines.map((x, k) => <span key={k} data-step={k} className={k ? undefined : "on"}>{typo(x)} </span>)}</blockquote>

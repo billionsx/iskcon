@@ -21,11 +21,12 @@ import { FilmViewer, type Frame } from "./FilmViewer";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 import { meter } from "./meter"; import { Wave, type Turn } from "./turn"; import { Ocean, type Tide } from "./ocean"; import { Canvas, GlobeCanvas, Loop, Pin, River, calm, entry, progress, step as at } from "./stage";
 import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName, useColumns } from "./galleries";
-import { Course, Lineup } from "./course";
+import { Course, Lineup, type Chapters } from "./course";
+import { DHAMA_PARTS } from "./pages";
 import { Numbers } from "./numbers";
 import { Vision, flatDraws, rehearseScenes, type VisionFx, type VisionPart } from "./visions";
-import { english, pageNow, setLang, t, tr, useLang, inRussian, type Page } from "./lang";
-import { Aside as Beside, BeyondCards, Closing, Opening, type Beyond, type Card } from "./beyond";
+import { english, pageNow, setLang, t, tr, useLang, usePage, inRussian, type Page } from "./lang";
+import { Aside as Beside, BeyondCards, Closing, Enter, Opening, type Beyond, type Card } from "./beyond";
 import { warmFlora } from "./flora"; import { warmShades } from "./shade"; import { warmBrushes } from "./brushes";
 import { drawPath, BhaktiPath } from "./path";
 import { LIFE, LifeScene, type Life } from "./life";
@@ -36,7 +37,7 @@ interface Block { kind: string; text: string | null; image: string | null }
 interface Proof { text: string; sign: string; key?: string; gloss?: { term: string; mean: string } }   // key — слова цитаты, ради которых она стоит: они светлее; gloss — слово оригинала и его значение
 type Scene = { proofs?: Proof[] } & (
   | Life   // рассказ о Шриле Прабхупаде и его плодах (life.tsx)
-  | { t: "path"; steps: string[] }
+  | { t: "path"; steps: string[]; only?: number[] }
   | { t: "chapter"; title: string; lead: string | null }
   | { t: "statement"; text: string }
   | { t: "rail"; images: string[]; caps: (string | null)[]; eyebrow: string | null; look?: LookName }
@@ -47,7 +48,7 @@ type Scene = { proofs?: Proof[] } & (
   | { t: "mile"; year: string; text: string }
   | { t: "quote"; text: string; sign: string | null; own?: boolean; big?: boolean; fx?: "union" | "names" }   // own — слово самого даса, а не писаний
   | Turn
-  | { t: "vision"; fx: VisionFx; parts: VisionPart[]; legend?: string; chapter?: string }
+  | { t: "vision"; fx: VisionFx; parts: VisionPart[]; legend?: string; chapter?: string; of?: number }
   | Tide
   | { t: "prophecy"; say: string; more: string; translit: string; verse: string; source: string; close: string; sign: string }
   | { t: "clip"; src: string; poster: string; dur?: number; eyebrow?: string; title: string; paras: string[]; sign: string }
@@ -60,6 +61,7 @@ type Scene = { proofs?: Proof[] } & (
   | { t: "chronicle"; months: Guest[] }
   | { t: "instagram"; feed: Guest[] }
   | ({ t: "beyond" } & Beyond)   // карточки внизу главной: каждая ведёт на свою главу /movement
+  | { t: "enter"; slug: string; text: string }   // вход в страницу части
   | { t: "more"; text: string });
 
 interface Icon { has: string; src: string; alt: string; ar: [number, number] }
@@ -72,7 +74,9 @@ interface Anchor { t: Scene["t"] | "end"; has?: string }
 /** Путь читателя — слово владельца 28.12.2026: «единой красной нитью, путем, который знакомит читателя с Махабхава Дхамой».
  *  Часть: имя для меню, связка и блоки по порядку. Имя блока — вид и слова или снимок, по которым он узнаётся. */
 interface Pick { t: Scene["t"]; has?: string; look?: LookName }
-interface Plot { parts: { ch: string; say: string; bare?: boolean; fx?: VisionFx; more?: VisionPart[]; of: (Pick | { look: LookName; of: Pick[] } | { verses: Pick[] } | "*")[] }[]; after?: Scene["t"][]; drop?: Pick[];
+/** Блок короткой главной: stages — ступени лианы, first — сколько первых мыслей сцены, bare — без цитат под блоком. Целиком он стоит на странице части. */
+interface Brief extends Pick { stages?: number[]; first?: number; bare?: boolean }
+interface Plot { parts: { ch: string; say: string; brief: Brief[]; enter: string; bare?: boolean; fx?: VisionFx; more?: VisionPart[]; of: (Pick | { look: LookName; of: Pick[] } | { verses: Pick[] } | "*")[] }[]; after?: Scene["t"][]; drop?: Pick[];
   /** Рассказ о Шриле Прабхупаде и ИСККОН: главы страницы /movement. link — тихая ссылка и блок, после которого она стоит на главной. */
   beside?: Omit<Beyond, "cards"> & { link: { after: Pick; text: string }; parts: { card: Card; ch: string; of: Pick[] }[] } }
 
@@ -249,21 +253,30 @@ function build(blocks: Block[], page: Page = "") {
   const told = new Set((extras.scenes ?? []).flatMap((x) => (x.scene.t === "aside" ? x.scene.photos.map((q) => q.src) : x.scene.t === "heard" ? [x.scene, ...x.scene.rows].flatMap((q) => q.photo?.src ?? []) : [])));   // снимок, который стоит рядом со словами, в лентах не повторяется
   for (const s of scenes) if (s.t === "rail" && s.images.length > 3) { const keep = s.images.map((x) => !told.has(x)); s.images = s.images.filter((_, i) => keep[i]); s.caps = s.caps.filter((_, i) => keep[i]); } else if (s.t === "chronicle") s.months = s.months.map((m) => ({ ...m, items: m.items.filter((x) => !shown.has(x.src)) })).filter((m) => m.items.length);
   if (hero && extras.hero_tall) scenes.push({ t: "figure", src: hero, cap: null });   // широкий снимок всей Дхамы стоит дальше, в свою величину: на весь экран Мака его точек не хватает
-  return { scenes: extras.plot ? follow(scenes, extras.plot, page) : scenes, hero, lead, guests: stat, extras };
+  const laid = extras.plot ? follow(scenes, extras.plot, page) : { scenes, book: [] as Chapters[] };
+  return { ...laid, hero, lead, guests: stat, visits: scenes.flatMap((s) => (s.t === "guests" ? s.guests : [])), extras };
 }
 
-/** Блоки — по пути читателя. Каждый берётся один раз; блок, которому место не назначено, не пропадает: он встаёт на «*». */
-function follow(scenes: Scene[], plot: Plot, page: Page): Scene[] {
-  const left = new Set(scenes); const out: Scene[] = []; let rest = -1;
-  const take = (q: Pick) => { const s = [...left].find((x) => x.t === q.t && (!q.has || q.has.split("|").some((h) => JSON.stringify(x).includes(h)))); if (s) left.delete(s); return s; };
+/** Имя главы, которое блок несёт в меню. */
+const chapterIn = (s: Scene): string | undefined => {
+  switch (s.t) {
+    case "chapter": return chapterOf(s.title); case "path": return s.steps.length > 9 ? "Путь" : undefined; case "wave": return "Беспрецедентная волна"; case "road": return "Врадж и Маяпур"; case "guests": return "Гости Махабхава Дхамы";
+    case "vision": case "tide": case "tale": case "story": return s.chapter; default: return undefined;
+  }
+};
+/** Блоки — по пути читателя. Каждый берётся один раз; блок, которому место не назначено, не пропадает: он встаёт на «*».
+ *  Семь частей целиком стоят на своих страницах, главная берёт из каждой самое сильное (brief) и входит в неё (enter): слово владельца 29.12.2026 «Да, сделай так». */
+function follow(scenes: Scene[], plot: Plot, page: Page): { scenes: Scene[]; book: Chapters[] } {
+  const left = new Set(scenes), made: Scene[][] = []; let rest: [number, number] | null = null;
+  const fits = (x: Scene, q: Pick) => x.t === q.t && (!q.has || q.has.split("|").some((h) => JSON.stringify(x).includes(h)));
+  const take = (q: Pick) => { const s = [...left].find((x) => fits(x, q)); if (s) left.delete(s); return s; };
   for (const q of plot.drop ?? []) take(q);
   const near = plot.beside; const aside = (near?.parts ?? []).flatMap((p, k): Scene[] => [{ t: "bridge", n: k + 1, title: p.ch, say: "" }, ...p.of.map(take).filter((x): x is Scene => !!x)]);
-  if (page === "movement" && near) return aside;
   const tail = (plot.after ?? []).map((t) => take({ t })).filter((x): x is Scene => !!x);
   plot.parts.forEach((p, k) => {
-    out.push({ t: "bridge", n: k + 1, title: p.ch, say: p.say, ...(p.bare ? { bare: true } : {}), fx: p.fx, more: p.more });
+    const out: Scene[] = []; made.push(out);
     for (const q of p.of) {
-      if (q === "*") { rest = out.length; continue; }
+      if (q === "*") { rest = [k, out.length]; continue; }
       if ("verses" in q) {
         const items = q.verses.map(take).flatMap((s) => (s?.t === "quote" ? [{ text: s.text, sign: s.sign ?? "" }] : [])); if (items.length) out.push({ t: "verses", items }); continue;
       }
@@ -275,12 +288,18 @@ function follow(scenes: Scene[], plot: Plot, page: Page): Scene[] {
       const s = take(q); if (s) out.push(s.t === "rail" && q.look ? { ...s, look: q.look } : s);
     }
   });
-  out.splice(rest < 0 ? out.length : rest, 0, ...left);
-  if (near) {
-    const { t: kind, has } = near.link.after, k = out.findIndex((x) => x.t === kind && (!has || JSON.stringify(x).includes(has))); if (k >= 0) out.splice(k + 1, 0, { t: "more", text: near.link.text });
-    tail.push({ t: "beyond", title: near.title, say: near.say, cards: near.parts.map((p) => p.card) });
-  }
-  return [...out, ...tail];
+  const [rk, ri] = rest ?? [made.length - 1, made[made.length - 1].length]; made[rk].splice(ri, 0, ...left);
+  if (near) { const q = near.link.after; for (const out of made) { const k = out.findIndex((x) => fits(x, q)); if (k >= 0) { out.splice(k + 1, 0, { t: "more", text: near.link.text }); break; } } }
+  const book = plot.parts.map((p, k) => ({ title: p.ch, inner: made[k].flatMap((s) => chapterIn(s) ?? []) }));
+  if (page === "movement") return { scenes: aside, book };
+  const own1 = DHAMA_PARTS.findIndex((x) => x.slug === page); const bridge = (k: number, say: string): Scene => { const p = plot.parts[k]; return { t: "bridge", n: k + 1, title: p.ch, say, ...(p.bare ? { bare: true } : {}), fx: p.fx, more: p.more }; };
+  if (own1 >= 0) return { scenes: [bridge(own1, ""), ...made[own1]], book };   // строка о части стоит вверху её страницы
+  const out = plot.parts.flatMap((p, k): Scene[] => [bridge(k, p.say), ...p.brief.flatMap((q): Scene[] => {
+    const s = made[k].find((x) => fits(x, q)); if (!s) return []; const { proofs, ...bare } = s; const x = (q.bare || !proofs ? bare : s) as Scene;
+    if (x.t === "path" && q.stages) return [{ ...x, only: q.stages }]; if (x.t === "vision" && q.first) return [{ ...x, parts: x.parts.slice(0, q.first), of: x.parts.length }]; return [x];
+  }), { t: "enter", slug: DHAMA_PARTS[k].slug, text: p.enter }]);
+  if (near) tail.push({ t: "beyond", title: near.title, say: near.say, cards: near.parts.map((p) => p.card) });
+  return { scenes: [...out, ...tail], book };
 }
 
 function Chevron({ dir }: { dir: "left" | "right" | "down" }) {
@@ -551,9 +570,11 @@ const Hero = ({ wide, tall, side }: { wide: string; tall: string; side: boolean 
   </picture>
 );
 
-export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: Block[]; onBack: () => void; cover?: boolean; onOpen?: (id: string) => void }) {
+/** У каждой страницы презентации свой ход, свои сцены и своя прокрутка: сменилась страница — собирается новая. */
+export const MahabhavaShow = (x: Parameters<typeof Show>[0]) => <Show key={usePage()} {...x} />;
+function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: Block[]; onBack: () => void; cover?: boolean; onOpen?: (id: string) => void }) {
   const root = useRef<HTMLDivElement>(null);
-  const lang = useLang(), page = pageNow(); const { scenes, hero, lead, extras } = useMemo(() => tr(inRussian(() => build(blocks, page))), [blocks, lang, page]); const near = page === "movement" ? extras.plot?.beside : undefined;
+  const lang = useLang(), page = pageNow(); const { scenes, book, hero, lead, visits, extras } = useMemo(() => tr(inRussian(() => build(blocks, page))), [blocks, lang, page]); const near = page === "movement" ? extras.plot?.beside : undefined, part = DHAMA_PARTS.findIndex((x) => x.slug === page) + 1, sub = !!near || part > 0;
   /* язык меняется на том же месте страницы: запоминаем сцену под глазами и долю её высоты, после смены слов возвращаемся туда же */
   const seat = useRef<{ i: number; f: number; by: string; d: number } | null>(null); const mark = (n: Element) => n.getAttribute("data-part") ?? n.querySelector("img")?.getAttribute("src") ?? "";   // на двух языках блоков бывает поровну не всегда: место узнаём по снимку или по номеру части
   const swap = () => {
@@ -650,18 +671,18 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
     return () => { unguard(); clearTimeout(drill); undo?.(); el.removeEventListener("scroll", stir); clearTimeout(flora); clearTimeout(glass); cool(); clearTimeout(paints); wash(); clearTimeout(settle); clearTimeout(again); calmly.disconnect(); kids.forEach(show); window.removeEventListener("resize", turned); clearTimeout(rest); io.disconnect(); late.disconnect(); early.disconnect(); watch.disconnect(); grow.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); cancelAnimationFrame(run); unmeter?.(); };
   }, [scenes]);
 
-  let afterChapter = false; let numsShown = scenes.some((s) => s.t === "nums");
-  const nums = (key: string) => <Numbers key={key} guests={scenes.flatMap((s) => (s.t === "guests" ? s.guests : []))} />;
+  let afterChapter = false; let numsShown = sub || scenes.some((s) => s.t === "nums");
+  const nums = (key: string) => <Numbers key={key} guests={visits} />;
   const out: ReactNode[] = [];
   scenes.forEach((s, i) => {
     const tight = afterChapter && (s.t === "rail" || s.t === "figure" || s.t === "text" || s.t === "mile" || s.t === "statement" || s.t === "roster");
     const cls = "mds-scene" + (tight ? " mds-tight" : "");
-    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road" && s.t !== "vision" && s.t !== "tide" && s.t !== "bridge" && s.t !== "nums" && s.t !== "verses" && s.t !== "beyond" && s.t !== "more" && !LIFE.has(s.t);
+    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road" && s.t !== "vision" && s.t !== "tide" && s.t !== "bridge" && s.t !== "nums" && s.t !== "verses" && s.t !== "beyond" && s.t !== "more" && s.t !== "enter" && !LIFE.has(s.t);
     if (s.proofs) afterChapter = false;
     const proofs = s.proofs ? <Proofs key={`${i}p`} items={s.proofs} center={s.t === "quote"} narrow={s.t === "text"} icons={extras.icons} /> : null;
     switch (s.t) {
       case "path":
-        if (s.steps.length > 9) out.push(<BhaktiPath key={i} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />);
+        if (s.steps.length > 9) out.push(<BhaktiPath key={i} only={s.only} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />);
         else out.push(
           <section key={i} className="mds-scene"><div className="mds-col" style={{ maxWidth: "var(--column)" }}>
             <div className="mds-eyebrow mds-reveal">{t("Путь")}</div>
@@ -689,7 +710,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         const look = s.look ?? "ribbon"; const g = <Gallery key={i} look={look} images={s.images} caps={s.caps} eyebrow={s.eyebrow} />;
         out.push(<section key={i} className={"mds-look" + (tight ? " mds-tight" : "")}>{g}</section>); break;
       }
-      case "vision": out.push(<Vision key={i} fx={s.fx} parts={s.parts.map((x) => (x.own ? { ...x, text: own(x.text) } : x))} legend={s.legend} chapter={s.chapter} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break;
+      case "vision": out.push(<Vision key={i} fx={s.fx} parts={s.parts.map((x) => (x.own ? { ...x, text: own(x.text) } : x))} legend={s.legend} chapter={s.chapter} of={s.of} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break;
       case "youtube": out.push(<section key={i} className="mds-scene"><Film id={s.id} /></section>); break;
       case "roster": out.push(<section key={i} className={"mds-scene" + (scenes[i - 1]?.t === "quote" ? "" : " mds-tight")}><Roster groups={s.groups} onOpen={onOpen} /></section>); break;
       case "figure": out.push(<section key={i} className={cls} ><figure className={"mds-figure" + (ratioOf(s.src) > 1.2 ? " wide" : "")} data-p style={vars({ "--ar": ratioOf(s.src) })}><Pic src={s.src} alt={s.cap ?? ""} sizes="(min-width: 760px) 90vw, 100vw" />{s.cap && <figcaption>{typo(s.cap)}</figcaption>}</figure></section>); break;
@@ -708,6 +729,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
         </figure></section>);
         break;
       case "beyond": out.push(<BeyondCards key={i} s={s} />); break;
+      case "enter": out.push(<Enter key={i} slug={s.slug} text={s.text} />); break;
       case "more": out.push(<Beside key={i} text={s.text} />); break;
       case "wave": out.push(<Wave key={i} s={s} />); break;
       case "tide": out.push(<Ocean key={i} s={s} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break;
@@ -749,8 +771,8 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
   return (
     <div ref={root} className="mds" lang={lang === "en" ? "en" : "ru"} aria-busy={lang === "wait" || undefined}>
       <div className="mds-progress" aria-hidden />
-      <Course name={name} root={root} page={lang} onBack={cover ? undefined : onBack} onLang={swap} parts={near?.parts.map((x) => [x.card.id, x.ch] as const)} />
-      {near ? <Opening s={lang === "wait" ? { title: "", say: "", cards: [] } : { ...near, cards: [] }} /> : <section className="mds-hero" data-p="hero">
+      <Course name={name} root={root} page={lang} onBack={cover ? undefined : onBack} onLang={swap} part={part} book={book.map((x) => ({ title: typo(x.title), inner: x.inner.map(typo) }))} parts={near?.parts.map((x) => [x.card.id, x.ch] as const)} />
+      {sub ? <Opening n={part || undefined} title={lang === "wait" ? "" : near?.title ?? extras.plot?.parts[part - 1]?.ch ?? ""} say={lang === "wait" ? "" : near?.say ?? extras.plot?.parts[part - 1]?.say ?? ""} /> : <section className="mds-hero" data-p="hero">
         <div className="mds-hero-pin">
           {hero && <Hero wide={extras.hero_tall ?? hero} tall={extras.hero_tall ?? HERO_TALL} side={!!extras.hero_tall} />}
           <div className="mds-hero-veil" aria-hidden />
@@ -763,10 +785,10 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
           <div className="mds-cue" aria-hidden><Chevron dir="down" /></div>
         </div>
       </section>}
-      {!near && <Lineup />}
+      {!sub && <Lineup />}
       <main className="mds-main" key={lang}>
         {lang === "wait" ? null : out}
-        {near ? <Closing name={name} /> : <section className="mds-scene" aria-label="Instagram"><div className="mds-col" style={{ maxWidth: "var(--column)" }}>
+        {sub ? <Closing name={name} n={part || undefined} /> : <section className="mds-scene" aria-label="Instagram"><div className="mds-col" style={{ maxWidth: "var(--column)" }}>
           {!scenes.some((s) => s.t === "instagram") && <div className="mds-eyebrow mds-reveal">Instagram</div>}
           <ul className="mds-links">{["mahabhava", "gaurangers", "billions.x"].map((x, k) => (
             <li key={x} className="mds-reveal" style={vars({ "--d": `${k * 90}ms` })}><a href={INSTAGRAM + x} target="_blank" rel="noopener noreferrer"><span>@{x}</span><Chevron dir="right" /></a></li>

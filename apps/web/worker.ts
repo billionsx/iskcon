@@ -13,6 +13,7 @@ import { darshanApi, DARSHAN_RE, NON_DARSHAN_RE } from "./src/darshan/server";
  * хотя книга по ЗКН-Н023b живёт В КОРНЕ (`/brahma-samhita`). Ссылка была МЁРТВАЯ —
  * ровно та поломка, ради которой Н020 и написан: адрес переехал, писатель остался. */
 import { ROUTES, url, SITE_HOST, MAIL_HOST, API_ORIGIN, isServiceHost } from "./src/routes";
+import { DHAMA_NAME, DHAMA_PARTS, dhamaPage } from "./src/dhama/pages";
 import { readingApi } from "./src/reading/server";
 import { downloaderApi } from "./src/downloader/server";
 import { storiesSyncApi } from "./src/stories/server";
@@ -625,23 +626,21 @@ function ogFor(url: URL): OG {
     return {
       title: ru ? "Mahābhāva Dhāma: Махабхава Дхама" : "Mahābhāva Dhāma",
       description: ru
-        ? "Маленький странствующий храм, где встречаются два океана любви к Богу: игры Радхи и Кришны и игры Гауранги Махапрабху."
-        : "A small traveling temple where two oceans of divine love meet: the pastimes of Rādhā and Kṛṣṇa and the pastimes of Gaurāṅga Mahāprabhu.",
+        ? "Маленький странствующий храм, где встречаются два океана любви к Богу: игры Шримати Радхарани и Кришны и игры Гауранги Махапрабху."
+        : "A small traveling temple where two oceans of divine love meet: the pastimes of Śrīmatī Rādhārāṇī and Kṛṣṇa and the pastimes of Gaurāṅga Mahāprabhu.",
       image: origin + "/media/site/9f5feb0637d2f6c112c6.png",
       url: ru ? origin + "/ru" : origin + "/",
       locale: ru ? "ru_RU" : "en_US",
       twins: [["en", origin + "/"], ["ru", origin + "/ru"], ["x-default", origin + "/"]],
     };
   }
-  // Рассказ о Шриле Прабхупаде и ИСККОН, вынесенный с главной (слово владельца 29.12.2026).
-  const about = segs.join("/"); if (about === "movement" || about === "ru/movement") {
-    const own = about.startsWith("ru");
-    return {
-      title: own ? "Шрила Прабхупада и ИСККОН. Mahābhāva Dhāma" : "Śrīla Prabhupāda and ISKCON. Mahābhāva Dhāma",
-      description: own ? "Махабхава Дхама — смиренное подношение преданных ИСККОН Шриле Прабхупаде, Ачарье беспрецедентной волны Гауранга Лилы." : "Mahābhāva Dhāma is a humble offering of ISKCON devotees to Śrīla Prabhupāda, the Ācārya of the unprecedented wave of Gaurāṅga-līlā.",
-      image: origin + "/media/sp/arms-l.webp", url: origin + (own ? "/ru/movement" : "/movement"), locale: own ? "ru_RU" : "en_US",
-      twins: [["en", origin + "/movement"], ["ru", origin + "/ru/movement"], ["x-default", origin + "/movement"]],
-    };
+  // Семь частей презентации и рассказ о Шриле Прабхупаде и ИСККОН, каждый на своей странице (слово владельца 29.12.2026).
+  const part = dhamaPage("/" + segs.join("/")); if (part) {
+    const x = DHAMA_PARTS.find((y) => y.slug === part.slug), k = part.ru ? 1 : 0;
+    const title = x ? x.title[k] : ["Śrīla Prabhupāda and ISKCON", "Шрила Прабхупада и ИСККОН"][k];
+    const description = x ? x.say[k] : ["Mahābhāva Dhāma is a humble offering of ISKCON devotees to Śrīla Prabhupāda, the Ācārya of the unprecedented wave of Gaurāṅga-līlā.", "Махабхава Дхама — смиренное подношение преданных ИСККОН Шриле Прабхупаде, Ачарье беспрецедентной волны Гауранга Лилы."][k];
+    const en = origin + ROUTES.part(part.slug), own = origin + ROUTES.part(part.slug, true);
+    return { title: `${title}. ${DHAMA_NAME}`, description, image: origin + (x?.image ?? "/media/sp/arms-l.webp"), url: part.ru ? own : en, locale: part.ru ? "ru_RU" : "en_US", twins: [["en", en], ["ru", own], ["x-default", en]] };
   }
   const sec = segs[0] ? OG_SECTIONS["/" + segs[0]] : undefined;
   return {
