@@ -1084,7 +1084,7 @@
 /* рассвет: имена знаков крупные, как заголовки */
 .mds .mds-vision.is-dawn .mds-step > blockquote.own:first-child { max-width: 11em; font-family: var(--font-display); font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); font-weight: 600; text-wrap: balance; } .mds .mds-vision.is-dawn h3 { max-width: 12em; } @media (max-width: 1068px) and (orientation: portrait), (max-width: 734px) { .mds .mds-vision.is-dawn .mds-step > blockquote.own:first-child { margin-inline: auto; } }
 @media (min-width: 735px) and (orientation: landscape) { .mds .mds-vision:is(.is-orbit, .is-wait, .is-pillars, .is-seed, .is-drop, .is-dawn, .is-tree, .is-one, .is-lotuses, .is-candles) :is(.mds-vision-note, .mds-honor, figure > small) { margin-left: 0; margin-right: 0; text-align: left; } }
-@media (min-width: 735px) and (orientation: portrait) { .mds .mds-vision.is-dawn h3 { margin-inline: auto; } }
+@media (min-width: 735px) and (orientation: portrait) { .mds .mds-vision.is-dawn h3 { margin-inline: auto; } } @media (min-width: 735px) and (orientation: landscape) { .mds .mds-vision.is-dawn :is(h3, .mds-step > blockquote.own:first-child) { max-width: 10em; text-wrap: balance; } }   /* слова не доходят до ступеней храма */
 .mds .mds-vision.is-plain blockquote { text-wrap: balance; }
 
 /* правки после просмотра всех экранов Мака и iPad, 28.12.2026 */
