@@ -122,26 +122,6 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
 @media (min-width: 735px) { .bv-page { grid-template-columns: 6fr 5fr; gap: clamp(40px, 6vw, 96px); align-items: center; } .bv-page figure { order: 2; } }
 @media (min-width: 1069px) { .bv-page { grid-template-columns: 6fr 5fr; } .bv-page .bv-frame { max-width: 560px; } }
 
-/* ── книги ── */
-.bv-books-head { padding: 0; } .bv-books-head .verse { margin-top: 28px; }
-.bv-main { list-style: none; padding: 0; margin: 48px 0 0; }
-.bv-main li { display: grid; grid-template-columns: 58px 1fr; align-items: baseline; border-top: .5px solid var(--line); padding: 15px 0 17px; }
-.bv-main i, .bv-all i { font-family: var(--text); font-style: normal; font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-variant-numeric: tabular-nums; color: var(--ink-2); }
-.bv-main b { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); text-wrap: balance; }
-.b-bv-shelf details { margin-top: 36px; } .b-bv-shelf summary { list-style: none; cursor: pointer; display: inline-block; } .b-bv-shelf summary::-webkit-details-marker { display: none; }
-.b-bv-shelf details[open] summary { margin-bottom: 32px; }
-.bv-all, .bv-all ul { list-style: none; padding: 0; margin: 0; }
-.bv-all > li { display: grid; grid-template-columns: 112px 1fr; padding: 10px 0; break-inside: avoid; }
-.bv-all ul li { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
-@media (min-width: 735px) {
-  .bv-main li { grid-template-columns: 150px 1fr; padding: 20px 0 22px; }
-  .bv-main b { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
-  .bv-main i { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
-  .b-bv-shelf details { text-align: center; } .bv-all { text-align: left; }
-  .bv-all > li { grid-template-columns: 150px 1fr; }
-}
-@media (min-width: 1069px) { .bv-all { columns: 2; column-gap: 64px; } }
-
 /* ── книга 1896 года ── */
 .bv-west { padding: var(--pad) var(--side); display: grid; gap: 44px; }
 .bv-tome { perspective: 1500px; width: 64vw; max-width: 420px; margin-inline: auto; }
