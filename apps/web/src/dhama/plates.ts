@@ -4,7 +4,8 @@
  * под ним, на Маке слева, где у картины тёмное поле.
  */
 import type { Draw } from "./stage";
-import { REELS, type Params, type Roll, type Shade } from "./shade";
+import { REELS } from "./tape";
+import type { Params, Roll, Shade } from "./shade";
 import groveM from "./worlds/grove-m.webp";
 import groveD from "./worlds/grove-d.webp";
 import pillarsM from "./worlds/pillars-m.webp";

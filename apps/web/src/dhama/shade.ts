@@ -29,13 +29,6 @@ float stars(vec2 q, float n) { vec2 g = q / n, i = floor(g), f = fract(g) - .5; 
 void fin(vec3 c) { c = max(c, 0.) * .7; float l = dot(c, vec3(.3, .59, .11)); c = max(mix(vec3(l), c, 1.24), 0.); c = c * (2.51 * c + .03) / (c * (2.43 * c + .59) + .14); c = pow(clamp(c, 0., 1.), vec3(.4545)); c += (h1(gl_FragCoord.xy + fract(T) * 61.) - .5) / 200.; o = vec4(c * step(.0042, max(c.r, max(c.g, c.b))), 1.); }
 `;
 
-/** Две ленты в шейдере сцены: F — доля следующего кадра и видимость первой, то же у второй. */
-export const REELS = `
-uniform sampler2D tP, tQ, tU, tV; uniform vec4 F;
-vec3 reel1(vec2 u) { return mix(texture(tP, u).rgb, texture(tQ, u).rgb, F.x); }
-vec3 reel2(vec2 u) { return mix(texture(tU, u).rgb, texture(tV, u).rgb, F.z); }
-`;
-
 /* ── Земля. A — середина, радиус и сила края; B — долгота и широта к зрителю, ход света, вид: 0 — имя по городам, 1 — дхарма, 2 — Земля и четырнадцать кругосветных путей (ход света — сколько пройдено) ── */
 const EARTH = `
 vec3 spin(vec3 v) { float c = cos(B.x), s = sin(B.x), d = cos(B.y), e = sin(B.y); float y = v.y * d + v.z * e, z = v.z * d - v.y * e; return vec3(z * c - v.x * s, y, z * s + v.x * c); }

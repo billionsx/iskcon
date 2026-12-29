@@ -8,7 +8,8 @@
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Canvas, Pin, calm, progress, type Draw } from "./stage";
-import { REELS, type Roll, type Shade } from "./shade";
+import { REELS } from "./tape";
+import type { Roll, Shade } from "./shade";
 import { hotIn, own, typo } from "./canon";
 import { mind } from "./dasa";
 import { t } from "./lang";

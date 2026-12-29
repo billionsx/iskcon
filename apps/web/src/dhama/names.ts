@@ -5,7 +5,8 @@
  * раскрывается на высоту букв, и нити загораются там, где проходит имя. Струны сходятся, и одна золотая поёт имя ГАУРАНГА.
  */
 import { clamp, type Draw } from "./stage";
-import { REELS, type Shade } from "./shade";
+import { REELS } from "./tape";
+import type { Shade } from "./shade";
 import { bitmap } from "./plates";
 import reelRu from "./reels/gauranga-ru-m.mp4";
 import lastRu from "./worlds/gauranga-ru-m.webp";

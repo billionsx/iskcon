@@ -5,8 +5,14 @@
  * трафик — на месте ленты остаётся картина сцены.
  * Файлы: H.264 без кадров «вперёд», ключевой каждый шестой (tools/dhama/film/reels.sh).
  */
-import { calm } from "./stage";
+/** Две ленты в шейдере сцены: F — доля следующего кадра и видимость первой, то же у второй. */
+export const REELS = `
+uniform sampler2D tP, tQ, tU, tV; uniform vec4 F;
+vec3 reel1(vec2 u) { return mix(texture(tP, u).rgb, texture(tQ, u).rgb, F.x); }
+vec3 reel2(vec2 u) { return mix(texture(tU, u).rgb, texture(tV, u).rgb, F.z); }
+`;
 
+const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;   // свой: этот файл ни от кого не зависит, его берут все сцены
 const GOP = 6;
 interface Film { data: Uint8Array; codec: string; desc: Uint8Array; at: number[]; size: number[] }
 /** Разбор обычного mp4 с одной дорожкой: где лежит каждый кадр и как настроить видеопроцессор. */
