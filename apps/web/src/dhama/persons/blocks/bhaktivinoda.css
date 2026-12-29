@@ -43,9 +43,9 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
   .bv-pile { gap: 14svh; }
   .bv-pile li { top: calc(84px + var(--i) * 18px); grid-template-columns: 1fr 1fr; align-items: stretch; height: min(72svh, 640px); }
   .bv-pile picture { height: 100%; } .bv-pile figure { height: 100%; min-height: 0; }
-  .bv-pile li > div { align-self: end; padding: 40px 48px 48px; }
-  .bv-pile p { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); }
+  .bv-pile li > div { align-self: center; padding: 32px; }
 }
+@media (min-width: 1069px) { .bv-pile li > div { padding: 40px 48px; } .bv-pile p { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); } }
 
 /* ── поворот ── */
 .bv-speech { padding: var(--pad) var(--side); max-width: calc(980px + 2 * var(--side)); margin-inline: auto; }
@@ -78,14 +78,15 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
 @media (min-width: 1069px) { .bv-near .bv-frame { height: auto; aspect-ratio: 1022 / 741; width: min(100%, calc(74svh * 1022 / 741)); margin-inline: auto; } .bv-near .bv-frame picture { width: 100%; } .b-bv-family .bv-near .bv-frame img { width: 100%; transform-origin: 3% 0; } .bv-near figcaption { text-align: center; } }
 
 /* ── встречи ── */
-.bv-rows span { display: block; }
+.bv-rows span { display: block; white-space: nowrap; }
+@media (max-width: 734px) { .bv-saint h2 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
 .bv-saint { padding: var(--pad) var(--side); display: grid; gap: 36px; }
 .bv-saint img { border-radius: var(--r); }
 .bv-saint ol { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 26px; }
 .bv-saint b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
 .bv-saint li p { font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); margin-top: 4px; max-width: 26em; }
 @media (min-width: 735px) { .bv-saint { grid-template-columns: 5fr 6fr; gap: clamp(40px, 6vw, 96px); align-items: center; } }
-@media (min-width: 735px) and (max-width: 1068px) { .bv-saint h2 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
+@media (min-width: 735px) and (max-width: 1068px) { .bv-saint { grid-template-columns: 4fr 6fr; gap: 40px; } .bv-saint h2 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
 @media (min-width: 1069px) { .bv-saint figure { max-width: 500px; justify-self: end; } }
 
 /* ── ночь и место явления Гауранги Махапрабху: всегда тёмная сцена ── */
@@ -170,7 +171,7 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
 
   .bv-walk { view-timeline: --bv-walk block; height: 210vh; height: 210lvh; }
   .bv-near { position: sticky; top: 72px; }
-  .bv-near img { --from: translate3d(-46%, 0, 0); --to: translate3d(-10%, 0, 0) scale(1.4); animation: bv-look linear both; animation-timeline: --bv-walk; animation-range: contain 4% contain 78%; }
+  .bv-near img { --from: translate3d(calc(-100% + 100vw - 2 * var(--side)), 0, 0); --to: translate3d(-10%, 0, 0) scale(1.4); animation: bv-look linear both; animation-timeline: --bv-walk; animation-range: contain 4% contain 78%; }
   @media (min-width: 1069px) { .bv-near img { --from: none; --to: scale(2.2); } }
 
   .b-bv-light { view-timeline: --bv-night block; height: 340vh; height: 340lvh; }
