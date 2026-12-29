@@ -5,7 +5,7 @@ import { webkit, chromium } from "playwright"; import { execSync, spawn } from "
 const [url, eng = "webkit", mode = "scroll", W = "1440", H = "780", D = "2", PART = "0", PARTS = "1", PLAYER = ""] = process.argv.slice(2); const phone = +W < 760;
 const b = await (eng === "webkit" ? webkit : chromium).launch({ headless: true, args: eng === "webkit" ? [] : ["--enable-gpu", "--use-angle=metal"] });
 const c = await b.newContext({ viewport: { width: +W, height: +H }, deviceScaleFactor: +D, isMobile: phone, hasTouch: phone }); const p = await c.newPage(); let crashed = false;
-p.on("crash", () => { crashed = true; console.log("!!! страница упала"); }); p.on("pageerror", (e) => console.log("ОШИБКА", e.message.slice(0, 200)));
+p.on("crash", () => { crashed = true; console.log("!!! страница упала"); }); p.on("console", (m) => { if (/^tape/.test(m.text())) console.log("ПАУЗА лента", m.text().slice(0, 200)); }); p.on("pageerror", (e) => console.log("ОШИБКА", e.message.slice(0, 200)));
 if (PLAYER && PLAYER !== "x") await p.addInitScript((kind) => { try { localStorage.setItem("iol.player.v2", JSON.stringify({ kind, book: kind === "book" ? "bg" : "all", mode: "plain", chapter: 1, index: 3, time: 40, rate: 1 })); } catch { /* без памяти */ } }, PLAYER);   // человек уже слушал запись в приложении
 await p.addInitScript(() => {
   // время каждого обработчика кадра: где работа самого рисунка, а где видеопроцессор и страница

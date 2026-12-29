@@ -8,7 +8,7 @@
  */
 import { easel, report } from "./gauge";
 import { CITIES } from "./globeData";
-import { tape, taped, type Tape } from "./tape";
+import { lap, tape, taped, type Tape } from "./tape";
 import { WATERS } from "./waters";
 
 const TAU = Math.PI * 2, DEG = Math.PI / 180;
@@ -180,7 +180,7 @@ export function studio(): Studio | null {
   /** Кадр ленты на свои места: i и i + 1. Пока нужного нет, стоит прежний. Отдаёт долю следующего и видимость. */
   const thread = (kit: Kit, roll: Roll | null | undefined, unit: number, now: number): [number, number] => {
     const x = roll && kit.spools?.[roll[0]], n = x ? x.tape.count() : 0; if (!roll || !x || !n) return [0, 0]; const loop = !!roll[3], f = loop ? ((roll[1] % n) + n) % n : cl(roll[1], 0, n - 1), i = Math.floor(f), j = loop ? (i + 1) % n : Math.min(n - 1, i + 1); x.tape.aim(i, loop);
-    const put = (k: number, spot: 0 | 1) => { const im = x.tape.frame(k); if (!im) return false; const first = !x.tex[spot]; if (first) x.tex[spot] = g.createTexture()!; g.activeTexture(g.TEXTURE0 + unit + spot); g.bindTexture(g.TEXTURE_2D, x.tex[spot]); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im); if (first) for (const [a, b] of [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR]]) g.texParameteri(g.TEXTURE_2D, a, b); x.idx[spot] = k; return true; };
+    const put = (k: number, spot: 0 | 1) => { const im = x.tape.frame(k); if (!im) return false; const first = !x.tex[spot]; if (first) x.tex[spot] = g.createTexture()!; g.activeTexture(g.TEXTURE0 + unit + spot); g.bindTexture(g.TEXTURE_2D, x.tex[spot]); lap("texture " + im.codedWidth, () => g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im)); if (first) for (const [a, b] of [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR]]) g.texParameteri(g.TEXTURE_2D, a, b); x.idx[spot] = k; return true; };
     if (x.idx[0] !== i && x.idx[1] !== i) put(i, x.idx[0] === j ? 1 : 0); const a = x.idx[0] === i ? 0 : x.idx[1] === i ? 1 : -1;
     if (a >= 0) { const b = (1 - a) as 0 | 1, ok = i === j || x.idx[b] === j || put(j, b); x.mix = ok && i !== j ? (a ? 1 - (f - i) : f - i) : a; }
     if (!x.tex[0] && !x.tex[1]) return [0, 0]; const other = x.tex[0] ?? x.tex[1]; for (const k of [0, 1]) { g.activeTexture(g.TEXTURE0 + unit + k); g.bindTexture(g.TEXTURE_2D, x.tex[k] ?? other); }
