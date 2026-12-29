@@ -67,7 +67,7 @@ export function t(s: string): string {
   if (!english() || !dict || !RU.test(s)) return s;
   const k = flat(s); return dict[k] ?? dict[flat(canon(k))] ?? day(k) ?? s;
 }
-const RAW = new Set(["src", "poster", "id", "t", "fx", "look", "img", "images", "link", "kind", "ar"]);
+const RAW = new Set(["src", "poster", "id", "t", "fx", "look", "img", "images", "link", "kind", "ar", "mark"]);
 /** Тот же набор данных на языке страницы: переводятся только слова. */
 export function tr<T>(v: T, key = ""): T {
   if (!english()) return v;
