@@ -372,8 +372,9 @@
     "en"
    ],
    "year": "1871",
-   "open": false,
-   "href": "/acharya-books/works/the-temple-of-jagannatha-at-puri"
+   "open": true,
+   "href": "/acharya-books/works/the-temple-of-jagannatha-at-puri",
+   "text": true
   },
   {
    "id": "the-akhras-monasteries-of-puri",
@@ -456,8 +457,9 @@
     "en"
    ],
    "year": "1871",
-   "open": false,
-   "href": "/acharya-books/works/to-love-god"
+   "open": true,
+   "href": "/acharya-books/works/to-love-god",
+   "text": true
   },
   {
    "id": "the-atibadis-of-orissa",
@@ -475,8 +477,9 @@
     "en"
    ],
    "year": "1871",
-   "open": false,
-   "href": "/acharya-books/works/the-atibadis-of-orissa"
+   "open": true,
+   "href": "/acharya-books/works/the-atibadis-of-orissa",
+   "text": true
   },
   {
    "id": "the-marriage-system-of-bengal",
@@ -17104,6 +17107,31 @@
    "lang": [
     "en"
    ]
+  },
+  {
+   "id": "harmonist-letter-1927",
+   "by": "bst",
+   "kind": "letter",
+   "title": {
+    "en": "A Letter, September 1927",
+    "ru": "Письмо, сентябрь 1927 года"
+   },
+   "about": {
+    "en": "To a father, after the passing away of his son",
+    "ru": "Отцу после ухода его сына"
+   },
+   "year": "1927",
+   "date": {
+    "en": "September 1927",
+    "ru": "сентябрь 1927"
+   },
+   "lang": [
+    "en"
+   ],
+   "in": "the-harmonist-shree-sajjanatoshani",
+   "href": "/acharya-books/works/harmonist-letter-1927",
+   "open": true,
+   "text": true
   },
   {
    "id": "dusta-mana",
