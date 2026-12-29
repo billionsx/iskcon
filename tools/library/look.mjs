@@ -21,7 +21,7 @@ const page = async (scheme = "light") => {
   p.on("response", (r) => { if (r.status() >= 400 && !/\/api\//.test(r.url())) ok(false, `${r.status()} ${r.url().slice(O.length)}`); }); return p;
 };
 const wait = (p, ms = 450) => p.waitForTimeout(ms), shot = async (p, n) => { await wait(p); await p.screenshot({ path: `out/${tag}-${n}.png` }); };
-const go = async (p, u) => { await p.goto(O + u, { waitUntil: "load" }); await p.waitForSelector("#root > *", { timeout: 20000 }).catch(() => ok(false, "пустая страница " + u)); await wait(p, 900); };
+const go = async (p, u) => { await p.goto(O + u, { waitUntil: "load" }); await p.waitForSelector(".lib > *, .lib-paper", { timeout: 20000 }).catch(() => ok(false, "пустая страница " + u)); await wait(p, 900); };
 const wideText = (p, n) => p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1).then((x) => ok(!x, `${n}: ничего не шире экрана`));
 const see = (p, sel, n, t = 6000) => p.waitForSelector(sel, { timeout: t }).then(() => ok(true, n)).catch(() => ok(false, n));
 try {
@@ -30,7 +30,7 @@ try {
     await go(p, R); await shot(p, `${l}-1-shelf`); await wideText(p, l + " полка");
     if (w < 834) { await p.locator(".gn-burger").click(); await wait(p, 900); ok(await p.locator(".gn-top").first().isVisible(), l + " меню сайта открывается"); await shot(p, `${l}-0-menu`); await p.locator(".gn-burger").click(); await wait(p, 700); }
     else { await p.locator(".gn-top").nth(1).focus(); await p.keyboard.press("Tab"); await p.keyboard.press("Enter"); await wait(p, 900); ok(await p.locator(".gn.open").count() === 1, l + " меню сайта открывается"); await shot(p, `${l}-0-menu`); await p.keyboard.press("Escape"); await wait(p, 600); }
-    await p.evaluate(() => document.querySelector(".gf").scrollIntoView()); await shot(p, `${l}-0-foot`); await wideText(p, l + " подвал"); await p.evaluate(() => { document.querySelector(".lib-main").scrollTop = 0; });
+    await p.evaluate(() => document.querySelector(".gf").scrollIntoView()); await shot(p, `${l}-0-foot`); await wideText(p, l + " подвал"); ok(await p.evaluate(() => [...document.querySelectorAll(".gf a, .gf h3")].filter((x) => x.offsetParent).every((x) => x.getBoundingClientRect().right <= innerWidth + 1)), l + " подвал виден целиком"); await p.evaluate(() => { document.querySelector(".lib-main").scrollTop = 0; });
     ok(await p.locator(".lib-grid article").count() >= 2, `${l} полка: книг ${await p.locator(".lib-grid article").count()}`);
     await p.evaluate(() => { const m = document.querySelector(".lib-main"); m.scrollTop = m.scrollHeight; }); for (const x of await p.locator(".lib-more > button").all()) await x.click(); await shot(p, `${l}-2-shelf-end`);
     await go(p, R + "/nectar-of-instruction"); await see(p, ".bk", l + " страница книги"); await shot(p, `${l}-3-book`); await wideText(p, l + " книга");
@@ -64,6 +64,7 @@ try {
       await go(g, `${R}/${slug}/1`); await g.locator('.rd-page [aria-label="Слушать"]').last().click({ timeout: 5000 }).catch(() => ok(false, `${slug}: нет кнопки «Слушать»`)); await wait(g, 12000);
       const t = await g.evaluate(() => Math.max(0, ...window.__a.map((a) => a.currentTime))); ok(t > 1, `ru запись «${slug}» звучит: ${t.toFixed(1)} с`); await shot(g, `ru-play-${slug}`); await g.context().close();
     }
+    if (process.env.BOOKS?.includes(l + "/bhagavad-gita")) { const g = await page(); for (const [i, x] of ["2/13", "11/10-11", "18/66"].entries()) { await go(g, `${R}/bhagavad-gita/${x}`); await see(g, ".rd-verse", `${l} Гита ${x}`); await shot(g, `new-${l}-gita-${i + 1}`); } await g.context().close(); }
     /* файл кода не пришёл (src/ui/guard.js): одна перезагрузка, потом экран с кнопкой, без круга */
     for (const [n, u, kill] of LIVE ? [] : [["файл пропал", R, 99], ["файл пропал один раз", R, 1]]) {
       const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: scale }), g = await c.newPage(); let loads = 0, left = kill;

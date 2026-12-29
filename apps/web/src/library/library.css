@@ -26,6 +26,8 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
   :root:has(.rd-page) { --lib-bar: 0px; } :root:has(.rd-page) .lib-site { display: none; }
   .rd-tab { top: var(--lib-bar) !important; }
 }
+/* подвал сайта стоит в поле рядом с колонкой: до 1068 пять столбцов в него не помещаются, встают по три */
+@media (min-width: 834px) and (max-width: 1068px) { .lib-end .gf-map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 20px; } .lib-end .gf-map > div { width: auto; max-width: none; min-width: 0; } }
 .lib-main { position: relative; height: 100%; overflow: hidden auto; overscroll-behavior: contain; }
 
 .lib-foot { display: flex; align-items: center; gap: 8px; }

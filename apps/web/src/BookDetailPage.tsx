@@ -1746,7 +1746,7 @@ function ChapterPage({ chapter, chapters, hierOrder, hierWeights, divisionInfo, 
           <div style={{ textAlign: "center", marginBottom: 2 }}>
             <div className="t-kicker" style={{ color: GOLDT, marginBottom: 12 }}>{chNo(chapter.number)}{divEyebrow ? ` · ${divEyebrow}` : ""}</div>
             <h1 style={{ margin: 0, fontSize: "var(--text-display)", lineHeight: 1.1, fontWeight: 800, letterSpacing: "-0.025em", color: INK }}>{renderTitle(chapter.title_ru)}</h1>
-            <div style={{ marginTop: 10, fontSize: "var(--text-footnote)", color: INK2 }}>{verses?.length ?? chapter.verses} {plural(verses?.length ?? chapter.verses, "стих", "стиха", "стихов")}</div>
+            <div style={{ marginTop: 10, fontSize: "var(--text-footnote)", color: INK2 }}>{(LIB && chapter.verses) || (verses?.length ?? chapter.verses)} {plural((LIB && chapter.verses) || (verses?.length ?? chapter.verses), "стих", "стиха", "стихов")}</div>
           </div>
           <Ornament />
 
