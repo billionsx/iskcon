@@ -21,6 +21,8 @@ interface Place { v: number; i: number; f: number }
 const placeOf = (el: HTMLElement | null): Place | null => { const kids = [...(el?.querySelector(".mds-main")?.children ?? [])], i = kids.findIndex((n) => n.getBoundingClientRect().bottom > 80); if (!el || i < 0 || el.scrollTop < el.clientHeight * 0.5) return null; const r = kids[i].getBoundingClientRect(); return { v: kids.length, i, f: (80 - r.top) / Math.max(1, r.height) }; };
 /** Ссылка внутри презентации: страница меняется сразу, без пустого экрана. Открыть в новой вкладке можно как любую ссылку. */
 export const way = (to: Page, hash = "") => ({ href: homePath(to) + (hash ? "#" + hash : ""), onClick: (e: MouseEvent<HTMLAnchorElement>) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return; e.preventDefault(); if (to !== pageNow()) openPage(to, hash, placeOf((e.currentTarget as HTMLElement).closest<HTMLElement>(".mds"))); } });
+/** Ссылка на страницу вне презентации: место запоминается, и «назад» вернёт к той же строке, даже если браузер собрал страницу заново. */
+export const leave = (e: MouseEvent<HTMLAnchorElement>) => history.replaceState({ ...(history.state as object | null), dhama: placeOf((e.currentTarget as HTMLElement).closest<HTMLElement>(".mds")) }, "");
 interface Stop { el: HTMLElement; title: string }
 interface Part extends Stop { n: number; inner: Stop[] }
 const vars = (o: Record<string, string | number>) => o as unknown as CSSProperties;

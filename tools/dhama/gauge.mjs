@@ -166,6 +166,16 @@ if (mode === "shots" && P1.startsWith("tap:")) {
   for (const [k, d] of [0, 1400, 1e6].entries()) { await p.evaluate((d) => { const x = document.querySelector("dialog[open]"); if (x) x.scrollTop = d; }, d); await p.waitForTimeout(500); await p.screenshot({ path: `out/shots/${lang}-${W}-tap-${k}.jpg`, type: "jpeg", quality: 82 }); }
   await b.close(); process.exit(0);
 }
+// link:<селектор> — ссылка внутри сцены: дойти до её шага, нажать (пальцем или мышью) на снимок и на слова, записать, куда ведёт, вернуться назад и сверить место
+if (mode === "shots" && P1.startsWith("link:")) {
+  fs.mkdirSync("out/shots", { recursive: true }); const q = P1.slice(5), out = [];
+  const place = () => p.evaluate((q) => { const el = document.querySelector(".mds"), n = el.querySelector(q), li = n.closest(".mds-step"), pin = n.closest(".mds-pin"), k = [...li.parentElement.children].indexOf(li), all = li.parentElement.children.length, r = pin.getBoundingClientRect(); return r.top + el.scrollTop + (r.height - el.clientHeight) * ((k + 0.55) / (all + 0.15)); }, q), y = await place();
+  const spot = (sel) => p.evaluate(([q, sel]) => { const a = document.querySelector(q), li = a.closest(".mds-step"), r = (sel ? li.querySelector(sel) : a).getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, top = document.elementFromPoint(x, y); return [x, y, !!top?.closest("a") && top.closest("a") === a, getComputedStyle(li).opacity]; }, [q, sel]);
+  for (const sel of [".pic", "h3", ""]) { await go(y, 1500); const [x, z, mine, o] = await spot(sel), was = await p.evaluate(() => document.querySelector(".mds").scrollTop); if (sel === ".pic") await p.screenshot({ path: `out/shots/${lang}-${W}-link-0.jpg`, type: "jpeg", quality: 82 });
+    if (W < 1200) await p.touchscreen.tap(x, z); else await p.mouse.click(x, z); await p.waitForTimeout(3500); const to = p.url().replace(/^https?:\/\/[^/]+/, ""), title = await p.title(); if (sel === ".pic") await p.screenshot({ path: `out/shots/${lang}-${W}-link-1.jpg`, type: "jpeg", quality: 82 });
+    await p.goBack({ timeout: 20000 }).catch((e) => out.push("назад: " + String(e).slice(0, 60))); await p.waitForTimeout(4500); const now = await p.evaluate(() => document.querySelector(".mds")?.scrollTop ?? -1); out.push(`${lang} ${W}: ${sel || "слово"} видно ${o}, под пальцем ссылка ${mine ? "да" : "НЕТ"} -> ${to} «${title}»; назад ${Math.round(now)} (было ${Math.round(was)})`); }
+  fs.appendFileSync(`out/shots/link-${lang}-${W}.txt`, out.join("\n") + "\n"); console.log(out.join("\n")); await b.close(); process.exit(0);
+}
 if (mode === "shots" && P1.startsWith("film:")) {
   const [cls, few] = P1.slice(5).split(":"), FPS = few ? +few : 24, IN = 3.8, HOLD = +(process.env.HOLD || 9), OUTRO = 2.2; fs.mkdirSync("out/film", { recursive: true });
   const at = await p.evaluate((s) => { const el = document.querySelector(".mds"), n = el.querySelector("." + s), r = n.getBoundingClientRect(); return [r.top + el.scrollTop, r.height]; }, cls), a = at[0] - H * 0.92, b1 = at[0] - Math.max(H * 0.12, (H - at[1]) / 2), b2 = Math.max(b1, at[0] + at[1] - H * 0.94);
