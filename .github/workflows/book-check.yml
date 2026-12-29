@@ -6,6 +6,7 @@ on:
   push:
     branches: ['book/**']
 
+permissions: { contents: write }
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -65,3 +66,14 @@ jobs:
           name: shots-${{ matrix.dev }}
           path: g/out
           retention-days: 3
+  # снимки складываются в ветку, как у dhama-gauge
+  collect:
+    needs: safari
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, pattern: "shots-*", merge-multiple: true }
+      - env: { TOKEN: "${{ github.token }}" }
+        run: cd out && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Снимки книги [skip pdf]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" HEAD:refs/heads/book-shots
