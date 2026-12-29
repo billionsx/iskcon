@@ -101,7 +101,7 @@ void main() {
   vec2 q = at(), u = place(q); float t = B.x, a = floor(min(t, 2.999)), f = t - a, wet = smoothstep(.505, .56, u.y);
   vec2 r = vec2(vn(vec2(u.x * 16., u.y * 110. - T * .6)), vn(vec2(u.x * 13. + 5., u.y * 86. - T * .5))) - .5; vec2 v = u + r * wet * vec2(.009, .004) * (.3 + 1.7 * sat(u.y - .52));
   vec3 c0 = hour(a, v), c1 = hour(a + 1., v); float day = dot(c1, vec3(.3, .59, .11)), k = smoothstep(0., 1., f * 1.7 - (1. - sat(day * 1.6)) * .7);   // свет приходит сначала туда, где он ярче
-  vec3 c = mix(c0, c1, k); float glint = pow(vn(vec2(u.x * 60., u.y * 240. - T * 1.1)), 5.); c += c * glint * wet * 1.4; done(c * smoothstep(1., .985, u.y), q);
+  vec3 c = mix(c0, c1, k); float glint = pow(vn(vec2(u.x * 60., u.y * 240. - T * 1.1)), 5.); c += c * glint * wet * 1.4; done(c * smoothstep(1., .985, u.y) * (D.z > .5 ? smoothstep(0., .2, u.x) : 1.), q);   // у картины нет левого края: она выходит из темноты
 }`;
 
 /* два лотоса: Врадж в ночной воде (tX) раскрывается от сердцевины в Навадвипу на рассвете (tY). B.x — переход, B.y — свет */
