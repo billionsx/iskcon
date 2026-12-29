@@ -28,7 +28,7 @@ import { DHAMA_PARTS } from "./pages";
 import { Numbers } from "./numbers";
 import { Vision, flatDraws, rehearseScenes, type VisionFx, type VisionPart } from "./visions";
 import { english, pageNow, setLang, t, tr, useLang, usePage, inRussian, type Page } from "./lang";
-import { Aside as Beside, BeyondCards, Closing, Enter, Opening, type Beyond, type Card } from "./beyond";
+import { Aside as Beside, BeyondCards, Enter, Opening, type Beyond, type Card } from "./beyond";
 import { warmFlora } from "./flora"; import { studio, warmShades } from "./shade"; import { PLATES } from "./plates"; import { warmBrushes } from "./brushes";
 import { drawPath, BhaktiPath } from "./path";
 import { holdStops } from "./stops";
@@ -795,7 +795,6 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
       {!sub && LINEUP && <Lineup />}
       <main className="mds-main" key={lang}>
         {lang === "wait" ? null : out}
-        {part ? <Closing n={part} /> : null}
         {APP_BLOCK && cover && (
           <section className="mds-scene mds-outro">
             <h2 className="mds-headline mds-reveal">Даршаны, книги, катха, киртаны и личности — в одном приложении.</h2>
@@ -803,7 +802,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
           </section>
         )}
       </main>
-      <Foot page={lang} />
+      <Foot page={lang} own={sub} />
     </div>
   );
 }

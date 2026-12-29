@@ -130,6 +130,14 @@
 
 @media (prefers-reduced-motion: reduce) { :is(.gn, .ln), :is(.gn, .ln) *, .ln-veil { transition-duration: 0s !important; transition-delay: 0s !important; } }
 
+/* ── переход к следующей: стоит в конце каждой страницы над указателем ── */
+.nx { --x-ink: rgb(245, 245, 247); --x-low: rgb(134, 134, 139); --x-line: rgba(255, 255, 255, 0.18); --x-blue: rgb(41, 151, 255); box-sizing: border-box; padding: var(--section) max(var(--gutter), env(safe-area-inset-left, 0px)); font-family: var(--font-display, var(--display)); }
+.nx.lit { --x-ink: rgb(29, 29, 31); --x-low: rgb(110, 110, 115); --x-line: rgb(210, 210, 215); --x-blue: rgb(0, 102, 204); }
+.nx ul { margin: 0; padding: 0; list-style: none; border-top: 0.5px solid var(--x-line); } .nx li { margin: 0; padding: 0; border-bottom: 0.5px solid var(--x-line); }
+.nx a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; color: var(--x-ink); text-decoration: none; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); font-weight: 600; transition: color 0.32s var(--apple-ease); }
+.nx a > span { text-wrap: balance; } .nx small { display: block; margin-bottom: 4px; font-family: var(--font-text, var(--text)); font-size: var(--t-quick); line-height: var(--l-quick); letter-spacing: var(--k-quick); font-weight: 400; color: var(--x-low); }
+.nx svg { flex: none; color: var(--x-blue); transition: transform 0.32s var(--apple-ease); } @media (hover: hover) { .nx a:hover svg { transform: translateX(4px); } } .nx a:focus-visible { outline: 2px solid rgb(0, 113, 227); outline-offset: 4px; border-radius: 5px; }
+
 /* ── подвал: мерки сняты с apple.com 29.12.2026 на 1440, 820 и 390 точках. Содержимое 980, поле 22 (до 833 точек — 16), всё письмо 12/16 ── */
 .gf { --k88: rgba(0, 0, 0, 0.88); --k72: rgba(0, 0, 0, 0.72); --k56: rgba(0, 0, 0, 0.56); --k16: rgba(0, 0, 0, 0.16); position: relative; z-index: 1; background: rgb(245, 245, 247); color: var(--k56); color-scheme: light; font-family: var(--font-text, var(--text)); text-align: left; -webkit-tap-highlight-color: transparent; }
 .gf, .gf :is(p, li, h3, a, span, button) { font-size: var(--t-link); line-height: var(--l-link); letter-spacing: var(--k-link); font-weight: 400; } .gf :is(p, ul, h3) { margin: 0; padding: 0; } .gf ul { list-style: none; } .gf :is(p, li, h3, a) { max-width: none; text-wrap: wrap; -webkit-hyphens: manual; hyphens: manual; }
@@ -137,7 +145,7 @@
 .gf a { color: var(--k72); text-decoration: none; } @media (hover: hover) { .gf a:hover { text-decoration: underline; } } .gf :is(a, button):focus-visible { outline: 2px solid rgb(0, 113, 227); outline-offset: 1px; border-radius: 2px; }
 .gf .gf-notes { padding: 17px 0 11px; border-bottom: 1px solid var(--k16); color: var(--k56); } .gf .gf-notes :is(p, li) { padding-bottom: 9.6px; color: inherit; } .gf .gf-notes h2 { margin: 0; padding-bottom: 9.6px; font-size: var(--t-link); line-height: var(--l-link); letter-spacing: var(--k-link); font-weight: 600; color: var(--k88); }
 .gf-path { box-sizing: border-box; display: flex; align-items: center; height: 58px; color: var(--k72); } .gf-home { flex: none; display: grid; place-items: center; width: 24px; height: 25px; } .gf-home i { display: block; width: 23px; height: 14px; background: var(--k72); -webkit-mask: url(/iskcon.svg) center / contain no-repeat; mask: url(/iskcon.svg) center / contain no-repeat; } @media (hover: hover) { .gf-home:hover i { background: var(--k88); } }
-.gf-path svg { flex: none; margin: 0 12px 0 6px; color: rgba(0, 0, 0, 0.48); } .gf .gf-path span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gf .gf-up { flex: none; } .gf-up + svg { margin-left: 12px !important; } .gf-path svg { flex: none; margin: 0 12px 0 6px; color: rgba(0, 0, 0, 0.48); } .gf .gf-path span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gf-map { display: flex; } .gf-map > div { flex: 0 0 20%; } .gf-map section + section { padding-top: 24px; } .gf h3 { color: var(--k88); } .gf h3 span { display: block; margin: 0 20px 9.6px 0; font-weight: 600; } .gf h3 button { display: none; }
 .gf-map ul { margin-right: 20px; } .gf-map li { padding-bottom: 9.6px; } .gf-map li a { position: relative; display: inline-block; } .gf-map li a::after { content: ""; position: absolute; inset: -4px -20px -4px 0; }
 .gf .gf-society { margin-top: 37px; padding-bottom: 19px; border-bottom: 1px solid var(--k16); } .gf-end { display: flex; justify-content: space-between; padding: 21px 0 19px; }

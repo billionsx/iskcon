@@ -9,7 +9,7 @@ import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { set } from "../persons/kit";
 import { ORIGIN, ROUTES } from "../../routes";
-import { footBar, globalBar, localBar, type Menu } from "../menu/menu";
+import { footBar, globalBar, localBar, nextBar, type Menu } from "../menu/menu";
 
 type Lang = "en" | "ru";
 type Block = ["p" | "i", string] | ["gap"];
@@ -85,7 +85,7 @@ ${b.parts.map((p, i) => `<details><summary><span>${txt(p.name)}</span><small>${s
 </div></section>
 </main>
 <div class="end"><div class="go"><a class="pill" href="${home}">${t("toHome")}</a><button type="button" class="pill quiet share" data-done="${esc(u("copied"))}">${t("share")}</button></div></div>
-${footBar(menu, notes)}
+${nextBar(menu)}${footBar(menu, notes)}
 <script src="${js}" defer></script>
 </body>
 </html>

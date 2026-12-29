@@ -9,8 +9,8 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type RefObject } from "react";
 import { english, homePath, openPage, pageNow, t, type Page } from "./lang";
-import { DHAMA_PARTS } from "./pages";
-import { footBar, globalBar, localBar, type Link, type Menu } from "./menu/menu";
+import { DHAMA_PARTS, sitePage } from "./pages";
+import { footBar, globalBar, localBar, nextBar, type Link, type Menu } from "./menu/menu";
 import { wireFoot, wireMenu, type MenuControl } from "./menu/menu.client";
 import { calm } from "./stage";
 
@@ -63,10 +63,10 @@ type Names = readonly (readonly [id: string, label: string])[];
 function menuOf(en: boolean, here: string, exit = false, own = ""): Menu {
   const l = en ? 0 : 1, m: Menu = { l, here, other: (en ? "/ru" : "") + (here ? "/" + here : "") || "/", back: exit }; if (here !== "movement") return m;
   const places: Link[] = own ? own.split("\u0002").map((x) => x.split("\u0001")).map(([id, label]) => ({ label: t(label), href: homePath("movement") + "#" + id, to: "movement", hash: id })) : [];
-  return { ...m, name: ["Śrīla Prabhupāda", "Шрила Прабхупада"][l], title: ["Śrīla Prabhupāda and ISKCON", "Шрила Прабхупада и ИСККОН"][l], places, more: [] };
+  return { ...m, name: ["Śrīla Prabhupāda", "Шрила Прабхупада"][l], title: sitePage("movement")?.name[l], places };
 }
-/** Подвал страницы (menu/menu.ts → footBar). Ссылки и раскрытие связывает Course. */
-export function Foot({ page }: { page: string }) { const en = english(), here = pageNow(), html = useMemo(() => (page === "wait" ? "" : footBar(menuOf(en, here))), [en, here, page]); return <div dangerouslySetInnerHTML={{ __html: html }} />; }
+/** Конец страницы: переход к следующей (кроме главной) и подвал (menu/menu.ts → nextBar, footBar). Ссылки и раскрытие связывает Course. */
+export function Foot({ page, own }: { page: string; own: boolean }) { const en = english(), here = pageNow(), html = useMemo(() => (page === "wait" ? "" : (own ? nextBar(menuOf(en, here)) : "") + footBar(menuOf(en, here))), [en, here, own, page]); return <div dangerouslySetInnerHTML={{ __html: html }} />; }
 
 /** Меню страницы: part — номер открытой части (0 — главная), parts — места страницы о Шриле Прабхупаде и ИСККОН. */
 export function Course({ root, page, onBack, onLang, part: open1 = 0, parts: own }: { root: RefObject<HTMLDivElement>; page: string; onBack?: () => void; onLang: () => void; part?: number; parts?: Names }) {

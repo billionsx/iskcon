@@ -2,29 +2,74 @@
  * Страницы презентации. Слово владельца 29.12.2026 «Да, сделай так» на предложение: «главная становится коротким фильмом о Махабхава Дхаме, а каждая
  * из семи частей целиком открывается на своей странице. Ни один стих не пропадёт».
  *
- * Один список на всех: адреса сайта (routes.ts), превью ссылок (worker.ts), язык и адрес (lang.ts), меню и знаки (course.tsx).
+ * Здесь единственный список страниц сайта. Из него строятся верхнее меню, строка страницы, переход к следующей и указатель внизу (menu/menu.ts), адреса
+ * (routes.ts), превью ссылок (worker.ts), язык и адрес (lang.ts). Новая страница — строка в SITE_PAGES, больше нигде ничего править не нужно.
+ * Порядок описан в CLAUDE.md, проверяет tools/dhama/site_links.cjs.
+ *
  * id — знак части и её место на главной (#lineage), slug — адрес её страницы: /lineage по-английски и /ru/lineage по-русски.
  */
-export interface DhamaPart { id: string; slug: string; label: string; title: [en: string, ru: string]; say: [en: string, ru: string]; image: string }
+/** Слово на двух языках: английское, русское. */
+export type Pair = readonly [en: string, ru: string];
+/** name — имя в меню, строке страницы и подвале. Семь имён утверждены владельцем 29.12.2026: «Да, ставь названия». */
+export interface DhamaPart { id: string; slug: string; label: string; name: Pair; title: [en: string, ru: string]; say: [en: string, ru: string]; image: string }
 export const DHAMA_PARTS: readonly DhamaPart[] = [
-  { id: "dhama", slug: "about", label: "Махабхава Дхама", title: ["What Mahābhāva Dhāma is", "Что такое Махабхава Дхама"], image: "/media/site/9f5feb0637d2f6c112c6.png",
+  { id: "dhama", slug: "about", label: "Махабхава Дхама", name: ["Mahābhāva Dhāma", "Махабхава Дхама"], title: ["What Mahābhāva Dhāma is", "Что такое Махабхава Дхама"], image: "/media/site/9f5feb0637d2f6c112c6.png",
     say: ["The bhakti creeper from śraddhā to mahābhāva, two oceans of divine love and the lotus of Navadvīpa.", "Лиана бхакти от шраддхи до махабхавы, два океана любви к Богу и лотос Навадвипы."] },
-  { id: "now", slug: "now", label: "Гауранга Лила", title: ["Why now", "Почему именно сейчас"], image: "/media/site/9f5feb0637d2f6c112c6.png",
+  { id: "now", slug: "now", label: "Гауранга Лила", name: ["Gaurāṅga Līlā", "Гауранга Лила"], title: ["Why now", "Почему именно сейчас"], image: "/media/site/9f5feb0637d2f6c112c6.png",
     say: ["The līlā of Bhagavān is unfolding right now, on this planet. The sages of Śrīmad-Bhāgavatam were waiting for it.", "Лила Бхагавана идёт прямо сейчас, на этой планете. Её ждали мудрецы «Шримад-Бхагаватам»."] },
-  { id: "lineage", slug: "lineage", label: "Парампара", title: ["How this love reached us", "Как эта любовь дошла до нас"], image: "/media/sp/arms-l.webp",
+  { id: "lineage", slug: "lineage", label: "Парампара", name: ["Paramparā", "Парампара"], title: ["How this love reached us", "Как эта любовь дошла до нас"], image: "/media/sp/arms-l.webp",
     say: ["An ocean of prema: from Kṛṣṇa to Śrīla Prabhupāda and onward.", "Океан премы: от Кришны до Шрилы Прабхупады и дальше."] },
-  { id: "unprecedented", slug: "history", label: "История", title: ["How Mahābhāva Dhāma appeared", "Как проявилась Махабхава Дхама"], image: "/media/site/9f5feb0637d2f6c112c6.png",
+  { id: "unprecedented", slug: "history", label: "История", name: ["History", "История"], title: ["How Mahābhāva Dhāma appeared", "Как проявилась Махабхава Дхама"], image: "/media/site/9f5feb0637d2f6c112c6.png",
     say: ["The story of how Mahābhāva Dhāma appeared, from 2009 to this day.", "История проявления Махабхава Дхамы с 2009 года до наших дней."] },
-  { id: "here", slug: "companions", label: "Личности", title: ["Who is here", "Кто здесь"], image: "/media/site/9f5feb0637d2f6c112c6.png",
+  { id: "here", slug: "companions", label: "Личности", name: ["Personalities", "Личности"], title: ["Who is here", "Кто здесь"], image: "/media/site/9f5feb0637d2f6c112c6.png",
     say: ["The companions of Gaurāṅga Mahāprabhu are manifesting once again in this world.", "Спутники Гауранги Махапрабху вновь проявляются в этом мире."] },
-  { id: "home", slug: "goloka", label: "Голока", title: ["Where it leads", "Куда это ведёт"], image: "/media/site/9f5feb0637d2f6c112c6.png",
+  { id: "home", slug: "goloka", label: "Голока", name: ["Goloka", "Голока"], title: ["Where it leads", "Куда это ведёт"], image: "/media/site/9f5feb0637d2f6c112c6.png",
     say: ["The soul’s journey home, to Goloka: Vṛndāvana and Māyāpur.", "Путь души домой, на Голоку: Вриндаван и Маяпур."] },
-  { id: "everyone", slug: "everyone", label: "Сампрадаи", title: ["To whom we speak", "К кому мы обращаемся"], image: "/media/site/9f5feb0637d2f6c112c6.png",
+  { id: "everyone", slug: "everyone", label: "Сампрадаи", name: ["Sampradāyas", "Сампрадаи"], title: ["To whom we speak", "К кому мы обращаемся"], image: "/media/site/9f5feb0637d2f6c112c6.png",
     say: ["This road is open to all: to every maṭha, every parivāra and every sampradāya.", "Эта дорога открыта всем: каждому матху, каждой париваре и каждой сампрадае."] },
 ];
 export const DHAMA_NAME = "Mahābhāva Dhāma";
-/** Слаги всех страниц презентации, кроме главной. */
-export const DHAMA_SLUGS: readonly string[] = [...DHAMA_PARTS.map((x) => x.slug), "movement"];
+
+/** Раздел сайта: пункт верхнего меню. Семь частей презентации и «Книги». slug — страница, которая открывается с этого пункта. */
+export interface Section { id: string; slug: string; name: Pair; title: Pair; spa: boolean }
+export const SECTIONS: readonly Section[] = [
+  ...DHAMA_PARTS.map((x) => ({ id: x.id, slug: x.slug, name: x.name, title: x.title, spa: true })),
+  { id: "books", slug: "prabhupada-books", name: ["Books", "Книги"], title: ["Books by Śrīla Prabhupāda", "Книги Шрилы Прабхупады"], spa: false },
+];
+/** Страница внутри раздела. */
+export interface SitePage {
+  /** Адрес на английском без первой черты; по-русски перед ним стоит /ru. */
+  slug: string;
+  /** Раздел, в котором она стоит: id из SECTIONS. Порядок строк — порядок чтения внутри раздела. */
+  under: string;
+  name: Pair;
+  /** Другие разделы, где о ней тоже уместно напомнить. */
+  near?: readonly string[];
+  /** Открывается внутри презентации без перезагрузки. */
+  spa?: true;
+  /** Служебная: есть в меню раздела и в указателе, но не в переходах «Дальше». */
+  minor?: true;
+}
+export const SITE_PAGES: readonly SitePage[] = [
+  { slug: "bhaktivinoda", under: "lineage", name: ["Śrīla Bhaktivinoda Ṭhākura", "Шрила Бхактивинода Тхакур"], near: ["now"] },
+  { slug: "movement", under: "lineage", name: ["Śrīla Prabhupāda and ISKCON", "Шрила Прабхупада и ИСККОН"], near: ["dhama", "unprecedented", "everyone", "books"], spa: true },
+  { slug: "praudha-maya", under: "here", name: ["Prauḍhā Māyā Devī and Vṛddha Śiva", "Праудха Майя Деви и Вриддха Шива"], near: ["now", "unprecedented"] },
+  { slug: "gauranga-book", under: "books", name: ["GAURANGA! The book", "Книга GAURANGA!"], near: ["dhama", "home"] },
+  { slug: "gauranga-book/read", under: "books", name: ["Read GAURANGA!", "Читать GAURANGA!"], minor: true },
+  { slug: "prabhupada-books/search", under: "books", name: ["Search the books", "Поиск по книгам"], minor: true },
+  { slug: "prabhupada-books/favorites", under: "books", name: ["Favorites", "Избранное"], minor: true },
+  { slug: "prabhupada-books/notes", under: "books", name: ["Notes", "Заметки"], minor: true },
+];
+export const sitePage = (slug: string): SitePage | undefined => SITE_PAGES.find((x) => x.slug === slug);
+/** Страницы раздела по порядку, без служебных. */
+export const pagesOf = (id: string): SitePage[] => SITE_PAGES.filter((x) => x.under === id && !x.minor);
+/** Раздел, которому принадлежит адрес. */
+export const sectionOf = (slug: string): Section | undefined => { const under = SITE_PAGES.find((x) => x.slug === slug)?.under; return SECTIONS.find((x) => x.slug === slug || x.id === under); };
+/** Все страницы в порядке чтения: раздел, за ним его страницы. С последней дорога ведёт на главную. */
+export const SITE_ORDER: readonly { slug: string; name: Pair; spa: boolean }[] = SECTIONS.flatMap((s) => [{ slug: s.slug, name: s.title, spa: s.spa }, ...pagesOf(s.id).map((p) => ({ slug: p.slug, name: p.name, spa: !!p.spa }))]);
+
+/** Слаги страниц, которые открываются внутри презентации, кроме главной. */
+export const DHAMA_SLUGS: readonly string[] = SITE_ORDER.filter((x) => x.spa).map((x) => x.slug);
 /** /lineage, /ru/lineage → { slug, ru }; чужой адрес → null. */
 export function dhamaPage(path: string): { slug: string; ru: boolean } | null {
   const m = /^(\/ru)?\/([a-z-]+)\/?$/.exec(path); return m && DHAMA_SLUGS.includes(m[2]) ? { slug: m[2], ru: !!m[1] } : null;

@@ -67,11 +67,11 @@ export function wireMenu(root, hooks) {
   };
 }
 
-/** Подвал: раздел раскрывается на месте (до 833 точек), ссылка внутри презентации открывается без перезагрузки. */
+/** Подвал и переход к следующей странице: раздел раскрывается на месте (до 833 точек), ссылка внутри презентации открывается без перезагрузки. */
 export function wireFoot(root, hooks) {
   const h = hooks || {}, click = (e) => {
     const b = e.target.closest(".gf h3 button"); if (b) { const s = b.closest("section"), open = s.classList.toggle("on"); b.setAttribute("aria-expanded", String(open)); return; }
-    const x = e.target.closest(".gf a"); if (!x || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    const x = e.target.closest(".gf a, .nx a"); if (!x || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
     if (x.matches(".gf-tongue")) { if (h.onLang && h.onLang(e)) e.preventDefault(); } else if (x.dataset.to !== undefined && h.onGo && h.onGo(x.dataset.to, x.dataset.hash)) e.preventDefault();
   };
   root.addEventListener("click", click); return () => root.removeEventListener("click", click);

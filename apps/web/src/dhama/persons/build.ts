@@ -11,7 +11,8 @@ import { BLOCKS, set, widthsOf, type Cite, type Ctx, type Episode, type Media, t
 import { HEADS, type Head, type Lang, type Words } from "./heads";
 import { LANGS, LANG_CODES, mediaBase, pathOf, plain } from "./address";
 import { ORIGIN, ROOTS, ROUTES } from "../../routes";
-import { footBar, globalBar, localBar, type Menu } from "../menu/menu";
+import { footBar, globalBar, localBar, nextBar, type Menu } from "../menu/menu";
+import { sitePage } from "../pages";
 
 const ALL = Object.keys(LANGS) as Lang[];
 const read = <T,>(f: string): T => JSON.parse(readFileSync(f, "utf8")) as T;
@@ -45,6 +46,7 @@ export function check(ps: Persona[], repo?: string): string[] {
   if (csv && existsSync(csv)) readFileSync(csv, "utf8").split("\n").slice(1).forEach((x) => { const id = x.split(",")[0]?.replace(/"/g, "").trim(); if (id) lib.add(id); });
   for (const p of ps) {
     const h = p.head, id = h.id;
+    if (h.status === "live" && !sitePage(h.slug)) bad.push(`${id}: открытой страницы нет в списке страниц сайта (src/dhama/pages.ts, SITE_PAGES): на неё не попасть из меню`);
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(h.slug)) bad.push(`${id}: адрес только из латиницы и дефисов`);
     if (lib.size) { if (lib.has(h.slug)) bad.push(`${id}: адрес /${h.slug} занят карточкой библиотеки`); h.library.forEach((x) => { if (!lib.has(x)) bad.push(`${id}: в библиотеке нет карточки «${x}»`); }); }
     [h.slug, ...h.aliases, ...h.aliasesRu].forEach((x) => claim(x, id)); Object.entries({ ...h.guests }).forEach(([g, xs]) => xs.forEach((x) => claim(x, g))); Object.entries({ ...h.guestsRu }).forEach(([g, xs]) => xs.forEach((x) => claim(x, g)));
@@ -93,7 +95,7 @@ ${globalBar(menu)}${localBar(menu)}
 ${p.story.map((s) => `<section id="${s.id}" class="b-${s.block}"${extra(s)}>${BLOCKS[s.block](c, s)}</section>`).join("\n")}
 </main>
 <div class="end"><div class="end-go"><a class="pill" href="${home}">${t("toHome")}</a><button type="button" class="pill quiet share" data-done="${esc(u("copied"))}">${t("share")}</button></div></div>
-${footBar(menu, notes)}
+${nextBar(menu)}${footBar(menu, notes)}
 <dialog><video controls playsinline></video><button type="button" aria-label="${esc(u("close"))}"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></dialog>
 <script src="${js}" defer></script>
 </body>
