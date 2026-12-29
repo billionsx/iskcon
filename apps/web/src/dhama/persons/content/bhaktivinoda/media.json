@@ -1,0 +1,17 @@
+{
+  "portrait": {"kind": "image", "w": 915, "h": 1202, "focus": "50% 20%", "alt": {"en": "Śrīla Bhaktivinoda Ṭhākura, about 1910", "ru": "Шрила Бхактивинода Тхакур, около 1910 года"}},
+  "magistrate": {"kind": "image", "w": 823, "h": 1203, "focus": "50% 12%", "alt": {"en": "Bhaktivinoda Ṭhākura in the years of his service as a magistrate", "ru": "Бхактивинода Тхакур в годы службы магистратом"}},
+  "teacher": {"kind": "image", "w": 925, "h": 1202, "focus": "50% 20%", "alt": {"en": "Kedāranātha Datta, a young teacher", "ru": "Кедаранатха Датта, молодой учитель"}},
+  "student": {"kind": "image", "w": 968, "h": 1203, "focus": "50% 15%", "alt": {"en": "Kedāranātha Datta in his student years", "ru": "Кедаранатха Датта в студенческие годы"}},
+  "family": {"kind": "image", "w": 1022, "h": 741, "alt": {"en": "Bhaktivinoda Ṭhākura with his family", "ru": "Бхактивинода Тхакур с семьёй"}},
+  "manuscript": {"kind": "image", "w": 693, "h": 1083, "alt": {"en": "The first page of the manuscript of his autobiography", "ru": "Первая страница рукописи его автобиографии"}},
+  "book": {"kind": "image", "w": 824, "h": 1398, "alt": {"en": "Title page of the book of 1896", "ru": "Титульный лист книги 1896 года"}},
+  "samadhi": {"kind": "image", "w": 1200, "h": 783, "focus": "50% 55%", "alt": {"en": "The samādhi ceremony in Godruma, 1914", "ru": "Церемония самадхи в Годруме, 1914 год"}},
+  "house": {"kind": "image", "w": 1920, "h": 1207, "alt": {"en": "His house in Godruma", "ru": "Его дом в Годруме"}},
+  "study": {"kind": "image", "w": 1920, "h": 1085, "alt": {"en": "His study in the house in Godruma", "ru": "Его кабинет в доме в Годруме"}},
+  "yogapitha": {"kind": "image", "w": 1281, "h": 1872, "focus": "50% 40%", "alt": {"en": "The Yogapīṭha temple in Māyāpur", "ru": "Храм Йогапитх в Маяпуре"}},
+  "birthplace": {"kind": "image", "w": 1920, "h": 1438, "focus": "42% 50%", "alt": {"en": "The place of his appearance in Birnagar", "ru": "Место его явления в Бирнагаре"}},
+  "jagannatha": {"kind": "image", "w": 601, "h": 862, "alt": {"en": "Śrīla Jagannātha dāsa Bābājī Mahārāja", "ru": "Шрила Джаганнатха дас Бабаджи Махарадж"}},
+  "puri": {"kind": "image", "w": 767, "h": 549, "alt": {"en": "The temple of Lord Jagannātha in Purī in the 1890s", "ru": "Храм Господа Джаганнатхи в Пури, 1890-е годы"}},
+  "signature": {"kind": "image", "w": 1347, "h": 504, "alt": {"en": "His signature: Kedarnath Dutt Bhakti Vinod, 16 Feb 95", "ru": "Его подпись: Kedarnath Dutt Bhakti Vinod, 16 Feb 95"}}
+}

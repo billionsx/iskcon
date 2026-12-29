@@ -1,0 +1,36 @@
+{
+  "id": "bhaktivinoda",
+  "status": "hidden",
+  "slug": "bhaktivinoda",
+  "aliases": [
+    "bhaktivinod",
+    "bhaktivinoda-thakur",
+    "srila-bhaktivinoda-thakura",
+    "saccidananda-bhaktivinoda"
+  ],
+  "aliasesRu": [
+    "Бхактивинода",
+    "Бхактивинода-Тхакур",
+    "Шрила-Бхактивинода-Тхакур"
+  ],
+  "library": [
+    "bhaktivinoda-thakura"
+  ],
+  "name": {
+    "en": "Śrīla Saccidānanda Bhaktivinoda Ṭhākura",
+    "ru": "Шрила Саччидананда Бхактивинода Тхакур"
+  },
+  "short": {
+    "en": "Śrīla Bhaktivinoda Ṭhākura",
+    "ru": "Шрила Бхактивинода Тхакур"
+  },
+  "title": {
+    "en": "Śrīla Saccidānanda Bhaktivinoda Ṭhākura. Mahābhāva Dhāma",
+    "ru": "Шрила Саччидананда Бхактивинода Тхакур. Махабхава Дхама"
+  },
+  "description": {
+    "en": "His whole life by its dates: Purī, the birthplace of Gaurāṅga Mahāprabhu in Māyāpur, the books year by year, and the book that went to the West in 1896.",
+    "ru": "Вся жизнь по датам: Пури, место явления Гауранги Махапрабху в Маяпуре, книги по годам и книга, ушедшая на Запад в 1896 году."
+  },
+  "share": "portrait"
+}

@@ -15,35 +15,37 @@ export interface Scene {
   media?: string; side?: "left" | "right"; flip?: boolean; whole?: boolean; plain?: boolean; tall?: boolean; quiet?: boolean; sound?: boolean | string; dasa?: boolean;
   cite?: string; source?: string; episode?: number; clip?: string; clock?: string; film?: string[]; steps?: Step[]; before?: string; after?: string; labels?: Words[];
   lines?: (Partial<Words> & { bn?: string })[]; items?: { title?: Words; text: Words; media?: string }[]; cites?: string[]; water?: string; levels?: number[]; map?: string; places?: Place[];
+  /** Для своих блоков страницы (blocks/<личность>.ts): снимки и любые поля со словами на всех языках. */
+  pics?: string[]; own?: Record<string, unknown>;
 }
 export interface Place { id: string; name: Words; at: [number, number]; top: [number, number]; text: Words; cite: string }
 export interface Episode { n: number; code: string; title: Words; media: string }
 export interface Persona { head: Head; story: Scene[]; sources: Record<string, Cite>; notes: Record<string, Words>; media: Record<string, Media>; series: Episode[]; editions: Record<string, Words> }
 export interface Ctx { p: Persona; lang: Lang; base: string; ui: (k: string) => string }
 
-const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** Имена этой страницы и «до сих пор» строкой не рвутся; местоимение стоит при своём глаголе. */
 const whole = (s: string) => s.replace(/Картик (?=Чандр)/g, "Картик\u00a0").replace(/Kartik (?=Chandra)/g, "Kartik\u00a0").replace(/сих (?=пор)/g, "сих\u00a0")
   .replace(/(т[ьи]) (её|его|их|ей|ему|им)\u00a0(?=(?:в|на|с|к|у|из|от|за)\u00a0)/g, "$1\u00a0$2 ").replace(/(^|\s)([Oo]f|[Aa]s) (?=[A-ZĀĪŚṚṬḌṆ])/g, "$1$2\u00a0");   // «предложить её / в тех местах», «of Māyāpur»
 /** Набор по тем же правилам, что в презентации: ../type.ts. */
 export const set = (s: string, lang: Lang): string => esc(whole(typeset(s, lang === "en")));
-const w = (c: Ctx, v?: Words) => (v ? set(v[c.lang], c.lang) : "");
+export const w = (c: Ctx, v?: Words) => (v ? set(v[c.lang], c.lang) : "");
 /** Стих целиком, а слова, ради которых он стоит, светлее остальных. */
-const quoted = (c: Ctx, k: string) => {
+export const quoted = (c: Ctx, k: string) => {
   const s = c.p.sources[k], t = s.text[c.lang].replace(/\.$/, ""), end = /[?!…]$/.test(t) ? "" : ".", ru = c.lang === "ru";
   const line = whole(typeset(ru ? `«${t}»${end}` : `“${t.replace(/“/g, "‘").replace(/”/g, "’")}${end}”`, !ru)), hot = hotIn(line, s.key?.[c.lang]), i = hot ? line.indexOf(hot) : -1;
   return hot && i >= 0 ? `<span class="dim">${esc(line.slice(0, i))}<em>${esc(hot)}</em>${esc(line.slice(i + hot.length))}</span>` : esc(line);
 };
 /** Источник пишется целиком: чьё слово, писание, под ним своей строкой часть, глава и стих, последней кто говорит в самом стихе. */
-const by = (c: Ctx, k: string) => { const s = c.p.sources[k], head = (s.by ?? s.who)[c.lang], rows = s.ref[c.lang].split("\n").filter((x) => x !== head); return `<footer class="by"><cite>${set(head, c.lang)}</cite>${rows.map((x) => `<i>${x.split(" · ").map((q) => `<span>${set(q, c.lang)}</span>`).join("")}</i>`).join("")}${s.by ? `<small>${w(c, s.who)}</small>` : ""}</footer>`; };
-const verse = (c: Ctx, k: string) => `<blockquote class="verse"><p>${quoted(c, k)}</p>${by(c, k)}</blockquote>`;
-const date = (c: Ctx, s: Scene) => (s.date ? `<p class="date">${w(c, s.date)}</p>` : "");
+export const by = (c: Ctx, k: string) => { const s = c.p.sources[k], head = (s.by ?? s.who)[c.lang], rows = s.ref[c.lang].split("\n").filter((x) => x !== head); return `<footer class="by"><cite>${set(head, c.lang)}</cite>${rows.map((x) => `<i>${x.split(" · ").map((q) => `<span>${set(q, c.lang)}</span>`).join("")}</i>`).join("")}${s.by ? `<small>${w(c, s.who)}</small>` : ""}</footer>`; };
+export const verse = (c: Ctx, k: string) => `<blockquote class="verse"><p>${quoted(c, k)}</p>${by(c, k)}</blockquote>`;
+export const date = (c: Ctx, s: Scene) => (s.date ? `<p class="date">${w(c, s.date)}</p>` : "");
 const src = (c: Ctx, id: string, size: number | string, ext: string) => `${c.base}/${id}-${size}.${ext}`;
 
 const WIDTHS = [640, 960, 1440, 1920];
 export const widthsOf = (m: Media): number[] => { const all = WIDTHS.filter((x) => x < (m.w ?? 0)); return [...all, m.w ?? 0]; };
 /** Снимок шире своей рамки подрезан по бокам: браузеру называется его настоящая ширина, иначе он берёт мелкую копию. box — ширина рамки к высоте. */
-const filled = (m: Media, w: number, box: number, unit = "vw"): string => `${Math.ceil(w * Math.max(1, (m.w ?? 1) / (m.h ?? 1) / box))}${unit}`;
+export const filled = (m: Media, w: number, box: number, unit = "vw"): string => `${Math.ceil(w * Math.max(1, (m.w ?? 1) / (m.h ?? 1) / box))}${unit}`;
 /** Снимок: размеры известны заранее, поэтому страница не прыгает; браузер сам берёт нужную ширину. */
 export function picture(c: Ctx, id: string, sizes: string, o: { eager?: boolean; cls?: string; tall?: string } = {}): string {
   const m = c.p.media[id], ws = widthsOf(m), set_ = ws.map((x) => `${src(c, id, x, "webp")} ${x}w`).join(", ");
@@ -56,7 +58,7 @@ const dasa = `<a class="dasa" href="https://t.me/anudasa" target="_blank" rel="n
 const SPEAKER = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5H4z" fill="currentColor"/><path class="wave" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="cross" d="M15.4 9.6l5 5M20.4 9.6l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`;
 const PLAY = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8 5.6v12.8c0 .7.8 1.1 1.4.7l9.6-6.4c.5-.3.5-1.1 0-1.4L9.4 4.9C8.8 4.5 8 4.9 8 5.6z" fill="currentColor"/><path class="hold" d="M8 5h2.8v14H8zM13.2 5H16v14h-2.8z" fill="currentColor"/></svg>`;
 
-type Block = (c: Ctx, s: Scene) => string;
+export type Block = (c: Ctx, s: Scene) => string;
 export const BLOCKS: Record<string, Block> = {
   /** Первый экран: Личность во весь рост кадра, имя рядом, никогда не поверх. */
   hero: (c, s) => `<div class="hero-art">${picture(c, s.media!, "(max-width: 734px) 100vw, 62vw", { eager: true })}</div><div class="hero-words"><h1>${s.title![c.lang].split("\n").map((x) => `<span>${set(x, c.lang)}</span>`).join(" ")}</h1><p class="intro">${w(c, s.text)}</p></div>`,
