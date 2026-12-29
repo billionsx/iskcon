@@ -146,6 +146,12 @@ if (mode === "shots" && /^(step|real)(:|$)/.test(P1)) {
   }
   fs.appendFileSync(`out/shots/step-${lang}-${W}x${H}.txt`, `ИТОГ сцен ${pins.length} (${pins.map((x) => x.name + " " + x.n).join(", ")}), остановок ${seen}, замечаний ${bad}\n`); console.log("ИТОГ", seen, bad, Math.round((Date.now() - T0) / 1000), "с"); await b.close(); process.exit(0);
 }
+// tap:<селектор> — нажать и снять открывшийся листок, сверху и ниже
+if (mode === "shots" && P1.startsWith("tap:")) {
+  fs.mkdirSync("out/shots", { recursive: true }); const q = P1.slice(4), y = await p.evaluate((q) => { const el = document.querySelector(".mds"), n = el.querySelector(q), pin = n.closest(".mds-pin") ?? n; return pin.getBoundingClientRect().top + el.scrollTop + 4; }, q); await go(y, 1500); await p.click(q); await p.waitForTimeout(900);
+  for (const [k, d] of [0, 1400, 1e6].entries()) { await p.evaluate((d) => { const x = document.querySelector("dialog[open]"); if (x) x.scrollTop = d; }, d); await p.waitForTimeout(500); await p.screenshot({ path: `out/shots/${lang}-${W}-tap-${k}.jpg`, type: "jpeg", quality: 82 }); }
+  await b.close(); process.exit(0);
+}
 if (mode === "shots" && P1.startsWith("film:")) {
   const [cls, few] = P1.slice(5).split(":"), FPS = few ? +few : 24, IN = 3.8, HOLD = +(process.env.HOLD || 9), OUTRO = 2.2; fs.mkdirSync("out/film", { recursive: true });
   const at = await p.evaluate((s) => { const el = document.querySelector(".mds"), n = el.querySelector("." + s), r = n.getBoundingClientRect(); return [r.top + el.scrollTop, r.height]; }, cls), a = at[0] - H * 0.92, b1 = at[0] - Math.max(H * 0.12, (H - at[1]) / 2), b2 = Math.max(b1, at[0] + at[1] - H * 0.94);
