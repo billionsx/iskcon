@@ -12,7 +12,7 @@ def book(ref):
 bad = 0
 def need(q, refs):
     global bad
-    ok = any(norm(q) in book(r) for r in refs); bad += not ok; print("ok " if ok else "НЕТ", refs, q[:90])
+    ok = any(all(norm(x) in book(r) for x in q.split("[…]")) for r in refs); bad += not ok; print("ok " if ok else "НЕТ", refs, q[:90])
 M = '"Шри Чайтанья'
 for name, body in re.findall(r'\{ name: "([^"]+)"(.*?)\n(?=  \{ name|\];)', src, re.S):
     vine, at = re.search(r'vine: "([^"]*)", at: "([^"]*)"', body).groups()
@@ -27,4 +27,9 @@ for name, body in re.findall(r'\{ name: "([^"]+)"(.*?)\n(?=  \{ name|\];)', src,
     if ru: need(ru.group(1), refs)
     s = re.search(r"signs: \[(.*?)\]", body, re.S)
     for x in re.findall(r'"([^"]+)"', s.group(1)) if s else []: need(x, refs)
+# порядок всех ступеней: Мадхья 23.9–13 и 23.42; слово владельца 29.12.2026: «Бхава пропущена в лиане», ни одной ступени не пропускать
+ORDER = "śraddhā, sādhu-saṅga, bhajana-kriyā, anartha-nivṛtti, niṣṭhā, ruci, āsakti, bhāva, prema, sneha, māna, praṇaya, rāga, anurāga, bhāva, mahābhāva, mahābhāva".split(", ")
+names = re.findall(r'^  \{ name: "([^"]+)"', src, re.M)
+if names != ORDER: bad += 1; print("НЕТ порядок ступеней:", names)
+else: print("ok  порядок: 9 ступеней до премы (Мадхья 23.9–13), 7 после неё (Мадхья 23.42), махабхава двумя экранами")
 sys.exit(bool(bad))
