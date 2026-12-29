@@ -626,8 +626,8 @@ function ogFor(url: URL): OG {
     return {
       title: ru ? "Mahābhāva Dhāma: Махабхава Дхама" : "Mahābhāva Dhāma",
       description: ru
-        ? "Маленький странствующий храм, где встречаются два океана любви к Богу: игры Радхи и Кришны и игры Гауранги Махапрабху."
-        : "A small traveling temple where two oceans of divine love meet: the pastimes of Rādhā and Kṛṣṇa and the pastimes of Gaurāṅga Mahāprabhu.",
+        ? "Маленький странствующий храм, где встречаются два океана любви к Богу: игры Шримати Радхарани и Кришны и игры Гауранги Махапрабху."
+        : "A small traveling temple where two oceans of divine love meet: the pastimes of Śrīmatī Rādhārāṇī and Kṛṣṇa and the pastimes of Gaurāṅga Mahāprabhu.",
       image: origin + "/media/site/9f5feb0637d2f6c112c6.png",
       url: ru ? origin + "/ru" : origin + "/",
       locale: ru ? "ru_RU" : "en_US",

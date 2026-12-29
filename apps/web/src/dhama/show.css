@@ -1199,3 +1199,4 @@
 .mds-enter svg { flex: none; width: 16px; height: 16px; } .mds-enter a:active { opacity: 0.8; } @media (hover: hover) { .mds-enter a:hover { background: rgb(255, 255, 255); } }
 .mds-open.sign .mds-face { display: block; width: 120px; height: 88px; margin: 0 0 18px -18px; }
 .mds-closing .mds-links a { justify-content: flex-start; } .mds-closing .mds-links a > span { flex: 1; } .mds-closing .mds-links small { display: block; font-family: var(--font-text); font-size: var(--t-link); line-height: var(--l-link); letter-spacing: var(--k-link); font-weight: 400; color: var(--ink-2); } .mds-closing .mds-face { flex: none; width: 72px; height: 53px; margin-left: -12px; }
+.mds-beyond li { -webkit-hyphens: manual; hyphens: manual; } .mds-beyond li :is(h3, p, blockquote) { -webkit-hyphens: inherit !important; hyphens: inherit !important; }
