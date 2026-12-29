@@ -8,7 +8,7 @@
  */
 import { easel, report } from "./gauge";
 import { CITIES } from "./globeData";
-import { tape, taped, type Tape } from "./tape";
+import { speck, tape, taped, type Tape } from "./tape";
 import { WATERS } from "./waters";
 
 const TAU = Math.PI * 2, DEG = Math.PI / 180;
@@ -140,7 +140,7 @@ function cities() {
  *  каждая сцена у экрана заводила свой холст и собирала шейдер посреди листания, и страница ждала до полусекунды. Теперь шейдеры
  *  собираются один раз, пока открыт первый экран, снимки Земли ложатся в видеопамять по одному, а сцены передают холст друг другу. */
 /** area — часть холста (снизу слева), на которой стоит сцена; fix — холст в размер экрана, один на все сцены широкого экрана. */
-export interface Studio { canvas: HTMLCanvasElement; fix: () => boolean; area: (w: number, h: number) => void; want: (s: Shade) => void; ready: (s: Shade) => boolean; dead: (s?: Shade) => boolean; on: (f: () => void) => () => void; paint: (s: Shade, w: number, h: number, p: number, t: number, y?: number, room?: number, grow?: number) => void; free: () => void; count: () => Record<string, unknown> }
+export interface Studio { canvas: HTMLCanvasElement; prime: () => void; fix: () => boolean; area: (w: number, h: number) => void; want: (s: Shade) => void; ready: (s: Shade) => boolean; dead: (s?: Shade) => boolean; on: (f: () => void) => () => void; paint: (s: Shade, w: number, h: number, p: number, t: number, y?: number, room?: number, grow?: number) => void; free: () => void; count: () => Record<string, unknown> }
 /** Одна лента в видеопамяти: два соседних кадра и какие они; seen — как давно она показана. */
 interface Spool { tape: Tape; tex: WebGLTexture[]; idx: [number, number]; mix: number; seen: number; last: number }
 interface Kit { spools?: Spool[]; F?: WebGLUniformLocation | null; pr: WebGLProgram; f: WebGLShader; built: boolean; tex: boolean; own?: WebGLTexture[]; wait: number; at?: number; cold?: boolean; D?: WebGLUniformLocation | null; S?: WebGLUniformLocation | null; K?: WebGLUniformLocation | null; P?: WebGLUniformLocation | null; T?: WebGLUniformLocation | null; A?: WebGLUniformLocation | null; B?: WebGLUniformLocation | null }
@@ -199,7 +199,7 @@ export function studio(): Studio | null {
     setTimeout(wait, 900);
   };
   return (shop = {
-    canvas, want, area: (w, h) => { aw = w; ah = h; },
+    canvas, want, prime: () => { void speck((f) => { if (gone) return; const t = g.createTexture(); g.activeTexture(g.TEXTURE9); g.bindTexture(g.TEXTURE_2D, t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, f); g.deleteTexture(t); }); }, area: (w, h) => { aw = w; ah = h; },
     fix: () => { const w = window.innerWidth, h = window.innerHeight; if (w < 1069) return false; const k = `${w}x${h}`; if (k !== fixed) { fixed = k; const d = Math.min(window.devicePixelRatio || 1, Math.sqrt(2.4e6 / (w * h))); canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); } return true; },
     dead: (s) => gone || (!!s && lost.has(s.key)), ready: (s) => { const k = kits.get(s.key); return !gone && !!k?.built && (!k.tex || maps === 3) && !k.wait; }, on: (f) => { ears.add(f); return () => { ears.delete(f); }; },
     paint: (s, w, h, p, t, y, room, grow = 1) => { const k = kits.get(s.key); if (!k?.built || gone) return; const m = s.set(w, s.over ? h : h * grow, p, t, y, (room ?? h) * grow); k.at = t * 1000; if (using !== k) { g.useProgram(k.pr); using = k; k.own?.forEach((x, i) => { g.activeTexture(g.TEXTURE3 + i); g.bindTexture(g.TEXTURE_2D, x); }); } g.viewport(0, 0, aw, ah); g.uniform2f(k.S!, w, h); g.uniform1f(k.K!, ah / h); g.uniform1f(k.P!, p); g.uniform1f(k.T!, t % 900); g.uniform4fv(k.A!, m.A.concat([0, 0, 0, 0]).slice(0, 4)); g.uniform4fv(k.B!, (m.B ?? []).concat([0, 0, 0, 0]).slice(0, 4)); if (m.D && k.D) g.uniform4fv(k.D, m.D); if (k.F) g.uniform4fv(k.F, [...thread(k, m.R?.[0], 6, t), ...thread(k, m.R?.[1], 8, t)]); g.drawArrays(g.TRIANGLES, 0, 3); },
@@ -212,7 +212,7 @@ report(() => ({ contexts: shop ? 1 : 0, ...shop?.count() }));
  *  Холст сразу встаёт в свой полный размер и больше его не меняет: смена размера заставляла страницу ждать весь видеопроцессор, на Маке по две десятых секунды у каждой сцены. */
 export const warmShades = (all: boolean) => {
   const s = studio(); if (!s) return () => { /* нечего собирать */ }; const list = [SHADES.hidden, ...(all ? [SHADES.globe] : []), SHADES.voyage, ...(all ? [SHADES.name] : [])]; let at = 0;
-  if (all) s.fix(); const next = () => { const x = list.shift(); if (!x) return; s.want(x); at = window.setTimeout(next, 160); }; next(); return () => clearTimeout(at);
+  if (all) s.fix(); const next = () => { const x = list.shift(); if (!x) { s.prime(); return; } s.want(x); at = window.setTimeout(next, 160); }; next(); return () => clearTimeout(at);
 };
 
 /** Земля для путешествия души: готовый диск из тех же снимков, посчитанный один раз. */
