@@ -35,7 +35,8 @@ export type Life =
   /** Одна мысль во весь экран: снимок хроники от края до края или рядом, мысль, главные слова крупно, продолжение и стихи. */
   /** Знаки золотого века (слово владельца 28.12.2026): каждый знак — свой тихий экран, под словом стих, рядом настоящий снимок. Последняя мысль стоит одна. */
   | { t: "signs"; title?: string; sub?: string; items: { name: string; text?: string; own?: boolean; photo?: Shot; cap?: string; credit?: { text: string; href: string }; near?: Shot; nearCap?: string; page?: { text: string; to: string }; quotes: (Said & { head?: string })[] }[]; end: string }
-  | { t: "full"; photo?: Shot; side?: boolean; cap?: string; lead: string; big: string; rest?: string; quotes: Said[] }
+  | { t: "full"; photo?: Shot; side?: boolean; cap?: string; lead: string; big: string; rest?: string; more?: string; quotes: Said[] }
+  | { t: "devoted"; photo: Shot; cap: string; big: string; rest: string; quotes: Said[] }   // ученики Шрилы Прабхупады: слова и рядом во весь рост снимок с ним
   /** Рассуждение по шагам: каждый следующий вывод опирается на стих под предыдущим. */
   | { t: "reason"; steps: { text: string; quotes: Said[] }[] }
   /** Кому и где Гауранга Махапрабху сказал о Своём приходе: место, кому, слова. */
@@ -160,10 +161,17 @@ export function LifeScene({ s, k }: { s: Life; k: Kit }) {
         <div className="mds-full-say">
           <p className="mds-reveal">{typo(own(s.lead))}</p>
           <h2 className="mds-reveal">{typo(own(s.big))}</h2>
-          {s.rest && <p className="mds-reveal">{typo(own(s.rest))}</p>}
+          {s.rest && <p className="mds-reveal">{typo(own(s.rest))}</p>}{s.more && <p className="mds-reveal more">{typo(own(s.more))}</p>}
           <div className="mds-by mds-reveal">{say("dāsa")}</div>
         </div>
         <div className="mds-full-quotes" style={vars({ "--n": s.quotes.length })}>{s.quotes.map((x, i) => <figure key={i} className="mds-reveal"><Quote x={x} k={k} /></figure>)}</div>
+      </section>
+    );
+    case "devoted": return (
+      <section className="mds-scene mds-devoted">
+        <figure className="mds-devoted-pic mds-reveal" data-shot><Photo x={s.photo} /><figcaption>{typo(s.cap)}</figcaption></figure>
+        <div className="mds-devoted-say"><h2 className="mds-reveal">{typo(own(s.big))}</h2><p className="mds-reveal">{typo(own(s.rest))}</p><div className="mds-by mds-reveal">{say("dāsa")}</div></div>
+        <div className="mds-devoted-quotes">{s.quotes.map((x, i) => <figure key={i} className="mds-reveal"><Quote x={x} k={k} /></figure>)}</div>
       </section>
     );
     case "signs": return (
@@ -221,5 +229,5 @@ export function LifeScene({ s, k }: { s: Life; k: Kit }) {
     );
   }
 }
-export const LIFE = new Set<string>(["story", "dates", "books", "twoways", "dance", "world", "voices", "saying", "tale", "aside", "heard", "deeds", "forms", "aims", "summit", "full", "signs", "reason"]);
+export const LIFE = new Set<string>(["story", "dates", "books", "twoways", "dance", "world", "voices", "saying", "tale", "aside", "heard", "deeds", "forms", "aims", "summit", "full", "devoted", "signs", "reason"]);
 

@@ -49,7 +49,11 @@ export const STAGES: Stage[] = [
   { name: "mahābhāva", ru: "признаки, которые явил Гауранга Махапрабху", vine: "", at: "",
     text: "«Он цепенел, Его бросало в дрожь, Он покрывался испариной, бледнел, проливал потоки слез, и голос Его прерывался. Все Его существование было пронизано духовным счастьем».", sign: M + "2, стих 72", img: "/media/site/acharya/gauranga-arati.jpg", ar: [1544, 1004], alt: "Гауранга Махапрабху" },
 ];
-const N = STAGES.length, SPAN = N + 0.8, LIGHT = N - 2;   // LIGHT — ступень, с которой лиана уступает место махабхаве
+const N = STAGES.length, SPAN = N + 0.8, LEN = 1 + SPAN,   // на ступень целый экран: палец, пока лежит на стекле, дальше соседней ступени не дойдёт
+  LIGHT = N - 2;   // LIGHT — ступень, с которой лиана уступает место махабхаве
+
+/** Остановки прокрутки: по одной на ступень, на её середине. Взмах пальцем и клавиша листают ровно на ступень и ни одну не перескакивают (29.12.2026). */
+const STOPS = STAGES.map((_, k) => ((k + 0.55) / SPAN) * (LEN - 1));
 
 /* ── лиана ── */
 const seeded = (s: number) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
@@ -235,7 +239,7 @@ export function BhaktiPath({ source, lit }: { source: (sign: string) => ReactNod
   </>;
   const cut = (x: Stage) => { if (x.brief) return x.brief; const k = x.key; if (!k) return ""; const [a, b] = english() ? ["“", "”"] : ["«", "»"]; const at = x.text.indexOf(k), end = x.text.slice(at + k.length); return a + (at <= 1 ? "" : "…") + k + (/^[.”»]/.test(end) ? "" : "…") + b; };
   return (
-    <Pin len={1.4 + N * 0.75} steps={N} className="mds-way" label={t("Путь")} chapter={t("Путь")}>
+    <Pin len={LEN} steps={N} className="mds-way" stops={STOPS} label={t("Путь")} chapter={t("Путь")}>
       <Canvas draw={drawPath} className="mds-canvas-full" />
       <div className="mds-steps mds-way-vine">{stages.map((x, k) => <p key={k} {...step(k)}>{k < LIGHT && vine(x)}</p>)}</div>
       <ol className="mds-steps mds-way-say">{stages.map((x, k) => {
