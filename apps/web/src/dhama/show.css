@@ -72,7 +72,7 @@
 .mds img { color: transparent; } .mds img[data-lost], .mds img[data-broken] { opacity: 0 !important; } .mds [data-shot][hidden] { display: none; }   /* пока снимок в пути, его служебных слов и знака вопроса не видно */
 .mds *, .mds *::before, .mds *::after { box-sizing: border-box; }
 
-.mds :is(.mds-skip, .mds-lineup button, .mds-lineup a):focus-visible { outline: 2px solid rgb(0, 113, 227); outline-offset: 2px; border-radius: 8px; }
+.mds:focus { outline: none; } .mds :is(.mds-lineup button, .mds-lineup a):focus-visible { outline: 2px solid rgb(0, 113, 227); outline-offset: 2px; border-radius: 8px; }
 /* ряд семи частей: как ряд моделей на странице раздела apple.com (мерка 29.12.2026): начинается на линии заголовка, 40 точек между соседями, имя 14/600,
    последний виден наполовину, справа стрелка. Знаки стоят на одной нижней линии, поле у всех одно */
 .mds-face { display: block; pointer-events: none; }
@@ -100,9 +100,7 @@
 .mds-cut { position: fixed; inset: 0; z-index: 55; pointer-events: none; background: rgb(0, 0, 0); opacity: 0; visibility: hidden; transition: opacity 0.5s var(--mds-ease), visibility 0s 0.5s; }
 .mds-cut.on { opacity: 1; visibility: visible; transition: opacity 0.2s var(--mds-ease), visibility 0s; }
 /* мимо длинной сцены */
-.mds-skip { position: fixed; z-index: 50; right: var(--gutter); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); display: grid; place-items: center; width: 44px; height: 44px; border: none; border-radius: 50%; cursor: pointer; color: rgba(245, 245, 247, 0.86); background: rgba(44, 44, 46, 0.72); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 0.4s var(--mds-ease), transform 0.4s var(--mds-ease), visibility 0s 0.4s; }
-.mds-skip.on { opacity: 1; visibility: visible; transform: none; transition: opacity 0.6s 0.5s var(--mds-ease), transform 0.6s 0.5s var(--mds-ease), visibility 0s 0.5s; } .mds-skip:hover { color: rgb(255, 255, 255); background: rgba(72, 72, 74, 0.86); } .mds-skip:active { transform: scale(0.94); }
-@media (prefers-reduced-motion: reduce) { .mds-cut, .mds-cut.on, .mds-skip, .mds-skip.on { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .mds-cut, .mds-cut.on { transition: none; } }
 .mds-hero h1.mds-hero-logo { margin: 0; line-height: 0; text-shadow: none; }
 .mds-hero-logo img { width: clamp(132px, min(32vw, 17.5svh), 184px); height: auto; }
 .mds-hero-logo + .mds-hero-slogan { margin-top: 26px; }
