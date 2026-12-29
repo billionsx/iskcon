@@ -1,0 +1,12 @@
+1 /pdf?lib=ru&kind=book&work=noi 200 application/pdf 747894 3.464895
+Title:           Нектар наставлений. Mahābhāva Dhāma
+Pages:           74
+2 /pdf?lib=en&kind=chapter&work=lob&n=1 200 application/pdf 53711 1.962550
+Title:           Light of the Bhāgavata · Text One. Mahābhāva Dhāma
+Pages:           1
+3 /pdf?lib=ru&kind=book&work=brs 200 application/pdf 2377082 9.051417
+Title:           Нектар преданности. Mahābhāva Dhāma
+Pages:           330
+4 /pdf?lib=en&kind=book&work=tlc 200 application/pdf 2213121 7.260439
+Title:           Teachings of Lord Caitanya. Mahābhāva Dhāma
+Pages:           253
