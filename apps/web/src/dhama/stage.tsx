@@ -118,6 +118,7 @@ function Glass({ shade, className, lead, onFlat }: { shade: Shade; className?: s
 /** Холсты сцен — общие, их два-три на всю страницу. Новый холст в полную плотность Мака — это новая память видеопроцессора: сцена вставала
  *  с заминкой в пятую долю секунды, какой бы ни была (замер на Маке владельца 28.12.2026). Теперь сцена берёт готовый холст, а уходя отдаёт следующей. */
 const spare: HTMLCanvasElement[] = [];
+if (/v2/.test(location.hash)) window.setTimeout(() => { const c = easel(), d = Math.min(2, window.devicePixelRatio || 1); c.width = Math.round(window.innerWidth * d); c.height = Math.round(window.innerHeight * d); const g = c.getContext("2d"); if (g) { g.fillStyle = "#000"; g.fillRect(0, 0, c.width, c.height); } spare.push(c); }, 600);
 const lend = () => { const c = spare.pop() ?? easel(); c.style.cssText = "position:absolute;inset:0;width:100%;height:100%"; return c; };
 const back = (c: HTMLCanvasElement) => { c.remove(); if (spare.length < 3) spare.push(c); else c.width = c.height = 1; };
 function Flat({ draw, className, lead }: { draw: Draw; className?: string; lead: number }) {
