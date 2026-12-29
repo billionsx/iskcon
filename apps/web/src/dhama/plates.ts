@@ -4,7 +4,7 @@
  * под ним, на Маке слева, где у картины тёмное поле.
  */
 import type { Draw } from "./stage";
-import { REELS } from "./tape";
+import { REELS, taped } from "./tape";
 import type { Params, Roll, Shade } from "./shade";
 import groveM from "./worlds/grove-m.webp";
 import groveD from "./worlds/grove-d.webp";
@@ -33,6 +33,12 @@ import navaM from "./worlds/nava-m.webp";
 import navaD from "./worlds/nava-d.webp";
 import candlesM from "./worlds/candles-m.webp";
 import candlesD from "./worlds/candles-d.webp";
+import gauM from "./worlds/gauranga-m.webp";
+import gauD from "./worlds/gauranga-d.webp";
+import stringsM from "./worlds/strings-m.webp";
+import stringsD from "./worlds/strings-d.webp";
+import gauReelM from "./reels/gauranga-m.mp4";
+import gauReelD from "./reels/gauranga-d.mp4";
 import vrajaReel from "./reels/vraja-d.mp4";
 import treeReelM from "./reels/tree-m.mp4";
 import treeReelD from "./reels/tree-d.mp4";
@@ -152,6 +158,18 @@ void main() {
   c = 1. - exp(-c * vec3(1.85, 1.62, 1.30) * B.y); c = pow(max(c, 0.), vec3(.4545)); done(c * smoothstep(0., .09, u.x) * smoothstep(1., .91, u.x) * smoothstep(0., .12, u.y) * smoothstep(1., .84, u.y), q);
 }`;
 
+/* имя ГАУРАНГА из звука (слово владельца «Ставить на сайт», 29.12.2026): золотая и синяя струны раскрываются в имена हरे कृष्ण, ХАРЕ КРИШНА, HARE KRISHNA, сходятся, и одна золотая поёт गौराङ्ग, ГАУРАНГА, GAURANGA.
+   Движение снято заранее и идёт за прокруткой. A — место кадра, B.y — вход, B.z — просят меньше движения: стоит последний кадр (tY), D.x — до какой строки место свободно, D.z — широкий экран */
+const GAURANGA = REELS + `
+uniform vec4 D;
+void main() {
+  vec2 q = at(), u = (q - A.xy) / A.zw; if (u.x < 0. || u.x > 1. || u.y < 0. || u.y > 1.) { o = vec4(0., 0., 0., 1.); return; }
+  vec3 pic = B.z > .5 ? texture(tY, u).rgb : texture(tX, u).rgb, c = mix(pic, reel1(u), F.y);
+  float l = dot(c, vec3(.3, .59, .11)); c *= .93 + .16 * vn(vec2(u.x * 26. - T * 1.7, u.y * 9.)) * smoothstep(.05, .5, l) + .05 * sin(T * 1.6 + u.x * 7.);   // струны дрожат и в покое: звук не замирает
+  float edge = D.z > .5 ? smoothstep(0., .1, u.y) * smoothstep(1., .86, u.y) * smoothstep(0., .1, u.x) : smoothstep(0., .05, u.y) * smoothstep(D.x, D.x - S.y * .13, q.y) * mix(1., smoothstep(0., .09, u.x) * smoothstep(1., .91, u.x), step(1., A.x));
+  c *= edge * mix(.4, 1., B.y); o = vec4(max(c + (h1(gl_FragCoord.xy) - .5) / 255., 0.), 1.);
+}`;
+
 /** Картина закрывает место от верха сцены до первой строки (foot) и остаётся в своих пропорциях; fx, fy — какая её точка стоит в середине. */
 interface Seat { m: [number, number]; d: [number, number]; at: { m: [number, number]; d: [number, number] }; foot: number; size: number; shift: number; low: number; dark: number; field: number; sky?: number; pull?: number; fit?: number; cap?: number }
 const seat = (s: Seat, w: number, h: number, near: number): Pick<Params, "A" | "D"> => {
@@ -174,12 +192,18 @@ PLATES.dawn = make("dawn", DAWN, () => [wide() ? dawnD : dawnM], { m: [900, 1250
 PLATES.one = make("tree", TREE, () => (wide() ? [treeD, fruitD] : [treeM, fruitM]), { m: [1300, 1420], d: [1760, 1100], at: { m: [0.5, 0.55], d: [0.5, 0.5] }, foot: 0.61, size: 1, shift: 0.22, low: 0, dark: 0, field: 0.44, sky: 10, pull: 0.015 }, (p) => [sm((p - 0.3) / 0.7), sm((p + 0.05) / 0.3), 0, 0]);
 PLATES.tree = make("isle", ISLE, () => [wide() ? isleD : isleM], { m: [1300, 1379], d: [2880, 1800], at: { m: [0.5, 0.42], d: [0.98, 0.5] }, foot: 0.61, size: 1, shift: 0, low: 0, dark: 0, field: 0.44, sky: 64, pull: 0.03 }, (p) => [sm((p - 0.16) / 0.7), sm((p + 0.05) / 0.3), 0, 0], () => [wide() ? treeReelD : treeReelM], (_, t) => [0, t * 30, 1, true]);
 PLATES.lotuses = make("lotuses", LOTUSES, () => (wide() ? [vrajaD, navaD, vrajaBud] : [vrajaM, navaM]), { m: [1300, 1650], d: [2880, 1800], at: { m: [0.5, 0.5], d: [0.98, 0.48] }, foot: 0.6, size: 1, shift: 0, low: 0, dark: 0, field: 0.36, sky: 10, pull: 0.012 }, (p) => [sm((p - 0.42) / 0.26), sm((p + 0.06) / 0.2), openAt(p), 0], () => (wide() ? [vrajaReel] : []), (p) => (wide() ? [0, 90 * openAt(p), 1 - sm((p - 0.36) / 0.05)] : null));
+const NAMES = 588, sung = (p: number) => 24 + (NAMES - 25) * cl(p / 0.97);
+PLATES.union = { get key() { return wide() ? "gauranga-d" : "gauranga-m"; }, frag: GAURANGA, scale: 2, dense: true, pics: () => (wide() ? [stringsD, gauD] : [stringsM, gauM]).map(bitmap), reels: () => [wide() ? gauReelD : gauReelM], set: (w, h, p) => {
+  const B = [0, sm((p + 0.06) / 0.1), taped() ? 0 : 1, 0], R: (Roll | null)[] = [[0, sung(p), 1]];
+  if (wide()) { const W = Math.min(Math.max(w, h * 1.811), w * 1.02), H = W / 1.811; return { A: [w - W, (h - H) / 2, W, H], B, D: [h, 0, 1, 0], R }; }
+  const room = h * 0.65, W = Math.min(w, (room - 40) / 0.413), H = W * 1.43, free = room - 0.289 * H; return { A: [(w - W) / 2, free * 0.52 - 0.272 * H, W, H], B, D: [room, 0, 0, 0], R };   // имена во всю ширину, над словами остаётся место, где гаснет их свет
+} };
 PLATES.candles = make("candles", CANDLES, () => [wide() ? candlesD : candlesM], { m: [1300, 1300], d: [1300, 1300], at: { m: [0.5, 0.47], d: [0.5, 0.5] }, foot: 0.6, size: 0.585, shift: 0, low: 0, dark: 0, field: 0.45, sky: 20, pull: 0.05, fit: 1.04 }, (p) => [p * 11.8, sm((p + 0.06) / 0.07), 0, 0]);
 /** Простой холст: та же картина без движения воды. */
 const still = new Map<string, HTMLImageElement>();
 const load = (src: string) => { let i = still.get(src); if (!i) { i = new Image(); i.src = src; i.onload = () => window.dispatchEvent(new Event("mds-flora")); still.set(src, i); } return i; };
 export const flatPlate = (fx: string): Draw => (g, w, h, p) => {
-  const big = wide(), files: Record<string, string[]> = { wait: [big ? groveD : groveM], pillars: [big ? pillarsD : pillarsM], drop: big ? [dropD, nectarD] : [dropM, nectarM], seed: big ? [sproutD, bimbaD] : [sproutM, bimbaM], one: big ? [treeD, fruitD] : [treeM, fruitM], tree: [big ? isleD : isleM], lotuses: big ? [vrajaD, navaD] : [vrajaM, navaM] }; const v = PLATES[fx].set(w, h, p, 0), [x, y, W, V] = v.A; g.clearRect(0, 0, w, h);
+  const big = wide(), files: Record<string, string[]> = { wait: [big ? groveD : groveM], pillars: [big ? pillarsD : pillarsM], drop: big ? [dropD, nectarD] : [dropM, nectarM], seed: big ? [sproutD, bimbaD] : [sproutM, bimbaM], one: big ? [treeD, fruitD] : [treeM, fruitM], tree: [big ? isleD : isleM], lotuses: big ? [vrajaD, navaD] : [vrajaM, navaM], union: [big ? gauD : gauM] }; const v = PLATES[fx].set(w, h, p, 0), [x, y, W, V] = v.A; g.clearRect(0, 0, w, h);
   if (fx === "dawn") { const im = load(big ? dawnD : dawnM), t = v.B![0], a = Math.min(2, Math.floor(t)); if (im.complete && im.naturalWidth) { const iw = im.naturalWidth / 2, ih = im.naturalHeight / 2; [a, a + 1].forEach((n, i) => { g.globalAlpha = i ? t - a : 1; g.drawImage(im, (n % 2) * iw, Math.floor(n / 2) * ih, iw, ih, x, y, W, V); }); } }
   if (fx === "candles") { const im = load(big ? candlesD : candlesM), t = v.B![0]; if (im.complete && im.naturalWidth) { const s = im.naturalWidth / 3; g.globalCompositeOperation = "lighter"; [0, 1, 2, 3, 4, 6].forEach((k, n) => { g.globalAlpha = sm((t - k + 0.16) / 0.46 + (k ? 0 : 1)); g.drawImage(im, (n % 3) * s, Math.floor(n / 3) * s, s, s, x, y, W, V); }); g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; } }
   files[fx]?.forEach((f, i) => { const im = load(f); if (!im.complete || !im.naturalWidth) return; g.globalAlpha = i ? v.B![0] : 1; g.drawImage(im, x, y, W, V); }); g.globalAlpha = 1; const low = v.D![1], fade = g.createLinearGradient(0, low - h * 0.17, 0, low); fade.addColorStop(0, "rgba(0,0,0,0)"); fade.addColorStop(1, "rgb(0,0,0)"); g.fillStyle = fade; g.fillRect(0, low - h * 0.17, w, h);

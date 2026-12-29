@@ -380,20 +380,6 @@ function Prophecy({ s }: { s: Extract<Scene, { t: "prophecy" }> }) {
   );
 }
 
-/** Двое соединяются в Одного: стих идёт по предложениям, а два света сходятся в золотой. */
-function Union({ text, sign }: { text: string; sign: string | null }) {
-  const parts = (text.match(/[^.!?]+(?:[.!?]+[»“”’]*)+/g) ?? [text]).map((x) => x.trim());
-  return (
-    <Pin len={3} steps={parts.length} className="mds-union">
-      <div className="mds-lights" aria-hidden><i /><i /><b /></div>
-      <figure>
-        <blockquote className="mds-lines" style={VERSE}>{parts.map((x, k) => <span key={k} data-step={k} className={k ? undefined : "on"}>{typo(x)} </span>)}</blockquote>
-        {sign && <Sign text={sign} />}
-      </figure>
-    </Pin>
-  );
-}
-
 /** Ролик с рассказом: на телефоне друг под другом, на широком экране рядом. */
 function Clip({ s }: { s: Extract<Scene, { t: "clip" }> }) {
   const [open, setOpen] = useState(false);
@@ -631,7 +617,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     let raf = 0, quick = false; let lastTop = el.scrollTop, lastAt = performance.now(), rest = 0;
     const near = new Set<HTMLElement>(); const parts = new Map<HTMLElement, HTMLElement[]>();
     // --p нужен только тем, кого двигают стили; сцене на холсте он ни к чему, а каждая его запись — пересчёт стилей всего блока
-    const MOVED = ".mds-words, .mds-path, .mds-figure.wide, .mds-way-line, .mds-union, .mds-river, .mds-drift, .mds-two, .mds-now-pic", mine = new Map<HTMLElement, boolean>();
+    const MOVED = ".mds-words, .mds-path, .mds-figure.wide, .mds-way-line, .mds-river, .mds-drift, .mds-two, .mds-now-pic", mine = new Map<HTMLElement, boolean>();
     const moved = (n: HTMLElement) => { let k = mine.get(n); if (k === undefined) mine.set(n, (k = n.matches(MOVED) || !!n.querySelector(MOVED))); return k; };
     const paint = () => {
       raf = 0; const vh = el.clientHeight; const top = el.scrollTop;
@@ -731,7 +717,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
         return m ? <div><p className="mds-head">{say(typo(m[1]))}</p><p className="mds-rest">{say(typo(m[2]))}</p></div> : <p className="mds-head">{say(typo(s.text))}</p>;
       })()}</div></section>); break;
       case "quote":
-        if (s.fx === "union") { out.push(<Union key={i} text={s.text} sign={s.sign} />); break; }
+        if (s.fx === "union") { out.push(<Vision key={i} fx="union" parts={[{ text: s.text, sign: s.sign ?? undefined }]} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break; }
         if (s.fx === "names" && extras.roster) out.push(<section key={`${i}r`} className="mds-scene mds-tight"><River names={extras.roster.flatMap((g) => g.items.map((x) => x.name))} /></section>);
         out.push(<section key={i} className="mds-scene"><figure className={"mds-quote mds-reveal" + (s.own ? " mds-own" : "") + (s.big ? " mds-big" : "")}>
           {iconOf(s.text, extras.icons)}
