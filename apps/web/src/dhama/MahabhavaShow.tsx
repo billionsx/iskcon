@@ -598,6 +598,9 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     // появления
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: el, threshold: 0, rootMargin: "0px 0px 30% 0px" }   /* порог 0: высокая сцена (гости) никогда не наберёт долю видимости */);
     el.querySelectorAll(".mds-reveal").forEach((n) => io.observe(n));
+    /* край экрана над страницей: чёрный, пока виден первый экран, дальше по теме */
+    const top = el.querySelector(".mds-hero"), html = document.documentElement; let over = !!top; const rim = () => { const m = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]'); if (m) m.content = over || html.dataset.theme === "dark" ? "#000000" : "#ffffff"; };
+    const crown = new IntersectionObserver((es) => { over = es[es.length - 1].isIntersecting; rim(); }, { root: el, rootMargin: "0px 0px -96% 0px" }), tint = new MutationObserver(rim); if (top) { crown.observe(top); tint.observe(html, { attributes: true, attributeFilter: ["data-theme"] }); }
     // узлы, появившиеся позже (поворот экрана пересобирает столбцы гостей), иначе остались бы невидимыми
     const late = new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (!(n instanceof Element)) return; if (n.matches(".mds-reveal:not(.in)")) io.observe(n); n.querySelectorAll(".mds-reveal:not(.in)").forEach((x) => io.observe(x)); })));
     late.observe(el, { childList: true, subtree: true });
@@ -676,7 +679,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     const loose = calm() ? () => { /* без движения остановок нет */ } : holdStops(el);
     el.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", onScroll);
     paint(); const unmeter = meter(el);
-    return () => { loose(); unguard(); clearTimeout(drill); undo?.(); el.removeEventListener("scroll", stir); clearTimeout(flora); clearTimeout(glass); clearTimeout(plate); cool(); clearTimeout(paints); wash(); clearTimeout(settle); clearTimeout(again); calmly.disconnect(); kids.forEach(show); window.removeEventListener("resize", turned); clearTimeout(rest); io.disconnect(); late.disconnect(); early.disconnect(); hold?.disconnect(); queue.length = 0; el.querySelectorAll<HTMLImageElement>("img.mds-hold").forEach(free); watch.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); cancelAnimationFrame(run); unmeter?.(); };
+    return () => { loose(); unguard(); clearTimeout(drill); undo?.(); el.removeEventListener("scroll", stir); clearTimeout(flora); clearTimeout(glass); clearTimeout(plate); cool(); clearTimeout(paints); wash(); clearTimeout(settle); clearTimeout(again); calmly.disconnect(); kids.forEach(show); window.removeEventListener("resize", turned); clearTimeout(rest); io.disconnect(); crown.disconnect(); tint.disconnect(); over = false; rim(); late.disconnect(); early.disconnect(); hold?.disconnect(); queue.length = 0; el.querySelectorAll<HTMLImageElement>("img.mds-hold").forEach(free); watch.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); cancelAnimationFrame(run); unmeter?.(); };
   }, [scenes]);
 
   let afterChapter = false; let numsShown = sub || scenes.some((s) => s.t === "nums");
@@ -806,7 +809,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
   return (
     <div ref={root} className="mds" lang={lang === "en" ? "en" : "ru"} aria-busy={lang === "wait" || undefined}>
       <Course root={root} page={lang} onBack={cover ? undefined : onBack} onLang={swap} part={part} parts={near?.parts.map((x) => [x.card.id, x.ch] as const)} />
-      {sub ? <Opening n={part || undefined} title={lang === "wait" ? "" : near?.title ?? extras.plot?.parts[part - 1]?.ch ?? ""} say={lang === "wait" ? "" : near?.say ?? extras.plot?.parts[part - 1]?.say ?? ""} /> : <section className="mds-hero" data-p="hero" data-light="">
+      {sub ? <Opening n={part || undefined} title={lang === "wait" ? "" : near?.title ?? extras.plot?.parts[part - 1]?.ch ?? ""} say={lang === "wait" ? "" : near?.say ?? extras.plot?.parts[part - 1]?.say ?? ""} /> : <section className="mds-hero" data-p="hero">
         <div className="mds-hero-pin">
           {hero && <Hero wide={extras.hero_tall ?? hero} tall={extras.hero_tall ?? HERO_TALL} side={!!extras.hero_tall} />}
           <div className="mds-hero-veil" aria-hidden />

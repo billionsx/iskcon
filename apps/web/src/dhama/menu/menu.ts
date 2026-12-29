@@ -90,7 +90,7 @@ export function globalBar(m: Menu): string {
       + `<div class="gn-panel" role="group" aria-label="${esc(LABELS[k][l])}"><div class="gn-cols"><section style="--g:0"><h3 style="--i:0">${glue(LABELS[k][l])}</h3><ul class="gn-big">${[place(l, x.slug, x.title[l]), ...chapters(l, k)].map((y, n) => `<li style="--i:${n + 1}">${a(y)}</li>`).join("")}</ul></section>`
       + g(1, u("more"), near(l, k)) + g(2, u("feed"), feed(l)) + `</div></div></li>`;
   };
-  return `<header class="gn"><div class="gn-bar">${m.back ? `<button type="button" class="gn-exit" aria-label="${u("back")}">${LEFT}</button>` : ""}<a class="gn-mark" href="${at(l, "")}" data-to="" data-hash="" aria-label="ISKCON ${DHAMA_NAME}: ${u("home")}"><i></i></a><button type="button" class="gn-back" aria-label="${u("back")}">${LEFT}</button>`
+  return `<header class="gn${m.here ? "" : " deep"}"><div class="gn-bar">${m.back ? `<button type="button" class="gn-exit" aria-label="${u("back")}">${LEFT}</button>` : ""}<a class="gn-mark" href="${at(l, "")}" data-to="" data-hash="" aria-label="ISKCON ${DHAMA_NAME}: ${u("home")}"><i></i></a><button type="button" class="gn-back" aria-label="${u("back")}">${LEFT}</button>`
     + `<nav class="gn-nav" aria-label="${u("parts")}"><ul class="gn-list">${DHAMA_PARTS.map(item).join("")}</ul></nav>`
     + `<a class="gn-lang" href="${esc(m.other)}" hreflang="${l ? "en" : "ru"}" lang="${l ? "en" : "ru"}" aria-label="${u("lang")}">${l ? "EN" : "RU"}</a><button type="button" class="gn-burger" aria-expanded="false" data-open="${u("menu")}" data-close="${u("close")}" aria-label="${u("menu")}"><i></i><i></i></button></div><div class="gn-sheet" aria-hidden="true"></div><div class="gn-veil" aria-hidden="true"></div></header>`;
 }

@@ -138,23 +138,12 @@
 .mds.mds.mds .ab-tone.ab-white .mds-proof-grid.many { --mds-card: var(--s-well); }
 .mds.mds.mds .ab-quotes li:only-child { width: 100%; } .mds.mds.mds .ab-quotes li:only-child blockquote { max-width: 30em; } .mds.mds.mds .ab-quotes:has(li:only-child) .ab-row { overflow: visible; }
 
-/* ── 18. Белая тема: первый экран, имя страницы и выход к следующей части стоят на светлом. В чёрной они чёрные, как и были ── */
+/* ── 18. Белая тема: имя страницы и выход к следующей части стоят на светлом. Первый экран главной чёрный в обеих темах
+   (слово владельца 29.12.2026: «Оставляй главный экран только черным, даже в белой версии») ── */
 :root:not([data-theme="dark"]) .mds.mds.mds { background: var(--s-page); }
-:root:not([data-theme="dark"]) .mds.mds.mds :is(.mds-open, .mds-closing) { --ink: var(--s-ink); --ink-2: var(--s-ink-2); --mds-ink: var(--s-ink); --mds-ink-2: var(--s-ink-2); --mds-ink-3: var(--s-ink-2); --mds-gold-a: var(--s-ink-2); } :root:not([data-theme="dark"]) .mds.mds.mds .mds-hero { --ink: var(--s-ink); --ink-2: var(--s-ink-2); --mds-ink: var(--s-ink); --mds-ink-2: var(--s-ink-2); --mds-ink-3: var(--s-ink-2); --mds-gold-a: var(--s-ink-2); }
+:root:not([data-theme="dark"]) .mds.mds.mds :is(.mds-open, .mds-closing) { --ink: var(--s-ink); --ink-2: var(--s-ink-2); --mds-ink: var(--s-ink); --mds-ink-2: var(--s-ink-2); --mds-ink-3: var(--s-ink-2); --mds-gold-a: var(--s-ink-2); }
 :root:not([data-theme="dark"]) .mds.mds.mds :is(.mds-open, .mds-closing) { background: var(--s-page); } :root:not([data-theme="dark"]) .mds.mds.mds .mds-closing :is(.mds-links, li) { border-color: var(--s-line); }
-:root:not([data-theme="dark"]) .mds.mds.mds .mds-hero-logo img { filter: invert(1); }
-:root:not([data-theme="dark"]) .mds.mds.mds .mds-hero-lead { color: var(--s-ink); }
-/* белый первый экран: знак и слова на чистом белом, снимок в полных цветах, с ровным краем, без дымки (29.12.2026) */
-:root:not([data-theme="dark"]) .mds.mds.mds .mds-hero-veil { display: none; } :root:not([data-theme="dark"]) .mds.mds.mds .mds-hero-img { -webkit-mask-image: none; mask-image: none; }
-@media (max-aspect-ratio: 4/5) {
-  :root:not([data-theme="dark"]) .mds.mds.mds .mds-hero { height: auto; min-height: 0; } :root:not([data-theme="dark"]) .mds.mds.mds .mds-hero-pin { position: relative; inset: auto; display: flex; flex-direction: column; }
-  :root:not([data-theme="dark"]) .mds.mds.mds .mds-hero-copy { position: static; order: 1; padding: clamp(20px, 3.4svh, 56px) var(--mds-gutter) clamp(26px, 3.6svh, 56px); } :root:not([data-theme="dark"]) .mds.mds.mds .mds-hero-pin picture { order: 2; }
-  :root:not([data-theme="dark"]) .mds.mds.mds .mds-hero-img { position: static; display: block; width: 100%; height: auto; aspect-ratio: 506 / 485; object-position: 50% 52%; }
-  :root:not([data-theme="dark"]) .mds.mds.mds .mds-hero-logo img { width: clamp(92px, min(26vw, 14svh), 168px); }
-}
-@media (max-aspect-ratio: 4/5) and (max-height: 620px) { :root:not([data-theme="dark"]) .mds.mds.mds .mds-hero-logo img { width: 70px; } :root:not([data-theme="dark"]) .mds.mds.mds .mds-hero-copy { padding-top: 12px; padding-bottom: 16px; } :root:not([data-theme="dark"]) .mds.mds.mds .mds-hero-slogan { margin-top: 8px; } :root:not([data-theme="dark"]) .mds.mds.mds .mds-hero-slogan + .mds-hero-lead { margin-top: 6px; } }
-@media (min-aspect-ratio: 4/5) { :root:not([data-theme="dark"]) .mds.mds.mds .mds-hero { height: calc(100svh - var(--bar)); } :root:not([data-theme="dark"]) .mds.mds.mds .mds-hero-side .mds-hero-img { width: 50vw; object-position: 50% 36%; } }
-:root:not([data-theme="dark"]) .mds.mds.mds .mds-main > .mds-pin:first-child { margin-top: 0; }
+.mds.mds.mds .mds-main > .mds-pin:first-child { margin-top: 0; }   /* сцена продолжает первый экран без чёрной полосы между ними */
 /* последний раздел чёрной темы не сливается с подвалом: оба в белой теме стояли на разных красках */
 :root[data-theme="dark"] .mds.mds.mds .mds-beyond.ab { --s-well: rgb(29, 29, 31); background: var(--s-2); }
 /* листки поверх сцен («Вся парампара», «Все переезды»): в белой теме лист белый, как в iOS */
