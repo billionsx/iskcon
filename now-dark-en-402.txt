@@ -1,0 +1,41 @@
+высота 38832
+hero 48 935
+birth 983 937
+ages 1920 1814
+road 3734 4712
+stage 8446 237
+turn 8683 1748
+god 10431 210
+mahabhava 10641 1520
+speech 12161 582
+puri 12743 1422
+son 14166 1919
+prayer 16085 480
+saint 16565 1158
+guru 17722 264
+name 17986 350
+wife 18336 1055
+dream 19391 290
+light 19681 2584
+found 22265 237
+rupee 22502 745
+temple 23247 865
+godruma 24112 868
+hatta 24980 264
+hand 25244 804
+books 26048 1137
+day 27185 2793
+west 29978 1340
+letters 31318 983
+lands 32301 1428
+will 33729 345
+voice 34074 359
+years 34433 623
+close 35056 1097
+за полем | mahabhava | Mahābhāva
+за полем | speech | “These great souls were / not like comets appearing / in the firmament for / a while and disappearing / as soon as their mission / is done. They are like so / many suns shining all / along to give light and / heat to the succeeding / generation.”
+за полем | speech | “In short Vaishnavism is / the Absolute Love binding / all men together into / the infinite, unconditioned / and absolute God.”
+за полем | speech | “Thought is progressive. / The author’s thought / must have progress in / the reader in the shape of / correction or development.”
+за полем | speech | “The Bhagavat is therefore / a religion of liberty, / unmixed truth and / absolute love.”
+ведёт прокрутка: true
+шрифты: Georgia, "Gentium Book Plus", "Times New Roman", serif · "SF Pro Display", -apple-system, BlinkMacSystemFont, system-
