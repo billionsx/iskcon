@@ -1,0 +1,42 @@
+{
+  "entity_id": "godrumadvipa",
+  "names": [
+    "Godrumadvipa",
+    "Godrumadvīpa",
+    "Годрумадвипа"
+  ],
+  "short": "Годрумадвипа",
+  "full": "Годрумадвипа",
+  "gen": "Годрумадвипы",
+  "strict": [
+    "Годрумадвипа"
+  ],
+  "forms": [
+    "godrumadvip",
+    "годрумадвип"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

@@ -1,0 +1,206 @@
+# Бриф куратора · lavanga-manjari
+
+Материал, который конвейер НЕ внёс в книгу автоматически.
+Он не выброшен (ЗКН-П009) — он ждёт решения человека.
+
+## Пустые упоминания — имя есть, факта нет: 74
+
+ЗКН-П016: факт, который не даёт ни события, ни труда, ни учения, ни славы,
+ни связи, в книгу о личности не входит. Он здесь — реши сам.
+
+- **ЧЧ Ади 11.37** — Двадцать вторым преданным Господа Нитьянанды Прабху был Кала Кришнадас, девятый пастушок. Он был замечательным вайшнавом и не хотел знать никого, кром
+- **ЧЧ Ади 12.88** — Важной ветвью Гададхары Пандита считается Шивананда Чакраварти, тридцать третья ветвь. Он постоянно, с непоколебимой верой жил во Вриндаване. | В «Гау
+- **ПЛ 2.45.85** — Лаванга-Латика-деви даси: Когда я впервые приехала в Лос-Анджелес, Шримати сказала мне, что, по словам Шрилы Прабхупады, сидеть целыми днями в храме —
+- **ПЛ 2.45.255** — Лаванга-латика-деви даси: Я слушала лекции Шрилы Прабхупады и знала, что он всегда ссылается на эти книги — «Шримад-Бхагаватам» — и всегда призывает н
+- **РКГД 18.3** — Вринда сияет, как расплавленное золото, она в синей одежде, украшена жемчугом и цветами. Её родители - Чандрабхану и Пхуллара-деви, муж - Махипала, се
+- **БР 1.155** — According to Hari Bhakti Vilasa (1:2) "Gopala Bhatta, the disciple of Srila Prabodhananda and a favorite devotee of Lord Sri Gaura Sundara, is compili
+- **БР 1.199** — An internal revelation helped Gopala identify Sanatana Gosvami at once.197 | 
+- **БР 1.200** — Sri Sanatana Gosvami described the book Sri Hari Bhakti Vilasa to Gopala.198 | 
+- **БР 1.209** — According to Prachinairapuktama: I pay my tribute to Sri Gopala Bhatta who became satisfied by the love and friendship of Sanatana and Rupa Gosvami an
+- **БР 1.321** — In the book Hari Bhakti Vilasa, Gosvami Sanatana mentioned Lokanatha's name while starting Mangala charana.320 | 
+- **БР 1.522** — Prabhu sent Rupa Sanatana west where they could circulate many devotional scriptures.525 | 
+- **БР 1.527** — Who can describe the devotional qualities of Sri Jiva Gosvami, the favorite of Sri Sanatana Gosvami.530 | 
+- **БР 1.528** — Sri Sanatana Gosvami | 
+- **БР 1.606** — The happiness of Sanatana and Rupa was unbounded and they went privately to Prabhu and fell at his feet.622 | 
+- **БР 1.613** — He taught patience during his stay in the house of Haridasa and he taught humility through Rupa and Sanatana.631 | 
+- **БР 1.635** — Sanatana then went to Kashi and there he met Prabhu.  Sri Caitanya Caritamrta has mentioned all these incidents.655 | 
+- **БР 1.636** — Prabhu loved Sanatana so much that he personally cleaned Santana's body which had become dirty due to neglect.656 | 
+- **БР 1.637** — In his book Kavi Karnapura wrote about the special favor Prabhu showed to Sanatana.657 | 
+- **БР 1.638** — Kavi Karnapura mentioned not only Prabhu's kindness towards Sanatana but also the sincere endeavor of Sanatana which won him the favor of Prabhu.658-6
+- **БР 1.639** — Prabhu's devotees in Kashi were very happy to see the kindness of Prabhu toward Sanatana.661 | 
+- **БР 1.640** — On the order of Prabhu, Sanatana went to Vraja.  Meanwhile Sri Rupa left Vraja so he missed meeting Sanatana there.662 | 
+- **БР 1.641** — In Nilacala, Prabhu became anxious to meet Rupa and Sanatana again.663 | 
+- **БР 1.653** — From Vrndavana Sri Gosvami Sanatana started for Niladri through Jhari Khanda.675 | 
+- **БР 1.659** — He gave up his attractions for wealth and took initiation from Sanatana Gosvami.681 | 
+- **БР 1.660** — Still at present, his descendants in Kharagrama do not know anything but the grace of Prabhu Sanatana.  682 | 
+- **БР 1.731** — Being ordered by Mahaprabhu, Rupa and Sanatana wrote many books which became very popular in the world.790 | 
+- **БР 1.738** — The books of Sanatana Prabhu | 
+- **БР 1.745** — The four books of Sri Sanatana Gosvami were the two volumes of Bhagavatamrta along with the notes, Haribhakti Vilasa along with its notes (named Dikpr
+- **БР 2.190** — Description of Rupa and Sanatana Gosvami | 
+- **БР 2.192** — Caitanyadasa told his son that when he had first seen Rupa and Sanatana he could not recognize them.  Now that he knew then he could describe their li
+- **БР 2.201** — From Nilacala Prabhu went to Vrndavana and stopped on his way in the village of Ramkeli where he met Rupa and Sanatana.  After blessing them Prabhu de
+- **БР 2.202** — In Ramkeli Rupa and Sanatana heard that Prabhu had gone to Vrndavana.  We do not know what motivated them but at that time they renounced everything r
+- **БР 2.203** — Prabhu was happy to see Rupa and blessed him in various ways.  From Ramkeli Gosvami Sanatana clandestinely went to Vraja but met Prabhu in Kashi.  Sri
+- **БР 2.224** — a rich man from Multana named Krsnadasa Kapura was an influential Kapura Kshatriya.  He left his boat and fell at the feet of Sanatana Gosvami with te
+- **БР 3.4** — All glories to Jagadisha, Gauridasa, Dhananjaya, Sanatana, Rupa, Jiva, Gopala, Bhujarva, Lokenatha and Raghunatha Bhatta. 7-8 | 
+- **БР 4.209** — With the memory of the lotus feet of Rupa and Sanatana Gosvami fixed in hid heart, he entered the city of mathura.189 | 
+- **БР 4.220** — "A few days ago Sri Sanatana Gosvami also left this world.197 | 
+- **БР 4.225** — Crying bitterly they related the story of the disappearance of Rupa and Sanatana Gosvami.202 | 
+- **БР 4.228** — Again he cried out, "my dear Lord Rupa Gosvami.  My dear Lord Sanatana Gosvami why have you been so unkind to an unfortunate soul like myself?205 | 
+- **БР 4.238** — "My dear Sanatana my dear Rupa Raghunatha Bhatta, Sri Kasiswar Pandita you were the ocean of devotional qualities," he shouted. | 
+- **БР 4.246** — Rupa Sanatana and other Gosvamis appear in Srinivasa's dream | 
+- **БР 4.247** — Rupa Gosvami, Sanatana Gosvami and other merciful Gosvamis appeared before Srinivasa in a dream.221 | 
+- **БР 4.252** — Again seeing Srinivasa's face, Sanatana Gosvami spoke to him in ecstatic love.226 | 
+- **БР 4.256** — Sanatana also directed Srinivasa to take the books of the Gosvamis to Gauda in order to propagate the Gosvami philosophy. | 
+- **БР 4.260** — That same night Rupa Gosvami and Sanatana Gosvami appeared in a dream of Jiva Gosvami's to give some instruction.233 | 
+- **БР 4.358** — Sanatana Gosvami Bhugarbha Gosvami and other Gosvamis were very satisfied to see the system by which Gopala Bhatta served Radha Raman.323 | 
+- **БР 4.410** — Visit to the tomb of Sanatana Gosvami | 
+- **БР 4.411** — Srinivasa and many other devotees went to see the samadhi of Sri Sanatana Gosvami.370 | 
+- **БР 4.473** — Srinivasa and Narottama lived so intimately with Sri Jiva that it seemed they had become the two hands of Sri Jiva.  With the memory of Sri Rupa and S
+- **БР 5.145** — Raghunatha Dasa Gosvami had no desire for a house an dspent both day and night under a tree.  One day Sanatana Gosvami went to visit Gopala Bhatta's h
+- **БР 5.213** — In the course of his travels Sanatana Gosvami came to that village.  The villagers came forward to welcome him and ask about his well being.  They inf
+- **БР 5.257** — Then Raghava took his two followers to the holy place where Gosvami Sanatana had once stayed.  The residents of Mahavana felt very fortunate to have S
+- **БР 6.258** — "O Prabhu Sanatana, you are the friend of all unfortunat men," cried Srinivasa as he rolled on the ground.270 | 
+- **БР 6.259** — Srinivasa was deep;y attached to the pure character of Sanatana Gosvami although that character remained a mystery to others.  Sri Caitanya himself sp
+- **БР 6.262** — Mahaprabhu often told his followers that Sanatana Gosvami was his favorite devotee.275 | 
+- **БР 6.264** — In his book Sri Vilapa Kusumanjali Sri Dasa Gosvami has said that Sanatana is an ocean of mercy and a compassionate friend of the down trodden masses.
+- **БР 6.265** — Sri Rupa Gosvami belongs to the branch of Sanatana Gosvami and others in that branch are Rajendra Gosvami, Krsna Khaya Crahmacari, Krsna Misra Gosvami
+- **БР 6.266** — Srinivasa Acarya was an admirer of the qualities of Sanatana as he sat beside Sanatana's tomb he could not stop the tears from his eyes.280 | 
+- **БР 6.333** — Remembering hte characteristics of Sri Rupa and Sanatana Haridasa would cry, and seeing his condition people were moved with pity. | 
+- **БР 6.631** — "O Prabhu Sanatana, you are the friend of all unfortunat men," cried Srinivasa as he rolled on the ground.270 | 
+
+## Кандидаты (голое имя — нужен взгляд куратора): 452
+
+- **ЧЧ Ади 8.60** · `k1-books-app` — Ананта Ачарья был вместилищем всех добродетелей. Никому не под силу постичь его величие. А Пандит Харидас был его возлюбленным учеником. | Шрила Бхактисиддханта Сарасвати
+- **ЧЧ Ади 10.91** · `k1-books-app` — Шрила Рагхунатха дас Госвами, сорок шестая ветвь того древа, был одним из самых дорогих слуг Господа Чайтаньи Махапрабху. Он оставил всю свою материальную собственность, 
+- **ЧЧ Ади 10.105** · `k1-books-app` — Шри Гопала Бхатта Госвами, сорок седьмая ветвь, был одной из тех ветвей, что расположены на самом верху того древа. Он постоянно беседовал с Рупой Госвами и Санатаной Гос
+- **ЧЧ Ади 10.158** · `k1-books-app` — Когда он жил со Шрилой Рупой Госвами, его обязанностью было читать ему вслух «Шримад-Бхагаватам». В результате этого он обрел чистую любовь к Кришне, которая лишила его р
+- **ЧЧ Ади 12.58** · `k1-books-app` — Бхагавата Ачарья, Вишнудас Ачарья, Чакрапани Ачарья и Ананта Ачарья были, соответственно, шестой, седьмой, восьмой и девятой ветвями Адвайты Ачарьи. | В своей «Анубхашье»
+- **ЧЧ Ади 12.84** · `k1-books-app` — Пятнадцатой ветвью был Шринатха Чакраварти, шестнадцатой — Уддхава, семнадцатой — Джитамитра, а восемнадцатой — Джаганнатха дас. | В своей «Анубхашье» Шрила Бхактисиддхан
+- **ЧЧ Ади 16.54** · `k1-books-app` — “My dear sir, in this verse there are five faults and five literary ornaments. I shall state them one after another. Kindly hear Me and then give your judgment. | In the 
+- **ЧЧ Ади 16.102** · `k1-books-app` — “Such mistakes should be considered negligible. One should see only how such poets have displayed their poetic power. | In Śrīmad-Bhāgavatam (1.5.11) it is said:tad-vāg-v
+- **ЧЧ Ади 17.169** · `k1-books-app` — “My dear Nimāi Paṇḍita, what You have said is all true. Our scriptures have developed only recently, and they are certainly not logical and philosophical. | The śāstras o
+- **НН 8** · `k1-books-app` — Все наставления сводятся к следующему: необходимо все время — двадцать четыре часа в сутки — сосредоточенно повторять божественное имя Господа и воспевать Его трансценден
+- **НН 11** · `k1-books-app` — Из многих излюбленных объектов наслаждения и из всех привлекательных девушек Враджабхуми, конечно же, наиболее дорога Кришне и наиболее любима Им Шримати Радхарани. По сл
+- **ПЛ 2.45.171** · `k1-books-app` — Лаванга-Латика: Целый день я стояла на верхней площадке лестницы, а мимо шли тысячи и тысячи людей. Мы распространяли сотни и сотни книг. Проповедуя, мы цитировали строки
+- **Брахма-самхита 5.37** · `k1-books-app` — Он вечно пребывает в Своей священной обители Голоке со Своей нематериальной второй природой, собственным «Я» Его энергии блаженства, живым воплощением возвышенных шестиде
+- **РКГД 11.7** · `k1-books-app` — Лучшие среди манджари - Ананга, Рупа, Рати, Лаванга, Рага, Раса, Виласа, Према, Мани, Суварна, Кама, Ратна, Кастури, Гандха, Нетра, Шрипадма, Лила и Хема. Према-манджари 
+- **РКГД 14.14** · `k1-books-app` — Близкие друзья - это Шридама, Судама, Дама, Васудама, Кинкини, Бхадрасена, Амшу, Стокакришна, Виласи, Пундарика, Витанкакша, Калавинка и Прияскара. Они - ровесники Кришны
+- **БР 1.29** · `k1-books-app` — All glories to Lokanatha, Sri Bhugarbha, Sanatana and Rupa.28 | 
+- **БР 1.67** · `k1-books-app` — Long live the devotees of Mahaprabhu.  Now please listen to my narration.  65 | 
+- **БР 1.125** · `k1-books-app` — He ordered him to go to Vrndavana as soon as possible for there he would meet two valuable jewels namely Rupa and Sanatana.121 | 
+- **БР 1.142** · `k1-books-app` — The great ascetic Sri Krsna Caitanya gratified the Kali Yuga with help of his devotees.138 | 
+- **БР 1.144** · `k1-books-app` — But in South India Sri Venkata Bhatta and his two brothers grew morose because of the separation from Sri Caitanya.140 | 
+- **БР 1.146** · `k1-books-app` — He reflected on that moment of separation when Mahaprabhu had assured him that his desires would soon be fulfilled.142 | 
+- **БР 1.168** · `k1-books-app` — After sometime Gopala met Rupa and Sanatana in Vrndavana.165 | 
+- **БР 1.182** · `k1-books-app` — He told the devotees that he wanted to send some letters to Vrndavana, but as He spoke, a letter arrived from Rupa and Sanatana in Vraja giving news of Gopala Bhatta's ar
+- **БР 1.188** · `k1-books-app` — "Rupa and Sanatana are very dear to Me and they sent Me a letter as soon as Gopala arrived there."186 | 
+- **БР 1.190** · `k1-books-app` — The Lord praised Rupa and Sanatana and then sent them His reply. | 
+- **БР 1.198** · `k1-books-app` — Sri Rupa and Sri Sanatana lovingly accepted Sri Gopala as their brother.196 | 
+- **БР 1.205** · `k1-books-app` — He liked to spend his days with Rupa Sanatana discussing the loving pastimes of Sri Krsna Caitanya.204 | 
+- **БР 1.206** · `k1-books-app` — Sri Gopala's heart swelled with love for Sanatana while a deep friendship grew between him and Sri Rupa.205 | 
+- **БР 1.241** · `k1-books-app` — No one was capable of defeating Damodara in debates for he was not only a poet but a great rationalist.241 | 
+- **БР 1.249** · `k1-books-app` — In a village named Kumara Nagara on the bank of the river Nagirathi, many Vaisnavas lived peacefully.249 | 
+- **БР 1.316** · `k1-books-app` — After a long time he met Rupa Sanatana in Vrndavana and  they became very happy in each other's association.315 | 
+- **БР 1.341** · `k1-books-app` — He lived there very happily for a long time butthen the fire of separation began t burn in his heart.342 | 
+- **БР 1.342** · `k1-books-app` — The disappearance of Sanatana, Rupa and other devotees created a great vaccum in the Vrndavana Vaisnava community.343 | 
+- **БР 1.343** · `k1-books-app` — Throughout the day he lamented the absence of Rupa and Sanatana and grew disinterested in his own life.344 | 
+- **БР 1.361** · `k1-books-app` — Great celebrations were held for him when he ate his first rice (annaprasan) and later when he shaved his head leaving only sikha and the entire village enjoyed the cerem
+- **БР 1.391** · `k1-books-app` — Calling out the names of Nityananda, Advaita and Caitanya, Krsnadasa cried in bitter separation.390 | 
+- **БР 1.440** · `k1-books-app` — He always engages himself in the service of Sri Radha Madhava and in explaining the book Sri Bhagavat of Rupa and Sanatana.441 | 
+- **БР 1.460** · `k1-books-app` — "All glories to him whose brother Bhargat has sincerely worshipped his sandals by shading them with an umbrella and fanning them with a chamara.  He is the God whom Siva,
+- **БР 1.473** · `k1-books-app` — In the drama Sri Sangita Madhava the same narration about the life of Santosha Dutta has been quoted.472 | 
+- **БР 1.529** · `k1-books-app` — Sri Sanatana was a wonderful personality who had great love for the Srimad Bhagavata.531 | 
+- **БР 1.532** · `k1-books-app` — Sanatana became so excited to get the Srimad Bhagavatam that he sank ecstatically into the deep ocean of nectarine love.534 | 
+- **БР 1.535** · `k1-books-app` — The book Sri Laghu Tosani also gives information regarding the life of Sri Sanatana.537-538 | 
+- **БР 1.536** · `k1-books-app` — Though Sri Jiva had elaborated on the former book of Sri Sanatana, yet he wanted to say more about Sanatana and for this reason he wrote Sri Laghu Tosani.539 | 
+- **БР 1.537** · `k1-books-app` — The particulars about the former seven generations of Sri Jiva. | 
+- **БР 1.538** · `k1-books-app` — I shall introduce seven generations of Sri Jiva Gosvami's family. | 
+- **БР 1.545** · `k1-books-app` — After their marriage their father died, leaving the administration of the state in their hands. 548 | 
+- **БР 1.546** · `k1-books-app` — But the younger brother Harihara soon snatched the administration power from the hands of his elder brother.549 | 
+- **БР 1.558** · `k1-books-app` — Sri Mukunda deva's son, Sri Kumara, was the light of the brahmana family and a highly virtuous man.561 | 
+- **БР 1.564** · `k1-books-app` — Among Kumardeva's many sons were Sanatana, Rupa and Vallabha the life of the Vaisnava community.567-568 | 
+- **БР 1.566** · `k1-books-app` — The biographies of Rupa, Sanatana and Vallabha | 
+- **БР 1.567** · `k1-books-app` — Sanatana, Rupa and Vallabha were great devotees.  Sanatana was the elder brother and Rupa the middle.578 | 
+- **БР 1.570** · `k1-books-app` — The king heard from his experts that Sanatana and Rupa might be very suitable persons for posts as minsisters.581 | 
+- **БР 1.571** · `k1-books-app` — At that time the king of gauda was a powerful non Hindu.  He appointed Sanatana and Rupa to two responsible posts in his kingdom.582 | 
+- **БР 1.575** · `k1-books-app` — Many scholars from different countries used to visit the court of Rupa and Sanatana.586 | 
+- **БР 1.576** · `k1-books-app` — There were also singers, instrumentalists, dancers and poets who remained at the service of Rupa and Sanatana in their court.587 | 
+- **БР 1.582** · `k1-books-app` — Rupa and Sanatana arranged houses near the Ganges for the brahmins of their own country.593 | 
+- **БР 1.584** · `k1-books-app` — The brahmins of the Ramkeli village assisted Rupa and Sanatana in many importany duties.595 | 
+- **БР 1.585** · `k1-books-app` — Rupa and Sanatana used to serve the Vaisnavas very sincerely and humbly.596 | 
+- **БР 1.587** · `k1-books-app` — Vidyavachaspati was the religious guide of Sri Sanatana and from time to time he stayed at Ramkeli. 598 | 
+- **БР 1.588** · `k1-books-app` — Sri Sanatana studied many scriptures under him and his respect for Vidyavacaspati knew no bounds.599 | 
+- **БР 1.590** · `k1-books-app` — Who has the capacity to describe the remarkable activities of Rupa and Sanatana?603 | 
+- **БР 1.602** · `k1-books-app` — Only Sri Krsna Caitanya was able to understand the change that transpired in the minds of Sanatana and Rupa.619 | 
+- **БР 1.604** · `k1-books-app` — Out of divine love for his devotees Gaura candra went to Ramkeli to meet Sanatana and Rupa.620 | 
+- **БР 1.609** · `k1-books-app` — Although Rupa and Sanatana belionged to a respectable family and possessed enormous powers, they exhibited such humility in considering themselves inferior to Yavanas tha
+- **БР 1.615** · `k1-books-app` — The character of Rupa Sanatana was beyond the comprehension of ignorant people and invariably someone argued against their behavior.633 | 
+- **БР 1.618** · `k1-books-app` — The happiness of Rupa, Sanatana and Vallabha knew no bounds.636 | 
+- **БР 1.622** · `k1-books-app` — Sanatana and Rupa were pleased with their nephew Sri Jiva and treated him affectionately.640 | 
+- **БР 1.625** · `k1-books-app` — People were enchanted to see Sri Jiva who was a beautiful and qualified as Rupa, Sanatana and Sri Vallabha.644 | 
+- **БР 1.627** · `k1-books-app` — Sanatana and Rupa decided to resign from their minesterial posts. | 
+- **БР 1.633** · `k1-books-app` — The discussion of Bhagavata by Sanatana | 
+- **БР 1.634** · `k1-books-app` — Sanatana gave up royal service and began to study and discuss the scriptures in his house.  In the midst of the Bhattacarya brahmins in his house, he especially enjoyed d
+- **БР 1.652** · `k1-books-app` — Sanatana's visit to Niladri from Vrndavana | 
+- **БР 1.655** · `k1-books-app` — He affectionately introduced Sanatana to his other associates and kept him for a few days in Nilacala.  Then he ordered him to return to Vrndavana.677 | 
+- **БР 1.656** · `k1-books-app` — At Vrndavana, Sanatana met Rupa and together they scrutinised and enlarged the book Caitanya Caritamrta.678 | 
+- **БР 1.658** · `k1-books-app` — Sanatana's priest was a brahmana who was very well liked when he came to Vrndavana.680 | 
+- **БР 1.661** · `k1-books-app` — Out of love of Krsna Rupa and Sanatana discovered many hidden holy places in Mathura mandala.683 | 
+- **БР 1.665** · `k1-books-app` — From the day of Rupa Sanatana going t Vrndavana a peculiar feeling began to grow in the mind of Sri Jiva who decided to give up all pleasures regarding ornaments, beautif
+- **БР 1.667** · `k1-books-app` — Observing Sri Jiva in his perturbed state of mind, someone commented, "O my dear friend, from the sons of Kumeradeva three became great vaisnavas and scholars of scriptur
+- **БР 1.705** · `k1-books-app` — When he entered Navadvipa, everyone acknowledged him as he was the nephew of Rupa Sanatana.752 | 
+- **БР 1.717** · `k1-books-app` — At the time of his departure Sri Jiva bowed at the feet of Nityananda in the sadness of their intimate separation.770 | 
+- **БР 1.724** · `k1-books-app` — From Kashi, Sri Jiva went to Vrndavana and got the mercy of Rupa and Sanatana.780 | 
+- **БР 1.725** · `k1-books-app` — There can be no end to the descriptions of the qualities of Sanatana, Rupa and Vallabha.781 | 
+- **БР 1.727** · `k1-books-app` — Raghunatha Dasa took leave from his father and went to Vrndavana where he met Sanatana and Rupa.782-783 | 
+- **БР 1.729** · `k1-books-app` — The characters of Rupa and Sanatana | 
+- **БР 1.730** · `k1-books-app` — Sanatana and Rupa began to live in Vrndavana.  Their state of mind only Lord Krsna could realize and out of kindness and love He appeared before them in the form of Bala-
+- **БР 1.732** · `k1-books-app` — Sri Rupa wrote the books Sri Hamsaduta and others and Sanatana wrote Sri Bagavatamrta, and others.  He wrote Sri Vaisnava Tosani and ordered Sri Jiva to edit the book. Be
+- **БР 1.733** · `k1-books-app` — In the book written by Sri Rupa, the narrative of Krsna in the form of Gopala has been given.795 | 
+- **БР 1.739** · `k1-books-app` — Sanatana wrote the books namely Sri Bhagavatamrta, Dika Pradarshini Tika on Hari Bhakti Vilasa, Lila Stava and Dasama Tippani on Vaisnava Toshini which Sri Jiva had been 
+- **БР 1.740** · `k1-books-app` — In the condensed form of the book Sri Jiva had tried to make it more clear by adding some new explainations and rejecting some of the views of Sanatana for which he asked
+- **БР 1.744** · `k1-books-app` — The four books of Sri Sanatana | 
+- **БР 1.756** · `k1-books-app` — The books written by Sri Jiva Gosvami were namely the Vyakarama named Sri Harinama mrta, its notes Sutra Malika and its metallurgical analysis, Krsnacarana dipika, Gopala
+- **БР 2.10** · `k1-books-app` — All glories to Rupa-Sanatana and Sri Gopala Bhatta.10 | 
+- **БР 2.21** · `k1-books-app` — The narrative of Sri Caitanya Dasa | 
+- **БР 2.24** · `k1-books-app` — Sri Gaura Sundara accepts sannyasa from Kesava Bharati | 
+- **БР 2.26** · `k1-books-app` — After conveying his hidden desire to his associates, He left for Kantakanagara where Sri Bharati lived.24 | 
+- **БР 2.32** · `k1-books-app` — He stayed at the residence of Sri Bharati and insisted that there was no reason for delay.30 | 
+- **БР 2.33** · `k1-books-app` — Sri Bharati was choked with emotion and could not speak.  On the order of Prabhu a barber came and floated in his own tears while he placed his hands on the head of Prabh
+- **БР 2.69** · `k1-books-app` — Suddenly the color of his body changed to a bright glittering gold.  He wore a cloud colored dress with a red border.  But his other decorations and his posture were just
+- **БР 2.179** · `k1-books-app` — I planned that after returning from Jajigrama I would go to Navadvipa to see Sri Gauracandra.  With this plan in mind I finished my work in Jajigrama quickly and went hap
+- **БР 2.182** · `k1-books-app` — When someone asked another person why Prabhu had come there the reply was that Prabhu would accept sannyasa from Kesava Bharati and would renounce his beautiful curly hai
+
+## Омонимы (нарицательное, в книгу не идут): 69
+
+- ЧЧ Ади 10.85 · `k1-books-app`
+- ЧЧ Ади 11.21 · `k1-books-app`
+- ЧЧ Ади 12.81 · `k1-books-app`
+- ЧЧ Ади 12.82 · `k1-books-app`
+- ЧЧ Ади 12.86 · `k1-books-app`
+- ЧЧ Мадхья 15.9 · `k1-books-app`
+- ПЛ 2.40.50 · `k1-books-app`
+- РКГД 9.40 · `k1-books-app`
+- РКГД 11.3 · `k1-books-app`
+- РКГД 11.4 · `k1-books-app`
+- РКГД 13.6 · `k1-books-app`
+- РКГД 13.8 · `k1-books-app`
+- РКГД 15.1 · `k1-books-app`
+- ЧМ Мадхья 3.22 · `k1-books-app`
+- ЧМ Мадхья 5.13 · `k1-books-app`
+- НДМ 4.199 · `k1-books-app`
+- НДМ 4.203 · `k1-books-app`
+- БР 1.534 · `k1-books-app`
+- БР 4.376 · `k1-books-app`
+- ЧБ Ади 2.81 · `k1-books-app`
+- ЧБ Мадхья 1.186 · `k1-books-app`
+- ЧБ Мадхья 6.107 · `k1-books-app`
+- ЧБ Мадхья 9.49 · `k1-books-app`
+- ЧБ Мадхья 9.64 · `k1-books-app`
+- ЧБ Антья 2.10 · `k1-books-app`
+- ЧБ Антья 4.286 · `k1-books-app`
+- ЧБ Антья 9.43 · `k1-books-app`
+- Bhakti-Ratnakara.excerpts.EN.txt, offset 8247 · `k2-archive`
+- KaviKarnapura_Chaitanya-Charita-Maha-Kavya.EN.txt, offset 110822 · `k2-archive`
+- KaviKarnapura_Chaitanya-Charita-Maha-Kavya.EN.txt, offset 170384 · `k2-archive`

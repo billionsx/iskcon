@@ -1,0 +1,41 @@
+{
+  "entity_id": "kalki",
+  "names": [
+    "Kalki",
+    "Калки"
+  ],
+  "short": "Калки",
+  "full": "Калки",
+  "gen": "Калки",
+  "strict": [
+    "Калки"
+  ],
+  "forms": [
+    "kalk",
+    "калк"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

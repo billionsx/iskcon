@@ -1,0 +1,42 @@
+{
+  "entity_id": "durvasa",
+  "names": [
+    "Durvasa",
+    "Durvāsā",
+    "Дурваса"
+  ],
+  "short": "Дурваса",
+  "full": "Дурваса",
+  "gen": "Дурвасы",
+  "strict": [
+    "Дурваса"
+  ],
+  "forms": [
+    "durvas",
+    "дурвас"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

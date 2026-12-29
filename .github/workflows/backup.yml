@@ -1,0 +1,232 @@
+name: backup (D1 + репозиторий → Internet Archive)
+
+# ОФФСАЙТ-БЭКАП. Смысл: пережить компрометацию GitHub И Cloudflare сразу.
+# Поэтому склад — Internet Archive: третий провайдер, отдельные ключи, своя
+# история версий. Внутри CF (Time Travel, R2) бэкап от злоумышленника с
+# доступом к CF не спасает — это копия для быстрого отката, а не защита.
+#
+# Кладём два артефакта, каждого достаточно для восстановления своей половины:
+#   d1-<дата>.sql.gz  — полный дамп базы (схема + данные), export API D1
+#   repo-<дата>.bundle.gz — git bundle: ВСЯ история и все ветки одним файлом
+# Плюс manifest.json с sha256 — он коммитится в main, чтобы подмена файла на
+# складе была видна (у злоумышленника нет способа переписать историю коммитов
+# незаметно, если включена защита ветки).
+
+on:
+  schedule:
+    - cron: "17 2 * * *"     # ежедневно 02:17 UTC
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Только собрать, не выгружать"
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+
+      - name: Зависимости
+        run: pip install "internetarchive>=3.5" >/dev/null
+
+      - name: Дамп D1 (потабличный)
+        env:
+          CF: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set +e
+          # ВАЖНО: штатный `d1 export` на этой базе НЕВОЗМОЖЕН — Cloudflare
+          # отказывает: «cannot export databases with Virtual Tables (fts5)».
+          # У нас шесть таблиц verse_fts*. Поэтому дампим потаблично через
+          # query API, а FTS пропускаем: это производный индекс, он строится
+          # заново из verses/verse_texts после восстановления.
+          python3 - <<'PY' 2>&1 | tee d1-dump.log
+          import gzip, json, os, time, urllib.error, urllib.request
+
+          CF   = os.environ["CF"]
+          ACCT = "d5cbe19470dc38599873eabfe148e6d1"
+          DB   = "6226aded-dd03-4e74-977f-9cd0b509e73d"
+          URL  = f"https://api.cloudflare.com/client/v4/accounts/{ACCT}/d1/database/{DB}/query"
+          H    = {"Authorization": f"Bearer {CF}", "Content-Type": "application/json"}
+          PAGE = 800
+
+          def q(sql, tries=4):
+              for a in range(tries):
+                  try:
+                      rq = urllib.request.Request(URL, data=json.dumps({"sql": sql}).encode(), headers=H)
+                      with urllib.request.urlopen(rq, timeout=120) as r:
+                          return json.loads(r.read().decode())["result"][0]["results"]
+                  except urllib.error.HTTPError as e:
+                      body = e.read().decode()[:300]
+                      print(f"  ! HTTP {e.code} {body}", flush=True)
+                      if a == tries - 1: raise
+                      time.sleep(3 * (a + 1))
+                  except Exception as e:
+                      print(f"  ! {type(e).__name__}: {e}", flush=True)
+                      if a == tries - 1: raise
+                      time.sleep(3 * (a + 1))
+
+          rows = q("SELECT name, sql FROM sqlite_master WHERE type='table' "
+                   "AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' ORDER BY name")
+          # Производные индексы не дампим: они строятся заново из исходных
+          # таблиц. verse_fts* — поверх verses/verse_texts, katha_fts* — поверх
+          # katha_tracks (tools/d1-katha-fts.sql). Их теневые таблицы весят
+          # 40 тысяч строк и в дампе бесполезны: восстановленная копия всё равно
+          # пересобирает индекс, а не принимает чужой.
+          skip = lambda n: n.startswith("verse_fts") or n.startswith("katha_fts")
+          tabs = [(r["name"], r.get("sql")) for r in rows]
+          print(f"таблиц всего: {len(tabs)}; пропускаем FTS: {[n for n,_ in tabs if skip(n)]}", flush=True)
+
+          def lit(v):
+              if v is None: return "NULL"
+              if isinstance(v, bool): return "1" if v else "0"
+              if isinstance(v, (int, float)): return repr(v)
+              return "'" + str(v).replace("'", "''") + "'"
+
+          counts, t0 = {}, time.time()
+          with gzip.open("d1.sql.gz", "wt", encoding="utf-8") as w:
+              w.write("PRAGMA foreign_keys=OFF;\nBEGIN TRANSACTION;\n")
+              for name, ddl in tabs:
+                  if skip(name):
+                      counts[name] = "skipped:fts"; continue
+                  if ddl: w.write(ddl.rstrip(";") + ";\n")
+                  # ЛИСТАЕМ ПО КЛЮЧУ, А НЕ ЧЕРЕЗ OFFSET.
+                  #
+                  # `LIMIT 800 OFFSET 300000` не «перепрыгивает» — SQLite честно
+                  # просматривает и выбрасывает все 300 000 строк перед нужной
+                  # страницей. Стоимость обхода таблицы получается квадратичной:
+                  # N²/(2·PAGE). На verse_tokens (312 тыс. строк) это 61 млн
+                  # прочитанных строк за один дамп, на tilda_assets — ещё 31 млн.
+                  # Всего дамп стоил 96,5 млн строк в сутки ради 600 тысяч строк
+                  # данных — замер 2026-08-25, docs/d1-quota/.
+                  #
+                  # Обход по rowid читает ровно свою страницу: суммарно N строк
+                  # вместо N²/1600. На verse_tokens — 312 тысяч вместо 61 млн.
+                  #
+                  # Таблицы WITHOUT ROWID (katha_fts_idx, katha_fts_config) rowid
+                  # не имеют — там остаётся OFFSET, но они на сотни строк, и
+                  # квадрат от сотни ничего не стоит.
+                  total = 0
+                  # Есть ли у таблицы rowid — выясняем ОДНИМ дешёвым запросом,
+                  # а не по падению первой страницы: иначе случайный обрыв сети
+                  # молча вернул бы обход в квадрат, и замер снова вырос бы.
+                  try:
+                      q(f'SELECT rowid FROM "{name}" LIMIT 1')
+                      keyed = True
+                  except Exception:
+                      keyed = False
+                      print(f"  {name}: WITHOUT ROWID — обход через OFFSET", flush=True)
+                  last = -1
+                  while True:
+                      if keyed:
+                          part = q(f'SELECT rowid AS _rid, * FROM "{name}" '
+                                   f'WHERE rowid > {last} ORDER BY rowid LIMIT {PAGE}')
+                          if part:
+                              last = part[-1]["_rid"]
+                              for r in part: r.pop("_rid", None)
+                      else:
+                          # Ф027-исключение: у таблицы нет rowid (WITHOUT ROWID),
+                          # листать по ключу нечем. Такие таблицы — на сотни строк,
+                          # и квадрат от сотни ничего не стоит.
+                          part = q(f'SELECT * FROM "{name}" LIMIT {PAGE} OFFSET {total}')
+                      if not part: break
+                      cols = ",".join(f'"{c}"' for c in part[0])
+                      for r in part:
+                          w.write(f'INSERT INTO "{name}" ({cols}) VALUES ({",".join(lit(v) for v in r.values())});\n')
+                      total += len(part)
+                      if len(part) < PAGE: break
+                  counts[name] = total
+                  print(f"  {name}: {total}", flush=True)
+              w.write("COMMIT;\n")
+          json.dump(counts, open("d1-counts.json", "w"), ensure_ascii=False, indent=1)
+          print(f"✓ дамп готов за {time.time()-t0:.0f} c; строк всего: "
+                f"{sum(v for v in counts.values() if isinstance(v,int))}", flush=True)
+          PY
+          RC=${PIPESTATUS[0]}
+          echo "rc=$RC" >> d1-dump.log
+          [ "$RC" = "0" ] || exit 1
+          test -s d1.sql.gz || { echo "ДАМП ПУСТ — прерываю" | tee -a d1-dump.log; exit 1; }
+          ls -lh d1.sql.gz | tee -a d1-dump.log
+
+      - name: Бандл репозитория
+        run: |
+          git bundle create repo.bundle --all
+          gzip -9 -f repo.bundle
+          ls -lh repo.bundle.gz
+
+      - name: Манифест и контрольные суммы
+        id: man
+        run: |
+          STAMP=$(date -u +%Y%m%d)
+          echo "stamp=$STAMP" >> $GITHUB_OUTPUT
+          mv d1.sql.gz "d1-$STAMP.sql.gz"
+          mv repo.bundle.gz "repo-$STAMP.bundle.gz"
+          python3 - <<PY
+          import hashlib, json, os, datetime
+          out = {"stamp": "$STAMP", "utc": datetime.datetime.utcnow().isoformat() + "Z", "files": {}}
+          for f in ("d1-$STAMP.sql.gz", "repo-$STAMP.bundle.gz"):
+              h = hashlib.sha256()
+              with open(f, "rb") as fh:
+                  for b in iter(lambda: fh.read(1 << 20), b""): h.update(b)
+              out["files"][f] = {"sha256": h.hexdigest(), "bytes": os.path.getsize(f)}
+          os.makedirs("docs/backups", exist_ok=True)
+          json.dump(out, open("docs/backups/latest.json", "w"), indent=1)
+          print(json.dumps(out, indent=1))
+          PY
+
+      - name: Выгрузка в Internet Archive
+        if: ${{ inputs.dry_run != 'true' }}
+        env:
+          IA_ACCESS_KEY: ${{ secrets.IA_ACCESS_KEY }}
+          IA_SECRET_KEY: ${{ secrets.IA_SECRET_KEY }}
+          STAMP: ${{ steps.man.outputs.stamp }}
+        run: |
+          set +e
+          python3 - <<'PY' 2>&1 | tee ia.log
+          import os
+          from internetarchive import get_session
+          s = get_session(config={"s3": {"access": os.environ["IA_ACCESS_KEY"],
+                                         "secret": os.environ["IA_SECRET_KEY"]}})
+          stamp = os.environ["STAMP"]
+          ident = f"iskcone-backup-{stamp}"
+          md = {"title": f"ISKCON ONE LOVE — backup {stamp}",
+                "collection": "opensource", "mediatype": "data",
+                "subject": ["iskcon", "backup", "d1", "git"]}
+          item = s.get_item(ident)
+          files = [f"d1-{stamp}.sql.gz", f"repo-{stamp}.bundle.gz", "docs/backups/latest.json", "d1-counts.json"]
+          r = item.upload(files, metadata=md, retries=3, verbose=True)
+          ok = all(getattr(x, "status_code", 200) in (200, 201) for x in (r or []))
+          print(("✓ выгружено: " if ok else "✗ проблемы при выгрузке: ") + f"https://archive.org/details/{ident}")
+          PY
+          echo "rc=${PIPESTATUS[0]}"
+
+      - name: Записать манифест в main
+        if: ${{ inputs.dry_run != 'true' }}
+        run: |
+          git config user.name "Billions X"; git config user.email "ceo@billionsx.com"
+          git add docs/backups/latest.json
+          git commit -q -m "backup ${{ steps.man.outputs.stamp }}: манифест" || echo "без изменений"
+          for i in 1 2 3 4 5 6; do
+            git fetch origin main -q && git rebase -q origin/main && git push -q origin HEAD:main && break
+            sleep $((i * 4))
+          done
+
+      - name: Отчёт в ветку shots (канал для агента)
+        if: always()
+        run: |
+          mkdir -p _rep
+          for f in d1-dump.log ia.log d1-counts.json docs/backups/latest.json; do [ -f "$f" ] && cp "$f" _rep/ || true; done
+          git config user.name "Billions X"; git config user.email "ceo@billionsx.com"
+          git fetch origin shots -q || true
+          git checkout -B shots origin/shots 2>/dev/null || git checkout --orphan shots
+          mkdir -p backup && cp _rep/* backup/ 2>/dev/null || true
+          git add -A backup && git commit -q -m "backup log ${{ steps.man.outputs.stamp }}" || true
+          git push -q -f origin shots || true

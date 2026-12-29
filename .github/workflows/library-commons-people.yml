@@ -1,0 +1,30 @@
+name: library-commons-people (личности без образа — поиск по файлам Викисклада)
+
+# Только чтение открытого API; список кандидатов уходит в релиз d1-mirror.
+
+on:
+  workflow_dispatch:
+    inputs:
+      list: { description: "Файл запросов", type: string, default: "people-search" }
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      matrix: { shard: [0, 1, 2, 3, 4, 5] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pillow
+      - name: Поиск
+        env:
+          PYTHONUNBUFFERED: "1"
+          LIST: ${{ inputs.list }}
+          SHARD: ${{ matrix.shard }}/6
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/library/commons_people.py && gh release upload d1-mirror out/people-candidates-${{ matrix.shard }}.json --clobber

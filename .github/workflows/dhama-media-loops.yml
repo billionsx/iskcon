@@ -1,0 +1,37 @@
+name: dhama-media-loops (живые обложки роликов презентации)
+
+# Роликам презентации делает короткие беззвучные петли в R2: loops/. В базу не пишет.
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Переделать готовые"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q boto3
+      - name: ffmpeg
+        run: |
+          ffmpeg -version >/dev/null 2>&1 && exit 0
+          pip install -q imageio-ffmpeg
+          sudo ln -sf "$(python -c 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+      - name: Петли
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: d5cbe19470dc38599873eabfe148e6d1
+          D1_DATABASE_ID: 6226aded-dd03-4e74-977f-9cd0b509e73d
+          FORCE: ${{ inputs.force && '1' || '' }}
+          PYTHONUNBUFFERED: "1"
+        run: python tools/dhama/media_loops.py

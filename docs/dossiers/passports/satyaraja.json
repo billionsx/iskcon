@@ -1,0 +1,42 @@
+{
+  "entity_id": "satyaraja",
+  "names": [
+    "Satyaraja",
+    "Satyarāja",
+    "Сатьяраджа"
+  ],
+  "short": "Сатьяраджа",
+  "full": "Сатьяраджа",
+  "gen": "Сатьяраджы",
+  "strict": [
+    "Сатьяраджа"
+  ],
+  "forms": [
+    "satyaraj",
+    "сатьярадж"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

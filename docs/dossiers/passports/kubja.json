@@ -1,0 +1,42 @@
+{
+  "entity_id": "kubja",
+  "names": [
+    "Kubja",
+    "Kubjā",
+    "Кубджа"
+  ],
+  "short": "Кубджа",
+  "full": "Кубджа",
+  "gen": "Кубджы",
+  "strict": [
+    "Кубджа"
+  ],
+  "forms": [
+    "kubj",
+    "кубдж"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

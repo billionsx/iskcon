@@ -1,0 +1,44 @@
+{
+  "entity_id": "manjulali-manjari",
+  "names": [
+    "Manjulali-Manjari",
+    "Mañjulālī-Mañjarī",
+    "Манджулали-манджари"
+  ],
+  "short": "Манджулали-манджари",
+  "full": "Манджулали-манджари",
+  "gen": "Манджулали-манджари",
+  "strict": [
+    "Манджулали-манджари"
+  ],
+  "forms": [
+    "manjar",
+    "manjulal",
+    "манджар",
+    "манджулал"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

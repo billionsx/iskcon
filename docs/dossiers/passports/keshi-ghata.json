@@ -1,0 +1,45 @@
+{
+  "entity_id": "keshi-ghata",
+  "names": [
+    "Keshi-ghata",
+    "Keśī-ghāṭa",
+    "Кеши-гхат"
+  ],
+  "short": "Кеши-гхат",
+  "full": "Кеши-гхат",
+  "gen": "Кеши-гхата",
+  "strict": [
+    "Кеши-гхат"
+  ],
+  "forms": [
+    "ghat",
+    "kesh",
+    "kesi",
+    "гхат",
+    "кеши"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

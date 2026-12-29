@@ -1,0 +1,42 @@
+{
+  "entity_id": "valmiki",
+  "names": [
+    "Valmiki",
+    "Vālmīki",
+    "Валмики"
+  ],
+  "short": "Валмики",
+  "full": "Валмики",
+  "gen": "Валмики",
+  "strict": [
+    "Валмики"
+  ],
+  "forms": [
+    "valmik",
+    "валмик"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

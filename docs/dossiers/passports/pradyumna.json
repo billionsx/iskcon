@@ -1,0 +1,41 @@
+{
+  "entity_id": "pradyumna",
+  "names": [
+    "Pradyumna",
+    "Прадьюмна"
+  ],
+  "short": "Прадьюмна",
+  "full": "Прадьюмна",
+  "gen": "Прадьюмны",
+  "strict": [
+    "Прадьюмна"
+  ],
+  "forms": [
+    "pradyumn",
+    "прадьюмн"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

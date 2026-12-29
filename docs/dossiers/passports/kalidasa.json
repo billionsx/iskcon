@@ -1,0 +1,42 @@
+{
+  "entity_id": "kalidasa",
+  "names": [
+    "Kalidasa",
+    "Kālidāsa",
+    "Калидаса"
+  ],
+  "short": "Калидаса",
+  "full": "Калидаса",
+  "gen": "Калидасы",
+  "strict": [
+    "Калидаса"
+  ],
+  "forms": [
+    "kalidas",
+    "калидас"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

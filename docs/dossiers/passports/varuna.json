@@ -1,0 +1,42 @@
+{
+  "entity_id": "varuna",
+  "names": [
+    "Varuna",
+    "Varuṇa",
+    "Варуна"
+  ],
+  "short": "Варуна",
+  "full": "Варуна",
+  "gen": "Варуны",
+  "strict": [
+    "Варуна"
+  ],
+  "forms": [
+    "varun",
+    "варун"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

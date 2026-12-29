@@ -1,0 +1,44 @@
+{
+  "entity_id": "rupa-manjari",
+  "names": [
+    "Rupa-Manjari",
+    "Rūpa-Mañjarī",
+    "Рупа-манджари"
+  ],
+  "short": "Рупа-манджари",
+  "full": "Рупа-манджари",
+  "gen": "Рупа-манджари",
+  "strict": [
+    "Рупа-манджари"
+  ],
+  "forms": [
+    "manjar",
+    "rupa",
+    "манджар",
+    "рупа"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

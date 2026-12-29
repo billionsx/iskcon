@@ -1,0 +1,42 @@
+{
+  "entity_id": "madhumangala",
+  "names": [
+    "Madhumangala",
+    "Madhumaṅgala",
+    "Мадхумангала"
+  ],
+  "short": "Мадхумангала",
+  "full": "Мадхумангала",
+  "gen": "Мадхумангалы",
+  "strict": [
+    "Мадхумангала"
+  ],
+  "forms": [
+    "madhumangal",
+    "мадхумангал"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

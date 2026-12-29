@@ -1,0 +1,47 @@
+name: dhama-gauge
+# Мерка вёрстки mahabhava.com на настоящем macOS: движок Safari, настоящие Georgia и SF. Ничего не выкладывает и ничего не останавливает.
+# Страница собирается из этой ветки. Итог — в ветку из поля out: листы *.jsonl, снимки shots/ и листы sheets/.
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: "gauge — мерка, layout — только разметка без листания, shots — снимки экранов", default: "gauge" }
+      runs: { description: "ширина высота язык", default: '["402 714 ru","402 714 en","820 1100 ru","1440 820 ru"]' }
+      scenes: { description: "для shots: all или классы сцен через запятую", default: "all" }
+      parts: { description: "на сколько частей делить каждый размер", default: "[0,1,2]" }
+      out: { description: "ветка для итога", default: "dhama-gauge-out" }
+      os: { description: "macos-15 или macos-26", default: "macos-15" }
+permissions: { contents: write }
+jobs:
+  gauge:
+    runs-on: ${{ inputs.os }}
+    timeout-minutes: 28
+    strategy: { fail-fast: false, matrix: { run: "${{ fromJSON(inputs.runs) }}", part: "${{ fromJSON(inputs.parts) }}" } }
+    env: { MODE: "${{ inputs.mode }}", RUN: "${{ matrix.run }}", PART: "${{ matrix.part }}", PARTS: "${{ strategy.job-total }}", SCENES: "${{ inputs.scenes }}", LIST: "${{ inputs.parts }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "apps/web\ntools/dhama\ndocs/data/dhama" }
+      - name: Собрать страницу и раздать её
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.57.0 sharp@0.34.5 esbuild@0.25.0 react@19 react-dom@19 2>&1 | tail -1
+          npx playwright install webkit >/dev/null 2>&1; cp "$GITHUB_WORKSPACE"/tools/dhama/{gauge,page_shots}.mjs "$GITHUB_WORKSPACE"/tools/dhama/packpage.py .
+          (SERVE=1 nohup node page_shots.mjs "$GITHUB_WORKSPACE" 1 1 > serve.txt 2>&1 &); for i in $(seq 1 90); do grep -q готова serve.txt && break; sleep 1; done; cat serve.txt | cut -c1-400
+      - name: Мерка
+        run: |
+          cd /tmp/pw; N=$(echo "$LIST" | tr ',' '\n' | wc -l | tr -d ' ')
+          U=http://localhost:8098; case "$SCENES" in live:*) U=https://mahabhava.com; SCENES=${SCENES#live:};; esac   # live:all — снимки живого сайта
+          if [ "$MODE" = shots ]; then if [ "$SCENES" != all ] && [ "$SCENES" != calm:all ] && [ "$PART" != 0 ]; then exit 0; fi; node gauge.mjs shots "$U" $RUN "$SCENES" "$PART/$N"; else node gauge.mjs "$MODE" http://localhost:8098 $RUN "$PART" "$N"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "gauge-${{ strategy.job-index }}", path: /tmp/pw/out, retention-days: 3, if-no-files-found: ignore }
+  collect:
+    needs: gauge
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, pattern: "gauge-*", merge-multiple: true }
+      - env: { TOKEN: "${{ github.token }}", OUT: "${{ inputs.out }}" }
+        run: |
+          case "$OUT" in dhama-gauge-*) ;; *) echo "ветка итога должна начинаться с dhama-gauge-"; exit 1;; esac
+          cd out && ls -R | head -60 && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Мерка страницы [skip pdf]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" "HEAD:refs/heads/$OUT"

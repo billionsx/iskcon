@@ -1,0 +1,41 @@
+{
+  "entity_id": "atri",
+  "names": [
+    "Atri",
+    "Атри"
+  ],
+  "short": "Атри",
+  "full": "Атри",
+  "gen": "Атри",
+  "strict": [
+    "Атри"
+  ],
+  "forms": [
+    "atri",
+    "атри"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

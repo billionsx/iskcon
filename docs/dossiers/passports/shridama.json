@@ -1,0 +1,43 @@
+{
+  "entity_id": "shridama",
+  "names": [
+    "Shridama",
+    "Śrīdāmā",
+    "Шридама"
+  ],
+  "short": "Шридама",
+  "full": "Шридама",
+  "gen": "Шридамы",
+  "strict": [
+    "Шридама"
+  ],
+  "forms": [
+    "shridam",
+    "sridam",
+    "шридам"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

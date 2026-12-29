@@ -1,0 +1,44 @@
+{
+  "entity_id": "bhima",
+  "names": [
+    "Bhima",
+    "Bhīma",
+    "Vrikodara",
+    "Бхима"
+  ],
+  "short": "Бхима",
+  "full": "Бхима",
+  "gen": "Бхимы",
+  "strict": [
+    "Бхима"
+  ],
+  "forms": [
+    "bhim",
+    "vrikodar",
+    "бхим"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

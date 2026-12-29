@@ -1,0 +1,45 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   РОЛИ текста Махабхава Дхамы. Слово владельца 28.12.2026: «Жирности шрифта на всем лендинге не соответствуют стандарту apple, это бесит».
+   У Apple два веса: 600 у заголовка, 400 у текста. Между ними нет ничего, и длинный абзац полужирным не стоит.
+   Размеры ролей живут в standard.css. Файл идёт последним: место блока решает show.css, а вес и мерку слов — только здесь.
+
+     заголовок   мысль dāsa до двух строк, .mds-head     600  title2
+     вступление  продолжение мысли, .mds-rest            400  sub2
+     писание     стихи и слова ачарьев, Georgia курсив   400  sub2, белым выделены главные слова
+     источник    имя писания 600, место 400
+     надзаголовок 600 eyebrow · число 600 number, подпись 400
+     кнопка и ссылка 400
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* свои слова */
+.mds.mds .mds-head { display: block; margin: 0; max-width: none; font-family: var(--font-display); font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); font-weight: 600; color: var(--mds-ink); text-wrap: balance; }
+.mds.mds .mds-rest { display: block; margin: 0; max-width: 34em; font-family: var(--font-text); font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); font-weight: 400; color: var(--mds-ink); text-wrap: balance; }
+.mds.mds .mds-pin .mds-rest { text-wrap: balance; }   /* имя Гауранга Махапрабху не рвётся, поэтому строки сцен делятся поровну */
+.mds.mds .mds-head + .mds-rest { margin-top: 20px; } .mds.mds .mds-rest + .mds-head { margin-top: 32px; }
+/* «Комментарий…» под стихом всегда одна мелкая серая строка, на двух языках */
+.mds.mds .mds-src small { font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: rgb(134, 134, 139); }
+/* где слова стоят по центру, продолжение стоит по той же середине */
+.mds.mds :is(.mds-vision, .mds-union, .mds-earth, .is-film) figure .mds-rest, .mds.mds :is(.mds-quote, .mds-signs-end, .mds-proof-grid.one, .mds-sign) .mds-rest { margin-left: auto; margin-right: auto; }
+.mds.mds .mds-vision:is(.is-name, .is-journey) figure .mds-rest { margin-left: 0; margin-right: 0; } @media (orientation: landscape) { .mds.mds .mds-vision:is(.is-orbit, .is-wait, .is-pillars, .is-seed, .is-drop, .is-dawn, .is-tree, .is-one, .is-lotuses) figure .mds-rest { margin-left: 0; margin-right: 0; } }
+@media (orientation: landscape) { .mds.mds .mds-vision.is-goloka figure .mds-rest { margin-left: 0; margin-right: 0; } }
+.mds.mds .mds-tale-row.lead .mds-head { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
+.mds.mds :is(.mds-tale-row.lead p, .mds-tale-row p, .mds-reason p, .mds-story blockquote.own, .mds-vision blockquote.own, .mds-aside blockquote.own) { max-width: none; }
+
+/* писание и слова ачарьев: один спокойный вес, одна мерка */
+.mds.mds :is(.mds-quote:not(.mds-own), .mds-proof-grid, .mds-proofs, .mds-way-say, .mds-union, .mds-vision, .mds-chain-say, .mds-chain-next, .mds-story, .mds-dates, .mds-books-say, .mds-ways, .mds-dance-quotes, .mds-forms, .mds-summit, .mds-tale, .mds-aside, .mds-heard, .mds-kin, .mds-full-quotes, .mds-signs-proof, .mds-reason, .mds-voices) blockquote:not(.own) { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); font-weight: 400; }
+
+/* источник */
+.mds.mds .mds-src cite { font-weight: 600; }
+.mds.mds .mds-src :is(i, small) { font-weight: 400; }
+
+/* надзаголовок и число */
+.mds.mds :is(.mds-eyebrow, .mds-heard li > div:first-child > small, .mds-kin li > div > small) { font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); font-weight: 600; }
+.mds.mds :is(.mds-num b, .mds-world-say > b, .mds-facts dt) { font-size: var(--t-number); line-height: var(--l-number); letter-spacing: var(--k-number); font-weight: 600; }
+
+/* слова рядом с заголовком: вес задаёт роль, а не соседство */
+.mds.mds :is(.mds-full-say p, .mds-aims li p, .mds-aims li strong, .mds-world-more, .mds-honor, .mds-vision-note, .mds-aside-note) { font-weight: 400; }
+.mds.mds .mds-full-say p { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); }
+.mds.mds .mds-aims li.hot p { font-weight: 600; }
+
+/* управление */
+.mds.mds :is(.mds-cta, .mds-more, .mds-link, .mds-links a) { font-weight: 400; }

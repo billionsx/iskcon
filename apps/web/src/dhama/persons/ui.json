@@ -1,0 +1,10 @@
+{
+  "sound": { "en": "Turn on sound", "ru": "Включить звук" },
+  "mute": { "en": "Turn off sound", "ru": "Выключить звук" },
+  "toHome": { "en": "Enter Mahābhāva Dhāma", "ru": "Войти в Махабхава Дхаму" },
+  "share": { "en": "Share", "ru": "Поделиться" },
+  "copied": { "en": "Link copied", "ru": "Ссылка скопирована" },
+  "sources": { "en": "Sources", "ru": "Источники" },
+  "drawn": { "en": "The scenes of Māyāpur and the Gaṅgā are rendered by us from the verses. All other pictures and videos are real footage.", "ru": "Сцены Маяпура и Ганги нарисованы нами по стихам. Все остальные снимки и видео настоящие." },
+  "close": { "en": "Close", "ru": "Закрыть" }
+}

@@ -1,0 +1,46 @@
+{
+  "entity_id": "yamaraja",
+  "names": [
+    "Dharmaraja",
+    "Yama",
+    "Yamaraja",
+    "Yamarāja",
+    "Ямараджа"
+  ],
+  "short": "Ямараджа",
+  "full": "Ямараджа",
+  "gen": "Ямараджы",
+  "strict": [
+    "Ямараджа"
+  ],
+  "forms": [
+    "dharmaraj",
+    "yama",
+    "yamaraj",
+    "ямарадж"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

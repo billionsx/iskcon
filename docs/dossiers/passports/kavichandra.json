@@ -1,0 +1,43 @@
+{
+  "entity_id": "kavichandra",
+  "names": [
+    "Kavicandra",
+    "Kavichandra",
+    "Кавичандра"
+  ],
+  "short": "Кавичандра",
+  "full": "Кавичандра",
+  "gen": "Кавичандры",
+  "strict": [
+    "Кавичандра"
+  ],
+  "forms": [
+    "kavicandr",
+    "kavichandr",
+    "кавичандр"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

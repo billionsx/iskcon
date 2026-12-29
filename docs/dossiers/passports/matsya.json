@@ -1,0 +1,41 @@
+{
+  "entity_id": "matsya",
+  "names": [
+    "Matsya",
+    "Матсья"
+  ],
+  "short": "Матсья",
+  "full": "Матсья",
+  "gen": "Матсьи",
+  "strict": [
+    "Матсья"
+  ],
+  "forms": [
+    "matsy",
+    "матсь"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

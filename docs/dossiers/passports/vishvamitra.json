@@ -1,0 +1,43 @@
+{
+  "entity_id": "vishvamitra",
+  "names": [
+    "Vishvamitra",
+    "Viśvāmitra",
+    "Вишвамитра"
+  ],
+  "short": "Вишвамитра",
+  "full": "Вишвамитра",
+  "gen": "Вишвамитры",
+  "strict": [
+    "Вишвамитра"
+  ],
+  "forms": [
+    "vishvamitr",
+    "visvamitr",
+    "вишвамитр"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

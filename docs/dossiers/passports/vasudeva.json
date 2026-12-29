@@ -1,0 +1,43 @@
+{
+  "entity_id": "vasudeva",
+  "names": [
+    "Anakadundubhi",
+    "Vasudeva",
+    "Васудева"
+  ],
+  "short": "Васудева",
+  "full": "Васудева",
+  "gen": "Васудевы",
+  "strict": [
+    "Васудева"
+  ],
+  "forms": [
+    "anakadundubh",
+    "vasudev",
+    "васудев"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

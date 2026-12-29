@@ -1,0 +1,49 @@
+{
+  "entity_id": "arjuna",
+  "names": [
+    "Arjuna",
+    "Dhananjaya",
+    "Gudakesha",
+    "Kaunteya",
+    "Partha",
+    "Арджуна"
+  ],
+  "short": "Арджуна",
+  "full": "Арджуна",
+  "gen": "Арджуны",
+  "strict": [
+    "Арджуна"
+  ],
+  "forms": [
+    "arjun",
+    "dhananjay",
+    "gudakesh",
+    "kauntey",
+    "parth",
+    "арджун"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

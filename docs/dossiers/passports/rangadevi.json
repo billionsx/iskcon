@@ -1,0 +1,44 @@
+{
+  "entity_id": "rangadevi",
+  "names": [
+    "Rangadevi-Gopi",
+    "Raṅgadevī-Gopī",
+    "Рангадеви-гопи"
+  ],
+  "short": "Рангадеви-гопи",
+  "full": "Рангадеви-гопи",
+  "gen": "Рангадеви-гопи",
+  "strict": [
+    "Рангадеви-гопи"
+  ],
+  "forms": [
+    "gopi",
+    "rangadev",
+    "гопи",
+    "рангадев"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

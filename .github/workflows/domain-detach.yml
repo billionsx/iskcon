@@ -1,0 +1,34 @@
+name: domain-detach (снять хост с воркеров)
+
+# Отвязывает снятый с проекта хост от воркеров Cloudflare (обратное действие к fix-domain).
+# Снимает только привязку «домен воркера»; зону, DNS-записи почты и сам домен не трогает.
+
+on:
+  workflow_dispatch:
+    inputs:
+      hostnames:
+        description: "Хосты через пробел"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  detach:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Отвязать
+        env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          HOSTS: ${{ inputs.hostnames }}
+        run: |
+          API=https://api.cloudflare.com/client/v4; ACCT=d5cbe19470dc38599873eabfe148e6d1
+          ALL=$(curl -s "$API/accounts/$ACCT/workers/domains?per_page=100" -H "Authorization: Bearer $T")
+          for H in $HOSTS; do
+            ID=$(echo "$ALL" | jq -r --arg h "$H" '.result[]? | select(.hostname==$h) | .id')
+            if [ -z "$ID" ]; then echo "::notice::$H — привязки нет"; continue; fi
+            R=$(curl -s -X DELETE "$API/accounts/$ACCT/workers/domains/$ID" -H "Authorization: Bearer $T")
+            echo "::notice::$H — отвязан: $(echo "$R" | jq -c '{success, errors}' 2>/dev/null || echo "$R" | head -c 200)"
+          done
+          echo "::notice::осталось: $(curl -s "$API/accounts/$ACCT/workers/domains?per_page=100" -H "Authorization: Bearer $T" | jq -c '[.result[]? | "\(.hostname)→\(.service)"]')"

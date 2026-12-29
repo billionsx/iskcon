@@ -1,0 +1,62 @@
+name: library-cc-cb (карточки свода ГГД — стихи ЧЧ и ЧБ вместо общих слов)
+
+# Пишет в живую базу раздел со стихами двух книг; данные — в docs/entity-registry/audit (файл cc-cb-evidence).
+
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Файл свидетельств в docs/entity-registry/audit"
+        type: string
+        default: "cc-cb-evidence.json"
+      head:
+        description: "Заголовок раздела (пусто — ЧЧ и ЧБ)"
+        type: string
+        default: ""
+      lead:
+        description: "Первая строка раздела"
+        type: string
+        default: ""
+      keep_rest:
+        description: "Оставить прежние разделы"
+        type: boolean
+        default: false
+      after:
+        description: "Поставить раздел после прежних"
+        type: boolean
+        default: false
+      total:
+        description: "Подпись к общему числу стихов"
+        type: string
+        default: ""
+      dry:
+        description: "Только посчитать"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q boto3
+      - name: Правки
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: d5cbe19470dc38599873eabfe148e6d1
+          D1_DATABASE_ID: 6226aded-dd03-4e74-977f-9cd0b509e73d
+          PYTHONUNBUFFERED: "1"
+          DRY: ${{ inputs.dry && '1' || '' }}
+          FILE: ${{ inputs.file }}
+          HEAD: ${{ inputs.head }}
+          LEAD: ${{ inputs.lead }}
+          KEEP_REST: ${{ inputs.keep_rest && '1' || '' }}
+          AFTER: ${{ inputs.after && '1' || '' }}
+          TOTAL: ${{ inputs.total }}
+        run: python tools/library/apply_cc_cb_evidence.py

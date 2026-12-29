@@ -1,0 +1,41 @@
+{
+  "entity_id": "maitreya",
+  "names": [
+    "Maitreya",
+    "Майтрея"
+  ],
+  "short": "Майтрея",
+  "full": "Майтрея",
+  "gen": "Майтреи",
+  "strict": [
+    "Майтрея"
+  ],
+  "forms": [
+    "maitrey",
+    "маитр"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

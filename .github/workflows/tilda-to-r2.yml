@@ -1,0 +1,38 @@
+name: tilda-to-r2 (снимки страниц с Тильды → своё хранилище)
+
+# Переносит фотографии перенесённых страниц с сервера Тильды в корзину R2 и переписывает адреса
+# в базе на /media/site/…  Данные читает API из D1 сразу, выкладка сайта не нужна.
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Сколько адресов за запуск (0 — все)"
+        default: "0"
+      dry:
+        description: "Только показать, ничего не менять"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q boto3
+      - name: Перенос
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: d5cbe19470dc38599873eabfe148e6d1
+          D1_DATABASE_ID: 6226aded-dd03-4e74-977f-9cd0b509e73d
+          LIMIT: ${{ inputs.limit }}
+          DRY: ${{ inputs.dry && '1' || '' }}
+          PYTHONUNBUFFERED: "1"
+        run: python tools/dhama/tilda_to_r2.py

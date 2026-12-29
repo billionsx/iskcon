@@ -1,0 +1,43 @@
+{
+  "entity_id": "bhrigu",
+  "names": [
+    "Bhrigu",
+    "Bhṛgu",
+    "Бхригу"
+  ],
+  "short": "Бхригу",
+  "full": "Бхригу",
+  "gen": "Бхригу",
+  "strict": [
+    "Бхригу"
+  ],
+  "forms": [
+    "bhrg",
+    "bhrig",
+    "бхриг"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

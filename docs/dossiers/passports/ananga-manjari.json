@@ -1,0 +1,44 @@
+{
+  "entity_id": "ananga-manjari",
+  "names": [
+    "Ananga-Manjari",
+    "Anaṅga-Mañjarī",
+    "Ананга-манджари"
+  ],
+  "short": "Ананга-манджари",
+  "full": "Ананга-манджари",
+  "gen": "Ананга-манджари",
+  "strict": [
+    "Ананга-манджари"
+  ],
+  "forms": [
+    "anang",
+    "manjar",
+    "ананг",
+    "манджар"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

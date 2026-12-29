@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Файлы книги dāsa «GAURANGA!» для скачивания: EPUB 3 и PDF из apps/web/src/dhama/book/book.json.
+
+Текст берётся слово в слово. Запуск: pip install weasyprint pillow; python3 tools/dhama/book_files.py <обложка.png>
+Кладёт в apps/web/public/gauranga-book: GAURANGA.epub, GAURANGA.pdf, обложку для сайта и files.json с числом страниц.
+"""
+import html, io, json, re, sys, zipfile
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+WEB = REPO / "apps/web"
+OUT = WEB / "public/gauranga-book"
+B = json.loads((WEB / "src/dhama/book/book.json").read_text())
+FONTS = WEB / "fonts"
+FULL = f"{B['title']} {B['subtitle']}"
+STAMP = "2026-12-29T00:00:00Z"
+
+def glue(s):
+    """Набор: тире не начинает строку, предлог из одной буквы её не кончает. Меняется только вид пробела."""
+    s = re.sub(r" (?=[—–])", "\u00a0", s)
+    for _ in range(2): s = re.sub(r"(^|[\s(«])([авикосуя]) ", "\\1\\2\u00a0", s, flags=re.I)
+    return s
+
+
+own = lambda s: html.escape(glue(s), quote=False).replace("\x02", "<em>").replace("\x03", "</em>")
+bare = lambda s: re.sub("[\x02\x03]", "", s)
+
+
+def body(c):
+    r = [f"<h2>{own(c['title'])}</h2>"]
+    first = True
+    for b in c["text"]:
+        if b[0] == "gap":
+            r.append('<hr class="gap"/>'); first = True; continue
+        cls = "v" if b[0] == "i" else ("f" if first else "")
+        r.append(f"<p{f' class={chr(34)}{cls}{chr(34)}' if cls else ''}>{own(b[1])}</p>"); first = False
+    return "\n".join(r)
+
+
+def part(p):
+    return f'<div class="part"><p class="nth">{own(p["title"])}</p><h1>{own(p["name"])}</h1><blockquote><p>{own(p["epigraph"])}</p><p class="by">{own(p["by"])}</p></blockquote></div>'
+
+
+FRONT = "".join(f"<p>{own(x)}</p>" for x in B["front"])
+AFTER = "".join(f"<p>{own(x)}</p>" for x in [*B["after"]["text"], B["after"]["about"], B["after"]["thanks"]]) + f'<p class="wish">{own(B["after"]["wish"])}</p>'
+IMPRINT = f"<p>{B['title']}<br/>{B['subtitle']}</p><p>{B['author']}</p><p>Текст печатного издания: «Точка», Харьков, {B['year']}<br/>ISBN {B['isbn']}</p><p>Редактор Ольга Герасимова<br/>Технический редактор Борис Прядкин<br/>Корректор Татьяна Утешинская</p><p>mahabhava.com/gauranga-book</p>"
+
+
+# ── обложка ──────────────────────────────────────────────────────────────────
+def covers(src):
+    from PIL import Image
+    im = Image.open(src).convert("RGB")
+    im = im.point(lambda v: 255 if v >= 250 else v)   # поле вокруг картины было чуть серее обложки
+    for w in (480, 960, 1462):
+        im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(OUT / f"cover-{w}.webp", quality=88, method=6)
+    b = io.BytesIO(); im.save(b, "JPEG", quality=90, optimize=True, progressive=False)
+    share = Image.new("RGB", (1200, 630), (0, 0, 0)); h = 560; c = im.resize((round(im.width * h / im.height), h), Image.LANCZOS)
+    share.paste(c, ((1200 - c.width) // 2, 35)); share.save(OUT / "share.jpg", quality=88, optimize=True)
+    return b.getvalue(), im.size
+
+
+# ── EPUB ─────────────────────────────────────────────────────────────────────
+ECSS = """html { font-size: 100%; }
+body { margin: 0; padding: 0; line-height: 1.5; -webkit-hyphens: auto; -epub-hyphens: auto; hyphens: auto; }
+h1, h2 { font-weight: bold; text-align: left; line-height: 1.2; -webkit-hyphens: none; -epub-hyphens: none; hyphens: none; page-break-after: avoid; break-after: avoid; }
+h2 { font-size: 1.45em; margin: 1.6em 0 1.1em; }
+p { margin: 0; text-indent: 1.5em; widows: 2; orphans: 2; }
+p.f { text-indent: 0; }
+p.v { text-indent: 0; text-align: center; margin: 0; }
+hr.gap { border: 0; height: 1.5em; margin: 0; }
+.part, .front, .after, .imprint { text-align: center; }
+.part p, .front p, .after p, .imprint p { text-align: center; text-indent: 0; }
+.part { margin-top: 18%; }
+.part h1 { text-align: center; font-size: 1.9em; margin: 0.35em 0 1.4em; }
+.part .nth { font-size: 1em; }
+.part blockquote { margin: 0 6%; font-style: italic; }
+.part .by { margin-top: 1em; font-style: normal; }
+.front { margin-top: 30%; }
+.front p + p { margin-top: 2em; font-style: italic; }
+.after { margin-top: 12%; }
+.after p + p { margin-top: 1.3em; }
+.after .wish { font-style: italic; font-size: 1.2em; }
+.imprint { margin-top: 20%; font-size: 0.85em; }
+.imprint p + p { margin-top: 1.4em; }
+.cover { margin: 0; padding: 0; text-align: center; }
+.cover img { max-width: 100%; max-height: 100%; }
+nav ol { list-style: none; padding-left: 0; } nav ol ol { padding-left: 1.2em; } nav li { margin: 0.4em 0; } nav a { text-decoration: none; color: inherit; }
+"""
+
+
+def xhtml(title, inner, kind="bodymatter"):
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="ru" xml:lang="ru">\n<head><meta charset="UTF-8"/><title>{html.escape(bare(title))}</title><link rel="stylesheet" type="text/css" href="style.css"/></head>\n<body epub:type="{kind}">\n{inner}\n</body>\n</html>\n'
+
+
+def epub(jpg, size):
+    docs = [("cover", "Обложка", xhtml(B["title"], f'<div class="cover"><img src="cover.jpg" alt="GAURANGA. {B["subtitle"]}"/></div>', "cover")),
+            ("front", B["title"], xhtml(B["title"], f'<div class="front">{FRONT}</div>', "frontmatter"))]
+    toc = []
+    for i, p in enumerate(B["parts"], 1):
+        docs.append((f"p{i}", p["name"], xhtml(p["name"], f'<section epub:type="part">{part(p)}</section>')))
+        kids = []
+        for c in p["chapters"]:
+            docs.append((f"c{c['n']:02d}", bare(c["title"]), xhtml(c["title"], f'<section epub:type="chapter">\n{body(c)}\n</section>'))); kids.append((f"c{c['n']:02d}", bare(c["title"])))
+        toc.append((f"p{i}", p["name"], kids))
+    docs += [("after", B["after"]["wish"], xhtml(B["after"]["wish"], f'<div class="after">{AFTER}</div>', "backmatter")), ("imprint", "Издание", xhtml("Издание", f'<div class="imprint">{IMPRINT}</div>', "backmatter"))]
+    e = html.escape
+    nav = xhtml("Содержание", '<nav epub:type="toc" id="toc"><h1>Содержание</h1><ol>' + "".join(f'<li><a href="{a}.xhtml">{e(t)}</a><ol>' + "".join(f'<li><a href="{x}.xhtml">{e(y)}</a></li>' for x, y in ks) + "</ol></li>" for a, t, ks in toc) + '</ol></nav><nav epub:type="landmarks" hidden="hidden"><ol><li><a epub:type="cover" href="cover.xhtml">Обложка</a></li><li><a epub:type="toc" href="nav.xhtml">Содержание</a></li><li><a epub:type="bodymatter" href="p1.xhtml">Начало</a></li></ol></nav>', "frontmatter")
+    n = [0]
+    def pt(a, t, ks=()):
+        n[0] += 1; k = n[0]
+        return f'<navPoint id="n{k}" playOrder="{k}"><navLabel><text>{e(t)}</text></navLabel><content src="{a}.xhtml"/>' + "".join(pt(x, y) for x, y in ks) + "</navPoint>"
+    uid = "urn:isbn:" + B["isbn"].replace("-", "")
+    ncx = f'<?xml version="1.0" encoding="UTF-8"?>\n<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1" xml:lang="ru"><head><meta name="dtb:uid" content="{uid}"/><meta name="dtb:depth" content="2"/><meta name="dtb:totalPageCount" content="0"/><meta name="dtb:maxPageNumber" content="0"/></head><docTitle><text>{e(FULL)}</text></docTitle><navMap>{"".join(pt(*x) for x in toc)}</navMap></ncx>'
+    opf = f'''<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid" xml:lang="ru" prefix="ibooks: http://vocabulary.itunes.apple.com/rdf/ibooks/vocabulary-extensions-1.0/">
+<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+<dc:identifier id="uid">{uid}</dc:identifier>
+<dc:title id="t1">{e(FULL)}</dc:title><meta refines="#t1" property="title-type">main</meta>
+<dc:creator id="a1">{e(B["author"])}</dc:creator><meta refines="#a1" property="role" scheme="marc:relators">aut</meta>
+<dc:language>ru</dc:language><dc:date>{B["year"]}</dc:date><dc:publisher>Точка</dc:publisher>
+<dc:description>{e(bare(B["parts"][0]["chapters"][0]["text"][-1][1]) if len(B["parts"][0]["chapters"][0]["text"][-1][1]) < 200 else B["subtitle"])}</dc:description>
+<meta property="dcterms:modified">{STAMP}</meta><meta property="ibooks:specified-fonts">false</meta><meta name="cover" content="cover-image"/>
+</metadata>
+<manifest>
+<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/><item id="css" href="style.css" media-type="text/css"/><item id="cover-image" href="cover.jpg" media-type="image/jpeg" properties="cover-image"/>
+{"".join(f'<item id="{a}" href="{a}.xhtml" media-type="application/xhtml+xml"/>' for a, _, _ in docs)}
+</manifest>
+<spine toc="ncx">{"".join(f'<itemref idref="{a}"/>' + ('<itemref idref="nav"/>' if a == "front" else "") for a, _, _ in docs)}</spine>
+</package>
+'''
+    to = OUT / "GAURANGA.epub"
+    with zipfile.ZipFile(to, "w") as z:
+        def put(name, data, how=zipfile.ZIP_DEFLATED):
+            i = zipfile.ZipInfo(name, (2026, 12, 29, 0, 0, 0)); i.compress_type = how; i.external_attr = 0o644 << 16; z.writestr(i, data)
+        put("mimetype", "application/epub+zip", zipfile.ZIP_STORED)
+        put("META-INF/container.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>')
+        put("OEBPS/content.opf", opf); put("OEBPS/nav.xhtml", nav); put("OEBPS/toc.ncx", ncx); put("OEBPS/style.css", ECSS); put("OEBPS/cover.jpg", jpg, zipfile.ZIP_STORED)
+        for a, _, x in docs: put(f"OEBPS/{a}.xhtml", x)
+    return to
+
+
+# ── PDF: формат печатной книги, набор Gentium ────────────────────────────────
+PCSS = f"""
+@font-face {{ font-family: G; src: url("{(FONTS / 'GentiumBookPlus-Regular.ttf').as_uri()}"); }}
+@font-face {{ font-family: G; font-style: italic; src: url("{(FONTS / 'GentiumBookPlus-Italic.ttf').as_uri()}"); }}
+@font-face {{ font-family: G; font-weight: 600; src: url("{(FONTS / 'GentiumBookPlus-Bold.ttf').as_uri()}"); }}
+@page {{ size: 148mm 205mm; margin: 17mm 17mm 20mm; @bottom-center {{ content: counter(page); font: 9pt G; color: #6e6e73; }} }}
+@page bare {{ @bottom-center {{ content: none; }} }}
+@page cover {{ margin: 0; @bottom-center {{ content: none; }} }}
+html {{ font: 10.6pt/1.42 G; color: #1d1d1f; hyphens: auto; hyphenate-limit-chars: 5 2 2; font-variant-numeric: oldstyle-nums; }}
+* {{ margin: 0; padding: 0; }}
+.cover {{ page: cover; height: 205mm; break-after: page; }} .cover img {{ display: block; width: 148mm; height: 205.1mm; }}
+.solo {{ page: bare; break-before: page; break-after: page; text-align: center; hyphens: none; }}
+.front {{ padding-top: 62mm; }} .front p + p {{ margin-top: 9mm; font-style: italic; }}
+.part {{ padding-top: 46mm; }} .part .nth {{ color: #6e6e73; }}
+.part h1 {{ font-size: 24pt; line-height: 1.15; font-weight: 600; margin: 3mm 0 12mm; bookmark-level: 1; string-set: none; }}
+.part blockquote {{ font-style: italic; margin: 0 6mm; }} .part .by {{ font-style: normal; margin-top: 4mm; color: #6e6e73; }}
+.toc {{ page: bare; break-before: page; break-after: page; }} .toc h1 {{ font-size: 19pt; line-height: 1.2; font-weight: 600; margin-bottom: 7mm; bookmark-level: 1; }}
+.toc h3 {{ font-size: 11pt; font-weight: 600; margin: 5mm 0 1.4mm; break-after: avoid; bookmark-level: none; }}
+.toc a {{ display: block; color: inherit; text-decoration: none; font-size: 9.6pt; line-height: 1.4; }} .toc a::after {{ content: leader(" . ") target-counter(attr(href), page); color: #6e6e73; }}
+.ch {{ break-before: page; }} h2 {{ font-size: 17pt; line-height: 1.2; font-weight: 600; hyphens: none; margin-bottom: 6mm; break-after: avoid; bookmark-level: 2; }}
+.ch p {{ text-align: justify; text-indent: 1.5em; widows: 2; orphans: 2; }} .ch p.f {{ text-indent: 0; }} .ch p.v {{ text-indent: 0; text-align: center; }}
+hr.gap {{ border: 0; height: 1.42em; }}
+.tight p {{ line-height: 1.36; }}
+.after {{ padding-top: 34mm; }} .after p + p {{ margin-top: 5.5mm; }} .after .wish {{ font-style: italic; font-size: 14pt; }}
+.imprint {{ padding-top: 92mm; font-size: 9pt; color: #55555a; }} .imprint p + p {{ margin-top: 4mm; }}
+"""
+
+
+# Главы, у которых на последнюю страницу уходили три-четыре строки: набраны чуть плотнее, и хвоста нет.
+TIGHT = {6, 10, 11, 16, 20, 22, 26, 59, 66}
+
+
+def pdf(jpg):
+    from weasyprint import HTML
+    import base64
+    toc = '<div class="toc"><h1>Содержание</h1>' + "".join(f"<h3>{own(p['name'])}</h3>" + "".join(f'<a href="#c{c["n"]}">{own(c["title"])}</a>' for c in p["chapters"]) for p in B["parts"]) + "</div>"
+    def render(tight):
+        main = "".join(f'<div class="solo">{part(p)}</div>' + "".join(f'<section class="ch{" tight" if c["n"] in tight else ""}" id="c{c["n"]}">{body(c)}</section>' for c in p["chapters"]) for p in B["parts"])
+        return HTML(string=f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>{FULL}</title><meta name="author" content="{B["author"]}"><style>{PCSS}</style></head><body><div class="cover"><img src="data:image/jpeg;base64,{base64.b64encode(jpg).decode()}" alt="GAURANGA. {B["subtitle"]}"></div><div class="solo front">{FRONT}</div>{toc}{main}<div class="solo after">{AFTER}</div><div class="solo imprint">{IMPRINT}</div></body></html>').render()
+
+    q = render(TIGHT)
+    q.write_pdf(OUT / "GAURANGA.pdf")
+    return len(q.pages)
+
+
+if __name__ == "__main__":
+    OUT.mkdir(parents=True, exist_ok=True)
+    jpg, size = covers(sys.argv[1]); epub(jpg, size); n = pdf(jpg)
+    (OUT / "files.json").write_text(json.dumps({"pages": n}) + "\n")
+    print(n, *[f"{f.name} {f.stat().st_size}" for f in sorted(OUT.iterdir())], sep="\n")

@@ -1,0 +1,45 @@
+{
+  "entity_id": "sankarshana",
+  "names": [
+    "Maha-Sankarshana",
+    "Sankarshana",
+    "Saṅkarṣaṇa",
+    "Санкаршана"
+  ],
+  "short": "Санкаршана",
+  "full": "Санкаршана",
+  "gen": "Санкаршаны",
+  "strict": [
+    "Санкаршана"
+  ],
+  "forms": [
+    "maha",
+    "sankarsan",
+    "sankarshan",
+    "санкаршан"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

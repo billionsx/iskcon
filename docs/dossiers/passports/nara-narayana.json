@@ -1,0 +1,44 @@
+{
+  "entity_id": "nara-narayana",
+  "names": [
+    "Nara-Narayana",
+    "Nara-Nārāyaṇa",
+    "Нара-Нараяна"
+  ],
+  "short": "Нара-Нараяна",
+  "full": "Нара-Нараяна",
+  "gen": "Нара-Нараяны",
+  "strict": [
+    "Нара-Нараяна"
+  ],
+  "forms": [
+    "nara",
+    "narayan",
+    "нара",
+    "нараян"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

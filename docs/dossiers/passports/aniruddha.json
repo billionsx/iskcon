@@ -1,0 +1,41 @@
+{
+  "entity_id": "aniruddha",
+  "names": [
+    "Aniruddha",
+    "Анируддха"
+  ],
+  "short": "Анируддха",
+  "full": "Анируддха",
+  "gen": "Анируддхы",
+  "strict": [
+    "Анируддха"
+  ],
+  "forms": [
+    "aniruddh",
+    "анируддх"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

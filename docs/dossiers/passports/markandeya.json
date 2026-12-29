@@ -1,0 +1,39 @@
+{
+  "entity_id": "markandeya",
+  "names": [
+    "Маркандея"
+  ],
+  "short": "Маркандея",
+  "full": "Маркандея",
+  "gen": "Маркандеи",
+  "strict": [
+    "Маркандея"
+  ],
+  "forms": [
+    "марканд"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

@@ -1,0 +1,48 @@
+{
+  "entity_id": "ananta-shesha",
+  "names": [
+    "Adi-shesha",
+    "Ananta",
+    "Ananta-Shesha",
+    "Ananta-Śeṣa",
+    "Shesha",
+    "Ананта-Шеша"
+  ],
+  "short": "Ананта-Шеша",
+  "full": "Ананта-Шеша",
+  "gen": "Ананта-Шешы",
+  "strict": [
+    "Ананта-Шеша"
+  ],
+  "forms": [
+    "anant",
+    "sesa",
+    "shesh",
+    "анант",
+    "шеша"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

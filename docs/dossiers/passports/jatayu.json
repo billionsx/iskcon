@@ -1,0 +1,42 @@
+{
+  "entity_id": "jatayu",
+  "names": [
+    "Jatayu",
+    "Jaṭāyu",
+    "Джатаю"
+  ],
+  "short": "Джатаю",
+  "full": "Джатаю",
+  "gen": "Джатаю",
+  "strict": [
+    "Джатаю"
+  ],
+  "forms": [
+    "jatay",
+    "джат"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

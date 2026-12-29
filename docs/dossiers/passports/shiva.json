@@ -1,0 +1,51 @@
+{
+  "entity_id": "shiva",
+  "names": [
+    "Mahadeva",
+    "Mahesha",
+    "Rudra",
+    "Shambhu",
+    "Shiva",
+    "Śiva",
+    "Шива"
+  ],
+  "short": "Шива",
+  "full": "Шива",
+  "gen": "Шивы",
+  "strict": [
+    "Шива"
+  ],
+  "forms": [
+    "mahadev",
+    "mahesh",
+    "rudr",
+    "shambh",
+    "shiv",
+    "siva",
+    "шива"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

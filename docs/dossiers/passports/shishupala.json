@@ -1,0 +1,43 @@
+{
+  "entity_id": "shishupala",
+  "names": [
+    "Shishupala",
+    "Śiśupāla",
+    "Шишупала"
+  ],
+  "short": "Шишупала",
+  "full": "Шишупала",
+  "gen": "Шишупалы",
+  "strict": [
+    "Шишупала"
+  ],
+  "forms": [
+    "shishupal",
+    "sisupal",
+    "шишупал"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

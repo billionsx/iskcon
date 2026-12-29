@@ -1,0 +1,206 @@
+# Бриф куратора · jagadisha-pandit
+
+Материал, который конвейер НЕ внёс в книгу автоматически.
+Он не выброшен (ЗКН-П009) — он ждёт решения человека.
+
+## Пустые упоминания — имя есть, факта нет: 190
+
+ЗКН-П016: факт, который не даёт ни события, ни труда, ни учения, ни славы,
+ни связи, в книгу о личности не входит. Он здесь — реши сам.
+
+- **ЧБ Антья 8.28** — С радостью пришли Шри Джагадиша Пандита и Хиранья Бхагавата, которые оба были опьянены расами экстатической любви к Кришне.
+- **ЧЧ Ади 10.70** — Тридцать первой ветвью был Джагадиша Пандит, а тридцать второй — Хиранья Махашая, которому Господь Чайтанья, будучи еще ребенком, явил Свою беспричинн
+- **ЧЧ Ади 10.70** — В кришна-лиле Джагадиша Пандит был великим танцором по имени Чандрахаса. Что же касается Хираньи Пандита, то говорится, что однажды, когда Господь Нит
+- **ЧЧ Ади 11.30** — Джагадиша Пандит, пятнадцатая ветвь среди последователей Господа Нитьянанды, был способен освободить весь мир. Подобная нектару любовь к Кришне излива
+- **ЧЧ Антья 6.62** — Там также были Дхананджая, Джагадиша, Парамешвара дас, Махеша, Гауридас и Хода Кришнадас. | 
+- **ПЛ 1.acknowledgments.2** — Аграхья дас Арундхати-деви даси Ачарья-деви даси Ашта-сакхи-деви даси Баладева Видьябхушана дас Балай-деви даси Барадраджа дас Бимала-деви даси Брахма
+- **ПЛ 1.31.153** — 1. Шриман Рупануга дас Адхикари 2. Шриман Бхагаван дас Адхикари 3. Шриман Шьямасундара дас Адхикари 4. Шриман Сатсварупа дас Адхикари 5. Шриман Каранд
+- **ПЛ 2.acknowledgments.2** — Аграхья дас Арундхати-деви даси Ачарья-деви даси Ашта-сакхи-деви даси Баладева Видьябхушана дас Балай-деви даси Барадраджа дас Бимала-деви даси Брахма
+- **ПЛ 2.40.45** — Джагадиша: Прабхупада собрал всех членов Джи-би-си в Лос-Анджелесе, и там некоторые из них получили санньясу. Там же мы распределили между собой зоны 
+- **ПЛ 2.45.31** — В письме к Джагадише Прабхупада писал: | 
+- **ПЛ 2.45.38** — Январь 1972 года «Всегда думай о том, где еще можно распространять мои книги», — писал Шрила Прабхупада Джагадише. И преданные находили новые места — 
+- **ПЛ 2.46.95** — Они беседовали менее получаса, а Шрила Прабхупада уже готов был высказать смелую просьбу. Недавно Джагадиша, секретарь Джи-би-си в Чикаго, упомянул, ч
+- **ПЛ 2.47.109** — После лекции Прабхупада отправился к себе в комнату. Туда же пришли Брахмананда Свами, Сатсварупа дас Госвами, Харикеша, Джагадиша и Упендра. Когда за
+- **ПС 8.61** — “В этом стихе Чайтанья Махапрабху обращается к Верховному Господу, называя Его Джагадиша. Слово джагат значит "вселенная", а иша значит "повелитель". 
+- **БР 1.21** — All glories to Sri Gadadhara Pandita Gosvami who was the greatest inheritor of the Power of Mahaprabhu and whose devotional qualities overflowed their
+- **БР 1.22** — All glories to Srivasa Pandita who was the greatest of all the devotees and whose devotional character was unobtainable even by the Gods.21 | 
+- **БР 1.26** — All glories to Gadadhara Dasa Pandita, Jagadisa and Kashishwara.25 | 
+- **БР 1.174** — Srivasa Pandita always admired Sri Pandita Gadadhara and considered him more dear than his own life.  171 | 
+- **БР 1.176** — Nor could they grasp what sort of love prevailed between Pandita Sri Gadadhara and Dasa Gadadhara.173 | 
+- **БР 1.204** — Lokanatha, Bhugarva, Pandita Kasiwara, Sri Paramananda and the other devotees all showered thier love on Gopala Bhatta.202-203 | 
+- **БР 1.369** — Hrdaya Caitanya belonged to the branch of Gauridasa Pandita and was a devout follower of Krsna Caitanya and NItya nanda.368 | 
+- **БР 1.430** — Sri Jahnavi devi, the daughter of Swrya Pandita and the wife of Sri Nityananda, was adored by the whole world.430 | 
+- **БР 1.442** — As a scholar of Bhagavat and other scriptures views of Pandits on the subjects of Sankhya, Mimansaka and others.443 | 
+- **БР 1.517** — Sri Pandita Gadadhara and others were empowered by Prabhu Himself, also helped the people very kindly to obtain devotion to Krsna. 521 | 
+- **БР 1.709** — As he wondered, Sri Jiva saw many Vaisnavas who were happy to meet him and took him directly to the cottage of Srivasa Pandita where Nityananda Prabhu
+- **БР 1.777** — The news of the worldly disappearance of Pandita Gosvami | 
+- **БР 1.778** — Before he could reach Yajapura he came to know that Gadadhara Pandita Gosvami had disappeared from the world.871 | 
+- **БР 1.780** — Pandita Gosvami consoled him very much through a dream and advised him to go to Gaudadesa again.873 | 
+- **БР 2.3** — All glories to Gadadhara Pandita, Srivasa, Sri Svarupa, Vakreswara and Haridasa.3 | 
+- **БР 2.5** — All glories to Pundarika Vidyanidhi, Sri Jagadananda Pandita and Sanjaya.5 | 
+- **БР 2.47** — "Nimai Pandita of Nadia, who is an incarnation of God--a beautiful looking man, as effulgent as the Sun--left his house and went to Kantakanagara.  He
+- **БР 2.166** — By chance a world renowned scholar paid a visit to Navadvipa.  He advertised himself as the representative of Sri Sarasvati devi by whose mercy he had
+- **БР 2.167** — The scholar had heard of the academic fame of Nimai Pandita but seeing that Nimai was merely a boy he did not consider him a competitor.  Nevertheless
+- **БР 2.169** — Mahaprabhu went to Gaya with many followers and returned from Gaya as a transformed person.  With the aim of teaching  entire mankind.  He began to de
+- **БР 2.170** — The people of Nadia had never identified Nimai as the Supreme Lord.  He gave his blessings to Srivasa and other devotees and they gradually came to un
+- **БР 2.175** — Some inferior students laughed at Nimai Pandita because he had delivered those two notorious brothers.  They always tried to criticise Nimai and find 
+- **БР 2.209** — In the book Sri Sadana Dipika written by Sri Radha Krsna Gosvami, the disciple of Sri Haridasa Pandita GOsvami of Vraja, the details of the above ment
+- **БР 2.225** — The service of Sri Gopinatha by Paramananda and Madhu Pandita | 
+- **БР 2.226** — Who can understand how Prabhu revealed himself to his devotees?  Paramananda Bhattacarya and Sri Madhu Pandita were two great devotees whose deep devo
+- **БР 2.227** — When Madhu Pandit saw Madan Mohan he fell at the feet of the Lord, lying flat on the ground.  Suddenly the Lord appeared before them and Madhu Pandita
+- **БР 3.1** — All glories to Sri Gaura Sundara, Nityananda Avadhuta-Haladhara, Advaita Iswara, the Lord of Santipura and Gaura's favorite Sri Pandita Gadadhara.1-2 
+- **БР 3.2** — All glories to Pandita Thakura Srinivasa, the Hari namamrtamagna Haridasa, Sri Svarupa Damodara and Sri Murari Gupta.3-4 | 
+- **БР 3.3** — All glories to Vasudeva Sarvbhauma Mahasaya, Rai Ramananda, the abode of love, Gouridasa, Sri Pandita Vakreswara, narahari, Sri Mukunda and Kashiswara
+- **БР 3.4** — All glories to Jagadisha, Gauridasa, Dhananjaya, Sanatana, Rupa, Jiva, Gopala, Bhujarva, Lokenatha and Raghunatha Bhatta. 7-8 | 
+- **БР 3.12** — Srinivasa was anxious to go to Nilacala.  He worried whether or not he would get the association of Prabhu, whether the associates of Prabhu would fav
+- **БР 3.36** — In his sleep Srinivasa dreamed that Prabhu Sri gauranga surrounded by his asscoiates looked like Purandara, the king of the demigods, sitting with his
+- **БР 3.41** — Sri Pandita Gosvami was sitting alone in a solitary place. His mental state was beyond description.  His moon-like face and beautiful body had grown p
+- **БР 3.42** — Gadadhara eagerly embraced Srinivasa and they cried madly in utter misery, soaking each other with tears.  Although Gadadhara was in a wretched state 
+- **БР 3.45** — Srinivas fell at the feet of Vakreswara Pandita who most affectionately embraced the boy.  He said, "It is good that you have come, my dear son.  Maha
+- **БР 3.67** — For a second time Srinivasa went to the house of Pandita Gosvami who permitted him to eat mahaprasad.  Srinivasa became emotional and began to cry.  H
+- **БР 3.71** — Meeting Srinivasa, Thakura Narahari embraced him affectionately and began to cry.  He asked Srinivas about the condition of the companions of Mahaprab
+- **БР 3.73** — Srinivasa asked them eagerly whether there was any news of Sri Gosvami but they not answer.  After a long time they could only say that Sri Pandita Go
+- **БР 4.64** — Sri Murari Gupta, Srivasa Pandita, Damodara, Sanjay, Vijay, Suklambhara Brahmacari, Gadadhara Dasa, and others who were dear associates of Mahaprabhu,
+- **БР 4.100** — Devotees like Surya Dasa, Pandita Gauri Dasa, Mahesh Pandita and others bestowed their mercy upon him.91 | 
+- **БР 4.185** — The wise Srinivasa attracted the hearts of all people of Ekchakra when he visited the house of Harai Pandita the father of Nityananda Prabhu.167 | 
+- **БР 4.238** — "My dear Sanatana my dear Rupa Raghunatha Bhatta, Sri Kasiswar Pandita you were the ocean of devotional qualities," he shouted. | 
+- **БР 4.303** — The affection of Sri Krsna Pandita for Srinivasa | 
+- **БР 4.304** — Sri Caitanya Mahaprabhu's associate Krsna Pandita, was very glad to meet Srinivasa.272 | 
+- **БР 4.307** — Who can describe the affection that Sri Krsna Pandita showed for Srinivasa.  He announced Srinivasa's arrival to everyone.275 | 
+- **БР 4.403** — Paranadana Puri and Sri Madhu Pandita became very happy to meet Srinivasa.363 | 
+
+## Кандидаты (голое имя — нужен взгляд куратора): 329
+
+- **ЧБ Ади 6.20** · `k1-books-app` — Господь ответил: «Если вы хотите спасти Мне жизнь, то сейчас же ступайте в дом двух брахманов. Стихи 21–23 Джагадиша и Хиранья — великие преданные, и то, что Я желаю, нах
+- **ЧЧ Ади 11.26** · `k1-books-app` — Гауридас Пандит, олицетворение самого возвышенного преданного служения в любви к Богу, обладал величайшей силой: он мог получать и давать другим эту любовь. | Шрила Бхакт
+- **ЧЧ Ади 12.17** · `k1-books-app` — Когда Адвайта Ачарья услышал от Своего пятилетнего сына Ачьютананды эти правдивые слова, Он ощутил великую радость. | В своем комментарии к стихам 13 – 17 Бхактисиддханта
+- **ЧЧ Ади 12.27** · `k1-books-app` — Других сыновей Адвайты Ачарьи звали Шри Баларама, Сварупа и Джагадиша. | В книге на санскрите «Адвайта-чарита» говорится, что Баларама, Сварупа и Джагадиша были четвертым
+- **ЧЧ Ади 14.39** · `k1-books-app` — Однажды в день экадаши Господь, притворясь больным, попросил принести Ему прасада от подношения Господу Вишну из дома Хираньи и Джагадиши. | В четвертой главе Ади-кханды 
+- **ЧЧ Антья 6.63** · `k1-books-app` — Уддхарана Датта Тхакур и многие другие ближайшие спутники Господа Нитьянанды также сидели вместе с Ним на возвышении. Никому не под силу перечислить их всех. | Шрила Бхак
+- **ШБ 7.9.55** · `k1-books-app` — Нарада Муни сказал: Махараджа Прахлада был лучшим отпрыском рода асуров, всегда ищущих материального счастья. Сам Бог, Верховная Личность, готов был даровать ему любые ми
+- **ПЛ 2.45.135** · `k1-books-app` — Секретарь Прабхупады, Тамала Кришна Госвами, составил письмо за своей подписью. Прабхупада тоже поставил свою подпись, напротив слова «одобрено». В письме говорилось, что
+- **БР 3.44** · `k1-books-app` — Rai Ramananda used to come everyday to the house of Sarvabhauma where they would sing the glories of Sri Gaura.  Srinivasa went to Sarvabhauma's house where he met both o
+- **БР 3.59** · `k1-books-app` — Srinivasa went to the seashore and saw the tomb of Haridasa Thakura.  He paid his heartfelt homage before the tomb by throwing himself on the ground.  He remembered the a
+- **БР 5.103** · `k1-books-app` — O Srinivasa just see Mathua where Krsna enacted many pastimes.  This is the house of the gardener Sudama who was a favorite friend of Krsna.  Here Krsna killed the Kansa'
+- **БР 5.145** · `k1-books-app` — Raghunatha Dasa Gosvami had no desire for a house an dspent both day and night under a tree.  One day Sanatana Gosvami went to visit Gopala Bhatta's house and take his ba
+- **БР 5.151** · `k1-books-app` — A kunja called Saval was on the North side of Shyama Kunda near Manas Pavana ghat.  This place, where the five Pandavas stood as trees, is very dear to Radhika.  Srinivas
+- **БР 8.9** · `k1-books-app` — The brahmin went on to say that Nimai had deprieved the inhabitants of Nadia from his sweet association.  After visiting all the holy places Nimai had taken up residence 
+- **БР 8.32** · `k1-books-app` — Nityananda wanted to visit many places of religious importance and his pilgrimage has been described in Sri Caitanya Bhagavata.  He visited places on both banks of the Ga
+- **БР 9.62** · `k1-books-app` — Having learnded their program, Srinivasa happily went back to Jajigrama and met Ramacandra Kaviraja and the others.  He told Ramacandra everything and they selected a pla
+- **БР 9.80** · `k1-books-app` — It was decided that on that day Srinivasa would recite verses fromt he Bhagavatam and explain their meanings.  Raghunandana was happy with this decision and at once arran
+- **БР 10.52** · `k1-books-app` — The people of Khardaha heard about her journey and came out to meet her.  She entrusted responsibilities to the correct persons and then gave some important information t
+- **БР 10.55** · `k1-books-app` — As they approached Navadvipa, each member of the travelling party hoped to visit the holy place although the memory of Mahaprabhu saddened them.  As they entered the holy
+- **БР 10.57** · `k1-books-app` — In the morning the travelling party started for Kantaka Nagara and on their way Krsnadasa of Akaihata joined them.  Yadunandana and others warmly welcomed them to the hou
+- **БР 10.74** · `k1-books-app` — The manifestation of Mahaprabhu in the sankirtana pavilion       While listening to the sankirtana Lord Gaura Rai decided to reveal himself clearly in that place.  Within
+- **БР 10.76** · `k1-books-app` — The sudden appearance and disappearance of Mahaprabhu within that sankirtana created a sense of despair amongst the entire audience.  Upon the disappearnce of the Lord, p
+- **БР 11.21** · `k1-books-app` — Sri Jahnava visited the Mathura temples of Varaha and Kesava deva and left the next morning for Vrndavana.  The Vaisnavas of Mathura accompanied Sri Jahnava on her journe
+- **БР 11.28** · `k1-books-app` — Sridasa Gosvami lived at Radhakunda when Sri Isvari arrived in Vrndavana and although he wanted to meet her he did not have the strength to walk to Vrndavana.  Since the 
+- **БР 11.41** · `k1-books-app` — The Gosvamis fixed a date for Sri Isvari's return to Gauda mandir and Vaisnavas from all areas gathered to bid her farewell.  Sri Jahnava wept contiunously during her fin
+- **БР 11.63** · `k1-books-app` — Ojha performed the ceremony which celebrates the time that a Hindu child can take rice for the first time and other social ceremonies as the child grew and grew.  When it
+- **БР 11.77** · `k1-books-app` — The younger brother of Nitai also lamented, wanting to know why the sannyasi had not also taken him.  One brahmin anxiously asked the crowd which direction the sannyasi h
+- **БР 11.87** · `k1-books-app` — In hs madness Harai would call out to Nitai requesting him to come and sit on his lap for he had not seen him in such a long time.  Other times he would call Nitai to acc
+- **БР 11.95** · `k1-books-app` — Jahnava devi could not sleep that night.  Sitting in a lonely place she contemplated her misfortune that she could not see her father-in-law and mother-in-law.  She could
+- **БР 12.316** · `k1-books-app` — On the day of the new moon, Jagadisha and Hiranya Govardhana prepared many items of food for Sir Visnu.  The brahmins Jagadisha and Hiranya Govardhana prepared many items
+- **БР 12.317** · `k1-books-app` — Look at that house where Jagadisha and Hiranya used to live who had a very good relations with Jaganatha Misra.1115 | 
+- **БР 12.449** · `k1-books-app` — "Look sri Nivasa, this is the path from which Prabhu stgarted his nadia town.  During his travel in the streets of Nadia Prabhu halted at the house of Srivasa and being v
+- **БР 12.549** · `k1-books-app` — This was the place where Prabhu Gamachandra had been thinking that he had revealed in the earth for preaching devotional love for Krishna. So he had decided that coming b
+- **БР 12.598** · `k1-books-app` — Nityananda used to swim happily in the Ganges then run to the house of Srivasa to see his mother.  Gaurahari also visited the house of Srivasa regularly along with Nityan
+- **БР 12.691** · `k1-books-app` — After spending a pleasant time with his companions Prabhu returned home.  Prabhu ordered the people of Nadia to be absorbed in sankirtana and following the Lord's order t
+- **БР 12.783** · `k1-books-app` — Prabhu Nityananda, looking more beautiful than Cupid in His ornamental dress, reached Khardaha along with his followers. Narahari has explained in his songs that Prabhu N
+- **БР 12.796** · `k1-books-app` — At that time a brahmana named Suryadasa, who had earned the title of Sarkhela by serving in the court of the Yavana king, lived at Saligrama near Navadvipa.  He had four 
+- **БР 12.798** · `k1-books-app` — In the morning he went to the house of the brahmana and bowed to his feet saying, "I agree to your proposal.  Please don't delay."  The happy brahmana took four persons w
+- **БР 15.2** · `k1-books-app` — Glory to Narahari, Raghunandana, Vijaya, Vasu Ramananda, Jagadisa, Sri Sankaranandamaya and Kashimisra.  Glory to Kashiswara, Karnapura, Chakravarty  and Sri Nath Thakura
+- **БР 15.10** · `k1-books-app` — Thereafter Kisore, Murari, Damodara and other disciples of Syamananda held a grand festival in Dharenda village.  Seeing Syamananda, the people of the village forgot all 
+- **ЧБ Ади 1.100** · `k1-books-app` — В Ади-кханде Господь ест зерновую пищу, приготовленную в доме Джагадишы и Хираньи в день экадаши. | Дни явления Господа, экадаши и некоторые двадаш́е, именуют хари-ва̄сар
+- **ЧБ Мадхья 6.5** · `k1-books-app` — Вся слава дорогому Господу Рупы и Санатаны! Вся слава Господу, жизни и душе Джагадиши и Гопинатхи! Гопинатха был зятем Сарвабхаумы. | 
+- **ЧБ Мадхья 7.4** · `k1-books-app` — Вся слава Господу Джагадише-Гопинатхе! Вся слава спутникам Господа Гаурачандры! | 
+- **ЧБ Мадхья 8.111** · `k1-books-app` — Каждый вечер в доме Шривасы начинался киртан, за исключением некоторых ночей, когда киртан проходил в доме Чандрашекхары. Стих 112-116 Нитьянанда, Гададхара, Адвайта, Шри
+- **ЧБ Мадхья 11.3** · `k1-books-app` — Вся слава Рупе и Санатане, которых обожает Господь! Вся слава Господу, который пребывает в сердцах Джагадиши и Гопинатхи! | 
+- **ЧБ Мадхья 13.251** · `k1-books-app` — "Вся слава Ачарьям, которые наслаждаются, повторяя собственные имена!" Вся слава Нитьянанде, который делает всё для удовольствия Господа Чайтаньи! "Необходимо знать, что 
+- **Особые наставления, касающиеся живописи · 70-04 · 15** · `k1-books-app` — По поводу плакатов «Бриджабаси»: бери только наши картины, изображающие Кришну с коровами, с гопи; только Кришну, не бери изображения полубогов. Такие картины нам вполне 
+- **Ссуды, управление, деньги и счета · 74-12 · 28** · `k1-books-app` — Думаю, что ты должен немедленно постараться приобрести эту церковь в Торонто. Немедленно бери ее. Здания церквей всегда дешевле, потому что на них не так велик спрос. Поэ
+- **Институт Бхактиведанты · 75-09 · 3** · `k1-books-app` — По поводу земли военной базы в Далласе: направь, пожалуйста, это предложение Сварупа-Дамодаре и переписывайся по этому поводу с ним. Она может нам понадобиться для Инстит
+- **Институт Бхактиведанты · 75-09 · 4** · `k1-books-app` — В ответ на твое письмо от 21 сентября: да, это очень хорошая мысль — собраться во время майяпурской встречи, чтобы обсудить во всех подробностях Институт Бхактиведанты. Д
+- **Важность распространения, цели и результаты распространения книг · 72-02 · 30** · `k1-books-app` — Я очень рад, что ты вкладываешь все силы в самое широкое распространение книг и журналов по всей Канаде. Не так важно количество проданных книг, как искренность, которую 
+- **Важность распространения, цели и результаты распространения книг · 73-01 · 40** · `k1-books-app` — Особенно меня радуют твои сообщения о грандиозном распространении книг в Канадской зоне. Это очень и очень благоприятный знак. Ты хорошо прогрессируешь, сейчас мне это яс
+- **Важность распространения, цели и результаты распространения книг · 71-01 · 51** · `k1-books-app` — То, что ты делаешь упор на распространение книг, совершенно правильно. Насколько я понимаю, в северных центрах сейчас очень холодно, и все же ты сообщаешь о том, что пред
+- **Распространение книг в колледжах, библиотеках и университетах · 70-12 · 11** · `k1-books-app` — Эти выступления в школах и колледжах — самая важная задача. Если школы заинтересуются нашей философией и мы сможем представить там эти книги, это будет нашим успехом. Нек
+- **Распространение книг в колледжах, библиотеках и университетах · 71-04 · 22** · `k1-books-app` — Твой отчет о деятельности храмов в твоей зоне очень вдохновляет. Во всех этих центрах ты должен особое внимание уделять программе распространения книг в школах, колледжах
+- **Распространение книг среди влиятельных людей · 70-02 · 14** · `k1-books-app` — По поводу того, куда девать глаза на санкиртане, твое предложение смотреть прямо людям в лицо и стараться убедить их в честности нашего Движения, лучше всего. Нет необход
+- **Распространение книг от двери к двери · 71-09 · 4** · `k1-books-app` — У тебя есть все возможности распространять Движение сознания Кришны. Это факт. Поэтому трудись с энтузиазмом и терпением, и твои попытки, по милости Кришны, увенчаются ус
+- **Распространение книг от двери к двери · 72-02 · 16** · `k1-books-app` — Путешествующая группа санкиртаны и чтение лекций в школах и колледжах, которые ты сейчас организовываешь, это великолепные предложения. Думаю, что это наилучшая программа
+- **Распространение книг от двери к двери · 73-07 · 21** · `k1-books-app` — Ты подаешь прекрасный пример, лично выезжая с путешествующей группой. Ведическая концепция командира состоит в том, что он должен находиться на переднем крае битвы, а не 
+- **Распространение книг от двери к двери · 73-07 · 22** · `k1-books-app` — Относительно твоего намерения открывать новые центры: я ощутил пульс вашей страны, и могу сказать, что где бы ты ни открыл хотя бы маленькое отделение, оно будет развиват
+- **Распространение книг от двери к двери · 73-08 · 23** · `k1-books-app` — Устанавливать Божества в движущемся транспорте не очень хорошо. Всегда есть опасность, что Они упадут и разобьются. У Судамы это уже случилось. Зачем сейчас вводить покло
+- **Распространение книг от двери к двери · 73-08 · 25** · `k1-books-app` — Что касается храма в Реджине, если он уже открыт, то поддерживай его, а если нет, то нам сейчас не надо открывать новые храмы, особенно в маленьких городах. Лучше посылат
+- **Распространение книг и одежда · 73-07 · 4** · `k1-books-app` — Я не возражаю против того, чтобы выходить в западной одежде на распространение моих книг. Нет необходимости всегда носить традиционные одежды, но шикха и тилака должны бы
+- **Распространение книг и одежда · 74-06 · 7** · `k1-books-app` — Что касается приемов распространения книг, нормально, что преданные одеваются так же, как и те молодые люди, которым они продают книги. Главное, что невинные люди получаю
+- **Распространение книг и храмовое поклонение · 73-08 · 15** · `k1-books-app` — Устанавливать Божества в движущемся транспорте не очень хорошо. Всегда есть опасность, что Они упадут и разобьются. У Судамы это уже случилось. Зачем сейчас вводить покло
+- **Распространители книг должны читать книги · 74-06 · 5** · `k1-books-app` — Что касается приемов распространения книг, нормально, что преданные одеваются так же, как и те молодые люди, которым они продают книги. Главное, что невинные люди получаю
+- **Распространение книг и разные наставления · 74-05 · 7** · `k1-books-app` — Санкиртана — это одна из частей вайшнавизма. Все наши виды деятельности — это части вайшнавизма. Поэтому в Далласе надо развивать и санкиртану тоже. | ПШП Джагадише, 10 м
+- **Бизнес · 71-01 · 38** · `k1-books-app` — То, что наши преданные в монреальском центре в зимние месяцы ходят на работу, это не очень хорошо, но если другого выхода нет, то что ж делать, пусть ходят. Если они могу
+- **Бизнес · 74-01 · 60** · `k1-books-app` — По поводу развертывания бизнеса «Духовного Неба» в Канаде: лучше всего было бы, если бы ты нашел компетентного управляющего, чтобы тебе не приходилось тратить все свое вр
+- **Бизнес · 75-11 · 78** · `k1-books-app` — Относительно фермы в Новом Орлеане: не надо производить сахар. Просто кипяти сок и делай мелассу. Вы можете употреблять мелассу в пищу вместо сахара. Кипятите сок до тех 
+- **Бизнес · 71-01 · 119** · `k1-books-app` — То, что денег не хватает, означает только одно — дурное управление. Я своими глазами видел, как преданные продают книги, а деньги не возвращают. Это что такое? Это нужно 
+- **Песни и бхаджаны · 74-12 · 12** · `k1-books-app` — Я считаю, что нет необходимости использовать эти разнообразные музыкальные таланты для распространения сознания Кришны. Скорее я хотел бы видеть, как люди строго следуют 
+- **Джапа · 69-10 · 27** · `k1-books-app` — По поводу того, что ты слышал, будто можно пренебречь ежедневным минимумом в шестнадцать кругов, это неверно. Каждый должен строго придерживаться правила шестнадцати круг
+- **Джапа · 70-02 · 34** · `k1-books-app` — Повторяя, мы должны сосредоточить свой ум на звуковой вибрации, и тогда все проявится одно за другим: и образ, и качества, и игры и прочие атрибуты Господа. В этом состои
+- **Джапа · 74-06 · 53** · `k1-books-app` — Ты пишешь, что он повторяет по четырнадцать кругов в день. Ты опытен и знаешь, что надо делать в таких случаях, просто вдохновляй его повторять по шестнадцать кругов. Нас
+- **Хари-нама и храмовое поклонение · 73-08 · 14** · `k1-books-app` — Устанавливать Божества в движущемся транспорте не очень хорошо. Всегда есть опасность, что Они упадут и разобьются. У Судамы это уже случилось. Зачем сейчас вводить покло
+- **Хари-нама-санкиртана · 69-09 · 33** · `k1-books-app` — Насколько я понял, Кришна вдохновляет вас увеличить детройтский центр, потому что ты пишешь, что скоро будет напечатана статья в крупнейшей газете Детройта, и ты уже дого
+- **Хари-нама-санкиртана · 74-12 · 61** · `k1-books-app` — Я считаю, что нам нет необходимости использовать различные музыкальные таланты для распространения сознания Кришны. Я бы предпочел увидеть людей, строго следующих путем Г
+- **Фермы и простая жизнь · 75-11 · 48** · `k1-books-app` — Что касается расширения фермы в Новом Орлеане, да, если у тебя прибавилось людей, можно расширять земли. Запасай гхи с фермы и, если возможно, открой в городе ресторан, ч
+- **Независимость · 75-11 · 13** · `k1-books-app` — По поводу фермы в Новом Орлеане: не надо делать сахар. Просто кипяти сок и делай патоку. Патоку можно есть вместо сахара. Кипяти сок, пока он не начнет кристаллизоваться,
+- **Чистота и пунктуальность · 70-02 · 7** · `k1-books-app` — Нет ничего дурного в том, что преданные поют в храме в то время, когда Божества отдыхают. Может быть, ты слышал, что здесь, в Лос-Анджелесе, в храме ведется круглосуточны
+- **Чистота и пунктуальность · 74-05 · 29** · `k1-books-app` — Ты прав в том, что нужно поддерживать поклонение Божествам, это самое главное. Я знаю, что Нандарани умеет ухаживать за Божествами, но она, кажется, работает с детьми. Тв
+- **Чистота и пунктуальность · 74-12 · 35** · `k1-books-app` — Что касается оборудования дома Божеств в Далласе мраморными алтарями — сейчас в этом нет необходимости, а там посмотрим. Сейчас займись здоровьем, образованием и заботой 
+- **Одевание, омовение и украшение Божеств и поклонение Им · 71-01 · 33** · `k1-books-app` — Я получил приложенные тобой к письму фотографии великолепного алтаря в твоем старом храме на Беверли-стрит. Он привлекателен, а это и есть его предназначение. Так что сде
+- **Одевание, омовение и украшение Божеств и поклонение Им · 72-03 · 41** · `k1-books-app` — Что касается укладывания Божеств спать, есть несколько мантр, но на санскрите или на английском — смысл один и тот же. Поэтому, так же, как ты обращаешься к любимому госп
+- **Одевание, омовение и украшение Божеств и поклонение Им · 73-01 · 55** · `k1-books-app` — Да, это правильно. Божества не нужно омывать водой или чем-то еще. Всегда омывай Их мантрами. Конечно, большие Божества нужно омывать ежедневно! Разве Верховная Личность,
+- **Джхулана-ятра · 73-01 · 1** · `k1-books-app` — Ни против приклеивания украшений воском, ни против качания Божеств на качелях во время торжества в храме на воскресной программе возражений нет, при условии, что есть рос
+- **Проповедь, пение святых имен и поклонение Божествам · 73-08 · 19** · `k1-books-app` — Устанавливать Божества в движущемся транспорте не очень хорошо. Всегда есть опасность, что Они упадут и разобьются. У Судамы это уже случилось. Зачем сейчас вводить покло
+- **Разные наставления · 69-10 · 6** · `k1-books-app` — Относительно изображения Господа Чайтаньи, которое у тебя снаружи храма: это не хорошо. Мы не должны размещать наших Божеств, как статуи, на открытом воздухе. | ПШП Джага
+- **О преданном служении · 70-02 · 31** · `k1-books-app` — Аштанга-йога лучше карма-йоги, а гьяна-йога находится на одном уровне с аштанга-йогой. Но бхакти-йога — это конечная цель всех видов йоги. Иными словами, карма-йога, гьян
+- **Изучение философии сознания Кришны · 70-02 · 19** · `k1-books-app` — Я также рад узнать, что теперь у тебя есть храм и полные энтузиазма энергичные преданные. Это очень вдохновляет. Пожалуйста, держи в центре внимания распространение нашег
+- **Экзамены и аттестация по философии · 69-09 · 13** · `k1-books-app` — Я получил из твоего центра работы, написанные в день экзамена на Джанмаштами, но там не было никаких взносов. Полагаю, они придут отдельным отправлением. | ПШП Джагадише,
+- **Высшее образование, колледжи варнашрамы · 74-11 · 19** · `k1-books-app` — Я также получил приложенные вырезки из Оттавы и информацию о земле. Вопрос по этой земле должен рассмотреть Джи-Би-Си. Если ее можно достойно использовать, это хорошо — д
+- **Изучение санскрита и других языков · 77-04 · 42** · `k1-books-app` — Наших учеников нужно обучать английскому и санскриту, чтобы в будущем они могли читать наши книги. Это поможет им сделаться магистрами и докторами философии. Я хочу ни мн
+- **Сознание Кришны и академическое образование · 75-02 · 20** · `k1-books-app` — Я очень рад, что Вам так интересно Движение сознания Кришны. Вы образованный человек и можете прекрасно использовать свое образование в служении Кришне. Мне нравится Ваша
+- **Открытие гурукул · 74-04 · 7** · `k1-books-app` — Я думаю, что ты как раз тот человек, который сможет нести ответственность за школу. Особенно приятно слышать, что мальчики становятся первоклассными проповедниками. Это о
+- **Открытие гурукул · 76-05 · 10** · `k1-books-app` — Прими, пожалуйста, мои благословения. Сим уведомляю, что получил твое письмо от 29 апреля 1976, с приложением фотокопии твоего письма, касающегося организации гурукулы. С
+- **Для чего нужны гурукулы · 74-04 · 15** · `k1-books-app` — Мне придает уверенности известие о том, что гурукула развивается нормально. Важность [развития] школы в Далласе невозможно переоценить, как для самого Движения ИСККОН, та
+- **Управление гурукулами · 74-06 · 22** · `k1-books-app` — Из твоего отчета ясно, что переезд старших мальчиков гурукулы (старше 10 лет) прошел успешно. Я рад, что они размещены в чистом доме с электричеством, горячей и холодной 
+- **Управление гурукулами · 76-01 · 27** · `k1-books-app` — Еще одно: вы ожидаете от ББТ займа в 150 000 долларов, но ББТ уже принял на себя ответственность за Бомбей, Курукшетру, Майяпур, так что деньги ушли в Индию. Поэтому не д
+
+## Омонимы (нарицательное, в книгу не идут): 48
+
+- БР 12.420 · `k1-books-app`
+- БР 12.578 · `k1-books-app`
+- БР 12.803 · `k1-books-app`
+- ЧБ Ади 6.27 · `k1-books-app`
+- ЧБ Ади 9.198 · `k1-books-app`
+- ЧБ Мадхья 2.25 · `k1-books-app`
+- ЧБ Мадхья 18.100 · `k1-books-app`
+- ЧБ Антья 8.34 · `k1-books-app`
+- Bhakti-Ratnakara.EN.txt, offset 791676 · `k2-archive`
+- Bhakti-Ratnakara.EN.txt, offset 847748 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2381316 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2423082 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2510201 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2591693 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2652764 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2655737 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2659722 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 2738478 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3099042 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3456610 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3514298 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3520187 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3533085 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3902548 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 3962104 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 4465877 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 4733457 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 4816170 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 4909169 · `k2-archive`
+- VrindavanaDasa_Chaitanya-Bhagavata.RU.txt, offset 4967507 · `k2-archive`

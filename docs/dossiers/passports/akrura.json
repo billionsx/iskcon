@@ -1,0 +1,42 @@
+{
+  "entity_id": "akrura",
+  "names": [
+    "Akrura",
+    "Akrūra",
+    "Акрура"
+  ],
+  "short": "Акрура",
+  "full": "Акрура",
+  "gen": "Акруры",
+  "strict": [
+    "Акрура"
+  ],
+  "forms": [
+    "akrur",
+    "акрур"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

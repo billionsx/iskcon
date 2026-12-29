@@ -1,0 +1,42 @@
+{
+  "entity_id": "jarasandha",
+  "names": [
+    "Jarasandha",
+    "Jarāsandha",
+    "Джарасандха"
+  ],
+  "short": "Джарасандха",
+  "full": "Джарасандха",
+  "gen": "Джарасандхы",
+  "strict": [
+    "Джарасандха"
+  ],
+  "forms": [
+    "jarasandh",
+    "джарасандх"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

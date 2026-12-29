@@ -1,0 +1,142 @@
+name: Deploy API (Cloudflare Workers)
+
+on:
+  workflow_dispatch:
+    inputs:
+      rebuild_fts:
+        description: "Пересобрать поисковый индекс стихов (тяжело: ~70 тыс. строк записи при суточном пределе 100 тыс.)"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - 'apps/api/**'
+      - '.github/workflows/deploy-api.yml'
+
+jobs:
+  deploy:
+    # Образ закреплён (аудит 24.12.2026, К6).
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install deps
+        run: bun install
+      - name: Deploy to Cloudflare Workers
+        working-directory: apps/api
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: bunx wrangler deploy 2>&1 | tee /tmp/deploy.log
+
+      - name: Ensure DB indexes (idempotent)
+        working-directory: apps/api
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: bunx wrangler d1 execute iskcon-db --remote --file migrations/0003_perf_indexes.sql
+
+      - name: Ensure user-accounts schema (idempotent)
+        working-directory: apps/api
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: bunx wrangler d1 execute iskcon-db --remote --file migrations/0004_user_accounts.sql
+
+      - name: Ensure calendar schema (idempotent)
+        working-directory: apps/api
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: bunx wrangler d1 execute iskcon-db --remote --file migrations/0005_gcal_calendar.sql
+
+      - name: Ensure japa schema (idempotent)
+        working-directory: apps/api
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: bunx wrangler d1 execute iskcon-db --remote --file migrations/0006_japa.sql
+
+      - name: Ensure sadhana-day schema (idempotent)
+        working-directory: apps/api
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: bunx wrangler d1 execute iskcon-db --remote --file migrations/0007_sadhana_day.sql
+
+      - name: Ensure notes schema (idempotent)
+        working-directory: apps/api
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: bunx wrangler d1 execute iskcon-db --remote --file migrations/0008_notes.sql
+
+      - name: Ensure darshan schema (idempotent)
+        working-directory: apps/api
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: bunx wrangler d1 execute iskcon-db --remote --file migrations/0009_darshan.sql
+
+      # ── ПОИСКОВЫЙ ИНДЕКС СТИХОВ: НЕ ПЕРЕСОБИРАЕТСЯ НА КАЖДОМ ДЕПЛОЕ ──
+      # 0010_search_fts.sql делает DELETE всего индекса и INSERT всех стихов заново: ~70 тыс.
+      # строк записи при суточном пределе D1 в 100 тыс. Раньше шаг шёл на КАЖДОМ деплое API —
+      # два деплоя в сутки выбивают предел записи (вероятная причина падения шага Verify 01.09.2026;
+      # лог того запуска истёк, подтвердить нельзя).
+      # Теперь на push только сверка: сколько стихов в базе и сколько в индексе. Пересборка —
+      # вручную (workflow_dispatch, rebuild_fts=true), осознанно и не чаще раза в сутки.
+      - name: Search FTS index — сверка (пересборка только вручную)
+        working-directory: apps/api
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          REBUILD: ${{ github.event.inputs.rebuild_fts || 'false' }}
+        run: |
+          set +e
+          OUT=$(bunx wrangler d1 execute iskcon-db --remote --json \
+            --command "SELECT (SELECT COUNT(*) FROM verses) AS verses, (SELECT COUNT(*) FROM verse_fts) AS fts;" 2>&1)
+          V=$(echo "$OUT" | grep -oE '"verses": *[0-9]+' | grep -oE '[0-9]+' | head -1)
+          F=$(echo "$OUT" | grep -oE '"fts": *[0-9]+' | grep -oE '[0-9]+' | head -1)
+          echo "::notice::стихов в базе: ${V:-?} · в поисковом индексе: ${F:-?}"
+          if [ "$REBUILD" = "true" ]; then
+            echo "::notice::пересборка индекса запрошена вручную"
+            bunx wrangler d1 execute iskcon-db --remote --file migrations/0010_search_fts.sql || exit 1
+          elif [ -z "$V" ] || [ -z "$F" ]; then
+            echo "::warning::сверка индекса не удалась (таблицы verse_fts нет или база не ответила) — индекс НЕ тронут"
+          elif [ "$V" != "$F" ]; then
+            echo "::warning::поисковый индекс отстаёт от базы ($F из $V) — нужна ручная пересборка: rebuild_fts=true"
+          fi
+          exit 0
+
+      - name: Verify notes table is live in D1
+        working-directory: apps/api
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          echo "— columns of notes —"
+          bunx wrangler d1 execute iskcon-db --remote \
+            --command "SELECT group_concat(name) AS cols FROM pragma_table_info('notes');"
+          echo "— indexes on notes —"
+          bunx wrangler d1 execute iskcon-db --remote \
+            --command "SELECT name FROM sqlite_master WHERE type='index' AND tbl_name='notes';"
+          echo "— row count (sanity) —"
+          bunx wrangler d1 execute iskcon-db --remote \
+            --command "SELECT COUNT(*) AS notes_rows FROM notes;"
+
+      - name: Smoke test live /v1/health and record into D1
+        working-directory: apps/api
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set +e
+          WD=$(grep -oiE "https://[a-z0-9.-]+\.workers\.dev" /tmp/deploy.log | head -1)
+          echo "workers.dev: $WD"
+          check () {
+            local url="$1" code
+            for i in $(seq 1 6); do
+              code=$(curl -s -o /tmp/b.json -w "%{http_code}" "$url/v1/health")
+              [ "$code" = "200" ] && break
+              sleep 10
+            done
+            local body
+            body=$(tr -d '\n"'"'"'\\' < /tmp/b.json 2>/dev/null | cut -c1-250)
+            echo "$url/v1/health -> $code"
+            bunx wrangler d1 execute iskcon-db --remote \
+              --command "INSERT INTO deploy_checks (checked_at,target,http_code,body) VALUES (datetime('now'),'$url',${code:-0},'$body');" || true
+          }
+          [ -n "$WD" ] && check "$WD"
+          check "https://api.mahabhava.com"
+          echo "smoke done"

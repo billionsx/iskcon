@@ -1,0 +1,42 @@
+{
+  "entity_id": "satyaki",
+  "names": [
+    "Satyaki",
+    "Sātyaki",
+    "Сатьяки"
+  ],
+  "short": "Сатьяки",
+  "full": "Сатьяки",
+  "gen": "Сатьяки",
+  "strict": [
+    "Сатьяки"
+  ],
+  "forms": [
+    "satyak",
+    "сатьяк"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

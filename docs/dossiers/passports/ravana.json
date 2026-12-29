@@ -1,0 +1,42 @@
+{
+  "entity_id": "ravana",
+  "names": [
+    "Ravana",
+    "Rāvaṇa",
+    "Равана"
+  ],
+  "short": "Равана",
+  "full": "Равана",
+  "gen": "Раваны",
+  "strict": [
+    "Равана"
+  ],
+  "forms": [
+    "ravan",
+    "раван"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

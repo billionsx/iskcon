@@ -1,0 +1,48 @@
+{
+  "entity_id": "lavanga-manjari",
+  "names": [
+    "Lavanga/rati-Manjari I Sanatana Kumar",
+    "Lavaṅga-mañjarī / Rati-mañjarī",
+    "Лаванга-манджари"
+  ],
+  "short": "Лаванга-манджари",
+  "full": "Лаванга-манджари",
+  "gen": "Лаванга-манджари",
+  "strict": [
+    "Лаванга-манджари"
+  ],
+  "forms": [
+    "kumar",
+    "lavang",
+    "lavanga/rat",
+    "manjar",
+    "rati",
+    "sanatan",
+    "лаванг",
+    "манджар"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

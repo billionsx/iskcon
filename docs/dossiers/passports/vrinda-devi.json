@@ -1,0 +1,43 @@
+{
+  "entity_id": "vrinda-devi",
+  "names": [
+    "Vrinda-Devi",
+    "Vṛndā-Devī",
+    "Вринда-деви"
+  ],
+  "short": "Вринда-деви",
+  "full": "Вринда-деви",
+  "gen": "Вринда-деви",
+  "strict": [
+    "Вринда-деви"
+  ],
+  "forms": [
+    "vrind",
+    "vrnd",
+    "вринд"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

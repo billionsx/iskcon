@@ -1,0 +1,41 @@
+{
+ "curd-rice": {
+  "title": "Рис с йогуртом"
+ },
+ "kaju-katli": {
+  "title": "Каджу катли"
+ },
+ "paneer-butter-masala": {
+  "sanskrit": "panīr makhanī"
+ },
+ "ekadashi-paneer-sabji": {
+  "sanskrit": "ekādaśī panīr"
+ },
+ "paneer-bhurji": {
+  "sanskrit": "panīr bhurjī"
+ },
+ "jeera-rice": {
+  "sanskrit": "jīrā cāval"
+ },
+ "chana-masala": {
+  "sanskrit": "canā masālā"
+ },
+ "green-coriander-chutney": {
+  "sanskrit": "dhaniyā caṭnī"
+ },
+ "tomato-chutney": {
+  "sanskrit": "ṭamāṭar caṭnī"
+ },
+ "date-tamarind-chutney": {
+  "sanskrit": "khajūr imlī caṭnī"
+ },
+ "mango-chutney": {
+  "sanskrit": "ām caṭnī"
+ },
+ "fruit-chaat": {
+  "sanskrit": "phal cāṭ"
+ },
+ "mango-burfi": {
+  "sanskrit": "āmra burfī"
+ }
+}

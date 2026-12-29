@@ -1,0 +1,43 @@
+{
+  "entity_id": "kritavarma",
+  "names": [
+    "Kritavarma",
+    "Kṛtavarmā",
+    "Критаварма"
+  ],
+  "short": "Критаварма",
+  "full": "Критаварма",
+  "gen": "Критавармы",
+  "strict": [
+    "Критаварма"
+  ],
+  "forms": [
+    "kritavarm",
+    "krtavarm",
+    "критаварм"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

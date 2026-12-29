@@ -1,0 +1,45 @@
+{
+  "entity_id": "yudhishthira",
+  "names": [
+    "Dharmaraja",
+    "Yudhishthira",
+    "Yudhiṣṭhira",
+    "Юдхиштхира"
+  ],
+  "short": "Юдхиштхира",
+  "full": "Юдхиштхира",
+  "gen": "Юдхиштхиры",
+  "strict": [
+    "Юдхиштхира"
+  ],
+  "forms": [
+    "dharmaraj",
+    "yudhishthir",
+    "yudhisthir",
+    "юдхиштхир"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

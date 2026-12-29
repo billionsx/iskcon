@@ -1,0 +1,49 @@
+{
+  "entity_id": "vyasadeva",
+  "names": [
+    "Badarayana",
+    "Krishna-Dvaipayana",
+    "Veda-vyasa",
+    "Vyasa",
+    "Vyāsa",
+    "Вьясадева"
+  ],
+  "short": "Вьясадева",
+  "full": "Вьясадева",
+  "gen": "Вьясадевы",
+  "strict": [
+    "Вьясадева"
+  ],
+  "forms": [
+    "badarayan",
+    "dvaipayan",
+    "krishn",
+    "veda",
+    "vyas",
+    "вьясадев"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

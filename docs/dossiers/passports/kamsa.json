@@ -1,0 +1,42 @@
+{
+  "entity_id": "kamsa",
+  "names": [
+    "Kamsa",
+    "Kaṁsa",
+    "Камса"
+  ],
+  "short": "Камса",
+  "full": "Камса",
+  "gen": "Камсы",
+  "strict": [
+    "Камса"
+  ],
+  "forms": [
+    "kams",
+    "камс"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

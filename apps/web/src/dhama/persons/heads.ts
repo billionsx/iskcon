@@ -1,0 +1,24 @@
+/**
+ * Личности, у которых есть своя страница. Одна запись на личность: из неё берут адрес сайт, воркер и будущее приложение.
+ * Новая страница — папка в content/ и строка здесь. Порядок описан в README.md.
+ */
+import praudhaMaya from "./content/praudha-maya/record.json";
+
+export type Lang = "en" | "ru";
+/** Слова на всех языках сайта. Нет одного языка — сборка останавливается. */
+export type Words = Record<Lang, string>;
+export interface Head {
+  /** Вечный номер личности: по нему её знают страница, база и приложение. Не меняется никогда. */
+  id: string;
+  /** hidden — адрес живёт в коде, но наружу не отвечает; live — открыта. */
+  status: string;
+  /** Адрес: латиница без диакритики. */
+  slug: string;
+  aliases: string[]; aliasesRu: string[];
+  /** Личности, чей адрес пока ведёт сюда: своя страница у них ещё впереди, поэтому переадресация временная. */
+  guests?: Record<string, string[]>; guestsRu?: Record<string, string[]>;
+  /** Карточки библиотеки о той же личности. */
+  library: string[];
+  name: Words; short: Words; title: Words; description: Words; share: string;
+}
+export const HEADS: Head[] = [praudhaMaya as Head];

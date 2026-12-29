@@ -1,0 +1,41 @@
+{
+  "entity_id": "vidura",
+  "names": [
+    "Vidura",
+    "Видура"
+  ],
+  "short": "Видура",
+  "full": "Видура",
+  "gen": "Видуры",
+  "strict": [
+    "Видура"
+  ],
+  "forms": [
+    "vidur",
+    "видур"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}

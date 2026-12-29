@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""Сторож стандарта Махабхава Дхамы.
+
+Размеры живут в одном месте: apps/web/src/dhama/standard.css (мерки apple.com для iPhone, iPad и MacBook).
+В блоках размер, высота строки, расстояние между буквами и пороги экранов берутся только оттуда.
+Число, набранное руками, останавливает публикацию. Исключение одно: логотип и слоган «Беспрецедентно» (стиль slogan).
+Запуск: python3 tools/dhama/standard-lint.py [--count]
+"""
+import pathlib, re, sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[2] / "apps/web/src/dhama"
+STYLES = "eyebrow|number|slogan|hero|phrase|title|title2|sub|sub2|body|card|note|sign|menu|link|name|wide"
+FILES = [ROOT / "show.css", ROOT / "roles.css", *sorted((ROOT / "persons").glob("**/*.css")), ROOT / "book/book.css"]
+CODE = ["MahabhavaShow", "course", "galleries", "life", "visions", "stage", "path", "ascent", "dasa"]
+STEPS = {"min": {"735px", "834px", "1069px", "1441px"}, "max": {"734px", "833px", "1068px", "1440px"}}
+RULES = [
+    ("размер букв", r"(?<![-\w])font-size:\s*([^;}]+)", rf"var\(--t-({STYLES})\)$"),
+    ("высота строки", r"(?<![-\w])line-height:\s*([^;}]+)", rf"(var\(--l-({STYLES})\)|0|1)$"),
+    ("между буквами", r"(?<![-\w])letter-spacing:\s*([^;}]+)", rf"(var\(--k-({STYLES})\)|0|normal)$"),
+    ("вес букв (только 600 и 400)", r"(?<![-\w])font-weight:\s*([^;}]+)", r"(400|600|inherit)$"),
+    ("угол карточки", r"(?<![-\w])border-radius:\s*(clamp\([^;}]+)", r"$^"),
+]
+bad = []
+for f in FILES:
+    if not f.exists(): continue
+    s = f.read_text(); clean = re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m[0]), s, flags=re.S)
+    at = lambda i: f"{f.name}:{clean[:i].count(chr(10)) + 1}"
+    for name, find, ok in RULES:
+        for m in re.finditer(find, clean):
+            if not re.match(ok, m[1].strip()): bad.append(f"{at(m.start())}  {name}: {m[1].strip()}")
+    for m in re.finditer(r"\{[^{}]*\}", clean):   # три числа стиля ходят вместе
+        z = re.search(rf"(?<![-\w])font-size:\s*var\(--t-({STYLES})\)", m[0])
+        if z and not (f"var(--l-{z[1]})" in m[0] and f"var(--k-{z[1]})" in m[0]): bad.append(f"{at(m.start())}  стиль {z[1]} без высоты строки или расстояния между буквами")
+    for m in re.finditer(r"@media[^{]*", clean):
+        for side, v in re.findall(r"(min|max)-width:\s*([\d.]+\w+)", m[0]):
+            if v not in STEPS[side]: bad.append(f"{at(m.start())}  порог экрана: {side}-width {v}")
+for n in CODE:
+    f = ROOT / f"{n}.tsx"
+    if not f.exists(): continue
+    for i, line in enumerate(f.read_text().split("\n"), 1):
+        for m in re.finditer(r"\b(fontSize|lineHeight|letterSpacing|fontWeight):\s*([^,}]+)", line):
+            if "var(--" not in m[2]: bad.append(f"{f.name}:{i}  размер в коде: {m[0]}")
+if "--count" in sys.argv: print(len(bad)); sys.exit(0)
+if bad:
+    print(f"СТАНДАРТ: вне таблицы {len(bad)} мест. Возьмите ближайший стиль из standard.css:"); print("\n".join(bad)); sys.exit(1)
+print("СТАНДАРТ: все размеры взяты из standard.css")

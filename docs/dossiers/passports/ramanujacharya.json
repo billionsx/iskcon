@@ -1,0 +1,45 @@
+{
+  "entity_id": "ramanujacharya",
+  "names": [
+    "Ramanuja",
+    "Ramanujacharya",
+    "Rāmānujācārya",
+    "Рамануджачарья"
+  ],
+  "short": "Рамануджачарья",
+  "full": "Рамануджачарья",
+  "gen": "Рамануджачарьи",
+  "strict": [
+    "Рамануджачарья"
+  ],
+  "forms": [
+    "ramanuj",
+    "ramanujacary",
+    "ramanujachary",
+    "рамануджачарь"
+  ],
+  "qualifiers": [
+    "acarya",
+    "das",
+    "dasa",
+    "gosvami",
+    "goswami",
+    "pandit",
+    "prabhu",
+    "swami",
+    "thakur",
+    "thakura",
+    "ачарья",
+    "госвами",
+    "дас",
+    "деви",
+    "кавирадж",
+    "махарадж",
+    "пандит",
+    "прабху",
+    "свами",
+    "тхакур"
+  ],
+  "homonyms": [],
+  "excludes": []
+}
