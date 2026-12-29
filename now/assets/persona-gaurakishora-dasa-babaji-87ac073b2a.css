@@ -1,0 +1,146 @@
+/* Блоки страницы Шрилы Гаура Кишоры даса Бабаджи Махараджа (gaurakishora-dasa-babaji.ts). Размеры букв и отступы: ../../standard.css.
+   Краски берутся у страницы. Движение ведёт прокрутка (view timeline); где браузер её не умеет, всё стоит готовым и ничего не спрятано. */
+.ln { --m-strip: rgb(18, 18, 18); } :root:not([data-theme="dark"]) .ln.lit { --m-strip: rgb(255, 255, 255); }
+.ln-strip { -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* имя в полосе целиком, в две строки: титул в конце не обрезается */
+@media (max-width: 734px) { .ln .ln-name { white-space: normal; text-wrap: balance; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); } }
+[class*="b-gk-"] { --plate: var(--s-2, var(--ground-2)); overflow: clip; }
+.b-gk-river { overflow: visible; }
+[class*="b-gk-"] figure { margin: 0; }
+[class*="b-gk-"] figure img { width: 100%; height: auto; }
+[class*="b-gk-"] figcaption, .gk-note { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); margin-top: 14px; text-wrap: balance; }
+[class*="b-gk-"] blockquote { margin: 0; }
+.gk-gap { margin-top: 44px; }
+@media (min-width: 735px) { .gk-mid { text-align: center; max-width: 860px; margin-inline: auto; } .gk-mid :is(.lead, .verse p) { margin-inline: auto; } }
+
+/* ── первый экран ── */
+.gk-name { padding: 28px var(--side) 32px; }
+.gk-face { padding: 0 var(--side); }
+.gk-face img { border-radius: var(--r); }
+@media (min-width: 735px) { .gk-name { text-align: center; padding: 56px var(--side) 48px; } .gk-name .intro { margin-inline: auto; } .gk-face { max-width: calc(640px + 2 * var(--side)); margin-inline: auto !important; } }
+
+/* ── путь ── */
+.gk-kunda { overflow: hidden; }
+.gk-kunda > div { width: 190vw; margin-left: -45vw; }
+@media (min-width: 735px) { .gk-kunda { height: 78svh; } .gk-kunda > div { width: 100%; margin: 0; } .gk-kunda img { height: 92svh !important; object-fit: cover; object-position: 50% 60%; } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .gk-kunda { view-timeline: --kunda; } .gk-kunda > div { animation: gk-walk linear both; animation-timeline: --kunda; animation-range: cover 0% cover 100%; } } }
+@keyframes gk-walk { from { transform: translate3d(42vw, 0, 0); } to { transform: translate3d(-42vw, 0, 0); } }
+@media (min-width: 735px) { @keyframes gk-walk { from { transform: none; } to { transform: translate3d(0, -14svh, 0); } } }
+.gk-banks { padding-top: 0; } .gk-banks .head { margin-top: 40px; }
+.gk-banks ol { list-style: none; padding: 0; margin-top: 32px; display: grid; gap: 32px; }
+.gk-banks h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--gold); }
+.gk-banks li p { font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); margin-top: 8px; text-wrap: pretty; }
+@media (min-width: 1069px) { .gk-banks ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin-top: 48px; } }
+
+/* ── песня ── */
+.b-gk-song .narrow:first-child { padding-bottom: 24px; }
+.gk-call { padding: 32px var(--side); }
+.gk-first [lang] { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--gold); margin-bottom: 14px; }
+.gk-first .dim, .gk-first .dim em { color: var(--ink); }
+.gk-call ul { list-style: none; padding: 0; margin: 64px 0 24px; }
+.gk-call li { font-family: var(--display); font-weight: 600; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); padding: 6px 0; }
+@media (min-width: 735px) { .gk-call { text-align: center; } .gk-first { max-width: 960px; margin-inline: auto; } .gk-call ul { margin-block: 96px 56px; } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .gk-call li { animation: gk-call linear both; animation-timeline: view(); animation-range: cover 24% cover 74%; } } }
+@keyframes gk-call { 0%, 100% { opacity: .16; } 42%, 58% { opacity: 1; } }
+
+/* ── от трёх до пяти ── */
+.gk-visit > div { padding: 32px var(--side) var(--pad); }
+.gk-visit figcaption { padding: 0 var(--side); }
+.gk-clock { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; margin-bottom: 28px; }
+.gk-clock b { font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); color: var(--gold); font-variant-numeric: tabular-nums; }
+.gk-clock i { display: block; height: 2px; background: var(--line); } .gk-clock u { display: block; height: 100%; background: var(--gold); transform-origin: 0 50%; }
+@media (min-width: 735px) { .gk-visit { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 5vw, 80px); padding: var(--pad) var(--side) var(--pad) 0; } .gk-visit > div { padding: 0; } .gk-visit figure img { border-radius: 0 var(--r) var(--r) 0; } .gk-visit figcaption { padding-left: 24px; } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .gk-clock u { animation: gk-hours linear both; animation-timeline: view(); animation-range: entry 60% cover 52%; } } }
+@keyframes gk-hours { from { transform: scaleX(0); } }
+
+/* ── три дня ── */
+.gk-three { list-style: none; padding: 0; margin: 36px 0 44px; display: grid; gap: 14px; }
+.gk-three li { background: var(--plate); border-radius: var(--r); padding: 28px 24px 32px; }
+.gk-three h3 { font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--gold); margin-bottom: 14px; }
+.gk-three .verse p { text-wrap: pretty; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
+.gk-door { margin-top: 28px; } .gk-door .pill { height: auto; min-height: 44px; padding-block: 9px; text-wrap: balance; background: var(--plate); max-width: 100%; white-space: normal; }
+@media (min-width: 1069px) { .gk-three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 56px 0 72px; } .gk-three li { min-height: 340px; padding: 32px; } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .gk-three li { animation: gk-day linear both; animation-timeline: view(); animation-range: entry 10% cover 34%; } @media (min-width: 1069px) { .gk-three li:nth-child(2) { animation-range: entry 40% cover 42%; } .gk-three li:nth-child(3) { animation-range: entry 70% cover 50%; } } } }
+@keyframes gk-day { from { opacity: .12; transform: translate3d(0, 32px, 0); } }
+
+/* ── ночная река ── */
+.gk-dark { background: #000; }
+.gk-dark picture, .gk-dark img { position: absolute; width: 100%; height: 100%; }
+.gk-dark picture { inset: 0; } .gk-dark img { object-fit: cover; }
+@media (max-width: 734px) { .gk-dark picture { top: 14%; height: 46%; } }
+.gk-two { position: absolute; z-index: 1; left: 0; right: 0; top: 24%; text-align: center; font: 600 clamp(120px, 34vw, 380px)/1 var(--display); letter-spacing: var(--k-slogan); color: #f5f5f7; font-variant-numeric: tabular-nums; }
+.b-gk-river .step-words { color: #f5f5f7; } .b-gk-river .step-words :is(.dim em, .by cite) { color: #f5f5f7; }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .b-gk-river { view-timeline: --night; }
+  .gk-dark picture { animation: gk-dawn linear both; animation-timeline: --night; animation-range: contain 6% contain 84%; }
+  .gk-two { animation: gk-two linear both; animation-timeline: --night; animation-range: contain 4% contain 26%; }
+} }
+@supports not (animation-timeline: view()) { .gk-two { display: none; } }
+@media (prefers-reduced-motion: reduce) { .gk-two { opacity: .2; } }
+@keyframes gk-dawn { from { opacity: .1; } }
+@keyframes gk-two { from { opacity: 1; } to { opacity: 0; transform: scale(.94); } }
+
+/* ── дары ── */
+.gk-gifts { list-style: none; padding: 0; margin: 36px 0 0; }
+.gk-gifts li { padding: 26px 0; border-top: .5px solid var(--line); }
+.gk-gifts li:last-child { border-bottom: .5px solid var(--line); }
+.gk-gifts p { font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); text-wrap: balance; }
+.gk-gifts b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); margin-top: 8px; text-wrap: balance; }
+.gk-gifts i { display: none; }
+@media (min-width: 735px) { .gk-gifts { margin-top: 56px; } .gk-gifts li { display: grid; grid-template-columns: 1fr clamp(60px, 14vw, 200px) 1fr; gap: 32px; align-items: center; padding: 34px 0; } .gk-gifts i { display: block; height: 2px; background: var(--gold); transform-origin: 0 50%; } .gk-gifts b { margin: 0; } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .gk-gifts b { animation: gk-gone linear both; animation-timeline: view(); animation-range: entry 30% cover 40%; } .gk-gifts i { animation: gk-hours linear both; animation-timeline: view(); animation-range: entry 30% cover 40%; } } }
+@keyframes gk-gone { from { opacity: 0; } }
+@media (min-width: 735px) { @keyframes gk-gone { from { opacity: 0; transform: translate3d(-18vw, 0, 0); } } }
+
+/* ── дворец и берег ── */
+.gk-hut { display: grid; gap: 32px; }
+.gk-hut .verse { border-left: 2px solid var(--gold); padding-left: 24px; }
+.gk-hut .verse p { text-wrap: pretty; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
+@media (min-width: 735px) { .gk-hut { grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; } .gk-hut .verse { padding-left: 36px; } }
+
+/* ── праздник ── */
+.gk-grand { padding-block: var(--gap); }
+.gk-grand blockquote { display: grid; gap: 40px; margin-top: 24px !important; }
+.gk-grand blockquote > p { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); color: var(--ink-2); text-wrap: balance; }
+.gk-grand blockquote > p:nth-of-type(2) { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); color: var(--ink); }
+.gk-grand blockquote > p:nth-of-type(3) { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); color: var(--gold); }
+@media (max-width: 734px) { .gk-grand blockquote > p:nth-of-type(3) { font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); } }
+@media (min-width: 735px) { .gk-grand { text-align: center; } .gk-grand blockquote { gap: 72px; } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .gk-grand blockquote > p { animation: gk-day linear both; animation-timeline: view(); animation-range: entry 20% cover 42%; } } }
+
+/* ── дхама ── */
+.gk-dhama { display: grid; gap: 64px; }
+.gk-dhama .verse p { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
+@media (min-width: 735px) { .gk-dhama { gap: 96px; } .gk-dhama > div { max-width: 760px; } .gk-dhama > div + div { margin-left: auto; text-align: right; } .gk-dhama > div + div .verse p { margin-left: auto; } }
+
+/* ── благословение ── */
+.gk-guest { display: grid; gap: 40px; }
+.gk-came { background: var(--plate); border-radius: var(--r); padding: 32px 24px 36px; }
+@media (min-width: 735px) { .gk-guest { grid-template-columns: 1fr 1fr; gap: 56px clamp(40px, 6vw, 96px); align-items: center; } .gk-came { grid-column: 1 / -1; padding: 56px; text-align: center; } }
+
+/* ── одно наставление ── */
+.gk-only .big .dim { color: var(--ink-2); }
+.gk-only { padding-block: var(--gap); }
+@media (min-width: 735px) { .gk-only { text-align: center; } .gk-only .verse p { margin-inline: auto; } .gk-only .big { max-width: 1100px; margin-inline: auto; } }
+@media (min-width: 735px) { .gk-only .big { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } }
+@media (min-width: 1069px) { .gk-only .big { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); } }
+
+/* ── песни и слова ── */
+.gk-songs, .gk-cards { list-style: none; padding: 0; }
+.gk-songs { margin-top: 36px; display: grid; gap: 14px; }
+.gk-songs li { background: var(--plate); border-radius: var(--r); scroll-margin-top: 110px; }
+.gk-songs li > * { display: block; padding: 28px 24px 32px; text-decoration: none; }
+.gk-songs h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); text-wrap: balance; }
+.gk-songs h3 + p { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); margin-top: 8px; text-wrap: pretty; }
+.gk-bn { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--gold); margin: 24px 0 14px; } .gk-bn span { display: block; }
+.gk-cards { margin-top: 14px; }
+.gk-cards li { padding: 28px 0; border-bottom: .5px solid var(--line); scroll-margin-top: 110px; break-inside: avoid; }
+.gk-cards li:last-child { border-bottom: 0; }
+@media (min-width: 735px) { .gk-songs { grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 56px; align-items: start; } .gk-songs li > * { padding: 36px; } .gk-cards { columns: 2; column-gap: clamp(40px, 6vw, 96px); margin-top: 32px; } .gk-cards li { padding: 32px 0; } }
+
+/* ── уход ── */
+.b-gk-close .narrow:first-child { padding-bottom: 44px; }
+.gk-samadhi figcaption { padding: 0 var(--side); }
+@media (min-width: 735px) { .gk-samadhi { max-width: calc(1185px + 2 * var(--side)); margin-inline: auto !important; padding-inline: var(--side) !important; } .gk-samadhi img { border-radius: var(--r); } .gk-samadhi figcaption { text-align: center; padding: 0; } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .gk-samadhi picture { animation: gk-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 44%; } } }
+@keyframes gk-rise { from { transform: translate3d(0, 60px, 0); opacity: .3; } }
