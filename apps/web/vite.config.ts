@@ -1,5 +1,7 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import { resolve } from "node:path";
+import { build as buildPersonas } from "./src/dhama/persons/build";
 
 /**
  * Preload основного шрифта (Gentium Regular woff2) в <head>.
@@ -40,8 +42,14 @@ function preloadRegularFont(): Plugin {
   };
 }
 
+/** Страницы личностей (src/dhama/persons): проверяются до сборки и пишутся рядом с сайтом. Не хватает перевода, снимка или стиха — сборка останавливается. */
+function personas(): Plugin {
+  const root = resolve(process.cwd(), "src/dhama/persons"), repo = resolve(process.cwd(), "../..");
+  return { name: "personas", apply: "build", buildStart() { buildPersonas(root, null, repo); }, closeBundle() { buildPersonas(root, resolve(process.cwd(), "dist"), repo); } };
+}
+
 export default defineConfig({
-  plugins: [react(), preloadRegularFont()],
+  plugins: [react(), preloadRegularFont(), personas()],
   build: {
     outDir: "dist",
     emptyOutDir: true,

@@ -1,0 +1,36 @@
+name: Страницы личностей — проверка
+
+# Своя ветка страниц личностей (src/dhama/persons): данные, адреса, сборка всего сайта и ответы воркера на его же машине. Ничего не публикует.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['persona/**', 'praudha-maya']
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install
+      - name: Данные и адреса
+        run: bun apps/web/src/dhama/persons/build.ts --check && bun apps/web/src/dhama/persons/address.test.ts
+      - name: Гейты сайта
+        run: python3 tools/voice-lint.py && python3 tools/css-vars-lint.py && python3 tools/surface-lint.py && python3 tools/dhama/standard-lint.py && node tools/dhama/two_langs.cjs
+      - name: Типы страниц личностей
+        working-directory: apps/web
+        run: bunx tsc --noEmit -p . 2>&1 | grep "src/dhama/persons" && exit 1 || echo "ошибок в src/dhama/persons нет"
+      - name: Сборка сайта
+        working-directory: apps/web
+        run: bun run build && ls -la dist/persona/*
+      - name: Воркер отвечает как задумано
+        working-directory: apps/web
+        run: |
+          mkdir -p dist/books; (bunx wrangler dev --local --local-protocol https --port 8787 > /tmp/dev.log 2>&1 &)
+          for i in $(seq 1 40); do curl -sk -o /dev/null https://localhost:8787/robots.txt && break; sleep 1; done
+          see() { curl -sk -o /tmp/b -w "%{http_code} %{redirect_url}" "https://localhost:8787$1"; echo "  $1  $(grep -o '<title>[^<]*' /tmp/b | head -1) $(grep -o '<html lang="[a-z]*' /tmp/b | head -1)"; }
+          for u in "/praudha-maya?preview" "/ru/praudha-maya?preview" "/en/praudha-maya?preview" "/praudhamaya?preview" "/%D0%9F%D1%80%D0%B0%D1%83%D0%B4%D1%85%D0%B0%D0%BC%D0%B0%D1%8F?preview" "/vriddha-shiva?preview" "/praudha-maya" "/" "/ru" "/api/personalities"; do see "$u"; done | tee /tmp/seen
+          grep -q '^200 *  /praudha-maya?preview .*lang="en' /tmp/seen && grep -q '^200 *  /ru/praudha-maya?preview .*lang="ru' /tmp/seen && grep -q '^302 .*vriddha-shiva' /tmp/seen || { tail -40 /tmp/dev.log; exit 1; }

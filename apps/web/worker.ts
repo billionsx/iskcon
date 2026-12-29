@@ -32,6 +32,8 @@ async function pdfDoc(): Promise<PdfLibNS["PDFDocument"]> {
 }
 import { EmailMessage } from "cloudflare:email";
 import { createMimeMessage } from "mimetext/browser";
+import { personaAt } from "./src/dhama/persons/address";
+import { HEADS } from "./src/dhama/persons/heads";
 
 interface Env {
   ASSETS: { fetch: (req: Request) => Promise<Response> };
@@ -2743,6 +2745,15 @@ export default {
     // ── Library API (served from D1; structure + deep-links only) ──
     // GET /api/books/catalog → весь каталог библиотеки из D1. Источник истины —
     // таблица book_catalog; связь книга↔автор идёт через author_entity_id (FK на entities).
+    // GET /api/personalities[/<id>] → карточки личностей для приложения: те же данные, из которых собраны страницы (src/dhama/persons).
+    if (url.pathname === "/api/personalities" || url.pathname.startsWith("/api/personalities/")) {
+      const id = url.pathname.slice("/api/personalities/".length), live = HEADS.filter((h) => h.status === "live");
+      const cors = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=300", "X-Robots-Tag": NOINDEX };
+      if (!id) return new Response(JSON.stringify({ items: live }), { headers: cors });
+      if (!live.some((h) => h.id === id)) return new Response(JSON.stringify({ error: { code: "not_found" } }), { status: 404, headers: { ...cors, "Cache-Control": "no-store" } });
+      const data = await env.ASSETS.fetch(new Request(`${url.origin}/persona/${id}/data.json`));
+      return new Response(data.body, { status: data.status, headers: cors });
+    }
     if (url.pathname === "/api/books/catalog") {
       const { results } = await env.DB.prepare(
         `SELECT id, title, iast, note,
@@ -3879,6 +3890,21 @@ export default {
           "Cache-Control": "no-store",
         } }
       );
+    }
+
+    /* СТРАНИЦЫ ЛИЧНОСТЕЙ (src/dhama/persons, 28.12.2026): готовая страница на языке адреса, один адрес на страницу.
+     * Другое написание, кириллица в том числе, ведёт на главный адрес; личность без своей страницы — временно к той, где о ней рассказано. */
+    const persona = personaAt(url.pathname, url.searchParams.has("preview"));
+    if (persona?.kind === "move") return Response.redirect(url.origin + persona.to + url.search, persona.code);
+    if (persona?.kind === "page") {
+      const page = await env.ASSETS.fetch(new Request(`${url.origin}/persona/${persona.head.id}/${persona.lang}`, { headers: request.headers }));
+      if (page.ok || page.status === 304) {
+        const out = new Response(page.body, page);
+        out.headers.set("Content-Language", persona.lang); out.headers.set("X-Robots-Tag", NOINDEX);
+        for (const k of ["Cache-Control", "CDN-Cache-Control", "Cloudflare-CDN-Cache-Control"]) out.headers.set(k, "no-store");
+        out.headers.set("Strict-Transport-Security", "max-age=31536000"); out.headers.set("X-Content-Type-Options", "nosniff"); out.headers.set("X-Frame-Options", "SAMEORIGIN"); out.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+        return out;
+      }
     }
 
     if (/^\/en\/?$/.test(url.pathname)) return Response.redirect(url.origin + "/" + url.search, 301);   // английская страница стала главной (28.12.2026)
