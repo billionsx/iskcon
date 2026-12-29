@@ -83,7 +83,7 @@ const spark = (g: CanvasRenderingContext2D, x: number, y: number, r: number, a: 
 export const drawPath: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h);
   const still = t === 0 && p === 1; const q = still ? 9.4 : p * SPAN; const wide = w >= 1069, EARTH = earth(w, h);
-  const flood = still ? 0 : smooth((q - LIGHT + 0.42) / 0.55);
+  const flood = still ? 0 : smooth((q - LIGHT + 0.12) / 0.3);   // лиана гаснет вместе со сменой слов: чёрного места над словами между ними не бывает
   const u = wide ? Math.min(h, w * 1.9) : Math.min(h * 0.72, w * 1.3) * (1.7 - 0.7 * smooth((q - 2) / 3.4)); const ox = wide ? w * 0.27 : w / 2;   // у телефона камера отъезжает от семени, пока лиана растёт
   const land = EARTH - 0.2 * (1 - smooth((q - 1.1) / 1.7)); const tip = wide ? reach(q) : (lift(q) * h) / u; const top = wide ? h * 0.3 + h * 0.2 * (1 - smooth((q - 2) / 2.2)) : h * land - tip * u;
   const foot = h * 1.1;
