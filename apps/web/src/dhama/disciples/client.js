@@ -6,7 +6,8 @@
   ready.catch(() => { /* без связи остаётся первый год, он уже в странице */ });
 
   /* ── год или место ── */
-  const mark = () => { document.querySelectorAll("[data-y], [data-p]").forEach((b) => { if (b.closest(".go-on")) return; const on = mode === "y" ? b.dataset.y === now : b.dataset.p === now; if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+  const mark = () => { if (mode === "p" && !rail.querySelector(`[data-p="${now}"]`)) { const b = document.createElement("button"); b.type = "button"; b.dataset.p = now; b.textContent = D.at[now]; rail.querySelector(".r-p").prepend(b); }
+    document.querySelectorAll("[data-y], [data-p]").forEach((b) => { if (b.closest(".go-on")) return; const on = mode === "y" ? b.dataset.y === now : b.dataset.p === now; if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
     const c = rail.querySelector("[aria-current]"), box = c && c.closest("div"); if (box) box.scrollTo({ left: c.offsetLeft - (box.clientWidth - c.offsetWidth) / 2, behavior: calm.matches ? "auto" : "smooth" }); };
   const facet = (m) => { stage.dataset.mode = rail.dataset.mode = m; document.querySelectorAll("#facet input").forEach((x) => { x.checked = x.value === m; }); };
   const show = async (m, v, go) => { await ready; mode = m; now = v; facet(m); list.innerHTML = m === "y" ? V.year(v) : V.place(+v); mark(); try { history.replaceState(null, "", m === "y" ? (v ? "#" + v : "#undated") : "#p" + v); } catch (e) { /* адрес не меняется */ }
@@ -17,7 +18,7 @@
 
   /* ── полоска внизу: видна, пока человек идёт по списку ── */
   const seen = { list: false, bars: true }; const strip = () => rail.classList.toggle("on", seen.list && !seen.bars && !body.classList.contains("asking"));
-  new IntersectionObserver((es) => { seen.list = es[es.length - 1].isIntersecting; strip(); }, { rootMargin: "-40% 0px -30% 0px" }).observe(list);
+  new IntersectionObserver((es) => { seen.list = es[es.length - 1].isIntersecting; strip(); }, { rootMargin: "-78% 0px -21% 0px" }).observe(list);
   new IntersectionObserver((es) => { seen.bars = es[es.length - 1].isIntersecting; strip(); }).observe($("#pick"));
 
   /* ── поиск ── */
@@ -39,7 +40,7 @@
   who.addEventListener("cancel", (e) => { e.preventDefault(); shut(); }); who.addEventListener("click", (e) => { if (e.target === who || e.target.closest(".x")) shut(); }); who.addEventListener("close", () => { if (back) back.focus({ preventScroll: true }); });
 
   /* ── место из адреса ── */
-  const h = decodeURIComponent(location.hash.slice(1)); if (/^19(6[6-9]|7[0-7])$/.test(h) && h !== "1966") show("y", h, true); else if (h === "undated") show("y", "", true); else if (/^p\d+$/.test(h)) show("p", h.slice(1), true);
+  const from = () => { const h = decodeURIComponent(location.hash.slice(1)); if (/^19(6[6-9]|7[0-7])$/.test(h) && h !== "1966") show("y", h, true); else if (h === "undated") show("y", "", true); else if (/^p\d+$/.test(h)) show("p", h.slice(1), true); }; from(); addEventListener("hashchange", from);
 
   /* меню одно на весь сайт (../menu/) */
   const tongue = (e) => { const a = e.target.closest("a"); try { localStorage.setItem("mds-lang", a.hreflang); } catch (x) { /* память закрыта */ } }, menu = wireMenu(body, { onLang: tongue }); wireFoot(body, { onLang: tongue });

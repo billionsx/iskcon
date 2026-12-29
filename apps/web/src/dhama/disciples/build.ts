@@ -44,7 +44,7 @@ function check(d: Data, ui: Record<string, Words>, words: Word[]): string[] {
 const pack = (d: Data, l: Lang, u: (k: string) => string) => {
   const k = l === "ru" ? 1 : 0, END: Record<string, number> = { "": 0, m: 1, f: 2, d: 3 };
   const p = d.people.map(([en, ru, end, date, place, x]) => { const y: More = { ...x }; delete y.b; if (x.s3) y.s3 = [x.s3[0], x.s3[1], x.s3[2 + k], x.s3[3 - k]]; return [k ? ru : en, END[end], date, place, y, [k ? en : ru, x.b].filter(Boolean).join(" ")]; });
-  const w = Object.fromEntries(["undated", "noMonth", "noPlace", "unsure", "found", "none", "more", "first", "second", "sannyasa", "place", "dayKnown", "monthKnown", "yearKnown", "letter", "before", "noDate"].map((x) => [x, u(x)]));
+  const w = Object.fromEntries(["undated", "noMonth", "noPlace", "unsure", "found", "none", "more", "first", "second", "sannyasa", "place", "dayKnown", "monthKnown", "yearKnown", "letter", "before", "noDate", "next"].map((x) => [x, u(x)]));
   return { ru: !!k, w, at: d.places.map((x) => x[k]), at2: d.places.map((x) => x[1 - k]), p };
 };
 
@@ -73,7 +73,7 @@ function page(d: Data, l: Lang, ui: Record<string, Words>, words: Word[], css: s
 <body class="dhs" data-list="${list}">
 ${globalBar(menu)}${localBar(menu)}
 <main>
-<section class="hero"><h1>${t("title")}</h1><p class="founder">${t("founder")}</p>
+<section class="hero"><h1>${esc(l === "ru" ? u("title") : u("title").replace("of ", "of\u00a0"))}</h1><p class="founder">${t("founder")}</p>
 <form id="ask" role="search">${LENS}<input type="search" id="q" placeholder="${a("search")}" aria-label="${a("search")}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="clear" aria-label="${a("clear")}" hidden>${CROSS}</button></form></section>
 <div id="hits" hidden></div>
 ${quote(words[0], l)}
@@ -86,7 +86,7 @@ ${quote(words[0], l)}
 <div id="words">${words.slice(1).map((w) => quote(w, l)).join("\n")}</div>
 </main>
 <div id="rail" data-mode="y"><div class="r-y">${years.filter((y) => y > "1965").map((y) => `<button type="button" data-y="${y}"${y === "1966" ? ' aria-current="true"' : ""}>${y}</button>`).join("")}</div><div class="r-p">${places.slice(0, 24).map(([k]) => `<button type="button" data-p="${k}">${esc(d.places[k][l === "ru" ? 1 : 0])}</button>`).join("")}</div></div>
-<dialog id="who" aria-labelledby="who-name"><button type="button" class="x" aria-label="${a("close")}">${CROSS}</button><div id="who-in"></div></dialog>
+<dialog id="who" tabindex="-1" autofocus aria-labelledby="who-name"><button type="button" class="x" aria-label="${a("close")}">${CROSS}</button><div id="who-in"></div></dialog>
 ${nextBar(menu)}${footBar(menu, notes)}
 <script src="${js}" defer></script>
 </body>
