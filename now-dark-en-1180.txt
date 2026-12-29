@@ -1,0 +1,26 @@
+высота 21463
+hero 44 776
+bench 820 1558
+twelve 2378 1302
+before 3680 1726
+letter 5405 689
+seven 6094 2195
+lands 8289 4312
+books 12601 1848
+name 14448 1124
+last 15573 1191
+never 16764 664
+next 17428 771
+life 18199 1278
+за полем | hero | Śrīla
+за полем | hero | Prabhupāda
+дыра в строке | hero | His Divine / Grace Abhay / Caraṇāravinda / Bhaktivedanta / Swami / Śrīla Prabhupāda, / Founder-Ācārya of / the International / Society for Krishna / Consciousness
+короткий хвост | before | Abhay Charan De was born to Gour Mohan and Rajani. An astrologer foretold: / at seventy he will cross the ocean, become a great preacher and open / 108 temples.
+предлог в конце строки | seven | To bring the members of the Society together / with each other and nearer to Krishna, the / prime entity, thus to develop the idea within / the members, and humanity at large, that / each soul is part and parcel of the quality / of Godhead (Krishna).
+предлог в конце строки | seven | With a view towards achieving the / aforementioned Purposes, to publish and / distribute periodicals, magazines, books and / other writings.
+за полем | books | Śrīmad‑Bhāgavatam, the First Canto, three volumes
+за полем | books | Śrīmad‑Bhāgavatam, the Seventh and Eighth Cantos
+дыра в строке | never | A reporter / “What will happen to the movement / in the United States when you die?”
+ведёт прокрутка: true
+шрифты: Georgia, "Gentium Book Plus", "Times New Roman", serif · "SF Pro Display", -apple-system, BlinkMacSystemFont, system-
+шире экрана после: 0
