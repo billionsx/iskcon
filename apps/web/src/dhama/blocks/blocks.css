@@ -147,3 +147,5 @@
 :root:not([data-theme="dark"]) .mds.mds.mds .mds-lineup { background: none; } :root:not([data-theme="dark"]) .mds.mds.mds .mds-lineup-way[data-side="1"] { background: linear-gradient(to right, rgba(255, 255, 255, 0), rgb(255, 255, 255) 62%); } :root:not([data-theme="dark"]) .mds.mds.mds .mds-lineup-way[data-side="-1"] { background: linear-gradient(to left, rgba(255, 255, 255, 0), rgb(255, 255, 255) 62%); }
 :root:not([data-theme="dark"]) .mds.mds.mds .mds-hero-veil { background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.7) 46%, rgba(255, 255, 255, 0.94) 60%, rgb(255, 255, 255) 80%); }
 @media (min-aspect-ratio: 4/5) { :root:not([data-theme="dark"]) .mds.mds.mds .mds-hero-side ~ .mds-hero-veil { background: none; } }
+/* последний раздел чёрной темы не сливается с подвалом: оба в белой теме стояли на разных красках */
+:root[data-theme="dark"] .mds.mds.mds .mds-beyond.ab { --s-well: rgb(29, 29, 31); background: var(--s-2); }
