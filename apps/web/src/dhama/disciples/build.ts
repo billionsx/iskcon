@@ -73,7 +73,7 @@ function page(d: Data, l: Lang, ui: Record<string, Words>, words: Word[], css: s
 <body class="dhs" data-list="${list}">
 ${globalBar(menu)}${localBar(menu)}
 <main>
-<section class="hero"><h1>${esc(l === "ru" ? u("title") : u("title").replace("of ", "of\u00a0"))}</h1><p class="founder">${t("founder")}</p>
+<section class="hero"><h1>${esc(u("title")).replace(/(Śrīla|Шрилы) \S+$/, '<span class="sp">$&</span>')}</h1><p class="founder">${t("founder")}</p>
 <form id="ask" role="search">${LENS}<input type="search" id="q" placeholder="${a("search")}" aria-label="${a("search")}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="clear" aria-label="${a("clear")}" hidden>${CROSS}</button></form></section>
 <div id="hits" hidden></div>
 ${quote(words[0], l)}
