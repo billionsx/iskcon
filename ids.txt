@@ -1,65 +1,55 @@
-sri-chaitanya-his-life-precepts-1896 t
-rkas.2329.bhagavatitsphilo0000thak t
-in.ernet.dli.2015.62824 t
-obsu-the-bhagavat-its-philosophy-its-ethics-and-its-the t
-srichaitanyamahaprabhu t
-NotesOnTheBhgavata t
-AFewWordsOnVedanta t
-RelativeWorlds_201901 t
-the-vedanta t
-SriRaiRamananda t
-TheLiteraryWorksOfSrilaThakuraBhaktivinod t
-SrilaBhaktisiddhantaSaraswatiThakurSriBrahmaSamhita5thChapterWithTikaByShreeShre t
-srila-sarasvati-thakur-bhakti-pradip-tirtha-maharaj t
-in.ernet.dli.2015.338851 t
-bub_man_fd784d21fcb1cdb1e98bb4c6a2f688c5
-dli.bengal.10689.932
-in.ernet.dli.2015.456619
-SriJaivaDharma
-dli.bengal.10689.17620 t
-ChaitanyaShikshamrita
-shrikrishnasamhita t
-SriKrsnaSamhita
-CaitanyaCaritamrtaAmrtaPravahaBhasya
-TattvaViveka t
-TattvaSutra t
-AmnayaSutra t
-BhagavatArkaMariciMala
-SrimanMahaprabhuSiksa t
-VijanaGramaOSannyasi t
-XPKa_sri-godruma-kalpatavi-bengali-bhaktivinoda-thakura t
-yhcg-shri-harinama-chintamani-by-bhaktivinod-thakur-bha t
-ccyq-sharanagati-with-kanika-commentary-by-bhaktivinoda
-ckdc-shri-bhaktivinoda-gita-sangraha-shoka-shatana-sabh t
-datta-kaustubha t
-NavadvipaDhamaMahatmya t
-bhajana-rahasya-in-the-bengali-in-which-it-was-composed t
-SriNavadvipaBhavaTaranga
-SvaNiyamaDvadasakam_201901
-SvalikhitaJivani
-BVTPrabandhavali1GVS1950
-DashamulaShiksha
-bhagavad-gita-srila-baladeva-vidyabhusana-and-srila-bhaktivinoda-thakura-commentaries
-in.ernet.dli.2015.315943
-sajjana10008
-sajjana108108
-20201221_20201221_1229
-20241228_20241228_1234
-BangeSamajikata t
-BangeSamajikata_201808
-PrktaRasaataDi t
-VaishnavaManjusha
-BrahmanaAndVaisnava
-aalf-gaudiya-darshana-by-bhaktisiddhanta-saraswati-gosw
-CCBSSTAdi01
-CBBSSTADI1_201611
-SrimadBhagavatamGaudiyaBhasya
-SrilaPrabupaderaPatravaliPart1
-SrilaPrabhupaderaPatravaliPart2
-PrabhupaderVaktritvavali2Volumes
-kmhv_chaitanya-chandramritam-and-navadvipa-shatakam-by-prabodhananda-sarasvati-b
-GaudiyaPravandhavaliVol1
-ShriChaitanyasTeachings
-BrahmaSamhitaCom.ByJivaBhaktivinoda
-GitaBhusana.GaudiyaMath
-SiddhantaDarpana.GaudiyaMath
+rkas.2329.bhagavatitsphilo0000thak all
+in.ernet.dli.2015.62824 10
+VijanaGramaOSannyasi 6
+SriKrsnaSamhita 6
+shrikrishnasamhita 6
+RR_bengali 8
+nyvL_shrimad-bhagavad-gita-sarartha-darshini-tika-evam-rasika-ranjani-tika-sahita-ben 8
+bhagavad-gita-srila-baladeva-vidyabhusana-and-srila-bhaktivinoda-thakura-commentaries 8
+dli.bengal.10689.17620 6
+ChaitanyaShikshamrita 6
+chaitanyopanishad 8
+AmnayaSutra 8
+TattvaSutra 8
+TattvaViveka 8
+fzoz_shri-tattva-sutram-by-bhaktivinoda-thakura-bhaktisiddhanta-sarasvati-gosvam 8
+NavadvipaDhamaMahatmya 8
+SrimanMahaprabhuSiksa 8
+ckdc-shri-bhaktivinoda-gita-sangraha-shoka-shatana-sabh 12
+in.ernet.dli.2015.338851 6
+bub_man_fd784d21fcb1cdb1e98bb4c6a2f688c5 8
+SriJaivaDharma 6
+TattvaMuktavaliOrMayavadaSatadusani 6
+CaitanyaCaritamrtaAmrtaPravahaBhasya 8
+CCBSSTAdi01 8
+BrahmaSamhitaCom.ByJivaBhaktivinoda 5
+yhcg-shri-harinama-chintamani-by-bhaktivinod-thakur-bha 10
+ccyq-sharanagati-with-kanika-commentary-by-bhaktivinoda 8
+BhagavatArkaMariciMala 8
+bhajana-rahasya-in-the-bengali-in-which-it-was-composed 6
+SiddhantaDarpana.GaudiyaMath 5
+BangeSamajikata 5
+BangeSamajikata_201808 8
+VaishnavaManjusha 8
+SrimadBhagavatamGaudiyaBhasya 6
+CBBSSTADI1_201611 8
+kmhv_chaitanya-chandramritam-and-navadvipa-shatakam-by-prabodhananda-sarasvati-b 10
+HariBhaktiKalpaLatika 8
+aalf-gaudiya-darshana-by-bhaktisiddhanta-saraswati-gosw 10
+in.ernet.dli.2015.315943 6
+20201221_20201221_1229 6
+20241228_20241228_1234 6
+20241228_20241228_1222 6
+sajjana10008 4
+sajjana108108 6
+DashamulaShiksha 6
+SrilaPrabupaderaPatravaliPart1 8
+PrabhupaderVaktritvavali2Volumes 8
+BVTPrabandhavali1GVS1950 6
+SriUpadesamrita 5
+SriManahSiksa 5
+VaisnavaSiddhantaMala 5
+BhaktiTattvaViveka_201901 4
+Bhaktyaloka2 5
+satkriyasaradipika_and_samskaradipika 6
+ShriChaitanyasTeachings 5
