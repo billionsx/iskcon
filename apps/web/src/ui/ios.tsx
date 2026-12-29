@@ -34,6 +34,7 @@
  *   · разделитель 0.5px — у Apple он 1px и врезан с ОБЕИХ сторон;
  *   · свой велосипед строки списка вместо <Row>.
  */
+import { tx } from "../i18n";
 import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
 
 const FONT = "var(--font-text)";
@@ -483,7 +484,7 @@ export function SearchField({ value, onChange, placeholder, inputRef, onKeyDown,
           flex: 1, minWidth: 0, border: "none", outline: "none", background: "transparent", fontFamily: 'var(--font-text)', fontSize: 'var(--text-body)', lineHeight: 'var(--lh-body)', letterSpacing: 'var(--ls-body)', color: INK, padding: 0,
         }} />
       {value && onClear && (
-        <button type="button" aria-label="Очистить" onClick={onClear}
+        <button type="button" aria-label={tx("Очистить")} onClick={onClear}
           style={{ flexShrink: 0, display: "grid", placeItems: "center", width: 18, height: 18, padding: 0,
             border: "none", borderRadius: "50%", background: "var(--color-label-3)",
             color: "var(--color-card)", cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>
@@ -543,7 +544,7 @@ export function Sheet({ title, onClose, children, action }: {
               {action.label}
             </button>
           ) : (
-            <CircleButton label="Закрыть" onClick={onClose}>
+            <CircleButton label={tx("Закрыть")} onClick={onClose}>
               <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden>
                 <path d="M3 3l12 12M15 3L3 15" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
               </svg>

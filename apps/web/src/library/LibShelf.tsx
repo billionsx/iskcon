@@ -1,0 +1,58 @@
+/** Полка: карточки книг ISKCON ONE LOVE, поиск по названию, группы, «Продолжить чтение» и дневная цель. */
+import { useMemo, useState } from "react";
+import { BOOKS, AUDIO_WORKS, bookFullTitle } from "../books";
+import { BookHeroCard } from "../BookHeroCard";
+import { ContinueShelf, ReadingGoalCard } from "../BooksHub";
+import { recentReadings } from "../reading";
+import { bookPath } from "../bookPath";
+import { LANG, baseOf, tx } from "../i18n";
+import { HubEmpty, HubHeader, HubSearch } from "../ui/HubHeader";
+import { FilterChips } from "../ui/nav4";
+import { elsewhere, facts, shelf, waiting } from "./shell";
+import { plain } from "./search";
+
+const flat = (s: string) => plain(s).replace(/[^\p{L}\p{N}]+/gu, " ");
+
+function Mark() { return <span aria-label="The Bhaktivedanta Book Trust" role="img" className="lib-mask" style={{ width: 26, height: 26, WebkitMaskImage: "url(/bbt.svg)", maskImage: "url(/bbt.svg)" }} />; }
+
+function List({ title, items }: { title: string; items: { title: string; note?: string; href?: string }[] }) {
+  const [open, setOpen] = useState(false);
+  if (!items.length) return null;
+  return (
+    <section className="lib-more">
+      <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+        <span>{title}<small>{items.length}</small></span>
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </button>
+      {open && <ul>{items.map((b) => <li key={b.title}>{b.href ? <a href={b.href}>{b.title}</a> : <span>{b.title}</span>}{b.note && <small>{b.note}</small>}</li>)}</ul>}
+    </section>
+  );
+}
+
+export default function LibShelf({ group, onGroup, onNavigate, onBookMenu, flash }: { group: string; onGroup: (g: string) => void; onNavigate: (p: string) => void; onBookMenu: (work: string, id: string) => void; flash: (m: string) => void }) {
+  const [q, setQ] = useState("");
+  const groups = useMemo(shelf, []);
+  const all = groups.flatMap((g) => g.works), w = flat(q).trim();
+  const list = (group === "all" ? all : groups.find((g) => g.group.id === group)?.works ?? all)
+    .filter((x) => !w || flat(`${bookFullTitle(BOOKS[x])} ${facts(x)?.title.en} ${facts(x)?.title.ru}`).includes(w));
+  const recent = recentReadings(4).filter((r) => BOOKS[r.work]);
+  const other = LANG === "ru" ? elsewhere() : [];
+  return (
+    <div className="lib-shelf">
+      <HubHeader eyebrow={tx("Библиотека")} title={tx("Книги Шрилы Прабхупады")} />
+      <HubSearch value={q} onChange={setQ} placeholder={tx("Название книги")} ariaLabel={tx("Поиск по библиотеке")} onSubmit={() => { if (list[0]) onNavigate(bookPath(list[0])); }} />
+      {groups.length > 1 && <FilterChips ariaLabel={tx("Разделы")} active={group} onChange={onGroup} items={[{ id: "all", label: tx("Все"), count: all.length }, ...groups.map((g) => ({ id: g.group.id, label: g.group.name[LANG], count: g.works.length }))]} />}
+      {!w && group === "all" && <div className="lib-today">{recent.length > 0 && <ContinueShelf items={recent} onOpenPath={onNavigate} />}</div>}
+      {w && !list.length ? <HubEmpty query={q.trim()} /> : (
+        <div className="lib-grid">
+          {list.map((x) => <BookHeroCard key={x} book={BOOKS[x]} topLeft={<Mark />} flash={flash} onOpen={() => onNavigate(bookPath(x))} onMenuSelect={(id) => onBookMenu(x, id)} onListen={AUDIO_WORKS[x] ? undefined : () => {}} />)}
+        </div>
+      )}
+      {!w && group === "all" && <>
+        <ReadingGoalCard />
+        <List title={tx("На английском языке")} items={other.map((f) => ({ title: f.title.en, note: f.year?.en.split(",")[0], href: `${baseOf("en")}/${f.slug}` }))} />
+        <List title={tx("Текста пока нет")} items={waiting().map((b) => ({ title: b.title, note: b.year }))} />
+      </>}
+    </div>
+  );
+}

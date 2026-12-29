@@ -16,6 +16,7 @@
  *   const { openCardMenu } = useCardActions();
  *   …<CardActionBtns fav={fav} onMore={() => openCardMenu(ctx)} />
  */
+import { tx, OWN, LIB } from "./i18n";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { BookMenuSheet } from "./BookMenuSheet";
 import { QrSheet } from "./QrSheet";
@@ -33,7 +34,7 @@ import { ORIGIN } from "./routes";
 export type FavMeta = { t?: string; s?: string; h?: string };
 export interface FavItem { key: string; type: string; id: string; title: string; subtitle?: string; href?: string; addedAt: number }
 
-const FAV_PREFIX = "fav:";
+const FAV_PREFIX = OWN + "fav:";
 const favListeners = new Set<() => void>();
 let favCache: FavItem[] | null = null;
 const EMPTY_FAVS: FavItem[] = [];
@@ -93,7 +94,7 @@ export function useFavorite(key: string, meta?: FavMeta): { on: boolean; toggle:
   const toggle = useCallback((flash?: (m: string) => void) => {
     const next = !favOn(key);
     if (next) favWrite(key, metaRef.current); else favDelete(key);
-    flash?.(next ? "Добавлено в избранное" : "Убрано из избранного");
+    flash?.(next ? tx("Добавлено в избранное") : tx("Убрано из избранного"));
   }, [key]);
   return { on, toggle };
 }
@@ -166,10 +167,10 @@ export function CardActionBtns({ favKey, onMore, meta, flash, dark, plain, size 
   const fav = useFavorite(favKey, meta);
   return (
     <span style={{ display: "inline-flex", gap: 8 }} onClick={(e) => e.stopPropagation()}>
-      <RoundBtn ariaLabel="В избранное" active={fav.on} activeColor="#FF453A" dark={dark} plain={plain} size={size} onClick={() => fav.toggle(flash)}>
+      <RoundBtn ariaLabel={tx("В избранное")} active={fav.on} activeColor="#FF453A" dark={dark} plain={plain} size={size} onClick={() => fav.toggle(flash)}>
         <HeartIcon size={Math.round(size * 0.53)} filled={fav.on} />
       </RoundBtn>
-      <RoundBtn ariaLabel="Ещё" dark={dark} plain={plain} size={size} onClick={onMore}>
+      <RoundBtn ariaLabel={tx("Ещё")} dark={dark} plain={plain} size={size} onClick={onMore}>
         <MoreIcon size={Math.round(size * 0.47)} />
       </RoundBtn>
     </span>
@@ -197,7 +198,7 @@ const Ctx = createContext<CardActionsApi>({ openCardMenu: () => {} });
 export function useCardActions() { return useContext(Ctx); }
 
 async function downloadCardPdf(ctx: CardCtx, flash: (m: string) => void) {
-  flash("Готовим PDF…");
+  flash(tx("Готовим PDF…"));
   const q = new URLSearchParams({ kind: "card", type: ctx.type, id: ctx.id, name: ctx.title, ...(ctx.pdfExtra || {}) });
   try {
     const r = await fetch(`/pdf?${q.toString()}`);
@@ -208,8 +209,8 @@ async function downloadCardPdf(ctx: CardCtx, flash: (m: string) => void) {
     a.download = `${ctx.title.replace(/[\\/:*?"<>|]+/g, "·")}.pdf`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-    flash("PDF сохранён");
-  } catch { flash("Не удалось собрать PDF — попробуйте ещё раз"); }
+    flash(tx("PDF сохранён"));
+  } catch { flash(tx("Не удалось собрать PDF — попробуйте ещё раз")); }
 }
 
 /**
@@ -245,7 +246,7 @@ export function CardActionsProvider({ children, onDonate }: { children: ReactNod
       // склеивает заголовок с URL, и вставленная строка перестаёт быть ссылкой.
       // Делимся ровно адресом (+title как подпись), копируем — только URL.
       if (typeof navigator !== "undefined" && navigator.share) navigator.share({ title: c.title, url: c.url }).catch(() => {});
-      else { navigator.clipboard?.writeText(c.url).catch(() => {}); flash("Ссылка скопирована"); }
+      else { navigator.clipboard?.writeText(c.url).catch(() => {}); flash(tx("Ссылка скопирована")); }
       return;
     }
     if (id === "pdf") { void downloadCardPdf(c, flash); return; }

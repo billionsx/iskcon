@@ -30,6 +30,7 @@
  * СЧЁТЧИКИ — верхним индексом: «Гауранга Лила⁴⁵⁰». Они справка, а не участник
  * иерархии, поэтому не должны занимать место в строке.
  */
+import { tx } from "../i18n";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export interface NavItem { id: string; label: string; count?: number; note?: string }
@@ -49,7 +50,7 @@ function Sup({ n, tone = "quiet" }: { n?: number; tone?: "quiet" | "on" }) {
 }
 
 /* ── Tier-1 · ЛИНИЯ — витрины. Sticky, золотая рейка. ─────────────────── */
-export function HallTabs({ items, active, onChange, ariaLabel = "Разделы" }: {
+export function HallTabs({ items, active, onChange, ariaLabel = tx("Разделы") }: {
   items: NavItem[]; active: string; onChange: (id: string) => void; ariaLabel?: string;
 }) {
   const cRef = useRef<HTMLDivElement>(null);
@@ -86,7 +87,7 @@ export function HallTabs({ items, active, onChange, ariaLabel = "Разделы"
 }
 
 /* ── Tier-2 · РАЗМЕР — область. Крупный кегль, вес. Без декора. ────────── */
-export function ScopeTitle({ items, active, onChange, ariaLabel = "Область", sticky = true }: {
+export function ScopeTitle({ items, active, onChange, ariaLabel = tx("Область"), sticky = true }: {
   items: NavItem[]; active: string; onChange: (id: string) => void; ariaLabel?: string;
   /** ЗКН-Н019: Tier-2 — навигация, она НЕ уезжает. Липнет под Tier-1.
    *  Иначе клик по Tier-3 прокручивал страницу и прятал Tier-2 под шапку. */
@@ -127,7 +128,7 @@ export function ScopeTitle({ items, active, onChange, ariaLabel = "Област�
 }
 
 /* ── Tier-3 · КОНТУР — фильтр. Обводка, активная — золотом. Без заливки. ─ */
-export function FilterChips({ items, active, onChange, ariaLabel = "Фильтр", sticky = false, stickyTop, navRef }: {
+export function FilterChips({ items, active, onChange, ariaLabel = tx("Фильтр"), sticky = false, stickyTop, navRef }: {
   items: NavItem[]; active: string; onChange: (id: string) => void; ariaLabel?: string;
   /** ЗКН-Н019: якорная навигация длинной страницы липнет и не уезжает при скролле. */
   sticky?: boolean;

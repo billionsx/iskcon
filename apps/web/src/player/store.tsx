@@ -9,6 +9,7 @@
  * React-стейте для рендера и зеркалим в ref'ы, чтобы обработчики <audio>
  * и Media Session (живут долго) всегда читали актуальные значения.
  */
+import { tx, OWN, LIB, BRAND } from "../i18n";
 import {
   createContext, useContext, useEffect, useRef, useState, type ReactNode,
 } from "react";
@@ -185,12 +186,12 @@ function verseNum(ref?: string | null): number {
  */
 export function trackSubtitle(t: Track | null, mode: AudioMode, hasCommentary: boolean): string {
   if (!t) return "";
-  if (t.kind === "intro" && !t.chapter) return mode === "commentary" ? "С комментариями · вступление" : "Вступление";
+  if (t.kind === "intro" && !t.chapter) return mode === "commentary" ? tx("С комментариями · вступление") : tx("Вступление");
   const ch = t.chapter != null
-    ? `Глава ${t.chapter}${t.chapterTitle ? `. ${t.chapterTitle}` : ""}`
+    ? tx("Глава {0}{1}", t.chapter, t.chapterTitle ? `. ${t.chapterTitle}` : "")
     : "";
   if (t.lilaLabel) return [t.lilaLabel, ch].filter(Boolean).join(" · ");
-  const cm = hasCommentary ? ` · ${mode === "commentary" ? "с комментариями" : "стих за стихом"}` : "";
+  const cm = hasCommentary ? ` · ${mode === "commentary" ? tx("с комментариями") : tx("стих за стихом")}` : "";
   return ch ? `${ch}${cm}` : "";
 }
 /** Единая запасная обложка плеера (фирменный знак ISKCON ONE LOVE) — для любого
@@ -201,11 +202,11 @@ export const AUDIO_FALLBACK_COVER = "/cover-fallback.svg";        // ЗКН-Д00
 export const AUDIO_FALLBACK_COVER_LIGHT = "/cover-fallback.svg";  // ЗКН-Д005 — один ассет на обе темы
 // Отображаемые название/обложка плеера по книге (источник — books.ts).
 const BOOK_AUDIO: Record<string, { title: string; cover: string }> = {
-  bg: { title: "Бхагавад-гита как она есть", cover: BOOKS.bg?.covers?.[0] ?? AUDIO_FALLBACK_COVER },
-  cc: { title: "Шри Чайтанья-чаритамрита", cover: BOOKS.cc?.covers?.[0] ?? AUDIO_FALLBACK_COVER },
+  bg: { title: tx("Бхагавад-гита как она есть"), cover: BOOKS.bg?.covers?.[0] ?? AUDIO_FALLBACK_COVER },
+  cc: { title: tx("Шри Чайтанья-чаритамрита"), cover: BOOKS.cc?.covers?.[0] ?? AUDIO_FALLBACK_COVER },
 };
 function bookCfg(id: string) {
-  return BOOK_AUDIO[id] ?? { title: BOOKS[id] ? bookFullTitle(BOOKS[id]) : "ISKCON ONE LOVE", cover: BOOKS[id]?.covers?.[0] ?? AUDIO_FALLBACK_COVER };
+  return BOOK_AUDIO[id] ?? { title: BOOKS[id] ? bookFullTitle(BOOKS[id]) : BRAND, cover: BOOKS[id]?.covers?.[0] ?? AUDIO_FALLBACK_COVER };
 }
 /** Дисплей-инфо бхаджанов (название/обложка/автор) — заполняется из манифеста при загрузке. */
 const bhajanMeta: Record<string, { title: string; cover: string; artist: string }> = {};
@@ -214,40 +215,40 @@ function cfgFor(id: string, src: Source): { title: string; cover: string; artist
   if (src === "kirtan") {
     // `all` — ОДНА ОЧЕРЕДЬ на все киртаны канала. Альбома с таким id в реестре
     // нет и быть не должно: это не альбом, а вся аудиотека.
-    if (id === "all") return { title: "Коллекция Гауранга Лилы", cover: AUDIO_FALLBACK_COVER, artist: "" };
-    if (id.startsWith("f:")) return { title: artistBySlug(id.slice(2))?.name ?? "Киртаны", cover: AUDIO_FALLBACK_COVER, artist: "" };
-    if (id.startsWith("fav")) return { title: "Избранное", cover: AUDIO_FALLBACK_COVER, artist: "" };
-    if (id.startsWith("q:")) return { title: `Найдено: ${id.slice(2)}`, cover: AUDIO_FALLBACK_COVER, artist: "" };
+    if (id === "all") return { title: tx("Коллекция Гауранга Лилы"), cover: AUDIO_FALLBACK_COVER, artist: "" };
+    if (id.startsWith("f:")) return { title: artistBySlug(id.slice(2))?.name ?? tx("Киртаны"), cover: AUDIO_FALLBACK_COVER, artist: "" };
+    if (id.startsWith("fav")) return { title: tx("Избранное"), cover: AUDIO_FALLBACK_COVER, artist: "" };
+    if (id.startsWith("q:")) return { title: tx("Найдено: {0}", id.slice(2)), cover: AUDIO_FALLBACK_COVER, artist: "" };
     const al = albumById(id);
     return {
-      title: al?.title ?? "Киртан",
+      title: al?.title ?? tx("Киртан"),
       cover: al ? albumCover(al) : AUDIO_FALLBACK_COVER,
       artist: al ? (artistBySlug(al.artist)?.name ?? "") : "",
     };
   }
   if (src === "katha") {
     // `all` — вся катха одной очередью; `s:<голос>` — рассказчик; `a:<цикл>` — цикл; `q:` — найденное.
-    if (id === "all") return { title: "Катха", cover: AUDIO_FALLBACK_COVER, artist: "" };
-    if (id.startsWith("q:")) return { title: `Найдено: ${id.slice(2)}`, cover: AUDIO_FALLBACK_COVER, artist: "" };
+    if (id === "all") return { title: tx("Катха"), cover: AUDIO_FALLBACK_COVER, artist: "" };
+    if (id.startsWith("q:")) return { title: tx("Найдено: {0}", id.slice(2)), cover: AUDIO_FALLBACK_COVER, artist: "" };
     if (id.startsWith("s:")) {
       const sp = speakerBySlug(id.slice(2));
-      return { title: sp?.name ?? "Катха", cover: AUDIO_FALLBACK_COVER, artist: sp?.name ?? "" };
+      return { title: sp?.name ?? tx("Катха"), cover: AUDIO_FALLBACK_COVER, artist: sp?.name ?? "" };
     }
     const al = kathaAlbumById(id.startsWith("a:") ? id.slice(2) : id);
     return {
-      title: al?.title ?? "Катха",
+      title: al?.title ?? tx("Катха"),
       cover: AUDIO_FALLBACK_COVER,
       artist: al ? (speakerBySlug(al.speaker)?.name ?? "") : "",
     };
   }
   if (src === "bhajan") {
     const d = bhajanMeta[id];
-    return { title: d?.title ?? "Бхаджан", cover: d?.cover || AUDIO_FALLBACK_COVER, artist: d?.artist ?? "" };
+    return { title: d?.title ?? tx("Бхаджан"), cover: d?.cover || AUDIO_FALLBACK_COVER, artist: d?.artist ?? "" };
   }
   const c = bookCfg(id);
   return { title: c.title, cover: c.cover, artist: "" };
 }
-const PERSIST_KEY = "iol.player.v2"; // {book,mode,chapter,time,rate}; мигрируем со старого bg-ключа
+const PERSIST_KEY = OWN + "iol.player.v2"; // {book,mode,chapter,time,rate}; мигрируем со старого bg-ключа
 
 function absUrl(u: string): string {
   try { return new URL(u, typeof location !== "undefined" ? location.origin : "https://iskcone.com").href; }
@@ -406,7 +407,7 @@ export function PlayerProvider({ children, quiet = false }: { children: ReactNod
   /** Восстановить последнюю позицию (пауза) — мини-плеер появится сразу. */
   function recall() {
     try {
-      const raw = localStorage.getItem(PERSIST_KEY) ?? localStorage.getItem("iol.player.bg.v1");
+      const raw = localStorage.getItem(PERSIST_KEY) ?? (LIB ? null : localStorage.getItem("iol.player.bg.v1"));
       if (raw) {
         const s = JSON.parse(raw) as { kind?: Source; book?: string; scope?: string | null; mode: AudioMode; chapter: number | null; index?: number; file?: string | null; time: number; rate: number };
         if (s && (s.mode === "plain" || s.mode === "commentary")) {
@@ -515,7 +516,7 @@ export function PlayerProvider({ children, quiet = false }: { children: ReactNod
     return fetch(api(path))
       .then((r) => r.json())
       .then((m: Manifest & { title?: string; cover?: string; artist?: string }) => {
-        if (src === "bhajan") bhajanMeta[want] = { title: m.title || "Бхаджан", cover: m.cover || "", artist: m.artist || "" };
+        if (src === "bhajan") bhajanMeta[want] = { title: m.title || tx("Бхаджан"), cover: m.cover || "", artist: m.artist || "" };
         m.book = want; // ключ кэша = полный book id (вкл. суффикс ::lec)
         if (m.scope) { scopeRef.current = m.scope; setScopeId(m.scope); } // раздел не задали — воркер выбрал первый
         manifestRef.current = m; setManifest(m); return m;
@@ -647,7 +648,7 @@ export function PlayerProvider({ children, quiet = false }: { children: ReactNod
         subtitle: isK
           ? (t.artist || cfg.artist || cfg.title)
           : (trackSubtitle(t, useMode, !!manifestRef.current?.modes.commentary?.tracks.length)
-             || (useMode === "commentary" ? "С комментариями" : "Стих за стихом")),
+             || (useMode === "commentary" ? tx("С комментариями") : tx("Стих за стихом"))),
         cover: cfg.cover,
         album: bookRef.current, // машинный id книги/альбома — для «продолжить слушать»
         artist: isK ? (t.artist || cfg.artist || null) : null,
@@ -995,11 +996,11 @@ export function PlayerProvider({ children, quiet = false }: { children: ReactNod
     const album = isK
       ? cfg.title
       : (trackSubtitle(t, md, !!manifestRef.current?.modes.commentary?.tracks.length)
-         || (md === "commentary" ? "С комментариями" : "Стих за стихом"));
+         || (md === "commentary" ? tx("С комментариями") : tx("Стих за стихом")));
     try {
       ms.metadata = new MediaMetadata({
         title: t.title,
-        artist: isK ? (cfg.artist || (sourceRef.current === "katha" ? "Катха" : "Киртан")) : cfg.title,
+        artist: isK ? (cfg.artist || (sourceRef.current === "katha" ? tx("Катха") : tx("Киртан"))) : cfg.title,
         album,
         artwork: [
           { src: absUrl(cfg.cover), sizes: "512x512", type: "image/jpeg" },

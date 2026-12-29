@@ -1,0 +1,81 @@
+name: library-check
+# Ветки библиотеки (src/library): гейты, типы, сборка, ответы воркера, снимки и проверка дел в Safari и Chrome на iPhone, iPad и MacBook. Ничего не публикует.
+on:
+  workflow_dispatch:
+  push: { branches: ['library/check**'] }
+permissions: { contents: write }
+concurrency: { group: "library-check-${{ github.ref_name }}", cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults: { run: { shell: "bash {0}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: latest }
+      - run: bun install
+      - name: Типы
+        run: python3 tools/tsc-gate.py || true; cd apps/web && bunx tsc --noEmit -p . > /tmp/tsc.txt 2>&1 || true; { grep -E "src/library|src/i18n|src/ui/(Blocks|TabBar)|worker.ts|vite.config" /tmp/tsc.txt || true; } | head -60; wc -l /tmp/tsc.txt
+      - name: Гейты
+        run: set +e; node tools/library/words-lint.cjs; python3 tools/voice-lint.py | tail -5; python3 tools/css-vars-lint.py; python3 tools/surface-lint.py; python3 tools/dhama/standard-lint.py; python3 tools/nav-audit.py | grep -A40 "НАРУШЕНИЯ"; exit 0
+      - name: Сборка сайта
+        working-directory: apps/web
+        run: set -o pipefail; bun run build 2>&1 | tail -60 && ls -la dist/library.html
+      - name: Воркер отвечает как задумано
+        working-directory: apps/web
+        run: |
+          mkdir -p dist/books; (bunx wrangler dev --local --local-protocol https --port 8787 > /tmp/dev.log 2>&1 &)
+          for i in $(seq 1 40); do curl -sk -o /dev/null https://localhost:8787/robots.txt && break; sleep 1; done
+          see() { curl -sk -D /tmp/h -o /tmp/b -w "%{http_code} %{redirect_url} %{content_type}" "https://localhost:8787$1"; echo "  $1  $(grep -o '<title>[^<]*' /tmp/b | head -1) $(grep -ao '<html lang="[a-z]*' /tmp/b | head -1) $(grep -ao 'assets/library-[^"]*js' /tmp/b | head -1)"; }
+          for u in /prabhupada-books /ru/prabhupada-books /prabhupada-books/nectar-of-instruction/1/2 /ru/prabhupada-books/beyond-birth-and-death /ru/prabhupada-books/raja-vidya /prabhupada-books/feed /prabhupada-books/search /media/library/raw/noi/en/1.html.gz /media/library/raw/covers/en/noi.jpg /media/library/covers/en/noi.jpg /media/library/app/noi/en/ee83f23d64/toc.json /pdf?lib=en\&kind=book\&work=xx / /ru /books /library; do see "$u"; done; tail -5 /tmp/dev.log
+      - name: Книги и обложки из хранилища
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: d5cbe19470dc38599873eabfe148e6d1, D1_DATABASE_ID: 6226aded-dd03-4e74-977f-9cd0b509e73d }
+        run: pip install -q boto3 && python3 tools/library/store_get.py apps/web/store
+      - run: cd apps/web && ls store/library/app store/library/covers/en | head -40; rm -rf dist/media dist/data && tar czf /tmp/dist.tgz dist store
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: /tmp/dist.tgz, retention-days: 1 }
+  # быстрый взгляд на Linux; те же экраны в настоящем Safari на macOS — job mac, когда в сообщении коммита есть [mac]
+  look:
+    needs: build
+    if: "!contains(github.event.head_commit.message, '[mac]')"
+    runs-on: ubuntu-24.04
+    container: { image: "mcr.microsoft.com/playwright:v1.57.0-noble", options: "--ipc=host" }
+    timeout-minutes: 12
+    strategy: { fail-fast: false, matrix: { dev: [iphone, se, ipad, ipadl, mac, half, wide] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: . }
+      - run: bash tools/dhama/look_fonts.sh; tar xzf dist.tgz && mkdir g && cp tools/library/look.mjs g/ && cd g && npm init -y > /dev/null && npm i playwright@1.57.0 > /dev/null
+      - run: cd g && node look.mjs ../dist ../store ${{ matrix.dev }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "shots-${{ matrix.dev }}", path: g/out, retention-days: 3 }
+  mac:
+    needs: build
+    if: "contains(github.event.head_commit.message, '[mac]')"
+    runs-on: macos-15
+    timeout-minutes: 20
+    strategy: { fail-fast: false, matrix: { dev: [iphone, ipad, ipadl, mac] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: . }
+      - run: tar xzf dist.tgz && mkdir g && cp tools/library/look.mjs g/ && cd g && npm init -y > /dev/null && npm i playwright@1 > /dev/null && npx playwright install webkit chromium > /dev/null
+      - run: cd g && node look.mjs ../dist ../store ${{ matrix.dev }}
+      - if: always() && matrix.dev == 'mac'
+        run: cd g && node look.mjs ../dist ../store mac chrome
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "shots-${{ matrix.dev }}", path: g/out, retention-days: 3 }
+  collect:
+    needs: [look, mac]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: shots-*, merge-multiple: true, path: s }
+      - env: { TOKEN: "${{ github.token }}" }
+        run: cd s && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Снимки библиотеки [skip ci]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" HEAD:refs/heads/library/look

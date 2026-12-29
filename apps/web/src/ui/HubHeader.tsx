@@ -27,6 +27,7 @@
  *   ОПИСАНИЕ           — ОРИЕНТИР. Что человек здесь найдёт. Обязательно:
  *                        витрина без описания оставляет гостя в догадках.
  */
+import { tx, LANG } from "../i18n";
 import { useRef, type ReactNode } from "react";
 import { SearchField } from "./ios";
 import { tk } from "./tokens";
@@ -158,7 +159,7 @@ export function HubCount({ children }: { children: ReactNode }) {
 export function HubEmpty({ query, hint }: { query: string; hint?: string }) {
   return (
     <div style={{ padding: "26px 8px", textAlign: "center", color: "var(--color-label-3)", fontFamily: 'var(--font-text)', fontSize: 'var(--text-subhead)', lineHeight: 'var(--lh-subhead)', letterSpacing: 'var(--ls-subhead)',}}>
-      Ничего не найдено по запросу «{query}».{hint ? <><br />{hint}</> : null}
+      {tx("Ничего не найдено по запросу «")}{query}{LANG === "en" ? "”." : "»."}{hint ? <><br />{hint}</> : null}
     </div>
   );
 }

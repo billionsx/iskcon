@@ -13,6 +13,7 @@
  *  • CoverTapZones — невидимые лево/право зоны ручного перелистывания.
  *  • CoverCounter — пилюля «n / N».
  */
+import { tx } from "./i18n";
 import { commonsPosition } from "./commonsImages";
 import { MURTI_POS } from "./personaGallery";
 import { useEffect, useRef, useState } from "react";
@@ -91,9 +92,9 @@ export function CoverImages({ images, alt, idx }: { images: string[]; alt: strin
 export function CoverTapZones({ onPrev, onNext }: { onPrev: (e?: ReactMouseEvent) => void; onNext: (e?: ReactMouseEvent) => void }) {
   return (
     <>
-      <button type="button" aria-label="Предыдущее изображение" onClick={onPrev}
+      <button type="button" aria-label={tx("Предыдущее изображение")} onClick={onPrev}
         style={{ position: "absolute", top: 56, bottom: "42%", left: 0, width: "22%", zIndex: 15, background: "none", border: "none", cursor: "pointer" }} />
-      <button type="button" aria-label="Следующее изображение" onClick={onNext}
+      <button type="button" aria-label={tx("Следующее изображение")} onClick={onNext}
         style={{ position: "absolute", top: 56, bottom: "42%", right: 0, width: "22%", zIndex: 15, background: "none", border: "none", cursor: "pointer" }} />
     </>
   );

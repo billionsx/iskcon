@@ -11,6 +11,7 @@
  * Меню книги (PDF/QR/поделиться/поддержать/ошибка) живёт в App (там состояние PDF/QR/
  * отчёта) и приходит как onBookMenu(work, id). Визуальный язык — общий с приложением.
  */
+import { tx, LOCALE } from "./i18n";
 import { useEffect, useMemo, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import {
@@ -90,7 +91,7 @@ function BookRow({ book, last, query = "", onOpenBook, onOpenAuthor }: {
   const cover = BOOKS[book.id]?.covers[0];
   return (
     <li style={{ position: "relative", borderBottom: last ? "none" : "0.5px solid var(--color-hairline)" }}>
-      <button type="button" aria-label={`Открыть: ${book.title}`} onClick={() => onOpenBook(book)}
+      <button type="button" aria-label={tx("Открыть: {0}", book.title)} onClick={() => onOpenBook(book)}
         style={{ position: "absolute", inset: 0, zIndex: 1, background: "none", border: "none", cursor: "pointer", WebkitTapHighlightColor: "transparent" }} />
       {/* Строка с книжной обложкой — 📐 5.39: шаг 106, обложка 52 держит ШИРИНУ,
           высота отпускается (у книг разные пропорции блока), зазор 12.5, поле 16.
@@ -107,7 +108,7 @@ function BookRow({ book, last, query = "", onOpenBook, onOpenAuthor }: {
               whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}><Hi text={book.iast} q={query} /></span>
           )}
           {book.authorId ? (
-            <button type="button" onClick={() => onOpenAuthor(book.authorId!)} aria-label={`Автор: ${book.authorName}`}
+            <button type="button" onClick={() => onOpenAuthor(book.authorId!)} aria-label={tx("Автор: {0}", book.authorName)}
               style={{ pointerEvents: "auto", marginTop: 6, display: "inline-flex", alignItems: "center", gap: 4, maxWidth: "100%",
                 padding: "3px 9px", borderRadius: 999, border: "0.5px solid var(--color-hairline)", background: "var(--color-fill-1)",
                 fontFamily: "var(--font-text)", fontSize: "var(--text-caption)", fontWeight: 600, color: "var(--color-label-2)", cursor: "pointer", WebkitTapHighlightColor: "transparent" }}
@@ -122,7 +123,7 @@ function BookRow({ book, last, query = "", onOpenBook, onOpenAuthor }: {
           ) : null}
         </span>
         {!book.readable && (
-          <span style={{ flexShrink: 0, fontSize: "var(--text-caption2)", fontWeight: 600, color: "var(--color-label-3)", border: "0.5px solid var(--color-hairline)", borderRadius: 999, padding: "2px 8px" }}>скоро</span>
+          <span style={{ flexShrink: 0, fontSize: "var(--text-caption2)", fontWeight: 600, color: "var(--color-label-3)", border: "0.5px solid var(--color-hairline)", borderRadius: 999, padding: "2px 8px" }}>{tx("скоро")}</span>
         )}
         <Chevron muted={!book.readable} />
       </div>
@@ -181,16 +182,16 @@ function SectionHeader({ title, note }: { title: string; note: string }) {
  * точную точку, где читатель остановился (router App по сохранённому href). */
 export function ContinueShelf({ items, onOpenPath }: { items: ReadingRec[]; onOpenPath: (p: string) => void }) {
   const fmtEta = (m: number) => {
-    if (m <= 0) return "дочитано";
-    if (m < 60) return `~${Math.max(5, Math.round(m / 5) * 5)} мин`;
+    if (m <= 0) return tx("дочитано");
+    if (m < 60) return tx("~{0} мин", Math.max(5, Math.round(m / 5) * 5));
     const h = m / 60;
-    return h < 10 ? `~${(Math.round(h * 2) / 2).toString().replace(".", ",")} ч` : `~${Math.round(h)} ч`;
+    return h < 10 ? tx("~{0} ч", (Math.round(h * 2) / 2).toLocaleString(LOCALE)) : tx("~{0} ч", Math.round(h));
   };
   return (
     <section style={{ marginTop: SECTION_GAP }}>
       <div style={{ display: "flex", alignItems: "center", gap: 9, margin: "0 2px 11px" }}>
         <span aria-hidden style={{ width: 18, height: 3, borderRadius: 999, background: GOLD }} />
-        <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "var(--text-subhead)", fontWeight: 700, letterSpacing: "-0.2px", color: "var(--color-label)" }}>Продолжить чтение</h2>
+        <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "var(--text-subhead)", fontWeight: 700, letterSpacing: "-0.2px", color: "var(--color-label)" }}>{tx("Продолжить чтение")}</h2>
       </div>
       <ul style={{ margin: 0, padding: 0, listStyle: "none", borderRadius: 16, overflow: "hidden", background: "var(--color-bg-2)", border: "0.5px solid var(--color-hairline)" }}>
         {items.map((r, i) => {
@@ -201,7 +202,7 @@ export function ContinueShelf({ items, onOpenPath }: { items: ReadingRec[]; onOp
           const eta = etaMinutesForBook(r);
           return (
             <li key={r.work} style={{ position: "relative", borderBottom: i === items.length - 1 ? "none" : "0.5px solid var(--color-hairline)" }}>
-              <button type="button" aria-label={`Продолжить: ${title}`} onClick={() => onOpenPath(r.href)}
+              <button type="button" aria-label={tx("Продолжить: {0}", title)} onClick={() => onOpenPath(r.href)}
                 style={{ display: "flex", alignItems: "center", gap: 12, width: "100%", padding: "11px 13px", background: "none", border: "none", cursor: "pointer", textAlign: "left", WebkitTapHighlightColor: "transparent" }}
                 onPointerDown={(e) => (e.currentTarget.style.opacity = "0.6")}
                 onPointerUp={(e) => (e.currentTarget.style.opacity = "1")}
@@ -257,28 +258,28 @@ export function ReadingGoalCard() {
     <section style={{ marginTop: SECTION_GAP }}>
       <div style={{ display: "flex", alignItems: "center", gap: 9, margin: "0 2px 11px" }}>
         <span aria-hidden style={{ width: 18, height: 3, borderRadius: 999, background: GOLD }} />
-        <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "var(--text-subhead)", fontWeight: 700, letterSpacing: "-0.2px", color: "var(--color-label)" }}>Чтение сегодня</h2>
+        <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "var(--text-subhead)", fontWeight: 700, letterSpacing: "-0.2px", color: "var(--color-label)" }}>{tx("Чтение сегодня")}</h2>
         {streak >= 1 && (
           <span style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 5, fontFamily: "var(--font-text)", fontSize: "var(--text-caption)", fontWeight: 600, color: "var(--color-label-2)" }}>
             <span aria-hidden style={{ width: 6, height: 6, borderRadius: "50%", background: GOLD }} />
-            серия {streak} {plural(streak, "день", "дня", "дней")}
+            {tx("серия ")}{streak} {plural(streak, "день", "дня", "дней")}
           </span>
         )}
       </div>
       <div style={{ borderRadius: 16, background: "var(--color-bg-2)", border: "0.5px solid var(--color-hairline)", padding: "14px 15px" }}>
         <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
           <span style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-title1)", fontWeight: 800, letterSpacing: "-0.03em", lineHeight: 1, color: "var(--color-label)", fontVariantNumeric: "tabular-nums" }}>{min}</span>
-          <span style={{ fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", color: done ? GOLD : "var(--color-label-2)" }}>{done ? `норма ${goal} мин выполнена` : `из ${goal} мин`}</span>
+          <span style={{ fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", color: done ? GOLD : "var(--color-label-2)" }}>{done ? tx("норма {0} мин выполнена", goal) : tx("из {0} мин", goal)}</span>
         </div>
         <div aria-hidden style={{ marginTop: 9, height: 6, borderRadius: 999, background: "var(--color-fill-1)", overflow: "hidden" }}>
           <span style={{ display: "block", height: "100%", width: `${Math.round(pct * 100)}%`, background: GOLD, borderRadius: 999, transition: "width .3s var(--ease-ios)" }} />
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 11 }}>
-          <span style={{ fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", color: "var(--color-label-3)" }}>Дневная цель</span>
+          <span style={{ fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", color: "var(--color-label-3)" }}>{tx("Дневная цель")}</span>
           <span style={{ display: "flex", alignItems: "center", gap: 9 }}>
-            <button type="button" aria-label="Уменьшить цель на 5 минут" onClick={() => adjust(-5)} disabled={goal <= 5} style={{ ...stepBtn, opacity: goal <= 5 ? 0.5 : 1 }}>−5</button>
-            <span style={{ minWidth: 52, textAlign: "center", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", fontWeight: 700, color: "var(--color-label)", fontVariantNumeric: "tabular-nums" }}>{goal} мин</span>
-            <button type="button" aria-label="Увеличить цель на 5 минут" onClick={() => adjust(5)} disabled={goal >= 120} style={{ ...stepBtn, opacity: goal >= 120 ? 0.5 : 1 }}>+5</button>
+            <button type="button" aria-label={tx("Уменьшить цель на 5 минут")} onClick={() => adjust(-5)} disabled={goal <= 5} style={{ ...stepBtn, opacity: goal <= 5 ? 0.5 : 1 }}>−5</button>
+            <span style={{ minWidth: 52, textAlign: "center", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", fontWeight: 700, color: "var(--color-label)", fontVariantNumeric: "tabular-nums" }}>{goal}{tx(" мин")}</span>
+            <button type="button" aria-label={tx("Увеличить цель на 5 минут")} onClick={() => adjust(5)} disabled={goal >= 120} style={{ ...stepBtn, opacity: goal >= 120 ? 0.5 : 1 }}>+5</button>
           </span>
         </div>
       </div>
@@ -302,15 +303,15 @@ export default function BooksHub({ onOpenBook, onBookMenu, onOpenEntity, onOpenC
   const byLineage = (l: Lineage) => LIBRARY.filter((b) => b.lineage === l);
 
   const LINEAGE_NAV: NavItem[] = [
-    { id: "all", label: "Все", count: LIBRARY.length },
-    { id: "prabhupada", label: "Шрила Прабхупада", count: LIBRARY.filter((b) => b.lineage === "prabhupada").length },
-    { id: "acharya", label: "Ачарьи", count: LIBRARY.filter((b) => b.lineage === "acharya").length },
+    { id: "all", label: tx("Все"), count: LIBRARY.length },
+    { id: "prabhupada", label: tx("Шрила Прабхупада"), count: LIBRARY.filter((b) => b.lineage === "prabhupada").length },
+    { id: "acharya", label: tx("Ачарьи"), count: LIBRARY.filter((b) => b.lineage === "acharya").length },
     /* ⚠️ ЗКН-Р011 — ЗДЕСЬ ЖИЛ НОЛЬ.
      * Фильтр искал `lineage === "iskcon"`, а в базе значение — **"guru-iskcon"**.
      * Счётчик показывал 0, хотя книги есть («Уроки любви» Бхакти Вигьяны Госвами
      * Махараджа и др.). Значение в коде и значение в базе РАЗОШЛИСЬ, и никто
      * этого не заметил: ноль выглядит как «книг нет», а не как «фильтр сломан». */
-    { id: "guru-iskcon", label: "Гуру ИСККОН", count: LIBRARY.filter((b) => b.lineage === "guru-iskcon").length },
+    { id: "guru-iskcon", label: tx("Гуру ИСККОН"), count: LIBRARY.filter((b) => b.lineage === "guru-iskcon").length },
   ];
   // «Есть контент» = доступен текст (есть в BOOKS и не noText) ИЛИ аудио (AUDIO_WORKS).
   const hasContent = (id: string) => !!AUDIO_WORKS[id] || (!!BOOKS[id] && !BOOKS[id].noText);
@@ -342,7 +343,7 @@ export default function BooksHub({ onOpenBook, onBookMenu, onOpenEntity, onOpenC
             topLeft={bk.publisher === "bbt" ? <MaskMark src="/bbt.svg" size={26} /> : undefined}
             onOpen={() => onOpenBook(work)}
             flash={flash}
-            onListen={AUDIO_WORKS[work] ? undefined : () => flash("Аудиокнига — скоро")}
+            onListen={AUDIO_WORKS[work] ? undefined : () => flash(tx("Аудиокнига — скоро"))}
             onMenuSelect={(id) => onBookMenu(work, id)}
           />
         );
@@ -355,23 +356,23 @@ export default function BooksHub({ onOpenBook, onBookMenu, onOpenEntity, onOpenC
   return (
     <div>
       <HubHeader
-        eyebrow="Библиотека"
-        title="Книги"
-        subtitle="Священные тексты — от первоисточников парампары до изданий Шрилы Прабхупады"
+        eyebrow={tx("Библиотека")}
+        title={tx("Книги")}
+        subtitle={tx("Священные тексты — от первоисточников парампары до изданий Шрилы Прабхупады")}
       />
 
       {/* ЗКН-Н044: поиск витрины — общий HubSearch, а не своя копия */}
       <HubSearch value={q} onChange={setQ}
-        placeholder="Поиск книги, автора или санскрита" ariaLabel="Поиск по библиотеке"
+        placeholder={tx("Поиск книги, автора или санскрита")} ariaLabel={tx("Поиск по библиотеке")}
         onSubmit={() => { if (results.length > 0) openBook(results[0]); }} />
 
       {/* ЗКН-Н006: Tier-3 — общий FilterChips (контур), а не своя копия */}
-      <NavFilterChips items={LINEAGE_NAV} active={filter} onChange={(v) => setFilter(v as "all" | Lineage)} ariaLabel="Линия" />
+      <NavFilterChips items={LINEAGE_NAV} active={filter} onChange={(v) => setFilter(v as "all" | Lineage)} ariaLabel={tx("Линия")} />
 
       {searching ? (
         <div style={{ marginTop: 16 }} aria-live="polite">
           {results.length === 0 ? (
-            <HubEmpty query={trimmed} hint="Попробуйте название, автора или санскрит (IAST)." />
+            <HubEmpty query={trimmed} hint={tx("Попробуйте название, автора или санскрит (IAST).")} />
           ) : (
             <>
               <HubCount>{results.length} {plural(results.length, "книга", "книги", "книг")}</HubCount>
@@ -421,7 +422,7 @@ export default function BooksHub({ onOpenBook, onBookMenu, onOpenEntity, onOpenC
                 style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "14px 4px", border: "none", borderTop: "0.5px solid var(--color-hairline, rgba(0,0,0,.1))", background: "none", cursor: "pointer", WebkitTapHighlightColor: "transparent" }}
               >
                 <span style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
-                  <span style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-title3)", fontWeight: 700, color: "var(--color-label)" }}>Скоро появятся</span>
+                  <span style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-title3)", fontWeight: 700, color: "var(--color-label)" }}>{tx("Скоро появятся")}</span>
                   <span style={{ fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", color: "var(--color-label-3)" }}>{soonBooks.length}</span>
                 </span>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-label-3)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden style={{ transform: soonOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }}><path d="M6 9l6 6 6-6" /></svg>
@@ -429,7 +430,7 @@ export default function BooksHub({ onOpenBook, onBookMenu, onOpenEntity, onOpenC
               {soonOpen && (
                 <div style={{ marginTop: 4 }}>
                   <p style={{ margin: "0 4px 8px", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", color: "var(--color-label-3)", lineHeight: 1.45 }}>
-                    Эти книги ещё готовятся — текст или аудио появятся позже.
+                    {tx("Эти книги ещё готовятся — текст или аудио появятся позже.")}
                   </p>
                   <BookList books={soonBooks} onOpenBook={openBook} onOpenAuthor={openAuthor} />
                 </div>

@@ -1,0 +1,159 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   КНИГИ ШРИЛЫ ПРАБХУПАДЫ на трёх экранах (29.12.2026). Размеры — из ../dhama/standard.css.
+   iPhone до 734: экраны ISKCON ONE LOVE как есть. iPad 735–1068 и MacBook от 1069: боковая колонка и поле,
+   страница книги в две колонки, на MacBook стих открывается рядом со списком главы.
+   ════════════════════════════════════════════════════════════════════════════ */
+:root {
+  --rd-paper: var(--color-bg); --rd-ink: var(--color-label); --rd-ink2: var(--color-label-2); --rd-ink3: var(--color-label-3);
+  --rd-line: var(--color-hairline); --rd-fill: var(--color-fill-1); --rd-bar: var(--color-bg);   /* шапка непрозрачна: текст под ней не просвечивает */
+}
+:root[data-theme='dark'] {
+  --rd-gold: #d9b935; --rd-ink3: rgba(235, 235, 245, 0.45);
+  --sheet-bg: rgba(28, 28, 30, 0.86); --sheet-card: rgba(58, 58, 60, 0.92); --sheet-line: rgba(235, 235, 245, 0.14); --sheet-grab: rgba(235, 235, 245, 0.3);
+}
+html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overflow: visible; background: #fff; }
+
+.lib-mask { display: block; flex: none; background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+.lib-logo { width: 36px; height: 40px; color: var(--color-label); -webkit-mask-image: url(/mahabhava-dhama-logo-2009-white.svg); mask-image: url(/mahabhava-dhama-logo-2009-white.svg); }
+.lib-brand { display: inline-flex; align-items: center; }
+.lib button { font-family: var(--font-text); }
+.lib-main { position: relative; height: 100dvh; overflow: hidden auto; overscroll-behavior: contain; }
+
+/* верх полки на iPhone */
+.lib-head { position: absolute; inset: 0 0 auto; z-index: 30; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 16px; background: var(--color-bg); border-bottom: 1px solid var(--color-hairline); }
+.lib-head > span, .lib-foot { display: flex; align-items: center; gap: 8px; }
+.lib-head + .lib-main { padding-top: 56px; }
+.lib-theme, .lib-lang { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--color-label); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: 0; font-weight: 600; text-decoration: none; cursor: pointer; }
+@media (hover: hover) { .lib-theme:hover, .lib-lang:hover, .lib-row:hover, .lib-ch:hover, .lib-name:hover { background: var(--color-fill-1); } }
+
+/* подписи вкладок читаются и над тёмной обложкой, и над текстом */
+:root[data-theme='light'] .gtab .gtab-bg { background: rgba(255, 255, 255, 0.86); }
+:root[data-theme='dark'] .gtab .gtab-bg { background: rgba(28, 28, 30, 0.86); }
+.lib-shelf nav[aria-label] button[aria-selected='false'] { color: var(--color-label-2) !important; }
+
+/* полка и поиск */
+.lib-shelf { padding: 20px 16px 32px; }
+.lib-grid { display: grid; gap: 16px; margin-top: 16px; }
+.lib-today { display: grid; gap: 0; }
+.lib-jacket { position: absolute; inset: 7% 0 auto; margin: 0 auto; width: auto; height: 56%; border-radius: 4px; box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5); }
+.lib-more { margin-top: 28px; border-top: 1px solid var(--color-hairline); }
+.lib-more + .lib-more { margin-top: 0; }
+.lib-more > button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 56px; padding: 0; border: 0; background: none; color: var(--color-label); font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; text-align: left; cursor: pointer; }
+.lib-more small { margin-left: 8px; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); font-weight: 400; color: var(--color-label-2); }
+.lib-more svg { color: var(--color-label-2); transition: transform var(--move-open) var(--apple-ease); }
+.lib-more [aria-expanded='true'] svg { transform: rotate(180deg); }
+.lib-more ul { margin: 0 0 16px; padding: 0; list-style: none; }
+.lib-more li { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--color-hairline); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+.lib-more li small { flex: none; margin: 0; }
+.lib-more a { color: var(--color-gold-deep); text-decoration: none; }
+:root[data-theme='dark'] .lib-more a { color: var(--color-gold-400); }
+.lib-hits { margin-top: 28px; }
+.lib-hits h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 10px; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; color: var(--color-label); }
+.lib-hits small { flex: none; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); font-weight: 400; color: var(--color-label-2); }
+.lib-card { overflow: hidden; border-radius: var(--radius-s); border: 1px solid var(--color-hairline); background: var(--color-bg-2); }
+.lib-hit { display: block; width: 100%; padding: 12px 16px; border: 0; background: none; color: var(--color-label); text-align: left; cursor: pointer; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+.lib-hit + .lib-hit { border-top: 1px solid var(--color-hairline); }
+.lib-hit b { display: block; font-weight: 600; }
+.lib-hit span { display: block; color: var(--color-label-2); min-height: 50px; }
+.lib-hit mark, .rd-found { background: color-mix(in srgb, var(--color-gold) 30%, transparent); color: inherit; border-radius: 4px; }
+.lib-hit-more { color: var(--color-gold-deep); }
+:root[data-theme='dark'] .lib-hit-more { color: var(--color-gold-400); }
+.lib-none { color: var(--color-label-2); text-align: center; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+
+/* «О книге» и «Автор» */
+.lib-about { padding: 26px 20px 12px; color: var(--color-label); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+.lib-about p { margin: 0 0 14px; color: var(--color-label-2); }
+.lib-about .lib-lead { color: var(--color-label); font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; text-wrap: balance; }
+.lib-about dl { margin: 28px 0 0; }
+.lib-kv { display: grid; grid-template-columns: 116px 1fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--color-hairline); }
+.lib-kv dt { color: var(--color-label-2); }
+.lib-kv dd { margin: 0; }
+
+/* сообщения и ход печати */
+.lib-toast, .lib-pdf { position: absolute; left: 50%; bottom: calc(104px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 96; display: flex; align-items: center; gap: 12px; max-width: calc(100% - 32px); width: max-content; padding: 12px 20px; border-radius: 999px; background: #1d1d1f; color: #fff; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
+.lib-pdf span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lib-pdf button { border: 0; background: none; color: #d9b935; font: inherit; cursor: pointer; padding: 0; }
+
+/* печать */
+.lib-paper { width: 100%; color: #1f2024; background: #fff; }
+.lib-print-cover { display: flex; flex-direction: column; align-items: center; height: 250mm; text-align: center; }
+.lib-print-cover img { height: 120mm; width: auto; margin-top: 16mm; border-radius: 1mm; box-shadow: 0 2mm 8mm rgba(0, 0, 0, 0.25); }
+.lib-print-cover h1 { margin: 14mm 0 0; font-size: 30px; line-height: 1.15; font-weight: 600; text-wrap: balance; }
+.lib-print-cover h2 { margin: 4mm 0 0; font-size: 20px; line-height: 1.25; font-weight: 400; color: #6e6e73; text-wrap: balance; }
+.lib-print-cover p { margin: 8mm auto 0; max-width: 120mm; font-size: 14px; line-height: 1.5; color: #6e6e73; text-wrap: balance; }
+.lib-print-cover footer { margin-top: auto; font-size: 12px; color: #86868b; }
+
+/* ─────────── iPad и MacBook ─────────── */
+@media (min-width: 735px) {
+  :root { --side: 264px; --sheet-max: 100%; --read-max: 100%; --note-max: 760px; }
+  .app-viewport.lib { justify-content: flex-start; }
+  .lib .lib-pane { flex: 1; min-width: 0; width: auto; max-width: none; transform: translateZ(0); }       /* листы чтения стоят внутри поля, а не поверх всего окна */
+  .lib-shelf { padding: 40px max(24px, calc((100% - 1120px) / 2)) 56px; }
+  .lib-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 248px), 1fr)); gap: 20px; margin-top: 24px; }
+  .lib-grid article h3 { font-size: var(--t-sub) !important; line-height: var(--l-sub) !important; letter-spacing: var(--k-sub) !important; font-weight: 600 !important; }
+  .lib-grid .hero-author { display: none; }      /* имя автора уже стоит в заголовке полки */
+  .bk > header > button { visibility: hidden; }     /* назад ведёт «Все книги» слева */
+  .lib-today { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: start; }
+
+  /* боковая колонка */
+  .lib-side { flex: none; display: flex; flex-direction: column; width: var(--side); height: 100dvh; background: var(--side-bg); border-right: 1px solid var(--color-hairline); }
+  .lib-side > .lib-brand { height: 76px; padding: 0 20px; flex: none; }
+  .lib-side nav { padding: 0 10px 12px; flex: none; }
+  .lib-row, .lib-ch, .lib-name { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 8px 10px; border: 0; border-radius: 10px; background: none; color: var(--color-label); font-size: var(--t-side); line-height: var(--l-side); letter-spacing: var(--k-side); text-align: left; cursor: pointer; }
+  .lib-ic { width: 22px; height: 22px; color: var(--color-gold-deep); }
+  :root[data-theme='dark'] .lib-ic { color: var(--color-gold-400); }
+  .lib-row[aria-current], .lib-ch[aria-current] { background: var(--color-fill-1); font-weight: 600; }
+  .lib-toc { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 10px 20px; border-top: 1px solid var(--color-hairline); scrollbar-width: thin; }
+  .lib-toc h3 { margin: 16px 10px 4px; color: var(--color-label-2); font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); font-weight: 600; }
+  .lib-up { color: var(--color-label-2); }
+  .lib-name { font-weight: 600; }
+  .lib-ch { align-items: baseline; }
+  .lib-ch i { flex: none; min-width: 20px; font-style: normal; font-variant-numeric: tabular-nums; color: var(--color-label-2); }
+  .lib-part { font-weight: 600; }
+  .lib-part i { margin-right: 6px; }
+  .lib-foot { flex: none; padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--color-hairline); }
+
+  /* избранное и заметки: колонка по центру поля, стрелка «Назад» не нужна, разделы стоят слева */
+  .rd-tab > div:not([class]) { width: 100%; max-width: 760px; margin-inline: auto; }
+  .rd-tab-back { visibility: hidden; }
+
+  /* страница книги: карточка слева, вкладки и текст справа */
+  .bk { min-height: 100%; }
+  .bk-body { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 28px; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .bk-hero { grid-row: 1 / 3; position: sticky; top: 60px; align-self: start; padding: 2px 0 24px !important; }
+  .bk-hero article h3 { font-size: var(--t-sub) !important; line-height: var(--l-sub) !important; letter-spacing: var(--k-sub) !important; font-weight: 600 !important; white-space: normal !important; }
+  .bk-tab { min-width: 0; padding-bottom: 40px; }
+
+  /* чтение: мера строки, крупнее текст */
+  .rd-page > div { width: 100%; }
+  .rd-chapter > div > *, .rd-verse > div > * { max-width: 680px; margin-inline: auto !important; }
+  .rd-page { --text-callout: var(--t-body); --text-subhead: var(--t-body); }
+  .rd-page .rd-blocks { font-size: var(--t-read); line-height: var(--l-read); letter-spacing: 0; }
+  .mini-player { max-width: 520px !important; }
+
+  /* меню и листы — карточкой посреди окна */
+  .bms-scrim { align-items: center !important; }
+  .bms-sheet { max-width: 380px !important; border-radius: 22px !important; padding-bottom: 12px !important; animation-name: lib-pop !important; }
+  .bms-sheet > div:first-child { visibility: hidden; margin: 0 !important; height: 10px !important; }
+  .np-sheet { inset: auto auto 24px 50% !important; max-width: 460px !important; height: min(860px, calc(100dvh - 48px)); border-radius: 28px !important; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.4); }
+  .np-sheet:not([data-open]) { transform: translateX(-50%) translateY(calc(100% + 60px)) !important; box-shadow: none; }
+  .lib-toast, .lib-pdf { bottom: 32px; }
+}
+@keyframes lib-pop { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+:root { --side-bg: #f5f5f7; --t-side: 15px; --l-side: 20px; --k-side: -0.24px; --t-read: 19px; --l-read: 31px; }
+:root[data-theme='dark'] { --side-bg: #161617; }
+
+/* iPad стоя: поле уже 700, страница книги в одну колонку */
+@media (min-width: 735px) and (max-width: 1023px) {
+  .bk-body { display: block; padding: 0; }
+  .bk-hero { position: static; max-width: 392px; margin: 0 auto; padding: 2px 16px 6px !important; }
+}
+
+@media (min-width: 1069px) {
+  :root { --side: 288px; }
+  .bk-body { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); column-gap: 44px; }
+  /* стих рядом со списком главы */
+  .lib-pane:has(.rd-verse) .rd-chapter { right: auto; margin: 0; width: 380px; border-right: 1px solid var(--color-hairline); }
+  .lib-pane:has(.rd-verse) .rd-verse { left: 380px; width: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .bms-sheet { animation: none !important; } .lib-more svg { transition: none; } }

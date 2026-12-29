@@ -18,7 +18,9 @@
  * вошедшего) живёт отдельно и не мешает этой полке.
  */
 
-const KEY = "iol:reading:v2";
+import { OWN } from "./i18n";
+
+const KEY = OWN + "iol:reading:v2";
 
 /** Событие «прогресс изменился» — полки/карточки перечитывают состояние. */
 export const READING_CHANGED_EVENT = "iol:reading-changed";
@@ -243,7 +245,7 @@ export function forgetReading(work: string): void {
 /* ───────── личная скорость чтения → оценка «осталось ~N мин» (как Kindle) ─────────
  * Копим активное время чтения и пройденный объём (в стихах). Окно «забывающее»: при
  * переполнении масштабируем оба счётчика, чтобы оценка подстраивалась под недавний темп. */
-const SPEED_KEY = "iol:reading-speed:v1";
+const SPEED_KEY = OWN + "iol:reading-speed:v1";
 
 interface SpeedRec {
   ms: number;
@@ -308,8 +310,8 @@ export function etaMinutesForBook(rec: ReadingRec | null | undefined): number | 
 /* ───────── дневник минут чтения → дневная цель и серия дней (как Apple Books) ─────────
  * Активное время чтения (из ридера) копится по календарным дням; от этого считаем
  * «сегодня прочитано», прогресс к дневной цели и серию выполненных дней подряд. */
-const DAYS_KEY = "iol:reading-days:v1";
-const GOAL_KEY = "iol:reading-goal:v1";
+const DAYS_KEY = OWN + "iol:reading-days:v1";
+const GOAL_KEY = OWN + "iol:reading-goal:v1";
 const DEFAULT_GOAL_MIN = 10;
 
 function ymdLocal(d: Date): string {

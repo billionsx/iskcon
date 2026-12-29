@@ -64,6 +64,8 @@ export default defineConfig({
     // поэтому крупными остаются лишь вендор и печатный PDF-чанк.
     chunkSizeWarningLimit: 900,
     rollupOptions: {
+      // library.html — «Книги Шрилы Прабхупады» (src/library): отдельная точка входа, без остальных служб приложения
+      input: { index: resolve(process.cwd(), "index.html"), library: resolve(process.cwd(), "library.html") },
       output: {
         // React/ReactDOM/scheduler редко меняются → выносим в стабильный
         // долгокэшируемый чанк, чтобы деплой кода не инвалидировал их у клиента.

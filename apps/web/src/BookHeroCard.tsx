@@ -1,3 +1,4 @@
+import { tx, LIB } from "./i18n";
 import { renderTitle } from "./ui/Skt";
 import { SCRIPTURE_VOICE } from "./ui/voice";
 /**
@@ -8,7 +9,7 @@ import { SCRIPTURE_VOICE } from "./ui/voice";
  * Standard action set: избранное · наушники · в корзину · ⋯.
  */
 import { useRef, useState, type ReactNode } from "react";
-import { bookSlug, bookFullTitle, type BookData } from "./books";
+import { bookSlug, bookFullTitle, type BookData, AUDIO_WORKS } from "./books";
 import { HeartIcon, HeadphonesIcon, BagIcon, MoreIcon } from "./ui/icons";
 import { BookMenuSheet } from "./BookMenuSheet";
 import { useFavorite } from "./cardActions";
@@ -49,6 +50,7 @@ export function BookHeroCard({ book, topLeft, onOpen, flash, onMenuSelect, prese
           display: "flex", flexDirection: "column", justifyContent: "flex-end",
         }}>
         {n === 0 && <CoverFallback dark />}
+        {book.jacket && <img src={book.jacket} alt={bookFullTitle(book)} decoding="async" draggable={false} className="lib-jacket" />}
         {book.covers.map((src, i) => (
           <img key={src} src={src} alt={bookFullTitle(book)} loading={i === 0 ? "eager" : "lazy"} decoding="async" draggable={false}
             style={{ position: "absolute", inset: 0, height: "100%", width: "100%", objectFit: "cover", opacity: i === idx ? 1 : 0, transition: "opacity .35s var(--ease-ios)" }} />
@@ -56,11 +58,11 @@ export function BookHeroCard({ book, topLeft, onOpen, flash, onMenuSelect, prese
         <div aria-hidden style={{ position: "absolute", insetInline: 0, top: 0, height: 120, pointerEvents: "none", background: "linear-gradient(to bottom, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 100%)" }} />
         <div aria-hidden style={{ position: "absolute", insetInline: 0, bottom: 0, height: "78%", pointerEvents: "none", background: "linear-gradient(to top, rgba(0,0,0,.92) 0%, rgba(0,0,0,.6) 42%, rgba(0,0,0,0) 100%)" }} />
 
-        {onOpen && !presentational && <button type="button" aria-label="Открыть книгу" onClick={() => onOpen()} style={{ position: "absolute", inset: 0, zIndex: 10, background: "none", border: "none", cursor: "pointer" }} />}
+        {onOpen && !presentational && <button type="button" aria-label={tx("Открыть книгу")} onClick={() => onOpen()} style={{ position: "absolute", inset: 0, zIndex: 10, background: "none", border: "none", cursor: "pointer" }} />}
         {n > 1 && (
           <>
-            <button type="button" aria-label="Предыдущее изображение" onClick={prev} style={{ position: "absolute", top: 56, bottom: "42%", left: 0, width: "22%", zIndex: 15, background: "none", border: "none", cursor: "pointer" }} />
-            <button type="button" aria-label="Следующее изображение" onClick={next} style={{ position: "absolute", top: 56, bottom: "42%", right: 0, width: "22%", zIndex: 15, background: "none", border: "none", cursor: "pointer" }} />
+            <button type="button" aria-label={tx("Предыдущее изображение")} onClick={prev} style={{ position: "absolute", top: 56, bottom: "42%", left: 0, width: "22%", zIndex: 15, background: "none", border: "none", cursor: "pointer" }} />
+            <button type="button" aria-label={tx("Следующее изображение")} onClick={next} style={{ position: "absolute", top: 56, bottom: "42%", right: 0, width: "22%", zIndex: 15, background: "none", border: "none", cursor: "pointer" }} />
           </>
         )}
 
@@ -68,12 +70,12 @@ export function BookHeroCard({ book, topLeft, onOpen, flash, onMenuSelect, prese
         <div style={{ position: "absolute", insetInline: 20, top: 20, zIndex: 20, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
           <span style={{ display: "flex", alignItems: "center", color: "#fff", minWidth: 0 }}>{topLeft}</span>
           <div data-pdf-no-print style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <span style={{ borderRadius: 999, background: "rgba(0,0,0,.55)", padding: "2px 8px", fontSize: "var(--text-caption2)", fontWeight: 600, color: "#fff", backdropFilter: "blur(12px)" }}>{idx + 1} / {n}</span>
+            <span style={{ borderRadius: 999, background: "rgba(0,0,0,.55)", padding: "2px 8px", fontSize: "var(--text-caption2)", fontWeight: 600, color: "#fff", backdropFilter: "blur(12px)", display: LIB && n < 2 ? "none" : undefined }}>{idx + 1} / {n}</span>
             {!presentational && <>
-            <ActionBtn active={favorited} activeColor="#FF453A" ariaLabel="В избранное" onClick={() => toggleFav(flash)}><HeartIcon size={18} filled={favorited} /></ActionBtn>
-            <ActionBtn ariaLabel="Слушать" onClick={onListen ?? (() => player.playBook({ book: book.work, mode: "plain", chapter: 1 }))}><HeadphonesIcon size={18} /></ActionBtn>
-            <ActionBtn active={inCart} activeColor="#4a86e8" ariaLabel={inCart ? "Убрать из корзины" : "В корзину"} onClick={() => { const v = !inCart; setInCart(v); flash?.(v ? "Добавлено в корзину" : "Убрано из корзины"); }}><BagIcon size={18} cornerGlyph={inCart ? "minus" : "plus"} /></ActionBtn>
-            <span ref={moreRef} style={{ display: "inline-flex" }}><ActionBtn ariaLabel="Ещё" onClick={() => setMenuOpen(true)}><MoreIcon size={16} /></ActionBtn></span>
+            <ActionBtn active={favorited} activeColor="#FF453A" ariaLabel={tx("В избранное")} onClick={() => toggleFav(flash)}><HeartIcon size={18} filled={favorited} /></ActionBtn>
+            {(!LIB || AUDIO_WORKS[book.work]) && <ActionBtn ariaLabel={tx("Слушать")} onClick={onListen ?? (() => player.playBook({ book: book.work, mode: "plain", chapter: 1 }))}><HeadphonesIcon size={18} /></ActionBtn>}
+            {!LIB && <ActionBtn active={inCart} activeColor="#4a86e8" ariaLabel={inCart ? tx("Убрать из корзины") : tx("В корзину")} onClick={() => { const v = !inCart; setInCart(v); flash?.(v ? tx("Добавлено в корзину") : tx("Убрано из корзины")); }}><BagIcon size={18} cornerGlyph={inCart ? "minus" : "plus"} /></ActionBtn>}
+            <span ref={moreRef} style={{ display: "inline-flex" }}><ActionBtn ariaLabel={tx("Ещё")} onClick={() => setMenuOpen(true)}><MoreIcon size={16} /></ActionBtn></span>
             </>}
             {coverActions}
           </div>
@@ -81,13 +83,13 @@ export function BookHeroCard({ book, topLeft, onOpen, flash, onMenuSelect, prese
 
         {/* INFO — bottom */}
         <div onClick={presentational ? undefined : () => onOpen?.()} style={{ position: "relative", zIndex: 20, padding: 20, cursor: onOpen && !presentational ? "pointer" : "default", fontFamily: "var(--font-text)", pointerEvents: "none" }}>
-          <h3 style={{ margin: 0, fontSize: "var(--text-display)", lineHeight: 1.04, fontWeight: 800, letterSpacing: "-0.03em", color: "#fff", whiteSpace: "nowrap" }}>{renderTitle(book.titleLine1)}</h3>
+          <h3 style={{ margin: 0, fontSize: "var(--text-display)", lineHeight: 1.04, fontWeight: 800, letterSpacing: "-0.03em", color: "#fff", whiteSpace: LIB ? "normal" : "nowrap", textWrap: "balance" }}>{renderTitle(book.titleLine1)}</h3>
           {book.titleLine2 && <div style={book.uniformTitle
             ? { marginTop: 2, fontSize: "var(--text-display)", lineHeight: 1.04, fontWeight: 800, letterSpacing: "-0.03em", color: "#fff" }
             : { marginTop: 2, fontSize: "var(--text-title1)", lineHeight: 1.1, fontWeight: 600, letterSpacing: "-0.02em", color: "rgba(255,255,255,.95)" }}>{renderTitle(book.titleLine2)}</div>}
           <div style={{ marginTop: 6, fontSize: "var(--text-subhead)", lineHeight: 1.3, fontWeight: 400, letterSpacing: "-0.01em", color: "rgba(255,255,255,.72)" }}>{book.hideCardIast ? book.tagline : <><span style={SCRIPTURE_VOICE}>{book.iast}</span><span style={{ margin: "0 6px", color: "rgba(255,255,255,.4)" }}>·</span>{book.tagline}</>}</div>
-          <p style={{ margin: "16px 0 0", fontSize: "var(--text-subhead)", lineHeight: 1.35, fontWeight: 400, letterSpacing: "-0.01em", color: "rgba(255,255,255,.92)" }}>{book.author}</p>
-          <p style={{ margin: "10px 0 0", fontSize: "var(--text-subhead)", lineHeight: 1.35, fontWeight: 400, letterSpacing: "-0.01em", color: "rgba(255,255,255,.82)" }}>{book.description}</p>
+          <p className="hero-author" style={{ margin: "16px 0 0", fontSize: "var(--text-subhead)", lineHeight: 1.35, fontWeight: 400, letterSpacing: "-0.01em", color: "rgba(255,255,255,.92)" }}>{book.author}</p>
+          <p className="hero-about" style={{ margin: "10px 0 0", fontSize: "var(--text-subhead)", lineHeight: 1.35, fontWeight: 400, letterSpacing: "-0.01em", color: "rgba(255,255,255,.82)" }}>{book.description}</p>
           <div style={{ marginTop: 20, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}>
             {book.chips.map(c => (
               <span key={c} style={{ display: "inline-flex", alignItems: "center", borderRadius: 999, background: "rgba(255,255,255,.16)", height: 26, padding: "0 12px", fontSize: "var(--text-footnote)", lineHeight: 1, fontWeight: 500, letterSpacing: "-0.01em", color: "#fff" }}>{c}</span>

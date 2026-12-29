@@ -1,1 +1,65 @@
-{ "en": {}, "ru": {} }
+{
+ "en": {
+  "bbd": {
+   "chapters": 5,
+   "prose": 1,
+   "rev": "91574bdd32",
+   "verses": 0,
+   "words": 13288
+  },
+  "iso": {
+   "chapters": 1,
+   "rev": "f9225ab49d",
+   "verses": 19,
+   "words": 30205
+  },
+  "noi": {
+   "chapters": 1,
+   "rev": "ee83f23d64",
+   "verses": 11,
+   "words": 21909
+  },
+  "owk": {
+   "chapters": 5,
+   "prose": 1,
+   "rev": "a5cbfbf9a5",
+   "verses": 0,
+   "words": 18790
+  },
+  "pop": {
+   "chapters": 10,
+   "prose": 1,
+   "rev": "e9cbfce53a",
+   "verses": 0,
+   "words": 49376
+  },
+  "poy": {
+   "chapters": 8,
+   "prose": 1,
+   "rev": "cc829f7092",
+   "verses": 0,
+   "words": 13583
+  },
+  "rv": {
+   "chapters": 8,
+   "prose": 1,
+   "rev": "cddf604b8e",
+   "verses": 0,
+   "words": 26956
+  }
+ },
+ "ru": {
+  "iso": {
+   "chapters": 1,
+   "rev": "4180d43569",
+   "verses": 19,
+   "words": 25444
+  },
+  "noi": {
+   "chapters": 1,
+   "rev": "f0b868cd46",
+   "verses": 11,
+   "words": 18420
+  }
+ }
+}

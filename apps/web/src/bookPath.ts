@@ -28,6 +28,7 @@
  * (`tools/book-path-selftest.mjs`, гейт `nav-audit.py::check_n092`).
  */
 import { BOOKS, bookSlug, bookWork } from "./books";
+import { BASE, offBase } from "./i18n";
 
 /** Все виды тире → дефис: диапазон стихов «16–17» приходит и с en-dash. */
 const DASHES = /[\u2010\u2011\u2012\u2013\u2014\u2015\u2212\u2043\uFE58\uFE63\uFF0D]/g;
@@ -98,9 +99,9 @@ export function chapterTail(work: string, key?: ChapterKey | null, ref?: string 
   return chapterFromRef(ref);
 }
 
-/** Адрес книги — «/nectar-of-devotion». */
+/** Адрес книги — «/nectar-of-devotion»; в библиотеке перед ним стоит её корень. */
 export function bookPath(work: string): string {
-  return `/${bookSlug(work)}`;
+  return `${BASE}/${bookSlug(work)}`;
 }
 
 /** Адрес главы. Без ключа главы — адрес книги (а не выдуманный сегмент). */
@@ -134,7 +135,7 @@ export interface BookTarget {
  * «как прочитали» — один код.
  */
 export function parseBookPath(path: string | null | undefined): { work: string; target: BookTarget } | null {
-  const clean = String(path ?? "").replace(/^https?:\/\/[^/]+/, "").split("?")[0].replace(/\/+$/, "") || "/";
+  const clean = offBase(String(path ?? "")).split("?")[0].replace(/\/+$/, "") || "/";
   const parts = clean.split("/");
   const work = bookWork(parts[1] ?? "");
   if (!work) return null;

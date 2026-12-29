@@ -22,6 +22,7 @@
  * ЗКН-Н090 · ЗКН-Д023.
  * ═══════════════════════════════════════════════════════════════════════════
  */
+import { tx } from "../i18n";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { addFavorite, removeFavorite, useFavorites } from "../cardActions";
@@ -92,7 +93,7 @@ export function NowPlaying({ onOpenPath, onOpenBhajan, onDonate }: {
   const BOOK = BOOKS[p.book] ?? BOOKS.bg;
   const isBook = p.kind === "book";
   const isAudiobook = isBook && !!BOOK.noText;
-  const fallbackName = p.kind === "katha" ? "Катха" : p.kind === "kirtan" ? "Киртан" : "Бхаджан";
+  const fallbackName = p.kind === "katha" ? tx("Катха") : p.kind === "kirtan" ? tx("Киртан") : tx("Бхаджан");
   const title = p.track?.title || p.bookTitle;
   const subtitle = isBook
     ? (isAudiobook && !p.track?.lilaLabel && p.track?.chapter == null
@@ -120,7 +121,7 @@ export function NowPlaying({ onOpenPath, onOpenBhajan, onDonate }: {
   }
   function share(link: string, name: string) {
     if (typeof navigator !== "undefined" && navigator.share) navigator.share({ title: name, url: link }).catch(() => {});
-    else { try { void navigator.clipboard?.writeText(link); flash("Ссылка скопирована"); } catch { /* ignore */ } }
+    else { try { void navigator.clipboard?.writeText(link); flash(tx("Ссылка скопирована")); } catch { /* ignore */ } }
   }
   /* ЗКН-Н052 · ЗКН-Н077: сердце ставится на ЗАПИСЬ и несёт адрес самой записи. */
   function toggleFav(tr: Track | null) {
@@ -128,15 +129,15 @@ export function NowPlaying({ onOpenPath, onOpenBhajan, onDonate }: {
       if (!tr) return;
       const k = mediaTrackKey(tr, p.kind);
       if (!k) return;
-      if (favs.some((f) => f.key === k)) { removeFavorite(k); flash("Убрано из отложенного"); return; }
+      if (favs.some((f) => f.key === k)) { removeFavorite(k); flash(tx("Убрано из отложенного")); return; }
       const home = p.kind === "katha" ? "/katha" : "/kirtans";
       addFavorite(k, { t: tr.title, s: tr.artist ?? p.artist ?? "", h: `${home}?t=${encodeURIComponent(k.slice(k.indexOf(":") + 1))}` });
-      flash("В отложенное");
+      flash(tx("В отложенное"));
       return;
     }
     const bk = `book:${p.book}`;
-    if (favs.some((f) => f.key === bk)) { removeFavorite(bk); flash("Убрано из отложенного"); }
-    else { addFavorite(bk, { t: bookFullTitle(BOOK), s: BOOK.tagline, h: bookPath(p.book) }); flash("В отложенное"); }
+    if (favs.some((f) => f.key === bk)) { removeFavorite(bk); flash(tx("Убрано из отложенного")); }
+    else { addFavorite(bk, { t: bookFullTitle(BOOK), s: BOOK.tagline, h: bookPath(p.book) }); flash(tx("В отложенное")); }
   }
   function download(tr: Track | null) {
     if (!tr) return;
@@ -144,8 +145,8 @@ export function NowPlaying({ onOpenPath, onOpenBhajan, onDonate }: {
       const a = document.createElement("a");
       a.href = tr.url; a.download = `${tr.title}.mp3`;
       document.body.appendChild(a); a.click(); a.remove();
-      flash("Скачивание…");
-    } catch { flash("Не удалось скачать"); }
+      flash(tx("Скачивание…"));
+    } catch { flash(tx("Не удалось скачать")); }
   }
   function openText() {
     if (p.kind === "bhajan") { p.close(); onOpenBhajan?.((p.book || "").split("::")[0]); return; }
@@ -159,34 +160,34 @@ export function NowPlaying({ onOpenPath, onOpenBhajan, onDonate }: {
       : p.kind === "kirtan" ? url(ROUTES.kirtans())
       : textPath ? `${SITE_ORIGIN}${textPath}` : SITE_ORIGIN;
     const actions: MenuAction[] = [
-      { id: "fav", label: fav ? "Убрать" : "Отложить", icon: <StarIcon size={22} filled={fav} />, onSelect: () => toggleFav(tr) },
-      { id: "share", label: "Поделиться", icon: <ShareIcon size={22} />, onSelect: () => share(link, tr?.title || p.bookTitle) },
+      { id: "fav", label: fav ? tx("Убрать") : tx("Отложить"), icon: <StarIcon size={22} filled={fav} />, onSelect: () => toggleFav(tr) },
+      { id: "share", label: tx("Поделиться"), icon: <ShareIcon size={22} />, onSelect: () => share(link, tr?.title || p.bookTitle) },
     ];
     const items: MenuItem[] = [];
     if (isMedia && tr?.authorSlug) {
       items.push({
-        id: "author", label: p.kind === "katha" ? "К рассказчику" : "К исполнителю",
+        id: "author", label: p.kind === "katha" ? tx("К рассказчику") : tx("К исполнителю"),
         note: tr.artist || p.artist, icon: <VoiceIcon size={19} />,
         onSelect: () => { p.close(); onOpenPath?.(p.kind === "katha" ? `/katha/voice/${tr.authorSlug}` : `/kirtans/${tr.authorSlug}`); },
       });
     }
     if (p.kind === "katha" && tr?.collectionId) {
       items.push({
-        id: "cycle", label: "К циклу", note: tr.album, icon: <StackIcon size={19} />,
+        id: "cycle", label: tx("К циклу"), note: tr.album, icon: <StackIcon size={19} />,
         onSelect: () => { p.close(); onOpenPath?.(`/katha/cycle/${tr.collectionId}`); },
       });
     }
     if (!isMedia && textPath) {
-      items.push({ id: "read", label: p.kind === "bhajan" ? "К тексту" : "Читать", icon: <TextIcon size={19} />, onSelect: openText });
+      items.push({ id: "read", label: p.kind === "bhajan" ? tx("К тексту") : tx("Читать"), icon: <TextIcon size={19} />, onSelect: openText });
     }
-    items.push({ id: "dl", label: "Скачать запись", icon: <DownloadIcon size={19} />, divider: items.length > 0, onSelect: () => download(tr) });
+    items.push({ id: "dl", label: tx("Скачать запись"), icon: <DownloadIcon size={19} />, divider: items.length > 0, onSelect: () => download(tr) });
     items.push({
-      id: "note", label: "Заметка", icon: <NoteEditIcon size={19} />,
+      id: "note", label: tx("Заметка"), icon: <NoteEditIcon size={19} />,
       onSelect: () => requestNote(isMedia
         ? { kind: "kirtan", ref: `${p.kind}:${p.book}`, title: tr?.title || p.bookTitle, subtitle: p.artist || fallbackName, href: p.kind === "katha" ? "/katha" : "/kirtans" }
         : { kind: "book", ref: `book:${p.book}`, title: bookFullTitle(BOOK), subtitle: tr?.title || subtitle, href: bookPath(p.book) }),
     });
-    if (onDonate) items.push({ id: "donate", label: "Поддержать проект", icon: <HeartGlyph size={19} />, divider: true, onSelect: onDonate });
+    if (onDonate) items.push({ id: "donate", label: tx("Поддержать проект"), icon: <HeartGlyph size={19} />, divider: true, onSelect: onDonate });
     return { items, actions };
   }
 
@@ -195,7 +196,7 @@ export function NowPlaying({ onOpenPath, onOpenBhajan, onDonate }: {
   const sleepOn = p.sleepAt != null || p.sleepEnd;
 
   return createPortal(
-    <div aria-hidden={!p.expanded} role="dialog" aria-label="Плеер"
+    <div className="np-sheet" data-open={p.expanded || undefined} aria-hidden={!p.expanded} role="dialog" aria-label={tx("Плеер")}
       style={{
         position: "fixed", inset: 0, left: "50%", width: "100%", maxWidth: "var(--sheet-max)", zIndex: 95,
         transform: `translateX(-50%) translateY(${p.expanded ? `${drag}px` : "100%"})`,
@@ -219,13 +220,13 @@ export function NowPlaying({ onOpenPath, onOpenBhajan, onDonate }: {
         }}>
         <div style={{ width: 38, height: 5, borderRadius: "var(--radius-pill)", background: INK3, margin: "0 auto 6px" }} />
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <IconBtn label="Свернуть" onClick={() => p.close()}><ChevDownIcon size={22} /></IconBtn>
+          <IconBtn label={tx("Свернуть")} onClick={() => p.close()}><ChevDownIcon size={22} /></IconBtn>
           <span style={{ flex: 1, minWidth: 0, textAlign: "center", fontSize: "var(--text-caption)",
             fontWeight: 600, letterSpacing: "0.02em", textTransform: "uppercase", color: INK3,
             overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-            {pane === "queue" ? "Очередь" : p.bookTitle}
+            {pane === "queue" ? tx("Очередь") : p.bookTitle}
           </span>
-          <IconBtn label="Ещё" onClick={(el) => setMenu(el)}><EllipsisIcon size={19} /></IconBtn>
+          <IconBtn label={tx("Ещё")} onClick={(el) => setMenu(el)}><EllipsisIcon size={19} /></IconBtn>
         </div>
       </div>
 
@@ -250,7 +251,7 @@ export function NowPlaying({ onOpenPath, onOpenBhajan, onDonate }: {
                 {subtitle}
               </div>
             </div>
-            <button type="button" aria-label={isFav ? "Убрать из отложенного" : "Отложить"}
+            <button type="button" aria-label={isFav ? tx("Убрать из отложенного") : tx("Отложить")}
               onClick={() => toggleFav(p.track)}
               style={{ flexShrink: 0, width: 38, height: 38, marginTop: 2, borderRadius: "var(--radius-pill)",
                 border: "none", display: "grid", placeItems: "center", cursor: "pointer",
@@ -263,16 +264,16 @@ export function NowPlaying({ onOpenPath, onOpenBhajan, onDonate }: {
           <Scrubber current={p.currentTime} duration={p.duration} loading={p.loading} onSeek={p.seek} />
 
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-            <IconBtn label="Назад 15 секунд" onClick={() => p.skip(-15)} size={34} tone={INK2}><Back15Icon size={26} /></IconBtn>
-            <IconBtn label="Предыдущая" onClick={() => p.prev()} size={40}><PrevIcon size={32} /></IconBtn>
-            <button type="button" aria-label={p.isPlaying ? "Пауза" : "Играть"} onClick={() => p.togglePlay()}
+            <IconBtn label={tx("Назад 15 секунд")} onClick={() => p.skip(-15)} size={34} tone={INK2}><Back15Icon size={26} /></IconBtn>
+            <IconBtn label={tx("Предыдущая")} onClick={() => p.prev()} size={40}><PrevIcon size={32} /></IconBtn>
+            <button type="button" aria-label={p.isPlaying ? tx("Пауза") : tx("Играть")} onClick={() => p.togglePlay()}
               style={{ width: 64, height: 64, flexShrink: 0, borderRadius: "var(--radius-pill)", border: "none",
                 display: "grid", placeItems: "center", cursor: "pointer", background: "none", color: INK,
                 WebkitTapHighlightColor: "transparent" }}>
               {p.isPlaying ? <PauseIcon size={44} /> : <PlayIcon size={44} />}
             </button>
-            <IconBtn label="Следующая" onClick={() => p.next()} size={40}><NextIcon size={32} /></IconBtn>
-            <IconBtn label="Вперёд 15 секунд" onClick={() => p.skip(15)} size={34} tone={INK2}><Fwd15Icon size={26} /></IconBtn>
+            <IconBtn label={tx("Следующая")} onClick={() => p.next()} size={40}><NextIcon size={32} /></IconBtn>
+            <IconBtn label={tx("Вперёд 15 секунд")} onClick={() => p.skip(15)} size={34} tone={INK2}><Fwd15Icon size={26} /></IconBtn>
           </div>
 
           {/* ═══ ИНСТРУМЕНТЫ. У Apple здесь лирика · AirPlay · очередь.
@@ -280,9 +281,9 @@ export function NowPlaying({ onOpenPath, onOpenBhajan, onDonate }: {
               на ночь (таймер) — предмет другой, язык тот же. ═══ */}
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-around",
             paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 14px)" }}>
-            <IconBtn label="Текст" onClick={openText} tone={INK2}
+            <IconBtn label={tx("Текст")} onClick={openText} tone={INK2}
               disabled={!(textPath || p.kind === "bhajan")}><TextIcon size={21} /></IconBtn>
-            <IconBtn label="Скорость" onClick={(el) => setRateAnchor(el)} tone={rate === 1 ? INK2 : ACCENT}>
+            <IconBtn label={tx("Скорость")} onClick={(el) => setRateAnchor(el)} tone={rate === 1 ? INK2 : ACCENT}>
               <span style={{ display: "grid", placeItems: "center", gap: 1 }}>
                 <SpeedIcon size={19} />
                 <span style={{ fontSize: "var(--text-caption2)", fontWeight: 700, lineHeight: 1 }}>
@@ -290,10 +291,10 @@ export function NowPlaying({ onOpenPath, onOpenBhajan, onDonate }: {
                 </span>
               </span>
             </IconBtn>
-            <IconBtn label="Таймер сна" onClick={(el) => setSleepAnchor(el)} tone={sleepOn ? ACCENT : INK2}>
+            <IconBtn label={tx("Таймер сна")} onClick={(el) => setSleepAnchor(el)} tone={sleepOn ? ACCENT : INK2}>
               <MoonIcon size={21} />
             </IconBtn>
-            <IconBtn label="Очередь" onClick={() => setPane("queue")} tone={INK2}><ListIcon size={21} /></IconBtn>
+            <IconBtn label={tx("Очередь")} onClick={() => setPane("queue")} tone={INK2}><ListIcon size={21} /></IconBtn>
           </div>
         </div>
       ) : (
@@ -309,17 +310,17 @@ export function NowPlaying({ onOpenPath, onOpenBhajan, onDonate }: {
       {rateAnchor && (
         <PopMenu anchor={rateAnchor} width={210} onClose={() => setRateAnchor(null)}
           items={PLAYER_RATES.map((r) => ({
-            id: `r${r}`, label: r === 1 ? "Обычная · 1×" : `${r}×`, checked: rate === r,
+            id: `r${r}`, label: r === 1 ? tx("Обычная · 1×") : `${r}×`, checked: rate === r,
             onSelect: () => p.setRate(r),
           }))} />
       )}
       {sleepAnchor && (
         <PopMenu anchor={sleepAnchor} width={230} onClose={() => setSleepAnchor(null)}
           items={[
-            { id: "off", label: "Выключить", checked: !sleepOn, onSelect: () => p.setSleep(null) },
-            { id: "track", label: "После этой записи", checked: p.sleepEnd, divider: true, onSelect: () => p.setSleep("track") },
+            { id: "off", label: tx("Выключить"), checked: !sleepOn, onSelect: () => p.setSleep(null) },
+            { id: "track", label: tx("После этой записи"), checked: p.sleepEnd, divider: true, onSelect: () => p.setSleep("track") },
             ...[15, 30, 45, 60, 90].map((min) => ({
-              id: `m${min}`, label: `Через ${min} мин`,
+              id: `m${min}`, label: tx("Через {0} мин", min),
               checked: p.sleepAt != null && Math.abs(p.sleepAt - Date.now() - min * 60_000) < 60_000,
               onSelect: () => p.setSleep(min),
             })),
@@ -387,7 +388,7 @@ function Scrubber({ current, duration, loading, onSeek }: {
   };
   return (
     <div>
-      <div ref={ref} role="slider" aria-label="Перемотка" aria-valuemin={0}
+      <div ref={ref} role="slider" aria-label={tx("Перемотка")} aria-valuemin={0}
         aria-valuemax={Math.round(duration)} aria-valuenow={Math.round(live)} tabIndex={0}
         onPointerDown={(e) => { setGrab(true); setGhost(at(e.clientX)); (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId); }}
         onPointerMove={(e) => { if (grab) setGhost(at(e.clientX)); }}
@@ -403,7 +404,7 @@ function Scrubber({ current, duration, loading, onSeek }: {
       <div style={{ display: "flex", justifyContent: "space-between", marginTop: -6,
         fontSize: "var(--text-caption)", color: INK3, fontVariantNumeric: "tabular-nums" }}>
         <span>{fmtTime(live)}</span>
-        <span>{duration > 0 ? `−${fmtTime(Math.max(0, duration - live))}` : "живой эфир"}</span>
+        <span>{duration > 0 ? `−${fmtTime(Math.max(0, duration - live))}` : tx("живой эфир")}</span>
       </div>
     </div>
   );
@@ -433,10 +434,10 @@ function QueuePane({ paneRef, onBack, onRowMenu }: {
   const RepeatGlyph = p.repeat === "one" ? RepeatOneIcon
     : p.repeat === "library" ? RepeatLibraryIcon
     : p.repeat === "group" ? RepeatVoiceIcon : RepeatIcon;
-  const repeatLabel = p.repeat === "off" ? "Повтор выключен"
-    : p.repeat === "one" ? "Повтор записи"
-    : p.repeat === "group" ? "Повтор голоса"
-    : p.repeat === "library" ? "Повтор коллекции" : "Повтор";
+  const repeatLabel = p.repeat === "off" ? tx("Повтор выключен")
+    : p.repeat === "one" ? tx("Повтор записи")
+    : p.repeat === "group" ? tx("Повтор голоса")
+    : p.repeat === "library" ? tx("Повтор коллекции") : tx("Повтор");
   const OrderGlyph = p.order === "shuffle" ? ShuffleIcon : p.order === "reverse" ? OrderReverseIcon : OrderForwardIcon;
 
   return (
@@ -454,7 +455,7 @@ function QueuePane({ paneRef, onBack, onRowMenu }: {
             {p.track?.artist || p.artist || p.bookTitle}
           </div>
         </div>
-        <IconBtn label="К обложке" onClick={onBack} tone={INK2}><ChevDownIcon size={20} /></IconBtn>
+        <IconBtn label={tx("К обложке")} onClick={onBack} tone={INK2}><ChevDownIcon size={20} /></IconBtn>
       </div>
 
       {/* ⚠️ ПРАВИЛА ОЧЕРЕДИ БЫЛИ ТРЕМЯ СЕРЫМИ ПЛАШКАМИ ВО ВСЮ ШИРИНУ.
@@ -465,13 +466,13 @@ function QueuePane({ paneRef, onBack, onRowMenu }: {
         padding: "0 20px 8px" }}>
         <span style={{ flex: 1, minWidth: 0, fontSize: "var(--text-footnote)", fontWeight: 600,
           letterSpacing: "0.02em", textTransform: "uppercase", color: INK3 }}>
-          {upcoming.length ? `Далее · ${upcoming.length}` : "Очередь окончена"}
+          {upcoming.length ? tx("Далее · {0}", upcoming.length) : tx("Очередь окончена")}
         </span>
-        <IconBtn label="Перемешать" onClick={() => p.cycleOrder()} size={36}
+        <IconBtn label={tx("Перемешать")} onClick={() => p.cycleOrder()} size={36}
           tone={p.order === "shuffle" ? ACCENT : INK3}><OrderGlyph size={19} /></IconBtn>
         <IconBtn label={repeatLabel} onClick={() => p.cycleRepeat()} size={36}
           tone={p.repeat !== "off" ? ACCENT : INK3}><RepeatGlyph size={19} /></IconBtn>
-        <IconBtn label="Заново" onClick={() => p.seek(0)} size={36} tone={INK3}>
+        <IconBtn label={tx("Заново")} onClick={() => p.seek(0)} size={36} tone={INK3}>
           <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor"
             strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
             <path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.2" /><path d="M4.4 4.6v4.2h4.2" />
@@ -491,7 +492,7 @@ function QueuePane({ paneRef, onBack, onRowMenu }: {
         ))}
         {!upcoming.length && (
           <div style={{ padding: "24px 0", color: INK3, fontSize: "var(--text-subhead)", lineHeight: 1.5 }}>
-            Это последняя запись очереди. Включите повтор — и она пойдёт по кругу.
+            {tx("Это последняя запись очереди. Включите повтор — и она пойдёт по кругу.")}
           </div>
         )}
       </div>

@@ -9,16 +9,17 @@
  * Экран сам владеет под-оверлеем редактора. App передаёт намерение (создать с
  * привязкой / открыть конкретную) через initial+nonce — раскрываем редактор.
  */
+import { tx } from "./i18n";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createNote, deleteNote, noteTitle, notePreview, togglePin, useNotes, type Note, type NoteAttach } from "./notes";
 import { SearchField } from "./ui/ios";
 
-const INK = "#1f2024";
-const INK2 = "#70727b";
-const INK3 = "#a7a8b0";
-const LINE = "rgba(0,0,0,0.08)";
+const INK = "var(--rd-ink, #1f2024)";
+const INK2 = "var(--rd-ink2, #70727b)";
+const INK3 = "var(--rd-ink3, #a7a8b0)";
+const LINE = "var(--rd-line, rgba(0,0,0,0.08))";
 const GOLD = "var(--color-gold)";
-const GOLDT = "#9c7c15";
+const GOLDT = "var(--rd-gold, #9c7c15)";
 const RED = "#FF3B30";
 
 const STROKE = { fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
@@ -72,10 +73,10 @@ function Row({ n, last, onOpen, reduce }: { n: Note; last: boolean; onOpen: () =
 
   return (
     <div style={{ position: "relative", maxHeight: removing ? 0 : 260, opacity: removing ? 0 : 1, overflow: "hidden", transition: reduce ? "none" : "max-height .24s ease, opacity .2s ease" }}>
-      <button type="button" aria-label="Удалить заметку" onClick={commit}
+      <button type="button" aria-label={tx("Удалить заметку")} onClick={commit}
         style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 7, paddingRight: 22, background: RED, color: "#fff", border: "none", cursor: "pointer", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: 600 }}>
         <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden><path {...STROKE} stroke="#fff" d="M5 7h14M9.5 7V5.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V7M7 7l.8 12a1 1 0 0 0 1 .9h6.4a1 1 0 0 0 1-.9L18 7" /></svg>
-        Удалить
+        {tx("Удалить")}
       </button>
       <div role="button" tabIndex={0} onClick={tap}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOpen(); } }}
@@ -94,7 +95,7 @@ function Row({ n, last, onOpen, reduce }: { n: Note; last: boolean; onOpen: () =
           </span>
           <span style={{ display: "flex", alignItems: "baseline", gap: 7, marginTop: 2 }}>
             <span style={{ fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", color: INK3, flexShrink: 0, fontVariantNumeric: "tabular-nums" }}>{fmtShort(n.updatedAt)}</span>
-            <span style={{ minWidth: 0, flex: 1, fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", color: INK3, lineHeight: 1.3, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{preview || (n.srcTitle ? n.srcTitle : "Нет дополнительного текста")}</span>
+            <span style={{ minWidth: 0, flex: 1, fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", color: INK3, lineHeight: 1.3, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{preview || (n.srcTitle ? n.srcTitle : tx("Нет дополнительного текста"))}</span>
           </span>
         </span>
         {!last && <span aria-hidden style={{ position: "absolute", left: 64, right: 0, bottom: 0, height: 0.5, background: LINE }} />}
@@ -148,13 +149,13 @@ export default function NotesScreen({ onBack, onNavigate, initial }: { onBack: (
   }
 
   return (
-    <div style={{ position: "fixed", top: 0, bottom: 0, left: "var(--safe-l)", right: "var(--safe-r)", margin: "0 auto", width: "100%", maxWidth: "var(--sheet-max)", zIndex: 70, display: "flex", flexDirection: "column", background: "var(--color-bg)" }}>
+    <div className="rd-tab" style={{ position: "fixed", top: 0, bottom: 0, left: "var(--safe-l)", right: "var(--safe-r)", margin: "0 auto", width: "100%", maxWidth: "var(--sheet-max)", zIndex: 70, display: "flex", flexDirection: "column", background: "var(--color-bg)" }}>
       <header style={navStyle}>
-        <button type="button" aria-label="Назад" onClick={onBack}
+        <button type="button" className="rd-tab-back" aria-label={tx("Назад")} onClick={onBack}
           style={{ display: "grid", height: 38, width: 38, placeItems: "center", borderRadius: "50%", border: "none", background: "none", color: INK, cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>
           <Back />
         </button>
-        <div style={{ flex: 1, textAlign: "center", fontFamily: "var(--font-display)", fontSize: "var(--text-body)", fontWeight: 700, letterSpacing: "-0.02em", color: INK }}>Заметки</div>
+        <div style={{ flex: 1, textAlign: "center", fontFamily: "var(--font-display)", fontSize: "var(--text-body)", fontWeight: 700, letterSpacing: "-0.02em", color: INK }}>{tx("Заметки")}</div>
         <div style={{ width: 38 }} />
       </header>
 
@@ -164,12 +165,12 @@ export default function NotesScreen({ onBack, onNavigate, initial }: { onBack: (
         <div style={{ flex: 1, overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch" }}>
           <div style={{ padding: "12px 16px 8px" }}>
             {/* ЗКН-Д019 — строка поиска = эталон App Store (ui/ios.tsx) */}
-            <SearchField value={q} onChange={setQ} placeholder="Поиск в заметках" onClear={() => setQ("")} />
+            <SearchField value={q} onChange={setQ} placeholder={tx("Поиск в заметках")} onClear={() => setQ("")} />
           </div>
 
           <div style={{ padding: "4px 16px calc(96px + env(safe-area-inset-bottom,0px))" }}>
             {filtered.length === 0 ? (
-              <div style={{ textAlign: "center", padding: "48px 20px", color: INK3, fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)" }}>Ничего не найдено</div>
+              <div style={{ textAlign: "center", padding: "48px 20px", color: INK3, fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)" }}>{tx("Ничего не найдено")}</div>
             ) : (
               groups.map((g) => <Section key={g.title} title={g.title} items={g.items} onOpen={(n) => onNavigate("/note/" + n.id)} reduce={!!reduce} />)
             )}
@@ -178,7 +179,7 @@ export default function NotesScreen({ onBack, onNavigate, initial }: { onBack: (
       )}
 
       {/* перо — новая заметка */}
-      <button type="button" aria-label="Новая заметка" onClick={openNew}
+      <button type="button" aria-label={tx("Новая заметка")} onClick={openNew}
         style={{ position: "absolute", right: 18, bottom: "calc(24px + env(safe-area-inset-bottom,0px) + var(--player-extra, 0px))", display: "grid", placeItems: "center", height: 56, width: 56, borderRadius: "50%",
           border: "none", cursor: "pointer", color: "#fff", background: GOLD, boxShadow: "0 8px 26px rgba(210,170,27,0.5)", WebkitTapHighlightColor: "transparent" }}>
         <Compose size={25} />
@@ -191,9 +192,9 @@ function Empty({ onNew }: { onNew: () => void }) {
   return (
     <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "0 40px 64px" }}>
       <span style={{ display: "grid", placeItems: "center", width: 72, height: 72, borderRadius: "50%", background: "rgba(120,120,128,0.12)", color: INK3 }}><NotesGlyph size={34} /></span>
-      <h2 style={{ margin: "20px 0 0", fontFamily: "var(--font-display)", fontSize: "var(--text-title3)", fontWeight: 700, letterSpacing: "-0.02em", color: INK }}>Заметок пока нет</h2>
-      <p style={{ margin: "8px 0 0", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", lineHeight: 1.5, color: INK2, maxWidth: 320 }}>Услышали мысль в лекции, увидели даршан, прочли стих, что коснулся сердца — запишите. Из любой карточки, плеера и книги можно сохранить «В заметки».</p>
-      <button type="button" onClick={onNew} style={{ marginTop: 22, height: 48, padding: "0 26px", borderRadius: 14, border: "none", background: GOLD, color: "#fff", fontFamily: "var(--font-display)", fontSize: "var(--text-callout)", fontWeight: 600, cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>Новая заметка</button>
+      <h2 style={{ margin: "20px 0 0", fontFamily: "var(--font-display)", fontSize: "var(--text-title3)", fontWeight: 700, letterSpacing: "-0.02em", color: INK }}>{tx("Заметок пока нет")}</h2>
+      <p style={{ margin: "8px 0 0", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", lineHeight: 1.5, color: INK2, maxWidth: 320 }}>{tx("Услышали мысль в лекции, увидели даршан, прочли стих, что коснулся сердца — запишите. Из любой карточки, плеера и книги можно сохранить «В заметки».")}</p>
+      <button type="button" onClick={onNew} style={{ marginTop: 22, height: 48, padding: "0 26px", borderRadius: 14, border: "none", background: GOLD, color: "#fff", fontFamily: "var(--font-display)", fontSize: "var(--text-callout)", fontWeight: 600, cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>{tx("Новая заметка")}</button>
     </div>
   );
 }
@@ -205,9 +206,9 @@ function fmtShort(ts: number): string {
   const now = new Date();
   if (startOfDay(ts) === startOfDay(now.getTime())) return d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
   const days = Math.round((startOfDay(now.getTime()) - startOfDay(ts)) / 86400000);
-  if (days === 1) return "Вчера";
-  if (days < 7) return ["вс", "пн", "вт", "ср", "чт", "пт", "сб"][d.getDay()];
-  const months = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+  if (days === 1) return tx("Вчера");
+  if (days < 7) return [tx("вс"), tx("пн"), tx("вт"), tx("ср"), tx("чт"), tx("пт"), tx("сб")][d.getDay()];
+  const months = [tx("янв"), tx("фев"), tx("мар"), tx("апр"), tx("мая"), tx("июн"), tx("июл"), tx("авг"), tx("сен"), tx("окт"), tx("ноя"), tx("дек")];
   return `${d.getDate()} ${months[d.getMonth()]}${d.getFullYear() === now.getFullYear() ? "" : " " + d.getFullYear()}`;
 }
 function groupByDate(items: Note[]): { title: string; items: Note[] }[] {
@@ -216,14 +217,14 @@ function groupByDate(items: Note[]): { title: string; items: Note[] }[] {
   const now = Date.now();
   const today = startOfDay(now);
   const buckets = new Map<string, { order: number; items: Note[] }>();
-  const monthNames = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+  const monthNames = [tx("Январь"), tx("Февраль"), tx("Март"), tx("Апрель"), tx("Май"), tx("Июнь"), tx("Июль"), tx("Август"), tx("Сентябрь"), tx("Октябрь"), tx("Ноябрь"), tx("Декабрь")];
   for (const n of rest) {
     const days = Math.round((today - startOfDay(n.updatedAt)) / 86400000);
     let key: string, order: number;
-    if (days <= 0) { key = "Сегодня"; order = 0; }
-    else if (days === 1) { key = "Вчера"; order = 1; }
-    else if (days < 7) { key = "Последние 7 дней"; order = 2; }
-    else if (days < 30) { key = "Последние 30 дней"; order = 3; }
+    if (days <= 0) { key = tx("Сегодня"); order = 0; }
+    else if (days === 1) { key = tx("Вчера"); order = 1; }
+    else if (days < 7) { key = tx("Последние 7 дней"); order = 2; }
+    else if (days < 30) { key = tx("Последние 30 дней"); order = 3; }
     else {
       const d = new Date(n.updatedAt);
       key = `${monthNames[d.getMonth()]}${d.getFullYear() === new Date().getFullYear() ? "" : " " + d.getFullYear()}`;
@@ -233,7 +234,7 @@ function groupByDate(items: Note[]): { title: string; items: Note[] }[] {
     buckets.get(key)!.items.push(n);
   }
   const out: { title: string; items: Note[] }[] = [];
-  if (pinned.length) out.push({ title: "Закреплённые", items: pinned });
+  if (pinned.length) out.push({ title: tx("Закреплённые"), items: pinned });
   for (const [title, v] of [...buckets.entries()].sort((a, b) => a[1].order - b[1].order)) out.push({ title, items: v.items });
   return out;
 }

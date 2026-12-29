@@ -14,6 +14,7 @@
  *
  * Только инлайн-SVG и токены приложения (без сторонних зависимостей).
  */
+import { tx } from "./i18n";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useFavorites, removeFavorite, repairFavoriteHref, type FavItem } from "./cardActions";
 import { useNotes, requestNote, requestOpenNote, type Note } from "./notes";
@@ -27,30 +28,30 @@ import { scriptureRef, type ScriptureRef } from "./bookRef";
 import { SearchField } from "./ui/ios";
 
 /* ── палитра (зеркало книжного эталона) ── */
-const INK = "#1f2024";
-const INK2 = "#70727b";
-const INK3 = "#a7a8b0";
-const LINE = "rgba(0,0,0,0.08)";
+const INK = "var(--rd-ink, #1f2024)";
+const INK2 = "var(--rd-ink2, #70727b)";
+const INK3 = "var(--rd-ink3, #a7a8b0)";
+const LINE = "var(--rd-line, rgba(0,0,0,0.08))";
 const GOLD = "var(--color-gold)";
-const GOLDT = "#9c7c15";
+const GOLDT = "var(--rd-gold, #9c7c15)";
 const RED = "#FF3B30";
 
 /* ── категории ── */
 type CatKey = "book" | "chapter" | "verse" | "katha" | "kirtan" | "bhajan" | "entity" | "centre" | "restaurant" | "doc" | "feed" | "other";
 const CAT_ORDER: CatKey[] = ["book", "chapter", "verse", "katha", "kirtan", "bhajan", "entity", "centre", "restaurant", "doc", "feed", "other"];
 const CAT_META: Record<CatKey, { label: string; accent: string }> = {
-  book: { label: "Книги", accent: "var(--color-gold)" },
-  chapter: { label: "Главы", accent: "#0CA678" },
-  verse: { label: "Стихи", accent: "#E8920C" },
-  katha: { label: "Катха", accent: "#B05CD6" },
-  kirtan: { label: "Киртаны", accent: "#E64980" },
-  bhajan: { label: "Бхаджаны", accent: "#7048E8" },
-  entity: { label: "Герои", accent: "#4C6EF5" },
-  centre: { label: "Центры", accent: "#1098AD" },
-  restaurant: { label: "Рестораны", accent: "#2F9E44" },
-  doc: { label: "Документы", accent: "#7C6F64" },
-  feed: { label: "Лента", accent: "#E8590C" },
-  other: { label: "Прочее", accent: "#8E8E93" },
+  book: { label: tx("Книги"), accent: "var(--color-gold)" },
+  chapter: { label: tx("Главы"), accent: "#0CA678" },
+  verse: { label: tx("Стихи"), accent: "#E8920C" },
+  katha: { label: tx("Катха"), accent: "#B05CD6" },
+  kirtan: { label: tx("Киртаны"), accent: "#E64980" },
+  bhajan: { label: tx("Бхаджаны"), accent: "#7048E8" },
+  entity: { label: tx("Герои"), accent: "#4C6EF5" },
+  centre: { label: tx("Центры"), accent: "#1098AD" },
+  restaurant: { label: tx("Рестораны"), accent: "#2F9E44" },
+  doc: { label: tx("Документы"), accent: "#7C6F64" },
+  feed: { label: tx("Лента"), accent: "#E8590C" },
+  other: { label: tx("Прочее"), accent: "#8E8E93" },
 };
 function catOf(type: string): CatKey {
   if (type === "book") return "book";
@@ -233,7 +234,7 @@ function Tile({ it, sref }: { it: FavItem; sref: ScriptureRef | null }) {
   const cat = catOf(it.type);
   const accent = CAT_META[cat].accent;
   if (cat === "book") {
-    const initial = (titleFor(it).trim()[0] || "К").toUpperCase();
+    const initial = (titleFor(it).trim()[0] || tx("К")).toUpperCase();
     return (
       <span style={{ flexShrink: 0, width: 46, height: 46, borderRadius: 11, display: "grid", placeItems: "center",
         background: "linear-gradient(135deg, #fbf4d8 0%, #f1e1a4 100%)", border: `0.5px solid ${GOLD}55`, boxShadow: "inset 0 1px 2px rgba(255,255,255,.5)" }}>
@@ -300,11 +301,11 @@ function Row({ it, first, last, onTap, reduce, notes }: { it: FavItem; first: bo
     <div style={{ position: "relative", maxHeight: removing ? 0 : 240, opacity: removing ? 0 : 1, overflow: "hidden",
       transition: reduce ? "none" : "max-height .24s ease, opacity .2s ease" }}>
       {/* подложка действия */}
-      <button type="button" aria-label="Убрать из избранного" onClick={commit}
+      <button type="button" aria-label={tx("Убрать из избранного")} onClick={commit}
         style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 7, paddingRight: 22,
           background: RED, color: "#fff", border: "none", cursor: "pointer", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: 600 }}>
         <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden><path {...STROKE} stroke="#fff" d="M5 7h14M9.5 7V5.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V7M7 7l.8 12a1 1 0 0 0 1 .9h6.4a1 1 0 0 0 1-.9L18 7" /></svg>
-        Убрать
+        {tx("Убрать")}
       </button>
       {/* строка */}
       <div role="button" tabIndex={0} onClick={tap}
@@ -332,7 +333,7 @@ function Row({ it, first, last, onTap, reduce, notes }: { it: FavItem; first: bo
           ) : null}
         </span>
         <button type="button" onClick={onNote}
-          aria-label={notes.length > 0 ? `Заметки (${notes.length})` : "Добавить заметку"}
+          aria-label={notes.length > 0 ? tx("Заметки ({0})", notes.length) : tx("Добавить заметку")}
           style={{ flexShrink: 0, position: "relative", display: "grid", placeItems: "center", height: 30, width: 30, borderRadius: "50%", cursor: "pointer",
             border: notes.length ? "none" : `0.5px solid ${LINE}`, background: notes.length ? `${GOLD}1f` : "transparent",
             color: notes.length ? GOLDT : INK3, WebkitTapHighlightColor: "transparent" }}>
@@ -435,36 +436,36 @@ export default function FavoritesScreen({ onBack, onNavigate }: { onBack: () => 
     borderBottom: `0.5px solid ${LINE}` };
 
   return (
-    <div style={{ position: "fixed", top: 0, bottom: 0, left: "var(--safe-l)", right: "var(--safe-r)", margin: "0 auto", width: "100%", maxWidth: "var(--sheet-max)", zIndex: 70, display: "flex", flexDirection: "column", background: "var(--color-bg)" }}>
+    <div className="rd-tab" style={{ position: "fixed", top: 0, bottom: 0, left: "var(--safe-l)", right: "var(--safe-r)", margin: "0 auto", width: "100%", maxWidth: "var(--sheet-max)", zIndex: 70, display: "flex", flexDirection: "column", background: "var(--color-bg)" }}>
       {/* навбар */}
       <header style={navStyle}>
-        <button type="button" aria-label="Назад" onClick={onBack}
+        <button type="button" className="rd-tab-back" aria-label={tx("Назад")} onClick={onBack}
           style={{ display: "grid", height: 38, width: 38, placeItems: "center", borderRadius: "50%", border: "none", background: "none", color: INK, cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>
           <Back />
         </button>
-        <div style={{ flex: 1, textAlign: "center", fontFamily: "var(--font-display)", fontSize: "var(--text-body)", fontWeight: 700, letterSpacing: "-0.02em", color: INK }}>Избранное</div>
-        <button type="button" aria-label={sort === "recent" ? "Сортировка: недавние" : "Сортировка: А–Я"} onClick={() => setSort((s) => (s === "recent" ? "az" : "recent"))}
+        <div style={{ flex: 1, textAlign: "center", fontFamily: "var(--font-display)", fontSize: "var(--text-body)", fontWeight: 700, letterSpacing: "-0.02em", color: INK }}>{tx("Избранное")}</div>
+        <button type="button" aria-label={sort === "recent" ? tx("Сортировка: недавние") : tx("Сортировка: А–Я")} onClick={() => setSort((s) => (s === "recent" ? "az" : "recent"))}
           style={{ display: "inline-flex", alignItems: "center", gap: 5, height: 32, padding: "0 11px 0 9px", borderRadius: 999, border: `0.5px solid ${LINE}`,
             background: "rgba(120,120,128,0.10)", color: INK, cursor: "pointer", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", fontWeight: 600, WebkitTapHighlightColor: "transparent" }}>
-          <SortIcon /> {sort === "recent" ? "Недавние" : "А–Я"}
+          <SortIcon /> {sort === "recent" ? tx("Недавние") : tx("А–Я")}
         </button>
       </header>
 
       {favs.length === 0 ? (
-        <Empty icon={<HeartOutline size={34} />} title="Здесь пока пусто" sub="Отмечайте сердечком книги, стихи, киртаны, центры и документы — они соберутся здесь." />
+        <Empty icon={<HeartOutline size={34} />} title={tx("Здесь пока пусто")} sub={tx("Отмечайте сердечком книги, стихи, киртаны, центры и документы — они соберутся здесь.")} />
       ) : (
         <div style={{ flex: 1, overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch" }}>
           {/* поиск */}
           <div style={{ padding: "12px 16px 8px" }}>
             {/* ЗКН-Д019 — строка поиска = эталон App Store (ui/ios.tsx) */}
-            <SearchField value={q} onChange={setQ} placeholder="Поиск в избранном" onClear={() => setQ("")} />
+            <SearchField value={q} onChange={setQ} placeholder={tx("Поиск в избранном")} onClear={() => setQ("")} />
           </div>
 
           {/* липкий фильтр-категории */}
           <div style={{ position: "sticky", top: 0, zIndex: 10, padding: "6px 0 10px",
             background: "color-mix(in srgb, var(--color-bg) 86%, transparent)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)" }}>
             <div style={{ display: "flex", gap: 8, padding: "0 16px", overflowX: "auto", scrollbarWidth: "none", WebkitOverflowScrolling: "touch" }}>
-              <Pill label="Все" count={favs.length} active={sel === "all"} onClick={() => setSel("all")} />
+              <Pill label={tx("Все")} count={favs.length} active={sel === "all"} onClick={() => setSel("all")} />
               {visibleCats.map((k) => (
                 <Pill key={k} label={CAT_META[k].label} count={counts[k] ?? 0} accent={CAT_META[k].accent} active={sel === k} onClick={() => setSel(k)} />
               ))}
@@ -474,7 +475,7 @@ export default function FavoritesScreen({ onBack, onNavigate }: { onBack: () => 
           {/* список */}
           <div style={{ padding: "4px 16px calc(40px + env(safe-area-inset-bottom,0px) + var(--player-extra, 0px))" }}>
             {shown.length === 0 ? (
-              <div style={{ textAlign: "center", padding: "48px 20px", color: INK3, fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)" }}>Ничего не найдено</div>
+              <div style={{ textAlign: "center", padding: "48px 20px", color: INK3, fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)" }}>{tx("Ничего не найдено")}</div>
             ) : sel === "all" ? (
               visibleCats.map((k) => {
                 const items = shown.filter((f) => catOf(f.type) === k);

@@ -9,6 +9,7 @@
  * одно стекло, один свет. Крестика у Apple нет и здесь нет: закрывают ЖЕСТОМ
  * (свайп вниз), а не кнопкой, которая занимает место транспорта.
  */
+import { tx } from "../i18n";
 import { useEffect, useRef, useState } from "react";
 import { trackSubtitle, usePlayer } from "./store";
 import { PlayIcon, PauseIcon, NextIcon } from "./icons";
@@ -34,7 +35,7 @@ export function MiniPlayer({ tabBarVisible }: { tabBarVisible: boolean }) {
   const abBook = p.kind === "book" ? BOOKS[p.book] : undefined;
   const isAudiobook = !!abBook?.noText;
   const subtitle = p.kind !== "book"
-    ? (t?.artist || p.artist || (p.kind === "katha" ? "Катха" : p.kind === "kirtan" ? "Киртан" : "Бхаджан"))
+    ? (t?.artist || p.artist || (p.kind === "katha" ? tx("Катха") : p.kind === "kirtan" ? tx("Киртан") : tx("Бхаджан")))
     : isAudiobook && abBook && !t?.lilaLabel && t?.chapter == null
       ? bookFullTitle(abBook)
       : trackSubtitle(t, p.mode, p.hasCommentary);
@@ -45,13 +46,13 @@ export function MiniPlayer({ tabBarVisible }: { tabBarVisible: boolean }) {
     : "calc(env(safe-area-inset-bottom) + 12px)";
 
   return (
-    <div style={{
+    <div className="mini-player" style={{
       position: "fixed", left: "50%", transform: `translateX(-50%) translateY(${drag}px)`,
       transition: from.current == null ? "transform .32s cubic-bezier(.32,.72,0,1)" : "none",
       width: "calc(100% - 24px)", maxWidth: 456, bottom, zIndex: 90, pointerEvents: "auto",
     }}>
       <div
-        role="button" tabIndex={0} aria-label="Открыть плеер"
+        role="button" tabIndex={0} aria-label={tx("Открыть плеер")}
         onClick={() => p.open()}
         onKeyDown={(e) => { if (e.key === "Enter") p.open(); }}
         onPointerDown={(e) => { from.current = e.clientY; }}
@@ -85,11 +86,11 @@ export function MiniPlayer({ tabBarVisible }: { tabBarVisible: boolean }) {
           </div>
         </div>
 
-        <button type="button" aria-label={p.isPlaying ? "Пауза" : "Играть"}
+        <button type="button" aria-label={p.isPlaying ? tx("Пауза") : tx("Играть")}
           onClick={(e) => { e.stopPropagation(); p.togglePlay(); }} style={btn}>
           {p.isPlaying ? <PauseIcon size={24} /> : <PlayIcon size={24} />}
         </button>
-        <button type="button" aria-label="Следующая запись"
+        <button type="button" aria-label={tx("Следующая запись")}
           onClick={(e) => { e.stopPropagation(); p.next(); }} style={btn}>
           <NextIcon size={22} />
         </button>

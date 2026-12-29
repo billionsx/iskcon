@@ -1,0 +1,50 @@
+/**
+ * ОБОЛОЧКА И ЯЗЫК ИНТЕРФЕЙСА (29.12.2026).
+ *
+ * Книжные экраны ISKCON ONE LOVE (полка, книга, глава, стих, избранное, заметки, плеер) работают в двух оболочках:
+ *   · приложение ISKCON ONE LOVE — по-русски, в корне сайта, как и раньше;
+ *   · «Книги Шрилы Прабхупады» на сайте Махабхава Дхамы (library.html) — на двух языках, без остальных служб приложения.
+ *
+ * Русская строка в коде и есть ключ: tx("Содержание"). В приложении она возвращается как есть. В библиотеке подпись берётся
+ * из словаря (src/library/en.json, src/library/ru.json), который кладёт в globalThis.__TX её точка входа. Полноту словаря
+ * сторожит tools/library/words-lint.cjs.
+ */
+export type Lang = "ru" | "en";
+
+const at = typeof window === "undefined" ? "" : window.location.pathname;
+/** Корень библиотеки без языка: английская стоит в корне сайта, русская под /ru. */
+export const BOOKS_ROOT = "/prabhupada-books";
+const m = /^(\/ru)?\/prabhupada-books(?=\/|$)/.exec(at);
+
+/** Открыта библиотека Махабхава Дхамы, а не приложение. */
+export const LIB = !!m;
+export const LANG: Lang = m && !m[1] ? "en" : "ru";
+export const LOCALE = LANG === "en" ? "en-US" : "ru-RU";
+/** Начало адресов книги: «» в приложении, «/prabhupada-books» и «/ru/prabhupada-books» в библиотеке. */
+export const BASE = m ? m[0] : "";
+export const baseOf = (lang: Lang): string => (lang === "ru" ? "/ru" : "") + BOOKS_ROOT;
+/** Имя, которым подписаны заметки, карточки и файлы. */
+export const BRAND = LIB ? "Mahābhāva Dhāma" : "ISKCON ONE LOVE";
+
+const dict = (): Record<string, string> | undefined => (globalThis as { __TX?: Record<string, string> }).__TX;
+
+/** Подпись на языке страницы; {0}, {1}… заменяются значениями. */
+export function tx(ru: string, ...a: unknown[]): string {
+  const s = dict()?.[ru] ?? ru.split("#")[0];      // после «#» стоит пометка для словаря: «Назад#глава» — предыдущая глава, а не возврат
+  return a.length ? s.replace(/\{(\d)\}/g, (_, i: string) => String(a[+i] ?? "")) : s;
+}
+
+/** Слово при числе по-английски: в словаре под русским ключом лежит «chapter|chapters». */
+export function txPlural(n: number, one: string): string | null {
+  if (LANG !== "en") return null;
+  const [s, p] = (dict()?.[one] ?? one).split("|");
+  return n === 1 ? s : p ?? s;
+}
+
+/** Избранное, заметки, место чтения и плеер у двух оболочек свои: адрес сайта один, хранилище браузера тоже. */
+export const OWN = LIB ? "mdb:" : "";
+
+/** Адрес книги без корня библиотеки: «/ru/prabhupada-books/bhagavad-gita/2» → «/bhagavad-gita/2». Так место хранится на любом языке. */
+export const offBase = (path: string): string => path.replace(/^https?:\/\/[^/]+/, "").replace(/^(?:\/ru)?\/prabhupada-books(?=\/|$)/, "") || "/";
+/** Сохранённый адрес на языке открытой страницы. */
+export const onBase = (path: string): string => (LIB ? (BASE + offBase(path)).replace(/\/+$/, "") || BASE : path);
