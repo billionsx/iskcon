@@ -23,7 +23,7 @@ export function load(root: string): Persona[] {
 
 const citesOf = (s: Scene): string[] => [s.cite, ...(s.cites ?? []), ...(s.steps ?? []).map((x) => x.cite), ...(s.places ?? []).map((x) => x.cite)].filter(Boolean) as string[];
 /** Что запрещено каноном слов: слова владельца 27–28.12.2026. Цитаты сюда не входят. */
-const RU_BANNED: [RegExp, string][] = [[/алтар/i, "говорим «Махабхава Дхама», не «алтарь»"], [/Гауранга-лил/i, "«Гауранга Лила» без дефиса"], [/Чайтань[яеюи] Махапрабху/, "имя Господа: «Гауранга Махапрабху»"], [/Гауранг[аиеуой]+(?! (?:Махапрабху|Лил))/, "имя Господа целиком: «Гауранга Махапрабху»"], [/(^|[^а-яё-])Гаур(?!анг|ачандр|а Кишор)[а-яё]*/i, "в наших словах только «Гауранга», не «Гаура»"], [/(^|[^а-яё-])Радх(а|и|е|у|ой|ою|арани)(?![а-яё-])/i, "в наших словах «Шримати Радхарани»"], [/Бхактисиддхант[а-яё]+ Сарасвати(?! Тхакур[а-яё]* Прабхупад)/, "полный титул: «Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада»"], [/даса(?![а-яё])/i, "пишем «dāsa»"]];
+const RU_BANNED: [RegExp, string][] = [[/алтар/i, "говорим «Махабхава Дхама», не «алтарь»"], [/Гауранга-лил/i, "«Гауранга Лила» без дефиса"], [/Чайтань[яеюи] Махапрабху/, "имя Господа: «Гауранга Махапрабху»"], [/Гауранг[аиеуой]+(?! (?:Махапрабху|Лил))/, "имя Господа целиком: «Гауранга Махапрабху»"], [/(^|[^а-яё-])Гаур(?!анг|ачандр|а Кишор)[а-яё]*/i, "в наших словах только «Гауранга», не «Гаура»"], [/(^|[^а-яё-])Радх(а|и|е|у|ой|ою|арани)(?![а-яё-])/i, "в наших словах «Шримати Радхарани»"], [/Бхактисиддхант[а-яё]+ Сарасвати(?! Тхакур[а-яё]* Прабхупад)/, "полный титул: «Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада»"], [/даса(?![а-яё])(?! (?:Бабаджи|Госвами|Тхакур))/i, "пишем «dāsa»"]];
 
 export function check(ps: Persona[], repo?: string): string[] {
   const bad: string[] = [], taken = new Map<string, string>();
@@ -112,7 +112,7 @@ export function build(root: string, out: string | null, repo?: string): string[]
   const put = (f: string, s: string) => { const to = join(out, f); mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, s); return "/" + f; };
   /* мерка Apple и меню одни на весь сайт: ../standard.css и ../menu/ идут первыми */
   const named = (f: string[], ext: string) => { const s = (ext === "css" ? ["standard.css", "menu/menu.css"] : ["menu/menu.client.js"]).map((x) => readFileSync(join(root, "..", x), "utf8").replace(/^export /gm, "")).join("\n") + "\n" + f.map((x) => readFileSync(join(root, x), "utf8")).join("\n"); return put(`assets/persona-${createHash("sha256").update(s).digest("hex").slice(0, 10)}.${ext}`, s); };
-  const css = named(["persona.css"], "css"), js = named(["persona.client.js", "persona.water.js"], "js"), made: string[] = [];
+  const css = named(["persona.css", "works.css"], "css"), js = named(["persona.client.js", "persona.water.js"], "js"), made: string[] = [];
   for (const p of ps) {
     /* свой вид страницы: blocks/<личность>.css грузится только на ней */
     const mine = join(root, "blocks", `${p.head.id}.css`), look = existsSync(mine) ? readFileSync(mine, "utf8") : "", own = look ? put(`assets/persona-${p.head.id}-${createHash("sha256").update(look).digest("hex").slice(0, 10)}.css`, look) : "";

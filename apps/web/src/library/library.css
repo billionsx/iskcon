@@ -185,3 +185,4 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 .lib-own [data-vref] .t-kicker + span { white-space: pre-line; }
 /* Стих, у которого нет свободного перевода: раздел «Перевод» не показываем. */
 .lib-own [data-empty] { display: none; }
+@media (min-width: 735px) { .lib-own .lib-grid article:not(.lib-card) { aspect-ratio: 5 / 7 !important; } .lib-own .lib-grid article h3 { font-size: var(--t-strip) !important; line-height: var(--l-strip) !important; letter-spacing: var(--k-strip) !important; } }      /* длинное название не ложится на лицо и на печатный титул */

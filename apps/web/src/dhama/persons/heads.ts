@@ -6,6 +6,8 @@ import praudhaMaya from "./content/praudha-maya/record.json";
 import bhaktivinoda from "./content/bhaktivinoda/record.json";
 import bhaktisiddhanta from "./content/bhaktisiddhanta/record.json";
 import prabhupada from "./content/prabhupada/record.json";
+import jagannathaDasaBabaji from "./content/jagannatha-dasa-babaji/record.json";
+import gaurakishoraDasaBabaji from "./content/gaurakishora-dasa-babaji/record.json";
 
 export type Lang = "en" | "ru";
 /** Слова на всех языках сайта. Нет одного языка — сборка останавливается. */
@@ -24,4 +26,4 @@ export interface Head {
   library: string[];
   name: Words; short: Words; title: Words; description: Words; share: string;
 }
-export const HEADS: Head[] = [praudhaMaya as Head, bhaktivinoda as Head, bhaktisiddhanta as Head, prabhupada as Head];
+export const HEADS: Head[] = [praudhaMaya as Head, bhaktivinoda as Head, bhaktisiddhanta as Head, jagannathaDasaBabaji as Head, gaurakishoraDasaBabaji as Head, prabhupada as Head];
