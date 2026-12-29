@@ -13,6 +13,7 @@ import type { Roll, Shade } from "./shade";
 import { hotIn, own, typo } from "./canon";
 import { mind } from "./dasa";
 import { t } from "./lang";
+import { turns } from "./turns";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 import calmSea from "./worlds/ocean-calm.webp";
 import waveSea from "./worlds/ocean-wave.webp";
@@ -139,14 +140,15 @@ const flat = (P: Plan): Draw => (g, w, h, p) => {
 export function Ocean({ s, lit, source }: { s: Tide; lit: (x: string, key?: string) => ReactNode; source: (x: string) => ReactNode }) {
   const P = useMemo(() => plan(s.beats), [s]), shade = useMemo(() => glass(P), [P]), draw = useMemo(() => flat(P), [P]); const box = useRef<HTMLDivElement>(null); const [whole, setWhole] = useState(false);
   useEffect(() => {
-    const el = box.current, pin = el?.closest("[data-p]"); if (!el || !pin || calm()) return; const beats = [...el.children] as HTMLElement[], rolls = beats.map((b) => [...b.querySelectorAll<HTMLElement>("[data-roll]")]); let raf = 0, seen = false, was = -1;
-    const tick = () => {
-      raf = 0; if (!seen) return; raf = requestAnimationFrame(tick); const p = progress.get(pin) ?? 0; if (p === was) return; was = p; const u = p * P.end; let i = 0; while (i < P.at.length - 1 && u >= P.at[i + 1]) i++;
-      beats.forEach((b, j) => (b.classList.toggle("own", Math.abs(j - i) < 2 || b.classList.contains("on")), b.classList.toggle("on", j === i))); const list = rolls[i]; if (!list.length) return; const n = list.length, len = (P.at[i + 1] ?? P.end) - P.at[i], x = cl((u - P.at[i] - 0.06) / Math.max(0.01, len - 0.12)) * (n - 1), near = Math.round(x), y = near + Math.sign(x - near) * Math.pow(Math.abs(x - near) * 2, 2.4) / 2;   // имя задерживается в середине и быстро уступает место следующему
+    const el = box.current, pin = el?.closest("[data-p]"); if (!el || !pin || calm()) return; const beats = [...el.children] as HTMLElement[], rolls = beats.map((b) => [...b.querySelectorAll<HTMLElement>("[data-roll]")]); let raf = 0, seen = false, was = -1, last = 0, still = false; beats.forEach((b) => { b.style.opacity = ""; });
+    const go = turns((k) => [beats[k]], (k) => beats.forEach((b, j) => b.classList.toggle("on", j === k)));   // на экране одна надпись
+    const tick = (now: number) => {
+      raf = 0; if (!seen) return; raf = requestAnimationFrame(tick); const p = progress.get(pin) ?? 0, dt = Math.min(0.05, last ? (now - last) / 1000 : 1 / 60); last = now; if (p === was && still) return; was = p; const u = p * P.end; let i = 0; while (i < P.at.length - 1 && u >= P.at[i + 1]) i++;
+      still = go(i, dt); const list = rolls[i]; if (!list.length) return; const n = list.length, len = (P.at[i + 1] ?? P.end) - P.at[i], x = cl((u - P.at[i] - 0.06) / Math.max(0.01, len - 0.12)) * (n - 1), near = Math.round(x), y = near + Math.sign(x - near) * Math.pow(Math.abs(x - near) * 2, 2.4) / 2;   // имя задерживается в середине и быстро уступает место следующему
       list.forEach((e, j) => { const d = j - y, f = Math.abs(d); if (f > 2.2) { if (e.style.visibility !== "hidden") e.style.visibility = "hidden"; return; } e.style.visibility = "visible"; e.style.opacity = f < 0.5 ? "1" : Math.max(0, 0.62 - 0.5 * (f - 0.5)).toFixed(3); e.style.transform = `translate3d(0,${(d * (f < 1 ? 74 : 74 - 14 * (f - 1))).toFixed(1)}px,0) scale(${(1 - 0.42 * Math.min(1, f)).toFixed(3)})`; });
     };
-    const eye = new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; if (seen && !raf) { was = -1; raf = requestAnimationFrame(tick); } }, { root: el.closest(".mds"), rootMargin: "12% 0px" }); eye.observe(pin);
-    return () => { eye.disconnect(); cancelAnimationFrame(raf); };
+    const eye = new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; if (seen && !raf) { was = -1; last = 0; raf = requestAnimationFrame(tick); } }, { root: el.closest(".mds"), rootMargin: "12% 0px" }); eye.observe(pin);
+    return () => { eye.disconnect(); cancelAnimationFrame(raf); go.clear(); };
   }, [P]);
   return (
     <Pin len={1 + P.end} className="mds-tide" label={typo(s.title)} chapter={typo(s.chapter)}>

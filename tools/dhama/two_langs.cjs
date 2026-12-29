@@ -20,11 +20,20 @@ const set = (en) => {
   const canon = load(js("canon.ts"), (n) => (n.includes("lang") ? lang : {})); const any = new Proxy({}, { get: () => () => 1 });
   const show = load(js("MahabhavaShow.tsx") + "\nexports.build=build;", (n) => (n.includes("canon") ? canon : n.includes("/lang") ? lang : n.includes("/pages") ? PG : n.includes("menu/menu") && !n.includes("client") ? MENU : any)); lang.readLang(); return { lang, canon, show };
 };
+/** На экране всегда одна надпись («Косяк», владелец, 29.12.2026: титул лежал поверх стиха). Смена слов проигрывается с рваными кадрами и прыжками прокрутки. */
+function oneWord() {
+  const { turns } = load(js("turns.ts"), () => ({})), out = [], n = 6, on = new Set([0]), els = Array.from({ length: n }, () => ({ style: { opacity: "" } })); let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const go = turns((k) => [els[k]], (k) => { on.clear(); on.add(k); }), seen = () => els.map((x, k) => (on.has(k) ? (x.style.opacity === "" ? 1 : +x.style.opacity) : 0)); let want = 0;
+  for (let i = 0; i < 20000; i++) { if (rnd() < 0.04) want = Math.floor(rnd() * n); const was = seen(); go(want, rnd() < 0.05 ? 0.05 : rnd() / 50, rnd() < 0.002); const now = seen(); if (now.filter((x) => x > 0).length > 1 || els.some((x, k) => !on.has(k) && x.style.opacity !== "")) { out.push("смена слов: две надписи сразу"); break; } const a = was.findIndex((x) => x > 0.4), z = now.findIndex((x) => x > 0.4); if (a >= 0 && z >= 0 && a !== z && now[z] < 1) { out.push("смена слов: новая надпись встала раньше, чем погасла прежняя"); break; } }
+  for (let i = 0; i < 60; i++) go(want, 1 / 60); if (seen()[want] !== 1) out.push("смена слов: надпись не дошла до полного света");
+  const css = fs.readFileSync(D + "show.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, ""); for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) if (/\.(mds-step|beat)(\.on|\.own)?\s*(,|$)/.test(m[1].trim()) && !/mds-turn|mds-calm/.test(m[1]) && /transition\s*:/.test(m[2])) out.push("у надписи сцены свой переход, свет должен вести turns.ts: " + m[1].trim().slice(0, 80));
+  return out;
+}
 (async () => {
   let live; if (process.argv[2]) live = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
   else for (let i = 0; i < 4 && !live; i++) { try { const r = await fetch("https://mahabhava.com/api/content/detail?slug=-mahabhava", { headers: { "User-Agent": "Mozilla/5.0" } }); const j = await r.json(); if (j.blocks?.length) live = j; } catch { await new Promise((r) => setTimeout(r, 3000)); } }
   if (!live) { console.log("::warning::живые данные не отвечают, сверяется только код сцен"); }
-  const bad = []; const raw = new Set(["src", "poster", "id", "img", "images", "link", "t", "fx", "look", "kind", "mark"]);
+  const bad = [...oneWord()]; const raw = new Set(["src", "poster", "id", "img", "images", "link", "t", "fx", "look", "kind", "mark"]);
   if (live) {
     const blocks = (live.page ?? live.item ?? live).blocks ?? live.blocks, eb = blocks.find((b) => b.kind === "extras"); eb.text = JSON.stringify({ ...JSON.parse(eb.text), ...JSON.parse(fs.readFileSync(ROOT + "/docs/data/dhama/original-extras.json", "utf8")) });
     // семь страниц частей по порядку, потом главная и /movement (слова владельца 29.12.2026): вместе в них все блоки прежней длинной главной
@@ -92,6 +101,8 @@ function short(a) {
   for (const s of a.home) if (!own.has(s.t) && !whole.has(key(s))) out.push(`блок стоит только на главной: ${key(s).slice(0, 120)}`);
   const k = a.home.findIndex((s) => s.fx === "vines"); if (k !== 0 || a.home[1]?.t !== "path") out.push("главная начинается с определения с лианами, сразу за ним лиана бхакти");
   const way = a.home.find((s) => s.t === "path")?.only; if (way) for (let j = 0; j < 9; j++) if (!way.includes(j)) out.push(`в лиане бхакти на главной нет ступени ${j + 1} из девяти, от шраддхи до премы`);   // слово владельца 29.12.2026
+  const names = [...fs.readFileSync(D + "path.tsx", "utf8").matchAll(/^  \{ name: "([^"]+)"/gm)].map((m) => m[1]).join(", ");   // «Бхава пропущена в лиане», 29.12.2026: Мадхья 23.9–13 и 23.42, все по порядку
+  if (names !== "śraddhā, sādhu-saṅga, bhajana-kriyā, anartha-nivṛtti, niṣṭhā, ruci, āsakti, bhāva, prema, sneha, māna, praṇaya, rāga, anurāga, bhāva, mahābhāva, mahābhāva") out.push("в лиане бхакти пропущена или сместилась ступень: " + names);
   for (const [t, fx] of [["prophecy"], ["vision", "hill"], ["path"]]) if (!a.home.some((s) => s.t === t && (!fx || s.fx === fx))) out.push(`на главной нет сцены, которую владелец хвалил: ${fx ?? t}`);
   return out;
 }
