@@ -91,6 +91,7 @@ function short(a) {
   for (const x of PG.DHAMA_PARTS) if (!a.home.some((s) => s.t === "enter" && s.slug === x.slug)) out.push(`на главной нет входа в /${x.slug}`);
   for (const s of a.home) if (!own.has(s.t) && !whole.has(key(s))) out.push(`блок стоит только на главной: ${key(s).slice(0, 120)}`);
   const k = a.home.findIndex((s) => s.fx === "vines"); if (k !== 0 || a.home[1]?.t !== "path") out.push("главная начинается с определения с лианами, сразу за ним лиана бхакти");
+  const way = a.home.find((s) => s.t === "path")?.only; if (way) for (let j = 0; j < 9; j++) if (!way.includes(j)) out.push(`в лиане бхакти на главной нет ступени ${j + 1} из девяти, от шраддхи до премы`);   // слово владельца 29.12.2026
   for (const [t, fx] of [["prophecy"], ["vision", "hill"], ["path"]]) if (!a.home.some((s) => s.t === t && (!fx || s.fx === fx))) out.push(`на главной нет сцены, которую владелец хвалил: ${fx ?? t}`);
   return out;
 }
