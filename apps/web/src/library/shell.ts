@@ -33,8 +33,9 @@ export const waiting = (): { title: string; year?: string }[] => [
 /** Книги, которые пока есть только на другом языке. */
 export const elsewhere = (): Facts[] => { const to: Lang = LANG === "en" ? "ru" : "en"; return FACTS.filter((f) => !READY[LANG][f.id] && READY[to][f.id]); };
 
-const AUTHOR: Record<Lang, string> = {
-  en: "His Divine Grace A. C. Bhaktivedanta Swami Prabhupāda, Founder-Ācārya of the International Society for Krishna Consciousness",
+/** Полное имя и титул — одни на полке, на странице книги, в «Авторе» и на титуле PDF; так же пишет весь сайт. */
+export const AUTHOR: Record<Lang, string> = {
+  en: "His Divine Grace Abhay Caraṇāravinda Bhaktivedanta Swami Śrīla Prabhupāda, Founder-Ācārya of the International Society for Krishna Consciousness",
   ru: BOOKS.bg.author,
 };
 const num = (n: number) => (LANG === "en" ? n.toLocaleString("en-US") : n < 10000 ? String(n) : n.toLocaleString("ru-RU"));

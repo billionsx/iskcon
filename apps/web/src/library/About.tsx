@@ -3,7 +3,7 @@
  * издатель, счёт глав и слов; путь Шрилы Прабхупады — вехи страницы «Автор» приложения, с полными именами.
  */
 import { LANG, tx } from "../i18n";
-import { facts, ready } from "./shell";
+import { AUTHOR, facts, ready } from "./shell";
 
 const EN = LANG === "en";
 const n = (x: number) => x.toLocaleString(EN ? "en-US" : "ru-RU");
@@ -43,11 +43,12 @@ const PATH: [year: string, en: string, ru: string][] = [
   ["1972", "Founded the Bhaktivedanta Book Trust.", "Основал издательство Bhaktivedanta Book Trust."],
   ["1977", "Departed from this world in Vṛndāvana at the age of 81.", "Оставил этот мир во Вриндаване в возрасте 81 года."],
 ];
+const AT = AUTHOR[LANG].indexOf(", ");
 export function Author() {
   return (
     <div className="lib-about">
-      <p className="lib-lead">{EN ? "His Divine Grace A. C. Bhaktivedanta Swami Prabhupāda" : "Его Божественная Милость А. Ч. Бхактиведанта Свами Прабхупада"}</p>
-      <p>{EN ? "Founder-Ācārya of the International Society for Krishna Consciousness" : "Ачарья-основатель Международного общества сознания Кришны"}</p>
+      <p className="lib-lead">{AUTHOR[LANG].slice(0, AT)}</p>
+      <p>{AUTHOR[LANG].slice(AT + 2)}</p>
       <dl>{PATH.map(([y, en, ru]) => <Row key={y} k={y} v={EN ? en : ru} />)}</dl>
     </div>
   );

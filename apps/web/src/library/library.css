@@ -14,7 +14,7 @@
 html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overflow: visible; background: #fff; }
 
 .lib-mask { display: block; flex: none; background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
-.lib-logo { width: 36px; height: 40px; color: var(--color-label); -webkit-mask-image: url(/mahabhava-dhama-logo-2009-white.svg); mask-image: url(/mahabhava-dhama-logo-2009-white.svg); }
+.lib-logo { width: 44px; height: 27px; color: var(--color-gold); -webkit-mask-image: url(/iskcon.svg); mask-image: url(/iskcon.svg); }   /* лотос верхней строки сайта */
 .lib-brand { display: inline-flex; align-items: center; }
 .lib button { font-family: var(--font-text); }
 .lib-main { position: relative; height: 100dvh; overflow: hidden auto; overscroll-behavior: contain; }
@@ -30,6 +30,8 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 :root[data-theme='light'] .gtab .gtab-bg { background: rgba(255, 255, 255, 0.86); }
 :root[data-theme='dark'] .gtab .gtab-bg { background: rgba(28, 28, 30, 0.86); }
 .lib-shelf nav[aria-label] button[aria-selected='false'] { color: var(--color-label-2) !important; }
+
+.lib-shelf > .lib-more + section:not(.lib-more) { margin-bottom: 28px; }
 
 /* полка и поиск */
 .lib-shelf { padding: 20px 16px 32px; }

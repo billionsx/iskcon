@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { BOOKS, AUDIO_WORKS, bookFullTitle } from "../books";
 import { BookHeroCard } from "../BookHeroCard";
 import { ContinueShelf, ReadingGoalCard } from "../BooksHub";
-import { recentReadings } from "../reading";
+import { readingMinutesToday, recentReadings } from "../reading";
 import { bookPath } from "../bookPath";
 import { LANG, baseOf, tx } from "../i18n";
 import { HubEmpty, HubHeader, HubSearch } from "../ui/HubHeader";
@@ -36,6 +36,7 @@ export default function LibShelf({ group, onGroup, onNavigate, onBookMenu, flash
   const list = (group === "all" ? all : groups.find((g) => g.group.id === group)?.works ?? all)
     .filter((x) => !w || flat(`${bookFullTitle(BOOKS[x])} ${facts(x)?.title.en} ${facts(x)?.title.ru}`).includes(w));
   const recent = recentReadings(4).filter((r) => BOOKS[r.work]);
+  const started = recent.length > 0 || readingMinutesToday() > 0;   // цель на день — после первого чтения
   const other = LANG === "ru" ? elsewhere() : [];
   return (
     <div className="lib-shelf">
@@ -49,9 +50,9 @@ export default function LibShelf({ group, onGroup, onNavigate, onBookMenu, flash
         </div>
       )}
       {!w && group === "all" && <>
-        <ReadingGoalCard />
         <List title={tx("На английском языке")} items={other.map((f) => ({ title: f.title.en, note: f.year?.en.split(",")[0], href: `${baseOf("en")}/${f.slug}` }))} />
-        <List title={tx("Текста пока нет")} items={waiting().map((b) => ({ title: b.title, note: b.year }))} />
+        {started && <ReadingGoalCard />}
+        <List title={tx("Готовятся")} items={waiting().map((b) => ({ title: b.title, note: b.year }))} />
       </>}
     </div>
   );
