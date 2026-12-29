@@ -271,6 +271,9 @@ function chapterize(made: Scene[], k: number): number[] {
   }));
   return found;
 }
+/** Сцены, которые на страницах частей стоят на светлом; остальные держат свет сами и остаются на чёрном. */
+const LIGHT = new Set<Scene["t"]>(["chapter", "statement", "quote", "text", "mile", "figure", "tale", "aside", "heard", "forms", "aims", "reason", "verses", "nums", "roster", "guests", "road", "essay", "twoways", "dates", "books", "dance", "world", "voices", "signs", "full", "rail", "saying"]);
+const DARK_LOOKS = new Set<LookName>(["cinema", "showcase", "depth", "rivers", "walk"]);
 /** Блоки, которые называют свою главу сами. */
 const OWN_NAME = new Set(["chapter", "path", "wave", "road", "guests"]);
 /** Блоки — по пути читателя. Каждый берётся один раз; блок, которому место не назначено, не пропадает: он встаёт на «*».
@@ -676,9 +679,16 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
   let afterChapter = false; let numsShown = sub || scenes.some((s) => s.t === "nums");
   const nums = (key: string, light = false) => <Numbers key={key} guests={visits} light={light} />;
   const out: ReactNode[] = []; const home = page === "", kit = { brief, source: (x: string) => <Sign text={x} />, lit: (x: string, key?: string) => <Lit text={x} hot={key} /> };
+  let shade = "", led = false;   // shade — краска прошлого светлого раздела страницы части: белый и серый идут по очереди, после тёмной сцены снова белый
+  const lit = (i: number, from: number, s: Scene) => {   // страница части: слова, стихи и ряды стоят на светлом, сцены со светом на чёрном, как чередует Apple
+    if (home || out.length === from) return; const dark = !LIGHT.has(s.t) || (s.t === "rail" && DARK_LOOKS.has(s.look ?? "ribbon")) || (s.t === "bridge" && !!s.fx) || (s.t === "quote" && !!s.fx);
+    if (dark) { if (s.t !== "bridge" && s.t !== "more") { shade = ""; led = false; } return; }
+    if (!led) shade = shade === "ab-white" ? "ab-grey" : "ab-white"; led = s.t === "chapter";
+    out.push(<div key={`${i}t`} className={`ab ab-tone ${shade}` + (led ? " led" : "")} data-light="">{out.splice(from)}</div>);
+  };
   let head: Head | null = null, tone = "";   // head — заголовок, который берёт следующий блок; tone — краска светлого раздела, на котором стоит вход в часть
   scenes.forEach((s, i) => {
-    const was = tone; tone = "";
+    const was = tone, from = out.length; tone = "";
     if (s.as) switch (s.as) {   // виды блоков apple.com: каждой теме свой
       case "tile": case "tiles": if (s.t === "rail") { out.push(<HomeTiles key={i} images={s.images} caps={s.caps} />); return; } break;
       case "bento": out.push(nums(`${i}n`, true)); tone = "ab-grey"; return;
@@ -783,6 +793,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     }
     if (LIFE.has(s.t)) out.push(<LifeScene key={i} s={s as Life} k={{ source: (x) => <Sign text={x} />, lit: (x, key) => <Lit text={x} hot={key} />, words: (x) => <Words text={x} /> }} />);
     if (proofs && s.t !== "path") out.push(proofs);
+    lit(i, from, s);
   });
 
   return (

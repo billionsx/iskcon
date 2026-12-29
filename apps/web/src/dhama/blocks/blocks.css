@@ -122,3 +122,11 @@
 .mds.mds.mds .mds-enter a { min-height: 44px; padding: 0 21px; border-radius: 980px; background: rgb(0, 113, 227); color: rgb(255, 255, 255); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); transition: background-color 0.1s linear; } @media (hover: hover) { .mds.mds.mds .mds-enter a:hover { background: rgb(0, 118, 223); } }
 .mds.mds.mds .mds-enter:not(.ab) { padding-bottom: 80px; } .mds.mds.mds .mds-enter:not(.ab):has(+ .ab-black) { padding-bottom: 0; }
 .mds.mds.mds .mds-enter.ab { padding: 0 var(--gutter) var(--section); } .mds.mds.mds .ab:has(+ .mds-enter.ab) { padding-bottom: 56px; }
+
+/* 16. страница части: сцена на светлом разделе, белый и серый по очереди */
+.mds.mds.mds .ab-tone > .mds-scene { padding-top: 0; padding-bottom: 0; } .mds.mds.mds .ab-tone > .mds-scene + .mds-scene { padding-top: 64px; } .mds.mds.mds .ab-tone.led { padding-bottom: 48px; }
+.mds.mds.mds .ab-tone > .mds-look { margin: 0; padding: 0; }
+.mds.mds.mds .ab-tone .mds-quote::before { display: none; } .mds.mds.mds .ab-tone .mds-mile { margin-top: 0; padding-top: 0; border-top: none; }
+.mds.mds.mds .ab-tone .mds-arrow { background: rgb(232, 232, 237); color: rgb(110, 110, 115); } .mds.mds.mds .ab-tone .mds-more-quiet { background: rgb(232, 232, 237); }
+.mds.mds.mds .ab-tone .mds-roster li, .mds.mds.mds .ab-tone .mds-links, .mds.mds.mds .ab-tone .mds-links li { border-color: rgb(210, 210, 215); }
+@media (min-width: 735px) { .mds.mds.mds .ab-tone .mds-mile { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 40px; } }
