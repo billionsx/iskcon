@@ -53,7 +53,7 @@ if (mode === "shots" && P1 === "tapes") {
   let bad = 0; for (const n of fs.readdirSync(process.env.REELS || path.join(process.env.GITHUB_WORKSPACE || ".", "apps/web/src/dhama/reels")).filter((x) => x.endsWith(".mp4")).sort()) { const r = await p.evaluate((u) => window.tapeTest(u), "/reels/" + n); if (!r.ok) bad++; console.log("ЛЕНТА", n, JSON.stringify(r)); }
   console.log("ИТОГ лент с отказом", bad); fs.writeFileSync("out/tapes.txt", String(bad)); await b.close(); process.exit(0);
 }
-// запись сцены кадр за кадром: film:<класс>. Прокрутка и движение идут по часам записи, поэтому кадры ровные, как на самом iPhone
+// запись сцены кадр за кадром: film:<класс>, или film:<класс>:<кадров в секунду>, чтобы только посмотреть. Прокрутка и движение идут по часам записи, поэтому кадры ровные, как на самом iPhone
 // закрытый просмотр: страница целиком одной папкой, со снимками, которые она просит на телефоне и на Маке; ролики и записи не берём. Папку собирает packpage.py, и готовая страница тут же открывается в рамке
 if (mode === "pack") {
   const at = new URL(p.url()).origin, want = new Set(), take = (u) => { const m = /(?:^|\/\/[^/]+)(\/[^?#]+\.(?:webp|jpe?g|png|svg|json|woff2)|\/reels\/[^?#]+\.mp4)/i.exec(u); if (m) want.add(decodeURI(m[1])); }; const D = await p.evaluate(() => window.D);
@@ -76,7 +76,7 @@ if (mode === "pack") {
   await b.close(); process.exit(0);
 }
 if (mode === "shots" && P1.startsWith("film:")) {
-  const cls = P1.slice(5), FPS = 24, IN = 3.8, HOLD = +(process.env.HOLD || 9), OUTRO = 2.2; fs.mkdirSync("out/film", { recursive: true });
+  const [cls, few] = P1.slice(5).split(":"), FPS = few ? +few : 24, IN = 3.8, HOLD = +(process.env.HOLD || 9), OUTRO = 2.2; fs.mkdirSync("out/film", { recursive: true });
   const at = await p.evaluate((s) => { const el = document.querySelector(".mds"), n = el.querySelector("." + s), r = n.getBoundingClientRect(); return [r.top + el.scrollTop, r.height]; }, cls), a = at[0] - H * 0.92, b1 = at[0] - Math.max(H * 0.12, (H - at[1]) / 2), b2 = Math.max(b1, at[0] + at[1] - H * 0.94);
   await go(a, 1500); const ease = (x) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); }, LONG = at[1] > H * 2.2 ? Math.min(34, (at[1] / H) * 1.9) : 0, N = Math.round((LONG || IN + HOLD + OUTRO) * FPS);
   for (let k = 0; k < N; k++) { const t = k / FPS, y = LONG ? a + (at[0] + at[1] - H * 0.4 - a) * Math.min(1, t / LONG) : a + (b1 - a) * ease(t / IN) + (b2 - b1) * ease((t - IN - HOLD * 0.5) / OUTRO);
