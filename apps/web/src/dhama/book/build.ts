@@ -9,6 +9,7 @@ import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { set } from "../persons/kit";
 import { ORIGIN, ROUTES } from "../../routes";
+import { globalBar, localBar, type Menu } from "../menu/menu";
 
 type Lang = "en" | "ru";
 type Block = ["p" | "i", string] | ["gap"];
@@ -54,10 +55,12 @@ function landing(b: Book, l: Lang, ui: Record<string, Record<Lang, string>>, css
   const total = b.parts.reduce((n, p) => n + p.chapters.length, 0), hours = Math.round(b.words / 180 / 60);
   const ru = l === "en" ? ' lang="ru"' : "", span = (p: Part) => `${p.chapters[0].n}–${p.chapters[p.chapters.length - 1].n}`;
   const dasa = (s: string) => s.replace("dāsa", `<a class="dasa" href="https://t.me/anudasa">dāsa</a>`);
+  /* меню одно на весь сайт: ../menu/ */
+  const menu: Menu = { l: l === "ru" ? 1 : 0, here: SLUG, other: at(other), name: b.title, title: `${b.title} ${u("subtitle")}`, places: [{ label: u("about"), href: "#about" }, { label: u("contents"), href: "#contents" }, { label: u("download"), href: "#download" }], more: [{ label: u("read"), href: at(l, true) }] };
   return `${head(l, u, css)}<link rel="preload" as="image" imagesrcset="${MEDIA}/cover-480.webp 480w, ${MEDIA}/cover-960.webp 960w" imagesizes="(max-width: 734px) 62vw, 420px" fetchpriority="high">
 </head>
 <body class="dhs">
-<header class="nav"><a class="nav-name" href="${home}"><i class="lotus" aria-hidden="true"></i><span>${t("home")}</span></a><nav aria-label="${esc(u("contents"))}"><a href="#about">${t("about")}</a><a href="#contents">${t("contents")}</a><a href="#download">${t("download")}</a></nav><a class="lang" href="${at(other)}" hreflang="${other}" lang="${other}" aria-label="${esc(ui.other[l])}">${other.toUpperCase()}</a></header>
+${globalBar(menu)}${localBar(menu)}
 <main>
 <section class="hero">
 <a class="cover" href="${at(l, true)}" tabindex="-1" aria-hidden="true"><img src="${MEDIA}/cover-960.webp" srcset="${MEDIA}/cover-480.webp 480w, ${MEDIA}/cover-960.webp 960w, ${MEDIA}/cover-1462.webp 1462w" sizes="(max-width: 734px) 62vw, 420px" width="1462" height="2026" alt="${esc(u("cover"))}" fetchpriority="high"></a>
@@ -118,7 +121,7 @@ export function check(b: Book, ui: Record<string, Record<Lang, string>>): string
   const bad: string[] = [], ch = b.parts.flatMap((p) => p.chapters), words = ch.flatMap((c) => c.text).reduce((n, x) => n + (x[1] ? x[1].split(/\s+/).filter(Boolean).length : 0), 0);
   ch.forEach((c, i) => { if (c.n !== i + 1 || !c.title || !c.text.length) bad.push(`глава ${i + 1}: нарушен порядок или нет текста`); });
   if (ch.length !== 85 || words !== b.words) bad.push(`в книге 85 глав и ${b.words} слов, а в файле ${ch.length} и ${words}`);
-  for (const [k, v] of Object.entries(ui)) { for (const l of ALL) if (typeof v[l] !== "string" || (!v[l] && k !== "inRussian")) bad.push(`ui.${k}: нет текста на языке «${l}»`); if (/[А-Яа-яЁё]/.test(v.en) && k !== "other") bad.push(`ui.${k}: в английском тексте русские буквы`); }
+  for (const [k, v] of Object.entries(ui)) { for (const l of ALL) if (typeof v[l] !== "string" || (!v[l] && k !== "inRussian")) bad.push(`ui.${k}: нет текста на языке «${l}»`); if (/[А-Яа-яЁё]/.test(v.en)) bad.push(`ui.${k}: в английском тексте русские буквы`); }
   return bad;
 }
 
@@ -128,7 +131,7 @@ export function build(root: string, out: string | null, files: string): string[]
   if (!out) return [];
   const put = (f: string, s: string) => { const to = join(out, f); mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, s); return "/" + f; };
   const text = (f: string) => readFileSync(join(root, f), "utf8"), named = (n: string, ext: string, s: string) => put(`assets/${n}-${createHash("sha256").update(s).digest("hex").slice(0, 10)}.${ext}`, s);
-  const css = named("book", "css", text("../standard.css") + "\n" + text("book.css")), js = named("book", "js", text("book.client.js")), rcss = named("reader", "css", text("reader.css")), rjs = named("reader", "js", text("reader.client.js"));
+  const css = named("book", "css", text("../standard.css") + "\n" + text("../menu/menu.css") + "\n" + text("book.css")), js = named("book", "js", text("../menu/menu.client.js").replace(/^export /gm, "") + "\n" + text("book.client.js")), rcss = named("reader", "css", text("reader.css")), rjs = named("reader", "js", text("reader.client.js"));
   const { pages } = read<{ pages: number }>(join(files, "files.json")), made: string[] = [];
   for (const l of ALL) {
     const size = (f: string) => { const n = statSync(join(files, f)).size, mb = n / 1048576; return mb >= 1 ? `${mb.toFixed(1).replace(".", l === "ru" ? "," : ".")} ${ui.mb[l]}` : `${Math.round(n / 1024)} ${ui.kb[l]}`; };

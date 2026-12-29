@@ -12,7 +12,10 @@ const ok = (c, s) => { (c ? note : bad).push((c ? "да   " : "НЕТ  ") + s); 
 
 for (const l of ["ru", "en"]) { const p = await open(l === "ru" ? "/ru/gauranga-book" : "/gauranga-book"); const tall = await p.evaluate(() => document.documentElement.scrollHeight);
   if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) bad.push(l + ": страница шире экрана");
-  for (let y = 0; y < tall; y += h * .9) { await p.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), y); await p.waitForTimeout(150); await shot(p, `${l}-page`); } await p.context().close(); }
+  for (let y = 0; y < tall; y += h * .9) { await p.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), y); await p.waitForTimeout(150); await shot(p, `${l}-page`); }
+  // меню: то же, что на всём сайте
+  await p.evaluate(() => scrollTo({ top: innerHeight * 2, behavior: "instant" })); await p.waitForTimeout(500); ok(await p.evaluate(() => document.querySelector(".ln").classList.contains("on")), l + ": строка страницы парит"); await p.click(".ln-open"); await p.waitForTimeout(700); await shot(p, `${l}-menu-card`); await p.click(".ln-places li:nth-child(3) a"); await p.waitForTimeout(900); ok(await p.evaluate(() => { const y = document.querySelector("#download h2").getBoundingClientRect().top; return y > 60 && y < innerHeight; }), l + ": из меню к скачиванию");
+  await p.evaluate(() => scrollTo({ top: 0, behavior: "instant" })); await p.waitForTimeout(400); if (w < 834) { await p.click(".gn-burger"); await p.waitForTimeout(700); await shot(p, `${l}-menu-full`); await p.click(".gn-burger"); } else { await p.hover(".gn-item:nth-child(4) .gn-top"); await p.waitForTimeout(700); await shot(p, `${l}-menu-panel`); } await p.context().close(); }
 
 const p = await open("/ru/gauranga-book/read"), st = () => p.evaluate(() => ({ now: document.querySelector("#now").textContent, page: document.querySelector("#page").textContent, rest: document.querySelector("#rest").textContent, on: [...document.querySelectorAll(".s.on")].map((s) => s.id), mem: JSON.parse(localStorage.getItem("gauranga-book")) }));
 await shot(p, "read-cover"); const next = async (k = 1) => { for (let i = 0; i < k; i++) { if (touch) await p.touchscreen.tap(w * .93, h * .5); else await p.keyboard.press("ArrowRight"); await p.waitForTimeout(450); } };
