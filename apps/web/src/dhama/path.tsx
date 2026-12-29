@@ -6,7 +6,7 @@
  * ступени и признаки — из наставлений Шриле Санатане Госвами (ЧЧ Мадхья 23) и комментариев к ним.
  * Цитаты дословны; их сверяет с библиотекой tools/dhama/path_check.py.
  */
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Canvas, Pin, clamp, glow, smooth, stamp, step, type Draw } from "./stage";
 import { LEAVES, plant, shoot, sprig } from "./flora";
 import { english, t, tr } from "./lang";
@@ -220,10 +220,9 @@ export const drawPath: Draw = (g, w, h, p, t) => {
 const where = (at: string) => { const [, c, v] = /(\d+)\.(\d+)/.exec(at) ?? ["", "", ""]; return english() ? `Madhya-līlā ${c}.${v}` : `Мадхья-лила\u00a0· глава\u00a0${c}\u00a0· стих\u00a0${v}`; };
 
 /** Сцена пути. source и lit — те же, что у остальных цитат страницы. */
-/** only — ступени на главной: все девять от шраддхи до премы и махабхава. Ни одну из девяти убирать нельзя (слово владельца 29.12.2026). Все шестнадцать стоят на странице части. */
-export function BhaktiPath({ source, lit, only }: { only?: number[]; source: (sign: string) => ReactNode; lit: (text: string, key?: string) => ReactNode }) {
-  const all = tr(STAGES), at = useMemo(() => only ?? STAGES.map((_, k) => k), [only]), stages = at.map((k) => all[k]), n = at.length, [open, setOpen] = useState(-1);
-  const draw = useMemo<Draw>(() => (n === N ? drawPath : (g, w, h, p, t) => { if (t === 0 && p === 1) { drawPath(g, w, h, p, t); return; } const x = p * (n + 0.8), k = Math.min(n - 1, Math.floor(x)), f = x - k, gap = k === n - 1 ? 1 : at[k + 1] - at[k], q = at[k] + (gap > 1 ? (f < 0.5 ? f * 2 * (gap - 1) : gap - 1 + (f - 0.5) * 2) : f); drawPath(g, w, h, q / SPAN, t); }), [at, n]);
+/** Все ступени стоят и на главной, и на странице части: ни одну нельзя убирать ни до премы, ни после неё (слово владельца 29.12.2026: «те уровни, которые после премы. Их нужно оставить»). */
+export function BhaktiPath({ source, lit }: { source: (sign: string) => ReactNode; lit: (text: string, key?: string) => ReactNode }) {
+  const stages = tr(STAGES), [open, setOpen] = useState(-1);
   const verse = { ...SCRIPTURE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
   useEffect(() => {   // стих на весь экран закрывается сам, как только человек листает дальше
     if (open < 0) return; const shut = () => setOpen(-1), key = (e: KeyboardEvent) => { if (e.key === "Escape") shut(); };
@@ -236,11 +235,11 @@ export function BhaktiPath({ source, lit, only }: { only?: number[]; source: (si
   </>;
   const cut = (x: Stage) => { if (x.brief) return x.brief; const k = x.key; if (!k) return ""; const [a, b] = english() ? ["“", "”"] : ["«", "»"]; const at = x.text.indexOf(k), end = x.text.slice(at + k.length); return a + (at <= 1 ? "" : "…") + k + (/^[.”»]/.test(end) ? "" : "…") + b; };
   return (
-    <Pin len={1.4 + n * (only ? 0.85 : 0.75)} steps={n} className="mds-way" label={t("Путь")} chapter={t("Путь")}>
-      <Canvas draw={draw} className="mds-canvas-full" />
-      <div className="mds-steps mds-way-vine">{stages.map((x, k) => <p key={k} {...step(k)}>{at[k] < LIGHT && vine(x)}</p>)}</div>
+    <Pin len={1.4 + N * 0.75} steps={N} className="mds-way" label={t("Путь")} chapter={t("Путь")}>
+      <Canvas draw={drawPath} className="mds-canvas-full" />
+      <div className="mds-steps mds-way-vine">{stages.map((x, k) => <p key={k} {...step(k)}>{k < LIGHT && vine(x)}</p>)}</div>
       <ol className="mds-steps mds-way-say">{stages.map((x, k) => {
-        const s = step(k), sun = at[k] >= LIGHT;
+        const s = step(k), sun = k >= LIGHT;
         return (
           <li key={k} {...s} className={s.className + (sun ? " sun" : "")}>
             {x.img && <img className="mds-way-pic" src={x.img} alt={x.alt} width={x.ar?.[0]} height={x.ar?.[1]} loading="lazy" decoding="async" />}
