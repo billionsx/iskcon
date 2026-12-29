@@ -11,3 +11,5 @@ export interface MenuHooks {
 }
 export interface MenuControl { place: (k: number) => void; quiet: (on: boolean) => void; close: () => void; stop: () => void }
 export function wireMenu(root: HTMLElement, hooks?: MenuHooks): MenuControl;
+/** Подвал: раскрытие разделов и ссылки. Возвращает отключение. */
+export function wireFoot(root: HTMLElement, hooks?: Pick<MenuHooks, "onGo" | "onLang">): () => void;

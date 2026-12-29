@@ -42,7 +42,8 @@
 
   // меню одно на весь сайт (../menu/). Строка страницы парит всегда; над сценой во весь экран она уходит, пока читают вниз
   let here = "", stage = false, was = scrollY, run = 0, away = false; const all = $$("main > section");
-  const menu = wireMenu(document.body, { onLang: (e) => { const a = e.target.closest("a"); try { localStorage.setItem("mds-lang", a.hreflang); } catch (x) { /* память закрыта */ } if (here && scrollY > innerHeight / 2) a.hash = here; } });   // язык: та же страница и то же место
+  const tongue = (e) => { const a = e.target.closest("a"); try { localStorage.setItem("mds-lang", a.hreflang); } catch (x) { /* память закрыта */ } if (here && scrollY > innerHeight / 2) a.hash = here; }, menu = wireMenu(document.body, { onLang: tongue });   // язык: та же страница и то же место
+  wireFoot(document.body, { onLang: tongue });
   const marks = $$(".ln-places a").map((a) => document.getElementById(a.hash.slice(1)));
   addEventListener("scroll", () => { const y = Math.max(0, scrollY), d = y - was; was = y; run = (run > 0) === (d > 0) ? run + d : d; const want = stage && (away ? run > -14 : run > 46); if (want !== away) { away = want; menu.quiet(away); } }, { passive: true });
   const line = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; here = e.target.id; stage = !!$(".stage", e.target); const i = all.indexOf(e.target); let k = -1; marks.forEach((m, j) => { if (all.indexOf(m) <= i) k = j; }); menu.place(k); }), { rootMargin: "-45% 0px -55% 0px" });

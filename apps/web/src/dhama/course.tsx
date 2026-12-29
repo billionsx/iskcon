@@ -10,8 +10,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type RefObject } from "react";
 import { english, homePath, openPage, pageNow, t, type Page } from "./lang";
 import { DHAMA_PARTS } from "./pages";
-import { globalBar, localBar, type Link } from "./menu/menu";
-import { wireMenu, type MenuControl } from "./menu/menu.client";
+import { footBar, globalBar, localBar, type Link, type Menu } from "./menu/menu";
+import { wireFoot, wireMenu, type MenuControl } from "./menu/menu.client";
 import { calm } from "./stage";
 
 /** Части по порядку: место на главной и короткое имя для строки на Маке. Полные имена — заголовки самих страниц. */
@@ -59,17 +59,22 @@ function chart(el: HTMLElement): { parts: Part[]; tail: Stop[] } {
 }
 
 type Names = readonly (readonly [id: string, label: string])[];
+/** Что меню и подвал знают о странице. own — места страницы о Шриле Прабхупаде и ИСККОН. */
+function menuOf(en: boolean, here: string, exit = false, own = ""): Menu {
+  const l = en ? 0 : 1, m: Menu = { l, here, other: (en ? "/ru" : "") + (here ? "/" + here : "") || "/", back: exit }; if (here !== "movement") return m;
+  const places: Link[] = own ? own.split("\u0002").map((x) => x.split("\u0001")).map(([id, label]) => ({ label: t(label), href: homePath("movement") + "#" + id, to: "movement", hash: id })) : [];
+  return { ...m, name: ["Śrīla Prabhupāda", "Шрила Прабхупада"][l], title: ["Śrīla Prabhupāda and ISKCON", "Шрила Прабхупада и ИСККОН"][l], places, more: [] };
+}
+/** Подвал страницы (menu/menu.ts → footBar). Ссылки и раскрытие связывает Course. */
+export function Foot({ page }: { page: string }) { const en = english(), here = pageNow(), html = useMemo(() => (page === "wait" ? "" : footBar(menuOf(en, here))), [en, here, page]); return <div dangerouslySetInnerHTML={{ __html: html }} />; }
+
 /** Меню страницы: part — номер открытой части (0 — главная), parts — места страницы о Шриле Прабхупаде и ИСККОН. */
 export function Course({ root, page, onBack, onLang, part: open1 = 0, parts: own }: { root: RefObject<HTMLDivElement>; page: string; onBack?: () => void; onLang: () => void; part?: number; parts?: Names }) {
   const NAMES: Names = own ?? PARTS, here1 = pageNow(), names = useRef<Names>(NAMES); names.current = NAMES;
   const menu = useRef<HTMLDivElement>(null), ctl = useRef<MenuControl | null>(null), acts = useRef<{ onBack?: () => void; onLang: () => void }>({ onBack, onLang }); acts.current = { onBack, onLang };
   const veil = useRef<HTMLDivElement>(null), flying = useRef<number>(0), seek = useRef<(hash: string) => HTMLElement | null>(() => null);
   const en = english(), exit = !!onBack, own1 = own ? own.map((x) => x.join("\u0001")).join("\u0002") : "";
-  const html = useMemo(() => {
-    const l = en ? 0 : 1, m = { l, here: here1, other: (en ? "/ru" : "") + (here1 ? "/" + here1 : "") || "/", back: exit } as const;
-    const places: Link[] | undefined = own1 ? own1.split("\u0002").map((x) => x.split("\u0001")).map(([id, label]) => ({ label: t(label), href: homePath("movement") + "#" + id, to: "movement", hash: id })) : undefined;
-    return globalBar(m) + localBar(here1 === "movement" ? { ...m, name: ["Śrīla Prabhupāda", "Шрила Прабхупада"][l], title: ["Śrīla Prabhupāda and ISKCON", "Шрила Прабхупада и ИСККОН"][l], places: places ?? [], more: [] } : m);
-  }, [en, here1, exit, own1]);
+  const html = useMemo(() => { const m = menuOf(en, here1, exit, own1); return globalBar(m) + localBar(m); }, [en, here1, exit, own1]);
 
   /** Встать точно в начало места. Сцена к этому мигу уже нарисована: экран на полсекунды темнеет и открывается сразу на ней. */
   const fly = useCallback((to: HTMLElement | null, f = 0, now = false) => {
@@ -94,7 +99,8 @@ export function Course({ root, page, onBack, onLang, part: open1 = 0, parts: own
     const box = menu.current; if (!box) return; box.innerHTML = html;
     const go = (to: string, hash: string) => { if (to !== pageNow()) { openPage(to, hash, placeOf(root.current)); return true; } const p = hash ? seek.current("#" + hash) : null; if (hash && !p) return true; fly(p); return true; };
     const c = (ctl.current = wireMenu(box, { scroller: root.current, onGo: go, onTop: () => fly(null), onLang: () => { acts.current.onLang(); return true; }, onBack: () => acts.current.onBack?.() }));
-    return () => { c.stop(); if (ctl.current === c) ctl.current = null; };
+    const foot = root.current ? wireFoot(root.current, { onGo: go, onLang: () => { acts.current.onLang(); return true; } }) : undefined;
+    return () => { c.stop(); foot?.(); if (ctl.current === c) ctl.current = null; };
   }, [html, fly, root]);
 
   // клавиши листают страницу сразу, без щелчка по ней: пробел, стрелки, Page Down, End

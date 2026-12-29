@@ -94,7 +94,7 @@
 .ln-strip { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 20px; border-radius: 18px; background: var(--m-strip); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 0 0 1px var(--m-line); transition: background-color 0.3s ease, box-shadow 0.3s ease; }
 .ln .ln-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--f); font-size: var(--t-strip); line-height: var(--l-strip); letter-spacing: var(--k-strip); font-weight: 600; transition: color 0.3s ease; }
 .ln :is(.ln-open, .ln-go) { flex: none; display: inline-flex; align-items: center; justify-content: center; position: relative; height: 28px; padding: 0 10px; border-radius: 14px; font-size: var(--t-link); line-height: var(--l-link); letter-spacing: var(--k-link); font-weight: 400; white-space: nowrap; transition: background-color 0.1s linear, color 0.3s ease; } .ln :is(.ln-open, .ln-go)::after { content: ""; position: absolute; inset: -10px -5px; }
-.ln .ln-open { background: var(--m-strip); box-shadow: 0 0 0 1px var(--m-ring); } .ln .ln-open:hover { background: var(--m-over); }
+.ln .ln-open { color: var(--m-ink); background: var(--m-strip); box-shadow: 0 0 0 1px var(--m-ring); } .ln .ln-open:hover { background: var(--m-over); }
 .ln .ln-go { background: rgb(0, 113, 227); color: rgb(255, 255, 255); } .ln .ln-go:hover { background: rgb(0, 118, 223); } .ln .ln-go:active { background: rgb(0, 110, 219); }
 /* узкий iPhone: имя страницы стоит целиком, без многоточия */
 @media (max-width: 734px) { .ln-strip { padding: 0 12px; } }
@@ -128,3 +128,25 @@
 @media (min-width: 1069px) { .ln-family ul { justify-content: space-between; gap: 24px; } }
 
 @media (prefers-reduced-motion: reduce) { :is(.gn, .ln), :is(.gn, .ln) *, .ln-veil { transition-duration: 0s !important; transition-delay: 0s !important; } }
+
+/* ── подвал: мерки сняты с apple.com 29.12.2026 на 1440, 820 и 390 точках. Содержимое 980, поле 22 (до 833 точек — 16), всё письмо 12/16 ── */
+.gf { --k88: rgba(0, 0, 0, 0.88); --k72: rgba(0, 0, 0, 0.72); --k56: rgba(0, 0, 0, 0.56); --k16: rgba(0, 0, 0, 0.16); position: relative; z-index: 1; background: rgb(245, 245, 247); color: var(--k56); color-scheme: light; font-family: var(--font-text, var(--text)); text-align: left; -webkit-tap-highlight-color: transparent; }
+.gf, .gf :is(p, li, h3, a, span, button) { font-size: var(--t-link); line-height: var(--l-link); letter-spacing: var(--k-link); font-weight: 400; } .gf :is(p, ul, h3) { margin: 0; padding: 0; } .gf ul { list-style: none; } .gf :is(p, li, h3, a) { max-width: none; text-wrap: wrap; -webkit-hyphens: manual; hyphens: manual; }
+.gf-in { box-sizing: border-box; max-width: 1024px; margin: 0 auto; padding: 0 22px env(safe-area-inset-bottom, 0px); }
+.gf a { color: var(--k72); text-decoration: none; } @media (hover: hover) { .gf a:hover { text-decoration: underline; } } .gf :is(a, button):focus-visible { outline: 2px solid rgb(0, 113, 227); outline-offset: 1px; border-radius: 2px; }
+.gf .gf-notes { padding: 17px 0 11px; border-bottom: 1px solid var(--k16); color: var(--k56); } .gf .gf-notes :is(p, li) { padding-bottom: 9.6px; color: inherit; } .gf .gf-notes h2 { margin: 0; padding-bottom: 9.6px; font-size: var(--t-link); line-height: var(--l-link); letter-spacing: var(--k-link); font-weight: 600; color: var(--k88); }
+.gf-path { display: flex; align-items: center; height: 24px; padding: 17px 0; color: var(--k72); } .gf-home { flex: none; display: grid; place-items: center; width: 24px; height: 25px; } .gf-home i { display: block; width: 23px; height: 14px; background: var(--k72); -webkit-mask: url(/iskcon.svg) center / contain no-repeat; mask: url(/iskcon.svg) center / contain no-repeat; } @media (hover: hover) { .gf-home:hover i { background: var(--k88); } }
+.gf-path svg { flex: none; margin: 0 12px 0 6px; color: rgba(0, 0, 0, 0.48); } .gf .gf-path span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gf-map { display: flex; } .gf-map > div { flex: 0 0 20%; } .gf-map section + section { padding-top: 24px; } .gf h3 { color: var(--k88); } .gf h3 span { display: block; margin: 0 20px 9.6px 0; font-weight: 600; } .gf h3 button { display: none; }
+.gf-map ul { margin-right: 20px; } .gf-map li { padding-bottom: 9.6px; } .gf-map li a { position: relative; display: inline-block; } .gf-map li a::after { content: ""; position: absolute; inset: -4px -20px -4px 0; }
+.gf .gf-society { margin-top: 37px; padding-bottom: 19px; border-bottom: 1px solid var(--k16); } .gf-end { display: flex; justify-content: space-between; padding: 21px 0 19px; }
+.gf .gf-lang { flex: none; white-space: nowrap; } .gf .gf-lang > * { display: inline; color: var(--k72); } .gf .gf-lang > * + * { margin-left: 7px; padding-left: 8px; border-left: 1px solid var(--k56); }
+@media (max-width: 833.98px) {
+  .gf-in { padding: 0 16px env(safe-area-inset-bottom, 0px); } .gf-path { height: 24px; padding: 17px 0; border-bottom: 1px solid var(--k16); }
+  .gf-map { flex-direction: column; } .gf-map > div { display: contents; } .gf-map section, .gf-map section + section { order: var(--n); position: relative; padding: 0; border-bottom: 1px solid var(--k16); overflow: hidden; }
+  .gf h3 span { display: none; } .gf h3 button { position: relative; z-index: 2; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; width: 100%; height: 36px; margin: 0; padding: 10px 0; border: none; border-radius: 0; background: rgb(245, 245, 247); color: var(--k88); font-family: inherit; text-align: left; cursor: pointer; -webkit-user-select: none; user-select: none; }
+  .gf h3 svg { flex: none; transition: transform 0.3s; } .gf section.on h3 svg { transform: scaleY(-1); }
+  .gf-map ul { position: absolute; left: 0; right: 0; margin: 0; padding: 5px 0 16px; visibility: hidden; transform: translateY(-100px); } .gf-map section.on ul { position: static; visibility: visible; transform: none; transition: transform 0.3s; } .gf-map li { padding: 0; } .gf-map li a { display: block; padding: 6px 10px; } .gf-map li a::after { content: none; }
+  .gf .gf-society { margin: 0; padding: 17px 0 8px; border: none; } .gf-end { flex-direction: column-reverse; padding: 6px 0 17px; } .gf-end > p:first-child { padding-top: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .gf h3 svg, .gf-map section.on ul { transition: none; } }

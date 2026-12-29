@@ -8,14 +8,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     container: { image: "mcr.microsoft.com/playwright:v1.57.0-noble", options: "--ipc=host" }
+    strategy: { fail-fast: false, matrix: { size: "${{ fromJSON(inputs.sizes) }}" } }
     steps:
       - uses: actions/checkout@v4
-      - env: { ENGINE: "${{ inputs.engine }}", UI: "${{ inputs.ui }}", PATHS: "${{ inputs.paths }}", SIZES: "${{ inputs.sizes }}" }
+      - if: contains(inputs.ui, 'words')
+        uses: actions/checkout@v4
+        with: { ref: main, path: base }
+      - env: { BASE: "${{ github.workspace }}/base", ENGINE: "${{ inputs.engine }}", UI: "${{ inputs.ui }}", PATHS: "${{ inputs.paths }}", SIZES: "${{ matrix.size }}" }
         run: bash "$GITHUB_WORKSPACE/tools/dhama/look_fonts.sh"; mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && (npm i playwright@1.57.0 esbuild@0.25.0 react@19 react-dom@19 2>&1 | tail -2) && cp "$GITHUB_WORKSPACE/tools/dhama/page_shots.mjs" "$GITHUB_WORKSPACE/tools/dhama/ui_shots.mjs" . && timeout 1300 node ui_shots.mjs "$GITHUB_WORKSPACE" "$SIZES" "$UI" "$PATHS"
-      - name: Снимки — в пробную ветку ui-look
+      - name: Снимки — в пробную ветку ui-look-N
         if: always()
         env: { TOKEN: "${{ github.token }}" }
-        run: cd /tmp/pw/shots && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Снимки интерфейса [skip pdf]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" HEAD:refs/heads/ui-look
+        run: cd /tmp/pw/shots && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Снимки интерфейса [skip pdf]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" HEAD:refs/heads/ui-look-${{ strategy.job-index }}
   look:
     if: inputs.ui == ''
     runs-on: ubuntu-latest

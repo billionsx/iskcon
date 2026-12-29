@@ -104,8 +104,6 @@
 .mds-hero h1.mds-hero-logo { margin: 0; line-height: 0; text-shadow: none; }
 .mds-hero-logo img { width: clamp(132px, min(32vw, 17.5svh), 184px); height: auto; }
 .mds-hero-logo + .mds-hero-slogan { margin-top: 26px; }
-.mds-sign { padding: 0 var(--mds-gutter) calc(var(--mds-gap) + env(safe-area-inset-bottom, 0px)); text-align: center; }
-.mds-sign img { display: block; width: clamp(270px, 28vw, 380px); height: auto; margin: 0 auto; }
 
 .mds-outro { text-align: center; padding-bottom: calc(var(--mds-gap) + env(safe-area-inset-bottom, 0px)); }
 .mds-outro .mds-headline { max-width: 15em; margin: 16px auto 0; }

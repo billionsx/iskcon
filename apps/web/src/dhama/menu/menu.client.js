@@ -44,7 +44,7 @@ export function wireMenu(root, hooks) {
   on(opener, "click", () => spread(true)); on($(".ln-close"), "click", () => spread(false, true)); on($(".ln-veil"), "click", () => spread(false));
   on(family, "scroll", edge, { passive: true }); ways.forEach((w) => on(w, "click", () => family.scrollBy({ left: Number(w.dataset.side) * family.clientWidth * .7, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })));
   /* над светлым разделом строка светлеет, над тёмным темнеет: раздел под ней находит наблюдатель пересечений */
-  const under = new Set(), light = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) under.add(e.target); else under.delete(e.target); }); ln.classList.toggle("lit", under.size > 0); }, { root: scroller, rootMargin: "-36px 0px -100% 0px" });
+  const under = new Set(), light = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) under.add(e.target); else under.delete(e.target); }); ln.classList.toggle("lit", under.size > 0); }, { root: scroller, rootMargin: "-4% 0px -95% 0px" });
   const seen = new WeakSet(), scan = () => (scroller || document).querySelectorAll("[data-light]").forEach((x) => { if (!seen.has(x)) { seen.add(x); light.observe(x); } }); scan();
   const fresh = new MutationObserver(scan); fresh.observe(scroller || document.body, { childList: true, subtree: true }); off.push(() => { light.disconnect(); fresh.disconnect(); });
   const roll = () => { const y = topOf(), want = y > innerHeight * .5; if (y > 60 && cur >= 0 && !full) panel(-1); if (want !== shown) { shown = want; set(); } };
@@ -65,4 +65,14 @@ export function wireMenu(root, hooks) {
     close() { shut(); spread(false); },
     stop() { clearTimeout(late); hold(false); off.forEach((f) => f()); },
   };
+}
+
+/** Подвал: раздел раскрывается на месте (до 833 точек), ссылка внутри презентации открывается без перезагрузки. */
+export function wireFoot(root, hooks) {
+  const h = hooks || {}, click = (e) => {
+    const b = e.target.closest(".gf h3 button"); if (b) { const s = b.closest("section"), open = s.classList.toggle("on"); b.setAttribute("aria-expanded", String(open)); return; }
+    const x = e.target.closest(".gf a"); if (!x || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    if (x.matches(".gf-tongue")) { if (h.onLang && h.onLang(e)) e.preventDefault(); } else if (x.dataset.to !== undefined && h.onGo && h.onGo(x.dataset.to, x.dataset.hash)) e.preventDefault();
+  };
+  root.addEventListener("click", click); return () => root.removeEventListener("click", click);
 }

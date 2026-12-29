@@ -106,3 +106,26 @@ export function localBar(m: Menu): string {
     + `<div class="ln-family"><ul>${DHAMA_PARTS.map((x, j) => `<li><a href="${at(l, x.slug)}" data-to="${x.slug}" data-hash=""${j === k ? ` aria-current="page"` : ""}><img src="/signs/${x.id}.svg" width="120" height="88" alt="" decoding="async" draggable="false"><span>${glue(LABELS[j][l])}</span>${j === k ? `<small>${u("here")}</small>` : ""}</a></li>`).join("")}</ul><button type="button" class="ln-way" data-side="-1" aria-label="${u("left")}">${LEFT}</button><button type="button" class="ln-way" data-side="1" aria-label="${u("right")}">${RIGHT}</button></div>`
     + `<div class="ln-head"><h2>${glue(title)}</h2>${go}</div>${places.length ? `<h3>${u("over")}</h3><ul class="ln-places" style="--rows:${Math.ceil(places.length / 2)}">${places.map((x) => `<li>${a(x)}</li>`).join("")}</ul>` : ""}${more.length ? `<ul class="ln-more">${more.map((x) => `<li>${a(x)}</li>`).join("")}</ul>` : ""}</div></div></div><div class="ln-veil" aria-hidden="true"></div>`;
 }
+
+/* ── подвал ── */
+const SOCIAL: readonly (readonly [string, readonly (readonly [string, string])[]])[] = [["Instagram", ["mahabhava", "gaurangers", "billions.x"].map((x) => [`@${x}`, `https://www.instagram.com/${x}`] as const)], ["Telegram", [["@anudasa", "https://t.me/anudasa"]]]];
+/** Слова знака ISKCON целиком: Общество и его Ачарья-основатель. */
+const SOCIETY: Pair = ["The International Society for Krishna Consciousness. Founder-Ācārya His Divine Grace A.C.\u00a0Bhaktivedanta Swami Shrila\u00a0Prabhupada", "Международное общество сознания Кришны. Ачарья-основатель Его Божественная Милость Абхай Чаранаравинда Бхактиведанта Свами Шрила\u00a0Прабхупада"];
+const TURN = `<svg width="11" height="6" viewBox="0 0 11 6" aria-hidden="true">${line("M0.8 0.7L5.5 5.2L10.2 0.7", 1.2)}</svg>`, STEP = `<svg width="6" height="11" viewBox="0 0 6 11" aria-hidden="true">${line("M0.7 0.8L5.3 5.5L0.7 10.2", 1)}</svg>`;
+/**
+ * Подвал: один на все страницы, как у Apple. Слово владельца 29.12.2026: «Явно, что этот подвал не по стандарту apple.com».
+ * Сверху сноски страницы (notes — готовая разметка: источники, издание), путь к странице, пять столбцов ссылок, строка об Обществе, внизу имя и язык.
+ * На iPhone и iPad столбцы становятся списком разделов, раздел раскрывается на месте.
+ */
+export function footBar(m: Menu, notes = ""): string {
+  const { l } = m, u = (k: keyof typeof UI) => UI[k][l], k = DHAMA_PARTS.findIndex((x) => x.slug === m.here), name = m.title ?? DHAMA_PARTS[k]?.title[l] ?? m.name ?? DHAMA_NAME;
+  const out = ([label, href]: readonly [string, string]) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+  const block = (n: number, head: string, list: string[]) => `<section style="--n:${n}"><h3><button type="button" aria-expanded="false" aria-controls="gf-${n}">${head}${TURN}</button><span>${head}</span></h3><ul id="gf-${n}">${list.map((x) => `<li>${x}</li>`).join("")}</ul></section>`;
+  const part = (j: number) => block(j + 1, glue(LABELS[j][l]), [place(l, DHAMA_PARTS[j].slug, DHAMA_PARTS[j].title[l]), ...chapters(l, j)].map((x) => a(x)));
+  const pages = block(8, u("more"), Object.values(PAGES).map((p) => a({ label: p.label[l], href: at(l, p.slug), ...(p.spa ? { to: p.slug, hash: "" } : {}) }))), news = block(9, u("feed"), feed(l).slice(0, 1).map((x) => a(x))), [insta, tele] = SOCIAL.map(([head, list], j) => block(10 + j, head, list.map(out)));
+  const tongue = (i: 0 | 1, word: string, code: string) => (i === l ? `<span lang="${code}">${word}</span>` : `<a class="gf-tongue" href="${esc(m.other)}" hreflang="${code}" lang="${code}">${word}</a>`);
+  return `<footer class="gf" data-light><div class="gf-in">${notes ? `<div class="gf-notes">${notes}</div>` : ""}`
+    + `<nav class="gf-path" aria-label="${esc(name)}"><a class="gf-home" href="${at(l, "")}" data-to="" data-hash="" aria-label="ISKCON ${DHAMA_NAME}: ${u("home")}"><i></i></a>${STEP}<span aria-current="page">${glue(name)}</span></nav>`
+    + `<nav class="gf-map" aria-label="${u("parts")}">${[part(0) + part(1), part(2) + news, part(3) + tele, part(4) + insta, part(5) + part(6) + pages].map((x) => `<div>${x}</div>`).join("")}</nav>`
+    + `<p class="gf-society">${esc(SOCIETY[l])}</p><div class="gf-end"><p>ISKCON ${DHAMA_NAME}</p><p class="gf-lang">${tongue(0, "English", "en")}${tongue(1, "Русский", "ru")}</p></div></div></footer>`;
+}

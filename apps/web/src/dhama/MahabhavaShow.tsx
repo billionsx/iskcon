@@ -22,7 +22,7 @@ import { FilmViewer, type Frame } from "./FilmViewer";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 import { meter } from "./meter"; import { Wave, type Turn } from "./turn"; import { Ocean, type Tide } from "./ocean"; import { Canvas, GlobeCanvas, Loop, Pin, River, calm, entry, progress, step as at } from "./stage";
 import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName, useColumns } from "./galleries";
-import { Course, Lineup } from "./course";
+import { Course, Foot, Lineup } from "./course";
 import { CHAPTERS } from "./menu/menu";
 import { DHAMA_PARTS } from "./pages";
 import { Numbers } from "./numbers";
@@ -784,20 +784,15 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
       {!sub && <Lineup />}
       <main className="mds-main" key={lang}>
         {lang === "wait" ? null : out}
-        {sub ? <Closing name={name} n={part || undefined} /> : <section className="mds-scene" aria-label="Instagram"><div className="mds-col" style={{ maxWidth: "var(--column)" }}>
-          {!scenes.some((s) => s.t === "instagram") && <div className="mds-eyebrow mds-reveal">Instagram</div>}
-          <ul className="mds-links">{["mahabhava", "gaurangers", "billions.x"].map((x, k) => (
-            <li key={x} className="mds-reveal" style={vars({ "--d": `${k * 90}ms` })}><a href={INSTAGRAM + x} target="_blank" rel="noopener noreferrer"><span>@{x}</span><Chevron dir="right" /></a></li>
-          ))}</ul>
-        </div></section>}
+        {part ? <Closing n={part} /> : null}
         {APP_BLOCK && cover && (
           <section className="mds-scene mds-outro">
             <h2 className="mds-headline mds-reveal">Даршаны, книги, катха, киртаны и личности — в одном приложении.</h2>
             <button type="button" className="mds-cta mds-reveal" onClick={onBack}>Открыть приложение</button>
           </section>
         )}
-        <footer className="mds-sign mds-reveal"><img src="/mahabhava-dhama-logo-gold.svg" width={1781} height={1640} loading="lazy" alt="ISKCON Mahābhāva Dhāma. The International Society for Krishna Consciousness. Founder-Ācārya His Divine Grace A.C. Bhaktivedanta Swami Shrila Prabhupada" /></footer>
       </main>
+      <Foot page={lang} />
     </div>
   );
 }

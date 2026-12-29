@@ -10,7 +10,7 @@ import { BLOCKS, set, widthsOf, type Cite, type Ctx, type Episode, type Media, t
 import { HEADS, type Head, type Lang, type Words } from "./heads";
 import { LANGS, LANG_CODES, mediaBase, pathOf, plain } from "./address";
 import { ORIGIN, ROOTS, ROUTES } from "../../routes";
-import { globalBar, localBar, type Menu } from "../menu/menu";
+import { footBar, globalBar, localBar, type Menu } from "../menu/menu";
 
 const ALL = Object.keys(LANGS) as Lang[];
 const read = <T,>(f: string): T => JSON.parse(readFileSync(f, "utf8")) as T;
@@ -74,6 +74,7 @@ function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js
   const extra = (s: Scene) => (s.water ? ` data-water="${esc(JSON.stringify(Object.fromEntries(["wide", "tall"].map((k) => { const m = p.media[`${s.water}-${k}`]; return [k, { ...m.cam, map: `${c.base}/${s.water}-${k}.webp` }]; }))))}"` : "");
   /* меню одно на весь сайт: ../menu/ */
   const menu: Menu = { l: lang === "ru" ? 1 : 0, here: h.slug, other: pathOf(h, other[0]), name: h.short[lang], title: h.name[lang], places: chapters.map((s) => ({ label: s.chapter![lang], href: `#${s.id}` })) };
+  const notes = `<h2>${t("sources")}</h2><ul>${cites.map((k) => `<li>${line(p.sources[k].ref)}</li>`).join("")}</ul>${books.map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.notes).map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.media).some((m) => m.drawn) ? `<p>${t("drawn")}</p>` : ""}`;
   return `<!doctype html>
 <html lang="${LANGS[lang].tag}">
 <head>
@@ -90,8 +91,8 @@ ${globalBar(menu)}${localBar(menu)}
 <main id="top">
 ${p.story.map((s) => `<section id="${s.id}" class="b-${s.block}"${extra(s)}>${BLOCKS[s.block](c, s)}</section>`).join("\n")}
 </main>
-<footer class="end"><div class="end-go"><a class="pill" href="${home}">${t("toHome")}</a><button type="button" class="pill quiet share" data-done="${esc(u("copied"))}">${t("share")}</button></div>
-<details><summary>${t("sources")}${CHEVRON}</summary><ul>${cites.map((k) => `<li>${line(p.sources[k].ref)}</li>`).join("")}</ul>${books.map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.notes).map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.media).some((m) => m.drawn) ? `<p>${t("drawn")}</p>` : ""}</details></footer>
+<div class="end"><div class="end-go"><a class="pill" href="${home}">${t("toHome")}</a><button type="button" class="pill quiet share" data-done="${esc(u("copied"))}">${t("share")}</button></div></div>
+${footBar(menu, notes)}
 <dialog><video controls playsinline></video><button type="button" aria-label="${esc(u("close"))}"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></dialog>
 <script src="${js}" defer></script>
 </body>
@@ -99,8 +100,6 @@ ${p.story.map((s) => `<section id="${s.id}" class="b-${s.block}"${extra(s)}>${BL
 `;
 }
 
-/** Стрелка раскрытия, как в подвале apple.com. */
-const CHEVRON = `<svg viewBox="0 0 15 9" aria-hidden="true"><path d="M1.5 1.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 export function build(root: string, out: string | null, repo?: string): string[] {
   const ps = load(root), ui = read<Record<string, Words>>(join(root, "ui.json")), bad = check(ps, repo);

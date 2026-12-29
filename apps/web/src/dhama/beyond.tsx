@@ -55,10 +55,9 @@ export const Enter = ({ slug, text }: { slug: string; text: string }) => <sectio
 /** Начало страницы: знак части, её имя и, если есть, строка о ней. */
 export const Opening = ({ title, say: text, n }: { title: string; say: string; n?: number }) => <section className={"mds-open" + (n ? " sign" : "") + (n === 3 ? " air" : "")}><div style={vars({ maxWidth: "var(--column)" })}>{!!n && <Face n={n} />}<h1>{typo(title).replace(/\u00a0/g, " ")}</h1>{text && <p>{typo(text)}</p>}</div></section>;
 /** Конец страницы: следующая часть и дорога на главную. */
-export function Closing({ name, n }: { name: string; n?: number }) {
-  const next = n ? DHAMA_PARTS[n] : undefined, arrow = way("M9.5 5.5L16 12l-6.5 6.5");
-  return <section className="mds-scene mds-closing"><div className="mds-col" style={{ maxWidth: "var(--column)" }}><ul className="mds-links">
-    {next && <li className="mds-reveal"><a {...go(next.slug)}><Face n={(n ?? 0) + 1} /><span><small>{t("Дальше")}</small>{t(next.title[1])}</span>{arrow}</a></li>}
-    <li className="mds-reveal"><a {...go("")}><span>{name}</span>{arrow}</a></li>
+export function Closing({ n }: { n: number }) {
+  const next = DHAMA_PARTS[n], arrow = way("M9.5 5.5L16 12l-6.5 6.5");
+  return next && <section className="mds-scene mds-closing"><div className="mds-col" style={{ maxWidth: "var(--column)" }}><ul className="mds-links">
+    <li className="mds-reveal"><a {...go(next.slug)}><Face n={n + 1} /><span><small>{t("Дальше")}</small>{t(next.title[1])}</span>{arrow}</a></li>
   </ul></div></section>;
 }
