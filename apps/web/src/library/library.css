@@ -22,6 +22,8 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 .lib-site .gn { position: fixed; z-index: 85; } .lib-site .gn-bar { box-shadow: 0 1px 0 var(--color-hairline); } .lib-site .gn.open { z-index: 2100; }
 .app-viewport.lib { height: calc(100dvh - var(--lib-bar)); margin-top: var(--lib-bar); }
 .lib .app-shell { height: 100%; }
+.mini-player { --color-menu-glass: var(--color-card); }     /* текст под плеером не просвечивает, даже если браузер не умеет размывать */
+:root:not([data-theme="light"]) .mini-player { --color-menu-glass: var(--color-bg-3); }
 @media (max-width: 734px) {
   :root:has(.rd-page) { --lib-bar: 0px; } :root:has(.rd-page) .lib-site { display: none; }
   .rd-tab { top: var(--lib-bar) !important; }
