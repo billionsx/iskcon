@@ -8,7 +8,6 @@ for l in open("ids.txt"):
     for q in r.split(","):
         a,b=q.split("-")
         for k in range(int(a),int(b)+1):
-            subprocess.run(["pdftotext","-f",str(k),"-l",str(k),f,str(o/f"v{v}_{k:03d}.txt")])
-            subprocess.run(["pdftoppm","-gray","-r","130","-jpeg","-f",str(k),"-l",str(k),"-singlefile",f,str(o/f"v{v}_{k:03d}")])
+            for c,x in(("a",0),("b",241)): subprocess.run(["pdftotext","-layout","-x",str(x),"-y","0","-W","241","-H","672","-f",str(k),"-l",str(k),f,str(o/f"v{v}_{k:03d}{c}.txt")])
     time.sleep(5)
 (o/"log.json").write_text(json.dumps(log))
