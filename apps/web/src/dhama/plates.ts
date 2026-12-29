@@ -133,7 +133,7 @@ void main() {
   float w2 = smoothstep(-.12, .12, (B.x - 1.86) * 2.6 - u.x), w3 = smoothstep(-.12, .12, (B.x - 2.86) * 2.6 - u.x), w4 = smoothstep(-.2, .2, (B.x - 3.84) * 2.2 - abs(u.x - .5) * 1.4 - vn(u * 9.) * .4);
   vec3 W = mix(vec3(1., .72, .42), vec3(1.), smoothstep(.3, 1., dim));   // пригашенное пламя теплее
   vec3 c = cell(0., v) * k0 + W * (cell(1., v) * on(1.) * live(1.) * mix(.62, 1., max(now(1.), end)) * dim + cell(2., v) * w2 * live(2. + floor(u.x * 4.)) * mix(.6, 1., max(now(2.), end)) * dim + cell(3., v) * w3 * live(7. + floor(u.x * 3.)) * mix(.62, 1.1, max(now(3.), end)) * dim + cell(4., v) * w4 * mix(.62, 1.05, max(now(4.), end)) * dim * (.86 + .28 * vn(vec2(u.x * 40., T * 2.))));
-  vec2 g = (u - F + vec2(0., .035)); float r = length(g * vec2(1., .92)), heat = her + end * .55, wave = vn(vec2(atan(g.y, g.x) * 2.2, r * 13. - T * 1.1));   // жар, неотделимый от огня
+  vec2 g = (u - F + vec2(0., .035)); float r = length(g * vec2(1., .92)), heat = her + end * .55, wave = vn(g / max(r, .001) * 1.8 + vec2(3., r * 13. - T * 1.1));   // жар, неотделимый от огня
   c += (vec3(1., .34, .26) * exp(-r * r * 46.) * .20 + vec3(1., .56, .26) * exp(-r * 15.) * .34 + vec3(1., .30, .32) * exp(-pow((r - .15 - .010 * sin(T * .9)) / .06, 2.)) * .06 * (.3 + 1.4 * wave)) * heat * live(0.);
   c += cell(0., v) * vec3(1.15, .62, .60) * her * .8;
   c += cell(5., v) * (now(5.) * .5 + smoothstep(-.2, .2, (B.x - 5.8) * 3. - abs(u.x - .5) * 2. - .1) * mix(.55, 1.15, max(now(6.), end))) * (.92 + .08 * sin(T * 1.3 + u.x * 9.));

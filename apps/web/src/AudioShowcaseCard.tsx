@@ -92,6 +92,7 @@ export function AudioShowcaseCard({
 
   const solo = () => { if (bare) document.querySelectorAll<HTMLMediaElement>("audio, video").forEach((m) => { if (m !== ref.current) m.pause(); }); };
 
+  const en = bare && document.documentElement.lang === "en", said = en ? { play: "Listen", pause: "Pause", seek: "Seek" } : { play: "Слушать", pause: "Пауза", seek: "Перемотка" };
   return (
     <div ref={box} style={bare ? undefined : { margin: "10px 0 0", padding: 10, borderRadius: 18, background: "var(--color-bg-2)", border: "0.5px solid var(--color-hairline)" }}>
       <audio ref={ref} src={src} preload="none"
@@ -119,7 +120,7 @@ export function AudioShowcaseCard({
 
       {/* строка управления: кнопка — скраббер — время. Пустых слотов нет. */}
       <div style={{ display: "flex", alignItems: "center", gap: bare ? 16 : 12, marginTop: bare ? 0 : 12 }}>
-        <button type="button" aria-label={bare ? `${playing ? "Пауза" : "Слушать"}: ${title}` : playing ? "Пауза" : "Слушать"} onClick={toggle}
+        <button type="button" aria-label={bare ? `${playing ? said.pause : said.play}: ${title}` : playing ? said.pause : said.play} onClick={toggle}
           style={{ width: bare ? 48 : 40, height: bare ? 48 : 40, flexShrink: 0, borderRadius: "50%", border: "none", padding: 0, cursor: "pointer", background: GOLD, color: "var(--color-on-gold)", display: "grid", placeItems: "center", boxShadow: "0 2px 10px color-mix(in srgb, var(--color-gold) 34%, transparent)", transition: "transform .16s cubic-bezier(.22,1,.36,1)", transform: playing ? "scale(0.94)" : "none", WebkitTapHighlightColor: "transparent" }}>
           {loading
             ? <span aria-hidden style={{ width: 17, height: 17, borderRadius: "50%", border: "2px solid color-mix(in srgb, var(--color-on-gold) 28%, transparent)", borderTopColor: "var(--color-on-gold)", animation: "iolspin .8s linear infinite" }} />
@@ -128,7 +129,7 @@ export function AudioShowcaseCard({
               : <svg width={bare ? 20 : 15} height={bare ? 20 : 15} viewBox="0 0 24 24" aria-hidden style={{ marginLeft: 2 }}><path d="M8 5v14l11-7z" fill="currentColor" /></svg>}
         </button>
 
-        <div role="slider" aria-label="Перемотка" aria-valuemin={0} aria-valuemax={Math.round(dur)} aria-valuenow={Math.round(cur)}
+        <div role="slider" aria-label={said.seek} aria-valuemin={0} aria-valuemax={Math.round(dur)} aria-valuenow={Math.round(cur)}
           onClick={(e) => seekTo(e.clientX, e.currentTarget)}
           onPointerDown={(e) => { try { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); } catch { /* без захвата */ } setGrab(true); seekTo(e.clientX, e.currentTarget); }}
           onPointerMove={(e) => { if (e.buttons) seekTo(e.clientX, e.currentTarget); }}
