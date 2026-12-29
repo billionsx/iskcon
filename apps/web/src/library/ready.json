@@ -7,6 +7,12 @@
    "verses": 0,
    "words": 13288
   },
+  "bg": {
+   "chapters": 18,
+   "rev": "5bf121a2da",
+   "verses": 657,
+   "words": 268666
+  },
   "bhakti": {
    "chapters": 8,
    "prose": 1,
@@ -40,6 +46,13 @@
    "rev": "9949398ea4",
    "verses": 0,
    "words": 90522
+  },
+  "kb": {
+   "chapters": 90,
+   "prose": 1,
+   "rev": "3038fbf2f0",
+   "verses": 0,
+   "words": 322554
   },
   "lob": {
    "chapters": 48,
