@@ -86,13 +86,13 @@
 @media (max-width: 734px) { .mds-lineup-way { display: none; } }   /* на iPhone край следующего знака сам показывает, что ряд листается */
 @media (min-width: 1069px) {
   .mds-lineup .mds-face { width: 98px; height: 72px; }
-  .mds-lineup { height: 0; background: none; } .mds-lineup-way { display: none; } .mds-lineup ul { position: absolute; left: 0; bottom: 34px; padding: 0 var(--gutter); overflow: visible; } .mds-hero:has(+ .mds-lineup) .mds-cue { display: none; }
-  .mds-hero .mds-hero-side .mds-hero-img { height: calc(100% - 150px); } .mds-hero .mds-hero-side ~ .mds-hero-copy { bottom: 150px; }
+  .mds-lineup { height: 0; background: none; } .mds-lineup-way { display: none; } .mds-lineup ul { position: absolute; left: 0; bottom: 34px; padding: 0 var(--gutter); overflow: visible; } .mds-hero .mds-cue { display: none; }
+  .mds-hero:has(+ .mds-lineup) .mds-hero-side .mds-hero-img { height: calc(100% - 150px); } .mds-hero:has(+ .mds-lineup) .mds-hero-side ~ .mds-hero-copy { bottom: 150px; }
 }
 /* iPhone: ряд стоит на первом экране, под словами. «Это херовое меню» (владелец, 28.12.2026): прежний занимал свой экран и держал под собой пустоту */
 @media (max-width: 734px) {
   .mds-lineup { height: 0; background: none; } .mds-lineup ul { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); gap: 28px; padding: 0 var(--gutter); } .mds-lineup li a { gap: 4px; } .mds-lineup .mds-face { width: 65px; height: 48px; }
-  .mds-hero:has(+ .mds-lineup) .mds-cue { display: none; } .mds .mds-hero:has(+ .mds-lineup) .mds-hero-copy { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 122px); }
+  .mds-hero .mds-cue { display: none; } .mds .mds-hero:has(+ .mds-lineup) .mds-hero-copy { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 122px); }
 }
 @media (max-width: 734px) and (max-height: 700px) { .mds .mds-hero:has(+ .mds-lineup) .mds-hero-logo img { width: 96px; } .mds .mds-hero:has(+ .mds-lineup) .mds-hero-slogan { margin-top: 10px; } }
 @media (prefers-reduced-motion: no-preference) { .mds-lineup li { animation: mds-hero-in 0.9s calc(0.4s + var(--i) * 0.06s) var(--mds-ease) both; } }
