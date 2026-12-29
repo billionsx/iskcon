@@ -1,0 +1,272 @@
+/* Блоки страницы Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады (bhaktisiddhanta.ts). Размеры букв и отступы: ../../standard.css.
+   Краски берутся у страницы, поэтому блоки живут и в нынешнем виде, и в светлой и тёмной теме. Движение ведёт прокрутка (view timeline);
+   где браузер её не умеет, всё стоит готовым и ничего не спрятано. */
+.ln { --m-strip: rgb(18, 18, 18); } .ln.lit { --m-strip: rgb(255, 255, 255); }
+.ln-strip { -webkit-backdrop-filter: none; backdrop-filter: none; }
+[class*="b-bs-"] { --plate: var(--s-2, var(--ground-2)); overflow: clip; }
+[class*="b-bs-"] figure { margin: 0; }
+[class*="b-bs-"] figure img { width: 100%; height: auto; }
+[class*="b-bs-"] figcaption, .bs-note { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); margin-top: 14px; text-wrap: balance; }
+
+/* ── имя, подпись, портрет ── */
+.bs-name { padding: 28px var(--side) 32px; }
+.bs-sign { margin-top: 28px !important; }
+.bs-sign i { display: block; width: min(64vw, 330px); background: var(--ink); -webkit-mask: var(--ink-of) 0 0 / 100% 100% no-repeat; mask: var(--ink-of) 0 0 / 100% 100% no-repeat; }
+.bs-face { padding: 0 var(--side); }
+.bs-face img { border-radius: var(--r); }
+@media (min-width: 735px) {
+  .b-bs-hero { display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: clamp(24px, 4vw, 72px); padding: 40px var(--side) var(--pad); }
+  .bs-name, .bs-face { padding: 0; }
+  .b-bs-hero .intro { margin-left: 0; }
+  .bs-sign { margin-top: 44px !important; }
+  .bs-face img { width: auto !important; max-height: calc(100svh - 170px); max-width: 100%; margin-left: auto; }
+}
+.b-bs-hero .intro { text-wrap: balance; }
+@media (min-width: 735px) and (max-width: 1068px) { .b-bs-hero h1 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
+
+/* ── колесница ── */
+.b-bs-cart .bs-hold { padding: var(--pad) var(--side); display: grid; gap: 32px; }
+.bs-ride { width: min(68vw, 420px); }
+.bs-ride img { border-radius: var(--r); }
+.bs-days { font-family: var(--display); font-weight: 600; font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); color: var(--gold); margin-top: 28px; }
+.b-bs-cart .bs-days + .lead { margin-top: 12px; }
+.b-bs-cart .bs-note { margin-top: 20px; }
+@media (min-width: 735px) { .b-bs-cart .bs-hold { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(36px, 6vw, 96px); } .bs-ride { width: 100%; } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .b-bs-cart { view-timeline: --cart; }
+  .bs-ride { animation: bs-ride linear both; animation-timeline: view(); animation-range: entry 0% cover 44%; }
+  @media (min-width: 735px) { .bs-stop { animation: bs-stay linear both; animation-timeline: view(); animation-range: cover 36% cover 48%; } }
+  @media (min-width: 1069px) {
+    .b-bs-cart { height: 180svh; }
+    .b-bs-cart .bs-hold { position: sticky; top: 0; min-height: 100svh; }
+    .bs-ride { animation-timeline: --cart; animation-range: entry 10% cover 40%; }
+    .bs-stop { animation-timeline: --cart; animation-range: cover 38% cover 48%; }
+  }
+} }
+/* колесница едет одна: слова появляются, когда она остановилась */
+@keyframes bs-ride { from { transform: translate3d(92vw, 0, 0); } }
+@keyframes bs-stay { from { opacity: 0; transform: translate3d(0, 24px, 0); } }
+
+/* ── годы учёбы ── */
+.bs-edge { display: grid; padding: var(--pad) 0; }
+.bs-years { display: contents; }
+.bs-years .head { order: 0; padding: 0 var(--side) 28px; }
+.bs-edge figure { order: 1; }
+.bs-edge figure img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 6%; }
+.bs-years dl { order: 2; padding: 12px var(--side) 0; }
+.bs-years dl > div { display: grid; grid-template-columns: 4.6em 1fr; gap: 0 12px; padding: 18px 0; border-bottom: .5px solid var(--line); }
+.bs-years dl > div:last-child { border-bottom: 0; }
+.bs-years dt { font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--gold); font-variant-numeric: tabular-nums; }
+.bs-years dd { margin: 0; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
+@media (min-width: 735px) {
+  .bs-edge { grid-template-columns: 1fr 44vw; align-items: stretch; padding: 0; }
+  .bs-years { display: block; align-self: center; padding: var(--pad) clamp(32px, 5vw, 88px) var(--pad) var(--side); }
+  .bs-years .head, .bs-years dl { padding: 0; } .bs-years dl { margin-top: 28px; }
+  .bs-edge figure img { aspect-ratio: auto; height: 100%; max-height: 104svh; min-height: 560px; }
+}
+
+/* ── его гуру ── */
+.bs-saint { padding: var(--pad) var(--side); display: grid; gap: 36px; }
+@media (min-width: 735px) { .bs-saint { justify-items: center; text-align: center; gap: 44px; } .bs-saint figure { width: min(100%, 620px, 78svh); } .bs-given { max-width: 760px; } .bs-saint .verse p { margin-inline: auto; } }
+.bs-given .verse, .bs-write .verse { margin-top: 28px; }
+.b-bs-guru .verse p { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
+
+/* ── обет ── */
+.b-bs-vow .bs-hold { padding: var(--pad) var(--side); }
+/* число здесь картина во всю ширину экрана, как время на странице Праудха Майи */
+.bs-sum { font: 600 13vw/1 var(--display); letter-spacing: var(--k-slogan); word-spacing: -.06em; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: center; }
+.bs-hut { display: grid; gap: 28px; margin-top: 36px; }
+.bs-hut figure { width: min(62vw, 420px); }
+.bs-hut img { border-radius: var(--r); }
+@media (min-width: 735px) { .bs-hut { grid-template-columns: 38% 1fr; align-items: center; gap: clamp(40px, 6vw, 96px); margin: 56px auto 0; max-width: 980px; } .bs-hut figure { width: 100%; } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .b-bs-vow { view-timeline: --vow; }
+  .bs-sum span { animation: bs-lit linear both; animation-timeline: --vow; animation-range: cover var(--a) cover var(--b); }
+} }
+@keyframes bs-lit { from { opacity: .16; } }
+
+/* ── посох ── */
+.bs-stand { padding: var(--pad) var(--side); }
+.bs-stand figure img { border-radius: var(--r); }
+.bs-first { margin-top: 32px; }
+.bs-stand ol { list-style: none; padding: 0; margin-top: 36px; display: grid; gap: 32px; }
+.bs-stand li b { display: block; font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--gold); }
+.bs-stand li p { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); margin-top: 6px; text-wrap: balance; }
+@media (min-width: 735px) {
+  .bs-stand { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .bs-stand figure { position: sticky; top: 72px; }
+  .bs-stand figure img { width: auto !important; max-width: 100%; max-height: calc(100svh - 110px); }
+  .bs-first { margin-top: 12svh; } .bs-stand ol { margin-top: 16svh; gap: 16svh; padding-bottom: 14svh; }
+}
+
+/* ── санкиртана ── */
+.b-bs-crowd .narrow { padding-bottom: 28px; }
+.bs-walk { padding-bottom: var(--pad); }
+.bs-walk figure { overflow: hidden; }
+.bs-pan { width: 165vw; margin-left: -32.5vw; }
+.bs-walk figcaption { padding: 0 var(--side); }
+@media (min-width: 735px) { .bs-walk { padding-inline: var(--side); } .bs-walk figure { max-width: 1000px; margin-inline: auto; } .bs-pan { width: 100%; margin: 0; overflow: hidden; border-radius: var(--r); } .bs-walk figcaption { text-align: center; padding: 0; } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .b-bs-crowd { view-timeline: --crowd; }
+  @media (max-width: 734px) { .bs-pan { margin-left: 0; animation: bs-walk linear both; animation-timeline: --crowd; animation-range: cover 28% cover 76%; } }
+  @media (min-width: 735px) { .bs-pan img { animation: bs-back linear both; animation-timeline: --crowd; animation-range: cover 12% cover 56%; transform-origin: 50% 62%; } }
+} }
+@keyframes bs-walk { to { transform: translate3d(-65vw, 0, 0); } }
+@keyframes bs-back { from { transform: scale(1.5); } }
+
+/* ── печать ── */
+.bs-shop { padding: var(--pad) var(--side) 0; display: grid; gap: 40px; }
+.bs-shop > div:first-child { order: 2; }
+.bs-slot { overflow: hidden; border-top: 3px solid var(--line); }
+.bs-slot picture { background: #fff; padding: 5%; outline: 1px solid var(--line); outline-offset: -1px; }
+.bs-slot img { width: 100%; height: auto; }
+.bs-papers { list-style: none; padding: 0; margin-top: 28px; }
+.bs-papers li { display: grid; grid-template-columns: 4.6em 1fr; padding: 12px 0; border-bottom: .5px solid var(--line); }
+.bs-papers i, .bs-papers b { font-family: var(--text); font-style: normal; font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-variant-numeric: tabular-nums; }
+.bs-papers i { color: var(--gold); font-weight: 600; }
+.bs-write { padding: 56px var(--side) var(--pad); display: grid; gap: 28px; }
+.bs-write .verse { margin-top: 0; }
+@media (min-width: 735px) {
+  .bs-shop { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(40px, 6vw, 96px); }
+  .bs-shop > div:first-child { order: 0; } .bs-out { max-width: 520px; justify-self: center; }
+  .bs-write { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: clamp(40px, 6vw, 96px); padding-top: var(--gap); max-width: calc(1080px + 2 * var(--side)); margin-inline: auto; }
+}
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .bs-out { view-timeline: --sheet; }
+  .bs-slot picture { animation: bs-out linear both; animation-timeline: --sheet; animation-range: entry 20% cover 52%; }
+} }
+@keyframes bs-out { from { transform: translate3d(0, -78%, 0); } }
+
+/* ── храм ── */
+.bs-raise { padding: var(--pad) 0; display: grid; gap: 32px; }
+.bs-raise > div { padding: 0 var(--side); }
+@media (min-width: 735px) { .bs-raise { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; gap: clamp(32px, 5vw, 80px); padding-right: var(--side); } .bs-raise > div { padding: 0 0 6svh; } .bs-raise figure img { height: min(100svh, 62vw) !important; object-fit: cover; object-position: 50% 45%; } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .bs-raise figure { view-timeline: --raise; }
+  .bs-raise picture { animation: bs-raise linear both; animation-timeline: --raise; animation-range: entry 0% entry 85%; }
+} }
+@keyframes bs-raise { from { clip-path: inset(46% 0 0 0); } to { clip-path: inset(0); } }
+
+/* ── шестьдесят четыре ── */
+.bs-count b { display: block; font: 600 min(62vw, 560px)/.86 var(--display); letter-spacing: var(--k-slogan); margin-left: -.05em; }
+.bs-count span { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); text-wrap: balance; margin-top: 24px; }
+.bs-all { margin-top: 32px; }
+.bs-all summary, .bs-rest > summary { list-style: none; cursor: pointer; width: max-content; max-width: 100%; }
+[class*="b-bs-"] summary::-webkit-details-marker { display: none; }
+[class*="b-bs-"] summary .pill { height: auto; min-height: 44px; padding-block: 9px; text-wrap: balance; background: var(--plate); }
+.bs-lands { margin-top: 40px; display: grid; gap: 40px; }
+.bs-lands section { break-inside: avoid; }
+.bs-lands h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); margin-bottom: 6px; }
+.bs-lands ul { list-style: none; padding: 0; }
+.bs-lands li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: .5px solid var(--line); font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+.bs-lands small { display: block; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); }
+.bs-lands i { font-style: normal; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+@media (min-width: 735px) { .bs-count { text-align: center; } .bs-all summary { margin-inline: auto; } .bs-lands { display: block; columns: 2; column-gap: 56px; } .bs-lands section { margin-bottom: 40px; } }
+@media (min-width: 1069px) { .bs-lands { columns: 3; } }
+
+/* ── автомобиль ── */
+.bs-ride-on { padding: var(--pad) 0; }
+.bs-ride-on figure { overflow: hidden; max-width: 1300px; margin-inline: auto !important; }
+.bs-side { padding: 28px var(--side) 0; }
+.bs-side .lead { margin-top: 10px; }
+@media (min-width: 735px) { .bs-ride-on { padding-inline: var(--side); } .bs-ride-on figure { border-radius: var(--r); aspect-ratio: 16 / 10; } .bs-window, .bs-window picture, .bs-window img { height: 100% !important; } .bs-window img { object-fit: cover; object-position: 50% 30%; } .bs-side { padding-inline: 0; max-width: 1300px; margin-inline: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: baseline; } .bs-side .lead { margin-top: 0; } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .bs-ride-on figure { view-timeline: --road; }
+  .bs-window { transform-origin: 14% 20%; animation: bs-near linear both; animation-timeline: --road; animation-range: cover 30% cover 74%; }
+} }
+@keyframes bs-near { to { transform: scale(1.5); } }
+
+/* ── Европа ── */
+.bs-sea { padding: var(--pad) 0; display: grid; gap: 36px; }
+.bs-west-a, .bs-west-d { padding: 0 var(--side); }
+.bs-west-b figcaption { padding: 0 var(--side); }
+.bs-west-c { width: 72vw; justify-self: end; padding-right: var(--side); }
+.bs-west-c img { border-radius: var(--r); }
+@media (min-width: 735px) {
+  .bs-sea { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; row-gap: 64px; padding-inline: var(--side); align-items: end; }
+  .bs-west-a { grid-column: 1 / 6; padding: 0; align-self: center; } .bs-west-b { grid-column: 6 / 13; } .bs-west-b img { border-radius: var(--r); } .bs-west-b figcaption { padding: 0; }
+  .bs-west-c { grid-column: 1 / 6; width: 100%; padding: 0; } .bs-west-d { grid-column: 7 / 13; align-self: center; padding: 0; }
+}
+.b-bs-west .verse p { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
+
+/* ── последние наставления ── */
+.b-bs-last .bs-hold { padding: var(--gap) var(--side); }
+.b-bs-last blockquote { margin: 0; }
+.b-bs-last blockquote > p { font-family: var(--display); font-weight: 600; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); }
+.b-bs-last blockquote > p span { display: block; text-wrap: balance; color: var(--ink-2); }
+.b-bs-last blockquote > p .hot { color: var(--ink); }
+@media (min-width: 735px) { .b-bs-last { text-align: center; } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .b-bs-last { view-timeline: --last; }
+  .b-bs-last blockquote > p span { animation: bs-from-left linear both; animation-timeline: --last; animation-range: entry 10% cover 44%; }
+  .b-bs-last blockquote > p span:nth-child(even) { animation-name: bs-from-right; }
+} }
+@keyframes bs-from-left { from { transform: translate3d(-46vw, 0, 0); opacity: .1; } }
+@keyframes bs-from-right { from { transform: translate3d(46vw, 0, 0); opacity: .1; } }
+
+/* ── ученики ── */
+.b-bs-roll > .narrow { padding-bottom: 20px; }
+.bs-book { padding: 0 var(--side) var(--pad); max-width: calc(980px + 2 * var(--side)); margin-inline: auto; }
+.bs-book ul { list-style: none; padding: 0; }
+.bs-book > section { padding-top: 28px; }
+.bs-book h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); color: var(--gold); font-variant-numeric: tabular-nums; }
+.bs-book li { border-bottom: .5px solid var(--line); }
+.bs-book li summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr 20px; gap: 16px; align-items: center; padding: 16px 0; }
+.bs-book li summary svg { width: 20px; color: var(--ink-2); transition: transform .3s var(--curve); }
+.bs-book li details[open] summary svg { transform: rotate(45deg); }
+.bs-book li b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); text-wrap: balance; }
+.bs-book li i { display: block; font-style: normal; font-family: var(--text); font-weight: 400; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); margin-top: 4px; text-wrap: pretty; }
+.bs-book li details > div { padding: 0 36px 20px 0; display: grid; gap: 14px; }
+.bs-book li details p { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
+.bs-book li small { display: block; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); }
+.bs-book li .bs-src { font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); }
+.bs-rest { margin-top: 44px; } .bs-rest > ul { margin-top: 20px; }
+@media (min-width: 735px) {
+  .bs-book > section { display: grid; grid-template-columns: 150px 1fr; padding-top: 0; } .bs-book > section h3 { padding-top: 14px; }
+  .bs-book > section + section { border-top: .5px solid var(--line); } .bs-book > section li:last-child { border-bottom: 0; }
+  .bs-book > section:last-of-type { border-bottom: .5px solid var(--line); }
+  .bs-rest > summary { margin-inline: auto; }
+}
+
+/* ── одно ── */
+.b-bs-one .verse p { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
+@media (min-width: 735px) { .b-bs-one { text-align: center; } .b-bs-one .verse p { margin-inline: auto; max-width: 30em; } }
+.b-bs-one { padding: var(--pad) var(--side); }
+
+/* ── ветви одного потока ── */
+.bs-river { position: relative; list-style: none; padding: 0 var(--side) 0 calc(var(--side) + 30px); margin: 12px 0 var(--pad); display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; view-timeline: --river; }
+.bs-river::before { content: ""; position: absolute; left: var(--side); top: 0; bottom: 0; width: 2px; background: linear-gradient(transparent, var(--gold) 3%, var(--gold) 90%, transparent); transform-origin: 50% 0; }
+.bs-river > li { position: relative; }
+.bs-river > li::before { content: ""; position: absolute; left: -29px; top: -14px; width: 22px; height: 26px; border: solid var(--gold); border-width: 0 0 2px 2px; border-bottom-left-radius: 22px; }
+.bs-river .date { margin-bottom: 6px; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
+.bs-river h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); text-wrap: balance; }
+.bs-river p:not(.date), .bs-river li li { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
+.bs-river small { display: block; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); }
+.bs-from { margin-top: 10px; }
+.bs-line { margin-top: 12px; } .bs-line ul { list-style: none; padding: 0; } .bs-line li { padding: 3px 0; }
+.bs-line i { display: inline-block; font-style: normal; color: var(--ink-2); margin-right: .5em; font-variant-numeric: tabular-nums; }
+.bs-line li { word-spacing: normal; }
+.bs-river .bs-now { margin-top: 12px; color: var(--ink-2); }
+@media (min-width: 735px) {
+  .bs-river { display: block; padding: 0 var(--side); max-width: calc(1080px + 2 * var(--side)); margin-inline: auto; }
+  .bs-river::before { left: 50%; margin-left: -1px; }
+  .bs-river > li { width: calc(50% - 56px); }
+  .bs-river > li:nth-child(even) { margin-left: calc(50% + 56px); }
+  .bs-river > li:nth-child(n+2) { margin-top: -48px; }
+  .bs-river > li::before { left: auto; right: -56px; width: 46px; border-width: 0 2px 2px 0; border-radius: 0 0 30px 0; top: -20px; height: 32px; }
+  .bs-river > li:nth-child(even)::before { right: auto; left: -56px; border-width: 0 0 2px 2px; border-radius: 0 0 0 30px; }
+}
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .bs-river::before { animation: bs-flow linear both; animation-timeline: --river; animation-range: entry 0% exit 0%; }
+  .bs-river > li { animation: bs-branch linear both; animation-timeline: view(); animation-range: entry 10% entry 90%; }
+} }
+@keyframes bs-flow { from { transform: scaleY(.02); } }
+@keyframes bs-branch { from { opacity: .1; } }
+
+/* ── уход ── */
+.bs-flame { margin-top: 48px; }
+.b-bs-stream .narrow .head + .rise { margin-top: 28px; }
+.b-bs-stream .narrow:first-child { padding-bottom: 32px; }
+/* имя в полосе целиком, в две строки: титул в конце не обрезается */
+@media (max-width: 734px) { .ln .ln-name { white-space: normal; text-wrap: balance; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); } }
+@media (min-width: 735px) and (max-width: 1068px) { .bs-first .head { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
