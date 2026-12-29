@@ -182,9 +182,8 @@
 .mds-gold { background: linear-gradient(100deg, var(--mds-gold-a) 0%, var(--mds-gold-b) 55%, var(--mds-gold-a) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* появление: снизу, из лёгкого расфокуса */
-.mds-reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s var(--mds-ease), transform 0.8s var(--mds-ease); transition-delay: var(--d, 0ms); }
-.mds-reveal.in { opacity: 1; transform: none; }
-.mds-reveal:has(img) { will-change: opacity, transform; }   /* слой снимка живёт, пока блок рядом: иначе в начале и в конце появления браузер рисовал фотографии заново, и прокрутка вставала */
+/* .mds-reveal: блок стоит на месте сразу. Раньше он проступал за полсекунды, начиная за треть экрана до края: глаз этого почти не заставал, а браузер в начале и в конце каждого появления
+   пересобирал слои всей страницы, и прокрутка на Маке вставала на 0,1–0,2 с. Класс .in по-прежнему запускает своё движение у плиток (.mds-num). */
 .mds-main img.mds-hold { visibility: hidden; }
 
 /* текст, который проявляется слово за словом вслед за прокруткой */
@@ -277,7 +276,6 @@
 @keyframes mds-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .mds-reveal { opacity: 1; transform: none; filter: none; transition: none; }
   .mds-words span { color: inherit; } .mds-path li { opacity: 1; }
   .mds-hero-img { transform: none; animation: none; } .mds-hero h1, .mds-hero-slogan, .mds-hero-lead, .mds-hero .mds-eyebrow { animation: none; } .mds-cue { animation: none; }
 }
@@ -606,7 +604,8 @@
 .mds-vision.is-garland .mds-canvas-full { height: 100%; }   /* слова стоят внутри гирлянды */
 .mds-vision figure { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 56px var(--mds-gutter) calc(env(safe-area-inset-bottom, 0px) + clamp(30px, 5svh, 64px)); text-align: center; background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgb(0, 0, 0) 46px); }
 .mds-vision .mds-steps { align-items: end; justify-items: center; }   /* слова стоят у нижнего поля, рисунок над ними растёт до самых слов */
-.mds-vision:not(.is-garland):has(.mds-step) figure { background: none; } .mds-vision:not(.is-garland):not(.mds-calm *) .mds-step:not(:has(> .mds-vision-pic))::before { content: ""; position: absolute; z-index: -1; left: -100vw; right: -100vw; top: -46px; bottom: -100px; background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgb(0, 0, 0) 46px); }
+.mds-vision:not(.is-garland):has(.mds-step) figure { background: none; } .mds-vision:not(.is-garland):not(.mds-calm *) .mds-step:not(:has(> .mds-vision-pic))::before { content: ""; position: absolute; z-index: -1; left: -50vw; right: -50vw; top: -46px; bottom: -100px; background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgb(0, 0, 0) 46px); }
+@media (max-width: 734px) { .mds .mds-vision:not(.is-garland):not(.mds-calm *) .mds-step:not(:has(> .mds-vision-pic))::before { left: calc(-1 * var(--mds-gutter)); right: calc(-1 * var(--mds-gutter)); } }   /* ровно до краёв экрана: слой каждого шага был втрое шире телефона */
 .mds-vision blockquote { max-width: 28em; margin: 0 auto; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--mds-ink); text-wrap: balance; }
 .mds-vision blockquote.own { font-family: var(--font-display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); text-wrap: balance; }
 .mds-vision blockquote.long { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); }
