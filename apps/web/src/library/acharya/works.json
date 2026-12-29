@@ -17050,6 +17050,21 @@
    ],
    "href": "/acharya-books/works/tridandi-bhiksu-giti",
    "open": false
+  },
+  {
+   "id": "kothaya-go-premamayi",
+   "by": "gkdb",
+   "kind": "song",
+   "title": {
+    "en": "Kothāya go premamayi rādhe rādhe",
+    "ru": "Котхая го премамайи Радхе Радхе"
+   },
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/kothaya-go-premamayi",
+   "open": true,
+   "text": true
   }
  ]
 }

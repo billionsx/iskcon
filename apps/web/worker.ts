@@ -37,7 +37,7 @@ import { personaAt } from "./src/dhama/persons/address";
 import { HEADS } from "./src/dhama/persons/heads";
 import { bookAt, BOOK_FILE, bookName } from "./src/dhama/book/address";
 import { libraryAt, libraryKey, libraryPdf } from "./src/library/server";
-import { fill as fillWork, worksAt } from "./src/library/acharya/works";
+import { fill as fillWork, versesHtml, worksAt } from "./src/library/acharya/works";
 
 interface Env {
   ASSETS: { fetch: (req: Request) => Promise<Response> };
@@ -3914,7 +3914,8 @@ export default {
     if (work?.move) return Response.redirect(url.origin + work.move, 302);
     if (work?.page) {
       const got = await env.ASSETS.fetch(new Request(`${url.origin}/works-shell/${work.page.lang}`));
-      if (got.ok) return new Response(fillWork(await got.text(), work.page, url.origin), { headers: { "Content-Type": "text/html; charset=utf-8", "Content-Language": work.page.lang, "X-Robots-Tag": NOINDEX, "Cache-Control": "no-store", "Strict-Transport-Security": "max-age=31536000", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "SAMEORIGIN", "Referrer-Policy": "strict-origin-when-cross-origin" } });
+      const own = work.page.text ? await env.ASSETS.fetch(new Request(`${url.origin}/works-shell/t/${work.page.id}.json`)) : null;
+      if (got.ok) return new Response(fillWork(await got.text(), work.page, url.origin, own?.ok ? versesHtml(await own.json() as string[]) : ""), { headers: { "Content-Type": "text/html; charset=utf-8", "Content-Language": work.page.lang, "X-Robots-Tag": NOINDEX, "Cache-Control": "no-store", "Strict-Transport-Security": "max-age=31536000", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "SAMEORIGIN", "Referrer-Policy": "strict-origin-when-cross-origin" } });
     }
 
     /* КНИГИ ШРИЛЫ ПРАБХУПАДЫ и вторая полка, книги двух ачарьев (src/library, 29.12.2026): одна точка входа library.html. Служб приложения в ней нет. */

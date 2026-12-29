@@ -8,14 +8,15 @@ import data from "./works.json";
 
 type Lang = "en" | "ru";
 type Pair = Record<Lang, string>;
-export interface Work { id: string; by: string; kind: string; title: Pair; about?: Pair; year?: string; date?: Pair; lang?: string[]; in?: string; part?: Pair; ord?: number; source?: Pair; note?: Pair; href: string; open: boolean }
+export interface Work { id: string; by: string; kind: string; title: Pair; about?: Pair; year?: string; date?: Pair; lang?: string[]; in?: string; part?: Pair; ord?: number; source?: Pair; note?: Pair; href: string; open: boolean; /** Текст стоит на самой странице труда (texts.json). */ text?: boolean }
 export const WORKS = (data as unknown as { works: Work[] }).works;
 const BY_ID = new Map(WORKS.map((w) => [w.id, w])), ROOT = "/acharya-books/works";
 
 /** Имена ачарьев полностью и адрес страницы каждого. */
-export const ACHARYAS: Record<string, { name: Pair; slug: string }> = {
+export const ACHARYAS: Record<string, { name: Pair; slug?: string }> = {
   bvt: { name: { en: "Śrīla Saccidānanda Bhaktivinoda Ṭhākura", ru: "Шрила Саччидананда Бхактивинода Тхакур" }, slug: "bhaktivinoda" },
   bst: { name: { en: "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda", ru: "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада" }, slug: "bhaktisiddhanta" },
+  gkdb: { name: { en: "Śrīla Gaura Kiśora dāsa Bābājī Mahārāja", ru: "Шрила Гаура Кишора дас Бабаджи Махарадж" } },   // страница готовится: адрес встанет сюда, когда она откроется
 };
 /** Виды: одно слово над названием и имя раздела в списке. Порядок такой же, как в списке. */
 export const KINDS: [id: string, one: Pair, many: Pair][] = [
@@ -35,16 +36,16 @@ const LANGS: Record<string, Pair> = { bn: { en: "Bengali", ru: "бенгали" 
 const UI = {
   all: { en: "All works", ru: "Все труды" }, year: { en: "Year", ru: "Год" }, date: { en: "Date", ru: "Дата" }, lang: { en: "Language", ru: "Язык" }, source: { en: "Published in", ru: "Где напечатано" }, inside: { en: "From", ru: "Откуда" }, ord: { en: "Number", ru: "Номер" }, part: { en: "Section", ru: "Раздел" },
   read: { en: "Read", ru: "Читать" }, soon: { en: "The text of this work is not on the site yet.", ru: "Текста этого труда на сайте пока нет." }, prev: { en: "Previous", ru: "Предыдущий" }, next: { en: "Next", ru: "Следующий" }, find: { en: "Search the works", ru: "Поиск по трудам" }, none: { en: "Nothing found", ru: "Ничего не нашлось" }, text: { en: "Text", ru: "Текст" },
-  about: { en: "Every book, bhajan, article, speech and letter of the two acharyas, each on its own page.", ru: "Каждая книга, бхаджан, статья, речь и письмо двух ачарьев на своей странице." },
+  about: { en: "Every book, bhajan, article, speech and letter of the acharyas, each on its own page.", ru: "Каждая книга, бхаджан, статья, речь и письмо ачарьев на своей странице." },
 } satisfies Record<string, Pair>;
 
-export interface WorkPage { lang: Lang; id: string; title: string; description: string; en: string; ru: string }
+export interface WorkPage { lang: Lang; id: string; text: boolean; title: string; description: string; en: string; ru: string }
 /** Чья страница по адресу: одна из страниц трудов, общий список или move, если такого труда нет. */
 export function worksAt(path: string): { page?: WorkPage; move?: string } | null {
   const m = /^(\/ru)?\/acharya-books\/works(?:\/([a-z0-9-]*))?\/?$/.exec(path); if (!m) return null;
   const lang: Lang = m[1] ? "ru" : "en", id = m[2] ?? "", w = id ? BY_ID.get(id) : undefined; if (id && !w) return { move: (m[1] ?? "") + ROOT };
   const at = ROOT + (id ? "/" + id : ""), name = w ? w.title[lang] : UI.all[lang];
-  return { page: { lang, id, title: `${name}. ${w ? ACHARYAS[w.by].name[lang] : "Mahābhāva Dhāma"}`, description: w ? [w.about?.[lang] ?? KINDS.find((k) => k[0] === w.kind)![1][lang], w.year].filter(Boolean).join(", ") : UI.about[lang], en: at, ru: "/ru" + at } };
+  return { page: { lang, id, text: !!w?.text, title: `${name}. ${w ? ACHARYAS[w.by].name[lang] : "Mahābhāva Dhāma"}`, description: w ? [w.about?.[lang] ?? KINDS.find((k) => k[0] === w.kind)![1][lang], w.year].filter(Boolean).join(", ") : UI.about[lang], en: at, ru: "/ru" + at } };
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
@@ -62,8 +63,8 @@ function one(w: Work, l: Lang, text: string): string {
   if (w.date && w.date[l] !== w.year) facts.push([UI.date, esc(w.date[l])]); else if (w.year) facts.push([UI.year, esc(w.year.replace("-", "–"))]);
   if (w.lang?.length) facts.push([UI.lang, w.lang.map((x) => LANGS[x][l]).join(", ")]); if (w.source) facts.push([UI.source, esc(w.source[l])]);
   const step = (x: Work | undefined, k: "prev" | "next") => (x ? `<a class="${k}" href="${go(l, page(x))}"><small>${UI[k][l]}</small>${esc(x.title[l])}</a>` : "<span></span>");
-  return `<article class="work"><p class="eyebrow">${kind[1][l]}</p><h1>${esc(w.title[l])}</h1>${l === "ru" && w.title.ru !== w.title.en ? `<p class="iast" lang="sa-Latn">${esc(w.title.en)}</p>` : ""}${w.about ? `<p class="about">${esc(w.about[l])}</p>` : ""}<p class="by"><a href="${go(l, "/" + who.slug)}">${who.name[l]}</a></p>`
-    + (w.open ? `<p class="go"><a class="pill" href="${go(l, w.href)}">${UI.read[l]}</a></p>` : text ? "" : `<p class="soon">${esc(w.note?.[l] ?? UI.soon[l])}</p>`)
+  return `<article class="work"><p class="eyebrow">${kind[1][l]}</p><h1>${esc(w.title[l])}</h1>${l === "ru" && w.title.ru !== w.title.en ? `<p class="iast" lang="sa-Latn">${esc(w.title.en)}</p>` : ""}${w.about ? `<p class="about">${esc(w.about[l])}</p>` : ""}<p class="by">${who.slug ? `<a href="${go(l, "/" + who.slug)}">${who.name[l]}</a>` : who.name[l]}</p>`
+    + (w.text ? "" : w.open ? `<p class="go"><a class="pill" href="${go(l, w.href)}">${UI.read[l]}</a></p>` : `<p class="soon">${esc(w.note?.[l] ?? UI.soon[l])}</p>`)
     + (facts.length ? `<dl>${facts.map(([k, v]) => `<div><dt>${k[l]}</dt><dd>${v}</dd></div>`).join("")}</dl>` : "") + text
     + (own.length ? `<ol class="list">${own.map((x) => row(l, x, x.ord ? String(x.ord) : "")).join("")}</ol>` : "")
     + (i >= 0 && near.length > 1 ? `<nav class="near">${step(near[i - 1], "prev")}${step(near[i + 1], "next")}</nav>` : "") + `<p class="all"><a href="${go(l, ROOT)}">${UI.all[l]}</a></p></article>`;
@@ -73,6 +74,8 @@ function index(l: Lang): string {
   return `<div class="works"><h1>${UI.all[l]}</h1><p class="about">${UI.about[l]}</p><label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6"/><path d="M15.4 15.4L20 20"/></svg><input type="search" placeholder="${UI.find[l]}" aria-label="${UI.find[l]}" autocomplete="off" enterkeyhint="search"></label>`
     + Object.entries(ACHARYAS).map(([by, a]) => `<section id="${by}"><h2>${a.name[l]}</h2>${KINDS.map((k) => group(by, k)).join("")}</section>`).join("") + `<p class="none" hidden>${UI.none[l]}</p></div>`;
 }
+/** Текст бхаджана по строфам. */
+export const versesHtml = (v: string[]): string => `<ol class="verses">${v.map((x) => `<li lang="bn-Latn">${esc(x)}</li>`).join("")}</ol>`;
 /** Середина страницы. text — готовая разметка текста, если он стоит на самой странице. */
 export const worksHtml = (p: WorkPage, text = ""): string => (p.id ? one(BY_ID.get(p.id)!, p.lang, text) : index(p.lang));
 /** Обвязка с метками, которые заменяет воркер. */

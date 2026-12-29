@@ -4,6 +4,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { footBar, globalBar, localBar, nextBar, type Menu } from "../../dhama/menu/menu";
 import { HEADS } from "../../dhama/persons/heads";
+import texts from "./texts.json";
 import { ACHARYAS, KINDS, MARK, WORKS } from "./works";
 
 /** Что не так в works.json. */
@@ -14,10 +15,11 @@ export function check(): string[] {
     if (!ACHARYAS[w.by]) bad.push(`${w.id}: нет ачарьи «${w.by}»`); if (!kinds.has(w.kind)) bad.push(`${w.id}: нет вида «${w.kind}»`);
     if (/[А-Яа-яЁё]/.test(JSON.stringify([w.title.en, w.about?.en, w.source?.en, w.note?.en, w.part?.en]))) bad.push(`${w.id}: в английском русские буквы`);
     for (const p of [w.title, w.about, w.source, w.note, w.part, w.date]) if (p && !(p.en?.trim() && p.ru?.trim())) bad.push(`${w.id}: нет слов на одном из языков`);
-    if (!w.open && w.href !== `/acharya-books/works/${w.id}`) bad.push(`${w.id}: текст не открыт, адрес должен вести на его страницу`);
+    if ((!w.open || w.text) && w.href !== `/acharya-books/works/${w.id}`) bad.push(`${w.id}: текст не открыт, адрес должен вести на его страницу`);
   }
   for (const w of WORKS) if (w.in && !ids.has(w.in)) bad.push(`${w.id}: нет сборника «${w.in}»`);
-  for (const a of Object.values(ACHARYAS)) if (!HEADS.some((h) => h.slug === a.slug)) bad.push(`нет страницы /${a.slug}`);
+  for (const a of Object.values(ACHARYAS)) if (a.slug && !HEADS.some((h) => h.slug === a.slug)) bad.push(`нет страницы /${a.slug}`);
+  const T = texts as Record<string, string[]>; for (const w of WORKS) if (!!w.text !== !!T[w.id]?.length) bad.push(`${w.id}: текст и отметка о нём расходятся`); for (const k of Object.keys(T)) if (!ids.has(k)) bad.push(`${k}: текст без записи в списке`);
   return bad;
 }
 export function build(root: string, out: string | null): void {
@@ -25,6 +27,7 @@ export function build(root: string, out: string | null): void {
   const put = (f: string, s: string) => { const to = join(out, f); mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, s); return "/" + f; }, src = (f: string) => readFileSync(join(root, f), "utf8");
   const named = (ext: string, s: string) => put(`assets/works-${createHash("sha256").update(s).digest("hex").slice(0, 10)}.${ext}`, s);
   const css = named("css", ["../../dhama/standard.css", "../../dhama/menu/menu.css", "works.css"].map(src).join("\n")), js = named("js", src("../../dhama/menu/menu.client.js").replace(/^export /gm, "") + "\n" + src("works.client.js"));
+  for (const [k, v] of Object.entries(texts)) put(`works-shell/t/${k}.json`, JSON.stringify(v));
   for (const l of ["en", "ru"] as const) {
     const menu: Menu = { l: l === "ru" ? 1 : 0, here: "acharya-books/works", other: MARK.other };
     put(`works-shell/${l}.html`, `<!doctype html>
