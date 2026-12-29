@@ -8,6 +8,7 @@
  */
 import { easel, report } from "./gauge";
 import { CITIES } from "./globeData";
+import { speck, tape, taped, type Tape } from "./tape";
 import { WATERS } from "./waters";
 
 const TAU = Math.PI * 2, DEG = Math.PI / 180;
@@ -28,7 +29,7 @@ float stars(vec2 q, float n) { vec2 g = q / n, i = floor(g), f = fract(g) - .5; 
 void fin(vec3 c) { c = max(c, 0.) * .7; float l = dot(c, vec3(.3, .59, .11)); c = max(mix(vec3(l), c, 1.24), 0.); c = c * (2.51 * c + .03) / (c * (2.43 * c + .59) + .14); c = pow(clamp(c, 0., 1.), vec3(.4545)); c += (h1(gl_FragCoord.xy + fract(T) * 61.) - .5) / 200.; o = vec4(c * step(.0042, max(c.r, max(c.g, c.b))), 1.); }
 `;
 
-/* ── Земля. A — середина, радиус и сила края; B — долгота и широта к зрителю, ход света, вид: 0 — имя по городам, 1 — дхарма, 2 — просто Земля ── */
+/* ── Земля. A — середина, радиус и сила края; B — долгота и широта к зрителю, ход света, вид: 0 — имя по городам, 1 — дхарма, 2 — Земля и четырнадцать кругосветных путей (ход света — сколько пройдено) ── */
 const EARTH = `
 vec3 spin(vec3 v) { float c = cos(B.x), s = sin(B.x), d = cos(B.y), e = sin(B.y); float y = v.y * d + v.z * e, z = v.z * d - v.y * e; return vec3(z * c - v.x * s, y, z * s + v.x * c); }
 vec3 view(vec3 w) { float c = cos(B.x), s = sin(B.x), d = cos(B.y), e = sin(B.y); float z = w.x * c + w.z * s; return vec3(w.z * c - w.x * s, w.y * d - z * e, w.y * e + z * d); }
@@ -66,9 +67,17 @@ void main() {
       k += body * (vec3(.3, .5, 1.5) * o1 * (1. - o2) + vec3(1.6, 1., .36) * o2) * .5; k += z * (vec3(.42, .62, 1.) * o1 * (1. - o2) * 1.7 + vec3(1., .72, .28) * o2 * 2.3);
       k += vec3(.3, .5, 1.) * exp(-pow((f1 - g1) / .04, 2.)) * .12 * step(.01, g1) * step(g1, 2.9) + vec3(1., .7, .28) * exp(-pow((f2 - g2) / .045, 2.)) * .16 * step(.01, g2);
     }
+    if (B.w > 1.5) k = k * .74 - spec * vec3(1., .86, .62) * .3;
     float rim = pow(1. - n.z, 3.2); k += air * rim * ((name ? .34 : .16) + .95 * smoothstep(-.5, .7, dot(n, L))) * A.w; c = mix(k, c, smoothstep(1. - px, 1. + px, r));
   }
   if (r > 1.) { float z = (r - 1.) * (A.z > S.x * .7 ? 20. : 12.); float s = (name ? .4 : .22) + .9 * smoothstep(-.6, .8, dot(vec3(d / r, 0), L)); c += air * (exp(-z * 1.7) * .55 + exp(-z * .5) * .1) * s * A.w; }
+  if (B.w > 1.5) for (int i = 0; i < 14; i++) {   // путь за путём вокруг земного шара: золотая линия над поверхностью, дальняя сторона видна только за краем
+    float f = float(i), go = sat(B.z - f); if (go <= 0.) break; float inc = mix(.14, .98, fract(f * 5. / 14. + .3)), az = f * 2.39996 + .9; vec3 N = vec3(sin(inc) * cos(az), cos(inc), sin(inc) * sin(az)), M = view(N), U = normalize(cross(N, vec3(.31, .12, .94))), V = cross(N, U);
+    float R2 = 1.05 + .011 * mod(f, 5.); R2 *= R2; if (r * r >= R2) continue;
+    for (int s = 0; s < 2; s++) { if (s == 1 && r < 1.) break; vec3 Q = vec3(d, sqrt(R2 - r * r) * (s == 0 ? 1. : -1.)); float D = dot(Q, M); vec2 slope = M.xy - M.z * d / (sign(Q.z) * max(abs(Q.z), .06)); float e = abs(D) / max(length(slope), .05) * A.z; if (e > 26.) continue;
+      vec3 G = spin(Q); float way = atan(dot(G, V), dot(G, U)) / TAU + .5; if (way > go) continue; float tip = go < 1. ? exp(-(go - way) * 14.) : 0.;
+      c += vec3(1., .76, .36) * (exp(-e * e * .85) * (1.05 + 2.6 * tip) + exp(-e * .3) * (.1 + .5 * tip)) * (s == 0 ? 1. : .34); }
+  }
   if (B.w > .5 && B.w < 1.5) {   // свет уходит за край Земли: сперва синий, потом золотой
     vec2 s1 = A.xy + vec2(-.3, -.954) * A.z, s2 = A.xy + vec2(.3, -.954) * A.z; float k1 = P / .44, k2 = (P - .5) / .44;
     vec2 p1 = mix(vec2(s1.x, S.y * .1), s1 + vec2(0, A.z * .05), sm(k1 / .36)), p2 = mix(vec2(s2.x, S.y * .1), s2 + vec2(0, A.z * .05), sm(k2 / .36)); float hide = smoothstep(1. - px, 1. + px, r);
@@ -97,14 +106,20 @@ void main() {
 
 
 
-export type Params = { A: number[]; B?: number[]; D?: number[] };
+/** Четырнадцать раз вокруг земного шара: первый круг идёт под первыми двумя мыслями, остальные — под третьей. Число в словах сцены идёт вместе с ними. */
+export const ROUNDS = 14; let told = -1;
+export const rounds = (p: number): number => { const n = p < 0.56 ? cl(p / 0.5) : 1 + (ROUNDS - 1) * cl((p - 0.56) / 0.32); const k = Math.max(1, Math.floor(n + 0.001)); if (k !== told) { told = k; document.querySelectorAll("[data-rounds]").forEach((x) => { x.textContent = x.getAttribute("data-rounds")!.split("|")[k === 1 ? 0 : k < 5 ? 1 : 2].replace("#", String(k)); }); } return n; };
+/** R — до двух лент сразу: которая из reels, кадр (дробный: соседние кадры смешиваются), насколько видна, идёт ли по кругу. */
+export type Roll = [reel: number, frame: number, seen: number, loop?: boolean];
+export type Params = { A: number[]; B?: number[]; D?: number[]; R?: (Roll | null)[] };
 /** pics — свои картинки сцены (tX, tY, tZ): они приходят вместе с ней; dense — точность холста не уменьшается: на нём фотография. */
-export interface Shade { key: string; frag: string; tex?: boolean; scale: number; over?: boolean; dense?: boolean; pics?: () => Promise<TexImageSource>[]; set: (w: number, h: number, p: number, t: number, y?: number, room?: number) => Params }
+export interface Shade { key: string; frag: string; tex?: boolean; scale: number; over?: boolean; dense?: boolean; pics?: () => Promise<TexImageSource>[]; /** ленты сцены по порядку, в котором они нужны (tape.ts); в шейдере их берут reel1() и reel2(), а F говорит, насколько они уже видны */ reels?: () => string[]; set: (w: number, h: number, p: number, t: number, y?: number, room?: number) => Params }
 
-export const SHADES: Record<"globe" | "dharma" | "hidden" | "name" | "voyage", Shade> = {
+export const SHADES: Record<"orbit" | "globe" | "dharma" | "hidden" | "name" | "voyage", Shade> = {
   ...WATERS,
   globe: { key: "earth", frag: EARTH, tex: true, scale: 2, over: true, set: (w, h, p, t, y = 0, room = h) => { const turn = sm((p - 0.06) / 0.86) * TAU; return { A: [w / 2, y + room / 2, Math.min(w, room) * 0.455, 1], B: [88.39 * DEG - turn + Math.sin(t * 0.25) * 0.03, 20 * DEG, Math.min(Math.PI + 0.3, 0.05 + 0.3 * sm(p / 0.14) + turn * 1.5), 0] }; } },
-  dharma: { key: "earth", frag: EARTH, tex: true, scale: 1.5, set: (w, h, p, t) => { const wide = w >= 735, R = wide ? w * 0.78 : w * 1.02; const run = (k: number) => cl((k - 0.3) / 0.62) * 1.9; const one = run(cl(p / 0.44)), two = run(cl((p - 0.5) / 0.44)); return { A: [w / 2, h * (wide ? 0.34 : 0.33) + R, R, 1], B: [80 * DEG + t * 0.006, (wide ? -24 : -8) * DEG, two > 0 ? 4 + two : one, 1] }; } },
+  orbit: { key: "earth", frag: EARTH, tex: true, scale: 2, set: (w, h, p, t) => { const wide = w >= 735 && window.innerWidth > window.innerHeight; return { A: [w * (wide ? 0.735 : 0.5), h * (wide ? 0.52 : 0.325), wide ? Math.min(w * 0.225, h * 0.39) : Math.min(w * 0.425, h * 0.26), 1], B: [(82 - 300 * (1 - p)) * DEG + t * 0.012, 16 * DEG, rounds(p), 2] }; } },
+  dharma: { key: "earth", frag: EARTH, tex: true, scale: 1.5, set: (w, h, p, t) => { const wide = w >= 735, R = wide ? w * 0.78 : w * 1.02; const run = (k: number) => cl((k - 0.3) / 0.62) * 1.9; const one = run(cl(p / 0.44)), two = run(cl((p - 0.5) / 0.44)); return { A: [w / 2, h * (wide ? 0.34 : 0.33) + R, R, 1], B: [(74 + 12 * p) * DEG + Math.sin(t * 0.05) * 0.03, (wide ? -24 : -8) * DEG, two > 0 ? 4 + two : one, 1] }; } },
   hidden: { key: "crown", frag: CROWN, scale: 1.5, set: (w, h, p) => { const hem = cl(p / 0.3); return { A: [w / 2, h * (w >= 735 ? 0.4 : 0.36), Math.min(w * 0.2, h * 0.14), sm((p - 0.24) / 0.46)], B: [cl(hem / 0.4), cl((hem - 0.4) / 0.6), sm((p - 0.66) / 0.14), 0] }; } },
 };
 
@@ -125,8 +140,10 @@ function cities() {
  *  каждая сцена у экрана заводила свой холст и собирала шейдер посреди листания, и страница ждала до полусекунды. Теперь шейдеры
  *  собираются один раз, пока открыт первый экран, снимки Земли ложатся в видеопамять по одному, а сцены передают холст друг другу. */
 /** area — часть холста (снизу слева), на которой стоит сцена; fix — холст в размер экрана, один на все сцены широкого экрана. */
-export interface Studio { canvas: HTMLCanvasElement; fix: () => boolean; area: (w: number, h: number) => void; want: (s: Shade) => void; ready: (s: Shade) => boolean; dead: (s?: Shade) => boolean; on: (f: () => void) => () => void; paint: (s: Shade, w: number, h: number, p: number, t: number, y?: number, room?: number, grow?: number) => void; free: () => void; count: () => Record<string, unknown> }
-interface Kit { pr: WebGLProgram; f: WebGLShader; built: boolean; tex: boolean; own?: WebGLTexture[]; wait: number; D?: WebGLUniformLocation | null; S?: WebGLUniformLocation | null; K?: WebGLUniformLocation | null; P?: WebGLUniformLocation | null; T?: WebGLUniformLocation | null; A?: WebGLUniformLocation | null; B?: WebGLUniformLocation | null }
+export interface Studio { canvas: HTMLCanvasElement; prime: () => void; fix: () => boolean; area: (w: number, h: number) => void; want: (s: Shade) => void; ready: (s: Shade) => boolean; dead: (s?: Shade) => boolean; on: (f: () => void) => () => void; paint: (s: Shade, w: number, h: number, p: number, t: number, y?: number, room?: number, grow?: number) => void; free: () => void; count: () => Record<string, unknown> }
+/** Одна лента в видеопамяти: два соседних кадра и какие они; seen — как давно она показана. */
+interface Spool { tape: Tape; tex: WebGLTexture[]; idx: [number, number]; mix: number; seen: number; last: number }
+interface Kit { spools?: Spool[]; F?: WebGLUniformLocation | null; pr: WebGLProgram; f: WebGLShader; built: boolean; tex: boolean; own?: WebGLTexture[]; wait: number; at?: number; cold?: boolean; D?: WebGLUniformLocation | null; S?: WebGLUniformLocation | null; K?: WebGLUniformLocation | null; P?: WebGLUniformLocation | null; T?: WebGLUniformLocation | null; A?: WebGLUniformLocation | null; B?: WebGLUniformLocation | null }
 let shop: Studio | null | undefined;
 export function studio(): Studio | null {
   if (shop !== undefined) return shop; const canvas = easel(); canvas.width = canvas.height = 1; canvas.setAttribute("aria-hidden", "true");
@@ -145,28 +162,47 @@ export function studio(): Studio | null {
   const dress = async (s: Shade, kit: Kit, U: (n: string) => WebGLUniformLocation | null) => {
     try {
       kit.own = []; for (const [i, x] of s.pics!().entries()) {
-        const im = await x; await new Promise((ok) => { setTimeout(ok, 60); }); if (gone) return; const t = g.createTexture(); g.activeTexture(g.TEXTURE3 + i); g.bindTexture(g.TEXTURE_2D, t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im); g.generateMipmap(g.TEXTURE_2D);
+        const im = await x; await new Promise((ok) => { setTimeout(ok, 60); }); if (gone) return; const t = g.createTexture(); g.activeTexture(g.TEXTURE3 + i); g.bindTexture(g.TEXTURE_2D, t); using = null; /* места заняты новой картиной: сцена на экране вернёт свои в следующем кадре, иначе в ней мелькала чужая */ g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im); g.generateMipmap(g.TEXTURE_2D);
         for (const [k, v] of [[g.TEXTURE_WRAP_S, i === 2 ? g.REPEAT : g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, i === 2 ? g.LINEAR : g.LINEAR_MIPMAP_LINEAR]]) g.texParameteri(g.TEXTURE_2D, k, v);
         if (typeof ImageBitmap !== "undefined" && im instanceof ImageBitmap) im.close(); kit.own.push(t);
       }
-      g.useProgram(kit.pr); using = null; ["tX", "tY", "tZ"].forEach((n, i) => g.uniform1i(U(n), 3 + i)); kit.wait = 0; tell();
+      g.useProgram(kit.pr); using = null; ["tX", "tY", "tZ"].forEach((n, i) => g.uniform1i(U(n), 3 + i)); ["tP", "tQ", "tU", "tV"].forEach((n, i) => g.uniform1i(U(n), 6 + i)); kit.wait = 0; kit.at = performance.now(); spareRoom(kit); tell(); void wind(s, kit);
     } catch { kit.wait = 2; lost.add(s.key); tell(); }
   };
+  /** Ленты сцены: файлы приходят один за другим, пока сцена ещё далеко. Каждая держит в видеопамяти два соседних кадра. */
+  const wind = async (s: Shade, kit: Kit) => { if (!s.reels || !taped() || kit.spools?.length) return; kit.spools = s.reels().map((x) => ({ tape: tape(x), tex: [], idx: [-1, -1], mix: 0, seen: 0, last: 0 })); const first = s.set(window.innerWidth, window.innerHeight, 0, 0).R?.[0];
+    for (const [k, x] of kit.spools.entries()) {
+      if (gone || kit.cold) return; await x.tape.load(); if (first?.[0] !== k) continue;
+      for (let n = 0; n < 24 && !x.tex[0] && !x.seen && !gone && !kit.cold && x.tape.count(); n++) { thread(kit, first, 6, 0); if (x.tex[0]) x.seen = 1; else await new Promise((ok) => { setTimeout(ok, 50); }); }   // первый кадр лежит готовым ещё до сцены: иначе она входит картиной и только потом становится бутоном
+    }
+  };
+  const unwind = (kit: Kit) => { kit.spools?.forEach((x) => { x.tape.rest(); x.tex.forEach((t) => g.deleteTexture(t)); }); kit.spools = undefined; };
+  /** Кадр ленты на свои места: i и i + 1. Пока нужного нет, стоит прежний. Отдаёт долю следующего и видимость. */
+  const thread = (kit: Kit, roll: Roll | null | undefined, unit: number, now: number): [number, number] => {
+    const x = roll && kit.spools?.[roll[0]], n = x ? x.tape.count() : 0; if (!roll || !x || !n) return [0, 0]; const loop = !!roll[3], f = loop ? ((roll[1] % n) + n) % n : cl(roll[1], 0, n - 1), i = Math.floor(f), j = loop ? (i + 1) % n : Math.min(n - 1, i + 1); x.tape.aim(i, loop);
+    const put = (k: number, spot: 0 | 1) => { const im = x.tape.frame(k); if (!im) return false; const first = !x.tex[spot]; if (first) x.tex[spot] = g.createTexture()!; g.activeTexture(g.TEXTURE0 + unit + spot); g.bindTexture(g.TEXTURE_2D, x.tex[spot]); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im); if (first) for (const [a, b] of [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR]]) g.texParameteri(g.TEXTURE_2D, a, b); x.idx[spot] = k; return true; };
+    if (x.idx[0] !== i && x.idx[1] !== i) put(i, x.idx[0] === j ? 1 : 0); const a = x.idx[0] === i ? 0 : x.idx[1] === i ? 1 : -1;
+    if (a >= 0) { const b = (1 - a) as 0 | 1, ok = i === j || x.idx[b] === j || put(j, b); x.mix = ok && i !== j ? (a ? 1 - (f - i) : f - i) : a; }
+    if (!x.tex[0] && !x.tex[1]) return [0, 0]; const other = x.tex[0] ?? x.tex[1]; for (const k of [0, 1]) { g.activeTexture(g.TEXTURE0 + unit + k); g.bindTexture(g.TEXTURE_2D, x.tex[k] ?? other); }
+    if (now) { x.seen = now - x.last > 1 ? (x.seen ? 1 : 0.02) : Math.min(1, x.seen + (now - x.last) / 0.5); x.last = now; } return [x.mix, x.seen * roll[2]];   // первый раз лента проступает из картины за полсекунды
+  };
+  /** Картины далёких сцен уходят из видеопамяти: на телефоне держатся две последние, на Маке четыре. Вернулся читатель — они лягут снова, за четыре экрана до сцены. */
+  const spareRoom = (mine: Kit) => { const held = [...kits.values()].filter((k) => k !== mine && k !== using && k.own?.length && !k.wait).sort((x, y) => (x.at ?? 0) - (y.at ?? 0)); while (held.length > (window.innerWidth < 735 ? 1 : 3)) { const k = held.shift()!; k.own!.forEach((x) => g.deleteTexture(x)); unwind(k); k.own = []; k.wait = 1; k.cold = true; } };
   const want = (s: Shade) => {
-    if (gone) return; if (s.tex) load(); if (kits.has(s.key)) return;
+    if (gone) return; if (s.tex) load(); const had = kits.get(s.key); if (had) { if (had.cold && s.pics) { had.cold = false; const pr = had.pr; void dress(s, had, (n) => g.getUniformLocation(pr, n)); } return; }
     const pr = g.createProgram(), v = make(g.VERTEX_SHADER, "#version 300 es\nvoid main() { vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2. - 1., 0., 1.); }"), f = make(g.FRAGMENT_SHADER, HEAD + s.frag); if (!pr) { fail(); return; } g.attachShader(pr, v); g.attachShader(pr, f); g.linkProgram(pr); g.flush(); const kit: Kit = { pr, f, built: false, tex: !!s.tex, wait: s.pics ? 1 : 0 }; kits.set(s.key, kit);
     const wait = () => {   // первый вопрос видеопроцессору — не сразу: любой ответ страница ждёт стоя
       if (gone) return; if (side && !g.getProgramParameter(pr, side.COMPLETION_STATUS_KHR)) { setTimeout(wait, 120); return; }
       if (!g.getProgramParameter(pr, g.LINK_STATUS)) { if (!g.isContextLost()) console.warn("shade", s.key, g.getShaderInfoLog(f)); fail(); return; }
-      const U = (n: string) => g.getUniformLocation(pr, n); Object.assign(kit, { S: U("S"), K: U("K"), P: U("P"), T: U("T"), A: U("A"), B: U("B"), D: U("D") }); if (s.pics) void dress(s, kit, U); g.useProgram(pr); using = kit; if (s.tex) ["tL", "tF", "tC"].forEach((n, i) => g.uniform1i(U(n), i)); g.viewport(0, 0, 1, 1); g.drawArrays(g.TRIANGLES, 0, 3); kit.built = true; if (s.tex) void earth(); tell();   // один кадр в точку: первый настоящий уже ничего не собирает
+      const U = (n: string) => g.getUniformLocation(pr, n); Object.assign(kit, { S: U("S"), K: U("K"), P: U("P"), T: U("T"), A: U("A"), B: U("B"), D: U("D"), F: U("F") }); if (s.pics) void dress(s, kit, U); g.useProgram(pr); using = kit; if (s.tex) ["tL", "tF", "tC"].forEach((n, i) => g.uniform1i(U(n), i)); g.viewport(0, 0, 1, 1); g.drawArrays(g.TRIANGLES, 0, 3); kit.built = true; if (s.tex) void earth(); tell();   // один кадр в точку: первый настоящий уже ничего не собирает
     };
     setTimeout(wait, 900);
   };
   return (shop = {
-    canvas, want, area: (w, h) => { aw = w; ah = h; },
+    canvas, want, prime: () => { void speck((f) => { if (gone) return; const t = g.createTexture(); g.activeTexture(g.TEXTURE9); g.bindTexture(g.TEXTURE_2D, t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, f); g.deleteTexture(t); }); }, area: (w, h) => { aw = w; ah = h; },
     fix: () => { const w = window.innerWidth, h = window.innerHeight; if (w < 1069) return false; const k = `${w}x${h}`; if (k !== fixed) { fixed = k; const d = Math.min(window.devicePixelRatio || 1, Math.sqrt(2.4e6 / (w * h))); canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); } return true; },
     dead: (s) => gone || (!!s && lost.has(s.key)), ready: (s) => { const k = kits.get(s.key); return !gone && !!k?.built && (!k.tex || maps === 3) && !k.wait; }, on: (f) => { ears.add(f); return () => { ears.delete(f); }; },
-    paint: (s, w, h, p, t, y, room, grow = 1) => { const k = kits.get(s.key); if (!k?.built || gone) return; const m = s.set(w, s.over ? h : h * grow, p, t, y, (room ?? h) * grow); if (using !== k) { g.useProgram(k.pr); using = k; k.own?.forEach((x, i) => { g.activeTexture(g.TEXTURE3 + i); g.bindTexture(g.TEXTURE_2D, x); }); } g.viewport(0, 0, aw, ah); g.uniform2f(k.S!, w, h); g.uniform1f(k.K!, ah / h); g.uniform1f(k.P!, p); g.uniform1f(k.T!, t % 900); g.uniform4fv(k.A!, m.A.concat([0, 0, 0, 0]).slice(0, 4)); g.uniform4fv(k.B!, (m.B ?? []).concat([0, 0, 0, 0]).slice(0, 4)); if (m.D && k.D) g.uniform4fv(k.D, m.D); g.drawArrays(g.TRIANGLES, 0, 3); },
+    paint: (s, w, h, p, t, y, room, grow = 1) => { const k = kits.get(s.key); if (!k?.built || gone) return; const m = s.set(w, s.over ? h : h * grow, p, t, y, (room ?? h) * grow); k.at = t * 1000; if (using !== k) { g.useProgram(k.pr); using = k; k.own?.forEach((x, i) => { g.activeTexture(g.TEXTURE3 + i); g.bindTexture(g.TEXTURE_2D, x); }); } g.viewport(0, 0, aw, ah); g.uniform2f(k.S!, w, h); g.uniform1f(k.K!, ah / h); g.uniform1f(k.P!, p); g.uniform1f(k.T!, t % 900); g.uniform4fv(k.A!, m.A.concat([0, 0, 0, 0]).slice(0, 4)); g.uniform4fv(k.B!, (m.B ?? []).concat([0, 0, 0, 0]).slice(0, 4)); if (m.D && k.D) g.uniform4fv(k.D, m.D); if (k.F) g.uniform4fv(k.F, [...thread(k, m.R?.[0], 6, t), ...thread(k, m.R?.[1], 8, t)]); g.drawArrays(g.TRIANGLES, 0, 3); },
     count: () => ({ lost: gone, scenes: [...kits].filter(([, k]) => k.built).map(([n]) => n), waiting: [...kits].filter(([, k]) => !k.built || k.wait).map(([n]) => n), textures: maps + [...kits.values()].reduce((n, k) => n + (k.own?.length ?? 0), 0) }),
     free: () => { gone = true; ears.clear(); canvas.remove(); g.getExtension("WEBGL_lose_context")?.loseContext(); shop = undefined; },
   });
@@ -176,7 +212,7 @@ report(() => ({ contexts: shop ? 1 : 0, ...shop?.count() }));
  *  Холст сразу встаёт в свой полный размер и больше его не меняет: смена размера заставляла страницу ждать весь видеопроцессор, на Маке по две десятых секунды у каждой сцены. */
 export const warmShades = (all: boolean) => {
   const s = studio(); if (!s) return () => { /* нечего собирать */ }; const list = [SHADES.hidden, ...(all ? [SHADES.globe] : []), SHADES.voyage, ...(all ? [SHADES.name] : [])]; let at = 0;
-  if (all) s.fix(); const next = () => { const x = list.shift(); if (!x) return; s.want(x); at = window.setTimeout(next, 160); }; next(); return () => clearTimeout(at);
+  if (all) s.fix(); const next = () => { const x = list.shift(); if (!x) { s.prime(); return; } s.want(x); at = window.setTimeout(next, 160); }; next(); return () => clearTimeout(at);
 };
 
 /** Земля для путешествия души: готовый диск из тех же снимков, посчитанный один раз. */
