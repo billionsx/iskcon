@@ -1,7 +1,7 @@
 /* Чтение книги «GAURANGA!». Без библиотек.
    Место в книге: раздел (id), абзац в нём и буква в абзаце. Поэтому оно не сбивается от размера букв, поворота экрана и смены вида. */
 (() => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], H = document.documentElement, KEY = "gauranga-book";
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], H = document.documentElement, KEY = document.body.dataset.key;
   const book = $("#book"), track = $("#track"), S = $$(".s"), W_ = JSON.parse(document.body.dataset.words), at = new Map(S.map((s, i) => [s.id, i]));
   const still = matchMedia("(prefers-reduced-motion: reduce)"), mouse = matchMedia("(hover: hover) and (pointer: fine)"), SIZES = [15, 17, 19, 21, 23, 26, 29, 33, 38];
   let mem = {}; try { mem = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { /* память закрыта: место держится, пока открыта страница */ }
@@ -42,8 +42,8 @@
     unhit(); const to = -(k + d) * W, end = () => { if (cross) { show(j); k = d > 0 ? 0 : n - 1; } else k += d; slide(-k * W); here = first(); tell(); keepHere(); };
     if (still.matches) { end(); return; } slide(to, true); busy = { go: end, t: setTimeout(done, 370) };
   }
-  /** Переносит ли этот браузер русские слова: словарь есть в Safari и не везде в Chrome. */
-  const probe = Object.assign(document.createElement("p"), { lang: "ru", textContent: "достопримечательность" }); probe.style.cssText = "position:absolute;visibility:hidden;width:6em;margin:0;overflow-wrap:normal;-webkit-hyphens:auto;hyphens:auto"; probe.setAttribute("aria-hidden", "true"); document.body.append(probe);
+  /** Переносит ли этот браузер слова на языке книги: словарь есть в Safari и не везде в Chrome. */
+  const probe = Object.assign(document.createElement("p"), { textContent: H.lang === "ru" ? "достопримечательность" : "incomprehensibility" }); probe.style.cssText = "position:absolute;visibility:hidden;width:6em;margin:0;overflow-wrap:normal;-webkit-hyphens:auto;hyphens:auto"; probe.setAttribute("aria-hidden", "true"); document.body.append(probe);
   const breaks = () => probe.getClientRects()[0].height > parseFloat(getComputedStyle(probe).fontSize) * 1.9;
   function measure() {
     const cs = getComputedStyle(H), fs = parseFloat(cs.getPropertyValue("--fs")), w = innerWidth, h = innerHeight; W = book.clientWidth || w;
@@ -121,8 +121,8 @@
       const x = el("button", { type: "button", className: "x" }); x.setAttribute("aria-label", W_.dropMark); x.innerHTML = $(".x svg").outerHTML; x.addEventListener("click", () => { mem.marks = mem.marks.filter((q) => q !== m); keep(); drawMarks(); tell(); }); box.append(el("div", { className: "row" }, a, x)); }); }
   $("#mark-b").addEventListener("click", () => { if (mem.marks.some(same)) mem.marks = mem.marks.filter((m) => !same(m)); else mem.marks.push({ s: S[here.s].id, b: here.b, o: here.o }); keep(); tell(); });
 
-  /* ── поиск: регистр и «ё» не важны ── */
-  const plain = (s) => s.toLowerCase().replace(/ё/g, "е").replace(/[–—]/g, "-").replace(/\u00a0/g, " "); let index = null, wait = 0;
+  /* ── поиск: регистр, «ё», надстрочные знаки и вид апострофа не важны, длина текста та же ── */
+  const plain = (s) => s.toLowerCase().replace(/ё/g, "е").replace(/[\u00c0-\u024f\u1e00-\u1eff]/g, (c) => c.normalize("NFD")[0]).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, "-").replace(/\u00a0/g, " "); let index = null, wait = 0;
   const unhit = () => { if (window.CSS && CSS.highlights) CSS.highlights.delete("hit"); };
   const hit = (p, len) => { if (!(window.CSS && CSS.highlights && window.Highlight)) return; const b = blocks[p.s][p.b], a = spot(b, p.o), z = spot(b, p.o + len - 1); if (!a || !z) return; const r = new Range(); r.setStart(...a); r.setEnd(z[0], z[1] + 1); CSS.highlights.set("hit", new Highlight(r)); };
   function seekWords() { const q = plain($("#q").value.trim()), box = $("#hits"); box.textContent = ""; box.scrollTop = 0; if (q.length < 2) return;

@@ -1,28 +1,36 @@
 #!/usr/bin/env python3
-"""Файлы книги dāsa «GAURANGA!» для скачивания: EPUB 3 и PDF из apps/web/src/dhama/book/book.json.
+"""Файлы книги dāsa «GAURANGA!» для скачивания: EPUB 3 и PDF из apps/web/src/dhama/book: русские из book.json, английские из book.en.json.
 
-Текст берётся слово в слово. Запуск: pip install weasyprint pillow; python3 tools/dhama/book_files.py <обложка.png>
-Кладёт в apps/web/public/gauranga-book: GAURANGA.epub, GAURANGA.pdf, обложку для сайта и files.json с числом страниц.
+Текст берётся слово в слово. Запуск: pip install weasyprint pillow; python3 tools/dhama/book_files.py <ru|en> <обложка.png>
+Кладёт в apps/web/public/gauranga-book (английские в en/): GAURANGA.epub, GAURANGA.pdf, обложку для сайта и files.json с числом страниц.
+На английской обложке та же картина и то же место подзаголовка, набранного шрифтом Whisper (Google Fonts, лицензия OFL).
 """
-import html, io, json, re, sys, zipfile
+import html, io, json, re, sys, uuid, zipfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 WEB = REPO / "apps/web"
-OUT = WEB / "public/gauranga-book"
-B = json.loads((WEB / "src/dhama/book/book.json").read_text())
+L = sys.argv[1] if sys.argv[1:2] == ["en"] else "ru"
+EN = L == "en"
+LANG = "en-US" if EN else "ru"
+OUT = WEB / "public/gauranga-book" / ("en" if EN else "")
+B = json.loads((WEB / f"src/dhama/book/book{'.en' if EN else ''}.json").read_text())
+W = {"cover": "Cover", "toc": "Contents", "imprint": "Edition", "start": "Beginning"} if EN else {"cover": "Обложка", "toc": "Содержание", "imprint": "Издание", "start": "Начало"}
 FONTS = WEB / "fonts"
 FULL = f"{B['title']} {B['subtitle']}"
 STAMP = "2026-12-29T00:00:00Z"
 
 def glue(s):
-    """Набор: тире не начинает строку, предлог из одной буквы её не кончает. Меняется только вид пробела."""
+    """Русский набор: тире не начинает строку, предлог из одной буквы её не кончает. Меняется только вид пробела."""
+    if EN: return s
     s = re.sub(r" (?=[—–])", "\u00a0", s)
     for _ in range(2): s = re.sub(r"(^|[\s(«])([авикосуя]) ", "\\1\\2\u00a0", s, flags=re.I)
     return s
 
 
-own = lambda s: html.escape(glue(s), quote=False).replace("\x02", "<em>").replace("\x03", "</em>")
+# Санскритские имена в английском тексте не переносятся: словарь делит их неверно.
+names = (lambda s: re.sub(r"[\w’-]*[āīūṛṝḷēōṃṁḥṅñṇṭḍśṣĀĪŪṚṬḌṆŚṢ][\w’-]*", r'<span class="nm">\g<0></span>', s)) if EN else (lambda s: s)
+own = lambda s: names(html.escape(glue(s), quote=False)).replace("\x02", "<em>").replace("\x03", "</em>")
 bare = lambda s: re.sub("[\x02\x03]", "", s)
 
 
@@ -43,7 +51,7 @@ def part(p):
 
 FRONT = "".join(f"<p>{own(x)}</p>" for x in B["front"])
 AFTER = "".join(f"<p>{own(x)}</p>" for x in [*B["after"]["text"], B["after"]["about"], B["after"]["thanks"]]) + f'<p class="wish">{own(B["after"]["wish"])}</p>'
-IMPRINT = f"<p>{B['title']}<br/>{B['subtitle']}</p><p>{B['author']}</p><p>Текст печатного издания: «Точка», Харьков, {B['year']}<br/>ISBN {B['isbn']}</p><p>Редактор Ольга Герасимова<br/>Технический редактор Борис Прядкин<br/>Корректор Татьяна Утешинская</p><p>mahabhava.com/gauranga-book</p>"
+IMPRINT = f"<p>{B['title']}<br/>{B['subtitle']}</p><p>{B['author']}</p><p>First edition, in Russian: Tochka, Kharkiv, {B['year']}<br/>ISBN 978-966-8669-74-3</p><p>mahabhava.com/gauranga-book</p>" if EN else f"<p>{B['title']}<br/>{B['subtitle']}</p><p>{B['author']}</p><p>Текст печатного издания: «Точка», Харьков, {B['year']}<br/>ISBN {B['isbn']}</p><p>Редактор Ольга Герасимова<br/>Технический редактор Борис Прядкин<br/>Корректор Татьяна Утешинская</p><p>mahabhava.com/gauranga-book</p>"
 
 
 # ── обложка ──────────────────────────────────────────────────────────────────
@@ -82,18 +90,18 @@ hr.gap { border: 0; height: 1.5em; margin: 0; }
 .after .wish { font-style: italic; font-size: 1.2em; }
 .imprint { margin-top: 20%; font-size: 0.85em; }
 .imprint p + p { margin-top: 1.4em; }
-.cover { margin: 0; padding: 0; text-align: center; }
+{NM}.cover { margin: 0; padding: 0; text-align: center; }
 .cover img { max-width: 100%; max-height: 100%; }
 nav ol { list-style: none; padding-left: 0; } nav ol ol { padding-left: 1.2em; } nav li { margin: 0.4em 0; } nav a { text-decoration: none; color: inherit; }
 """
 
 
 def xhtml(title, inner, kind="bodymatter"):
-    return f'<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="ru" xml:lang="ru">\n<head><meta charset="UTF-8"/><title>{html.escape(bare(title))}</title><link rel="stylesheet" type="text/css" href="style.css"/></head>\n<body epub:type="{kind}">\n{inner}\n</body>\n</html>\n'
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="{LANG}" xml:lang="{LANG}">\n<head><meta charset="UTF-8"/><title>{html.escape(bare(title))}</title><link rel="stylesheet" type="text/css" href="style.css"/></head>\n<body epub:type="{kind}">\n{inner}\n</body>\n</html>\n'
 
 
 def epub(jpg, size):
-    docs = [("cover", "Обложка", xhtml(B["title"], f'<div class="cover"><img src="cover.jpg" alt="GAURANGA. {B["subtitle"]}"/></div>', "cover")),
+    docs = [("cover", W["cover"], xhtml(B["title"], f'<div class="cover"><img src="cover.jpg" alt="GAURANGA. {B["subtitle"]}"/></div>', "cover")),
             ("front", B["title"], xhtml(B["title"], f'<div class="front">{FRONT}</div>', "frontmatter"))]
     toc = []
     for i, p in enumerate(B["parts"], 1):
@@ -102,22 +110,22 @@ def epub(jpg, size):
         for c in p["chapters"]:
             docs.append((f"c{c['n']:02d}", bare(c["title"]), xhtml(c["title"], f'<section epub:type="chapter">\n{body(c)}\n</section>'))); kids.append((f"c{c['n']:02d}", bare(c["title"])))
         toc.append((f"p{i}", p["name"], kids))
-    docs += [("after", B["after"]["wish"], xhtml(B["after"]["wish"], f'<div class="after">{AFTER}</div>', "backmatter")), ("imprint", "Издание", xhtml("Издание", f'<div class="imprint">{IMPRINT}</div>', "backmatter"))]
+    docs += [("after", B["after"]["wish"], xhtml(B["after"]["wish"], f'<div class="after">{AFTER}</div>', "backmatter")), ("imprint", W["imprint"], xhtml(W["imprint"], f'<div class="imprint">{IMPRINT}</div>', "backmatter"))]
     e = html.escape
-    nav = xhtml("Содержание", '<nav epub:type="toc" id="toc"><h1>Содержание</h1><ol>' + "".join(f'<li><a href="{a}.xhtml">{e(t)}</a><ol>' + "".join(f'<li><a href="{x}.xhtml">{e(y)}</a></li>' for x, y in ks) + "</ol></li>" for a, t, ks in toc) + '</ol></nav><nav epub:type="landmarks" hidden="hidden"><ol><li><a epub:type="cover" href="cover.xhtml">Обложка</a></li><li><a epub:type="toc" href="nav.xhtml">Содержание</a></li><li><a epub:type="bodymatter" href="p1.xhtml">Начало</a></li></ol></nav>', "frontmatter")
+    nav = xhtml(W["toc"], f'<nav epub:type="toc" id="toc"><h1>{W["toc"]}</h1><ol>' + "".join(f'<li><a href="{a}.xhtml">{e(t)}</a><ol>' + "".join(f'<li><a href="{x}.xhtml">{e(y)}</a></li>' for x, y in ks) + "</ol></li>" for a, t, ks in toc) + f'</ol></nav><nav epub:type="landmarks" hidden="hidden"><ol><li><a epub:type="cover" href="cover.xhtml">{W["cover"]}</a></li><li><a epub:type="toc" href="nav.xhtml">{W["toc"]}</a></li><li><a epub:type="bodymatter" href="p1.xhtml">{W["start"]}</a></li></ol></nav>', "frontmatter")
     n = [0]
     def pt(a, t, ks=()):
         n[0] += 1; k = n[0]
         return f'<navPoint id="n{k}" playOrder="{k}"><navLabel><text>{e(t)}</text></navLabel><content src="{a}.xhtml"/>' + "".join(pt(x, y) for x, y in ks) + "</navPoint>"
-    uid = "urn:isbn:" + B["isbn"].replace("-", "")
-    ncx = f'<?xml version="1.0" encoding="UTF-8"?>\n<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1" xml:lang="ru"><head><meta name="dtb:uid" content="{uid}"/><meta name="dtb:depth" content="2"/><meta name="dtb:totalPageCount" content="0"/><meta name="dtb:maxPageNumber" content="0"/></head><docTitle><text>{e(FULL)}</text></docTitle><navMap>{"".join(pt(*x) for x in toc)}</navMap></ncx>'
+    uid = f"urn:uuid:{uuid.uuid5(uuid.NAMESPACE_URL, 'https://mahabhava.com/gauranga-book')}" if EN else "urn:isbn:" + B["isbn"].replace("-", "")
+    ncx = f'<?xml version="1.0" encoding="UTF-8"?>\n<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1" xml:lang="{LANG}"><head><meta name="dtb:uid" content="{uid}"/><meta name="dtb:depth" content="2"/><meta name="dtb:totalPageCount" content="0"/><meta name="dtb:maxPageNumber" content="0"/></head><docTitle><text>{e(FULL)}</text></docTitle><navMap>{"".join(pt(*x) for x in toc)}</navMap></ncx>'
     opf = f'''<?xml version="1.0" encoding="UTF-8"?>
-<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid" xml:lang="ru" prefix="ibooks: http://vocabulary.itunes.apple.com/rdf/ibooks/vocabulary-extensions-1.0/">
+<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid" xml:lang="{LANG}" prefix="ibooks: http://vocabulary.itunes.apple.com/rdf/ibooks/vocabulary-extensions-1.0/">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
 <dc:identifier id="uid">{uid}</dc:identifier>
 <dc:title id="t1">{e(FULL)}</dc:title><meta refines="#t1" property="title-type">main</meta>
 <dc:creator id="a1">{e(B["author"])}</dc:creator><meta refines="#a1" property="role" scheme="marc:relators">aut</meta>
-<dc:language>ru</dc:language><dc:date>{B["year"]}</dc:date><dc:publisher>Точка</dc:publisher>
+<dc:language>{LANG}</dc:language>{"<dc:date>2026</dc:date>" if EN else f"<dc:date>{B['year']}</dc:date><dc:publisher>Точка</dc:publisher>"}
 <dc:description>{e(bare(B["parts"][0]["chapters"][0]["text"][-1][1]) if len(B["parts"][0]["chapters"][0]["text"][-1][1]) < 200 else B["subtitle"])}</dc:description>
 <meta property="dcterms:modified">{STAMP}</meta><meta property="ibooks:specified-fonts">false</meta><meta name="cover" content="cover-image"/>
 </metadata>
@@ -134,7 +142,7 @@ def epub(jpg, size):
             i = zipfile.ZipInfo(name, (2026, 12, 29, 0, 0, 0)); i.compress_type = how; i.external_attr = 0o644 << 16; z.writestr(i, data)
         put("mimetype", "application/epub+zip", zipfile.ZIP_STORED)
         put("META-INF/container.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>')
-        put("OEBPS/content.opf", opf); put("OEBPS/nav.xhtml", nav); put("OEBPS/toc.ncx", ncx); put("OEBPS/style.css", ECSS); put("OEBPS/cover.jpg", jpg, zipfile.ZIP_STORED)
+        put("OEBPS/content.opf", opf); put("OEBPS/nav.xhtml", nav); put("OEBPS/toc.ncx", ncx); put("OEBPS/style.css", ECSS.replace("{NM}", ".nm { -webkit-hyphens: none; -epub-hyphens: none; hyphens: none; }\n" if EN else "")); put("OEBPS/cover.jpg", jpg, zipfile.ZIP_STORED)
         for a, _, x in docs: put(f"OEBPS/{a}.xhtml", x)
     return to
 
@@ -147,7 +155,7 @@ PCSS = f"""
 @page {{ size: 148mm 205mm; margin: 17mm 17mm 20mm; @bottom-center {{ content: counter(page); font: 9pt G; color: #6e6e73; }} }}
 @page bare {{ @bottom-center {{ content: none; }} }}
 @page cover {{ margin: 0; @bottom-center {{ content: none; }} }}
-html {{ font: 10.6pt/1.42 G; color: #1d1d1f; hyphens: auto; hyphenate-limit-chars: 5 2 2; font-variant-numeric: oldstyle-nums; }}
+html {{ font: 10.6pt/1.42 G; color: #1d1d1f; hyphens: auto; hyphenate-limit-chars: {"7 3 3" if EN else "5 2 2"}; font-variant-numeric: oldstyle-nums; }}
 * {{ margin: 0; padding: 0; }}
 .cover {{ page: cover; height: 205mm; break-after: page; }} .cover img {{ display: block; width: 148mm; height: 205.1mm; }}
 .solo {{ page: bare; break-before: page; break-after: page; text-align: center; hyphens: none; }}
@@ -162,30 +170,38 @@ html {{ font: 10.6pt/1.42 G; color: #1d1d1f; hyphens: auto; hyphenate-limit-char
 .ch p {{ text-align: justify; text-indent: 1.5em; widows: 2; orphans: 2; }} .ch p.f {{ text-indent: 0; }} .ch p.v {{ text-indent: 0; text-align: center; }}
 hr.gap {{ border: 0; height: 1.42em; }}
 .tight p {{ line-height: 1.36; }}
+{".nm { hyphens: none; } .tight h2 { margin-bottom: 4.5mm; } .tight p { line-height: 1.35; } .ch p:last-child { widows: 4; }" if EN else ""}
 .after {{ padding-top: 34mm; }} .after p + p {{ margin-top: 5.5mm; }} .after .wish {{ font-style: italic; font-size: 14pt; }}
 .imprint {{ padding-top: 92mm; font-size: 9pt; color: #55555a; }} .imprint p + p {{ margin-top: 4mm; }}
 """
 
 
 # Главы, у которых на последнюю страницу уходили три-четыре строки: набраны чуть плотнее, и хвоста нет.
+# У английской книги такие главы находит сама сборка.
 TIGHT = {6, 10, 11, 16, 20, 22, 26, 59, 66}
 
 
 def pdf(jpg):
     from weasyprint import HTML
     import base64
-    toc = '<div class="toc"><h1>Содержание</h1>' + "".join(f"<h3>{own(p['name'])}</h3>" + "".join(f'<a href="#c{c["n"]}">{own(c["title"])}</a>' for c in p["chapters"]) for p in B["parts"]) + "</div>"
+    toc = f'<div class="toc"><h1>{W["toc"]}</h1>' + "".join(f"<h3>{own(p['name'])}</h3>" + "".join(f'<a href="#c{c["n"]}">{own(c["title"])}</a>' for c in p["chapters"]) for p in B["parts"]) + "</div>"
     def render(tight):
-        main = "".join(f'<div class="solo">{part(p)}</div>' + "".join(f'<section class="ch{" tight" if c["n"] in tight else ""}" id="c{c["n"]}">{body(c)}</section>' for c in p["chapters"]) for p in B["parts"])
-        return HTML(string=f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>{FULL}</title><meta name="author" content="{B["author"]}"><style>{PCSS}</style></head><body><div class="cover"><img src="data:image/jpeg;base64,{base64.b64encode(jpg).decode()}" alt="GAURANGA. {B["subtitle"]}"></div><div class="solo front">{FRONT}</div>{toc}{main}<div class="solo after">{AFTER}</div><div class="solo imprint">{IMPRINT}</div></body></html>').render()
+        main = "".join(f'<div class="solo" id="p{i}">{part(p)}</div>' + "".join(f'<section class="ch{" tight" if c["n"] in tight else ""}" id="c{c["n"]}">{body(c)}</section>' for c in p["chapters"]) for i, p in enumerate(B["parts"], 1))
+        return HTML(string=f'<!doctype html><html lang="{LANG}"><head><meta charset="utf-8"><title>{FULL}</title><meta name="author" content="{B["author"]}"><style>{PCSS}</style></head><body><div class="cover"><img src="data:image/jpeg;base64,{base64.b64encode(jpg).decode()}" alt="GAURANGA. {B["subtitle"]}"></div><div class="solo front">{FRONT}</div>{toc}{main}<div class="solo after" id="after">{AFTER}</div><div class="solo imprint">{IMPRINT}</div></body></html>').render()
 
-    q = render(TIGHT)
+    def spans(doc):
+        """Сколько страниц занимает каждая глава."""
+        at = {a: i for i, p in enumerate(doc.pages) for a in p.anchors}; n = [c["n"] for p in B["parts"] for c in p["chapters"]]; marks = sorted([at[f"c{k}"] for k in n] + [at[f"p{k}"] for k in range(1, len(B["parts"]) + 1)] + [at["after"]])
+        return {k: marks[marks.index(at[f"c{k}"]) + 1] - at[f"c{k}"] for k in n}
+
+    if EN: loose, close = spans(render(set())), spans(render(set(range(1, 86)))); tight = {k for k in loose if close[k] < loose[k]}; print("плотнее набраны главы", sorted(tight))
+    q = render(tight if EN else TIGHT)
     q.write_pdf(OUT / "GAURANGA.pdf")
     return len(q.pages)
 
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    jpg, size = covers(sys.argv[1]); epub(jpg, size); n = pdf(jpg)
+    jpg, size = covers(sys.argv[-1]); epub(jpg, size); n = pdf(jpg)
     (OUT / "files.json").write_text(json.dumps({"pages": n}) + "\n")
     print(n, *[f"{f.name} {f.stat().st_size}" for f in sorted(OUT.iterdir())], sep="\n")

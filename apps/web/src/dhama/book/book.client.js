@@ -1,9 +1,9 @@
 /* Страница книги: продолжить с того места, где человек остановился, и поделиться. */
 (() => {
-  const $ = (s) => document.querySelector(s); let m = {}; try { m = JSON.parse(localStorage.getItem("gauranga-book") || "{}"); } catch (e) { /* память закрыта */ }
+  const $ = (s) => document.querySelector(s); let m = {}; try { m = JSON.parse(localStorage.getItem(document.body.dataset.key) || "{}"); } catch (e) { /* память закрыта */ }
   if (m.pos && m.pct > 0) {
     const a = $("[data-read]"), p = $("[data-place]"); a.textContent = a.dataset.resume;
-    if (m.name) { p.textContent = ""; const s = document.createElement("span"); s.lang = "ru"; s.textContent = m.name; p.append(s, ` · ${m.pct}%`); p.hidden = false; }
+    if (m.name) { p.textContent = ""; const s = document.createElement("span"); s.textContent = m.name; p.append(s, ` · ${m.pct}%`); p.hidden = false; }
     const c = /^c(\d+)$/.exec(m.pos.s), li = c && $(`.contents a[data-n="${c[1]}"]`); if (li) { li.setAttribute("aria-current", "true"); document.querySelectorAll(".contents details").forEach((d) => { d.open = d.contains(li); }); }
   }
   /* на широком экране первая часть раскрыта сразу */

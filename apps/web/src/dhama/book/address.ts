@@ -1,7 +1,8 @@
-/** Адреса книги dāsa «GAURANGA!»: /gauranga-book и /gauranga-book/read, русские под /ru. Файлы лежат там же и отдаются как загрузка. */
+/** Адреса книги dāsa «GAURANGA!»: /gauranga-book и /gauranga-book/read, русские под /ru. Файлы русской книги лежат в /gauranga-book, английской в /gauranga-book/en, и отдаются как загрузка. */
 const PAGE = /^\/(?:(ru|en)\/)?gauranga-book(\/read)?(\/)?$/i;
-export const BOOK_FILE = /^\/gauranga-book\/GAURANGA\.(epub|pdf)$/;
-export const BOOK_NAME = "GAURANGA! Путь от эгоизма к чистой любви";
+export const BOOK_FILE = /^\/gauranga-book\/(en\/)?GAURANGA\.(epub|pdf)$/;
+/** Имя скачанного файла на языке книги. */
+export const bookName = (en: boolean) => (en ? "GAURANGA! The Path from Egoism to Pure Love" : "GAURANGA! Путь от эгоизма к чистой любви");
 
 export function bookAt(path: string): { page?: string; lang?: "ru" | "en"; move?: string } | null {
   const m = PAGE.exec(path); if (!m) return null;

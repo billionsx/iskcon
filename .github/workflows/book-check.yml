@@ -25,15 +25,15 @@ jobs:
         run: bunx tsc --noEmit -p . 2>&1 | grep -E "src/dhama/(book|life)|worker.ts" && exit 1 || echo "ошибок нет"
       - name: Сборка сайта
         working-directory: apps/web
-        run: bun run build && ls -la dist/book-pages dist/gauranga-book
+        run: bun run build && ls -la dist/book-pages dist/gauranga-book dist/gauranga-book/en
       - name: Воркер отвечает как задумано
         working-directory: apps/web
         run: |
           mkdir -p dist/books; (bunx wrangler dev --local --local-protocol https --port 8787 > /tmp/dev.log 2>&1 &)
           for i in $(seq 1 40); do curl -sk -o /dev/null https://localhost:8787/robots.txt && break; sleep 1; done
           see() { curl -sk -D /tmp/h -o /tmp/b -w "%{http_code} %{redirect_url} %{content_type} %{size_download}" "https://localhost:8787$1"; echo "  $1  $(grep -o '<title>[^<]*' /tmp/b | head -1) $(grep -ao '<html lang="[a-z]*' /tmp/b | head -1) $(grep -i '^content-disposition' /tmp/h)"; }
-          for u in /gauranga-book /ru/gauranga-book /gauranga-book/read /ru/gauranga-book/read /en/gauranga-book /ru/gauranga-book/ /gauranga-book/GAURANGA.epub /gauranga-book/GAURANGA.pdf /gauranga-book/cover-480.webp / /ru /praudha-maya; do see "$u"; done | tee /tmp/seen
-          [ "$(grep -c '^200' /tmp/seen)" -ge 10 ] || { tail -40 /tmp/dev.log; exit 1; }
+          for u in /gauranga-book /ru/gauranga-book /gauranga-book/read /ru/gauranga-book/read /en/gauranga-book /ru/gauranga-book/ /gauranga-book/GAURANGA.epub /gauranga-book/GAURANGA.pdf /gauranga-book/en/GAURANGA.epub /gauranga-book/en/GAURANGA.pdf /gauranga-book/cover-480.webp /gauranga-book/en/cover-480.webp / /ru /praudha-maya; do see "$u"; done | tee /tmp/seen
+          [ "$(grep -c '^200' /tmp/seen)" -ge 13 ] || { tail -40 /tmp/dev.log; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: dist
@@ -61,10 +61,10 @@ jobs:
           name: dist
           path: dist
       - run: mkdir g && cp tools/dhama/book-gauge.mjs g/ && cd g && npm init -y > /dev/null && npm i playwright@1 > /dev/null && npx playwright install webkit chromium
-      - run: cd g && node book-gauge.mjs ../dist ${{ matrix.dev }}
+      - run: cd g && (BOOK=en node book-gauge.mjs ../dist ${{ matrix.dev }} & node book-gauge.mjs ../dist ${{ matrix.dev }}; wait)
       - name: Chrome
         if: matrix.dev == 'half' || matrix.dev == 'mac'
-        run: cd g && mv out safari && CHROME=1 node book-gauge.mjs ../dist ${{ matrix.dev }} && mv out/${{ matrix.dev }}.txt out/chrome-${{ matrix.dev }}.txt && for f in out/shots/*; do mv "$f" "out/shots/chrome-$(basename "$f")"; done && cp -R safari/. out/
+        run: cd g && mv out safari && CHROME=1 node book-gauge.mjs ../dist ${{ matrix.dev }} && CHROME=1 BOOK=en node book-gauge.mjs ../dist ${{ matrix.dev }} && for f in out/*.txt; do mv "$f" "out/chrome-$(basename "$f")"; done && for f in out/shots/*; do mv "$f" "out/shots/chrome-$(basename "$f")"; done && cp -R safari/. out/
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -95,11 +95,11 @@ jobs:
         run: |
           S=https://mahabhava.com; pip3 install -q --break-system-packages epubcheck pymupdf
           for u in /gauranga-book /ru/gauranga-book /gauranga-book/read /ru/gauranga-book/read /en/gauranga-book /ru /; do curl -s -o b -w "%{http_code} %{size_download} %{redirect_url} $u " $S$u; grep -o '<title>[^<]*' b | head -1; done
-          for e in epub pdf; do curl -s -D h -o g.$e $S/gauranga-book/GAURANGA.$e; grep -iE '^(HTTP|content-type|content-disposition)' h; cmp g.$e apps/web/public/gauranga-book/GAURANGA.$e && echo "файл $e тот же"; done
+          for d in "" en/; do for e in epub pdf; do g=g${d%/}.$e; curl -s -D h -o $g $S/gauranga-book/${d}GAURANGA.$e; grep -iE '^(HTTP|content-type|content-disposition)' h; cmp $g apps/web/public/gauranga-book/${d}GAURANGA.$e && echo "файл $d$e тот же"; done; done
           python3 -c "
           from epubcheck import EpubCheck; import pymupdf
-          print('EPUB открывается:', EpubCheck('g.epub').valid); d = pymupdf.open('g.pdf'); print('PDF открывается:', len(d), 'страниц;', d[6].get_text()[:60])"
+          for g in ('g', 'gen'): print('EPUB открывается:', EpubCheck(g + '.epub').valid); d = pymupdf.open(g + '.pdf'); print('PDF открывается:', len(d), 'страниц;', d[6].get_text()[:60])"
       - run: mkdir g && cp tools/dhama/book-gauge.mjs g/ && cd g && npm init -y > /dev/null && npm i playwright@1 > /dev/null && npx playwright install webkit
-      - run: cd g && for d in iphone ipad mac; do LIVE=https://mahabhava.com node book-gauge.mjs - $d & done; wait
+      - run: cd g && for d in iphone ipad mac; do LIVE=https://mahabhava.com BOOK=en node book-gauge.mjs - $d & LIVE=https://mahabhava.com node book-gauge.mjs - $d & done; wait
       - env: { TOKEN: "${{ github.token }}" }
         run: sh tools/dhama/shots-push.sh g/out book-shots-live
