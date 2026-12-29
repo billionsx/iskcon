@@ -53,4 +53,4 @@ main h1 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spaci
 /* текст бхаджана */
 .verses { margin-top: 48px; padding: 0 0 0 2em; display: grid; gap: 28px; }
 .verses li::marker { color: var(--ink-2); font-size: var(--t-card); }
-.verses li { padding-left: 8px; white-space: pre-line; font-family: Georgia, serif; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); }
+.verses li { padding-left: 8px; white-space: pre-line; font-family: Georgia, serif; }

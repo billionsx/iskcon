@@ -3,7 +3,6 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { footBar, globalBar, localBar, nextBar, type Menu } from "../../dhama/menu/menu";
-import { HEADS } from "../../dhama/persons/heads";
 import texts from "./texts.json";
 import { ACHARYAS, KINDS, MARK, WORKS } from "./works";
 
@@ -18,7 +17,6 @@ export function check(): string[] {
     if ((!w.open || w.text) && w.href !== `/acharya-books/works/${w.id}`) bad.push(`${w.id}: текст не открыт, адрес должен вести на его страницу`);
   }
   for (const w of WORKS) if (w.in && !ids.has(w.in)) bad.push(`${w.id}: нет сборника «${w.in}»`);
-  for (const a of Object.values(ACHARYAS)) if (a.slug && !HEADS.some((h) => h.slug === a.slug)) bad.push(`нет страницы /${a.slug}`);
   const T = texts as Record<string, string[]>; for (const w of WORKS) if (!!w.text !== !!T[w.id]?.length) bad.push(`${w.id}: текст и отметка о нём расходятся`); for (const k of Object.keys(T)) if (!ids.has(k)) bad.push(`${k}: текст без записи в списке`);
   return bad;
 }

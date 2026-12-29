@@ -17059,12 +17059,97 @@
     "en": "Kothāya go premamayi rādhe rādhe",
     "ru": "Котхая го премамайи Радхе Радхе"
    },
+   "about": {
+    "en": "He sang this song, and a disciple wrote it down",
+    "ru": "Он пел эту песню, ученик её записал"
+   },
+   "year": "1898",
    "lang": [
     "bn"
    ],
    "href": "/acharya-books/works/kothaya-go-premamayi",
    "open": true,
    "text": true
+  },
+  {
+   "id": "jagannatha-dasa-amalajoda-kirtana",
+   "by": "jdb",
+   "kind": "saying",
+   "title": {
+    "en": "Kīrtana in Āmalājoḍā",
+    "ru": "Киртан в Амаладжоре"
+   },
+   "year": "1892",
+   "about": {
+    "en": "Lines of the kīrtana that he sang at the opening of the Prapannāśrama",
+    "ru": "Строки киртана, который он пел на открытии Прапаннашрама"
+   },
+   "source": {
+    "en": "Sajjana-toṣaṇī, volume 4, issue 2, written down by Śrīla Bhaktivinoda Ṭhākura",
+    "ru": "«Саджджана-тошани», том 4, номер 2, записал Шрила Бхактивинода Тхакур"
+   },
+   "note": {
+    "en": "He left no books. What has come down to us was written down by others.",
+    "ru": "Книг он не оставил. До нас дошло то, что записали другие."
+   },
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/jagannatha-dasa-amalajoda-kirtana",
+   "open": false
+  },
+  {
+   "id": "jagannatha-dasa-mayapura-temples",
+   "by": "jdb",
+   "kind": "saying",
+   "title": {
+    "en": "On the temples of Māyāpura",
+    "ru": "О храмах Маяпура"
+   },
+   "year": "1893",
+   "about": {
+    "en": "His words at the festival of the Lord's appearance at the birthplace",
+    "ru": "Его слова в праздник явления Господа на месте Его рождения"
+   },
+   "source": {
+    "en": "Sajjana-toṣaṇī, volume 4, issue 12, written down by Śrīla Bhaktivinoda Ṭhākura",
+    "ru": "«Саджджана-тошани», том 4, номер 12, записал Шрила Бхактивинода Тхакур"
+   },
+   "note": {
+    "en": "He left no books. What has come down to us was written down by others.",
+    "ru": "Книг он не оставил. До нас дошло то, что записали другие."
+   },
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/jagannatha-dasa-mayapura-temples",
+   "open": false
+  },
+  {
+   "id": "jagannatha-dasa-garden",
+   "by": "jdb",
+   "kind": "saying",
+   "title": {
+    "en": "On service in the garden",
+    "ru": "О служении в огороде"
+   },
+   "about": {
+    "en": "His instruction to two disciples",
+    "ru": "Его наставление двум ученикам"
+   },
+   "source": {
+    "en": "Told by Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda on 21 December 1927",
+    "ru": "Рассказал Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада 21 декабря 1927 года"
+   },
+   "note": {
+    "en": "He left no books. What has come down to us was written down by others.",
+    "ru": "Книг он не оставил. До нас дошло то, что записали другие."
+   },
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/jagannatha-dasa-garden",
+   "open": false
   }
  ]
 }
