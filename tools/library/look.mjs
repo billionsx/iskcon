@@ -28,6 +28,9 @@ try {
   for (const [l, R, W] of [["en", "/prabhupada-books", { fav: "Add to favorites", more: "More", next: "Next" }], ["ru", "/ru/prabhupada-books", { fav: "В избранное", more: "Ещё", next: "Вперёд" }]]) {
     const p = await page();
     await go(p, R); await shot(p, `${l}-1-shelf`); await wideText(p, l + " полка");
+    if (w < 834) { await p.locator(".gn-burger").click(); await wait(p, 900); ok(await p.locator(".gn-top").first().isVisible(), l + " меню сайта открывается"); await shot(p, `${l}-0-menu`); await p.locator(".gn-burger").click(); await wait(p, 700); }
+    else { await p.locator(".gn-top").nth(1).focus(); await p.keyboard.press("Tab"); await p.keyboard.press("Enter"); await wait(p, 900); ok(await p.locator(".gn.open").count() === 1, l + " меню сайта открывается"); await shot(p, `${l}-0-menu`); await p.keyboard.press("Escape"); await wait(p, 600); }
+    await p.evaluate(() => document.querySelector(".gf").scrollIntoView()); await shot(p, `${l}-0-foot`); await wideText(p, l + " подвал"); await p.evaluate(() => { document.querySelector(".lib-main").scrollTop = 0; });
     ok(await p.locator(".lib-grid article").count() >= 2, `${l} полка: книг ${await p.locator(".lib-grid article").count()}`);
     await p.evaluate(() => { const m = document.querySelector(".lib-main"); m.scrollTop = m.scrollHeight; }); for (const x of await p.locator(".lib-more > button").all()) await x.click(); await shot(p, `${l}-2-shelf-end`);
     await go(p, R + "/nectar-of-instruction"); await see(p, ".bk", l + " страница книги"); await shot(p, `${l}-3-book`); await wideText(p, l + " книга");
@@ -44,7 +47,8 @@ try {
     await p.locator(".lib-hit").first().click(); await wait(p, 1200); ok(p.url().split("/").length > 6, l + " из поиска в книгу: " + p.url().slice(O.length)); await shot(p, `${l}-12-from-search`);
     await go(p, R); ok(await p.locator(".lib-today section").count() >= 1, l + " на полке стоит «Продолжить чтение» или цель"); await shot(p, `${l}-13-shelf-after`);
     if (l === "en") { await go(p, R + "/beyond-birth-and-death/1"); await see(p, ".rd-chapter .rd-p", "en проза"); await shot(p, "en-14-prose"); await go(p, R + "/sri-isopanisad/1/invocation"); await see(p, ".rd-verse", "en мантра"); await shot(p, "en-15-mantra"); }
-    const links = await p.evaluate(() => [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href"))); ok(links.every((x) => /^\/(ru)?($|\/?(ru\/)?prabhupada-books)/.test(x)), l + " ссылки наружу только на сайт Дхамы и в книги: " + [...new Set(links)].slice(0, 6).join(" "));
+    const links = await p.evaluate(() => [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href"))); const far = [...new Set(links)].filter((x) => !x.startsWith("/") && !/^https:\/\/(www\.instagram\.com|t\.me)\//.test(x)); ok(!far.length, l + " ссылки ведут только по сайту Дхамы и в её каналы: " + far.slice(0, 6).join(" "));
+    ok(links.filter((x) => (l === "ru" ? /^\/ru(\/|$)/ : /^\/(?!ru(\/|$))/).test(x)).length > 20, l + " с полки есть путь на страницы сайта на своём языке");
     await p.context().close();
     const d = await page("dark"); await go(d, R); await shot(d, `${l}-dark-1`); await go(d, R + "/nectar-of-instruction"); await shot(d, `${l}-dark-2`); await go(d, R + "/nectar-of-instruction/1/1"); await shot(d, `${l}-dark-3`); await d.context().close();
     const t = await page(); await t.setViewportSize({ width: 820, height: 1160 }); await go(t, R + "/print?work=noi&pdf=chapter&n=1&cover=1"); ok(await t.waitForFunction("window.__pdfReady===true", null, { timeout: 20000 }).then(() => 1, () => 0), l + " печать главы готова"); if (dev === "mac") await t.screenshot({ path: `out/${tag}-${l}-print.png`, clip: { x: 0, y: 0, width: 820, height: 2400 }, fullPage: true }); await t.context().close();

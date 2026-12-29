@@ -1,5 +1,5 @@
 /** Полка: карточки книг ISKCON ONE LOVE, поиск по названию, группы, «Продолжить чтение» и дневная цель. */
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { BOOKS, AUDIO_WORKS, bookFullTitle } from "../books";
 import { BookHeroCard } from "../BookHeroCard";
 import { ContinueShelf, ReadingGoalCard } from "../BooksHub";
@@ -29,7 +29,7 @@ function List({ title, items }: { title: string; items: { title: string; note?: 
   );
 }
 
-export default function LibShelf({ group, onGroup, onNavigate, onBookMenu, flash }: { group: string; onGroup: (g: string) => void; onNavigate: (p: string) => void; onBookMenu: (work: string, id: string) => void; flash: (m: string) => void }) {
+export default function LibShelf({ group, onGroup, onNavigate, onBookMenu, flash, tools, foot }: { tools?: ReactNode; foot?: ReactNode; group: string; onGroup: (g: string) => void; onNavigate: (p: string) => void; onBookMenu: (work: string, id: string) => void; flash: (m: string) => void }) {
   const [q, setQ] = useState("");
   const groups = useMemo(shelf, []);
   const all = groups.flatMap((g) => g.works), w = flat(q).trim();
@@ -38,8 +38,9 @@ export default function LibShelf({ group, onGroup, onNavigate, onBookMenu, flash
   const recent = recentReadings(4).filter((r) => BOOKS[r.work]);
   const started = recent.length > 0 || readingMinutesToday() > 0;   // цель на день — после первого чтения
   const other = LANG === "ru" ? elsewhere() : [];
-  return (
+  return (<>
     <div className="lib-shelf">
+      {tools && <div className="lib-tools">{tools}</div>}
       <HubHeader eyebrow={tx("Библиотека")} title={tx("Книги Шрилы Прабхупады")} />
       <HubSearch value={q} onChange={setQ} placeholder={tx("Название книги")} ariaLabel={tx("Поиск по библиотеке")} onSubmit={() => { if (list[0]) onNavigate(bookPath(list[0])); }} />
       {groups.length > 1 && <FilterChips ariaLabel={tx("Разделы")} active={group} onChange={onGroup} items={[{ id: "all", label: tx("Все"), count: all.length }, ...groups.map((g) => ({ id: g.group.id, label: g.group.name[LANG], count: g.works.length }))]} />}
@@ -55,5 +56,6 @@ export default function LibShelf({ group, onGroup, onNavigate, onBookMenu, flash
         <List title={tx("Готовятся")} items={waiting().map((b) => ({ title: b.title, note: b.year }))} />
       </>}
     </div>
-  );
+    {foot}
+  </>);
 }
