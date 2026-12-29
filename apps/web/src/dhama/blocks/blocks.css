@@ -6,7 +6,7 @@
 .mds.mds.mds .ab { position: relative; padding: var(--section) 0; --ab-blue: rgb(41, 151, 255); --ab-disc: rgba(66, 66, 69, 0.72); --ab-mark: rgb(245, 245, 247); --ab-new: rgb(255, 121, 27); --ab-edge: max(var(--gutter), calc((100vw - var(--column)) / 2)); color: var(--ink); font-family: var(--font-text); }
 .mds.mds.mds .ab[data-light] {
   --ink: var(--s-ink); --ink-2: var(--s-ink-2); --ink-3: var(--s-ink-2); --mds-ink: var(--s-ink); --mds-ink-2: var(--s-ink-2); --mds-ink-3: var(--s-ink-2); --mds-card: var(--s-card); --mds-line: var(--s-line);
-  --mds-gold-a: var(--s-ink-2); --mds-gold-b: var(--s-ink); --ab-blue: var(--s-blue); --ab-disc: var(--s-disc); --ab-mark: var(--s-ink); --ab-new: var(--s-new);
+  --mds-soft: var(--s-ink); --mds-mute: var(--s-ink-2); --mds-gold-a: var(--s-ink-2); --mds-gold-b: var(--s-ink); --ab-blue: var(--s-blue); --ab-disc: var(--s-disc); --ab-mark: var(--s-ink); --ab-new: var(--s-new);
 }
 .mds.mds.mds .ab-white { background: var(--s-1); } .mds.mds.mds .ab-grey { background: var(--s-2); } .mds.mds.mds .ab-black { background: rgb(0, 0, 0); }
 .mds.mds.mds .ab-white + .ab-white, .mds.mds.mds .ab-grey + .ab-grey, .mds.mds.mds .ab-black + .ab-black { padding-top: 0; }
@@ -130,7 +130,7 @@
 .mds.mds.mds .ab-tone .mds-arrow { background: var(--s-disc); color: var(--s-ink-2); } .mds.mds.mds .ab-tone .mds-more-quiet { background: var(--s-disc); }
 .mds.mds.mds .ab-tone .mds-roster li, .mds.mds.mds .ab-tone .mds-links, .mds.mds.mds .ab-tone .mds-links li { border-color: var(--s-line); }
 @media (min-width: 735px) { .mds.mds.mds .ab-tone .mds-mile { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 40px; } }
-.mds.mds.mds .ab-tone .mds-words span { color: rgba(var(--s-rgb), clamp(0.3, calc(var(--p, 0) * (var(--n) + 6) - var(--i)), 1)); }
+.mds.mds.mds .ab-tone .mds-words span { color: rgba(var(--s-rgb), clamp(0.5, calc(var(--p, 0) * (var(--n) + 6) - var(--i)), 1)); }
 .mds.mds.mds .ab-tone .mds-text { max-width: 44em; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink); text-wrap: pretty; }
 .mds.mds.mds .ab-tone .mds-aside-go a:first-child, .mds.mds.mds .ab-tone .mds-more:not(.mds-more-quiet) { background: rgb(0, 113, 227); color: rgb(255, 255, 255); } .mds.mds.mds .ab-tone .mds-aside-go a + a { color: var(--ab-blue); }
 

@@ -487,7 +487,7 @@ const FLATS: Record<string, Draw> = Object.fromEntries(Object.keys(PLATES).map((
 const drawPlain: Draw = (g, w, h) => { g.clearRect(0, 0, w, h); };
 export const SCENES = { union: drawPlain, plain: drawPlain, orbit: drawOrbit, vines: drawVines, journey: drawJourney, goloka: drawGoloka, wait: drawWait, hidden: drawHidden, dharma: drawDharma, braid: drawBraid, one: drawOne, tree: drawTree, oceans: drawOceans, drop: drawDrop, garland: drawGarland, name: drawPlain, hill: drawHill, years: drawYears, lamps: drawLamps, voyage: drawVoyage, seed: drawSeed, pillars: drawPillars, dawn: drawPillars, lotuses: drawPillars, candles: drawPillars, };
 /** Сколько действия проходит на входе: сцена встаёт уже живой, а не пустой. */
-const LEAD: Partial<Record<keyof typeof SCENES, number>> = { union: 0.04, orbit: 0.08, vines: 0.34, wait: 0.12, hidden: 0.42, dharma: 0.2, braid: 0.12, one: 0.06, tree: 0.08, oceans: 0.12, drop: 0.16, garland: 0.1, name: 0.04, hill: 0.42, years: 0.22, lamps: 0.16, voyage: 0.04, seed: 0.06, pillars: 0.08, dawn: 0.08, lotuses: 0.08, };
+const LEAD: Partial<Record<keyof typeof SCENES, number>> = { union: 0.04, orbit: 0.08, vines: 0.34, wait: 0.12, hidden: 0.42, dharma: 0.2, braid: 0.12, one: 0.06, tree: 0.2, oceans: 0.12, drop: 0.16, garland: 0.1, name: 0.04, hill: 0.42, years: 0.22, lamps: 0.16, voyage: 0.04, seed: 0.06, pillars: 0.08, dawn: 0.26, lotuses: 0.08, };
 /** Где кончается рисунок сцены, в долях её холста: [телефон, широкий экран]. Слово владельца 28.12.2026 о древе и светильниках:
  *  «Наляписто» — слова лежали на рисунке. Теперь на экране один образ, а под ним слова: холст растягивается так, чтобы
  *  этот край пришёлся ровно над первой строкой, сколько бы строк ни было и какой бы ни был телефон. */
