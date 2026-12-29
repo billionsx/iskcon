@@ -28,7 +28,8 @@ jobs:
       - name: Мерка
         run: |
           cd /tmp/pw; N=$(echo "$LIST" | tr ',' '\n' | wc -l | tr -d ' ')
-          if [ "$MODE" = shots ]; then if [ "$SCENES" != all ] && [ "$SCENES" != calm:all ] && [ "$PART" != 0 ]; then exit 0; fi; node gauge.mjs shots http://localhost:8098 $RUN "$SCENES" "$PART/$N"; else node gauge.mjs "$MODE" http://localhost:8098 $RUN "$PART" "$N"; fi
+          U=http://localhost:8098; case "$SCENES" in live:*) U=https://mahabhava.com; SCENES=${SCENES#live:};; esac   # live:all — снимки живого сайта
+          if [ "$MODE" = shots ]; then if [ "$SCENES" != all ] && [ "$SCENES" != calm:all ] && [ "$PART" != 0 ]; then exit 0; fi; node gauge.mjs shots "$U" $RUN "$SCENES" "$PART/$N"; else node gauge.mjs "$MODE" http://localhost:8098 $RUN "$PART" "$N"; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "gauge-${{ strategy.job-index }}", path: /tmp/pw/out, retention-days: 3, if-no-files-found: ignore }
