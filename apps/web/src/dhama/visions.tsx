@@ -152,25 +152,34 @@ const DUST = (() => { const r = seeded(63); return Array.from({ length: 110 }, (
 let facing = ""; const face = () => facing || (facing = (typeof document !== "undefined" && getComputedStyle(document.documentElement).getPropertyValue("--font-display")) || "system-ui, sans-serif");
 
 /* ── гирлянда: 108 бусин, и каждая загорается с повторением Имени ── */
-/** Чётки из туласи: шестнадцать поворотов одной точёной бусины под одним светом (tools/dhama/film/mala.py). Не нарисованы, а сняты в объёме:
- *  «Полностью руководствуйся опытом Apple.com», «Говардхан и глобус остаются, рисованное уходит» (владелец, 28.12.2026). */
+/** Чётки из туласи: 108 бусин и большая 109-я внизу, каждая выточена в форме мриданги, широкий торец смотрит против хода нити (слово владельца
+ *  29.12.2026: «Проверь 108 ли там бусин и 109я большая. Их лучше изобразить каждую в форме мриданги из туласи»). Лист — тридцать два поворота
+ *  одной бусины под одним светом (tools/dhama/film/mala.py), остаток поворота доделывает холст. Счёт идёт бусина за бусиной: та, на которой он
+ *  сейчас, и её соседки становятся крупнее, поэтому и на iPhone за прокрутку разглядишь все 108. */
+const BEADS = 108, HEAD = 1.9;
+let oval: { key: string; at: Float32Array; len: number } | null = null;   // путь вдоль нити меряется один раз на размер экрана
+const measure = (rx: number, ry: number) => {
+  const key = `${rx.toFixed(1)}|${ry.toFixed(1)}`; if (oval?.key === key) return oval; const N = 1440, at = new Float32Array(N + 1); let x = 0, y = ry;
+  for (let i = 1; i <= N; i++) { const f = Math.PI / 2 + (i / N) * TAU, nx = Math.cos(f) * rx, ny = Math.sin(f) * ry; at[i] = at[i - 1] + Math.hypot(nx - x, ny - y); x = nx; y = ny; }
+  return (oval = { key, at, len: at[N] });
+};
 const drawGarland: Draw = (g, w, h, p, t) => {
-  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const sheet = sprite(mala), cell = sheet ? sheet.naturalWidth / 4 : 0;
+  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const sheet = sprite(mala), cell = sheet ? sheet.naturalWidth / 8 : 0;
   const small = w < 735, cap = small ? 46 : 0, rx = small ? w / 2 - 34 : Math.min(w * 0.4, h * 0.72), ry = small ? (h - cap) / 2 - 34 : h * 0.41, cx = w / 2, cy = (h + cap) / 2;   // телефон: поля от краёв и от шапки одинаковые, сияние не обрезано
-  const len = Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry))), size = len / 108.75, lit = p * 1.12 * 108, HEAD = 1.5;
-  // бусины стоят через равные промежутки, а не гуще на изгибах; круг замыкается ровно на головной бусине внизу
-  let f = Math.PI / 2, k = 0, run = 0, hx = 0, hy = 0; const bit = TAU / 4320, all: [number, number, number, number][] = []; aura(g, cx, cy, Math.max(rx, ry) * 1.1, 0.05 + 0.13 * smooth(p));
-  for (let s = 0; s < 4320 && k < 109; s++) {
-    const x = Math.cos(f) * rx, y = Math.sin(f) * ry, nx = Math.cos(f + bit) * rx, ny = Math.sin(f + bit) * ry;
-    if (run <= 0) { all.push([cx + x, cy + y, Math.atan2(ny - y, nx - x), k]); run += k === 0 || k === 108 ? size * (0.5 + HEAD / 2) : size; k++; }
-    run -= Math.hypot(nx - x, ny - y); f += bit;
-  }
-  if (sheet) for (const [x, y, a, n] of all) {
-    const on = n === 0 ? 1 : smooth(lit - n + 0.5), now = Math.exp(-Math.pow((lit - n) / 1.6, 2)), sway = Math.sin(t * 0.7 + n * 0.12) * h * 0.0012, r = (size / 1.13) * 0.8 * (n === 0 ? HEAD : 1) * (1 + 0.1 * now); const q = ((Math.round(a / (Math.PI / 16)) % 16) + 16) % 16, sx = (q % 4) * cell, sy = Math.floor(q / 4) * cell;
-    g.globalCompositeOperation = "source-over"; g.globalAlpha = 0.3 + 0.7 * on; g.drawImage(sheet, sx, sy, cell, cell, x - r, y - r + sway, r * 2, r * 2); g.globalCompositeOperation = "lighter"; const warm = 0.22 * on + 0.75 * now; if (warm > 0.02) { g.globalAlpha = Math.min(1, warm); g.drawImage(sheet, sx, sy, cell, cell, x - r, y - r + sway, r * 2, r * 2); }
-  }
-  for (const [x, y, , n] of all) if (n <= lit) { hx = x; hy = y; }
-  g.globalCompositeOperation = "lighter"; light(g, hx, hy, size * 3.4, lit < 109 ? 0.55 : 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
+  const { at, len } = measure(rx, ry), lit = p * 1.12 * BEADS, near = small ? 1.25 : 0.55, big = (n: number) => 1 + near * Math.exp(-Math.pow((lit - n) / 2.4, 2));
+  // место каждой бусины — её размер; вместе они и большая занимают весь круг, поэтому он замыкается ровно
+  let sum = HEAD; for (let n = 1; n <= BEADS; n++) sum += big(n); const size = len / sum; let run = (HEAD / 2) * size, j = 0, hx = cx, hy = cy + ry;
+  aura(g, cx, cy, Math.max(rx, ry) * 1.1, 0.05 + 0.13 * smooth(p));
+  const bead = (n: number, s: number, k: number) => {
+    while (j < 1439 && at[j + 1] < s) j++; const f = Math.PI / 2 + ((j + (s - at[j]) / Math.max(0.001, at[j + 1] - at[j])) / 1440) * TAU; const x = cx + Math.cos(f) * rx, y = cy + Math.sin(f) * ry, a = Math.atan2(Math.cos(f) * ry, -Math.sin(f) * rx);
+    if (n <= lit) { hx = x; hy = y; } if (!sheet) return; const on = n === 0 ? 1 : smooth(lit - n + 0.5), now = Math.exp(-Math.pow((lit - n) / 1.6, 2)), sway = Math.sin(t * 0.7 + n * 0.12) * h * 0.0012;
+    const u = a / (Math.PI / 16), q0 = Math.round(u), q = ((q0 % 32) + 32) % 32, r = (size * k * 0.8) / 1.256, sx = (q % 8) * cell, sy = Math.floor(q / 8) * cell;
+    g.save(); g.translate(x, y + sway); g.rotate((u - q0) * (Math.PI / 16)); g.globalCompositeOperation = "source-over"; g.globalAlpha = 0.34 + 0.66 * on; g.drawImage(sheet, sx, sy, cell, cell, -r, -r, r * 2, r * 2);
+    const warm = 0.2 * on + 0.6 * now; if (warm > 0.02) { g.globalCompositeOperation = "lighter"; g.globalAlpha = Math.min(1, warm); g.drawImage(sheet, sx, sy, cell, cell, -r, -r, r * 2, r * 2); } g.restore();
+  };
+  for (let n = 1; n <= BEADS; n++) { const k = big(n); run += (k / 2) * size; bead(n, run, k); run += (k / 2) * size; }
+  if (lit < 1 || lit > BEADS) { hx = cx; hy = cy + ry; } j = 0; bead(0, 0, HEAD);
+  g.globalCompositeOperation = "lighter"; light(g, hx, hy, size * 3.4, lit < BEADS + 1 ? 0.5 : 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
 };
 
 /* ── Святое имя: сначала звук, из него — надпись «Харе Кришна», а из неё открываются Они Сами ──

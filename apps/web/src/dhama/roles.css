@@ -17,13 +17,13 @@
 .mds.mds .mds-pin .mds-rest { text-wrap: balance; }   /* имя Гауранга Махапрабху не рвётся, поэтому строки сцен делятся поровну */
 .mds.mds .mds-head + .mds-rest { margin-top: 20px; } .mds.mds .mds-rest + .mds-head { margin-top: 32px; }
 /* «Комментарий…» под стихом всегда одна мелкая серая строка, на двух языках */
-.mds.mds .mds-src:not(.sun *) small { font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: rgb(134, 134, 139); }
+.mds.mds .mds-src small { font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: rgb(134, 134, 139); }
 /* где слова стоят по центру, продолжение стоит по той же середине */
 .mds.mds :is(.mds-vision, .mds-union, .mds-earth, .is-film) figure .mds-rest, .mds.mds :is(.mds-quote, .mds-signs-end, .mds-proof-grid.one, .mds-sign) .mds-rest { margin-left: auto; margin-right: auto; }
 .mds.mds .mds-vision:is(.is-name, .is-journey) figure .mds-rest { margin-left: 0; margin-right: 0; } @media (orientation: landscape) { .mds.mds .mds-vision:is(.is-orbit, .is-wait, .is-pillars, .is-seed, .is-drop, .is-dawn, .is-tree, .is-one, .is-lotuses) figure .mds-rest { margin-left: 0; margin-right: 0; } }
 @media (orientation: landscape) { .mds.mds .mds-vision.is-goloka figure .mds-rest { margin-left: 0; margin-right: 0; } }
 .mds.mds .mds-tale-row.lead .mds-head { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
-.mds.mds :is(.mds-tale-row.lead p, .mds-tale-row p, .mds-reason p, .mds-bridge p, .mds-story blockquote.own, .mds-vision blockquote.own, .mds-aside blockquote.own) { max-width: none; }
+.mds.mds :is(.mds-tale-row.lead p, .mds-tale-row p, .mds-reason p, .mds-story blockquote.own, .mds-vision blockquote.own, .mds-aside blockquote.own) { max-width: none; }
 
 /* писание и слова ачарьев: один спокойный вес, одна мерка */
 .mds.mds :is(.mds-quote:not(.mds-own), .mds-proof-grid, .mds-proofs, .mds-way-say, .mds-union, .mds-vision, .mds-chain-say, .mds-chain-next, .mds-story, .mds-dates, .mds-books-say, .mds-ways, .mds-dance-quotes, .mds-forms, .mds-summit, .mds-tale, .mds-aside, .mds-heard, .mds-kin, .mds-full-quotes, .mds-signs-proof, .mds-reason, .mds-voices) blockquote:not(.own) { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); font-weight: 400; }
