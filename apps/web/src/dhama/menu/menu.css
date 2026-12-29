@@ -98,7 +98,7 @@
 .ln .ln-open { color: var(--m-ink); background: var(--m-strip); box-shadow: 0 0 0 1px var(--m-ring); } .ln .ln-open:hover { background: var(--m-over); }
 .ln .ln-go { background: rgb(0, 113, 227); color: rgb(255, 255, 255); } .ln .ln-go:hover { background: rgb(0, 118, 223); } .ln .ln-go:active { background: rgb(0, 110, 219); }
 /* узкий iPhone: имя страницы стоит целиком, без многоточия */
-@media (max-width: 440px) { .ln-strip.long .ln-go { display: none; } .ln-strip { gap: 8px; } .ln .ln-name { font-size: min(var(--t-strip), 4.6vw); } }
+@media (max-width: 440px) { .ln-strip.long .ln-go { display: none; } .ln-strip { gap: 8px; } .ln .ln-name { font-size: min(var(--t-strip), 4.6vw); } .ln .full .ln-name { font-size: var(--t-name); letter-spacing: var(--k-name); } }
 
 /* карточка: строка раскрывается в неё, край один и тот же */
 .ln-card { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 10px); left: 10px; right: 10px; max-width: 1024px; margin: 0 auto; border-radius: 32px; background: var(--m-body); box-shadow: 0 0 0 1px var(--m-line); opacity: 0; visibility: hidden; clip-path: inset(0 0 calc(100% - 52px) 0 round 18px); transition: clip-path 0.4s ease-out, opacity 0.1s 0.3s ease-out, visibility 0s 0.4s; }
