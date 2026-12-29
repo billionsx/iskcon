@@ -1,5 +1,12 @@
 {
  "en": {
+  "bstharmonist": {
+   "chapters": 3,
+   "prose": 1,
+   "rev": "72be78b6cd",
+   "verses": 0,
+   "words": 6369
+  },
   "bvbhagavat": {
    "chapters": 1,
    "prose": 1,
@@ -16,6 +23,14 @@
   }
  },
  "ru": {
+  "bstharmonist": {
+   "chapters": 3,
+   "in": "en",
+   "prose": 1,
+   "rev": "72be78b6cd",
+   "verses": 0,
+   "words": 6369
+  },
   "bvbhagavat": {
    "chapters": 1,
    "in": "en",

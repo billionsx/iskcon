@@ -164,6 +164,33 @@
     "en": "Sri Gaudiya Math, Calcutta",
     "ru": "Шри Гаудия Матх, Калькутта"
    }
+  },
+  {
+   "id": "bstharmonist",
+   "slug": "the-harmonist",
+   "photo": 1,
+   "group": "bst",
+   "by": "bst",
+   "title": {
+    "en": "The Harmonist",
+    "ru": "«Гармонист»"
+   },
+   "year": {
+    "en": "1930",
+    "ru": "1930"
+   },
+   "about": {
+    "en": "Speeches printed in the English edition of Sajjana-toṣaṇī.",
+    "ru": "Речи, напечатанные в английском издании «Саджджана-тошани»."
+   },
+   "edition": {
+    "en": "The text follows the issues of March, July and November 1930.",
+    "ru": "Текст по номерам за март, июль и ноябрь 1930 года."
+   },
+   "publisher": {
+    "en": "Sri Gaudiya Math, Calcutta",
+    "ru": "Шри Гаудия Матх, Калькутта"
+   }
   }
  ],
  "waiting": [
