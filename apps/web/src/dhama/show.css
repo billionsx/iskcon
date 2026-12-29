@@ -513,6 +513,12 @@
 }
 @media (max-width: 734px) { .mds-turn cite { padding-right: 48px; } }   /* справа внизу стоит кнопка «дальше» */
 .mds-calm .mds-turn .mds-step { position: static; opacity: 1; transform: none; } .mds-calm .mds-turn ol { position: static; } .mds-calm .mds-turn .pic { flex: none; height: 60svh; }
+@media (min-width: 1069px) { .mds-calm .mds-turn ol { grid-template-rows: 60svh auto; padding: 0 var(--mds-gutter); } .mds-calm .mds-turn .pic { height: auto; } }   /* без закрепления ряд стоит в полях, подпись всегда под снимком */
+/* портрет со своей страницей: ссылка под словами, а нажимается весь портрет; пока портрет не показан, ссылки нет */
+.mds-calm .mds-turn .mds-step[data-page] { position: relative; inset: auto; } @media (min-width: 1069px) { .mds-turn .mds-step[data-page] { position: relative; inset: auto; } }
+.mds-turn .mds-tale-more { margin-top: 2px; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); } .mds-turn .mds-tale-more::after { content: ""; position: absolute; z-index: 3; inset: 0; }
+@media (min-width: 1069px) { .mds-turn .mds-tale-more { margin-top: 0; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); } .mds:not(.mds-calm) .mds-turn .mds-step[data-page]:not(.on):not(:has(~ .mds-step.on)) .mds-tale-more { visibility: hidden; } }
+@media (hover: hover) { .mds-turn .mds-step[data-page]:hover .mds-tale-more { text-decoration: underline; text-underline-offset: 3px; } }
 
 /* предсказание: свет от Маяпура расходится по земле */
 .mds-earth .mds-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(10px, 2svh, 24px); padding: calc(env(safe-area-inset-top, 0px) + 56px) var(--mds-gutter) calc(env(safe-area-inset-bottom, 0px) + 22px); }
