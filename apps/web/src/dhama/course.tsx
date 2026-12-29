@@ -21,6 +21,8 @@ interface Place { v: number; i: number; f: number }
 const placeOf = (el: HTMLElement | null): Place | null => { const kids = [...(el?.querySelector(".mds-main")?.children ?? [])], i = kids.findIndex((n) => n.getBoundingClientRect().bottom > 80); if (!el || i < 0 || el.scrollTop < el.clientHeight * 0.5) return null; const r = kids[i].getBoundingClientRect(); return { v: kids.length, i, f: (80 - r.top) / Math.max(1, r.height) }; };
 /** Ссылка внутри презентации: страница меняется сразу, без пустого экрана. Открыть в новой вкладке можно как любую ссылку. */
 export const way = (to: Page, hash = "") => ({ href: homePath(to) + (hash ? "#" + hash : ""), onClick: (e: MouseEvent<HTMLAnchorElement>) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return; e.preventDefault(); if (to !== pageNow()) openPage(to, hash, placeOf((e.currentTarget as HTMLElement).closest<HTMLElement>(".mds"))); } });
+/** Ссылка на страницу вне презентации: место запоминается, и «назад» вернёт к той же строке, даже если браузер собрал страницу заново. */
+export const leave = (e: MouseEvent<HTMLAnchorElement>) => history.replaceState({ ...(history.state as object | null), dhama: placeOf((e.currentTarget as HTMLElement).closest<HTMLElement>(".mds")) }, "");
 interface Stop { el: HTMLElement; title: string }
 interface Part extends Stop { n: number; inner: Stop[] }
 const vars = (o: Record<string, string | number>) => o as unknown as CSSProperties;
@@ -100,7 +102,9 @@ export function Course({ root, page, onBack, onLang, part: open1 = 0, parts: own
     const go = (to: string, hash: string) => { if (to !== pageNow()) { openPage(to, hash, placeOf(root.current)); return true; } const p = hash ? seek.current("#" + hash) : null; if (hash && !p) return true; fly(p); return true; };
     const c = (ctl.current = wireMenu(box, { scroller: root.current, onGo: go, onTop: () => fly(null), onLang: () => { acts.current.onLang(); return true; }, onBack: () => acts.current.onBack?.() }));
     const foot = root.current ? wireFoot(root.current, { onGo: go, onLang: () => { acts.current.onLang(); return true; } }) : undefined;
-    return () => { c.stop(); foot?.(); if (ctl.current === c) ctl.current = null; };
+    /* ссылка меню или указателя на страницу вне презентации: «назад» вернёт к той же строке */
+    const el = root.current, away = (e: Event) => { const x = (e.target as HTMLElement).closest<HTMLAnchorElement>(":is(.gn, .ln, .nx, .gf) a"); if (x && x.dataset.to === undefined && /^\/(?!\/)/.test(x.getAttribute("href") ?? "")) history.replaceState({ ...(history.state as object | null), dhama: placeOf(el) }, ""); }; el?.addEventListener("click", away);
+    return () => { c.stop(); foot?.(); el?.removeEventListener("click", away); if (ctl.current === c) ctl.current = null; };
   }, [html, fly, root]);
 
   // клавиши листают страницу сразу, без щелчка по ней: пробел, стрелки, Page Down, End
