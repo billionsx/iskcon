@@ -131,7 +131,8 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
   .rd-chapter > div > *, .rd-verse > div > * { max-width: 680px; margin-inline: auto !important; }
   .rd-page { --text-callout: var(--t-body); --text-subhead: var(--t-body); }
   .rd-page .rd-blocks { font-size: var(--t-read); line-height: var(--l-read); letter-spacing: 0; }
-  .mini-player { max-width: 520px !important; }
+  .mini-player { max-width: 520px !important; left: calc(50% + var(--side) / 2) !important; }
+  .lib-main:has(.rd-page) ~ .mini-player { bottom: 72px !important; }     /* над строкой «Назад · К главе · Вперёд» */
 
   /* меню и листы — карточкой посреди окна */
   .bms-scrim { align-items: center !important; }
@@ -140,6 +141,8 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
   .np-sheet { inset: auto auto 24px 50% !important; max-width: 460px !important; height: min(860px, calc(100dvh - 48px)); border-radius: 28px !important; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.4); }
   .np-sheet:not([data-open]) { transform: translateX(-50%) translateY(calc(100% + 60px)) !important; box-shadow: none; }
   .lib-toast, .lib-pdf { bottom: 32px; }
+  .mini-player ~ :is(.lib-toast, .lib-pdf) { bottom: 92px; }
+  .lib-main:has(.rd-page) ~ .mini-player ~ :is(.lib-toast, .lib-pdf) { bottom: 148px; }
 }
 @keyframes lib-pop { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
 :root { --side-bg: #f5f5f7; --t-side: 15px; --l-side: 20px; --k-side: -0.24px; --t-read: 19px; --l-read: 31px; }

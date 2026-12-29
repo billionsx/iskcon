@@ -517,6 +517,7 @@ export function PlayerProvider({ children, quiet = false }: { children: ReactNod
       .then((r) => r.json())
       .then((m: Manifest & { title?: string; cover?: string; artist?: string }) => {
         if (src === "bhajan") bhajanMeta[want] = { title: m.title || tx("Бхаджан"), cover: m.cover || "", artist: m.artist || "" };
+        if (LIB) for (const x of [m.modes?.plain, m.modes?.commentary]) for (const t of x?.tracks ?? []) t.title = t.title.charAt(0).toUpperCase() + t.title.slice(1);
         m.book = want; // ключ кэша = полный book id (вкл. суффикс ::lec)
         if (m.scope) { scopeRef.current = m.scope; setScopeId(m.scope); } // раздел не задали — воркер выбрал первый
         manifestRef.current = m; setManifest(m); return m;

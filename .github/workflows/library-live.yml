@@ -1,0 +1,21 @@
+name: library-live (файлы PDF с живого сайта, страницами)
+# Берёт PDF, как их берёт читатель, и кладёт страницы картинками в ветку library/look: содержимое файла видно глазами.
+on:
+  workflow_dispatch:
+    inputs:
+      urls: { description: "адреса после https://mahabhava.com, через пробел", required: true }
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: { URLS: "${{ inputs.urls }}", TOKEN: "${{ github.token }}" }
+    steps:
+      - run: sudo apt-get install -yq poppler-utils > /dev/null
+      - run: |
+          mkdir s && cd s && i=0
+          for u in $URLS; do i=$((i+1))
+            curl -s -m 280 -o "../$i.pdf" -w "$i $u %{http_code} %{content_type} %{size_download} %{time_total}\n" "https://mahabhava.com$u" | tee -a live.txt
+            pdfinfo "../$i.pdf" 2>/dev/null | grep -E "Title|Pages" | tee -a live.txt
+            pdftoppm -r 60 -png -l 4 "../$i.pdf" "pdf$i" || head -c 300 "../$i.pdf"
+          done
+          git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Страницы PDF [skip ci]" && git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" HEAD:refs/heads/library/look
