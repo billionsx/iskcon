@@ -3,6 +3,7 @@
  * Новая страница — папка в content/ и строка здесь. Порядок описан в README.md.
  */
 import praudhaMaya from "./content/praudha-maya/record.json";
+import bhaktivinoda from "./content/bhaktivinoda/record.json";
 
 export type Lang = "en" | "ru";
 /** Слова на всех языках сайта. Нет одного языка — сборка останавливается. */
@@ -21,4 +22,4 @@ export interface Head {
   library: string[];
   name: Words; short: Words; title: Words; description: Words; share: string;
 }
-export const HEADS: Head[] = [praudhaMaya as Head];
+export const HEADS: Head[] = [praudhaMaya as Head, bhaktivinoda as Head];
