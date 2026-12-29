@@ -12,11 +12,11 @@ def glow(a, k, g, cut):   # размытие в частотах: свет ск�
     return np.stack([np.fft.irfft2(np.fft.rfft2(np.clip(a[..., c] - cut, 0, 1), (m, m)) * H, (m, m))[:n, :n] for c in range(3)], -1) * g
 def code(x):   # обратное к чтению в шейдере: c*c*(.2+.8c)
     t = np.linspace(0, 1, 4096); return np.interp(np.clip(x, 0, 1), t * t * (.2 + .8 * t), t)
-for key, side, q in (("d", 1300, 80), ("m", 900, 78)):
+for key, side, q in (("d", 1300, 93), ("m", 900, 93)):
     W = Image.new("RGB", (side * 3, side * 2))
     for i, n in enumerate(NAMES):
         im = Image.open(f"{SRC}/{n}.png"); a = lin(im); tint = np.array([1, .56, .24]) if n != "lotus" else np.array([1, .45, .50])
         a = a + (glow(a, .006, .30, .55) + glow(a, .022, .55, .55) + glow(a, .07, .85, .55)) * tint * (.42 if n == "avatars" else 1)
         y = np.linspace(0, 1, a.shape[0])[:, None, None]; a = a * np.clip((1 - y) / .10, 0, 1)
         W.paste(Image.fromarray((code(a) * 255 + .5).clip(0, 255).astype("u1")).resize((side, side), Image.LANCZOS), (i % 3 * side, i // 3 * side))
-    W.save(f"{OUT}/candles-{key}.webp", quality=q, method=6)
+    W.save(f"{OUT}/candles-{key}.webp", quality=q, method=6, use_sharp_yuv=True)
