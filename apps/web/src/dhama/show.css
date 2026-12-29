@@ -425,10 +425,11 @@
 .mds-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .mds-canvas { position: absolute; display: block; pointer-events: none; }
 .mds-steps { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
-/* слова сменяются на одном месте: без сдвига вверх и вниз, старые гаснут раньше, чем проступают новые */
-.mds-step { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transition: opacity 0.18s linear, visibility 0s 0.18s; }
-.mds-step.on { opacity: 1; visibility: visible; transition: opacity 0.5s 0.2s var(--mds-ease), visibility 0s 0.18s; }   /* прежние слова ушли совсем, и только тогда встают новые: на ходу они не накладываются */
-.mds-step.own, .mds-tide .beat.own, .mds-show-main > div.on { will-change: opacity; }
+/* слова сменяются на одном месте, видна всегда одна надпись. Свет ведёт turns.ts, переходов у .mds-step и .beat нет: два перехода могли разойтись, и надписи ложились друг на друга («Косяк», владелец, 29.12.2026) */
+.mds-step { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; }
+.mds-step.on { opacity: 1; visibility: visible; }
+/* у сцены рядом с экраном каждая надпись на своём слое, и слои не меняются на ходу: иначе Safari стирал из общего листа не всё */
+.mds-live .mds-step, .mds-live .beat, .mds-show-main > div.on { will-change: opacity; }
 /* стих стоит целиком, свет идёт по его предложениям */
 .mds-lines span { opacity: 0.36; transition: opacity 0.7s var(--mds-ease); } .mds-lines :is(.on, .past), .mds-calm .mds-lines span { opacity: 1; }
 
@@ -484,7 +485,7 @@
 .mds-now-say small { display: block; margin-top: 16px; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--mds-ink-2); text-wrap: balance; }
 .mds-turn-top { margin: calc(var(--section) * 0.6) 0 40px; padding: 0 var(--mds-gutter); } .mds .mds-turn-top > p { width: max-content; max-width: none; margin: 0 calc(-1 * var(--k-wide)) 12px 0; font-family: var(--font-display); font-size: var(--t-wide); line-height: var(--l-wide); letter-spacing: var(--k-wide); font-weight: 400; color: var(--mds-gold); white-space: nowrap; }
 .mds .mds-turn-head { max-width: 12em; margin: 0; font-family: var(--font-display); font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); font-weight: 600; color: var(--mds-ink); text-wrap: balance; }
-/* три равных портрета: на телефоне и iPad сменяют друг друга в одной рамке, на Маке встают рядом один за другим */
+/* пять равных портретов: на телефоне и iPad сменяют друг друга в одной рамке, на Маке встают рядом один за другим */
 .mds-turn ol { margin: 0; padding: 0; list-style: none; }
 .mds-turn .mds-step { position: absolute; inset: calc(env(safe-area-inset-top, 0px) + var(--bar)) 0 0; display: flex; flex-direction: column; justify-content: flex-end; }
 .mds-turn .pic { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; background: rgb(0, 0, 0); }
@@ -501,11 +502,12 @@
   .mds-now-pic { height: 100svh; } .mds-now-pic::after { height: 62%; } .mds-now { height: 100svh; }
   .mds-now-say { position: absolute; left: 0; right: 0; bottom: 56px; padding-top: 0; } .mds-now-say h2 { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); } .mds-now-say p { max-width: 24em; }
   .mds .mds-turn-head { max-width: none; } .mds-turn-top { margin-bottom: 0; text-align: center; } .mds .mds-turn-top > p { margin: 0 auto 14px; transform: translateX(calc(var(--k-wide) / 2)); }
-  .mds-turn ol { position: absolute; inset: calc(var(--bar) + 24px) var(--mds-gutter) 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .mds-turn .mds-step { position: static; grid-area: auto; min-height: 0; justify-content: flex-start; opacity: 0; visibility: visible; transform: translateY(24px); transition: opacity 0.9s var(--mds-ease), transform 0.9s var(--mds-ease); }
+  .mds-turn ol { position: absolute; inset: calc(var(--bar) + 24px) var(--mds-gutter) 40px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr) auto; column-gap: 20px; }   /* рамки одной высоты: её задаёт самая длинная подпись */
+  .mds-turn .mds-step { position: static; display: grid; grid-area: auto / auto / span 2; grid-template-rows: subgrid; min-height: 0; opacity: 0; visibility: visible; transform: translateY(24px); transition: opacity 0.9s var(--mds-ease), transform 0.9s var(--mds-ease); }
   .mds-turn .mds-step.on, .mds-turn .mds-step:has(~ .mds-step.on) { opacity: 1; transform: none; }
   .mds-turn .pic { border-radius: var(--radius); } .mds-turn .pic::after { display: none; }
-  .mds-turn .say { min-height: 292px; padding: 20px 0 0; } .mds-turn .say p { font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
+  .mds-turn .say { min-height: 0; padding: 18px 0 0; } .mds-turn .say > span, .mds-turn .say p, .mds-turn h3 small { font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); }
+  .mds-turn h3 { margin-top: 6px; font-size: var(--t-name); line-height: var(--l-name); letter-spacing: var(--k-name); } .mds-turn .say p { margin-top: 8px; } .mds-turn cite { margin-top: 8px; font-size: var(--t-link); line-height: var(--l-link); letter-spacing: var(--k-link); }
 }
 @media (max-width: 734px) { .mds-turn cite { padding-right: 48px; } }   /* справа внизу стоит кнопка «дальше» */
 .mds-calm .mds-turn .mds-step { position: static; opacity: 1; transform: none; } .mds-calm .mds-turn ol { position: static; } .mds-calm .mds-turn .pic { flex: none; height: 60svh; }
@@ -1025,8 +1027,8 @@
 /* ════ океан премы: парампара и волны одной сценой (ocean.tsx) ════ */
 .mds-tide .mds-stage::before { display: none; }
 .mds-tide-say { position: absolute; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + var(--bar) + 20px); height: 41svh; padding: 0 var(--mds-gutter); display: grid; text-align: center; }
-.mds-tide .beat { grid-area: 1 / 1; min-width: 0; align-self: start; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity 0.16s linear, transform 0s 0.16s, visibility 0s 0.16s; }
-.mds-tide .beat.on { opacity: 1; visibility: visible; transform: none; transition: opacity 0.45s 0.2s var(--mds-ease), transform 0.55s 0.2s var(--mds-ease), visibility 0s; }
+.mds-tide .beat { grid-area: 1 / 1; min-width: 0; align-self: start; opacity: 0; visibility: hidden; }
+.mds-tide .beat.on { opacity: 1; visibility: visible; }
 .mds-tide h2 { max-width: 13em; margin: 0 auto 18px; font-family: var(--font-display); font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); font-weight: 600; color: var(--mds-ink); text-wrap: balance; }
 .mds-tide .beat > span { display: block; margin-bottom: 10px; font-family: var(--font-display); font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); font-weight: 600; }
 .mds-tide .beat > small, .mds-tide figure > small { display: block; margin: 8px auto; max-width: 30em; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: rgba(245, 245, 247, 0.72); text-wrap: balance; }
