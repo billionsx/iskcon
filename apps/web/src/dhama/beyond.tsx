@@ -53,7 +53,7 @@ export function BeyondCards({ s }: { s: Beyond }) {
 export const Enter = ({ slug, text }: { slug: string; text: string }) => <section className="mds-scene mds-enter"><a className="mds-reveal" {...go(slug)}>{typo(text)}{way("M9.5 5.5L16 12l-6.5 6.5")}</a></section>;
 
 /** Начало страницы: знак части, её имя и, если есть, строка о ней. */
-export const Opening = ({ title, say: text, n }: { title: string; say: string; n?: number }) => <section className={"mds-open" + (n ? " sign" : "")}><div style={vars({ maxWidth: "var(--column)" })}>{!!n && <Face n={n} />}<h1>{typo(title).replace(/\u00a0/g, " ")}</h1>{text && <p>{typo(text)}</p>}</div></section>;
+export const Opening = ({ title, say: text, n }: { title: string; say: string; n?: number }) => <section className={"mds-open" + (n ? " sign" : "") + (n === 3 ? " air" : "")}><div style={vars({ maxWidth: "var(--column)" })}>{!!n && <Face n={n} />}<h1>{typo(title).replace(/\u00a0/g, " ")}</h1>{text && <p>{typo(text)}</p>}</div></section>;
 /** Конец страницы: следующая часть и дорога на главную. */
 export function Closing({ name, n }: { name: string; n?: number }) {
   const next = n ? DHAMA_PARTS[n] : undefined, arrow = way("M9.5 5.5L16 12l-6.5 6.5");
