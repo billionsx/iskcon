@@ -7,7 +7,7 @@ e() { [ -f "$O/$2.mp4" ] || ffmpeg -v error -y -i "$S/$1.mp4" -an -vf "$3,setpar
 P=scale=864:1872:flags=lanczos; D=scale=1440:816:flags=lanczos
 e "Врадж, лотос раскрывается, Mac" vraja-d "scale=1440:800:flags=lanczos" 24 &
 e "../движение/ГАУРАНГА из звука, три письма, iPhone" gauranga-m "scale=960:-2:flags=lanczos,crop=960:1376:0:0" 30 &   # верх кадра: имена над словами
-e "../движение/ГАУРАНГА из звука, три письма, Mac" gauranga-d "scale=1600:900:flags=lanczos,crop=1600:896" 29 &
+e "../движение/ГАУРАНГА из звука, три письма, Mac" gauranga-d "select=not(mod(n\,2)),setpts=N/(FRAME_RATE*TB),scale=1440:800:flags=lanczos" 26 &   # каждый второй кадр
 e "Океан премы, спокойная вода, петля, iPhone" calm-m "$P" 27 & e "Океан премы, спокойная вода, петля, Mac" calm-d "$D" 26 & wait
 e "Океан премы, первая волна поднимается, iPhone" wave1-m "$P" 27 & e "Океан премы, вторая волна поднимается, iPhone" wave2-m "$P" 27 & e "Океан премы, третья волна поднимается, iPhone" wave3-m "$P" 27 & e "Океан премы, волна поднимается, Mac" wave-d "$D" 26 & wait
 e "Океан премы, беспрецедентная волна поднимается, iPhone" great-m "$P" 27 & e "Океан премы, беспрецедентная волна, петля, iPhone" greatloop-m "$P" 27 & e "Океан премы, беспрецедентная волна поднимается, Mac" great-d "$D" 26 & e "Океан премы, беспрецедентная волна, петля, Mac" greatloop-d "$D" 26 & wait
