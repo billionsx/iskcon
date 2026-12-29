@@ -29,6 +29,8 @@ import vrajaD from "./worlds/vraja-d.webp";
 import vrajaBud from "./worlds/vraja-bud.webp";
 import navaM from "./worlds/nava-m.webp";
 import navaD from "./worlds/nava-d.webp";
+import candlesM from "./worlds/candles-m.webp";
+import candlesD from "./worlds/candles-d.webp";
 import vrajaReel from "./reels/vraja-d.mp4";
 import treeReelM from "./reels/tree-m.mp4";
 import treeReelD from "./reels/tree-d.mp4";
@@ -114,6 +116,36 @@ void main() {
   vec3 c = mix(a, b, on); c += vec3(1., .72, .3) * (max(la, lb) * .8 + .015) * exp(-pow((edge - x) / .09, 2.)) * step(.002, B.x) * (1. - step(.998, B.x)) * smoothstep(1.2, .3, length(g)); c *= mix(.25, 1., B.y); done(c, q);
 }`;
 
+/* свечи Шрилы Кришнадаса Кавираджа Госвами: свет каждой группы снят отдельно и лежит на листе 3×2 (первая, первая экспансия, полные части; части частей, воплощения, лотосы), здесь он складывается, как складывается настоящий свет.
+   B.x — какая идёт мысль (0..11), B.y — вход. Жар первого огня — Шримати Радхарани, искры — живые существа, искры, что не покидают огня, — вечные спутники */
+const CANDLES = TOP + `
+vec3 cell(float n, vec2 u) { vec3 c = texture(tX, (vec2(mod(n, 3.), floor(n / 3.)) + clamp(u, .002, .998)) / vec2(3., 2.)).rgb; return c * c * (.2 + .8 * c); }
+float on(float k) { return smoothstep(k - .16, k + .30, B.x); }
+float now(float k) { return smoothstep(k - .2, k + .1, B.x) * smoothstep(k + 1.05, k + .85, B.x); }
+float live(float n) { return .93 + .07 * vn(vec2(T * 2.6 + n * 9., n)) + .05 * sin(T * 7.1 + n * 4.) * vn(vec2(T * .8, n * 3.)); }
+float lean(vec2 u, vec2 f, float h, float n) { vec2 d = (u - vec2(f.x, f.y - h * .5)) / vec2(h * .32, h * .7); float up = sat((f.y - u.y) / h); return exp(-dot(d, d) * 1.3) * up * up * h * (.16 * sin(T * 2.3 + n * 5.) * vn(vec2(T * .7, n)) + .10 * (vn(vec2(T * 5. + n * 7., u.y * 60. + T * 3.)) - .5)); }
+vec3 spark(vec2 d, float r, float a) { float l = dot(d, d) / (r * r); return (vec3(1., .93, .74) * exp(-l * 3.) * 1.6 + vec3(1., .52, .16) * exp(-sqrt(l) * 1.9) * .42) * a; }
+void main() {
+  vec2 q = at(), u = place(q), v = u, F = vec2(.4985, .449); 
+  v.x -= lean(u, F, .089, 0.) + lean(u, vec2(0.7472, 0.4303), .085, 1.) + lean(u, vec2(0.2354, 0.4025), .078, 2.) + lean(u, vec2(0.3795, 0.3711), .071, 3.) + lean(u, vec2(0.5964, 0.3662), .070, 4.) + lean(u, vec2(0.8387, 0.3761), .072, 5.);
+  float end = on(10.), her = now(5.) + now(6.);
+  float k0 = live(0.) * mix(.62, 1., max(max(now(0.) + now(5.) + now(7.) + now(9.), end), 1. - on(1.) )), dim = mix(1., .34, sat(her + now(7.) + now(8.) + now(9.)) * (1. - end));
+  float w2 = smoothstep(-.12, .12, (B.x - 1.86) * 2.6 - u.x), w3 = smoothstep(-.12, .12, (B.x - 2.86) * 2.6 - u.x), w4 = smoothstep(-.2, .2, (B.x - 3.84) * 2.2 - abs(u.x - .5) * 1.4 - vn(u * 9.) * .4);
+  vec3 c = cell(0., v) * k0 + cell(1., v) * on(1.) * live(1.) * mix(.62, 1., max(now(1.), end)) * dim + cell(2., v) * w2 * live(2. + floor(u.x * 4.)) * mix(.6, 1., max(now(2.), end)) * dim + cell(3., v) * w3 * live(7. + floor(u.x * 3.)) * mix(.62, 1.1, max(now(3.), end)) * dim + cell(4., v) * w4 * mix(.62, 1.05, max(now(4.), end)) * dim * (.86 + .28 * vn(vec2(u.x * 40., T * 2.)));
+  vec2 g = (u - F + vec2(0., .035)); float r = length(g * vec2(1., .92)), heat = her + end * .55, wave = vn(vec2(atan(g.y, g.x) * 2.2, r * 13. - T * 1.1));   // жар, неотделимый от огня
+  c += (vec3(1., .40, .33) * exp(-r * r * 26.) * .34 + vec3(1., .62, .34) * exp(-r * 13.) * .30 + vec3(1., .34, .36) * exp(-pow((r - .20 - .012 * sin(T * .9)) / .10, 2.)) * .075 * (.4 + 1.2 * wave)) * heat * live(0.);
+  c += cell(0., v) * vec3(1.15, .62, .60) * her * .8;
+  c += cell(5., v) * (now(5.) * .5 + smoothstep(-.2, .2, (B.x - 5.8) * 3. - abs(u.x - .5) * 2. - .1) * mix(.55, 1.15, max(now(6.), end))) * (.92 + .08 * sin(T * 1.3 + u.x * 9.));
+  float fly = now(7.) + now(8.) * .55 + end * .6; if (fly > .003) for (int i = 0; i < 26; i++) {   // искры огня
+    float f = float(i), life = fract(T * (.085 + .06 * h1(vec2(f, 3.))) + h1(vec2(f, 9.))), a = (h1(vec2(f, 1.)) - .5) * 2.; vec2 s = F + vec2(a * (.05 + .34 * pow(life, .8)) + .022 * sin(life * 9. + f + T * .6), -.06 - life * (.20 + .20 * h1(vec2(f, 5.))) + .10 * a * a * life);
+    c += spark(u - s, .0050 + .0030 * h1(vec2(f, 7.)), fly * smoothstep(0., .08, life) * smoothstep(1., .55, life) * (.6 + .4 * sin(T * 9. + f * 3.))); }
+  float gift = now(8.) + end * .6; if (gift > .003) for (int i = 0; i < 2; i++) {   // искра, в которую вложена сила Господа
+    float f = float(i) * 2. - 1.; vec2 s = F + vec2(f * .135, -.205 - .012 * sin(T * .8 + f)), d = u - s; float l = length(d); c += gift * (vec3(1., .95, .82) * exp(-l * l * 9000.) * 3. + vec3(1., .70, .30) * exp(-l * 38.) * .8 + vec3(1., .60, .24) * exp(-l * 11.) * .12) * (.92 + .08 * sin(T * 3. + f)); }
+  float near = now(9.) + end; if (near > .003) for (int i = 0; i < 22; i++) {   // вечные спутники: искры, что никогда не покидают огня
+    float f = float(i), t = f / 22. * TAU + T * .16, e = .155 + .020 * sin(f * 2.4), z = sin(t); vec2 s = F + vec2(cos(t) * e, -.045 + z * e * .34 + .010 * sin(T * .9 + f * 1.7)); float back = z < 0. ? .62 : 1.; if (z < 0. && abs(s.x - F.x) < .022) back *= .25; c += spark(u - s, .0072 * (.75 + .25 * z), near * back * (.85 + .15 * sin(T * 2.1 + f * 2.))); }
+  c = 1. - exp(-c * 1.75 * mix(.0, 1., B.y)); c = pow(max(c, 0.), vec3(.4545)); done(c * smoothstep(0., .05, u.x) * smoothstep(1., .95, u.x), q);
+}`;
+
 /** Картина закрывает место от верха сцены до первой строки (foot) и остаётся в своих пропорциях; fx, fy — какая её точка стоит в середине. */
 interface Seat { m: [number, number]; d: [number, number]; at: { m: [number, number]; d: [number, number] }; foot: number; size: number; shift: number; low: number; dark: number; field: number; sky?: number; pull?: number }
 const seat = (s: Seat, w: number, h: number, near: number): Pick<Params, "A" | "D"> => {
@@ -136,12 +168,14 @@ PLATES.dawn = make("dawn", DAWN, () => [wide() ? dawnD : dawnM], { m: [900, 1250
 PLATES.one = make("tree", TREE, () => (wide() ? [treeD, fruitD] : [treeM, fruitM]), { m: [1300, 1420], d: [1760, 1100], at: { m: [0.5, 0.55], d: [0.5, 0.5] }, foot: 0.61, size: 1, shift: 0.22, low: 0, dark: 0, field: 0.44, sky: 10, pull: 0.015 }, (p) => [sm((p - 0.3) / 0.7), sm((p + 0.05) / 0.3), 0, 0]);
 PLATES.tree = make("isle", ISLE, () => [wide() ? isleD : isleM], { m: [1300, 1379], d: [2880, 1800], at: { m: [0.5, 0.42], d: [0.98, 0.5] }, foot: 0.61, size: 1, shift: 0, low: 0, dark: 0, field: 0.44, sky: 64, pull: 0.03 }, (p) => [sm((p - 0.16) / 0.7), sm((p + 0.05) / 0.3), 0, 0], () => [wide() ? treeReelD : treeReelM], (_, t) => [0, t * 30, 1, true]);
 PLATES.lotuses = make("lotuses", LOTUSES, () => (wide() ? [vrajaD, navaD, vrajaBud] : [vrajaM, navaM]), { m: [1300, 1650], d: [2880, 1800], at: { m: [0.5, 0.5], d: [0.98, 0.48] }, foot: 0.6, size: 1, shift: 0, low: 0, dark: 0, field: 0.36, sky: 10, pull: 0.012 }, (p) => [sm((p - 0.42) / 0.26), sm((p + 0.06) / 0.2), openAt(p), 0], () => (wide() ? [vrajaReel] : []), (p) => (wide() ? [0, 90 * openAt(p), 1 - sm((p - 0.36) / 0.05)] : null));
+PLATES.candles = make("candles", CANDLES, () => [wide() ? candlesD : candlesM], { m: [1300, 1300], d: [1300, 1300], at: { m: [0.5, 0.47], d: [0.5, 0.5] }, foot: 0.6, size: 0.62, shift: 0, low: 0, dark: 0, field: 0.44, sky: 20, pull: 0.05 }, (p) => [p * 11.8, sm((p + 0.05) / 0.09), 0, 0]);
 /** Простой холст: та же картина без движения воды. */
 const still = new Map<string, HTMLImageElement>();
 const load = (src: string) => { let i = still.get(src); if (!i) { i = new Image(); i.src = src; i.onload = () => window.dispatchEvent(new Event("mds-flora")); still.set(src, i); } return i; };
 export const flatPlate = (fx: string): Draw => (g, w, h, p) => {
   const big = wide(), files: Record<string, string[]> = { wait: [big ? groveD : groveM], pillars: [big ? pillarsD : pillarsM], drop: [big ? dropD : dropM], seed: big ? [sproutD, bimbaD] : [sproutM, bimbaM], one: big ? [treeD, fruitD] : [treeM, fruitM], tree: [big ? isleD : isleM], lotuses: big ? [vrajaD, navaD] : [vrajaM, navaM] }; const v = PLATES[fx].set(w, h, p, 0), [x, y, W, V] = v.A; g.clearRect(0, 0, w, h);
   if (fx === "dawn") { const im = load(big ? dawnD : dawnM), t = v.B![0], a = Math.min(2, Math.floor(t)); if (im.complete && im.naturalWidth) { const iw = im.naturalWidth / 2, ih = im.naturalHeight / 2; [a, a + 1].forEach((n, i) => { g.globalAlpha = i ? t - a : 1; g.drawImage(im, (n % 2) * iw, Math.floor(n / 2) * ih, iw, ih, x, y, W, V); }); } }
+  if (fx === "candles") { const im = load(big ? candlesD : candlesM), t = v.B![0]; if (im.complete && im.naturalWidth) { const s = im.naturalWidth / 3; g.globalCompositeOperation = "lighter"; [0, 1, 2, 3, 4, 6].forEach((k, n) => { g.globalAlpha = sm((t - k + 0.16) / 0.46 + (k ? 0 : 1)); g.drawImage(im, (n % 3) * s, Math.floor(n / 3) * s, s, s, x, y, W, V); }); g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; } }
   files[fx]?.forEach((f, i) => { const im = load(f); if (!im.complete || !im.naturalWidth) return; g.globalAlpha = i ? v.B![0] : 1; g.drawImage(im, x, y, W, V); }); g.globalAlpha = 1; const low = v.D![1], fade = g.createLinearGradient(0, low - h * 0.17, 0, low); fade.addColorStop(0, "rgba(0,0,0,0)"); fade.addColorStop(1, "rgb(0,0,0)"); g.fillStyle = fade; g.fillRect(0, low - h * 0.17, w, h);
   if (big) { const side = g.createLinearGradient(0, 0, w * v.D![0], 0); side.addColorStop(0, "rgb(0,0,0)"); side.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = side; g.fillRect(0, 0, w * v.D![0], h); }
 };
