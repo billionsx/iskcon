@@ -25,11 +25,6 @@ interface Stop { el: HTMLElement; title: string }
 interface Part extends Stop { n: number; inner: Stop[] }
 const vars = (o: Record<string, string | number>) => o as unknown as CSSProperties;
 
-/**
- * Ряд семи частей, как линейка устройств у Apple. Слова владельца 28.12.2026: «как там отображены модели», «есть иконки Гауранги, Шри Радхи
- * и другие. Может быть, их использовать в навигации». Знаки — его шесть рисунков с iskcone.com и дорисованная тилака, tools/dhama/objects/signs.py.
- */
-export const Face = ({ n }: { n: number }) => <img className="mds-face" src={`/signs/${PARTS[n - 1]?.[0] ?? "dhama"}.svg`} width={120} height={88} alt="" decoding="async" draggable={false} />;
 /** Карта страницы: части, их главы и то, что стоит после них. */
 function chart(el: HTMLElement): { parts: Part[]; tail: Stop[] } {
   const parts: Part[] = [], tail: Stop[] = [];

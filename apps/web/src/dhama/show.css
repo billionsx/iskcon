@@ -73,8 +73,6 @@
 .mds *, .mds *::before, .mds *::after { box-sizing: border-box; }
 
 .mds:focus { outline: none; } 
-/* Знак части на её странице. Ряда знаков под первым экраном нет: «У Apple такого нету» (владелец, 29.12.2026). */
-.mds-face { display: block; pointer-events: none; }
 /* переход: экран темнеет и открывается сразу на нужном месте */
 .mds-cut { position: fixed; inset: 0; z-index: 55; pointer-events: none; background: rgb(0, 0, 0); opacity: 0; visibility: hidden; transition: opacity 0.5s var(--mds-ease), visibility 0s 0.5s; }
 .mds-cut.on { opacity: 1; visibility: visible; transition: opacity 0.2s var(--mds-ease), visibility 0s; }
@@ -105,13 +103,14 @@
 .mds-hero-veil { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0.42) 50%, rgba(0,0,0,0.78) 74%, rgba(0,0,0,0.96) 100%); }
 /* Телефон: Божества стоят целиком над знаком и словами, ни знак, ни текст Их не закрывают */
 @media (max-aspect-ratio: 4/5) {
-  .mds-hero-img { inset: auto; left: 0; top: calc(2.4svh - 49vw); height: 177.8vw; object-position: 50% 0; -webkit-mask-image: linear-gradient(to bottom, rgb(0, 0, 0) 56%, transparent 88%); mask-image: linear-gradient(to bottom, rgb(0, 0, 0) 56%, transparent 88%); }
+  .mds-hero-img { inset: auto; left: 0; top: -49vw; height: 177.8vw; object-position: 50% 0; -webkit-mask-image: linear-gradient(to bottom, rgb(0, 0, 0) 56%, transparent 88%); mask-image: linear-gradient(to bottom, rgb(0, 0, 0) 56%, transparent 88%); }
   .mds-hero-veil { background: linear-gradient(to bottom, rgba(0,0,0,0.34) 0%, rgba(0,0,0,0) 16%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.6) 52%, rgba(0,0,0,0.86) 68%, rgb(0,0,0) 88%); }
   .mds-hero .mds-hero-copy { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(24px, 4.4svh, 60px)); }
   .mds .mds-hero { min-height: min(160vw, 720px); }   /* низкий iPhone: первый экран выше окна, знак и слова не поднимаются на лики Божеств */
   .mds-hero .mds-hero-logo img { width: clamp(118px, min(35vw, 17.6svh), 184px); }
   .mds-hero .mds-hero-slogan { margin-top: clamp(14px, 2.4svh, 22px); } .mds-hero .mds-hero-slogan + .mds-hero-lead { margin-top: 12px; }
 }
+@media (max-aspect-ratio: 4/5) and (max-height: 760px) { .mds-hero .mds-hero-logo img { width: 88px; } .mds-hero .mds-hero-slogan { margin-top: 12px; } .mds-hero .mds-hero-slogan + .mds-hero-lead { margin-top: 8px; } .mds-hero .mds-hero-copy { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); } }
 /* Широкий экран: вертикальный снимок стоит справа в свою полную чёткость, слева на чёрном — знак и слова. «Фото не качественное
    на главной» (снимок владельца с Мака 28.12.2026): прежний кадр в 2000 точек растягивался на экран в 2880. */
 @media (min-aspect-ratio: 4/5) {
@@ -1098,8 +1097,7 @@
 .mds-enter { padding-top: 40px; text-align: center; } .mds-vision + .mds-enter { padding-top: 0; }
 .mds-enter a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 9px 18px 9px 22px; border-radius: 28px; background: rgb(232, 232, 237); color: rgb(29, 29, 31); font-family: var(--font-text); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 400; text-decoration: none; text-wrap: balance; }
 .mds-enter svg { flex: none; width: 16px; height: 16px; } .mds-enter a:active { opacity: 0.8; } @media (hover: hover) { .mds-enter a:hover { background: rgb(255, 255, 255); } }
-.mds-open.sign .mds-face { display: block; width: 120px; height: 88px; margin: 0 0 18px -18px; }
-.mds-closing .mds-links a { justify-content: flex-start; } .mds-closing .mds-links a > span { flex: 1; } .mds-closing .mds-links small { display: block; font-family: var(--font-text); font-size: var(--t-link); line-height: var(--l-link); letter-spacing: var(--k-link); font-weight: 400; color: var(--ink-2); } .mds-closing .mds-face { flex: none; width: 72px; height: 53px; margin-left: -12px; }
+.mds-closing .mds-links a { justify-content: flex-start; } .mds-closing .mds-links a > span { flex: 1; } .mds-closing .mds-links small { display: block; font-family: var(--font-text); font-size: var(--t-link); line-height: var(--l-link); letter-spacing: var(--k-link); font-weight: 400; color: var(--ink-2); }
 .mds-beyond li { -webkit-hyphens: manual; hyphens: manual; } .mds-beyond li :is(h3, p, blockquote) { -webkit-hyphens: inherit !important; hyphens: inherit !important; }
 
 /* ученики Шрилы Прабхупады («Тут как то не почтительно и безвкусно», владелец, 29.12.2026): один большой снимок с ним и слова рядом; на лица ничего не ложится */

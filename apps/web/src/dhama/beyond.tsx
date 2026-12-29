@@ -8,7 +8,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { typo } from "./canon";
 import { say } from "./dasa";
-import { Face, way as go } from "./course";
+import { way as go } from "./course";
 import { t } from "./lang";
 import { DHAMA_PARTS } from "./pages";
 import { SCRIPTURE_VOICE } from "../ui/voice";
@@ -52,12 +52,12 @@ export function BeyondCards({ s }: { s: Beyond }) {
 /** Вход в страницу части: главная рассказывает самое сильное, а целиком часть стоит на своей странице. Кнопка 44, как «Learn more» у Apple; tone — на каком разделе стоит. */
 export const Enter = ({ slug, text, tone }: { slug: string; text: string; tone?: string }) => <section className={"mds-scene mds-enter" + (tone ? " ab " + tone : "")} {...(tone ? { "data-light": "" } : {})}><a className="mds-reveal" {...go(slug)}>{typo(text)}</a></section>;
 
-/** Начало страницы: знак части, её имя и, если есть, строка о ней. */
-export const Opening = ({ title, say: text, n }: { title: string; say: string; n?: number }) => <section className={"mds-open" + (n ? " sign" : "") + (n === 3 ? " air" : "")} data-light=""><div style={vars({ maxWidth: "var(--column)" })}>{!!n && <Face n={n} />}<h1>{typo(title).replace(/\u00a0/g, " ")}</h1>{text && <p>{typo(text)}</p>}</div></section>;
+/** Начало страницы: имя части и, если есть, строка о ней. */
+export const Opening = ({ title, say: text, n }: { title: string; say: string; n?: number }) => <section className={"mds-open" + (n === 3 ? " air" : "")} data-light=""><div style={vars({ maxWidth: "var(--column)" })}><h1>{typo(title).replace(/\u00a0/g, " ")}</h1>{text && <p>{typo(text)}</p>}</div></section>;
 /** Конец страницы: следующая часть и дорога на главную. */
 export function Closing({ n }: { n: number }) {
   const next = DHAMA_PARTS[n], arrow = way("M9.5 5.5L16 12l-6.5 6.5");
   return next && <section className="mds-scene mds-closing" data-light=""><div className="mds-col" style={{ maxWidth: "var(--column)" }}><ul className="mds-links">
-    <li className="mds-reveal"><a {...go(next.slug)}><Face n={n + 1} /><span><small>{t("Дальше")}</small>{t(next.title[1])}</span>{arrow}</a></li>
+    <li className="mds-reveal"><a {...go(next.slug)}><span><small>{t("Дальше")}</small>{t(next.title[1])}</span>{arrow}</a></li>
   </ul></div></section>;
 }

@@ -81,8 +81,8 @@ function accepted(scenes) {
   for (const k of keys) if (!used.has(k)) out.push(`сцена «${k}» нарисована, но на странице её нет`);
   // ряда знаков нет: «Мне не нравится, как ты сделал меню с этими иконками. У Apple такого нету» (владелец, 29.12.2026; прежнее «Да, ставь» от 28.12 этим снято)
   const show = fs.readFileSync(D + "MahabhavaShow.tsx", "utf8"), nav = fs.readFileSync(D + "course.tsx", "utf8"), parts = PG.DHAMA_PARTS.map((x) => x.id);
-  if (/<Lineup|mds-lineup"/.test(show + nav) || fs.readFileSync(D + "menu/menu.ts", "utf8").includes("/signs/")) out.push("ряд знаков вернулся на первый экран или в меню, владелец от него отказался");
-  if (parts.length !== 7) out.push(`частей должно быть семь, а не ${parts.length}`); for (const k of parts) if (!fs.existsSync(`${ROOT}/apps/web/public/signs/${k}.svg`)) out.push(`нет знака «${k}»`);
+  if (/<Lineup|mds-lineup"|\/signs\//.test(show + nav + fs.readFileSync(D + "beyond.tsx", "utf8") + fs.readFileSync(D + "menu/menu.ts", "utf8"))) out.push("знаки вернулись на страницу или в меню, владелец от них отказался");
+  if (parts.length !== 7) out.push(`частей должно быть семь, а не ${parts.length}`);
   if (!out.length) console.log(`ПРИНЯТОЕ: все ${was.blocks.length} блоков на месте`); return out;
 }
 /** Короткая главная: у каждой части есть вход на её страницу, каждый блок главной целиком стоит на странице части, а то, что владелец хвалил, на виду. */
