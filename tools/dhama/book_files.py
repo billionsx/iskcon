@@ -64,7 +64,7 @@ ECSS = """html { font-size: 100%; }
 body { margin: 0; padding: 0; line-height: 1.5; -webkit-hyphens: auto; -epub-hyphens: auto; hyphens: auto; }
 h1, h2 { font-weight: bold; text-align: left; line-height: 1.2; -webkit-hyphens: none; -epub-hyphens: none; hyphens: none; page-break-after: avoid; break-after: avoid; }
 h2 { font-size: 1.45em; margin: 1.6em 0 1.1em; }
-p { margin: 0; text-indent: 1.5em; text-align: justify; widows: 2; orphans: 2; }
+p { margin: 0; text-indent: 1.5em; widows: 2; orphans: 2; }
 p.f { text-indent: 0; }
 p.v { text-indent: 0; text-align: center; margin: 0; }
 hr.gap { border: 0; height: 1.5em; margin: 0; }
@@ -147,7 +147,7 @@ PCSS = f"""
 @page {{ size: 148mm 205mm; margin: 17mm 17mm 20mm; @bottom-center {{ content: counter(page); font: 9pt G; color: #6e6e73; }} }}
 @page bare {{ @bottom-center {{ content: none; }} }}
 @page cover {{ margin: 0; @bottom-center {{ content: none; }} }}
-html {{ font: 10.6pt/1.42 G; color: #1d1d1f; hyphens: auto; hyphenate-limit-chars: 6 3 3; font-variant-numeric: oldstyle-nums; }}
+html {{ font: 10.6pt/1.42 G; color: #1d1d1f; hyphens: auto; hyphenate-limit-chars: 5 2 2; font-variant-numeric: oldstyle-nums; }}
 * {{ margin: 0; padding: 0; }}
 .cover {{ page: cover; height: 205mm; break-after: page; }} .cover img {{ display: block; width: 148mm; height: 205.1mm; }}
 .solo {{ page: bare; break-before: page; break-after: page; text-align: center; hyphens: none; }}
