@@ -27,7 +27,7 @@ p { text-wrap: pretty; }
 
 /* первый экран: обложка и две кнопки */
 .hero { display: grid; justify-items: center; gap: 36px; padding: 28px var(--side) 0; text-align: center; }
-.cover { position: relative; display: block; width: min(62vw, 420px); border-radius: 3px 8px 8px 3px; overflow: hidden; background: #fff; }
+.cover { position: relative; display: block; width: min(62vw, 420px, max(150px, (100svh - var(--bar) - 292px) * .7216)); border-radius: 3px 8px 8px 3px; overflow: hidden; background: #fff; }
 .cover::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 7%; background: linear-gradient(90deg, rgba(0, 0, 0, .1), rgba(0, 0, 0, .02) 38%, rgba(0, 0, 0, .13) 52%, rgba(255, 255, 255, .3) 62%, rgba(0, 0, 0, 0)); }   /* сгиб переплёта */
 .cover img { width: 100%; }
 h1 { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); }

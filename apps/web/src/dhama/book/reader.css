@@ -30,6 +30,7 @@ main:focus, dialog:focus { outline: 0; }
 .ch :is(h2, hr) + p { text-indent: 0; }
 [data-rag] .ch p { text-align: start; }
 .ch .v, [data-rag] .ch .v { text-align: center; text-indent: 0; -webkit-hyphens: manual; hyphens: manual; text-wrap: balance; }
+.ch .v { break-inside: avoid; } .ch .v + .v { break-before: avoid; }
 .ch p:not(.v) + .v, .ch .v + p:not(.v) { margin-top: 1em; }
 .ch hr { border: 0; height: 1.55em; }
 .cover img { display: block; width: auto; height: auto; max-width: 100%; border-radius: 3px 6px 6px 3px; box-shadow: 0 0 0 .5px var(--line), 0 18px 50px rgba(0, 0, 0, .16); }
