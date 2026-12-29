@@ -15,11 +15,10 @@
    "words": 9036
   },
   "bvlife": {
-   "chapters": 2,
-   "prose": 1,
-   "rev": "ea8e9e2e8e",
-   "verses": 0,
-   "words": 12282
+   "chapters": 4,
+   "rev": "0268e9c7ab",
+   "verses": 112,
+   "words": 16189
   }
  },
  "ru": {
@@ -40,12 +39,11 @@
    "words": 9036
   },
   "bvlife": {
-   "chapters": 2,
+   "chapters": 4,
    "in": "en",
-   "prose": 1,
-   "rev": "ea8e9e2e8e",
-   "verses": 0,
-   "words": 12282
+   "rev": "0268e9c7ab",
+   "verses": 112,
+   "words": 16189
   }
  }
 }
