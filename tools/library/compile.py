@@ -203,7 +203,7 @@ def compile_book(st, root):
         if first and all(q.verse for q in first) and pg.path != root:      # глава из стихов
             chapter(pg.path, pg.kick, pg.title or label, list(pg.intro), [verse(by[p], l) for p, l in kids if p in by]); return
         if pg.path != root: groups.append({"id": cid(pg.path), "t": pg.title or label, "k": pg.kick})
-        if pg.intro: chapter(pg.path + "/about", "", pg.title, pg.intro)
+        if pg.intro: chapter(pg.path + "/about", "", pg.title if pg.path != root else {"en": "Title page", "ru": "Титульная страница"}[lang], pg.intro)
         row = None
         for p, l in kids:
             q = by.get(p)
@@ -283,7 +283,7 @@ def compile_book(st, root):
     rev = hashlib.sha256(json.dumps(out, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:10]
     where = f"{book}/{lang}/{rev}/"
     with ThreadPoolExecutor(32) as ex: list(ex.map(lambda x: st.put(where + x[0] + ".json", x[1]), out.items()))
-    nv = len(order); man = {"id": book, "lang": lang, "rev": rev, "title": top.title, "words": words, "verses": nv, "chapters": len(chapters), **({"parts": len(groups)} if groups else {}), **({} if nv else {"prose": 1}),
+    nv = len(order); man = {"id": book, "lang": lang, "rev": rev, "title": top.title, "words": words, "verses": nv, "chapters": sum(1 for c in chapters if str(c["n"]).isdigit()) or len(chapters), **({"parts": len(groups)} if groups else {}), **({} if nv else {"prose": 1}),
                             "keys": {"c": [c["id"] for c in chapters], "v": [r for r in ref.values()]}}
     kinds = Counter(b[0] for c in chapters for bl in [c["b"], *[x["b"] for x in c["v"]]] for b in bl)
     print(f"::notice::{root}: глав {len(chapters)}, частей {len(groups)}, стихов {nv}, слов {words}, указателей {len(shards)}, слои {dict(layers)}, блоки {dict(kinds)}, файлов {len(out)}, сборка {rev}")
