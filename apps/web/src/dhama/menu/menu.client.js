@@ -1,0 +1,62 @@
+/* Поведение меню Махабхава Дхамы. Разметку даёт menu.ts, вид — menu.css. Один файл на презентацию и на страницы личностей: без библиотек. */
+export function wireMenu(root, hooks) {
+  const h = hooks || {}, scroller = h.scroller || null, off = [], $ = (s, r) => (r || root).querySelector(s), $$ = (s, r) => [...(r || root).querySelectorAll(s)];
+  const on = (el, ev, f, o) => { el.addEventListener(ev, f, o); off.push(() => el.removeEventListener(ev, f, o)); };
+  const gn = $(".gn"), list = $(".gn-list"), sheet = $(".gn-sheet"), burger = $(".gn-burger"), items = $$(".gn-item"), ln = $(".ln"), card = $(".ln-card"), strip = $(".ln-strip"), opener = $(".ln-open");
+  const wide = matchMedia("(min-width: 834px)"), box = scroller || document.documentElement, topOf = () => (scroller ? scroller.scrollTop : window.scrollY);
+  let held = null; const hold = (on1) => { if (on1 && held === null) { held = box.style.overflowY; box.style.overflowY = "hidden"; } else if (!on1 && held !== null) { box.style.overflowY = held; held = null; } };
+  const see = (x) => x.offsetParent !== null || getComputedStyle(x).position === "fixed";
+  const ring = (e, el) => { const all = $$("a, button", el).filter((x) => see(x) && getComputedStyle(x).visibility === "visible"); if (!all.length) return; const a = document.activeElement, z = all[all.length - 1]; if (e.shiftKey && (a === all[0] || !el.contains(a))) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && (a === z || !el.contains(a))) { e.preventDefault(); all[0].focus(); } };
+
+  /* ── верхняя строка ── */
+  let cur = -1, late = 0, full = false;
+  const panel = (k, by) => {   // лист под пунктом на Маке; лист части на iPhone и iPad
+    clearTimeout(late); if (k === cur) return; const first = cur < 0; items.forEach((x, j) => { x.classList.toggle("on", j === k); $(".gn-more", x).setAttribute("aria-expanded", String(j === k)); });
+    gn.toggleAttribute("data-swap", !first && k >= 0); cur = k; gn.classList.toggle("sub", !wide.matches && k >= 0);
+    if (wide.matches) { gn.classList.toggle("open", k >= 0); sheet.style.height = k >= 0 ? `${$(".gn-panel", items[k]).offsetHeight}px` : ""; } else if (k >= 0) { $(".gn-panel", items[k]).scrollTop = 0; if (by === "key") $(".gn-back").focus(); }
+  };
+  const whole = (on1, focus) => { full = on1; gn.classList.toggle("open", on1); gn.classList.toggle("full", on1); burger.setAttribute("aria-expanded", String(on1)); burger.setAttribute("aria-label", burger.dataset[on1 ? "close" : "open"]); if (!on1) panel(-1); hold(on1); if (on1) list.scrollTop = 0; if (focus) burger.focus(); };
+  const shut = (focus) => { if (full) whole(false, focus); else if (cur >= 0) { const b = $(".gn-more", items[cur]); panel(-1); if (focus) b.focus(); } };
+  on(burger, "click", () => whole(!full));
+  on($(".gn-back"), "click", () => { const k = cur; panel(-1); if (k >= 0) $(".gn-top", items[k]).focus({ preventScroll: true }); });
+  if ($(".gn-exit")) on($(".gn-exit"), "click", () => h.onBack && h.onBack());
+  items.forEach((x, k) => {
+    const link = $(".gn-top", x); let touch = false;
+    on(link, "pointerdown", (e) => { touch = e.pointerType !== "mouse"; });
+    on(x, "pointerenter", (e) => { if (e.pointerType !== "mouse" || !wide.matches || cur === k) return; clearTimeout(late); if (e.target.closest && $(".gn-panel", x).contains(e.target)) return; late = setTimeout(() => panel(k), cur < 0 ? 110 : 60); });
+    on(link, "click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; if (!wide.matches) { e.preventDefault(); e.stopPropagation(); panel(k, e.detail === 0 ? "key" : ""); } else if (touch && cur !== k) { e.preventDefault(); e.stopPropagation(); panel(k); } });
+    on($(".gn-more", x), "click", () => panel(cur === k ? -1 : k));
+  });
+  on(gn, "pointerleave", (e) => { if (e.pointerType === "mouse" && wide.matches) { clearTimeout(late); late = setTimeout(() => panel(-1), 90); } });
+  on(gn, "pointerover", (e) => { if (e.pointerType === "mouse" && wide.matches && e.target.closest(".gn-panel, .gn-sheet")) clearTimeout(late); });
+  on(gn, "focusout", (e) => { if (wide.matches && cur >= 0 && e.relatedTarget && !items[cur].contains(e.relatedTarget)) panel(-1); });
+  on($(".gn-veil"), "pointermove", (e) => { if (e.pointerType === "mouse" && (e.movementX || e.movementY)) panel(-1); }); on($(".gn-veil"), "click", () => shut());
+  const flip = () => { whole(false); card && spread(false); }; wide.addEventListener("change", flip); off.push(() => wide.removeEventListener("change", flip));
+
+  /* ── строка страницы ── */
+  let big = false, shown = false, quiet = false;
+  const set = () => { const can = big || (shown && !quiet); ln.classList.toggle("on", can); ln.inert = !can; };
+  const family = $(".ln-family ul"), ways = $$(".ln-way"), edge = () => { ways[0].toggleAttribute("data-off", family.scrollLeft < 8); ways[1].toggleAttribute("data-off", family.scrollLeft > family.scrollWidth - family.clientWidth - 8); };
+  const spread = (on1, focus) => { if (on1 === big) return; big = on1; ln.classList.toggle("open", on1); card.inert = !on1; strip.inert = on1; opener.setAttribute("aria-expanded", String(on1)); hold(on1);
+    if (on1) { $(".ln-in").scrollTop = 0; const now = $("[aria-current]", family); if (now) family.scrollLeft = now.offsetLeft - (family.clientWidth - now.offsetWidth) / 2; edge(); $(".ln-close").focus({ preventScroll: true }); } else if (focus) opener.focus({ preventScroll: true }); set(); };
+  on(opener, "click", () => spread(true)); on($(".ln-close"), "click", () => spread(false, true)); on($(".ln-veil"), "click", () => spread(false));
+  on(family, "scroll", edge, { passive: true }); ways.forEach((w) => on(w, "click", () => family.scrollBy({ left: Number(w.dataset.side) * family.clientWidth * .7, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })));
+  const roll = () => { const y = topOf(), want = y > innerHeight * .5; if (y > 60 && cur >= 0 && !full) panel(-1); if (want !== shown) { shown = want; set(); } };
+  on(scroller || window, "scroll", roll, { passive: true }); roll();
+
+  /* ── общее: ссылки и клавиатура ── */
+  on(root, "click", (e) => {
+    const x = e.target.closest("a"); if (!x || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    if (x.matches(".gn-lang")) { if (h.onLang && h.onLang(e)) { e.preventDefault(); whole(false); } return; }
+    if (x.hasAttribute("data-top")) { e.preventDefault(); if (h.onTop) h.onTop(); else window.scrollTo(0, 0); return; }
+    const inside = x.dataset.to !== undefined, near = !inside && x.getAttribute("href").startsWith("#"); if (!inside && !near) return;
+    if (inside && h.onGo && h.onGo(x.dataset.to, x.dataset.hash)) { e.preventDefault(); shut(); spread(false); } else if (near) { shut(); spread(false); }
+  });
+  on(document, "keydown", (e) => { if (e.key === "Escape") { if (big) { e.preventDefault(); spread(false, true); } else if (cur >= 0 || full) { e.preventDefault(); if (full && cur >= 0) { const k = cur; panel(-1); $(".gn-top", items[k]).focus(); } else shut(true); } } else if (e.key === "Tab") { if (big) ring(e, card); else if (full) ring(e, gn); } });
+  return {
+    place(k) { $$(".ln-places a").forEach((x, j) => { if (j === k) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current"); }); },
+    quiet(on1) { if (quiet !== on1) { quiet = on1; set(); } },
+    close() { shut(); spread(false); },
+    stop() { clearTimeout(late); hold(false); off.forEach((f) => f()); },
+  };
+}
