@@ -96,11 +96,13 @@ export function QuoteCards({ items, k }: { items: Said[]; k: Kit }) {
 
 /* ── Крупная фраза посередине и строка под ней ── */
 const halves = (text: string): [string, string] => { const at = text.search(/[.!?] /) + 1; return at ? [text.slice(0, at), text.slice(at + 1)] : [text, ""]; };
+/** Имя из двух слов держится вместе на iPad и MacBook, а на iPhone переносится: иначе крупная строка рвётся по одному слову. */
+const names = (x: string) => x.split(/(\p{Lu}[\p{L}\p{M}]{3,}\u00a0\p{Lu}[\p{L}\p{M}]{3,})/gu).map((w, i) => (i % 2 ? <span key={i} className="ab-name">{w.replace("\u00a0", " ")}</span> : w));
 export function Phrase({ text, as, ch, part }: { text: string; as: "statement" | "split" | "wipe" | "call"; ch: string; part: number }) {
   const [head, rest] = halves(own(text)), light = as === "split";
   return (
     <section className={`ab ab-${as}` + (light ? " ab-white" : " ab-black")} data-ch={typo(ch)} data-part={part} aria-label={typo(ch)} {...(light ? { "data-light": "" } : {})}>
-      <div className="ab-in"><h2>{say(typo(head))}</h2>{rest && <p>{say(typo(rest))}</p>}</div>
+      <div className="ab-in"><h2>{as === "statement" ? names(typo(head)) : say(typo(head))}</h2>{rest && <p>{say(typo(rest))}</p>}</div>
     </section>
   );
 }
