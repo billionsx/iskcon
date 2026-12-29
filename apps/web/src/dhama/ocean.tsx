@@ -85,7 +85,8 @@ void main() {
     float W = D.w, wide = D.y; vec2 u = vec2((q.x - S.x) / W + 1., (q.y - D.z) / (W * mix(2.17442, .5625, wide))); if (wide < .5) u.x = (q.x - S.x * .5) / W + .5;
     if (wide > .5 && B.z < .001) { float x = sat((u.x - .3) / .7); u.x = mix(u.x, .3 + .7 * pow(x, B.y < .5 ? 1. : B.y < 1.5 ? .84 : 1.2), step(.3, u.x)); }   // три волны одной высоты, у каждой свой гребень
     float air = smoothstep(.75, .3, u.y); vec2 live = (vec2(vn(u * vec2(34., 26.) + vec2(T * .5, 0.)), vn(u * vec2(30., 28.) + vec2(5., T * .6))) - .5) * vec2(.005, .004) * sat(B.x) * (1. - B.z);
-    u = clamp(u, vec2(.001, .002), vec2(.999, .998)); vec3 a = reel1(u), b = F.w > 0. ? reel2(clamp(u + live, vec2(.001, .002), vec2(.999))) : a; vec3 m = mix(a, b, F.w); if (B.z > .001 && B.z < .14) { float k = F.w, sink = (1. - sm(k)) * mix(.135, .09, wide), y = u.y - sink; b = reel2(clamp(vec2(u.x, y), vec2(.001, .002), vec2(.999))); m = mix(a, b, smoothstep(0., 1., k * 2.4 - 1.4 * smoothstep(.60, .52, y))); }   // золотой вал встаёт из-за горизонта: сперва вода, потом небо m *= 1. + .16 * B.w; m += dawn * B.w * .10 * exp(-abs(up - .3) * 5.) * (1. - sat(dot(m, vec3(.6)))); c = mix(c, m, F.y);
+    u = clamp(u, vec2(.001, .002), vec2(.999, .998)); vec3 a = reel1(u), b = F.w > 0. ? reel2(clamp(u + live, vec2(.001, .002), vec2(.999))) : a; vec3 m = mix(a, b, F.w); if (B.z > .001 && B.z < .14) { float k = F.w, sink = (1. - sm(k)) * mix(.135, .09, wide), y = u.y - sink; b = reel2(clamp(vec2(u.x, y), vec2(.001, .002), vec2(.999))); m = mix(a, b, smoothstep(0., 1., k * 2.4 - 1.4 * smoothstep(.60, .52, y))); }   // золотой вал встаёт из-за горизонта: сперва вода, потом небо
+    m *= 1. + .16 * B.w; m += dawn * B.w * .10 * exp(-abs(up - .3) * 5.) * (1. - sat(dot(m, vec3(.6)))); c = mix(c, m, F.y);
   }
   c *= smoothstep(0., 104., q.y) * smoothstep(S.y, S.y - 90., q.y); c += (h1(gl_FragCoord.xy + fract(T) * 61.) - .5) / 220.; o = vec4(c, 1.);
 }`;
