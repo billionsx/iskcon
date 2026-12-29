@@ -9,7 +9,7 @@
  * React-стейте для рендера и зеркалим в ref'ы, чтобы обработчики <audio>
  * и Media Session (живут долго) всегда читали актуальные значения.
  */
-import { tx, OWN, LIB, BRAND } from "../i18n";
+import { tx, OWN, LIB, BRAND, LANG } from "../i18n";
 import {
   createContext, useContext, useEffect, useRef, useState, type ReactNode,
 } from "react";
@@ -248,7 +248,8 @@ function cfgFor(id: string, src: Source): { title: string; cover: string; artist
   const c = bookCfg(id);
   return { title: c.title, cover: c.cover, artist: "" };
 }
-const PERSIST_KEY = OWN + "iol.player.v2"; // {book,mode,chapter,time,rate}; мигрируем со старого bg-ключа
+const PERSIST_KEY = OWN + "iol.player.v2" + (LIB && LANG === "en" ? ".en" : "");   // записи у языков разные: русская не всплывает на английской странице
+// {book,mode,chapter,time,rate}; мигрируем со старого bg-ключа
 
 function absUrl(u: string): string {
   try { return new URL(u, typeof location !== "undefined" ? location.origin : "https://iskcone.com").href; }

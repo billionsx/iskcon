@@ -21,12 +21,17 @@ const page = async (scheme = "light") => {
   p.on("response", (r) => { if (r.status() >= 400 && !/\/api\//.test(r.url())) ok(false, `${r.status()} ${r.url().slice(O.length)}`); }); return p;
 };
 const wait = (p, ms = 450) => p.waitForTimeout(ms), shot = async (p, n) => { await wait(p); await p.screenshot({ path: `out/${tag}-${n}.png` }); };
-const go = async (p, u) => { await p.goto(O + u, { waitUntil: "load" }); await p.waitForSelector(".lib > *, .lib-paper", { timeout: 20000 }).catch(() => ok(false, "пустая страница " + u)); await wait(p, 900); };
+const go = async (p, u) => { await p.goto(O + u, { waitUntil: "load" }); await p.waitForSelector(".lib > *, .lib-paper", { timeout: 20000 }).catch(() => ok(false, "пустая страница " + u)); await wait(p, 900); if (!u.startsWith("/ru")) await noRu(p, u); };
+/* английская страница без русских слов: текст, подписи кнопок, заголовок окна; выбор языка не в счёт */
+const noRu = async (p, u) => { const x = await p.evaluate(() => { const r = /[а-яё]{2,}/i, out = r.test(document.title) ? [document.title] : [], t = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT);
+  for (let e = t.nextNode(); e; e = t.nextNode()) { if (e.closest("script,style,noscript,[hreflang=ru],a[href^='/ru']")) continue; for (const a of ["aria-label", "alt", "title", "placeholder"]) if (r.test(e.getAttribute(a) ?? "")) out.push(a + "=" + e.getAttribute(a)); for (const n of e.childNodes) if (n.nodeType === 3 && r.test(n.data)) out.push(n.data.trim()); }
+  return [...new Set(out)].slice(0, 6); }); if (x.length) ok(false, "русские слова на английской странице " + u + ": " + x.join(" | ")); };
 const wideText = (p, n) => p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1).then((x) => ok(!x, `${n}: ничего не шире экрана`));
 const see = (p, sel, n, t = 6000) => p.waitForSelector(sel, { timeout: t }).then(() => ok(true, n)).catch(() => ok(false, n));
 try {
   for (const [l, R, W] of [["en", "/prabhupada-books", { fav: "Add to favorites", more: "More", next: "Next" }], ["ru", "/ru/prabhupada-books", { fav: "В избранное", more: "Ещё", next: "Вперёд" }]]) {
     const p = await page();
+    if (l === "en") await p.addInitScript(() => localStorage.setItem("mdb:iol.player.v2", JSON.stringify({ kind: "book", book: "noi", scope: null, mode: "plain", chapter: 1, index: 0, file: null, time: 5, rate: 1 })));   // слушал по-русски, открыл английскую
     await go(p, R); await shot(p, `${l}-1-shelf`); await wideText(p, l + " полка");
     if (w < 834) { await p.locator(".gn-burger").click(); await wait(p, 900); ok(await p.locator(".gn-top").first().isVisible(), l + " меню сайта открывается"); await shot(p, `${l}-0-menu`); await p.locator(".gn-burger").click(); await wait(p, 700); }
     else { await p.locator(".gn-top").nth(1).focus(); await p.keyboard.press("Tab"); await p.keyboard.press("Enter"); await wait(p, 900); ok(await p.locator(".gn.open").count() === 1, l + " меню сайта открывается"); await shot(p, `${l}-0-menu`); await p.keyboard.press("Escape"); await wait(p, 600); }
@@ -49,6 +54,7 @@ try {
     await p.locator(".lib-hit").first().click(); await wait(p, 1200); ok(p.url().split("/").length > 6, l + " из поиска в книгу: " + p.url().slice(O.length)); await shot(p, `${l}-12-from-search`);
     await go(p, R); ok(await p.locator(".lib-today section").count() >= 1, l + " на полке стоит «Продолжить чтение» или цель"); await shot(p, `${l}-13-shelf-after`);
     if (l === "en") { await go(p, R + "/beyond-birth-and-death/1"); await see(p, ".rd-chapter .rd-p", "en проза"); await shot(p, "en-14-prose"); await go(p, R + "/sri-isopanisad/1/invocation"); await see(p, ".rd-verse", "en мантра"); await shot(p, "en-15-mantra"); }
+    if (l === "en") { await go(p, R + "/nectar-of-devotion"); await wait(p, 2500); ok(!(await p.locator(".mini-player").count()), "en русская запись не всплывает"); await noRu(p, "книга через три секунды"); }
     const links = await p.evaluate(() => [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href"))); const far = [...new Set(links)].filter((x) => !x.startsWith("/") && !/^https:\/\/(www\.instagram\.com|t\.me)\//.test(x)); ok(!far.length, l + " ссылки ведут только по сайту Дхамы и в её каналы: " + far.slice(0, 6).join(" "));
     ok(links.filter((x) => (l === "ru" ? /^\/ru(\/|$)/ : /^\/(?!ru(\/|$))/).test(x)).length > 20, l + " с полки есть путь на страницы сайта на своём языке");
     await p.context().close();
