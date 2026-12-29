@@ -22,8 +22,8 @@ export const blocks: Record<string, Block> = {
   "bv-birth": (c, s) => `<figure class="bv-open">${picture(c, s.media!, `(max-width: 734px) ${filled(c.p.media[s.media!], 100, .8)}, 100vw`)}</figure><div class="bv-day"><p class="bv-when">${title(c, s.date)}</p><div><h2 class="tale">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p><p class="bv-note">${w(c, s.note)}</p></div></div>`,
   /** Три возраста: каждый следующий снимок ложится на прежний, как карточки в руках. */
   "bv-ages": (c, s) => `<ol class="bv-pile">${(s.items ?? []).map((x, i) => `<li style="--i:${i}"><figure>${picture(c, x.media!, "(max-width: 734px) 88vw, 560px")}</figure><div><h2>${w(c, x.title)}</h2><p>${w(c, x.text)}</p></div></li>`).join("")}</ol>`,
-  /** Поворот: одна речь, свет идёт по словам от ненависти к любви. */
-  "bv-turn": (c, s) => `<div class="bv-hold"><div class="bv-speech">${date(c, s)}${(s.cites ?? []).map((k, i) => `<p class="${i ? "bv-loud" : "bv-soft"}"><em style="--a:${12 + i * 24}%;--b:${36 + i * 24}%">${c.lang === "ru" ? (i ? "" : "«") : i ? "" : "“"}${set(c.p.sources[k].text[c.lang], c.lang)}${i === s.cites!.length - 1 ? (c.lang === "ru" ? "»" : "”") : ""}</em></p>`).join("")}${by(c, s.cites![0])}</div></div>`,
+  /** Поворот: одна речь, свет идёт по словам вслед за чтением. */
+  "bv-turn": (c, s) => `<div class="bv-hold"><div class="bv-speech">${date(c, s)}${(s.cites ?? []).map((k, i) => `<p class="bv-loud"><em style="--a:${8 + i * 36}%;--b:${44 + i * 40}%">${c.lang === "ru" ? (i ? "" : "«") : i ? "" : "“"}${set(c.p.sources[k].text[c.lang], c.lang)}${i === s.cites!.length - 1 ? (c.lang === "ru" ? "»" : "”") : ""}</em></p>`).join("")}${by(c, s.cites![0])}</div></div>`,
   /** Пури: лист фактов, строка за строкой. */
   "bv-facts": (c, s) => `<div class="bv-sheet"><div class="bv-lead"><h2 class="head">${w(c, s.title)}</h2><figure>${picture(c, s.media!, "(max-width: 734px) 88vw, 560px")}${note(c, s.note)}</figure></div><dl>${rows(s.own).map((r) => `<div><dt>${w(c, r.label)}</dt><dd>${r.cite ? `<q>${quoted(c, r.cite)}</q>` : w(c, r.text)}</dd></div>`).join("")}</dl></div>`,
   /** Семейный снимок: взгляд подходит к сыну. */
@@ -32,8 +32,8 @@ export const blocks: Record<string, Block> = {
   "bv-meet": (c, s) => `<div class="bv-saint"><figure>${picture(c, s.media!, "(max-width: 734px) 88vw, 480px")}${note(c, s.note)}</figure><div><h2 class="head bv-rows">${title(c, s.title)}</h2><ol>${rows(s.own).map((r) => `<li class="rise"><b>${w(c, r.label)}</b><p>${w(c, r.text)}</p></li>`).join("")}</ol></div></div>`,
   /** Ночь в Навадвипе: сначала слова в темноте, потом проступает место, как оно стоит сегодня. */
   "bv-light": (c, s) => `<div class="bv-hold"><div class="bv-dark">${rows(s.own).map((r, i) => `<div class="bv-line" style="--a:${i * 24}%;--b:${26 + i * 24}%"><p class="date">${w(c, r.label)}</p><p class="tale">${w(c, r.text)}</p></div>`).join("")}</div><figure class="bv-dawn">${picture(c, s.media!, "(max-width: 1068px) 100vw, 50vw")}${note(c, s.note)}</figure></div>`,
-  /** Одна рупия от дома: самое маленькое число, набранное крупнее всего. */
-  "bv-rupee": (c, s) => `<div class="wrap narrow"><p class="bv-one">${w(c, s.who)}</p><h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p></div><div class="wrap narrow rise">${verse(c, s.cite!)}</div>`,
+  /** Одна рупия: крупная строка и рядом, у кого он её просил. */
+  "bv-rupee": (c, s) => `<div class="wrap narrow"><h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p><p class="bv-one"><b>${w(c, s.who)}</b> <span>${w(c, s.note)}</span></p></div><div class="wrap narrow rise">${verse(c, s.cite!)}</div>`,
   /** Дом и кабинет в Годруме, ступенью. */
   "bv-home": (c, s) => `<div class="wrap"><div class="bv-steps">${(s.items ?? []).map((x) => `<figure>${picture(c, x.media!, "(max-width: 734px) 88vw, 60vw")}${note(c, x.text)}</figure>`).join("")}<div class="bv-tell">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p></div></div></div>`,
   /** Рукопись: лист идёт в рамке вслед за чтением. */

@@ -50,8 +50,8 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
 /* ── поворот ── */
 .bv-speech { padding: var(--pad) var(--side); max-width: calc(980px + 2 * var(--side)); margin-inline: auto; }
 .bv-speech em { font-style: normal; }
-.bv-soft { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
-.bv-loud { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); margin-top: 28px; }
+.bv-loud { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
+.bv-loud + .bv-loud { margin-top: 28px; }
 .b-bv-turn .bv-speech p { text-wrap: pretty; }
 
 /* ── лист фактов ── */
@@ -97,7 +97,8 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
 .b-bv-light .bv-dark .tale { color: var(--ink); }
 
 /* ── одна рупия ── */
-.bv-one { font-family: var(--display); font-weight: 600; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); margin-bottom: 16px; color: var(--ink); }
+.bv-one { margin-top: 40px; font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); color: var(--ink-2); }
+.bv-one b { display: block; font-weight: 600; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); color: var(--ink); }
 .b-bv-rupee .wrap + .wrap { padding-top: 0; }
 
 /* ── дом и кабинет ── */
@@ -167,7 +168,7 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
   .bv-open { animation: bv-open linear both; animation-timeline: view(); animation-range: entry 10% cover 46%; }
   .bv-open img { animation: bv-ease linear both; animation-timeline: view(); }
 
-  .b-bv-turn { view-timeline: --bv-turn block; height: 300vh; height: 300lvh; }
+  .b-bv-turn { view-timeline: --bv-turn block; height: 230vh; height: 230lvh; }
   .b-bv-turn .bv-hold { position: sticky; top: 0; min-height: 100svh; display: grid; align-content: center; }
   .b-bv-turn em { color: transparent; background: linear-gradient(90deg, var(--ink) 0 47%, var(--faint, rgba(134, 134, 139, .42)) 50%) 100% 0 / 220% 100% no-repeat; -webkit-background-clip: text; background-clip: text; -webkit-box-decoration-break: slice; box-decoration-break: slice; animation: bv-light linear both; animation-timeline: --bv-turn; animation-range: contain var(--a) contain var(--b); }
 
@@ -179,12 +180,14 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
   .b-bv-light { view-timeline: --bv-night block; height: 340vh; height: 340lvh; }
   .b-bv-light .bv-hold { position: sticky; top: 0; height: 100svh; overflow: hidden; }
   .bv-dark { position: absolute; inset: 0; padding: 0; display: block; }
-  .bv-line { position: absolute; left: var(--side); right: var(--side); top: 50%; opacity: 0; animation: bv-line linear both; animation-timeline: --bv-night; animation-range: contain var(--a) contain var(--b); }
-  .bv-dawn { position: absolute; inset: 56px 0 0; display: grid; grid-template-rows: 1fr auto; animation: bv-dawn linear both; animation-timeline: --bv-night; animation-range: contain 72% contain 94%; }
+  .bv-line { position: absolute; left: var(--side); right: var(--side); top: 76px; --y: 0%; opacity: 0; animation: bv-line linear both; animation-timeline: --bv-night; animation-range: contain var(--a) contain var(--b); }
+  .bv-dawn { position: absolute; inset: 300px 0 0; --night: .13; display: grid; grid-template-rows: 1fr auto; animation: bv-dawn linear both; animation-timeline: --bv-night; animation-range: contain 46% contain 88%; }
   .bv-line:first-child { animation-name: bv-first; }
   .bv-dawn picture { min-height: 0; }
-  .b-bv-light .bv-dawn img { width: 100%; height: 100%; object-fit: cover; }
-  @media (min-width: 1069px) { .bv-line { right: 54%; } .bv-dawn { left: 50%; inset-block-start: 44px; --night: .13; animation-range: contain 46% contain 88%; } .bv-dawn figcaption { padding-left: 0; } .b-bv-light .bv-line:last-child { animation-name: bv-stay; } }
+  .b-bv-light .bv-dawn img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+  .b-bv-light .bv-line:last-child { animation-name: bv-stay; }
+  @media (min-width: 735px) { .bv-dawn { inset-block-start: 236px; } }
+  @media (min-width: 1069px) { .bv-line { right: 54%; top: 50%; --y: -50%; } .bv-dawn { left: 50%; inset-block-start: 44px; } .bv-dawn figcaption { padding-left: 0; } }
 
   .bv-steps figure:nth-child(2) { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
   .bv-page .bv-frame img { animation: bv-sheet linear both; animation-timeline: view(); }
@@ -198,9 +201,9 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
 @keyframes bv-ease { from { transform: scale(1.14); } to { transform: none; } }
 @keyframes bv-light { to { background-position: 0 0; } }
 @keyframes bv-look { from { transform: var(--from); } to { transform: var(--to); } }
-@keyframes bv-line { 0% { opacity: 0; transform: translate3d(0, calc(-50% + 40px), 0); } 18%, 78% { opacity: 1; transform: translate3d(0, -50%, 0); } 100% { opacity: 0; transform: translate3d(0, calc(-50% - 30px), 0); } }
-@keyframes bv-stay { 0% { opacity: 0; transform: translate3d(0, calc(-50% + 40px), 0); } 18%, 100% { opacity: 1; transform: translate3d(0, -50%, 0); } }
-@keyframes bv-first { 0%, 72% { opacity: 1; transform: translate3d(0, -50%, 0); } 100% { opacity: 0; transform: translate3d(0, calc(-50% - 30px), 0); } }
+@keyframes bv-line { 0% { opacity: 0; transform: translate3d(0, calc(var(--y) + 40px), 0); } 18%, 78% { opacity: 1; transform: translate3d(0, var(--y), 0); } 100% { opacity: 0; transform: translate3d(0, calc(var(--y) - 30px), 0); } }
+@keyframes bv-stay { 0% { opacity: 0; transform: translate3d(0, calc(var(--y) + 40px), 0); } 18%, 100% { opacity: 1; transform: translate3d(0, var(--y), 0); } }
+@keyframes bv-first { 0%, 72% { opacity: 1; transform: translate3d(0, var(--y), 0); } 100% { opacity: 0; transform: translate3d(0, calc(var(--y) - 30px), 0); } }
 @keyframes bv-dawn { from { opacity: var(--night, 0); } to { opacity: 1; } }
 @keyframes bv-sheet { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -18%, 0); } }
 @keyframes bv-turn { from { transform: rotateY(-58deg); } to { transform: rotateY(-10deg); } }
