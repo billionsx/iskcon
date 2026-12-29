@@ -5,7 +5,7 @@ permissions: { contents: write }
 jobs:
   get:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -yqq poppler-utils > /dev/null; python3 get.py
