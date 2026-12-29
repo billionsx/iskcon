@@ -31,6 +31,7 @@ import { english, pageNow, setLang, t, tr, useLang, usePage, inRussian, type Pag
 import { Aside as Beside, BeyondCards, Closing, Enter, Opening, type Beyond, type Card } from "./beyond";
 import { warmFlora } from "./flora"; import { studio, warmShades } from "./shade"; import { PLATES } from "./plates"; import { warmBrushes } from "./brushes";
 import { drawPath, BhaktiPath } from "./path";
+import { holdStops } from "./stops";
 import { LIFE, LifeScene, type Life } from "./life";
 
 interface Block { kind: string; text: string | null; image: string | null }
@@ -607,9 +608,12 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     [...(el.querySelector(".mds-main")?.children ?? [])].forEach((n) => early.observe(n));
     // в работе только то, что рядом с экраном. Страница длинная, под две сотни экранов; браузер держал её всю и на каждом кадре
     // заново перебирал слои. Блок, ушедший дальше двух экранов, сохраняет свою высоту, а его содержимое браузер не трогает.
-    const kids = [...(el.querySelector(".mds-main")?.children ?? [])].filter((n): n is HTMLElement => n instanceof HTMLElement), able = "contentVisibility" in document.documentElement.style; let wide = el.clientWidth, again = 0;
+    const kids = [...(el.querySelector(".mds-main")?.children ?? [])].filter((n): n is HTMLElement => n instanceof HTMLElement && !n.querySelector(".mds-stop")), able = "contentVisibility" in document.documentElement.style; let wide = el.clientWidth, again = 0;
     const show = (n: HTMLElement) => { n.style.removeProperty("content-visibility"); n.style.removeProperty("height"); };
-    const calmly = new IntersectionObserver((es) => { const off = es.filter((e) => !e.isIntersecting && (e.target as HTMLElement).style.contentVisibility !== "auto").map((e) => [e.target as HTMLElement, e.target.getBoundingClientRect().height] as const).filter((x) => x[1] > 0); es.forEach((e) => { if (e.isIntersecting) { show(e.target as HTMLElement); lead(e.target as HTMLElement); } }); off.forEach(([n, h]) => { n.style.height = `${h}px`; n.style.setProperty("content-visibility", "auto"); }); }, { root: el, rootMargin: "230% 0px" });
+    // Поля и рамка блока, у которого высота меряется по содержимому: без этого отдыхающий блок становился выше на свои поля и сдвигал всё под собой.
+    // У самой черты он то отдыхал, то просыпался каждый кадр, и карточки «Садху» и «Святая Дхама» виделись дважды: «Косяк при прокрутке» (владелец, 29.12.2026).
+    const frame = (n: HTMLElement) => { const c = getComputedStyle(n); return c.boxSizing === "border-box" ? 0 : [c.paddingTop, c.paddingBottom, c.borderTopWidth, c.borderBottomWidth].reduce((x, y) => x + (parseFloat(y) || 0), 0); };
+    const calmly = new IntersectionObserver((es) => { const off = es.filter((e) => !e.isIntersecting && (e.target as HTMLElement).style.contentVisibility !== "auto").map((e) => [e.target as HTMLElement, e.target.getBoundingClientRect().height] as const).filter((x) => x[1] > 0); es.forEach((e) => { if (e.isIntersecting) { show(e.target as HTMLElement); lead(e.target as HTMLElement); } }); off.forEach(([n, h]) => { n.style.height = `${h - frame(n)}px`; n.style.setProperty("content-visibility", "auto"); }); }, { root: el, rootMargin: "230% 0px" });
     const settle = window.setTimeout(() => { if (able) kids.forEach((n) => calmly.observe(n)); }, 700);
     const turned = () => { if (el.clientWidth === wide) return; wide = el.clientWidth; calmly.disconnect(); kids.forEach(show); clearTimeout(again); again = window.setTimeout(() => { if (able) kids.forEach((n) => calmly.observe(n)); }, 600); }; window.addEventListener("resize", turned);
     // прокрутка → --p. Ход пишется только сценам у экрана и никогда — корню страницы: свойство на корне заставляло
@@ -662,9 +666,10 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     const watch = new IntersectionObserver((es) => { es.forEach((e) => { const n = e.target as HTMLElement; if (e.isIntersecting) near.add(n); else near.delete(n); }); onScroll(); }, { root: el, rootMargin: "80% 0px" });
     const marked = el.querySelectorAll<HTMLElement>("[data-p]"); marked.forEach((n) => { near.add(n); watch.observe(n); });
     function onScroll() { if (!raf) raf = requestAnimationFrame(paint); }
+    const loose = calm() ? () => { /* без движения остановок нет */ } : holdStops(el);
     el.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", onScroll);
     paint(); const unmeter = meter(el);
-    return () => { unguard(); clearTimeout(drill); undo?.(); el.removeEventListener("scroll", stir); clearTimeout(flora); clearTimeout(glass); clearTimeout(plate); cool(); clearTimeout(paints); wash(); clearTimeout(settle); clearTimeout(again); calmly.disconnect(); kids.forEach(show); window.removeEventListener("resize", turned); clearTimeout(rest); io.disconnect(); late.disconnect(); early.disconnect(); hold?.disconnect(); queue.length = 0; el.querySelectorAll<HTMLImageElement>("img.mds-hold").forEach(free); watch.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); cancelAnimationFrame(run); unmeter?.(); };
+    return () => { loose(); unguard(); clearTimeout(drill); undo?.(); el.removeEventListener("scroll", stir); clearTimeout(flora); clearTimeout(glass); clearTimeout(plate); cool(); clearTimeout(paints); wash(); clearTimeout(settle); clearTimeout(again); calmly.disconnect(); kids.forEach(show); window.removeEventListener("resize", turned); clearTimeout(rest); io.disconnect(); late.disconnect(); early.disconnect(); hold?.disconnect(); queue.length = 0; el.querySelectorAll<HTMLImageElement>("img.mds-hold").forEach(free); watch.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); cancelAnimationFrame(run); unmeter?.(); };
   }, [scenes]);
 
   let afterChapter = false; let numsShown = sub || scenes.some((s) => s.t === "nums");
@@ -773,7 +778,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
           {hero && <Hero wide={extras.hero_tall ?? hero} tall={extras.hero_tall ?? HERO_TALL} side={!!extras.hero_tall} />}
           <div className="mds-hero-veil" aria-hidden />
           <div className="mds-hero-copy" style={lang === "wait" ? { visibility: "hidden" } : undefined}>
-            {extras.slogan ? <h1 className="mds-hero-logo"><img src="/mahabhava-dhama-logo-2009-white.svg" width={1091} height={1222} alt={`ISKCON ${name}. ${extras.eyebrow ?? ""}`} /></h1> : <h1>{name}</h1>}
+            {extras.slogan ? <h1 className="mds-hero-logo"><img src="/mahabhava-dhama-logo-2009-white.svg" width={1091} height={1204} alt={`ISKCON ${name}. ${extras.eyebrow ?? ""}`} /></h1> : <h1>{name}</h1>}
             {extras.eyebrow && !extras.slogan && <div className="mds-eyebrow">{extras.eyebrow}</div>}
             {extras.slogan && <p className="mds-hero-slogan">{extras.slogan}</p>}
             {lead && <p className="mds-hero-lead">{typo(lead)}</p>}
