@@ -9,13 +9,13 @@ export function wireMenu(root, hooks) {
   const ring = (e, el) => { const all = $$("a, button", el).filter((x) => see(x) && getComputedStyle(x).visibility === "visible"); if (!all.length) return; const a = document.activeElement, z = all[all.length - 1]; if (e.shiftKey && (a === all[0] || !el.contains(a))) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && (a === z || !el.contains(a))) { e.preventDefault(); all[0].focus(); } };
 
   /* ── верхняя строка ── */
-  let cur = -1, late = 0, full = false;
+  let cur = -1, late = 0, full = false; const pace = (px) => gn.style.setProperty("--rate", `${Math.round(px / 2)}ms`);   // у Apple лист высотой 552 раскрывается за 276 мс, весь экран iPhone — за 422
   const panel = (k, by) => {   // лист под пунктом на Маке; лист части на iPhone и iPad
     clearTimeout(late); if (k === cur) return; const first = cur < 0; items.forEach((x, j) => { x.classList.toggle("on", j === k); $(".gn-more", x).setAttribute("aria-expanded", String(j === k)); });
-    gn.toggleAttribute("data-swap", !first && k >= 0); cur = k; gn.classList.toggle("sub", !wide.matches && k >= 0);
-    if (wide.matches) { gn.classList.toggle("open", k >= 0); sheet.style.height = k >= 0 ? `${$(".gn-panel", items[k]).offsetHeight}px` : ""; } else if (k >= 0) { $(".gn-panel", items[k]).scrollTop = 0; if (by === "key") $(".gn-back").focus(); }
+    gn.toggleAttribute("data-swap", !first && k >= 0); gn.classList.toggle("was", k < 0 && full); cur = k; gn.classList.toggle("sub", !wide.matches && k >= 0);
+    if (wide.matches) { gn.classList.toggle("open", k >= 0); const tall = k >= 0 ? $(".gn-panel", items[k]).offsetHeight : 0; if (tall) pace(tall + 44); sheet.style.height = tall ? `${tall}px` : ""; } else if (k >= 0) { $(".gn-panel", items[k]).scrollTop = 0; if (by === "key") $(".gn-back").focus(); }
   };
-  const whole = (on1, focus) => { full = on1; gn.classList.toggle("open", on1); gn.classList.toggle("full", on1); burger.setAttribute("aria-expanded", String(on1)); burger.setAttribute("aria-label", burger.dataset[on1 ? "close" : "open"]); if (!on1) panel(-1); hold(on1); if (on1) list.scrollTop = 0; if (focus) burger.focus(); };
+  const whole = (on1, focus) => { if (on1) pace(innerHeight); full = on1; gn.classList.remove("was"); gn.classList.toggle("open", on1); gn.classList.toggle("full", on1); burger.setAttribute("aria-expanded", String(on1)); burger.setAttribute("aria-label", burger.dataset[on1 ? "close" : "open"]); if (!on1) panel(-1); hold(on1); if (on1) list.scrollTop = 0; if (focus) burger.focus(); };
   const shut = (focus) => { if (full) whole(false, focus); else if (cur >= 0) { const b = $(".gn-more", items[cur]); panel(-1); if (focus) b.focus(); } };
   on(burger, "click", () => whole(!full));
   on($(".gn-back"), "click", () => { const k = cur; panel(-1); if (k >= 0) $(".gn-top", items[k]).focus({ preventScroll: true }); });
@@ -43,6 +43,10 @@ export function wireMenu(root, hooks) {
     if (on1) { $(".ln-in").scrollTop = 0; const now = $("[aria-current]", family); if (now) family.scrollLeft = now.offsetLeft - (family.clientWidth - now.offsetWidth) / 2; edge(); $(".ln-close").focus({ preventScroll: true }); } else if (focus) opener.focus({ preventScroll: true }); set(); };
   on(opener, "click", () => spread(true)); on($(".ln-close"), "click", () => spread(false, true)); on($(".ln-veil"), "click", () => spread(false));
   on(family, "scroll", edge, { passive: true }); ways.forEach((w) => on(w, "click", () => family.scrollBy({ left: Number(w.dataset.side) * family.clientWidth * .7, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })));
+  /* над светлым разделом строка светлеет, над тёмным темнеет: раздел под ней находит наблюдатель пересечений */
+  const under = new Set(), light = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) under.add(e.target); else under.delete(e.target); }); ln.classList.toggle("lit", under.size > 0); }, { root: scroller, rootMargin: "-36px 0px -100% 0px" });
+  const seen = new WeakSet(), scan = () => (scroller || document).querySelectorAll("[data-light]").forEach((x) => { if (!seen.has(x)) { seen.add(x); light.observe(x); } }); scan();
+  const fresh = new MutationObserver(scan); fresh.observe(scroller || document.body, { childList: true, subtree: true }); off.push(() => { light.disconnect(); fresh.disconnect(); });
   const roll = () => { const y = topOf(), want = y > innerHeight * .5; if (y > 60 && cur >= 0 && !full) panel(-1); if (want !== shown) { shown = want; set(); } };
   on(scroller || window, "scroll", roll, { passive: true }); roll();
 

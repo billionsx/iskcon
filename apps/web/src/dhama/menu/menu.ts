@@ -83,11 +83,12 @@ const feed = (l: 0 | 1): Link[] => [place(l, "", ["The Mahābhāva Dhāma feed",
 /** Верхняя строка: знак, семь частей, язык, две черты. На iPhone и iPad список частей становится меню на весь экран. */
 export function globalBar(m: Menu): string {
   const { l } = m, u = (k: keyof typeof UI) => UI[k][l];
+  /* три столбца листа, как у Apple: сама часть с главами, другие страницы, новое */
   const item = (x: (typeof DHAMA_PARTS)[number], k: number) => {
-    const rest = near(l, k), more = k === 6 || k === 0 ? [...rest, ...feed(l)] : rest, i = (n: number) => ` style="--i:${n}"`;
+    const g = (n: number, head: string, list: Link[]) => `<section style="--g:${n}"><h3 style="--i:0">${head}</h3><ul class="gn-small">${list.map((y, j) => `<li style="--i:${j + 1}">${a(y)}</li>`).join("")}</ul></section>`;
     return `<li class="gn-item" style="--i:${k}"><a class="gn-top" href="${at(l, x.slug)}" data-to="${x.slug}" data-hash=""${m.here === x.slug ? ` aria-current="page"` : ""}>${glue(LABELS[k][l])}<span class="gn-go" aria-hidden="true">${RIGHT}</span></a><button type="button" class="gn-more" aria-expanded="false" aria-label="${esc(`${u("open")}: ${LABELS[k][l]}`)}">${DOWN}</button>`
-      + `<div class="gn-panel" role="group" aria-label="${esc(LABELS[k][l])}"><div class="gn-cols"><section><h3${i(0)}>${glue(LABELS[k][l])}</h3><ul class="gn-big">${[place(l, x.slug, x.title[l]), ...chapters(l, k)].map((y, n) => `<li${i(n + 1)}>${a(y)}</li>`).join("")}</ul></section>`
-      + (more.length ? `<section><h3${i(3)}>${u("more")}</h3><ul class="gn-small">${more.map((y, n) => `<li${i(n + 4)}>${a(y)}</li>`).join("")}</ul></section>` : "") + `</div></div></li>`;
+      + `<div class="gn-panel" role="group" aria-label="${esc(LABELS[k][l])}"><div class="gn-cols"><section style="--g:0"><h3 style="--i:0">${glue(LABELS[k][l])}</h3><ul class="gn-big">${[place(l, x.slug, x.title[l]), ...chapters(l, k)].map((y, n) => `<li style="--i:${n + 1}">${a(y)}</li>`).join("")}</ul></section>`
+      + g(1, u("more"), near(l, k)) + g(2, u("feed"), feed(l)) + `</div></div></li>`;
   };
   return `<header class="gn"><div class="gn-bar">${m.back ? `<button type="button" class="gn-exit" aria-label="${u("back")}">${LEFT}</button>` : ""}<a class="gn-mark" href="${at(l, "")}" data-to="" data-hash="" aria-label="ISKCON ${DHAMA_NAME}: ${u("home")}"><i></i></a><button type="button" class="gn-back" aria-label="${u("back")}">${LEFT}</button>`
     + `<nav class="gn-nav" aria-label="${u("parts")}"><ul class="gn-list">${DHAMA_PARTS.map(item).join("")}</ul></nav>`
@@ -103,5 +104,5 @@ export function localBar(m: Menu): string {
   return `<div class="ln" inert><div class="ln-strip"><a class="ln-name" href="${at(l, m.here)}" data-top>${esc(name)}</a><button type="button" class="ln-open" aria-haspopup="dialog" aria-expanded="false">${u("explore")}</button>${go}</div>`
     + `<div class="ln-card" role="dialog" aria-modal="true" aria-label="${esc(title)}" inert><button type="button" class="ln-close" aria-label="${u("close")}">${CROSS}</button><div class="ln-in">`
     + `<div class="ln-family"><ul>${DHAMA_PARTS.map((x, j) => `<li><a href="${at(l, x.slug)}" data-to="${x.slug}" data-hash=""${j === k ? ` aria-current="page"` : ""}><img src="/signs/${x.id}.svg" width="120" height="88" alt="" decoding="async" draggable="false"><span>${glue(LABELS[j][l])}</span>${j === k ? `<small>${u("here")}</small>` : ""}</a></li>`).join("")}</ul><button type="button" class="ln-way" data-side="-1" aria-label="${u("left")}">${LEFT}</button><button type="button" class="ln-way" data-side="1" aria-label="${u("right")}">${RIGHT}</button></div>`
-    + `<div class="ln-head"><h2>${glue(title)}</h2>${go}</div>${places.length ? `<h3>${u("over")}</h3><ul class="ln-places">${places.map((x) => `<li>${a(x)}</li>`).join("")}</ul>` : ""}${more.length ? `<ul class="ln-more">${more.map((x) => `<li>${a(x)}</li>`).join("")}</ul>` : ""}</div></div></div><div class="ln-veil" aria-hidden="true"></div>`;
+    + `<div class="ln-head"><h2>${glue(title)}</h2>${go}</div>${places.length ? `<h3>${u("over")}</h3><ul class="ln-places" style="--rows:${Math.ceil(places.length / 2)}">${places.map((x) => `<li>${a(x)}</li>`).join("")}</ul>` : ""}${more.length ? `<ul class="ln-more">${more.map((x) => `<li>${a(x)}</li>`).join("")}</ul>` : ""}</div></div></div><div class="ln-veil" aria-hidden="true"></div>`;
 }

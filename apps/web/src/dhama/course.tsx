@@ -3,7 +3,7 @@
  * стандарту интерфейса» (29.12.2026).
  *
  * Само меню — menu/: разметка, вид и поведение одни на все страницы сайта. Здесь то, что знает только презентация: где стоит читатель, как
- * открыть часть без пустого экрана, адрес каждой части (#…), место, с которого продолжить, и шаг мимо длинной сцены.
+ * открыть часть без пустого экрана, адрес каждой части (#…) и шаг мимо длинной сцены.
  *
  * На прокрутке считаются два числа и ничего не меряется: где читатель, говорит наблюдатель пересечений.
  */
@@ -23,7 +23,6 @@ const placeOf = (el: HTMLElement | null): Place | null => { const kids = [...(el
 export const way = (to: Page, hash = "") => ({ href: homePath(to) + (hash ? "#" + hash : ""), onClick: (e: MouseEvent<HTMLAnchorElement>) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return; e.preventDefault(); if (to !== pageNow()) openPage(to, hash, placeOf((e.currentTarget as HTMLElement).closest<HTMLElement>(".mds"))); } });
 interface Stop { el: HTMLElement; title: string }
 interface Part extends Stop { n: number; inner: Stop[] }
-const KEEP = "mds-place-3";
 const vars = (o: Record<string, string | number>) => o as unknown as CSSProperties;
 
 /**
@@ -62,10 +61,10 @@ function chart(el: HTMLElement): { parts: Part[]; tail: Stop[] } {
 type Names = readonly (readonly [id: string, label: string])[];
 /** Меню страницы: part — номер открытой части (0 — главная), parts — места страницы о Шриле Прабхупаде и ИСККОН. */
 export function Course({ root, page, onBack, onLang, part: open1 = 0, parts: own }: { root: RefObject<HTMLDivElement>; page: string; onBack?: () => void; onLang: () => void; part?: number; parts?: Names }) {
-  const NAMES: Names = own ?? PARTS, here1 = pageNow(), keep = KEEP + (here1 ? "-" + here1 : ""), names = useRef<Names>(NAMES); names.current = NAMES;
-  const [skip, setSkip] = useState<HTMLElement | null>(null), [back, setBack] = useState<{ title: string; go: () => void } | null>(null);
+  const NAMES: Names = own ?? PARTS, here1 = pageNow(), names = useRef<Names>(NAMES); names.current = NAMES;
+  const [skip, setSkip] = useState<HTMLElement | null>(null);
   const menu = useRef<HTMLDivElement>(null), ctl = useRef<MenuControl | null>(null), acts = useRef<{ onBack?: () => void; onLang: () => void }>({ onBack, onLang }); acts.current = { onBack, onLang };
-  const veil = useRef<HTMLDivElement>(null), flying = useRef<number>(0), leaving = useRef<HTMLButtonElement>(null), seek = useRef<(hash: string) => HTMLElement | null>(() => null);
+  const veil = useRef<HTMLDivElement>(null), flying = useRef<number>(0), seek = useRef<(hash: string) => HTMLElement | null>(() => null);
   const en = english(), exit = !!onBack, own1 = own ? own.map((x) => x.join("\u0001")).join("\u0002") : "";
   const html = useMemo(() => {
     const l = en ? 0 : 1, m = { l, here: here1, other: (en ? "/ru" : "") + (here1 ? "/" + here1 : "") || "/", back: exit } as const;
@@ -81,7 +80,7 @@ export function Course({ root, page, onBack, onLang, part: open1 = 0, parts: own
       const r = to.getBoundingClientRect(); if (f) { el.scrollTop += r.top + r.height * f - 80; return; }
       const head = to.matches(".mds-pin") ? null : to.querySelector<HTMLElement>(".mds-headline, .mds-eyebrow, .mds-bare p"); el.scrollTop += (head ?? to).getBoundingClientRect().top - (head ? Math.min(150, el.clientHeight * 0.17) : -2);
     };
-    const mine = ++flying.current, quiet = calm(); ctl.current?.quiet(false); if (v) { v.style.transitionDuration = now || quiet ? "0s" : ""; v.classList.add("on"); }
+    const mine = ++flying.current, quiet = calm(); if (v) { v.style.transitionDuration = now || quiet ? "0s" : ""; v.classList.add("on"); }
     window.setTimeout(() => {
       land(); let free = false; const stop = () => { free = true; }; el.addEventListener("wheel", stop, { once: true, passive: true }); el.addEventListener("touchstart", stop, { once: true, passive: true }); window.addEventListener("keydown", stop, { once: true });
       [40, 120, 260, 480, 900, 1500].forEach((ms) => window.setTimeout(() => { if (!free && mine === flying.current) land(); }, ms));   // снимки выше доезжают уже после перехода — первую секунду держим место
@@ -111,29 +110,23 @@ export function Course({ root, page, onBack, onLang, part: open1 = 0, parts: own
       here = kids.indexOf(e.target as HTMLElement); part = partOf(here); pinned = kids[here].matches(".mds-pin") || !!kids[here].querySelector(".mds-pin"); const tall = e.boundingClientRect.height > el.clientHeight * 3.4; setSkip(tall && pinned ? kids[here + 1] ?? null : null);
       const p = m.parts[part]; mark(open1 ? (p ? p.inner.filter((x) => room(x.el) <= here).length - 1 : -1) : part);
     }, { root: el, rootMargin: "-42% 0px -57.8% 0px" }); kids.forEach((k) => line.observe(k));
-    /* строка страницы парит всегда; над сценой во весь экран она уходит, пока читают вниз, чтобы ничего в ней не закрыть. Место и адрес пишутся, когда страница встала */
-    let last = el.scrollTop, run = 0, away = false;
+    /* строка страницы парит всегда, как у Apple. Адрес пишется, когда страница встала */
     const note = () => {
       const p = m.parts[part]; const hash = p && !open1 ? `#${names.current[p.n - 1]?.[0] ?? ""}` : ""; if (window.location.hash !== hash && (hash || find(window.location.hash))) history.replaceState(history.state, "", window.location.pathname + window.location.search + hash);
-      const k = kids[here]; try { if (!k || here < 1) return; const r = k.getBoundingClientRect(); localStorage.setItem(keep, JSON.stringify({ v: kids.length, i: here, f: +Math.max(0, (80 - r.top) / Math.max(1, r.height)).toFixed(4), n: p?.n ?? 0 })); } catch { /* память браузера закрыта */ }
     };
     const on = () => {
-      const y = el.scrollTop, d = y - last; last = y; run = (run > 0) === (d > 0) ? run + d : d; leaving.current?.classList.toggle("gone", y > 24); const want = pinned && !flying.current && (away ? run > -14 : run > 46);
-      if (want !== away) { away = want; ctl.current?.quiet(away); } clearTimeout(idle); idle = window.setTimeout(note, 450);
+      clearTimeout(idle); idle = window.setTimeout(note, 450);
     };
     el.addEventListener("scroll", on, { passive: true }); const hop = () => { const p = find(window.location.hash); if (p) fly(p.el); }; window.addEventListener("hashchange", hop);
-    /* пришли по адресу части — сразу она; вернулись — на первом экране предлагаем продолжить */
+    /* пришли по адресу части — сразу она */
     const p = find(window.location.hash), was = (history.state as { dhama?: Place | null } | null)?.dhama;   // «назад» возвращает туда, откуда ушли
-    if (was && was.v === kids.length && kids[was.i] && el.scrollTop < 10) fly(kids[was.i], was.f || 0.0001, true); else if (p && el.scrollTop < 10) fly(p.el, 0, true); else if (el.scrollTop < 10) {
-      try { const s = JSON.parse(localStorage.getItem(keep) ?? "null") as { v: number; i: number; f: number; n: number } | null; const q = s && m.parts.find((x) => x.n === s.n); if (s && q) setBack({ title: t(names.current[q.n - 1]?.[1] ?? q.title), go: () => { setBack(null); const k = kids[s.i]; if (s.v === kids.length && k && s.f < 1) fly(k, s.f || 0.0001); else fly(q.el); } }); } catch { /* нечего продолжать */ }
-    }
+    if (was && was.v === kids.length && kids[was.i] && el.scrollTop < 10) fly(kids[was.i], was.f || 0.0001, true); else if (p && el.scrollTop < 10) fly(p.el, 0, true);
     return () => { line.disconnect(); clearTimeout(idle); el.removeEventListener("scroll", on); window.removeEventListener("hashchange", hop); };
-  }, [root, page, fly, keep, open1]);
+  }, [root, page, fly, open1]);
 
   return (
     <>
       <div ref={menu} />
-      {back && <button type="button" ref={leaving} className="mds-resume" onClick={back.go}>{t("Продолжить")}: <b>{back.title}</b></button>}
       <button type="button" className={"mds-skip" + (skip ? " on" : "")} tabIndex={skip ? 0 : -1} aria-hidden={!skip} aria-label={t("К следующей сцене")} onClick={() => { if (skip) fly(skip); }}><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" /></svg></button>
       <div ref={veil} className="mds-cut" aria-hidden />
     </>

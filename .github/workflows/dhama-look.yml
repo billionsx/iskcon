@@ -1,9 +1,23 @@
 name: dhama-look
 # Вся страница презентации со словами до публикации, на размерах телефона и широкого экрана. Ничего не выкладывает.
-on: { workflow_dispatch: { inputs: { only: { description: "классы сцен через запятую", required: false, default: "" }, sizes: { default: '["402 710"]' }, engine: { description: "webkit — движок Safari", default: "chromium" } } } }
+on: { workflow_dispatch: { inputs: { only: { description: "классы сцен через запятую", required: false, default: "" }, sizes: { default: '["402 710"]' }, engine: { description: "webkit — движок Safari", default: "chromium" }, ui: { description: "интерфейс: menu,page (ui_shots.mjs)", default: "" }, paths: { description: "адреса страниц для ui", default: "/ru" } } } }
 permissions: { contents: write }
 jobs:
+  ui:
+    if: inputs.ui != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    container: { image: "mcr.microsoft.com/playwright:v1.57.0-noble", options: "--ipc=host" }
+    steps:
+      - uses: actions/checkout@v4
+      - env: { ENGINE: "${{ inputs.engine }}", UI: "${{ inputs.ui }}", PATHS: "${{ inputs.paths }}", SIZES: "${{ inputs.sizes }}" }
+        run: bash "$GITHUB_WORKSPACE/tools/dhama/look_fonts.sh"; mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && (npm i playwright@1.57.0 esbuild@0.25.0 react@19 react-dom@19 2>&1 | tail -2) && cp "$GITHUB_WORKSPACE"/tools/dhama/{page_shots,ui_shots}.mjs . && timeout 1300 node ui_shots.mjs "$GITHUB_WORKSPACE" "$SIZES" "$UI" "$PATHS"
+      - name: Снимки — в пробную ветку ui-look
+        if: always()
+        env: { TOKEN: "${{ github.token }}" }
+        run: cd /tmp/pw/shots && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Снимки интерфейса [skip pdf]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" HEAD:refs/heads/ui-look
   look:
+    if: inputs.ui == ''
     runs-on: ubuntu-latest
     timeout-minutes: 12
     container: { image: "mcr.microsoft.com/playwright:v1.57.0-noble", options: "--ipc=host" }
