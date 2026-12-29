@@ -291,6 +291,8 @@
 } }
 @keyframes bs-done { from { opacity: 0; transform: translate3d(28px, 0, 0); } }
 
+.b-bs-will .narrow, .b-bs-feet .narrow { padding-block: 0; }
+
 /* ── следы ── */
 .b-bs-feet { padding: var(--pad) 0; }
 .bs-stone { display: grid; gap: 36px; }
@@ -339,7 +341,7 @@
 .bs-mail blockquote .hot { color: var(--gold); }
 .bs-mail blockquote .by { margin-top: 24px; }
 .bs-mail .pill { margin-top: 24px; background: var(--plate); height: auto; min-height: 44px; padding-block: 9px; }
-@media (min-width: 735px) { .bs-mail blockquote > p { font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); } .bs-mail blockquote { margin: 72px 0; } }
+@media (min-width: 735px) { .bs-mail blockquote > p { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } .bs-mail blockquote { margin: 72px 0; } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
   .bs-mail blockquote { view-timeline: --mail; }
   .bs-mail blockquote > p span { animation: bs-lit linear both; animation-timeline: --mail; animation-range: cover var(--a) cover var(--b); }
@@ -353,7 +355,7 @@
 .bs-ages { padding: 0 var(--side) var(--pad); max-width: calc(980px + 2 * var(--side)); margin-inline: auto; }
 .bs-ages details { border-bottom: .5px solid var(--line); }
 .bs-ages summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr 24px; gap: 16px; align-items: center; padding: 24px 0; }
-.bs-ages summary b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); font-variant-numeric: tabular-nums; }
+.bs-ages summary b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
 .bs-ages summary i { display: block; font-style: normal; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); }
 .bs-ages summary svg { width: 24px; color: var(--ink-2); transition: transform .3s var(--curve); } .bs-ages details[open] summary svg { transform: rotate(45deg); }
 .bs-ages dl { margin: 0; padding-bottom: 28px; }
