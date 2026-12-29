@@ -31,7 +31,7 @@ export const KINDS: [id: string, one: Pair, many: Pair][] = [
   ["commentary", { en: "Commentary, translation", ru: "Комментарий, перевод" }, { en: "Commentaries and translations", ru: "Комментарии и переводы" }],
   ["article", { en: "Article", ru: "Статья" }, { en: "Articles", ru: "Статьи" }],
   ["speech", { en: "Speech", ru: "Речь" }, { en: "Speeches", ru: "Речи" }],
-  ["letter", { en: "Letters", ru: "Письма" }, { en: "Letters", ru: "Письма" }],
+  ["letter", { en: "Letter", ru: "Письмо" }, { en: "Letters", ru: "Письма" }],
   ["journal", { en: "Journal", ru: "Журнал" }, { en: "Journals", ru: "Журналы" }],
   ["almanac", { en: "Calendar", ru: "Календарь" }, { en: "Calendar", ru: "Календарь" }],
   ["saying", { en: "Words", ru: "Слова" }, { en: "Words written down by others", ru: "Слова, записанные другими" }],
