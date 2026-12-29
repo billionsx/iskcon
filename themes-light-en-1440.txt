@@ -1,0 +1,61 @@
+высота 23365
+hero 44 828
+birth 872 1620
+learned 2492 560
+guru 3052 1207
+vow 4259 868
+sannyasa 5127 1334
+asana 6461 978
+press 7439 954
+bagbazar 8393 1009
+maths 9402 741
+road 10143 976
+west 11119 1498
+last 12617 741
+disciples 13358 3864
+one 17222 337
+branches 17559 4158
+close 21717 509
+за полем | last | “May all of you work u / nited and in harmony / toward the same goal: t / o earn the right to serve / the root asraya-vigraha.”
+дыра в строке |  | Source / A Divine Life, the biography of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, gosai.com; Śrīla Bhakti / Ballabh Tīrtha Gosvāmī Mahārāja, Śrī Caitanya: His Life and Associates, bbtirtha.org
+дыра в строке |  | Source / Lives of the disciples, shyamdasbaba.com; Lectures on the associates of Śrīla Bhaktisiddhānta Sarasvatī / Ṭhākura Prabhupāda, visuddhacaitanyavani.com
+дыра в строке |  | Source / A Divine Life, the biography of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, gosai.com; Jagadananda / Das, The Sons of the Son
+дыра в строке |  | Source / Gaudiya Mission, gaudiyamission.org; Lives of the associates of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, srilagurudeva.org
+дыра в строке |  | Source / Lives of the disciples, prabhupadarays.com; Lectures on the associates of Śrīla Bhaktisiddhānta Sarasvatī / Ṭhākura Prabhupāda, visuddhacaitanyavani.com
+дыра в строке |  | Source / Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja, Ācārya Kesarī, the life of Śrīla Bhakti Prajñāna Keśava / Gosvāmī Mahārāja; Lectures on the associates of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, visuddhacaitanyavani.com
+короткий хвост |  | Source / A Divine Life, the biography of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, gosai.com; / Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja, Ācārya Kesarī, the life of Śrīla Bhakti Prajñāna Keśava / Gosvāmī Mahārāja
+дыра в строке |  | Source / A Divine Life, the biography of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, gosai.com; / Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja, Ācārya Kesarī, the life of Śrīla Bhakti Prajñāna Keśava / Gosvāmī Mahārāja
+дыра в строке |  | Source / A Divine Life, the biography of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, gosai.com; Gaudiya / Mission, gaudiyamission.org
+дыра в строке |  | Source / A Divine Life, the biography of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, gosai.com; Lives / of the disciples, shyamdasbaba.com
+дыра в строке |  | Source / Lives of the associates of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, srilagurudeva.org; Lectures / on the associates of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, visuddhacaitanyavani.com
+дыра в строке |  | Source / Lectures on the associates of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, / visuddhacaitanyavani.com; Back to Godhead
+дыра в строке |  | Source / Śrī Gopīnātha Gauḍīya Maṭha, gopinathgaudiyamath.com; Lectures on the associates of Śrīla Bhaktisiddhānta / Sarasvatī Ṭhākura Prabhupāda, visuddhacaitanyavani.com
+короткий хвост |  | Sannyāsa from his guru, 1930. Founded Śrī Caitanya Sārasvata Maṭha in Navadvīpa, 1941. Departed / on August 12, 1988.
+дыра в строке |  | Source / Śrī Caitanya Sārasvata Maṭha, scsmath.com and scsmathinternational.com; Lectures on the associates / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, visuddhacaitanyavani.com
+короткий хвост |  | The last to receive sannyāsa from his guru, 1936. Served in Śrī Śyāmānanda Gauḍīya Maṭha in Medinipur. / Departed in 1984.
+дыра в строке |  | Source / Sree Chaitanya Gaudiya Math, sreecgmath.org; Lives of the associates of Śrīla Bhaktisiddhānta Sarasvatī / Ṭhākura Prabhupāda, srilagurudeva.org
+короткий хвост |  | Initiated together with his parents. Founded Śrī Gaurāṅga Gauḍīya Maṭha in Māyāpur. Departed / on July 14, 1995.
+короткий хвост |  | Received the holy name with his wife Ratnamayī Devī and their sons Rādhā-śyāma, Rādhā-vinoda / and Rādhā-ramaṇa.
+дыра в строке |  | Source / Lectures on the associates of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, / visuddhacaitanyavani.com; A Divine Life, the biography of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, gosai.com
+короткий хвост |  | Gave sannyāsa to several of his godbrothers. Founded a maṭha in Gaunj, Orissa, 1959. Departed / in January 1966.
+дыра в строке |  | Source / Śrīla Prabhupāda, lecture on the disappearance day of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, / Hyderabad, December 10, 1976; Lectures on the associates of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, visuddhacaitanyavani.com
+короткий хвост | disciples | The first to receive sannyāsa from him, November 1, 1920. Preached in London from 1933. Ācārya of the Gaudiya Mission. / Departed in Purī.
+дыра в строке | disciples | Source / Lives of the associates of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, srilagurudeva.org; Śrīla Bhakti Ballabh Tīrtha / Gosvāmī Mahārāja, Śrī Caitanya: His Life and Associates, bbtirtha.org; Gaudiya Mission, gaudiyamission.org
+дыра в строке | disciples | Source / Lives of the associates of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, srilagurudeva.org; Lectures on the associates / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, visuddhacaitanyavani.com
+короткий хвост | disciples | Sannyāsa in the 1920s. Preached in England and Germany from 1933. Founded the Institute of Oriental Philosophy in Vṛndāvana. / Departed on July 7, 1982.
+дыра в строке | disciples | Source / Śrī Śrīmad Bhakti Hṛdaya Vana Mahārāja, swamibon.blogspot.com; Lives of the associates of Śrīla Bhaktisiddhānta Sarasvatī / Ṭhākura Prabhupāda, srilagurudeva.org
+дыра в строке | disciples | Source / Lives of the associates of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, srilagurudeva.org; Lives of the disciples, / prabhupadarays.com; Lectures on the associates of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, visuddhacaitanyavani.com
+дыра в строке | disciples | Source / Lives of the disciples, prabhupadarays.com; Lives of the associates of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, srilagurudeva.org
+дыра в строке | disciples | Source / Lives of the associates of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, srilagurudeva.org; / The Harmonist, September 4, 1934
+дыра в строке | disciples | Source / Lives of the disciples, shyamdasbaba.com; Lectures on the associates of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, visuddhacaitanyavani.com
+дыра в строке | disciples | Source / Lives of the associates of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, srilagurudeva.org; Lives of / the disciples, shyamdasbaba.com
+дыра в строке | disciples | Source / Lives of the disciples, prabhupadarays.com; Lectures on the associates of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, visuddhacaitanyavani.com
+дыра в строке | disciples | Source / Lectures on the associates of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, visuddhacaitanyavani.com; Lives of / the disciples, prabhupadarays.com
+дыра в строке | disciples | Source / A Divine Life, the biography of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, gosai.com; Lectures on the associates / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, visuddhacaitanyavani.com
+дыра в строке | disciples | Source / A Divine Life, the biography of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, gosai.com; Śrī Caitanya Sārasvata Maṭha, / scsmath.com and scsmathinternational.com
+дыра в строке | disciples | Source / Śrīla Bhakti Ballabh Tīrtha Gosvāmī Mahārāja, Śrī Caitanya: His Life and Associates, bbtirtha.org; A Divine Life, the biography / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, gosai.com
+дыра в строке | disciples | Source / Lectures on the associates of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, visuddhacaitanyavani.com; Vaniquotes, / letters and conversations of Śrīla Prabhupāda
+дыра в строке | disciples | Source / A Divine Life, the biography of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, gosai.com; Śrīla Bhakti Ballabh Tīrtha / Gosvāmī Mahārāja, Śrī Caitanya: His Life and Associates, bbtirtha.org
+дыра в строке | branches | Founder / Śrīla Bhakti Viveka Bhāratī Gosvāmī Mahārāja and Śrīla Bhakti / Śrīrūpa Siddhāntī Gosvāmī Mahārāja
+ведёт прокрутка: true
+шрифты: Georgia, "Gentium Book Plus", "Times New Roman", serif · "SF Pro Display", -apple-system, BlinkMacSystemFont, system-
