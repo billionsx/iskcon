@@ -427,7 +427,7 @@ export function PlayerProvider({ children, quiet = false }: { children: ReactNod
           }
           restoreRef.current = { time: s.time || 0 };
           if (s.rate) { rateRef.current = s.rate; setRate(s.rate); }
-          ensureManifest().then((m) => applyPending(m, false));
+          ensureManifest().then((m) => applyPending(m, false)).catch(() => { /* список записей не пришёл: плеер просто не показываем */ });
         }
       }
     } catch { /* ignore */ }

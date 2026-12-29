@@ -13,7 +13,9 @@
  * объектом приложения: стихом, киртаном, личностью, карточкой — так «Избранное»
  * и «Заметки» становятся одним: на стихе, что в избранном, видно и заметку.
  */
-import { tx, OWN, BRAND } from "./i18n";
+import { tx, OWN, BRAND, foreign } from "./i18n";
+import { BOOKS, bookFullTitle } from "./books";
+import { scriptureRefLine } from "./bookRef";
 import { useCallback, useSyncExternalStore } from "react";
 import { api } from "./api";
 import { isAuthed } from "./account/track";
@@ -86,6 +88,13 @@ function readAll(): Note[] {
   return out;
 }
 
+/** Источник заметки на языке страницы; слова самой заметки не трогаем. */
+function source(r: Partial<Note>): Pick<Note, "srcTitle" | "srcSubtitle"> {
+  const [kind, id = ""] = (r.ref ?? "").split(":"), b = BOOKS[id.split("/")[0]];
+  if (!b || !(foreign(r.srcTitle) || foreign(r.srcSubtitle))) return { srcTitle: r.srcTitle || undefined, srcSubtitle: r.srcSubtitle || undefined };
+  return { srcTitle: bookFullTitle(b), srcSubtitle: (kind === "verse" || kind === "chapter") ? scriptureRefLine(kind, b.work, r.srcHref) ?? undefined : undefined };
+}
+
 function normalize(r: Partial<Note> & { id: string }): Note {
   return {
     id: r.id,
@@ -96,8 +105,7 @@ function normalize(r: Partial<Note> & { id: string }): Note {
     color: r.color || undefined,
     kind: r.kind || undefined,
     ref: r.ref || undefined,
-    srcTitle: r.srcTitle || undefined,
-    srcSubtitle: r.srcSubtitle || undefined,
+    ...source(r),
     srcHref: r.srcHref || undefined,
     createdAt: typeof r.createdAt === "number" ? r.createdAt : Date.now(),
     updatedAt: typeof r.updatedAt === "number" ? r.updatedAt : Date.now(),
