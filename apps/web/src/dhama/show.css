@@ -767,7 +767,7 @@
   .mds-way-say { justify-items: stretch; text-align: left; } .mds-way-say .mds-src { justify-items: start; } .mds-way-say :is(blockquote, ul) { text-wrap: balance; }
 
 }
-@media (max-width: 734px) and (max-height: 700px) {.mds-way-pic { max-height: 24svh; margin-bottom: 12px; } .mds-way .mds-stage::after { height: 64px; } .mds-way-line { bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); } }   /* чёрточки ступеней не касаются ссылки */
+@media (max-width: 734px) and (max-height: 700px) {.mds-way-pic { max-height: 24svh; margin-bottom: 12px; } .mds-way .mds-stage::after { height: 64px; } }
 
 /* парампара: одна нить, 32 звена */
 /* парампара не кончается на тридцать втором имени: нить идёт дальше (слово владельца 28.12.2026: «До Шрилы Прабхупады и дальше») */
@@ -998,6 +998,7 @@
   .mds-way-full-vine { margin: 0; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: rgb(244, 222, 160); } .mds-way-full-vine :is(span, small) { display: block; } .mds-way-full-vine small { margin-top: 6px; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--mds-ink-2); }
   .mds-way-full > button { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 28px); width: 44px; height: 44px; margin-left: -22px; padding: 0; border: none; border-radius: 50%; background: rgb(44, 44, 46); cursor: pointer; }
 }
+@media (max-width: 734px) and (max-height: 700px) { .mds:not(.mds-calm) .mds-way { --say: 60.6svh; } .mds:not(.mds-calm) .mds-way-say .brief { margin-top: 8px; } .mds:not(.mds-calm) .mds-way-line { bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); } }   /* невысокий iPhone: чёрточки ступеней не касаются ссылки */
 @media (min-width: 735px) and (max-width: 1068px) and (orientation: portrait) { .mds:not(.mds-calm) .mds-way { --say: 68svh; } }   /* iPad стоя: рисунок крупнее, под словами нет пустоты */
 @media (max-width: 1068px) and (max-height: 640px) { .mds:not(.mds-calm) .mds-way-pic { width: 20svh; height: 20svh; margin-bottom: 10px; } .mds:not(.mds-calm) .mds-way-say > li:not(.sun) b { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); white-space: nowrap; }
   .mds:not(.mds-calm) .mds-way-say .brief { margin-top: 6px; } .mds:not(.mds-calm) .mds-way-say .mds-src { margin-top: 6px; } .mds:not(.mds-calm) .mds-way-say > li:not(.sun) .mds-src small { display: none; } .mds:not(.mds-calm) .mds-way-line { display: none; } .mds:not(.mds-calm) .mds-way-say > .sun b { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); } }
