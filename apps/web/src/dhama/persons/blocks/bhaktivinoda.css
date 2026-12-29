@@ -184,7 +184,7 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
   .bv-dawn { position: absolute; inset: 300px 0 0; --night: .13; display: grid; grid-template-rows: 1fr auto; animation: bv-dawn linear both; animation-timeline: --bv-night; animation-range: contain 46% contain 88%; }
   .bv-line:first-child { animation-name: bv-first; }
   .bv-dawn picture { min-height: 0; }
-  .b-bv-light .bv-dawn img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+  .b-bv-light .bv-dawn img { width: 100%; height: 100%; object-fit: cover; }
   .b-bv-light .bv-line:last-child { animation-name: bv-stay; }
   @media (min-width: 735px) { .bv-dawn { inset-block-start: 236px; } }
   @media (min-width: 1069px) { .bv-line { right: 54%; top: 50%; --y: -50%; } .bv-dawn { left: 50%; inset-block-start: 44px; } .bv-dawn figcaption { padding-left: 0; } }
