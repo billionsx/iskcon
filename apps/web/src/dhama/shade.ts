@@ -170,7 +170,12 @@ export function studio(): Studio | null {
     } catch { kit.wait = 2; lost.add(s.key); tell(); }
   };
   /** Ленты сцены: файлы приходят один за другим, пока сцена ещё далеко. Каждая держит в видеопамяти два соседних кадра. */
-  const wind = async (s: Shade, kit: Kit) => { if (!s.reels || !taped() || kit.spools?.length) return; kit.spools = s.reels().map((x) => ({ tape: tape(x), tex: [], idx: [-1, -1], mix: 0, seen: 0, last: 0 })); for (const x of kit.spools) { if (gone || kit.cold) return; await x.tape.load(); } };
+  const wind = async (s: Shade, kit: Kit) => { if (!s.reels || !taped() || kit.spools?.length) return; kit.spools = s.reels().map((x) => ({ tape: tape(x), tex: [], idx: [-1, -1], mix: 0, seen: 0, last: 0 })); const first = s.set(window.innerWidth, window.innerHeight, 0, 0).R?.[0];
+    for (const [k, x] of kit.spools.entries()) {
+      if (gone || kit.cold) return; await x.tape.load(); if (first?.[0] !== k) continue;
+      for (let n = 0; n < 24 && !x.tex[0] && !x.seen && !gone && !kit.cold && x.tape.count(); n++) { thread(kit, first, 6, 0); if (x.tex[0]) x.seen = 1; else await new Promise((ok) => { setTimeout(ok, 50); }); }   // первый кадр лежит готовым ещё до сцены: иначе она входит картиной и только потом становится бутоном
+    }
+  };
   const unwind = (kit: Kit) => { kit.spools?.forEach((x) => { x.tape.rest(); x.tex.forEach((t) => g.deleteTexture(t)); }); kit.spools = undefined; };
   /** Кадр ленты на свои места: i и i + 1. Пока нужного нет, стоит прежний. Отдаёт долю следующего и видимость. */
   const thread = (kit: Kit, roll: Roll | null | undefined, unit: number, now: number): [number, number] => {
@@ -179,7 +184,7 @@ export function studio(): Studio | null {
     if (x.idx[0] !== i && x.idx[1] !== i) put(i, x.idx[0] === j ? 1 : 0); const a = x.idx[0] === i ? 0 : x.idx[1] === i ? 1 : -1;
     if (a >= 0) { const b = (1 - a) as 0 | 1, ok = i === j || x.idx[b] === j || put(j, b); x.mix = ok && i !== j ? (a ? 1 - (f - i) : f - i) : a; }
     if (!x.tex[0] && !x.tex[1]) return [0, 0]; const other = x.tex[0] ?? x.tex[1]; for (const k of [0, 1]) { g.activeTexture(g.TEXTURE0 + unit + k); g.bindTexture(g.TEXTURE_2D, x.tex[k] ?? other); }
-    x.seen = now - x.last > 1 ? (x.seen ? 1 : 0.02) : Math.min(1, x.seen + (now - x.last) / 0.5); x.last = now; return [x.mix, x.seen * roll[2]];   // первый раз лента проступает из картины за полсекунды
+    if (now) { x.seen = now - x.last > 1 ? (x.seen ? 1 : 0.02) : Math.min(1, x.seen + (now - x.last) / 0.5); x.last = now; } return [x.mix, x.seen * roll[2]];   // первый раз лента проступает из картины за полсекунды
   };
   /** Картины далёких сцен уходят из видеопамяти: на телефоне держатся две последние, на Маке четыре. Вернулся читатель — они лягут снова, за четыре экрана до сцены. */
   const spareRoom = (mine: Kit) => { const held = [...kits.values()].filter((k) => k !== mine && k !== using && k.own?.length && !k.wait).sort((x, y) => (x.at ?? 0) - (y.at ?? 0)); while (held.length > (window.innerWidth < 735 ? 1 : 3)) { const k = held.shift()!; k.own!.forEach((x) => g.deleteTexture(x)); unwind(k); k.own = []; k.wait = 1; k.cold = true; } };
