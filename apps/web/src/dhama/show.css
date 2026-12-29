@@ -129,6 +129,7 @@
   .mds-hero-img { inset: auto; left: 0; top: calc(6svh - 49vw); height: 177.8vw; object-position: 50% 0; -webkit-mask-image: linear-gradient(to bottom, rgb(0, 0, 0) 56%, transparent 88%); mask-image: linear-gradient(to bottom, rgb(0, 0, 0) 56%, transparent 88%); }
   .mds-hero-veil { background: linear-gradient(to bottom, rgba(0,0,0,0.34) 0%, rgba(0,0,0,0) 16%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.6) 52%, rgba(0,0,0,0.86) 68%, rgb(0,0,0) 88%); }
   .mds-hero .mds-hero-copy { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(46px, 7.6svh, 96px)); }
+  .mds .mds-hero { min-height: min(160vw, 720px); }   /* низкий iPhone: первый экран выше окна, знак и слова не поднимаются на лики Божеств */
   .mds-hero .mds-hero-logo img { width: clamp(118px, min(35vw, 17.6svh), 184px); }
   .mds-hero .mds-hero-slogan { margin-top: clamp(14px, 2.4svh, 22px); } .mds-hero .mds-hero-slogan + .mds-hero-lead { margin-top: 12px; }
 }
