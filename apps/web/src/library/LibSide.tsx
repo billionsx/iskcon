@@ -40,7 +40,6 @@ function Contents({ work, path, go }: { work: string; path: string; go: (p: stri
 export default function LibSide({ tabs, tab, work, path, go, foot }: { tabs: readonly { id: string; label: string; src: string; href: string }[]; tab: string; work: string | null; path: string; go: (p: string) => void; foot: React.ReactNode }) {
   return (
     <aside className="lib-side" aria-label={tx("Библиотека")}>
-      <a className="lib-brand" href={LANG === "ru" ? "/ru" : "/"} aria-label="Mahābhāva Dhāma"><span className="lib-mask lib-logo" /></a>
       <nav aria-label={tx("Разделы")}>{tabs.map((t) => <button key={t.id} type="button" className="lib-row" aria-current={!work && tab === t.id ? "page" : undefined} onClick={() => go(t.href)}><Ic src={t.src} /><span>{t.label}</span></button>)}</nav>
       {work ? <Contents work={work} path={path} go={go} /> : (
         <div className="lib-toc">

@@ -27,6 +27,7 @@ import LibPrint from "./LibPrint";
 import LibSearch from "./LibSearch";
 import LibShelf from "./LibShelf";
 import LibSide from "./LibSide";
+import { SiteBar, SiteFoot } from "./SiteBar";
 import { facts, twin } from "./shell";
 
 const TABS = [
@@ -53,10 +54,6 @@ function useWide(): boolean {
   return w;
 }
 
-function Lang({ path, slug }: { path: string; slug: string | null }) {
-  const to = LANG === "en" ? "ru" : "en";
-  return <a className="lib-lang" hrefLang={to} lang={to} href={twin(path, slug)} aria-label={LANG === "en" ? "Читать по-русски" : "Read in English"}>{LANG === "en" ? "РУ" : "EN"}</a>;
-}
 function Theme() {
   const [dark, setDark] = useState(() => document.documentElement.getAttribute("data-theme") === "dark");
   return (
@@ -127,7 +124,7 @@ function Library() {
     if (id === "report") setReport(title);
   };
 
-  const slug = view.book ? facts(view.book)?.slug ?? null : null;
+  const slug = view.book ? facts(view.book)?.slug ?? null : null, other = twin(path, slug);
   const about = view.book && (LANG === "en" || !["bg", "sb", "cc", "brs"].includes(view.book) && !BOOK_ABOUT[view.book]) ? <About work={view.book} /> : undefined;
   const screen: ReactNode = view.book
     ? <BookDetailPage key={view.book} book={BOOKS[view.book]} onBack={() => go(BASE)} onDonate={() => {}} onOpenCart={() => {}} initialTarget={view.target} about={about} author={<Author />} />
@@ -135,17 +132,16 @@ function Library() {
     : view.tab === "favorites" ? <FavoritesScreen onBack={() => go(BASE)} onNavigate={go} />
     : view.tab === "notes" ? <NotesScreen onBack={() => go(BASE)} onNavigate={go} />
     : view.tab === "search" ? <LibSearch onOpen={openHit} />
-    : <LibShelf group={group} onGroup={setGroup} onNavigate={go} onBookMenu={menu} flash={flash} />;
-  const bare = view.book || view.note || view.tab === "favorites" || view.tab === "notes";
+    : <LibShelf group={group} onGroup={setGroup} onNavigate={go} onBookMenu={menu} flash={flash} tools={wide ? null : <Theme />} foot={<SiteFoot other={other} />} />;
   const bar = !wide && !view.note;
 
   return (
     <PlayerProvider>
+      <SiteBar other={other} />
       <div className="app-viewport lib" data-wide={wide || undefined}>
-        {wide && <LibSide tabs={TABS} tab={view.tab} work={view.book ?? null} path={path} go={go} foot={<><Theme /><Lang path={path} slug={slug} /></>} />}
+        {wide && <LibSide tabs={TABS} tab={view.tab} work={view.book ?? null} path={path} go={go} foot={<Theme />} />}
         <div className={"app-shell lib-pane" + (bar ? " has-overlay-tabbar" : "")}>
           <CardActionsProvider onDonate={() => {}}>
-            {!wide && !bare && <header className="lib-head"><a className="lib-brand" href={LANG === "ru" ? "/ru" : "/"} aria-label="Mahābhāva Dhāma"><span className="lib-mask lib-logo" /></a><span><Theme /><Lang path={path} slug={slug} /></span></header>}
             <main ref={main} className="lib-main" key={view.book ?? view.note ?? view.tab}>{screen}</main>
           </CardActionsProvider>
           {bar && <TabBar tabs={TABS} label={tx("Разделы библиотеки")} active={view.tab} onChange={(id) => go(TABS.find((t) => t.id === id)!.href)} scrollRef={main} />}
