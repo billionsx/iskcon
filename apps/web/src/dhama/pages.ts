@@ -55,6 +55,7 @@ export const SITE_PAGES: readonly SitePage[] = [
   { slug: "bhaktivinoda", under: "lineage", name: ["Śrīla Bhaktivinoda Ṭhākura", "Шрила Бхактивинода Тхакур"], near: ["now"] },
   { slug: "gaurakishora-das-babaji", under: "lineage", name: ["Śrīla Gaurakiśora dāsa Bābājī Mahārāja", "Шрила Гаура Кишора дас Бабаджи Махарадж"] },
   { slug: "bhaktisiddhanta", under: "lineage", name: ["Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda", "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"], near: ["now"] },
+  { slug: "srila-prabhupada", under: "lineage", name: ["Śrīla Prabhupāda", "Шрила Прабхупада"], near: ["now", "books", "everyone"] },
   { slug: "movement", under: "lineage", name: ["Śrīla Prabhupāda and ISKCON", "Шрила Прабхупада и ИСККОН"], near: ["dhama", "unprecedented", "everyone", "books"], spa: true },
   { slug: "disciples", under: "lineage", name: ["Disciples of Śrīla Prabhupāda", "Ученики Шрилы Прабхупады"] },
   { slug: "praudha-maya", under: "here", name: ["Prauḍhā Māyā Devī and Vṛddha Śiva", "Праудха Майя Деви и Вриддха Шива"], near: ["now", "unprecedented"] },

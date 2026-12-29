@@ -1,0 +1,33 @@
+{
+ "id": "prabhupada",
+ "status": "live",
+ "slug": "srila-prabhupada",
+ "aliases": [
+  "ac-bhaktivedanta-swami",
+  "bhaktivedanta-swami-prabhupada"
+ ],
+ "aliasesRu": [
+  "Шрила-Прабхупада",
+  "Бхактиведанта-Свами"
+ ],
+ "library": [
+  "prabhupada"
+ ],
+ "name": {
+  "en": "Śrīla Prabhupāda",
+  "ru": "Шрила Прабхупада"
+ },
+ "short": {
+  "en": "Śrīla Prabhupāda",
+  "ru": "Шрила Прабхупада"
+ },
+ "title": {
+  "en": "Śrīla Prabhupāda. His life day by day. Mahābhāva Dhāma",
+  "ru": "Шрила Прабхупада. Вся жизнь по дням. Махабхава Дхама"
+ },
+ "description": {
+  "en": "Founder-Ācārya of the International Society for Krishna Consciousness: what he gave the world and his whole life by its dates, 1896 to 1977.",
+  "ru": "Ачарья-основатель Международного общества сознания Кришны: что он дал миру и вся его жизнь по датам, 1896–1977."
+ },
+ "share": "danda"
+}
