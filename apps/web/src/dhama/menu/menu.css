@@ -11,6 +11,7 @@
   font-family: var(--ft); text-align: left; -webkit-tap-highlight-color: transparent;
 }
 :root:not([data-theme="dark"]) .gn:not(.deep) { --m-link: rgba(0, 0, 0, 0.8); --m-item: rgb(51, 51, 54); --m-hot: rgb(0, 0, 0); --m-head: rgb(110, 110, 115); --m-bar: rgb(255, 255, 255); --m-open: rgb(250, 250, 252); }
+:root:not([data-theme="dark"]) .gn:not(.deep) .gn-mark i { background: var(--m-item); }   /* золотой знак терялся на белом */
 :root:not([data-theme="dark"]) .ln.lit { --m-ink: rgb(29, 29, 31); --m-hot: rgb(0, 0, 0); --m-strip: rgb(255, 255, 255); --m-body: rgb(255, 255, 255); --m-line: rgb(230, 230, 232); --m-ring: rgb(134, 134, 139); --m-over: rgb(242, 242, 242); --m-blue: rgb(0, 102, 204); }
 :is(.gn, .ln), :is(.gn, .ln) *, :is(.gn, .ln) *::before, :is(.gn, .ln) *::after { box-sizing: border-box; }
 :where(.gn, .ln) :where(ul, li, h2, h3) { margin: 0; padding: 0; list-style: none; }

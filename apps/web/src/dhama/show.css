@@ -754,6 +754,7 @@
 .mds-vision h3 + blockquote.own { font-weight: 400; color: rgb(200, 200, 205); }
 .mds-way-pic { display: block; width: 32svh; height: 32svh; object-fit: cover; object-position: 50% 20%; margin: 0 auto 16px; border-radius: var(--radius); }
 .mds-quote blockquote.mid { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
+@media (min-width: 735px) and (max-width: 1068px) { .mds.mds .mds-people li h3 { font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); } }   /* iPad: четыре снимка в ряд, имена соседей не заходят друг на друга */
 @media (max-width: 734px) { .mds.mds .mds-people li h3 { font-size: var(--t-name); line-height: var(--l-name); letter-spacing: var(--k-name); } }   /* «Шрилы Прабхупады» входит в половину экрана целиком */
 @media (max-width: 734px) {
   .mds-quote, .mds-proof-grid.one { text-align: left; } .mds-quote::before { margin-left: 0; }

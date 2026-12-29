@@ -17,7 +17,7 @@ jobs:
         with: { ref: main, path: base }
       - env: { BASE: "${{ github.workspace }}/base", ENGINE: "${{ inputs.engine }}", UI: "${{ inputs.ui }}", PATHS: "${{ inputs.paths }}", SIZES: "${{ matrix.size }}" }
         shell: bash
-        run: bash "$GITHUB_WORKSPACE/tools/dhama/look_fonts.sh"; mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && (npm i playwright@1.57.0 esbuild@0.25.0 react@19 react-dom@19 2>&1 | tail -2) && cp "$GITHUB_WORKSPACE/tools/dhama/page_shots.mjs" "$GITHUB_WORKSPACE/tools/dhama/ui_shots.mjs" . && IFS=@ read -r S P U <<< "$SIZES" && timeout 1300 node ui_shots.mjs "$GITHUB_WORKSPACE" "$S" "${U:-$UI}" "${P:-$PATHS}"
+        run: bash "$GITHUB_WORKSPACE/tools/dhama/look_fonts.sh"; mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && (npm i playwright@1.57.0 esbuild@0.25.0 react@19 react-dom@19 2>&1 | tail -2) && cp "$GITHUB_WORKSPACE/tools/dhama/page_shots.mjs" "$GITHUB_WORKSPACE/tools/dhama/ui_shots.mjs" "$GITHUB_WORKSPACE/tools/dhama/trial.mjs" . && IFS=@ read -r S P U <<< "$SIZES" && timeout 1300 node ui_shots.mjs "$GITHUB_WORKSPACE" "$S" "${U:-$UI}" "${P:-$PATHS}"
       - name: Снимки — в пробную ветку ui-look-N
         if: always()
         env: { TOKEN: "${{ github.token }}" }
