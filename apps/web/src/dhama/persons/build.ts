@@ -89,9 +89,9 @@ function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js
 <body class="dhs" data-persona="${h.id}" data-sound="${esc(u("sound"))}" data-mute="${esc(u("mute"))}">
 ${globalBar(menu)}${localBar(menu)}
 <main id="top">
-${p.story.map((s) => `<section id="${s.id}" class="b-${s.block}"${extra(s)}>${BLOCKS[s.block](c, s)}</section>`).join("\n")}
+${p.story.map((s) => `<section id="${s.id}" class="b-${s.block}"${extra(s)}${["film", "map", "birth", "night"].includes(s.block) ? "" : " data-light"}>${BLOCKS[s.block](c, s)}</section>`).join("\n")}
 </main>
-<div class="end"><div class="end-go"><a class="pill" href="${home}">${t("toHome")}</a><button type="button" class="pill quiet share" data-done="${esc(u("copied"))}">${t("share")}</button></div></div>
+<div class="end" data-light><div class="end-go"><a class="pill" href="${home}">${t("toHome")}</a><button type="button" class="pill quiet share" data-done="${esc(u("copied"))}">${t("share")}</button></div></div>
 ${footBar(menu, notes)}
 <dialog><video controls playsinline></video><button type="button" aria-label="${esc(u("close"))}"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></dialog>
 <script src="${js}" defer></script>

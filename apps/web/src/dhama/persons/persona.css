@@ -149,6 +149,7 @@ h1 span { display: block; white-space: nowrap; }
 @media (max-width: 734px) { .b-birth { margin-bottom: -14svh; } }   /* под шилой нет пустого экрана */
 .b-clip { z-index: 1; }
 .b-birth .stage::after { display: none; }
+:root:not([data-theme="dark"]) .b-birth { margin-block: 0; }   /* в белой теме чёрная сцена не заходит на белые разделы */
 .flame, .born { position: absolute; inset: 0; display: grid; grid-template: 100% / 100%; place-items: center; }
 .flame video { height: 100%; width: 100%; object-fit: contain; }
 .flame { transition: opacity 1.6s var(--curve); }

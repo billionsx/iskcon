@@ -67,7 +67,7 @@ function landing(b: Book, l: Lang, ui: Record<string, Record<Lang, string>>, css
 </head>
 <body class="dhs" data-key="${KEY[l]}">
 ${globalBar(menu)}${localBar(menu)}
-<main>
+<main data-light>
 <section class="hero">
 <a class="cover" href="${at(l, true)}" tabindex="-1" aria-hidden="true"><img src="${MEDIA}/cover-960.webp" srcset="${MEDIA}/cover-480.webp 480w, ${MEDIA}/cover-960.webp 960w, ${MEDIA}/cover-1462.webp 1462w" sizes="(max-width: 734px) 62vw, 420px" width="1462" height="2026" alt="${esc(u("cover"))}" fetchpriority="high"></a>
 <div class="hero-words"><h1>${esc(b.title)}</h1><p class="sub">${t("subtitle")}</p><p class="by">${dasa(t("by"))}</p>
