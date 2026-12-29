@@ -1,0 +1,20 @@
+высота 20327
+hero 48 655
+answers 703 318
+way 1021 1073
+song 2094 1691
+hours 3785 594
+disciple 4379 1385
+river 5764 3007
+gave 8770 807
+palace 9577 560
+feast 10137 744
+dhama 10881 568
+blessing 11449 853
+instruction 12302 760
+words 13062 3449
+close 16511 1183
+за полем | gave | To the devotees / of Vṛndāvana
+за полем | gave | To the Vaiṣṇavas
+ведёт прокрутка: true
+шрифты: Georgia, "Gentium Book Plus", "Times New Roman", serif · "SF Pro Display", -apple-system, BlinkMacSystemFont, system-

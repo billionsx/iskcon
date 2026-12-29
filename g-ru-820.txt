@@ -1,0 +1,20 @@
+высота 20413
+hero 48 1101
+answers 1149 261
+way 1411 1460
+song 2871 1910
+hours 4781 461
+disciple 5242 1159
+river 6400 4059
+gave 10460 741
+palace 11201 437
+feast 11638 811
+dhama 12450 517
+blessing 12966 701
+instruction 13668 655
+words 14322 2468
+close 16790 1285
+дыра в строке | hours | В Свананда-сукхада-кундже / Шрила Бхактивинода Тхакур / объяснял / «Шримад‑Бхагаватам», / а он слушал.
+дыра в строке | palace | «Построй / бхаджана‑кутир / здесь, на берегу / Ганги, и мы будем / жить вместе. О том, / что ты будешь / есть, не беспокойся».
+ведёт прокрутка: true
+шрифты: Georgia, "Gentium Book Plus", "Times New Roman", serif · "SF Pro Display", -apple-system, BlinkMacSystemFont, system-

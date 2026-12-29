@@ -1,0 +1,17 @@
+высота 14690
+hero 48 819
+vraja 867 732
+meetings 1600 1181
+kirtana 2781 1950
+crossing 4731 1108
+birthplace 5839 1336
+pranama 7176 475
+service 7651 1094
+lineage 8745 2097
+words 10842 745
+close 11586 993
+за полем | kirtana | nāma eneche, nāmera hāṭṭe / śraddhā-mūlye nāma diteche re
+за полем | kirtana | “Nitāi has brought / the Name to this / marketplace of / the Holy Name, and / He is distributing / that Name for / the price of / your śraddhā!”
+за полем | service | “You should try / to serve with / your hands, / and you should / always chant / the Name with / your mouth.”
+ведёт прокрутка: true
+шрифты: Georgia, "Gentium Book Plus", "Times New Roman", serif · "SF Pro Display", -apple-system, BlinkMacSystemFont, system-

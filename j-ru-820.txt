@@ -1,0 +1,17 @@
+высота 13332
+hero 48 1072
+vraja 1120 548
+meetings 1668 1204
+kirtana 2872 2033
+crossing 4905 997
+birthplace 5903 1912
+pranama 7815 425
+service 8240 867
+lineage 9107 845
+words 9952 603
+close 10555 864
+дыра в строке | crossing | В одиннадцать / утра / из Навадвипы / вышли три лодки.
+за полем | service | «Старайся служить руками, / а устами всегда повторяй Имя».
+за полем | lineage | Шрила Бхактисиддханта / Сарасвати Тхакур / Прабхупада
+ведёт прокрутка: true
+шрифты: Georgia, "Gentium Book Plus", "Times New Roman", serif · "SF Pro Display", -apple-system, BlinkMacSystemFont, system-
