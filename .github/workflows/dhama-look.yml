@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - env: { ENGINE: "${{ inputs.engine }}", UI: "${{ inputs.ui }}", PATHS: "${{ inputs.paths }}", SIZES: "${{ inputs.sizes }}" }
-        run: bash "$GITHUB_WORKSPACE/tools/dhama/look_fonts.sh"; mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && (npm i playwright@1.57.0 esbuild@0.25.0 react@19 react-dom@19 2>&1 | tail -2) && cp "$GITHUB_WORKSPACE"/tools/dhama/{page_shots,ui_shots}.mjs . && timeout 1300 node ui_shots.mjs "$GITHUB_WORKSPACE" "$SIZES" "$UI" "$PATHS"
+        run: bash "$GITHUB_WORKSPACE/tools/dhama/look_fonts.sh"; mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && (npm i playwright@1.57.0 esbuild@0.25.0 react@19 react-dom@19 2>&1 | tail -2) && cp "$GITHUB_WORKSPACE/tools/dhama/page_shots.mjs" "$GITHUB_WORKSPACE/tools/dhama/ui_shots.mjs" . && timeout 1300 node ui_shots.mjs "$GITHUB_WORKSPACE" "$SIZES" "$UI" "$PATHS"
       - name: Снимки — в пробную ветку ui-look
         if: always()
         env: { TOKEN: "${{ github.token }}" }
