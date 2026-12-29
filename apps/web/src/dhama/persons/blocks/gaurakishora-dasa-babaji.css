@@ -132,6 +132,7 @@
 .gk-songs li > * { display: block; padding: 28px 24px 32px; text-decoration: none; }
 .gk-songs h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); text-wrap: balance; }
 .gk-songs h3 + p { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); margin-top: 8px; text-wrap: pretty; }
+.gk-whole { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--gold); margin-top: 24px; } .gk-songs a:hover .gk-whole { text-decoration: underline; text-underline-offset: 3px; }
 .gk-bn { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--gold); margin: 24px 0 14px; } .gk-bn span { display: block; }
 .gk-cards { margin-top: 14px; }
 .gk-cards li { padding: 28px 0; border-bottom: .5px solid var(--line); scroll-margin-top: 110px; break-inside: avoid; }
