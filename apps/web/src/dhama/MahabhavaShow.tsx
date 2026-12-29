@@ -50,12 +50,12 @@ type Scene = { proofs?: Proof[] } & (
   | Turn
   | { t: "vision"; fx: VisionFx; parts: VisionPart[]; legend?: string; chapter?: string; of?: number }
   | Tide
-  | { t: "prophecy"; say: string; more: string; translit: string; verse: string; source: string; close: string; sign: string }
+  | { t: "prophecy"; say: string; more: string; crown: string; means: string; translit: string; verse: string; source: string; close: string; sign: string }
   | { t: "clip"; src: string; poster: string; dur?: number; eyebrow?: string; title: string; paras: string[]; sign: string }
   | { t: "road"; title: string; stops: Stop[] }
   | { t: "essay"; title: string | null; byline: string | null; paras: string[]; link: string | null }
   | { t: "guests"; guests: Guest[] }
-  | { t: "bridge"; n: number; title: string; say: string; bare?: boolean; fx?: VisionFx; more?: VisionPart[] }   // связка: чем часть вытекает из прежней
+  | { t: "bridge"; n: number; title: string; say: string; fx?: VisionFx; more?: VisionPart[] }   // связка: чем часть вытекает из прежней
   | { t: "nums" }
   | { t: "verses"; items: Proof[] }   // несколько цитат об одном — одним блоком
   | { t: "chronicle"; months: Guest[] }
@@ -76,7 +76,7 @@ interface Anchor { t: Scene["t"] | "end"; has?: string }
 interface Pick { t: Scene["t"]; has?: string; look?: LookName }
 /** Блок короткой главной: stages — ступени лианы, first — сколько первых мыслей сцены, bare — без цитат под блоком. Целиком он стоит на странице части. */
 interface Brief extends Pick { stages?: number[]; first?: number; bare?: boolean }
-interface Plot { parts: { ch: string; say: string; brief: Brief[]; enter: string; bare?: boolean; fx?: VisionFx; more?: VisionPart[]; of: (Pick | { look: LookName; of: Pick[] } | { verses: Pick[] } | "*")[] }[]; after?: Scene["t"][]; drop?: Pick[];
+interface Plot { parts: { ch: string; say: string; brief: Brief[]; enter: string; fx?: VisionFx; more?: VisionPart[]; of: (Pick | { look: LookName; of: Pick[] } | { verses: Pick[] } | "*")[] }[]; after?: Scene["t"][]; drop?: Pick[];
   /** Рассказ о Шриле Прабхупаде и ИСККОН: главы страницы /movement. link — тихая ссылка и блок, после которого она стоит на главной. */
   beside?: Omit<Beyond, "cards"> & { link: { after: Pick; text: string }; parts: { card: Card; ch: string; of: Pick[] }[] } }
 
@@ -292,7 +292,7 @@ function follow(scenes: Scene[], plot: Plot, page: Page): { scenes: Scene[]; boo
   if (near) { const q = near.link.after; for (const out of made) { const k = out.findIndex((x) => fits(x, q)); if (k >= 0) { out.splice(k + 1, 0, { t: "more", text: near.link.text }); break; } } }
   const book = plot.parts.map((p, k) => ({ title: p.ch, inner: made[k].flatMap((s) => chapterIn(s) ?? []) }));
   if (page === "movement") return { scenes: aside, book };
-  const own1 = DHAMA_PARTS.findIndex((x) => x.slug === page); const bridge = (k: number, say: string): Scene => { const p = plot.parts[k]; return { t: "bridge", n: k + 1, title: p.ch, say, ...(p.bare ? { bare: true } : {}), fx: p.fx, more: p.more }; };
+  const own1 = DHAMA_PARTS.findIndex((x) => x.slug === page); const bridge = (k: number, say: string): Scene => { const p = plot.parts[k]; return { t: "bridge", n: k + 1, title: p.ch, say, fx: p.fx, more: p.more }; };
   if (own1 >= 0) return { scenes: [bridge(own1, ""), ...made[own1]], book };   // строка о части стоит вверху её страницы
   const out = plot.parts.flatMap((p, k): Scene[] => [bridge(k, p.say), ...p.brief.flatMap((q): Scene[] => {
     const s = made[k].find((x) => fits(x, q)); if (!s) return []; const { proofs, ...bare } = s; const x = (q.bare || !proofs ? bare : s) as Scene;
@@ -347,11 +347,12 @@ function Film({ id }: { id: string }) {
 
 const PlayMark = () => <span className="mds-film-play"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>;
 
-/** Предсказание в две ступени (слово владельца 28.12.2026): стих, пока огни загораются; когда они обошли всю Землю, его исполнение. */
+/** Предсказание в три ступени: стих, пока огни загораются; когда они обошли всю Землю, его исполнение (слово владельца 28.12.2026);
+ *  за ним титул и его значение (слово владельца 29.12.2026: «Ачарья Широмани»). */
 function Prophecy({ s }: { s: Extract<Scene, { t: "prophecy" }> }) {
   return (
     <>
-      <Pin len={3.2} steps={2} className="mds-earth">
+      <Pin len={4.2} steps={3} className="mds-earth">
         <GlobeCanvas />
         <small>{typo("Огни: города с храмами и центрами ИСККОН")}</small>
         <figure className="mds-steps">
@@ -361,6 +362,7 @@ function Prophecy({ s }: { s: Extract<Scene, { t: "prophecy" }> }) {
             <Sign text={s.source} />
           </div>
           <div {...at(1)}><h2>{typo(own(s.say))}</h2><p>{typo(own(s.more))}</p></div>
+          <div {...at(2)}><h2>{typo(own(s.crown))}</h2><p>{typo(own(s.means))}</p></div>
         </figure>
       </Pin>
       <section className="mds-scene"><div className="mds-col" style={{ maxWidth: "var(--column)" }}>
@@ -429,15 +431,10 @@ function Road({ s }: { s: Extract<Scene, { t: "road" }> }) {
   );
 }
 
-/** Связка частей: красная нить входит сверху, на ней узел и одна-две фразы, из которых вытекает дальнейшее. */
-/** bare — одни слова, без имени части, узла и нити: «Эту фразу убери» о строке «4. Как проявилась Махабхава Дхама» (владелец, 28.12.2026). В меню часть остаётся. */
-const Bridge = ({ n, title, say: text, bare }: { n: number; title: string; say: string; bare?: boolean }) => bare ? (
-  <section className="mds-scene mds-bare" data-ch={typo(title)} data-part={n}><div className="mds-col" style={{ maxWidth: "var(--column)" }}><p className="mds-reveal">{mind(text)}</p></div></section>
-) : (
-  <section className="mds-scene mds-bridge" data-ch={typo(title)} data-part={n} data-p><div className="mds-col" style={{ maxWidth: "var(--column)" }}>
-    <i className="mds-thread" aria-hidden><b /></i>
-    <div className="mds-reveal"><h2 className="mds-eyebrow">{n}. {typo(title)}</h2><p>{mind(text)}</p></div>
-  </div></section>
+/** Начало части: одни слова, у всех частей одинаково. Без номера, имени части и нити (слово владельца 29.12.2026: «Почему это стало вдруг
+ *  5 пунктом? Проследи логику нумерации»). Порядок держат семь знаков и меню. */
+const Bridge = ({ n, title, say: text }: { n: number; title: string; say: string }) => (
+  <section className="mds-scene mds-bare" data-ch={typo(title)} data-part={n} aria-label={typo(title)}><div className="mds-col" style={{ maxWidth: "var(--column)" }}><p className="mds-reveal">{mind(text)}</p></div></section>
 );
 
 /** Состав алтаря: личности по группам; у кого есть карточка — открывается по нажатию.
@@ -621,7 +618,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     const near = new Set<HTMLElement>(); const parts = new Map<HTMLElement, HTMLElement[]>();
     let tall = el.scrollHeight; const grow = new ResizeObserver(() => { tall = el.scrollHeight; }); const main = el.querySelector(".mds-main"); if (main) grow.observe(main);
     // --p нужен только тем, кого двигают стили; сцене на холсте он ни к чему, а каждая его запись — пересчёт стилей всего блока
-    const MOVED = ".mds-words, .mds-path, .mds-figure.wide, .mds-way-line, .mds-union, .mds-river, .mds-drift, .mds-two, .mds-thread, .mds-now-pic", mine = new Map<HTMLElement, boolean>();
+    const MOVED = ".mds-words, .mds-path, .mds-figure.wide, .mds-way-line, .mds-union, .mds-river, .mds-drift, .mds-two, .mds-now-pic", mine = new Map<HTMLElement, boolean>();
     const moved = (n: HTMLElement) => { let k = mine.get(n); if (k === undefined) mine.set(n, (k = n.matches(MOVED) || !!n.querySelector(MOVED))); return k; };
     const paint = () => {
       raf = 0; const vh = el.clientHeight; const top = el.scrollTop;
@@ -694,7 +691,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
         if (proofs) out.push(proofs);
         if (!numsShown) { numsShown = true; out.push(nums(`${i}n`)); }
         break;
-      case "bridge": if (s.fx) { out.push(<Vision key={i} fx={s.fx} chapter={s.title} part={s.n} parts={[...(s.say ? [{ text: s.say, own: true, eyebrow: `${s.n}. ${s.title}` }] : []), ...(s.more ?? [])]} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break; } if (!s.say) { out.push(<div key={i} className="mds-mark" data-ch={typo(s.title)} data-part={s.n} />); break; }   /* вступление части снято словом владельца 28.12.2026: в меню часть остаётся и ведёт к первому блоку */ out.push(<Bridge key={i} n={s.n} title={s.title} say={s.say} bare={s.bare} />); break;
+      case "bridge": if (s.fx) { out.push(<Vision key={i} fx={s.fx} chapter={s.title} part={s.n} parts={[...(s.say ? [{ text: s.say, own: true }] : []), ...(s.more ?? [])]} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break; } if (!s.say) { out.push(<div key={i} className="mds-mark" data-ch={typo(s.title)} data-part={s.n} />); break; }   /* вступление части снято словом владельца 28.12.2026: в меню часть остаётся и ведёт к первому блоку */ out.push(<Bridge key={i} n={s.n} title={s.title} say={s.say} />); break;
       case "nums": out.push(nums(`${i}n`)); break;
       case "verses": out.push(<Proofs key={i} items={s.items} center={false} narrow={false} free icons={extras.icons} />); break;
       case "chapter":
