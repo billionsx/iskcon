@@ -1,0 +1,25 @@
+высота 23691
+hero 48 935
+birth 983 922
+ages 1905 1792
+turn 3697 2142
+god 5839 210
+puri 6049 1508
+son 7557 1822
+prayer 9380 534
+saint 9914 1229
+guru 11142 282
+dream 11424 290
+light 11714 3142
+found 14856 237
+rupee 15093 636
+godruma 15729 832
+hand 16561 804
+books 17364 1133
+west 18497 1272
+lands 19770 1091
+close 20861 1023
+дыра в строке | saint | Шрила Джаганнатха / дас / Бабаджи Махарадж
+предлог в конце строки | west | «…он дал её нам на английском / и санскрите, а не на бенгали, / на котором она осталась бы / закрытой книгой для европейцев, / изучающих духовную жизнь Индии».
+ведёт прокрутка: true
+шрифты: Georgia, "Gentium Book Plus", "Times New Roman", serif · "SF Pro Display", -apple-system, BlinkMacSystemFont, system-
