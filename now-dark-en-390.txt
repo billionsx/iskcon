@@ -1,0 +1,79 @@
+высота 25942
+hero 48 955
+birth 1003 906
+learned 1908 1054
+guru 2962 898
+vow 3860 701
+sannyasa 4561 1351
+asana 5912 713
+press 6625 1436
+bagbazar 8061 814
+maths 8875 455
+road 9330 550
+west 9880 1250
+last 11130 654
+disciples 11784 4993
+one 16777 398
+branches 17175 6121
+close 23296 596
+за полем | maths | 64 / maṭhas in eighteen years, / from Māyāpur to London
+за полем | last | “May all of / you work u / nited and / in harmony / toward / the same goal: t / o earn the right / to serve the root / asraya-vigraha.”
+дыра в строке | last | “May all of / you work u / nited and / in harmony / toward / the same goal: t / o earn the right / to serve the root / asraya-vigraha.”
+дыра в строке |  | Source / A Divine Life, the biography / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, gosai.com; Śrīla Bhakti Ballabh / Tīrtha Gosvāmī Mahārāja, Śrī Caitanya: / His Life and Associates, bbtirtha.org
+дыра в строке |  | Source / Lives of the disciples, shyamdasbaba.com; / Lectures on the associates / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, visuddhacaitanyavani.com
+дыра в строке |  | Source / Gaudiya Mission, gaudiyamission.org; Lives of / the associates of Śrīla Bhaktisiddhānta Sarasvatī / Ṭhākura Prabhupāda, srilagurudeva.org
+дыра в строке |  | Source / A Divine Life, the biography / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, gosai.com
+дыра в строке |  | Source / Lives of the disciples, prabhupadarays.com; / Lectures on the associates / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, visuddhacaitanyavani.com
+дыра в строке |  | Source / Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī / Mahārāja, Ācārya Kesarī, the life of Śrīla Bhakti / Prajñāna Keśava Gosvāmī Mahārāja; Lectures on / the associates of Śrīla Bhaktisiddhānta Sarasvatī / Ṭhākura Prabhupāda, visuddhacaitanyavani.com
+дыра в строке |  | Source / A Divine Life, the biography / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, gosai.com; Śrīla Bhaktivedānta / Nārāyaṇa Gosvāmī Mahārāja, Ācārya / Kesarī, the life of Śrīla Bhakti Prajñāna / Keśava Gosvāmī Mahārāja
+дыра в строке |  | Source / A Divine Life, the biography / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, gosai.com; Gaudiya / Mission, gaudiyamission.org
+дыра в строке |  | Source / Lives of the associates of Śrīla Bhaktisiddhānta / Sarasvatī Ṭhākura Prabhupāda, / srilagurudeva.org; Lectures on the associates / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, visuddhacaitanyavani.com
+дыра в строке |  | Source / Lectures on the associates / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, visuddhacaitanyavani.com; / Back to Godhead
+дыра в строке |  | Source / Śrī Gopīnātha Gauḍīya Maṭha, / gopinathgaudiyamath.com; Lectures on / the associates of Śrīla Bhaktisiddhānta Sarasvatī / Ṭhākura Prabhupāda, visuddhacaitanyavani.com
+дыра в строке |  | Source / Śrī Caitanya Sārasvata Maṭha, scsmath.com / and scsmathinternational.com; Lectures on / the associates of Śrīla Bhaktisiddhānta Sarasvatī / Ṭhākura Prabhupāda, visuddhacaitanyavani.com
+дыра в строке |  | Source / Sree Chaitanya Gaudiya Math, sreecgmath.org; / Lives of the associates of Śrīla Bhaktisiddhānta / Sarasvatī Ṭhākura / Prabhupāda, srilagurudeva.org
+дыра в строке |  | Source / Lectures on the associates / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, visuddhacaitanyavani.com; / A Divine Life, the biography / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, gosai.com
+дыра в строке |  | Source / Lectures on the associates / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, visuddhacaitanyavani.com
+дыра в строке |  | Source / Śrīla Prabhupāda, lecture on the disappearance / day of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, Hyderabad, December 10, 1976; / Lectures on the associates / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, visuddhacaitanyavani.com
+дыра в строке |  | Source / The archive of Svāmī Sadānanda dāsa, / sadananda.com; Lives of / the disciples, shyamdasbaba.com
+дыра в строке |  | Source / Lives of the disciples, prabhupadarays.com; / Gaudiya Mission, gaudiyamission.org
+дыра в строке |  | Source / Lives of the disciples, prabhupadarays.com; / International Kṛṣṇa Caitanya Mission, ikcm.org
+дыра в строке | disciples | Source / Lives of the associates of Śrīla Bhaktisiddhānta / Sarasvatī Ṭhākura Prabhupāda, / srilagurudeva.org; Śrīla Bhakti Ballabh / Tīrtha Gosvāmī Mahārāja, Śrī Caitanya: / His Life and Associates, bbtirtha.org; / Gaudiya Mission, gaudiyamission.org
+дыра в строке | disciples | Source / Lives of the associates of Śrīla Bhaktisiddhānta / Sarasvatī Ṭhākura Prabhupāda, / srilagurudeva.org; Lectures on the associates / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, visuddhacaitanyavani.com
+дыра в строке | disciples | Source / Śrī Śrīmad Bhakti Hṛdaya Vana Mahārāja, / swamibon.blogspot.com; Lives of the associates / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, srilagurudeva.org
+дыра в строке | disciples | Source / Lives of the associates of Śrīla Bhaktisiddhānta / Sarasvatī Ṭhākura Prabhupāda, / srilagurudeva.org; Lives of the disciples, / prabhupadarays.com; Lectures on / the associates of Śrīla Bhaktisiddhānta Sarasvatī / Ṭhākura Prabhupāda, visuddhacaitanyavani.com
+дыра в строке | disciples | Source / A Divine Life, the biography / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, gosai.com; Lives of / the disciples, shyamdasbaba.com
+дыра в строке | disciples | Source / Lives of the disciples, prabhupadarays.com; / Lives of the associates of Śrīla Bhaktisiddhānta / Sarasvatī Ṭhākura / Prabhupāda, srilagurudeva.org
+дыра в строке | disciples | Source / Lives of the associates of Śrīla Bhaktisiddhānta / Sarasvatī Ṭhākura Prabhupāda, / srilagurudeva.org; The Harmonist, / September 4, 1934
+дыра в строке | disciples | Source / Lives of the disciples, shyamdasbaba.com; / Lectures on the associates / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, visuddhacaitanyavani.com
+дыра в строке | disciples | Source / Lives of the associates of Śrīla Bhaktisiddhānta / Sarasvatī Ṭhākura Prabhupāda, / srilagurudeva.org; Lives of / the disciples, shyamdasbaba.com
+дыра в строке | disciples | Source / Lives of the associates of Śrīla Bhaktisiddhānta / Sarasvatī Ṭhākura / Prabhupāda, srilagurudeva.org
+дыра в строке | disciples | Source / Lives of the disciples, prabhupadarays.com; / Lectures on the associates / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, visuddhacaitanyavani.com
+дыра в строке | disciples | Source / Lectures on the associates / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, visuddhacaitanyavani.com
+дыра в строке | disciples | Source / Lives of the disciples, prabhupadarays.com; / Lives of the disciples, shyamdasbaba.com
+дыра в строке | disciples | Source / Lectures on the associates / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, visuddhacaitanyavani.com; / Lives of the disciples, prabhupadarays.com
+дыра в строке | disciples | Source / Lives of the disciples, shyamdasbaba.com; / Lives of the disciples, prabhupadarays.com
+дыра в строке | disciples | Source / Swami B. A. Paramadvaiti, Our / Family the Gaudiya Math
+дыра в строке | disciples | Source / Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī / Mahārāja, Ācārya Kesarī, the life of Śrīla Bhakti / Prajñāna Keśava Gosvāmī Mahārāja
+дыра в строке | disciples | Source / A Divine Life, the biography / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, gosai.com
+дыра в строке | disciples | Source / A Divine Life, the biography / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, gosai.com; Lectures on / the associates of Śrīla Bhaktisiddhānta Sarasvatī / Ṭhākura Prabhupāda, visuddhacaitanyavani.com
+дыра в строке | disciples | Source / A Divine Life, the biography / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, gosai.com; Śrī Caitanya / Sārasvata Maṭha, scsmath.com / and scsmathinternational.com
+дыра в строке | disciples | Source / Śrīla Bhakti Ballabh Tīrtha Gosvāmī / Mahārāja, Śrī Caitanya: His Life and / Associates, bbtirtha.org; A Divine Life, / the biography of Śrīla Bhaktisiddhānta / Sarasvatī Ṭhākura Prabhupāda, gosai.com
+дыра в строке | disciples | Source / Vaishnava News Network, 2001; Vaniquotes, / letters and conversations of Śrīla Prabhupāda
+дыра в строке | disciples | Source / Śrīla Bhakti Ballabh Tīrtha Gosvāmī / Mahārāja, Śrī Caitanya: His Life and / Associates, bbtirtha.org
+дыра в строке | disciples | Source / Lectures on the associates / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, visuddhacaitanyavani.com; / Vaniquotes, letters and / conversations of Śrīla Prabhupāda
+дыра в строке | disciples | Source / A Divine Life, the biography / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, gosai.com; Jagadananda / Das, The Sons of the Son
+дыра в строке | disciples | Source / A Divine Life, the biography / of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura / Prabhupāda, gosai.com; Śrīla Bhakti Ballabh / Tīrtha Gosvāmī Mahārāja, Śrī Caitanya: / His Life and Associates, bbtirtha.org
+дыра в строке | disciples | Source / Vaniquotes, letters and / conversations of Śrīla Prabhupāda
+дыра в строке | branches | Founder / Śrīla Bhakti Prajñāna Keśava / Gosvāmī Mahārāja
+дыра в строке | branches | Founder / Śrīla Bhakti Rakṣaka Śrīdhara Deva / Gosvāmī Mahārāja
+дыра в строке | branches | Founder / Śrīla Bhakti Viveka Bhāratī Gosvāmī / Mahārāja and Śrīla Bhakti Śrīrūpa / Siddhāntī Gosvāmī Mahārāja
+дыра в строке | branches | Founder / Śrīla Bhakti Dayita Mādhava / Gosvāmī Mahārāja
+дыра в строке | branches | Founder / Śrīla Bhakti Kamala Madhusūdana / Gosvāmī Mahārāja
+дыра в строке | branches | Founder / Śrīla Bhakti Vaibhava Purī / Gosvāmī Mahārāja
+дыра в строке | branches | Founder / Śrīla Bhakti Hṛdaya Vana / Gosvāmī Mahārāja
+дыра в строке | branches | Founder / Śrīla Bhakti Pramoda Purī / Gosvāmī Mahārāja
+дыра в строке | branches | Founder / Śrīla Bhakti Saurabha Bhaktisāra / Gosvāmī Mahārāja
+дыра в строке | branches | Founder / Śrīla Bhaktyāloka Paramahaṁsa / Gosvāmī Mahārāja
+ведёт прокрутка: true
+шрифты: Georgia, "Gentium Book Plus", "Times New Roman", serif · "SF Pro Display", -apple-system, BlinkMacSystemFont, system-
