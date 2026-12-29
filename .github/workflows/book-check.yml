@@ -22,7 +22,7 @@ jobs:
         run: python3 tools/voice-lint.py && python3 tools/css-vars-lint.py && python3 tools/surface-lint.py && python3 tools/dhama/standard-lint.py && node tools/dhama/two_langs.cjs
       - name: Типы
         working-directory: apps/web
-        run: bunx tsc --noEmit -p . 2>&1 | grep -E "src/dhama/book|worker.ts" && exit 1 || echo "ошибок нет"
+        run: bunx tsc --noEmit -p . 2>&1 | grep -E "src/dhama/(book|life)|worker.ts" && exit 1 || echo "ошибок нет"
       - name: Сборка сайта
         working-directory: apps/web
         run: bun run build && ls -la dist/book-pages dist/gauranga-book
@@ -38,6 +38,7 @@ jobs:
         with:
           name: dist
           path: |
+            apps/web/dist/signs
             apps/web/dist/book-pages
             apps/web/dist/gauranga-book
             apps/web/dist/assets/book-*

@@ -10,7 +10,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { hotIn, own, typo } from "./canon";
 import { mind, say } from "./dasa";
 import { Loop, Pin, step } from "./stage";
-import { english, t } from "./lang";
+import { english, homePath, t } from "./lang";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 
 export interface Shot { src: string; ar: [number, number]; alt?: string; at?: string; small?: string }   // small — та же картина шириной 1280, для телефона
@@ -63,7 +63,8 @@ function Aside({ s, k }: { s: Extract<Life, { t: "aside" }>; k: Kit }) {
   return (
     <section className="mds-scene"><div className={"mds-aside" + (s.photos.every((x) => x.ar[0] > x.ar[1]) ? " wide" : "")}>
       <div className="mds-aside-pic mds-reveal" data-shot>{s.photos.map((x, i) => <Photo key={i} x={x} />)}</div>
-      {s.steps.map((x, i) => <figure key={i} className="mds-reveal">{x.book && <Photo x={x.book} className="mds-aside-book" />}<Quote x={x} k={k} />{x.note && <p className="mds-aside-note">{typo(own(x.note))}</p>}{x.link && <a className="mds-tale-more" href={x.link} target="_blank" rel="noopener">{typo(x.more ?? "")}<i aria-hidden /></a>}</figure>)}
+      {s.steps.map((x, i) => <figure key={i} className="mds-reveal">{x.book && <a href={homePath("gauranga-book")} aria-label={typo("О книге")}><Photo x={x.book} className="mds-aside-book" /></a>}<Quote x={x} k={k} />{x.note && <p className="mds-aside-note">{typo(own(x.note))}</p>}{x.book ? <div className="mds-aside-go"><a href={homePath("gauranga-book/read")}>{typo("Читать")}</a><a className="quiet" href={homePath("gauranga-book") + "#download"}>{typo("Скачать")}</a></div>   /* книга открывается и скачивается здесь же, на сайте (слово владельца 29.12.2026) */
+        : x.link && <a className="mds-tale-more" href={x.link} target="_blank" rel="noopener">{typo(x.more ?? "")}<i aria-hidden /></a>}</figure>)}
     </div>
     {s.kin && <ul className="mds-kin">{s.kin.map((x, i) => <li key={i} className={"mds-reveal" + (x.photo ? "" : " word")}>{x.photo ? <Photo x={x.photo} /> : null}<div><small>{typo(x.from)}</small><h3>{typo(x.name).replace(/\u00a0/g, " ")}</h3></div><figure><Quote x={x} k={k} /></figure></li>)}</ul>}
     </section>

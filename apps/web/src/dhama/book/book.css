@@ -1,10 +1,10 @@
 /* Страница книги dāsa «GAURANGA!». Размеры, краски и отступы только из ../standard.css (сборка кладёт его первым). Чтение: reader.css. */
 :root {
-  --line: rgba(255, 255, 255, .14); --side: max(var(--gutter), env(safe-area-inset-left, 0px)); --gold: rgb(224, 186, 112);
+  --line: rgba(255, 255, 255, .14); --side: max(var(--gutter), env(safe-area-inset-left, 0px)); --gold: rgb(244, 214, 122);
   --display: "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; --text: "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; }
-html { background: #000; color-scheme: dark; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar) + 12px); }
+html { background: #000; color-scheme: dark; -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { background: #000; color: var(--ink); font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img { display: block; max-width: 100%; height: auto; }
@@ -15,15 +15,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; text-wrap: balance; 
 h2 { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); margin-bottom: 28px; }
 p { text-wrap: pretty; }
 
-/* шапка: золотой знак, имя, язык; на широком экране ещё и места страницы */
-.nav { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; height: calc(var(--bar) + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) calc(var(--side) - 14px) 0 var(--side); background: rgb(0, 0, 0); }
-.nav-name { display: flex; align-items: center; min-height: 44px; font-family: var(--display); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); white-space: nowrap; text-decoration: none; }
-.lotus { display: block; width: 34px; height: 21px; margin-right: 9px; background: rgb(210, 170, 27); -webkit-mask: url(/iskcon.svg) center / contain no-repeat; mask: url(/iskcon.svg) center / contain no-repeat; }
-.nav nav { display: none; }
-.nav nav a, .lang { display: grid; place-items: center; min-height: 44px; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); text-decoration: none; opacity: .8; transition: opacity var(--move-fade) var(--apple-ease); }
-.lang { min-width: 44px; margin-left: auto; font-family: var(--display); }
-:is(.nav nav a, .lang):hover { opacity: 1; }
-@media (min-width: 735px) { .nav nav { display: flex; gap: 32px; margin-left: auto; } .lang { margin-left: 20px; } }
+/* меню: ../menu/menu.css. Страница начинается под верхней строкой */
+body { padding-top: calc(var(--bar) + env(safe-area-inset-top, 0px)); }
 
 /* первый экран: обложка и две кнопки */
 .hero { display: grid; justify-items: center; gap: 36px; padding: 28px var(--side) 0; text-align: center; }

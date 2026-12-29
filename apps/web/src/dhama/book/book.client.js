@@ -8,6 +8,9 @@
   }
   /* на широком экране первая часть раскрыта сразу */
   if (innerWidth > 734 && !$(".contents details[open]")) $(".contents details").open = true;
-  document.querySelectorAll("a.lang").forEach((a) => a.addEventListener("click", () => { try { localStorage.setItem("mds-lang", a.hreflang); } catch (e) { /* память закрыта */ } }));
+  /* меню одно на весь сайт (../menu/) */
+  const spots = ["about", "contents", "download"], seen = (id) => document.getElementById(id).getBoundingClientRect().top < innerHeight * .5;
+  const menu = wireMenu(document.body, { onLang: (e) => { const a = e.target.closest("a"); try { localStorage.setItem("mds-lang", a.hreflang); } catch (x) { /* память закрыта */ } } });
+  addEventListener("scroll", () => menu.place(spots.filter(seen).length - 1), { passive: true });
   const s = $(".share"); s.addEventListener("click", async () => { const url = location.origin + location.pathname; try { if (navigator.share) await navigator.share({ title: document.title, url }); else { await navigator.clipboard.writeText(url); const was = s.textContent; s.textContent = s.dataset.done; setTimeout(() => { s.textContent = was; }, 1800); } } catch (e) { /* человек передумал */ } });
 })();
