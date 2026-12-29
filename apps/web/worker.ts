@@ -3968,6 +3968,14 @@ export default {
 
     const res = await env.ASSETS.fetch(request);
     const ct = res.headers.get("content-type") || "";
+    /* ФАЙЛ СБОРКИ, КОТОРОГО ЗДЕСЬ НЕТ (29.12.2026, пустой экран в 16:33). Во время выпуска около минуты отвечают обе версии сайта, а вкладка,
+     * открытая раньше, просит файлы прежней сборки. Раньше вместо файла уходила страница с кодом 200, и браузер молчал пустым экраном.
+     * Теперь файл берётся из хранилища, куда tools/web/keep_assets.py кладёт каждую сборку до выкладки; нет и там — честное 404. */
+    if (url.pathname.startsWith("/assets/") && ct.includes("text/html")) {
+      const name = url.pathname.slice(8), kept = /^[\w.-]+$/.test(name) ? await env.MEDIA?.get("web/assets/" + name).catch(() => null) : null;
+      if (!kept) return new Response("not found", { status: 404, headers: { "Cache-Control": "no-store", "X-Robots-Tag": NOINDEX } });
+      return new Response(request.method === "HEAD" ? null : kept.body, { headers: { "Content-Type": kept.httpMetadata?.contentType || "application/octet-stream", "Cache-Control": "public, max-age=31536000, immutable", "X-Robots-Tag": NOINDEX, "X-Kept": "1" } });
+    }
     if (ct.includes("text/html")) {
       const og = await ogForEntity(url, env, ogFor(url));
       const transformed = new HTMLRewriter()
