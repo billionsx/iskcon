@@ -1,10 +1,6 @@
 /* Блоки страницы Шрилы Саччидананды Бхактивиноды Тхакура (bhaktivinoda.ts). Размеры букв и отступы: ../../standard.css.
    Краски берутся у страницы, поэтому блоки живут и в нынешнем виде, и в светлой и тёмной теме. Движение ведёт прокрутка (view timeline);
    где браузер её не умеет, всё стоит готовым и ничего не спрятано. */
-/* Полоса страницы здесь непрозрачная: под ней идут снимки и крупные слова, сквозь стекло они спорили с именем. */
-.ln { --m-strip: rgb(18, 18, 18); } .ln.lit { --m-strip: rgb(255, 255, 255); }
-.ln-strip { -webkit-backdrop-filter: none; backdrop-filter: none; }
-
 .b-bv-hero, .b-bv-ages, .b-bv-birth { --plate: var(--s-2, var(--ground-2)); }
 figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); margin-top: 14px; text-wrap: balance; }
 [class^="b-bv"] figure { margin: 0; }

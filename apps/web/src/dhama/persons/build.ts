@@ -90,7 +90,7 @@ function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js
 <body class="dhs" data-persona="${h.id}" data-sound="${esc(u("sound"))}" data-mute="${esc(u("mute"))}">
 ${globalBar(menu)}${localBar(menu)}
 <main id="top">
-${p.story.map((s) => `<section id="${s.id}" class="b-${s.block}"${extra(s)}${["film", "map", "birth", "night"].includes(s.block) ? "" : " data-light"}>${BLOCKS[s.block](c, s)}</section>`).join("\n")}
+${p.story.map((s) => `<section id="${s.id}" class="b-${s.block}"${extra(s)}${["film", "map", "birth", "night", "bv-light"].includes(s.block) ? "" : " data-light"}>${BLOCKS[s.block](c, s)}</section>`).join("\n")}
 </main>
 <div class="end" data-light><div class="end-go"><a class="pill" href="${home}">${t("toHome")}</a><button type="button" class="pill quiet share" data-done="${esc(u("copied"))}">${t("share")}</button></div></div>
 ${footBar(menu, notes)}
