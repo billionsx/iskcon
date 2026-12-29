@@ -56,7 +56,7 @@ for (const size of sizes.split(",")) {
     }
     if (want.has("page")) {   // вся страница по экрану
       const H = await p.evaluate(() => (document.querySelector(".mds") ?? document.scrollingElement).scrollHeight), step = Math.round(h * 0.9); let k = 0; log.push(`${tag} высота ${H}, экранов ${(H / h).toFixed(1)}`);
-      for (let y = 0; y < H - h * 0.2 && k < Number(process.env.MAX || 60); y += step, k++) { await roll(y); await p.waitForTimeout(900); await snap(`p${String(k).padStart(2, "0")}`); }
+      for (let y = 0; y < H - h * 0.2 && k < Number(process.env.MAX || 110); y += step, k++) { await roll(y); await p.waitForTimeout(900); await snap(`p${String(k).padStart(2, "0")}`); }
     }
     await p.close();
   }
