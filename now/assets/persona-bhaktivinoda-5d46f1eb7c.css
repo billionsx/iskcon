@@ -1,0 +1,314 @@
+/* Блоки страницы Шрилы Саччидананды Бхактивиноды Тхакура (bhaktivinoda.ts). Размеры букв и отступы: ../../standard.css.
+   Краски берутся у страницы, поэтому блоки живут и в нынешнем виде, и в светлой и тёмной теме. Движение ведёт прокрутка (view timeline);
+   где браузер её не умеет, всё стоит готовым и ничего не спрятано. */
+/* Полоса страницы здесь непрозрачная: под ней идут снимки и крупные слова, сквозь стекло они спорили с именем. */
+.ln { --m-strip: rgb(18, 18, 18); } .ln.lit { --m-strip: rgb(255, 255, 255); }
+.ln-strip { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+.b-bv-hero, .b-bv-ages, .b-bv-birth { --plate: var(--s-2, var(--ground-2)); }
+figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); margin-top: 14px; text-wrap: balance; }
+[class^="b-bv"] figure { margin: 0; }
+[class^="b-bv"] figure img { width: 100%; height: auto; }
+
+/* ── имя, портрет, подпись ── */
+.bv-name { padding: 28px var(--side) 28px; }
+.bv-face { padding: 0 var(--side); }
+.bv-face img { border-radius: var(--r); }
+.bv-sign { padding: 40px var(--side) var(--pad); }
+.bv-sign i { display: block; width: min(78vw, 440px); background: var(--ink); -webkit-mask: var(--ink-of) 0 0 / 100% 100% no-repeat; mask: var(--ink-of) 0 0 / 100% 100% no-repeat; }
+@media (min-width: 735px) {
+  .bv-name { text-align: center; padding: 64px var(--side) 48px; }
+  .bv-face { width: 560px; margin-inline: auto !important; padding: 0; }
+  .bv-sign { text-align: center; padding-top: 56px; } .bv-sign i { margin-inline: auto; }
+}
+@media (min-width: 1069px) { .bv-name { padding: 56px var(--side) 40px; } .bv-name .intro { max-width: 900px; margin-inline: auto; } }
+
+/* ── место явления ── */
+.b-bv-birth { padding-top: var(--pad); }
+.bv-open { overflow: hidden; }
+.bv-open picture { height: min(125vw, 78svh); }
+.b-bv-birth .bv-open img { height: 100%; object-fit: cover; }
+.bv-day { padding: 32px var(--side) var(--pad); display: grid; gap: 20px; }
+.bv-when { font-family: var(--display); font-weight: 600; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); text-wrap: balance; }
+.bv-day .tale { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
+@media (min-width: 735px) { .bv-open picture { height: 72svh; } .bv-day { padding-top: 56px; } }
+@media (min-width: 1069px) { .bv-open picture { height: 92svh; } .bv-when span { display: block; } .bv-day { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: start; } }
+
+/* ── три возраста ── */
+.bv-pile { list-style: none; padding: var(--pad) var(--side); margin: 0; display: grid; gap: 40px; }
+.bv-pile li { position: sticky; top: calc(64px + var(--i) * 14px); display: grid; overflow: hidden; border-radius: var(--r); background: var(--plate); box-shadow: 0 0 0 .5px var(--line); }
+.bv-pile figure { overflow: hidden; }
+.b-bv-ages .bv-pile img { height: 100%; object-fit: cover; }
+.bv-pile picture { height: min(96vw, 48svh); }
+.bv-pile li > div { padding: 24px 24px 30px; min-height: 178px; }
+.bv-pile h2 { font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
+.bv-pile p { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); margin-top: 10px; }
+@media (min-width: 735px) {
+  .bv-pile { gap: 14svh; }
+  .bv-pile li { top: calc(84px + var(--i) * 18px); grid-template-columns: 1fr 1fr; align-items: stretch; height: min(72svh, 640px); }
+  .bv-pile picture { height: 100%; } .bv-pile figure { height: 100%; min-height: 0; }
+  .bv-pile li > div { align-self: center; padding: 32px; }
+}
+@media (min-width: 1069px) { .bv-pile li > div { padding: 40px 48px; } .bv-pile p { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); } }
+
+/* ── поворот ── */
+.bv-speech { padding: var(--pad) var(--side); max-width: calc(980px + 2 * var(--side)); margin-inline: auto; }
+.bv-speech em { font-style: normal; }
+.bv-loud { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
+.bv-loud + .bv-loud { margin-top: 28px; }
+.b-bv-turn .bv-speech p { text-wrap: pretty; }
+
+/* ── лист фактов ── */
+.bv-sheet { padding: var(--pad) var(--side); }
+.bv-lead figure { margin: 32px 0 40px; }
+.bv-lead img { border-radius: var(--r); }
+.bv-sheet dl > div { border-top: .5px solid var(--line); padding: 18px 0 20px; }
+.bv-sheet dt { font-family: var(--text); font-weight: 400; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); }
+.bv-sheet dd { margin: 6px 0 0; font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); text-wrap: pretty; }
+.bv-sheet q { quotes: none; } .bv-sheet .dim { color: inherit; }
+@media (min-width: 735px) { .bv-lead figure { max-width: 640px; } }
+@media (min-width: 1069px) {
+  .bv-sheet { display: grid; grid-template-columns: 5fr 6fr; gap: 96px; align-items: start; }
+  .bv-lead { position: sticky; top: 104px; } .bv-lead figure { margin-bottom: 0; }
+  .bv-sheet dl > div { padding: 26px 0 30px; } .bv-sheet dl > div:first-child { border-top: 0; padding-top: 6px; }
+}
+
+/* ── семья ── */
+.bv-near { padding: 0 var(--side) var(--pad); }
+.bv-frame { overflow: hidden; border-radius: var(--r); }
+.bv-near .bv-frame { height: min(calc(100svh - 170px), 124vw); }
+.bv-near .bv-frame picture { height: 100%; width: max-content; }
+.b-bv-family .bv-near .bv-frame img { height: 100%; width: auto; max-width: none; transform-origin: 0 0; }
+@media (min-width: 1069px) { .bv-near .bv-frame { height: auto; aspect-ratio: 1022 / 741; width: min(100%, calc(74svh * 1022 / 741)); margin-inline: auto; } .bv-near .bv-frame picture { width: 100%; } .b-bv-family .bv-near .bv-frame img { width: 100%; transform-origin: 3% 0; } .bv-near figcaption { text-align: center; } }
+
+/* ── встречи ── */
+.bv-rows span { display: block; white-space: nowrap; }
+@media (max-width: 734px) { .bv-saint h2 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
+.bv-saint { padding: var(--pad) var(--side); display: grid; gap: 36px; }
+.bv-saint img { border-radius: var(--r); }
+.bv-saint ol { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 26px; }
+.bv-saint b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
+.bv-saint li p { font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); margin-top: 4px; max-width: 26em; }
+@media (min-width: 735px) { .bv-saint { grid-template-columns: 5fr 6fr; gap: clamp(40px, 6vw, 96px); align-items: center; } }
+@media (min-width: 735px) and (max-width: 1068px) { .bv-saint { grid-template-columns: 4fr 6fr; gap: 40px; } .bv-saint h2 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
+@media (min-width: 1069px) { .bv-saint figure { max-width: 500px; justify-self: end; } }
+
+/* ── ночь и место явления Гауранги Махапрабху: всегда тёмная сцена ── */
+.b-bv-light { --ink: rgb(245, 245, 247); --ink-2: rgb(152, 152, 157); --gold: rgb(244, 214, 122); background: #000; color: var(--ink); }
+.bv-dark { padding: var(--pad) var(--side) 40px; display: grid; gap: 40px; }
+.bv-dark .date { color: var(--gold); }
+.bv-dawn figcaption { padding: 0 var(--side) 24px; }
+.b-bv-light .bv-dark .tale { color: var(--ink); }
+
+/* ── одна рупия ── */
+.bv-one { margin-top: 40px; font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); color: var(--ink-2); }
+.bv-one b { display: block; font-weight: 600; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); color: var(--ink); }
+.b-bv-rupee .wrap + .wrap { padding-top: 0; }
+
+/* ── дом и кабинет ── */
+.bv-steps { display: grid; gap: 28px; }
+.bv-steps img { border-radius: var(--r); }
+.bv-tell { order: -1; }
+@media (min-width: 735px) {
+  .bv-steps { grid-template-columns: repeat(12, 1fr); gap: 40px 20px; align-items: end; }
+  .bv-tell { grid-column: 1 / 9; margin-bottom: 16px; }
+  .bv-steps figure:first-child { grid-column: 1 / 8; } .bv-steps figure:nth-child(2) { grid-column: 8 / 13; }
+}
+
+/* ── рукопись ── */
+.bv-page { padding: var(--pad) var(--side); display: grid; gap: 32px; }
+.bv-page .bv-frame { aspect-ratio: 4 / 5; }
+.b-bv-hand .bv-frame img { width: 112%; max-width: none; margin-left: -6%; }
+@media (min-width: 735px) { .bv-page { grid-template-columns: 6fr 5fr; gap: clamp(40px, 6vw, 96px); align-items: center; } .bv-page figure { order: 2; } }
+@media (min-width: 1069px) { .bv-page { grid-template-columns: 6fr 5fr; } .bv-page .bv-frame { max-width: 560px; } }
+
+/* ── книга 1896 года ── */
+.bv-west { padding: var(--pad) var(--side); display: grid; gap: 44px; }
+.bv-tome { perspective: 1500px; width: 64vw; max-width: 420px; margin-inline: auto; }
+.bv-block { position: relative; transform-style: preserve-3d; transform: rotateY(-16deg); }
+.bv-block picture { position: relative; z-index: 1; border-radius: 2px 5px 5px 2px; overflow: hidden; box-shadow: 0 30px 60px rgba(0, 0, 0, .34); }
+.bv-tome img { width: 100%; height: auto; }
+.bv-block > i { position: absolute; top: 4px; bottom: 4px; left: 100%; width: 34px; transform-origin: 0 50%; transform: rotateY(90deg); background: repeating-linear-gradient(90deg, rgb(226, 219, 203) 0 1px, rgb(196, 188, 170) 1px 2px); }
+.bv-said .verse { margin-top: 36px; }
+@media (min-width: 735px) { .bv-west { grid-template-columns: 5fr 6fr; gap: clamp(48px, 7vw, 120px); align-items: center; } .bv-tome { width: 100%; } }
+@media (min-width: 735px) and (max-width: 1068px) { .bv-said h2 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
+
+/* ── страны ── */
+.bv-lands { list-style: none; padding: 0 var(--side); margin: 0; }
+.bv-lands li { font-family: var(--display); font-weight: 600; font-size: var(--t-slogan); line-height: var(--l-slogan); letter-spacing: var(--k-slogan); padding: 0 0 26px; }
+.bv-lands small { display: block; font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); margin-top: 6px; }
+.bv-came { padding: 0 var(--side) 28px; font-family: var(--text); font-weight: 600; font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); color: var(--gold); }
+@media (min-width: 735px) { .bv-lands, .bv-came { text-align: center; } .bv-lands li { padding-bottom: 40px; } }
+
+/* ── дорога служения ── */
+.bv-land figure { position: relative; overflow: hidden; }
+.bv-land svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
+.bv-land path { stroke: rgb(255, 255, 255); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; }
+.bv-land figure > i { position: absolute; width: 0; height: 0; font-style: normal; }
+.bv-land figure > i::before { content: ""; position: absolute; width: 11px; height: 11px; margin: -5.5px; border-radius: 50%; background: rgb(255, 255, 255); box-shadow: 0 0 0 1px rgba(0, 0, 0, .3); }
+.bv-land b { position: absolute; bottom: 14px; left: 0; transform: translateX(-50%); white-space: nowrap; padding: 7px 13px; border-radius: 18px; background: rgba(30, 30, 32, .9); color: rgb(245, 245, 247); font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
+.bv-way { padding: 28px var(--side) var(--pad); }
+.bv-way ol { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 28px; }
+.bv-way li > b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-number); line-height: var(--l-number); letter-spacing: var(--k-number); font-variant-numeric: tabular-nums; }
+.bv-way h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
+.bv-way li p { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); margin-top: 8px; max-width: 24em; text-wrap: pretty; }
+@media (min-width: 735px) { .bv-land { padding: var(--pad) var(--side) 0; } .bv-land figure { max-width: 620px; margin-inline: auto; border-radius: var(--r); } }
+@media (min-width: 1069px) {
+  .b-bv-road .bv-hold { display: grid; grid-template-columns: 5fr 7fr; align-items: center; gap: 72px; padding: 0 var(--side); }
+  .bv-land { order: 2; padding: 0; } .bv-land figure { width: min(100%, 82svh); max-width: none; margin: 0 0 0 auto; } .bv-way { padding: 0; }
+  .bv-way li p { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); }
+}
+
+/* ── махабхава ── */
+.b-bv-maha { overflow: clip; --grand: 1.5; }
+@media (min-width: 735px) { .b-bv-maha { --grand: 1.9; } }
+.bv-vast { font-family: var(--display); font-weight: 600; font-size: var(--t-slogan); line-height: var(--l-slogan); letter-spacing: var(--k-slogan); text-align: center; padding: var(--pad) 0 .1em; white-space: nowrap; }
+.b-bv-maha .wrap { padding-top: 32px; }
+
+/* ── пять мест одной речи ── */
+.bv-deck-head { padding-bottom: 28px; }
+.bv-deck { list-style: none; margin: 0; padding: 0 var(--side) 24px; display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: var(--side); scrollbar-width: none; }
+.bv-deck::-webkit-scrollbar { display: none; }
+.bv-deck li { flex: 0 0 min(80vw, 420px); min-height: 330px; scroll-snap-align: start; display: flex; align-items: flex-end; padding: 26px 24px 28px; border-radius: var(--r); background: var(--s-2, var(--ground-2)); }
+.bv-deck p { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); text-wrap: pretty; }
+@media (min-width: 1069px) {
+  .bv-deck { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; overflow: visible; }
+  .bv-deck li { grid-column: span 2; padding: 36px 34px; } .bv-deck li:nth-child(-n+2) { grid-column: span 3; }
+  .bv-deck li:nth-child(-n+2) p { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
+}
+
+.bv-deck-foot { padding-top: 0; } .bv-read { margin-top: 24px; } .bv-deck-foot .bv-read { margin-top: 0; }
+
+/* ── Бхагавати Деви ── */
+.bv-pairing { padding: var(--pad) var(--side) 0; display: grid; gap: 28px; }
+.bv-pairing figure { width: min(60vw, 320px); }
+.bv-pairing img { border-radius: var(--r); }
+@media (min-width: 735px) { .bv-pairing { grid-template-columns: 320px minmax(0, 520px); gap: clamp(40px, 6vw, 96px); align-items: center; justify-content: center; } .bv-pairing figure { width: 100%; } }
+
+/* ── храм ── */
+.b-bv-temple .wrap { padding-bottom: 36px; }
+.bv-tower { padding: 0 0 var(--pad); } .bv-tower > div { overflow: hidden; }
+.bv-tower picture { height: 74svh; }
+.b-bv-temple .bv-tower img { height: 100%; object-fit: cover; object-position: 54% 50%; }
+.bv-tower figcaption { padding: 0 var(--side); }
+@media (min-width: 735px) { .bv-tower > div { width: min(calc(100vw - 2 * var(--side)), 1100px); margin-inline: auto; border-radius: var(--r); } .bv-tower picture { height: auto; aspect-ratio: 1100 / 638; } .bv-tower figcaption { text-align: center; } }
+
+/* ── день в песнях: небо одной лентой, конец каждого часа и есть начало следующего ── */
+.b-bv-day { --ink: rgb(255, 255, 255); --ink-2: rgba(255, 255, 255, .82); --gold: rgb(255, 224, 150); color: var(--ink); background: rgb(6, 10, 30); }
+.bv-sky-head { padding: calc(var(--pad) + 40px) var(--side) 0; background: linear-gradient(var(--sky-top, #000), rgb(6, 10, 30)); }
+.bv-hour { min-height: 92svh; display: grid; align-items: center; padding: 64px var(--side); }
+.bv-hour[data-hour="0"] { min-height: 76svh; background: linear-gradient(rgb(6, 10, 30), rgb(24, 30, 74) 62%, rgb(74, 48, 98)); }
+.bv-hour[data-hour="1"] { background: linear-gradient(rgb(74, 48, 98), rgb(156, 74, 92) 46%, rgb(176, 94, 62) 72%, rgb(112, 100, 122)); }
+.bv-hour[data-hour="2"] { background: linear-gradient(rgb(112, 100, 122), rgb(34, 100, 164) 34%, rgb(22, 92, 160) 74%, rgb(72, 84, 132)); }
+.bv-hour[data-hour="3"] { background: linear-gradient(rgb(72, 84, 132), rgb(160, 78, 58) 34%, rgb(92, 38, 72) 66%, rgb(14, 12, 34) 90%, #000); }
+.bv-sung { font-family: var(--scripture); font-style: italic; font-weight: 400; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); white-space: pre-line; text-wrap: balance; }
+.bv-sense { font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); white-space: pre-line; text-wrap: balance; margin-top: 22px; max-width: 34em; }
+.bv-from { font-family: var(--text); font-weight: 400; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); margin-top: 18px; }
+@media (min-width: 735px) { .bv-hour > div { width: min(100%, 980px); margin-inline: auto; } .bv-sky-head { text-align: center; } .bv-hour { min-height: 84svh; text-align: center; } .bv-sense { margin-inline: auto; } }
+@media (min-width: 1069px) { .bv-sung { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } }
+
+/* ── отзывы ── */
+.bv-letters { list-style: none; padding: 0; margin: 36px 0 0; }
+.bv-letters li { border-top: .5px solid var(--line); padding: 28px 0 44px; display: grid; gap: 18px; }
+.bv-letters li > b { font-family: var(--display); font-weight: 600; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); font-variant-numeric: tabular-nums; }
+@media (min-width: 735px) { .bv-letters li { grid-template-columns: 4fr 8fr; gap: 40px; padding: 40px 0 64px; } }
+
+/* ── запись лекции ── */
+.b-bv-voice .bv-voice { max-width: 620px; grid-template-columns: 56px 1fr; margin-top: 36px; }
+.voice-line { position: relative; height: 44px; }
+.voice-line::before, .voice-line .over { content: ""; position: absolute; left: 0; right: 0; top: 20px; height: 4px; border-radius: 2px; background: var(--line); }
+.voice-line .over { background: var(--ink); clip-path: inset(0 100% 0 0); }
+.voice-line input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; touch-action: pan-y; }
+.voice-line:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
+.voice-time { grid-column: 2; display: flex; justify-content: space-between; margin-top: -12px; font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); font-variant-numeric: tabular-nums; color: var(--ink-2); }
+
+/* ── жизнь по годам ── */
+.bv-years { margin: 36px 0 0; } details .bv-years { margin-top: 0; }
+.bv-years > div { display: grid; grid-template-columns: 76px 1fr; align-items: baseline; border-top: .5px solid var(--line); padding: 14px 0 16px; }
+.bv-years dt { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-variant-numeric: tabular-nums; }
+.bv-years dd { margin: 0; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
+.b-bv-years summary { list-style: none; cursor: pointer; display: inline-block; margin-top: 28px; } .b-bv-years summary::-webkit-details-marker { display: none; } .b-bv-years details[open] summary { display: none; }
+@media (min-width: 735px) { .bv-years > div { grid-template-columns: 180px 1fr; padding: 20px 0 22px; } .bv-years dd { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); } }
+
+/* ── уход ── */
+.bv-rite { overflow: hidden; }
+.bv-rite picture { height: min(110vw, 70svh); overflow: hidden; }
+.b-bv-close .bv-rite img { height: 100%; object-fit: cover; }
+.bv-rite figcaption { padding: 0 var(--side); }
+@media (min-width: 735px) { .bv-rite picture { height: auto; aspect-ratio: 1200 / 783; width: min(calc(100vw - 2 * var(--side)), 1200px); margin-inline: auto; border-radius: var(--r); } .bv-rite figcaption { text-align: center; } }
+.bv-poem .verse p { white-space: pre-line; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
+
+/* ── движение ── */
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .bv-sign i { animation: bv-write linear both; animation-timeline: view(); animation-range: entry 60% cover 52%; }
+  .bv-open { animation: bv-open linear both; animation-timeline: view(); animation-range: entry 10% cover 46%; }
+  .bv-open img { animation: bv-ease linear both; animation-timeline: view(); }
+
+  .b-bv-turn { view-timeline: --bv-turn block; height: 230vh; height: 230lvh; }
+  .b-bv-turn .bv-hold { position: sticky; top: 0; min-height: 100svh; display: grid; align-content: center; }
+  .b-bv-turn em { color: transparent; background: linear-gradient(90deg, var(--ink) 0 47%, var(--faint, rgba(134, 134, 139, .42)) 50%) 100% 0 / 220% 100% no-repeat; -webkit-background-clip: text; background-clip: text; -webkit-box-decoration-break: slice; box-decoration-break: slice; animation: bv-light linear both; animation-timeline: --bv-turn; animation-range: contain var(--a) contain var(--b); }
+
+  .bv-walk { view-timeline: --bv-walk block; height: 210vh; height: 210lvh; }
+  .bv-near { position: sticky; top: 72px; }
+  .bv-near img { --from: translate3d(calc(-100% + 100vw - 2 * var(--side)), 0, 0); --to: translate3d(-10%, 0, 0) scale(1.4); animation: bv-look linear both; animation-timeline: --bv-walk; animation-range: contain 4% contain 78%; }
+  @media (min-width: 1069px) { .bv-near img { --from: none; --to: scale(2.2); } }
+
+  .b-bv-light { view-timeline: --bv-night block; height: 340vh; height: 340lvh; }
+  .b-bv-light .bv-hold { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .bv-dark { position: absolute; inset: 0; padding: 0; display: block; }
+  .bv-line { position: absolute; left: var(--side); right: var(--side); top: 76px; --y: 0%; opacity: 0; animation: bv-line linear both; animation-timeline: --bv-night; animation-range: contain var(--a) contain var(--b); }
+  .bv-dawn { position: absolute; inset: 300px 0 0; --night: .13; display: grid; grid-template-rows: 1fr auto; animation: bv-dawn linear both; animation-timeline: --bv-night; animation-range: contain 46% contain 88%; }
+  .bv-line:first-child { animation-name: bv-first; }
+  .bv-dawn picture { min-height: 0; }
+  .b-bv-light .bv-dawn img { width: 100%; height: 100%; object-fit: cover; }
+  .b-bv-light .bv-line:last-child { animation-name: bv-stay; }
+  @media (min-width: 735px) { .bv-dawn { inset-block-start: 236px; } }
+  @media (min-width: 1069px) { .bv-line { right: 54%; top: 50%; --y: -50%; } .bv-dawn { left: 50%; inset-block-start: 44px; } .bv-dawn figcaption { padding-left: 0; } }
+
+  .b-bv-road { view-timeline: --bv-road block; height: 620vh; height: 620lvh; }
+  .b-bv-road .bv-hold { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .bv-land { padding-top: 48px; }
+  .bv-land path { animation: bv-go linear both; animation-timeline: --bv-road; animation-range: contain var(--a) contain var(--b); }
+  .bv-land figure > i::before { animation: bv-dot linear both; animation-timeline: --bv-road; animation-range: contain var(--a) contain calc(var(--a) + 1%); }
+  .bv-land b { opacity: 0; animation: bv-tag linear both; animation-timeline: --bv-road; animation-range: contain var(--a) contain var(--b); }
+  .bv-land i:last-of-type b { animation-name: bv-tag-last; } .bv-land i:first-of-type b { animation-name: bv-tag-first; }
+  .bv-way { position: relative; padding-top: 18px; padding-bottom: 0; }
+  .bv-way h2 { display: none; }
+  .bv-way ol { display: block; margin: 0; }
+  .bv-way li { position: absolute; left: var(--side); right: var(--side); --y: 0%; opacity: 0; animation: bv-line linear both; animation-timeline: --bv-road; animation-range: contain var(--a) contain var(--b); }
+  .bv-way li:first-child { animation-name: bv-first; } .bv-way li:last-child { animation-name: bv-stay; }
+  @media (min-width: 735px) and (max-width: 1068px) { .bv-land { padding-top: 72px; } .bv-land figure { width: min(100%, 56svh); } .bv-way li { text-align: center; } .bv-way li p { margin-inline: auto; } }
+  @media (min-width: 1069px) { .b-bv-road .bv-hold { padding-top: 44px; } .bv-land { padding-top: 0; } .bv-way { min-height: 300px; } .bv-way li { left: 0; right: 0; } }
+
+  .b-bv-maha { view-timeline: --bv-maha block; height: 200vh; height: 200lvh; }
+  .b-bv-maha .bv-hold { position: sticky; top: 0; height: 100svh; display: grid; align-content: center; overflow: hidden; }
+  .bv-vast { padding: 0 0 .55em; animation: bv-vast linear both; animation-timeline: --bv-maha; animation-range: entry 55% contain 46%; }
+  .b-bv-maha .wrap { animation: bv-after linear both; animation-timeline: --bv-maha; animation-range: contain 40% contain 72%; }
+  .bv-tower img { animation: bv-ease linear both; animation-timeline: view(); }
+
+  .bv-steps figure:nth-child(2) { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  .bv-page .bv-frame img { animation: bv-sheet linear both; animation-timeline: view(); }
+  .bv-tome { view-timeline: --bv-tome block; }
+  .bv-block { animation: bv-turn linear both; animation-timeline: --bv-tome; animation-range: entry 0% cover 58%; }
+  .bv-lands li { animation: bv-lit linear both; animation-timeline: view(); animation-range: cover 28% cover 46%; }
+  .bv-rite img { animation: bv-ease linear both; animation-timeline: view(); }
+} }
+@keyframes bv-go { 0% { stroke-dashoffset: 1; stroke-opacity: 1; } 27.5% { stroke-dashoffset: 0; } 66% { stroke-opacity: 1; } 100% { stroke-dashoffset: 0; stroke-opacity: .3; } }
+@keyframes bv-dot { from { transform: scale(0); } to { transform: none; } }
+@keyframes bv-tag { 0% { opacity: 0; } 12%, 60% { opacity: 1; } 76%, 100% { opacity: 0; } }
+@keyframes bv-tag-first { 0%, 60% { opacity: 1; } 76%, 100% { opacity: 0; } }
+@keyframes bv-tag-last { 0% { opacity: 0; } 12%, 100% { opacity: 1; } }
+@keyframes bv-vast { from { opacity: 0; transform: translate3d(0, 24svh, 0) scale(3.2); } 60% { opacity: 1; } to { opacity: 1; transform: scale(var(--grand)); } }
+@keyframes bv-after { from { opacity: 0; transform: translate3d(0, 40px, 0); } to { opacity: 1; transform: none; } }
+@keyframes bv-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -2% 0 0); } }
+@keyframes bv-open { from { clip-path: inset(6% var(--side) 6% var(--side) round 28px); } to { clip-path: inset(0 0 0 0 round 0px); } }
+@keyframes bv-ease { from { transform: scale(1.14); } to { transform: none; } }
+@keyframes bv-light { to { background-position: 0 0; } }
+@keyframes bv-look { from { transform: var(--from); } to { transform: var(--to); } }
+@keyframes bv-line { 0% { opacity: 0; transform: translate3d(0, calc(var(--y) + 40px), 0); } 18%, 78% { opacity: 1; transform: translate3d(0, var(--y), 0); } 100% { opacity: 0; transform: translate3d(0, calc(var(--y) - 30px), 0); } }
+@keyframes bv-stay { 0% { opacity: 0; transform: translate3d(0, calc(var(--y) + 40px), 0); } 18%, 100% { opacity: 1; transform: translate3d(0, var(--y), 0); } }
+@keyframes bv-first { 0%, 72% { opacity: 1; transform: translate3d(0, var(--y), 0); } 100% { opacity: 0; transform: translate3d(0, calc(var(--y) - 30px), 0); } }
+@keyframes bv-dawn { from { opacity: var(--night, 0); } to { opacity: 1; } }
+@keyframes bv-sheet { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -18%, 0); } }
+@keyframes bv-turn { from { transform: rotateY(-58deg); } to { transform: rotateY(-10deg); } }
+@keyframes bv-lit { from { opacity: .16; } to { opacity: 1; } }
