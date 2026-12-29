@@ -633,6 +633,16 @@ function ogFor(url: URL): OG {
       twins: [["en", origin + "/"], ["ru", origin + "/ru"], ["x-default", origin + "/"]],
     };
   }
+  // Рассказ о Шриле Прабхупаде и ИСККОН, вынесенный с главной (слово владельца 29.12.2026).
+  const about = segs.join("/"); if (about === "movement" || about === "ru/movement") {
+    const own = about.startsWith("ru");
+    return {
+      title: own ? "Шрила Прабхупада и ИСККОН. Mahābhāva Dhāma" : "Śrīla Prabhupāda and ISKCON. Mahābhāva Dhāma",
+      description: own ? "Махабхава Дхама — смиренное подношение преданных ИСККОН Шриле Прабхупаде, Ачарье беспрецедентной волны Гауранга Лилы." : "Mahābhāva Dhāma is a humble offering of ISKCON devotees to Śrīla Prabhupāda, the Ācārya of the unprecedented wave of Gaurāṅga-līlā.",
+      image: origin + "/media/sp/arms-l.webp", url: origin + (own ? "/ru/movement" : "/movement"), locale: own ? "ru_RU" : "en_US",
+      twins: [["en", origin + "/movement"], ["ru", origin + "/ru/movement"], ["x-default", origin + "/movement"]],
+    };
+  }
   const sec = segs[0] ? OG_SECTIONS["/" + segs[0]] : undefined;
   return {
     title: sec ? `${sec[0]}. ${OG_BRAND}` : OG_BRAND,
