@@ -1,19 +1,27 @@
 import { webkit, chromium, devices } from "playwright";
-for (const [name, eng] of [["webkit", webkit], ["chromium", chromium]]) {
-  const b = await eng.launch(); let c;
-  for (const u of ["/ru", "/", "/ru/history", "/ru/prabhupada-books"]) for (const pass of ["чистый", "повторный"]) {
-    if (pass === "чистый") c = await b.newContext({ ...devices["iPhone 15"] });
-    const p = await c.newPage(), t0 = Date.now(), log = [], big = []; let nav = 0;
-    p.on("console", (m) => { if (m.type() === "error") log.push("консоль: " + m.text().slice(0, 200)); });
-    p.on("pageerror", (e) => log.push("ошибка: " + String(e).slice(0, 300)));
-    p.on("requestfailed", (r) => log.push("не загрузилось: " + r.url().slice(0, 120) + " " + r.failure()?.errorText));
-    p.on("response", (r) => { if (r.status() >= 400) log.push(r.status() + " " + r.url().slice(0, 140)); if (/\/assets\/.*js/.test(r.url())) big.push(r.url().split("/").pop()); });
-    p.on("framenavigated", (f) => { if (f === p.mainFrame()) nav++; });
-    await p.goto("https://mahabhava.com" + u, { waitUntil: "domcontentloaded" });
-    const seen = await p.waitForFunction(() => document.querySelector("h1") && !document.querySelector("[role=status][aria-label='Загрузка']"), null, { timeout: 25000 }).then(() => Date.now() - t0, () => "НЕ ПОЯВИЛОСЬ");
-    await p.waitForTimeout(8000);
-    console.log(`== ${name} ${u} ${pass}: содержимое через ${seen} мс, переходов ${nav}, файлов кода ${big.length}, текст ${await p.evaluate(() => document.body.innerText.length)}`); [...new Set(log)].slice(0, 8).forEach((x) => console.log("   " + x));
-    await p.close();
-  }
-  await b.close();
+const site = "https://mahabhava.com", b = await webkit.launch(), t0 = Date.now(), sec = () => Math.round((Date.now() - t0) / 1000), stop = Number(process.env.SECS || 420) * 1000;
+const hash = async () => (await (await fetch(site + "/ru", { cache: "no-store" })).text()).match(/index-([\w-]+)\.js/)?.[1];
+const first = await hash(); console.log("сборка до выпуска", first);
+// вкладка, открытая до выпуска
+const old = await (await b.newContext({ ...devices["iPhone 15"] })).newPage(); await old.goto(site + "/ru"); await old.waitForSelector("h1", { timeout: 30000 });
+const names = await old.evaluate(async () => { const s = [...document.querySelectorAll("script[src]")].map((x) => x.src).find((x) => /index-/.test(x)); return [...new Set((await (await fetch(s)).text()).match(/assets\/[\w.-]+\.(?:js|css)/g))]; });
+console.log("файлов прежней сборки", names.length);
+let n = 0, bad = 0, changed = 0; const seen = new Set();
+while (Date.now() - t0 < stop && !(changed && Date.now() - changed > 100000)) {
+  await Promise.all(["/ru", "/", "/ru/prabhupada-books"].map(async (u) => {
+    const c = await b.newContext({ ...devices["iPhone 15"], serviceWorkers: "block" }), p = await c.newPage(); let miss = [];
+    p.on("response", (r) => { if (/\/assets\//.test(r.url()) && (r.status() >= 400 || /html/.test(r.headers()["content-type"] || ""))) miss.push(r.status() + " " + r.url().split("/").pop()); });
+    const ok = await p.goto(site + u).then(() => p.waitForSelector("h1", { timeout: 15000 })).then(() => 1, () => 0); n++;
+    const h = await p.evaluate(() => [...document.querySelectorAll("script[src]")].map((x) => x.src.split("/").pop()).join()).catch(() => "?");
+    if (!seen.has(h)) { seen.add(h); console.log(sec() + " с: " + u + " → " + h); }
+    if (!ok || miss.length) { bad += ok ? 0 : 1; console.log(`${sec()} с: ${u} ${ok ? "открылась" : "НЕ ОТКРЫЛАСЬ"}, не пришло: ${miss.join(" ")}`); }
+    await c.close();
+  }));
+  const h = await hash(); if (h !== first && !changed) { changed = Date.now(); console.log(sec() + " с: новая сборка " + h); }
 }
+console.log(`заходов ${n}, пустых ${bad}, смена ${changed ? "видна" : "не видна"}`);
+const lost = await old.evaluate(async (ns) => { const r = []; for (const x of ns) { const a = await fetch("/" + x + "?t=1", { cache: "no-store" }); if (!a.ok || /html/.test(a.headers.get("content-type"))) r.push(x + " " + a.status); } return r; }, names).catch((e) => ["вкладка обновилась сама: " + String(e).slice(0, 80)]);
+console.log("старая вкладка: не нашлось файлов", lost.length, lost.slice(0, 5));
+await old.evaluate(() => { history.pushState({}, "", "/japa"); dispatchEvent(new PopStateEvent("popstate", { state: {} })); }); await old.waitForTimeout(5000);
+console.log("старая вкладка, переход на другой экран:", old.url(), "текста", await old.evaluate(() => document.body.innerText.length), (await old.evaluate(() => document.body.innerText)).slice(0, 120).replace(/\n/g, " · "));
+await b.close();
