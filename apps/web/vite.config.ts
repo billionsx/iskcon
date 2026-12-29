@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
 import { build as buildPersonas } from "./src/dhama/persons/build";
+import { build as buildBook } from "./src/dhama/book/build";
 
 /**
  * Preload основного шрифта (Gentium Regular woff2) в <head>.
@@ -48,8 +49,14 @@ function personas(): Plugin {
   return { name: "personas", apply: "build", buildStart() { buildPersonas(root, null, repo); }, closeBundle() { buildPersonas(root, resolve(process.cwd(), "dist"), repo); } };
 }
 
+/** Книга dāsa «GAURANGA!» (src/dhama/book): страница книги и чтение, на двух языках. */
+function book(): Plugin {
+  const root = resolve(process.cwd(), "src/dhama/book"), files = resolve(process.cwd(), "public/gauranga-book");
+  return { name: "gauranga-book", apply: "build", buildStart() { buildBook(root, null, files); }, closeBundle() { buildBook(root, resolve(process.cwd(), "dist"), files); } };
+}
+
 export default defineConfig({
-  plugins: [react(), preloadRegularFont(), personas()],
+  plugins: [react(), preloadRegularFont(), personas(), book()],
   build: {
     outDir: "dist",
     emptyOutDir: true,

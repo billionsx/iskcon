@@ -1,0 +1,79 @@
+name: Книга GAURANGA — проверка
+
+# Ветки книги (src/dhama/book): гейты, сборка сайта, ответы воркера, снимки и проверка чтения в Safari на трёх экранах. Ничего не публикует.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['book/**']
+
+permissions: { contents: write }
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install
+      - name: Гейты сайта
+        run: python3 tools/voice-lint.py && python3 tools/css-vars-lint.py && python3 tools/surface-lint.py && python3 tools/dhama/standard-lint.py && node tools/dhama/two_langs.cjs
+      - name: Типы
+        working-directory: apps/web
+        run: bunx tsc --noEmit -p . 2>&1 | grep -E "src/dhama/book|worker.ts" && exit 1 || echo "ошибок нет"
+      - name: Сборка сайта
+        working-directory: apps/web
+        run: bun run build && ls -la dist/book-pages dist/gauranga-book
+      - name: Воркер отвечает как задумано
+        working-directory: apps/web
+        run: |
+          mkdir -p dist/books; (bunx wrangler dev --local --local-protocol https --port 8787 > /tmp/dev.log 2>&1 &)
+          for i in $(seq 1 40); do curl -sk -o /dev/null https://localhost:8787/robots.txt && break; sleep 1; done
+          see() { curl -sk -D /tmp/h -o /tmp/b -w "%{http_code} %{redirect_url} %{content_type} %{size_download}" "https://localhost:8787$1"; echo "  $1  $(grep -o '<title>[^<]*' /tmp/b | head -1) $(grep -ao '<html lang="[a-z]*' /tmp/b | head -1) $(grep -i '^content-disposition' /tmp/h)"; }
+          for u in /gauranga-book /ru/gauranga-book /gauranga-book/read /ru/gauranga-book/read /en/gauranga-book /ru/gauranga-book/ /gauranga-book/GAURANGA.epub /gauranga-book/GAURANGA.pdf /gauranga-book/cover-480.webp / /ru /praudha-maya; do see "$u"; done | tee /tmp/seen
+          [ "$(grep -c '^200' /tmp/seen)" -ge 10 ] || { tail -40 /tmp/dev.log; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: |
+            apps/web/dist/book-pages
+            apps/web/dist/gauranga-book
+            apps/web/dist/assets/book-*
+            apps/web/dist/assets/reader-*
+            apps/web/dist/*.svg
+            apps/web/dist/*.png
+          retention-days: 3
+  safari:
+    needs: build
+    runs-on: macos-15
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        dev: [iphone, se, ipad, ipadl, mac]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - run: mkdir g && cp tools/dhama/book-gauge.mjs g/ && cd g && npm init -y > /dev/null && npm i playwright@1 > /dev/null && npx playwright install webkit
+      - run: cd g && node book-gauge.mjs ../dist ${{ matrix.dev }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots-${{ matrix.dev }}
+          path: g/out
+          retention-days: 3
+  # снимки складываются в ветку, как у dhama-gauge
+  collect:
+    needs: safari
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, pattern: "shots-*", merge-multiple: true }
+      - env: { TOKEN: "${{ github.token }}" }
+        run: cd out && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Снимки книги [skip pdf]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" HEAD:refs/heads/book-shots

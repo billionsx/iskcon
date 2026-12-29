@@ -35,6 +35,7 @@ import { EmailMessage } from "cloudflare:email";
 import { createMimeMessage } from "mimetext/browser";
 import { personaAt } from "./src/dhama/persons/address";
 import { HEADS } from "./src/dhama/persons/heads";
+import { bookAt, BOOK_FILE, BOOK_NAME } from "./src/dhama/book/address";
 
 interface Env {
   ASSETS: { fetch: (req: Request) => Promise<Response> };
@@ -3899,6 +3900,22 @@ export default {
           "Cache-Control": "no-store",
         } }
       );
+    }
+
+    /* КНИГА dāsa «GAURANGA!» (src/dhama/book, 29.12.2026): страница книги, чтение и два файла для скачивания. */
+    const gb = bookAt(url.pathname);
+    if (gb?.move) return Response.redirect(url.origin + gb.move + url.search, 301);
+    const gbFile = BOOK_FILE.exec(url.pathname);
+    if (gb?.page || gbFile) {
+      const got = await env.ASSETS.fetch(gb?.page ? new Request(url.origin + gb.page, { headers: request.headers }) : request);
+      if (got.ok || got.status === 304) {
+        const out = new Response(got.body, got);
+        if (gb) out.headers.set("Content-Language", gb.lang!);
+        if (gbFile) { out.headers.set("Content-Type", gbFile[1] === "epub" ? "application/epub+zip" : "application/pdf"); out.headers.set("Content-Disposition", `attachment; filename="GAURANGA.${gbFile[1]}"; filename*=UTF-8''${encodeURIComponent(`${BOOK_NAME}.${gbFile[1]}`)}`); }
+        for (const k of ["Cache-Control", "CDN-Cache-Control", "Cloudflare-CDN-Cache-Control"]) out.headers.set(k, gb ? "no-store" : "no-cache");
+        out.headers.set("X-Robots-Tag", NOINDEX); out.headers.set("Strict-Transport-Security", "max-age=31536000"); out.headers.set("X-Content-Type-Options", "nosniff"); out.headers.set("X-Frame-Options", "SAMEORIGIN"); out.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+        return out;
+      }
     }
 
     /* СТРАНИЦЫ ЛИЧНОСТЕЙ (src/dhama/persons, 28.12.2026): готовая страница на языке адреса, один адрес на страницу.
