@@ -1,0 +1,25 @@
+name: site-diag
+on: { push: { branches: [library/diag] } }
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    container: { image: "mcr.microsoft.com/playwright:v1.57.0-noble", options: "--ipc=host" }
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for u in / /ru; do curl -s -D - -o /tmp/p.html -w "$u %{http_code} %{size_download} %{time_total}\n" https://mahabhava.com$u | grep -iE "^/|http/|cache|cf-"; grep -oE '(src|href)="/assets/[^"]+"' /tmp/p.html; done
+          curl -s -o /tmp/x -w "нет такого файла: %{http_code} %{content_type}\n" https://mahabhava.com/assets/index-AAAAAAAA.js; head -c 200 /tmp/x; echo
+          mkdir g && cp diag.mjs g/ && cd g && npm init -y >/dev/null && npm i playwright@1.57.0 >/dev/null && node diag.mjs
+  build:
+    strategy: { fail-fast: false, matrix: { ref: [fc69bb7, 17d20a9] } }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 50 }
+      - uses: oven-sh/setup-bun@v2
+      - run: |
+          git checkout -q ${{ matrix.ref }} && cd apps/web && bun install >/dev/null 2>&1; bunx vite build > /tmp/b.log 2>&1; tail -3 /tmp/b.log
+          grep -oE '(src|href)="/assets/[^"]+"' dist/index.html
+          for f in $(grep -oE '/assets/[^"]+' dist/index.html); do echo "$f $(stat -c %s dist$f) $(gzip -c dist$f | wc -c)"; done
