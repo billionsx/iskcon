@@ -63,9 +63,9 @@ type Names = readonly (readonly [id: string, label: string])[];
 /** Меню страницы: part — номер открытой части (0 — главная), parts — места страницы о Шриле Прабхупаде и ИСККОН. */
 export function Course({ root, page, onBack, onLang, part: open1 = 0, parts: own }: { root: RefObject<HTMLDivElement>; page: string; onBack?: () => void; onLang: () => void; part?: number; parts?: Names }) {
   const NAMES: Names = own ?? PARTS, here1 = pageNow(), keep = KEEP + (here1 ? "-" + here1 : ""), names = useRef<Names>(NAMES); names.current = NAMES;
-  const [skip, setSkip] = useState<HTMLElement | null>(null), [back, setBack] = useState<{ title: string; go: () => void } | null>(null), [count, setCount] = useState(0);
+  const [skip, setSkip] = useState<HTMLElement | null>(null), [back, setBack] = useState<{ title: string; go: () => void } | null>(null);
   const menu = useRef<HTMLDivElement>(null), ctl = useRef<MenuControl | null>(null), acts = useRef<{ onBack?: () => void; onLang: () => void }>({ onBack, onLang }); acts.current = { onBack, onLang };
-  const veil = useRef<HTMLDivElement>(null), knots = useRef<HTMLDivElement>(null), flying = useRef<number>(0), leaving = useRef<HTMLButtonElement>(null), seek = useRef<(hash: string) => HTMLElement | null>(() => null);
+  const veil = useRef<HTMLDivElement>(null), flying = useRef<number>(0), leaving = useRef<HTMLButtonElement>(null), seek = useRef<(hash: string) => HTMLElement | null>(() => null);
   const en = english(), exit = !!onBack, own1 = own ? own.map((x) => x.join("\u0001")).join("\u0002") : "";
   const html = useMemo(() => {
     const l = en ? 0 : 1, m = { l, here: here1, other: (en ? "/ru" : "") + (here1 ? "/" + here1 : "") || "/", back: exit } as const;
@@ -102,7 +102,7 @@ export function Course({ root, page, onBack, onLang, part: open1 = 0, parts: own
   // карта, место читателя, адрес, память
   useEffect(() => {
     const el = root.current; const main = el?.querySelector(".mds-main"); if (!el || !main || page === "wait") return;
-    const m = chart(el); if (!m.parts.length) return; setCount(open1 ? m.parts[0].inner.length : m.parts.length); const kids = [...main.children] as HTMLElement[]; const room = (x: HTMLElement) => kids.findIndex((k) => k === x || k.contains(x)); const starts = m.parts.map((x) => room(x.el));
+    const m = chart(el); if (!m.parts.length) return; const kids = [...main.children] as HTMLElement[]; const room = (x: HTMLElement) => kids.findIndex((k) => k === x || k.contains(x)); const starts = m.parts.map((x) => room(x.el));
     const partOf = (i: number) => starts.reduce((k, s, j) => (s <= i ? j : k), -1); let here = -1, part = -1, idle = 0;
     const find = (hash: string): Stop | null => { if (open1) return m.parts[0]?.inner[Number(hash.slice(1)) - 1] ?? null; const j = names.current.findIndex((x) => `#${x[0]}` === hash); return j < 0 ? m.tail.find((x) => x.el.dataset.at && `#${x.el.dataset.at}` === hash) ?? null : m.parts.find((x) => x.n === j + 1) ?? null; };
     seek.current = (hash) => find(hash)?.el ?? null; const mark = (k: number) => ctl.current?.place(k); let pinned = false;
@@ -111,9 +111,6 @@ export function Course({ root, page, onBack, onLang, part: open1 = 0, parts: own
       here = kids.indexOf(e.target as HTMLElement); part = partOf(here); pinned = kids[here].matches(".mds-pin") || !!kids[here].querySelector(".mds-pin"); const tall = e.boundingClientRect.height > el.clientHeight * 3.4; setSkip(tall ? kids[here + 1] ?? null : null);
       const p = m.parts[part]; mark(open1 ? (p ? p.inner.filter((x) => room(x.el) <= here).length - 1 : -1) : part);
     }, { root: el, rootMargin: "-42% 0px -57.8% 0px" }); kids.forEach((k) => line.observe(k));
-    /* узлы на красной нити — начала частей */
-    let later = 0; const tie = () => { const span = el.scrollHeight - el.clientHeight, dots = knots.current?.children; if (dots) (open1 ? m.parts[0].inner : m.parts).forEach((x, j) => { const d = dots[j] as HTMLElement | undefined; if (d) d.style.left = `${((100 * (x.el.getBoundingClientRect().top + el.scrollTop)) / Math.max(1, span)).toFixed(2)}%`; }); };
-    const grow = new ResizeObserver(() => { clearTimeout(later); later = window.setTimeout(tie, 500); }); grow.observe(main);
     /* строка страницы парит всегда; над сценой во весь экран она уходит, пока читают вниз, чтобы ничего в ней не закрыть. Место и адрес пишутся, когда страница встала */
     let last = el.scrollTop, run = 0, away = false;
     const note = () => {
@@ -130,12 +127,11 @@ export function Course({ root, page, onBack, onLang, part: open1 = 0, parts: own
     if (was && was.v === kids.length && kids[was.i] && el.scrollTop < 10) fly(kids[was.i], was.f || 0.0001, true); else if (p && el.scrollTop < 10) fly(p.el, 0, true); else if (el.scrollTop < 10) {
       try { const s = JSON.parse(localStorage.getItem(keep) ?? "null") as { v: number; i: number; f: number; n: number } | null; const q = s && m.parts.find((x) => x.n === s.n); if (s && q) setBack({ title: t(names.current[q.n - 1]?.[1] ?? q.title), go: () => { setBack(null); const k = kids[s.i]; if (s.v === kids.length && k && s.f < 1) fly(k, s.f || 0.0001); else fly(q.el); } }); } catch { /* нечего продолжать */ }
     }
-    return () => { line.disconnect(); grow.disconnect(); clearTimeout(later); clearTimeout(idle); el.removeEventListener("scroll", on); window.removeEventListener("hashchange", hop); };
+    return () => { line.disconnect(); clearTimeout(idle); el.removeEventListener("scroll", on); window.removeEventListener("hashchange", hop); };
   }, [root, page, fly, keep, open1]);
 
   return (
     <>
-      <div ref={knots} className="mds-knots" aria-hidden>{Array.from({ length: count }, (_, k) => <i key={k} />)}</div>
       <div ref={menu} />
       {back && <button type="button" ref={leaving} className="mds-resume" onClick={back.go}>{t("Продолжить")}: <b>{back.title}</b></button>}
       <button type="button" className={"mds-skip" + (skip ? " on" : "")} tabIndex={skip ? 0 : -1} aria-hidden={!skip} aria-label={t("К следующей сцене")} onClick={() => { if (skip) fly(skip); }}><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" /></svg></button>

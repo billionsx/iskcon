@@ -20,8 +20,8 @@ if (mode === "report") {
 
 const { webkit, chromium } = await import("playwright"); const sharp = (await import("sharp")).default;
 const [url, w, h, lang, P1 = "", P2 = ""] = A, W = +w, H = +h, phone = W < 735, GAP = +(process.env.GAP || (phone ? 112 : W < 1069 ? 120 : 144)), SETTLE = +(process.env.SETTLE || 550), DPR = +(process.env.DPR || 2), T0 = Date.now();
-fs.mkdirSync("out", { recursive: true }); const b = await (process.env.ENGINE === "chromium" ? chromium : webkit).launch();
-const c = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: DPR, isMobile: W < 1200, hasTouch: W < 1200, reducedMotion: P1.startsWith("calm:") ? "reduce" : "no-preference" }); let p, down = false;
+fs.mkdirSync("out", { recursive: true }); const b = await (process.env.ENGINE === "chromium" ? chromium : webkit).launch({ headless: !P1.startsWith("real:") });
+const c = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: DPR, isMobile: W < 1200 && !P1.startsWith("real:"), hasTouch: W < 1200 && !P1.startsWith("real:"), reducedMotion: P1.startsWith("calm:") ? "reduce" : "no-preference" }); let p, down = false;
 
 // ── что мерка умеет внутри страницы
 const LIB = () => {
@@ -109,6 +109,26 @@ if (mode === "pack") {
   fs.mkdirSync("out/shots", { recursive: true });
   for (const [w, h] of [[402, 714], [1440, 900]]) { const q = await (await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: w < 735, hasTouch: w < 735 })).newPage(); q.on("console", (m) => { if (m.type() === "error") console.log("консоль", w, m.text().slice(0, 90), m.location().url); }); q.on("pageerror", (e) => console.log("ОШИБКА", w, e.message.slice(0, 200))); await q.goto("http://localhost:8099/"); await q.waitForTimeout(9000); const f = q.frames()[1]; const tall = await f.evaluate(() => document.querySelector(".mds")?.scrollHeight ?? 0); console.log("страница в рамке", w, tall); for (let k = 0; k < 12 && tall; k++) { await f.evaluate((v) => { document.querySelector(".mds").scrollTop = v; }, (tall * k) / 12); await q.waitForTimeout(1500); await q.screenshot({ path: `out/shots/pack-${w}-${String(k).padStart(2, "0")}.jpg`, type: "jpeg", quality: 80 }); } }
   await b.close(); process.exit(0);
+}
+// step: каждая сцена с шагами, вперёд и назад: остановка перед границей шага, сразу за ней и чуть дальше. На экране должен стоять ровно один шаг, целиком.
+// real:<класс>: то же с видимым окном и настоящим снимком экрана: снимок страницы рисуется заново и не покажет того, что браузер забыл стереть
+if (mode === "shots" && /^(step|real)(:|$)/.test(P1)) {
+  const real = P1.startsWith("real"), cls = P1.split(":")[1] || "", { execSync } = await import("node:child_process"); fs.mkdirSync("out/shots", { recursive: true });
+  const pins = await p.evaluate((cls) => { const el = document.querySelector(".mds"), t = el.scrollTop; return [...el.querySelectorAll(".mds-pin[data-steps]")].map((n, i) => { const r = n.getBoundingClientRect(), m = /is-[a-z]+|mds-(?!pin|vision)[a-z]+/.exec(n.className.replace("mds-pin", "")); return { i, name: m ? m[0] : "?", n: +n.dataset.steps, a: r.top + t, hold: r.height - el.clientHeight, tail: /mds-(story|turn|deeds)|is-plain/.test(n.className) ? 0.15 : 0.8 }; }).filter((x) => x.n > 1 && x.hold > 40 && (!cls || x.name === cls)); }, cls);
+  const look = (i) => p.evaluate((i) => { const el = document.querySelector(".mds"), pin = el.querySelectorAll(".mds-pin[data-steps]")[i], H = el.clientHeight, W = el.clientWidth, st = [...pin.querySelectorAll(".mds-step, .beat")].map((n) => { const cs = getComputedStyle(n), o = +cs.opacity, r = n.getBoundingClientRect(); return { k: n.dataset.step ?? "", par: n.parentElement.className, o: cs.visibility === "hidden" ? 0 : o, on: n.classList.contains("on"), r: [r.left, r.top, r.right, r.bottom].map(Math.round) }; }).filter((x) => x.o > 0.02);
+    const rows = {}; for (const x of st) (rows[x.par] ??= []).push(x); return { many: Object.values(rows).some((v) => v.length > 1), dim: st.some((x) => x.o < 0.98), cut: st.filter((x) => x.r[3] > H + 1 || x.r[1] < -1 || x.r[2] > W + 1 || x.r[0] < -1).map((x) => x.k + ":" + x.r), ks: st.map((x) => x.k + "=" + x.o.toFixed(2)).join(" ") }; }, i);
+  const to = async (y) => { for (let left = 60; left > 0; left--) { const now = await p.evaluate(() => document.querySelector(".mds").scrollTop), d = y - now; if (Math.abs(d) < 3) break; await p.mouse.wheel(0, Math.sign(d) * Math.min(Math.abs(d), 90)); await p.waitForTimeout(24); } };
+  const wheel = real || W >= 1200, set = (y) => (wheel ? to(y) : p.evaluate(async (y) => { const el = document.querySelector(".mds"), a = el.scrollTop; for (let k = 1; k <= 12; k++) { el.scrollTop = a + ((y - a) * k) / 12; await new Promise((ok) => requestAnimationFrame(ok)); } }, y));
+  if (real) try { execSync("defaults write com.apple.dock autohide -bool true; killall Dock"); } catch { /* не раннер */ }
+  let bad = 0, seen = 0; if (wheel) await p.mouse.move(W / 2, H / 2);
+  for (const off of real ? [true, false] : [false]) {
+    await p.evaluate((off) => { document.getElementById("g-own")?.remove(); if (off) { const s = document.createElement("style"); s.id = "g-own"; s.textContent = ".own { will-change: auto !important; }"; document.head.append(s); } }, off);
+    for (const x of pins) { await p.evaluate((y) => { document.querySelector(".mds").scrollTop = y; }, x.a + 4); await p.waitForTimeout(1200); const edge = (k) => x.a + (x.hold * k) / (x.n + x.tail), path = [];
+      for (let k = 1; k < x.n; k++) for (const d of [-0.03, 0.04, 0.1, 0.45]) path.push([edge(k + d), `${k}${d > 0 ? "+" : ""}${d}`]); const back = path.slice().reverse().filter((_, j) => j % 2 === 0).map(([y, s]) => [y, s + "-назад"]);
+      for (const [y, s] of [...path, ...back]) { await set(y); await p.waitForTimeout(real ? 900 : 780); const q = await look(x.i); seen++; if (q.many || q.dim || q.cut.length || (!q.ks && !/tide|hill|union|vines/.test(x.name))) { if (x.name === "mds-turn" && W >= 1069 && !q.dim && !q.cut.length) continue; /* на Маке три портрета стоят рядом */ bad++; fs.appendFileSync(`out/shots/step-${lang}-${W}x${H}.txt`, `НЕТ ${x.name} ${s}: ${q.many ? "два шага " : ""}${q.dim ? "полупрозрачно " : ""}${q.cut.length ? "режется " + q.cut.join(";") : ""} | ${q.ks}\n`); if (bad < 24 && !real) await p.screenshot({ path: `out/shots/${lang}-${W}-${x.name}-${s}.jpg`, type: "jpeg", quality: 70 }); }
+        if (real) { const f = `out/shots/${off ? "было" : "стало"}-${x.name}-${String(seen).padStart(3, "0")}-${s}`; try { execSync(`screencapture -x -t jpg "${f}.jpg"`); } catch (e) { console.log("снимок экрана не дан", String(e).slice(0, 120)); } } } }
+  }
+  fs.appendFileSync(`out/shots/step-${lang}-${W}x${H}.txt`, `ИТОГ сцен ${pins.length} (${pins.map((x) => x.name + " " + x.n).join(", ")}), остановок ${seen}, замечаний ${bad}\n`); console.log("ИТОГ", seen, bad, Math.round((Date.now() - T0) / 1000), "с"); await b.close(); process.exit(0);
 }
 if (mode === "shots" && P1.startsWith("film:")) {
   const [cls, few] = P1.slice(5).split(":"), FPS = few ? +few : 24, IN = 3.8, HOLD = +(process.env.HOLD || 9), OUTRO = 2.2; fs.mkdirSync("out/film", { recursive: true });
