@@ -182,9 +182,8 @@
 .mds-gold { background: linear-gradient(100deg, var(--mds-gold-a) 0%, var(--mds-gold-b) 55%, var(--mds-gold-a) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* появление: снизу, из лёгкого расфокуса */
-.mds-reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s var(--mds-ease), transform 0.8s var(--mds-ease); transition-delay: var(--d, 0ms); }
-.mds-reveal.in { opacity: 1; transform: none; }
-.mds-reveal:has(img) { will-change: opacity, transform; }   /* слой снимка живёт, пока блок рядом: иначе в начале и в конце появления браузер рисовал фотографии заново, и прокрутка вставала */
+/* .mds-reveal: блок стоит на месте сразу. Раньше он проступал за полсекунды, начиная за треть экрана до края: глаз этого почти не заставал, а браузер в начале и в конце каждого появления
+   пересобирал слои всей страницы, и прокрутка на Маке вставала на 0,1–0,2 с. Класс .in по-прежнему запускает своё движение у плиток (.mds-num). */
 .mds-main img.mds-hold { visibility: hidden; }
 
 /* текст, который проявляется слово за словом вслед за прокруткой */
@@ -277,7 +276,6 @@
 @keyframes mds-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .mds-reveal { opacity: 1; transform: none; filter: none; transition: none; }
   .mds-words span { color: inherit; } .mds-path li { opacity: 1; }
   .mds-hero-img { transform: none; animation: none; } .mds-hero h1, .mds-hero-slogan, .mds-hero-lead, .mds-hero .mds-eyebrow { animation: none; } .mds-cue { animation: none; }
 }
