@@ -59,7 +59,7 @@ const TIP = [0, 0, 0.03, 0.24, 0.56, 1.05, 1.8, 2.75, 3.45, 3.95, 4.12, 4.28, 4.
 /** Телефон и iPad: земля стоит на месте, и лиана видна вся, от семени до верхушки. Высота верхушки над землёй в долях экрана. */
 const GROW = [0, 0, 0.035, 0.12, 0.22, 0.31, 0.38, 0.43, 0.465, 0.48, 0.486, 0.492, 0.498, 0.503, 0.508, 0.512, 0.514, 0.516];
 const lift = (q: number) => { const i = Math.min(GROW.length - 2, Math.floor(q)); return GROW[i] + (GROW[i + 1] - GROW[i]) * smooth(q - i); };
-const EARTH = 0.585;   // высота земли на телефоне и iPad, в долях экрана; ниже — слова
+const earth = (w: number, h: number) => (w >= 735 && w < 1069 && h > w ? 0.65 : 0.585);   // высота земли на телефоне и iPad, в долях экрана; ниже — слова
 const reach = (q: number) => { const i = Math.min(TIP.length - 2, Math.floor(q)); return TIP[i] + (TIP[i + 1] - TIP[i]) * clamp(q - i); };
 interface Leaf { y: number; side: number; size: number; tilt: number; tone: number; twin: number }
 let foliage: Leaf[] | null = null;
@@ -78,7 +78,7 @@ const spark = (g: CanvasRenderingContext2D, x: number, y: number, r: number, a: 
 
 export const drawPath: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h);
-  const still = t === 0 && p === 1; const q = still ? 9.4 : p * SPAN; const wide = w >= 1069;
+  const still = t === 0 && p === 1; const q = still ? 9.4 : p * SPAN; const wide = w >= 1069, EARTH = earth(w, h);
   const flood = still ? 0 : smooth((q - LIGHT + 0.42) / 0.55);
   const u = wide ? Math.min(h, w * 1.9) : Math.min(h * 0.72, w * 1.3) * (1.7 - 0.7 * smooth((q - 2) / 3.4)); const ox = wide ? w * 0.27 : w / 2;   // у телефона камера отъезжает от семени, пока лиана растёт
   const land = EARTH - 0.2 * (1 - smooth((q - 1.1) / 1.7)); const tip = wide ? reach(q) : (lift(q) * h) / u; const top = wide ? h * 0.3 + h * 0.2 * (1 - smooth((q - 2) / 2.2)) : h * land - tip * u;
@@ -102,6 +102,9 @@ export const drawPath: Draw = (g, w, h, p, t) => {
       const k = 0.5 + 0.5 * Math.sin(c * 0.8 - r * 1.3 + t * 1.9); g.globalAlpha = (0.24 + 0.6 * k) * Math.sin(((r + 0.7) / 9.4) * Math.PI) * smooth((y - h * sky) / (h * 0.05)); g.fillStyle = "rgb(132,176,255)"; const s = 1.2 + 1.3 * k; g.fillRect(x, y, s, s);
     }
   }
+
+  /* на Маке слова стоят справа: вселенная гаснет, не доходя до них */
+  if (wide && space > 0.01) { g.globalCompositeOperation = "destination-out"; g.globalAlpha = 1; const f = g.createLinearGradient(w * 0.38, 0, w * 0.485, 0); f.addColorStop(0, "rgba(0,0,0,0)"); f.addColorStop(1, "rgba(0,0,0,1)"); g.fillStyle = f; g.fillRect(w * 0.38, 0, w * 0.62, h); g.globalCompositeOperation = "source-over"; }
 
   /* сорняки: поднимаются рядом с ростком, а на ступени очищения вянут и ложатся */
   const weed = smooth((q - 1.9) / 0.7) * (1 - smooth((q - 3.55) / 0.5)); const fall = smooth((q - 3.35) / 0.65);
@@ -217,7 +220,7 @@ export const drawPath: Draw = (g, w, h, p, t) => {
 const where = (at: string) => { const [, c, v] = /(\d+)\.(\d+)/.exec(at) ?? ["", "", ""]; return english() ? `Madhya-līlā ${c}.${v}` : `Мадхья-лила\u00a0· глава\u00a0${c}\u00a0· стих\u00a0${v}`; };
 
 /** Сцена пути. source и lit — те же, что у остальных цитат страницы. */
-/** only — ступени короткого рассказа на главной; лиана при этом растёт весь свой путь. Все шестнадцать стоят на странице части. */
+/** only — ступени на главной: все девять от шраддхи до премы и махабхава. Ни одну из девяти убирать нельзя (слово владельца 29.12.2026). Все шестнадцать стоят на странице части. */
 export function BhaktiPath({ source, lit, only }: { only?: number[]; source: (sign: string) => ReactNode; lit: (text: string, key?: string) => ReactNode }) {
   const all = tr(STAGES), at = useMemo(() => only ?? STAGES.map((_, k) => k), [only]), stages = at.map((k) => all[k]), n = at.length, [open, setOpen] = useState(-1);
   const draw = useMemo<Draw>(() => (n === N ? drawPath : (g, w, h, p, t) => { if (t === 0 && p === 1) { drawPath(g, w, h, p, t); return; } const x = p * (n + 0.8), k = Math.min(n - 1, Math.floor(x)), f = x - k, gap = k === n - 1 ? 1 : at[k + 1] - at[k], q = at[k] + (gap > 1 ? (f < 0.5 ? f * 2 * (gap - 1) : gap - 1 + (f - 0.5) * 2) : f); drawPath(g, w, h, q / SPAN, t); }), [at, n]);
@@ -233,7 +236,7 @@ export function BhaktiPath({ source, lit, only }: { only?: number[]; source: (si
   </>;
   const cut = (x: Stage) => { if (x.brief) return x.brief; const k = x.key; if (!k) return ""; const [a, b] = english() ? ["“", "”"] : ["«", "»"]; const at = x.text.indexOf(k), end = x.text.slice(at + k.length); return a + (at <= 1 ? "" : "…") + k + (/^[.”»]/.test(end) ? "" : "…") + b; };
   return (
-    <Pin len={1.4 + n * (only ? 0.62 : 0.56)} steps={n} className="mds-way" label={t("Путь")} chapter={t("Путь")}>
+    <Pin len={1.4 + n * (only ? 0.85 : 0.75)} steps={n} className="mds-way" label={t("Путь")} chapter={t("Путь")}>
       <Canvas draw={draw} className="mds-canvas-full" />
       <div className="mds-steps mds-way-vine">{stages.map((x, k) => <p key={k} {...step(k)}>{at[k] < LIGHT && vine(x)}</p>)}</div>
       <ol className="mds-steps mds-way-say">{stages.map((x, k) => {
