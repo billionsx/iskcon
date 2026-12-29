@@ -23,13 +23,15 @@ for i in range(0,len(L),20):
 (o/"files.json").write_text(json.dumps(info,ensure_ascii=False,indent=1))
 D=str.maketrans("0123456789","০১২৩৪৫৬৭৮৯")
 for f in F:
-    n=(info.get("File:"+f) or {}).get("n") or 0; txt={}
-    for i in range(1,n+1,40):
-        r=api(B,action="query",prop="revisions|proofread",rvprop="content",rvslots="main",titles="|".join(f"পাতা:{f}/{str(k).translate(D)}" for k in range(i,min(i+40,n+1))))
+    txt={}; more={}
+    while LEFT()>0:
+        r=api(B,action="query",generator="allpages",gapnamespace="104",gapprefix=f+"/",gaplimit="50",prop="revisions|proofread",rvprop="content",rvslots="main",**more)
         for p in r.get("query",{}).get("pages",[]):
-            if p.get("missing"): continue
+            if p.get("missing") or not p.get("revisions"): continue
             txt[p["title"].rsplit("/",1)[1]]={"q":(p.get("proofread") or {}).get("quality"),"t":p["revisions"][0]["slots"]["main"]["content"]}
-        if not txt and i>80: break
+        more=r.get("continue") or {}
+        if not more: break
     if txt: (o/(f.rsplit(".",1)[0][:60]+".json")).write_text(json.dumps(txt,ensure_ascii=False))
-    log.append([f,n,len(txt),round(LEFT())]); print(log[-1],flush=True)
+    log.append([f,len(txt),round(LEFT())]); print(log[-1],flush=True)
+r=api(B,action="query",meta="siteinfo",siprop="namespaces"); (o/"ns.json").write_text(json.dumps(r,ensure_ascii=False))
 (o/"log.json").write_text(json.dumps(log,ensure_ascii=False,indent=0))
