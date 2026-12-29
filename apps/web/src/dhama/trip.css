@@ -1,0 +1,33 @@
+/* Путешествия Шрилы Прабхупады: планета и слова рядом, слова на планету не ложатся. Размеры букв — из standard.css. */
+.mds-trip .mds-canvas-full { height: 100%; }
+.mds-trip-say { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 var(--mds-gutter) calc(env(safe-area-inset-bottom, 0px) + 22px); display: grid; justify-items: center; gap: 14px; text-align: center; color: var(--mds-ink); }
+.mds-trip-words { display: grid; justify-items: center; align-items: end; width: 100%; }
+.mds-trip-now, .mds-trip-end { grid-area: 1 / 1; transition: opacity 0.45s var(--mds-ease); }
+.mds-trip-end { display: grid; justify-items: center; opacity: 0; visibility: hidden; transition: opacity 0.45s var(--mds-ease), visibility 0s 0.45s; }
+.mds-trip-say.gone .mds-trip-now { opacity: 0; }
+.mds-trip-say.fin .mds-trip-end { opacity: 1; visibility: visible; transition: opacity 0.45s var(--mds-ease); }
+.mds .mds-trip-now h2 { margin: 0; font-family: var(--font-text); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); font-weight: 400; color: var(--mds-ink-2); }
+.mds-trip-now > b { display: block; margin-top: 6px; font-family: var(--font-display); font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); font-weight: 600; font-variant-numeric: tabular-nums; }
+.mds .mds-trip-now > p { margin: 2px 0 0; font-family: var(--font-display); font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); font-weight: 600; color: var(--mds-ink); white-space: nowrap; }
+.mds-trip-now > small { display: flex; justify-content: center; align-items: center; gap: 14px; min-height: 25px; margin-top: 6px; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--mds-ink-2); }
+.mds-trip-now i { display: inline-flex; align-items: center; gap: 6px; font-style: normal; } .mds-trip-now i:not(:has(svg.on)) { display: none; } .mds-trip-now svg { display: none; } .mds-trip-now svg.on { display: block; }
+.mds .mds-trip-end h3 { margin: 0 0 8px; font-family: var(--font-display); font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); font-weight: 600; }
+.mds .mds-trip-end blockquote { margin: 0 auto 14px; max-width: 24em; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: balance; }
+.mds .mds-trip-end .mds-src { padding: 0; justify-items: center; }
+.mds-trip-years { display: flex; gap: 0; max-width: 100%; margin: 0 calc(var(--mds-gutter) * -1); padding: 0 var(--mds-gutter); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; box-sizing: border-box; max-width: 100vw; } .mds-trip-years::-webkit-scrollbar { display: none; }
+.mds-trip-years button { position: relative; flex: none; min-width: 52px; min-height: 44px; padding: 0 8px; border: none; background: none; color: var(--mds-ink-2); font-family: var(--font-text); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); font-variant-numeric: tabular-nums; cursor: pointer; transition: color 0.3s var(--mds-ease); }
+.mds-trip-years button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: rgba(255, 255, 255, 0.14); transition: background-color 0.3s var(--mds-ease); } .mds-trip-years button.past::after { background: rgba(255, 214, 140, 0.45); } .mds-trip-years button.on { color: var(--mds-ink); } .mds-trip-years button.on::after { background: rgb(255, 214, 140); }
+.mds-trip-all { min-height: 44px; padding: 0 22px; border: none; border-radius: 22px; background: rgb(29, 29, 31); color: var(--mds-ink); font-family: var(--font-text); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); white-space: nowrap; cursor: pointer; }
+@media (min-width: 735px) and (orientation: landscape) {
+  .mds-trip-say { inset: 0 auto 0 0; width: 41vw; grid-template-rows: minmax(0, 1fr) auto auto; justify-items: start; text-align: left; gap: 18px; padding: 52px 0 calc(env(safe-area-inset-bottom, 0px) + 5svh) var(--gutter); box-sizing: border-box; }
+  .mds-trip-words { align-items: center; justify-items: start; } .mds-trip-now > small { justify-content: flex-start; } .mds .mds-trip-end blockquote { margin-left: 0; margin-right: 0; max-width: 20em; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); } .mds .mds-trip-end .mds-src { justify-items: start; }
+  .mds-trip-end { justify-items: start; }
+  .mds .mds-trip-now > p { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); white-space: normal; }
+  .mds-trip-years { margin: 0; padding: 0; width: 100%; max-width: 100%; flex-wrap: wrap; overflow: visible; } .mds-trip-years button { flex: 1 0 calc(100% / 7); max-width: calc(100% / 7); min-width: 0; padding: 0; text-align: left; }
+}
+/* Тринадцать лет одной строкой — только когда на год есть место; на iPad лёжа остаются две строки. */
+@media (min-width: 1069px) and (orientation: landscape) { .mds-trip-years { --one: max(100% / 13, min(100% / 7, (460px - 100%) * 999)); } .mds-trip-years button { flex: 1 0 var(--one); max-width: var(--one); font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); } }
+.mds-trip-sheet > div > p { margin: 0 0 18px; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--mds-ink-2); }
+.mds-trip-sheet header button { flex: none; } .mds-trip-sheet h3 { position: sticky; top: var(--head, 64px); margin: 18px 0 0; padding: 8px 0; background: rgb(29, 29, 31); font-family: var(--font-display); font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; }
+.mds-trip-sheet li { grid-template-columns: 112px minmax(0, 1fr); }
+.mds-calm .mds-trip-now { display: none; } .mds-calm .mds-trip-years { display: none; } .mds-calm .mds-trip-end { opacity: 1; visibility: visible; } .mds-calm .mds-trip .mds-stage { min-height: 100svh; } .mds-calm .mds-trip .mds-canvas-full { position: absolute; inset: 0; height: 100%; }

@@ -20,7 +20,7 @@ import "./roles.css";
 import { PlayGlyph, type Guest } from "./DhamaGuests";
 import { FilmViewer, type Frame } from "./FilmViewer";
 import { SCRIPTURE_VOICE } from "../ui/voice";
-import { meter } from "./meter"; import { Wave, type Turn } from "./turn"; import { Ocean, type Tide } from "./ocean"; import { Canvas, GlobeCanvas, Loop, Pin, River, calm, entry, progress, step as at } from "./stage";
+import { meter } from "./meter"; import { Wave, type Turn } from "./turn"; import { Ocean, type Tide } from "./ocean"; import { TravelsScene, type Travels } from "./trip"; import { Canvas, GlobeCanvas, Loop, Pin, River, calm, entry, progress, step as at } from "./stage";
 import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName, useColumns } from "./galleries";
 import { Course, Foot, Lineup } from "./course";
 import { CHAPTERS } from "./menu/menu";
@@ -53,6 +53,7 @@ type Scene = { proofs?: Proof[]; mark?: string } & (
   | Turn
   | { t: "vision"; fx: VisionFx; parts: VisionPart[]; legend?: string; chapter?: string; of?: number }
   | Tide
+  | Travels   // настоящий путь Шрилы Прабхупады по Земле (trip.tsx)
   | { t: "prophecy"; say: string; more: string; crown: string; means: string; translit: string; verse: string; source: string; close: string; sign: string }
   | { t: "clip"; src: string; poster: string; dur?: number; eyebrow?: string; title: string; paras: string[]; sign: string }
   | { t: "road"; title: string; stops: Stop[] }
@@ -266,7 +267,7 @@ function chapterize(made: Scene[], k: number): number[] {
   const found: number[] = [];
   made.forEach((s) => CHAPTERS[k].forEach((c, i) => {
     if (found.includes(i) || s.t !== c.t || (c.fx && (s as { fx?: string }).fx !== c.fx) || (c.has && !JSON.stringify(s).includes(c.has))) return; found.push(i);
-    if (s.t === "vision" || s.t === "tide" || s.t === "tale") s.chapter = c.name[1]; else if (!OWN_NAME.has(s.t)) s.mark = c.name[1];
+    if (s.t === "vision" || s.t === "tide" || s.t === "tale" || s.t === "travels") s.chapter = c.name[1]; else if (!OWN_NAME.has(s.t)) s.mark = c.name[1];
   }));
   return found;
 }
@@ -679,7 +680,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     if (s.mark && part) out.push(<div key={`${i}m`} className="mds-mark" data-ch={s.mark} />);
     const tight = afterChapter && (s.t === "rail" || s.t === "figure" || s.t === "text" || s.t === "mile" || s.t === "statement" || s.t === "roster");
     const cls = "mds-scene" + (tight ? " mds-tight" : "");
-    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road" && s.t !== "vision" && s.t !== "tide" && s.t !== "bridge" && s.t !== "nums" && s.t !== "verses" && s.t !== "beyond" && s.t !== "more" && s.t !== "enter" && !LIFE.has(s.t);
+    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road" && s.t !== "vision" && s.t !== "travels" && s.t !== "tide" && s.t !== "bridge" && s.t !== "nums" && s.t !== "verses" && s.t !== "beyond" && s.t !== "more" && s.t !== "enter" && !LIFE.has(s.t);
     if (s.proofs) afterChapter = false;
     const proofs = s.proofs ? <Proofs key={`${i}p`} items={s.proofs} center={s.t === "quote"} narrow={s.t === "text"} icons={extras.icons} /> : null;
     switch (s.t) {
@@ -734,6 +735,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
       case "enter": out.push(<Enter key={i} slug={s.slug} text={s.text} />); break;
       case "more": out.push(<Beside key={i} text={s.text} />); break;
       case "wave": out.push(<Wave key={i} s={s} />); break;
+      case "travels": out.push(<TravelsScene key={i} s={s} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break;
       case "tide": out.push(<Ocean key={i} s={s} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break;
       case "prophecy": out.push(<Prophecy key={i} s={s} />); break;
       case "clip": out.push(<section key={i} className="mds-scene"><Clip s={s} /></section>); break;
