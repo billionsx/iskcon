@@ -45,6 +45,26 @@ for (const size of sizes.split(",")) {
       await roll(h * 2.2); await p.waitForTimeout(1500); await snap("4-strip"); log.push(...await box(".ln-strip"), ...await box(".ln-name"), ...await box(".ln-open"), ...await box(".ln-strip .ln-go"));
       await p.click(".ln-open"); await p.waitForTimeout(1200); await snap("5-card"); log.push(...await box(".ln-card"), ...await box(".ln-close"), ...await box(".ln-head h2"), ...await box(".ln-head .ln-go"), ...await box(".ln h3"), ...await box(".ln-places a"), ...await box(".ln-more a")); await p.click(".ln-close"); await p.waitForTimeout(600);
     }
+    if (want.has("nav")) {   // общая навигация: разделы меню, клавиатура, ровность раскрытия, строка страницы, «Дальше», указатель и настоящий переход
+      const pace = async (name, act, ms = 900) => { await p.evaluate(() => { window.__f = []; let t = performance.now(); const f = (n) => { window.__f.push(n - t); t = n; window.__r = requestAnimationFrame(f); }; window.__r = requestAnimationFrame(f); }); await act(); await p.waitForTimeout(ms); const f = (await p.evaluate(() => { cancelAnimationFrame(window.__r); return window.__f; })).slice(1); f.sort((a, b) => a - b); log.push(`${tag} ${name}: кадров ${f.length}, медиана ${f[f.length >> 1]?.toFixed(1)}, худший ${f[f.length - 1]?.toFixed(1)} мс`); };
+      const open = () => p.evaluate(() => [document.querySelector(".gn").className, [...document.querySelectorAll(".gn-item.on .gn-top")].map((e) => e.textContent).join(), document.activeElement?.getAttribute("aria-label") ?? document.activeElement?.textContent?.slice(0, 40)].join(" | "));
+      await snap("n0-top"); const many = await p.locator(".gn-item").count();
+      if (w >= 834) {
+        for (const k of [3, 5, many]) { await pace(`раскрытие ${k}`, () => p.hover(`.gn-item:nth-child(${k}) .gn-top`)); await snap(`n1-sheet${k}`); }
+        await pace("закрытие", () => p.mouse.move(w / 2, h - 20)); log.push(`${tag} после закрытия: ${await open()}`);
+        await p.focus(`.gn-item:nth-child(${many}) .gn-more`); await p.keyboard.press("Enter"); await p.waitForTimeout(700); log.push(`${tag} Enter: ${await open()}`); await p.keyboard.press("Tab"); log.push(`${tag} Tab: ${await open()}`); await p.keyboard.press("Escape"); await p.waitForTimeout(600); log.push(`${tag} Escape: ${await open()}`);
+      } else {
+        await pace("меню раскрытие", () => p.click(".gn-burger")); await snap("n1-full"); log.push(...await box(".gn-top"));
+        for (const k of [3, 5, many]) { await pace(`раздел ${k}`, () => p.click(`.gn-item:nth-child(${k}) .gn-top`), 700); await snap(`n2-sub${k}`); await p.evaluate((k) => { const e = document.querySelector(`.gn-item:nth-child(${k}) .gn-panel`); e.scrollTop = e.scrollHeight; }, k); await p.waitForTimeout(300); await snap(`n2-sub${k}-low`); await p.click(".gn-back"); await p.waitForTimeout(500); }
+        log.push(`${tag} назад: ${await open()}`); await pace("меню закрытие", () => p.click(".gn-burger")); log.push(`${tag} после закрытия: ${await open()}`);
+        await p.focus(".gn-burger"); await p.keyboard.press("Enter"); await p.waitForTimeout(700); log.push(`${tag} Enter: ${await open()}`); await p.keyboard.press("Escape"); await p.waitForTimeout(600); log.push(`${tag} Escape: ${await open()}`);
+      }
+      await roll(h * 2.2); await p.waitForTimeout(1500); await snap("n3-strip"); await pace("содержание", () => p.click(".ln-open")); await snap("n4-card"); await p.evaluate(() => { const e = document.querySelector(".ln-in"); e.scrollTop = e.scrollHeight; }); await p.waitForTimeout(300); await snap("n4-card-low"); await p.click(".ln-close"); await p.waitForTimeout(500);
+      const down = () => p.evaluate(() => { const s = document.querySelector(".mds") ?? document.scrollingElement; s.scrollTop = s.scrollHeight; }); await down(); await p.waitForTimeout(1500); await down(); await p.waitForTimeout(500);
+      if (await p.locator(".nx").count()) { await p.evaluate(() => { const s = document.querySelector(".mds") ?? document.scrollingElement; s.scrollTop += document.querySelector(".nx").getBoundingClientRect().top - innerHeight * 0.25; }); await p.waitForTimeout(700); await snap("n5-next"); log.push(...await box(".nx a"), ...await box(".nx h3"), ...await box(".nx h2")); }
+      if (w < 834) { await p.evaluate(() => document.querySelectorAll(".gf h3 button")[2].click()); await p.waitForTimeout(500); } await p.evaluate(() => { const s = document.querySelector(".mds") ?? document.scrollingElement; s.scrollTop += document.querySelector(".gf-path").getBoundingClientRect().top - 90; }); await p.waitForTimeout(600); await snap("n6-foot");
+      const go = p.locator(".nx a[data-to]").last(); if (await p.locator(".nx a[data-to]").count()) { const href = await go.getAttribute("href"); await go.click(); await p.waitForTimeout(2500); const now = await p.evaluate(() => [location.pathname, document.title, Math.round((document.querySelector(".mds") ?? document.scrollingElement).scrollTop)].join(" | ")); log.push(`${tag} «Дальше» ${href} → ${now}`); await snap("n7-after"); }
+    }
     if (want.has("keys")) {   // страница проходится клавишами и колесом без щелчка: сразу после открытия, сквозь самую длинную сцену и до самого низа
       const at = () => p.evaluate(() => { const s = document.querySelector(".mds"); return [Math.round(s.scrollTop), s.scrollHeight - s.clientHeight, document.activeElement?.className || document.activeElement?.tagName]; }), row = [(await at()).join("/")];
       for (const k of ["Space", "PageDown", "ArrowDown"]) { await p.keyboard.press(k); await p.waitForTimeout(700); row.push(`${k} ${(await at())[0]}`); }
@@ -91,4 +111,4 @@ for (const size of sizes.split(",")) {
   }
   await c.close();
 }
-fs.writeFileSync(`${OUT}/log.txt`, log.join("\n")); console.log(log.filter((x) => /ОШИБКА|упала|высота|клавиши|ссылок|за краем/.test(x)).join("\n")); await b.close(); srv.kill(); process.exit(0);
+fs.writeFileSync(`${OUT}/log.txt`, log.join("\n")); console.log(log.filter((x) => /ОШИБКА|упала|высота|клавиши|ссылок|за краем|кадров|Escape|Дальше/.test(x)).join("\n")); await b.close(); srv.kill(); process.exit(0);

@@ -83,6 +83,8 @@ jobs:
           grep BUILD_SHA apps/web/src/buildStamp.ts | tail -1
       - name: Две версии презентации, русская и английская, — одно и то же (слово владельца 28.12.2026)
         run: node tools/dhama/two_langs.cjs
+      - name: Все страницы связаны между собой — два нажатия, ни одной мёртвой ссылки (слово владельца 29.12.2026)
+        run: node tools/dhama/site_links.cjs
       - name: Стандарт apple.com для iPhone, iPad и MacBook — ни одного размера вне таблицы (слово владельца 28.12.2026)
         run: python3 tools/dhama/standard-lint.py
       - name: Гейт чужого голоса (ЗКН-Д013)

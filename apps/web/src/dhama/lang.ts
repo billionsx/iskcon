@@ -9,7 +9,7 @@
  * Прежний адрес английской страницы /en ведёт на главную.
  */
 import { useSyncExternalStore } from "react";
-import { DHAMA_NAME, DHAMA_PARTS, dhamaPage } from "./pages";
+import { DHAMA_NAME, DHAMA_PARTS, dhamaPage, sitePage } from "./pages";
 
 export type Lang = "ru" | "en";
 const KEEP = "mds-lang", RU_AT = "/ru", OLD_EN = "/en";
@@ -44,7 +44,7 @@ export function setLang(to: Lang) {
   const go = () => { lang = to; const at = here(); if (at === "/" || at === RU_AT || page) history.replaceState(history.state, "", homePath() + location.hash); document.title = titleOf(page, to); tell(); };
   if (to === "en" && !dict) void load().then(() => { if (dict) go(); }); else go();   // английские слова сначала приходят, потом страница меняется
 }
-const titleOf = (at: Page, l: Lang) => { const k = l === "en" ? 0 : 1, x = DHAMA_PARTS.find((y) => y.slug === at)?.title[k] ?? (at ? ["Śrīla Prabhupāda and ISKCON", "Шрила Прабхупада и ИСККОН"][k] : ""); return x ? `${x}. ${DHAMA_NAME}` : ["Mahābhāva Dhāma", "Mahābhāva Dhāma: Махабхава Дхама"][k]; };
+const titleOf = (at: Page, l: Lang) => { const k = l === "en" ? 0 : 1, x = DHAMA_PARTS.find((y) => y.slug === at)?.title[k] ?? (at ? sitePage(at)?.name[k] : ""); return x ? `${x}. ${DHAMA_NAME}` : ["Mahābhāva Dhāma", "Mahābhāva Dhāma: Махабхава Дхама"][k]; };
 let source = false;
 export const english = () => lang === "en" && dict !== null && !source;
 /** Страница собирается по-русски и только потом переводится: порядок частей держится на русских словах, и на английской странице история

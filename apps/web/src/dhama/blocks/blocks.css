@@ -131,7 +131,7 @@
 .mds.mds.mds .ab-tone > .mds-look { margin: 0; padding: 0; }
 .mds.mds.mds .ab-tone .mds-quote::before { display: none; } .mds.mds.mds .ab-tone .mds-mile { margin-top: 0; padding-top: 0; border-top: none; }
 .mds.mds.mds .ab-tone .mds-arrow { background: var(--s-disc); color: var(--s-ink-2); } .mds.mds.mds .ab-tone .mds-more-quiet { background: var(--s-disc); }
-.mds.mds.mds .ab-tone .mds-roster li, .mds.mds.mds .ab-tone .mds-links, .mds.mds.mds .ab-tone .mds-links li { border-color: var(--s-line); }
+.mds.mds.mds .ab-tone .mds-roster li, .mds.mds.mds .ab-tone .mds-links li { border-color: var(--s-line); }
 @media (min-width: 735px) { .mds.mds.mds .ab-tone .mds-mile { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 40px; } }
 .mds.mds.mds .ab-tone .mds-words span { color: rgba(var(--s-rgb), clamp(0.5, calc(var(--p, 0) * (var(--n) + 6) - var(--i)), 1)); }
 .mds.mds.mds .ab-tone .mds-text { max-width: 44em; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink); text-wrap: pretty; }
@@ -144,8 +144,8 @@
 /* ── 18. Белая тема: имя страницы и выход к следующей части стоят на светлом. Первый экран главной чёрный в обеих темах
    (слово владельца 29.12.2026: «Оставляй главный экран только черным, даже в белой версии») ── */
 :root:not([data-theme="dark"]) .mds.mds.mds { background: var(--s-page); }
-:root:not([data-theme="dark"]) .mds.mds.mds :is(.mds-open, .mds-closing) { --ink: var(--s-ink); --ink-2: var(--s-ink-2); --mds-ink: var(--s-ink); --mds-ink-2: var(--s-ink-2); --mds-ink-3: var(--s-ink-2); --mds-gold-a: var(--s-ink-2); }
-:root:not([data-theme="dark"]) .mds.mds.mds :is(.mds-open, .mds-closing) { background: var(--s-page); } :root:not([data-theme="dark"]) .mds.mds.mds .mds-closing :is(.mds-links, li) { border-color: var(--s-line); }
+:root:not([data-theme="dark"]) .mds.mds.mds .mds-open { --ink: var(--s-ink); --ink-2: var(--s-ink-2); --mds-ink: var(--s-ink); --mds-ink-2: var(--s-ink-2); --mds-ink-3: var(--s-ink-2); --mds-gold-a: var(--s-ink-2); }
+:root:not([data-theme="dark"]) .mds.mds.mds .mds-open { background: var(--s-page); } :root:not([data-theme="dark"]) .mds.mds.mds .mds-closing :is(.mds-links, li) { border-color: var(--s-line); }
 .mds.mds.mds .mds-main > .mds-pin:first-child { margin-top: 0; }   /* сцена продолжает первый экран без чёрной полосы между ними */
 /* последний раздел чёрной темы не сливается с подвалом: оба в белой теме стояли на разных красках */
 :root[data-theme="dark"] .mds.mds.mds .mds-beyond.ab { --s-well: rgb(29, 29, 31); background: var(--s-2); }

@@ -13,7 +13,7 @@ import { darshanApi, DARSHAN_RE, NON_DARSHAN_RE } from "./src/darshan/server";
  * хотя книга по ЗКН-Н023b живёт В КОРНЕ (`/brahma-samhita`). Ссылка была МЁРТВАЯ —
  * ровно та поломка, ради которой Н020 и написан: адрес переехал, писатель остался. */
 import { ROUTES, url, SITE_HOST, MAIL_HOST, API_ORIGIN, isServiceHost } from "./src/routes";
-import { DHAMA_NAME, DHAMA_PARTS, dhamaPage } from "./src/dhama/pages";
+import { DHAMA_NAME, DHAMA_PARTS, dhamaPage, sitePage } from "./src/dhama/pages";
 import { readingApi } from "./src/reading/server";
 import { downloaderApi } from "./src/downloader/server";
 import { storiesSyncApi } from "./src/stories/server";
@@ -640,7 +640,7 @@ function ogFor(url: URL): OG {
   // Семь частей презентации и рассказ о Шриле Прабхупаде и ИСККОН, каждый на своей странице (слово владельца 29.12.2026).
   const part = dhamaPage("/" + segs.join("/")); if (part) {
     const x = DHAMA_PARTS.find((y) => y.slug === part.slug), k = part.ru ? 1 : 0;
-    const title = x ? x.title[k] : ["Śrīla Prabhupāda and ISKCON", "Шрила Прабхупада и ИСККОН"][k];
+    const title = x ? x.title[k] : sitePage(part.slug)!.name[k];
     const description = x ? x.say[k] : ["Mahābhāva Dhāma is a humble offering of ISKCON devotees to Śrīla Prabhupāda, the Ācārya of the unprecedented wave of Gaurāṅga-līlā.", "Махабхава Дхама — смиренное подношение преданных ИСККОН Шриле Прабхупаде, Ачарье беспрецедентной волны Гауранга Лилы."][k];
     const en = origin + ROUTES.part(part.slug), own = origin + ROUTES.part(part.slug, true);
     return { title: `${title}. ${DHAMA_NAME}`, description, image: origin + (x?.image ?? "/media/sp/arms-l.webp"), url: part.ru ? own : en, locale: part.ru ? "ru_RU" : "en_US", twins: [["en", en], ["ru", own], ["x-default", en]] };

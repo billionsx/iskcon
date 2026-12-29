@@ -42,4 +42,4 @@
 .mds.mds .mds-aims li.hot p { font-weight: 600; }
 
 /* управление */
-.mds.mds :is(.mds-cta, .mds-more, .mds-link, .mds-links a) { font-weight: 400; }
+.mds.mds :is(.mds-cta, .mds-more, .mds-link) { font-weight: 400; }
