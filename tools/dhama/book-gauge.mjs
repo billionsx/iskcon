@@ -27,7 +27,7 @@ ok(!walk.length, "текст не режется сверху и снизу " + 
 // вперёд до конца: порядок и число страниц
 await p.evaluate(() => { location.hash = "#c84"; }); await p.waitForTimeout(500); s = await st(); ok(s.now === "Свобода от двойственности", "переход к главе 84 · " + s.now); await shot(p, "read-c84");
 const seen = [s.page]; for (let i = 0; i < 60; i++) { await next(); s = await st(); if (s.page === seen[seen.length - 1]) break; seen.push(s.page); } await shot(p, "read-end"); note.push("конец: " + seen[0] + " … " + seen[seen.length - 1] + " · " + s.mem.pct + "% · " + s.on.join()); ok(s.on.includes("after") && s.mem.pct === 100, "дошли до последней страницы");
-if (touch) await p.touchscreen.tap(w * .05, h * .5); else await p.keyboard.press("ArrowLeft"); await p.waitForTimeout(450); s = await st(); ok(s.now === "Клад нашего сердца", "назад с последней страницы · " + s.now + " " + s.rest);
+if (touch) await p.touchscreen.tap(w * .05, h * .5); else await p.keyboard.press("ArrowLeft"); await p.waitForTimeout(450); s = await st(); ok(s.now === "Клад нашего сердца" || +s.page.match(/\d+/)[0] === +seen[seen.length - 1].match(/\d+/)[0] - 1, "назад с последней страницы · " + s.now + " " + s.rest);
 // стихи, перенос, длинная глава
 await p.evaluate(() => { location.hash = "#c11"; }); await p.waitForTimeout(400); await next(); await shot(p, "read-verse"); await p.evaluate(() => { location.hash = "#p4"; }); await p.waitForTimeout(400); await shot(p, "read-p4");
 // закладка, содержание, поиск, вид

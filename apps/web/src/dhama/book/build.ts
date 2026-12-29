@@ -20,8 +20,10 @@ const ALL: Lang[] = ["en", "ru"], SLUG = "gauranga-book", MEDIA = `/${SLUG}`;
 const at = (l: Lang, read = false) => `${l === "ru" ? "/ru" : ""}/${SLUG}${read ? "/read" : ""}`;
 const read = <T,>(f: string): T => JSON.parse(readFileSync(f, "utf8")) as T;
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+/** Набор: тире не начинает строку, предлог из одной буквы её не кончает. Меняется только вид пробела. */
+const glue = (s: string) => s.replace(/ (?=[—–])/g, "\u00a0").replace(/(^|[\s(«])([авикосуя]) /gi, "$1$2\u00a0").replace(/(\u00a0)([авикосуя]) /gi, "$1$2\u00a0");
 /** Слова автора: ни одной замены, только курсив издания. */
-const own = (s: string) => esc(s).replace(/\u0002/g, "<em>").replace(/\u0003/g, "</em>");
+const own = (s: string) => esc(glue(s)).replace(/\u0002/g, "<em>").replace(/\u0003/g, "</em>");
 
 const I = (d: string, box = 24) => `<svg viewBox="0 0 ${box} ${box}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const CHEVRON = `<svg viewBox="0 0 15 9" aria-hidden="true"><path d="M1.5 1.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -62,14 +64,14 @@ function landing(b: Book, l: Lang, ui: Record<string, Record<Lang, string>>, css
 <div class="go"><a class="pill" data-read data-resume="${esc(u("resume"))}" href="${at(l, true)}">${t("read")}</a><a class="pill quiet" href="#download">${t("download")}</a></div>
 <p class="place" data-place hidden></p>${u("inRussian") ? `<p class="note">${t("inRussian")}</p>` : ""}</div>
 </section>
-<section id="about" class="about"><div class="blurb"><p>${t("blurb1")}</p><p>${t("blurb2")}</p></div><p class="phrase">${t("phrase")}</p>
+<section id="about" class="about"><div class="blurb"><p>${esc(glue(u("blurb1")))}</p><p>${esc(glue(u("blurb2")))}</p></div><p class="phrase">${t("phrase")}</p>
 <dl class="facts"><div><dd>${b.parts.length}</dd><dt>${t("nParts")}</dt></div><div><dd>${total}</dd><dt>${t("nChapters")}</dt></div><div><dd>${hours}</dd><dt>${t("nHours")}</dt></div><div><dd>${b.year}</dd><dt>${t("nYear")}</dt></div></dl></section>
 <section id="contents" class="contents"><h2>${t("contents")}</h2>
-${b.parts.map((p, i) => `<details${i ? "" : " open"}><summary><span${ru}>${own(p.name)}</span><small>${span(p)}</small>${CHEVRON}</summary><ol${ru} start="${p.chapters[0].n}">${p.chapters.map((c) => `<li><a data-n="${c.n}" href="${at(l, true)}#c${c.n}"><i>${c.n}</i><span>${own(c.title)}</span></a></li>`).join("")}</ol></details>`).join("\n")}
+${b.parts.map((p, i) => `<details><summary><span${ru}>${own(p.name)}</span><small>${span(p)}</small>${CHEVRON}</summary><ol${ru} start="${p.chapters[0].n}">${p.chapters.map((c) => `<li><a data-n="${c.n}" href="${at(l, true)}#c${c.n}"><i>${c.n}</i><span>${own(c.title)}</span></a></li>`).join("")}</ol></details>`).join("\n")}
 </section>
 <section id="download" class="download"><h2>${t("download")}</h2><div class="files">
-<div class="file"><h3>EPUB</h3><p>${t("epub")}</p><small>${size("GAURANGA.epub")}</small><a class="pill" href="${MEDIA}/GAURANGA.epub" download>${t("getEpub")}</a></div>
-<div class="file"><h3>PDF</h3><p>${t("pdf")}</p><small>${size("GAURANGA.pdf")} · ${pages} ${t("pages")}</small><a class="pill" href="${MEDIA}/GAURANGA.pdf" download>${t("getPdf")}</a></div>
+<div class="file"><h3>EPUB</h3><p>${esc(glue(u("epub")))}</p><small>${size("GAURANGA.epub")}</small><a class="pill" href="${MEDIA}/GAURANGA.epub" download>${t("getEpub")}</a></div>
+<div class="file"><h3>PDF</h3><p>${esc(glue(u("pdf")))}</p><small>${size("GAURANGA.pdf")} · ${pages} ${t("pages")}</small><a class="pill" href="${MEDIA}/GAURANGA.pdf" download>${t("getPdf")}</a></div>
 </div></section>
 </main>
 <footer class="end"><div class="go"><a class="pill" href="${home}">${t("toHome")}</a><button type="button" class="pill quiet share" data-done="${esc(u("copied"))}">${t("share")}</button></div>
@@ -82,7 +84,7 @@ ${b.parts.map((p, i) => `<details${i ? "" : " open"}><summary><span${ru}>${own(p
 
 function reader(b: Book, l: Lang, ui: Record<string, Record<Lang, string>>, css: string, js: string): string {
   const u = (k: string) => ui[k][l], a = (k: string) => esc(u(k)), btn = (id: string, k: string, sign: string, more = "") => `<button type="button" id="${id}" aria-label="${a(k)}" title="${a(k)}"${more}>${sign}</button>`;
-  const words = Object.fromEntries(["addMark", "dropMark", "none", "found", "noMarks", "page", "of", "left", "last"].map((k) => [k, u(k)]));
+  const words = Object.fromEntries(["addMark", "dropMark", "none", "found", "noMarks", "page", "of", "left", "left1", "last"].map((k) => [k, u(k)]));
   const seg = (name: string, k: string, xs: [string, string][]) => `<fieldset class="seg" data-set="${name}"><legend>${a(k)}</legend>${xs.map(([v, w]) => `<label><input type="radio" name="${name}" value="${v}"><span>${a(w)}</span></label>`).join("")}</fieldset>`;
   const block = (x: Block) => (x[0] === "gap" ? `<hr>` : `<p${x[0] === "i" ? ' class="v"' : ""}>${own(x[1])}</p>`);
   return `${head(l, u, css, { read: true })}</head>
@@ -98,10 +100,10 @@ ${p.chapters.map((c) => `<section class="s ch" id="c${c.n}" data-t="${esc(c.titl
 </div></main>
 ${btn("prev", "prev", SIGN.prev)}${btn("next", "next", SIGN.next)}
 <footer id="foot"><input type="range" id="seek" min="0" max="1000" value="0" aria-label="${a("place")}"><p><span id="page"></span><span id="rest"></span></p></footer>
-<dialog id="toc" class="sheet" aria-label="${a("contents")}"><div class="sheet-top"><fieldset class="seg tabs"><label><input type="radio" name="tab" value="list" checked><span>${a("contents")}</span></label><label><input type="radio" name="tab" value="marks"><span>${a("marks")}</span></label></fieldset><button type="button" class="x" aria-label="${a("close")}">${SIGN.close}</button></div>
+<dialog id="toc" class="sheet" tabindex="-1" autofocus aria-label="${a("contents")}"><div class="sheet-top"><fieldset class="seg tabs"><label><input type="radio" name="tab" value="list" checked><span>${a("contents")}</span></label><label><input type="radio" name="tab" value="marks"><span>${a("marks")}</span></label></fieldset><button type="button" class="x" aria-label="${a("close")}">${SIGN.close}</button></div>
 <nav id="list" lang="ru" class="roll"><a href="#cover">${esc(b.title)}</a>${b.parts.map((p, i) => `<a class="pt" href="#p${i + 1}">${own(p.name)}</a>${p.chapters.map((c) => `<a href="#c${c.n}"><i>${c.n}</i><span>${own(c.title)}</span></a>`).join("")}`).join("")}</nav><div id="marks" class="roll" hidden></div></dialog>
-<dialog id="find" class="sheet" aria-label="${a("search")}"><div class="sheet-top"><label class="field">${SIGN.search}<input type="search" id="q" placeholder="${a("search")}" aria-label="${a("search")}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label><button type="button" class="x" aria-label="${a("close")}">${SIGN.close}</button></div><div id="hits" class="roll" lang="ru"></div></dialog>
-<dialog id="look" class="pop" aria-label="${a("look")}"><div class="size">${btn("less", "smaller", "A")}<output id="step" aria-hidden="true">${"<i></i>".repeat(9)}</output>${btn("more", "larger", "A")}</div>
+<dialog id="find" class="sheet" tabindex="-1" autofocus aria-label="${a("search")}"><div class="sheet-top"><label class="field">${SIGN.search}<input type="search" id="q" placeholder="${a("search")}" aria-label="${a("search")}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label><button type="button" class="x" aria-label="${a("close")}">${SIGN.close}</button></div><div id="hits" class="roll" lang="ru"></div></dialog>
+<dialog id="look" class="pop" tabindex="-1" autofocus aria-label="${a("look")}"><div class="size">${btn("less", "smaller", "A")}<output id="step" aria-hidden="true">${"<i></i>".repeat(9)}</output>${btn("more", "larger", "A")}</div>
 <fieldset class="tones" data-set="theme"><legend>${a("colour")}</legend>${["white", "paper", "grey", "black"].map((k) => `<label class="tone-${k}"><input type="radio" name="theme" value="${k}"><span lang="ru" aria-hidden="true">Аа</span><b>${a(k)}</b></label>`).join("")}</fieldset>
 ${seg("font", "font", [["serif", "serif"], ["sans", "sans"]])}${seg("mode", "mode", [["paged", "paged"], ["scroll", "scroll"]])}</dialog>
 <script src="${js}" defer></script>

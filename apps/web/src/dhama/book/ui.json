@@ -64,6 +64,7 @@
   "place": { "en": "Place in the book", "ru": "Место в книге" },
   "of": { "en": "of", "ru": "из" },
   "page": { "en": "Page", "ru": "Стр." },
-  "left": { "en": "left in chapter", "ru": "до конца главы" },
+  "left": { "en": "pages left in chapter", "ru": "стр. до конца главы" },
+  "left1": { "en": "page left in chapter", "ru": "стр. до конца главы" },
   "last": { "en": "Last page of the chapter", "ru": "Последняя страница главы" }
 }

@@ -41,8 +41,9 @@ h1 { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(-
 .pill:active { opacity: .7; }
 .place, .note { margin-top: 18px; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); text-wrap: balance; }
 .place + .note { margin-top: 10px; }
-@media (min-width: 735px) {
-  .hero { grid-template-columns: 1fr auto; align-items: center; gap: clamp(36px, 6vw, 96px); min-height: calc(100svh - var(--bar)); max-height: 900px; padding-block: 24px 40px; text-align: left; }
+@media (min-width: 735px) and (orientation: portrait) { .hero { padding-top: 56px; gap: 48px; } }
+@media (min-width: 735px) and (orientation: landscape) {
+  .hero { justify-items: start; grid-template-columns: 1fr auto; align-items: center; gap: clamp(36px, 6vw, 96px); min-height: calc(100svh - var(--bar)); max-height: 900px; padding-block: 24px 40px; text-align: left; }
   .hero-words { grid-area: 1 / 1; } .hero .cover { grid-area: 1 / 2; width: min(38vw, 480px, calc((100svh - var(--bar) - 88px) * .7216)); }
   .hero .go { justify-content: flex-start; }
 }
@@ -50,7 +51,7 @@ h1 { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(-
 /* слова с задней стороны обложки */
 .about { padding: var(--section) var(--side) 0; }
 .blurb { max-width: 40em; }
-.blurb p { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); }
+.blurb p { text-wrap: wrap; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); }
 .blurb p + p { margin-top: 1em; }
 .phrase { margin-top: 40px; max-width: 15em; font-family: var(--display); font-weight: 600; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); text-wrap: balance; }
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 20px; margin-top: 64px; padding-top: 32px; border-top: .5px solid var(--line); }
@@ -81,7 +82,7 @@ details[open] > summary svg { transform: rotate(180deg); }
 .files { display: grid; gap: 20px; }
 .file { display: flex; flex-direction: column; align-items: flex-start; padding: 32px 28px; border-radius: var(--radius); background: var(--ground-2); }
 .file h3 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
-.file p { margin-top: 12px; max-width: 26em; }
+.file p { text-wrap: wrap; margin-top: 12px; max-width: 26em; }
 .file small { margin: 12px 0 28px; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); }
 .file .pill { margin-top: auto; }
 @media (min-width: 735px) { .files { grid-template-columns: 1fr 1fr; } .file { padding: 40px; } }

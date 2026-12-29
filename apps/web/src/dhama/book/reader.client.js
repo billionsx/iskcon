@@ -44,7 +44,7 @@
   }
   function measure() {
     const cs = getComputedStyle(H), fs = parseFloat(cs.getPropertyValue("--fs")), w = innerWidth, h = innerHeight; W = book.clientWidth || w;
-    cols = paged() && w >= 1000 && w / h > 1.15 ? 2 : 1; const side = w < 735 ? 26 : 56, pad = paged() ? Math.max(side, (W / cols - fs * 31) / 2) : side; H.style.setProperty("--cols", cols); H.style.setProperty("--pad", Math.round(pad) + "px");
+    cols = paged() && w >= 1000 && w / h > 1.15 ? 2 : 1; const side = w < 735 ? 26 : 56, pad = paged() ? Math.max(side, (W / cols - fs * (cols > 1 ? 28 : 31)) / 2) : side; H.style.setProperty("--cols", cols); H.style.setProperty("--pad", Math.round(pad) + "px"); H.toggleAttribute("data-rag", (Math.min(W, paged() ? W : fs * 31 + 2 * side) / cols - 2 * pad) / fs < 22);
   }
   /** Номера страниц всей книги: считаются понемногу, пока человек читает. */
   function number() {
@@ -74,7 +74,7 @@
   function tell() {
     $("#now").textContent = S[here.s].dataset.t; const seek = $("#seek"), f = last() ? 1 : share(here); if (document.activeElement !== seek || !seek.dataset.live) seek.value = Math.round(f * 1000); seek.style.setProperty("--at", seek.value / 10 + "%"); seek.setAttribute("aria-valuetext", `${S[here.s].dataset.t}, ${Math.round(f * 100)}%`);
     if (paged()) {
-      const l = n - 1 - k; $("#rest").textContent = !S[i].classList.contains("ch") ? "" : l ? `${l * cols} ${W_.left}` : W_.last;
+      const l = n - 1 - k; $("#rest").textContent = !S[i].classList.contains("ch") ? "" : l ? `${l * cols} ${l * cols === 1 ? W_.left1 : W_.left}` : W_.last;
       if (counts) { const c = counts.reduce((a, x) => a + x, 0) * cols, p = (counts.slice(0, i).reduce((a, x) => a + x, 0) + k) * cols + 1; $("#page").textContent = `${W_.page} ${cols > 1 ? `${p}–${p + 1}` : p} ${W_.of} ${c}`; } else $("#page").textContent = `${Math.round(f * 100)}%`;
       $("#prev").disabled = !i && !k; $("#next").disabled = last();
     } else { $("#page").textContent = `${Math.round(f * 100)}%`; $("#rest").textContent = ""; }
@@ -112,14 +112,14 @@
   $("#list").addEventListener("click", (e) => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); shut(); unhit(); go({ s: at.get(a.hash.slice(1)) }); });
   $$("input[name=tab]").forEach((r) => r.addEventListener("change", () => { $("#list").hidden = r.value !== "list"; $("#marks").hidden = r.value !== "marks"; }));
   const el = (t, o = {}, ...c) => { const x = Object.assign(document.createElement(t), o); x.append(...c); return x; };
-  const line = (m) => { const s = at.get(m.s); return s === undefined || !blocks[s][m.b] ? "" : blocks[s][m.b].textContent.slice(m.o, m.o + 110).trim(); };
+  const line = (m) => { const s = at.get(m.s); if (s === undefined || !blocks[s][m.b]) return ""; const t = blocks[s][m.b].textContent, a = m.o ? t.slice(0, m.o).search(/\S+$/) : 0, x = t.slice(a < 0 ? m.o : a); return x.length > 110 ? x.slice(0, 110).replace(/\s+\S*$/, "") + "…" : x; };
   function drawMarks() { const box = $("#marks"); box.textContent = ""; const xs = mem.marks.filter((m) => at.has(m.s)); if (!xs.length) { box.append(el("p", { className: "empty", lang: H.lang, textContent: W_.noMarks })); return; }
     xs.sort((a, b) => share({ ...a, s: at.get(a.s) }) - share({ ...b, s: at.get(b.s) })).forEach((m) => { const p = { s: at.get(m.s), b: m.b, o: m.o }, a = el("a", { href: "#" + m.s }, el("b", { textContent: `${S[p.s].dataset.t} · ${Math.floor(share(p) * 100)}%` }), line(m)); a.addEventListener("click", (e) => { e.preventDefault(); shut(); go(p); });
       const x = el("button", { type: "button", className: "x" }); x.setAttribute("aria-label", W_.dropMark); x.innerHTML = $(".x svg").outerHTML; x.addEventListener("click", () => { mem.marks = mem.marks.filter((q) => q !== m); keep(); drawMarks(); tell(); }); box.append(el("div", { className: "row" }, a, x)); }); }
   $("#mark-b").addEventListener("click", () => { if (mem.marks.some(same)) mem.marks = mem.marks.filter((m) => !same(m)); else mem.marks.push({ s: S[here.s].id, b: here.b, o: here.o }); keep(); tell(); });
 
   /* ── поиск: регистр и «ё» не важны ── */
-  const plain = (s) => s.toLowerCase().replace(/ё/g, "е").replace(/[–—]/g, "-"); let index = null, wait = 0;
+  const plain = (s) => s.toLowerCase().replace(/ё/g, "е").replace(/[–—]/g, "-").replace(/\u00a0/g, " "); let index = null, wait = 0;
   const unhit = () => { if (window.CSS && CSS.highlights) CSS.highlights.delete("hit"); };
   const hit = (p, len) => { if (!(window.CSS && CSS.highlights && window.Highlight)) return; const b = blocks[p.s][p.b], a = spot(b, p.o), z = spot(b, p.o + len - 1); if (!a || !z) return; const r = new Range(); r.setStart(...a); r.setEnd(z[0], z[1] + 1); CSS.highlights.set("hit", new Highlight(r)); };
   function seekWords() { const q = plain($("#q").value.trim()), box = $("#hits"); box.textContent = ""; box.scrollTop = 0; if (q.length < 2) return;

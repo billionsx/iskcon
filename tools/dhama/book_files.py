@@ -15,7 +15,14 @@ FONTS = WEB / "fonts"
 FULL = f"{B['title']} {B['subtitle']}"
 STAMP = "2026-12-29T00:00:00Z"
 
-own = lambda s: html.escape(s, quote=False).replace("\x02", "<em>").replace("\x03", "</em>")
+def glue(s):
+    """Набор: тире не начинает строку, предлог из одной буквы её не кончает. Меняется только вид пробела."""
+    s = re.sub(r" (?=[—–])", "\u00a0", s)
+    for _ in range(2): s = re.sub(r"(^|[\s(«])([авикосуя]) ", "\\1\\2\u00a0", s, flags=re.I)
+    return s
+
+
+own = lambda s: html.escape(glue(s), quote=False).replace("\x02", "<em>").replace("\x03", "</em>")
 bare = lambda s: re.sub("[\x02\x03]", "", s)
 
 
@@ -160,7 +167,7 @@ hr.gap {{ border: 0; height: 1.42em; }}
 
 
 # Главы, у которых на последнюю страницу уходили три-четыре строки: набраны чуть плотнее, и хвоста нет.
-TIGHT = {6, 10, 11, 16, 22, 26, 59, 66}
+TIGHT = {6, 10, 11, 16, 20, 22, 26, 59, 66}
 
 
 def pdf(jpg):
