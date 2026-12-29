@@ -8345,7 +8345,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-01",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-02",
@@ -8366,7 +8367,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-02",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-03",
@@ -8387,7 +8389,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-03",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-04",
@@ -8408,7 +8411,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-04",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-05",
@@ -8429,7 +8433,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-05",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-06",
@@ -8450,7 +8455,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-06",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-07",
@@ -8471,7 +8477,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-07",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-08",
@@ -8492,7 +8499,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-08",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-09",
@@ -8513,7 +8521,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-09",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-10",
@@ -8534,7 +8543,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-10",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-11",
@@ -8555,7 +8565,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-11",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-12",
@@ -8576,7 +8587,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-12",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-13",
@@ -8597,7 +8609,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-13",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-14",
@@ -8618,7 +8631,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-14",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-15",
@@ -8639,7 +8653,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-15",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-16",
@@ -8660,7 +8675,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-16",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-17",
@@ -8681,7 +8697,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-17",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-18",
@@ -8702,7 +8719,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-18",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-19",
@@ -8723,7 +8741,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-19",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-20",
@@ -8744,7 +8763,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-20",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-21",
@@ -8765,7 +8785,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-21",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-22",
@@ -8786,7 +8807,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-22",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-23",
@@ -8807,7 +8829,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-23",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-24",
@@ -8828,7 +8851,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-24",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-25",
@@ -8849,7 +8873,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-25",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-26",
@@ -8870,7 +8895,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-26",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-27",
@@ -8891,7 +8917,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-27",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-28",
@@ -8912,7 +8939,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-28",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-29",
@@ -8933,7 +8961,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-29",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-30",
@@ -8954,7 +8983,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-30",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-31",
@@ -8975,7 +9005,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-31",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-32",
@@ -8996,7 +9027,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-32",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-33",
@@ -9017,7 +9049,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-33",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-34",
@@ -9038,7 +9071,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-34",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-35",
@@ -9059,7 +9093,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-35",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-36",
@@ -9080,7 +9115,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-36",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-37",
@@ -9101,7 +9137,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-37",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-38",
@@ -9122,7 +9159,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-38",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-39",
@@ -9143,7 +9181,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-39",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-40",
@@ -9164,7 +9203,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-40",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-41",
@@ -9185,7 +9225,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-41",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-42",
@@ -9206,7 +9247,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-42",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-43",
@@ -9244,7 +9286,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-44",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-45",
@@ -9265,7 +9308,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-45",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-46",
@@ -9286,7 +9330,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-46",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-47",
@@ -9307,7 +9352,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-47",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-48",
@@ -9328,7 +9374,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-48",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-49",
@@ -9349,7 +9396,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-49",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-50",
@@ -9370,7 +9418,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-50",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-51",
@@ -9391,7 +9440,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-51",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-52",
@@ -9597,7 +9647,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-61",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-62",
@@ -9618,7 +9669,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-62",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-63",
@@ -9639,7 +9691,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-63",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-64",
@@ -9660,7 +9713,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-64",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-65",
@@ -9681,7 +9735,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-65",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-66",
@@ -9702,7 +9757,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-66",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-67",
@@ -9723,7 +9779,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-67",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-68",
@@ -9744,7 +9801,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-68",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-01",
@@ -10853,7 +10911,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-01",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-02",
@@ -10874,7 +10933,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-02",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-03",
@@ -10895,7 +10955,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-03",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-04",
@@ -10916,7 +10977,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-04",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-05",
@@ -10937,7 +10999,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-05",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-06",
@@ -10958,7 +11021,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-06",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-07",
@@ -10979,7 +11043,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-07",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-08",
@@ -11000,7 +11065,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-08",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-09",
@@ -11021,7 +11087,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-09",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-10",
@@ -11042,7 +11109,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-10",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-11",
@@ -11063,7 +11131,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-11",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-12",
@@ -11084,7 +11153,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-12",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-13",
@@ -11105,7 +11175,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-13",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-14",
@@ -11126,7 +11197,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-14",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-15",
@@ -11147,7 +11219,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-15",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-16",
@@ -11168,7 +11241,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-16",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-17",
@@ -11189,7 +11263,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-17",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-18",
@@ -11210,7 +11285,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-18",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-19",
@@ -11231,7 +11307,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-19",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-20",
@@ -11252,7 +11329,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-20",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-21",
@@ -11273,7 +11351,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-21",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-22",
@@ -11294,7 +11373,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-22",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-23",
@@ -11315,7 +11395,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-23",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-24",
@@ -11336,7 +11417,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-24",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-25",
@@ -11357,7 +11439,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-25",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-26",
@@ -11378,7 +11461,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-26",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-27",
@@ -11399,7 +11483,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-27",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-28",
