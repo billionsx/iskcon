@@ -1,0 +1,30 @@
+390-movement меню раскрытие: кадров 48, медиана 16.0, худший 76.0 мс
+.gn-top 0,50,390,46 28px/28px 0.196px 600 rgb(232, 232, 237) Mahābhāva Dhāma
+.gn-top 0,96,390,46 28px/28px 0.196px 600 rgb(232, 232, 237) Gaurāṅga Līlā
+.gn-top 0,142,390,46 28px/28px 0.196px 600 rgb(232, 232, 237) Paramparā
+.gn-top 0,188,390,46 28px/28px 0.196px 600 rgb(232, 232, 237) History
+.gn-top 0,234,390,46 28px/28px 0.196px 600 rgb(232, 232, 237) Personalities
+.gn-top 0,280,390,46 28px/28px 0.196px 600 rgb(232, 232, 237) Goloka
+.gn-top 0,326,390,46 28px/28px 0.196px 600 rgb(232, 232, 237) Sampradāyas
+.gn-top 0,372,390,46 28px/28px 0.196px 600 rgb(232, 232, 237) Books
+390-movement раздел 3: кадров 46, медиана 16.0, худший 20.0 мс
+390-movement раздел 5: кадров 44, медиана 16.0, худший 26.0 мс
+390-movement раздел 8: кадров 45, медиана 16.0, худший 24.0 мс
+390-movement назад: gn open full was |  | Books
+390-movement меню закрытие: кадров 58, медиана 16.0, худший 20.0 мс
+390-movement после закрытия: gn |  | Menu
+390-movement Enter: gn open full |  | Close
+390-movement Escape: gn |  | Menu
+390-movement содержание: кадров 27, медиана 26.0, худший 155.0 мс
+.nx a 24.4,371.2,341.3,58 21px/25px 0.231px 600 rgb(232, 232, 237) How Mahābhāva Dhāma appe
+.nx a 24.4,486.2,77.7,29 14px/18px -0.224px 600 rgb(232, 232, 237) Who is here
+.nx a 24.4,515.2,237.5,29 14px/18px -0.224px 600 rgb(232, 232, 237) Prauḍhā Māyā Devī and Vṛ
+.nx a 24.4,601.2,164,29 14px/18px -0.224px 600 rgb(232, 232, 237) How this love reached us
+.nx a 24.4,630.2,176.2,29 14px/18px -0.224px 600 rgb(232, 232, 237) Śrīla Bhaktivinoda Ṭhāku
+.nx a 24.4,659.2,176.6,29 14px/18px -0.224px 600 rgb(232, 232, 237) Books by Śrīla Prabhupād
+.nx a 24.4,688.2,147.9,29 14px/18px -0.224px 600 rgb(232, 232, 237) GAURANGA! The book
+.nx h3 24.4,345.2,341.3,18 14px/18px -0.224px 400 rgb(134, 134, 139) History
+.nx h3 24.4,460.2,341.3,18 14px/18px -0.224px 400 rgb(134, 134, 139) Personalities
+.nx h3 24.4,575.2,341.3,18 14px/18px -0.224px 400 rgb(134, 134, 139) More pages
+.nx h2 24.4,278.2,341.3,36 30.030001px/36px 0.128px 600 rgb(245, 245, 247) Next
+390-movement «Дальше» /lineage → /lineage | How this love reached us. Mahābhāva Dhāma | 0
