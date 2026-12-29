@@ -50,7 +50,7 @@ type Scene = { proofs?: Proof[] } & (
   | Turn
   | { t: "vision"; fx: VisionFx; parts: VisionPart[]; legend?: string; chapter?: string; of?: number }
   | Tide
-  | { t: "prophecy"; say: string; more: string; translit: string; verse: string; source: string; close: string; sign: string }
+  | { t: "prophecy"; say: string; more: string; crown: string; means: string; translit: string; verse: string; source: string; close: string; sign: string }
   | { t: "clip"; src: string; poster: string; dur?: number; eyebrow?: string; title: string; paras: string[]; sign: string }
   | { t: "road"; title: string; stops: Stop[] }
   | { t: "essay"; title: string | null; byline: string | null; paras: string[]; link: string | null }
@@ -347,11 +347,12 @@ function Film({ id }: { id: string }) {
 
 const PlayMark = () => <span className="mds-film-play"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>;
 
-/** Предсказание в две ступени (слово владельца 28.12.2026): стих, пока огни загораются; когда они обошли всю Землю, его исполнение. */
+/** Предсказание в три ступени: стих, пока огни загораются; когда они обошли всю Землю, его исполнение (слово владельца 28.12.2026);
+ *  за ним титул и его значение (слово владельца 29.12.2026: «Ачарья Широмани»). */
 function Prophecy({ s }: { s: Extract<Scene, { t: "prophecy" }> }) {
   return (
     <>
-      <Pin len={3.2} steps={2} className="mds-earth">
+      <Pin len={4.2} steps={3} className="mds-earth">
         <GlobeCanvas />
         <small>{typo("Огни: города с храмами и центрами ИСККОН")}</small>
         <figure className="mds-steps">
@@ -361,6 +362,7 @@ function Prophecy({ s }: { s: Extract<Scene, { t: "prophecy" }> }) {
             <Sign text={s.source} />
           </div>
           <div {...at(1)}><h2>{typo(own(s.say))}</h2><p>{typo(own(s.more))}</p></div>
+          <div {...at(2)}><h2>{typo(own(s.crown))}</h2><p>{typo(own(s.means))}</p></div>
         </figure>
       </Pin>
       <section className="mds-scene"><div className="mds-col" style={{ maxWidth: "var(--column)" }}>

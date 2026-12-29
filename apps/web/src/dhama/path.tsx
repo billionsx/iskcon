@@ -49,7 +49,7 @@ export const STAGES: Stage[] = [
   { name: "mahābhāva", ru: "признаки, которые явил Гауранга Махапрабху", vine: "", at: "",
     text: "«Он цепенел, Его бросало в дрожь, Он покрывался испариной, бледнел, проливал потоки слез, и голос Его прерывался. Все Его существование было пронизано духовным счастьем».", sign: M + "2, стих 72", img: "/media/site/acharya/gauranga-arati.jpg", ar: [1544, 1004], alt: "Гауранга Махапрабху" },
 ];
-const N = STAGES.length, SPAN = N + 0.8, LIGHT = N - 2;   // LIGHT — ступень, с которой экран залит сиянием
+const N = STAGES.length, SPAN = N + 0.8, LIGHT = N - 2;   // LIGHT — ступень, с которой лиана уступает место махабхаве
 
 /* ── лиана ── */
 const seeded = (s: number) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
@@ -200,16 +200,15 @@ export const drawPath: Draw = (g, w, h, p, t) => {
   /* внизу лиана тает под словами */
   g.globalAlpha = 1;
   if (!wide && q > 3) { g.globalCompositeOperation = "destination-out"; g.globalAlpha = smooth(q - 3); const f = g.createLinearGradient(0, h * (EARTH + 0.005), 0, h * (EARTH + 0.05)); f.addColorStop(0, "rgba(0,0,0,0)"); f.addColorStop(1, "rgba(0,0,0,1)"); g.fillStyle = f; g.fillRect(0, h * (EARTH + 0.005), w, h); g.globalAlpha = 1; }
-  if (flood > 0) { g.globalCompositeOperation = "destination-out"; g.globalAlpha = smooth((flood - 0.35) / 0.65); g.fillStyle = "rgb(0,0,0)"; g.fillRect(0, 0, w, h); g.globalAlpha = 1; }   // у махабхавы лиана вся становится светом
+  if (flood > 0) { g.globalCompositeOperation = "destination-out"; g.globalAlpha = smooth((flood - 0.35) / 0.65); g.fillStyle = "rgb(0,0,0)"; g.fillRect(0, 0, w, h); g.globalAlpha = 1; }   // у махабхавы лиана уходит, остаются образ и слово
 
-  /* сияние: искра у семени, лучи на ступени бхавы, а у махабхавы — весь экран */
-  g.globalCompositeOperation = "destination-over"; const cx = tip > 0.2 ? bend(tip) * (1 - flood) + (wide ? w * 0.42 : w / 2) * flood : ox; const cy = top + (h * 0.44 - top) * flood;
+  /* сияние: искра у семени, лучи на ступени бхавы, у махабхавы — тихий отсвет за образом */
+  g.globalCompositeOperation = "destination-over"; const cx = tip > 0.2 ? bend(tip) * (1 - flood) + (w < 735 ? w * 0.36 : w / 2) * flood : ox; const cy = top + (h * (w < 735 ? 0.24 : 0.32) - top) * flood;   // у махабхавы фон тот же чёрный, а за образом остаётся тихий золотой отсвет
   const rays = smooth((q - 6.8) / 0.9) * (1 - flood);
-  const far = Math.max(w, h); const R = far * (0.24 + 0.18 * smooth(q / 9) + 0.12 * smooth((q - 8) / 6) + 1.5 * flood); const a = 0.62 + 0.23 * smooth(q / 9);
+  const far = Math.max(w, h); const R = far * (0.24 + 0.18 * smooth(q / 9) + 0.12 * smooth((q - 8) / 6)); const a = (0.62 + 0.23 * smooth(q / 9)) * (1 - 0.68 * flood);
   if (rays > 0.01) for (const dir of [1, -0.6]) { const s = rayfan(); const r = R * 0.95; g.save(); g.translate(cx, cy); g.rotate(t * 0.03 * dir + dir); g.globalAlpha = rays * (0.5 + 0.12 * Math.sin(t * 0.8 + dir * 2)); g.drawImage(s, -r, -r, r * 2, r * 2); g.restore(); }
-  g.globalAlpha = 1; const f = g.createRadialGradient(cx, cy, 0, cx, cy, R); const al = (k: number) => (k * (a + (1 - a) * flood)).toFixed(3);
-  f.addColorStop(0, `rgba(255,${Math.round(214 + 36 * flood)},${Math.round(122 + 108 * flood)},${al(0.62 + 0.38 * flood)})`); f.addColorStop(0.16, `rgba(244,190,84,${al(0.36 + 0.64 * flood)})`.replace("244,190,84", flood > 0.02 ? `${Math.round(244 + 11 * flood)},${Math.round(190 + 44 * flood)},${Math.round(84 + 92 * flood)}` : "244,190,84"));
-  f.addColorStop(0.4, `rgba(${Math.round(190 + 54 * flood)},${Math.round(132 + 72 * flood)},${Math.round(34 + 66 * flood)},${al(0.13 + 0.87 * flood)})`); f.addColorStop(1, `rgba(${Math.round(120 + 90 * flood)},${Math.round(80 + 70 * flood)},${Math.round(14 + 30 * flood)},${al(flood)})`);
+  g.globalAlpha = 1; const f = g.createRadialGradient(cx, cy, 0, cx, cy, R); const al = (k: number) => (k * a).toFixed(3);
+  f.addColorStop(0, `rgba(255,214,122,${al(0.62)})`); f.addColorStop(0.16, `rgba(244,190,84,${al(0.36)})`); f.addColorStop(0.4, `rgba(190,132,34,${al(0.13)})`); f.addColorStop(1, "rgba(120,80,14,0)");
   g.fillStyle = f; g.fillRect(0, 0, w, h);
   g.globalCompositeOperation = "source-over";
 };
