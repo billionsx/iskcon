@@ -1,6 +1,6 @@
 name: library-compile (собранные страницы → текст для чтения и оглавления)
 
-# Берёт страницы из закрытой части хранилища (library/raw/), кладёт текст кусками в library/text/<книга>/<язык>/<сборка>/, а оглавления
+# Берёт страницы из закрытой части хранилища (library/raw/), кладёт текст кусками в library/app/<книга>/<язык>/<сборка>/, а список открытых сборок
 # (без текста книг) отправляет в ветку library/data. Старые сборки не стираются: открытая у человека книга продолжает читаться.
 # В журнале только счётчики. Режим mask показывает разбор страниц, где каждая буква заменена на «x».
 on:
@@ -29,7 +29,7 @@ jobs:
         if: always() && !inputs.mask
         run: |
           git config user.name "library"; git config user.email "library@users.noreply.github.com"
-          git add apps/web/src/dhama/books/data
+          git add apps/web/src/library/ready.json
           git diff --cached --quiet && exit 0
           git commit -qm "Библиотека: оглавления книг ($(date -u +%F)) [skip ci]"
           git push -f origin HEAD:refs/heads/library/data

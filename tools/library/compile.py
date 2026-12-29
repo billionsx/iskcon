@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Книги Шрилы Прабхупады: из собранных страниц (R2, library/raw/) в текст для чтения (R2, library/text/) и оглавления для сайта.
+"""Книги Шрилы Прабхупады: из собранных страниц (R2, library/raw/) в текст для экранов чтения (R2, library/app/<книга>/<язык>/<сборка>/).
 
 Текст не меняется ни в одной букве: снимается только разметка страницы, остаются абзацы, стихи, курсив и жирный.
-Оглавления (имена глав, номера стихов, размеры, без текста книг) ложатся в apps/web/src/dhama/books/data/<книга>.<язык>.json.
+Какая сборка открыта на сайте, решает apps/web/src/library/ready.json: язык → книга → сборка и счёт глав и стихов. Старые сборки не стираются.
 В журнал идут только счётчики и список того, чего не хватает: текстов книг в журнале нет.
 
   python tools/library/compile.py en/noi ru/noi …            собрать и положить в хранилище
@@ -16,9 +16,11 @@ from pathlib import Path
 from bs4 import BeautifulSoup, Comment, NavigableString
 
 REPO = Path(__file__).resolve().parents[2]
-DATA = REPO / "apps/web/src/dhama/books/data"
-RAW, TEXT = "library/raw/", "library/text/"
-VERSE_CUT, PROSE_CUT, SHARD = 40_000, 80_000, 70_000
+READY = REPO / "apps/web/src/library/ready.json"
+RAW, TEXT = "library/raw/", "library/app/"
+SHARD = 24_000
+WORK = {"nod": "brs"}      # шифр книги в приложении, где он другой
+NUMBERED = re.compile(r"^(text|texts|mantra|verse|invocation|текст|тексты|мантра|стих|обращение|призывание|воззвание)\b", re.I)
 BLOCK = {"div", "p", "h1", "h2", "h3", "h4", "h5", "ul", "ol", "li", "table", "tbody", "thead", "tr", "td", "th", "blockquote", "section", "article", "figure", "hr", "nav", "dl", "dt", "dd"}
 INLINE = {"em": "i", "i": "i", "strong": "b", "b": "b"}
 AREA = {"devanagari": "d", "bengali": "d", "verse_text": "s", "synonyms": "w", "translation": "r"}
@@ -176,7 +178,8 @@ def token_plain(s):
 
 
 def compile_book(st, root):
-    lang, book = root.split("/"); have = st.list(root)
+    """Книга в том виде, в каком её берут экраны ISKCON ONE LOVE: оглавление, лист главы (номер и перевод), стих целиком, глава целиком (печать), указатель слов."""
+    lang, book = root.split("/"); have = st.list(root); work = WORK.get(book, book)
     if root not in have: print(f"::error::{root}: книга не собрана"); return None
     with ThreadPoolExecutor(24) as ex: raw = dict(zip(sorted(have), ex.map(st.get, sorted(have))))
     lost, notes, layers = [], [], Counter()
@@ -184,82 +187,112 @@ def compile_book(st, root):
     top = page(root); groups, chapters = [], []
     cid = lambda p: ".".join(p.split("/")[2:])
 
-    def chapter(p, k, t, bl, vs=None): chapters.append({"id": cid(p), "k": k, "t": t, "b": bl, **({"v": vs} if vs else {})})
+    def chapter(p, k, t, bl, vs=None):
+        chapters.append({"id": cid(p), "k": k, "t": t, "b": bl, "v": vs or [], "g": groups[-1]["id"] if groups and cid(p).startswith(groups[-1]["id"] + ".") else ""})
 
     def verse(pg, label=""):
         n = pg.path.split("/")[-1]; bl, got = pg.verse_blocks(n)
         layers.update(got)
         if "r" not in got: notes.append(f"{cid(pg.path)}: нет перевода")
-        return n, bl
+        return {"n": n, "l": label, "b": bl[1:]}
 
     def node(pg, label):
-        kids = [(p, l) for p, l in pg.kids]
+        kids = list(pg.kids)
         if not kids: chapter(pg.path, pg.kick, pg.title or label, pg.intro); return
         first = [q for q in (page(p) for p, _ in kids) if q]; by = {q.path: q for q in first}
         if first and all(q.verse for q in first) and pg.path != root:      # глава из стихов
-            bl, vs = list(pg.intro), []
-            for p, _ in kids:
-                if p in by: n, b = verse(by[p]); vs.append(n); bl += b
-            chapter(pg.path, pg.kick, pg.title or label, bl, vs); return
-        if pg.path != root: groups.append({"id": cid(pg.path), "t": pg.title or label, "k": pg.kick, "from": len(chapters)})
-        if pg.intro: chapter(pg.path + "/0" if pg.path != root else root + "/title", "", pg.title, pg.intro)
+            chapter(pg.path, pg.kick, pg.title or label, list(pg.intro), [verse(by[p], l) for p, l in kids if p in by]); return
+        if pg.path != root: groups.append({"id": cid(pg.path), "t": pg.title or label, "k": pg.kick})
+        if pg.intro: chapter(pg.path + "/about", "", pg.title, pg.intro)
+        row = None
         for p, l in kids:
             q = by.get(p)
-            if not q: continue
-            if q.verse: n, b = verse(q); chapter(p, "", l, b, [n])
-            else: node(q, l)
+            if not q: row = None; continue
+            if q.verse:
+                # стихи прямо в книге («Нектар наставлений», «Шри Ишопанишад») — одна глава; у «Молитв царицы Кунти» у каждого стиха своё имя, это главы
+                own = not NUMBERED.match(re.sub(r"<[^>]+>", "", l))
+                if own: x = verse(q, l); chapter(p, q.kick, l, x["b"]); row = None
+                elif row is None: chapter(pg.path + "/1", "", pg.title, [], [verse(q, l)]); row = chapters[-1]
+                else: row["v"].append(verse(q, l))
+            else: row = None; node(q, l)
     node(top, "")
-    # стихи идут подряд?
+    seen = Counter(c["id"] for c in chapters)
+    for i, n in seen.items():
+        if n > 1: notes.append(f"глава {i} встретилась {n} раза")
+    # главы до первой части и после последней (предисловия у «Бхагаватам» и «Чаритамриты») стоят в ближайшей части
+    if groups:
+        for i, c in enumerate(chapters):
+            if not c["g"]:
+                near = next((x["g"] for x in chapters[i:] if x["g"]), "") or next((x["g"] for x in reversed(chapters[:i]) if x["g"]), "")
+                c["g"], c["id"] = near, near + "." + c["id"]
     for c in chapters:
-        vs = c.get("v") or []; last = 0
-        if len(vs) < 2: continue
-        for v in vs:
-            m = re.fullmatch(r"(\d+)(?:-(\d+))?", v)
-            if not m: notes.append(f"{c['id']}.{v}: номер не разобран"); continue
-            if int(m[1]) != last + 1: notes.append(f"{c['id']}: после {last} идёт {v}")
+        c["n"] = c["id"].split(".")[-1]
+        if groups and c["id"].count(".") != 1: notes.append(f"{c['id']}: глубина адреса")
+        last = 0
+        for x in c["v"]:
+            m = re.fullmatch(r"(\d+)(?:-(\d+))?", x["n"])
+            if not m: notes.append(f"{c['id']}.{x['n']}: номер не разобран"); continue
+            if int(m[1]) != last + 1: notes.append(f"{c['id']}: после {last} идёт {x['n']}")
             last = int(m[2] or m[1])
-    empty = [c["id"] for c in chapters if not c["b"]]
-    # куски: стих и абзац не режутся
-    chunks, words = [], 0; vocab = defaultdict(list)
+    empty = [c["id"] for c in chapters if not c["b"] and not c["v"]]
+    # ── то, что берут экраны ──
+    size = lambda bl: sum(len(bare(b[1]).replace("\n", "")) for b in bl); count = lambda bl: sum(len(bare(b[1]).split()) for b in bl)
+    pre = lambda c, n: (c["id"] + "." if len(chapters) > 1 or groups else "") + n
+    order = [(c, x) for c in chapters for x in c["v"]]; ref = {id(x): pre(c, x["n"]) for c, x in order}
+    out, vocab, units, words, chars = {}, defaultdict(list), [], 0, 0
+    join = lambda bl, k: "\n".join(bare(b[1]) for b in bl if b[0] == k and len(b) == 2) or None
+
+    def full(c, x):
+        bl = x["b"]
+        return {"ref": ref[id(x)], "label": x["l"], "devanagari": join(bl, "d"), "translit": join(bl, "s"), "tokens": [], "words": next((b[1] for b in bl if b[0] == "w"), None),
+                "translation": join(bl, "r"), "purport": None, "blocks": [b[:2] for b in bl if len(b) > 2], "extra": [b for b in bl if len(b) == 2 and b[0] not in "dswr"] or None}
+    for i, (c, x) in enumerate(order):
+        f = full(c, x)
+        if not f["extra"]: del f["extra"]
+        else: notes.append(f"{f['ref']}: строки вне частей стиха {len(f['extra'])}")
+        out[f"v/{f['ref']}"] = {**f, "division": f"{work}.{c['id']}", "division_number": c["n"], "source_url": None,
+                                "prev": ref[id(order[i - 1][1])] if i else None, "next": ref[id(order[i + 1][1])] if i + 1 < len(order) else None}
+        x["f"] = f
     for c in chapters:
-        c["s"] = []; cur, b0, size = [], 0, 0
-        cut = VERSE_CUT if c.get("v") and len(c["v"]) > 1 else PROSE_CUT
-        def flush(end):
-            nonlocal cur, b0, size
-            if cur: c["s"].append([len(chunks), b0, len(cur), size]); chunks.append({"c": c["id"], "o": b0, "b": cur})
-            cur, b0, size = [], end, 0
-        for j, b in enumerate(c["b"]):
-            n = len(bare(b[1]).replace("\n", ""))
-            if size > cut and (b[0] == "n" or (cut == PROSE_CUT and (b[0] == "h" or size > cut * 1.3))): flush(j)
-            cur.append(b); size += n; words += len(bare(b[1]).split()) if b[0] != "n" else 0
-        if c["s"] and size < cut * .3:      # короткий хвост остаётся с предыдущим куском
-            q = c["s"][-1]; q[2] += len(cur); q[3] += size; chunks[-1]["b"] += cur; cur = []
-        flush(len(c["b"]))
-    for i, ch in enumerate(chunks):
-        seen = set()
-        for b in ch["b"]:
-            if b[0] in "dn": continue
-            seen.update(w for w in re.findall(r"[^\W_]+", token_plain(bare(b[1]))) if len(w) > 1)
-        for w in seen: vocab[w].append(i)
-    shards, starts, cur, size = [], [], {}, 0
+        nw = count(c["b"]) + sum(count(x["b"]) for x in c["v"]); c["w"] = nw; words += nw; chars += size(c["b"]) + sum(size(x["b"]) for x in c["v"])
+        head = {"id": f"{work}.{c['id']}", "number": c["n"], "title": c["t"], "kick": c["k"], **({"intro": [b[:2] for b in c["b"]]} if c["v"] and c["b"] else {})}
+        if c["v"]:
+            out[f"l/{c['id']}"] = {**head, "verses": [{"ref": x["f"]["ref"], "label": x["l"], "devanagari": None, "translit": None, "tokens": [], "translation": x["f"]["translation"], "purport": None} for x in c["v"]]}
+            out[f"c/{c['id']}"] = {**head, "verses": [x["f"] for x in c["v"]]}
+        else: out[f"l/{c['id']}"] = {**head, "blocks": [b[:2] for b in c["b"]]}
+        for u, bl in ([(x["f"]["ref"], x["b"]) for x in c["v"]] if c["v"] else [("@" + c["id"], [])]) + ([("@" + c["id"], c["b"])] if c["b"] else []):
+            if not bl: continue
+            k = len(units); units.append(u); seen = set()
+            for b in bl:
+                if b[0] != "d": seen.update(w for w in re.findall(r"[^\W_]+", token_plain(bare(b[1]))) if len(w) > 1)
+            for w in seen: vocab[w].append(k)
+    shards, starts, cur, n0 = [], [], {}, 0
     for w in sorted(vocab):
         ids = vocab[w]; ids = [ids[0]] + [b - a for a, b in zip(ids, ids[1:])]; n = len(w) + 4 + sum(len(str(x)) + 1 for x in ids)
-        if cur and size + n > SHARD: shards.append(cur); cur, size = {}, 0
+        if cur and n0 + n > SHARD: shards.append(cur); cur, n0 = {}, 0
         if not cur: starts.append(w)
-        cur[w] = ids; size += n
+        cur[w] = ids; n0 += n
     if cur: shards.append(cur)
-    rev = hashlib.sha256(json.dumps(chunks, ensure_ascii=False).encode()).hexdigest()[:10]
+    out["x"] = {"starts": starts, "units": units}
+    out.update({f"x/{i}": s for i, s in enumerate(shards)})
+    row = lambda c: {"id": f"{work}.{c['id']}", "number": c["n"], "title_ru": c["t"], "title_en": "", "source_url": "", "verses": len(c["v"]) or max(1, round(c["w"] / 250)), "words": c["w"], **({} if c["v"] else {"prose": 1})}
+    toc = {"name": top.title}
+    if groups: toc["divisions"] = [{"id": f"{work}.{g['id']}", "slug": g["id"], "number": g["id"], "kick": g["k"], "title_ru": g["t"], "chapters": [row(c) for c in chapters if c["g"] == g["id"]]} for g in groups]
+    else: toc["chapters"] = [row(c) for c in chapters]
+    out["toc"] = toc
+    rev = hashlib.sha256(json.dumps(out, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:10]
     where = f"{book}/{lang}/{rev}/"
-    with ThreadPoolExecutor(24) as ex: list(ex.map(lambda x: st.put(where + x[0], x[1]), [(f"{i}.json", c) for i, c in enumerate(chunks)] + [(f"x{i}.json", s) for i, s in enumerate(shards)]))
-    man = {"id": book, "lang": lang, "rev": rev, "title": top.title, "chars": sum(s[3] for c in chapters for s in c["s"]), "words": words, "verses": sum(len(c.get("v") or []) for c in chapters), "layers": "".join(k for k in "dswrk" if layers[k]), "groups": groups, "x": starts,
-           "ch": [{k: c[k] for k in ("id", "k", "t", "v", "s") if c.get(k)} for c in chapters]}
-    kinds = Counter(b[0] + ("k" if len(b) > 2 else "") for c in chunks for b in c["b"])
-    print(f"::notice::{root}: глав {len(chapters)}, разделов {len(groups)}, стихов {man['verses']}, слов {words}, кусков {len(chunks)}, указателей {len(shards)}, слои {dict(layers)}, блоки {dict(kinds)}")
+    with ThreadPoolExecutor(32) as ex: list(ex.map(lambda x: st.put(where + x[0] + ".json", x[1]), out.items()))
+    nv = len(order); man = {"id": book, "lang": lang, "rev": rev, "title": top.title, "words": words, "verses": nv, "chapters": len(chapters), **({"parts": len(groups)} if groups else {}), **({} if nv else {"prose": 1}),
+                            "keys": {"c": [c["id"] for c in chapters], "v": [r for r in ref.values()]}}
+    kinds = Counter(b[0] for c in chapters for bl in [c["b"], *[x["b"] for x in c["v"]]] for b in bl)
+    print(f"::notice::{root}: глав {len(chapters)}, частей {len(groups)}, стихов {nv}, слов {words}, указателей {len(shards)}, слои {dict(layers)}, блоки {dict(kinds)}, файлов {len(out)}, сборка {rev}")
+    print("  начало глав:", [(c["id"], c["k"], c["t"][:40]) for c in chapters[:9]], "части:", [(g["id"], g["k"], g["t"][:40]) for g in groups[:14]], "подписи стихов:", [x["l"] for _, x in order[:3]] + [x["l"] for _, x in order if "-" in x["n"]][:2])
     print(f"  лишние страницы вне оглавления: {len(raw)} {sorted(raw)[:8]}")
     if lost: print(f"::warning::{root}: в оглавлении есть, а страницы нет: {len(lost)} {lost[:12]}")
     if empty: print(f"::warning::{root}: пустые главы {empty[:20]}")
     if notes: print(f"::warning::{root}: {len(notes)} замечаний: " + "; ".join(notes[:60]))
-    man["bad"] = len(lost) + len(empty)
+    man["bad"] = len(lost) + len(empty) + sum("встретилась" in x or "глубина" in x for x in notes)
     return man
 
 
@@ -274,20 +307,21 @@ def main(a):
             print("==", p, "|", pg.kick, "|", pg.title, "| страниц ниже:", len(pg.kids), pg.kids[:2])
             for b in bl[:14]: print("  ", b[0], *b[2:], x(b[1])[:260])
         print(dict(odd)); return 0
-    data = Path(out) if out else DATA; data.mkdir(parents=True, exist_ok=True); bad = 0
+    ready = json.loads(READY.read_text()) if READY.exists() else {"en": {}, "ru": {}}; bad, got = 0, {}
+    if out: ready = {"en": {}, "ru": {}}
     for r in books:
         m = compile_book(st, r)
         if not m: bad += 1; continue
-        if m.pop("bad"): bad += 1; print(f"::warning::{r}: не полна, оглавление не записано"); continue
-        (data / f"{m['id']}.{m['lang']}.json").write_text(json.dumps(m, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        keys = m.pop("keys"); got[r] = keys
+        if m.pop("bad"): bad += 1; print(f"::warning::{r}: не полна, в ready.json не записана"); continue
+        ready[m["lang"]][m["id"]] = {k: m[k] for k in ("rev", "words", "verses", "chapters", "parts", "prose") if k in m}
     # два языка рядом
-    for f in sorted(data.glob("*.en.json")):
-        r = f.with_name(f.name.replace(".en.", ".ru."))
-        if not r.exists(): continue
-        e, u = json.loads(f.read_text()), json.loads(r.read_text()); ids = lambda m: [c["id"] for c in m["ch"]]
-        vs = lambda m: {f"{c['id']}.{v}" for c in m["ch"] for v in c.get("v", [])}
-        d = [x for x in ids(e) if x not in ids(u)], [x for x in ids(u) if x not in ids(e)], sorted(vs(e) ^ vs(u))
-        print(f"{e['id']}: главы только по-английски {d[0][:20]}, только по-русски {d[1][:20]}, стихи расходятся {len(d[2])} {d[2][:14]}")
+    for r in [x for x in got if x.startswith("en/") and "ru/" + x[3:] in got]:
+        e, u = got[r], got["ru/" + r[3:]]
+        for k, name in (("c", "главы"), ("v", "стихи")):
+            print(f"{r[3:]}: {name}: только по-английски {[x for x in e[k] if x not in set(u[k])][:24]}, только по-русски {[x for x in u[k] if x not in set(e[k])][:24]}")
+    f = Path(out) / "ready.json" if out else READY; f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(ready, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print("необычное в разметке:", dict(odd.most_common(40)))
     return 1 if bad and not out else 0
 
