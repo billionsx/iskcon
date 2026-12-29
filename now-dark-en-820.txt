@@ -1,0 +1,25 @@
+высота 26039
+hero 48 1354
+birth 1402 1210
+ages 2612 2320
+stage 4932 232
+turn 5165 3300
+god 8465 203
+puri 8668 1509
+son 10176 2607
+prayer 12783 377
+saint 13161 662
+guru 13823 232
+name 14055 326
+dream 14381 260
+light 14641 3740
+found 18381 232
+rupee 18614 596
+godruma 19210 687
+hand 19897 472
+books 20369 1246
+west 21615 865
+lands 22480 1158
+close 23638 1058
+ведёт прокрутка: true
+шрифты: Georgia, "Gentium Book Plus", "Times New Roman", serif · "SF Pro Display", -apple-system, BlinkMacSystemFont, system-
