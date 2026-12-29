@@ -1,10 +1,10 @@
 // Книга «GAURANGA!» в настоящем Safari (раннер macOS): снимки страницы книги и чтения на трёх экранах и проверка всех удобств.
-//   node book-gauge.mjs <папка сайта> <iphone|ipad|mac>   — снимки в out/shots, находки в out/<экран>.txt
+//   node book-gauge.mjs <папка сайта> <iphone|se|ipad|ipadl|mac>, а с LIVE=https://… проверяет живой сайт   — снимки в out/shots, находки в out/<экран>.txt
 import fs from "node:fs"; import http from "node:http"; import path from "node:path"; import { webkit } from "playwright";
 const [root, dev] = process.argv.slice(2), D = { iphone: [402, 714, 3, true], se: [375, 553, 2, true], ipad: [820, 1100, 2, true], ipadl: [1180, 740, 2, true], mac: [1440, 800, 1, false] }[dev], [w, h, dpr, touch] = D;
 const T = { html: "text/html; charset=utf-8", css: "text/css", js: "text/javascript", webp: "image/webp", svg: "image/svg+xml", jpg: "image/jpeg", png: "image/png" };
 const srv = http.createServer((q, r) => { const u = new URL(q.url, "http://x").pathname, m = /^\/(ru\/)?gauranga-book(\/read)?$/.exec(u), f = path.join(root, m ? `book-pages/${m[1] ? "ru" : "en"}-${m[2] ? "read" : "index"}.html` : u); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; } r.writeHead(200, { "content-type": T[f.split(".").pop()] ?? "application/octet-stream" }); fs.createReadStream(f).pipe(r); }).listen(0);
-const O = `http://localhost:${srv.address().port}`, bad = [], note = []; fs.mkdirSync("out/shots", { recursive: true });
+const O = process.env.LIVE || `http://localhost:${srv.address().port}`, bad = [], note = []; fs.mkdirSync("out/shots", { recursive: true });
 const b = await webkit.launch(); let n = 0;
 const open = async (url, scheme = "light") => { const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dpr, isMobile: touch, hasTouch: touch, colorScheme: scheme }), p = await c.newPage(); p.on("pageerror", (e) => bad.push("ОШИБКА " + e.message)); p.on("response", (r) => { if (r.status() > 399) bad.push(r.status() + " " + r.url()); }); await p.goto(O + url); await p.waitForTimeout(700); return p; };
 const shot = async (p, name) => p.screenshot({ path: `out/shots/${dev}-${String(n++).padStart(2, "0")}-${name}.jpg`, type: "jpeg", quality: 80 });

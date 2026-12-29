@@ -9,6 +9,7 @@ on:
 permissions: { contents: write }
 jobs:
   build:
+    if: github.ref_name != 'book/live'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -69,7 +70,7 @@ jobs:
   # снимки складываются в ветку, как у dhama-gauge
   collect:
     needs: safari
-    if: always()
+    if: always() && github.ref_name != 'book/live'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -77,3 +78,23 @@ jobs:
         with: { path: out, pattern: "shots-*", merge-multiple: true }
       - env: { TOKEN: "${{ github.token }}" }
         run: cd out && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Снимки книги [skip pdf]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" HEAD:refs/heads/book-shots
+  # живой сайт после выхода: ветка book/live
+  live:
+    if: github.ref_name == 'book/live'
+    runs-on: macos-15
+    timeout-minutes: 15
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Адреса и файлы
+        run: |
+          S=https://mahabhava.com; pip3 install -q --break-system-packages epubcheck pymupdf
+          for u in /gauranga-book /ru/gauranga-book /gauranga-book/read /ru/gauranga-book/read /en/gauranga-book /ru /; do curl -s -o b -w "%{http_code} %{size_download} %{redirect_url} $u " $S$u; grep -o '<title>[^<]*' b | head -1; done
+          for e in epub pdf; do curl -s -D h -o g.$e $S/gauranga-book/GAURANGA.$e; grep -iE '^(HTTP|content-type|content-disposition)' h; cmp g.$e apps/web/public/gauranga-book/GAURANGA.$e && echo "файл $e тот же"; done
+          python3 -c "
+          from epubcheck import EpubCheck; import pymupdf
+          print('EPUB открывается:', EpubCheck('g.epub').valid); d = pymupdf.open('g.pdf'); print('PDF открывается:', len(d), 'страниц;', d[6].get_text()[:60])"
+      - run: mkdir g && cp tools/dhama/book-gauge.mjs g/ && cd g && npm init -y > /dev/null && npm i playwright@1 > /dev/null && npx playwright install webkit
+      - run: cd g && for d in iphone ipad mac; do LIVE=https://mahabhava.com node book-gauge.mjs - $d & done; wait
+      - env: { TOKEN: "${{ github.token }}" }
+        run: cd g/out && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Живая книга [skip pdf]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" HEAD:refs/heads/book-shots-live
