@@ -1934,7 +1934,7 @@ export function VerseBody({ v }: { v: ChapterVerse }) {
         </section>
       )}
       {v.extra && <section style={{ marginBottom: 30 }}><Blocks list={v.extra} /></section>}
-      <section data-pdf-block style={{ marginBottom: hasCommentary ? 30 : 0 }}>
+      <section data-pdf-block data-empty={r.translation ? undefined : ""} style={{ marginBottom: hasCommentary ? 30 : 0 }}>
         <LayerLabel>{tx("Перевод")}</LayerLabel>
         {r.translation ? (
           <div style={{ paddingLeft: 18, borderLeft: `2px solid ${GOLD}` }}>
@@ -2572,7 +2572,7 @@ function VerseReader({ refStr, bookTitle, work = "bg", chapters, hierOrder, hier
               )}
 
               {data.extra && <section style={{ marginBottom: 30 }}><Blocks list={data.extra} /></section>}
-              <section style={{ marginBottom: hasCommentary ? 30 : 8 }}>
+              <section data-empty={evTranslation ? undefined : ""} style={{ marginBottom: hasCommentary ? 30 : 8 }}>
                 <LayerLabel>{tx("Перевод")}{translationIsDemo && <DemoBadge />}</LayerLabel>
                 {evTranslation ? (
                   <div style={{ paddingLeft: 18, borderLeft: `2px solid ${GOLD}` }}>
