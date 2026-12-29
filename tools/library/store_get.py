@@ -15,6 +15,6 @@ def keys(prefix):
         tok = r["NextContinuationToken"]
 def save(job):
     key, to = job; f = out / to; f.parent.mkdir(parents=True, exist_ok=True); f.write_bytes(s3.get_object(Bucket=b, Key=key)["Body"].read())
-jobs = [(k, k) for l, bs in ready.items() for i, r in bs.items() if r["words"] < 200_000 for k in keys(f"library/app/{i}/{l}/{r['rev']}/")] + [(k, k.replace("library/raw/covers/", "library/covers/")) for k in keys("library/raw/covers/")]
+jobs = [(k, k) for l, bs in ready.items() for i, r in bs.items() if r["words"] < 400_000 for k in keys(f"library/app/{i}/{l}/{r['rev']}/")] + [(k, k.replace("library/raw/covers/", "library/covers/")) for k in keys("library/raw/covers/")]
 with ThreadPoolExecutor(32) as ex: list(ex.map(save, jobs))
 print("файлов", len(jobs))

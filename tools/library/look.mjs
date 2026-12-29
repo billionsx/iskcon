@@ -21,16 +21,20 @@ const page = async (scheme = "light") => {
   p.on("response", (r) => { if (r.status() >= 400 && !/\/api\//.test(r.url())) ok(false, `${r.status()} ${r.url().slice(O.length)}`); }); return p;
 };
 const wait = (p, ms = 450) => p.waitForTimeout(ms), shot = async (p, n) => { await wait(p); await p.screenshot({ path: `out/${tag}-${n}.png` }); };
-const go = async (p, u) => { await p.goto(O + u, { waitUntil: "load" }); await p.waitForSelector("#root > *", { timeout: 20000 }).catch(() => ok(false, "пустая страница " + u)); await wait(p, 900); };
+const go = async (p, u) => { await p.goto(O + u, { waitUntil: "load" }); await p.waitForSelector(".lib > *, .lib-paper", { timeout: 20000 }).catch(() => ok(false, "пустая страница " + u)); await wait(p, 900); };
 const wideText = (p, n) => p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1).then((x) => ok(!x, `${n}: ничего не шире экрана`));
 const see = (p, sel, n, t = 6000) => p.waitForSelector(sel, { timeout: t }).then(() => ok(true, n)).catch(() => ok(false, n));
 try {
   for (const [l, R, W] of [["en", "/prabhupada-books", { fav: "Add to favorites", more: "More", next: "Next" }], ["ru", "/ru/prabhupada-books", { fav: "В избранное", more: "Ещё", next: "Вперёд" }]]) {
     const p = await page();
     await go(p, R); await shot(p, `${l}-1-shelf`); await wideText(p, l + " полка");
+    if (w < 834) { await p.locator(".gn-burger").click(); await wait(p, 900); ok(await p.locator(".gn-top").first().isVisible(), l + " меню сайта открывается"); await shot(p, `${l}-0-menu`); await p.locator(".gn-burger").click(); await wait(p, 700); }
+    else { await p.locator(".gn-top").nth(1).focus(); await p.keyboard.press("Tab"); await p.keyboard.press("Enter"); await wait(p, 900); ok(await p.locator(".gn.open").count() === 1, l + " меню сайта открывается"); await shot(p, `${l}-0-menu`); await p.keyboard.press("Escape"); await wait(p, 600); }
+    await p.evaluate(() => document.querySelector(".nx").scrollIntoView()); await wait(p, 1200); await shot(p, `${l}-0-next`); ok(await p.locator(".nx a").count() > 3, l + " внизу полки есть переход дальше");
+    await p.evaluate(() => document.querySelector(".gf").scrollIntoView()); await shot(p, `${l}-0-foot`); await wideText(p, l + " подвал"); ok(await p.evaluate(() => [...document.querySelectorAll(".gf a, .gf h3")].filter((x) => x.offsetParent).every((x) => x.getBoundingClientRect().right <= innerWidth + 1)), l + " подвал виден целиком"); await p.evaluate(() => { document.querySelector(".lib-main").scrollTop = 0; });
     ok(await p.locator(".lib-grid article").count() >= 2, `${l} полка: книг ${await p.locator(".lib-grid article").count()}`);
     await p.evaluate(() => { const m = document.querySelector(".lib-main"); m.scrollTop = m.scrollHeight; }); for (const x of await p.locator(".lib-more > button").all()) await x.click(); await shot(p, `${l}-2-shelf-end`);
-    await go(p, R + "/nectar-of-instruction"); await see(p, ".bk", l + " страница книги"); await shot(p, `${l}-3-book`); await wideText(p, l + " книга");
+    await go(p, R + "/nectar-of-instruction"); await see(p, ".bk", l + " страница книги"); await shot(p, `${l}-3-book`); await wideText(p, l + " книга"); await p.evaluate(() => document.querySelector(".nx").scrollIntoView()); await wait(p, 1200); await shot(p, `${l}-3-book-next`); ok(await p.locator(".gn, .nx, .gf").count() === 3, l + " на странице книги меню, переход и подвал"); await p.evaluate(() => { document.querySelector(".lib-main").scrollTop = 0; });
     for (const [i, x] of (await p.locator("[data-book-tabs] button").all()).entries()) if (i) { await x.click(); await shot(p, `${l}-4-tab${i}`); }
     await go(p, R + "/nectar-of-instruction/1"); await see(p, ".rd-chapter", l + " глава"); await shot(p, `${l}-5-chapter`); await wideText(p, l + " глава");
     await go(p, R + "/nectar-of-instruction/1/2"); await see(p, ".rd-verse", l + " стих"); await wait(p, 700); await shot(p, `${l}-6-verse`); await wideText(p, l + " стих");
@@ -44,7 +48,8 @@ try {
     await p.locator(".lib-hit").first().click(); await wait(p, 1200); ok(p.url().split("/").length > 6, l + " из поиска в книгу: " + p.url().slice(O.length)); await shot(p, `${l}-12-from-search`);
     await go(p, R); ok(await p.locator(".lib-today section").count() >= 1, l + " на полке стоит «Продолжить чтение» или цель"); await shot(p, `${l}-13-shelf-after`);
     if (l === "en") { await go(p, R + "/beyond-birth-and-death/1"); await see(p, ".rd-chapter .rd-p", "en проза"); await shot(p, "en-14-prose"); await go(p, R + "/sri-isopanisad/1/invocation"); await see(p, ".rd-verse", "en мантра"); await shot(p, "en-15-mantra"); }
-    const links = await p.evaluate(() => [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href"))); ok(links.every((x) => /^\/(ru)?($|\/?(ru\/)?prabhupada-books)/.test(x)), l + " ссылки наружу только на сайт Дхамы и в книги: " + [...new Set(links)].slice(0, 6).join(" "));
+    const links = await p.evaluate(() => [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href"))); const far = [...new Set(links)].filter((x) => !x.startsWith("/") && !/^https:\/\/(www\.instagram\.com|t\.me)\//.test(x)); ok(!far.length, l + " ссылки ведут только по сайту Дхамы и в её каналы: " + far.slice(0, 6).join(" "));
+    ok(links.filter((x) => (l === "ru" ? /^\/ru(\/|$)/ : /^\/(?!ru(\/|$))/).test(x)).length > 20, l + " с полки есть путь на страницы сайта на своём языке");
     await p.context().close();
     const d = await page("dark"); await go(d, R); await shot(d, `${l}-dark-1`); await go(d, R + "/nectar-of-instruction"); await shot(d, `${l}-dark-2`); await go(d, R + "/nectar-of-instruction/1/1"); await shot(d, `${l}-dark-3`); await d.context().close();
     const t = await page(); await t.setViewportSize({ width: 820, height: 1160 }); await go(t, R + "/print?work=noi&pdf=chapter&n=1&cover=1"); ok(await t.waitForFunction("window.__pdfReady===true", null, { timeout: 20000 }).then(() => 1, () => 0), l + " печать главы готова"); if (dev === "mac") await t.screenshot({ path: `out/${tag}-${l}-print.png`, clip: { x: 0, y: 0, width: 820, height: 2400 }, fullPage: true }); await t.context().close();
@@ -60,6 +65,7 @@ try {
       await go(g, `${R}/${slug}/1`); await g.locator('.rd-page [aria-label="Слушать"]').last().click({ timeout: 5000 }).catch(() => ok(false, `${slug}: нет кнопки «Слушать»`)); await wait(g, 12000);
       const t = await g.evaluate(() => Math.max(0, ...window.__a.map((a) => a.currentTime))); ok(t > 1, `ru запись «${slug}» звучит: ${t.toFixed(1)} с`); await shot(g, `ru-play-${slug}`); await g.context().close();
     }
+    if (process.env.BOOKS?.includes(l + "/bhagavad-gita")) { const g = await page(); for (const [i, x] of ["2/13", "11/10-11", "18/66"].entries()) { await go(g, `${R}/bhagavad-gita/${x}`); await see(g, ".rd-verse", `${l} Гита ${x}`); await shot(g, `new-${l}-gita-${i + 1}`); } await g.context().close(); }
     /* файл кода не пришёл (src/ui/guard.js): одна перезагрузка, потом экран с кнопкой, без круга */
     for (const [n, u, kill] of LIVE ? [] : [["файл пропал", R, 99], ["файл пропал один раз", R, 1]]) {
       const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: scale }), g = await c.newPage(); let loads = 0, left = kill;
