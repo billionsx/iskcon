@@ -1,0 +1,16 @@
+name: persona-media (снимки страницы Шрилы Бхактивиноды Тхакура в хранилище)
+on:
+  push:
+    branches: ['persona-media-bhaktivinoda']
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q boto3
+      - run: python put.py
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: d5cbe19470dc38599873eabfe148e6d1, PYTHONUNBUFFERED: "1" }
