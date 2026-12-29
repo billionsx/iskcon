@@ -135,7 +135,7 @@ export function Course({ name, root, page, onBack, onLang, part: open1 = 0, book
   return (
     <>
       <div ref={knots} className="mds-knots" aria-hidden>{(open1 ? map.parts[0]?.inner ?? [] : map.parts).map((_, k) => <i key={k} />)}</div>
-      <header ref={box} className={"mds-nav" + (open ? " open" : "") + (now ? " in" : "")}>
+      <header ref={box} className={"mds-nav" + (open ? " open" : "") + (now ? " in" : "") + (here1 ? " page" : "")}>
         <div className="mds-nav-bar">
           {onBack && <button type="button" className="mds-nav-back" aria-label={t("Назад")} onClick={onBack}><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /></svg></button>}
           <button type="button" className="mds-nav-name" onClick={() => { if (here1) openPage("", "", placeOf(root.current)); else fly(null); }} aria-label={english() ? `ISKCON ${name}: back to the top` : `ISKCON ${name}: в начало`}><i className="mds-nav-lotus" aria-hidden /><span>{name}</span></button>

@@ -84,7 +84,7 @@
 .mds-nav-back { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -14px; }
 .mds-nav-name { flex: none; display: flex; align-items: center; min-height: 44px; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 600; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity 0.32s var(--apple-ease); }
 .mds-nav-lotus { display: block; width: 34px; height: 21px; margin-right: 9px; background: var(--color-gold); -webkit-mask: url(/iskcon.svg) center / contain no-repeat; mask: url(/iskcon.svg) center / contain no-repeat; }
-.mds-nav:is([data-lit], .open) .mds-nav-name { opacity: 1; visibility: visible; }
+.mds-nav:is([data-lit], .open, .page) .mds-nav-name { opacity: 1; visibility: visible; }
 .mds-nav-now { display: flex; align-items: center; gap: 7px; min-width: 0; min-height: 44px; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 600; white-space: nowrap; }
 .mds-nav-now span { min-width: 0; overflow: hidden; text-overflow: ellipsis; } .mds-nav-now svg { flex: none; opacity: 0.7; transition: transform 0.24s var(--apple-ease); } .mds-nav.open .mds-nav-now svg { transform: rotate(180deg); }
 .mds-nav.in .mds-nav-name span { display: none; }
@@ -98,7 +98,7 @@
 @media (min-width: 1069px) {
   .mds-nav.in .mds-nav-name span { display: inline; } .mds-nav-now { display: none; }
   .mds-parts { display: flex; justify-content: center; gap: clamp(16px, 2vw, 32px); flex: 1; margin: 0 18px; transition: opacity 0.32s var(--apple-ease), visibility 0.32s; }
-  .mds-nav:not([data-lit]):not(.open) .mds-parts { opacity: 0; visibility: hidden; }
+  .mds-nav:not([data-lit]):not(.open):not(.page) .mds-parts { opacity: 0; visibility: hidden; }
   .mds-parts :is(button, a) { position: relative; min-height: 44px; font-family: var(--font-text); font-size: var(--t-link); line-height: var(--l-link); letter-spacing: var(--k-link); font-weight: 400; white-space: nowrap; color: rgba(255, 255, 255, 0.8); transition: color 0.32s var(--apple-ease); }
   .mds-parts :is(button, a):hover, .mds-parts :is(button, a)[aria-current] { color: rgb(255, 255, 255); } .mds-parts :is(button, a)[aria-current] { font-weight: 600; }
 }
@@ -1190,11 +1190,11 @@
   .mds-beyond-ways button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: none; border-radius: 50%; background: rgba(255, 255, 255, 0.16); color: var(--ink); cursor: pointer; transition: opacity 0.32s var(--apple-ease); } .mds-beyond-ways button:disabled { opacity: 0.4; cursor: default; }
 }
 @media (hover: hover) { .mds-beyond li i { transition: background 0.32s var(--apple-ease); } .mds-beyond li a:hover i { background: rgba(255, 255, 255, 0.26); } }
-.mds-open { display: flex; align-items: flex-end; min-height: 56svh; padding: calc(var(--bar) + 96px) var(--mds-gutter) var(--section); } .mds-open > div { width: 100%; margin: 0 auto; }
+.mds-open { display: flex; align-items: flex-end; min-height: 56svh; padding: calc(var(--bar) + 96px) var(--mds-gutter) 0; } .mds-open > div { width: 100%; margin: 0 auto; }
 .mds-open h1 { margin: 0; max-width: 11em; font-family: var(--font-display); font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); font-weight: 600; color: var(--ink); text-wrap: balance; }
 .mds-open p { margin: 20px 0 0; max-width: 30em; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--ink-2); text-wrap: balance; }
 /* ── короткая главная и страницы частей. Слово владельца 29.12.2026: «Да, сделай так». Вход в часть — капсула, как «Learn more» на apple.com ── */
-.mds-enter { padding-top: 0; text-align: center; }
+.mds-enter { padding-top: 40px; text-align: center; } :is(.mds-union, .mds-vision) + .mds-enter { padding-top: 0; }
 .mds-enter a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 9px 18px 9px 22px; border-radius: 28px; background: rgb(232, 232, 237); color: rgb(29, 29, 31); font-family: var(--font-text); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 400; text-decoration: none; text-wrap: balance; }
 .mds-enter svg { flex: none; width: 16px; height: 16px; } .mds-enter a:active { opacity: 0.8; } @media (hover: hover) { .mds-enter a:hover { background: rgb(255, 255, 255); } }
 .mds-open.sign .mds-face { display: block; width: 120px; height: 88px; margin: 0 0 18px -18px; }
