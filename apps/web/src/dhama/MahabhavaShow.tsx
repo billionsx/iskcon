@@ -22,7 +22,7 @@ import { FilmViewer, type Frame } from "./FilmViewer";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 import { meter } from "./meter"; import { Wave, type Turn } from "./turn"; import { Ocean, type Tide } from "./ocean"; import { TravelsScene, type Travels } from "./trip"; import { Canvas, GlobeCanvas, Loop, Pin, River, calm, entry, progress, step as at } from "./stage";
 import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName, useColumns } from "./galleries";
-import { Course, Foot, Lineup } from "./course";
+import { Course, Foot } from "./course";
 import { CHAPTERS } from "./menu/menu";
 import { DHAMA_PARTS } from "./pages";
 import { Numbers } from "./numbers";
@@ -816,10 +816,8 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
             {extras.slogan && <p className="mds-hero-slogan">{extras.slogan}</p>}
             {lead && <p className="mds-hero-lead">{typo(lead)}</p>}
           </div>
-          <div className="mds-cue" aria-hidden><Chevron dir="down" /></div>
         </div>
       </section>}
-      {!sub && <Lineup />}
       <main className="mds-main" key={lang}>
         {lang === "wait" ? null : out}
         {part ? <Closing n={part} /> : null}

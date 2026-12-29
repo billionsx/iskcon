@@ -72,30 +72,9 @@
 .mds img { color: transparent; } .mds img[data-lost], .mds img[data-broken] { opacity: 0 !important; } .mds [data-shot][hidden] { display: none; }   /* пока снимок в пути, его служебных слов и знака вопроса не видно */
 .mds *, .mds *::before, .mds *::after { box-sizing: border-box; }
 
-.mds:focus { outline: none; } .mds :is(.mds-lineup button, .mds-lineup a):focus-visible { outline: 2px solid rgb(0, 113, 227); outline-offset: 2px; border-radius: 8px; }
-/* ряд семи частей: как ряд моделей на странице раздела apple.com (мерка 29.12.2026): начинается на линии заголовка, 40 точек между соседями, имя 14/600,
-   последний виден наполовину, справа стрелка. Знаки стоят на одной нижней линии, поле у всех одно */
+.mds:focus { outline: none; } 
+/* Знак части на её странице. Ряда знаков под первым экраном нет: «У Apple такого нету» (владелец, 29.12.2026). */
 .mds-face { display: block; pointer-events: none; }
-.mds-lineup { position: relative; z-index: 3; background: rgb(0, 0, 0); }
-.mds-lineup ul { display: flex; gap: 40px; margin: 0; padding: 14px var(--gutter) 30px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; } .mds-lineup ul::-webkit-scrollbar { display: none; }
-.mds-lineup li { flex: none; }
-.mds-lineup li a { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--mds-ink); font-family: var(--font-text); font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); font-weight: 600; text-decoration: none; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
-.mds-lineup .mds-face { width: 84px; height: 62px; } .mds-lineup a:active .mds-face { opacity: 0.7; }
-.mds-lineup-way { position: absolute; top: 0; bottom: 0; width: 72px; padding: 0; border: none; cursor: pointer; display: grid; place-items: center; color: var(--ink); transition: opacity 0.32s var(--apple-ease), visibility 0.32s; } .mds-lineup-way svg { margin-bottom: 40px; }
-.mds-lineup-way[data-side="1"] { right: 0; background: linear-gradient(to right, transparent, rgb(0, 0, 0) 62%); } .mds-lineup-way[data-side="-1"] { left: 0; background: linear-gradient(to left, transparent, rgb(0, 0, 0) 62%); } .mds-lineup-way[data-off] { opacity: 0; visibility: hidden; }
-@media (max-width: 734px) { .mds-lineup-way { display: none; } }   /* на iPhone край следующего знака сам показывает, что ряд листается */
-@media (min-width: 1069px) {
-  .mds-lineup .mds-face { width: 98px; height: 72px; }
-  .mds-lineup { height: 0; background: none; } .mds-lineup-way { display: none; } .mds-lineup ul { position: absolute; left: 0; bottom: 34px; padding: 0 var(--gutter); overflow: visible; } .mds-hero:has(+ .mds-lineup) .mds-cue { display: none; }
-  .mds-hero .mds-hero-side .mds-hero-img { height: calc(100% - 150px); } .mds-hero .mds-hero-side ~ .mds-hero-copy { bottom: 150px; }
-}
-/* iPhone: ряд стоит на первом экране, под словами. «Это херовое меню» (владелец, 28.12.2026): прежний занимал свой экран и держал под собой пустоту */
-@media (max-width: 734px) {
-  .mds-lineup { height: 0; background: none; } .mds-lineup ul { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); gap: 28px; padding: 0 var(--gutter); } .mds-lineup li a { gap: 4px; } .mds-lineup .mds-face { width: 65px; height: 48px; }
-  .mds-hero:has(+ .mds-lineup) .mds-cue { display: none; } .mds .mds-hero:has(+ .mds-lineup) .mds-hero-copy { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 122px); }
-}
-@media (max-width: 734px) and (max-height: 700px) { .mds .mds-hero:has(+ .mds-lineup) .mds-hero-logo img { width: 96px; } .mds .mds-hero:has(+ .mds-lineup) .mds-hero-slogan { margin-top: 10px; } }
-@media (prefers-reduced-motion: no-preference) { .mds-lineup li { animation: mds-hero-in 0.9s calc(0.4s + var(--i) * 0.06s) var(--mds-ease) both; } }
 /* переход: экран темнеет и открывается сразу на нужном месте */
 .mds-cut { position: fixed; inset: 0; z-index: 55; pointer-events: none; background: rgb(0, 0, 0); opacity: 0; visibility: hidden; transition: opacity 0.5s var(--mds-ease), visibility 0s 0.5s; }
 .mds-cut.on { opacity: 1; visibility: visible; transition: opacity 0.2s var(--mds-ease), visibility 0s; }
@@ -157,7 +136,6 @@
   margin: 22px auto 0; max-width: 31em; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); font-weight: 400; color: rgba(245, 245, 247, 0.82);
   text-wrap: balance; animation: mds-rise 1.2s 0.3s var(--mds-ease) both;
 }
-.mds-cue { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); width: 22px; height: 22px; margin-left: -11px; color: rgba(245,245,247,0.7); animation: mds-bob 2.2s ease-in-out infinite; }
 
 /* ── сцены ── */
 .mds-scene { padding: var(--mds-gap) var(--mds-gutter) 0; }
@@ -266,7 +244,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .mds-words span { color: inherit; } .mds-path li { opacity: 1; }
-  .mds-hero-img { transform: none; animation: none; } .mds-hero h1, .mds-hero-slogan, .mds-hero-lead, .mds-hero .mds-eyebrow { animation: none; } .mds-cue { animation: none; }
+  .mds-hero-img { transform: none; animation: none; } .mds-hero h1, .mds-hero-slogan, .mds-hero-lead, .mds-hero .mds-eyebrow { animation: none; }
 }
 
 /* фильм */

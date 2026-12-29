@@ -44,7 +44,7 @@ export const CHAPTERS: readonly (readonly Chapter[])[] = [
 
 const UI = {
   menu: ["Menu", "Меню"], close: ["Close", "Закрыть"], back: ["Back", "Назад"], parts: ["Mahābhāva Dhāma", "Махабхава Дхама"], home: ["home", "на главную"], more: ["More pages", "Другие страницы"], open: ["Open the menu", "Открыть меню"],
-  explore: ["Explore", "Содержание"], next: ["Next", "Далее"], here: ["Currently viewing", "Сейчас открыто"], over: ["Overview", "На этой странице"], lang: ["Читать по-русски", "Read in English"], left: ["Previous", "Предыдущие"], right: ["Next", "Следующие"], feed: ["Latest", "Новое"],
+  explore: ["Explore", "Содержание"], next: ["Next", "Далее"], over: ["Overview", "На этой странице"], lang: ["Читать по-русски", "Read in English"], feed: ["Latest", "Новое"],
 } satisfies Record<string, Pair>;
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -103,7 +103,6 @@ export function localBar(m: Menu): string {
   const go = part && next ? `<a class="ln-go" href="${at(l, next.slug)}" data-to="${next.slug}" data-hash="" aria-label="${esc(`${u("next")}: ${LABELS[k + 1][l]}`)}">${u("next")}</a>` : "";
   return `<div class="ln" inert><div class="ln-strip"><a class="ln-name" href="${at(l, m.here)}" data-top>${esc(name)}</a><button type="button" class="ln-open" aria-haspopup="dialog" aria-expanded="false">${u("explore")}</button>${go}</div>`
     + `<div class="ln-card" role="dialog" aria-modal="true" aria-label="${esc(title)}" inert><button type="button" class="ln-close" aria-label="${u("close")}">${CROSS}</button><div class="ln-in">`
-    + `<div class="ln-family"><ul>${DHAMA_PARTS.map((x, j) => `<li><a href="${at(l, x.slug)}" data-to="${x.slug}" data-hash=""${j === k ? ` aria-current="page"` : ""}><img src="/signs/${x.id}.svg" width="120" height="88" alt="" decoding="async" draggable="false"><span>${glue(LABELS[j][l])}</span>${j === k ? `<small>${u("here")}</small>` : ""}</a></li>`).join("")}</ul><button type="button" class="ln-way" data-side="-1" aria-label="${u("left")}">${LEFT}</button><button type="button" class="ln-way" data-side="1" aria-label="${u("right")}">${RIGHT}</button></div>`
     + `<div class="ln-head"><h2>${glue(title)}</h2>${go}</div>${places.length ? `<h3>${u("over")}</h3><ul class="ln-places" style="--rows:${Math.ceil(places.length / 2)}">${places.map((x) => `<li>${a(x)}</li>`).join("")}</ul>` : ""}${more.length ? `<ul class="ln-more">${more.map((x) => `<li>${a(x)}</li>`).join("")}</ul>` : ""}</div></div></div><div class="ln-veil" aria-hidden="true"></div>`;
 }
 

@@ -79,10 +79,10 @@ function accepted(scenes) {
   for (const [p, q] of was.near) { const j = now.findIndex((x) => `${x.t}${x.fx ? ":" + x.fx : ""}` === p); if (j < 0 || now[j + 1]?.t !== q) out.push(`сразу за «${p}» должен стоять «${q}»`); }
   const used = new Set(scenes.map((s) => s.fx).filter(Boolean)), keys = (/export const SCENES = \{([^}]*)\}/.exec(fs.readFileSync(D + "visions.tsx", "utf8"))?.[1] ?? "").split(",").map((x) => x.split(":")[0].trim()).filter(Boolean);
   for (const k of keys) if (!used.has(k)) out.push(`сцена «${k}» нарисована, но на странице её нет`);
-  // ряд иконок принят 28.12.2026: «Да, ставь». Стоит сразу за первым экраном, до определения с лианами; те же знаки стоят в меню
+  // ряда знаков нет: «Мне не нравится, как ты сделал меню с этими иконками. У Apple такого нету» (владелец, 29.12.2026; прежнее «Да, ставь» от 28.12 этим снято)
   const show = fs.readFileSync(D + "MahabhavaShow.tsx", "utf8"), nav = fs.readFileSync(D + "course.tsx", "utf8"), parts = PG.DHAMA_PARTS.map((x) => x.id);
-  if (!/<\/section>\}\s*\{!sub && <Lineup \/>\}\s*<main /.test(show)) out.push("ряд иконок должен стоять сразу за первым экраном"); if (!/<Face n=/.test(nav) || !fs.readFileSync(D + "menu/menu.ts", "utf8").includes("/signs/${x.id}.svg")) out.push("иконки должны стоять и в ряду, и в меню");
-  if (parts.length !== 7) out.push(`в ряду семь частей, а не ${parts.length}`); for (const k of parts) if (!fs.existsSync(`${ROOT}/apps/web/public/signs/${k}.svg`)) out.push(`нет иконки «${k}»`);
+  if (/<Lineup|mds-lineup"/.test(show + nav) || fs.readFileSync(D + "menu/menu.ts", "utf8").includes("/signs/")) out.push("ряд знаков вернулся на первый экран или в меню, владелец от него отказался");
+  if (parts.length !== 7) out.push(`частей должно быть семь, а не ${parts.length}`); for (const k of parts) if (!fs.existsSync(`${ROOT}/apps/web/public/signs/${k}.svg`)) out.push(`нет знака «${k}»`);
   if (!out.length) console.log(`ПРИНЯТОЕ: все ${was.blocks.length} блоков на месте`); return out;
 }
 /** Короткая главная: у каждой части есть вход на её страницу, каждый блок главной целиком стоит на странице части, а то, что владелец хвалил, на виду. */
