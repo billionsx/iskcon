@@ -1,0 +1,13 @@
+name: library-look (устройство страниц vedabase, без текста)
+on: { push: { branches: ["library/look"] } }
+permissions: { contents: write }
+jobs:
+  look:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q beautifulsoup4 lxml
+      - run: python tools/library/vedabase.py --look en en/noi en/noi/1 en/bg en/bg/2 en/bg/2/13 en/sb en/sb/1/1 en/sb/1/1/1 en/kb en/kb/1 en/ssr en/ssr/1 en/cc/adi/1 en/tlc en/pqpa/1 ru/kb
+      - env: { TOKEN: "${{ github.token }}" }
+        run: cd out && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Устройство страниц [skip ci]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" HEAD:refs/heads/library-look-out
