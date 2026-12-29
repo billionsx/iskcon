@@ -10,8 +10,8 @@
     new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); $$("img", f).forEach((i) => { i.loading = "eager"; }); } }, { rootMargin: "150% 0px" }).observe(f);
   });
 
-  // слова уходят раньше, чем дойдут до светлой части кадра; где это умеет сама система, программа молчит
-  if (!(window.CSS && CSS.supports("animation-timeline: view()"))) $$(".steps").forEach((f) => { f.classList.add("watched"); const io = new IntersectionObserver((es) => es.forEach((e) => e.target.closest(".step-words").classList.toggle("in", e.isIntersecting)), { rootMargin: "-40% 0px -6% 0px" }); $$(".step-words", f).forEach((s) => { const p = $("p", s); if (p) io.observe(p); }); });
+  // слова видны только в нижней половине экрана: на храм в середине картины они не заходят
+  $$(".steps").forEach((f) => { f.classList.add("watched"); const io = new IntersectionObserver((es) => es.forEach((e) => e.target.closest(".step-words").classList.toggle("in", e.isIntersecting)), { rootMargin: "-50% 0px -6% 0px" }); $$(".step-words", f).forEach((s) => { const p = $("p", s); if (p) io.observe(p); }); });
 
   // карта: слово на экране ведёт взгляд к своему месту
   $$(".b-map").forEach((f) => { const st = $(".stage", f), io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) st.dataset.at = e.target.dataset.to; }), { rootMargin: "-50% 0px -50% 0px" }); $$(".step", f).forEach((s) => io.observe(s)); });
@@ -40,13 +40,20 @@
   // тогда и сегодня: край открывается сам один раз, дальше его ведёт человек
   $$(".then-frame").forEach((f) => { const r = $("input", f); r.addEventListener("input", () => f.style.setProperty("--x", r.value + "%")); });
 
-  // строка страницы
-  const local = $(".local"), links = $$(".local li a"), marks = links.map((a) => document.getElementById(a.hash.slice(1)));
-  $(".more").addEventListener("click", (e) => { const on = local.classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", String(on)); });
-  links.forEach((a) => a.addEventListener("click", () => local.classList.remove("open")));
-  document.addEventListener("click", (e) => { if (!local.contains(e.target)) local.classList.remove("open"); });
+  // шапка: как на главной. Вниз прячется, вверх возвращается; на телефоне в ней имя главы
+  const nav = $(".nav"), now = $(".nav-now span"), marks = $$(".menu a").map((a) => document.getElementById(a.hash.slice(1))), togs = $$(".nav-now, .burger");
+  const open = (on) => { nav.classList.toggle("open", on); togs.forEach((b) => b.setAttribute("aria-expanded", String(on))); document.documentElement.style.overflow = on ? "hidden" : ""; };
+  togs.forEach((b) => b.addEventListener("click", () => open(!nav.classList.contains("open"))));
+  $$(".menu a").forEach((a) => a.addEventListener("click", () => open(false)));
+  document.addEventListener("click", (e) => { if (nav.classList.contains("open") && !nav.contains(e.target)) open(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") open(false); });
+  matchMedia("(min-width: 1069px)").addEventListener("change", () => open(false));
+  let was = scrollY, run = 0, away = false;
+  const roll = () => { const y = Math.max(0, scrollY), d = y - was; was = y; run = (run > 0) === (d > 0) ? run + d : d; nav.toggleAttribute("data-lit", y > 24); const want = y > innerHeight * .9 && (away ? run > -14 : run > 46); if (want !== away) { away = want; nav.toggleAttribute("data-away", away); } };
+  addEventListener("scroll", roll, { passive: true }); roll();
   let here = ""; const all = $$("main > section");
-  const line = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; here = e.target.id; const i = all.indexOf(e.target); let k = -1; marks.forEach((m, j) => { if (all.indexOf(m) <= i) k = j; }); links.forEach((a, j) => { if (j === k) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); }), { rootMargin: "-45% 0px -55% 0px" });
+  const line = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; here = e.target.id; const i = all.indexOf(e.target); let k = -1; marks.forEach((m, j) => { if (all.indexOf(m) <= i) k = j; });
+    $$(".parts a, .menu a").forEach((a) => { if (k >= 0 && a.hash === "#" + marks[k].id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); now.textContent = k >= 0 ? $$(".menu a")[k].textContent : now.dataset.name; }), { rootMargin: "-45% 0px -55% 0px" });
   all.forEach((s) => line.observe(s));
 
   // язык: та же страница и то же место
