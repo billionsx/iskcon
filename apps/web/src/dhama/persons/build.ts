@@ -10,6 +10,7 @@ import { BLOCKS, set, widthsOf, type Cite, type Ctx, type Episode, type Media, t
 import { HEADS, type Head, type Lang, type Words } from "./heads";
 import { LANGS, LANG_CODES, mediaBase, pathOf, plain } from "./address";
 import { ORIGIN, ROOTS, ROUTES } from "../../routes";
+import { globalBar, localBar, type Menu } from "../menu/menu";
 
 const ALL = Object.keys(LANGS) as Lang[];
 const read = <T,>(f: string): T => JSON.parse(readFileSync(f, "utf8")) as T;
@@ -29,7 +30,7 @@ export function check(ps: Persona[], repo?: string): string[] {
     const o = v as Record<string, unknown>;
     if (ALL.some((l) => typeof o[l] === "string")) {
       for (const l of ALL) if (typeof o[l] !== "string" || !(o[l] as string).trim()) bad.push(`${at}: нет текста на языке «${l}»`);
-      if (/[А-Яа-яЁё]/.test(String(o.en ?? "")) && !at.startsWith("ui.other")) bad.push(`${at}: в английском тексте русские буквы`);
+      if (/[А-Яа-яЁё]/.test(String(o.en ?? ""))) bad.push(`${at}: в английском тексте русские буквы`);
       if (!quote) for (const [re, why] of RU_BANNED) if (re.test(String(o.ru ?? "").replace(/Гаурангу? ?Махапрабху/g, "").replace(/Шримати Радхаран[а-яё]+/g, ""))) bad.push(`${at}: ${why}`);
       return;
     }
@@ -71,7 +72,8 @@ function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js
   const share = `${ORIGIN}${mediaBase(h)}/share-${lang}.jpg`, home = lang === "en" ? ROUTES.home() : ROUTES.homeRu(), hero = p.media[p.story[0].media!], img = widthsOf(hero).map((x) => `${c.base}/${p.story[0].media}-${x}.webp ${x}w`).join(", ");
   const t = (k: string) => set(u(k), lang), line = (v: Words) => set(v[lang].replace(/\n/g, " · "), lang);
   const extra = (s: Scene) => (s.water ? ` data-water="${esc(JSON.stringify(Object.fromEntries(["wide", "tall"].map((k) => { const m = p.media[`${s.water}-${k}`]; return [k, { ...m.cam, map: `${c.base}/${s.water}-${k}.webp` }]; }))))}"` : "");
-  const links = chapters.map((s) => `<a href="#${s.id}">${line(s.chapter!)}</a>`).join("");
+  /* меню одно на весь сайт: ../menu/ */
+  const menu: Menu = { l: lang === "ru" ? 1 : 0, here: h.slug, other: pathOf(h, other[0]), name: h.short[lang], title: h.name[lang], places: chapters.map((s) => ({ label: s.chapter![lang], href: `#${s.id}` })) };
   return `<!doctype html>
 <html lang="${LANGS[lang].tag}">
 <head>
@@ -84,7 +86,7 @@ function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js
 <link rel="preload" as="image" imagesrcset="${img}" imagesizes="(max-width: 734px) 100vw, 62vw" fetchpriority="high"><link rel="stylesheet" href="${css}">
 </head>
 <body class="dhs" data-persona="${h.id}" data-sound="${esc(u("sound"))}" data-mute="${esc(u("mute"))}">
-<header class="nav"><div class="nav-bar"><a class="nav-name" href="${home}" aria-label="ISKCON ${t("home")}"><i class="lotus" aria-hidden="true"></i><span>${t("home")}</span></a><button type="button" class="nav-now" aria-expanded="false"><span data-name="${line(h.short)}">${line(h.short)}</span><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><nav class="parts" aria-label="${esc(u("menu"))}">${links}</nav>${other.map((l) => `<a class="lang" href="${pathOf(h, l)}" hreflang="${LANGS[l].tag}" lang="${LANGS[l].tag}" aria-label="${esc(ui.other[lang === "en" ? "en" : "ru"])}">${l.toUpperCase()}</a>`).join("")}<button type="button" class="burger" aria-label="${esc(u("menu"))}" aria-expanded="false"><i></i><i></i></button></div><nav class="menu" aria-label="${esc(u("menu"))}"><ol>${chapters.map((s) => `<li><a href="#${s.id}">${line(s.chapter!)}</a></li>`).join("")}</ol></nav></header>
+${globalBar(menu)}${localBar(menu)}
 <main id="top">
 ${p.story.map((s) => `<section id="${s.id}" class="b-${s.block}"${extra(s)}>${BLOCKS[s.block](c, s)}</section>`).join("\n")}
 </main>
@@ -106,8 +108,8 @@ export function build(root: string, out: string | null, repo?: string): string[]
   if (bad.length) throw new Error(`Страницы личностей не собраны:\n  ${bad.join("\n  ")}`);
   if (!out) return ps.map((p) => p.head.id);
   const put = (f: string, s: string) => { const to = join(out, f); mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, s); return "/" + f; };
-  /* мерка Apple одна на весь сайт: ../standard.css идёт первой */
-  const named = (f: string[], ext: string) => { const s = (ext === "css" ? readFileSync(join(root, "../standard.css"), "utf8") + "\n" : "") + f.map((x) => readFileSync(join(root, x), "utf8")).join("\n"); return put(`assets/persona-${createHash("sha256").update(s).digest("hex").slice(0, 10)}.${ext}`, s); };
+  /* мерка Apple и меню одни на весь сайт: ../standard.css и ../menu/ идут первыми */
+  const named = (f: string[], ext: string) => { const s = (ext === "css" ? ["standard.css", "menu/menu.css"] : ["menu/menu.client.js"]).map((x) => readFileSync(join(root, "..", x), "utf8").replace(/^export /gm, "")).join("\n") + "\n" + f.map((x) => readFileSync(join(root, x), "utf8")).join("\n"); return put(`assets/persona-${createHash("sha256").update(s).digest("hex").slice(0, 10)}.${ext}`, s); };
   const css = named(["persona.css"], "css"), js = named(["persona.client.js", "persona.water.js"], "js"), made: string[] = [];
   for (const p of ps) {
     for (const l of ALL) made.push(put(`persona/${p.head.id}/${l}.html`, page(p, l, ui, css, js)));

@@ -40,24 +40,13 @@
   // тогда и сегодня: край открывается сам один раз, дальше его ведёт человек
   $$(".then-frame").forEach((f) => { const r = $("input", f); r.addEventListener("input", () => f.style.setProperty("--x", r.value + "%")); });
 
-  // шапка: как на главной. Вниз прячется, вверх возвращается; на телефоне в ней имя главы
-  const nav = $(".nav"), now = $(".nav-now span"), marks = $$(".menu a").map((a) => document.getElementById(a.hash.slice(1))), togs = $$(".nav-now, .burger");
-  const open = (on) => { nav.classList.toggle("open", on); togs.forEach((b) => b.setAttribute("aria-expanded", String(on))); document.documentElement.style.overflow = on ? "hidden" : ""; };
-  togs.forEach((b) => b.addEventListener("click", () => open(!nav.classList.contains("open"))));
-  $$(".menu a").forEach((a) => a.addEventListener("click", () => open(false)));
-  document.addEventListener("click", (e) => { if (nav.classList.contains("open") && !nav.contains(e.target)) open(false); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") open(false); });
-  matchMedia("(min-width: 1069px)").addEventListener("change", () => open(false));
-  let was = scrollY, run = 0, away = false;
-  const roll = () => { const y = Math.max(0, scrollY), d = y - was; was = y; run = (run > 0) === (d > 0) ? run + d : d; nav.toggleAttribute("data-lit", y > 24); const want = y > innerHeight * .9 && (away ? run > -14 : run > 46); if (want !== away) { away = want; nav.toggleAttribute("data-away", away); } };
-  addEventListener("scroll", roll, { passive: true }); roll();
-  let here = ""; const all = $$("main > section");
-  const line = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; here = e.target.id; const i = all.indexOf(e.target); let k = -1; marks.forEach((m, j) => { if (all.indexOf(m) <= i) k = j; });
-    $$(".parts a, .menu a").forEach((a) => { if (k >= 0 && a.hash === "#" + marks[k].id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); now.textContent = k >= 0 ? $$(".menu a")[k].textContent : now.dataset.name; }), { rootMargin: "-45% 0px -55% 0px" });
+  // меню одно на весь сайт (../menu/). Строка страницы парит всегда; над сценой во весь экран она уходит, пока читают вниз
+  let here = "", stage = false, was = scrollY, run = 0, away = false; const all = $$("main > section");
+  const menu = wireMenu(document.body, { onLang: (e) => { const a = e.target.closest("a"); try { localStorage.setItem("mds-lang", a.hreflang); } catch (x) { /* память закрыта */ } if (here && scrollY > innerHeight / 2) a.hash = here; } });   // язык: та же страница и то же место
+  const marks = $$(".ln-places a").map((a) => document.getElementById(a.hash.slice(1)));
+  addEventListener("scroll", () => { const y = Math.max(0, scrollY), d = y - was; was = y; run = (run > 0) === (d > 0) ? run + d : d; const want = stage && (away ? run > -14 : run > 46); if (want !== away) { away = want; menu.quiet(away); } }, { passive: true });
+  const line = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; here = e.target.id; stage = !!$(".stage", e.target); const i = all.indexOf(e.target); let k = -1; marks.forEach((m, j) => { if (all.indexOf(m) <= i) k = j; }); menu.place(k); }), { rootMargin: "-45% 0px -55% 0px" });
   all.forEach((s) => line.observe(s));
-
-  // язык: та же страница и то же место
-  $$("a.lang").forEach((a) => a.addEventListener("click", () => { try { localStorage.setItem("mds-lang", a.hreflang); } catch (e) { /* память закрыта */ } if (here && scrollY > innerHeight / 2) a.hash = here; }));
 
   // серия открывается здесь же
   const d = $("dialog"); if (d && d.showModal) {

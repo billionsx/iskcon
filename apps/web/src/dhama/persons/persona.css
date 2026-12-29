@@ -21,38 +21,8 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 8px; }
 section { position: relative; }
 
-/* ── шапка: та же, что на главной (../show.css, .mds-nav): золотой знак, имя, главы, язык, меню ── */
-.nav { position: sticky; top: 0; z-index: 20; transition: transform .42s var(--curve); }
-.nav[data-away]:not(.open):not(:focus-within) { transform: translateY(-101%); }
-.nav-bar { position: relative; z-index: 2; display: flex; align-items: center; height: calc(var(--bar) + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) calc(var(--side) - 14px) 0 var(--side); }
-.nav-bar::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--bar-2); opacity: 0; transition: opacity var(--move-fade) var(--curve); }
-.nav:is([data-lit], .open) .nav-bar::before { opacity: 1; }
-.nav-name { flex: none; display: flex; align-items: center; min-height: 44px; font-family: var(--display); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); white-space: nowrap; text-decoration: none; }
-.nav-name span { display: none; }
-.lotus { display: block; width: 34px; height: 21px; margin-right: 9px; background: rgb(210, 170, 27); -webkit-mask: url(/iskcon.svg) center / contain no-repeat; mask: url(/iskcon.svg) center / contain no-repeat; }
-.nav-now { display: flex; align-items: center; gap: 7px; min-width: 0; min-height: 44px; font-family: var(--display); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); white-space: nowrap; }
-.nav-now span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.nav-now svg { flex: none; opacity: .7; transition: transform var(--move-open) var(--curve); }
-.open .nav-now svg { transform: rotate(180deg); }
-.parts { display: none; }
-.lang { flex: none; display: grid; place-items: center; min-width: 44px; height: 44px; margin-left: auto; font-family: var(--display); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); text-decoration: none; opacity: .8; transition: opacity var(--move-fade) var(--curve); }
-.lang:hover { opacity: 1; }
-.burger { flex: none; position: relative; width: 44px; height: 44px; }
-.burger i { position: absolute; left: 13px; width: 18px; height: 1.5px; border-radius: 1px; background: var(--ink); transition: transform var(--move-open) var(--curve), top var(--move-open) var(--curve); }
-.burger i:nth-child(1) { top: 18px; } .burger i:nth-child(2) { top: 25px; }
-.open .burger i { top: 21.5px; } .open .burger i:nth-child(1) { transform: rotate(45deg); } .open .burger i:nth-child(2) { transform: rotate(-45deg); }
-.menu { position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 100svh; overflow-y: auto; overscroll-behavior: contain; padding: calc(env(safe-area-inset-top, 0px) + var(--bar) + 20px) var(--side) calc(env(safe-area-inset-bottom, 0px) + 36px); background: var(--bar-2); visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path var(--move-open) var(--curve), visibility 0s var(--move-open); }
-.open .menu { visibility: visible; clip-path: inset(0); transition: clip-path var(--move-open) var(--curve), visibility 0s; }
-.menu ol { list-style: none; padding: 0; }
-.menu a { display: flex; align-items: center; min-height: var(--step-menu); font-family: var(--display); font-weight: 600; font-size: var(--t-menu); line-height: var(--l-menu); letter-spacing: var(--k-menu); text-decoration: none; color: rgba(255, 255, 255, .8); }
-.menu a[aria-current] { color: rgb(255, 255, 255); }
-@media (min-width: 834px) { .menu { height: auto; max-height: 100svh; padding-bottom: 64px; } }
-@media (min-width: 1069px) {
-  .nav-name span { display: inline; } .nav-now, .burger, .menu { display: none; } .nav-bar { padding-right: calc(var(--side) - 12px); }
-  .parts { display: flex; justify-content: center; gap: clamp(10px, calc(3.2vw - 23px), 28px); flex: 1; margin: 0 14px; }
-  .parts a { display: flex; align-items: center; min-height: 44px; font-family: var(--text); font-weight: 400; font-size: var(--t-link); line-height: var(--l-link); letter-spacing: var(--k-link); white-space: nowrap; text-decoration: none; color: rgba(255, 255, 255, .8); transition: color var(--move-fade) var(--curve); }
-  .parts a:is(:hover, [aria-current]) { color: rgb(255, 255, 255); } .parts a[aria-current] { font-weight: 600; }
-}
+/* ── меню: ../menu/menu.css. Страница начинается под верхней строкой ── */
+body { padding-top: calc(var(--bar) + env(safe-area-inset-top, 0px)); }
 
 /* ── общее ──
    Расстояние между блоками меряется от строки до строки: --gap, по половине сверху и снизу. */

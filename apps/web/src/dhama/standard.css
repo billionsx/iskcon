@@ -40,6 +40,12 @@
   --t-sign: 14px; --l-sign: 18px; --k-sign: -0.224px;
   --t-menu: 28px; --l-menu: 28px; --k-menu: 0.196px; --step-menu: 46px;
   --t-link: 12px; --l-link: 16px; --k-link: -0.12px;
+  /* меню: серый заголовок листа и малая строка в нём; имя в строке страницы; места страницы и имя в её карточке (apple.com 29.12.2026) */
+  --t-mhead: 17px; --l-mhead: 21px; --k-mhead: -0.374px;
+  --t-msmall: 17px; --l-msmall: 21px; --k-msmall: -0.374px;
+  --t-strip: 19px; --l-strip: 23px; --k-strip: 0.228px;
+  --t-quick: 17px; --l-quick: 21px; --k-quick: -0.374px;
+  --t-local: 24px; --l-local: 28px; --k-local: 0.216px;
 
   /* исключение: слоган «Беспрецедентно» на первом экране, во всю ширину снимка */
   --t-slogan: clamp(38px, 11.2vw, 148px); --l-slogan: 1.04; --k-slogan: -0.045em;
@@ -73,11 +79,12 @@
     --t-card: 17px; --l-card: 21px; --k-card: -0.374px;
     --t-note: 14px; --l-note: 18px; --k-note: -0.224px;
     --t-wide: 24px; --l-wide: 28px; --k-wide: 0.5em;
+    --t-local: 32px; --l-local: 36px; --k-local: 0.128px;
     --section: 120px;
   }
 }
 @media (min-width: 834px) {
-  :root { --bar: 44px; --t-menu: 24px; --l-menu: 28px; --k-menu: 0.216px; --step-menu: 38px; }
+  :root { --bar: 44px; --t-menu: 24px; --l-menu: 28px; --k-menu: 0.216px; --step-menu: 38px; --t-mhead: 12px; --l-mhead: 16px; --k-mhead: -0.12px; --t-msmall: 12px; --l-msmall: 16px; --k-msmall: -0.12px; }
 }
 @media (min-width: 1069px) {
   :root {
@@ -86,6 +93,7 @@
     --t-title: 48px; --l-title: 52px; --k-title: -0.144px;
     --t-title2: 40px; --l-title2: 44px; --k-title2: 0px;
     --t-sub: 28px; --l-sub: 32px; --k-sub: 0.196px;
+    --t-local: 40px; --l-local: 44px; --k-local: 0px;
     --section: 144px;
   }
 }
