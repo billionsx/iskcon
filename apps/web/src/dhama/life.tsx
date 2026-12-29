@@ -15,6 +15,8 @@ import { SCRIPTURE_VOICE } from "../ui/voice";
 
 export interface Shot { src: string; ar: [number, number]; alt?: string; at?: string; small?: string }   // small — та же картина шириной 1280, для телефона
 interface Said { text: string; key?: string; sign?: string; own?: boolean; note?: string }
+/** book — обложка над словами о книге, link и more — где она лежит. */
+interface Told extends Said { photo: number; book?: Shot; link?: string; more?: string }
 export type Life =
   | { t: "story"; photos: Shot[]; steps: (Said & { photo: number })[]; chapter?: string }   // снимки сменяют друг друга в одной раме, слова идут рядом
   | { t: "dates"; photo?: Shot; items: { date: string; text: string; quote?: string; sign: string }[] }
@@ -29,7 +31,7 @@ export type Life =
   /** Тихая глава истории: слово и рядом стих или снимок, помногу воздуха. */
   | { t: "tale"; chapter?: string; rows: { text: string; note?: string; lead?: boolean; quote?: Said; quotes?: Said[]; photo?: Shot; wide?: Shot & { credit: string }; link?: string; more?: string }[] }
   /** Снимок и мысли со стихами рядом. */
-  | { t: "aside"; photos: Shot[]; steps: (Said & { photo: number })[]; kin?: (Said & { from: string; name: string; photo?: Shot })[] }   // kin — кем был спутник и кем пришёл
+  | { t: "aside"; photos: Shot[]; steps: Told[]; kin?: (Said & { from: string; name: string; photo?: Shot })[] }   // kin — кем был спутник и кем пришёл
   /** Одна мысль во весь экран: снимок хроники от края до края или рядом, мысль, главные слова крупно, продолжение и стихи. */
   /** Знаки золотого века (слово владельца 28.12.2026): каждый знак — свой тихий экран, под словом стих, рядом настоящий снимок. Последняя мысль стоит одна. */
   | { t: "signs"; title?: string; sub?: string; items: { name: string; text?: string; own?: boolean; photo?: Shot; cap?: string; credit?: { text: string; href: string }; near?: Shot; nearCap?: string; page?: { text: string; to: string }; quotes: (Said & { head?: string })[] }[]; end: string }
@@ -61,7 +63,7 @@ function Aside({ s, k }: { s: Extract<Life, { t: "aside" }>; k: Kit }) {
   return (
     <section className="mds-scene"><div className={"mds-aside" + (s.photos.every((x) => x.ar[0] > x.ar[1]) ? " wide" : "")}>
       <div className="mds-aside-pic mds-reveal" data-shot>{s.photos.map((x, i) => <Photo key={i} x={x} />)}</div>
-      {s.steps.map((x, i) => <figure key={i} className="mds-reveal"><Quote x={x} k={k} />{x.note && <p className="mds-aside-note">{typo(own(x.note))}</p>}</figure>)}
+      {s.steps.map((x, i) => <figure key={i} className="mds-reveal">{x.book && <Photo x={x.book} className="mds-aside-book" />}<Quote x={x} k={k} />{x.note && <p className="mds-aside-note">{typo(own(x.note))}</p>}{x.link && <a className="mds-tale-more" href={x.link} target="_blank" rel="noopener">{typo(x.more ?? "")}<i aria-hidden /></a>}</figure>)}
     </div>
     {s.kin && <ul className="mds-kin">{s.kin.map((x, i) => <li key={i} className={"mds-reveal" + (x.photo ? "" : " word")}>{x.photo ? <Photo x={x.photo} /> : null}<div><small>{typo(x.from)}</small><h3>{typo(x.name).replace(/\u00a0/g, " ")}</h3></div><figure><Quote x={x} k={k} /></figure></li>)}</ul>}
     </section>
