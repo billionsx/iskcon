@@ -69,8 +69,8 @@ export const blocks: Record<string, Block> = {
   "sp-last": (c, s) => `<figure class="sp-samadhi">${picture(c, s.media!, `(max-width: 734px) ${filled(c.p.media[s.media!], 100, 0.8)}, 100vw`)}<figcaption>${w(c, s.note)}</figcaption></figure><div class="sp-leave"><div>${date(c, s)}<h2 class="head">${w(c, s.title)}</h2></div><div class="rise">${verse(c, s.cite!)}</div></div>`,
   /** Вопрос репортёра и ответ. */
   "sp-never": (c, s) => { const q = c.p.sources[s.cite!], k = q.key![c.lang], t = q.text[c.lang], ru = c.lang === "ru", o = ru ? "«" : "“", e = ru ? "»" : "”", ask = own<Words>(s.own, "ask"); return `<div class="sp-talk"><p class="sp-ask"><small>${w(c, own<Words>(s.own, "who"))}</small>${set(o + ask[c.lang] + e, c.lang)}</p><blockquote><p class="sp-big">${set(o + k, c.lang)}.</p><p class="sp-rest">${set(t.slice(k.length + 2).replace(/\.$/, "") + (ru ? "»." : ".”"), c.lang)}</p>${by(c, s.cite!)}</blockquote></div>`; },
-  /** Ученики: поток идёт дальше. */
-  "sp-next": (c, s) => `<div class="wrap narrow"><h2 class="sp-jewel">${w(c, s.title).replace(/Это(\u00a0|&nbsp;)/, "Это ")}</h2><div class="rise">${verse(c, s.cite!)}</div></div>${go(c, "disciples", own<Words>(s.own, "go"))}`,
+  /** Кого ждали, слова «Шри Чайтанья Мангалы» и дальше: парампара идёт через учеников. */
+  "sp-next": (c, s) => `<div class="wrap narrow"><h2 class="sp-jewel">${w(c, s.title).replace(/Это(\u00a0|&nbsp;)/, "Это ")}</h2><div class="rise">${verse(c, s.cites![0])}</div></div><div class="wrap narrow sp-flow"><h2 class="head">${w(c, own<Words>(s.own, "on"))}</h2><div class="rise">${verse(c, s.cites![1])}</div></div>${go(c, "disciples", own<Words>(s.own, "go"))}`,
   /** Вся жизнь: волна лет, год, месяц, день и поиск. Без программы остаётся список главного. */
   "sp-life": (c, s) => {
     const u = own<Record<string, Words>>(s.own, "ui"), at = c.lang === "ru" ? 1 : 2, years = Object.keys(life).map(Number), top = Math.max(...years.map((y) => count(life[y]))), W = (TO - FROM + 1) * 10;

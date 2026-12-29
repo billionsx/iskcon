@@ -662,12 +662,19 @@
    "en": "His disciples",
    "ru": "Его ученики"
   },
-  "cite": "wish",
+  "cites": [
+   "general",
+   "wish"
+  ],
   "title": {
    "en": "Gaurāṅga Mahāprabhu and the previous ācāryas were waiting for the Ācārya Śiromaṇi, the jewel of the entire sampradāya. This is Śrīla Prabhupāda.",
    "ru": "Гауранга Махапрабху и прежние ачарьи ждали Ачарью Широмани, драгоценный камень всей сампрадаи. Это Шрила Прабхупада."
   },
   "own": {
+   "on": {
+    "en": "The paramparā continues through Śrīla Prabhupāda’s disciples and the disciples of his disciples.",
+    "ru": "Парампара продолжается через учеников Шрилы Прабхупады и учеников его учеников."
+   },
    "go": {
     "en": "His disciples by name",
     "ru": "Его ученики по именам"

@@ -28,7 +28,7 @@
   .b-sp-hero h1 { padding: 0; position: relative; z-index: 1; justify-self: end; font: 600 min(5.5vw, 104px)/1.05 var(--display); }   /* имя здесь картина рядом со снимком */
   .sp-stand { margin: 0 !important; height: var(--tall); width: auto; -webkit-mask-image: linear-gradient(#000 90%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(#000 90%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-composite: intersect; }
   .sp-stand img { height: 100% !important; object-fit: cover; }
-  .sp-full { padding: 0 0 0 clamp(8px, 1.2vw, 28px); max-width: 380px; }
+  .sp-full { padding: 0 0 0 clamp(8px, 1.2vw, 28px); max-width: 380px; } .sp-full p { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); }
 }
 
 /* ── скамейка ── */
@@ -179,7 +179,7 @@
 
 /* ── ученики ── */
 .sp-jewel { font-family: var(--display); font-weight: 600; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); text-wrap: balance; margin-bottom: 40px; }
-.b-sp-next { padding-bottom: var(--gap); }
+.b-sp-next { padding-bottom: var(--gap); } .b-sp-next .sp-flow { padding-top: 0; } .sp-flow .rise { margin-top: 24px; }
 .b-sp-next .verse p { text-wrap: pretty; }
 
 /* ── вся жизнь по дням ── */
