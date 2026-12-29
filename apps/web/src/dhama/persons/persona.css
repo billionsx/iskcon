@@ -281,3 +281,10 @@ dialog video { height: min(88dvh, calc(92vw * 16 / 9)); width: auto; border-radi
 dialog button { position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); right: 18px; width: 44px; height: 44px; border-radius: 50%; background: rgba(66, 66, 69, .9); display: grid; place-items: center; }
 dialog svg { width: 18px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ── белая тема: снимок в полных цветах, с ровным краем, без белой дымки (29.12.2026) ── */
+:root:not([data-theme="dark"]) :is(.hero-art, .duo-art, .vision-art, .vision-art.soft, .vision-art.close-art) { -webkit-mask-image: none; mask-image: none; }
+:root:not([data-theme="dark"]) .hero-words { padding-top: 32px; } :root:not([data-theme="dark"]) :is(.vision-words, .close-art + .wrap, .duo-words) { padding-top: 40px; } :root:not([data-theme="dark"]) .vision-art:is(.soft, .close-art) { border-radius: var(--r); }
+@media (max-width: 734px) { :root:not([data-theme="dark"]) .vision-art:is(.soft, .close-art) { width: calc(100% - 2 * var(--side)); margin-inline: auto; } }
+@media (min-width: 1069px) { :root:not([data-theme="dark"]) .hero-words { padding-top: 0; } :root:not([data-theme="dark"]) .duo-words { padding-top: var(--pad); } :root:not([data-theme="dark"]) .hero-art { width: min(50vw, calc(100vw - 930px)); } }
+@media (min-width: 1069px) and (max-width: 1600px) { :root:not([data-theme="dark"]) .hero-art { width: min(50vw, calc(100vw - 690px)); } :root:not([data-theme="dark"]) .hero-words h1 { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } }
