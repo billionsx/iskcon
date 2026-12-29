@@ -10,7 +10,7 @@ for (const size of sizes.split(",")) {
   const [w, h] = size.split("x").map(Number), touch = w < 1000, c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: w < 800 ? 2 : 1, hasTouch: touch, isMobile: touch && process.env.ENGINE !== "webkit" });
   for (const path of paths.split(",")) {
     const p = await c.newPage(), tag = `${w}${path.replace(/\//g, "-")}`; p.on("pageerror", (e) => log.push(`${tag} ОШИБКА ${e.message.slice(0, 200)}`));
-    await p.goto("http://localhost:8098" + path); await p.waitForSelector(".gn-bar", { timeout: 40000 }); await p.waitForTimeout(3500);
+    await p.goto("http://localhost:8098" + path); if (!await p.waitForSelector(".gn-bar", { timeout: 20000 }).catch(() => null)) { log.push(`${tag} ОШИБКА: меню нет; ${(await p.evaluate(() => document.body.innerText)).slice(0, 200)}`); await p.screenshot({ path: `${OUT}/${tag}-нет.jpg`, type: "jpeg" }); await p.close(); continue; } await p.waitForTimeout(3500);
     const snap = async (n, o = {}) => { await p.screenshot({ path: `${OUT}/${tag}-${n}.jpg`, type: "jpeg", quality: 84, ...o }); };
     const box = (s, n = 40) => p.evaluate(([s, n]) => [...document.querySelectorAll(s)].filter((e) => e.getBoundingClientRect().width > 0 && getComputedStyle(e).visibility === "visible").slice(0, n).map((e) => { const r = e.getBoundingClientRect(), x = getComputedStyle(e); return `${s} ${[r.x, r.y, r.width, r.height].map((v) => +v.toFixed(1)).join(",")} ${x.fontSize}/${x.lineHeight} ${x.letterSpacing} ${x.fontWeight} ${x.color} ${e.textContent.trim().slice(0, 24)}`; }), [s, n]);
     const roll = (y) => p.evaluate((y) => { const s = document.querySelector(".mds") ?? document.scrollingElement; s.scrollTop = y; }, y);
