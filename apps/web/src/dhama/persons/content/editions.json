@@ -10,12 +10,14 @@
   "rays": {"en": "“My Master and His Teachings” (Āmāra Prabhura Kathā), Sajjana-toṣaṇī, volume 19; English text: Rays of The Harmonist, year 5, special online edition, 2012.", "ru": "«Мой учитель и его наставления» («Амара Прабхура Катха»), «Саджджана-тошани», том 19; английский текст: Rays of The Harmonist, год 5, особый сетевой выпуск, 2012 год."},
   "tirtha": {"en": "Śrīla Bhakti Ballabh Tīrtha Gosvāmī Mahārāja, Śrī Caitanya: His Life and Associates.", "ru": "Шрила Бхакти Баллабх Тиртха Госвами Махарадж, «Шри Чайтанья: Его жизнь и спутники»."},
   "life": {"en": "The biography of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, part 3, 1930 to 1935, vedicyogawisdom.com.", "ru": "Жизнеописание Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады, часть 3, 1930–1935 годы, vedicyogawisdom.com."},
-  "spl": {"en": "Satsvarūpa dāsa Goswami, Śrīla Prabhupāda-līlāmṛta, the Bhaktivedanta Book Trust.", "ru": "Сатсварупа дас Госвами, «Шрила Прабхупада-лиламрита», издательство «Бхактиведанта Бук Траст»."},
-  "cm": {"en": "Śrīla Locana dāsa Ṭhākura, Śrī Caitanya-maṅgala.", "ru": "Шрила Лочана дас Тхакур, «Шри Чайтанья Мангала»."},
-  "sp-letters": {"en": "Śrīla Prabhupāda, letters, Bhaktivedanta VedaBase.", "ru": "Шрила Прабхупада, письма, Bhaktivedanta VedaBase."},
+  "vaibhava": {"en": "Bhakti Vikāsa Swami, Śrī Bhaktisiddhānta Vaibhava, Bhakti Vikas Trust, 2009.", "ru": "Бхакти Викаша Свами, «Шри Бхактисиддханта Вайбхава», Бхакти Викас Траст, 2009 год."},
+  "lilamrta": {"en": "Satsvarūpa dāsa Gosvāmī, Śrīla Prabhupāda-līlāmṛta, the Bhaktivedanta Book Trust.", "ru": "Сатсварупа дас Госвами, «Шрила Прабхупада-лиламрита», «Бхактиведанта Бук Траст»."},
   "songs": {"en": "Śrīla Bhaktivinoda Ṭhākura, Gītāvalī, 1893, and Kalyāṇa-kalpataru, 1881.", "ru": "Шрила Бхактивинода Тхакур, «Гитавали», 1893 год, и «Кальяна-калпатару», 1881 год."},
   "parama": {"en": "Paramaguru Śrī Gaurakiśora, the biography compiled in 1934 by the disciples of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda from his articles in Sajjana-toṣaṇī and from what he told them; English text: Bhaktivedanta Memorial Library.", "ru": "«Парамагуру Шри Гаура Кишора», жизнеописание, которое в 1934 году составили ученики Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады по его статьям в «Саджджана-тошани» и по его рассказам; английский текст: Bhaktivedanta Memorial Library."},
   "sp-gk": {"en": "Śrīla Prabhupāda, recorded lectures, 1968 and 1974.", "ru": "Шрила Прабхупада, записи лекций, 1968 и 1974 годы."},
   "sp7476": {"en": "Śrīla Prabhupāda, recorded lectures, 1976.", "ru": "Шрила Прабхупада, записи лекций, 1976 год."},
-  "pranama": {"en": "The praṇāma-mantra as it is sung in the Gauḍīya Vaiṣṇava line.", "ru": "Пранама-мантра, как её поют в линии Гаудия-вайшнавов."}
+  "pranama": {"en": "The praṇāma-mantra as it is sung in the Gauḍīya Vaiṣṇava line.", "ru": "Пранама-мантра, как её поют в линии Гаудия-вайшнавов."},
+  "spl": {"en": "Satsvarūpa dāsa Goswami, Śrīla Prabhupāda-līlāmṛta, the Bhaktivedanta Book Trust.", "ru": "Сатсварупа дас Госвами, «Шрила Прабхупада-лиламрита», издательство «Бхактиведанта Бук Траст»."},
+  "cm": {"en": "Śrīla Locana dāsa Ṭhākura, Śrī Caitanya-maṅgala.", "ru": "Шрила Лочана дас Тхакур, «Шри Чайтанья Мангала»."},
+  "sp-letters": {"en": "Śrīla Prabhupāda, letters, Bhaktivedanta VedaBase.", "ru": "Шрила Прабхупада, письма, Bhaktivedanta VedaBase."}
 }
