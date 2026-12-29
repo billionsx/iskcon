@@ -42,6 +42,13 @@ const LIB = () => {
 };
 
 const open = async () => { down = false; p = await c.newPage(); p.on("crash", () => { down = true; console.log("страница упала"); }); p.on("pageerror", (e) => console.log("ОШИБКА", e.message.slice(0, 200))); p.on("console", (m) => { if (/^(shade|tape)/.test(m.text())) console.log("консоль", m.text().slice(0, 400)); }); await p.addInitScript(LIB); await p.goto(url.replace(/\/$/, "") + ({ en: "/", men: "/movement", mru: "/ru/movement" }[lang] ?? (/^(en|ru)\./.test(lang) ? (lang.startsWith("ru") ? "/ru/" : "/") + lang.slice(3) : "/ru"))); await p.waitForSelector(".mds-pin", { timeout: 60000 }); await p.waitForTimeout(2500); await p.evaluate(() => G.style()); };
+// plain — обычная страница сайта (личность): адрес берётся из языка («ru.praudha-maya»), снимки идут экран за экраном
+if (mode === "shots" && P1 === "plain") {
+  p = await c.newPage(); await p.goto(url.replace(/\/$/, "") + (lang.startsWith("ru") ? "/ru/" : "/") + lang.slice(3)); await p.waitForTimeout(2500); fs.mkdirSync("out/shots", { recursive: true });
+  const tall = await p.evaluate(() => document.documentElement.scrollHeight), wide = await p.evaluate(() => document.documentElement.scrollWidth); console.log("высота", tall, "ширина", wide); let n = 0;
+  for (let y = 0; y < tall; y += H * 0.9) { await p.evaluate(async (y) => { const a = scrollY; for (let i = 1; i <= 8; i++) { scrollTo(0, a + ((y - a) * i) / 8); await new Promise((r) => requestAnimationFrame(r)); } }, y); await p.waitForTimeout(900); await sharp(await p.screenshot()).jpeg({ quality: 82 }).toFile(`out/shots/${lang}-${W}-${String(n++).padStart(3, "0")}-plain.jpg`); }
+  await b.close(); process.exit(0);
+}
 await open();
 // ход пальца: восемь кадров до места, потом покой
 const go = async (y, wait = SETTLE) => { await p.evaluate(async (y) => { const el = document.querySelector(".mds"), a = el.scrollTop; const far = Math.abs(y - a) > el.clientHeight * 1.5; for (let i = far ? 8 : 1; i <= 8; i++) { el.scrollTop = a + ((y - a) * i) / 8; await new Promise((ok) => requestAnimationFrame(ok)); } }, y); await p.waitForTimeout(wait);
