@@ -371,7 +371,7 @@
 /* группа за группой, как таблица характеристик у Apple: слева название, справа имена, почти каждое в одну строку (снимок владельца с Мака 28.12.2026) */
 .mds-visitors-grid { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: clamp(28px, 4vw, 48px); }
 .mds-visitors-grid > div { padding: clamp(24px, 2.6vw, 34px) 0; border-top: 1px solid var(--mds-line); }
-@media (min-width: 735px) { .mds-visitors-grid > div { display: grid; grid-template-columns: 232px minmax(0, 1fr); column-gap: 32px; align-items: start; } .mds-visitors-grid h3 { padding-top: 9px; text-wrap: balance; } .mds-visitors-grid ul { columns: 2; column-gap: 32px; margin: 0; } }
+@media (min-width: 735px) { .mds-visitors-grid > div { display: grid; grid-template-columns: 232px minmax(0, 1fr); column-gap: 32px; align-items: start; } .mds-visitors-grid h3 { padding-top: 9px; text-wrap: balance; } .mds-visitors-grid ul { columns: 2; column-gap: 32px; margin: 0; } } @media (min-width: 1069px) { .mds-visitors-grid ul.many { columns: 3; column-gap: 28px; } } @media (max-width: 734px) { .mds-visitors-grid ul.many li { padding: 4px 0; } }   /* больше двенадцати имён */
 .mds-visitors ul { list-style: none; margin: 14px 0 0; padding: 0; }
 .mds-visitors li { break-inside: avoid; padding: 6px 0; text-wrap: balance; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 400; color: var(--mds-ink); }
 
