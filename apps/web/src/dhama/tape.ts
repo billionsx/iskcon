@@ -33,7 +33,8 @@ export function tape(src: string): Tape {
   const shut = () => { got.forEach((f) => f.close()); got.clear(); fed.clear(); if (dec && dec.state !== "closed") dec.close(); dec = null; };
   const start = () => {
     if (!film || falls > 3) return null; const mine: VideoDecoder = new VideoDecoder({ output: (f) => { const i = Math.round(f.timestamp / 1000); if (dec !== mine || !fed.has(Math.floor(i / GOP))) { f.close(); return; } got.get(i)?.close(); got.set(i, f); }, error: (e) => { if (dec !== mine) return; falls++; if (falls > 3) console.warn("tape", src.slice(-40), e.message); shut(); } });
-    try { mine.configure({ codec: film.codec, description: film.desc, optimizeForLatency: true }); } catch (e) { falls = 9; console.warn("tape", String(e)); return null; } return (dec = mine);
+    try { mine.configure({ codec: film.codec, description: film.desc, optimizeForLatency: true, ...(falls ? { hardwareAcceleration: "prefer-software" as const } : {}) });   // видеопроцессор отказался: дальше раскрывает сам Safari
+      } catch (e) { falls = 9; console.warn("tape", String(e)); return null; } return (dec = mine);
   };
   const feed = (k: number) => { if (!film || fed.has(k)) return; const d = dec ?? start(); if (!d || d.decodeQueueSize > GOP * 2) return; fed.add(k); for (let i = k * GOP; i < Math.min(film.at.length, (k + 1) * GOP); i++) d.decode(new EncodedVideoChunk({ type: i % GOP ? "delta" : "key", timestamp: i * 1000, data: film.data.subarray(film.at[i], film.at[i] + film.size[i]) })); };
   return {
@@ -47,4 +48,13 @@ export function tape(src: string): Tape {
     frame: (i) => got.get(i),
     rest: () => { clearTimeout(idle); shut(); film = null; asked = null; was = -1; },
   };
+}
+/** Проверка файла целиком: сколько кадров раскрылось видеопроцессором, а если он отказался, самим Safari. Её зовёт мерка (tools/dhama/gauge.mjs, tapes). */
+export async function tapeTest(src: string) {
+  const film = read(await (await fetch(src)).arrayBuffer()); if (!film) return { ok: false, why: "файл не разобран" };
+  const run = async (soft: boolean) => {
+    let n = 0, why = ""; const t0 = performance.now(), d = new VideoDecoder({ output: (f) => { n++; f.close(); }, error: (e) => { why = e.message; } }); d.configure({ codec: film.codec, description: film.desc, optimizeForLatency: true, ...(soft ? { hardwareAcceleration: "prefer-software" as const } : {}) });
+    try { film.at.forEach((a, i) => d.decode(new EncodedVideoChunk({ type: i % GOP ? "delta" : "key", timestamp: i * 1000, data: film.data.subarray(a, a + film.size[i]) }))); await d.flush(); } catch (e) { why ||= String(e); } if (d.state !== "closed") d.close(); return { ok: !why && n === film.at.length, n, ms: Math.round(performance.now() - t0), why };
+  };
+  const hard = await run(false), soft = await run(true); return { ok: hard.ok || soft.ok, of: film.at.length, codec: film.codec, hard, soft };
 }

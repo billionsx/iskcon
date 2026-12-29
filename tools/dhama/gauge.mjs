@@ -48,6 +48,11 @@ const go = async (y, wait = SETTLE) => { await p.evaluate(async (y) => { const e
   for (let k = 0; k < 24; k++) { if (await p.evaluate(() => [...document.images].every((n) => { const r = n.getBoundingClientRect(); return r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth || !r.width || n.complete; }))) break; await p.waitForTimeout(250); } };
 const map = () => p.evaluate(() => { const el = document.querySelector(".mds"), t = el.scrollTop; return { tall: el.scrollHeight, vh: el.clientHeight, pins: [...el.querySelectorAll(".mds-pin")].filter((n) => n.getBoundingClientRect().height > el.clientHeight * 1.2).map((n) => { const r = n.getBoundingClientRect(); return { scene: G.scene(n), a: r.top + t, z: r.bottom + t, n: +(n.dataset.steps ?? 1) }; }), tops: [...el.querySelector(".mds-main").children].map((n) => { const r = n.getBoundingClientRect(); return { scene: G.scene(n), cls: n.className, a: r.top + t, z: r.bottom + t }; }).filter((x) => x.z > x.a) }; });
 
+// ленты сцен (tape.ts): каждый файл раскрывается целиком, как это сделает iPhone. Молчаливый отказ видеопроцессора иначе не виден: на месте ленты стоит картина
+if (mode === "shots" && P1 === "tapes") {
+  let bad = 0; for (const n of fs.readdirSync(process.env.REELS || path.join(process.env.GITHUB_WORKSPACE || ".", "apps/web/src/dhama/reels")).filter((x) => x.endsWith(".mp4")).sort()) { const r = await p.evaluate((u) => window.tapeTest(u), "/reels/" + n); if (!r.ok) bad++; console.log("ЛЕНТА", n, JSON.stringify(r)); }
+  console.log("ИТОГ лент с отказом", bad); fs.writeFileSync("out/tapes.txt", String(bad)); await b.close(); process.exit(0);
+}
 // запись сцены кадр за кадром: film:<класс>. Прокрутка и движение идут по часам записи, поэтому кадры ровные, как на самом iPhone
 // закрытый просмотр: страница целиком одной папкой, со снимками, которые она просит на телефоне и на Маке; ролики и записи не берём. Папку собирает packpage.py, и готовая страница тут же открывается в рамке
 if (mode === "pack") {
