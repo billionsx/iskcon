@@ -91,6 +91,7 @@ export function drawRoad(g: CanvasRenderingContext2D, w: number, h: number, p: n
     const f = sm((go - now.a) / Math.max(1e-6, (now.b - now.a) * 0.82)), a = 1 - fin; g.globalCompositeOperation = "lighter"; if (now.pts.length) {
       g.setLineDash([]); g.beginPath(); trace(now, f); g.strokeStyle = `rgba(255,170,60,${(0.2 * a).toFixed(3)})`; g.lineWidth = 9 * size; g.stroke(); g.setLineDash(DASH[now.mode]); g.strokeStyle = `rgba(255,236,190,${a.toFixed(3)})`; g.lineWidth = (now.mode > 3 ? 3.4 : now.mode === 1 ? 2.6 : 2.2) * size; g.stroke(); g.setLineDash([]);
     }
+    // 1966 год без дороги: огонёк стоит в самом Нью-Йорке, а не там, где осталось последнее перо
     const v = vecs(now.to), b = now.b > now.a ? sm((f - 0.86) / 0.14) : 0; if (now.pts.length ? trace0(now, f) : put(v[0], v[1], v[2], 1)) { const r = (now.pts.length ? 15 : 20) * size; g.globalAlpha = a; g.drawImage(spark, X - r, Y - r, r * 2, r * 2); }
     if (b > 0 && now.pts.length && put(v[0], v[1], v[2], 1)) { g.globalAlpha = a * (1 - b * 0.55); g.strokeStyle = "rgb(255,226,160)"; g.lineWidth = 1.4 * size; g.beginPath(); g.arc(X, Y, (3 + 9 * b) * size, 0, 7); g.stroke(); } g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
   }
