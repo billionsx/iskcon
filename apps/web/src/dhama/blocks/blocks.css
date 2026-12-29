@@ -42,18 +42,15 @@
   .mds.mds.mds .ab-tiles:not(.one) figure { display: grid; grid-template-columns: 1fr 1fr; padding: 40px var(--gutter); text-align: left; align-items: center; justify-items: start; } .mds.mds.mds .ab-tiles:not(.one) button { justify-self: end; margin: 0; width: min(100%, 330px); }
   .mds.mds.mds .ab-tiles.one figure { min-height: 692px; padding: 56px var(--ab-edge); } .mds.mds.mds .ab-tiles.one figcaption { max-width: 17em; } .mds.mds.mds .ab-tiles.one button { width: 380px; }
 }
-@media (min-width: 1069px) {
-  .mds.mds.mds .ab-tiles.one figure { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; min-height: 692px; padding: 40px var(--ab-edge); text-align: left; } .mds.mds.mds .ab-tiles.one figcaption { max-width: 14em; } .mds.mds.mds .ab-tiles.one button { margin: 0; }
-}
+@media (min-width: 1069px) { .mds.mds.mds .ab-tiles.one figcaption { max-width: 21em; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } }
 @media (min-width: 735px) and (max-width: 1068px) { .mds.mds.mds .ab-tiles.one figcaption { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } }
 @media (min-width: 1069px) {
   .mds.mds.mds .ab-tiles:not(.one) { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mds.mds.mds .ab-tiles:not(.one) figure { display: flex; padding: 56px 40px 40px; text-align: center; gap: 40px; } .mds.mds.mds .ab-tiles:not(.one) button { margin: auto 0 0; width: min(100%, 360px); align-self: center; }
-  .mds.mds.mds .ab-tiles.one button { width: 370px; margin-right: 8vw; }
 }
 @media (min-width: 1069px) and (max-width: 1440px) { .mds.mds.mds .ab-tiles:not(.one) figure { padding: 48px 24px 32px; } .mds.mds.mds .ab-tiles:not(.one) figcaption { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); } }
 
 /* 2. бенто чисел: белые карточки на сером */
-.mds.mds.mds .ab .mds-nums { max-width: calc(var(--column)); } .mds.mds.mds .ab.mds-scene { padding-left: var(--gutter); padding-right: var(--gutter); } .mds.mds.mds .ab .mds-num { background: rgb(255, 255, 255); } .mds.mds.mds .ab .mds-num .mds-gold { background: none; color: rgb(29, 29, 31); } .mds.mds.mds .ab .mds-num span { color: rgb(110, 110, 115); }
+.mds.mds.mds .ab .mds-nums { max-width: calc(var(--column)); } .mds.mds.mds .ab.mds-scene { padding-left: var(--gutter); padding-right: var(--gutter); } .mds.mds.mds .ab .mds-num { background: rgb(255, 255, 255); } .mds.mds.mds .ab .mds-num .mds-gold { background: none; color: rgb(29, 29, 31); } .mds.mds.mds .ab .mds-num span { color: rgb(110, 110, 115); } .mds.mds.mds .ab .mds-num.year b { font-size: var(--t-figure); line-height: var(--l-figure); letter-spacing: var(--k-figure); }
 
 /* 3. ряд моделей */
 .mds.mds.mds .ab-trio li { display: flex; flex-direction: column; align-items: flex-start; width: min(78vw, 300px); } .mds.mds.mds .ab-trio .pic { width: 100%; margin-bottom: 24px; border-radius: var(--radius); overflow: hidden; aspect-ratio: 407 / 460; background: rgb(245, 245, 247); transform: translateZ(0); } .mds.mds.mds .ab-trio .pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
@@ -63,16 +60,18 @@
 @media (min-width: 735px) { .mds.mds.mds .ab-trio li { width: 309px; } } @media (min-width: 1069px) { .mds.mds.mds .ab-trio li { width: calc((min(var(--column), 100vw - 2 * var(--gutter)) - 40px) / 3); } }
 
 /* 4. карточки причин */
-.mds.mds.mds .ab-quotes li { width: min(76vw, 300px); } .mds.mds.mds .ab-quotes li:has(blockquote:not(.short)) { width: min(82vw, 330px); } @media (min-width: 735px) { .mds.mds.mds .ab-quotes li { width: 309px; } .mds.mds.mds .ab-quotes li:has(blockquote:not(.short)) { width: 480px; } } @media (min-width: 1069px) { .mds.mds.mds .ab-quotes li { width: 372px; } .mds.mds.mds .ab-quotes li:has(blockquote:not(.short)) { width: 560px; } .mds.mds.mds .ab-quotes .ab-card { min-height: 340px; padding: 32px; } }
-
-@media (max-width: 734px) { .mds.mds.mds .ab-quotes li, .mds.mds.mds .ab-quotes li:has(blockquote:not(.short)) { width: min(84vw, 340px); } .mds.mds.mds .ab-quotes .ab-card blockquote.big { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
+/* ширина карточки по длине стиха: у всех примерно одно число строк, и под коротким стихом нет пустоты */
+.mds.mds.mds .ab-quotes li { width: clamp(262px, calc(56px + var(--n) * 2.9px), min(84vw, 340px)); } .mds.mds.mds .ab-quotes li:has(blockquote:not(.short)) { width: min(84vw, 340px); } .mds.mds.mds .ab-quotes .ab-card { padding-bottom: 24px; }
+@media (min-width: 735px) { .mds.mds.mds .ab-quotes li { width: clamp(248px, calc(56px + var(--n) * 2.5px), 380px); } .mds.mds.mds .ab-quotes li:has(blockquote:not(.short)) { width: clamp(340px, calc(56px + var(--n) * 2.2px), 600px); } }
+@media (min-width: 1069px) { .mds.mds.mds .ab-quotes li { width: clamp(270px, calc(64px + var(--n) * 2.9px), 400px); } .mds.mds.mds .ab-quotes li:has(blockquote:not(.short)) { width: clamp(360px, calc(64px + var(--n) * 2.2px), 640px); } .mds.mds.mds .ab-quotes .ab-card { padding: 32px 32px 28px; } }
+@media (max-width: 734px) { .mds.mds.mds .ab-quotes .ab-card blockquote.short { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
 
 .mds.mds.mds .ab .ab-more-link { align-self: flex-start; margin-top: 12px; padding: 0; border: none; background: none; cursor: pointer; font-family: var(--font-text); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ab-blue); } .mds.mds.mds .ab .ab-more-link:hover { text-decoration: underline; }
 
 /* 5. крупная фраза посередине; 11. фраза, по которой проходит свет; 12. обращение */
 .mds.mds.mds .ab :is(.ab-in) > h2 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; }
 .mds.mds.mds .ab-statement, .mds.mds.mds .ab-call { text-align: center; } .mds.mds.mds .ab-statement h2 { max-width: 16em; margin: 0 auto; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); } @media (max-width: 734px) { .mds.mds.mds .ab-statement h2 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } } @media (min-width: 735px) and (max-width: 1068px) { .mds.mds.mds .ab-statement h2 { max-width: none; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } } @media (min-width: 735px) { .mds.mds.mds .ab-name { white-space: nowrap; } } .mds.mds.mds .ab-statement p { max-width: 30em; margin: 24px auto 0; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); font-weight: 600; color: var(--ink-2); text-wrap: balance; }
-.mds.mds.mds .ab-call { padding-bottom: 0; } .mds.mds.mds .ab-call h2 { max-width: 17em; margin: 0 auto; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
+@media (min-width: 1069px) { .mds.mds.mds .ab-statement { padding: 176px 0; } } .mds.mds.mds .ab-call { padding-bottom: 0; } .mds.mds.mds .ab-call h2 { max-width: 17em; margin: 0 auto; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
 @media (min-width: 1069px) { .mds.mds.mds .ab-call { text-align: left; } .mds.mds.mds .ab-call h2 { margin: 0; } }
 .mds.mds.mds .ab-wipe h2 { max-width: 15em; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); background: linear-gradient(180deg, rgb(245, 245, 247) 0 33.3%, rgb(66, 66, 69) 66.6% 100%) 0 0 / 100% 300%; -webkit-background-clip: text; background-clip: text; color: transparent; } .mds.mds.mds .ab-wipe p { max-width: 30em; margin-top: 24px; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; color: var(--ink-2); text-wrap: balance; }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .mds.mds.mds .ab-wipe h2 { animation: ab-wipe linear both; animation-timeline: view(); animation-range: entry 60% cover 52%; } } }
