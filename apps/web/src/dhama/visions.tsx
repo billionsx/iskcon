@@ -558,7 +558,7 @@ export function Vision({ fx, parts, legend, chapter, part, source, lit }: { fx: 
     }; const ro = new ResizeObserver(on); ro.observe(f); ro.observe(st); list.forEach((x) => ro.observe(x)); on(); return () => ro.disconnect();
   }, []);
   return (
-    <Pin len={fx === "plain" ? 1 + (n + 0.15) * 0.8 : 1.8 + n * (n > 6 ? 0.84 : 0.88)} steps={n} className={`mds-vision is-${fx}`} chapter={chapter && typo(chapter)} part={part} style={{ "--foot": foot[0], "--foot-w": foot[1], "--foot-p": foot[1] === 1 && UPRIGHT.has(fx) ? foot[0] : foot[1] } as CSSProperties}>
+    <Pin len={fx === "plain" ? 1 + (n + 0.15) * 0.8 : 1.5 + n * (n > 2 ? 0.66 : 0.72)} steps={n} className={`mds-vision is-${fx}`} chapter={chapter && typo(chapter)} part={part} style={{ "--foot": foot[0], "--foot-w": foot[1], "--foot-p": foot[1] === 1 && UPRIGHT.has(fx) ? foot[0] : foot[1] } as CSSProperties}>
       {fx !== "plain" && <Canvas draw={PLATES[fx] ? FLATS[fx] : SCENES[fx] ?? drawHill} shade={fx === "oceans" ? twin : fx === "braid" ? streams : PLATES[fx] ?? (SHADES as Partial<Record<string, Shade>>)[fx]} lead={LEAD[fx] ?? 0} className="mds-canvas-full" />}
       <figure ref={fig}>
         <div className={lines ? undefined : "mds-steps"}>

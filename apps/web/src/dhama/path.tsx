@@ -232,7 +232,7 @@ export function BhaktiPath({ source, lit }: { source: (sign: string) => ReactNod
   </>;
   const cut = (x: Stage) => { if (x.brief) return x.brief; const k = x.key; if (!k) return ""; const [a, b] = english() ? ["“", "”"] : ["«", "»"]; const at = x.text.indexOf(k), end = x.text.slice(at + k.length); return a + (at <= 1 ? "" : "…") + k + (/^[.”»]/.test(end) ? "" : "…") + b; };
   return (
-    <Pin len={1.6 + N * 0.74} steps={N} className="mds-way" label={t("Путь")} chapter={t("Путь")}>
+    <Pin len={1.4 + N * 0.56} steps={N} className="mds-way" label={t("Путь")} chapter={t("Путь")}>
       <Canvas draw={drawPath} className="mds-canvas-full" />
       <div className="mds-steps mds-way-vine">{stages.map((x, k) => <p key={k} {...step(k)}>{k < LIGHT && vine(x)}</p>)}</div>
       <ol className="mds-steps mds-way-say">{stages.map((x, k) => {
