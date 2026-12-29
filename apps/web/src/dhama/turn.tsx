@@ -20,7 +20,7 @@ export function Wave({ s }: { s: Turn }) {
         <div className="mds-now-say"><h2>{typo(s.word)}</h2><p>{typo(own(s.intro))}</p><small>{typo(s.photo.credit)}</small></div>
       </section>
       <h2 className="mds-turn-head mds-reveal">{typo(s.turn)}</h2>
-      <Pin len={1.2 + s.steps.length * 0.9} steps={s.steps.length} className="mds-turn" label={typo(s.turn)}>
+      <Pin len={1 + (s.steps.length + 0.15) * 0.76} steps={s.steps.length} className="mds-turn" label={typo(s.turn)}>
         <ol>
           {s.steps.map((x, k) => (
             <li key={k} {...step(k)}>

@@ -1346,7 +1346,7 @@ const RESERVED: readonly string[] = [
       if (base) setTab(base);
     }
 
-    if (clean === ROUTES.home() || clean === ROUTES.homeRu()) { setTab(HOME_TAB); setOpenCover(true); return; }
+    if (([ROUTES.home(), ROUTES.homeRu(), ROUTES.movement(), ROUTES.movementRu()] as string[]).includes(clean)) { setTab(HOME_TAB); setOpenCover(true); return; }
     // ЗКН-Н005: разделы Садханы — свои адреса (Практика / Календарь / Кабинет)
     /* ЗКН-Н023 — САДХАНА: каждый инструмент в КОРНЕ (схема основателя).
      *   /sadhana /japa /story /verse /promise /progress /darshan /calendar /ekadashi /id */

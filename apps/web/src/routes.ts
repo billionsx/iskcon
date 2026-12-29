@@ -102,6 +102,9 @@ export const ROUTES = {
   home: () => "/",
   /** Главная — английская, та же страница по-русски живёт на своём адресе (слово владельца 28.12.2026). */
   homeRu: () => "/ru",
+  /** Рассказ о Шриле Прабхупаде и ИСККОН, вынесенный с главной (слово владельца 29.12.2026): английский и русский. */
+  movement: () => "/movement",
+  movementRu: () => "/ru/movement",
 
   // ── API-адреса, уходящие НАРУЖУ (в консоли OAuth-провайдеров) ──
   // Redirect URI регистрируется у Apple/Google/Яндекс/VK буквально: смена пути
@@ -188,7 +191,7 @@ export const ROOTS = [
   // разделы
   "iskcon", "krishna", "gauranga",
   // служебные
-  "search", "favorites", "notes", "cart", "donate", "feed", "map", "admin", "my", "persona", "app",
+  "search", "favorites", "notes", "cart", "donate", "feed", "map", "admin", "my", "persona", "app", "movement",
 ] as const;
 
 /** ЗКН-Н023 §6: старый адрес → новый. Ломать чужую ссылку = ломать обещание. */
@@ -265,7 +268,7 @@ export function url(path: string): string {
 /** Все канонические пути — для аудита живости ссылок (tools/links-audit.py). */
 export function allCanonicalPaths(): string[] {
   return [
-    ROUTES.home(), ROUTES.homeRu(), ROUTES.practice(), ROUTES.calendar(), ROUTES.account(),
+    ROUTES.home(), ROUTES.homeRu(), ROUTES.movement(), ROUTES.movementRu(), ROUTES.practice(), ROUTES.calendar(), ROUTES.account(),
     ROUTES.dhana(), ROUTES.books(), ROUTES.katha(), ROUTES.bhajans(), ROUTES.kirtans(),
     ROUTES.prasad(), ROUTES.dhama(), ROUTES.iskcon(),
     ROUTES.krishna(), ROUTES.gauranga(), ROUTES.cookbook(),
