@@ -7,9 +7,11 @@
 Уже собранная страница второй раз не запрашивается, поэтому запуск продолжает предыдущий.
 
   python tools/library/vedabase.py en/noi en/iso ru/noi        собрать книги
+  python tools/library/vedabase.py ru/sb@2                    только оглавления: два шага вниз от страницы книги
+  python tools/library/vedabase.py covers/en covers/ru        обложки изданий со страницы библиотеки
   python tools/library/vedabase.py --look en/noi/1 …           показать устройство страниц без текста
 """
-import gzip, json, os, re, sys, time, urllib.error, urllib.request, urllib.robotparser
+import gzip, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser
 from pathlib import Path
 from bs4 import BeautifulSoup
 
@@ -31,15 +33,15 @@ class Site:
         # правила вида /*/search/* стандартный разбор не понимает, проверяем сами
         print(f"::notice::robots.txt прочитан, пауза {self.delay:.0f} с", flush=True)
 
-    def fetch(self, url):
+    def fetch(self, url, raw=False):
         err = ""
         for k in range(3):
             wait = getattr(self, "delay", 10.0) - (time.time() - self.last)
             if wait > 0: time.sleep(wait)
             self.last = time.time()
             try:
-                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,text/plain"}), timeout=60) as r:
-                    return r.read().decode("utf-8", "replace")
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "image/*" if raw else "text/html,text/plain"}), timeout=60) as r:
+                    b = r.read(); return b if raw else b.decode("utf-8", "replace")
             except urllib.error.HTTPError as e:
                 if e.code in STOP: raise Refused(f"{e.code} {url}")
                 if e.code == 404: return ""
@@ -88,6 +90,19 @@ def look(html):
     return "\n".join(rows[:400])
 
 
+def covers(site, s3, bucket, lang):
+    """Обложки изданий: картинки, которые сайт показывает рядом с книгами на странице библиотеки."""
+    url = f"{SITE}/{lang}/library/"; n = 0; page = site.fetch(url)
+    for img in BeautifulSoup(page or "", "lxml").select('a[href*="/library/"] img[src*="media%2Fimages"], a[href*="/library/"] img[src*="media/images"]'):
+        book = re.search(r"/library/([^/]+)/", img.find_parent("a")["href"])[1]; key = f"{PREFIX}covers/{lang}/{book}.jpg"
+        src = urllib.parse.urljoin(url, img["src"])
+        if s3.list_objects_v2(Bucket=bucket, Prefix=key).get("KeyCount"): continue
+        if not src.startswith(SITE + "/") or not site.robots.can_fetch(UA, src): print("::warning::обложка вне правил сайта", src); continue
+        b = site.fetch(src, raw=True)
+        if b: s3.put_object(Bucket=bucket, Key=key, Body=b, ContentType="image/jpeg"); n += 1
+    return n
+
+
 def main(args):
     site = Site()
     if args[0] == "--look":
@@ -107,6 +122,9 @@ def main(args):
     new, lost, state = 0, [], {}
     try:
         for root in args:
+            if root.startswith("covers/"):
+                n = covers(site, s3, vm.BUCKET, root[7:]); new += n; state[root] = n; print(f"::notice::{root}: новых обложек {n}", flush=True); continue
+            root, _, deep = root.partition("@"); deep = root.count("/") + int(deep) if deep else 99
             todo, seen, n = [root], {root}, 0
             while todo:
                 if time.time() - T0 > BUDGET: raise TimeoutError
@@ -117,7 +135,7 @@ def main(args):
                     if not raw: lost.append(p); continue
                     html = f"<html><body>{body(raw)}</body></html>"
                     s3.put_object(Bucket=vm.BUCKET, Key=key, Body=gzip.compress(html.encode()), ContentType="application/gzip"); have.add(p); new += 1
-                n += 1; more = [k for k in kids(html, p) if k not in seen]; seen.update(more); todo = more + todo
+                n += 1; more = [k for k in kids(html, p) if k not in seen and k.count("/") <= deep]; seen.update(more); todo = more + todo
                 if new and new % 50 == 0 and p in have: print(f"{p}: новых {new}, в очереди {len(todo)}", flush=True)
             state[root] = n; print(f"::notice::{root}: страниц {n}", flush=True)
         left = 0
