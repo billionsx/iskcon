@@ -149,3 +149,8 @@
 @media (min-aspect-ratio: 4/5) { :root:not([data-theme="dark"]) .mds.mds.mds .mds-hero-side ~ .mds-hero-veil { background: none; } }
 /* последний раздел чёрной темы не сливается с подвалом: оба в белой теме стояли на разных красках */
 :root[data-theme="dark"] .mds.mds.mds .mds-beyond.ab { --s-well: rgb(29, 29, 31); background: var(--s-2); }
+/* листки поверх сцен («Вся парампара», «Все переезды»): в белой теме лист белый, как в iOS */
+:root:not([data-theme="dark"]) .mds-sheet.mds-sheet { --mds-ink: var(--s-ink); --mds-ink-2: var(--s-ink-2); --mds-ink-3: var(--s-ink-2); --mds-line: var(--s-line); --mds-gold-a: var(--s-ink-2); background: var(--s-page); color: var(--s-ink); }
+:root:not([data-theme="dark"]) .mds-sheet.mds-sheet :is(header, h3) { background: var(--s-page); } :root:not([data-theme="dark"]) .mds-sheet.mds-sheet header button { background: var(--s-disc); }
+:root:not([data-theme="dark"]) .mds-sheet.mds-sheet li { border-top-color: var(--s-line); } :root:not([data-theme="dark"]) .mds-sheet.mds-sheet :is(.mds-gold, .mds-src, .mds-src *) { color: var(--s-ink-2); }
+:root:not([data-theme="dark"]) .mds-sheet::backdrop { background: rgba(0, 0, 0, 0.48); }
