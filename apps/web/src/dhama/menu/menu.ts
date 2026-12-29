@@ -21,6 +21,7 @@ const LABELS: readonly Pair[] = [["Mahābhāva Dhāma", "Махабхава Дх
 export const PAGES: Record<string, { slug: string; label: Pair; spa?: boolean }> = {
   movement: { slug: "movement", label: ["Śrīla Prabhupāda and ISKCON", "Шрила Прабхупада и ИСККОН"], spa: true },
   praudha: { slug: "praudha-maya", label: ["Prauḍhā Māyā Devī and Vṛddha Śiva", "Праудха Майя Деви и Вриддха Шива"] },
+  bhaktivinoda: { slug: "bhaktivinoda", label: ["Śrīla Bhaktivinoda Ṭhākura", "Шрила Бхактивинода Тхакур"] },
   book: { slug: "gauranga-book", label: ["GAURANGA! The book", "Книга GAURANGA!"] },
 };
 /** Какие ещё страницы стоят рядом с каждой частью. */
