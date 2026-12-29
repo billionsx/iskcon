@@ -39,7 +39,7 @@ interface Block { kind: string; text: string | null; image: string | null }
 interface Proof { text: string; sign: string; key?: string; gloss?: { term: string; mean: string } }   // key — слова цитаты, ради которых она стоит: они светлее; gloss — слово оригинала и его значение
 type Scene = { proofs?: Proof[]; mark?: string } & (
   | Life   // рассказ о Шриле Прабхупаде и его плодах (life.tsx)
-  | { t: "path"; steps: string[]; only?: number[] }
+  | { t: "path"; steps: string[] }
   | { t: "chapter"; title: string; lead: string | null }
   | { t: "statement"; text: string }
   | { t: "rail"; images: string[]; caps: (string | null)[]; eyebrow: string | null; look?: LookName }
@@ -76,8 +76,8 @@ interface Anchor { t: Scene["t"] | "end"; has?: string }
 /** Путь читателя — слово владельца 28.12.2026: «единой красной нитью, путем, который знакомит читателя с Махабхава Дхамой».
  *  Часть: имя для меню, связка и блоки по порядку. Имя блока — вид и слова или снимок, по которым он узнаётся. */
 interface Pick { t: Scene["t"]; has?: string; look?: LookName }
-/** Блок короткой главной: stages — ступени лианы, first — сколько первых мыслей сцены, bare — без цитат под блоком. Целиком он стоит на странице части. */
-interface Brief extends Pick { stages?: number[]; first?: number; bare?: boolean }
+/** Блок короткой главной: first — сколько первых мыслей сцены, bare — без цитат под блоком. Целиком он стоит на странице части. */
+interface Brief extends Pick { first?: number; bare?: boolean }
 interface Plot { parts: { ch: string; say: string; brief: Brief[]; enter: string; fx?: VisionFx; more?: VisionPart[]; of: (Pick | { look: LookName; of: Pick[] } | { verses: Pick[] } | "*")[] }[]; after?: Scene["t"][]; drop?: Pick[];
   /** Рассказ о Шриле Прабхупаде и ИСККОН: главы страницы /movement. link — тихая ссылка и блок, после которого она стоит на главной. */
   beside?: Omit<Beyond, "cards"> & { link: { after: Pick; text: string }; parts: { card: Card; ch: string; of: Pick[] }[] } }
@@ -303,7 +303,7 @@ function follow(scenes: Scene[], plot: Plot, page: Page): { scenes: Scene[]; boo
   if (own1 >= 0) return { scenes: [bridge(own1, ""), ...made[own1]], book };   // строка о части стоит вверху её страницы
   const out = plot.parts.flatMap((p, k): Scene[] => [bridge(k, p.say), ...p.brief.flatMap((q): Scene[] => {
     const s = made[k].find((x) => fits(x, q)); if (!s) return []; const { proofs, ...bare } = s; const x = (q.bare || !proofs ? bare : s) as Scene;
-    if (x.t === "path" && q.stages) return [{ ...x, only: q.stages }]; if (x.t === "vision" && q.first) return [{ ...x, parts: x.parts.slice(0, q.first), of: x.parts.length }]; return [x];
+    if (x.t === "vision" && q.first) return [{ ...x, parts: x.parts.slice(0, q.first), of: x.parts.length }]; return [x];
   }), { t: "enter", slug: DHAMA_PARTS[k].slug, text: p.enter }]);
   if (near) tail.push({ t: "beyond", title: near.title, say: near.say, cards: near.parts.map((p) => p.card) });
   return { scenes: [...out, ...tail], book };
@@ -679,7 +679,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     const proofs = s.proofs ? <Proofs key={`${i}p`} items={s.proofs} center={s.t === "quote"} narrow={s.t === "text"} icons={extras.icons} /> : null;
     switch (s.t) {
       case "path":
-        if (s.steps.length > 9) out.push(<BhaktiPath key={i} only={s.only} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />);
+        if (s.steps.length > 9) out.push(<BhaktiPath key={i} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />);
         else out.push(
           <section key={i} className="mds-scene"><div className="mds-col" style={{ maxWidth: "var(--column)" }}>
             <div className="mds-eyebrow mds-reveal">{t("Путь")}</div>
