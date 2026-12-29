@@ -1365,6 +1365,7 @@ function CcContents({ work, onOpenChapter, flashId, onConsumeFlash }: { work: st
               </li>
             ))}
           </ol>
+          {BOOKS[work]?.soon && <p style={{ margin: "18px 0 0", fontSize: "var(--text-subhead)", color: INK2 }}>{BOOKS[work].soon}</p>}
         </div>
       )}
     </div>

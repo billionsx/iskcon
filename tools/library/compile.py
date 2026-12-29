@@ -172,19 +172,25 @@ class Page:
 
 
 # ── книга ────────────────────────────────────────────────────────────────────
+PARTED = {"sb", "cc"}
+
+
 def token_plain(s):
     s = s.lower().replace("ё", "е")
     return "".join(c for c in unicodedata.normalize("NFD", s.replace("й", "\u0001")) if not unicodedata.combining(c)).replace("\u0001", "й")
 
 
-def compile_book(st, root):
+def compile_book(st, root, skip=(), kept=None):
     """Книга в том виде, в каком её берут экраны ISKCON ONE LOVE: оглавление, лист главы (номер и перевод), стих целиком, глава целиком (печать), указатель слов."""
     lang, book = root.split("/"); have = st.list(root); work = WORK.get(book, book)
-    if root not in have: print(f"::error::{root}: книга не собрана"); return None
-    with ThreadPoolExecutor(24) as ex: raw = dict(zip(sorted(have), ex.map(st.get, sorted(have))))
+    if root not in have: print(f"{root}: ещё не собрана"); return None
+    if kept is None:
+        with ThreadPoolExecutor(24) as ex: kept = dict(zip(sorted(have), ex.map(st.get, sorted(have))))
+    raw = dict(kept)
     lost, notes, layers = [], [], Counter()
     page = lambda p: Page(p, raw.pop(p)) if p in raw else lost.append(p)
     top = page(root); groups, chapters = [], []
+    whole = {p for p, _ in top.kids}; top.kids = [k for k in top.kids if k[0] not in skip]
     cid = lambda p: ".".join(p.split("/")[2:])
 
     def chapter(p, k, t, bl, vs=None):
@@ -216,6 +222,11 @@ def compile_book(st, root):
                 else: row["v"].append(verse(q, l))
             else: row = None; node(q, l)
     node(top, "")
+    if lost:
+        # большая книга открывается частями: песнь или лила выходит, когда собрана целиком
+        wait = {"/".join(p.split("/")[:3]) for p in lost}
+        if book in PARTED and not skip and any(g["id"] not in {cid(p) for p in wait} for g in groups): return compile_book(st, root, wait, kept)
+        print(f"::notice::{root}: собрано страниц {len(have)}, не хватает не меньше {len(lost)}"); return None
     seen = Counter(c["id"] for c in chapters)
     for i, n in seen.items():
         if n > 1: notes.append(f"глава {i} встретилась {n} раза")
@@ -283,7 +294,7 @@ def compile_book(st, root):
     rev = hashlib.sha256(json.dumps(out, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:10]
     where = f"{book}/{lang}/{rev}/"
     with ThreadPoolExecutor(32) as ex: list(ex.map(lambda x: st.put(where + x[0] + ".json", x[1]), out.items()))
-    nv = len(order); man = {"id": book, "lang": lang, "rev": rev, "title": top.title, "words": words, "verses": nv, "chapters": sum(1 for c in chapters if str(c["n"]).isdigit()) or len(chapters), **({"parts": len(groups)} if groups else {}), **({} if nv else {"prose": 1}),
+    nv = len(order); man = {"id": book, "lang": lang, "rev": rev, "title": top.title, "words": words, "verses": nv, "chapters": sum(1 for c in chapters if str(c["n"]).isdigit()) or len(chapters), **({"parts": len(groups)} if groups else {}), **({"soon": len(whole & set(skip))} if skip else {}), **({} if nv else {"prose": 1}),
                             "keys": {"c": [c["id"] for c in chapters], "v": [r for r in ref.values()]}}
     kinds = Counter(b[0] for c in chapters for bl in [c["b"], *[x["b"] for x in c["v"]]] for b in bl)
     print(f"::notice::{root}: глав {len(chapters)}, частей {len(groups)}, стихов {nv}, слов {words}, указателей {len(shards)}, слои {dict(layers)}, блоки {dict(kinds)}, файлов {len(out)}, сборка {rev}")
@@ -308,13 +319,16 @@ def main(a):
             for b in bl[:14]: print("  ", b[0], *b[2:], x(b[1])[:260])
         print(dict(odd)); return 0
     ready = json.loads(READY.read_text()) if READY.exists() else {"en": {}, "ru": {}}; bad, got = 0, {}
+    if books == ["new"]:      # всё, что ещё не открыто или открыто не до конца
+        ids = [b["id"] for b in json.loads(READY.with_name("catalog.json").read_text())["books"]]
+        books = [f"{l}/{i}" for i in ids for l in ("en", "ru") if i not in ready[l] or ready[l][i].get("soon")]
     if out: ready = {"en": {}, "ru": {}}
     for r in books:
         m = compile_book(st, r)
         if not m: bad += 1; continue
         keys = m.pop("keys"); got[r] = keys
         if m.pop("bad"): bad += 1; print(f"::warning::{r}: не полна, в ready.json не записана"); continue
-        ready[m["lang"]][m["id"]] = {k: m[k] for k in ("rev", "words", "verses", "chapters", "parts", "prose") if k in m}
+        ready[m["lang"]][m["id"]] = {k: m[k] for k in ("rev", "words", "verses", "chapters", "parts", "prose", "soon") if k in m}
     # два языка рядом
     for r in [x for x in got if x.startswith("en/") and "ru/" + x[3:] in got]:
         e, u = got[r], got["ru/" + r[3:]]

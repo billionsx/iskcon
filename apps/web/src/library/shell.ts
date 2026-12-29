@@ -10,7 +10,7 @@ import { LANG, baseOf, type Lang } from "../i18n";
 import { BOOKS, WORK_TO_SLUG, SLUG_TO_WORK, AUDIO_WORKS, type BookData } from "../books";
 
 export interface Facts { id: string; slug: string; group: string; title: Record<Lang, string>; year?: Record<Lang, string>; about: Record<Lang, string>; edition?: Record<Lang, string>; note?: Record<Lang, string> }
-export interface Ready { rev: string; words: number; verses: number; chapters: number; parts?: number; prose?: number }
+export interface Ready { rev: string; words: number; verses: number; chapters: number; parts?: number; prose?: number; soon?: number }
 export const GROUPS = catalog.groups as { id: string; name: Record<Lang, string> }[];
 const FACTS = catalog.books as unknown as Facts[];
 const READY = readyJson as Record<Lang, Record<string, Ready>>;
@@ -38,6 +38,8 @@ export const AUTHOR: Record<Lang, string> = {
   en: "His Divine Grace Abhay Caraṇāravinda Bhaktivedanta Swami Śrīla Prabhupāda, Founder-Ācārya of the International Society for Krishna Consciousness",
   ru: BOOKS.bg.author,
 };
+/** Большая книга открывается частями. */
+const SOON: Record<Lang, [string, string]> = { en: ["The remaining parts are coming soon", "The remaining cantos are coming soon"], ru: ["Остальные части готовятся", "Остальные песни готовятся"] };
 const num = (n: number) => (LANG === "en" ? n.toLocaleString("en-US") : n < 10000 ? String(n) : n.toLocaleString("ru-RU"));
 const word = (n: number, e: string, r: [string, string, string]) => `${num(n)} ${LANG === "en" ? (n === 1 ? e : e + "s") : n % 10 === 1 && n % 100 !== 11 ? r[0] : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? r[1] : r[2]}`;
 
@@ -59,7 +61,7 @@ function install(): void {
         ...(r.parts && f.id !== "nod" ? [word(r.parts, f.id === "sb" ? "canto" : "part", f.id === "sb" ? ["песнь", "песни", "песней"] : ["часть", "части", "частей"])] : []),
         ...(r.chapters > 3 ? [word(r.chapters, "chapter", ["глава", "главы", "глав"])] : []), ...(r.verses ? [word(r.verses, "verse", ["стих", "стиха", "стихов"])] : []), ...(f.year ? [f.year[LANG].split(",")[0]] : []),
       ],
-      hierarchical: !!r.parts, prose: !!r.prose,
+      hierarchical: !!r.parts, prose: !!r.prose, soon: r.soon ? SOON[LANG][+(f.id === "sb")] : undefined,
     };
     BOOKS[work] = b; WORK_TO_SLUG[work] = f.slug; SLUG_TO_WORK[f.slug] = work;
   }
