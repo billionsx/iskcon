@@ -92,6 +92,8 @@ function short(a) {
   for (const s of a.home) if (!own.has(s.t) && !whole.has(key(s))) out.push(`блок стоит только на главной: ${key(s).slice(0, 120)}`);
   const k = a.home.findIndex((s) => s.fx === "vines"); if (k !== 0 || a.home[1]?.t !== "path") out.push("главная начинается с определения с лианами, сразу за ним лиана бхакти");
   const way = a.home.find((s) => s.t === "path")?.only; if (way) for (let j = 0; j < 9; j++) if (!way.includes(j)) out.push(`в лиане бхакти на главной нет ступени ${j + 1} из девяти, от шраддхи до премы`);   // слово владельца 29.12.2026
+  const names = [...fs.readFileSync(D + "path.tsx", "utf8").matchAll(/^  \{ name: "([^"]+)"/gm)].map((m) => m[1]).join(", ");   // «Бхава пропущена в лиане», 29.12.2026: Мадхья 23.9–13 и 23.42, все по порядку
+  if (names !== "śraddhā, sādhu-saṅga, bhajana-kriyā, anartha-nivṛtti, niṣṭhā, ruci, āsakti, bhāva, prema, sneha, māna, praṇaya, rāga, anurāga, bhāva, mahābhāva, mahābhāva") out.push("в лиане бхакти пропущена или сместилась ступень: " + names);
   for (const [t, fx] of [["prophecy"], ["vision", "hill"], ["path"]]) if (!a.home.some((s) => s.t === t && (!fx || s.fx === fx))) out.push(`на главной нет сцены, которую владелец хвалил: ${fx ?? t}`);
   return out;
 }
