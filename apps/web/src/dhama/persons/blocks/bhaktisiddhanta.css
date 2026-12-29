@@ -289,7 +289,7 @@
   .bs-words li { view-timeline: --word; }
   .bs-done { animation: bs-done linear both; animation-timeline: --word; animation-range: cover 24% cover 40%; }
 } }
-@keyframes bs-done { from { opacity: 0; transform: translate3d(28px, 0, 0); } }
+@keyframes bs-done { from { opacity: 0; transform: translate3d(0, 20px, 0); } }
 
 .b-bs-will .narrow, .b-bs-feet .narrow { padding-block: 0; }
 
