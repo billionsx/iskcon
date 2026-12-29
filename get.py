@@ -4,7 +4,7 @@ def api(site,**k):
     u=f"https://{site}/w/api.php?"+urllib.parse.urlencode({"format":"json","formatversion":"2","maxlag":"5",**k})
     for t in range(6):
         try:
-            r=json.load(urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"library-research/1.0"}),timeout=90)); time.sleep(4)
+            r=json.load(urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"library-research/1.1"}),timeout=90)); time.sleep(5)
             if "error" in r and r["error"].get("code")=="maxlag": time.sleep(10); continue
             return r
         except Exception as e: log.append([str(e),u[:200]]); time.sleep(20*(t+1))
@@ -12,7 +12,7 @@ def api(site,**k):
 C="commons.wikimedia.org"; B="bn.wikisource.org"
 F=["Bhagavata Precepts.pdf","The Bhagavata by BVT.pdf","শ্রীহরিনাম চিন্তামণি - ভক্তিবিনোদ ঠাকুর.pdf","দত্ত বংশ মালা - কেদারনাথ দত্ত (১৮৭৫).pdf","সৎক্রিয়া-সার-দীপিকা - ভক্তিবিনোদ ঠাকুর (১৯০৭).pdf","শ্রীহরিনাম - ভক্তিবিনোদ ঠাকুর.pdf","শ্রীশ্রীচেতন্য শিক্ষামৃত - কেদারনাথ দত্ত (১৮৮৬).pdf","শ্রীশ্রীভক্তিবিনোদ-গীতসংগ্রহ - ভক্তিবিনোদ ঠাকুর.pdf","শ্রীনবদ্বীপ ভাবতরঙ্গ - ভক্তিবিনোদ ঠাকুর.pdf","শ্রীকৃষ্ণসংহিতা.pdf","শ্রীজৈবধর্ম্ম.djvu","শ্রীশ্রীমদ্ভগবদ্গীতা (কেদারনাথ দত্ত).djvu","শ্রীভজনরহস্যম্\u200c - ভক্তিবিনোদ ঠাকুর.pdf","দত্তকৌস্তুভম্.pdf","শ্রীশ্রীচৈতন্য শিক্ষামৃত.djvu","মণি-মঞ্জরী - ভক্তিসিদ্ধান্ত সরস্বতী.pdf","প্রাকৃতরস-শতদূষণী - ভক্তিসিদ্ধান্ত সরস্বতী.pdf","সৎক্রিয়াসার-দীপিকা - ভক্তিসিদ্ধান্ত সরস্বতী (১৯৩৫).pdf","শ্রীমদ্ভক্তিবিনোদ চরিত.djvu","গীতসাহিত্যে শ্রীভক্তিবিনোদ.pdf"]
 found=set(F)
-for q in("ভক্তিবিনোদ ঠাকুর","ভক্তিসিদ্ধান্ত সরস্বতী","কেদারনাথ দত্ত","শ্রীচৈতন্য মঠ","সজ্জনতোষণী","সিদ্ধান্ত সরস্বতী"):
+for q in("ভক্তিবিনোদ ঠাকুর","ভক্তিসিদ্ধান্ত সরস্বতী","কেদারনাথ দত্ত","শ্রীচৈতন্য মঠ","সজ্জনতোষণী","সিদ্ধান্ত সরস্বতী","শরণাগতি","কল্যাণকল্পতরু","গীতাবলী ভক্তিবিনোদ","বাউল সঙ্গীত","জগন্নাথ দাস বাবাজী","গৌরকিশোর দাস বাবাজী"):
     for site,ns in((C,"6"),(B,"102")):
         for x in api(site,action="query",list="search",srsearch=q,srnamespace=ns,srlimit="100").get("query",{}).get("search",[]):
             n=x["title"].split(":",1)[1]
