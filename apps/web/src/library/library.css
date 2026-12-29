@@ -144,7 +144,7 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
   .rd-chapter > div > *, .rd-verse > div > * { max-width: 680px; margin-inline: auto !important; }
   .rd-page { --text-callout: var(--t-body); --text-subhead: var(--t-body); }
   .rd-page .rd-blocks { font-size: var(--t-read); line-height: var(--l-read); letter-spacing: 0; }
-  .mini-player { max-width: 520px !important; left: calc(50% + var(--side) / 2) !important; }
+  .mini-player { max-width: 520px !important; }
   .lib-main:has(.rd-page) ~ .mini-player { bottom: 72px !important; }     /* над строкой «Назад · К главе · Вперёд» */
 
   /* меню и листы — карточкой посреди окна */

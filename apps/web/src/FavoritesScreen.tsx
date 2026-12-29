@@ -14,7 +14,7 @@
  *
  * Только инлайн-SVG и токены приложения (без сторонних зависимостей).
  */
-import { tx } from "./i18n";
+import { tx, foreign } from "./i18n";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useFavorites, removeFavorite, repairFavoriteHref, type FavItem } from "./cardActions";
 import { useNotes, requestNote, requestOpenNote, type Note } from "./notes";
@@ -208,7 +208,7 @@ function titleFor(it: FavItem): string {
   // ЗКН-Н083: у писания жирная строка — ИМЯ книги; локация уходит в подпись.
   const sref = srefFor(it);
   if (sref) return sref.scripture;
-  if (it.title) return it.title;
+  if (it.title && !foreign(it.title)) return it.title;
   const { type, id } = it;
   // ЗКН-Б001: название книги — только через bookFullTitle() (иначе видна половина)
   if (type === "book") { const b = BOOKS[id]; return b ? bookFullTitle(b) : id.toUpperCase(); }
@@ -216,6 +216,7 @@ function titleFor(it: FavItem): string {
     const w = id.split("/")[0];
     const ref = id.split("/").slice(1).join("/");
     const bkData = BOOKS[w]; const bk = bkData ? bookFullTitle(bkData) : undefined;   // ЗКН-Б001
+    if (foreign(it.title)) return bk ?? it.title;      // предисловие, сохранённое на другом языке
     return bk ? `${bk}${ref ? " · " + ref : ""}` : id;
   }
   return id || CAT_META[catOf(type)].label;
@@ -225,7 +226,7 @@ function titleFor(it: FavItem): string {
  *  «Песнь 1», «Глава 17», «Текст 17»), иначе — сохранённый подзаголовок. */
 function searchTextFor(it: FavItem): string {
   const sref = srefFor(it);
-  const tail = sref ? [...sref.lead, sref.anchor].join(" ") : it.subtitle ?? "";
+  const tail = sref ? [...sref.lead, sref.anchor].join(" ") : foreign(it.subtitle) ? "" : it.subtitle ?? "";
   return `${titleFor(it)} ${tail}`;
 }
 
@@ -328,7 +329,7 @@ function Row({ it, first, last, onTap, reduce, notes }: { it: FavItem; first: bo
                 <span style={{ color: INK3 }}>{" · " + it.title.trim()}</span>
               )}
             </span>
-          ) : it.subtitle ? (
+          ) : it.subtitle && !foreign(it.subtitle) ? (
             <span style={{ fontFamily: "var(--font-text)", display: "block", marginTop: 2, fontSize: "var(--text-footnote)", color: INK3, lineHeight: 1.3, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{it.subtitle}</span>
           ) : null}
         </span>

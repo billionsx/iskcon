@@ -48,6 +48,9 @@ export function txPlural(n: number, one: string): string | null {
 /** Избранное, заметки, место чтения и плеер у двух оболочек свои: адрес сайта один, хранилище браузера тоже. */
 export const OWN = !LIB ? "" : SHELF === "prabhupada" ? "mdb:" : `mdb-${SHELF}:`;
 
+/** Подпись сохранена на другом языке: место чтения, избранное и заметки у двух языков общие, а показываем их на языке страницы. */
+export const foreign = (s?: string | null): boolean => LIB && !!s && (LANG === "en" ? /[а-яё]/i.test(s) : !/[а-яё]/i.test(s) && /[a-z]{3}/i.test(s));
+
 /** Адрес книги без корня библиотеки: «/ru/prabhupada-books/bhagavad-gita/2» → «/bhagavad-gita/2». Так место хранится на любом языке. */
 export const offBase = (path: string): string => path.replace(/^https?:\/\/[^/]+/, "").replace(AT, "") || "/";
 /** Сохранённый адрес на языке открытой страницы. */
