@@ -101,7 +101,7 @@ void main() {
   vec2 q = at(), u = place(q); float t = B.x, a = floor(min(t, 2.999)), f = t - a, wet = smoothstep(.505, .56, u.y);
   vec2 r = vec2(vn(vec2(u.x * 16., u.y * 110. - T * .6)), vn(vec2(u.x * 13. + 5., u.y * 86. - T * .5))) - .5; vec2 v = u + r * wet * vec2(.009, .004) * (.3 + 1.7 * sat(u.y - .52));
   vec3 c0 = hour(a, v), c1 = hour(a + 1., v); float day = dot(c1, vec3(.3, .59, .11)), k = smoothstep(0., 1., f * 1.7 - (1. - sat(day * 1.6)) * .7);   // свет приходит сначала туда, где он ярче
-  vec3 c = mix(c0, c1, k); float glint = pow(vn(vec2(u.x * 60., u.y * 240. - T * 1.1)), 5.); c += c * glint * wet * 1.4; done(c * smoothstep(1., .985, u.y), q);
+  vec3 c = mix(c0, c1, k); float glint = pow(vn(vec2(u.x * 60., u.y * 240. - T * 1.1)), 5.); c += c * glint * wet * 1.4; done(c * smoothstep(1., .985, u.y) * (D.z > .5 ? smoothstep(0., .2, u.x) : 1.), q);   // у картины нет левого края: она выходит из темноты
 }`;
 
 /* два лотоса: Врадж в ночной воде (tX) раскрывается от сердцевины в Навадвипу на рассвете (tY). B.x — переход, B.y — свет */
@@ -178,7 +178,7 @@ export const flatPlate = (fx: string): Draw => (g, w, h, p) => {
   if (fx === "dawn") { const im = load(big ? dawnD : dawnM), t = v.B![0], a = Math.min(2, Math.floor(t)); if (im.complete && im.naturalWidth) { const iw = im.naturalWidth / 2, ih = im.naturalHeight / 2; [a, a + 1].forEach((n, i) => { g.globalAlpha = i ? t - a : 1; g.drawImage(im, (n % 2) * iw, Math.floor(n / 2) * ih, iw, ih, x, y, W, V); }); } }
   if (fx === "candles") { const im = load(big ? candlesD : candlesM), t = v.B![0]; if (im.complete && im.naturalWidth) { const s = im.naturalWidth / 3; g.globalCompositeOperation = "lighter"; [0, 1, 2, 3, 4, 6].forEach((k, n) => { g.globalAlpha = sm((t - k + 0.16) / 0.46 + (k ? 0 : 1)); g.drawImage(im, (n % 3) * s, Math.floor(n / 3) * s, s, s, x, y, W, V); }); g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; } }
   files[fx]?.forEach((f, i) => { const im = load(f); if (!im.complete || !im.naturalWidth) return; g.globalAlpha = i ? v.B![0] : 1; g.drawImage(im, x, y, W, V); }); g.globalAlpha = 1; const low = v.D![1], fade = g.createLinearGradient(0, low - h * 0.17, 0, low); fade.addColorStop(0, "rgba(0,0,0,0)"); fade.addColorStop(1, "rgb(0,0,0)"); g.fillStyle = fade; g.fillRect(0, low - h * 0.17, w, h);
-  if (big) { const side = g.createLinearGradient(0, 0, w * v.D![0], 0); side.addColorStop(0, "rgb(0,0,0)"); side.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = side; g.fillRect(0, 0, w * v.D![0], h); }
+  if (big) { const side = g.createLinearGradient(Math.max(0, x), 0, w * v.D![0], 0); side.addColorStop(0, "rgb(0,0,0)"); side.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = side; g.fillRect(0, 0, w * v.D![0], h); }
 };
 
 /* ── четыре сампрадаи: четыре шёлковые струи света разного тона сходятся в одну золотую. A: середина, узел, где кончается рисунок, размах; B: чья очередь, слияние ── */
