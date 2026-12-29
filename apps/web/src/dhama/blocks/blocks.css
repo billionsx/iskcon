@@ -152,7 +152,8 @@
   :root:not([data-theme="dark"]):not([data-hero="b"]) .mds.mds.mds .mds-hero-img { position: static; display: block; width: 100%; height: auto; aspect-ratio: 506 / 485; object-position: 50% 52%; }
   :root:not([data-theme="dark"]):not([data-hero="b"]) .mds.mds.mds .mds-hero-logo img { width: clamp(92px, min(26vw, 14svh), 168px); }
 }
-@media (min-aspect-ratio: 4/5) { :root:not([data-theme="dark"]):not([data-hero="b"]) .mds.mds.mds .mds-hero-side .mds-hero-img { width: 50vw; object-position: 50% 36%; } }
+@media (min-aspect-ratio: 4/5) { :root:not([data-theme="dark"]):not([data-hero="b"]) .mds.mds.mds .mds-hero { height: calc(100svh - var(--bar)); } :root:not([data-theme="dark"]):not([data-hero="b"]) .mds.mds.mds .mds-hero-side .mds-hero-img { width: 50vw; object-position: 50% 36%; } }
+:root:not([data-theme="dark"]) .mds.mds.mds .mds-main > .mds-pin:first-child { margin-top: 0; } :root[data-hero="b"] .mds.mds.mds .mds-hero { background: rgb(0, 0, 0); }
 /* последний раздел чёрной темы не сливается с подвалом: оба в белой теме стояли на разных красках */
 :root[data-theme="dark"] .mds.mds.mds .mds-beyond.ab { --s-well: rgb(29, 29, 31); background: var(--s-2); }
 /* листки поверх сцен («Вся парампара», «Все переезды»): в белой теме лист белый, как в iOS */
