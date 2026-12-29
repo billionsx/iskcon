@@ -24,6 +24,7 @@ import { meter } from "./meter"; import { Wave, type Turn } from "./turn"; impor
 import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName, useColumns } from "./galleries";
 import { Course, Lineup } from "./course";
 import { CHAPTERS } from "./menu/menu";
+import { Liana } from "./Liana";
 import { DHAMA_PARTS } from "./pages";
 import { Numbers } from "./numbers";
 import { Vision, flatDraws, rehearseScenes, type VisionFx, type VisionPart } from "./visions";
@@ -622,9 +623,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     // прокрутка → --p. Ход пишется только сценам у экрана и никогда — корню страницы: свойство на корне заставляло
     // телефон пересчитывать стили всех узлов на каждом кадре, отсюда и рывки. Сначала все замеры, потом все записи.
     let raf = 0, quick = false; let lastTop = el.scrollTop, lastAt = performance.now(), rest = 0;
-    const bar = el.querySelector<HTMLElement>(".mds-progress");
     const near = new Set<HTMLElement>(); const parts = new Map<HTMLElement, HTMLElement[]>();
-    let tall = el.scrollHeight; const grow = new ResizeObserver(() => { tall = el.scrollHeight; }); const main = el.querySelector(".mds-main"); if (main) grow.observe(main);
     // --p нужен только тем, кого двигают стили; сцене на холсте он ни к чему, а каждая его запись — пересчёт стилей всего блока
     const MOVED = ".mds-words, .mds-path, .mds-figure.wide, .mds-way-line, .mds-union, .mds-river, .mds-drift, .mds-two, .mds-now-pic", mine = new Map<HTMLElement, boolean>();
     const moved = (n: HTMLElement) => { let k = mine.get(n); if (k === undefined) mine.set(n, (k = n.matches(MOVED) || !!n.querySelector(MOVED))); return k; };
@@ -632,7 +631,6 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
       raf = 0; const vh = el.clientHeight; const top = el.scrollTop;
       const now = performance.now(); quick = Math.abs(top - lastTop) / Math.max(1, now - lastAt) > vh * 0.0026; lastTop = top; lastAt = now;   // быстрый свайп: слова сцены ждут, пока ход успокоится
       const seen = [...near].map((n) => [n, n.getBoundingClientRect()] as const);
-      if (bar) bar.style.transform = `scaleX(${Math.max(0, Math.min(1, top / Math.max(1, tall - vh))).toFixed(4)})`;
       for (const [n, r] of seen) {
         const kind = n.dataset.p; let e = 1; if (kind === "pin") { e = Math.max(0, Math.min(1, 1 - r.top / Math.max(1, vh))); n.classList.toggle("soon", e < 0.86); }
         const raw = kind === "hero" ? Math.min(1, top / Math.max(1, vh)) : kind === "pin" ? -r.top / Math.max(1, r.height - vh) : (vh * 0.9 - r.top) / (r.height + vh * 0.42);
@@ -672,7 +670,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     function onScroll() { if (!raf) raf = requestAnimationFrame(paint); }
     el.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", onScroll);
     paint(); const unmeter = meter(el);
-    return () => { unguard(); clearTimeout(drill); undo?.(); el.removeEventListener("scroll", stir); clearTimeout(flora); clearTimeout(glass); clearTimeout(plate); cool(); clearTimeout(paints); wash(); clearTimeout(settle); clearTimeout(again); calmly.disconnect(); kids.forEach(show); window.removeEventListener("resize", turned); clearTimeout(rest); io.disconnect(); late.disconnect(); early.disconnect(); watch.disconnect(); grow.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); cancelAnimationFrame(run); unmeter?.(); };
+    return () => { unguard(); clearTimeout(drill); undo?.(); el.removeEventListener("scroll", stir); clearTimeout(flora); clearTimeout(glass); clearTimeout(plate); cool(); clearTimeout(paints); wash(); clearTimeout(settle); clearTimeout(again); calmly.disconnect(); kids.forEach(show); window.removeEventListener("resize", turned); clearTimeout(rest); io.disconnect(); late.disconnect(); early.disconnect(); watch.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); cancelAnimationFrame(run); unmeter?.(); };
   }, [scenes]);
 
   let afterChapter = false; let numsShown = sub || scenes.some((s) => s.t === "nums");
@@ -775,7 +773,6 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
 
   return (
     <div ref={root} className="mds" lang={lang === "en" ? "en" : "ru"} aria-busy={lang === "wait" || undefined}>
-      <div className="mds-progress" aria-hidden />
       <Course root={root} page={lang} onBack={cover ? undefined : onBack} onLang={swap} part={part} parts={near?.parts.map((x) => [x.card.id, x.ch] as const)} />
       {sub ? <Opening n={part || undefined} title={lang === "wait" ? "" : near?.title ?? extras.plot?.parts[part - 1]?.ch ?? ""} say={lang === "wait" ? "" : near?.say ?? extras.plot?.parts[part - 1]?.say ?? ""} /> : <section className="mds-hero" data-p="hero">
         <div className="mds-hero-pin">
@@ -807,6 +804,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
         )}
         <footer className="mds-sign mds-reveal"><img src="/mahabhava-dhama-logo-gold.svg" width={1781} height={1640} loading="lazy" alt="ISKCON Mahābhāva Dhāma. The International Society for Krishna Consciousness. Founder-Ācārya His Divine Grace A.C. Bhaktivedanta Swami Shrila Prabhupada" /></footer>
       </main>
+      <Liana root={root} page={lang} />
     </div>
   );
 }
