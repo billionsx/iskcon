@@ -162,7 +162,7 @@ export function studio(): Studio | null {
   const dress = async (s: Shade, kit: Kit, U: (n: string) => WebGLUniformLocation | null) => {
     try {
       kit.own = []; for (const [i, x] of s.pics!().entries()) {
-        const im = await x; await new Promise((ok) => { setTimeout(ok, 60); }); if (gone) return; const t = g.createTexture(); g.activeTexture(g.TEXTURE3 + i); g.bindTexture(g.TEXTURE_2D, t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im); g.generateMipmap(g.TEXTURE_2D);
+        const im = await x; await new Promise((ok) => { setTimeout(ok, 60); }); if (gone) return; const t = g.createTexture(); g.activeTexture(g.TEXTURE3 + i); g.bindTexture(g.TEXTURE_2D, t); using = null; /* места заняты новой картиной: сцена на экране вернёт свои в следующем кадре, иначе в ней мелькала чужая */ g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im); g.generateMipmap(g.TEXTURE_2D);
         for (const [k, v] of [[g.TEXTURE_WRAP_S, i === 2 ? g.REPEAT : g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, i === 2 ? g.LINEAR : g.LINEAR_MIPMAP_LINEAR]]) g.texParameteri(g.TEXTURE_2D, k, v);
         if (typeof ImageBitmap !== "undefined" && im instanceof ImageBitmap) im.close(); kit.own.push(t);
       }
