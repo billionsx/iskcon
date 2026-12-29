@@ -26,7 +26,7 @@
 .mds.mds :is(.mds-tale-row.lead p, .mds-tale-row p, .mds-reason p, .mds-story blockquote.own, .mds-vision blockquote.own, .mds-aside blockquote.own) { max-width: none; }
 
 /* писание и слова ачарьев: один спокойный вес, одна мерка */
-.mds.mds :is(.mds-quote:not(.mds-own), .mds-proof-grid, .mds-proofs, .mds-way-say, .mds-vision, .mds-chain-say, .mds-chain-next, .mds-story, .mds-dates, .mds-books-say, .mds-ways, .mds-dance-quotes, .mds-forms, .mds-summit, .mds-tale, .mds-aside, .mds-heard, .mds-kin, .mds-full-quotes, .mds-signs-proof, .mds-reason, .mds-voices) blockquote:not(.own) { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); font-weight: 400; }
+.mds.mds :is(.mds-quote:not(.mds-own), .mds-proof-grid, .mds-proofs, .mds-way-say, .mds-vision, .mds-chain-say, .mds-chain-next, .mds-story, .mds-dates, .mds-books-say, .mds-ways, .mds-dance-quotes, .mds-forms, .mds-summit, .mds-tale, .mds-aside, .mds-heard, .mds-kin, .mds-full-quotes, .mds-devoted-quotes, .mds-signs-proof, .mds-reason, .mds-voices) blockquote:not(.own) { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); font-weight: 400; }
 
 /* источник */
 .mds.mds .mds-src cite { font-weight: 600; }
