@@ -26,7 +26,7 @@ for (const f of walk(tmp)) { const s = f.endsWith(".html") && !f.includes("/pers
 /* полка — приложение: меню и подвал она берёт из того же menu.ts. Поиск, избранное и заметки — её же экраны */
 const lib = walk(SRC + "library").filter((f) => /\.tsx?$/.test(f)).map((f) => fs.readFileSync(f, "utf8")).join("\n");
 for (const w of ["globalBar(", "localBar(", "nextBar(", "footBar(", "wireMenu(", "wireFoot("]) if (!lib.includes(w)) bad.push(`полка книг не ставит общее меню: в src/library нет ${w}…)`);
-for (const l of [0, 1]) for (const slug of ["prabhupada-books", ...PG.SITE_PAGES.filter((x) => x.slug.startsWith("prabhupada-books/")).map((x) => x.slug)]) put(own(l, slug), shell({ l, here: slug, other: twin(l, slug) }, slug === "prabhupada-books"), slug === "prabhupada-books" ? "полка" : "экран полки");
+for (const l of [0, 1]) for (const slug of ["prabhupada-books", ...PG.SITE_PAGES.filter((x) => x.slug.startsWith("prabhupada-books/")).map((x) => x.slug)]) { const m = { l, here: slug, other: twin(l, slug) }, leaf = /favorites$|notes$/.test(slug); put(own(l, slug), leaf ? MENU.globalBar(m) + MENU.localBar(m) : shell(m, slug === "prabhupada-books"), leaf ? "лист полки" : slug === "prabhupada-books" ? "полка" : "экран полки"); }   // избранное и заметки: листы со своей прокруткой, на них только меню
 
 /* ── список страниц полон ── */
 const listed = new Set([...PG.SITE_ORDER.map((x) => x.slug), ...PG.SITE_PAGES.map((x) => x.slug), ""]);
@@ -51,7 +51,7 @@ for (const [from, html] of pages) {
     if (/^\/ru(\/|$)/.test(to) !== ru) bad.push(`${from}: ссылка меняет язык: ${href}`);
     out.add(to);
   }
-  const k = kind.get(from); if (k !== "чтение") for (const [cls, name] of [["gn", "верхнего меню"], ["ln", "строки страницы"], ["gf", "подвала"], ...(k === "главная" || k === "экран полки" ? [] : [["nx", "перехода к следующей"]])]) if (!new RegExp(`class="${cls}[ "]`).test(html)) bad.push(`${from}: нет ${name}`);
+  const k = kind.get(from); if (k !== "чтение") for (const [cls, name] of [["gn", "верхнего меню"], ["ln", "строки страницы"], ...(k === "лист полки" ? [] : [["gf", "подвала"]]), ...(k === "главная" || k === "экран полки" || k === "лист полки" ? [] : [["nx", "перехода к следующей"]])]) if (!new RegExp(`class="${cls}[ "]`).test(html)) bad.push(`${from}: нет ${name}`);
 }
 /* ── с любой страницы на любую не больше двух нажатий ── */
 const far = { 1: 0, 2: 0 }; let worst = 0;
