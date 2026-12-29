@@ -1,5 +1,6 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { build as buildPersonas } from "./src/dhama/persons/build";
 import { build as buildBook } from "./src/dhama/book/build";
@@ -55,8 +56,13 @@ function book(): Plugin {
   return { name: "gauranga-book", apply: "build", buildStart() { buildBook(root, null, files); }, closeBundle() { buildBook(root, resolve(process.cwd(), "dist"), files); } };
 }
 
+/** Сторож пустого экрана (src/ui/guard.js): первым в шапке index.html и library.html, внутри страницы, а не отдельным файлом. */
+function guard(): Plugin {
+  return { name: "guard", transformIndexHtml: () => [{ tag: "script", children: readFileSync(resolve(process.cwd(), "src/ui/guard.js"), "utf8"), injectTo: "head-prepend" }] };
+}
+
 export default defineConfig({
-  plugins: [react(), preloadRegularFont(), personas(), book()],
+  plugins: [guard(), react(), preloadRegularFont(), personas(), book()],
   build: {
     outDir: "dist",
     emptyOutDir: true,

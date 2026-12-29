@@ -12,4 +12,4 @@ import "../dhama/standard.css";
 import "./library.css";
 
 initTheme();
-void import("./LibraryApp").then((m) => m.start(document.getElementById("root")!));
+void import("./LibraryApp").then((m) => m.start(document.getElementById("root")!)).catch(() => (window as { __lost?: () => void }).__lost?.());

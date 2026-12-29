@@ -47,6 +47,16 @@ try {
     await p.context().close();
     const d = await page("dark"); await go(d, R); await shot(d, `${l}-dark-1`); await go(d, R + "/nectar-of-instruction"); await shot(d, `${l}-dark-2`); await go(d, R + "/nectar-of-instruction/1/1"); await shot(d, `${l}-dark-3`); await d.context().close();
     const t = await page(); await t.setViewportSize({ width: 820, height: 1160 }); await go(t, R + "/print?work=noi&pdf=chapter&n=1&cover=1"); ok(await t.waitForFunction("window.__pdfReady===true", null, { timeout: 20000 }).then(() => 1, () => 0), l + " печать главы готова"); if (dev === "mac") await t.screenshot({ path: `out/${tag}-${l}-print.png`, clip: { x: 0, y: 0, width: 820, height: 2400 }, fullPage: true }); await t.context().close();
+    /* файл кода не пришёл (src/ui/guard.js): одна перезагрузка, потом экран с кнопкой, без круга */
+    for (const [n, u, kill] of [["файл пропал", R, 99], ["файл пропал один раз", R, 1]]) {
+      const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: scale }), g = await c.newPage(); let loads = 0, left = kill;
+      g.on("domcontentloaded", () => loads++);
+      await g.route(/\/assets\/library-[^/]*\.js/, (r) => (left-- > 0 ? r.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html>" }) : r.continue()));
+      await g.goto(O + u); await g.waitForTimeout(5000); const text = await g.evaluate(() => document.body.innerText);
+      if (kill > 1) { ok(loads === 2 && /Обновить|Refresh/.test(text), `${l} ${n}: загрузок ${loads}, на экране «${text.slice(0, 60).replace(/\n/g, " · ")}»`); await g.screenshot({ path: `out/${tag}-${l}-lost.png` }); }
+      else ok(loads === 2 && /Śrīla Prabhupāda|Шрилы Прабхупады/.test(text), `${l} ${n}: страница поправилась сама, загрузок ${loads}`);
+      await c.close();
+    }
   }
 } catch (e) { ok(false, "проверка оборвалась: " + String(e).slice(0, 400)); }
 fs.writeFileSync(`out/${tag}.txt`, log.join("\n") + "\n"); console.log(log.join("\n")); await b.close(); srv.close();

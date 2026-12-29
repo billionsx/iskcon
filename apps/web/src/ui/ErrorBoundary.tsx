@@ -48,6 +48,8 @@ export class ErrorBoundary extends Component<Props, State> {
   componentDidCatch(error: Error) {
     // В прод-сборке React минифицирует сообщение — печатаем, что есть.
     console.error("[ЗКН-Ф016] экран упал:", error);
+    // не пришёл файл экрана (обрыв связи, смена версии): сторож страницы один раз обновит её, см. ui/guard.js
+    if (/dynamically imported module|Importing a module script failed|preload CSS/i.test(String(error?.message))) (window as { __lost?: () => void }).__lost?.();
   }
 
   render() {
