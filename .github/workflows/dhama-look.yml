@@ -12,7 +12,7 @@ jobs:
     strategy: { fail-fast: false, matrix: { size: "${{ fromJSON(inputs.sizes) }}" } }
     steps:
       - uses: actions/checkout@v4
-      - if: contains(inputs.ui, 'words')
+      - if: contains(inputs.ui, 'words') || contains(matrix.size, 'words')
         uses: actions/checkout@v4
         with: { ref: main, path: base }
       - env: { BASE: "${{ github.workspace }}/base", ENGINE: "${{ inputs.engine }}", UI: "${{ inputs.ui }}", PATHS: "${{ inputs.paths }}", SIZES: "${{ matrix.size }}" }
