@@ -20,7 +20,7 @@
 .mds.mds .mds-src small { font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: rgb(134, 134, 139); }
 /* где слова стоят по центру, продолжение стоит по той же середине */
 .mds.mds :is(.mds-vision, .mds-earth, .is-film) figure .mds-rest, .mds.mds :is(.mds-quote, .mds-signs-end, .mds-proof-grid.one, .mds-sign) .mds-rest { margin-left: auto; margin-right: auto; }
-.mds.mds .mds-vision:is(.is-name, .is-journey) figure .mds-rest { margin-left: 0; margin-right: 0; } @media (orientation: landscape) { .mds.mds .mds-vision:is(.is-orbit, .is-wait, .is-pillars, .is-seed, .is-drop, .is-union, .is-dawn, .is-tree, .is-one, .is-lotuses) figure .mds-rest { margin-left: 0; margin-right: 0; } }
+.mds.mds .mds-vision.is-journey figure .mds-rest { margin-left: 0; margin-right: 0; } @media (orientation: landscape) { .mds.mds .mds-vision:is(.is-orbit, .is-wait, .is-pillars, .is-seed, .is-drop, .is-union, .is-name, .is-dawn, .is-tree, .is-one, .is-lotuses) figure .mds-rest { margin-left: 0; margin-right: 0; } }
 @media (orientation: landscape) { .mds.mds .mds-vision.is-goloka figure .mds-rest { margin-left: 0; margin-right: 0; } }
 .mds.mds .mds-tale-row.lead .mds-head { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
 .mds.mds :is(.mds-tale-row.lead p, .mds-tale-row p, .mds-reason p, .mds-story blockquote.own, .mds-vision blockquote.own, .mds-aside blockquote.own) { max-width: none; }

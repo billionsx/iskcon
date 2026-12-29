@@ -1,55 +1,8 @@
-/**
- * Две сцены на воде: звук святого имени и плавание «Джаладуты».
- *
- * Слово владельца 28.12.2026: «Визуализация Харе Кришна как вибрации и потом фото божеств — непрофессионально и не круто нужно
- * сделать живее и Радха и Кришна четко вырезаны из фото». Одно живое движение: по тихой воде идут круги, и высота каждого круга —
- * громкость настоящего киртана в Махабхава Дхаме (канал dāsa, видео 767), свет кругов собирается в имя, имя раскрывается в сияние,
- * и из того же сияния проступают Шри Радха и Шьямасундара. Их фотография (454ee250cf5a8afc39a4) не меняется ни в одной точке:
- * убран только фон (tools/dhama/cut_out.py).
- */
-import { easel } from "./gauge";
-import holy from "./worlds/holy.webp";
-import { english } from "./lang";
+/** Сцена на воде: плавание «Джаладуты». Святое имя снято заранее и стоит в plates.ts. */
 import type { Shade } from "./shade";
 
 const cl = (x: number, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
 const sm = (x: number) => { const k = cl(x); return k * k * (3 - 2 * k); };
-/** Громкость киртана, 60 отсчётов в секунду, петля без шва. */
-const VOICE = "JyokIiUuPyspHx4gICopUFVNOkFNNExDPDQuS08/MDpAPDU8Sp2dmXBUkV9+U2hLQ2pRPE9XaVBOUVFiePvhnXHMjqRqkl1dZ2uv/MdyrKKYaIRZV3dMMVxYWUI5R0dFsf/Zk3TEeKBpj1ZVbmA5QlZdUUc/SkNT0/+nSLaLklmBXVd5Wko3PmdPTEhAT1FSa0hELzA7T0dWiv/rgW2qbYlsZU9ZWD82XFtGN0BGOkBdT+nvw3OsmHx3h1BnYmFNPUVVRk08QEppofvSvXqFkWaBbFRUS0xASUc9Li4oKjJYTkYxNi4yLzwwMjNEPz4vLikjIycmKCAsLi8pJiYhKisjN0pBNCYmIicjJiguLT9ASDcqLCYnMjQwNiwxJiElHycoKCMdI1NCOiYfIx0hISkdJSo4JyIeIh0mIyAeJyomJCkiIiMcHR4dSV80NyEhKiolJiciIiMkIyIhHx8jHh8zTD0wHiIdGhkaGxlCVyspIBsdGxcVFhQUEhESEhMZFhsaJCYyU0hOPzo0S0o7QkVRP05DNjg2Pi43dMPx3bl3lY1uY2tSTVJQM1hRXkZCOjdGXFBIPkQxNC8qKTErLy8wKiorKSkrKy0wKTJaST05P0RGPzU/TkxYRkE8NDRTRWJg5v7BYK2Tj2OIQVdlPShWUkpANjo9OVdj5P+XZLCTempsWE9cNDxrV0c5O0IuTFZJOzc3MDQxLSskMDRDVT5CQkVESUM4V33jyZNvvYSdYotOVXMqP1RZPDw6OEQ8ZIz/4bp2ipJvfH5TT1JXODs3NzIrKD5PPTIuLiksListNTMwQikyMjAxKykjICctLCMmKBwiIiYzRDMqHh4gHw==";
-
-/* tX — фотография, tY — буквы, tZ — голос. A — середина и ширина букв, высота букв; B — буквы, раскрытие, облик, наклон воды */
-const NAME = `
-uniform vec4 D;
-float voice(float s) { return texture(tZ, vec2(fract(s / 10.6667), .5)).r; }
-float ring(vec2 d, float k, float w, float lag) { float r = length(d); float e = voice(T - lag - r * 1.5) * .74 + .26; return sin(r * k - T * w) * e * exp(-r * 1.15) / (1. + r * 1.4); }
-void main() {
-  vec2 q = at(), c = A.xy; float K = B.x, F = B.y, him = B.z; float R = A.z * .62;
-  vec2 d = (q - c) / R; d.y /= mix(.36, 1., B.w); float r = length(d); vec2 warp = vec2(vn(d * 2.6 + T * .13), vn(d * 2.6 + 9. - T * .11)) - .5; vec2 e = d + warp * .1;
-  float h = ring(e, 46., 7.6, 0.) + .5 * ring(e, 93., 13., .02) + .34 * ring(e - vec2(1.9, 0.), 46., 7.6, .5) + .34 * ring(e + vec2(1.9, 0.), 46., 7.6, .5) + .26 * ring(e - vec2(0., 2.1), 60., 9., .7);
-  float slope = (h - (ring(e * .982, 46., 7.6, 0.) + .5 * ring(e * .982, 93., 13., .02))) * 2.2; float crest = pow(sat(.4 + h * 1.6), 5.), edge = smoothstep(2.3, .5, r);
-  float open = 1. - F, still = (1. - K * .86) * (1. - K * exp(-r * r * 2.6)); float vg = smoothstep(1., .42, length((q - c) / vec2(S.x * .5, min(c.y, S.y - c.y)))); vec3 cold = vec3(.10, .2, .62), warm = vec3(1., .72, .3);
-  vec3 col = mix(cold, warm, sat(.25 + h * 1.6 + exp(-r * 2.2) * .7)) * (crest * 1.5 + sat(slope) * .5) * edge * still * open;
-  col += vec3(1., .78, .4) * exp(-r * r * 9.) * (.3 + .7 * voice(T)) * .8 * still * open + vec3(.03, .05, .17) * exp(-r * r * .9) * .12 * open; col *= vg;
-  /* свет кругов собирается в буквы: сперва мягкие пятна там, где круги проходят сквозь имя, потом чёткий край */
-  vec2 u = (q - c) / vec2(A.z, A.w) / (1. + F * .34) + .5; float in_ = step(0., u.x) * step(u.x, 1.) * step(0., u.y) * step(u.y, 1.);
-  float soft = textureLod(tY, u, 4.6).r, mid = textureLod(tY, u, 2.6 + F * 3.4).r, ink = textureLod(tY, u, F * 5.).r * in_; soft *= in_; mid *= in_;
-  float grow = smoothstep(.0, .5, soft * (.5 + K) + h * .5 + K * 1.1 - .92), crisp = sm((K - .5) / .5); float body = mix(grow * mid, ink, crisp) * sm(K / .2);
-  float play = .86 + h * .9 * (1. - crisp * .6) + .1 * sin(T * 1.3 + u.x * 5.); vec3 gold = mix(vec3(1., .62, .2), vec3(1., .93, .72), sat(.55 + (u.y - .5) * -.7 + h * 1.4));
-  col += gold * (body * 2.1 * play + soft * .42 * sm(K / .4)) * open * open;
-  /* имя раскрылось: сияние идёт наружу, и в нём проступает облик */
-  float bloom = sin(3.14159 * sat((F * .55 + him * .45) * 1.05)); vec2 pc = D.xy + D.zw * vec2(.5, .42); float g = length((q - pc) / D.w);
-  vec3 lit = (vec3(1., .7, .32) * exp(-g * g * 7.) * 1.15 + vec3(1., .9, .66) * exp(-g * g * 46.) * 1.6) * bloom;
-  float after = sm(him * 1.2 - .1); lit += (vec3(.16, .05, .11) * exp(-g * g * 7.) + vec3(.46, .22, .08) * exp(-g * g * 15.) * .7) * after * (.36 + .1 * voice(T));
-  lit += warm * pow(sat(.5 + h * 1.5), 7.) * exp(-pow((g - .58) / .3, 2.)) * after * .10;   // круги звука идут и дальше, тихо, за Ними
-  fin((col + lit * vg) * 1.25);
-  vec2 v = (q - D.xy) / D.zw; if (him > 0. && v.x > 0. && v.x < 1. && v.y > 0. && v.y < 1.) {
-    float near = 1. - him, lod = pow(near, .8) * 6.4; vec4 ph = textureLod(tX, v, lod); float n = fbm(v * vec2(5., 7.) + T * .05);
-    float born = smoothstep(0., .34, him * 1.5 - (1. - ph.a) * .3 - n * .5 * near), real = sm((him - .42) / .5); float a = ph.a * born;
-    vec3 light = mix(vec3(1., .74, .36), vec3(1., .95, .8), sat(dot(ph.rgb, vec3(.34)) * 1.8)) * ph.a; float sweep = exp(-pow((v.x * .8 + v.y * .5 - (fract(T * .055) * 2.6 - .5)) / .12, 2.));
-    vec3 pic = ph.rgb * (1. + .13 * sweep * real); o.rgb = o.rgb * (1. - a) + mix(light * 1.06, pic, real) * born; }
-  o.rgb *= smoothstep(0., 56., q.y) * smoothstep(S.y, S.y - 60., q.y);
-}`;
-
 /* Ночной океан. A — горизонт, место судна, его величина, место луны; B — буря, сон, огни города, ход */
 const SEA = `
 float box(vec2 p, vec2 b) { vec2 d = abs(p) - b; return length(max(d, 0.)) + min(max(d.x, d.y), 0.); }
@@ -82,23 +35,7 @@ void main() {
   c *= smoothstep(S.y, S.y - 90., q.y) * smoothstep(B.w, B.w - S.y * .22, q.y); fin(c * 1.32);
 }`;
 
-const image = (src: string): Promise<TexImageSource> => fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(src)))).then((b) => createImageBitmap(b, { premultiplyAlpha: "premultiply" }));
-const LETTERS: [number, number] = [1024, 640];
-/** Имя двумя строками: рисуется один раз, из уменьшенных копий получается и мягкое сияние. */
-const letters = (): Promise<TexImageSource> => {
-  const c = easel(); [c.width, c.height] = LETTERS; const g = c.getContext("2d")!; g.fillStyle = "rgb(0,0,0)"; g.fillRect(0, 0, c.width, c.height); const lines = english() ? ["Hare", "Krishna"] : ["Харе", "Кришна"];
-  const face = (n: number) => `400 ${n}px Georgia, "Times New Roman", serif`; g.font = face(100); const f = Math.min(330, (100 * 900) / Math.max(...lines.map((x) => g.measureText(x).width))); g.font = face(f); g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillStyle = "rgb(255,255,255)"; lines.forEach((x, i) => g.fillText(x, 512, 320 - f * 0.12 + i * f * 0.98)); return Promise.resolve(c);
-};
-const voice = (): Promise<TexImageSource> => { const raw = atob(VOICE), c = easel(); c.width = raw.length; c.height = 1; const g = c.getContext("2d")!, m = g.createImageData(raw.length, 1); for (let i = 0; i < raw.length; i++) { m.data[i * 4] = raw.charCodeAt(i); m.data[i * 4 + 3] = 255; } g.putImageData(m, 0, 0); return Promise.resolve(c); };
-
-export const WATERS: Record<"name" | "voyage", Shade> = {
-  name: {
-    get key() { return english() ? "name-en" : "name"; }, frag: NAME, scale: 2, dense: true, pics: () => [image(holy), letters(), voice()],
-    set: (w, h, p) => {
-      const wide = w >= 735, low = wide ? h : h * 0.6, top = wide ? 58 : 56; const q = p * 3.8, tall = wide ? Math.min(h - 62, (w * 0.96) / 0.7368) : low - top + 26, fat = tall * 0.7368; const W = wide ? Math.min(w * 0.74, 660) : w * 0.86, cx = w / 2, cy = wide ? h * 0.5 : (top + low) / 2; const him = cl((q - 2.0) / 0.95), z = 1.03 - 0.03 * sm((q - 2) / 1.6);
-      return { A: [cx, cy, W, (W * LETTERS[1]) / LETTERS[0]], B: [sm((q - 0.5) / 0.85), sm((q - 1.8) / 0.55), him, sm((q - 0.35) / 0.9)], D: [cx - (fat * z) / 2, top - (tall * z - tall), fat * z, tall * z] };
-    },
-  },
+export const WATERS: Record<"voyage", Shade> = {
   voyage: {
     key: "sea", frag: SEA, scale: 1.7, over: true,
     set: (w, h, p, _t, y = 0, room = h) => { const wide = w >= 735, hz = y + room * (wide ? 0.55 : 0.33); const storm = sm((p - 0.16) / 0.12) * (1 - sm((p - 0.42) / 0.12)), dream = sm((p - 0.42) / 0.12) * (1 - 0.72 * sm((p - 0.68) / 0.12)), city = sm((p - 0.72) / 0.2); return { A: [hz, w * (0.3 + 0.36 * p), Math.min(w * 0.42, 330) * (1 - 0.14 * p), w * (wide ? 0.72 : 0.76)], B: [storm, dream, city, y + room * (wide ? 1 : 0.64)] }; },
