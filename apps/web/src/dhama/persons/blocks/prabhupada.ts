@@ -51,7 +51,7 @@ export const blocks: Record<string, Block> = {
   /** Двенадцать лет спустя: каждое число во всю ширину, следующая строка мельче. */
   "sp-twelve": (c, s) => `<div class="sp-ledger"><h2 class="head">${w(c, s.title)}</h2><dl>${own<Row[]>(s.own, "rows").map((r) => `<div style="--n:${r.n![c.lang].length}"><dt>${set(r.n![c.lang], c.lang)}</dt><dd>${w(c, r.text)}</dd></div>`).join("")}</dl></div>`,
   /** До корабля: счёт идёт его возрастом. */
-  "sp-ages": (c, s) => `<div class="wrap narrow"><h2 class="head">${w(c, s.title)}</h2></div><ol class="sp-road">${own<Row[]>(s.own, "rows").map((r) => `<li><p class="sp-age"><b>${r.n![c.lang]}</b><span>${w(c, own<Words>(s.own, "unit"))}</span></p><div><h3>${w(c, r.label)}</h3><p>${w(c, r.text)}</p></div></li>`).join("")}</ol>${go(c, "movement", own<Words>(s.own, "go"))}`,
+  "sp-ages": (c, s) => `<div class="wrap narrow"><h2 class="head">${w(c, s.title)}</h2></div><ol class="sp-road">${own<Row[]>(s.own, "rows").map((r) => `<li><p class="sp-age"><b>${r.n![c.lang]}</b><span>${c.lang === "ru" && /[^1][2-4]$/.test(r.n!.ru) ? "года" : w(c, own<Words>(s.own, "unit"))}</span></p><div><h3>${w(c, r.label)}</h3><p>${w(c, r.text)}</p></div></li>`).join("")}</ol>${go(c, "movement", own<Words>(s.own, "go"))}`,
   /** Последнее письмо: лист, который приближается к читающему. */
   "sp-letter": (c, s) => `<div class="sp-sheet">${date(c, s)}${verse(c, s.cite!)}</div><p class="sp-after">${w(c, s.text)}</p>`,
   /** Семь целей: слева цель его словами, справа то, что по ней сделано при нём. */

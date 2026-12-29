@@ -10,6 +10,8 @@
   /* «13 августа», «13–19 августа», «около мая», «октябрь 1965 – январь 1966»: год пишется, только когда он другой */
   const when = (x, y) => { const [d, to, about] = x; let s = part(d);
     if (to) { const ty = to.slice(0, 4); if (d.length > 7 && to.length > 7 && d.slice(0, 7) === to.slice(0, 7)) s = ru ? `${+d.slice(8)}–${part(to)}` : `${part(d)}–${+to.slice(8)}`; else s = `${s} – ${part(to)}${ty !== d.slice(0, 4) && to.length > 4 ? ` ${ty}` : ""}`; }
+    if (d.length === 4) s = s.replace(" – ", "–");
+    if (about && ru && d.length === 7 && !to) s = dayOf(d + "-01").replace(/^\d+\s/, "");   // «около января»
     return cap(about ? `${say.about} ${s}` : s); };
   const word = (n, a) => { const t = n % 100, o = n % 10; return ru ? a[o === 1 && t !== 11 ? 0 : o > 1 && o < 5 && (t < 12 || t > 14) ? 1 : 2] : a[n === 1 ? 0 : 1]; };
   const NAMES = ru ? { e: ["событие", "события", "событий"], r: ["запись", "записи", "записей"], l: ["письмо", "письма", "писем"], i: ["посвящение", "посвящения", "посвящений"] } : { e: ["event", "events"], r: ["recording", "recordings"], l: ["letter", "letters"], i: ["initiation", "initiations"] };
@@ -17,9 +19,9 @@
   const load = () => (load.p ??= fetch(box.dataset.life).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => { D = d; years = Object.keys(d.y).map(Number); return d; }).catch((e) => { load.p = null; pick.innerHTML = `<p class="lf-sum">${esc(say.fail)}</p>`; throw e; }));
   const place = (i) => (i < 0 ? "" : D.places[i]);
 
-  const row = (x) => { const [d, , , at, e, r, l, n] = x, spots = new Set([...e.map((f) => f[2]), ...r.map((f) => f[1])].filter((i) => i >= 0)), one = spots.size <= 1, main = one ? place([...spots][0] ?? at) : "";
-    const extra = []; if (r.length) extra.push(`${say.rec}: ${r.map((f) => glue(f[0]) + (one || f[1] < 0 ? "" : ` (${esc(place(f[1]))})`)).join("; ")}.`); if (l) extra.push(`${say.lets}: ${l}.`); if (n) extra.push(`${say.ini}: ${n}.`);
-    return `<li data-d="${d}${x[1] ? "/" + x[1] : ""}"><time datetime="${d}">${esc(when(x))}${main ? `<small>${esc(main)}</small>` : ""}</time><div>${e.map((f) => `<p${f[0] === 1 ? ' class="big1"' : ""}>${glue(f[1])}${one || f[2] < 0 ? "" : `<small>${esc(place(f[2]))}</small>`}</p>`).join("")}${extra.map((t) => `<p class="lf-rec">${t}</p>`).join("")}</div></li>`; };
+  const row = (x) => { const [d, , , at, e, r, l, n] = x, spots = [...e.map((f) => f[2]), ...r.map((f) => f[1])].filter((i) => i >= 0), here = spots.sort((a, b) => spots.filter((i) => i === b).length - spots.filter((i) => i === a).length)[0] ?? at, main = place(here), one = (i) => i < 0 || i === here;
+    const extra = []; if (r.length) extra.push(`${say.rec}: ${r.map((f) => glue(f[0]) + (one(f[1]) ? "" : ` (${esc(place(f[1]))})`)).join("; ")}.`); if (l) extra.push(`${say.lets}: ${l}.`); if (n) extra.push(`${say.ini}: ${n}.`);
+    return `<li data-d="${d}${x[1] ? "/" + x[1] : ""}"><time datetime="${d}">${esc(when(x))}${main ? `<small>${esc(main)}</small>` : ""}</time><div>${e.map((f) => `<p${f[0] === 1 ? ' class="big1"' : ""}>${glue(f[1])}${one(f[2]) ? "" : `<small>${esc(place(f[2]))}</small>`}</p>`).join("")}${extra.map((t) => `<p class="lf-rec">${t}</p>`).join("")}</div></li>`; };
   const ARROW = (d) => `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const monthsOf = (y) => [...new Set(D.y[y].map((x) => x[0].slice(5, 7)))].sort();   // «» — записи, у которых известен только год
   const days = () => { const list = D.y[year], ms = monthsOf(year), big = list.length > 45, show = big ? list.filter((x) => x[0].slice(5, 7) === month) : list, after = big ? ms[ms.indexOf(month) + 1] : undefined;
@@ -36,8 +38,8 @@
   range.addEventListener("input", () => { if (D && near(+range.value) !== year) open(range.value); });
   box.addEventListener("click", async (e) => { const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.y) { await open(b.dataset.y); if ("go" in b.dataset) to(pick, 70); }
-    else if (b.dataset.m !== undefined) { month = b.dataset.m; $(".lf-list").innerHTML = days(); box.querySelectorAll(".lf-months button").forEach((x) => x.toggleAttribute("aria-current", x.dataset.m === month)); const strip = $(".lf-months"), on = strip.querySelector("[aria-current]"); strip.scrollTo({ left: on.offsetLeft - strip.clientWidth / 2 + on.offsetWidth / 2, behavior: calm ? "auto" : "smooth" }); if ("go" in b.dataset || strip.getBoundingClientRect().top < 60) to($(".lf-list"), 116); }
-    else if (b.dataset.hit) { const [y, i] = b.dataset.hit.split(":"), x = D.y[y][i]; field.value = ""; ask(); await open(y, x[0].slice(5, 7)); const li = [...box.querySelectorAll(".lf-days > li")].find((n) => n.dataset.d === x[0] + (x[1] ? "/" + x[1] : "")); if (li) { li.classList.add("hit"); scrollTo({ top: li.getBoundingClientRect().top + scrollY - 130, behavior: "instant" }); } } });
+    else if (b.dataset.m !== undefined) { month = b.dataset.m; $(".lf-list").innerHTML = days(); box.querySelectorAll(".lf-months button").forEach((x) => x.toggleAttribute("aria-current", x.dataset.m === month)); const strip = $(".lf-months"), on = strip.querySelector("[aria-current]"); strip.scrollTo({ left: on.offsetLeft - strip.clientWidth / 2 + on.offsetWidth / 2, behavior: calm ? "auto" : "smooth" }); if ("go" in b.dataset || strip.getBoundingClientRect().top < 4) to($(".lf-list"), strip.offsetHeight); }
+    else if (b.dataset.hit) { const [y, i] = b.dataset.hit.split(":"), x = D.y[y][i]; field.value = ""; ask(); await open(y, x[0].slice(5, 7)); const li = [...box.querySelectorAll(".lf-days > li")].find((n) => n.dataset.d === x[0] + (x[1] ? "/" + x[1] : "")); if (li) { li.classList.add("hit"); scrollTo({ top: li.getBoundingClientRect().top + scrollY - 190, behavior: "instant" }); } } });
 
   /* ── поиск: русское и латинское написание, с диакритикой и без ── */
   const flat = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ё/g, "е").replace(/[’'“”«»()]/g, "").replace(/-/g, " ");
@@ -53,6 +55,6 @@
   /* адрес может вести прямо в год: #1966 */
   const from = () => { const h = location.hash.slice(1); if (/^(18|19)\d\d$/.test(h)) open(h).then(() => scrollTo({ top: box.getBoundingClientRect().top + scrollY - 70, behavior: "instant" })).catch(() => {}); };
   pick.innerHTML = `<p class="lf-sum">${esc(say.wait)}</p>`; bars.forEach((b) => b.classList.toggle("on", b.dataset.y === "1965"));
-  new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); if (!year) open(1965).catch(() => {}); } }, { rootMargin: "120% 0px" }).observe(box);
+  new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); if (!year) open(1965, "08").catch(() => {}); } }, { rootMargin: "120% 0px" }).observe(box);
   from(); addEventListener("hashchange", from);
 })();

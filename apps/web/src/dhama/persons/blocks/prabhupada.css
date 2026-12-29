@@ -24,11 +24,11 @@
   .sp-full { text-align: center; max-width: 720px; margin-inline: auto; } .sp-full i { margin-inline: auto; }
 }
 @media (min-width: 1069px) {
-  .b-sp-hero { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(20px, 2.4vw, 48px); height: calc(100svh - var(--bar)); min-height: 600px; padding: 0 var(--side); }
-  .b-sp-hero h1 { padding: 0; text-align: right; }
+  .b-sp-hero { display: grid; grid-template-columns: minmax(0, 1.2fr) auto minmax(0, 1fr); align-items: center; height: calc(100svh - var(--bar)); min-height: 600px; padding: 0 clamp(28px, 3vw, 72px); }
+  .b-sp-hero h1 { padding: 0; text-align: right; font: 600 min(5.5vw, 104px)/1.05 var(--display); }   /* имя здесь картина рядом со снимком */
   .sp-stand { margin: 0 !important; height: 100%; aspect-ratio: 1320 / 1984; -webkit-mask-image: linear-gradient(#000 90%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(#000 90%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-composite: intersect; }
   .sp-stand img { height: 100% !important; object-fit: cover; }
-  .sp-full { padding: 0; max-width: 340px; }
+  .sp-full { padding: 0 0 0 clamp(8px, 1.2vw, 28px); max-width: 380px; }
 }
 
 /* ── скамейка ── */
@@ -102,15 +102,20 @@
   .sp-aim { margin-top: 12px; } .sp-aims ul { margin-top: 14px; gap: 18px; }
 }
 
-/* ── поездки: снимок накрывает снимок ── */
-.sp-deck figure { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #000; }
-.sp-deck picture, .sp-deck img { height: 100% !important; }
-.sp-deck img { object-fit: cover; }
-.sp-deck figure::after { content: ""; position: absolute; inset: auto 0 0; height: 42%; background: linear-gradient(transparent, rgba(0, 0, 0, .82)); }
-.b-sp-lands .sp-deck figcaption { position: absolute; z-index: 1; left: var(--side); right: var(--side); bottom: 44px; color: #fff; margin: 0; }
-.sp-deck b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); }
-.sp-deck span { display: block; margin-top: 6px; font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); }
-@media (min-width: 735px) { .b-sp-lands .sp-deck figcaption { bottom: 64px; } }
+/* ── поездки: снимок накрывает снимок. На iPhone подпись стоит под снимком, на широком экране на нём ── */
+.sp-deck figure { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #000; color: #fff; }
+.sp-deck figure + figure { margin-top: 34svh !important; }
+.sp-deck picture { height: 74svh; overflow: hidden; -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent); }
+.sp-deck img { height: 100% !important; object-fit: cover; }
+.b-sp-lands .sp-deck figcaption { padding: 6px var(--side) 0; color: #fff; margin: 0; }
+.sp-deck b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
+.sp-deck span { display: block; margin-top: 4px; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+@media (min-width: 735px) {
+  .sp-deck picture { height: 100%; -webkit-mask: none; mask: none; }
+  .sp-deck figure::after { content: ""; position: absolute; inset: auto 0 0; height: 42%; background: linear-gradient(transparent, rgba(0, 0, 0, .82)); }
+  .b-sp-lands .sp-deck figcaption { position: absolute; z-index: 1; left: 0; right: 0; bottom: 60px; }
+  .sp-deck b { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); } .sp-deck span { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); }
+}
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
   .sp-deck img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
 } }
@@ -125,7 +130,7 @@
 .sp-shelf li { display: grid; gap: 2px; padding: 18px 0; border-top: .5px solid var(--line); }
 .sp-shelf i { font-family: var(--text); font-style: normal; font-weight: 600; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--gold); font-variant-numeric: tabular-nums; }
 .sp-shelf b { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); text-wrap: balance; }
-.b-sp-books { padding-bottom: var(--gap); }
+.b-sp-books { padding-bottom: var(--gap); overflow: clip; }
 @media (min-width: 735px) { .sp-night { text-align: center; } .sp-night .verse p { margin-inline: auto; } .sp-shelf li { grid-template-columns: 180px 1fr; align-items: baseline; } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
   .sp-shelf li { animation: sp-shelve linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
@@ -178,7 +183,7 @@
 .b-sp-next .verse p { text-wrap: pretty; }
 
 /* ── вся жизнь по дням ── */
-.lf { padding: 4px var(--side) var(--gap); max-width: calc(980px + 2 * var(--side)); margin-inline: auto; }
+.lf { --lf-bg: var(--s-1, #000); padding: 4px var(--side) var(--gap); max-width: calc(980px + 2 * var(--side)); margin-inline: auto; }
 .lf-ask { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border-radius: 24px; background: var(--plate); }
 .lf-ask svg { width: 20px; color: var(--ink-2); }
 .lf-ask input { appearance: none; -webkit-appearance: none; border: 0; background: none; color: inherit; width: 100%; height: 48px; outline: 0; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
@@ -202,14 +207,15 @@
 .lf-main li { padding: 16px 0; border-top: .5px solid var(--line); }
 .lf-main i, .lf-all i { display: block; font-family: var(--text); font-style: normal; font-weight: 600; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--gold); }
 .lf-main span { display: block; margin-top: 4px; font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); text-wrap: pretty; }
-.lf-months { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 28px calc(-1 * var(--side)) 0; padding: 0 var(--side) 4px; position: sticky; top: 56px; z-index: 2; }
+.lf-months { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: -20px calc(-1 * var(--side)) 0; padding: 66px var(--side) 10px; position: sticky; top: 0; z-index: 2; background: linear-gradient(var(--lf-bg) 92%, transparent); }
 .lf-months::-webkit-scrollbar { display: none; }
 .lf-months button { flex: none; min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--s-2, rgb(38, 38, 40)); font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); white-space: nowrap; }
 .lf-months button[aria-current] { background: var(--ink); color: var(--s-1, #000); }
-.lf-days { margin-top: 20px; }
-.lf-days > li { padding: 18px 0 20px; border-top: .5px solid var(--line); scroll-margin-top: 120px; }
+.lf-days { margin-top: 8px; } .lf-days > li:first-child { border-top: 0; }
+.lf-sum + .lf-list .lf-days { margin-top: 28px; } .lf-main li:last-child { border-bottom: .5px solid var(--line); }
+.lf-days > li { padding: 18px 0 20px; border-top: .5px solid var(--line); }
 .lf-days > li.hit { animation: lf-hit 2.4s var(--curve) both; }
-@keyframes lf-hit { 0%, 40% { background: rgba(244, 214, 122, .16); } }
+@keyframes lf-hit { 0%, 40% { background: rgba(244, 214, 122, .16); box-shadow: 0 0 0 12px rgba(244, 214, 122, .16); } }
 .lf-days time { display: block; font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
 .lf-days time small, .lf-days p small { display: block; font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); }
 .lf-days p { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); margin-top: 10px; text-wrap: pretty; }
@@ -233,4 +239,5 @@
   .lf-days > li { display: grid; grid-template-columns: 180px 1fr; } .lf-days p:first-child { margin-top: 0; }
   .lf-all section { display: grid; grid-template-columns: 180px 1fr; } .lf-all section { border-top: .5px solid var(--line); margin-top: 20px; padding-top: 20px; } .lf-all li:last-child { border: 0; }
   .lf-next { text-align: center; }
+  .lf-months { margin-inline: 0; padding-inline: 0; flex-wrap: wrap; overflow: visible; justify-content: center; }
 }
