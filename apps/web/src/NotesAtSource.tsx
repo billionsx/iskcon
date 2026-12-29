@@ -4,6 +4,7 @@
  * к этому же объекту. Тап → подробная карточка заметки (ПКП) через мост заметок.
  * Если заметок нет — не рендерит ничего. Замыкает петлю «сохранил → вспомнил».
  */
+import { tx } from "./i18n";
 import { useNotesForRef, requestOpenNote, noteTitle, notePreview, type Note } from "./notes";
 
 function fmtDate(ms: number): string {
@@ -24,11 +25,11 @@ export function NotesAtSource({ kind, refId, accent = "var(--color-gold)" }: { k
   if (notes.length === 0) return null;
 
   return (
-    <section aria-label="Ваши заметки" style={{ borderRadius: 16, overflow: "hidden", border: `0.5px solid color-mix(in srgb, ${accent} 26%, var(--color-hairline))`, background: `color-mix(in srgb, ${accent} 6%, var(--color-bg-2))` }}>
+    <section aria-label={tx("Ваши заметки")} style={{ borderRadius: 16, overflow: "hidden", border: `0.5px solid color-mix(in srgb, ${accent} 26%, var(--color-hairline))`, background: `color-mix(in srgb, ${accent} 6%, var(--color-bg-2))` }}>
       <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "11px 14px 7px" }}>
         <span style={{ display: "grid", placeItems: "center", width: 22, height: 22, borderRadius: 7, flexShrink: 0, color: accent, background: `color-mix(in srgb, ${accent} 16%, transparent)` }}><PencilGlyph color={accent} /></span>
         <span style={{ fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", fontWeight: 700, letterSpacing: "-0.01em", color: "var(--color-label)" }}>
-          {notes.length === 1 ? "Ваша заметка" : `Ваши заметки · ${notes.length}`}
+          {notes.length === 1 ? tx("Ваша заметка") : tx("Ваши заметки · {0}", notes.length)}
         </span>
       </div>
       <div>

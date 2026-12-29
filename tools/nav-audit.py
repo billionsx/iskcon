@@ -1052,6 +1052,9 @@ def check_n002():
             # /music изолирован распоряжением основателя 21.07.2026: клон живёт
             # ПОВЕРХ App и слушает только свои state ({amx}), гонки нет
             continue
+        if fp.parent.name == "library":
+            # src/library — другая страница (library.html) со своим единственным роутером: App на ней нет, гонки тоже
+            continue
         t = fp.read_text(encoding="utf-8")
         for m in _re.finditer(r'addEventListener\(\s*["\']popstate["\']', t):
             owners.append(fp.name)
@@ -1542,7 +1545,7 @@ def check_n086():
 
     # CSS ↔ JS: высота пилюли и BAR_H физики линзы.
     mc = re.search(r"--gtab-h\s*:\s*(\d+)px", css)
-    mj = re.search(r"BAR_H\s*=\s*(\d+)", app)
+    mj = re.search(r"BAR_H\s*=\s*(\d+)", app + (read(SRC / "ui" / "TabBar.tsx") or ""))   # панель вынесена из App 29.12.2026: её берёт и библиотека
     if mc and mj and mc.group(1) != mj.group(1):
         bad.append(("globals.css/App.tsx", "Н086: --gtab-h=" + mc.group(1) + " ≠ BAR_H=" + mj.group(1) + " — линза Liquid Glass съедет по вертикали; менять только вместе"))
     elif not mj:

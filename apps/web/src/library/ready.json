@@ -1,1 +1,212 @@
-{ "en": {}, "ru": {} }
+{
+ "en": {
+  "bbd": {
+   "chapters": 5,
+   "prose": 1,
+   "rev": "91574bdd32",
+   "verses": 0,
+   "words": 13288
+  },
+  "bhakti": {
+   "chapters": 8,
+   "prose": 1,
+   "rev": "c8f5f03a79",
+   "verses": 0,
+   "words": 5776
+  },
+  "cabh": {
+   "chapters": 10,
+   "prose": 1,
+   "rev": "9d546138d4",
+   "verses": 0,
+   "words": 37336
+  },
+  "cat": {
+   "chapters": 14,
+   "prose": 1,
+   "rev": "68ca42cd2c",
+   "verses": 0,
+   "words": 19564
+  },
+  "iso": {
+   "chapters": 1,
+   "rev": "f9225ab49d",
+   "verses": 19,
+   "words": 30205
+  },
+  "josd": {
+   "chapters": 7,
+   "prose": 1,
+   "rev": "9949398ea4",
+   "verses": 0,
+   "words": 90522
+  },
+  "lob": {
+   "chapters": 48,
+   "prose": 1,
+   "rev": "f9fdb66bb2",
+   "verses": 0,
+   "words": 19611
+  },
+  "nod": {
+   "chapters": 51,
+   "prose": 1,
+   "rev": "931d49cb8e",
+   "verses": 0,
+   "words": 137707
+  },
+  "noi": {
+   "chapters": 1,
+   "rev": "ee83f23d64",
+   "verses": 11,
+   "words": 21909
+  },
+  "owk": {
+   "chapters": 5,
+   "prose": 1,
+   "rev": "a5cbfbf9a5",
+   "verses": 0,
+   "words": 18790
+  },
+  "pop": {
+   "chapters": 10,
+   "prose": 1,
+   "rev": "e9cbfce53a",
+   "verses": 0,
+   "words": 49376
+  },
+  "poy": {
+   "chapters": 8,
+   "prose": 1,
+   "rev": "cc829f7092",
+   "verses": 0,
+   "words": 13583
+  },
+  "pqpa": {
+   "chapters": 9,
+   "prose": 1,
+   "rev": "fd1ec5ba70",
+   "verses": 0,
+   "words": 24081
+  },
+  "rv": {
+   "chapters": 8,
+   "prose": 1,
+   "rev": "cddf604b8e",
+   "verses": 0,
+   "words": 26956
+  },
+  "sc": {
+   "chapters": 22,
+   "prose": 1,
+   "rev": "7ff8c89206",
+   "verses": 0,
+   "words": 51234
+  },
+  "ssr": {
+   "chapters": 8,
+   "prose": 1,
+   "rev": "65a8e70ed6",
+   "verses": 0,
+   "words": 114423
+  },
+  "tlc": {
+   "chapters": 32,
+   "prose": 1,
+   "rev": "78ac348b9e",
+   "verses": 0,
+   "words": 115495
+  },
+  "tlk": {
+   "chapters": 18,
+   "prose": 1,
+   "rev": "d2efd40c4e",
+   "verses": 0,
+   "words": 87300
+  },
+  "tqk": {
+   "chapters": 26,
+   "prose": 1,
+   "rev": "b9176b0a10",
+   "verses": 0,
+   "words": 71359
+  }
+ },
+ "ru": {
+  "bbd": {
+   "chapters": 5,
+   "prose": 1,
+   "rev": "cbb989114d",
+   "verses": 0,
+   "words": 11726
+  },
+  "iso": {
+   "chapters": 1,
+   "rev": "4180d43569",
+   "verses": 19,
+   "words": 25444
+  },
+  "lob": {
+   "chapters": 48,
+   "prose": 1,
+   "rev": "ccdf8683f1",
+   "verses": 0,
+   "words": 17115
+  },
+  "nod": {
+   "chapters": 51,
+   "prose": 1,
+   "rev": "a78dff73c1",
+   "verses": 0,
+   "words": 108741
+  },
+  "noi": {
+   "chapters": 1,
+   "rev": "f0b868cd46",
+   "verses": 11,
+   "words": 18420
+  },
+  "owk": {
+   "chapters": 5,
+   "prose": 1,
+   "rev": "62f9615323",
+   "verses": 0,
+   "words": 16101
+  },
+  "pop": {
+   "chapters": 10,
+   "prose": 1,
+   "rev": "ee738413aa",
+   "verses": 0,
+   "words": 46645
+  },
+  "poy": {
+   "chapters": 8,
+   "prose": 1,
+   "rev": "f8b541801b",
+   "verses": 0,
+   "words": 11913
+  },
+  "rv": {
+   "chapters": 8,
+   "prose": 1,
+   "rev": "eda751ee82",
+   "verses": 0,
+   "words": 22616
+  },
+  "sc": {
+   "chapters": 22,
+   "prose": 1,
+   "rev": "ca1b14c797",
+   "verses": 0,
+   "words": 40749
+  },
+  "tqk": {
+   "chapters": 26,
+   "prose": 1,
+   "rev": "9731f3532e",
+   "verses": 0,
+   "words": 59186
+  }
+ }
+}

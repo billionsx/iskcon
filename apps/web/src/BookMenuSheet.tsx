@@ -15,6 +15,7 @@
  * (anchorRef is accepted for call-site compatibility but unused — the sheet is
  *  bottom-anchored, not popover-anchored.)
  */
+import { tx, LIB } from "./i18n";
 import type { ReactNode, RefObject } from "react";
 import { createPortal } from "react-dom";
 
@@ -64,13 +65,13 @@ const TelegramGlyph = () => <svg width={S} height={S} viewBox="0 0 448 512" aria
 type Item = { id: string; label: string; Icon: () => ReactNode; danger?: boolean };
 const GROUPS: Item[][] = [
   [
-    { id: "share", label: "Поделиться", Icon: ShareGlyph },
-    { id: "pdf", label: "Скачать PDF", Icon: PdfGlyph },
-    { id: "qr", label: "QR-код", Icon: QrGlyph },
+    { id: "share", label: tx("Поделиться"), Icon: ShareGlyph },
+    { id: "pdf", label: tx("Скачать PDF"), Icon: PdfGlyph },
+    { id: "qr", label: tx("QR-код"), Icon: QrGlyph },
   ],
   [
-    { id: "donate", label: "Задонатить", Icon: GiftGlyph },
-    { id: "report", label: "Сообщить об ошибке", Icon: ReportGlyph },
+    { id: "donate", label: tx("Задонатить"), Icon: GiftGlyph },
+    { id: "report", label: tx("Сообщить об ошибке"), Icon: ReportGlyph },
   ],
 ];
 type Group = { title?: string; items: Item[] };
@@ -82,16 +83,16 @@ const QrChapterGlyph = () => <Svg><g fill="none" stroke="currentColor" strokeWid
 
 // Меню плеера — плоский список (без разделения на секции); книга и глава различаются иконками.
 function buildPlayerGroups(isChapter: boolean): Group[] {
-  const content: Item[] = [{ id: "share-book", label: "Поделиться аудио-книгой", Icon: ShareBookGlyph }];
-  if (isChapter) content.push({ id: "share-chapter", label: "Поделиться аудио-главой", Icon: ShareChapterGlyph });
-  content.push({ id: "qr-book", label: "QR-код аудио-книги", Icon: QrBookGlyph });
-  if (isChapter) content.push({ id: "qr-chapter", label: "QR-код аудио-главы", Icon: QrChapterGlyph });
-  if (isChapter) content.push({ id: "download-chapter", label: "Скачать аудио-главу", Icon: PdfGlyph });
+  const content: Item[] = [{ id: "share-book", label: tx("Поделиться аудио-книгой"), Icon: ShareBookGlyph }];
+  if (isChapter) content.push({ id: "share-chapter", label: tx("Поделиться аудио-главой"), Icon: ShareChapterGlyph });
+  content.push({ id: "qr-book", label: tx("QR-код аудио-книги"), Icon: QrBookGlyph });
+  if (isChapter) content.push({ id: "qr-chapter", label: tx("QR-код аудио-главы"), Icon: QrChapterGlyph });
+  if (isChapter) content.push({ id: "download-chapter", label: tx("Скачать аудио-главу"), Icon: PdfGlyph });
   return [
     { items: content },
     { items: [
-      { id: "donate", label: "Задонатить", Icon: GiftGlyph },
-      { id: "report", label: "Сообщить об ошибке", Icon: ReportGlyph },
+      { id: "donate", label: tx("Задонатить"), Icon: GiftGlyph },
+      { id: "report", label: tx("Сообщить об ошибке"), Icon: ReportGlyph },
     ] },
   ];
 }
@@ -100,12 +101,12 @@ function buildPlayerGroups(isChapter: boolean): Group[] {
 function buildKirtanGroups(): Group[] {
   return [
     { items: [
-      { id: "share-album", label: "Поделиться альбомом", Icon: ShareBookGlyph },
-      { id: "download-track", label: "Скачать дорожку", Icon: PdfGlyph },
+      { id: "share-album", label: tx("Поделиться альбомом"), Icon: ShareBookGlyph },
+      { id: "download-track", label: tx("Скачать дорожку"), Icon: PdfGlyph },
     ] },
     { items: [
-      { id: "donate", label: "Задонатить", Icon: GiftGlyph },
-      { id: "report", label: "Сообщить об ошибке", Icon: ReportGlyph },
+      { id: "donate", label: tx("Задонатить"), Icon: GiftGlyph },
+      { id: "report", label: tx("Сообщить об ошибке"), Icon: ReportGlyph },
     ] },
   ];
 }
@@ -115,16 +116,16 @@ function buildKirtanGroups(): Group[] {
 function buildPostGroups(noTelegram = false, noPdf = false): Group[] {
   const groups: Group[] = [
     { items: [
-      { id: "share", label: "Поделиться", Icon: ShareGlyph },
-      { id: "pdf", label: "Скачать PDF", Icon: PdfGlyph },
-      { id: "qr", label: "QR-код", Icon: QrGlyph },
+      { id: "share", label: tx("Поделиться"), Icon: ShareGlyph },
+      { id: "pdf", label: tx("Скачать PDF"), Icon: PdfGlyph },
+      { id: "qr", label: tx("QR-код"), Icon: QrGlyph },
     ] },
     { items: [
-      { id: "donate", label: "Задонатить", Icon: GiftGlyph },
-      { id: "report", label: "Сообщить об ошибке", Icon: ReportGlyph },
+      { id: "donate", label: tx("Задонатить"), Icon: GiftGlyph },
+      { id: "report", label: tx("Сообщить об ошибке"), Icon: ReportGlyph },
     ] },
   ];
-  if (!noTelegram) groups.unshift({ items: [{ id: "telegram", label: "Открыть в Telegram", Icon: TelegramGlyph }] });
+  if (!noTelegram) groups.unshift({ items: [{ id: "telegram", label: tx("Открыть в Telegram"), Icon: TelegramGlyph }] });
   return noPdf ? groups.map((g) => ({ items: g.items.filter((it) => it.id !== "pdf") })) : groups;
 }
 
@@ -132,13 +133,13 @@ function buildPostGroups(noTelegram = false, noPdf = false): Group[] {
 function buildBhajanGroups(): Group[] {
   return [
     { items: [
-      { id: "share", label: "Поделиться", Icon: ShareGlyph },
-      { id: "pdf", label: "Скачать PDF", Icon: PdfGlyph },
-      { id: "qr", label: "QR-код", Icon: QrGlyph },
+      { id: "share", label: tx("Поделиться"), Icon: ShareGlyph },
+      { id: "pdf", label: tx("Скачать PDF"), Icon: PdfGlyph },
+      { id: "qr", label: tx("QR-код"), Icon: QrGlyph },
     ] },
     { items: [
-      { id: "donate", label: "Задонатить", Icon: GiftGlyph },
-      { id: "report", label: "Сообщить об ошибке", Icon: ReportGlyph },
+      { id: "donate", label: tx("Задонатить"), Icon: GiftGlyph },
+      { id: "report", label: tx("Сообщить об ошибке"), Icon: ReportGlyph },
     ] },
   ];
 }
@@ -154,17 +155,17 @@ const TrashGlyph = () => <Svg><g {...stroke}><path d="M5 7h14M9.5 7V5.5a1 1 0 0 
 function buildNoteGroups(pinned: boolean, hasSource: boolean): Group[] {
   const groups: Group[] = [
     { items: [
-      { id: "edit", label: "Редактировать", Icon: PencilGlyph },
-      { id: "share", label: "Поделиться", Icon: ShareGlyph },
-      { id: "pdf", label: "Скачать PDF", Icon: PdfGlyph },
-      { id: "qr", label: "QR-код", Icon: QrGlyph },
+      { id: "edit", label: tx("Редактировать"), Icon: PencilGlyph },
+      { id: "share", label: tx("Поделиться"), Icon: ShareGlyph },
+      { id: "pdf", label: tx("Скачать PDF"), Icon: PdfGlyph },
+      { id: "qr", label: tx("QR-код"), Icon: QrGlyph },
     ] },
     { items: [
-      { id: "pin", label: pinned ? "Открепить" : "Закрепить", Icon: PinGlyph },
-      { id: "delete", label: "Удалить", Icon: TrashGlyph, danger: true },
+      { id: "pin", label: pinned ? tx("Открепить") : tx("Закрепить"), Icon: PinGlyph },
+      { id: "delete", label: tx("Удалить"), Icon: TrashGlyph, danger: true },
     ] },
   ];
-  if (hasSource) groups.splice(1, 0, { items: [{ id: "source", label: "Перейти к источнику", Icon: SourceGlyph }] });
+  if (hasSource) groups.splice(1, 0, { items: [{ id: "source", label: tx("Перейти к источнику"), Icon: SourceGlyph }] });
   return groups;
 }
 
@@ -176,19 +177,19 @@ const ClockGlyph = () => <Svg><g {...stroke}><circle cx="12" cy="12" r="8" /><pa
 // управление (профиль/расписание) — только редактору/админу центра.
 function buildCenterGroups(canManage: boolean, hasMaps: boolean): Group[] {
   const top: Item[] = [
-    { id: "share", label: "Поделиться", Icon: ShareGlyph },
-    { id: "qr", label: "QR-код", Icon: QrGlyph },
+    { id: "share", label: tx("Поделиться"), Icon: ShareGlyph },
+    { id: "qr", label: tx("QR-код"), Icon: QrGlyph },
   ];
-  if (hasMaps) top.push({ id: "route", label: "Маршрут", Icon: RouteGlyph });
+  if (hasMaps) top.push({ id: "route", label: tx("Маршрут"), Icon: RouteGlyph });
   const groups: Group[] = [
     { items: top },
-    { items: [{ id: "note", label: "В заметки", Icon: NoteGlyph }] },
+    { items: [{ id: "note", label: tx("В заметки"), Icon: NoteGlyph }] },
   ];
   if (canManage) groups.push({ items: [
-    { id: "edit", label: "Профиль центра", Icon: PencilGlyph },
-    { id: "schedule", label: "Расписание", Icon: ClockGlyph },
+    { id: "edit", label: tx("Профиль центра"), Icon: PencilGlyph },
+    { id: "schedule", label: tx("Расписание"), Icon: ClockGlyph },
   ] });
-  groups.push({ items: [{ id: "report", label: "Сообщить об ошибке", Icon: ReportGlyph }] });
+  groups.push({ items: [{ id: "report", label: tx("Сообщить об ошибке"), Icon: ReportGlyph }] });
   return groups;
 }
 
@@ -206,7 +207,7 @@ const SHEET_CSS = `
 .bms-row { position: relative; -webkit-tap-highlight-color: transparent; transition: background-color .12s ease; }
 .bms-row:active { background-color: rgba(120,120,128,0.18); }
 @media (hover: hover) { .bms-row:hover { background-color: rgba(120,120,128,0.10); } }
-.bms-row:not(:first-child)::before { content: ""; position: absolute; top: 0; left: ${SEP_LEFT}px; right: 0; height: 0.5px; background: rgba(60,60,67,0.13); }
+.bms-row:not(:first-child)::before { content: ""; position: absolute; top: 0; left: ${SEP_LEFT}px; right: 0; height: 0.5px; background: var(--sheet-line, rgba(60,60,67,0.13)); }
 @media (prefers-reduced-motion: reduce) { .bms-scrim, .bms-sheet { animation: none !important; } }
 `;
 
@@ -228,11 +229,12 @@ export function BookMenuSheet({ open, onClose, onSelect, variant = "book", isCha
             : variant === "player" ? buildPlayerGroups(isChapter)
               : (() => {
                   const groups: Group[] = GROUPS.map((items) => ({ items: noPdf ? items.filter((it) => it.id !== "pdf") : items }));
-                  if (canOrder) groups.splice(1, 0, { items: [{ id: "order", label: "Заказать печатное издание", Icon: BagGlyph }] });
+                  if (canOrder) groups.splice(1, 0, { items: [{ id: "order", label: tx("Заказать печатное издание"), Icon: BagGlyph }] });
                   return groups;
                 })();
   // «В заметки» — отдельной верхней группой: жест садху «сохранить ценное» первичен.
-  if (withNote) data.unshift({ items: [{ id: "note", label: "В заметки", Icon: NoteGlyph }] });
+  if (withNote) data.unshift({ items: [{ id: "note", label: tx("В заметки"), Icon: NoteGlyph }] });
+  if (LIB) for (const g of data) g.items = g.items.filter((it) => it.id !== "donate" && it.id !== "order");
   const onPick = (id: string) => { onClose(); onSelect(id); };
   return createPortal(
     <div className="bms-scrim" onClick={(e) => { e.stopPropagation(); onClose(); }}
@@ -241,7 +243,7 @@ export function BookMenuSheet({ open, onClose, onSelect, variant = "book", isCha
       <div className="bms-sheet" role="menu" onClick={(e) => e.stopPropagation()}
         style={{
           width: "100%", maxWidth: 540,
-          background: "rgba(243,243,246,0.82)",
+          background: "var(--sheet-bg, rgba(243,243,246,0.82))",
           backdropFilter: "blur(36px) saturate(180%)", WebkitBackdropFilter: "blur(36px) saturate(180%)",
           borderTopLeftRadius: 22, borderTopRightRadius: 22,
           borderTop: "0.5px solid rgba(255,255,255,0.6)",
@@ -249,12 +251,12 @@ export function BookMenuSheet({ open, onClose, onSelect, variant = "book", isCha
           padding: "0 10px max(16px, env(safe-area-inset-bottom))",
           display: "flex", flexDirection: "column",
         }}>
-        <div style={{ height: 5, width: 36, borderRadius: 999, background: "rgba(60,60,67,0.3)", margin: "8px auto 12px" }} />
+        <div style={{ height: 5, width: 36, borderRadius: 999, background: "var(--sheet-grab, rgba(60,60,67,0.3))", margin: "8px auto 12px" }} />
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           {data.map((group, gi) => (
             <div key={gi}>
               {group.title && <div style={{ padding: "0 16px 6px", fontSize: "var(--text-footnote)", fontWeight: 600, letterSpacing: "0.02em", textTransform: "uppercase", color: "rgba(60,60,67,0.55)" }}>{group.title}</div>}
-              <div style={{ borderRadius: 16, overflow: "hidden", background: "rgba(252,252,254,0.94)" }}>
+              <div style={{ borderRadius: 16, overflow: "hidden", background: "var(--sheet-card, rgba(252,252,254,0.94))" }}>
               {group.items.map((it) => {
                 const color = it.danger ? "var(--color-red, #FF3B30)" : "var(--color-label, rgba(0,0,0,0.92))";
                 return (

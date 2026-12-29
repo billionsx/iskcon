@@ -14,16 +14,17 @@
  *
  * Только инлайн-SVG и палитра книжного эталона (приложение — светлая тема).
  */
+import { tx, BRAND, LOCALE } from "./i18n";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { deleteNote, getNote, htmlToPlain, sanitizeHtml, updateNote, type Note } from "./notes";
 
-const INK = "#1f2024";
-const INK2 = "#70727b";
-const INK3 = "#a7a8b0";
-const LINE = "rgba(0,0,0,0.08)";
+const INK = "var(--rd-ink, #1f2024)";
+const INK2 = "var(--rd-ink2, #70727b)";
+const INK3 = "var(--rd-ink3, #a7a8b0)";
+const LINE = "var(--rd-line, rgba(0,0,0,0.08))";
 const GOLD = "var(--color-gold)";
 const RED = "#FF3B30";
-const PAPER = "#ffffff";
+const PAPER = "var(--rd-paper, #ffffff)";
 
 const STROKE = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 
@@ -141,10 +142,10 @@ export default function NoteEditor({ id, onClose, onNavigate }: { id: string; on
     return (
       <div style={overlay}>
         <header style={navStyle}>
-          <IconBtn label="Назад" onClick={onClose}><Back /></IconBtn>
+          <IconBtn label={tx("Назад")} onClick={onClose}><Back /></IconBtn>
           <div style={{ flex: 1 }} />
         </header>
-        <div style={{ padding: 40, textAlign: "center", color: INK3, fontFamily: "var(--font-text)" }}>Заметка не найдена</div>
+        <div style={{ padding: 40, textAlign: "center", color: INK3, fontFamily: "var(--font-text)" }}>{tx("Заметка не найдена")}</div>
       </div>
     );
   }
@@ -222,7 +223,7 @@ export default function NoteEditor({ id, onClose, onNavigate }: { id: string; on
   }
   function doShare(): void {
     const plain = htmlToPlain(sanitizeHtml(ref.current?.innerHTML ?? note.body));
-    const text = note.srcTitle ? `${plain}\n\n— из «${note.srcTitle}» · ISKCON ONE LOVE` : plain;
+    const text = note.srcTitle ? plain + tx("\n\n— из «{0}» · {1}", note.srcTitle, BRAND) : plain;
     if (typeof navigator !== "undefined" && navigator.share) navigator.share({ text }).catch(() => {});
     else navigator.clipboard?.writeText(text).catch(() => {});
   }
@@ -239,11 +240,11 @@ export default function NoteEditor({ id, onClose, onNavigate }: { id: string; on
 
       {/* навбар */}
       <header style={navStyle}>
-        <IconBtn label="Готово" onClick={onClose}><Back /></IconBtn>
+        <IconBtn label={tx("Готово")} onClick={onClose}><Back /></IconBtn>
         <div style={{ flex: 1 }} />
-        <IconBtn label={pinned ? "Открепить" : "Закрепить"} onClick={doPin} active={pinned} activeColor={GOLD}><PinIcon filled={pinned} /></IconBtn>
-        <IconBtn label="Поделиться" onClick={doShare}><ShareIcon /></IconBtn>
-        <IconBtn label="Удалить" onClick={() => setConfirmDel(true)} activeColor={RED} active><TrashIcon /></IconBtn>
+        <IconBtn label={pinned ? tx("Открепить") : tx("Закрепить")} onClick={doPin} active={pinned} activeColor={GOLD}><PinIcon filled={pinned} /></IconBtn>
+        <IconBtn label={tx("Поделиться")} onClick={doShare}><ShareIcon /></IconBtn>
+        <IconBtn label={tx("Удалить")} onClick={() => setConfirmDel(true)} activeColor={RED} active><TrashIcon /></IconBtn>
       </header>
 
       {/* привязка к источнику */}
@@ -255,7 +256,7 @@ export default function NoteEditor({ id, onClose, onNavigate }: { id: string; on
           <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden><path {...STROKE} d="M6 4h9l3 3v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z" /><path {...STROKE} d="M14 4v4h4" /></svg>
         </span>
         <span style={{ minWidth: 0, flex: 1 }}>
-          <span style={{ display: "block", fontFamily: "var(--font-text)", fontSize: "var(--text-caption2)", fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase", color: INK3 }}>Из приложения</span>
+          <span style={{ display: "block", fontFamily: "var(--font-text)", fontSize: "var(--text-caption2)", fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase", color: INK3 }}>{tx("Из приложения")}</span>
           <span style={{ display: "block", fontFamily: "var(--font-display)", fontSize: 14.5, fontWeight: 600, color: INK, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{note.srcTitle}{note.srcSubtitle ? ` · ${note.srcSubtitle}` : ""}</span>
         </span>
         {note.srcHref && <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden style={{ color: INK3, flexShrink: 0 }}><path {...STROKE} d="M9 5l7 7-7 7" /></svg>}
@@ -273,7 +274,7 @@ export default function NoteEditor({ id, onClose, onNavigate }: { id: string; on
           className="note-doc"
           contentEditable
           suppressContentEditableWarning
-          data-ph="Запишите даршан, мысль из лекции, стих, что коснулся сердца…"
+          data-ph={tx("Запишите даршан, мысль из лекции, стих, что коснулся сердца…")}
           onInput={scheduleSave}
           onBlur={readAndSave}
           onPaste={onPaste}
@@ -287,22 +288,22 @@ export default function NoteEditor({ id, onClose, onNavigate }: { id: string; on
       <div style={toolbarWrap}>
         {styleOpen && (
           <div style={stylePop}>
-            <StyleRow label="Заголовок" big onClick={() => setBlock("h1")} />
-            <StyleRow label="Подзаголовок" mid onClick={() => setBlock("h2")} />
-            <StyleRow label="Основной текст" onClick={() => setBlock("p")} />
+            <StyleRow label={tx("Заголовок")} big onClick={() => setBlock("h1")} />
+            <StyleRow label={tx("Подзаголовок")} mid onClick={() => setBlock("h2")} />
+            <StyleRow label={tx("Основной текст")} onClick={() => setBlock("p")} />
           </div>
         )}
         <div style={toolbar}>
-          <ToolBtn label="Стиль текста" onClick={() => setStyleOpen((v) => !v)} on={styleOpen}><AaIcon /></ToolBtn>
+          <ToolBtn label={tx("Стиль текста")} onClick={() => setStyleOpen((v) => !v)} on={styleOpen}><AaIcon /></ToolBtn>
           <Sep />
-          <ToolBtn label="Жирный" onClick={() => exec("bold")}><Bold /></ToolBtn>
-          <ToolBtn label="Курсив" onClick={() => exec("italic")}><Italic /></ToolBtn>
-          <ToolBtn label="Подчёркнутый" onClick={() => exec("underline")}><Underline /></ToolBtn>
-          <ToolBtn label="Зачёркнутый" onClick={() => exec("strikeThrough")}><Strike /></ToolBtn>
+          <ToolBtn label={tx("Жирный")} onClick={() => exec("bold")}><Bold /></ToolBtn>
+          <ToolBtn label={tx("Курсив")} onClick={() => exec("italic")}><Italic /></ToolBtn>
+          <ToolBtn label={tx("Подчёркнутый")} onClick={() => exec("underline")}><Underline /></ToolBtn>
+          <ToolBtn label={tx("Зачёркнутый")} onClick={() => exec("strikeThrough")}><Strike /></ToolBtn>
           <Sep />
-          <ToolBtn label="Список-галочки" onClick={toggleChecklist}><ChecklistIcon /></ToolBtn>
-          <ToolBtn label="Маркированный список" onClick={() => exec("insertUnorderedList")}><BulletIcon /></ToolBtn>
-          <ToolBtn label="Нумерованный список" onClick={() => exec("insertOrderedList")}><NumberIcon /></ToolBtn>
+          <ToolBtn label={tx("Список-галочки")} onClick={toggleChecklist}><ChecklistIcon /></ToolBtn>
+          <ToolBtn label={tx("Маркированный список")} onClick={() => exec("insertUnorderedList")}><BulletIcon /></ToolBtn>
+          <ToolBtn label={tx("Нумерованный список")} onClick={() => exec("insertOrderedList")}><NumberIcon /></ToolBtn>
         </div>
       </div>
 
@@ -351,11 +352,11 @@ function ConfirmDelete({ onCancel, onConfirm }: { onCancel: () => void; onConfir
   return (
     <div onClick={onCancel} style={{ position: "fixed", inset: 0, zIndex: 120, display: "flex", alignItems: "flex-end", justifyContent: "center", background: "rgba(0,0,0,0.32)" }}>
       <div onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: 440, margin: 8, marginBottom: "calc(8px + env(safe-area-inset-bottom,0px))" }}>
-        <div style={{ borderRadius: 16, overflow: "hidden", background: "rgba(252,252,254,0.97)", backdropFilter: "blur(30px)", WebkitBackdropFilter: "blur(30px)" }}>
-          <div style={{ padding: "16px 18px 14px", textAlign: "center", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", color: INK2, borderBottom: `0.5px solid ${LINE}` }}>Удалить заметку? Действие необратимо.</div>
-          <button type="button" onClick={onConfirm} className="nte-tool" style={{ display: "block", width: "100%", padding: "15px", border: "none", background: "none", color: RED, fontFamily: "var(--font-text)", fontSize: "var(--text-body)", fontWeight: 600, cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>Удалить</button>
+        <div style={{ borderRadius: 16, overflow: "hidden", background: "var(--sheet-card, rgba(252,252,254,0.97))", backdropFilter: "blur(30px)", WebkitBackdropFilter: "blur(30px)" }}>
+          <div style={{ padding: "16px 18px 14px", textAlign: "center", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", color: INK2, borderBottom: `0.5px solid ${LINE}` }}>{tx("Удалить заметку? Действие необратимо.")}</div>
+          <button type="button" onClick={onConfirm} className="nte-tool" style={{ display: "block", width: "100%", padding: "15px", border: "none", background: "none", color: RED, fontFamily: "var(--font-text)", fontSize: "var(--text-body)", fontWeight: 600, cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>{tx("Удалить")}</button>
         </div>
-        <button type="button" onClick={onCancel} className="nte-tool" style={{ marginTop: 8, display: "block", width: "100%", padding: "15px", borderRadius: 16, border: "none", background: "rgba(252,252,254,0.97)", color: "#0A84FF", fontFamily: "var(--font-text)", fontSize: "var(--text-body)", fontWeight: 700, cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>Отмена</button>
+        <button type="button" onClick={onCancel} className="nte-tool" style={{ marginTop: 8, display: "block", width: "100%", padding: "15px", borderRadius: 16, border: "none", background: "var(--sheet-card, rgba(252,252,254,0.97))", color: "#0A84FF", fontFamily: "var(--font-text)", fontSize: "var(--text-body)", fontWeight: 700, cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>{tx("Отмена")}</button>
       </div>
     </div>
   );
@@ -366,20 +367,20 @@ function fmtStamp(ts: number): string {
   const d = new Date(ts);
   const now = new Date();
   const sameDay = d.toDateString() === now.toDateString();
-  const time = d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
-  if (sameDay) return `Сегодня, ${time}`;
-  const months = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+  const time = d.toLocaleTimeString(LOCALE, { hour: "2-digit", minute: "2-digit" });
+  if (sameDay) return tx("Сегодня, {0}", time);
+  const months = [tx("янв"), tx("фев"), tx("мар"), tx("апр"), tx("мая"), tx("июн"), tx("июл"), tx("авг"), tx("сен"), tx("окт"), tx("ноя"), tx("дек")];
   const y = d.getFullYear() === now.getFullYear() ? "" : ` ${d.getFullYear()}`;
   return `${d.getDate()} ${months[d.getMonth()]}${y}, ${time}`;
 }
 
 /* ── стили контейнеров ── */
-const overlay: CSSProperties = { position: "fixed", inset: 0, margin: "0 auto", width: "100%", maxWidth: 480, zIndex: 90, display: "flex", flexDirection: "column", background: PAPER };
+const overlay: CSSProperties = { position: "fixed", inset: 0, margin: "0 auto", width: "100%", maxWidth: "var(--note-max, 480px)", zIndex: 90, display: "flex", flexDirection: "column", background: PAPER };
 const navStyle: CSSProperties = { position: "sticky", top: 0, zIndex: 20, display: "flex", alignItems: "center", gap: 2, height: 52, padding: "0 6px",
-  background: "color-mix(in srgb, #ffffff 82%, transparent)", backdropFilter: "saturate(180%) blur(20px)", WebkitBackdropFilter: "saturate(180%) blur(20px)", borderBottom: `0.5px solid ${LINE}` };
+  background: "var(--rd-bar, color-mix(in srgb, #ffffff 82%, transparent))", backdropFilter: "saturate(180%) blur(20px)", WebkitBackdropFilter: "saturate(180%) blur(20px)", borderBottom: `0.5px solid ${LINE}` };
 const toolbarWrap: CSSProperties = { position: "absolute", left: 0, right: 0, bottom: 0, padding: "0 10px calc(8px + env(safe-area-inset-bottom,0px))", pointerEvents: "none" };
 const toolbar: CSSProperties = { pointerEvents: "auto", display: "flex", alignItems: "center", gap: 2, padding: "6px 8px", borderRadius: 16,
-  background: "rgba(247,247,250,0.92)", backdropFilter: "blur(28px) saturate(180%)", WebkitBackdropFilter: "blur(28px) saturate(180%)",
+  background: "var(--sheet-bg, rgba(247,247,250,0.92))", backdropFilter: "blur(28px) saturate(180%)", WebkitBackdropFilter: "blur(28px) saturate(180%)",
   border: `0.5px solid ${LINE}`, boxShadow: "0 6px 24px rgba(0,0,0,0.12)", overflowX: "auto", scrollbarWidth: "none" };
-const stylePop: CSSProperties = { pointerEvents: "auto", marginBottom: 8, borderRadius: 16, overflow: "hidden", background: "rgba(252,252,254,0.97)",
+const stylePop: CSSProperties = { pointerEvents: "auto", marginBottom: 8, borderRadius: 16, overflow: "hidden", background: "var(--sheet-card, rgba(252,252,254,0.97))",
   backdropFilter: "blur(30px) saturate(180%)", WebkitBackdropFilter: "blur(30px) saturate(180%)", border: `0.5px solid ${LINE}`, boxShadow: "0 8px 28px rgba(0,0,0,0.14)" };

@@ -18,6 +18,9 @@ export interface BookData {
   description: string;   // presentation blurb, strictly per Prabhupāda framing
   publisher: string;     // "bbt" → логотип BBT на карточке; "" → без знака издателя
   covers: string[];      // gallery; first = primary cover
+  jacket?: string;       // библиотека: настоящая обложка издания (портрет), стоит на тёмном поле карточки целиком
+  soon?: string;         // библиотека: книга открыта частями, строка под оглавлением
+  lib?: string;          // библиотека: шифр книги в хранилище (у «Нектара преданности» nod, в приложении brs)
   chips: string[];       // факт-чипы герой-карточки. Стандарт: «n глав / n стихов / n лет»;
                          // для прозы без стихов (НП) — «n глав / n лет / изначальный автор».
                          // Подробнее: docs/STANDARD_book_chips.md

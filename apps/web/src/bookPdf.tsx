@@ -1,3 +1,4 @@
+import { tx, LIB } from "./i18n";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { api } from "./api";
@@ -6,7 +7,7 @@ import { BookPrint, LilaPrint, ProsePrint, type ChapterRow, type ChapterVerse, t
 import { bookFullTitle, type BookData } from "./books";
 import { PDF_CACHE_REV } from "./pdfRev";
 
-const CC_LILA: Record<string, string> = { adi: "Ади-лила", madhya: "Мадхья-лила", antya: "Антья-лила" };
+const CC_LILA: Record<string, string> = { adi: tx("Ади-лила"), madhya: tx("Мадхья-лила"), antya: tx("Антья-лила") };
 type CcChapter = { id: string; number: string; title_ru: string; verses: number };
 type CcDiv = { id: string; slug: string; title_ru: string; chapters: CcChapter[] };
 
@@ -17,11 +18,11 @@ type CcDiv = { id: string; slug: string; title_ru: string; chapters: CcChapter[]
  */
 export async function exportWholeBook(book: BookData, onStatus?: (m: string) => void): Promise<void> {
   if (typeof document === "undefined") return;
-  onStatus?.("Готовлю PDF всей книги…");
+  onStatus?.(tx("Готовлю PDF всей книги…"));
   try {
     const ch = await (await fetch(api(`/books/bg/chapters`))).json();
     const chapters: ChapterRow[] = ch.chapters ?? [];
-    if (!chapters.length) { onStatus?.("Книга ещё загружается…"); return; }
+    if (!chapters.length) { onStatus?.(tx("Книга ещё загружается…")); return; }
 
     const entries = await Promise.all(
       chapters.map(async (c) => {
@@ -48,7 +49,7 @@ export async function exportWholeBook(book: BookData, onStatus?: (m: string) => 
     exportToPdf(host, { title: name });
     setTimeout(() => { root.unmount(); host.remove(); }, 2000);
   } catch {
-    onStatus?.("Не удалось собрать книгу");
+    onStatus?.(tx("Не удалось собрать книгу"));
   }
 }
 
@@ -62,7 +63,7 @@ export async function exportCcLila(opts: {
   onStatus?: (m: string) => void;
 }): Promise<void> {
   if (typeof document === "undefined") return;
-  opts.onStatus?.("Готовлю PDF в браузере…");
+  opts.onStatus?.(tx("Готовлю PDF в браузере…"));
   try {
     const toc = await (await fetch(api(`/books/${opts.work}/toc`))).json();
     const divs = (toc.divisions ?? []) as CcDiv[];
@@ -86,7 +87,7 @@ export async function exportCcLila(opts: {
     await new Promise((r) => requestAnimationFrame(() => r(null)));
     exportToPdf(host, { title: opts.filename.replace(/\.pdf$/i, "") });
     setTimeout(() => { root.unmount(); host.remove(); }, 2000);
-  } catch { opts.onStatus?.("Не удалось собрать часть"); }
+  } catch { opts.onStatus?.(tx("Не удалось собрать часть")); }
 }
 
 /**
@@ -102,7 +103,7 @@ export async function downloadCcBookPdf(opts: {
   const { work, book, bookTitle } = opts;
   let toc: { divisions?: CcDiv[] };
   try { toc = await (await fetch(api(`/books/${work}/toc`))).json(); }
-  catch { opts.onStatus?.("Не удалось загрузить оглавление"); return; }
+  catch { opts.onStatus?.(tx("Не удалось загрузить оглавление")); return; }
 
   // ОДИН файл на ЛИЛУ. Все части лилы рендерятся на СЕРВЕРЕ в ОДНОЙ сессии
   // браузера и там же склеиваются (kind=lilamerged) → ОДИН запуск браузера на
@@ -127,7 +128,7 @@ export async function downloadCcBookPdf(opts: {
     if (from) ranges.push(`${from}-${last}`);
     return { slug, label: d.title_ru || CC_LILA[slug] || slug, ranges };
   }).filter((l) => l.ranges.length);
-  if (!lilas.length) { opts.onStatus?.("Оглавление пустое"); return; }
+  if (!lilas.length) { opts.onStatus?.(tx("Оглавление пустое")); return; }
 
   opts.cancelRef.current = false;
   const N = lilas.length;
@@ -147,7 +148,7 @@ export async function downloadCcBookPdf(opts: {
     const lila = lilas[li];
     const fname = `${bookTitle}. ${lila.label}.pdf`;
     const urlPath = `/pdf?kind=lilamerged&work=${encodeURIComponent(work)}&lila=${lila.slug}&label=${encodeURIComponent(lila.label)}&ranges=${encodeURIComponent(lila.ranges.join(","))}&v=${PDF_CACHE_REV}`;
-    opts.onTitle?.(`${lila.label}\u00A0·\u00A0${li + 1}\u00A0из\u00A0${N}`);
+    opts.onTitle?.(tx("{0} · {1} из {2}", lila.label, li + 1, N));
     startCrawl(li);
     const ac = new AbortController();
     opts.abortRef.current = ac;
@@ -171,14 +172,14 @@ export async function downloadCcBookPdf(opts: {
   if (crawl) clearInterval(crawl);
   opts.abortRef.current = null;
   opts.onProgress?.(0);
-  opts.onTitle?.("Готовлю PDF книги");
+  opts.onTitle?.(tx("Готовлю PDF книги"));
   if (opts.cancelRef.current) return;
   if (rateLimited) {
-    opts.onStatus?.("Сервис рендера сейчас занят (лимит Cloudflare на запуск браузеров). Подождите несколько минут и нажмите «Скачать PDF» один раз.");
+    opts.onStatus?.(tx("Сервис рендера сейчас занят (лимит Cloudflare на запуск браузеров). Подождите несколько минут и нажмите «Скачать PDF» один раз."));
   } else if (failed.length) {
-    opts.onStatus?.(`Не удалось собрать: ${failed.join(", ")}. Попробуйте ещё раз.`);
+    opts.onStatus?.(tx("Не удалось собрать: {0}. Попробуйте ещё раз.", failed.join(", ")));
   } else {
-    opts.onStatus?.("Готово");
+    opts.onStatus?.(tx("Готово"));
   }
 }
 
@@ -188,11 +189,11 @@ export async function downloadCcBookPdf(opts: {
  */
 export async function exportProseBook(book: BookData, onStatus?: (m: string) => void): Promise<void> {
   if (typeof document === "undefined") return;
-  onStatus?.("Готовлю PDF всей книги…");
+  onStatus?.(tx("Готовлю PDF всей книги…"));
   try {
     const ch = await (await fetch(api(`/books/${book.work}/chapters`))).json();
     const chapters: ChapterRow[] = ch.chapters ?? [];
-    if (!chapters.length) { onStatus?.("Книга ещё загружается…"); return; }
+    if (!chapters.length) { onStatus?.(tx("Книга ещё загружается…")); return; }
     const entries = await Promise.all(chapters.map(async (c) => {
       const d = await (await fetch(api(`/books/${book.work}/chapters/${c.number}/read`))).json();
       return [c.number, ((d.verses ?? []) as ProsePara[]).map((v) => ({ ref: v.ref, translation: v.translation }))] as const;
@@ -209,7 +210,7 @@ export async function exportProseBook(book: BookData, onStatus?: (m: string) => 
     await new Promise((r) => requestAnimationFrame(() => r(null)));
     exportToPdf(host, { title: bookFullTitle(book) });
     setTimeout(() => { root.unmount(); host.remove(); }, 2000);
-  } catch { onStatus?.("Не удалось собрать книгу"); }
+  } catch { onStatus?.(tx("Не удалось собрать книгу")); }
 }
 
 /**
@@ -245,7 +246,7 @@ function volumesOf(entry: ManEntry): ManVolume[] {
 async function fetchPart(url: string, sig?: string): Promise<Uint8Array> {
   const u = sig ? `${url}${url.includes("?") ? "&" : "?"}v=${encodeURIComponent(sig)}` : url;
   const r = await fetch(u, { cache: "force-cache" });
-  if (!r.ok) throw new Error(`файл ${url}: ${r.status}`);
+  if (!r.ok) throw new Error(tx("файл {0}: {1}", url, r.status));
   return new Uint8Array(await r.arrayBuffer());
 }
 // Склейка частей крупного тома в ОДИН файл (pdf-lib грузим лениво — не раздуваем бандл).
@@ -272,11 +273,11 @@ async function tryStaticBookPdf(opts: {
   const N = vols.length;
   try {
     if (opts.cancelRef) opts.cancelRef.current = false;
-    opts.onTitle?.(N > 1 ? "Скачиваю PDF" : "Скачиваю PDF книги");
+    opts.onTitle?.(N > 1 ? tx("Скачиваю PDF") : tx("Скачиваю PDF книги"));
     for (let i = 0; i < N; i++) {
       if (opts.cancelRef?.current) { opts.onProgress?.(0); return true; }
       const v = vols[i];
-      const head = N > 1 ? `${v.label}\u00A0·\u00A0${i + 1}\u00A0из\u00A0${N}` : "Скачиваю PDF книги";
+      const head = N > 1 ? tx("{0} · {1} из {2}", v.label, i + 1, N) : tx("Скачиваю PDF книги");
       opts.onTitle?.(head);
       opts.onProgress?.(Math.max(1, Math.round((i / N) * 100)));
       let bytes: Uint8Array;
@@ -286,10 +287,10 @@ async function tryStaticBookPdf(opts: {
         const partBytes: Uint8Array[] = [];
         for (let pi = 0; pi < v.parts.length; pi++) {
           if (opts.cancelRef?.current) { opts.onProgress?.(0); return true; }
-          opts.onTitle?.(`${head} · загрузка ${pi + 1}/${v.parts.length}`);
+          opts.onTitle?.(tx("{0} · загрузка {1}/{2}", head, pi + 1, v.parts.length));
           partBytes.push(await fetchPart(v.parts[pi], entry.sig));
         }
-        opts.onTitle?.(`${head} · собираю файл…`);
+        opts.onTitle?.(tx("{0} · собираю файл…", head));
         bytes = await mergeParts(partBytes);
       }
       savePdfBytes(bytes, v.name);
@@ -297,7 +298,7 @@ async function tryStaticBookPdf(opts: {
       if (i < N - 1) await new Promise((r) => setTimeout(r, 900)); // браузеру — время на скачивание
     }
     opts.onProgress?.(0);
-    opts.onStatus?.("Готово");
+    opts.onStatus?.(tx("Готово"));
     return true;
   } catch {
     // частичная неудача статики → пусть отработает запасной серверный путь
@@ -322,7 +323,7 @@ export async function downloadBookPdf(opts: {
   const { work, book } = opts;
   const full = bookFullTitle(book);
   // (1) Пре-сгенерированная статика — основной путь.
-  if (await tryStaticBookPdf({ work, onStatus: opts.onStatus, onProgress: opts.onProgress, onTitle: opts.onTitle, cancelRef: opts.cancelRef })) return;
+  if (!LIB && await tryStaticBookPdf({ work, onStatus: opts.onStatus, onProgress: opts.onProgress, onTitle: opts.onTitle, cancelRef: opts.cancelRef })) return;
   // (2) Запасной путь — рендер по запросу.
   if (book.hierarchical) {
     await downloadCcBookPdf({
@@ -334,7 +335,7 @@ export async function downloadBookPdf(opts: {
   }
   // Одиночный файл «как у БГ» (БГ — стихи; прозовые книги — главы прозы).
   if (opts.cancelRef) opts.cancelRef.current = false;
-  opts.onTitle?.("Готовлю PDF книги");
+  opts.onTitle?.(tx("Готовлю PDF книги"));
   const ac = new AbortController();
   if (opts.abortRef) opts.abortRef.current = ac;
   const killer = setTimeout(() => ac.abort(), 280000);
@@ -342,18 +343,18 @@ export async function downloadBookPdf(opts: {
     if (book.prose) {
       await downloadServerPdf(
         `/pdf?kind=book&work=${encodeURIComponent(work)}&v=${PDF_CACHE_REV}`, `${full}.pdf`,
-        { onStatus: opts.onStatus, onProgress: opts.onProgress, signal: ac.signal, fallback: () => { void exportProseBook(book, opts.onStatus); } },
+        { onStatus: opts.onStatus, onProgress: opts.onProgress, signal: ac.signal, fallback: LIB ? undefined : () => { void exportProseBook(book, opts.onStatus); } },
       );
     } else {
       await downloadServerPdf(
         `/pdf?kind=book&work=${encodeURIComponent(work)}&v=${PDF_CACHE_REV}`, `${full}.pdf`,
-        { onStatus: opts.onStatus, onProgress: opts.onProgress, signal: ac.signal, fallback: () => { void exportWholeBook(book, opts.onStatus); } },
+        { onStatus: opts.onStatus, onProgress: opts.onProgress, signal: ac.signal, fallback: LIB ? undefined : () => { void exportWholeBook(book, opts.onStatus); } },
       );
     }
   } finally {
     clearTimeout(killer);
     if (opts.abortRef) opts.abortRef.current = null;
     opts.onProgress?.(0);
-    opts.onTitle?.("Готовлю PDF книги");
+    opts.onTitle?.(tx("Готовлю PDF книги"));
   }
 }

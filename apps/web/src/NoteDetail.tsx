@@ -7,6 +7,7 @@
  * Редактор и QR — подложки поверх ПКП. Пустая (только что созданная) заметка
  * сразу открывает редактор.
  */
+import { LOCALE, onBase, tx, BRAND } from "./i18n";
 import { useEffect, useRef, useState } from "react";
 import { ORIGIN } from "./routes";
 import { createPortal } from "react-dom";
@@ -16,13 +17,13 @@ import { QrSheet } from "./QrSheet";
 import { exportToPdf } from "./pdf";
 import { useNotes, getNote, togglePin, deleteNote, shareNote, noteTitle, notePreview, type Note } from "./notes";
 
-const INK = "#1f2024";
-const INK2 = "#70727b";
-const INK3 = "#a7a8b0";
-const LINE = "rgba(0,0,0,0.08)";
+const INK = "var(--rd-ink, #1f2024)";
+const INK2 = "var(--rd-ink2, #70727b)";
+const INK3 = "var(--rd-ink3, #a7a8b0)";
+const LINE = "var(--rd-line, rgba(0,0,0,0.08))";
 const GOLD = "var(--color-gold)";
 const RED = "#FF3B30";
-const PAPER = "#ffffff";
+const PAPER = "var(--rd-paper, #ffffff)";
 
 const STROKE = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 const Back = ({ size = 24 }: { size?: number }) => <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden><path {...STROKE} d="M15 5l-7 7 7 7" /></svg>;
@@ -48,7 +49,7 @@ const DOC_CSS = `
 
 function fmtFull(ms: number): string {
   const d = new Date(ms);
-  return d.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" }) + ", " + d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+  return d.toLocaleDateString(LOCALE, { day: "numeric", month: "long", year: "numeric" }) + ", " + d.toLocaleTimeString(LOCALE, { hour: "2-digit", minute: "2-digit" });
 }
 
 export default function NoteDetail({ id, onBack, onNavigate }: { id: string; onBack: () => void; onNavigate: (href: string) => void }) {
@@ -76,8 +77,8 @@ export default function NoteDetail({ id, onBack, onNavigate }: { id: string; onB
     return (
       <div style={{ position: "fixed", inset: 0, zIndex: 70, background: "var(--color-bg)", display: "grid", placeItems: "center" }}>
         <div style={{ textAlign: "center", fontFamily: "var(--font-text)", color: INK3 }}>
-          <p style={{ fontSize: "var(--text-subhead)", color: INK2 }}>Заметка не найдена.</p>
-          <button onClick={onBack} style={{ marginTop: 8, height: 42, padding: "0 20px", borderRadius: 12, border: "none", background: INK, color: "#fff", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: 600, cursor: "pointer" }}>Назад</button>
+          <p style={{ fontSize: "var(--text-subhead)", color: INK2 }}>{tx("Заметка не найдена.")}</p>
+          <button onClick={onBack} style={{ marginTop: 8, height: 42, padding: "0 20px", borderRadius: 12, border: "none", background: INK, color: PAPER, fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: 600, cursor: "pointer" }}>{tx("Назад")}</button>
         </div>
       </div>
     );
@@ -91,15 +92,15 @@ export default function NoteDetail({ id, onBack, onNavigate }: { id: string; onB
     if (mid === "source") { if (note.srcHref) onNavigate(note.srcHref); return; }
     if (mid === "delete") { setConfirmDel(true); return; }
     if (mid === "pdf") {
-      exportToPdf(bodyRef.current, { title: `${noteTitle(note)} · Заметка`, heading: noteTitle(note), subheading: note.srcTitle ? `${note.srcTitle}${note.srcSubtitle ? " · " + note.srcSubtitle : ""}` : fmtFull(note.updatedAt) });
+      exportToPdf(bodyRef.current, { title: tx("{0} · Заметка", noteTitle(note)), heading: noteTitle(note), subheading: note.srcTitle ? `${note.srcTitle}${note.srcSubtitle ? " · " + note.srcSubtitle : ""}` : fmtFull(note.updatedAt) });
       return;
     }
   };
 
-  const noteUrl = (typeof window !== "undefined" ? window.location.origin : ORIGIN) + "/note/" + note.id;
+  const noteUrl = (typeof window !== "undefined" ? window.location.origin : ORIGIN) + onBase("/note/" + note.id);
 
   return (
-    <div style={{ position: "fixed", top: 0, bottom: 0, left: "var(--safe-l)", right: "var(--safe-r)", margin: "0 auto", width: "100%", maxWidth: "var(--read-max)", zIndex: 70, display: "flex", flexDirection: "column", background: "var(--color-bg)", overflow: "hidden" }}>
+    <div className="rd-tab" style={{ position: "fixed", top: 0, bottom: 0, left: "var(--safe-l)", right: "var(--safe-r)", margin: "0 auto", width: "100%", maxWidth: "var(--read-max)", zIndex: 70, display: "flex", flexDirection: "column", background: "var(--color-bg)", overflow: "hidden" }}>
       <style>{DOC_CSS}</style>
       <div style={{ flex: 1, overflowY: "auto", WebkitOverflowScrolling: "touch", padding: "12px 16px calc(40px + env(safe-area-inset-bottom) + var(--player-extra, 0px))" }}>
         {/* шапка-карточка (ПКП hero) */}
@@ -107,7 +108,7 @@ export default function NoteDetail({ id, onBack, onNavigate }: { id: string; onB
           note={note}
           onMenuSelect={onMenu}
           topLeft={
-            <button type="button" aria-label="Назад" onClick={onBack}
+            <button type="button" aria-label={tx("Назад")} onClick={onBack}
               style={{ display: "grid", height: 36, width: 36, placeItems: "center", borderRadius: "50%", border: "none", cursor: "pointer", background: "rgba(255,255,255,.14)", color: "#fff", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)" }}>
               <Back size={22} />
             </button>
@@ -118,35 +119,35 @@ export default function NoteDetail({ id, onBack, onNavigate }: { id: string; onB
         <div ref={bodyRef} data-pdf-root style={{ marginTop: 22 }}>
           {notePreview(note)
             ? <div className="note-view" dangerouslySetInnerHTML={{ __html: note.body || "" }} />
-            : <p style={{ fontFamily: "var(--font-text)", fontSize: "var(--text-callout)", color: INK3, margin: 0 }}>Пустая заметка — нажмите «Редактировать», чтобы добавить текст.</p>}
+            : <p style={{ fontFamily: "var(--font-text)", fontSize: "var(--text-callout)", color: INK3, margin: 0 }}>{tx("Пустая заметка — нажмите «Редактировать», чтобы добавить текст.")}</p>}
         </div>
 
         {/* метка времени */}
         <div data-pdf-no-print style={{ marginTop: 22, paddingTop: 14, borderTop: `0.5px solid ${LINE}`, fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", color: INK3 }}>
-          Изменено: {fmtFull(note.updatedAt)}
+          {tx("Изменено: ")}{fmtFull(note.updatedAt)}
         </div>
 
         {/* первичное действие */}
         <button data-pdf-no-print type="button" className="nd-press" onClick={() => setEditing(true)}
           style={{ marginTop: 18, width: "100%", height: 50, display: "flex", alignItems: "center", justifyContent: "center", gap: 9, borderRadius: 14, border: "none", background: INK, color: "var(--color-bg-2, #fff)", fontFamily: "var(--font-text)", fontSize: "var(--text-callout)", fontWeight: 600, letterSpacing: "-0.01em", cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>
-          <PencilIcon size={19} /> Редактировать
+          <PencilIcon size={19} />{tx(" Редактировать")}
         </button>
       </div>
 
       {editing && <NoteEditor id={note.id} onClose={() => setEditing(false)} onNavigate={onNavigate} />}
-      {qr && <QrSheet url={noteUrl} data={{ kind: "card", title: noteTitle(note), subtitle: note.srcTitle ?? "Заметка · ISKCON ONE LOVE" }} onClose={() => setQr(false)} />}
+      {qr && <QrSheet url={noteUrl} data={{ kind: "card", title: noteTitle(note), subtitle: note.srcTitle ?? tx("Заметка · {0}", BRAND) }} onClose={() => setQr(false)} />}
 
       {confirmDel && createPortal(
         <div onClick={() => setConfirmDel(false)} style={{ position: "fixed", inset: 0, zIndex: 2100, display: "flex", alignItems: "flex-end", justifyContent: "center", background: "rgba(0,0,0,0.32)" }}>
-          <div onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: 420, margin: "0 10px max(16px, env(safe-area-inset-bottom))", borderRadius: 16, overflow: "hidden", background: "rgba(252,252,254,0.98)", backdropFilter: "blur(30px)", WebkitBackdropFilter: "blur(30px)" }}>
+          <div onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: 420, margin: "0 10px max(16px, env(safe-area-inset-bottom))", borderRadius: 16, overflow: "hidden", background: "var(--sheet-card, rgba(252,252,254,0.97))", backdropFilter: "blur(30px)", WebkitBackdropFilter: "blur(30px)" }}>
             <div style={{ padding: "18px 18px 14px", textAlign: "center", fontFamily: "var(--font-text)" }}>
-              <div style={{ fontSize: "var(--text-callout)", fontWeight: 700, color: INK }}>Удалить заметку?</div>
-              <div style={{ marginTop: 4, fontSize: "var(--text-footnote)", color: INK2, lineHeight: 1.4 }}>Это действие необратимо.</div>
+              <div style={{ fontSize: "var(--text-callout)", fontWeight: 700, color: INK }}>{tx("Удалить заметку?")}</div>
+              <div style={{ marginTop: 4, fontSize: "var(--text-footnote)", color: INK2, lineHeight: 1.4 }}>{tx("Это действие необратимо.")}</div>
             </div>
             <button type="button" onClick={() => { deleteNote(note.id); setConfirmDel(false); onBack(); }}
-              style={{ width: "100%", height: 52, border: "none", borderTop: `0.5px solid ${LINE}`, background: "none", color: RED, fontFamily: "var(--font-text)", fontSize: "var(--text-body)", fontWeight: 600, cursor: "pointer" }}>Удалить</button>
+              style={{ width: "100%", height: 52, border: "none", borderTop: `0.5px solid ${LINE}`, background: "none", color: RED, fontFamily: "var(--font-text)", fontSize: "var(--text-body)", fontWeight: 600, cursor: "pointer" }}>{tx("Удалить")}</button>
             <button type="button" onClick={() => setConfirmDel(false)}
-              style={{ width: "100%", height: 52, border: "none", borderTop: `0.5px solid ${LINE}`, background: "none", color: INK, fontFamily: "var(--font-text)", fontSize: "var(--text-body)", fontWeight: 400, cursor: "pointer" }}>Отмена</button>
+              style={{ width: "100%", height: 52, border: "none", borderTop: `0.5px solid ${LINE}`, background: "none", color: INK, fontFamily: "var(--font-text)", fontSize: "var(--text-body)", fontWeight: 400, cursor: "pointer" }}>{tx("Отмена")}</button>
           </div>
         </div>,
         document.body

@@ -13,6 +13,7 @@
  *   light — белый холст ПКП (рейка чернильная, против золотой рейки Tier-1);
  *   dark  — плеер (рейка белая, золото остаётся за действием/прогрессом).
  */
+import { tx } from "./i18n";
 import { useEffect, useRef } from "react";
 
 export interface SubTabDef { id: string; label: string }
@@ -29,7 +30,7 @@ const TONE = {
 } as const;
 
 export function SectionSubTabs({
-  items, active, onChange, top = 0, tone = "light", navRef, ariaLabel = "Части книги", bleed = 0,
+  items, active, onChange, top = 0, tone = "light", navRef, ariaLabel = tx("Части книги"), bleed = 0,
 }: {
   items: SubTabDef[];
   active: string;

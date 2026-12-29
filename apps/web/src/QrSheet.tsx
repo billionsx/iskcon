@@ -1,3 +1,4 @@
+import { tx, LIB } from "./i18n";
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
 
@@ -9,6 +10,8 @@ const INK3 = "#a7a8b0";
 const LINE = "rgba(0,0,0,0.08)";
 const GOLD = "var(--color-gold)";
 const GOLDT = "#9c7c15";
+
+const chNo = (n: string) => (LIB && !/^\d+$/.test(n) ? "" : tx("Глава {0}", n));
 
 /** What the QR card describes. Single source for verse / chapter / book screens. */
 export type QrData =
@@ -22,10 +25,10 @@ function IskconMark({ size = 40 }: { size?: number }) {
   return (
     <span
       role="img"
-      aria-label="ИСККОН"
+      aria-label={LIB ? "Mahābhāva Dhāma" : tx("ИСККОН")}
       style={{
-        display: "block", height: size, width: size, margin: "0 auto", backgroundColor: INK,
-        WebkitMaskImage: "url(/iskcon-sign.svg)", maskImage: "url(/iskcon-sign.svg)",
+        display: "block", height: LIB ? size * 1.6 : size, width: LIB ? size * 1.6 : size, margin: "0 auto", backgroundColor: INK,
+        WebkitMaskImage: LIB ? "url(/mahabhava-dhama-logo-2009-white.svg)" : "url(/iskcon-sign.svg)", maskImage: LIB ? "url(/mahabhava-dhama-logo-2009-white.svg)" : "url(/iskcon-sign.svg)",
         WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat",
         WebkitMaskSize: "contain", maskSize: "contain",
         WebkitMaskPosition: "center", maskPosition: "center",
@@ -87,8 +90,8 @@ export function QrSheet({ url, data, onClose }: { url: string; data: QrData; onC
         {/* ── QR ── */}
         <div style={{ width: 216, height: 216, margin: "20px auto 0", display: "grid", placeItems: "center", borderRadius: 16, background: "#fff", border: `0.5px solid ${LINE}` }}>
           {src
-            ? <img src={src} alt="QR-код" width={192} height={192} style={{ display: "block" }} />
-            : <span style={{ fontSize: "var(--text-footnote)", color: INK3 }}>Генерация…</span>}
+            ? <img src={src} alt={tx("QR-код")} width={192} height={192} style={{ display: "block" }} />
+            : <span style={{ fontSize: "var(--text-footnote)", color: INK3 }}>{tx("Генерация…")}</span>}
         </div>
 
         <button
@@ -97,7 +100,7 @@ export function QrSheet({ url, data, onClose }: { url: string; data: QrData; onC
         >
           <span style={{ flex: 1, minWidth: 0, fontSize: "var(--text-footnote)", lineHeight: 1.35, color: INK2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{url.replace(/^https?:\/\//, "")}</span>
           <span style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", justifyContent: "flex-end", gap: 5, minWidth: 112, fontSize: "var(--text-footnote)", fontWeight: 600, color: copied ? "#1aa179" : GOLDT }}>
-            {copied ? <CheckGlyph /> : <CopyGlyph />}{copied ? "Скопировано" : "Копировать"}
+            {copied ? <CheckGlyph /> : <CopyGlyph />}{copied ? tx("Скопировано") : tx("Копировать")}
           </span>
         </button>
 
@@ -105,7 +108,7 @@ export function QrSheet({ url, data, onClose }: { url: string; data: QrData; onC
           onClick={onClose}
           style={{ marginTop: 12, width: "100%", height: 46, borderRadius: 14, border: "none", background: INK, color: "#fff", fontSize: "var(--text-callout)", fontWeight: 600, letterSpacing: "-0.01em", cursor: "pointer", fontFamily: "var(--font-text)" }}
         >
-          Готово
+          {tx("Готово")}
         </button>
       </div>
     </div>
@@ -166,7 +169,7 @@ function Identity({ data }: { data: QrData }) {
       <>
         <div style={{ marginTop: 16, fontSize: "var(--text-footnote)", fontWeight: 600, color: INK2 }}>{data.bookTitle}</div>
         <div className="t-kicker2" style={{ marginTop: 12, color: GOLDT }}>
-          Глава {data.chapterNumber}
+          {chNo(data.chapterNumber)}
         </div>
         <h1 style={{ margin: "6px 0 0", fontSize: "var(--text-title2)", lineHeight: 1.15, fontWeight: 800, letterSpacing: "-0.02em", color: INK, fontFamily: "var(--font-display, var(--font-text))" }}>
           {data.chapterTitle}
@@ -181,7 +184,7 @@ function Identity({ data }: { data: QrData }) {
     <>
       <div style={{ marginTop: 16, fontSize: "var(--text-footnote)", fontWeight: 600, color: INK2 }}>{data.bookTitle}</div>
       <div style={{ marginTop: 4, fontSize: "var(--text-footnote)", color: INK3 }}>
-        Глава {data.chapterNumber}{data.chapterTitle ? ` · ${data.chapterTitle}` : ""}
+        {[chNo(data.chapterNumber), data.chapterTitle].filter(Boolean).join(" · ")}
       </div>
       <div className="t-kicker" style={{ marginTop: 12, color: GOLDT }}>
         {data.verseLabel}

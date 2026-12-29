@@ -23,6 +23,7 @@
  * Все цвета — токены (ЗКН-Д001), ни одного голого hex.
  * ═══════════════════════════════════════════════════════════════════════════
  */
+import { tx } from "../i18n";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { CheckIcon, ChevronRightIcon, ChevronLeftIcon, EllipsisIcon } from "./icons";
@@ -140,7 +141,7 @@ export function ScreenHeader({ title, subtitle, onBack, backLabel, actions }: {
                 letterSpacing: "-0.01em", WebkitTapHighlightColor: "transparent",
               }}>
               <ChevronLeftIcon size={19} />
-              {backLabel ?? "Назад"}
+              {backLabel ?? tx("Назад")}
             </button>
           )}
           <span style={{ flex: 1 }} />
@@ -429,7 +430,7 @@ export function MediaRow({
         </button>
         {accessory}
         {onMore && (
-          <button type="button" aria-label={moreLabel ?? "Ещё"}
+          <button type="button" aria-label={moreLabel ?? tx("Ещё")}
             onClick={(e) => onMore(e.currentTarget)}
             style={{ flexShrink: 0, width: TAP, height: TAP, border: "none", background: "none",
               display: "grid", placeItems: "center", cursor: "pointer", color: INK3,
@@ -447,7 +448,7 @@ export function MediaRow({
  *  Движение берётся из общего `iol-eq` (ЗКН-Н056): второй анимации не заводим. */
 export function EqBars({ color = ACCENT }: { color?: string }) {
   return (
-    <span aria-label="Играет" style={{ display: "inline-flex", alignItems: "flex-end", gap: 2, height: 14 }}>
+    <span aria-label={tx("Играет")} style={{ display: "inline-flex", alignItems: "flex-end", gap: 2, height: 14 }}>
       {[0, 1, 2].map((i) => (
         <span key={i} className="iol-eq-bar" style={{
           width: 2.5, borderRadius: 2, background: color, height: 14,
@@ -478,7 +479,7 @@ export function PlayShuffle({ onPlay, onShuffle }: { onPlay: () => void; onShuff
     <div style={{ display: "flex", gap: 12 }}>
       <button type="button" onClick={onPlay} className="tap-press" style={base}>
         <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
-        Слушать
+        {tx("Слушать")}
       </button>
       <button type="button" onClick={onShuffle} className="tap-press" style={base}>
         <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor"
@@ -486,7 +487,7 @@ export function PlayShuffle({ onPlay, onShuffle }: { onPlay: () => void; onShuff
           <path d="M3.6 6.6h3.2c1.4 0 2.3.7 3.1 1.8l4.3 6c.8 1.1 1.7 1.8 3.1 1.8h3.1M3.6 17.4h3.2c1.4 0 2.3-.7 3.1-1.8M14.2 8.4c.8-1.1 1.7-1.8 3.1-1.8h3.1" />
           <path d="m17.8 3.8 2.8 2.8-2.8 2.8M17.8 13.8l2.8 2.8-2.8 2.8" />
         </svg>
-        Перемешать
+        {tx("Перемешать")}
       </button>
     </div>
   );
@@ -540,7 +541,7 @@ export function fmtDur(sec: number): string {
   const total = Math.round(sec / 60);
   const h = Math.floor(total / 60);
   const m = total % 60;
-  if (h > 0) return m > 0 ? `${h} ч ${m} мин` : `${h} ч`;
-  return `${Math.max(1, m)} мин`;
+  if (h > 0) return m > 0 ? tx("{0} ч {1} мин", h, m) : tx("{0} ч", h);
+  return tx("{0} мин", Math.max(1, m));
 }
 

@@ -20,13 +20,14 @@
  * Поведение проверяется живым self-тестом (`tools/book-ref-selftest.mjs`,
  * гейт `nav-audit.py::check_b004`), чтобы регресс «Текст 17 без книги» не вернулся.
  */
+import { tx, LIB, offBase } from "./i18n";
 import { BOOKS, bookFullTitle, bookSlug, type BookData } from "./books";
 
 /** Именованные лилы Чайтанья-чаритамриты (единственная лила-книга канона). */
 const LILA_LABEL: Record<string, string> = {
-  adi: "Ади-лила",
-  madhya: "Мадхья-лила",
-  antya: "Антья-лила",
+  adi: tx("Ади-лила"),
+  madhya: tx("Мадхья-лила"),
+  antya: tx("Антья-лила"),
 };
 
 /** Ядро имени писания для подписи. Для целостных названий (ШБ, ЧЧ — uniformTitle)
@@ -57,14 +58,15 @@ const NUMERIC = /^\d/;
 const RANGE = /[-\u2010-\u2015\u2212]/; // дефис и все виды тире
 
 /** Подпись стиха с корректным числом: «Текст 17» | «Тексты 13-14». */
-function verseWord(seg: string): string {
-  return `${RANGE.test(seg) ? "Тексты" : "Текст"} ${seg}`;
+function verseWord(seg: string, work = ""): string {
+  if (work === "iso") return NUMERIC.test(seg) ? tx("Мантра {0}", seg) : tx("Обращение");
+  return `${RANGE.test(seg) ? tx("Тексты") : tx("Текст")} ${seg}`;
 }
 
 /** Разбор одной строки в чистые числовые/лила-сегменты иерархии.
  *  Принимает slug-хвост (`1/17/17`) ИЛИ division (`sb.1.17`) ИЛИ хвост ключа. */
 function segsOf(raw: string, work: string): string[] {
-  let s = raw.replace(/^https?:\/\/[^/]+/, "").split("?")[0];
+  const s = offBase(raw).split("?")[0];
   const parts = s.split(/[/.]/).filter(Boolean);
   // Отбрасываем ведущий шифр/слаг книги, если он попал в строку.
   const slug = bookSlug(work);
@@ -93,7 +95,7 @@ export function scriptureRef(kind: "verse" | "chapter", work: string, path: stri
     const div = segs[0];
     chapter = segs[1];
     verse = segs[2];
-    if (NUMERIC.test(div)) lead.push(`${work === "sb" ? "Песнь" : "Часть"} ${div}`);
+    if (NUMERIC.test(div)) lead.push(`${work === "sb" ? tx("Песнь") : tx("Часть")} ${div}`);
     else lead.push(LILA_LABEL[div] ?? div);
   } else {
     // Плоская книга (БГ): [глава, (стих)].
@@ -103,11 +105,14 @@ export function scriptureRef(kind: "verse" | "chapter", work: string, path: stri
 
   const anchor =
     kind === "verse"
-      ? verseWord(verse || chapter || "")
-      : `Глава ${chapter || segs[0] || ""}`;
+      ? verseWord(verse || chapter || "", LIB ? work : "")
+      : tx("Глава {0}", chapter || segs[0] || "");
 
+  /* Библиотека: у предисловия и вступления номера нет, его имя уже стоит в названии закладки. */
+  const plain = LIB && !/^\d+$/.test(chapter ?? "");
+  if (plain && kind === "chapter") return null;
   // Для стиха глава уходит в путь; для главы — глава и есть якорь.
-  if (kind === "verse" && chapter) lead.push(`Глава ${chapter}`);
+  if (kind === "verse" && chapter && !plain) lead.push(tx("Глава {0}", chapter));
 
   return { scripture: scriptureName(b), abbr: scriptureAbbr(b), lead, anchor };
 }

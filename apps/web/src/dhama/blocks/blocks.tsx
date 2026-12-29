@@ -15,7 +15,7 @@ import { clock, ratioOf } from "../lite";
 import { english, homePath, t } from "../lang";
 import { calm } from "../stage";
 import { SCRIPTURE_VOICE } from "../../ui/voice";
-import type { Changer, Turn } from "../turn";
+import { zoom, type Turn } from "../turn";
 import type { Life } from "../life";
 import "./blocks.css";
 
@@ -69,15 +69,14 @@ export function HomeTiles({ images, caps }: { images: string[]; caps: (string | 
   );
 }
 
-/* ── Ряд моделей: три карточки одного роста, как «Explore the lineup» ── */
-const near = (x: Changer): CSSProperties | undefined => (x.near ? { transform: `scale(${x.near[0]})`, transformOrigin: `${x.near[1]} ${x.near[2]}` } : undefined);
+/* ── Ряд моделей: карточки одного роста, как «Explore the lineup»; на Маке все портреты видны сразу ── */
 export function Trio({ s }: { s: Turn }) {
   const { row, end, go } = useRow<HTMLOListElement>();
   return (
     <section className="ab ab-white ab-trio" data-light="" aria-label={typo(s.turn)}>
       <div className="ab-in">{s.over && <p className="ab-over">{s.over}</p>}<h2 className="ab-title">{typo(s.turn)}</h2></div>
-      <ol className="ab-row" ref={row}>{s.steps.map((x) => (
-        <li key={x.name}><div className="pic"><img src={x.img} alt={x.name} width={x.ar[0]} height={x.ar[1]} {...lazy} style={near(x)} /></div>
+      <ol className="ab-row" ref={row} style={vars({ "--n": s.steps.length })}>{s.steps.map((x) => (
+        <li key={x.name}><div className={x.dim ? "pic dim" : "pic"}><img src={x.img} alt={x.name} width={x.ar[0]} height={x.ar[1]} {...lazy} style={zoom(x)} /></div>
           <span className="ab-new">{x.verb}</span>{x.pre && <small>{typo(x.pre)}</small>}<h3>{typo(x.name)}</h3>{x.post && <small>{typo(x.post)}</small>}{x.note && <p>{typo(x.note)}</p>}{(x.from || x.credit) && <cite>{typo(x.from ?? x.credit ?? "")}</cite>}</li>))}</ol>
       <div className="ab-in"><Ways end={end} go={go} /></div>
     </section>

@@ -13,6 +13,7 @@
  * объектом приложения: стихом, киртаном, личностью, карточкой — так «Избранное»
  * и «Заметки» становятся одним: на стихе, что в избранном, видно и заметку.
  */
+import { tx, OWN, BRAND } from "./i18n";
 import { useCallback, useSyncExternalStore } from "react";
 import { api } from "./api";
 import { isAuthed } from "./account/track";
@@ -53,7 +54,7 @@ export interface Note {
 
 /* ─────────────────────────── localStorage ─────────────────────────── */
 
-const PREFIX = "note:";
+const PREFIX = OWN + "note:";
 const listeners = new Set<() => void>();
 let cache: Note[] | null = null;
 const EMPTY: Note[] = [];
@@ -113,7 +114,7 @@ function writeLocal(n: Note): void {
 
 /* ── tombstones удалений: помним, что заметка удалена, чтобы синхронизация её
    не воскрешала (например, если серверный DELETE не дошёл из-за оффлайна). ── */
-const TOMB_KEY = "notes:tombstones";
+const TOMB_KEY = OWN + "notes:tombstones";
 function readTombs(): Record<string, number> {
   try {
     const v = JSON.parse(localStorage.getItem(TOMB_KEY) || "{}");
@@ -210,7 +211,7 @@ export function sanitizeHtml(html: string): string {
 export function noteTitle(n: Note): string {
   if (n.title.trim()) return n.title.trim();
   const first = n.plain.split("\n").map((s) => s.trim()).find(Boolean);
-  return first || "Новая заметка";
+  return first || tx("Новая заметка");
 }
 
 /** Подзаголовок-превью для строки (вторая+ строки, схлопнутые). */
@@ -476,7 +477,7 @@ export function takePendingNotes(): PendingNotes | null {
 export function shareNote(n: Note): void {
   if (typeof navigator === "undefined") return;
   const title = noteTitle(n);
-  const sign = n.srcTitle ? `\n\n— из «${n.srcTitle}» · ISKCON ONE LOVE` : "\n\n— ISKCON ONE LOVE";
+  const sign = n.srcTitle ? tx("\n\n— из «{0}» · {1}", n.srcTitle) : "\n\n— " + BRAND;
   const text = `${title}${n.plain && n.plain !== title ? "\n\n" + n.plain : ""}${sign}`;
   if (navigator.share) navigator.share({ text }).catch(() => {});
   else { try { void navigator.clipboard?.writeText(text); } catch { /* noop */ } }

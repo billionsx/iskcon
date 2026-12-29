@@ -1,0 +1,659 @@
+{
+ "groups": [
+  {
+   "id": "scripture",
+   "name": {
+    "en": "Translations with commentary",
+    "ru": "Священные писания с комментариями"
+   }
+  },
+  {
+   "id": "study",
+   "name": {
+    "en": "Summary studies",
+    "ru": "Обзорные труды"
+   }
+  },
+  {
+   "id": "life",
+   "name": {
+    "en": "Published in his lifetime",
+    "ru": "Вышли при его жизни"
+   }
+  },
+  {
+   "id": "later",
+   "name": {
+    "en": "Published after his departure",
+    "ru": "Изданы после его ухода"
+   }
+  }
+ ],
+ "books": [
+  {
+   "id": "bg",
+   "slug": "bhagavad-gita",
+   "group": "scripture",
+   "title": {
+    "en": "Bhagavad-gītā As It Is",
+    "ru": "Бхагавад-гита как она есть"
+   },
+   "year": {
+    "en": "1968, complete edition 1972",
+    "ru": "1968, полное издание 1972"
+   },
+   "about": {
+    "en": "The words of Kṛṣṇa to Arjuna on the battlefield of Kurukṣetra, with a commentary on every verse.",
+    "ru": "Слова Кришны, сказанные Арджуне на поле битвы Курукшетра, с комментарием к стихам."
+   },
+   "edition": {
+    "en": "The text is that of the second, revised edition.",
+    "ru": "Текст второго, пересмотренного издания."
+   }
+  },
+  {
+   "id": "sb",
+   "slug": "srimad-bhagavatam",
+   "group": "scripture",
+   "title": {
+    "en": "Śrīmad-Bhāgavatam",
+    "ru": "Шримад-Бхагаватам"
+   },
+   "year": {
+    "en": "1972–1977, first volumes in Delhi 1962–1965",
+    "ru": "1972–1977, первые тома в Дели 1962–1965"
+   },
+   "about": {
+    "en": "The Bhāgavata Purāṇa in twelve cantos.",
+    "ru": "Бхагавата-пурана в двенадцати песнях."
+   },
+   "note": {
+    "en": "From Canto 10, Chapter 14, to the end of Canto 12 the translation and commentary are by the disciples of Śrīla Prabhupāda.",
+    "ru": "С четырнадцатой главы Десятой песни и до конца Двенадцатой песни перевод и комментарий принадлежат ученикам Шрилы Прабхупады."
+   }
+  },
+  {
+   "id": "cc",
+   "slug": "caitanya-caritamrta",
+   "group": "scripture",
+   "title": {
+    "en": "Śrī Caitanya-caritāmṛta",
+    "ru": "Шри Чайтанья-чаритамрита"
+   },
+   "year": {
+    "en": "1974",
+    "ru": "1974"
+   },
+   "about": {
+    "en": "The life and teachings of Śrī Caitanya Mahāprabhu, written by Śrīla Kṛṣṇadāsa Kavirāja Gosvāmī.",
+    "ru": "Жизнь и учение Шри Чайтаньи Махапрабху, книга Шрилы Кришнадаса Кавираджа Госвами."
+   }
+  },
+  {
+   "id": "noi",
+   "slug": "nectar-of-instruction",
+   "group": "scripture",
+   "title": {
+    "en": "The Nectar of Instruction",
+    "ru": "Нектар наставлений"
+   },
+   "year": {
+    "en": "1975",
+    "ru": "1975"
+   },
+   "about": {
+    "en": "Śrī Upadeśāmṛta, the eleven verses of Śrīla Rūpa Gosvāmī.",
+    "ru": "«Шри Упадешамрита», одиннадцать стихов Шрилы Рупы Госвами."
+   }
+  },
+  {
+   "id": "iso",
+   "slug": "sri-isopanisad",
+   "group": "scripture",
+   "title": {
+    "en": "Śrī Īśopaniṣad",
+    "ru": "Шри Ишопанишад"
+   },
+   "year": {
+    "en": "1969",
+    "ru": "1969"
+   },
+   "about": {
+    "en": "An Upaniṣad of eighteen mantras with an invocation.",
+    "ru": "Упанишада из восемнадцати мантр и воззвания."
+   }
+  },
+  {
+   "id": "kb",
+   "slug": "krsna-book",
+   "group": "study",
+   "title": {
+    "en": "Kṛṣṇa, the Supreme Personality of Godhead",
+    "ru": "Кришна, Верховная Личность Бога"
+   },
+   "year": {
+    "en": "1970",
+    "ru": "1970"
+   },
+   "about": {
+    "en": "A summary study of the Tenth Canto of Śrīmad-Bhāgavatam.",
+    "ru": "Обзор Десятой песни «Шримад-Бхагаватам»."
+   }
+  },
+  {
+   "id": "nod",
+   "slug": "nectar-of-devotion",
+   "group": "study",
+   "title": {
+    "en": "The Nectar of Devotion",
+    "ru": "Нектар преданности"
+   },
+   "year": {
+    "en": "1970",
+    "ru": "1970"
+   },
+   "about": {
+    "en": "A summary study of the Bhakti-rasāmṛta-sindhu of Śrīla Rūpa Gosvāmī.",
+    "ru": "Обзор «Бхакти-расамрита-синдху» Шрилы Рупы Госвами."
+   }
+  },
+  {
+   "id": "tlc",
+   "slug": "teachings-of-lord-caitanya",
+   "group": "study",
+   "title": {
+    "en": "Teachings of Lord Caitanya",
+    "ru": "Учение Шри Чайтаньи"
+   },
+   "year": {
+    "en": "1968",
+    "ru": "1968"
+   },
+   "about": {
+    "en": "The conversations of Śrī Caitanya Mahāprabhu with His devotees and scholars.",
+    "ru": "Беседы Шри Чайтаньи Махапрабху с Его преданными и учёными."
+   }
+  },
+  {
+   "id": "bbd",
+   "slug": "beyond-birth-and-death",
+   "group": "life",
+   "title": {
+    "en": "Beyond Birth and Death",
+    "ru": "По ту сторону рождения и смерти"
+   },
+   "year": {
+    "en": "1972",
+    "ru": "1972"
+   },
+   "about": {
+    "en": "From his lectures.",
+    "ru": "Составлена из его лекций."
+   }
+  },
+  {
+   "id": "poy",
+   "slug": "perfection-of-yoga",
+   "group": "life",
+   "title": {
+    "en": "The Perfection of Yoga",
+    "ru": "Совершенство йоги"
+   },
+   "year": {
+    "en": "1972",
+    "ru": "1972"
+   },
+   "about": {
+    "en": "From his lectures.",
+    "ru": "Составлена из его лекций."
+   }
+  },
+  {
+   "id": "owk",
+   "slug": "on-the-way-to-krsna",
+   "group": "life",
+   "title": {
+    "en": "On the Way to Kṛṣṇa",
+    "ru": "На пути к Кришне"
+   },
+   "year": {
+    "en": "1973",
+    "ru": "1973"
+   },
+   "about": {
+    "en": "From his lectures.",
+    "ru": "Составлена из его лекций."
+   }
+  },
+  {
+   "id": "rv",
+   "slug": "raja-vidya",
+   "group": "life",
+   "title": {
+    "en": "Rāja-vidyā: The King of Knowledge",
+    "ru": "Раджа-видья: царь знания"
+   },
+   "year": {
+    "en": "1973",
+    "ru": "1973"
+   },
+   "about": {
+    "en": "From his lectures on the ninth chapter of the Bhagavad-gītā.",
+    "ru": "Составлена из его лекций по девятой главе «Бхагавад-гиты»."
+   }
+  },
+  {
+   "id": "pqpa",
+   "slug": "perfect-questions-perfect-answers",
+   "group": "life",
+   "title": {
+    "en": "Perfect Questions, Perfect Answers",
+    "ru": "Совершенные вопросы, совершенные ответы"
+   },
+   "year": {
+    "en": "1977",
+    "ru": "1977"
+   },
+   "about": {
+    "en": "Conversations with Bob Cohen.",
+    "ru": "Беседы с Бобом Коэном."
+   }
+  },
+  {
+   "id": "tlk",
+   "slug": "teachings-of-lord-kapila",
+   "group": "life",
+   "title": {
+    "en": "Teachings of Lord Kapila, the Son of Devahūti",
+    "ru": "Учение Господа Капилы, сына Девахути"
+   },
+   "year": {
+    "en": "1977",
+    "ru": "1977"
+   },
+   "about": {
+    "en": "From his lectures on the Third Canto of Śrīmad-Bhāgavatam.",
+    "ru": "Составлена из его лекций по Третьей песни «Шримад-Бхагаватам»."
+   }
+  },
+  {
+   "id": "ssr",
+   "slug": "science-of-self-realization",
+   "group": "later",
+   "title": {
+    "en": "The Science of Self-Realization",
+    "ru": "Наука самоосознания"
+   },
+   "year": {
+    "en": "1977",
+    "ru": "1977"
+   },
+   "about": {
+    "en": "His articles, lectures, conversations and letters.",
+    "ru": "Его статьи, лекции, беседы и письма."
+   }
+  },
+  {
+   "id": "lob",
+   "slug": "light-of-the-bhagavata",
+   "group": "later",
+   "title": {
+    "en": "Light of the Bhāgavata",
+    "ru": "Свет Бхагаваты"
+   },
+   "year": {
+    "en": "written in 1961",
+    "ru": "написана в 1961"
+   },
+   "about": {
+    "en": "His texts on the description of autumn in the Tenth Canto of Śrīmad-Bhāgavatam.",
+    "ru": "Его тексты к описанию осени в Десятой песни «Шримад-Бхагаватам»."
+   }
+  },
+  {
+   "id": "tqk",
+   "slug": "teachings-of-queen-kunti",
+   "group": "later",
+   "title": {
+    "en": "Teachings of Queen Kuntī",
+    "ru": "Молитвы царицы Кунти"
+   },
+   "year": {
+    "en": "1978",
+    "ru": "1978"
+   },
+   "about": {
+    "en": "From his lectures on the prayers of Queen Kuntī in the First Canto of Śrīmad-Bhāgavatam.",
+    "ru": "Составлена из его лекций по молитвам царицы Кунти в Первой песни «Шримад-Бхагаватам»."
+   }
+  },
+  {
+   "id": "cabh",
+   "slug": "chant-and-be-happy",
+   "group": "later",
+   "title": {
+    "en": "Chant and Be Happy",
+    "ru": "Chant and Be Happy"
+   },
+   "year": {
+    "en": "1982",
+    "ru": "1982"
+   },
+   "about": {
+    "en": "On the chanting of the Hare Kṛṣṇa mantra.",
+    "ru": "О повторении мантры Харе Кришна."
+   }
+  },
+  {
+   "id": "pop",
+   "slug": "path-of-perfection",
+   "group": "later",
+   "title": {
+    "en": "The Path of Perfection",
+    "ru": "Путь к совершенству"
+   },
+   "year": {
+    "en": "1989",
+    "ru": "1989"
+   },
+   "about": {
+    "en": "From his lectures on the sixth chapter of the Bhagavad-gītā.",
+    "ru": "Составлена из его лекций по шестой главе «Бхагавад-гиты»."
+   }
+  },
+  {
+   "id": "sc",
+   "slug": "a-second-chance",
+   "group": "later",
+   "title": {
+    "en": "A Second Chance",
+    "ru": "Ещё один шанс"
+   },
+   "year": {
+    "en": "1991",
+    "ru": "1991"
+   },
+   "about": {
+    "en": "The story of Ajāmila from the Sixth Canto of Śrīmad-Bhāgavatam.",
+    "ru": "История Аджамилы из Шестой песни «Шримад-Бхагаватам»."
+   }
+  },
+  {
+   "id": "josd",
+   "slug": "journey-of-self-discovery",
+   "group": "later",
+   "title": {
+    "en": "The Journey of Self-Discovery",
+    "ru": "Путешествие вглубь себя"
+   },
+   "year": {
+    "en": "1991",
+    "ru": "1991"
+   },
+   "about": {
+    "en": "His lectures and conversations.",
+    "ru": "Его лекции и беседы."
+   }
+  },
+  {
+   "id": "cat",
+   "slug": "civilization-and-transcendence",
+   "group": "later",
+   "title": {
+    "en": "Civilization and Transcendence",
+    "ru": "Civilization and Transcendence"
+   },
+   "year": {
+    "en": "1998",
+    "ru": "1998"
+   },
+   "about": {
+    "en": "His answers to questions sent by a magazine.",
+    "ru": "Его ответы на вопросы журнала."
+   }
+  },
+  {
+   "id": "bhakti",
+   "slug": "bhakti-the-art-of-eternal-love",
+   "group": "later",
+   "title": {
+    "en": "Bhakti: The Art of Eternal Love",
+    "ru": "Bhakti: The Art of Eternal Love"
+   },
+   "about": {
+    "en": "Drawn from The Nectar of Devotion.",
+    "ru": "Составлена по «Нектару преданности»."
+   }
+  }
+ ],
+ "waiting": [
+  {
+   "title": {
+    "en": "Easy Journey to Other Planets",
+    "ru": "Лёгкое путешествие на другие планеты"
+   },
+   "year": "1970",
+   "life": true
+  },
+  {
+   "title": {
+    "en": "Kṛṣṇa Consciousness: The Topmost Yoga System",
+    "ru": "Сознание Кришны: высшая система йоги"
+   },
+   "year": "1970",
+   "life": true
+  },
+  {
+   "title": {
+    "en": "Kṛṣṇa, the Reservoir of Pleasure",
+    "ru": "Kṛṣṇa, the Reservoir of Pleasure"
+   },
+   "year": "1972",
+   "life": true
+  },
+  {
+   "title": {
+    "en": "Elevation to Kṛṣṇa Consciousness",
+    "ru": "Elevation to Kṛṣṇa Consciousness"
+   },
+   "year": "1973",
+   "life": true
+  },
+  {
+   "title": {
+    "en": "Kṛṣṇa Consciousness: The Matchless Gift",
+    "ru": "Бесценный дар"
+   },
+   "year": "1974",
+   "life": true
+  },
+  {
+   "title": {
+    "en": "Transcendental Teachings of Prahlāda Mahārāja",
+    "ru": "Transcendental Teachings of Prahlāda Mahārāja"
+   },
+   "life": true
+  },
+  {
+   "title": {
+    "en": "The Kṛṣṇa Consciousness Handbook",
+    "ru": "The Kṛṣṇa Consciousness Handbook"
+   },
+   "life": true
+  },
+  {
+   "title": {
+    "en": "Gītār Gān",
+    "ru": "Gītār Gān"
+   },
+   "life": true
+  },
+  {
+   "title": {
+    "en": "Vairāgya-vidyā",
+    "ru": "Vairāgya-vidyā"
+   },
+   "life": true
+  },
+  {
+   "title": {
+    "en": "Buddhi-yoga",
+    "ru": "Buddhi-yoga"
+   },
+   "life": true
+  },
+  {
+   "title": {
+    "en": "Bhakti-ratna-boli",
+    "ru": "Bhakti-ratna-boli"
+   },
+   "life": true
+  },
+  {
+   "title": {
+    "en": "Message of Godhead",
+    "ru": "Послание Бога"
+   },
+   "year": "1996",
+   "life": false
+  },
+  {
+   "title": {
+    "en": "Renunciation Through Wisdom",
+    "ru": "Renunciation Through Wisdom"
+   },
+   "year": "1992",
+   "life": false
+  },
+  {
+   "title": {
+    "en": "Nārada-bhakti-sūtra",
+    "ru": "Нарада-бхакти-сутра. Тайны любви к Богу"
+   },
+   "year": "1991",
+   "life": false
+  },
+  {
+   "title": {
+    "en": "Mukunda-mālā-stotra",
+    "ru": "Мукунда-мала-стотра"
+   },
+   "year": "1989",
+   "life": false
+  },
+  {
+   "title": {
+    "en": "Life Comes from Life",
+    "ru": "Жизнь происходит из жизни"
+   },
+   "year": "1979",
+   "life": false
+  },
+  {
+   "title": {
+    "en": "Search for Liberation",
+    "ru": "Search for Liberation"
+   },
+   "year": "1981",
+   "life": false
+  },
+  {
+   "title": {
+    "en": "Coming Back",
+    "ru": "Реинкарнация. Учение о переселении души"
+   },
+   "year": "1983",
+   "life": false
+  },
+  {
+   "title": {
+    "en": "Dialectic Spiritualism",
+    "ru": "Диалектический спиритуализм"
+   },
+   "life": false
+  },
+  {
+   "title": {
+    "en": "The Laws of Nature: An Infallible Justice",
+    "ru": "The Laws of Nature: An Infallible Justice"
+   },
+   "year": "1991",
+   "life": false
+  },
+  {
+   "title": {
+    "en": "The Quest for Enlightenment",
+    "ru": "В поисках просветления"
+   },
+   "year": "1993",
+   "life": false
+  },
+  {
+   "title": {
+    "en": "The Path of Yoga",
+    "ru": "The Path of Yoga"
+   },
+   "year": "1995",
+   "life": false
+  },
+  {
+   "title": {
+    "en": "Dharma: The Way of Transcendence",
+    "ru": "Dharma: The Way of Transcendence"
+   },
+   "year": "1998",
+   "life": false
+  },
+  {
+   "title": {
+    "en": "Beyond Illusion and Doubt",
+    "ru": "Beyond Illusion and Doubt"
+   },
+   "life": false
+  },
+  {
+   "title": {
+    "en": "The Hare Krishna Challenge",
+    "ru": "The Hare Krishna Challenge"
+   },
+   "life": false
+  },
+  {
+   "title": {
+    "en": "Introduction to Bhagavad-gītā",
+    "ru": "Introduction to Bhagavad-gītā"
+   },
+   "year": "2005",
+   "life": false
+  },
+  {
+   "title": {
+    "en": "Consciousness: The Missing Link",
+    "ru": "Сознание: недостающее звено"
+   },
+   "life": false
+  },
+  {
+   "title": {
+    "en": "The Spiritual Master and the Disciple",
+    "ru": "Духовный учитель и ученик"
+   },
+   "life": false
+  },
+  {
+   "title": {
+    "en": "Śrī Nāmāmṛta",
+    "ru": "Шри Намамрита: нектар святого имени"
+   },
+   "life": false
+  },
+  {
+   "title": {
+    "en": "Śrīla Prabhupāda Śikṣāmṛta",
+    "ru": "Прабхупада-шикшамрита"
+   },
+   "year": "1992",
+   "life": false
+  }
+ ]
+}

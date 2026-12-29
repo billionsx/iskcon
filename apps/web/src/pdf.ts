@@ -1,4 +1,5 @@
 
+import { tx, BRAND } from "./i18n";
 import { SITE_HOST } from "./routes";/**
  * PDF export for the current level (book / chapter / verse / bhajan).
  *
@@ -65,7 +66,7 @@ export function exportToPdf(
   const footTd = document.createElement("td");
   const foot = document.createElement("div");
   foot.className = "pdf-foot";
-  foot.textContent = "ISKCON ONE LOVE · " + ((typeof location !== "undefined" && location.hostname) || SITE_HOST);
+  foot.textContent = BRAND + " · " + ((typeof location !== "undefined" && location.hostname) || SITE_HOST);
   footTd.appendChild(foot);
   footTr.appendChild(footTd);
   tfoot.appendChild(footTr);
@@ -126,6 +127,9 @@ export function exportToPdf(
   requestAnimationFrame(() => requestAnimationFrame(() => window.print()));
 }
 
+/** В библиотеке печатается своя страница: точка входа (src/library/shell.ts) дописывает к адресу язык и сборку книги. */
+const libPdf = (path: string): string => (globalThis as { __LIBPDF?: (p: string) => string }).__LIBPDF?.(path) ?? path;
+
 /**
  * Скачивает PDF, отрендеренный на сервере (Cloudflare Browser Rendering),
  * и сохраняет файлом одним действием. При ошибке вызывает запасной
@@ -142,7 +146,7 @@ export async function downloadServerPdf(
   const onProgress = opts?.onProgress;
   const fallback = opts?.fallback;
   const signal = opts?.signal;
-  onStatus?.("Готовлю PDF…");
+  onStatus?.(tx("Готовлю PDF…"));
   // Оценочный прогресс: сервер отдаёт готовый PDF целиком (книга ≈ 1100 страниц
   // рендерится ~1–2 мин), поэтому показываем плавно растущий процент для уверенности,
   // а по завершении — 100%.
@@ -157,7 +161,7 @@ export async function downloadServerPdf(
     }, 400);
   }
   try {
-    const res = await fetch(path, { headers: { accept: "application/pdf" }, signal });
+    const res = await fetch(libPdf(path), { headers: { accept: "application/pdf" }, signal });
     if (!res.ok) throw new Error("status " + res.status);
     const blob = await res.blob();
     if (!blob.size) throw new Error("empty");
@@ -172,17 +176,17 @@ export async function downloadServerPdf(
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 8000);
-    onStatus?.("Готово");
+    onStatus?.(tx("Готово"));
     if (onProgress) setTimeout(() => onProgress(0), 800);
     return true;
   } catch (e) {
     if (timer) clearInterval(timer);
-    const reason = signal?.aborted ? "таймаут" : (e instanceof Error ? e.message : "ошибка");
+    const reason = signal?.aborted ? tx("таймаут") : (e instanceof Error ? e.message : tx("ошибка"));
     opts?.onError?.(reason);
     if (signal?.aborted) { onProgress?.(0); return false; }
     onProgress?.(0);
-    if (fallback) { onStatus?.("Готовлю PDF в браузере…"); fallback(); }
-    else onStatus?.("Не удалось сформировать PDF");
+    if (fallback) { onStatus?.(tx("Готовлю PDF в браузере…")); fallback(); }
+    else onStatus?.(tx("Не удалось сформировать PDF"));
     return false;
   }
 }
@@ -197,7 +201,7 @@ export async function fetchServerPdfBytes(
   opts?: { signal?: AbortSignal; onError?: (info: string) => void },
 ): Promise<Uint8Array | null> {
   try {
-    const res = await fetch(path, { headers: { accept: "application/pdf" }, signal: opts?.signal });
+    const res = await fetch(libPdf(path), { headers: { accept: "application/pdf" }, signal: opts?.signal });
     if (!res.ok) {
       let body = "";
       try { body = (await res.text()).slice(0, 160); } catch { /* ignore */ }
@@ -207,7 +211,7 @@ export async function fetchServerPdfBytes(
     if (!buf.length) throw new Error("empty");
     return buf;
   } catch (e) {
-    const reason = opts?.signal?.aborted ? "таймаут" : (e instanceof Error ? e.message : "ошибка");
+    const reason = opts?.signal?.aborted ? tx("таймаут") : (e instanceof Error ? e.message : tx("ошибка"));
     opts?.onError?.(reason);
     return null;
   }

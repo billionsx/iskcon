@@ -36,6 +36,7 @@ import { createMimeMessage } from "mimetext/browser";
 import { personaAt } from "./src/dhama/persons/address";
 import { HEADS } from "./src/dhama/persons/heads";
 import { bookAt, BOOK_FILE, bookName } from "./src/dhama/book/address";
+import { libraryAt, libraryKey, libraryPdf } from "./src/library/server";
 
 interface Env {
   ASSETS: { fetch: (req: Request) => Promise<Response> };
@@ -330,6 +331,7 @@ async function renderCoverPdf(
 // с настоящими полями на каждой странице и колонтитулом с нумерацией. Для
 // уровня книги/лилы спереди прикрепляется обложка BBT (см. renderCoverPdf).
 async function handlePdf(env: Env, url: URL): Promise<Response> {
+  if (url.searchParams.has("lib")) return libraryPdf(url, () => puppeteer.launch(env.BROWSER), pdfDoc);   // «Книги Шрилы Прабхупады» на сайте Махабхава Дхамы
   const kind = url.searchParams.get("kind");
   const work = url.searchParams.get("work") || "bg";
   const lila = url.searchParams.get("lila") || "";
@@ -2722,6 +2724,10 @@ export default {
     if (url.pathname === "/api/ig/run") return igRun(env, url);
     if (url.pathname === "/api/ig/profile") return igProfileDump(env, request, url);
 
+    // ── Библиотека Шрилы Прабхупады: тексты и обложки; собранные страницы источника наружу не отдаются ──
+    const libKey = libraryKey(url.pathname);
+    if (libKey !== undefined) return libKey ? serveMediaCached(request, env, ctx, libKey) : new Response("not found", { status: 404, headers: { "Cache-Control": "no-store" } });
+
     // ── Своё хранилище: /media/<папка>/<файл> → R2 ──
     const mediaM = url.pathname.match(/^\/media\/([a-z0-9][a-z0-9._-]*(?:\/[a-z0-9][a-z0-9._-]*)*\.(?:mp4|webm|mov|m4v|mp3|m4a|ogg|oga|aac|wav|flac|jpe?g|png|webp|avif|gif))$/i);
     if (mediaM) {
@@ -3902,6 +3908,22 @@ export default {
       );
     }
 
+    /* КНИГИ ШРИЛЫ ПРАБХУПАДЫ (src/library, 29.12.2026): своя точка входа library.html. Служб приложения в ней нет. */
+    const lib = libraryAt(/^\/library(?:\.html)?\/?$/.test(url.pathname) ? "/prabhupada-books/-" : url.pathname);
+    if (lib?.move) return Response.redirect(url.origin + lib.move, 302);
+    if (lib?.page) {
+      const p = lib.page, got = await env.ASSETS.fetch(new Request(`${url.origin}/library`));
+      if (got.ok) {
+        const tags = ogTagsHtml({ title: p.title, description: p.description, image: url.origin + p.image, url: url.origin + p.url, locale: p.lang === "ru" ? "ru_RU" : "en_US", twins: [["en", url.origin + p.en], ["ru", url.origin + p.ru]] });
+        const page = new HTMLRewriter().on("html", { element(el: Element) { el.setAttribute("lang", p.lang); } }).on("title", new TitleRewriter(p.title)).on("head", new HeadInjector(tags)).transform(got);
+        const out = new Response(page.body, page);
+        out.headers.set("Content-Language", p.lang); out.headers.set("X-Robots-Tag", NOINDEX);
+        for (const k of ["Cache-Control", "CDN-Cache-Control", "Cloudflare-CDN-Cache-Control"]) out.headers.set(k, "no-store");
+        out.headers.set("Strict-Transport-Security", "max-age=31536000"); out.headers.set("X-Content-Type-Options", "nosniff"); out.headers.set("X-Frame-Options", "SAMEORIGIN"); out.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+        return out;
+      }
+    }
+
     /* КНИГА dāsa «GAURANGA!» (src/dhama/book, 29.12.2026): страница книги, чтение и два файла для скачивания. */
     const gb = bookAt(url.pathname);
     if (gb?.move) return Response.redirect(url.origin + gb.move + url.search, 301);
@@ -3946,6 +3968,14 @@ export default {
 
     const res = await env.ASSETS.fetch(request);
     const ct = res.headers.get("content-type") || "";
+    /* ФАЙЛ СБОРКИ, КОТОРОГО ЗДЕСЬ НЕТ (29.12.2026, пустой экран в 16:33). Во время выпуска около минуты отвечают обе версии сайта, а вкладка,
+     * открытая раньше, просит файлы прежней сборки. Раньше вместо файла уходила страница с кодом 200, и браузер молчал пустым экраном.
+     * Теперь файл берётся из хранилища, куда tools/web/keep_assets.py кладёт каждую сборку до выкладки; нет и там — честное 404. */
+    if (url.pathname.startsWith("/assets/") && ct.includes("text/html")) {
+      const name = url.pathname.slice(8), kept = /^[\w.-]+$/.test(name) ? await env.MEDIA?.get("web/assets/" + name).catch(() => null) : null;
+      if (!kept) return new Response("not found", { status: 404, headers: { "Cache-Control": "no-store", "X-Robots-Tag": NOINDEX } });
+      return new Response(request.method === "HEAD" ? null : kept.body, { headers: { "Content-Type": kept.httpMetadata?.contentType || "application/octet-stream", "Cache-Control": "public, max-age=31536000, immutable", "X-Robots-Tag": NOINDEX, "X-Kept": "1" } });
+    }
     if (ct.includes("text/html")) {
       const og = await ogForEntity(url, env, ogFor(url));
       const transformed = new HTMLRewriter()

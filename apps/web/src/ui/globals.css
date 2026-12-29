@@ -1349,3 +1349,22 @@ body.gtab-off .gtab-wrap { display: none; }
 @supports (corner-shape: squircle) {
   .sq-full { corner-shape: squircle; border-radius: 25px; }  /* 📐 4.2 · непрерывная пара к круглым 37.8: то же отношение, что 16 к 24 (37.8 x 16/24 = 25.2) */
 }
+
+/* ─────────── ЧТЕНИЕ: лист главы и стиха, текст с разметкой издания (29.12.2026) ───────────
+ * Лист стоит поверх страницы книги. Ширину и место на больших экранах библиотека меняет в library/library.css. */
+.rd-page { position: fixed; top: 0; bottom: 0; left: var(--safe-l); right: var(--safe-r); margin: 0 auto; width: 100%; max-width: var(--read-max); z-index: 70; display: flex; flex-direction: column; }
+.rd-verse { z-index: 80; }
+.rd-blocks { overflow-wrap: break-word; }
+.rd-blocks p { margin: 0 0 1em; }
+.rd-blocks > :last-child { margin-bottom: 0; }
+.rd-blocks .rd-v { margin: 1.4em 0; text-align: center; font-family: var(--font-scripture); text-wrap: balance; }
+.rd-blocks .rd-v + .rd-v { margin-top: -0.4em; }
+.rd-blocks .rd-d { font-family: var(--font-deva); }
+.rd-blocks .rd-c { text-align: center; text-wrap: balance; }
+.rd-blocks .rd-e { text-align: right; }
+.rd-blocks .rd-i { font-style: italic; }
+.rd-blocks .rd-h { margin: 1.8em 0 0.7em; font-family: var(--font-display); font-size: var(--text-title3); line-height: 1.25; font-weight: 700; text-wrap: balance; }
+.rd-blocks > .rd-h:first-child { margin-top: 0; }
+.rd-gap { height: 1.2em; }
+.rd-html i { font-style: italic; }
+.rd-html b { font-weight: 600; }

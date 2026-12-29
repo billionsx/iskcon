@@ -1,0 +1,97 @@
+/**
+ * Что библиотека кладёт экранам ISKCON ONE LOVE до их загрузки: подписи на языке страницы, книги Шрилы Прабхупады вместо
+ * всего реестра приложения и место, где лежат их тексты. Этот файл исполняется раньше экранов (main.tsx грузит их после него).
+ */
+import catalog from "./catalog.json";
+import readyJson from "./ready.json";
+import en from "./en.json";
+import ru from "./ru.json";
+import { LANG, baseOf, type Lang } from "../i18n";
+import { BOOKS, WORK_TO_SLUG, SLUG_TO_WORK, AUDIO_WORKS, type BookData } from "../books";
+
+export interface Facts { id: string; slug: string; group: string; title: Record<Lang, string>; year?: Record<Lang, string>; about: Record<Lang, string>; edition?: Record<Lang, string>; note?: Record<Lang, string> }
+export interface Ready { rev: string; words: number; verses: number; chapters: number; parts?: number; prose?: number; soon?: number }
+export const GROUPS = catalog.groups as { id: string; name: Record<Lang, string> }[];
+const FACTS = catalog.books as unknown as Facts[];
+const READY = readyJson as Record<Lang, Record<string, Ready>>;
+/** Шифр книги в приложении, где он другой. */
+const WORK: Record<string, string> = { nod: "brs" };
+const LIB_OF: Record<string, string> = { brs: "nod" };
+export const libId = (work: string): string => LIB_OF[work] ?? work;
+export const facts = (work: string): Facts | undefined => FACTS.find((f) => f.id === libId(work));
+export const ready = (work: string, lang: Lang = LANG): Ready | undefined => READY[lang][libId(work)];
+export const jacketOf = (id: string, lang: Lang = LANG): string => `/media/library/covers/${READY[lang][id] ? lang : "en"}/${id}.jpg`;
+
+/** Книги, открытые на этом языке, в порядке каталога. */
+export const shelf = (): { group: (typeof GROUPS)[number]; works: string[] }[] =>
+  GROUPS.map((group) => ({ group, works: FACTS.filter((f) => f.group === group.id && READY[LANG][f.id]).map((f) => WORK[f.id] ?? f.id) })).filter((g) => g.works.length);
+/** Книги, текста которых на сайте пока нет: и те, что ещё собираются, и те, для которых нужен файл издательства. */
+export const waiting = (): { title: string; year?: string }[] => [
+  ...FACTS.filter((f) => !READY.en[f.id] && !READY.ru[f.id]).map((f) => ({ title: f.title[LANG], year: f.year?.[LANG].split(",")[0] })),
+  ...(catalog.waiting as { title: Record<Lang, string>; year?: string }[]).map((w) => ({ title: w.title[LANG], year: w.year })),
+];
+/** Книги, которые пока есть только на другом языке. */
+export const elsewhere = (): Facts[] => { const to: Lang = LANG === "en" ? "ru" : "en"; return FACTS.filter((f) => !READY[LANG][f.id] && READY[to][f.id]); };
+
+/** Полное имя и титул — одни на полке, на странице книги, в «Авторе» и на титуле PDF; так же пишет весь сайт. */
+export const AUTHOR: Record<Lang, string> = {
+  en: "His Divine Grace Abhay Caraṇāravinda Bhaktivedanta Swami Śrīla Prabhupāda, Founder-Ācārya of the International Society for Krishna Consciousness",
+  ru: BOOKS.bg.author,
+};
+/** Большая книга открывается частями. */
+const SOON: Record<Lang, [string, string]> = { en: ["The remaining parts are coming soon", "The remaining cantos are coming soon"], ru: ["Остальные части готовятся", "Остальные песни готовятся"] };
+const num = (n: number) => (LANG === "en" ? n.toLocaleString("en-US") : n < 10000 ? String(n) : n.toLocaleString("ru-RU"));
+const word = (n: number, e: string, r: [string, string, string]) => `${num(n)} ${LANG === "en" ? (n === 1 ? e : e + "s") : n % 10 === 1 && n % 100 !== 11 ? r[0] : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? r[1] : r[2]}`;
+
+function install(): void {
+  const old = { ...BOOKS };
+  for (const k of Object.keys(BOOKS)) delete BOOKS[k];
+  for (const k of Object.keys(WORK_TO_SLUG)) delete WORK_TO_SLUG[k];
+  for (const k of Object.keys(SLUG_TO_WORK)) delete SLUG_TO_WORK[k];
+  for (const f of FACTS) {
+    const r = READY[LANG][f.id]; if (!r) continue;
+    const work = WORK[f.id] ?? f.id, was = old[work], own = LANG === "ru" ? was : undefined;
+    const b: BookData = {
+      id: work, work, lib: f.id, slug: f.slug, publisher: "bbt",
+      abbr: own?.abbr,
+      titleLine1: f.title[LANG],
+      iast: LANG === "ru" ? f.title.en : "", hideCardIast: true, tagline: "",
+      author: AUTHOR[LANG], description: f.about[LANG], covers: was?.covers ?? [], jacket: was?.covers?.length ? undefined : jacketOf(f.id),
+      chips: [
+        ...(r.parts && f.id !== "nod" ? [word(r.parts, f.id === "sb" ? "canto" : "part", f.id === "sb" ? ["песнь", "песни", "песней"] : ["часть", "части", "частей"])] : []),
+        ...(r.chapters > 3 ? [f.id === "lob" ? word(r.chapters, "text", ["текст", "текста", "текстов"]) : word(r.chapters, "chapter", ["глава", "главы", "глав"])] : []), ...(r.verses ? [word(r.verses, "verse", ["стих", "стиха", "стихов"])] : []), ...(f.year ? [f.year[LANG].split(",")[0]] : []),
+      ],
+      hierarchical: !!r.parts, prose: !!r.prose, soon: r.soon ? SOON[LANG][+(f.id === "sb")] : undefined,
+    };
+    BOOKS[work] = b; WORK_TO_SLUG[work] = f.slug; SLUG_TO_WORK[f.slug] = work;
+  }
+  /* Звук есть только по-русски: записи русской аудиобиблиотеки приложения. */
+  /* Новые записи не открываем, пока владелец не ответил о разрешении на них: звучат только те, что уже стояли на сайте 29.12.2026. */
+  for (const k of Object.keys(AUDIO_WORKS)) if (LANG === "en" || !["noi", "iso", "brs"].includes(k)) delete AUDIO_WORKS[k];
+}
+
+/** Папка книги в хранилище. */
+export const store = (work: string): string | null => { const r = ready(work); return r ? `/media/library/app/${libId(work)}/${LANG}/${r.rev}/` : null; };
+const file = (s: string) => encodeURIComponent(s);
+/** Запрос экрана приложения → файл книги. null — такого в хранилище нет, экран спросит приложение (звук). */
+export function libApi(path: string): string | null {
+  const m = /^\/books\/([^/?#]+)\/(toc|chapters|(?:division|chapters)\/([^/?#]+)\/read|verses\/([^/?#]+))(#full)?$/.exec(path);
+  const at = m && store(m[1]);
+  if (!m || !at) return null;
+  if (m[2] === "toc" || m[2] === "chapters") return at + "toc.json";
+  if (m[4]) return `${at}v/${file(decodeURIComponent(m[4]).replace(/[\u2010-\u2015\u2212]/g, "-"))}.json`;
+  const id = decodeURIComponent(m[3]).replace(new RegExp(`^${m[1]}\\.`), "");
+  return `${at}${m[5] ? "c" : "l"}/${file(id)}.json`;
+}
+/** Печать: адрес печатной страницы библиотеки, а не приложения, и сборка книги, чтобы файл не взялся из старого запаса. */
+const libPdf = (path: string): string => { const w = new URLSearchParams(path.split("?")[1]).get("work") ?? ""; return `${path}&lib=${LANG}&r=${ready(w)?.rev ?? ""}`; };
+
+/** Тот же адрес на другом языке, если книга на нём есть; иначе полка. */
+export function twin(path: string, slug: string | null): string {
+  const to: Lang = LANG === "en" ? "ru" : "en", b = FACTS.find((f) => f.slug === slug);
+  return b && !READY[to][b.id] ? baseOf(to) : path.replace(/^(?:\/ru)?\/prabhupada-books/, baseOf(to));
+}
+
+const g = globalThis as { __TX?: unknown; __LIBAPI?: unknown; __LIBPDF?: unknown };
+g.__TX = LANG === "en" ? en : ru; g.__LIBAPI = libApi; g.__LIBPDF = libPdf;
+install();

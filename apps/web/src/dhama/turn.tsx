@@ -1,18 +1,19 @@
-/** Беспрецедентная волна: сперва она сама, во весь экран, потом те, кто изменил правила игры: три равных портрета.
- *  Слово владельца 28.12.2026: никто не выше другого. Поэтому рамка, рост и свет у всех троих одни, а снимок только приближен к лицу,
- *  без перерисовки: scale и точка приближения записаны при каждом снимке (near). */
+/** Беспрецедентная волна: сперва она сама, во весь экран, потом те, кто изменил правила игры: пять равных портретов.
+ *  Слово владельца 28.12.2026: никто не выше другого. Поэтому рамка, рост и свет у всех одни, а снимок только приближен к лицу,
+ *  без перерисовки: scale и точка приближения записаны при каждом снимке (near), место кадра по высоте в at.
+ *  Слово владельца 29.12.2026: добавить Шрилу Джаганнатха даса Бабаджи Махараджа и Шрилу Гаура Кишору даса Бабаджи Махараджа, по порядку парампары. */
 import type { CSSProperties, ReactNode } from "react";
 import { Pin, step } from "./stage";
 import { own, typo } from "./canon";
 import { t } from "./lang";
 
 export interface TurnShot { src: string; ar: [number, number]; credit: string }
-export interface Changer { verb: string; pre?: string; name: string; post?: string; note?: string; from?: string; img: string; ar: [number, number]; near?: [number, string, string]; credit?: string }
+export interface Changer { verb: string; pre?: string; name: string; post?: string; note?: string; from?: string; img: string; ar: [number, number]; near?: [number, string, string]; at?: string; dim?: boolean; credit?: string }
 export interface Turn { t: "wave"; eyebrow: string; word: string; intro: string; over: string; turn: string; photo: TurnShot; steps: Changer[]; sign: string }
 
-const zoom = (x: Changer): CSSProperties | undefined => (x.near ? { transform: `scale(${x.near[0]})`, transformOrigin: `${x.near[1]} ${x.near[2]}` } : undefined);
+export const zoom = (x: Changer): CSSProperties | undefined => (x.near ? { transform: `scale(${x.near[0]})`, transformOrigin: `${x.near[1]} ${x.near[2]}` } : x.at ? { objectPosition: x.at } : undefined);
 
-/** rest — чем продолжается волна: на главной три портрета стоят рядом (blocks.tsx → Trio), на странице части сменяют друг друга на месте. */
+/** rest — чем продолжается волна: на главной портреты стоят рядом (blocks.tsx → Trio), на странице части сменяют друг друга на месте. */
 export function Wave({ s, rest }: { s: Turn; rest?: ReactNode }) {
   return (
     <>
@@ -25,7 +26,7 @@ export function Wave({ s, rest }: { s: Turn; rest?: ReactNode }) {
         <ol>
           {s.steps.map((x, k) => (
             <li key={k} {...step(k)}>
-              <div className="pic"><img src={x.img} alt={x.name} width={x.ar[0]} height={x.ar[1]} loading="lazy" decoding="async" style={zoom(x)} /></div>
+              <div className={x.dim ? "pic dim" : "pic"}><img src={x.img} alt={x.name} width={x.ar[0]} height={x.ar[1]} loading="lazy" decoding="async" style={zoom(x)} /></div>
               <div className="say">
                 <span className="mds-gold">{x.verb}</span>
                 <h3>{x.pre && <small>{typo(x.pre)}</small>}{typo(x.name)}{x.post && <small>{typo(x.post)}</small>}</h3>
