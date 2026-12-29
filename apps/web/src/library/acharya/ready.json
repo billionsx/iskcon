@@ -1,0 +1,21 @@
+{
+ "en": {
+  "bvlife": {
+   "chapters": 2,
+   "prose": 1,
+   "rev": "ea8e9e2e8e",
+   "verses": 0,
+   "words": 12282
+  }
+ },
+ "ru": {
+  "bvlife": {
+   "chapters": 2,
+   "in": "en",
+   "prose": 1,
+   "rev": "ea8e9e2e8e",
+   "verses": 0,
+   "words": 12282
+  }
+ }
+}

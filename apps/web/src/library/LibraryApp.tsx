@@ -28,7 +28,7 @@ import LibSearch from "./LibSearch";
 import LibShelf from "./LibShelf";
 import LibSide from "./LibSide";
 import { SiteBar, SiteFoot, placeOf } from "./SiteBar";
-import { facts, twin } from "./shell";
+import { SHELF_NAME, facts, twin } from "./shell";
 
 const TABS = [
   { id: "books", label: tx("Книги"), src: "/library-icons/books.svg", wide: false, href: BASE },
@@ -102,7 +102,7 @@ function Library() {
 
   /* Адрес внутри книги меняется и заменой записи: боковая колонка и смена языка смотрят на строку адреса. */
   useEffect(() => { const t = window.setInterval(() => { const p = window.location.pathname.replace(/\/+$/, ""); setPath((x) => (x === p ? x : p)); }, 400); return () => window.clearInterval(t); }, []);
-  useEffect(() => { document.title = view.book ? `${bookFullTitle(BOOKS[view.book])}. Mahābhāva Dhāma` : `${tx("Книги Шрилы Прабхупады")}. Mahābhāva Dhāma`; }, [view.book]);
+  useEffect(() => { document.title = view.book ? `${bookFullTitle(BOOKS[view.book])}. Mahābhāva Dhāma` : `${SHELF_NAME}. Mahābhāva Dhāma`; }, [view.book]);
   useEffect(() => { if (main.current) main.current.scrollTop = view.tab === "books" && !view.book ? kept.current : 0; }, [view.tab, view.book, view.note]);
 
   /** Место внутри главы без стихов: открыть и подвести к нужному абзацу. */
@@ -127,7 +127,7 @@ function Library() {
   const slug = view.book ? facts(view.book)?.slug ?? null : null, place = placeOf(view.tab, twin(path, slug), view.book ? bookFullTitle(BOOKS[view.book]) : undefined);
   const about = view.book && (LANG === "en" || !["bg", "sb", "cc", "brs"].includes(view.book) && !BOOK_ABOUT[view.book]) ? <About work={view.book} /> : undefined;
   const screen: ReactNode = view.book
-    ? <><BookDetailPage key={view.book} book={BOOKS[view.book]} onBack={() => go(BASE)} onDonate={() => {}} onOpenCart={() => {}} initialTarget={view.target} about={about} author={<Author />} /><SiteFoot place={place} next /></>
+    ? <><BookDetailPage key={view.book} book={BOOKS[view.book]} onBack={() => go(BASE)} onDonate={() => {}} onOpenCart={() => {}} initialTarget={view.target} about={about} author={<Author work={view.book} />} /><SiteFoot place={place} next /></>
     : view.note ? <NoteDetail key={view.note} id={view.note} onBack={back} onNavigate={go} />
     : view.tab === "favorites" ? <FavoritesScreen onBack={() => go(BASE)} onNavigate={go} />
     : view.tab === "notes" ? <NotesScreen onBack={() => go(BASE)} onNavigate={go} />
