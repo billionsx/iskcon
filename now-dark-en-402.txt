@@ -1,0 +1,24 @@
+высота 22015
+hero 48 1037
+bench 1085 1661
+twelve 2746 1215
+before 3960 1815
+letter 5775 757
+seven 6532 3385
+lands 9916 3660
+books 13576 1731
+name 15307 1451
+last 16758 1132
+never 17889 556
+next 18445 882
+life 19327 1248
+страница шире экрана: 454
+предлог в конце строки | seven | To propagate a consciousness of / Krishna, as it is revealed in the / Bhagavad Gita and / Srimad Bhagwatam.
+за полем | books | 1:00
+за полем | books | Śrīmad‑Bhāgavatam, the First / Canto, three volumes
+за полем | books | Śrīmad‑Bhāgavatam, / the Seventh and Eighth Cantos
+за полем | books | Śrīmad‑Bhāgavatam, / the Tenth Canto. He / dictated it until his last days.
+дыра в строке | never | A reporter / “What will happen to the movement / in the United States when you die?”
+ведёт прокрутка: true
+шрифты: Georgia, "Gentium Book Plus", "Times New Roman", serif · "SF Pro Display", -apple-system, BlinkMacSystemFont, system-
+шире экрана после: 0
