@@ -50,6 +50,7 @@ IMPRINT = f"<p>{B['title']}<br/>{B['subtitle']}</p><p>{B['author']}</p><p>Тек
 def covers(src):
     from PIL import Image
     im = Image.open(src).convert("RGB")
+    im = im.point(lambda v: 255 if v >= 250 else v)   # поле вокруг картины было чуть серее обложки
     for w in (480, 960, 1462):
         im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(OUT / f"cover-{w}.webp", quality=88, method=6)
     b = io.BytesIO(); im.save(b, "JPEG", quality=90, optimize=True, progressive=False)

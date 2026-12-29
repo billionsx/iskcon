@@ -25,6 +25,7 @@ const glue = (s: string) => s.replace(/ (?=[—–])/g, "\u00a0").replace(/(^|[\
 /** Слова автора: ни одной замены, только курсив издания. */
 const own = (s: string) => esc(glue(s)).replace(/\u0002/g, "<em>").replace(/\u0003/g, "</em>");
 
+const count = (n: number, one: string, few: string, many: string) => (n % 10 === 1 && n % 100 !== 11 ? one : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? few : many);
 const I = (d: string, box = 24) => `<svg viewBox="0 0 ${box} ${box}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const CHEVRON = `<svg viewBox="0 0 15 9" aria-hidden="true"><path d="M1.5 1.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const SIGN = {
@@ -71,7 +72,7 @@ ${b.parts.map((p, i) => `<details><summary><span${ru}>${own(p.name)}</span><smal
 </section>
 <section id="download" class="download"><h2>${t("download")}</h2><div class="files">
 <div class="file"><h3>EPUB</h3><p>${esc(glue(u("epub")))}</p><small>${size("GAURANGA.epub")}</small><a class="pill" href="${MEDIA}/GAURANGA.epub" download>${t("getEpub")}</a></div>
-<div class="file"><h3>PDF</h3><p>${esc(glue(u("pdf")))}</p><small>${size("GAURANGA.pdf")} · ${pages} ${t("pages")}</small><a class="pill" href="${MEDIA}/GAURANGA.pdf" download>${t("getPdf")}</a></div>
+<div class="file"><h3>PDF</h3><p>${esc(glue(u("pdf")))}</p><small>${size("GAURANGA.pdf")} · ${pages} ${esc(l === "ru" ? count(pages, "страница", "страницы", "страниц") : u("pages"))}</small><a class="pill" href="${MEDIA}/GAURANGA.pdf" download>${t("getPdf")}</a></div>
 </div></section>
 </main>
 <footer class="end"><div class="go"><a class="pill" href="${home}">${t("toHome")}</a><button type="button" class="pill quiet share" data-done="${esc(u("copied"))}">${t("share")}</button></div>
