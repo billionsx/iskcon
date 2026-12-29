@@ -97,14 +97,14 @@ const place = (w: number, h: number, far: number) => {
 /** Какие ленты идут сейчас. Спокойная вода идёт сама; волна поднимается и опускается за рукой и, пока стоит, дышит; беспрецедентная поднимается один раз, дальше идёт её петля. */
 const rolls = (v: ReturnType<typeof sea>, t: number): (Roll | null)[] => {
   const phone = window.innerWidth < 735, great = phone ? 4 : 2, water: Roll = [0, t * 30, 1, true];
-  if (v.far > 0.001) { const rise: Roll = [great, v.far * 149, 1], loop: Roll = [great + 1, t * 30, sm((v.far - 0.9) / 0.1), true]; return v.far < 0.14 ? [water, [great, v.far * 149, sm(v.far / 0.12)]] : [rise, loop]; }
+  if (v.far > 0.001) { const rise: Roll = [great, v.far * 149, 1], loop: Roll = [great + 1, t * 30, sm((v.far - 0.9) / 0.1), true]; return v.far < 0.05 ? [water, [great, v.far * 149, sm(v.far / 0.04)]] : [rise, loop]; }
   if (v.k > 0.003) return [water, [phone ? 1 + v.form : 1, v.k * (149 - 7 * (1 - Math.cos(t * 0.8))), sm(v.k / 0.1)]];
   return [water, null];
 };
 const glass = (P: Plan): Shade => ({
   get key() { return window.innerWidth >= 1069 ? "tide-d" : "tide"; }, frag: OCEAN, scale: 2, dense: true, pics: () => (window.innerWidth >= 1069 ? [calmSea, waveSea, greatSea] : [calmSea, waveSea]).map(bitmap),
   reels: () => (window.innerWidth >= 1069 ? [calmD, waveD, greatD, greatLoopD] : window.innerWidth < 735 ? [calmM, wave1, wave2, wave3, greatM, greatLoopM] : []),
-  set: (w, h, p, time) => { const v = sea(P, p), a = place(w, h, v.far); const land = w >= 1069, W = Math.max(w, h / (land ? 0.5625 : 2.17442)), H = W * (land ? 0.5625 : 2.17442), top = land ? (h - H) / 2 : a.y - 0.69 * H + (h * 0.45 - 0.222 * H - (h * (h < 690 ? 0.8 : 0.745) - 0.69 * H) - h * 0.1) * v.far - h * 0.02 * v.gold; a.big += (a.wide ? 0.14 : 0.34) * v.far * v.gold; return { A: [a.x + Math.sin(time * 0.17) * w * 0.006, a.y + Math.sin(time * 0.5) * 2, a.s, a.wide || a.s * 1206 < w ? 1 : 0], B: [v.k * (1 + 0.012 * Math.sin(time * 0.6)), v.form, v.far, v.gold], D: [a.big, a.wide ? 1 : 0, top, W], R: rolls(v, time) }; },
+  set: (w, h, p, time) => { const v = sea(P, p), a = place(w, h, v.far); const land = w >= 1069, W = Math.max(w, h / (land ? 0.5625 : 2.17442)), H = W * (land ? 0.5625 : 2.17442), tilt = sm(v.far * 2.2), base = h * (h < 690 ? 0.8 : 0.745) - 0.69 * H, top = land ? (h - H) / 2 + h * (0.235 * tilt - 0.02 * v.gold) : base + (h * 0.46 - 0.222 * H - base) * tilt - h * 0.02 * v.gold;   // взгляд поднимается раньше волны: её гребень ни в один миг не заходит на слова a.big += (a.wide ? 0.14 : 0.34) * v.far * v.gold; return { A: [a.x + Math.sin(time * 0.17) * w * 0.006, a.y + Math.sin(time * 0.5) * 2, a.s, a.wide || a.s * 1206 < w ? 1 : 0], B: [v.k * (1 + 0.012 * Math.sin(time * 0.6)), v.form, v.far, v.gold], D: [a.big, a.wide ? 1 : 0, top, W], R: rolls(v, time) }; },
 });
 /* ── два океана: одна вода, два света над ней, синий и золотой; с прокруткой они сходятся, и вода становится одной.
  *  A: уровень горизонта, точек экрана в точке кадра, где два света; B: сближение, где кончается рисунок ── */
