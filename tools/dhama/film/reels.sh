@@ -6,7 +6,9 @@ e() { [ -f "$O/$2.mp4" ] || ffmpeg -v error -y -i "$S/$1.mp4" -an -vf "$3,setpar
 # профиль Main и стороны кратны 16: на High Safari на раннере отвечает «Decoder failure» (проверка: gauge.sh … shots … tapes). Пропорцию возвращает шейдер
 P=scale=864:1872:flags=lanczos; D=scale=1440:816:flags=lanczos
 e "Врадж, лотос раскрывается, Mac" vraja-d "scale=1440:800:flags=lanczos" 24 &
-e "ГАУРАНГА, русская, iPhone" gauranga-ru-m "trim=end_frame=98,crop=1080:1140:0:90,scale=800:848:flags=lanczos" 30 &   # до кольца: оно перечёркивает имя
+e "Врадж, лотос раскрывается, iPhone" vraja-m "crop=980:1244:28:248,scale=880:1120:flags=lanczos" 25 &   # тот же вырез, что у картины worlds/vraja-m.webp
+e "ГАУРАНГА, русская, iPhone" gauranga-ru-m "select=lt(n\,98)+eq(n\,119),setpts=N/(FRAME_RATE*TB),crop=1080:1140:0:158,scale=800:848:flags=lanczos" 28 &   # кольцо встаёт сразу вокруг всего имени
+e "GAURANGA, английская, iPhone" gauranga-en-m "select=lt(n\,60)+eq(n\,71),setpts=N/(FRAME_RATE*TB),crop=1080:1140:0:158,scale=800:848:flags=lanczos" 28 &
 e "ГАУРАНГА, русская, Mac" gauranga-ru-d "select=lt(n\,60)+eq(n\,71),setpts=N/(FRAME_RATE*TB),scale=1440:800:flags=lanczos" 26 &   # на Маке кольцо входит сразу вокруг всего имени
 e "Океан премы, спокойная вода, петля, iPhone" calm-m "$P" 27 & e "Океан премы, спокойная вода, петля, Mac" calm-d "$D" 26 & wait
 e "Океан премы, первая волна поднимается, iPhone" wave1-m "$P" 27 & e "Океан премы, вторая волна поднимается, iPhone" wave2-m "$P" 27 & e "Океан премы, третья волна поднимается, iPhone" wave3-m "$P" 27 & e "Океан премы, волна поднимается, Mac" wave-d "$D" 26 & wait

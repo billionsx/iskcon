@@ -30,6 +30,7 @@ import vrajaBud from "./worlds/vraja-bud.webp";
 import navaM from "./worlds/nava-m.webp";
 import navaD from "./worlds/nava-d.webp";
 import vrajaReel from "./reels/vraja-d.mp4";
+import vrajaReelM from "./reels/vraja-m.mp4";
 import treeReelM from "./reels/tree-m.mp4";
 import treeReelD from "./reels/tree-d.mp4";
 
@@ -107,6 +108,7 @@ const LOTUSES = TOP + REELS + `
 void main() {
   vec2 q = at(), u = place(q), heart = D.z > .5 ? vec2(.737, .47) : vec2(.5, .46); vec2 g = (u - heart) * vec2(A.z / A.w, 1.4);
   vec3 a0 = plate(u); float la = dot(a0, vec3(.3, .59, .11)), wet = 1. - smoothstep(.05, .22, la); vec2 r = vec2(vn(vec2(u.x * 40., u.y * 210. - T * .8)), vn(vec2(u.x * 33. + 5., u.y * 170. - T * .6))) - .5; vec3 a = plate(u + r * wet * vec2(.006, .002));
+  if (D.z < .5 && B.x < 1.) { vec3 s = a * mix(.16, 1., B.z); a = mix(s, reel1(clamp(u, vec2(.002), vec2(.998))), F.y); la = dot(a, vec3(.3, .59, .11)); }   // на телефоне лента занимает всю картину
   if (D.z > .5 && B.x < 1.) { vec2 f = (u * vec2(2880., 1800.) - vec2(1045., 393.5)) / vec2(1835., 1013.4); float m = smoothstep(0., .07, f.x) * smoothstep(0., .1, f.y) * smoothstep(1., .92, f.y); vec3 s = a * mix(.16, 1., B.z), n = mix(s, texture(tZ, f).rgb, (1. - smoothstep(.0, 1., B.z)) * step(0., f.x)); a = mix(s, mix(n, reel1(f), F.y), m); la = dot(a, vec3(.3, .59, .11)); }   // бутон раскрывается за рукой, последний кадр ленты и есть картина
   a *= mix(1., .72 + .75 * vn(u * 260. + vec2(T * .9, -T * .7)), smoothstep(.5, .95, la)); a += a * vec3(.5, .34, .14) * exp(-dot(g, g) * 5.) * (.5 + .5 * sin(T * .8)) * .16;   // огни мерцают, сердце дышит светом
   vec3 b = texture(tY, u).rgb; float lb = dot(b, vec3(.3, .59, .11)); float mist = fbm(vec2(u.x * 3.4 - T * .02, u.y * 7. + T * .008)); b += b * vec3(1., .82, .6) * smoothstep(.42, .8, mist) * .55; b *= .82 + .3 * vn(vec2(u.x * 2.2 - T * .05, u.y * 2.6));
@@ -135,7 +137,7 @@ export const PLATES: Record<string, Shade> = {
 PLATES.dawn = make("dawn", DAWN, () => [wide() ? dawnD : dawnM], { m: [900, 1250], d: [1800, 994], at: { m: [0.5, 0.3], d: [0.5, 0.36] }, foot: 0.64, size: 1, shift: 0.14, low: 0, dark: 0.05, field: 0.56, sky: 60 }, (p) => [hourOf(p), 0, 0, 0]);
 PLATES.one = make("tree", TREE, () => (wide() ? [treeD, fruitD] : [treeM, fruitM]), { m: [1300, 1420], d: [1760, 1100], at: { m: [0.5, 0.55], d: [0.5, 0.5] }, foot: 0.61, size: 1, shift: 0.22, low: 0, dark: 0, field: 0.44, sky: 10, pull: 0.015 }, (p) => [sm((p - 0.3) / 0.7), sm((p + 0.05) / 0.3), 0, 0]);
 PLATES.tree = make("isle", ISLE, () => [wide() ? isleD : isleM], { m: [1300, 1379], d: [2880, 1800], at: { m: [0.5, 0.42], d: [0.98, 0.5] }, foot: 0.61, size: 1, shift: 0, low: 0, dark: 0, field: 0.44, sky: 64, pull: 0.03 }, (p) => [sm((p - 0.16) / 0.7), sm((p + 0.05) / 0.3), 0, 0], () => [wide() ? treeReelD : treeReelM], (_, t) => [0, t * 30, 1, true]);
-PLATES.lotuses = make("lotuses", LOTUSES, () => (wide() ? [vrajaD, navaD, vrajaBud] : [vrajaM, navaM]), { m: [1300, 1650], d: [2880, 1800], at: { m: [0.5, 0.5], d: [0.98, 0.48] }, foot: 0.6, size: 1, shift: 0, low: 0, dark: 0, field: 0.36, sky: 10, pull: 0.012 }, (p) => [sm((p - 0.42) / 0.26), sm((p + 0.06) / 0.2), openAt(p), 0], () => (wide() ? [vrajaReel] : []), (p) => (wide() ? [0, 90 * openAt(p), 1 - sm((p - 0.36) / 0.05)] : null));
+PLATES.lotuses = make("lotuses", LOTUSES, () => (wide() ? [vrajaD, navaD, vrajaBud] : [vrajaM, navaM]), { m: [1300, 1650], d: [2880, 1800], at: { m: [0.5, 0.5], d: [0.98, 0.48] }, foot: 0.6, size: 1, shift: 0, low: 0, dark: 0, field: 0.36, sky: 10, pull: 0.012 }, (p) => [sm((p - 0.42) / 0.26), sm((p + 0.06) / 0.2), openAt(p), 0], () => [wide() ? vrajaReel : vrajaReelM], (p) => [0, 90 * openAt(p), 1 - sm((p - 0.36) / 0.05)]);
 /** Простой холст: та же картина без движения воды. */
 const still = new Map<string, HTMLImageElement>();
 const load = (src: string) => { let i = still.get(src); if (!i) { i = new Image(); i.src = src; i.onload = () => window.dispatchEvent(new Event("mds-flora")); still.set(src, i); } return i; };
