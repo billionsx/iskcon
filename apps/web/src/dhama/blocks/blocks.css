@@ -145,5 +145,5 @@
 :root:not([data-theme="dark"]) .mds.mds.mds :is(.mds-open, .mds-lineup, .mds-closing) .mds-face, :root:not([data-theme="dark"]) .mds.mds.mds .mds-hero-logo img { filter: invert(1); }
 :root:not([data-theme="dark"]) .mds.mds.mds .mds-hero-lead { color: var(--s-ink); } :root:not([data-theme="dark"]) .mds.mds.mds .mds-cue { color: var(--s-ink-2); }
 :root:not([data-theme="dark"]) .mds.mds.mds .mds-lineup { background: none; } :root:not([data-theme="dark"]) .mds.mds.mds .mds-lineup-way[data-side="1"] { background: linear-gradient(to right, rgba(255, 255, 255, 0), rgb(255, 255, 255) 62%); } :root:not([data-theme="dark"]) .mds.mds.mds .mds-lineup-way[data-side="-1"] { background: linear-gradient(to left, rgba(255, 255, 255, 0), rgb(255, 255, 255) 62%); }
-:root:not([data-theme="dark"]) .mds.mds.mds .mds-hero-veil { background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, 0.6) 50%, rgba(255, 255, 255, 0.92) 66%, rgb(255, 255, 255) 84%); }
+:root:not([data-theme="dark"]) .mds.mds.mds .mds-hero-veil { background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.7) 46%, rgba(255, 255, 255, 0.94) 60%, rgb(255, 255, 255) 80%); }
 @media (min-aspect-ratio: 4/5) { :root:not([data-theme="dark"]) .mds.mds.mds .mds-hero-side ~ .mds-hero-veil { background: none; } }
