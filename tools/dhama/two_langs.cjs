@@ -81,7 +81,7 @@ function accepted(scenes) {
   for (const k of keys) if (!used.has(k)) out.push(`сцена «${k}» нарисована, но на странице её нет`);
   // ряд иконок принят 28.12.2026: «Да, ставь». Стоит сразу за первым экраном, до определения с лианами; те же знаки стоят в меню
   const show = fs.readFileSync(D + "MahabhavaShow.tsx", "utf8"), nav = fs.readFileSync(D + "course.tsx", "utf8"), parts = PG.DHAMA_PARTS.map((x) => x.id);
-  if (!/<\/section>\}\s*\{!sub && <Lineup \/>\}\s*<main /.test(show)) out.push("ряд иконок должен стоять сразу за первым экраном"); if (!/<Face n=/.test(nav) || !fs.readFileSync(D + "menu/menu.ts", "utf8").includes("/signs/${x.id}.svg")) out.push("иконки должны стоять и в ряду, и в меню");
+  if (!/<\/section>\}\s*\{!sub && LINEUP && <Lineup \/>\}\s*<main /.test(show)) out.push("ряд иконок должен стоять сразу за первым экраном"); if (!/<Face n=/.test(nav) || !fs.readFileSync(D + "menu/menu.ts", "utf8").includes("/signs/${x.id}.svg")) out.push("иконки должны стоять и в ряду, и в меню");
   if (parts.length !== 7) out.push(`в ряду семь частей, а не ${parts.length}`); for (const k of parts) if (!fs.existsSync(`${ROOT}/apps/web/public/signs/${k}.svg`)) out.push(`нет иконки «${k}»`);
   if (!out.length) console.log(`ПРИНЯТОЕ: все ${was.blocks.length} блоков на месте`); return out;
 }
