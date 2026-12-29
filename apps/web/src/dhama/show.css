@@ -433,6 +433,9 @@
 .mds-lines span { opacity: 0.36; transition: opacity 0.7s var(--mds-ease); } .mds-lines :is(.on, .past), .mds-calm .mds-lines span { opacity: 1; }
 
 /* путь: лиана бхакти тянется к сиянию; под ней — имя ступени и её признаки, последние две стоят уже в свете */
+/* остановки прокрутки: взмах кончается на ближайшей ступени, а не проносится мимо неё; остальная страница листается свободно */
+.mds:has(.mds-stop):not(.mds-calm, .mds-mouse) { scroll-snap-type: y proximity; }
+.mds-stop { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; scroll-snap-align: start; scroll-snap-stop: always; }
 .mds-way .mds-canvas-full { z-index: 0; }
 .mds-way-vine { position: absolute; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + clamp(66px, 10svh, 96px)); padding: 0 var(--mds-gutter); justify-items: center; text-align: center; }
 .mds-way-vine p { max-width: 22em; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: rgb(244, 222, 160); text-wrap: balance; }
@@ -1121,3 +1124,12 @@
 .mds-open.sign .mds-face { display: block; width: 120px; height: 88px; margin: 0 0 18px -18px; }
 .mds-closing .mds-links a { justify-content: flex-start; } .mds-closing .mds-links a > span { flex: 1; } .mds-closing .mds-links small { display: block; font-family: var(--font-text); font-size: var(--t-link); line-height: var(--l-link); letter-spacing: var(--k-link); font-weight: 400; color: var(--ink-2); } .mds-closing .mds-face { flex: none; width: 72px; height: 53px; margin-left: -12px; }
 .mds-beyond li { -webkit-hyphens: manual; hyphens: manual; } .mds-beyond li :is(h3, p, blockquote) { -webkit-hyphens: inherit !important; hyphens: inherit !important; }
+
+/* ученики Шрилы Прабхупады («Тут как то не почтительно и безвкусно», владелец, 29.12.2026): один большой снимок с ним и слова рядом; на лица ничего не ложится */
+.mds-devoted-pic { margin: 0 calc(-1 * var(--mds-gutter)); } .mds-devoted-pic img { display: block; width: 100%; height: auto; } .mds-devoted-pic figcaption { margin: 12px var(--mds-gutter) 0; font-family: var(--font-text); font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--mds-faint, rgb(134, 134, 139)); text-wrap: balance; }
+.mds-devoted-say { margin-top: 40px; } .mds.mds .mds-devoted-say h2 { margin: 0; font-family: var(--font-display); font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); font-weight: 600; color: var(--mds-ink); text-wrap: balance; }
+.mds.mds .mds-devoted-say p { max-width: 24em; margin: 20px 0 0; font-family: var(--font-display); font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); font-weight: 400; color: rgb(196, 196, 202); text-wrap: pretty; } .mds-devoted-say .mds-by { margin-top: 20px; }
+.mds-devoted-quotes { display: grid; gap: 32px; margin-top: 48px; } .mds-devoted-quotes figure { margin: 0; padding-top: 24px; border-top: 1px solid var(--mds-line); } .mds-devoted-quotes blockquote { margin: 0; color: rgb(214, 214, 219); text-wrap: balance; }
+@media (min-width: 735px) { .mds-devoted { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr); grid-template-rows: auto auto 1fr; column-gap: clamp(36px, 5.4vw, 88px); max-width: var(--column); margin: 0 auto; box-sizing: content-box; }
+  .mds-devoted-pic { grid-column: 2; grid-row: 1 / span 3; margin: 0; } .mds-devoted-pic img { border-radius: var(--radius); } .mds-devoted-pic figcaption { margin: 14px 0 0; } .mds-devoted-say { grid-column: 1; grid-row: 1; margin-top: 0; } .mds-devoted-quotes { grid-column: 1; grid-row: 2; margin-top: clamp(36px, 4.4vw, 64px); } }
+.mds.mds .mds-full-say p.more { margin-top: 0.8em; }

@@ -28,11 +28,12 @@ export const smooth = (x: number) => { const k = clamp(x); return k * k * (3 - 2
 /** Шаги закреплённой сцены: на экране один, остальные ждут; при уменьшении движения стоят подряд. */
 export const step = (k: number) => ({ "data-step": k, className: "mds-step" + (k === 0 ? " on" : "") });
 
-/** Сцена длиной len экранов; внутри — неподвижный экран. */
-export function Pin({ len, steps, className, label, chapter, part, style, children }: { len: number; steps?: number; className?: string; label?: string; chapter?: string; part?: number; style?: CSSProperties; children: ReactNode }) {
+/** Сцена длиной len экранов; внутри — неподвижный экран. stops — где прокрутка останавливается, в экранах от начала сцены. */
+export function Pin({ len, steps, stops, className, label, chapter, part, style, children }: { len: number; steps?: number; stops?: number[]; className?: string; label?: string; chapter?: string; part?: number; style?: CSSProperties; children: ReactNode }) {
   return (
     <section className={"mds-pin" + (className ? ` ${className}` : "")} data-p="pin" data-steps={steps} data-ch={chapter} data-part={part} aria-label={label} style={{ ...vars({ "--len": len, "--n": steps ?? 1 }), ...style }}>
       <div className="mds-stage">{children}</div>
+      {stops?.map((x) => <i key={x} className="mds-stop" aria-hidden style={{ top: `${(x * 100).toFixed(2)}svh` }} />)}
     </section>
   );
 }
