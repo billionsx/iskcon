@@ -47,7 +47,7 @@
   .mds.mds.mds .ab-tiles:not(.one) { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mds.mds.mds .ab-tiles:not(.one) figure { display: flex; padding: 56px 40px 40px; text-align: center; gap: 40px; } .mds.mds.mds .ab-tiles:not(.one) button { margin: auto 0 0; width: min(100%, 360px); align-self: center; }
   .mds.mds.mds .ab-tiles.one button { width: 370px; margin-right: 8vw; }
 }
-@media (min-width: 1069px) and (max-width: 1399px) { .mds.mds.mds .ab-tiles:not(.one) figure { padding: 48px 24px 32px; } .mds.mds.mds .ab-tiles:not(.one) figcaption { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); } }
+@media (min-width: 1069px) and (max-width: 1440px) { .mds.mds.mds .ab-tiles:not(.one) figure { padding: 48px 24px 32px; } .mds.mds.mds .ab-tiles:not(.one) figcaption { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); } }
 
 /* 2. бенто чисел: белые карточки на сером */
 .mds.mds.mds .ab .mds-nums { max-width: calc(var(--column)); } .mds.mds.mds .ab.mds-scene { padding-left: var(--gutter); padding-right: var(--gutter); } .mds.mds.mds .ab .mds-num { background: rgb(255, 255, 255); } .mds.mds.mds .ab .mds-num .mds-gold { background: none; color: rgb(29, 29, 31); } .mds.mds.mds .ab .mds-num span { color: rgb(110, 110, 115); }
