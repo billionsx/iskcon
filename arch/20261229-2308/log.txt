@@ -8,6 +8,7 @@
 — mini: /play?shot=mini&book=bg&ch=1
   ✓ кадр 1637 КБ · где: https://iskcon-web.ceo-5cb.workers.dev/music · amx=True текста=7529 · селекторов=14
 — lectures: /play/new
+  ✗ both HTTP 500: shot error: Execution context was destroyed, most likely because of a navigation.
   ✓ кадр 266 КБ · где: https://iskcon-web.ceo-5cb.workers.dev/music/new · amx=True текста=3097 · селекторов=16
 — kirtans: /play/radio
   ✓ кадр 199 КБ · где: https://iskcon-web.ceo-5cb.workers.dev/music/radio · amx=True текста=814 · селекторов=16
