@@ -72,7 +72,7 @@
 .mds img { color: transparent; } .mds img[data-lost], .mds img[data-broken] { opacity: 0 !important; } .mds [data-shot][hidden] { display: none; }   /* пока снимок в пути, его служебных слов и знака вопроса не видно */
 .mds *, .mds *::before, .mds *::after { box-sizing: border-box; }
 
-.mds :is(.mds-skip, .mds-lineup button, .mds-lineup a):focus-visible { outline: 2px solid var(--mds-gold-a); outline-offset: 2px; border-radius: 8px; }
+.mds :is(.mds-skip, .mds-lineup button, .mds-lineup a):focus-visible { outline: 2px solid rgb(0, 113, 227); outline-offset: 2px; border-radius: 8px; }
 /* ряд семи частей: как ряд моделей на странице раздела apple.com (мерка 29.12.2026): начинается на линии заголовка, 40 точек между соседями, имя 14/600,
    последний виден наполовину, справа стрелка. Знаки стоят на одной нижней линии, поле у всех одно */
 .mds-face { display: block; pointer-events: none; }
@@ -371,7 +371,7 @@
 .mds-tile:active { transform: scale(0.975); }
 .mds-tile-time { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px 0 8px; border-radius: 12px;
   font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); font-weight: 600; font-variant-numeric: tabular-nums; color: rgb(255, 255, 255); background: rgba(0, 0, 0, 0.62); }
-.mds button:focus-visible, .mds a:focus-visible, .mds-view button:focus-visible { outline: 2px solid rgb(244, 214, 122); outline-offset: 3px; }
+.mds button:focus-visible, .mds a:focus-visible, .mds-view button:focus-visible { outline: 2px solid rgb(0, 113, 227); outline-offset: 3px; }
 .mds button.mds-pic:focus-visible, .mds button.mds-tile:focus-visible { outline-offset: -3px; }
 
 /* запись киртана */
@@ -625,7 +625,7 @@
 .mds-cast { --edge: var(--gutter); } .mds-cast-head { padding: 0 var(--edge); } .mds-cast .mds-headline { margin: 0; max-width: none; text-align: left; }
 .mds-cast-pills { display: flex; gap: 8px; margin: clamp(18px, 2.2vw, 30px) 0 clamp(18px, 2.2vw, 28px); padding: 0 var(--edge); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; } .mds-cast-pills::-webkit-scrollbar { display: none; }
 .mds-cast-pills button { flex: none; height: 44px; padding: 0 20px; border: none; border-radius: var(--radius-s); cursor: pointer; white-space: nowrap; color: rgba(245, 245, 247, 0.86); background: rgba(255, 255, 255, 0.1); font-family: var(--font-text); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); font-weight: 400; transition: color 0.25s var(--mds-ease), background-color 0.25s var(--mds-ease); }
-.mds-cast-pills button[aria-pressed="true"] { color: rgb(0, 0, 0); background: rgb(245, 245, 247); } .mds-cast button:focus-visible { outline: 2px solid var(--mds-gold-a); outline-offset: 3px; }
+.mds-cast-pills button[aria-pressed="true"] { color: rgb(0, 0, 0); background: rgb(245, 245, 247); } .mds-cast button:focus-visible { outline: 2px solid rgb(0, 113, 227); outline-offset: 3px; }
 .mds-cast ul { display: flex; gap: 14px; margin: 0; padding: 0 var(--edge) 4px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: var(--edge); scrollbar-width: none; } .mds-cast ul::-webkit-scrollbar { display: none; }
 .mds-cast li { flex: 0 0 min(66vw, 372px); scroll-snap-align: start; }
 .mds-cast li button { display: block; width: 100%; padding: 0; border: none; background: none; cursor: pointer; text-align: left; color: var(--mds-ink); border-radius: var(--radius); }
@@ -1106,7 +1106,7 @@
 .mds-beyond-books { display: flex; align-items: flex-end; justify-content: center; gap: 12px; flex: 1 1 0; min-height: 0; padding: 0 26px 30px; } .mds-beyond-books img { width: calc((100% - 24px) / 3); height: auto; border-radius: 4px; }
 .mds-beyond blockquote { hyphens: manual; -webkit-hyphens: manual; margin: auto 0 0; padding: 0 26px 30px; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); text-wrap: pretty; } .mds-beyond cite { display: block; margin-top: 16px; font-family: var(--font-text); font-style: normal; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); }
 .mds-beyond li i { position: absolute; top: 24px; right: 22px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); color: var(--ink); } .mds-beyond li i svg { width: 18px; height: 18px; }
-.mds-beyond li a:focus-visible { outline: 2px solid var(--mds-gold-a); outline-offset: -2px; }
+.mds-beyond li a:focus-visible { outline: 2px solid rgb(0, 113, 227); outline-offset: -2px; }
 .mds-beyond-ways { display: none; }
 @media (min-width: 735px) {
   .mds-beyond ul { margin-top: 56px; padding: 0 max(var(--mds-gutter), calc((100vw - var(--column)) / 2)); scroll-padding-left: max(var(--mds-gutter), calc((100vw - var(--column)) / 2)); } .mds-beyond li { flex-basis: 372px; } .mds-beyond li a { height: 500px; } .mds-beyond li a > img { height: 248px; } .mds-beyond li a > div { padding: 30px 30px 20px; }
