@@ -29,9 +29,9 @@ export const blocks: Record<string, Block> = {
   /** Семейный снимок: взгляд подходит к сыну. */
   "bv-family": (c, s) => `<div class="wrap narrow rise">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p></div><div class="bv-walk"><figure class="bv-near"><div class="bv-frame">${picture(c, s.media!, "(max-width: 734px) 240vw, 150vw")}</div>${note(c, s.note)}</figure></div>`,
   /** Встречи: снимок святого и годы. */
-  "bv-meet": (c, s) => `<div class="bv-saint"><figure>${picture(c, s.media!, "(max-width: 734px) 88vw, 480px")}${note(c, s.note)}</figure><div><h2 class="head">${w(c, s.title)}</h2><ol>${rows(s.own).map((r) => `<li class="rise"><b>${w(c, r.label)}</b><p>${w(c, r.text)}</p></li>`).join("")}</ol></div></div>`,
+  "bv-meet": (c, s) => `<div class="bv-saint"><figure>${picture(c, s.media!, "(max-width: 734px) 88vw, 480px")}${note(c, s.note)}</figure><div><h2 class="head bv-rows">${title(c, s.title)}</h2><ol>${rows(s.own).map((r) => `<li class="rise"><b>${w(c, r.label)}</b><p>${w(c, r.text)}</p></li>`).join("")}</ol></div></div>`,
   /** Ночь в Навадвипе: сначала слова в темноте, потом проступает место, как оно стоит сегодня. */
-  "bv-light": (c, s) => `<div class="bv-hold"><div class="bv-dark">${rows(s.own).map((r, i) => `<div class="bv-line" style="--a:${4 + i * 21}%;--b:${22 + i * 21}%"><p class="date">${w(c, r.label)}</p><p class="tale">${w(c, r.text)}</p></div>`).join("")}</div><figure class="bv-dawn">${picture(c, s.media!, "(max-width: 1068px) 100vw, 50vw")}${note(c, s.note)}</figure></div>`,
+  "bv-light": (c, s) => `<div class="bv-hold"><div class="bv-dark">${rows(s.own).map((r, i) => `<div class="bv-line" style="--a:${i * 24}%;--b:${26 + i * 24}%"><p class="date">${w(c, r.label)}</p><p class="tale">${w(c, r.text)}</p></div>`).join("")}</div><figure class="bv-dawn">${picture(c, s.media!, "(max-width: 1068px) 100vw, 50vw")}${note(c, s.note)}</figure></div>`,
   /** Одна рупия от дома: самое маленькое число, набранное крупнее всего. */
   "bv-rupee": (c, s) => `<div class="wrap narrow"><p class="bv-one">${w(c, s.who)}</p><h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p></div><div class="wrap narrow rise">${verse(c, s.cite!)}</div>`,
   /** Дом и кабинет в Годруме, ступенью. */
@@ -48,5 +48,5 @@ export const blocks: Record<string, Block> = {
   /** Страны из его слов загораются по одной. */
   "bv-lands": (c, s) => `<div class="wrap narrow rise">${verse(c, s.cites![0])}</div><ul class="bv-lands">${(s.labels ?? []).map((x) => `<li>${w(c, x)}</li>`).join("")}</ul><div class="wrap narrow rise">${verse(c, s.cites![1])}</div>`,
   /** Уход: снимок церемонии и его собственные строки. */
-  "bv-close": (c, s) => `<div class="wrap narrow rise">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2></div><figure class="bv-rite">${picture(c, s.media!, `(max-width: 734px) ${filled(c.p.media[s.media!], 100, .9)}, 100vw`)}${note(c, s.note)}</figure><div class="wrap narrow bv-poem">${verse(c, s.cite!)}</div>`,
+  "bv-close": (c, s) => `<div class="wrap narrow rise">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p></div><figure class="bv-rite">${picture(c, s.media!, `(max-width: 734px) ${filled(c.p.media[s.media!], 100, .9)}, 100vw`)}${note(c, s.note)}</figure><div class="wrap narrow bv-poem">${verse(c, s.cite!)}</div>`,
 };
