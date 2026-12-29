@@ -15,7 +15,7 @@ const rows = (o?: Record<string, unknown>) => (o?.rows ?? []) as Row[];
 const lines = (c: Ctx, t?: Words) => (t ? t[c.lang].split("\n").map((x) => `<span>${set(x, c.lang)}</span>`).join(" ") : "");
 const note = (c: Ctx, t?: Words) => (t ? `<figcaption>${w(c, t)}</figcaption>` : "");
 const biggest = (c: Ctx, id: string) => `${c.base}/${id}-${widthsOf(c.p.media[id]).pop()}.webp`;
-const SAY = { was: { en: "Name before", ru: "Прежнее имя" }, src: { en: "Source", ru: "Источник" }, founder: { en: "Founder", ru: "Основатель" }, after: { en: "After him", ru: "После него" }, line: { en: "Ācāryas", ru: "Ачарьи" } } satisfies Record<string, Words>;
+const SAY = { was: { en: "Name before", ru: "Прежнее имя" }, src: { en: "Source", ru: "Источник" }, founder: { en: "Founder", ru: "Основатель" }, founders: { en: "Founders", ru: "Основатели" }, after: { en: "After him", ru: "После него" }, line: { en: "Ācāryas", ru: "Ачарьи" } } satisfies Record<string, Words>;
 const books = people.sources as Record<string, Words>;
 const PLUS = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 /** Строка ученика: имя, когда и где; по нажатию прежнее имя, путь и источник. */
@@ -66,7 +66,7 @@ export const blocks: Record<string, Block> = {
   /** «Твой» и «мой» учитель: одна мысль перед ветвями. */
   "bs-one": (c, s) => `<div class="rise">${verse(c, s.cite!)}</div>`,
   /** Ветви: один поток идёт сверху вниз, от него отходят матхи учеников и их преемники до наших дней. */
-  "bs-stream": (c, s) => `<div class="wrap narrow"><h2 class="head">${w(c, s.title)}</h2><div class="rise">${verse(c, s.cites![0])}</div></div><ol class="bs-river">${branches.map((b) => `<li><p class="date">${[b.year, b.where && w(c, b.where)].filter(Boolean).join(". ")}</p><h3>${w(c, b.name)}</h3><p class="bs-from">${b.id === "caitanya" || b.id === "mission" || b.id === "iskcon" ? "" : `<small>${w(c, SAY.founder)}</small>`}${w(c, b.founder)}</p>${b.line.length ? `<div class="bs-line"><small>${w(c, b.id === "caitanya" || b.id === "mission" ? SAY.line : SAY.after)}</small><ul>${b.line.map((x) => `<li>${w(c, x.name)}${x.years ? ` <i>${w(c, x.years)}</i>` : ""}</li>`).join("")}</ul></div>` : ""}<p class="bs-now">${w(c, b.now)}</p></li>`).join("")}</ol><div class="wrap narrow rise">${verse(c, s.cites![1])}</div>`,
+  "bs-stream": (c, s) => `<div class="wrap narrow"><h2 class="head">${w(c, s.title)}</h2><div class="rise">${verse(c, s.cites![0])}</div></div><ol class="bs-river">${branches.map((b) => `<li><p class="date">${[b.year, b.where && w(c, b.where)].filter(Boolean).join(". ")}</p><h3>${w(c, b.name)}</h3><p class="bs-from">${b.id === "caitanya" || b.id === "mission" || b.id === "iskcon" ? "" : `<small>${w(c, / and /.test(b.founder.en) ? SAY.founders : SAY.founder)}</small>`}${w(c, b.founder)}</p>${b.line.length ? `<div class="bs-line"><small>${w(c, b.id === "caitanya" || b.id === "mission" ? SAY.line : SAY.after)}</small><ul>${b.line.map((x) => `<li>${w(c, x.name)}${x.years ? ` <i>${w(c, x.years)}</i>` : ""}</li>`).join("")}</ul></div>` : ""}<p class="bs-now">${w(c, b.now)}</p></li>`).join("")}</ol><div class="wrap narrow rise">${verse(c, s.cites![1])}</div>`,
   /** Уход. */
   "bs-close": (c, s) => `<div class="wrap narrow">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p><div class="bs-flame rise">${verse(c, s.cite!)}</div></div>`,
 };
