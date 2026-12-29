@@ -1225,6 +1225,7 @@ function useChapterFlash(flashId: string | null | undefined, onConsume: (() => v
 
 function Contents({ chapters, onOpenChapter, prose = false, flashId, onConsumeFlash }: { chapters: ChapterRow[] | null; onOpenChapter: (ch: ChapterRow) => void; prose?: boolean; flashId?: string | null; onConsumeFlash?: () => void }) {
   const chCount = chapters ? chapters.filter((c) => { const n = Number(c.number); return n >= 1 && n <= 999; }).length : 0;
+  const texts = LIB && !!chapters?.some((c) => isText(c.title_ru));
   const listRef = useRef<HTMLDivElement | null>(null);
   const flashCh = useChapterFlash(chapters ? flashId : null, onConsumeFlash, listRef);
   const single = !prose && !!chapters && chapters.length === 1;
@@ -1232,7 +1233,7 @@ function Contents({ chapters, onOpenChapter, prose = false, flashId, onConsumeFl
     <div ref={listRef} style={{ padding: "24px 20px 12px" }}>
       {/* 27.12.2026: у книги из одних стихов («Нектар наставлений», «Шикшаштака») стояло «1 глава · 1 · Стихи» —
           глав в ней нет. Заголовок называет то, что внутри: число стихов. */}
-      <SectionTitle>{chapters ? (prose ? `${chCount} ${plural(chCount, "глава", "главы", "глав")}` : single ? `${chapters[0].verses} ${plural(chapters[0].verses, "стих", "стиха", "стихов")}` : `${LIB ? chCount : chapters.length} ${plural(LIB ? chCount : chapters.length, "глава", "главы", "глав")}`) : tx("Содержание")}</SectionTitle>
+      <SectionTitle>{chapters ? (prose ? `${chCount} ${texts ? plural(chCount, "текст", "текста", "текстов") : plural(chCount, "глава", "главы", "глав")}` : single ? `${chapters[0].verses} ${plural(chapters[0].verses, "стих", "стиха", "стихов")}` : `${LIB ? chCount : chapters.length} ${plural(LIB ? chCount : chapters.length, "глава", "главы", "глав")}`) : tx("Содержание")}</SectionTitle>
       {!chapters && <div style={{ fontSize: "var(--text-subhead)", color: INK2 }}>{tx("Загрузка оглавления…")}</div>}
       {chapters && (
         <ol style={{ margin: 0, padding: 0, listStyle: "none" }}>
@@ -2092,7 +2093,7 @@ export function ProsePrint({ book, chapters, parasByCh }: { book: BookData; chap
         return (
           <div key={c.id} style={{ breakBefore: "page" }}>
             <div data-pdf-block style={{ textAlign: "center", margin: "0 0 8px" }}>
-              {showNum && <div className="t-kicker" style={{ color: GOLDT, marginBottom: 12 }}>{chNo(c.number)}</div>}
+              {showNum && !isText(c.title_ru) && <div className="t-kicker" style={{ color: GOLDT, marginBottom: 12 }}>{chNo(c.number)}</div>}
               <h2 style={{ margin: 0, fontSize: "var(--text-title1)", lineHeight: 1.1, fontWeight: 800, letterSpacing: "-0.025em", color: INK }}>{c.title_ru}</h2>
               <Ornament />
             </div>
@@ -2113,7 +2114,7 @@ export function ProseChapterPrint({ chapter, paras, blocks }: { chapter: Chapter
   return (
     <div style={{ color: INK }}>
       <div data-pdf-block style={{ textAlign: "center", margin: "0 0 8px" }}>
-        {showNum && <div className="t-kicker" style={{ color: GOLDT, marginBottom: 12 }}>{chNo(chapter.number)}</div>}
+        {showNum && !isText(chapter.title_ru) && <div className="t-kicker" style={{ color: GOLDT, marginBottom: 12 }}>{chNo(chapter.number)}</div>}
         <h2 style={{ margin: 0, fontSize: "var(--text-title1)", lineHeight: 1.1, fontWeight: 800, letterSpacing: "-0.025em", color: INK }}>{renderTitle(chapter.title_ru)}</h2>
         <Ornament />
       </div>
@@ -2311,7 +2312,7 @@ function ProseChapterPage({ chapter, chapters, bookTitle, work = "brs", onBack, 
         <NavBtn ariaLabel={tx("Назад")} onClick={onBack}><BackIcon size={22} /></NavBtn>
         <div style={{ flex: 1, minWidth: 0, textAlign: "center", opacity: collapsed ? 1 : 0, transform: collapsed ? "none" : "translateY(3px)", transition: "opacity .2s, transform .2s" }}>
           <div style={{ fontSize: "var(--text-subhead)", fontWeight: 700, letterSpacing: "-0.01em", color: INK, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", padding: "0 4px" }}>{renderTitle(chapter.title_ru)}</div>
-          <div style={{ fontSize: "var(--text-caption2)", color: INK2 }}>{numbered ? chNo(chapter.number) + " · " : ""}{bookTitle}</div>
+          <div style={{ fontSize: "var(--text-caption2)", color: INK2 }}>{numbered && !isText(chapter.title_ru) ? chNo(chapter.number) + " · " : ""}{bookTitle}</div>
         </div>
         <NavBtn ariaLabel={tx("В избранное")} onClick={() => toggleFav(flash)} size={36}><span style={{ display: "inline-flex", color: fav ? "#FF3B30" : INK }}><HeartIcon size={18} filled={fav} /></span></NavBtn>
         {(!LIB || (AUDIO_WORKS[work] && numbered)) && <NavBtn ariaLabel={tx("Слушать")} onClick={() => { if (!AUDIO_WORKS[work]) { flash(tx("Аудиокнига — скоро")); return; } const n = Number(chapter.number); player.playChapter(work, Number.isFinite(n) && n >= 1 ? n : 1, "plain"); }} size={36}><HeadphonesIcon size={18} /></NavBtn>}
@@ -2322,7 +2323,7 @@ function ProseChapterPage({ chapter, chapters, bookTitle, work = "brs", onBack, 
         style={{ flex: 1, overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch" }}>
         <div style={{ margin: "0 auto", padding: "16px 24px calc(48px + env(safe-area-inset-bottom) + var(--player-extra))" }}>
           <div style={{ textAlign: "center", marginBottom: 2 }}>
-            {numbered && <div className="t-kicker" style={{ color: GOLDT, marginBottom: 12 }}>{chNo(chapter.number)}</div>}
+            {numbered && !isText(chapter.title_ru) && <div className="t-kicker" style={{ color: GOLDT, marginBottom: 12 }}>{chNo(chapter.number)}</div>}
             <h1 style={{ margin: 0, fontSize: "var(--text-title1)", lineHeight: 1.14, fontWeight: 800, letterSpacing: "-0.022em", color: INK }}>{renderTitle(chapter.title_ru)}</h1>
           </div>
           <Ornament />
@@ -2681,6 +2682,8 @@ function TopBtn({ solid, active, activeColor, ariaLabel, onClick, children }: { 
 
 /** «Глава 2». У предисловия и вступления номера нет: в библиотеке ключ главы — слово, и показывать его нечего. */
 const chNo = (n: string | number | null | undefined): string => (LIB && !/^\d+$/.test(String(n ?? "")) ? "" : tx("Глава {0}", n ?? ""));
+/** «Свет Бхагаваты» делится на тексты, а не на главы: «Text One» главой не подписываем. */
+const isText = (t: string | null | undefined): boolean => LIB && /^(Text|Текст) /.test(t ?? "");
 const dots = (...a: (string | null | undefined)[]): string => a.filter(Boolean).join(" · ");
 /** Один и тот же стих: «ШБ 1.10.9-10» у озвучки и «1.10.9-10» в тексте. */
 const sameRef = (a: string, b: string): boolean => a === b || (LIB && a.replace(/^[^\d]+(?=\d)/, "") === b.replace(/^[^\d]+(?=\d)/, ""));

@@ -11,6 +11,8 @@
   --rd-gold: #d9b935; --rd-ink3: rgba(235, 235, 245, 0.45);
   --sheet-bg: rgba(28, 28, 30, 0.86); --sheet-card: rgba(58, 58, 60, 0.92); --sheet-line: rgba(235, 235, 245, 0.14); --sheet-grab: rgba(235, 235, 245, 0.3);
 }
+/* Печать — книжная гарнитура утверждённого образца приложения (globals.css, .pdf-doc-page); запасная — своя, с полной диакритикой. */
+html.lib-print, .lib-paper { --font-text: 'Noto Serif', 'Gentium Book Plus', Georgia, serif; --font-display: var(--font-text); --font-scripture: var(--font-text); font-family: var(--font-text); }
 html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overflow: visible; background: #fff; }
 
 .lib-mask { display: block; flex: none; background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
@@ -37,7 +39,10 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 .lib-shelf { padding: 20px 16px 32px; }
 .lib-grid { display: grid; gap: 16px; margin-top: 16px; }
 .lib-today { display: grid; gap: 0; }
-.lib-jacket { position: absolute; inset: 7% 0 auto; margin: 0 auto; width: auto; height: 56%; border-radius: 4px; box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5); }
+/* Обложка издания занимает всё место над названием и никогда не заходит под него; поле карточки — её же цвета. Размытие считается на четверти размера. */
+.lib-jacket { position: relative; z-index: 5; flex: 1 1 0; min-height: 0; display: flex; justify-content: center; padding-top: 20px; pointer-events: none; }
+.lib-jacket img { height: 100%; width: auto; border-radius: 4px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
+.lib-jacket-back { position: absolute; left: -10%; top: -10%; width: 30%; height: 30%; object-fit: cover; transform-origin: 0 0; transform: scale(4); filter: blur(10px) brightness(0.6); }
 .lib-more { margin-top: 28px; border-top: 1px solid var(--color-hairline); }
 .lib-more + .lib-more { margin-top: 0; }
 .lib-more > button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 56px; padding: 0; border: 0; background: none; color: var(--color-label); font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; text-align: left; cursor: pointer; }

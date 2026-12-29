@@ -128,6 +128,15 @@ def blocks(root, flag=0):
 class Page:
     def __init__(self, path, raw):
         self.path, self.lang = path, path.split("/")[0]
+        # служебные знаки, которых глаз не видит, а шрифт рисует прямоугольником: знаки Windows-1252 читаются своим значением, остальные не показываем
+        # U+0002 — неразрывный дефис издательской программы: «Бхагавад\\u0002гита»; рядом с настоящим дефисом он лишний
+        n2 = raw.count("\x02"); raw = re.sub(r"(?<=[^\W\d_])\x02(?=[^\W\d_])", "-", raw); odd["U+0002 → дефис"] += n2 - raw.count("\x02")
+        for ch in set(re.findall(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\ufeff\ue000-\uf8ff\ufffd]", raw)):
+            try: to = bytes([ord(ch)]).decode("cp1252") if 0x80 <= ord(ch) <= 0x9f else ""
+            except UnicodeDecodeError: to = ""
+            kind = lambda c: "буква" if c.isalpha() or unicodedata.combining(c) else "тег" if c in "<>" else c
+            for x in re.finditer(re.escape(ch), raw): odd[f"знак U+{ord(ch):04X} → «{to}», рядом: {kind(raw[x.start() - 1])} и {kind(raw[x.end()])}"] += 1
+            raw = raw.replace(ch, to)
         m = BeautifulSoup(raw, "lxml"); m = m.find("main") or m.body
         head = m.find("section"); h1 = (head or m).find("h1")
         self.title = tidy(re.sub(r"</?[ib]>", "", inline(h1))) if h1 else ""
@@ -194,6 +203,8 @@ def compile_book(st, root, skip=(), kept=None):
     cid = lambda p: ".".join(p.split("/")[2:])
 
     def chapter(p, k, t, bl, vs=None):
+        n = p.split("/")[-1]
+        if n.isdigit(): t = re.sub(rf"^{n}\.\s+", "", t)      # «1. Religion…»: номер главы стоит рядом отдельно, дважды не пишем
         chapters.append({"id": cid(p), "k": k, "t": t, "b": bl, "v": vs or [], "g": groups[-1]["id"] if groups and cid(p).startswith(groups[-1]["id"] + ".") else ""})
 
     def verse(pg, label=""):
@@ -209,7 +220,7 @@ def compile_book(st, root, skip=(), kept=None):
         if first and all(q.verse for q in first) and pg.path != root:      # глава из стихов
             chapter(pg.path, pg.kick, pg.title or label, list(pg.intro), [verse(by[p], l) for p, l in kids if p in by]); return
         if pg.path != root: groups.append({"id": cid(pg.path), "t": pg.title or label, "k": pg.kick})
-        if pg.intro: chapter(pg.path + "/about", "", pg.title if pg.path != root else {"en": "Title page", "ru": "Титульная страница"}[lang], pg.intro)
+        if pg.intro: chapter(pg.path + ("/title-page" if pg.path == root and pg.path + "/about" in by else "/about"), "", pg.title if pg.path != root else {"en": "Title page", "ru": "Титульная страница"}[lang], pg.intro)
         row = None
         for p, l in kids:
             q = by.get(p)

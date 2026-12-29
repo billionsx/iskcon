@@ -1,9 +1,10 @@
 name: library-live (файлы PDF с живого сайта, страницами)
-# Берёт PDF, как их берёт читатель, и кладёт страницы картинками в ветку library/look: содержимое файла видно глазами.
+# Берёт PDF, как их берёт читатель, и кладёт страницы картинками в ветку library/pdf: содержимое файла видно глазами.
 on:
   workflow_dispatch:
     inputs:
       urls: { description: "адреса после https://mahabhava.com, через пробел", required: true }
+permissions: { contents: write }
 jobs:
   pdf:
     runs-on: ubuntu-latest
@@ -18,4 +19,4 @@ jobs:
             pdfinfo "../$i.pdf" 2>/dev/null | grep -E "Title|Pages" | tee -a live.txt
             pdftoppm -r 60 -png -l 4 "../$i.pdf" "pdf$i" || head -c 300 "../$i.pdf"
           done
-          git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Страницы PDF [skip ci]" && git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" HEAD:refs/heads/library/look
+          git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Страницы PDF [skip ci]" && git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" HEAD:refs/heads/library/pdf

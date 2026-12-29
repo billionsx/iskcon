@@ -41,14 +41,16 @@ jobs:
     if: "!contains(github.event.head_commit.message, '[mac]')"
     runs-on: ubuntu-24.04
     container: { image: "mcr.microsoft.com/playwright:v1.57.0-noble", options: "--ipc=host" }
-    timeout-minutes: 12
+    timeout-minutes: 25
     strategy: { fail-fast: false, matrix: { dev: [iphone, se, ipad, ipadl, mac, half, wide] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: dist, path: . }
       - run: bash tools/dhama/look_fonts.sh; tar xzf dist.tgz && mkdir g && cp tools/library/look.mjs g/ && cd g && npm init -y > /dev/null && npm i playwright@1.57.0 > /dev/null
-      - run: cd g && node look.mjs ../dist ../store ${{ matrix.dev }}
+      - run: |
+          cd g && BOOKS="$(printf '%s' "$MSG" | grep -oE 'книги: [a-z0-9/ -]+' | sed 's/^книги: //')"; case ${{ matrix.dev }} in iphone|ipad|mac) ;; *) BOOKS= ;; esac; export BOOKS; node look.mjs ../dist ../store ${{ matrix.dev }}
+        env: { MSG: "${{ github.event.head_commit.message }}" }
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "shots-${{ matrix.dev }}", path: g/out, retention-days: 3 }

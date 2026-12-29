@@ -57,7 +57,7 @@ export async function libraryPdf(url: URL, launch: () => Promise<Browser>, pdfLi
     name += `. ${get("label") || get("lila")}`; key = "part-" + get("lila") + "-" + pages.length;
   }
   if (!pages.length) return bad("bad request");
-  const edge = (caches as unknown as { default: Cache }).default, ck = key ? new Request(`https://pdfcache.internal/library/1/${id}/${lang}/${rev}/${e(key)}`) : null;
+  const edge = (caches as unknown as { default: Cache }).default, ck = key ? new Request(`https://pdfcache.internal/library/2/${id}/${lang}/${rev}/${e(key)}`) : null;
   if (ck) { try { const hit = await edge.match(ck); if (hit) return hit; } catch { /* промах */ } }
   let br: Browser | undefined;
   try {

@@ -57,7 +57,7 @@ export default function LibPrint() {
   useEffect(() => {
     if (err) { win.__pdfError = err; return; }
     if (!doc) return;
-    win.__pdfHeader = doc.head;
+    win.__pdfHeader = doc.head; document.title = doc.head + ". Mahābhāva Dhāma";
     const pics = Promise.all(Array.from(document.images).map((im) => (im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = () => r(0); }))));
     void Promise.race([Promise.all([document.fonts.ready, pics]), new Promise((r) => setTimeout(r, 14000))]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { win.__pdfReady = true; })));
   }, [doc, err]);

@@ -59,7 +59,7 @@ function install(): void {
       author: AUTHOR[LANG], description: f.about[LANG], covers: was?.covers ?? [], jacket: was?.covers?.length ? undefined : jacketOf(f.id),
       chips: [
         ...(r.parts && f.id !== "nod" ? [word(r.parts, f.id === "sb" ? "canto" : "part", f.id === "sb" ? ["песнь", "песни", "песней"] : ["часть", "части", "частей"])] : []),
-        ...(r.chapters > 3 ? [word(r.chapters, "chapter", ["глава", "главы", "глав"])] : []), ...(r.verses ? [word(r.verses, "verse", ["стих", "стиха", "стихов"])] : []), ...(f.year ? [f.year[LANG].split(",")[0]] : []),
+        ...(r.chapters > 3 ? [f.id === "lob" ? word(r.chapters, "text", ["текст", "текста", "текстов"]) : word(r.chapters, "chapter", ["глава", "главы", "глав"])] : []), ...(r.verses ? [word(r.verses, "verse", ["стих", "стиха", "стихов"])] : []), ...(f.year ? [f.year[LANG].split(",")[0]] : []),
       ],
       hierarchical: !!r.parts, prose: !!r.prose, soon: r.soon ? SOON[LANG][+(f.id === "sb")] : undefined,
     };

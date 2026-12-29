@@ -1,5 +1,6 @@
 /**
  * Библиотека глазами читателя до выпуска: снимки и проверка дел в Safari и Chrome. node look.mjs <dist> <хранилище> <экран> [chrome]
+ * LIVE=https://… — те же дела на живом сайте и проверка, что русская запись звучит.
  * Сервер отдаёт сборку и файлы хранилища по адресам сайта. Итог — out/<экран>-*.png и out/<экран>.txt; «✗» — дело не сделано.
  */
 import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import pw from "playwright";
@@ -12,7 +13,7 @@ const srv = http.createServer((q, r) => {
   if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end("нет"); return; }
   r.writeHead(200, { "content-type": CT[path.extname(f)] ?? "application/octet-stream" }); fs.createReadStream(f).pipe(r);
 }).listen(0);
-const O = `http://localhost:${srv.address().port}`; fs.mkdirSync("out", { recursive: true });
+const LIVE = process.env.LIVE, O = LIVE || `http://localhost:${srv.address().port}`; fs.mkdirSync("out", { recursive: true });
 const b = await pw[eng ? "chromium" : "webkit"].launch(), log = [], ok = (v, s) => log.push(`${v ? "✓" : "✗"} ${s}`);
 const page = async (scheme = "light") => {
   const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: scale, hasTouch: touch, isMobile: touch && !!eng, colorScheme: scheme, reducedMotion: "reduce" });
@@ -47,8 +48,20 @@ try {
     await p.context().close();
     const d = await page("dark"); await go(d, R); await shot(d, `${l}-dark-1`); await go(d, R + "/nectar-of-instruction"); await shot(d, `${l}-dark-2`); await go(d, R + "/nectar-of-instruction/1/1"); await shot(d, `${l}-dark-3`); await d.context().close();
     const t = await page(); await t.setViewportSize({ width: 820, height: 1160 }); await go(t, R + "/print?work=noi&pdf=chapter&n=1&cover=1"); ok(await t.waitForFunction("window.__pdfReady===true", null, { timeout: 20000 }).then(() => 1, () => 0), l + " печать главы готова"); if (dev === "mac") await t.screenshot({ path: `out/${tag}-${l}-print.png`, clip: { x: 0, y: 0, width: 820, height: 2400 }, fullPage: true }); await t.context().close();
+    /* новые книги перед выпуском: обложка и оглавление, первая и средняя глава */
+    if (process.env.BOOKS) for (const slug of process.env.BOOKS.split(" ").filter((x) => x.startsWith(l + "/")).map((x) => x.slice(3))) {
+      const g = await page(); await go(g, `${R}/${slug}`); await shot(g, `new-${l}-${slug}-1`);
+      const toc = await g.evaluate(async () => { const x = performance.getEntriesByType("resource").map((e) => e.name).find((e) => /toc\.json/.test(e)); const t = await (await fetch(x)).json(); return (t.chapters ?? t.divisions.flatMap((d) => d.chapters)).map((c) => c.number); });
+      for (const [i, n] of [toc[0], toc[1], toc[toc.length >> 1], toc.at(-1)].entries()) { await go(g, `${R}/${slug}/${n}`); await shot(g, `new-${l}-${slug}-${i + 2}`); ok((await g.evaluate(() => document.body.innerText.length)) > 300, `${l} ${slug}/${n} открывается`); }
+      await g.context().close();
+    }
+    if (LIVE && l === "ru") for (const slug of ["nectar-of-instruction", "nectar-of-devotion", "sri-isopanisad"]) {
+      const g = await page(); await g.addInitScript(() => { const A = window.Audio; window.__a = []; window.Audio = function (...x) { const a = new A(...x); window.__a.push(a); return a; }; });
+      await go(g, `${R}/${slug}/1`); await g.locator('[aria-label="Слушать"]').first().click({ timeout: 5000 }).catch(() => ok(false, `${slug}: нет кнопки «Слушать»`)); await wait(g, 12000);
+      const t = await g.evaluate(() => Math.max(0, ...window.__a.map((a) => a.currentTime))); ok(t > 1, `ru запись «${slug}» звучит: ${t.toFixed(1)} с`); await shot(g, `ru-play-${slug}`); await g.context().close();
+    }
     /* файл кода не пришёл (src/ui/guard.js): одна перезагрузка, потом экран с кнопкой, без круга */
-    for (const [n, u, kill] of [["файл пропал", R, 99], ["файл пропал один раз", R, 1]]) {
+    for (const [n, u, kill] of LIVE ? [] : [["файл пропал", R, 99], ["файл пропал один раз", R, 1]]) {
       const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: scale }), g = await c.newPage(); let loads = 0, left = kill;
       g.on("domcontentloaded", () => loads++);
       await g.route(/\/assets\/library-[^/]*\.js/, (r) => (left-- > 0 ? r.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html>" }) : r.continue()));

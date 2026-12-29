@@ -50,7 +50,7 @@ export function BookHeroCard({ book, topLeft, onOpen, flash, onMenuSelect, prese
           display: "flex", flexDirection: "column", justifyContent: "flex-end",
         }}>
         {n === 0 && <CoverFallback dark />}
-        {book.jacket && <img src={book.jacket} alt={bookFullTitle(book)} decoding="async" draggable={false} className="lib-jacket" />}
+        {book.jacket && <><img src={book.jacket} alt="" aria-hidden decoding="async" draggable={false} className="lib-jacket-back" /><span className="lib-jacket"><img src={book.jacket} alt={bookFullTitle(book)} decoding="async" draggable={false} /></span></>}
         {book.covers.map((src, i) => (
           <img key={src} src={src} alt={bookFullTitle(book)} loading={i === 0 ? "eager" : "lazy"} decoding="async" draggable={false}
             style={{ position: "absolute", inset: 0, height: "100%", width: "100%", objectFit: "cover", opacity: i === idx ? 1 : 0, transition: "opacity .35s var(--ease-ios)" }} />
