@@ -14,6 +14,8 @@
   "wk-own": {"en": "Written by him", "ru": "Написал сам"},
   "wk-notes": {"en": "Commentaries and translations", "ru": "Комментарии и переводы"},
   "wk-editions": {"en": "Published by him", "ru": "Издал"},
+  "wk-journals": {"en": "Journals", "ru": "Журналы"},
+  "wk-full": {"en": "Full text", "ru": "Полный текст"},
   "wk-all": {"en": "Show all", "ru": "Показать все"},
   "wk-none": {"en": "Nothing found", "ru": "Ничего не найдено"}
 }

@@ -4,7 +4,6 @@
  */
 import type { Words } from "../heads";
 import { by, date, esc, filled, picture, PLAY, quoted, set, verse, w, widthsOf, type Block, type Ctx } from "../kit";
-import works from "../content/bhaktivinoda/works.json";
 
 interface Stop { at: [number, number]; year: Words; name: Words; text: Words }
 interface Hour { label: Words; translit: string; text: Words; ref: Words }
@@ -43,11 +42,6 @@ export const blocks: Record<string, Block> = {
   "bv-home": (c, s) => `<div class="wrap"><div class="bv-steps">${(s.items ?? []).map((x) => `<figure>${picture(c, x.media!, "(max-width: 734px) 88vw, 60vw")}${note(c, x.text)}</figure>`).join("")}<div class="bv-tell">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p></div></div></div>`,
   /** Рукопись: лист идёт в рамке вслед за чтением. */
   "bv-hand": (c, s) => `<div class="bv-page"><figure><div class="bv-frame">${picture(c, s.media!, "(max-width: 734px) 120vw, 640px")}</div></figure><div class="rise">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p></div></div>`,
-  /** Книги: главные крупно, весь список по годам открывается под ними. */
-  "bv-shelf": (c, s) => {
-    const l = c.lang;
-    return `<div class="wrap"><div class="narrow bv-books-head rise"><h2 class="head">${w(c, s.title)}</h2>${verse(c, s.cite!)}</div><ol class="bv-main">${works.main.map((x) => `<li><i>${x.year}</i><b>${set(x.name[l], l)}</b></li>`).join("")}</ol><details><summary><span class="pill quiet">${w(c, s.play)}</span></summary><ol class="bv-all">${works.all.map((x) => `<li><i>${x.year}</i><ul>${x.names.map((n) => `<li>${set(n[l], l)}</li>`).join("")}</ul></li>`).join("")}</ol></details></div>`;
-  },
   /** Книга 1896 года поворачивается к читателю титульным листом. */
   "bv-tome": (c, s) => `<div class="bv-west"><div class="bv-tome"><div class="bv-block">${picture(c, s.media!, "(max-width: 734px) 64vw, 420px")}<i aria-hidden="true"></i></div></div><div class="bv-said">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p>${read(c, s.own)}${(s.cites ?? []).map((k) => `<div class="rise">${verse(c, k)}</div>`).join("")}</div></div>`,
   /** Страны из его слов загораются по одной, под каждой город и день, когда туда пришёл Шрила Прабхупада. */
