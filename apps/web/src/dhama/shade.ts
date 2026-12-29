@@ -8,6 +8,7 @@
  */
 import { easel, report } from "./gauge";
 import { CITIES } from "./globeData";
+import { tape, taped, type Tape } from "./tape";
 import { WATERS } from "./waters";
 
 const TAU = Math.PI * 2, DEG = Math.PI / 180;
@@ -26,6 +27,13 @@ float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); r
 float fbm(vec2 p) { float a = .5, s = 0.; for (int i = 0; i < 5; i++) { s += a * vn(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 7.1; a *= .5; } return s; }
 float stars(vec2 q, float n) { vec2 g = q / n, i = floor(g), f = fract(g) - .5; float r = h1(i + 3.7); vec2 d = f - (vec2(h1(i + 11.), h1(i + 23.)) - .5) * .7; float b = step(.62, r) * (r - .62) * 2.6; return b * (.75 + .25 * sin(T * (1. + r * 2.) + r * 40.)) * exp(-dot(d, d) * n * n * 1.1); }
 void fin(vec3 c) { c = max(c, 0.) * .7; float l = dot(c, vec3(.3, .59, .11)); c = max(mix(vec3(l), c, 1.24), 0.); c = c * (2.51 * c + .03) / (c * (2.43 * c + .59) + .14); c = pow(clamp(c, 0., 1.), vec3(.4545)); c += (h1(gl_FragCoord.xy + fract(T) * 61.) - .5) / 200.; o = vec4(c * step(.0042, max(c.r, max(c.g, c.b))), 1.); }
+`;
+
+/** Две ленты в шейдере сцены: F — доля следующего кадра и видимость первой, то же у второй. */
+export const REELS = `
+uniform sampler2D tP, tQ, tU, tV; uniform vec4 F;
+vec3 reel1(vec2 u) { return mix(texture(tP, u).rgb, texture(tQ, u).rgb, F.x); }
+vec3 reel2(vec2 u) { return mix(texture(tU, u).rgb, texture(tV, u).rgb, F.z); }
 `;
 
 /* ── Земля. A — середина, радиус и сила края; B — долгота и широта к зрителю, ход света, вид: 0 — имя по городам, 1 — дхарма, 2 — Земля и четырнадцать кругосветных путей (ход света — сколько пройдено) ── */
@@ -108,9 +116,11 @@ void main() {
 /** Четырнадцать раз вокруг земного шара: первый круг идёт под первыми двумя мыслями, остальные — под третьей. Число в словах сцены идёт вместе с ними. */
 export const ROUNDS = 14; let told = -1;
 export const rounds = (p: number): number => { const n = p < 0.56 ? cl(p / 0.5) : 1 + (ROUNDS - 1) * cl((p - 0.56) / 0.32); const k = Math.max(1, Math.floor(n + 0.001)); if (k !== told) { told = k; document.querySelectorAll("[data-rounds]").forEach((x) => { x.textContent = x.getAttribute("data-rounds")!.split("|")[k === 1 ? 0 : k < 5 ? 1 : 2].replace("#", String(k)); }); } return n; };
-export type Params = { A: number[]; B?: number[]; D?: number[] };
+/** R — до двух лент сразу: которая из reels, кадр (дробный: соседние кадры смешиваются), насколько видна, идёт ли по кругу. */
+export type Roll = [reel: number, frame: number, seen: number, loop?: boolean];
+export type Params = { A: number[]; B?: number[]; D?: number[]; R?: (Roll | null)[] };
 /** pics — свои картинки сцены (tX, tY, tZ): они приходят вместе с ней; dense — точность холста не уменьшается: на нём фотография. */
-export interface Shade { key: string; frag: string; tex?: boolean; scale: number; over?: boolean; dense?: boolean; pics?: () => Promise<TexImageSource>[]; set: (w: number, h: number, p: number, t: number, y?: number, room?: number) => Params }
+export interface Shade { key: string; frag: string; tex?: boolean; scale: number; over?: boolean; dense?: boolean; pics?: () => Promise<TexImageSource>[]; /** ленты сцены по порядку, в котором они нужны (tape.ts); в шейдере их берут reel1() и reel2(), а F говорит, насколько они уже видны */ reels?: () => string[]; set: (w: number, h: number, p: number, t: number, y?: number, room?: number) => Params }
 
 export const SHADES: Record<"orbit" | "globe" | "dharma" | "hidden" | "name" | "voyage", Shade> = {
   ...WATERS,
@@ -138,7 +148,9 @@ function cities() {
  *  собираются один раз, пока открыт первый экран, снимки Земли ложатся в видеопамять по одному, а сцены передают холст друг другу. */
 /** area — часть холста (снизу слева), на которой стоит сцена; fix — холст в размер экрана, один на все сцены широкого экрана. */
 export interface Studio { canvas: HTMLCanvasElement; fix: () => boolean; area: (w: number, h: number) => void; want: (s: Shade) => void; ready: (s: Shade) => boolean; dead: (s?: Shade) => boolean; on: (f: () => void) => () => void; paint: (s: Shade, w: number, h: number, p: number, t: number, y?: number, room?: number, grow?: number) => void; free: () => void; count: () => Record<string, unknown> }
-interface Kit { pr: WebGLProgram; f: WebGLShader; built: boolean; tex: boolean; own?: WebGLTexture[]; wait: number; at?: number; cold?: boolean; D?: WebGLUniformLocation | null; S?: WebGLUniformLocation | null; K?: WebGLUniformLocation | null; P?: WebGLUniformLocation | null; T?: WebGLUniformLocation | null; A?: WebGLUniformLocation | null; B?: WebGLUniformLocation | null }
+/** Одна лента в видеопамяти: два соседних кадра и какие они; seen — как давно она показана. */
+interface Spool { tape: Tape; tex: WebGLTexture[]; idx: [number, number]; mix: number; seen: number; last: number }
+interface Kit { spools?: Spool[]; F?: WebGLUniformLocation | null; pr: WebGLProgram; f: WebGLShader; built: boolean; tex: boolean; own?: WebGLTexture[]; wait: number; at?: number; cold?: boolean; D?: WebGLUniformLocation | null; S?: WebGLUniformLocation | null; K?: WebGLUniformLocation | null; P?: WebGLUniformLocation | null; T?: WebGLUniformLocation | null; A?: WebGLUniformLocation | null; B?: WebGLUniformLocation | null }
 let shop: Studio | null | undefined;
 export function studio(): Studio | null {
   if (shop !== undefined) return shop; const canvas = easel(); canvas.width = canvas.height = 1; canvas.setAttribute("aria-hidden", "true");
@@ -161,18 +173,30 @@ export function studio(): Studio | null {
         for (const [k, v] of [[g.TEXTURE_WRAP_S, i === 2 ? g.REPEAT : g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, i === 2 ? g.LINEAR : g.LINEAR_MIPMAP_LINEAR]]) g.texParameteri(g.TEXTURE_2D, k, v);
         if (typeof ImageBitmap !== "undefined" && im instanceof ImageBitmap) im.close(); kit.own.push(t);
       }
-      g.useProgram(kit.pr); using = null; ["tX", "tY", "tZ"].forEach((n, i) => g.uniform1i(U(n), 3 + i)); kit.wait = 0; kit.at = performance.now(); spareRoom(kit); tell();
+      g.useProgram(kit.pr); using = null; ["tX", "tY", "tZ"].forEach((n, i) => g.uniform1i(U(n), 3 + i)); ["tP", "tQ", "tU", "tV"].forEach((n, i) => g.uniform1i(U(n), 6 + i)); kit.wait = 0; kit.at = performance.now(); spareRoom(kit); tell(); void wind(s, kit);
     } catch { kit.wait = 2; lost.add(s.key); tell(); }
   };
+  /** Ленты сцены: файлы приходят один за другим, пока сцена ещё далеко. Каждая держит в видеопамяти два соседних кадра. */
+  const wind = async (s: Shade, kit: Kit) => { if (!s.reels || !taped() || kit.spools?.length) return; kit.spools = s.reels().map((x) => ({ tape: tape(x), tex: [], idx: [-1, -1], mix: 0, seen: 0, last: 0 })); for (const x of kit.spools) { if (gone || kit.cold) return; await x.tape.load(); } };
+  const unwind = (kit: Kit) => { kit.spools?.forEach((x) => { x.tape.rest(); x.tex.forEach((t) => g.deleteTexture(t)); }); kit.spools = undefined; };
+  /** Кадр ленты на свои места: i и i + 1. Пока нужного нет, стоит прежний. Отдаёт долю следующего и видимость. */
+  const thread = (kit: Kit, roll: Roll | null | undefined, unit: number, now: number): [number, number] => {
+    const x = roll && kit.spools?.[roll[0]], n = x ? x.tape.count() : 0; if (!roll || !x || !n) return [0, 0]; const loop = !!roll[3], f = loop ? ((roll[1] % n) + n) % n : cl(roll[1], 0, n - 1), i = Math.floor(f), j = loop ? (i + 1) % n : Math.min(n - 1, i + 1); x.tape.aim(i, loop);
+    const put = (k: number, spot: 0 | 1) => { const im = x.tape.frame(k); if (!im) return false; const first = !x.tex[spot]; if (first) x.tex[spot] = g.createTexture()!; g.activeTexture(g.TEXTURE0 + unit + spot); g.bindTexture(g.TEXTURE_2D, x.tex[spot]); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im); if (first) for (const [a, b] of [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR]]) g.texParameteri(g.TEXTURE_2D, a, b); x.idx[spot] = k; return true; };
+    if (x.idx[0] !== i && x.idx[1] !== i) put(i, x.idx[0] === j ? 1 : 0); const a = x.idx[0] === i ? 0 : x.idx[1] === i ? 1 : -1;
+    if (a >= 0) { const b = (1 - a) as 0 | 1, ok = i === j || x.idx[b] === j || put(j, b); x.mix = ok && i !== j ? (a ? 1 - (f - i) : f - i) : a; }
+    if (!x.tex[0] && !x.tex[1]) return [0, 0]; const other = x.tex[0] ?? x.tex[1]; for (const k of [0, 1]) { g.activeTexture(g.TEXTURE0 + unit + k); g.bindTexture(g.TEXTURE_2D, x.tex[k] ?? other); }
+    x.seen = now - x.last > 1 ? (x.seen ? 1 : 0.02) : Math.min(1, x.seen + (now - x.last) / 0.5); x.last = now; return [x.mix, x.seen * roll[2]];   // первый раз лента проступает из картины за полсекунды
+  };
   /** Картины далёких сцен уходят из видеопамяти: на телефоне держатся две последние, на Маке четыре. Вернулся читатель — они лягут снова, за четыре экрана до сцены. */
-  const spareRoom = (mine: Kit) => { const held = [...kits.values()].filter((k) => k !== mine && k !== using && k.own?.length && !k.wait).sort((x, y) => (x.at ?? 0) - (y.at ?? 0)); while (held.length > (window.innerWidth < 735 ? 1 : 3)) { const k = held.shift()!; k.own!.forEach((x) => g.deleteTexture(x)); k.own = []; k.wait = 1; k.cold = true; } };
+  const spareRoom = (mine: Kit) => { const held = [...kits.values()].filter((k) => k !== mine && k !== using && k.own?.length && !k.wait).sort((x, y) => (x.at ?? 0) - (y.at ?? 0)); while (held.length > (window.innerWidth < 735 ? 1 : 3)) { const k = held.shift()!; k.own!.forEach((x) => g.deleteTexture(x)); unwind(k); k.own = []; k.wait = 1; k.cold = true; } };
   const want = (s: Shade) => {
     if (gone) return; if (s.tex) load(); const had = kits.get(s.key); if (had) { if (had.cold && s.pics) { had.cold = false; const pr = had.pr; void dress(s, had, (n) => g.getUniformLocation(pr, n)); } return; }
     const pr = g.createProgram(), v = make(g.VERTEX_SHADER, "#version 300 es\nvoid main() { vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2. - 1., 0., 1.); }"), f = make(g.FRAGMENT_SHADER, HEAD + s.frag); if (!pr) { fail(); return; } g.attachShader(pr, v); g.attachShader(pr, f); g.linkProgram(pr); g.flush(); const kit: Kit = { pr, f, built: false, tex: !!s.tex, wait: s.pics ? 1 : 0 }; kits.set(s.key, kit);
     const wait = () => {   // первый вопрос видеопроцессору — не сразу: любой ответ страница ждёт стоя
       if (gone) return; if (side && !g.getProgramParameter(pr, side.COMPLETION_STATUS_KHR)) { setTimeout(wait, 120); return; }
       if (!g.getProgramParameter(pr, g.LINK_STATUS)) { if (!g.isContextLost()) console.warn("shade", s.key, g.getShaderInfoLog(f)); fail(); return; }
-      const U = (n: string) => g.getUniformLocation(pr, n); Object.assign(kit, { S: U("S"), K: U("K"), P: U("P"), T: U("T"), A: U("A"), B: U("B"), D: U("D") }); if (s.pics) void dress(s, kit, U); g.useProgram(pr); using = kit; if (s.tex) ["tL", "tF", "tC"].forEach((n, i) => g.uniform1i(U(n), i)); g.viewport(0, 0, 1, 1); g.drawArrays(g.TRIANGLES, 0, 3); kit.built = true; if (s.tex) void earth(); tell();   // один кадр в точку: первый настоящий уже ничего не собирает
+      const U = (n: string) => g.getUniformLocation(pr, n); Object.assign(kit, { S: U("S"), K: U("K"), P: U("P"), T: U("T"), A: U("A"), B: U("B"), D: U("D"), F: U("F") }); if (s.pics) void dress(s, kit, U); g.useProgram(pr); using = kit; if (s.tex) ["tL", "tF", "tC"].forEach((n, i) => g.uniform1i(U(n), i)); g.viewport(0, 0, 1, 1); g.drawArrays(g.TRIANGLES, 0, 3); kit.built = true; if (s.tex) void earth(); tell();   // один кадр в точку: первый настоящий уже ничего не собирает
     };
     setTimeout(wait, 900);
   };
@@ -180,7 +204,7 @@ export function studio(): Studio | null {
     canvas, want, area: (w, h) => { aw = w; ah = h; },
     fix: () => { const w = window.innerWidth, h = window.innerHeight; if (w < 1069) return false; const k = `${w}x${h}`; if (k !== fixed) { fixed = k; const d = Math.min(window.devicePixelRatio || 1, Math.sqrt(2.4e6 / (w * h))); canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); } return true; },
     dead: (s) => gone || (!!s && lost.has(s.key)), ready: (s) => { const k = kits.get(s.key); return !gone && !!k?.built && (!k.tex || maps === 3) && !k.wait; }, on: (f) => { ears.add(f); return () => { ears.delete(f); }; },
-    paint: (s, w, h, p, t, y, room, grow = 1) => { const k = kits.get(s.key); if (!k?.built || gone) return; const m = s.set(w, s.over ? h : h * grow, p, t, y, (room ?? h) * grow); k.at = t * 1000; if (using !== k) { g.useProgram(k.pr); using = k; k.own?.forEach((x, i) => { g.activeTexture(g.TEXTURE3 + i); g.bindTexture(g.TEXTURE_2D, x); }); } g.viewport(0, 0, aw, ah); g.uniform2f(k.S!, w, h); g.uniform1f(k.K!, ah / h); g.uniform1f(k.P!, p); g.uniform1f(k.T!, t % 900); g.uniform4fv(k.A!, m.A.concat([0, 0, 0, 0]).slice(0, 4)); g.uniform4fv(k.B!, (m.B ?? []).concat([0, 0, 0, 0]).slice(0, 4)); if (m.D && k.D) g.uniform4fv(k.D, m.D); g.drawArrays(g.TRIANGLES, 0, 3); },
+    paint: (s, w, h, p, t, y, room, grow = 1) => { const k = kits.get(s.key); if (!k?.built || gone) return; const m = s.set(w, s.over ? h : h * grow, p, t, y, (room ?? h) * grow); k.at = t * 1000; if (using !== k) { g.useProgram(k.pr); using = k; k.own?.forEach((x, i) => { g.activeTexture(g.TEXTURE3 + i); g.bindTexture(g.TEXTURE_2D, x); }); } g.viewport(0, 0, aw, ah); g.uniform2f(k.S!, w, h); g.uniform1f(k.K!, ah / h); g.uniform1f(k.P!, p); g.uniform1f(k.T!, t % 900); g.uniform4fv(k.A!, m.A.concat([0, 0, 0, 0]).slice(0, 4)); g.uniform4fv(k.B!, (m.B ?? []).concat([0, 0, 0, 0]).slice(0, 4)); if (m.D && k.D) g.uniform4fv(k.D, m.D); if (k.F) g.uniform4fv(k.F, [...thread(k, m.R?.[0], 6, t), ...thread(k, m.R?.[1], 8, t)]); g.drawArrays(g.TRIANGLES, 0, 3); },
     count: () => ({ lost: gone, scenes: [...kits].filter(([, k]) => k.built).map(([n]) => n), waiting: [...kits].filter(([, k]) => !k.built || k.wait).map(([n]) => n), textures: maps + [...kits.values()].reduce((n, k) => n + (k.own?.length ?? 0), 0) }),
     free: () => { gone = true; ears.clear(); canvas.remove(); g.getExtension("WEBGL_lose_context")?.loseContext(); shop = undefined; },
   });

@@ -22,7 +22,7 @@ import { SCRIPTURE_VOICE } from "../ui/voice";
 import { meter } from "./meter"; import { Wave, type Turn } from "./turn"; import { Ocean, type Tide } from "./ocean"; import { Canvas, GlobeCanvas, Loop, Pin, River, calm, entry, progress, step as at } from "./stage";
 import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName, useColumns } from "./galleries";
 import { Course, Lineup } from "./course";
-import { Numbers } from "./numbers"; import { flatNames, names } from "./names";
+import { Numbers } from "./numbers"; import { dust, dusty, flatNames, names } from "./names";
 import { Vision, flatDraws, rehearseScenes, type VisionFx, type VisionPart } from "./visions";
 import { english, setLang, t, tr, useLang, inRussian } from "./lang";
 import { warmFlora } from "./flora"; import { warmShades } from "./shade"; import { warmBrushes } from "./brushes";
@@ -345,7 +345,7 @@ function Prophecy({ s }: { s: Extract<Scene, { t: "prophecy" }> }) {
 function Union({ text, sign }: { text: string; sign: string | null }) {
   const parts = (text.match(/[^.!?]+(?:[.!?]+[»“”’]*)+/g) ?? [text]).map((x) => x.trim()), l = english() ? "en" : "ru", fig = useRef<HTMLElement>(null), foot = useRef<number>(0.55);
   useEffect(() => { const f = fig.current, st = f?.parentElement; if (!f || !st) return; const see = () => { foot.current = Math.min(0.74, Math.max(0.36, (f.offsetTop + parseFloat(getComputedStyle(f).paddingTop)) / Math.max(1, st.clientHeight))); }; const ro = new ResizeObserver(see); ro.observe(f); ro.observe(st); see(); return () => ro.disconnect(); }, [text]);
-  const [shade, draw] = useMemo(() => [names(l, () => foot.current), flatNames(l, () => foot.current)] as const, [l]);
+  const [shade, draw] = useMemo(() => [dusty(l) ? dust(() => foot.current) : names(l, () => foot.current), flatNames(l, () => foot.current)] as const, [l]);
   return (
     <Pin len={3.7} steps={parts.length} className="mds-union" label={t("Харе Кришна. Гауранга")}>
       <Canvas draw={draw} shade={shade} className="mds-canvas-full" lead={0.1} />
