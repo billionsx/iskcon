@@ -767,7 +767,7 @@
   .mds-way-say { justify-items: stretch; text-align: left; } .mds-way-say .mds-src { justify-items: start; } .mds-way-say :is(blockquote, ul) { text-wrap: balance; }
 
 }
-@media (max-width: 734px) and (max-height: 700px) {.mds-way-pic { max-height: 24svh; margin-bottom: 12px; } .mds-way .mds-stage::after { height: 64px; } }
+@media (max-width: 734px) and (max-height: 700px) {.mds-way-pic { max-height: 24svh; margin-bottom: 12px; } .mds-way .mds-stage::after { height: 64px; } .mds-way-line { bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); } }   /* чёрточки ступеней не касаются ссылки */
 
 /* парампара: одна нить, 32 звена */
 /* парампара не кончается на тридцать втором имени: нить идёт дальше (слово владельца 28.12.2026: «До Шрилы Прабхупады и дальше») */
