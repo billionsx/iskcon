@@ -108,7 +108,7 @@ export function Course({ root, page, onBack, onLang, part: open1 = 0, parts: own
     seek.current = (hash) => find(hash)?.el ?? null; const mark = (k: number) => ctl.current?.place(k); let pinned = false;
     const line = new IntersectionObserver((es) => {
       const e = es.filter((x) => x.isIntersecting).pop(); if (!e) { if (el.scrollTop < el.clientHeight * 0.5) { here = part = -1; mark(-1); setSkip(null); pinned = false; } return; }
-      here = kids.indexOf(e.target as HTMLElement); part = partOf(here); pinned = kids[here].matches(".mds-pin") || !!kids[here].querySelector(".mds-pin"); const tall = e.boundingClientRect.height > el.clientHeight * 3.4; setSkip(tall ? kids[here + 1] ?? null : null);
+      here = kids.indexOf(e.target as HTMLElement); part = partOf(here); pinned = kids[here].matches(".mds-pin") || !!kids[here].querySelector(".mds-pin"); const tall = e.boundingClientRect.height > el.clientHeight * 3.4; setSkip(tall && pinned ? kids[here + 1] ?? null : null);
       const p = m.parts[part]; mark(open1 ? (p ? p.inner.filter((x) => room(x.el) <= here).length - 1 : -1) : part);
     }, { root: el, rootMargin: "-42% 0px -57.8% 0px" }); kids.forEach((k) => line.observe(k));
     /* строка страницы парит всегда; над сценой во весь экран она уходит, пока читают вниз, чтобы ничего в ней не закрыть. Место и адрес пишутся, когда страница встала */
