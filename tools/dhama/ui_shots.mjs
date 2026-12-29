@@ -17,7 +17,7 @@ if (want.has("words")) {   // ни одно слово и ни одна ссыл
 for (const size of sizes.split(",")) {
   const [w, h] = size.split("x").map(Number), touch = w < 1000, c = await b.newContext({ colorScheme: want.has("dark") ? "dark" : "light", viewport: { width: w, height: h }, deviceScaleFactor: w < 800 ? 2 : 1, hasTouch: touch, isMobile: touch && process.env.ENGINE !== "webkit" });
   for (const path of paths.split(",")) {
-    const p = await c.newPage(), tag = `${w}${path.replace(/\//g, "-")}`; p.on("pageerror", (e) => log.push(`${tag} ОШИБКА ${e.message.slice(0, 200)}`));
+    const tag = `${w}${path.replace(/\//g, "-")}`; let p = await c.newPage(); p.on("pageerror", (e) => log.push(`${tag} ОШИБКА ${e.message.slice(0, 200)}`));
     await p.goto("http://localhost:8098" + path); if (!await p.waitForSelector(".gn-bar", { timeout: 20000 }).catch(() => null)) { log.push(`${tag} ОШИБКА: меню нет; ${(await p.evaluate(() => document.body.innerText)).slice(0, 200)}`); await p.screenshot({ path: `${OUT}/${tag}-нет.jpg`, type: "jpeg" }); await p.close(); continue; } await p.waitForTimeout(3500);
     const snap = async (n, o = {}) => { await p.screenshot({ path: `${OUT}/${tag}-${n}.jpg`, type: "jpeg", quality: 84, ...o }).catch((e) => log.push(`${tag} ОШИБКА снимка ${n}: ${e.message.split("\n")[0]}`)); };
     const box = (s, n = 40) => p.evaluate(([s, n]) => [...document.querySelectorAll(s)].filter((e) => e.getBoundingClientRect().width > 0 && getComputedStyle(e).visibility === "visible").slice(0, n).map((e) => { const r = e.getBoundingClientRect(), x = getComputedStyle(e); return `${s} ${[r.x, r.y, r.width, r.height].map((v) => +v.toFixed(1)).join(",")} ${x.fontSize}/${x.lineHeight} ${x.letterSpacing} ${x.fontWeight} ${x.color} ${e.textContent.trim().slice(0, 24)}`; }), [s, n]);
@@ -56,10 +56,10 @@ for (const size of sizes.split(",")) {
     }
     if (want.has("page")) {   // вся страница по экрану
       const H = await p.evaluate(() => (document.querySelector(".mds") ?? document.scrollingElement).scrollHeight), step = Math.round(h * 0.9); let k = 0; log.push(`${tag} высота ${H}, экранов ${(H / h).toFixed(1)}`);
-      for (let y = 0; y < H - h * 0.2 && k < Number(process.env.MAX || 110); y += step, k++) { await roll(y); await p.waitForTimeout(900); await snap(`p${String(k).padStart(2, "0")}`); }
+      for (let y = 0; y < H - h * 0.2 && k < Number(process.env.MAX || 110); y += step, k++) { try { await roll(y); await p.waitForTimeout(900); } catch { log.push(`${tag} страница упала на экране ${k}`); await p.close().catch(() => {}); p = await c.newPage(); await p.goto("http://localhost:8098" + path); await p.waitForSelector(".gf", { timeout: 40000 }); await p.waitForTimeout(2500); await roll(y); await p.waitForTimeout(1200); } await snap(`p${String(k).padStart(2, "0")}`); }
     }
     await p.close();
   }
   await c.close();
 }
-fs.writeFileSync(`${OUT}/log.txt`, log.join("\n")); console.log(log.filter((x) => /ОШИБКА|высота|клавиши|ссылок|за краем/.test(x)).join("\n")); await b.close(); srv.kill(); process.exit(0);
+fs.writeFileSync(`${OUT}/log.txt`, log.join("\n")); console.log(log.filter((x) => /ОШИБКА|упала|высота|клавиши|ссылок|за краем/.test(x)).join("\n")); await b.close(); srv.kill(); process.exit(0);
