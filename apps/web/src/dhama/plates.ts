@@ -37,6 +37,12 @@ import gauM from "./worlds/gauranga-m.webp";
 import gauD from "./worlds/gauranga-d.webp";
 import stringsM from "./worlds/strings-m.webp";
 import stringsD from "./worlds/strings-d.webp";
+import holyM from "./worlds/holy-m.webp";
+import holyD from "./worlds/holy-d.webp";
+import voiceM from "./worlds/voice-m.webp";
+import voiceD from "./worlds/voice-d.webp";
+import holyReelM from "./reels/holy-m.mp4";
+import holyReelD from "./reels/holy-d.mp4";
 import gauReelM from "./reels/gauranga-m.mp4";
 import gauReelD from "./reels/gauranga-d.mp4";
 import vrajaReel from "./reels/vraja-d.mp4";
@@ -170,6 +176,18 @@ void main() {
   c *= edge * mix(.4, 1., B.y); o = vec4(max(c + (h1(gl_FragCoord.xy) - .5) / 255., 0.), 1.);
 }`;
 
+/* Святое имя (слово владельца «Ставить Святое имя», 29.12.2026): звук, हरे कृष्ण, ХАРЕ КРИШНА, HARE KRISHNA; струны расходятся в золотой и синий свет, и из него выходят Шримати Радхарани и Кришна.
+   Они стоят целиком: у кадра нет края, его свет продолжается за ним и гаснет сам. Когда движение кончилось, лента уступает место той же картине в полной чёткости (B.x). Остальное как у GAURANGA */
+const HOLY = REELS + `
+uniform vec4 D;
+void main() {
+  vec2 q = at(), v = (q - A.xy) / A.zw; if (v.y < 0. || v.y > 1.) { o = vec4(0., 0., 0., 1.); return; }
+  float out_ = max(max(-v.x, v.x - 1.), 0.); vec2 u = vec2(clamp(v.x, .004, .996), v.y);
+  vec3 last = texture(tY, u).rgb, c = mix(mix(texture(tX, u).rgb, reel1(u), F.y), last, B.x);
+  float edge = D.z > .5 ? smoothstep(0., .06, u.y) * smoothstep(1., .9, u.y) * smoothstep(0., .1, u.x) : smoothstep(0., .03, u.y) * smoothstep(D.y, min(D.x, D.y - 12.), q.y) * smoothstep(.24, 0., out_);
+  o = vec4(max(c * edge * mix(.4, 1., B.y) + (h1(gl_FragCoord.xy) - .5) / 255., 0.), 1.);
+}`;
+
 /** Картина закрывает место от верха сцены до первой строки (foot) и остаётся в своих пропорциях; fx, fy — какая её точка стоит в середине. */
 interface Seat { m: [number, number]; d: [number, number]; at: { m: [number, number]; d: [number, number] }; foot: number; size: number; shift: number; low: number; dark: number; field: number; sky?: number; pull?: number; fit?: number; cap?: number }
 const seat = (s: Seat, w: number, h: number, near: number): Pick<Params, "A" | "D"> => {
@@ -200,12 +218,22 @@ PLATES.union = { get key() { return wide() ? "gauranga-d" : "gauranga-m"; }, fra
   const room = h * 0.62 - 2, near = sm((sung(p) - 118) / 34), fit = ([a, z]: number[], air: number, up: number) => { const W = Math.min(w, (room - air) / ((z - a) * 1.433)), H = W * 1.433; const top = (room - (z - a) * H) * up; return [W, top - a * H, top + (z - a) * H]; };
   const a = fit([0.125, 0.69], 24, 0.35), z = fit([0.25, 0.58], 36, 0.45), [W, y, low] = a.map((x, i) => x + (z[i] - x) * near); return { A: [(w - W) / 2, y, W, W * 1.433], B, D: [low, room, 0, 0], R };
 } };
+/** Место снятого движения на стоячем экране. keys: с какого кадра что стоит целиком — [кадр, верх, низ в долях кадра, воздух, какая доля воздуха сверху]; между ними камера подходит плавно. */
+const stand = (w: number, room: number, f: number, keys: [number, number, number, number, number, number?][], tall: number): [number[], number] => {
+  const at = keys.map(([, a, z, air, up]) => { const W = Math.min(w, (room - air) / ((z - a) * tall)), H = W * tall, top = (room - (z - a) * H) * up; return [W, top - a * H, top + (z - a) * H]; });
+  let now = at[0]; keys.forEach(([from, , , , , run = 34], i) => { if (!i) return; const k = sm((f - from) / run); now = now.map((x, n) => x + (at[i][n] - x) * k); }); return [[(w - now[0]) / 2, now[1], now[0], now[0] * tall], now[2]];
+};
+PLATES.name = { get key() { return wide() ? "holy-d" : "holy-m"; }, frag: HOLY, scale: 2, dense: true, pics: () => (wide() ? [voiceD, holyD] : [voiceM, holyM]).map(bitmap), reels: () => [wide() ? holyReelD : holyReelM], set: (w, h, p) => {
+  const f = taped() ? 40 + 481 * cl(p / 0.97) : 521, B = [sm((f - 440) / 40), sm((p + 0.06) / 0.1), 0, 0], R: (Roll | null)[] = [[0, wide() ? f / 2 : f, 1]];   // 522 кадра; на Маке в ленте каждый второй
+  if (wide()) { const W = Math.min(Math.max(w, h * 1.811), w * 1.02), H = W / 1.811; return { A: [w - W, (h - H) / 2, W, H], B, D: [0.4, h, 1, 0], R }; }
+  const room = h * 0.62 - 2, [A, low] = stand(w, room, f, [[0, 0.125, 0.69, 24, 0.35], [130, 0.25, 0.58, 36, 0.45], [303, 0.085, 0.925, 12, 0.7, 60]], 1.433); return { A, B, D: [low, room, 0, 0], R };
+} };
 PLATES.candles = make("candles", CANDLES, () => [wide() ? candlesD : candlesM], { m: [1300, 1300], d: [1300, 1300], at: { m: [0.5, 0.47], d: [0.5, 0.5] }, foot: 0.6, size: 0.585, shift: 0, low: 0, dark: 0, field: 0.45, sky: 20, pull: 0.05, fit: 1.04 }, (p) => [p * 11.8, sm((p + 0.06) / 0.07), 0, 0]);
 /** Простой холст: та же картина без движения воды. */
 const still = new Map<string, HTMLImageElement>();
 const load = (src: string) => { let i = still.get(src); if (!i) { i = new Image(); i.src = src; i.onload = () => window.dispatchEvent(new Event("mds-flora")); still.set(src, i); } return i; };
 export const flatPlate = (fx: string): Draw => (g, w, h, p) => {
-  const big = wide(), files: Record<string, string[]> = { wait: [big ? groveD : groveM], pillars: [big ? pillarsD : pillarsM], drop: big ? [dropD, nectarD] : [dropM, nectarM], seed: big ? [sproutD, bimbaD] : [sproutM, bimbaM], one: big ? [treeD, fruitD] : [treeM, fruitM], tree: [big ? isleD : isleM], lotuses: big ? [vrajaD, navaD] : [vrajaM, navaM], union: [big ? gauD : gauM] }; const v = PLATES[fx].set(w, h, p, 0), [x, y, W, V] = v.A; g.clearRect(0, 0, w, h);
+  const big = wide(), files: Record<string, string[]> = { wait: [big ? groveD : groveM], pillars: [big ? pillarsD : pillarsM], drop: big ? [dropD, nectarD] : [dropM, nectarM], seed: big ? [sproutD, bimbaD] : [sproutM, bimbaM], one: big ? [treeD, fruitD] : [treeM, fruitM], tree: [big ? isleD : isleM], lotuses: big ? [vrajaD, navaD] : [vrajaM, navaM], union: [big ? gauD : gauM], name: [big ? holyD : holyM] }; const v = PLATES[fx].set(w, h, p, 0), [x, y, W, V] = v.A; g.clearRect(0, 0, w, h);
   if (fx === "dawn") { const im = load(big ? dawnD : dawnM), t = v.B![0], a = Math.min(2, Math.floor(t)); if (im.complete && im.naturalWidth) { const iw = im.naturalWidth / 2, ih = im.naturalHeight / 2; [a, a + 1].forEach((n, i) => { g.globalAlpha = i ? t - a : 1; g.drawImage(im, (n % 2) * iw, Math.floor(n / 2) * ih, iw, ih, x, y, W, V); }); } }
   if (fx === "candles") { const im = load(big ? candlesD : candlesM), t = v.B![0]; if (im.complete && im.naturalWidth) { const s = im.naturalWidth / 3; g.globalCompositeOperation = "lighter"; [0, 1, 2, 3, 4, 6].forEach((k, n) => { g.globalAlpha = sm((t - k + 0.16) / 0.46 + (k ? 0 : 1)); g.drawImage(im, (n % 3) * s, Math.floor(n / 3) * s, s, s, x, y, W, V); }); g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; } }
   files[fx]?.forEach((f, i) => { const im = load(f); if (!im.complete || !im.naturalWidth) return; g.globalAlpha = i ? v.B![0] : 1; g.drawImage(im, x, y, W, V); }); g.globalAlpha = 1; const low = v.D![1], fade = g.createLinearGradient(0, low - h * 0.17, 0, low); fade.addColorStop(0, "rgba(0,0,0,0)"); fade.addColorStop(1, "rgb(0,0,0)"); g.fillStyle = fade; g.fillRect(0, low - h * 0.17, w, h);
