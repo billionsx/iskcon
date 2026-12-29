@@ -40,7 +40,7 @@ export const KINDS: [id: string, one: Pair, many: Pair][] = [
 const LANGS: Record<string, Pair> = { bn: { en: "Bengali", ru: "бенгали" }, sa: { en: "Sanskrit", ru: "санскрит" }, en: { en: "English", ru: "английский" }, ur: { en: "Urdu", ru: "урду" }, hi: { en: "Hindi", ru: "хинди" }, as: { en: "Assamese", ru: "ассамский" }, or: { en: "Odia", ru: "ория" } };
 const UI = {
   all: { en: "All works", ru: "Все труды" }, year: { en: "Year", ru: "Год" }, date: { en: "Date", ru: "Дата" }, lang: { en: "Language", ru: "Язык" }, source: { en: "Published in", ru: "Где напечатано" }, known: { en: "Known from", ru: "Откуда известно" }, inside: { en: "Collection", ru: "Сборник" }, ord: { en: "Number", ru: "Номер" }, part: { en: "Section", ru: "Раздел" },
-  read: { en: "Read", ru: "Читать" }, soon: { en: "The text is being prepared.", ru: "Текст готовится." }, prev: { en: "Previous", ru: "Предыдущий" }, next: { en: "Next", ru: "Следующий" }, find: { en: "Search the works", ru: "Поиск по трудам" }, none: { en: "Nothing found", ru: "Ничего не нашлось" }, text: { en: "Text", ru: "Текст" },
+  read: { en: "Read", ru: "Читать" }, soon: { en: "The text is being prepared.", ru: "Текст готовится." }, prev: { en: "Previous", ru: "Предыдущий" }, next: { en: "Next", ru: "Следующий" }, find: { en: "Search the works", ru: "Поиск по трудам" }, none: { en: "Nothing found", ru: "Ничего не нашлось" }, en: { en: "English translation", ru: "Английский перевод" },
   about: { en: "Every book, bhajan, article, speech and letter of the acharyas, each on its own page.", ru: "Каждая книга, бхаджан, статья, речь и письмо ачарьев на своей странице." },
 } satisfies Record<string, Pair>;
 
@@ -81,8 +81,13 @@ function index(l: Lang): string {
   return `<div class="works"><h1>${UI.all[l]}</h1><p class="about">${glue(UI.about[l])}</p><label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6"/><path d="M15.4 15.4L20 20"/></svg><input type="search" placeholder="${UI.find[l]}" aria-label="${UI.find[l]}" autocomplete="off" enterkeyhint="search"></label>`
     + Object.entries(ACHARYAS).map(([by, a]) => `<section id="${by}"><h2>${a.name[l]}</h2>${KINDS.map((k) => group(by, k)).join("")}</section>`).join("") + `<p class="none" hidden>${UI.none[l]}</p></div>`;
 }
-/** Текст бхаджана по строфам. */
-export const versesHtml = (v: string[]): string => `<ol class="verses">${v.map((x) => `<li lang="bn-Latn">${esc(x)}</li>`).join("")}</ol>`;
+/** Текст, который стоит на самой странице: подлинник латиницей (iast) или по-английски (own), старый английский перевод (en), примечания издания. */
+export interface Text { iast?: string[]; own?: string[]; en?: string[]; notes?: string[]; source?: Pair }
+export function textHtml(t: Text, l: Lang): string {
+  const list = (v: string[], lang: string) => `<ol class="verses">${v.map((x) => `<li lang="${lang}">${esc(x)}</li>`).join("")}</ol>`;
+  return (t.iast ? list(t.iast, "bn-Latn") : "") + (t.own ? list(t.own, "en") : "") + (t.en ? `<section class="other"><h2>${UI.en[l]}</h2>${list(t.en, "en")}</section>` : "")
+    + (t.notes ? `<div class="notes" lang="en">${t.notes.map((x) => `<p>${esc(x)}</p>`).join("")}</div>` : "") + (t.source ? `<p class="from">${esc(t.source[l])}</p>` : "");
+}
 /** Середина страницы. text — готовая разметка текста, если он стоит на самой странице. */
 export const worksHtml = (p: WorkPage, text = ""): string => (p.id ? one(BY_ID.get(p.id)!, p.lang, text) : index(p.lang));
 /** Обвязка с метками, которые заменяет воркер. */

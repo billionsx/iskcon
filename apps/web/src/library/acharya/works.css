@@ -54,3 +54,8 @@ main h1 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spaci
 .verses { margin-top: 48px; padding: 0 0 0 2em; display: grid; gap: 28px; }
 .verses li::marker { color: var(--ink-2); font-size: var(--t-card); }
 .verses li { padding-left: 8px; white-space: pre-line; font-family: Georgia, serif; }
+.other { margin-top: 56px; }
+.other h2 { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
+.other .verses { margin-top: 24px; }
+.notes { margin-top: 40px; display: grid; gap: 14px; color: var(--ink-2); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
+.from { margin-top: 28px; color: var(--ink-2); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }

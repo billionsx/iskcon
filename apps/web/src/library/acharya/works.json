@@ -352,8 +352,9 @@
     "en"
    ],
    "year": "1871",
-   "open": false,
-   "href": "/acharya-books/works/thakur-haridas-verses-on-the-samadhi"
+   "open": true,
+   "href": "/acharya-books/works/thakur-haridas-verses-on-the-samadhi",
+   "text": true
   },
   {
    "id": "the-temple-of-jagannatha-at-puri",
@@ -7695,7 +7696,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-16",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-17",
@@ -8035,7 +8037,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-36",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-37",
@@ -8052,7 +8055,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-37",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-38",
@@ -8069,7 +8073,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-38",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-39",
@@ -8086,7 +8091,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-39",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-40",
@@ -8103,7 +8109,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-40",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-41",
@@ -8120,7 +8127,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-41",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-42",
@@ -8137,7 +8145,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-42",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-43",
@@ -8154,7 +8163,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-43",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-44",
@@ -8171,7 +8181,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-44",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-45",
@@ -8188,7 +8199,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-45",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-46",
@@ -8205,7 +8217,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-46",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-47",

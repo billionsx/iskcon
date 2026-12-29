@@ -1,14 +1,185 @@
 {
- "kothaya-go-premamayi": [
-  "kothāya go premamayi rādhe rādhe\nrādhe rādhe go, jaya rādhe rādhe",
-  "dekhā diye prāṇa rākha, rādhe rādhe\ntomāra kāṅgāla tomāya ḍāke, rādhe rādhe",
-  "rādhe vṛndāvana-vilāsinī, rādhe rādhe\nrādhe kānu-mana-mohinī, rādhe rādhe",
-  "rādhe aṣṭa-sakhīra śiromaṇi, rādhe rādhe\nrādhe vṛṣabhānu-nandinī, rādhe rādhe\n(gosāi) niyama kare sadāi ḍāke, rādhe rādhe",
-  "(gosāi) eka-bāra ḍāke keśī-ghāṭe,\nābāra ḍāke vaṁśī-vaṭe, rādhe rādhe\n(gosāi) eka-bāra ḍāke nidhu-vane,\nābāra ḍāke kuñja-vane, rādhe rādhe",
-  "(gosāi) eka-bāra ḍāke rādhā-kuṇḍe,\nābāra ḍāke śyāma-kuṇḍe, rādhe rādhe\n(gosāi) eka-bāra ḍāke kusuma-vane,\nābāra ḍāke govardhane, rādhe rādhe",
-  "(gosāi) eka-bāra ḍāke tāla-vane,\nābāra ḍāke tamāla-vane, rādhe rādhe\n(gosāi) malina vasana diye gāya,\nvrajera dhūlāya gaḍāgaḍi yāya, rādhe rādhe",
-  "(gosāi) mukhe rādhā rādhā bale,\nbhāse nayanera jale, rādhe rādhe\n(gosāi) vṛndāvane kuli kuli kẽde beḍāya\nrādhā bali’, rādhe rādhe",
-  "(gosāi) chāpānna daṇḍa rātri-dine\njāne nā rādhā-govinda vine, rādhe rādhe",
-  "tāra para cāri daṇḍa śuti’ thāke\nsvapne rādhā-govinda dekhe, rādhe rādhe"
- ]
+ "kothaya-go-premamayi": {
+  "iast": [
+   "kothāya go premamayi rādhe rādhe\nrādhe rādhe go, jaya rādhe rādhe",
+   "dekhā diye prāṇa rākha, rādhe rādhe\ntomāra kāṅgāla tomāya ḍāke, rādhe rādhe",
+   "rādhe vṛndāvana-vilāsinī, rādhe rādhe\nrādhe kānu-mana-mohinī, rādhe rādhe",
+   "rādhe aṣṭa-sakhīra śiromaṇi, rādhe rādhe\nrādhe vṛṣabhānu-nandinī, rādhe rādhe\n(gosāi) niyama kare sadāi ḍāke, rādhe rādhe",
+   "(gosāi) eka-bāra ḍāke keśī-ghāṭe,\nābāra ḍāke vaṁśī-vaṭe, rādhe rādhe\n(gosāi) eka-bāra ḍāke nidhu-vane,\nābāra ḍāke kuñja-vane, rādhe rādhe",
+   "(gosāi) eka-bāra ḍāke rādhā-kuṇḍe,\nābāra ḍāke śyāma-kuṇḍe, rādhe rādhe\n(gosāi) eka-bāra ḍāke kusuma-vane,\nābāra ḍāke govardhane, rādhe rādhe",
+   "(gosāi) eka-bāra ḍāke tāla-vane,\nābāra ḍāke tamāla-vane, rādhe rādhe\n(gosāi) malina vasana diye gāya,\nvrajera dhūlāya gaḍāgaḍi yāya, rādhe rādhe",
+   "(gosāi) mukhe rādhā rādhā bale,\nbhāse nayanera jale, rādhe rādhe\n(gosāi) vṛndāvane kuli kuli kẽde beḍāya\nrādhā bali’, rādhe rādhe",
+   "(gosāi) chāpānna daṇḍa rātri-dine\njāne nā rādhā-govinda vine, rādhe rādhe",
+   "tāra para cāri daṇḍa śuti’ thāke\nsvapne rādhā-govinda dekhe, rādhe rādhe"
+  ]
+ },
+ "saranagati-16": {
+  "en": [
+   "Offering myself at Thy feet, I become the most happy;\nMy anxieties gone, my griefs removed, I see happiness all around.",
+   "Thy two feet, the fountains of nectar, remove all griefs and fears,\nIn them now do I rest and give up all worldly fears.",
+   "Residing in Thy household, Thee shall I serve, caring not myself to enjoy;\nAttached to Thy feet, I will care to do all that makes Thee happy.",
+   "In Thy service all that I suffer is my highest pleasure;\nWeal or woe in Thy service are the greatest wealth for they destroy all worldly woe.",
+   "My past sufferings I have forgotten in pleasure of Thy service;\nI am Thine, Thou art mine, I desire not other wealth,",
+   "Bhaktivinode with joyful heart, for Thy service alone,\nEver attempts to do all Thou desirest living in Thy household."
+  ],
+  "source": {
+   "en": "The Harmonist, volume 27, October 1929",
+   "ru": "The Harmonist, том 27, октябрь 1929 года"
+  }
+ },
+ "saranagati-36": {
+  "en": [
+   "Hari!\nMaking and receiving gifts, mutual confidential talk,\nAccepting and offering food,\nThese six are indications of intimate association;\nThese are the life of devotion.",
+   "Not understanding the truth, consciously or unconsciously,\nEnacting these with sinners\nI have missed devotion, am become a worldling;\nThou, Hari, art left afar.",
+   "When I shall cherish those who are devoted to Krishna\nBy these indications of intimacy,\nThe high goddess of devotion will then take her seat\nOn the throne of my heart.",
+   "Those who are addicted to women, those who are averse to Krishna,\nAbandoning the society of both,\nWhen shall I cultivate, O Hari,\nConstant association with Thy devotees?"
+  ],
+  "source": {
+   "en": "The Harmonist, volume 27, August 1929",
+   "ru": "The Harmonist, том 27, август 1929 года"
+  }
+ },
+ "saranagati-37": {
+  "en": [
+   "Hari,\nIf one, initiated, or no, who is free from the offence of evil association,\nSing Thy Name,\nIn my mind I will him esteem,\nKnowing him to be my kin.",
+   "To one who serves Thy Feet being initiated,\nI make my obeisance.\nOne who is an adept in exclusive devotion to Thee,\nHari, him I’ll serve.",
+   "By the sight of the devotee whose mind regards with equanimity\nAll animate beings\nI feel myself exalted, by obtaining his society\nI know that my want is fulfilled.",
+   "O, when shall I have the quality of a guileless mind\nTowards the Vaishnava?\nO, when shall I hie to Thy abode of Braja\nAfter crossing the ocean of this world?"
+  ],
+  "source": {
+   "en": "The Harmonist, volume 27, August 1929",
+   "ru": "The Harmonist, том 27, август 1929 года"
+  }
+ },
+ "saranagati-38": {
+  "en": [
+   "Hari!\nIn the stream of the Ganges are found mud and froth\nInherent in the nature of water.\nYet that fluid never is divested\nOf the quality of its Divine solvency.",
+   "The body of the Vaishnava is ever super-sensuous\nBy its nature.\nIt is never a dead thing; those who yet malign,\nThereby fall into mortal sin.",
+   "For this offence to the sufferings of death\nThe fallen soul is for ever doomed.\nDarling Son of Nanda! May I not be killed\nBy committing such transgression!",
+   "The Vaishnava is Thy own, an expression of Thy Divine power.\nMay I obtain his mercy!\nThen my steps will turn toward Thee\nAnd I shall attain the shade of Thy feet."
+  ],
+  "source": {
+   "en": "The Harmonist, volume 27, November 1929",
+   "ru": "The Harmonist, том 27, ноябрь 1929 года"
+  }
+ },
+ "saranagati-39": {
+  "en": [
+   "Divine revered Vaishnava! Ocean of mercy O!\nHave pity on thy servant.\nPurify me by vouchsafing the shelter of thy feet.\nThy feet I humbly clasp.",
+   "By controlling the six passions, reforming the six sins,\nGive to thy servant the six good qualities.\nOh! give thou me the six qualities of good association.\nHere I sit in the hope of thy society.",
+   "Alone by myself I find no strength\nTo chant the Name of Hari.\nMay thou mercifully, with a particle of faith,\nGive me the treasure of the Name Krishna.",
+   "Krishna is thine; thou can’st give Krishna;\nThou hast the power.\nI am, indeed, destitute! I run after thee\nSaying, ‘Krishna, Krishna!’"
+  ],
+  "source": {
+   "en": "The Harmonist, volume 27, November 1929",
+   "ru": "The Harmonist, том 27, ноябрь 1929 года"
+  }
+ },
+ "saranagati-40": {
+  "en": [
+   "Hari!\nForgetting Thee the tip of my tongue\nIs embittered by the distemper of untruth;\nOn it the nectar of the Name Krishna does not taste sweet;\nI am delirious with the taste of worldly pleasures.",
+   "If perchance daily with warm affection\nI sing that Name,\nHari, then, like the lump of sugar, rooting out biliousness that makes it taste bitter,\nIt turns mellow by degrees.",
+   "But such is my lot, most merciful Lord!\nI feel no attraction for that Name.\nThe ten offences, my calamitous fate,\nHow are they to cease?",
+   "May I daily without fail sing Thy Name;\nThen in proper sequence, by Thy mercy,\nOffence will vanish, liking for the Name appear,\nAnd I shall taste the nectarine sweetness of the Name!"
+  ],
+  "source": {
+   "en": "The Harmonist, volume 27, November 1929",
+   "ru": "The Harmonist, том 27, ноябрь 1929 года"
+  }
+ },
+ "saranagati-41": {
+  "en": [
+   "Hari!\nSri Rupa Goswami in the form of Sree Guru\nTaught in my ear:\nLearn the meaning of my words, you who beg for the gift of the Name;\nYou will then find attraction in chanting the Name.",
+   "The Name, Form, Quality, the excellent Deeds of Krishna,\nWith the utmost care,\nApply to thy tongue and mind, in order\nFollowing the Scriptural injunction.",
+   "Dwelling in Braja, following the spontaneous bent of love\nPractise chanting and recollection.\nIn this manner employ thy whole time,\nAccept this as the essence of all teaching.",
+   "Ah! Rupa Gosain! When wilt thou, out of mercy,\nGrant this wretch to live in Braja!\nThy soul is love; to be the follower of thy feet\nIs the hope of thy servant."
+  ],
+  "source": {
+   "en": "The Harmonist, volume 28, June 1930",
+   "ru": "The Harmonist, том 28, июнь 1930 года"
+  }
+ },
+ "saranagati-42": {
+  "en": [
+   "Gurudeva!\nOut of thy great mercy, ’mid the wood-land of Gauda,\nThou hast given me a place in Godruma.\nThou hast given me thy command: abiding here in Braja\nYou sing the Name of Hari.",
+   "But when, O revered one! wilt thou, out of thy mercy,\nBestow the fitness on this slave?\nWhen will my mind be tranquil, I will bear up with all,\nAnd serve Hari with singleness of heart?",
+   "In childhood and youth, by contact with worldly pleasure,\nMy habit has grown corrupt.\nBy my own evil deeds this body has become\nA hindrance to the service of God.",
+   "Now in old age smitten with the five-fold malady,\nTeach me how I am to serve.\nCrying with anguish, at thy feet\nI fall in this great distress."
+  ],
+  "source": {
+   "en": "The Harmonist, volume 28, June 1930",
+   "ru": "The Harmonist, том 28, июнь 1930 года"
+  }
+ },
+ "saranagati-43": {
+  "en": [
+   "Gurudeva!\nBy administering a particle of thy mercy, make this servant of thine\nInfinitely more humble than a blade of grass.\nImparting strength to bear all trials\nMake me unsolicitous of my own honour.",
+   "Give me, my Lord, the strength to honour all\nIn the manner that is due.\nIt is only then that with joy I will sing the Name of Hari,\nAnd all offence will end.",
+   "When will this person, gaining such mercy,\nBe blessed, indeed, O Lord?\nDestitute of strength and wit, I am very low;\nMay thou make me thine.",
+   "To judge of my fitness, I find I have none,\nThy mercy is essential.\nIf thou art not merciful, I will not cease weeping\nTill life itself is spent out."
+  ],
+  "source": {
+   "en": "The Harmonist, volume 28, June 1930",
+   "ru": "The Harmonist, том 28, июнь 1930 года"
+  }
+ },
+ "saranagati-44": {
+  "en": [
+   "Gurudeva!\nWhen will that day be mine!\nWhen composing my mind, seated in seclusion,\nThe Name of Krishna I will sing.\nThe tumult of the world will not penetrate the ear\nAnd malady of body will keep afar.",
+   "As I say ‘Hare Krishna’, by chanting the song\nTears will flow in my eyes;\nThe horripilation of joy will manifest on the body\nAnd overwhelm with love.",
+   "Voice pressed at the throat will issue from the mouth.\nMy body will tremble;\nSweating every moment, pallor will appear\nAnd death-like stupor.",
+   "Oh! When without guile, such will be my state\nI will constantly sing the Name!\nRemaining pervaded within, performing the functions of body,\nI will gain thy mercy."
+  ],
+  "source": {
+   "en": "The Harmonist, volume 28, October 1930",
+   "ru": "The Harmonist, том 28, октябрь 1930 года"
+  }
+ },
+ "saranagati-45": {
+  "en": [
+   "Gurudeva!\nWhen by the manifestation of thy mercy,\nThe Pastimes of Sri Gauranga are eternal verities\nIn this firm conviction,\nReciting the Name of Hari, ’mid the garden of Godruma,\nI will roam for their sight.",
+   "Nitai, Gauranga, Advaita, Sribas,\nGadadhar, all five,\nBy the liquid sweetness of the Name of Krishna, overflood the world,\nSinging the high chant in unison.",
+   "The Pastime of dance, playing on the Mridanga,\nI will hear with my own ears;\nBy the constant vision of the Beauty of that Leela,\nI will be borne on the flood-tide of love.",
+   "And presently again missing the sight of the treasure of that Pastime\nAs I weep and cry aloud the Name of Gauranga,\nThe worldlings proclaiming me mad\nWill throw the dust at my body."
+  ],
+  "source": {
+   "en": "The Harmonist, volume 28, October 1930",
+   "ru": "The Harmonist, том 28, октябрь 1930 года"
+  }
+ },
+ "saranagati-46": {
+  "en": [
+   "When in the wood-lands of Gaura, by the bank of the celestial stream\nWith the cry of ‘Oh Krishna, Oh Radha!’\nShall I roam weeping, renouncing the pleasures of the body,\nUnder all diverse creepers and Trees?",
+   "At the homes of the basest by begging I will feed,\nSip the water of the Saraswati,\nFrom bank to bank I will roll on the ground\nWith the tumult of cry of Krishna?",
+   "To the denizens of the Abode of God making obeisance\nI will beg for the trace of mercy:\nWith the particles of dust from the feet of the Vaishnabas anointing my body,\nAssuming the garb of the wholly free?",
+   "The denizens of Braja and Gauda I will not deem as different,\nI will be a dweller of Braja;\nDhama’s own beauty will manifest to the eye,\nI will be the handmaid of Radha!"
+  ],
+  "source": {
+   "en": "The Harmonist, volume 28, October 1930",
+   "ru": "The Harmonist, том 28, октябрь 1930 года"
+  }
+ },
+ "thakur-haridas-verses-on-the-samadhi": {
+  "own": [
+   "O! Born of Moslem parents, Haridas!\nAnd trained in youth in Moslem creed,\nThy noble heart to Vaishnava truth did pass!\nThy holy acts thy candour plead!",
+   "Is there a soul that cannot learn from thee\nThat man must give up sect for God?\nThat thoughts of race and sect can ne’er agree\nWith what they call Religion broad?",
+   "Thy love of God and brother soul alone\nBereft thyself of early friends,\nThy softer feelings oft to kindness prone\nLed on thyself for higher ends!!",
+   "I weep to read that Kazees and their men\nOft persecuted thee, alas!\nBut thou didst nobly pray for th’ wicked then!\nFor thou wert Vaishnava Haridas!!",
+   "And God is boundless grace to thee, O man!\nUnited thee to one who came\nTo save the fallen souls from Evil’s plan\nOf taking human souls to shame.",
+   "And he it was who led you all that came\nFor life eternal, holy, pure!\nAnd gave you rest in Heaven’s endearing name\nAnd sacred blessings ever sure!",
+   "Thy body rests upon the sacred sands\nOf Swargadwar near the sea,\nOh! Hundreds come to thee from distant lands\nT’ enjoy a holy, thrilling glee!",
+   "The waters roar and storming winds assail\nThy ears in vain, Ah! Vaishnava soul!\nThe charms of Brindaban thy heart regale,\nUnknown the wheel of time doth roll!!",
+   "He reasons ill who tells that Vaishnavas die\nWhen thou art living still in sound!\nThe Vaishnavas die to live and living try\nTo spread a holy life around!",
+   "Now let the candid man that seeks to live\nFollow thy way on shores of time,\nThen posterity sure to him will give\nLike one song in simple rhyme!"
+  ],
+  "notes": [
+   "Haridas was the son of a Kazee who lived within a few miles of Jessore. While yet a boy, the religious sentiment received a very great development in him and he could understand that pure spiritual love was the only absolute religion of man. He was very much averse to cruelty to animals and turned a Vaishnava in preference to the faith of his community. The Kazees and others met together and ordered him to be beaten very hard in the bazare of Kalna. We read it in the “Chaitanya Bhagabat” that when he was being cruelly beaten, he was praying God that his persecutors might be pardoned.",
+   "It is said that Haridas after leaving Jessore came to Nadia and lived for sometime in Santipur, on the banks of the Ganges. The great “Chaitanya Mahapravoo” of Nadia was born after Haridas had come to Santipur. But when “Chaitanya” came of age and began to preach the highest truth of Vaishnavism, Haridas very gladly enlisted himself as a follower of “Mahapravoo”. In a short time Haridas met him at Puri of Jagannath and there lived till the time of his passing. His body was interred by “Chaitanya Deba” on the sea shore.",
+   "A large portion of the beach at Puri goes by the name of Swargadwar in which the Samaja or tomb of Haridas is found. Popularly the place is considered sacred."
+  ],
+  "source": {
+   "en": "The Harmonist, volume 27, July 1929",
+   "ru": "The Harmonist, том 27, июль 1929 года"
+  }
+ }
 }
