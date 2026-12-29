@@ -12,6 +12,8 @@ import reelRu from "./reels/gauranga-ru-m.mp4";
 import lastRu from "./worlds/gauranga-ru-m.webp";
 import reelRuD from "./reels/gauranga-ru-d.mp4";
 import lastRuD from "./worlds/gauranga-ru-d.webp";
+import reelEn from "./reels/gauranga-en-m.mp4";
+import lastEn from "./worlds/gauranga-en-m.webp";
 
 const sm = (x: number) => { const k = clamp(x, 0, 1); return k * k * (3 - 2 * k); };
 type Pen = Path2D;
@@ -111,15 +113,15 @@ void main() {
   else { float r = length((u - .5) * vec2(1., 1.0556)); c *= mix(mix(1. - smoothstep(.40, .5, r), 1., smoothstep(.3, .55, l)), 1. - smoothstep(.485, .5, r), D.x); }   // телефон: звук стоит кругом, и круг виден целиком
   c += (h1(gl_FragCoord.xy + fract(T) * 61.) - .5) / 240.; o = vec4(max(c, 0.) * step(.006, l), 1.);
 }`;
-/** Лента есть пока для русского имени: на телефоне и iPad стоя имя над стихом, на лежачем экране стих слева, имя справа. Для английского стоит прежняя сцена (names). */
-export const dusty = (l: Tongue) => l === "ru";
 const lying = () => window.innerWidth >= 735 && window.innerWidth > window.innerHeight;
-export const dust = (foot: () => number): Shade => ({
-  get key() { return lying() ? "dust-ru-d" : "dust-ru"; }, frag: DUST, scale: 2, dense: true, pics: () => [bitmap(lying() ? lastRuD : lastRu)], reels: () => [lying() ? reelRuD : reelRu],
+/** На телефоне и iPad стоя имя над стихом, на лежачем экране стих слева, имя справа. Английской ленты для лежачего экрана ещё нет: там прежняя сцена (names). */
+export const dusty = (l: Tongue) => l === "ru" || !lying();
+export const dust = (l: Tongue, foot: () => number): Shade => ({
+  get key() { return `dust-${l}-${lying() ? "d" : "m"}`; }, frag: DUST, scale: 2, dense: true, pics: () => [bitmap(l === "en" ? lastEn : lying() ? lastRuD : lastRu)], reels: () => [l === "en" ? reelEn : lying() ? reelRuD : reelRu],
   set: (w, h, p) => {
     const x = clamp((p - 0.01) / 0.8, 0, 1); if (lying()) { const W = Math.min(w, h * 1.81), H = W / 1.81; return { A: [w - W, (h - H) / 2, W, H], B: [h + 60, 60, 0.735, 0.49], R: [[0, x < 0.86 ? 5 + 54 * (x / 0.86) : 59 + (x - 0.86) / 0.14, 1]] }; }
     /* круг в ленте занимает 0,957 её ширины: он и имя целиком стоят между шапкой и стихом, с полями по бокам */
-    const end = h * foot(), room = end - 14 - 54, W = Math.min(w - 40, room) / 0.957, H = W * (1140 / 1080), k = clamp((x - 0.84) / 0.16, 0, 1); return { A: [(w - W) / 2, 54 + (room - H) / 2, W, H], B: [end, 8, 0.5, 0.5], D: [k, 0, 0, 0], R: [[0, x < 0.84 ? 7 + 90 * (x / 0.84) : 97 + k, 1]] };
+    const end = h * foot(), room = end - 14 - 54, W = Math.min(w - 40, room) / 0.957, H = W * (1140 / 1080), k = clamp((x - 0.84) / 0.16, 0, 1); return { A: [(w - W) / 2, 54 + (room - H) / 2, W, H], B: [end, 8, 0.5, 0.5], D: [k, 0, 0, 0], R: [[0, l === "en" ? (x < 0.84 ? 5 + 54 * (x / 0.84) : 59 + k) : x < 0.84 ? 7 + 90 * (x / 0.84) : 97 + k, 1]] };
   },
 });
 /** Простой холст: те же имена той же линией, когда видеопроцессор сцене не по силам или движение выключено. */
