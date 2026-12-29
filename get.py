@@ -1,3 +1,4 @@
+import os; os.environ["OMP_THREAD_LIMIT"]="1"
 import urllib.request,time,pathlib,json,subprocess,concurrent.futures as cf
 # Один сборник бхаджанов и две короткие книги с Викисклада: слой текста, распознавание, страницы для чтения глазами.
 o=pathlib.Path("out"); o.mkdir(exist_ok=True); log=[]; info=json.load(open("urls.json"))
