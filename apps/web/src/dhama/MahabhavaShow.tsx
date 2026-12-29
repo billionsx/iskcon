@@ -20,7 +20,7 @@ import "./roles.css";
 import { PlayGlyph, type Guest } from "./DhamaGuests";
 import { FilmViewer, type Frame } from "./FilmViewer";
 import { SCRIPTURE_VOICE } from "../ui/voice";
-import { meter } from "./meter"; import { Wave, type Turn } from "./turn"; import { Ocean, type Tide } from "./ocean"; import { TravelsScene, type Travels } from "./trip"; import { Canvas, GlobeCanvas, Loop, Pin, River, calm, entry, progress, step as at } from "./stage";
+import { meter } from "./meter"; import { Wave, type Turn } from "./turn"; import { Ocean, type Tide } from "./ocean"; import { TravelsScene, type Travels } from "./trip"; import { PASSAGE, PassageScene, type Passage } from "./passage"; import { Canvas, GlobeCanvas, Loop, Pin, River, calm, entry, progress, step as at } from "./stage";
 import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName, useColumns } from "./galleries";
 import { Course, Foot, Lineup } from "./course";
 import { CHAPTERS } from "./menu/menu";
@@ -53,6 +53,7 @@ type Scene = { proofs?: Proof[]; mark?: string } & (
   | Turn
   | { t: "vision"; fx: VisionFx; parts: VisionPart[]; legend?: string; chapter?: string; of?: number }
   | Tide
+  | Passage   // путь из Ади Матха в Америку (passage.tsx)
   | Travels   // настоящий путь Шрилы Прабхупады по Земле (trip.tsx)
   | { t: "prophecy"; say: string; more: string; crown: string; means: string; translit: string; verse: string; source: string; close: string; sign: string }
   | { t: "clip"; src: string; poster: string; dur?: number; eyebrow?: string; title: string; paras: string[]; sign: string }
@@ -82,7 +83,7 @@ interface Pick { t: Scene["t"]; has?: string; look?: LookName }
 interface Brief extends Pick { first?: number; bare?: boolean }
 interface Plot { parts: { ch: string; say: string; brief: Brief[]; enter: string; fx?: VisionFx; more?: VisionPart[]; of: (Pick | { look: LookName; of: Pick[] } | { verses: Pick[] } | "*")[] }[]; after?: Scene["t"][]; drop?: Pick[];
   /** Рассказ о Шриле Прабхупаде и ИСККОН: главы страницы /movement. link — тихая ссылка и блок, после которого она стоит на главной. */
-  beside?: Omit<Beyond, "cards"> & { link: { after: Pick; text: string }; parts: { card: Card; ch: string; of: Pick[] }[] } }
+  beside?: Omit<Beyond, "cards"> & { link: { after: Pick; text: string }; parts: { id?: string; card?: Card; ch: string; of: Pick[] }[] } }
 
 interface RosterGroup { title: string; items: { name: string; id?: string }[] }
 interface Extras {
@@ -307,7 +308,7 @@ function follow(scenes: Scene[], plot: Plot, page: Page): { scenes: Scene[]; boo
     const s = made[k].find((x) => fits(x, q)); if (!s) return []; const { proofs, ...bare } = s; const x = (q.bare || !proofs ? bare : s) as Scene;
     if (x.t === "vision" && q.first) return [{ ...x, parts: x.parts.slice(0, q.first), of: x.parts.length }]; return [x];
   }), { t: "enter", slug: DHAMA_PARTS[k].slug, text: p.enter }]);
-  if (near) tail.push({ t: "beyond", title: near.title, say: near.say, cards: near.parts.map((p) => p.card) });
+  if (near) tail.push({ t: "beyond", title: near.title, say: near.say, cards: near.parts.flatMap((p) => p.card ?? []) });
   return { scenes: [...out, ...tail], book };
 }
 
@@ -682,7 +683,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     if (s.mark && part) out.push(<div key={`${i}m`} className="mds-mark" data-ch={s.mark} />);
     const tight = afterChapter && (s.t === "rail" || s.t === "figure" || s.t === "text" || s.t === "mile" || s.t === "statement" || s.t === "roster");
     const cls = "mds-scene" + (tight ? " mds-tight" : "");
-    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road" && s.t !== "vision" && s.t !== "travels" && s.t !== "tide" && s.t !== "bridge" && s.t !== "nums" && s.t !== "verses" && s.t !== "beyond" && s.t !== "more" && s.t !== "enter" && !LIFE.has(s.t);
+    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road" && s.t !== "vision" && s.t !== "travels" && s.t !== "tide" && s.t !== "bridge" && s.t !== "nums" && s.t !== "verses" && s.t !== "beyond" && s.t !== "more" && s.t !== "enter" && !LIFE.has(s.t) && !PASSAGE.has(s.t);
     if (s.proofs) afterChapter = false;
     const proofs = s.proofs ? <Proofs key={`${i}p`} items={s.proofs} center={s.t === "quote"} narrow={s.t === "text"} icons={extras.icons} /> : null;
     switch (s.t) {
@@ -770,13 +771,14 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
         <Stream items={s.months.flatMap((m) => m.items)} />
       </div></section>); break;
     }
+    if (PASSAGE.has(s.t)) out.push(<PassageScene key={i} s={s as Passage} k={{ source: (x) => <Sign text={x} />, lit: (x, key) => <Lit text={x} hot={key} /> }} />);
     if (LIFE.has(s.t)) out.push(<LifeScene key={i} s={s as Life} k={{ source: (x) => <Sign text={x} />, lit: (x, key) => <Lit text={x} hot={key} />, words: (x) => <Words text={x} /> }} />);
     if (proofs && s.t !== "path") out.push(proofs);
   });
 
   return (
     <div ref={root} className="mds" lang={lang === "en" ? "en" : "ru"} aria-busy={lang === "wait" || undefined}>
-      <Course root={root} page={lang} onBack={cover ? undefined : onBack} onLang={swap} part={part} parts={near?.parts.map((x) => [x.card.id, x.ch] as const)} />
+      <Course root={root} page={lang} onBack={cover ? undefined : onBack} onLang={swap} part={part} parts={near?.parts.map((x) => [x.card?.id ?? x.id ?? "", x.ch] as const)} />
       {sub ? <Opening n={part || undefined} title={lang === "wait" ? "" : near?.title ?? extras.plot?.parts[part - 1]?.ch ?? ""} say={lang === "wait" ? "" : near?.say ?? extras.plot?.parts[part - 1]?.say ?? ""} /> : <section className="mds-hero" data-p="hero">
         <div className="mds-hero-pin">
           {hero && <Hero wide={extras.hero_tall ?? hero} tall={extras.hero_tall ?? HERO_TALL} side={!!extras.hero_tall} />}
