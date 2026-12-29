@@ -1,0 +1,20 @@
+да   en: строка страницы парит
+да   en: из меню к скачиванию
+да   четвёртая страница: первая глава · {"now":"The One Thing of Value","page":"Page 7–8 of 292","rest":"Last page of the chapter","on":["p1","c1","c2"],"mem":{"set":{},"marks":[],"pos":{"s":"c1","b":0,"o":0},"pct":0,"name":"The One Thing of Value"}}
+страницы: Page 9–10 of 292 · Last page of the chapter
+да   после перезагрузки то же место [{"s":"c2","b":0,"o":0},{"s":"c2","b":0,"o":0}]
+да   текст не режется сверху и снизу 
+да   переход к главе 84 · Freedom from Duality
+конец: Page 273–274 of 292 … Page 291–292 of 292 · 100% · c85,after
+да   дошли до последней страницы
+да   назад с последней страницы · The Treasure in Our Hearts Last page of the chapter
+да   закладка стоит
+да   в содержании отмечена открытая глава
+да   поиск имени без надстрочных знаков · Found: 76
+поиск: Found: 2
+да   закладка возвращает на место [{"s":"c56","b":15,"o":116},{"s":"c56","b":15,"o":116}]
+да   крупнее буквы, место то же {"s":"c56","b":15,"o":116}
+да   прокрутка: то же место · Seeing the World Differently
+назад к страницам: {"now":"Seeing the World Differently","page":"Page 175–176 of 292","rest":"2 pages left in chapter","on":["c55","c56","c57"],"mem":{"set":{"theme":"black","size":3,"font":"serif","mode":"paged"},"marks":[{"s":"c56","b":15,"o":116}],"pos":{"s":"c56","b":31,"o":138},"pct":59,"name":"Seeing the World Differently"}}
+на странице книги: Continue reading · Seeing the World Differently · 59%
+перенос: ровный край: true, самый широкий пробел 0.71 кегля · ui-serif, New York, Georgia, Gentium Book Plus, Times New Roman, serif
