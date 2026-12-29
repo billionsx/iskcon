@@ -28,7 +28,7 @@ import { Vision, flatDraws, rehearseScenes, type VisionFx, type VisionPart } fro
 import { english, pageNow, setLang, t, tr, useLang, usePage, inRussian, type Page } from "./lang";
 import { Aside as Beside, BeyondCards, Closing, Enter, Opening, type Beyond, type Card } from "./beyond";
 import { warmFlora } from "./flora"; import { warmShades } from "./shade"; import { warmBrushes } from "./brushes";
-import { drawPath, BhaktiPath } from "./path";
+import { drawPath, BhaktiPath } from "./path"; import { Liana } from "./Liana";
 import { LIFE, LifeScene, type Life } from "./life";
 
 interface Block { kind: string; text: string | null; image: string | null }
@@ -799,6 +799,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
         )}
         <footer className="mds-sign mds-reveal"><img src="/mahabhava-dhama-logo-gold.svg" width={1781} height={1640} loading="lazy" alt="ISKCON Mahābhāva Dhāma. The International Society for Krishna Consciousness. Founder-Ācārya His Divine Grace A.C. Bhaktivedanta Swami Shrila Prabhupada" /></footer>
       </main>
+      <Liana root={root} page={lang} />
     </div>
   );
 }
