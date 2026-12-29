@@ -2,18 +2,22 @@
  * Что библиотека кладёт экранам ISKCON ONE LOVE до их загрузки: подписи на языке страницы, книги Шрилы Прабхупады вместо
  * всего реестра приложения и место, где лежат их тексты. Этот файл исполняется раньше экранов (main.tsx грузит их после него).
  */
-import catalog from "./catalog.json";
-import readyJson from "./ready.json";
+import spCatalog from "./catalog.json";
+import spReady from "./ready.json";
+import acharyaCatalog from "./acharya/catalog.json";
+import acharyaReady from "./acharya/ready.json";
 import en from "./en.json";
 import ru from "./ru.json";
-import { LANG, baseOf, type Lang } from "../i18n";
+import { LANG, SHELF, baseOf, offBase, type Lang } from "../i18n";
 import { BOOKS, WORK_TO_SLUG, SLUG_TO_WORK, AUDIO_WORKS, type BookData } from "../books";
 
-export interface Facts { id: string; slug: string; group: string; title: Record<Lang, string>; year?: Record<Lang, string>; about: Record<Lang, string>; edition?: Record<Lang, string>; note?: Record<Lang, string> }
-export interface Ready { rev: string; words: number; verses: number; chapters: number; parts?: number; prose?: number; soon?: number }
+export interface Facts { id: string; slug: string; group: string; title: Record<Lang, string>; year?: Record<Lang, string>; about: Record<Lang, string>; edition?: Record<Lang, string>; note?: Record<Lang, string>; /** Чей труд: ключ AUTHORS. */ by?: string; /** Обложка: снимок во всю карточку, а не переплёт. */ photo?: number; publisher?: Record<Lang, string> }
+export interface Ready { rev: string; words: number; verses: number; chapters: number; parts?: number; prose?: number; soon?: number; /** Язык самого текста, если он не язык страницы: подлинник, которому перевода нет. */ in?: Tongue }
+export type Tongue = Lang | "bn" | "sa";
+const own = SHELF === "acharya", catalog = own ? acharyaCatalog : spCatalog, readyJson = own ? acharyaReady : spReady;
 export const GROUPS = catalog.groups as { id: string; name: Record<Lang, string> }[];
 const FACTS = catalog.books as unknown as Facts[];
-const READY = readyJson as Record<Lang, Record<string, Ready>>;
+const READY = readyJson as unknown as Record<Lang, Record<string, Ready>>;
 /** Шифр книги в приложении, где он другой. */
 const WORK: Record<string, string> = { nod: "brs" };
 const LIB_OF: Record<string, string> = { brs: "nod" };
@@ -38,6 +42,12 @@ export const AUTHOR: Record<Lang, string> = {
   en: "His Divine Grace Abhay Caraṇāravinda Bhaktivedanta Swami Śrīla Prabhupāda, Founder-Ācārya of the International Society for Krishna Consciousness",
   ru: BOOKS.bg.author,
 };
+/** Имена двух ачарьев второй полки. */
+const AUTHORS: Record<string, Record<Lang, string>> = acharyaCatalog.authors;
+export const authorOf = (f: Facts | undefined): string => (f?.by ? AUTHORS[f.by] : AUTHOR)[LANG];
+/** Имя полки: заголовок и название вкладки. */
+export const SHELF_NAME: string = own ? acharyaCatalog.name[LANG] : LANG === "en" ? "Books by Śrīla Prabhupāda" : "Книги Шрилы Прабхупады";
+const TONGUE: Record<Tongue, Record<Lang, string>> = { en: { en: "in English", ru: "на английском языке" }, ru: { en: "in Russian", ru: "на русском языке" }, bn: { en: "in Bengali", ru: "на бенгали" }, sa: { en: "in Sanskrit", ru: "на санскрите" } };
 /** Большая книга открывается частями. */
 const SOON: Record<Lang, [string, string]> = { en: ["The remaining parts are coming soon", "The remaining cantos are coming soon"], ru: ["Остальные части готовятся", "Остальные песни готовятся"] };
 const num = (n: number) => (LANG === "en" ? n.toLocaleString("en-US") : n < 10000 ? String(n) : n.toLocaleString("ru-RU"));
@@ -50,16 +60,16 @@ function install(): void {
   for (const k of Object.keys(SLUG_TO_WORK)) delete SLUG_TO_WORK[k];
   for (const f of FACTS) {
     const r = READY[LANG][f.id]; if (!r) continue;
-    const work = WORK[f.id] ?? f.id, was = old[work], own = LANG === "ru" ? was : undefined;
+    const work = WORK[f.id] ?? f.id, was = old[work], ruBook = LANG === "ru" ? was : undefined;
     const b: BookData = {
-      id: work, work, lib: f.id, slug: f.slug, publisher: "bbt",
-      abbr: own?.abbr,
+      id: work, work, lib: f.id, slug: f.slug, publisher: own ? "" : "bbt",
+      abbr: ruBook?.abbr,
       titleLine1: f.title[LANG],
       iast: LANG === "ru" ? f.title.en : "", hideCardIast: true, tagline: "",
-      author: AUTHOR[LANG], description: f.about[LANG], covers: was?.covers ?? [], jacket: was?.covers?.length ? undefined : jacketOf(f.id),
+      author: authorOf(f), description: f.about[LANG], covers: f.photo ? [jacketOf(f.id)] : was?.covers ?? [], jacket: f.photo || was?.covers?.length ? undefined : jacketOf(f.id),
       chips: [
         ...(r.parts && f.id !== "nod" ? [word(r.parts, f.id === "sb" ? "canto" : "part", f.id === "sb" ? ["песнь", "песни", "песней"] : ["часть", "части", "частей"])] : []),
-        ...(r.chapters > 3 ? [f.id === "lob" ? word(r.chapters, "text", ["текст", "текста", "текстов"]) : word(r.chapters, "chapter", ["глава", "главы", "глав"])] : []), ...(r.verses ? [word(r.verses, "verse", ["стих", "стиха", "стихов"])] : []), ...(f.year ? [f.year[LANG].split(",")[0]] : []),
+        ...(r.chapters > 3 ? [f.id === "lob" ? word(r.chapters, "text", ["текст", "текста", "текстов"]) : word(r.chapters, "chapter", ["глава", "главы", "глав"])] : []), ...(r.verses ? [word(r.verses, "verse", ["стих", "стиха", "стихов"])] : []), ...(f.year ? [f.year[LANG].split(",")[0]] : []), ...(r.in && r.in !== LANG ? [TONGUE[r.in][LANG]] : []),
       ],
       hierarchical: !!r.parts, prose: !!r.prose, soon: r.soon ? SOON[LANG][+(f.id === "sb")] : undefined,
     };
@@ -71,7 +81,7 @@ function install(): void {
 }
 
 /** Папка книги в хранилище. */
-export const store = (work: string): string | null => { const r = ready(work); return r ? `/media/library/app/${libId(work)}/${LANG}/${r.rev}/` : null; };
+export const store = (work: string): string | null => { const r = ready(work); return r ? `/media/library/app/${libId(work)}/${r.in ?? LANG}/${r.rev}/` : null; };
 const file = (s: string) => encodeURIComponent(s);
 /** Запрос экрана приложения → файл книги. null — такого в хранилище нет, экран спросит приложение (звук). */
 export function libApi(path: string): string | null {
@@ -89,7 +99,7 @@ const libPdf = (path: string): string => { const w = new URLSearchParams(path.sp
 /** Тот же адрес на другом языке, если книга на нём есть; иначе полка. */
 export function twin(path: string, slug: string | null): string {
   const to: Lang = LANG === "en" ? "ru" : "en", b = FACTS.find((f) => f.slug === slug);
-  return b && !READY[to][b.id] ? baseOf(to) : path.replace(/^(?:\/ru)?\/prabhupada-books/, baseOf(to));
+  return b && !READY[to][b.id] ? baseOf(to) : (baseOf(to) + offBase(path)).replace(/\/+$/, "");
 }
 
 const g = globalThis as { __TX?: unknown; __LIBAPI?: unknown; __LIBPDF?: unknown };

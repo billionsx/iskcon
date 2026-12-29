@@ -1,0 +1,1018 @@
+{
+ "name": {
+  "en": "Books by Śrīla Bhaktivinoda Ṭhākura and Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+  "ru": "Книги Шрилы Бхактивиноды Тхакура и Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады"
+ },
+ "authors": {
+  "bvt": {
+   "en": "Śrīla Saccidānanda Bhaktivinoda Ṭhākura",
+   "ru": "Шрила Саччидананда Бхактивинода Тхакур"
+  },
+  "bst": {
+   "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+   "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"
+  }
+ },
+ "paths": {
+  "bvt": [
+   [
+    "1838",
+    "Born on 2 September in the village of Ulā, also called Bīrnagar, in Nadia. Named Kedāranātha Datta at birth.",
+    "Явился 2 сентября в селении Ула, оно же Бирнагар, в Надии. Имя при рождении Кедаранатха Датта."
+   ],
+   [
+    "1869",
+    "Gave the English lecture The Bhagavat in Dinajpur.",
+    "Произнёс в Динаджпуре английскую речь «Бхагаватам»."
+   ],
+   [
+    "1880",
+    "Published Śrī Kṛṣṇa-saṁhitā.",
+    "Издал «Шри Кришна-самхиту»."
+   ],
+   [
+    "1881",
+    "Began the journal Sajjana-toṣaṇī.",
+    "Начал журнал «Саджджана-тошани»."
+   ],
+   [
+    "1886",
+    "Received the name Bhaktivinoda. Published Śrī Caitanya-śikṣāmṛta.",
+    "Получил имя Бхактивинода. Издал «Шри Чайтанья-шикшамриту»."
+   ],
+   [
+    "1890",
+    "Published Śrī Navadvīpa-dhāma-māhātmya and founded the Nāma-haṭṭa in Godruma.",
+    "Издал «Шри Навадвипа-дхама-махатмью» и основал в Годруме Нама-хатту."
+   ],
+   [
+    "1893",
+    "Jaiva-dharma, Śaraṇāgati, Gītāvalī and Gītamālā came out.",
+    "Вышли «Джайва-дхарма», «Шаранагати», «Гитавали» и «Гитамала»."
+   ],
+   [
+    "1896",
+    "Sent abroad a book in English on the life and precepts of Gaurāṅga Mahāprabhu.",
+    "Отправил за границу книгу на английском о жизни и наставлениях Гауранги Махапрабху."
+   ],
+   [
+    "1914",
+    "Departed from this world on 23 June in Calcutta.",
+    "Оставил этот мир 23 июня в Калькутте."
+   ]
+  ],
+  "bst": [
+   [
+    "1874",
+    "Born on 6 February in Purī, a son of Śrīla Bhaktivinoda Ṭhākura. Named Bimalā Prasāda at birth.",
+    "Явился 6 февраля в Пури сыном Шрилы Бхактивиноды Тхакура. Имя при рождении Бимала Прасада."
+   ],
+   [
+    "1915",
+    "Became editor of the journal Sajjana-toṣaṇī.",
+    "Стал редактором журнала «Саджджана-тошани»."
+   ],
+   [
+    "1922",
+    "The weekly Gauḍīya began to appear.",
+    "Начал выходить еженедельник «Гаудия»."
+   ],
+   [
+    "1927",
+    "Sajjana-toṣaṇī began to appear in English as The Harmonist.",
+    "«Саджджана-тошани» начал выходить на английском под именем «Гармонист»."
+   ],
+   [
+    "1932",
+    "Published Śrī Brahma-saṁhitā in English in Madras.",
+    "Издал в Мадрасе «Шри Брахма-самхиту» на английском."
+   ],
+   [
+    "1937",
+    "Departed from this world on 1 January in Calcutta.",
+    "Оставил этот мир 1 января в Калькутте."
+   ]
+  ]
+ },
+ "groups": [
+  {
+   "id": "bvt",
+   "name": {
+    "en": "Śrīla Bhaktivinoda Ṭhākura",
+    "ru": "Шрила Бхактивинода Тхакур"
+   }
+  },
+  {
+   "id": "bst",
+   "name": {
+    "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+    "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"
+   }
+  }
+ ],
+ "books": [
+  {
+   "id": "bvlife",
+   "slug": "chaitanya-mahaprabhu-his-life-and-precepts",
+   "photo": 1,
+   "group": "bvt",
+   "by": "bvt",
+   "title": {
+    "en": "Chaitanya Mahaprabhu, His Life and Precepts",
+    "ru": "«Чайтанья Махапрабху: Его жизнь и наставления»"
+   },
+   "year": {
+    "en": "1896",
+    "ru": "1896"
+   },
+   "about": {
+    "en": "The life of Gaurāṅga Mahāprabhu and the nine principles of His teaching, written in English for readers in Europe and America.",
+    "ru": "Жизнь Гауранги Махапрабху и девять основ Его учения. Написано на английском для читателей Европы и Америки."
+   },
+   "edition": {
+    "en": "The text follows the first edition, published in Calcutta in 1896. The copy is kept in the National Library of France.",
+    "ru": "Текст по первому изданию, Калькутта, 1896. Экземпляр хранится в Национальной библиотеке Франции."
+   },
+   "publisher": {
+    "en": "K. Dutt, Calcutta",
+    "ru": "К. Датт, Калькутта"
+   }
+  },
+  {
+   "id": "bvbhagavat",
+   "slug": "the-bhagavat",
+   "group": "bvt",
+   "by": "bvt",
+   "title": {
+    "en": "The Bhagavat: Its Philosophy, Its Ethics and Its Theology",
+    "ru": "«Бхагаватам»: его философия, этика и богословие"
+   },
+   "year": {
+    "en": "1869",
+    "ru": "1869"
+   },
+   "about": {
+    "en": "A lecture given in English at Dinajpur.",
+    "ru": "Речь на английском языке, произнесённая в Динаджпуре."
+   },
+   "edition": {
+    "en": "The text follows the edition of 1936.",
+    "ru": "Текст по изданию 1936 года."
+   },
+   "publisher": {
+    "en": "Sri Gaudiya Math, Calcutta",
+    "ru": "Шри Гаудия Матх, Калькутта"
+   }
+  }
+ ],
+ "waiting": [
+  {
+   "title": {
+    "en": "The Poriade, Book I",
+    "ru": "Пориада, книга 1"
+   },
+   "year": "1857"
+  },
+  {
+   "title": {
+    "en": "Maths of Orissa (A Discourse on the Muts in Orrissa)",
+    "ru": "Матхи Ориссы"
+   },
+   "year": "1860"
+  },
+  {
+   "title": {
+    "en": "Vijana-grāma",
+    "ru": "Виджана-грама"
+   },
+   "year": "1863"
+  },
+  {
+   "title": {
+    "en": "Sannyāsī",
+    "ru": "Саннияси"
+   },
+   "year": "1863"
+  },
+  {
+   "title": {
+    "en": "Our Wants",
+    "ru": "Наши нужды"
+   },
+   "year": "1863"
+  },
+  {
+   "title": {
+    "en": "Garbha-stotra-vyākhyā (Sambandha-tattva-candrikā)",
+    "ru": "Гарбха-стотра-вьякхья"
+   },
+   "year": "1870"
+  },
+  {
+   "title": {
+    "en": "Reflections",
+    "ru": "Размышления"
+   },
+   "year": "1871"
+  },
+  {
+   "title": {
+    "en": "Thakur Haridas (verses on the samādhi)",
+    "ru": "Строфы у самадхи Харидаса Тхакура"
+   },
+   "year": "1871"
+  },
+  {
+   "title": {
+    "en": "The Temple of Jagannātha at Purī",
+    "ru": "Храм Джаганнатхи в Пури"
+   },
+   "year": "1871"
+  },
+  {
+   "title": {
+    "en": "The Akhras (Monasteries) of Purī",
+    "ru": "Монастыри Пури"
+   },
+   "year": "1871"
+  },
+  {
+   "title": {
+    "en": "The Personality of Godhead",
+    "ru": "Личность Бога"
+   },
+   "year": "1871"
+  },
+  {
+   "title": {
+    "en": "Sāragrāhī Vaiṣṇava",
+    "ru": "Сараграхи-вайшнав"
+   },
+   "year": "1871"
+  },
+  {
+   "title": {
+    "en": "A Beacon of Light",
+    "ru": "Луч маяка"
+   },
+   "year": "1871"
+  },
+  {
+   "title": {
+    "en": "To Love God",
+    "ru": "Любить Бога"
+   },
+   "year": "1871"
+  },
+  {
+   "title": {
+    "en": "The Atibāḍīs of Orissa",
+    "ru": "Атибади Ориссы"
+   },
+   "year": "1871"
+  },
+  {
+   "title": {
+    "en": "The Marriage System of Bengal",
+    "ru": "Брачный обычай Бенгалии"
+   },
+   "year": "1871"
+  },
+  {
+   "title": {
+    "en": "Vedāntādhikaraṇa-mālā",
+    "ru": "Ведантадхикарана-мала"
+   },
+   "year": "1872"
+  },
+  {
+   "title": {
+    "en": "Datta-kaustubham",
+    "ru": "Датта-каустубха"
+   },
+   "year": "1874"
+  },
+  {
+   "title": {
+    "en": "Datta-vaṁśa-mālā",
+    "ru": "Датта-вамша-мала"
+   },
+   "year": "1876"
+  },
+  {
+   "title": {
+    "en": "Śrī Kṛṣṇa-saṁhitā",
+    "ru": "Шри Кришна-самхита"
+   },
+   "year": "1880"
+  },
+  {
+   "title": {
+    "en": "Kalyāṇa-kalpataru",
+    "ru": "Кальяна-калпатару"
+   },
+   "year": "1881"
+  },
+  {
+   "title": {
+    "en": "Review of Nitya-rūpa-saṁsthāpanam",
+    "ru": "Отзыв о «Нитья-рупа-самстхапане»"
+   },
+   "year": "1883"
+  },
+  {
+   "title": {
+    "en": "Viśva-vaiṣṇava-kalpāṭavī",
+    "ru": "Вишва-вайшнава-калпатави"
+   },
+   "year": "1885"
+  },
+  {
+   "title": {
+    "en": "Śrīmad Bhagavad-gītā, Rasika-rañjana",
+    "ru": "«Бхагавад-гита» с «Расика-ранджаной»"
+   },
+   "year": "1886"
+  },
+  {
+   "title": {
+    "en": "Śrī Caitanya-śikṣāmṛta",
+    "ru": "Шри Чайтанья-шикшамрита"
+   },
+   "year": "1886"
+  },
+  {
+   "title": {
+    "en": "Sanmodana-bhāṣya",
+    "ru": "Санмодана-бхашья"
+   },
+   "year": "1886"
+  },
+  {
+   "title": {
+    "en": "Manaḥ-śikṣā, Bhajana-darpaṇa",
+    "ru": "«Манах-шикша» с «Бхаджана-дарпаной»"
+   },
+   "year": "1886"
+  },
+  {
+   "title": {
+    "en": "Daśopaniṣad-cūrṇikā",
+    "ru": "Дашопанишад-чурника"
+   },
+   "year": "1886"
+  },
+  {
+   "title": {
+    "en": "Bhāvāvalī",
+    "ru": "Бхававали"
+   },
+   "year": "1886"
+  },
+  {
+   "title": {
+    "en": "Prema-pradīpa",
+    "ru": "Према-прадипа"
+   },
+   "year": "1886"
+  },
+  {
+   "title": {
+    "en": "Śrī Caitanyopaniṣad, Caitanya-caraṇāmṛta",
+    "ru": "«Шри Чайтанья-упанишад» с комментарием"
+   },
+   "year": "1887"
+  },
+  {
+   "title": {
+    "en": "Vaiṣṇava-siddhānta-mālā",
+    "ru": "Вайшнава-сиддханта-мала"
+   },
+   "year": "1888"
+  },
+  {
+   "title": {
+    "en": "Śrī Āmnāya-sūtram",
+    "ru": "Шри Амная-сутра"
+   },
+   "year": "1890"
+  },
+  {
+   "title": {
+    "en": "Śrī Navadvīpa-dhāma-māhātmya, Parikramā-khaṇḍa",
+    "ru": "Шри Навадвипа-дхама-махатмья, Парикрама-кханда"
+   },
+   "year": "1890"
+  },
+  {
+   "title": {
+    "en": "Śrī Navadvīpa-dhāma-māhātmya, Pramāṇa-khaṇḍa",
+    "ru": "Шри Навадвипа-дхама-махатмья, Прамана-кханда"
+   },
+   "year": "1890"
+  },
+  {
+   "title": {
+    "en": "Siddhānta-darpaṇam",
+    "ru": "Сиддханта-дарпана"
+   },
+   "year": "1890"
+  },
+  {
+   "title": {
+    "en": "Śrīmad Bhagavad-gītā, Vidvad-rañjana",
+    "ru": "«Бхагавад-гита» с «Видвад-ранджаной»"
+   },
+   "year": "1891"
+  },
+  {
+   "title": {
+    "en": "Śrī Godruma-kalpāṭavī",
+    "ru": "Шри Годрума-калпатави"
+   },
+   "year": "1891"
+  },
+  {
+   "title": {
+    "en": "Śrī Harināma",
+    "ru": "Шри Харинама"
+   },
+   "year": "1892"
+  },
+  {
+   "title": {
+    "en": "Śrī Nāma",
+    "ru": "Шри Нама"
+   },
+   "year": "1892"
+  },
+  {
+   "title": {
+    "en": "Śrī Nāma-tattva-śikṣāṣṭaka",
+    "ru": "Шри Нама-таттва"
+   },
+   "year": "1892"
+  },
+  {
+   "title": {
+    "en": "Śrī Nāma-mahimā",
+    "ru": "Шри Нама-махима"
+   },
+   "year": "1892"
+  },
+  {
+   "title": {
+    "en": "Śrī Nāma-pracāra",
+    "ru": "Шри Нама-прачара"
+   },
+   "year": "1892"
+  },
+  {
+   "title": {
+    "en": "Śrīman Mahāprabhura Śikṣā",
+    "ru": "Шриман Махапрабхура Шикша"
+   },
+   "year": "1892"
+  },
+  {
+   "title": {
+    "en": "Tattva-viveka (Śrī Saccidānandānubhūtiḥ)",
+    "ru": "Таттва-вивека"
+   },
+   "year": "1893"
+  },
+  {
+   "title": {
+    "en": "Śokaśātana",
+    "ru": "Шока-шатана"
+   },
+   "year": "1893"
+  },
+  {
+   "title": {
+    "en": "Śaraṇāgati",
+    "ru": "Шаранагати"
+   },
+   "year": "1893"
+  },
+  {
+   "title": {
+    "en": "Gītāvalī",
+    "ru": "Гитавали"
+   },
+   "year": "1893"
+  },
+  {
+   "title": {
+    "en": "Gītamālā",
+    "ru": "Гитамала"
+   },
+   "year": "1893"
+  },
+  {
+   "title": {
+    "en": "Bāula-saṅgīta",
+    "ru": "Баул-сангит"
+   },
+   "year": "1893"
+  },
+  {
+   "title": {
+    "en": "Dālālera Gītā",
+    "ru": "Далалер гита"
+   },
+   "year": "1893"
+  },
+  {
+   "title": {
+    "en": "Jaiva-dharma",
+    "ru": "Джайва-дхарма"
+   },
+   "year": "1893"
+  },
+  {
+   "title": {
+    "en": "Tattva-sūtram",
+    "ru": "Таттва-сутра"
+   },
+   "year": "1894"
+  },
+  {
+   "title": {
+    "en": "Īśopaniṣad, Vedārka-dīdhiti",
+    "ru": "«Ишопанишад» с «Ведарка-дидхити»"
+   },
+   "year": "1894"
+  },
+  {
+   "title": {
+    "en": "Tattva-muktāvalī (Māyāvāda-śata-dūṣaṇī)",
+    "ru": "Таттва-муктавали"
+   },
+   "year": "1894"
+  },
+  {
+   "title": {
+    "en": "Śrī Caitanya-caritāmṛta, Amṛta-pravāha-bhāṣya",
+    "ru": "«Шри Чайтанья-чаритамрита» с «Амрита-праваха-бхашьей»"
+   },
+   "year": "1895"
+  },
+  {
+   "title": {
+    "en": "Śrī Gaurāṅga-līlā-smaraṇa-maṅgala-stotram",
+    "ru": "Шри Гауранга-лила-смарана-мангала-стотра"
+   },
+   "year": "1896"
+  },
+  {
+   "title": {
+    "en": "Śrī Rāmānuja-upadeśa",
+    "ru": "Шри Рамануджа-упадеша"
+   },
+   "year": "1896"
+  },
+  {
+   "title": {
+    "en": "Artha-pañcaka",
+    "ru": "Артха-панчака"
+   },
+   "year": "1896"
+  },
+  {
+   "title": {
+    "en": "Śrī Brahma-saṁhitā, Prakāśinī",
+    "ru": "«Шри Брахма-самхита» с «Пракашини»"
+   },
+   "year": "1897"
+  },
+  {
+   "title": {
+    "en": "Śrī Kṛṣṇa-karṇāmṛta",
+    "ru": "Шри Кришна-карнамрита"
+   },
+   "year": "1898"
+  },
+  {
+   "title": {
+    "en": "Śrī Upadeśāmṛta, Pīyūṣa-varṣiṇī-vṛtti",
+    "ru": "«Шри Упадешамрита» с «Пиюша-варшини»"
+   },
+   "year": "1898"
+  },
+  {
+   "title": {
+    "en": "Śrī Goloka-māhātmyam (Bṛhad-bhāgavatāmṛta)",
+    "ru": "Шри Голока-махатмья"
+   },
+   "year": "1898"
+  },
+  {
+   "title": {
+    "en": "Śrī Bhakti-siddhāntāmṛtam",
+    "ru": "Шри Бхакти-сиддхантамрита"
+   },
+   "year": "1898"
+  },
+  {
+   "title": {
+    "en": "Śrī Kṛṣṇa-bhajanāmṛtam, Āsvāda-vistāriṇī",
+    "ru": "Шри Кришна-бхаджанамрита"
+   },
+   "year": "1899"
+  },
+  {
+   "title": {
+    "en": "Śrī Navadvīpa-bhāva-taraṅga",
+    "ru": "Шри Навадвипа-бхава-таранга"
+   },
+   "year": "1899"
+  },
+  {
+   "title": {
+    "en": "The Hindu Idols",
+    "ru": "Идолы индусов"
+   },
+   "year": "1899"
+  },
+  {
+   "title": {
+    "en": "Śrī Harināma-cintāmaṇi",
+    "ru": "Шри Харинама-чинтамани"
+   },
+   "year": "1900"
+  },
+  {
+   "title": {
+    "en": "Śrīmad Bhāgavatārka-marīci-mālā",
+    "ru": "Шримад-Бхагаватарка-маричи-мала"
+   },
+   "year": "1901"
+  },
+  {
+   "title": {
+    "en": "Śrī Saṅkalpa-kalpadruma",
+    "ru": "Шри Санкалпа-калпадрума"
+   },
+   "year": "1901"
+  },
+  {
+   "title": {
+    "en": "Śrī Bhajana-rahasya",
+    "ru": "Шри Бхаджана-рахасья"
+   },
+   "year": "1902"
+  },
+  {
+   "title": {
+    "en": "Śrī Nimbārka-daśa-ślokī",
+    "ru": "Шри Нимбарка-даша-шлоки"
+   },
+   "year": "1907"
+  },
+  {
+   "title": {
+    "en": "Svaniyama-dvādaśakam",
+    "ru": "Сванияма-двадашака"
+   },
+   "year": "1907"
+  },
+  {
+   "title": {
+    "en": "Navadvīpa-śatakam",
+    "ru": "Навадвипа-шатака"
+   }
+  },
+  {
+   "title": {
+    "en": "Daśa-mūla-niryāsa",
+    "ru": "Даша-мула-нирьяса"
+   }
+  },
+  {
+   "title": {
+    "en": "Baladeva Vidyābhūṣaṇa-carita",
+    "ru": "Баладева Видьябхушана-чарита"
+   }
+  },
+  {
+   "title": {
+    "en": "Vedānta-sūtra, примечания",
+    "ru": "«Веданта-сутра» с его примечаниями"
+   }
+  },
+  {
+   "title": {
+    "en": "Bhaktyāloka",
+    "ru": "Бхактьялока"
+   }
+  },
+  {
+   "title": {
+    "en": "Bhakti-tattva-viveka",
+    "ru": "Бхакти-таттва-вивека"
+   }
+  },
+  {
+   "title": {
+    "en": "Sūrya-siddhānta",
+    "ru": "Сурья-сиддханта"
+   },
+   "year": "1896"
+  },
+  {
+   "title": {
+    "en": "Siddhānta-śiromaṇi, Golādhyāya, Graha-gaṇitādhyāya",
+    "ru": "Сиддханта-широмани"
+   },
+   "year": "1896"
+  },
+  {
+   "title": {
+    "en": "Ravi-candra-sāyana-spaṣṭa",
+    "ru": "Рави-чандра-саяна-спашта"
+   },
+   "year": "1896"
+  },
+  {
+   "title": {
+    "en": "Laghu-jātaka",
+    "ru": "Лагху-джатака"
+   },
+   "year": "1896"
+  },
+  {
+   "title": {
+    "en": "Laghu-pārāśarīya (Uḍu-dāya-pradīpa)",
+    "ru": "Лагху-парашария"
+   },
+   "year": "1896"
+  },
+  {
+   "title": {
+    "en": "Bhauma-siddhānta",
+    "ru": "Бхаума-сиддханта"
+   },
+   "year": "1896"
+  },
+  {
+   "title": {
+    "en": "Ārya-siddhānta",
+    "ru": "Арья-сиддханта"
+   },
+   "year": "1896"
+  },
+  {
+   "title": {
+    "en": "Jyotiṣa-tattvam",
+    "ru": "Джйотиша-таттва"
+   },
+   "year": "1896"
+  },
+  {
+   "title": {
+    "en": "Saṁskṛta-bhaktamāla",
+    "ru": "Санскритская «Бхактамала»"
+   },
+   "year": "1897"
+  },
+  {
+   "title": {
+    "en": "Śrīman Nāthamuni",
+    "ru": "Шриман Натхамуни"
+   },
+   "year": "1899"
+  },
+  {
+   "title": {
+    "en": "Yāmunācārya",
+    "ru": "Ямуначарья"
+   },
+   "year": "1899"
+  },
+  {
+   "title": {
+    "en": "Śrī Rāmānujācārya",
+    "ru": "Шри Рамануджачарья"
+   },
+   "year": "1899"
+  },
+  {
+   "title": {
+    "en": "Baṅge Sāmājikatā",
+    "ru": "Банге самаджиката"
+   },
+   "year": "1899"
+  },
+  {
+   "title": {
+    "en": "Brāhmaṇa o Vaiṣṇavera tāratamya-viṣayaka siddhānta",
+    "ru": "Брахман и вайшнав"
+   },
+   "year": "1911"
+  },
+  {
+   "title": {
+    "en": "Śrī Caitanya-caritāmṛta, Anubhāṣya",
+    "ru": "«Шри Чайтанья-чаритамрита» с «Анубхашьей»"
+   },
+   "year": "1913"
+  },
+  {
+   "title": {
+    "en": "Śrī Upadeśāmṛta, Anuvṛtti",
+    "ru": "«Шри Упадешамрита» с «Анувритти»"
+   },
+   "year": "1914"
+  },
+  {
+   "title": {
+    "en": "Navadvīpa-pañjikā",
+    "ru": "Навадвипа-панджика"
+   },
+   "year": "1914"
+  },
+  {
+   "title": {
+    "en": "Prākṛta-rasa-śata-dūṣaṇī",
+    "ru": "Пракрита-раса-шата-душани"
+   },
+   "year": "1916"
+  },
+  {
+   "title": {
+    "en": "Āmāra prabhura kathā",
+    "ru": "Амара прабхура катха"
+   },
+   "year": "1916"
+  },
+  {
+   "title": {
+    "en": "Vaiṣṇava-mañjuṣā-samāhṛti",
+    "ru": "Вайшнава-манджуша-самахрити"
+   },
+   "year": "1922"
+  },
+  {
+   "title": {
+    "en": "Śikṣāṣṭakera laghu-vivaraṇa",
+    "ru": "Краткое объяснение «Шикшаштаки»"
+   },
+   "year": "1922"
+  },
+  {
+   "title": {
+    "en": "Śrīmad-Bhāgavatam, Gauḍīya-bhāṣya",
+    "ru": "«Шримад-Бхагаватам» с «Гаудия-бхашьей»"
+   },
+   "year": "1923"
+  },
+  {
+   "title": {
+    "en": "Pratisambhāṣaṇa",
+    "ru": "Пратисамбхашана"
+   },
+   "year": "1924"
+  },
+  {
+   "title": {
+    "en": "Bhakti-sandarbha, Gauḍīya-bhāṣya",
+    "ru": "«Бхакти-сандарбха» с «Гаудия-бхашьей»"
+   },
+   "year": "1924"
+  },
+  {
+   "title": {
+    "en": "Prameya-ratnāvalī, Gauḍīya-bhāṣya",
+    "ru": "«Прамея-ратнавали» с «Гаудия-бхашьей»"
+   },
+   "year": "1924"
+  },
+  {
+   "title": {
+    "en": "Śrī Caitanya-bhāgavata, Gauḍīya-bhāṣya",
+    "ru": "«Шри Чайтанья-бхагавата» с «Гаудия-бхашьей»"
+   },
+   "year": "1924"
+  },
+  {
+   "title": {
+    "en": "Śrī Caitanya-candrāmṛta, Śrī Navadvīpa-śataka",
+    "ru": "«Шри Чайтанья-чандрамрита» и «Шри Навадвипа-шатака»"
+   },
+   "year": "1926"
+  },
+  {
+   "title": {
+    "en": "Vedānta-tattva-sāra",
+    "ru": "Веданта-таттва-сара"
+   },
+   "year": "1926"
+  },
+  {
+   "title": {
+    "en": "Maṇi-mañjarī",
+    "ru": "Мани-манджари"
+   },
+   "year": "1926"
+  },
+  {
+   "title": {
+    "en": "Vyāsa-pūjā abhibhāṣaṇa, 1926",
+    "ru": "Речь на Вьяса-пудже"
+   },
+   "year": "1926"
+  },
+  {
+   "title": {
+    "en": "Śrī Bhāgavatera punarāvṛtti",
+    "ru": "Повторение «Бхагаватам»"
+   },
+   "year": "1927"
+  },
+  {
+   "title": {
+    "en": "Sadācāra-smṛti",
+    "ru": "Садачара-смрити"
+   },
+   "year": "1927"
+  },
+  {
+   "title": {
+    "en": "Pratinivedana; Vijñapti",
+    "ru": "Пратиниведана; Вигьяпти"
+   },
+   "year": "1928"
+  },
+  {
+   "title": {
+    "en": "Vyāsa-pūjāya pratyabhibhāṣaṇa",
+    "ru": "Ответная речь на Вьяса-пудже"
+   },
+   "year": "1930"
+  },
+  {
+   "title": {
+    "en": "Hari-bhakti-kalpa-latikā, второе издание",
+    "ru": "Хари-бхакти-калпа-латика"
+   },
+   "year": "1931"
+  },
+  {
+   "title": {
+    "en": "My Guru Puja",
+    "ru": "Моя Гуру-пуджа"
+   },
+   "year": "1932"
+  },
+  {
+   "title": {
+    "en": "Rai Ramananda",
+    "ru": "Рай Рамананда"
+   },
+   "year": "1932"
+  },
+  {
+   "title": {
+    "en": "Shree Brahma-Samhita, Fifth Chapter",
+    "ru": "«Шри Брахма-самхита», пятая глава"
+   },
+   "year": "1932"
+  },
+  {
+   "title": {
+    "en": "The Vedanta: Its Morphology and Ontology",
+    "ru": "Веданта: строение и суть"
+   },
+   "year": "1932"
+  },
+  {
+   "title": {
+    "en": "Relative Worlds",
+    "ru": "Относительные миры"
+   },
+   "year": "1932"
+  },
+  {
+   "title": {
+    "en": "Paratantra-jagad-dvaya",
+    "ru": "Паратантра-джагад-двая"
+   },
+   "year": "1932"
+  },
+  {
+   "title": {
+    "en": "Puruṣārtha-vinirṇaya",
+    "ru": "Пурушартха-винирная"
+   },
+   "year": "1932"
+  },
+  {
+   "title": {
+    "en": "A Few Words on Vedanta",
+    "ru": "Несколько слов о Веданте"
+   },
+   "year": "1932"
+  }
+ ]
+}

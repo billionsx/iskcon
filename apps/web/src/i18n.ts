@@ -12,9 +12,13 @@
 export type Lang = "ru" | "en";
 
 const at = typeof window === "undefined" ? "" : window.location.pathname;
-/** Корень библиотеки без языка: английская стоит в корне сайта, русская под /ru. */
-export const BOOKS_ROOT = "/prabhupada-books";
-const m = /^(\/ru)?\/prabhupada-books(?=\/|$)/.exec(at);
+/** Полки библиотеки и их корни без языка: английская стоит в корне сайта, русская под /ru. Экраны у полок одни, книги и закладки свои. */
+export const SHELVES = { prabhupada: "/prabhupada-books", acharya: "/acharya-books" } as const;
+export type Shelf = keyof typeof SHELVES;
+const ROOTS = Object.values(SHELVES).join("|"), AT = new RegExp(`^(/ru)?(${ROOTS})(?=/|$)`);
+const m = AT.exec(at);
+export const SHELF: Shelf = m?.[2] === SHELVES.acharya ? "acharya" : "prabhupada";
+export const BOOKS_ROOT: string = SHELVES[SHELF];
 
 /** Открыта библиотека Махабхава Дхамы, а не приложение. */
 export const LIB = !!m;
@@ -42,9 +46,9 @@ export function txPlural(n: number, one: string): string | null {
 }
 
 /** Избранное, заметки, место чтения и плеер у двух оболочек свои: адрес сайта один, хранилище браузера тоже. */
-export const OWN = LIB ? "mdb:" : "";
+export const OWN = !LIB ? "" : SHELF === "prabhupada" ? "mdb:" : `mdb-${SHELF}:`;
 
 /** Адрес книги без корня библиотеки: «/ru/prabhupada-books/bhagavad-gita/2» → «/bhagavad-gita/2». Так место хранится на любом языке. */
-export const offBase = (path: string): string => path.replace(/^https?:\/\/[^/]+/, "").replace(/^(?:\/ru)?\/prabhupada-books(?=\/|$)/, "") || "/";
+export const offBase = (path: string): string => path.replace(/^https?:\/\/[^/]+/, "").replace(AT, "") || "/";
 /** Сохранённый адрес на языке открытой страницы. */
 export const onBase = (path: string): string => (LIB ? (BASE + offBase(path)).replace(/\/+$/, "") || BASE : path);
