@@ -425,8 +425,9 @@
     "en"
    ],
    "year": "1871",
-   "open": false,
-   "href": "/acharya-books/works/saragrahi-vaisnava"
+   "open": true,
+   "href": "/acharya-books/works/saragrahi-vaisnava",
+   "text": true
   },
   {
    "id": "a-beacon-of-light",
@@ -7441,7 +7442,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-01",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-02",
@@ -7458,7 +7460,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-02",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-03",
@@ -7475,7 +7478,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-03",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-04",
@@ -7492,7 +7496,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-04",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-05",
@@ -7509,7 +7514,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-05",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-06",
@@ -7526,7 +7532,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-06",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-07",
@@ -7543,7 +7550,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-07",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-08",
@@ -7560,7 +7568,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-08",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-09",
@@ -7577,7 +7586,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-09",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-10",
@@ -7594,7 +7604,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-10",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-11",
@@ -7611,7 +7622,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-11",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-12",
@@ -7628,7 +7640,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-12",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-13",
@@ -7645,7 +7658,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-13",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-14",
@@ -7662,7 +7676,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-14",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-15",
@@ -7679,7 +7694,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-15",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-16",
@@ -7714,7 +7730,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-17",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-18",
@@ -7731,7 +7748,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-18",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-19",
@@ -7748,7 +7766,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-19",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-20",
@@ -7765,7 +7784,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-20",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-21",
@@ -7782,7 +7802,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-21",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-22",
@@ -7799,7 +7820,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-22",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-23",
@@ -7816,7 +7838,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-23",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-24",
@@ -7833,7 +7856,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-24",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-25",
@@ -7850,7 +7874,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-25",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-26",
@@ -7867,7 +7892,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-26",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-27",
@@ -7884,7 +7910,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-27",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-28",
@@ -7901,7 +7928,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-28",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-29",
@@ -7918,7 +7946,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-29",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-30",
@@ -7935,7 +7964,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-30",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-31",
@@ -7952,7 +7982,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-31",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-32",
@@ -7969,7 +8000,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-32",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-33",
@@ -7986,7 +8018,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-33",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-34",
@@ -8003,7 +8036,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-34",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-35",
@@ -8020,7 +8054,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/saranagati-35",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "saranagati-36",
@@ -17086,7 +17121,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/dusta-mana",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "krsna-haite-catur-mukha",

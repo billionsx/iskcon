@@ -82,10 +82,10 @@ function index(l: Lang): string {
     + Object.entries(ACHARYAS).map(([by, a]) => `<section id="${by}"><h2>${a.name[l]}</h2>${KINDS.map((k) => group(by, k)).join("")}</section>`).join("") + `<p class="none" hidden>${UI.none[l]}</p></div>`;
 }
 /** Текст, который стоит на самой странице: подлинник латиницей (iast) или по-английски (own), старый английский перевод (en), примечания издания. */
-export interface Text { iast?: string[]; own?: string[]; en?: string[]; notes?: string[]; source?: Pair }
+export interface Text { iast?: string[]; own?: string[]; en?: string[]; /** Проза по абзацам; абзац с «# » это подзаголовок издания. */ prose?: string[]; notes?: string[]; source?: Pair }
 export function textHtml(t: Text, l: Lang): string {
   const list = (v: string[], lang: string) => `<ol class="verses">${v.map((x) => `<li lang="${lang}">${esc(x)}</li>`).join("")}</ol>`;
-  return (t.iast ? list(t.iast, "bn-Latn") : "") + (t.own ? list(t.own, "en") : "") + (t.en ? `<section class="other"><h2>${UI.en[l]}</h2>${list(t.en, "en")}</section>` : "")
+  return (t.iast ? list(t.iast, "bn-Latn") : "") + (t.own ? list(t.own, "en") : "") + (t.prose ? `<div class="prose" lang="en">${t.prose.map((x) => (x.startsWith("# ") ? `<h2>${esc(x.slice(2))}</h2>` : `<p>${esc(x)}</p>`)).join("")}</div>` : "") + (t.en ? `<section class="other"><h2>${UI.en[l]}</h2>${list(t.en, "en")}</section>` : "")
     + (t.notes ? `<div class="notes" lang="en">${t.notes.map((x) => `<p>${esc(x)}</p>`).join("")}</div>` : "") + (t.source ? `<p class="from">${esc(t.source[l])}</p>` : "");
 }
 /** Середина страницы. text — готовая разметка текста, если он стоит на самой странице. */

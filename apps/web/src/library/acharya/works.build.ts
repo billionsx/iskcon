@@ -17,7 +17,7 @@ export function check(): string[] {
     if ((!w.open || w.text) && w.href !== `/acharya-books/works/${w.id}`) bad.push(`${w.id}: текст не открыт, адрес должен вести на его страницу`);
   }
   for (const w of WORKS) if (w.in && !ids.has(w.in)) bad.push(`${w.id}: нет сборника «${w.in}»`);
-  const T = texts as Record<string, Text>; for (const w of WORKS) if (!!w.text !== !!(T[w.id]?.iast ?? T[w.id]?.own ?? T[w.id]?.en)) bad.push(`${w.id}: текст и отметка о нём расходятся`); for (const k of Object.keys(T)) if (!ids.has(k)) bad.push(`${k}: текст без записи в списке`);
+  const T = texts as Record<string, Text>; for (const w of WORKS) if (!!w.text !== !!(T[w.id]?.iast ?? T[w.id]?.own ?? T[w.id]?.en ?? T[w.id]?.prose)) bad.push(`${w.id}: текст и отметка о нём расходятся`); for (const k of Object.keys(T)) if (!ids.has(k)) bad.push(`${k}: текст без записи в списке`);
   return bad;
 }
 export function build(root: string, out: string | null): void {
