@@ -18,10 +18,10 @@ const ROOM = 9, SEATS = 3;
 /** Какие места стены меняют портрет: вразброс, а не строкой. */
 const CELL = [0, 4, 8, 2, 3, 7], at = (k: number) => k < ROOM ? k : CELL[(k - ROOM) % CELL.length];
 
-export function Numbers({ guests }: { guests: Guest[] }) {
+export function Numbers({ guests, light }: { guests: Guest[]; light?: boolean }) {
   const all = guests.flatMap((g) => g.items.map((x) => x.poster ?? "")), seen = MET.map((n) => all.find((x) => x.includes(`-${n}-`))).filter((x): x is string => !!x);
   return (
-    <section className="mds-scene"><div className="mds-nums">
+    <section className={"mds-scene" + (light ? " ab ab-grey" : "")} {...(light ? { "data-light": "" } : {})}><div className="mds-nums">
       <div className="mds-num all mds-reveal">
         <ul aria-hidden>{FACES.map((x, k) => <li key={x} style={vars({ "--c": at(k), "--r": Math.floor(at(k) / 3) + 1, "--i": k })} className={k >= ROOM ? "next" : undefined}><img src={`/who/s/${x}.webp`} width={372} height={392} alt="" loading="lazy" decoding="async" draggable={false} /></li>)}</ul>
         <p><b className="mds-gold">150+</b><span>{typo("Личностей в Махабхава Дхаме")}</span></p>

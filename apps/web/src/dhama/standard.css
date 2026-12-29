@@ -19,6 +19,9 @@
   --t-phrase: min(40px, 9.9vw); --l-phrase: 44px; --k-phrase: 0px;
   /* заголовок раздела */
   --t-title: min(32px, 7.7vw); --l-title: 36px; --k-title: 0.128px;
+  /* плитка главной страницы: одна во всю ширину и малая */
+  --t-tile: min(32px, 7.7vw); --l-tile: 36px; --k-tile: 0.128px;
+  --t-tile2: min(32px, 7.7vw); --l-tile2: 36px; --k-tile2: 0.128px;
   /* второй заголовок */
   --t-title2: min(28px, 6.97vw); --l-title2: 32px; --k-title2: 0.196px;
   /* подзаголовок */
@@ -72,6 +75,7 @@
   :root {
     --t-number: 48px; --t-hero: 64px; --l-hero: 68px; --k-hero: -0.576px;
     --t-phrase: 64px; --l-phrase: 68px; --k-phrase: -0.576px;
+    --t-tile: 48px; --l-tile: 52px; --k-tile: -0.144px;
     --t-title: 40px; --l-title: 44px; --k-title: 0px;
     --t-title2: 32px; --l-title2: 36px; --k-title2: 0.128px;
     --t-sub: 24px; --l-sub: 28px; --k-sub: 0.216px;
@@ -90,6 +94,7 @@
   :root {
     --t-hero: 80px; --l-hero: 84px; --k-hero: -1.2px;
     --t-phrase: 80px; --l-phrase: 84px; --k-phrase: -1.2px;
+    --t-tile: 56px; --l-tile: 60px; --k-tile: -0.28px; --t-tile2: 40px; --l-tile2: 44px; --k-tile2: 0px;
     --t-title: 48px; --l-title: 52px; --k-title: -0.144px;
     --t-title2: 40px; --l-title2: 44px; --k-title2: 0px;
     --t-sub: 28px; --l-sub: 32px; --k-sub: 0.196px;

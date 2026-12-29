@@ -1,7 +1,7 @@
 /** Беспрецедентная волна: сперва она сама, во весь экран, потом те, кто изменил правила игры: три равных портрета.
  *  Слово владельца 28.12.2026: никто не выше другого. Поэтому рамка, рост и свет у всех троих одни, а снимок только приближен к лицу,
  *  без перерисовки: scale и точка приближения записаны при каждом снимке (near). */
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Pin, step } from "./stage";
 import { own, typo } from "./canon";
 import { t } from "./lang";
@@ -12,14 +12,15 @@ export interface Turn { t: "wave"; eyebrow: string; word: string; intro: string;
 
 const zoom = (x: Changer): CSSProperties | undefined => (x.near ? { transform: `scale(${x.near[0]})`, transformOrigin: `${x.near[1]} ${x.near[2]}` } : undefined);
 
-export function Wave({ s }: { s: Turn }) {
+/** rest — чем продолжается волна: на главной три портрета стоят рядом (blocks.tsx → Trio), на странице части сменяют друг друга на месте. */
+export function Wave({ s, rest }: { s: Turn; rest?: ReactNode }) {
   return (
     <>
       <section className="mds-now" data-ch={t("Беспрецедентная волна")} aria-label={typo(own(s.eyebrow))}>
         <div className="mds-now-pic" data-p="pass"><img src={s.photo.src} alt="" width={s.photo.ar[0]} height={s.photo.ar[1]} loading="lazy" decoding="async" /></div>
         <div className="mds-now-say"><h2>{typo(s.word)}</h2><p>{typo(own(s.intro))}</p><small>{typo(s.photo.credit)}</small></div>
       </section>
-      <div className="mds-turn-top mds-reveal">{s.over && <p>{s.over}</p>}<h2 className="mds-turn-head">{typo(s.turn)}</h2></div>
+      {rest ?? <><div className="mds-turn-top mds-reveal">{s.over && <p>{s.over}</p>}<h2 className="mds-turn-head">{typo(s.turn)}</h2></div>
       <Pin len={1 + (s.steps.length + 0.15) * 0.76} steps={s.steps.length} className="mds-turn" label={typo(s.turn)}>
         <ol>
           {s.steps.map((x, k) => (
@@ -34,7 +35,7 @@ export function Wave({ s }: { s: Turn }) {
             </li>
           ))}
         </ol>
-      </Pin>
+      </Pin></>}
     </>
   );
 }

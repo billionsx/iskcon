@@ -8,7 +8,7 @@
  * все фото — глупость». Ни одна галерея не держит страницу: вбок листает палец, вниз — всегда страница.
  */
 import { english, t } from "./lang";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type TouchEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject, type TouchEvent } from "react";
 import { FilmViewer, type Frame } from "./FilmViewer";
 import { AudioShowcaseCard } from "../AudioShowcaseCard";
 import type { Guest, GuestItem } from "./DhamaGuests";
@@ -202,8 +202,17 @@ const WHO: Record<string, [string, 0 | 1 | 2, string]> = {
   "Е.С. Кадамба Канана Свами Махарадж": ["kadamba-kanana", 2, "Киртания и проповедник. Был президентом храма Кришны и Баларамы во Вриндаване"],
 };
 const Way = ({ d }: { d: string }) => <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden><path d={d} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /></svg>;
+/** Переключатель капсулой: метка едет под нажатым словом. */
+function useThumb<T extends HTMLElement>(key: unknown): RefObject<T> {
+  const box = useRef<T>(null);
+  useLayoutEffect(() => {
+    const el = box.current; if (!el) return; const put = () => { const a = el.querySelector<HTMLElement>("[aria-pressed=true]"); if (!a) return; el.style.setProperty("--x", `${a.offsetLeft}px`); el.style.setProperty("--w", `${a.offsetWidth}px`); };
+    put(); const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(put); ro?.observe(el); return () => ro?.disconnect();
+  }, [key]);
+  return box;
+}
 function Cast({ s, show }: { s: Shots; show: (i: number) => void }) {
-  const row = useRef<HTMLUListElement>(null); const [g, setG] = useState(-1), [end, setEnd] = useState([true, false]);
+  const row = useRef<HTMLUListElement>(null); const [g, setG] = useState(-1), [end, setEnd] = useState([true, false]), thumb = useThumb<HTMLDivElement>(g);
   const all = Object.entries(WHO).map(([name, w]) => ({ name, img: w[0], g: w[1], line: w[2], i: s.caps.findIndex((c) => c === name || c === t(name)) })).filter((x) => x.i >= 0);
   const list = g < 0 ? all : all.filter((x) => x.g === g);
   const look = () => { const el = row.current; if (el) setEnd([el.scrollLeft < 8, el.scrollLeft > el.scrollWidth - el.clientWidth - 8]); };
@@ -212,7 +221,7 @@ function Cast({ s, show }: { s: Shots; show: (i: number) => void }) {
   return (
     <div className="mds-cast">
       <div className="mds-cast-head"><h2 className="mds-headline mds-reveal">{typo(s.eyebrow ?? "")}</h2></div>
-      <div className="mds-cast-pills" role="group" aria-label={t("Группы")}>{["Все", ...WAVES].map((x, k) => <button key={x} type="button" aria-pressed={g === k - 1} onClick={() => setG(k - 1)}>{typo(x)}</button>)}</div>
+      <div className="mds-cast-pills" role="group" aria-label={t("Группы")}><div ref={thumb}>{["Все", ...WAVES].map((x, k) => <button key={x} type="button" aria-pressed={g === k - 1} onClick={() => setG(k - 1)}>{typo(x)}</button>)}</div></div>
       <ul ref={row} key={g} onScroll={look}>{list.map((x, k) => (
         <li key={x.name} style={vars({ "--i": Math.min(k, 5) })}><button type="button" aria-label={english() ? `Open photo: ${t(x.name)}` : `Открыть фото: ${x.name}`} onClick={() => show(x.i)}><i><img src={`/who/${x.img}.webp`} width={744} height={784} alt="" loading="lazy" decoding="async" draggable={false} /></i><strong>{typo(x.name)}</strong><span>{typo(x.line)}</span></button></li>
       ))}</ul>

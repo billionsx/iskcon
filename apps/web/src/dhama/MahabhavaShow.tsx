@@ -33,12 +33,13 @@ import { warmFlora } from "./flora"; import { studio, warmShades } from "./shade
 import { drawPath, BhaktiPath } from "./path";
 import { holdStops } from "./stops";
 import { LIFE, LifeScene, type Life } from "./life";
+import { Banner, Drifts, Highlights, HomeTiles, Intro, Phrase, QuoteCards, Shelf, Strip, Trio, type As, type Head } from "./blocks/blocks";
 
 interface Block { kind: string; text: string | null; image: string | null }
 
 /** Опора в писаниях: цитата дословно и точная ссылка. Встаёт под словами даса. */
 interface Proof { text: string; sign: string; key?: string; gloss?: { term: string; mean: string } }   // key — слова цитаты, ради которых она стоит: они светлее; gloss — слово оригинала и его значение
-type Scene = { proofs?: Proof[]; mark?: string } & (
+type Scene = { proofs?: Proof[]; mark?: string; as?: As } & (   // as — вид блока Apple на главной (blocks/blocks.tsx)
   | Life   // рассказ о Шриле Прабхупаде и его плодах (life.tsx)
   | { t: "path"; steps: string[] }
   | { t: "chapter"; title: string; lead: string | null }
@@ -78,8 +79,8 @@ interface Anchor { t: Scene["t"] | "end"; has?: string }
  *  Часть: имя для меню, связка и блоки по порядку. Имя блока — вид и слова или снимок, по которым он узнаётся. */
 interface Pick { t: Scene["t"]; has?: string; look?: LookName }
 /** Блок короткой главной: first — сколько первых мыслей сцены, bare — без цитат под блоком. Целиком он стоит на странице части. */
-interface Brief extends Pick { first?: number; bare?: boolean }
-interface Plot { parts: { ch: string; say: string; brief: Brief[]; enter: string; fx?: VisionFx; more?: VisionPart[]; of: (Pick | { look: LookName; of: Pick[] } | { verses: Pick[] } | "*")[] }[]; after?: Scene["t"][]; drop?: Pick[];
+interface Brief extends Pick { first?: number; bare?: boolean; as?: As }
+interface Plot { parts: { ch: string; say: string; as?: As; brief: Brief[]; enter: string; fx?: VisionFx; more?: VisionPart[]; of: (Pick | { look: LookName; of: Pick[] } | { verses: Pick[] } | "*")[] }[]; after?: Scene["t"][]; drop?: Pick[];
   /** Рассказ о Шриле Прабхупаде и ИСККОН: главы страницы /movement. link — тихая ссылка и блок, после которого она стоит на главной. */
   beside?: Omit<Beyond, "cards"> & { link: { after: Pick; text: string }; parts: { card: Card; ch: string; of: Pick[] }[] } }
 
@@ -302,8 +303,8 @@ function follow(scenes: Scene[], plot: Plot, page: Page): { scenes: Scene[]; boo
   if (page === "movement") return { scenes: aside, book };
   const own1 = DHAMA_PARTS.findIndex((x) => x.slug === page); const bridge = (k: number, say: string): Scene => { const p = plot.parts[k]; return { t: "bridge", n: k + 1, title: p.ch, say, fx: p.fx, more: p.more }; };
   if (own1 >= 0) return { scenes: [bridge(own1, ""), ...made[own1]], book };   // строка о части стоит вверху её страницы
-  const out = plot.parts.flatMap((p, k): Scene[] => [bridge(k, p.say), ...p.brief.flatMap((q): Scene[] => {
-    const s = made[k].find((x) => fits(x, q)); if (!s) return []; const { proofs, ...bare } = s; const x = (q.bare || !proofs ? bare : s) as Scene;
+  const out = plot.parts.flatMap((p, k): Scene[] => [{ ...bridge(k, p.say), as: p.as }, ...p.brief.flatMap((q): Scene[] => {
+    const s = made[k].find((x) => fits(x, q)); if (!s) return []; const { proofs, ...bare } = s; const x = { ...(q.bare || !proofs ? bare : s), as: q.as } as Scene;
     if (x.t === "vision" && q.first) return [{ ...x, parts: x.parts.slice(0, q.first), of: x.parts.length }]; return [x];
   }), { t: "enter", slug: DHAMA_PARTS[k].slug, text: p.enter }]);
   if (near) tail.push({ t: "beyond", title: near.title, say: near.say, cards: near.parts.map((p) => p.card) });
@@ -673,9 +674,23 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
   }, [scenes]);
 
   let afterChapter = false; let numsShown = sub || scenes.some((s) => s.t === "nums");
-  const nums = (key: string) => <Numbers key={key} guests={visits} />;
-  const out: ReactNode[] = [];
+  const nums = (key: string, light = false) => <Numbers key={key} guests={visits} light={light} />;
+  const out: ReactNode[] = []; const home = page === "", kit = { source: (x: string) => <Sign text={x} />, lit: (x: string, key?: string) => <Lit text={x} hot={key} /> };
+  let head: Head | null = null, tone = "";   // head — заголовок, который берёт следующий блок; tone — краска светлого раздела, на котором стоит вход в часть
   scenes.forEach((s, i) => {
+    const was = tone; tone = "";
+    if (s.as) switch (s.as) {   // виды блоков apple.com: каждой теме свой
+      case "tile": case "tiles": if (s.t === "rail") { out.push(<HomeTiles key={i} images={s.images} caps={s.caps} />); return; } break;
+      case "bento": out.push(nums(`${i}n`, true)); tone = "ab-grey"; return;
+      case "trio": if (s.t === "wave") { out.push(<Wave key={i} s={s} rest={<Trio s={s} />} />); if (s.proofs) out.push(<QuoteCards key={`${i}p`} items={s.proofs} k={kit} />); return; } break;
+      case "head": if (s.t === "chapter") { head = { title: s.title, lead: s.lead, ch: typo(chapterOf(s.title)) }; return; } break;
+      case "shelf": if (s.t === "aside") { out.push(<Shelf key={i} s={s} head={head} k={kit} />); head = null; return; } break;
+      case "highlights": if (s.t === "rail") { out.push(<Highlights key={i} images={s.images} caps={s.caps} head={head} />); head = null; return; } break;
+      case "intro": if (s.t === "chapter") { out.push(<Intro key={i} title={s.title} lead={s.lead} ch={typo(chapterOf(s.title))} />); return; } break;
+      case "lineup": if (s.t === "rail") { out.push(<section key={i} className="mds-look ab ab-grey" data-light="" data-ch={s.eyebrow ? typo(s.eyebrow) : undefined}><Gallery look="cast" images={s.images} caps={s.caps} eyebrow={s.eyebrow} /></section>); return; } break;
+      case "banner": if (s.t === "saying") { out.push(<Banner key={i} s={s} />); tone = "ab-white"; return; } break;
+      case "statement": case "split": case "wipe": case "call": if (s.t === "bridge") { out.push(<Phrase key={i} text={s.say} as={s.as} ch={s.title} part={s.n} />); return; } break;
+    }
     if (s.mark && part) out.push(<div key={`${i}m`} className="mds-mark" data-ch={s.mark} />);
     const tight = afterChapter && (s.t === "rail" || s.t === "figure" || s.t === "text" || s.t === "mile" || s.t === "statement" || s.t === "roster");
     const cls = "mds-scene" + (tight ? " mds-tight" : "");
@@ -731,7 +746,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
         </figure></section>);
         break;
       case "beyond": out.push(<BeyondCards key={i} s={s} />); break;
-      case "enter": out.push(<Enter key={i} slug={s.slug} text={s.text} />); break;
+      case "enter": out.push(<Enter key={i} slug={s.slug} text={s.text} tone={was} />); break;
       case "more": out.push(<Beside key={i} text={s.text} />); break;
       case "wave": out.push(<Wave key={i} s={s} />); break;
       case "tide": out.push(<Ocean key={i} s={s} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break;
@@ -756,12 +771,12 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
         )}
         <GuestCards guests={s.guests} />
       </div></section>); break;
-      case "instagram": out.push(<section key={i} className="mds-scene mds-after" data-ch="Instagram" data-at="instagram"><div className="mds-guests">
+      case "instagram": if (home) { out.push(<Drifts key={i} items={s.feed.flatMap((x) => x.items)} name="@mahabhava" href={INSTAGRAM + "mahabhava"} />); break; } out.push(<section key={i} className="mds-scene mds-after" data-ch="Instagram" data-at="instagram"><div className="mds-guests">
         <div className="mds-eyebrow mds-reveal">Instagram</div>
         <h2 className="mds-headline mds-reveal"><a href={INSTAGRAM + "mahabhava"} target="_blank" rel="noopener noreferrer">@mahabhava</a></h2>
         <FeedGrid items={s.feed.flatMap((x) => x.items)} />
       </div></section>); break;
-      case "chronicle": out.push(<section key={i} className="mds-scene mds-after" data-ch={typo("Лента Махабхава Дхамы")} data-at="feed"><div className="mds-guests">
+      case "chronicle": if (home) { out.push(<Strip key={i} title="Лента Махабхава Дхамы" items={s.months.flatMap((m) => m.items)} />); break; } out.push(<section key={i} className="mds-scene mds-after" data-ch={typo("Лента Махабхава Дхамы")} data-at="feed"><div className="mds-guests">
         <h2 className="mds-headline mds-reveal">{typo("Лента Махабхава Дхамы")}</h2>
         <Stream items={s.months.flatMap((m) => m.items)} />
       </div></section>); break;
