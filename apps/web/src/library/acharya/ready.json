@@ -1,5 +1,12 @@
 {
  "en": {
+  "bvbhagavat": {
+   "chapters": 1,
+   "prose": 1,
+   "rev": "b45b0009b1",
+   "verses": 0,
+   "words": 9036
+  },
   "bvlife": {
    "chapters": 2,
    "prose": 1,
@@ -9,6 +16,14 @@
   }
  },
  "ru": {
+  "bvbhagavat": {
+   "chapters": 1,
+   "in": "en",
+   "prose": 1,
+   "rev": "b45b0009b1",
+   "verses": 0,
+   "words": 9036
+  },
   "bvlife": {
    "chapters": 2,
    "in": "en",
