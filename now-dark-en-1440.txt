@@ -1,0 +1,36 @@
+высота 42145
+hero 44 1391
+birth 1435 1198
+ages 2633 2288
+road 4921 5580
+stage 10501 263
+turn 10764 2070
+god 12834 234
+mahabhava 13068 1800
+speech 14868 970
+puri 15838 1131
+son 16969 2175
+prayer 19144 408
+saint 19552 721
+guru 20273 263
+name 20536 366
+wife 20902 796
+dream 21697 291
+light 21988 3060
+found 25048 263
+rupee 25311 687
+temple 25998 969
+godruma 26967 882
+hatta 27849 263
+hand 28112 783
+books 28895 1948
+day 30843 3174
+west 34017 829
+letters 34846 795
+lands 35641 1474
+will 37115 321
+voice 37436 350
+years 37786 732
+close 38518 1416
+ведёт прокрутка: true
+шрифты: Georgia, "Gentium Book Plus", "Times New Roman", serif · "SF Pro Display", -apple-system, BlinkMacSystemFont, system-
