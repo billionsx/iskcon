@@ -1,0 +1,136 @@
+{
+ "portrait": {
+  "kind": "image",
+  "w": 1038,
+  "h": 1592,
+  "focus": "50% 30%",
+  "alt": {
+   "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+   "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"
+  }
+ },
+ "signature": {
+  "kind": "image",
+  "w": 1246,
+  "h": 416,
+  "alt": {
+   "en": "His signature: Śrī Siddhānta Sarasvatī",
+   "ru": "Его подпись: Шри Сиддханта Сарасвати"
+  }
+ },
+ "child": {
+  "kind": "image",
+  "w": 623,
+  "h": 829,
+  "focus": "50% 30%",
+  "alt": {
+   "en": "Bimala Prasāda in childhood",
+   "ru": "Бимала Прасада в детстве"
+  }
+ },
+ "youth": {
+  "kind": "image",
+  "w": 970,
+  "h": 1854,
+  "focus": "50% 10%",
+  "alt": {
+   "en": "Siddhānta Sarasvatī, before 1900",
+   "ru": "Сиддханта Сарасвати, до 1900 года"
+  }
+ },
+ "gaurakisora": {
+  "kind": "image",
+  "w": 1351,
+  "h": 1523,
+  "focus": "50% 20%",
+  "alt": {
+   "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja, about 1900",
+   "ru": "Шрила Гаура Кишора дас Бабаджи Махарадж, около 1900 года"
+  }
+ },
+ "vrata": {
+  "kind": "image",
+  "w": 615,
+  "h": 841,
+  "focus": "50% 25%",
+  "alt": {
+   "en": "In Māyāpur, in the years of the vow",
+   "ru": "В Маяпуре, в годы обета"
+  }
+ },
+ "sannyasa": {
+  "kind": "image",
+  "w": 752,
+  "h": 1400,
+  "focus": "50% 12%",
+  "alt": {
+   "en": "With the staff of a sannyāsī, 1918",
+   "ru": "С посохом санньяси, 1918 год"
+  }
+ },
+ "asana": {
+  "kind": "image",
+  "w": 993,
+  "h": 745,
+  "alt": {
+   "en": "Saṅkīrtana at Bhaktivinoda Āsana, Calcutta",
+   "ru": "Санкиртана у Бхактивинода Асаны, Калькутта"
+  }
+ },
+ "harmonist": {
+  "kind": "image",
+  "w": 1511,
+  "h": 1974,
+  "alt": {
+   "en": "The first page of The Harmonist, June 1927",
+   "ru": "Первая страница журнала The Harmonist, июнь 1927 года"
+  }
+ },
+ "desk": {
+  "kind": "image",
+  "w": 766,
+  "h": 410,
+  "alt": {
+   "en": "At his writing desk",
+   "ru": "За письменным столом"
+  }
+ },
+ "bagbazar": {
+  "kind": "image",
+  "w": 1269,
+  "h": 1500,
+  "focus": "50% 40%",
+  "alt": {
+   "en": "The temple at Bagbazar, Calcutta",
+   "ru": "Храм на Багбазаре, Калькутта"
+  }
+ },
+ "car": {
+  "kind": "image",
+  "w": 1718,
+  "h": 1365,
+  "alt": {
+   "en": "On the road to Naimiṣāraṇya",
+   "ru": "По дороге в Наймишаранью"
+  }
+ },
+ "governor": {
+  "kind": "image",
+  "w": 1261,
+  "h": 1633,
+  "focus": "100% 50%",
+  "alt": {
+   "en": "Welcoming the Governor of Bengal, Sir John Anderson, in Māyāpur",
+   "ru": "Встреча губернатора Бенгалии сэра Джона Андерсона в Маяпуре"
+  }
+ },
+ "london": {
+  "kind": "image",
+  "w": 1083,
+  "h": 878,
+  "alt": {
+   "en": "The welcome of Śrīla Bhakti Hṛdaya Vana Mahārāja on his return from Europe",
+   "ru": "Встреча Шрилы Бхакти Хридая Ваны Махараджа после Европы"
+  }
+ }
+}

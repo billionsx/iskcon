@@ -11,7 +11,8 @@
  * Меню книги (PDF/QR/поделиться/поддержать/ошибка) живёт в App (там состояние PDF/QR/
  * отчёта) и приходит как onBookMenu(work, id). Визуальный язык — общий с приложением.
  */
-import { tx, LOCALE } from "./i18n";
+import { tx, LOCALE, foreign } from "./i18n";
+import { scriptureRefLine } from "./bookRef";
 import { useEffect, useMemo, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import {
@@ -212,7 +213,7 @@ export function ContinueShelf({ items, onOpenPath }: { items: ReadingRec[]; onOp
                   : <BookMonogram />}
                 <span style={{ minWidth: 0, flex: 1 }}>
                   <span style={{ display: "block", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: 600, lineHeight: 1.25, color: "var(--color-label)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{title}</span>
-                  <span style={{ display: "block", marginTop: 2, fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", color: "var(--color-label-2)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.label}</span>
+                  <span style={{ display: "block", marginTop: 2, fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", color: "var(--color-label-2)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{foreign(r.label) ? scriptureRefLine(r.kind === "verse" ? "verse" : "chapter", r.work, r.href) ?? "" : r.label}</span>
                   {pct != null && (
                     <span style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 7 }}>
                       <span aria-hidden style={{ flex: 1, height: 4, borderRadius: 999, background: "var(--color-fill-1)", overflow: "hidden" }}>

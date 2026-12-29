@@ -1,0 +1,532 @@
+[
+ {
+  "id": "caitanya",
+  "year": "1918",
+  "where": {
+   "en": "Māyāpur",
+   "ru": "Маяпур"
+  },
+  "name": {
+   "en": "Śrī Caitanya Maṭha",
+   "ru": "Шри Чайтанья Матх"
+  },
+  "founder": {
+   "en": "Founded by Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda himself",
+   "ru": "Основал сам Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"
+  },
+  "line": [
+   {
+    "name": {
+     "en": "Śrīla Bhakti Vilāsa Tīrtha Gosvāmī Mahārāja",
+     "ru": "Шрила Бхакти Виласа Тиртха Госвами Махарадж"
+    },
+    "years": {
+     "en": "to 1976",
+     "ru": "до 1976"
+    }
+   },
+   {
+    "name": {
+     "en": "Śrīla Bhakti Kusum Śramaṇa Gosvāmī Mahārāja",
+     "ru": "Шрила Бхакти Кусум Шраман Госвами Махарадж"
+    },
+    "years": {
+     "en": "1976 to 1986",
+     "ru": "с 1976 по 1986"
+    }
+   },
+   {
+    "name": {
+     "en": "Śrīla Bhakti Prajñāna Yati Mahārāja",
+     "ru": "Шрила Бхакти Прагьяна Яти Махарадж"
+    },
+    "years": null
+   }
+  ],
+  "now": {
+   "en": "The first maṭha, from which all the others grew.",
+   "ru": "Первый матх, от которого выросли все остальные."
+  }
+ },
+ {
+  "id": "mission",
+  "year": "",
+  "where": {
+   "en": "Bagbazar, Calcutta. Registered in 1940",
+   "ru": "Багбазар, Калькутта. Зарегистрирована в 1940 году"
+  },
+  "name": {
+   "en": "Gaudiya Mission",
+   "ru": "Гаудия Миссия"
+  },
+  "founder": {
+   "en": "The temple at Bagbazar was opened by Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda in 1930",
+   "ru": "Храм на Багбазаре открыл Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада в 1930 году"
+  },
+  "line": [
+   {
+    "name": {
+     "en": "Śrīla Bhakti Prasāda Purī Gosvāmī Ṭhākura",
+     "ru": "Шрила Бхакти Прасад Пури Госвами Тхакур"
+    },
+    "years": null
+   },
+   {
+    "name": {
+     "en": "Śrīla Bhakti Pradīpa Tīrtha Gosvāmī Mahārāja",
+     "ru": "Шрила Бхакти Прадипа Тиртха Госвами Махарадж"
+    },
+    "years": null
+   },
+   {
+    "name": {
+     "en": "Śrīla Bhakti Kevala Auḍulomi Gosvāmī Mahārāja",
+     "ru": "Шрила Бхакти Кевала Аудуломи Госвами Махарадж"
+    },
+    "years": {
+     "en": "1954 to 1982",
+     "ru": "с 1954 по 1982"
+    }
+   },
+   {
+    "name": {
+     "en": "Śrīla Bhakti Śrīrūpa Bhāgavata Gosvāmī Mahārāja",
+     "ru": "Шрила Бхакти Шрирупа Бхагавата Госвами Махарадж"
+    },
+    "years": {
+     "en": "1982 to 1993",
+     "ru": "с 1982 по 1993"
+    }
+   },
+   {
+    "name": {
+     "en": "Śrīla Bhakti Suhṛd Parivrājaka Gosvāmī Mahārāja",
+     "ru": "Шрила Бхакти Сухрид Паривраджака Госвами Махарадж"
+    },
+    "years": {
+     "en": "1993 to 2018",
+     "ru": "с 1993 по 2018"
+    }
+   },
+   {
+    "name": {
+     "en": "Śrīla Bhakti Sundara Sannyāsī Gosvāmī Mahārāja",
+     "ru": "Шрила Бхакти Сундара Санньяси Госвами Махарадж"
+    },
+    "years": {
+     "en": "ācārya today",
+     "ru": "ачарья сегодня"
+    }
+   }
+  ],
+  "now": {
+   "en": "The mission in London goes back to 1933. Its house on Cranhurst Road has served since 1961.",
+   "ru": "Миссия в Лондоне ведёт начало с 1933 года. Её дом на Крэнхёрст-роуд служит с 1961 года."
+  }
+ },
+ {
+  "id": "samiti",
+  "year": "1940",
+  "where": {
+   "en": "Calcutta and Navadvīpa",
+   "ru": "Калькутта и Навадвипа"
+  },
+  "name": {
+   "en": "Śrī Gauḍīya Vedānta Samiti",
+   "ru": "Шри Гаудия Веданта Самити"
+  },
+  "founder": {
+   "en": "Śrīla Bhakti Prajñāna Keśava Gosvāmī Mahārāja",
+   "ru": "Шрила Бхакти Прагьяна Кешава Госвами Махарадж"
+  },
+  "line": [
+   {
+    "name": {
+     "en": "Śrīla Bhaktivedānta Vāmana Gosvāmī Mahārāja",
+     "ru": "Шрила Бхактиведанта Вамана Госвами Махарадж"
+    },
+    "years": {
+     "en": "1968 to 2004",
+     "ru": "с 1968 по 2004"
+    }
+   },
+   {
+    "name": {
+     "en": "Śrīla Bhaktivedānta Trivikrama Gosvāmī Mahārāja",
+     "ru": "Шрила Бхактиведанта Тривикрама Госвами Махарадж"
+    },
+    "years": {
+     "en": "served beside him",
+     "ru": "служил рядом с ним"
+    }
+   },
+   {
+    "name": {
+     "en": "Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja",
+     "ru": "Шрила Бхактиведанта Нараяна Госвами Махарадж"
+    },
+    "years": {
+     "en": "preached all over the world",
+     "ru": "проповедовал по всему миру"
+    }
+   }
+  ],
+  "now": {
+   "en": "Śrī Devānanda Gauḍīya Maṭha in Navadvīpa, Śrī Keśavajī Gauḍīya Maṭha in Mathurā. Here Śrīla Prabhupāda accepted sannyāsa in 1959.",
+   "ru": "Шри Девананда Гаудия Матх в Навадвипе, Шри Кешаваджи Гаудия Матх в Матхуре. Здесь в 1959 году принял санньясу Шрила Прабхупада."
+  }
+ },
+ {
+  "id": "sarasvata",
+  "year": "1941",
+  "where": {
+   "en": "Navadvīpa",
+   "ru": "Навадвипа"
+  },
+  "name": {
+   "en": "Śrī Caitanya Sārasvata Maṭha",
+   "ru": "Шри Чайтанья Сарасват Матх"
+  },
+  "founder": {
+   "en": "Śrīla Bhakti Rakṣaka Śrīdhara Deva Gosvāmī Mahārāja",
+   "ru": "Шрила Бхакти Ракшак Шридхар Дев Госвами Махарадж"
+  },
+  "line": [
+   {
+    "name": {
+     "en": "Śrīla Bhakti Sundara Govinda Deva Gosvāmī Mahārāja",
+     "ru": "Шрила Бхакти Сундар Говинда Дев Госвами Махарадж"
+    },
+    "years": {
+     "en": "1988 to 2010",
+     "ru": "с 1988 по 2010"
+    }
+   },
+   {
+    "name": {
+     "en": "Śrīla Bhakti Nirmala Ācārya Mahārāja",
+     "ru": "Шрила Бхакти Нирмал Ачарья Махарадж"
+    },
+    "years": {
+     "en": "2010 to 2021",
+     "ru": "с 2010 по 2021"
+    }
+   }
+  ],
+  "now": {
+   "en": "Centres in India, Europe, Russia and the Americas.",
+   "ru": "Центры в Индии, Европе, России и Америке."
+  }
+ },
+ {
+  "id": "sangha",
+  "year": "",
+  "where": {
+   "en": "Calcutta",
+   "ru": "Калькутта"
+  },
+  "name": {
+   "en": "Gaudiya Sangha",
+   "ru": "Гаудия Сангха"
+  },
+  "founder": {
+   "en": "Śrīla Bhakti Sāraṅga Gosvāmī Mahārāja",
+   "ru": "Шрила Бхакти Саранга Госвами Махарадж"
+  },
+  "line": [
+   {
+    "name": {
+     "en": "Śrīla Bhakti Suhṛd Akiñcana Gosvāmī Mahārāja",
+     "ru": "Шрила Бхакти Сухрид Акинчана Госвами Махарадж"
+    },
+    "years": null
+   }
+  ],
+  "now": {
+   "en": "More than twenty centres opened in the lifetime of the founder.",
+   "ru": "Больше двадцати центров открыто при жизни основателя."
+  }
+ },
+ {
+  "id": "asana",
+  "year": "1944",
+  "where": {
+   "en": "Calcutta",
+   "ru": "Калькутта"
+  },
+  "name": {
+   "en": "Śrī Sārasvata Gauḍīya Āsana and Mission",
+   "ru": "Шри Сарасвата Гаудия Асана и Миссия"
+  },
+  "founder": {
+   "en": "Śrīla Bhakti Viveka Bhāratī Gosvāmī Mahārāja and Śrīla Bhakti Śrīrūpa Siddhāntī Gosvāmī Mahārāja",
+   "ru": "Шрила Бхакти Вивека Бхарати Госвами Махарадж и Шрила Бхакти Шрирупа Сиддханти Госвами Махарадж"
+  },
+  "line": [
+   {
+    "name": {
+     "en": "Śrīla Bhakti Rañjana Sāgara Mahārāja",
+     "ru": "Шрила Бхакти Ранджан Сагар Махарадж"
+    },
+    "years": {
+     "en": "ācārya",
+     "ru": "ачарья"
+    }
+   }
+  ],
+  "now": {
+   "en": "Maṭhas in Calcutta, Purī, Navadvīpa and Vṛndāvana.",
+   "ru": "Матхи в Калькутте, Пури, Навадвипе и Вриндаване."
+  }
+ },
+ {
+  "id": "gaudiya",
+  "year": "1953",
+  "where": null,
+  "name": {
+   "en": "Śrī Caitanya Gauḍīya Maṭha",
+   "ru": "Шри Чайтанья Гаудия Матх"
+  },
+  "founder": {
+   "en": "Śrīla Bhakti Dayita Mādhava Gosvāmī Mahārāja",
+   "ru": "Шрила Бхакти Дайита Мадхава Госвами Махарадж"
+  },
+  "line": [
+   {
+    "name": {
+     "en": "Śrīla Bhakti Ballabh Tīrtha Gosvāmī Mahārāja",
+     "ru": "Шрила Бхакти Баллабх Тиртха Госвами Махарадж"
+    },
+    "years": {
+     "en": "1979 to 2017",
+     "ru": "с 1979 по 2017"
+    }
+   },
+   {
+    "name": {
+     "en": "Śrīla Bhakti Vicāra Viṣṇu Mahārāja",
+     "ru": "Шрила Бхакти Вичара Вишну Махарадж"
+    },
+    "years": {
+     "en": "president today",
+     "ru": "президент сегодня"
+    }
+   }
+  ],
+  "now": {
+   "en": "Maṭhas from Assam to Chandigarh. In Purī, on the place of the appearance of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda.",
+   "ru": "Матхи от Ассама до Чандигарха. В Пури матх стоит на месте явления Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады."
+  }
+ },
+ {
+  "id": "krsna-caitanya",
+  "year": "1957",
+  "where": {
+   "en": "Māyāpur",
+   "ru": "Маяпур"
+  },
+  "name": {
+   "en": "Śrī Kṛṣṇa Caitanya Maṭha",
+   "ru": "Шри Кришна Чайтанья Матх"
+  },
+  "founder": {
+   "en": "Śrīla Bhakti Kamala Madhusūdana Gosvāmī Mahārāja",
+   "ru": "Шрила Бхакти Камала Мадхусудана Госвами Махарадж"
+  },
+  "line": [
+   {
+    "name": {
+     "en": "Śrīla Bhakti Jīvana Ācārya Mahārāja",
+     "ru": "Шрила Бхакти Дживан Ачарья Махарадж"
+    },
+    "years": {
+     "en": "from 1991",
+     "ru": "с 1991"
+    }
+   },
+   {
+    "name": {
+     "en": "Śrīla Bhakti Prīṇana Viṣṇu Daivata Mahārāja",
+     "ru": "Шрила Бхакти Принана Вишну Дайвата Махарадж"
+    },
+    "years": null
+   }
+  ],
+  "now": {
+   "en": "Maṭhas in Bardhaman, Māyāpur and Raipur near Calcutta.",
+   "ru": "Матхи в Бардхамане, Маяпуре и Райпуре под Калькуттой."
+  }
+ },
+ {
+  "id": "iskcon",
+  "year": "1966",
+  "where": {
+   "en": "New York",
+   "ru": "Нью-Йорк"
+  },
+  "name": {
+   "en": "International Society for Krishna Consciousness",
+   "ru": "Международное общество сознания Кришны"
+  },
+  "founder": {
+   "en": "Founder-Ācārya His Divine Grace Abhay Caraṇāravinda Bhaktivedanta Swami Śrīla Prabhupāda",
+   "ru": "Ачарья-основатель Его Божественная Милость Абхай Чаранаравинда Бхактиведанта Свами Шрила Прабхупада"
+  },
+  "line": [],
+  "now": {
+   "en": "His disciples and their disciples carry the holy name in every part of the world.",
+   "ru": "Его ученики и ученики его учеников несут святое имя во все части света."
+  }
+ },
+ {
+  "id": "mission-kc",
+  "year": "1966",
+  "where": {
+   "en": "Rajahmundry",
+   "ru": "Раджамандри"
+  },
+  "name": {
+   "en": "Śrī Kṛṣṇa Caitanya Mission",
+   "ru": "Шри Кришна Чайтанья Миссия"
+  },
+  "founder": {
+   "en": "Śrīla Bhakti Vaibhava Purī Gosvāmī Mahārāja",
+   "ru": "Шрила Бхакти Вайбхава Пури Госвами Махарадж"
+  },
+  "line": [
+   {
+    "name": {
+     "en": "Śrīla Bhakti Vicāra Biṣṇu Mahārāja",
+     "ru": "Шрила Бхакти Вичара Бишну Махарадж"
+    },
+    "years": null
+   }
+  ],
+  "now": {
+   "en": "Twenty two temples in India, centres in Italy, Spain and Austria.",
+   "ru": "Двадцать два храма в Индии, центры в Италии, Испании и Австрии."
+  }
+ },
+ {
+  "id": "vana",
+  "year": "",
+  "where": {
+   "en": "Vṛndāvana",
+   "ru": "Вриндаван"
+  },
+  "name": {
+   "en": "Bhajan Kuṭīr and the Institute of Oriental Philosophy",
+   "ru": "Бхаджан Кутир и Институт восточной философии"
+  },
+  "founder": {
+   "en": "Śrīla Bhakti Hṛdaya Vana Gosvāmī Mahārāja",
+   "ru": "Шрила Бхакти Хридая Вана Госвами Махарадж"
+  },
+  "line": [
+   {
+    "name": {
+     "en": "Śrīla Gopānanda Vana Mahārāja",
+     "ru": "Шрила Гопананда Вана Махарадж"
+    },
+    "years": {
+     "en": "ācārya",
+     "ru": "ачарья"
+    }
+   }
+  ],
+  "now": {
+   "en": "Vṛndāvana and Nandagrāma.",
+   "ru": "Вриндаван и Нандаграм."
+  }
+ },
+ {
+  "id": "gopinatha",
+  "year": "1987",
+  "where": {
+   "en": "Māyāpur",
+   "ru": "Маяпур"
+  },
+  "name": {
+   "en": "Śrī Gopīnātha Gauḍīya Maṭha",
+   "ru": "Шри Гопинатх Гаудия Матх"
+  },
+  "founder": {
+   "en": "Śrīla Bhakti Pramoda Purī Gosvāmī Mahārāja",
+   "ru": "Шрила Бхакти Прамод Пури Госвами Махарадж"
+  },
+  "line": [
+   {
+    "name": {
+     "en": "Śrīla Bhakti Vibudha Bodhāyana Gosvāmī Mahārāja",
+     "ru": "Шрила Бхакти Вибудха Бодхаян Госвами Махарадж"
+    },
+    "years": {
+     "en": "from 1999",
+     "ru": "с 1999"
+    }
+   }
+  ],
+  "now": {
+   "en": "Maṭhas in Māyāpur, Purī and Vṛndāvana, centres in more than ten countries.",
+   "ru": "Матхи в Маяпуре, Пури и Вриндаване, центры больше чем в десяти странах."
+  }
+ },
+ {
+  "id": "gauranga",
+  "year": "",
+  "where": {
+   "en": "Māyāpur",
+   "ru": "Маяпур"
+  },
+  "name": {
+   "en": "Śrī Gaurāṅga Gauḍīya Maṭha",
+   "ru": "Шри Гауранга Гаудия Матх"
+  },
+  "founder": {
+   "en": "Śrīla Bhakti Saurabha Bhaktisāra Gosvāmī Mahārāja",
+   "ru": "Шрила Бхакти Саурабха Бхактисара Госвами Махарадж"
+  },
+  "line": [
+   {
+    "name": {
+     "en": "Śrīla Bhakti Sudhīra Ācārya Gosvāmī Mahārāja",
+     "ru": "Шрила Бхакти Судхир Ачарья Госвами Махарадж"
+    },
+    "years": null
+   }
+  ],
+  "now": {
+   "en": "Maṭhas in Māyāpur, Siuri, Vṛndāvana and Purī.",
+   "ru": "Матхи в Маяпуре, Сиури, Вриндаване и Пури."
+  }
+ },
+ {
+  "id": "paramahamsa",
+  "year": "",
+  "where": {
+   "en": "Māyāpur",
+   "ru": "Маяпур"
+  },
+  "name": {
+   "en": "Śrī Paramahaṁsa Gauḍīya Maṭha",
+   "ru": "Шри Парамахамса Гаудия Матх"
+  },
+  "founder": {
+   "en": "Śrīla Bhaktyāloka Paramahaṁsa Gosvāmī Mahārāja",
+   "ru": "Шрила Бхактьялока Парамахамса Госвами Махарадж"
+  },
+  "line": [
+   {
+    "name": {
+     "en": "Śrīla Bhakti Sādhaka Niṣkiñcana Gosvāmī Mahārāja",
+     "ru": "Шрила Бхакти Садхака Нишкинчана Госвами Махарадж"
+    },
+    "years": null
+   }
+  ],
+  "now": {
+   "en": "The founder was also ācārya of the maṭha in Udālā, Orissa.",
+   "ru": "Основатель был также ачарьей матха в Удале, Орисса."
+  }
+ }
+]

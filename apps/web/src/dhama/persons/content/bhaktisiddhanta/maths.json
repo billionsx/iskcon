@@ -1,0 +1,733 @@
+[
+ {
+  "land": {
+   "en": "Māyāpur and Navadvīpa",
+   "ru": "Маяпур и Навадвипа"
+  },
+  "list": [
+   {
+    "name": {
+     "en": "Śrī Caitanya Maṭha",
+     "ru": "Шри Чайтанья Матх"
+    },
+    "where": null,
+    "year": 1918
+   },
+   {
+    "name": {
+     "en": "Śrī Yogapīṭha",
+     "ru": "Шри Йогапитх"
+    },
+    "where": null,
+    "year": null
+   },
+   {
+    "name": {
+     "en": "Śrī Advaita Bhavana",
+     "ru": "Шри Адвайта Бхаван"
+    },
+    "where": null,
+    "year": 1921
+   },
+   {
+    "name": {
+     "en": "Śrīvāsa Aṅgana",
+     "ru": "Шривас Анган"
+    },
+    "where": null,
+    "year": 1921
+   },
+   {
+    "name": {
+     "en": "Samādhi of Cāṅd Kāzī",
+     "ru": "Самадхи Чанд Кази"
+    },
+    "where": null,
+    "year": null
+   },
+   {
+    "name": {
+     "en": "Śrīpāṭa of Murāri Gupta",
+     "ru": "Шрипат Мурари Гупты"
+    },
+    "where": null,
+    "year": 1935
+   },
+   {
+    "name": {
+     "en": "Parā-vidyā-pīṭha",
+     "ru": "Пара-видья-питх"
+    },
+    "where": null,
+    "year": null
+   },
+   {
+    "name": {
+     "en": "Ṭhākura Bhaktivinoda Institute",
+     "ru": "Институт Тхакура Бхактивиноды"
+    },
+    "where": null,
+    "year": 1931
+   },
+   {
+    "name": {
+     "en": "Ṭhākura Bhaktivinoda Research Institute",
+     "ru": "Исследовательский институт Тхакура Бхактивиноды"
+    },
+    "where": null,
+    "year": 1936
+   },
+   {
+    "name": {
+     "en": "Svānanda-sukhada-kuñja",
+     "ru": "Свананда-сукхада-кундж"
+    },
+    "where": {
+     "en": "Godruma",
+     "ru": "Годрума"
+    },
+    "year": null
+   },
+   {
+    "name": {
+     "en": "Suvarṇa-vihāra Gauḍīya Maṭha",
+     "ru": "Суварна-вихар Гаудия Матх"
+    },
+    "where": null,
+    "year": 1936
+   },
+   {
+    "name": {
+     "en": "Gaura-Gadādhara Maṭha",
+     "ru": "Гаура-Гададхара Матх"
+    },
+    "where": {
+     "en": "Champahati",
+     "ru": "Чампахати"
+    },
+    "year": 1920
+   },
+   {
+    "name": {
+     "en": "Modadruma Chatra",
+     "ru": "Модадрума Чхатра"
+    },
+    "where": {
+     "en": "Mamgachi",
+     "ru": "Мамгачи"
+    },
+    "year": 1921
+   },
+   {
+    "name": {
+     "en": "Sārvabhauma Gauḍīya Maṭha",
+     "ru": "Сарвабхаума Гаудия Матх"
+    },
+    "where": {
+     "en": "Vidyānagara",
+     "ru": "Видьянагар"
+    },
+    "year": 1936
+   },
+   {
+    "name": {
+     "en": "Rudradvīpa Gauḍīya Maṭha",
+     "ru": "Рудрадвипа Гаудия Матх"
+    },
+    "where": null,
+    "year": 1936
+   }
+  ]
+ },
+ {
+  "land": {
+   "en": "Bengal",
+   "ru": "Бенгалия"
+  },
+  "list": [
+   {
+    "name": {
+     "en": "Śrī Gauḍīya Maṭha",
+     "ru": "Шри Гаудия Матх"
+    },
+    "where": {
+     "en": "Bagbazar, Calcutta",
+     "ru": "Багбазар, Калькутта"
+    },
+    "year": 1920
+   },
+   {
+    "name": {
+     "en": "Kuñja-kuṭīra Maṭha",
+     "ru": "Кундж-кутир Матх"
+    },
+    "where": {
+     "en": "Krishnanagar",
+     "ru": "Кришнанагар"
+    },
+    "year": 1929
+   },
+   {
+    "name": {
+     "en": "Tetiyā Kuñja-kānana",
+     "ru": "Тетия Кундж-канан"
+    },
+    "where": {
+     "en": "Krishnanagar",
+     "ru": "Кришнанагар"
+    },
+    "year": null
+   },
+   {
+    "name": {
+     "en": "Bhāgavata Āsana",
+     "ru": "Бхагавата Асана"
+    },
+    "where": {
+     "en": "Krishnanagar",
+     "ru": "Кришнанагар"
+    },
+    "year": null
+   },
+   {
+    "name": {
+     "en": "Ekāyana Maṭha",
+     "ru": "Экаяна Матх"
+    },
+    "where": {
+     "en": "Hanskhali",
+     "ru": "Хансхали"
+    },
+    "year": 1929
+   },
+   {
+    "name": {
+     "en": "Jayadeva Gauḍīya Maṭha",
+     "ru": "Джаядева Гаудия Матх"
+    },
+    "where": {
+     "en": "Srinathpur",
+     "ru": "Шринатхпур"
+    },
+    "year": 1936
+   },
+   {
+    "name": {
+     "en": "Śrīpāṭa of Maheśa Paṇḍita",
+     "ru": "Шрипат Махеша Пандита"
+    },
+    "where": {
+     "en": "Chakdaha",
+     "ru": "Чакдаха"
+    },
+    "year": 1931
+   },
+   {
+    "name": {
+     "en": "Prapannāśrama",
+     "ru": "Прапаннашрам"
+    },
+    "where": {
+     "en": "Amlajora",
+     "ru": "Амладжора"
+    },
+    "year": 1927
+   },
+   {
+    "name": {
+     "en": "Prapannāśrama",
+     "ru": "Прапаннашрам"
+    },
+    "where": {
+     "en": "Brahmanpara, Howrah",
+     "ru": "Брахманпара, Хаура"
+    },
+    "year": 1929
+   },
+   {
+    "name": {
+     "en": "Bhāgavata Janānanda Maṭha",
+     "ru": "Бхагавата Джанананда Матх"
+    },
+    "where": {
+     "en": "Chirulia",
+     "ru": "Чирулия"
+    },
+    "year": 1926
+   },
+   {
+    "name": {
+     "en": "Amarshi Gauḍīya Maṭha",
+     "ru": "Амарши Гаудия Матх"
+    },
+    "where": {
+     "en": "Midnapore",
+     "ru": "Миднапур"
+    },
+    "year": 1933
+   },
+   {
+    "name": {
+     "en": "Darjeeling Gauḍīya Maṭha",
+     "ru": "Дарджилинг Гаудия Матх"
+    },
+    "where": null,
+    "year": 1936
+   },
+   {
+    "name": {
+     "en": "Ranaghat Gauḍīya Maṭhāsana",
+     "ru": "Ранагхат Гаудия Матхасана"
+    },
+    "where": null,
+    "year": null
+   },
+   {
+    "name": {
+     "en": "Punra Gauḍīya Maṭha",
+     "ru": "Пунра Гаудия Матх"
+    },
+    "where": {
+     "en": "24 Parganas",
+     "ru": "24 Парганы"
+    },
+    "year": null
+   }
+  ]
+ },
+ {
+  "land": {
+   "en": "East Bengal",
+   "ru": "Восточная Бенгалия"
+  },
+  "list": [
+   {
+    "name": {
+     "en": "Mādhva Gauḍīya Maṭha",
+     "ru": "Мадхва Гаудия Матх"
+    },
+    "where": {
+     "en": "Dhaka",
+     "ru": "Дакка"
+    },
+    "year": 1921
+   },
+   {
+    "name": {
+     "en": "Gopālajī Maṭha",
+     "ru": "Гопалджи Матх"
+    },
+    "where": {
+     "en": "Kamalapur, Dhaka",
+     "ru": "Камалапур, Дакка"
+    },
+    "year": null
+   },
+   {
+    "name": {
+     "en": "Gadāi-Gaurāṅga Maṭha",
+     "ru": "Гадай-Гауранга Матх"
+    },
+    "where": {
+     "en": "Baliati",
+     "ru": "Балиати"
+    },
+    "year": 1936
+   },
+   {
+    "name": {
+     "en": "Jagannātha Gauḍīya Maṭha",
+     "ru": "Джаганнатха Гаудия Матх"
+    },
+    "where": {
+     "en": "Mymensingh",
+     "ru": "Маймансингх"
+    },
+    "year": 1935
+   }
+  ]
+ },
+ {
+  "land": {
+   "en": "Orissa and Bihar",
+   "ru": "Орисса и Бихар"
+  },
+  "list": [
+   {
+    "name": {
+     "en": "Puruṣottama Maṭha",
+     "ru": "Пурушоттама Матх"
+    },
+    "where": {
+     "en": "Purī",
+     "ru": "Пури"
+    },
+    "year": 1922
+   },
+   {
+    "name": {
+     "en": "Bhakti Kuṭī",
+     "ru": "Бхакти Кути"
+    },
+    "where": {
+     "en": "Purī",
+     "ru": "Пури"
+    },
+    "year": null
+   },
+   {
+    "name": {
+     "en": "Tridaṇḍi Gauḍīya Maṭha",
+     "ru": "Триданди Гаудия Матх"
+    },
+    "where": {
+     "en": "Bhubaneswar",
+     "ru": "Бхубанешвар"
+    },
+    "year": 1924
+   },
+   {
+    "name": {
+     "en": "Brahma Gauḍīya Maṭha",
+     "ru": "Брахма Гаудия Матх"
+    },
+    "where": {
+     "en": "Ālālanātha",
+     "ru": "Алаланатх"
+    },
+    "year": 1929
+   },
+   {
+    "name": {
+     "en": "Saccidānanda Maṭha",
+     "ru": "Саччидананда Матх"
+    },
+    "where": {
+     "en": "Cuttack",
+     "ru": "Каттак"
+    },
+    "year": 1928
+   },
+   {
+    "name": {
+     "en": "Balasore Gauḍīya Maṭha",
+     "ru": "Баласор Гаудия Матх"
+    },
+    "where": null,
+    "year": null
+   },
+   {
+    "name": {
+     "en": "Caitanya Gauḍīya Maṭha",
+     "ru": "Чайтанья Гаудия Матх"
+    },
+    "where": {
+     "en": "Dumurkonda",
+     "ru": "Думурконда"
+    },
+    "year": 1927
+   },
+   {
+    "name": {
+     "en": "Patna Gauḍīya Maṭha",
+     "ru": "Патна Гаудия Матх"
+    },
+    "where": null,
+    "year": 1933
+   },
+   {
+    "name": {
+     "en": "Danapur Gauḍīya Maṭha",
+     "ru": "Данапур Гаудия Матх"
+    },
+    "where": null,
+    "year": null
+   },
+   {
+    "name": {
+     "en": "Gayā Gauḍīya Maṭha",
+     "ru": "Гая Гаудия Матх"
+    },
+    "where": null,
+    "year": 1935
+   }
+  ]
+ },
+ {
+  "land": {
+   "en": "Vraja",
+   "ru": "Враджа"
+  },
+  "list": [
+   {
+    "name": {
+     "en": "Kṛṣṇa Caitanya Maṭha",
+     "ru": "Кришна Чайтанья Матх"
+    },
+    "where": {
+     "en": "Vṛndāvana",
+     "ru": "Вриндаван"
+    },
+    "year": 1926
+   },
+   {
+    "name": {
+     "en": "Mathurā Gauḍīya Maṭha",
+     "ru": "Матхура Гаудия Матх"
+    },
+    "where": {
+     "en": "Viśrāma Ghāṭa",
+     "ru": "Вишрам Гхат"
+    },
+    "year": null
+   },
+   {
+    "name": {
+     "en": "Kuñjabihārī Maṭha",
+     "ru": "Кунджабихари Матх"
+    },
+    "where": {
+     "en": "Rādhā-kuṇḍa",
+     "ru": "Радха-кунда"
+    },
+    "year": 1935
+   },
+   {
+    "name": {
+     "en": "Vraja-svānanda-sukhada-kuñja",
+     "ru": "Врадж-свананда-сукхада-кундж"
+    },
+    "where": {
+     "en": "Rādhā-kuṇḍa",
+     "ru": "Радха-кунда"
+    },
+    "year": null
+   },
+   {
+    "name": {
+     "en": "Goṣṭhavāṭī",
+     "ru": "Гоштхавати"
+    },
+    "where": {
+     "en": "Rādhā-kuṇḍa",
+     "ru": "Радха-кунда"
+    },
+    "year": null
+   },
+   {
+    "name": {
+     "en": "Saṅketa-bihārī Maṭha",
+     "ru": "Санкет-бихари Матх"
+    },
+    "where": {
+     "en": "Barsana",
+     "ru": "Барсана"
+    },
+    "year": null
+   },
+   {
+    "name": {
+     "en": "Barsana Gauḍīya Maṭha",
+     "ru": "Барсана Гаудия Матх"
+    },
+    "where": null,
+    "year": null
+   },
+   {
+    "name": {
+     "en": "Nandagrāma Gauḍīya Maṭha",
+     "ru": "Нандаграм Гаудия Матх"
+    },
+    "where": null,
+    "year": null
+   },
+   {
+    "name": {
+     "en": "Goṣṭhabihārī Maṭha",
+     "ru": "Гоштхабихари Матх"
+    },
+    "where": {
+     "en": "Śeṣaśāyī",
+     "ru": "Шешашайи"
+    },
+    "year": 1932
+   }
+  ]
+ },
+ {
+  "land": {
+   "en": "North India",
+   "ru": "Северная Индия"
+  },
+  "list": [
+   {
+    "name": {
+     "en": "Sanātana Gauḍīya Maṭha",
+     "ru": "Санатана Гаудия Матх"
+    },
+    "where": {
+     "en": "Benares",
+     "ru": "Бенарес"
+    },
+    "year": 1926
+   },
+   {
+    "name": {
+     "en": "Rūpa Gauḍīya Maṭha",
+     "ru": "Рупа Гаудия Матх"
+    },
+    "where": {
+     "en": "Allahabad",
+     "ru": "Аллахабад"
+    },
+    "year": 1929
+   },
+   {
+    "name": {
+     "en": "Paramahaṁsa Maṭha",
+     "ru": "Парамахамса Матх"
+    },
+    "where": {
+     "en": "Naimiṣāraṇya",
+     "ru": "Наймишаранья"
+    },
+    "year": 1927
+   },
+   {
+    "name": {
+     "en": "Bhāgavata Pāṭhaśālā",
+     "ru": "Бхагавата Патхашала"
+    },
+    "where": {
+     "en": "Naimiṣāraṇya",
+     "ru": "Наймишаранья"
+    },
+    "year": null
+   },
+   {
+    "name": {
+     "en": "Vyāsa Gauḍīya Maṭha",
+     "ru": "Вьяса Гаудия Матх"
+    },
+    "where": {
+     "en": "Kurukṣetra",
+     "ru": "Курукшетра"
+    },
+    "year": 1928
+   },
+   {
+    "name": {
+     "en": "Sārasvata Gauḍīya Maṭha",
+     "ru": "Сарасвата Гаудия Матх"
+    },
+    "where": {
+     "en": "Haridwar",
+     "ru": "Харидвар"
+    },
+    "year": 1932
+   },
+   {
+    "name": {
+     "en": "Delhi Gauḍīya Maṭha",
+     "ru": "Дели Гаудия Матх"
+    },
+    "where": null,
+    "year": 1929
+   }
+  ]
+ },
+ {
+  "land": {
+   "en": "South and west",
+   "ru": "Юг и запад"
+  },
+  "list": [
+   {
+    "name": {
+     "en": "Rāmānanda Gauḍīya Maṭha",
+     "ru": "Рамананда Гаудия Матх"
+    },
+    "where": {
+     "en": "Kovvur",
+     "ru": "Коввур"
+    },
+    "year": 1932
+   },
+   {
+    "name": {
+     "en": "Madras Gauḍīya Maṭha",
+     "ru": "Мадрас Гаудия Матх"
+    },
+    "where": null,
+    "year": 1932
+   },
+   {
+    "name": {
+     "en": "Bombay Gauḍīya Maṭha",
+     "ru": "Бомбей Гаудия Матх"
+    },
+    "where": null,
+    "year": 1933
+   }
+  ]
+ },
+ {
+  "land": {
+   "en": "Assam",
+   "ru": "Ассам"
+  },
+  "list": [
+   {
+    "name": {
+     "en": "Goalpara Prapannāśrama",
+     "ru": "Гоалпара Прапаннашрам"
+    },
+    "where": null,
+    "year": null
+   },
+   {
+    "name": {
+     "en": "Sarbhog Gauḍīya Maṭha",
+     "ru": "Сарбхог Гаудия Матх"
+    },
+    "where": null,
+    "year": 1936
+   }
+  ]
+ },
+ {
+  "land": {
+   "en": "Beyond India",
+   "ru": "За пределами Индии"
+  },
+  "list": [
+   {
+    "name": {
+     "en": "London Gauḍīya Maṭha",
+     "ru": "Лондон Гаудия Матх"
+    },
+    "where": null,
+    "year": 1933
+   },
+   {
+    "name": {
+     "en": "Berlin",
+     "ru": "Берлин"
+    },
+    "where": null,
+    "year": 1934
+   },
+   {
+    "name": {
+     "en": "Rangoon Gauḍīya Maṭha",
+     "ru": "Рангун Гаудия Матх"
+    },
+    "where": {
+     "en": "Burma",
+     "ru": "Бирма"
+    },
+    "year": 1936
+   }
+  ]
+ }
+]
