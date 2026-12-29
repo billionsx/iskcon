@@ -1,0 +1,19 @@
+высота 19697
+hero 44 1157
+answers 1201 292
+way 1493 1088
+song 2581 2123
+hours 4704 594
+disciple 5298 1195
+river 6493 3096
+gave 9589 799
+palace 10388 376
+feast 10764 794
+dhama 11558 666
+blessing 12224 615
+instruction 12839 876
+words 13715 1975
+close 15690 1626
+дыра в строке | way | He came by the will / of Śrīla Jagannātha dāsa Bābājī Mahārāja / and stayed until his last day.
+ведёт прокрутка: true
+шрифты: Georgia, "Gentium Book Plus", "Times New Roman", serif · "SF Pro Display", -apple-system, BlinkMacSystemFont, system-

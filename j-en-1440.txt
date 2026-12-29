@@ -1,0 +1,16 @@
+высота 13210
+hero 44 796
+vraja 840 610
+meetings 1450 1232
+kirtana 2682 1749
+crossing 4431 1149
+birthplace 5580 1365
+pranama 6945 517
+service 7462 1146
+lineage 8608 1064
+words 9673 669
+close 10342 913
+за полем | service | “You should try to / serve with your hands, a / nd you should always chant / the Name with your mouth.”
+предлог в конце строки | service | “You should try to / serve with your hands, a / nd you should always chant / the Name with your mouth.”
+ведёт прокрутка: true
+шрифты: Georgia, "Gentium Book Plus", "Times New Roman", serif · "SF Pro Display", -apple-system, BlinkMacSystemFont, system-
