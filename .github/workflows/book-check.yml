@@ -74,10 +74,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { path: out, pattern: "shots-*", merge-multiple: true }
       - env: { TOKEN: "${{ github.token }}" }
-        run: cd out && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Снимки книги [skip pdf]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" HEAD:refs/heads/book-shots
+        run: sh tools/dhama/shots-push.sh out book-shots
   # живой сайт после выхода: ветка book/live
   live:
     if: github.ref_name == 'book/live'
@@ -97,4 +98,4 @@ jobs:
       - run: mkdir g && cp tools/dhama/book-gauge.mjs g/ && cd g && npm init -y > /dev/null && npm i playwright@1 > /dev/null && npx playwright install webkit
       - run: cd g && for d in iphone ipad mac; do LIVE=https://mahabhava.com node book-gauge.mjs - $d & done; wait
       - env: { TOKEN: "${{ github.token }}" }
-        run: cd g/out && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Живая книга [skip pdf]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" HEAD:refs/heads/book-shots-live
+        run: sh tools/dhama/shots-push.sh g/out book-shots-live
