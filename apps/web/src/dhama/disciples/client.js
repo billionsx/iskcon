@@ -10,9 +10,11 @@
     document.querySelectorAll("[data-y], [data-p]").forEach((b) => { if (b.closest(".go-on")) return; const on = mode === "y" ? b.dataset.y === now : b.dataset.p === now; if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
     const c = rail.querySelector("[aria-current]"), box = c && c.closest("div"); if (box) box.scrollTo({ left: c.offsetLeft - (box.clientWidth - c.offsetWidth) / 2, behavior: calm.matches ? "auto" : "smooth" }); };
   const facet = (m) => { stage.dataset.mode = rail.dataset.mode = m; document.querySelectorAll("#facet input").forEach((x) => { x.checked = x.value === m; }); };
-  const show = async (m, v, go) => { await ready; mode = m; now = v; facet(m); list.innerHTML = m === "y" ? V.year(v) : V.place(+v); mark(); try { history.replaceState(null, "", m === "y" ? (v ? "#" + v : "#undated") : "#p" + v); } catch (e) { /* адрес не меняется */ }
+  /* каждый выбранный год, место и карточка остаются в истории: «Назад» возвращает к прежнему виду и месту, а не уводит со страницы */
+  const step = (state, hash) => { try { history.replaceState({ ...history.state, y: scrollY }, ""); history.pushState(state, "", hash); } catch (e) { /* адрес не меняется */ } };
+  const show = async (m, v, go, quiet) => { await ready; if (m === "p" && !D.at[v]) { m = "y"; v = "1966"; } if (!quiet && (m !== mode || v !== now)) step({}, m === "y" ? (v ? "#" + v : "#undated") : "#p" + v); mode = m; now = v; facet(m); list.innerHTML = m === "y" ? V.year(v) : V.place(+v); mark();
     if (go) { const h = list.querySelector("h2"); window.scrollTo({ top: h.getBoundingClientRect().top + scrollY - 96, behavior: "instant" }); h.focus({ preventScroll: true }); } };
-  document.addEventListener("click", (e) => { const b = e.target.closest("[data-y], [data-p]"); if (b) { e.preventDefault(); show(b.dataset.y !== undefined ? "y" : "p", b.dataset.y ?? b.dataset.p, true); return; } const n = e.target.closest("[data-i]"); if (n) open(+n.dataset.i); });
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-y], [data-p]"); if (b) { e.preventDefault(); show(b.dataset.y !== undefined ? "y" : "p", b.dataset.y ?? b.dataset.p, true); return; } const n = e.target.closest("[data-i]"); if (n) { step({ card: +n.dataset.i }); open(+n.dataset.i); } });
   document.querySelectorAll("#facet input").forEach((x) => x.addEventListener("change", () => { stage.dataset.mode = rail.dataset.mode = x.value; }));
   const all = $("#all-places"); if (all) all.addEventListener("click", () => { $("#at").classList.add("whole"); all.remove(); });
 
@@ -36,11 +38,15 @@
 
   /* ── карточка ── */
   let back = null; const open = async (i) => { await ready; back = document.activeElement; $("#who-in").innerHTML = V.card(i); who.showModal(); };
-  const shut = () => { if (!who.open || who.classList.contains("bye")) return; if (calm.matches) { who.close(); return; } who.classList.add("bye"); setTimeout(() => { who.classList.remove("bye"); who.close(); }, 220); };
+  const hide = () => { if (!who.open || who.classList.contains("bye")) return; if (calm.matches) { who.close(); return; } who.classList.add("bye"); setTimeout(() => { who.classList.remove("bye"); who.close(); }, 220); }, shut = () => { if (!who.open || who.classList.contains("bye")) return; if (history.state && history.state.card !== undefined) history.back(); else hide(); };
   who.addEventListener("cancel", (e) => { e.preventDefault(); shut(); }); who.addEventListener("click", (e) => { if (e.target === who || e.target.closest(".x")) shut(); }); who.addEventListener("close", () => { if (back) back.focus({ preventScroll: true }); });
 
   /* ── место из адреса ── */
-  const from = () => { const h = decodeURIComponent(location.hash.slice(1)); if (/^19(6[6-9]|7[0-7])$/.test(h) && h !== "1966") show("y", h, true); else if (h === "undated") show("y", "", true); else if (/^p\d+$/.test(h)) show("p", h.slice(1), true); }; from(); addEventListener("hashchange", from);
+  const place = () => { const h = decodeURIComponent(location.hash.slice(1)), m = /^m?(19(?:6[6-9]|7[0-7]))(?:-\d\d)?$/.exec(h); return m ? ["y", m[1]] : h === "undated" ? ["y", ""] : /^p\d+$/.test(h) ? ["p", h.slice(1)] : ["y", "1966"]; };
+  const month = () => { const h = location.hash.slice(1), e = h[0] === "m" && document.getElementById(h); if (e) e.scrollIntoView({ behavior: "instant" }); };
+  const [m0, v0] = place(); if (m0 !== "y" || v0 !== "1966") show(m0, v0, true, true).then(month); if (history.state && history.state.card !== undefined) open(history.state.card);
+  addEventListener("popstate", async () => { const s = history.state || {}, [m, v] = place(); if (s.card !== undefined) { if (!who.open) open(s.card); return; } if (who.open) { hide(); return; }
+    if (m === mode && v === now) return; if (q.value) { q.value = ""; ask(); } const y = s.y; await show(m, v, y === undefined, true); if (y === undefined) { month(); return; } const to = () => window.scrollTo({ top: y, behavior: "instant" }); to(); requestAnimationFrame(() => requestAnimationFrame(to)); });
 
   /* меню одно на весь сайт (../menu/) */
   const tongue = (e) => { const a = e.target.closest("a"); try { localStorage.setItem("mds-lang", a.hreflang); } catch (x) { /* память закрыта */ } }, menu = wireMenu(body, { onLang: tongue }); wireFoot(body, { onLang: tongue });
