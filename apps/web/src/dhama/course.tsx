@@ -7,15 +7,21 @@
  *
  * На прокрутке считаются два числа и ничего не меряется: где читатель, говорит наблюдатель пересечений.
  */
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
-import { english, homePath, t } from "./lang";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type RefObject } from "react";
+import { english, homePath, openPage, pageNow, t, type Page } from "./lang";
+import { DHAMA_PARTS } from "./pages";
 import { calm } from "./stage";
 
-/** Части по порядку: адрес и короткое имя для строки на Маке. Полные имена — заголовки самой страницы. */
-const PARTS = [["dhama", "Что это"], ["now", "Почему сейчас"], ["lineage", "Как дошла до нас"], ["unprecedented", "Как проявилась"], ["here", "Кто здесь"], ["home", "Куда ведёт"], ["everyone", "К кому обращаемся"]] as const;
+/** Части по порядку: место на главной и короткое имя для строки на Маке. Полные имена — заголовки самих страниц. */
+const PARTS = DHAMA_PARTS.map((x) => [x.id, x.label] as const);
+/** Где стоит читатель: блок страницы и доля его высоты. «Назад» возвращает ровно туда. */
+interface Place { v: number; i: number; f: number }
+const placeOf = (el: HTMLElement | null): Place | null => { const kids = [...(el?.querySelector(".mds-main")?.children ?? [])], i = kids.findIndex((n) => n.getBoundingClientRect().bottom > 80); if (!el || i < 0 || el.scrollTop < el.clientHeight * 0.5) return null; const r = kids[i].getBoundingClientRect(); return { v: kids.length, i, f: (80 - r.top) / Math.max(1, r.height) }; };
+/** Ссылка внутри презентации: страница меняется сразу, без пустого экрана. Открыть в новой вкладке можно как любую ссылку. */
+export const way = (to: Page, hash = "") => ({ href: homePath(to) + (hash ? "#" + hash : ""), onClick: (e: MouseEvent<HTMLAnchorElement>) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return; e.preventDefault(); if (to !== pageNow()) openPage(to, hash, placeOf(e.currentTarget.closest<HTMLElement>(".mds"))); } });
 interface Stop { el: HTMLElement; title: string }
 interface Part extends Stop { n: number; inner: Stop[] }
-const KEEP = "mds-place";
+const KEEP = "mds-place-3";
 const vars = (o: Record<string, string | number>) => o as unknown as CSSProperties;
 
 /**
@@ -23,7 +29,6 @@ const vars = (o: Record<string, string | number>) => o as unknown as CSSProperti
  * и другие. Может быть, их использовать в навигации». Знаки — его шесть рисунков с iskcone.com и дорисованная тилака, tools/dhama/objects/signs.py.
  */
 export const Face = ({ n }: { n: number }) => <img className="mds-face" src={`/signs/${PARTS[n - 1]?.[0] ?? "dhama"}.svg`} width={120} height={88} alt="" decoding="async" draggable={false} />;
-const call = (id: string) => { history.replaceState(history.state, "", `${window.location.pathname}${window.location.search}#${id}`); window.dispatchEvent(new Event("hashchange")); };
 export function Lineup() {
   const row = useRef<HTMLUListElement>(null), [end, setEnd] = useState([true, true]);
   useEffect(() => {
@@ -33,8 +38,8 @@ export function Lineup() {
   }, []);
   const go = (d: number) => row.current?.scrollBy({ left: d * row.current.clientWidth * 0.7, behavior: "smooth" });
   return (
-    <nav className="mds-lineup" aria-label={t("Семь частей")}><ul ref={row}>{PARTS.map(([id, label], j) => (
-      <li key={id} style={vars({ "--i": j })}><button type="button" onClick={() => call(id)}><Face n={j + 1} /><span>{t(label)}</span></button></li>))}</ul>
+    <nav className="mds-lineup" aria-label={t("Семь частей")}><ul ref={row}>{DHAMA_PARTS.map(({ id, slug, label }, j) => (
+      <li key={id} style={vars({ "--i": j })}><a {...way(slug)}><Face n={j + 1} /><span>{t(label)}</span></a></li>))}</ul>
       {([[-1, "Предыдущие части", "M14.5 5.5L8 12l6.5 6.5"], [1, "Следующие части", "M9.5 5.5L16 12l-6.5 6.5"]] as const).map(([d, name, path], j) => (
         <button key={name} type="button" className="mds-lineup-way" aria-label={t(name)} data-side={d} data-off={end[j] ? "" : undefined} tabIndex={end[j] ? -1 : 0} onClick={() => go(d)}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={path} /></svg></button>))}
     </nav>
@@ -52,9 +57,12 @@ function chart(el: HTMLElement): { parts: Part[]; tail: Stop[] } {
 }
 
 type Names = readonly (readonly [id: string, label: string])[];
-/** parts — главы страницы, которая стоит рядом с главной: у неё свои имена и нет знаков, а имя Дхамы ведёт домой. */
-export function Course({ name, root, page, onBack, onLang, parts: own }: { name: string; root: RefObject<HTMLDivElement>; page: string; onBack?: () => void; onLang: () => void; parts?: Names }) {
-  const NAMES: Names = own ?? PARTS, keep = own ? KEEP + "-2" : KEEP, names = useRef<Names>(NAMES); names.current = NAMES;
+/** Часть презентации для меню: полное имя и главы её страницы. */
+export interface Chapters { title: string; inner: string[] }
+/** Одна шапка на все страницы. На главной и на страницах частей в ней стоят семь частей: каждая ссылка ведёт на страницу части, главы — в её место.
+ *  part — номер части, чья страница открыта (0 — главная). parts — главы страницы о Шриле Прабхупаде и ИСККОН: у неё свои имена и нет знаков. */
+export function Course({ name, root, page, onBack, onLang, part: open1 = 0, book = [], parts: own }: { name: string; root: RefObject<HTMLDivElement>; page: string; onBack?: () => void; onLang: () => void; part?: number; book?: Chapters[]; parts?: Names }) {
+  const NAMES: Names = own ?? PARTS, here1 = pageNow(), keep = KEEP + (here1 ? "-" + here1 : ""), names = useRef<Names>(NAMES); names.current = NAMES;
   const [map, setMap] = useState<{ parts: Part[]; tail: Stop[] }>({ parts: [], tail: [] });
   const [at, setAt] = useState(-1), [inner, setInner] = useState(""), [open, setOpen] = useState(false), [skip, setSkip] = useState<HTMLElement | null>(null), [back, setBack] = useState<{ title: string; go: () => void } | null>(null);
   const box = useRef<HTMLElement>(null), veil = useRef<HTMLDivElement>(null), knots = useRef<HTMLDivElement>(null), flying = useRef<number>(0), leaving = useRef<HTMLButtonElement>(null);
@@ -82,19 +90,19 @@ export function Course({ name, root, page, onBack, onLang, parts: own }: { name:
     const el = root.current; const main = el?.querySelector(".mds-main"); if (!el || !main || page === "wait") return;
     const m = chart(el); setMap(m); if (!m.parts.length) return; const kids = [...main.children] as HTMLElement[]; const room = (x: HTMLElement) => kids.findIndex((k) => k === x || k.contains(x)); const starts = m.parts.map((x) => room(x.el));
     const partOf = (i: number) => starts.reduce((k, s, j) => (s <= i ? j : k), -1); let here = -1, part = -1, idle = 0;
-    const find = (hash: string) => { const j = names.current.findIndex((x) => `#${x[0]}` === hash); return j < 0 ? m.tail.find((x) => x.el.dataset.at && `#${x.el.dataset.at}` === hash) ?? null : m.parts.find((x) => x.n === j + 1) ?? null; };
+    const find = (hash: string): Stop | null => { if (open1) return m.parts[0]?.inner[Number(hash.slice(1)) - 1] ?? null; const j = names.current.findIndex((x) => `#${x[0]}` === hash); return j < 0 ? m.tail.find((x) => x.el.dataset.at && `#${x.el.dataset.at}` === hash) ?? null : m.parts.find((x) => x.n === j + 1) ?? null; };
     const line = new IntersectionObserver((es) => {
       const e = es.filter((x) => x.isIntersecting).pop(); if (!e) { if (el.scrollTop < el.clientHeight * 0.5) { here = part = -1; setAt(-1); setSkip(null); setInner(""); } return; }
       here = kids.indexOf(e.target as HTMLElement); part = partOf(here); setAt(part); const tall = e.boundingClientRect.height > el.clientHeight * 3.4; setSkip(tall ? kids[here + 1] ?? null : null);
       const p = m.parts[part]; setInner(p ? p.inner.filter((x) => room(x.el) <= here).pop()?.title ?? "" : "");
     }, { root: el, rootMargin: "-42% 0px -57.8% 0px" }); kids.forEach((k) => line.observe(k));
     /* узлы на красной нити — начала частей */
-    let later = 0; const tie = () => { const span = el.scrollHeight - el.clientHeight, dots = knots.current?.children; if (dots) m.parts.forEach((x, j) => { const d = dots[j] as HTMLElement | undefined; if (d) d.style.left = `${((100 * (x.el.getBoundingClientRect().top + el.scrollTop)) / Math.max(1, span)).toFixed(2)}%`; }); };
+    let later = 0; const tie = () => { const span = el.scrollHeight - el.clientHeight, dots = knots.current?.children; if (dots) (open1 ? m.parts[0].inner : m.parts).forEach((x, j) => { const d = dots[j] as HTMLElement | undefined; if (d) d.style.left = `${((100 * (x.el.getBoundingClientRect().top + el.scrollTop)) / Math.max(1, span)).toFixed(2)}%`; }); };
     const grow = new ResizeObserver(() => { clearTimeout(later); later = window.setTimeout(tie, 500); }); grow.observe(main);
     /* шапка уходит вниз по чтению и возвращается вверх; место и адрес пишутся, когда страница встала */
     let last = el.scrollTop, run = 0, away = false; const bar = box.current;
     const note = () => {
-      const p = m.parts[part]; const hash = p ? `#${names.current[p.n - 1]?.[0] ?? ""}` : ""; if (window.location.hash !== hash && (hash || find(window.location.hash))) history.replaceState(history.state, "", window.location.pathname + window.location.search + hash);
+      const p = m.parts[part]; const hash = p && !open1 ? `#${names.current[p.n - 1]?.[0] ?? ""}` : ""; if (window.location.hash !== hash && (hash || find(window.location.hash))) history.replaceState(history.state, "", window.location.pathname + window.location.search + hash);
       const k = kids[here]; try { if (!k || here < 1) return; const r = k.getBoundingClientRect(); localStorage.setItem(keep, JSON.stringify({ v: kids.length, i: here, f: +Math.max(0, (80 - r.top) / Math.max(1, r.height)).toFixed(4), n: p?.n ?? 0 })); } catch { /* память браузера закрыта */ }
     };
     const on = () => {
@@ -103,45 +111,56 @@ export function Course({ name, root, page, onBack, onLang, parts: own }: { name:
     };
     el.addEventListener("scroll", on, { passive: true }); const hop = () => { const p = find(window.location.hash); if (p) fly(p.el); }; window.addEventListener("hashchange", hop);
     /* пришли по адресу части — сразу она; вернулись — на первом экране предлагаем продолжить */
-    const p = find(window.location.hash);
-    if (p && el.scrollTop < 10) fly(p.el, 0, true); else if (el.scrollTop < 10) {
+    const p = find(window.location.hash), was = (history.state as { dhama?: Place | null } | null)?.dhama;   // «назад» возвращает туда, откуда ушли
+    if (was && was.v === kids.length && kids[was.i] && el.scrollTop < 10) fly(kids[was.i], was.f || 0.0001, true); else if (p && el.scrollTop < 10) fly(p.el, 0, true); else if (el.scrollTop < 10) {
       try { const s = JSON.parse(localStorage.getItem(keep) ?? "null") as { v: number; i: number; f: number; n: number } | null; const q = s && m.parts.find((x) => x.n === s.n); if (s && q) setBack({ title: t(names.current[q.n - 1]?.[1] ?? q.title), go: () => { setBack(null); const k = kids[s.i]; if (s.v === kids.length && k && s.f < 1) fly(k, s.f || 0.0001); else fly(q.el); } }); } catch { /* нечего продолжать */ }
     }
     return () => { line.disconnect(); grow.disconnect(); clearTimeout(later); clearTimeout(idle); el.removeEventListener("scroll", on); window.removeEventListener("hashchange", hop); };
-  }, [root, page, fly, keep]);
+  }, [root, page, fly, keep, open1]);
 
   useEffect(() => {
     if (!open) return; const el = root.current, was = el?.style.overflowY ?? ""; if (el) el.style.overflowY = "hidden"; box.current?.querySelector(".mds-menu [aria-current]")?.scrollIntoView({ block: "nearest" });
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") { e.preventDefault(); setOpen(false); box.current?.querySelector<HTMLElement>(".mds-burger")?.focus(); } if (e.key !== "Tab") return;
-      const all = [...(box.current?.querySelectorAll<HTMLElement>("button") ?? [])].filter((x) => x.offsetParent !== null && x.tabIndex >= 0); if (!all.length) return; const cur = document.activeElement, first = all[0], end = all[all.length - 1];
+      const all = [...(box.current?.querySelectorAll<HTMLElement>("button, a") ?? [])].filter((x) => x.offsetParent !== null && x.tabIndex >= 0); if (!all.length) return; const cur = document.activeElement, first = all[0], end = all[all.length - 1];
       if (e.shiftKey && cur === first) { e.preventDefault(); end.focus(); } else if (!e.shiftKey && cur === end) { e.preventDefault(); first.focus(); }
     };
     document.addEventListener("keydown", key); return () => { if (el) el.style.overflowY = was; document.removeEventListener("keydown", key); };
   }, [open, root]);
 
-  const now = map.parts[at]; const down = <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" /></svg>;
+  const now = map.parts[at] ?? (open1 ? map.parts[0] : undefined), cur = now ? now.n - 1 : -1; const down = <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" /></svg>;
+  const tab = open ? 0 : -1, slug = (j: number) => DHAMA_PARTS[j].slug;
+  /** Главы части: на её странице — прыжок к месту, с других страниц — ссылка туда. */
+  const chapter = (j: number, title: string, k: number, more?: Record<string, number>) => { const mine = open1 === j + 1 ? map.parts[0]?.inner[k] : undefined, w = way(slug(j), String(k + 1)); return <a key={k} href={w.href} style={more && vars(more)} tabIndex={tab} aria-current={mine && title === inner ? "true" : undefined} onClick={mine ? (e) => { e.preventDefault(); fly(mine.el); } : w.onClick}>{title}</a>; };
   return (
     <>
-      <div ref={knots} className="mds-knots" aria-hidden>{map.parts.map((x) => <i key={x.n} />)}</div>
+      <div ref={knots} className="mds-knots" aria-hidden>{(open1 ? map.parts[0]?.inner ?? [] : map.parts).map((_, k) => <i key={k} />)}</div>
       <header ref={box} className={"mds-nav" + (open ? " open" : "") + (now ? " in" : "")}>
         <div className="mds-nav-bar">
           {onBack && <button type="button" className="mds-nav-back" aria-label={t("Назад")} onClick={onBack}><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /></svg></button>}
-          <button type="button" className="mds-nav-name" onClick={() => { if (own) window.location.href = homePath(""); else fly(null); }} aria-label={english() ? `ISKCON ${name}: back to the top` : `ISKCON ${name}: в начало`}><i className="mds-nav-lotus" aria-hidden /><span>{name}</span></button>
+          <button type="button" className="mds-nav-name" onClick={() => { if (here1) openPage("", "", placeOf(root.current)); else fly(null); }} aria-label={english() ? `ISKCON ${name}: back to the top` : `ISKCON ${name}: в начало`}><i className="mds-nav-lotus" aria-hidden /><span>{name}</span></button>
           {now && <button type="button" className="mds-nav-now" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen(!open)}><span>{t(NAMES[now.n - 1]?.[1] ?? now.title)}</span>{down}</button>}
-          <nav className="mds-parts" aria-label={t("Части")}>{map.parts.map((x, j) => <button key={x.n} type="button" title={x.title} aria-current={j === at ? "true" : undefined} onClick={() => fly(x.el)}>{t(NAMES[x.n - 1]?.[1] ?? x.title)}</button>)}</nav>
+          <nav className="mds-parts" aria-label={t("Части")}>{own ? map.parts.map((x, j) => <button key={x.n} type="button" title={x.title} aria-current={j === at ? "true" : undefined} onClick={() => fly(x.el)}>{t(NAMES[x.n - 1]?.[1] ?? x.title)}</button>)
+            : DHAMA_PARTS.map((x, j) => <a key={x.id} {...way(x.slug)} title={book[j]?.title} aria-current={j === cur ? "true" : undefined}>{t(x.label)}</a>)}</nav>
           <button type="button" className="mds-lang" lang={english() ? "ru" : "en"} aria-label={english() ? "Читать по-русски" : "Read in English"} onClick={() => { setOpen(false); onLang(); }}>{english() ? "RU" : "EN"}</button>
           <button type="button" className="mds-burger" aria-expanded={open} aria-label={open ? t("Закрыть меню") : t("Меню")} onClick={() => setOpen(!open)}><i /><i /></button>
         </div>
         <nav className="mds-menu" aria-label={t("Главы")} aria-hidden={!open}>
-          <ul>{map.parts.map((x, j) => (
+          <ul>{!own ? DHAMA_PARTS.map((x, j) => (
+            <li key={x.id} className={j === cur ? "now" : undefined} style={vars({ "--i": j })}>
+              <a className="big" {...way(x.slug)} {...(open1 === j + 1 ? { onClick: (e: MouseEvent) => { e.preventDefault(); fly(null); } } : {})} tabIndex={tab} aria-current={j === cur ? "true" : undefined}><Face n={j + 1} /><span>{book[j]?.title ?? t(x.label)}</span></a>
+              {(book[j]?.inner.length ?? 0) > 0 && <div>{book[j].inner.map((y, k) => chapter(j, y, k))}</div>}
+            </li>
+          )) : map.parts.map((x, j) => (
             <li key={x.n} className={j === at ? "now" : undefined} style={vars({ "--i": j })}>
-              <button type="button" className="big" tabIndex={open ? 0 : -1} aria-current={j === at ? "true" : undefined} onClick={() => fly(x.el)}>{!own && <Face n={x.n} />}<span>{x.title}</span></button>
+              <button type="button" className="big" tabIndex={open ? 0 : -1} aria-current={j === at ? "true" : undefined} onClick={() => fly(x.el)}><span>{x.title}</span></button>
               {x.inner.length > 0 && <div>{x.inner.map((y, k) => <button key={k} type="button" tabIndex={open ? 0 : -1} aria-current={j === at && y.title === inner ? "true" : undefined} onClick={() => fly(y.el)}>{y.title}</button>)}</div>}
             </li>
           ))}{map.tail.length > 0 && <li className="tail" style={vars({ "--i": 7 })}><div>{map.tail.map((y, k) => <button key={k} type="button" tabIndex={open ? 0 : -1} onClick={() => fly(y.el)}>{y.title}</button>)}</div></li>}</ul>
           {/* Мак: слева семь частей крупно, справа главы малыми строками под серыми заголовками, как в листе apple.com */}
-          <div className="mds-menu-more">{map.parts.filter((x) => x.inner.length > 0).map((x, c) => (
+          <div className="mds-menu-more">{!own ? DHAMA_PARTS.map((x, j) => (book[j]?.inner.length ?? 0) > 0 && (
+            <section key={x.id} style={vars({ "--c": j })}><h4>{t(x.label)}</h4>{book[j].inner.map((y, k) => chapter(j, y, k, { "--i": k }))}</section>
+          )) : map.parts.filter((x) => x.inner.length > 0).map((x, c) => (
             <section key={x.n} style={vars({ "--c": c })}><h4>{t(NAMES[x.n - 1]?.[1] ?? x.title)}</h4>{x.inner.map((y, k) => <button key={k} type="button" style={vars({ "--i": k })} tabIndex={open ? 0 : -1} aria-current={x.n - 1 === at && y.title === inner ? "true" : undefined} onClick={() => fly(y.el)}>{y.title}</button>)}</section>
           ))}{map.tail.length > 0 && <section style={vars({ "--c": 5 })}><h4>{name}</h4>{map.tail.map((y, k) => <button key={k} type="button" style={vars({ "--i": k })} tabIndex={open ? 0 : -1} onClick={() => fly(y.el)}>{y.title}</button>)}</section>}</div>
         </nav>

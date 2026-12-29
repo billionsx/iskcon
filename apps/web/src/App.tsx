@@ -52,6 +52,7 @@ import { api } from "./api";
 import { useCartCount } from "./shop/cart";
 import { getDhama } from "./dhama/dhamas";
 import { ROUTES, url, canonicalPath, ROOTS } from "./routes";
+import { dhamaPage } from "./dhama/pages";
 import { homePath, readLang } from "./dhama/lang";
 import { HUB_TOP } from "./ui/HubHeader";
 import { ErrorBoundary } from "./ui/ErrorBoundary";
@@ -1346,7 +1347,7 @@ const RESERVED: readonly string[] = [
       if (base) setTab(base);
     }
 
-    if (([ROUTES.home(), ROUTES.homeRu(), ROUTES.movement(), ROUTES.movementRu()] as string[]).includes(clean)) { setTab(HOME_TAB); setOpenCover(true); return; }
+    if (clean === ROUTES.home() || clean === ROUTES.homeRu() || dhamaPage(clean)) { setTab(HOME_TAB); setOpenCover(true); return; }
     // ЗКН-Н005: разделы Садханы — свои адреса (Практика / Календарь / Кабинет)
     /* ЗКН-Н023 — САДХАНА: каждый инструмент в КОРНЕ (схема основателя).
      *   /sadhana /japa /story /verse /promise /progress /darshan /calendar /ekadashi /id */

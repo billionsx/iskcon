@@ -78,8 +78,9 @@
 .mds-nav-bar::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; background: rgb(22, 22, 23); transition: opacity 0.32s var(--apple-ease); }
 .mds-nav[data-lit] .mds-nav-bar::before, .mds-nav.open .mds-nav-bar::before { opacity: 1; } .mds-nav.open .mds-nav-bar::before { background: rgb(22, 22, 23); }
 /* шапка без размытия: стекло заставляло Мак заново складывать весь экран на каждом кадре, без него слои двигает сама система */
+.mds-nav a, .mds-lineup a { box-sizing: border-box; color: var(--mds-ink); font-family: var(--font-display); text-decoration: none; -webkit-tap-highlight-color: transparent; } .mds-parts a { display: inline-flex; align-items: center; }
 .mds-nav button { border: none; background: none; padding: 0; cursor: pointer; color: var(--mds-ink); font-family: var(--font-display); }
-.mds :is(.mds-nav, .mds-resume, .mds-skip) button:focus-visible, .mds-resume:focus-visible, .mds-skip:focus-visible { outline: 2px solid var(--mds-gold-a); outline-offset: 2px; border-radius: 8px; }
+.mds :is(.mds-nav, .mds-resume, .mds-skip) :is(button, a):focus-visible, .mds-resume:focus-visible, .mds-skip:focus-visible { outline: 2px solid var(--mds-gold-a); outline-offset: 2px; border-radius: 8px; }
 .mds-nav-back { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -14px; }
 .mds-nav-name { flex: none; display: flex; align-items: center; min-height: 44px; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 600; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity 0.32s var(--apple-ease); }
 .mds-nav-lotus { display: block; width: 34px; height: 21px; margin-right: 9px; background: var(--color-gold); -webkit-mask: url(/iskcon.svg) center / contain no-repeat; mask: url(/iskcon.svg) center / contain no-repeat; }
@@ -98,28 +99,28 @@
   .mds-nav.in .mds-nav-name span { display: inline; } .mds-nav-now { display: none; }
   .mds-parts { display: flex; justify-content: center; gap: clamp(16px, 2vw, 32px); flex: 1; margin: 0 18px; transition: opacity 0.32s var(--apple-ease), visibility 0.32s; }
   .mds-nav:not([data-lit]):not(.open) .mds-parts { opacity: 0; visibility: hidden; }
-  .mds-parts button { position: relative; min-height: 44px; font-family: var(--font-text); font-size: var(--t-link); line-height: var(--l-link); letter-spacing: var(--k-link); font-weight: 400; white-space: nowrap; color: rgba(255, 255, 255, 0.8); transition: color 0.32s var(--apple-ease); }
-  .mds-parts button:hover, .mds-parts button[aria-current] { color: rgb(255, 255, 255); } .mds-parts button[aria-current] { font-weight: 600; }
+  .mds-parts :is(button, a) { position: relative; min-height: 44px; font-family: var(--font-text); font-size: var(--t-link); line-height: var(--l-link); letter-spacing: var(--k-link); font-weight: 400; white-space: nowrap; color: rgba(255, 255, 255, 0.8); transition: color 0.32s var(--apple-ease); }
+  .mds-parts :is(button, a):hover, .mds-parts :is(button, a)[aria-current] { color: rgb(255, 255, 255); } .mds-parts :is(button, a)[aria-current] { font-weight: 600; }
 }
 /* лист: выходит из-под шапки за 0.24 с, строки приходят на 4 точки сверху, каждая чуть позже прежней */
 .mds-menu { position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 100svh; overflow-y: auto; overscroll-behavior: contain; padding: calc(env(safe-area-inset-top, 0px) + var(--bar) + 20px) var(--gutter) calc(env(safe-area-inset-bottom, 0px) + 36px); background: rgb(22, 22, 23);
   visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path 0.24s 0.12s var(--apple-ease), visibility 0s 0.36s; }
 .mds-nav.open .mds-menu { visibility: visible; clip-path: inset(0); transition: clip-path 0.24s var(--apple-ease), visibility 0s; }
 .mds-menu ul { margin: 0; padding: 0; list-style: none; } .mds-menu-more { display: none; }
-.mds-menu :is(li, h4, section button) { opacity: 0; transform: translateY(-4px); transition: opacity 0.16s var(--apple-ease), transform 0.16s var(--apple-ease), color 0.32s var(--apple-ease); }
+.mds-menu :is(li, h4, section :is(button, a)) { opacity: 0; transform: translateY(-4px); transition: opacity 0.16s var(--apple-ease), transform 0.16s var(--apple-ease), color 0.32s var(--apple-ease); }
 .mds-nav.open .mds-menu li { opacity: 1; transform: none; transition: opacity 0.32s calc(0.08s + var(--i) * 0.02s) var(--apple-ease), transform 0.32s calc(0.08s + var(--i) * 0.02s) var(--apple-ease); }
-.mds-nav.open .mds-menu :is(h4, section button) { opacity: 1; transform: none; transition: opacity 0.32s calc(0.16s + var(--c) * 0.04s + var(--i, 0) * 0.02s) var(--apple-ease), transform 0.32s calc(0.16s + var(--c) * 0.04s + var(--i, 0) * 0.02s) var(--apple-ease), color 0.32s var(--apple-ease); }
+.mds-nav.open .mds-menu :is(h4, section :is(button, a)) { opacity: 1; transform: none; transition: opacity 0.32s calc(0.16s + var(--c) * 0.04s + var(--i, 0) * 0.02s) var(--apple-ease), transform 0.32s calc(0.16s + var(--c) * 0.04s + var(--i, 0) * 0.02s) var(--apple-ease), color 0.32s var(--apple-ease); }
 .mds-menu .big { display: flex; align-items: center; gap: 16px; width: 100%; min-height: var(--step-menu); padding: 9px 0; text-align: left; font-size: var(--t-menu); line-height: var(--l-menu); letter-spacing: var(--k-menu); font-weight: 600; text-wrap: balance; color: rgba(255, 255, 255, 0.8); transition: color 0.32s var(--apple-ease); }
 .mds-menu .big .mds-face { flex: none; width: 72px; height: 53px; margin: -6px -6px 0 -14px; opacity: 0.86; transition: opacity 0.32s var(--apple-ease); } .mds-menu .big .mds-face[src*="home"] { transform: scale(0.8); } .mds-menu .big:is(:hover, [aria-current]) { color: rgb(255, 255, 255); } .mds-menu .big:is(:hover, [aria-current]) .mds-face { opacity: 1; }
 .mds-menu li > div { display: none; padding: 0 0 10px 68px; } .mds-menu li:is(.now, .tail) > div { display: block; } .mds-menu li.tail > div { margin-top: 12px; padding: 12px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.12); }
-.mds-menu li > div button { display: block; width: 100%; min-height: 44px; padding: 10px 0; text-align: left; font-family: var(--font-text); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 400; color: rgba(255, 255, 255, 0.8); text-wrap: balance; } .mds-menu li > div button[aria-current] { color: rgb(255, 255, 255); }
-.mds-menu button:active { opacity: 0.6; }
+.mds-menu li > div :is(button, a) { display: block; width: 100%; min-height: 44px; padding: 10px 0; text-align: left; font-family: var(--font-text); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 400; color: rgba(255, 255, 255, 0.8); text-wrap: balance; } .mds-menu li > div :is(button, a)[aria-current] { color: rgb(255, 255, 255); }
+.mds-menu :is(button, a):active { opacity: 0.6; }
 .mds-menu-veil { display: none; }
 @media (min-width: 834px) {
   .mds-menu { height: auto; max-height: 100svh; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 40px; padding: calc(var(--bar) + 40px) var(--gutter) 84px; }
   .mds-menu li.tail, .mds-menu li > div, .mds-menu li.now > div { display: none; } .mds-menu .big { padding: 5px 0; } 
   .mds-menu-more { display: block; columns: 2; column-gap: 40px; padding-top: 10px; } .mds-menu-more section { break-inside: avoid; margin: 0 0 30px; } .mds-menu-more h4 { margin: 0 0 6px; font-family: var(--font-text); font-size: var(--t-link); line-height: var(--l-link); letter-spacing: var(--k-link); font-weight: 400; color: rgb(134, 134, 139); }
-  .mds-menu-more button { display: block; width: 100%; padding: 5px 0; text-align: left; font-family: var(--font-text); font-size: var(--t-link); line-height: var(--l-link); letter-spacing: var(--k-link); font-weight: 600; color: rgb(232, 232, 237); text-wrap: balance; } .mds-menu-more button:is(:hover, [aria-current]) { color: rgb(255, 255, 255); }
+  .mds-menu-more :is(button, a) { display: block; width: 100%; padding: 5px 0; text-align: left; font-family: var(--font-text); font-size: var(--t-link); line-height: var(--l-link); letter-spacing: var(--k-link); font-weight: 600; color: rgb(232, 232, 237); text-wrap: balance; } .mds-menu-more :is(button, a):is(:hover, [aria-current]) { color: rgb(255, 255, 255); }
   .mds-menu-veil { display: block; position: fixed; inset: 0; z-index: 0; height: 100svh; background: rgba(0, 0, 0, 0.4); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); opacity: 0; visibility: hidden; transition: opacity 0.32s 0.08s var(--apple-ease), visibility 0s 0.4s; }
   .mds-nav.open .mds-menu-veil { opacity: 1; visibility: visible; transition: opacity 0.32s 0.08s var(--apple-ease), visibility 0s; }
 }
@@ -130,22 +131,22 @@
 .mds-lineup ul { display: flex; margin: 0; padding: 14px 2px 30px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; } .mds-lineup ul::-webkit-scrollbar { display: none; }
 /* ровный шаг виден по центрам знаков: столбцы равной ширины */
 .mds-lineup li { flex: 0 0 calc((100vw - 6px) / 3.55); scroll-snap-align: start; }
-.mds-lineup li button { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; padding: 8px 6px; border: none; background: none; cursor: pointer; color: rgba(255, 255, 255, 0.8); font-family: var(--font-text); font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); font-weight: 400; text-align: center; text-wrap: balance; transition: color 0.32s var(--apple-ease); }
+.mds-lineup li :is(button, a) { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; padding: 8px 6px; border: none; background: none; cursor: pointer; color: rgba(255, 255, 255, 0.8); font-family: var(--font-text); font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); font-weight: 400; text-align: center; text-wrap: balance; transition: color 0.32s var(--apple-ease); }
 .mds-lineup .mds-face { width: 98px; height: 72px; opacity: 0.94; transition: opacity 0.32s var(--apple-ease); }
-.mds-lineup button:focus-visible { outline: 2px solid var(--mds-gold-a); outline-offset: -2px; border-radius: var(--radius-s); } .mds-lineup button:active .mds-face { opacity: 0.7; }
+.mds-lineup :is(button, a):focus-visible { outline: 2px solid var(--mds-gold-a); outline-offset: -2px; border-radius: var(--radius-s); } .mds-lineup :is(button, a):active .mds-face { opacity: 0.7; }
 .mds-lineup-way { position: absolute; top: 0; bottom: 0; width: 64px; padding: 0; border: none; cursor: pointer; display: grid; place-items: center; color: var(--ink); transition: opacity 0.32s var(--apple-ease), visibility 0.32s; } .mds-lineup-way svg { margin-bottom: 44px; }
 .mds-lineup-way[data-side="1"] { right: 0; background: linear-gradient(to right, transparent, rgb(0, 0, 0) 62%); } .mds-lineup-way[data-side="-1"] { left: 0; background: linear-gradient(to left, transparent, rgb(0, 0, 0) 62%); } .mds-lineup-way[data-off] { opacity: 0; visibility: hidden; }
 @media (max-width: 734px) { .mds-lineup-way { display: none; } }   /* на iPhone край следующего знака сам показывает, что ряд листается */
 @media (min-width: 735px) { .mds-lineup li { flex: 0 0 152px; } .mds-lineup ul { padding-left: calc(var(--gutter) - 45px); } }
-@media (hover: hover) { .mds-lineup button:hover { color: rgb(255, 255, 255); } .mds-lineup button:hover .mds-face { opacity: 1; } }
+@media (hover: hover) { .mds-lineup :is(button, a):hover { color: rgb(255, 255, 255); } .mds-lineup :is(button, a):hover .mds-face { opacity: 1; } }
 @media (min-width: 1069px) {
   .mds-lineup .mds-face { width: 106px; height: 78px; }
-  .mds-lineup { height: 0; background: none; } .mds-lineup-way { display: none; } .mds-lineup ul { position: absolute; --step: calc((min(100vw - 2 * var(--gutter), var(--column)) - 98px) / 6); left: calc(var(--gutter) + 32px - var(--step) / 2); bottom: 34px; padding: 0; overflow: visible; } .mds-lineup li { flex: 0 0 var(--step); }   /* первый знак стоит на левом краю колонки, имя последнего кончается на правом */ .mds-lineup button { white-space: nowrap; } .mds-hero:has(+ .mds-lineup) .mds-cue { display: none; }
+  .mds-lineup { height: 0; background: none; } .mds-lineup-way { display: none; } .mds-lineup ul { position: absolute; --step: calc((min(100vw - 2 * var(--gutter), var(--column)) - 98px) / 6); left: calc(var(--gutter) + 32px - var(--step) / 2); bottom: 34px; padding: 0; overflow: visible; } .mds-lineup li { flex: 0 0 var(--step); }   /* первый знак стоит на левом краю колонки, имя последнего кончается на правом */ .mds-lineup :is(button, a) { white-space: nowrap; } .mds-hero:has(+ .mds-lineup) .mds-cue { display: none; }
   .mds-hero .mds-hero-side .mds-hero-img { height: calc(100% - 176px); } .mds-hero .mds-hero-side ~ .mds-hero-copy { bottom: 172px; }
 }
 /* iPhone: ряд стоит на первом экране, под словами. «Это херовое меню» (владелец, 28.12.2026): прежний занимал свой экран и держал под собой пустоту */
 @media (max-width: 734px) {
-  .mds-lineup { height: 0; background: none; } .mds-lineup ul { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); padding: 0 6px; } .mds-lineup li { flex: 0 0 calc((100vw - 6px) / 5.4); } .mds-lineup li button { gap: 6px; padding: 6px 1px; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); } .mds-lineup .mds-face { width: 60px; height: 44px; }
+  .mds-lineup { height: 0; background: none; } .mds-lineup ul { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); padding: 0 6px; } .mds-lineup li { flex: 0 0 calc((100vw - 6px) / 5.4); } .mds-lineup li :is(button, a) { gap: 6px; padding: 6px 1px; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); } .mds-lineup .mds-face { width: 60px; height: 44px; }
   .mds-hero:has(+ .mds-lineup) .mds-cue { display: none; } .mds .mds-hero:has(+ .mds-lineup) .mds-hero-copy { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 134px); }
 }
 @media (max-width: 734px) and (max-height: 700px) { .mds .mds-hero:has(+ .mds-lineup) .mds-hero-logo img { width: 96px; } .mds .mds-hero:has(+ .mds-lineup) .mds-hero-slogan { margin-top: 10px; } }
@@ -984,7 +985,7 @@
 @media (min-width: 735px) { /* шапка над светлым снимком: мягкая тень сверху, слова читаются, пока подложка не включилась */
 .mds-nav-bar::after { content: ""; position: absolute; inset: 0 0 -52px; z-index: -2; pointer-events: none; background: linear-gradient(rgba(0, 0, 0, 0.86), rgba(0, 0, 0, 0.66) 46%, rgba(0, 0, 0, 0.26) 76%, rgba(0, 0, 0, 0)); transition: opacity 0.3s var(--mds-ease); }
 .mds-nav:is([data-lit], [data-away], .open) .mds-nav-bar::after { opacity: 0; }
-@media (min-width: 1069px) { .mds-nav:not([data-lit]) .mds-parts button { color: rgba(245, 245, 247, 0.94); } }
+@media (min-width: 1069px) { .mds-nav:not([data-lit]) .mds-parts :is(button, a) { color: rgba(245, 245, 247, 0.94); } }
 }
 /* ── Слова проходят, снимок стоит ── */
 .mds-aside { max-width: var(--column); margin: 0 auto; } .mds-aside figure { margin: 0; } .mds-aside blockquote { margin: 0; max-width: 25em; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--mds-ink); text-wrap: balance; } .mds-aside blockquote.own { max-width: 21em; font-family: var(--font-display); font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; }
@@ -1192,3 +1193,9 @@
 .mds-open { display: flex; align-items: flex-end; min-height: 56svh; padding: calc(var(--bar) + 96px) var(--mds-gutter) var(--section); } .mds-open > div { width: 100%; margin: 0 auto; }
 .mds-open h1 { margin: 0; max-width: 11em; font-family: var(--font-display); font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); font-weight: 600; color: var(--ink); text-wrap: balance; }
 .mds-open p { margin: 20px 0 0; max-width: 30em; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--ink-2); text-wrap: balance; }
+/* ── короткая главная и страницы частей. Слово владельца 29.12.2026: «Да, сделай так». Вход в часть — капсула, как «Learn more» на apple.com ── */
+.mds-enter { padding-top: 0; text-align: center; }
+.mds-enter a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 9px 18px 9px 22px; border-radius: 28px; background: rgb(232, 232, 237); color: rgb(29, 29, 31); font-family: var(--font-text); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 400; text-decoration: none; text-wrap: balance; }
+.mds-enter svg { flex: none; width: 16px; height: 16px; } .mds-enter a:active { opacity: 0.8; } @media (hover: hover) { .mds-enter a:hover { background: rgb(255, 255, 255); } }
+.mds-open.sign .mds-face { display: block; width: 120px; height: 88px; margin: 0 0 18px -18px; }
+.mds-closing .mds-links a { justify-content: flex-start; } .mds-closing .mds-links a > span { flex: 1; } .mds-closing .mds-links small { display: block; font-family: var(--font-text); font-size: var(--t-link); line-height: var(--l-link); letter-spacing: var(--k-link); font-weight: 400; color: var(--ink-2); } .mds-closing .mds-face { flex: none; width: 72px; height: 53px; margin-left: -12px; }

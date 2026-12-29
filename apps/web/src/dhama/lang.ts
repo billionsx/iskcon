@@ -9,35 +9,42 @@
  * Прежний адрес английской страницы /en ведёт на главную.
  */
 import { useSyncExternalStore } from "react";
+import { DHAMA_NAME, DHAMA_PARTS, dhamaPage } from "./pages";
 
 export type Lang = "ru" | "en";
-const KEEP = "mds-lang", RU_AT = "/ru", OLD_EN = "/en", MOVE = "/movement";
+const KEEP = "mds-lang", RU_AT = "/ru", OLD_EN = "/en";
 let dict: Record<string, string> | null = null, lang: Lang = "ru", asked: Promise<void> | null = null;
 const ears = new Set<() => void>();
 const tell = () => ears.forEach((f) => f());
 const kept = (): string | null => { try { return localStorage.getItem(KEEP); } catch { return null; } };
 const here = () => (typeof location === "undefined" ? "/" : location.pathname.replace(/\/+$/, "") || "/");
-/** Страницы презентации. Слово владельца 29.12.2026: «То, что касается только ИСККОН, и не влияет на статус МД — спускай ниже страницы (или как-то
- *  организуй, как делает Apple)». Главная ведёт к Дхаме, рассказ о Шриле Прабхупаде и ИСККОН целиком живёт рядом: /movement и /ru/movement. */
-export type Page = "" | "movement";
+/** Открытая страница презентации: "" — главная, иначе слаг из pages.ts. Главная ведёт к Дхаме коротким рассказом, семь частей и рассказ о Шриле
+ *  Прабхупаде и ИСККОН целиком стоят на своих страницах (слово владельца 29.12.2026). */
+export type Page = string;
 let page: Page = "";
 export const pageNow = (): Page => page;
+export const usePage = (): Page => useSyncExternalStore((f) => { ears.add(f); return () => { ears.delete(f); }; }, () => page, () => "");
 const load = () => (asked ??= import("./en.json").then((m) => { dict = m.default as Record<string, string>; tell(); }, () => { asked = null; lang = "ru"; tell(); }));
 
 /** Язык по адресу; на главной — по прошлому выбору. Зовётся до первой отрисовки. */
 export function readLang() {
-  const at = here(); page = at === MOVE || at === RU_AT + MOVE ? "movement" : "";
-  const want: Lang = page ? (at === MOVE ? "en" : "ru") : at === OLD_EN || ((at === "/" || at === "/mahabhava") && kept() !== "ru") ? "en" : "ru";
+  const at = here(), mine = dhamaPage(at), was = page; page = mine?.slug ?? "";
+  const want: Lang = mine ? (mine.ru ? "ru" : "en") : at === OLD_EN || ((at === "/" || at === "/mahabhava") && kept() !== "ru") ? "en" : "ru";
   const home = want === "en" ? "/" : RU_AT; if ((at === "/" || at === OLD_EN) && at !== home) history.replaceState(history.state, "", home + location.search + location.hash);
   if (want === "en") void load();
-  if (want !== lang) { lang = want; tell(); }
+  if (want !== lang || page !== was) { lang = want; if (page !== was) document.title = titleOf(page, lang); tell(); }
+}
+/** Перейти на другую страницу презентации, не перезагружая сайт. Место, с которого ушли, остаётся в истории: «назад» вернёт туда же. */
+export function openPage(to: Page, hash = "", from?: unknown) {
+  if (from !== undefined) history.replaceState({ ...(history.state as object | null), dhama: from }, "", window.location.href);
+  history.pushState(null, "", homePath(to) + (hash ? "#" + hash : "")); page = to; document.title = titleOf(page, lang); tell();
 }
 export function setLang(to: Lang) {
   try { localStorage.setItem(KEEP, to); } catch { /* память браузера закрыта — язык живёт в адресе */ }
-  const go = () => { lang = to; const at = here(); if (at === "/" || at === RU_AT || page) history.replaceState(history.state, "", homePath() + location.hash); document.title = TITLES[page][to]; tell(); };
+  const go = () => { lang = to; const at = here(); if (at === "/" || at === RU_AT || page) history.replaceState(history.state, "", homePath() + location.hash); document.title = titleOf(page, to); tell(); };
   if (to === "en" && !dict) void load().then(() => { if (dict) go(); }); else go();   // английские слова сначала приходят, потом страница меняется
 }
-const TITLES: Record<Page, Record<Lang, string>> = { "": { en: "Mahābhāva Dhāma", ru: "Mahābhāva Dhāma: Махабхава Дхама" }, movement: { en: "Śrīla Prabhupāda and ISKCON. Mahābhāva Dhāma", ru: "Шрила Прабхупада и ИСККОН. Mahābhāva Dhāma" } };
+const titleOf = (at: Page, l: Lang) => { const k = l === "en" ? 0 : 1, x = DHAMA_PARTS.find((y) => y.slug === at)?.title[k] ?? (at ? ["Śrīla Prabhupāda and ISKCON", "Шрила Прабхупада и ИСККОН"][k] : ""); return x ? `${x}. ${DHAMA_NAME}` : ["Mahābhāva Dhāma", "Mahābhāva Dhāma: Махабхава Дхама"][k]; };
 let source = false;
 export const english = () => lang === "en" && dict !== null && !source;
 /** Страница собирается по-русски и только потом переводится: порядок частей держится на русских словах, и на английской странице история

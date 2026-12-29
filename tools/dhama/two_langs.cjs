@@ -13,11 +13,12 @@ const ts = ((c) => { for (const p of c) { try { return require(p); } catch { /* 
 const RU = /[А-Яа-яЁё]/, js = (f) => ts.transpileModule(fs.readFileSync(D + f, "utf8"), { compilerOptions: { jsx: 2, module: 1, target: 9 } }).outputText;
 const load = (code, req) => { const m = { exports: {} }; new Function("module", "exports", "require", code)(m, m.exports, req); return m.exports; };
 const EN = JSON.parse(fs.readFileSync(D + "en.json", "utf8"));
+const PG = load(js("pages.ts"), () => ({}));
 const set = (en) => {
   global.location = { pathname: en ? "/" : "/ru", search: "", hash: "" }; global.history = { state: null, replaceState() {} }; global.localStorage = undefined;
-  const lang = load(js("lang.ts"), (n) => (n.includes("en.json") ? { __esModule: true, default: EN } : { useSyncExternalStore: () => "ru" }));
+  const lang = load(js("lang.ts"), (n) => (n.includes("en.json") ? { __esModule: true, default: EN } : n.includes("pages") ? PG : { useSyncExternalStore: () => "ru" }));
   const canon = load(js("canon.ts"), (n) => (n.includes("lang") ? lang : {})); const any = new Proxy({}, { get: () => () => 1 });
-  const show = load(js("MahabhavaShow.tsx") + "\nexports.build=build;", (n) => (n.includes("canon") ? canon : n.includes("/lang") ? lang : any)); lang.readLang(); return { lang, canon, show };
+  const show = load(js("MahabhavaShow.tsx") + "\nexports.build=build;", (n) => (n.includes("canon") ? canon : n.includes("/lang") ? lang : n.includes("/pages") ? PG : any)); lang.readLang(); return { lang, canon, show };
 };
 (async () => {
   let live; if (process.argv[2]) live = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
@@ -26,10 +27,11 @@ const set = (en) => {
   const bad = []; const raw = new Set(["src", "poster", "id", "img", "images", "link", "t", "fx", "look", "kind"]);
   if (live) {
     const blocks = (live.page ?? live.item ?? live).blocks ?? live.blocks, eb = blocks.find((b) => b.kind === "extras"); eb.text = JSON.stringify({ ...JSON.parse(eb.text), ...JSON.parse(fs.readFileSync(ROOT + "/docs/data/dhama/original-extras.json", "utf8")) });
-    const both = (show) => { const m = show.build(structuredClone(blocks)), q = show.build(structuredClone(blocks), "movement"); return { ...m, main: m.scenes.length, scenes: [...m.scenes, ...q.scenes] }; };   // главная и рядом с ней /movement (слово владельца 29.12.2026)
+    // семь страниц частей по порядку, потом главная и /movement (слова владельца 29.12.2026): вместе в них все блоки прежней длинной главной
+    const both = (show) => { const at = (p) => show.build(structuredClone(blocks), p), m = at(""), whole = PG.DHAMA_PARTS.map((x) => at(x.slug).scenes), q = at("movement").scenes; return { ...m, home: m.scenes, book: whole.map((x) => x.length), scenes: [...whole.flat(), ...m.scenes, ...q] }; };
     const ru = set(false), a = both(ru.show), en = set(true); await new Promise((r) => setTimeout(r, 50));
     const e = en.lang.tr(en.lang.inRussian(() => both(en.show))); if (!en.lang.english()) bad.push("английские слова не загрузились");
-    bad.push(...accepted(a.scenes));
+    bad.push(...accepted(a.scenes), ...short(a));
     if (a.scenes.length !== e.scenes.length) bad.push(`блоков по-русски ${a.scenes.length}, по-английски ${e.scenes.length}`);
     a.scenes.forEach((s, i) => { if (s.t !== e.scenes[i]?.t) bad.push(`блок ${i}: ${s.t} против ${e.scenes[i]?.t}`); });
     let n = 0; const walk = (p, v, k) => {
@@ -38,11 +40,11 @@ const set = (en) => {
       else if (v && typeof v === "object") { const x = v.text ?? v.quote; if (v.key && typeof x === "string" && !en.canon.hotIn(en.canon.typo(x), v.key) && en.canon.typo(x) !== v.key) MISS.push(`${p}: ${v.key} | ${x.slice(0, 80)}`); for (const q in v) walk(`${p}.${q}`, v[q], q); }
     }; const MISS = [];
     e.scenes.forEach((s, i) => walk(`${i}.${s.t}${s.fx ? ":" + s.fx : ""}`, s, "")); walk("lead", e.lead, ""); for (const k of ["eyebrow", "slogan", "visitors", "icons"]) walk("x." + k, e.extras[k], k);
-    if (MISS.length > 1) bad.push(...MISS.map((x) => "светлые слова не найдены: " + x)); console.log(`блоков ${a.scenes.length} и ${e.scenes.length} (главная ${a.main}, /movement ${a.scenes.length - a.main}), строк ${n}`);
+    if (MISS.length > 1) bad.push(...MISS.map((x) => "светлые слова не найдены: " + x)); console.log(`блоков ${a.scenes.length} и ${e.scenes.length} (части ${a.book.join(" + ")}, главная ${a.home.length}, /movement ${a.scenes.length - a.home.length - a.book.reduce((x, y) => x + y, 0)}), строк ${n}`);
   }
   // надписи внутри сцен и кнопки: русская строка в коде обязана стоять рядом с английской или лежать в словаре
   const flat = (s) => s.replace(/\u2060/g, "").replace(/\u00a0/g, " ").trim(), { canon } = set(false); let k = 0;
-  for (const f of ["MahabhavaShow.tsx", "beyond.tsx", "ascent.tsx", "course.tsx", "galleries.tsx", "gift.ts", "journey.tsx", "life.tsx", "path.tsx", "stage.tsx", "visions.tsx", "waters.ts", "shade.ts", "dasa.tsx", "FilmViewer.tsx"]) {
+  for (const f of ["MahabhavaShow.tsx", "beyond.tsx", "pages.ts", "ascent.tsx", "course.tsx", "galleries.tsx", "gift.ts", "journey.tsx", "life.tsx", "path.tsx", "stage.tsx", "visions.tsx", "waters.ts", "shade.ts", "dasa.tsx", "FilmViewer.tsx"]) {
     if (!fs.existsSync(D + f)) continue; const text = fs.readFileSync(D + f, "utf8"), sf = ts.createSourceFile(f, text, 99, true, f.endsWith("x") ? 4 : 3);
     const go = (nd) => {
       if ((ts.isStringLiteral(nd) || ts.isNoSubstitutionTemplateLiteral(nd) || ts.isJsxText(nd)) && RU.test(nd.text)) {
@@ -76,10 +78,19 @@ function accepted(scenes) {
   const used = new Set(scenes.map((s) => s.fx).filter(Boolean)), keys = (/export const SCENES = \{([^}]*)\}/.exec(fs.readFileSync(D + "visions.tsx", "utf8"))?.[1] ?? "").split(",").map((x) => x.split(":")[0].trim()).filter(Boolean);
   for (const k of keys) if (!used.has(k)) out.push(`сцена «${k}» нарисована, но на странице её нет`);
   // ряд иконок принят 28.12.2026: «Да, ставь». Стоит сразу за первым экраном, до определения с лианами; те же знаки стоят в меню
-  const show = fs.readFileSync(D + "MahabhavaShow.tsx", "utf8"), nav = fs.readFileSync(D + "course.tsx", "utf8"), parts = [.../const PARTS = \[(.*?)\] as const/.exec(nav)?.[1].matchAll(/\["(\w+)"/g) ?? []].map((m) => m[1]);
-  if (!/<\/section>\}\s*\{!near && <Lineup \/>\}\s*<main /.test(show)) out.push("ряд иконок должен стоять сразу за первым экраном"); if ((nav.match(/<Face n=/g) ?? []).length < 2) out.push("иконки должны стоять и в ряду, и в меню");
+  const show = fs.readFileSync(D + "MahabhavaShow.tsx", "utf8"), nav = fs.readFileSync(D + "course.tsx", "utf8"), parts = PG.DHAMA_PARTS.map((x) => x.id);
+  if (!/<\/section>\}\s*\{!sub && <Lineup \/>\}\s*<main /.test(show)) out.push("ряд иконок должен стоять сразу за первым экраном"); if ((nav.match(/<Face n=/g) ?? []).length < 2) out.push("иконки должны стоять и в ряду, и в меню");
   if (parts.length !== 7) out.push(`в ряду семь частей, а не ${parts.length}`); for (const k of parts) if (!fs.existsSync(`${ROOT}/apps/web/public/signs/${k}.svg`)) out.push(`нет иконки «${k}»`);
   if (!out.length) console.log(`ПРИНЯТОЕ: все ${was.blocks.length} блоков на месте`); return out;
+}
+/** Короткая главная: у каждой части есть вход на её страницу, каждый блок главной целиком стоит на странице части, а то, что владелец хвалил, на виду. */
+function short(a) {
+  const out = [], key = (s) => `${s.t}|${s.fx ?? ""}|${s.images?.[0] ?? s.src ?? s.title ?? s.text ?? s.parts?.[0]?.text ?? ""}`, whole = new Set(a.scenes.slice(0, a.book.reduce((x, y) => x + y, 0)).map(key)), own = new Set(["enter", "chronicle", "instagram", "beyond", "bridge"]);
+  for (const x of PG.DHAMA_PARTS) if (!a.home.some((s) => s.t === "enter" && s.slug === x.slug)) out.push(`на главной нет входа в /${x.slug}`);
+  for (const s of a.home) if (!own.has(s.t) && !whole.has(key(s))) out.push(`блок стоит только на главной: ${key(s).slice(0, 120)}`);
+  const k = a.home.findIndex((s) => s.fx === "vines"); if (k !== 0 || a.home[1]?.t !== "path") out.push("главная начинается с определения с лианами, сразу за ним лиана бхакти");
+  for (const [t, fx] of [["prophecy"], ["vision", "hill"], ["path"]]) if (!a.home.some((s) => s.t === t && (!fx || s.fx === fx))) out.push(`на главной нет сцены, которую владелец хвалил: ${fx ?? t}`);
+  return out;
 }
 const ODD = [];
 /** Русские слова, которых читатель не видит: по ним код узнаёт место в тексте базы. */
