@@ -15,7 +15,7 @@ if (want.has("words")) {   // ни одно слово и ни одна ссыл
   fs.writeFileSync(`${OUT}/log.txt`, log.join("\n")); console.log(log.join("\n")); await b.close(); process.exit(0);
 }
 for (const size of sizes.split(",")) {
-  const [w, h] = size.split("x").map(Number), touch = w < 1000, c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: w < 800 ? 2 : 1, hasTouch: touch, isMobile: touch && process.env.ENGINE !== "webkit" });
+  const [w, h] = size.split("x").map(Number), touch = w < 1000, c = await b.newContext({ colorScheme: want.has("dark") ? "dark" : "light", viewport: { width: w, height: h }, deviceScaleFactor: w < 800 ? 2 : 1, hasTouch: touch, isMobile: touch && process.env.ENGINE !== "webkit" });
   for (const path of paths.split(",")) {
     const p = await c.newPage(), tag = `${w}${path.replace(/\//g, "-")}`; p.on("pageerror", (e) => log.push(`${tag} ОШИБКА ${e.message.slice(0, 200)}`));
     await p.goto("http://localhost:8098" + path); if (!await p.waitForSelector(".gn-bar", { timeout: 20000 }).catch(() => null)) { log.push(`${tag} ОШИБКА: меню нет; ${(await p.evaluate(() => document.body.innerText)).slice(0, 200)}`); await p.screenshot({ path: `${OUT}/${tag}-нет.jpg`, type: "jpeg" }); await p.close(); continue; } await p.waitForTimeout(3500);

@@ -74,5 +74,10 @@ export function wireFoot(root, hooks) {
     const x = e.target.closest(".gf a"); if (!x || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
     if (x.matches(".gf-tongue")) { if (h.onLang && h.onLang(e)) e.preventDefault(); } else if (x.dataset.to !== undefined && h.onGo && h.onGo(x.dataset.to, x.dataset.hash)) e.preventDefault();
   };
-  root.addEventListener("click", click); return () => root.removeEventListener("click", click);
+  /* тема: выбор живёт в этом браузере, «Авто» идёт за устройством и меняется вместе с ним */
+  const KEY = "ol-theme", dark = matchMedia("(prefers-color-scheme: dark)"), kept = () => { try { const v = localStorage.getItem(KEY); return v === "light" || v === "dark" ? v : "auto"; } catch { return "auto"; } };
+  const paint = (want) => { const t = want === "auto" ? (dark.matches ? "dark" : "light") : want, meta = document.querySelector('meta[name="theme-color"]'); document.documentElement.dataset.theme = t; if (meta) meta.content = t === "dark" ? "#000000" : "#ffffff"; root.querySelectorAll(".gf-theme input").forEach((x) => { x.checked = x.value === want; }); };
+  const pick = (e) => { if (!e.target.matches(".gf-theme input")) return; const v = e.target.value; try { if (v === "auto") localStorage.removeItem(KEY); else localStorage.setItem(KEY, v); } catch { /* выбор живёт до перезагрузки */ } paint(v); }, turn = () => { if (kept() === "auto") paint("auto"); };
+  paint(kept()); root.addEventListener("change", pick); dark.addEventListener("change", turn);
+  root.addEventListener("click", click); return () => { root.removeEventListener("click", click); root.removeEventListener("change", pick); dark.removeEventListener("change", turn); };
 }

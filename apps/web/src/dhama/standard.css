@@ -116,3 +116,15 @@
 :is(.mds, .dhs) .t-body { font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 400; }
 :is(.mds, .dhs) .t-card { font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); font-weight: 400; }
 :is(.mds, .dhs) .t-note { font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); font-weight: 400; }
+
+/* ── Две темы, белая и чёрная (слово владельца 29.12.2026). Сам apple.com живёт только в белой: в каждой странице стоит color-scheme «only light».
+   Обе темы у Apple есть на developer.apple.com, с него и сняты краски: страница, раздел, раздел через один, карточка, слова, линия, ссылка, круг стрелки.
+   Тему ставит data-theme у html: выбор человека в подвале, иначе настройка устройства. Сцены со светом чёрные в обеих. ── */
+:root {
+  --s-page: rgb(255, 255, 255); --s-1: rgb(255, 255, 255); --s-2: rgb(245, 245, 247); --s-card: rgb(255, 255, 255); --s-well: rgb(245, 245, 247); --s-disc: rgb(232, 232, 237); --s-line: rgb(210, 210, 215);
+  --s-ink: rgb(29, 29, 31); --s-ink-2: rgb(110, 110, 115); --s-rgb: 29, 29, 31; --s-blue: rgb(0, 102, 204); --s-new: rgb(182, 68, 0); --s-pick: rgb(29, 29, 31); --s-pick-ink: rgb(255, 255, 255); --s-shade: rgba(0, 0, 0, 0.08);
+}
+:root[data-theme="dark"] {
+  --s-page: rgb(0, 0, 0); --s-1: rgb(29, 29, 31); --s-2: rgb(17, 17, 17); --s-card: rgb(29, 29, 31); --s-well: rgb(17, 17, 17); --s-disc: rgb(51, 51, 54); --s-line: rgb(66, 66, 69);
+  --s-ink: rgb(245, 245, 247); --s-ink-2: rgb(134, 134, 139); --s-rgb: 245, 245, 247; --s-blue: rgb(41, 151, 255); --s-new: rgb(255, 121, 27); --s-pick: rgb(245, 245, 247); --s-pick-ink: rgb(0, 0, 0); --s-shade: transparent;
+}

@@ -10,7 +10,7 @@ import { BLOCKS, set, widthsOf, type Cite, type Ctx, type Episode, type Media, t
 import { HEADS, type Head, type Lang, type Words } from "./heads";
 import { LANGS, LANG_CODES, mediaBase, pathOf, plain } from "./address";
 import { ORIGIN, ROOTS, ROUTES } from "../../routes";
-import { footBar, globalBar, localBar, type Menu } from "../menu/menu";
+import { footBar, globalBar, localBar, TONE_FIRST, type Menu } from "../menu/menu";
 
 const ALL = Object.keys(LANGS) as Lang[];
 const read = <T,>(f: string): T => JSON.parse(readFileSync(f, "utf8")) as T;
@@ -80,7 +80,7 @@ function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(h.title[lang])}</title><meta name="description" content="${esc(h.description[lang])}">
-<meta name="robots" content="noindex, nofollow, noarchive"><meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="theme-color" content="#ffffff">${TONE_FIRST}
 <link rel="canonical" href="${url}">${ALL.map((l) => `<link rel="alternate" hreflang="${LANGS[l].tag}" href="${ORIGIN}${pathOf(h, l)}">`).join("")}<link rel="alternate" hreflang="x-default" href="${ORIGIN}${pathOf(h, "en")}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Mahābhāva Dhāma"><meta property="og:locale" content="${LANGS[lang].og}">${other.map((l) => `<meta property="og:locale:alternate" content="${LANGS[l].og}">`).join("")}<meta property="og:title" content="${esc(h.name[lang])}"><meta property="og:description" content="${esc(h.description[lang])}"><meta property="og:url" content="${url}"><meta property="og:image" content="${share}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${share}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">

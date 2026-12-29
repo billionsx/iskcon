@@ -9,7 +9,7 @@ import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { set } from "../persons/kit";
 import { ORIGIN, ROUTES } from "../../routes";
-import { footBar, globalBar, localBar, type Menu } from "../menu/menu";
+import { footBar, globalBar, localBar, TONE_FIRST, type Menu } from "../menu/menu";
 
 type Lang = "en" | "ru";
 type Block = ["p" | "i", string] | ["gap"];
@@ -47,7 +47,7 @@ function head(l: Lang, u: (k: string) => string, css: string, o: { read?: boolea
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(u("title"))}</title><meta name="description" content="${esc(u("description"))}">
-<meta name="robots" content="noindex, nofollow, noarchive"><meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="theme-color" content="#ffffff">${o.read ? "" : TONE_FIRST}
 <link rel="canonical" href="${url}">${ALL.map((x) => `<link rel="alternate" hreflang="${x}" href="${ORIGIN}${at(x, o.read)}">`).join("")}<link rel="alternate" hreflang="x-default" href="${ORIGIN}${at("en", o.read)}">
 <meta property="og:type" content="book"><meta property="og:site_name" content="Mahābhāva Dhāma"><meta property="og:title" content="${esc(u("title"))}"><meta property="og:description" content="${esc(u("description"))}"><meta property="og:url" content="${url}"><meta property="og:image" content="${share}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -99,7 +99,7 @@ function reader(b: Book, l: Lang, ui: Record<string, Record<Lang, string>>, css:
   const block = (x: Block) => (x[0] === "gap" ? `<hr>` : `<p${x[0] === "i" ? ' class="v"' : ""}>${txt(x[1])}</p>`);
   return `${head(l, u, css, { read: true })}</head>
 <body data-key="${KEY[l]}" data-back="${at(l)}" data-words="${esc(JSON.stringify(words))}">
-<script>(function(){try{var s=JSON.parse(localStorage.getItem("${KEY[l]}")||"{}").set||{},d=document.documentElement;d.dataset.js="";if(s.theme)d.dataset.theme=s.theme;d.dataset.font=s.font||"serif";d.dataset.mode=s.mode||"paged"}catch(e){document.documentElement.dataset.js=""}})()</script>
+<script>(function(){try{var s=JSON.parse(localStorage.getItem("${KEY[l]}")||"{}").set||{},d=document.documentElement;d.dataset.js="";var p=localStorage.getItem("ol-theme"),t=s.theme||(p==="light"?"white":p==="dark"?"black":"");if(t)d.dataset.theme=t;d.dataset.font=s.font||"serif";d.dataset.mode=s.mode||"paged"}catch(e){document.documentElement.dataset.js=""}})()</script>
 <header id="top"><div>${`<a href="${at(l)}" id="back" aria-label="${a("toBook")}" title="${a("toBook")}">${SIGN.close}</a>`}${btn("toc-b", "contents", SIGN.list)}</div><p id="now" aria-live="polite">${esc(b.title)}</p><div>${btn("find-b", "search", SIGN.search)}${btn("look-b", "look", `<span class="aa" aria-hidden="true"><i>A</i>A</span>`)}${btn("mark-b", "addMark", SIGN.mark, ' aria-pressed="false"')}</div></header>
 <main id="book" tabindex="-1"><div id="track">
 <section class="s cover" id="cover" data-t="${esc(b.title)}"><img src="${MEDIA}/cover-960.webp" srcset="${MEDIA}/cover-480.webp 480w, ${MEDIA}/cover-960.webp 960w, ${MEDIA}/cover-1462.webp 1462w" sizes="(max-width: 734px) 86vw, 560px" width="1462" height="2026" alt="${a("cover")}"></section>

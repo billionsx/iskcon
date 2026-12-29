@@ -3,10 +3,13 @@
   --line: rgba(255, 255, 255, .14); --side: max(var(--gutter), env(safe-area-inset-left, 0px)); --gold: rgb(244, 214, 122);
   --display: "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; --text: "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 }
+/* две темы: слова и карточки берут краски темы из ../standard.css */
+:root { --on-ink: rgb(0, 0, 0); --quiet: rgba(255, 255, 255, .13); color-scheme: dark; }
+:root:not([data-theme="dark"]) { --ink: var(--s-ink); --ink-2: var(--s-ink-2); --ink-3: var(--s-ink-2); --gold: var(--s-blue); --line: var(--s-line); --ground-2: var(--s-well); --on-ink: rgb(255, 255, 255); --quiet: rgb(232, 232, 237); color-scheme: light; }
 * { box-sizing: border-box; margin: 0; }
-html { background: #000; color-scheme: dark; -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
+html { background: var(--s-page); -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-body { background: #000; color: var(--ink); font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body { background: var(--s-page); color: var(--ink); font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
@@ -20,7 +23,7 @@ body { padding-top: calc(var(--bar) + env(safe-area-inset-top, 0px)); }
 
 /* первый экран: обложка и две кнопки */
 .hero { display: grid; justify-items: center; gap: 36px; padding: 28px var(--side) 0; text-align: center; }
-.cover { position: relative; display: block; width: min(62vw, 420px, max(150px, (100svh - var(--bar) - 292px) * .7216)); border-radius: 3px 8px 8px 3px; overflow: hidden; background: #fff; }
+.cover { position: relative; display: block; width: min(62vw, 420px, max(150px, (100svh - var(--bar) - 292px) * .7216)); border-radius: 3px 8px 8px 3px; overflow: hidden; background: #fff; } :root:not([data-theme="dark"]) .hero .cover { box-shadow: 0 0 0 1px rgba(0, 0, 0, .08), 0 18px 50px rgba(0, 0, 0, .16); }
 .cover::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 7%; background: linear-gradient(90deg, rgba(0, 0, 0, .1), rgba(0, 0, 0, .02) 38%, rgba(0, 0, 0, .13) 52%, rgba(255, 255, 255, .3) 62%, rgba(0, 0, 0, 0)); }   /* сгиб переплёта */
 .cover img { width: 100%; }
 h1 { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); }
@@ -29,8 +32,8 @@ h1 { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(-
 .dasa { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
 .go { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
 .hero .go { justify-content: center; }
-.pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 22px; background: var(--ink); color: #000; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-decoration: none; white-space: nowrap; }
-.pill.quiet { background: rgba(255, 255, 255, .13); color: var(--ink); }
+.pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 22px; background: var(--ink); color: var(--on-ink); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-decoration: none; white-space: nowrap; }
+.pill.quiet { background: var(--quiet); color: var(--ink); }
 .pill:active { opacity: .7; }
 .place { margin-top: 18px; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); text-wrap: balance; }
 @media (min-width: 735px) and (orientation: portrait) { .hero { padding-top: 56px; gap: 48px; } }

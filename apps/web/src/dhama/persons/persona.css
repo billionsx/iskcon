@@ -9,9 +9,14 @@
   --curve: var(--apple-ease); --soft: cubic-bezier(.22, .8, .24, 1);
 }
 
+/* две темы: слова стоят на белом или на чёрном, сцены (фильм, карта, рождение, ночь) чёрные в обеих */
+:root { --dim: rgba(235, 235, 245, .62); --on-ink: rgb(0, 0, 0); --quiet: rgba(255, 255, 255, .13); --wave: rgba(255, 255, 255, .26); color-scheme: dark; }
+:root:not([data-theme="dark"]) { --ink: var(--s-ink); --ink-2: var(--s-ink-2); --ink-3: var(--s-ink-2); --gold: var(--s-ink-2); --line: var(--s-line); --dim: rgb(110, 110, 115); --on-ink: rgb(255, 255, 255); --quiet: rgb(232, 232, 237); --wave: rgb(210, 210, 215); color-scheme: light; }
+:root:not([data-theme="dark"]) :is(.b-film, .b-map, .b-birth, .b-night) { --ink: rgb(245, 245, 247); --ink-2: rgb(134, 134, 139); --ink-3: rgb(110, 110, 115); --gold: rgb(244, 214, 122); --line: rgba(255, 255, 255, .14); --dim: rgba(235, 235, 245, .62); --on-ink: rgb(0, 0, 0); --quiet: rgba(255, 255, 255, .13); --wave: rgba(255, 255, 255, .26); color: var(--ink); }
+
 * { box-sizing: border-box; margin: 0; }
-html { background: #000; color-scheme: dark; -webkit-text-size-adjust: 100%; scroll-padding-top: 44px; }
-body { background: #000; color: var(--ink); font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+html { background: var(--s-page); -webkit-text-size-adjust: 100%; scroll-padding-top: 44px; }
+body { background: var(--s-page); color: var(--ink); font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img, video { display: block; max-width: 100%; }
 picture { display: block; }
 h1, h2 { text-wrap: balance; }
@@ -38,7 +43,7 @@ body { padding-top: calc(var(--bar) + env(safe-area-inset-top, 0px)); }
 .dasa { text-decoration: none; border-bottom: 1px solid var(--line); }
 /* писание */
 .verse p { font-family: var(--scripture); font-style: italic; font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); text-wrap: balance; max-width: 34em; }
-.dim { color: rgba(235, 235, 245, .62); }
+.dim { color: var(--dim); }
 .dim em { font-style: inherit; color: var(--ink); }
 .by { margin-top: clamp(18px, 2.6vw, 28px); font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); }
 .by cite { display: block; font-style: normal; font-weight: 600; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink); text-wrap: balance; }
@@ -105,7 +110,7 @@ h1 span { display: block; white-space: nowrap; }
 }
 
 /* ── фильм ── */
-.b-film, .b-map, .b-birth { background: #000; }
+.b-film, .b-map, .b-birth, .b-night { background: #000; }
 .stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
 .stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#000, transparent 16%, transparent 38%, rgba(0, 0, 0, .74) 78%, #000); }
 .shot { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s var(--curve); will-change: opacity; }
@@ -203,11 +208,11 @@ h1 span { display: block; white-space: nowrap; }
 .night .lead { margin-top: 12px; }
 .voice { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 6px 18px; max-width: 520px; margin: 40px 0 0; text-align: left; }
 @media (min-width: 735px) { .voice { margin-inline: auto; } }
-.voice-play { width: 56px; height: 56px; border-radius: 50%; background: var(--ink); color: #000; display: grid; place-items: center; transition: transform .24s var(--curve); }
+.voice-play { width: 56px; height: 56px; border-radius: 50%; background: var(--ink); color: var(--on-ink); display: grid; place-items: center; transition: transform .24s var(--curve); }
 .voice-play:active { transform: scale(.94); }
 .voice-play svg { width: 26px; } .hold { opacity: 0; } .playing .hold { opacity: 1; } .playing .go { opacity: 0; }
 .voice-wave { position: relative; height: 56px; }
-.voice-wave svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: rgba(255, 255, 255, .26); }
+.voice-wave svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--wave); }
 .voice-wave .over { fill: var(--ink); clip-path: inset(0 100% 0 0); }
 .voice-name { grid-column: 2; font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); }
 .lines { margin-top: 64px; display: grid; gap: 48px; }
@@ -265,8 +270,8 @@ h1 span { display: block; white-space: nowrap; }
 /* ── конец страницы ── */
 .end { padding: 0 var(--side) calc(64px + env(safe-area-inset-bottom, 0px)); }
 .end-go { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 48px; }
-.pill { display: inline-flex; align-items: center; height: 44px; padding: 0 22px; border-radius: 22px; background: var(--ink); color: #000; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-decoration: none; }
-.pill.quiet { background: rgba(255, 255, 255, .13); color: var(--ink); }
+.pill { display: inline-flex; align-items: center; height: 44px; padding: 0 22px; border-radius: 22px; background: var(--ink); color: var(--on-ink); font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-decoration: none; }
+.pill.quiet { background: var(--quiet); color: var(--ink); }
 
 /* ── просмотр серии ── */
 dialog { border: 0; padding: 0; margin: auto; background: none; max-width: none; max-height: none; }

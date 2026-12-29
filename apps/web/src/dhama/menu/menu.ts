@@ -111,6 +111,10 @@ export function localBar(m: Menu): string {
 const SOCIAL: readonly (readonly [string, readonly (readonly [string, string])[]])[] = [["Instagram", ["mahabhava", "gaurangers", "billions.x"].map((x) => [`@${x}`, `https://www.instagram.com/${x}`] as const)], ["Telegram", [["@anudasa", "https://t.me/anudasa"]]]];
 /** Слова знака ISKCON целиком: Общество и его Ачарья-основатель. */
 const SOCIETY: Pair = ["The International Society for Krishna Consciousness. Founder\u2011Ācārya His Divine Grace A.C.\u00a0Bhaktivedanta Swami Shrila\u00a0Prabhupada", "Международное общество сознания Кришны. Ачарья\u2011основатель Его Божественная Милость Абхай Чаранаравинда Бхактиведанта Свами Шрила\u00a0Прабхупада"];
+/** Тема страницы: белая, чёрная или как на устройстве. Имена как в iOS. */
+const TONES: readonly Pair[] = [["Appearance", "Оформление"], ["Light", "Светлое"], ["Dark", "Тёмное"], ["Auto", "Авто"]];
+/** Тема до первой отрисовки: выбор человека, иначе настройка устройства. Тот же ключ и те же правила, что в src/theme.ts и index.html. */
+export const TONE_FIRST = `<script>try{var p=localStorage.getItem("ol-theme"),d=matchMedia("(prefers-color-scheme: dark)").matches,t=p==="light"||p==="dark"?p:d?"dark":"light";document.documentElement.dataset.theme=t;document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#000000":"#ffffff"}catch(e){}</script>`;
 const TURN = `<svg width="11" height="6" viewBox="0 0 11 6" aria-hidden="true">${line("M0.8 0.7L5.5 5.2L10.2 0.7", 1.2)}</svg>`, STEP = `<svg width="6" height="11" viewBox="0 0 6 11" aria-hidden="true">${line("M0.7 0.8L5.3 5.5L0.7 10.2", 1)}</svg>`;
 /**
  * Подвал: один на все страницы, как у Apple. Слово владельца 29.12.2026: «Явно, что этот подвал не по стандарту apple.com».
@@ -124,8 +128,9 @@ export function footBar(m: Menu, notes = ""): string {
   const part = (j: number) => block(j + 1, glue(LABELS[j][l]), [place(l, DHAMA_PARTS[j].slug, DHAMA_PARTS[j].title[l]), ...chapters(l, j)].map((x) => a(x)));
   const pages = block(8, u("more"), Object.values(PAGES).map((p) => a({ label: p.label[l], href: at(l, p.slug), ...(p.spa ? { to: p.slug, hash: "" } : {}) }))), news = block(9, u("feed"), feed(l).slice(0, 1).map((x) => a(x))), [insta, tele] = SOCIAL.map(([head, list], j) => block(10 + j, head, list.map(out)));
   const tongue = (i: 0 | 1, word: string, code: string) => (i === l ? `<span lang="${code}">${word}</span>` : `<a class="gf-tongue" href="${esc(m.other)}" hreflang="${code}" lang="${code}">${word}</a>`);
+  const tones = `<fieldset class="gf-theme"><legend>${TONES[0][l]}</legend>${(["light", "dark", "auto"] as const).map((v, j) => `<label><input type="radio" name="gf-theme" value="${v}"><span>${TONES[j + 1][l]}</span></label>`).join("")}</fieldset>`;
   return `<footer class="gf" data-light><div class="gf-in">${notes ? `<div class="gf-notes">${notes}</div>` : ""}`
     + `<nav class="gf-path" aria-label="${esc(name)}"><a class="gf-home" href="${at(l, "")}" data-to="" data-hash="" aria-label="ISKCON ${DHAMA_NAME}: ${u("home")}"><i></i></a>${STEP}<span aria-current="page">${glue(name)}</span></nav>`
     + `<nav class="gf-map" aria-label="${u("parts")}">${[part(0) + part(1), part(2) + pages, part(3) + news + tele, part(4) + insta, part(5) + part(6)].map((x) => `<div>${x}</div>`).join("")}</nav>`
-    + `<p class="gf-society">${esc(SOCIETY[l])}</p><div class="gf-end"><p>ISKCON ${DHAMA_NAME}</p><p class="gf-lang">${tongue(0, "English", "en")}${tongue(1, "Русский", "ru")}</p></div></div></footer>`;
+    + `<div class="gf-tones"><p class="gf-society">${esc(SOCIETY[l])}</p>${tones}</div><div class="gf-end"><p>ISKCON ${DHAMA_NAME}</p><p class="gf-lang">${tongue(0, "English", "en")}${tongue(1, "Русский", "ru")}</p></div></div></footer>`;
 }
