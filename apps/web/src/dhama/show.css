@@ -986,6 +986,8 @@
 .mds-aside { max-width: var(--column); margin: 0 auto; } .mds-aside figure { margin: 0; } .mds-aside blockquote { margin: 0; max-width: 25em; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--mds-ink); text-wrap: balance; } .mds-aside blockquote.own { max-width: 21em; font-family: var(--font-display); font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; }
 .mds .mds-aside-note { display: block; max-width: 30em; margin: 14px 0 0; font-family: var(--font-text); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); font-weight: 400; color: var(--mds-ink-2); text-wrap: balance; }
 .mds-aside-book { display: block; width: clamp(148px, 14vw, 200px); height: auto; margin: 0 0 24px; border-radius: 6px; } .mds-aside figure .mds-tale-more { margin-top: 14px; }
+/* у книги две кнопки, те же, что на её странице */
+.mds-aside-go { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 20px; } .mds-aside-go a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 22px; background: var(--ink); color: #000; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-decoration: none; } .mds-aside-go .quiet { background: rgba(255, 255, 255, 0.13); color: var(--ink); }
 .mds-aside-pic img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
 .mds-aside { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
 @media (max-width: 734px) { .mds-aside-pic { margin: 0 calc(-1 * var(--mds-gutter)); } .mds-aside-pic img { border-radius: 0; } }
