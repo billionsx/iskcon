@@ -74,5 +74,7 @@ export function wireFoot(root, hooks) {
     const x = e.target.closest(".gf a, .nx a"); if (!x || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
     if (x.matches(".gf-tongue")) { if (h.onLang && h.onLang(e)) e.preventDefault(); } else if (x.dataset.to !== undefined && h.onGo && h.onGo(x.dataset.to, x.dataset.hash)) e.preventDefault();
   };
-  root.addEventListener("click", click); return () => root.removeEventListener("click", click);
+  /* «Дальше» проявляется, когда до него дошли, строка за строкой, как у Apple */
+  const nx = root.querySelector(".nx"), seen = nx && nx.getBoundingClientRect().top > innerHeight ? new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { nx.classList.remove("wait"); seen.disconnect(); } }, { rootMargin: "0px 0px -12% 0px" }) : null; if (seen) { nx.classList.add("wait"); seen.observe(nx); }
+  root.addEventListener("click", click); return () => { if (seen) { seen.disconnect(); nx.classList.remove("wait"); } root.removeEventListener("click", click); };
 }

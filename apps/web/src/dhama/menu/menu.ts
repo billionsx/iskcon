@@ -98,17 +98,19 @@ export function globalBar(m: Menu): string {
     + `<a class="gn-lang" href="${esc(m.other)}" hreflang="${l ? "en" : "ru"}" lang="${l ? "en" : "ru"}" aria-label="${u("lang")}">${l ? "EN" : "RU"}</a><button type="button" class="gn-burger" aria-expanded="false" data-open="${u("menu")}" data-close="${u("close")}" aria-label="${u("menu")}"><i></i><i></i></button></div><div class="gn-sheet" aria-hidden="true"></div><div class="gn-veil" aria-hidden="true"></div></header>`;
 }
 
-/** Куда ведёт «Далее»: с раздела — в следующий раздел, со страницы — к следующей по порядку чтения, с последней — на главную. */
-function nextStep(slug: string): { slug: string; name: Pair; spa?: boolean } | undefined {
-  const k = SECTIONS.findIndex((x) => x.slug === slug); if (k >= 0 && SECTIONS[k + 1]) return { ...SECTIONS[k + 1], name: SECTIONS[k + 1].title };
-  const i = SITE_ORDER.findIndex((x) => x.slug === slug); return i < 0 ? undefined : SITE_ORDER[i + 1] ?? { slug: "", name: ["Mahābhāva Dhāma", "Махабхава Дхама"], spa: true };
-}
-const nextOf = (slug: string) => (l: 0 | 1): Link | undefined => { const x = nextStep(slug); return x && link(l, x.slug, x.name, x.spa); };
-/** Конец страницы: страницы этого раздела и следующая по порядку. Стоит на каждой странице над подвалом. */
+/** Куда ведёт «Далее»: на следующую страницу по порядку чтения, с последней — к началу. */
+const nextOf = (slug: string) => (l: 0 | 1): Link | undefined => { const i = SITE_ORDER.findIndex((x) => x.slug === slug), x = SITE_ORDER[(i + 1) % SITE_ORDER.length]; return i < 0 ? undefined : link(l, x.slug, x.name, x.spa); };
+/**
+ * Конец страницы, как у Apple под каждой линейкой (apple.com/iphone: «Explore iPhone», «Shop iPhone», «More from iPhone»): крупно — остальные страницы
+ * этого раздела, рядом следующий раздел и другие страницы. Раздел из одной страницы сразу показывает следующие. Первая ссылка — та же, что у «Далее».
+ */
 export function nextBar(m: Menu): string {
-  const { l } = m, own = sectionOf(m.here), go = nextOf(m.here)(l); if (!own || !go) return "";
-  const rows = [...(own.slug === m.here ? pagesOf(own.id).map((p) => [own.name[l], page(l)(p)] as const) : []), [UI.on[l], go] as const].filter(([, x], i, all) => all.findIndex(([, y]) => y.href === x.href) === i);
-  return `<nav class="nx${m.light ? " lit" : ""}" aria-label="${UI.on[l]}"><ul>${rows.map(([head, x]) => `<li><a href="${esc(x.href)}"${x.to === undefined ? "" : ` data-to="${esc(x.to)}" data-hash=""`}><span><small>${esc(head)}</small>${glue(x.label)}</span>${RIGHT}</a></li>`).join("")}</ul></nav>`;
+  const { l } = m, own = sectionOf(m.here); if (!own || !SITE_ORDER.some((x) => x.slug === m.here)) return "";
+  const whole = (s: Section) => [{ slug: s.slug, name: s.title, spa: s.spa }, ...pagesOf(s.id)], k = SECTIONS.indexOf(own), i = whole(own).findIndex((x) => x.slug === m.here), ahead = [...whole(own).slice(i + 1), ...whole(own).slice(0, i)];
+  const ways = [...(i + 1 < whole(own).length ? [[own, ahead] as const] : []), ...[1, 2].map((d) => SECTIONS[(k + d) % SECTIONS.length]).map((s) => [s, whole(s)] as const)].slice(0, 2);
+  const shown = new Set([m.here, ...ways.flatMap(([, list]) => list.map((x) => x.slug))]), rest = [...ahead.map((x) => link(l, x.slug, x.name, x.spa)), ...near(l, own, m.here), ...others(l)].filter((x, j, all) => all.findIndex((y) => y.href === x.href) === j && ![...shown].some((s) => at(l, s) === x.href)).slice(0, 4);
+  const col = (n: number, head: string, list: Link[]) => `<section style="--g:${n}"><h3 style="--i:0">${glue(head)}</h3><ul>${list.map((x, j) => `<li style="--i:${j + 1}">${a(x)}</li>`).join("")}</ul></section>`;
+  return `<nav class="nx${m.light ? " lit" : ""}"${m.light ? " data-light" : ""} aria-label="${UI.on[l]}"><h2>${UI.on[l]}</h2><div class="nx-cols">${ways.map(([s, list], n) => col(n, s.name[l], list.map((x) => link(l, x.slug, x.name, x.spa)))).join("")}${rest.length ? col(2, UI.more[l], rest) : ""}</div></nav>`;
 }
 
 /** Ряд семи знаков вверху «Содержания» снят вместе с рядом на главной. Владелец, 29.12.2026: «Мне не нравится, как ты сделал меню с этими иконками», «Да, убери сейчас». Вернуть: true. */
