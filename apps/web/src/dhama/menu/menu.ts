@@ -49,7 +49,7 @@ const UI = {
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 /** Предлог не остаётся в конце строки, а имя не рвётся после инициала. */
-const glue = (s: string) => esc(s).replace(/(^|[\s«])([А-Яа-яёЁ]{1,2}|the|a|of|to|in) /gi, "$1$2\u00a0");
+const glue = (s: string) => esc(s).replace(/(^|[\s«])([А-Яа-яёЁ]{1,2}|the|a|of|to|in) /gi, "$1$2\u00a0").replace(/(Махабхава|Гауранги) (?=[ДМ])/g, "$1\u00a0").replace(/(Mahābhāva|Gaurāṅga) (?=[DM])/g, "$1\u00a0");
 const line = (d: string, w = 1.6) => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const LEFT = `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">${line("M14.5 4.5L7 12l7.5 7.5", 1.5)}</svg>`, RIGHT = `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">${line("M9.5 4.5L17 12l-7.5 7.5", 1.5)}</svg>`;
 const DOWN = `<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">${line("M1.5 3.2L5 6.7l3.5-3.5", 1.3)}</svg>`, CROSS = `<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">${line("M2 2l10 10M12 2L2 12", 1.7)}</svg>`;
@@ -110,7 +110,7 @@ export function localBar(m: Menu): string {
 /* ── подвал ── */
 const SOCIAL: readonly (readonly [string, readonly (readonly [string, string])[]])[] = [["Instagram", ["mahabhava", "gaurangers", "billions.x"].map((x) => [`@${x}`, `https://www.instagram.com/${x}`] as const)], ["Telegram", [["@anudasa", "https://t.me/anudasa"]]]];
 /** Слова знака ISKCON целиком: Общество и его Ачарья-основатель. */
-const SOCIETY: Pair = ["The International Society for Krishna Consciousness. Founder-Ācārya His Divine Grace A.C.\u00a0Bhaktivedanta Swami Shrila\u00a0Prabhupada", "Международное общество сознания Кришны. Ачарья-основатель Его Божественная Милость Абхай Чаранаравинда Бхактиведанта Свами Шрила\u00a0Прабхупада"];
+const SOCIETY: Pair = ["The International Society for Krishna Consciousness. Founder\u2011Ācārya His Divine Grace A.C.\u00a0Bhaktivedanta Swami Shrila\u00a0Prabhupada", "Международное общество сознания Кришны. Ачарья\u2011основатель Его Божественная Милость Абхай Чаранаравинда Бхактиведанта Свами Шрила\u00a0Прабхупада"];
 const TURN = `<svg width="11" height="6" viewBox="0 0 11 6" aria-hidden="true">${line("M0.8 0.7L5.5 5.2L10.2 0.7", 1.2)}</svg>`, STEP = `<svg width="6" height="11" viewBox="0 0 6 11" aria-hidden="true">${line("M0.7 0.8L5.3 5.5L0.7 10.2", 1)}</svg>`;
 /**
  * Подвал: один на все страницы, как у Apple. Слово владельца 29.12.2026: «Явно, что этот подвал не по стандарту apple.com».
@@ -126,6 +126,6 @@ export function footBar(m: Menu, notes = ""): string {
   const tongue = (i: 0 | 1, word: string, code: string) => (i === l ? `<span lang="${code}">${word}</span>` : `<a class="gf-tongue" href="${esc(m.other)}" hreflang="${code}" lang="${code}">${word}</a>`);
   return `<footer class="gf" data-light><div class="gf-in">${notes ? `<div class="gf-notes">${notes}</div>` : ""}`
     + `<nav class="gf-path" aria-label="${esc(name)}"><a class="gf-home" href="${at(l, "")}" data-to="" data-hash="" aria-label="ISKCON ${DHAMA_NAME}: ${u("home")}"><i></i></a>${STEP}<span aria-current="page">${glue(name)}</span></nav>`
-    + `<nav class="gf-map" aria-label="${u("parts")}">${[part(0) + part(1), part(2) + news, part(3) + tele, part(4) + insta, part(5) + part(6) + pages].map((x) => `<div>${x}</div>`).join("")}</nav>`
+    + `<nav class="gf-map" aria-label="${u("parts")}">${[part(0) + part(1), part(2) + pages, part(3) + news + tele, part(4) + insta, part(5) + part(6)].map((x) => `<div>${x}</div>`).join("")}</nav>`
     + `<p class="gf-society">${esc(SOCIETY[l])}</p><div class="gf-end"><p>ISKCON ${DHAMA_NAME}</p><p class="gf-lang">${tongue(0, "English", "en")}${tongue(1, "Русский", "ru")}</p></div></div></footer>`;
 }

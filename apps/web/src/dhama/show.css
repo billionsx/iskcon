@@ -1089,7 +1089,7 @@
  *  372 на 500 на Маке, 309 на 450 на iPhone, между карточками 20, угол 28, снимок внизу до краёв, знак перехода в круге 36 ════ */
 .mds-on { padding-top: 28px; text-align: center; }
 .mds-on .mds-tale-more { margin-top: 0; } .mds-on svg, .mds-tale-more svg { flex: none; width: 18px; height: 18px; margin-left: -2px; }
-.mds-beyond { padding: var(--section) 0 0; }
+.mds-beyond { padding: var(--section) 0 0; } .mds-beyond:last-child { padding-bottom: var(--section); }
 .mds-beyond-head { padding: 0 var(--mds-gutter); max-width: calc(var(--column) + 2 * var(--mds-gutter)); margin: 0 auto; } .mds-beyond-head .mds-headline { margin: 0; max-width: 16em; text-align: left; }
 .mds-beyond-head p { margin: 14px 0 0; max-width: 34em; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); text-wrap: balance; }
 .mds-beyond ul { display: flex; gap: 20px; margin: 40px 0 0; padding: 0 var(--mds-gutter); list-style: none; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: var(--mds-gutter); scrollbar-width: none; } .mds-beyond ul::-webkit-scrollbar { display: none; }
