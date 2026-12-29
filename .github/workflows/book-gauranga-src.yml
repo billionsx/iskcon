@@ -1,0 +1,33 @@
+name: book-gauranga-src (файл книги из канала dāsa, зашифрован)
+on: { push: { branches: [book-gauranga-src] } }
+concurrency: { group: tg-archive-session, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r tools/tg-archive/requirements.txt
+      - env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION_STRING: ${{ secrets.TG_SESSION_STRING }}
+        run: |
+          cat > /tmp/get.py <<'P'
+          import asyncio, sys, pathlib
+          sys.path.insert(0, "tools/tg-archive")
+          from tg_archive import build_client
+          async def main():
+              c = build_client(); await c.start(); m = await c.get_messages("anudasa", ids=758)
+              pathlib.Path("/tmp/src").mkdir(); f = await c.download_media(m, file="/tmp/src/"); await c.disconnect()
+              p = pathlib.Path(f); print(p.name, p.stat().st_size); p.rename("/tmp/src/file.bin"); pathlib.Path("/tmp/src/name.txt").write_text(p.name)
+          asyncio.run(main())
+          P
+          python /tmp/get.py
+          mkdir /tmp/out && cd /tmp/out && tar -C /tmp/src -cf /tmp/src.tar .
+          openssl cms -encrypt -binary -aes256 -outform DER -in /tmp/src.tar -out book.cms "$GITHUB_WORKSPACE/tools/dhama/book-src.pem"
+          split -b 45M book.cms part- && rm book.cms
+          git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "book [skip ci]" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/book-gauranga-enc
