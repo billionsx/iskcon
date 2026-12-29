@@ -44,6 +44,18 @@ if (mode === "profile") {
   }
   await b.close(); process.exit(0);
 }
+// menu: раскрытие и закрытие меню, листа раздела, «Содержания», каждое шесть раз подряд. Первый раз считается отдельно
+if (mode === "menu") {
+  const pace = async (act, ms) => { await p.evaluate(() => { window.__f = []; let t = 0; const f = (n) => { if (t) window.__f.push(n - t); t = n; window.__q = requestAnimationFrame(f); }; window.__q = requestAnimationFrame(f); }); await act(); await p.waitForTimeout(ms); return p.evaluate(() => { cancelAnimationFrame(window.__q); return window.__f; }); };
+  const wide = +W >= 834, many = await p.locator(".gn-item").count(), top = (k) => `.gn-item:nth-child(${k}) .gn-top`, off = () => p.mouse.move(+W / 2, +H - 20), tap = (q) => (phone ? p.tap(q) : p.click(q)), acts = wide
+    ? [["лист раскрывается", () => p.hover(top(3)), off], ["лист сменяется", async () => { await p.hover(top(4)); await p.waitForTimeout(450); await p.hover(top(many)); }, off], ["лист закрывается", async () => { await off(); }, null, () => p.hover(top(3))]]
+    : [["меню раскрывается", () => tap(".gn-burger"), () => tap(".gn-burger")], ["раздел раскрывается", () => tap(top(3)), async () => { await tap(".gn-back"); await p.waitForTimeout(500); await tap(".gn-burger"); }, () => tap(".gn-burger")], ["меню закрывается", () => tap(".gn-burger"), null, () => tap(".gn-burger")]];
+  acts.push(["содержание раскрывается", () => tap(".ln-open"), () => tap(".ln-close"), null, true]); let low = false;
+  for (const [name, act, back, pre, deep] of acts) { if (deep && !low) { low = true; await p.evaluate(() => { const e = document.querySelector(".mds"); e.scrollTop = innerHeight * 2.2; }); await p.waitForTimeout(1500); }
+    const all = []; let first = 0; for (let i = 0; i < 6; i++) { if (pre) { await pre(); await p.waitForTimeout(700); } const f = await pace(act, 700); if (!i) first = Math.max(...f); else all.push(...f); if (back) { await back(); } await p.waitForTimeout(700); }
+    all.sort((x, y) => x - y); console.log(`ИТОГ меню ${W}: ${name}: средний кадр ${(all.reduce((s, x) => s + x, 0) / all.length).toFixed(1)} мс, дольше 34 мс ${(all.filter((x) => x > 34).length / all.length * 100).toFixed(1)}%, худший ${Math.round(all[all.length - 1])}, в первый раз ${Math.round(first)}`); }
+  await b.close(); process.exit(0);
+}
 let top = 0; const watch = setInterval(() => { const m = mem(); if (m > top) top = m; }, 1500);
 const run = p.evaluate(async ([mode, part, parts, near]) => {
   const el = document.querySelector(".mds"), vh = el.clientHeight, end0 = el.scrollHeight - vh; const zone = (n) => { const m = /is-([a-z]+)/.exec(n.className) || /mds-([a-z]+)(?=[^]*$)/.exec(n.className.replace("mds-pin", "").replace("mds-scene", "")); return m ? m[1] : "поток"; };

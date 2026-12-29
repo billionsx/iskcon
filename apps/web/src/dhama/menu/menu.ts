@@ -74,24 +74,29 @@ const place = (l: 0 | 1, slug: string, label: string, hash = ""): Link => ({ lab
 const link = (l: 0 | 1, slug: string, name: Pair, spa?: boolean): Link => (spa ? place(l, slug, name[l]) : { label: name[l], href: at(l, slug) });
 const page = (l: 0 | 1) => (p: SitePage): Link => link(l, p.slug, p.name, p.spa);
 /** Страницы раздела, за ними те, о которых в нём уместно напомнить. not — открытая сейчас. */
-const near = (l: 0 | 1, s: Section, not = ""): Link[] => [...SITE_PAGES.filter((p) => p.under === s.id), ...SITE_PAGES.filter((p) => p.near?.includes(s.id))].filter((p) => p.slug !== not).map(page(l));
+const near = (l: 0 | 1, s: Section, not = "", minor = true): Link[] => [...SITE_PAGES.filter((p) => p.under === s.id), ...SITE_PAGES.filter((p) => p.near?.includes(s.id))].filter((p) => p.slug !== not && (minor || !p.minor)).map(page(l));
 /** Все страницы сайта вне семи частей. */
 const others = (l: 0 | 1): Link[] => [...SECTIONS.slice(DHAMA_PARTS.length).map((s) => link(l, s.slug, s.title, s.spa)), ...SITE_PAGES.filter((p) => !p.minor).map(page(l))];
 const chapters = (l: 0 | 1, k: number): Link[] => (CHAPTERS[k] ?? []).map((c, i) => place(l, SECTIONS[k].slug, c.name[l], String(i + 1)));
-/** Крупный столбец листа: страница раздела и её главы; у раздела без глав — его страницы. */
-const main = (l: 0 | 1, s: Section, k: number): Link[] => [link(l, s.slug, s.title, s.spa), ...(CHAPTERS[k] ? chapters(l, k) : pagesOf(s.id).map(page(l)))];
+/**
+ * Столбцы листа, как у Apple: крупно — страницы раздела, рядом мелко — главы, соседние страницы, новое. Раздел из одной страницы показывает крупно её главы.
+ * Поэтому все страницы раздела видны сразу, как только он раскрыт.
+ */
+const sheet = (l: 0 | 1, s: Section, k: number): { big: Link[]; small: [head: string, list: Link[]][] } => {
+  const pages = pagesOf(s.id).map(page(l)), parts = chapters(l, k), big = [link(l, s.slug, s.title, s.spa), ...(pages.length ? pages : parts)], rest = near(l, s).filter((x) => !big.some((y) => y.href === x.href));
+  return { big, small: ([[UI.explore[l], pages.length ? parts : []], [UI.more[l], rest], [UI.feed[l], feed(l)]] as [string, Link[]][]).filter(([, list]) => list.length) };
+};
 const feed = (l: 0 | 1): Link[] => [place(l, "", ["The Mahābhāva Dhāma feed", "Лента Махабхава Дхамы"][l], "feed"), place(l, "", "Instagram", "instagram")];
 
 /** Верхняя строка: знак, разделы, язык, две черты. На iPhone и iPad список разделов становится меню на весь экран. */
 export function globalBar(m: Menu): string {
   const { l } = m, u = (k: keyof typeof UI) => UI[k][l];
-  /* три столбца листа, как у Apple: сам раздел с главами, его страницы и соседние, новое */
   const item = (x: Section, k: number) => {
-    const big = main(l, x, k), small = near(l, x).filter((y) => !big.some((z) => z.href === y.href)), to = x.spa ? ` data-to="${x.slug}" data-hash=""` : "";
+    const { big, small } = sheet(l, x, k), to = x.spa ? ` data-to="${x.slug}" data-hash=""` : "";
     const g = (n: number, head: string, list: Link[]) => `<section style="--g:${n}"><h3 style="--i:0">${head}</h3><ul class="gn-small">${list.map((y, j) => `<li style="--i:${j + 1}">${a(y)}</li>`).join("")}</ul></section>`;
     return `<li class="gn-item" style="--i:${k}"><a class="gn-top" href="${at(l, x.slug)}"${to}${m.here === x.slug ? ` aria-current="page"` : ""}>${glue(x.name[l])}<span class="gn-go" aria-hidden="true">${RIGHT}</span></a><button type="button" class="gn-more" aria-expanded="false" aria-label="${esc(`${u("open")}: ${x.name[l]}`)}">${DOWN}</button>`
       + `<div class="gn-panel" role="group" aria-label="${esc(x.name[l])}"><div class="gn-cols"><section style="--g:0"><h3 style="--i:0">${glue(x.name[l])}</h3><ul class="gn-big">${big.map((y, n) => `<li style="--i:${n + 1}">${a(y)}</li>`).join("")}</ul></section>`
-      + g(1, u("more"), small) + g(2, u("feed"), feed(l)) + `</div></div></li>`;
+      + small.map(([head, list], n) => g(n + 1, head, list)).join("") + `</div></div></li>`;
   };
   return `<header class="gn${m.light ? " lit" : ""}"><div class="gn-bar">${m.back ? `<button type="button" class="gn-exit" aria-label="${u("back")}">${LEFT}</button>` : ""}<a class="gn-mark" href="${at(l, "")}" data-to="" data-hash="" aria-label="ISKCON ${DHAMA_NAME}: ${u("home")}"><i></i></a><button type="button" class="gn-back" aria-label="${u("back")}">${LEFT}</button>`
     + `<nav class="gn-nav" aria-label="${u("parts")}"><ul class="gn-list">${SECTIONS.map(item).join("")}</ul></nav>`
@@ -108,7 +113,7 @@ export function nextBar(m: Menu): string {
   const { l } = m, own = sectionOf(m.here); if (!own || !SITE_ORDER.some((x) => x.slug === m.here)) return "";
   const whole = (s: Section) => [{ slug: s.slug, name: s.title, spa: s.spa }, ...pagesOf(s.id)], k = SECTIONS.indexOf(own), i = whole(own).findIndex((x) => x.slug === m.here), ahead = [...whole(own).slice(i + 1), ...whole(own).slice(0, i)];
   const ways = [...(i + 1 < whole(own).length ? [[own, ahead] as const] : []), ...[1, 2].map((d) => SECTIONS[(k + d) % SECTIONS.length]).map((s) => [s, whole(s)] as const)].slice(0, 2);
-  const shown = new Set([m.here, ...ways.flatMap(([, list]) => list.map((x) => x.slug))]), rest = [...ahead.map((x) => link(l, x.slug, x.name, x.spa)), ...near(l, own, m.here), ...others(l)].filter((x, j, all) => all.findIndex((y) => y.href === x.href) === j && ![...shown].some((s) => at(l, s) === x.href)).slice(0, 4);
+  const shown = new Set([m.here, ...ways.flatMap(([, list]) => list.map((x) => x.slug))]), rest = [...ahead.map((x) => link(l, x.slug, x.name, x.spa)), ...near(l, own, m.here, false), ...others(l)].filter((x, j, all) => all.findIndex((y) => y.href === x.href) === j && ![...shown].some((s) => at(l, s) === x.href)).slice(0, 4);
   const col = (n: number, head: string, list: Link[]) => `<section style="--g:${n}"><h3 style="--i:0">${glue(head)}</h3><ul>${list.map((x, j) => `<li style="--i:${j + 1}">${a(x)}</li>`).join("")}</ul></section>`;
   return `<nav class="nx${m.light ? " lit" : ""}"${m.light ? " data-light" : ""} aria-label="${UI.on[l]}"><h2>${UI.on[l]}</h2><div class="nx-cols">${ways.map(([s, list], n) => col(n, s.name[l], list.map((x) => link(l, x.slug, x.name, x.spa)))).join("")}${rest.length ? col(2, UI.more[l], rest) : ""}</div></nav>`;
 }
@@ -122,7 +127,7 @@ export function localBar(m: Menu): string {
   const places = m.places ?? (part ? chapters(l, k) : home ? DHAMA_PARTS.map((x) => place(l, "", x.name[l], x.id)) : []);
   const more = [...(m.more ?? []), ...(home ? [...others(l), ...feed(l)] : own ? [...(own.slug === m.here ? [] : [link(l, own.slug, own.spa ? own.name : own.title, own.spa)]), ...near(l, own, m.here).filter((x) => !m.more?.some((y) => y.href === x.href))] : [])];
   const go = !home && after ? `<a class="ln-go" href="${esc(after.href)}"${after.to === undefined ? "" : ` data-to="${after.to}" data-hash=""`} aria-label="${esc(`${u("next")}: ${after.label}`)}">${u("next")}</a>` : "";
-  return `<div class="ln${m.light ? " lit" : ""}" inert><div class="ln-strip"><a class="ln-name" href="${at(l, m.here)}" data-top>${esc(name)}</a><button type="button" class="ln-open" aria-haspopup="dialog" aria-expanded="false">${u("explore")}</button>${go}</div>`
+  return `<div class="ln${m.light ? " lit" : ""}" inert><div class="ln-strip${name.length > 14 ? " long" : ""}"><a class="ln-name" href="${at(l, m.here)}" data-top>${esc(name)}</a><button type="button" class="ln-open" aria-haspopup="dialog" aria-expanded="false">${u("explore")}</button>${go}</div>`
     + `<div class="ln-card" role="dialog" aria-modal="true" aria-label="${esc(title)}" inert><button type="button" class="ln-close" aria-label="${u("close")}">${CROSS}</button><div class="ln-in">`
     + (FAMILY ? `<div class="ln-family"><ul>${DHAMA_PARTS.map((x, j) => `<li><a href="${at(l, x.slug)}" data-to="${x.slug}" data-hash=""${j === k ? ` aria-current="page"` : ""}><img src="/signs/${x.id}.svg" width="120" height="88" alt="" decoding="async" draggable="false"><span>${glue(x.name[l])}</span>${j === k ? `<small>${u("here")}</small>` : ""}</a></li>`).join("")}</ul><button type="button" class="ln-way" data-side="-1" aria-label="${u("left")}">${LEFT}</button><button type="button" class="ln-way" data-side="1" aria-label="${u("right")}">${RIGHT}</button></div>` : "")
     + `<div class="ln-head"><h2>${glue(title)}</h2>${go}</div>${places.length ? `<h3>${u("over")}</h3><ul class="ln-places" style="--rows:${Math.ceil(places.length / 2)}">${places.map((x) => `<li>${a(x)}</li>`).join("")}</ul>` : ""}${more.length ? `<ul class="ln-more">${more.map((x) => `<li>${a(x)}</li>`).join("")}</ul>` : ""}</div></div></div><div class="ln-veil" aria-hidden="true"></div>`;
@@ -139,7 +144,7 @@ const TURN = `<svg width="11" height="6" viewBox="0 0 11 6" aria-hidden="true">$
  * На iPhone и iPad столбцы становятся списком разделов, раздел раскрывается на месте.
  */
 export function footBar(m: Menu, notes = ""): string {
-  const { l } = m, u = (k: keyof typeof UI) => UI[k][l], own = sectionOf(m.here), top = !own || own.slug === m.here, name = m.title ?? (top ? own?.name[l] : SITE_PAGES.find((x) => x.slug === m.here)?.name[l]) ?? m.name ?? DHAMA_NAME;
+  const { l } = m, u = (k: keyof typeof UI) => UI[k][l], own = sectionOf(m.here), top = !own || own.slug === m.here, name = (top ? undefined : SITE_PAGES.find((x) => x.slug === m.here)?.name[l]) ?? m.title ?? own?.name[l] ?? m.name ?? DHAMA_NAME;
   const out = ([label, href]: readonly [string, string]) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
   const block = (n: number, head: string, list: string[]) => `<section style="--n:${n}"><h3><button type="button" aria-expanded="false" aria-controls="gf-${n}">${head}${TURN}</button><span>${head}</span></h3><ul id="gf-${n}">${list.map((x) => `<li>${x}</li>`).join("")}</ul></section>`;
   /* раздел указателя: его страница, все страницы внутри него, главы */
