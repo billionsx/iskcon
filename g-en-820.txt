@@ -1,0 +1,19 @@
+высота 20472
+hero 48 1129
+answers 1177 261
+way 1439 1504
+song 2943 1866
+hours 4809 396
+disciple 5205 1203
+river 6408 4059
+gave 10467 770
+palace 11237 434
+feast 11671 811
+dhama 12483 553
+blessing 13035 709
+instruction 13745 655
+words 14399 2417
+close 16816 1256
+дыра в строке | blessing | He took gifts from almost no / one. He took this one: the guest / had come from / Śrīla Bhaktivinoda Ṭhākura.
+ведёт прокрутка: true
+шрифты: Georgia, "Gentium Book Plus", "Times New Roman", serif · "SF Pro Display", -apple-system, BlinkMacSystemFont, system-

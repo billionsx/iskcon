@@ -1,0 +1,18 @@
+высота 20399
+hero 48 680
+answers 728 318
+way 1046 1073
+song 2119 1691
+hours 3810 594
+disciple 4404 1385
+river 5789 3007
+gave 8795 807
+palace 9602 560
+feast 10162 744
+dhama 10906 568
+blessing 11474 853
+instruction 12327 760
+words 13087 3449
+close 16536 1183
+ведёт прокрутка: true
+шрифты: Georgia, "Gentium Book Plus", "Times New Roman", serif · "SF Pro Display", -apple-system, BlinkMacSystemFont, system-

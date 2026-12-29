@@ -1,0 +1,19 @@
+высота 20975
+hero 48 705
+answers 753 291
+way 1044 1100
+song 2144 1735
+hours 3879 630
+disciple 4509 1428
+river 5937 3007
+gave 8943 793
+palace 9736 607
+feast 10343 816
+dhama 11159 568
+blessing 11727 885
+instruction 12612 849
+words 13461 3497
+close 16958 1183
+предлог в конце строки | words | «…если человек всерьёз / поклоняется высшей реальности, / полностью приняв прибежище / у Верховного Господа, то, где бы / он ни жил, это место будет / тем же, что Шри Радха‑кунда».
+ведёт прокрутка: true
+шрифты: Georgia, "Gentium Book Plus", "Times New Roman", serif · "SF Pro Display", -apple-system, BlinkMacSystemFont, system-

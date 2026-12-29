@@ -1,0 +1,17 @@
+высота 13151
+hero 44 796
+vraja 840 610
+meetings 1450 1261
+kirtana 2711 1645
+crossing 4356 1201
+birthplace 5557 1394
+pranama 6951 488
+service 7439 1062
+lineage 8501 1096
+words 9598 669
+close 10267 913
+за полем | service | «Старайся служить руками, а у / стами всегда / повторяй Имя».
+дыра в строке | service | «Старайся служить руками, а у / стами всегда / повторяй Имя».
+предлог в конце строки | service | «Старайся служить руками, а у / стами всегда / повторяй Имя».
+ведёт прокрутка: true
+шрифты: Georgia, "Gentium Book Plus", "Times New Roman", serif · "SF Pro Display", -apple-system, BlinkMacSystemFont, system-

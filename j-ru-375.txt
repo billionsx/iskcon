@@ -1,0 +1,19 @@
+высота 14444
+hero 48 808
+vraja 856 846
+meetings 1702 1271
+kirtana 2973 1606
+crossing 4579 1073
+birthplace 5652 1324
+pranama 6976 520
+service 7496 1062
+lineage 8558 2033
+words 10592 631
+close 11222 924
+дыра в строке | hero | Он указал / Шриле Бхактивиноде / Тхакуру место явления / Гауранги Махапрабху.
+за полем | kirtana | nāma eneche, nāmera hāṭṭe / śraddhā-mūlye nāma diteche re
+за полем | kirtana | «Нитай принёс / Имя на рынок / святого имени / и раздаёт его по цене / вашей шраддхи!»
+за полем | kirtana | «О мой милостивый / Нитай! Джагай ударил / Его по голове, а Он всё / равно дал ему прему».
+за полем | service | «Старайся / служить руками, / а устами всегда / повторяй Имя».
+ведёт прокрутка: true
+шрифты: Georgia, "Gentium Book Plus", "Times New Roman", serif · "SF Pro Display", -apple-system, BlinkMacSystemFont, system-
