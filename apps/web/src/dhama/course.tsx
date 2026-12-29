@@ -3,7 +3,7 @@
  * стандарту интерфейса» (29.12.2026).
  *
  * Само меню — menu/: разметка, вид и поведение одни на все страницы сайта. Здесь то, что знает только презентация: где стоит читатель, как
- * открыть часть без пустого экрана, адрес каждой части (#…) и шаг мимо длинной сцены.
+ * открыть часть без пустого экрана и адрес каждой части (#…).
  *
  * На прокрутке считаются два числа и ничего не меряется: где читатель, говорит наблюдатель пересечений.
  */
@@ -62,7 +62,6 @@ type Names = readonly (readonly [id: string, label: string])[];
 /** Меню страницы: part — номер открытой части (0 — главная), parts — места страницы о Шриле Прабхупаде и ИСККОН. */
 export function Course({ root, page, onBack, onLang, part: open1 = 0, parts: own }: { root: RefObject<HTMLDivElement>; page: string; onBack?: () => void; onLang: () => void; part?: number; parts?: Names }) {
   const NAMES: Names = own ?? PARTS, here1 = pageNow(), names = useRef<Names>(NAMES); names.current = NAMES;
-  const [skip, setSkip] = useState<HTMLElement | null>(null);
   const menu = useRef<HTMLDivElement>(null), ctl = useRef<MenuControl | null>(null), acts = useRef<{ onBack?: () => void; onLang: () => void }>({ onBack, onLang }); acts.current = { onBack, onLang };
   const veil = useRef<HTMLDivElement>(null), flying = useRef<number>(0), seek = useRef<(hash: string) => HTMLElement | null>(() => null);
   const en = english(), exit = !!onBack, own1 = own ? own.map((x) => x.join("\u0001")).join("\u0002") : "";
@@ -98,16 +97,23 @@ export function Course({ root, page, onBack, onLang, part: open1 = 0, parts: own
     return () => { c.stop(); if (ctl.current === c) ctl.current = null; };
   }, [html, fly, root]);
 
+  // клавиши листают страницу сразу, без щелчка по ней: пробел, стрелки, Page Down, End
+  useEffect(() => {
+    const el = root.current; if (!el) return; el.tabIndex = -1; const take = () => { const a = document.activeElement; if (!a || a === document.body) el.focus({ preventScroll: true }); };
+    take(); const key = (e: KeyboardEvent) => { if (/^( |Arrow(Up|Down)|Page(Up|Down)|Home|End)$/.test(e.key)) take(); }; window.addEventListener("keydown", key, true);
+    return () => window.removeEventListener("keydown", key, true);
+  }, [root, page]);
+
   // карта, место читателя, адрес, память
   useEffect(() => {
     const el = root.current; const main = el?.querySelector(".mds-main"); if (!el || !main || page === "wait") return;
     const m = chart(el); if (!m.parts.length) return; const kids = [...main.children] as HTMLElement[]; const room = (x: HTMLElement) => kids.findIndex((k) => k === x || k.contains(x)); const starts = m.parts.map((x) => room(x.el));
     const partOf = (i: number) => starts.reduce((k, s, j) => (s <= i ? j : k), -1); let here = -1, part = -1, idle = 0;
     const find = (hash: string): Stop | null => { if (open1) return m.parts[0]?.inner[Number(hash.slice(1)) - 1] ?? null; const j = names.current.findIndex((x) => `#${x[0]}` === hash); return j < 0 ? m.tail.find((x) => x.el.dataset.at && `#${x.el.dataset.at}` === hash) ?? null : m.parts.find((x) => x.n === j + 1) ?? null; };
-    seek.current = (hash) => find(hash)?.el ?? null; const mark = (k: number) => ctl.current?.place(k); let pinned = false;
+    seek.current = (hash) => find(hash)?.el ?? null; const mark = (k: number) => ctl.current?.place(k);
     const line = new IntersectionObserver((es) => {
-      const e = es.filter((x) => x.isIntersecting).pop(); if (!e) { if (el.scrollTop < el.clientHeight * 0.5) { here = part = -1; mark(-1); setSkip(null); pinned = false; } return; }
-      here = kids.indexOf(e.target as HTMLElement); part = partOf(here); pinned = kids[here].matches(".mds-pin") || !!kids[here].querySelector(".mds-pin"); const tall = e.boundingClientRect.height > el.clientHeight * 3.4; setSkip(tall && pinned ? kids[here + 1] ?? null : null);
+      const e = es.filter((x) => x.isIntersecting).pop(); if (!e) { if (el.scrollTop < el.clientHeight * 0.5) { here = part = -1; mark(-1); } return; }
+      here = kids.indexOf(e.target as HTMLElement); part = partOf(here);
       const p = m.parts[part]; mark(open1 ? (p ? p.inner.filter((x) => room(x.el) <= here).length - 1 : -1) : part);
     }, { root: el, rootMargin: "-42% 0px -57.8% 0px" }); kids.forEach((k) => line.observe(k));
     /* строка страницы парит всегда, как у Apple. Адрес пишется, когда страница встала */
@@ -127,7 +133,6 @@ export function Course({ root, page, onBack, onLang, part: open1 = 0, parts: own
   return (
     <>
       <div ref={menu} />
-      <button type="button" className={"mds-skip" + (skip ? " on" : "")} tabIndex={skip ? 0 : -1} aria-hidden={!skip} aria-label={t("К следующей сцене")} onClick={() => { if (skip) fly(skip); }}><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" /></svg></button>
       <div ref={veil} className="mds-cut" aria-hidden />
     </>
   );
