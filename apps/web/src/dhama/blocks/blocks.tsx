@@ -53,7 +53,7 @@ function useViewer(images: string[], caps: (string | null)[]) {
 /** Слова на карточке: писание своим голосом, слово dāsa прямым. */
 function Words({ x, k, mine }: { x: Said; k: Kit; mine?: boolean }) {
   const text = typo(mine ? own(x.text) : x.text);
-  return <><blockquote className={mine ? "own" : text.length < 105 ? "short" : undefined} style={mine ? undefined : VERSE}>{mine ? mind(own(x.text)) : k.lit(text, hot(text, x.key))}</blockquote>{x.sign && (mine ? <div className="mds-by">{say(x.sign)}</div> : k.source(x.sign))}</>;
+  return <><blockquote className={mine ? "own" : text.length < 118 ? "short" : undefined} style={mine ? undefined : VERSE}>{mine ? mind(own(x.text)) : k.lit(text, hot(text, x.key))}</blockquote>{x.sign && (mine ? <div className="mds-by">{say(x.sign)}</div> : k.source(x.sign))}</>;
 }
 const hot = (text: string, key?: string) => (key ? typo(key) && text.includes(typo(key)) ? typo(key) : text.includes(key) ? key : undefined : undefined);
 
