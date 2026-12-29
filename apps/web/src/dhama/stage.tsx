@@ -118,6 +118,7 @@ function Glass({ shade, className, lead, onFlat }: { shade: Shade; className?: s
 /** Холсты сцен — общие, их два-три на всю страницу. Новый холст в полную плотность Мака — это новая память видеопроцессора: сцена вставала
  *  с заминкой в пятую долю секунды, какой бы ни была (замер на Маке владельца 28.12.2026). Теперь сцена берёт готовый холст, а уходя отдаёт следующей. */
 const spare: HTMLCanvasElement[] = [];
+if (/v5/.test(location.hash)) window.setTimeout(() => { const c = easel(), d = Math.min(3, window.devicePixelRatio || 1); c.width = Math.round(window.innerWidth * d); c.height = Math.round(window.innerHeight * d); c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;opacity:0.002;pointer-events:none;z-index:1"; const g = c.getContext("2d"); document.body.appendChild(c); let n = 0; const f = () => { if (g) { const m = g.createLinearGradient(0, 0, 0, 400); m.addColorStop(0, "rgba(0,0,0,0)"); m.addColorStop(1, "rgb(0,0,0)"); g.fillStyle = m; g.fillRect(0, 0, c.width, c.height); g.strokeStyle = "rgb(255,226,160)"; g.lineWidth = 3; g.beginPath(); g.moveTo(9, 9); g.quadraticCurveTo(90, 200, 300, 300); g.stroke(); g.globalCompositeOperation = "lighter"; g.drawImage(glow(), 0, 0, 40, 40); g.globalCompositeOperation = "source-over"; } if (++n < 12) requestAnimationFrame(f); else { c.remove(); spare.push(c); } }; f(); }, 600);
 const lend = () => { const c = spare.pop() ?? easel(); c.style.cssText = "position:absolute;inset:0;width:100%;height:100%"; return c; };
 const back = (c: HTMLCanvasElement) => { c.remove(); if (spare.length < 3) spare.push(c); else c.width = c.height = 1; };
 function Flat({ draw, className, lead }: { draw: Draw; className?: string; lead: number }) {
@@ -148,7 +149,7 @@ function Flat({ draw, className, lead }: { draw: Draw; className?: string; lead:
       if (still) { if (near && made < 0) { size(); paint(1, 0); } return; }
       seen = near; if (!near) { free(); return; }
       clearTimeout(leave); last = 0; if (made < 0) { size(); p = now0(); paint(p, performance.now() / 1000); } if (!raf) raf = requestAnimationFrame(tick);
-    }, { root: box.closest(".mds"), rootMargin: "40% 0px" });
+    }, { root: box.closest(".mds"), rootMargin: /v4/.test(location.hash) ? "300% 0px" : "40% 0px" });
     const eye = new IntersectionObserver((es) => { eyed = es[es.length - 1].isIntersecting; if (eyed && seen && !raf) { last = 0; raf = requestAnimationFrame(tick); } }, { root: box.closest(".mds"), rootMargin: "2% 0px" }); eye.observe(box);   // холст готов заранее, но рисует, только пока он на экране
     const ro = new ResizeObserver(() => { if (made < 0 || (box.clientWidth === w && box.clientHeight === h)) return; size(); paint(still ? 1 : Math.max(0, p), still ? 0 : performance.now() / 1000); });
     const grown = () => { if (still && made >= 0) paint(1, 0); }; window.addEventListener("mds-flora", grown);   // сцена в покое дорисует листву, когда файл пришёл
