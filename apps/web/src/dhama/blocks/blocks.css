@@ -67,6 +67,8 @@
 
 @media (max-width: 734px) { .mds.mds.mds .ab-quotes li, .mds.mds.mds .ab-quotes li:has(blockquote:not(.short)) { width: min(84vw, 340px); } .mds.mds.mds .ab-quotes .ab-card blockquote.big { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
 
+.mds.mds.mds .ab .ab-more-link { align-self: flex-start; margin-top: 12px; padding: 0; border: none; background: none; cursor: pointer; font-family: var(--font-text); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ab-blue); } .mds.mds.mds .ab .ab-more-link:hover { text-decoration: underline; }
+
 /* 5. крупная фраза посередине; 11. фраза, по которой проходит свет; 12. обращение */
 .mds.mds.mds .ab :is(.ab-in) > h2 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; }
 .mds.mds.mds .ab-statement, .mds.mds.mds .ab-call { text-align: center; } .mds.mds.mds .ab-statement h2 { max-width: 16em; margin: 0 auto; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); } @media (max-width: 734px) { .mds.mds.mds .ab-statement h2 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } } @media (min-width: 735px) and (max-width: 1068px) { .mds.mds.mds .ab-statement h2 { max-width: none; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } } @media (min-width: 735px) { .mds.mds.mds .ab-name { white-space: nowrap; } } .mds.mds.mds .ab-statement p { max-width: 30em; margin: 24px auto 0; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); font-weight: 600; color: var(--ink-2); text-wrap: balance; }

@@ -675,7 +675,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
 
   let afterChapter = false; let numsShown = sub || scenes.some((s) => s.t === "nums");
   const nums = (key: string, light = false) => <Numbers key={key} guests={visits} light={light} />;
-  const out: ReactNode[] = []; const home = page === "", kit = { source: (x: string) => <Sign text={x} />, lit: (x: string, key?: string) => <Lit text={x} hot={key} /> };
+  const out: ReactNode[] = []; const home = page === "", kit = { brief, source: (x: string) => <Sign text={x} />, lit: (x: string, key?: string) => <Lit text={x} hot={key} /> };
   let head: Head | null = null, tone = "";   // head — заголовок, который берёт следующий блок; tone — краска светлого раздела, на котором стоит вход в часть
   scenes.forEach((s, i) => {
     const was = tone; tone = "";

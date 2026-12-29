@@ -21,7 +21,7 @@ import "./blocks.css";
 
 /** Вид блока Apple, в котором стоит сцена на главной: записан рядом со сценой в original-extras.json (brief → as). */
 export type As = "tile" | "bento" | "trio" | "statement" | "head" | "shelf" | "highlights" | "split" | "intro" | "tiles" | "lineup" | "banner" | "wipe" | "call";
-export interface Kit { source: (x: string) => ReactNode; lit: (x: string, key?: string) => ReactNode }
+export interface Kit { brief: (text: string, hot?: string) => string; source: (x: string) => ReactNode; lit: (x: string, key?: string) => ReactNode }
 export interface Head { title: string; lead: string | null; ch?: string }
 interface Said { text: string; sign?: string; key?: string }
 
@@ -51,9 +51,10 @@ function useViewer(images: string[], caps: (string | null)[]) {
   return { open: setAt, name, view: at === null ? null : <FilmViewer frames={images.map((src, i): Frame => ({ kind: "image", src, title: caps[i] ? typo(caps[i] as string) : null }))} start={at} onClose={() => setAt(null)} /> };
 }
 /** Слова на карточке: писание своим голосом, слово dāsa прямым. */
-function Words({ x, k, mine }: { x: Said; k: Kit; mine?: boolean }) {
-  const text = typo(mine ? own(x.text) : x.text);
-  return <><blockquote className={mine ? "own" : text.length < 68 ? "short big" : text.length < 118 ? "short" : undefined} style={mine ? undefined : VERSE}>{mine ? mind(own(x.text)) : k.lit(text, hot(text, x.key))}</blockquote>{x.sign && (mine ? <div className="mds-by">{say(x.sign)}</div> : k.source(x.sign))}</>;
+function Words({ x, k, mine, fold }: { x: Said; k: Kit; mine?: boolean; fold?: boolean }) {
+  const small = useColumns() < 3, [open, setOpen] = useState(false), all = typo(mine ? own(x.text) : x.text), key = hot(all, x.key);
+  const text = fold && small && !open ? k.brief(all, key) : all, n = text.length;   // на iPhone длинная цитата стоит главными словами, целиком по нажатию: под соседними карточками нет пустоты
+  return <><blockquote className={mine ? "own" : n < 68 ? "short big" : n < 118 ? "short" : undefined} style={mine ? undefined : VERSE}>{mine ? mind(own(x.text)) : k.lit(text, key)}</blockquote>{text !== all && <button type="button" className="ab-more-link" onClick={() => setOpen(true)}>{t("Читать полностью")}</button>}{x.sign && (mine ? <div className="mds-by">{say(x.sign)}</div> : k.source(x.sign))}</>;
 }
 const hot = (text: string, key?: string) => (key ? typo(key) && text.includes(typo(key)) ? typo(key) : text.includes(key) ? key : undefined : undefined);
 
@@ -88,7 +89,7 @@ export function QuoteCards({ items, k }: { items: Said[]; k: Kit }) {
   const { row, end, go } = useRow<HTMLUListElement>();
   return (
     <section className="ab ab-grey ab-quotes" data-light="">
-      <ul className="ab-row" ref={row}>{items.map((x, i) => <li key={i}><figure className="ab-card"><Words x={x} k={k} /></figure></li>)}</ul>
+      <ul className="ab-row" ref={row}>{items.map((x, i) => <li key={i}><figure className="ab-card"><Words x={x} k={k} fold /></figure></li>)}</ul>
       <div className="ab-in"><Ways end={end} go={go} /></div>
     </section>
   );
