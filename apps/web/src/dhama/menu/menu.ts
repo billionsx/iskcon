@@ -21,9 +21,10 @@ const LABELS: readonly Pair[] = [["What it is", "Что это"], ["Why now", "�
 export const PAGES: Record<string, { slug: string; label: Pair; spa?: boolean }> = {
   movement: { slug: "movement", label: ["Śrīla Prabhupāda and ISKCON", "Шрила Прабхупада и ИСККОН"], spa: true },
   praudha: { slug: "praudha-maya", label: ["Prauḍhā Māyā Devī and Vṛddha Śiva", "Праудха Майя Деви и Вриддха Шива"] },
+  book: { slug: "gauranga-book", label: ["GAURANGA! The book", "Книга GAURANGA!"] },
 };
 /** Какие ещё страницы стоят рядом с каждой частью. */
-const NEAR: readonly (readonly string[])[] = [["movement"], ["praudha"], ["movement"], ["praudha", "movement"], ["praudha"], [], ["movement"]];
+const NEAR: readonly (readonly string[])[] = [["book", "movement"], ["praudha"], ["movement"], ["praudha", "movement"], ["praudha"], ["book"], ["movement"]];
 
 /**
  * Главы семи частей: имя и блок, у которого глава начинается (t — вид блока, fx — его сцена, has — слово внутри). Порядок тот же, что на странице:
