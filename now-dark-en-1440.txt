@@ -1,0 +1,20 @@
+высота 22950
+hero 44 856
+bench 900 1710
+twelve 2610 1336
+before 3946 1729
+letter 5675 689
+seven 6364 2173
+lands 8537 4714
+books 13251 1807
+name 15058 1214
+last 16272 1223
+never 17495 693
+next 18188 1245
+life 19433 1326
+короткий хвост | before | Abhay Charan De was born to Gour Mohan and Rajani. An astrologer foretold: / at seventy he will cross the ocean, become a great preacher and open / 108 temples.
+предлог в конце строки | seven | To systematically propagate spiritual knowledge / to society at large and to educate all peoples in the / techniques of spiritual life in order to check the / imbalance of values in life and to achieve real unity / and peace in the world.
+дыра в строке | never | A reporter / “What will happen to the movement / in the United States when you die?”
+ведёт прокрутка: true
+шрифты: Georgia, "Gentium Book Plus", "Times New Roman", serif · "SF Pro Display", -apple-system, BlinkMacSystemFont, system-
+шире экрана после: 0
