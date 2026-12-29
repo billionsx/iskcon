@@ -71,6 +71,7 @@ function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js
   const share = `${ORIGIN}${mediaBase(h)}/share-${lang}.jpg`, home = lang === "en" ? ROUTES.home() : ROUTES.homeRu(), hero = p.media[p.story[0].media!], img = widthsOf(hero).map((x) => `${c.base}/${p.story[0].media}-${x}.webp ${x}w`).join(", ");
   const t = (k: string) => set(u(k), lang), line = (v: Words) => set(v[lang].replace(/\n/g, " · "), lang);
   const extra = (s: Scene) => (s.water ? ` data-water="${esc(JSON.stringify(Object.fromEntries(["wide", "tall"].map((k) => { const m = p.media[`${s.water}-${k}`]; return [k, { ...m.cam, map: `${c.base}/${s.water}-${k}.webp` }]; }))))}"` : "");
+  const links = chapters.map((s) => `<a href="#${s.id}">${line(s.chapter!)}</a>`).join("");
   return `<!doctype html>
 <html lang="${LANGS[lang].tag}">
 <head>
@@ -83,19 +84,21 @@ function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js
 <link rel="preload" as="image" imagesrcset="${img}" imagesizes="(max-width: 734px) 100vw, 62vw" fetchpriority="high"><link rel="stylesheet" href="${css}">
 </head>
 <body class="dhs" data-persona="${h.id}" data-sound="${esc(u("sound"))}" data-mute="${esc(u("mute"))}">
-<header class="site"><a href="${home}"><img src="/iskcon.svg" alt="" width="30" height="19">${t("home")}</a>${other.map((l) => `<a class="lang" href="${pathOf(h, l)}" hreflang="${LANGS[l].tag}" lang="${LANGS[l].tag}" aria-label="${esc(ui.other[lang === "en" ? "en" : "ru"])}">${l.toUpperCase()}</a>`).join("")}</header>
-<nav class="local" aria-label="${esc(u("menu"))}"><div class="local-in"><a class="local-name" href="#top">${line(h.short)}</a><ol>${chapters.map((s) => `<li><a href="#${s.id}">${line(s.chapter!)}</a></li>`).join("")}</ol><button type="button" class="more" aria-label="${esc(u("menu"))}" aria-expanded="false"><svg viewBox="0 0 15 9" aria-hidden="true"><path d="M1.5 1.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></nav>
+<header class="nav"><div class="nav-bar"><a class="nav-name" href="${home}" aria-label="ISKCON ${t("home")}"><i class="lotus" aria-hidden="true"></i><span>${t("home")}</span></a><button type="button" class="nav-now" aria-expanded="false"><span data-name="${line(h.short)}">${line(h.short)}</span><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><nav class="parts" aria-label="${esc(u("menu"))}">${links}</nav>${other.map((l) => `<a class="lang" href="${pathOf(h, l)}" hreflang="${LANGS[l].tag}" lang="${LANGS[l].tag}" aria-label="${esc(ui.other[lang === "en" ? "en" : "ru"])}">${l.toUpperCase()}</a>`).join("")}<button type="button" class="burger" aria-label="${esc(u("menu"))}" aria-expanded="false"><i></i><i></i></button></div><nav class="menu" aria-label="${esc(u("menu"))}"><ol>${chapters.map((s) => `<li><a href="#${s.id}">${line(s.chapter!)}</a></li>`).join("")}</ol></nav></header>
 <main id="top">
 ${p.story.map((s) => `<section id="${s.id}" class="b-${s.block}"${extra(s)}>${BLOCKS[s.block](c, s)}</section>`).join("\n")}
 </main>
 <footer class="end"><div class="end-go"><a class="pill" href="${home}">${t("toHome")}</a><button type="button" class="pill quiet share" data-done="${esc(u("copied"))}">${t("share")}</button></div>
-<details><summary>${t("sources")}</summary><ul>${cites.map((k) => `<li>${line(p.sources[k].ref)}</li>`).join("")}</ul>${books.map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.notes).map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.media).some((m) => m.drawn) ? `<p>${t("drawn")}</p>` : ""}</details></footer>
+<details><summary>${t("sources")}${CHEVRON}</summary><ul>${cites.map((k) => `<li>${line(p.sources[k].ref)}</li>`).join("")}</ul>${books.map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.notes).map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.media).some((m) => m.drawn) ? `<p>${t("drawn")}</p>` : ""}</details></footer>
 <dialog><video controls playsinline></video><button type="button" aria-label="${esc(u("close"))}"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></dialog>
 <script src="${js}" defer></script>
 </body>
 </html>
 `;
 }
+
+/** Стрелка раскрытия, как в подвале apple.com. */
+const CHEVRON = `<svg viewBox="0 0 15 9" aria-hidden="true"><path d="M1.5 1.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 export function build(root: string, out: string | null, repo?: string): string[] {
   const ps = load(root), ui = read<Record<string, Words>>(join(root, "ui.json")), bad = check(ps, repo);
