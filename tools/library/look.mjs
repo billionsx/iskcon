@@ -57,7 +57,7 @@ try {
     }
     if (LIVE && l === "ru") for (const slug of ["nectar-of-instruction", "nectar-of-devotion", "sri-isopanisad"]) {
       const g = await page(); await g.addInitScript(() => { const A = window.Audio; window.__a = []; window.Audio = function (...x) { const a = new A(...x); window.__a.push(a); return a; }; });
-      await go(g, `${R}/${slug}/1`); await g.locator('[aria-label="Слушать"]').first().click({ timeout: 5000 }).catch(() => ok(false, `${slug}: нет кнопки «Слушать»`)); await wait(g, 12000);
+      await go(g, `${R}/${slug}/1`); await g.locator('.rd-page [aria-label="Слушать"]').last().click({ timeout: 5000 }).catch(() => ok(false, `${slug}: нет кнопки «Слушать»`)); await wait(g, 12000);
       const t = await g.evaluate(() => Math.max(0, ...window.__a.map((a) => a.currentTime))); ok(t > 1, `ru запись «${slug}» звучит: ${t.toFixed(1)} с`); await shot(g, `ru-play-${slug}`); await g.context().close();
     }
     /* файл кода не пришёл (src/ui/guard.js): одна перезагрузка, потом экран с кнопкой, без круга */
