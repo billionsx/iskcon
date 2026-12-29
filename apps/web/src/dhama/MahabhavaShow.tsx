@@ -743,7 +743,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
               {extras.visitors.groups.map((g, k) => (
                 <div key={k} className="mds-reveal">
                   <h3 className="mds-eyebrow">{typo(g.title)}</h3>
-                  <ul>{g.names.map((n, q) => <li key={q}>{typo(n)}</li>)}</ul>
+                  <ul className={g.names.length > 12 ? "many" : undefined}>{g.names.map((n, q) => <li key={q}>{typo(n)}</li>)}</ul>
                 </div>
               ))}
             </div>
