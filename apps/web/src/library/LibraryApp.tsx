@@ -27,7 +27,7 @@ import LibPrint from "./LibPrint";
 import LibSearch from "./LibSearch";
 import LibShelf from "./LibShelf";
 import LibSide from "./LibSide";
-import { SiteBar, SiteFoot } from "./SiteBar";
+import { SiteBar, SiteFoot, placeOf } from "./SiteBar";
 import { facts, twin } from "./shell";
 
 const TABS = [
@@ -124,20 +124,20 @@ function Library() {
     if (id === "report") setReport(title);
   };
 
-  const slug = view.book ? facts(view.book)?.slug ?? null : null, other = twin(path, slug);
+  const slug = view.book ? facts(view.book)?.slug ?? null : null, place = placeOf(view.tab, twin(path, slug), view.book ? bookFullTitle(BOOKS[view.book]) : undefined);
   const about = view.book && (LANG === "en" || !["bg", "sb", "cc", "brs"].includes(view.book) && !BOOK_ABOUT[view.book]) ? <About work={view.book} /> : undefined;
   const screen: ReactNode = view.book
-    ? <BookDetailPage key={view.book} book={BOOKS[view.book]} onBack={() => go(BASE)} onDonate={() => {}} onOpenCart={() => {}} initialTarget={view.target} about={about} author={<Author />} />
+    ? <><BookDetailPage key={view.book} book={BOOKS[view.book]} onBack={() => go(BASE)} onDonate={() => {}} onOpenCart={() => {}} initialTarget={view.target} about={about} author={<Author />} /><SiteFoot place={place} next /></>
     : view.note ? <NoteDetail key={view.note} id={view.note} onBack={back} onNavigate={go} />
     : view.tab === "favorites" ? <FavoritesScreen onBack={() => go(BASE)} onNavigate={go} />
     : view.tab === "notes" ? <NotesScreen onBack={() => go(BASE)} onNavigate={go} />
-    : view.tab === "search" ? <LibSearch onOpen={openHit} />
-    : <LibShelf group={group} onGroup={setGroup} onNavigate={go} onBookMenu={menu} flash={flash} tools={wide ? null : <Theme />} foot={<SiteFoot other={other} />} />;
+    : view.tab === "search" ? <><LibSearch onOpen={openHit} /><SiteFoot place={place} /></>
+    : <LibShelf group={group} onGroup={setGroup} onNavigate={go} onBookMenu={menu} flash={flash} tools={wide ? null : <Theme />} foot={<SiteFoot place={place} next />} />;
   const bar = !wide && !view.note;
 
   return (
     <PlayerProvider>
-      <SiteBar other={other} />
+      <SiteBar place={place} />
       <div className="app-viewport lib" data-wide={wide || undefined}>
         {wide && <LibSide tabs={TABS} tab={view.tab} work={view.book ?? null} path={path} go={go} foot={<Theme />} />}
         <div className={"app-shell lib-pane" + (bar ? " has-overlay-tabbar" : "")}>
