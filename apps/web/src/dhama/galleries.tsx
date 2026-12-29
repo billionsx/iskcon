@@ -13,19 +13,19 @@ import { FilmViewer, type Frame } from "./FilmViewer";
 import { AudioShowcaseCard } from "../AudioShowcaseCard";
 import type { Guest, GuestItem } from "./DhamaGuests";
 import { PlayGlyph } from "./DhamaGuests";
-import { clock, fast, lite, liteFallback, ratioOf, sharp, sizeOf } from "./lite";
+import { clock, fast, huge, lite, liteFallback, ratioOf, sharp, sizeOf } from "./lite";
 import { own, typo } from "./canon";
 
 const vars = (o: Record<string, string | number>) => o as unknown as CSSProperties;
 
-/** Снимок: телефон сам берёт копию под свою плотность экрана. */
-export function Pic({ src, alt = "", sizes = "100vw", eager }: { src: string; alt?: string; sizes?: string; eager?: boolean }) {
+/** Снимок: телефон сам берёт копию под свою плотность экрана. whole — снимок стоит во всю колонку: Маку предложена и копия до 2560 точек, если исходник её даёт. */
+export function Pic({ src, alt = "", sizes = "100vw", eager, whole }: { src: string; alt?: string; sizes?: string; eager?: boolean; whole?: boolean }) {
   const d = sizeOf(src); const a = lite(src), b = sharp(src); const w = d ? Math.min(d[0], d[1] >= d[0] ? 1280 : 1920) : 1280;
-  return <img src={b} srcSet={a !== b && w > 640 ? `${a} 640w, ${b} ${w}w` : undefined} sizes={sizes} width={d?.[0]} height={d?.[1]} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" onError={liteFallback(src)} style={d ? { aspectRatio: `${d[0]} / ${d[1]}` } : undefined} />;
+  return <img src={b} srcSet={a !== b && w > 640 ? `${a} 640w, ${b} ${w}w${whole && d && !d[2] && d[0] > w * 1.2 && huge(src) ? `, ${huge(src)} ${Math.min(2560, d[0])}w` : ""}` : undefined} sizes={sizes} width={d?.[0]} height={d?.[1]} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" onError={liteFallback(src)} style={d ? { aspectRatio: `${d[0]} / ${d[1]}` } : undefined} />;
 }
 
 export interface Shots { images: string[]; caps: (string | null)[]; eyebrow?: string | null }
-type Tap = (i: number, cls?: string, style?: CSSProperties, sizes?: string) => ReactNode;
+type Tap = (i: number, cls?: string, style?: CSSProperties, sizes?: string, whole?: boolean) => ReactNode;
 interface Look { s: Shots; tap: Tap; n: number }
 
 /** Лента, которую листают вбок: точки показывают место, на компьютере есть стрелки. Кадр знает, как далеко он от середины. */
@@ -168,7 +168,7 @@ const Deities = ({ s, tap }: Look) => <div className="mds-deities">{s.images.map
 /** Ритм по шесть снимков: крупный и два малых. Остаток на iPad и Маке встаёт ровным рядом: одна высота, ширина по самому снимку, поэтому ни чёрных дыр, ни срезанных краёв. */
 const Rhythm = ({ s, tap }: Look) => {
   const n = s.images.length, left = n % 6, tail = left && left < 3 && n > 6 ? left + 6 : left, head = n - tail, rows: number[][] = []; const cut = tail > 4 ? Math.ceil(tail / 2) : tail; for (let k = head; k < n; k += cut) rows.push(Array.from({ length: Math.min(cut, n - k) }, (_, j) => k + j));
-  const one = (k: number) => tap(k, "mds-reveal" + (k % 3 === 0 ? " big" : k % 3 === 1 && k === n - 1 ? " last" : ""), vars({ "--d": `${(k % 3) * 80}ms`, "--ar": ratioOf(s.images[k]) }), k % 3 === 0 || (k % 3 === 1 && k === n - 1) ? "(min-width: 735px) 34vw, 100vw" : "(min-width: 735px) 30vw, 50vw");
+  const one = (k: number) => tap(k, "mds-reveal" + (k % 3 === 0 ? " big" : k % 3 === 1 && k === n - 1 ? " last" : ""), vars({ "--d": `${(k % 3) * 80}ms`, "--ar": ratioOf(s.images[k]) }), k % 3 === 0 || (k % 3 === 1 && k === n - 1) ? "(min-width: 735px) 50vw, 100vw" : "(min-width: 735px) 30vw, 50vw", k >= n - 2);
   return <div className="mds-rhythm" data-free>{s.images.slice(0, head).map((_, k) => one(k))}{rows.map((r) => <div key={r[0]} className="row">{r.map(one)}</div>)}</div>;
 };
 
@@ -228,9 +228,9 @@ export const LOOK_ORDER: LookName[] = ["cinema", "wall", "ribbon", "stack", "dri
 export function Gallery({ look, ...s }: Shots & { look: LookName }) {
   const [open, setOpen] = useState<number | null>(null);
   const n = s.images.length; const V = LOOKS[look] ?? Ribbon;
-  const tap: Tap = (i, cls, style, sizes) => (
+  const tap: Tap = (i, cls, style, sizes, whole) => (
     <button key={i} type="button" className={"mds-pic" + (cls ? ` ${cls}` : "")} style={style} aria-label={english() ? (s.caps[i] ? `Open photo: ${s.caps[i]}` : `Open photo ${i + 1} of ${n}`) : s.caps[i] ? `Открыть фото: ${s.caps[i]}` : `Открыть фото ${i + 1} из ${n}`} onClick={() => setOpen(i)}>
-      <Pic src={s.images[i]} sizes={sizes} alt={s.caps[i] ?? ""} />
+      <Pic src={s.images[i]} sizes={sizes} alt={s.caps[i] ?? ""} whole={whole} />
     </button>
   );
   return (
@@ -287,7 +287,7 @@ export function GuestCards({ guests }: { guests: Guest[] }) {
         return (
           <li key={k} className={BARE.test(pic ?? "") ? "mds-reveal low" : "mds-reveal"} style={vars({ "--ar": ar[k] })}>
             <button type="button" aria-label={`${english() ? "Open" : "Открыть"}: ${own(g.who)}, ${g.when}`} onClick={() => setOpen(k)}>
-              {pic && <Pic src={pic} sizes="(min-width: 735px) 32vw, 48vw" />}
+              {pic && <Pic src={pic} sizes={ar[k] > 0.8 ? "(min-width: 735px) 48vw, 88vw" : "(min-width: 735px) 32vw, 48vw"} />}
               <span className="mds-tile-time"><PlayGlyph />{it.length === 1 ? clock(first.dur) ?? t("Видео") : english() ? `${v} video${v === 1 ? "" : "s"}${f ? `, ${f} photo${f === 1 ? "" : "s"}` : ""}` : many(v, "видео", "видео", "видео") + (f ? `, ${f} фото` : "")}</span>
             </button>
             <h3>{loose(typo(own(g.who)))}</h3>

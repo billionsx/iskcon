@@ -22,6 +22,8 @@ export function sharp(src: string | null | undefined): string {
   const m = OWN.exec(src);
   return m && !m[1].startsWith("site/acharya/") ? `/media/t1280/${clean(m[1], m[2])}${m[1]}.webp` : src;
 }
+/** Почти исходник, до 2560 точек: только для снимка во всю колонку на Маке. */
+export const huge = (src: string): string | null => { const m = /^\/media\/((?:site|chronicle)\/.+)\.(jpe?g|png|webp)$/i.exec(src); return m && !m[1].startsWith("site/acharya/") && !m[1].endsWith("-poster") ? `/media/t2560/${m[1]}.webp` : null; };
 /** Быстрая копия ролика или записи: указатель в начале файла, поток под мобильную сеть. */
 export const fast = (src: string): string => src.replace(/^\/media\/((?:guests|chronicle)\/.+\.mp4)$/, "/media/v720/$1").replace(/^\/media\/((?:guests|chronicle)\/.+\.mp3)$/, "/media/a96/$1");
 

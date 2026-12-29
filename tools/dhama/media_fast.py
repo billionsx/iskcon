@@ -27,14 +27,31 @@ def keys(prefix):
     return out
 
 
-def webp(im, key, q=84):
-    side = 1280 if im.height >= im.width else 1920
+def webp(im, key, q=84, side=0):
+    side = side or (1280 if im.height >= im.width else 1920)
     if im.width > side: im = im.resize((side, round(im.height * side / im.width)), Image.LANCZOS)
     buf = io.BytesIO(); im.convert("RGB").save(buf, "WEBP", quality=q, method=5)
     s3.put_object(Bucket=vm.BUCKET, Key=key, Body=buf.getvalue(), ContentType="image/webp", CacheControl=CACHE)
 
 
 def big(k): return "t1280/" + re.sub(r"\.[A-Za-z0-9]+$", "", k) + ".webp"
+
+
+def full():
+    """t2560/ — почти исходник для Мака с Retina: снимок стоит во всю колонку, а исходник заметно крупнее t1280. PNG на 5–7 МБ туда не ставим."""
+    have = keys("t2560/"); src = {}
+    for p in ("site/", "chronicle/"): src.update(keys(p))
+    todo = [k for k in src if re.search(r"\.(jpe?g|png|webp)$", k, re.I) and "site/acharya/" not in k and "-poster." not in k and (FORCE or big(k).replace("t1280/", "t2560/") not in have)]
+
+    def one(k):
+        try:
+            im = ImageOps.exif_transpose(Image.open(io.BytesIO(s3.get_object(Bucket=vm.BUCKET, Key=k)["Body"].read())))
+            if im.width <= (1280 if im.height >= im.width else 1920) * 1.2: return None
+            webp(im, big(k).replace("t1280/", "t2560/"), 82, 2560); return True
+        except Exception as e:
+            print(f"::warning::{k}: {type(e).__name__} {e}", flush=True); return False
+    with ThreadPoolExecutor(6) as ex: r = list(ex.map(one, todo))
+    print(f"::notice::снимков в t2560: сделано {r.count(True)}, не крупнее t1280 {r.count(None)}, не вышло {r.count(False)}")
 
 
 def photos():
@@ -116,4 +133,4 @@ def videos():
     print(f"::notice::{i + 1}/{n}: копий {done} из {len(mine)}, {was / 1e9:.2f} ГБ → {now / 1e9:.2f} ГБ", flush=True)
 
 
-photos() if os.environ.get("MODE") == "photo" else videos()
+(photos(), full()) if os.environ.get("MODE") == "photo" else videos()
