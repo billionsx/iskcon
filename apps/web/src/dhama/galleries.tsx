@@ -32,9 +32,9 @@ interface Look { s: Shots; tap: Tap; n: number }
 function Swipe({ kind, n, children }: { kind: string; n: number; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null); const [at, setAt] = useState(0);
   const paint = () => {
-    const el = ref.current; if (!el) return; const mid = el.getBoundingClientRect().left + el.clientWidth / 2; let best = 0, near = Infinity;
-    const boxes = [...el.children].map((c) => { const r = c.getBoundingClientRect(); return [c as HTMLElement, (r.left + r.width / 2 - mid) / Math.max(1, r.width)] as const; });
-    boxes.forEach(([c, d], k) => { if (Math.abs(d) < near) { near = Math.abs(d); best = k; } if (kind === "deck") { const t = Math.max(-1, Math.min(1, d)); c.style.setProperty("--t", t.toFixed(3)); c.style.zIndex = String(20 - Math.round(Math.abs(d) * 4)); } });
+    const el = ref.current; if (!el) return; const box = el.getBoundingClientRect(), mid = box.left + el.clientWidth / 2; let best = 0, near = Infinity;
+    const boxes = [...el.children].map((c) => { const r = c.getBoundingClientRect(); return [c as HTMLElement, (r.left + r.width / 2 - mid) / Math.max(1, r.width), r.right < box.left - box.width * 0.5 || r.left > box.right + box.width * 0.5] as const; });
+    boxes.forEach(([c, d, far], k) => { if (Math.abs(d) < near) { near = Math.abs(d); best = k; } if (kind === "deck") { if (c.classList.contains("far") !== far) c.classList.toggle("far", far);   /* каждая карта колоды — свой слой: дальние за краем экрана не рисуются, иначе все двенадцать ложатся в видеопамять одним кадром */ const t = Math.max(-1, Math.min(1, d)); c.style.setProperty("--t", t.toFixed(3)); c.style.zIndex = String(20 - Math.round(Math.abs(d) * 4)); } });
     setAt(best);
   };
   useEffect(() => { paint(); window.addEventListener("resize", paint); return () => window.removeEventListener("resize", paint); }, []);

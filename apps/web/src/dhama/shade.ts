@@ -140,20 +140,25 @@ function cities() {
  *  каждая сцена у экрана заводила свой холст и собирала шейдер посреди листания, и страница ждала до полусекунды. Теперь шейдеры
  *  собираются один раз, пока открыт первый экран, снимки Земли ложатся в видеопамять по одному, а сцены передают холст друг другу. */
 /** area — часть холста (снизу слева), на которой стоит сцена; fix — холст в размер экрана, один на все сцены широкого экрана. */
-export interface Studio { canvas: HTMLCanvasElement; prime: () => void; fix: () => boolean; area: (w: number, h: number) => void; want: (s: Shade) => void; ready: (s: Shade) => boolean; dead: (s?: Shade) => boolean; on: (f: () => void) => () => void; paint: (s: Shade, w: number, h: number, p: number, t: number, y?: number, room?: number, grow?: number) => void; free: () => void; count: () => Record<string, unknown> }
+export interface Studio { canvas: HTMLCanvasElement; prime: () => void; fix: () => boolean; area: (w: number, h: number) => void; want: (s: Shade, early?: boolean) => void; ready: (s: Shade) => boolean; dead: (s?: Shade) => boolean; on: (f: () => void) => () => void; paint: (s: Shade, w: number, h: number, p: number, t: number, y?: number, room?: number, grow?: number) => void; free: () => void; count: () => Record<string, unknown> }
 /** Одна лента в видеопамяти: два соседних кадра и какие они; seen — как давно она показана. */
 interface Spool { tape: Tape; tex: WebGLTexture[]; idx: [number, number]; mix: number; seen: number; last: number }
-interface Kit { spools?: Spool[]; F?: WebGLUniformLocation | null; pr: WebGLProgram; f: WebGLShader; built: boolean; tex: boolean; own?: WebGLTexture[]; wait: number; at?: number; cold?: boolean; D?: WebGLUniformLocation | null; S?: WebGLUniformLocation | null; K?: WebGLUniformLocation | null; P?: WebGLUniformLocation | null; T?: WebGLUniformLocation | null; A?: WebGLUniformLocation | null; B?: WebGLUniformLocation | null }
+interface Kit { spools?: Spool[]; F?: WebGLUniformLocation | null; pr: WebGLProgram; f: WebGLShader; built: boolean; tex: boolean; own?: WebGLTexture[]; wait: number; at?: number; cold?: boolean; early?: boolean; D?: WebGLUniformLocation | null; S?: WebGLUniformLocation | null; K?: WebGLUniformLocation | null; P?: WebGLUniformLocation | null; T?: WebGLUniformLocation | null; A?: WebGLUniformLocation | null; B?: WebGLUniformLocation | null }
 let shop: Studio | null | undefined;
 export function studio(): Studio | null {
   if (shop !== undefined) return shop; const canvas = easel(); canvas.width = canvas.height = 1; canvas.setAttribute("aria-hidden", "true");
   const g = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "high-performance" }); if (!g) return (shop = null);
   const kits = new Map<string, Kit>(), lost = new Set<string>(), ears = new Set<() => void>(); let gone = false, maps = 0, asked = false, pics: Promise<TexImageSource>[] | null = null, using: Kit | null = null; const side = g.getExtension("KHR_parallel_shader_compile") as { COMPLETION_STATUS_KHR: number } | null;
   let aw = 1, ah = 1, fixed = "";
+  /** Кадр в точку, в стороне от холста: видеопроцессор берёт картинки в работу сейчас, пока сцена далеко, а не в первый её кадр посреди листания. */
+  let dot: WebGLFramebuffer | null = null; const touch = (pr: WebGLProgram) => {
+    if (!dot) { dot = g.createFramebuffer(); const t = g.createTexture(); g.activeTexture(g.TEXTURE10); g.bindTexture(g.TEXTURE_2D, t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, null); g.bindFramebuffer(g.FRAMEBUFFER, dot); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, t, 0); }
+    g.bindFramebuffer(g.FRAMEBUFFER, dot); g.useProgram(pr); using = null; g.viewport(0, 0, 1, 1); g.drawArrays(g.TRIANGLES, 0, 3); g.bindFramebuffer(g.FRAMEBUFFER, null); g.flush();
+  };
   const tell = () => ears.forEach((f) => f()), fail = () => { if (gone) return; gone = true; tell(); };
   canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); fail(); });
   const make = (type: number, src: string) => { const x = g.createShader(type)!; g.shaderSource(x, src); g.compileShader(x); return x; };
-  const lay = (im: TexImageSource, i: number) => { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, g.createTexture()); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im); g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.REPEAT); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); if (typeof ImageBitmap !== "undefined" && im instanceof ImageBitmap) im.close(); maps++; if (maps === 3) tell(); };
+  const lay = (im: TexImageSource, i: number) => { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, g.createTexture()); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im); g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.REPEAT); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); if (typeof ImageBitmap !== "undefined" && im instanceof ImageBitmap) im.close(); maps++; if (maps === 3) { for (const k of kits.values()) if (k.tex && k.built) touch(k.pr); tell(); } };
   const load = () => { if (!pics) { pics = LANDS.map(plain); pics.forEach((x) => { x.catch(() => { /* ответ ждёт earth */ }); }); } return pics; };
   const earth = async () => {   // только когда шейдер уже собран: иначе загрузка снимка стоит в очереди за ним, а вместе с ней и страница
     if (asked) return; asked = true; const rest = () => new Promise((ok) => { setTimeout(ok, 90); }); try { for (const [i, x] of load().entries()) { const im = await x; await rest(); if (gone) return; lay(im, i); } await rest(); const c = cities(); await rest(); if (!gone) lay(c, 2); } catch { fail(); }
@@ -166,7 +171,7 @@ export function studio(): Studio | null {
         for (const [k, v] of [[g.TEXTURE_WRAP_S, i === 2 ? g.REPEAT : g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, i === 2 ? g.LINEAR : g.LINEAR_MIPMAP_LINEAR]]) g.texParameteri(g.TEXTURE_2D, k, v);
         if (typeof ImageBitmap !== "undefined" && im instanceof ImageBitmap) im.close(); kit.own.push(t);
       }
-      g.useProgram(kit.pr); using = null; ["tX", "tY", "tZ"].forEach((n, i) => g.uniform1i(U(n), 3 + i)); ["tP", "tQ", "tU", "tV"].forEach((n, i) => g.uniform1i(U(n), 6 + i)); kit.wait = 0; kit.at = performance.now(); spareRoom(kit); tell(); void wind(s, kit);
+      g.useProgram(kit.pr); using = null; ["tX", "tY", "tZ"].forEach((n, i) => g.uniform1i(U(n), 3 + i)); ["tP", "tQ", "tU", "tV"].forEach((n, i) => g.uniform1i(U(n), 6 + i)); kit.wait = 0; touch(kit.pr); kit.at = performance.now(); spareRoom(kit); tell(); void wind(s, kit);
     } catch { kit.wait = 2; lost.add(s.key); tell(); }
   };
   /** Ленты сцены: файлы приходят один за другим, пока сцена ещё далеко. Каждая держит в видеопамяти два соседних кадра. */
@@ -188,13 +193,14 @@ export function studio(): Studio | null {
   };
   /** Картины далёких сцен уходят из видеопамяти: на телефоне держатся две последние, на Маке четыре. Вернулся читатель — они лягут снова, за четыре экрана до сцены. */
   const spareRoom = (mine: Kit) => { const held = [...kits.values()].filter((k) => k !== mine && k !== using && k.own?.length && !k.wait).sort((x, y) => (x.at ?? 0) - (y.at ?? 0)); while (held.length > (window.innerWidth < 735 ? 1 : 3)) { const k = held.shift()!; k.own!.forEach((x) => g.deleteTexture(x)); unwind(k); k.own = []; k.wait = 1; k.cold = true; } };
-  const want = (s: Shade) => {
-    if (gone) return; if (s.tex) load(); const had = kits.get(s.key); if (had) { if (had.cold && s.pics) { had.cold = false; const pr = had.pr; void dress(s, had, (n) => g.getUniformLocation(pr, n)); } return; }
-    const pr = g.createProgram(), v = make(g.VERTEX_SHADER, "#version 300 es\nvoid main() { vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2. - 1., 0., 1.); }"), f = make(g.FRAGMENT_SHADER, HEAD + s.frag); if (!pr) { fail(); return; } g.attachShader(pr, v); g.attachShader(pr, f); g.linkProgram(pr); g.flush(); const kit: Kit = { pr, f, built: false, tex: !!s.tex, wait: s.pics ? 1 : 0 }; kits.set(s.key, kit);
+  /** early — только собрать шейдер, пока открыт первый экран; картинки сцены придут, когда она будет близко. Сборка посреди листания держала страницу на Маке до 0,1 с. */
+  const want = (s: Shade, early = false) => {
+    if (gone) return; if (s.tex) load(); const had = kits.get(s.key); if (had) { if (early) return; had.early = false; if (had.cold && s.pics) { had.cold = false; const pr = had.pr; void dress(s, had, (n) => g.getUniformLocation(pr, n)); } return; }
+    const pr = g.createProgram(), v = make(g.VERTEX_SHADER, "#version 300 es\nvoid main() { vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2. - 1., 0., 1.); }"), f = make(g.FRAGMENT_SHADER, HEAD + s.frag); if (!pr) { fail(); return; } g.attachShader(pr, v); g.attachShader(pr, f); g.linkProgram(pr); g.flush(); const kit: Kit = { pr, f, built: false, tex: !!s.tex, wait: s.pics ? 1 : 0, early }; kits.set(s.key, kit);
     const wait = () => {   // первый вопрос видеопроцессору — не сразу: любой ответ страница ждёт стоя
       if (gone) return; if (side && !g.getProgramParameter(pr, side.COMPLETION_STATUS_KHR)) { setTimeout(wait, 120); return; }
       if (!g.getProgramParameter(pr, g.LINK_STATUS)) { if (!g.isContextLost()) console.warn("shade", s.key, g.getShaderInfoLog(f)); fail(); return; }
-      const U = (n: string) => g.getUniformLocation(pr, n); Object.assign(kit, { S: U("S"), K: U("K"), P: U("P"), T: U("T"), A: U("A"), B: U("B"), D: U("D"), F: U("F") }); if (s.pics) void dress(s, kit, U); g.useProgram(pr); using = kit; if (s.tex) ["tL", "tF", "tC"].forEach((n, i) => g.uniform1i(U(n), i)); g.viewport(0, 0, 1, 1); g.drawArrays(g.TRIANGLES, 0, 3); kit.built = true; if (s.tex) void earth(); tell();   // один кадр в точку: первый настоящий уже ничего не собирает
+      const U = (n: string) => g.getUniformLocation(pr, n); Object.assign(kit, { S: U("S"), K: U("K"), P: U("P"), T: U("T"), A: U("A"), B: U("B"), D: U("D"), F: U("F") }); if (s.pics) { if (kit.early) kit.cold = true; else void dress(s, kit, U); } g.useProgram(pr); using = kit; if (s.tex) ["tL", "tF", "tC"].forEach((n, i) => g.uniform1i(U(n), i)); g.viewport(0, 0, 1, 1); g.drawArrays(g.TRIANGLES, 0, 3); kit.built = true; if (s.tex) void earth(); tell();   // один кадр в точку: первый настоящий уже ничего не собирает
     };
     setTimeout(wait, 900);
   };

@@ -222,7 +222,7 @@ const drawName: Draw = (g, w, h, p, t) => {
 };
 
 /* ── Говардхан: холм из огней, над которым всходит свет ── */
-let hill: Float32Array | null = null;
+let hill: Float32Array | null = null; const dots: number[][] = [], tints: string[] = [], used: number[] = [];
 function slope() {
   if (hill) return hill;
   const rnd = seeded(7); const out: number[] = [];
@@ -245,8 +245,12 @@ const drawHill: Draw = (g, w, h, p, t) => {
     const X = mid + x * u * f, Y = cy + (0.2 * f + z * 0.1 - y * f * 0.94) * u; if (X < 0 || X > w) continue;
     const hgt = clamp(H[i + 1] / 0.6); const tw = 0.7 + 0.3 * Math.sin(t * 1.4 + H[i + 3] * 40); const warm = clamp(hgt * 0.75 + dawn * 0.5 - 0.15);
     const k = clamp((0.66 + 0.5 * hgt * (0.5 + 0.5 * dawn) + 0.24 * (1 - z)) * tw); const q = (small ? 2 : 2.3) * f * (0.84 + 0.5 * hgt) * (H[i + 3] > 0.965 ? 1.7 : 1);
-    g.fillStyle = `rgba(${(92 + 163 * warm) | 0},${(172 + 52 * warm) | 0},${(116 + 20 * warm) | 0},${k.toFixed(2)})`; g.fillRect(X - q / 2, Y - q / 2, q, q);
+    const n = Math.round(warm * 23) * 24 + Math.round(k * 23), L = dots[n] ??= []; if (!L.length) used.push(n); L.push(X - q / 2, Y - q / 2, q);
   }
+  for (const n of used) {   // точки одного цвета ложатся одной заливкой: четыре тысячи смен цвета на кадр давали рывки на Маке
+    const L = dots[n], warm = Math.floor(n / 24) / 23; g.fillStyle = tints[n] ??= `rgba(${(92 + 163 * warm) | 0},${(172 + 52 * warm) | 0},${(116 + 20 * warm) | 0},${((n % 24) / 23).toFixed(3)})`; for (let i = 0; i < L.length; i += 3) g.fillRect(L[i], L[i + 1], L[i + 2], L[i + 2]); L.length = 0;
+  }
+  used.length = 0;
   g.globalCompositeOperation = "lighter";
   for (let i = 0; i < 18; i++) {   // слёзы: капли света опускаются на камень
     const f = (t * 0.16 + i / 18) % 1; const x = Math.sin(i * 12.9) * 0.62; light(g, cx + x * u * 0.9, cy - u * (0.95 - f * (0.62 + 0.2 * Math.abs(x))), u * 0.016, dawn * Math.sin(f * Math.PI) * 0.9);

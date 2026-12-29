@@ -13,6 +13,7 @@ const vars = (o: Record<string, string | number>) => o as unknown as CSSProperti
 const FACES = ["madhavendra", "jahnava", "yamuna", "svarupa", "baladeva", "ramananda", "bhakti-tirtha", "raghunatha-dasa", "sacinandana", "prabodhananda", "indradyumna", "bhugarbha", "narahari", "dhanurdhara", "harikesha"];
 /** Кадры, где гости видны рядом с Махабхава Дхамой целиком: Дивали 2026, ученики Шрилы Прабхупады, поклон во Врадже, далее по кругу. */
 const MET = [984, 560, 926, 437, 877, 957];
+/** В плитке портрет стоит в 115–172 точки: ему хватает копии в 372. Полные, в 744, — у карточек «Кто здесь». Лист не раскрывает пятнадцать больших снимков разом под прокруткой. */
 const ROOM = 9, SEATS = 3;
 /** Какие места стены меняют портрет: вразброс, а не строкой. */
 const CELL = [0, 4, 8, 2, 3, 7], at = (k: number) => k < ROOM ? k : CELL[(k - ROOM) % CELL.length];
@@ -22,7 +23,7 @@ export function Numbers({ guests }: { guests: Guest[] }) {
   return (
     <section className="mds-scene"><div className="mds-nums">
       <div className="mds-num all mds-reveal">
-        <ul aria-hidden>{FACES.map((x, k) => <li key={x} style={vars({ "--c": at(k), "--r": Math.floor(at(k) / 3) + 1, "--i": k })} className={k >= ROOM ? "next" : undefined}><img src={`/who/${x}.webp`} width={744} height={784} alt="" loading="lazy" decoding="async" draggable={false} /></li>)}</ul>
+        <ul aria-hidden>{FACES.map((x, k) => <li key={x} style={vars({ "--c": at(k), "--r": Math.floor(at(k) / 3) + 1, "--i": k })} className={k >= ROOM ? "next" : undefined}><img src={`/who/s/${x}.webp`} width={372} height={392} alt="" loading="lazy" decoding="async" draggable={false} /></li>)}</ul>
         <p><b className="mds-gold">150+</b><span>{typo("Личностей в Махабхава Дхаме")}</span></p>
       </div>
       <div className="mds-num year mds-reveal"><p><b className="mds-gold">2009</b><span>{typo("Год, когда всё началось")}</span></p></div>

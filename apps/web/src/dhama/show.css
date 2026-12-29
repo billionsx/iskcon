@@ -184,6 +184,8 @@
 /* появление: снизу, из лёгкого расфокуса */
 .mds-reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s var(--mds-ease), transform 0.8s var(--mds-ease); transition-delay: var(--d, 0ms); }
 .mds-reveal.in { opacity: 1; transform: none; }
+.mds-reveal:has(img) { will-change: opacity, transform; }   /* слой снимка живёт, пока блок рядом: иначе в начале и в конце появления браузер рисовал фотографии заново, и прокрутка вставала */
+.mds-main img.mds-hold { visibility: hidden; }
 
 /* текст, который проявляется слово за словом вслед за прокруткой */
 .mds-words { margin: clamp(22px, 3.4vw, 40px) 0 0; font-family: var(--font-display); font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); font-weight: 600; color: var(--mds-ink); text-wrap: balance; }
@@ -206,6 +208,7 @@
 .mds-num span { display: block; margin-top: 6px; text-wrap: balance; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); font-weight: 400; color: var(--mds-ink); }
 .mds-num ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .mds-num li { position: relative; overflow: hidden; border-radius: var(--radius-s); opacity: 0; transform: translateY(26px) scale(0.94); transition: opacity 0.7s var(--mds-ease), transform 0.9s var(--mds-ease); transition-delay: calc(var(--c) * 60ms); }
+.mds-num li { will-change: opacity, transform; }   /* портреты идут за прокруткой: у каждого свой слой, и движение их не перерисовывает */
 .mds-num.in li { opacity: 1; transform: none; } .mds-num.all li { grid-column: calc(var(--c) - (var(--r) - 1) * 3 + 1); grid-row: var(--r); aspect-ratio: 744 / 784; } .mds-num.met li { grid-column: calc(var(--c) + 1); grid-row: 1; aspect-ratio: 9 / 16; }
 .mds-num li img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .mds-num.in li.next { opacity: 0; animation: mds-turn 14s calc(3.4s + (var(--i) - 9) * 0.7s) var(--mds-ease) infinite; } .mds-num.met.in li.next { animation-duration: 15s; animation-delay: calc(2.4s + (var(--i) - 3) * 2.4s); }
@@ -709,7 +712,7 @@
 .is-deck .mds-swipe-track { padding: 24px 50vw; } .is-deck figure { position: relative; width: min(70vw, calc(60svh * var(--ar))); }
 .is-deck figure { margin: 0; } .is-deck figure:first-child { margin-left: calc(-0.5 * min(70vw, 60svh * var(--ar))); } .is-deck figure:last-child { margin-right: calc(-0.5 * min(70vw, 60svh * var(--ar))); }
 .is-deck .mds-pic { --d: max(var(--t, 0), calc(-1 * var(--t, 0))); transform: scale(calc(1 - 0.08 * var(--d))); will-change: transform; }
-.is-deck .mds-pic img { border-radius: var(--radius); }
+.is-deck .mds-pic img { border-radius: var(--radius); } .is-deck figure.far .mds-pic { visibility: hidden; will-change: auto; }
 
 /* 12 створки */
 

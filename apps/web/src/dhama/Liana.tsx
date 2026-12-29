@@ -9,6 +9,8 @@
  *   ниже. У крупных закреплённых сцен (.mds-pin) её нет: сцена говорит одна.
  * — iPhone: один тонкий стебель с листьями, то слева, то справа. iPad и MacBook: две лианы, одна отражает другую, как в бордюре миниатюры.
  * — Холсты — короткие куски по TILE точек, их хватает на экран с запасом; кусок, где всё выросло, рисуется один раз.
+ * — Под парящей строкой страницы (.ln) лианы не видно: на узком экране строка стоит в 10 точках от края, и лиана выглядывала сбоку от неё.
+ *   Поле гаснет под липкой чёрной кромкой; она живёт только в месте самой лианы, снимков и слов не касается.
  * — «Уменьшение движения»: лианы стоят выросшими.
  */
 import { useEffect, type RefObject } from "react";
@@ -97,7 +99,7 @@ export function Liana({ root, page }: { root: RefObject<HTMLElement | null>; pag
     let turnOf = 0, calm = "", asleep = false;
     const grown = (id: string) => { const s = +id[0], y = seat(+id.slice(2)); let sum = 0; for (const d of beds) if (d.side === s && d.y <= y + TILE && d.end >= y) sum += Math.max(0, Math.min(d.tip, y + TILE - d.y + d.b.wake)); return sum; };   // сколько выросло в этом куске: не изменилось — не рисуем
     const spread = () => { let left = performance.now() - moved < 90 ? 1 : 2, more = false;
-      const from = Math.max(0, Math.floor((top - base - vh * ROOM) / TILE)), to = Math.min(Math.ceil(tall / TILE) - 1, Math.floor((top - base + vh * (1 + ROOM)) / TILE)), want = new Set<string>(), strip = `${from}|${to}|${beds.length}`; if (strip === calm) return false;
+      const from = Math.max(0, Math.floor((top - base - vh * ROOM) / TILE)), to = Math.min(Math.ceil(tall / TILE) - 1, Math.floor((top - base + vh * (1 + ROOM)) / TILE)), want = new Set<string>(), strip = `${from}|${to}|${beds.length}`; if (strip === calm) return false; shelter();
       for (let i = from; i <= to; i++) for (const s of [0, 1]) if (beds.some((d) => d.side === s && d.y < (i + 1) * TILE && d.end > i * TILE)) want.add(`${s}|${i}`);
       const spare: Tile[] = [], young: Tile[] = []; for (const t of tiles) { if (t.id && want.has(t.id)) { want.delete(t.id); if (!t.done && grown(t.id) !== t.at) young.push(t); } else spare.push(t); }
       const near = [...want].sort((a, z) => Math.abs(+a.slice(2) * TILE + TILE / 2 - top + base - vh / 2) - Math.abs(+z.slice(2) * TILE + TILE / 2 - top + base - vh / 2));
@@ -105,6 +107,18 @@ export function Liana({ root, page }: { root: RefObject<HTMLElement | null>; pag
       for (let k = Math.min(left, young.length); k > 0; k--) { const t = young[turnOf++ % young.length], [s, i] = t.id.split("|").map(Number); paint(t, s, i); }
       for (const t of spare) if (t.id || t.c.style.display !== "none") { t.id = ""; t.c.style.display = "none"; }
       const rest = more || young.some((t) => grown(t.id) !== t.at); calm = asleep && !rest ? strip : ""; return rest;
+    };
+
+    /* ── кромка под парящей строкой: липкая, поэтому идёт вровень с прокруткой без скрипта ── */
+    const eaves: { box: HTMLElement; id: string }[] = [];
+    const shelter = () => {
+      const W = el.clientWidth, under = Math.max(10, (W - 1026) / 2) < M.off + M.w + 12, list = under ? beds.filter((d) => d.end > top - base - vh * 0.6 && d.y < top - base + vh * 1.6) : [], want = new Map(list.map((d) => [`${d.side}|${Math.round(d.y)}|${Math.round(d.end)}`, d]));
+      const free = eaves.filter((x) => !want.has(x.id)); for (const x of eaves) want.delete(x.id);
+      for (const [id, d] of want) {
+        let x = free.pop(); if (!x) { const box = document.createElement("div"), i = document.createElement("i"); box.style.cssText = "position:absolute;z-index:1"; i.style.cssText = "position:sticky;display:block;top:0;height:calc(env(safe-area-inset-top, 0px) + 92px);background:linear-gradient(to bottom, rgb(0, 0, 0) calc(100% - 26px), rgba(0, 0, 0, 0))"; box.appendChild(i); hull.appendChild(box); x = { box, id }; eaves.push(x); }
+        const wide = M.off + M.w + 8; x.id = id; x.box.style.cssText = `position:absolute;z-index:1;top:${d.y - 8}px;height:${d.end - d.y + 16}px;width:${wide}px;${d.side ? "right" : "left"}:0`;
+      }
+      for (const x of free) if (x.id) { x.id = ""; x.box.style.display = "none"; }
     };
 
     /* ── рост: кончик ползёт за взглядом и мягко замирает ── */
