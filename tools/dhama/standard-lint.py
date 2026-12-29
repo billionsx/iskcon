@@ -9,7 +9,7 @@
 import pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2] / "apps/web/src/dhama"
-STYLES = "eyebrow|number|slogan|hero|phrase|title|title2|sub|sub2|body|card|note|sign|menu|link|name"
+STYLES = "eyebrow|number|slogan|hero|phrase|title|title2|sub|sub2|body|card|note|sign|menu|link|name|wide"
 FILES = [ROOT / "show.css", ROOT / "roles.css", *sorted((ROOT / "persons").glob("**/*.css"))]
 CODE = ["MahabhavaShow", "course", "galleries", "life", "visions", "stage", "path", "ascent", "dasa"]
 STEPS = {"min": {"735px", "834px", "1069px", "1441px"}, "max": {"734px", "833px", "1068px", "1440px"}}
