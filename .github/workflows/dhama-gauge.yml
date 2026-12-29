@@ -1,0 +1,33 @@
+name: dhama-gauge
+# Проба одной страницы: снимки экранов в настоящем Safari на macOS. Ничего не выкладывает.
+on:
+  workflow_dispatch:
+    inputs:
+      runs: { description: "вид тема ширина высота язык", default: "[]" }
+      out: { description: "ветка для итога", default: "dhama-gauge-bv-out" }
+permissions: { contents: write }
+jobs:
+  gauge:
+    runs-on: macos-15
+    timeout-minutes: 14
+    strategy: { fail-fast: false, matrix: { run: "${{ fromJSON(inputs.runs) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.57.0 2>&1 | tail -1
+          npx playwright install webkit >/dev/null 2>&1; cp "$GITHUB_WORKSPACE/shot.mjs" . && node shot.mjs "$GITHUB_WORKSPACE" ${{ matrix.run }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "gauge-${{ strategy.job-index }}", path: /tmp/pw/out, retention-days: 3, if-no-files-found: ignore }
+  collect:
+    needs: gauge
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, pattern: "gauge-*", merge-multiple: true }
+      - env: { TOKEN: "${{ github.token }}", OUT: "${{ inputs.out }}" }
+        run: |
+          case "$OUT" in dhama-gauge-*) ;; *) exit 1;; esac
+          cd out && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Мерка страницы [skip pdf]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" "HEAD:refs/heads/$OUT"
