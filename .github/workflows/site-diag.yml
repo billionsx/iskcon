@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: mkdir g && cp live.mjs g/look.mjs && cd g && npm init -y > /dev/null && npm i playwright@1 > /dev/null && npx playwright install webkit > /dev/null
-      - run: cp play.mjs g/ && cd g && node play.mjs ${{ matrix.dev }}
+      - run: cd g && LIVE=https://mahabhava.com BOOKS="en/bhagavad-gita en/krsna-book" node look.mjs . . ${{ matrix.dev }}
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "shots-${{ matrix.dev }}", path: g/out, retention-days: 3 }
@@ -22,4 +22,4 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { pattern: shots-*, merge-multiple: true, path: s }
       - env: { TOKEN: "${{ github.token }}" }
-        run: cd s && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Снимки живого сайта [skip ci]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" HEAD:refs/heads/library/live-play
+        run: cd s && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Снимки живого сайта [skip ci]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" HEAD:refs/heads/library/live-look
