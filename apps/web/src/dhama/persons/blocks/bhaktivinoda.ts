@@ -19,7 +19,7 @@ export const blocks: Record<string, Block> = {
     return `<div class="bv-name"><h1>${title(c, s.title)}</h1><p class="intro">${w(c, s.text)}</p></div><figure class="bv-face">${picture(c, s.media!, "(max-width: 734px) 88vw, 620px", { eager: true })}</figure><figure class="bv-sign"><i role="img" aria-label="${esc(m.alt![c.lang])}" style="aspect-ratio:${m.w}/${m.h};--ink-of:url(${biggest(c, s.pics![0])})"></i>${note(c, s.note)}</figure>`;
   },
   /** Место явления: снимок раскрывается от карточки до всей ширины. */
-  "bv-birth": (c, s) => `<figure class="bv-open">${picture(c, s.media!, `(max-width: 734px) ${filled(c.p.media[s.media!], 100, .8)}, 100vw`)}</figure><div class="bv-day"><p class="bv-when">${w(c, s.date)}</p><div><h2 class="tale">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p><p class="bv-note">${w(c, s.note)}</p></div></div>`,
+  "bv-birth": (c, s) => `<figure class="bv-open">${picture(c, s.media!, `(max-width: 734px) ${filled(c.p.media[s.media!], 100, .8)}, 100vw`)}</figure><div class="bv-day"><p class="bv-when">${title(c, s.date)}</p><div><h2 class="tale">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p><p class="bv-note">${w(c, s.note)}</p></div></div>`,
   /** Три возраста: каждый следующий снимок ложится на прежний, как карточки в руках. */
   "bv-ages": (c, s) => `<ol class="bv-pile">${(s.items ?? []).map((x, i) => `<li style="--i:${i}"><figure>${picture(c, x.media!, "(max-width: 734px) 88vw, 560px")}</figure><div><h2>${w(c, x.title)}</h2><p>${w(c, x.text)}</p></div></li>`).join("")}</ol>`,
   /** Поворот: одна речь, свет идёт по словам от ненависти к любви. */
