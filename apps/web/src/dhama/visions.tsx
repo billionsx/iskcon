@@ -14,7 +14,7 @@ import { mind, say } from "./dasa";
 import { english, t as word } from "./lang";
 import { LEAVES, plant, shoot, sprig } from "./flora";
 import { WORLDS, drawJourney, dropPlates, plate } from "./ascent";
-import mala from "./worlds/mala.webp"; import holyCut from "./worlds/holy.webp"; import diyaPlate from "./worlds/diya.webp"; import flameSheet from "./worlds/flame.webp";
+import mala from "./worlds/mala.webp"; import diyaPlate from "./worlds/diya.webp"; import flameSheet from "./worlds/flame.webp";
 import { film } from "./film"; import { drawPillars, drawSeed, drawVoyage } from "./gift";
 import { Canvas, earth, Pin, calm, clamp, glow, smooth, stamp, step, type Draw, sky } from "./stage";
 import { hotIn, typo, wholePlace } from "./canon";
@@ -180,45 +180,6 @@ const drawGarland: Draw = (g, w, h, p, t) => {
   for (let n = 1; n <= BEADS; n++) { const k = big(n); run += (k / 2) * size; bead(n, run, k); run += (k / 2) * size; }
   if (lit < 1 || lit > BEADS) { hx = cx; hy = cy + ry; } j = 0; bead(0, 0, HEAD);
   g.globalCompositeOperation = "lighter"; light(g, hx, hy, size * 3.4, lit < BEADS + 1 ? 0.5 : 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
-};
-
-/* ── Святое имя: сначала звук, из него — надпись «Харе Кришна», а из неё открываются Они Сами ──
- * Слова владельца 28.12.2026: «Вначале звук, потом имя Кришны, а затем форма Его», «Криво вырезан Кришна. Лучше сделать надпись
- * Харе Кришна из вибрации и затем Радху и Кришну наших». Звук — десятки тонких струн; там, где проходит буква, струна
- * успокаивается и светится, и имя складывается из самой вибрации. Потом имя уходит в свет, и сквозь свет проступает
- * фотография Радхи и Кришны Махабхава Дхамы (5 октября 2026): не перерисована, убран только фон (tools/dhama/cut_out.py). */
-const ROWS = 58, COLS = 260;
-let sung: { key: string; on: Uint8Array; font: number; W: number; H: number; lines: string[] } | null = null;
-/** Где на струнах лежат буквы: слово рисуется один раз на свой холст и читается по клеткам. */
-function letters(W: number, two: boolean) {
-  const en = english(), key = `${W | 0}${two}${en}`; if (sung?.key === key) return sung; const lines = en ? (two ? ["Hare", "Krishna"] : ["Hare Krishna"]) : two ? ["Харе", "Кришна"] : ["Харе Кришна"]; const c = easel(); const w = (c.width = 900); const g = c.getContext("2d", { willReadFrequently: true })!;
-  const face = (n: number) => `400 ${n}px Georgia, "Times New Roman", serif`; g.font = face(100); const font = (100 * w * 0.985) / Math.max(...lines.map((x) => g.measureText(x).width)); const h = (c.height = Math.round(font * (two ? 2.02 : 1.16)));
-  g.font = face(font); g.textAlign = "center"; g.textBaseline = "middle"; lines.forEach((x, i) => g.fillText(x, w / 2, font * (0.57 + i * 0.95)));
-  const on = new Uint8Array(ROWS * COLS); const d = g.getImageData(0, 0, w, h).data; for (let r = 0; r < ROWS; r++) for (let k = 0; k < COLS; k++) on[r * COLS + k] = d[((Math.floor(((r + 0.5) / ROWS) * h) * w + Math.floor(((k + 0.5) / COLS) * w)) << 2) + 3] > 120 ? 1 : 0;
-  return (sung = { key, on, font: (font * W) / w, W, H: (h * W) / w, lines });
-}
-const drawName: Draw = (g, w, h, p, t) => {
-  g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const holy = sprite(holyCut); const wide = w >= 735 && window.innerWidth > window.innerHeight, q = p * 3.8; const cx = wide ? w * 0.7 : w / 2, W = wide ? Math.min(w * 0.4, 620) : w * 0.84, S = letters(W, true);
-  const top = wide ? 58 : 60, low = wide ? h : h * 0.6, tall = wide ? (h - top) * 0.97 : low - top, fat = holy ? (tall * holy.naturalWidth) / holy.naturalHeight : 0, cy = wide ? h * 0.5 : (top + low) / 2;
-  const K = smooth((q - 0.42) / 0.85), full = smooth((q - 1.02) / 0.5), F = smooth((q - 1.96) / 0.5), him = smooth((q - 2.04) / 0.66), amp = S.H * 0.2, step = S.H / ROWS, x0 = cx - W / 2, y0 = cy - S.H / 2;
-  g.globalCompositeOperation = "lighter"; aura(g, cx, cy, W * (0.62 + 0.3 * F), 0.12 + 0.3 * K); aura(g, cx, cy, W * 0.95, 0.95 * Math.sin(Math.PI * clamp((q - 1.9) / 0.95))); g.globalCompositeOperation = "source-over";
-  if (F < 1) {
-    const live = 1 - F, reach = W * (wide ? 0.56 : 0.58); const env = (u: number) => Math.pow(Math.cos(clamp(Math.abs(u), 0, 1) * Math.PI * 0.5), 1.4);
-    const sway = (u: number, r: number) => { const e = env(u); return (Math.sin(u * 8 - t * 2.4 + r * 0.05) * 0.62 + Math.sin(u * 17 + t * 1.9 - r * 0.09) * 0.27 + Math.sin(u * 31 - t * 3.7) * 0.11) * e; };
-    const calm = 1 - K, ripple = 0.018 + 0.982 * calm; const Y = (u: number, r: number) => { const v = r / (ROWS - 1) - 0.5; return cy + v * S.H * (0.34 + 0.66 * K) * (calm * env(u) + K) + sway(u, r) * amp * ripple * (0.7 + 0.6 * Math.abs(v)); };
-    const hue = g.createLinearGradient(cx - reach, 0, cx + reach, 0); hue.addColorStop(0, "rgba(150,176,255,0)"); hue.addColorStop(0.2, "rgb(160,184,255)"); hue.addColorStop(0.5, "rgb(255,236,190)"); hue.addColorStop(0.8, "rgb(160,184,255)"); hue.addColorStop(1, "rgba(150,176,255,0)");
-    if (K < 0.995) { g.strokeStyle = hue; g.lineWidth = 1; g.globalAlpha = 0.5 * calm * live + 0.05; for (let r = 0; r < ROWS; r += 2) { g.beginPath(); for (let i = 0; i <= 120; i++) { const u = (i / 120 - 0.5) * 2; const x = cx + u * reach, y = Y(u, r); if (i) g.lineTo(x, y); else g.moveTo(x, y); } g.stroke(); } }
-    const gold = g.createLinearGradient(0, y0, 0, y0 + S.H); gold.addColorStop(0, "rgb(255,246,214)"); gold.addColorStop(0.5, "rgb(248,216,136)"); gold.addColorStop(1, "rgb(214,160,72)");
-    if (K > 0.02 && full < 1) {   // буква — это струны, которые здесь звучат в полный голос
-      g.strokeStyle = gold; g.lineCap = "butt"; g.lineWidth = 0.8 + step * 0.72 * K; g.globalAlpha = smooth(K / 0.5) * (1 - full) * live; g.beginPath(); const uw = 2 / COLS, half = W / 2 / reach;
-      for (let r = 0; r < ROWS; r++) { let pen = false; for (let k = 0; k <= COLS; k++) { const hit = k < COLS && S.on[r * COLS + k]; if (!hit && !pen) continue; const u = (k * uw - 1) * half, x = cx + u * reach, y = Y(u, r); if (!pen) { g.moveTo(x, y); pen = true; } else g.lineTo(x, y); if (!hit) pen = false; } }
-      g.stroke();
-    }
-    if (full > 0) { g.fillStyle = gold; g.globalAlpha = full * live; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `400 ${S.font}px Georgia, "Times New Roman", serif`; S.lines.forEach((x, i) => g.fillText(x, cx, y0 + S.font * (0.57 + i * 0.95) + Math.sin(t * 1.1 + i) * S.H * 0.004)); }
-  }
-  if (him > 0 && holy) { const z = 1.035 - 0.035 * him, H = tall * z, Wd = fat * z; g.globalAlpha = him; g.drawImage(holy, cx - Wd / 2, top - (H - tall) / 2, Wd, H); }
-  const veil = Math.sin(Math.PI * clamp((q - 1.9) / 1.0)); if (veil > 0) { g.globalCompositeOperation = "lighter"; aura(g, cx, cy, W * 0.7, 0.5 * veil); }
-  g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
 };
 
 /* ── Говардхан: холм из огней, над которым всходит свет ── */
@@ -527,15 +488,15 @@ const drawOrbit: Draw = (g, w, h, p, t) => {
 const FLATS: Record<string, Draw> = Object.fromEntries(Object.keys(PLATES).map((x) => [x, flatPlate(x)]));
 /** Без рисунка: крупная мысль на чистом экране. */
 const drawPlain: Draw = (g, w, h) => { g.clearRect(0, 0, w, h); };
-export const SCENES = { union: drawPlain, plain: drawPlain, orbit: drawOrbit, vines: drawVines, journey: drawJourney, goloka: drawGoloka, wait: drawWait, hidden: drawHidden, dharma: drawDharma, braid: drawBraid, one: drawOne, tree: drawTree, oceans: drawOceans, drop: drawDrop, garland: drawGarland, name: drawName, hill: drawHill, years: drawYears, lamps: drawLamps, voyage: drawVoyage, seed: drawSeed, pillars: drawPillars, dawn: drawPillars, lotuses: drawPillars, candles: drawPillars, };
+export const SCENES = { union: drawPlain, plain: drawPlain, orbit: drawOrbit, vines: drawVines, journey: drawJourney, goloka: drawGoloka, wait: drawWait, hidden: drawHidden, dharma: drawDharma, braid: drawBraid, one: drawOne, tree: drawTree, oceans: drawOceans, drop: drawDrop, garland: drawGarland, name: drawPlain, hill: drawHill, years: drawYears, lamps: drawLamps, voyage: drawVoyage, seed: drawSeed, pillars: drawPillars, dawn: drawPillars, lotuses: drawPillars, candles: drawPillars, };
 /** Сколько действия проходит на входе: сцена встаёт уже живой, а не пустой. */
-const LEAD: Partial<Record<keyof typeof SCENES, number>> = { union: 0.04, orbit: 0.08, vines: 0.34, wait: 0.12, hidden: 0.42, dharma: 0.2, braid: 0.12, one: 0.06, tree: 0.08, oceans: 0.12, drop: 0.16, garland: 0.1, name: 0.12, hill: 0.42, years: 0.22, lamps: 0.16, voyage: 0.04, seed: 0.06, pillars: 0.08, dawn: 0.08, lotuses: 0.08, };
+const LEAD: Partial<Record<keyof typeof SCENES, number>> = { union: 0.04, orbit: 0.08, vines: 0.34, wait: 0.12, hidden: 0.42, dharma: 0.2, braid: 0.12, one: 0.06, tree: 0.08, oceans: 0.12, drop: 0.16, garland: 0.1, name: 0.04, hill: 0.42, years: 0.22, lamps: 0.16, voyage: 0.04, seed: 0.06, pillars: 0.08, dawn: 0.08, lotuses: 0.08, };
 /** Где кончается рисунок сцены, в долях её холста: [телефон, широкий экран]. Слово владельца 28.12.2026 о древе и светильниках:
  *  «Наляписто» — слова лежали на рисунке. Теперь на экране один образ, а под ним слова: холст растягивается так, чтобы
  *  этот край пришёлся ровно над первой строкой, сколько бы строк ни было и какой бы ни был телефон. */
-const FOOT: Partial<Record<keyof typeof SCENES, [number, number]>> = { orbit: [0.62, 1], vines: [0.56, 1], wait: [0.62, 1], tree: [0.61, 1], one: [0.61, 1], lamps: [0.7, 0.7], drop: [0.62, 1], hill: [0.62, 0.68], oceans: [0.84, 0.84], journey: [0.6, 1], goloka: [0.56, 1], name: [0.6, 1], voyage: [0.6, 1], seed: [0.58, 1], pillars: [0.6, 1], dawn: [0.64, 1], lotuses: [0.6, 1], candles: [0.6, 1], union: [0.62, 1] };
+const FOOT: Partial<Record<keyof typeof SCENES, [number, number]>> = { orbit: [0.62, 1], vines: [0.56, 1], wait: [0.62, 1], tree: [0.61, 1], one: [0.61, 1], lamps: [0.7, 0.7], drop: [0.62, 1], hill: [0.62, 0.68], oceans: [0.84, 0.84], journey: [0.6, 1], goloka: [0.56, 1], name: [0.62, 1], voyage: [0.6, 1], seed: [0.58, 1], pillars: [0.6, 1], dawn: [0.64, 1], lotuses: [0.6, 1], candles: [0.6, 1], union: [0.62, 1] };
 /** Картины, которые на iPad стоя встают над словами, а лёжа и на Маке — рядом с ними. */
-const UPRIGHT = new Set<string>(["orbit", "wait", "pillars", "seed", "drop", "dawn", "tree", "one", "journey", "lotuses", "candles", "union"]);
+const UPRIGHT = new Set<string>(["orbit", "wait", "pillars", "seed", "drop", "dawn", "tree", "one", "journey", "lotuses", "candles", "union", "name"]);
 export type VisionFx = keyof typeof SCENES;
 /** Репетиция: первый раз видеопроцессор собирает каждый приём рисунка заново, и на этот миг страница замирала посреди листания.
  *  Поэтому сцены страницы заранее, пока читают первый экран, по разу рисуются на невидимом холсте — по одной и только в покое. */
