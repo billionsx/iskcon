@@ -189,6 +189,12 @@ def token_plain(s):
     return "".join(c for c in unicodedata.normalize("NFD", s.replace("й", "\u0001")) if not unicodedata.combining(c)).replace("\u0001", "й")
 
 
+def span(x):
+    """Сколько стихов стоит под одним номером: «16-18» — три. В «Бхагавад-гите» их так 700, а страниц 657."""
+    m = re.fullmatch(r"(\d+)-(\d+)", x["n"])
+    return int(m[2]) - int(m[1]) + 1 if m else 1
+
+
 def compile_book(st, root, skip=(), kept=None):
     """Книга в том виде, в каком её берут экраны ISKCON ONE LOVE: оглавление, лист главы (номер и перевод), стих целиком, глава целиком (печать), указатель слов."""
     lang, book = root.split("/"); have = st.list(root); work = WORK.get(book, book)
@@ -297,7 +303,7 @@ def compile_book(st, root, skip=(), kept=None):
     if cur: shards.append(cur)
     out["x"] = {"starts": starts, "units": units}
     out.update({f"x/{i}": s for i, s in enumerate(shards)})
-    row = lambda c: {"id": f"{work}.{c['id']}", "number": c["n"], "title_ru": c["t"], "title_en": "", "source_url": "", "verses": len(c["v"]) or max(1, round(c["w"] / 250)), "words": c["w"], **({} if c["v"] else {"prose": 1})}
+    row = lambda c: {"id": f"{work}.{c['id']}", "number": c["n"], "title_ru": c["t"], "title_en": "", "source_url": "", "verses": sum(map(span, c["v"])) or max(1, round(c["w"] / 250)), "words": c["w"], **({} if c["v"] else {"prose": 1})}
     toc = {"name": top.title}
     if groups: toc["divisions"] = [{"id": f"{work}.{g['id']}", "slug": g["id"], "number": g["id"], "kick": g["k"], "title_ru": g["t"], "chapters": [row(c) for c in chapters if c["g"] == g["id"]]} for g in groups]
     else: toc["chapters"] = [row(c) for c in chapters]
@@ -305,7 +311,7 @@ def compile_book(st, root, skip=(), kept=None):
     rev = hashlib.sha256(json.dumps(out, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:10]
     where = f"{book}/{lang}/{rev}/"
     with ThreadPoolExecutor(32) as ex: list(ex.map(lambda x: st.put(where + x[0] + ".json", x[1]), out.items()))
-    nv = len(order); man = {"id": book, "lang": lang, "rev": rev, "title": top.title, "words": words, "verses": nv, "chapters": sum(1 for c in chapters if str(c["n"]).isdigit()) or len(chapters), **({"parts": len(groups)} if groups else {}), **({"soon": len(whole & set(skip))} if skip else {}), **({} if nv else {"prose": 1}),
+    nv = sum(span(x) for _, x in order); man = {"id": book, "lang": lang, "rev": rev, "title": top.title, "words": words, "verses": nv, "chapters": sum(1 for c in chapters if str(c["n"]).isdigit()) or len(chapters), **({"parts": len(groups)} if groups else {}), **({"soon": len(whole & set(skip))} if skip else {}), **({} if nv else {"prose": 1}),
                             "keys": {"c": [c["id"] for c in chapters], "v": [r for r in ref.values()]}}
     kinds = Counter(b[0] for c in chapters for bl in [c["b"], *[x["b"] for x in c["v"]]] for b in bl)
     print(f"::notice::{root}: глав {len(chapters)}, частей {len(groups)}, стихов {nv}, слов {words}, указателей {len(shards)}, слои {dict(layers)}, блоки {dict(kinds)}, файлов {len(out)}, сборка {rev}")
