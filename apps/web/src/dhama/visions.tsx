@@ -590,7 +590,7 @@ export function Vision({ fx, parts, legend, chapter, part, of, source, lit }: { 
               </div>
             ))}
         </div>
-        {only?.sign && source(only.sign)}
+        {only?.sign && source(only.sign)}{only?.note && <p className="mds-vision-note">{typo(only.note)}</p>}
         {legend && <small>{typo(legend)}</small>}
       </figure>
     </Pin>
