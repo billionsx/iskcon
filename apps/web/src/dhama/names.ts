@@ -102,11 +102,13 @@ export const names = (l: Tongue, foot: () => number): Shade => ({
 });
 /* ── имя из золотой и синей пыли: снято заранее в объёме (tape.ts). Звук расходится кругами, пыль собирается в ХАРЕ и КРИШНА, два имени сходятся, и одна золотая вибрация
  *  встаёт именем ГАУРАНГА. Кадр во всю ширину экрана, ни одна буква не у края; над словами стиха пыль гаснет. A: слева, сверху, ширина, высота; B: где кончается рисунок, его мягкий край, сердце имени ── */
-const DUST = REELS + `
+const DUST = REELS + `uniform vec4 D;
 void main() {
   vec2 q = at(), u = (q - A.xy) / A.zw; vec3 c = mix(texture(tX, u).rgb, reel1(u), F.y); float l = dot(c, vec3(.3, .59, .11));
   c *= 1. + .35 * (vn(q * .9 + vec2(T * 1.3, -T)) - .5) * smoothstep(.5, .1, l) + .10 * sin(T * 1.6 - length(q - A.xy - A.zw * B.zw) * .045) * smoothstep(.7, .2, l);   // имя стоит, а звук вокруг него живёт
-  c *= smoothstep(0., .06, u.y) * smoothstep(1., .9, u.y) * smoothstep(B.x, B.x - B.y, q.y) * smoothstep(30., 74., q.y) * step(0., u.x) * step(u.x, 1.); if (B.z > .6) c *= smoothstep(.37, .52, u.x);   // под стихом пыли нет
+  c *= smoothstep(B.x, B.x - B.y, q.y) * step(0., u.x) * step(u.x, 1.) * step(0., u.y) * step(u.y, 1.);
+  if (B.z > .6) c *= smoothstep(0., .06, u.y) * smoothstep(1., .9, u.y) * smoothstep(30., 74., q.y) * smoothstep(.37, .52, u.x);   // под стихом пыли нет
+  else { float r = length((u - .5) * vec2(1., 1.0556)); c *= mix(mix(1. - smoothstep(.40, .5, r), 1., smoothstep(.3, .55, l)), 1. - smoothstep(.485, .5, r), D.x); }   // телефон: звук стоит кругом, и круг виден целиком
   c += (h1(gl_FragCoord.xy + fract(T) * 61.) - .5) / 240.; o = vec4(max(c, 0.) * step(.006, l), 1.);
 }`;
 /** Лента есть пока для русского имени: на телефоне и iPad стоя имя над стихом, на лежачем экране стих слева, имя справа. Для английского стоит прежняя сцена (names). */
@@ -116,7 +118,8 @@ export const dust = (foot: () => number): Shade => ({
   get key() { return lying() ? "dust-ru-d" : "dust-ru"; }, frag: DUST, scale: 2, dense: true, pics: () => [bitmap(lying() ? lastRuD : lastRu)], reels: () => [lying() ? reelRuD : reelRu],
   set: (w, h, p) => {
     const x = clamp((p - 0.01) / 0.8, 0, 1); if (lying()) { const W = Math.min(w, h * 1.81), H = W / 1.81; return { A: [w - W, (h - H) / 2, W, H], B: [h + 60, 60, 0.735, 0.49], R: [[0, x < 0.86 ? 5 + 54 * (x / 0.86) : 59 + (x - 0.86) / 0.14, 1]] }; }
-    const end = h * foot(), H = w * (1140 / 1080); return { A: [0, 54 + (end - 54) * 0.5 - H * 0.557, w, H], B: [end, 60, 0.5, 0.557], R: [[0, 7 + 90 * x, 1]] };
+    /* круг в ленте занимает 0,957 её ширины: он и имя целиком стоят между шапкой и стихом, с полями по бокам */
+    const end = h * foot(), room = end - 14 - 54, W = Math.min(w - 40, room) / 0.957, H = W * (1140 / 1080), k = clamp((x - 0.84) / 0.16, 0, 1); return { A: [(w - W) / 2, 54 + (room - H) / 2, W, H], B: [end, 8, 0.5, 0.5], D: [k, 0, 0, 0], R: [[0, x < 0.84 ? 7 + 90 * (x / 0.84) : 97 + k, 1]] };
   },
 });
 /** Простой холст: те же имена той же линией, когда видеопроцессор сцене не по силам или движение выключено. */

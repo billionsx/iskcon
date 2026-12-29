@@ -585,6 +585,7 @@
 .mds-union blockquote { max-width: 34em; margin: 0 auto; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--mds-ink); text-wrap: balance; }
 /* имя справа, стих слева: снятая сцена на Маке и лежачем iPad */
 @media (min-width: 735px) and (orientation: landscape) { .mds .mds-union.is-dust .mds-stage { align-content: center; } .mds .mds-union.is-dust figure { width: min(42%, 620px); margin: 0; padding: 0 0 0 var(--mds-gutter); text-align: left; } .mds .mds-union.is-dust blockquote { max-width: none; margin: 0; } }
+@media (max-width: 734px) { .mds.mds.mds .mds-union.is-dust blockquote.mds-lines { max-width: none; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; } }
 
 /* река имён */
 /* все имена равны; свет стоит посередине, и каждое имя проходит через него */
