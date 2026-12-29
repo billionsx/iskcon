@@ -1,0 +1,188 @@
+<section class=border-b border-vb-divider>
+  <div class=max-w-screen-xl mx-auto px-4 md:px-8 pt-5 md:pt-6 pb-8>
+    <nav class=breadcrumb font-sans text-sm select-none mb-8 md:mb-14>
+      <ol >
+        <li class=inline>
+          <a href=/en/library/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Library» 7
+          «/» 1
+        <li class=inline>
+          <a href=/en/library/sb/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Śrīmad-Bhāgavatam» 17
+          «/» 1
+        <li class=inline>
+          <a href=/en/library/sb/1/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Canto 1: Creation» 17
+    <div class=text-center>
+      <div class=copy user-select-text>
+        <p class=font-sans text-[0.8125rem] tracking-[0.16em] uppercase font-semibold text-vb-accent mb-2.5 md:mb-3>
+          «CHAPTER ONE» 11
+        <h1 class=text-[1.45em] md:text-[2.5em] leading-[1.15] md:leading-[1.08] font-medium tracking-[-0.01em]>
+          «Questions by the Sages» 22
+<div class=px-4 w-full max-w-screen-xl mx-auto md:px-8 mb-3 pt-6 pb-4 md:pt-10>
+  <div id=bb13392 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb13392 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/sb/1/1/1/ class=text-vb-link hover:underline font-medium>
+        «Text 1» 6
+        «:» 1
+      <span class=>
+        «O my Lord, Śrī Kṛṣṇa, so» 1089
+  <div id=bb13410 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb13410 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/sb/1/1/2/ class=text-vb-link hover:underline font-medium>
+        «Text 2» 6
+        «:» 1
+      <span class=>
+        «Completely rejecting all» 652
+  <div id=bb13423 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb13423 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/sb/1/1/3/ class=text-vb-link hover:underline font-medium>
+        «Text 3» 6
+        «:» 1
+      <span class=>
+        «O expert and thoughtful » 303
+  <div id=bb13439 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb13439 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/sb/1/1/4/ class=text-vb-link hover:underline font-medium>
+        «Text 4» 6
+        «:» 1
+      <span class=>
+        «Once, in a holy place in» 195
+  <div id=bb13449 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb13449 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/sb/1/1/5/ class=text-vb-link hover:underline font-medium>
+        «Text 5» 6
+        «:» 1
+      <span class=>
+        «One day, after finishing» 209
+  <div id=bb13455 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb13455 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/sb/1/1/6/ class=text-vb-link hover:underline font-medium>
+        «Text 6» 6
+        «:» 1
+      <span class=>
+        «The sages said: Respecte» 276
+  <div id=bb13460 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb13460 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/sb/1/1/7/ class=text-vb-link hover:underline font-medium>
+        «Text 7» 6
+        «:» 1
+      <span class=>
+        «Being the eldest learned» 242
+  <div id=bb13465 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb13465 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/sb/1/1/8/ class=text-vb-link hover:underline font-medium>
+        «Text 8» 6
+        «:» 1
+      <span class=>
+        «And because you are subm» 202
+  <div id=bb13470 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb13470 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/sb/1/1/9/ class=text-vb-link hover:underline font-medium>
+        «Text 9» 6
+        «:» 1
+      <span class=>
+        «Please, therefore, being» 187
+  <div id=bb13475 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb13475 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/sb/1/1/10/ class=text-vb-link hover:underline font-medium>
+        «Text 10» 7
+        «:» 1
+      <span class=>
+        «O learned one, in this i» 160
+  <div id=bb13482 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb13482 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/sb/1/1/11/ class=text-vb-link hover:underline font-medium>
+        «Text 11» 7
+        «:» 1
+      <span class=>
+        «There are many varieties» 356
+  <div id=bb13488 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb13488 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/sb/1/1/12/ class=text-vb-link hover:underline font-medium>
+        «Text 12» 7
+        «:» 1
+      <span class=>
+        «All blessings upon you, » 147
+  <div id=bb13493 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb13493 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/sb/1/1/13/ class=text-vb-link hover:underline font-medium>
+        «Text 13» 7
+        «:» 1
+      <span class=>
+        «O Sūta Gosvāmī, we are e» 232
+  <div id=bb13498 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb13498 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/sb/1/1/14/ class=text-vb-link hover:underline font-medium>
+        «Text 14» 7
+        «:» 1
+      <span class=>
+        «Living beings who are en» 193
+  <div id=bb13503 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb13503 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/sb/1/1/15/ class=text-vb-link hover:underline font-medium>
+        «Text 15» 7
+        «:» 1
+      <span class=>
+        «O Sūta, those great sage» 217
+  <div id=bb13508 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb13508 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/sb/1/1/16/ class=text-vb-link hover:underline font-medium>
+        «Text 16» 7
+        «:» 1
+      <span class=>
+        «Who is there, desiring d» 133
+  <div id=bb13513 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb13513 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/sb/1/1/17/ class=text-vb-link hover:underline font-medium>
+        «Text 17» 7
+        «:» 1
+      <span class=>
+        «His transcendental acts » 220
+  <div id=bb13519 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb13519 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/sb/1/1/18/ class=text-vb-link hover:underline font-medium>
+        «Text 18» 7
+        «:» 1
+      <span class=>
+        «O wise Sūta, please narr» 221
+  <div id=bb13524 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb13524 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/sb/1/1/19/ class=text-vb-link hover:underline font-medium>
+        «Text 19» 7
+        «:» 1
+      <span class=>
+        «We never tire of hearing» 242
+  <div id=bb13529 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb13529 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/sb/1/1/20/ class=text-vb-link hover:underline font-medium>
+        «Text 20» 7
+        «:» 1
+      <span class=>
+        «Lord Śrī Kṛṣṇa, the Pers» 140
+  <div id=bb13534 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb13534 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/sb/1/1/21/ class=text-vb-link hover:underline font-medium>
+        «Text 21» 7
+        «:» 1
+      <span class=>
+        «Knowing well that the Ag» 190
+  <div id=bb13539 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb13539 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/sb/1/1/22/ class=text-vb-link hover:underline font-medium>
+        «Text 22» 7
+        «:» 1
+      <span class=>
+        «We think that we have me» 239
+  <div id=bb13544 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb13544 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/sb/1/1/23/ class=text-vb-link hover:underline font-medium>
+        «Text 23» 7
+        «:» 1
+      <span class=>
+        «Since Śrī Kṛṣṇa, the Abs» 176
+  <div class=mt-10 flex justify-between>
+    <a href=/en/library/sb/1/introduction/ class=inline-flex font-sans items-center px-4 py-2 mr-4 text-base font-medium bg-vb-header-top/30 hover:bg-vb-header-top>
+      «Introduction» 12
+    <a href=/en/library/sb/1/2/ class=inline-flex font-sans items-center px-4 py-2 text-base font-medium bg-vb-header-top/30 hover:bg-vb-header-top/50 b>
+      «CHAPTER TWO» 11

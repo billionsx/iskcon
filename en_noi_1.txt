@@ -1,0 +1,400 @@
+<section class=border-b border-vb-divider>
+  <div class=max-w-screen-xl mx-auto px-4 md:px-8 pt-5 md:pt-6 pb-8>
+    <nav class=breadcrumb font-sans text-sm select-none mb-8 md:mb-14>
+      <ol >
+        <li class=inline>
+          <a href=/en/library/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Library» 7
+          «/» 1
+        <li class=inline>
+          <a href=/en/library/noi/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Nectar of Instruction» 21
+    <div class=text-center>
+      <div class=copy user-select-text>
+        <h1 id=bb5777 class=text-[1.45em] md:text-[2.5em] leading-[1.15] md:leading-[1.08] font-medium tracking-[-0.01em]>
+          «NOI 1» 5
+<div class=px-4 w-full max-w-screen-xl mx-auto md:px-8 mb-3 pt-6 pb-4 md:pt-10>
+  <div >
+    <div class=av-devanagari>
+      <h2 class=text-center em-leading-5 em-text-xl font-bold em-mb-4 hidden>
+        «Devanagari» 10
+      <div id=bb554871 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-lg text-center>
+          «वाचो वेगं मनसः क्रोधवेगं» 50
+          <br >
+          «एतान्वेगान्यो विषहेत धीर» 62
+    <div class=av-verse_text>
+      <h2 class=text-center em-leading-5 em-text-xl font-bold em-mb-4 hidden>
+        «Verse text» 10
+      <div id=bb5778 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base text-center italic>
+          <em >
+            «vāco vegaṁ manasaḥ krodh» 31
+            <br >
+            «jihvā-vegam udaropastha-» 29
+            <br >
+            «etān vegān yo viṣaheta d» 29
+            <br >
+            «sarvām apīmāṁ pṛthivīṁ s» 32
+    <div class=av-synonyms>
+      <h2 class=text-center em-leading-5 em-text-xl font-bold em-mb-4>
+        «Synonyms» 8
+      <div id=bb5779 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base text-justify>
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=vācaḥ class=text-vb-link hover:underline>
+              <em >
+                «vācaḥ» 5
+            «—» 1
+            <span class=inline>
+              «of speech» 9
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=vegam class=text-vb-link hover:underline>
+              <em >
+                «vegam» 5
+            «—» 1
+            <span class=inline>
+              «urge» 4
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=manasaḥ class=text-vb-link hover:underline>
+              <em >
+                «manasaḥ» 7
+            «—» 1
+            <span class=inline>
+              «of the mind» 11
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=krodha class=text-vb-link hover:underline>
+              <em >
+                «krodha» 6
+            «—» 1
+            <span class=inline>
+              «of anger» 8
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=vegam class=text-vb-link hover:underline>
+              <em >
+                «vegam» 5
+            «—» 1
+            <span class=inline>
+              «urge» 4
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=jihvā class=text-vb-link hover:underline>
+              <em >
+                «jihvā» 5
+            «—» 1
+            <span class=inline>
+              «of the tongue» 13
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=vegam class=text-vb-link hover:underline>
+              <em >
+                «vegam» 5
+            «—» 1
+            <span class=inline>
+              «urge» 4
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=udara class=text-vb-link hover:underline>
+              <em >
+                «udara» 5
+            «-» 1
+            <a href=/en/search/synonyms/?original=upastha class=text-vb-link hover:underline>
+              <em >
+                «upastha» 7
+            «—» 1
+            <span class=inline>
+              «of the belly and genital» 25
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=vegam class=text-vb-link hover:underline>
+              <em >
+                «vegam» 5
+            «—» 1
+            <span class=inline>
+              «urge» 4
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=etān class=text-vb-link hover:underline>
+              <em >
+                «etān» 4
+            «—» 1
+            <span class=inline>
+              «these» 5
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=vegān class=text-vb-link hover:underline>
+              <em >
+                «vegān» 5
+            «—» 1
+            <span class=inline>
+              «urges» 5
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=yaḥ class=text-vb-link hover:underline>
+              <em >
+                «yaḥ» 3
+            «—» 1
+            <span class=inline>
+              «whoever» 7
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=viṣaheta class=text-vb-link hover:underline>
+              <em >
+                «viṣaheta» 8
+            «—» 1
+            <span class=inline>
+              «can tolerate» 12
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=dhīraḥ class=text-vb-link hover:underline>
+              <em >
+                «dhīraḥ» 6
+            «—» 1
+            <span class=inline>
+              «sober» 5
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=sarvām class=text-vb-link hover:underline>
+              <em >
+                «sarvām» 6
+            «—» 1
+            <span class=inline>
+              «all» 3
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=api class=text-vb-link hover:underline>
+              <em >
+                «api» 3
+            «—» 1
+            <span class=inline>
+              «certainly» 9
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=imām class=text-vb-link hover:underline>
+              <em >
+                «imām» 4
+            «—» 1
+            <span class=inline>
+              «this» 4
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=pṛthivīm class=text-vb-link hover:underline>
+              <em >
+                «pṛthivīm» 8
+            «—» 1
+            <span class=inline>
+              «world» 5
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=saḥ class=text-vb-link hover:underline>
+              <em >
+                «saḥ» 3
+            «—» 1
+            <span class=inline>
+              «that personality» 16
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=śiṣyāt class=text-vb-link hover:underline>
+              <em >
+                «śiṣyāt» 6
+            «—» 1
+            <span class=inline>
+              «can make disciples» 18
+            «.» 1
+    <div class=av-translation>
+      <h2 class=text-center em-leading-5 em-text-xl font-bold em-mb-4>
+        «Translation» 11
+      <div id=bb5780 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+          <strong >
+            «A sober person who can t» 190
+    <div class=av-purport>
+      <h2 class=text-center em-leading-5 em-text-xl font-bold em-mb-4>
+        «Purport» 7
+      <div id=bb5781 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+          «In the» 6
+          <em >
+            «Śrīmad-Bhāgavatam» 17
+          «(6.1.9–10) Parīkṣit Mahā» 596
+          <em >
+            «śāstras,» 8
+          «or scriptures, that stea» 610
+      <div id=bb5782 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base text-center italic>
+          <em >
+            «dṛṣṭa-śrutābhyāṁ yat pāp» 26
+            <br >
+            «jānann apy ātmano ’hitam» 24
+            <br >
+            «karoti bhūyo vivaśaḥ» 20
+            <br >
+            «prāyaścittam atho katham» 24
+          <br >
+          <br >
+          <em >
+            «kvacin nivartate ’bhadrā» 25
+            <br >
+            «kvacic carati tat punaḥ» 23
+            <br >
+            «prāyaścittam atho ’pārth» 26
+            <br >
+            «manye kuñjara-śaucavat» 22
+      <div id=bb5783 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+          «Parīkṣit Mahārāja compar» 290
+          <em >
+            «mahā-mantra» 11
+          «and at the same time com» 220
+          <em >
+            «nāmno balād yasya hi pāp» 34
+          «committing sinful activi» 71
+          <em >
+            «mahā-mantra» 11
+          «. Similarly, certain Chr» 349
+          <em >
+            «prāyaścitta,» 12
+          «or atonement, is condemn» 339
+          <em >
+            «prāyaścitta,» 12
+          «atonement, is the awaken» 63
+      <div id=bb5784 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+          «Real atonement involves » 303
+          <em >
+            «tapasya» 7
+          «. One can be gradually e» 129
+          <em >
+            «brahmacarya» 11
+          «), by controlling the mi» 160
+          <em >
+            «yoga-āsanas» 11
+          «. However, if one is for» 158
+          <em >
+            «yoga» 4
+          «process simply by follow» 316
+      <div id=bb5785 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+          «First one must control h» 793
+          <em >
+            «mauna» 5
+          «), as Māyāvādī philosoph» 206
+          <em >
+            «kṛṣṇa-kathā» 11
+          «, engaging the speaking » 169
+          <em >
+            «kṛṣṇa-kathā» 11
+          «is always beyond the clu» 98
+      <div id=bb5786 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+          «The restlessness or fick» 44
+          <em >
+            «mano-vega» 9
+          «) is controlled when one» 73
+          <a href=/en/library/cc/madhya/22/31/ class=text-vb-link hover:underline>
+            <em >
+              «Caitanya-caritāmṛta» 19
+            «(» 1
+            <em >
+              «Madhya» 6
+            «22.31)» 6
+          «says:» 5
+      <div id=bb5787 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base text-center italic>
+          <em >
+            «kṛṣṇa – sūrya-sama; māyā» 39
+            <br >
+            «yāhāṅ kṛṣṇa, tāhāṅ nāhi » 39
+      <div id=bb5788 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+          «Kṛṣṇa is just like the s» 31
+          <em >
+            «māyā» 4
+          «is just like darkness. I» 179
+          <em >
+            «māyā’s» 6
+          «influence. The yogic pro» 267
+      <div id=bb5789 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+          «Similarly, anger can be » 342
+          <em >
+            «Śikṣāṣṭaka» 10
+          «Lord Caitanya wrote,» 20
+          <em >
+            «tṛṇād api sunīcena taror» 39
+          «“One should be humbler t» 327
+          <em >
+            «Krodha,» 7
+          «anger, cannot be stopped» 446
+      <div id=bb5790 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+          «As for the urges of the » 211
+          <em >
+            «prasāda» 7
+          «m. The devotee’s attitud» 71
+          <em >
+            «prasāda» 7
+          «m. That is the way to co» 70
+          <em >
+            «prasādam» 8
+          «at scheduled times and s» 167
+          <em >
+            «prasādam,» 9
+          «the urges of the belly a» 52
+      <div id=bb5791 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+          «In a similar manner, the» 421
+          <em >
+            «gurukula» 8
+          «school, where they are t» 224
+      <div id=bb5792 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+          «When one is fully practi» 130
+      <div id=bb5793 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+          «In his» 6
+          <em >
+            «Anuvṛtti» 8
+          «explanation of the» 18
+          <em >
+            «Upadeśāmṛta,» 12
+          «Śrīla Bhaktisiddhānta Sa» 351
+          <em >
+            «tapasvī,» 8
+          «or one who practices aus» 41
+          <em >
+            «tapasya» 7
+          «one can overcome victimi» 114
+      <div id=bb5794 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+          «When we refer to the urg» 183
+          <em >
+            «karma-kāṇḍa» 11
+          «), or of materialistic p» 388
+          <em >
+            «Śrīmad-Bhāgavatam» 17
+          «(1.5.10–11):» 12
+      <div id=bb5795 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base text-center italic>
+          <em >
+            «na yad vacaś citra-padaṁ» 35
+            <br >
+            «jagat-pavitraṁ pragṛṇīta» 33
+            <br >
+            «tad vāyasaṁ tīrtham uśan» 33
+            <br >
+            «na yatra haṁsā niramanty» 36
+      <div id=bb5796 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+          «“Those words which do no» 318
+      <div id=bb5797 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base text-center italic>
+          <em >
+            «tad-vāg-visargo janatāgh» 33
+            <br >
+            «yasmin prati-ślokam abad» 35
+            <br >

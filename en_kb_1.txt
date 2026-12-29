@@ -1,0 +1,147 @@
+<section class=border-b border-vb-divider>
+  <div class=max-w-screen-xl mx-auto px-4 md:px-8 pt-5 md:pt-6 pb-8>
+    <nav class=breadcrumb font-sans text-sm select-none mb-8 md:mb-14>
+      <ol >
+        <li class=inline>
+          <a href=/en/library/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Library» 7
+          «/» 1
+        <li class=inline>
+          <a href=/en/library/kb/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Kṛṣṇa, the Supreme Perso» 41
+    <div class=text-center>
+      <div class=copy user-select-text>
+        <p class=font-sans text-[0.8125rem] tracking-[0.16em] uppercase font-semibold text-vb-accent mb-2.5 md:mb-3>
+          «Chapter 1» 9
+        <h1 class=text-[1.45em] md:text-[2.5em] leading-[1.15] md:leading-[1.08] font-medium tracking-[-0.01em]>
+          «The Advent of Lord Kṛṣṇa» 24
+<div class=px-4 w-full max-w-screen-xl mx-auto md:px-8 mb-3 pt-6 pb-4 md:pt-10>
+  <div id=bb90693 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «Once the world was overb» 955
+  <div id=bb90694 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «In the Vedic» 12
+      <em >
+        «mantras,» 8
+      «there is a particular ty» 43
+      <em >
+        «Puruṣa-sūkta.» 13
+      «Generally, the demigods » 110
+      <em >
+        «Puruṣa-sūkta.» 13
+      «It is understood herein » 715
+      <em >
+        «Puruṣa-sūkta» 12
+      «is the standard prayer w» 308
+  <div id=bb90695 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «After all the demigods o» 34
+      <em >
+        «Puruṣa-sūkta» 12
+      «prayer to the Supreme Pe» 443
+      <em >
+        «Śrīmad-Bhāgavatam, tene » 50
+      «the transcendental knowl» 35
+      <em >
+        «Vedas» 5
+      «was transmitted to Lord » 955
+      <em >
+        «tat-priyārtham,» 15
+      «which means the demigods» 573
+  <div id=bb90696 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «After instructing and pa» 116
+      <em >
+        «prajāpatis,» 11
+      «or progenitors of the un» 119
+  <div id=bb90697 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «The leader of the Yadu d» 517
+  <div id=bb90698 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «Once upon a time, Vasude» 801
+  <div id=bb90699 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «The full dowry contribut» 217
+      <em >
+        «kṣatriya» 8
+      «system of marriage, stil» 64
+      <em >
+        «kṣatriya» 8
+      «is married, a few dozen » 421
+  <div id=bb90700 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «While the bride and brid» 620
+  <div id=bb90701 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «Kaṁsa was the son of Ugr» 2096
+  <div id=bb90702 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «“This body is exactly li» 754
+  <div id=bb90703 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «“The nature of the mind » 877
+  <div id=bb90704 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «“The luminous planets li» 541
+      <em >
+        «māyā,» 5
+      «the living entity thinks» 712
+  <div id=bb90705 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «Vasudeva thus requested » 598
+  <div id=bb90706 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «In this way Vasudeva tri» 777
+  <div id=bb90707 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «Failing in his attempt t» 432
+  <div id=bb90708 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «Vasudeva thought of his » 413
+  <div id=bb90709 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «There is no certainty ho» 716
+  <div id=bb90710 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «Vasudeva, after delibera» 976
+  <div id=bb90711 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «Kaṁsa knew the value of » 258
+  <div id=bb90712 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «Each year thereafter, in» 1185
+  <div id=bb90713 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «Kaṁsa became satisfied b» 415
+  <div id=bb90714 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «When Vasudeva was return» 525
+  <div id=bb90715 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «At that time the great s» 1014
+  <div id=bb90716 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «Within the prison, shack» 433
+  <div id=bb90717 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «This action of Kaṁsa is » 383
+  <div id=bb90718 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «Kaṁsa was made aware of » 447
+  <div id=bb90719 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «He first of all imprison» 237
+  <div id=bb90720 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify italic>
+      <em >
+        «Thus ends the Bhaktiveda» 59
+      «Kṛṣṇa,» 6
+      <em >
+        «“The Advent of Lord Kṛṣṇ» 27
+  <div class=mt-10 flex justify-between>
+    <a href=/en/library/kb/introduction/ class=inline-flex font-sans items-center px-4 py-2 mr-4 text-base font-medium bg-vb-header-top/30 hover:bg-vb-header-top>
+      «Introduction» 12
+    <a href=/en/library/kb/2/ class=inline-flex font-sans items-center px-4 py-2 text-base font-medium bg-vb-header-top/30 hover:bg-vb-header-top/50 b>
+      «Chapter 2» 9

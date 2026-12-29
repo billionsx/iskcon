@@ -1,0 +1,400 @@
+<section class=border-b border-vb-divider>
+  <div class=max-w-screen-xl mx-auto px-4 md:px-8 pt-5 md:pt-6 pb-8>
+    <nav class=breadcrumb font-sans text-sm select-none mb-8 md:mb-14>
+      <ol >
+        <li class=inline>
+          <a href=/en/library/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Library» 7
+          «/» 1
+        <li class=inline>
+          <a href=/en/library/pqpa/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Perfect Questions, Perfe» 34
+    <div class=text-center>
+      <div class=copy user-select-text>
+        <p class=font-sans text-[0.8125rem] tracking-[0.16em] uppercase font-semibold text-vb-accent mb-2.5 md:mb-3>
+          «ONE» 3
+        <h1 class=text-[1.45em] md:text-[2.5em] leading-[1.15] md:leading-[1.08] font-medium tracking-[-0.01em]>
+          «Kṛṣṇa, the All-Attractiv» 25
+<div class=px-4 w-full max-w-screen-xl mx-auto md:px-8 mb-3 pt-6 pb-4 md:pt-10>
+  <div id=bb1689366 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base text-center>
+      «Māyāpur, India – Februar» 34
+  <div id=bb1689367 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «What is the meaning of t» 38
+  <div id=bb1689368 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «Kṛṣṇa means “all-attract» 29
+  <div id=bb1689369 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «All-attractive.» 15
+  <div id=bb1689370 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «Yes. So unless God is al» 109
+  <div id=bb1689371 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «It is so.» 9
+  <div id=bb1689372 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «So, God must be attracti» 150
+  <div id=bb1689373 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «But why only the name Kṛ» 28
+  <div id=bb1689374 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «Because He’s all-attract» 393
+  <div id=bb1689375 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «But what about a name me» 45
+  <div id=bb1689376 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «Yes … Unless you are all» 65
+  <div id=bb1689377 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śyāmasundara» 12
+      «[» 1
+      <em >
+        «Śrīla Prabhupāda’s secre» 28
+      «]: The name Kṛṣṇa includ» 38
+  <div id=bb1689378 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «Everything. He must be v» 111
+  <div id=bb1689379 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «Is Kṛṣṇa attractive to r» 31
+  <div id=bb1689380 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «Oh, yes! He was the grea» 41
+  <div id=bb1689381 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «How is that?» 12
+  <div id=bb1689382 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «[» 1
+      <em >
+        «laughing» 8
+      «] Because He was always » 35
+      <em >
+        «gopīs.» 6
+  <div id=bb1689383 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śyāmasundara:» 13
+      «Teasing?» 8
+  <div id=bb1689384 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «Yes. Sometimes when Rādh» 213
+      <em >
+        «He laughs» 9
+      <em >
+        «.» 1
+      «] So, Rādhārāṇī was very» 382
+  <div id=bb1689385 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «What about the rascals w» 43
+  <div id=bb1689386 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «No, rascaldom is not nic» 130
+  <div id=bb1689387 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «Yes.» 4
+  <div id=bb1689388 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «Therefore, when He becom» 201
+  <div id=bb1689389 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «Are there some people wh» 55
+  <div id=bb1689390 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «No. All people will find» 169
+  <div id=bb1689391 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «Somebody who wishes to d» 205
+  <div id=bb1689392 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «No, not God. His attract» 173
+  <div id=bb1689393 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «If a person who wants to» 73
+  <div id=bb1689394 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «Oh, yes. Because Kṛṣṇa i» 102
+  <div id=bb1689395 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «If somebody lives an evi» 82
+  <div id=bb1689396 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «Yes. Praying to Kṛṣṇa is» 36
+      <em >
+        «Chuckling» 9
+      «] Somehow or other he pr» 72
+  <div id=bb1689397 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «Yes.» 4
+  <div id=bb1689398 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «Kṛṣṇa says in the» 17
+      <em >
+        «Bhagavad-gītā, api cet s» 82
+      «Have you read it?» 17
+  <div id=bb1689399 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «Yes. The Sanskrit I don’» 53
+  <div id=bb1689400 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «Hmm.» 4
+  <div id=bb1689401 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «“Even if the most evil m» 61
+  <div id=bb1689402 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «Yes. As soon as he begin» 114
+      <em >
+        «Vedas» 5
+      «that the Absolute Truth,» 98
+      <em >
+        «raso vai saḥ.» 13
+      «Everyone is hankering af» 74
+  <div id=bb1689403 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «Excuse me?» 10
+  <div id=bb1689404 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «Some mellow. Suppose a m» 194
+  <div id=bb1689405 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «What does mellow mean?» 22
+  <div id=bb1689406 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «[» 1
+      <em >
+        «to Śyāmasundara» 15
+      «] How do they define mel» 28
+  <div id=bb1689407 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śyāmasundara:» 13
+      «Taste, pleasure.» 16
+  <div id=bb1689408 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «OK.» 3
+  <div id=bb1689409 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «Pleasing taste. So the» 22
+      <em >
+        «Vedas» 5
+      «say» 3
+      <em >
+        «raso vai saḥ.» 13
+      «The exact translation of» 34
+      <em >
+        «rasa.» 5
+      «[» 1
+      <em >
+        «Mālatī, Śyāmasundara’s w» 55
+      <em >
+        «.» 1
+      «] What is that?» 15
+  <div id=bb1689410 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Mālatī:» 7
+      «Eggplant, fried.» 16
+  <div id=bb1689411 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «Oh! All-attractive! All-» 37
+      <em >
+        «Laughter.» 9
+      «]» 1
+  <div id=bb1689412 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «What is a scientist?» 20
+  <div id=bb1689413 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «One who knows things as » 33
+  <div id=bb1689414 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «He» 2
+      <em >
+        «thinks» 6
+      «he knows things as they » 28
+  <div id=bb1689415 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «What?» 5
+  <div id=bb1689416 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «He» 2
+      <em >
+        «hopes» 5
+      «he knows things as they » 28
+  <div id=bb1689417 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «No, he is supposed to kn» 154
+  <div id=bb1689418 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śyāmasundara:» 13
+      «How is Kṛṣṇa the greates» 36
+  <div id=bb1689419 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «Because He knows everyth» 143
+  <div id=bb1689420 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «I am presently a science» 33
+  <div id=bb1689421 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «Yes, but unless you have» 84
+  <div id=bb1689422 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «Without perfect knowledg» 50
+  <div id=bb1689423 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «That is cheating; that i» 210
+  <div id=bb1689424 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «Without perfect knowledg» 76
+  <div id=bb1689425 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «You can teach up to the » 39
+  <div id=bb1689426 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «Yes, but I should not cl» 54
+  <div id=bb1689427 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «Yes, that is cheating.» 22
+  <div id=bb1689428 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śyāmasundara:» 13
+      «In other words, he can’t» 64
+  <div id=bb1689429 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «Yes. That is not possibl» 481
+  <div id=bb1689430 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Bob:» 4
+      «But what about teaching » 82
+  <div id=bb1689431 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «As soon as you say “it i» 58
+  <div id=bb1689432 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >

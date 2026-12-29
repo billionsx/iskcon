@@ -1,0 +1,400 @@
+<section class=border-b border-vb-divider>
+  <div class=max-w-screen-xl mx-auto px-4 md:px-8 pt-5 md:pt-6 pb-8>
+    <nav class=breadcrumb font-sans text-sm select-none mb-8 md:mb-14>
+      <ol >
+        <li class=inline>
+          <a href=/en/library/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Library» 7
+          «/» 1
+        <li class=inline>
+          <a href=/en/library/cc/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Śrī Caitanya-caritāmṛta» 23
+          «/» 1
+        <li class=inline>
+          <a href=/en/library/cc/adi/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Ādi-līlā» 8
+    <div class=text-center>
+      <div class=copy user-select-text>
+        <p class=font-sans text-[0.8125rem] tracking-[0.16em] uppercase font-semibold text-vb-accent mb-2.5 md:mb-3>
+          «CHAPTER ONE» 11
+        <h1 class=text-[1.45em] md:text-[2.5em] leading-[1.15] md:leading-[1.08] font-medium tracking-[-0.01em]>
+          «The Spiritual Masters» 21
+<div class=px-4 w-full max-w-screen-xl mx-auto md:px-8 mb-3 pt-6 pb-4 md:pt-10>
+  <div id=bb1080098 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «Śrī Caitanya Mahāprabhu » 502
+      <em >
+        «Śrī Caitanya-caritāmṛta,» 24
+      «Śrīla Kṛṣṇadāsa Kavirāja» 120
+  <div id=bb1080099 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «The direct disciple of Ś» 451
+  <div id=bb1080100 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «Since we belong to this » 99
+      <em >
+        «Śrī Caitanya-caritāmṛta» 23
+      «will contain nothing new» 972
+      <em >
+        «Śrī Caitanya-caritāmṛta,» 24
+      «which is a transcendenta» 131
+      <em >
+        «Upaniṣads» 9
+      «and» 3
+      <em >
+        «Vedānta-sūtra» 13
+      «and their natural commen» 38
+      <em >
+        «Śrīmad-Bhāgavatam» 17
+      «and the» 7
+      <em >
+        «Bhagavad-gītā.» 14
+  <div id=bb1080101 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «This edition of» 15
+      <em >
+        «Śrī Caitanya-caritāmṛta» 23
+      «is presented for the stu» 478
+  <div id=bb1080102 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «The first chapter of» 20
+      <em >
+        «Śrī Caitanya-caritāmṛta» 23
+      «begins with fourteen San» 470
+  <div id=bb1080103 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «The first manifestation » 394
+      <em >
+        «avatāras» 8
+      «) of the Lord, who are e» 676
+  <div id=bb1080104 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «Lord Śrī Kṛṣṇa and His p» 436
+      <em >
+        «Vedānta-sūtra,» 14
+      «is called» 9
+      <em >
+        «acintya-bhedābheda-tattv» 26
+      «or the conception of sim» 245
+  <div id=bb1048897 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1048897 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/1/ class=text-vb-link hover:underline font-medium>
+        «Text 1» 6
+        «:» 1
+      <span class=>
+        «I offer my respectful ob» 197
+  <div id=bb1048901 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1048901 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/2/ class=text-vb-link hover:underline font-medium>
+        «Text 2» 6
+        «:» 1
+      <span class=>
+        «I offer my respectful ob» 253
+  <div id=bb1048905 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1048905 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/3/ class=text-vb-link hover:underline font-medium>
+        «Text 3» 6
+        «:» 1
+      <span class=>
+        «What the Upaniṣads descr» 333
+  <div id=bb1048909 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1048909 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/4/ class=text-vb-link hover:underline font-medium>
+        «Text 4» 6
+        «:» 1
+      <span class=>
+        «May the Supreme Lord who» 382
+  <div id=bb1048913 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1048913 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/5/ class=text-vb-link hover:underline font-medium>
+        «Text 5» 6
+        «:» 1
+      <span class=>
+        «The loving affairs of Śr» 438
+  <div id=bb1048917 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1048917 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/6/ class=text-vb-link hover:underline font-medium>
+        «Text 6» 6
+        «:» 1
+      <span class=>
+        «Desiring to understand t» 338
+  <div id=bb1048921 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1048921 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/7/ class=text-vb-link hover:underline font-medium>
+        «Text 7» 6
+        «:» 1
+      <span class=>
+        «May Śrī Nityānanda Rāma » 229
+  <div id=bb1048925 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1048925 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/8/ class=text-vb-link hover:underline font-medium>
+        «Text 8» 6
+        «:» 1
+      <span class=>
+        «I surrender unto the lot» 269
+  <div id=bb1048929 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1048929 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/9/ class=text-vb-link hover:underline font-medium>
+        «Text 9» 6
+        «:» 1
+      <span class=>
+        «I offer my full obeisanc» 246
+  <div id=bb1048933 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1048933 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/10/ class=text-vb-link hover:underline font-medium>
+        «Text 10» 7
+        «:» 1
+      <span class=>
+        «I offer my full obeisanc» 306
+  <div id=bb1048937 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1048937 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/11/ class=text-vb-link hover:underline font-medium>
+        «Text 11» 7
+        «:» 1
+      <span class=>
+        «I offer my respectful ob» 272
+  <div id=bb1048941 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1048941 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/12/ class=text-vb-link hover:underline font-medium>
+        «Text 12» 7
+        «:» 1
+      <span class=>
+        «Lord Advaita Ācārya is t» 132
+  <div id=bb1048945 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1048945 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/13/ class=text-vb-link hover:underline font-medium>
+        «Text 13» 7
+        «:» 1
+      <span class=>
+        «Because He is nondiffere» 237
+  <div id=bb1048949 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1048949 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/14/ class=text-vb-link hover:underline font-medium>
+        «Text 14» 7
+        «:» 1
+      <span class=>
+        «I offer my obeisances un» 189
+  <div id=bb1048953 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1048953 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/15/ class=text-vb-link hover:underline font-medium>
+        «Text 15» 7
+        «:» 1
+      <span class=>
+        «Glory to the all-mercifu» 147
+  <div id=bb1048957 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1048957 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/16/ class=text-vb-link hover:underline font-medium>
+        «Text 16» 7
+        «:» 1
+      <span class=>
+        «In a temple of jewels in» 200
+  <div id=bb1048961 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1048961 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/17/ class=text-vb-link hover:underline font-medium>
+        «Text 17» 7
+        «:» 1
+      <span class=>
+        «Śrī Śrīla Gopīnātha, who» 250
+  <div id=bb1048965 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1048965 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/18/ class=text-vb-link hover:underline font-medium>
+        «Text 18» 7
+        «:» 1
+      <span class=>
+        «Glory to Śrī Caitanya an» 121
+  <div id=bb1048969 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1048969 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/19/ class=text-vb-link hover:underline font-medium>
+        «Text 19» 7
+        «:» 1
+      <span class=>
+        «These three Deities of V» 223
+  <div id=bb1048980 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1048980 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/20/ class=text-vb-link hover:underline font-medium>
+        «Text 20» 7
+        «:» 1
+      <span class=>
+        «In the beginning of this» 172
+  <div id=bb1048984 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1048984 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/21/ class=text-vb-link hover:underline font-medium>
+        «Text 21» 7
+        «:» 1
+      <span class=>
+        «Such remembrance destroy» 98
+  <div id=bb1048988 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1048988 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/22/ class=text-vb-link hover:underline font-medium>
+        «Text 22» 7
+        «:» 1
+      <span class=>
+        «The invocation involves » 111
+  <div id=bb1048992 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1048992 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/23/ class=text-vb-link hover:underline font-medium>
+        «Text 23» 7
+        «:» 1
+      <span class=>
+        «The first two verses off» 120
+  <div id=bb1048996 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1048996 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/24/ class=text-vb-link hover:underline font-medium>
+        «Text 24» 7
+        «:» 1
+      <span class=>
+        «In the third verse I ind» 142
+  <div id=bb1049000 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1049000 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/25/ class=text-vb-link hover:underline font-medium>
+        «Text 25» 7
+        «:» 1
+      <span class=>
+        «In the fourth verse I ha» 131
+  <div id=bb1049004 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1049004 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/26/ class=text-vb-link hover:underline font-medium>
+        «Text 26» 7
+        «:» 1
+      <span class=>
+        «In that verse I have als» 172
+  <div id=bb1049008 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1049008 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/27/ class=text-vb-link hover:underline font-medium>
+        «Text 27» 7
+        «:» 1
+      <span class=>
+        «In these six verses I ha» 139
+  <div id=bb1049012 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1049012 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/28/ class=text-vb-link hover:underline font-medium>
+        «Text 28» 7
+        «:» 1
+      <span class=>
+        «The next two verses desc» 189
+  <div id=bb1049016 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1049016 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/29/ class=text-vb-link hover:underline font-medium>
+        «Text 29» 7
+        «:» 1
+      <span class=>
+        «These fourteen verses, t» 94
+  <div id=bb1049020 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1049020 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/30/ class=text-vb-link hover:underline font-medium>
+        «Text 30» 7
+        «:» 1
+      <span class=>
+        «I offer my obeisances un» 109
+  <div id=bb1049024 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1049024 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/31/ class=text-vb-link hover:underline font-medium>
+        «Text 31» 7
+        «:» 1
+      <span class=>
+        «I request all my Vaiṣṇav» 149
+  <div id=bb1049029 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1049029 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/32/ class=text-vb-link hover:underline font-medium>
+        «Text 32» 7
+        «:» 1
+      <span class=>
+        «Lord Kṛṣṇa enjoys by man» 170
+  <div id=bb1049033 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1049033 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/33/ class=text-vb-link hover:underline font-medium>
+        «Text 33» 7
+        «:» 1
+      <span class=>
+        «I therefore worship the » 108
+  <div id=bb1049037 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1049037 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/34/ class=text-vb-link hover:underline font-medium>
+        «Text 34» 7
+        «:» 1
+      <span class=>
+        «I offer my respectful ob» 197
+  <div id=bb1049044 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1049044 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/35/ class=text-vb-link hover:underline font-medium>
+        «Text 35» 7
+        «:» 1
+      <span class=>
+        «I first offer my respect» 132
+  <div id=bb1049051 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1049051 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/36/ class=text-vb-link hover:underline font-medium>
+        «Text 36» 7
+        «:» 1
+      <span class=>
+        «My instructing spiritual» 178
+  <div id=bb1049055 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1049055 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/37/ class=text-vb-link hover:underline font-medium>
+        «Text 37» 7
+        «:» 1
+      <span class=>
+        «These six are my instruc» 126
+  <div id=bb1049060 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1049060 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/38/ class=text-vb-link hover:underline font-medium>
+        «Text 38» 7
+        «:» 1
+      <span class=>
+        «There are innumerable de» 159
+  <div id=bb1049064 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1049064 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/39/ class=text-vb-link hover:underline font-medium>
+        «Text 39» 7
+        «:» 1
+      <span class=>
+        «Advaita Ācārya is the Lo» 122
+  <div id=bb1049068 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1049068 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/40/ class=text-vb-link hover:underline font-medium>
+        «Text 40» 7
+        «:» 1
+      <span class=>
+        «Śrīla Nityānanda Rāma is» 161
+  <div id=bb1049072 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1049072 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/41/ class=text-vb-link hover:underline font-medium>
+        «Text 41» 7
+        «:» 1
+      <span class=>
+        «I offer my respectful ob» 119
+  <div id=bb1049076 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1049076 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/42/ class=text-vb-link hover:underline font-medium>
+        «Text 42» 7
+        «:» 1
+      <span class=>
+        «Lord Śrī Kṛṣṇa Caitanya » 139
+  <div id=bb1049080 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1049080 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/43/ class=text-vb-link hover:underline font-medium>
+        «Text 43» 7
+        «:» 1
+      <span class=>
+        «Having offered obeisance» 120
+  <div id=bb1049085 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1049085 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/44/ class=text-vb-link hover:underline font-medium>
+        «Text 44» 7
+        «:» 1
+      <span class=>
+        «Although I know that my » 127
+  <div id=bb1049092 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1049092 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/45/ class=text-vb-link hover:underline font-medium>
+        «Text 45» 7
+        «:» 1
+      <span class=>
+        «According to the deliber» 182
+  <div id=bb1049097 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb1049097 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/cc/adi/1/46/ class=text-vb-link hover:underline font-medium>
+        «Text 46» 7
+        «:» 1
+      <span class=>
+        «“One should know the ācā» 180

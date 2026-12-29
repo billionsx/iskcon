@@ -1,0 +1,136 @@
+<section class=border-b border-vb-divider>
+  <div class=max-w-screen-xl mx-auto px-4 md:px-8 pt-8 md:pt-12 pb-8>
+    <div class=text-center>
+      <div >
+        <h1 class=text-[1.45em] md:text-[2.5em] leading-[1.15] md:leading-[1.08] font-medium tracking-[-0.01em]>
+          «Library» 7
+    <div class=mt-6 md:mt-9 flex flex-col items-center gap-4>
+      <div class=font-sans select-none>
+        <div class=flex flex-wrap justify-center gap-2 md:inline-flex md:flex-nowrap md:gap-0 md:bg-vb-body md:rounded-full md:p-1>
+          <a href=/en/library/ class=inline-flex items-center justify-center gap-1.5 h-9 md:h-10 px-4 md:px-5 rounded-full border md:border-0 text-sm w>
+            <span >
+              «Books» 5
+          <a href=/en/library/transcripts/ class=inline-flex items-center justify-center gap-1.5 h-9 md:h-10 px-4 md:px-5 rounded-full border md:border-0 text-sm w>
+            <span >
+              «Transcripts» 11
+            <span class=opacity-70 font-normal>
+              «(» 1
+              «3703» 4
+              «)» 1
+          <a href=/en/library/letters/ class=inline-flex items-center justify-center gap-1.5 h-9 md:h-10 px-4 md:px-5 rounded-full border md:border-0 text-sm w>
+            <span >
+              «Letters» 7
+            <span class=opacity-70 font-normal>
+              «(» 1
+              «6587» 4
+              «)» 1
+<div class=px-4 w-full max-w-screen-xl mx-auto md:px-8 mb-3 pt-6 pb-4 md:pt-10>
+  <div class=grid grid-cols-2 xs:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 mt-4>
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/bg/ class=>
+        <img alt=Bhagavad-gītā As It Is class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-bg.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «Bhagavad-gītā As It Is» 22
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/sb/ class=>
+        <img alt=Śrīmad-Bhāgavatam class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-sb-1.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «Śrīmad-Bhāgavatam» 17
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/cc/ class=>
+        <img alt=Śrī Caitanya-caritāmṛta class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-cc-adi.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «Śrī Caitanya-caritāmṛta» 23
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/noi/ class=>
+        <img alt=Nectar of Instruction class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-noi.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «Nectar of Instruction» 21
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/kb/ class=>
+        <img alt=Kṛṣṇa, the Supreme Personality of Godhead class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-kb.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «Kṛṣṇa, the Supreme Perso» 41
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/nod/ class=>
+        <img alt=The Nectar of Devotion class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-nod.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «The Nectar of Devotion» 22
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/iso/ class=>
+        <img alt=Śrī Īśopaniṣad class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-iso.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «Śrī Īśopaniṣad» 14
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/ssr/ class=>
+        <img alt=The Science of Self-Realization class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-ssr.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «The Science of Self-Real» 31
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/bbd/ class=>
+        <img alt=Beyond Birth and Death class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-bbd.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «Beyond Birth and Death» 22
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/bhakti/ class=>
+        <img alt=Bhakti: The Art of Eternal Love class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-bhakti.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «Bhakti: The Art of Etern» 31
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/bs/ class=>
+        <img alt=Śrī Brahma-saṁhitā class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-bs.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «Śrī Brahma-saṁhitā» 18
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/cat/ class=>
+        <img alt=Civilization and Transcendence class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-cat.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «Civilization and Transce» 30
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/josd/ class=>
+        <img alt=The Journey of Self-Discovery class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-josd.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «The Journey of Self-Disc» 29
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/owk/ class=>
+        <img alt=On the Way to Kṛṣṇa class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-owk.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «On the Way to Kṛṣṇa» 19
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/pop/ class=>
+        <img alt=The Path of Perfection class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-pop.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «The Path of Perfection» 22
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/poy/ class=>
+        <img alt=The Perfection of Yoga class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-poy.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «The Perfection of Yoga» 22
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/pqpa/ class=>
+        <img alt=Perfect Questions, Perfect Answers class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-pqpa.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «Perfect Questions, Perfe» 34
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/rv/ class=>
+        <img alt=Rāja-vidyā: The King of Knowledge class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-rv.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «Rāja-vidyā: The King of » 33
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/sc/ class=>
+        <img alt=A Second Chance class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-sc.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «A Second Chance» 15
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/tlc/ class=>
+        <img alt=Teachings of Lord Caitanya class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-tlc.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «Teachings of Lord Caitan» 26
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/tlk/ class=>
+        <img alt=Teachings of Lord Kapila class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-tlk.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «Teachings of Lord Kapila» 24
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/tqk/ class=>
+        <img alt=Teachings of Queen Kuntī class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-tqk.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «Teachings of Queen Kuntī» 24
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/lob/ class=>
+        <img alt=Light of the Bhāgavata class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-lob.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «Light of the Bhāgavata» 22
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/cabh/ class=>
+        <img alt=Chant and be happy class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-cabh.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «Chant and be happy» 18
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/spl/ class=>
+        <img alt=Śrīla Prabhupāda-līlāmṛta class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-spl-1.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «Śrīla Prabhupāda-līlāmṛt» 25
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/rkd/ class=>
+        <img alt=Rāmāyaṇa class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-rkd.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «Rāmāyaṇa» 8
+    <div class=my-3 text-center text-base>
+      <a href=/en/library/mbk/ class=>
+        <img alt=Mahābhārata - Retold by Kṛṣṇa Dharma dasa class=bg-amber-400 w-64 m-auto mb-3 shadow-lg shadow-black/20 src=/_next/image/?url=http%3A%2F%2F127.0.0.1%3A8000%2Fmedia%2Fimages%2Fen-mbk.2e16d0ba.fill-320x508.jpg&w=640&q=75>
+        «Mahābhārata - Retold by » 41

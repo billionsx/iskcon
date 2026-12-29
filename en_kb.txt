@@ -1,0 +1,400 @@
+<section class=border-b border-vb-divider>
+  <div class=max-w-screen-xl mx-auto px-4 md:px-8 pt-5 md:pt-6 pb-8>
+    <nav class=breadcrumb font-sans text-sm select-none mb-8 md:mb-14>
+      <ol >
+        <li class=inline>
+          <a href=/en/library/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Library» 7
+    <div class=text-center>
+      <div class=copy user-select-text>
+        <h1 class=text-[1.45em] md:text-[2.5em] leading-[1.15] md:leading-[1.08] font-medium tracking-[-0.01em]>
+          «Kṛṣṇa, the Supreme Perso» 41
+<div class=px-4 w-full max-w-screen-xl mx-auto md:px-8 mb-3 pt-6 pb-4 md:pt-10>
+  <div id=bb90624 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base text-center>
+      «A Summary Study of Śrīla» 67
+  <div id=bb90625 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base text-center>
+      «by His Divine Grace A. C» 56
+  <div id=bb90626 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base text-center>
+      «Founder-» 8
+      <em >
+        «Ācārya» 6
+      «of the International Soc» 54
+  <div id=bb86165 class=mb-4>
+    <a href=/en/library/kb/dedication/ class=text-vb-link hover:underline font-medium>
+      «Dedication» 10
+  <div id=bb86168 class=mb-4>
+    <a href=/en/library/kb/words-from-apple/ class=text-vb-link hover:underline font-medium>
+      «From Apple» 10
+  <div id=bb86187 class=mb-4>
+    <a href=/en/library/kb/preface/ class=text-vb-link hover:underline font-medium>
+      «Preface» 7
+  <div id=bb86210 class=mb-4>
+    <a href=/en/library/kb/introduction/ class=text-vb-link hover:underline font-medium>
+      «Introduction» 12
+  <div id=bb86234 class=mb-4>
+    <a href=/en/library/kb/1/ class=text-vb-link hover:underline font-medium>
+      «Chapter 1» 9
+      «: The Advent of Lord Kṛṣ» 26
+  <div id=bb86264 class=mb-4>
+    <a href=/en/library/kb/2/ class=text-vb-link hover:underline font-medium>
+      «Chapter 2» 9
+      «: Prayers by the Demigod» 52
+  <div id=bb86313 class=mb-4>
+    <a href=/en/library/kb/3/ class=text-vb-link hover:underline font-medium>
+      «Chapter 3» 9
+      «: The Birth of Lord Kṛṣṇ» 25
+  <div id=bb86347 class=mb-4>
+    <a href=/en/library/kb/4/ class=text-vb-link hover:underline font-medium>
+      «Chapter 4» 9
+      «: Kaṁsa Begins His Perse» 31
+  <div id=bb86363 class=mb-4>
+    <a href=/en/library/kb/5/ class=text-vb-link hover:underline font-medium>
+      «Chapter 5» 9
+      «: The Meeting of Nanda a» 35
+  <div id=bb86386 class=mb-4>
+    <a href=/en/library/kb/6/ class=text-vb-link hover:underline font-medium>
+      «Chapter 6» 9
+      «: Pūtanā Killed» 15
+  <div id=bb86405 class=mb-4>
+    <a href=/en/library/kb/7/ class=text-vb-link hover:underline font-medium>
+      «Chapter 7» 9
+      «: The Salvation of Tṛṇāv» 28
+  <div id=bb86422 class=mb-4>
+    <a href=/en/library/kb/8/ class=text-vb-link hover:underline font-medium>
+      «Chapter 8» 9
+      «: Vision of the Universa» 30
+  <div id=bb86445 class=mb-4>
+    <a href=/en/library/kb/9/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 9» 9
+      «: Mother Yaśodā Binds Lo» 32
+  <div id=bb86458 class=mb-4>
+    <a href=/en/library/kb/10/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 10» 10
+      «: The Deliverance of Nal» 45
+  <div id=bb86479 class=mb-4>
+    <a href=/en/library/kb/11/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 11» 10
+      «: Killing the Demons Vat» 43
+  <div id=bb86502 class=mb-4>
+    <a href=/en/library/kb/12/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 12» 10
+      «: The Killing of the Agh» 35
+  <div id=bb86525 class=mb-4>
+    <a href=/en/library/kb/13/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 13» 10
+      «: The Stealing of the Bo» 47
+  <div id=bb86554 class=mb-4>
+    <a href=/en/library/kb/14/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 14» 10
+      «: Prayers Offered by Lor» 46
+  <div id=bb86601 class=mb-4>
+    <a href=/en/library/kb/15/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 15» 10
+      «: The Killing of Dhenukā» 28
+  <div id=bb86620 class=mb-4>
+    <a href=/en/library/kb/16/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 16» 10
+      «: Subduing Kāliya» 17
+  <div id=bb86650 class=mb-4>
+    <a href=/en/library/kb/17/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 17» 10
+      «: Extinguishing the Fore» 31
+  <div id=bb86660 class=mb-4>
+    <a href=/en/library/kb/18/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 18» 10
+      «: Killing the Demon Pral» 32
+  <div id=bb86670 class=mb-4>
+    <a href=/en/library/kb/19/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 19» 10
+      «: Devouring the Forest F» 27
+  <div id=bb86676 class=mb-4>
+    <a href=/en/library/kb/20/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 20» 10
+      «: Description of Autumn» 23
+  <div id=bb86704 class=mb-4>
+    <a href=/en/library/kb/21/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 21» 10
+      «: The Gopīs Attracted by» 34
+  <div id=bb86723 class=mb-4>
+    <a href=/en/library/kb/22/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 22» 10
+      «: Stealing the Garments » 51
+  <div id=bb86741 class=mb-4>
+    <a href=/en/library/kb/23/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 23» 10
+      «: Delivering the Wives o» 64
+  <div id=bb86771 class=mb-4>
+    <a href=/en/library/kb/24/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 24» 10
+      «: Worshiping Govardhana » 28
+  <div id=bb86793 class=mb-4>
+    <a href=/en/library/kb/25/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 25» 10
+      «: Devastating Rainfall i» 35
+  <div id=bb86805 class=mb-4>
+    <a href=/en/library/kb/26/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 26» 10
+      «: Wonderful Kṛṣṇa» 17
+  <div id=bb86813 class=mb-4>
+    <a href=/en/library/kb/27/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 27» 10
+      «: Prayers by Indra, the » 38
+  <div id=bb86828 class=mb-4>
+    <a href=/en/library/kb/28/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 28» 10
+      «: Releasing Nanda Mahārā» 54
+  <div id=bb86842 class=mb-4>
+    <a href=/en/library/kb/29/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 29» 10
+      «: The Rāsa Dance: Introd» 30
+  <div id=bb86886 class=mb-4>
+    <a href=/en/library/kb/30/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 30» 10
+      «: Kṛṣṇa’s Hiding from th» 31
+  <div id=bb86900 class=mb-4>
+    <a href=/en/library/kb/31/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 31» 10
+      «: Songs by the Gopīs» 20
+  <div id=bb86911 class=mb-4>
+    <a href=/en/library/kb/32/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 32» 10
+      «: Kṛṣṇa Returns to the G» 28
+  <div id=bb86924 class=mb-4>
+    <a href=/en/library/kb/33/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 33» 10
+      «: Description of the Rās» 31
+  <div id=bb86956 class=mb-4>
+    <a href=/en/library/kb/34/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 34» 10
+      «: Vidyādhara Liberated a» 54
+  <div id=bb86975 class=mb-4>
+    <a href=/en/library/kb/35/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 35» 10
+      «: The Gopīs’ Feelings of» 35
+  <div id=bb86994 class=mb-4>
+    <a href=/en/library/kb/36/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 36» 10
+      «: Kaṁsa Sends Akrūra for» 30
+  <div id=bb87009 class=mb-4>
+    <a href=/en/library/kb/37/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 37» 10
+      «: Killing the Keśī Demon» 38
+  <div id=bb87020 class=mb-4>
+    <a href=/en/library/kb/38/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 38» 10
+      «: Akrūra’s Arrival in Vṛ» 31
+  <div id=bb87040 class=mb-4>
+    <a href=/en/library/kb/39/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 39» 10
+      «: Akrūra’s Return Journe» 77
+  <div id=bb87056 class=mb-4>
+    <a href=/en/library/kb/40/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 40» 10
+      «: Prayers by Akrūra» 19
+  <div id=bb87070 class=mb-4>
+    <a href=/en/library/kb/41/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 41» 10
+      «: Kṛṣṇa Enters Mathurā» 22
+  <div id=bb87084 class=mb-4>
+    <a href=/en/library/kb/42/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 42» 10
+      «: The Breaking of the Bo» 50
+  <div id=bb87100 class=mb-4>
+    <a href=/en/library/kb/43/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 43» 10
+      «: The Killing of the Ele» 42
+  <div id=bb87111 class=mb-4>
+    <a href=/en/library/kb/44/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 44» 10
+      «: The Killing of Kaṁsa» 22
+  <div id=bb87131 class=mb-4>
+    <a href=/en/library/kb/45/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 45» 10
+      «: Kṛṣṇa Recovers the Son» 39
+  <div id=bb87158 class=mb-4>
+    <a href=/en/library/kb/46/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 46» 10
+      «: Uddhava Visits Vṛndāva» 26
+  <div id=bb87181 class=mb-4>
+    <a href=/en/library/kb/47/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 47» 10
+      «: Delivery of the Messag» 47
+  <div id=bb87242 class=mb-4>
+    <a href=/en/library/kb/48/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 48» 10
+      «: Kṛṣṇa Pleases His Devo» 28
+  <div id=bb87262 class=mb-4>
+    <a href=/en/library/kb/49/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 49» 10
+      «: Ill-motivated Dhṛtarāṣ» 27
+  <div id=bb87279 class=mb-4>
+    <a href=/en/library/kb/50/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 50» 10
+      «: Kṛṣṇa Erects the Dvāra» 31
+  <div id=bb87303 class=mb-4>
+    <a href=/en/library/kb/51/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 51» 10
+      «: The Deliverance 	of Mu» 31
+  <div id=bb87339 class=mb-4>
+    <a href=/en/library/kb/52/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 52» 10
+      «: Kṛṣṇa, the Raṇacora» 21
+  <div id=bb87361 class=mb-4>
+    <a href=/en/library/kb/53/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 53» 10
+      «: Kṛṣṇa Kidnaps Rukmiṇī» 23
+  <div id=bb87380 class=mb-4>
+    <a href=/en/library/kb/54/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 54» 10
+      «: Kṛṣṇa Defeats All the » 65
+  <div id=bb87410 class=mb-4>
+    <a href=/en/library/kb/55/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 55» 10
+      «: Pradyumna Born to Kṛṣṇ» 37
+  <div id=bb87424 class=mb-4>
+    <a href=/en/library/kb/56/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 56» 10
+      «: The Story of the Syama» 35
+  <div id=bb87451 class=mb-4>
+    <a href=/en/library/kb/57/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 57» 10
+      «: The Killing of Satrāji» 40
+  <div id=bb87469 class=mb-4>
+    <a href=/en/library/kb/58/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 58» 10
+      «: Five Queens Married by» 30
+  <div id=bb87500 class=mb-4>
+    <a href=/en/library/kb/59/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 59» 10
+      «: The Deliverance of the» 41
+  <div id=bb87528 class=mb-4>
+    <a href=/en/library/kb/60/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 60» 10
+      «: Talks Between Kṛṣṇa an» 33
+  <div id=bb87571 class=mb-4>
+    <a href=/en/library/kb/61/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 61» 10
+      «: The Genealogy of the F» 38
+  <div id=bb87588 class=mb-4>
+    <a href=/en/library/kb/62/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 62» 10
+      «: The Meeting of Ūṣā and» 34
+  <div id=bb87608 class=mb-4>
+    <a href=/en/library/kb/63/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 63» 10
+      «: Lord Kṛṣṇa Fights with» 33
+  <div id=bb87638 class=mb-4>
+    <a href=/en/library/kb/64/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 64» 10
+      «: The Story of King Nṛga» 24
+  <div id=bb87658 class=mb-4>
+    <a href=/en/library/kb/65/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 65» 10
+      «: Lord Balarāma Visits V» 32
+  <div id=bb87675 class=mb-4>
+    <a href=/en/library/kb/66/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 66» 10
+      «: The Deliverance of Pau» 51
+  <div id=bb87695 class=mb-4>
+    <a href=/en/library/kb/67/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 67» 10
+      «: The Deliverance of Dvi» 36
+  <div id=bb87706 class=mb-4>
+    <a href=/en/library/kb/68/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 68» 10
+      «: The Marriage of Sāmba» 23
+  <div id=bb87724 class=mb-4>
+    <a href=/en/library/kb/69/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 69» 10
+      «: The Great Sage Nārada » 64
+  <div id=bb87745 class=mb-4>
+    <a href=/en/library/kb/70/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 70» 10
+      «: Lord Kṛṣṇa’s Daily Act» 31
+  <div id=bb87773 class=mb-4>
+    <a href=/en/library/kb/71/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 71» 10
+      «: Lord Kṛṣṇa in Indrapra» 33
+  <div id=bb87791 class=mb-4>
+    <a href=/en/library/kb/72/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 72» 10
+      «: The Liberation of King» 35
+  <div id=bb87813 class=mb-4>
+    <a href=/en/library/kb/73/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 73» 10
+      «: Lord Kṛṣṇa Returns to » 47
+  <div id=bb87825 class=mb-4>
+    <a href=/en/library/kb/74/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 74» 10
+      «: The Deliverance of Śiś» 29
+  <div id=bb87852 class=mb-4>
+    <a href=/en/library/kb/75/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 75» 10
+      «: Why Duryodhana Felt In» 67
+  <div id=bb87868 class=mb-4>
+    <a href=/en/library/kb/76/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 76» 10
+      «: The Battle Between Śāl» 58
+  <div id=bb87882 class=mb-4>
+    <a href=/en/library/kb/77/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 77» 10
+      «: The Deliverance of Śāl» 26
+  <div id=bb87899 class=mb-4>
+    <a href=/en/library/kb/78/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 78» 10
+      «: The Killing of Dantava» 54
+  <div id=bb87920 class=mb-4>
+    <a href=/en/library/kb/79/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 79» 10
+      «: The Liberation of Balv» 74
+  <div id=bb87939 class=mb-4>
+    <a href=/en/library/kb/80/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 80» 10
+      «: The Meeting of Lord Kṛ» 48
+  <div id=bb87964 class=mb-4>
+    <a href=/en/library/kb/81/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 81» 10
+      «: The Brāhmaṇa Sudāmā Bl» 43
+  <div id=bb87987 class=mb-4>
+    <a href=/en/library/kb/82/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 82» 10
+      «: Lord Kṛṣṇa and Balarām» 59
+  <div id=bb88021 class=mb-4>
+    <a href=/en/library/kb/83/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 83» 10
+      «: Draupadī Meets the Que» 36
+  <div id=bb88042 class=mb-4>
+    <a href=/en/library/kb/84/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 84» 10
+      «: Sacrificial Ceremonies» 46
+  <div id=bb88076 class=mb-4>
+    <a href=/en/library/kb/85/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 85» 10
+      «: Spiritual Instruction » 97
+  <div id=bb88111 class=mb-4>
+    <a href=/en/library/kb/86/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 86» 10
+      «: The Kidnapping of Subh» 79
+  <div id=bb88144 class=mb-4>
+    <a href=/en/library/kb/87/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 87» 10
+      «: Prayers by the Personi» 34
+  <div id=bb88298 class=mb-4>
+    <a href=/en/library/kb/88/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 88» 10
+      «: The Deliverance of Lor» 30
+  <div id=bb88339 class=mb-4>
+    <a href=/en/library/kb/89/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 89» 10
+      «: The Superexcellent Pow» 35
+  <div id=bb88386 class=mb-4>
+    <a href=/en/library/kb/90/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER 90» 10
+      «: Summary Description of» 46
+  <div id=bb88439 class=mb-4>
+    <a href=/en/library/kb/note-2nd-edition/ class=text-vb-link hover:underline font-medium>
+      «A Note About This Editio» 25
+  <div class=mt-10 flex justify-between>

@@ -1,0 +1,400 @@
+<section class=border-b border-vb-divider>
+  <div class=max-w-screen-xl mx-auto px-4 md:px-8 pt-5 md:pt-6 pb-8>
+    <nav class=breadcrumb font-sans text-sm select-none mb-8 md:mb-14>
+      <ol >
+        <li class=inline>
+          <a href=/en/library/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Library» 7
+          «/» 1
+        <li class=inline>
+          <a href=/en/library/ssr/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «The Science of Self-Real» 31
+    <div class=text-center>
+      <div class=copy user-select-text>
+        <p class=font-sans text-[0.8125rem] tracking-[0.16em] uppercase font-semibold text-vb-accent mb-2.5 md:mb-3>
+          «Chapter One» 11
+        <h1 class=text-[1.45em] md:text-[2.5em] leading-[1.15] md:leading-[1.08] font-medium tracking-[-0.01em]>
+          «Learning the Science of » 32
+<div class=px-4 w-full max-w-screen-xl mx-auto md:px-8 mb-3 pt-6 pb-4 md:pt-10>
+  <div id=bb96670 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <h2 class=mt-12 mb-8 text-center text-3xl>
+      «Seeing the Aim of Human » 28
+  <div id=bb96671 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify italic>
+      «“According to Vedic civi» 366
+  <div id=bb96672 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «This very important Kṛṣṇ» 465
+  <div id=bb96673 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «According to Vedic civil» 115
+      <em >
+        «Bhagavad-gītā,» 14
+      «which is accepted by all» 399
+  <div id=bb96674 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «Actually our position is» 966
+  <div id=bb96675 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «It is the duty of every » 739
+  <div id=bb96676 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «This Kṛṣṇa consciousness» 535
+  <div id=bb96677 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «We must always remember » 587
+  <div id=bb96678 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «Why is a man given a bet» 1016
+  <div id=bb96679 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «We are given this human » 677
+      <em >
+        «Bhagavad-gītā» 13
+      «very vividly describes h» 165
+  <div id=bb96680 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «In the» 6
+      <em >
+        «Bhagavad-gītā» 13
+      «it is also stated that t» 919
+      <em >
+        «Bhagavad-gītā» 13
+      «reminds such fortunate w» 173
+      <em >
+        «Bhagavad-gītā,» 14
+      «being misguided by» 18
+      <em >
+        «māyā» 4
+      «(illusion).» 11
+  <div id=bb96681 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «Birth in a well-to-do fa» 725
+  <div id=bb96682 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «The» 3
+      <em >
+        «Bhagavad-gītā» 13
+      «is the preliminary study» 198
+      <em >
+        «Bhagavad-gītā.» 14
+      «We are not meant to solv» 461
+  <div id=bb96683 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «The human body is an exc» 521
+  <div id=bb96684 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «There is certainly a gre» 1485
+      <em >
+        «Bhagavad-gītā.» 14
+      «There they are compared » 639
+      <a href=/en/library/bg/15/3-4/ class=text-vb-link hover:underline>
+        <em >
+          «Bhagavad-gītā» 13
+        «15.3-4» 6
+      «]» 1
+  <div id=bb96685 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «Neither the scientists n» 1784
+      <em >
+        «Bhagavad-gītā» 13
+      «as that eternal country » 78
+  <div id=bb96686 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «The beginning of our pre» 441
+      <em >
+        «Bhagavad-gītā» 13
+      «[15.5]: “One who is free» 280
+  <div id=bb96687 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «One who is convinced of » 351
+      <em >
+        «amūḍha,» 7
+      «as distinguished from» 21
+      <em >
+        «mūḍha,» 6
+      «or the foolish and ignor» 88
+  <div id=bb96688 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «And what is the nature o» 68
+      <em >
+        «Bhagavad-gītā» 13
+      «[15.6] as follows: “That» 153
+  <div id=bb96689 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «Although every place in » 267
+      <em >
+        «paramam,» 8
+      «or the supreme abode. Ev» 668
+      <em >
+        «Upaniṣads» 9
+      «thus: “There is no need » 334
+      <em >
+        «Hari-vaṁśa» 10
+      «the spiritual nature is » 311
+      <em >
+        «Brahma-saṁhitā» 14
+      «this conclusion is also » 814
+  <div id=bb96690 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «The Kṛṣṇa consciousness » 624
+      <em >
+        «Back to Godhead» 15
+      «and the other literature» 458
+      <em >
+        «mukti» 5
+      «) even during this prese» 389
+  <div id=bb96691 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <h2 class=mt-12 mb-8 text-center text-3xl>
+      «Your Original Consciousn» 50
+  <div id=bb96692 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify italic>
+      <em >
+        «“Your original conscious» 430
+  <div id=bb96693 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Ms. Nixon:» 10
+      «My first question is ver» 61
+  <div id=bb96694 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «Kṛṣṇa means God. We are » 263
+  <div id=bb96695 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Ms. Nixon:» 10
+      «How does Kṛṣṇa conscious» 57
+  <div id=bb96696 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «Kṛṣṇa consciousness is a» 178
+      <em >
+        «mahā-mantra –» 13
+      «Hare Kṛṣṇa, Hare Kṛṣṇa, » 674
+      <a href=/en/library/cc/madhya/22/107/ class=text-vb-link hover:underline>
+        <em >
+          «Caitanya-caritāmṛta» 19
+        «[» 1
+        <em >
+          «Madhya» 6
+        «22.107]» 7
+      «:» 1
+  <div id=bb96697 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base text-center italic>
+      <em >
+        «nitya-siddha kṛṣṇa-prema» 44
+        <br >
+        «śravaṇādi-śuddha-citte k» 35
+  <div id=bb96698 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «Kṛṣṇa consciousness is d» 351
+  <div id=bb96699 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Ms. Nixon:» 10
+      «What is the difference b» 76
+  <div id=bb96700 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «Christ consciousness is » 135
+      <em >
+        «–» 1
+      «the commandments of Jesu» 32
+      <em >
+        «–» 1
+      «they do not come to the » 54
+  <div id=bb96701 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Ms. Nixon:» 10
+      «What is unique about Kṛṣ» 61
+  <div id=bb96702 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «Primarily, religion mean» 258
+      <em >
+        «Śrīmad-Bhāgavatam» 17
+      «this is called a cheatin» 791
+  <div id=bb96703 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Ms. Nixon:» 10
+      «How can one tell a bona » 58
+  <div id=bb96704 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «Whoever teaches how to k» 582
+      <em >
+        «Bhagavad-gītā» 13
+      «and the» 7
+      <em >
+        «Śrīmad-Bhāgavatam.» 18
+      «They teach us that our o» 401
+      <em >
+        «Śrīmad-Bhāgavatam» 17
+      «[1.2.6] says,» 13
+  <div id=bb96705 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base text-center italic>
+      <em >
+        «sa vai puṁsāṁ paro dharm» 25
+        <br >
+        «yato bhaktir adhokṣaje» 22
+        <br >
+        «ahaituky apratihatā» 19
+        <br >
+        «yayātmā su-prasīdati» 20
+  <div id=bb96706 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «First-class religion tea» 149
+      <em >
+        «ahaituky apratihatā:» 20
+      «it cannot be checked by » 199
+  <div id=bb96707 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Ms. Nixon:» 10
+      «Do all paths lead to the» 34
+  <div id=bb96708 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «No. There are four class» 39
+      <em >
+        «karmīs,» 7
+      «the» 3
+      <em >
+        «jñānīs,» 7
+      «the» 3
+      <em >
+        «yogīs,» 6
+      «and the» 7
+      <em >
+        «bhaktas» 7
+      «– and each achieves a di» 41
+      <em >
+        «karmīs» 6
+      «work for some material p» 169
+      <em >
+        «karmīs.» 7
+      «A» 1
+      <em >
+        «jñānī» 5
+      «is a person who thinks, » 276
+      <em >
+        «Jñānīs» 6
+      «try to become immortal. » 147
+      <em >
+        «yogīs» 5
+      «try to acquire some myst» 77
+      <em >
+        «yogī» 4
+      «can become very small: i» 134
+      <em >
+        «yogī» 4
+      «is immediately accepted » 66
+      <em >
+        «yogīs» 5
+      «simply show some gymnast» 65
+      <em >
+        «yogī» 4
+      «has some power, which is» 59
+      <em >
+        «yogī» 4
+      «wants mystic power, the» 23
+      <em >
+        «jñānī» 5
+      «wants salvation from the» 50
+      <em >
+        «karmī» 5
+      «wants material profit. B» 30
+      <em >
+        «bhakta» 6
+      «– the devotee – doesn’t » 245
+  <div id=bb96709 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «When you come to this st» 74
+      <em >
+        «karmī,» 6
+      «the» 3
+      <em >
+        «jñānī,» 6
+      «nor the» 7
+      <em >
+        «yogī» 4
+      «can know God – only the» 23
+      <em >
+        «bhakta.» 7
+      «As Kṛṣṇa says in the» 20
+      <em >
+        «Bhagavad-gītā» 13
+      «[18.55],» 8
+      <em >
+        «bhaktyā mām abhijānāti:» 23
+      «“Only through the proces» 28
+      <em >
+        «bhakti» 6
+      «can one understand God.”» 101
+      <em >
+        «bhakti.» 7
+      «If you are interested in» 129
+  <div id=bb96710 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Ms. Nixon:» 10
+      «What transformation does» 50
+  <div id=bb96711 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «No transformation – your» 391
+  <div id=bb96712 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Ms. Nixon:» 10
+      «Can one function better » 63
+  <div id=bb96713 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «Yes, you can see that my» 127
+      <em >
+        «–» 1
+      «they’ll never be attacke» 198
+      <em >
+        «–» 1
+      «nice fruits, vegetables,» 285
+  <div id=bb96714 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      «Civilized men know the a» 860
+  <div id=bb96715 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Ms. Nixon:» 10
+      «No, I agree with you one» 83
+      <em >
+        «Vedas» 5
+      «be taken symbolically as» 43
+  <div id=bb96716 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Śrīla Prabhupāda:» 17
+      «No. They must be taken a» 87
+      <em >
+        «Bhagavad-gītā As It Is.» 23
+  <div id=bb96717 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >
+        «Ms. Nixon:» 10
+      «Are you attempting to re» 77
+      <em >
+        «Gītā» 4
+      «mentions the caste syste» 27
+  <div id=bb96718 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+      <strong >

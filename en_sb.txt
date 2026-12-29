@@ -1,0 +1,53 @@
+<section class=border-b border-vb-divider>
+  <div class=max-w-screen-xl mx-auto px-4 md:px-8 pt-5 md:pt-6 pb-8>
+    <nav class=breadcrumb font-sans text-sm select-none mb-8 md:mb-14>
+      <ol >
+        <li class=inline>
+          <a href=/en/library/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Library» 7
+    <div class=text-center>
+      <div class=copy user-select-text>
+        <h1 class=text-[1.45em] md:text-[2.5em] leading-[1.15] md:leading-[1.08] font-medium tracking-[-0.01em]>
+          «Śrīmad-Bhāgavatam» 17
+<div class=px-4 w-full max-w-screen-xl mx-auto md:px-8 mb-3 pt-6 pb-4 md:pt-10>
+  <div id=bb8916 class=mb-4>
+    <a href=/en/library/sb/1/ class=text-vb-link hover:underline font-medium>
+      «Canto 1: Creation» 17
+  <div id=bb9265 class=mb-4>
+    <a href=/en/library/sb/2/ class=text-vb-link hover:underline font-medium>
+      «Canto 2: The Cosmic Mani» 33
+  <div id=bb9478 class=mb-4>
+    <a href=/en/library/sb/3/ class=text-vb-link hover:underline font-medium>
+      «Canto 3: The Status Quo» 23
+  <div id=bb9725 class=mb-4>
+    <a href=/en/library/sb/4/ class=text-vb-link hover:underline font-medium>
+      «Canto 4: The Creation of» 41
+  <div id=bb9889 class=mb-4>
+    <a href=/en/library/sb/5/ class=text-vb-link hover:underline font-medium>
+      «Canto 5: The Creative Im» 29
+  <div id=bb10119 class=mb-4>
+    <a href=/en/library/sb/6/ class=text-vb-link hover:underline font-medium>
+      «Canto 6: Prescribed Duti» 38
+  <div id=bb10311 class=mb-4>
+    <a href=/en/library/sb/7/ class=text-vb-link hover:underline font-medium>
+      «Canto 7: The Science of » 27
+  <div id=bb10613 class=mb-4>
+    <a href=/en/library/sb/8/ class=text-vb-link hover:underline font-medium>
+      «Canto 8: Withdrawal of t» 43
+  <div id=bb10897 class=mb-4>
+    <a href=/en/library/sb/9/ class=text-vb-link hover:underline font-medium>
+      «Canto 9: Liberation» 19
+  <div id=bb11202 class=mb-4>
+    <a href=/en/library/sb/10/ class=text-vb-link hover:underline font-medium>
+      «Canto 10: The Summum Bon» 26
+  <div id=bb11389 class=mb-4>
+    <a href=/en/library/sb/11/ class=text-vb-link hover:underline font-medium>
+      «Canto 11: General Histor» 25
+  <div id=bb11605 class=mb-4>
+    <a href=/en/library/sb/12/ class=text-vb-link hover:underline font-medium>
+      «Canto 12: The Age of Det» 34
+  <div class=mt-10 flex justify-between>
+    <a href=/en/library/bg/ class=inline-flex font-sans items-center px-4 py-2 mr-4 text-base font-medium bg-vb-header-top/30 hover:bg-vb-header-top>
+      «Bhagavad-gītā As It Is» 22
+    <a href=/en/library/cc/ class=inline-flex font-sans items-center px-4 py-2 text-base font-medium bg-vb-header-top/30 hover:bg-vb-header-top/50 b>
+      «Śrī Caitanya-caritāmṛta» 23

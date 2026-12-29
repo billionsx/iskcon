@@ -1,0 +1,400 @@
+<section class=border-b border-vb-divider>
+  <div class=max-w-screen-xl mx-auto px-4 md:px-8 pt-5 md:pt-6 pb-8>
+    <nav class=breadcrumb font-sans text-sm select-none mb-8 md:mb-14>
+      <ol >
+        <li class=inline>
+          <a href=/en/library/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Library» 7
+          «/» 1
+        <li class=inline>
+          <a href=/en/library/bg/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Bhagavad-gītā As It Is» 22
+    <div class=text-center>
+      <div class=copy user-select-text>
+        <p class=font-sans text-[0.8125rem] tracking-[0.16em] uppercase font-semibold text-vb-accent mb-2.5 md:mb-3>
+          «Chapter Two» 11
+        <h1 class=text-[1.45em] md:text-[2.5em] leading-[1.15] md:leading-[1.08] font-medium tracking-[-0.01em]>
+          «Contents of the Gītā Sum» 31
+<div class=px-4 w-full max-w-screen-xl mx-auto md:px-8 mb-3 pt-6 pb-4 md:pt-10>
+  <div id=bb396 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb396 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/1/ class=text-vb-link hover:underline font-medium>
+        «TEXT 1» 6
+        «:» 1
+      <span class=>
+        «Sañjaya said: Seeing Arj» 138
+  <div id=bb402 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb402 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/2/ class=text-vb-link hover:underline font-medium>
+        «TEXT 2» 6
+        «:» 1
+      <span class=>
+        «The Supreme Personality » 220
+  <div id=bb419 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb419 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/3/ class=text-vb-link hover:underline font-medium>
+        «TEXT 3» 6
+        «:» 1
+      <span class=>
+        «O son of Pṛthā, do not y» 155
+  <div id=bb424 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb424 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/4/ class=text-vb-link hover:underline font-medium>
+        «TEXT 4» 6
+        «:» 1
+      <span class=>
+        «Arjuna said: O killer of» 155
+  <div id=bb430 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb430 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/5/ class=text-vb-link hover:underline font-medium>
+        «TEXT 5» 6
+        «:» 1
+      <span class=>
+        «It would be better to li» 261
+  <div id=bb435 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb435 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/6/ class=text-vb-link hover:underline font-medium>
+        «TEXT 6» 6
+        «:» 1
+      <span class=>
+        «Nor do we know which is » 198
+  <div id=bb440 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb440 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/7/ class=text-vb-link hover:underline font-medium>
+        «TEXT 7» 6
+        «:» 1
+      <span class=>
+        «Now I am confused about » 243
+  <div id=bb447 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb447 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/8/ class=text-vb-link hover:underline font-medium>
+        «TEXT 8» 6
+        «:» 1
+      <span class=>
+        «I can find no means to d» 207
+  <div id=bb459 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb459 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/9/ class=text-vb-link hover:underline font-medium>
+        «TEXT 9» 6
+        «:» 1
+      <span class=>
+        «Sañjaya said: Having spo» 122
+  <div id=bb465 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb465 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/10/ class=text-vb-link hover:underline font-medium>
+        «TEXT 10» 7
+        «:» 1
+      <span class=>
+        «O descendant of Bharata,» 142
+  <div id=bb470 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb470 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/11/ class=text-vb-link hover:underline font-medium>
+        «TEXT 11» 7
+        «:» 1
+      <span class=>
+        «The Supreme Personality » 187
+  <div id=bb476 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb476 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/12/ class=text-vb-link hover:underline font-medium>
+        «TEXT 12» 7
+        «:» 1
+      <span class=>
+        «Never was there a time w» 121
+  <div id=bb485 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb485 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/13/ class=text-vb-link hover:underline font-medium>
+        «TEXT 13» 7
+        «:» 1
+      <span class=>
+        «As the embodied soul con» 194
+  <div id=bb492 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb492 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/14/ class=text-vb-link hover:underline font-medium>
+        «TEXT 14» 7
+        «:» 1
+      <span class=>
+        «O son of Kuntī, the nonp» 296
+  <div id=bb498 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb498 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/15/ class=text-vb-link hover:underline font-medium>
+        «TEXT 15» 7
+        «:» 1
+      <span class=>
+        «O best among men [Arjuna» 144
+  <div id=bb503 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb503 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/16/ class=text-vb-link hover:underline font-medium>
+        «TEXT 16» 7
+        «:» 1
+      <span class=>
+        «Those who are seers of t» 225
+  <div id=bb509 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb509 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/17/ class=text-vb-link hover:underline font-medium>
+        «TEXT 17» 7
+        «:» 1
+      <span class=>
+        «That which pervades the » 122
+  <div id=bb525 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb525 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/18/ class=text-vb-link hover:underline font-medium>
+        «TEXT 18» 7
+        «:» 1
+      <span class=>
+        «The material body of the» 149
+  <div id=bb530 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb530 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/19/ class=text-vb-link hover:underline font-medium>
+        «TEXT 19» 7
+        «:» 1
+      <span class=>
+        «Neither he who thinks th» 131
+  <div id=bb535 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb535 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/20/ class=text-vb-link hover:underline font-medium>
+        «TEXT 20» 7
+        «:» 1
+      <span class=>
+        «For the soul there is ne» 233
+  <div id=bb547 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb547 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/21/ class=text-vb-link hover:underline font-medium>
+        «TEXT 21» 7
+        «:» 1
+      <span class=>
+        «O Pārtha, how can a pers» 136
+  <div id=bb552 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb552 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/22/ class=text-vb-link hover:underline font-medium>
+        «TEXT 22» 7
+        «:» 1
+      <span class=>
+        «As a person puts on new » 137
+  <div id=bb561 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb561 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/23/ class=text-vb-link hover:underline font-medium>
+        «TEXT 23» 7
+        «:» 1
+      <span class=>
+        «The soul can never be cu» 120
+  <div id=bb567 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb567 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/24/ class=text-vb-link hover:underline font-medium>
+        «TEXT 24» 7
+        «:» 1
+      <span class=>
+        «This individual soul is » 174
+  <div id=bb573 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb573 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/25/ class=text-vb-link hover:underline font-medium>
+        «TEXT 25» 7
+        «:» 1
+      <span class=>
+        «It is said that the soul» 117
+  <div id=bb578 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb578 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/26/ class=text-vb-link hover:underline font-medium>
+        «TEXT 26» 7
+        «:» 1
+      <span class=>
+        «If, however, you think t» 151
+  <div id=bb584 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb584 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/27/ class=text-vb-link hover:underline font-medium>
+        «TEXT 27» 7
+        «:» 1
+      <span class=>
+        «One who has taken his bi» 169
+  <div id=bb590 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb590 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/28/ class=text-vb-link hover:underline font-medium>
+        «TEXT 28» 7
+        «:» 1
+      <span class=>
+        «All created beings are u» 164
+  <div id=bb596 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb596 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/29/ class=text-vb-link hover:underline font-medium>
+        «TEXT 29» 7
+        «:» 1
+      <span class=>
+        «Some look on the soul as» 170
+  <div id=bb605 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb605 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/30/ class=text-vb-link hover:underline font-medium>
+        «TEXT 30» 7
+        «:» 1
+      <span class=>
+        «O descendant of Bharata,» 122
+  <div id=bb610 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb610 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/31/ class=text-vb-link hover:underline font-medium>
+        «TEXT 31» 7
+        «:» 1
+      <span class=>
+        «Considering your specifi» 183
+  <div id=bb619 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb619 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/32/ class=text-vb-link hover:underline font-medium>
+        «TEXT 32» 7
+        «:» 1
+      <span class=>
+        «O Pārtha, happy are the » 136
+  <div id=bb627 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb627 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/33/ class=text-vb-link hover:underline font-medium>
+        «TEXT 33» 7
+        «:» 1
+      <span class=>
+        «If, however, you do not » 170
+  <div id=bb632 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb632 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/34/ class=text-vb-link hover:underline font-medium>
+        «TEXT 34» 7
+        «:» 1
+      <span class=>
+        «People will always speak» 100
+  <div id=bb638 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb638 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/35/ class=text-vb-link hover:underline font-medium>
+        «TEXT 35» 7
+        «:» 1
+      <span class=>
+        «The great generals who h» 173
+  <div id=bb643 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb643 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/36/ class=text-vb-link hover:underline font-medium>
+        «TEXT 36» 7
+        «:» 1
+      <span class=>
+        «Your enemies will descri» 111
+  <div id=bb648 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb648 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/37/ class=text-vb-link hover:underline font-medium>
+        «TEXT 37» 7
+        «:» 1
+      <span class=>
+        «O son of Kuntī, either y» 192
+  <div id=bb653 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb653 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/38/ class=text-vb-link hover:underline font-medium>
+        «TEXT 38» 7
+        «:» 1
+      <span class=>
+        «Do thou fight for the sa» 159
+  <div id=bb660 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb660 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/39/ class=text-vb-link hover:underline font-medium>
+        «TEXT 39» 7
+        «:» 1
+      <span class=>
+        «Thus far I have describe» 242
+  <div id=bb669 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb669 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/40/ class=text-vb-link hover:underline font-medium>
+        «TEXT 40» 7
+        «:» 1
+      <span class=>
+        «In this endeavor there i» 140
+  <div id=bb677 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb677 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/41/ class=text-vb-link hover:underline font-medium>
+        «TEXT 41» 7
+        «:» 1
+      <span class=>
+        «Those who are on this pa» 166
+  <div id=bb689 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb689 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/42-43/ class=text-vb-link hover:underline font-medium>
+        «TEXTS 42-43» 11
+        «:» 1
+      <span class=>
+        «Men of small knowledge a» 305
+  <div id=bb696 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb696 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/44/ class=text-vb-link hover:underline font-medium>
+        «TEXT 44» 7
+        «:» 1
+      <span class=>
+        «In the minds of those wh» 214
+  <div id=bb701 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb701 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/45/ class=text-vb-link hover:underline font-medium>
+        «TEXT 45» 7
+        «:» 1
+      <span class=>
+        «The Vedas deal mainly wi» 234
+  <div id=bb707 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb707 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/46/ class=text-vb-link hover:underline font-medium>
+        «TEXT 46» 7
+        «:» 1
+      <span class=>
+        «All purposes served by a» 185
+  <div id=bb715 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb715 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/47/ class=text-vb-link hover:underline font-medium>
+        «TEXT 47» 7
+        «:» 1
+      <span class=>
+        «You have a right to perf» 214
+  <div id=bb722 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb722 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/48/ class=text-vb-link hover:underline font-medium>
+        «TEXT 48» 7
+        «:» 1
+      <span class=>
+        «Steadfast in yoga, O Arj» 139
+  <div id=bb728 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb728 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/49/ class=text-vb-link hover:underline font-medium>
+        «TEXT 49» 7
+        «:» 1
+      <span class=>
+        «O Dhanañjaya, keep all a» 191
+  <div id=bb733 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb733 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/50/ class=text-vb-link hover:underline font-medium>
+        «TEXT 50» 7
+        «:» 1
+      <span class=>
+        «A man engaged in devotio» 155
+  <div id=bb738 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb738 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/51/ class=text-vb-link hover:underline font-medium>
+        «TEXT 51» 7
+        «:» 1
+      <span class=>
+        «By thus engaging in devo» 271
+  <div id=bb746 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb746 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/52/ class=text-vb-link hover:underline font-medium>
+        «TEXT 52» 7
+        «:» 1
+      <span class=>
+        «When your intelligence h» 155
+  <div id=bb754 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb754 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/53/ class=text-vb-link hover:underline font-medium>
+        «TEXT 53» 7
+        «:» 1
+      <span class=>
+        «When your mind is no lon» 190
+  <div id=bb759 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb759 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/54/ class=text-vb-link hover:underline font-medium>
+        «TEXT 54» 7
+        «:» 1
+      <span class=>
+        «Arjuna said: O Kṛṣṇa, wh» 187
+  <div id=bb765 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb765 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/55/ class=text-vb-link hover:underline font-medium>
+        «TEXT 55» 7
+        «:» 1
+      <span class=>
+        «The Supreme Personality » 287
+  <div id=bb771 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb771 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/bg/2/56/ class=text-vb-link hover:underline font-medium>
+        «TEXT 56» 7

@@ -1,0 +1,400 @@
+<section class=border-b border-vb-divider>
+  <div class=max-w-screen-xl mx-auto px-4 md:px-8 pt-5 md:pt-6 pb-8>
+    <nav class=breadcrumb font-sans text-sm select-none mb-8 md:mb-14>
+      <ol >
+        <li class=inline>
+          <a href=/en/library/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Library» 7
+          «/» 1
+        <li class=inline>
+          <a href=/en/library/sb/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Śrīmad-Bhāgavatam» 17
+          «/» 1
+        <li class=inline>
+          <a href=/en/library/sb/1/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Canto 1: Creation» 17
+          «/» 1
+        <li class=inline>
+          <a href=/en/library/sb/1/1/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «CHAPTER ONE: Questions b» 35
+    <div class=text-center>
+      <div class=copy user-select-text>
+        <h1 id=bb13392 class=text-[1.45em] md:text-[2.5em] leading-[1.15] md:leading-[1.08] font-medium tracking-[-0.01em]>
+          «ŚB 1.1.1» 8
+<div class=px-4 w-full max-w-screen-xl mx-auto md:px-8 mb-3 pt-6 pb-4 md:pt-10>
+  <div >
+    <div class=av-devanagari>
+      <h2 class=text-center em-leading-5 em-text-xl font-bold em-mb-4 hidden>
+        «Devanagari» 10
+      <div id=bb554882 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-lg text-center>
+          «ॐ नमो भगवते वासुदेवाय» 21
+          <br >
+          «जन्माद्यस्य यतोऽन्वयादित» 51
+          <br >
+          «तेने ब्रह्म हृदा य आदिकव» 47
+          <br >
+          «तेजोवारिमृदां यथा विनिमय» 45
+          <br >
+          «धाम्ना स्वेन सदा निरस्तक» 50
+    <div class=av-verse_text>
+      <h2 class=text-center em-leading-5 em-text-xl font-bold em-mb-4 hidden>
+        «Verse text» 10
+      <div id=bb13393 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base text-center italic>
+          «oṁ namo bhagavate vāsude» 28
+          <br >
+          <em >
+            «janmādy asya yato ’nvayā» 59
+            <br >
+            «tene brahma hṛdā ya ādi-» 51
+            <br >
+            «tejo-vāri-mṛdāṁ yathā vi» 52
+            <br >
+            «dhāmnā svena sadā nirast» 54
+    <div class=av-synonyms>
+      <h2 class=text-center em-leading-5 em-text-xl font-bold em-mb-4>
+        «Synonyms» 8
+      <div id=bb13394 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base text-justify>
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=om class=text-vb-link hover:underline>
+              <em >
+                «om» 2
+            «—» 1
+            <span class=inline>
+              «O my Lord» 9
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=namaḥ class=text-vb-link hover:underline>
+              <em >
+                «namaḥ» 5
+            «—» 1
+            <span class=inline>
+              «offering my obeisances» 22
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=bhagavate class=text-vb-link hover:underline>
+              <em >
+                «bhagavate» 9
+            «—» 1
+            <span class=inline>
+              «unto the Personality of » 31
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=vāsudevāya class=text-vb-link hover:underline>
+              <em >
+                «vāsudevāya» 10
+            «—» 1
+            <span class=inline>
+              «unto Vāsudeva (the son o» 73
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=janma class=text-vb-link hover:underline>
+              <em >
+                «janma» 5
+            «-» 1
+            <a href=/en/search/synonyms/?original=ādi class=text-vb-link hover:underline>
+              <em >
+                «ādi» 3
+            «—» 1
+            <span class=inline>
+              «creation, sustenance and» 36
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=asya class=text-vb-link hover:underline>
+              <em >
+                «asya» 4
+            «—» 1
+            <span class=inline>
+              «of the manifested univer» 27
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=yataḥ class=text-vb-link hover:underline>
+              <em >
+                «yataḥ» 5
+            «—» 1
+            <span class=inline>
+              «from whom» 9
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=anvayāt class=text-vb-link hover:underline>
+              <em >
+                «anvayāt» 7
+            «—» 1
+            <span class=inline>
+              «directly» 8
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=itarataḥ class=text-vb-link hover:underline>
+              <em >
+                «itarataḥ» 8
+            «—» 1
+            <span class=inline>
+              «indirectly» 10
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=ca class=text-vb-link hover:underline>
+              <em >
+                «ca» 2
+            «—» 1
+            <span class=inline>
+              «and» 3
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=artheṣu class=text-vb-link hover:underline>
+              <em >
+                «artheṣu» 7
+            «—» 1
+            <span class=inline>
+              «purposes» 8
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=abhijñaḥ class=text-vb-link hover:underline>
+              <em >
+                «abhijñaḥ» 8
+            «—» 1
+            <span class=inline>
+              «fully cognizant» 15
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=sva class=text-vb-link hover:underline>
+              <em >
+                «sva» 3
+            «-» 1
+            <a href=/en/search/synonyms/?original=rāṭ class=text-vb-link hover:underline>
+              <em >
+                «rāṭ» 3
+            «—» 1
+            <span class=inline>
+              «fully independent» 17
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=tene class=text-vb-link hover:underline>
+              <em >
+                «tene» 4
+            «—» 1
+            <span class=inline>
+              «imparted» 8
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=brahma class=text-vb-link hover:underline>
+              <em >
+                «brahma» 6
+            «—» 1
+            <span class=inline>
+              «the Vedic knowledge» 19
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=hṛdā class=text-vb-link hover:underline>
+              <em >
+                «hṛdā» 4
+            «—» 1
+            <span class=inline>
+              «consciousness of the hea» 26
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=yaḥ class=text-vb-link hover:underline>
+              <em >
+                «yaḥ» 3
+            «—» 1
+            <span class=inline>
+              «one who» 7
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=ādi class=text-vb-link hover:underline>
+              <em >
+                «ādi» 3
+            «-» 1
+            <a href=/en/search/synonyms/?original=kavaye class=text-vb-link hover:underline>
+              <em >
+                «kavaye» 6
+            «—» 1
+            <span class=inline>
+              «unto the original create» 31
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=muhyanti class=text-vb-link hover:underline>
+              <em >
+                «muhyanti» 8
+            «—» 1
+            <span class=inline>
+              «are illusioned» 14
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=yat class=text-vb-link hover:underline>
+              <em >
+                «yat» 3
+            «—» 1
+            <span class=inline>
+              «about whom» 10
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=sūrayaḥ class=text-vb-link hover:underline>
+              <em >
+                «sūrayaḥ» 7
+            «—» 1
+            <span class=inline>
+              «great sages and demigods» 24
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=tejaḥ class=text-vb-link hover:underline>
+              <em >
+                «tejaḥ» 5
+            «—» 1
+            <span class=inline>
+              «fire» 4
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=vāri class=text-vb-link hover:underline>
+              <em >
+                «vāri» 4
+            «—» 1
+            <span class=inline>
+              «water» 5
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=mṛdām class=text-vb-link hover:underline>
+              <em >
+                «mṛdām» 5
+            «—» 1
+            <span class=inline>
+              «earth» 5
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=yathā class=text-vb-link hover:underline>
+              <em >
+                «yathā» 5
+            «—» 1
+            <span class=inline>
+              «as much as» 10
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=vinimayaḥ class=text-vb-link hover:underline>
+              <em >
+                «vinimayaḥ» 9
+            «—» 1
+            <span class=inline>
+              «action and reaction» 19
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=yatra class=text-vb-link hover:underline>
+              <em >
+                «yatra» 5
+            «—» 1
+            <span class=inline>
+              «whereupon» 9
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=tri class=text-vb-link hover:underline>
+              <em >
+                «tri» 3
+            «-» 1
+            <a href=/en/search/synonyms/?original=sargaḥ class=text-vb-link hover:underline>
+              <em >
+                «sargaḥ» 6
+            «—» 1
+            <span class=inline>
+              «three modes of creation,» 43
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=amṛṣā class=text-vb-link hover:underline>
+              <em >
+                «amṛṣā» 5
+            «—» 1
+            <span class=inline>
+              «almost factual» 14
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=dhāmnā class=text-vb-link hover:underline>
+              <em >
+                «dhāmnā» 6
+            «—» 1
+            <span class=inline>
+              «along with all transcend» 43
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=svena class=text-vb-link hover:underline>
+              <em >
+                «svena» 5
+            «—» 1
+            <span class=inline>
+              «self-sufficiently» 17
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=sadā class=text-vb-link hover:underline>
+              <em >
+                «sadā» 4
+            «—» 1
+            <span class=inline>
+              «always» 6
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=nirasta class=text-vb-link hover:underline>
+              <em >
+                «nirasta» 7
+            «—» 1
+            <span class=inline>
+              «negation by absence» 19
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=kuhakam class=text-vb-link hover:underline>
+              <em >
+                «kuhakam» 7
+            «—» 1
+            <span class=inline>
+              «illusion» 8
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=satyam class=text-vb-link hover:underline>
+              <em >
+                «satyam» 6
+            «—» 1
+            <span class=inline>
+              «truth» 5
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=param class=text-vb-link hover:underline>
+              <em >
+                «param» 5
+            «—» 1
+            <span class=inline>
+              «absolute» 8
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=dhīmahi class=text-vb-link hover:underline>
+              <em >
+                «dhīmahi» 7
+            «—» 1
+            <span class=inline>
+              «I do meditate upon» 18
+            «.» 1
+    <div class=av-translation>
+      <h2 class=text-center em-leading-5 em-text-xl font-bold em-mb-4>
+        «Translation» 11
+      <div id=bb13395 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+          <strong >
+            «O my Lord, Śrī Kṛṣṇa, so» 1089
+    <div class=av-purport>
+      <h2 class=text-center em-leading-5 em-text-xl font-bold em-mb-4>
+        «Purport» 7
+      <div id=bb13396 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+          «Obeisances unto the Pers» 466
+          <em >
+            «Kṛṣṇa-sandarbha.» 16
+          «And Brahmā, the original» 113
+          <em >
+            «Brahma-saṁhitā.» 15
+          «In an» 5
+          <em >
+            «Upaniṣad» 8
+          «in the» 6
+          <em >
+            «Sāma-veda,» 10
+          «it is also stated that L» 363
+          <em >
+            «Bhagavad-gītā,» 14
+          «in many places, the Lord» 182
+          <em >

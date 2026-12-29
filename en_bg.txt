@@ -1,0 +1,103 @@
+<section class=border-b border-vb-divider>
+  <div class=max-w-screen-xl mx-auto px-4 md:px-8 pt-5 md:pt-6 pb-8>
+    <nav class=breadcrumb font-sans text-sm select-none mb-8 md:mb-14>
+      <ol >
+        <li class=inline>
+          <a href=/en/library/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Library» 7
+    <div class=text-center>
+      <div class=copy user-select-text>
+        <h1 class=text-[1.45em] md:text-[2.5em] leading-[1.15] md:leading-[1.08] font-medium tracking-[-0.01em]>
+          «Bhagavad-gītā As It Is» 22
+<div class=px-4 w-full max-w-screen-xl mx-auto md:px-8 mb-3 pt-6 pb-4 md:pt-10>
+  <div id=bb2 class=mb-4>
+    <a href=/en/library/bg/setting-the-scene/ class=text-vb-link hover:underline font-medium>
+      «Setting the Scene» 17
+  <div id=bb21 class=mb-4>
+    <a href=/en/library/bg/dedication/ class=text-vb-link hover:underline font-medium>
+      «Dedication» 10
+  <div id=bb23 class=mb-4>
+    <a href=/en/library/bg/preface/ class=text-vb-link hover:underline font-medium>
+      «Preface» 7
+  <div id=bb31 class=mb-4>
+    <a href=/en/library/bg/introduction/ class=text-vb-link hover:underline font-medium>
+      «Introduction» 12
+  <div id=bb179 class=mb-4>
+    <a href=/en/library/bg/1/ class=text-vb-link hover:underline font-medium>
+      «Chapter One» 11
+      «: Observing the Armies o» 55
+  <div id=bb394 class=mb-4>
+    <a href=/en/library/bg/2/ class=text-vb-link hover:underline font-medium>
+      «Chapter Two» 11
+      «: Contents of the Gītā S» 33
+  <div id=bb869 class=mb-4>
+    <a href=/en/library/bg/3/ class=text-vb-link hover:underline font-medium>
+      «Chapter Three» 13
+      «: Karma-yoga» 12
+  <div id=bb1120 class=mb-4>
+    <a href=/en/library/bg/4/ class=text-vb-link hover:underline font-medium>
+      «Chapter Four» 12
+      «: Transcendental Knowled» 26
+  <div id=bb1374 class=mb-4>
+    <a href=/en/library/bg/5/ class=text-vb-link hover:underline font-medium>
+      «Chapter Five» 12
+      «: Karma-yoga – Action in» 44
+  <div id=bb1549 class=mb-4>
+    <a href=/en/library/bg/6/ class=text-vb-link hover:underline font-medium>
+      «Chapter Six» 11
+      «: Dhyāna-yoga» 13
+  <div id=bb1843 class=mb-4>
+    <a href=/en/library/bg/7/ class=text-vb-link hover:underline font-medium>
+      «Chapter Seven» 13
+      «: Knowledge of the Absol» 27
+  <div id=bb2083 class=mb-4>
+    <a href=/en/library/bg/8/ class=text-vb-link hover:underline font-medium>
+      «Chapter Eight» 13
+      «: Attaining the Supreme» 23
+  <div id=bb2250 class=mb-4>
+    <a href=/en/library/bg/9/ class=text-vb-link hover:underline font-medium>
+      «Chapter Nine» 12
+      «: The Most Confidential » 33
+  <div id=bb2493 class=mb-4>
+    <a href=/en/library/bg/10/ class=text-vb-link hover:underline font-medium>
+      «Chapter Ten» 11
+      «: The Opulence of the Ab» 30
+  <div id=bb2762 class=mb-4>
+    <a href=/en/library/bg/11/ class=text-vb-link hover:underline font-medium>
+      «Chapter Eleven» 14
+      «: The Universal Form» 20
+  <div id=bb3063 class=mb-4>
+    <a href=/en/library/bg/12/ class=text-vb-link hover:underline font-medium>
+      «Chapter Twelve» 14
+      «: Devotional Service» 20
+  <div id=bb3174 class=mb-4>
+    <a href=/en/library/bg/13/ class=text-vb-link hover:underline font-medium>
+      «Chapter Thirteen» 16
+      «: Nature, the Enjoyer an» 39
+  <div id=bb3366 class=mb-4>
+    <a href=/en/library/bg/14/ class=text-vb-link hover:underline font-medium>
+      «Chapter Fourteen» 16
+      «: The Three Modes of Mat» 36
+  <div id=bb3503 class=mb-4>
+    <a href=/en/library/bg/15/ class=text-vb-link hover:underline font-medium>
+      «Chapter Fifteen» 15
+      «: The Yoga of the Suprem» 32
+  <div id=bb3624 class=mb-4>
+    <a href=/en/library/bg/16/ class=text-vb-link hover:underline font-medium>
+      «Chapter Sixteen» 15
+      «: The Divine and Demonia» 33
+  <div id=bb3750 class=mb-4>
+    <a href=/en/library/bg/17/ class=text-vb-link hover:underline font-medium>
+      «Chapter Seventeen» 17
+      «: The Divisions of Faith» 24
+  <div id=bb3890 class=mb-4>
+    <a href=/en/library/bg/18/ class=text-vb-link hover:underline font-medium>
+      «Chapter Eighteen» 16
+      «: Conclusion – The Perfe» 45
+  <div id=bb4297 class=mb-4>
+    <a href=/en/library/bg/note-2nd-edition/ class=text-vb-link hover:underline font-medium>
+      «A Note About the Second » 31
+  <div class=mt-10 flex justify-between>
+    <div >
+    <a href=/en/library/sb/ class=inline-flex font-sans items-center px-4 py-2 text-base font-medium bg-vb-header-top/30 hover:bg-vb-header-top/50 b>
+      «Śrīmad-Bhāgavatam» 17

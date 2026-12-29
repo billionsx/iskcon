@@ -1,0 +1,207 @@
+<section class=border-b border-vb-divider>
+  <div class=max-w-screen-xl mx-auto px-4 md:px-8 pt-5 md:pt-6 pb-8>
+    <nav class=breadcrumb font-sans text-sm select-none mb-8 md:mb-14>
+      <ol >
+        <li class=inline>
+          <a href=/en/library/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Library» 7
+          «/» 1
+        <li class=inline>
+          <a href=/en/library/bg/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Bhagavad-gītā As It Is» 22
+          «/» 1
+        <li class=inline>
+          <a href=/en/library/bg/2/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Chapter Two: Contents of» 44
+    <div class=text-center>
+      <div class=copy user-select-text>
+        <h1 id=bb485 class=text-[1.45em] md:text-[2.5em] leading-[1.15] md:leading-[1.08] font-medium tracking-[-0.01em]>
+          «Bg. 2.13» 8
+<div class=px-4 w-full max-w-screen-xl mx-auto md:px-8 mb-3 pt-6 pb-4 md:pt-10>
+  <div >
+    <div class=av-devanagari>
+      <h2 class=text-center em-leading-5 em-text-xl font-bold em-mb-4 hidden>
+        «Devanagari» 10
+      <div id=bb567937 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-lg text-center>
+          «देहिनोऽस्मिन्यथा देहे कौ» 40
+          <br >
+          «तथा देहान्तरप्राप्तिर्धी» 48
+    <div class=av-verse_text>
+      <h2 class=text-center em-leading-5 em-text-xl font-bold em-mb-4 hidden>
+        «Verse text» 10
+      <div id=bb486 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base text-center italic>
+          <em >
+            «dehino ’smin yathā dehe» 23
+            <br >
+            «kaumāraṁ yauvanaṁ jarā» 22
+            <br >
+            «tathā dehāntara-prāptir» 23
+            <br >
+            «dhīras tatra na muhyati» 23
+    <div class=av-synonyms>
+      <h2 class=text-center em-leading-5 em-text-xl font-bold em-mb-4>
+        «Synonyms» 8
+      <div id=bb487 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base text-justify>
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=dehinaḥ class=text-vb-link hover:underline>
+              <em >
+                «dehinaḥ» 7
+            «—» 1
+            <span class=inline>
+              «of the embodied» 15
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=asmin class=text-vb-link hover:underline>
+              <em >
+                «asmin» 5
+            «—» 1
+            <span class=inline>
+              «in this» 7
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=yathā class=text-vb-link hover:underline>
+              <em >
+                «yathā» 5
+            «—» 1
+            <span class=inline>
+              «as» 2
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=dehe class=text-vb-link hover:underline>
+              <em >
+                «dehe» 4
+            «—» 1
+            <span class=inline>
+              «in the body» 11
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=kaumāram class=text-vb-link hover:underline>
+              <em >
+                «kaumāram» 8
+            «—» 1
+            <span class=inline>
+              «boyhood» 7
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=yauvanam class=text-vb-link hover:underline>
+              <em >
+                «yauvanam» 8
+            «—» 1
+            <span class=inline>
+              «youth» 5
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=jarā class=text-vb-link hover:underline>
+              <em >
+                «jarā» 4
+            «—» 1
+            <span class=inline>
+              «old age» 7
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=tathā class=text-vb-link hover:underline>
+              <em >
+                «tathā» 5
+            «—» 1
+            <span class=inline>
+              «similarly» 9
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=deha class=text-vb-link hover:underline>
+              <em >
+                «deha» 4
+            «-» 1
+            <a href=/en/search/synonyms/?original=antara class=text-vb-link hover:underline>
+              <em >
+                «antara» 6
+            «—» 1
+            <span class=inline>
+              «of transference of the b» 27
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=prāptiḥ class=text-vb-link hover:underline>
+              <em >
+                «prāptiḥ» 7
+            «—» 1
+            <span class=inline>
+              «achievement» 11
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=dhīraḥ class=text-vb-link hover:underline>
+              <em >
+                «dhīraḥ» 6
+            «—» 1
+            <span class=inline>
+              «the sober» 9
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=tatra class=text-vb-link hover:underline>
+              <em >
+                «tatra» 5
+            «—» 1
+            <span class=inline>
+              «thereupon» 9
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=na class=text-vb-link hover:underline>
+              <em >
+                «na» 2
+            «—» 1
+            <span class=inline>
+              «never» 5
+            «;» 1
+          <span class=inline>
+            <a href=/en/search/synonyms/?original=muhyati class=text-vb-link hover:underline>
+              <em >
+                «muhyati» 7
+            «—» 1
+            <span class=inline>
+              «is deluded» 10
+            «.» 1
+    <div class=av-translation>
+      <h2 class=text-center em-leading-5 em-text-xl font-bold em-mb-4>
+        «Translation» 11
+      <div id=bb488 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+          <strong >
+            «As the embodied soul con» 194
+    <div class=av-purport>
+      <h2 class=text-center em-leading-5 em-text-xl font-bold em-mb-4>
+        «Purport» 7
+      <div id=bb489 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+          «Since every living entit» 1007
+      <div id=bb490 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+          «Any man who has perfect » 147
+          <em >
+            «dhīra,» 6
+          «or a most sober man. Suc» 73
+      <div id=bb491 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+        <div class=em-mb-4 em-leading-8 em-text-base s-justify>
+          «The Māyāvādī theory of o» 335
+          <em >
+            «Gītā,» 5
+          «the fragmental portions » 56
+          <em >
+            «sanātana» 8
+          «) and are called» 16
+          <em >
+            «kṣara;» 6
+          «that is, they have a ten» 1105
+          <em >
+            «māyā» 4
+          «), then there is no need» 144
+          <em >
+            «māyā,» 5
+          «no one can be an authori» 205
+          <em >
+            «māyā.» 5
+  <div class=mt-10 flex justify-between>
+    <a href=/en/library/bg/2/12/ class=inline-flex font-sans items-center px-4 py-2 mr-4 text-base font-medium bg-vb-header-top/30 hover:bg-vb-header-top>
+      «TEXT 12» 7
+    <a href=/en/library/bg/2/14/ class=inline-flex font-sans items-center px-4 py-2 text-base font-medium bg-vb-header-top/30 hover:bg-vb-header-top/50 b>
+      «TEXT 14» 7

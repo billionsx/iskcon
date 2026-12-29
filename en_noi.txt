@@ -1,0 +1,154 @@
+<section class=border-b border-vb-divider>
+  <div class=max-w-screen-xl mx-auto px-4 md:px-8 pt-5 md:pt-6 pb-8>
+    <nav class=breadcrumb font-sans text-sm select-none mb-8 md:mb-14>
+      <ol >
+        <li class=inline>
+          <a href=/en/library/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Library» 7
+    <div class=text-center>
+      <div class=copy user-select-text>
+        <h1 class=text-[1.45em] md:text-[2.5em] leading-[1.15] md:leading-[1.08] font-medium tracking-[-0.01em]>
+          «Nectar of Instruction» 21
+<div class=px-4 w-full max-w-screen-xl mx-auto md:px-8 mb-3 pt-6 pb-4 md:pt-10>
+  <div id=bb4306 class=mb-4>
+    <a href=/en/library/noi/preface/ class=text-vb-link hover:underline font-medium>
+      «Preface» 7
+  <div id=bb5777 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb5777 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/noi/1/ class=text-vb-link hover:underline font-medium>
+        «Text One» 8
+        «:» 1
+      <span class=>
+        «A sober person who can t» 190
+  <div id=bb5816 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb5816 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/noi/2/ class=text-vb-link hover:underline font-medium>
+        «Text Two» 8
+        «:» 1
+      <span class=>
+        «One’s devotional service» 672
+  <div id=bb5850 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb5850 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/noi/3/ class=text-vb-link hover:underline font-medium>
+        «Text Three» 10
+        «:» 1
+      <span class=>
+        «There are six principles» 210
+        <em >
+          «śravaṇaṁ kīrtanaṁ viṣṇoḥ» 33
+        «– hearing, chanting and » 141
+        <em >
+          «ācāryas» 7
+        «. These six principles u» 90
+  <div id=bb5897 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb5897 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/noi/4/ class=text-vb-link hover:underline font-medium>
+        «Text Four» 9
+        «:» 1
+      <span class=>
+        «Offering gifts in charit» 126
+        <em >
+          «prasādam» 8
+        «and offering» 12
+        <em >
+          «prasādam» 8
+        «are the six symptoms of » 63
+  <div id=bb5915 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb5915 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/noi/5/ class=text-vb-link hover:underline font-medium>
+        «Text Five» 9
+        «:» 1
+      <span class=>
+        «One should mentally hono» 168
+        <em >
+          «dīkṣā» 5
+        «] and is engaged in wors» 235
+  <div id=bb5955 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb5955 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/noi/6/ class=text-vb-link hover:underline font-medium>
+        «Text Six» 8
+        «:» 1
+      <span class=>
+        «Being situated in his or» 792
+  <div id=bb5972 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb5972 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/noi/7/ class=text-vb-link hover:underline font-medium>
+        «Text Seven» 10
+        «:» 1
+      <span class=>
+        «The holy name, character» 163
+        <em >
+          «avidyā» 6
+        «[ignorance] cannot taste» 215
+  <div id=bb5990 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb5990 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/noi/8/ class=text-vb-link hover:underline font-medium>
+        «Text Eight» 10
+        «:» 1
+      <span class=>
+        «The essence of all advic» 316
+        <em >
+          «dhāma» 5
+        «] and serve Kṛṣṇa under » 167
+  <div id=bb6006 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb6006 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/noi/9/ class=text-vb-link hover:underline font-medium>
+        «Text Nine» 9
+        «:» 1
+      <span class=>
+        «The holy place known as » 214
+        <em >
+          «rāsa-līlā» 9
+        «pastimes. And superior t» 286
+        <em >
+          «prema» 5
+        «of the Lord of Gokula, Ś» 174
+  <div id=bb6012 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb6012 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/noi/10/ class=text-vb-link hover:underline font-medium>
+        «Text Ten» 8
+        «:» 1
+      <span class=>
+        «In the» 6
+        <em >
+          «śāstra» 6
+        «it is said that of all t» 203
+        <em >
+          «jñānīs» 6
+        «], one who is practicall» 163
+        <em >
+          «prema,» 6
+        «pure love of Kṛṣṇa, is s» 43
+        <em >
+          «gopīs» 5
+        «are exalted above all th» 143
+        <em >
+          «gopīs,» 6
+        «Śrīmatī Rādhārāṇī is the» 48
+        <em >
+          «kuṇḍa» 5
+        «[lake] is as profoundly » 70
+        <em >
+          «gopīs» 5
+        «. Who, then, will not re» 115
+        <em >
+          «aprākṛta-bhāva» 14
+        «], render loving service» 86
+        <em >
+          «aṣṭakālīya-līlā,» 16
+        «Their eternal eightfold » 159
+  <div id=bb6033 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div id=bb6033 class=em-mb-4 em-leading-8 em-text-base text-justify>
+      <a href=/en/library/noi/11/ class=text-vb-link hover:underline font-medium>
+        «Text Eleven» 11
+        «:» 1
+      <span class=>
+        «Of the many objects of f» 192
+        <em >
+          «kuṇḍa» 5
+        «is described by great sa» 292
+  <div class=mt-10 flex justify-between>
+    <a href=/en/library/cc/ class=inline-flex font-sans items-center px-4 py-2 mr-4 text-base font-medium bg-vb-header-top/30 hover:bg-vb-header-top>
+      «Śrī Caitanya-caritāmṛta» 23
+    <a href=/en/library/kb/ class=inline-flex font-sans items-center px-4 py-2 text-base font-medium bg-vb-header-top/30 hover:bg-vb-header-top/50 b>
+      «Kṛṣṇa, the Supreme Perso» 41

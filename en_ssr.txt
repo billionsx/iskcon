@@ -1,0 +1,64 @@
+<section class=border-b border-vb-divider>
+  <div class=max-w-screen-xl mx-auto px-4 md:px-8 pt-5 md:pt-6 pb-8>
+    <nav class=breadcrumb font-sans text-sm select-none mb-8 md:mb-14>
+      <ol >
+        <li class=inline>
+          <a href=/en/library/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Library» 7
+    <div class=text-center>
+      <div class=copy user-select-text>
+        <h1 class=text-[1.45em] md:text-[2.5em] leading-[1.15] md:leading-[1.08] font-medium tracking-[-0.01em]>
+          «The Science of Self-Real» 31
+<div class=px-4 w-full max-w-screen-xl mx-auto md:px-8 mb-3 pt-6 pb-4 md:pt-10>
+  <div id=bb96626 class=em-mb-4 em-leading-8 em-text-base s-justify copy user-select-text>
+    <div class=em-mb-4 em-leading-8 em-text-base text-center>
+      «Articles from Back to Go» 38
+  <div id=bb96627 class=mb-4>
+    <a href=/en/library/ssr/dedication/ class=text-vb-link hover:underline font-medium>
+      «Dedication» 10
+  <div id=bb96630 class=mb-4>
+    <a href=/en/library/ssr/about/ class=text-vb-link hover:underline font-medium>
+      «About the Science of Sel» 37
+  <div id=bb96639 class=mb-4>
+    <a href=/en/library/ssr/foreword/ class=text-vb-link hover:underline font-medium>
+      «Foreword» 8
+  <div id=bb96661 class=mb-4>
+    <a href=/en/library/ssr/introduction/ class=text-vb-link hover:underline font-medium>
+      «Introduction» 12
+  <div id=bb96668 class=mb-4>
+    <a href=/en/library/ssr/1/ class=text-vb-link hover:underline font-medium>
+      «Chapter One» 11
+      «: Learning the Science o» 34
+  <div id=bb96957 class=mb-4>
+    <a href=/en/library/ssr/2/ class=text-vb-link hover:underline font-medium>
+      «Chapter Two» 11
+      «: Choosing a Spiritual M» 29
+  <div id=bb97136 class=mb-4>
+    <a href=/en/library/ssr/3/ class=text-vb-link hover:underline font-medium>
+      «Chapter Three» 13
+      «: Looking at the Cultura» 36
+  <div id=bb97306 class=mb-4>
+    <a href=/en/library/ssr/4/ class=text-vb-link hover:underline font-medium>
+      «Chapter Four» 12
+      «: Understanding Kṛṣṇa an» 32
+  <div id=bb97415 class=mb-4>
+    <a href=/en/library/ssr/5/ class=text-vb-link hover:underline font-medium>
+      «Chapter Five» 12
+      «: Practicing Yoga in the» 39
+  <div id=bb97599 class=mb-4>
+    <a href=/en/library/ssr/6/ class=text-vb-link hover:underline font-medium>
+      «Chapter Six» 11
+      «: Finding the Cure for T» 42
+  <div id=bb98067 class=mb-4>
+    <a href=/en/library/ssr/7/ class=text-vb-link hover:underline font-medium>
+      «Chapter Seven» 13
+      «: Returning to the Etern» 35
+  <div id=bb98340 class=mb-4>
+    <a href=/en/library/ssr/8/ class=text-vb-link hover:underline font-medium>
+      «Chapter Eight» 13
+      «: Reaching Life’s Perfec» 28
+  <div class=mt-10 flex justify-between>
+    <a href=/en/library/iso/ class=inline-flex font-sans items-center px-4 py-2 mr-4 text-base font-medium bg-vb-header-top/30 hover:bg-vb-header-top>
+      «Śrī Īśopaniṣad» 14
+    <a href=/en/library/bbd/ class=inline-flex font-sans items-center px-4 py-2 text-base font-medium bg-vb-header-top/30 hover:bg-vb-header-top/50 b>
+      «Beyond Birth and Death» 22

@@ -1,0 +1,163 @@
+<section class=border-b border-vb-divider>
+  <div class=max-w-screen-xl mx-auto px-4 md:px-8 pt-5 md:pt-6 pb-8>
+    <nav class=breadcrumb font-sans text-sm select-none mb-8 md:mb-14>
+      <ol >
+        <li class=inline>
+          <a href=/en/library/ class=underline underline-offset-[3px] hover:text-vb-link>
+            «Library» 7
+    <div class=text-center>
+      <div class=copy user-select-text>
+        <h1 class=text-[1.45em] md:text-[2.5em] leading-[1.15] md:leading-[1.08] font-medium tracking-[-0.01em]>
+          «Teachings of Lord Caitan» 26
+<div class=px-4 w-full max-w-screen-xl mx-auto md:px-8 mb-3 pt-6 pb-4 md:pt-10>
+  <div id=bb4589 class=mb-4>
+    <a href=/en/library/tlc/introduction/ class=text-vb-link hover:underline font-medium>
+      «Introduction» 12
+  <div id=bb4659 class=mb-4>
+    <a href=/en/library/tlc/mission/ class=text-vb-link hover:underline font-medium>
+      «Lord Caitanya’s Mission» 23
+  <div id=bb4677 class=mb-4>
+    <a href=/en/library/tlc/preface/ class=text-vb-link hover:underline font-medium>
+      «Preface» 7
+  <div id=bb4693 class=mb-4>
+    <a href=/en/library/tlc/prologue/ class=text-vb-link hover:underline font-medium>
+      «Prologue by Śrīla Bhakti» 38
+  <div id=bb4727 class=mb-4>
+    <a href=/en/library/tlc/about-this-edition/ class=text-vb-link hover:underline font-medium>
+      «A Note About this Editio» 25
+  <div id=bb4730 class=mb-4>
+    <a href=/en/library/tlc/dedication/ class=text-vb-link hover:underline font-medium>
+      «Dedication» 10
+  <div id=bb4733 class=mb-4>
+    <a href=/en/library/tlc/1/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER ONE» 11
+      «: Teachings to Rūpa Gosv» 27
+  <div id=bb4798 class=mb-4>
+    <a href=/en/library/tlc/2/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER TWO» 11
+      «: Sanātana Gosvāmī» 18
+  <div id=bb4839 class=mb-4>
+    <a href=/en/library/tlc/3/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER THREE» 13
+      «: Teachings to Sanātana » 31
+  <div id=bb4860 class=mb-4>
+    <a href=/en/library/tlc/4/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER FOUR» 12
+      «: The Wise Man» 14
+  <div id=bb4877 class=mb-4>
+    <a href=/en/library/tlc/5/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER FIVE» 12
+      «: How to Approach God» 21
+  <div id=bb4908 class=mb-4>
+    <a href=/en/library/tlc/6/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER SIX» 11
+      «: His Forms Are One and » 32
+  <div id=bb4921 class=mb-4>
+    <a href=/en/library/tlc/7/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER SEVEN» 13
+      «: Unlimited Forms of God» 28
+  <div id=bb4940 class=mb-4>
+    <a href=/en/library/tlc/8/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER EIGHT» 13
+      «: The Avatāras» 14
+  <div id=bb4977 class=mb-4>
+    <a href=/en/library/tlc/9/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER NINE» 12
+      «: The Opulences of Kṛṣṇa» 24
+  <div id=bb5012 class=mb-4>
+    <a href=/en/library/tlc/10/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER TEN» 11
+      «: The Beauty of Kṛṣṇa» 21
+  <div id=bb5029 class=mb-4>
+    <a href=/en/library/tlc/11/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER ELEVEN» 14
+      «: Service to the Lord» 21
+  <div id=bb5076 class=mb-4>
+    <a href=/en/library/tlc/12/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER TWELVE» 14
+      «: The Devotee» 13
+  <div id=bb5113 class=mb-4>
+    <a href=/en/library/tlc/13/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER THIRTEEN» 16
+      «: Devotional Service in » 34
+  <div id=bb5145 class=mb-4>
+    <a href=/en/library/tlc/14/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER FOURTEEN» 16
+      «: The Ecstasy of the Lor» 42
+  <div id=bb5172 class=mb-4>
+    <a href=/en/library/tlc/15/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER FIFTEEN» 15
+      «: Explanation of the Ātm» 56
+  <div id=bb5217 class=mb-4>
+    <a href=/en/library/tlc/16/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER SIXTEEN» 15
+      «: Conclusion of Teaching» 45
+  <div id=bb5300 class=mb-4>
+    <a href=/en/library/tlc/17/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER SEVENTEEN» 17
+      «: Lord Caitanya, the Ori» 52
+  <div id=bb5323 class=mb-4>
+    <a href=/en/library/tlc/18/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER EIGHTEEN» 16
+      «: Conversations with Pra» 33
+  <div id=bb5360 class=mb-4>
+    <a href=/en/library/tlc/19/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER NINETEEN» 16
+      «: Further Talks with Pra» 33
+  <div id=bb5394 class=mb-4>
+    <a href=/en/library/tlc/20/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER TWENTY» 14
+      «: The Goal of Vedānta St» 27
+  <div id=bb5427 class=mb-4>
+    <a href=/en/library/tlc/21/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER TWENTY-ONE» 18
+      «: The Māyāvādī Philosoph» 41
+  <div id=bb5449 class=mb-4>
+    <a href=/en/library/tlc/22/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER TWENTY-TWO» 18
+      «: Śrīmad-Bhāgavatam» 19
+  <div id=bb5470 class=mb-4>
+    <a href=/en/library/tlc/23/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER TWENTY-THREE» 20
+      «: Why Study the Vedānta-» 30
+  <div id=bb5520 class=mb-4>
+    <a href=/en/library/tlc/24/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER TWENTY-FOUR» 19
+      «: Talks with Sārvabhauma» 36
+  <div id=bb5542 class=mb-4>
+    <a href=/en/library/tlc/25/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER TWENTY-FIVE» 19
+      «: Personal and Impersona» 37
+  <div id=bb5558 class=mb-4>
+    <a href=/en/library/tlc/26/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER TWENTY-SIX» 18
+      «: The Bhaṭṭācārya is Con» 30
+  <div id=bb5592 class=mb-4>
+    <a href=/en/library/tlc/27/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER TWENTY-SEVEN» 20
+      «: Lord Caitanya and Rāmā» 34
+  <div id=bb5613 class=mb-4>
+    <a href=/en/library/tlc/28/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER TWENTY-EIGHT» 20
+      «: Relationship with the » 31
+  <div id=bb5639 class=mb-4>
+    <a href=/en/library/tlc/29/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER TWENTY-NINE» 19
+      «: Pure Love for Kṛṣṇa» 21
+  <div id=bb5656 class=mb-4>
+    <a href=/en/library/tlc/30/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER THIRTY» 14
+      «: The Transcendental Pas» 48
+  <div id=bb5672 class=mb-4>
+    <a href=/en/library/tlc/31/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER THIRTY-ONE» 18
+      «: The Supreme Perfection» 24
+  <div id=bb5729 class=mb-4>
+    <a href=/en/library/tlc/32/ class=text-vb-link hover:underline font-medium>
+      «CHAPTER THIRTY-TWO» 18
+      «: Conclusion» 12
+  <div class=mt-10 flex justify-between>
+    <a href=/en/library/sc/ class=inline-flex font-sans items-center px-4 py-2 mr-4 text-base font-medium bg-vb-header-top/30 hover:bg-vb-header-top>
+      «A Second Chance» 15
+    <a href=/en/library/tlk/ class=inline-flex font-sans items-center px-4 py-2 text-base font-medium bg-vb-header-top/30 hover:bg-vb-header-top/50 b>
+      «Teachings of Lord Kapila» 24
