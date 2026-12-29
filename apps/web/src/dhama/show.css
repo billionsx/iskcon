@@ -72,83 +72,27 @@
 .mds img { color: transparent; } .mds img[data-lost], .mds img[data-broken] { opacity: 0 !important; } .mds [data-shot][hidden] { display: none; }   /* пока снимок в пути, его служебных слов и знака вопроса не видно */
 .mds *, .mds *::before, .mds *::after { box-sizing: border-box; }
 
-/* ── навигация: мерка apple.com (docs/dhama/apple-com.md) ── */
-.mds-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 60; transition: transform 0.42s var(--mds-ease); }
-.mds-nav[data-away]:not(.open):not(:focus-within) { transform: translateY(-101%); }
-.mds-nav-bar { position: relative; z-index: 2; display: flex; align-items: center; height: calc(var(--bar) + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) calc(var(--gutter) - 14px) 0 var(--gutter); }
-.mds-nav-bar::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; background: rgb(22, 22, 23); transition: opacity 0.32s var(--apple-ease); }
-.mds-nav[data-lit] .mds-nav-bar::before, .mds-nav.open .mds-nav-bar::before { opacity: 1; } .mds-nav.open .mds-nav-bar::before { background: rgb(22, 22, 23); }
-/* шапка без размытия: стекло заставляло Мак заново складывать весь экран на каждом кадре, без него слои двигает сама система */
-.mds-nav a, .mds-lineup a { box-sizing: border-box; color: var(--mds-ink); font-family: var(--font-display); text-decoration: none; -webkit-tap-highlight-color: transparent; } .mds-parts a { display: inline-flex; align-items: center; }
-.mds-nav button { border: none; background: none; padding: 0; cursor: pointer; color: var(--mds-ink); font-family: var(--font-display); }
-.mds :is(.mds-nav, .mds-resume, .mds-skip) :is(button, a):focus-visible, .mds-resume:focus-visible, .mds-skip:focus-visible { outline: 2px solid var(--mds-gold-a); outline-offset: 2px; border-radius: 8px; }
-.mds-nav-back { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -14px; }
-.mds-nav-name { flex: none; display: flex; align-items: center; min-height: 44px; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 600; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity 0.32s var(--apple-ease); }
-.mds-nav-lotus { display: block; width: 34px; height: 21px; margin-right: 9px; background: var(--color-gold); -webkit-mask: url(/iskcon.svg) center / contain no-repeat; mask: url(/iskcon.svg) center / contain no-repeat; }
-.mds-nav:is([data-lit], .open, .page) .mds-nav-name { opacity: 1; visibility: visible; }
-.mds-nav-now { display: flex; align-items: center; gap: 7px; min-width: 0; min-height: 44px; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 600; white-space: nowrap; }
-.mds-nav-now span { min-width: 0; overflow: hidden; text-overflow: ellipsis; } .mds-nav-now svg { flex: none; opacity: 0.7; transition: transform 0.24s var(--apple-ease); } .mds-nav.open .mds-nav-now svg { transform: rotate(180deg); }
-.mds-nav.in .mds-nav-name span { display: none; }
-.mds-parts { display: none; }
-.mds-lang { flex: none; min-width: 44px; height: 44px; margin-left: auto; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); font-weight: 400; opacity: 0.8; transition: opacity 0.32s var(--apple-ease); } .mds-lang:hover { opacity: 1; }
-.mds-burger { flex: none; position: relative; width: 44px; height: 44px; border-radius: 50%; }
-.mds-burger i { position: absolute; left: 13px; width: 18px; height: 1.5px; border-radius: 1px; background: var(--mds-ink); transition: transform 0.24s var(--apple-ease), top 0.24s var(--apple-ease); }
-.mds-burger i:nth-child(1) { top: 18px; } .mds-burger i:nth-child(2) { top: 25px; }
-.mds-nav.open .mds-burger i:nth-child(1) { top: 21.5px; transform: rotate(45deg); }
-.mds-nav.open .mds-burger i:nth-child(2) { top: 21.5px; transform: rotate(-45deg); }
-@media (min-width: 1069px) {
-  .mds-nav.in .mds-nav-name span { display: inline; } .mds-nav-now { display: none; }
-  .mds-parts { display: flex; justify-content: center; gap: clamp(16px, 2vw, 32px); flex: 1; margin: 0 18px; transition: opacity 0.32s var(--apple-ease), visibility 0.32s; }
-  .mds-nav:not([data-lit]):not(.open):not(.page) .mds-parts { opacity: 0; visibility: hidden; }
-  .mds-parts :is(button, a) { position: relative; min-height: 44px; font-family: var(--font-text); font-size: var(--t-link); line-height: var(--l-link); letter-spacing: var(--k-link); font-weight: 400; white-space: nowrap; color: rgba(255, 255, 255, 0.8); transition: color 0.32s var(--apple-ease); }
-  .mds-parts :is(button, a):hover, .mds-parts :is(button, a)[aria-current] { color: rgb(255, 255, 255); } .mds-parts :is(button, a)[aria-current] { font-weight: 600; }
-}
-/* лист: выходит из-под шапки за 0.24 с, строки приходят на 4 точки сверху, каждая чуть позже прежней */
-.mds-menu { position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 100svh; overflow-y: auto; overscroll-behavior: contain; padding: calc(env(safe-area-inset-top, 0px) + var(--bar) + 20px) var(--gutter) calc(env(safe-area-inset-bottom, 0px) + 36px); background: rgb(22, 22, 23);
-  visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path 0.24s 0.12s var(--apple-ease), visibility 0s 0.36s; }
-.mds-nav.open .mds-menu { visibility: visible; clip-path: inset(0); transition: clip-path 0.24s var(--apple-ease), visibility 0s; }
-.mds-menu ul { margin: 0; padding: 0; list-style: none; } .mds-menu-more { display: none; }
-.mds-menu :is(li, h4, section :is(button, a)) { opacity: 0; transform: translateY(-4px); transition: opacity 0.16s var(--apple-ease), transform 0.16s var(--apple-ease), color 0.32s var(--apple-ease); }
-.mds-nav.open .mds-menu li { opacity: 1; transform: none; transition: opacity 0.32s calc(0.08s + var(--i) * 0.02s) var(--apple-ease), transform 0.32s calc(0.08s + var(--i) * 0.02s) var(--apple-ease); }
-.mds-nav.open .mds-menu :is(h4, section :is(button, a)) { opacity: 1; transform: none; transition: opacity 0.32s calc(0.16s + var(--c) * 0.04s + var(--i, 0) * 0.02s) var(--apple-ease), transform 0.32s calc(0.16s + var(--c) * 0.04s + var(--i, 0) * 0.02s) var(--apple-ease), color 0.32s var(--apple-ease); }
-.mds-menu .big { display: flex; align-items: center; gap: 16px; width: 100%; min-height: var(--step-menu); padding: 9px 0; text-align: left; font-size: var(--t-menu); line-height: var(--l-menu); letter-spacing: var(--k-menu); font-weight: 600; text-wrap: balance; color: rgba(255, 255, 255, 0.8); transition: color 0.32s var(--apple-ease); }
-.mds-menu .big .mds-face { flex: none; width: 72px; height: 53px; margin: -6px -6px 0 -14px; opacity: 0.86; transition: opacity 0.32s var(--apple-ease); } .mds-menu .big .mds-face[src*="home"] { transform: scale(0.8); } .mds-menu .big:is(:hover, [aria-current]) { color: rgb(255, 255, 255); } .mds-menu .big:is(:hover, [aria-current]) .mds-face { opacity: 1; }
-.mds-menu li > div { display: none; padding: 0 0 10px 68px; } .mds-menu li:is(.now, .tail) > div { display: block; } .mds-menu li.tail > div { margin-top: 12px; padding: 12px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.12); }
-.mds-menu li > div :is(button, a) { display: block; width: 100%; min-height: 44px; padding: 10px 0; text-align: left; font-family: var(--font-text); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 400; color: rgba(255, 255, 255, 0.8); text-wrap: balance; } .mds-menu li > div :is(button, a)[aria-current] { color: rgb(255, 255, 255); }
-.mds-menu :is(button, a):active { opacity: 0.6; }
-.mds-menu-veil { display: none; }
-@media (min-width: 834px) {
-  .mds-menu { height: auto; max-height: 100svh; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 40px; padding: calc(var(--bar) + 40px) var(--gutter) 84px; }
-  .mds-menu li.tail, .mds-menu li > div, .mds-menu li.now > div { display: none; } .mds-menu .big { padding: 5px 0; } 
-  .mds-menu-more { display: block; columns: 2; column-gap: 40px; padding-top: 10px; } .mds-menu-more section { break-inside: avoid; margin: 0 0 30px; } .mds-menu-more h4 { margin: 0 0 6px; font-family: var(--font-text); font-size: var(--t-link); line-height: var(--l-link); letter-spacing: var(--k-link); font-weight: 400; color: rgb(134, 134, 139); }
-  .mds-menu-more :is(button, a) { display: block; width: 100%; padding: 5px 0; text-align: left; font-family: var(--font-text); font-size: var(--t-link); line-height: var(--l-link); letter-spacing: var(--k-link); font-weight: 600; color: rgb(232, 232, 237); text-wrap: balance; } .mds-menu-more :is(button, a):is(:hover, [aria-current]) { color: rgb(255, 255, 255); }
-  .mds-menu-veil { display: block; position: fixed; inset: 0; z-index: 0; height: 100svh; background: rgba(0, 0, 0, 0.4); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); opacity: 0; visibility: hidden; transition: opacity 0.32s 0.08s var(--apple-ease), visibility 0s 0.4s; }
-  .mds-nav.open .mds-menu-veil { opacity: 1; visibility: visible; transition: opacity 0.32s 0.08s var(--apple-ease), visibility 0s; }
-}
-@media (min-width: 1069px) { .mds-menu-more { columns: 3; } }
-/* ряд семи частей: как линейка устройств; знаки стоят на одной нижней линии, поле у всех одно, имя под каждым */
+.mds :is(.mds-resume, .mds-skip, .mds-lineup button, .mds-lineup a):focus-visible { outline: 2px solid var(--mds-gold-a); outline-offset: 2px; border-radius: 8px; }
+/* ряд семи частей: как ряд моделей на странице раздела apple.com (мерка 29.12.2026): начинается на линии заголовка, 40 точек между соседями, имя 14/600,
+   последний виден наполовину, справа стрелка. Знаки стоят на одной нижней линии, поле у всех одно */
 .mds-face { display: block; pointer-events: none; }
 .mds-lineup { position: relative; z-index: 3; background: rgb(0, 0, 0); }
-.mds-lineup ul { display: flex; margin: 0; padding: 14px 2px 30px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; } .mds-lineup ul::-webkit-scrollbar { display: none; }
-/* ровный шаг виден по центрам знаков: столбцы равной ширины */
-.mds-lineup li { flex: 0 0 calc((100vw - 6px) / 3.55); scroll-snap-align: start; }
-.mds-lineup li :is(button, a) { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; padding: 8px 6px; border: none; background: none; cursor: pointer; color: rgba(255, 255, 255, 0.8); font-family: var(--font-text); font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); font-weight: 400; text-align: center; text-wrap: balance; transition: color 0.32s var(--apple-ease); }
-.mds-lineup .mds-face { width: 98px; height: 72px; opacity: 0.94; transition: opacity 0.32s var(--apple-ease); }
-.mds-lineup :is(button, a):focus-visible { outline: 2px solid var(--mds-gold-a); outline-offset: -2px; border-radius: var(--radius-s); } .mds-lineup :is(button, a):active .mds-face { opacity: 0.7; }
-.mds-lineup-way { position: absolute; top: 0; bottom: 0; width: 64px; padding: 0; border: none; cursor: pointer; display: grid; place-items: center; color: var(--ink); transition: opacity 0.32s var(--apple-ease), visibility 0.32s; } .mds-lineup-way svg { margin-bottom: 44px; }
+.mds-lineup ul { display: flex; gap: 40px; margin: 0; padding: 14px var(--gutter) 30px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; } .mds-lineup ul::-webkit-scrollbar { display: none; }
+.mds-lineup li { flex: none; }
+.mds-lineup li a { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--mds-ink); font-family: var(--font-text); font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); font-weight: 600; text-decoration: none; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.mds-lineup .mds-face { width: 84px; height: 62px; } .mds-lineup a:active .mds-face { opacity: 0.7; }
+.mds-lineup-way { position: absolute; top: 0; bottom: 0; width: 72px; padding: 0; border: none; cursor: pointer; display: grid; place-items: center; color: var(--ink); transition: opacity 0.32s var(--apple-ease), visibility 0.32s; } .mds-lineup-way svg { margin-bottom: 40px; }
 .mds-lineup-way[data-side="1"] { right: 0; background: linear-gradient(to right, transparent, rgb(0, 0, 0) 62%); } .mds-lineup-way[data-side="-1"] { left: 0; background: linear-gradient(to left, transparent, rgb(0, 0, 0) 62%); } .mds-lineup-way[data-off] { opacity: 0; visibility: hidden; }
 @media (max-width: 734px) { .mds-lineup-way { display: none; } }   /* на iPhone край следующего знака сам показывает, что ряд листается */
-@media (min-width: 735px) { .mds-lineup li { flex: 0 0 152px; } .mds-lineup ul { padding-left: calc(var(--gutter) - 45px); } }
-@media (hover: hover) { .mds-lineup :is(button, a):hover { color: rgb(255, 255, 255); } .mds-lineup :is(button, a):hover .mds-face { opacity: 1; } }
 @media (min-width: 1069px) {
-  .mds-lineup .mds-face { width: 106px; height: 78px; }
-  .mds-lineup { height: 0; background: none; } .mds-lineup-way { display: none; } .mds-lineup ul { position: absolute; --step: calc((min(100vw - 2 * var(--gutter), var(--column)) - 98px) / 6); left: calc(var(--gutter) + 32px - var(--step) / 2); bottom: 34px; padding: 0; overflow: visible; } .mds-lineup li { flex: 0 0 var(--step); }   /* первый знак стоит на левом краю колонки, имя последнего кончается на правом */ .mds-lineup :is(button, a) { white-space: nowrap; } .mds-hero:has(+ .mds-lineup) .mds-cue { display: none; }
-  .mds-hero .mds-hero-side .mds-hero-img { height: calc(100% - 176px); } .mds-hero .mds-hero-side ~ .mds-hero-copy { bottom: 172px; }
+  .mds-lineup .mds-face { width: 98px; height: 72px; }
+  .mds-lineup { height: 0; background: none; } .mds-lineup-way { display: none; } .mds-lineup ul { position: absolute; left: 0; bottom: 34px; padding: 0 var(--gutter); overflow: visible; } .mds-hero:has(+ .mds-lineup) .mds-cue { display: none; }
+  .mds-hero .mds-hero-side .mds-hero-img { height: calc(100% - 150px); } .mds-hero .mds-hero-side ~ .mds-hero-copy { bottom: 150px; }
 }
 /* iPhone: ряд стоит на первом экране, под словами. «Это херовое меню» (владелец, 28.12.2026): прежний занимал свой экран и держал под собой пустоту */
 @media (max-width: 734px) {
-  .mds-lineup { height: 0; background: none; } .mds-lineup ul { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); padding: 0 6px; } .mds-lineup li { flex: 0 0 calc((100vw - 6px) / 5.4); } .mds-lineup li :is(button, a) { gap: 6px; padding: 6px 1px; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); } .mds-lineup .mds-face { width: 60px; height: 44px; }
-  .mds-hero:has(+ .mds-lineup) .mds-cue { display: none; } .mds .mds-hero:has(+ .mds-lineup) .mds-hero-copy { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 134px); }
+  .mds-lineup { height: 0; background: none; } .mds-lineup ul { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); gap: 28px; padding: 0 var(--gutter); } .mds-lineup li a { gap: 4px; } .mds-lineup .mds-face { width: 65px; height: 48px; }
+  .mds-hero:has(+ .mds-lineup) .mds-cue { display: none; } .mds .mds-hero:has(+ .mds-lineup) .mds-hero-copy { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 122px); }
 }
 @media (max-width: 734px) and (max-height: 700px) { .mds .mds-hero:has(+ .mds-lineup) .mds-hero-logo img { width: 96px; } .mds .mds-hero:has(+ .mds-lineup) .mds-hero-slogan { margin-top: 10px; } }
 @media (prefers-reduced-motion: no-preference) { .mds-lineup li { animation: mds-hero-in 0.9s calc(0.4s + var(--i) * 0.06s) var(--mds-ease) both; } }
@@ -161,9 +105,12 @@
 /* вернувшийся читатель продолжает с того же места */
 .mds-resume { position: fixed; z-index: 50; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 10px); height: 38px; padding: 0 18px; border: none; border-radius: 19px; cursor: pointer; transform: translateX(-50%); white-space: nowrap; font-family: var(--font-text); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 400; color: rgba(245, 245, 247, 0.86); background: rgb(44, 44, 46); animation: mds-hero-in 0.7s 0.6s var(--mds-ease) both; }
 .mds-resume.gone { visibility: hidden; opacity: 0; animation: none; } .mds:has(.mds-resume:not(.gone)) .mds-cue { visibility: hidden; }   /* стрелка не ложится на слова кнопки */
+/* на Маке кнопка стоит справа от ряда знаков, на iPhone — в верхней строке между знаком и языком: ни на знаки, ни на снимок она не ложится */
+@media (min-width: 1069px) { .mds-resume { left: auto; right: var(--gutter); bottom: 46px; transform: none; } }
+@media (max-width: 734px) { .mds .mds-resume { z-index: 61; top: calc(env(safe-area-inset-top, 0px) + 9px); bottom: auto; height: 30px; padding: 0 12px; border-radius: 15px; font-size: var(--t-link); line-height: var(--l-link); letter-spacing: var(--k-link); } .mds:has(.gn.full) .mds-resume { visibility: hidden; } }
 @media (min-width: 735px) and (max-width: 1068px) and (min-aspect-ratio: 4/5) { .mds-resume { bottom: calc(6svh + 12px); } }   /* кнопка стоит на снимке, над рядом знаков, и не ложится на него */
 .mds-resume::after { content: ""; position: absolute; inset: -6px 0; } .mds-resume b { font-weight: 600; color: rgb(255, 255, 255); }
-@media (prefers-reduced-motion: reduce) { .mds-nav, .mds-menu, .mds-nav.open .mds-menu, .mds-burger i, .mds-cut, .mds-cut.on, .mds-skip, .mds-skip.on { transition: none; } .mds-resume { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .mds-cut, .mds-cut.on, .mds-skip, .mds-skip.on { transition: none; } .mds-resume { animation: none; } }
 /* узлы красной нити: начала семи частей */
 .mds-knots { position: fixed; top: 0; left: 0; right: 0; z-index: 62; height: 0; pointer-events: none; } .mds-knots i { position: absolute; left: -20px; top: -1px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: rgb(255, 214, 200); }
 .mds-hero h1.mds-hero-logo { margin: 0; line-height: 0; text-shadow: none; }
@@ -182,7 +129,7 @@
 /* ── герой: кадр во весь экран, медленно отъезжает и гаснет под текстом ── */
 /* Первый экран идёт за пальцем целиком: снимок, знак и слова одним листом, один к одному. Слово владельца 28.12.2026: «На маке уже первый
    и второй экран криво скролятся» — снимок стоял, слова ползли, а край страницы резал и слова, и Божеств. */
-.mds-hero { position: relative; height: 100svh; }
+.mds-hero { position: relative; height: calc(100svh - var(--bar)); margin-top: var(--bar); }   /* верхняя строка непрозрачна и стоит в потоке страницы: снимок начинается под ней */
 /* Закреплённый слой не ловит колесо и палец: прокрутка от закреплённого элемента уходит в окно, а не в ленту —
    первый экран не листался, пока курсор или палец были на снимке. */
 .mds-hero-pin { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
@@ -893,7 +840,7 @@
 
 /* ── Начало части: одни слова ── */
 .mds-bare { position: relative; z-index: 1; } .mds.mds .mds-bare + .mds-pin { margin-top: 0; }   /* сцена, что въезжает раньше, не закрывает слова над собой */ .mds.mds .mds-bare .mds-head { max-width: 21em; } @media (max-width: 734px) { .mds.mds .mds-bare .mds-head { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); } .mds.mds .mds-bare .mds-rest { margin-top: 14px; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); } }   /* имена не рвутся, поэтому на iPhone вступление мельче заголовка под ним */
-@media (min-aspect-ratio: 4/5) { .mds-hero { height: 94svh; } }
+@media (min-aspect-ratio: 4/5) { .mds-hero { height: calc(94svh - var(--bar)); } }
 
 
 
@@ -977,11 +924,6 @@
 .mds-tale-row.pic > img { display: block; width: min(62vw, 300px); height: auto; border-radius: 4px 10px 10px 4px; } .mds-tale-more { display: inline-flex; align-items: center; gap: 0.45em; min-height: 44px; margin-top: 10px; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--mds-gold-a); text-decoration: none; } .mds-tale-more i { width: 0.42em; height: 0.42em; border: solid currentColor; border-width: 1.6px 1.6px 0 0; transform: rotate(45deg); }
 @media (min-width: 735px) { .mds-tale-row:not(.lead) { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(48px, 6vw, 88px); } .mds-tale-row.pic { grid-template-columns: 300px minmax(0, 1fr); align-items: center; } }
 /* острова Навадвипы: место мелко, к кому Он пришёл — крупно */
-@media (min-width: 735px) { /* шапка над светлым снимком: мягкая тень сверху, слова читаются, пока подложка не включилась */
-.mds-nav-bar::after { content: ""; position: absolute; inset: 0 0 -52px; z-index: -2; pointer-events: none; background: linear-gradient(rgba(0, 0, 0, 0.86), rgba(0, 0, 0, 0.66) 46%, rgba(0, 0, 0, 0.26) 76%, rgba(0, 0, 0, 0)); transition: opacity 0.3s var(--mds-ease); }
-.mds-nav:is([data-lit], [data-away], .open) .mds-nav-bar::after { opacity: 0; }
-@media (min-width: 1069px) { .mds-nav:not([data-lit]) .mds-parts :is(button, a) { color: rgba(245, 245, 247, 0.94); } }
-}
 /* ── Слова проходят, снимок стоит ── */
 .mds-aside { max-width: var(--column); margin: 0 auto; } .mds-aside figure { margin: 0; } .mds-aside blockquote { margin: 0; max-width: 25em; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--mds-ink); text-wrap: balance; } .mds-aside blockquote.own { max-width: 21em; font-family: var(--font-display); font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; }
 .mds .mds-aside-note { display: block; max-width: 30em; margin: 14px 0 0; font-family: var(--font-text); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); font-weight: 400; color: var(--mds-ink-2); text-wrap: balance; }
