@@ -1,0 +1,16 @@
+высота 13458
+hero 48 1215
+vraja 1263 548
+meetings 1812 1204
+kirtana 3016 2033
+crossing 5049 997
+birthplace 6046 1912
+pranama 7958 425
+service 8383 867
+lineage 9251 828
+words 10078 603
+close 10681 864
+дыра в строке | crossing | В одиннадцать / утра / из Навадвипы / вышли три лодки.
+за полем | service | «Старайся служить руками, / а устами всегда повторяй Имя».
+ведёт прокрутка: true
+шрифты: Georgia, "Gentium Book Plus", "Times New Roman", serif · "SF Pro Display", -apple-system, BlinkMacSystemFont, system-

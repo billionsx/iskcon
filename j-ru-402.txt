@@ -1,0 +1,19 @@
+высота 14463
+hero 48 819
+vraja 867 822
+meetings 1690 1244
+kirtana 2934 1606
+crossing 4540 1108
+birthplace 5648 1336
+pranama 6985 493
+service 7478 1062
+lineage 8540 2072
+words 10612 631
+close 11242 1020
+за полем | kirtana | nāma eneche, nāmera hāṭṭe / śraddhā-mūlye nāma diteche re
+за полем | kirtana | «Нитай принёс / Имя на рынок / святого имени / и раздаёт его по цене / вашей шраддхи!»
+за полем | kirtana | «О мой милостивый / Нитай! Джагай ударил / Его по голове, а Он всё / равно дал ему прему».
+за полем | service | «Старайся / служить руками, / а устами всегда / повторяй Имя».
+дыра в строке | close | «Мы больше / не можем видеть / телесными глазами / его блаженный / танец в киртане. / Пусть / из духовного мира / он благословит нас».
+ведёт прокрутка: true
+шрифты: Georgia, "Gentium Book Plus", "Times New Roman", serif · "SF Pro Display", -apple-system, BlinkMacSystemFont, system-
