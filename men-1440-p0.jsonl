@@ -1,0 +1,31 @@
+{"cat":"gaps","kind":"между блоками","scene":"? → ?","text":"после «?» · перед «Ādi Maṭha»","y":0,"v":173,"px":173,"из_них_в_потоке":173}
+{"cat":"gaps","kind":"между блоками","scene":"? → .mds-roof","text":"после «?» · перед «Calcutta, 1922»","y":458,"v":147,"px":147,"из_них_в_потоке":147}
+{"cat":"gaps","kind":"между двумя закреплёнными","scene":".mds-passage → .is-voyage","text":"после «Jaladuta Diary, August 13, 1965» · перед «In August 1965, in Calcutta, Śrīla Prabhupāda boarded the cargo ship J»","y":9330,"v":190,"px":190,"из_них_в_потоке":52}
+{"cat":"gaps","kind":"между двумя закреплёнными","scene":".mds-vessel → .mds-log","text":"после «Śrīla Prabhupāda‑līlāmṛta, Chapter 12» · перед «The Jaladuta Diary»","y":15302,"v":205,"px":205,"из_них_в_потоке":52}
+{"cat":"stuck","kind":"ничего не меняется","scene":".mds-passage","text":"August 13, 1965|The dock in Calcutta|At nine in the morning he boards the Jaladuta. At hal","y":7982,"v":6.44,"экранов":0.64,"разница":1,"вся_сцена":8.6}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-first","y":24671,"text":"September 19, 1965","v":36,"слева":126,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-first","y":24910,"text":"September 20, 1965","v":36,"слева":126,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-first","y":25149,"text":"February 15, 1966","v":36,"слева":126,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-first","y":25417,"text":"April 1966","v":36,"слева":126,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-first","y":25656,"text":"The end of June 1966","v":36,"слева":126,"поле":90}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-books","y":42950,"text":"Bhagavad-gītā As It Is","v":315.02,"сдвиг":-315}
+{"cat":"weights","kind":"мерка","scene":".mds-trip×2 .mds-roof×1 .mds-log×1 .mds-first×1","y":0,"v":5,"шрифт":"-apple-system (SF)","вес":"600","размер":"80px","строка":"84px","буквы":"-1.2px","блоков":5,"букв":42,"text":"Ādi Maṭha"}
+{"cat":"weights","kind":"мерка","scene":".mds-roof×1 .mds-log×1","y":0,"v":2,"шрифт":"-apple-system (SF)","вес":"400","размер":"28px","строка":"32px","буквы":"0.196px","блоков":2,"букв":23,"text":"Calcutta, 1922"}
+{"cat":"weights","kind":"мерка","scene":".mds-trip×14 .is-tale×10 .mds-passage×9 .mds-log×9","y":0,"v":106,"шрифт":"-apple-system (SF)","вес":"400","размер":"14px","строка":"18px","буквы":"-0.224px","блоков":106,"букв":2987,"text":"The roof today. Photo: Arjun Bhattachary"}
+{"cat":"weights","kind":"мерка","scene":".mds-passage×17 .mds-first×9 .is-tale×5 .mds-full×5","y":0,"v":50,"шрифт":"-apple-system (SF)","вес":"400","размер":"21px","строка":"29px","буквы":"0.231px","блоков":50,"букв":3346,"text":"1 Ultadanga Junction Road, the first Gau"}
+{"cat":"weights","kind":"мерка","scene":".mds-prayer×5 .mds-roof×2","y":0,"v":7,"шрифт":"Georgia курсив","вес":"400","размер":"40px","строка":"44px","буквы":"0px","блоков":7,"букв":744,"text":"“You are educated young men. Why don’t y"}
+{"cat":"weights","kind":"мерка","scene":".mds-passage×9 .mds-log×9 .is-tale×7 .mds-first×5","y":0,"v":63,"шрифт":"-apple-system (SF)","вес":"600","размер":"17px","строка":"21px","буквы":"-0.374px","блоков":63,"букв":1332,"text":"Satsvarūpa dāsa Gosvāmī"}
+{"cat":"weights","kind":"мерка","scene":".mds-log×12 .mds-passage×6 .is-pillars×6 .is-orbit×4","y":0,"v":33,"шрифт":"Georgia курсив","вес":"400","размер":"28px","строка":"32px","буквы":"0.196px","блоков":33,"букв":2210,"text":"“I accepted him as my spiritual master i"}
+{"cat":"weights","kind":"мерка","scene":".mds-passage×9 .mds-deeds×5 .mds-first×4 .mds-world×3","y":0,"v":32,"шрифт":"-apple-system (SF)","вес":"600","размер":"48px","строка":"52px","буквы":"-0.144px","блоков":32,"букв":643,"text":"Rādhā‑kuṇḍa"}
+{"cat":"weights","kind":"мерка","scene":".mds-log×10 .mds-voices×10 .mds-books×3 .is-tale×3","y":0,"v":37,"шрифт":"-apple-system (SF)","вес":"400","размер":"17px","строка":"21px","буквы":"-0.374px","блоков":37,"букв":1179,"text":"dāsa"}
+{"cat":"weights","kind":"мерка","scene":".is-tale×14 .mds-voices×10 .mds-full×8 .is-voyage×6","y":0,"v":66,"шрифт":"Georgia курсив","вес":"400","размер":"21px","строка":"29px","буквы":"0.231px","блоков":66,"букв":6442,"text":"“In two days he suffered two heart attac"}
+{"cat":"weights","kind":"мерка","scene":".mds-trip×2 .mds-books×2 .mds-log×1 .mds-prayer×1","y":0,"v":7,"шрифт":"-apple-system (SF)","вес":"400","размер":"17px","строка":"25px","буквы":"-0.374px","блоков":7,"букв":391,"text":"Behind him are two heart attacks in two "}
+{"cat":"weights","kind":"мерка","scene":".mds-prayer×1","y":0,"v":1,"шрифт":"-apple-system (SF)","вес":"600","размер":"21px","строка":"29px","буквы":"0.231px","блоков":1,"букв":26,"text":"“Mārkine Bhāgavata‑dharma”"}
+{"cat":"weights","kind":"мерка","scene":".mds-ways×11 .is-tale×4 .mds-world×3 .mds-dates×2","y":0,"v":23,"шрифт":"-apple-system (SF)","вес":"600","размер":"40px","строка":"44px","буквы":"0px","блоков":23,"букв":893,"text":"In New York, Śrīla Prabhupāda founded th"}
+{"cat":"weights","kind":"мерка","scene":".mds-voices×10","y":0,"v":10,"шрифт":"-apple-system (SF)","вес":"600","размер":"17px","строка":"25px","буквы":"-0.374px","блоков":10,"букв":131,"text":"Thomas J. Hopkins"}
+{"cat":"fields","kind":"снимок без скругления","scene":".mds-deeds","y":46236,"text":"/media/sp/deeds-temple.webp","v":43,"угол":0,"размер":"749×820"}
+{"cat":"fields","kind":"снимок без скругления","scene":".mds-deeds","y":46236,"text":"/media/sp/deeds-books.webp","v":43,"угол":0,"размер":"749×820"}
+{"cat":"fields","kind":"снимок без скругления","scene":".mds-deeds","y":46236,"text":"/media/sp/deeds-ratha-m.webp","v":43,"угол":0,"размер":"749×820"}
+{"cat":"fields","kind":"снимок без скругления","scene":".mds-deeds","y":46236,"text":"/media/sp/deeds-moscow.webp","v":43,"угол":0,"размер":"749×820"}
+{"cat":"holes","kind":"разные рамки в одной сцене","scene":".mds-story","y":25908,"v":52,"text":"","рамки":["480×311 на 146,275 (шаги ·,·)","480×311 на 146,272 (шаги ·)"]}
+{"cat":"info","kind":"страница","ширина":1440,"высота":820,"язык":"men","экранов":80.3,"закреплённых":10,"абзацев":399,"поле":90,"углы":[28,18],"шрифты":{"ссылка на писание":"Georgia","Georgia":"Georgia","SF Pro Text":"-apple-system (SF)"},"движок":"26.0","y":0,"v":0}
