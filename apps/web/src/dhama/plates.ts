@@ -180,10 +180,15 @@ void main() {
    Они стоят целиком и под строку страницы не заходят, а фон снимка идёт до краёв экрана: над кадром продолжается его же верхняя кромка. Когда движение кончилось, лента уступает место той же картине в полной чёткости (B.x). D.z: 1 — слова рядом, 0 — слова под Ними, 2 — iPad стоя. Остальное как у GAURANGA */
 const HOLY = REELS + `
 uniform vec4 D;
+vec3 pic(vec2 u) { return mix(mix(texture(tX, u).rgb, reel1(u), F.y), texture(tY, u).rgb, B.x); }
 void main() {
   vec2 q = at(), v = (q - A.xy) / A.zw; float side = max(max(-v.x, v.x - 1.), 0.), over = max(-v.y, 0.), under = max(v.y - 1., 0.);
-  vec2 u = vec2(v.x < 0. ? side * .25 : 1. - side * .25, 0.); if (side <= 0.) u.x = clamp(v.x, .002, .998); u.y = over > 0. ? over * (D.z > .5 ? mix(.22, 1., smoothstep(.06, .17, abs(u.x - .635))) : 1.) : min(v.y, .998);   // над снимком его же фон в отражении, а над короной он тянется: облик не повторяется
-  vec3 last = texture(tY, u).rgb, c = mix(mix(texture(tX, u).rgb, reel1(u), F.y), last, B.x); float lit = B.z;
+  vec2 u = vec2(v.x < 0. ? side * .25 : 1. - side * .25, 0.); if (side <= 0.) u.x = clamp(v.x, .002, .998); u.y = over > 0. ? (D.z > .5 ? min(over, .012) : over) : min(v.y, .998);
+  vec3 c = pic(u); float lit = B.z;
+  if (v.y < .012 && D.z > .5) {   // над снимком на Маке и iPad его фон расплывается, как вне резкости, и уходит в чёрный к верху экрана: ни полосы, ни повторённого облика. Резкость уходит ещё над короной
+    float wide = (.012 - v.y) * A.w / A.z * 1.6, sum = 1.; for (int i = 1; i < 9; i++) { float k = float(i) / 8., g = exp(-3. * k * k); c += (pic(vec2(clamp(u.x + wide * k, .002, .998), u.y)) + pic(vec2(clamp(u.x - wide * k, .002, .998), u.y))) * g; sum += 2. * g; }
+    c *= smoothstep(0., 1., q.y / max(A.y, 1.)) / sum;
+  }
   float edge = D.z > .5 && D.z < 1.5 ? smoothstep(0., .1, v.x) : smoothstep(D.y, D.x, q.y) * smoothstep(.2, 0., side);
   edge *= mix(smoothstep(0., .06, v.y), 1., lit) * mix(1., .8, lit * smoothstep(0., .08, over)) * smoothstep(.04, 0., under);
   o = vec4(max(c * edge * mix(.4, 1., B.y) + (h1(gl_FragCoord.xy) - .5) / 255., 0.), 1.);
@@ -228,7 +233,7 @@ PLATES.name = { get key() { return roomy() ? "holy-d" : "holy-m"; }, frag: HOLY,
   const [a, z] = roomy() ? FORMS.d : FORMS.m;
   if (wide()) { const W = Math.min(((h - BAR - 4) / (z - a)) * 1.811, w * 1.05), H = W / 1.811; return { A: [w - W, Math.max(BAR - a * H, h - H), W, H], B, D: [0, h, 1, 0], R }; }
   const room = h * 0.62 - 2;
-  if (roomy()) { const H = Math.min(w / 0.57 / 1.811, (room - BAR - 10) / (z - a)), W = H * 1.811, y = BAR - a * H + (room - BAR - 10 - (z - a) * H) * 0.4; return { A: [w / 2 - W * 0.715, y, W, H], B, D: [Math.min(room - 8, y + z * H), room, 2, 0], R }; }
+  if (roomy()) { const H = Math.min(w / 0.57 / 1.811, (room - BAR - 10) / (z - a)), W = H * 1.811, y = BAR - a * H; return { A: [w / 2 - W * 0.715, y, W, H], B, D: [Math.min(room - 8, y + z * H), room, 2, 0], R }; }
   const fit = ([t, b]: number[], air: number, up: number) => { const W = Math.min(w, (room - BAR - air) / ((b - t) * 1.433)), H = W * 1.433, top = BAR + (room - BAR - (b - t) * H) * up; return [W, top - t * H, top + (b - t) * H]; };
   let now = fit([0.205, 0.755], 14, 0.45); for (const [to, from, run] of [[fit([0.3, 0.715], 22, 0.45), 130, 34], [fit([a, z], 8, 0), 300, 50]] as [number[], number, number][]) { const k = sm((f - from) / run); now = now.map((v, n) => v + (to[n] - v) * k); }
   const [W, y, low] = now; return { A: [(w - W) / 2, y, W, W * 1.433], B, D: [Math.min(low, room - 6), room, 0, 0], R };
@@ -239,7 +244,7 @@ const still = new Map<string, HTMLImageElement>();
 const load = (src: string) => { let i = still.get(src); if (!i) { i = new Image(); i.src = src; i.onload = () => window.dispatchEvent(new Event("mds-flora")); still.set(src, i); } return i; };
 export const flatPlate = (fx: string): Draw => (g, w, h, p) => {
   if (fx === "name") {   // последняя картина в тех же местах: над ней её верхняя кромка, внизу перед словами свет гаснет
-    const v = PLATES.name.set(w, h, 1, 0), [x, y, W, V] = v.A, [low, end, kind] = v.D!, im = load(roomy() ? holyD : holyM); g.clearRect(0, 0, w, h); if (!im.complete || !im.naturalWidth) return; g.drawImage(im, x, y, W, V); if (y > 0) { g.drawImage(im, 0, 0, im.naturalWidth, im.naturalHeight * 0.012, x, 0, W, y + 1); g.fillStyle = "rgba(0, 0, 0, 0.35)"; g.fillRect(0, 0, w, y); }
+    const v = PLATES.name.set(w, h, 1, 0), [x, y, W, V] = v.A, [low, end, kind] = v.D!, im = load(roomy() ? holyD : holyM); g.clearRect(0, 0, w, h); if (!im.complete || !im.naturalWidth) return; g.drawImage(im, x, y, W, V); if (y > 0) { const soft = document.createElement("canvas"); soft.width = 48; soft.height = 1; const s = soft.getContext("2d")!; s.drawImage(im, 0, 0, im.naturalWidth, im.naturalHeight * 0.012, 0, 0, 48, 1); g.drawImage(soft, x, 0, W, y + 1); if (kind) for (let k = 0; k < 8; k++) { g.globalAlpha = 1 - k / 8; g.drawImage(soft, x, y + (k * V * 0.012) / 8, W, (V * 0.012) / 8 + 0.5); } g.globalAlpha = 1; const top = g.createLinearGradient(0, 0, 0, y); top.addColorStop(0, kind ? "rgb(0,0,0)" : "rgba(0,0,0,0.35)"); top.addColorStop(1, kind ? "rgba(0,0,0,0)" : "rgba(0,0,0,0.35)"); g.fillStyle = top; g.fillRect(0, 0, w, y); }
     if (kind !== 1) { const fade = g.createLinearGradient(0, low, 0, end); fade.addColorStop(0, "rgba(0,0,0,0)"); fade.addColorStop(1, "rgb(0,0,0)"); g.fillStyle = fade; g.fillRect(0, low, w, h); if (x > 1) [0, 1].forEach((k) => { const at = k ? x + W : x, side = g.createLinearGradient(at, 0, at + (k ? -1 : 1) * W * 0.1, 0); side.addColorStop(0, "rgb(0,0,0)"); side.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = side; g.fillRect(k ? at - W * 0.1 : at, 0, W * 0.1, h); }); } return;
   }
   const big = wide(), files: Record<string, string[]> = { wait: [big ? groveD : groveM], pillars: [big ? pillarsD : pillarsM], drop: big ? [dropD, nectarD] : [dropM, nectarM], seed: big ? [sproutD, bimbaD] : [sproutM, bimbaM], one: big ? [treeD, fruitD] : [treeM, fruitM], tree: [big ? isleD : isleM], lotuses: big ? [vrajaD, navaD] : [vrajaM, navaM], union: [big ? gauD : gauM] }; const film = fx === "union", v = PLATES[fx].set(w, h, film ? 1 : p, 0), [x, y, W, V] = v.A; g.clearRect(0, 0, w, h);
