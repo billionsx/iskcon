@@ -4,6 +4,8 @@
 .ln { --m-strip: rgb(18, 18, 18); } :root:not([data-theme="dark"]) .ln.lit { --m-strip: rgb(255, 255, 255); }
 .ln-strip { -webkit-backdrop-filter: none; backdrop-filter: none; }
 [class*="b-bs-"] { --plate: var(--s-2, var(--ground-2)); overflow: clip; }
+/* разделы чередуются, как у Apple: белый и серый, в тёмной теме чёрный и графитовый */
+.b-bs-guru, .b-bs-crowd, .b-bs-places, .b-bs-roll { background: var(--s-2, transparent); --plate: var(--s-disc, var(--ground-2)); }
 [class*="b-bs-"] figure { margin: 0; }
 [class*="b-bs-"] figure img { width: 100%; height: auto; }
 [class*="b-bs-"] figcaption, .bs-note { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); margin-top: 14px; text-wrap: balance; }
