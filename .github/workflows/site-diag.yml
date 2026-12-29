@@ -1,13 +1,25 @@
 name: site-diag
 on: { push: { branches: [library/diag] } }
+permissions: { contents: write }
 jobs:
   live:
-    runs-on: ubuntu-24.04
-    container: { image: "mcr.microsoft.com/playwright:v1.57.0-noble", options: "--ipc=host" }
-    timeout-minutes: 14
+    runs-on: macos-15
+    timeout-minutes: 25
+    strategy: { fail-fast: false, matrix: { dev: [iphone, ipad, mac] } }
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          for u in / /ru; do curl -s -D - -o /tmp/p.html -w "$u %{http_code} %{size_download} %{time_total}\n" https://mahabhava.com$u | grep -iE "^/|http/|cache|cf-"; grep -oE '(src|href)="/assets/[^"]+"' /tmp/p.html; done
-          curl -s -o /tmp/x -w "нет такого файла: %{http_code} %{content_type}\n" https://mahabhava.com/assets/index-AAAAAAAA.js; head -c 200 /tmp/x; echo
-          mkdir g && cp diag.mjs g/ && cd g && npm init -y >/dev/null && npm i playwright@1.57.0 >/dev/null && node diag.mjs
+      - run: mkdir g && cp live.mjs g/look.mjs && cd g && npm init -y > /dev/null && npm i playwright@1 > /dev/null && npx playwright install webkit > /dev/null
+      - run: cd g && LIVE=https://mahabhava.com BOOKS="$(cat ../books.txt)" node look.mjs . . ${{ matrix.dev }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "shots-${{ matrix.dev }}", path: g/out, retention-days: 3 }
+  collect:
+    needs: [live]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: shots-*, merge-multiple: true, path: s }
+      - env: { TOKEN: "${{ github.token }}" }
+        run: cd s && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Снимки живого сайта [skip ci]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" HEAD:refs/heads/library/live-look
