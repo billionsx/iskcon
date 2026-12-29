@@ -3,7 +3,8 @@
  * издатель, счёт глав и слов; путь Шрилы Прабхупады — вехи страницы «Автор» приложения, с полными именами.
  */
 import { LANG, tx } from "../i18n";
-import { AUTHOR, facts, ready } from "./shell";
+import acharya from "./acharya/catalog.json";
+import { authorOf, facts, ready } from "./shell";
 
 const EN = LANG === "en";
 const n = (x: number) => x.toLocaleString(EN ? "en-US" : "ru-RU");
@@ -24,7 +25,7 @@ export function About({ work }: { work: string }) {
         {r.chapters > 1 && <Row k={tx("Главы")} v={n(r.chapters)} />}
         {!!r.verses && <Row k={tx("Стихи")} v={n(r.verses)} />}
         <Row k={tx("Слов")} v={n(r.words)} />
-        <Row k={tx("Издатель")} v="Bhaktivedanta Book Trust" />
+        <Row k={tx("Издатель")} v={f.publisher?.[LANG] ?? "Bhaktivedanta Book Trust"} />
       </dl>
     </div>
   );
@@ -43,13 +44,13 @@ const PATH: [year: string, en: string, ru: string][] = [
   ["1972", "Founded the Bhaktivedanta Book Trust.", "Основал издательство Bhaktivedanta Book Trust."],
   ["1977", "Departed from this world in Vṛndāvana at the age of 81.", "Оставил этот мир во Вриндаване в возрасте 81 года."],
 ];
-const AT = AUTHOR[LANG].indexOf(", ");
-export function Author() {
+export function Author({ work }: { work: string }) {
+  const f = facts(work), [name, ...rest] = authorOf(f).split(", "), path = f?.by ? (acharya.paths as unknown as Record<string, typeof PATH>)[f.by] : PATH;
   return (
     <div className="lib-about">
-      <p className="lib-lead">{AUTHOR[LANG].slice(0, AT)}</p>
-      <p>{AUTHOR[LANG].slice(AT + 2)}</p>
-      <dl>{PATH.map(([y, en, ru]) => <Row key={y} k={y} v={EN ? en : ru} />)}</dl>
+      <p className="lib-lead">{name}</p>
+      {rest.length > 0 && <p>{rest.join(", ")}</p>}
+      <dl>{path.map(([y, en, ru]) => <Row key={y} k={y} v={EN ? en : ru} />)}</dl>
     </div>
   );
 }

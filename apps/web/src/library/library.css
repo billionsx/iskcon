@@ -177,3 +177,11 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
   .lib-pane:has(.rd-verse) .rd-verse { left: 380px; width: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .bms-sheet { animation: none !important; } .lib-more svg { transition: none; } }
+/* Обложка с фотографией: на ней только название, лицо остаётся открытым. */
+.hero-about:empty { display: none; }
+/* Два полных имени в заголовке полки. */
+.lib-long h1 { font-size: var(--text-title1) !important; line-height: 1.15 !important; }
+/* Стих без перевода в списке главы: каждая строка стиха с новой строки. */
+.lib-own [data-vref] .t-kicker + span { white-space: pre-line; }
+/* Стих, у которого нет свободного перевода: раздел «Перевод» не показываем. */
+.lib-own [data-empty] { display: none; }

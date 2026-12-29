@@ -26,7 +26,7 @@ for (const f of walk(tmp)) { const s = f.endsWith(".html") && !f.includes("/pers
 /* полка — приложение: меню и подвал она берёт из того же menu.ts. Поиск, избранное и заметки — её же экраны */
 const lib = walk(SRC + "library").filter((f) => /\.tsx?$/.test(f)).map((f) => fs.readFileSync(f, "utf8")).join("\n");
 for (const w of ["globalBar(", "localBar(", "nextBar(", "footBar(", "wireMenu(", "wireFoot("]) if (!lib.includes(w)) bad.push(`полка книг не ставит общее меню: в src/library нет ${w}…)`);
-for (const l of [0, 1]) for (const slug of ["prabhupada-books", ...PG.SITE_PAGES.filter((x) => x.slug.startsWith("prabhupada-books/")).map((x) => x.slug)]) { const m = { l, here: slug, other: twin(l, slug) }, leaf = /favorites$|notes$/.test(slug); put(own(l, slug), leaf ? MENU.globalBar(m) + MENU.localBar(m) : shell(m, slug === "prabhupada-books"), leaf ? "лист полки" : slug === "prabhupada-books" ? "полка" : "экран полки"); }   // избранное и заметки: листы со своей прокруткой, на них только меню
+for (const l of [0, 1]) for (const slug of ["prabhupada-books", ...PG.SITE_PAGES.filter((x) => /^(prabhupada-books\/|acharya-books(\/|$))/.test(x.slug)).map((x) => x.slug)]) { const m = { l, here: slug, other: twin(l, slug) }, leaf = /favorites$|notes$/.test(slug); put(own(l, slug), leaf ? MENU.globalBar(m) + MENU.localBar(m) : shell(m, /-books$/.test(slug)), leaf ? "лист полки" : /-books$/.test(slug) ? "полка" : "экран полки"); }   // избранное и заметки: листы со своей прокруткой, на них только меню
 
 /* ── список страниц полон ── */
 const listed = new Set([...PG.SITE_ORDER.map((x) => x.slug), ...PG.SITE_PAGES.map((x) => x.slug), ""]);

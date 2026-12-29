@@ -60,6 +60,7 @@ export const SITE_PAGES: readonly SitePage[] = [
   { slug: "prabhupada-books/search", under: "books", name: ["Search the books", "Поиск по книгам"], minor: true },
   { slug: "prabhupada-books/favorites", under: "books", name: ["Favorites", "Избранное"], minor: true },
   { slug: "prabhupada-books/notes", under: "books", name: ["Notes", "Заметки"], minor: true },
+  { slug: "acharya-books", under: "books", name: ["Books by Śrīla Bhaktivinoda Ṭhākura and Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda", "Книги Шрилы Бхактивиноды Тхакура и Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады"], near: ["lineage"] },
 ];
 export const sitePage = (slug: string): SitePage | undefined => SITE_PAGES.find((x) => x.slug === slug);
 /** Страницы раздела по порядку, без служебных. */

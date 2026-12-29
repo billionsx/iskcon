@@ -6,13 +6,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { footBar, globalBar, localBar, nextBar, type Menu } from "../dhama/menu/menu";
 import { wireFoot, wireMenu } from "../dhama/menu/menu.client";
 import "../dhama/menu/menu.css";
-import { BASE, LANG, tx } from "../i18n";
+import { BASE, LANG } from "../i18n";
+import { SHELF_NAME } from "./shell";
 
 /** here — адрес из ../dhama/pages.ts: полка, её поиск, избранное, заметки; у книги адрес полки и своё имя. */
 export interface Place { here: string; other: string; name?: string }
 const SHELF = BASE.split("/").pop()!;
 export const placeOf = (tab: string, other: string, name?: string): Place => ({ here: tab === "books" ? SHELF : `${SHELF}/${tab}`, other, name });
-const menu = ({ here, other, name }: Place, light: boolean): Menu => ({ l: LANG === "ru" ? 1 : 0, here, other, light, places: [], more: [], ...(name ? { name } : here === SHELF ? { name: tx("Книги Шрилы Прабхупады") } : {}) });
+const menu = ({ here, other, name }: Place, light: boolean): Menu => ({ l: LANG === "ru" ? 1 : 0, here, other, light, places: [], more: [], ...(name ? { name } : here === SHELF ? { name: SHELF_NAME } : {}) });
 
 function useLight(): boolean {
   const now = () => document.documentElement.getAttribute("data-theme") !== "dark", [light, set] = useState(now);

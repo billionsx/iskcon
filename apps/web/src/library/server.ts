@@ -5,13 +5,18 @@
 import type { Browser } from "@cloudflare/puppeteer";
 import catalog from "./catalog.json";
 import readyJson from "./ready.json";
+import acharyaCatalog from "./acharya/catalog.json";
+import acharyaReady from "./acharya/ready.json";
 
 type Lang = "en" | "ru";
 type Pair = Record<Lang, string>;
-const ROOT = "/prabhupada-books";
-const BOOKS = catalog.books as unknown as { id: string; slug: string; title: Pair; about: Pair }[];
-const READY = readyJson as Record<Lang, Record<string, { rev: string }>>;
-const NAME: Pair = { en: "Books by Śrīla Prabhupāda", ru: "Книги Шрилы Прабхупады" };
+interface Side { root: string; books: { id: string; slug: string; title: Pair; about: Pair }[]; ready: Record<Lang, Record<string, { rev: string }>>; name: Pair; image: string }
+/** Полки: у каждой свой корень, каталог и счёт готовых книг. */
+const SIDES: Side[] = [
+  { root: "/prabhupada-books", books: catalog.books as unknown as Side["books"], ready: readyJson as Side["ready"], name: { en: "Books by Śrīla Prabhupāda", ru: "Книги Шрилы Прабхупады" }, image: "/media/sp/arms-l.webp" },
+  { root: "/acharya-books", books: acharyaCatalog.books as unknown as Side["books"], ready: acharyaReady as Side["ready"], name: acharyaCatalog.name, image: "/media/library/covers/en/bvbhagavat.jpg" },
+];
+const BOOKS = SIDES.flatMap((s) => s.books.map((b) => ({ ...b, side: s })));
 const SITE = "Mahābhāva Dhāma";
 const LIB_OF: Record<string, string> = { brs: "nod" };
 const TABS = /^(?:search|favorites|notes|note\/[^/]+|print)$/;
@@ -19,12 +24,13 @@ const TABS = /^(?:search|favorites|notes|note\/[^/]+|print)$/;
 export interface LibPage { lang: Lang; title: string; description: string; image: string; url: string; en: string; ru: string }
 /** Страница библиотеки по адресу. move — книги на этом языке нет или адрес не её: ведём на полку. */
 export function libraryAt(path: string): { page?: LibPage; move?: string } | null {
-  const m = /^(\/ru)?\/prabhupada-books(?:\/(.*?))?\/?$/.exec(path); if (!m) return null;
-  const lang: Lang = m[1] ? "ru" : "en", base = (l: Lang) => (l === "ru" ? "/ru" : "") + ROOT, rest = m[2] ?? "";
+  const side = SIDES.find((s) => new RegExp(`^(?:/ru)?${s.root}(?:/|$)`).test(path)); if (!side) return null;
+  const ru = path.startsWith("/ru/"), READY = side.ready, NAME = side.name;
+  const lang: Lang = ru ? "ru" : "en", base = (l: Lang) => (l === "ru" ? "/ru" : "") + side.root, rest = path.slice(base(lang).length).replace(/^\/|\/$/g, "");
   const make = (title: string, description: string, image: string, en: string, ru: string): { page: LibPage } => ({ page: { lang, title, description, image, url: lang === "ru" ? ru : en, en, ru } });
-  const home = () => make(`${NAME[lang]}. ${SITE}`, lang === "ru" ? "Чтение, поиск, закладки, заметки и печать." : "Reading, search, bookmarks, notes and printing.", "/media/sp/arms-l.webp", base("en"), base("ru"));
+  const home = () => make(`${NAME[lang]}. ${SITE}`, lang === "ru" ? "Чтение, поиск, закладки, заметки и печать." : "Reading, search, bookmarks, notes and printing.", side.image, base("en"), base("ru"));
   if (!rest || TABS.test(rest)) return home();
-  const slug = rest.split("/")[0], b = BOOKS.find((x) => x.slug === slug), other: Lang = lang === "ru" ? "en" : "ru";
+  const slug = rest.split("/")[0], b = side.books.find((x) => x.slug === slug), other: Lang = lang === "ru" ? "en" : "ru";
   if (!b || !READY[lang][b.id]) return { move: b && READY[other][b.id] ? `${base(other)}/${slug}` : base(lang) };
   const at = (l: Lang) => (READY[l][b.id] ? `${base(l)}/${rest}` : base(l));
   return make(`${b.title[lang]}. ${SITE}`, b.about[lang], `/media/library/covers/${lang}/${b.id}.jpg`, at("en"), at("ru"));
@@ -35,7 +41,7 @@ export function libraryKey(path: string): string | null | undefined {
   if (!path.startsWith("/media/library/")) return undefined;
   const c = /^\/media\/library\/covers\/(en|ru)\/([a-z]+)\.jpg$/.exec(path); if (c) return `library/raw/covers/${c[1]}/${c[2]}.jpg`;
   let p: string; try { p = decodeURIComponent(path); } catch { return null; }
-  const t = /^\/media\/(library\/app\/[a-z]+\/(?:en|ru)\/[0-9a-f]{10}\/(?:toc|x|(?:l|c|v|x)\/[\p{L}\p{N}._-]+)\.json)$/u.exec(p);
+  const t = /^\/media\/(library\/app\/[a-z]+\/(?:en|ru|bn|sa)\/[0-9a-f]{10}\/(?:toc|x|(?:l|c|v|x)\/[\p{L}\p{N}._-]+)\.json)$/u.exec(p);
   return t ? t[1] : null;
 }
 
@@ -45,9 +51,9 @@ const strip = (s: string) => s.replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " 
 /** PDF стиха, главы, книги или её части. Части длинных книг печатаются по очереди в одной вкладке и сшиваются. */
 export async function libraryPdf(url: URL, launch: () => Promise<Browser>, pdfLib: () => Promise<typeof import("pdf-lib")["PDFDocument"]>): Promise<Response> {
   const q = url.searchParams, get = (k: string) => q.get(k) ?? "", bad = (s: string, n = 400) => new Response(s, { status: n, headers: { "X-Robots-Tag": "noindex", "Cache-Control": "no-store" } });
-  const lang: Lang = get("lib") === "en" ? "en" : "ru", work = get("work"), id = LIB_OF[work] ?? work, book = BOOKS.find((b) => b.id === id), rev = READY[lang][id]?.rev;
+  const lang: Lang = get("lib") === "en" ? "en" : "ru", work = get("work"), id = LIB_OF[work] ?? work, book = BOOKS.find((b) => b.id === id), rev = book?.side.ready[lang][id]?.rev;
   if (!book || !rev) return bad("bad request");
-  const kind = get("kind"), e = encodeURIComponent, print = (s: string) => `${url.origin}${lang === "ru" ? "/ru" : ""}${ROOT}/print?work=${e(work)}&pdf=${s}`;
+  const kind = get("kind"), e = encodeURIComponent, print = (s: string) => `${url.origin}${lang === "ru" ? "/ru" : ""}${book.side.root}/print?work=${e(work)}&pdf=${s}`;
   const pages: string[] = []; let name = book.title[lang], key = "";
   if (kind === "verse" && get("ref")) { pages.push(print(`verse&ref=${e(get("ref"))}`)); name += `. ${get("ref")}`; }
   else if (kind === "chapter" && (get("div") || get("n"))) { pages.push(print(get("div") ? `chapter&div=${e(get("div"))}` : `chapter&n=${e(get("n"))}`)); name += `. ${get("div").split(".").slice(1).join(".") || get("n")}`; }
