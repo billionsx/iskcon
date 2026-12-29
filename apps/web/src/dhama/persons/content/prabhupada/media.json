@@ -1,0 +1,90 @@
+{
+ "danda": {
+  "kind": "image",
+  "w": 1320,
+  "h": 1984,
+  "focus": "50% 20%",
+  "alt": {
+   "en": "Śrīla Prabhupāda with his daṇḍa, Germany, June 1974",
+   "ru": "Шрила Прабхупада с дандой, Германия, июнь 1974 года"
+  }
+ },
+ "signature": {
+  "kind": "image",
+  "w": 1576,
+  "h": 505,
+  "alt": {
+   "en": "His signature: A. C. Bhaktivedanta Swami",
+   "ru": "Его подпись: А. Ч. Бхактиведанта Свами"
+  }
+ },
+ "jagannath": {
+  "kind": "image",
+  "w": 1296,
+  "h": 866,
+  "focus": "42% 40%",
+  "alt": {
+   "en": "Śrīla Prabhupāda with Lord Jagannātha in Golden Gate Park, San Francisco, February 1967",
+   "ru": "Шрила Прабхупада с Господом Джаганнатхой в парке Золотые Ворота, Сан-Франциско, февраль 1967 года"
+  }
+ },
+ "moscow": {
+  "kind": "image",
+  "w": 1268,
+  "h": 708,
+  "focus": "46% 60%",
+  "alt": {
+   "en": "Śrīla Prabhupāda on Red Square, Moscow, June 1971",
+   "ru": "Шрила Прабхупада на Красной площади, Москва, июнь 1971 года"
+  }
+ },
+ "schiphol": {
+  "kind": "image",
+  "w": 2226,
+  "h": 1480,
+  "focus": "72% 40%",
+  "alt": {
+   "en": "Śrīla Prabhupāda meets the press at Schiphol Airport, Amsterdam, July 28, 1972",
+   "ru": "Шрила Прабхупада говорит с журналистами в аэропорту Схипхол, Амстердам, 28 июля 1972 года"
+  }
+ },
+ "walk": {
+  "kind": "image",
+  "w": 1162,
+  "h": 870,
+  "focus": "30% 40%",
+  "alt": {
+   "en": "Śrīla Prabhupāda on a morning walk with his disciples, Germany, June 1974",
+   "ru": "Шрила Прабхупада на утренней прогулке с учениками, Германия, июнь 1974 года"
+  }
+ },
+ "singing": {
+  "kind": "image",
+  "w": 1288,
+  "h": 1976,
+  "focus": "60% 22%",
+  "alt": {
+   "en": "Śrīla Prabhupāda leads kīrtana, Germany, June 1974",
+   "ru": "Шрила Прабхупада ведёт киртан, Германия, июнь 1974 года"
+  }
+ },
+ "studio": {
+  "kind": "image",
+  "w": 2242,
+  "h": 1474,
+  "focus": "70% 40%",
+  "alt": {
+   "en": "Śrīla Prabhupāda plays the harmonium in a recording studio, Germany, June 1974",
+   "ru": "Шрила Прабхупада играет на фисгармонии в студии звукозаписи, Германия, июнь 1974 года"
+  }
+ },
+ "samadhi": {
+  "kind": "image",
+  "w": 1976,
+  "h": 1488,
+  "alt": {
+   "en": "The samādhi of Śrīla Prabhupāda in Vṛndāvana at night",
+   "ru": "Самадхи Шрилы Прабхупады во Вриндаване ночью"
+  }
+ }
+}

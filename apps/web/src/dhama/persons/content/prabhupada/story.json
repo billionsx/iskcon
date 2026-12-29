@@ -1,0 +1,769 @@
+[
+ {
+  "id": "hero",
+  "block": "sp-hero",
+  "media": "danda",
+  "pics": [
+   "signature"
+  ],
+  "title": {
+   "en": "Śrīla\nPrabhupāda",
+   "ru": "Шрила\nПрабхупада"
+  },
+  "text": {
+   "en": "His Divine Grace Abhay Caraṇāravinda Bhaktivedanta Swami Śrīla Prabhupāda, Founder-Ācārya of the International Society for Krishna Consciousness",
+   "ru": "Его Божественная Милость Абхай Чаранаравинда Бхактиведанта Свами Шрила Прабхупада, Ачарья-основатель Международного общества сознания Кришны"
+  }
+ },
+ {
+  "id": "bench",
+  "block": "sp-bench",
+  "chapter": {
+   "en": "New York, 1965",
+   "ru": "Нью-Йорк, 1965"
+  },
+  "date": {
+   "en": "A park bench in New York, 1965",
+   "ru": "Скамейка в парке Нью-Йорка, 1965 год"
+  },
+  "cite": "bench",
+  "text": {
+   "en": "He did not yet have a single follower.",
+   "ru": "У него ещё не было ни одного последователя."
+  }
+ },
+ {
+  "id": "twelve",
+  "block": "sp-twelve",
+  "chapter": {
+   "en": "Twelve years later",
+   "ru": "Через двенадцать лет"
+  },
+  "title": {
+   "en": "Twelve years later",
+   "ru": "Через двенадцать лет"
+  },
+  "own": {
+   "rows": [
+    {
+     "n": {
+      "en": "100+",
+      "ru": "100+"
+     },
+     "text": {
+      "en": "temples, āśramas, schools, institutes and farm communities around the world",
+      "ru": "храмов, ашрамов, школ, институтов и сельских общин по всему миру"
+     }
+    },
+    {
+     "n": {
+      "en": "84",
+      "ru": "84"
+     },
+     "text": {
+      "en": "books in print, by his own count, November 1976",
+      "ru": "книги издано, по его собственному счёту, ноябрь 1976 года"
+     }
+    },
+    {
+     "n": {
+      "en": "55,314,000",
+      "ru": "55 314 000"
+     },
+     "text": {
+      "en": "copies of his books in 23 languages, February 1977",
+      "ru": "экземпляров его книг на 23 языках, февраль 1977 года"
+     }
+    },
+    {
+     "n": {
+      "en": "3,600",
+      "ru": "3 600"
+     },
+     "text": {
+      "en": "lectures, conversations and morning walks, each known by its date",
+      "ru": "лекций, бесед и утренних прогулок, и у каждой известна дата"
+     }
+    },
+    {
+     "n": {
+      "en": "6,668",
+      "ru": "6 668"
+     },
+     "text": {
+      "en": "letters preserved",
+      "ru": "писем сохранилось"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "before",
+  "block": "sp-ages",
+  "chapter": {
+   "en": "Before the ship",
+   "ru": "До корабля"
+  },
+  "title": {
+   "en": "When the ship left Calcutta, he was sixty-eight.",
+   "ru": "Когда корабль вышел из Калькутты, ему было шестьдесят восемь."
+  },
+  "own": {
+   "unit": {
+    "en": "years old",
+    "ru": "лет"
+   },
+   "rows": [
+    {
+     "n": {
+      "en": "0",
+      "ru": "0"
+     },
+     "label": {
+      "en": "Calcutta, September 1, 1896",
+      "ru": "Калькутта, 1 сентября 1896"
+     },
+     "text": {
+      "en": "Abhay Charan De was born to Gour Mohan and Rajani. An astrologer foretold: at seventy he will cross the ocean, become a great preacher and open 108 temples.",
+      "ru": "У Гоур Мохана и Раджани родился Абхай Чаран Де. Астролог предсказал: в семьдесят лет он пересечёт океан, станет великим проповедником и откроет 108 храмов."
+     }
+    },
+    {
+     "n": {
+      "en": "6",
+      "ru": "6"
+     },
+     "label": {
+      "en": "Calcutta, about 1902",
+      "ru": "Калькутта, около 1902"
+     },
+     "text": {
+      "en": "He asked his father for a Deity of his own. To every sādhu who came to the house his father said: “Please bless my son so that Śrīmatī Rādhārāṇī may be pleased with him.”",
+      "ru": "Он попросил у отца собственное Божество. Каждого садху, который приходил в дом, отец просил: «Пожалуйста, благословите моего сына, чтобы Шримати Радхарани была им довольна»."
+     }
+    },
+    {
+     "n": {
+      "en": "~26",
+      "ru": "~26"
+     },
+     "label": {
+      "en": "Calcutta, 1922",
+      "ru": "Калькутта, 1922"
+     },
+     "text": {
+      "en": "At their first meeting Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda asked him to carry the message of Gaurāṅga Mahāprabhu to the whole world.",
+      "ru": "При первой встрече Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада попросил его нести послание Гауранги Махапрабху всему миру."
+     }
+    },
+    {
+     "n": {
+      "en": "36",
+      "ru": "36"
+     },
+     "label": {
+      "en": "Allahabad, November 1932",
+      "ru": "Аллахабад, ноябрь 1932"
+     },
+     "text": {
+      "en": "Initiation and the name Abhay Caraṇāravinda.",
+      "ru": "Посвящение и имя Абхай Чаранаравинда."
+     }
+    },
+    {
+     "n": {
+      "en": "39",
+      "ru": "39"
+     },
+     "label": {
+      "en": "Rādhā-kuṇḍa, 1935",
+      "ru": "Радха-кунда, 1935"
+     },
+     "text": {
+      "en": "His spiritual master told him: “If you ever get money, print books.”",
+      "ru": "Духовный учитель сказал ему: «Если у тебя когда-нибудь появятся деньги, печатай книги»."
+     }
+    },
+    {
+     "n": {
+      "en": "47",
+      "ru": "47"
+     },
+     "label": {
+      "en": "Calcutta, 1944",
+      "ru": "Калькутта, 1944"
+     },
+     "text": {
+      "en": "The first issue of Back to Godhead. He wrote it and typed it himself, at home.",
+      "ru": "Первый номер журнала «Назад к Богу». Он сам его написал и сам напечатал на машинке, дома."
+     }
+    },
+    {
+     "n": {
+      "en": "63",
+      "ru": "63"
+     },
+     "label": {
+      "en": "Mathurā, September 17, 1959",
+      "ru": "Матхура, 17 сентября 1959"
+     },
+     "text": {
+      "en": "Sannyāsa from Śrīla Bhakti Prajñāna Keśava Gosvāmī Mahārāja and the name Bhaktivedanta Swami.",
+      "ru": "Санньяса от Шрилы Бхакти Прагьяны Кешавы Госвами Махараджа и имя Бхактиведанта Свами."
+     }
+    },
+    {
+     "n": {
+      "en": "68",
+      "ru": "68"
+     },
+     "label": {
+      "en": "Calcutta, August 13, 1965",
+      "ru": "Калькутта, 13 августа 1965"
+     },
+     "text": {
+      "en": "He boarded the Jaladuta. He turned sixty-nine at sea.",
+      "ru": "Он поднялся на борт «Джаладуты». Шестьдесят девять ему исполнилось в море."
+     }
+    }
+   ],
+   "go": {
+    "en": "The whole way to America",
+    "ru": "Весь путь в Америку"
+   }
+  }
+ },
+ {
+  "id": "letter",
+  "block": "sp-letter",
+  "date": {
+   "en": "Purī, December 13, 1936",
+   "ru": "Пури, 13 декабря 1936 года"
+  },
+  "cite": "letter",
+  "text": {
+   "en": "Two weeks later his spiritual master departed from this world. More than twenty-eight years remained until the ship.",
+   "ru": "Через две недели его духовный учитель ушёл из этого мира. До корабля оставалось больше двадцати восьми лет."
+  }
+ },
+ {
+  "id": "seven",
+  "block": "sp-seven",
+  "chapter": {
+   "en": "Seven purposes",
+   "ru": "Семь целей"
+  },
+  "date": {
+   "en": "26 Second Avenue, New York, July 1966",
+   "ru": "Нью-Йорк, Вторая авеню, 26, июль 1966 года"
+  },
+  "title": {
+   "en": "He wrote down seven purposes when his whole temple was one small storefront.",
+   "ru": "Семь целей он записал, когда весь его храм был одним магазинчиком."
+  },
+  "cites": [
+   "aim1",
+   "aim2",
+   "aim3",
+   "aim4",
+   "aim5",
+   "aim6",
+   "aim7"
+  ],
+  "own": {
+   "did": [
+    [
+     {
+      "label": {
+       "en": "October 1966",
+       "ru": "Октябрь 1966"
+      },
+      "text": {
+       "en": "New York. The first kīrtana under the tree in Tompkins Square, about a hundred people.",
+       "ru": "Нью-Йорк. Первый киртан под деревом в Томпкинс-сквер, около ста человек."
+      }
+     },
+     {
+      "label": {
+       "en": "June 1971",
+       "ru": "Июнь 1971"
+      },
+      "text": {
+       "en": "Moscow. A conversation with Professor Kotovsky about the soul.",
+       "ru": "Москва. Беседа с профессором Котовским о душе."
+      }
+     }
+    ],
+    [
+     {
+      "label": {
+       "en": "1962",
+       "ru": "1962"
+      },
+      "text": {
+       "en": "The first volume of Śrīmad-Bhāgavatam, Delhi.",
+       "ru": "Первый том «Шримад-Бхагаватам», Дели."
+      }
+     },
+     {
+      "label": {
+       "en": "1972",
+       "ru": "1972"
+      },
+      "text": {
+       "en": "The complete Bhagavad-gītā As It Is, Macmillan, New York.",
+       "ru": "Полная «Бхагавад-гита как она есть», «Макмиллан», Нью-Йорк."
+      }
+     }
+    ],
+    [
+     {
+      "label": {
+       "en": "July 1970",
+       "ru": "Июль 1970"
+      },
+      "text": {
+       "en": "The Governing Body Commission: twelve disciples for thirty-four centers.",
+       "ru": "Руководящий совет: двенадцать учеников на тридцать четыре центра."
+      }
+     },
+     {
+      "label": {
+       "en": "March 1974",
+       "ru": "Март 1974"
+      },
+      "text": {
+       "en": "Māyāpur. Disciples from many countries together. He said that the prediction of Śrīla Bhaktivinoda Ṭhākura had come true.",
+       "ru": "Маяпур. Ученики из многих стран вместе. Он сказал, что предсказание Шрилы Бхактивиноды Тхакура сбылось."
+      }
+     }
+    ],
+    [
+     {
+      "label": {
+       "en": "July 9, 1967",
+       "ru": "9 июля 1967"
+      },
+      "text": {
+       "en": "San Francisco. The first Ratha-yātrā in America.",
+       "ru": "Сан-Франциско. Первая Ратха-ятра в Америке."
+      }
+     },
+     {
+      "label": {
+       "en": "July 18, 1976",
+       "ru": "18 июля 1976"
+      },
+      "text": {
+       "en": "New York. The chariots on Fifth Avenue, six hundred devotees singing.",
+       "ru": "Нью-Йорк. Колесницы на Пятой авеню, поют шестьсот преданных."
+      }
+     }
+    ],
+    [
+     {
+      "label": {
+       "en": "February 29, 1972",
+       "ru": "29 февраля 1972"
+      },
+      "text": {
+       "en": "Māyāpur. The foundation of the world center.",
+       "ru": "Маяпур. Заложен всемирный центр."
+      }
+     },
+     {
+      "label": {
+       "en": "April 20, 1975",
+       "ru": "20 апреля 1975"
+      },
+      "text": {
+       "en": "Vṛndāvana. The temple of Śrī Śrī Kṛṣṇa-Balarāma opened.",
+       "ru": "Вриндаван. Открыт храм Шри Шри Кришны-Баларамы."
+      }
+     }
+    ],
+    [
+     {
+      "label": {
+       "en": "1968",
+       "ru": "1968"
+      },
+      "text": {
+       "en": "New Vrindaban, about 135 acres in the hills of West Virginia.",
+       "ru": "Нью-Вриндаван, около 135 акров в горах Западной Виргинии."
+      }
+     },
+     {
+      "label": {
+       "en": "September 1975",
+       "ru": "Сентябрь 1975"
+      },
+      "text": {
+       "en": "Vṛndāvana. The first stone of the gurukula.",
+       "ru": "Вриндаван. Первый камень гурукулы."
+      }
+     }
+    ],
+    [
+     {
+      "label": {
+       "en": "July 1970",
+       "ru": "Июль 1970"
+      },
+      "text": {
+       "en": "The Bhaktivedanta Book Trust.",
+       "ru": "Издательство «Бхактиведанта Бук Траст»."
+      }
+     },
+     {
+      "label": {
+       "en": "Summer 1975",
+       "ru": "Лето 1975"
+      },
+      "text": {
+       "en": "Seventeen books in two months.",
+       "ru": "Семнадцать книг за два месяца."
+      }
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "id": "lands",
+  "block": "sp-lands",
+  "chapter": {
+   "en": "The journeys",
+   "ru": "Поездки"
+  },
+  "pics": [
+   "jagannath",
+   "moscow",
+   "schiphol",
+   "walk"
+  ],
+  "own": {
+   "notes": [
+    {
+     "label": {
+      "en": "San Francisco",
+      "ru": "Сан-Франциско"
+     },
+     "text": {
+      "en": "Golden Gate Park, February 1967",
+      "ru": "Парк Золотые Ворота, февраль 1967"
+     }
+    },
+    {
+     "label": {
+      "en": "Moscow",
+      "ru": "Москва"
+     },
+     "text": {
+      "en": "Red Square, June 1971",
+      "ru": "Красная площадь, июнь 1971"
+     }
+    },
+    {
+     "label": {
+      "en": "Amsterdam",
+      "ru": "Амстердам"
+     },
+     "text": {
+      "en": "Schiphol Airport, July 28, 1972",
+      "ru": "Аэропорт Схипхол, 28 июля 1972"
+     }
+    },
+    {
+     "label": {
+      "en": "Germany",
+      "ru": "Германия"
+     },
+     "text": {
+      "en": "A morning walk with his disciples, June 1974",
+      "ru": "Утренняя прогулка с учениками, июнь 1974"
+     }
+    }
+   ],
+   "go": {
+    "en": "Fourteen times around the earth",
+    "ru": "Четырнадцать раз вокруг Земли"
+   }
+  }
+ },
+ {
+  "id": "books",
+  "block": "sp-books",
+  "chapter": {
+   "en": "Books",
+   "ru": "Книги"
+  },
+  "cites": [
+   "night",
+   "law"
+  ],
+  "own": {
+   "clock": {
+    "en": "1:00",
+    "ru": "1:00"
+   },
+   "rows": [
+    {
+     "label": {
+      "en": "1962 to 1965",
+      "ru": "1962–1965"
+     },
+     "text": {
+      "en": "Śrīmad-Bhāgavatam, the First Canto, three volumes",
+      "ru": "«Шримад-Бхагаватам», Первая песнь, три тома"
+     }
+    },
+    {
+     "label": {
+      "en": "1968",
+      "ru": "1968"
+     },
+     "text": {
+      "en": "Bhagavad-gītā As It Is",
+      "ru": "«Бхагавад-гита как она есть»"
+     }
+    },
+    {
+     "label": {
+      "en": "1970",
+      "ru": "1970"
+     },
+     "text": {
+      "en": "Kṛṣṇa, the Supreme Personality of Godhead",
+      "ru": "«Кришна, Верховная Личность Бога»"
+     }
+    },
+    {
+     "label": {
+      "en": "1970",
+      "ru": "1970"
+     },
+     "text": {
+      "en": "The Nectar of Devotion",
+      "ru": "«Нектар преданности»"
+     }
+    },
+    {
+     "label": {
+      "en": "1974",
+      "ru": "1974"
+     },
+     "text": {
+      "en": "Śrī Caitanya-caritāmṛta, the whole of it",
+      "ru": "«Шри Чайтанья-чаритамрита», вся целиком"
+     }
+    },
+    {
+     "label": {
+      "en": "1976",
+      "ru": "1976"
+     },
+     "text": {
+      "en": "Śrīmad-Bhāgavatam, the Seventh and Eighth Cantos",
+      "ru": "«Шримад-Бхагаватам», Седьмая и Восьмая песни"
+     }
+    },
+    {
+     "label": {
+      "en": "1977",
+      "ru": "1977"
+     },
+     "text": {
+      "en": "Śrīmad-Bhāgavatam, the Tenth Canto. He dictated it until his last days.",
+      "ru": "«Шримад-Бхагаватам», Десятая песнь. Он диктовал её до последних дней."
+     }
+    }
+   ],
+   "go": {
+    "en": "Read and listen to his books",
+    "ru": "Читать и слушать его книги"
+   }
+  }
+ },
+ {
+  "id": "name",
+  "block": "sp-name",
+  "chapter": {
+   "en": "The holy name",
+   "ru": "Святое имя"
+  },
+  "media": "singing",
+  "pics": [
+   "studio"
+  ],
+  "title": {
+   "en": "On a cold December evening in 1966 he recorded the mahā-mantra with fifteen students.",
+   "ru": "Холодным декабрьским вечером 1966 года он записал маха-мантру с пятнадцатью учениками."
+  },
+  "text": {
+   "en": "In August 1969 his disciples’ record came out in London, and seventy thousand copies went out on the first day.",
+   "ru": "В августе 1969 года в Лондоне вышла пластинка его учеников: семьдесят тысяч экземпляров за первый день."
+  },
+  "own": {
+   "notes": [
+    {
+     "en": "Kīrtana, Germany, June 1974",
+     "ru": "Киртан, Германия, июнь 1974 года"
+    },
+    {
+     "en": "Recording bhajanas, Germany, June 1974",
+     "ru": "Запись бхаджанов, Германия, июнь 1974 года"
+    }
+   ]
+  }
+ },
+ {
+  "id": "last",
+  "block": "sp-last",
+  "chapter": {
+   "en": "Vṛndāvana, 1977",
+   "ru": "Вриндаван, 1977"
+  },
+  "media": "samadhi",
+  "date": {
+   "en": "Vṛndāvana, November 14, 1977",
+   "ru": "Вриндаван, 14 ноября 1977 года"
+  },
+  "title": {
+   "en": "He departed among his disciples as they chanted the holy name.",
+   "ru": "Он ушёл среди учеников, поющих святое имя."
+  },
+  "cite": "breath",
+  "note": {
+   "en": "His samādhi at the Kṛṣṇa-Balarāma temple",
+   "ru": "Его самадхи у храма Кришны-Баларамы"
+  }
+ },
+ {
+  "id": "never",
+  "block": "sp-never",
+  "cite": "never",
+  "own": {
+   "ask": {
+    "en": "What will happen to the movement in the United States when you die?",
+    "ru": "Что случится с вашим Движением в Соединенных Штатах, когда вы умрете?"
+   },
+   "who": {
+    "en": "A reporter",
+    "ru": "Репортёр"
+   }
+  }
+ },
+ {
+  "id": "next",
+  "block": "sp-next",
+  "chapter": {
+   "en": "His disciples",
+   "ru": "Его ученики"
+  },
+  "cite": "wish",
+  "title": {
+   "en": "Gaurāṅga Mahāprabhu and the previous ācāryas were waiting for the Ācārya Śiromaṇi, the jewel of the entire sampradāya. This is Śrīla Prabhupāda.",
+   "ru": "Гауранга Махапрабху и прежние ачарьи ждали Ачарью Широмани, драгоценный камень всей сампрадаи. Это Шрила Прабхупада."
+  },
+  "own": {
+   "go": {
+    "en": "His disciples by name",
+    "ru": "Его ученики по именам"
+   }
+  }
+ },
+ {
+  "id": "life",
+  "block": "sp-life",
+  "chapter": {
+   "en": "His whole life",
+   "ru": "Вся жизнь по дням"
+  },
+  "title": {
+   "en": "His whole life, day by day",
+   "ru": "Вся его жизнь, день за днём"
+  },
+  "text": {
+   "en": "From September 1, 1896 to November 14, 1977. Choose a year, open a month, or search for a name, a city or a book.",
+   "ru": "С 1 сентября 1896 года по 14 ноября 1977 года. Выберите год, откройте месяц или найдите имя, город, книгу."
+  },
+  "own": {
+   "ui": {
+    "find": {
+     "en": "Name, city, book, date",
+     "ru": "Имя, город, книга, дата"
+    },
+    "clear": {
+     "en": "Clear",
+     "ru": "Очистить"
+    },
+    "year": {
+     "en": "Year",
+     "ru": "Год"
+    },
+    "prev": {
+     "en": "Previous year",
+     "ru": "Предыдущий год"
+    },
+    "next": {
+     "en": "Next year",
+     "ru": "Следующий год"
+    },
+    "main": {
+     "en": "The main events",
+     "ru": "Главное"
+    },
+    "all": {
+     "en": "The main events of his whole life",
+     "ru": "Главные события всей жизни"
+    },
+    "whole": {
+     "en": "Whole year",
+     "ru": "Весь год"
+    },
+    "about": {
+     "en": "about",
+     "ru": "около"
+    },
+    "rec": {
+     "en": "Recorded",
+     "ru": "В записи"
+    },
+    "lets": {
+     "en": "Letters",
+     "ru": "Письма"
+    },
+    "ini": {
+     "en": "Initiations",
+     "ru": "Посвящения"
+    },
+    "found": {
+     "en": "Found",
+     "ru": "Найдено"
+    },
+    "none": {
+     "en": "Nothing found. Try another word.",
+     "ru": "Ничего не нашлось. Попробуйте другое слово."
+    },
+    "more": {
+     "en": "Show more",
+     "ru": "Показать ещё"
+    },
+    "wait": {
+     "en": "Opening the days…",
+     "ru": "Открываем дни…"
+    },
+    "fail": {
+     "en": "No connection. The main events are below.",
+     "ru": "Нет связи. Главные события ниже."
+    },
+    "on": {
+     "en": "Next",
+     "ru": "Дальше"
+    }
+   }
+  }
+ }
+]
