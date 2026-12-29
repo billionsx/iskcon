@@ -22,7 +22,7 @@ export interface Persona { head: Head; story: Scene[]; sources: Record<string, C
 export interface Ctx { p: Persona; lang: Lang; base: string; ui: (k: string) => string }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-/** Набор общий с презентацией: ../type.ts. */
+/** Набор по тем же правилам, что в презентации: ../type.ts. */
 export const set = (s: string, lang: Lang): string => esc(typeset(s, lang === "en"));
 const w = (c: Ctx, v?: Words) => (v ? set(v[c.lang], c.lang) : "");
 /** Стих целиком, а слова, ради которых он стоит, светлее остальных. */
