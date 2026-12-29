@@ -48,3 +48,10 @@ export function tape(src: string): Tape {
     rest: () => { clearTimeout(idle); shut(); film = null; asked = null; was = -1; },
   };
 }
+/** Проверка файла целиком: сколько кадров раскрылось. Её зовёт мерка (tools/dhama/gauge.mjs, tapes). */
+export async function tapeTest(src: string) {
+  const film = read(await (await fetch(src)).arrayBuffer()); if (!film) return { ok: false, why: "файл не разобран" }; let n = 0, why = "", w = 0, h = 0, t0 = performance.now();
+  const d = new VideoDecoder({ output: (f) => { n++; w = f.displayWidth; h = f.displayHeight; f.close(); }, error: (e) => { why = e.message; } }); d.configure({ codec: film.codec, description: film.desc, optimizeForLatency: true });
+  try { film.at.forEach((a, i) => d.decode(new EncodedVideoChunk({ type: i % GOP ? "delta" : "key", timestamp: i * 1000, data: film.data.subarray(a, a + film.size[i]) }))); await d.flush(); } catch (e) { why ||= String(e); } if (d.state !== "closed") d.close();
+  return { ok: !why && n === film.at.length, n, of: film.at.length, w, h, codec: film.codec, ms: Math.round(performance.now() - t0), why };
+}
