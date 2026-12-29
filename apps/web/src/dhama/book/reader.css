@@ -26,10 +26,10 @@ main:focus, dialog:focus { outline: 0; }
 /* ── текст книги ── */
 .s { font-family: var(--face); font-size: var(--fs); line-height: 1.55; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 6 3 3; -webkit-hyphenate-limit-before: 3; -webkit-hyphenate-limit-after: 3; overflow-wrap: break-word; font-kerning: normal; hanging-punctuation: first; widows: 2; orphans: 2; }
 .s h2 { font-size: 1.5em; line-height: 1.2; font-weight: 600; margin-bottom: 1.1em; break-after: avoid; -webkit-hyphens: manual; hyphens: manual; text-wrap: balance; }
-.ch p { text-align: justify; text-indent: 1.5em; }
+/* ровный правый край только там, где браузер сам переносит русские слова и строка не короткая: иначе в строках дыры */
+.ch p { text-indent: 1.5em; } [data-even] .ch p { text-align: justify; }
 .ch :is(h2, hr) + p { text-indent: 0; }
-[data-rag] .ch p { text-align: start; }
-.ch .v, [data-rag] .ch .v { text-align: center; text-indent: 0; -webkit-hyphens: manual; hyphens: manual; text-wrap: balance; }
+.ch .v, [data-even] .ch .v { text-align: center; text-indent: 0; -webkit-hyphens: manual; hyphens: manual; text-wrap: balance; }
 .ch .v { break-inside: avoid; } .ch .v + .v { break-before: avoid; }
 .ch p:not(.v) + .v, .ch .v + p:not(.v) { margin-top: 1em; }
 .ch hr { border: 0; height: 1.55em; }

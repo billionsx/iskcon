@@ -42,9 +42,12 @@
     unhit(); const to = -(k + d) * W, end = () => { if (cross) { show(j); k = d > 0 ? 0 : n - 1; } else k += d; slide(-k * W); here = first(); tell(); keepHere(); };
     if (still.matches) { end(); return; } slide(to, true); busy = { go: end, t: setTimeout(done, 370) };
   }
+  /** Переносит ли этот браузер русские слова: словарь есть в Safari и не везде в Chrome. */
+  const probe = Object.assign(document.createElement("p"), { lang: "ru", textContent: "достопримечательность" }); probe.style.cssText = "position:absolute;visibility:hidden;width:6em;margin:0;overflow-wrap:normal;-webkit-hyphens:auto;hyphens:auto"; probe.setAttribute("aria-hidden", "true"); document.body.append(probe);
+  const breaks = () => probe.getClientRects()[0].height > parseFloat(getComputedStyle(probe).fontSize) * 1.9;
   function measure() {
     const cs = getComputedStyle(H), fs = parseFloat(cs.getPropertyValue("--fs")), w = innerWidth, h = innerHeight; W = book.clientWidth || w;
-    cols = paged() && w >= 1000 && w / h > 1.15 ? 2 : 1; const side = w < 735 ? 26 : 56, pad = paged() ? Math.max(side, (W / cols - fs * (cols > 1 ? 28 : 31)) / 2) : side; H.style.setProperty("--cols", cols); H.style.setProperty("--pad", Math.round(pad) + "px"); H.toggleAttribute("data-rag", (Math.min(W, paged() ? W : fs * 31 + 2 * side) / cols - 2 * pad) / fs < 22);
+    cols = paged() && w >= 1000 && w / h > 1.15 ? 2 : 1; const side = w < 735 ? 26 : 56, pad = paged() ? Math.max(side, (W / cols - fs * (cols > 1 ? 28 : 31)) / 2) : side; H.style.setProperty("--cols", cols); H.style.setProperty("--pad", Math.round(pad) + "px"); H.toggleAttribute("data-even", breaks() && (Math.min(W, paged() ? W : fs * 31 + 2 * side) / cols - 2 * pad) / fs >= 22);
   }
   /** Номера страниц всей книги: считаются понемногу, пока человек читает. */
   function number() {
@@ -135,6 +138,7 @@
   $$("#look [data-set] input").forEach((r) => r.addEventListener("change", () => { mem.set[r.name] = H.dataset[r.name] = r.value; keep(); if (r.name === "theme") tone(); else relay(); }));
   const grow = (d) => { const c = mem.set.size ?? (innerWidth < 735 ? 2 : 3); mem.set.size = Math.min(SIZES.length - 1, Math.max(0, c + d)); keep(); relay(); }; $("#less").addEventListener("click", () => grow(-1)); $("#more").addEventListener("click", () => grow(1));
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", tone);
+  { const had = breaks(); setTimeout(() => { if (breaks() !== had) relay(); }, 2500); }   // Chrome приносит словарь не сразу
 
   /* ── начало ── */
   const start = () => { const h = at.get(decodeURIComponent(location.hash.slice(1))); if (h !== undefined) { history.replaceState(null, "", location.pathname + location.search); return { s: h }; } const p = mem.pos && at.get(mem.pos.s); return p === undefined || p === null ? { s: 0 } : { s: p, b: mem.pos.b, o: mem.pos.o }; };

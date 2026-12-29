@@ -64,7 +64,7 @@ ECSS = """html { font-size: 100%; }
 body { margin: 0; padding: 0; line-height: 1.5; -webkit-hyphens: auto; -epub-hyphens: auto; hyphens: auto; }
 h1, h2 { font-weight: bold; text-align: left; line-height: 1.2; -webkit-hyphens: none; -epub-hyphens: none; hyphens: none; page-break-after: avoid; break-after: avoid; }
 h2 { font-size: 1.45em; margin: 1.6em 0 1.1em; }
-p { margin: 0; text-indent: 1.5em; text-align: justify; widows: 2; orphans: 2; }
+p { margin: 0; text-indent: 1.5em; widows: 2; orphans: 2; }
 p.f { text-indent: 0; }
 p.v { text-indent: 0; text-align: center; margin: 0; }
 hr.gap { border: 0; height: 1.5em; margin: 0; }

@@ -52,15 +52,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        dev: [iphone, se, ipad, ipadl, mac]
+        dev: [iphone, se, ipad, ipadl, mac, half]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: dist
           path: dist
-      - run: mkdir g && cp tools/dhama/book-gauge.mjs g/ && cd g && npm init -y > /dev/null && npm i playwright@1 > /dev/null && npx playwright install webkit
+      - run: mkdir g && cp tools/dhama/book-gauge.mjs g/ && cd g && npm init -y > /dev/null && npm i playwright@1 > /dev/null && npx playwright install webkit chromium
       - run: cd g && node book-gauge.mjs ../dist ${{ matrix.dev }}
+      - name: Chrome
+        if: matrix.dev == 'half' || matrix.dev == 'mac'
+        run: cd g && mv out safari && CHROME=1 node book-gauge.mjs ../dist ${{ matrix.dev }} && mv out/${{ matrix.dev }}.txt out/chrome-${{ matrix.dev }}.txt && for f in out/shots/*; do mv "$f" "out/shots/chrome-$(basename "$f")"; done && cp -R safari/. out/
       - if: always()
         uses: actions/upload-artifact@v4
         with:
