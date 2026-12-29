@@ -115,7 +115,7 @@ export type Params = { A: number[]; B?: number[]; D?: number[]; R?: (Roll | null
 /** pics — свои картинки сцены (tX, tY, tZ): они приходят вместе с ней; dense — точность холста не уменьшается: на нём фотография. */
 export interface Shade { key: string; frag: string; tex?: boolean; scale: number; over?: boolean; dense?: boolean; pics?: () => Promise<TexImageSource>[]; /** ленты сцены по порядку, в котором они нужны (tape.ts); в шейдере их берут reel1() и reel2(), а F говорит, насколько они уже видны */ reels?: () => string[]; set: (w: number, h: number, p: number, t: number, y?: number, room?: number) => Params }
 
-export const SHADES: Record<"orbit" | "globe" | "dharma" | "hidden" | "name" | "voyage", Shade> = {
+export const SHADES: Record<"orbit" | "globe" | "dharma" | "hidden" | "voyage", Shade> = {
   ...WATERS,
   globe: { key: "earth", frag: EARTH, tex: true, scale: 2, over: true, set: (w, h, p, t, y = 0, room = h) => { const turn = sm((p - 0.06) / 0.86) * TAU; return { A: [w / 2, y + room / 2, Math.min(w, room) * 0.455, 1], B: [88.39 * DEG - turn + Math.sin(t * 0.25) * 0.03, 20 * DEG, Math.min(Math.PI + 0.3, 0.05 + 0.3 * sm(p / 0.14) + turn * 1.5), 0] }; } },
   orbit: { key: "earth", frag: EARTH, tex: true, scale: 2, set: (w, h, p, t) => { const wide = w >= 735 && window.innerWidth > window.innerHeight; return { A: [w * (wide ? 0.735 : 0.5), h * (wide ? 0.52 : 0.325), wide ? Math.min(w * 0.225, h * 0.39) : Math.min(w * 0.425, h * 0.26), 1], B: [(82 - 300 * (1 - p)) * DEG + t * 0.012, 16 * DEG, rounds(p), 2] }; } },
@@ -217,7 +217,7 @@ report(() => ({ contexts: shop ? 1 : 0, ...shop?.count() }));
 /** Собрать всё заранее, пока открыт первый экран: сборка идёт в стороне от кадров (KHR_parallel_shader_compile), ответа никто не ждёт стоя.
  *  Холст сразу встаёт в свой полный размер и больше его не меняет: смена размера заставляла страницу ждать весь видеопроцессор, на Маке по две десятых секунды у каждой сцены. */
 export const warmShades = (all: boolean) => {
-  const s = studio(); if (!s) return () => { /* нечего собирать */ }; const list = [SHADES.hidden, ...(all ? [SHADES.globe] : []), SHADES.voyage, ...(all ? [SHADES.name] : [])]; let at = 0;
+  const s = studio(); if (!s) return () => { /* нечего собирать */ }; const list = [SHADES.hidden, ...(all ? [SHADES.globe] : []), SHADES.voyage]; let at = 0;
   if (all) s.fix(); const next = () => { const x = list.shift(); if (!x) { s.prime(); return; } s.want(x); at = window.setTimeout(next, 160); }; next(); return () => clearTimeout(at);
 };
 
