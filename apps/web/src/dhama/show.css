@@ -589,7 +589,6 @@
 .mds-vision blockquote.long { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); }
 @media (min-width: 735px) and (max-height: 1000px) { .mds-vision blockquote { max-width: 32em; }}
 .mds-vision .mds-src { justify-items: center; }
-.mds .mds-vision h3.mds-rounds { margin: 0 0 12px; font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); font-variant-numeric: tabular-nums; }
 .mds-vision .mds-by { margin-top: 16px; }
 .mds-honor { max-width: 34em; margin: 22px auto 0; font-family: var(--font-text); font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: rgb(134, 134, 139); text-wrap: balance; } .mds .mds-honor + .mds-src { margin-top: 4px; } .mds .mds-honor + .mds-src cite { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; }   /* полный титул мелко, имя под ним крупнее */
 @media (max-width: 734px) { .mds-pin .mds-honor { margin-left: 0; } }
