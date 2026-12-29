@@ -66,7 +66,8 @@ function install(): void {
     BOOKS[work] = b; WORK_TO_SLUG[work] = f.slug; SLUG_TO_WORK[f.slug] = work;
   }
   /* Звук есть только по-русски: записи русской аудиобиблиотеки приложения. */
-  if (LANG === "en") for (const k of Object.keys(AUDIO_WORKS)) delete AUDIO_WORKS[k];
+  /* Новые записи не открываем, пока владелец не ответил о разрешении на них: звучат только те, что уже стояли на сайте 29.12.2026. */
+  for (const k of Object.keys(AUDIO_WORKS)) if (LANG === "en" || !["noi", "iso", "brs"].includes(k)) delete AUDIO_WORKS[k];
 }
 
 /** Папка книги в хранилище. */
