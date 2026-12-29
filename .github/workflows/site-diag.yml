@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: mkdir g && cp live.mjs g/look.mjs && cd g && npm init -y > /dev/null && npm i playwright@1 > /dev/null && npx playwright install webkit > /dev/null
-      - run: cd g && LIVE=https://mahabhava.com BOOKS="en/bhagavad-gita en/krsna-book" node look.mjs . . ${{ matrix.dev }}
+      - run: cd g && LIVE=https://mahabhava.com BOOKS="ru/bhagavad-gita" node look.mjs . . ${{ matrix.dev }}
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "shots-${{ matrix.dev }}", path: g/out, retention-days: 3 }
