@@ -15,7 +15,7 @@ const t0 = Date.now(); await p.goto(url); await wait(900); await shot("top"); ba
 const tall = await p.evaluate(() => document.documentElement.scrollHeight); note.push(`высота страницы ${tall}, это ${(tall / h).toFixed(1)} экрана`);
 for (let y = h * .9; y < tall; y += h * .9) { await to(y); await shot("page"); }
 /* год: сколько уходит на показ и как идёт прокрутка */
-await p.evaluate(() => document.querySelector("#years").scrollIntoView({ behavior: "instant" })); await wait(300);
+await p.evaluate(() => document.querySelector("#years").scrollIntoView({ behavior: "instant" })); await wait(300); await shot("bars");
 const ms = await p.evaluate(async () => { const a = performance.now(); document.querySelector('#bars [data-y="1976"]').click(); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); return Math.round(performance.now() - a); }); note.push(`1976 год показан за ${ms} мс`); ok(ms < 200, "самый большой год открывается сразу"); await wait(500);
 ok(await p.evaluate(() => document.querySelector("#list h2").textContent === "1976" && document.querySelectorAll("#list li button").length > 780), "1976 год целиком"); await shot("y1976"); bad.push(...await tidy("1976"));
 await p.evaluate(() => scrollBy({ top: innerHeight * 1.6, behavior: "instant" })); await wait(500); await shot("y1976-list"); ok(await p.evaluate(() => document.querySelector("#rail").classList.contains("on")), "полоска годов видна в списке");
