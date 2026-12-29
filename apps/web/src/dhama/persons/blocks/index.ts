@@ -2,5 +2,7 @@
 import { BLOCKS } from "../kit";
 import { blocks as bhaktivinoda } from "./bhaktivinoda";
 import { blocks as bhaktisiddhanta } from "./bhaktisiddhanta";
+import { blocks as jagannathaDasaBabaji } from "./jagannatha-dasa-babaji";
+import { blocks as gaurakishoraDasaBabaji } from "./gaurakishora-dasa-babaji";
 
-Object.assign(BLOCKS, bhaktivinoda, bhaktisiddhanta);
+Object.assign(BLOCKS, bhaktivinoda, bhaktisiddhanta, jagannathaDasaBabaji, gaurakishoraDasaBabaji);

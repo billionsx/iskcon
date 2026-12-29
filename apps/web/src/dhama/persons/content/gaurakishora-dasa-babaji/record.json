@@ -1,0 +1,38 @@
+{
+ "id": "gaurakishora-dasa-babaji",
+ "status": "live",
+ "slug": "gaurakishora-das-babaji",
+ "aliases": [
+  "gaura-kishora",
+  "gaurakisora-dasa-babaji",
+  "gaurkishor-das-babaji",
+  "gour-kishor-das-babaji",
+  "srila-gaurakisora-dasa-babaji-maharaja"
+ ],
+ "aliasesRu": [
+  "Гаура-Кишора-дас-Бабаджи",
+  "Гаура-Кишора",
+  "Гоур-Кишор-дас-Бабаджи",
+  "Шрила-Гаура-Кишора-дас-Бабаджи-Махарадж"
+ ],
+ "library": [
+  "gaurakishora-dasa-babaji"
+ ],
+ "name": {
+  "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja",
+  "ru": "Шрила Гаура Кишора дас Бабаджи Махарадж"
+ },
+ "short": {
+  "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja",
+  "ru": "Шрила Гаура Кишора дас Бабаджи Махарадж"
+ },
+ "title": {
+  "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja. Mahābhāva Dhāma",
+  "ru": "Шрила Гаура Кишора дас Бабаджи Махарадж. Махабхава Дхама"
+ },
+ "description": {
+  "en": "Thirty years in Vraja, the hut in Navadvīpa, his only disciple, the night crossing to Māyāpur, his songs and his words.",
+  "ru": "Тридцать лет во Врадже, хижина в Навадвипе, единственный ученик, ночная переправа в Маяпур, его песни и его слова."
+ },
+ "share": "portrait"
+}

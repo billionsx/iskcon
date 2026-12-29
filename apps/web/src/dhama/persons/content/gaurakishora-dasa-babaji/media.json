@@ -1,0 +1,49 @@
+{
+ "portrait": {
+  "kind": "image",
+  "w": 1351,
+  "h": 1523,
+  "focus": "50% 30%",
+  "alt": {
+   "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja, seated with folded hands, an old photograph",
+   "ru": "Шрила Гаура Кишора дас Бабаджи Махарадж сидит, сложив руки, старый снимок"
+  }
+ },
+ "radhakunda": {
+  "kind": "image",
+  "w": 1053,
+  "h": 584,
+  "alt": {
+   "en": "Rādhā-kuṇḍa in Vraja, flower petals on the water",
+   "ru": "Радха-кунда во Врадже, лепестки цветов на воде"
+  }
+ },
+ "house": {
+  "kind": "image",
+  "w": 1920,
+  "h": 1207,
+  "alt": {
+   "en": "The two-storey house of Śrīla Bhaktivinoda Ṭhākura in Svānanda-sukhada-kuñja, Godruma",
+   "ru": "Двухэтажный дом Шрилы Бхактивиноды Тхакура в Свананда-сукхада-кундже, Годрума"
+  }
+ },
+ "ferry": {
+  "kind": "image",
+  "w": 1527,
+  "h": 693,
+  "focus": "34% 50%",
+  "alt": {
+   "en": "A ferryman crosses the Jalaṅgī by Māyāpur at first light",
+   "ru": "Перевозчик переходит Джаланги у Маяпура на рассвете"
+  }
+ },
+ "samadhi": {
+  "kind": "image",
+  "w": 1185,
+  "h": 773,
+  "alt": {
+   "en": "The white samādhi temple among palms in Śrī Caitanya Maṭha, Māyāpur",
+   "ru": "Белый храм самадхи среди пальм в Шри Чайтанья Матхе, Маяпур"
+  }
+ }
+}
