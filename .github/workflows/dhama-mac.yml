@@ -1,18 +1,24 @@
 name: dhama-mac
-# Плавность страницы mahabhava.com на настоящем macOS: движок Safari, экран MacBook Air, двойная плотность (слово владельца 28.12.2026: «На макбуке презентация зависает»).
 on:
   workflow_dispatch:
     inputs:
-      url: { description: "Адрес или local: страница из этой ветки, до публикации", default: "https://mahabhava.com/" }
-      os: { description: "macos-15 или macos-15-intel", default: "macos-15" }
-      sample: { description: "1 — снимать стеки", default: "" }
-      runs: { description: "движок режим ширина высота плотность часть частей", default: '["webkit scroll 1440 780 2 0 3","webkit scroll 1440 780 2 1 3","webkit scroll 1440 780 2 2 3","webkit hold 1440 780 2 0 2","webkit hold 1440 780 2 1 2"]' }
+      url: { default: "" }
+      os: { default: "macos-15" }
+      sample: { default: "" }
+      runs: { default: "[]" }
+permissions: { contents: write }
 jobs:
-  probe:
+  walk:
     runs-on: ${{ inputs.os }}
-    timeout-minutes: 14
+    timeout-minutes: 20
     strategy: { fail-fast: false, matrix: { run: "${{ fromJSON(inputs.runs) }}" } }
-    env: { SAMPLE: "${{ inputs.sample }}" }
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.57.0 esbuild@0.25.0 react@19 react-dom@19 >/dev/null 2>&1 && npx playwright install $(echo "${{ matrix.run }}" | cut -d' ' -f1) >/dev/null 2>&1 && cp "$GITHUB_WORKSPACE"/tools/dhama/{mac_probe,page_shots}.mjs . && sysctl -n machdep.cpu.brand_string && URL="${{ inputs.url }}"; case "$URL" in local*) (SERVE=1 node page_shots.mjs "$GITHUB_WORKSPACE" 1 1 > /tmp/serve.txt 2>&1 &); for i in $(seq 1 60); do grep -q готова /tmp/serve.txt && break; sleep 1; done; cat /tmp/serve.txt; URL="http://localhost:8098/${URL#local}";; esac; node mac_probe.mjs "$URL" ${{ matrix.run }}
+      - run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.57.0 esbuild@0.25.0 react@19 react-dom@19 >/dev/null 2>&1
+          case "${{ matrix.run }}" in ip*|mac*) ;; *) npx playwright install webkit chromium;; esac >/dev/null 2>&1; cp -r "$GITHUB_WORKSPACE"/tools/dhama/page_shots.mjs "$GITHUB_WORKSPACE"/tools/walk/* .
+          (SERVE=1 node page_shots.mjs "$GITHUB_WORKSPACE" 1 1 > /tmp/serve.txt 2>&1 &); for i in $(seq 1 90); do grep -q готова /tmp/serve.txt && break; sleep 1; done; cat /tmp/serve.txt | head -3
+          case "${{ matrix.run }}" in mac*) node jump.mjs ${{ matrix.run }};; whole*) node pwwhole.mjs ${{ matrix.run }};; pw*) node pwjump.mjs ${{ matrix.run }};; ip*) node ios.mjs ${{ matrix.run }};; *) node walk.mjs ${{ matrix.run }};; esac
+      - if: always()
+        run: |
+          [ -d /tmp/out ] || exit 0; cd /tmp/out; git init -q; git add -A; git -c user.name=m -c user.email=m@m commit -qm "кадры"; git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/dhama-gauge-frames
