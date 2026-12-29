@@ -357,6 +357,21 @@
   }
  },
  {
+  "id": "works",
+  "block": "works",
+  "chapter": {
+   "en": "His works",
+   "ru": "Произведения"
+  },
+  "title": {
+   "en": "His works.",
+   "ru": "Его произведения."
+  },
+  "own": {
+   "by": "bst"
+  }
+ },
+ {
   "id": "bagbazar",
   "block": "bs-temple",
   "media": "bagbazar",
