@@ -110,7 +110,7 @@ void main() {
 export const dusty = (l: Tongue) => l === "ru" && window.innerWidth < 735;
 export const dust = (foot: () => number): Shade => ({
   key: "dust-ru", frag: DUST, scale: 2, dense: true, pics: () => [bitmap(lastRu)], reels: () => [reelRu],
-  set: (w, h, p) => { const end = h * foot(), W = Math.min(w, 520), H = W * (1140 / 1080), x = clamp((p - 0.01) / 0.8, 0, 1); return { A: [(w - W) / 2, Math.min(54 + (end - 54) * 0.5, 230) - H * 0.557, W, H], B: [end + 6, 58], R: [[0, 97 * x, 1]] }; },
+  set: (w, h, p) => { const end = h * foot(), W = Math.min(w, 520), H = W * (1140 / 1080), x = clamp((p - 0.01) / 0.8, 0, 1); return { A: [(w - W) / 2, Math.min(54 + (end - 54) * 0.5, 230) - H * 0.557, W, H], B: [end, 60], R: [[0, 7 + 90 * x, 1]] }; },
 });
 /** Простой холст: те же имена той же линией, когда видеопроцессор сцене не по силам или движение выключено. */
 export const flatNames = (l: Tongue, foot: () => number): Draw => (g, w, h, p) => {
