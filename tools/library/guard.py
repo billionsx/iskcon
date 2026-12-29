@@ -26,6 +26,10 @@ def look(commit, base):
         elif NEVER.search(p) and p not in old: bad.append(f"{p}: скан, книга или распознанный файл")
         elif TEXT.search(p) and n > LIMIT and p not in old: bad.append(f"{p}: новый текст в {n // 1000} КБ, права не отмечены")
     return bad
+def shelves():
+    """Файлы книг лежат по короткому id, один на обе полки: id и адреса двух каталогов не должны совпадать."""
+    c = [json.load(open(f"apps/web/src/library/{d}catalog.json"))["books"] for d in ("", "acharya/")]
+    return [f"{k} «{x}» есть на обеих полках" for k in ("id", "slug") for x in sorted({b[k] for b in c[0]} & {b[k] for b in c[1]})]
 def main(a):
     base = next((b for b in ("refs/remotes/origin/main", "origin/main") if git("rev-parse", "-q", "--verify", b).returncode == 0), "0" * 40); todo = []
     if a and not re.match(r"https?:|git@|origin$", a[-1]): todo = [(a[0], a[1] if len(a) > 1 else base)]
@@ -36,7 +40,7 @@ def main(a):
             if len(s) == 4 and set(s[1]) != {"0"}:
                 old = git("rev-list", s[1], "--not", "--remotes").stdout.split() or [s[1]]     # каждый новый коммит: в открытом коде остаётся и промежуточный
                 todo += [(c, base) for c in old]
-    bad = sorted({b for c, x in todo for b in look(c, x)})
+    bad = sorted({b for c, x in todo for b in look(c, x)} | set(shelves()))
     if bad: print("Не отправлено в открытый код:\n  " + "\n  ".join(bad), file=sys.stderr); return 1
     print(f"сторож: чисто, коммитов {len(todo)}"); return 0
 if __name__ == "__main__": sys.exit(main(sys.argv[1:]))
