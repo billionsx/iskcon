@@ -14,7 +14,8 @@ import { BOOKS, WORK_TO_SLUG, SLUG_TO_WORK, AUDIO_WORKS, type BookData } from ".
 export interface Facts { id: string; slug: string; group: string; title: Record<Lang, string>; year?: Record<Lang, string>; about: Record<Lang, string>; edition?: Record<Lang, string>; note?: Record<Lang, string>; /** Чей труд: ключ AUTHORS. */ by?: string; /** Обложка: снимок во всю карточку, а не переплёт. */ photo?: number; publisher?: Record<Lang, string> }
 export interface Ready { rev: string; words: number; verses: number; chapters: number; parts?: number; prose?: number; soon?: number; /** Язык самого текста, если он не язык страницы: подлинник, которому перевода нет. */ in?: Tongue }
 export type Tongue = Lang | "bn" | "sa";
-const own = SHELF === "acharya", catalog = own ? acharyaCatalog : spCatalog, readyJson = own ? acharyaReady : spReady;
+export const own = SHELF === "acharya";
+const catalog = own ? acharyaCatalog : spCatalog, readyJson = own ? acharyaReady : spReady;
 export const GROUPS = catalog.groups as { id: string; name: Record<Lang, string> }[];
 const FACTS = catalog.books as unknown as Facts[];
 const READY = readyJson as unknown as Record<Lang, Record<string, Ready>>;
@@ -66,7 +67,7 @@ function install(): void {
       abbr: ruBook?.abbr,
       titleLine1: f.title[LANG],
       iast: LANG === "ru" ? f.title.en : "", hideCardIast: true, tagline: "",
-      author: authorOf(f), description: f.about[LANG], covers: f.photo ? [jacketOf(f.id)] : was?.covers ?? [], jacket: f.photo || was?.covers?.length ? undefined : jacketOf(f.id),
+      author: authorOf(f), description: f.photo ? "" : f.about[LANG], covers: f.photo ? [jacketOf(f.id)] : was?.covers ?? [], jacket: f.photo || was?.covers?.length ? undefined : jacketOf(f.id),
       chips: [
         ...(r.parts && f.id !== "nod" ? [word(r.parts, f.id === "sb" ? "canto" : "part", f.id === "sb" ? ["песнь", "песни", "песней"] : ["часть", "части", "частей"])] : []),
         ...(r.chapters > 3 ? [f.id === "lob" ? word(r.chapters, "text", ["текст", "текста", "текстов"]) : word(r.chapters, "chapter", ["глава", "главы", "глав"])] : []), ...(r.verses ? [word(r.verses, "verse", ["стих", "стиха", "стихов"])] : []), ...(f.year ? [f.year[LANG].split(",")[0]] : []), ...(r.in && r.in !== LANG ? [TONGUE[r.in][LANG]] : []),

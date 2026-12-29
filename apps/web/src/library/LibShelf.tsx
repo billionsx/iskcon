@@ -8,7 +8,7 @@ import { bookPath } from "../bookPath";
 import { LANG, baseOf, tx } from "../i18n";
 import { HubEmpty, HubHeader, HubSearch } from "../ui/HubHeader";
 import { FilterChips } from "../ui/nav4";
-import { SHELF_NAME, elsewhere, facts, shelf, waiting } from "./shell";
+import { SHELF_NAME, own, elsewhere, facts, shelf, waiting } from "./shell";
 import { plain } from "./search";
 
 const flat = (s: string) => plain(s).replace(/[^\p{L}\p{N}]+/gu, " ");
@@ -39,7 +39,7 @@ export default function LibShelf({ group, onGroup, onNavigate, onBookMenu, flash
   const started = recent.length > 0 || readingMinutesToday() > 0;   // цель на день — после первого чтения
   const other = LANG === "ru" ? elsewhere() : [];
   return (
-    <div className="lib-shelf">
+    <div className={own ? "lib-shelf lib-long" : "lib-shelf"}>
       <HubHeader eyebrow={tx("Библиотека")} title={SHELF_NAME} />
       <HubSearch value={q} onChange={setQ} placeholder={tx("Название книги")} ariaLabel={tx("Поиск по библиотеке")} onSubmit={() => { if (list[0]) onNavigate(bookPath(list[0])); }} />
       {groups.length > 1 && <FilterChips ariaLabel={tx("Разделы")} active={group} onChange={onGroup} items={[{ id: "all", label: tx("Все"), count: all.length }, ...groups.map((g) => ({ id: g.group.id, label: g.group.name[LANG], count: g.works.length }))]} />}
