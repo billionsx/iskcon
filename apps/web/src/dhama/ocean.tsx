@@ -39,7 +39,7 @@ const sm = (x: number) => { const k = cl(x); return k * k * (3 - 2 * k); };
 
 /* ── ход: где начинается каждый кадр и что в этот миг делает вода ── */
 interface Plan { at: number[]; end: number; swells: { from: number; to: number; form: number; high: number }[]; beyond: number }
-const PACE = 0.78;   // экранов прокрутки на единицу длины
+const PACE = 0.66;   // экранов прокрутки на единицу длины
 function plan(beats: Beat[]): Plan {
   const at: number[] = [], swells: Plan["swells"] = []; let u = 0, beyond = 1e9;
   beats.forEach((b, i) => {

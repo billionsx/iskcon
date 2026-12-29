@@ -24,7 +24,8 @@ import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName, 
 import { Course, Lineup } from "./course";
 import { Numbers } from "./numbers";
 import { Vision, flatDraws, rehearseScenes, type VisionFx, type VisionPart } from "./visions";
-import { english, setLang, t, tr, useLang, inRussian } from "./lang";
+import { english, pageNow, setLang, t, tr, useLang, inRussian, type Page } from "./lang";
+import { Aside as Beside, BeyondCards, Closing, Opening, type Beyond, type Card } from "./beyond";
 import { warmFlora } from "./flora"; import { warmShades } from "./shade"; import { warmBrushes } from "./brushes";
 import { drawPath, BhaktiPath } from "./path";
 import { LIFE, LifeScene, type Life } from "./life";
@@ -57,7 +58,9 @@ type Scene = { proofs?: Proof[] } & (
   | { t: "nums" }
   | { t: "verses"; items: Proof[] }   // несколько цитат об одном — одним блоком
   | { t: "chronicle"; months: Guest[] }
-  | { t: "instagram"; feed: Guest[] });
+  | { t: "instagram"; feed: Guest[] }
+  | ({ t: "beyond" } & Beyond)   // карточки внизу главной: каждая ведёт на свою главу /movement
+  | { t: "more"; text: string });
 
 interface Icon { has: string; src: string; alt: string; ar: [number, number] }
 const iconOf = (text: string, icons?: Icon[]) => { const x = icons?.find((y) => text.includes(y.has)); return x ? <img className="mds-icon" src={sharp(x.src)} alt={x.alt} width={x.ar[0]} height={x.ar[1]} loading="lazy" decoding="async" onError={liteFallback(x.src)} /> : null; };
@@ -69,7 +72,9 @@ interface Anchor { t: Scene["t"] | "end"; has?: string }
 /** Путь читателя — слово владельца 28.12.2026: «единой красной нитью, путем, который знакомит читателя с Махабхава Дхамой».
  *  Часть: имя для меню, связка и блоки по порядку. Имя блока — вид и слова или снимок, по которым он узнаётся. */
 interface Pick { t: Scene["t"]; has?: string; look?: LookName }
-interface Plot { parts: { ch: string; say: string; bare?: boolean; fx?: VisionFx; more?: VisionPart[]; of: (Pick | { look: LookName; of: Pick[] } | { verses: Pick[] } | "*")[] }[]; after?: Scene["t"][]; drop?: Pick[] }
+interface Plot { parts: { ch: string; say: string; bare?: boolean; fx?: VisionFx; more?: VisionPart[]; of: (Pick | { look: LookName; of: Pick[] } | { verses: Pick[] } | "*")[] }[]; after?: Scene["t"][]; drop?: Pick[];
+  /** Рассказ о Шриле Прабхупаде и ИСККОН: главы страницы /movement. link — тихая ссылка и блок, после которого она стоит на главной. */
+  beside?: Omit<Beyond, "cards"> & { link: { after: Pick; text: string }; parts: { card: Card; ch: string; of: Pick[] }[] } }
 
 interface RosterGroup { title: string; items: { name: string; id?: string }[] }
 interface Extras {
@@ -114,7 +119,7 @@ const isPath = (s: string | null) => !!s && (s.match(/→/g) || []).length >= 4 
 const quoted = (s: string) => (!/[А-Яа-яЁё]/.test(s) ? `“${s.replace(/[“”]|\.$/g, "")}.”` : /^[«„]/.test(s) ? s : `«${s.replace(/\.$/, "")}».`);
 
 /** Блоки страницы → сцены. Первый кадр и вводка уходят в героя. */
-function build(blocks: Block[]) {
+function build(blocks: Block[], page: Page = "") {
   const scenes: Scene[] = [];
   let hero: string | null = null; let lead: string | null = null; let stat = 0;
   let figCap: string | null = null;   // подпись, стоявшая абзацем перед снимком
@@ -244,14 +249,16 @@ function build(blocks: Block[]) {
   const told = new Set((extras.scenes ?? []).flatMap((x) => (x.scene.t === "aside" ? x.scene.photos.map((q) => q.src) : x.scene.t === "heard" ? [x.scene, ...x.scene.rows].flatMap((q) => q.photo?.src ?? []) : [])));   // снимок, который стоит рядом со словами, в лентах не повторяется
   for (const s of scenes) if (s.t === "rail" && s.images.length > 3) { const keep = s.images.map((x) => !told.has(x)); s.images = s.images.filter((_, i) => keep[i]); s.caps = s.caps.filter((_, i) => keep[i]); } else if (s.t === "chronicle") s.months = s.months.map((m) => ({ ...m, items: m.items.filter((x) => !shown.has(x.src)) })).filter((m) => m.items.length);
   if (hero && extras.hero_tall) scenes.push({ t: "figure", src: hero, cap: null });   // широкий снимок всей Дхамы стоит дальше, в свою величину: на весь экран Мака его точек не хватает
-  return { scenes: extras.plot ? follow(scenes, extras.plot) : scenes, hero, lead, guests: stat, extras };
+  return { scenes: extras.plot ? follow(scenes, extras.plot, page) : scenes, hero, lead, guests: stat, extras };
 }
 
 /** Блоки — по пути читателя. Каждый берётся один раз; блок, которому место не назначено, не пропадает: он встаёт на «*». */
-function follow(scenes: Scene[], plot: Plot): Scene[] {
+function follow(scenes: Scene[], plot: Plot, page: Page): Scene[] {
   const left = new Set(scenes); const out: Scene[] = []; let rest = -1;
   const take = (q: Pick) => { const s = [...left].find((x) => x.t === q.t && (!q.has || q.has.split("|").some((h) => JSON.stringify(x).includes(h)))); if (s) left.delete(s); return s; };
   for (const q of plot.drop ?? []) take(q);
+  const near = plot.beside; const aside = (near?.parts ?? []).flatMap((p, k): Scene[] => [{ t: "bridge", n: k + 1, title: p.ch, say: "" }, ...p.of.map(take).filter((x): x is Scene => !!x)]);
+  if (page === "movement" && near) return aside;
   const tail = (plot.after ?? []).map((t) => take({ t })).filter((x): x is Scene => !!x);
   plot.parts.forEach((p, k) => {
     out.push({ t: "bridge", n: k + 1, title: p.ch, say: p.say, ...(p.bare ? { bare: true } : {}), fx: p.fx, more: p.more });
@@ -269,6 +276,10 @@ function follow(scenes: Scene[], plot: Plot): Scene[] {
     }
   });
   out.splice(rest < 0 ? out.length : rest, 0, ...left);
+  if (near) {
+    const { t: kind, has } = near.link.after, k = out.findIndex((x) => x.t === kind && (!has || JSON.stringify(x).includes(has))); if (k >= 0) out.splice(k + 1, 0, { t: "more", text: near.link.text });
+    tail.push({ t: "beyond", title: near.title, say: near.say, cards: near.parts.map((p) => p.card) });
+  }
   return [...out, ...tail];
 }
 
@@ -542,7 +553,7 @@ const Hero = ({ wide, tall, side }: { wide: string; tall: string; side: boolean 
 
 export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: Block[]; onBack: () => void; cover?: boolean; onOpen?: (id: string) => void }) {
   const root = useRef<HTMLDivElement>(null);
-  const lang = useLang(); const { scenes, hero, lead, extras } = useMemo(() => tr(inRussian(() => build(blocks))), [blocks, lang]);
+  const lang = useLang(), page = pageNow(); const { scenes, hero, lead, extras } = useMemo(() => tr(inRussian(() => build(blocks, page))), [blocks, lang, page]); const near = page === "movement" ? extras.plot?.beside : undefined;
   /* язык меняется на том же месте страницы: запоминаем сцену под глазами и долю её высоты, после смены слов возвращаемся туда же */
   const seat = useRef<{ i: number; f: number; by: string; d: number } | null>(null); const mark = (n: Element) => n.getAttribute("data-part") ?? n.querySelector("img")?.getAttribute("src") ?? "";   // на двух языках блоков бывает поровну не всегда: место узнаём по снимку или по номеру части
   const swap = () => {
@@ -645,7 +656,7 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
   scenes.forEach((s, i) => {
     const tight = afterChapter && (s.t === "rail" || s.t === "figure" || s.t === "text" || s.t === "mile" || s.t === "statement" || s.t === "roster");
     const cls = "mds-scene" + (tight ? " mds-tight" : "");
-    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road" && s.t !== "vision" && s.t !== "tide" && s.t !== "bridge" && s.t !== "nums" && s.t !== "verses" && !LIFE.has(s.t);
+    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road" && s.t !== "vision" && s.t !== "tide" && s.t !== "bridge" && s.t !== "nums" && s.t !== "verses" && s.t !== "beyond" && s.t !== "more" && !LIFE.has(s.t);
     if (s.proofs) afterChapter = false;
     const proofs = s.proofs ? <Proofs key={`${i}p`} items={s.proofs} center={s.t === "quote"} narrow={s.t === "text"} icons={extras.icons} /> : null;
     switch (s.t) {
@@ -696,6 +707,8 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
           {s.sign && <Sign text={s.sign} />}
         </figure></section>);
         break;
+      case "beyond": out.push(<BeyondCards key={i} s={s} />); break;
+      case "more": out.push(<Beside key={i} text={s.text} />); break;
       case "wave": out.push(<Wave key={i} s={s} />); break;
       case "tide": out.push(<Ocean key={i} s={s} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break;
       case "prophecy": out.push(<Prophecy key={i} s={s} />); break;
@@ -736,8 +749,8 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
   return (
     <div ref={root} className="mds" lang={lang === "en" ? "en" : "ru"} aria-busy={lang === "wait" || undefined}>
       <div className="mds-progress" aria-hidden />
-      <Course name={name} root={root} page={lang} onBack={cover ? undefined : onBack} onLang={swap} />
-      <section className="mds-hero" data-p="hero">
+      <Course name={name} root={root} page={lang} onBack={cover ? undefined : onBack} onLang={swap} parts={near?.parts.map((x) => [x.card.id, x.ch] as const)} />
+      {near ? <Opening s={lang === "wait" ? { title: "", say: "", cards: [] } : { ...near, cards: [] }} /> : <section className="mds-hero" data-p="hero">
         <div className="mds-hero-pin">
           {hero && <Hero wide={extras.hero_tall ?? hero} tall={extras.hero_tall ?? HERO_TALL} side={!!extras.hero_tall} />}
           <div className="mds-hero-veil" aria-hidden />
@@ -749,16 +762,16 @@ export function MahabhavaShow({ name, blocks, onBack, cover, onOpen }: { name: s
           </div>
           <div className="mds-cue" aria-hidden><Chevron dir="down" /></div>
         </div>
-      </section>
-      <Lineup />
+      </section>}
+      {!near && <Lineup />}
       <main className="mds-main" key={lang}>
         {lang === "wait" ? null : out}
-        <section className="mds-scene" aria-label="Instagram"><div className="mds-col" style={{ maxWidth: "var(--column)" }}>
+        {near ? <Closing name={name} /> : <section className="mds-scene" aria-label="Instagram"><div className="mds-col" style={{ maxWidth: "var(--column)" }}>
           {!scenes.some((s) => s.t === "instagram") && <div className="mds-eyebrow mds-reveal">Instagram</div>}
           <ul className="mds-links">{["mahabhava", "gaurangers", "billions.x"].map((x, k) => (
             <li key={x} className="mds-reveal" style={vars({ "--d": `${k * 90}ms` })}><a href={INSTAGRAM + x} target="_blank" rel="noopener noreferrer"><span>@{x}</span><Chevron dir="right" /></a></li>
           ))}</ul>
-        </div></section>
+        </div></section>}
         {APP_BLOCK && cover && (
           <section className="mds-scene mds-outro">
             <h2 className="mds-headline mds-reveal">Даршаны, книги, катха, киртаны и личности — в одном приложении.</h2>

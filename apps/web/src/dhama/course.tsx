@@ -8,7 +8,7 @@
  * На прокрутке считаются два числа и ничего не меряется: где читатель, говорит наблюдатель пересечений.
  */
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
-import { english, t } from "./lang";
+import { english, homePath, t } from "./lang";
 import { calm } from "./stage";
 
 /** Части по порядку: адрес и короткое имя для строки на Маке. Полные имена — заголовки самой страницы. */
@@ -51,7 +51,10 @@ function chart(el: HTMLElement): { parts: Part[]; tail: Stop[] } {
   return { parts, tail };
 }
 
-export function Course({ name, root, page, onBack, onLang }: { name: string; root: RefObject<HTMLDivElement>; page: string; onBack?: () => void; onLang: () => void }) {
+type Names = readonly (readonly [id: string, label: string])[];
+/** parts — главы страницы, которая стоит рядом с главной: у неё свои имена и нет знаков, а имя Дхамы ведёт домой. */
+export function Course({ name, root, page, onBack, onLang, parts: own }: { name: string; root: RefObject<HTMLDivElement>; page: string; onBack?: () => void; onLang: () => void; parts?: Names }) {
+  const NAMES: Names = own ?? PARTS, keep = own ? KEEP + "-2" : KEEP, names = useRef<Names>(NAMES); names.current = NAMES;
   const [map, setMap] = useState<{ parts: Part[]; tail: Stop[] }>({ parts: [], tail: [] });
   const [at, setAt] = useState(-1), [inner, setInner] = useState(""), [open, setOpen] = useState(false), [skip, setSkip] = useState<HTMLElement | null>(null), [back, setBack] = useState<{ title: string; go: () => void } | null>(null);
   const box = useRef<HTMLElement>(null), veil = useRef<HTMLDivElement>(null), knots = useRef<HTMLDivElement>(null), flying = useRef<number>(0), leaving = useRef<HTMLButtonElement>(null);
@@ -79,7 +82,7 @@ export function Course({ name, root, page, onBack, onLang }: { name: string; roo
     const el = root.current; const main = el?.querySelector(".mds-main"); if (!el || !main || page === "wait") return;
     const m = chart(el); setMap(m); if (!m.parts.length) return; const kids = [...main.children] as HTMLElement[]; const room = (x: HTMLElement) => kids.findIndex((k) => k === x || k.contains(x)); const starts = m.parts.map((x) => room(x.el));
     const partOf = (i: number) => starts.reduce((k, s, j) => (s <= i ? j : k), -1); let here = -1, part = -1, idle = 0;
-    const find = (hash: string) => { const j = PARTS.findIndex((x) => `#${x[0]}` === hash); return j < 0 ? null : m.parts.find((x) => x.n === j + 1) ?? null; };
+    const find = (hash: string) => { const j = names.current.findIndex((x) => `#${x[0]}` === hash); return j < 0 ? m.tail.find((x) => x.el.dataset.at && `#${x.el.dataset.at}` === hash) ?? null : m.parts.find((x) => x.n === j + 1) ?? null; };
     const line = new IntersectionObserver((es) => {
       const e = es.filter((x) => x.isIntersecting).pop(); if (!e) { if (el.scrollTop < el.clientHeight * 0.5) { here = part = -1; setAt(-1); setSkip(null); setInner(""); } return; }
       here = kids.indexOf(e.target as HTMLElement); part = partOf(here); setAt(part); const tall = e.boundingClientRect.height > el.clientHeight * 3.4; setSkip(tall ? kids[here + 1] ?? null : null);
@@ -91,8 +94,8 @@ export function Course({ name, root, page, onBack, onLang }: { name: string; roo
     /* шапка уходит вниз по чтению и возвращается вверх; место и адрес пишутся, когда страница встала */
     let last = el.scrollTop, run = 0, away = false; const bar = box.current;
     const note = () => {
-      const p = m.parts[part]; const hash = p ? `#${PARTS[p.n - 1]?.[0] ?? ""}` : ""; if (window.location.hash !== hash && (hash || find(window.location.hash))) history.replaceState(history.state, "", window.location.pathname + window.location.search + hash);
-      const k = kids[here]; try { if (!k || here < 1) return; const r = k.getBoundingClientRect(); localStorage.setItem(KEEP, JSON.stringify({ v: kids.length, i: here, f: +Math.max(0, (80 - r.top) / Math.max(1, r.height)).toFixed(4), n: p?.n ?? 0 })); } catch { /* память браузера закрыта */ }
+      const p = m.parts[part]; const hash = p ? `#${names.current[p.n - 1]?.[0] ?? ""}` : ""; if (window.location.hash !== hash && (hash || find(window.location.hash))) history.replaceState(history.state, "", window.location.pathname + window.location.search + hash);
+      const k = kids[here]; try { if (!k || here < 1) return; const r = k.getBoundingClientRect(); localStorage.setItem(keep, JSON.stringify({ v: kids.length, i: here, f: +Math.max(0, (80 - r.top) / Math.max(1, r.height)).toFixed(4), n: p?.n ?? 0 })); } catch { /* память браузера закрыта */ }
     };
     const on = () => {
       const y = el.scrollTop, d = y - last; last = y; run = (run > 0) === (d > 0) ? run + d : d; leaving.current?.classList.toggle("gone", y > 24); const want = !flying.current && y > el.clientHeight * 0.9 && (away ? run > -14 : run > 46);
@@ -102,10 +105,10 @@ export function Course({ name, root, page, onBack, onLang }: { name: string; roo
     /* пришли по адресу части — сразу она; вернулись — на первом экране предлагаем продолжить */
     const p = find(window.location.hash);
     if (p && el.scrollTop < 10) fly(p.el, 0, true); else if (el.scrollTop < 10) {
-      try { const s = JSON.parse(localStorage.getItem(KEEP) ?? "null") as { v: number; i: number; f: number; n: number } | null; const q = s && m.parts.find((x) => x.n === s.n); if (s && q) setBack({ title: t(PARTS[q.n - 1]?.[1] ?? q.title), go: () => { setBack(null); const k = kids[s.i]; if (s.v === kids.length && k && s.f < 1) fly(k, s.f || 0.0001); else fly(q.el); } }); } catch { /* нечего продолжать */ }
+      try { const s = JSON.parse(localStorage.getItem(keep) ?? "null") as { v: number; i: number; f: number; n: number } | null; const q = s && m.parts.find((x) => x.n === s.n); if (s && q) setBack({ title: t(names.current[q.n - 1]?.[1] ?? q.title), go: () => { setBack(null); const k = kids[s.i]; if (s.v === kids.length && k && s.f < 1) fly(k, s.f || 0.0001); else fly(q.el); } }); } catch { /* нечего продолжать */ }
     }
     return () => { line.disconnect(); grow.disconnect(); clearTimeout(later); clearTimeout(idle); el.removeEventListener("scroll", on); window.removeEventListener("hashchange", hop); };
-  }, [root, page, fly]);
+  }, [root, page, fly, keep]);
 
   useEffect(() => {
     if (!open) return; const el = root.current, was = el?.style.overflowY ?? ""; if (el) el.style.overflowY = "hidden"; box.current?.querySelector(".mds-menu [aria-current]")?.scrollIntoView({ block: "nearest" });
@@ -124,22 +127,22 @@ export function Course({ name, root, page, onBack, onLang }: { name: string; roo
       <header ref={box} className={"mds-nav" + (open ? " open" : "") + (now ? " in" : "")}>
         <div className="mds-nav-bar">
           {onBack && <button type="button" className="mds-nav-back" aria-label={t("Назад")} onClick={onBack}><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /></svg></button>}
-          <button type="button" className="mds-nav-name" onClick={() => fly(null)} aria-label={english() ? `ISKCON ${name}: back to the top` : `ISKCON ${name}: в начало`}><i className="mds-nav-lotus" aria-hidden /><span>{name}</span></button>
-          {now && <button type="button" className="mds-nav-now" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen(!open)}><span>{t(PARTS[now.n - 1]?.[1] ?? now.title)}</span>{down}</button>}
-          <nav className="mds-parts" aria-label={t("Части")}>{map.parts.map((x, j) => <button key={x.n} type="button" title={x.title} aria-current={j === at ? "true" : undefined} onClick={() => fly(x.el)}>{t(PARTS[x.n - 1]?.[1] ?? x.title)}</button>)}</nav>
+          <button type="button" className="mds-nav-name" onClick={() => { if (own) window.location.href = homePath(""); else fly(null); }} aria-label={english() ? `ISKCON ${name}: back to the top` : `ISKCON ${name}: в начало`}><i className="mds-nav-lotus" aria-hidden /><span>{name}</span></button>
+          {now && <button type="button" className="mds-nav-now" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen(!open)}><span>{t(NAMES[now.n - 1]?.[1] ?? now.title)}</span>{down}</button>}
+          <nav className="mds-parts" aria-label={t("Части")}>{map.parts.map((x, j) => <button key={x.n} type="button" title={x.title} aria-current={j === at ? "true" : undefined} onClick={() => fly(x.el)}>{t(NAMES[x.n - 1]?.[1] ?? x.title)}</button>)}</nav>
           <button type="button" className="mds-lang" lang={english() ? "ru" : "en"} aria-label={english() ? "Читать по-русски" : "Read in English"} onClick={() => { setOpen(false); onLang(); }}>{english() ? "RU" : "EN"}</button>
           <button type="button" className="mds-burger" aria-expanded={open} aria-label={open ? t("Закрыть меню") : t("Меню")} onClick={() => setOpen(!open)}><i /><i /></button>
         </div>
         <nav className="mds-menu" aria-label={t("Главы")} aria-hidden={!open}>
           <ul>{map.parts.map((x, j) => (
             <li key={x.n} className={j === at ? "now" : undefined} style={vars({ "--i": j })}>
-              <button type="button" className="big" tabIndex={open ? 0 : -1} aria-current={j === at ? "true" : undefined} onClick={() => fly(x.el)}><Face n={x.n} /><span>{x.title}</span></button>
+              <button type="button" className="big" tabIndex={open ? 0 : -1} aria-current={j === at ? "true" : undefined} onClick={() => fly(x.el)}>{!own && <Face n={x.n} />}<span>{x.title}</span></button>
               {x.inner.length > 0 && <div>{x.inner.map((y, k) => <button key={k} type="button" tabIndex={open ? 0 : -1} aria-current={j === at && y.title === inner ? "true" : undefined} onClick={() => fly(y.el)}>{y.title}</button>)}</div>}
             </li>
           ))}{map.tail.length > 0 && <li className="tail" style={vars({ "--i": 7 })}><div>{map.tail.map((y, k) => <button key={k} type="button" tabIndex={open ? 0 : -1} onClick={() => fly(y.el)}>{y.title}</button>)}</div></li>}</ul>
           {/* Мак: слева семь частей крупно, справа главы малыми строками под серыми заголовками, как в листе apple.com */}
           <div className="mds-menu-more">{map.parts.filter((x) => x.inner.length > 0).map((x, c) => (
-            <section key={x.n} style={vars({ "--c": c })}><h4>{t(PARTS[x.n - 1]?.[1] ?? x.title)}</h4>{x.inner.map((y, k) => <button key={k} type="button" style={vars({ "--i": k })} tabIndex={open ? 0 : -1} aria-current={x.n - 1 === at && y.title === inner ? "true" : undefined} onClick={() => fly(y.el)}>{y.title}</button>)}</section>
+            <section key={x.n} style={vars({ "--c": c })}><h4>{t(NAMES[x.n - 1]?.[1] ?? x.title)}</h4>{x.inner.map((y, k) => <button key={k} type="button" style={vars({ "--i": k })} tabIndex={open ? 0 : -1} aria-current={x.n - 1 === at && y.title === inner ? "true" : undefined} onClick={() => fly(y.el)}>{y.title}</button>)}</section>
           ))}{map.tail.length > 0 && <section style={vars({ "--c": 5 })}><h4>{name}</h4>{map.tail.map((y, k) => <button key={k} type="button" style={vars({ "--i": k })} tabIndex={open ? 0 : -1} onClick={() => fly(y.el)}>{y.title}</button>)}</section>}</div>
         </nav>
         <div className="mds-menu-veil" aria-hidden onClick={() => setOpen(false)} />

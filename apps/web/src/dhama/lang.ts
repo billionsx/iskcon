@@ -11,33 +11,40 @@
 import { useSyncExternalStore } from "react";
 
 export type Lang = "ru" | "en";
-const KEEP = "mds-lang", RU_AT = "/ru", OLD_EN = "/en";
+const KEEP = "mds-lang", RU_AT = "/ru", OLD_EN = "/en", MOVE = "/movement";
 let dict: Record<string, string> | null = null, lang: Lang = "ru", asked: Promise<void> | null = null;
 const ears = new Set<() => void>();
 const tell = () => ears.forEach((f) => f());
 const kept = (): string | null => { try { return localStorage.getItem(KEEP); } catch { return null; } };
 const here = () => (typeof location === "undefined" ? "/" : location.pathname.replace(/\/+$/, "") || "/");
+/** Страницы презентации. Слово владельца 29.12.2026: «То, что касается только ИСККОН, и не влияет на статус МД — спускай ниже страницы (или как-то
+ *  организуй, как делает Apple)». Главная ведёт к Дхаме, рассказ о Шриле Прабхупаде и ИСККОН целиком живёт рядом: /movement и /ru/movement. */
+export type Page = "" | "movement";
+let page: Page = "";
+export const pageNow = (): Page => page;
 const load = () => (asked ??= import("./en.json").then((m) => { dict = m.default as Record<string, string>; tell(); }, () => { asked = null; lang = "ru"; tell(); }));
 
 /** Язык по адресу; на главной — по прошлому выбору. Зовётся до первой отрисовки. */
 export function readLang() {
-  const at = here(); const want: Lang = at === OLD_EN || ((at === "/" || at === "/mahabhava") && kept() !== "ru") ? "en" : "ru";
+  const at = here(); page = at === MOVE || at === RU_AT + MOVE ? "movement" : "";
+  const want: Lang = page ? (at === MOVE ? "en" : "ru") : at === OLD_EN || ((at === "/" || at === "/mahabhava") && kept() !== "ru") ? "en" : "ru";
   const home = want === "en" ? "/" : RU_AT; if ((at === "/" || at === OLD_EN) && at !== home) history.replaceState(history.state, "", home + location.search + location.hash);
   if (want === "en") void load();
   if (want !== lang) { lang = want; tell(); }
 }
 export function setLang(to: Lang) {
   try { localStorage.setItem(KEEP, to); } catch { /* память браузера закрыта — язык живёт в адресе */ }
-  const go = () => { lang = to; const at = here(); if (at === "/" || at === RU_AT) history.replaceState(history.state, "", (to === "en" ? "/" : RU_AT) + location.hash); document.title = to === "en" ? "Mahābhāva Dhāma" : "Mahābhāva Dhāma: Махабхава Дхама"; tell(); };
+  const go = () => { lang = to; const at = here(); if (at === "/" || at === RU_AT || page) history.replaceState(history.state, "", homePath() + location.hash); document.title = TITLES[page][to]; tell(); };
   if (to === "en" && !dict) void load().then(() => { if (dict) go(); }); else go();   // английские слова сначала приходят, потом страница меняется
 }
+const TITLES: Record<Page, Record<Lang, string>> = { "": { en: "Mahābhāva Dhāma", ru: "Mahābhāva Dhāma: Махабхава Дхама" }, movement: { en: "Śrīla Prabhupāda and ISKCON. Mahābhāva Dhāma", ru: "Шрила Прабхупада и ИСККОН. Mahābhāva Dhāma" } };
 let source = false;
 export const english = () => lang === "en" && dict !== null && !source;
 /** Страница собирается по-русски и только потом переводится: порядок частей держится на русских словах, и на английской странице история
  *  уезжала в другую часть (нашлось 28.12.2026). */
 export function inRussian<T>(f: () => T): T { source = true; try { return f(); } finally { source = false; } }
-/** Адрес первой страницы на языке читателя. */
-export const homePath = () => (lang === "en" ? "/" : RU_AT);
+/** Адрес страницы на языке читателя: открытой сейчас или названной. */
+export const homePath = (to: Page = page) => (lang === "en" ? "" : RU_AT) + (to ? "/" + to : "") || "/";
 /** ru · en · wait — английские слова ещё в пути. */
 export const useLang = (): Lang | "wait" => useSyncExternalStore((f) => { ears.add(f); return () => { ears.delete(f); }; }, () => (lang === "en" && !dict ? "wait" : lang), () => "ru");
 
