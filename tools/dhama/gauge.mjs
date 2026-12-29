@@ -42,6 +42,20 @@ const LIB = () => {
 };
 
 const open = async () => { down = false; p = await c.newPage(); p.on("crash", () => { down = true; console.log("страница упала"); }); p.on("pageerror", (e) => console.log("ОШИБКА", e.message.slice(0, 200))); p.on("console", (m) => { if (/^(shade|tape)/.test(m.text())) console.log("консоль", m.text().slice(0, 400)); }); await p.addInitScript(LIB); await p.goto(url.replace(/\/$/, "") + ({ en: "/", men: "/movement", mru: "/ru/movement" }[lang] ?? (/^(en|ru)\./.test(lang) ? (lang.startsWith("ru") ? "/ru/" : "/") + lang.slice(3) : "/ru"))); await p.waitForSelector(".mds-pin", { timeout: 60000 }); await p.waitForTimeout(2500); await p.evaluate(() => G.style()); };
+// photos — чёткость каждого снимка: сколько настоящих точек файла приходится на точку экрана (iPhone ×3, Mac и iPad ×2). Меньше 1 — снимок растянут.
+if (mode === "shots" && P1 === "photos") {
+  const dense = phone ? 3 : 2, persona = /praudha/.test(lang); if (persona) { p = await c.newPage(); await p.goto(url.replace(/\/$/, "") + (lang.startsWith("ru") ? "/ru/" : "/") + lang.slice(3)); await p.waitForTimeout(2500); } else await open();
+  const seen = new Map(), take = async () => { for (const x of await p.evaluate(({ dense }) => {
+    const out = []; for (const n of document.querySelectorAll("img, video[poster]")) {
+      const r = n.getBoundingClientRect(); if (r.width < 24 || r.height < 24 || r.bottom < -innerHeight || r.top > innerHeight * 2) continue; const cs = getComputedStyle(n), nw = n.naturalWidth || n.videoWidth || 0, nh = n.naturalHeight || n.videoHeight || 0; if (n.tagName === "IMG" && !n.complete) continue;
+      const w = n.offsetWidth, h = n.offsetHeight, k = !nw ? 0 : cs.objectFit === "cover" ? Math.max(w / nw, h / nh) : cs.objectFit === "contain" ? Math.min(w / nw, h / nh) : w / nw, box = n.closest(".mds-main > *, section"), cap = (n.closest("figure, li, a, button") ?? n.parentElement)?.innerText?.trim().slice(0, 80) ?? "";
+      out.push({ tag: n.tagName, src: (n.currentSrc || n.src || n.poster || "").replace(location.origin, ""), nw, nh, w: Math.round(w), h: Math.round(h), fit: cs.objectFit, has: k ? +(1 / (k * dense)).toFixed(2) : 0, scene: window.G ? G.scene(n) : box?.id ?? "", alt: n.alt ?? "", cap });
+    } return out; }, { dense })) { const key = x.src + "|" + x.scene, was = seen.get(key); if (!was || (x.has && x.has < was.has) || !was.nw) seen.set(key, x); } };
+  const el = persona ? "document.scrollingElement" : 'document.querySelector(".mds")', tall = await p.evaluate(`${el}.scrollHeight`);
+  for (let y = 0; y < tall; y += H * 0.75) { await p.evaluate(`${el}.scrollTop = ${y}`); await p.waitForTimeout(700); await take(); }
+  // ряды, которые листают в сторону: каждый до конца
+  fs.writeFileSync(`out/photos-${lang}-${W}.json`, JSON.stringify([...seen.values()])); console.log("снимков", seen.size); await b.close(); process.exit(0);
+}
 // plain — обычная страница сайта (личность): адрес берётся из языка («ru.praudha-maya»), снимки идут экран за экраном
 if (mode === "shots" && P1 === "plain") {
   p = await c.newPage(); await p.goto(url.replace(/\/$/, "") + (lang.startsWith("ru") ? "/ru/" : "/") + lang.slice(3)); await p.waitForTimeout(2500); fs.mkdirSync("out/shots", { recursive: true });

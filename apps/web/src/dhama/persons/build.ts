@@ -5,6 +5,7 @@
  */
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { BLOCKS, set, widthsOf, type Cite, type Ctx, type Episode, type Media, type Persona, type Scene } from "./kit";
 import { HEADS, type Head, type Lang, type Words } from "./heads";
@@ -99,6 +100,20 @@ ${p.story.map((s) => `<section id="${s.id}" class="b-${s.block}"${extra(s)}>${BL
 `;
 }
 
+/** Раджастанские лианы у края те же, что в презентации: ../lianaDraw.ts и ../lianaGrow.ts. Страница личности берёт скрипты без сборщика, поэтому типы снимаются здесь. */
+function liana(root: string): string {
+  const plain1 = (code: string): string => {
+    for (const at of [import.meta.url, join(process.cwd(), "x.js")]) {
+      const need = createRequire(at);
+      try { const ts = need("typescript"); return ts.transpileModule(code, { compilerOptions: { target: 9, module: 99, removeComments: true } }).outputText; } catch { /* нет здесь */ }
+      try { return need("esbuild").transformSync(code, { loader: "ts", target: "es2022" }).code; } catch { /* следующее место */ }
+    }
+    throw new Error("Страницы личностей: нечем снять типы с лиан (нужен typescript или esbuild)");
+  };
+  const code = ["lianaDraw.ts", "lianaGrow.ts"].map((x) => plain1(readFileSync(join(root, "..", x), "utf8")).replace(/^import .*$/gm, "").replace(/^export \{[^}]*\};?$/gm, "").replace(/^export /gm, "")).join("\n");
+  return `const growLiana = (() => {\n${code}\nreturn growLiana;\n})();`;
+}
+
 /** Стрелка раскрытия, как в подвале apple.com. */
 const CHEVRON = `<svg viewBox="0 0 15 9" aria-hidden="true"><path d="M1.5 1.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
@@ -109,7 +124,7 @@ export function build(root: string, out: string | null, repo?: string): string[]
   if (!out) return ps.map((p) => p.head.id);
   const put = (f: string, s: string) => { const to = join(out, f); mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, s); return "/" + f; };
   /* мерка Apple и меню одни на весь сайт: ../standard.css и ../menu/ идут первыми */
-  const named = (f: string[], ext: string) => { const s = (ext === "css" ? ["standard.css", "menu/menu.css"] : ["menu/menu.client.js"]).map((x) => readFileSync(join(root, "..", x), "utf8").replace(/^export /gm, "")).join("\n") + "\n" + f.map((x) => readFileSync(join(root, x), "utf8")).join("\n"); return put(`assets/persona-${createHash("sha256").update(s).digest("hex").slice(0, 10)}.${ext}`, s); };
+  const named = (f: string[], ext: string) => { const s = (ext === "css" ? ["standard.css", "menu/menu.css"] : ["menu/menu.client.js"]).map((x) => readFileSync(join(root, "..", x), "utf8").replace(/^export /gm, "")).join("\n") + "\n" + (ext === "js" ? liana(root) + "\n" : "") + f.map((x) => readFileSync(join(root, x), "utf8")).join("\n"); return put(`assets/persona-${createHash("sha256").update(s).digest("hex").slice(0, 10)}.${ext}`, s); };
   const css = named(["persona.css"], "css"), js = named(["persona.client.js", "persona.water.js"], "js"), made: string[] = [];
   for (const p of ps) {
     for (const l of ALL) made.push(put(`persona/${p.head.id}/${l}.html`, page(p, l, ui, css, js)));
