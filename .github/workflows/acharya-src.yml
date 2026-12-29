@@ -1,5 +1,5 @@
 name: acharya-src
-# Старые издания двух ачарьев с archive.org: описание, список файлов и распознанный текст. Ничего не публикует на сайт. Один поток, паузы.
+# Старые издания двух ачарьев с archive.org, Викитеки, Викисклада и shyamdasbaba.com, с разрешения владельца от 29.12.2026. Ничего не публикует на сайт. Один поток, паузы.
 on: { push: { branches: ['acharya/src-in*'] } }
 permissions: { contents: write }
 jobs:
@@ -8,6 +8,6 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get install -yqq poppler-utils tesseract-ocr tesseract-ocr-san > /dev/null; python3 get.py
+      - run: sudo apt-get install -yqq poppler-utils > /dev/null; python3 get.py
       - env: { TOKEN: "${{ github.token }}" }
         run: tar cf - out | openssl smime -encrypt -binary -aes256 -outform DER -out o.bin pub.pem && rm -rf out && mkdir out && split -b 90m o.bin out/o. && cd out && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Источники, сбор [skip ci]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" "HEAD:refs/heads/${GITHUB_REF_NAME/src-in/src-out}"
