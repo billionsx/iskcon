@@ -132,5 +132,55 @@
    "en": "The welcome of Śrīla Bhakti Hṛdaya Vana Mahārāja on his return from Europe",
    "ru": "Встреча Шрилы Бхакти Хридая Ваны Махараджа после Европы"
   }
+ },
+ "family": {
+  "kind": "image",
+  "w": 1020,
+  "h": 736,
+  "focus": "40% 30%",
+  "alt": {
+   "en": "Śrīla Bhaktivinoda Ṭhākura with his family, about 1900",
+   "ru": "Шрила Бхактивинода Тхакур с семьёй, около 1900 года"
+  }
+ },
+ "feet": {
+  "kind": "image",
+  "w": 1513,
+  "h": 775,
+  "focus": "56% 30%",
+  "alt": {
+   "en": "The stone with the footprints of Gaurāṅga Mahāprabhu in Jajpur",
+   "ru": "Камень с отпечатками стоп Гауранги Махапрабху в Джаджпуре"
+  }
+ },
+ "yoga": {
+  "kind": "image",
+  "w": 1467,
+  "h": 819,
+  "focus": "54% 40%",
+  "alt": {
+   "en": "The temple of Yogapīṭha in Māyāpur",
+   "ru": "Храм Йогапитхи в Маяпуре"
+  }
+ },
+ "matha": {
+  "kind": "image",
+  "w": 1565,
+  "h": 1042,
+  "focus": "52% 40%",
+  "alt": {
+   "en": "The temple of Śrī Caitanya Maṭha, Māyāpur",
+   "ru": "Храм Шри Чайтанья Матха, Маяпур"
+  }
+ },
+ "samadhi": {
+  "kind": "image",
+  "w": 1565,
+  "h": 1042,
+  "focus": "72% 50%",
+  "alt": {
+   "en": "The samādhi temple of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, Māyāpur",
+   "ru": "Храм самадхи Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады, Маяпур"
+  }
  }
 }

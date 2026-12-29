@@ -150,5 +150,100 @@
    "ru": "являются духовными братьями"
   },
   "edition": "bbt"
+ },
+ "will-books": {
+  "ref": {
+   "en": "Śrī Bhaktisiddhānta Vaibhava, Bhakti Vikāsa Swami\nvolume 1 · pages 63 to 65",
+   "ru": "«Шри Бхактисиддханта Вайбхава», Бхакти Викаша Свами\nтом 1 · страницы 63–65"
+  },
+  "who": {
+   "en": "Śrīla Bhaktivinoda Ṭhākura",
+   "ru": "Шрила Бхактивинода Тхакур"
+  },
+  "text": {
+   "en": "Genuine service to Śrī Māyāpur is not nirjana-bhajana, but to establish a printing press and to propagate devotional books and Nāma-haṭṭa.",
+   "ru": "Истинное служение Шри Маяпуру не в уединённом бхаджане, а в том, чтобы открыть типографию и распространять книги о преданности и Нама-хатту."
+  },
+  "key": {
+   "en": "establish a printing press",
+   "ru": "открыть типографию"
+  },
+  "edition": "vaibhava"
+ },
+ "will-walk": {
+  "ref": {
+   "en": "Śrī Bhaktisiddhānta Vaibhava, Bhakti Vikāsa Swami\nvolume 1 · pages 63 to 65",
+   "ru": "«Шри Бхактисиддханта Вайбхава», Бхакти Викаша Свами\nтом 1 · страницы 63–65"
+  },
+  "who": {
+   "en": "Śrīla Bhaktivinoda Ṭhākura",
+   "ru": "Шрила Бхактивинода Тхакур"
+  },
+  "text": {
+   "en": "Try to begin the parikramā of Śrīdhāma Navadvīpa as soon as possible.",
+   "ru": "Постарайся как можно скорее начать парикраму Шридхамы Навадвипы."
+  },
+  "key": {
+   "en": "as soon as possible",
+   "ru": "как можно скорее"
+  },
+  "edition": "vaibhava"
+ },
+ "will-school": {
+  "ref": {
+   "en": "Śrī Bhaktisiddhānta Vaibhava, Bhakti Vikāsa Swami\nvolume 1 · pages 63 to 65",
+   "ru": "«Шри Бхактисиддханта Вайбхава», Бхакти Викаша Свами\nтом 1 · страницы 63–65"
+  },
+  "who": {
+   "en": "Śrīla Bhaktivinoda Ṭhākura",
+   "ru": "Шрила Бхактивинода Тхакур"
+  },
+  "text": {
+   "en": "Śrī Māyāpur will prosper if you inaugurate an educational institution there.",
+   "ru": "Шри Маяпур расцветёт, если ты откроешь там место учения."
+  },
+  "key": {
+   "en": "will prosper",
+   "ru": "расцветёт"
+  },
+  "edition": "vaibhava"
+ },
+ "will-dhama": {
+  "ref": {
+   "en": "Śrī Bhaktisiddhānta Vaibhava, Bhakti Vikāsa Swami\nvolume 1 · pages 63 to 65",
+   "ru": "«Шри Бхактисиддханта Вайбхава», Бхакти Викаша Свами\nтом 1 · страницы 63–65"
+  },
+  "who": {
+   "en": "Śrīla Bhaktivinoda Ṭhākura",
+   "ru": "Шрила Бхактивинода Тхакур"
+  },
+  "text": {
+   "en": "When I am no longer present, take care to serve your dear Śrī Māyāpur-dhāma.",
+   "ru": "Когда меня уже не будет рядом, позаботься о служении твоей дорогой Шри Маяпур-дхаме."
+  },
+  "key": {
+   "en": "your dear Śrī Māyāpur-dhāma",
+   "ru": "твоей дорогой Шри Маяпур-дхаме"
+  },
+  "edition": "vaibhava"
+ },
+ "letter": {
+  "ref": {
+   "en": "Śrīla Prabhupāda-līlāmṛta, Satsvarūpa dāsa Gosvāmī\nvolume 1 · chapter 4",
+   "ru": "«Шрила Прабхупада-лиламрита», Сатсварупа дас Госвами\nтом 1 · глава 4"
+  },
+  "who": {
+   "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+   "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"
+  },
+  "text": {
+   "en": "I am fully confident that you can explain in English our thoughts and arguments to the people who are not conversant with the languages of the other members… I have every hope that you can turn yourself into a very good English preacher if you serve the mission to inculcate the novel impression of Lord Chaitanya’s teachings in the people in general as well as philosophers and religionists.",
+   "ru": "Я совершенно уверен, что ты сможешь изложить на английском языке наши мысли и доводы… Я очень надеюсь, что ты станешь прекрасным англоговорящим проповедником, если будешь служить нашей миссии, знакомя как простых людей, так и философов и религиозных лидеров с неведомым для них прежде учением Господа Чайтаньи."
+  },
+  "key": {
+   "en": "a very good English preacher",
+   "ru": "прекрасным англоговорящим проповедником"
+  },
+  "edition": "lilamrta"
  }
 }

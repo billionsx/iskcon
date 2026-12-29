@@ -145,7 +145,7 @@ function Library() {
             <main ref={main} className={own ? "lib-main lib-own" : "lib-main"} key={view.book ?? view.note ?? view.tab}>{screen}</main>
           </CardActionsProvider>
           {bar && <TabBar tabs={TABS} label={tx("Разделы библиотеки")} active={view.tab} onChange={(id) => go(TABS.find((t) => t.id === id)!.href)} scrollRef={main} />}
-          <MiniPlayer tabBarVisible={bar} />
+          <MiniPlayer tabBarVisible={bar} page={view.book} />
           {pdf.pct > 0 && <div className="lib-pdf" role="status"><span>{pdf.title || tx("Готовлю PDF книги")}</span><b>{pdf.pct}%</b><button type="button" onClick={() => { cancel.current = true; abort.current?.abort(); setPdf({ pct: 0, title: "" }); }}>{tx("Отменить")}</button></div>}
           {toast && <div className="lib-toast" role="status">{toast}</div>}
         </div>

@@ -141,6 +141,73 @@
   }
  },
  {
+  "id": "father",
+  "block": "bs-will",
+  "chapter": {
+   "en": "The word of his father",
+   "ru": "Наставление отца"
+  },
+  "media": "family",
+  "title": {
+   "en": "What Śrīla Bhaktivinoda Ṭhākura asked of him.",
+   "ru": "Что поручил ему Шрила Бхактивинода Тхакур."
+  },
+  "note": {
+   "en": "The family of Śrīla Bhaktivinoda Ṭhākura, about 1900. In the upper row, first on the left, stands his son Siddhānta Sarasvatī.",
+   "ru": "Семья Шрилы Бхактивиноды Тхакура, около 1900 года. В верхнем ряду первый слева его сын Сиддханта Сарасвати."
+  },
+  "cites": [
+   "will-books",
+   "will-walk",
+   "will-school",
+   "will-dhama"
+  ],
+  "own": {
+   "done": [
+    {
+     "label": {
+      "en": "from 1913",
+      "ru": "с 1913 года"
+     },
+     "text": {
+      "en": "Printing presses, and journals in Bengali, English, Hindi and Oriya.",
+      "ru": "Типографии и журналы на бенгали, английском, хинди и ория."
+     }
+    },
+    {
+     "label": {
+      "en": "from the early 1920s",
+      "ru": "с начала 1920-х годов"
+     },
+     "text": {
+      "en": "Every year thousands walked with him around the nine islands of Navadvīpa.",
+      "ru": "Каждый год тысячи преданных обходили с ним девять островов Навадвипы."
+     }
+    },
+    {
+     "label": {
+      "en": "April 3, 1931",
+      "ru": "3 апреля 1931 года"
+     },
+     "text": {
+      "en": "The Bhaktivinoda Institute opened in Māyāpur.",
+      "ru": "В Маяпуре открылся Институт Бхактивиноды."
+     }
+    },
+    {
+     "label": {
+      "en": "March 20, 1935",
+      "ru": "20 марта 1935 года"
+     },
+     "text": {
+      "en": "A great temple opened on the appearance place of Gaurāṅga Mahāprabhu.",
+      "ru": "На месте явления Гауранги Махапрабху открылся великий храм."
+     }
+    }
+   ]
+  }
+ },
+ {
   "id": "sannyasa",
   "block": "bs-staff",
   "chapter": {
@@ -290,6 +357,21 @@
   }
  },
  {
+  "id": "works",
+  "block": "works",
+  "chapter": {
+   "en": "His works",
+   "ru": "Произведения"
+  },
+  "title": {
+   "en": "His works.",
+   "ru": "Его произведения."
+  },
+  "own": {
+   "by": "bst"
+  }
+ },
+ {
   "id": "bagbazar",
   "block": "bs-temple",
   "media": "bagbazar",
@@ -304,6 +386,120 @@
   "text": {
    "en": "The gift of his disciple Śrī Jagabandhu Bhaktirañjana. It became the heart of the whole mission.",
    "ru": "Дар его ученика, Шри Джагабандху Бхактиранджаны. Он стал сердцем всей миссии."
+  }
+ },
+ {
+  "id": "feet",
+  "block": "bs-feet",
+  "chapter": {
+   "en": "The footprints",
+   "ru": "Следы"
+  },
+  "media": "feet",
+  "title": {
+   "en": "The footprints of Gaurāṅga Mahāprabhu.",
+   "ru": "Следы Гауранги Махапрабху."
+  },
+  "text": {
+   "en": "Where Gaurāṅga Mahāprabhu had walked, he set stones with the prints of His lotus feet. He planned one hundred and eight. Eight were set in his lifetime.",
+   "ru": "Там, где проходил Гауранга Махапрабху, он ставил камни с отпечатками Его лотосных стоп. Он хотел поставить сто восемь. Восемь установлены при его жизни."
+  },
+  "note": {
+   "en": "Jajpur, Orissa. His name is cut in the stone: Śrī Siddhānta Sarasvatī.",
+   "ru": "Джаджпур, Орисса. На камне вырезано его имя: Шри Сиддханта Сарасвати."
+  },
+  "own": {
+   "photo": {
+    "name": "Rajku6070",
+    "type": "CC BY‑SA 3.0",
+    "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   "steps": [
+    {
+     "name": {
+      "en": "Kānāi Nāṭaśālā",
+      "ru": "Канай Наташала"
+     },
+     "when": {
+      "en": "October 13, 1929",
+      "ru": "13 октября 1929"
+     }
+    },
+    {
+     "name": {
+      "en": "Mandāra",
+      "ru": "Мандара"
+     },
+     "when": {
+      "en": "October 1929",
+      "ru": "октябрь 1929"
+     }
+    },
+    {
+     "name": {
+      "en": "Jajpur",
+      "ru": "Джаджпур"
+     },
+     "when": {
+      "en": "December 25, 1930",
+      "ru": "25 декабря 1930"
+     }
+    },
+    {
+     "name": {
+      "en": "Kūrmakṣetra",
+      "ru": "Курмакшетра"
+     },
+     "when": {
+      "en": "December 26, 1930",
+      "ru": "26 декабря 1930"
+     }
+    },
+    {
+     "name": {
+      "en": "Siṁhācalam",
+      "ru": "Симхачалам"
+     },
+     "when": {
+      "en": "December 27, 1930",
+      "ru": "27 декабря 1930"
+     }
+    },
+    {
+     "name": {
+      "en": "Kovvur",
+      "ru": "Коввур"
+     },
+     "when": {
+      "en": "December 29, 1930",
+      "ru": "29 декабря 1930"
+     },
+     "where": {
+      "en": "On the bank of the Godāvarī He spoke here with Rāmānanda Rāya",
+      "ru": "На берегу Годавари Он беседовал здесь с Раманандой Раем"
+     }
+    },
+    {
+     "name": {
+      "en": "Maṅgalagiri",
+      "ru": "Мангалагири"
+     },
+     "when": {
+      "en": "December 31, 1930",
+      "ru": "31 декабря 1930"
+     }
+    },
+    {
+     "name": {
+      "en": "Chatrabhoga",
+      "ru": "Чхатрабхога"
+     },
+     "when": {
+      "en": "April 2, 1933 or 1934",
+      "ru": "2 апреля 1933 или 1934"
+     }
+    }
+   ]
   }
  },
  {
@@ -362,14 +558,111 @@
   "own": {
    "pics": [
     {
-     "en": "The welcome of Śrīla Bhakti Hṛdaya Vana Mahārāja after Europe, about 1936",
-     "ru": "Встреча Шрилы Бхакти Хридая Ваны Махараджа после Европы, около 1936 года"
+     "en": "Calcutta, September 18, 1935. The welcome of Śrīla Bhakti Hṛdaya Vana Mahārāja and two disciples from Germany. Seated at the far right is the future Śrīla Prabhupāda.",
+     "ru": "Калькутта, 18 сентября 1935 года. Встреча Шрилы Бхакти Хридая Ваны Махараджа и двух учеников из Германии. С краю справа сидит будущий Шрила Прабхупада."
     },
     {
      "en": "With the Governor of Bengal in Māyāpur, January 15, 1935",
      "ru": "С губернатором Бенгалии в Маяпуре, 15 января 1935 года"
     }
    ]
+  }
+ },
+ {
+  "id": "yoga",
+  "block": "bs-yoga",
+  "chapter": {
+   "en": "Yogapīṭha",
+   "ru": "Йогапитха"
+  },
+  "media": "yoga",
+  "date": {
+   "en": "Māyāpur, March 20, 1935",
+   "ru": "Маяпур, 20 марта 1935 года"
+  },
+  "title": {
+   "en": "The temple on the appearance place of Gaurāṅga Mahāprabhu.",
+   "ru": "Храм на месте явления Гауранги Махапрабху."
+  },
+  "text": {
+   "en": "On the appearance day of the Lord it was opened by the Maharaja of Tripura.",
+   "ru": "В день явления Господа его открыл махараджа Трипуры."
+  },
+  "note": {
+   "en": "Yogapīṭha today.",
+   "ru": "Йогапитха сегодня."
+  },
+  "own": {
+   "photo": {
+    "name": "Amitabha Gupta",
+    "type": "CC BY 4.0",
+    "href": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "rows": [
+    {
+     "label": {
+      "en": "125 feet",
+      "ru": "38 метров"
+     },
+     "text": {
+      "en": "The height of the temple. In 1935 it was one of the largest shrines of Bengal.",
+      "ru": "Высота храма. В 1935 году он был одним из самых больших святилищ Бенгалии."
+     }
+    },
+    {
+     "label": {
+      "en": "June 13, 1934",
+      "ru": "13 июня 1934"
+     },
+     "text": {
+      "en": "When the foundation was dug, a four-armed Deity of Adhokṣaja came out of the earth.",
+      "ru": "Когда копали основание, из земли явилось четырёхрукое Божество Адхокшаджа."
+     }
+    },
+    {
+     "label": {
+      "en": "Donor",
+      "ru": "Даритель"
+     },
+     "text": {
+      "en": "Śrī Sakhī-caraṇa Rāya Bhakti-vijaya, a merchant of Calcutta.",
+      "ru": "Шри Сакхи Чаран Рай Бхактивиджая, торговец из Калькутты."
+     }
+    }
+   ],
+   "from": {
+    "en": "The Harmonist, March 31, 1935",
+    "ru": "The Harmonist, 31 марта 1935 года"
+   }
+  }
+ },
+ {
+  "id": "abhay",
+  "block": "bs-letter",
+  "chapter": {
+   "en": "Letter to Abhay Charan",
+   "ru": "Письмо Абхаю Чарану"
+  },
+  "date": {
+   "en": "Purī, December 1936",
+   "ru": "Пури, декабрь 1936 года"
+  },
+  "title": {
+   "en": "His letter to Abhay Charan De, the future Śrīla Prabhupāda.",
+   "ru": "Его письмо Абхаю Чарану Де, будущему Шриле Прабхупаде."
+  },
+  "text": {
+   "en": "They met in Calcutta in 1922. In 1933, in Allahabad, Abhay Charan accepted initiation from him.",
+   "ru": "Они встретились в Калькутте в 1922 году. В 1933 году в Аллахабаде Абхай Чаран принял у него посвящение."
+  },
+  "cite": "letter",
+  "note": {
+   "en": "In 1965 Śrīla Prabhupāda sailed to America, and a year later he founded the International Society for Krishna Consciousness.",
+   "ru": "В 1965 году Шрила Прабхупада отплыл в Америку, а через год основал Международное общество сознания Кришны."
+  },
+  "play": {
+   "en": "Śrīla Prabhupāda and ISKCON",
+   "ru": "Шрила Прабхупада и ИСККОН"
   }
  },
  {
@@ -420,7 +713,31 @@
   "cites": [
    "stream",
    "sb-4-28-31"
-  ]
+  ],
+  "media": "matha",
+  "note": {
+   "en": "Śrī Caitanya Maṭha in Māyāpur today.",
+   "ru": "Шри Чайтанья Матх в Маяпуре сегодня."
+  },
+  "own": {
+   "photo": {
+    "name": "Amitabha Gupta",
+    "type": "CC BY 4.0",
+    "href": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  }
+ },
+ {
+  "id": "life",
+  "block": "bs-life",
+  "chapter": {
+   "en": "Year by year",
+   "ru": "Год за годом"
+  },
+  "title": {
+   "en": "His life year by year.",
+   "ru": "Его жизнь год за годом."
+  }
  },
  {
   "id": "close",
@@ -430,17 +747,71 @@
    "ru": "Уход"
   },
   "date": {
-   "en": "Calcutta, January 1, 1937",
-   "ru": "Калькутта, 1 января 1937 года"
+   "en": "Bagbazar, Calcutta, January 1, 1937",
+   "ru": "Багбазар, Калькутта, 1 января 1937 года"
   },
   "title": {
    "en": "Before dawn he entered the eternal pastimes.",
    "ru": "Перед рассветом он ушёл в вечные игры."
   },
   "text": {
-   "en": "Bagbazar, Śrī Gauḍīya Maṭha. His samādhi stands in Māyāpur, in Śrī Caitanya Maṭha.",
-   "ru": "Багбазар, Шри Гаудия Матх. Самадхи стоит в Маяпуре, в Шри Чайтанья Матхе."
+   "en": "In the maṭha where he had gathered his disciples a week before.",
+   "ru": "В матхе, где за неделю до этого он собирал учеников."
   },
-  "cite": "flame"
+  "cite": "flame",
+  "media": "samadhi",
+  "note": {
+   "en": "His samādhi in Śrī Caitanya Maṭha, Māyāpur.",
+   "ru": "Его самадхи в Шри Чайтанья Матхе, Маяпур."
+  },
+  "own": {
+   "photo": {
+    "name": "Amitabha Gupta",
+    "type": "CC BY 4.0",
+    "href": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "rows": [
+    {
+     "label": {
+      "en": "December 31, morning",
+      "ru": "31 декабря, утро"
+     },
+     "text": {
+      "en": "He asked Śrīla Bhakti Rakṣaka Śrīdhara Deva Gosvāmī Mahārāja to sing “Śrī Rūpa Mañjarī Pada” of Śrīla Narottama dāsa Ṭhākura, and then listened to “Tuṅhu Dayā Sāgara” of Śrīla Bhaktivinoda Ṭhākura.",
+      "ru": "Он попросил Шрилу Бхакти Ракшака Шридхара Дева Госвами Махараджа спеть «Шри Рупа Манджари Пада», которую написал Шрила Нароттама дас Тхакур. Потом он слушал «Туху дая-сагара» Шрилы Бхактивиноды Тхакура."
+     }
+    },
+    {
+     "label": {
+      "en": "January 1, 5:30 in the morning",
+      "ru": "1 января, 5:30 утра"
+     },
+     "text": {
+      "en": "He departed uttering the name of Kṛṣṇa.",
+      "ru": "Он ушёл, произнося имя Кришны."
+     }
+    },
+    {
+     "label": {
+      "en": "The same day",
+      "ru": "В тот же день"
+     },
+     "text": {
+      "en": "A special train carried him from Calcutta to Krishnanagar, and from there he was brought to Māyāpur.",
+      "ru": "Особый поезд повёз его из Калькутты в Кришнанагар, оттуда его принесли в Маяпур."
+     }
+    },
+    {
+     "label": {
+      "en": "The next morning",
+      "ru": "На следующее утро"
+     },
+     "text": {
+      "en": "He was given samādhi in Śrī Caitanya Maṭha.",
+      "ru": "Ему дали самадхи в Шри Чайтанья Матхе."
+     }
+    }
+   ]
+  }
  }
 ]
