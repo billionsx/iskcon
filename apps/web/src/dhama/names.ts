@@ -115,7 +115,7 @@ const lying = () => window.innerWidth >= 735 && window.innerWidth > window.inner
 export const dust = (foot: () => number): Shade => ({
   get key() { return lying() ? "dust-ru-d" : "dust-ru"; }, frag: DUST, scale: 2, dense: true, pics: () => [bitmap(lying() ? lastRuD : lastRu)], reels: () => [lying() ? reelRuD : reelRu],
   set: (w, h, p) => {
-    const x = clamp((p - 0.01) / 0.8, 0, 1); if (lying()) { const W = Math.max(w, h * 1.81), H = W / 1.81; return { A: [w - W, (h - H) / 2, W, H], B: [h + 60, 60, 0.735, 0.49], R: [[0, x < 0.86 ? 5 + 54 * (x / 0.86) : 59 + (x - 0.86) / 0.14, 1]] }; }
+    const x = clamp((p - 0.01) / 0.8, 0, 1); if (lying()) { const W = Math.min(w, h * 1.81), H = W / 1.81; return { A: [w - W, (h - H) / 2, W, H], B: [h + 60, 60, 0.735, 0.49], R: [[0, x < 0.86 ? 5 + 54 * (x / 0.86) : 59 + (x - 0.86) / 0.14, 1]] }; }
     const end = h * foot(), H = w * (1140 / 1080); return { A: [0, 54 + (end - 54) * 0.5 - H * 0.557, w, H], B: [end, 60, 0.5, 0.557], R: [[0, 7 + 90 * x, 1]] };
   },
 });
