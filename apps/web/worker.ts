@@ -3908,7 +3908,7 @@ export default {
       );
     }
 
-    /* КНИГИ ШРИЛЫ ПРАБХУПАДЫ (src/library, 29.12.2026): своя точка входа library.html. Служб приложения в ней нет. */
+    /* КНИГИ ШРИЛЫ ПРАБХУПАДЫ и вторая полка, книги двух ачарьев (src/library, 29.12.2026): одна точка входа library.html. Служб приложения в ней нет. */
     const lib = libraryAt(/^\/library(?:\.html)?\/?$/.test(url.pathname) ? "/prabhupada-books/-" : url.pathname);
     if (lib?.move) return Response.redirect(url.origin + lib.move, 302);
     if (lib?.page) {

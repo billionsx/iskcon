@@ -29,12 +29,28 @@
   $$(".hear").forEach((b) => b.addEventListener("click", () => { const v = b.parentElement.querySelector("video"); v.muted = !v.muted; if (!v.muted) { hush(v); stopVoice(); v.currentTime = 0; v.play().catch(() => {}); } label(v); }));
 
   // подлинная запись
-  let voice = null, raf = 0; const box = $(".voice"), over = box && $(".over", box);
-  const draw = () => { if (!voice) return; over.style.clipPath = `inset(0 ${(100 - 100 * voice.currentTime / (isFinite(voice.duration) && voice.duration || +box.dataset.seconds || 1)).toFixed(2)}% 0 0)`; if (!voice.paused) raf = requestAnimationFrame(draw); };
+  let voice = null, raf = 0; const box = $(".voice"), over = box && $(".over", box), seek = box && $("input", box), now = box && $(".voice-now", box); let held = false, from = 0;
+  const clock = (t) => { t = Math.floor(t); const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, p = (x) => String(x).padStart(2, "0"); now.textContent = (h ? h + ":" + p(m) : m) + ":" + p(t % 60); };
+  // длинная запись: полоса ведётся пальцем, место запоминается и до первого нажатия
+  if (seek) { seek.addEventListener("input", () => { held = true; clock(+seek.value); over.style.clipPath = `inset(0 ${(100 - 100 * seek.value / seek.max).toFixed(2)}% 0 0)`; }); seek.addEventListener("change", () => { held = false; if (voice) voice.currentTime = +seek.value; else from = +seek.value; }); }
+  const draw = () => { if (!voice) return; over.style.clipPath = `inset(0 ${(100 - 100 * voice.currentTime / (isFinite(voice.duration) && voice.duration || +box.dataset.seconds || 1)).toFixed(2)}% 0 0)`; if (seek && !held) { seek.value = voice.currentTime; clock(voice.currentTime); } if (!voice.paused) raf = requestAnimationFrame(draw); };
   const stopVoice = () => { if (voice && !voice.paused) voice.pause(); };
   if (box) $(".voice-play", box).addEventListener("click", () => {
-    if (!voice) { voice = new Audio(box.dataset.audio); voice.addEventListener("play", () => { box.classList.add("playing"); cancelAnimationFrame(raf); draw(); }); voice.addEventListener("pause", () => box.classList.remove("playing")); voice.addEventListener("ended", () => { voice.currentTime = 0; over.style.clipPath = "inset(0 100% 0 0)"; }); }
+    if (!voice) { voice = new Audio(box.dataset.audio); if (from) voice.addEventListener("loadedmetadata", () => { voice.currentTime = from; }, { once: true }); voice.addEventListener("play", () => { box.classList.add("playing"); cancelAnimationFrame(raf); draw(); }); voice.addEventListener("pause", () => box.classList.remove("playing")); voice.addEventListener("ended", () => { voice.currentTime = 0; over.style.clipPath = "inset(0 100% 0 0)"; }); }
     if (voice.paused) { hush(null); voice.play().catch(() => {}); } else voice.pause();
+  });
+
+  // все произведения: виды по одному, длинный список открывается кнопкой, поиск идёт по всем видам сразу
+  $$(".works").forEach((box) => {
+    const FEW = 8, q = $("input[type=search]", box), tabs = $$("[data-tab]", box), parts = $$(".wk-part", box), none = $(".wk-none", box); let at = parts[0] && parts[0].dataset.part; box.classList.add("live");
+    const plainly = (v) => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    $$(".wk-group", box).forEach((g) => { if ($$("li", g).length <= FEW + 2) return; g.dataset.few = "1"; const b = document.createElement("button"); b.type = "button"; b.className = "wk-more"; b.textContent = box.dataset.all; b.addEventListener("click", () => { delete g.dataset.few; show(); }); g.append(b); });
+    const show = () => {
+      const want = plainly(q.value).split(/\s+/).filter(Boolean), asked = want.length > 0; let found = 0; box.classList.toggle("asked", asked);
+      parts.forEach((p) => { let any = 0; $$(".wk-group", p).forEach((g) => { let n = 0; $$("li", g).forEach((li, i) => { const ok = asked ? want.every((x) => li.dataset.q.includes(x)) : !g.dataset.few || i < FEW; li.hidden = !ok; if (ok) n++; }); g.hidden = !n; const m = $(".wk-more", g); if (m) m.hidden = asked || !g.dataset.few; any += n; }); p.hidden = asked ? !any : p.dataset.part !== at; found += any; });
+      tabs.forEach((t) => t.setAttribute("aria-pressed", String(!asked && t.dataset.tab === at))); none.hidden = !asked || found > 0;
+    };
+    tabs.forEach((t) => t.addEventListener("click", () => { q.value = ""; at = t.dataset.tab; show(); })); q.addEventListener("input", show); show();
   });
 
   // тогда и сегодня: край открывается сам один раз, дальше его ведёт человек

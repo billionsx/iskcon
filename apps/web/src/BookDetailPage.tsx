@@ -346,7 +346,7 @@ function Overview({ book }: { book: BookData }) {
       <section>
         <SectionTitle>Это издание · «Как она есть»</SectionTitle>
         <p style={{ margin: "0 0 14px", fontSize: "var(--text-callout)", lineHeight: 1.58, color: INK }}>
-          Перед вами «Бхагавад-гита как она есть» Его Божественной Милости Абхай Чаранаравинда Бхактиведанты Свами Прабхупады — с оригинальным санскритом, транслитерацией, пословным и литературным переводом и развёрнутыми комментариями.
+          Перед вами «Бхагавад-гита как она есть» Его Божественной Милости Абхай Чаранаравинда Бхактиведанты Свами Шрилы Прабхупады — с оригинальным санскритом, транслитерацией, пословным и литературным переводом и развёрнутыми комментариями.
         </p>
         <div>
           <KeyVal k="Автор" v="А. Ч. Бхактиведанта Свами Шрила Прабхупада" />
@@ -365,7 +365,7 @@ function Overview({ book }: { book: BookData }) {
         <SectionTitle>Каждый стих — пять слоёв</SectionTitle>
         <div>
           <DefRow term="1 · Деванагари" desc="Священный санскрит в оригинальном письме." />
-          <DefRow term="2 · Транслитерация" desc="Латинская запись для точного произношения." />
+          <DefRow term="2 · Транслитерация" desc="Запись звуков санскрита для точного произношения." />
           <DefRow term="3 · Пословный перевод" desc="Значение каждого санскритского слова." />
           <DefRow term="4 · Литературный перевод" desc="Связный смысл стиха на русском языке." />
           <DefRow term="5 · Комментарий" desc="Развёрнутое пояснение в духе традиции (purport)." last />
@@ -460,7 +460,7 @@ function CcOverview({ book }: { book: BookData }) {
         <SectionTitle>Каждый стих — слои</SectionTitle>
         <div>
           <DefRow term="1 · Оригинал" desc="Текст на бенгали с цитатами из санскритских писаний в подлинном письме." />
-          <DefRow term="2 · Транслитерация" desc="Латинская запись для точного произношения." />
+          <DefRow term="2 · Транслитерация" desc="Запись звуков санскрита для точного произношения." />
           <DefRow term="3 · Пословный перевод" desc="Значение каждого слова оригинала." />
           <DefRow term="4 · Литературный перевод" desc="Связный смысл стиха на русском языке." />
           <DefRow term="5 · Комментарий" desc="Развёрнутое пояснение в духе традиции (purport)." last />
@@ -672,7 +672,7 @@ function Reviews() {
       <section>
         <SectionTitle>Культурное влияние</SectionTitle>
         <p style={{ margin: "0 0 6px", fontSize: "var(--text-subhead)", lineHeight: 1.55, color: INK2 }}>
-          Учение, которое Прабхупада нёс миру, нашло отклик не только в академии:
+          Учение, которое Шрила Прабхупада нёс миру, нашло отклик не только в академии:
         </p>
         <div>
           <DefRow
@@ -680,13 +680,13 @@ function Reviews() {
             desc="В 1969 году спродюсировал сингл «Hare Krishna Mantra» (Apple Records), ставший хитом в Британии и Европе; профинансировал первое издание книги «Кришна» и написал к ней предисловие." />
           <DefRow
             term="Аллен Гинзберг · поэт"
-            desc="Публично воспевал маха-мантру на поэтических вечерах и в телеэфире, помогая познакомить с ней западную публику после встречи с Прабхупадой в Нью-Йорке."
+            desc="Публично воспевал маха-мантру на поэтических вечерах и в телеэфире, помогая познакомить с ней западную публику после встречи со Шрилой Прабхупадой в Нью-Йорке."
             last />
         </div>
       </section>
 
       <p style={{ margin: 0, fontSize: "var(--text-caption)", lineHeight: 1.5, color: INK3 }}>
-        Отзывы учёных приведены в сокращении и переводе; их полные тексты опубликованы в изданиях книги и публикуются Bhaktivedanta Book Trust.
+        Отзывы учёных приведены в сокращении; их полные тексты опубликованы в изданиях книги.
       </p>
     </div>
   );
@@ -759,7 +759,7 @@ function CcReviews() {
       </section>
 
       <p style={{ margin: 0, fontSize: "var(--text-caption)", lineHeight: 1.5, color: INK3 }}>
-        Отзывы учёных приведены в сокращении и переводе; их полные тексты опубликованы в изданиях книги и публикуются Bhaktivedanta Book Trust.
+        Отзывы учёных приведены в сокращении; их полные тексты опубликованы в изданиях книги.
       </p>
     </div>
   );
@@ -853,7 +853,7 @@ function SbOverview({ book }: { book: BookData }) {
         <SectionTitle>Каждый стих — пять слоёв</SectionTitle>
         <div>
           <DefRow term="1 · Деванагари" desc="Священный санскрит в оригинальном письме." />
-          <DefRow term="2 · Транслитерация" desc="Латинская запись для точного произношения." />
+          <DefRow term="2 · Транслитерация" desc="Запись звуков санскрита для точного произношения." />
           <DefRow term="3 · Пословный перевод" desc="Значение каждого санскритского слова." />
           <DefRow term="4 · Литературный перевод" desc="Связный смысл стиха на русском языке." />
           <DefRow term="5 · Комментарий" desc="Развёрнутое пояснение в духе традиции (purport)." last />
@@ -913,7 +913,7 @@ function SbReviews() {
       </section>
 
       <p style={{ margin: 0, fontSize: "var(--text-caption)", lineHeight: 1.5, color: INK3 }}>
-        Стихи писания приведены в переводе и сокращении; полные тексты с комментариями публикуются Bhaktivedanta Book Trust.
+        Стихи писания приведены в сокращении; полные тексты с комментариями публикуются Bhaktivedanta Book Trust.
       </p>
     </div>
   );
@@ -1934,7 +1934,7 @@ export function VerseBody({ v }: { v: ChapterVerse }) {
         </section>
       )}
       {v.extra && <section style={{ marginBottom: 30 }}><Blocks list={v.extra} /></section>}
-      <section data-pdf-block style={{ marginBottom: hasCommentary ? 30 : 0 }}>
+      <section data-pdf-block data-empty={r.translation ? undefined : ""} style={{ marginBottom: hasCommentary ? 30 : 0 }}>
         <LayerLabel>{tx("Перевод")}</LayerLabel>
         {r.translation ? (
           <div style={{ paddingLeft: 18, borderLeft: `2px solid ${GOLD}` }}>
@@ -2572,7 +2572,7 @@ function VerseReader({ refStr, bookTitle, work = "bg", chapters, hierOrder, hier
               )}
 
               {data.extra && <section style={{ marginBottom: 30 }}><Blocks list={data.extra} /></section>}
-              <section style={{ marginBottom: hasCommentary ? 30 : 8 }}>
+              <section data-empty={evTranslation ? undefined : ""} style={{ marginBottom: hasCommentary ? 30 : 8 }}>
                 <LayerLabel>{tx("Перевод")}{translationIsDemo && <DemoBadge />}</LayerLabel>
                 {evTranslation ? (
                   <div style={{ paddingLeft: 18, borderLeft: `2px solid ${GOLD}` }}>

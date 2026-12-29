@@ -26,7 +26,7 @@ for (const f of walk(tmp)) { const s = f.endsWith(".html") && !f.includes("/pers
 /* полка — приложение: меню и подвал она берёт из того же menu.ts. Поиск, избранное и заметки — её же экраны */
 const lib = walk(SRC + "library").filter((f) => /\.tsx?$/.test(f)).map((f) => fs.readFileSync(f, "utf8")).join("\n");
 for (const w of ["globalBar(", "localBar(", "nextBar(", "footBar(", "wireMenu(", "wireFoot("]) if (!lib.includes(w)) bad.push(`полка книг не ставит общее меню: в src/library нет ${w}…)`);
-for (const l of [0, 1]) for (const slug of ["prabhupada-books", ...PG.SITE_PAGES.filter((x) => x.slug.startsWith("prabhupada-books/")).map((x) => x.slug)]) { const m = { l, here: slug, other: twin(l, slug) }, leaf = /favorites$|notes$/.test(slug); put(own(l, slug), leaf ? MENU.globalBar(m) + MENU.localBar(m) : shell(m, slug === "prabhupada-books"), leaf ? "лист полки" : slug === "prabhupada-books" ? "полка" : "экран полки"); }   // избранное и заметки: листы со своей прокруткой, на них только меню
+for (const l of [0, 1]) for (const slug of ["prabhupada-books", ...PG.SITE_PAGES.filter((x) => /^(prabhupada-books\/|acharya-books(\/|$))/.test(x.slug)).map((x) => x.slug)]) { const m = { l, here: slug, other: twin(l, slug) }, leaf = /favorites$|notes$/.test(slug); put(own(l, slug), leaf ? MENU.globalBar(m) + MENU.localBar(m) : shell(m, /-books$/.test(slug)), leaf ? "лист полки" : /-books$/.test(slug) ? "полка" : "экран полки"); }   // избранное и заметки: листы со своей прокруткой, на них только меню
 
 /* ── список страниц полон ── */
 const listed = new Set([...PG.SITE_ORDER.map((x) => x.slug), ...PG.SITE_PAGES.map((x) => x.slug), ""]);
@@ -39,12 +39,15 @@ const linksOf = (html) => [...html.matchAll(/<a\b([^>]*)>/g)].map((m) => ({ href
 const HOME = new Set([...PG.DHAMA_PARTS.map((x) => x.id), "feed", "instagram"]), CH = Object.fromEntries(PG.DHAMA_PARTS.map((x, k) => [x.slug, MENU.CHAPTERS[k].length]));
 const block = JSON.parse(fs.readFileSync(ROOT + "/docs/data/dhama/original-extras.json", "utf8")), story = new Set(JSON.stringify(block).match(/"id":"[a-z0-9-]+"/g)?.map((x) => x.slice(6, -1)) ?? []);
 const spot = (to, hash) => { const slug = to.replace(/^\/ru(?=\/|$)/, "").replace(/^\//, ""); if (slug === "") return HOME.has(hash); if (slug in CH) return +hash >= 1 && +hash <= CH[slug]; if (slug === "movement") return story.has(hash); if (/^gauranga-book\/read$/.test(slug)) return /^(c\d+|p\d+|cover)$/.test(hash); return pages.get(to).includes(`id="${hash}"`); };
+/* книга на полке: такой адрес есть в списке полки, и текст для этого языка готов */
+const shelfBook = (() => { const ok = new Set(), json = (x) => JSON.parse(fs.readFileSync(SRC + "library/" + x, "utf8")); for (const [root, dir] of [["prabhupada-books", ""], ["acharya-books", "acharya/"]]) { const { books } = json(dir + "catalog.json"), ready = json(dir + "ready.json"); for (const [l, x] of [[0, "en"], [1, "ru"]]) for (const b of books) if (ready[x]?.[b.id]) ok.add(own(l, `${root}/${b.slug}`)); } return (to) => ok.has(to); })();
 const roads = new Map();
 for (const [from, html] of pages) {
   const ru = /^\/ru(\/|$)/.test(from), out = new Set(); roads.set(from, out);
   for (const { href, tongue } of linksOf(html)) {
     if (!href || /^(https?:|mailto:|tel:)/.test(href)) { const m = /^https?:\/\/(?:www\.)?mahabhava\.com(\/[^"]*)?$/.exec(href); if (m) bad.push(`${from}: ссылка на свой же сайт с полным адресом: ${href}`); if (!href) bad.push(`${from}: ссылка без адреса`); continue; }
     const [p0, hash = ""] = href.split("#"), to = p0 || from; if (/^\/(media|gauranga-book)\/.*\.(epub|pdf|jpg|webp)$/.test(to)) continue;
+    if (!pages.has(to) && !hash && shelfBook(to)) { if (/^\/ru(\/|$)/.test(to) !== ru) bad.push(`${from}: ссылка меняет язык: ${href}`); continue; }
     if (!pages.has(to)) { const hit = personaAt(to); if (hit?.kind !== "page") bad.push(`${from}: ссылка в никуда: ${href}`); continue; }
     if (hash && !spot(to, hash)) bad.push(`${from}: на странице ${to} нет места #${hash}`);
     if (tongue) { if (to !== (ru ? from.replace(/^\/ru/, "") || "/" : "/ru" + (from === "/" ? "" : from))) bad.push(`${from}: язык ведёт не на ту же страницу: ${to}`); continue; }

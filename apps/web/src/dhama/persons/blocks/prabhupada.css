@@ -24,9 +24,9 @@
   .sp-full { text-align: center; max-width: 720px; margin-inline: auto; } .sp-full i { margin-inline: auto; }
 }
 @media (min-width: 1069px) {
-  .b-sp-hero { display: grid; grid-template-columns: minmax(0, 1.2fr) auto minmax(0, 1fr); align-items: center; height: calc(100svh - var(--bar)); min-height: 600px; padding: 0 clamp(28px, 3vw, 72px); }
-  .b-sp-hero h1 { padding: 0; text-align: right; font: 600 min(5.5vw, 104px)/1.05 var(--display); }   /* имя здесь картина рядом со снимком */
-  .sp-stand { margin: 0 !important; height: 100%; aspect-ratio: 1320 / 1984; -webkit-mask-image: linear-gradient(#000 90%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(#000 90%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-composite: intersect; }
+  .b-sp-hero { --tall: max(600px, 100svh - var(--bar)); display: grid; grid-template: var(--tall) / minmax(0, 1.2fr) calc(var(--tall) * .6653) minmax(0, 1fr); align-items: center; padding: 0 clamp(28px, 3vw, 72px); }
+  .b-sp-hero h1 { padding: 0; position: relative; z-index: 1; justify-self: end; font: 600 min(5.5vw, 104px)/1.05 var(--display); }   /* имя здесь картина рядом со снимком */
+  .sp-stand { margin: 0 !important; height: var(--tall); width: auto; -webkit-mask-image: linear-gradient(#000 90%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(#000 90%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-composite: intersect; }
   .sp-stand img { height: 100% !important; object-fit: cover; }
   .sp-full { padding: 0 0 0 clamp(8px, 1.2vw, 28px); max-width: 380px; }
 }
@@ -239,5 +239,6 @@
   .lf-days > li { display: grid; grid-template-columns: 180px 1fr; } .lf-days p:first-child { margin-top: 0; }
   .lf-all section { display: grid; grid-template-columns: 180px 1fr; } .lf-all section { border-top: .5px solid var(--line); margin-top: 20px; padding-top: 20px; } .lf-all li:last-child { border: 0; }
   .lf-next { text-align: center; }
-  .lf-months { margin-inline: 0; padding-inline: 0; flex-wrap: wrap; overflow: visible; justify-content: center; }
+  .lf-months button { padding: 0 11px; }
+  .lf-months { gap: 4px; margin-inline: 0; padding-inline: 0; flex-wrap: wrap; overflow: visible; justify-content: center; }
 }

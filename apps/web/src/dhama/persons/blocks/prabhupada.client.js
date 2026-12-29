@@ -11,13 +11,13 @@
   const when = (x, y) => { const [d, to, about] = x; let s = part(d);
     if (to) { const ty = to.slice(0, 4); if (d.length > 7 && to.length > 7 && d.slice(0, 7) === to.slice(0, 7)) s = ru ? `${+d.slice(8)}–${part(to)}` : `${part(d)}–${+to.slice(8)}`; else s = `${s} – ${part(to)}${ty !== d.slice(0, 4) && to.length > 4 ? ` ${ty}` : ""}`; }
     if (d.length === 4) s = s.replace(" – ", "–");
-    if (about && ru && d.length === 7 && !to) s = dayOf(d + "-01").replace(/^\d+\s/, "");   // «около января»
+    if (about && ru && d.length === 7) s = [d, to].filter((x) => x && x.length === 7).map((x) => dayOf(x + "-01").replace(/^\d+\s/, "")).join(" – ");   // «около января», «около июля – августа»
     return cap(about ? `${say.about} ${s}` : s); };
   const word = (n, a) => { const t = n % 100, o = n % 10; return ru ? a[o === 1 && t !== 11 ? 0 : o > 1 && o < 5 && (t < 12 || t > 14) ? 1 : 2] : a[n === 1 ? 0 : 1]; };
   const NAMES = ru ? { e: ["событие", "события", "событий"], r: ["запись", "записи", "записей"], l: ["письмо", "письма", "писем"], i: ["посвящение", "посвящения", "посвящений"] } : { e: ["event", "events"], r: ["recording", "recordings"], l: ["letter", "letters"], i: ["initiation", "initiations"] };
   let D = null, years = [], year = 0, month = null;
   const load = () => (load.p ??= fetch(box.dataset.life).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => { D = d; years = Object.keys(d.y).map(Number); return d; }).catch((e) => { load.p = null; pick.innerHTML = `<p class="lf-sum">${esc(say.fail)}</p>`; throw e; }));
-  const place = (i) => (i < 0 ? "" : D.places[i]);
+  const place = (i) => (i < 0 ? "" : D.places[i].replace(/, (?=\d+$)/, ",\u00a0"));
 
   const row = (x) => { const [d, , , at, e, r, l, n] = x, spots = [...e.map((f) => f[2]), ...r.map((f) => f[1])].filter((i) => i >= 0), here = spots.sort((a, b) => spots.filter((i) => i === b).length - spots.filter((i) => i === a).length)[0] ?? at, main = place(here), one = (i) => i < 0 || i === here;
     const extra = []; if (r.length) extra.push(`${say.rec}: ${r.map((f) => glue(f[0]) + (one(f[1]) ? "" : ` (${esc(place(f[1]))})`)).join("; ")}.`); if (l) extra.push(`${say.lets}: ${l}.`); if (n) extra.push(`${say.ini}: ${n}.`);
