@@ -612,7 +612,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     const kids = [...(el.querySelector(".mds-main")?.children ?? [])].filter((n): n is HTMLElement => n instanceof HTMLElement), able = "contentVisibility" in document.documentElement.style; let wide = el.clientWidth, again = 0;
     const show = (n: HTMLElement) => { n.style.removeProperty("content-visibility"); n.style.removeProperty("height"); };
     const calmly = new IntersectionObserver((es) => { const off = es.filter((e) => !e.isIntersecting && (e.target as HTMLElement).style.contentVisibility !== "auto").map((e) => [e.target as HTMLElement, e.target.getBoundingClientRect().height] as const).filter((x) => x[1] > 0); es.forEach((e) => { if (e.isIntersecting) show(e.target as HTMLElement); }); off.forEach(([n, h]) => { n.style.height = `${h}px`; n.style.setProperty("content-visibility", "auto"); }); }, { root: el, rootMargin: "230% 0px" });
-    const settle = window.setTimeout(() => { if (able) kids.forEach((n) => calmly.observe(n)); }, 700);
+    const settle = window.setTimeout(() => { if (able && kids.length > 60) kids.forEach((n) => calmly.observe(n)); }, 700);
     const turned = () => { if (el.clientWidth === wide) return; wide = el.clientWidth; calmly.disconnect(); kids.forEach(show); clearTimeout(again); again = window.setTimeout(() => { if (able) kids.forEach((n) => calmly.observe(n)); }, 600); }; window.addEventListener("resize", turned);
     // прокрутка → --p. Ход пишется только сценам у экрана и никогда — корню страницы: свойство на корне заставляло
     // телефон пересчитывать стили всех узлов на каждом кадре, отсюда и рывки. Сначала все замеры, потом все записи.
