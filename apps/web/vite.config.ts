@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { build as buildPersonas } from "./src/dhama/persons/build";
 import { build as buildBook } from "./src/dhama/book/build";
+import { build as buildDisciples } from "./src/dhama/disciples/build";
 
 /**
  * Preload основного шрифта (Gentium Regular woff2) в <head>.
@@ -56,13 +57,19 @@ function book(): Plugin {
   return { name: "gauranga-book", apply: "build", buildStart() { buildBook(root, null, files); }, closeBundle() { buildBook(root, resolve(process.cwd(), "dist"), files); } };
 }
 
+/** Ученики Шрилы Прабхупады (src/dhama/disciples): страница на двух языках, список в одном файле disciples.json. */
+function disciples(): Plugin {
+  const root = resolve(process.cwd(), "src/dhama/disciples");
+  return { name: "disciples", apply: "build", buildStart() { buildDisciples(root, null); }, closeBundle() { buildDisciples(root, resolve(process.cwd(), "dist")); } };
+}
+
 /** Сторож пустого экрана (src/ui/guard.js): первым в шапке index.html и library.html, внутри страницы, а не отдельным файлом. */
 function guard(): Plugin {
   return { name: "guard", transformIndexHtml: () => [{ tag: "script", children: readFileSync(resolve(process.cwd(), "src/ui/guard.js"), "utf8"), injectTo: "head-prepend" }] };
 }
 
 export default defineConfig({
-  plugins: [guard(), react(), preloadRegularFont(), personas(), book()],
+  plugins: [guard(), react(), preloadRegularFont(), personas(), book(), disciples()],
   build: {
     outDir: "dist",
     emptyOutDir: true,

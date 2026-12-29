@@ -13,7 +13,7 @@ const ts = ((c) => { for (const p of c) { try { return require(p); } catch { /* 
 /* исходники сайта читаются как есть */
 const find = Module._resolveFilename; Module._resolveFilename = function (id, from, ...r) { if (id.startsWith(".") && from) { const at = path.resolve(path.dirname(from.filename), id); for (const e of [".ts", ".tsx", "/index.ts"]) if (!path.extname(at) && fs.existsSync(at + e)) return at + e; } return find.call(this, id, from, ...r); };
 for (const e of [".ts", ".tsx"]) require.extensions[e] = (m, f) => m._compile(ts.transpileModule(fs.readFileSync(f, "utf8").replace(/import\.meta/g, "({})"), { compilerOptions: { jsx: 2, module: 1, target: 9, esModuleInterop: true } }).outputText, f);
-const PG = require(SRC + "dhama/pages.ts"), MENU = require(SRC + "dhama/menu/menu.ts"), { HEADS } = require(SRC + "dhama/persons/heads.ts"), { personaAt } = require(SRC + "dhama/persons/address.ts"), persons = require(SRC + "dhama/persons/build.ts"), book = require(SRC + "dhama/book/build.ts");
+const PG = require(SRC + "dhama/pages.ts"), MENU = require(SRC + "dhama/menu/menu.ts"), { HEADS } = require(SRC + "dhama/persons/heads.ts"), { personaAt } = require(SRC + "dhama/persons/address.ts"), persons = require(SRC + "dhama/persons/build.ts"), book = require(SRC + "dhama/book/build.ts"), disciples = require(SRC + "dhama/disciples/build.ts");
 const bad = [], own = (l, slug) => (l ? "/ru" : "") + (slug ? "/" + slug : "") || "/", twin = (l, slug) => own(1 - l, slug), tmp = fs.mkdtempSync(path.join(os.tmpdir(), "links-"));
 
 /* ── страницы: адрес → разметка ── */
@@ -21,8 +21,8 @@ const pages = new Map(), kind = new Map(), put = (at, html, what) => { pages.set
 const shell = (m, end = true) => MENU.globalBar(m) + MENU.localBar(m) + (end ? MENU.nextBar(m) : "") + MENU.footBar(m);
 for (const l of [0, 1]) for (const slug of ["", ...PG.DHAMA_SLUGS]) put(own(l, slug), shell({ l, here: slug, other: twin(l, slug) }, !!slug), slug ? "презентация" : "главная");
 persons.build(SRC + "dhama/persons", tmp); for (const h of HEADS.filter((x) => x.status === "live")) ["en", "ru"].forEach((x, l) => put(own(l, h.slug), fs.readFileSync(`${tmp}/persona/${h.id}/${x}.html`, "utf8"), "личность"));
-book.build(SRC + "dhama/book", tmp, ROOT + "/apps/web/public/gauranga-book"); const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((x) => (x.isDirectory() ? walk(d + "/" + x.name) : [d + "/" + x.name]));
-for (const f of walk(tmp)) { const s = f.endsWith(".html") && !f.includes("/persona/") && fs.readFileSync(f, "utf8"), at = s && /<link rel="canonical" href="https?:\/\/[^/"]+([^"]*)"/.exec(s)?.[1]; if (at) put(at, s, at.endsWith("/read") ? "чтение" : "книга"); }
+book.build(SRC + "dhama/book", tmp, ROOT + "/apps/web/public/gauranga-book"); disciples.build(SRC + "dhama/disciples", tmp); const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((x) => (x.isDirectory() ? walk(d + "/" + x.name) : [d + "/" + x.name]));
+for (const f of walk(tmp)) { const s = f.endsWith(".html") && !f.includes("/persona/") && fs.readFileSync(f, "utf8"), at = s && /<link rel="canonical" href="https?:\/\/[^/"]+([^"]*)"/.exec(s)?.[1]; if (at) put(at, s, at.endsWith("/read") ? "чтение" : /disciples$/.test(at) ? "ученики" : "книга"); }
 /* полка — приложение: меню и подвал она берёт из того же menu.ts. Поиск, избранное и заметки — её же экраны */
 const lib = walk(SRC + "library").filter((f) => /\.tsx?$/.test(f)).map((f) => fs.readFileSync(f, "utf8")).join("\n");
 for (const w of ["globalBar(", "localBar(", "nextBar(", "footBar(", "wireMenu(", "wireFoot("]) if (!lib.includes(w)) bad.push(`полка книг не ставит общее меню: в src/library нет ${w}…)`);

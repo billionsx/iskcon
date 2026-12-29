@@ -1,0 +1,47 @@
+/* Страница учеников: годы, места, поиск и карточка. Разметку списка даёт view.ts, данные приходят одним файлом. */
+(() => {
+  const $ = (s) => document.querySelector(s), body = document.body, list = $("#list"), q = $("#q"), hits = $("#hits"), rail = $("#rail"), who = $("#who"), stage = $("#years"), calm = matchMedia("(prefers-reduced-motion: reduce)");
+  let D = null, V = null, keys = null, mode = "y", now = "1966", shown = 60, found = [];
+  const ready = fetch(body.dataset.list).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => { D = d; V = makeView(D); return d; });
+  ready.catch(() => { /* без связи остаётся первый год, он уже в странице */ });
+
+  /* ── год или место ── */
+  const mark = () => { document.querySelectorAll("[data-y], [data-p]").forEach((b) => { if (b.closest(".go-on")) return; const on = mode === "y" ? b.dataset.y === now : b.dataset.p === now; if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+    const c = rail.querySelector("[aria-current]"), box = c && c.closest("div"); if (box) box.scrollTo({ left: c.offsetLeft - (box.clientWidth - c.offsetWidth) / 2, behavior: calm.matches ? "auto" : "smooth" }); };
+  const facet = (m) => { stage.dataset.mode = rail.dataset.mode = m; document.querySelectorAll("#facet input").forEach((x) => { x.checked = x.value === m; }); };
+  const show = async (m, v, go) => { await ready; mode = m; now = v; facet(m); list.innerHTML = m === "y" ? V.year(v) : V.place(+v); mark(); try { history.replaceState(null, "", m === "y" ? (v ? "#" + v : "#undated") : "#p" + v); } catch (e) { /* адрес не меняется */ }
+    if (go) { const h = list.querySelector("h2"); window.scrollTo({ top: h.getBoundingClientRect().top + scrollY - 96, behavior: "instant" }); h.focus({ preventScroll: true }); } };
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-y], [data-p]"); if (b) { e.preventDefault(); show(b.dataset.y !== undefined ? "y" : "p", b.dataset.y ?? b.dataset.p, true); return; } const n = e.target.closest("[data-i]"); if (n) open(+n.dataset.i); });
+  document.querySelectorAll("#facet input").forEach((x) => x.addEventListener("change", () => { stage.dataset.mode = rail.dataset.mode = x.value; }));
+  const all = $("#all-places"); if (all) all.addEventListener("click", () => { $("#at").classList.add("whole"); all.remove(); });
+
+  /* ── полоска внизу: видна, пока человек идёт по списку ── */
+  const seen = { list: false, bars: true }; const strip = () => rail.classList.toggle("on", seen.list && !seen.bars && !body.classList.contains("asking"));
+  new IntersectionObserver((es) => { seen.list = es[es.length - 1].isIntersecting; strip(); }, { rootMargin: "-40% 0px -30% 0px" }).observe(list);
+  new IntersectionObserver((es) => { seen.bars = es[es.length - 1].isIntersecting; strip(); }).observe($("#pick"));
+
+  /* ── поиск ── */
+  const prepare = () => { if (!keys) keys = D.p.map((p) => { const x = p[4]; return [fold(p[0]), fold([p[0], p[5], x.s3 ? x.s3[2] + " " + x.s3[3] : ""].join(" ")), fold((p[3] < 0 ? "" : D.at[p[3]] + " " + D.at2[p[3]])) + " " + p[2].slice(0, 4)]; }); };
+  const EMPTY = new Set(["das", "dasa", "dasi", "devi", "dasidevi", "prabu", "prabhu", "mataji", "maharaj", "maharaja"].map(fold));
+  const find = (text) => { prepare(); let t = text.trim().split(/[\s,.]+/).map(fold).filter(Boolean); const m = t.filter((x) => !EMPTY.has(x)); if (m.length) t = m; if (!t.length) return [];
+    const out = []; keys.forEach(([a, b, c], i) => { let s = 0; for (const x of t) { const k = a.startsWith(x) ? 0 : (" " + b).includes(" " + x) ? 1 : b.includes(x) ? 3 : (" " + c).includes(" " + x) ? 2 : -1; if (k < 0) return; s += k; } if (a === t.join(" ")) s -= 1; out.push([s, i]); });
+    return out.sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[1]); };
+  const draw = () => { hits.innerHTML = `<p class="sum" role="status">${found.length ? `${D.w.found} ${V.num(found.length)}` : D.w.none}</p>${found.length ? `<ul>${found.slice(0, shown).map(V.hit).join("")}</ul>` : ""}${found.length > shown ? `<p class="go-on"><button type="button" class="pill" id="more">${D.w.more}</button></p>` : ""}`; };
+  const ask = async () => { const v = q.value; await ready; if (v !== q.value) return; const on = !!v.trim(); body.classList.toggle("asking", on); hits.hidden = !on; $("#clear").hidden = !on; strip(); if (!on) { hits.innerHTML = ""; return; } shown = 60; found = find(v); draw(); };
+  q.addEventListener("input", ask); $("#ask").addEventListener("submit", (e) => { e.preventDefault(); q.blur(); });
+  q.addEventListener("focus", () => { if (innerWidth < 735) setTimeout(() => window.scrollTo({ top: q.getBoundingClientRect().top + scrollY - 76, behavior: calm.matches ? "auto" : "smooth" }), 60); });
+  $("#clear").addEventListener("click", () => { q.value = ""; ask(); q.focus(); });
+  hits.addEventListener("click", (e) => { if (e.target.id === "more") { shown += 120; draw(); } });
+
+  /* ── карточка ── */
+  let back = null; const open = async (i) => { await ready; back = document.activeElement; $("#who-in").innerHTML = V.card(i); who.showModal(); };
+  const shut = () => { if (!who.open || who.classList.contains("bye")) return; if (calm.matches) { who.close(); return; } who.classList.add("bye"); setTimeout(() => { who.classList.remove("bye"); who.close(); }, 220); };
+  who.addEventListener("cancel", (e) => { e.preventDefault(); shut(); }); who.addEventListener("click", (e) => { if (e.target === who || e.target.closest(".x")) shut(); }); who.addEventListener("close", () => { if (back) back.focus({ preventScroll: true }); });
+
+  /* ── место из адреса ── */
+  const h = decodeURIComponent(location.hash.slice(1)); if (/^19(6[6-9]|7[0-7])$/.test(h) && h !== "1966") show("y", h, true); else if (h === "undated") show("y", "", true); else if (/^p\d+$/.test(h)) show("p", h.slice(1), true);
+
+  /* меню одно на весь сайт (../menu/) */
+  const tongue = (e) => { const a = e.target.closest("a"); try { localStorage.setItem("mds-lang", a.hreflang); } catch (x) { /* память закрыта */ } }, menu = wireMenu(body, { onLang: tongue }); wireFoot(body, { onLang: tongue });
+  const spots = ["years", "words"], past = (id) => document.getElementById(id).getBoundingClientRect().top < innerHeight * .5; addEventListener("scroll", () => menu.place(spots.filter(past).length - 1), { passive: true });
+})();
