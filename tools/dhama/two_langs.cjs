@@ -13,18 +13,18 @@ const ts = ((c) => { for (const p of c) { try { return require(p); } catch { /* 
 const RU = /[А-Яа-яЁё]/, js = (f) => ts.transpileModule(fs.readFileSync(D + f, "utf8"), { compilerOptions: { jsx: 2, module: 1, target: 9 } }).outputText;
 const load = (code, req) => { const m = { exports: {} }; new Function("module", "exports", "require", code)(m, m.exports, req); return m.exports; };
 const EN = JSON.parse(fs.readFileSync(D + "en.json", "utf8"));
-const PG = load(js("pages.ts"), () => ({}));
+const PG = load(js("pages.ts"), () => ({})), MENU = load(js("menu/menu.ts"), () => PG);
 const set = (en) => {
   global.location = { pathname: en ? "/" : "/ru", search: "", hash: "" }; global.history = { state: null, replaceState() {} }; global.localStorage = undefined;
   const lang = load(js("lang.ts"), (n) => (n.includes("en.json") ? { __esModule: true, default: EN } : n.includes("pages") ? PG : { useSyncExternalStore: () => "ru" }));
   const canon = load(js("canon.ts"), (n) => (n.includes("lang") ? lang : {})); const any = new Proxy({}, { get: () => () => 1 });
-  const show = load(js("MahabhavaShow.tsx") + "\nexports.build=build;", (n) => (n.includes("canon") ? canon : n.includes("/lang") ? lang : n.includes("/pages") ? PG : any)); lang.readLang(); return { lang, canon, show };
+  const show = load(js("MahabhavaShow.tsx") + "\nexports.build=build;", (n) => (n.includes("canon") ? canon : n.includes("/lang") ? lang : n.includes("/pages") ? PG : n.includes("menu/menu") && !n.includes("client") ? MENU : any)); lang.readLang(); return { lang, canon, show };
 };
 (async () => {
   let live; if (process.argv[2]) live = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
   else for (let i = 0; i < 4 && !live; i++) { try { const r = await fetch("https://mahabhava.com/api/content/detail?slug=-mahabhava", { headers: { "User-Agent": "Mozilla/5.0" } }); const j = await r.json(); if (j.blocks?.length) live = j; } catch { await new Promise((r) => setTimeout(r, 3000)); } }
   if (!live) { console.log("::warning::живые данные не отвечают, сверяется только код сцен"); }
-  const bad = []; const raw = new Set(["src", "poster", "id", "img", "images", "link", "t", "fx", "look", "kind"]);
+  const bad = []; const raw = new Set(["src", "poster", "id", "img", "images", "link", "t", "fx", "look", "kind", "mark"]);
   if (live) {
     const blocks = (live.page ?? live.item ?? live).blocks ?? live.blocks, eb = blocks.find((b) => b.kind === "extras"); eb.text = JSON.stringify({ ...JSON.parse(eb.text), ...JSON.parse(fs.readFileSync(ROOT + "/docs/data/dhama/original-extras.json", "utf8")) });
     // семь страниц частей по порядку, потом главная и /movement (слова владельца 29.12.2026): вместе в них все блоки прежней длинной главной
@@ -33,6 +33,8 @@ const set = (en) => {
     const e = en.lang.tr(en.lang.inRussian(() => both(en.show))); if (!en.lang.english()) bad.push("английские слова не загрузились");
     bad.push(...accepted(a.scenes), ...short(a));
     if (a.scenes.length !== e.scenes.length) bad.push(`блоков по-русски ${a.scenes.length}, по-английски ${e.scenes.length}`);
+    // меню называет главы списком: каждая должна найти свой блок, и в том же порядке, иначе ссылка приведёт не туда
+    ru.show.build(structuredClone(blocks), "").book.forEach((x, k) => { const want = MENU.CHAPTERS[k].map((_, i) => i).join(); if (x.join() !== want) bad.push(`меню, часть ${k + 1}: главы стоят ${x.join() || "нигде"}, ждали ${want}`); });
     a.scenes.forEach((s, i) => { if (s.t !== e.scenes[i]?.t) bad.push(`блок ${i}: ${s.t} против ${e.scenes[i]?.t}`); });
     let n = 0; const walk = (p, v, k) => {
       if (typeof v === "string") { n++; const s = en.canon.typo(en.canon.own(v)); if (!raw.has(k) && RU.test(s)) bad.push(`нет английского: ${p}: ${s.slice(0, 120)}`); }
@@ -79,7 +81,7 @@ function accepted(scenes) {
   for (const k of keys) if (!used.has(k)) out.push(`сцена «${k}» нарисована, но на странице её нет`);
   // ряд иконок принят 28.12.2026: «Да, ставь». Стоит сразу за первым экраном, до определения с лианами; те же знаки стоят в меню
   const show = fs.readFileSync(D + "MahabhavaShow.tsx", "utf8"), nav = fs.readFileSync(D + "course.tsx", "utf8"), parts = PG.DHAMA_PARTS.map((x) => x.id);
-  if (!/<\/section>\}\s*\{!sub && <Lineup \/>\}\s*<main /.test(show)) out.push("ряд иконок должен стоять сразу за первым экраном"); if ((nav.match(/<Face n=/g) ?? []).length < 2) out.push("иконки должны стоять и в ряду, и в меню");
+  if (!/<\/section>\}\s*\{!sub && <Lineup \/>\}\s*<main /.test(show)) out.push("ряд иконок должен стоять сразу за первым экраном"); if (!/<Face n=/.test(nav) || !fs.readFileSync(D + "menu/menu.ts", "utf8").includes("/signs/${x.id}.svg")) out.push("иконки должны стоять и в ряду, и в меню");
   if (parts.length !== 7) out.push(`в ряду семь частей, а не ${parts.length}`); for (const k of parts) if (!fs.existsSync(`${ROOT}/apps/web/public/signs/${k}.svg`)) out.push(`нет иконки «${k}»`);
   if (!out.length) console.log(`ПРИНЯТОЕ: все ${was.blocks.length} блоков на месте`); return out;
 }
