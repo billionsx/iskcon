@@ -61,9 +61,9 @@
 
 /* 4. карточки причин */
 /* ширина карточки по длине стиха: у всех примерно одно число строк, и под коротким стихом нет пустоты */
-.mds.mds.mds .ab-quotes li { width: clamp(262px, calc(56px + var(--n) * 2.9px), min(84vw, 340px)); } .mds.mds.mds .ab-quotes li:has(blockquote:not(.short)) { width: min(84vw, 340px); } .mds.mds.mds .ab-quotes .ab-card { padding-bottom: 24px; }
-@media (min-width: 735px) { .mds.mds.mds .ab-quotes li { width: clamp(248px, calc(56px + var(--n) * 2.5px), 380px); } .mds.mds.mds .ab-quotes li:has(blockquote:not(.short)) { width: clamp(340px, calc(56px + var(--n) * 2.2px), 600px); } }
-@media (min-width: 1069px) { .mds.mds.mds .ab-quotes li { width: clamp(270px, calc(64px + var(--n) * 2.9px), 400px); } .mds.mds.mds .ab-quotes li:has(blockquote:not(.short)) { width: clamp(360px, calc(64px + var(--n) * 2.2px), 640px); } .mds.mds.mds .ab-quotes .ab-card { padding: 32px 32px 28px; } }
+.mds.mds.mds .ab-quotes li { width: clamp(300px, calc(56px + var(--n) * 2.9px), min(84vw, 340px)); } .mds.mds.mds .ab-quotes li:has(blockquote:not(.short)) { width: min(84vw, 340px); } .mds.mds.mds .ab-quotes .ab-card { padding-bottom: 24px; }
+@media (min-width: 735px) { .mds.mds.mds .ab-quotes li { width: clamp(290px, calc(56px + var(--n) * 2.5px), 380px); } .mds.mds.mds .ab-quotes li:has(blockquote:not(.short)) { width: clamp(340px, calc(56px + var(--n) * 2.2px), 600px); } }
+@media (min-width: 1069px) { .mds.mds.mds .ab-quotes li { width: clamp(312px, calc(64px + var(--n) * 2.9px), 400px); } .mds.mds.mds .ab-quotes li:has(blockquote:not(.short)) { width: clamp(360px, calc(64px + var(--n) * 2.2px), 640px); } .mds.mds.mds .ab-quotes .ab-card { padding: 32px 32px 28px; } }
 @media (max-width: 734px) { .mds.mds.mds .ab-quotes .ab-card blockquote.short { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
 
 .mds.mds.mds .ab .ab-more-link { align-self: flex-start; margin-top: 12px; padding: 0; border: none; background: none; cursor: pointer; font-family: var(--font-text); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ab-blue); } .mds.mds.mds .ab .ab-more-link:hover { text-decoration: underline; }
