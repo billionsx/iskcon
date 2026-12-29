@@ -26,8 +26,9 @@ const set = (en) => {
   const bad = []; const raw = new Set(["src", "poster", "id", "img", "images", "link", "t", "fx", "look", "kind"]);
   if (live) {
     const blocks = (live.page ?? live.item ?? live).blocks ?? live.blocks, eb = blocks.find((b) => b.kind === "extras"); eb.text = JSON.stringify({ ...JSON.parse(eb.text), ...JSON.parse(fs.readFileSync(ROOT + "/docs/data/dhama/original-extras.json", "utf8")) });
-    const ru = set(false), a = ru.show.build(structuredClone(blocks)), en = set(true); await new Promise((r) => setTimeout(r, 50));
-    const e = en.lang.tr(en.lang.inRussian(() => en.show.build(structuredClone(blocks)))); if (!en.lang.english()) bad.push("английские слова не загрузились");
+    const both = (show) => { const m = show.build(structuredClone(blocks)), q = show.build(structuredClone(blocks), "movement"); return { ...m, main: m.scenes.length, scenes: [...m.scenes, ...q.scenes] }; };   // главная и рядом с ней /movement (слово владельца 29.12.2026)
+    const ru = set(false), a = both(ru.show), en = set(true); await new Promise((r) => setTimeout(r, 50));
+    const e = en.lang.tr(en.lang.inRussian(() => both(en.show))); if (!en.lang.english()) bad.push("английские слова не загрузились");
     bad.push(...accepted(a.scenes));
     if (a.scenes.length !== e.scenes.length) bad.push(`блоков по-русски ${a.scenes.length}, по-английски ${e.scenes.length}`);
     a.scenes.forEach((s, i) => { if (s.t !== e.scenes[i]?.t) bad.push(`блок ${i}: ${s.t} против ${e.scenes[i]?.t}`); });
@@ -37,11 +38,11 @@ const set = (en) => {
       else if (v && typeof v === "object") { const x = v.text ?? v.quote; if (v.key && typeof x === "string" && !en.canon.hotIn(en.canon.typo(x), v.key) && en.canon.typo(x) !== v.key) MISS.push(`${p}: ${v.key} | ${x.slice(0, 80)}`); for (const q in v) walk(`${p}.${q}`, v[q], q); }
     }; const MISS = [];
     e.scenes.forEach((s, i) => walk(`${i}.${s.t}${s.fx ? ":" + s.fx : ""}`, s, "")); walk("lead", e.lead, ""); for (const k of ["eyebrow", "slogan", "visitors", "icons"]) walk("x." + k, e.extras[k], k);
-    if (MISS.length > 1) bad.push(...MISS.map((x) => "светлые слова не найдены: " + x)); console.log(`блоков ${a.scenes.length} и ${e.scenes.length}, строк ${n}`);
+    if (MISS.length > 1) bad.push(...MISS.map((x) => "светлые слова не найдены: " + x)); console.log(`блоков ${a.scenes.length} и ${e.scenes.length} (главная ${a.main}, /movement ${a.scenes.length - a.main}), строк ${n}`);
   }
   // надписи внутри сцен и кнопки: русская строка в коде обязана стоять рядом с английской или лежать в словаре
   const flat = (s) => s.replace(/\u2060/g, "").replace(/\u00a0/g, " ").trim(), { canon } = set(false); let k = 0;
-  for (const f of ["MahabhavaShow.tsx", "ascent.tsx", "course.tsx", "galleries.tsx", "gift.ts", "journey.tsx", "life.tsx", "path.tsx", "stage.tsx", "visions.tsx", "waters.ts", "shade.ts", "dasa.tsx", "FilmViewer.tsx"]) {
+  for (const f of ["MahabhavaShow.tsx", "beyond.tsx", "ascent.tsx", "course.tsx", "galleries.tsx", "gift.ts", "journey.tsx", "life.tsx", "path.tsx", "stage.tsx", "visions.tsx", "waters.ts", "shade.ts", "dasa.tsx", "FilmViewer.tsx"]) {
     if (!fs.existsSync(D + f)) continue; const text = fs.readFileSync(D + f, "utf8"), sf = ts.createSourceFile(f, text, 99, true, f.endsWith("x") ? 4 : 3);
     const go = (nd) => {
       if ((ts.isStringLiteral(nd) || ts.isNoSubstitutionTemplateLiteral(nd) || ts.isJsxText(nd)) && RU.test(nd.text)) {
@@ -76,7 +77,7 @@ function accepted(scenes) {
   for (const k of keys) if (!used.has(k)) out.push(`сцена «${k}» нарисована, но на странице её нет`);
   // ряд иконок принят 28.12.2026: «Да, ставь». Стоит сразу за первым экраном, до определения с лианами; те же знаки стоят в меню
   const show = fs.readFileSync(D + "MahabhavaShow.tsx", "utf8"), nav = fs.readFileSync(D + "course.tsx", "utf8"), parts = [.../const PARTS = \[(.*?)\] as const/.exec(nav)?.[1].matchAll(/\["(\w+)"/g) ?? []].map((m) => m[1]);
-  if (!/<\/section>\s*<Lineup \/>\s*<main /.test(show)) out.push("ряд иконок должен стоять сразу за первым экраном"); if ((nav.match(/<Face n=/g) ?? []).length < 2) out.push("иконки должны стоять и в ряду, и в меню");
+  if (!/<\/section>\}\s*\{!near && <Lineup \/>\}\s*<main /.test(show)) out.push("ряд иконок должен стоять сразу за первым экраном"); if ((nav.match(/<Face n=/g) ?? []).length < 2) out.push("иконки должны стоять и в ряду, и в меню");
   if (parts.length !== 7) out.push(`в ряду семь частей, а не ${parts.length}`); for (const k of parts) if (!fs.existsSync(`${ROOT}/apps/web/public/signs/${k}.svg`)) out.push(`нет иконки «${k}»`);
   if (!out.length) console.log(`ПРИНЯТОЕ: все ${was.blocks.length} блоков на месте`); return out;
 }
