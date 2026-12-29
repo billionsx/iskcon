@@ -1,0 +1,69 @@
+{
+ "portrait": {
+  "kind": "image",
+  "w": 601,
+  "h": 862,
+  "focus": "50% 40%",
+  "alt": {
+   "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja, seated and bowed low, an old photograph",
+   "ru": "Шрила Джаганнатха дас Бабаджи Махарадж сидит, низко склонившись, старый снимок"
+  }
+ },
+ "kusum": {
+  "kind": "image",
+  "w": 439,
+  "h": 354,
+  "alt": {
+   "en": "Kusuma-sarovara in Vraja in the 1860s: water, stone steps and a domed pavilion among the trees",
+   "ru": "Кусума-саровара во Врадже в 1860-е годы: вода, каменные ступени и павильон с куполом среди деревьев"
+  }
+ },
+ "boat": {
+  "kind": "image",
+  "w": 1405,
+  "h": 789,
+  "alt": {
+   "en": "A wooden boat with a canopy crosses the Gaṅgā at Navadvīpa",
+   "ru": "Деревянная лодка с навесом идёт через Гангу у Навадвипы"
+  }
+ },
+ "yogapitha": {
+  "kind": "image",
+  "w": 1281,
+  "h": 1872,
+  "alt": {
+   "en": "The white temple of the Yogapīṭha in Māyāpur, reflected in the pond",
+   "ru": "Белый храм Йогапитхи в Маяпуре отражается в пруду"
+  }
+ },
+ "bhaktivinoda": {
+  "kind": "image",
+  "w": 915,
+  "h": 1202,
+  "focus": "50% 20%",
+  "alt": {
+   "en": "Śrīla Bhaktivinoda Ṭhākura",
+   "ru": "Шрила Бхактивинода Тхакур"
+  }
+ },
+ "gaurakisora": {
+  "kind": "image",
+  "w": 1351,
+  "h": 1523,
+  "focus": "50% 20%",
+  "alt": {
+   "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja",
+   "ru": "Шрила Гаура Кишора дас Бабаджи Махарадж"
+  }
+ },
+ "bhaktisiddhanta": {
+  "kind": "image",
+  "w": 1038,
+  "h": 1592,
+  "focus": "50% 15%",
+  "alt": {
+   "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+   "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"
+  }
+ }
+}

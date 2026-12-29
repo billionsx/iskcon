@@ -1,0 +1,69 @@
+name: Ученики Шрилы Прабхупады — проверка
+
+# Ветки страницы учеников (src/dhama/disciples): гейты, сборка сайта, ответы воркера, снимки и проверка в Safari на трёх экранах. Ничего не публикует.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['disciples/**']
+
+permissions: { contents: write }
+concurrency: { group: disciples-check, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: latest }
+      - run: bun install
+      - name: Гейты сайта
+        run: python3 tools/voice-lint.py > /dev/null && python3 tools/css-vars-lint.py && python3 tools/surface-lint.py && python3 tools/dhama/standard-lint.py && node tools/dhama/site_links.cjs && node tools/dhama/two_langs.cjs
+      - name: Типы
+        working-directory: apps/web
+        run: bunx tsc --noEmit -p . 2>&1 | grep -E "src/dhama/disciples|vite.config|worker.ts" && exit 1 || echo "ошибок нет"
+      - name: Сборка сайта
+        working-directory: apps/web
+        run: bun run build && ls -la dist/disciples-pages dist/assets/disciples*
+      - name: Воркер отвечает как задумано
+        working-directory: apps/web
+        run: |
+          mkdir -p dist/books; (bunx wrangler dev --local --local-protocol https --port 8787 > /tmp/dev.log 2>&1 &)
+          for i in $(seq 1 40); do curl -sk -o /dev/null https://localhost:8787/robots.txt && break; sleep 1; done
+          for u in /disciples /ru/disciples /en/disciples /Disciples /ru/disciples/ /movement /praudha-maya /; do curl -sk -o /tmp/b -w "%{http_code} %{redirect_url} %{content_type} %{size_download}" "https://localhost:8787$u"; echo "  $u  $(grep -o '<title>[^<]*' /tmp/b | head -1) $(grep -ao '<html lang="[a-z]*' /tmp/b | head -1)"; done | tee /tmp/seen
+          grep -q "^200.*  /disciples .*Disciples" /tmp/seen && grep -q "^200.*  /ru/disciples .*Ученики" /tmp/seen || { tail -40 /tmp/dev.log; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: disciples-dist
+          path: |
+            apps/web/dist/signs
+            apps/web/dist/disciples-pages
+            apps/web/dist/assets/disciples*
+            apps/web/dist/*.svg
+            apps/web/dist/*.png
+          retention-days: 3
+  safari:
+    needs: build
+    runs-on: macos-15
+    timeout-minutes: 20
+    strategy: { fail-fast: false, matrix: { dev: [iphone, se, ipad, mac] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: disciples-dist, path: dist }
+      - run: mkdir g && cp tools/dhama/disciples-gauge.mjs g/ && cd g && npm init -y > /dev/null && npm i playwright@1 > /dev/null && npx playwright install webkit
+      - run: cd g && node disciples-gauge.mjs ../dist ${{ matrix.dev }} en; node disciples-gauge.mjs ../dist ${{ matrix.dev }} ru
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "disciples-shots-${{ matrix.dev }}", path: g/out, retention-days: 3 }
+  collect:
+    needs: safari
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: out, pattern: "disciples-shots-*", merge-multiple: true }
+      - env: { TOKEN: "${{ github.token }}" }
+        run: sh tools/dhama/shots-push.sh out disciples-shots
