@@ -1190,7 +1190,7 @@
   .mds-beyond-ways button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: none; border-radius: 50%; background: rgba(255, 255, 255, 0.16); color: var(--ink); cursor: pointer; transition: opacity 0.32s var(--apple-ease); } .mds-beyond-ways button:disabled { opacity: 0.4; cursor: default; }
 }
 @media (hover: hover) { .mds-beyond li i { transition: background 0.32s var(--apple-ease); } .mds-beyond li a:hover i { background: rgba(255, 255, 255, 0.26); } }
-.mds-open { display: flex; align-items: flex-end; min-height: 56svh; padding: calc(var(--bar) + 96px) var(--mds-gutter) 0; } .mds-open > div { width: 100%; margin: 0 auto; }
+.mds-open { display: flex; align-items: flex-end; min-height: 56svh; padding: calc(var(--bar) + 96px) var(--mds-gutter) 0; } .mds-open > div { width: 100%; margin: 0 auto; } .mds-open.air { padding-bottom: var(--section); }
 .mds-open h1 { margin: 0; max-width: 11em; font-family: var(--font-display); font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); font-weight: 600; color: var(--ink); text-wrap: balance; }
 .mds-open p { margin: 20px 0 0; max-width: 30em; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--ink-2); text-wrap: balance; }
 /* ── короткая главная и страницы частей. Слово владельца 29.12.2026: «Да, сделай так». Вход в часть — капсула, как «Learn more» на apple.com ── */
