@@ -166,7 +166,7 @@ void main() {
   vec2 q = at(), u = (q - A.xy) / A.zw; if (u.x < 0. || u.x > 1. || u.y < 0. || u.y > 1.) { o = vec4(0., 0., 0., 1.); return; }
   vec3 pic = B.z > .5 ? texture(tY, u).rgb : texture(tX, u).rgb, c = mix(pic, reel1(u), F.y);
   float l = dot(c, vec3(.3, .59, .11)); c *= .93 + .16 * vn(vec2(u.x * 26. - T * 1.7, u.y * 9.)) * smoothstep(.05, .5, l) + .05 * sin(T * 1.6 + u.x * 7.);   // струны дрожат и в покое: звук не замирает
-  float edge = D.z > .5 ? smoothstep(0., .1, u.y) * smoothstep(1., .86, u.y) * smoothstep(0., .1, u.x) : smoothstep(0., .05, u.y) * smoothstep(D.y, min(D.x, D.y - 12.), q.y) * mix(1., smoothstep(0., .09, u.x) * smoothstep(1., .91, u.x), step(1., A.x));
+  float edge = D.z > .5 ? smoothstep(0., .1, u.y) * smoothstep(1., .86, u.y) * smoothstep(0., .1, u.x) : smoothstep(0., .05, u.y) * smoothstep(D.y, min(D.x, D.y - 12.), q.y) * mix(1., smoothstep(0., .1, u.x) * smoothstep(1., .9, u.x), smoothstep(0., 10., A.x));
   c *= edge * mix(.4, 1., B.y); o = vec4(max(c + (h1(gl_FragCoord.xy) - .5) / 255., 0.), 1.);
 }`;
 
@@ -196,7 +196,9 @@ const sung = (p: number) => { const x = 24 + 563 * cl(p / 0.97); return wide() ?
 PLATES.union = { get key() { return wide() ? "gauranga-d" : "gauranga-m"; }, frag: GAURANGA, scale: 2, dense: true, pics: () => (wide() ? [stringsD, gauD] : [stringsM, gauM]).map(bitmap), reels: () => [wide() ? gauReelD : gauReelM], set: (w, h, p) => {
   const B = [0, sm((p + 0.06) / 0.1), taped() ? 0 : 1, 0], R: (Roll | null)[] = [[0, sung(p), 1]];
   if (wide()) { const W = Math.min(Math.max(w, h * 1.811), w * 1.02), H = W / 1.811; return { A: [w - W, (h - H) / 2, W, H], B, D: [0.4, h, 1, 0], R }; }
-  const room = h * 0.65, W = Math.min(w, (room - 40) / 0.413), H = W * 1.43, free = room - 0.289 * H; return { A: [(w - W) / 2, free * 0.52 - 0.272 * H, W, H], B, D: [free * 0.52 + 0.289 * H, room, 0, 0], R };   // имена во всю ширину, над словами остаётся место, где гаснет их свет
+  // имена стоят целиком: санскрит выше остальных, поэтому сначала кадр мельче, а когда приходит ХАРЕ КРИШНА, он подходит ближе. [верх, низ] имён в долях кадра
+  const room = h * 0.69, near = sm((sung(p) - 118) / 34), fit = ([a, z]: number[], air: number, up: number) => { const W = Math.min(w, (room - air) / ((z - a) * 1.433)), H = W * 1.433; const top = (room - (z - a) * H) * up; return [W, top - a * H, top + (z - a) * H]; };
+  const a = fit([0.125, 0.69], 32, 0.3), z = fit([0.25, 0.58], 40, 0.45), [W, y, low] = a.map((x, i) => x + (z[i] - x) * near); return { A: [(w - W) / 2, y, W, W * 1.433], B, D: [low, room, 0, 0], R };
 } };
 PLATES.candles = make("candles", CANDLES, () => [wide() ? candlesD : candlesM], { m: [1300, 1300], d: [1300, 1300], at: { m: [0.5, 0.47], d: [0.5, 0.5] }, foot: 0.6, size: 0.585, shift: 0, low: 0, dark: 0, field: 0.45, sky: 20, pull: 0.05, fit: 1.04 }, (p) => [p * 11.8, sm((p + 0.06) / 0.07), 0, 0]);
 /** Простой холст: та же картина без движения воды. */
