@@ -1,0 +1,35 @@
+высота 24474
+hero 48 935
+birth 983 922
+ages 1905 1922
+stage 3827 264
+turn 4091 2010
+god 6101 210
+puri 6311 1508
+son 7819 2158
+prayer 9977 534
+saint 10511 1185
+guru 11696 282
+name 11978 377
+dream 12355 290
+light 12645 2972
+found 15617 237
+rupee 15854 718
+godruma 16572 832
+hand 17403 804
+books 18207 1133
+west 19340 1272
+lands 20613 1091
+close 21704 1097
+ответ 200 https://mahabhava.com/ru/bhaktivinoda Шрила Саччидананда Бхактивинода Тхакур. Махабхава Дхама robots=noindex, nofollow, noarchive, nosnippet, noimageindex https://mahabhava.com/media/persona/bhaktivinoda/share-ru.jpg https://mahabhava.com/ru/bhaktivinoda
+адрес 200 /
+адрес 200 /ru
+адрес 200 /praudha-maya
+адрес 200 /ru/praudha-maya
+адрес 200 /movement
+адрес 200 /prabhupada-books
+адрес 200 /media/persona/bhaktivinoda/share-ru.jpg
+адрес 200 /api/personalities
+предлог в конце строки | west | «…он дал её нам на английском / и санскрите, а не на бенгали, / на котором она осталась бы / закрытой книгой для европейцев, / изучающих духовную жизнь Индии».
+ведёт прокрутка: true
+шрифты: Georgia, "Gentium Book Plus", "Times New Roman", serif · "SF Pro Display", -apple-system, BlinkMacSystemFont, system-
