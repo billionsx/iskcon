@@ -1,0 +1,32 @@
+———
+высота страницы 6153, это 11.1 экрана
+1976 год показан за 72 мс
+да   самый большой год открывается сразу
+да   1976 год целиком
+да   полоска годов видна в списке
+прокрутка: кадр обычно 17 мс, 95 из 100 до 20, худший 23
+да   полоска ведёт к другому году
+да   Лондон целиком
+да   поиск «Yamuna»: Found: 9 · Yamunā devī dāsī, Yāmunācārya dāsa, Yamunā Jīvana dāsa, Yāmunatātācārya dāsa
+да   поиск «ямуна»: Found: 9 · Yamunā devī dāsī, Yāmunācārya dāsa, Yamunā Jīvana dāsa, Yāmunatātācārya dāsa
+да   поиск «Krishna das»: Found: 128 · Kṛṣṇā devī dāsī, Kṛṣṇā devī dāsī, Kṛṣṇadāsa dāsa, Krsnabamini devī dāsī
+да   поиск «кршна»: Found: 128 · Kṛṣṇā devī dāsī, Kṛṣṇā devī dāsī, Kṛṣṇadāsa dāsa, Krsnabamini devī dāsī
+да   поиск «Bhakti Charu»: Found: 1 · Kṣīracora Gopīnātha dāsa
+да   поиск «Бхакти Чару Свами»: Found: 1 · Kṣīracora Gopīnātha dāsa
+да   поиск «Shyamasundar»: Found: 10 · Śyāmasundarī devī dāsī, Śyāmasundarī devī dāsī, Śyāmasundara dāsa, Śyāmasundara dāsa
+да   поиск «Шьямасундар»: Found: 10 · Śyāmasundarī devī dāsī, Śyāmasundarī devī dāsī, Śyāmasundara dāsa, Śyāmasundara dāsa
+да   поиск «Jayadvaita»: Found: 2 · Jayādvaita dāsa, Jayādvaita Candra dāsa
+да   поиск «Harisauri»: Found: 1 · Hariśauri dāsa
+да   поиск «Radhanath 1973»: Found: 1 · Rādhānātha dāsa
+да   ничего: No such name in the list yet.
+да   карточка закрывается
+да   поиск очищается
+да   карточка открыта
+да   назад закрывает карточку: #1968,1968,false,2775 → #1968,1968,false,2775
+да   следующий год
+да   назад к прежнему году и месту: #1968,1968,false,2775
+да   вперёд к следующему году
+да   назад к началу: ,1953,false,0
+да   крестик закрывает карточку, место остаётся: #p1,New York,false,1847
+да   назад из места
+да   адрес с годом открывает год
