@@ -92,8 +92,9 @@
    "song-last"
   ],
   "own": {
+   "work": "kothaya-go-premamayi",
    "bn": [
-    "kothāy go premamayi rādhe rādhe"
+    "kothāya go premamayi rādhe rādhe"
    ],
    "places": [
     {
@@ -370,14 +371,14 @@
     {
      "id": "song-kothay",
      "label": {
-      "en": "Kothāy go premamayi",
-      "ru": "«Котхай го премамайи»"
+      "en": "Kothāya go premamayi",
+      "ru": "«Котхая го премамайи»"
      },
      "text": {
       "en": "The song he brought to Godruma in 1898",
       "ru": "Песня, с которой он пришёл в Годруму в 1898 году"
      },
-     "to": "song"
+     "work": "kothaya-go-premamayi"
     },
     {
      "id": "song-gora",
