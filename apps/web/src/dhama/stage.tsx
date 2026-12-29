@@ -217,6 +217,8 @@ function points() {
   geo = { land: Float32Array.from(land), city: Float32Array.from(city) };
   return geo;
 }
+/** Точки суши: x, y, z и расстояние от Маяпура. */
+export const landPoints = () => points().land;
 let spark: HTMLCanvasElement | null = null;
 export function glow() {
   if (spark) return spark;
