@@ -484,7 +484,7 @@
 .mds-now-say small { display: block; margin-top: 16px; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--mds-ink-2); text-wrap: balance; }
 .mds-turn-top { margin: calc(var(--section) * 0.6) 0 40px; padding: 0 var(--mds-gutter); } .mds .mds-turn-top > p { width: max-content; max-width: none; margin: 0 calc(-1 * var(--k-wide)) 12px 0; font-family: var(--font-display); font-size: var(--t-wide); line-height: var(--l-wide); letter-spacing: var(--k-wide); font-weight: 400; color: var(--mds-gold); white-space: nowrap; }
 .mds .mds-turn-head { max-width: 12em; margin: 0; font-family: var(--font-display); font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); font-weight: 600; color: var(--mds-ink); text-wrap: balance; }
-/* три равных портрета: на телефоне и iPad сменяют друг друга в одной рамке, на Маке встают рядом один за другим */
+/* пять равных портретов: на телефоне и iPad сменяют друг друга в одной рамке, на Маке встают рядом один за другим */
 .mds-turn ol { margin: 0; padding: 0; list-style: none; }
 .mds-turn .mds-step { position: absolute; inset: calc(env(safe-area-inset-top, 0px) + var(--bar)) 0 0; display: flex; flex-direction: column; justify-content: flex-end; }
 .mds-turn .pic { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; background: rgb(0, 0, 0); }
@@ -501,11 +501,11 @@
   .mds-now-pic { height: 100svh; } .mds-now-pic::after { height: 62%; } .mds-now { height: 100svh; }
   .mds-now-say { position: absolute; left: 0; right: 0; bottom: 56px; padding-top: 0; } .mds-now-say h2 { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); } .mds-now-say p { max-width: 24em; }
   .mds .mds-turn-head { max-width: none; } .mds-turn-top { margin-bottom: 0; text-align: center; } .mds .mds-turn-top > p { margin: 0 auto 14px; transform: translateX(calc(var(--k-wide) / 2)); }
-  .mds-turn ol { position: absolute; inset: calc(var(--bar) + 24px) var(--mds-gutter) 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .mds-turn ol { position: absolute; inset: calc(var(--bar) + 24px) var(--mds-gutter) 40px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
   .mds-turn .mds-step { position: static; grid-area: auto; min-height: 0; justify-content: flex-start; opacity: 0; visibility: visible; transform: translateY(24px); transition: opacity 0.9s var(--mds-ease), transform 0.9s var(--mds-ease); }
   .mds-turn .mds-step.on, .mds-turn .mds-step:has(~ .mds-step.on) { opacity: 1; transform: none; }
   .mds-turn .pic { border-radius: var(--radius); } .mds-turn .pic::after { display: none; }
-  .mds-turn .say { min-height: 292px; padding: 20px 0 0; } .mds-turn .say p { font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
+  .mds-turn .say { min-height: 340px; padding: 20px 0 0; } .mds-turn .say > span { font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); } .mds-turn h3 { margin-top: 6px; font-size: var(--t-strip); line-height: var(--l-strip); letter-spacing: var(--k-strip); } .mds-turn .say p { font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
 }
 @media (max-width: 734px) { .mds-turn cite { padding-right: 48px; } }   /* справа внизу стоит кнопка «дальше» */
 .mds-calm .mds-turn .mds-step { position: static; opacity: 1; transform: none; } .mds-calm .mds-turn ol { position: static; } .mds-calm .mds-turn .pic { flex: none; height: 60svh; }
