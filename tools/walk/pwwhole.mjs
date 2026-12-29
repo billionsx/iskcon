@@ -1,0 +1,10 @@
+// вся страница вниз и вверх в движке Safari: меняет ли какой-нибудь блок высоту на ходу. node pwwhole.mjs w <ширина> <высота> <страницы через запятую>
+const args = process.argv.slice(2).filter((x) => x !== "whole"); const [w, h, list] = args; const nap = (ms) => new Promise((ok) => setTimeout(ok, ms)); const { webkit } = await import("playwright");
+const b = await webkit.launch({ headless: true });
+for (const path of list.split(",")) { const c = await b.newContext({ viewport: { width: +w, height: +h }, deviceScaleFactor: 1, hasTouch: +w < 1000, isMobile: +w < 1000 }), p = await c.newPage(); try {
+  await p.goto("http://localhost:8098/" + (path === "/" ? "" : path)); await p.waitForSelector(".mds-main > *", { state: "attached" }); await nap(5000);
+  const r = await p.evaluate(async () => { const el = document.querySelector(".mds"), kids = [...document.querySelectorAll(".mds-main > *")], H = () => kids.map((x) => x.getBoundingClientRect().height); const out = {}; let was = H(), n = 0; const tick = () => new Promise((ok) => requestAnimationFrame(ok));
+    for (const dir of [1, -1, 1]) { const end = () => (dir > 0 ? el.scrollTop >= el.scrollHeight - el.clientHeight - 2 : el.scrollTop <= 1); let guard = 0; while (!end() && guard++ < 9000) { el.scrollTop += dir * el.clientHeight * 0.13; await tick(); const h = H(); h.forEach((x, i) => { if (Math.abs(x - was[i]) > 1) { n++; const k = i + " " + (kids[i].className || kids[i].firstElementChild?.className || "").slice(0, 60); (out[k] ??= []).push(Math.round(was[i]) + ">" + Math.round(x)); } }); was = h; } await new Promise((ok) => setTimeout(ok, 700)); was = H(); }
+    return { n, out: Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.length + ": " + v.slice(0, 4).join(" ")])), kids: kids.length, tall: el.scrollHeight }; });
+  console.log("ХОД", w, path, "блоков", r.kids, "высота", r.tall, "| смен высоты", r.n, JSON.stringify(r.out).slice(0, 700)); } catch (e) { console.log("ХОД", w, path, "ОШИБКА", String(e).slice(0, 200)); } await c.close(); }
+await b.close(); process.exit(0);
