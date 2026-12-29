@@ -605,7 +605,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     // снимки просятся целым блоком и задолго: ряд, который листается вбок, сам свои дальние снимки не попросит, и вместо фото стояли пустые рамки
     // снимки закреплённых сцен раскрываются заранее и по одному: смена снимка под пальцем не ждёт, пока браузер его разберёт
     const warm: HTMLImageElement[] = []; let busy = false; const ready = async () => { if (busy) return; busy = true; for (let x = warm.shift(); x; x = warm.shift()) { await x.decode().catch(() => { /* снимок придёт сам */ }); await new Promise((ok) => setTimeout(ok, 120)); } busy = false; };
-    const early = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; early.unobserve(e.target); e.target.querySelectorAll<HTMLImageElement>("img[loading=lazy]").forEach((x) => { x.loading = "eager"; if (e.target.classList.contains("mds-pin")) warm.push(x); }); void ready(); }), { root: el, rootMargin: el.clientWidth >= 735 ? "700% 0px" : "500% 0px" });
+    const early = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; early.unobserve(e.target); e.target.querySelectorAll<HTMLImageElement>("img[loading=lazy]").forEach((x) => { x.loading = "eager"; if (e.target.classList.contains("mds-pin")) warm.push(x); }); void ready(); }), { root: el, rootMargin: el.clientWidth >= 735 ? "250% 0px" : "250% 0px" });
     [...(el.querySelector(".mds-main")?.children ?? [])].forEach((n) => early.observe(n));
     // в работе только то, что рядом с экраном. Страница длинная, под две сотни экранов; браузер держал её всю и на каждом кадре
     // заново перебирал слои. Блок, ушедший дальше двух экранов, сохраняет свою высоту, а его содержимое браузер не трогает.
