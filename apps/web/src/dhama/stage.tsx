@@ -65,9 +65,9 @@ const fit = (w: number, h: number, d: number) => (w > 1100 ? Math.min(d, Math.ma
  *  Память берёт, только когда подходит к экрану, и отдаёт, когда уходит: телефон не держит два десятка полных холстов. */
 /** lead — доля действия, которая проходит, пока сцена въезжает в экран. Слово владельца 28.12.2026: «Некрасиво, когда
  *  до анимации виден просто пустой экран»: к мигу, когда сцена встала, на ней уже есть что видеть. */
-export function Canvas({ draw, className, lead = 0, shade }: { draw: Draw; className?: string; lead?: number; shade?: Shade }) {
+export function Canvas({ draw, className, lead = 0, shade, ahead }: { draw: Draw; className?: string; lead?: number; shade?: Shade; ahead?: string }) {
   const [flat, setFlat] = useState(false); const toFlat = useCallback(() => setFlat(true), []);
-  return shade && !flat ? <Glass shade={shade} className={className} lead={lead} onFlat={toFlat} /> : <Flat draw={draw} className={className} lead={lead} />;
+  return shade && !flat ? <Glass shade={shade} className={className} lead={lead} onFlat={toFlat} /> : <Flat draw={draw} className={className} lead={lead} ahead={ahead} />;
 }
 /** Сцена видеопроцессора. Холст один на всю страницу (studio в shade.ts): сцена берёт его, когда подходит к экрану, следующая
  *  забирает себе. Не вышло — onFlat, и сцену рисует прежний холст. */
@@ -120,7 +120,8 @@ function Glass({ shade, className, lead, onFlat }: { shade: Shade; className?: s
 const spare: HTMLCanvasElement[] = [];
 const lend = () => { const c = spare.pop() ?? easel(); c.style.cssText = "position:absolute;inset:0;width:100%;height:100%"; return c; };
 const back = (c: HTMLCanvasElement) => { c.remove(); if (spare.length < 3) spare.push(c); else c.width = c.height = 1; };
-function Flat({ draw, className, lead }: { draw: Draw; className?: string; lead: number }) {
+/** ahead — за сколько до экрана холст встаёт на место. Первый холст страницы стоит видеопроцессору четверти секунды: сцена у самого начала берёт его, пока человек ещё не листает. */
+function Flat({ draw, className, lead, ahead = "40% 0px" }: { draw: Draw; className?: string; lead: number; ahead?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const box = ref.current; if (!box) return; let c: HTMLCanvasElement | null = null, g: CanvasRenderingContext2D | null = null;
@@ -148,13 +149,13 @@ function Flat({ draw, className, lead }: { draw: Draw; className?: string; lead:
       if (still) { if (near && made < 0) { size(); paint(1, 0); } return; }
       seen = near; if (!near) { free(); return; }
       clearTimeout(leave); last = 0; if (made < 0) { size(); p = now0(); paint(p, performance.now() / 1000); } if (!raf) raf = requestAnimationFrame(tick);
-    }, { root: box.closest(".mds"), rootMargin: "40% 0px" });
+    }, { root: box.closest(".mds"), rootMargin: ahead });
     const eye = new IntersectionObserver((es) => { eyed = es[es.length - 1].isIntersecting; if (eyed && seen && !raf) { last = 0; raf = requestAnimationFrame(tick); } }, { root: box.closest(".mds"), rootMargin: "2% 0px" }); eye.observe(box);   // холст готов заранее, но рисует, только пока он на экране
     const ro = new ResizeObserver(() => { if (made < 0 || (box.clientWidth === w && box.clientHeight === h)) return; size(); paint(still ? 1 : Math.max(0, p), still ? 0 : performance.now() / 1000); });
     const grown = () => { if (still && made >= 0) paint(1, 0); }; window.addEventListener("mds-flora", grown);   // сцена в покое дорисует листву, когда файл пришёл
     ro.observe(box); io.observe(box);
     return () => { window.removeEventListener("mds-flora", grown); clearTimeout(leave); io.disconnect(); eye.disconnect(); ro.disconnect(); cancelAnimationFrame(raf); if (c) back(c); };
-  }, [draw, lead]);
+  }, [draw, lead, ahead]);
   return <div ref={ref} className={"mds-canvas" + (className ? ` ${className}` : "")} aria-hidden />;
 }
 
