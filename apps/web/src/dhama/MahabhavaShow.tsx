@@ -77,10 +77,10 @@ interface Anchor { t: Scene["t"] | "end"; has?: string }
 
 /** Путь читателя — слово владельца 28.12.2026: «единой красной нитью, путем, который знакомит читателя с Махабхава Дхамой».
  *  Часть: имя для меню, связка и блоки по порядку. Имя блока — вид и слова или снимок, по которым он узнаётся. */
-interface Pick { t: Scene["t"]; has?: string; look?: LookName }
+interface Pick { t: Scene["t"]; has?: string; look?: LookName; as?: As }
 /** Блок короткой главной: first — сколько первых мыслей сцены, bare — без цитат под блоком. Целиком он стоит на странице части. */
 interface Brief extends Pick { first?: number; bare?: boolean; as?: As }
-interface Plot { parts: { ch: string; say: string; as?: As; brief: Brief[]; enter: string; fx?: VisionFx; more?: VisionPart[]; of: (Pick | { look: LookName; of: Pick[] } | { verses: Pick[] } | "*")[] }[]; after?: Scene["t"][]; drop?: Pick[];
+interface Plot { parts: { ch: string; say: string; as?: As; brief: Brief[]; enter: string; fx?: VisionFx; more?: VisionPart[]; of: (Pick | { look: LookName; as?: As; of: Pick[] } | { verses: Pick[] } | "*")[] }[]; after?: Scene["t"][]; drop?: Pick[];
   /** Рассказ о Шриле Прабхупаде и ИСККОН: главы страницы /movement. link — тихая ссылка и блок, после которого она стоит на главной. */
   beside?: Omit<Beyond, "cards"> & { link: { after: Pick; text: string }; parts: { card: Card; ch: string; of: Pick[] }[] } }
 
@@ -274,6 +274,8 @@ function chapterize(made: Scene[], k: number): number[] {
 /** Сцены, которые на страницах частей стоят на светлом; остальные держат свет сами и остаются на чёрном. */
 const LIGHT = new Set<Scene["t"]>(["chapter", "statement", "quote", "text", "mile", "figure", "tale", "aside", "heard", "forms", "aims", "reason", "verses", "nums", "roster", "guests", "road", "essay", "twoways", "dates", "books", "dance", "world", "voices", "signs", "full", "rail", "saying"]);
 const DARK_LOOKS = new Set<LookName>(["cinema", "showcase", "depth", "rivers", "walk"]);
+/** Краска, на которой кончается блок: следующий светлый раздел берёт другую. */
+const SHADE: Partial<Record<As, string>> = { bento: "ab-grey", trio: "ab-grey", shelf: "ab-grey", lineup: "ab-grey", tile: "ab-grey", tiles: "ab-white", intro: "ab-white", banner: "ab-white" };
 /** Блоки, которые называют свою главу сами. */
 const OWN_NAME = new Set(["chapter", "path", "wave", "road", "guests"]);
 /** Блоки — по пути читателя. Каждый берётся один раз; блок, которому место не назначено, не пропадает: он встаёт на «*».
@@ -294,10 +296,10 @@ function follow(scenes: Scene[], plot: Plot, page: Page): { scenes: Scene[]; boo
       }
       if ("of" in q) {   // соседние ленты об одном — одна галерея
         const all = q.of.map(take).filter((s): s is Extract<Scene, { t: "rail" }> => s?.t === "rail");
-        if (all.length) out.push({ t: "rail", look: q.look, eyebrow: all[0].eyebrow, images: all.flatMap((s) => s.images), caps: all.flatMap((s) => s.caps), proofs: all.flatMap((s) => s.proofs ?? []).slice(0) }); continue;
+        if (all.length) out.push({ t: "rail", as: q.as, look: q.look, eyebrow: all[0].eyebrow, images: all.flatMap((s) => s.images), caps: all.flatMap((s) => s.caps), proofs: all.flatMap((s) => s.proofs ?? []).slice(0) }); continue;
       }
-      if (q.t === "nums") { out.push({ t: "nums" }); continue; }
-      const s = take(q); if (s) out.push(s.t === "rail" && q.look ? { ...s, look: q.look } : s);
+      if (q.t === "nums") { out.push({ t: "nums", as: q.as }); continue; }
+      const s = take(q); if (s) out.push({ ...s, ...(s.t === "rail" && q.look ? { look: q.look } : {}), ...(q.as ? { as: q.as } : {}) } as Scene);
     }
   });
   const [rk, ri] = rest ?? [made.length - 1, made[made.length - 1].length]; made[rk].splice(ri, 0, ...left);
@@ -689,17 +691,20 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
   let head: Head | null = null, tone = "";   // head — заголовок, который берёт следующий блок; tone — краска светлого раздела, на котором стоит вход в часть
   scenes.forEach((s, i) => {
     const was = tone, from = out.length; tone = "";
-    if (s.as) switch (s.as) {   // виды блоков apple.com: каждой теме свой
-      case "tile": case "tiles": if (s.t === "rail") { out.push(<HomeTiles key={i} images={s.images} caps={s.caps} />); return; } break;
-      case "bento": out.push(nums(`${i}n`, true)); tone = "ab-grey"; return;
-      case "trio": if (s.t === "wave") { out.push(<Wave key={i} s={s} rest={<Trio s={s} />} />); if (s.proofs) out.push(<QuoteCards key={`${i}p`} items={s.proofs} k={kit} />); return; } break;
-      case "head": if (s.t === "chapter") { head = { title: s.title, lead: s.lead, ch: typo(chapterOf(s.title)) }; return; } break;
-      case "shelf": if (s.t === "aside") { out.push(<Shelf key={i} s={s} head={head} k={kit} />); head = null; return; } break;
-      case "highlights": if (s.t === "rail") { out.push(<Highlights key={i} images={s.images} caps={s.caps} head={head} />); head = null; return; } break;
-      case "intro": if (s.t === "chapter") { out.push(<Intro key={i} title={s.title} lead={s.lead} ch={typo(chapterOf(s.title))} />); return; } break;
-      case "lineup": if (s.t === "rail") { out.push(<section key={i} className="mds-look ab ab-grey" data-light="" data-ch={s.eyebrow ? typo(s.eyebrow) : undefined}><Gallery look="cast" images={s.images} caps={s.caps} eyebrow={s.eyebrow} /></section>); return; } break;
-      case "banner": if (s.t === "saying") { out.push(<Banner key={i} s={s} />); tone = "ab-white"; return; } break;
-      case "statement": case "split": case "wipe": case "call": if (s.t === "bridge") { out.push(<Phrase key={i} text={s.say} as={s.as} ch={s.title} part={s.n} />); return; } break;
+    if (s.as && ((): boolean => { switch (s.as) {   // виды блоков apple.com: каждой теме свой
+      case "tile": case "tiles": if (s.t === "rail") { out.push(<HomeTiles key={i} images={s.images} caps={s.caps} />); return true; } break;
+      case "bento": out.push(nums(`${i}n`, true)); tone = "ab-grey"; return true;
+      case "trio": if (s.t === "wave") { out.push(<Wave key={i} s={s} rest={<Trio s={s} />} />); if (s.proofs) out.push(<QuoteCards key={`${i}p`} items={s.proofs} k={kit} />); return true; } break;
+      case "head": if (s.t === "chapter") { head = { title: s.title, lead: s.lead, ch: typo(chapterOf(s.title)) }; return true; } break;
+      case "shelf": if (s.t === "aside") { out.push(<Shelf key={i} s={s} head={head} k={kit} />); head = null; return true; } break;
+      case "highlights": if (s.t === "rail") { out.push(<Highlights key={i} images={s.images} caps={s.caps} head={head} />); head = null; return true; } break;
+      case "intro": if (s.t === "chapter") { out.push(<Intro key={i} title={s.title} lead={s.lead} ch={typo(chapterOf(s.title))} />); return true; } break;
+      case "lineup": if (s.t === "rail") { out.push(<section key={i} className="mds-look ab ab-grey" data-light="" data-ch={s.eyebrow ? typo(s.eyebrow) : undefined}><Gallery look="cast" images={s.images} caps={s.caps} eyebrow={s.eyebrow} /></section>); return true; } break;
+      case "banner": if (s.t === "saying") { out.push(<Banner key={i} s={s} />); tone = "ab-white"; return true; } break;
+      case "statement": case "split": case "wipe": case "call": if (s.t === "bridge") { out.push(<Phrase key={i} text={s.say} as={s.as} ch={s.title} part={s.n} />); return true; } break;
+    } return false; })()) {
+      if (!home && s.proofs && s.as !== "trio") out.push(<QuoteCards key={`${i}q`} items={s.proofs} k={kit} />);   // на странице части стихи под блоком остаются все
+      if (!home) { shade = SHADE[s.as] ?? ""; led = false; } return;
     }
     if (s.mark && part) out.push(<div key={`${i}m`} className="mds-mark" data-ch={s.mark} />);
     const tight = afterChapter && (s.t === "rail" || s.t === "figure" || s.t === "text" || s.t === "mile" || s.t === "statement" || s.t === "roster");

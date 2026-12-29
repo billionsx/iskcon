@@ -130,3 +130,6 @@
 .mds.mds.mds .ab-tone .mds-arrow { background: rgb(232, 232, 237); color: rgb(110, 110, 115); } .mds.mds.mds .ab-tone .mds-more-quiet { background: rgb(232, 232, 237); }
 .mds.mds.mds .ab-tone .mds-roster li, .mds.mds.mds .ab-tone .mds-links, .mds.mds.mds .ab-tone .mds-links li { border-color: rgb(210, 210, 215); }
 @media (min-width: 735px) { .mds.mds.mds .ab-tone .mds-mile { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 40px; } }
+.mds.mds.mds .ab-tone .mds-words span { color: rgba(29, 29, 31, clamp(0.3, calc(var(--p, 0) * (var(--n) + 6) - var(--i)), 1)); }
+.mds.mds.mds .ab-tone .mds-text { max-width: 44em; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink); text-wrap: pretty; }
+.mds.mds.mds .ab-tone .mds-aside-go a:first-child, .mds.mds.mds .ab-tone .mds-more:not(.mds-more-quiet) { background: rgb(0, 113, 227); color: rgb(255, 255, 255); } .mds.mds.mds .ab-tone .mds-aside-go a + a { color: var(--ab-blue); }
