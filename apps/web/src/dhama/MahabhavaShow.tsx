@@ -347,7 +347,7 @@ function Union({ text, sign }: { text: string; sign: string | null }) {
   useEffect(() => { const f = fig.current, st = f?.parentElement; if (!f || !st) return; const see = () => { foot.current = Math.min(0.74, Math.max(0.36, (f.offsetTop + parseFloat(getComputedStyle(f).paddingTop)) / Math.max(1, st.clientHeight))); }; const ro = new ResizeObserver(see); ro.observe(f); ro.observe(st); see(); return () => ro.disconnect(); }, [text]);
   const [shade, draw] = useMemo(() => [dusty(l) ? dust(() => foot.current) : names(l, () => foot.current), flatNames(l, () => foot.current)] as const, [l]);
   return (
-    <Pin len={3.7} steps={parts.length} className="mds-union" label={t("Харе Кришна. Гауранга")}>
+    <Pin len={3.7} steps={parts.length} className={"mds-union" + (dusty(l) ? " is-dust" : "")} label={t("Харе Кришна. Гауранга")}>
       <Canvas draw={draw} shade={shade} className="mds-canvas-full" lead={0.1} />
       <figure ref={fig}>
         <blockquote className="mds-lines" style={VERSE}>{parts.map((x, k) => <span key={k} data-step={k} className={k ? undefined : "on"}>{typo(x)} </span>)}</blockquote>

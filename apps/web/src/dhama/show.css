@@ -583,6 +583,8 @@
 .mds-union .mds-stage { display: grid; align-content: end; } .mds-union .mds-canvas-full { inset: 0; height: 100%; } .mds-calm .mds-union .mds-stage { padding-top: 62svh; } .mds-calm .mds-union .mds-canvas-full { position: absolute; height: 100%; }
 .mds-union figure { position: relative; z-index: 2; box-sizing: border-box; width: 100%; margin: 0; padding: 0 var(--mds-gutter) calc(env(safe-area-inset-bottom, 0px) + clamp(40px, 8svh, 84px)); text-align: center; }
 .mds-union blockquote { max-width: 34em; margin: 0 auto; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--mds-ink); text-wrap: balance; }
+/* имя справа, стих слева: снятая сцена на Маке и лежачем iPad */
+@media (min-width: 735px) and (orientation: landscape) { .mds .mds-union.is-dust .mds-stage { align-content: center; } .mds .mds-union.is-dust figure { width: min(42%, 620px); margin: 0; padding: 0 0 0 var(--mds-gutter); text-align: left; } .mds .mds-union.is-dust blockquote { max-width: none; margin: 0; } }
 
 /* река имён */
 /* все имена равны; свет стоит посередине, и каждое имя проходит через него */

@@ -7,6 +7,7 @@ e() { [ -f "$O/$2.mp4" ] || ffmpeg -v error -y -i "$S/$1.mp4" -an -vf "$3,setpar
 P=scale=864:1872:flags=lanczos; D=scale=1440:816:flags=lanczos
 e "Врадж, лотос раскрывается, Mac" vraja-d "scale=1440:800:flags=lanczos" 24 &
 e "ГАУРАНГА, русская, iPhone" gauranga-ru-m "trim=end_frame=98,crop=1080:1140:0:90,scale=800:848:flags=lanczos" 30 &   # до кольца: оно перечёркивает имя
+e "ГАУРАНГА, русская, Mac" gauranga-ru-d "trim=end_frame=58,scale=1440:800:flags=lanczos" 26 &
 e "Океан премы, спокойная вода, петля, iPhone" calm-m "$P" 27 & e "Океан премы, спокойная вода, петля, Mac" calm-d "$D" 26 & wait
 e "Океан премы, первая волна поднимается, iPhone" wave1-m "$P" 27 & e "Океан премы, вторая волна поднимается, iPhone" wave2-m "$P" 27 & e "Океан премы, третья волна поднимается, iPhone" wave3-m "$P" 27 & e "Океан премы, волна поднимается, Mac" wave-d "$D" 26 & wait
 e "Океан премы, беспрецедентная волна поднимается, iPhone" great-m "$P" 27 & e "Океан премы, беспрецедентная волна, петля, iPhone" greatloop-m "$P" 27 & e "Океан премы, беспрецедентная волна поднимается, Mac" great-d "$D" 26 & e "Океан премы, беспрецедентная волна, петля, Mac" greatloop-d "$D" 26 & wait
