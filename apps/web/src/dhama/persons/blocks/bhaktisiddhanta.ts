@@ -1,0 +1,72 @@
+/**
+ * Блоки страницы Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады. Вид: bhaktisiddhanta.css.
+ * Снимки подлинные: не раскрашены, не дорисованы и не оживлены, движется только рамка.
+ * Ученики, матхи и ветви лежат в content/bhaktisiddhanta: disciples.json, maths.json, branches.json. Поправить имя или дату можно там, код не трогая.
+ */
+import type { Words } from "../heads";
+import { by, date, esc, picture, quoted, set, verse, w, widthsOf, type Block, type Ctx } from "../kit";
+import people from "../content/bhaktisiddhanta/disciples.json";
+import maths from "../content/bhaktisiddhanta/maths.json";
+import branches from "../content/bhaktisiddhanta/branches.json";
+
+interface Row { label: Words; text: Words }
+interface Person { id: string; year?: number; name: Words; was?: Words | null; when?: Words; where?: Words | null; path?: Words | null; src: string[] }
+const rows = (o?: Record<string, unknown>) => (o?.rows ?? []) as Row[];
+const lines = (c: Ctx, t?: Words) => (t ? t[c.lang].split("\n").map((x) => `<span>${set(x, c.lang)}</span>`).join(" ") : "");
+const note = (c: Ctx, t?: Words) => (t ? `<figcaption>${w(c, t)}</figcaption>` : "");
+const biggest = (c: Ctx, id: string) => `${c.base}/${id}-${widthsOf(c.p.media[id]).pop()}.webp`;
+const SAY = { was: { en: "Name before", ru: "Прежнее имя" }, src: { en: "Source", ru: "Источник" }, founder: { en: "Founder", ru: "Основатель" }, after: { en: "After him", ru: "После него" }, line: { en: "Ācāryas", ru: "Ачарьи" } } satisfies Record<string, Words>;
+const books = people.sources as Record<string, Words>;
+const PLUS = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+/** Строка ученика: имя, когда и где; по нажатию прежнее имя, путь и источник. */
+const person = (c: Ctx, p: Person) => `<li><details id="d-${p.id}"><summary><span><b>${w(c, p.name)}</b>${p.when ? `<i>${w(c, p.when)}${p.where ? `. ${w(c, p.where)}` : ""}</i>` : ""}</span>${PLUS}</summary><div>${p.was ? `<p><small>${w(c, SAY.was)}</small>${w(c, p.was)}</p>` : ""}${p.path ? `<p>${w(c, p.path)}</p>` : ""}<p class="bs-src"><small>${w(c, SAY.src)}</small>${p.src.map((k) => w(c, books[k])).join("; ")}</p></div></details></li>`;
+
+export const blocks: Record<string, Block> = {
+  /** Имя и портрет рядом, под именем его подпись. */
+  "bs-hero": (c, s) => {
+    const m = c.p.media[s.pics![0]];
+    return `<div class="bs-name"><h1>${lines(c, s.title)}</h1><p class="intro">${w(c, s.text)}</p><figure class="bs-sign"><i role="img" aria-label="${esc(m.alt![c.lang])}" style="aspect-ratio:${m.w}/${m.h};--ink-of:url(${biggest(c, s.pics![0])})"></i></figure></div><figure class="bs-face">${picture(c, s.media!, "(max-width: 734px) 100vw, 50vw", { eager: true })}</figure>`;
+  },
+  /** Колесница: снимок едет вслед за прокруткой и останавливается; тогда проступают три дня. */
+  "bs-cart": (c, s) => `<div class="bs-hold"><figure class="bs-ride">${picture(c, s.media!, "(max-width: 734px) 62vw, 420px")}</figure><div class="bs-stop">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2><div class="bs-stay"><p class="bs-days">${w(c, s.who)}</p><p class="lead">${w(c, s.text)}</p><p class="bs-note">${w(c, s.note)}</p></div></div></div>`,
+  /** Юность: снимок уходит за край экрана, годы стоят рядом. */
+  "bs-learned": (c, s) => `<div class="bs-edge"><div class="bs-years"><h2 class="head">${w(c, s.title)}</h2><dl>${rows(s.own).map((r) => `<div><dt>${w(c, r.label)}</dt><dd>${w(c, r.text)}</dd></div>`).join("")}</dl></div><figure>${picture(c, s.media!, "(max-width: 734px) 100vw, 46vw")}</figure></div>`,
+  /** Его гуру: снимок и его собственное слово о нём. */
+  "bs-guru": (c, s) => `<div class="bs-saint"><figure class="card">${picture(c, s.media!, "(max-width: 734px) 88vw, 620px")}</figure><div class="bs-given">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2><div class="rise">${verse(c, s.cite!)}</div></div></div>`,
+  /** Обет: миллиард загорается разряд за разрядом. */
+  "bs-vow": (c, s) => `<div class="bs-hold"><p class="bs-sum" aria-label="1 000 000 000">${["1", "000", "000", "000"].map((x, i) => `<span style="--a:${10 + i * 7}%;--b:${20 + i * 7}%">${x}</span>`).join(" ")}</p><div class="bs-hut"><figure>${picture(c, s.media!, "(max-width: 734px) 60vw, 420px")}</figure><div>${date(c, s)}<h2 class="tale">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p></div></div></div>`,
+  /** Посох: он стоит во весь рост, шаги 1918 и 1920 годов проходят рядом. */
+  "bs-staff": (c, s) => `<div class="bs-stand"><figure>${picture(c, s.media!, "(max-width: 734px) 88vw, 40vw")}</figure><div><div class="bs-first">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2></div><ol>${rows(s.own).map((r) => `<li class="rise"><b>${w(c, r.label)}</b><p>${w(c, r.text)}</p></li>`).join("")}</ol></div></div>`,
+  /** Санкиртана: взгляд идёт вдоль ряда лиц. */
+  "bs-crowd": (c, s) => `<div class="wrap narrow"><h2 class="head">${w(c, s.title)}</h2></div><div class="bs-walk"><figure><div class="bs-pan">${picture(c, s.media!, "(max-width: 734px) 165vw, 1000px")}</div>${note(c, s.note)}</figure></div>`,
+  /** Печать: первый лист выходит из станка. */
+  "bs-press": (c, s) => `<div class="bs-shop"><div class="bs-out"><div class="bs-slot">${picture(c, s.media!, "(max-width: 734px) 80vw, 520px")}</div><p class="bs-note">${w(c, s.note)}</p></div><div><h2 class="head">${w(c, s.title)}</h2><ol class="bs-papers">${rows(s.own).map((r) => `<li><i>${w(c, r.label)}</i><b>${w(c, r.text)}</b></li>`).join("")}</ol></div></div><div class="bs-write"><figure class="card">${picture(c, s.pics![0], "(max-width: 734px) 88vw, 620px")}</figure><div class="rise">${verse(c, s.cite!)}</div></div>`,
+  /** Храм поднимается снизу вверх, как его строили. */
+  "bs-temple": (c, s) => `<div class="bs-raise"><figure>${picture(c, s.media!, "(max-width: 734px) 100vw, 50vw")}</figure><div>${date(c, s)}<h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p></div></div>`,
+  /** Шестьдесят четыре: число и края, под ними весь список. */
+  "bs-places": (c, s) => `<div class="wrap"><div class="bs-count"><h2><b>${w(c, s.title)}</b> <span>${w(c, s.text)}</span></h2></div><details class="bs-all"><summary><span class="pill quiet">${w(c, s.play)}</span></summary><div class="bs-lands">${maths.map((x) => `<section><h3>${w(c, x.land)}</h3><ul>${x.list.map((m) => `<li><span>${w(c, m.name)}${m.where ? `<small>${w(c, m.where)}</small>` : ""}</span>${m.year ? `<i>${m.year}</i>` : ""}</li>`).join("")}</ul></section>`).join("")}</div></details></div>`,
+  /** Автомобиль: взгляд подходит к нему. */
+  "bs-car": (c, s) => `<div class="bs-ride-on"><figure><div class="bs-window">${picture(c, s.media!, "(max-width: 734px) 150vw, 1300px")}</div></figure><div class="bs-side"><h2 class="tale">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p></div></div>`,
+  /** Европа: два снимка уступом и его слово уезжающим. */
+  "bs-west": (c, s) => {
+    const n = (s.own?.pics ?? []) as Words[];
+    return `<div class="bs-sea"><div class="bs-west-a"><h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p></div><figure class="bs-west-b">${picture(c, s.media!, "(max-width: 734px) 100vw, 62vw")}${note(c, n[0])}</figure><figure class="bs-west-c">${picture(c, s.pics![0], "(max-width: 734px) 70vw, 34vw")}${note(c, n[1])}</figure><div class="bs-west-d rise">${verse(c, s.cite!)}</div></div>`;
+  },
+  /** Последние наставления: строки сходятся с двух сторон в одну. */
+  "bs-last": (c, s) => {
+    const q = c.p.sources[s.cite!], t = q.text[c.lang].replace(/\.$/, ""), k = q.key![c.lang], i = t.indexOf(k), j = t.indexOf(":"), ru = c.lang === "ru";
+    const parts = [(ru ? "«" : "“") + t.slice(0, i).trim(), k, t.slice(i + k.length, j + 1).trim(), t.slice(j + 1).trim() + (ru ? "»." : ".”")];
+    return `<div class="bs-hold"><blockquote><p>${parts.map((x, n) => `<span${n === 1 ? ' class="hot"' : ""}>${set(x, c.lang)}</span>`).join(" ")}</p>${by(c, s.cite!)}</blockquote></div>`;
+  },
+  /** Ученики по годам. */
+  "bs-roll": (c, s) => {
+    const years = [...new Set(people.dated.map((x) => x.year))];
+    return `<div class="wrap narrow"><h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p></div><div class="bs-book">${years.map((y) => `<section><h3>${y}</h3><ul>${people.dated.filter((x) => x.year === y).map((x) => person(c, x)).join("")}</ul></section>`).join("")}<details class="bs-rest"><summary><span class="pill quiet">${w(c, s.play)}: ${people.rest.length}</span></summary><ul>${people.rest.map((x) => person(c, x)).join("")}</ul></details></div>`;
+  },
+  /** «Твой» и «мой» учитель: одна мысль перед ветвями. */
+  "bs-one": (c, s) => `<div class="rise">${verse(c, s.cite!)}</div>`,
+  /** Ветви: один поток идёт сверху вниз, от него отходят матхи учеников и их преемники до наших дней. */
+  "bs-stream": (c, s) => `<div class="wrap narrow"><h2 class="head">${w(c, s.title)}</h2><div class="rise">${verse(c, s.cites![0])}</div></div><ol class="bs-river">${branches.map((b) => `<li><p class="date">${[b.year, b.where && w(c, b.where)].filter(Boolean).join(". ")}</p><h3>${w(c, b.name)}</h3><p class="bs-from">${b.id === "caitanya" || b.id === "mission" || b.id === "iskcon" ? "" : `<small>${w(c, SAY.founder)}</small>`}${w(c, b.founder)}</p>${b.line.length ? `<div class="bs-line"><small>${w(c, b.id === "caitanya" || b.id === "mission" ? SAY.line : SAY.after)}</small><ul>${b.line.map((x) => `<li>${w(c, x.name)}${x.years ? ` <i>${w(c, x.years)}</i>` : ""}</li>`).join("")}</ul></div>` : ""}<p class="bs-now">${w(c, b.now)}</p></li>`).join("")}</ol><div class="wrap narrow rise">${verse(c, s.cites![1])}</div>`,
+  /** Уход. */
+  "bs-close": (c, s) => `<div class="wrap narrow">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p><div class="bs-flame rise">${verse(c, s.cite!)}</div></div>`,
+};

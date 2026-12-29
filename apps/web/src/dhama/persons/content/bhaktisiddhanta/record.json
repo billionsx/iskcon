@@ -1,0 +1,35 @@
+{
+ "id": "bhaktisiddhanta",
+ "status": "live",
+ "slug": "bhaktisiddhanta",
+ "aliases": [
+  "bhaktisiddhanta-saraswati",
+  "bhaktisiddhanta-sarasvati-thakura",
+  "srila-bhaktisiddhanta-sarasvati"
+ ],
+ "aliasesRu": [
+  "Бхактисиддханта",
+  "Бхактисиддханта-Сарасвати",
+  "Шрила-Бхактисиддханта-Сарасвати-Тхакур"
+ ],
+ "library": [
+  "bhaktisiddhanta-sarasvati"
+ ],
+ "name": {
+  "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+  "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"
+ },
+ "short": {
+  "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+  "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"
+ },
+ "title": {
+  "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda. Mahābhāva Dhāma",
+  "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада. Махабхава Дхама"
+ },
+ "description": {
+  "en": "His life by its dates, sixty-four maṭhas, his disciples in the order of their initiation, and the branches that live from them to this day.",
+  "ru": "Жизнь по датам, шестьдесят четыре матха, ученики в порядке посвящения и ветви, которые живут от них по сей день."
+ },
+ "share": "portrait"
+}
