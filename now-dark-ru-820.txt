@@ -1,0 +1,26 @@
+высота 25231
+hero 48 1354
+birth 1402 1210
+ages 2612 2320
+stage 4932 232
+turn 5165 2530
+god 7695 203
+puri 7898 1509
+son 9406 2607
+prayer 12013 377
+saint 12391 633
+guru 13024 232
+name 13256 282
+dream 13538 260
+light 13798 3740
+found 17538 232
+rupee 17771 583
+godruma 18354 672
+hand 19026 472
+books 19498 1217
+west 20715 905
+lands 21620 1158
+close 22778 1094
+предлог в конце строки | west | «…он дал её нам на английском / и санскрите, а не на бенгали, / на котором она осталась бы / закрытой книгой / для европейцев, изучающих / духовную жизнь Индии».
+ведёт прокрутка: true
+шрифты: Georgia, "Gentium Book Plus", "Times New Roman", serif · "SF Pro Display", -apple-system, BlinkMacSystemFont, system-
