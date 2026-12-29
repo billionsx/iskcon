@@ -15,8 +15,8 @@ import { DHAMA_NAME, DHAMA_PARTS } from "../pages";
 export type Pair = readonly [en: string, ru: string];
 export interface Link { label: string; href: string; to?: string; hash?: string }
 
-/** Короткие имена семи частей по порядку DHAMA_PARTS. */
-const LABELS: readonly Pair[] = [["What it is", "Что это"], ["Why now", "Почему сейчас"], ["How it reached us", "Как дошла до нас"], ["How it appeared", "Как проявилась"], ["Who is here", "Кто здесь"], ["Where it leads", "Куда ведёт"], ["To whom we speak", "К кому обращаемся"]];
+/** Имена семи частей по порядку DHAMA_PARTS, одни на верхнюю строку, меню, «Содержание», строку страницы и подвал. Утверждены владельцем 29.12.2026: «Да, ставь названия». */
+const LABELS: readonly Pair[] = [["Mahābhāva Dhāma", "Махабхава Дхама"], ["Gaurāṅga Līlā", "Гауранга Лила"], ["Paramparā", "Парампара"], ["History", "История"], ["Personalities", "Личности"], ["Goloka", "Голока"], ["Sampradāyas", "Сампрадаи"]];
 /** Страницы вне семи частей. slug — адрес на английском, по-русски перед ним стоит /ru. spa — страница открывается внутри презентации без перезагрузки. */
 export const PAGES: Record<string, { slug: string; label: Pair; spa?: boolean }> = {
   movement: { slug: "movement", label: ["Śrīla Prabhupāda and ISKCON", "Шрила Прабхупада и ИСККОН"], spa: true },
@@ -98,8 +98,8 @@ export function globalBar(m: Menu): string {
 /** Строка страницы и карточка, в которую она раскрывается. */
 export function localBar(m: Menu): string {
   const { l } = m, u = (k: keyof typeof UI) => UI[k][l], k = DHAMA_PARTS.findIndex((x) => x.slug === m.here), part = DHAMA_PARTS[k], home = m.here === "";
-  const name = m.name ?? (part ? LABELS[k][l] : DHAMA_NAME), title = m.title ?? part?.title[l] ?? name, next = DHAMA_PARTS[k + 1];
-  const places = m.places ?? (part ? chapters(l, k) : home ? DHAMA_PARTS.map((x) => place(l, "", x.title[l], x.id)) : []), more = m.more ?? (part ? near(l, k, m.here) : home ? [...Object.values(PAGES).map((p) => ({ label: p.label[l], href: at(l, p.slug), ...(p.spa ? { to: p.slug, hash: "" } : {}) })), ...feed(l)] : DHAMA_PARTS.flatMap((x, j) => (NEAR[j].some((id) => PAGES[id].slug === m.here) ? [place(l, x.slug, x.title[l])] : [])));
+  const name = m.name ?? (part ? LABELS[k][l] : DHAMA_NAME), title = m.title ?? name, next = DHAMA_PARTS[k + 1];
+  const places = m.places ?? (part ? chapters(l, k) : home ? DHAMA_PARTS.map((x, j) => place(l, "", LABELS[j][l], x.id)) : []), more = m.more ?? (part ? near(l, k, m.here) : home ? [...Object.values(PAGES).map((p) => ({ label: p.label[l], href: at(l, p.slug), ...(p.spa ? { to: p.slug, hash: "" } : {}) })), ...feed(l)] : DHAMA_PARTS.flatMap((x, j) => (NEAR[j].some((id) => PAGES[id].slug === m.here) ? [place(l, x.slug, LABELS[j][l])] : [])));
   const go = part && next ? `<a class="ln-go" href="${at(l, next.slug)}" data-to="${next.slug}" data-hash="" aria-label="${esc(`${u("next")}: ${LABELS[k + 1][l]}`)}">${u("next")}</a>` : "";
   return `<div class="ln" inert><div class="ln-strip"><a class="ln-name" href="${at(l, m.here)}" data-top>${esc(name)}</a><button type="button" class="ln-open" aria-haspopup="dialog" aria-expanded="false">${u("explore")}</button>${go}</div>`
     + `<div class="ln-card" role="dialog" aria-modal="true" aria-label="${esc(title)}" inert><button type="button" class="ln-close" aria-label="${u("close")}">${CROSS}</button><div class="ln-in">`
@@ -118,7 +118,7 @@ const TURN = `<svg width="11" height="6" viewBox="0 0 11 6" aria-hidden="true">$
  * На iPhone и iPad столбцы становятся списком разделов, раздел раскрывается на месте.
  */
 export function footBar(m: Menu, notes = ""): string {
-  const { l } = m, u = (k: keyof typeof UI) => UI[k][l], k = DHAMA_PARTS.findIndex((x) => x.slug === m.here), name = m.title ?? DHAMA_PARTS[k]?.title[l] ?? m.name ?? DHAMA_NAME;
+  const { l } = m, u = (k: keyof typeof UI) => UI[k][l], k = DHAMA_PARTS.findIndex((x) => x.slug === m.here), name = m.title ?? LABELS[k]?.[l] ?? m.name ?? DHAMA_NAME;
   const out = ([label, href]: readonly [string, string]) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
   const block = (n: number, head: string, list: string[]) => `<section style="--n:${n}"><h3><button type="button" aria-expanded="false" aria-controls="gf-${n}">${head}${TURN}</button><span>${head}</span></h3><ul id="gf-${n}">${list.map((x) => `<li>${x}</li>`).join("")}</ul></section>`;
   const part = (j: number) => block(j + 1, glue(LABELS[j][l]), [place(l, DHAMA_PARTS[j].slug, DHAMA_PARTS[j].title[l]), ...chapters(l, j)].map((x) => a(x)));

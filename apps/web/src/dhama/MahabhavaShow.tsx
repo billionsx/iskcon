@@ -440,6 +440,8 @@ const ROSTER_HEAD = 12;
 const NAMES_OPEN: boolean = false;
 /** «Блок про приложение пока убери» (владелец, 28.12.2026): блок цел и вернётся с true. */
 const APP_BLOCK: boolean = false;
+/** Ряд семи знаков под первым экраном снят. Владелец, 29.12.2026: «Мне не нравится, как ты сделал меню с этими иконками. У Apple такого нету», «Да, убери сейчас». Вернуть: true. */
+const LINEUP: boolean = false;
 function RosterList({ g, onOpen }: { g: RosterGroup; onOpen?: (id: string) => void }) {
   const [all, setAll] = useState(g.items.length <= ROSTER_HEAD + 3);
   const list = all ? g.items : g.items.slice(0, ROSTER_HEAD);
@@ -788,7 +790,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
           <div className="mds-cue" aria-hidden><Chevron dir="down" /></div>
         </div>
       </section>}
-      {!sub && <Lineup />}
+      {!sub && LINEUP && <Lineup />}
       <main className="mds-main" key={lang}>
         {lang === "wait" ? null : out}
         {part ? <Closing n={part} /> : null}
