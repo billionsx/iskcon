@@ -3,9 +3,6 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const saves = navigator.connection && navigator.connection.saveData, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // раджастанские лианы у края, те же, что в презентации; у картин во весь экран (.stage) их нет
-  growLiana(document.documentElement, $("main"), ".stage");
-
   // фильм: слово на экране ставит свой кадр
   $$(".b-film").forEach((f) => {
     const shots = $$(".shot", f), io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) shots.forEach((s, i) => s.classList.toggle("on", i === +e.target.dataset.to)); }), { rootMargin: "-50% 0px -50% 0px" });

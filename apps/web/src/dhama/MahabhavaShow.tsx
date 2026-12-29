@@ -24,7 +24,6 @@ import { meter } from "./meter"; import { Wave, type Turn } from "./turn"; impor
 import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName, useColumns } from "./galleries";
 import { Course, Lineup } from "./course";
 import { CHAPTERS } from "./menu/menu";
-import { Liana } from "./Liana";
 import { DHAMA_PARTS } from "./pages";
 import { Numbers } from "./numbers";
 import { Vision, flatDraws, rehearseScenes, type VisionFx, type VisionPart } from "./visions";
@@ -813,7 +812,6 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
         )}
         <footer className="mds-sign mds-reveal"><img src="/mahabhava-dhama-logo-gold.svg" width={1781} height={1640} loading="lazy" alt="ISKCON Mahābhāva Dhāma. The International Society for Krishna Consciousness. Founder-Ācārya His Divine Grace A.C. Bhaktivedanta Swami Shrila Prabhupada" /></footer>
       </main>
-      <Liana root={root} page={lang} />
     </div>
   );
 }
