@@ -125,7 +125,7 @@ export function localBar(m: Menu): string {
   const { l } = m, u = (k: keyof typeof UI) => UI[k][l], k = DHAMA_PARTS.findIndex((x) => x.slug === m.here), part = DHAMA_PARTS[k], home = m.here === "", own = sectionOf(m.here), after = nextOf(m.here)(l);
   const name = m.name ?? own?.name[l] ?? DHAMA_NAME, title = m.title ?? name;
   const places = m.places ?? (part ? chapters(l, k) : home ? DHAMA_PARTS.map((x) => place(l, "", x.name[l], x.id)) : []);
-  const more = [...(m.more ?? []), ...(home ? [...others(l), ...feed(l)] : own ? [...(own.slug === m.here ? [] : [link(l, own.slug, own.spa ? own.name : own.title, own.spa)]), ...near(l, own, m.here).filter((x) => !m.more?.some((y) => y.href === x.href))] : [])];
+  const more = [...(m.more ?? []), ...(home ? [...others(l), ...feed(l)] : own ? [...(own.slug === m.here ? [] : [link(l, own.slug, own.spa ? own.name : own.title, own.spa)]), ...near(l, own, m.here, false).filter((x) => !m.more?.some((y) => y.href === x.href))] : [])];
   const go = !home && after ? `<a class="ln-go" href="${esc(after.href)}"${after.to === undefined ? "" : ` data-to="${after.to}" data-hash=""`} aria-label="${esc(`${u("next")}: ${after.label}`)}">${u("next")}</a>` : "";
   return `<div class="ln${m.light ? " lit" : ""}" inert><div class="ln-strip${name.length > 14 ? " long" : ""}"><a class="ln-name" href="${at(l, m.here)}" data-top>${esc(name)}</a><button type="button" class="ln-open" aria-haspopup="dialog" aria-expanded="false">${u("explore")}</button>${go}</div>`
     + `<div class="ln-card" role="dialog" aria-modal="true" aria-label="${esc(title)}" inert><button type="button" class="ln-close" aria-label="${u("close")}">${CROSS}</button><div class="ln-in">`
