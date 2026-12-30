@@ -1,0 +1,36 @@
+
+══ /gaurakishora-das-babaji 820 · экранов 17.8 · находок 0 · 26 с
+
+══ /bhaktisiddhanta 820 · экранов 27.8 · находок 0 · 32 с
+
+══ /bhaktivinoda 820 · экранов 39.9 · находок 7 · 46 с
+  снимок мягкий, крупнее нет: 1
+    /media/persona/bhaktivinoda/family-1022.webp ×1 | bv-near > IMG 0.88
+  пустота: 6
+    после «In the photograph: the place of his appearance» ×1 | 1703 точек, дальше «b-bv-ages > PICTURE» [снизу bv-day:46; сверху bv-pile:46; внутри ]
+    после «A day in his songs» ×1 | 331 точек, дальше «Before dawn» [снизу ; сверху bv-hour:64; внутри ]
+    после «Kalyāṇa‑kalpataru · Ucchvāsa» ×1 | 715 точек, дальше «Dawn» [снизу bv-hour:64; сверху bv-hour:64; внутри ]
+    после «Gītāvalī · Aruṇodaya‑kīrtana · Song 2» ×1 | 762 точек, дальше «Noon» [снизу bv-hour:64; сверху bv-hour:64; внутри ]
+    после «Gītāvalī · Bhoga‑ārati» ×1 | 762 точек, дальше «Evening» [снизу bv-hour:64; сверху bv-hour:64; внутри ]
+    после «Gītāvalī · Ārati‑kīrtana» ×1 | 428 точек, дальше «1896» [снизу bv-hour:64; сверху bv-west:46; внутри ]
+
+══ /jagannatha-das-babaji 820 · экранов 11.7 · находок 1 · 15 с
+  снимок мягкий: 1
+    /media/persona/jagannatha-dasa-babaji/portrait-601.webp ×1 | jd-face > IMG 0.72
+
+══ /srila-prabhupada 820 · экранов 21.7 · находок 3 · 27 с
+  слово разорвано по дефису: 2
+    b-sp-life > P ×1 | Śrīmad- / Bhāgavatam
+    b-sp-life > LI ×1 | Madana- / Mohana
+  пустота: 1
+    после «Fourteen times around the earth» ×1 | 482 точек, дальше «“At 1:00 A.M., when no one else was up and it » [снизу b-sp-lands:92; сверху sp-night:46; внутри sp-hour=313]
+
+══ /disciples 820 · экранов 4.7 · находок 0 · 8 с
+
+══ /movement 820 · экранов 73.0 · находок 1 · 98 с
+  пустота: 1
+    после «Śrīla Prabhupāda called this the mission of Śr» ×1 | 354 точек, дальше «dāsa» [снизу ab.ab-tone.ab-grey:120; сверху ab.ab-tone.ab-white:120; внутри mds-words=72 mds-head=72 SPAN=39 SPAN=39]
+  помеха: картинок без снимка 0 (); с сайта не пришло 1 (/api/media 401)
+
+══ /praudha-maya 820 · экранов 27.4 · находок 0 · 36 с
+  помеха: картинок без снимка 2 (/media/persona/praudha-maya/devi-front-640.webp грузится, /media/persona/praudha-maya/madana-gopala-640.webp грузится); с сайта не пришло 0 ()
