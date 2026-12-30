@@ -362,7 +362,7 @@ export default function DownloaderScreen({ onBack }: { onBack: () => void }) {
 
               <div>
                 <label style={labelStyle}>Что сделать</label>
-                <Segmented
+                <Segmented<Mode>
                   value={mode}
                   onChange={setMode}
                   options={[
@@ -376,7 +376,7 @@ export default function DownloaderScreen({ onBack }: { onBack: () => void }) {
                 <>
                   <div>
                     <label style={labelStyle}>Связь с книгой</label>
-                    <Segmented
+                    <Segmented<IaMode>
                       value={iaMode}
                       onChange={setIaMode}
                       options={[
@@ -477,6 +477,7 @@ function StatusBlock({
   mode: Mode;
   onDownload: (id: number) => void;
 }) {
+  if (run.phase === "idle") return null;
   if (run.phase === "starting")
     return <Row dot="#ffb020" text="Запускаю прогон…" />;
 

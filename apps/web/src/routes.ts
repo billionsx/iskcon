@@ -14,7 +14,7 @@
  * Хардкод `${ORIGIN}/...` в компонентах запрещён (линтер роняет сборку).
  */
 import { DHAMA_SLUGS } from "./dhama/pages";
-import { LANG_LIST, at, langsOf } from "./dhama/langs";
+import { LANG_LIST, at, langsOf, type Lang } from "./dhama/langs";
 
 /* ЗКН-Н087 — ДОМЕН ЖИВЁТ В РЕЕСТРЕ, ПЕРЕЕЗД = ОДНА СТРОКА.
  *
@@ -102,6 +102,7 @@ export const isServiceHost = (host: string): boolean => host.endsWith(".workers.
  */
 export const ROUTES = {
   home: () => "/",
+  presentation: (lang: Lang = "en", slug = "") => at(lang, slug),
   /* Главная — английская, на других языках она живёт на /ru, /hi, /bn; страницы презентации — dhama/pages.ts, их адреса на языках — dhama/langs.ts. */
 
   // ── API-адреса, уходящие НАРУЖУ (в консоли OAuth-провайдеров) ──

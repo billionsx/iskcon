@@ -9,6 +9,7 @@
  * Прежний адрес английской страницы /en ведёт на главную.
  */
 import { useSyncExternalStore } from "react";
+import { pushUrl, replaceUrl, rememberNavState } from "../nav";
 import { dhamaPage, pageTitle } from "./pages";
 import { LANGS, at as addressOf, indic, isOpen, langAt, langsOf, say, type Lang } from "./langs";
 
@@ -38,19 +39,19 @@ export function readLang() {
   const at = here(), mine = dhamaPage(at), was = page; page = mine?.slug ?? "";
   const [own, rest] = langAt(at), mark = kept(), chosen = (mark && mark in LANGS && isOpen(mark as Lang, "") ? mark : "en") as Lang;
   const want: Lang = mine ? mine.lang : at === OLD_EN ? "en" : at === "/" || at === "/mahabhava" ? chosen : own !== "en" && !rest && isOpen(own, "") ? own : "ru";
-  const home = addressOf(want); if ((at === "/" || at === OLD_EN) && at !== home) history.replaceState(history.state, "", home + location.search + location.hash);
+  const home = addressOf(want); if ((at === "/" || at === OLD_EN) && at !== home) replaceUrl(home + location.search + location.hash, true);
   if (want !== lang) dict = null;
   void load(want);
   if (want !== lang || page !== was) { lang = want; if (page !== was) document.title = titleOf(page, lang); tell(); }
 }
 /** Перейти на другую страницу презентации, не перезагружая сайт. Место, с которого ушли, остаётся в истории: «назад» вернёт туда же. */
 export function openPage(to: Page, hash = "", from?: unknown) {
-  if (from !== undefined) history.replaceState({ ...(history.state as object | null), dhama: from }, "", window.location.href);
-  history.pushState(null, "", homePath(to) + (hash ? "#" + hash : "")); page = to; document.title = titleOf(page, lang); tell();
+  if (from !== undefined) rememberNavState({ dhama: from });
+  pushUrl(homePath(to) + (hash ? "#" + hash : "")); page = to; document.title = titleOf(page, lang); tell();
 }
 export function setLang(to: Lang) {
   try { localStorage.setItem(KEEP, to); } catch { /* память браузера закрыта — язык живёт в адресе */ }
-  const go = () => { lang = to; if (page || !langAt(here())[1]) history.replaceState(history.state, "", homePath() + location.hash); document.title = titleOf(page, to); tell(); };
+  const go = () => { lang = to; if (page || !langAt(here())[1]) replaceUrl(homePath() + location.search + location.hash, true); document.title = titleOf(page, to); tell(); };
   if (to === "ru") { asked = null; dict = null; go(); return; }   // слова нового языка сначала приходят, потом страница меняется
   const was = dict; dict = null; void DICTS[to]().then((m) => { dict = m.default as Record<string, string>; asked = { l: to, done: Promise.resolve() }; go(); }, () => { dict = was; });
 }
@@ -70,7 +71,8 @@ export const locale = () => ({ en: "en-US", ru: "ru-RU", hi: "hi-IN-u-nu-latn", 
  *  уезжала в другую часть (нашлось 28.12.2026). */
 export function inRussian<T>(f: () => T): T { source = true; try { return f(); } finally { source = false; } }
 /** Адрес страницы на языке читателя: открытой сейчас или названной. */
-export const homePath = (to: Page = page) => addressOf(isOpen(lang, to) ? lang : "en", to);
+export const homeRouteArgs = (to: Page = page): [Lang, Page] => [isOpen(lang, to) ? lang : "en", to];
+export const homePath = (to: Page = page) => addressOf(...homeRouteArgs(to));
 /** Языки открытой страницы. */
 export const tonguesNow = () => langsOf(page);
 /** Язык страницы; wait — слова этого языка ещё в пути. */
