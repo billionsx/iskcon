@@ -2,17 +2,21 @@
 .shelf h1 { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); max-width: 18em; }
 .shelf h2 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); margin: 72px 0 24px; }
 .shelf .go { margin-top: 48px; }
-.bks { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr; gap: 20px; }
+.bks { list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 @media (min-width: 735px) { .bks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .bk { position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 4 / 5; border-radius: 28px; overflow: clip; isolation: isolate; color: #fff; background: radial-gradient(130% 90% at 30% 0%, rgba(255, 255, 255, .16), transparent 60%), var(--cloth, var(--ground-2)); }
-.bk img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.bk > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+/* обложка издания видна целиком над названием и под него не заходит, поле карточки её же цветов */
+.bk > .bk-back { inset: -10%; width: 120%; height: 120%; filter: blur(32px) brightness(.6); }
+.bk-jacket { flex: 1 1 0; min-height: 0; min-width: 0; display: flex; justify-content: center; padding-top: 24px; }
+.bk-jacket img { height: 100%; width: auto; border-radius: 4px; box-shadow: 0 8px 24px rgba(0, 0, 0, .45); }
 .bk::before { content: ""; position: absolute; inset: 20% 0 0; z-index: -1; background: linear-gradient(to top, rgba(0, 0, 0, .92) 0%, rgba(0, 0, 0, .66) 48%, rgba(0, 0, 0, 0) 100%); }
 .bk > i { position: absolute; inset: 24px 24px auto; font-family: "Kohinoor Bangla", "Noto Sans Bengali", "Nirmala UI", sans-serif; font-size: var(--t-title2); line-height: var(--l-title2); font-weight: 600; color: rgba(255, 255, 255, .88); text-wrap: balance; }
-.bk > span { display: block; padding: 24px; }
+.bk-text { display: block; padding: 24px; }
 .bk b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); text-wrap: balance; }
 .bk small { display: block; margin-top: 8px; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: rgba(255, 255, 255, .86); text-wrap: pretty; }
 .bk em { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; font-style: normal; }
 .bk u { text-decoration: none; padding: 4px 12px; border-radius: 13px; background: rgba(255, 255, 255, .16); font-size: var(--t-note); line-height: 18px; white-space: nowrap; }
 @media (min-width: 1069px) { .bks { grid-template-columns: repeat(4, minmax(0, 1fr)); } .bk b, .bk > i { font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); } }
-@media (hover: hover) { .bk img { transition: transform .5s cubic-bezier(.4, 0, .2, 1); } .bk:hover img { transform: scale(1.03); } }
-@media (prefers-reduced-motion: reduce) { .bk img { transition: none; } }
+@media (hover: hover) { .bk > img:not(.bk-back) { transition: transform .5s cubic-bezier(.4, 0, .2, 1); } .bk:hover > img:not(.bk-back) { transform: scale(1.03); } }
+@media (prefers-reduced-motion: reduce) { .bk > img { transition: none; } }

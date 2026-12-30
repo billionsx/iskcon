@@ -32,12 +32,12 @@ export const SHELVES = [
 type Shelf = (typeof SHELVES)[number];
 const SITE: Said = { hi: "महाभाव धाम", bn: "মহাভাব ধাম" };
 
-const card = (o: { href: string; title: string; about?: string; chips: string[]; cover?: string; cloth?: string; own?: string; lang?: string }) =>
-  `<li><a class="bk" href="${esc(o.href)}"${o.lang ? ` hreflang="${o.lang}"` : ""}${o.cloth ? ` style="--cloth:${o.cloth}"` : ""}>${o.cover ? `<img src="${o.cover}" alt="" width="480" height="600" loading="lazy" decoding="async">` : ""}${o.own ? `<i lang="bn" aria-hidden="true">${esc(o.own)}</i>` : ""}<span><b>${esc(o.title)}</b>${o.about ? `<small>${esc(o.about)}</small>` : ""}<em>${o.chips.map((c) => `<u>${esc(c)}</u>`).join("")}</em></span></a></li>`;
+const card = (o: { href: string; title: string; about?: string; chips: string[]; cover?: string; jacket?: boolean; cloth?: string; own?: string; lang?: string }) =>
+  `<li><a class="bk" href="${esc(o.href)}"${o.lang ? ` hreflang="${o.lang}"` : ""}${o.cloth ? ` style="--cloth:${o.cloth}"` : ""}>${o.cover ? `<img src="${o.cover}" alt="" loading="lazy" decoding="async"${o.jacket ? ` class="bk-back"` : ""}>` : ""}${o.jacket ? `<span class="bk-jacket"><img src="${o.cover}" alt="" loading="lazy" decoding="async"></span>` : ""}${o.own ? `<i lang="bn" aria-hidden="true">${esc(o.own)}</i>` : ""}<span class="bk-text"><b>${esc(o.title)}</b>${o.about ? `<small>${esc(o.about)}</small>` : ""}<em>${o.chips.map((c) => `<u>${esc(c)}</u>`).join("")}</em></span></a></li>`;
 function cards(s: Shelf, group: string, l: In): string {
   const own = s.root === "acharya-books", w = (k: string) => W[k][l], year = (y: string) => { const x = y.split(",")[0], m = /^written in (\d{4})$/.exec(x); return m ? w("written").replace("{0}", m[1]) : x; };
   const books = s.books.filter((b) => b.group === group && s.count[b.id]).map((b) => {
-    const c = s.count[b.id]; return card({ href: at("en", `${s.root}/${b.slug}`), lang: "en", title: B[b.id].title[l], about: B[b.id].about[l], cover: COVERS[b.id] ?? `/media/library/covers/en/${b.id}.jpg`,
+    const c = s.count[b.id]; return card({ href: at("en", `${s.root}/${b.slug}`), lang: "en", title: B[b.id].title[l], about: B[b.id].about[l], cover: COVERS[b.id] ?? `/media/library/covers/en/${b.id}.jpg`, jacket: !COVERS[b.id],
       chips: [...(c.chapters > 3 ? [`${c.chapters} ${w(b.id === "lob" ? "texts" : "chapters")}`] : []), ...(c.verses ? [`${c.verses} ${w("verses")}`] : []), ...(b.year ? [year(b.year.en)] : []), w("en")] });
   });
   const works = own ? open.filter((x) => x.by === group).map((x) => card({ href: at(l, `acharya-books/works/${x.id}`), title: titleOf(x, l), cloth: CLOTH[x.kind], own: l === "hi" && /[\u0980-\u09ff]/.test(x.own) ? x.own : undefined, chips: [...(x.n ? [`${x.n} ${w(x.kind === "songs" ? "bhajans" : "chapters")}`] : []), ...(x.year ? [x.year] : []), w(x.lang.join(","))] })) : [];   /* на бенгали подлинное имя уже стоит заголовком */
