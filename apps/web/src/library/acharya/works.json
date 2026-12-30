@@ -1252,8 +1252,9 @@
     "bn"
    ],
    "year": "1893",
-   "open": false,
-   "href": "/acharya-books/works/dalalera-gita"
+   "open": true,
+   "href": "/acharya-books/works/dalalera-gita",
+   "text": true
   },
   {
    "id": "nama-bhajana",
@@ -9462,7 +9463,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-52",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-53",
@@ -9483,7 +9485,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-53",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-54",
@@ -9504,7 +9507,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-54",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-55",
@@ -9525,7 +9529,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-55",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-56",
@@ -9546,7 +9551,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-56",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-57",
@@ -9567,7 +9573,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-57",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-58",
@@ -9588,7 +9595,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-58",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-59",
@@ -9609,7 +9617,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-59",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-60",
@@ -9626,7 +9635,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitavali-60",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitavali-61",
@@ -11501,7 +11511,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-28",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-29",
@@ -11539,7 +11550,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-30",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-31",
@@ -11560,7 +11572,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-31",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-32",
@@ -11581,7 +11594,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-32",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-33",
@@ -11602,7 +11616,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-33",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-34",
@@ -11623,7 +11638,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-34",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-35",
@@ -11644,7 +11660,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-35",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-36",
@@ -11665,7 +11682,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-36",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-37",
@@ -11686,7 +11704,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-37",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-38",
@@ -11707,7 +11726,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-38",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-39",
@@ -11728,7 +11748,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-39",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "soka-satana-01",
@@ -11745,7 +11766,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/soka-satana-01",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "soka-satana-02",
@@ -11762,7 +11784,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/soka-satana-02",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "soka-satana-03",
@@ -11779,7 +11802,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/soka-satana-03",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "soka-satana-04",
@@ -11796,7 +11820,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/soka-satana-04",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "soka-satana-05",
@@ -11813,7 +11838,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/soka-satana-05",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "soka-satana-06",
@@ -11830,7 +11856,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/soka-satana-06",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "soka-satana-07",
@@ -11847,7 +11874,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/soka-satana-07",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "soka-satana-08",
@@ -11864,7 +11892,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/soka-satana-08",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "soka-satana-09",
@@ -11881,7 +11910,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/soka-satana-09",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "soka-satana-10",
@@ -11898,7 +11928,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/soka-satana-10",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "soka-satana-11",
@@ -11915,7 +11946,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/soka-satana-11",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "soka-satana-12",
@@ -11932,7 +11964,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/soka-satana-12",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "soka-satana-13",
@@ -11949,7 +11982,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/soka-satana-13",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "baula-sangita-01",
@@ -11966,7 +12000,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/baula-sangita-01",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "baula-sangita-02",
@@ -11983,7 +12018,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/baula-sangita-02",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "baula-sangita-03",
@@ -12000,7 +12036,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/baula-sangita-03",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "baula-sangita-04",
@@ -12017,7 +12054,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/baula-sangita-04",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "baula-sangita-05",
@@ -12034,7 +12072,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/baula-sangita-05",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "baula-sangita-06",
@@ -12051,7 +12090,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/baula-sangita-06",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "baula-sangita-07",
@@ -12068,7 +12108,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/baula-sangita-07",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "baula-sangita-08",
@@ -12085,7 +12126,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/baula-sangita-08",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "baula-sangita-09",
@@ -12102,7 +12144,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/baula-sangita-09",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "baula-sangita-10",
@@ -12119,7 +12162,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/baula-sangita-10",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "baula-sangita-11",
@@ -12136,7 +12180,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/baula-sangita-11",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "baula-sangita-12",
@@ -12153,7 +12198,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/baula-sangita-12",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "bst-artha-o-anartha",
