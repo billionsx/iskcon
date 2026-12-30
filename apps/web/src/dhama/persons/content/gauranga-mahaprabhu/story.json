@@ -91,6 +91,171 @@
     "media": "pair"
   },
   {
+    "id": "rasa-darshan",
+    "block": "lila-account",
+    "chapter": {
+      "en": "Śiva beheld Him during the rāsa dance",
+      "ru": "Шива видел Его во время раса-лилы",
+      "hi": "शिव ने रासलीला में उनका दर्शन किया",
+      "bn": "রাসলীলায় শিব তাঁকে দেখেছিলেন"
+    },
+    "title": {
+      "en": "Śiva beheld Him during the rāsa dance",
+      "ru": "Шива видел Его во время раса-лилы",
+      "hi": "शिव ने रासलीला में उनका दर्शन किया",
+      "bn": "রাসলীলায় শিব তাঁকে দেখেছিলেন"
+    },
+    "text": {
+      "en": "In the Ananta-saṁhitā, Lord Śiva tells Pārvatī that he once saw the Lord of the rāsa dance, Kṛṣṇa, manifest in Vṛndāvana as Gaurāṅga Mahāprabhu. Śrīla Bhaktivinoda Ṭhākura records this testimony in Navadvīpa-dhāma-māhātmya.",
+      "ru": "В «Ананта-самхите» Господь Шива рассказывает Парвати, что видел во Вриндаване во время раса-лилы, как Кришна явил форму Гауранги Махапрабху. Это свидетельство приводит Шрила Бхактивинода Тхакур в «Шри Навадвипа-дхама-махатмье».",
+      "hi": "अनन्त-संहिता में भगवान शिव पार्वती को बताते हैं कि वृन्दावन की रासलीला में उन्होंने कृष्ण को गौरांग महाप्रभु के रूप में प्रकट होते देखा था। श्रील भक्तिविनोद ठाकुर ने नवद्वीप-धाम-माहात्म्य में यह प्रमाण संकलित किया है।",
+      "bn": "অনন্ত-সংহিতায় ভগবান শিব পার্বতীকে বলেছেন যে বৃন্দাবনের রাসলীলায় তিনি কৃষ্ণকে গৌরাঙ্গ মহাপ্রভুর রূপে প্রকাশিত হতে দেখেছিলেন। শ্রীল ভক্তিবিনোদ ঠাকুর নবদ্বীপধাম মাহাত্ম্যে এই প্রমাণ লিপিবদ্ধ করেছেন।"
+    },
+    "own": {
+      "kind": {
+        "en": "Śāstra",
+        "ru": "Писание",
+        "hi": "शास्त्र",
+        "bn": "শাস্ত্র"
+      },
+      "refs": [
+        {
+          "href": "https://library.srigaurangasamaj.com/read/navadvipa-dhama-mahatmya-vol-2-pramana-khanda/en/4.43",
+          "label": {
+            "en": "Śrī Navadvīpa-dhāma-māhātmya · Pramāṇa-khaṇḍa · Chapter 2 · Section 4 · 43 (Ananta-saṁhitā)",
+            "ru": "«Шри Навадвипа-дхама-махатмья» · Прамана-кханда · глава 2 · раздел 4 · стих 43 («Ананта-самхита»)",
+            "hi": "श्री नवद्वीप-धाम-माहात्म्य · प्रमाण-खण्ड · अध्याय 2 · भाग 4 · श्लोक 43 (अनन्त-संहिता)",
+            "bn": "শ্রীনবদ্বীপধাম মাহাত্ম্য · প্রমাণখণ্ড · অধ্যায় 2 · বিভাগ 4 · শ্লোক 43 (অনন্ত-সংহিতা)"
+          }
+        },
+        {
+          "href": "https://library.srigaurangasamaj.com/read/navadvipa-dhama-mahatmya-vol-2-pramana-khanda/en/4.44",
+          "label": {
+            "en": "Śrī Navadvīpa-dhāma-māhātmya · Pramāṇa-khaṇḍa · Chapter 2 · Section 4 · 44 (Ananta-saṁhitā)",
+            "ru": "«Шри Навадвипа-дхама-махатмья» · Прамана-кханда · глава 2 · раздел 4 · стих 44 («Ананта-самхита»)",
+            "hi": "श्री नवद्वीप-धाम-माहात्म्य · प्रमाण-खण्ड · अध्याय 2 · भाग 4 · श्लोक 44 (अनन्त-संहिता)",
+            "bn": "শ্রীনবদ্বীপধাম মাহাত্ম্য · প্রমাণখণ্ড · অধ্যায় 2 · বিভাগ 4 · শ্লোক 44 (অনন্ত-সংহিতা)"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "navadvipa-origin",
+    "block": "lila-account",
+    "chapter": {
+      "en": "The abode She created for Him",
+      "ru": "Обитель, которую Она создала для Него",
+      "hi": "उनके लिए बनाया हुआ धाम",
+      "bn": "তাঁর জন্য সৃষ্টি করা ধাম"
+    },
+    "title": {
+      "en": "The abode She created for Him",
+      "ru": "Обитель, которую Она создала для Него",
+      "hi": "उनके लिए बनाया हुआ धाम",
+      "bn": "তাঁর জন্য সৃষ্টি করা ধাম"
+    },
+    "text": {
+      "en": "The Ananta-saṁhitā connects the Vraja story of Śrīmatī Rādhārāṇī and Kṛṣṇa with the manifestation of Navadvīpa. She creates an abode of nine groves for His delight; He promises a new form and new pastimes together there.",
+      "ru": "«Ананта-самхита» соединяет Лилу Шримати Радхарани и Кришны во Врадже с явлением Навадвипы. Она создаёт для Его радости обитель девяти рощ. Кришна обещает явить там новую форму и новые совместные игры.",
+      "hi": "अनन्त-संहिता श्रीमती राधारानी और कृष्ण की व्रजलीला को नवद्वीप के प्राकट्य से जोड़ती है। वे उनके आनन्द के लिए नौ कुञ्जों का धाम बनाती हैं। कृष्ण वहाँ नये रूप और नयी संयुक्त लीलाओं का वचन देते हैं।",
+      "bn": "অনন্ত-সংহিতা শ্রীমতী রাধারাণী ও কৃষ্ণের ব্রজলীলার সঙ্গে নবদ্বীপের প্রকাশকে যুক্ত করেছে। তিনি কৃষ্ণের আনন্দের জন্য নয় কুঞ্জের ধাম সৃষ্টি করেন। কৃষ্ণ সেখানে নতুন রূপ ও নতুন যৌথ লীলার প্রতিশ্রুতি দেন।"
+    },
+    "own": {
+      "kind": {
+        "en": "Śāstra",
+        "ru": "Писание",
+        "hi": "शास्त्र",
+        "bn": "শাস্ত্র"
+      },
+      "refs": [
+        {
+          "href": "https://library.srigaurangasamaj.com/read/navadvipa-dhama-mahatmya-vol-2-pramana-khanda/en/4.5",
+          "label": {
+            "en": "Śrī Navadvīpa-dhāma-māhātmya · Pramāṇa-khaṇḍa · Chapter 2 · Section 4 · 5–6 (Ananta-saṁhitā)",
+            "ru": "«Шри Навадвипа-дхама-махатмья» · Прамана-кханда · глава 2 · раздел 4 · стих 5–6 («Ананта-самхита»)",
+            "hi": "श्री नवद्वीप-धाम-माहात्म्य · प्रमाण-खण्ड · अध्याय 2 · भाग 4 · श्लोक 5–6 (अनन्त-संहिता)",
+            "bn": "শ্রীনবদ্বীপধাম মাহাত্ম্য · প্রমাণখণ্ড · অধ্যায় 2 · বিভাগ 4 · শ্লোক 5–6 (অনন্ত-সংহিতা)"
+          }
+        },
+        {
+          "href": "https://library.srigaurangasamaj.com/read/navadvipa-dhama-mahatmya-vol-2-pramana-khanda/en/4.10",
+          "label": {
+            "en": "Śrī Navadvīpa-dhāma-māhātmya · Pramāṇa-khaṇḍa · Chapter 2 · Section 4 · 10 (Ananta-saṁhitā)",
+            "ru": "«Шри Навадвипа-дхама-махатмья» · Прамана-кханда · глава 2 · раздел 4 · стих 10 («Ананта-самхита»)",
+            "hi": "श्री नवद्वीप-धाम-माहात्म्य · प्रमाण-खण्ड · अध्याय 2 · भाग 4 · श्लोक 10 (अनन्त-संहिता)",
+            "bn": "শ্রীনবদ্বীপধাম মাহাত্ম্য · প্রমাণখণ্ড · অধ্যায় 2 · বিভাগ 4 · শ্লোক 10 (অনন্ত-সংহিতা)"
+          }
+        },
+        {
+          "href": "https://library.srigaurangasamaj.com/read/navadvipa-dhama-mahatmya-vol-2-pramana-khanda/en/4.15",
+          "label": {
+            "en": "Śrī Navadvīpa-dhāma-māhātmya · Pramāṇa-khaṇḍa · Chapter 2 · Section 4 · 15 (Ananta-saṁhitā)",
+            "ru": "«Шри Навадвипа-дхама-махатмья» · Прамана-кханда · глава 2 · раздел 4 · стих 15 («Ананта-самхита»)",
+            "hi": "श्री नवद्वीप-धाम-माहात्म्य · प्रमाण-खण्ड · अध्याय 2 · भाग 4 · श्लोक 15 (अनन्त-संहिता)",
+            "bn": "শ্রীনবদ্বীপধাম মাহাত্ম্য · প্রমাণখণ্ড · অধ্যায় 2 · বিভাগ 4 · শ্লোক 15 (অনন্ত-সংহিতা)"
+          }
+        },
+        {
+          "href": "https://library.srigaurangasamaj.com/read/navadvipa-dhama-mahatmya-vol-2-pramana-khanda/en/4.20",
+          "label": {
+            "en": "Śrī Navadvīpa-dhāma-māhātmya · Pramāṇa-khaṇḍa · Chapter 2 · Section 4 · 20–21 (Ananta-saṁhitā)",
+            "ru": "«Шри Навадвипа-дхама-махатмья» · Прамана-кханда · глава 2 · раздел 4 · стих 20–21 («Ананта-самхита»)",
+            "hi": "श्री नवद्वीप-धाम-माहात्म्य · प्रमाण-खण्ड · अध्याय 2 · भाग 4 · श्लोक 20–21 (अनन्त-संहिता)",
+            "bn": "শ্রীনবদ্বীপধাম মাহাত্ম্য · প্রমাণখণ্ড · অধ্যায় 2 · বিভাগ 4 · শ্লোক 20–21 (অনন্ত-সংহিতা)"
+          }
+        },
+        {
+          "href": "https://library.srigaurangasamaj.com/read/navadvipa-dhama-mahatmya-vol-2-pramana-khanda/en/4.26",
+          "label": {
+            "en": "Śrī Navadvīpa-dhāma-māhātmya · Pramāṇa-khaṇḍa · Chapter 2 · Section 4 · 26 (Ananta-saṁhitā)",
+            "ru": "«Шри Навадвипа-дхама-махатмья» · Прамана-кханда · глава 2 · раздел 4 · стих 26 («Ананта-самхита»)",
+            "hi": "श्री नवद्वीप-धाम-माहात्म्य · प्रमाण-खण्ड · अध्याय 2 · भाग 4 · श्लोक 26 (अनन्त-संहिता)",
+            "bn": "শ্রীনবদ্বীপধাম মাহাত্ম্য · প্রমাণখণ্ড · অধ্যায় 2 · বিভাগ 4 · শ্লোক 26 (অনন্ত-সংহিতা)"
+          }
+        },
+        {
+          "href": "https://library.srigaurangasamaj.com/read/navadvipa-dhama-mahatmya-vol-2-pramana-khanda/en/4.32",
+          "label": {
+            "en": "Śrī Navadvīpa-dhāma-māhātmya · Pramāṇa-khaṇḍa · Chapter 2 · Section 4 · 32 (Ananta-saṁhitā)",
+            "ru": "«Шри Навадвипа-дхама-махатмья» · Прамана-кханда · глава 2 · раздел 4 · стих 32 («Ананта-самхита»)",
+            "hi": "श्री नवद्वीप-धाम-माहात्म्य · प्रमाण-खण्ड · अध्याय 2 · भाग 4 · श्लोक 32 (अनन्त-संहिता)",
+            "bn": "শ্রীনবদ্বীপধাম মাহাত্ম্য · প্রমাণখণ্ড · অধ্যায় 2 · বিভাগ 4 · শ্লোক 32 (অনন্ত-সংহিতা)"
+          }
+        },
+        {
+          "href": "https://library.srigaurangasamaj.com/read/navadvipa-dhama-mahatmya-vol-2-pramana-khanda/en/4.37",
+          "label": {
+            "en": "Śrī Navadvīpa-dhāma-māhātmya · Pramāṇa-khaṇḍa · Chapter 2 · Section 4 · 37 (Ananta-saṁhitā)",
+            "ru": "«Шри Навадвипа-дхама-махатмья» · Прамана-кханда · глава 2 · раздел 4 · стих 37 («Ананта-самхита»)",
+            "hi": "श्री नवद्वीप-धाम-माहात्म्य · प्रमाण-खण्ड · अध्याय 2 · भाग 4 · श्लोक 37 (अनन्त-संहिता)",
+            "bn": "শ্রীনবদ্বীপধাম মাহাত্ম্য · প্রমাণখণ্ড · অধ্যায় 2 · বিভাগ 4 · শ্লোক 37 (অনন্ত-সংহিতা)"
+          }
+        }
+      ],
+      "more": {
+        "en": "Read the account",
+        "ru": "Читать историю",
+        "hi": "कथा पढ़ें",
+        "bn": "কাহিনি পড়ুন"
+      },
+      "detail": [
+        {
+          "en": "Hearing that Kṛṣṇa was with Virajā, Śrīmatī Rādhārāṇī goes to find Him. Kṛṣṇa disappears and Virajā becomes a river. Śrīmatī Rādhārāṇī and Her friends then bring forth a blissful abode full of trees, flowers and groves.",
+          "ru": "Услышав, что Кришна находится с Вираджей, Шримати Радхарани идёт к Нему. Кришна скрывается, а Вираджа становится рекой. Затем Шримати Радхарани с подругами создаёт прекрасную обитель с деревьями, цветами и беседками.",
+          "hi": "सुनकर कि कृष्ण विरजा के साथ हैं, श्रीमती राधारानी उन्हें खोजने जाती हैं। कृष्ण अन्तर्धान हो जाते हैं और विरजा नदी बन जाती हैं। फिर श्रीमती राधारानी सखियों के साथ वृक्षों, फूलों और कुञ्जों से युक्त आनन्दमय धाम बनाती हैं।",
+          "bn": "কৃষ্ণ বিরজার সঙ্গে আছেন শুনে শ্রীমতী রাধারাণী তাঁর কাছে যান। কৃষ্ণ অন্তর্ধান করেন, বিরজা নদী হন। তারপর শ্রীমতী রাধারাণী সখীদের সঙ্গে বৃক্ষ, ফুল ও কুঞ্জে ভরা আনন্দময় ধাম সৃষ্টি করেন।"
+        },
+        {
+          "en": "She plays the flute; hearing its enchanting sound, Kṛṣṇa comes. She takes His hand. He names their new abode Navadvīpa, promises to stay with Her, and joins with Her in one form. Lalitā, Viśākhā and the other sakhīs accept forms suitable for serving Gaurāṅga Mahāprabhu there.",
+          "ru": "Она играет на флейте. Услышав этот чарующий звук, Кришна приходит к Ней. Она берёт Его за руку. Он называет Их новую обитель Навадвипой, обещает остаться с Ней и соединяется с Ней в одной форме. Лалита, Вишакха и другие сакхи принимают формы для служения Гауранге Махапрабху в этой обители.",
+          "hi": "वे मुरली बजाती हैं। उसकी मधुर ध्वनि सुनकर कृष्ण उनके पास आते हैं। वे उनका हाथ थाम लेती हैं। कृष्ण नये धाम को नवद्वीप कहते हैं, उनके साथ रहने का वचन देते हैं और उनके साथ एक रूप में संयुक्त होते हैं। ललिता, विशाखा और अन्य सखियाँ वहाँ गौरांग महाप्रभु की सेवा के अनुरूप रूप धारण करती हैं।",
+          "bn": "তিনি মুরলী বাজান। মধুর ধ্বনি শুনে কৃষ্ণ তাঁর কাছে আসেন। তিনি কৃষ্ণের হাত ধরেন। কৃষ্ণ নতুন ধামের নাম নবদ্বীপ দেন, তাঁর সঙ্গে থাকার প্রতিশ্রুতি দেন এবং তাঁর সঙ্গে এক রূপে মিলিত হন। ললিতা, বিশাখা ও অন্য সখীরা সেখানে গৌরাঙ্গ মহাপ্রভুর সেবার উপযোগী রূপ ধারণ করেন।"
+        }
+      ]
+    }
+  },
+  {
     "id": "three-desires",
     "block": "lila-account",
     "chapter": {
@@ -291,7 +456,7 @@
   },
   {
     "id": "two-kundas",
-    "block": "lila-account",
+    "block": "lila-feature",
     "chapter": {
       "en": "The lakes concealed in the fields",
       "ru": "Кунды, скрытые в полях",
@@ -335,9 +500,28 @@
             "hi": "श्री चैतन्य-चरितामृत · मध्य-लीला · अध्याय 18 · श्लोक 14",
             "bn": "শ্রীচৈতন্যচরিতামৃত · মধ্যলীলা · অধ্যায় 18 · পদ 14"
           }
+        },
+        {
+          "href": "https://commons.wikimedia.org/wiki/File:Radha_Kund_and_Shyam_Kund_(70800).jpg",
+          "label": {
+            "en": "Photograph: Aliva Sahoo · Wikimedia Commons",
+            "ru": "Фото: Aliva Sahoo · Wikimedia Commons",
+            "hi": "चित्र: Aliva Sahoo · Wikimedia Commons",
+            "bn": "আলোকচিত্র: Aliva Sahoo · Wikimedia Commons"
+          }
+        },
+        {
+          "href": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "label": {
+            "en": "Photo licence · CC BY-SA 3.0",
+            "ru": "Лицензия фото · CC BY-SA 3.0",
+            "hi": "चित्र अनुज्ञा · CC BY-SA 3.0",
+            "bn": "আলোকচিত্রের লাইসেন্স · CC BY-SA 3.0"
+          }
         }
       ]
-    }
+    },
+    "media": "kundas"
   },
   {
     "id": "vraja-darshan",
@@ -494,6 +678,24 @@
             "hi": "श्री चैतन्य-चरितामृत · मध्य-लीला · अध्याय 8 · श्लोक 288",
             "bn": "শ্রীচৈতন্যচরিতামৃত · মধ্যলীলা · অধ্যায় 8 · পদ 288"
           }
+        },
+        {
+          "href": "https://gurudevtv.com/2023/08/12/12-08-23-evening-sri-ksetra-mandala-parikrama-day-1-the-separating-moods-of-radha-and-krsna-english-translation-jagannatha-puri-india-srila-bv-vana-maharaja/",
+          "label": {
+            "en": "The Separating Moods of Rādhā and Kṛṣṇa · August 12, 2023 · Vanamadhuryam archive",
+            "ru": "The Separating Moods of Rādhā and Kṛṣṇa · 12 августа 2023 года · архив Vanamadhuryam",
+            "hi": "The Separating Moods of Rādhā and Kṛṣṇa · 12 अगस्त 2023 · Vanamadhuryam संग्रह",
+            "bn": "The Separating Moods of Rādhā and Kṛṣṇa · 12 আগস্ট 2023 · Vanamadhuryam সংগ্রহ"
+          }
+        },
+        {
+          "href": "https://ebooks.iskcondesiretree.com/pdf/Sri_Krishna_Kathamrita_Bindu/Sri_Krishna_Kathamrita_-_Bindu484.pdf#page=4",
+          "label": {
+            "en": "Śrī Kṛṣṇa Kathāmṛta Bindu · Issue 484 · p. 4 · Gopal Jiu Publications",
+            "ru": "«Шри Кришна-катхамрита-бинду» · выпуск 484 · стр. 4 · Gopal Jiu Publications",
+            "hi": "श्री कृष्ण कथामृत बिन्दु · अंक 484 · पृष्ठ 4 · Gopal Jiu Publications",
+            "bn": "শ্রীকৃষ্ণকথামৃত বিন্দু · সংখ্যা 484 · পৃষ্ঠা 4 · Gopal Jiu Publications"
+          }
         }
       ],
       "more": {
@@ -508,6 +710,18 @@
           "ru": "В лекции от 23 июня 1994 года различены два направления разлуки. Первое — кришна-вираха: любовь Шримати Радхарани к Кришне, которую переживает Гауранга Махапрабху. Второе — радха-вираха: разлука Кришны с Ней, выраженная в форме Джаганнатха.",
           "hi": "23 जून 1994 के प्रवचन में विरह की दो दिशाएँ बतायी गयी हैं। पहला कृष्ण-विरह है: श्रीमती राधारानी का कृष्ण के प्रति प्रेम, जिसका अनुभव गौरांग महाप्रभु करते हैं। दूसरा राधा-विरह है: कृष्ण की उनके प्रति उत्कण्ठा, जगन्नाथ रूप में व्यक्त।",
           "bn": "23 জুন 1994-এর কথায় বিরহের দুটি দিক আলাদা করা হয়েছে। প্রথম কৃষ্ণবিরহ: কৃষ্ণের প্রতি শ্রীমতী রাধারাণীর প্রেম, যা গৌরাঙ্গ মহাপ্রভু অনুভব করেন। দ্বিতীয় রাধাবিরহ: তাঁর জন্য কৃষ্ণের আকুলতা, জগন্নাথরূপে প্রকাশিত।"
+        },
+        {
+          "en": "The tradition uses the term mahābhāva-prakāśa for this extraordinary manifestation of the Lord’s ecstatic love.",
+          "ru": "В этой традиции необыкновенное проявление экстатической любви Господа называется махабхава-пракаша.",
+          "hi": "इस परम्परा में भगवान के प्रेमावेश की इस असाधारण अभिव्यक्ति को महाभाव-प्रकाश कहा जाता है।",
+          "bn": "এই পরম্পরায় ভগবানের প্রেমাবেশের এই অসাধারণ প্রকাশকে মহাভাব-প্রকাশ বলা হয়।"
+        },
+        {
+          "en": "The Gopal Jiu Publications explanation identifies both forms as manifestations of Kṛṣṇa’s mahābhāva, while distinguishing the loving experience of each. This is the bridge between the Vraja, Purī and Gaurāṅga līlās.",
+          "ru": "Издание Gopal Jiu Publications поясняет, что обе формы проявляют махабхаву Кришны, сохраняя различие переживаемых Ими настроений. Здесь открывается связь Лилы Враджа, Пури и Гауранга Лилы.",
+          "hi": "Gopal Jiu Publications की व्याख्या दोनों रूपों को कृष्ण के महाभाव का प्रकाश बताती है, साथ ही दोनों के अनुभव किये भावों में भेद रखती है। यही व्रज, पुरी और गौरांग लीला की कड़ी है।",
+          "bn": "Gopal Jiu Publications-এর ব্যাখ্যায় দুই রূপই কৃষ্ণের মহাভাবের প্রকাশ, অথচ তাঁদের অনুভূত ভাবের পার্থক্য বজায় থাকে। এই হল ব্রজ, পুরী ও গৌরাঙ্গ লীলার যোগসূত্র।"
         }
       ]
     },

@@ -10,7 +10,7 @@ const IDS = ["srimati-radharani", "sri-krishna", "gauranga-mahaprabhu", "jaganna
 const label: Words = { en: "Read the other chapters of this līlā", ru: "Другие страницы этой Лилы", hi: "इस लीला के अन्य अध्याय पढ़ें", bn: "এই লীলার অন্য অধ্যায়গুলি পড়ুন" };
 const href = (lang: Parameters<typeof near>[0], u: string) => u.startsWith("/") ? near(lang, u) : u;
 export const blocks: Record<string, Block> = {
-  "deity-hero": (c, s) => `<div class="deity-lead"><div class="deity-name"><h1>${w(c,s.title)}</h1><p class="intro">${w(c,s.text)}</p></div><figure class="deity-image">${picture(c,s.media!,"(max-width: 1068px) 90vw, 48vw",{eager:true})}<figcaption>${w(c,c.p.media[s.media!].alt)}</figcaption></figure></div>`,
+  "deity-hero": (c, s) => `<div class="deity-lead"><div class="deity-name"><h1>${(c.p.head.id === "sri-krishna" ? [s.title![c.lang]] : s.title![c.lang].split(" ")).map(line=>`<span>${w(c,{...s.title!,[c.lang]:line})}</span>`).join(" ")}</h1><p class="intro">${w(c,s.text)}</p></div><figure class="deity-image">${picture(c,s.media!,"(max-width: 1068px) 90vw, 48vw",{eager:true})}<figcaption>${w(c,c.p.media[s.media!].alt)}</figcaption></figure></div>`,
   "lila-account": (c, s) => {
     const a = s.own as Account;
     return `<div class="wrap narrow lila-account"><p class="lila-kind">${w(c,a.kind)}</p><h2 class="head">${w(c,s.title)}</h2><p class="lead">${w(c,s.text)}</p>${a.detail?.length ? `<details><summary>${w(c,a.more)}</summary><div class="lila-detail">${a.detail.map(x => `<p>${w(c,x)}</p>`).join("")}</div></details>` : ""}<ul class="lila-refs">${a.refs.map(r => `<li><a href="${esc(href(c.lang,r.href))}">${w(c,r.label)}</a></li>`).join("")}</ul></div>`;

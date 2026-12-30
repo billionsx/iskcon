@@ -37,5 +37,18 @@
       "hi": "जगन्नाथ पतितपावन",
       "bn": "জগন্নাথ পতিতপাবন"
     }
+  },
+  "kundas": {
+    "kind": "image",
+    "existing": "/media/deity-lila/two-kundas.jpg",
+    "w": 1280,
+    "h": 960,
+    "whole": true,
+    "alt": {
+      "en": "Rādhā-kuṇḍa and Śyāma-kuṇḍa, Arita. Aliva Sahoo, April 2026.",
+      "ru": "Две священные кунды у Говардхана, Арита. Aliva Sahoo, апрель 2026 года.",
+      "hi": "गोवर्धन के पास अरिष्टग्राम के दो पवित्र कुण्ड। Aliva Sahoo, अप्रैल 2026।",
+      "bn": "গোবর্ধনের কাছে অরিষ্টগ্রামের দুই পবিত্র কুণ্ড। Aliva Sahoo, এপ্রিল 2026।"
+    }
   }
 }

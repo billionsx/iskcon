@@ -71,6 +71,24 @@
             "hi": "श्री चैतन्य-चरितामृत · मध्य-लीला · अध्याय 8 · श्लोक 288",
             "bn": "শ্রীচৈতন্যচরিতামৃত · মধ্যলীলা · অধ্যায় 8 · পদ 288"
           }
+        },
+        {
+          "href": "https://gurudevtv.com/2023/08/12/12-08-23-evening-sri-ksetra-mandala-parikrama-day-1-the-separating-moods-of-radha-and-krsna-english-translation-jagannatha-puri-india-srila-bv-vana-maharaja/",
+          "label": {
+            "en": "The Separating Moods of Rādhā and Kṛṣṇa · August 12, 2023 · Vanamadhuryam archive",
+            "ru": "The Separating Moods of Rādhā and Kṛṣṇa · 12 августа 2023 года · архив Vanamadhuryam",
+            "hi": "The Separating Moods of Rādhā and Kṛṣṇa · 12 अगस्त 2023 · Vanamadhuryam संग्रह",
+            "bn": "The Separating Moods of Rādhā and Kṛṣṇa · 12 আগস্ট 2023 · Vanamadhuryam সংগ্রহ"
+          }
+        },
+        {
+          "href": "https://ebooks.iskcondesiretree.com/pdf/Sri_Krishna_Kathamrita_Bindu/Sri_Krishna_Kathamrita_-_Bindu484.pdf#page=4",
+          "label": {
+            "en": "Śrī Kṛṣṇa Kathāmṛta Bindu · Issue 484 · p. 4 · Gopal Jiu Publications",
+            "ru": "«Шри Кришна-катхамрита-бинду» · выпуск 484 · стр. 4 · Gopal Jiu Publications",
+            "hi": "श्री कृष्ण कथामृत बिन्दु · अंक 484 · पृष्ठ 4 · Gopal Jiu Publications",
+            "bn": "শ্রীকৃষ্ণকথামৃত বিন্দু · সংখ্যা 484 · পৃষ্ঠা 4 · Gopal Jiu Publications"
+          }
         }
       ],
       "more": {
@@ -85,10 +103,162 @@
           "ru": "В лекции от 23 июня 1994 года различены два направления разлуки. Первое — кришна-вираха: любовь Шримати Радхарани к Кришне, которую переживает Гауранга Махапрабху. Второе — радха-вираха: разлука Кришны с Ней, выраженная в форме Джаганнатха.",
           "hi": "23 जून 1994 के प्रवचन में विरह की दो दिशाएँ बतायी गयी हैं। पहला कृष्ण-विरह है: श्रीमती राधारानी का कृष्ण के प्रति प्रेम, जिसका अनुभव गौरांग महाप्रभु करते हैं। दूसरा राधा-विरह है: कृष्ण की उनके प्रति उत्कण्ठा, जगन्नाथ रूप में व्यक्त।",
           "bn": "23 জুন 1994-এর কথায় বিরহের দুটি দিক আলাদা করা হয়েছে। প্রথম কৃষ্ণবিরহ: কৃষ্ণের প্রতি শ্রীমতী রাধারাণীর প্রেম, যা গৌরাঙ্গ মহাপ্রভু অনুভব করেন। দ্বিতীয় রাধাবিরহ: তাঁর জন্য কৃষ্ণের আকুলতা, জগন্নাথরূপে প্রকাশিত।"
+        },
+        {
+          "en": "The tradition uses the term mahābhāva-prakāśa for this extraordinary manifestation of the Lord’s ecstatic love.",
+          "ru": "В этой традиции необыкновенное проявление экстатической любви Господа называется махабхава-пракаша.",
+          "hi": "इस परम्परा में भगवान के प्रेमावेश की इस असाधारण अभिव्यक्ति को महाभाव-प्रकाश कहा जाता है।",
+          "bn": "এই পরম্পরায় ভগবানের প্রেমাবেশের এই অসাধারণ প্রকাশকে মহাভাব-প্রকাশ বলা হয়।"
+        },
+        {
+          "en": "The Gopal Jiu Publications explanation identifies both forms as manifestations of Kṛṣṇa’s mahābhāva, while distinguishing the loving experience of each. This is the bridge between the Vraja, Purī and Gaurāṅga līlās.",
+          "ru": "Издание Gopal Jiu Publications поясняет, что обе формы проявляют махабхаву Кришны, сохраняя различие переживаемых Ими настроений. Здесь открывается связь Лилы Враджа, Пури и Гауранга Лилы.",
+          "hi": "Gopal Jiu Publications की व्याख्या दोनों रूपों को कृष्ण के महाभाव का प्रकाश बताती है, साथ ही दोनों के अनुभव किये भावों में भेद रखती है। यही व्रज, पुरी और गौरांग लीला की कड़ी है।",
+          "bn": "Gopal Jiu Publications-এর ব্যাখ্যায় দুই রূপই কৃষ্ণের মহাভাবের প্রকাশ, অথচ তাঁদের অনুভূত ভাবের পার্থক্য বজায় থাকে। এই হল ব্রজ, পুরী ও গৌরাঙ্গ লীলার যোগসূত্র।"
         }
       ]
     },
     "media": "gauranga"
+  },
+  {
+    "id": "rohini",
+    "block": "lila-account",
+    "chapter": {
+      "en": "The story heard in Dvārakā",
+      "ru": "История, услышанная в Двараке",
+      "hi": "द्वारका में सुनी कथा",
+      "bn": "দ্বারকায় শোনা কথা"
+    },
+    "title": {
+      "en": "The story heard in Dvārakā",
+      "ru": "История, услышанная в Двараке",
+      "hi": "द्वारका में सुनी कथा",
+      "bn": "দ্বারকায় শোনা কথা"
+    },
+    "text": {
+      "en": "A tradition transmitted in accounts of Mahābhāva Prakāśa describes why the three forms of Jagannātha, Baladeva and Subhadrā appear together.",
+      "ru": "Предание, передаваемое в рассказах о «Махабхава-пракаше», раскрывает, почему Джаганнатх, Баладева и Субхадра являют эти формы вместе.",
+      "hi": "महाभाव प्रकाश की परम्परा में बताया जाता है कि जगन्नाथ, बलदेव और सुभद्रा के तीन रूप साथ कैसे प्रकट हुए।",
+      "bn": "মহাভাব প্রকাশের পরম্পরায় বলা হয়, জগন্নাথ, বলদেব ও সুভদ্রার এই তিন রূপ একসঙ্গে কীভাবে প্রকাশিত হয়।"
+    },
+    "own": {
+      "kind": {
+        "en": "Vaiṣṇava kathā",
+        "ru": "Рассказ вайшнавской традиции",
+        "hi": "वैष्णव-कथा",
+        "bn": "বৈষ্ণবকথা"
+      },
+      "more": {
+        "en": "Read the account",
+        "ru": "Читать историю",
+        "hi": "कथा पढ़ें",
+        "bn": "কাহিনি পড়ুন"
+      },
+      "detail": [
+        {
+          "en": "The queens hear Kṛṣṇa calling for the beloved He left behind in Vraja. They ask mother Rohiṇī to tell them about Vṛndāvana. Subhadrā stands at the entrance, but listening to the account, She too becomes immersed in the love of Vraja.",
+          "ru": "Царицы слышат, как Кришна зовёт Свою возлюбленную, оставшуюся во Врадже. Они просят матушку Рохини поведать им о Вриндаване. Субхадра остаётся у входа, но, заслушавшись, Сама погружается в любовь Враджа.",
+          "hi": "रानियाँ कृष्ण को व्रज में छूटी अपनी प्रियतम को पुकारते सुनती हैं। वे माता रोहिणी से वृन्दावन की कथा सुनाने को कहती हैं। सुभद्रा द्वार पर खड़ी हैं, किन्तु सुनते-सुनते वे स्वयं व्रजप्रेम में निमग्न हो जाती हैं।",
+          "bn": "রানিরা কৃষ্ণকে ব্রজে রেখে আসা তাঁর প্রিয়তমাকে ডাকতে শোনেন। তাঁরা মা রোহিণীকে বৃন্দাবনের কথা বলতে বলেন। সুভদ্রা দ্বারে থাকেন, কিন্তু কথা শুনে তিনিও ব্রজপ্রেমে নিমগ্ন হন।"
+        },
+        {
+          "en": "Kṛṣṇa and Baladeva arrive, hear the remembrance of Vraja, and are overwhelmed. Their eyes widen and their forms change. Nārada beholds the three and prays for this manifestation to remain accessible for the world’s worship.",
+          "ru": "Кришна и Баладева приходят, слышат повествование о Врадже и погружаются в экстаз. Их глаза раскрываются, формы преображаются. Нарада видит Их троих и молится, чтобы мир мог поклоняться этим формам.",
+          "hi": "कृष्ण और बलदेव आकर व्रज का स्मरण सुनते हैं और प्रेमावेश में डूब जाते हैं। उनकी आँखें फैल जाती हैं और रूप बदल जाते हैं। नारद तीनों का दर्शन करके प्रार्थना करते हैं कि विश्व इन रूपों की आराधना कर सके।",
+          "bn": "কৃষ্ণ ও বলদেব এসে ব্রজের স্মৃতিচারণ শুনে প্রেমাবেশে নিমগ্ন হন। তাঁদের চোখ প্রসারিত হয় ও রূপ বদলে যায়। নারদ তিনজনকে দেখে প্রার্থনা করেন, যেন জগৎ এই রূপগুলির আরাধনা করতে পারে।"
+        }
+      ],
+      "refs": [
+        {
+          "href": "https://mahanidhibabaji.com/en-article/the-extraordinary-form-of-lord-jagannatha/",
+          "label": {
+            "en": "Mahanidhi Madan Gopal Das Babaji · The Extraordinary Form of Lord Jagannātha (2021)",
+            "ru": "Маханидхи Мадан Гопал dāsa Бабаджи · The Extraordinary Form of Lord Jagannatha (2021)",
+            "hi": "महानिधि मदन गोपाल दास बाबाजी · The Extraordinary Form of Lord Jagannatha (2021)",
+            "bn": "মহানিধি মদনগোপাল দাস বাবাজী · The Extraordinary Form of Lord Jagannatha (2021)"
+          }
+        },
+        {
+          "href": "https://gurudevtv.com/2023/08/12/12-08-23-evening-sri-ksetra-mandala-parikrama-day-1-the-separating-moods-of-radha-and-krsna-english-translation-jagannatha-puri-india-srila-bv-vana-maharaja/",
+          "label": {
+            "en": "The Separating Moods of Rādhā and Kṛṣṇa · August 12, 2023 · Vanamadhuryam archive",
+            "ru": "The Separating Moods of Rādhā and Kṛṣṇa · 12 августа 2023 года · архив Vanamadhuryam",
+            "hi": "The Separating Moods of Rādhā and Kṛṣṇa · 12 अगस्त 2023 · Vanamadhuryam संग्रह",
+            "bn": "The Separating Moods of Rādhā and Kṛṣṇa · 12 আগস্ট 2023 · Vanamadhuryam সংগ্রহ"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "return-to-vraja",
+    "block": "lila-account",
+    "chapter": {
+      "en": "The reunion in Nidhuvana",
+      "ru": "Встреча в Нидхуване",
+      "hi": "निधुवन में मिलन",
+      "bn": "নিধুবনে মিলন"
+    },
+    "title": {
+      "en": "The reunion in Nidhuvana",
+      "ru": "Встреча в Нидхуване",
+      "hi": "निधुवन में मिलन",
+      "bn": "নিধুবনে মিলন"
+    },
+    "text": {
+      "en": "H.H. Gour Govinda Swami recounted another confidential līlā: when Kṛṣṇa returns to Vraja and sees His beloved overcome by separation, He manifests the ecstatic form of Jagannātha.",
+      "ru": "Е.С. Гоур Говинда Свами Махарадж рассказывал ещё одну сокровенную Лилу: когда Кришна возвращается во Врадж и видит Свою возлюбленную, изнемогающую в разлуке, Он являет экстатическую форму Джаганнатха.",
+      "hi": "परम पूज्य गौर गोविन्द स्वामी महाराज ने एक अन्य अन्तरंग लीला सुनायी: कृष्ण व्रज लौटकर विरह में व्याकुल अपनी प्रियतम को देखते हैं और जगन्नाथ का प्रेमाविष्ट रूप प्रकट करते हैं।",
+      "bn": "শ্রীমৎ গৌর গোবিন্দ স্বামী মহারাজ আর এক অন্তরঙ্গ লীলা বলেছেন: কৃষ্ণ ব্রজে ফিরে বিরহে অভিভূত প্রিয়তমাকে দেখে জগন্নাথের প্রেমাবিষ্ট রূপ প্রকাশ করেন।"
+    },
+    "own": {
+      "kind": {
+        "en": "Vaiṣṇava kathā",
+        "ru": "Рассказ вайшнавской традиции",
+        "hi": "वैष्णव-कथा",
+        "bn": "বৈষ্ণবকথা"
+      },
+      "more": {
+        "en": "Read the account",
+        "ru": "Читать историю",
+        "hi": "कथा पढ़ें",
+        "bn": "কাহিনি পড়ুন"
+      },
+      "detail": [
+        {
+          "en": "In this account, Nārada and Uddhava see Kṛṣṇa overcome by His longing. Baladeva and Subhadrā go ahead to Vraja, while Nārada sings about Vraja to awaken Kṛṣṇa. Then Kṛṣṇa sets out after Them.",
+          "ru": "В этом рассказе Нарада и Уддхава видят Кришну, погружённого в разлуку. Баладева и Субхадра отправляются во Врадж вперёд, а Нарада пробуждает Кришну повествованием о Врадже. Затем Кришна направляется вслед за Ними.",
+          "hi": "इस कथा में नारद और उद्धव कृष्ण को विरह में अभिभूत देखते हैं। बलदेव और सुभद्रा पहले व्रज जाते हैं, और नारद व्रज की कथा गाकर कृष्ण को जगाते हैं। फिर कृष्ण उनके पीछे चल पड़ते हैं।",
+          "bn": "এই কথায় নারদ ও উদ্ধব কৃষ্ণকে বিরহে অভিভূত দেখেন। বলদেব ও সুভদ্রা আগে ব্রজে যান, আর নারদ ব্রজের কথা গেয়ে কৃষ্ণকে জাগান। পরে কৃষ্ণ তাঁদের অনুসরণ করেন।"
+        },
+        {
+          "en": "In Nidhuvana, Śrīmatī Rādhārāṇī lies surrounded by Her friends. Seeing Her, Kṛṣṇa is overcome; His limbs withdraw and His eyes open wide. Lalitā tells Her that Kṛṣṇa has come. Viśākhā then speaks Her name to Him, and They behold each other. This account is an explanation of the form of Jagannātha and the depth of Their mutual love.",
+          "ru": "В Нидхуване Шримати Радхарани лежит в окружении подруг. Увидев Её, Кришна погружается в экстаз: Его конечности втягиваются, глаза широко раскрываются. Лалита сообщает Ей, что Кришна пришёл. Вишакха произносит Её имя возле Него, и Они видят Друг Друга. Так раскрывается форма Джаганнатха и глубина Их взаимной любви.",
+          "hi": "निधुवन में श्रीमती राधारानी अपनी सखियों से घिरी हैं। उन्हें देखकर कृष्ण प्रेमावेश में मग्न होते हैं; उनके अंग सिमटते हैं, नेत्र फैल जाते हैं। ललिता उन्हें कृष्ण के आगमन का समाचार देती हैं। विशाखा कृष्ण के समीप उनका नाम लेती हैं और दोनों एक-दूसरे का दर्शन करते हैं। इससे जगन्नाथ के रूप और उनके पारस्परिक प्रेम की गहराई का बोध होता है।",
+          "bn": "নিধুবনে শ্রীমতী রাধারাণী সখীদের মাঝে শয়ান। তাঁকে দেখে কৃষ্ণ প্রেমাবিষ্ট হন; তাঁর অঙ্গ সঙ্কুচিত হয়, চোখ বিস্ফারিত হয়। ললিতা তাঁকে কৃষ্ণের আগমনের কথা বলেন। বিশাখা কৃষ্ণের কাছে তাঁর নাম উচ্চারণ করেন, এবং তাঁরা পরস্পরকে দর্শন করেন। এভাবে জগন্নাথের রূপ ও তাঁদের পারস্পরিক প্রেমের গভীরতা প্রকাশ পায়।"
+        }
+      ],
+      "refs": [
+        {
+          "href": "https://www.gourgovindaswami.org/the-disappearance-pastimes",
+          "label": {
+            "en": "Official archive · disciples’ remembrance of the discourse on February 9, 1996",
+            "ru": "Официальный архив · воспоминания учеников о беседе 9 февраля 1996 года",
+            "hi": "आधिकारिक संग्रह · 9 फ़रवरी 1996 की कथा का शिष्यों द्वारा स्मरण",
+            "bn": "আধিকারিক সংগ্রহ · 9 ফেব্রুয়ারি 1996-এর কথার শিষ্যদের স্মৃতিচারণ"
+          }
+        },
+        {
+          "href": "https://gurudevtv.com/2023/08/12/12-08-23-evening-sri-ksetra-mandala-parikrama-day-1-the-separating-moods-of-radha-and-krsna-english-translation-jagannatha-puri-india-srila-bv-vana-maharaja/",
+          "label": {
+            "en": "The Separating Moods of Rādhā and Kṛṣṇa · August 12, 2023 · Vanamadhuryam archive",
+            "ru": "The Separating Moods of Rādhā and Kṛṣṇa · 12 августа 2023 года · архив Vanamadhuryam",
+            "hi": "The Separating Moods of Rādhā and Kṛṣṇa · 12 अगस्त 2023 · Vanamadhuryam संग्रह",
+            "bn": "The Separating Moods of Rādhā and Kṛṣṇa · 12 আগস্ট 2023 · Vanamadhuryam সংগ্রহ"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "ratha-yatra",
@@ -186,6 +356,24 @@
             "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 16 · стих 85",
             "hi": "श्री चैतन्य-चरितामृत · अन्त्य-लीला · अध्याय 16 · श्लोक 85",
             "bn": "শ্রীচৈতন্যচরিতামৃত · অন্ত্যলীলা · অধ্যায় 16 · পদ 85"
+          }
+        },
+        {
+          "href": "https://commons.wikimedia.org/wiki/File:Shri_Jagannath_temple.jpg",
+          "label": {
+            "en": "Photograph: Prachites · Wikimedia Commons",
+            "ru": "Фото: Prachites · Wikimedia Commons",
+            "hi": "चित्र: Prachites · Wikimedia Commons",
+            "bn": "আলোকচিত্র: Prachites · Wikimedia Commons"
+          }
+        },
+        {
+          "href": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "label": {
+            "en": "Photo licence · CC BY-SA 3.0",
+            "ru": "Лицензия фото · CC BY-SA 3.0",
+            "hi": "चित्र अनुज्ञा · CC BY-SA 3.0",
+            "bn": "আলোকচিত্রের লাইসেন্স · CC BY-SA 3.0"
           }
         }
       ]
