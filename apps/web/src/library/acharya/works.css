@@ -54,12 +54,15 @@ main h1 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spaci
 .verses { margin-top: 48px; padding: 0 0 0 2em; display: grid; gap: 28px; }
 .verses li::marker { color: var(--ink-2); font-size: var(--t-card); }
 .verses li { padding-left: 8px; white-space: pre-line; font-family: Georgia, serif; }
-.verses :is(.bn, .la) { display: block; white-space: pre-line; }
+.verses :is(.bn, .la, .cy, .read) { display: block; white-space: pre-line; }
 .verses .bn { font-family: "Bangla Sangam MN", "Kohinoor Bangla", "Noto Serif Bengali", "Noto Sans Bengali", "Nirmala UI", serif; }
-.verses .la { margin-top: 8px; font-style: italic; color: var(--ink-2); }
+.verses .read { margin-top: 8px; }
+.verses .cy { font-family: var(--text); }
+.verses .cy + .la { margin-top: 8px; }
+.verses .la { font-style: italic; color: var(--ink-2); }
 .side { margin-top: 48px; padding-left: calc(2em + 8px); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 600; }
 .side span { display: block; }
-.side .la { margin-top: 2px; font-weight: 400; color: var(--ink-2); }
+.side .read { margin-top: 2px; font-weight: 400; color: var(--ink-2); }
 .side + .verses { margin-top: 20px; }
 :is(.side, .prose, .notes) [lang="bn"], [lang="bn"]:is(.prose, .notes) { font-family: "Bangla Sangam MN", "Kohinoor Bangla", "Noto Serif Bengali", "Noto Sans Bengali", "Nirmala UI", serif; }
 .prose { margin-top: 48px; display: grid; gap: 18px; font-family: Georgia, serif; }
@@ -70,3 +73,8 @@ main h1 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spaci
 .other .verses { margin-top: 24px; }
 .notes { margin-top: 40px; display: grid; gap: 14px; color: var(--ink-2); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
 .from { margin-top: 28px; color: var(--ink-2); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
+/* iPad и Mac: подлинник слева, передача рядом с ним. */
+@media (min-width: 735px) {
+  .pair { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+  .pair > .read { margin-top: 0; }
+}

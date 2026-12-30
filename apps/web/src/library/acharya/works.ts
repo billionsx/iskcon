@@ -85,19 +85,20 @@ function index(l: Lang): string {
     + Object.entries(ACHARYAS).map(([by, a]) => `<section id="${by}"><h2>${a.name[l]}</h2>${KINDS.filter((k) => k[0] !== "chapter").map((k) => group(by, k)).join("")}</section>`).join("") + `<p class="none" hidden>${UI.none[l]}</p></div>`;
 }
 /** Текст, который стоит на самой странице: подлинник латиницей (iast) или по-английски (own), старый английский перевод (en), примечания издания. */
-export interface Text { /** Подлинник бенгальским письмом, строфа в строфу с iast. */ bn?: string[]; iast?: string[]; own?: string[]; en?: string[]; /** Проза по абзацам; абзац с «# » это подзаголовок издания. */ prose?: string[]; /** Язык прозы и примечаний, если не английский. */ lang?: string; notes?: string[]; source?: Pair }
+export interface Text { /** Подлинник бенгальским письмом, строфа в строфу с iast. */ bn?: string[]; iast?: string[]; /** То же кириллицей для пения, строфа в строфу: стоит на русской странице. */ cyr?: string[]; own?: string[]; en?: string[]; /** Проза по абзацам; абзац с «# » это подзаголовок издания. */ prose?: string[]; /** Язык прозы и примечаний, если не английский. */ lang?: string; notes?: string[]; source?: Pair }
 export function textHtml(t: Text, l: Lang): string {
   const list = (v: string[], lang: string) => `<ol class="verses">${v.map((x) => `<li lang="${lang}">${esc(x)}</li>`).join("")}</ol>`;
   /* Строка с «## » это боковой заголовок издания: строфы идут дальше тем же счётом. */
-  const pair = (bn: string[], la?: string[]) => {
+  const pair = (bn: string[], la?: string[], cy?: string[]) => {
     let out = "", n = 0, open = false; const end = () => { if (open) out += "</ol>"; open = false; };
+    const read = (i: number) => (cy?.[i] ? `<span class="cy" lang="ru">${esc(cy[i])}</span>` : "") + (la?.[i] ? `<span class="la" lang="bn-Latn">${esc(la[i])}</span>` : "");
     bn.forEach((x, i) => {
-      if (x.startsWith("## ")) { end(); out += `<h2 class="side"><span lang="bn">${esc(x.slice(3))}</span>${la?.[i] ? `<span class="la" lang="bn-Latn">${esc(la[i])}</span>` : ""}</h2>`; return; }
+      if (x.startsWith("## ")) { end(); out += `<h2 class="side pair"><span lang="bn">${esc(x.slice(3))}</span><span class="read">${read(i)}</span></h2>`; return; }
       if (!open) { out += `<ol class="verses"${n ? ` start="${n + 1}"` : ""}>`; open = true; } n++;
-      out += `<li><span class="bn" lang="bn">${esc(x)}</span>${la?.[i] ? `<span class="la" lang="bn-Latn">${esc(la[i])}</span>` : ""}</li>`;
+      out += `<li><div class="pair"><span class="bn" lang="bn">${esc(x)}</span><span class="read">${read(i)}</span></div></li>`;
     }); end(); return out;
   };
-  return (t.bn ? pair(t.bn, t.iast) : t.iast ? list(t.iast, "bn-Latn") : "") + (t.own ? list(t.own, "en") : "") + (t.prose ? `<div class="prose" lang="${t.lang ?? "en"}">${t.prose.map((x) => (x.startsWith("# ") ? `<h2>${esc(x.slice(2))}</h2>` : `<p>${esc(x)}</p>`)).join("")}</div>` : "") + (t.en ? `<section class="other"><h2>${UI.en[l]}</h2>${list(t.en, "en")}</section>` : "")
+  return (t.bn ? pair(t.bn, t.iast, l === "ru" ? t.cyr : undefined) : t.iast ? list(t.iast, "bn-Latn") : "") + (t.own ? list(t.own, "en") : "") + (t.prose ? `<div class="prose" lang="${t.lang ?? "en"}">${t.prose.map((x) => (x.startsWith("# ") ? `<h2>${esc(x.slice(2))}</h2>` : `<p>${esc(x)}</p>`)).join("")}</div>` : "") + (t.en ? `<section class="other"><h2>${UI.en[l]}</h2>${list(t.en, "en")}</section>` : "")
     + (t.notes ? `<div class="notes" lang="${t.lang ?? "en"}">${t.notes.map((x) => `<p>${esc(x)}</p>`).join("")}</div>` : "") + (t.source ? `<p class="from">${esc(t.source[l])}</p>` : "");
 }
 /** Середина страницы. text — готовая разметка текста, если он стоит на самой странице. */
