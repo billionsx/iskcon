@@ -86,6 +86,41 @@
       "title": "Śrīla Prabhupāda: letter to Hṛdayānanda, Vṛndāvana, 11 December 1975",
       "url": "https://vedabase.io/en/library/letters/letter-to-hrdayananda-24/",
       "kind": "primary_letter"
+    },
+    "hd-1973-04-21": {
+      "title": "Śrīla Prabhupāda: letter to Hansadutta, Los Angeles, 1973-04-21",
+      "url": "https://vedabase.io/en/library/letters/letter-to-hansadutta-79/",
+      "kind": "primary_letter"
+    },
+    "jd-1973-04-21": {
+      "title": "Śrīla Prabhupāda: letter to Jagadisa, Los Angeles, 1973-04-21",
+      "url": "https://vedabase.io/en/library/letters/letter-to-jagadisa-39/",
+      "kind": "primary_letter"
+    },
+    "bv-1974-03-21": {
+      "title": "Śrīla Prabhupāda: letter to Balavanta, Bombay, 1974-03-21",
+      "url": "https://vedabase.io/en/library/letters/letter-to-balavanta-7/",
+      "kind": "primary_letter"
+    },
+    "hs-1974-03-21": {
+      "title": "Śrīla Prabhupāda: letter to Hasyakari, Bombay, 1974-03-21",
+      "url": "https://vedabase.io/en/library/letters/letter-to-hasyakari/",
+      "kind": "primary_letter"
+    },
+    "am-1974-03-21": {
+      "title": "Śrīla Prabhupāda: letter to Amarendra, Bombay, 1974-03-21",
+      "url": "https://vedabase.io/en/library/letters/letter-to-amarendra-4/",
+      "kind": "primary_letter"
+    },
+    "bh-1974-03-21": {
+      "title": "Śrīla Prabhupāda: letter to Bahudak, Bombay, 1974-03-21",
+      "url": "https://vedabase.io/en/library/letters/letter-to-bahudak-2/",
+      "kind": "primary_letter"
+    },
+    "jd-1974-03-21": {
+      "title": "Śrīla Prabhupāda: letter to Jagadisa, Bombay, 1974-03-21",
+      "url": "https://vedabase.io/en/library/letters/letter-to-jagadisa-48/",
+      "kind": "primary_letter"
     }
   },
   "people": [
@@ -1930,6 +1965,2264 @@
           ]
         }
       ]
+    },
+    {
+      "id": "sp-8dae37b76d649a2ae579acef",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Rāmamohana dāsa",
+        "ru": "Рамамохана дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Rāmamohana",
+        "date": "1973-04",
+        "placeIndex": 15,
+        "letterDate": "1973-04-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-8dae37b76d649a2ae579acef-letter-1973-04-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1973-04-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1973-04-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. Дата и факт проведения местного обряда отдельно не установлены. Письмо разрешает отправить чётки Реватинандане Свами, не подтверждая проведение обряда.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The date and performance of the local ceremony are not independently established. The letter permits sending the beads to Revatīnandana Svāmī, without documenting a performed rite."
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес"
+            },
+            {
+              "role": "reported_location",
+              "en": "Hamburg (legacy roster context)",
+              "ru": "Гамбург (по прежнему списку)"
+            }
+          ],
+          "receivedName": "Rāmamohana dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-94214c2d5f62940cb10055c8",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Jñānavigraha dāsa",
+        "ru": "Гьянавиграха дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Jñānavigraha",
+        "date": "1973-04",
+        "placeIndex": 15,
+        "letterDate": "1973-04-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-94214c2d5f62940cb10055c8-letter-1973-04-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1973-04-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1973-04-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. Дата и факт проведения местного обряда отдельно не установлены. Письмо разрешает отправить чётки Реватинандане Свами, не подтверждая проведение обряда.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The date and performance of the local ceremony are not independently established. The letter permits sending the beads to Revatīnandana Svāmī, without documenting a performed rite."
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес"
+            },
+            {
+              "role": "reported_location",
+              "en": "Hamburg (legacy roster context)",
+              "ru": "Гамбург (по прежнему списку)"
+            }
+          ],
+          "receivedName": "Jñānavigraha dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-6c03926a1fa60cf4428c14dd",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Tīrthada dāsa",
+        "ru": "Тиртхада дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Tīrthada",
+        "date": "1973-04",
+        "placeIndex": 15,
+        "letterDate": "1973-04-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-6c03926a1fa60cf4428c14dd-letter-1973-04-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1973-04-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1973-04-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. Дата и факт проведения местного обряда отдельно не установлены. Письмо разрешает отправить чётки Реватинандане Свами, не подтверждая проведение обряда.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The date and performance of the local ceremony are not independently established. The letter permits sending the beads to Revatīnandana Svāmī, without documenting a performed rite."
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес"
+            },
+            {
+              "role": "reported_location",
+              "en": "Hamburg (legacy roster context)",
+              "ru": "Гамбург (по прежнему списку)"
+            }
+          ],
+          "receivedName": "Tīrthada dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-27d043b75b56fd5f575a22cf",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Hrīmatī devī dāsī",
+        "ru": "Хримати деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Hrīmatī",
+        "date": "1973-04",
+        "placeIndex": 15,
+        "letterDate": "1973-04-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-27d043b75b56fd5f575a22cf-letter-1973-04-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1973-04-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1973-04-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. Дата и факт проведения местного обряда отдельно не установлены. Письмо разрешает отправить чётки Реватинандане Свами, не подтверждая проведение обряда.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The date and performance of the local ceremony are not independently established. The letter permits sending the beads to Revatīnandana Svāmī, without documenting a performed rite."
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес"
+            },
+            {
+              "role": "reported_location",
+              "en": "Hamburg (legacy roster context)",
+              "ru": "Гамбург (по прежнему списку)"
+            }
+          ],
+          "receivedName": "Hrīmatī devī dāsī"
+        }
+      ]
+    },
+    {
+      "id": "sp-0fc4c816a436d1cd034ffc07",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Śāntimatī devī dāsī",
+        "ru": "Шантимати деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Śāntimatī",
+        "date": "1973-04",
+        "placeIndex": 15,
+        "letterDate": "1973-04-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-0fc4c816a436d1cd034ffc07-letter-1973-04-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1973-04-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1973-04-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. Дата и факт проведения местного обряда отдельно не установлены. Письмо разрешает отправить чётки Реватинандане Свами, не подтверждая проведение обряда.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The date and performance of the local ceremony are not independently established. The letter permits sending the beads to Revatīnandana Svāmī, without documenting a performed rite."
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес"
+            },
+            {
+              "role": "reported_location",
+              "en": "Hamburg (legacy roster context)",
+              "ru": "Гамбург (по прежнему списку)"
+            }
+          ],
+          "receivedName": "Śāntimatī devī dāsī"
+        }
+      ]
+    },
+    {
+      "id": "sp-8fade8d4a9db74fd81358350",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Durgama dāsa",
+        "ru": "Дургама дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Durgama",
+        "date": "1973-04",
+        "placeIndex": 15,
+        "letterDate": "1973-04-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-8fade8d4a9db74fd81358350-letter-1973-04-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1973-04-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1973-04-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. Дата и факт проведения местного обряда отдельно не установлены. Письмо разрешает отправить чётки Реватинандане Свами, не подтверждая проведение обряда.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The date and performance of the local ceremony are not independently established. The letter permits sending the beads to Revatīnandana Svāmī, without documenting a performed rite."
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес"
+            },
+            {
+              "role": "reported_location",
+              "en": "Hamburg (legacy roster context)",
+              "ru": "Гамбург (по прежнему списку)"
+            }
+          ],
+          "receivedName": "Durgama dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-7a2c4edcb15804cd4ff733e3",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Premacand dāsa",
+        "ru": "Премачанд дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Premacand",
+        "date": "1973-04",
+        "placeIndex": 15,
+        "letterDate": "1973-04-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-7a2c4edcb15804cd4ff733e3-letter-1973-04-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1973-04-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1973-04-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. В письме Premchand, в единственной записи с той же датой Premacand. Дата и факт проведения местного обряда отдельно не установлены. Письмо разрешает отправить чётки Реватинандане Свами, не подтверждая проведение обряда.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The letter spells the name Premchand; the unique roster entry with the same date uses Premacand. The date and performance of the local ceremony are not independently established. The letter permits sending the beads to Revatīnandana Svāmī, without documenting a performed rite."
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес"
+            },
+            {
+              "role": "reported_location",
+              "en": "Hamburg (legacy roster context)",
+              "ru": "Гамбург (по прежнему списку)"
+            }
+          ],
+          "receivedName": "Premacand dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-0e248e76577005a722f20511",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Kāmākṣī devī dāsī",
+        "ru": "Камакши деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Kāmākṣī",
+        "date": "1973-04",
+        "placeIndex": 15,
+        "letterDate": "1973-04-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-0e248e76577005a722f20511-letter-1973-04-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1973-04-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1973-04-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. Дата и факт проведения местного обряда отдельно не установлены. Письмо разрешает отправить чётки Реватинандане Свами, не подтверждая проведение обряда.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The date and performance of the local ceremony are not independently established. The letter permits sending the beads to Revatīnandana Svāmī, without documenting a performed rite."
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес"
+            },
+            {
+              "role": "reported_location",
+              "en": "Hamburg (legacy roster context)",
+              "ru": "Гамбург (по прежнему списку)"
+            }
+          ],
+          "receivedName": "Kāmākṣī devī dāsī"
+        }
+      ]
+    },
+    {
+      "id": "sp-585963ac9c66ce5cf2910181",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Atmavidya dāsa",
+        "ru": "Атмавидья дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Atmavidya",
+        "date": "1973-04",
+        "placeIndex": 15,
+        "letterDate": "1973-04-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-585963ac9c66ce5cf2910181-letter-1973-04-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1973-04-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1973-04-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. Дата и факт проведения местного обряда отдельно не установлены. Письмо разрешает отправить чётки Реватинандане Свами, не подтверждая проведение обряда.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The date and performance of the local ceremony are not independently established. The letter permits sending the beads to Revatīnandana Svāmī, without documenting a performed rite."
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес"
+            },
+            {
+              "role": "reported_location",
+              "en": "Hamburg (legacy roster context)",
+              "ru": "Гамбург (по прежнему списку)"
+            }
+          ],
+          "receivedName": "Atmavidya dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-4dd34d46da58e86ac286e35a",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Ama dāsa",
+        "ru": "Ама дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Ama",
+        "date": "1973-04",
+        "placeIndex": 15,
+        "letterDate": "1973-04-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-4dd34d46da58e86ac286e35a-letter-1973-04-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1973-04-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1973-04-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. Дата и факт проведения местного обряда отдельно не установлены. Письмо разрешает отправить чётки Реватинандане Свами, не подтверждая проведение обряда.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The date and performance of the local ceremony are not independently established. The letter permits sending the beads to Revatīnandana Svāmī, without documenting a performed rite."
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес"
+            },
+            {
+              "role": "reported_location",
+              "en": "Hamburg (legacy roster context)",
+              "ru": "Гамбург (по прежнему списку)"
+            }
+          ],
+          "receivedName": "Ama dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-ac36bd02a26388a9c217b2b8",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Rāmagati dāsa",
+        "ru": "Рамагати дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Rāmagati",
+        "date": "1973-04",
+        "placeIndex": 15,
+        "letterDate": "1973-04-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-ac36bd02a26388a9c217b2b8-letter-1973-04-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1973-04-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1973-04-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. Дата и факт проведения местного обряда отдельно не установлены. Письмо разрешает отправить чётки Реватинандане Свами, не подтверждая проведение обряда.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The date and performance of the local ceremony are not independently established. The letter permits sending the beads to Revatīnandana Svāmī, without documenting a performed rite."
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес"
+            },
+            {
+              "role": "reported_location",
+              "en": "Hamburg (legacy roster context)",
+              "ru": "Гамбург (по прежнему списку)"
+            }
+          ],
+          "receivedName": "Rāmagati dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-31feb42d108fe28553450991",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Giriya-dhava dāsa",
+        "ru": "Гириджа-дхава дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Giriya-dhava",
+        "date": "1973-04",
+        "placeIndex": 21,
+        "letterDate": "1973-04-21",
+        "secondLetterDate": "1974-03-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-31feb42d108fe28553450991-letter-1973-04-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1973-04-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "jd-1973-04-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. В письме дано разрешение передать чётки для чтения мантры: Сатсварупа Дас Свами. В обоих письмах от 21.04.1973 и 21.03.1974 имя Girijadhava; обе даты в старой записи Giriya-dhava. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The letter permits Satsvarūpa Dāsa Svāmī to chant on the beads. Girijadhava is the spelling in both letters dated 1973-04-21 and 1974-03-21; the roster records both dates under Giriya-dhava. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Toronto",
+              "ru": "Торонто"
+            }
+          ],
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Satsvarūpa Dāsa Svāmī",
+          "receivedName": "Giriya-dhava dāsa"
+        },
+        {
+          "id": "sp-31feb42d108fe28553450991-letter-1974-03-21-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-03-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "jd-1974-03-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует согласие Шрилы Прабхупады дать второе посвящение. Предписана передача гаятри через запись голоса гуру. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for second initiation. The letter instructs transmission of gāyatrī through the guru’s recording. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Toronto",
+              "ru": "Торонто"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-a96ad080db27fdc7d1988df5",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Tārakanātha dāsa",
+        "ru": "Тараканатха дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Tārakanātha",
+        "date": "1973-04",
+        "placeIndex": 21,
+        "letterDate": "1973-04-21",
+        "secondLetterDate": "1974-03-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-a96ad080db27fdc7d1988df5-letter-1973-04-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1973-04-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "jd-1973-04-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. В письме дано разрешение передать чётки для чтения мантры: Сатсварупа Дас Свами. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The letter permits Satsvarūpa Dāsa Svāmī to chant on the beads. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Toronto",
+              "ru": "Торонто"
+            }
+          ],
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Satsvarūpa Dāsa Svāmī",
+          "receivedName": "Tārakanātha dāsa"
+        },
+        {
+          "id": "sp-a96ad080db27fdc7d1988df5-letter-1974-03-21-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-03-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "jd-1974-03-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует согласие Шрилы Прабхупады дать второе посвящение. Предписана передача гаятри через запись голоса гуру. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for second initiation. The letter instructs transmission of gāyatrī through the guru’s recording. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Toronto",
+              "ru": "Торонто"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-4cfd17634d6fdbadebefc76a",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Dustadura dāsa",
+        "ru": "Душтадура дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Dustadura",
+        "date": "1973-04",
+        "placeIndex": 21,
+        "letterDate": "1973-04-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-4cfd17634d6fdbadebefc76a-letter-1973-04-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1973-04-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "jd-1973-04-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. В письме дано разрешение передать чётки для чтения мантры: Сатсварупа Дас Свами. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The letter permits Satsvarūpa Dāsa Svāmī to chant on the beads. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Toronto",
+              "ru": "Торонто"
+            }
+          ],
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Satsvarūpa Dāsa Svāmī",
+          "receivedName": "Dustadura dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-0c87263ec17bbe2b2d8f5aa8",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Kāśīrāma dāsa",
+        "ru": "Каширама дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Kāśīrāma",
+        "date": "1973-04",
+        "placeIndex": 21,
+        "letterDate": "1973-04-21",
+        "secondLetterDate": "1974-03-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-0c87263ec17bbe2b2d8f5aa8-letter-1973-04-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1973-04-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "jd-1973-04-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. В письме дано разрешение передать чётки для чтения мантры: Сатсварупа Дас Свами. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The letter permits Satsvarūpa Dāsa Svāmī to chant on the beads. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Toronto",
+              "ru": "Торонто"
+            }
+          ],
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Satsvarūpa Dāsa Svāmī",
+          "receivedName": "Kāśīrāma dāsa"
+        },
+        {
+          "id": "sp-0c87263ec17bbe2b2d8f5aa8-letter-1974-03-21-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-03-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "jd-1974-03-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует согласие Шрилы Прабхупады дать второе посвящение. Предписана передача гаятри через запись голоса гуру. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for second initiation. The letter instructs transmission of gāyatrī through the guru’s recording. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Toronto",
+              "ru": "Торонто"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-d47f9756bfaf533ca13bf052",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Jagatikanda devī dāsī",
+        "ru": "Джагатиканда деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Jagatikanda",
+        "date": "1973-04",
+        "placeIndex": 21,
+        "letterDate": "1973-04-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-d47f9756bfaf533ca13bf052-letter-1973-04-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1973-04-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "jd-1973-04-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. В письме дано разрешение передать чётки для чтения мантры: Сатсварупа Дас Свами. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The letter permits Satsvarūpa Dāsa Svāmī to chant on the beads. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Toronto",
+              "ru": "Торонто"
+            }
+          ],
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Satsvarūpa Dāsa Svāmī",
+          "receivedName": "Jagatikanda devī dāsī"
+        }
+      ]
+    },
+    {
+      "id": "sp-c469e0edbac01d4c07016102",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Atigarvitā devī dāsī",
+        "ru": "Атигарвита деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Atigarvitā",
+        "date": "1973-04",
+        "placeIndex": 21,
+        "letterDate": "1973-04-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-c469e0edbac01d4c07016102-letter-1973-04-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1973-04-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "jd-1973-04-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. В письме дано разрешение передать чётки для чтения мантры: Сатсварупа Дас Свами. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The letter permits Satsvarūpa Dāsa Svāmī to chant on the beads. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Toronto",
+              "ru": "Торонто"
+            }
+          ],
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Satsvarūpa Dāsa Svāmī",
+          "receivedName": "Atigarvitā devī dāsī"
+        }
+      ]
+    },
+    {
+      "id": "sp-4674bea7937170afe38be19b",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Jvarajita dāsa",
+        "ru": "Джвараджита дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Jvarajita",
+        "date": "1974-03",
+        "placeIndex": 28,
+        "letterDate": "1974-03-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-4674bea7937170afe38be19b-letter-1974-03-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-03-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "bv-1974-03-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. В письме дано разрешение передать чётки для чтения мантры: Рупануга. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The letter permits Rūpānuga to chant on the beads. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Atlanta",
+              "ru": "Атланта"
+            }
+          ],
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Rūpānuga",
+          "receivedName": "Jvarajita dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-86cd32aeec69087b4e2e12b3",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Ramaṇotsuka dāsa",
+        "ru": "Раманотсука дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Ramaṇotsuka",
+        "date": "1974-03",
+        "placeIndex": 28,
+        "letterDate": "1974-03-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-86cd32aeec69087b4e2e12b3-letter-1974-03-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-03-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "bv-1974-03-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. В письме дано разрешение передать чётки для чтения мантры: Рупануга. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The letter permits Rūpānuga to chant on the beads. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Atlanta",
+              "ru": "Атланта"
+            }
+          ],
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Rūpānuga",
+          "receivedName": "Ramaṇotsuka dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-2e28815bdfc00c328a3bf454",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Titikṣā devī dāsī",
+        "ru": "Титикша деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Titikṣā",
+        "date": "1974-03",
+        "placeIndex": 28,
+        "letterDate": "1974-03-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-2e28815bdfc00c328a3bf454-letter-1974-03-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-03-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "bv-1974-03-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. В письме дано разрешение передать чётки для чтения мантры: Рупануга. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The letter permits Rūpānuga to chant on the beads. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Atlanta",
+              "ru": "Атланта"
+            }
+          ],
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Rūpānuga",
+          "receivedName": "Titikṣā devī dāsī"
+        }
+      ]
+    },
+    {
+      "id": "sp-0877a3a05cc62126282eea45",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Phaṇāmaṇḍita dāsa",
+        "ru": "Пханамандита дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Phaṇāmaṇḍita",
+        "date": "1974-03",
+        "placeIndex": 9,
+        "letterDate": "1974-03-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-0877a3a05cc62126282eea45-letter-1974-03-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-03-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hs-1974-03-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. В письме дано разрешение передать чётки для чтения мантры: Рупануга. Дано указание или разрешение провести местный огненный обряд. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The letter permits Rūpānuga to chant on the beads. A local fire rite was instructed or permitted. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Buffalo",
+              "ru": "Буффало"
+            }
+          ],
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Rūpānuga",
+          "receivedName": "Phaṇāmaṇḍita dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-f0b03dbf9c6ceafb21d57669",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Kalpavṛkṣa dāsa",
+        "ru": "Калпаврикша дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Kalpavṛkṣa",
+        "date": "1974-03",
+        "placeIndex": 9,
+        "letterDate": "1974-03-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-f0b03dbf9c6ceafb21d57669-letter-1974-03-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-03-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hs-1974-03-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. В письме дано разрешение передать чётки для чтения мантры: Рупануга. Дано указание или разрешение провести местный огненный обряд. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The letter permits Rūpānuga to chant on the beads. A local fire rite was instructed or permitted. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Buffalo",
+              "ru": "Буффало"
+            }
+          ],
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Rūpānuga",
+          "receivedName": "Kalpavṛkṣa dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-45ddfdb33b43be423617ea12",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Muktakeśa dāsa",
+        "ru": "Муктакеша дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Muktakeśa",
+        "date": "1974-03",
+        "placeIndex": 9,
+        "letterDate": "1974-03-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-45ddfdb33b43be423617ea12-letter-1974-03-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-03-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hs-1974-03-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. В письме дано разрешение передать чётки для чтения мантры: Рупануга. Дано указание или разрешение провести местный огненный обряд. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The letter permits Rūpānuga to chant on the beads. A local fire rite was instructed or permitted. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Buffalo",
+              "ru": "Буффало"
+            }
+          ],
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Rūpānuga",
+          "receivedName": "Muktakeśa dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-e0f7c0e2d08b0807fef03944",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Siladitya devī dāsī",
+        "ru": "Шиладитья деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Siladitya",
+        "date": "1974-03",
+        "placeIndex": 9,
+        "letterDate": "1974-03-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-e0f7c0e2d08b0807fef03944-letter-1974-03-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-03-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hs-1974-03-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. В письме дано разрешение передать чётки для чтения мантры: Рупануга. Дано указание или разрешение провести местный огненный обряд. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The letter permits Rūpānuga to chant on the beads. A local fire rite was instructed or permitted. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Buffalo",
+              "ru": "Буффало"
+            }
+          ],
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Rūpānuga",
+          "receivedName": "Siladitya devī dāsī"
+        }
+      ]
+    },
+    {
+      "id": "sp-9df8b011f5e6b82eaeb3d10b",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Kāmyā devī dāsī",
+        "ru": "Камья деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Kāmyā",
+        "date": "1974-03",
+        "placeIndex": 9,
+        "letterDate": "1974-03-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-9df8b011f5e6b82eaeb3d10b-letter-1974-03-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-03-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hs-1974-03-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. В письме дано разрешение передать чётки для чтения мантры: Рупануга. Дано указание или разрешение провести местный огненный обряд. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The letter permits Rūpānuga to chant on the beads. A local fire rite was instructed or permitted. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Buffalo",
+              "ru": "Буффало"
+            }
+          ],
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Rūpānuga",
+          "receivedName": "Kāmyā devī dāsī"
+        }
+      ]
+    },
+    {
+      "id": "sp-5597e0e806505595f967df4d",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Padmahara devī dāsī",
+        "ru": "Падмахара деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Padmahara",
+        "date": "1974-03",
+        "placeIndex": 9,
+        "letterDate": "1974-03-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-5597e0e806505595f967df4d-letter-1974-03-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-03-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hs-1974-03-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. В письме дано разрешение передать чётки для чтения мантры: Рупануга. Дано указание или разрешение провести местный огненный обряд. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The letter permits Rūpānuga to chant on the beads. A local fire rite was instructed or permitted. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Buffalo",
+              "ru": "Буффало"
+            }
+          ],
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Rūpānuga",
+          "receivedName": "Padmahara devī dāsī"
+        }
+      ]
+    },
+    {
+      "id": "sp-91d5512f34baa1e7ec642cb7",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Kṛpāmaya dāsa",
+        "ru": "Крипамая дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Kṛpāmaya",
+        "date": "1973-04",
+        "placeIndex": 1,
+        "secondLetterDate": "1974-03-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-91d5512f34baa1e7ec642cb7-letter-1974-03-21-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-03-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hs-1974-03-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует согласие Шрилы Прабхупады дать второе посвящение. Предписана передача гаятри через запись голоса гуру. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for second initiation. The letter instructs transmission of gāyatrī through the guru’s recording. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Buffalo",
+              "ru": "Буффало"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-f754fa71514a371a41176569",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Gopīnāthā devī dāsī",
+        "ru": "Гопинатха деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Gopīnāthā",
+        "date": "1973",
+        "placeIndex": 18,
+        "secondLetterDate": "1974-03-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-f754fa71514a371a41176569-letter-1974-03-21-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-03-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hs-1974-03-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует согласие Шрилы Прабхупады дать второе посвящение. Предписана передача гаятри через запись голоса гуру. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for second initiation. The letter instructs transmission of gāyatrī through the guru’s recording. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Buffalo",
+              "ru": "Буффало"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-ca61b4cefbd975087b0ab58a",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Dhaneśvara dāsa",
+        "ru": "Дханешвара дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Dhaneśvara",
+        "date": "1974-03",
+        "placeIndex": 39,
+        "letterDate": "1974-03-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-ca61b4cefbd975087b0ab58a-letter-1974-03-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-03-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "am-1974-03-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. В письме дано разрешение передать чётки для чтения мантры: Рупануга. Дано указание или разрешение провести местный огненный обряд. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The letter permits Rūpānuga to chant on the beads. A local fire rite was instructed or permitted. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Gainesville",
+              "ru": "Гейнсвилл"
+            }
+          ],
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Rūpānuga",
+          "receivedName": "Dhaneśvara dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-5e7e7e081cf7fdbf53df61ce",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Candrt devī dāsī",
+        "ru": "Чандрт деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Candrt",
+        "date": "1974-03",
+        "placeIndex": 39,
+        "letterDate": "1974-03-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-5e7e7e081cf7fdbf53df61ce-letter-1974-03-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-03-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "am-1974-03-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. В письме дано разрешение передать чётки для чтения мантры: Рупануга. Дано указание или разрешение провести местный огненный обряд. Написание Candrt соответствует транскрипции VedaBase; оригинал рукописи пока не сверен. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The letter permits Rūpānuga to chant on the beads. A local fire rite was instructed or permitted. The spelling Candrt is reproduced from the VedaBase transcription; the original manuscript has not been checked. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Gainesville",
+              "ru": "Гейнсвилл"
+            }
+          ],
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Rūpānuga",
+          "receivedName": "Candrt devī dāsī"
+        }
+      ]
+    },
+    {
+      "id": "sp-7a9d8f3c5650fc0488b995ed",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Nāgarī devī dāsī",
+        "ru": "Нагари деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Nāgarī",
+        "date": "1974-03",
+        "placeIndex": 39,
+        "letterDate": "1974-03-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-7a9d8f3c5650fc0488b995ed-letter-1974-03-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-03-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "am-1974-03-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. В письме дано разрешение передать чётки для чтения мантры: Рупануга. Дано указание или разрешение провести местный огненный обряд. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The letter permits Rūpānuga to chant on the beads. A local fire rite was instructed or permitted. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Gainesville",
+              "ru": "Гейнсвилл"
+            }
+          ],
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Rūpānuga",
+          "receivedName": "Nāgarī devī dāsī"
+        }
+      ]
+    },
+    {
+      "id": "sp-16ab87e57f747cc87c610cd6",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Devagiri dāsa",
+        "ru": "Девагири дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Devagiri",
+        "date": "1974-03",
+        "placeIndex": 6,
+        "letterDate": "1974-03-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-16ab87e57f747cc87c610cd6-letter-1974-03-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-03-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "bh-1974-03-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. В письме дано разрешение передать чётки для чтения мантры: Джагадиша. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The letter permits Jagadīśa to chant on the beads. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Vancouver",
+              "ru": "Ванкувер"
+            }
+          ],
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Jagadīśa",
+          "receivedName": "Devagiri dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-f5becacb1b4b8d1c8f132d53",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Prabhupāda dāsa",
+        "ru": "Прабхупада дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Prabhupāda",
+        "date": "1973-03",
+        "placeIndex": 6,
+        "secondLetterDate": "1974-03-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-f5becacb1b4b8d1c8f132d53-letter-1974-03-21-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-03-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "bh-1974-03-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует согласие Шрилы Прабхупады дать второе посвящение. Предписана передача гаятри через запись голоса гуру. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for second initiation. The letter instructs transmission of gāyatrī through the guru’s recording. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Vancouver",
+              "ru": "Ванкувер"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-f4d8804be586a45050c26977",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Ṛddha dāsa",
+        "ru": "Риддха дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Ṛddha",
+        "date": "1973-01",
+        "placeIndex": 6,
+        "secondLetterDate": "1974-03-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-f4d8804be586a45050c26977-letter-1974-03-21-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-03-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "bh-1974-03-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует согласие Шрилы Прабхупады дать второе посвящение. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for second initiation. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Vancouver",
+              "ru": "Ванкувер"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-5662ba221e6b58fa5d67453d",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Kaṁsahantā dāsa",
+        "ru": "Камсаханта дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Kaṁsahantā",
+        "date": "1974-03",
+        "placeIndex": 21,
+        "letterDate": "1974-03-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-5662ba221e6b58fa5d67453d-letter-1974-03-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-03-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "jd-1974-03-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. В письме дано разрешение передать чётки для чтения мантры: Джагадиша. Дано указание или разрешение провести местный огненный обряд. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The letter permits Jagadīśa to chant on the beads. A local fire rite was instructed or permitted. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Toronto",
+              "ru": "Торонто"
+            }
+          ],
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Jagadīśa",
+          "receivedName": "Kaṁsahantā dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-71fe6db3c8ee080369bc4308",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Lokadṛṣṭi devī dāsī",
+        "ru": "Локадришти деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Lokadṛṣṭi",
+        "date": "1974-03",
+        "placeIndex": 21,
+        "letterDate": "1974-03-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-71fe6db3c8ee080369bc4308-letter-1974-03-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-03-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "jd-1974-03-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. В письме дано разрешение передать чётки для чтения мантры: Джагадиша. Дано указание или разрешение провести местный огненный обряд. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The letter permits Jagadīśa to chant on the beads. A local fire rite was instructed or permitted. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Toronto",
+              "ru": "Торонто"
+            }
+          ],
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Jagadīśa",
+          "receivedName": "Lokadṛṣṭi devī dāsī"
+        }
+      ]
+    },
+    {
+      "id": "sp-71ff8e00cee7cd608018d051",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Duryodhanaguru dāsa",
+        "ru": "Дурьодханагуру дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Duryodhanaguru",
+        "date": "1974-03",
+        "placeIndex": 21,
+        "letterDate": "1974-03-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-71ff8e00cee7cd608018d051-letter-1974-03-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-03-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "jd-1974-03-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. В письме дано разрешение передать чётки для чтения мантры: Джагадиша. Дано указание или разрешение провести местный огненный обряд. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The letter permits Jagadīśa to chant on the beads. A local fire rite was instructed or permitted. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Toronto",
+              "ru": "Торонто"
+            }
+          ],
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Jagadīśa",
+          "receivedName": "Duryodhanaguru dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-b3dadf116fa5194e44df5f9f",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Nandikeśvara dāsa",
+        "ru": "Нандикешвара дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Nandikeśvara",
+        "date": "1974-03",
+        "placeIndex": 84,
+        "letterDate": "1974-03-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-b3dadf116fa5194e44df5f9f-letter-1974-03-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-03-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "jd-1974-03-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Regina",
+              "ru": "Реджайна"
+            }
+          ],
+          "receivedName": "Nandikeśvara dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-777c7ed1b60e2f42588ab9d1",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Mandari devī dāsī",
+        "ru": "Мандари деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Mandari",
+        "date": "1974-03",
+        "placeIndex": 84,
+        "letterDate": "1974-03-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-777c7ed1b60e2f42588ab9d1-letter-1974-03-21-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-03-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "jd-1974-03-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует принятие Шрилой Прабхупадой в ученики для первого посвящения. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for first initiation. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Regina",
+              "ru": "Реджайна"
+            }
+          ],
+          "receivedName": "Mandari devī dāsī"
+        }
+      ]
+    },
+    {
+      "id": "sp-f19724278580225bb2ba3b12",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Śukra dāsa",
+        "ru": "Шукра дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Śukra",
+        "date": "1973-09",
+        "placeIndex": 4,
+        "secondLetterDate": "1974-03-21"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-f19724278580225bb2ba3b12-letter-1974-03-21-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-03-21",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "jd-1974-03-21"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмо фиксирует согласие Шрилы Прабхупады дать второе посвящение. Предписана передача гаятри через запись голоса гуру. Дата и факт проведения местного обряда отдельно не установлены.",
+            "en": "The letter records Śrīla Prabhupāda’s acceptance for second initiation. The letter instructs transmission of gāyatrī through the guru’s recording. The date and performance of the local ceremony are not independently established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Toronto",
+              "ru": "Торонто"
+            }
+          ]
+        }
+      ]
     }
   ],
   "unresolved": [
@@ -1990,6 +4283,36 @@
         "date": "1975-12",
         "placeIndex": 60,
         "letterDate": "1975-12-11"
+      }
+    },
+    {
+      "id": "hd-1973-04-21-uktal",
+      "teacher": "srila-prabhupada",
+      "nameAsWritten": "Uktal",
+      "sources": [
+        "hd-1973-04-21"
+      ],
+      "reason": "Name differs from the plausible Hamburg roster row with this date; independently corroborate identification before attaching.",
+      "candidateRoster": {
+        "spiritualName": "Utkala",
+        "date": "1973-04",
+        "placeIndex": 15,
+        "letterDate": "1973-04-21"
+      }
+    },
+    {
+      "id": "hd-1973-04-21-gobhata",
+      "teacher": "srila-prabhupada",
+      "nameAsWritten": "Gobhata",
+      "sources": [
+        "hd-1973-04-21"
+      ],
+      "reason": "Name differs from the plausible Hamburg roster row with this date; independently corroborate identification before attaching.",
+      "candidateRoster": {
+        "spiritualName": "Gobhatta",
+        "date": "1973-04",
+        "placeIndex": 15,
+        "letterDate": "1973-04-21"
       }
     }
   ]
