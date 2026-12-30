@@ -1,0 +1,14 @@
+
+── /bn/lineage 390: движок закрылся (page.evaluate: Target crashed ), меряю ещё раз
+
+══ /bn/lineage 390 · экранов 38.8 · находок 0 · 53 с
+
+══ /ru/lineage 390 · экранов 39.9 · находок 1 · 51 с
+  пустота: 1
+    после «mds-pin.mds-earth > mds-pin.mds-earth» ×1 | 294 точек, дальше «dāsa» [снизу ; сверху mds-scene:60; внутри mds-words=192 mds-head=64 SPAN=33 SPAN=33]
+
+══ /lineage 390 · экранов 39.7 · находок 0 · 50 с
+
+══ /hi/lineage 390 · экранов 39.1 · находок 1 · 50 с
+  слово разорвано по дефису: 1
+    mds-tale-row.mds-reveal > P ×1 | राधा- / दामोदर
