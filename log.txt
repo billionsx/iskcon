@@ -1,0 +1,35 @@
+
+══ /srila-prabhupada 820 · экранов 22.7 · находок 16 · 32 с
+  буквы вне таблицы: 4
+    b-sp-twelve > DT 114.799995/114.800003 -5.166 ×4 | 100+
+    b-sp-twelve > DT 62.32/62.32 -2.8044 ×1 | 55,314,000
+    b-sp-never > sp-big 101.68/99.646393 -4.5756 ×1 | “I will never die.
+    b-sp-life > H3 168/168 -7.56 ×1 | 1965
+  слова на словах: 3
+    b-sp-lands > B ×6 | San Francisco + Moscow
+    b-sp-lands > SPAN ×6 | Golden Gate Park, February 1967 + Red Square, June 1971
+    b-sp-life > BUTTON ×8 | Whole year + August 15
+  снимок мягкий: 6
+    /media/persona/prabhupada/danda-640.webp ×1 | sp-stand > IMG 0.62
+    /media/persona/prabhupada/jagannath-960.webp ×1 | b-sp-lands > IMG 0.50
+    /media/persona/prabhupada/moscow-960.webp ×1 | b-sp-lands > IMG 0.42
+    /media/persona/prabhupada/schiphol-960.webp ×1 | b-sp-lands > IMG 0.49
+    /media/persona/prabhupada/walk-960.webp ×1 | b-sp-lands > IMG 0.56
+    /media/persona/prabhupada/samadhi-960.webp ×1 | sp-samadhi > IMG 0.61
+  пустота: 3
+    после «His Divine Grace Abhay Caraṇāravinda Bhaktived» ×1 | 1381 точек, дальше «A park bench in New York, 1965»
+    после «The seven purposes of ISKCON, July 1966» ×1 | 4469 точек, дальше «b-sp-lands > PICTURE»
+    после «Fourteen times around the earth» ×1 | 499 точек, дальше «“At 1:00 A.M., when no one else was up and it »
+
+══ /jagannatha-das-babaji 820 · экранов 12.4 · находок 6 · 16 с
+  нет поля у края: 3
+    b-jd-dance > SPAN ×5 | nitāi ki nāma eneche re
+    b-jd-dance > dim ×3 | “Oh, what is this Name that
+    b-jd-dance > EM ×3 | Nitāi has brought
+  снимок мягкий: 2
+    /media/persona/jagannatha-dasa-babaji/portrait-601.webp ×1 | jd-face > IMG 0.72
+    /media/persona/jagannatha-dasa-babaji/yogapitha-640.webp ×1 | b-jd-lustre > IMG 0.54
+  пустота: 1
+    после «The Gaṅgā at Navadvīpa today» ×1 | 308 точек, дальше «They reached the birthplace and began to dance»
+
+══ /disciples 820 · экранов 5.1 · находок 0 · 8 с
