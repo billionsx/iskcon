@@ -1,0 +1,12 @@
+bash job3.sh volna tsu d 220 1.1
+bash job3.sh planeta planet d 180 1.2
+bash job3.sh volna tsu m 220 1.1
+bash job3.sh planeta planet m 180 1.2
+bash job3.sh volna wave d 150 1.1
+bash job3.sh volna tsuloop d 180 1.1
+bash job3.sh volna wave m 150 1.1
+bash job3.sh planeta planetloop d 180 1.2
+bash job3.sh volna tsuloop m 180 1.1
+bash job3.sh volna waveloop d 180 1.1
+bash job3.sh planeta planetloop m 180 1.2
+bash job3.sh volna waveloop m 180 1.1
