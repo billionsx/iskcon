@@ -122,6 +122,7 @@ async function tongues(live) {
     out.push(...shown.map(([s, ps]) => `нет слов на языке ${l} (${[...ps].map((p) => "/" + p).join(", ")}): ${s.slice(0, 100)}`)); console.log(`${l}: не переведено ${lack.size}, из них на открытых страницах ${shown.length}`);
     if (to > 0) { const e = set("en"); await new Promise((r) => setTimeout(r, 20)); fs.writeFileSync(path.join(process.argv[to + 1], `lack.${l}.json`), JSON.stringify([...lack].map(([ru, ps]) => ({ ru, en: e.canon.own(ru), pages: [...ps] })), null, 1)); }
   }
+  if (out.length) out.push("каждой строке выше нужен перевод в src/dhama/hi.json и bn.json (слова меню и phrase() в menu/words.*.json): CLAUDE.md, «Четыре языка»; имена по docs/dhama/names.md");
   void en; return out;
 }
 const ODD = [];

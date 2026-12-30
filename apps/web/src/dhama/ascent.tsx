@@ -10,6 +10,7 @@
 import { easel } from "./gauge";
 import { clamp, glow, smooth, stamp, type Draw } from "./stage";
 import { t as word, tongue } from "./lang";
+import { clusters } from "./type";
 import earth from "./worlds/earth.webp"; import fire from "./worlds/fire.webp"; import wheel from "./worlds/wheel.webp"; import mahar from "./worlds/mahar.webp"; import satya from "./worlds/satya.webp"; import egg from "./worlds/egg.webp"; import river from "./worlds/river.webp"; import light from "./worlds/light.webp"; import shiva from "./worlds/shiva.webp"; import vaikuntha from "./worlds/vaikuntha.webp"; import ayodhya from "./worlds/ayodhya.webp"; import dvaraka from "./worlds/dvaraka.webp"; import goloka from "./worlds/goloka.webp"; import lower from "./worlds/lower.webp";
 
 type G = CanvasRenderingContext2D; const TAU = Math.PI * 2;
@@ -49,7 +50,7 @@ function letters(g: G, A: number, B: number, lift: number, most: number, two: bo
   const angle = (s: number) => { let i = 1; while (i < n && tab[i] < s) i++; const k = (s - tab[i - 1]) / Math.max(1e-3, tab[i] - tab[i - 1]); return -EDGE + (2 * EDGE * (i - 1 + k)) / n; };
   const rows = halves.map((h) => h.map((names): Row => {
     const text = names.join(" "), len = g.measureText(text).width, from = (L - len) / 2, gap = g.measureText(" ").width; let at = 0; const cut = (s: number) => W / 2 + A * Math.sin(angle(s)); const marks = names.map((x) => { const a = from + g.measureText(text.slice(0, at)).width, b = a + g.measureText(x).width; at += x.length + 1; return { x0: cut(a - gap / 2), x1: cut(b + gap / 2), s: (a + b) / 2 }; }); marks[0].x0 = 0; marks[marks.length - 1].x1 = W;
-    const make = (color: string) => { const c = easel(); c.width = Math.ceil(W * d); c.height = Math.ceil(H * d); const e = c.getContext("2d")!; e.scale(d, d); e.font = font(f); e.textAlign = "center"; e.textBaseline = "alphabetic"; e.fillStyle = color; [...text].forEach((x, i) => { if (x === " ") return; const a = angle(from + g.measureText(text.slice(0, i)).width + g.measureText(x).width / 2), [px, py] = pt(a); e.save(); e.translate(W / 2 + px, mid + py); e.rotate(Math.atan2(-B * Math.sin(a) - lift / (2 * EDGE), A * Math.cos(a))); e.fillText(x, 0, f * 0.34); e.restore(); }); return c; };
+    const make = (color: string) => { const c = easel(); c.width = Math.ceil(W * d); c.height = Math.ceil(H * d); const e = c.getContext("2d")!; e.scale(d, d); e.font = font(f); e.textAlign = "center"; e.textBaseline = "alphabetic"; e.fillStyle = color; clusters(text).forEach(([x, i]) => { if (x === " ") return; const a = angle(from + g.measureText(text.slice(0, i)).width + g.measureText(x).width / 2), [px, py] = pt(a); e.save(); e.translate(W / 2 + px, mid + py); e.rotate(Math.atan2(-B * Math.sin(a) - lift / (2 * EDGE), A * Math.cos(a))); e.fillText(x, 0, f * 0.34); e.restore(); }); return c; };
     return { f, from, len, names: marks, art: [make("rgb(206,212,232)"), make("rgb(255,214,134)")] };
   }));
   return (road = { key, rows, f, tab, L, W, H, mid });
