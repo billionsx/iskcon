@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { BOOKS, bookFullTitle } from "../books";
 import { bookPath, chapterPath } from "../bookPath";
-import { BASE, LANG, tx } from "../i18n";
+import { BASE, LANG, tx, tie } from "../i18n";
 import { api } from "../api";
 import { shelf } from "./shell";
 
@@ -43,7 +43,7 @@ export default function LibSide({ tabs, tab, work, path, go, foot }: { tabs: rea
       <nav aria-label={tx("Разделы")}>{tabs.map((t) => <button key={t.id} type="button" className="lib-row" aria-current={!work && tab === t.id ? "page" : undefined} onClick={() => go(t.href)}><Ic src={t.src} /><span>{t.label}</span></button>)}</nav>
       {work ? <Contents work={work} path={path} go={go} /> : (
         <div className="lib-toc">
-          {shelf().map((g) => <div key={g.group.id}><h3>{g.group.name[LANG]}</h3>{g.works.map((w) => <button key={w} type="button" className="lib-ch" onClick={() => go(bookPath(w))}><span>{bookFullTitle(BOOKS[w])}</span></button>)}</div>)}
+          {shelf().map((g) => <div key={g.group.id}><h3>{tie(g.group.name[LANG])}</h3>{g.works.map((w) => <button key={w} type="button" className="lib-ch" onClick={() => go(bookPath(w))}><span>{bookFullTitle(BOOKS[w])}</span></button>)}</div>)}
         </div>
       )}
       <div className="lib-foot">{foot}</div>

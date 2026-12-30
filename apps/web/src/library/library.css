@@ -8,7 +8,7 @@
   --rd-line: var(--color-hairline); --rd-fill: var(--color-fill-1); --rd-bar: var(--color-bg);   /* шапка непрозрачна: текст под ней не просвечивает */
 }
 :root[data-theme='dark'] {
-  --rd-gold: #d9b935; --rd-ink3: rgba(235, 235, 245, 0.45);
+  --rd-gold: #d9b935; --rd-ink3: rgba(235, 235, 245, 0.56);
   --sheet-bg: rgba(28, 28, 30, 0.86); --sheet-card: rgba(58, 58, 60, 0.92); --sheet-line: rgba(235, 235, 245, 0.14); --sheet-grab: rgba(235, 235, 245, 0.3);
 }
 /* Печать — книжная гарнитура утверждённого образца приложения (globals.css, .pdf-doc-page); запасная — своя, с полной диакритикой. */
@@ -138,7 +138,7 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
   .bk { min-height: 100%; }
   .bk-body { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 28px; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
   .bk-hero { grid-row: 1 / 3; position: sticky; top: 60px; align-self: start; padding: 2px 0 24px !important; }
-  .bk-hero article h3 { font-size: var(--t-sub) !important; line-height: var(--l-sub) !important; letter-spacing: var(--k-sub) !important; font-weight: 600 !important; white-space: normal !important; }
+  .bk-hero article :is(h1, h3) { font-size: var(--t-sub) !important; line-height: var(--l-sub) !important; letter-spacing: var(--k-sub) !important; font-weight: 600 !important; white-space: normal !important; }
   .bk-tab { min-width: 0; padding-bottom: 40px; }
 
   /* чтение: мера строки, крупнее текст */
@@ -186,3 +186,22 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 /* Стих, у которого нет свободного перевода: раздел «Перевод» не показываем. */
 .lib-own [data-empty] { display: none; }
 @media (min-width: 735px) { .lib-own .lib-grid article:not(.lib-card) { aspect-ratio: 5 / 7 !important; } .lib-own .lib-grid article h3 { font-size: var(--t-strip) !important; line-height: var(--l-strip) !important; letter-spacing: var(--k-strip) !important; } }      /* длинное название не ложится на лицо и на печатный титул */
+
+/* ── Буквы экранов библиотеки: таблица iOS целиком (размер, высота строки, расстояние), вес 600 и 400, как на всём сайте.
+   Экраны общие с приложением, размеры стоят в них самих: здесь к каждому размеру приставлены его строка и расстояние. ── */
+html:not(.lib-print) .lib [style*="--text-display"] { line-height: var(--lh-display) !important; letter-spacing: var(--ls-display) !important; }
+html:not(.lib-print) .lib [style*="--text-title1"] { line-height: var(--lh-title1) !important; letter-spacing: var(--ls-title1) !important; }
+html:not(.lib-print) .lib [style*="--text-title2"] { line-height: var(--lh-title2) !important; letter-spacing: var(--ls-title2) !important; }
+html:not(.lib-print) .lib [style*="--text-title3"] { line-height: var(--lh-title3) !important; letter-spacing: var(--ls-title3) !important; }
+html:not(.lib-print) .lib :is([style*="--text-body"], [style*="--text-headline"]) { line-height: var(--lh-body) !important; letter-spacing: var(--ls-body) !important; }
+html:not(.lib-print) .lib [style*="--text-callout"] { line-height: var(--lh-callout) !important; letter-spacing: var(--ls-callout) !important; }
+html:not(.lib-print) .lib [style*="--text-subhead"] { line-height: var(--lh-subhead) !important; letter-spacing: var(--ls-subhead) !important; }
+html:not(.lib-print) .lib [style*="--text-footnote"] { line-height: var(--lh-footnote) !important; letter-spacing: var(--ls-footnote) !important; }
+html:not(.lib-print) .lib [style*="--text-caption"] { line-height: var(--lh-caption) !important; letter-spacing: var(--ls-caption) !important; }
+html:not(.lib-print) .lib [style*="--text-caption2"] { line-height: var(--lh-caption2) !important; letter-spacing: var(--ls-caption2) !important; }
+html:not(.lib-print) .lib :is([style*="font-weight: 700"], [style*="font-weight: 800"], .t-kicker, .t-kicker2, .rd-h, h1, h2) { font-weight: 600 !important; }
+html:not(.lib-print) .lib [style*="font-weight: 500"] { font-weight: 400 !important; }
+.lib :is(.t-kicker, .t-kicker2) { text-transform: none; }
+.lib .gtab-lbl { font-weight: 600; letter-spacing: -0.1px; line-height: 12px; }   /* подпись вкладки iOS: 10/12 */
+.lib button[style*="background: var(--color-gold)"] { color: #1d1d1f !important; }   /* белое по золоту не читалось: 2,2 к 1 */
+.lib [style*="text-transform: uppercase"] { text-transform: none !important; }

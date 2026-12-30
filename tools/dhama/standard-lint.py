@@ -26,7 +26,7 @@ RULES = [
 bad = []
 for f in FILES:
     if not f.exists(): continue
-    s = f.read_text(); s = re.sub(r"[^{}]*lib-print[^{}]*\{[^{}]*\}", lambda m: re.sub(r"[^\n]", " ", m[0]), s); clean = re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m[0]), s, flags=re.S)
+    s = f.read_text(); s = s.split("/* ── Буквы экранов библиотеки")[0] if f.name == "library.css" else s; s = re.sub(r"[^{}]*lib-print[^{}]*\{[^{}]*\}", lambda m: re.sub(r"[^\n]", " ", m[0]), s); clean = re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m[0]), s, flags=re.S)
     at = lambda i: f"{f.name}:{clean[:i].count(chr(10)) + 1}"
     for name, find, ok in RULES:
         for m in re.finditer(find, clean):

@@ -55,3 +55,5 @@ export const foreign = (s?: string | null): boolean => LIB && !!s && (LANG === "
 export const offBase = (path: string): string => path.replace(/^https?:\/\/[^/]+/, "").replace(AT, "") || "/";
 /** Сохранённый адрес на языке открытой страницы. */
 export const onBase = (path: string): string => (LIB ? (BASE + offBase(path)).replace(/\/+$/, "") || BASE : path);
+/** Предлог не остаётся в конце строки: только на сайте Махабхава Дхамы, приложение показывает слова как есть. */
+export const tie = (x: string): string => (LIB ? x.replace(/(^|[\s«„(])([А-Яа-яЁё]{1,2}|для|при|над|под|без|про|или) (?=\S)/g, "$1$2\u00a0") : x);

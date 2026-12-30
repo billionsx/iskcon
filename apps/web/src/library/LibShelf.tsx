@@ -5,7 +5,7 @@ import { BookHeroCard } from "../BookHeroCard";
 import { ContinueShelf, ReadingGoalCard } from "../BooksHub";
 import { readingMinutesToday, recentReadings } from "../reading";
 import { bookPath } from "../bookPath";
-import { LANG, baseOf, tx } from "../i18n";
+import { LANG, baseOf, tx, tie } from "../i18n";
 import { HubEmpty, HubHeader, HubSearch } from "../ui/HubHeader";
 import { FilterChips } from "../ui/nav4";
 import { SHELF_NAME, own, elsewhere, facts, shelf, waiting } from "./shell";
@@ -41,7 +41,7 @@ export default function LibShelf({ group, onGroup, onNavigate, onBookMenu, flash
   return (<>
     <div className={own ? "lib-shelf lib-long" : "lib-shelf"}>
       {tools && <div className="lib-tools">{tools}</div>}
-      <HubHeader eyebrow={tx("Библиотека")} title={SHELF_NAME} />
+      <HubHeader eyebrow={tx("Библиотека")} title={tie(SHELF_NAME)} />
       <HubSearch value={q} onChange={setQ} placeholder={tx("Название книги")} ariaLabel={tx("Поиск по библиотеке")} onSubmit={() => { if (list[0]) onNavigate(bookPath(list[0])); }} />
       {groups.length > 1 && <FilterChips ariaLabel={tx("Разделы")} active={group} onChange={onGroup} items={[{ id: "all", label: tx("Все"), count: all.length }, ...groups.map((g) => ({ id: g.group.id, label: g.group.name[LANG], count: g.works.length }))]} />}
       {!w && group === "all" && <div className="lib-today">{recent.length > 0 && <ContinueShelf items={recent} onOpenPath={onNavigate} />}</div>}
