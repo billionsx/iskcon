@@ -1,0 +1,29 @@
+name: tongues-src (живой текст презентации и подлинники стихов для хинди и бенгали)
+# Разовый снимок: слова главной из живой базы и бенгальские подлинники «Чаритамриты» и «Бхагаваты» (старые книги, права свободны). Ничего не публикует.
+on: { push: { branches: [tongues/src] } }
+permissions: { contents: write }
+jobs:
+  take:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - env: { CF: "${{ secrets.CLOUDFLARE_API_TOKEN }}", TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p /tmp/o && curl -s -A "Mozilla/5.0" "https://mahabhava.com/api/content/detail?slug=-mahabhava" -o /tmp/o/live.json
+          python3 - <<'PY'
+          import os, json, urllib.request, gzip
+          CF=os.environ["CF"]; D1="https://api.cloudflare.com/client/v4/accounts/d5cbe19470dc38599873eabfe148e6d1/d1/database/6226aded-dd03-4e74-977f-9cd0b509e73d/query"
+          def q(sql):
+              r=urllib.request.Request(D1, data=json.dumps({"sql":sql}).encode(), headers={"Authorization":f"Bearer {CF}","Content-Type":"application/json"})
+              return json.loads(urllib.request.urlopen(r, timeout=120).read())["result"][0]["results"]
+          print(q("SELECT work_id, COUNT(*) n, SUM(length(COALESCE(devanagari,''))>0) o, SUM(length(COALESCE(translit,''))>0) t FROM verses GROUP BY work_id"))
+          for w in ("cc","cb","cm","bs","ggd"):
+              rows=[]; off=0
+              while True:
+                  x=q(f"SELECT v.id, v.ref, v.devanagari AS own, v.translit AS lat, d.number AS ch, p.number AS part FROM verses v LEFT JOIN divisions d ON d.id=v.division_id LEFT JOIN divisions p ON p.id=d.parent_id WHERE v.work_id='{w}' ORDER BY v.rowid LIMIT 3000 OFFSET {off}")
+                  rows+=x; off+=3000
+                  if len(x)<3000: break
+              print(w,len(rows),rows[:1]); gzip.open(f"/tmp/o/{w}.json.gz","wt").write(json.dumps(rows,ensure_ascii=False))
+          PY
+          cd /tmp/o && ls -la && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Снимок для хинди и бенгали [skip ci]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" HEAD:refs/heads/tongues/src-out
