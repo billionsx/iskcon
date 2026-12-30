@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+film/out2/
+film/web/
+film/a/*.npz
+film/a/sheet*
+film/e2/strip.npy
