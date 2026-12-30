@@ -1,0 +1,627 @@
+{
+  "schemaVersion": 1,
+  "stage": "research-not-public",
+  "sources": {
+    "sp-iskcon": {
+      "title": "ISKCON: Srila Prabhupada",
+      "url": "https://iskcon.org/srila-prabhupada/",
+      "kind": "official_biography"
+    },
+    "sp-poddar": {
+      "title": "Śrīla Prabhupāda: letter to Hanuman Prasad Poddar",
+      "url": "https://vedabase.io/en/library/letters/letter-to-hanuman-prasad-poddar-2/",
+      "kind": "primary_letter"
+    },
+    "sp-initiation": {
+      "title": "Śrīla Prabhupāda-līlā: Satsvarūpa dāsa Gosvāmī, initiation in Allahabad",
+      "url": "https://srilaprabhupadalila.org/read/SPT326",
+      "kind": "biographical_account"
+    },
+    "sp-sannyasa-memory": {
+      "title": "Śrīla Prabhupāda: conversation, Vṛndāvana, 3 October 1976",
+      "url": "https://www.vanisource.org/wiki/761003_-_Conversation_-_Vrndavana",
+      "kind": "primary_transcript"
+    },
+    "sp-sannyasa-date": {
+      "title": "Śrīla Prabhupāda-līlā: Keśavajī Gauḍīya Maṭha",
+      "url": "https://srilaprabhupadalila.org/read/SPFROOM_0469",
+      "kind": "official_biography"
+    },
+    "nityananda-letter": {
+      "title": "Śrīla Prabhupāda: letter to Nityānanda, Los Angeles, 6 March 1970",
+      "url": "https://prabhupadabooks.com/letters/los_angeles/march/06/1970/nityananda",
+      "kind": "primary_letter"
+    },
+    "prthu-letter": {
+      "title": "Śrīla Prabhupāda: letter to Pṛthu, 28 August 1970",
+      "url": "https://vedabase.io/en/library/letters/letter-to-prthu/",
+      "kind": "primary_letter"
+    },
+    "bc-official": {
+      "title": "Bhakti Charu Swami: official biographical page",
+      "url": "https://bhakticharuswami.com/about-bhakti-charu-swami/",
+      "kind": "official_biography"
+    },
+    "bc-obituary": {
+      "title": "ISKCON News: Bhakti Charu Swami passes away",
+      "url": "https://iskconnews.org/beloved-iskcon-guru-and-gbc-member-bhakti-charu-swami-passes-away/",
+      "kind": "official_obituary"
+    },
+    "bc-memory": {
+      "title": "Bhakti Charu Swami Archives: Srila Prabhupada’s Guidance, Part 1",
+      "url": "https://bhakticharuswamiarchives.com/transcripts/seminars/srila-prabhupadas-guidance/part-1",
+      "kind": "first_person_recollection"
+    },
+    "bc-sannyasa": {
+      "title": "Śrīla Prabhupāda: sannyāsa initiation, Vṛndāvana, 29 May 1977",
+      "url": "https://prabhupadabooks.com/conversations/sannyasa-initiation-and",
+      "kind": "primary_transcript"
+    },
+    "gaura-1977": {
+      "title": "Śrīla Prabhupāda: letter to Dr G. Ghosh, 8 February 1977",
+      "url": "https://www.vanisource.org/wiki/770208_-_Letter_to_Dr._G._Ghosh_written_from_Mayapur",
+      "kind": "primary_letter"
+    },
+    "sd-math": {
+      "title": "Śrī Caitanya Sarasvata Maṭha: brief biography of Śrīdhara Mahārāja",
+      "url": "https://scsmath.com/docs/sridhar_maharaj.html",
+      "kind": "official_biography"
+    },
+    "sd-memory": {
+      "title": "Centenary Anthology: Śrīla Guru Mahārāja remembers",
+      "url": "https://scsmathinternational.com/library/SrilaSridharMaharaj/CentenaryAnthology/Part1-Chapter3-SrilaGuruMaharajRemembers.php",
+      "kind": "first_person_recollection"
+    },
+    "sd-1927": {
+      "title": "Subjective Evolution of Consciousness: About the Author, p. 178",
+      "url": "https://www.scsmath.com/books/Subjective_Evolution.pdf#page=178",
+      "kind": "publisher_biography"
+    },
+    "sd-date": {
+      "title": "SCSMath International: Remembering Śrīla Guru Mahārāja (2)",
+      "url": "https://scsmathinternational.com/guidance/2021/210402-2RememberingSrilaGuruMaharaj.php",
+      "kind": "institutional_recollection"
+    }
+  },
+  "people": [
+    {
+      "id": "bst-prabhupada",
+      "teacher": "bhaktisiddhanta",
+      "name": {
+        "en": "His Divine Grace Abhay Caraṇāravinda Bhaktivedanta Swami Śrīla Prabhupāda",
+        "ru": "Его Божественная Милость Абхай Чаранаравинда Бхактиведанта Свами Шрила Прабхупада"
+      },
+      "roster": {
+        "kind": "bst",
+        "existingId": "prabhupada"
+      },
+      "profile": {
+        "status": "existing",
+        "route": "/srila-prabhupada"
+      },
+      "events": [
+        {
+          "id": "sp-birth",
+          "type": "birth",
+          "date": {
+            "value": "1896-09-01",
+            "precision": "day",
+            "role": "occurrence"
+          },
+          "sources": [
+            "sp-iskcon"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Родился в Калькутте.",
+            "en": "Born in Calcutta."
+          },
+          "places": [
+            {
+              "role": "birth",
+              "en": "Calcutta",
+              "ru": "Калькутта"
+            }
+          ]
+        },
+        {
+          "id": "sp-meeting",
+          "type": "meeting",
+          "date": {
+            "value": "1922",
+            "precision": "year",
+            "role": "occurrence"
+          },
+          "sources": [
+            "sp-poddar",
+            "sp-iskcon"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Впервые встретил своего будущего духовного учителя; получил наставление проповедовать на английском.",
+            "en": "First met his future spiritual master and received the instruction to preach in English."
+          }
+        },
+        {
+          "id": "sp-first",
+          "type": "initiation-first",
+          "date": {
+            "value": "1933",
+            "precision": "year",
+            "role": "occurrence"
+          },
+          "sources": [
+            "sp-poddar",
+            "sp-initiation"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Лично получил харинаму в Гаудия Матхе в Аллахабаде; в собственном письме связал событие с открытием отделения матха.",
+            "en": "Personally received harināma at the Gaudiya Math in Allahabad; his own letter connects the event with the opening of the branch."
+          },
+          "guru": "bhaktisiddhanta",
+          "method": "personal",
+          "places": [
+            {
+              "role": "ceremony",
+              "en": "Allahabad",
+              "ru": "Аллахабад"
+            }
+          ],
+          "sameCeremony": "sp-allahabad-1933"
+        },
+        {
+          "id": "sp-second",
+          "type": "initiation-second",
+          "date": {
+            "value": "1933",
+            "precision": "year",
+            "role": "occurrence"
+          },
+          "sources": [
+            "sp-initiation",
+            "sp-poddar"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "В жизнеописании сказано, что одновременно с первым посвящением получил священный шнур. Точный день не установлен.",
+            "en": "The biography records that he received the sacred thread together with his first initiation. Exact day not established."
+          },
+          "guru": "bhaktisiddhanta",
+          "method": "personal",
+          "places": [
+            {
+              "role": "ceremony",
+              "en": "Allahabad",
+              "ru": "Аллахабад"
+            }
+          ],
+          "sameCeremony": "sp-allahabad-1933"
+        },
+        {
+          "id": "sp-sannyasa",
+          "type": "sannyasa-received",
+          "date": {
+            "value": "1959-09-17",
+            "precision": "day",
+            "role": "occurrence"
+          },
+          "sources": [
+            "sp-poddar",
+            "sp-sannyasa-memory",
+            "sp-sannyasa-date"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Принял санньясу в Кешаваджи Гаудия Матхе, Матхура, от своего духовного брата Шрилы Бхакти Прагьяны Кешавы Госвами Махараджа.",
+            "en": "Accepted sannyāsa at Keśavajī Gauḍīya Maṭha, Mathurā, from his godbrother Śrīla Bhakti Prajñāna Keśava Gosvāmī Mahārāja."
+          },
+          "guru": "bhakti-prajnana-kesava",
+          "method": "personal",
+          "places": [
+            {
+              "role": "ceremony",
+              "en": "Keśavajī Gauḍīya Maṭha, Mathurā",
+              "ru": "Кешаваджи Гаудия Матх, Матхура"
+            }
+          ]
+        },
+        {
+          "id": "sp-death",
+          "type": "death",
+          "date": {
+            "value": "1977-11-14",
+            "precision": "day",
+            "role": "occurrence"
+          },
+          "sources": [
+            "sp-iskcon"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Ушёл во Вриндаване.",
+            "en": "Departed in Vṛndāvana."
+          },
+          "places": [
+            {
+              "role": "death",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bst-sridhara",
+      "teacher": "bhaktisiddhanta",
+      "name": {
+        "en": "Śrīla Bhakti Rakṣaka Śrīdhara Deva Gosvāmī Mahārāja",
+        "ru": "Шрила Бхакти Ракшак Шридхар Дев Госвами Махарадж"
+      },
+      "roster": {
+        "kind": "bst",
+        "existingId": "sridhara"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sd-birth",
+          "type": "birth",
+          "date": {
+            "value": "1895-10-10",
+            "precision": "day",
+            "role": "occurrence"
+          },
+          "sources": [
+            "sd-memory",
+            "sd-date",
+            "sd-math"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Дата рождения указана им самим и подтверждена публикацией матха. Названный в воспоминании день недели не совпадает с григорианским календарём; день недели не переносим как установленный факт. Место — Хапания.",
+            "en": "His own recollection and the Math publication give the date of birth; the recollected weekday differs from the Gregorian calendar, so the weekday is not asserted. Place: Hāpāniyā."
+          },
+          "places": [
+            {
+              "role": "birth",
+              "en": "Hāpāniyā, Burdwan, Bengal",
+              "ru": "Хапания, Бардхаман, Бенгалия"
+            }
+          ]
+        },
+        {
+          "id": "sd-initiation",
+          "type": "initiation-unspecified",
+          "date": {
+            "value": null,
+            "precision": "conflict",
+            "role": "occurrence"
+          },
+          "sources": [
+            "sd-math",
+            "sd-1927"
+          ],
+          "status": "conflicting",
+          "summary": {
+            "ru": "Официальное жизнеописание относит посвящение к 1926 году, а биографическая справка издательства матха — к 1927 году. Дата обряда требует сверки; способ и место не подтверждены.",
+            "en": "The Math biography dates initiation to 1926, but its publisher’s author note gives 1927. The ceremony date requires reconciliation; method and place are not established."
+          },
+          "guru": "bhaktisiddhanta",
+          "method": "unknown",
+          "dateClaims": [
+            {
+              "value": "1926",
+              "precision": "year",
+              "basis": "Math biography",
+              "sources": [
+                "sd-math"
+              ]
+            },
+            {
+              "value": "1927",
+              "precision": "year",
+              "basis": "Publisher author note, page 178",
+              "sources": [
+                "sd-1927"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sd-sannyasa",
+          "type": "sannyasa-received",
+          "date": {
+            "value": "1930-10",
+            "precision": "month",
+            "role": "occurrence"
+          },
+          "sources": [
+            "sd-memory",
+            "sd-math"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Согласно собственному воспоминанию, принял санньясу в октябре 1930 года. Биография матха подтверждает, что санньясу дал его духовный учитель; день и место ещё не установлены.",
+            "en": "His recollection dates sannyāsa to October 1930. The Math biography identifies his guru as conferring it; exact day and place remain unknown."
+          },
+          "guru": "bhaktisiddhanta",
+          "method": "unknown",
+          "receivedName": "Bhakti Rakṣaka Śrīdhara"
+        },
+        {
+          "id": "sd-death",
+          "type": "death",
+          "date": {
+            "value": "1988-08-12",
+            "precision": "day",
+            "role": "occurrence"
+          },
+          "sources": [
+            "sd-math"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Ушёл 12 августа 1988 года.",
+            "en": "Departed on 12 August 1988."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-bhakti-caru",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Bhakti Cāru Svāmī",
+        "ru": "Бхакти Чару Свами"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Kṣīracora Gopīnātha",
+        "date": "1977-03",
+        "placeIndex": 57,
+        "sannyasaName": "Bhakti Cāru Svāmī"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "bc-birth",
+          "type": "birth",
+          "date": {
+            "value": "1945-09-17",
+            "precision": "day",
+            "role": "occurrence"
+          },
+          "sources": [
+            "bc-official",
+            "bc-obituary"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Родился в Кути, округ Брахманбария, тогдашняя Бенгалия.",
+            "en": "Born at Kuti, Brahmanbaria District, in Bengal at the time."
+          },
+          "places": [
+            {
+              "role": "birth",
+              "en": "Kuti, Brahmanbaria, Bengal (now Bangladesh)",
+              "ru": "Кути, Брахманбария, Бенгалия (ныне Бангладеш)"
+            }
+          ]
+        },
+        {
+          "id": "bc-meeting",
+          "type": "meeting",
+          "date": {
+            "value": "1977-01",
+            "precision": "month",
+            "role": "occurrence"
+          },
+          "sources": [
+            "bc-obituary",
+            "bc-memory"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Личная встреча со Шрилой Прабхупадой; получил служение переводить его книги на бенгали.",
+            "en": "Met Śrīla Prabhupāda personally and received the service of translating his books into Bengali."
+          }
+        },
+        {
+          "id": "bc-first",
+          "type": "initiation-first",
+          "date": {
+            "value": "1977-03",
+            "precision": "month",
+            "role": "occurrence"
+          },
+          "sources": [
+            "bc-official",
+            "bc-obituary",
+            "bc-memory",
+            "gaura-1977"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "На фестивале Гаура-пурнимы в Маяпуре получил первое и второе посвящения одновременно. Официальный некролог называет сам день праздника; письмо подтверждает 5 марта как день Гаура-пурнимы, но точный день обряда фиксируем как требующий дополнительной прямой сверки.",
+            "en": "Received first and second initiation together during the Gaura Pūrṇimā festival in Māyāpur. The obituary identifies the festival day; a contemporary letter dates it to 5 March; the exact ceremony day remains to be directly checked."
+          },
+          "guru": "srila-prabhupada",
+          "method": "personal",
+          "places": [
+            {
+              "role": "ceremony",
+              "en": "Māyāpur",
+              "ru": "Маяпур"
+            }
+          ],
+          "sameCeremony": "bc-mayapur-1977",
+          "dateClaims": [
+            {
+              "value": "1977-03-05",
+              "precision": "day",
+              "basis": "Festival day inferred from obituary plus contemporary calendar reference; not an independently dated ceremony record.",
+              "sources": [
+                "bc-obituary",
+                "gaura-1977"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bc-second",
+          "type": "initiation-second",
+          "date": {
+            "value": "1977-03",
+            "precision": "month",
+            "role": "occurrence"
+          },
+          "sources": [
+            "bc-official",
+            "bc-memory"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Второе посвящение было дано вместе с первым; тот же обряд.",
+            "en": "Second initiation was given together with the first, in the same ceremony."
+          },
+          "guru": "srila-prabhupada",
+          "method": "personal",
+          "places": [
+            {
+              "role": "ceremony",
+              "en": "Māyāpur",
+              "ru": "Маяпур"
+            }
+          ],
+          "sameCeremony": "bc-mayapur-1977"
+        },
+        {
+          "id": "bc-sannyasa",
+          "type": "sannyasa-received",
+          "date": {
+            "value": "1977-05-29",
+            "precision": "day",
+            "role": "occurrence"
+          },
+          "sources": [
+            "bc-sannyasa",
+            "bc-official"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Во Вриндаване Шрила Прабхупада дал Кширачоре Гопинатху дасу санньясу, назвав его Бхакти Чару Свами. Сохранилась датированная стенограмма обряда.",
+            "en": "In Vṛndāvana, Śrīla Prabhupāda bestowed sannyāsa on Kṣīracora Gopīnātha dāsa and named him Bhakti Cāru Svāmī. A dated transcript survives."
+          },
+          "guru": "srila-prabhupada",
+          "method": "personal",
+          "receivedName": "Bhakti Cāru Svāmī",
+          "places": [
+            {
+              "role": "ceremony",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван"
+            }
+          ]
+        },
+        {
+          "id": "bc-death",
+          "type": "death",
+          "date": {
+            "value": "2020-07-04",
+            "precision": "day",
+            "role": "occurrence"
+          },
+          "sources": [
+            "bc-obituary"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Ушёл 4 июля 2020 года во Флориде, США.",
+            "en": "Departed on 4 July 2020 in Florida, United States."
+          },
+          "places": [
+            {
+              "role": "death",
+              "en": "Florida, United States",
+              "ru": "Флорида, США"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-nityananda-1970-03",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Nityānanda dāsa",
+        "ru": "Нитьянанда дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Nityānanda",
+        "date": "1970-03",
+        "placeIndex": 22,
+        "letterDate": "1970-03-06"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "ny-acceptance",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1970-03-06",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "nityananda-letter"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "В ответе от 6 марта Шрила Прабхупада принял Нитьянанду в ученики; сообщил, что получил его письмо и чётки, прочитал на них мантру и возвращает их. Письмо написано в Лос-Анджелесе, адресат служил в Буффало. Дата и место отдельного обряда неизвестны. В старой записи указано иное место — Новый Орлеан; не подменяем его городом письма.",
+            "en": "In the reply of 6 March, Śrīla Prabhupāda accepted Nityānanda, confirmed receipt of his letter and beads, and said the chanted beads were being returned. The letter is from Los Angeles and the recipient served in Buffalo. Separate ceremony date and place are unknown; the legacy roster lists New Orleans, which is not overwritten."
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "receivedName": "Nityānanda dāsa",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Buffalo Temple",
+              "ru": "Храм в Буффало"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "prthu-letter-1970",
+      "teacher": "srila-prabhupada",
+      "nameAsWritten": "Pṛthu dāsa",
+      "sources": [
+        "prthu-letter"
+      ],
+      "reason": "Letter dated 1970-08-28 accepts Prthu and describes separately mailed beads; roster Pṛthu has 1972-05, Heidelberg. The name alone does not identify the same person. Do not attach, merge or assert a ceremony place before reconciliation.",
+      "candidateRoster": {
+        "spiritualName": "Pṛthu",
+        "date": "1972-05",
+        "placeIndex": 64
+      }
+    }
+  ]
+}
