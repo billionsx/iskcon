@@ -1523,7 +1523,7 @@ function useReadProgress(o: {
 
 /* ───────── Глава ───────── */
 /* ───────── Глава ───────── */
-function ChapterPage({ Heading = "h1", chapter, chapters, hierOrder, hierWeights, divisionInfo, bookTitle, work = "bg", hierarchical = false, onOpenVerse, onBack, onMenuAction, onQr, flash, scrollToVerse, onConsumeScroll, prevChapter, nextChapter, onOpenChapter, onToContents }: { Heading?: "h1" | "h2"; chapter: ChapterRow; chapters?: ChapterRow[] | null; hierOrder?: string[] | null; hierWeights?: number[] | null; divisionInfo?: { num: string; title: string; slug: string } | null; bookTitle: string; work?: string; hierarchical?: boolean; onOpenVerse: (ref: string) => void; onBack: () => void; onMenuAction: (id: string) => void; onQr: (url: string, data: QrData) => void; flash: (m: string) => void; scrollToVerse?: string | null; onConsumeScroll?: () => void; prevChapter?: ChapterRow | null; nextChapter?: ChapterRow | null; onOpenChapter?: (ch: ChapterRow) => void; onToContents?: (chId: string) => void }) {
+function ChapterPage({ Heading = "h1", splitReader = false, chapter, chapters, hierOrder, hierWeights, divisionInfo, bookTitle, work = "bg", hierarchical = false, onOpenVerse, onBack, onMenuAction, onQr, flash, scrollToVerse, onConsumeScroll, prevChapter, nextChapter, onOpenChapter, onToContents }: { Heading?: "h1" | "h2"; splitReader?: boolean; chapter: ChapterRow; chapters?: ChapterRow[] | null; hierOrder?: string[] | null; hierWeights?: number[] | null; divisionInfo?: { num: string; title: string; slug: string } | null; bookTitle: string; work?: string; hierarchical?: boolean; onOpenVerse: (ref: string) => void; onBack: () => void; onMenuAction: (id: string) => void; onQr: (url: string, data: QrData) => void; flash: (m: string) => void; scrollToVerse?: string | null; onConsumeScroll?: () => void; prevChapter?: ChapterRow | null; nextChapter?: ChapterRow | null; onOpenChapter?: (ch: ChapterRow) => void; onToContents?: (chId: string) => void }) {
   const [verses, setVerses] = useState<ChapterVerse[] | null>(null);
   const [intro, setIntro] = useState<Block[] | null>(null);
   const [flashVref, setFlashVref] = useState<string | null>(null);
@@ -1722,7 +1722,7 @@ function ChapterPage({ Heading = "h1", chapter, chapters, hierOrder, hierWeights
   };
 
   return (
-    <div className="rd-page rd-chapter" style={{ background: PAPER }}>
+    <div className="rd-page rd-chapter" style={{ background: PAPER, ...(splitReader ? { left: 0, right: "auto", width: 380, maxWidth: 380, margin: 0 } : {}) }}>
       <header style={{ flexShrink: 0, height: 56, display: "flex", alignItems: "center", gap: 4, padding: "0 6px", background: PAPER, borderBottom: `0.5px solid ${collapsed ? LINE : "transparent"}`, transition: "border-color .2s", zIndex: 2 }}>
         <NavBtn ariaLabel={tx("Назад")} onClick={onBack}><BackIcon size={22} /></NavBtn>
         <div style={{ flex: 1, minWidth: 0, textAlign: "left", paddingLeft: 4, opacity: collapsed ? 1 : 0, transform: collapsed ? "none" : "translateY(3px)", transition: "opacity .2s, transform .2s" }}>
@@ -2207,7 +2207,7 @@ function ProseBlock({ text, fontSize, lineHeight, color, top }: { text: string; 
     </div>
   );
 }
-function ProseChapterPage({ Heading = "h1", chapter, chapters, bookTitle, work = "brs", onBack, onMenuAction, onQr, flash, onOpenChapter, onToContents }: { Heading?: "h1" | "h2"; chapter: ChapterRow; chapters: ChapterRow[] | null; bookTitle: string; work?: string; onBack: () => void; onMenuAction: (id: string) => void; onQr: (url: string, data: QrData) => void; flash: (m: string) => void; onOpenChapter: (ch: ChapterRow) => void; onToContents: (chId: string) => void }) {
+function ProseChapterPage({ Heading = "h1", splitReader = false, chapter, chapters, bookTitle, work = "brs", onBack, onMenuAction, onQr, flash, onOpenChapter, onToContents }: { Heading?: "h1" | "h2"; splitReader?: boolean; chapter: ChapterRow; chapters: ChapterRow[] | null; bookTitle: string; work?: string; onBack: () => void; onMenuAction: (id: string) => void; onQr: (url: string, data: QrData) => void; flash: (m: string) => void; onOpenChapter: (ch: ChapterRow) => void; onToContents: (chId: string) => void }) {
   const [paras, setParas] = useState<ProsePara[] | null>(null);
   const [blocks, setBlocks] = useState<Block[] | null>(null);
   const [collapsed, setCollapsed] = useState(false);
@@ -2309,7 +2309,7 @@ function ProseChapterPage({ Heading = "h1", chapter, chapters, bookTitle, work =
   };
 
   return (
-    <div className="rd-page rd-chapter" style={{ background: PAPER }}>
+    <div className="rd-page rd-chapter" style={{ background: PAPER, ...(splitReader ? { left: 0, right: "auto", width: 380, maxWidth: 380, margin: 0 } : {}) }}>
       <header style={{ flexShrink: 0, height: 56, display: "flex", alignItems: "center", gap: 4, padding: "0 6px", background: PAPER, borderBottom: `0.5px solid ${collapsed ? LINE : "transparent"}`, transition: "border-color .2s", zIndex: 2 }}>
         <NavBtn ariaLabel={tx("Назад")} onClick={onBack}><BackIcon size={22} /></NavBtn>
         <div style={{ flex: 1, minWidth: 0, textAlign: "center", opacity: collapsed ? 1 : 0, transform: collapsed ? "none" : "translateY(3px)", transition: "opacity .2s, transform .2s" }}>
@@ -2380,7 +2380,7 @@ function ProseChapterPage({ Heading = "h1", chapter, chapters, bookTitle, work =
 }
 
 
-function VerseReader({ semanticHeading = false, navigationFocus, onConsumeNavigationFocus, refStr, bookTitle, work = "bg", chapters, hierOrder, hierWeights, hierDivByCh, onNavigate, onClose, onToChapter, flash, onMenuAction, onQr }: { semanticHeading?: boolean; navigationFocus?: number | null; onConsumeNavigationFocus?: () => void; refStr: string; bookTitle: string; work?: string; chapters: ChapterRow[] | null; hierOrder?: string[] | null; hierWeights?: number[] | null; hierDivByCh?: Record<string, { num: string; title: string; slug: string }> | null; onNavigate: (ref: string) => void; onClose: () => void; onToChapter: () => void; flash: (m: string) => void; onMenuAction: (label: string) => void; onQr: (url: string, data: QrData) => void }) {
+function VerseReader({ semanticHeading = false, splitReader = false, navigationFocus, onConsumeNavigationFocus, refStr, bookTitle, work = "bg", chapters, hierOrder, hierWeights, hierDivByCh, onNavigate, onClose, onToChapter, flash, onMenuAction, onQr }: { semanticHeading?: boolean; splitReader?: boolean; navigationFocus?: number | null; onConsumeNavigationFocus?: () => void; refStr: string; bookTitle: string; work?: string; chapters: ChapterRow[] | null; hierOrder?: string[] | null; hierWeights?: number[] | null; hierDivByCh?: Record<string, { num: string; title: string; slug: string }> | null; onNavigate: (ref: string) => void; onClose: () => void; onToChapter: () => void; flash: (m: string) => void; onMenuAction: (label: string) => void; onQr: (url: string, data: QrData) => void }) {
   const [data, setData] = useState<VerseDetail | null>(null);
   const [error, setError] = useState(false);
   const [vMenu, setVMenu] = useState(false);
@@ -2519,7 +2519,7 @@ function VerseReader({ semanticHeading = false, navigationFocus, onConsumeNaviga
 
   const VerseTitle = semanticHeading ? "h1" : "div";
   return (
-    <div ref={readerPageRef} className="rd-page rd-verse" style={{ background: PAPER }}>
+    <div ref={readerPageRef} className="rd-page rd-verse" style={{ background: PAPER, ...(splitReader ? { left: 380, right: 0, width: "auto", minWidth: 0, margin: 0 } : {}) }}>
       <header style={{ flexShrink: 0, height: 54, display: "flex", alignItems: "center", gap: 1, padding: "0 6px", background: PAPER, borderBottom: `0.5px solid ${LINE}`, zIndex: 3 }}>
         <NavBtn ariaLabel={tx("Закрыть")} onClick={onClose}><BackIcon size={22} /></NavBtn>
         <div style={{ flex: 1, minWidth: 0, paddingLeft: 2 }}>
@@ -3305,9 +3305,9 @@ export function BookDetailPage({ book, onBack, onDonate, onOpenCart, about, auth
         </button>
       )}
       {openChapter && (book.prose || openChapter.prose
-        ? <ProseChapterPage Heading={darkLibrary && readerRef ? "h2" : "h1"} chapter={openChapter} chapters={chapterOrder} bookTitle={bookFullTitle(book)} work={book.work} onBack={goBack} onMenuAction={menuAction} onQr={openQr} flash={flash} onOpenChapter={setOpenChapter} onToContents={toContents} />
-        : <ChapterPage Heading={darkLibrary && readerRef ? "h2" : "h1"} chapter={openChapter} chapters={chapters} hierOrder={hierOrder} hierWeights={hierWeights} divisionInfo={hierDivByCh && openChapter ? (hierDivByCh[openChapter.id] ?? null) : null} bookTitle={bookFullTitle(book)} work={book.work} hierarchical={!!book.hierarchical} onOpenVerse={(ref) => { if (darkLibrary) { readerReturnRef.current = ref; const rows = bookContentRef.current?.parentElement?.querySelectorAll<HTMLElement>(".rd-chapter [data-vref]"); readerReturnFocus.current = rows ? Array.from(rows).find((el) => el.dataset.vref === ref)?.querySelector<HTMLElement>("button") ?? null : null; } setReaderRef(ref); }} onBack={goBack} onMenuAction={menuAction} onQr={openQr} flash={flash} scrollToVerse={chapterScrollTo} onConsumeScroll={() => setChapterScrollTo(null)} prevChapter={prevChapter} nextChapter={nextChapter} onOpenChapter={setOpenChapter} onToContents={toContents} />)}
-      {readerRef && <VerseReader key={readerRef} semanticHeading={darkLibrary} navigationFocus={darkLibrary ? readerNavigationFocus.current : null} onConsumeNavigationFocus={() => { readerNavigationFocus.current = null; }} refStr={readerRef} bookTitle={bookFullTitle(book)} work={book.work} chapters={chapters} hierOrder={hierOrder} hierWeights={hierWeights} hierDivByCh={hierDivByCh} onNavigate={(ref) => { if (darkLibrary) { const buttons = bookContentRef.current?.parentElement?.querySelectorAll<HTMLButtonElement>(".rd-verse > nav button"); const i = buttons ? Array.from(buttons).findIndex((b) => b === document.activeElement) : -1; readerNavigationFocus.current = i >= 0 ? i : null; } setReaderRef(ref); }} onClose={goBack} onToChapter={goToChapter} flash={flash} onMenuAction={menuAction} onQr={openQr} />}
+        ? <ProseChapterPage Heading={darkLibrary && readerRef ? "h2" : "h1"} splitReader={darkLibrary && readerOpen && !narrowReader} chapter={openChapter} chapters={chapterOrder} bookTitle={bookFullTitle(book)} work={book.work} onBack={goBack} onMenuAction={menuAction} onQr={openQr} flash={flash} onOpenChapter={setOpenChapter} onToContents={toContents} />
+        : <ChapterPage Heading={darkLibrary && readerRef ? "h2" : "h1"} splitReader={darkLibrary && readerOpen && !narrowReader} chapter={openChapter} chapters={chapters} hierOrder={hierOrder} hierWeights={hierWeights} divisionInfo={hierDivByCh && openChapter ? (hierDivByCh[openChapter.id] ?? null) : null} bookTitle={bookFullTitle(book)} work={book.work} hierarchical={!!book.hierarchical} onOpenVerse={(ref) => { if (darkLibrary) { readerReturnRef.current = ref; const rows = bookContentRef.current?.parentElement?.querySelectorAll<HTMLElement>(".rd-chapter [data-vref]"); readerReturnFocus.current = rows ? Array.from(rows).find((el) => el.dataset.vref === ref)?.querySelector<HTMLElement>("button") ?? null : null; } setReaderRef(ref); }} onBack={goBack} onMenuAction={menuAction} onQr={openQr} flash={flash} scrollToVerse={chapterScrollTo} onConsumeScroll={() => setChapterScrollTo(null)} prevChapter={prevChapter} nextChapter={nextChapter} onOpenChapter={setOpenChapter} onToContents={toContents} />)}
+      {readerRef && <VerseReader key={readerRef} semanticHeading={darkLibrary} splitReader={darkLibrary && !narrowReader} navigationFocus={darkLibrary ? readerNavigationFocus.current : null} onConsumeNavigationFocus={() => { readerNavigationFocus.current = null; }} refStr={readerRef} bookTitle={bookFullTitle(book)} work={book.work} chapters={chapters} hierOrder={hierOrder} hierWeights={hierWeights} hierDivByCh={hierDivByCh} onNavigate={(ref) => { if (darkLibrary) { const buttons = bookContentRef.current?.parentElement?.querySelectorAll<HTMLButtonElement>(".rd-verse > nav button"); const i = buttons ? Array.from(buttons).findIndex((b) => b === document.activeElement) : -1; readerNavigationFocus.current = i >= 0 ? i : null; } setReaderRef(ref); }} onClose={goBack} onToChapter={goToChapter} flash={flash} onMenuAction={menuAction} onQr={openQr} />}
       {bookPrint && (
         <div ref={bookPrintRef} aria-hidden style={{ position: "fixed", left: -10000, top: 0, width: 760 }}>
           <BookPrint book={book} chapters={bookPrint.chapters} versesByCh={bookPrint.versesByCh} />
