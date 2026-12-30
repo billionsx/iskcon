@@ -2265,7 +2265,11 @@
   ]
  },
  "dusta-mana": {
-  "en": [
+  "source": {
+   "en": "The Harmonist, volume 25, July 1927, the first verses",
+   "ru": "The Harmonist, том 25, июль 1927 года, первые строфы"
+  },
+  "own": [
    "Naughty mind! What Vaishnab thou art!",
    "To think on gold and woman\nNight and day\nThere is no use; all those do not remain.",
    "Your gold\nDost procure but pleasure;\nBy means of gold serve thou Madhab.",
@@ -2273,10 +2277,14 @@
    "For the sake of fame\nIn lonely cell\nThy Hari nama is mere vanity.",
    "Material fame\nIs the pig’s refuse.\nKnow’st thou not it is the treasure of Maya."
   ],
-  "source": {
-   "en": "The Harmonist, volume 25, July 1927, the first verses",
-   "ru": "The Harmonist, том 25, июль 1927 года, первые строфы"
-  }
+  "ownRu": [
+   "Порочный ум! Какой же ты вайшнав!",
+   "О золоте и женщинах\nДумать день и ночь\nНет пользы: всё это не останется.",
+   "Твоё золото\nПриносит лишь наслаждение;\nЗолотом служи Мадхаве.",
+   "Любовь женщин\nНе твоё владение.\nВладыка ей один лишь Ядава.",
+   "Ради славы\nВ уединённой келье\nТвоя харинама лишь тщеславие.",
+   "Мирская слава\nЕсть свиной помёт.\nРазве не знаешь ты, что она сокровище майи?"
+  ]
  },
  "to-love-god": {
   "prose": [
