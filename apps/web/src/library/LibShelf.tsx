@@ -10,6 +10,7 @@ import { HubEmpty, HubHeader, HubSearch } from "../ui/HubHeader";
 import { FilterChips } from "../ui/nav4";
 import { SHELF_NAME, own, elsewhere, facts, shelf, waiting } from "./shell";
 import { plain } from "./search";
+import { OPEN, WorkCard } from "./acharya/WorkCards";
 
 const flat = (s: string) => plain(s).replace(/[^\p{L}\p{N}]+/gu, " ");
 
@@ -35,6 +36,7 @@ export default function LibShelf({ group, onGroup, onNavigate, onBookMenu, flash
   const all = groups.flatMap((g) => g.works), w = flat(q).trim();
   const list = (group === "all" ? all : groups.find((g) => g.group.id === group)?.works ?? all)
     .filter((x) => !w || flat(`${bookFullTitle(BOOKS[x])} ${facts(x)?.title.en} ${facts(x)?.title.ru}`).includes(w));
+  const mine = own ? OPEN : [], works = mine.filter((x) => (group === "all" || x.by === group) && (!w || flat(`${x.title.en} ${x.title.ru} ${x.own}`).includes(w)));
   const recent = recentReadings(4).filter((r) => BOOKS[r.work]);
   const started = recent.length > 0 || readingMinutesToday() > 0;   // цель на день — после первого чтения
   const other = LANG === "ru" ? elsewhere() : [];
@@ -42,12 +44,13 @@ export default function LibShelf({ group, onGroup, onNavigate, onBookMenu, flash
     <div className={own ? "lib-shelf lib-long" : "lib-shelf"}>
       {tools && <div className="lib-tools">{tools}</div>}
       <HubHeader eyebrow={tx("Библиотека")} title={SHELF_NAME} />
-      <HubSearch value={q} onChange={setQ} placeholder={tx("Название книги")} ariaLabel={tx("Поиск по библиотеке")} onSubmit={() => { if (list[0]) onNavigate(bookPath(list[0])); }} />
-      {groups.length > 1 && <FilterChips ariaLabel={tx("Разделы")} active={group} onChange={onGroup} items={[{ id: "all", label: tx("Все"), count: all.length }, ...groups.map((g) => ({ id: g.group.id, label: g.group.name[LANG], count: g.works.length }))]} />}
+      <HubSearch value={q} onChange={setQ} placeholder={tx("Название книги")} ariaLabel={tx("Поиск по библиотеке")} onSubmit={() => { if (list[0]) onNavigate(bookPath(list[0])); else if (works[0]) location.href = `${baseOf(LANG)}/works/${works[0].id}`; }} />
+      {groups.length > 1 && <FilterChips ariaLabel={tx("Разделы")} active={group} onChange={onGroup} items={[{ id: "all", label: tx("Все"), count: all.length + mine.length }, ...groups.map((g) => ({ id: g.group.id, label: g.group.name[LANG], count: g.works.length + mine.filter((x) => x.by === g.group.id).length }))]} />}
       {!w && group === "all" && <div className="lib-today">{recent.length > 0 && <ContinueShelf items={recent} onOpenPath={onNavigate} />}</div>}
-      {w && !list.length ? <HubEmpty query={q.trim()} /> : (
+      {w && !list.length && !works.length ? <HubEmpty query={q.trim()} /> : (
         <div className="lib-grid">
           {list.map((x) => <BookHeroCard key={x} book={BOOKS[x]} topLeft={BOOKS[x].publisher === "bbt" ? <Mark /> : undefined} flash={flash} onOpen={() => onNavigate(bookPath(x))} onMenuSelect={(id) => onBookMenu(x, id)} onListen={AUDIO_WORKS[x] ? undefined : () => {}} />)}
+          {works.map((x) => <WorkCard key={x.id} w={x} />)}
         </div>
       )}
       {!w && group === "all" && <>

@@ -1,0 +1,430 @@
+[
+ {
+  "id": "vijana-grama",
+  "by": "bvt",
+  "kind": "poem",
+  "title": {
+   "en": "Vijana-grāma",
+   "ru": "Виджана-грама"
+  },
+  "own": "বিজনগ্রাম",
+  "year": "1863",
+  "n": 0,
+  "lang": [
+   "bn"
+  ]
+ },
+ {
+  "id": "sannyasi",
+  "by": "bvt",
+  "kind": "poem",
+  "title": {
+   "en": "Sannyāsī",
+   "ru": "Санньяси"
+  },
+  "own": "সন্ন্যাসী",
+  "year": "1863",
+  "n": 0,
+  "lang": [
+   "bn"
+  ]
+ },
+ {
+  "id": "thakur-haridas-verses-on-the-samadhi",
+  "by": "bvt",
+  "kind": "poem",
+  "title": {
+   "en": "Thakur Haridas (verses on the samādhi)",
+   "ru": "Строфы у самадхи Харидаса Тхакура"
+  },
+  "own": "Thakur Haridas (verses on the samādhi)",
+  "year": "1871",
+  "n": 0,
+  "lang": [
+   "en"
+  ]
+ },
+ {
+  "id": "saragrahi-vaisnava",
+  "by": "bvt",
+  "kind": "poem",
+  "title": {
+   "en": "Sāragrāhī Vaiṣṇava",
+   "ru": "Сараграхи-вайшнав"
+  },
+  "own": "Sāragrāhī Vaiṣṇava",
+  "year": "1871",
+  "n": 0,
+  "lang": [
+   "en"
+  ]
+ },
+ {
+  "id": "datta-kaustubham",
+  "by": "bvt",
+  "kind": "commentary",
+  "title": {
+   "en": "Datta-kaustubham",
+   "ru": "Датта-каустубха"
+  },
+  "own": "দত্তকৌস্তুভম্",
+  "year": "1874",
+  "n": 0,
+  "lang": [
+   "sa"
+  ]
+ },
+ {
+  "id": "sri-krsna-samhita",
+  "by": "bvt",
+  "kind": "poem",
+  "title": {
+   "en": "Śrī Kṛṣṇa-saṁhitā",
+   "ru": "Шри Кришна-самхита"
+  },
+  "own": "শ্রীকৃষ্ণসংহিতা",
+  "year": "1880",
+  "n": 14,
+  "lang": [
+   "sa",
+   "bn"
+  ]
+ },
+ {
+  "id": "kalyana-kalpataru",
+  "by": "bvt",
+  "kind": "songs",
+  "title": {
+   "en": "Kalyāṇa-kalpataru",
+   "ru": "Кальяна-калпатару"
+  },
+  "own": "কল্যাণ-কল্পতরু",
+  "year": "1881",
+  "n": 64,
+  "lang": [
+   "bn"
+  ]
+ },
+ {
+  "id": "prema-pradipa",
+  "by": "bvt",
+  "kind": "book",
+  "title": {
+   "en": "Prema-pradīpa",
+   "ru": "Према-прадипа"
+  },
+  "own": "প্রেম-প্রদীপ",
+  "year": "1886",
+  "n": 10,
+  "lang": [
+   "bn"
+  ]
+ },
+ {
+  "id": "sri-amnaya-sutram",
+  "by": "bvt",
+  "kind": "commentary",
+  "title": {
+   "en": "Śrī Āmnāya-sūtram",
+   "ru": "Шри Амная-сутра"
+  },
+  "own": "আম্নায়সূত্রম্",
+  "year": "1890",
+  "n": 16,
+  "lang": [
+   "sa",
+   "bn"
+  ]
+ },
+ {
+  "id": "sri-navadvipa-dhama-mahatmya-parikrama-khanda",
+  "by": "bvt",
+  "kind": "poem",
+  "title": {
+   "en": "Śrī Navadvīpa-dhāma-māhātmya, Parikramā-khaṇḍa",
+   "ru": "Шри Навадвипа-дхама-махатмья, Парикрама-кханда"
+  },
+  "own": "শ্রীনবদ্বীপধাম-মাহাত্ম্য",
+  "year": "1890",
+  "n": 18,
+  "lang": [
+   "bn"
+  ]
+ },
+ {
+  "id": "sri-navadvipa-dhama-mahatmya-pramana-khanda",
+  "by": "bvt",
+  "kind": "poem",
+  "title": {
+   "en": "Śrī Navadvīpa-dhāma-māhātmya, Pramāṇa-khaṇḍa",
+   "ru": "Шри Навадвипа-дхама-махатмья, Прамана-кханда"
+  },
+  "own": "শ্রীনবদ্বীপধাম-মাহাত্ম্য",
+  "year": "1890",
+  "n": 5,
+  "lang": [
+   "sa",
+   "bn"
+  ]
+ },
+ {
+  "id": "sri-harinama",
+  "by": "bvt",
+  "kind": "book",
+  "title": {
+   "en": "Śrī Harināma",
+   "ru": "Шри Харинама"
+  },
+  "own": "শ্রীহরিনাম",
+  "year": "1892",
+  "n": 0,
+  "lang": [
+   "bn"
+  ]
+ },
+ {
+  "id": "sriman-mahaprabhura-siksa",
+  "by": "bvt",
+  "kind": "book",
+  "title": {
+   "en": "Śrīman Mahāprabhura Śikṣā",
+   "ru": "Шриман Махапрабхура Шикша"
+  },
+  "own": "শ্রীমন্মহাপ্রভুর শিক্ষা",
+  "year": "1892",
+  "n": 12,
+  "lang": [
+   "bn"
+  ]
+ },
+ {
+  "id": "tattva-viveka-sri-saccidanandanubhutih",
+  "by": "bvt",
+  "kind": "commentary",
+  "title": {
+   "en": "Tattva-viveka (Śrī Saccidānandānubhūtiḥ)",
+   "ru": "Таттва-вивека"
+  },
+  "own": "তত্ত্ববিবেক",
+  "year": "1893",
+  "n": 2,
+  "lang": [
+   "sa",
+   "bn"
+  ]
+ },
+ {
+  "id": "sokasatana",
+  "by": "bvt",
+  "kind": "book",
+  "title": {
+   "en": "Śokaśātana",
+   "ru": "Шока-шатана"
+  },
+  "own": "শোকশাতন",
+  "year": "1893",
+  "n": 13,
+  "lang": [
+   "bn"
+  ]
+ },
+ {
+  "id": "saranagati",
+  "by": "bvt",
+  "kind": "songs",
+  "title": {
+   "en": "Śaraṇāgati",
+   "ru": "Шаранагати"
+  },
+  "own": "শরণাগতি",
+  "year": "1893",
+  "n": 50,
+  "lang": [
+   "bn"
+  ]
+ },
+ {
+  "id": "gitavali",
+  "by": "bvt",
+  "kind": "songs",
+  "title": {
+   "en": "Gītāvalī",
+   "ru": "Гитавали"
+  },
+  "own": "গীতাবলী",
+  "year": "1893",
+  "n": 67,
+  "lang": [
+   "bn"
+  ]
+ },
+ {
+  "id": "gitamala",
+  "by": "bvt",
+  "kind": "songs",
+  "title": {
+   "en": "Gītamālā",
+   "ru": "Гитамала"
+  },
+  "own": "গীতমালা",
+  "year": "1893",
+  "n": 39,
+  "lang": [
+   "bn"
+  ]
+ },
+ {
+  "id": "baula-sangita",
+  "by": "bvt",
+  "kind": "songs",
+  "title": {
+   "en": "Bāula-saṅgīta",
+   "ru": "Баул-сангит"
+  },
+  "own": "বাউল-সঙ্গীত",
+  "year": "1893",
+  "n": 12,
+  "lang": [
+   "bn"
+  ]
+ },
+ {
+  "id": "dalalera-gita",
+  "by": "bvt",
+  "kind": "songs",
+  "title": {
+   "en": "Dālālera Gītā",
+   "ru": "Далалер гита"
+  },
+  "own": "দালালের গীত",
+  "year": "1893",
+  "n": 0,
+  "lang": [
+   "bn"
+  ]
+ },
+ {
+  "id": "tattva-sutram",
+  "by": "bvt",
+  "kind": "commentary",
+  "title": {
+   "en": "Tattva-sūtram",
+   "ru": "Таттва-сутра"
+  },
+  "own": "তত্ত্বসূত্রম্",
+  "year": "1894",
+  "n": 5,
+  "lang": [
+   "sa",
+   "bn"
+  ]
+ },
+ {
+  "id": "tattva-muktavali-mayavada-sata-dusani",
+  "by": "bvt",
+  "kind": "commentary",
+  "title": {
+   "en": "Tattva-muktāvalī (Māyāvāda-śata-dūṣaṇī)",
+   "ru": "Таттва-муктавали"
+  },
+  "own": "তত্ত্বমুক্তাবলী",
+  "year": "1894",
+  "n": 0,
+  "lang": [
+   "sa",
+   "bn"
+  ]
+ },
+ {
+  "id": "sri-navadvipa-bhava-taranga",
+  "by": "bvt",
+  "kind": "poem",
+  "title": {
+   "en": "Śrī Navadvīpa-bhāva-taraṅga",
+   "ru": "Шри Навадвипа-бхава-таранга"
+  },
+  "own": "শ্রীনবদ্বীপভাবতরঙ্গ",
+  "year": "1899",
+  "n": 0,
+  "lang": [
+   "bn"
+  ]
+ },
+ {
+  "id": "sri-harinama-cintamani",
+  "by": "bvt",
+  "kind": "poem",
+  "title": {
+   "en": "Śrī Harināma-cintāmaṇi",
+   "ru": "Шри Харинама-чинтамани"
+  },
+  "own": "শ্রীহরিনাম-চিন্তামণি",
+  "year": "1900",
+  "n": 16,
+  "lang": [
+   "bn"
+  ]
+ },
+ {
+  "id": "bange-samajikata",
+  "by": "bst",
+  "kind": "book",
+  "title": {
+   "en": "Baṅge Sāmājikatā",
+   "ru": "Банге самаджиката"
+  },
+  "own": "বঙ্গে সামাজিকতা",
+  "year": "1900",
+  "n": 4,
+  "lang": [
+   "bn"
+  ]
+ },
+ {
+  "id": "sri-bhajana-rahasya",
+  "by": "bvt",
+  "kind": "poem",
+  "title": {
+   "en": "Śrī Bhajana-rahasya",
+   "ru": "Шри Бхаджана-рахасья"
+  },
+  "own": "শ্রীভজনরহস্য",
+  "year": "1902",
+  "n": 10,
+  "lang": [
+   "sa",
+   "bn"
+  ]
+ },
+ {
+  "id": "svaniyama-dvadasakam",
+  "by": "bvt",
+  "kind": "poem",
+  "title": {
+   "en": "Svaniyama-dvādaśakam",
+   "ru": "Сванияма-двадашака"
+  },
+  "own": "স্বনিয়মদ্বাদশকম্",
+  "year": "1907",
+  "n": 0,
+  "lang": [
+   "sa",
+   "bn"
+  ]
+ },
+ {
+  "id": "prakrta-rasa-sata-dusani",
+  "by": "bst",
+  "kind": "poem",
+  "title": {
+   "en": "Prākṛta-rasa-śata-dūṣaṇī",
+   "ru": "Пракрита-раса-шата-душани"
+  },
+  "own": "প্রাকৃত-রস-শতদূষণী",
+  "year": "1916-1917",
+  "n": 0,
+  "lang": [
+   "bn"
+  ]
+ }
+]
