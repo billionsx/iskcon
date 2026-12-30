@@ -36,10 +36,12 @@ export const KINDS: [id: string, one: Pair, many: Pair][] = [
   ["almanac", { en: "Calendar", ru: "Календарь" }, { en: "Calendar", ru: "Календарь" }],
   ["saying", { en: "Words", ru: "Слова" }, { en: "Words written down by others", ru: "Слова, записанные другими" }],
   ["edition", { en: "In his edition", ru: "В его издании" }, { en: "Works by other authors in his editions", ru: "Труды других авторов в его издании" }],
+  /* Глава книги: свой адрес и место внутри книги, в общем списке отдельно не стоит. */
+  ["chapter", { en: "Chapter", ru: "Глава" }, { en: "Chapters", ru: "Главы" }],
 ];
 const LANGS: Record<string, Pair> = { bn: { en: "Bengali", ru: "бенгали" }, sa: { en: "Sanskrit", ru: "санскрит" }, en: { en: "English", ru: "английский" }, ur: { en: "Urdu", ru: "урду" }, hi: { en: "Hindi", ru: "хинди" }, as: { en: "Assamese", ru: "ассамский" }, or: { en: "Odia", ru: "ория" } };
 const UI = {
-  all: { en: "All works", ru: "Все труды" }, year: { en: "Year", ru: "Год" }, date: { en: "Date", ru: "Дата" }, lang: { en: "Language", ru: "Язык" }, source: { en: "Published in", ru: "Где напечатано" }, known: { en: "Known from", ru: "Откуда известно" }, inside: { en: "Collection", ru: "Сборник" }, ord: { en: "Number", ru: "Номер" }, part: { en: "Section", ru: "Раздел" },
+  all: { en: "All works", ru: "Все труды" }, year: { en: "Year", ru: "Год" }, date: { en: "Date", ru: "Дата" }, lang: { en: "Language", ru: "Язык" }, source: { en: "Published in", ru: "Где напечатано" }, known: { en: "Known from", ru: "Откуда известно" }, inside: { en: "Collection", ru: "Сборник" }, ord: { en: "Number", ru: "Номер" }, book: { en: "Book", ru: "Книга" }, chapter: { en: "Chapter", ru: "Глава" }, part: { en: "Section", ru: "Раздел" },
   read: { en: "Read", ru: "Читать" }, soon: { en: "The text is being prepared.", ru: "Текст готовится." }, prev: { en: "Previous", ru: "Предыдущий" }, next: { en: "Next", ru: "Следующий" }, find: { en: "Search the works", ru: "Поиск по трудам" }, none: { en: "Nothing found", ru: "Ничего не нашлось" }, en: { en: "English translation", ru: "Английский перевод" },
   about: { en: "Every book, bhajan, article, speech and letter of the acharyas, each on its own page.", ru: "Каждая книга, бхаджан, статья, речь и письмо ачарьев на своей странице." },
 } satisfies Record<string, Pair>;
@@ -61,17 +63,18 @@ const page = (w: Work) => `${ROOT}/${w.id}`;
 /** Строка списка. Сразу открывается чтение, если текст стоит на сайте. */
 const row = (l: Lang, w: Work, n = "") => `<li><a href="${go(l, w.href)}">${n ? `<i>${n}</i>` : ""}<b>${glue(w.title[l])}</b>${l === "ru" && w.kind !== "saying" ? `<span lang="sa-Latn">${esc(w.title.en)}</span>` : ""}${w.about && w.kind !== "song" ? `<small>${glue(w.about[l])}</small>` : ""}${(w.year && !w.ord) || w.open ? `<em>${[w.ord ? "" : w.year ?? "", w.open ? UI.read[l] : ""].filter(Boolean).map((x, i, a) => (i === a.length - 1 && w.open ? `<u>${x}</u>` : esc(x))).join("")}</em>` : ""}</a></li>`;
 const kids = (id: string) => WORKS.filter((w) => w.in === id).sort((a, b) => (a.ord ?? 0) - (b.ord ?? 0));
+const isPart = (w: Work) => w.kind === "chapter";
 
 function one(w: Work, l: Lang, text: string): string {
   const who = ACHARYAS[w.by], up = w.in ? BY_ID.get(w.in) : undefined, near = up ? kids(up.id) : [], i = near.indexOf(w), own = kids(w.id), kind = KINDS.find((k) => k[0] === w.kind)!;
   const facts: [Pair, string][] = [];
-  if (up && !w.source) facts.push([UI.inside, `<a href="${go(l, page(up))}">${esc(up.title[l])}</a>`]);
-  if (w.part) facts.push([UI.part, esc(w.part[l])]); if (w.ord) facts.push([UI.ord, String(w.ord)]);
+  if (up && !w.source) facts.push([isPart(w) ? UI.book : UI.inside, `<a href="${go(l, page(up))}">${esc(up.title[l])}</a>`]);
+  if (w.part) facts.push([UI.part, esc(w.part[l])]); if (w.ord) facts.push([isPart(w) ? UI.chapter : UI.ord, String(w.ord)]);
   if (w.date && w.date[l] !== w.year) facts.push([UI.date, esc(w.date[l])]); else if (w.year) facts.push([UI.year, esc(w.year.replace("-", "–"))]);
   if (w.lang?.length) facts.push([UI.lang, w.lang.map((x) => LANGS[x][l]).join(", ")]); if (w.source) facts.push([w.kind === "saying" ? UI.known : UI.source, up ? `<a href="${go(l, page(up))}">${esc(w.source[l])}</a>` : esc(w.source[l])]);
   const step = (x: Work | undefined, k: "prev" | "next") => (x ? `<a class="${k}" href="${go(l, page(x))}"><small>${UI[k][l]}</small>${esc(x.title[l])}</a>` : "<span></span>");
   return `<article class="work"><p class="eyebrow">${kind[1][l]}</p><h1>${glue(w.title[l])}</h1>${l === "ru" && w.kind !== "saying" ? `<p class="iast" lang="sa-Latn">${esc(w.title.en)}</p>` : ""}${w.about ? `<p class="about">${glue(w.about[l])}</p>` : ""}<p class="by">${live(who.slug) ? `<a href="${go(l, "/" + who.slug)}">${who.name[l]}</a>` : who.name[l]}</p>`
-    + (w.text ? "" : w.open ? `<p class="go"><a class="pill" href="${go(l, w.href)}">${UI.read[l]}</a></p>` : `<p class="soon">${glue(w.note?.[l] ?? UI.soon[l])}</p>`)
+    + (w.text || (w.open && own.length) ? "" : w.open ? `<p class="go"><a class="pill" href="${go(l, w.href)}">${UI.read[l]}</a></p>` : `<p class="soon">${glue(w.note?.[l] ?? UI.soon[l])}</p>`)
     + (facts.length ? `<dl>${facts.map(([k, v]) => `<div><dt>${k[l]}</dt><dd>${v}</dd></div>`).join("")}</dl>` : "") + text
     + (own.length ? `<ol class="list">${own.map((x) => row(l, x, x.ord ? String(x.ord) : "")).join("")}</ol>` : "")
     + (i >= 0 && near.length > 1 ? `<nav class="near">${step(near[i - 1], "prev")}${step(near[i + 1], "next")}</nav>` : "") + `<p class="all"><a href="${go(l, ROOT)}">${UI.all[l]}</a></p></article>`;
@@ -79,15 +82,23 @@ function one(w: Work, l: Lang, text: string): string {
 function index(l: Lang): string {
   const group = (by: string, [kind, , many]: (typeof KINDS)[number]) => { const list = WORKS.filter((w) => w.by === by && w.kind === kind); if (!list.length) return ""; list.sort((a, b) => (a.year ?? "9").localeCompare(b.year ?? "9") || (a.in ?? "").localeCompare(b.in ?? "") || (a.ord ?? 0) - (b.ord ?? 0)); return `<details><summary>${many[l]}<span>${list.length}</span></summary><ol class="list">${list.map((w) => row(l, w)).join("")}</ol></details>`; };
   return `<div class="works"><h1>${UI.all[l]}</h1><p class="about">${glue(UI.about[l])}</p><label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6"/><path d="M15.4 15.4L20 20"/></svg><input type="search" placeholder="${UI.find[l]}" aria-label="${UI.find[l]}" autocomplete="off" enterkeyhint="search"></label>`
-    + Object.entries(ACHARYAS).map(([by, a]) => `<section id="${by}"><h2>${a.name[l]}</h2>${KINDS.map((k) => group(by, k)).join("")}</section>`).join("") + `<p class="none" hidden>${UI.none[l]}</p></div>`;
+    + Object.entries(ACHARYAS).map(([by, a]) => `<section id="${by}"><h2>${a.name[l]}</h2>${KINDS.filter((k) => k[0] !== "chapter").map((k) => group(by, k)).join("")}</section>`).join("") + `<p class="none" hidden>${UI.none[l]}</p></div>`;
 }
 /** Текст, который стоит на самой странице: подлинник латиницей (iast) или по-английски (own), старый английский перевод (en), примечания издания. */
-export interface Text { /** Подлинник бенгальским письмом, строфа в строфу с iast. */ bn?: string[]; iast?: string[]; own?: string[]; en?: string[]; /** Проза по абзацам; абзац с «# » это подзаголовок издания. */ prose?: string[]; notes?: string[]; source?: Pair }
+export interface Text { /** Подлинник бенгальским письмом, строфа в строфу с iast. */ bn?: string[]; iast?: string[]; own?: string[]; en?: string[]; /** Проза по абзацам; абзац с «# » это подзаголовок издания. */ prose?: string[]; /** Язык прозы и примечаний, если не английский. */ lang?: string; notes?: string[]; source?: Pair }
 export function textHtml(t: Text, l: Lang): string {
   const list = (v: string[], lang: string) => `<ol class="verses">${v.map((x) => `<li lang="${lang}">${esc(x)}</li>`).join("")}</ol>`;
-  const pair = (bn: string[], la?: string[]) => `<ol class="verses">${bn.map((x, i) => `<li><span class="bn" lang="bn">${esc(x)}</span>${la?.[i] ? `<span class="la" lang="bn-Latn">${esc(la[i])}</span>` : ""}</li>`).join("")}</ol>`;
-  return (t.bn ? pair(t.bn, t.iast) : t.iast ? list(t.iast, "bn-Latn") : "") + (t.own ? list(t.own, "en") : "") + (t.prose ? `<div class="prose" lang="en">${t.prose.map((x) => (x.startsWith("# ") ? `<h2>${esc(x.slice(2))}</h2>` : `<p>${esc(x)}</p>`)).join("")}</div>` : "") + (t.en ? `<section class="other"><h2>${UI.en[l]}</h2>${list(t.en, "en")}</section>` : "")
-    + (t.notes ? `<div class="notes" lang="en">${t.notes.map((x) => `<p>${esc(x)}</p>`).join("")}</div>` : "") + (t.source ? `<p class="from">${esc(t.source[l])}</p>` : "");
+  /* Строка с «## » это боковой заголовок издания: строфы идут дальше тем же счётом. */
+  const pair = (bn: string[], la?: string[]) => {
+    let out = "", n = 0, open = false; const end = () => { if (open) out += "</ol>"; open = false; };
+    bn.forEach((x, i) => {
+      if (x.startsWith("## ")) { end(); out += `<h2 class="side"><span lang="bn">${esc(x.slice(3))}</span>${la?.[i] ? `<span class="la" lang="bn-Latn">${esc(la[i])}</span>` : ""}</h2>`; return; }
+      if (!open) { out += `<ol class="verses"${n ? ` start="${n + 1}"` : ""}>`; open = true; } n++;
+      out += `<li><span class="bn" lang="bn">${esc(x)}</span>${la?.[i] ? `<span class="la" lang="bn-Latn">${esc(la[i])}</span>` : ""}</li>`;
+    }); end(); return out;
+  };
+  return (t.bn ? pair(t.bn, t.iast) : t.iast ? list(t.iast, "bn-Latn") : "") + (t.own ? list(t.own, "en") : "") + (t.prose ? `<div class="prose" lang="${t.lang ?? "en"}">${t.prose.map((x) => (x.startsWith("# ") ? `<h2>${esc(x.slice(2))}</h2>` : `<p>${esc(x)}</p>`)).join("")}</div>` : "") + (t.en ? `<section class="other"><h2>${UI.en[l]}</h2>${list(t.en, "en")}</section>` : "")
+    + (t.notes ? `<div class="notes" lang="${t.lang ?? "en"}">${t.notes.map((x) => `<p>${esc(x)}</p>`).join("")}</div>` : "") + (t.source ? `<p class="from">${esc(t.source[l])}</p>` : "");
 }
 /** Середина страницы. text — готовая разметка текста, если он стоит на самой странице. */
 export const worksHtml = (p: WorkPage, text = ""): string => (p.id ? one(BY_ID.get(p.id)!, p.lang, text) : index(p.lang));

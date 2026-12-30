@@ -613,7 +613,7 @@
     "bn"
    ],
    "year": "1881",
-   "open": false,
+   "open": true,
    "href": "/acharya-books/works/kalyana-kalpataru"
   },
   {
@@ -1157,7 +1157,7 @@
     "bn"
    ],
    "year": "1893",
-   "open": false,
+   "open": true,
    "href": "/acharya-books/works/sokasatana"
   },
   {
@@ -1176,7 +1176,7 @@
     "bn"
    ],
    "year": "1893",
-   "open": false,
+   "open": true,
    "href": "/acharya-books/works/saranagati"
   },
   {
@@ -1195,7 +1195,7 @@
     "bn"
    ],
    "year": "1893",
-   "open": false,
+   "open": true,
    "href": "/acharya-books/works/gitavali"
   },
   {
@@ -1214,7 +1214,7 @@
     "bn"
    ],
    "year": "1893",
-   "open": false,
+   "open": true,
    "href": "/acharya-books/works/gitamala"
   },
   {
@@ -1233,7 +1233,7 @@
     "bn"
    ],
    "year": "1893",
-   "open": false,
+   "open": true,
    "href": "/acharya-books/works/baula-sangita"
   },
   {
@@ -1810,7 +1810,7 @@
     "bn"
    ],
    "year": "1900",
-   "open": false,
+   "open": true,
    "href": "/acharya-books/works/sri-harinama-cintamani"
   },
   {
@@ -17510,6 +17510,341 @@
    ],
    "href": "/acharya-books/works/jagannatha-dasa-garden",
    "open": false
+  },
+  {
+   "id": "sri-harinama-cintamani-00",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Prabodhinī kathā",
+    "ru": "Прабодхини катха"
+   },
+   "about": {
+    "en": "Words to the reader",
+    "ru": "Слово к читателю"
+   },
+   "in": "sri-harinama-cintamani",
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-harinama-cintamani-00",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-harinama-cintamani-01",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī-nāma-māhātmya-sūcanā",
+    "ru": "Шри-нама-махатмья-сучана"
+   },
+   "about": {
+    "en": "The glory of the holy name",
+    "ru": "Величие святого имени"
+   },
+   "in": "sri-harinama-cintamani",
+   "ord": 1,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-harinama-cintamani-01",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-harinama-cintamani-02",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Nāma-grahaṇa-vicāra",
+    "ru": "Нама-грахана-вичара"
+   },
+   "about": {
+    "en": "How the holy name is taken",
+    "ru": "Как принимают святое имя"
+   },
+   "in": "sri-harinama-cintamani",
+   "ord": 2,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-harinama-cintamani-02",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-harinama-cintamani-03",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Nāmābhāsa-vicāra",
+    "ru": "Намабхаса-вичара"
+   },
+   "about": {
+    "en": "The semblance of the holy name",
+    "ru": "Отблеск святого имени"
+   },
+   "in": "sri-harinama-cintamani",
+   "ord": 3,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-harinama-cintamani-03",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-harinama-cintamani-04",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Nāma-aparādha. Sādhu-nindā",
+    "ru": "Нама-апарадха. Садху-нинда"
+   },
+   "about": {
+    "en": "The offense against the name: blaspheming the sādhus",
+    "ru": "Оскорбление имени: хула на святых"
+   },
+   "in": "sri-harinama-cintamani",
+   "ord": 4,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-harinama-cintamani-04",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-harinama-cintamani-05",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Devāntare svātantrya-jñānāparādha",
+    "ru": "Девантаре сватантрья-гьянапарадха"
+   },
+   "about": {
+    "en": "The offense of holding other gods to be independent of Kṛṣṇa",
+    "ru": "Оскорбление: считать других богов независимыми от Кришны"
+   },
+   "in": "sri-harinama-cintamani",
+   "ord": 5,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-harinama-cintamani-05",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-harinama-cintamani-06",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Gurv-avajñā",
+    "ru": "Гурв-авагья"
+   },
+   "about": {
+    "en": "Disrespect for the guru",
+    "ru": "Непочтение к гуру"
+   },
+   "in": "sri-harinama-cintamani",
+   "ord": 6,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-harinama-cintamani-06",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-harinama-cintamani-07",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śruti-śāstra-nindā",
+    "ru": "Шрути-шастра-нинда"
+   },
+   "about": {
+    "en": "Blaspheming the Vedic scriptures",
+    "ru": "Хула на ведические писания"
+   },
+   "in": "sri-harinama-cintamani",
+   "ord": 7,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-harinama-cintamani-07",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-harinama-cintamani-08",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Nāme arthavāda-aparādha",
+    "ru": "Наме артхавада-апарадха"
+   },
+   "about": {
+    "en": "The offense of taking the glory of the name for exaggeration",
+    "ru": "Оскорбление: считать величие имени преувеличением"
+   },
+   "in": "sri-harinama-cintamani",
+   "ord": 8,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-harinama-cintamani-08",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-harinama-cintamani-09",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Nāma-bale pāpa-buddhi",
+    "ru": "Нама-бале папа-буддхи"
+   },
+   "about": {
+    "en": "Sinning on the strength of the name",
+    "ru": "Грех в расчёте на силу имени"
+   },
+   "in": "sri-harinama-cintamani",
+   "ord": 9,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-harinama-cintamani-09",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-harinama-cintamani-10",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śraddhā-hīna jane nāmopadeśa",
+    "ru": "Шраддха-хина джане намопадеша"
+   },
+   "about": {
+    "en": "Teaching the name to those without faith",
+    "ru": "Наставление об имени тем, у кого нет веры"
+   },
+   "in": "sri-harinama-cintamani",
+   "ord": 10,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-harinama-cintamani-10",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-harinama-cintamani-11",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Anya śubha-karmera sahita nāmake tulya-jñāna",
+    "ru": "Анья шубха-кармера сахита намаке тулья-гьяна"
+   },
+   "about": {
+    "en": "Holding the name equal to other good deeds",
+    "ru": "Равнять имя с другими благими делами"
+   },
+   "in": "sri-harinama-cintamani",
+   "ord": 11,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-harinama-cintamani-11",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-harinama-cintamani-12",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Nāmāparādha pramāda",
+    "ru": "Намапарадха прамада"
+   },
+   "about": {
+    "en": "The offense of inattention",
+    "ru": "Оскорбление: невнимательность"
+   },
+   "in": "sri-harinama-cintamani",
+   "ord": 12,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-harinama-cintamani-12",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-harinama-cintamani-13",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Ahaṁ-mama-bhāvāparādha",
+    "ru": "Ахам-мама-бхавапарадха"
+   },
+   "about": {
+    "en": "The offense of “I” and “mine”",
+    "ru": "Оскорбление: чувство «я» и «моё»"
+   },
+   "in": "sri-harinama-cintamani",
+   "ord": 13,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-harinama-cintamani-13",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-harinama-cintamani-14",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Sevāparādha",
+    "ru": "Севапарадха"
+   },
+   "about": {
+    "en": "Offenses in service",
+    "ru": "Оскорбления в служении"
+   },
+   "in": "sri-harinama-cintamani",
+   "ord": 14,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-harinama-cintamani-14",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-harinama-cintamani-15",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Bhajana-praṇālī",
+    "ru": "Бхаджана-пранали"
+   },
+   "about": {
+    "en": "The way of bhajana",
+    "ru": "Путь бхаджана"
+   },
+   "in": "sri-harinama-cintamani",
+   "ord": 15,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-harinama-cintamani-15",
+   "open": true,
+   "text": true
   }
  ]
 }
