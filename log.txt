@@ -1,0 +1,31 @@
+
+══ /ru/bhaktivinoda 390 · экранов 51.8 · находок 5 · 58 с
+  предлог в конце строки: 1
+    b-bv-wife > P ×1 | ему сделать так много для / распространения учения
+  пустота: 4
+    после «На снимке место явления сегодня.» ×1 | 1314 точек, дальше «b-bv-ages > PICTURE»
+    после ««Кальяна‑калпатару» · Уччхваса» ×1 | 420 точек, дальше «Рассвет»
+    после ««Гитавали» · Арунодая‑киртана · песня 2» ×1 | 458 точек, дальше «Полдень»
+    после ««Гитавали» · Бхога‑арати» ×1 | 458 точек, дальше «Вечер»
+
+══ /ru/bhaktisiddhanta 390 · экранов 48.1 · находок 2 · 48 с
+  буквы вне таблицы: 1
+    b-bs-vow > SPAN 50.700001/46.643997 -1.521 ×4 | 1
+  снимок мягкий: 1
+    /media/persona/bhaktisiddhanta/child-623.webp ×1 | bs-ride > IMG 0.91
+
+══ /ru/gaurakishora-das-babaji 390 · экранов 25.4 · находок 2 · 27 с
+  предлог в конце строки: 1
+    b-gk-days > P ×1 | Махапрабху, могу ли я / оказать тебе милость».
+  снимок мягкий: 1
+    /media/persona/gaurakishora-dasa-babaji/ferry-640.webp ×1 | b-gk-river > IMG 0.45
+
+══ /ru/praudha-maya 390 · экранов 35.7 · находок 7 · 39 с
+  снимок мягкий: 7
+    /media/persona/praudha-maya/old-temple-640.webp ×1 | b-vision > IMG 0.42
+    /media/persona/praudha-maya/mayapur-3-tall-640.webp ×1 | b-film > IMG 0.70
+    /media/persona/praudha-maya/banyan-night-640.webp ×1 | b-vision > IMG 0.42
+    /media/persona/praudha-maya/devi-hibiscus-640.webp ×1 | b-vision > IMG 0.42
+    /media/persona/praudha-maya/navadvipa-640.webp ×1 | b-map > IMG 0.25
+    /media/persona/praudha-maya/devi-found-640.webp ×1 | b-vision > IMG 0.42
+    /media/persona/praudha-maya/devi-side-640.webp ×1 | b-vision > IMG 0.42
