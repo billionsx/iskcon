@@ -10,6 +10,8 @@ import people from "../content/bhaktisiddhanta/disciples.json";
 import maths from "../content/bhaktisiddhanta/maths.json";
 import branches from "../content/bhaktisiddhanta/branches.json";
 import life from "../content/bhaktisiddhanta/years.json";
+import { bstHistory, historyLabels } from "../../disciples/history";
+import { renderHistory } from "../../disciples/history-view";
 
 interface Row { label: Words; text: Words }
 interface Photo { name: string; type: string; href: string }
@@ -30,7 +32,7 @@ const letter = (c: Ctx, k: string) => {
 const books = people.sources as Record<string, Words>;
 const PLUS = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 /** Строка ученика: имя, когда и где; по нажатию прежнее имя, путь и источник. */
-const person = (c: Ctx, p: Person) => `<li><details id="d-${p.id}"><summary><span><b>${w(c, p.name)}</b>${p.when ? `<i>${w(c, p.when)}${p.where ? `. ${w(c, p.where)}` : ""}</i>` : ""}</span>${PLUS}</summary><div>${p.was ? `<p><small>${w(c, SAY.was)}</small>${w(c, p.was)}</p>` : ""}${p.path ? `<p>${w(c, p.path)}</p>` : ""}<p class="bs-src"><small>${w(c, SAY.src)}</small>${p.src.map((k) => w(c, books[k])).join("; ")}</p></div></details></li>`;
+const person = (c: Ctx, p: Person) => `<li><details id="d-${p.id}"><summary><span><b>${w(c, p.name)}</b>${p.when ? `<i>${w(c, p.when)}${p.where ? `. ${w(c, p.where)}` : ""}</i>` : ""}</span>${PLUS}</summary><div>${p.was ? `<p><small>${w(c, SAY.was)}</small>${w(c, p.was)}</p>` : ""}${p.path ? `<p>${w(c, p.path)}</p>` : ""}<p class="bs-src"><small>${w(c, SAY.src)}</small>${p.src.map((k) => w(c, books[k])).join("; ")}</p>${renderHistory(bstHistory(p.id,c.lang),historyLabels(c.lang))}</div></details></li>`;
 
 export const blocks: Record<string, Block> = {
   /** Имя и портрет рядом, под именем его подпись. */

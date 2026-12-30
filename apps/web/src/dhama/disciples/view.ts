@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { renderHistory } from "./history-view";
 /* Список учеников: одна разметка для сборки (build.ts, первый год сразу в странице) и для браузера (client.js, остальные годы и поиск).
    Файл без типов нарочно: сборка кладёт его текст в страницу, сняв слово export. */
 
@@ -28,7 +29,7 @@ export function makeView(D) {
       rows.sort((a, b) => (a.day && b.day ? (a.day < b.day ? -1 : a.day > b.day ? 1 : cmp(a.at, b.at)) : a.day ? -1 : b.day ? 1 : a.last - b.last || cmp(a.at, b.at) || (a.q ? 1 : -1)));
       const title = k.length === 7 ? (one ? MON[k.slice(5) - 1] : say(k)) : k ? (one ? W.noMonth : say(k)) : W.undated;
       const lines = level === "place" ? rows.map((r) => block(r.day ? dayOf(r.day) : k ? title : "", r.q ? W.unsure : "", r.xs, "h3")) : rows.map((r) => block(r.at, r.day ? dayOf(r.day) : r.q ? W.unsure : "", r.xs, "h4"));
-      return level === "place" ? lines.join("") : `<section class="m" id="m${k}" style="--h:${Math.round(rows.reduce((n, r) => n + 60 + r.xs.length * 16, 90))}px"><h3>${esc(title)}</h3>${lines.join("")}</section>`;
+      return level === "place" ? lines.join("") : `<section class="m" id="m${k}" style="--h:${Math.round(rows.reduce((n, r) => n + 60 + r.xs.length * 22, 90))}px"><h3>${esc(title)}</h3>${lines.join("")}</section>`;
     }).join("");
   };
   const head = (title, n, extra) => `<header><h2 tabindex="-1">${esc(title)}</h2><p>${num(n)} ${many(n)}</p>${extra || ""}</header>`;
@@ -54,12 +55,13 @@ export function makeView(D) {
   /** Карточка одного ученика: только посвящения, даты и место. */
   const card = (i) => {
     const p = D.p[i], x = p[4], letter = (d) => `${W.letter} ${say(d)}`, rows = [];
+    if (D.history?.[i]?.name && D.history[i].name !== full(p)) rows.push([D.historyWords.nameAtInitiation, full(p), ""]);
     const how = (k, d) => (k === "c" ? W.dayKnown : k === "l" ? letter(d) : "");
     rows.push([W.first, p[2] ? say(p[2]) : W.noDate, x.day ? W.dayKnown : x.l ? letter(x.l) : p[2].length === 7 ? W.monthKnown : p[2] ? W.yearKnown : ""]);
     rows.push([W.place, where(p) || W.noPlace, x.q ? W.unsure : ""]);
     if (x.s2) rows.push([W.second, x.s2[1] === "l" ? say(x.s2[0].slice(0, 7)) : say(x.s2[0]), how(x.s2[1], x.s2[0])]);
     if (x.s3) rows.push([W.sannyasa, x.s3[2], x.s3[0] ? (x.s3[1] === "b" ? `${W.before} ${ru ? x.s3[0] + nb + "год" : x.s3[0]}` : x.s3[1] === "l" ? letter(x.s3[0]) : ru ? low(say(x.s3[0])) : say(x.s3[0])) : ""]);
-    return `<h2 id="who-name">${esc(p[0])}${p[1] ? ` <i>${END[p[1]].replace(" ", nb)}</i>` : ""}</h2><dl>${rows.map(([a, b, c]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}${c ? `<small>${esc(c)}</small>` : ""}</dd></div>`).join("")}</dl>`;
+    return `<h3 class="history-legacy">${esc(D.historyWords.legacy)}</h3><dl>${rows.map(([a, b, c]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}${c ? `<small>${esc(c)}</small>` : ""}</dd></div>`).join("")}</dl>${renderHistory(D.history?.[i], D.historyWords)}`;
   };
   return { year, place, hit, card, num, many, full, line, YEARS };
 }

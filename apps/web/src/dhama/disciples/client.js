@@ -14,7 +14,7 @@
   const step = (state, hash) => { try { history.replaceState({ ...history.state, y: scrollY }, ""); history.pushState(state, "", hash); } catch (e) { /* адрес не меняется */ } };
   const show = async (m, v, go, quiet) => { await ready; if (m === "p" && !D.at[v]) { m = "y"; v = "1966"; } if (!quiet && (m !== mode || v !== now)) step({}, m === "y" ? (v ? "#" + v : "#undated") : "#p" + v); mode = m; now = v; facet(m); list.innerHTML = m === "y" ? V.year(v) : V.place(+v); mark();
     if (go) { const h = list.querySelector("h2"); window.scrollTo({ top: h.getBoundingClientRect().top + scrollY - 96, behavior: "instant" }); h.focus({ preventScroll: true }); } };
-  document.addEventListener("click", (e) => { const b = e.target.closest("[data-y], [data-p]"); if (b) { e.preventDefault(); show(b.dataset.y !== undefined ? "y" : "p", b.dataset.y ?? b.dataset.p, true); return; } const n = e.target.closest("[data-i]"); if (n) { step({ card: +n.dataset.i }); open(+n.dataset.i); } });
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-y], [data-p]"); if (b) { e.preventDefault(); show(b.dataset.y !== undefined ? "y" : "p", b.dataset.y ?? b.dataset.p, true); return; } const n = e.target.closest("[data-i]"); if (n) { step({ card: +n.dataset.i }); open(+n.dataset.i, n); } });
   document.querySelectorAll("#facet input").forEach((x) => x.addEventListener("change", () => { stage.dataset.mode = rail.dataset.mode = x.value; }));
   const all = $("#all-places"); if (all) all.addEventListener("click", () => { $("#at").classList.add("whole"); all.remove(); });
 
@@ -37,7 +37,7 @@
   hits.addEventListener("click", (e) => { if (e.target.id === "more") { shown += 120; draw(); } });
 
   /* ── карточка ── */
-  let back = null; const open = async (i) => { await ready; back = document.activeElement; $("#who-in").innerHTML = V.card(i); who.showModal(); };
+  let back = null; const open = async (i, opener) => { await ready; if (who.open) return; back = opener || document.activeElement; const content = $("#who-in"); $("#who-name").textContent = D.history?.[i]?.name || V.full(D.p[i]); content.innerHTML = V.card(i); who.showModal(); content.scrollTop = 0; who.querySelector(".x").focus({ preventScroll: true }); };
   const hide = () => { if (!who.open || who.classList.contains("bye")) return; if (calm.matches) { who.close(); return; } who.classList.add("bye"); setTimeout(() => { who.classList.remove("bye"); who.close(); }, 220); }, shut = () => { if (!who.open || who.classList.contains("bye")) return; if (history.state && history.state.card !== undefined) history.back(); else hide(); };
   who.addEventListener("cancel", (e) => { e.preventDefault(); shut(); }); who.addEventListener("click", (e) => { if (e.target === who || e.target.closest(".x")) shut(); }); who.addEventListener("close", () => { if (back) back.focus({ preventScroll: true }); });
 
