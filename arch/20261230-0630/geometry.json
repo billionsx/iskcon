@@ -484,7 +484,6 @@
    "logs": [],
    "errs": [
     "Error: useAuth должен вызываться внутри <AuthProvider>",
-    "Error: useAuth должен вызываться внутри <AuthProvider>",
     "Error: useAuth должен вызываться внутри <AuthProvider>"
    ]
   }
