@@ -166,12 +166,12 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 /* Под тёмным листом чтения сохраняем прокрутку, но убираем перекрытые кнопки из обхода клавишей Tab.
    От 1069 глава и стих видны рядом. Светлая тема не меняется. */
 @media screen {
-  :root[data-theme='dark'] .lib-pane .bk:has(> .rd-page) > :is(header, .bk-body),
-  :root[data-theme='dark'] .lib-main > .bk:has(> .rd-page) ~ .lib-end { visibility: hidden; }
+  :root[data-theme='dark'] .lib-pane .bk[data-reader-layer] > :is(header, .bk-body),
+  :root[data-theme='dark'] .lib-main > .bk[data-reader-layer] ~ .lib-end { visibility: hidden; }
   :root[data-theme='dark'] .lib-pane .rd-page > :is(header, nav) button { min-width: 44px; min-height: 44px; flex-shrink: 0; }
 }
 @media screen and (width < 1069px) {
-  :root[data-theme='dark'] .lib-pane .bk > .rd-chapter:has(~ .rd-verse) { visibility: hidden; }
+  :root[data-theme='dark'] .lib-pane .bk[data-reader-layer='verse'] > .rd-chapter { visibility: hidden; }
 }
 
 /* iPad стоя: поле уже 700, страница книги в одну колонку */
