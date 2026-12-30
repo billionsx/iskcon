@@ -57,9 +57,15 @@ const gurus: Record<string, Texts> = {
  "srila-prabhupada":["Śrīla Prabhupāda","Шрила Прабхупада","श्रील प्रभुपाद","শ্রীল প্রভুপাদ"],
  "bhaktisiddhanta":["Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda","Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада","श्रील भक्तिसिद्धान्त सरस्वती ठाकुर प्रभुपाद","শ্রীল ভক্তিসিদ্ধান্ত সরস্বতী ঠাকুর প্রভুপাদ"],
  "bhakti-prajnana-kesava":["Śrīla Bhakti Prajñāna Keśava Gosvāmī Mahārāja","Шрила Бхакти Прагьяна Кешава Госвами Махарадж","श्रील भक्ति प्रज्ञान केशव गोस्वामी महाराज","শ্রীল ভক্তিপ্রজ্ঞান কেশব গোস্বামী মহারাজ"],
+ "bhakti-rakshaka-sridhara":["Śrīla Bhakti Rakṣaka Śrīdhara Deva Gosvāmī Mahārāja","Шрила Бхакти Ракшак Шридхар Дев Госвами Махарадж","श्रील भक्ति रक्षक श्रीधर देव गोस्वामी महाराज","শ্রীল ভক্তিরক্ষক শ্রীধর দেব গোস্বামী মহারাজ"],
  "bhakti-gaurava-vaikhanasa":["Bhakti Gaurava Vaikhānasa Mahārāja","Бхакти Гаурава Вайкханаса Махарадж","भक्ति गौरव वैखानस महाराज","ভক্তিগৌরব বৈখানস মহারাজ"]
 };
 const actors: Record<string, Texts> = {
+ "Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja":["Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja","Бхактиведанта Нараяна Госвами Махарадж","भक्तिवेदान्त नारायण गोस्वामी महाराज","ভক্তিবেদান্ত নারায়ণ গোস্বামী মহারাজ"],
+ "Citsukhānanda dāsa":["Citsukhānanda dāsa","Читсукхананда дас","चित्सुखानन्द दास","চিৎসুখানন্দ দাস"],
+ "Karandhara dāsa":["Karandhara dāsa","Карандхара дас","करन्धर दास","করন্ধর দাস"],
+ "Kuruśreṣṭha dāsa":["Kuruśreṣṭha dāsa","Курушрештха дас","कुरुश्रेष्ठ दास","কুরুশ্রেষ্ঠ দাস"],
+ "Kīrtanānanda Svāmī":["Kīrtanānanda Svāmī","Киртанананда Свами","कीर्तनानन्द स्वामी","কীর্তনানন্দ স্বামী"],
  "Ācārya Dāsa Deva Śarmā":["Ācārya Dāsa Deva Śarmā","Ачарья Дас Дева Шарма","आचार्य दास देव शर्मा","আচার্য দাস দেবশর্মা"],
  "Hṛdayānanda Svāmī":["Hṛdayānanda Svāmī","Хридаянанда Свами","हृदयानन्द स्वामी","হৃদয়ানন্দ স্বামী"],
  "Satsvarūpa Dāsa Svāmī":["Satsvarūpa Dāsa Svāmī","Сатсварупа Дас Свами","सत्स्वरूप दास स्वामी","সৎস্বরূপ দাস স্বামী"],
@@ -69,7 +75,7 @@ const actors: Record<string, Texts> = {
 type Event = {
  id:string; type:string; date:{value:string|null;precision:string;role:string;end?:string}; sources:string[]; status:string;
  summary:Record<Lang,string>; guru?:string; method?:string; officiant?:string; authorizedRepresentative?:string; receivedName?:string;
- initiationStage?:string; places?:{role:string;en:string;ru:string}[]; dateClaims?:{value:string}[];
+ initiationStage?:string; places?:{role:string;en:string;ru:string;hi?:string;bn?:string}[]; dateClaims?:{value:string}[];
 };
 type Person = {id:string;name:{en:string;ru:string};roster:{kind:string;existingId?:string;sannyasaName?:string};profile:{status:string;route?:string};events:Event[]};
 const registry: Person[] = pilot.people;
@@ -97,11 +103,11 @@ function display(p:Person|undefined,l:Lang) {
   const details:[string,string][]=[];
   if(e.guru){const g=gurus[e.guru];if(!g)throw Error("История: нет имени гуру "+e.guru);details.push([say(l,labels.guru),say(l,g)]);}
   if(e.method)details.push([say(l,labels.method),say(l,labels[e.method]??labels.unknown)]);
-  if(e.receivedName){const n=e.receivedName, ru=n===p.name.en?p.name.ru:({"Bhakti Rakṣaka Śrīdhara":"Бхакти Ракшака Шридхара","Hayagrīva Dāsa Brahmacārī":"Хаягрива Дас Брахмачари","Bhakti Dayita Mādhava Gosvāmī Mahārāja":"Бхакти Дайита Мадхава Госвами Махарадж"} as Record<string,string>)[n];details.push([say(l,labels.receivedName),l==="en"?n:l==="ru"?ru??n:native(n,l)]);}
-  if(e.officiant)details.push([say(l,labels.officiant),say(l,actors[e.officiant])]);
-  if(e.authorizedRepresentative)details.push([say(l,labels.authorized),say(l,actors[e.authorizedRepresentative])]);
+  if(e.receivedName){const n=e.receivedName, ru=n===p.name.en?p.name.ru:({"Praṇavānanda Brahmacārī":"Пранавананда Брахмачари","Bhakti Prajñāna Keśava":"Бхакти Прагьяна Кешава","Bhakti Pramoda Purī":"Бхакти Прамод Пури","Bhakti Rakṣaka Śrīdhara":"Бхакти Ракшака Шридхара","Hayagrīva Dāsa Brahmacārī":"Хаягрива Дас Брахмачари","Bhakti Dayita Mādhava Gosvāmī Mahārāja":"Бхакти Дайита Мадхава Госвами Махарадж"} as Record<string,string>)[n];details.push([say(l,labels.receivedName),l==="en"?n:l==="ru"?ru??n:native(n,l)]);}
+  if(e.officiant){const a=actors[e.officiant];if(!a)throw Error("История: нет имени проводившего обряд "+e.officiant);details.push([say(l,labels.officiant),say(l,a)]);}
+  if(e.authorizedRepresentative){const a=actors[e.authorizedRepresentative];if(!a)throw Error("История: нет имени уполномоченного "+e.authorizedRepresentative);details.push([say(l,labels.authorized),say(l,a)]);}
   for(const place of e.places??[]){
-   const value=l==="en"||l==="ru"?place[l]:places[place.en]?.[l==="hi"?0:1];
+   const value=l==="en"||l==="ru"?place[l]:(place[l]??places[place.en]?.[l==="hi"?0:1]);
    if(!value)throw Error("История: нет перевода места "+place.en+" "+l);
    details.push([say(l,labels[place.role==="birth"?"birthplace":place.role==="death"?"deathplace":place.role]??labels.reported_location),value]);
   }

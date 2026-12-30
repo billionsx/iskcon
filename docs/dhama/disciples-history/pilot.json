@@ -196,6 +196,86 @@
       "title": "Śrīla Prabhupāda: Letter to Kuruśreṣṭha, Bombay, 16 October 1973",
       "url": "https://vedabase.io/en/library/letters/letter-to-kurusrestha-5/",
       "kind": "primary_letter"
+    },
+    "kes-birth": {
+      "title": "Ācārya Kesarī: His Life and Teachings",
+      "url": "https://www.purebhakti.com/resources/ebooks-magazines/bhakti-books/english/209-acarya-kesari-sri-srimad-bhakti-prajnana-kesava-gosvami-his-life-and-teachings/file#page=28",
+      "kind": "publisher_biography",
+      "locator": "printed p. 10, Appearance"
+    },
+    "kes-guide": {
+      "title": "Śrī Navadvīpa-dhāma",
+      "url": "https://www.purebhakti.com/resources/ebooks-magazines/bhakti-books/english/214-navadvipa-dhama-high-resolution-29mb/file#page=172",
+      "kind": "publisher_biography",
+      "locator": "printed p. 148"
+    },
+    "kes-memory": {
+      "title": "Bhaktivedānta Nārāyaṇa Gosvāmī: Disappearance day of Śrīla Bhakti Rakṣaka Śrīdhara Gosvāmī Mahārāja",
+      "url": "https://www.purebhakti.com/teachers/bhakti-discourses/18-discourses-1990s/1859-the-disappearance-day-of-srila-bhakti-raksaka-sridhara-gosvami-maharaja",
+      "kind": "institutional_recollection"
+    },
+    "kes-autobio": {
+      "title": "Ācārya Kesarī: His Life and Teachings — autobiographical account",
+      "url": "https://www.purebhakti.com/resources/ebooks-magazines/bhakti-books/english/209-acarya-kesari-sri-srimad-bhakti-prajnana-kesava-gosvami-his-life-and-teachings/file#page=260",
+      "kind": "first_person_recollection",
+      "locator": "printed p. 242"
+    },
+    "kes-1942": {
+      "title": "Kṛti-ratna: Jewel among Guru-sevakas",
+      "url": "https://www.purebhakti.com/resources/ebooks-magazines/bhakti-books/english/637-krti-ratna/file#page=109",
+      "kind": "publisher_biography",
+      "locator": "printed p. 92"
+    },
+    "kes-death": {
+      "title": "Śrīla Prabhupāda: Bhaktiprajñāna Keśava Mahārāja’s Disappearance Day Lecture, 21 October 1968",
+      "url": "https://vedabase.io/en/library/transcripts/681021dksea/",
+      "kind": "primary_transcript"
+    },
+    "kes-mathura": {
+      "title": "Mathurā: The Sārasvata Mission in the Heart of Vraja, part three",
+      "url": "https://www.purebhakti.com/resources/harmonist-monthly/117-print-editions/1861-mathura-the-sarasvata-mission-in-the-heart-of-vraja-part-three",
+      "kind": "institutional_recollection"
+    },
+    "puri-bodh": {
+      "title": "Śrīla Bhakti Pramoda Purī Gosvāmī Ṭhākura — biography",
+      "url": "https://www.bodhayanswami.com/bppuri/biography-sri-gopinath-gaudiya-math-bodhayan-maharaj/",
+      "kind": "official_biography"
+    },
+    "puri-math": {
+      "title": "Śrī Gopīnātha Gauḍīya Maṭha — founder biography",
+      "url": "https://www.gopinathgaudiyamath.com/srila-bhakti-pramode-puri-goswami-thakur/",
+      "kind": "official_biography"
+    },
+    "puri-offering": {
+      "title": "Bhakti Bibudha Bodhāyana — Vyāsa-pūjā offering, 20 October 2020",
+      "url": "https://www.gopinathgaudiyamath.com/vyaj-puja-offering-hdg-srila-bhakti-promode-puri-goswami-thakur-by-srila-gurudev-20th-october-2020/",
+      "kind": "institutional_recollection"
+    },
+    "puri-tirtha": {
+      "title": "Bhakti Ballabha Tīrtha — remembrance of Bhakti Pramoda Purī",
+      "url": "https://www.v2.bbtirtha.org/EN/text/726",
+      "kind": "institutional_recollection"
+    },
+    "puri-narayana": {
+      "title": "Bhaktivedānta Nārāyaṇa Gosvāmī — remembrance of Bhakti Pramoda Purī",
+      "url": "https://www.purebhakti.com/teachers/bhakti-discourses/20-discourses-2001/110-the-appearance-day-of-srila-bhakti-pramoda-puri-gosvami-maharaja",
+      "kind": "first_person_recollection"
+    },
+    "puri-narayana-2010": {
+      "title": "Offerings Unto the Lotus Feet of a Vaiṣṇava, 2010",
+      "url": "https://www.purebhakti.com/resources/harmonist-monthly/66-year-3-special-editions/1185-offerings-unto-the-lotus-feet-of-a-vaiava",
+      "kind": "institutional_recollection"
+    },
+    "puri-1942": {
+      "title": "Ācārya Kesarī: His Life and Teachings — Bhakti Pramoda Purī",
+      "url": "https://www.purebhakti.com/resources/ebooks-magazines/bhakti-books/english/209-acarya-kesari-sri-srimad-bhakti-prajnana-kesava-gosvami-his-life-and-teachings/file#page=421",
+      "kind": "publisher_biography",
+      "locator": "PDF p. 421"
+    },
+    "puri-1946": {
+      "title": "Śrī Gopīnātha Maṭha — appearance day remembrance, 2015",
+      "url": "https://gopinathmath.wordpress.com/2015/10/17/for-his-divine-grace-srila-bhakti-promode-puri-goswami-maharaj-appearance-day-3/",
+      "kind": "biographical_account"
     }
   },
   "people": [
@@ -332,14 +412,15 @@
           "sources": [
             "sp-poddar",
             "sp-sannyasa-memory",
-            "sp-sannyasa-date"
+            "sp-sannyasa-date",
+            "kes-mathura"
           ],
           "status": "documented",
           "summary": {
-            "ru": "Принял санньясу в Кешаваджи Гаудия Матхе, Матхура, от своего духовного брата Шрилы Бхакти Прагьяны Кешавы Госвами Махараджа.",
-            "en": "Accepted sannyāsa at Keśavajī Gauḍīya Maṭha, Mathurā, from his godbrother Śrīla Bhakti Prajñāna Keśava Gosvāmī Mahārāja.",
-            "hi": "मथुरा के केशवजी गौड़ीय मठ में अपने गुरु-भाई श्रील भक्ति प्रज्ञान केशव गोस्वामी महाराज से संन्यास लिया।",
-            "bn": "মথুরার কেশবজী গৌড়ীয় মঠে গুরুভাই শ্রীল ভক্তিপ্রজ্ঞান কেশব গোস্বামী মহারাজের কাছে সন্ন্যাস গ্রহণ করেন।"
+            "ru": "Принял санньясу в Кешаваджи Гаудия Матхе, Матхура, от своего духовного брата Шрилы Бхакти Прагьяны Кешавы Госвами Махараджа. Обряд провёл Бхактиведанта Нараяна Госвами Махарадж.",
+            "en": "Accepted sannyāsa at Keśavajī Gauḍīya Maṭha, Mathurā, from his godbrother Śrīla Bhakti Prajñāna Keśava Gosvāmī Mahārāja. Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja conducted the ceremony.",
+            "hi": "मथुरा के केशवजी गौड़ीय मठ में अपने गुरु-भाई श्रील भक्ति प्रज्ञान केशव गोस्वामी महाराज से संन्यास लिया। संस्कार का संचालन भक्तिवेदान्त नारायण गोस्वामी महाराज ने किया।",
+            "bn": "মথুরার কেশবজী গৌড়ীয় মঠে গুরুভাই শ্রীল ভক্তিপ্রজ্ঞান কেশব গোস্বামী মহারাজের কাছে সন্ন্যাস গ্রহণ করেন। অনুষ্ঠান পরিচালনা করেন ভক্তিবেদান্ত নারায়ণ গোস্বামী মহারাজ।"
           },
           "guru": "bhakti-prajnana-kesava",
           "method": "personal",
@@ -349,7 +430,8 @@
               "en": "Keśavajī Gauḍīya Maṭha, Mathurā",
               "ru": "Кешаваджи Гаудия Матх, Матхура"
             }
-          ]
+          ],
+          "officiant": "Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja"
         },
         {
           "id": "sp-death",
@@ -8223,6 +8305,738 @@
               "ru": "Денвер",
               "hi": "डेनवर",
               "bn": "ডেনভার"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bst-keshava",
+      "teacher": "bhaktisiddhanta",
+      "name": {
+        "en": "Śrīla Bhakti Prajñāna Keśava Gosvāmī Mahārāja",
+        "ru": "Шрила Бхакти Прагьяна Кешава Госвами Махарадж",
+        "hi": "श्रील भक्ति प्रज्ञान केशव गोस्वामी महाराज",
+        "bn": "শ্রীল ভক্তিপ্রজ্ঞান কেশব গোস্বামী মহারাজ"
+      },
+      "roster": {
+        "kind": "bst",
+        "existingId": "keshava"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "kes-birth",
+          "type": "birth",
+          "date": {
+            "value": "1898-01-24",
+            "precision": "day",
+            "role": "occurrence"
+          },
+          "sources": [
+            "kes-birth"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "Born in Vāṇāripāḍā, East Bengal, now Bangladesh.",
+            "ru": "Родился в Ванарипаде, Восточная Бенгалия, ныне Бангладеш.",
+            "hi": "पूर्व बंगाल (अब बांग्लादेश) के वाणारिपाड़ा में जन्म हुआ।",
+            "bn": "পূর্ববঙ্গের (বর্তমান বাংলাদেশ) বাণারিপাড়ায় জন্মগ্রহণ করেন।"
+          },
+          "places": [
+            {
+              "role": "birth",
+              "en": "Vāṇāripāḍā, Barisal, East Bengal",
+              "ru": "Ванарипада, Барисал, Восточная Бенгалия",
+              "hi": "वाणारिपाड़ा, बरीशाल, पूर्व बंगाल",
+              "bn": "বাণারিপাড়া, বরিশাল, পূর্ববঙ্গ"
+            }
+          ]
+        },
+        {
+          "id": "kes-first",
+          "type": "initiation-first",
+          "date": {
+            "value": null,
+            "precision": "conflict",
+            "role": "occurrence"
+          },
+          "sources": [
+            "kes-guide",
+            "kes-memory"
+          ],
+          "status": "conflicting",
+          "summary": {
+            "en": "Received harināma personally from Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda. The guide records 1915; a later oral recollection of his disciple records 1916.",
+            "ru": "Лично получил харинаму от Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады. В путеводителе указан 1915 год, в позднем устном воспоминании ученика — 1916.",
+            "hi": "श्रील भक्तिसिद्धान्त सरस्वती ठाकुर प्रभुपाद से व्यक्तिगत रूप से हरिनाम प्राप्त किया। ग्रन्थ में 1915 और शिष्य की बाद की मौखिक स्मृति में 1916 बताया गया है।",
+            "bn": "শ্রীল ভক্তিসিদ্ধান্ত সরস্বতী ঠাকুর প্রভুপাদের কাছে সশরীরে হরিনাম লাভ করেন। গ্রন্থে ১৯১৫ ও শিষ্যের পরবর্তী মৌখিক স্মৃতিতে ১৯১৬ বলা হয়েছে।"
+          },
+          "guru": "bhaktisiddhanta",
+          "method": "personal",
+          "dateClaims": [
+            {
+              "value": "1915",
+              "precision": "year",
+              "basis": "Navadvīpa-dhāma, p. 148",
+              "sources": [
+                "kes-guide"
+              ]
+            },
+            {
+              "value": "1916",
+              "precision": "year",
+              "basis": "Later recorded discourse",
+              "sources": [
+                "kes-memory"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kes-second",
+          "type": "initiation-second",
+          "date": {
+            "value": null,
+            "precision": "conflict",
+            "role": "occurrence"
+          },
+          "sources": [
+            "kes-guide",
+            "kes-memory"
+          ],
+          "status": "conflicting",
+          "summary": {
+            "en": "Received Vaiṣṇava mantra-dīkṣā personally from his guru. The guide places it on Gaura Pūrṇimā in 1919; his disciple’s later oral recollection gives 1918.",
+            "ru": "Лично получил вайшнавскую мантра-дикшу от своего учителя. Путеводитель указывает Гаура-пурниму 1919 года, позднее устное воспоминание ученика — 1918 год.",
+            "hi": "अपने गुरु से व्यक्तिगत रूप से वैष्णव मन्त्र-दीक्षा ली। ग्रन्थ में 1919 की गौर पूर्णिमा, शिष्य की बाद की मौखिक स्मृति में 1918 है।",
+            "bn": "নিজ গুরুর কাছে সশরীরে বৈষ্ণব মন্ত্রদীক্ষা নেন। গ্রন্থে ১৯১৯-এর গৌরপূর্ণিমা, শিষ্যের পরবর্তী মৌখিক স্মৃতিতে ১৯১৮ বলা হয়েছে।"
+          },
+          "guru": "bhaktisiddhanta",
+          "method": "personal",
+          "dateClaims": [
+            {
+              "value": "1919",
+              "precision": "year",
+              "basis": "Navadvīpa-dhāma, p. 148",
+              "sources": [
+                "kes-guide"
+              ]
+            },
+            {
+              "value": "1918",
+              "precision": "year",
+              "basis": "Later recorded discourse",
+              "sources": [
+                "kes-memory"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kes-krtiratna",
+          "type": "service",
+          "date": {
+            "value": "1932-03-21",
+            "precision": "day",
+            "role": "occurrence"
+          },
+          "sources": [
+            "kes-guide"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "On Gaura Pūrṇimā, his guru awarded him the title Kṛti-ratna in recognition of his service.",
+            "ru": "В Гаура-пурниму духовный учитель удостоил его титула Крити-ратна за служение.",
+            "hi": "गौर पूर्णिमा पर उनके गुरु ने सेवा के सम्मान में कृति-रत्न की उपाधि दी।",
+            "bn": "গৌরপূর্ণিমায় গুরু তাঁর সেবার স্বীকৃতিস্বরূপ কৃতি-রত্ন উপাধি দেন।"
+          }
+        },
+        {
+          "id": "kes-founded",
+          "type": "service",
+          "date": {
+            "value": "1940",
+            "precision": "year",
+            "role": "occurrence"
+          },
+          "sources": [
+            "kes-autobio"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "His own autobiographical account places the founding of Śrī Gauḍīya Vedānta Samiti in Kolkata on Akṣaya-tṛtīyā in 1940.",
+            "ru": "В собственном жизнеописании отнёс основание Шри Гаудия Веданта Самити в Калькутте ко дню Акшая-трития 1940 года.",
+            "hi": "अपने आत्मवृत्तान्त में उन्होंने 1940 की अक्षय तृतीया पर कोलकाता में श्री गौड़ीय वेदान्त समिति की स्थापना का उल्लेख किया।",
+            "bn": "নিজ আত্মবৃত্তান্তে ১৯৪০-এর অক্ষয় তৃতীয়ায় কলকাতায় শ্রীগৌড়ীয় বেদান্ত সমিতি প্রতিষ্ঠার কথা জানান।"
+          },
+          "places": [
+            {
+              "role": "service",
+              "en": "Kolkata",
+              "ru": "Калькутта",
+              "hi": "कोलकाता",
+              "bn": "কলকাতা"
+            }
+          ]
+        },
+        {
+          "id": "kes-sannyasa",
+          "type": "sannyasa-received",
+          "date": {
+            "value": null,
+            "precision": "conflict",
+            "role": "occurrence"
+          },
+          "sources": [
+            "kes-autobio",
+            "kes-1942",
+            "kes-guide"
+          ],
+          "status": "conflicting",
+          "summary": {
+            "en": "Personally received tridaṇḍa-sannyāsa from Śrīla Bhakti Rakṣaka Śrīdhara Deva Gosvāmī Mahārāja in Kaṭvā. His own account records September 1941, Bhādra Pūrṇimā; a later publication gives September 1942. The first-person date has greater evidentiary weight.",
+            "ru": "Лично принял триданда-санньясу от Шрилы Бхакти Ракшака Шридхара Девы Госвами Махараджа в Катве. В собственном жизнеописании указан сентябрь 1941 года, Бхадра-пурнима; в поздней публикации — сентябрь 1942 года. Свидетельство самой личности имеет больший вес.",
+            "hi": "कटवा में श्रील भक्ति रक्षक श्रीधर देव गोस्वामी महाराज से व्यक्तिगत रूप से त्रिदण्ड संन्यास लिया। आत्मवृत्तान्त में सितम्बर 1941, भाद्र पूर्णिमा है; बाद के प्रकाशन में सितम्बर 1942। प्रथम-पुरुष के प्रमाण को अधिक महत्व है।",
+            "bn": "কাটোয়ায় শ্রীল ভক্তিরক্ষক শ্রীধর দেব গোস্বামী মহারাজের কাছে সশরীরে ত্রিদণ্ড সন্ন্যাস গ্রহণ করেন। আত্মবৃত্তান্তে সেপ্টেম্বর ১৯৪১, ভাদ্রপূর্ণিমা; পরবর্তী প্রকাশনায় সেপ্টেম্বর ১৯৪২। স্বয়ং তাঁর বর্ণনার প্রামাণিক গুরুত্ব বেশি।"
+          },
+          "guru": "bhakti-rakshaka-sridhara",
+          "method": "personal",
+          "receivedName": "Bhakti Prajñāna Keśava",
+          "places": [
+            {
+              "role": "ceremony",
+              "en": "Kaṭvā",
+              "ru": "Катва",
+              "hi": "कटवा",
+              "bn": "কাটোয়া"
+            }
+          ],
+          "dateClaims": [
+            {
+              "value": "1941-09",
+              "precision": "month",
+              "basis": "Autobiographical account, p. 242",
+              "sources": [
+                "kes-autobio"
+              ]
+            },
+            {
+              "value": "1942-09",
+              "precision": "month",
+              "basis": "Kṛti-ratna, p. 92",
+              "sources": [
+                "kes-1942"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kes-gave-sp",
+          "type": "service",
+          "date": {
+            "value": "1959-09-17",
+            "precision": "day",
+            "role": "occurrence"
+          },
+          "sources": [
+            "kes-mathura",
+            "kes-death"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "Awarded sannyāsa to Śrīla Prabhupāda in Mathurā; Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja conducted the ceremony.",
+            "ru": "Дал санньясу Шриле Прабхупаде в Матхуре; обряд провёл Шрила Бхактиведанта Нараяна Госвами Махарадж.",
+            "hi": "मथुरा में श्रील प्रभुपाद को संन्यास दिया; संस्कार का संचालन श्रील भक्तिवेदान्त नारायण गोस्वामी महाराज ने किया।",
+            "bn": "মথুরায় শ্রীল প্রভুপাদকে সন্ন্যাস দেন; অনুষ্ঠান পরিচালনা করেন শ্রীল ভক্তিবেদান্ত নারায়ণ গোস্বামী মহারাজ।"
+          },
+          "places": [
+            {
+              "role": "ceremony",
+              "en": "Keśavajī Gauḍīya Maṭha, Mathurā",
+              "ru": "Кешаваджи Гаудия Матх, Матхура",
+              "hi": "केशवजी गौड़ीय मठ, मथुरा",
+              "bn": "কেশবজী গৌড়ীয় মঠ, মথুরা"
+            }
+          ]
+        },
+        {
+          "id": "kes-departure",
+          "type": "death",
+          "date": {
+            "value": "1968-10-06",
+            "precision": "day",
+            "role": "occurrence"
+          },
+          "sources": [
+            "kes-death"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "Departed in Navadvīpa. The date and place are recorded in the condolence resolution read by Śrīla Prabhupāda on 21 October 1968 in Seattle.",
+            "ru": "Ушёл в Навадвипе. Дату и место зафиксировали в соболезновании, которое Шрила Прабхупада прочитал 21 октября 1968 года в Сиэтле.",
+            "hi": "नवद्वीप में तिरोभाव हुआ। तिथि और स्थान श्रील प्रभुपाद ने 21 अक्टूबर 1968 को सिएटल में पढ़े शोक प्रस्ताव में दर्ज हैं।",
+            "bn": "নবদ্বীপে তিরোভাব হয়। তারিখ ও স্থান শ্রীল প্রভুপাদ ২১ অক্টোবর ১৯৬৮-তে সিয়াটলে পাঠ করা শোকপ্রস্তাবে উল্লেখ করেন।"
+          },
+          "places": [
+            {
+              "role": "death",
+              "en": "Navadvīpa",
+              "ru": "Навадвипа",
+              "hi": "नवद्वीप",
+              "bn": "নবদ্বীপ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bst-puri",
+      "teacher": "bhaktisiddhanta",
+      "name": {
+        "en": "Śrīla Bhakti Pramoda Purī Gosvāmī Mahārāja",
+        "ru": "Шрила Бхакти Прамод Пури Госвами Махарадж",
+        "hi": "श्रील भक्ति प्रमोद पुरी गोस्वामी महाराज",
+        "bn": "শ্রীল ভক্তিপ্রমোদ পুরী গোস্বামী মহারাজ"
+      },
+      "roster": {
+        "kind": "bst",
+        "existingId": "puri"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "puri-birth",
+          "type": "birth",
+          "date": {
+            "value": null,
+            "precision": "conflict",
+            "role": "occurrence"
+          },
+          "sources": [
+            "puri-bodh",
+            "puri-math",
+            "puri-narayana"
+          ],
+          "status": "conflicting",
+          "summary": {
+            "en": "Born in Gaṅgānandapura, Jessore district, in October 1898. The Math biography gives 18 October, the successor’s biography 19 October, and a recollection by Bhaktivedānta Nārāyaṇa Gosvāmī gives 8 October. The exact Gregorian day requires reconciliation.",
+            "ru": "Родился в Ганганандапуре, округ Джессор, в октябре 1898 года. Биография матха указывает 18 октября, биография на сайте преемника — 19 октября, воспоминание Бхактиведанты Нараяны Госвами — 8 октября. Точный день требует сверки.",
+            "hi": "अक्टूबर 1898 में जेसोर जिले के गंगानन्दपुर में जन्म हुआ। मठ की जीवनी 18 अक्टूबर, उत्तराधिकारी की जीवनी 19 अक्टूबर और भक्तिवेदान्त नारायण गोस्वामी के संस्मरण में 8 अक्टूबर है। सही ग्रेगोरियन तिथि की पुष्टि बाकी है।",
+            "bn": "অক্টোবর ১৮৯৮-তে যশোর জেলার গঙ্গানন্দপুরে জন্ম হয়। মঠের জীবনীতে ১৮ অক্টোবর, উত্তরসূরির জীবনীতে ১৯ অক্টোবর ও ভক্তিবেদান্ত নারায়ণ গোস্বামীর স্মৃতিতে ৮ অক্টোবর। সঠিক গ্রেগরিয়ান তারিখ মেলানো বাকি।"
+          },
+          "places": [
+            {
+              "role": "birth",
+              "en": "Gaṅgānandapura, Jessore, East Bengal",
+              "ru": "Ганганандапура, Джессор, Восточная Бенгалия",
+              "hi": "गंगानन्दपुर, जेसोर, पूर्व बंगाल",
+              "bn": "গঙ্গানন্দপুর, যশোর, পূর্ববঙ্গ"
+            }
+          ],
+          "dateClaims": [
+            {
+              "value": "1898-10-18",
+              "precision": "day",
+              "basis": "Math biography",
+              "sources": [
+                "puri-math"
+              ]
+            },
+            {
+              "value": "1898-10-19",
+              "precision": "day",
+              "basis": "Successor’s biography",
+              "sources": [
+                "puri-bodh"
+              ]
+            },
+            {
+              "value": "1898-10-08",
+              "precision": "day",
+              "basis": "Recorded recollection",
+              "sources": [
+                "puri-narayana"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "puri-meeting",
+          "type": "meeting",
+          "date": {
+            "value": "1915",
+            "precision": "year",
+            "role": "occurrence"
+          },
+          "sources": [
+            "puri-math",
+            "puri-offering",
+            "puri-narayana-2010"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "First met Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda in Māyāpur around the disappearance of Śrīla Gaura Kiśora dāsa Bābājī Mahārāja.",
+            "ru": "Впервые встретил Шрилу Бхактисиддханту Сарасвати Тхакура Прабхупаду в Маяпуре во время ухода Шрилы Гаура Кишора дас Бабаджи Махараджа.",
+            "hi": "श्रील गौर किशोर दास बाबाजी महाराज के तिरोभाव के समय मायापुर में पहली बार श्रील भक्तिसिद्धान्त सरस्वती ठाकुर प्रभुपाद से मिले।",
+            "bn": "শ্রীল গৌরকিশোর দাস বাবাজী মহারাজের তিরোভাবের সময় মায়াপুরে প্রথম শ্রীল ভক্তিসিদ্ধান্ত সরস্বতী ঠাকুর প্রভুপাদের সঙ্গে সাক্ষাৎ হয়।"
+          },
+          "places": [
+            {
+              "role": "reported_location",
+              "en": "Māyāpur",
+              "ru": "Маяпур",
+              "hi": "मायापुर",
+              "bn": "মায়াপুর"
+            }
+          ]
+        },
+        {
+          "id": "puri-first",
+          "type": "initiation-first",
+          "date": {
+            "value": null,
+            "precision": "conflict",
+            "role": "occurrence"
+          },
+          "sources": [
+            "puri-bodh",
+            "puri-narayana-2010",
+            "puri-offering",
+            "puri-tirtha"
+          ],
+          "status": "conflicting",
+          "summary": {
+            "en": "Received harināma at the Ultadanga Maṭha on Janmāṣṭamī, together with mantra-dīkṣā. Multiple accounts give 1923; the 2020 offering gives 1924. Bhakti Ballabha Tīrtha gives 3 September 1923 for dīkṣā.",
+            "ru": "Получил харинаму в матхе Ултаданга в Джанмаштами вместе с мантра-дикшей. Несколько источников называют 1923 год, подношение 2020 года — 1924. Бхакти Баллабха Тиртха указывает 3 сентября 1923 года для дикши.",
+            "hi": "उल्टाडांगा मठ में जन्माष्टमी को मन्त्र-दीक्षा के साथ हरिनाम प्राप्त किया। अनेक स्रोत 1923, 2020 की अर्पण-रचना 1924 बताती है। भक्ति बल्लभ तीर्थ ने दीक्षा के लिए 3 सितम्बर 1923 बताया।",
+            "bn": "উল্টাডাঙা মঠে জন্মাষ্টমীতে মন্ত্রদীক্ষার সঙ্গে হরিনাম লাভ করেন। একাধিক সূত্রে ১৯২৩, ২০২০-এর নিবেদনে ১৯২৪। ভক্তিবল্লভ তীর্থ দীক্ষার জন্য ৩ সেপ্টেম্বর ১৯২৩ উল্লেখ করেছেন।"
+          },
+          "guru": "bhaktisiddhanta",
+          "method": "personal",
+          "receivedName": "Praṇavānanda Brahmacārī",
+          "sameCeremony": "puri-janmastami",
+          "places": [
+            {
+              "role": "ceremony",
+              "en": "Ultadanga Maṭha, Kolkata",
+              "ru": "Матх Ултаданга, Калькутта",
+              "hi": "उल्टाडांगा मठ, कोलकाता",
+              "bn": "উল্টাডাঙা মঠ, কলকাতা"
+            }
+          ],
+          "dateClaims": [
+            {
+              "value": "1923",
+              "precision": "year",
+              "basis": "Founder biography and remembrance",
+              "sources": [
+                "puri-bodh",
+                "puri-narayana-2010"
+              ]
+            },
+            {
+              "value": "1924",
+              "precision": "year",
+              "basis": "2020 Vyāsa-pūjā offering",
+              "sources": [
+                "puri-offering"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "puri-second",
+          "type": "initiation-second",
+          "date": {
+            "value": null,
+            "precision": "conflict",
+            "role": "occurrence"
+          },
+          "sources": [
+            "puri-bodh",
+            "puri-narayana-2010",
+            "puri-offering",
+            "puri-tirtha",
+            "puri-narayana"
+          ],
+          "status": "conflicting",
+          "summary": {
+            "en": "Received mantra-dīkṣā in the same Janmāṣṭamī ceremony. Bhakti Ballabha Tīrtha gives 3 September 1923; another institutional remembrance gives 1924. The spiritual name Praṇavānanda Brahmacārī is consistently documented.",
+            "ru": "Получил мантра-дикшу в тот же обряд Джанмаштами. Бхакти Баллабха Тиртха называет 3 сентября 1923 года; другое воспоминание — 1924 год. Духовное имя Пранавананда Брахмачари подтверждено.",
+            "hi": "उसी जन्माष्टमी संस्कार में मन्त्र-दीक्षा ली। भक्ति बल्लभ तीर्थ 3 सितम्बर 1923 बताते हैं; एक अन्य संस्थागत स्मरण में 1924 है। प्रणवानन्द ब्रह्मचारी नाम की पुष्टि है।",
+            "bn": "একই জন্মাষ্টমী অনুষ্ঠানে মন্ত্রদীক্ষা গ্রহণ করেন। ভক্তিবল্লভ তীর্থ ৩ সেপ্টেম্বর ১৯২৩ বলেন; অন্য প্রাতিষ্ঠানিক স্মৃতিতে ১৯২৪। প্রাণবানন্দ ব্রহ্মচারী নামটি নিশ্চিত।"
+          },
+          "guru": "bhaktisiddhanta",
+          "method": "personal",
+          "receivedName": "Praṇavānanda Brahmacārī",
+          "sameCeremony": "puri-janmastami",
+          "places": [
+            {
+              "role": "ceremony",
+              "en": "Ultadanga Maṭha, Kolkata",
+              "ru": "Матх Ултаданга, Калькутта",
+              "hi": "उल्टाडांगा मठ, कोलकाता",
+              "bn": "উল্টাডাঙা মঠ, কলকাতা"
+            }
+          ],
+          "dateClaims": [
+            {
+              "value": "1923-09-03",
+              "precision": "day",
+              "basis": "Bhakti Ballabha Tīrtha’s remembrance",
+              "sources": [
+                "puri-tirtha"
+              ]
+            },
+            {
+              "value": "1924",
+              "precision": "year",
+              "basis": "2020 Vyāsa-pūjā offering",
+              "sources": [
+                "puri-offering"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "puri-editor",
+          "type": "service",
+          "date": {
+            "value": "1926",
+            "precision": "year",
+            "role": "occurrence"
+          },
+          "sources": [
+            "puri-tirtha",
+            "puri-bodh"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "By 1926 he was engaged in devotional publishing, including editing the daily newspaper Dainika Nadiyā Prakāśa, following his teacher’s instructions.",
+            "ru": "К 1926 году по наставлению учителя занимался духовными публикациями, в частности редакционной работой ежедневной газеты «Дайника Надия Пракаша».",
+            "hi": "1926 तक गुरु के निर्देश से दैनिक नदिया प्रकाश सहित आध्यात्मिक प्रकाशन के सम्पादन में लगे थे।",
+            "bn": "১৯২৬-এর মধ্যে গুরুর নির্দেশে দৈনিক নদিয়া প্রকাশসহ আধ্যাত্মিক প্রকাশনার সম্পাদনায় নিয়োজিত ছিলেন।"
+          }
+        },
+        {
+          "id": "puri-sannyasa",
+          "type": "sannyasa-received",
+          "date": {
+            "value": null,
+            "precision": "conflict",
+            "role": "occurrence"
+          },
+          "sources": [
+            "puri-bodh",
+            "puri-offering",
+            "puri-tirtha",
+            "puri-1942",
+            "puri-1946"
+          ],
+          "status": "conflicting",
+          "summary": {
+            "en": "The formal sannyāsa ceremony was personally conferred by Śrīla Bhakti Gaurava Vaikhānasa Gosvāmī Mahārāja in Champahati. Two institutional accounts give 3 March 1947, Āmalakī Ekādaśī; a different published biography gives 1942. Reports of a prior dream are distinct from the formal ceremony. A 2015 remembrance also gives August 1946.",
+            "ru": "Лично принял санньясу от Шрилы Бхакти Гаурава Вайкханасы Госвами Махараджа в Чампахати. Два жизнеописания называют 3 марта 1947 года, Амалаки-экадаши; другая биография — 1942 год. Свидетельство о предшествовавшем сне не смешивается с обрядом. В памятной публикации 2015 года также указан август 1946 года.",
+            "hi": "चम्पाहाटी में श्रील भक्ति गौरव वैखानस गोस्वामी महाराज ने व्यक्तिगत रूप से औपचारिक संन्यास दिया। दो संस्थागत स्रोत 3 मार्च 1947, आमलकी एकादशी बताते हैं; अन्य प्रकाशित जीवनी में 1942 है। पूर्व स्वप्न का वर्णन औपचारिक संस्कार से अलग है। 2015 के स्मरण में अगस्त 1946 भी लिखा है।",
+            "bn": "চম্পাহাটিতে শ্রীল ভক্তিগৌরব বৈখানস গোস্বামী মহারাজ সশরীরে আনুষ্ঠানিক সন্ন্যাস দেন। দুই প্রাতিষ্ঠানিক সূত্রে ৩ মার্চ ১৯৪৭, আমলকী একাদশী; অন্য প্রকাশিত জীবনীতে ১৯৪২। পূর্বের স্বপ্নের বিবরণ আনুষ্ঠানিক অনুষ্ঠান থেকে পৃথক। ২০১৫-এর স্মৃতিলেখে আগস্ট ১৯৪৬-ও উল্লেখ আছে।"
+          },
+          "guru": "bhakti-gaurava-vaikhanasa",
+          "method": "personal",
+          "receivedName": "Bhakti Pramoda Purī",
+          "places": [
+            {
+              "role": "ceremony",
+              "en": "Gaura-Gadādhara Maṭha, Champahati",
+              "ru": "Гаура-Гададхара Матх, Чампахати",
+              "hi": "गौर-गदाधर मठ, चम्पाहाटी",
+              "bn": "গৌর-গদাধর মঠ, চাঁপাহাটি"
+            }
+          ],
+          "dateClaims": [
+            {
+              "value": "1947-03-03",
+              "precision": "day",
+              "basis": "Institutional biographies",
+              "sources": [
+                "puri-bodh",
+                "puri-tirtha"
+              ]
+            },
+            {
+              "value": "1942",
+              "precision": "year",
+              "basis": "Ācārya Kesarī, PDF p. 421",
+              "sources": [
+                "puri-1942"
+              ]
+            },
+            {
+              "value": "1946-08",
+              "precision": "month",
+              "basis": "2015 Math blog remembrance",
+              "sources": [
+                "puri-1946"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "puri-kalna",
+          "type": "service",
+          "date": {
+            "value": "1958",
+            "precision": "year",
+            "role": "occurrence"
+          },
+          "sources": [
+            "puri-bodh",
+            "puri-math"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "Accepted responsibility for the Ananta Vāsudeva temple in Kalna on Rādhāṣṭamī.",
+            "ru": "В Радхаштами принял служение в храме Ананта Васудевы в Калне.",
+            "hi": "राधाष्टमी पर कालना के अनन्त वासुदेव मंदिर की सेवा स्वीकार की।",
+            "bn": "রাধাষ্টমীতে কালনার অনন্ত বাসুদেব মন্দিরের সেবা গ্রহণ করেন।"
+          },
+          "places": [
+            {
+              "role": "service",
+              "en": "Kalna",
+              "ru": "Кална",
+              "hi": "कालना",
+              "bn": "কালনা"
+            }
+          ]
+        },
+        {
+          "id": "puri-publishing",
+          "type": "service",
+          "date": {
+            "value": "1961",
+            "precision": "year",
+            "role": "occurrence"
+          },
+          "sources": [
+            "puri-bodh",
+            "puri-math"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "At the request of Śrīla Bhakti Dayita Mādhava Gosvāmī Mahārāja, took responsibility for publishing and editing Caitanya Vāṇī.",
+            "ru": "По просьбе Шрилы Бхакти Дайиты Мадхавы Госвами Махараджа принял служение в издательстве и редакции «Чайтанья Вани».",
+            "hi": "श्रील भक्ति दयित माधव गोस्वामी महाराज के अनुरोध पर प्रकाशन और चैतन्य वाणी के सम्पादन की सेवा ली।",
+            "bn": "শ্রীল ভক্তিদয়িত মাধব গোস্বামী মহারাজের অনুরোধে প্রকাশনা ও চৈতন্য বাণী সম্পাদনার সেবা নেন।"
+          }
+        },
+        {
+          "id": "puri-math-founded",
+          "type": "service",
+          "date": {
+            "value": null,
+            "precision": "conflict",
+            "role": "occurrence"
+          },
+          "sources": [
+            "puri-bodh",
+            "puri-math",
+            "puri-offering"
+          ],
+          "status": "conflicting",
+          "summary": {
+            "en": "Established Śrī Gopīnātha Gauḍīya Maṭha in Iśodyāna, Māyāpur. Institution pages describe acquiring land in 1987; the successor’s offering gives 1989 for the establishment. The two milestones should not be collapsed into one unqualified date.",
+            "ru": "Основал Шри Гопинатх Гаудия Матх в Ишодьяне, Маяпур. Публикации матха относят получение земли к 1987 году; подношение преемника называет 1989 год основания. Эти этапы не следует сводить к одной дате.",
+            "hi": "मायापुर के ईशोद्यान में श्री गोपीनाथ गौड़ीय मठ की स्थापना की। संस्थागत पृष्ठों में 1987 में भूमि प्राप्ति, उत्तराधिकारी के अर्पण में 1989 की स्थापना है। दोनों चरणों को एक तिथि नहीं माना गया है।",
+            "bn": "মায়াপুরের ঈশোদ্যানে শ্রীগোপীনাথ গৌড়ীয় মঠ প্রতিষ্ঠা করেন। প্রতিষ্ঠানের পৃষ্ঠায় ১৯৮৭-তে জমি লাভ, উত্তরসূরির নিবেদনে ১৯৮৯-এর প্রতিষ্ঠার কথা আছে। দুটি পর্যায়কে এক তারিখ বলে ধরা হয়নি।"
+          },
+          "dateClaims": [
+            {
+              "value": "1987",
+              "precision": "year",
+              "basis": "Land acquired; founder biography describes establishment",
+              "sources": [
+                "puri-bodh",
+                "puri-math"
+              ]
+            },
+            {
+              "value": "1989",
+              "precision": "year",
+              "basis": "Successor’s offering dates establishment",
+              "sources": [
+                "puri-offering"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "puri-succession",
+          "type": "service",
+          "date": {
+            "value": "1997",
+            "precision": "year",
+            "role": "occurrence"
+          },
+          "sources": [
+            "puri-bodh"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "Appointed Śrīla Bhakti Bibudha Bodhāyana Gosvāmī Mahārāja to continue the mission.",
+            "ru": "Назначил Шрилу Бхакти Бибудху Бодхаяну Госвами Махараджа продолжать миссию.",
+            "hi": "श्रील भक्ति विबुध बोधायन गोस्वामी महाराज को मिशन आगे बढ़ाने का उत्तरदायित्व दिया।",
+            "bn": "শ্রীল ভক্তিবিবুধ বোধায়ন গোস্বামী মহারাজকে মিশন এগিয়ে নিয়ে যাওয়ার দায়িত্ব দেন।"
+          }
+        },
+        {
+          "id": "puri-departure",
+          "type": "death",
+          "date": {
+            "value": null,
+            "precision": "conflict",
+            "role": "occurrence"
+          },
+          "sources": [
+            "puri-bodh",
+            "puri-math"
+          ],
+          "status": "conflicting",
+          "summary": {
+            "en": "Departed in Jagannātha Purī in 1999. The successor’s biography gives 22 November; the Math website gives 21 October. The date requires reconciliation; both describe his samādhi in Māyāpur.",
+            "ru": "Ушёл в Джаганнатха Пури в 1999 году. Биография на сайте преемника указывает 22 ноября; сайт матха — 21 октября. Точная дата требует сверки; оба источника указывают самадхи в Маяпуре.",
+            "hi": "1999 में जगन्नाथ पुरी में तिरोभाव हुआ। उत्तराधिकारी की जीवनी में 22 नवम्बर और मठ के पृष्ठ में 21 अक्टूबर है। सही तिथि की पुष्टि बाकी है; दोनों में मायापुर में समाधि है।",
+            "bn": "১৯৯৯ সালে জগন্নাথ পুরীতে তিরোভাব হয়। উত্তরসূরির জীবনীতে ২২ নভেম্বর, মঠের পৃষ্ঠায় ২১ অক্টোবর। সঠিক তারিখ মেলানো বাকি; উভয় সূত্রে মায়াপুরে সমাধির উল্লেখ রয়েছে।"
+          },
+          "places": [
+            {
+              "role": "death",
+              "en": "Jagannātha Purī",
+              "ru": "Джаганнатха Пури",
+              "hi": "जगन्नाथ पुरी",
+              "bn": "জগন্নাথ পুরী"
+            }
+          ],
+          "dateClaims": [
+            {
+              "value": "1999-11-22",
+              "precision": "day",
+              "basis": "Successor's biography",
+              "sources": [
+                "puri-bodh"
+              ]
+            },
+            {
+              "value": "1999-10-21",
+              "precision": "day",
+              "basis": "Math founder biography",
+              "sources": [
+                "puri-math"
+              ]
             }
           ]
         }
