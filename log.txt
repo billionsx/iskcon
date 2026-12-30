@@ -1,0 +1,34 @@
+
+══ /prabhupada-books/caitanya-caritamrta 820 · экранов 3.0 · находок 0 · 11 с
+
+══ /ru/prabhupada-books 820 · экранов 8.2 · находок 0 · 15 с
+
+══ /hi/prabhupada-books 820 · экранов 6.5 · находок 11 · 12 с
+  буквы вне таблицы: 1
+     > U 14/18 0 ×67 | ближайший note/sign: 18 अध्याय
+  снимок мягкий, крупнее нет: 10
+    /media/library/covers/en/cc.jpg ×1 |  > bk-back 0.76
+    /media/library/covers/en/kb.jpg ×1 |  > bk-back 0.76
+    /media/library/covers/en/tlc.jpg ×1 |  > bk-back 0.76
+    /media/library/covers/en/pqpa.jpg ×1 |  > bk-back 0.76
+    /media/library/covers/en/tlk.jpg ×1 |  > bk-back 0.76
+    /media/library/covers/en/ssr.jpg ×1 |  > bk-back 0.76
+    /media/library/covers/en/cabh.jpg ×1 |  > bk-back 0.76
+    /media/library/covers/en/josd.jpg ×1 |  > bk-back 0.76
+    /media/library/covers/en/cat.jpg ×1 |  > bk-back 0.76
+    /media/library/covers/en/bhakti.jpg ×1 |  > bk-back 0.76
+
+══ /bn/prabhupada-books 820 · экранов 6.5 · находок 11 · 12 с
+  буквы вне таблицы: 1
+     > U 14/18 0 ×67 | ближайший note/sign: 18 অধ্যায়
+  снимок мягкий, крупнее нет: 10
+    /media/library/covers/en/cc.jpg ×1 |  > bk-back 0.76
+    /media/library/covers/en/kb.jpg ×1 |  > bk-back 0.76
+    /media/library/covers/en/tlc.jpg ×1 |  > bk-back 0.76
+    /media/library/covers/en/pqpa.jpg ×1 |  > bk-back 0.76
+    /media/library/covers/en/tlk.jpg ×1 |  > bk-back 0.76
+    /media/library/covers/en/ssr.jpg ×1 |  > bk-back 0.76
+    /media/library/covers/en/cabh.jpg ×1 |  > bk-back 0.76
+    /media/library/covers/en/josd.jpg ×1 |  > bk-back 0.76
+    /media/library/covers/en/cat.jpg ×1 |  > bk-back 0.76
+    /media/library/covers/en/bhakti.jpg ×1 |  > bk-back 0.76
