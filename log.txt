@@ -1,0 +1,75 @@
+.gn-bar 0,0,820,48 16px/normal normal 400 rgb(245, 245, 247) Махабхава ДхамаМахабхава
+.gn-mark 8,0,50,48 16px/normal normal 400 rgb(245, 245, 247) 
+.gn-lang 724,0,48,48 14px/18px -0.224px 400 rgba(255, 255, 255, 0.8) EN
+.gn-top 0,50,820,46 28px/28px 0.196px 600 rgb(232, 232, 237) Махабхава Дхама
+.gn-top 0,96,820,46 28px/28px 0.196px 600 rgb(232, 232, 237) Гауранга Лила
+.gn-top 0,142,820,46 28px/28px 0.196px 600 rgb(232, 232, 237) Парампара
+.gn-top 0,188,820,46 28px/28px 0.196px 600 rgb(232, 232, 237) История
+.gn-top 0,234,820,46 28px/28px 0.196px 600 rgb(232, 232, 237) Личности
+.gn-top 0,280,820,46 28px/28px 0.196px 600 rgb(232, 232, 237) Голока
+.gn-top 0,326,820,46 28px/28px 0.196px 600 rgb(232, 232, 237) Сампрадаи
+.gn-top 0,372,820,46 28px/28px 0.196px 600 rgb(232, 232, 237) Книги
+.gn-panel h3 48,211,276.6,21 17px/21px -0.374px 400 rgb(134, 134, 139) Содержание
+.gn-panel h3 372.6,211,206.7,21 17px/21px -0.374px 400 rgb(134, 134, 139) Новое
+.gn-panel a 37,47,162.5,46 28px/32px 0.196px 600 rgb(232, 232, 237) Кто здесь
+.gn-panel a 37,87,469,78 28px/32px 0.196px 600 rgb(232, 232, 237) Праудха Майя Деви и Врид
+.gn-panel a 37,246,285.3,39 17px/25px -0.374px 600 rgb(232, 232, 237) Спутники Гауранги Махапр
+.gn-panel a 37,279,298.6,39 17px/25px -0.374px 600 rgb(232, 232, 237) Экспансии Господа и Его 
+.gn-panel a 37,312,259.3,39 17px/25px -0.374px 600 rgb(232, 232, 237) Личности Махабхава Дхамы
+.gn-panel a 37,345,235.4,39 17px/25px -0.374px 600 rgb(232, 232, 237) Такого в мире больше нет
+.gn-panel a 37,378,158.8,39 17px/25px -0.374px 600 rgb(232, 232, 237) Врадж и Маяпур
+.gn-panel a 37,411,225.3,39 17px/25px -0.374px 600 rgb(232, 232, 237) Гости Махабхава Дхамы
+.gn-panel a 361.6,246,228.7,39 17px/25px -0.374px 600 rgb(255, 255, 255) Лента Махабхава Дхамы
+.gn-panel a 361.6,279,101.2,39 17px/25px -0.374px 600 rgb(232, 232, 237) Instagram
+.ln-strip 0,0,820,52 16px/normal normal 400 rgb(245, 245, 247) Mahābhāva DhāmaСодержани
+.ln-name 22,14.5,678,23 19px/23px 0.228px 600 rgb(245, 245, 247) Mahābhāva Dhāma
+.ln-open 710,12,94,28 12px/16px -0.12px 400 rgb(245, 245, 247) Содержание
+.ln-card 10,10,800,1080 16px/normal normal 400 rgb(245, 245, 247) Mahābhāva DhāmaНа этой с
+.ln-close 760,24,36,36 16px/normal normal 400 rgb(18, 18, 18) 
+.ln-head h2 60,78,298.4,36 32px/36px 0.128px 600 rgb(245, 245, 247) Mahābhāva Dhāma
+.ln h3 10,158,800,37 19px/23px 0.228px 500 rgb(134, 134, 139) На этой странице
+.ln-places a 95,210,180.1,41 17px/25px -0.374px 500 rgb(18, 18, 18) Махабхава Дхама
+.ln-places a 95,261,149.7,41 17px/25px -0.374px 500 rgb(245, 245, 247) Гауранга Лила
+.ln-places a 95,312,124.7,41 17px/25px -0.374px 500 rgb(245, 245, 247) Парампара
+.ln-places a 95,363,100.5,41 17px/25px -0.374px 500 rgb(245, 245, 247) История
+.ln-places a 347.1,210,110.8,41 17px/25px -0.374px 500 rgb(245, 245, 247) Личности
+.ln-places a 347.1,261,87.9,41 17px/25px -0.374px 500 rgb(245, 245, 247) Голока
+.ln-places a 347.1,312,125.3,41 17px/25px -0.374px 500 rgb(245, 245, 247) Сампрадаи
+.ln-more a 90,445,270.4,23 19px/23px 0.228px 500 rgb(41, 151, 255) Книги Шрилы Прабхупады
+.ln-more a 90,496,450.6,23 19px/23px 0.228px 500 rgb(41, 151, 255) Шрила Джаганнатха дас Ба
+.ln-more a 90,547,292.2,23 19px/23px 0.228px 500 rgb(41, 151, 255) Шрила Бхактивинода Тхаку
+.ln-more a 90,598,458.3,23 19px/23px 0.228px 500 rgb(41, 151, 255) Шрила Гаура Кишора дас Б
+.ln-more a 90,649,554.7,23 19px/23px 0.228px 500 rgb(41, 151, 255) Шрила Бхактисиддханта Са
+.ln-more a 90,700,200.7,23 19px/23px 0.228px 500 rgb(41, 151, 255) Шрила Прабхупада
+.ln-more a 90,751,306.8,23 19px/23px 0.228px 500 rgb(41, 151, 255) Шрила Прабхупада и ИСККО
+.ln-more a 90,802,292.8,23 19px/23px 0.228px 500 rgb(41, 151, 255) Ученики Шрилы Прабхупады
+.ln-more a 90,853,370.2,23 19px/23px 0.228px 500 rgb(41, 151, 255) Праудха Майя Деви и Врид
+.ln-more a 90,904,191.2,23 19px/23px 0.228px 500 rgb(41, 151, 255) Книга GAURANGA!
+.ln-more a 90,955,640,46 19px/23px 0.228px 500 rgb(41, 151, 255) Книги Шрилы Бхактивиноды
+.ln-more a 90,1029,255.6,23 19px/23px 0.228px 500 rgb(41, 151, 255) Лента Махабхава Дхамы
+.ln-more a 90,1080,106.6,23 19px/23px 0.228px 500 rgb(41, 151, 255) Instagram
+820-ru подвал
+  .gf 0,0,820,598 12px/16px 400 rgba(0, 0, 0, 0.56) Mahābhāva DhāmaМахабха
+  .gf-path 16,0,788,59 12px/16px 400 rgba(0, 0, 0, 0.72) Mahābhāva Dhāma
+  .gf-home i 16.5,22,23,14 12px/16px 400 rgba(0, 0, 0, 0.72) 
+  .gf-path span 64,21,107.2,16 12px/16px 400 rgba(0, 0, 0, 0.72) Mahābhāva Dhāma
+  .gf-map section 16,59,788,37 12px/16px 400 rgba(0, 0, 0, 0.56) Махабхава ДхамаМахабха
+  .gf-map section 16,96,788,37 12px/16px 400 rgba(0, 0, 0, 0.56) Гауранга ЛилаГауранга 
+  .gf-map section 16,133,788,37 12px/16px 400 rgba(0, 0, 0, 0.56) ПарампараПарампараКак 
+  .gf h3 button 16,59,788,36 12px/16px 400 rgba(0, 0, 0, 0.88) Махабхава Дхама
+  .gf h3 button 16,96,788,36 12px/16px 400 rgba(0, 0, 0, 0.88) Гауранга Лила
+  .gf h3 button 16,133,788,36 12px/16px 400 rgba(0, 0, 0, 0.88) Парампара
+  .gf-map li a 16,0,788,28 12px/16px 400 rgba(0, 0, 0, 0.72) Что такое Махабхава Дх
+  .gf-map li a 16,28,788,28 12px/16px 400 rgba(0, 0, 0, 0.72) Лиана бхакти
+  .gf-map li a 16,56,788,28 12px/16px 400 rgba(0, 0, 0, 0.72) Два океана любви к Бог
+  .gf-society 16,466,788,57 12px/16px 400 rgba(0, 0, 0, 0.56) Международное общество
+  .gf-end 16,523,788,75 12px/16px 400 rgba(0, 0, 0, 0.56) ISKCON Mahābhāva Dhāma
+  .gf-end p 16,548,788,33 12px/16px 400 rgba(0, 0, 0, 0.56) ISKCON Mahābhāva Dhāma
+  .gf-end p 16,532,788,16 12px/16px 400 rgba(0, 0, 0, 0.56) EnglishРусский
+820-ru ссылок в подвале 62: /ru /ru/about /ru/about#1 /ru/about#2 /ru/about#3 /ru/now /ru/now#1 /ru/now#2 /ru/now#3 /ru/now#4 /ru/lineage /ru/jagannatha-das-babaji /ru/bhaktivinoda /ru/gaurakishora-das-babaji /ru/bhaktisiddhanta /ru/srila-prabhupada /ru/movement /ru/disciples /ru/lineage#1 /ru/lineage#2 /ru/lineage#3 /ru/lineage#4 /ru/lineage#5 /ru/lineage#6 /ru#feed /ru/history /ru/history#1 /ru/history#2 /ru/history#3 /ru/history#4 /ru/history#5 /ru/history#6 /ru/prabhupada-books /ru/gauranga-book /ru/gauranga-book/read /ru/prabhupada-books/search /ru/prabhupada-books/favorites /ru/prabhupada-books/notes /ru/acharya-books /ru/acharya-books/works /ru/companions /ru/praudha-maya /ru/companions#1 /ru/companions#2 /ru/companions#3 /ru/companions#4 /ru/companions#5 /ru/companions#6 https://www.instagram.com/mahabhava https://www.instagram.com/gaurangers https://www.instagram.com/billions.x /ru/goloka /ru/goloka#1 /ru/goloka#2 /ru/goloka#3 /ru/goloka#4 /ru/everyone /ru/everyone#1 /ru/everyone#2 /ru/everyone#3 https://t.me/anudasa /
+820-ru за краем 0
+  .gf section.on 16,59,788,170 12px/16px 400 rgba(0, 0, 0, 0.56) Махабхава ДхамаМахабха
+  .gf section.on 16,266,788,450 12px/16px 400 rgba(0, 0, 0, 0.56) ПарампараПарампараКак 
+  .gf section.on li a 16,100,788,28 12px/16px 400 rgba(0, 0, 0, 0.72) Что такое Махабхава Дх
+  .gf section.on li a 16,128,788,28 12px/16px 400 rgba(0, 0, 0, 0.72) Лиана бхакти
+  .gf section.on li a 16,156,788,28 12px/16px 400 rgba(0, 0, 0, 0.72) Два океана любви к Бог
