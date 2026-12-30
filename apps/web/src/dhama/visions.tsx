@@ -524,7 +524,7 @@ export function Vision({ fx, parts, legend, chapter, part, of, source, lit }: { 
     const pin = st.closest(".mds-pin"), list = [...f.querySelectorAll<HTMLElement>(".mds-step")];
     const on = () => {   // слова стоят у нижнего поля; чем их меньше, тем больше места рисунку: «Пустые места!!!!!» (владелец, 28.12.2026)
       const top = f.offsetTop + parseFloat(getComputedStyle(f).paddingTop); st.style.setProperty("--room", `${Math.round(top)}px`); if (!pin) return;
-      const aside = fx === "garland" || fx === "plain" || f.offsetTop < 2 || calm(), box = f.querySelector<HTMLElement>(".mds-steps"), full = st.clientHeight; if (aside || !box || list.length < 2) { sky.delete(pin); st.style.removeProperty("--sky"); return; }
+      const aside = fx === "garland" || fx === "plain" || (f.offsetTop < 2 && (fx !== "journey" || (st.clientWidth >= 735 && window.innerWidth > window.innerHeight))) || calm(), box = f.querySelector<HTMLElement>(".mds-steps"), full = st.clientHeight; if (aside || !box || list.length < 2) { sky.delete(pin); st.style.removeProperty("--sky"); return; }
       const ends = list.map((x) => top + (x.querySelector(".mds-vision-pic") ? 0 : Math.max(0, box.offsetHeight - x.offsetHeight))), most = Math.max(...ends), k = full && st.clientWidth >= 735 ? (full > st.clientWidth && foot[1] === 1 && UPRIGHT.has(fx) ? foot[0] : foot[1]) : foot[0], tall = Math.min(full * 1.4, most / k); st.style.setProperty("--sky", `${Math.round(most)}px`); sky.set(pin, ends.map((y) => Math.min(1, y / k / tall)));
     }; const ro = new ResizeObserver(on); ro.observe(f); ro.observe(st); list.forEach((x) => ro.observe(x)); on(); return () => ro.disconnect();
   }, []);
