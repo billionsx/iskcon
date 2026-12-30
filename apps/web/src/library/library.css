@@ -144,7 +144,7 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
   /* чтение: мера строки, крупнее текст */
   .rd-page > div { width: 100%; }
   .rd-chapter > div > *, .rd-verse > div > * { max-width: 680px; margin-inline: auto !important; }
-  .rd-page { --text-callout: var(--t-body); --text-subhead: var(--t-body); }
+  .rd-page { --text-callout: var(--t-body); --lh-callout: var(--l-body); --ls-callout: var(--k-body); --text-subhead: var(--t-body); --lh-subhead: var(--l-body); --ls-subhead: var(--k-body); }
   .rd-page .rd-blocks { font-size: var(--t-read); line-height: var(--l-read); letter-spacing: 0; }
   .mini-player { max-width: 520px !important; }
   .lib-main:has(.rd-page) ~ .mini-player { bottom: 72px !important; }     /* над строкой «Назад · К главе · Вперёд» */
@@ -189,19 +189,20 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 
 /* ── Буквы экранов библиотеки: таблица iOS целиком (размер, высота строки, расстояние), вес 600 и 400, как на всём сайте.
    Экраны общие с приложением, размеры стоят в них самих: здесь к каждому размеру приставлены его строка и расстояние. ── */
-html:not(.lib-print) .lib [style*="--text-display"] { line-height: var(--lh-display) !important; letter-spacing: var(--ls-display) !important; }
-html:not(.lib-print) .lib [style*="--text-title1"] { line-height: var(--lh-title1) !important; letter-spacing: var(--ls-title1) !important; }
-html:not(.lib-print) .lib [style*="--text-title2"] { line-height: var(--lh-title2) !important; letter-spacing: var(--ls-title2) !important; }
-html:not(.lib-print) .lib [style*="--text-title3"] { line-height: var(--lh-title3) !important; letter-spacing: var(--ls-title3) !important; }
-html:not(.lib-print) .lib :is([style*="--text-body"], [style*="--text-headline"]) { line-height: var(--lh-body) !important; letter-spacing: var(--ls-body) !important; }
-html:not(.lib-print) .lib [style*="--text-callout"] { line-height: var(--lh-callout) !important; letter-spacing: var(--ls-callout) !important; }
-html:not(.lib-print) .lib [style*="--text-subhead"] { line-height: var(--lh-subhead) !important; letter-spacing: var(--ls-subhead) !important; }
-html:not(.lib-print) .lib [style*="--text-footnote"] { line-height: var(--lh-footnote) !important; letter-spacing: var(--ls-footnote) !important; }
-html:not(.lib-print) .lib [style*="--text-caption"] { line-height: var(--lh-caption) !important; letter-spacing: var(--ls-caption) !important; }
-html:not(.lib-print) .lib [style*="--text-caption2"] { line-height: var(--lh-caption2) !important; letter-spacing: var(--ls-caption2) !important; }
+:where(html:not(.lib-print) .lib) [style*="--text-display"] { line-height: var(--lh-display) !important; letter-spacing: var(--ls-display) !important; }
+:where(html:not(.lib-print) .lib) [style*="--text-title1"] { line-height: var(--lh-title1) !important; letter-spacing: var(--ls-title1) !important; }
+:where(html:not(.lib-print) .lib) [style*="--text-title2"] { line-height: var(--lh-title2) !important; letter-spacing: var(--ls-title2) !important; }
+:where(html:not(.lib-print) .lib) [style*="--text-title3"] { line-height: var(--lh-title3) !important; letter-spacing: var(--ls-title3) !important; }
+:where(html:not(.lib-print) .lib) :is([style*="--text-body"], [style*="--text-headline"]) { line-height: var(--lh-body) !important; letter-spacing: var(--ls-body) !important; }
+:where(html:not(.lib-print) .lib) [style*="--text-callout"] { line-height: var(--lh-callout) !important; letter-spacing: var(--ls-callout) !important; }
+:where(html:not(.lib-print) .lib) [style*="--text-subhead"] { line-height: var(--lh-subhead) !important; letter-spacing: var(--ls-subhead) !important; }
+:where(html:not(.lib-print) .lib) [style*="--text-footnote"] { line-height: var(--lh-footnote) !important; letter-spacing: var(--ls-footnote) !important; }
+:where(html:not(.lib-print) .lib) [style*="--text-caption"] { line-height: var(--lh-caption) !important; letter-spacing: var(--ls-caption) !important; }
+:where(html:not(.lib-print) .lib) [style*="--text-caption2"] { line-height: var(--lh-caption2) !important; letter-spacing: var(--ls-caption2) !important; }
 html:not(.lib-print) .lib :is([style*="font-weight: 700"], [style*="font-weight: 800"], .t-kicker, .t-kicker2, .rd-h, h1, h2) { font-weight: 600 !important; }
 html:not(.lib-print) .lib [style*="font-weight: 500"] { font-weight: 400 !important; }
 .lib :is(.t-kicker, .t-kicker2) { text-transform: none; }
 .lib .gtab-lbl { font-weight: 600; letter-spacing: -0.1px; line-height: 12px; }   /* подпись вкладки iOS: 10/12 */
 .lib button[style*="background: var(--color-gold)"] { color: #1d1d1f !important; }   /* белое по золоту не читалось: 2,2 к 1 */
 .lib [style*="text-transform: uppercase"] { text-transform: none !important; }
+.lib-shelf:has(> [aria-live]) { min-height: 100svh; }   /* поиск: подвал начинается под экраном, под ним не остаётся пустоты */

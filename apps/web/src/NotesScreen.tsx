@@ -155,7 +155,7 @@ export default function NotesScreen({ onBack, onNavigate, initial }: { onBack: (
           style={{ display: "grid", height: 38, width: 38, placeItems: "center", borderRadius: "50%", border: "none", background: "none", color: INK, cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>
           <Back />
         </button>
-        <div style={{ flex: 1, textAlign: "center", fontFamily: "var(--font-display)", fontSize: "var(--text-body)", fontWeight: 700, letterSpacing: "-0.02em", color: INK }}>{tx("Заметки")}</div>
+        <h1 style={{ flex: 1, margin: 0, textAlign: "center", fontFamily: "var(--font-display)", fontSize: "var(--text-body)", fontWeight: 700, letterSpacing: "-0.02em", color: INK }}>{tx("Заметки")}</h1>
         <div style={{ width: 38 }} />
       </header>
 

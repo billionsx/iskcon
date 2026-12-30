@@ -1,4 +1,4 @@
-import { tie, tx, LIB } from "./i18n";
+import { offBase, tie, tx, LIB } from "./i18n";
 import { renderTitle } from "./ui/Skt";
 import { SCRIPTURE_VOICE } from "./ui/voice";
 /**
@@ -33,7 +33,7 @@ export function ActionBtn({ active, activeColor, ariaLabel, onClick, children }:
 
 export function BookHeroCard({ book, topLeft, onOpen, flash, onMenuSelect, presentational, coverActions, onListen, canOrder }: { book: BookData; topLeft?: ReactNode; onOpen?: () => void; flash?: (m: string) => void; onMenuSelect?: (id: string) => void; presentational?: boolean; coverActions?: ReactNode; onListen?: () => void; canOrder?: boolean }) {
   const { on: favorited, toggle: toggleFav } = useFavorite(`book:${book.work}`, { t: bookFullTitle(book), s: book.tagline, h: bookPath(book.work) });
-  const Title = LIB && !onOpen ? "h1" : "h3";   // на странице самой книги её имя — главный заголовок
+  const Title = LIB && !onOpen ? (offBase(location.pathname).split("/").filter(Boolean).length > 1 ? "h2" : "h1") : "h3";   // на странице самой книги её имя — главный заголовок, под открытой главой — второй
   const [inCart, setInCart] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const moreRef = useRef<HTMLSpanElement>(null);
