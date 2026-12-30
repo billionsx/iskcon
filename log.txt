@@ -1,0 +1,19 @@
+
+══ /srila-prabhupada 1440 · экранов 27.3 · находок 10 · 39 с
+  буквы вне таблицы: 5
+    b-sp-hero > SPAN 79.199997/83.160004 -1.2 ×2 | Śrīla
+    b-sp-twelve > DT 168/168 -7.56 ×4 | 100+
+    b-sp-twelve > DT 109.439995/109.439987 -4.9248 ×1 | 55,314,000
+    b-sp-never > sp-big 176/172.479996 -7.92 ×1 | “I will never die.
+    b-sp-life > H3 168/168 -7.56 ×1 | 1965
+  слова на словах: 2
+    b-sp-lands > B ×6 | San Francisco + Moscow
+    b-sp-lands > SPAN ×6 | Golden Gate Park, February 1967 + Red Square, June 1971
+  пустота: 3
+    после «sp-stand > PICTURE» ×1 | 842 точек, дальше «A park bench in New York, 1965»
+    после «The seven purposes of ISKCON, July 1966» ×1 | 3355 точек, дальше «b-sp-lands > PICTURE»
+    после «Fourteen times around the earth» ×1 | 626 точек, дальше «“At 1:00 A.M., when no one else was up and it »
+
+══ /jagannatha-das-babaji 1440 · экранов 16.2 · находок 0 · 26 с
+
+══ /disciples 1440 · экранов 7.1 · находок 0 · 16 с
