@@ -444,7 +444,7 @@ export default function FavoritesScreen({ onBack, onNavigate }: { onBack: () => 
           style={{ display: "grid", height: 38, width: 38, placeItems: "center", borderRadius: "50%", border: "none", background: "none", color: INK, cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>
           <Back />
         </button>
-        <div style={{ flex: 1, textAlign: "center", fontFamily: "var(--font-display)", fontSize: "var(--text-body)", fontWeight: 700, letterSpacing: "-0.02em", color: INK }}>{tx("Избранное")}</div>
+        <h1 style={{ flex: 1, margin: 0, textAlign: "center", fontFamily: "var(--font-display)", fontSize: "var(--text-body)", fontWeight: 700, letterSpacing: "-0.02em", color: INK }}>{tx("Избранное")}</h1>
         <button type="button" aria-label={sort === "recent" ? tx("Сортировка: недавние") : tx("Сортировка: А–Я")} onClick={() => setSort((s) => (s === "recent" ? "az" : "recent"))}
           style={{ display: "inline-flex", alignItems: "center", gap: 5, height: 32, padding: "0 11px 0 9px", borderRadius: 999, border: `0.5px solid ${LINE}`,
             background: "rgba(120,120,128,0.10)", color: INK, cursor: "pointer", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", fontWeight: 600, WebkitTapHighlightColor: "transparent" }}>
