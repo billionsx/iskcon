@@ -64,10 +64,12 @@ main h1 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spaci
 .side span { display: block; }
 .side .read { margin-top: 2px; font-weight: 400; color: var(--ink-2); }
 .side + .verses, .sutra + .prose { margin-top: 20px; }
-.sutra { padding-left: 0; white-space: pre-line; }
+.sutra { padding-left: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.song { font-weight: 400; }
+.song + .song { margin-top: 20px; }
 :is(.side, .prose, .notes) [lang="bn"], [lang="bn"]:is(.prose, .notes) { font-family: "Bangla Sangam MN", "Kohinoor Bangla", "Noto Serif Bengali", "Noto Sans Bengali", "Nirmala UI", serif; }
 .prose { margin-top: 48px; display: grid; gap: 18px; font-family: Georgia, serif; }
-.prose p { white-space: pre-line; }
+.prose :is(p, h2) { white-space: pre-line; }
 .prose h2 { margin-top: 18px; font-family: var(--display); font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
 .other { margin-top: 56px; }
 .other h2 { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }

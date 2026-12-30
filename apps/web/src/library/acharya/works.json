@@ -534,8 +534,9 @@
     "sa"
    ],
    "year": "1874",
-   "open": false,
-   "href": "/acharya-books/works/datta-kaustubham"
+   "open": true,
+   "href": "/acharya-books/works/datta-kaustubham",
+   "text": true
   },
   {
    "id": "datta-vamsa-mala",
@@ -1355,8 +1356,9 @@
     "bn"
    ],
    "year": "1894",
-   "open": false,
-   "href": "/acharya-books/works/tattva-muktavali-mayavada-sata-dusani"
+   "open": true,
+   "href": "/acharya-books/works/tattva-muktavali-mayavada-sata-dusani",
+   "text": true
   },
   {
    "id": "sri-caitanya-caritamrta-amrta-pravaha-bhasya",
@@ -1893,7 +1895,7 @@
     "bn"
    ],
    "year": "1902",
-   "open": false,
+   "open": true,
    "href": "/acharya-books/works/sri-bhajana-rahasya"
   },
   {
@@ -17416,7 +17418,7 @@
    "kind": "song",
    "title": {
     "en": "Kṛṣṇa haite catur-mukha",
-    "ru": "Кришна хаите чатур-мукха"
+    "ru": "Кришна хайте чатур-мукха"
    },
    "about": {
     "en": "The song of the guru-paramparā",
@@ -17426,7 +17428,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/krsna-haite-catur-mukha",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "tridandi-bhiksu-giti",
@@ -17878,6 +17881,224 @@
     "bn"
    ],
    "href": "/acharya-books/works/sri-harinama-cintamani-15",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-bhajana-rahasya-foreword",
+   "by": "bst",
+   "kind": "chapter",
+   "title": {
+    "en": "Rahasyera Prāgbandha",
+    "ru": "Рахасьера Прагбандха"
+   },
+   "about": {
+    "en": "A foreword by Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, 1927",
+    "ru": "Предисловие Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады, 1927 год"
+   },
+   "lang": [
+    "bn"
+   ],
+   "in": "sri-bhajana-rahasya",
+   "href": "/acharya-books/works/sri-bhajana-rahasya-foreword",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-bhajana-rahasya-01",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Prathama-yāma-sādhana",
+    "ru": "Пратхама-яма-садхана"
+   },
+   "about": {
+    "en": "The end of the night: śraddhā",
+    "ru": "Конец ночи: шраддха"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-bhajana-rahasya",
+   "ord": 1,
+   "href": "/acharya-books/works/sri-bhajana-rahasya-01",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-bhajana-rahasya-02",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Dvitīya-yāma-sādhana",
+    "ru": "Двития-яма-садхана"
+   },
+   "about": {
+    "en": "The early morning: the company of sādhus",
+    "ru": "Раннее утро: общение с садху"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-bhajana-rahasya",
+   "ord": 2,
+   "href": "/acharya-books/works/sri-bhajana-rahasya-02",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-bhajana-rahasya-03",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Tṛtīya-yāma-sādhana",
+    "ru": "Трития-яма-садхана"
+   },
+   "about": {
+    "en": "The forenoon: niṣṭhā",
+    "ru": "Утро до полудня: ништха"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-bhajana-rahasya",
+   "ord": 3,
+   "href": "/acharya-books/works/sri-bhajana-rahasya-03",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-bhajana-rahasya-04",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Caturtha-yāma-sādhana",
+    "ru": "Чатуртха-яма-садхана"
+   },
+   "about": {
+    "en": "Midday: ruci",
+    "ru": "Полдень: ручи"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-bhajana-rahasya",
+   "ord": 4,
+   "href": "/acharya-books/works/sri-bhajana-rahasya-04",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-bhajana-rahasya-05",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Pañcama-yāma-sādhana",
+    "ru": "Панчама-яма-садхана"
+   },
+   "about": {
+    "en": "The afternoon: attachment to Kṛṣṇa",
+    "ru": "После полудня: привязанность к Кришне"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-bhajana-rahasya",
+   "ord": 5,
+   "href": "/acharya-books/works/sri-bhajana-rahasya-05",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-bhajana-rahasya-06",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Ṣaṣṭha-yāma-sādhana",
+    "ru": "Шаштха-яма-садхана"
+   },
+   "about": {
+    "en": "Dusk: bhāva",
+    "ru": "Сумерки: бхава"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-bhajana-rahasya",
+   "ord": 6,
+   "href": "/acharya-books/works/sri-bhajana-rahasya-06",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-bhajana-rahasya-07",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Saptama-yāma-sādhana",
+    "ru": "Саптама-яма-садхана"
+   },
+   "about": {
+    "en": "The evening: prema in separation",
+    "ru": "Вечер: према в разлуке"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-bhajana-rahasya",
+   "ord": 7,
+   "href": "/acharya-books/works/sri-bhajana-rahasya-07",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-bhajana-rahasya-08",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Aṣṭama-yāma-sādhana",
+    "ru": "Аштама-яма-садхана"
+   },
+   "about": {
+    "en": "The night: prema in meeting",
+    "ru": "Ночь: према во встрече"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-bhajana-rahasya",
+   "ord": 8,
+   "href": "/acharya-books/works/sri-bhajana-rahasya-08",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-bhajana-rahasya-arcana",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Saṅkṣepārcana-paddhati",
+    "ru": "Санкшепарчана-паддхати"
+   },
+   "about": {
+    "en": "A short order of worship",
+    "ru": "Краткий порядок поклонения"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-bhajana-rahasya",
+   "end": true,
+   "href": "/acharya-books/works/sri-bhajana-rahasya-arcana",
    "open": true,
    "text": true
   },

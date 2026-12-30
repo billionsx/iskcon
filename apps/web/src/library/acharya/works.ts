@@ -87,15 +87,15 @@ function index(l: Lang): string {
     + Object.entries(ACHARYAS).map(([by, a]) => `<section id="${by}"><h2>${a.name[l]}</h2>${KINDS.filter((k) => k[0] !== "chapter").map((k) => group(by, k)).join("")}</section>`).join("") + `<p class="none" hidden>${UI.none[l]}</p></div>`;
 }
 /** Текст, который стоит на самой странице: подлинник латиницей (iast) или по-английски (own), старый английский перевод (en), примечания издания. */
-export interface Text { /** Подлинник бенгальским письмом, строфа в строфу с iast. */ bn?: string[]; iast?: string[]; /** То же кириллицей для пения, строфа в строфу: стоит на русской странице. */ cyr?: string[]; /** Номера строф, как они напечатаны в издании: когда счёт прерывается или начинается заново. */ num?: number[]; own?: string[]; en?: string[]; /** Проза по абзацам; абзац с «# » это подзаголовок издания, **жирным** то, что жирно в издании. */ prose?: string[]; /** Звучание абзацев «= » по порядку: латиницей и кириллицей. */ say?: string[]; sing?: string[]; /** Язык прозы и примечаний, если не английский. */ lang?: string; notes?: string[]; source?: Pair }
+export interface Text { /** Подлинник бенгальским письмом, строфа в строфу с iast. */ bn?: string[]; iast?: string[]; /** То же кириллицей для пения, строфа в строфу: стоит на русской странице. */ cyr?: string[]; /** Номера строф, как они напечатаны в издании: когда счёт прерывается или начинается заново. */ num?: number[]; own?: string[]; en?: string[]; /** Проза по абзацам; абзац с «# » это подзаголовок издания, **жирным** то, что жирно в издании. */ prose?: string[]; /** Звучание абзацев «= » и «~ » по порядку: латиницей и кириллицей. */ say?: string[]; sing?: string[]; /** Язык прозы и примечаний, если не английский. */ lang?: string; notes?: string[]; source?: Pair }
 export function textHtml(t: Text, l: Lang): string {
   const list = (v: string[], lang: string) => `<ol class="verses">${v.map((x) => `<li lang="${lang}">${esc(x)}</li>`).join("")}</ol>`;
   /* Строка с «## » это боковой заголовок издания: строфы идут дальше тем же счётом. */
-  /* Абзац с «= » это сутра или стих самой книги: стоит заголовком к своему объяснению, рядом её звучание. */
+  /* Абзац с «= » это сутра или стих самой книги: стоит заголовком к своему объяснению, рядом её звучание. Абзац с «~ » это двустишие автора, тоже со звучанием. */
   const prose = (t: Text, l: Lang) => {
     let n = 0; const box = `<div class="prose" lang="${t.lang ?? "en"}">`;
     return (box + t.prose!.map((x) => {
-      if (x.startsWith("= ")) { const i = n++, cy = l === "ru" ? t.sing?.[i] : undefined; return `</div><h2 class="side pair sutra"><span lang="bn">${esc(x.slice(2))}</span><span class="read">${cy ? `<span class="cy" lang="ru">${esc(cy)}</span>` : ""}${t.say?.[i] ? `<span class="la" lang="sa-Latn">${esc(t.say[i])}</span>` : ""}</span></h2>${box}`; }
+      if (/^[=~] /.test(x)) { const v = x[0] === "=", tag = v ? "h2" : "div", i = n++, cy = l === "ru" ? t.sing?.[i] : undefined; return `</div><${tag} class="side pair sutra${v ? "" : " song"}"><span lang="bn">${esc(x.slice(2))}</span><span class="read">${cy ? `<span class="cy" lang="ru">${esc(cy)}</span>` : ""}${t.say?.[i] ? `<span class="la" lang="${v ? "sa" : "bn"}-Latn">${esc(t.say[i])}</span>` : ""}</span></${tag}>${box}`; }
       return x.startsWith("# ") ? `<h2>${esc(x.slice(2))}</h2>` : `<p>${esc(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</p>`;
     }).join("") + "</div>").replaceAll(`${box}</div>`, "");
   };
