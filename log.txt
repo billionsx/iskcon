@@ -1,0 +1,25 @@
+
+══ /acharya-books 390 · экранов 19.1 · находок 23 · 26 с
+  пустота: 23
+    после « > IMG» ×1 | 357 точек, дальше «Vijana‑grāma» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «1863» ×2 | 382 точек, дальше «Sannyāsī» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «1871» ×2 | 341 точек, дальше «Sāragrāhī Vaiṣṇava» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри ]
+    после «1874» ×1 | 350 точек, дальше «Śrī Kṛṣṇa‑saṁhitā» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «in Sanskrit and Bengali» ×4 | 396 точек, дальше «Kalyāṇa‑kalpataru» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «64 bhajans» ×1 | 382 точек, дальше «Prema‑pradīpa» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «10 chapters» ×1 | 309 точек, дальше «Śrī Āmnāya‑sūtram» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «18 chapters» ×1 | 368 точек, дальше «Śrī Navadvīpa-dhāma-māhātmya, Pramāṇa‑khaṇḍa» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «5 chapters» ×1 | 382 точек, дальше «Śrī Harināma» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «1892» ×1 | 300 точек, дальше «Śrīman Mahāprabhura Śikṣā» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «12 chapters» ×1 | 368 точек, дальше «Tattva‑viveka (Śrī Saccidānandānubhūtiḥ)» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «2 chapters» ×1 | 382 точек, дальше «Śokaśātana» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «13 chapters» ×1 | 382 точек, дальше «Śaraṇāgati» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «50 bhajans» ×1 | 382 точек, дальше «Gītāvalī» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    … ещё 9
+
+══ /ru 390 · экранов 69.3 · находок 2 · 79 с
+  пустота: 2
+    после «Амстердам, 1986. Фото: Rob Croes / Anefo, Наци» ×1 | 288 точек, дальше «GAMECHANGERS» [снизу ; сверху ab.ab-white.ab-trio:112; внутри ]
+    после «mds-pin.mds-earth > mds-pin.mds-earth» ×1 | 294 точек, дальше «dāsa» [снизу ; сверху mds-scene:60; внутри mds-words=192 mds-head=64 SPAN=33 SPAN=33]
+
+══ /ru/everyone 390 · экранов 16.7 · находок 0 · 22 с
