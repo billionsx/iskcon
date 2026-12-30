@@ -1120,3 +1120,6 @@
 .mds :is(.mds-by a, .mds-by .mds-dasa, .mds-card-more, .ab-more-link, .ab-white a[href*="t.me/"]:not(.ab-btn, .mds-dasa), .mds-credit a, .mds-signs-pic figcaption a) { position: relative; }
 .mds :is(.mds-by a, .mds-by .mds-dasa, .mds-card-more, .ab-more-link, .ab-white a[href*="t.me/"]:not(.ab-btn, .mds-dasa), .mds-credit a, .mds-signs-pic figcaption a)::after { content: ""; position: absolute; inset: 50% -8px auto; height: 44px; transform: translateY(-50%); }
 .mds [style*="--text-footnote"][style*="tabular-nums"] { font-size: var(--t-card) !important; line-height: var(--l-card); letter-spacing: var(--k-card); }   /* время записи */
+/* Голос писания: системный шрифт Apple с засечками (New York), где его нет — Georgia. Знаки санскрита проверены на macOS: r, s, t с точкой, долгие гласные, кириллица с диакритикой. */
+.mds { --font-scripture: ui-serif, Georgia, "Gentium Book Plus", "Times New Roman", serif; }
+.mds [style*="Georgia"] { font-family: var(--font-scripture) !important; }

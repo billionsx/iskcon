@@ -206,3 +206,6 @@ html:not(.lib-print) .lib [style*="font-weight: 500"] { font-weight: 400 !import
 .lib button[style*="background: var(--color-gold)"] { color: #1d1d1f !important; }   /* белое по золоту не читалось: 2,2 к 1 */
 .lib [style*="text-transform: uppercase"] { text-transform: none !important; }
 .lib-shelf:has(> [aria-live]) { min-height: 100svh; }   /* поиск: подвал начинается под экраном, под ним не остаётся пустоты */
+/* голос писания: New York, системный шрифт Apple с засечками; где его нет — Georgia */
+:where(html:not(.lib-print)) .lib { --font-scripture: ui-serif, Georgia, "Gentium Book Plus", "Times New Roman", serif; }
+html:not(.lib-print) .lib [style*="Georgia"] { font-family: var(--font-scripture) !important; }

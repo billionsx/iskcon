@@ -5,7 +5,7 @@
 :root {
   --line: rgba(255, 255, 255, .14); --gap: calc(var(--section) - 28px); --pad: calc(var(--gap) / 2); --gold: rgb(244, 214, 122); --bar-2: rgb(22, 22, 23); --side: max(var(--gutter), env(safe-area-inset-left, 0px)); --r: var(--radius);
   --display: "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; --text: "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --scripture: Georgia, "Gentium Book Plus", "Times New Roman", serif;
+  --scripture: ui-serif, Georgia, "Gentium Book Plus", "Times New Roman", serif;
   --curve: var(--apple-ease); --soft: cubic-bezier(.22, .8, .24, 1);
 }
 
