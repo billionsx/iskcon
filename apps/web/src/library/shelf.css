@@ -16,7 +16,7 @@
 .bk b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); text-wrap: balance; }
 .bk small { display: block; margin-top: 8px; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: rgba(255, 255, 255, .86); text-wrap: pretty; }
 .bk em { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; font-style: normal; }
-.bk u { text-decoration: none; padding: 4px 12px; border-radius: 13px; background: rgba(255, 255, 255, .16); font-size: var(--t-note); line-height: 18px; white-space: nowrap; }
+.bk u { text-decoration: none; padding: 4px 12px; border-radius: 13px; background: rgba(255, 255, 255, .16); font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); white-space: nowrap; }
 @media (min-width: 1069px) { .bks { grid-template-columns: repeat(4, minmax(0, 1fr)); } .bk b, .bk > i { font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); } }
 @media (hover: hover) { .bk > img:not(.bk-back) { transition: transform .5s cubic-bezier(.4, 0, .2, 1); } .bk:hover > img:not(.bk-back) { transform: scale(1.03); } }
 @media (prefers-reduced-motion: reduce) { .bk > img { transition: none; } }
