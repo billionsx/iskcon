@@ -25,7 +25,7 @@ export const LANG_LIST: readonly Lang[] = ["en", "ru", "hi", "bn"];
 export const indic = (l: Lang): boolean => l === "hi" || l === "bn";
 
 /** Адреса, которых на хинди и бенгали ещё нет: целиком («disciples») или вместе со всем, что внутри («prabhupada-books/»). «*» закрывает всё. */
-const LATER = ["srila-prabhupada/", "gauranga-book/", "prabhupada-books/", "acharya-books/"] as const;
+const LATER = ["gauranga-book/", "prabhupada-books/", "acharya-books/"] as const;
 const CLOSED: Partial<Record<Lang, readonly string[]>> = { hi: LATER, bn: LATER };
 /** Открыта ли страница на языке. slug — адрес без языка и без первой черты, «» — главная. */
 export const isOpen = (l: Lang, slug: string): boolean => !CLOSED[l]?.some((x) => x === "*" || x === slug || (x.endsWith("/") && (slug + "/").startsWith(x)));
@@ -39,6 +39,11 @@ export const near = (l: Lang, href: string): string => { const [path, hash] = hr
 export function langAt(path: string): [Lang, string] {
   const p = path.replace(/^\/+|\/+$/g, ""), k = LANG_LIST.find((l) => l !== "en" && (p === l || p.startsWith(l + "/"))); return k ? [k, p.slice(k.length + 1)] : ["en", p];
 }
+/** Месяцы словами: у браузеров и Node они на хинди и бенгали пишутся по-разному, на сайте всегда одинаково. */
+export const MONTHS: Partial<Record<Lang, readonly string[]>> = {
+  hi: ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"],
+  bn: ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"],
+};
 /** Для canonical, hreflang и карты сайта: [код, адрес] на всех языках, где страница открыта. Последний — x-default. */
 export const twins = (slug: string): [string, string][] => [...langsOf(slug).map((l): [string, string] => [LANGS[l].tag, at(l, slug)]), ["x-default", at("en", slug)]];
 
