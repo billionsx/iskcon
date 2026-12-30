@@ -61,6 +61,12 @@ const gurus: Record<string, Texts> = {
  "bhakti-gaurava-vaikhanasa":["Bhakti Gaurava Vaikhānasa Mahārāja","Бхакти Гаурава Вайкханаса Махарадж","भक्ति गौरव वैखानस महाराज","ভক্তিগৌরব বৈখানস মহারাজ"]
 };
 const actors: Record<string, Texts> = {
+ "Dayānanda dāsa":["Dayānanda dāsa","Даянанда дас","दयानन्द दास","দয়ানন্দ দাস"],
+ "Acyuta dāsa":["Acyuta dāsa","Ачьюта дас","अच्युत दास","অচ্যুত দাস"],
+ "Bhagavān dāsa":["Bhagavān dāsa","Бхагаван дас","भगवान दास","ভগবান দাস"],
+ "Pañcadraviḍa Svāmī":["Pañcadraviḍa Svāmī","Панчадравида Свами","पञ्चद्रविड स्वामी","পঞ্চদ্রাবিড় স্বামী"],
+ "Ravindra Svarūpa dāsa":["Ravindra Svarūpa dāsa","Равиндра Сварупа дас","रवीन्द्र स्वरूप दास","রবীন্দ্র স্বরূপ দাস"],
+ "Uttamaśloka dāsa":["Uttamaśloka dāsa","Уттамашлока дас","उत्तमश्लोक दास","উত্তমশ্লোক দাস"],
  "Madhudviṣa Svāmī":["Madhudviṣa Svāmī","Мадхудвиша Свами","मधुद्विष स्वामी","মধুদ্বিষ স্বামী"],
  "Nṛsiṁha Caitanya dāsa":["Nṛsiṁha Caitanya dāsa","Нрисимха Чайтанья дас","नृसिंह चैतन्य दास","নৃসিংহ চৈতন্য দাস"],
  "Rocana dāsa":["Rocana dāsa","Рочана дас","रोचन दास","রোচন দাস"],
