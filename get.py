@@ -1,5 +1,5 @@
 import urllib.request,time,pathlib,json,subprocess,concurrent.futures as cf
-# Семь книг Шрилы Бхактивиноды Тхакура на бенгали с archive.org: Навадвипа-дхама, Према-прадипа, Шикша, Нама-бхаджана, Банге самаджиката, Датта-каустубха, Годрума-калпатави: готовый распознанный текст и страницы для чтения глазами.
+# Две книги на бенгали с archive.org целиком: «Харибхакти-калпалатика» и «Бхагаватарка-маричи-мала».
 o=pathlib.Path("out"); o.mkdir(exist_ok=True); pathlib.Path("w").mkdir(exist_ok=True); log=[]
 def g(u):
     for t in range(3):
