@@ -1,0 +1,36 @@
+{
+  "id": "srimati-radharani",
+  "status": "hidden",
+  "slug": "srimati-radharani",
+  "aliases": [],
+  "aliasesRu": [],
+  "library": [
+    "radharani"
+  ],
+  "name": {
+    "en": "Śrīmatī Rādhārāṇī",
+    "ru": "Шримати Радхарани",
+    "hi": "श्रीमती राधारानी",
+    "bn": "শ্রীমতী রাধারাণী"
+  },
+  "short": {
+    "en": "Śrīmatī Rādhārāṇī",
+    "ru": "Шримати Радхарани",
+    "hi": "श्रीमती राधारानी",
+    "bn": "শ্রীমতী রাধারাণী"
+  },
+  "title": {
+    "en": "Śrīmatī Rādhārāṇī. Mahābhāva Dhāma",
+    "ru": "Шримати Радхарани. Махабхава Дхама",
+    "hi": "श्रीमती राधारानी. महाभाव धाम",
+    "bn": "শ্রীমতী রাধারাণী. মহাভাব ধাম"
+  },
+  "description": {
+    "en": "Mahābhāva in person. The love of Kṛṣṇa.",
+    "ru": "Сама махабхава. Любовь к Кришне.",
+    "hi": "स्वयं महाभाव। कृष्ण के प्रति प्रेम।",
+    "bn": "স্বয়ং মহাভাব। কৃষ্ণের প্রতি প্রেম।"
+  },
+  "share": "pair",
+  "shareImage": "/share/persons/srimati-radharani.jpg"
+}

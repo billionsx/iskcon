@@ -1,0 +1,36 @@
+{
+  "id": "gauranga-mahaprabhu",
+  "status": "hidden",
+  "slug": "gauranga-mahaprabhu",
+  "aliases": [],
+  "aliasesRu": [],
+  "library": [
+    "chaitanya"
+  ],
+  "name": {
+    "en": "Gaurāṅga Mahāprabhu",
+    "ru": "Гауранга Махапрабху",
+    "hi": "गौरांग महाप्रभु",
+    "bn": "গৌরাঙ্গ মহাপ্রভু"
+  },
+  "short": {
+    "en": "Gaurāṅga Mahāprabhu",
+    "ru": "Гауранга Махапрабху",
+    "hi": "गौरांग महाप्रभु",
+    "bn": "গৌরাঙ্গ মহাপ্রভু"
+  },
+  "title": {
+    "en": "Gaurāṅga Mahāprabhu. Mahābhāva Dhāma",
+    "ru": "Гауранга Махапрабху. Махабхава Дхама",
+    "hi": "गौरांग महाप्रभु. महाभाव धाम",
+    "bn": "গৌরাঙ্গ মহাপ্রভু. মহাভাব ধাম"
+  },
+  "description": {
+    "en": "Kṛṣṇa in the mood and radiance of Śrīmatī Rādhārāṇī.",
+    "ru": "Кришна в настроении и сиянии Шримати Радхарани.",
+    "hi": "श्रीमती राधारानी के भाव और कान्ति में कृष्ण।",
+    "bn": "শ্রীমতী রাধারাণীর ভাব ও কান্তিতে কৃষ্ণ।"
+  },
+  "share": "gauranga",
+  "shareImage": "/share/persons/gauranga-mahaprabhu.jpg"
+}

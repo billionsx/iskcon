@@ -9,6 +9,11 @@ import prabhupada from "./content/prabhupada/record.json";
 import jagannathaDasaBabaji from "./content/jagannatha-dasa-babaji/record.json";
 import gaurakishoraDasaBabaji from "./content/gaurakishora-dasa-babaji/record.json";
 
+import deity0 from "./content/srimati-radharani/record.json";
+import deity1 from "./content/sri-krishna/record.json";
+import deity2 from "./content/gauranga-mahaprabhu/record.json";
+import deity3 from "./content/jagannatha-patita-pavana/record.json";
+
 export type { Lang } from "../langs";
 import type { Lang } from "../langs";
 /** Слова на всех языках сайта. Нет одного языка — сборка останавливается. */
@@ -25,6 +30,6 @@ export interface Head {
   guests?: Record<string, string[]>; guestsRu?: Record<string, string[]>;
   /** Карточки библиотеки о той же личности. */
   library: string[];
-  name: Words; short: Words; title: Words; description: Words; share: string;
+  name: Words; short: Words; title: Words; description: Words; share: string; shareImage?: string;
 }
-export const HEADS: Head[] = [praudhaMaya as Head, bhaktivinoda as Head, bhaktisiddhanta as Head, jagannathaDasaBabaji as Head, gaurakishoraDasaBabaji as Head, prabhupada as Head];
+export const HEADS: Head[] = [praudhaMaya as Head, bhaktivinoda as Head, bhaktisiddhanta as Head, jagannathaDasaBabaji as Head, gaurakishoraDasaBabaji as Head, prabhupada as Head, deity0 as Head, deity1 as Head, deity2 as Head, deity3 as Head];

@@ -10,7 +10,7 @@ import { native } from "../translit";
 import { aboutOf, latin, titleOf } from "../../library/acharya/native";
 import shelf from "../../library/acharya/works.json";
 
-export interface Media { kind: "image" | "video" | "audio" | "data"; cam?: Record<string, number[]>; w?: number; h?: number; focus?: string; whole?: boolean; small?: boolean; drawn?: boolean; sound?: boolean; seconds?: number; peaks?: number[]; alt?: Words; from?: { episode?: number; at?: string; telegram?: number } }
+export interface Media { existing?: string; kind: "image" | "video" | "audio" | "data"; cam?: Record<string, number[]>; w?: number; h?: number; focus?: string; whole?: boolean; small?: boolean; drawn?: boolean; sound?: boolean; seconds?: number; peaks?: number[]; alt?: Words; from?: { episode?: number; at?: string; telegram?: number } }
 /** by: чьё это слово (ачарья или книга); who: кто говорит в самом стихе; key: слова, ради которых стих стоит здесь. */
 export interface Cite { ref: Words; by?: Words; who: Words; text: Words; key?: Words; edition: string }
 export interface Step { cite?: string; text?: Words; source?: string }
@@ -63,7 +63,9 @@ export const cover = (m: Media, high = 100): string => `max(100vw, ${Math.ceil((
 const plain = (sizes: string): string => sizes.replace(/(^|, )(\([^()]*\) )?max\((\d+)vw, (\d+)vh\)/g, (_, a, on = "", x, y) => `${a}${on ? on.trim() + " and " : ""}(max-aspect-ratio: ${y}/${x}) ${y}vh, ${on}${x}vw`);
 /** Снимок: размеры известны заранее, поэтому страница не прыгает; браузер сам берёт нужную ширину. */
 export function picture(c: Ctx, id: string, sizes: string, o: { eager?: boolean; cls?: string; tall?: string } = {}): string {
-  const m = c.p.media[id], ws = widthsOf(m), set_ = ws.map((x) => `${src(c, id, x, "webp")} ${x}w`).join(", ");
+  const m = c.p.media[id];
+  if (m.existing) return `<picture${o.cls ? ` class="${o.cls}"` : ""}><img src="${esc(m.existing)}" width="${m.w}" height="${m.h}" alt="${m.alt ? esc(m.alt[c.lang]) : ""}" ${o.eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></picture>`;
+  const ws = widthsOf(m), set_ = ws.map((x) => `${src(c, id, x, "webp")} ${x}w`).join(", ");
   const t = o.tall ? c.p.media[o.tall] : null, tall = t && o.tall ? `<source media="(max-aspect-ratio: 4/5)" srcset="${widthsOf(t).map((x) => `${src(c, o.tall!, x, "webp")} ${x}w`).join(", ")}" sizes="${plain("max(120vw, 92vh)")}" width="${t.w}" height="${t.h}">` : "";
   return `<picture${o.cls ? ` class="${o.cls}"` : ""}>${tall}<img src="${src(c, id, ws[Math.min(1, ws.length - 1)], "webp")}" srcset="${set_}" sizes="${plain(sizes)}" width="${m.w}" height="${m.h}" alt="${m.alt ? esc(m.alt[c.lang]) : ""}"${m.focus ? ` style="object-position:${m.focus}"` : ""} ${o.eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></picture>`;
 }
