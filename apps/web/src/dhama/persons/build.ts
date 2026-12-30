@@ -57,8 +57,9 @@ export function check(ps: Persona[], repo?: string): string[] {
     if (h.shareImage && !/^\/share\/persons\/[a-z0-9-]+\.jpg$/.test(h.shareImage)) bad.push(`${id}: неверный адрес снимка ссылки`);
     words(h, id); words(p.story, `${id}.story`); words(p.notes, `${id}.notes`); words(p.media, `${id}.media`); words(p.series, `${id}.series`); words(p.sources, `${id}.sources`, true);
     const seen = new Set<string>(); const pic = (m: string | undefined, at: string) => { if (!m) return; if (!p.media[m]) bad.push(`${at}: нет снимка или видео «${m}»`); else if (p.media[m].kind === "image" && !p.media[m].alt) bad.push(`${m}: снимок без описания`); };
-    for (const s of p.story) {
-      const at = `${id}.${s.id}`; if (seen.has(s.id)) bad.push(`${at}: два места с одним именем`); seen.add(s.id);
+    for (const [index, s] of p.story.entries()) {
+      const at = `${id}.${s.id}`;
+      if (p.story[0]?.block === "deity-hero" && index && s.block === p.story[index-1].block) bad.push(`${at}: два одинаковых соседних блока`); if (seen.has(s.id)) bad.push(`${at}: два места с одним именем`); seen.add(s.id);
       if (!BLOCKS[s.block]) bad.push(`${at}: нет блока «${s.block}»`);
       if (s.block === "lila-account" || s.block === "lila-feature" || s.block === "lila-scripture" || s.block === "lila-statement" || s.block === "lila-landscape") {
         const refs = s.own?.refs, detail = s.own?.detail;
