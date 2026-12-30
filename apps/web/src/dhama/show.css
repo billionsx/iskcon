@@ -445,7 +445,7 @@
   .mds-way-say > li:not(.sun) b { width: max-content; max-width: calc(46vw - var(--gutter)); }   /* самое длинное имя, anartha-nivṛtti, стоит одной строкой */
 .mds-way-say blockquote { margin-top: 22px; }
 .mds-way-say .mds-src { justify-items: start; margin-top: 20px; }
-  .mds-way-say > .sun { width: min(48em, 100vw - 2 * var(--mds-gutter)); max-width: none; margin-left: calc(-1 * (min(48em, 100vw - 2 * var(--mds-gutter))) / 2); text-align: center; } .mds-way-say > .sun .mds-src { justify-items: center; }
+  .mds-way-say > .sun { width: min(48em, 100vw - 2 * var(--mds-gutter)); max-width: none; margin-left: calc(-4vw - (min(48em, 100vw - 2 * var(--mds-gutter))) / 2); text-align: center; } .mds-way-say > .sun .mds-src { justify-items: center; }
   .mds-way-say strong { margin-top: 14px; }   /* хвосты букв p, j, y не касаются подписи */
   .mds-way-say > .sun { padding: 66px 0 78px; } .mds-way-say > .sun .mds-way-pic { max-height: 25svh; margin-bottom: 24px; } .mds-way-say > .sun b { font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); } .mds-way-say > .sun strong { margin-top: 6px; } .mds-way-say > .sun blockquote { margin-top: 14px; } .mds-way-say > .sun .mds-src { margin-top: 14px; }   /* невысокий экран MacBook Air: образ целиком под шапкой, ссылка над чёрным краем */
 }

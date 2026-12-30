@@ -1,9 +1,9 @@
 /* ════════════════════════════════════════════════════════════════════════════
    БЛОКИ apple.com. Мерки сняты из живых стилей 29.12.2026: docs/dhama/apple-com.md. Разметка — blocks.tsx.
-   Разделы стоят на графите двух тонов и на чёрном: карточка rgb(29, 29, 31), серое rgb(134, 134, 139), ссылка rgb(41, 151, 255). Размеры букв — только из ../standard.css.
+   Фон всех разделов один, чистый чёрный: слово владельца 30.12.2026 «Мешает серый раздел». Графит только у карточек: rgb(29, 29, 31), серое rgb(134, 134, 139), ссылка rgb(41, 151, 255). Размеры букв — только из ../standard.css.
    ════════════════════════════════════════════════════════════════════════════ */
 .mds {
-  --s-page: rgb(0, 0, 0); --s-1: rgb(29, 29, 31); --s-2: rgb(17, 17, 17); --s-card: rgb(29, 29, 31); --s-well: rgb(17, 17, 17); --s-disc: rgb(51, 51, 54); --s-line: rgb(66, 66, 69);
+  --s-page: rgb(0, 0, 0); --s-1: rgb(0, 0, 0); --s-2: rgb(0, 0, 0); --s-card: rgb(29, 29, 31); --s-well: rgb(29, 29, 31); --s-disc: rgb(51, 51, 54); --s-line: rgb(66, 66, 69);
   --s-ink: rgb(245, 245, 247); --s-ink-2: rgb(134, 134, 139); --s-rgb: 245, 245, 247; --s-blue: rgb(41, 151, 255); --s-new: rgb(255, 121, 27); --s-pick: rgb(245, 245, 247); --s-pick-ink: rgb(0, 0, 0); --s-shade: transparent;
 }
 .mds.mds.mds .ab { position: relative; padding: var(--section) 0; --ab-blue: rgb(41, 151, 255); --ab-disc: rgba(66, 66, 69, 0.72); --ab-mark: rgb(245, 245, 247); --ab-new: rgb(255, 121, 27); --ab-edge: max(var(--gutter), calc((100vw - var(--column)) / 2)); color: var(--ink); font-family: var(--font-text); }
@@ -11,9 +11,9 @@
   --ink: var(--s-ink); --ink-2: var(--s-ink-2); --ink-3: var(--s-ink-2); --mds-ink: var(--s-ink); --mds-ink-2: var(--s-ink-2); --mds-ink-3: var(--s-ink-2); --mds-card: var(--s-card); --mds-line: var(--s-line);
   --mds-soft: var(--s-ink); --mds-mute: var(--s-ink-2); --mds-gold-a: var(--s-ink-2); --mds-gold-b: var(--s-ink); --ab-blue: var(--s-blue); --ab-disc: var(--s-disc); --ab-mark: var(--s-ink); --ab-new: var(--s-new);
 }
-/* white и grey: два тона графита, соседние разделы берут разные */
+/* раздел отделяют воздух и заголовок, а не краска: поле между соседями одно, а не два */
 .mds.mds.mds .ab-white { background: var(--s-1); } .mds.mds.mds .ab-grey { background: var(--s-2); } .mds.mds.mds .ab-black { background: rgb(0, 0, 0); }
-.mds.mds.mds .ab-white + .ab-white, .mds.mds.mds .ab-grey + .ab-grey, .mds.mds.mds .ab-black + .ab-black { padding-top: 0; }
+
 .mds.mds.mds .ab-in { box-sizing: border-box; max-width: calc(var(--column) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
 .mds.mds.mds .ab:where(:not(.mds-look, .mds-beyond, .mds-scene, .ab-tone)) :is(h2, h3, p, figure, blockquote, ul, ol) { margin: 0; } .mds.mds.mds .ab:where(:not(.mds-look, .mds-beyond, .mds-scene, .ab-tone)) :is(ul, ol) { padding: 0; list-style: none; } .mds.mds.mds .ab :is(h2, h3, blockquote, p, li) { -webkit-hyphens: manual; hyphens: manual; }
 .mds.mds.mds .ab .ab-title { max-width: 21em; font-family: var(--font-display); font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); font-weight: 600; color: var(--ink); text-wrap: balance; }
@@ -38,7 +38,7 @@
 
 /* 1. плитка главной */
 .mds.mds.mds .ab-tiles { display: grid; gap: 12px; padding: 0 0 12px; background: var(--s-page); }
-.mds.mds.mds .ab-tiles figure { display: flex; flex-direction: column; align-items: center; gap: 32px; overflow: hidden; padding: 48px var(--gutter); background: var(--s-2); text-align: center; }
+.mds.mds.mds .ab-tiles figure { display: flex; flex-direction: column; align-items: center; gap: 32px; overflow: hidden; padding: 48px var(--gutter); background: var(--s-page); text-align: center; }
 .mds.mds.mds .ab-tiles figcaption { max-width: 14em; font-family: var(--font-display); font-size: var(--t-tile2); line-height: var(--l-tile2); letter-spacing: var(--k-tile2); font-weight: 600; color: var(--ink); text-wrap: balance; }
 .mds.mds.mds .ab-tiles button { display: block; width: min(100%, 420px); margin: auto 0 0; padding: 0; border: none; border-radius: var(--radius); overflow: hidden; background: none; cursor: pointer; } .mds.mds.mds .ab-tiles img { display: block; width: 100%; height: auto; }
 .mds.mds.mds .ab-tiles.one { padding: 0; } .mds.mds.mds .ab-tiles.one figcaption { font-size: var(--t-tile); line-height: var(--l-tile); letter-spacing: var(--k-tile); }
@@ -160,4 +160,4 @@
 
 /* ── 18. Стыки ── */
 .mds.mds.mds .mds-main > .mds-pin:first-child { margin-top: 0; }   /* сцена продолжает первый экран без чёрной полосы между ними */
-.mds.mds.mds .mds-beyond.ab { --s-well: rgb(29, 29, 31); background: var(--s-2); }   /* последний раздел не сливается с тем, что под ним */
+.mds.mds.mds .ab:not(.ab-tiles) + .ab, .mds.mds.mds .ab:not(.ab-tiles) + .mds-mark + .ab, .mds.mds.mds .ab + .mds-scene:not(.ab), .mds.mds.mds .ab + .mds-look:not(.ab) { padding-top: 0; }   /* два поля подряд на одной краске дают дыру */

@@ -24,6 +24,7 @@
   addEventListener("error", function (e) {
     var x = e.target, u = x && (x.src || x.href) || "";
     if (x && (x.tagName === "SCRIPT" || (x.tagName === "LINK" && x.rel === "stylesheet")) && /\/assets\/[^?]+\.(js|css)/.test(u)) return lost();
+    if (x && x.tagName === "LINK") return;   // ранняя загрузка (preload) не пришла: файл попросят ещё раз, страница цела
     /* приложение упало целиком и ничего не показывает */
     setTimeout(function () { var r = root(); if (r && empty(r)) lost(); }, 800);
   }, true);
