@@ -482,7 +482,7 @@ function Roster({ groups, onOpen }: { groups: RosterGroup[]; onOpen?: (id: strin
  *  Слово оригинала и его значение — не источник: у них своя плашка между цитатой и ссылкой. */
 function Sign({ text, gloss }: { text: string; gloss?: Proof["gloss"] }) {
   /* английская ссылка в словаре уже разобрана: «кто или книга|место|~примечание», источники разделены двойной чертой */
-  if (english()) return <figcaption className="mds-src">{t(text).split("||").map((x, i) => { const q = x.split("|"), by = q.filter((y) => y[0] === "~"), [first, ...rest] = q.filter((y) => y[0] !== "~"); return <span key={i}><cite>{say(typo(first))}</cite>{rest.length > 0 && <i>{typo(rest.reduce((a, y) => a + (/^\d/.test(y) ? "\u00a0" : ", ") + y))}</i>}{by.map((y, k) => <small key={k}>{typo(y.slice(1))}</small>)}</span>; })}</figcaption>;
+  if (english()) return <figcaption className="mds-src">{t(text).split("||").map((x, i) => { const q = x.split("|"), by = q.filter((y) => y[0] === "~"), [first, ...rest] = q.filter((y) => y[0] !== "~"); return <span key={i}><cite>{say(typo(first))}</cite>{rest.length > 0 && <i>{typo(rest.reduce((a, y) => a + (/^\d+(?!\d| ?\p{L})/u.test(y) ? "\u00a0" : ", ") + y))}</i>}{by.map((y, k) => <small key={k}>{typo(y.slice(1))}</small>)}</span>; })}</figcaption>;
   return (
     <>
       {gloss && <dl className="mds-gloss"><dt lang={LETTERS[tongue()]}>{typo(gloss.term)}</dt><dd>{typo(gloss.mean)}</dd></dl>}

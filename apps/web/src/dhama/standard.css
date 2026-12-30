@@ -138,4 +138,4 @@
   --k-hero: 0px; --k-phrase: 0px; --k-title: 0px; --k-tile: 0px; --k-tile2: 0px; --k-title2: 0px; --k-sub: 0px; --k-sub2: 0px; --k-eyebrow: 0px; --k-number: 0px; --k-body: 0px; --k-name: 0px; --k-card: 0px; --k-note: 0px; --k-sign: 0px; --k-menu: 0px; --k-link: 0px; --k-mhead: 0px; --k-msmall: 0px; --k-strip: 0px; --k-quick: 0px; --k-local: 0px; --k-slogan: 0px; --k-figure: 0px; --k-giant: 0px; --k-poster: 0px; --k-wide: 0px;
 }
 :root:is(:lang(hi), :lang(bn)) :is(.mds, .dhs, .lib) { --font-scripture: var(--font-text); --scripture: var(--font-text); }
-:root:is(:lang(hi), :lang(bn)) :is(.mds, .dhs, .lib) * { font-style: normal; }
+:root:is(:lang(hi), :lang(bn)) * { font-style: normal !important; }   /* у цитат презентации курсив стоит в самом теге */

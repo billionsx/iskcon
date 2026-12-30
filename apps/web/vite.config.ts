@@ -1,7 +1,7 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { build as buildPersonas } from "./src/dhama/persons/build";
 import { build as buildWorks } from "./src/library/acharya/works.build";
@@ -80,7 +80,11 @@ function words(): Plugin {
     const first = chunks.find((c) => c.isEntry && c.name === "index"), show = by("src/dhama/MahabhavaShow.tsx"), page = by("src/ContentDetailPage.tsx"), en = by("src/dhama/en.json"); if (!first || !show || !page || !en) throw new Error("seo-words: не найдены файлы презентации");
     walk(first.fileName, entry); walk(page.fileName, js); walk(show.fileName, js);
     this.emitFile({ type: "asset", fileName: "seo/files.json", source: JSON.stringify({ js: [...js].filter((x) => !entry.has(x)), css: [...css], tongue: Object.fromEntries(["en", "hi", "bn"].map((l) => [l, by(`src/dhama/${l}.json`)?.fileName]).filter(([, f]) => f).map(([l, f]) => [l, [f]])) }) });
-  }, closeBundle() { execFileSync(process.execPath, [resolve(process.cwd(), "../../tools/seo/text.cjs"), resolve(process.cwd(), "dist")], { stdio: "inherit" }); } };
+  }, closeBundle() {
+    /* куски, в которых был один css, сборка убирает в самом конце: просьба о таком файле давала 404, и сторож перезагружал страницу */
+    const list = resolve(process.cwd(), "dist/seo/files.json"), all = JSON.parse(readFileSync(list, "utf8")) as { js: string[]; css: string[]; tongue: Record<string, string[]> }, here = (f: string) => existsSync(resolve(process.cwd(), "dist", f));
+    writeFileSync(list, JSON.stringify({ js: all.js.filter(here), css: all.css.filter(here), tongue: Object.fromEntries(Object.entries(all.tongue).map(([l, x]) => [l, x.filter(here)])) }));
+    execFileSync(process.execPath, [resolve(process.cwd(), "../../tools/seo/text.cjs"), resolve(process.cwd(), "dist")], { stdio: "inherit" }); } };
 }
 
 /** Сторож пустого экрана (src/ui/guard.js): первым в шапке index.html и library.html, внутри страницы, а не отдельным файлом. */
