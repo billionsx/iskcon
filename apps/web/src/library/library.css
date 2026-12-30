@@ -163,6 +163,15 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 :root { --side-bg: #f5f5f7; --t-side: 15px; --l-side: 20px; --k-side: -0.24px; --t-read: 19px; --l-read: 31px; }
 :root[data-theme='dark'] { --side-bg: #000; }
 
+/* Под листом чтения сохраняем прокрутку, но убираем перекрытые кнопки из обхода клавишей Tab.
+   От 1069 глава и стих видны рядом. */
+@media screen {
+  .lib-pane .bk:has(> .rd-page) > :is(header, .bk-body) { visibility: hidden; }
+}
+@media screen and (width < 1069px) {
+  .lib-pane .bk > .rd-chapter:has(~ .rd-verse) { visibility: hidden; }
+}
+
 /* iPad стоя: поле уже 700, страница книги в одну колонку */
 @media (min-width: 735px) and (max-width: 1068px) {
   .bk-body { display: block; padding: 0; }
