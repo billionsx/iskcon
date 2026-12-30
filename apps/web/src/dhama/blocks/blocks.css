@@ -145,7 +145,7 @@
 
 /* 16. страница части: сцена на светлом разделе, белый и серый по очереди */
 .mds.mds.mds .ab-tone > .mds-scene { padding-top: 0; padding-bottom: 0; } .mds.mds.mds .ab-tone > .mds-scene + .mds-scene { padding-top: 64px; } .mds.mds.mds .ab-tone.led { padding-bottom: 48px; }
-.mds.mds.mds .ab-tone > .mds-look { margin: 0; padding: 0; }
+.mds.mds.mds .ab-tone > .mds-look { margin: 0; padding: 0; } .mds.mds.mds .ab-tone > .mds-scene:first-child > .mds-figure:first-child, .mds.mds.mds .ab-tone > .mds-figure:first-child { margin-top: 0; }   /* поле раздела уже есть над снимком */
 .mds.mds.mds .ab-tone .mds-quote::before { display: none; } .mds.mds.mds .ab-tone .mds-mile { margin-top: 0; padding-top: 0; border-top: none; }
 .mds.mds.mds .ab-tone .mds-arrow { background: var(--s-disc); color: var(--s-ink-2); } .mds.mds.mds .ab-tone .mds-more-quiet { background: var(--s-disc); }
 .mds.mds.mds .ab-tone .mds-roster li { border-color: var(--s-line); }
