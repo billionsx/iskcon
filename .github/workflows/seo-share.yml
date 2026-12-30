@@ -1,0 +1,26 @@
+name: seo-share (снимки для превью)
+on: { push: { branches: ["seo-share-pull"] } }
+permissions: { contents: write }
+jobs:
+  go:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip -q install pillow
+          python3 - <<'P'
+          import urllib.request, io, os
+          from PIL import Image, ImageDraw
+          L=open('list.txt').read().split(); os.makedirs('raw',exist_ok=True); cells=[]
+          for u in L:
+              try:
+                  r=urllib.request.urlopen(urllib.request.Request('https://mahabhava.com'+u,headers={'User-Agent':'Mozilla/5.0'}),timeout=20).read(); im=Image.open(io.BytesIO(r)).convert('RGB')
+              except Exception as e: print(u,e); continue
+              w,h=im.size; print(u,w,h); im.thumbnail((2000,2000)); im.save('raw/'+u.strip('/').replace('/','__').rsplit('.',1)[0]+'.jpg',quality=90); cells.append((u,w,h,im))
+          W=300; H=260; n=6; s=Image.new('RGB',(W*n,H*((len(cells)+n-1)//n)),'black'); d=ImageDraw.Draw(s)
+          for i,(u,w,h,im) in enumerate(cells):
+              t=im.copy(); t.thumbnail((W-8,H-40)); x,y=(i%n)*W,(i//n)*H; s.paste(t,(x+4,y+30)); d.text((x+4,y+4),u.split('/')[-1][:30]+f' {w}x{h}',fill='white')
+          s.save('sheet.jpg',quality=80)
+          P
+          git config user.name bot; git config user.email bot@users.noreply.github.com; git checkout --orphan seo-share-data; git rm -rq --cached . ; git add -f raw sheet.jpg; git commit -qm data; git push -qf origin seo-share-data
