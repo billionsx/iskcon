@@ -97,7 +97,10 @@ function index(l: Lang): string {
     + Object.entries(ACHARYAS).map(([by, a]) => `<section id="${by}"><h2>${a.name[l]}</h2>${KINDS.filter((k) => k[0] !== "chapter").map((k) => group(by, k)).join("")}</section>`).join("") + `<p class="none" hidden>${UI.none[l]}</p></div>`;
 }
 /** Текст, который стоит на самой странице: подлинник латиницей (iast) или по-английски (own), старый английский перевод (en), примечания издания. */
-export interface Text { /** Подлинник бенгальским письмом, строфа в строфу с iast. */ bn?: string[]; iast?: string[]; /** То же кириллицей для пения, строфа в строфу: стоит на русской странице. */ cyr?: string[]; /** Номера строф, как они напечатаны в издании: когда счёт прерывается или начинается заново. */ num?: number[]; own?: string[]; /** То же по-русски: стоит на русской странице вместо английского. */ ownRu?: string[]; /** Русский текст: строфа в строфу с iast, абзац в абзац с prose, примечание к примечанию. */ ru?: string[]; proseRu?: string[]; notesRu?: string[]; en?: string[]; /** Проза по абзацам; абзац с «# » это подзаголовок издания, **жирным** то, что жирно в издании. */ prose?: string[]; /** Звучание абзацев «= » и «~ » по порядку: латиницей и кириллицей. */ say?: string[]; sing?: string[]; /** Язык прозы и примечаний, если не английский. */ lang?: string; notes?: string[]; source?: Pair }
+export interface Text { /** Подлинник бенгальским письмом, строфа в строфу с iast. */ bn?: string[]; iast?: string[]; /** То же кириллицей для пения, строфа в строфу: стоит на русской странице. */ cyr?: string[]; /** Номера строф, как они напечатаны в издании: когда счёт прерывается или начинается заново. */ num?: number[]; own?: string[]; /** То же по-русски: стоит на русской странице вместо английского. */ ownRu?: string[]; /** Русский текст: строфа в строфу с iast, абзац в абзац с prose, примечание к примечанию. */ ru?: string[]; proseRu?: string[]; notesRu?: string[]; en?: string[]; /** Проза по абзацам; абзац с «# » это подзаголовок издания, **жирным** то, что жирно в издании. */ prose?: string[]; /** Звучание абзацев «= » и «~ » по порядку: латиницей и кириллицей. */ say?: string[]; sing?: string[]; /** Язык прозы и примечаний, если не английский. */ lang?: string; notes?: string[]; /** Перевод на другие языки, часть в часть с подлинником: v со строфами, prose с абзацами, notes с примечаниями. Русский стоит в ru, proseRu, notesRu. */ to?: Partial<Record<Lang, Said>>; source?: Pair }
+interface Said { v?: string[]; prose?: string[]; notes?: string[] }
+/** Перевод текста на язык страницы. */
+export const saidIn = (t: Text, l: Lang): Said => (l === "ru" ? { v: t.ru, prose: t.proseRu, notes: t.notesRu } : t.to?.[l] ?? {});
 export function textHtml(t: Text, l: Lang): string {
   /* Как звучит бенгальская строка: по-русски кириллицей и латиницей, по-английски латиницей, на хинди деванагари; бенгальцу передача не нужна. */
   const sound = (la?: string, cy?: string, lang = "bn") => (cy ? `<span class="cy" lang="ru">${esc(cy)}</span>` : "") + (!la || l === "bn" ? "" : l === "hi" ? `<span class="dv" lang="${lang}-Deva">${esc(native(la, "hi"))}</span>` : `<span class="la" lang="${lang}-Latn">${esc(la)}</span>`);
@@ -107,7 +110,7 @@ export function textHtml(t: Text, l: Lang): string {
   /* Строка с «## » это боковой заголовок издания: строфы идут дальше тем же счётом. */
   /* Абзац с «= » это сутра или стих самой книги: стоит заголовком к своему объяснению, рядом её звучание. Абзац с «~ » это двустишие автора, тоже со звучанием. */
   const prose = (t: Text, l: Lang) => {
-    let n = 0; const ru = l === "ru" ? t.proseRu : undefined, box = `<div class="prose" lang="${ru ? "ru" : t.lang ?? "en"}">`;
+    let n = 0; const ru = saidIn(t, l).prose, box = `<div class="prose" lang="${ru ? l : t.lang ?? "en"}">`;
     return (box + t.prose!.map((own, k) => {
       const x = /^[=~] /.test(own) || !ru ? own : ru[k]!;
       if (/^[=~] /.test(x)) { const v = x[0] === "=", tag = v ? "h2" : "div", i = n++, cy = l === "ru" ? t.sing?.[i] : undefined; return `</div><${tag} class="side${two} sutra${v ? "" : " song"}"><span lang="bn">${esc(x.slice(2))}</span>${heard(sound(t.say?.[i], cy, v ? "sa" : "bn"))}</${tag}>${box}${ru ? `<p class="mean">${esc(ru[k]!)}</p>` : ""}`; }
@@ -118,13 +121,14 @@ export function textHtml(t: Text, l: Lang): string {
     let out = "", n = 0, open = false; const end = () => { if (open) out += "</ol>"; open = false; };
     const read = (i: number) => heard(sound(la?.[i], cy?.[i]));
     bn.forEach((x, i) => {
-      if (x.startsWith("## ")) { end(); out += `<h2 class="side${two}"><span lang="bn">${esc(x.slice(3))}</span>${read(i)}</h2>${ru ? `<p class="mean side" lang="ru">${esc(ru[i]!)}</p>` : ""}`; return; }
+      if (x.startsWith("## ")) { end(); out += `<h2 class="side${two}"><span lang="bn">${esc(x.slice(3))}</span>${read(i)}</h2>${ru ? `<p class="mean side" lang="${l}">${esc(ru[i]!)}</p>` : ""}`; return; }
       if (!open) { out += `<ol class="verses"${n ? ` start="${n + 1}"` : ""}>`; open = true; } n++;
-      out += `<li${num?.[i] && num[i] !== n ? ` value="${n = num[i]!}"` : ""}><div class="${two.trim()}"><span class="bn" lang="bn">${esc(x)}</span>${read(i)}</div>${ru ? `<p class="mean" lang="ru">${glue(ru[i]!)}</p>` : ""}</li>`;
+      out += `<li${num?.[i] && num[i] !== n ? ` value="${n = num[i]!}"` : ""}><div class="${two.trim()}"><span class="bn" lang="bn">${esc(x)}</span>${read(i)}</div>${ru ? `<p class="mean" lang="${l}">${glue(ru[i]!)}</p>` : ""}</li>`;
     }); end(); return out;
   };
-  return (t.bn ? pair(t.bn, t.iast, l === "ru" ? t.cyr : undefined, t.num, l === "ru" ? t.ru : undefined) : t.iast ? (indic(l) ? list(t.iast.map((x) => native(x, l)), l === "hi" ? "bn-Deva" : "bn") : list(t.iast, "bn-Latn")) : "") + (t.own ? (l === "ru" && t.ownRu ? list(t.ownRu, "ru") : list(t.own, "en")) : "") + (t.prose ? prose(t, l) + (l === "ru" && t.proseRu ? `<details class="orig"><summary>${UI.own[l]}</summary>${prose({ ...t, proseRu: undefined }, "en")}</details>` : "") : "") + (t.en && !(l === "ru" && t.ru) ? `<section class="other"><h2>${UI.en[l]}</h2>${list(t.en, "en")}</section>` : "")
-    + (t.notes ? `<div class="notes" lang="${l === "ru" && t.notesRu ? "ru" : t.lang ?? "en"}">${(l === "ru" && t.notesRu ? t.notesRu : t.notes).map((x) => `<p>${esc(x)}</p>`).join("")}</div>` : "") + (t.source ? `<p class="from">${esc(saidOf(t.source, l))}</p>` : "");
+  const to = saidIn(t, l), told = to.notes;
+  return (t.bn ? pair(t.bn, t.iast, l === "ru" ? t.cyr : undefined, t.num, to.v) : t.iast ? (indic(l) ? list(t.iast.map((x) => native(x, l)), l === "hi" ? "bn-Deva" : "bn") : list(t.iast, "bn-Latn")) : "") + (t.own ? (l === "ru" && t.ownRu ? list(t.ownRu, "ru") : list(t.own, "en")) : "") + (t.prose ? prose(t, l) + (to.prose ? `<details class="orig"><summary>${UI.own[l]}</summary>${prose({ ...t, proseRu: undefined, to: undefined }, l === "ru" ? "en" : l)}</details>` : "") : "") + (t.en && !(l === "ru" && t.ru) ? `<section class="other"><h2>${UI.en[l]}</h2>${list(t.en, "en")}</section>` : "")
+    + (t.notes ? `<div class="notes" lang="${told ? l : t.lang ?? "en"}">${(told ?? t.notes).map((x) => `<p>${esc(x)}</p>`).join("")}</div>` : "") + (t.source ? `<p class="from">${esc(saidOf(t.source, l))}</p>` : "");
 }
 /** Середина страницы. text — готовая разметка текста, если он стоит на самой странице. */
 export const worksHtml = (p: WorkPage, text = ""): string => (p.id ? one(BY_ID.get(p.id)!, p.lang, text) : index(p.lang));
@@ -135,8 +139,8 @@ export const MARK = { title: "@@TITLE@@", about: "@@ABOUT@@", url: "@@URL@@", im
 const clean = (v: string[]) => v.filter((x) => !/^(#|=|~)/.test(x)).slice(0, 4).join(" ").replace(/\*\*|[()]/g, "").replace(/\s+/g, " ").trim();
 /** Первые слова текста на языке страницы: строка описания в поиске у каждого труда своя. */
 export function firstWords(t: Text, l: Lang): string {
-  if (indic(l)) { const deva = (v?: string[]) => v?.map((x) => (/^(#|=|~)/.test(x) ? x : native(x, l))), own = (l === "bn" ? t.bn ?? (t.lang === "bn" ? t.prose : undefined) : undefined) ?? deva(t.iast) ?? (l === "hi" && t.lang === "bn" ? undefined : t.prose) ?? t.own; return clean(own ?? deva(t.say) ?? t.en ?? []); }
-  const own = l === "ru" ? t.ru ?? t.proseRu ?? t.ownRu ?? t.cyr : t.en ?? (t.lang === undefined || t.lang === "en" ? t.prose : undefined) ?? t.own ?? t.iast;
+  if (indic(l)) { const deva = (v?: string[]) => v?.map((x) => (/^(#|=|~)/.test(x) ? x : native(x, l))), own = saidIn(t, l).v ?? saidIn(t, l).prose ?? (l === "bn" ? t.bn ?? (t.lang === "bn" ? t.prose : undefined) : undefined) ?? deva(t.iast) ?? (l === "hi" && t.lang === "bn" ? undefined : t.prose) ?? t.own; return clean(own ?? deva(t.say) ?? t.en ?? []); }
+  const own = l === "ru" ? t.ru ?? t.proseRu ?? t.ownRu ?? t.cyr : t.to?.en?.v ?? t.to?.en?.prose ?? t.en ?? (t.lang === undefined || t.lang === "en" ? t.prose : undefined) ?? t.own ?? t.iast;
   return clean(own ?? t.iast ?? t.say ?? []);
 }
 export function fill(shell: string, p: WorkPage, origin: string, text = ""): string {
