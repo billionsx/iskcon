@@ -21,20 +21,27 @@ const SITE = "Mahābhāva Dhāma";
 const LIB_OF: Record<string, string> = { brs: "nod" };
 const TABS = /^(?:search|favorites|notes|note\/[^/]+|print)$/;
 
-export interface LibPage { lang: Lang; title: string; description: string; image: string; url: string; en: string; ru: string }
+/** open: страница для поисковика. Поиск, избранное, заметки и печать это экраны читателя, их в поиске нет. */
+export interface LibPage { open: boolean; lang: Lang; title: string; description: string; image: string; url: string; en: string; ru: string; /** Языки, на которых страница есть на самом деле: тег → адрес. */ twins: [string, string][] }
 /** Страница библиотеки по адресу. move — книги на этом языке нет или адрес не её: ведём на полку. */
 export function libraryAt(path: string): { page?: LibPage; move?: string } | null {
   const side = SIDES.find((s) => new RegExp(`^(?:/ru)?${s.root}(?:/|$)`).test(path)); if (!side) return null;
   const ru = path.startsWith("/ru/"), READY = side.ready, NAME = side.name;
   const lang: Lang = ru ? "ru" : "en", base = (l: Lang) => (l === "ru" ? "/ru" : "") + side.root, rest = path.slice(base(lang).length).replace(/^\/|\/$/g, "");
-  const make = (title: string, description: string, image: string, en: string, ru: string): { page: LibPage } => ({ page: { lang, title, description, image, url: lang === "ru" ? ru : en, en, ru } });
-  const home = () => make(`${NAME[lang]}. ${SITE}`, lang === "ru" ? "Чтение, поиск, закладки, заметки и печать." : "Reading, search, bookmarks, notes and printing.", side.image, base("en"), base("ru"));
+  const make = (open: boolean, title: string, description: string, image: string, en: string, ru: string, has: Lang[] = ["en", "ru"]): { page: LibPage } => ({ page: { open, lang, title, description, image, url: lang === "ru" ? ru : en, en, ru, twins: [...has.map((l): [string, string] => [l, l === "ru" ? ru : en]), ["x-default", has.includes("en") ? en : ru]] } });
+  const home = () => make(!rest, `${NAME[lang]}. ${SITE}`, lang === "ru" ? "Чтение, поиск, закладки, заметки и печать." : "Reading, search, bookmarks, notes and printing.", side.image, base("en"), base("ru"));
   if (!rest || TABS.test(rest)) return home();
   const slug = rest.split("/")[0], b = side.books.find((x) => x.slug === slug), other: Lang = lang === "ru" ? "en" : "ru";
   if (!b || !READY[lang][b.id]) return { move: b && READY[other][b.id] ? `${base(other)}/${slug}` : base(lang) };
   const at = (l: Lang) => (READY[l][b.id] ? `${base(l)}/${rest}` : base(l));
-  return make(`${b.title[lang]}. ${SITE}`, b.about[lang], `/media/library/covers/${lang}/${b.id}.jpg`, at("en"), at("ru"));
+  return make(rest === slug, `${b.title[lang]}. ${SITE}`, b.about[lang], `/media/library/covers/${lang}/${b.id}.jpg`, at("en"), at("ru"), (["en", "ru"] as const).filter((l) => READY[l][b.id]));
 }
+
+/** Полки и открытые книги: тег языка → адрес. Для карты сайта. */
+export const libraryBooks = (): Partial<Record<Lang, string>>[] => SIDES.flatMap((s) => [
+  { en: s.root, ru: "/ru" + s.root },
+  ...s.books.filter((b) => s.ready.en[b.id] || s.ready.ru[b.id]).map((b) => ({ ...(s.ready.en[b.id] ? { en: `${s.root}/${b.slug}` } : {}), ...(s.ready.ru[b.id] ? { ru: `/ru${s.root}/${b.slug}` } : {}) })),
+]);
 
 /** Файл хранилища по открытому адресу. Собранные страницы источника (library/raw/) наружу не отдаются, кроме обложек. */
 export function libraryKey(path: string): string | null | undefined {

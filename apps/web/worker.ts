@@ -39,6 +39,8 @@ import { HEADS } from "./src/dhama/persons/heads";
 import { bookAt, BOOK_FILE, bookName } from "./src/dhama/book/address";
 import { disciplesAt } from "./src/dhama/disciples/address";
 import { libraryAt, libraryKey, libraryPdf } from "./src/library/server";
+import { robots } from "./src/seo/policy";
+import { sitemapAt } from "./src/seo/sitemap";
 import { fill as fillWork, textHtml, worksAt, type Text as WorkText } from "./src/library/acharya/works";
 
 interface Env {
@@ -652,6 +654,7 @@ function ogTagsHtml(o: OG): string {
     `<meta property="og:url" content="${esc(o.url)}">`,
     `<meta property="og:image" content="${esc(o.image)}">`,
     `<meta name="description" content="${esc(o.description)}">`,
+    `<link rel="canonical" href="${esc(o.url)}">`,
     ...(o.twins ?? []).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${esc(u)}">`),
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${esc(o.title)}">`,
@@ -2522,7 +2525,7 @@ export default {
    * с текстом причины, а кратковременный сбой базы повторяется один раз. */
   async fetch(request: Request, env: Env, ctx: { waitUntil(p: Promise<unknown>): void }): Promise<Response> {
     const isApi = new URL(request.url).pathname.startsWith("/api/");
-    if (!isApi) return this.handle(request, env, ctx);
+    if (!isApi) return robots(request, await this.handle(request, env, ctx));   // кто открыт поисковику: src/seo/policy.ts
     const again = request.method === "GET" ? request.clone() : null;
     try {
       return await this.handle(request, env, ctx);
@@ -3911,7 +3914,7 @@ export default {
     if (lib?.page) {
       const p = lib.page, got = await env.ASSETS.fetch(new Request(`${url.origin}/library`));
       if (got.ok) {
-        const tags = ogTagsHtml({ title: p.title, description: p.description, image: url.origin + p.image, url: url.origin + p.url, locale: p.lang === "ru" ? "ru_RU" : "en_US", twins: [["en", url.origin + p.en], ["ru", url.origin + p.ru]] });
+        const tags = ogTagsHtml({ title: p.title, description: p.description, image: url.origin + p.image, url: url.origin + p.url, locale: p.lang === "ru" ? "ru_RU" : "en_US", twins: p.twins.map(([l, to]) => [l, url.origin + to]) });
         const page = new HTMLRewriter().on("html", { element(el: Element) { el.setAttribute("lang", p.lang); } }).on("title", new TitleRewriter(p.title)).on("head", new HeadInjector(tags)).transform(got);
         const out = new Response(page.body, page);
         out.headers.set("Content-Language", p.lang); out.headers.set("X-Robots-Tag", NOINDEX);
@@ -3965,8 +3968,10 @@ export default {
       }
     }
 
+    const map = sitemapAt(url.pathname); if (map) return map;   // robots.txt и карта сайта: src/seo/sitemap.ts
     /* Страницы, которой на хинди или бенгали ещё нет, человек не увидит пустой: открывается она же по-английски. */
     const [tongue, there] = langAt(url.pathname); if (indic(tongue) && !isOpen(tongue, there)) return Response.redirect(url.origin + at("en", there) + url.search, 302);
+
     if (/^\/en\/?$/.test(url.pathname)) return Response.redirect(url.origin + "/" + url.search, 301);   // английская страница стала главной (28.12.2026)
 
     if (url.pathname === "/sw.js") {

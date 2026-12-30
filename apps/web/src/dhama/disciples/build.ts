@@ -66,7 +66,7 @@ function page(d: Data, l: Lang, ui: Record<string, Words>, words: Word[], css: s
 <title>${a("title")}</title><meta name="description" content="${a("description")}">
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="theme-color" content="#000000">
 <link rel="canonical" href="${url}">${ALL.map((x) => `<link rel="alternate" hreflang="${x}" href="${ORIGIN}${at(x)}">`).join("")}<link rel="alternate" hreflang="x-default" href="${ORIGIN}${at("en")}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Mahābhāva Dhāma"><meta property="og:title" content="${a("title")}"><meta property="og:description" content="${a("description")}"><meta property="og:url" content="${url}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mahābhāva Dhāma"><meta property="og:title" content="${a("title")}"><meta property="og:description" content="${a("description")}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${l === "ru" ? "ru_RU" : "en_US"}"><meta property="og:image" content="${ORIGIN}/media/persona/prabhupada/share-${l}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="${css}"><link rel="preload" as="fetch" type="application/json" href="${list}" crossorigin="anonymous">
 </head>

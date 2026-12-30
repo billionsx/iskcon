@@ -20,6 +20,7 @@ export const ACHARYAS: Record<string, { name: Pair; slug: string }> = {
   gkdb: { name: { en: "Śrīla Gaura Kiśora dāsa Bābājī Mahārāja", ru: "Шрила Гаура Кишора дас Бабаджи Махарадж" }, slug: "gaurakishora-das-babaji" },
   jdb: { name: { en: "Śrīla Jagannātha dāsa Bābājī Mahārāja", ru: "Шрила Джаганнатха дас Бабаджи Махарадж" }, slug: "jagannatha-das-babaji" },
 };
+const shareOf = (by: string, l: Lang) => `/media/persona/${HEADS.find((h) => h.slug === ACHARYAS[by].slug)!.id}/share-${l}.jpg`;
 /** Ссылка на страницу ачарьи встаёт сама, когда страница открыта. */
 const live = (slug?: string) => HEADS.some((h) => h.slug === slug && h.status === "live");
 /** Виды: одно слово над названием и имя раздела в списке. Порядок такой же, как в списке. */
@@ -46,13 +47,15 @@ const UI = {
   about: { en: "Every book, bhajan, article, speech and letter of the acharyas, each on its own page.", ru: "Каждая книга, бхаджан, статья, речь и письмо ачарьев на своей странице." },
 } satisfies Record<string, Pair>;
 
-export interface WorkPage { lang: Lang; id: string; text: boolean; title: string; description: string; en: string; ru: string }
+/** open: на странице есть что читать, свой текст или список частей с текстом. Страницу, где пока одно название и год, поисковику не показываем; появится текст, откроется сама. */
+export interface WorkPage { lang: Lang; id: string; text: boolean; open: boolean; title: string; description: string; /** Снимок для превью ссылки: тот же, что у страницы ачарьи. */ image: string; en: string; ru: string }
+const PARENTS = new Set(WORKS.filter((w) => w.text && w.in).map((w) => w.in));
 /** Чья страница по адресу: одна из страниц трудов, общий список или move, если такого труда нет. */
 export function worksAt(path: string): { page?: WorkPage; move?: string } | null {
   const m = /^(\/ru)?\/acharya-books\/works(?:\/([a-z0-9-]*))?\/?$/.exec(path); if (!m) return null;
   const lang: Lang = m[1] ? "ru" : "en", id = m[2] ?? "", w = id ? BY_ID.get(id) : undefined; if (id && !w) return { move: (m[1] ?? "") + ROOT };
   const at = ROOT + (id ? "/" + id : ""), name = w ? w.title[lang] : UI.all[lang];
-  return { page: { lang, id, text: !!w?.text, title: `${name}. ${w ? ACHARYAS[w.by].name[lang] : "Mahābhāva Dhāma"}`, description: w ? [w.about?.[lang] ?? KINDS.find((k) => k[0] === w.kind)![1][lang], w.year].filter(Boolean).join(", ") : UI.about[lang], en: at, ru: "/ru" + at } };
+  return { page: { lang, id, text: !!w?.text, open: !w || !!w.text || PARENTS.has(id), title: `${name}. ${w ? ACHARYAS[w.by].name[lang] : "Mahābhāva Dhāma"}`, description: w ? [w.about?.[lang] ?? KINDS.find((k) => k[0] === w.kind)![1][lang], w.year].filter(Boolean).join(", ") : UI.about[lang], image: shareOf(w?.by ?? "bvt", lang), en: at, ru: "/ru" + at } };
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
@@ -115,8 +118,8 @@ export function textHtml(t: Text, l: Lang): string {
 /** Середина страницы. text — готовая разметка текста, если он стоит на самой странице. */
 export const worksHtml = (p: WorkPage, text = ""): string => (p.id ? one(BY_ID.get(p.id)!, p.lang, text) : index(p.lang));
 /** Обвязка с метками, которые заменяет воркер. */
-export const MARK = { title: "@@TITLE@@", about: "@@ABOUT@@", url: "@@URL@@", en: "@@EN@@", ru: "@@RU@@", goEn: "/@@GOEN@@", goRu: "/@@GORU@@", main: "<!--@@MAIN@@-->" } as const;
+export const MARK = { title: "@@TITLE@@", about: "@@ABOUT@@", url: "@@URL@@", en: "@@EN@@", ru: "@@RU@@", goEn: "/@@GOEN@@", goRu: "/@@GORU@@", image: "@@IMAGE@@", main: "<!--@@MAIN@@-->" } as const;
 export function fill(shell: string, p: WorkPage, origin: string, text = ""): string {
-  const put: [string, string][] = [[MARK.title, esc(p.title)], [MARK.about, esc(p.description)], [MARK.url, origin + p[p.lang]], [MARK.en, origin + p.en], [MARK.ru, origin + p.ru], [MARK.goEn, p.en], [MARK.goRu, p.ru]];
+  const put: [string, string][] = [[MARK.title, esc(p.title)], [MARK.about, esc(p.description)], [MARK.url, origin + p[p.lang]], [MARK.image, origin + p.image], [MARK.en, origin + p.en], [MARK.ru, origin + p.ru], [MARK.goEn, p.en], [MARK.goRu, p.ru]];
   return put.reduce((s, [k, v]) => s.split(k).join(v), shell).replace(MARK.main, () => worksHtml(p, text));
 }
