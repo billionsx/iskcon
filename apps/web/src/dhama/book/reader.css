@@ -133,3 +133,10 @@ input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) {
   .sheet[open], .pop[open] { animation: rise .3s cubic-bezier(.22, .8, .24, 1); } @keyframes rise { from { transform: translateY(40px); opacity: 0; } }
 }
+
+/* ── хинди и бенгали: своё письмо, строка выше, курсива и переноса слов нет ── */
+:root:is(:lang(hi), :lang(bn)) { --indic: "Kohinoor Devanagari", "Kohinoor Bangla", "Noto Serif Devanagari", "Noto Serif Bengali", "Noto Sans Devanagari", "Noto Sans Bengali", "Nirmala UI"; --ui: "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, var(--indic), sans-serif; --face: ui-serif, "New York", Georgia, var(--indic), serif; }
+:root:is(:lang(hi), :lang(bn)) * { font-style: normal !important; }
+:root:is(:lang(hi), :lang(bn)) .s { line-height: 1.75; -webkit-hyphens: manual; hyphens: manual; }
+:root:is(:lang(hi), :lang(bn)) .ch hr { height: 1.75em; }
+:root:is(:lang(hi), :lang(bn)) .s h2 { line-height: 1.4; }

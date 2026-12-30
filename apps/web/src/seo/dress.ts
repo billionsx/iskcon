@@ -7,7 +7,7 @@
 import { ORIGIN } from "../routes";
 import { DHAMA_NAME, SECTIONS, sectionOf, sitePage } from "../dhama/pages";
 import { personaAt } from "../dhama/persons/address";
-import { bookAt } from "../dhama/book/address";
+import { BOOK_NAME, bookAt, bookFiles } from "../dhama/book/address";
 import { ACHARYAS, KINDS, WORKS, worksAt } from "../library/acharya/works";
 import { titleOf } from "../library/acharya/native";
 import { LANGS, LANG_LIST, isOpen as openIn, say, type Lang } from "../dhama/langs";
@@ -45,8 +45,8 @@ function subject(path: string, l: Lang, s: Seen): Ld | null {
     return { "@type": sitePage(h.slug)?.under === "lineage" ? "Person" : "Thing", name: h.name[hit.lang], alternateName: names, image: s.image, url: abs(path), description: s.about };
   }
   const book = bookAt(path); if (book?.page) {
-    const en = book.lang === "en", at = `${ORIGIN}/gauranga-book/${en ? "en/" : ""}GAURANGA`;
-    return { "@type": "Book", "@id": abs(join(l, "/gauranga-book")) + "#book", name: en ? "GAURANGA! The Path from Egoism to Pure Love" : "GAURANGA! Путь от эгоизма к чистой любви", author: person("dāsa"), inLanguage: LANGS[l].tag, bookFormat: "https://schema.org/EBook", isAccessibleForFree: true, image: s.image, url: abs(join(l, "/gauranga-book")), encoding: [["epub", "application/epub+zip"], ["pdf", "application/pdf"]].map(([x, t]) => ({ "@type": "MediaObject", contentUrl: `${at}.${x}`, encodingFormat: t })) };
+    const at = `${ORIGIN}${bookFiles(book.lang!)}/GAURANGA`;
+    return { "@type": "Book", "@id": abs(join(l, "/gauranga-book")) + "#book", name: BOOK_NAME[book.lang!], author: person("dāsa"), inLanguage: LANGS[l].tag, bookFormat: "https://schema.org/EBook", isAccessibleForFree: true, image: s.image, url: abs(join(l, "/gauranga-book")), encoding: [["epub", "application/epub+zip"], ["pdf", "application/pdf"]].map(([x, t]) => ({ "@type": "MediaObject", contentUrl: `${at}.${x}`, encodingFormat: t })) };
   }
   const w = worksAt(path)?.page, one = w?.id ? WORKS.find((x) => x.id === w.id) : undefined; if (one && w) {
     const own = w.lang, up = one.in ? WORKS.find((x) => x.id === one.in) : undefined, who = ACHARYAS[one.by], kind = KINDS.find((x) => x[0] === one.kind)!;

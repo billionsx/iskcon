@@ -43,8 +43,9 @@
     if (still.matches) { end(); return; } slide(to, true); busy = { go: end, t: setTimeout(done, 370) };
   }
   /** Переносит ли этот браузер слова на языке книги: словарь есть в Safari и не везде в Chrome. */
-  const probe = Object.assign(document.createElement("p"), { textContent: H.lang === "ru" ? "достопримечательность" : "incomprehensibility" }); probe.style.cssText = "position:absolute;visibility:hidden;width:6em;margin:0;overflow-wrap:normal;-webkit-hyphens:auto;hyphens:auto"; probe.setAttribute("aria-hidden", "true"); document.body.append(probe);
-  const breaks = () => probe.getClientRects()[0].height > parseFloat(getComputedStyle(probe).fontSize) * 1.9;
+  const INDIC = /^(hi|bn)/.test(H.lang), probe = Object.assign(document.createElement("p"), { textContent: H.lang === "ru" ? "достопримечательность" : "incomprehensibility" }); probe.style.cssText = "position:absolute;visibility:hidden;width:6em;margin:0;overflow-wrap:normal;-webkit-hyphens:auto;hyphens:auto"; probe.setAttribute("aria-hidden", "true"); document.body.append(probe);
+  /* в индийском наборе слов не переносят: они короткие, и правый край ровняют без переноса */
+  const breaks = () => INDIC || probe.getClientRects()[0].height > parseFloat(getComputedStyle(probe).fontSize) * 1.9;
   function measure() {
     const cs = getComputedStyle(H), fs = parseFloat(cs.getPropertyValue("--fs")), w = innerWidth, h = innerHeight; W = book.clientWidth || w;
     cols = paged() && w >= 1000 && w / h > 1.15 ? 2 : 1; const side = w < 735 ? 26 : 56, pad = paged() ? Math.max(side, (W / cols - fs * (cols > 1 ? 28 : 31)) / 2) : side; H.style.setProperty("--cols", cols); H.style.setProperty("--pad", Math.round(pad) + "px"); H.toggleAttribute("data-even", breaks() && (Math.min(W, paged() ? W : fs * 31 + 2 * side) / cols - 2 * pad) / fs >= 25);
@@ -122,13 +123,15 @@
   $("#mark-b").addEventListener("click", () => { if (mem.marks.some(same)) mem.marks = mem.marks.filter((m) => !same(m)); else mem.marks.push({ s: S[here.s].id, b: here.b, o: here.o }); keep(); tell(); });
 
   /* ── поиск: регистр, «ё», надстрочные знаки и вид апострофа не важны, длина текста та же ── */
-  const plain = (s) => s.toLowerCase().replace(/ё/g, "е").replace(/[\u00c0-\u024f\u1e00-\u1eff]/g, (c) => c.normalize("NFD")[0]).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, "-").replace(/\u00a0/g, " "); let index = null, wait = 0;
+  const plain = (s) => s.normalize("NFC").toLowerCase().replace(/ё/g, "е").replace(/[\u00c0-\u024f\u1e00-\u1eff]/g, (c) => c.normalize("NFD")[0]).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, "-").replace(/\u00a0/g, " "); let index = null, wait = 0;
+  /** Что искать. На хинди и бенгали одно слово пишут по-разному (सम्बन्ध и संबंध, अहंकार и अहङ्कार, с точкой под буквой и без неё): находятся все. */
+  const finder = (q) => new RegExp(INDIC ? [...q.replace(/[\u093c\u09bc]/g, "").replace(/[ङञणनम]\u094d(?=[क-ह])|[\u0901\u0902]/g, "\u0001").replace(/ঙ\u09cd(?=[ক-হ])|\u0982/g, "\u0002")].map((c) => (c === "\u0001" ? "(?:[\u0901\u0902]|[ङञणनम]\u094d)" : c === "\u0002" ? "(?:\u0982|ঙ\u09cd)" : /[क-ह]/.test(c) ? c + "\u093c?" : /[ক-হ]/.test(c) ? c + "\u09bc?" : c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))).join("") : q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
   const unhit = () => { if (window.CSS && CSS.highlights) CSS.highlights.delete("hit"); };
   const hit = (p, len) => { if (!(window.CSS && CSS.highlights && window.Highlight)) return; const b = blocks[p.s][p.b], a = spot(b, p.o), z = spot(b, p.o + len - 1); if (!a || !z) return; const r = new Range(); r.setStart(...a); r.setEnd(z[0], z[1] + 1); CSS.highlights.set("hit", new Highlight(r)); };
-  function seekWords() { const q = plain($("#q").value.trim()), box = $("#hits"); box.textContent = ""; box.scrollTop = 0; if (q.length < 2) return;
+  function seekWords() { const q = plain($("#q").value.trim()), rx = finder(q), box = $("#hits"); box.textContent = ""; box.scrollTop = 0; if (q.length < 2) return;
     index = index || blocks.flatMap((bs, s) => bs.map((b, j) => ({ s, b: j, raw: b.textContent, t: plain(b.textContent) }))); let c = 0; const bag = document.createDocumentFragment();
-    for (const x of index) for (let o = x.t.indexOf(q); o >= 0; o = x.t.indexOf(q, o + q.length)) { if (++c > 300) continue; const a0 = Math.max(0, x.raw.lastIndexOf(" ", Math.max(0, o - 44)) + (o > 44 ? 1 : 0)), z = o + q.length, p = { s: x.s, b: x.b, o };
-      const a = el("a", { href: "#" + S[x.s].id, className: "hit" }, el("b", { textContent: S[x.s].dataset.t }), el("span", {}, (a0 ? "…" : "") + x.raw.slice(a0, o), el("mark", { textContent: x.raw.slice(o, z) }), x.raw.slice(z, z + 70) + (z + 70 < x.raw.length ? "…" : ""))); a.addEventListener("click", (e) => { e.preventDefault(); shut(); go(p); hit(p, q.length); }); bag.append(a); }
+    for (const x of index) for (const m of x.t.matchAll(rx)) { const o = m.index, len = m[0].length; if (++c > 300) continue; const a0 = Math.max(0, x.raw.lastIndexOf(" ", Math.max(0, o - 44)) + (o > 44 ? 1 : 0)), z = o + len, p = { s: x.s, b: x.b, o };
+      const a = el("a", { href: "#" + S[x.s].id, className: "hit" }, el("b", { textContent: S[x.s].dataset.t }), el("span", {}, (a0 ? "…" : "") + x.raw.slice(a0, o), el("mark", { textContent: x.raw.slice(o, z) }), x.raw.slice(z, z + 70) + (z + 70 < x.raw.length ? "…" : ""))); a.addEventListener("click", (e) => { e.preventDefault(); shut(); go(p); hit(p, len); }); bag.append(a); }
     box.append(el("p", { className: "empty", lang: H.lang, textContent: c ? `${W_.found} ${c}` : W_.none }), bag); }
   $("#find-b").addEventListener("click", () => { open($("#find")); $("#q").focus(); $("#q").select(); }); $("#q").addEventListener("input", () => { clearTimeout(wait); wait = setTimeout(seekWords, 120); }); $("#q").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("#q").blur(); } });
 

@@ -25,7 +25,7 @@ export const LANG_LIST: readonly Lang[] = ["en", "ru", "hi", "bn"];
 export const indic = (l: Lang): boolean => l === "hi" || l === "bn";
 
 /** Адреса, которых на хинди и бенгали ещё нет: целиком («disciples») или вместе со всем, что внутри («prabhupada-books/»). «*» закрывает всё. */
-const LATER = ["gauranga-book/", "prabhupada-books/", "acharya-books/"] as const;
+const LATER = ["prabhupada-books/", "acharya-books/"] as const;
 /** Открыто раньше раздела, в котором стоит: полки ещё закрыты, а страницы трудов двух ачарьев уже есть. */
 const READY = ["acharya-books/works"] as const;
 const CLOSED: Partial<Record<Lang, readonly string[]>> = { hi: LATER, bn: LATER };

@@ -1,25 +1,24 @@
 /**
- * Книга dāsa «GAURANGA!»: страница книги и чтение на двух языках.
- * Русский текст живёт в book.json и берётся слово в слово из печатного издания 2011 года; менять его нельзя. Английский в book.en.json, абзац в абзац с русским.
+ * Книга dāsa «GAURANGA!»: страница книги и чтение на всех языках сайта (../langs.ts).
+ * Русский текст живёт в book.json и берётся слово в слово из печатного издания 2011 года; менять его нельзя. Остальные в book.<язык>.json, абзац в абзац с русским; слова страницы в ui.json.
  * Зовётся из vite.config.ts при каждой сборке. Отдельно: bun apps/web/src/dhama/book/build.ts <папка>
- * Файлы EPUB и PDF собирает tools/dhama/book_files.py из тех же двух файлов.
+ * Файлы EPUB и PDF собирает tools/dhama/book_files.py из тех же файлов.
  */
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { set } from "../persons/kit";
 import { ORIGIN } from "../../routes";
-import { at as siteAt } from "../langs";
+import { LANG_LIST, at as siteAt, indic, langsOf, type Lang } from "../langs";
 import { footBar, globalBar, localBar, nextBar, type Menu } from "../menu/menu";
 
-type Lang = "en" | "ru";
 type Block = ["p" | "i", string] | ["gap"];
 interface Chapter { n: number; title: string; text: Block[] }
 interface Part { name: string; title: string; epigraph: string; by: string; chapters: Chapter[] }
 interface Book { title: string; subtitle: string; author: string; year: number; words: number; front: string[]; parts: Part[]; after: { wish: string; text: string[]; about: string; thanks: string } }
 
-const ALL: Lang[] = ["en", "ru"], SLUG = "gauranga-book", media = (l: Lang) => `/${SLUG}${l === "en" ? "/en" : ""}`;
-const at = (l: Lang, read = false) => `${l === "ru" ? "/ru" : ""}/${SLUG}${read ? "/read" : ""}`;
+const SLUG = "gauranga-book", ALL = LANG_LIST, OPEN = langsOf(SLUG), media = (l: Lang) => `/${SLUG}${l === "ru" ? "" : `/${l}`}`;
+const at = (l: Lang, read = false) => siteAt(l, SLUG + (read ? "/read" : ""));
 const read = <T,>(f: string): T => JSON.parse(readFileSync(f, "utf8")) as T;
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 /** Русский набор: тире не начинает строку, предлог из одной буквы её не кончает. Меняется только вид пробела. */
@@ -30,7 +29,11 @@ const names = (s: string) => s.replace(/[\p{L}\p{M}’-]*[āīūṛṝḷṃṁ�
 const own = (s: string, l: Lang) => (l === "ru" ? esc(glue(s)) : names(esc(s))).replace(/\u0002/g, "<em>").replace(/\u0003/g, "</em>");
 
 /** Место читателя своё у каждого языка: страницы у книг разные. */
-const KEY: Record<Lang, string> = { ru: "gauranga-book", en: "gauranga-book-en" };
+const KEY = (l: Lang) => (l === "ru" ? SLUG : `${SLUG}-${l}`);
+/** Сколько слов в минуту читают вслух про себя: слова у языков разной длины. */
+const PACE: Record<Lang, number> = { en: 220, ru: 180, hi: 210, bn: 170 };
+/** Образец букв на кнопках вида страницы: мелкая, крупная и пара. */
+const LETTER: Record<Lang, [one: string, pair: string]> = { en: ["A", "Aa"], ru: ["A", "Аа"], hi: ["अ", "अआ"], bn: ["অ", "অআ"] };
 
 const count = (n: number, one: string, few: string, many: string) => (n % 10 === 1 && n % 100 !== 11 ? one : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? few : many);
 const I = (d: string, box = 24) => `<svg viewBox="0 0 ${box} ${box}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -51,7 +54,7 @@ function head(l: Lang, u: (k: string) => string, css: string, o: { read?: boolea
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title><meta name="description" content="${esc(about)}">
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="theme-color" content="#000000">
-<link rel="canonical" href="${url}">${ALL.map((x) => `<link rel="alternate" hreflang="${x}" href="${ORIGIN}${at(x, o.read)}">`).join("")}<link rel="alternate" hreflang="x-default" href="${ORIGIN}${at("en", o.read)}">
+<link rel="canonical" href="${url}">${OPEN.map((x) => `<link rel="alternate" hreflang="${x}" href="${ORIGIN}${at(x, o.read)}">`).join("")}<link rel="alternate" hreflang="x-default" href="${ORIGIN}${at("en", o.read)}">
 <meta property="og:type" content="book"><meta property="og:site_name" content="Mahābhāva Dhāma"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(about)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${share}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="${css}">
@@ -60,7 +63,7 @@ function head(l: Lang, u: (k: string) => string, css: string, o: { read?: boolea
 
 function landing(b: Book, l: Lang, ui: Record<string, Record<Lang, string>>, css: string, js: string, size: (f: string) => string, pages: number): string {
   const u = (k: string) => ui[k][l], t = (k: string) => set(u(k), l), home = siteAt(l);
-  const total = b.parts.reduce((n, p) => n + p.chapters.length, 0), hours = Math.round(b.words / (l === "ru" ? 180 : 220) / 60), MEDIA = media(l), txt = (s: string) => own(s, l);
+  const total = b.parts.reduce((n, p) => n + p.chapters.length, 0), hours = Math.round(b.words / PACE[l] / 60), MEDIA = media(l), txt = (s: string) => own(s, l);
   const span = (p: Part) => `${p.chapters[0].n}–${p.chapters[p.chapters.length - 1].n}`;
   const dasa = (s: string) => s.replace("dāsa", `<a class="dasa" href="https://t.me/anudasa">dāsa</a>`);
   /* меню одно на весь сайт: ../menu/ */
@@ -68,7 +71,7 @@ function landing(b: Book, l: Lang, ui: Record<string, Record<Lang, string>>, css
   const notes = `<h2>${t("edition")}</h2><p>${t("edition1")}</p><p>${t("edition2")}</p><p>${t("edition3")}</p>`;
   return `${head(l, u, css)}<link rel="preload" as="image" imagesrcset="${MEDIA}/cover-480.webp 480w, ${MEDIA}/cover-960.webp 960w" imagesizes="(max-width: 734px) 62vw, 420px" fetchpriority="high">
 </head>
-<body class="dhs" data-key="${KEY[l]}">
+<body class="dhs" data-key="${KEY(l)}">
 ${globalBar(menu)}${localBar(menu)}
 <main>
 <section class="hero">
@@ -102,9 +105,9 @@ function reader(b: Book, l: Lang, ui: Record<string, Record<Lang, string>>, css:
   let heads = ""; for (const c of b.parts.flatMap((p) => p.chapters)) { const next = `${heads}${heads ? ". " : ""}${c.title.replace(/\s+/g, " ").replace(/\.$/, "")}`; if (next.length > 165) break; heads = next; } heads += ".";
   const block = (x: Block) => (x[0] === "gap" ? `<hr>` : `<p${x[0] === "i" ? ' class="v"' : ""}>${txt(x[1])}</p>`);
   return `${head(l, u, css, { read: true, about: heads })}</head>
-<body data-key="${KEY[l]}" data-back="${at(l)}" data-words="${esc(JSON.stringify(words))}">
-<script>(function(){try{var s=JSON.parse(localStorage.getItem("${KEY[l]}")||"{}").set||{},d=document.documentElement;d.dataset.js="";if(s.theme)d.dataset.theme=s.theme;d.dataset.font=s.font||"serif";d.dataset.mode=s.mode||"paged"}catch(e){document.documentElement.dataset.js=""}})()</script>
-<header id="top"><div>${`<a href="${at(l)}" id="back" aria-label="${a("toBook")}" title="${a("toBook")}">${SIGN.close}</a>`}${btn("toc-b", "contents", SIGN.list)}</div><p id="now" aria-live="polite">${esc(b.title)}</p><div>${btn("find-b", "search", SIGN.search)}${btn("look-b", "look", `<span class="aa" aria-hidden="true"><i>A</i>A</span>`)}${btn("mark-b", "addMark", SIGN.mark, ' aria-pressed="false"')}</div></header>
+<body data-key="${KEY(l)}" data-back="${at(l)}" data-words="${esc(JSON.stringify(words))}">
+<script>(function(){try{var s=JSON.parse(localStorage.getItem("${KEY(l)}")||"{}").set||{},d=document.documentElement;d.dataset.js="";if(s.theme)d.dataset.theme=s.theme;d.dataset.font=s.font||"serif";d.dataset.mode=s.mode||"paged"}catch(e){document.documentElement.dataset.js=""}})()</script>
+<header id="top"><div>${`<a href="${at(l)}" id="back" aria-label="${a("toBook")}" title="${a("toBook")}">${SIGN.close}</a>`}${btn("toc-b", "contents", SIGN.list)}</div><p id="now" aria-live="polite">${esc(b.title)}</p><div>${btn("find-b", "search", SIGN.search)}${btn("look-b", "look", `<span class="aa" aria-hidden="true"><i>${LETTER[l][0]}</i>${LETTER[l][0]}</span>`)}${btn("mark-b", "addMark", SIGN.mark, ' aria-pressed="false"')}</div></header>
 <main id="book" tabindex="-1"><div id="track">
 <section class="s cover" id="cover" data-t="${esc(b.title)}"><h1 class="vh">${esc(u("title"))}</h1><img src="${MEDIA}/cover-960.webp" srcset="${MEDIA}/cover-480.webp 480w, ${MEDIA}/cover-960.webp 960w, ${MEDIA}/cover-1462.webp 1462w" sizes="(max-width: 734px) 86vw, 560px" width="1462" height="2026" alt="${a("cover")}"></section>
 <section class="s front" id="front" data-t="${esc(b.title)}"><div>${b.front.map((x) => `<p>${txt(x)}</p>`).join("")}</div></section>
@@ -117,37 +120,39 @@ ${btn("prev", "prev", SIGN.prev)}${btn("next", "next", SIGN.next)}
 <dialog id="toc" class="sheet" tabindex="-1" autofocus aria-label="${a("contents")}"><div class="sheet-top"><fieldset class="seg tabs"><label><input type="radio" name="tab" value="list" checked><span>${a("contents")}</span></label><label><input type="radio" name="tab" value="marks"><span>${a("marks")}</span></label></fieldset><button type="button" class="x" aria-label="${a("close")}">${SIGN.close}</button></div>
 <nav id="list" class="roll"><a href="#cover">${esc(b.title)}</a>${b.parts.map((p, i) => `<a class="pt" href="#p${i + 1}">${txt(p.name)}</a>${p.chapters.map((c) => `<a href="#c${c.n}"><i>${c.n}</i><span>${txt(c.title)}</span></a>`).join("")}`).join("")}</nav><div id="marks" class="roll" hidden></div></dialog>
 <dialog id="find" class="sheet" tabindex="-1" autofocus aria-label="${a("search")}"><div class="sheet-top"><label class="field">${SIGN.search}<input type="search" id="q" placeholder="${a("search")}" aria-label="${a("search")}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label><button type="button" class="x" aria-label="${a("close")}">${SIGN.close}</button></div><div id="hits" class="roll"></div></dialog>
-<dialog id="look" class="pop" tabindex="-1" autofocus aria-label="${a("look")}"><div class="size">${btn("less", "smaller", "A")}<output id="step" aria-hidden="true">${"<i></i>".repeat(9)}</output>${btn("more", "larger", "A")}</div>
-<fieldset class="tones" data-set="theme"><legend>${a("colour")}</legend>${["white", "paper", "grey", "black"].map((k) => `<label class="tone-${k}"><input type="radio" name="theme" value="${k}"><span aria-hidden="true">${l === "ru" ? "Аа" : "Aa"}</span><b>${a(k)}</b></label>`).join("")}</fieldset>
-${seg("font", "font", [["serif", "serif"], ["sans", "sans"]])}${seg("mode", "mode", [["paged", "paged"], ["scroll", "scroll"]])}</dialog>
+<dialog id="look" class="pop" tabindex="-1" autofocus aria-label="${a("look")}"><div class="size">${btn("less", "smaller", LETTER[l][0])}<output id="step" aria-hidden="true">${"<i></i>".repeat(9)}</output>${btn("more", "larger", LETTER[l][0])}</div>
+<fieldset class="tones" data-set="theme"><legend>${a("colour")}</legend>${["white", "paper", "grey", "black"].map((k) => `<label class="tone-${k}"><input type="radio" name="theme" value="${k}"><span aria-hidden="true">${LETTER[l][1]}</span><b>${a(k)}</b></label>`).join("")}</fieldset>
+${indic(l) ? "" : seg("font", "font", [["serif", "serif"], ["sans", "sans"]])}${seg("mode", "mode", [["paged", "paged"], ["scroll", "scroll"]])}</dialog>
 <script src="${js}" defer></script>
 </body>
 </html>
 `;
 }
 
-/** Проверка: обе книги целые и идут абзац в абзац, у интерфейса есть оба языка. */
+/** Проверка: книги целые и идут абзац в абзац, у интерфейса есть все языки. */
 export function check(books: Record<Lang, Book>, ui: Record<string, Record<Lang, string>>): string[] {
   const bad: string[] = [], shape = (b: Book) => b.parts.map((p) => p.chapters.map((c) => `${c.n}:${c.text.map((x) => x[0]).join("")}`).join(" "));
   for (const l of ALL) { const b = books[l], ch = b.parts.flatMap((p) => p.chapters), words = ch.flatMap((c) => c.text).reduce((n, x) => n + (x[1] ? x[1].split(/\s+/).filter(Boolean).length : 0), 0);
   ch.forEach((c, i) => { if (c.n !== i + 1 || !c.title || !c.text.length) bad.push(`${l}, глава ${i + 1}: нарушен порядок или нет текста`); });
   if (ch.length !== 85 || words !== b.words) bad.push(`${l}: в книге 85 глав и ${b.words} слов, а в файле ${ch.length} и ${words}`); }
-  if (shape(books.en).join("|") !== shape(books.ru).join("|")) bad.push("английские абзацы стоят не так, как русские");
-  if (/[А-Яа-яЁё]/.test(JSON.stringify(books.en))) bad.push("в английской книге русские буквы");
-  for (const [k, v] of Object.entries(ui)) { for (const l of ALL) if (typeof v[l] !== "string" || !v[l]) bad.push(`ui.${k}: нет текста на языке «${l}»`); if (/[А-Яа-яЁё]/.test(v.en)) bad.push(`ui.${k}: в английском тексте русские буквы`); }
+  for (const l of ALL) if (l !== "ru") {
+    if (shape(books[l]).join("|") !== shape(books.ru).join("|")) bad.push(`${l}: абзацы стоят не так, как русские`);
+    if (/[А-Яа-яЁё]/.test(JSON.stringify(books[l]))) bad.push(`${l}: в книге русские буквы`);
+  }
+  for (const [k, v] of Object.entries(ui)) { for (const l of ALL) if (typeof v[l] !== "string" || !v[l]) bad.push(`ui.${k}: нет текста на языке «${l}»`); for (const l of ALL) if (l !== "ru" && /[А-Яа-яЁё]/.test(v[l])) bad.push(`ui.${k}: на языке «${l}» русские буквы`); }
   return bad;
 }
 
 export function build(root: string, out: string | null, files: string): string[] {
-  const books: Record<Lang, Book> = { ru: read<Book>(join(root, "book.json")), en: read<Book>(join(root, "book.en.json")) }, ui = read<Record<string, Record<Lang, string>>>(join(root, "ui.json")), bad = check(books, ui);
+  const books = Object.fromEntries(ALL.map((l) => [l, read<Book>(join(root, l === "ru" ? "book.json" : `book.${l}.json`))])) as Record<Lang, Book>, ui = read<Record<string, Record<Lang, string>>>(join(root, "ui.json")), bad = check(books, ui);
   if (bad.length) throw new Error(`Книга не собрана:\n  ${bad.join("\n  ")}`);
   if (!out) return [];
   const put = (f: string, s: string) => { const to = join(out, f); mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, s); return "/" + f; };
   const text = (f: string) => readFileSync(join(root, f), "utf8"), named = (n: string, ext: string, s: string) => put(`assets/${n}-${createHash("sha256").update(s).digest("hex").slice(0, 10)}.${ext}`, s);
   const css = named("book", "css", text("../standard.css") + "\n" + text("../menu/menu.css") + "\n" + text("book.css")), js = named("book", "js", text("../menu/menu.client.js").replace(/^export /gm, "") + "\n" + text("book.client.js")), rcss = named("reader", "css", text("reader.css")), rjs = named("reader", "js", text("reader.client.js"));
   const made: string[] = [];
-  for (const l of ALL) {
-    const b = books[l], dir = l === "en" ? join(files, "en") : files, { pages } = read<{ pages: number }>(join(dir, "files.json"));
+  for (const l of OPEN) {
+    const b = books[l], dir = l === "ru" ? files : join(files, l), { pages } = read<{ pages: number }>(join(dir, "files.json"));
     const size = (f: string) => { const n = statSync(join(dir, f)).size, mb = n / 1048576; return mb >= 1 ? `${mb.toFixed(1).replace(".", l === "ru" ? "," : ".")} ${ui.mb[l]}` : `${Math.round(n / 1024)} ${ui.kb[l]}`; };
     made.push(put(`book-pages/${l}-index.html`, landing(b, l, ui, css, js, size, pages)), put(`book-pages/${l}-read.html`, reader(b, l, ui, rcss, rjs)));
   }
