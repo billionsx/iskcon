@@ -60,6 +60,11 @@ export function check(ps: Persona[], repo?: string): string[] {
     for (const s of p.story) {
       const at = `${id}.${s.id}`; if (seen.has(s.id)) bad.push(`${at}: два места с одним именем`); seen.add(s.id);
       if (!BLOCKS[s.block]) bad.push(`${at}: нет блока «${s.block}»`);
+      if (s.block === "lila-account" || s.block === "lila-feature") {
+        const refs = s.own?.refs, detail = s.own?.detail;
+        if (!Array.isArray(refs) || !refs.length || refs.some(r => !r?.label || typeof r.href !== "string" || !(r.href.startsWith("https://") || /^\/[^/]/.test(r.href)))) bad.push(`${at}: рассказ без проверяемого адреса источника`);
+        if (detail && (!Array.isArray(detail) || !detail.length || !s.own?.more)) bad.push(`${at}: нет слов для раскрытия рассказа`);
+      }
       [s.media, ...(s.pics ?? []), s.clip, s.before, s.after, s.map, ...(s.items ?? []).map((x) => x.media), ...(s.water ? ["wide", "tall"].map((k) => `${s.water}-${k}`) : []), typeof s.sound === "string" ? s.sound : undefined, ...(s.film ?? []).flatMap((f) => [`${f}-wide`, `${f}-tall`])].forEach((m) => pic(m, at));
       citesOf(s).forEach((c) => { if (c && !p.sources[c]) bad.push(`${at}: нет источника «${c}»`); });
       [s.source, ...(s.steps ?? []).map((x) => x.source)].forEach((c) => { if (c && !p.notes[c]) bad.push(`${at}: нет примечания «${c}»`); });
