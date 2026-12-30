@@ -11,6 +11,7 @@ import { FilmViewer, type Frame } from "../FilmViewer";
 import { Pic, useColumns } from "../galleries";
 import { PlayGlyph, type GuestItem } from "../DhamaGuests";
 import { clock, ratioOf } from "../lite";
+import { leave } from "../course";
 import { english, homePath, t } from "../lang";
 import { calm } from "../stage";
 import { SCRIPTURE_VOICE } from "../../ui/voice";
@@ -53,7 +54,7 @@ function useViewer(images: string[], caps: (string | null)[]) {
 function Words({ x, k, mine, fold }: { x: Said; k: Kit; mine?: boolean; fold?: boolean }) {
   const small = useColumns() < 3, [open, setOpen] = useState(false), all = typo(mine ? own(x.text) : x.text), key = hot(all, x.key);
   const text = fold && small && !open ? k.brief(all, key) : all, n = text.length;   // на iPhone длинная цитата стоит главными словами, целиком по нажатию: под соседними карточками нет пустоты
-  return <><blockquote className={mine ? "own" : n < 118 ? "short" : undefined} style={mine ? undefined : VERSE}>{mine ? mind(own(x.text)) : k.lit(text, key)}</blockquote>{text !== all && <button type="button" className="ab-more-link" onClick={() => setOpen(true)}>{t("Читать полностью")}</button>}{x.sign && (mine ? <div className="mds-by">{say(x.sign)}</div> : k.source(x.sign))}</>;
+  return <><blockquote className={mine ? "own" : n < 75 ? "short tiny" : n < 118 ? "short" : undefined} style={mine ? undefined : VERSE}>{mine ? mind(own(x.text)) : k.lit(text, key)}</blockquote>{text !== all && <button type="button" className="ab-more-link" onClick={() => setOpen(true)}>{t("Читать полностью")}</button>}{x.sign && (mine ? <div className="mds-by">{say(x.sign)}</div> : k.source(x.sign))}</>;
 }
 const hot = (text: string, key?: string) => (key ? typo(key) && text.includes(typo(key)) ? typo(key) : text.includes(key) ? key : undefined : undefined);
 
@@ -73,10 +74,11 @@ export function Trio({ s }: { s: Turn }) {
   const { row, end, go } = useRow<HTMLOListElement>();
   return (
     <section className="ab ab-white ab-trio" data-tone="" aria-label={typo(s.turn)}>
-      <div className="ab-in">{s.over && <p className="ab-over">{s.over}</p>}<h2 className="ab-title">{typo(s.turn)}</h2></div>
+      <div className="ab-in">{s.over && <p className="ab-over wide">{s.over}</p>}<h2 className="ab-title">{typo(s.turn)}</h2></div>
       <ol className="ab-row" ref={row} style={vars({ "--n": s.steps.length })}>{s.steps.map((x) => (
         <li key={x.name}><div className={x.dim ? "pic dim" : "pic"}><img src={x.img} alt={x.name} width={x.ar[0]} height={x.ar[1]} {...lazy} style={zoom(x)} /></div>
-          <span className="ab-new">{x.verb}</span>{x.pre && <small>{typo(x.pre)}</small>}<h3>{typo(x.name)}</h3>{x.post && <small>{typo(x.post)}</small>}{x.note && <p>{typo(x.note)}</p>}{(x.from || x.credit) && <cite>{typo(x.from ?? x.credit ?? "")}</cite>}</li>))}</ol>
+          <span className="ab-new">{x.verb}</span>{x.pre && <small>{typo(x.pre)}</small>}<h3>{typo(x.name)}</h3>{x.post && <small>{typo(x.post)}</small>}{x.note && <p>{typo(x.note)}</p>}{(x.from || x.credit) && <cite>{typo(x.from ?? x.credit ?? "")}</cite>}
+          {x.page && <a className="ab-link" href={homePath(x.page.to)} onClick={leave} aria-label={`${typo(x.page.text)}: ${x.name}`}>{typo(x.page.text)}<Glyph d={NEXT} s={14} /></a>}</li>))}</ol>
       <div className="ab-in"><Ways end={end} go={go} /></div>
     </section>
   );
@@ -120,9 +122,10 @@ export function Shelf({ s, head, k }: { s: Extract<Life, { t: "aside" }>; head: 
       <ul className="ab-row" ref={row}>{s.steps.map((x, i) => {
         const pic = i === 0 ? s.photos[0] : undefined;
         return (
-          <li key={i} className={pic ? "wide" : x.book ? "book" : undefined}><figure className="ab-card">
-            <Words x={x} k={k} mine={x.own} />{x.note && <p className="ab-note">{typo(own(x.note))}</p>}
-            {x.book && <><div className="ab-go"><a className="ab-btn" href={homePath("gauranga-book/read")}>{typo(t("Читать"))}</a><a className="ab-btn line" href={homePath("gauranga-book") + "#download"}>{typo(t("Скачать"))}</a></div><a className="ab-cover" href={homePath("gauranga-book")} aria-label={typo(t("О книге"))}><img src={x.book.src} alt={x.book.alt ? typo(x.book.alt) : ""} width={x.book.ar[0]} height={x.book.ar[1]} {...lazy} /></a></>}
+          <li key={i} className={pic ? "wide" : x.book ? "book" : x.own && !/[.!?] \S/.test(x.text) ? "one" : undefined}><figure className="ab-card">
+            <div className="ab-say"><Words x={x} k={k} mine={x.own} />{x.note && <p className="ab-note">{typo(own(x.note))}</p>}
+            {x.book && <div className="ab-go"><a className="ab-btn" href={homePath("gauranga-book/read")}>{typo(t("Читать"))}</a><a className="ab-btn line" href={homePath("gauranga-book") + "#download"}>{typo(t("Скачать"))}</a></div>}</div>
+            {x.book && <a className="ab-cover" href={homePath("gauranga-book")} aria-label={typo(t("О книге"))}><img src={x.book.src} alt={x.book.alt ? typo(x.book.alt) : ""} width={x.book.ar[0]} height={x.book.ar[1]} {...lazy} /></a>}
             {pic && <img className="ab-photo" src={pic.src} alt={pic.alt ? typo(pic.alt) : ""} width={pic.ar[0]} height={pic.ar[1]} {...lazy} />}
           </figure></li>
         );
