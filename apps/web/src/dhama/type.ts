@@ -33,7 +33,8 @@ const loosenEn = (s: string): string => s.split(/([ |\n])/).map((c) => {
   for (let i = 1; i < w.length; i++) { const last = out.split(" ").pop() ?? "", hold = /^[(“"[]*(?:A|An|The|I|a|an|the|H\.[HG]\.|Śrīla|Śrīmatī|Śrī|Lord|Text|Chapter|\d{1,2},?)$/.test(w[i - 1]) || /^\d/.test(w[i]); out += ((hold && size(last) + 1 + size(w[i]) <= FIT_EN + 2) || /^[—–]/.test(w[i]) ? NB : " ") + w[i]; }
   return out.split(" ").map((x) => (size(x) > FIT_EN + 2 ? x.replace(/\u2011/g, "-") : x)).join(" ");
 }).join("");
-const knitEn = (s: string): string => s.replace(/(^|[\s\u00a0(“])(A|An|The|I|a|an|the) (?=\S)/g, "$1$2" + NB).replace(/(H\.[HG]\.|Śrīla|Śrīmatī|Śrī|Lord|Text|Chapter) (?=[A-ZĀĪŚṚṬḌṆ\d])/g, "$1" + NB).replace(/ (—)/g, NB + "$1").replace(/-(?=(?:yuga|līlā|kuṇḍa|mantra|dharma|kīrtana|tattva|khaṇḍa|rūpa|bhakti|Bhāgavatam|Kṛṣṇa|Govinda)(?![a-z]))/g, HY).replace(/ (dāsa)(?= [A-ZĀĪŚṬ])/g, NB + "$1").replace(/([A-Z][a-z]+) (\d{1,2}), (\d{4})/g, `$1${NB}$2,${NB}$3`).replace(/(\S{3,}) (\S{1,7})$/, "$1" + NB + "$2");
+/** Составное слово, которое входит в строку телефона, не рвётся по дефису: «hari-bhajana», «twenty-nine». */
+const knitEn = (s: string): string => s.replace(/(^|[\s\u00a0(“])(A|An|The|I|a|an|the) (?=\S)/g, "$1$2" + NB).replace(/(H\.[HG]\.|Śrīla|Śrīmatī|Śrī|Lord|Text|Chapter) (?=[A-ZĀĪŚṚṬḌṆ\d])/g, "$1" + NB).replace(/ (—)/g, NB + "$1").replace(/-(?=(?:yuga|līlā|kuṇḍa|mantra|dharma|kīrtana|tattva|khaṇḍa|rūpa|bhakti|Bhāgavatam|Kṛṣṇa|Govinda)(?![a-z]))/g, HY).replace(/[\p{L}\d]+(?:[-\u2011][\p{L}\d]+)+/gu, (x) => (x.length <= 18 ? x.replace(/-/g, HY) : x)).replace(/ (dāsa)(?= [A-ZĀĪŚṬ])/g, NB + "$1").replace(/([A-Z][a-z]+) (\d{1,2}), (\d{4})/g, `$1${NB}$2,${NB}$3`).replace(/(\S{3,}) (\S{1,7})$/, "$1" + NB + "$2");
 /** Название издания стоит на одной строке. */
 const PRESS = (s: string): string => s.replace(/Back to Godhead/g, `Back${NB}to${NB}Godhead`).replace(/Нью-Йорк таймс/g, `Нью${HY}Йорк${NB}таймс`);
 const knit = (s: string): string => {
