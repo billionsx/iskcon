@@ -23,10 +23,12 @@ export function check(): string[] {
   for (const [k, t] of Object.entries(T)) if ((t.ru && t.ru.length !== (t.bn ?? t.iast)?.length) || (t.proseRu && t.proseRu.length !== t.prose?.length) || (t.notesRu && t.notesRu.length !== t.notes?.length)) bad.push(`${k}: русский текст и подлинник не поровну`);
   for (const [k, t] of Object.entries(T)) if ([t.say, t.sing].some((v) => v && v.length !== t.prose?.filter((x) => /^[=~] /.test(x)).length)) bad.push(`${k}: сутр и их звучания не поровну`);
   for (const [k, t] of Object.entries(T)) if (t.bn && ((t.iast && t.bn.length !== t.iast.length) || (t.cyr && t.bn.length !== t.cyr.length))) bad.push(`${k}: строф бенгальским письмом и в передаче не поровну`);
-  return [...bad, ...missing(WORKS)];
+  return bad;
 }
 export function build(root: string, out: string | null): void {
   const bad = check(); if (bad.length) throw new Error(`Список трудов двух ачарьев не принят:\n  ${bad.join("\n  ")}`); if (!out) return;
+  /* Нет пояснения на хинди или бенгали: на этих языках труд стоит без него, выпуск не ждёт. Полный список: node tools/dhama/two_langs.cjs. */
+  const gone = missing(WORKS); if (gone.length) console.log(`Труды ачарьев, хинди и бенгали: пояснений без перевода ${gone.length}\n  ${gone.slice(0, 6).join("\n  ")}`);
   const put = (f: string, s: string) => { const to = join(out, f); mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, s); return "/" + f; }, src = (f: string) => readFileSync(join(root, f), "utf8");
   const named = (ext: string, s: string) => put(`assets/works-${createHash("sha256").update(s).digest("hex").slice(0, 10)}.${ext}`, s);
   const css = named("css", ["../../dhama/standard.css", "../../dhama/menu/menu.css", "works.css"].map(src).join("\n")), js = named("js", src("../../dhama/menu/menu.client.js").replace(/^export /gm, "") + "\n" + src("works.client.js"));
