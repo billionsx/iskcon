@@ -103,12 +103,12 @@ const glass = (P: Plan): Shade => ({
 const TWIN = REELS + `
 void main() {
   vec2 q = at(); float s = A.y, k = B.x; vec2 pc = vec2((q.x - S.x * .5) / s + 603., (q.y - A.x) / s + 1760.); float below = step(A.x, q.y); vec2 x = clamp(vec2((q.x - S.x * .5) / B.z + .5, B.w + (q.y - A.x) / (B.z * (B.w < .66 ? .57 : 2.166667))), vec2(.001), vec2(.999));
-  vec3 w = texture(tX, x).rgb; if (F.y > 0.) w = mix(w, reel1(x), F.y); float glint = sat(dot(w, vec3(.5, .4, .1)) * 1.9 - .16), body = dot(w, vec3(.2, .3, .5));
+  vec3 w = texture(tX, x).rgb; if (F.y > 0.) w = mix(w, reel1(x), F.y); float glint = sat(dot(w, vec3(.5, .4, .1)) * 1.8 - .30), body = dot(w, vec3(.2, .3, .5));
   vec3 blue = vec3(.24, .46, 1.), gold = vec3(1., .68, .28); float a = A.z, b = A.w, u = min(S.x, 900.); vec3 c = vec3(.004, .007, .02) + vec3(stars(q, 24.)) * .7 * (1. - below) * sat(1.1 - q.y / A.x);
   float da = length((q - vec2(a, A.x - u * .03)) / u), db = length((q - vec2(b, A.x - u * .03)) / u); float mixd = smoothstep(-.5, .5, (q.x - (a + b) * .5) / (u * .5) + (vn(pc * .006 + 2.) - .5) * .5 * below); vec3 tone = mix(mix(blue, gold, mixd), vec3(1., .68, .28), k * .9);
   if (below < .5) { c += blue * (exp(-da * 17.) * .95 + exp(-da * 5.) * .24) * (1. - k * .8) + gold * (exp(-db * 17.) * (.95 + k * .5) + exp(-db * 5.) * .26); c += tone * exp(-(A.x - q.y) / u * 11.) * .12; }
   else {
-    float y = (q.y - A.x) / u, wa = (q.x - a) / (u * (.055 + y * .5)), wb = (q.x - b) / (u * (.055 + y * .5)); c += tone * body * .34 * exp(-y * 1.3); c += tone * glint * .16 * exp(-y * 1.6);
+    float y = (q.y - A.x) / u, wa = (q.x - a) / (u * (.055 + y * .5)), wb = (q.x - b) / (u * (.055 + y * .5)); c += tone * body * .20 * exp(-y * 1.3); c += tone * glint * .16 * exp(-y * 1.6);
     c += blue * glint * exp(-wa * wa) * 1.15 * (1. - k * .85) + gold * glint * exp(-wb * wb) * (1.2 + k * .3); c += tone * exp(-y * 30.) * .16;
   }
   c *= smoothstep(0., 90., q.y) * smoothstep(B.y, B.y - S.y * .2, q.y); fin(c * 1.1);
