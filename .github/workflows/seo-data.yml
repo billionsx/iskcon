@@ -1,0 +1,13 @@
+name: seo-data (блоки главной для текста без скриптов)
+on: { push: { branches: ["seo-data-pull"] } }
+permissions: { contents: write }
+jobs:
+  pull:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: |
+          mkdir d && cd d && curl -s -A "Mozilla/5.0" "https://mahabhava.com/api/content/detail?slug=-mahabhava" | python3 -c "import json,sys; d=json.load(sys.stdin); d['blocks']=[b for b in d['blocks'] if b['kind']!='extras']; json.dump(d,open('blocks.json','w'),ensure_ascii=False)"
+          for p in kb/en/3038fbf2f0 bg/en/cd5c1a9973 bg/ru/ab1e020f82 lob/ru/ccdf8683f1; do mkdir -p $p; curl -s -A "Mozilla/5.0" "https://mahabhava.com/media/library/app/$p/toc.json" -o $p/toc.json; done
+          curl -s -A "Mozilla/5.0" "https://mahabhava.com/media/library/app/bg/en/cd5c1a9973/c/2.json" | head -c 9000 > bg-c2.txt; curl -s -A "Mozilla/5.0" "https://mahabhava.com/media/library/app/bg/en/cd5c1a9973/l/2.json" | head -c 4000 > bg-l2.txt; curl -s -A "Mozilla/5.0" "https://mahabhava.com/media/library/app/kb/en/3038fbf2f0/l/2.json" | head -c 5000 > kb-l2.txt; curl -s -A "Mozilla/5.0" "https://mahabhava.com/media/library/app/bg/en/cd5c1a9973/v/2.13.json" > bg-v.txt
+          git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "seo data [skip ci]" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/seo-data
