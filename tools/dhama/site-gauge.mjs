@@ -5,7 +5,7 @@
 // Итог: log.txt (находки по страницам), found.json (для счёта), снимки по экрану, если просили.
 import { chromium, webkit } from "playwright"; import sharp from "sharp"; import fs from "node:fs";
 const [base, size, out, list, mode = ""] = process.argv.slice(2), [w, h] = size.split("x").map(Number), touch = w < 1069, LIVE = "https://mahabhava.com", shots = mode.includes("shots"); fs.mkdirSync(out, { recursive: true });
-const b = await (process.env.ENGINE === "chromium" ? chromium : webkit).launch(), found = {}, log = []; const own = process.env.EXTRAS ? fs.readFileSync(process.env.EXTRAS, "utf8") : null;
+const open = () => (process.env.ENGINE === "chromium" ? chromium : webkit).launch(); let b = await open(); const found = {}, log = []; const own = process.env.EXTRAS ? fs.readFileSync(process.env.EXTRAS, "utf8") : null;
 const miss = new Map();   // что не пришло с сайта в пробу: это не находка, а помеха самой мерке
 const context = async (o = {}) => {
   const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: touch, ignoreHTTPSErrors: true, colorScheme: "dark", serviceWorkers: "block", ...o });
@@ -64,14 +64,17 @@ const measure = (touch) => {
   const H = [...document.querySelectorAll("h1")].filter(seen).length; if (H !== 1) put("главных заголовков", String(H), document.title);
   return bad;
 };
-for (const path of list.split(",")) {
+const again = new Set();
+const todo = list.split(","); for (let q = 0; q < todo.length; q++) { const path = todo[q];
   const t0 = Date.now(), tag = path.replace(/\//g, "-").replace(/^-/, "") || "home", c = await context(), errors = {}; let p = await c.newPage(); p.on("pageerror", (e) => { errors[e.message.slice(0, 160)] = 1; });
   try {
     await p.addInitScript(`window.__S = ${S}`); await p.goto(base + path, { waitUntil: "domcontentloaded", timeout: 60000 }); await p.waitForSelector(".gn-bar, .gn, .rd-page, .rd", { timeout: 25000 }).catch(() => { errors["нет верхнего меню"] = 1; }); await p.waitForTimeout(3000);
     const tall = await p.evaluate(() => window.__S().scrollHeight), step = Math.round(h * 0.9), many = Math.min(Math.ceil(tall / step), +(process.env.MAX || 90)), blank = [], dark = []; let run = 0;
     for (let i = 0; i < many; i++) {
       await p.evaluate(async (y) => { const s = window.__S(), a = s.scrollTop; for (let k = 1; k <= 4; k++) { s.scrollTop = a + ((y - a) * k) / 4; await new Promise((r) => requestAnimationFrame(r)); } }, i * step); await p.waitForTimeout(650);
-      const shot = await p.screenshot({ type: "jpeg", quality: 72 }).catch(() => null); if (!shot) continue; const st = await sharp(await sharp(shot).extract({ left: 0, top: Math.round(h * 0.1), width: w, height: Math.round(h * 0.86) }).greyscale().png().toBuffer()).stats(); if (st.channels[0].stdev < 6) (st.channels[0].stdev < 3.4 ? blank : dark).push(`${i} (${st.channels[0].stdev.toFixed(1)}) ` + await p.evaluate(() => [...document.querySelectorAll(".mds-pin, .mds-main > *, .mds-stage, .mds-step.on, main > section, .dl")].map((e) => [e, e.getBoundingClientRect()]).filter(([e, r]) => r.bottom > 60 && r.top < innerHeight && r.height > 1).map(([e, r]) => `${(e.className || e.tagName).toString().split(/\s+/).slice(0, 2).join(".")}@${Math.round(r.top)}..${Math.round(r.bottom)}/${(+getComputedStyle(e).opacity).toFixed(1)}`).slice(0, 9).join(" ")));
+      const take = () => p.screenshot({ type: "jpeg", quality: 72 }).catch(() => null), weigh = async (x) => sharp(await sharp(x).extract({ left: 0, top: Math.round(h * 0.1), width: w, height: Math.round(h * 0.86) }).greyscale().png().toBuffer()).stats();
+      let shot = await take(); if (!shot) { if (p.isClosed()) throw new Error("страница закрылась"); continue; } let st = await weigh(shot);
+      if (st.channels[0].stdev < 3.4) { await p.waitForTimeout(1200); const x = await take(); if (x) { shot = x; st = await weigh(x); } }   // машина без видеопроцессора отстаёт: пустым экран считается, если пуст и со второго взгляда if (st.channels[0].stdev < 6) (st.channels[0].stdev < 3.4 ? blank : dark).push(`${i} (${st.channels[0].stdev.toFixed(1)}) ` + await p.evaluate(() => [...document.querySelectorAll(".mds-pin, .mds-main > *, .mds-stage, .mds-step.on, main > section, .dl")].map((e) => [e, e.getBoundingClientRect()]).filter(([e, r]) => r.bottom > 60 && r.top < innerHeight && r.height > 1).map(([e, r]) => `${(e.className || e.tagName).toString().split(/\s+/).slice(0, 2).join(".")}@${Math.round(r.top)}..${Math.round(r.bottom)}/${(+getComputedStyle(e).opacity).toFixed(1)}`).slice(0, 9).join(" ")));
       if (shots) fs.writeFileSync(`${out}/${w}-${tag}-${String(i).padStart(2, "0")}.jpg`, shot);
     }
     const wait = await p.evaluate(() => [...document.images].filter((i) => !i.complete || !i.naturalWidth).map((i) => (i.currentSrc || i.src).replace(/^https?:\/\/[^/]+/, "").slice(0, 90) + (i.complete ? " пусто" : " грузится"))); const bad = await p.evaluate(measure, touch); if (blank.length) bad["пустой экран"] = { [blank.join(" ¦ ").slice(0, 900)]: { n: blank.length, say: `из ${many}` } }; if (Object.keys(errors).length) bad["ошибка кода"] = Object.fromEntries(Object.keys(errors).map((k) => [k, { n: 1, say: "" }]));
@@ -81,8 +84,11 @@ for (const path of list.split(",")) {
     for (const [k, g] of Object.entries(bad)) { const row = Object.entries(g); log.push(`  ${k}: ${row.length}`); for (const [key, v] of row.slice(0, 14)) log.push(`    ${key} ×${v.n} | ${v.say}`); if (row.length > 14) log.push(`    … ещё ${row.length - 14}`); }
     if (dark.length) log.push(`  тёмные экраны: ${dark.join(" ¦ ").slice(0, 1500)}`);
     if (wait.length || miss.size) log.push(`  помеха: картинок без снимка ${wait.length} (${wait.slice(0, 5).join(", ")}); с сайта не пришло ${miss.size} (${[...miss].slice(0, 6).map((x) => x.join(" ")).join(", ")})`); miss.clear();
-  } catch (e) { found[path] = { "страница не открылась": { [e.message.split("\n")[0].slice(0, 160)]: { n: 1, say: "" } } }; log.push(`\n══ ${path} ${w} НЕ ОТКРЫЛАСЬ: ${e.message.split("\n")[0]}`); }
-  await c.close(); fs.writeFileSync(`${out}/found.json`, JSON.stringify({ size, found })); fs.writeFileSync(`${out}/log.txt`, log.join("\n"));
+  } catch (e) {
+    // движок упал: та же страница ещё раз, в новом браузере; упадёт снова — находка
+    if (!again.has(path) && /closed|crash|закрылась/i.test(e.message)) { again.add(path); log.push(`\n── ${path} ${w}: движок закрылся (${e.message.split("\n")[0].slice(0, 90)}), меряю ещё раз`); await b.close().catch(() => {}); b = await open(); q--; continue; }
+    found[path] = { "страница не открылась": { [e.message.split("\n")[0].slice(0, 160)]: { n: 1, say: "" } } }; log.push(`\n══ ${path} ${w} НЕ ОТКРЫЛАСЬ: ${e.message.split("\n")[0]}`); }
+  await c.close().catch(() => {}); fs.writeFileSync(`${out}/found.json`, JSON.stringify({ size, found })); fs.writeFileSync(`${out}/log.txt`, log.join("\n"));
 }
 console.log(log.join("\n")); await b.close();
 // сторож выпуска: эти находки читатель видит сразу, с ними прогон красный

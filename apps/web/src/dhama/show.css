@@ -556,6 +556,7 @@
 .mds-pin .mds-stage > :is(figure, .mds-steps, .mds-way-say) { z-index: 2; }
 .mds-pin :is(figure > *) { transition: opacity 0.45s var(--mds-ease); } .mds-pin.soon :is(.mds-stage > figure > *) { opacity: 0; }
 .mds-pin.soon .mds-stage > figure > .mds-steps:has(> .mds-step.on > .mds-vision-pic) { opacity: 1; }   /* первым шагом снимок: он въезжает вместе со сценой, а не после чёрного экрана */
+.mds-pin.is-plain.soon .mds-stage > figure > * { opacity: 1; }   /* сцена из одних слов: рисунка нет, ждать нечего, слова въезжают вместе с ней */
 .mds-calm .mds-stage::before, .mds-turn .mds-stage::before, .mds-way .mds-stage::before { display: none; }
 .mds-way .mds-stage::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 128px; background: linear-gradient(to top, rgb(0, 0, 0) 12%, rgba(0, 0, 0, 0)); pointer-events: none; }   .mds-calm .mds-way .mds-stage::after { display: none; }
 @media (min-width: 1069px) { .mds-way .mds-stage::after { height: 72px; } }
