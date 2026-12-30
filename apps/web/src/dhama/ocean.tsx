@@ -18,10 +18,10 @@ import { linkYears, yearsOf } from "./years";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 import calmSea from "./worlds/ocean-calm-m.webp";
 import waveSea from "./worlds/ocean-wave-m.webp";
-import greatSea from "./worlds/ocean-great-m.webp";
+import greatSea from "./worlds/ocean-tsu-m.webp";
 import calmSeaD from "./worlds/ocean-calm-d.webp";
 import waveSeaD from "./worlds/ocean-wave-d.webp";
-import greatSeaD from "./worlds/ocean-great-d.webp";
+import greatSeaD from "./worlds/ocean-tsu-d.webp";
 import twinSea from "./worlds/ocean-twin-m.webp";
 import twinSeaD from "./worlds/ocean-twin-d.webp";
 import calmM from "./reels/calm-m.mp4";
@@ -30,10 +30,14 @@ import waveM from "./reels/wave-m.mp4";
 import waveD from "./reels/wave-d.mp4";
 import waveLoopM from "./reels/waveloop-m.mp4";
 import waveLoopD from "./reels/waveloop-d.mp4";
-import greatM from "./reels/great-m.mp4";
-import greatD from "./reels/great-d.mp4";
-import greatLoopM from "./reels/greatloop-m.mp4";
-import greatLoopD from "./reels/greatloop-d.mp4";
+import tsuM from "./reels/tsu-m.mp4";
+import tsuD from "./reels/tsu-d.mp4";
+import tsuLoopM from "./reels/tsuloop-m.mp4";
+import planetM from "./reels/planet-m.mp4";
+import planetLoopM from "./reels/planetloop-m.mp4";
+import tsuLoopD from "./reels/tsuloop-d.mp4";
+import planetD from "./reels/planet-d.mp4";
+import planetLoopD from "./reels/planetloop-d.mp4";
 import twinM from "./reels/twin-m.mp4";
 import twinD from "./reels/twin-d.mp4";
 
@@ -59,12 +63,12 @@ function plan(beats: Beat[]): Plan {
 }
 const sea = (P: Plan, p: number) => {
   const u = p * P.end; let k = 0, form = 0; for (const s of P.swells) { const v = s.high * sm((u - s.from + 0.18) / 0.5) * (1 - sm((u - s.to + 0.14) / 0.3)); if (v > 0.001 || u >= s.from - 0.18) { if (u < s.to + 0.2) form = s.form; k = Math.max(k, v); } }
-  const far = sm((u - P.beyond + 0.2) / 0.9); return { u, k: Math.max(k, far), form: far > 0 ? 0 : form, far, gold: sm((u - P.beyond) / Math.max(0.5, P.end - P.beyond)) };
+  const far = sm((u - P.beyond + 0.2) / 0.9); return { u, k: Math.max(k, far), form: far > 0 ? 0 : form, far, fall: cl((u - P.beyond - 0.8) / 0.3), globe: cl((u - P.beyond - 1.1) / 0.95) };
 };
 
 /* ── Снятый океан: зыбь по спектру, отражение неба и солнечная дорожка по физике (сцена okean.py). tX — спокойная вода, tY — стоит волна,
- *  tZ — беспрецедентная: те же кадры картинами, пока ленты (tape.ts) не пришли, поэтому пустого экрана нет. Ленты: первая под второй.
- *  B: подъём, форма, за края, золото; D: широкий экран, верх снятого кадра, его ширина ── */
+ *  tZ — беспрецедентная: сверху золотая волна, снизу залитая планета. Это те же кадры картинами, пока ленты (tape.ts) не пришли, поэтому пустого экрана нет. Ленты: первая под второй.
+ *  B: подъём, форма, за края, золото накрывает экран; D: путь планеты, широкий экран, верх снятого кадра, его ширина ── */
 const OCEAN = REELS + `
 uniform vec4 D;
 void main() {
@@ -72,12 +76,13 @@ void main() {
   float e = B.y < .5 ? 1. : B.y < 1.5 ? .84 : 1.17, x = sat((u.x - .3) / .7); u.x = mix(u.x, .3 + .7 * pow(x, mix(1., e, k)), step(.3, u.x));   // три волны одной высоты, у каждой свой гребень; пока вода спокойна, кадр ровный
   float air = smoothstep(0., -.02, u.y); if (u.y < 0.) u.y = min(-u.y * .22, .07);   // над снятым кадром небо продолжается отражением, без столбов
   u = clamp(u, vec2(.001, .0015), vec2(.999, .9985)); float sea = smoothstep(.70, .78, u.y); vec2 v = clamp(u + (vec2(vn(vec2(u.x * 26., u.y * 90. - T * .7)), vn(vec2(u.x * 20. + 7., u.y * 110. - T * .9))) - .5) * vec2(.012, .005) * sea * (1. - F.y), vec2(.001), vec2(.999));
-  vec3 c = mix(mix(texture(tX, v).rgb, texture(tY, v).rgb, smoothstep(.1, .9, k)), texture(tZ, v).rgb, smoothstep(.1, .9, B.z));
+  vec3 c = mix(mix(texture(tX, v).rgb, texture(tY, v).rgb, smoothstep(.1, .9, k)), texture(tZ, vec2(v.x, clamp(v.y, .002, .998) * .5)).rgb, smoothstep(.1, .9, B.z));
+  if (D.x > 0.) c = mix(c, texture(tZ, vec2(u.x, .5 + clamp(u.y, .002, .998) * .5)).rgb, smoothstep(0., .3, D.x));
   if (F.y > 0.) { vec3 a = reel1(u), b = F.w > 0. ? reel2(u) : a;
     if (air > 0.) { vec3 m = vec3(0.); for (int i = 0; i < 8; i++) { vec2 d = clamp(u + vec2((float(i) - 3.5) * .011, .004 + .006 * float((i * 3) % 8)), vec2(.001), vec2(.999)); m += F.w > .5 ? reel2(d) : reel1(d); } m /= 8.; a = mix(a, m, air); b = mix(b, m, air); }   // продолжение неба мягкое: клетки сжатия не вытягиваются в полосы
     c = mix(c, mix(a, b, F.w), F.y); }
-  float up = (u.y - .64) * W / S.y; c *= 1. + .16 * B.w; c += vec3(1., .66, .3) * B.w * .07 * exp(-abs(up + .3) * 5.) * (1. - sat(dot(c, vec3(.6))));
-  c *= mix(1., mix(.46, 1., smoothstep(.20, .60, q.x / S.x)), wide);   // Мак: слова слева, за ними вечер темнее
+  float say = wide > .5 ? 1. - smoothstep(.34, .56, q.x / S.x) : 1. - smoothstep(.42, .62, q.y / S.y); c *= 1. - mix(.88, .80, wide) * B.w * say;   // золото накрывает экран: под словами оно темнее
+  c *= mix(1., mix(.46, 1., smoothstep(.20, .60, q.x / S.x)), wide * (1. - B.w));   // Мак: слова слева, за ними вечер темнее
   c *= smoothstep(0., 104., q.y) * smoothstep(S.y, S.y - 60., q.y); c += (h1(gl_FragCoord.xy + fract(T) * 61.) - .5) / 150.; o = vec4(c, 1.);
 }`;
 const bitmap = (src: string): Promise<TexImageSource> => fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(src)))).then((b) => createImageBitmap(b, { premultiplyAlpha: "premultiply" }));
@@ -85,20 +90,23 @@ const land = () => window.innerWidth >= 1069;
 /** Где стоит снятый кадр: ширина и верх. Взгляд поднимается раньше беспрецедентной волны: её гребень ни в один миг не заходит на слова. */
 const place = (w: number, h: number, v: ReturnType<typeof sea>) => {
   const wide = w >= 1069, r = wide ? 0.57 : 2.166667, W = Math.max(w, h / r), H = W * r, tilt = sm(v.far * 2.2), base = h * (h < 690 ? 0.8 : 0.745) - 0.69 * H;
-  return { wide, W, H, top: (wide ? (h - H) / 2 + h * 0.265 * tilt : base + (h * 0.47 - 0.405 * H - base) * tilt) - h * 0.02 * v.gold };
+  const wave = wide ? (h - H) / 2 + h * 0.09 * tilt : base + (h * 0.47 - 0.405 * H - base) * tilt, planet = wide ? (h - H) / 2 : h * 0.7 - 0.7 * H;   // планета стоит в кадре целиком
+  return { wide, W, H, top: wave + (planet - wave) * sm(v.fall) };
 };
 /** Какие ленты идут сейчас. Спокойная вода идёт сама; волна поднимается и опускается за рукой, а пока стоит, вода в ней живёт петлёй; беспрецедентная поднимается один раз, дальше идёт её петля. */
 const rolls = (v: ReturnType<typeof sea>, t: number): (Roll | null)[] => {
   const water: Roll = [0, t * 30, 1, true];
-  if (v.far > 0.001) { const rise: Roll = [3, v.far * 149, 1]; return v.far < 0.12 ? [water, [3, v.far * 149, sm(v.far / 0.12)]] : [rise, [4, t * 30, sm((v.far - 0.9) / 0.1), true]]; }
+  if (v.globe > 0) return v.globe < 0.08 ? [[3, 219, 1], [5, v.globe * 179, sm(v.globe / 0.08)]] : [[5, v.globe * 179, 1], [6, t * 30, sm((v.globe - 0.95) / 0.05), true]];
+  if (v.fall > 0) return [[4, t * 30, 1, true], [3, 149 + v.fall * 70, sm(v.fall / 0.18)]];
+  if (v.far > 0.001) return v.far < 0.12 ? [water, [3, v.far * 149, sm(v.far / 0.12)]] : [[3, v.far * 149, 1], [4, t * 30, sm((v.far - 0.9) / 0.1), true]];
   if (v.k > 0.9) return [[1, v.k * 149, 1], [2, t * 30, sm((v.k - 0.9) / 0.1), true]];
   if (v.k > 0.003) return [water, [1, v.k * (149 + 80 * Math.sin(t * 0.55) * Math.max(0, 1 - v.k * 2)), sm(v.k / 0.12)]];
   return [water, null];
 };
 const glass = (P: Plan): Shade => ({
   get key() { return land() ? "tide-d" : "tide"; }, frag: OCEAN, scale: 2, dense: true, pics: () => (land() ? [calmSeaD, waveSeaD, greatSeaD] : [calmSea, waveSea, greatSea]).map(bitmap),
-  reels: () => (land() ? [calmD, waveD, waveLoopD, greatD, greatLoopD] : [calmM, waveM, waveLoopM, greatM, greatLoopM]),
-  set: (w, h, p, time) => { const v = sea(P, p), a = place(w, h, v); return { A: [0, 0, 1, 0], B: [v.k, v.form, v.far, v.gold], D: [0, a.wide ? 1 : 0, a.top, a.W], R: rolls(v, time) }; },
+  reels: () => (land() ? [calmD, waveD, waveLoopD, tsuD, tsuLoopD, planetD, planetLoopD] : [calmM, waveM, waveLoopM, tsuM, tsuLoopM, planetM, planetLoopM]),
+  set: (w, h, p, time) => { const v = sea(P, p), a = place(w, h, v); return { A: [0, 0, 1, 0], B: [v.k, v.form, v.far, sm(v.fall * 1.6) * (1 - sm((v.globe - 0.3) / 0.25))], D: [v.globe, a.wide ? 1 : 0, a.top, a.W], R: rolls(v, time) }; },
 });
 /* ── два океана: одна вода, два света над ней, синий и золотой; с прокруткой они сходятся, и вода становится одной.
  *  A: уровень горизонта, точек экрана в точке кадра, где два света; B: сближение, где кончается рисунок, ширина снятого кадра, где в нём горизонт ── */
@@ -123,7 +131,8 @@ export const twin: Shade = {
 let pics: HTMLImageElement[] | null = null;
 const flat = (P: Plan): Draw => (g, w, h, p) => {
   pics ??= (land() ? [calmSeaD, waveSeaD, greatSeaD] : [calmSea, waveSea, greatSea]).map((x) => { const i = new Image(); i.src = x; i.onload = () => window.dispatchEvent(new Event("mds-flora")); return i; }); const v = sea(P, p), a = place(w, h, v); g.clearRect(0, 0, w, h);
-  pics.forEach((x, i) => { const k = i ? sm(i === 1 ? v.k : v.far) : 1; if (k < 0.01 || !x.complete || !x.naturalWidth) return; g.globalAlpha = k; if (a.top > 0) g.drawImage(x, 0, 0, x.naturalWidth, 4, (w - a.W) / 2, 0, a.W, a.top + 1); g.drawImage(x, (w - a.W) / 2, a.top, a.W, a.H); }); g.globalAlpha = 1;
+  const put = (x: HTMLImageElement, k: number, half = 0, of = 1) => { if (k < 0.01 || !x.complete || !x.naturalWidth) return; const n = x.naturalHeight / of; g.globalAlpha = k; if (a.top > 0) g.drawImage(x, 0, half * n, x.naturalWidth, 4, (w - a.W) / 2, 0, a.W, a.top + 1); g.drawImage(x, 0, half * n, x.naturalWidth, n, (w - a.W) / 2, a.top, a.W, a.H); };
+  put(pics[0], 1); put(pics[1], sm(v.k)); put(pics[2], sm(v.far), 0, 2); put(pics[2], sm(v.globe / 0.3), 1, 2); g.globalAlpha = 1;
 };
 
 export function Ocean({ s, lit, source }: { s: Tide; lit: (x: string, key?: string) => ReactNode; source: (x: string) => ReactNode }) {
