@@ -1,0 +1,18 @@
+/* Каждая сторона первого экрана занимает свою область. Снимок остаётся целиком. */
+.bv-dedication { display: grid; align-items: center; gap: var(--pad); max-width: var(--column); margin-inline: auto; }
+.bv-dedication img { width: 100%; height: auto; max-height: 48svh; object-fit: contain; }
+.bv-dedication h1 { overflow-wrap: anywhere; }
+@media (min-width: 735px) {
+  .bv-dedication { text-align: center; }
+  .bv-dedication picture { width: 56vw; margin-inline: auto; }
+}
+@media (min-width: 1069px) {
+  .bv-dedication { grid-template-columns: minmax(0, 1fr) 42%; text-align: left; }
+  .bv-dedication picture { grid-column: 2; grid-row: 1; width: 100%; }
+  .bv-dedication img { max-height: 76svh; }
+  .bv-dedication h1 { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
+}
+.bv-readings h2 { margin-bottom: var(--pad); }
+.bv-readings details { text-align: start; border-top: 1px solid var(--line); }
+.bv-readings summary { cursor: pointer; padding-block: var(--t-body); font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
+.bv-readings p { padding-bottom: var(--t-body); }
