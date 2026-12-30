@@ -439,10 +439,10 @@
 .mds-way-line { position: absolute; z-index: 3; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(22px, 3.4svh, 34px)); display: flex; gap: 5px; transform: translateX(-50%); }
 .mds-way-line i { width: clamp(9px, 2.6vw, 22px); height: 3px; border-radius: 2px; background: var(--mds-ink); opacity: clamp(0.2, calc(var(--p, 0) * (var(--n) + 0.8) - var(--i) + 0.2), 1); }
 @media (min-width: 1069px) {
-  .mds-way-vine { right: 46%; padding: 0 3vw; }
+  .mds-way-vine { left: 54%; right: var(--mds-gutter); top: 15svh; padding: 0; justify-items: start; text-align: left; } .mds-way-vine p { max-width: 24em; }   /* стих о лиане стоит над именем ступени, рядом с рисунком, а не на нём */
   .mds-way-say > li { min-height: 0; } .mds-way-say > .sun { margin-top: -24svh; }
-  .mds-way-say { left: 50%; top: 24svh; padding: 0 var(--mds-gutter) 0 0; align-items: start; justify-items: start; text-align: left; }   /* имя каждой ступени на одной высоте */
-  .mds-way-say > li:not(.sun) b { width: max-content; max-width: calc(50vw - var(--gutter)); }   /* самое длинное имя, anartha-nivṛtti, стоит одной строкой */
+  .mds-way-say { left: 54%; top: 31svh; padding: 0 var(--mds-gutter) 0 0; align-items: start; justify-items: start; text-align: left; }   /* имя каждой ступени на одной высоте */
+  .mds-way-say > li:not(.sun) b { width: max-content; max-width: calc(46vw - var(--gutter)); }   /* самое длинное имя, anartha-nivṛtti, стоит одной строкой */
 .mds-way-say blockquote { margin-top: 22px; }
 .mds-way-say .mds-src { justify-items: start; margin-top: 20px; }
   .mds-way-say > .sun { width: min(48em, 100vw - 2 * var(--mds-gutter)); max-width: none; margin-left: calc(-1 * (min(48em, 100vw - 2 * var(--mds-gutter))) / 2); text-align: center; } .mds-way-say > .sun .mds-src { justify-items: center; }
