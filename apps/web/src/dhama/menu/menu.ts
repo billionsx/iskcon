@@ -36,7 +36,7 @@ export const CHAPTERS: readonly (readonly Chapter[])[] = [
 
 const UI = {
   menu: ["Menu", "Меню"], close: ["Close", "Закрыть"], back: ["Back", "Назад"], parts: ["Mahābhāva Dhāma", "Махабхава Дхама"], home: ["home", "на главную"], more: ["More pages", "Другие страницы"], open: ["Open the menu", "Открыть меню"],
-  explore: ["Explore", "Содержание"], next: ["Next", "Далее"], here: ["Currently viewing", "Сейчас открыто"], over: ["Overview", "На этой странице"], lang: ["Читать по-русски", "Read in English"], left: ["Previous", "Предыдущие"], right: ["Next", "Следующие"], feed: ["Latest", "Новое"], on: ["Next", "Дальше"],
+  explore: ["Explore", "Содержание"], next: ["Next", "Далее"], over: ["Overview", "На этой странице"], lang: ["Читать по-русски", "Read in English"], feed: ["Latest", "Новое"], on: ["Next", "Дальше"],
 } satisfies Record<string, Pair>;
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -118,8 +118,6 @@ export function nextBar(m: Menu): string {
   return `<nav class="nx${m.light ? " lit" : ""}"${m.light ? " data-light" : ""} aria-label="${UI.on[l]}"><h2>${UI.on[l]}</h2><div class="nx-cols">${ways.map(([s, list], n) => col(n, s.name[l], list.map((x) => link(l, x.slug, x.name, x.spa)))).join("")}${rest.length ? col(2, UI.more[l], rest) : ""}</div></nav>`;
 }
 
-/** Ряд семи знаков вверху «Содержания» снят вместе с рядом на главной. Владелец, 29.12.2026: «Мне не нравится, как ты сделал меню с этими иконками», «Да, убери сейчас». Вернуть: true. */
-const FAMILY: boolean = false;
 /** Строка страницы и карточка, в которую она раскрывается. */
 export function localBar(m: Menu): string {
   const { l } = m, u = (k: keyof typeof UI) => UI[k][l], k = DHAMA_PARTS.findIndex((x) => x.slug === m.here), part = DHAMA_PARTS[k], home = m.here === "", own = sectionOf(m.here), after = nextOf(m.here)(l);
@@ -129,7 +127,6 @@ export function localBar(m: Menu): string {
   const go = !home && after ? `<a class="ln-go" href="${esc(after.href)}"${after.to === undefined ? "" : ` data-to="${after.to}" data-hash=""`} aria-label="${esc(`${u("next")}: ${after.label}`)}">${u("next")}</a>` : "";
   return `<div class="ln${m.light ? " lit" : ""}" inert><div class="ln-strip${name.length > 14 ? " long" : ""}${name.length > 20 ? " full" : ""}"><a class="ln-name" href="${at(l, m.here)}" data-top>${esc(name)}</a><button type="button" class="ln-open" aria-haspopup="dialog" aria-expanded="false">${u("explore")}</button>${go}</div>`
     + `<div class="ln-card" role="dialog" aria-modal="true" aria-label="${esc(title)}" inert><button type="button" class="ln-close" aria-label="${u("close")}">${CROSS}</button><div class="ln-in">`
-    + (FAMILY ? `<div class="ln-family"><ul>${DHAMA_PARTS.map((x, j) => `<li><a href="${at(l, x.slug)}" data-to="${x.slug}" data-hash=""${j === k ? ` aria-current="page"` : ""}><img src="/signs/${x.id}.svg" width="120" height="88" alt="" decoding="async" draggable="false"><span>${glue(x.name[l])}</span>${j === k ? `<small>${u("here")}</small>` : ""}</a></li>`).join("")}</ul><button type="button" class="ln-way" data-side="-1" aria-label="${u("left")}">${LEFT}</button><button type="button" class="ln-way" data-side="1" aria-label="${u("right")}">${RIGHT}</button></div>` : "")
     + `<div class="ln-head"><h2>${glue(title)}</h2>${go}</div>${places.length ? `<h3>${u("over")}</h3><ul class="ln-places" style="--rows:${Math.ceil(places.length / 2)}">${places.map((x) => `<li>${a(x)}</li>`).join("")}</ul>` : ""}${more.length ? `<ul class="ln-more">${more.map((x) => `<li>${a(x)}</li>`).join("")}</ul>` : ""}</div></div></div><div class="ln-veil" aria-hidden="true"></div>`;
 }
 

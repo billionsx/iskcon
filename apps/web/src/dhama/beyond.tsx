@@ -8,7 +8,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { typo } from "./canon";
 import { say } from "./dasa";
-import { Face, way as go } from "./course";
+import { way as go } from "./course";
 import { t } from "./lang";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 import pillars from "./worlds/pillars-m.webp";
@@ -32,7 +32,7 @@ export function BeyondCards({ s }: { s: Beyond }) {
   }, []);
   const move = (d: number) => { const el = row.current, one = el?.querySelector("li"); if (el && one) el.scrollBy({ left: d * (one.clientWidth + 20) * Math.max(1, Math.floor(el.clientWidth / (one.clientWidth + 20)) - 1), behavior: "smooth" }); };
   return (
-    <section className="mds-beyond mds-after" data-ch={typo(s.title)} data-at="movement">
+    <section className="mds-beyond mds-after ab ab-white" data-tone="" data-ch={typo(s.title)} data-at="movement">
       <div className="mds-beyond-head"><h2 className="mds-headline mds-reveal">{typo(s.title)}</h2><p className="mds-reveal">{typo(s.say)}</p></div>
       <ul ref={row}>{s.cards.map((x) => (
         <li key={x.id}><a {...go("movement", x.id)}>
@@ -48,8 +48,8 @@ export function BeyondCards({ s }: { s: Beyond }) {
   );
 }
 
-/** Вход в страницу части: главная рассказывает самое сильное, а целиком часть стоит на своей странице. Кнопка-капсула, как «Learn more» у Apple. */
-export const Enter = ({ slug, text }: { slug: string; text: string }) => <section className="mds-scene mds-enter"><a className="mds-reveal" {...go(slug)}>{typo(text)}{way("M9.5 5.5L16 12l-6.5 6.5")}</a></section>;
+/** Вход в страницу части: главная рассказывает самое сильное, а целиком часть стоит на своей странице. Кнопка 44, как «Learn more» у Apple; tone — на каком разделе стоит. */
+export const Enter = ({ slug, text, tone }: { slug: string; text: string; tone?: string }) => <section className={"mds-scene mds-enter" + (tone ? " ab " + tone : "")} {...(tone ? { "data-tone": "" } : {})}><a className="mds-reveal" {...go(slug)}>{typo(text)}</a></section>;
 
-/** Начало страницы: знак части, её имя и, если есть, строка о ней. */
-export const Opening = ({ title, say: text, n }: { title: string; say: string; n?: number }) => <section className={"mds-open" + (n ? " sign" : "") + (n === 3 ? " air" : "")}><div style={vars({ maxWidth: "var(--column)" })}>{!!n && <Face n={n} />}<h1>{typo(title).replace(/\u00a0/g, " ")}</h1>{text && <p>{typo(text)}</p>}</div></section>;
+/** Начало страницы: имя части и, если есть, строка о ней. */
+export const Opening = ({ title, say: text, n }: { title: string; say: string; n?: number }) => <section className={"mds-open" + (n === 3 ? " air" : "")} data-tone=""><div style={vars({ maxWidth: "var(--column)" })}><h1>{typo(title).replace(/\u00a0/g, " ")}</h1>{text && <p>{typo(text)}</p>}</div></section>;

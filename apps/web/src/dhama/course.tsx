@@ -27,28 +27,6 @@ interface Stop { el: HTMLElement; title: string }
 interface Part extends Stop { n: number; inner: Stop[] }
 const vars = (o: Record<string, string | number>) => o as unknown as CSSProperties;
 
-/**
- * Ряд семи частей, как линейка устройств у Apple. Слова владельца 28.12.2026: «как там отображены модели», «есть иконки Гауранги, Шри Радхи
- * и другие. Может быть, их использовать в навигации». Знаки — его шесть рисунков с iskcone.com и дорисованная тилака, tools/dhama/objects/signs.py.
- */
-export const Face = ({ n }: { n: number }) => <img className="mds-face" src={`/signs/${PARTS[n - 1]?.[0] ?? "dhama"}.svg`} width={120} height={88} alt="" decoding="async" draggable={false} />;
-export function Lineup() {
-  const row = useRef<HTMLUListElement>(null), [end, setEnd] = useState([true, true]);
-  useEffect(() => {
-    const el = row.current; if (!el) return;
-    const look = () => { const a = el.scrollLeft < 8, z = el.scrollLeft > el.scrollWidth - el.clientWidth - 8; setEnd((x) => (x[0] === a && x[1] === z ? x : [a, z])); };
-    look(); el.addEventListener("scroll", look, { passive: true }); window.addEventListener("resize", look); return () => { el.removeEventListener("scroll", look); window.removeEventListener("resize", look); };
-  }, []);
-  const go = (d: number) => row.current?.scrollBy({ left: d * row.current.clientWidth * 0.7, behavior: "smooth" });
-  return (
-    <nav className="mds-lineup" aria-label={t("Семь частей")}><ul ref={row}>{DHAMA_PARTS.map(({ id, slug, label }, j) => (
-      <li key={id} style={vars({ "--i": j })}><a {...way(slug)}><Face n={j + 1} /><span>{t(label)}</span></a></li>))}</ul>
-      {([[-1, "Предыдущие части", "M14.5 5.5L8 12l6.5 6.5"], [1, "Следующие части", "M9.5 5.5L16 12l-6.5 6.5"]] as const).map(([d, name, path], j) => (
-        <button key={name} type="button" className="mds-lineup-way" aria-label={t(name)} data-side={d} data-off={end[j] ? "" : undefined} tabIndex={end[j] ? -1 : 0} onClick={() => go(d)}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={path} /></svg></button>))}
-    </nav>
-  );
-}
-
 /** Карта страницы: части, их главы и то, что стоит после них. */
 function chart(el: HTMLElement): { parts: Part[]; tail: Stop[] } {
   const parts: Part[] = [], tail: Stop[] = [];

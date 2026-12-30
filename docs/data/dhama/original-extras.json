@@ -4995,7 +4995,7 @@
   "parts": [
    {
     "ch": "Что такое Махабхава Дхама", "enter": "Подробнее о Махабхава Дхаме",
-    "brief": [{"t": "path", "bare": true}, {"t": "rail", "has": "454ee250cf5a8afc39a4", "bare": true}, {"t": "vision", "has": "\"fx\":\"lotuses\""}, {"t": "nums"}],
+    "brief": [{"t": "path", "bare": true}, {"t": "rail", "has": "454ee250cf5a8afc39a4", "bare": true, "as": "tile"}, {"t": "vision", "has": "\"fx\":\"lotuses\""}, {"t": "nums", "as": "bento"}],
     "fx": "vines",
     "more": [
      {
@@ -5007,11 +5007,11 @@
     "say": "",
     "of": [
      { "t": "path", "has": "mahābhāva" },
-     { "t": "rail", "has": "454ee250cf5a8afc39a4" },
+     { "t": "rail", "has": "454ee250cf5a8afc39a4", "as": "tile" },
      { "t": "vision", "has": "\"fx\":\"oceans\"" },
      { "t": "vision", "has": "\"fx\":\"lotuses\"" },
      { "t": "figure", "has": "9f5feb0637d2f6c112c6" },
-     { "t": "nums" },
+     { "t": "nums", "as": "bento" },
      { "t": "rail", "has": "anudasa-874" }
     ]
    },
@@ -5031,14 +5031,14 @@
    },
    {
     "ch": "Как эта любовь дошла до нас", "enter": "Подробнее о волнах Гауранга Лилы",
-    "brief": [{"t": "wave"}, {"t": "prophecy"}],
+    "brief": [{"t": "wave", "as": "trio"}, {"t": "prophecy"}],
     "say": "",
     "of": [
      { "t": "tide" },
      { "t": "tale", "has": "Радха Дамодар" },
      { "t": "wave" },
      { "t": "vision", "has": "\"fx\":\"seed\"" },
-     { "t": "saying", "has": "Одна волна" },
+     { "t": "saying", "has": "Одна волна", "as": "banner" },
      { "t": "prophecy" },
      { "t": "saying", "has": "много великих учителей" },
      { "t": "saying", "has": "Беспрецедентно" },
@@ -5048,7 +5048,8 @@
    },
    {
     "ch": "Как проявилась Махабхава Дхама", "enter": "Подробнее об истории Дхамы",
-    "brief": [{"t": "chapter", "has": "История проявления"}, {"t": "aside", "has": "e47842c3bd5f209db33b"}, {"t": "chapter", "has": "В июне 2017", "bare": true}, {"t": "rail", "has": "a416b1deed344a6b7d9d"}, {"t": "vision", "has": "\"fx\":\"hill\""}],
+    "as": "statement",
+    "brief": [{"t": "chapter", "has": "История проявления", "as": "head"}, {"t": "aside", "has": "e47842c3bd5f209db33b", "as": "shelf"}, {"t": "chapter", "has": "В июне 2017", "bare": true, "as": "head"}, {"t": "rail", "has": "a416b1deed344a6b7d9d", "as": "highlights"}, {"t": "vision", "has": "\"fx\":\"hill\""}],
     "say": "Через Шрилу Прабхупаду милость Гауранги Махапрабху впервые и навсегда охватила весь мир. Благодаря этой милости появилась и Махабхава Дхама.",
     "of": [
      { "t": "statement", "has": "живое присутствие" },
@@ -5056,8 +5057,8 @@
      { "t": "quote", "has": "с каменным сердцем" },
      { "t": "saying", "has": "алтарь благодарности" },
      { "t": "vision", "has": "\"fx\":\"lamps\"" },
-     { "t": "chapter", "has": "История проявления" },
-     { "t": "aside", "has": "e47842c3bd5f209db33b" },
+     { "t": "chapter", "has": "История проявления", "as": "head" },
+     { "t": "aside", "has": "e47842c3bd5f209db33b", "as": "shelf" },
      { "t": "text", "has": "был Сам Верховный Господь" },
      { "t": "figure", "has": "6781f2c0dd569cb0b025" },
      { "t": "text", "has": "гирлянда из глины" },
@@ -5069,8 +5070,8 @@
      { "t": "mile", "has": "двух океанов|два океана" },
      { "t": "figure", "has": "2c1e0c5a00630c4158cf" },
      { "t": "text", "has": "никунджа-мандир" },
-     { "t": "chapter", "has": "В июне 2017" },
-     { "t": "rail", "has": "a416b1deed344a6b7d9d", "look": "deck" },
+     { "t": "chapter", "has": "В июне 2017", "as": "intro" },
+     { "t": "rail", "has": "a416b1deed344a6b7d9d", "look": "deck", "as": "highlights" },
      { "t": "quote", "has": "под древом желаний" },
      { "look": "bento", "of": [{"t": "rail", "has": "1db2d6923d4a48d06344"}, {"t": "rail", "has": "bb172c4e7d6fea37d9b4"}] },
      { "t": "mile", "has": "Надежда Шереметьева" },
@@ -5100,21 +5101,22 @@
    },
    {
     "ch": "Кто здесь", "enter": "Подробнее о личностях и гостях",
-    "brief": [{"t": "chapter", "has": "Спутники Гауранги", "bare": true}, {"t": "rail", "has": "anudasa-858"}, {"t": "rail", "has": "a913c24718047f4bf276"}, {"t": "saying", "has": "Мне семьдесят лет"}],
+    "as": "split",
+    "brief": [{"t": "chapter", "has": "Спутники Гауранги", "bare": true, "as": "intro"}, {"t": "rail", "has": "anudasa-858", "as": "tiles"}, {"t": "rail", "has": "a913c24718047f4bf276", "as": "lineup"}, {"t": "saying", "has": "Мне семьдесят лет", "as": "banner"}],
     "say": "Через кого действует эта волна? Через тех, кто из века в век нёс людям эту любовь. Теперь они собрались в Махабхава Дхаме.",
     "of": [
-     { "t": "chapter", "has": "Спутники Гауранги" },
+     { "t": "chapter", "has": "Спутники Гауранги", "as": "intro" },
      { "t": "vision", "has": "\"fx\":\"candles\"" },
-     { "t": "rail", "has": "anudasa-858" },
+     { "t": "rail", "has": "anudasa-858", "as": "tiles" },
      { "t": "quote", "has": "Просто вспоминая имена" },
-     { "look": "cast", "of": [{"t": "rail", "has": "a913c24718047f4bf276"}, {"t": "rail", "has": "ed05a505632343e3d060"}] },
+     { "look": "cast", "of": [{"t": "rail", "has": "a913c24718047f4bf276"}, {"t": "rail", "has": "ed05a505632343e3d060"}], "as": "lineup" },
      { "t": "roster" },
      { "t": "saying", "has": "Невероятно" },
      { "t": "youtube", "has": "9QPp2_pxHOI" },
      { "t": "figure", "has": "45cee8c0b2f7bbb22f9c" },
-     { "t": "chapter", "has": "Такого в мире больше нет" },
+     { "t": "chapter", "has": "Такого в мире больше нет", "as": "intro" },
      { "t": "rail", "has": "f1a9f81049b957c9203c", "look": "ribbon" },
-     { "t": "saying", "has": "Мне семьдесят лет" },
+     { "t": "saying", "has": "Мне семьдесят лет", "as": "banner" },
      { "t": "vision", "has": "\"fx\":\"tree\"" },
      { "t": "vision", "has": "\"fx\":\"plain\"" },
      { "t": "rail", "has": "anudasa-897" },
@@ -5126,6 +5128,7 @@
    },
    {
     "ch": "Куда это ведёт", "enter": "Подробнее о пути домой",
+    "as": "wipe",
     "brief": [{"t": "vision", "has": "\"fx\":\"goloka\"", "first": 4}],
     "say": "Встреча с Божествами и святыми пробуждает любовь к Богу. Шаг за шагом она растёт и ведёт душу домой, на Голоку.",
     "of": [
@@ -5149,6 +5152,7 @@
    },
    {
     "ch": "К кому мы обращаемся", "enter": "Подробнее о четырёх сампрадаях",
+    "as": "call",
     "brief": [{"t": "vision", "has": "\"fx\":\"one\""}],
     "say": "Эта дорога открыта всем: каждому матху, каждой париваре и каждой сампрадае.",
     "of": [

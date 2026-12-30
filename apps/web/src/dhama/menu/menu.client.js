@@ -38,11 +38,9 @@ export function wireMenu(root, hooks) {
   /* ── строка страницы ── */
   let big = false, shown = false, quiet = false;
   const set = () => { const can = big || (shown && !quiet); ln.classList.toggle("on", can); ln.inert = !can; };
-  const family = $(".ln-family ul"), ways = $$(".ln-way"), edge = () => { if (!family) return; ways[0].toggleAttribute("data-off", family.scrollLeft < 8); ways[1].toggleAttribute("data-off", family.scrollLeft > family.scrollWidth - family.clientWidth - 8); };
   const spread = (on1, focus) => { if (on1 === big) return; big = on1; ln.classList.toggle("open", on1); card.inert = !on1; strip.inert = on1; opener.setAttribute("aria-expanded", String(on1)); hold(on1);
-    if (on1) { $(".ln-in").scrollTop = 0; const now = family && $("[aria-current]", family); if (now) family.scrollLeft = now.offsetLeft - (family.clientWidth - now.offsetWidth) / 2; edge(); $(".ln-close").focus({ preventScroll: true }); } else if (focus) opener.focus({ preventScroll: true }); set(); };
+    if (on1) { $(".ln-in").scrollTop = 0; $(".ln-close").focus({ preventScroll: true }); } else if (focus) opener.focus({ preventScroll: true }); set(); };
   on(opener, "click", () => spread(true)); on($(".ln-close"), "click", () => spread(false, true)); on($(".ln-veil"), "click", () => spread(false));
-  if (family) on(family, "scroll", edge, { passive: true }); ways.forEach((w) => on(w, "click", () => family.scrollBy({ left: Number(w.dataset.side) * family.clientWidth * .7, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })));
   /* над светлым разделом строка светлеет, над тёмным темнеет: раздел под ней находит наблюдатель пересечений */
   const under = new Set(), light = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) under.add(e.target); else under.delete(e.target); }); ln.classList.toggle("lit", under.size > 0); }, { root: scroller, rootMargin: "-4% 0px -95% 0px" });
   const seen = new WeakSet(), scan = () => (scroller || document).querySelectorAll("[data-light]").forEach((x) => { if (!seen.has(x)) { seen.add(x); light.observe(x); } }); scan();

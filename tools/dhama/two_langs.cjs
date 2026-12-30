@@ -55,7 +55,7 @@ function oneWord() {
   }
   // надписи внутри сцен и кнопки: русская строка в коде обязана стоять рядом с английской или лежать в словаре
   const flat = (s) => s.replace(/\u2060/g, "").replace(/\u00a0/g, " ").trim(), { canon } = set(false); let k = 0;
-  for (const f of ["MahabhavaShow.tsx", "beyond.tsx", "pages.ts", "ascent.tsx", "course.tsx", "galleries.tsx", "gift.ts", "journey.tsx", "life.tsx", "path.tsx", "stage.tsx", "visions.tsx", "waters.ts", "shade.ts", "dasa.tsx", "FilmViewer.tsx", "trip.tsx", "passage.tsx", "travels.ts"]) {
+  for (const f of ["MahabhavaShow.tsx", "beyond.tsx", "pages.ts", "ascent.tsx", "course.tsx", "galleries.tsx", "gift.ts", "journey.tsx", "life.tsx", "path.tsx", "stage.tsx", "visions.tsx", "waters.ts", "shade.ts", "dasa.tsx", "FilmViewer.tsx", "blocks/blocks.tsx", "turn.tsx", "numbers.tsx", "trip.tsx", "passage.tsx", "travels.ts"]) {
     if (!fs.existsSync(D + f)) continue; const text = fs.readFileSync(D + f, "utf8"), sf = ts.createSourceFile(f, text, 99, true, f.endsWith("x") ? 4 : 3);
     const go = (nd) => {
       if ((ts.isStringLiteral(nd) || ts.isNoSubstitutionTemplateLiteral(nd) || ts.isJsxText(nd)) && RU.test(nd.text)) {
@@ -88,10 +88,10 @@ function accepted(scenes) {
   for (const [p, q] of was.near) { const j = now.findIndex((x) => `${x.t}${x.fx ? ":" + x.fx : ""}` === p); if (j < 0 || now[j + 1]?.t !== q) out.push(`сразу за «${p}» должен стоять «${q}»`); }
   const used = new Set(scenes.map((s) => s.fx).filter(Boolean)), keys = (/export const SCENES = \{([^}]*)\}/.exec(fs.readFileSync(D + "visions.tsx", "utf8"))?.[1] ?? "").split(",").map((x) => x.split(":")[0].trim()).filter(Boolean);
   for (const k of keys) if (!used.has(k)) out.push(`сцена «${k}» нарисована, но на странице её нет`);
-  // ряд иконок принят 28.12.2026: «Да, ставь». Стоит сразу за первым экраном, до определения с лианами; те же знаки стоят в меню
+  // ряда знаков нет: «Мне не нравится, как ты сделал меню с этими иконками. У Apple такого нету» (владелец, 29.12.2026; прежнее «Да, ставь» от 28.12 этим снято)
   const show = fs.readFileSync(D + "MahabhavaShow.tsx", "utf8"), nav = fs.readFileSync(D + "course.tsx", "utf8"), parts = PG.DHAMA_PARTS.map((x) => x.id);
-  if (!/<\/section>\}\s*\{!sub && LINEUP && <Lineup \/>\}\s*<main /.test(show)) out.push("ряд иконок должен стоять сразу за первым экраном"); if (!/<Face n=/.test(nav) || !fs.readFileSync(D + "menu/menu.ts", "utf8").includes("/signs/${x.id}.svg")) out.push("иконки должны стоять и в ряду, и в меню");
-  if (parts.length !== 7) out.push(`в ряду семь частей, а не ${parts.length}`); for (const k of parts) if (!fs.existsSync(`${ROOT}/apps/web/public/signs/${k}.svg`)) out.push(`нет иконки «${k}»`);
+  if (/<Lineup|mds-lineup"|\/signs\//.test(show + nav + fs.readFileSync(D + "beyond.tsx", "utf8") + fs.readFileSync(D + "menu/menu.ts", "utf8"))) out.push("знаки вернулись на страницу или в меню, владелец от них отказался");
+  if (parts.length !== 7) out.push(`частей должно быть семь, а не ${parts.length}`);
   if (!out.length) console.log(`ПРИНЯТОЕ: все ${was.blocks.length} блоков на месте`); return out;
 }
 /** Короткая главная: у каждой части есть вход на её страницу, каждый блок главной целиком стоит на странице части, а то, что владелец хвалил, на виду. */
