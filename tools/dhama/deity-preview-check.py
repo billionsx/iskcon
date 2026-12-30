@@ -50,7 +50,7 @@ with sync_playwright() as p:
     if slug=='gauranga-mahaprabhu' and lang=='ru' and w==390:
      page.locator('#pili-pokhar summary').click();page.locator('#pili-pokhar').scroll_into_view_if_needed();page.screenshot(path=str(OUT/'screens'/'pili-open-ru-390.png'),full_page=False)
     # Related preview links: real navigation and Back
-    a=page.locator('.lila-related a').first;a.scroll_into_view_if_needed();a.click();page.wait_for_load_state(); assert page.locator('h1').count()==1;page.go_back();page.wait_for_load_state();assert page.url==url
+    a=page.locator('.lila-related a').first;a.scroll_into_view_if_needed();a.click();page.wait_for_load_state(); assert page.locator('main h1').count()==1;page.go_back();page.wait_for_load_state();assert page.url==url
     q.update(slug=slug,locale=lang,width=w,errors=errors)
     if q['h1']!=1 or q['lang']!=lang or q['overflow']>1 or q['bodyOverflow']>1 or q['overlap'] or any(not x[0] or x[1]==0 or x[2]!='contain' for x in q['images']) or q['badTargets'] or not q['menuOK'] or not q['localOK'] or q['titleOverflow'] or (not args.live and not q['langPreview']) or (args.live and q['langPreview']) or q['related']!=3 or q['alternates']!=5 or errors:errs.append(q)
     results.append(q);print(slug,lang,w,'PASS' if q not in errs else 'FAIL',flush=True);page.close()
