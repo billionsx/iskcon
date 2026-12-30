@@ -115,7 +115,7 @@ export function textHtml(t: Text, l: Lang): string {
       const x = /^[=~] /.test(own) || !ru ? own : ru[k]!;
       if (/^[=~] /.test(x)) { const v = x[0] === "=", tag = v ? "h2" : "div", i = n++, cy = l === "ru" ? t.sing?.[i] : undefined; return `</div><${tag} class="side${two} sutra${v ? "" : " song"}"><span lang="bn">${esc(x.slice(2))}</span>${heard(sound(t.say?.[i], cy, v ? "sa" : "bn"))}</${tag}>${box}${ru ? `<p class="mean">${esc(ru[k]!)}</p>` : ""}`; }
       return x.startsWith("# ") ? `<h2>${esc(x.slice(2))}</h2>` : `<p>${esc(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</p>`;
-    }).join("") + "</div>").replaceAll(`${box}</div>`, "");
+    }).join("") + "</div>").split(`${box}</div>`).join("");
   };
   const pair = (bn: string[], la?: string[], cy?: string[], num?: number[], ru?: string[]) => {
     let out = "", n = 0, open = false; const end = () => { if (open) out += "</ol>"; open = false; };
