@@ -67,7 +67,7 @@ export function worksAt(path: string): { page?: WorkPage; move?: string } | null
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 /** Предлог и союз не остаются в конце строки, короткое слово с дефисом не рвётся. */
-const glue = (s: string) => esc(s).replace(/(^|[\s«(])([А-Яа-яёЁ]{1,2}|the|a|of|to|in|on|by) (?=\S)/gi, "$1$2\u00a0").replace(/[\p{L}\p{M}\d]+(?:-[\p{L}\p{M}\d]+)+/gu, (w) => (w.length <= 18 ? w.replace(/-/g, "\u2011") : w));
+const glue = (s: string) => esc(s).replace(/(^|[\s«(])([А-Яа-яёЁ]{1,2}|над|the|a|of|to|in|on|by) (?=\S)/gi, "$1$2\u00a0").replace(/[\p{L}\p{M}\d]+(?:-[\p{L}\p{M}\d]+)+/gu, (w) => (w.length <= 18 ? w.replace(/-/g, "\u2011") : w));
 const go = (l: Lang, href: string) => esc(nearest(l, href));
 const page = (w: Work) => `${ROOT}/${w.id}`;
 /** Строка списка. Сразу открывается чтение, если текст стоит на сайте. */
