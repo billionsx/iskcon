@@ -16,7 +16,7 @@ const slack = (x: string, max: number): string => {
   const w = x.split(NB).map((y) => y.replace(/[\p{L}\d]+(?:\u2011[\p{L}\d]+)+/gu, (z) => (z.length <= 18 ? z : z.replace(/\u2011/g, "-")))); if (!x.includes("\u2011")) return x;
   const rows: string[][] = [[]], long = (r: string[]) => r.join(" ").replace(/\u2060/g, "").length;
   for (const y of w) {
-    const r = rows[rows.length - 1]; if (!r.length || /^[—–]/.test(y) || long([...r, y]) <= max) { r.push(y); continue; }
+    const r = rows[rows.length - 1]; if (!r.length || /^[—–]/.test(y) || long([...r, y]) <= max || (r.length === 1 && /^[«„“"([]*\p{L}{1,3}$/u.test(r[0]))) { r.push(y); continue; }
     rows.push(r.length > 1 && /^[«„“"([]*\p{L}{1,3}$/u.test(r[r.length - 1]) ? [r.pop()!, y] : [y]);   // предлог и артикль уходят на новую строку со своим словом
   }
   return rows.map((r) => r.join(NB)).join(" ");
