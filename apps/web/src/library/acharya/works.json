@@ -907,7 +907,7 @@
     "bn"
    ],
    "year": "1890",
-   "open": false,
+   "open": true,
    "href": "/acharya-books/works/sri-amnaya-sutram"
   },
   {
@@ -1142,7 +1142,7 @@
     "bn"
    ],
    "year": "1893",
-   "open": false,
+   "open": true,
    "href": "/acharya-books/works/tattva-viveka-sri-saccidanandanubhutih"
   },
   {
@@ -1319,7 +1319,7 @@
     "bn"
    ],
    "year": "1894",
-   "open": false,
+   "open": true,
    "href": "/acharya-books/works/tattva-sutram"
   },
   {
@@ -17878,6 +17878,512 @@
     "bn"
    ],
    "href": "/acharya-books/works/sri-harinama-cintamani-15",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "tattva-viveka-sri-saccidanandanubhutih-01",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Prathamānubhavaḥ",
+    "ru": "Пратхаманубхава"
+   },
+   "about": {
+    "en": "The first realization: sad-anuśīlana, the study of what is",
+    "ru": "Первое постижение: сад-анушилана, исследование сущего"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "tattva-viveka-sri-saccidanandanubhutih",
+   "ord": 1,
+   "href": "/acharya-books/works/tattva-viveka-sri-saccidanandanubhutih-01",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "tattva-viveka-sri-saccidanandanubhutih-02",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Dvitīyānubhavaḥ",
+    "ru": "Двитиянубхава"
+   },
+   "about": {
+    "en": "The second realization: cid-anuśīlana, the study of the conscious",
+    "ru": "Второе постижение: чид-анушилана, исследование сознающего"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "tattva-viveka-sri-saccidanandanubhutih",
+   "ord": 2,
+   "href": "/acharya-books/works/tattva-viveka-sri-saccidanandanubhutih-02",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "tattva-sutram-01",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Tattva-prakaraṇam",
+    "ru": "Таттва-пракаранам"
+   },
+   "about": {
+    "en": "The Supreme Truth",
+    "ru": "Высшая истина"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "tattva-sutram",
+   "ord": 1,
+   "href": "/acharya-books/works/tattva-sutram-01",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "tattva-sutram-02",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Cit-padārtha-prakaraṇam",
+    "ru": "Чит-падартха-пракаранам"
+   },
+   "about": {
+    "en": "The conscious: the soul",
+    "ru": "Сознающее: душа"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "tattva-sutram",
+   "ord": 2,
+   "href": "/acharya-books/works/tattva-sutram-02",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "tattva-sutram-03",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Acit-padārtha-prakaraṇam",
+    "ru": "Ачит-падартха-пракаранам"
+   },
+   "about": {
+    "en": "The unconscious: matter",
+    "ru": "Несознающее: материя"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "tattva-sutram",
+   "ord": 3,
+   "href": "/acharya-books/works/tattva-sutram-03",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "tattva-sutram-04",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Sambandha-prakaraṇam",
+    "ru": "Самбандха-пракаранам"
+   },
+   "about": {
+    "en": "The relationship and its awakening by bhakti",
+    "ru": "Связь и её пробуждение через бхакти"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "tattva-sutram",
+   "ord": 4,
+   "href": "/acharya-books/works/tattva-sutram-04",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "tattva-sutram-05",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Siddhānta-prakaraṇam",
+    "ru": "Сиддханта-пракаранам"
+   },
+   "about": {
+    "en": "The conclusion",
+    "ru": "Заключение сиддханты"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "tattva-sutram",
+   "ord": 5,
+   "href": "/acharya-books/works/tattva-sutram-05",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-amnaya-sutram-01",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śaktimat-tattva-nirūpaṇam",
+    "ru": "Шактимат-таттва-нирупанам"
+   },
+   "about": {
+    "en": "The possessor of energies",
+    "ru": "Обладатель энергий"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-amnaya-sutram",
+   "ord": 1,
+   "href": "/acharya-books/works/sri-amnaya-sutram-01",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-amnaya-sutram-02",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śakti-prakaraṇam",
+    "ru": "Шакти-пракаранам"
+   },
+   "about": {
+    "en": "The energies",
+    "ru": "Энергии"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-amnaya-sutram",
+   "ord": 2,
+   "href": "/acharya-books/works/sri-amnaya-sutram-02",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-amnaya-sutram-03",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Svarūpa-prakaraṇam",
+    "ru": "Сварупа-пракаранам"
+   },
+   "about": {
+    "en": "The own form of the Lord",
+    "ru": "Собственная природа Господа"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-amnaya-sutram",
+   "ord": 3,
+   "href": "/acharya-books/works/sri-amnaya-sutram-03",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-amnaya-sutram-04",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Dhāma-prakaraṇam",
+    "ru": "Дхама-пракаранам"
+   },
+   "about": {
+    "en": "The abode",
+    "ru": "Обитель"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-amnaya-sutram",
+   "ord": 4,
+   "href": "/acharya-books/works/sri-amnaya-sutram-04",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-amnaya-sutram-05",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Bahiraṅgā-māyā-vaibhava-prakaraṇam",
+    "ru": "Бахиранга-мая-вайбхава-пракаранам"
+   },
+   "about": {
+    "en": "The outer energy, māyā",
+    "ru": "Внешняя энергия, майя"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-amnaya-sutram",
+   "ord": 5,
+   "href": "/acharya-books/works/sri-amnaya-sutram-05",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-amnaya-sutram-06",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Jīva-tattva-prakaraṇam",
+    "ru": "Джива-таттва-пракаранам"
+   },
+   "about": {
+    "en": "The truth of the soul",
+    "ru": "Истина о душе"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-amnaya-sutram",
+   "ord": 6,
+   "href": "/acharya-books/works/sri-amnaya-sutram-06",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-amnaya-sutram-07",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Jīva-gati-prakaraṇam",
+    "ru": "Джива-гати-пракаранам"
+   },
+   "about": {
+    "en": "The destinations of the soul",
+    "ru": "Пути души"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-amnaya-sutram",
+   "ord": 7,
+   "href": "/acharya-books/works/sri-amnaya-sutram-07",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-amnaya-sutram-08",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Abhidheya-nirṇaya-prakaraṇam",
+    "ru": "Абхидхея-нирная-пракаранам"
+   },
+   "about": {
+    "en": "The means",
+    "ru": "Средство"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-amnaya-sutram",
+   "ord": 8,
+   "href": "/acharya-books/works/sri-amnaya-sutram-08",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-amnaya-sutram-09",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Sādhana-prakaraṇam",
+    "ru": "Садхана-пракаранам"
+   },
+   "about": {
+    "en": "The practice",
+    "ru": "Садхана"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-amnaya-sutram",
+   "ord": 9,
+   "href": "/acharya-books/works/sri-amnaya-sutram-09",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-amnaya-sutram-10",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Sādhana-paripāka-prakaraṇam",
+    "ru": "Садхана-парипака-пракаранам"
+   },
+   "about": {
+    "en": "The ripening of the practice",
+    "ru": "Созревание садханы"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-amnaya-sutram",
+   "ord": 10,
+   "href": "/acharya-books/works/sri-amnaya-sutram-10",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-amnaya-sutram-11",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Bhajana-krama-prakaraṇam",
+    "ru": "Бхаджана-крама-пракаранам"
+   },
+   "about": {
+    "en": "The order of bhajana",
+    "ru": "Последовательность бхаджана"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-amnaya-sutram",
+   "ord": 11,
+   "href": "/acharya-books/works/sri-amnaya-sutram-11",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-amnaya-sutram-12",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Prayojana-nirṇaya-prakaraṇam",
+    "ru": "Прайоджана-нирная-пракаранам"
+   },
+   "about": {
+    "en": "The goal",
+    "ru": "Цель"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-amnaya-sutram",
+   "ord": 12,
+   "href": "/acharya-books/works/sri-amnaya-sutram-12",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-amnaya-sutram-13",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Sthāyī-bhāva-prakaraṇam",
+    "ru": "Стхайи-бхава-пракаранам"
+   },
+   "about": {
+    "en": "The abiding bhāva",
+    "ru": "Стхайи-бхава"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-amnaya-sutram",
+   "ord": 13,
+   "href": "/acharya-books/works/sri-amnaya-sutram-13",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-amnaya-sutram-14",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Rasa-prakaraṇam",
+    "ru": "Раса-пракаранам"
+   },
+   "about": {
+    "en": "Rasa",
+    "ru": "Раса"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-amnaya-sutram",
+   "ord": 14,
+   "href": "/acharya-books/works/sri-amnaya-sutram-14",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-amnaya-sutram-15",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Rasāsvādana-prakaraṇam",
+    "ru": "Расасвадана-пракаранам"
+   },
+   "about": {
+    "en": "The tasting of rasa",
+    "ru": "Вкушение расы"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-amnaya-sutram",
+   "ord": 15,
+   "href": "/acharya-books/works/sri-amnaya-sutram-15",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-amnaya-sutram-16",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Sampatti-prakaraṇam",
+    "ru": "Сампатти-пракаранам"
+   },
+   "about": {
+    "en": "The attainment",
+    "ru": "Обретение"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-amnaya-sutram",
+   "ord": 16,
+   "href": "/acharya-books/works/sri-amnaya-sutram-16",
    "open": true,
    "text": true
   },

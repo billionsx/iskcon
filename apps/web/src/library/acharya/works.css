@@ -63,7 +63,8 @@ main h1 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spaci
 .side { margin-top: 48px; padding-left: calc(2em + 8px); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 600; }
 .side span { display: block; }
 .side .read { margin-top: 2px; font-weight: 400; color: var(--ink-2); }
-.side + .verses { margin-top: 20px; }
+.side + .verses, .sutra + .prose { margin-top: 20px; }
+.sutra { padding-left: 0; white-space: pre-line; }
 :is(.side, .prose, .notes) [lang="bn"], [lang="bn"]:is(.prose, .notes) { font-family: "Bangla Sangam MN", "Kohinoor Bangla", "Noto Serif Bengali", "Noto Sans Bengali", "Nirmala UI", serif; }
 .prose { margin-top: 48px; display: grid; gap: 18px; font-family: Georgia, serif; }
 .prose p { white-space: pre-line; }
