@@ -555,6 +555,10 @@
 .mds-pin .mds-stage::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 132px; background: linear-gradient(to bottom, rgb(0, 0, 0) 34%, rgba(0, 0, 0, 0)); pointer-events: none; }
 /* В пути на Голоку верхние строки мантры начинаются сразу под меню. */
 .mds-pin.is-journey .mds-stage::before { display: none; }
+.mds .mds-pin.mds-vision.is-journey .mds-stage .mds-step::before { top: 0; background: #000; }
+@media (max-width: 734px) and (max-height: 600px) {
+  .mds .mds-pin.mds-vision.is-journey .mds-stage .mds-steps .mds-step blockquote { font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
+}
 .mds-pin .mds-stage > :is(figure, .mds-steps, .mds-way-say) { z-index: 2; }
 .mds-pin :is(figure > *) { transition: opacity 0.45s var(--mds-ease); } .mds-pin.soon :is(.mds-stage > figure > *) { opacity: 0; }
 .mds-pin.soon .mds-stage > figure > .mds-steps:has(> .mds-step.on > .mds-vision-pic) { opacity: 1; }   /* первым шагом снимок: он въезжает вместе со сценой, а не после чёрного экрана */
