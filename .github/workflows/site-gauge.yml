@@ -16,7 +16,7 @@ jobs:
   gauge:
     runs-on: ${{ inputs.os || 'ubuntu-24.04' }}
     timeout-minutes: 25
-    strategy: { fail-fast: false, matrix: { run: "${{ fromJSON(inputs.runs || '[\"390x844@/ru,/now,/ru/about,/lineage@\",\"390x844@/ru/history,/companions,/ru/goloka,/everyone@\",\"390x844@/ru/srila-prabhupada,/bhaktivinoda,/ru/bhaktisiddhanta,/disciples@\",\"390x844@/jagannatha-das-babaji,/ru/gaurakishora-das-babaji,/praudha-maya,/ru/prabhupada-books,/ru/prabhupada-books/bhagavad-gita/2/13,/acharya-books/works,/gauranga-book@\",\"1440x820@/,/ru/lineage,/ru/companions,/srila-prabhupada@\"]') }}" } }
+    strategy: { fail-fast: false, matrix: { run: "${{ fromJSON(inputs.runs || '[\"390x844@/ru,/now,/ru/about,/lineage@\",\"390x844@/ru/history,/companions,/ru/goloka,/everyone@\",\"390x844@/ru/srila-prabhupada,/bhaktivinoda,/ru/bhaktisiddhanta,/disciples@\",\"390x844@/jagannatha-das-babaji,/ru/gaurakishora-das-babaji,/praudha-maya,/ru/prabhupada-books,/ru/prabhupada-books/bhagavad-gita/2/13,/acharya-books/works,/gauranga-book@\",\"1440x820@/,/ru/lineage,/ru/companions,/srila-prabhupada@menu\"]') }}" } }
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
