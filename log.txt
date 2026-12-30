@@ -1,0 +1,20 @@
+
+══ /ru/srila-prabhupada 820 · экранов 23.2 · находок 8 · 32 с
+  буквы вне таблицы: 1
+    b-sp-twelve > DT 62.32/57.3344 -1.8696 ×1 | 55 314 000
+  предлог в конце строки: 1
+    b-sp-seven > sp-aim ×1 | ценностей общества, а / также обеспечить подлинное
+  снимок мягкий: 5
+    /media/persona/prabhupada/jagannath-960.webp ×1 | b-sp-lands > IMG 0.50
+    /media/persona/prabhupada/moscow-960.webp ×1 | b-sp-lands > IMG 0.42
+    /media/persona/prabhupada/schiphol-960.webp ×1 | b-sp-lands > IMG 0.49
+    /media/persona/prabhupada/walk-960.webp ×1 | b-sp-lands > IMG 0.56
+    /media/persona/prabhupada/samadhi-960.webp ×1 | sp-samadhi > IMG 0.61
+  пустота: 1
+    после «Четырнадцать раз вокруг Земли» ×1 | 482 точек, дальше ««В час ночи, когда все засыпали и воцарялась т»
+
+══ /ru/jagannatha-das-babaji 820 · экранов 12.5 · находок 1 · 17 с
+  снимок мягкий: 1
+    /media/persona/jagannatha-dasa-babaji/portrait-601.webp ×1 | jd-face > IMG 0.72
+
+══ /ru/disciples 820 · экранов 5.2 · находок 0 · 9 с
