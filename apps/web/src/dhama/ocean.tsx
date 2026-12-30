@@ -14,6 +14,7 @@ import { hotIn, own, typo } from "./canon";
 import { mind } from "./dasa";
 import { t } from "./lang";
 import { turns } from "./turns";
+import { linkYears, yearsOf } from "./years";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 import calmSea from "./worlds/ocean-calm.webp";
 import waveSea from "./worlds/ocean-wave.webp";
@@ -144,8 +145,8 @@ export function Ocean({ s, lit, source }: { s: Tide; lit: (x: string, key?: stri
     const go = turns((k) => [beats[k]], (k) => beats.forEach((b, j) => b.classList.toggle("on", j === k)));   // на экране одна надпись
     const tick = (now: number) => {
       raf = 0; if (!seen) return; raf = requestAnimationFrame(tick); const p = progress.get(pin) ?? 0, dt = Math.min(0.05, last ? (now - last) / 1000 : 1 / 60); last = now; if (p === was && still) return; was = p; const u = p * P.end; let i = 0; while (i < P.at.length - 1 && u >= P.at[i + 1]) i++;
-      still = go(i, dt); const list = rolls[i]; if (!list.length) return; const n = list.length, len = (P.at[i + 1] ?? P.end) - P.at[i], x = cl((u - P.at[i] - 0.06) / Math.max(0.01, len - 0.12)) * (n - 1), near = Math.round(x), y = near + Math.sign(x - near) * Math.pow(Math.abs(x - near) * 2, 2.4) / 2;   // имя задерживается в середине и быстро уступает место следующему
-      list.forEach((e, j) => { const d = j - y, f = Math.abs(d); if (f > 2.2) { if (e.style.visibility !== "hidden") e.style.visibility = "hidden"; return; } e.style.visibility = "visible"; e.style.opacity = f < 0.5 ? "1" : Math.max(0, 0.62 - 0.5 * (f - 0.5)).toFixed(3); e.style.transform = `translate3d(0,${(d * (f < 1 ? 74 : 74 - 14 * (f - 1))).toFixed(1)}px,0) scale(${(1 - 0.42 * Math.min(1, f)).toFixed(3)})`; });
+      still = go(i, dt); const list = rolls[i]; if (!list.length) return; const n = list.length, step = (list[0].parentElement as HTMLElement).clientHeight || 74, len = (P.at[i + 1] ?? P.end) - P.at[i], x = cl((u - P.at[i] - 0.06) / Math.max(0.01, len - 0.12)) * (n - 1), near = Math.round(x), y = near + Math.sign(x - near) * Math.pow(Math.abs(x - near) * 2, 2.4) / 2;   // имя задерживается в середине и быстро уступает место следующему
+      list.forEach((e, j) => { const d = j - y, f = Math.abs(d); if (f > 2.2) { if (e.style.visibility !== "hidden") e.style.visibility = "hidden"; return; } e.style.visibility = "visible"; e.style.opacity = f < 0.5 ? "1" : Math.max(0, 0.62 - 0.5 * (f - 0.5)).toFixed(3); e.style.transform = `translate3d(0,${(d * (f < 1 ? step : step - 14 * (f - 1))).toFixed(1)}px,0) scale(${(1 - 0.42 * Math.min(1, f)).toFixed(3)})`; e.style.setProperty("--yrs", Math.max(0, 1 - f * 3).toFixed(2)); });   // годы видны только у имени в середине
     };
     const eye = new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; if (seen && !raf) { was = -1; last = 0; raf = requestAnimationFrame(tick); } }, { root: el.closest(".mds"), rootMargin: "12% 0px" }); eye.observe(pin);
     return () => { eye.disconnect(); cancelAnimationFrame(raf); go.clear(); };
@@ -159,8 +160,8 @@ export function Ocean({ s, lit, source }: { s: Tide; lit: (x: string, key?: stri
             {i === 0 && <h2>{typo(s.title)}</h2>}
             {b.label && <span className="mds-gold">{typo(b.label)}</span>}
             {b.honor && <small>{typo(b.honor)}</small>}
-            {b.roll && <ol>{b.roll.map((x, j) => <li key={j} data-roll className={x.length > 27 ? "long" : x.length > 20 ? "mid" : undefined}>{typo(x)}</li>)}</ol>}
-            {b.names && <ul className={b.names.length > 4 ? "many" : b.names.length > 1 ? "few" : b.names[0].length > 24 ? "full" : undefined}>{b.names.map((x, j) => <li key={j}>{typo(x)}</li>)}</ul>}
+            {b.roll && <ol>{b.roll.map((x, j) => <li key={j} data-roll className={x.length > 27 ? "long" : x.length > 20 ? "mid" : undefined}><span>{typo(x)}<Years x={x} /></span></li>)}</ol>}
+            {b.names && <ul className={b.names.length > 4 ? "many" : b.names.length > 1 ? "few" : b.names[0].length > 24 ? "full" : undefined}>{b.names.map((x, j) => <li key={j}><span>{typo(x)}</span><Years x={x} /></li>)}</ul>}
             {b.after && <small>{typo(b.after)}</small>}
             {b.text && (b.own ? <p>{mind(own(b.text))}</p> : <figure><blockquote className={b.text.length > 210 ? "long" : undefined} style={VERSE}>{lit(typo(b.text), hotIn(typo(b.text), b.key))}</blockquote>{b.sign && source(b.sign)}{b.note && <small>{typo(own(b.note))}</small>}</figure>)}
           </div>
@@ -172,13 +173,16 @@ export function Ocean({ s, lit, source }: { s: Tide; lit: (x: string, key?: stri
   );
 }
 
+/** Годы ачарьи под его именем, тише имени. */
+const Years = ({ x }: { x: string }) => { const y = yearsOf(x); return y ? <small className="yrs">{y}</small> : null; };
+
 /** Полный список из «Введения», тридцать два звена: листок поверх сцены. */
 function Whole({ s, source, onClose }: { s: Tide["whole"]; source: (x: string) => ReactNode; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null); useEffect(() => { const d = ref.current; if (d && !d.open) d.showModal(); return () => d?.close(); }, []);
   return (
     <dialog ref={ref} className="mds-sheet" aria-label={typo(s.title)} onClose={onClose} onClick={(e: { target: unknown }) => { if (e.target === ref.current) ref.current?.close(); }}>
       <div><header><h2>{typo(s.title)}</h2><button type="button" aria-label={t("Закрыть")} onClick={() => ref.current?.close()}><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button></header>
-        <ol>{s.names.map((x, k) => { const m = x.match(/^(.+?) (\(.+\))$/); return <li key={k}><i>{k + 1}</i><div>{s.marks[k] && <small className="mds-gold">{typo(s.marks[k])}</small>}<b>{typo(m ? m[1] : x)}</b>{m && <span>{typo(m[2])}</span>}{s.full?.[k] && <span>{typo(s.full[k])}</span>}</div></li>; })}</ol>
+        <ol>{s.names.map((x, k) => { const m = x.match(/^(.+?) (\(.+\))$/); return <li key={k}><i>{k + 1}</i><div>{s.marks[k] && <small className="mds-gold">{typo(s.marks[k])}</small>}<b>{typo(m ? m[1] : x)}</b>{m && <span>{typo(m[2])}</span>}{linkYears(k, s.full?.[k]).map(([a, y], j) => <span key={j}>{a && typo(a)}{y && <em>{y}</em>}</span>)}</div></li>; })}</ol>
         {source(s.sign)}</div>
     </dialog>
   );
