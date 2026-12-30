@@ -54,7 +54,7 @@ export function setLang(to: Lang) {
   if (to === "ru") { asked = null; dict = null; go(); return; }   // слова нового языка сначала приходят, потом страница меняется
   const was = dict; dict = null; void DICTS[to]().then((m) => { dict = m.default as Record<string, string>; asked = { l: to, done: Promise.resolve() }; go(); }, () => { dict = was; });
 }
-const titleOf = (at: Page, l: Lang) => { const x = DHAMA_PARTS.find((y) => y.slug === at)?.title ?? (at ? sitePage(at)?.name : undefined); return x ? `${say(l, x)}. ${say(l, NAME)}` : say(l, WHOLE); };
+const titleOf = (at: Page, l: Lang) => { const x = DHAMA_PARTS.find((y) => y.slug === at)?.title ?? (at ? sitePage(at)?.name : undefined); return x ? `${say(l, x)}. ${say(l, NAME)}` : indic(l) ? `${DHAMA_NAME}: ${say(l, NAME)}` : say(l, WHOLE); };
 /** Имя сайта на языке страницы: на английском и русском латиницей. */
 const NAME = [DHAMA_NAME, DHAMA_NAME] as const, WHOLE = [DHAMA_NAME, "Mahābhāva Dhāma: Махабхава Дхама"] as const;
 let source = false;

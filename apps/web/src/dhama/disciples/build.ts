@@ -54,10 +54,10 @@ const quote = (w: Word, l: Lang) => {
 };
 
 function page(d: Data, l: Lang, ui: Record<string, Words>, words: Word[], css: string, js: string, list: string): string {
-  const u = (k: string) => ui[k][l], t = (k: string) => set(u(k), l), a = (k: string) => esc(u(k)), other: Lang = l === "en" ? "ru" : "en", url = ORIGIN + at(l), P = pack(d, l, u), V = makeView(P), n = d.people.length;
+  const u = (k: string) => ui[k][l], t = (k: string) => set(u(k), l), a = (k: string) => esc(u(k)), url = ORIGIN + at(l), P = pack(d, l, u), V = makeView(P), n = d.people.length;
   const by = new Map<string, number>(), at_ = new Map<number, number>(); for (const p of d.people) { const y = p[3].slice(0, 4); by.set(y, (by.get(y) ?? 0) + 1); if (p[4] >= 0) at_.set(p[4], (at_.get(p[4]) ?? 0) + 1); }
   const years = [...by.keys()].filter(Boolean).sort(), top = Math.max(...years.map((y) => by.get(y)!)), places = [...at_].sort((x, y) => y[1] - x[1] || x[0] - y[0]);
-  const menu: Menu = { l: l === "ru" ? 1 : 0, here: SLUG, other: at(other), name: u("title"), title: u("title"), places: [{ label: u("yearsAndPlaces"), href: "#years" }, { label: u("words"), href: "#words" }] };
+  const menu: Menu = { l, here: SLUG, name: u("title"), title: u("title"), places: [{ label: u("yearsAndPlaces"), href: "#years" }, { label: u("words"), href: "#words" }] };
   const notes = `<h2>${t("about")}</h2><p>${t("about1")}</p><p>${t("about2")}</p><p>${t("exact")}</p>`;
   return `<!doctype html>
 <html lang="${l}">

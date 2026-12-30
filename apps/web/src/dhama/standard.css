@@ -122,3 +122,20 @@
 :is(.mds, .dhs) .t-body { font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 400; }
 :is(.mds, .dhs) .t-card { font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); font-weight: 400; }
 :is(.mds, .dhs) .t-note { font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); font-weight: 400; }
+
+/* ── ХИНДИ И БЕНГАЛИ (../langs.ts) ──
+   У деванагари и бенгальского письма знаки стоят над чертой и под строкой, поэтому строка выше: у заголовков 1.34 размера, у текста 1.6. Размеры букв те же.
+   Черта, на которой висят буквы, не терпит разрядки: между буквами везде ноль. Курсива у этих письменностей нет, писание стоит прямым.
+   Шрифт системный: Kohinoor на устройствах Apple, Noto на Android, Nirmala UI на Windows. */
+:root:is(:lang(hi), :lang(bn)) {
+  --indic: "Kohinoor Devanagari", "Kohinoor Bangla", "Noto Sans Devanagari", "Noto Sans Bengali", "Nirmala UI";
+  --font-text: "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, var(--indic), sans-serif; --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, var(--indic), sans-serif;
+  --font-scripture: var(--font-text); --scripture: var(--font-text); --face: var(--font-text);
+  --l-hero: calc(var(--t-hero) * 1.34); --l-phrase: calc(var(--t-phrase) * 1.34); --l-title: calc(var(--t-title) * 1.34); --l-tile: calc(var(--t-tile) * 1.34); --l-tile2: calc(var(--t-tile2) * 1.34); --l-title2: calc(var(--t-title2) * 1.34); --l-giant: calc(var(--t-giant) * 1.34); --l-number: calc(var(--t-number) * 1.34); --l-menu: calc(var(--t-menu) * 1.34); --l-local: calc(var(--t-local) * 1.34);
+  --l-sub: calc(var(--t-sub) * 1.42); --l-eyebrow: calc(var(--t-eyebrow) * 1.42); --l-strip: calc(var(--t-strip) * 1.42);
+  --l-sub2: calc(var(--t-sub2) * 1.6); --l-body: calc(var(--t-body) * 1.6); --l-name: calc(var(--t-name) * 1.6); --l-card: calc(var(--t-card) * 1.6); --l-note: calc(var(--t-note) * 1.6); --l-sign: calc(var(--t-sign) * 1.6); --l-link: calc(var(--t-link) * 1.6); --l-mhead: calc(var(--t-mhead) * 1.6); --l-msmall: calc(var(--t-msmall) * 1.6); --l-quick: calc(var(--t-quick) * 1.6);
+  --l-slogan: 1.3; --l-figure: 1.1; --l-poster: 1.1; --l-wide: calc(var(--t-wide) * 1.42); --l-mbig: calc(var(--t-menu) * 1.34); --l-family: 22px;
+  --k-hero: 0px; --k-phrase: 0px; --k-title: 0px; --k-tile: 0px; --k-tile2: 0px; --k-title2: 0px; --k-sub: 0px; --k-sub2: 0px; --k-eyebrow: 0px; --k-number: 0px; --k-body: 0px; --k-name: 0px; --k-card: 0px; --k-note: 0px; --k-sign: 0px; --k-menu: 0px; --k-link: 0px; --k-mhead: 0px; --k-msmall: 0px; --k-strip: 0px; --k-quick: 0px; --k-local: 0px; --k-slogan: 0px; --k-figure: 0px; --k-giant: 0px; --k-poster: 0px; --k-wide: 0px;
+}
+:root:is(:lang(hi), :lang(bn)) :is(.mds, .dhs, .lib) { --font-scripture: var(--font-text); --scripture: var(--font-text); }
+:root:is(:lang(hi), :lang(bn)) :is(.mds, .dhs, .lib) * { font-style: normal; }

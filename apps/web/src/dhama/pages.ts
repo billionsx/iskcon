@@ -8,7 +8,7 @@
  *
  * id — знак части и её место на главной (#lineage), slug — адрес её страницы: /lineage по-английски и /ru/lineage по-русски.
  */
-import { langAt, type Lang, type Pair } from "./langs";
+import { isOpen, langAt, type Lang, type Pair } from "./langs";
 export type { Pair };
 /** name — имя в меню, строке страницы и подвале. Семь имён утверждены владельцем 29.12.2026: «Да, ставь названия». */
 export interface DhamaPart { id: string; slug: string; label: string; name: Pair; title: Pair; say: Pair; image: string }
@@ -77,7 +77,16 @@ export const SITE_ORDER: readonly { slug: string; name: Pair; spa: boolean }[] =
 
 /** Слаги страниц, которые открываются внутри презентации, кроме главной. */
 export const DHAMA_SLUGS: readonly string[] = SITE_ORDER.filter((x) => x.spa).map((x) => x.slug);
-/** /lineage, /ru/lineage, /hi/lineage → { slug, lang }; чужой адрес → null. */
+/** /lineage, /ru/lineage, /hi/lineage → { slug, lang }; чужой адрес и страница, которой на этом языке ещё нет, → null. */
 export function dhamaPage(path: string): { slug: string; lang: Lang } | null {
-  const [lang, slug] = langAt(path); return DHAMA_SLUGS.includes(slug) ? { slug, lang } : null;
+  const [lang, slug] = langAt(path); return DHAMA_SLUGS.includes(slug) && isOpen(lang, slug) ? { slug, lang } : null;
 }
+/** Главная на одном из языков: /, /ru, /hi, /bn. */
+export const isHome = (path: string): boolean => { const [lang, slug] = langAt(path); return slug === "" && isOpen(lang, ""); };
+/** Имя главной и одна строка о ней: заголовок страницы и карточка ссылки. */
+export const HOME_CARD: { name: Pair; say: Pair } = {
+  name: ["Mahābhāva Dhāma", "Махабхава Дхама"],
+  say: ["A small traveling temple where two oceans of divine love meet: the pastimes of Śrīmatī Rādhārāṇī and Kṛṣṇa and the pastimes of Gaurāṅga Mahāprabhu.", "Маленький странствующий храм, где встречаются два океана любви к Богу: игры Шримати Радхарани и Кришны и игры Гауранги Махапрабху."],
+};
+/** Строка о странице внутри презентации, которая не из семи частей. */
+export const MOVEMENT_SAY: Pair = ["Mahābhāva Dhāma is a humble offering of ISKCON devotees to Śrīla Prabhupāda, the Ācārya of the unprecedented wave of Gaurāṅga-līlā.", "Махабхава Дхама — смиренное подношение преданных ИСККОН Шриле Прабхупаде, Ачарье беспрецедентной волны Гауранга Лилы."];

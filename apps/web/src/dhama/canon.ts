@@ -8,7 +8,8 @@
  * преданных. Цитаты писаний и ачарьев через own не проходят: чужой голос не правится (STANDARD_canonical_names).
  * typo — неразрывные пробелы: предлог не висит в конце строки, тире не начинает новую, слово с дефисом не рвётся.
  */
-import { english, t, setCanon } from "./lang";
+import { english, inIndic, t, setCanon } from "./lang";
+import { knitIndic } from "./type";
 
 export const canon = (s: string | null | undefined): string => (s || "").replace(/\u00a0/g, " ")
   .replace(/Радха[-\s]Кришн[аы][-\s][Лл]ил([а-яё]*)/g, (_m, t) => "Радха Кришна Лил" + t)
@@ -71,7 +72,7 @@ const loosen = (s: string): string => s.split(" ").map((c, k, all) => {
 }).join(" ");
 /** Скобка не отрывается от своего слова: Safari ставил «]» в начало новой строки. */
 const clasp = (s: string): string => s.replace(/(\S)([\])][,.;:!?»]*)/g, "$1\u2060$2");
-export const typo = (s: string): string => clasp(english() ? loosenEn(knitEn(t(s))) : PRESS(loosen(knit(s))));
+export const typo = (s: string): string => clasp(inIndic() ? knitIndic(t(s)) : english() ? loosenEn(knitEn(t(s))) : PRESS(loosen(knit(s))));
 /** Английский набор: обращение не отрывается от имени, тире не начинает строку, короткое слово не остаётся в ней одно. */
 /** Связка на английском не длиннее строки телефона: «Śrīla Prabhupāda’s books.» целиком выходило за поле на iPhone. Держатся артикль,
  *  обращение, число и тире; короткий хвост и «dāsa» отпускаются первыми. */
@@ -114,7 +115,7 @@ export const paras = (s: string): string[] => s.split(/\n+/).map((x) => x.trim()
  * шрифта на всем лендинге не соответствуют стандарту apple». Раньше полужирным шли и мысль, и весь абзац: главного не было видно.
  */
 export const thought = (s: string): [head: string, rest: string] => {
-  for (const m of s.matchAll(/[.!?] (?=[«“A-ZА-ЯЁŚĀ])/g)) {   // первая фраза; точка после Е.С., Е.М., H.H. фразу не кончает
+  for (const m of s.matchAll(/[.!?।] (?=[«“A-ZА-ЯЁŚĀ\u0900-\u09ff])/g)) {   // первая фраза; точка после Е.С., Е.М., H.H. фразу не кончает
     const at = m.index + 1; if (at > 72) break; if (at >= 8 && s.length - at > 12 && !/[A-ZА-Я]\.[A-ZА-Я]\.$/.test(s.slice(0, at))) return [s.slice(0, at), s.slice(at + 1)];
   }
   return s.length <= 104 ? [s, ""] : ["", s];
