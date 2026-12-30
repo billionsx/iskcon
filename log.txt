@@ -1,0 +1,34 @@
+
+══ /gaurakishora-das-babaji 390 · экранов 24.8 · находок 0 · 29 с
+
+══ /bhaktisiddhanta 390 · экранов 46.7 · находок 1 · 46 с
+  снимок мягкий: 1
+    /media/persona/bhaktisiddhanta/child-623.webp ×1 | bs-ride > IMG 0.91
+
+══ /bhaktivinoda 390 · экранов 51.3 · находок 4 · 51 с
+  пустота: 4
+    после «In the photograph: the place of his appearance» ×1 | 1314 точек, дальше «b-bv-ages > PICTURE» [снизу bv-day:42; сверху bv-pile:42; внутри ]
+    после «Kalyāṇa‑kalpataru · Ucchvāsa» ×1 | 420 точек, дальше «Dawn» [снизу bv-hour:64; сверху bv-hour:64; внутри ]
+    после «Gītāvalī · Aruṇodaya‑kīrtana · Song 2» ×1 | 458 точек, дальше «Noon» [снизу bv-hour:64; сверху bv-hour:64; внутри ]
+    после «Gītāvalī · Bhoga‑ārati» ×1 | 458 точек, дальше «Evening» [снизу bv-hour:64; сверху bv-hour:64; внутри ]
+
+══ /jagannatha-das-babaji 390 · экранов 17.4 · находок 0 · 19 с
+
+══ /srila-prabhupada 390 · экранов 29.1 · находок 3 · 30 с
+  слово разорвано по дефису: 2
+    b-sp-life > LI ×1 | Śrīmad- / Bhāgavatam
+    b-sp-life > P ×1 | Governor- / General
+  пустота: 1
+    после «Fourteen times around the earth» ×1 | 307 точек, дальше «“At 1:00 A.M., when no one else was up and it » [снизу b-sp-lands:84; сверху sp-night:42; внутри sp-hour=149]
+
+══ /disciples 390 · экранов 7.4 · находок 0 · 10 с
+
+══ /movement 390 · экранов 82.8 · находок 2 · 86 с
+  слово разорвано по дефису: 1
+    mds-shelf.mds-reveal > FIGCAPTION ×2 | Bhagavad- / gītā
+  пустота: 1
+    после «Letter to H. P. Poddar, March 4, 1970» ×1 | 355 точек, дальше «dāsa» [снизу ab.ab-tone.ab-grey:112; сверху ab.ab-tone.ab-white:112; внутри mds-words=96 mds-head=96 SPAN=33 SPAN=33]
+  помеха: картинок без снимка 0 (); с сайта не пришло 1 (/api/media 401)
+
+══ /praudha-maya 390 · экранов 35.1 · находок 0 · 38 с
+  помеха: картинок без снимка 4 (/media/persona/praudha-maya/jananivasa-640.webp грузится, /media/persona/praudha-maya/devi-side-640.webp грузится, /media/persona/praudha-maya/shila-640.webp грузится, /media/persona/praudha-maya/madana-gopala-640.webp грузится); с сайта не пришло 0 ()
