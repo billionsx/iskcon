@@ -1,0 +1,65 @@
+
+══ /ru/bhaktivinoda 820 · экранов 41.5 · находок 19 · 52 с
+  обрезано: 1
+    b-bv-maha > bv-vast ×1 | Махабхава
+  за краем экрана: 1
+    b-bv-maha > bv-vast ×1 | Махабхава
+  слова на словах: 2
+    b-bv-ages > H2 ×3 | Студент + Учитель
+    b-bv-ages > P ×1 | Он преподавал в Каттаке, Бхадраке и Миднапуре. + С 1866 по 1894 год он был на государственной с
+  предлог в конце строки: 1
+    b-bv-wife > P ×1 | «Шрила Бхактивинода Тхакур / был семейным человеком / и занимал важный / государственный пост, / но это не пом
+  снимок мягкий: 2
+    /media/persona/bhaktivinoda/birthplace-960.webp ×1 | bv-open > IMG 0.78
+    /media/persona/bhaktivinoda/puri-640.webp ×1 | b-bv-facts > IMG 0.87
+  пустота: 12
+    после «На снимке место явления сегодня.» ×1 | 1681 точек, дальше «b-bv-ages > PICTURE»
+    после «b-bv-ages > PICTURE» ×1 | 5838 точек, дальше «b-bv-road > PICTURE»
+    после «Лондон» ×1 | 1862 точек, дальше «Динаджпур»
+    после «Динаджпур» ×2 | 434 точек, дальше ««С этого времени я»
+    после «абзац 246» ×1 | 1420 точек, дальше «Махабхава»
+    после «Будущий Шрила Бхактисиддханта Сарасвати Тхакур» ×1 | 1350 точек, дальше «bv-near > PICTURE»
+    после «Слова, которые он услышал во сне в Таракешваре» ×1 | 2763 точек, дальше «Баллал‑дигхи»
+    после «День в его песнях» ×1 | 301 точек, дальше «Перед рассветом»
+    после ««Кальяна‑калпатару» · Уччхваса» ×1 | 651 точек, дальше «Рассвет»
+    после ««Гитавали» · Арунодая‑киртана · песня 2» ×1 | 695 точек, дальше «Полдень»
+    после ««Гитавали» · Бхога‑арати» ×1 | 695 точек, дальше «Вечер»
+    после ««Гитавали» · Арати‑киртана» ×1 | 394 точек, дальше «1896 год»
+
+══ /ru/bhaktisiddhanta 820 · экранов 30.8 · находок 7 · 36 с
+  буквы вне таблицы: 2
+    b-bs-vow > SPAN 106.599998/106.599998 -4.797 ×4 | 1
+    b-bs-places > B 508.399994/437.223999 -22.878 ×1 | 64
+  слова на словах: 1
+    b-bs-places > B ×1 | 64 + матха за восемнадцать лет, от Маяпура до Лондо
+  мала для пальца: 4
+    b-bs-feet > A ×1 | 164x17 Rajku6070, CC BY‑SA 3.0
+    b-bs-yoga > A ×1 | 177x17 Amitabha Gupta, CC BY 4.0
+    bs-matha > A ×1 | 177x17 Amitabha Gupta, CC BY 4.0
+    bs-samadhi > A ×1 | 177x17 Amitabha Gupta, CC BY 4.0
+
+══ /ru/gaurakishora-das-babaji 820 · экранов 18.8 · находок 3 · 23 с
+  снимок мягкий: 2
+    /media/persona/gaurakishora-dasa-babaji/radhakunda-960.webp ×1 | gk-kunda > IMG 0.45
+    /media/persona/gaurakishora-dasa-babaji/ferry-960.webp ×1 | b-gk-river > IMG 0.34
+  пустота: 1
+    после «Вриндаван» ×1 | 2731 точек, дальше «b-gk-river > PICTURE»
+
+══ /ru/praudha-maya 820 · экранов 28.6 · находок 13 · 39 с
+  буквы вне таблицы: 1
+    b-night > clock 319.799988/313.403992 -14.391 ×1 | 3:07
+  слова на словах: 2
+    b-night > date.rise ×1 | 30 ноября 2025 года + 3:07
+    b-night > clock ×1 | 3:07 + Картик Чандра Прабху заговорил во сне на бенга
+  снимок мягкий: 7
+    /media/persona/praudha-maya/devi-close-640.webp ×1 | b-hero > IMG 0.62
+    /media/persona/praudha-maya/devi-front-640.webp ×1 | b-verse > IMG 0.50
+    /media/persona/praudha-maya/old-temple-960.webp ×1 | b-vision > IMG 0.68
+    /media/persona/praudha-maya/banyan-night-960.webp ×1 | b-vision > IMG 0.68
+    /media/persona/praudha-maya/devi-hibiscus-960.webp ×1 | b-vision > IMG 0.68
+    /media/persona/praudha-maya/navadvipa-1440.webp ×1 | b-map > IMG 0.66
+    /media/persona/praudha-maya/devi-side-960.webp ×1 | b-vision > IMG 0.68
+  пустота: 3
+    после «На берегу Багдеви, рядом с домом Джаганнатхи М» ×1 | 4052 точек, дальше «b-film > shot.on»
+    после «Её слова, о которых они забыли» ×1 | 1408 точек, дальше «b-map > PICTURE»
+    после «Запись идёт на экране телефона» ×1 | 770 точек, дальше «b-birth > PICTURE»
