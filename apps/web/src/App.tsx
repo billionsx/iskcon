@@ -895,7 +895,8 @@ export default function App() {
   const [openContent, setOpenContent] = useState<string | null>(null);
   // Главная (адрес «/») — презентация Mahābhāva Dhāma. Решение основателя 25.12.2026:
   // «сразу презентация Махабхава Дхамы на главной». Приложение открывается из неё.
-  const [openCover, setOpenCover] = useState(false);
+  /* Страница презентации открыта с первой отрисовки. Раньше под ней успевала встать главная прежнего приложения: её код, запросы и слова грузились впустую и попадали к поисковику. */
+  const [openCover, setOpenCover] = useState(() => { const p = window.location.pathname.replace(/\/+$/, "") || "/"; if (!isHome(p) && !dhamaPage(p)) return false; readLang(); return true; });
   const [openAdmin, setOpenAdmin] = useState(false);
   const [openDownloader, setOpenDownloader] = useState(false);
   const [openStoriesTool, setOpenStoriesTool] = useState(false);
@@ -1681,7 +1682,7 @@ const RESERVED: readonly string[] = [
     <div className="app-viewport">
       <div className={"app-shell" + (overlayTabBar ? " has-overlay-tabbar" : "")}>
         <CardActionsProvider onDonate={openDonate}>
-        <Suspense fallback={<ScreenFallback />}>
+        <Suspense fallback={openCover ? <div role="status" aria-label="Загрузка" style={{ position: "fixed", inset: 0, zIndex: 70, background: "rgb(0,0,0)" }} /> : <ScreenFallback />}>
         {openStoriesTool ? (
           <main style={{ position: "relative", height: "100dvh", overflowX: "hidden", overflowY: "auto", overscrollBehavior: "contain" }}>
             <StoriesToolScreen onBack={goBack} />

@@ -5,7 +5,7 @@
  * Берут worker.ts (fillLibrary) и карта сайта (textMap).
  */
 import acharya from "./acharya/catalog.json";
-import { libBase, libSides, placeAt, type LibBook, type Place, type Side } from "./server";
+import { libBase, libSides, placeAt, siteName, type LibBook, type Place, type Side } from "./server";
 import type { Hint } from "../seo/policy";
 
 type Lang = Place["lang"];
@@ -59,7 +59,7 @@ export interface Fill { title: string; description: string; html: string; ld?: u
 /** Слова места без скриптов. none — такого места в книге нет. Чужой адрес (поиск, избранное, заметки) → null. */
 export async function fillLibrary(path: string, origin: string, store: Store): Promise<Fill | { none: true } | null> {
   const at = placeAt(path); if (!at) return null;
-  const { side, lang: l, book, tail } = at, site = "Mahābhāva Dhāma", root = libBase(side, l), abs = (p: string) => origin + href(p);
+  const { side, lang: l, book, tail } = at, site = siteName[l], root = libBase(side, l), abs = (p: string) => origin + href(p);
   const first = libSides[0], top: [string, string][] = [[UI.books[l], first.root], ...(side === first ? [] : [[side.name[l], side.root] as [string, string]])];
   const name = side.name[l], has = LANGS.filter((x) => book && side.ready[x][book.id]);
   if (!book) {

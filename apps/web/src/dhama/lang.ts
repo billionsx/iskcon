@@ -9,7 +9,7 @@
  * Прежний адрес английской страницы /en ведёт на главную.
  */
 import { useSyncExternalStore } from "react";
-import { DHAMA_NAME, DHAMA_PARTS, dhamaPage, sitePage } from "./pages";
+import { dhamaPage, pageTitle } from "./pages";
 import { LANGS, at as addressOf, indic, isOpen, langAt, langsOf, say, type Lang } from "./langs";
 
 export type { Lang };
@@ -54,9 +54,7 @@ export function setLang(to: Lang) {
   if (to === "ru") { asked = null; dict = null; go(); return; }   // слова нового языка сначала приходят, потом страница меняется
   const was = dict; dict = null; void DICTS[to]().then((m) => { dict = m.default as Record<string, string>; asked = { l: to, done: Promise.resolve() }; go(); }, () => { dict = was; });
 }
-const titleOf = (at: Page, l: Lang) => { const x = DHAMA_PARTS.find((y) => y.slug === at)?.title ?? (at ? sitePage(at)?.name : undefined); return x ? `${say(l, x)}. ${say(l, NAME)}` : indic(l) ? `${DHAMA_NAME}: ${say(l, NAME)}` : say(l, WHOLE); };
-/** Имя сайта на языке страницы: на английском и русском латиницей. */
-const NAME = [DHAMA_NAME, DHAMA_NAME] as const, WHOLE = [DHAMA_NAME, "Mahābhāva Dhāma: Махабхава Дхама"] as const;
+const titleOf = (at: Page, l: Lang) => pageTitle(l, at);
 let source = false;
 /** Страница показывается не по-русски: слова берутся из словаря, а то, что код складывает сам, пишется по-английски и проходит через phrase(). */
 export const english = () => lang !== "ru" && dict !== null && !source;
