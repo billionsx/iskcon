@@ -12,7 +12,8 @@ export function say(text: string): ReactNode {
   return parts.map((x, i) => <span key={i}>{i > 0 && <a className="mds-dasa" href={CHANNEL} target="_blank" rel="noopener noreferrer" lang="sa-Latn">dāsa</a>}{x}</span>);
 }
 /** Своё слово по ролям: короткая мысль заголовком, продолжение спокойным текстом под ней. Стили в roles.css. */
-export function mind(text: string): ReactNode {
+const loose = (x: string) => x.replace(/([\p{L}\p{M}]{7,})\u00a0(?=[\p{L}\p{M}]{7,})/gu, "$1 ");   // в узкой карточке крупные строки: «Гауранге Махапрабху» одной строкой не помещается
+export function mind(text: string, narrow = false): ReactNode {
   const [head, rest] = thought(text);
-  return <>{head && <span className="mds-head">{say(typo(head))}</span>}{rest && <span className="mds-rest">{say(typo(rest))}</span>}</>;
+  return <>{head && <span className="mds-head">{say(narrow ? loose(typo(head)) : typo(head))}</span>}{rest && <span className="mds-rest">{say(typo(rest))}</span>}</>;
 }

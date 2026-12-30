@@ -53,7 +53,7 @@ function useViewer(images: string[], caps: (string | null)[]) {
 function Words({ x, k, mine, fold }: { x: Said; k: Kit; mine?: boolean; fold?: boolean }) {
   const small = useColumns() < 3, [open, setOpen] = useState(false), all = typo(mine ? own(x.text) : x.text), key = hot(all, x.key);
   const text = fold && small && !open ? k.brief(all, key) : all, n = text.length;   // на iPhone длинная цитата стоит главными словами, целиком по нажатию: под соседними карточками нет пустоты
-  return <><blockquote className={mine ? "own" : n < 118 ? "short" : undefined} style={mine ? undefined : VERSE}>{mine ? mind(own(x.text)) : k.lit(text, key)}</blockquote>{text !== all && <button type="button" className="ab-more-link" onClick={() => setOpen(true)}>{t("Читать полностью")}</button>}{x.sign && (mine ? <div className="mds-by">{say(x.sign)}</div> : k.source(x.sign))}</>;
+  return <><blockquote className={mine ? "own" : n < 118 ? "short" : undefined} style={mine ? undefined : VERSE}>{mine ? mind(own(x.text), true) : k.lit(text, key)}</blockquote>{text !== all && <button type="button" className="ab-more-link" onClick={() => setOpen(true)}>{t("Читать полностью")}</button>}{x.sign && (mine ? <div className="mds-by">{say(x.sign)}</div> : k.source(x.sign))}</>;
 }
 const hot = (text: string, key?: string) => (key ? typo(key) && text.includes(typo(key)) ? typo(key) : text.includes(key) ? key : undefined : undefined);
 
