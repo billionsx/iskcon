@@ -9,6 +9,7 @@ import { DHAMA_NAME, SECTIONS, sectionOf, sitePage } from "../dhama/pages";
 import { personaAt } from "../dhama/persons/address";
 import { bookAt } from "../dhama/book/address";
 import { ACHARYAS, KINDS, WORKS, worksAt } from "../library/acharya/works";
+import { titleOf } from "../library/acharya/native";
 import { LANGS, LANG_LIST, isOpen as openIn, say, type Lang } from "../dhama/langs";
 import { join, split } from "./langs";
 import { twinsOf, type Hint } from "./policy";
@@ -30,8 +31,8 @@ const YEAR = /^\d{4}$/;
 function road(bare: string, l: Lang, title: string): [name: string, bare: string][] {
   const w = worksAt(bare)?.page, one = w?.id ? WORKS.find((x) => x.id === w.id) : undefined, books = SECTIONS.find((s) => s.id === "books")!;
   if (w) {
-    const all = sitePage("acharya-books/works")!, up = one?.in ? WORKS.find((x) => x.id === one.in) : undefined, two = l === "ru" ? "ru" : "en";
-    return [[say(l, books.name), "/" + books.slug], [say(l, all.name), "/" + all.slug], ...(up ? [[up.title[two], `/acharya-books/works/${up.id}`] as [string, string]] : []), ...(one ? [[one.title[two], bare] as [string, string]] : [])];
+    const all = sitePage("acharya-books/works")!, up = one?.in ? WORKS.find((x) => x.id === one.in) : undefined;
+    return [[say(l, books.name), "/" + books.slug], [say(l, all.name), "/" + all.slug], ...(up ? [[titleOf(up, l), `/acharya-books/works/${up.id}`] as [string, string]] : []), ...(one ? [[titleOf(one, l), bare] as [string, string]] : [])];
   }
   const slug = bare.slice(1), sec = sectionOf(slug), page = sitePage(slug); if (!sec) return [[short(title), bare]];
   const own: [string, string] = [page ? say(l, page.name) : say(l, sec.name), bare], up = slug.includes("/") ? sitePage(slug.split("/")[0]) : undefined;
@@ -49,7 +50,7 @@ function subject(path: string, l: Lang, s: Seen): Ld | null {
   }
   const w = worksAt(path)?.page, one = w?.id ? WORKS.find((x) => x.id === w.id) : undefined; if (one && w) {
     const own = w.lang, up = one.in ? WORKS.find((x) => x.id === one.in) : undefined, who = ACHARYAS[one.by], kind = KINDS.find((x) => x[0] === one.kind)!;
-    return { "@type": one.kind === "chapter" ? "Chapter" : one.kind === "article" ? "Article" : one.kind === "book" || one.kind === "commentary" || one.kind === "songs" ? "Book" : "CreativeWork", name: one.title[own], ...(one.title.en !== one.title[own] ? { alternateName: one.title.en } : {}), ...(one.kind === "article" ? { headline: one.title[own] } : {}), genre: kind[1][own], author: person(who.name[own], who.slug, l), ...(YEAR.test(one.year ?? "") ? { datePublished: one.year } : {}), ...(one.lang?.length ? { inLanguage: one.lang } : {}), ...(up ? { isPartOf: { "@type": "Book", name: up.title[own], url: abs(join(l, `/acharya-books/works/${up.id}`)) } } : {}), url: abs(path) };
+    return { "@type": one.kind === "chapter" ? "Chapter" : one.kind === "article" ? "Article" : one.kind === "book" || one.kind === "commentary" || one.kind === "songs" ? "Book" : "CreativeWork", name: titleOf(one, own), ...(one.title.en !== titleOf(one, own) ? { alternateName: one.title.en } : {}), ...(one.kind === "article" ? { headline: titleOf(one, own) } : {}), genre: kind[1][own], author: person(who.name[own], who.slug, l), ...(YEAR.test(one.year ?? "") ? { datePublished: one.year } : {}), ...(one.lang?.length ? { inLanguage: one.lang } : {}), ...(up ? { isPartOf: { "@type": "Book", name: titleOf(up, own), url: abs(join(l, `/acharya-books/works/${up.id}`)) } } : {}), url: abs(path) };
   }
   return null;
 }

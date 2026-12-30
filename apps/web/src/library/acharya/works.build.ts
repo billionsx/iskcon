@@ -4,8 +4,9 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { footBar, globalBar, localBar, nextBar, type Menu } from "../../dhama/menu/menu";
 import texts from "./texts.json";
-import { missing } from "./native";
-import { ACHARYAS, KINDS, MARK, WORKS, type Text } from "./works";
+import { missing, unsaid } from "./native";
+import { ACHARYAS, KINDS, MARK, WORKS, goTo, twin, type Text } from "./works";
+import { LANGS, langsOf } from "../../dhama/langs";
 
 /** Что не так в works.json. */
 export function check(): string[] {
@@ -28,21 +29,21 @@ export function check(): string[] {
 export function build(root: string, out: string | null): void {
   const bad = check(); if (bad.length) throw new Error(`Список трудов двух ачарьев не принят:\n  ${bad.join("\n  ")}`); if (!out) return;
   /* Нет пояснения на хинди или бенгали: на этих языках труд стоит без него, выпуск не ждёт. Полный список: node tools/dhama/two_langs.cjs. */
-  const gone = missing(WORKS); if (gone.length) console.log(`Труды ачарьев, хинди и бенгали: пояснений без перевода ${gone.length}\n  ${gone.slice(0, 6).join("\n  ")}`);
+  const gone = [...missing(WORKS), ...unsaid([...WORKS.flatMap((w) => [w.part, w.source, w.note, w.date]), ...Object.values(texts as Record<string, Text>).map((t) => t.source)].filter((p) => p !== undefined)).map((x) => `source.json: «${x}»`)]; if (gone.length) console.log(`Труды ачарьев, хинди и бенгали: пояснений без перевода ${gone.length}\n  ${gone.slice(0, 6).join("\n  ")}`);
   const put = (f: string, s: string) => { const to = join(out, f); mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, s); return "/" + f; }, src = (f: string) => readFileSync(join(root, f), "utf8");
   const named = (ext: string, s: string) => put(`assets/works-${createHash("sha256").update(s).digest("hex").slice(0, 10)}.${ext}`, s);
   const css = named("css", ["../../dhama/standard.css", "../../dhama/menu/menu.css", "works.css"].map(src).join("\n")), js = named("js", src("../../dhama/menu/menu.client.js").replace(/^export /gm, "") + "\n" + src("works.client.js"));
   for (const [k, v] of Object.entries(texts)) put(`works-shell/t/${k}.json`, JSON.stringify(v));
-  for (const l of ["en", "ru"] as const) {
-    const menu: Menu = { l, here: "acharya-books/works", tongues: { en: MARK.goEn, ru: MARK.goRu } };
+  const ALL = langsOf("acharya-books/works"); for (const l of ALL) {
+    const menu: Menu = { l, here: "acharya-books/works", tongues: Object.fromEntries(ALL.map((x) => [x, goTo(x)])) };
     put(`works-shell/${l}.html`, `<!doctype html>
 <html lang="${l}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${MARK.title}</title><meta name="description" content="${MARK.about}">
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="theme-color" content="#000000">
-<link rel="canonical" href="${MARK.url}"><link rel="alternate" hreflang="en" href="${MARK.en}"><link rel="alternate" hreflang="ru" href="${MARK.ru}"><link rel="alternate" hreflang="x-default" href="${MARK.en}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Mahābhāva Dhāma"><meta property="og:title" content="${MARK.title}"><meta property="og:description" content="${MARK.about}"><meta property="og:url" content="${MARK.url}"><meta property="og:locale" content="${l === "ru" ? "ru_RU" : "en_US"}"><meta property="og:image" content="${MARK.image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="${MARK.url}">${ALL.map((x) => `<link rel="alternate" hreflang="${LANGS[x].tag}" href="${twin(x)}">`).join("")}<link rel="alternate" hreflang="x-default" href="${twin("en")}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mahābhāva Dhāma"><meta property="og:title" content="${MARK.title}"><meta property="og:description" content="${MARK.about}"><meta property="og:url" content="${MARK.url}"><meta property="og:locale" content="${LANGS[l].og}"><meta property="og:image" content="${MARK.image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="${css}">
 </head>
 <body class="dhs">

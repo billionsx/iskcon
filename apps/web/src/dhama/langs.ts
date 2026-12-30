@@ -26,9 +26,11 @@ export const indic = (l: Lang): boolean => l === "hi" || l === "bn";
 
 /** Адреса, которых на хинди и бенгали ещё нет: целиком («disciples») или вместе со всем, что внутри («prabhupada-books/»). «*» закрывает всё. */
 const LATER = ["gauranga-book/", "prabhupada-books/", "acharya-books/"] as const;
+/** Открыто раньше раздела, в котором стоит: полки ещё закрыты, а страницы трудов двух ачарьев уже есть. */
+const READY = ["acharya-books/works"] as const;
 const CLOSED: Partial<Record<Lang, readonly string[]>> = { hi: LATER, bn: LATER };
 /** Открыта ли страница на языке. slug — адрес без языка и без первой черты, «» — главная. */
-export const isOpen = (l: Lang, slug: string): boolean => !CLOSED[l]?.some((x) => x === "*" || x === slug || (x.endsWith("/") && (slug + "/").startsWith(x)));
+export const isOpen = (l: Lang, slug: string): boolean => READY.some((x) => (slug + "/").startsWith(x + "/")) || !CLOSED[l]?.some((x) => x === "*" || x === slug || (x.endsWith("/") && (slug + "/").startsWith(x)));
 /** Языки, на которых страница открыта. */
 export const langsOf = (slug: string): Lang[] => LANG_LIST.filter((l) => isOpen(l, slug));
 /** Адрес страницы на языке: at("hi", "lineage") → /hi/lineage. */

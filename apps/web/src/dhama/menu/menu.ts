@@ -14,7 +14,7 @@
  * единого сайта mahabhava.com через удобную навигацию в точности apple.com».
  */
 import { DHAMA_NAME, DHAMA_PARTS, SECTIONS, SITE_ORDER, SITE_PAGES, pagesOf, sectionOf, type Section, type SitePage } from "../pages";
-import { LANGS, LANG_LIST, at, isOpen, langsOf, say, type Lang, type Pair } from "../langs";
+import { LANGS, LANG_LIST, at, isOpen, langsOf, say, type Lang, type Pair, near as nearest } from "../langs";
 
 export type { Pair };
 export interface Link { label: string; href: string; to?: string; hash?: string }
@@ -79,7 +79,9 @@ const SHOWN = (l: Lang) => SECTIONS.filter(has(l)), pagesIn = (l: Lang, id: stri
 const a = (x: Link, cls = "") => `<a${cls ? ` class="${cls}"` : ""} href="${esc(x.href)}"${x.to === undefined ? "" : ` data-to="${esc(x.to)}" data-hash="${esc(x.hash ?? "")}"`}>${glue(x.label)}</a>`;
 const place = (l: Lang, slug: string, label: string, hash = ""): Link => ({ label, href: at(l, slug, hash), to: slug, hash });
 /** Ссылка на страницу сайта: внутри презентации она меняется без перезагрузки. */
-const link = (l: Lang, slug: string, name: Pair, spa?: boolean): Link => (spa ? place(l, slug, say(l, name)) : { label: say(l, name), href: at(l, slug) });
+/** Раздел, которого на этом языке ещё нет, открывается по-английски. */
+const open = (l: Lang, slug: string) => nearest(l, at("en", slug));
+const link = (l: Lang, slug: string, name: Pair, spa?: boolean): Link => (spa ? place(l, slug, say(l, name)) : { label: say(l, name), href: open(l, slug) });
 const page = (l: Lang) => (p: SitePage): Link => link(l, p.slug, p.name, p.spa);
 /** Страницы раздела, за ними те, о которых в нём уместно напомнить. not — открытая сейчас. */
 const near = (l: Lang, s: Section, not = "", minor = true): Link[] => [...PAGES(l).filter((p) => p.under === s.id), ...PAGES(l).filter((p) => p.near?.includes(s.id))].filter((p) => p.slug !== not && (minor || !p.minor)).map(page(l));
@@ -158,7 +160,7 @@ export function footBar(m: Menu, notes = ""): string {
   /* раздел указателя: его страница, все страницы внутри него, главы */
   const part = (j: number) => { const s = SECTIONS[j]; return !has(l)(s) ? "" : block(j + 1, glue(say(l, s.name)), [link(l, s.slug, s.title, s.spa), ...PAGES(l).filter((p) => p.under === s.id).map(page(l)), ...chapters(l, j)].map((x) => a(x))); }, N = SECTIONS.length;
   const news = block(N + 1, u("feed"), feed(l).slice(0, 1).map((x) => a(x))), [insta, tele] = SOCIAL.map(([head, list], j) => block(N + 2 + j, head, list.map(out)));
-  const crumb = own && !top ? `<a class="gf-up" href="${at(l, own.slug)}"${own.spa ? ` data-to="${own.slug}" data-hash=""` : ""}>${glue(say(l, own.name))}</a>${STEP}` : "";
+  const crumb = own && !top ? `<a class="gf-up" href="${open(l, own.slug)}"${own.spa ? ` data-to="${own.slug}" data-hash=""` : ""}>${glue(say(l, own.name))}</a>${STEP}` : "";
   const tongue = ([x, href]: [Lang, string]) => (x === l ? `<span lang="${LANGS[x].tag}">${LANGS[x].label}</span>` : `<a class="gf-tongue" href="${esc(href)}" hreflang="${LANGS[x].tag}" lang="${LANGS[x].tag}">${LANGS[x].label}</a>`);
   return `<footer class="gf${m.light ? " lit" : ""}"${m.light ? " data-light" : ""}><div class="gf-in">${notes ? `<div class="gf-notes">${notes}</div>` : ""}`
     + `<nav class="gf-path" aria-label="${esc(name)}"><a class="gf-home" href="${at(l, "")}" data-to="" data-hash="" aria-label="ISKCON ${DHAMA_NAME}: ${u("home")}"><i></i></a>${STEP}${crumb}<span aria-current="page">${glue(name)}</span></nav>`

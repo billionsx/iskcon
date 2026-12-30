@@ -3,10 +3,11 @@
  * новому произведению хватает названия латиницей с диакритикой. Книга, изданная по-английски, остаётся под своим именем.
  * Пояснение (about) берётся по английскому слову из about.hi.json и about.bn.json; нет слова: труд стоит без пояснения, сборка пишет об этом (works.build.ts).
  */
-import type { Lang } from "../../dhama/langs";
+import { MONTHS, type Lang } from "../../dhama/langs";
 import { native } from "../../dhama/translit";
 import hi from "./about.hi.json";
 import bn from "./about.bn.json";
+import source from "./source.json";
 
 interface Named { id: string; lang?: string[]; title: { en: string; ru: string }; about?: { en: string; ru: string } }
 /** Описательные названия: это не имя книги, а слова о ней, поэтому они переводятся. */
@@ -40,6 +41,35 @@ export function titleOf(x: Named, l: Lang): string {
   if (l === "en" || l === "ru") return x.title[l];
   return SAID[x.id]?.[l === "hi" ? 0 : 1] ?? (latin(x) ? x.title.en : native(x.title.en.replace(/\. /g, ": "), l));
 }
-export const aboutOf = (x: Named, l: Lang): string | undefined => (!x.about ? undefined : l === "en" || l === "ru" ? x.about[l] : ABOUT[l][x.about.en]);
+export function aboutOf(x: Named, l: Lang): string | undefined {
+  if (!x.about || l === "en" || l === "ru") return x.about?.[l as "en" | "ru"];
+  /* Пояснение, которое по-русски переводит санскритское название, на хинди и бенгали часто то же самое название: второй раз не пишется. */
+  const says = ABOUT[l][x.about.en], bare = (s: string) => s.replace(/[-\s‌]/g, ""); return says && bare(says) === bare(titleOf(x, l)) ? undefined : says;
+}
 /** Пояснения, которым не хватает перевода. */
 export const missing = (xs: Named[]): string[] => xs.filter((x) => x.about).flatMap((x) => ["hi", "bn"].filter((l) => !ABOUT[l][x.about!.en]).map((l) => `${x.id}: нет пояснения на ${l === "hi" ? "хинди" : "бенгали"} («${x.about!.en}»)`));
+
+const MONTH: Record<string, number> = Object.fromEntries("January February March April May June July August September October November December".split(" ").map((x, i) => [x, i]));
+/** Части строк о журнале, издании и находке текста: source.json, ключ английский. */
+const SOURCE = source as unknown as Record<string, [string, string]>;
+/** Где напечатано, раздел, дата и примечание на хинди и бенгали: строка собирается из частей. Санскритское имя без записи в source.json переводится письмом. */
+export function saidOf(p: { en: string; ru: string }, l: Lang): string {
+  if (l === "en" || l === "ru") return p[l];
+  const at = l === "hi" ? 0 : 1, name = (s: string) => /[āīūṛṣṇṭḍśṁ]/.test(s) && !/[,.;:]|(?:^| )(?:the|of|in|by|on|at|with|and|or|edition|Mission) ?/i.test(s), one = (s: string): string | null => {
+    if (SOURCE[s]) return SOURCE[s][at]; if (/^\d{4}(?: \(\d+\))?$/.test(s)) return s;
+    let m = /^(\d{1,2} )?([A-Z][a-z]+) (\d{4})$/.exec(s); if (m && m[2] in MONTH) return `${m[1] ?? ""}${MONTHS[l]![MONTH[m[2]]]} ${m[3]}`;
+    m = /^volume (\d+)$/.exec(s); if (m) return `${["खण्ड", "খণ্ড"][at]} ${m[1]}`;
+    m = /^issues? (\d+)(?: (and|to) (\d+))?$/.exec(s); if (m) return `${["अंक", "সংখ্যা"][at]} ${m[1]}${m[2] ? (m[2] === "to" ? "–" : [" और ", " ও "][at]) + m[3] : ""}`;
+    m = /^(First edition(?: of the translation)?): (\d{4})$/.exec(s); if (m) return `${SOURCE[m[1]][at]}: ${m[2]}`;
+    m = /^([^\d]+?) (\d+)$/.exec(s); if (m && name(m[1])) return `${native(m[1], l)} ${m[2]}`;
+    return name(s) ? native(s, l) : /^[\d ,–-]+$/.test(s) ? s : null;
+  };
+  const walk = (s: string): string | null => {
+    const hit = one(s); if (hit !== null) return hit;
+    for (const sep of [". ", "; ", ", "]) for (let i = s.indexOf(sep); i > 0; i = s.indexOf(sep, i + 1)) { const a = one(s.slice(0, i)), b = a !== null ? walk(s.slice(i + sep.length)) : null; if (a !== null && b !== null) return a + (sep === ". " ? "। " : sep) + b; }
+    return null;
+  };
+  return walk(p.en) ?? p.en;
+}
+/** Строки, которые saidOf не разобрал: остались по-английски. */
+export const unsaid = (ps: { en: string; ru: string }[]): string[] => [...new Set(ps.map((p) => p.en))].filter((en) => /[a-z]/.test(en) && saidOf({ en, ru: en }, "hi") === en && !SOURCE[en]);
