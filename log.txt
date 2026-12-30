@@ -1,0 +1,23 @@
+
+══ /ru/bhaktivinoda 1440 · экранов 50.2 · находок 7 · 70 с
+  снимок мягкий: 3
+    /media/persona/bhaktivinoda/student-640.webp ×1 | b-bv-ages > IMG 0.89
+    /media/persona/bhaktivinoda/teacher-640.webp ×1 | b-bv-ages > IMG 0.89
+    /media/persona/bhaktivinoda/magistrate-640.webp ×1 | b-bv-ages > IMG 0.89
+  пустота: 4
+    после «На снимке место явления сегодня.» ×1 | 1527 точек, дальше «b-bv-ages > PICTURE»
+    после ««Кальяна‑калпатару» · Уччхваса» ×1 | 395 точек, дальше «Рассвет»
+    после ««Гитавали» · Арунодая‑киртана · песня 2» ×1 | 428 точек, дальше «Полдень»
+    после ««Гитавали» · Бхога‑арати» ×1 | 428 точек, дальше «Вечер»
+
+══ /ru/bhaktisiddhanta 1440 · экранов 43.6 · находок 1 · 56 с
+  снимок мягкий: 1
+    /media/persona/bhaktisiddhanta/child-623.webp ×1 | bs-ride > IMG 0.86
+
+══ /ru/gaurakishora-das-babaji 1440 · экранов 24.5 · находок 2 · 36 с
+  предлог в конце строки: 1
+    b-gk-days > P ×1 | Махапрабху, могу ли я / оказать тебе милость».
+  снимок мягкий: 1
+    /media/persona/gaurakishora-dasa-babaji/ferry-1440.webp ×1 | b-gk-river > IMG 0.80
+
+══ /ru/praudha-maya 1440 · экранов 37.2 · находок 0 · 55 с
