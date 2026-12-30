@@ -2654,8 +2654,9 @@
     "bn"
    ],
    "year": "1916-1917",
-   "open": false,
-   "href": "/acharya-books/works/prakrta-rasa-sata-dusani"
+   "open": true,
+   "href": "/acharya-books/works/prakrta-rasa-sata-dusani",
+   "text": true
   },
   {
    "id": "amara-prabhura-katha",
@@ -11529,7 +11530,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitamala-29",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-30",
