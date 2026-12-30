@@ -60,7 +60,7 @@ const LAST = STOPS.length - 1;
 const STEPS = 14, aloft = (p: number) => p * (STEPS + 0.8) - 1;
 export const drawJourney: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const wide = w >= 735 && window.innerWidth > window.innerHeight, still = t === 0 && p === 1; const j = still ? LAST + 0.86 : clamp(aloft(p), 0, LAST + 0.999);
-  const top = wide ? 52 : 50, bot = wide ? h : h * 0.6 - 24, box = bot - top, cx = wide ? w * 0.705 : w / 2, most = wide ? 27 : Math.min(h < 640 ? 16 : 19, Math.max(1, box / 10)), A = wide ? Math.min(w * 0.225, Math.min(box * 0.226, w * 0.14) * 1.86) : w * 0.465, B = wide ? A * 0.2 : 0;
+  const top = wide ? 52 : 66, bot = wide ? h : h * 0.6 - 18, box = bot - top, cx = wide ? w * 0.705 : w / 2, most = wide ? 27 : Math.min(h < 640 ? 16 : 19, Math.max(1, box / 10)), A = wide ? Math.min(w * 0.225, Math.min(box * 0.226, w * 0.14) * 1.86) : w * 0.465, B = wide ? A * 0.2 : 0;
   const wideRadius = Math.min(box * 0.226, w * 0.14), lift = wide ? wideRadius * 0.16 : 0;
   const R = letters(g, A, B, lift, most, !wide);
   // Узкая сцена: две неподвижные пары строк. При смене мира движется только планета.
