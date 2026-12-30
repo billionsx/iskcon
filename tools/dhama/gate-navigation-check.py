@@ -56,6 +56,8 @@ with sync_playwright() as play:
     page.goto(base+(pref or '/'),wait_until='domcontentloaded');wait_path(page,pref or '/')
     page.wait_for_function("document.querySelector('.mds-main')?.children.length>0",timeout=30000)
     exact(page,0)
+    if l in ('en','ru'):
+     page.screenshot(path=str(OUT/f'home-{l}-{w}.png'),animations='disabled')
     choose(page,'about',w);wait_path(page,pref+'/about');exact(page,1)
     # A real scroll updates the current entry, not browser depth.
     scroll(page,h*1.15);before=exact(page,1);assert before['scroll']>h*.5,before
@@ -71,13 +73,13 @@ with sync_playwright() as play:
     target={'en':'ru','ru':'hi','hi':'bn','bn':'en'}[l]
     # Same document, same stack entry, query retained during a language switch.
     page.goto(base+(pref or '/')+'?nav-proof=1',wait_until='domcontentloaded');wait_path(page,pref or '/')
-    page.locator('.gn-lang:visible').first.click()
+    page.locator('.gn-lang:visible').first.click() if w<834 else page.locator('.gn-tongues .gn-top').hover()
     page.locator(f'.gn-tongue[hreflang="{target}"]').wait_for(state='visible');page.locator(f'.gn-tongue[hreflang="{target}"]').click()
     wait_path(page,prefix(target) or '/');lang=exact(page,0)
     assert lang['search']=='?nav-proof=1',lang
     assert not js,js
     if l in ('en','ru'):
-     page.screenshot(path=str(OUT/f'navigation-{l}-{w}.png'),animations='disabled')
+     page.screenshot(path=str(OUT/f'navigation-{l}-to-{target}-{w}.png'),animations='disabled')
     results.append({'lang':l,'width':w,'home':True,'back_forward':True,'preserved_place':True,'language_query':True,'errors':js})
     print(l,w,'PASS',flush=True)
    except Exception as ex:
@@ -99,6 +101,28 @@ with sync_playwright() as play:
    print('dialog',w,'PASS',flush=True)
   except Exception as ex:errors.append({'dialog':w,'error':str(ex)});print('dialog',w,'FAIL',str(ex)[:200],flush=True)
   finally:page.close()
+ # The fixed Share/QR payload is captured in-page; nothing is sent externally.
+ page=browser.new_page(viewport={'width':390,'height':844},reduced_motion='reduce')
+ page.add_init_script("Object.defineProperty(navigator,'share',{value:async (data)=>{window.__shareTest=data},configurable:true});")
+ try:
+  page.goto(base+'/books',wait_until='domcontentloaded')
+  more=page.get_by_role('button',name='Ещё',exact=True).first;more.wait_for(timeout=20000);more.click()
+  page.get_by_text('Поделиться',exact=True).first.click();page.wait_for_function("window.__shareTest?.url")
+  val=page.evaluate('window.__shareTest');assert val['url']=='https://mahabhava.com/bhagavad-gita' and 'shareUrl' not in val,val
+  more.click();page.get_by_text('QR-код',exact=True).first.click()
+  qr=page.get_by_alt_text('QR-код').first;qr.wait_for(timeout=10000);assert qr.get_attribute('src').startswith('data:image/')
+  results.append({'book_share':val['url'],'qr_rendered':True});print('book share and QR PASS',flush=True)
+ except Exception as ex:errors.append({'book_share':str(ex)});print('book share FAIL',str(ex)[:200],flush=True)
+ finally:page.close()
+ page=browser.new_page(viewport={'width':390,'height':844},reduced_motion='reduce')
+ try:
+  page.goto(base+'/prasad/recipes',wait_until='domcontentloaded')
+  vegan=page.get_by_role('tab',name='Веган',exact=True).first;vegan.wait_for(timeout=15000);vegan.click()
+  assert vegan.get_attribute('aria-selected')=='true'
+  anydiet=page.get_by_role('tab',name='Любая',exact=True).first;anydiet.click();assert anydiet.get_attribute('aria-selected')=='true'
+  results.append({'diet_filter':'vegan and reset','selected':True});print('diet filter PASS',flush=True)
+ except Exception as ex:errors.append({'diet_filter':str(ex)});print('diet filter FAIL',str(ex)[:200],flush=True)
+ finally:page.close()
  browser.close()
 server.shutdown();(OUT/'results.json').write_text(json.dumps({'browser':'WebKit desktop engine, adaptive viewports; not native iOS 27.3.1','results':results,'errors':errors},ensure_ascii=False,indent=2))
 print('TOTAL',len(results),'FAIL',len(errors),flush=True);raise SystemExit(bool(errors))
