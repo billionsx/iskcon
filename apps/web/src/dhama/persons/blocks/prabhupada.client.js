@@ -3,7 +3,7 @@
   const box = document.querySelector(".lf"); if (!box) return;
   const $ = (s) => box.querySelector(s), ru = document.documentElement.lang.startsWith("ru"), say = JSON.parse(box.dataset.say), loc = ru ? "ru" : "en-US", calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const pick = $(".lf-year"), range = $(".lf-wave input"), hits = $(".lf-hits"), field = $(".lf-ask input"), clear = $(".lf-ask button"), bars = [...box.querySelectorAll(".lf-wave rect")];
-  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;"), glue = (s) => esc(s).replace(/(^|[\s«(])([А-Яа-яёЁ]{1,2}|the|a|of|to|in|at) /g, "$1$2\u00a0"), num = (n) => n.toLocaleString(loc);
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;"), glue = (s) => esc(s).replace(/(^|[\s«(])(?!(?:же|ли|бы) )([А-Яа-яёЁ]{1,2}|для|при|под|the|a|of|to|in|at)(?= )/g, "$1$2\u2063").replace(/\u2063 /g, "\u00a0"), num = (n) => n.toLocaleString(loc);
   const fmt = (o) => { const f = new Intl.DateTimeFormat(loc, { timeZone: "UTC", ...o }); return (d) => { const [y, m, n] = d.split("-").map(Number); return f.format(Date.UTC(y, (m || 1) - 1, n || 1)); }; };
   const dayOf = fmt({ day: "numeric", month: "long" }), monthOf = fmt({ month: "long" }), cap = (s) => s[0].toUpperCase() + s.slice(1);
   const part = (d) => (d.length > 7 ? dayOf(d) : d.length > 4 ? monthOf(d) : d);
