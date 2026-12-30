@@ -14,6 +14,26 @@
   ]
  },
  "saranagati-16": {
+  "bn": [
+   "আত্মনিবেদন,\nতুয়া পদে করি’,\nহইনু পরম সুখী।\nদুঃখ দূরে গেল,\nচিন্তা না রহিল,\nচৌদিকে আনন্দ দেখি॥",
+   "অশোক-অভয়,\nঅমৃত-আধার,\nতোমার চরণদ্বয়।\nতাহাতে এখন,\nবিশ্রাম লভিয়া,\nছাড়িনু ভবের ভয়॥",
+   "তোমার সংসারে,\nকরিব সেবন,\nনহিব ফলের ভোগী।\nতব সুখ যাহে,\nকরিব যতন,\nহ’য়ে পদে অনুরাগী॥",
+   "তোমার সেবায়,\nদুঃখ হয় যত,\nসেও ত’ পরম সুখ।\nসেবা-সুখ-দুঃখ,\nপরম সম্পদ,\nনাশয়ে অবিদ্যা-দুঃখ॥",
+   "পূর্ব্ব ইতিহাস,\nভুলিনু সকল,\nসেবা-সুখ পে’য়ে মনে।\nআমি ত’ তোমার,\nতুমি ত’ আমার,\nকি কায অপর ধনে॥",
+   "ভকতিবিনোদ,\nআনন্দে ডুবিয়া,\nতোমার সেবার তরে।\nসব চেষ্টা করে,\nতব ইচ্ছা-মত,\nথাকিয়া তোমার ঘরে॥"
+  ],
+  "iast": [
+   "ātmanivedana,\ntuyā pade kari’,\nhainu parama sukhī\nduḥkha dūre gela,\ncintā nā rahila,\ncaudike ānanda dekhi",
+   "aśoka-abhaya,\namṛta-ādhāra,\ntomāra caraṇadvaya\ntāhāte ekhana,\nviśrāma labhiyā,\nchāḍinu bhavera bhaya",
+   "tomāra saṁsāre,\nkariba sevana,\nnahiba phalera bhogī\ntava sukha yāhe,\nkariba yatana,\nha’ye pade anurāgī",
+   "tomāra sevāya,\nduḥkha haya yata,\nseo ta’ parama sukha\nsevā-sukha-duḥkha,\nparama sampada,\nnāśaye avidyā-duḥkha",
+   "pūrva itihāsa,\nbhulinu sakala,\nsevā-sukha pe’ye mane\nāmi ta’ tomāra,\ntumi ta’ āmāra,\nki kāya apara dhane",
+   "bhakativinoda,\nānande ḍubiyā,\ntomāra sevāra tare\nsaba ceṣṭā kare,\ntava icchā-mata,\nthākiyā tomāra ghare"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 27, October 1929",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 27, октябрь 1929 года"
+  },
   "en": [
    "Offering myself at Thy feet, I become the most happy;\nMy anxieties gone, my griefs removed, I see happiness all around.",
    "Thy two feet, the fountains of nectar, remove all griefs and fears,\nIn them now do I rest and give up all worldly fears.",
@@ -21,143 +41,271 @@
    "In Thy service all that I suffer is my highest pleasure;\nWeal or woe in Thy service are the greatest wealth for they destroy all worldly woe.",
    "My past sufferings I have forgotten in pleasure of Thy service;\nI am Thine, Thou art mine, I desire not other wealth,",
    "Bhaktivinode with joyful heart, for Thy service alone,\nEver attempts to do all Thou desirest living in Thy household."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 27, October 1929",
-   "ru": "The Harmonist, том 27, октябрь 1929 года"
-  }
+  ]
  },
  "saranagati-36": {
+  "bn": [
+   "হরি হে!\nদান প্রতিগ্রহ,\nমিথো গুপ্ত কথা,\nভক্ষণ, ভোজন-দান।\nসঙ্গের লক্ষণ,\nএই ছয় হয়,\nইহাতে ভক্তির প্রাণ॥",
+   "তত্ত্ব না বুঝিয়ে,\nজ্ঞানে বা অজ্ঞানে,\nঅসতে এ সব করি’।\nভক্তি হারাইনু,\nসংসারী হইনু,\nসুদূরে রহিলে হরি॥",
+   "কৃষ্ণভক্ত জনে,\nএ সঙ্গ-লক্ষণে,\nআদর করিব যবে।\nভক্তি মহাদেবী,\nআমার হৃদয়-\nআসনে বসিবে তবে॥",
+   "যোষিৎসঙ্গী জন,\nকৃষ্ণাভক্ত আর,\nদুঁহু সঙ্গ পরিহরি’।\nতব ভক্তজন,\nসঙ্গ অনুক্ষণ,\nকবে বা হইবে হরি॥"
+  ],
+  "iast": [
+   "hari he!\ndāna pratigraha,\nmitho gupta kathā,\nbhakṣaṇa, bhojana-dāna\nsaṅgera lakṣaṇa,\nei chaya haya,\nihāte bhaktira prāṇa",
+   "tattva nā bujhiye,\njñāne bā ajñāne,\nasate e saba kari’\nbhakti hārāinu,\nsaṁsārī hainu,\nsudūre rahile hari",
+   "kṛṣṇabhakta jane,\ne saṅga-lakṣaṇe,\nādara kariba yabe\nbhakti mahādevī,\nāmāra hṛdaya-\nāsane basibe tabe",
+   "yoṣitsaṅgī jana,\nkṛṣṇābhakta āra,\ndũhu saṅga parihari’\ntava bhaktajana,\nsaṅga anukṣaṇa,\nkabe bā haibe hari"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 27, August 1929",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 27, август 1929 года"
+  },
   "en": [
    "Hari!\nMaking and receiving gifts, mutual confidential talk,\nAccepting and offering food,\nThese six are indications of intimate association;\nThese are the life of devotion.",
    "Not understanding the truth, consciously or unconsciously,\nEnacting these with sinners\nI have missed devotion, am become a worldling;\nThou, Hari, art left afar.",
    "When I shall cherish those who are devoted to Krishna\nBy these indications of intimacy,\nThe high goddess of devotion will then take her seat\nOn the throne of my heart.",
    "Those who are addicted to women, those who are averse to Krishna,\nAbandoning the society of both,\nWhen shall I cultivate, O Hari,\nConstant association with Thy devotees?"
-  ],
-  "source": {
-   "en": "The Harmonist, volume 27, August 1929",
-   "ru": "The Harmonist, том 27, август 1929 года"
-  }
+  ]
  },
  "saranagati-37": {
+  "bn": [
+   "হরি হে!\nসঙ্গদোষশূন্য,\nদীক্ষিতাদীক্ষিত,\nযদি তব নাম গায়।\nমানসে আদর,\nকরিব তাঁহারে,\nজানি’ নিজজন তায়॥",
+   "দীক্ষিত হইয়া,\nভজে তুয়া পদ,\nতাঁহারে প্রণতি করি।\nঅনন্যভজনে,\nবিজ্ঞ যেই জন,\nতাঁহারে সেবিব হরি॥",
+   "সর্ব্বভূতে সম,\nযে ভক্তের মতি,\nতাঁহার দর্শনে মানি।\nআপনাকে ধন্য,\nসে সঙ্গ পাইয়া,\nচরিতার্থ হইল জানি॥",
+   "নিষ্কপট-মতি,\nবৈষ্ণবের প্রতি,\nএই ধর্ম্ম কবে পা’ব।\nকবে এ সংসার,\nসিন্ধুপার হ’য়ে,\nতব ব্রজপুরে যা’ব॥"
+  ],
+  "iast": [
+   "hari he!\nsaṅgadoṣaśūnya,\ndīkṣitādīkṣita,\nyadi tava nāma gāya\nmānase ādara,\nkariba tā̃hāre,\njāni’ nijajana tāya",
+   "dīkṣita haiyā,\nbhaje tuyā pada,\ntā̃hāre praṇati kari\nananyabhajane,\nvijña yei jana,\ntā̃hāre seviba hari",
+   "sarvabhūte sama,\nye bhaktera mati,\ntā̃hāra darśane māni\nāpanāke dhanya,\nse saṅga pāiyā,\ncaritārtha haila jāni",
+   "niṣkapaṭa-mati,\nvaiṣṇavera prati,\nei dharma kabe pā’ba\nkabe e saṁsāra,\nsindhupāra ha’ye,\ntava vrajapure yā’ba"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 27, August 1929",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 27, август 1929 года"
+  },
   "en": [
    "Hari,\nIf one, initiated, or no, who is free from the offence of evil association,\nSing Thy Name,\nIn my mind I will him esteem,\nKnowing him to be my kin.",
    "To one who serves Thy Feet being initiated,\nI make my obeisance.\nOne who is an adept in exclusive devotion to Thee,\nHari, him I’ll serve.",
    "By the sight of the devotee whose mind regards with equanimity\nAll animate beings\nI feel myself exalted, by obtaining his society\nI know that my want is fulfilled.",
    "O, when shall I have the quality of a guileless mind\nTowards the Vaishnava?\nO, when shall I hie to Thy abode of Braja\nAfter crossing the ocean of this world?"
-  ],
-  "source": {
-   "en": "The Harmonist, volume 27, August 1929",
-   "ru": "The Harmonist, том 27, август 1929 года"
-  }
+  ]
  },
  "saranagati-38": {
+  "bn": [
+   "হরি হে!\nনীরধর্ম্মগত,\nজাহ্নবী-সলিলে,\nপঙ্ক ফেন দৃষ্ট হয়।\nতথাপি কখন,\nব্রহ্মদ্রব-ধর্ম্ম,\nসে সলিল না ছাড়য়॥",
+   "বৈষ্ণব-শরীর,\nঅপ্রাকৃত সদা,\nস্বভাব বপুর ধর্ম্মে।\nকভু নহে জড়,\nতথাপি যে নিন্দে,\nপড়ে সে বিষমাধর্ম্মে॥",
+   "সেই অপরাধে,\nযমের যাতনা,\nপায় জীব অবিরত।\nহে নন্দনন্দন,\nসেই অপরাধে,\nযেন নাহি হই হত॥",
+   "তোমার বৈষ্ণব,\nবৈভব তোমার,\nআমারে করুন দয়া।\nতবে মোর গতি,\nহ’বে তব প্রতি,\nপা’ব তব পদছায়া॥"
+  ],
+  "iast": [
+   "hari he!\nnīradharmagata,\njāhnavī-salile,\npaṅka phena dṛṣṭa haya\ntathāpi kakhana,\nbrahmadrava-dharma,\nse salila nā chāḍaya",
+   "vaiṣṇava-śarīra,\naprākṛta sadā,\nsvabhāva vapura dharme\nkabhu nahe jaḍa,\ntathāpi ye ninde,\npaḍe se viṣamādharme",
+   "sei aparādhe,\nyamera yātanā,\npāya jīva avirata\nhe nandanandana,\nsei aparādhe,\nyena nāhi hai hata",
+   "tomāra vaiṣṇava,\nvaibhava tomāra,\nāmāre karuna dayā\ntabe mora gati,\nha’be tava prati,\npā’ba tava padachāyā"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 27, November 1929",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 27, ноябрь 1929 года"
+  },
   "en": [
    "Hari!\nIn the stream of the Ganges are found mud and froth\nInherent in the nature of water.\nYet that fluid never is divested\nOf the quality of its Divine solvency.",
    "The body of the Vaishnava is ever super-sensuous\nBy its nature.\nIt is never a dead thing; those who yet malign,\nThereby fall into mortal sin.",
    "For this offence to the sufferings of death\nThe fallen soul is for ever doomed.\nDarling Son of Nanda! May I not be killed\nBy committing such transgression!",
    "The Vaishnava is Thy own, an expression of Thy Divine power.\nMay I obtain his mercy!\nThen my steps will turn toward Thee\nAnd I shall attain the shade of Thy feet."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 27, November 1929",
-   "ru": "The Harmonist, том 27, ноябрь 1929 года"
-  }
+  ]
  },
  "saranagati-39": {
+  "bn": [
+   "ওহে!\nবৈষ্ণব ঠাকুর,\nদয়ার সাগর,\nএ দাসে করুণা করি’।\nদিয়া পদছায়া,\nশোধ হে আমায়,\nতোমার চরণ ধরি॥",
+   "ছয় বেগ দমি’,\nছয় দোষ শোধি’,\nছয় গুণ দেহ দাসে।\nছয় সৎসঙ্গ,\nদেহ হে আমারে,\nবসেছি সঙ্গের আশে॥",
+   "একাকী আমার,\nনাহি পায় বল,\nহরিনাম-সংকীর্ত্তনে।\nতুমি কৃপা করি’,\nশ্রদ্ধাবিন্দু দিয়া,\nদেহ কৃষ্ণ-নাম-ধনে॥",
+   "কৃষ্ণ সে তোমার,\nকৃষ্ণ দিতে পার,\nতোমার শকতি আছে।\nআমি ত’ কাঙ্গাল,\nকৃষ্ণ কৃষ্ণ বলি’,\nধাই তব পাছে পাছে॥"
+  ],
+  "iast": [
+   "ohe!\nvaiṣṇava ṭhākura,\ndayāra sāgara,\ne dāse karuṇā kari’\ndiyā padachāyā,\nśodha he āmāya,\ntomāra caraṇa dhari",
+   "chaya vega dami’,\nchaya doṣa śodhi’,\nchaya guṇa deha dāse\nchaya satsaṅga,\ndeha he āmāre,\nbasechi saṅgera āśe",
+   "ekākī āmāra,\nnāhi pāya bala,\nharināma-saṁkīrtane\ntumi kṛpā kari’,\nśraddhābindu diyā,\ndeha kṛṣṇa-nāma-dhane",
+   "kṛṣṇa se tomāra,\nkṛṣṇa dite pāra,\ntomāra śakati āche\nāmi ta’ kāṅgāla,\nkṛṣṇa kṛṣṇa bali’,\ndhāi tava pāche pāche"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 27, November 1929",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 27, ноябрь 1929 года"
+  },
   "en": [
    "Divine revered Vaishnava! Ocean of mercy O!\nHave pity on thy servant.\nPurify me by vouchsafing the shelter of thy feet.\nThy feet I humbly clasp.",
    "By controlling the six passions, reforming the six sins,\nGive to thy servant the six good qualities.\nOh! give thou me the six qualities of good association.\nHere I sit in the hope of thy society.",
    "Alone by myself I find no strength\nTo chant the Name of Hari.\nMay thou mercifully, with a particle of faith,\nGive me the treasure of the Name Krishna.",
    "Krishna is thine; thou can’st give Krishna;\nThou hast the power.\nI am, indeed, destitute! I run after thee\nSaying, ‘Krishna, Krishna!’"
-  ],
-  "source": {
-   "en": "The Harmonist, volume 27, November 1929",
-   "ru": "The Harmonist, том 27, ноябрь 1929 года"
-  }
+  ]
  },
  "saranagati-40": {
+  "bn": [
+   "হরি হে!\nতোমারে ভুলিয়া,\nঅবিদ্যা-পীড়ায়,\nপীড়িত রসনা মোর।\nকৃষ্ণনাম-সুধা,\nভাল নাহি লাগে,\nবিষয়-সুখেতে ভোর॥",
+   "প্রতিদিন যদি,\nআদর করিয়া,\nসে নাম কীর্ত্তন করি।\nসিতপল যেন,\nনাশি’ রোগ-মূল,\nক্রমে স্বাদু হয় হরি॥",
+   "দুর্দ্দৈব আমার,\nসে নামে আদর,\nনা হইল দয়াময়।\nদশ অপরাধ,\nআমার দুর্দ্দৈব,\nকেমনে হইবে ক্ষয়॥",
+   "অনুদিন যেন,\nতব নাম গাই,\nক্রমেতে কৃপায় তব।\nঅপরাধ যা’বে,\nনামে রুচি হ’বে,\nআস্বাদিব নামাসব॥"
+  ],
+  "iast": [
+   "hari he!\ntomāre bhuliyā,\navidyā-pīḍāya,\npīḍita rasanā mora\nkṛṣṇanāma-sudhā,\nbhāla nāhi lāge,\nviṣaya-sukhete bhora",
+   "pratidina yadi,\nādara kariyā,\nse nāma kīrtana kari\nsitapala yena,\nnāśi’ roga-mūla,\nkrame svādu haya hari",
+   "durdaiva āmāra,\nse nāme ādara,\nnā haila dayāmaya\ndaśa aparādha,\nāmāra durdaiva,\nkemane haibe kṣaya",
+   "anudina yena,\ntava nāma gāi,\nkramete kṛpāya tava\naparādha yā’be,\nnāme ruci ha’be,\nāsvādiba nāmāsava"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 27, November 1929",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 27, ноябрь 1929 года"
+  },
   "en": [
    "Hari!\nForgetting Thee the tip of my tongue\nIs embittered by the distemper of untruth;\nOn it the nectar of the Name Krishna does not taste sweet;\nI am delirious with the taste of worldly pleasures.",
    "If perchance daily with warm affection\nI sing that Name,\nHari, then, like the lump of sugar, rooting out biliousness that makes it taste bitter,\nIt turns mellow by degrees.",
    "But such is my lot, most merciful Lord!\nI feel no attraction for that Name.\nThe ten offences, my calamitous fate,\nHow are they to cease?",
    "May I daily without fail sing Thy Name;\nThen in proper sequence, by Thy mercy,\nOffence will vanish, liking for the Name appear,\nAnd I shall taste the nectarine sweetness of the Name!"
-  ],
-  "source": {
-   "en": "The Harmonist, volume 27, November 1929",
-   "ru": "The Harmonist, том 27, ноябрь 1929 года"
-  }
+  ]
  },
  "saranagati-41": {
+  "bn": [
+   "হরি হে!\nশ্রীরূপ গোসাঞি,\nশ্রীগুরু রূপেতে,\nশিক্ষা দিল মোর কাণে।\nজান মোর কথা,\nনামের কাঙ্গাল,\nরতি পা’বে নাম-গানে॥",
+   "কৃষ্ণ-নাম-রূপ-\nগুণ-সুচরিত,\nপরম যতনে করি’।\nরসনা মানসে,\nকরহ নিয়োগ,\nক্রম-বিধি অনুসরি’॥",
+   "ব্রজে করি বাস,\nরাগানুগ হঞা,\nস্মরণ কীর্ত্তন কর।\nএ নিখিল কাল,\nকরহ যাপন,\nউপদেশ-সার ধর॥",
+   "হা! রূপ গোসাঞি,\nদয়া করি’ কবে,\nদিবে দীনে ব্রজবাসা।\nরাগাত্মিক তুমি,\nতব পদানুগ,\nহইতে দাসের আশা॥"
+  ],
+  "iast": [
+   "hari he!\nśrīrūpa gosāñi,\nśrīguru rūpete,\nśikṣā dila mora kāṇe\njāna mora kathā,\nnāmera kāṅgāla,\nrati pā’be nāma-gāne",
+   "kṛṣṇa-nāma-rūpa-\nguṇa-sucarita,\nparama yatane kari’\nrasanā mānase,\nkaraha niyoga,\nkrama-vidhi anusari’",
+   "vraje kari vāsa,\nrāgānuga hañā,\nsmaraṇa kīrtana kara\ne nikhila kāla,\nkaraha yāpana,\nupadeśa-sāra dhara",
+   "hā! rūpa gosāñi,\ndayā kari’ kabe,\ndibe dīne vrajavāsā\nrāgātmika tumi,\ntava padānuga,\nhaite dāsera āśā"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 28, June 1930",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 28, июнь 1930 года"
+  },
   "en": [
    "Hari!\nSri Rupa Goswami in the form of Sree Guru\nTaught in my ear:\nLearn the meaning of my words, you who beg for the gift of the Name;\nYou will then find attraction in chanting the Name.",
    "The Name, Form, Quality, the excellent Deeds of Krishna,\nWith the utmost care,\nApply to thy tongue and mind, in order\nFollowing the Scriptural injunction.",
    "Dwelling in Braja, following the spontaneous bent of love\nPractise chanting and recollection.\nIn this manner employ thy whole time,\nAccept this as the essence of all teaching.",
    "Ah! Rupa Gosain! When wilt thou, out of mercy,\nGrant this wretch to live in Braja!\nThy soul is love; to be the follower of thy feet\nIs the hope of thy servant."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 28, June 1930",
-   "ru": "The Harmonist, том 28, июнь 1930 года"
-  }
+  ]
  },
  "saranagati-42": {
+  "bn": [
+   "গুরুদেব!\nবড় কৃপা করি’,\nগৌড়বন মাঝে,\nগোদ্রুমে দিয়াছ স্থান।\nআজ্ঞা দিলা মোরে,\nএই ব্রজে বসি’,\nহরিনাম কর গান॥",
+   "কিন্তু কবে প্রভো,\nযোগ্যতা অর্পিবে,\nএ দাসেরে দয়া করি’।\nচিত্ত স্থির হবে,\nসকল সহিব,\nএকান্তে ভজিব হরি॥",
+   "শৈশব যৌবনে,\nজড়সুখ-সঙ্গে,\nঅভ্যাস হইল মন্দ।\nনিজকর্ম্ম দোষে,\nএ দেহ হইল,\nভজনের প্রতিবন্ধ॥",
+   "বার্দ্ধক্যে এখন,\nপঞ্চরোগে হত,\nকেমনে ভজিব বল।\nকাঁদিয়া কাঁদিয়া,\nতোমার চরণে,\nপড়িয়াছি সুবিহ্বল॥"
+  ],
+  "iast": [
+   "gurudeva!\nbaḍa kṛpā kari’,\ngauḍavana mājhe,\ngodrume diyācha sthāna\nājñā dilā more,\nei vraje basi’,\nharināma kara gāna",
+   "kintu kabe prabho,\nyogyatā arpibe,\ne dāsere dayā kari’\ncitta sthira habe,\nsakala sahiba,\nekānte bhajiba hari",
+   "śaiśava yauvane,\njaḍasukha-saṅge,\nabhyāsa haila manda\nnijakarma doṣe,\ne deha haila,\nbhajanera pratibandha",
+   "vārdhakye ekhana,\npañcaroge hata,\nkemane bhajiba bala\nkā̃diyā kā̃diyā,\ntomāra caraṇe,\npaḍiyāchi suvihvala"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 28, June 1930",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 28, июнь 1930 года"
+  },
   "en": [
    "Gurudeva!\nOut of thy great mercy, ’mid the wood-land of Gauda,\nThou hast given me a place in Godruma.\nThou hast given me thy command: abiding here in Braja\nYou sing the Name of Hari.",
    "But when, O revered one! wilt thou, out of thy mercy,\nBestow the fitness on this slave?\nWhen will my mind be tranquil, I will bear up with all,\nAnd serve Hari with singleness of heart?",
    "In childhood and youth, by contact with worldly pleasure,\nMy habit has grown corrupt.\nBy my own evil deeds this body has become\nA hindrance to the service of God.",
    "Now in old age smitten with the five-fold malady,\nTeach me how I am to serve.\nCrying with anguish, at thy feet\nI fall in this great distress."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 28, June 1930",
-   "ru": "The Harmonist, том 28, июнь 1930 года"
-  }
+  ]
  },
  "saranagati-43": {
+  "bn": [
+   "গুরুদেব!\nকৃপাবিন্দু দিয়া,\nকর এই দাসে,\nতৃণাপেক্ষা অতি হীন।\nসকল সহনে,\nবল দিয়া কর,\nনিজ মানে স্পৃহাহীন॥",
+   "সকলে সম্মান,\nকরিতে শকতি,\nদেহ নাথ যথাযথ।\nতবে ত’ গাইব,\nহরিনাম সুখে,\nঅপরাধ হ’বে হত॥",
+   "কবে হেন কৃপা,\nলভিয়া এ জন,\nকৃতার্থ হইবে নাথ।\nশক্তিবুদ্ধিহীন,\nআমি অতি দীন,\nকর মোরে আত্মসাথ॥",
+   "যোগ্যতা-বিচারে,\nকিছু নাহি পাই,\nতোমার করুণা সার।\nকরুণা না হৈলে,\nকাঁদিয়া কাঁদিয়া,\nপ্রাণ না রাখিব আর॥"
+  ],
+  "iast": [
+   "gurudeva!\nkṛpābindu diyā,\nkara ei dāse,\ntṛṇāpekṣā ati hīna\nsakala sahane,\nbala diyā kara,\nnija māne spṛhāhīna",
+   "sakale sammāna,\nkarite śakati,\ndeha nātha yathāyatha\ntabe ta’ gāiba,\nharināma sukhe,\naparādha ha’be hata",
+   "kabe hena kṛpā,\nlabhiyā e jana,\nkṛtārtha haibe nātha\nśaktibuddhihīna,\nāmi ati dīna,\nkara more ātmasātha",
+   "yogyatā-vicāre,\nkichu nāhi pāi,\ntomāra karuṇā sāra\nkaruṇā nā haile,\nkā̃diyā kā̃diyā,\nprāṇa nā rākhiba āra"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 28, June 1930",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 28, июнь 1930 года"
+  },
   "en": [
    "Gurudeva!\nBy administering a particle of thy mercy, make this servant of thine\nInfinitely more humble than a blade of grass.\nImparting strength to bear all trials\nMake me unsolicitous of my own honour.",
    "Give me, my Lord, the strength to honour all\nIn the manner that is due.\nIt is only then that with joy I will sing the Name of Hari,\nAnd all offence will end.",
    "When will this person, gaining such mercy,\nBe blessed, indeed, O Lord?\nDestitute of strength and wit, I am very low;\nMay thou make me thine.",
    "To judge of my fitness, I find I have none,\nThy mercy is essential.\nIf thou art not merciful, I will not cease weeping\nTill life itself is spent out."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 28, June 1930",
-   "ru": "The Harmonist, том 28, июнь 1930 года"
-  }
+  ]
  },
  "saranagati-44": {
+  "bn": [
+   "গুরুদেব! কবে মোর সেই দিন হ’বে।\nমন স্থির করি’,\nনির্জ্জনে বসিয়া,\nকৃষ্ণনাম গা’ব যবে।\nসংসার-ফুকার,\nকাণে না পশিবে,\nদেহ-রোগ দূরে র’বে॥",
+   "হরে কৃষ্ণ বলি’,\nগাহিতে গাহিতে,\nনয়নে বহিবে লোর।\nদেহেতে পুলক,\nউদিত হইবে,\nপ্রেমেতে করিবে ভোর॥",
+   "গদ গদ বাণী,\nমুখে বাহিরিবে,\nকাঁপিবে শরীর মম।\nঘর্ম্ম মুহুর্মুহু,\nবিবর্ণ হইবে,\nস্তম্ভিত প্রলয়-সম॥",
+   "নিষ্কপটে হেন,\nদশা কবে হ’বে,\nনিরন্তর নাম গা’ব।\nআবেশে রহিয়া,\nদেহযাত্রা করি’,\nতোমার করুণা পা’ব॥"
+  ],
+  "iast": [
+   "gurudeva! kabe mora sei dina ha’be\nmana sthira kari’,\nnirjane basiyā,\nkṛṣṇanāma gā’ba yabe\nsaṁsāra-phukāra,\nkāṇe nā paśibe,\ndeha-roga dūre ra’be",
+   "hare kṛṣṇa bali’,\ngāhite gāhite,\nnayane bahibe lora\ndehete pulaka,\nudita haibe,\npremete karibe bhora",
+   "gada gada vāṇī,\nmukhe bāhiribe,\nkā̃pibe śarīra mama\ngharma muhurmuhu,\nvivarṇa haibe,\nstambhita pralaya-sama",
+   "niṣkapaṭe hena,\ndaśā kabe ha’be,\nnirantara nāma gā’ba\nāveśe rahiyā,\ndehayātrā kari’,\ntomāra karuṇā pā’ba"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 28, October 1930",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 28, октябрь 1930 года"
+  },
   "en": [
    "Gurudeva!\nWhen will that day be mine!\nWhen composing my mind, seated in seclusion,\nThe Name of Krishna I will sing.\nThe tumult of the world will not penetrate the ear\nAnd malady of body will keep afar.",
    "As I say ‘Hare Krishna’, by chanting the song\nTears will flow in my eyes;\nThe horripilation of joy will manifest on the body\nAnd overwhelm with love.",
    "Voice pressed at the throat will issue from the mouth.\nMy body will tremble;\nSweating every moment, pallor will appear\nAnd death-like stupor.",
    "Oh! When without guile, such will be my state\nI will constantly sing the Name!\nRemaining pervaded within, performing the functions of body,\nI will gain thy mercy."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 28, October 1930",
-   "ru": "The Harmonist, том 28, октябрь 1930 года"
-  }
+  ]
  },
  "saranagati-45": {
+  "bn": [
+   "গুরুদেব! কবে তব করুণা প্রকাশে।\nশ্রীগৌরাঙ্গলীলা,\nহয় নিত্যতত্ত্ব,\nএই দৃঢ় বিশ্বাসে।\nহরি হরি বলি’,\nগোদ্রুম-কাননে,\nভ্রমিব দর্শন-আশে॥",
+   "নিতাই, গৌরাঙ্গ,\nঅদ্বৈত, শ্রীবাস,\nগদাধর পঞ্চজন।\nকৃষ্ণনাম-রসে,\nভাসা’বে জগৎ,\nকরি’ মহাসংকীর্ত্তন॥",
+   "নর্ত্তন-বিলাস,\nমৃদঙ্গ-বাদন,\nশুনিব আপন কাণে।\nদেখিয়া দেখিয়া,\nসে লীলা-মাধুরী,\nভাসিব প্রেমের বানে॥",
+   "না দেখি’ আবার,\nসে লীলা-রতন,\nকাঁদি হা গৌরাঙ্গ বলি’।\nআমারে বিষয়ী,\nপাগল বলিয়া,\nঅঙ্গেতে দিবেক ধূলি॥"
+  ],
+  "iast": [
+   "gurudeva! kabe tava karuṇā prakāśe\nśrīgaurāṅgalīlā,\nhaya nityatattva,\nei dṛḍha viśvāse\nhari hari bali’,\ngodruma-kānane,\nbhramiba darśana-āśe",
+   "nitāi, gaurāṅga,\nadvaita, śrīvāsa,\ngadādhara pañcajana\nkṛṣṇanāma-rase,\nbhāsā’be jagat,\nkari’ mahāsaṁkīrtana",
+   "nartana-vilāsa,\nmṛdaṅga-vādana,\nśuniba āpana kāṇe\ndekhiyā dekhiyā,\nse līlā-mādhurī,\nbhāsiba premera bāne",
+   "nā dekhi’ ābāra,\nse līlā-ratana,\nkā̃di hā gaurāṅga bali’\nāmāre viṣayī,\npāgala baliyā,\naṅgete dibeka dhūli"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 28, October 1930",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 28, октябрь 1930 года"
+  },
   "en": [
    "Gurudeva!\nWhen by the manifestation of thy mercy,\nThe Pastimes of Sri Gauranga are eternal verities\nIn this firm conviction,\nReciting the Name of Hari, ’mid the garden of Godruma,\nI will roam for their sight.",
    "Nitai, Gauranga, Advaita, Sribas,\nGadadhar, all five,\nBy the liquid sweetness of the Name of Krishna, overflood the world,\nSinging the high chant in unison.",
    "The Pastime of dance, playing on the Mridanga,\nI will hear with my own ears;\nBy the constant vision of the Beauty of that Leela,\nI will be borne on the flood-tide of love.",
    "And presently again missing the sight of the treasure of that Pastime\nAs I weep and cry aloud the Name of Gauranga,\nThe worldlings proclaiming me mad\nWill throw the dust at my body."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 28, October 1930",
-   "ru": "The Harmonist, том 28, октябрь 1930 года"
-  }
+  ]
  },
  "saranagati-46": {
+  "bn": [
+   "কবে গৌর-বনে,\nসুরধুনী-তটে,\nহা রাধে হা কৃষ্ণ বলে’।\nকাঁদিয়া বেড়া’ব,\nদেহ-সুখ ছাড়ি’,\nনানা লতা-তরুতলে॥",
+   "শ্বপচ-গৃহেতে,\nমাগিয়া খাইব,\nপিব সরস্বতী-জল।\nপুলিনে পুলিনে,\nগড়াগড়ি দিব,\nকরি’ কৃষ্ণ-কোলাহল॥",
+   "ধামবাসী জনে,\nপ্রণতি করিয়া,\nমাগিব কৃপার লেশ।\nবৈষ্ণব-চরণ-\nরেণু গায় মাখি’,\nধরি অবধূত-বেশ॥",
+   "গৌড়-ব্রজ-জনে,\nভেদ না দেখিব,\nহইব বরজবাসী।\nধামের স্বরূপ,\nস্ফুরিবে নয়নে,\nহইব রাধার দাসী॥"
+  ],
+  "iast": [
+   "kabe gaura-vane,\nsuradhunī-taṭe,\nhā rādhe hā kṛṣṇa bale’\nkā̃diyā beḍā’ba,\ndeha-sukha chāḍi’,\nnānā latā-tarutale",
+   "śvapaca-gṛhete,\nmāgiyā khāiba,\npiba sarasvatī-jala\npuline puline,\ngaḍāgaḍi diba,\nkari’ kṛṣṇa-kolāhala",
+   "dhāmavāsī jane,\npraṇati kariyā,\nmāgiba kṛpāra leśa\nvaiṣṇava-caraṇa-\nreṇu gāya mākhi’,\ndhari avadhūta-veśa",
+   "gauḍa-vraja-jane,\nbheda nā dekhiba,\nhaiba varajavāsī\ndhāmera svarūpa,\nsphuribe nayane,\nhaiba rādhāra dāsī"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 28, October 1930",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 28, октябрь 1930 года"
+  },
   "en": [
    "When in the wood-lands of Gaura, by the bank of the celestial stream\nWith the cry of ‘Oh Krishna, Oh Radha!’\nShall I roam weeping, renouncing the pleasures of the body,\nUnder all diverse creepers and Trees?",
    "At the homes of the basest by begging I will feed,\nSip the water of the Saraswati,\nFrom bank to bank I will roll on the ground\nWith the tumult of cry of Krishna?",
    "To the denizens of the Abode of God making obeisance\nI will beg for the trace of mercy:\nWith the particles of dust from the feet of the Vaishnabas anointing my body,\nAssuming the garb of the wholly free?",
    "The denizens of Braja and Gauda I will not deem as different,\nI will be a dweller of Braja;\nDhama’s own beauty will manifest to the eye,\nI will be the handmaid of Radha!"
-  ],
-  "source": {
-   "en": "The Harmonist, volume 28, October 1930",
-   "ru": "The Harmonist, том 28, октябрь 1930 года"
-  }
+  ]
  },
  "thakur-haridas-verses-on-the-samadhi": {
   "own": [
@@ -183,6 +331,28 @@
   }
  },
  "saranagati-01": {
+  "bn": [
+   "শ্রীকৃষ্ণচৈতন্য প্রভু জীবে দয়া করি’।\nস্বপার্ষদ স্বীয় ধাম সহ অবতরি’॥",
+   "অত্যন্ত দুর্ল্লভ প্রেম করিবারে দান।\nশিখায় শরণাগতি ভকতের প্রাণ॥",
+   "দৈন্য আত্মনিবেদন গোপ্তৃত্বে বরণ।\nঅবশ্য রক্ষিবে কৃষ্ণ বিশ্বাস পালন॥",
+   "ভক্তি-অনুকূলমাত্র কার্য্যের স্বীকার।\nভক্তি-প্রতিকূল-ভাব-বর্জ্জনাঙ্গীকার॥",
+   "ষড়ঙ্গ শরণাগতি হইবে যাঁহার।\nতাঁহার প্রার্থনা শুনে শ্রীনন্দকুমার॥",
+   "রূপসনাতন-পদে দন্তে তৃণ করি’।\nভকতিবিনোদ পড়ে দুহুঁ পদ ধরি’॥",
+   "কাঁদিয়া কাঁদিয়া বলে আমি ত’ অধম।\nশিখায়ে শরণাগতি কর হে উত্তম॥"
+  ],
+  "iast": [
+   "śrīkṛṣṇacaitanya prabhu jīve dayā kari’\nsvapārṣada svīya dhāma saha avatari’",
+   "atyanta durlabha prema karibāre dāna\nśikhāya śaraṇāgati bhakatera prāṇa",
+   "dainya ātmanivedana goptṛtve varaṇa\navaśya rakṣibe kṛṣṇa viśvāsa pālana",
+   "bhakti-anukūlamātra kāryera svīkāra\nbhakti-pratikūla-bhāva-varjanāṅgīkāra",
+   "ṣaḍaṅga śaraṇāgati haibe yā̃hāra\ntā̃hāra prārthanā śune śrīnandakumāra",
+   "rūpasanātana-pade dante tṛṇa kari’\nbhakativinoda paḍe duhũ pada dhari’",
+   "kā̃diyā kā̃diyā bale āmi ta’ adhama\nśikhāye śaraṇāgati kara he uttama"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 25, July 1927",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 25, июль 1927 года"
+  },
   "en": [
    "Sree Krishna Chaitanya, the Supreme Lord, out of Divine Pity for jiva,\nWith His Own Associates and his Own Abode descending",
    "The Love of God that can only be obtained with the utmost difficulty to give freely away,\nTeaches to take refuge in Him; resignation, that is the very life of the devotee.",
@@ -191,13 +361,31 @@
    "In these sixfold ways, whoever takes refuge in Him,\nHis prayer reaches the ears of the Gracious Child of Nanda.",
    "At the feet of Rupa and Sanatana holding the straw between the teeth\nFalls Bhaktivinode clasping both the feet with his hands",
    "Crying all the while as he says: ‘I am the vilest I do realise,\nTeach thou me resignation and make me the worthiest.’"
-  ],
-  "source": {
-   "en": "The Harmonist, volume 25, July 1927",
-   "ru": "The Harmonist, том 25, июль 1927 года"
-  }
+  ]
  },
  "saranagati-02": {
+  "bn": [
+   "ভুলিয়া তোমারে,\nসংসারে আসিয়া,\nপেয়ে নানাবিধ ব্যথা।\nতোমার চরণে,\nআসিয়াছি আমি,\nবলিব দুঃখের কথা॥",
+   "জননী-জঠরে,\nছিলাম যখন,\nবিষম বন্ধনপাশে।\nএকবার প্রভু,\nদেখা দিয়া মোরে,\nবঞ্চিলে এ দীন দাসে॥",
+   "তখন ভাবিনু,\nজনম পাইয়া,\nকরিব ভজন তব।\nজনম হইল,\nপড়ি’ মায়া-জালে,\nনা হইল জ্ঞান-লব॥",
+   "আদরের ছেলে,\nস্বজনের কোলে,\nহাঁসিয়া কাটানু কাল।\nজনক-জননী-\nস্নেহেতে ভুলিয়া,\nসংসার লাগিল ভাল॥",
+   "ক্রমে দিন দিন,\nবালক হইয়া,\nখেলিনু বালক-সহ।\nআর কিছু দিনে,\nজ্ঞান উপজিল,\nপাঠ পড়ি অহরহঃ॥",
+   "বিদ্যার গৌরবে,\nভ্রমি দেশে দেশে,\nধন উপার্জ্জন করি।\nস্বজন পালন,\nকরি একমনে,\nভুলিনু তোমারে হরি॥",
+   "বার্দ্ধক্যে এখন,\nভকতিবিনোদ,\nকাঁদিয়া কাতর অতি।\nনা ভজিয়া তোরে,\nদিন বৃথা গেল,\nএখন কি হবে গতি॥"
+  ],
+  "iast": [
+   "bhuliyā tomāre,\nsaṁsāre āsiyā,\npeye nānāvidha vyathā\ntomāra caraṇe,\nāsiyāchi āmi,\nbaliba duḥkhera kathā",
+   "jananī-jaṭhare,\nchilāma yakhana,\nviṣama bandhanapāśe\nekabāra prabhu,\ndekhā diyā more,\nvañcile e dīna dāse",
+   "takhana bhāvinu,\njanama pāiyā,\nkariba bhajana tava\njanama haila,\npaḍi’ māyā-jāle,\nnā haila jñāna-laba",
+   "ādarera chele,\nsvajanera kole,\nhā̃siyā kāṭānu kāla\njanaka-jananī-\nsnehete bhuliyā,\nsaṁsāra lāgila bhāla",
+   "krame dina dina,\nbālaka haiyā,\nkhelinu bālaka-saha\nāra kichu dine,\njñāna upajila,\npāṭha paḍi aharahaḥ",
+   "vidyāra gaurave,\nbhrami deśe deśe,\ndhana upārjana kari\nsvajana pālana,\nkari ekamane,\nbhulinu tomāre hari",
+   "vārdhakye ekhana,\nbhakativinoda,\nkā̃diyā kātara ati\nnā bhajiyā tore,\ndina vṛthā gela,\nekhana ki habe gati"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 25, July 1927",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 25, июль 1927 года"
+  },
   "en": [
    "Forgetting thyself, coming into this world,\nHaving suffered manifold pain.\nAt Thy feet have I come,\nThee I shall tell my sorrows:",
    "In mother’s womb while I lay\nIn the deadly fetters of bondage,\nFor once, Oh Lord, showing Thyself to me\nDidst Thou abandon Thy poor servant.",
@@ -206,13 +394,29 @@
    "By slow degrees day by day, growing up as a boy\nWith other boys did I play.\nIn a few more days the pow’r of understanding was aroused\nI conned my lessons night and day.",
    "In the pride of learning I journeyed to many a place,\nEarning wealth,\nSupporting kindred with all my heart,\nHari, Thee I forgot.",
    "Now in old age Bhaktivinode\nCrying feels so sad;\nNot worshipping Thee the days passed in vain,\nWhat help is there now?"
-  ],
-  "source": {
-   "en": "The Harmonist, volume 25, July 1927",
-   "ru": "The Harmonist, том 25, июль 1927 года"
-  }
+  ]
  },
  "saranagati-03": {
+  "bn": [
+   "বিদ্যার বিলাসে,\nকাটাইনু কাল,\nপরম সাহসে আমি।\nতোমার চরণ,\nনা ভজিনু কভু,\nএখন শরণ তুমি॥",
+   "পড়িতে পড়িতে,\nভরসা বাড়িল,\nজ্ঞানে গতি হবে মানি।\nসে আশা বিফল,\nসে জ্ঞান দুর্ব্বল,\nসে জ্ঞান অজ্ঞান জানি॥",
+   "জড়বিদ্যা যত,\nমায়ার বৈভব,\nতোমার ভজনে বাধা।\nমোহ জনমিয়া,\nঅনিত্য সংসারে,\nজীবকে করয়ে গাধা॥",
+   "সেই গাধা হ’য়ে,\nসংসারের বোঝা,\nবহিনু অনেক কাল।\nবার্দ্ধক্যে এখন,\nশক্তির অভাবে,\nকিছু নাহি লাগে ভাল॥",
+   "জীবনযাতনা,\nহইল এখন,\nসে বিদ্যা অবিদ্যা ভেল।\nঅবিদ্যার জ্বালা,\nঘটিল বিষম,\nসে বিদ্যা হইল শেল॥",
+   "তোমার চরণ,\nবিনা কিছু ধন,\nসংসারে না আছে আর।\nভকতিবিনোদ,\nজড়বিদ্যা ছাড়ি’,\nতুয়া পদ করে সার॥"
+  ],
+  "iast": [
+   "vidyāra vilāse,\nkāṭāinu kāla,\nparama sāhase āmi\ntomāra caraṇa,\nnā bhajinu kabhu,\nekhana śaraṇa tumi",
+   "paḍite paḍite,\nbharasā bāḍila,\njñāne gati habe māni\nse āśā viphala,\nse jñāna durbala,\nse jñāna ajñāna jāni",
+   "jaḍavidyā yata,\nmāyāra vaibhava,\ntomāra bhajane bādhā\nmoha janamiyā,\nanitya saṁsāre,\njīvake karaye gādhā",
+   "sei gādhā ha’ye,\nsaṁsārera bojhā,\nbahinu aneka kāla\nvārdhakye ekhana,\nśaktira abhāve,\nkichu nāhi lāge bhāla",
+   "jīvanayātanā,\nhaila ekhana,\nse vidyā avidyā bhela\navidyāra jvālā,\nghaṭila viṣama,\nse vidyā haila śela",
+   "tomāra caraṇa,\nvinā kichu dhana,\nsaṁsāre nā āche āra\nbhakativinoda,\njaḍavidyā chāḍi’,\ntuyā pada kare sāra"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 25, August 1927",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 25, август 1927 года"
+  },
   "en": [
    "In pleasures of learning I spent the time\nIn highest confidence;\nI never served Thy Feet;\nThou art the Refuge now.",
    "As intently my studies I pursued\nHope increased;\nKnowledge was the path, I thought.\nThe hope was unfulfilled,\nThe knowledge proved weak;\nThat knowledge was ignorance, I now know.",
@@ -220,13 +424,29 @@
    "Turned such an ass, the load of the world\nOn my back I carried long;\nIn old age, for want of power to enjoy;\nNothing now pleases me.",
    "Life is become misery now;\nThe knowledge has proved untrue;\nThe torment of untruth has grown intolerable;\nThe learning is now the pointed shaft.",
    "Except Thy Feet there is no other treasure\nIn the world;\nBhaktivinode, quitting his hold of worldly knowledge,\nNow only values Thy Feet."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 25, August 1927",
-   "ru": "The Harmonist, том 25, август 1927 года"
-  }
+  ]
  },
  "saranagati-04": {
+  "bn": [
+   "যৌবনে যখন,\nধন-উপার্জ্জনে,\nহইনু বিপুল কামী।\nধরম স্মরিয়া,\nগৃহিণীর কর,\nধরিনু তখন আমি॥",
+   "সংসার পাতা’য়ে,\nতাহার সহিত,\nকালক্ষয় কৈনু কত।\nবহু সুত-সুতা,\nজনম লভিল,\nমরমে হইনু হত॥",
+   "সংসারের ভার,\nবাড়ে দিনে দিনে,\nঅচল হইল গতি।\nবার্দ্ধক্য আসিয়া,\nঘেরিল আমারে,\nঅস্থির হইল মতি॥",
+   "পীড়ায় অস্থির,\nচিন্তায় জ্বরিত,\nঅভাবে জ্বলিত চিত।\nউপায় না দেখি,\nঅন্ধকারময়,\nএখন হ’য়েছি ভীত॥",
+   "সংসার-তটিনী-\nস্রোত নহে শেষ,\nমরণ নিকটে ঘোর।\nসব সমাপিয়া,\nভজিব তোমায়,\nএ আশা বিফল মোর॥",
+   "এবে শুন প্রভু,\nআমি গতিহীন,\nভকতিবিনোদ কয়।\nতব কৃপা বিনা,\nসকলি নিরাশা,\nদেহ’ মোরে পদাশ্রয়॥"
+  ],
+  "iast": [
+   "yauvane yakhana,\ndhana-upārjane,\nhainu vipula kāmī\ndharama smariyā,\ngṛhiṇīra kara,\ndharinu takhana āmi",
+   "saṁsāra pātā’ye,\ntāhāra sahita,\nkālakṣaya kainu kata\nbahu suta-sutā,\njanama labhila,\nmarame hainu hata",
+   "saṁsārera bhāra,\nbāḍe dine dine,\nacala haila gati\nvārdhakya āsiyā,\ngherila āmāre,\nasthira haila mati",
+   "pīḍāya asthira,\ncintāya jvarita,\nabhāve jvalita cita\nupāya nā dekhi,\nandhakāramaya,\nekhana ha’yechi bhīta",
+   "saṁsāra-taṭinī-\nsrota nahe śeṣa,\nmaraṇa nikaṭe ghora\nsaba samāpiyā,\nbhajiba tomāya,\ne āśā viphala mora",
+   "ebe śuna prabhu,\nāmi gatihīna,\nbhakativinoda kaya\ntava kṛpā vinā,\nsakali nirāśā,\ndeha’ more padāśraya"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 25, October 1927",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 25, октябрь 1927 года"
+  },
   "en": [
    "When in youth for earning money\nI felt a boundless ambition.\nBy the rites of religion my help-mate’s hand\nI did espouse;",
    "Setting up a home in her company\nMy time long I spent;\nMany a son and daughter were born.\nMy spirit was broken utterly.",
@@ -234,13 +454,29 @@
    "Worried by disease, racked by cares,\nMy heart scared by every want,\nSeeing no way in utter darkness\nI am now oppressed with fear.",
    "The world’s strong current does not abate.\nThe terror of death is nigh:\n‘After finishing worldly duties I shall worship Thee,’\nThat hope is vain!",
    "“Now hearken, O Lord, I am utterly helpless,”\nBhaktivinode says,\n“Without Thy mercy all is despair,\nI now crave the shelter of Thy feet.”"
-  ],
-  "source": {
-   "en": "The Harmonist, volume 25, October 1927",
-   "ru": "The Harmonist, том 25, октябрь 1927 года"
-  }
+  ]
  },
  "saranagati-05": {
+  "bn": [
+   "আমার জীবন,\nসদা পাপে রত,\nনাহিক পুণ্যের লেশ।\nপরেরে উদ্বেগ,\nদিয়াছি যে কত,\nদিয়াছি জীবেরে ক্লেশ॥",
+   "নিজ সুখ লাগি’,\nপাপে নাহি ডরি,\nদয়াহীন স্বার্থপর।\nপর সুখে দুঃখী,\nসদা মিথ্যাভাষী,\nপরদুঃখ সুখকর॥",
+   "অশেষ কামনা,\nহৃদি মাঝে মোর,\nক্রোধী দম্ভপরায়ণ।\nমদমত্ত সদা,\nবিষয়ে মোহিত,\nহিংসাগর্ব্ব-বিভূষণ॥",
+   "নিদ্রালস্য-হত,\nসুকার্য্যে বিরত,\nঅকার্য্যে উদ্যোগী আমি।\nপ্রতিষ্ঠা লাগিয়া,\nশাঠ্য আচরণ,\nলোভহত সদা কামী॥",
+   "এ হেন দুর্জ্জন,\nসজ্জন-বর্জ্জিত,\nঅপরাধী নিরন্তর।\nশুভকার্য্যশূন্য,\nসদানর্থমনাঃ,\nনানা দুঃখে জর জর॥",
+   "বার্দ্ধক্যে এখন,\nউপায়বিহীন,\nতা’তে দীন অকিঞ্চন।\nভকতিবিনোদ,\nপ্রভুর চরণে,\nকরে দুঃখ নিবেদন॥"
+  ],
+  "iast": [
+   "āmāra jīvana,\nsadā pāpe rata,\nnāhika puṇyera leśa\nparere udvega,\ndiyāchi ye kata,\ndiyāchi jīvere kleśa",
+   "nija sukha lāgi’,\npāpe nāhi ḍari,\ndayāhīna svārthapara\npara sukhe duḥkhī,\nsadā mithyābhāṣī,\nparaduḥkha sukhakara",
+   "aśeṣa kāmanā,\nhṛdi mājhe mora,\nkrodhī dambhaparāyaṇa\nmadamatta sadā,\nviṣaye mohita,\nhiṁsāgarva-vibhūṣaṇa",
+   "nidrālasya-hata,\nsukārye virata,\nakārye udyogī āmi\npratiṣṭhā lāgiyā,\nśāṭhya ācaraṇa,\nlobhahata sadā kāmī",
+   "e hena durjana,\nsajjana-varjita,\naparādhī nirantara\nśubhakāryaśūnya,\nsadānarthamanāḥ,\nnānā duḥkhe jara jara",
+   "vārdhakye ekhana,\nupāyavihīna,\ntā’te dīna akiñcana\nbhakativinoda,\nprabhura caraṇe,\nkare duḥkha nivedana"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 25, October 1927",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 25, октябрь 1927 года"
+  },
   "en": [
    "My life\nIs ever given to sin.\nIn it there is not a particle of good;\nTorment to others\nMuch have I caused;\nI have pained all jivas.",
    "For my own pleasure\nI was never afraid of sinning,\nSelfish and devoid of pity as I am.\nDejected by happiness of others,\nAlways untruthful,\nThe misery of others has been my delight.",
@@ -248,38 +484,80 @@
    "Ruined by sleep and idleness,\nAbstaining from all good works,\nI am ever most zealous in evil deeds.\nFor the sake of worldly fame\nAn adept in the practice of duplicity,\nA covetous victim of greed am I.",
    "Even such a sinner,\nShunned by all the good,\nAnd a constant offender, I am.\nVoid of all good work.\nAlways evilly disposed\nAnd poisoned with various misery.",
    "Now in old age,\nBereft of all help,\nHumbled and hoping naught,\nBhaktivinode\nAt the feet of the Lord\nTells his grief."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 25, October 1927",
-   "ru": "The Harmonist, том 25, октябрь 1927 года"
-  }
+  ]
  },
  "saranagati-06": {
+  "bn": [
+   "(প্রভু হে!) শুন মোর দুঃখের কাহিনী।\nবিষয়-হলাহল,\nসুধাভানে পিয়লুঁ,\nআব্ অবসান দিনমণি॥",
+   "খেলারসে শৈশব,\nপড়ইতে কৈশোর,\nগোঁয়াওলুঁ না ভেল বিবেক।\nভোগবশে যৌবনে,\nঘর পাতি’ বসিলুঁ,\nসুত-মিত বাড়ল অনেক॥",
+   "বৃদ্ধকাল আওল,\nসব সুখ ভাগল,\nপীড়া-বশে হইনু কাতর।\nসর্ব্বেন্দ্রিয় দুর্ব্বল,\nক্ষীণ কলেবর,\nভোগাভাবে দুঃখিত অন্তর॥",
+   "জ্ঞান-লব-হীন,\nভক্তিরসে বঞ্চিত,\nআর মোর কি হবে উপায়।\nপতিতবন্ধু তুহুঁ,\nপতিতাধম হাম,\nকৃপায় উঠাও তব পায়॥",
+   "বিচারিতে আবহি,\nগুণ নাহি পাওবি,\nকৃপা কর, ছোড়ত বিচার।\nতব পদ-পঙ্কজ-\nসীধু পিবাওত,\nভকতিবিনোদে কর পার॥"
+  ],
+  "iast": [
+   "(prabhu he!) śuna mora duḥkhera kāhinī\nviṣaya-halāhala,\nsudhābhāne piyalũ,\nāb avasāna dinamaṇi",
+   "khelārase śaiśava,\npaḍaite kaiśora,\ngõyāolũ nā bhela viveka\nbhogavaśe yauvane,\nghara pāti’ basilũ,\nsuta-mita bāḍala aneka",
+   "vṛddhakāla āola,\nsaba sukha bhāgala,\npīḍā-vaśe hainu kātara\nsarvendriya durbala,\nkṣīṇa kalevara,\nbhogābhāve duḥkhita antara",
+   "jñāna-laba-hīna,\nbhaktirase vañcita,\nāra mora ki habe upāya\npatitabandhu tuhũ,\npatitādhama hāma,\nkṛpāya uṭhāo tava pāya",
+   "vicārite ābahi,\nguṇa nāhi pāobi,\nkṛpā kara, choḍata vicāra\ntava pada-paṅkaja-\nsīdhu pibāota,\nbhakativinode kara pāra"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 25, October 1927",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 25, октябрь 1927 года"
+  },
   "en": [
    "Hear, O Lord, the tale of my sorrows—\nThe poison of worldly enjoyment\nI have sipped, pretending it was the nectar;\nBut now the sun is setting.",
    "In the diversions of play my childhood,\nMy boyhood in studies, I wasted;\nThere arose no consciousness of good in me.\nFor enjoying my youth,\nI devised a home and settled down in it;\nChildren and friends did fast multiply.",
    "Old age soon arrived,\nAll joys departed;\nWith disease I was smitten down.\nThe senses lost their vigour,\nThe body grew feeble,\nThe heart was sad lacking enjoyment.",
    "Devoid of a particle of true knowledge,\nMissing the elixir of devotion,\nWhat help is there for me?\nThou art the Friend of the fallen;\nI am the worst of sinners;\nIn mercy lift me to Thy feet.",
    "Judging me\nThou wilt find no good;\nHave pity, judge me not!\nThe nectar of Thy lotus feet\nMake me taste;\nDo Thou deliver Bhaktivinode."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 25, October 1927",
-   "ru": "The Harmonist, том 25, октябрь 1927 года"
-  }
+  ]
  },
  "saranagati-07": {
+  "bn": [
+   "প্রভু হে! তুয়া পদে এ মিনতি মোর।\nতুয়া পদপল্লব,\nত্যজত মরুমন,\nবিষম বিষয়ে ভেল ভোর॥",
+   "উঠয়িতে তাকত,\nপুন নাহি মিলই,\nঅনুদিন করহুঁ হুতাশ।\nদীনজন-নাথ,\nতুহুঁ কহায়সি,\nতোমারি চরণ মম আশ॥",
+   "ঐছন দীনজন,\nকঁহি নাহি মিলই,\nতুহুঁ মোরে কর পরসাদ।\nতুয়া জন-সঙ্গে,\nতুয়া কথারঙ্গে,\nছাড়হুঁ সকল পরমাদ॥",
+   "তুয়া ধাম-মাহে,\nতুয়া নাম গাওত,\nগোঁয়ায়বুঁ দিবানিশি আশ।\nতুয়া পদছায়া,\nপরম সুশীতল,\nমাগে ভকতিবিনোদ দাস॥"
+  ],
+  "iast": [
+   "prabhu he! tuyā pade e minati mora\ntuyā padapallava,\ntyajata marumana,\nviṣama viṣaye bhela bhora",
+   "uṭhayite tākata,\npuna nāhi milai,\nanudina karahũ hutāśa\ndīnajana-nātha,\ntuhũ kahāyasi,\ntomāri caraṇa mama āśa",
+   "aichana dīnajana,\nkãhi nāhi milai,\ntuhũ more kara parasāda\ntuyā jana-saṅge,\ntuyā kathāraṅge,\nchāḍahũ sakala paramāda",
+   "tuyā dhāma-māhe,\ntuyā nāma gāota,\ngõyāyabũ divāniśi āśa\ntuyā padachāyā,\nparama suśītala,\nmāge bhakativinoda dāsa"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 25, October 1927",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 25, октябрь 1927 года"
+  },
   "en": [
    "Lord, this is my prayer at Thy feet:\nThe twigs of Thy holy feet\nMy desert mind not seeking\nWas enamoured at stony worldliness.",
    "The strength to rise again\nI am unable to attain;\nMourning I pass my days.\nLord of the humble\nThou art called;\nThy feet I beseech.",
    "Baseness such as mine\nNowhere else is to be found;\nGive me Thy grace.\nIn the company of Thy own,\nIn the pleasures of Thy talk,\nI shall give up all evil.",
    "In Thy abode,\nSinging Thy Name,\nTo spend night and day is my hope.\nFor the shade of Thy feet,\nMost deliciously cool,\nPrays Thy servant, Bhaktivinode."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 25, October 1927",
-   "ru": "The Harmonist, том 25, октябрь 1927 года"
-  }
+  ]
  },
  "saranagati-08": {
+  "bn": [
+   "(প্রভু হে!)\nএমন দুর্ম্মতি,\nসংসার ভিতরে,\nপড়িয়া আছিনু আমি।\nতব নিজ জন,\nকোন মহাজনে,\nপাঠাইয়া দিলে তুমি॥",
+   "দয়া করি’ মোরে,\nপতিত দেখিয়া,\nকহিল আমারে গিয়া।\nওহে দীনজন,\nশুন ভাল কথা,\nউল্লসিত হ’বে হিয়া॥",
+   "তোমারে তারিতে,\nশ্রীকৃষ্ণচৈতন্য,\nনবদ্বীপে অবতার।\nতোমা হেন কত,\nদীন হীন জনে,\nকরিলেন ভবপার॥",
+   "বেদের প্রতিজ্ঞা,\nরাখিবার তরে,\nরুক্মবর্ণ বিপ্রসুত।\nমহাপ্রভু নামে,\nনদীয়া মাতায়,\nসঙ্গে ভাই অবধূত॥",
+   "নন্দসুত যিনি,\nচৈতন্য গোসাঞী,\nনিজ নাম করি’ দান।\nতারিল জগৎ,\nতুমিও যাইয়া,\nলহ নিজ পরিত্রাণ॥",
+   "সে কথা শুনিয়া,\nআসিয়াছি নাথ,\nতোমার চরণতলে।\nভকতিবিনোদ,\nকাঁদিয়া কাঁদিয়া,\nআপন কাহিনী বলে॥"
+  ],
+  "iast": [
+   "(prabhu he!)\nemana durmati,\nsaṁsāra bhitare,\npaḍiyā āchinu āmi\ntava nija jana,\nkona mahājane,\npāṭhāiyā dile tumi",
+   "dayā kari’ more,\npatita dekhiyā,\nkahila āmāre giyā\nohe dīnajana,\nśuna bhāla kathā,\nullasita ha’be hiyā",
+   "tomāre tārite,\nśrīkṛṣṇacaitanya,\nnavadvīpe avatāra\ntomā hena kata,\ndīna hīna jane,\nkarilena bhavapāra",
+   "vedera pratijñā,\nrākhibāra tare,\nrukmavarṇa viprasuta\nmahāprabhu nāme,\nnadīyā mātāya,\nsaṅge bhāi avadhūta",
+   "nandasuta yini,\ncaitanya gosāñī,\nnija nāma kari’ dāna\ntārila jagat,\ntumio yāiyā,\nlaha nija paritrāṇa",
+   "se kathā śuniyā,\nāsiyāchi nātha,\ntomāra caraṇatale\nbhakativinoda,\nkā̃diyā kā̃diyā,\nāpana kāhinī bale"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 25, November 1927",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 25, ноябрь 1927 года"
+  },
   "en": [
    "With a mind so evil,\nIn the midst of this world,\nForsaken as I lay,\nThy Own servant,\nA superior person,\nThou didst send.",
    "Pitying me,\nFallen as I was,\nHe came to me and said,—\n‘Thou seem’st humble,\nListen to good words\nThat will cheer thy heart.",
@@ -287,37 +565,81 @@
    "‘The promise of the Vedas\nTo fulfill,\nThe Son of Brahman, of golden colour,\nBearing the Name of Mahaprabhu,\nFills with ecstasy Nadia\nIn company of the super-ascetic, His brother.",
    "‘The Supreme Lord Chaitanya,\nWho is no other than the Son of Nanda,\nBy the free gift of His Own Name,\nHas wrought the deliverance of the world,\nGo thou also\nAnd receive thy salvation.’",
    "‘Hearing those words\nI have come, O Lord,\nFor the shelter of Thy feet,’\nBhakti-vinode,\nCrying out in grief,\nNarrates the story of himself."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 25, November 1927",
-   "ru": "The Harmonist, том 25, ноябрь 1927 года"
-  }
+  ]
  },
  "saranagati-09": {
+  "bn": [
+   "না করলুঁ করম,\nগেয়ান নাহি ভেল,\nনা সেবিলুঁ চরণ তোহার।\nজড়সুখে মাতিয়া,\nআপনকু বঞ্চই,\nপেখহুঁ চৌদিশ আন্ধিয়ার॥",
+   "তুহুঁ নাথ করুণানিদান।\nতুয়া পদপঙ্কজে,\nআত্ম সমর্পিলুঁ,\nমোরে কৃপা করবি বিধান॥",
+   "প্রতিজ্ঞা তোহার ঐ,\nযো শরণাগত,\nনাহি সো জানব পরমাদ।\nসো হাম দুষ্কৃতি,\nগতি না হেরই আন,\nআব্ মাগোঁ তুয়া পরসাদ॥",
+   "আন মনোরথ,\nনিঃশেষ ছোড়ত,\nকব্ হাম হউবুঁ তোহারা।\nনিত্য সেব্য তুহুঁ,\nমুঞি নিত্য-সেবক,\nভকতিবিনোদ ভাব সারা॥"
+  ],
+  "iast": [
+   "nā karalũ karama,\ngeyāna nāhi bhela,\nnā sevilũ caraṇa tohāra\njaḍasukhe mātiyā,\nāpanaku vañcai,\npekhahũ caudiśa āndhiyāra",
+   "tuhũ nātha karuṇānidāna\ntuyā padapaṅkaje,\nātma samarpilũ,\nmore kṛpā karabi vidhāna",
+   "pratijñā tohāra ai,\nyo śaraṇāgata,\nnāhi so jānaba paramāda\nso hāma duṣkṛti,\ngati nā herai āna,\nāb māgõ tuyā parasāda",
+   "āna manoratha,\nniḥśeṣa choḍata,\nkab hāma haubũ tohārā\nnitya sevya tuhũ,\nmuñi nitya-sevaka,\nbhakativinoda bhāva sārā"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 25, December 1927",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 25, декабрь 1927 года"
+  },
   "en": [
    "I have done no good,\nI have had no knowledge,\nI have never worshipped Thy feet;\nGiven to worldly pleasures,\nSelf-deceived,\nI am now encompassed by darkness on every side.",
    "Thou, O Lord, art the Fountain of mercy:\nAt Thy lotus feet\nI surrender my soul.\nMay Thou afford to be kind!",
    "This is Thy promise,—\nHe who seeks Thy protection\nNo harm will know;\nSinner as I am,\nFinding no other way,\nI now beg for Thy favour.",
    "Every other desire\nWholly discarding,\nO, when shall I be Thine!\nThou art the eternal Master,\nI am Thy eternal servant,—\nThis is the sum of Bhakti-vinode’s musings."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 25, December 1927",
-   "ru": "The Harmonist, том 25, декабрь 1927 года"
-  }
+  ]
  },
  "saranagati-10": {
+  "bn": [
+   "(প্রাণেশ্বর!) কহবুঁ কি সরম কি বাত্।\nঐছন পাপ নাহি,\nযো হাম ন করলুঁ,\nসহস্র সহস্র বেরি নাথ॥",
+   "সোহি করম-ফল,\nভবে মোকে পেশই,\nদোখ দেওব আব্ কাহি।\nতখনক পরিণাম,\nকছু না বিচারণু,\nআব্ পছু তরইতে চাহি॥",
+   "দোখ বিচারই,\nতুহুঁ দণ্ড দেওবি,\nহাম ভোগ করবুঁ সংসার।\nকরত গতাগতি,\nভকতজন-সঙ্গে,\nমতি রহু চরণে তোহার॥",
+   "আপন চতুরপণ,\nতুয়া পদে সোঁপলুঁ,\nহৃদয়-গরব দূরে গেলা।\nদীন দয়াময়,\nতুয়া কৃপা নিরমল,\nভকতিবিনোদ আশা ভেলা॥"
+  ],
+  "iast": [
+   "(prāṇeśvara!) kahabũ ki sarama ki bāt\naichana pāpa nāhi,\nyo hāma na karalũ,\nsahasra sahasra beri nātha",
+   "sohi karama-phala,\nbhave moke peśai,\ndokha deoba āb kāhi\ntakhanaka pariṇāma,\nkachu nā vicāraṇu,\nāb pachu taraite cāhi",
+   "dokha vicārai,\ntuhũ daṇḍa deobi,\nhāma bhoga karabũ saṁsāra\nkarata gatāgati,\nbhakatajana-saṅge,\nmati rahu caraṇe tohāra",
+   "āpana caturapaṇa,\ntuyā pade sõpalũ,\nhṛdaya-garava dūre gelā\ndīna dayāmaya,\ntuyā kṛpā niramala,\nbhakativinoda āśā bhelā"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 25, January 1928",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 25, январь 1928 года"
+  },
   "en": [
    "(Lord of my life) How tell Thee the story of my shame!\nThere is no sin\nThat I did not commit\nThousands of times and more, O Lord.",
    "The fruit of those transgressions\nWeighs me down in this life,—\nWho is now to blame?\nAt the time knowing well,\nDeliberately I refused to consider the end,—\nYet now I want to be saved.",
    "According to the offence\nPunishment Thou wilt award.\nAnd I shall be put into the bondage of this world:\nEven so, through the cycle of those births,\nIn the company of Thy devotees,\nMay my mind ever repose at Thy feet.",
    "This wise, cunning, desire of mine\nI lay at Thy feet;\nThe pride of my heart is gone;\nKindest to the humble,\nThy un-alloyed mercy\nIs now Bhakti-vinode’s only hope."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 25, January 1928",
-   "ru": "The Harmonist, том 25, январь 1928 года"
-  }
+  ]
  },
  "saranagati-11": {
+  "bn": [
+   "মানস দেহ গেহ যো কিছু মোর।\nঅর্পিলুঁ তুয়া পদে নন্দকিশোর॥",
+   "সম্পদে বিপদে জীবনে মরণে।\nদায় মম গেলা, তুয়া ও-পদ বরণে॥",
+   "মারবি রাখবি যো ইচ্ছা তোহারা।\nনিত্যদাস প্রতি তুয়া অধিকারা॥",
+   "জন্মাওবি মোএ ইচ্ছা যদি তোর।\nভক্তগৃহে জনি জন্ম হউ মোর॥",
+   "কীটজন্ম হউ যথা তুয়া দাস।\nবহির্ম্মুখ ব্রহ্মজন্মে নাহি আশ॥",
+   "ভুক্তি-মুক্তিস্পৃহা-বিহীন যে ভক্ত।\nলভইতে তাঁক সঙ্গ অনুরক্ত॥",
+   "জনক জননী দয়িত তনয়।\nপ্রভু গুরু পতি তুহুঁ সর্ব্বময়॥",
+   "ভকতিবিনোদ কহে শুন কান।\nরাধানাথ তুহুঁ হামার পরাণ॥"
+  ],
+  "iast": [
+   "mānasa deha geha yo kichu mora\narpilũ tuyā pade nandakiśora",
+   "sampade vipade jīvane maraṇe\ndāya mama gelā, tuyā o-pada varaṇe",
+   "mārabi rākhabi yo icchā tohārā\nnityadāsa prati tuyā adhikārā",
+   "janmāobi moe icchā yadi tora\nbhaktagṛhe jani janma hau mora",
+   "kīṭajanma hau yathā tuyā dāsa\nbahirmukha brahmajanme nāhi āśa",
+   "bhukti-muktispṛhā-vihīna ye bhakta\nlabhaite tā̃ka saṅga anurakta",
+   "janaka jananī dayita tanaya\nprabhu guru pati tuhũ sarvamaya",
+   "bhakativinoda kahe śuna kāna\nrādhānātha tuhũ hāmāra parāṇa"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 25, January 1928",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 25, январь 1928 года"
+  },
   "en": [
    "Mind, body, family, whatever is mine,\nYouthful Son of Nanda, I tender at Thy feet.",
    "In weal and woe, in life and death,\nI am relieved of all anxiety, preferring those feet of Thine.",
@@ -327,13 +649,33 @@
    "I crave the boon of the society of Thy devotee\nWho is without a particle of desire for enjoyment or freedom from misery.",
    "All I find in Thee,—father, mother, lover, son,\nLord, preceptor, husband.",
    "“Hear, O Kan,” says Bhaktivinode,\n“Lord of Radha, Thou art my life.”"
-  ],
-  "source": {
-   "en": "The Harmonist, volume 25, January 1928",
-   "ru": "The Harmonist, том 25, январь 1928 года"
-  }
+  ]
  },
  "saranagati-12": {
+  "bn": [
+   "অহং মম শব্দ অর্থে যাহা কিছু হয়।\nঅর্পিলুঁ তোমার পদে ওহে দয়াময়॥",
+   "আমার আমি ত’ নাথ না রহিনু আর।\nএখন হইনু আমি কেবল তোমার॥",
+   "আমি-শব্দে দেহী জীব অহংতা ছাড়িল।\nত্বদীয়াভিমান আজি হৃদয়ে পশিল॥",
+   "আমার সর্ব্বস্ব দেহ গেহ অনুচর।\nভাই বন্ধু দারা সুত দ্রব্য দ্বার ঘর॥",
+   "সে সব হইল তব আমি হৈনু দাস।\nতোমার গৃহেতে এবে আমি করি বাস॥",
+   "তুমি গৃহস্বামী আমি সেবক তোমার।\nতোমার সুখেতে চেষ্টা এখন আমার॥",
+   "স্থূল-লিঙ্গ-দেহে মোর সুকৃত দুষ্কৃত।\nআর মোর নহে, প্রভু আমি ত নিষ্কৃত॥",
+   "তোমার ইচ্ছায় মোর ইচ্ছা মিশাইল।\nভকতিবিনোদ আজ আপনে ভুলিল॥"
+  ],
+  "iast": [
+   "ahaṁ mama śabda arthe yāhā kichu haya\narpilũ tomāra pade ohe dayāmaya",
+   "āmāra āmi ta’ nātha nā rahinu āra\nekhana hainu āmi kevala tomāra",
+   "āmi-śabde dehī jīva ahaṁtā chāḍila\ntvadīyābhimāna āji hṛdaye paśila",
+   "āmāra sarvasva deha geha anucara\nbhāi bandhu dārā suta dravya dvāra ghara",
+   "se saba haila tava āmi hainu dāsa\ntomāra gṛhete ebe āmi kari vāsa",
+   "tumi gṛhasvāmī āmi sevaka tomāra\ntomāra sukhete ceṣṭā ekhana āmāra",
+   "sthūla-liṅga-dehe mora sukṛta duṣkṛta\nāra mora nahe, prabhu āmi ta niṣkṛta",
+   "tomāra icchāya mora icchā miśāila\nbhakativinoda āja āpane bhulila"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 25, January 1928",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 25, январь 1928 года"
+  },
   "en": [
    "What-so-ever is meant by the words “I” and “Mine”,\nMerciful Lord, at Thy feet I lay.",
    "Lord, myself am no longer mine.\nEven now I become solely Thine.",
@@ -343,13 +685,31 @@
    "Thou art the owner of the house, I obey Thy bidding,\nThy pleasure is now my only endeavour.",
    "My virtues and defects of the gross and the subtle body\nAre now no longer mine, I am redeemed.",
    "To Thy will my will is sub-joined;\nBhaktivinode from this day forgets himself."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 25, January 1928",
-   "ru": "The Harmonist, том 25, январь 1928 года"
-  }
+  ]
  },
  "saranagati-13": {
+  "bn": [
+   "আমার বলিতে প্রভু আর কিছু নাই।\nতুমিই আমার মাত্র পিতা বন্ধু ভাই॥",
+   "বন্ধু দারা সুত-সুতা তব দাসী দাস।\nসেই ত’ সম্বন্ধে সবে আমার প্রয়াস॥",
+   "ধন জন গৃহ দ্বার তোমার বলিয়া।\nরক্ষা করি আমি মাত্র সেবক হইয়া॥",
+   "তোমার কার্য্যের তরে উপার্জ্জিব ধন।\nতোমার সংসারব্যয় করিব বহন॥",
+   "ভালমন্দ নাহি জানি সেবামাত্র করি।\nতোমার সংসারে আমি বিষয়-প্রহরী॥",
+   "তোমার ইচ্ছায় মোর ইন্দ্রিয়-চালনা।\nশ্রবণ দর্শন ঘ্রাণ ভোজন-বাসনা॥",
+   "নিজসুখ লাগি’ কিছু নাহি করি আর।\nভকতিবিনোদ বলে তব সুখ-সার॥"
+  ],
+  "iast": [
+   "āmāra balite prabhu āra kichu nāi\ntumii āmāra mātra pitā bandhu bhāi",
+   "bandhu dārā suta-sutā tava dāsī dāsa\nsei ta’ sambandhe sabe āmāra prayāsa",
+   "dhana jana gṛha dvāra tomāra baliyā\nrakṣā kari āmi mātra sevaka haiyā",
+   "tomāra kāryera tare upārjiba dhana\ntomāra saṁsāravyaya kariba vahana",
+   "bhālamanda nāhi jāni sevāmātra kari\ntomāra saṁsāre āmi viṣaya-praharī",
+   "tomāra icchāya mora indriya-cālanā\nśravaṇa darśana ghrāṇa bhojana-vāsanā",
+   "nijasukha lāgi’ kichu nāhi kari āra\nbhakativinoda bale tava sukha-sāra"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 25, January 1928",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 25, январь 1928 года"
+  },
   "en": [
    "Lord, there is now nothing left that may be called mine,\nThou alone art my father, friends, brother.",
    "Friends, wife, sons, daughters are now Thy servants:\nMy efforts for them are on Thy account.",
@@ -358,13 +718,33 @@
    "I know neither evil nor good, I only serve,\nA watchman set to guard the properties of Thy household.",
    "My senses I exercise according to Thy direction\nAnd desire to hear, see, smell and taste.",
    "Nothing I do for my own pleasure,\n“Thy pleasure is the essence,” says Bhaktivinode."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 25, January 1928",
-   "ru": "The Harmonist, том 25, январь 1928 года"
-  }
+  ]
  },
  "saranagati-14": {
+  "bn": [
+   "বস্তুতঃ সকলি তব জীব কেহ নয়।\n‘অহং মম’ ভ্রমে ভ্রমি’ ভোগে শোক-ভয়॥",
+   "অহং-মম-অভিমান এইমাত্র ধন।\nবদ্ধ জীব নিজ বলি’ জানে মনে মন॥",
+   "সেই অভিমানে আমি সংসারে পড়িয়া।\nহাবুডুবু খাই ভবসিন্ধু সাঁতারিয়া॥",
+   "তোমার অভয় পদে লইয়া শরণ।\nআজি আমি করিলাম আত্মনিবেদন॥",
+   "অহং-মম-অভিমান ছাড়িল আমায়।\nআর যেন মম হৃদে স্থান নাহি পায়॥",
+   "এইমাত্র বল প্রভু দিবে হে আমারে।\nঅহংতা মমতা দূরে পারি রাখিবারে॥",
+   "আত্মনিবেদন ভাব হৃদে দৃঢ় রয়।\nহস্তিস্নান সম যেন ক্ষণিক না হয়॥",
+   "ভকতিবিনোদ প্রভু নিত্যানন্দ পায়।\nমাগে পরসাদ যাহে অভিমান যায়॥"
+  ],
+  "iast": [
+   "vastutaḥ sakali tava jīva keha naya\n‘ahaṁ mama’ bhrame bhrami’ bhoge śoka-bhaya",
+   "ahaṁ-mama-abhimāna eimātra dhana\nbaddha jīva nija bali’ jāne mane mana",
+   "sei abhimāne āmi saṁsāre paḍiyā\nhābuḍubu khāi bhavasindhu sā̃tāriyā",
+   "tomāra abhaya pade laiyā śaraṇa\nāji āmi karilāma ātmanivedana",
+   "ahaṁ-mama-abhimāna chāḍila āmāya\nāra yena mama hṛde sthāna nāhi pāya",
+   "eimātra bala prabhu dibe he āmāre\nahaṁtā mamatā dūre pāri rākhibāre",
+   "ātmanivedana bhāva hṛde dṛḍha raya\nhastisnāna sama yena kṣaṇika nā haya",
+   "bhakativinoda prabhu nityānanda pāya\nmāge parasāda yāhe abhimāna yāya"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 25, March 1928",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 25, март 1928 года"
+  },
   "en": [
    "In truth all things belong to Thee, the jiva is not their master;\nWandering by reason of his error of ‘I’ and ‘Mine’ he suffers sorrow and fear.",
    "The vanity of ‘I’ and ‘Mine’ the bound jiva thinks in his heart of hearts\nTo be the only treasure that is his own.",
@@ -374,13 +754,33 @@
    "This strength alone, O Lord, on me bestow\nThat may enable me to keep at a distance all egoistic pride.",
    "May the spirit of renunciation be firmly rooted in the heart\nAnd not prove to be momentary like the cleanliness of the elephant after bath.",
    "Bhaktivinode at the feet of Prabhu Nityananda\nBegs for the grace that delivers from all vanity."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 25, March 1928",
-   "ru": "The Harmonist, том 25, март 1928 года"
-  }
+  ]
  },
  "saranagati-15": {
+  "bn": [
+   "নিবেদন করি প্রভু তোমার চরণে।\nপতিত অধম আমি জানে ত্রিভুবনে॥",
+   "আমা সম পাপী নাহি জগৎ-ভিতরে।\nমম সম অপরাধী নাহিক সংসারে॥",
+   "সেই সব পাপ আর অপরাধ আমি।\nপরিহারে পাই লজ্জা সব জান তুমি॥",
+   "তুমি বিনা কা’র আমি লইব শরণ।\nতুমি সর্ব্বেশ্বরেশ্বর ব্রজেন্দ্রনন্দন॥",
+   "জগৎ তোমার নাথ তুমি সর্ব্বময়।\nতোমা প্রতি অপরাধ তুমি কর ক্ষয়॥",
+   "তুমি ত’ স্খলিত-পদ জনের আশ্রয়।\nতুমি বিনা আর কিবা আছে দয়াময়॥",
+   "সেইরূপ তব অপরাধী জন যত।\nতোমার শরণাগত হইবে সতত॥",
+   "ভকতিবিনোদ পদে লইয়া শরণ।\nতুয়া পদে করে আজ আত্মসমর্পণ॥"
+  ],
+  "iast": [
+   "nivedana kari prabhu tomāra caraṇe\npatita adhama āmi jāne tribhuvane",
+   "āmā sama pāpī nāhi jagat-bhitare\nmama sama aparādhī nāhika saṁsāre",
+   "sei saba pāpa āra aparādha āmi\nparihāre pāi lajjā saba jāna tumi",
+   "tumi vinā kā’ra āmi laiba śaraṇa\ntumi sarveśvareśvara vrajendranandana",
+   "jagat tomāra nātha tumi sarvamaya\ntomā prati aparādha tumi kara kṣaya",
+   "tumi ta’ skhalita-pada janera āśraya\ntumi vinā āra kibā āche dayāmaya",
+   "seirūpa tava aparādhī jana yata\ntomāra śaraṇāgata haibe satata",
+   "bhakativinoda pade laiyā śaraṇa\ntuyā pade kare āja ātmasamarpaṇa"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 25, April 1928",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 25, апрель 1928 года"
+  },
   "en": [
    "Lord, this I lay at Thy feet;\nI am fallen and most vile, this the three worlds know.",
    "There is no sinner so base as myself in the whole world;\nIn the universe there is no one whose offence equals mine.",
@@ -390,13 +790,29 @@
    "Thou, indeed, art the Refuge of those whose steps have gone astray.\nWhat else is there beside Thyself?",
    "Even so all who offend against Thee\nWill ever seek Thy Refuge.",
    "Bhaktivinode seeking the shelter of Thy feet\nAt Thy feet surrenders himself this day."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 25, April 1928",
-   "ru": "The Harmonist, том 25, апрель 1928 года"
-  }
+  ]
  },
  "saranagati-17": {
+  "bn": [
+   "কি জানি কি বলে,\nতোমার ধামেতে,\nহইনু শরণাগত।\nতুমি দয়াময়,\nপতিতপাবন,\nপতিত-তারণে রত॥",
+   "ভরসা আমার,\nএইমাত্র নাথ,\nতুমি ত’ করুণাময়।\nতব দয়াপাত্র,\nনাহি মোর সম,\nঅবশ্য ঘুচাবে ভয়॥",
+   "আমারে তারিতে,\nকাহারো শকতি,\nঅবনী ভিতরে নাহি।\nদয়াল ঠাকুর,\nঘোষণা তোমার,\nঅধম পামরে ত্রাহি॥",
+   "সকল বুঝিয়া,\nআসিয়াছি আমি,\nতোমার চরণে নাথ।\nআমি নিত্যদাস,\nতুমি পালয়িতা,\nতুমি গোপ্তা জগন্নাথ॥",
+   "তোমার সকল,\nআমি মাত্র দাস,\nআমারে তারিবে তুমি।\nতোমার চরণ,\nকরিনু বরণ,\nআমার নহি ত’ আমি॥",
+   "ভকতিবিনোদ,\nকাঁদিয়া শরণ,\nল’য়েছে তোমার পায়।\nক্ষমি’ অপরাধ,\nনামে রুচি দিয়া,\nপালন করহে তায়॥"
+  ],
+  "iast": [
+   "ki jāni ki bale,\ntomāra dhāmete,\nhainu śaraṇāgata\ntumi dayāmaya,\npatitapāvana,\npatita-tāraṇe rata",
+   "bharasā āmāra,\neimātra nātha,\ntumi ta’ karuṇāmaya\ntava dayāpātra,\nnāhi mora sama,\navaśya ghucābe bhaya",
+   "āmāre tārite,\nkāhāro śakati,\navanī bhitare nāhi\ndayāla ṭhākura,\nghoṣaṇā tomāra,\nadhama pāmare trāhi",
+   "sakala bujhiyā,\nāsiyāchi āmi,\ntomāra caraṇe nātha\nāmi nityadāsa,\ntumi pālayitā,\ntumi goptā jagannātha",
+   "tomāra sakala,\nāmi mātra dāsa,\nāmāre tāribe tumi\ntomāra caraṇa,\nkarinu varaṇa,\nāmāra nahi ta’ āmi",
+   "bhakativinoda,\nkā̃diyā śaraṇa,\nla’yeche tomāra pāya\nkṣami’ aparādha,\nnāme ruci diyā,\npālana karahe tāya"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 25, May 1928",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 25, май 1928 года"
+  },
   "en": [
    "I do not know by what power impelled\nThy abode I seek for refuge\nFull of mercy, Purifier of sinners,\nThou art ever bent on the deliverance of the fallen.",
    "My only hope, O Lord, is this\nThat Thou surely art kind,\nThere is not another who needs Thy mercy more than myself,\nThou wilt surely drive away all my fear.",
@@ -404,13 +820,33 @@
    "Having considered everything I have thus come\nTo Thy feet, O Lord.\nI am ever the servant and Thou the Maintainer\nThou, Lord of the world, art my Protector.",
    "I am but servant, all is Thine;\nMe Thou wilt deliver,\nI take hold of Thy feet\nI, indeed, am not mine.",
    "Bhaktivinode has taken refuge\nAt Thy feet crying.\nTo forgive offence, imbue with love for Thy Name,\nAnd to maintain him, belong to Thee."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 25, May 1928",
-   "ru": "The Harmonist, том 25, май 1928 года"
-  }
+  ]
  },
  "saranagati-18": {
+  "bn": [
+   "দারা পুত্র নিজ দেহ কুটুম্ব-পালনে।\nসর্ব্বদা ব্যাকুল আমি ছিনু মনে মনে॥",
+   "কেমনে অর্জ্জিব অর্থ, যশ কিসে পাব।\nকন্যা-পুত্র-বিবাহ কেমনে সম্পাদিব॥",
+   "এবে আত্মসমর্পণে চিন্তা নাহি আর।\nতুমি নির্ব্বাহিবে প্রভু সংসার তোমার॥",
+   "তুমি ত’ পালিবে মোরে নিজদাস জানি’।\nতোমার সেবায় প্রভু বড় সুখ মানি॥",
+   "তোমার ইচ্ছায় প্রভু সব কার্য্য হয়।\nজীব বলে, ‘করি আমি’ সে ত’ সত্য নয়॥",
+   "জীব কি করিতে পারে তুমি না করিলে।\nআশামাত্র জীব করে, তব ইচ্ছা ফলে॥",
+   "নিশ্চিন্ত হইয়া আমি সেবিব তোমায়।\nগৃহে ভাল মন্দ হ’লে নাহি মোর দায়॥",
+   "ভকতিবিনোদ নিজ স্বাতন্ত্র্য ত্যজিয়া।\nতোমার চরণ সেবে অকিঞ্চন হইয়া॥"
+  ],
+  "iast": [
+   "dārā putra nija deha kuṭumba-pālane\nsarvadā vyākula āmi chinu mane mane",
+   "kemane arjiba artha, yaśa kise pāba\nkanyā-putra-vivāha kemane sampādiba",
+   "ebe ātmasamarpaṇe cintā nāhi āra\ntumi nirvāhibe prabhu saṁsāra tomāra",
+   "tumi ta’ pālibe more nijadāsa jāni’\ntomāra sevāya prabhu baḍa sukha māni",
+   "tomāra icchāya prabhu saba kārya haya\njīva bale, ‘kari āmi’ se ta’ satya naya",
+   "jīva ki karite pāre tumi nā karile\nāśāmātra jīva kare, tava icchā phale",
+   "niścinta haiyā āmi seviba tomāya\ngṛhe bhāla manda ha’le nāhi mora dāya",
+   "bhakativinoda nija svātantrya tyajiyā\ntomāra caraṇa seve akiñcana haiyā"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 25, May 1928",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 25, май 1928 года"
+  },
   "en": [
    "For the maintenance of wife, son, body, kin,\nI was ever anxious in my mind.—",
    "And how to earn money, win fame,\nAccomplish the marriage of son and daughter.",
@@ -420,26 +856,60 @@
    "Can the Jiva do anything unless Thou doest?\nThe Jiva can only hope for such is Thy will.",
    "I will serve Thee relieved of all anxiety,\nI am not responsible for any good or evil in the house-hold.",
    "Bhakti-vinode giving up his own freedom\nWithout desiring any other thing serves only Thy feet."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 25, May 1928",
-   "ru": "The Harmonist, том 25, май 1928 года"
-  }
+  ]
  },
  "saranagati-19": {
+  "bn": [
+   "সর্ব্বস্ব তোমার,\nচরণে সঁপিয়া,\nপড়েছি তোমার ঘরে।\nতুমি ত’ ঠাকুর,\nতোমার কুকুর,\nবলিয়া জানহ মোরে॥",
+   "বাঁধিয়া নিকটে,\nআমারে পালিবে,\nরহিব তোমার দ্বারে।\nপ্রতীপ-জনেরে,\nআসিতে না দিব,\nরাখিব গড়ের পারে॥",
+   "তব নিজজন,\nপ্রসাদ সেবিয়া,\nউচ্ছিষ্ট রাখিবে যাহা।\nআমার ভোজন,\nপরম আনন্দে,\nপ্রতিদিন হ’বে তাহা॥",
+   "বসিয়া শুইয়া,\nতোমার চরণ,\nচিন্তিব সতত আমি।\nনাচিতে নাচিতে,\nনিকটে যাইব,\nযখন ডাকিবে তুমি॥",
+   "নিজের পোষণ,\nকভু না ভাবিব,\nরহিব ভাবের ভরে।\nভকতিবিনোদ,\nতোমারে পালক,\nবলিয়া বরণ করে॥"
+  ],
+  "iast": [
+   "sarvasva tomāra,\ncaraṇe sãpiyā,\npaḍechi tomāra ghare\ntumi ta’ ṭhākura,\ntomāra kukura,\nbaliyā jānaha more",
+   "bā̃dhiyā nikaṭe,\nāmāre pālibe,\nrahiba tomāra dvāre\npratīpa-janere,\nāsite nā diba,\nrākhiba gaḍera pāre",
+   "tava nijajana,\nprasāda seviyā,\nucchiṣṭa rākhibe yāhā\nāmāra bhojana,\nparama ānande,\npratidina ha’be tāhā",
+   "basiyā śuiyā,\ntomāra caraṇa,\ncintiba satata āmi\nnācite nācite,\nnikaṭe yāiba,\nyakhana ḍākibe tumi",
+   "nijera poṣaṇa,\nkabhu nā bhāviba,\nrahiba bhāvera bhare\nbhakativinoda,\ntomāre pālaka,\nbaliyā varaṇa kare"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 26, June 1928",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 26, июнь 1928 года"
+  },
   "en": [
    "I have surrendered my all at Thy feet;\nI have thrown myself on Thy household.\nThou, the Supreme Lord, as Thy dog\nMay Thou accept me.",
    "Chaining me close to Thee Thou wilt maintain me;\nI shall lie at Thy door-step.\nWho is opposed to Thee I will not allow to enter\nI will ever keep him out-side the bounds.",
    "What is left over of the favour of the refuse of Thy meals\nAfter being honoured by Thy own,\nWill be my food every day;\nOn it I will feed with the greatest joy.",
    "Sitting up or lying down, on Thy feet\nI will meditate without a pause:\nAnd dancing hie to Thee with joy\nWhenever Thou call’st.",
    "I never will think for my own nourishment;\nI will ever cherish love.\nBhaktivinode elects Thee\nAs his Protector."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 26, June 1928",
-   "ru": "The Harmonist, том 26, июнь 1928 года"
-  }
+  ]
  },
  "saranagati-20": {
+  "bn": [
+   "তুমি সর্ব্বেশ্বরেশ্বর ব্রজেন্দ্রকুমার।\nতোমার ইচ্ছায় বিশ্বে সৃজন সংহার॥",
+   "তব ইচ্ছামত ব্রহ্মা করেন সৃজন।\nতব ইচ্ছামত বিষ্ণু করেন পালন॥",
+   "তব ইচ্ছামতে শিব করেন সংহার।\nতব ইচ্ছামতে মায়া সৃজে কারাগার॥",
+   "তব ইচ্ছামতে জীবের জনম মরণ।\nসমৃদ্ধি-নিপাত দুঃখ-সুখ-সংঘটন॥",
+   "মিছে মায়াবদ্ধ জীব আশাপাশে ফিরে।\nতব ইচ্ছা বিনা কিছু করিতে না পারে॥",
+   "তুমি ত’ রক্ষক আর পালক আমার।\nতোমার চরণ বিনা আশা নাহি আর॥",
+   "নিজবল-চেষ্টা প্রতি ভরসা ছাড়িয়া।\nতোমার ইচ্ছায় আছি নির্ভর করিয়া॥",
+   "ভকতিবিনোদ অতি দীন অকিঞ্চন।\nতোমার ইচ্ছায় তা’র জীবন মরণ॥"
+  ],
+  "iast": [
+   "tumi sarveśvareśvara vrajendrakumāra\ntomāra icchāya viśve sṛjana saṁhāra",
+   "tava icchāmata brahmā karena sṛjana\ntava icchāmata viṣṇu karena pālana",
+   "tava icchāmate śiva karena saṁhāra\ntava icchāmate māyā sṛje kārāgāra",
+   "tava icchāmate jīvera janama maraṇa\nsamṛddhi-nipāta duḥkha-sukha-saṁghaṭana",
+   "miche māyābaddha jīva āśāpāśe phire\ntava icchā vinā kichu karite nā pāre",
+   "tumi ta’ rakṣaka āra pālaka āmāra\ntomāra caraṇa vinā āśā nāhi āra",
+   "nijabala-ceṣṭā prati bharasā chāḍiyā\ntomāra icchāya āchi nirbhara kariyā",
+   "bhakativinoda ati dīna akiñcana\ntomāra icchāya tā’ra jīvana maraṇa"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 26, June 1928",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 26, июнь 1928 года"
+  },
   "en": [
    "Thou, Son of the Lord of Braja, art the Sovran paramount over all rulers.\nCreation and dissolution in the world take place in accordance with Thy will.",
    "In accordance with Thy will Brahma creates.\nAccording to Thy will Vishnu maintains.",
@@ -449,13 +919,35 @@
    "Thou art, indeed, the Protector and Maintainer of myself.\nI have no other hope except Thy feet.",
    "Leaving all dependence on my own strength and contrivance\nI now live in reliance on Thy will;",
    "Bhaktivinode is most humble and desires nothing.\nHe lives and dies in accordance with Thy will."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 26, June 1928",
-   "ru": "The Harmonist, том 26, июнь 1928 года"
-  }
+  ]
  },
  "saranagati-21": {
+  "bn": [
+   "এখন বুঝিনু প্রভু তোমার চরণ।\nঅশোক অভয়ামৃতপূর্ণ সর্ব্বক্ষণ॥",
+   "সকল ছাড়িয়া তুয়া চরণকমলে।\nপড়িয়াছি আমি নাথ তব পদতলে॥",
+   "তব পাদপদ্ম, নাথ, রক্ষিবে আমারে।\nআর রক্ষাকর্ত্তা নাহি এ ভবসংসারে॥",
+   "আমি তব নিত্যদাস জানিনু এবার।\nআমার পালন-ভার এখন তোমার॥",
+   "বড় দুঃখ পাইয়াছি স্বতন্ত্র জীবনে।\nসব দুঃখ দূরে গেল ও-পদ-বরণে॥",
+   "যে পদ লাগিয়া রমা তপস্যা করিল।\nযে পদ পাইয়া শিব শিবত্ব লভিল॥",
+   "যে পদ লভিয়া ব্রহ্মা কৃতার্থ হইল।\nযে পদ নারদ মুনি হৃদয়ে ধরিল॥",
+   "সেই সে অভয় পদ শিরেতে ধরিয়া।\nপরম আনন্দে নাচি পদগুণ গাইয়া॥",
+   "সংসার-বিপদ্ হ’তে অবশ্য উদ্ধার।\nভকতিবিনোদে পদ করিবে তোমার॥"
+  ],
+  "iast": [
+   "ekhana bujhinu prabhu tomāra caraṇa\naśoka abhayāmṛtapūrṇa sarvakṣaṇa",
+   "sakala chāḍiyā tuyā caraṇakamale\npaḍiyāchi āmi nātha tava padatale",
+   "tava pādapadma, nātha, rakṣibe āmāre\nāra rakṣākartā nāhi e bhavasaṁsāre",
+   "āmi tava nityadāsa jāninu ebāra\nāmāra pālana-bhāra ekhana tomāra",
+   "baḍa duḥkha pāiyāchi svatantra jīvane\nsaba duḥkha dūre gela o-pada-varaṇe",
+   "ye pada lāgiyā ramā tapasyā karila\nye pada pāiyā śiva śivatva labhila",
+   "ye pada labhiyā brahmā kṛtārtha haila\nye pada nārada muni hṛdaye dharila",
+   "sei se abhaya pada śirete dhariyā\nparama ānande nāci padaguṇa gāiyā",
+   "saṁsāra-vipad ha’te avaśya uddhāra\nbhakativinode pada karibe tomāra"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 26, July 1928",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 26, июль 1928 года"
+  },
   "en": [
    "I have now understood that Thy feet, O Lord,\nAre ever full of the nectar that dispels all fear and sorrow.",
    "I have surrendered everything at Thy lotus feet:\nI have laid myself down, O Lord, under the shelter of Thy feet.",
@@ -466,26 +958,64 @@
    "Thy feet fulfilled all the desire of Brahma.\nNarad Muni clasped Thy feet to his heart.",
    "Thy feet that chase away all fear I hold on my head,\nAnd dance with the greatest joy and sing the praises of Thy feet.",
    "From the perils of the worldly journey\nThy feet will surely deliver Bhaktivinode."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 26, July 1928",
-   "ru": "The Harmonist, том 26, июль 1928 года"
-  }
+  ]
  },
  "saranagati-22": {
+  "bn": [
+   "তুমি ত’ মারিবে যারে,\nকে তারে রাখিতে পারে,\nতব ইচ্ছাবশ ত্রিভুবন।\nব্রহ্মা আদি দেবগণ,\nতব দাস অগণন,\nকরে তব আজ্ঞার পালন॥",
+   "তব ইচ্ছামতে যত,\nগ্রহগণ অবিরত,\nশুভাশুভ ফল করে দান।\nরোগ-শোক-মৃতি-ভয়,\nতব ইচ্ছামতে হয়,\nতব আজ্ঞা সদা বলবান্॥",
+   "তব ভয়ে বায়ু বয়,\nচন্দ্র সূর্য্য সমুদয়,\nস্ব স্ব নিয়মিত কার্য্য করে।\nতুমি ত’ পরমেশ্বর,\nপরব্রহ্ম পরাৎপর,\nতব বাস ভকত-অন্তরে॥",
+   "সদা শুদ্ধ সিদ্ধকাম,\nভকতবৎসল নাম,\nভকত-জনের নিত্য স্বামী।\nতুমি ত’ রাখিবে যারে,\nকে তারে মারিতে পারে,\nসকল বিধির বিধি তুমি॥",
+   "তোমার চরণে নাথ,\nকরিয়াছি প্রণিপাত,\nভকতিবিনোদ তব দাস।\nবিপদ্ হইতে স্বামি,\nঅবশ্য তাহারে তুমি,\nরক্ষিবে তাহার এ বিশ্বাস॥"
+  ],
+  "iast": [
+   "tumi ta’ māribe yāre,\nke tāre rākhite pāre,\ntava icchāvaśa tribhuvana\nbrahmā ādi devagaṇa,\ntava dāsa agaṇana,\nkare tava ājñāra pālana",
+   "tava icchāmate yata,\ngrahagaṇa avirata,\nśubhāśubha phala kare dāna\nroga-śoka-mṛti-bhaya,\ntava icchāmate haya,\ntava ājñā sadā balavān",
+   "tava bhaye vāyu baya,\ncandra sūrya samudaya,\nsva sva niyamita kārya kare\ntumi ta’ parameśvara,\nparabrahma parātpara,\ntava vāsa bhakata-antare",
+   "sadā śuddha siddhakāma,\nbhakatavatsala nāma,\nbhakata-janera nitya svāmī\ntumi ta’ rākhibe yāre,\nke tāre mārite pāre,\nsakala vidhira vidhi tumi",
+   "tomāra caraṇe nātha,\nkariyāchi praṇipāta,\nbhakativinoda tava dāsa\nvipad haite svāmi,\navaśya tāhāre tumi,\nrakṣibe tāhāra e viśvāsa"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 26, August 1928",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 26, август 1928 года"
+  },
   "en": [
    "Whom Thou will’st to slay\nWho can protect?\nThe three worlds are subject to Thy will.\nBrahma and all the gods\nAre Thy servants numberless.\nThey all carry out Thy commands.",
    "In accordance with Thy will\nAll the planets constantly\nShed the gifts of their good and evil influences.\nDisease, sorrow, death, fear\nObey Thy will.\nThy command ever prevails.",
    "Fear of Thee makes the wind blow,\nAnd the Sun and the Moon and everything\nTo perform each its allotted task.\nThou art the Supreme Lord,\nGreat beyond all things and the Goal Absolute.\nThou hast Thy abode in the heart of Thy devotee.",
    "Eternally pure with every wish fulfilled\nThy Name is Love for Thy devotees;\nThe eternal Lord of those that love only Thee.\nWhom Thou protect’st\nWho can slay?\nThou art the Law unto all laws.",
    "At Thy feet, O Lord,\nBhaktivinode, Thy servant,\nHas made his submission\nFrom all danger\nHis Master will surely deliver him,—\nThis faith he doth cherish."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 26, August 1928",
-   "ru": "The Harmonist, том 26, август 1928 года"
-  }
+  ]
  },
  "saranagati-23": {
+  "bn": [
+   "আত্মসমর্পণে গেলা অভিমান।\nনাহি করবুঁ নিজ রক্ষা-বিধান॥",
+   "তুয়া ধন জানি’ তুহুঁ রাখবি নাথ।\nপাল্য গোধন জনি করি তুয়া সাথ॥",
+   "চরাওবি মাধব যামুনতীরে।\nবংশী বাজাওত ডাকবি ধীরে॥",
+   "অঘ বক মারত রক্ষা-বিধান।\nকরবি সদা তুহুঁ গোকুল-কান॥",
+   "রক্ষা করবি তুহুঁ নিশ্চয় জানি।\nপান করবুঁ হাম যামুনপানি॥",
+   "কালীয়-দোখ করবি বিনাশা।\nশোধবি নদীজল বাড়াওবি আশা॥",
+   "পিয়ত দাবানল রাখবি মোয়।\nগোপাল গোবিন্দ নাম তব হোয়॥",
+   "সুরপতি-দুর্ম্মতি নাশ বিচারি’।\nরাখবি বর্ষণে গিরিবরধারী॥",
+   "চতুরানন করব যব চোরি।\nরক্ষা করবি মুঝে গোকুল হরি॥",
+   "ভকতিবিনোদ তুয়া গোকুল-ধন।\nরাখবি কেশব করত যতন॥"
+  ],
+  "iast": [
+   "ātmasamarpaṇe gelā abhimāna\nnāhi karabũ nija rakṣā-vidhāna",
+   "tuyā dhana jāni’ tuhũ rākhabi nātha\npālya godhana jani kari tuyā sātha",
+   "carāobi mādhava yāmunatīre\nvaṁśī bājāota ḍākabi dhīre",
+   "agha baka mārata rakṣā-vidhāna\nkarabi sadā tuhũ gokula-kāna",
+   "rakṣā karabi tuhũ niścaya jāni\npāna karabũ hāma yāmunapāni",
+   "kālīya-dokha karabi vināśā\nśodhabi nadījala bāḍāobi āśā",
+   "piyata dāvānala rākhabi moya\ngopāla govinda nāma tava hoya",
+   "surapati-durmati nāśa vicāri’\nrākhabi varṣaṇe girivaradhārī",
+   "caturānana karaba yaba cori\nrakṣā karabi mujhe gokula hari",
+   "bhakativinoda tuyā gokula-dhana\nrākhabi keśava karata yatana"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 26, November 1928",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 26, ноябрь 1928 года"
+  },
   "en": [
    "By the act of self-surrender all my vanity is gone,\nI shall not try to provide for my safety.",
    "Thy precious possession Thou wilt protect I know.\nBy Thy company I know those cattle that Thou maintain’st.",
@@ -497,13 +1027,39 @@
    "Wishing to destroy the malice of the king of the gods,\nThou, Holder of the mighty mount, wilt save from shower.",
    "And when the four-faced one commits theft,—\nThou, Hari of the cowherd-settlement, wilt protect.",
    "Bhaktivinode is Thy property of Gokul,\nHim Keshaba will protect with care."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 26, November 1928",
-   "ru": "The Harmonist, том 26, ноябрь 1928 года"
-  }
+  ]
  },
  "saranagati-24": {
+  "bn": [
+   "ছোড়ত পুরুষ-অভিমান।\nকিঙ্করী হইলুঁ আজি কান॥",
+   "বরজ-বিপিনে সখীসাথ।\nসেবন করবুঁ রাধানাথ॥",
+   "কুসুমে গাঁথবুঁ হার।\nতুলসী মণিমঞ্জরী তার॥",
+   "যতনে দেওবুঁ সখীকরে।\nহাতে লওব সখী আদরে॥",
+   "সখী দিব তুয়া দুহুঁক গলে।\nদূরত হেরবুঁ কুতূহলে॥",
+   "সখী কহব, শুন সুন্দরি।\nরহবি কুঞ্জে মম কিঙ্করী॥",
+   "গাঁথবি মালা মনোহারিণী।\nনিতি রাধাকৃষ্ণ-বিমোহিনী॥",
+   "তুয়া রক্ষণ-ভার হামারা।\nমম কুঞ্জকুটীর তোহারা॥",
+   "রাধামাধব-সেবনকালে।\nরহবি হামার অন্তরালে॥",
+   "তাম্বূল সাজি’ কর্পূর আনি’।\nদেওবি মোএ আপন জানি’॥",
+   "ভকতিবিনোদ শুনি’ বাত্।\nসখীপদে করে প্রণিপাত॥"
+  ],
+  "iast": [
+   "choḍata puruṣa-abhimāna\nkiṅkarī hailũ āji kāna",
+   "varaja-vipine sakhīsātha\nsevana karabũ rādhānātha",
+   "kusume gā̃thabũ hāra\ntulasī maṇimañjarī tāra",
+   "yatane deobũ sakhīkare\nhāte laoba sakhī ādare",
+   "sakhī diba tuyā duhũka gale\ndūrata herabũ kutūhale",
+   "sakhī kahaba, śuna sundari\nrahabi kuñje mama kiṅkarī",
+   "gā̃thabi mālā manohāriṇī\nniti rādhākṛṣṇa-vimohinī",
+   "tuyā rakṣaṇa-bhāra hāmārā\nmama kuñjakuṭīra tohārā",
+   "rādhāmādhava-sevanakāle\nrahabi hāmāra antarāle",
+   "tāmbūla sāji’ karpūra āni’\ndeobi moe āpana jāni’",
+   "bhakativinoda śuni’ bāt\nsakhīpade kare praṇipāta"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 26, November 1928",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 26, ноябрь 1928 года"
+  },
   "en": [
    "I give up the vanity of the error that I am a male (purusha).\nThis day, O Kan, I become Thy hand-maid pledged to do Thy bidding.",
    "In the groves of Braja in the company of her confidantes\nI will serve the Lord of Radha.",
@@ -516,25 +1072,59 @@
    "‘When I serve Radha-Krishna\nYou will attend behind me.",
    "‘Making up the betel and fetching the camphor\nYou will reach them to me knowing I am yours.’",
    "Bhaktivinode hearing these words\nMakes obeisance to the feet of the confidante."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 26, November 1928",
-   "ru": "The Harmonist, том 26, ноябрь 1928 года"
-  }
+  ]
  },
  "saranagati-25": {
+  "bn": [
+   "কেশব, তুয়া জগত বিচিত্র।\nকরমবিপাকে,\nভববন ভ্রমই,\nপেখলুঁ রঙ্গ বহুচিত্র॥",
+   "তুয়া পদবিস্মৃতি,\nআ-মর যন্ত্রণা,\nক্লেশ-দহনে দহি’ যাই।\nকপিল, পতঞ্জলি,\nগৌতম, কণভোজী,\nজৈমিনি, বৌদ্ধ আওয়ে ধাই॥",
+   "তব কই নিজ মতে,\nভুক্তি মুক্তি যাচত,\nপাতই নানাবিধ ফাঁদ।\nসো সবু বঞ্চক,\nতুয়া ভক্তি-বহির্ম্মুখ,\nঘটাওয়ে বিষম পরমাদ॥",
+   "বৈমুখ-বঞ্চনে,\nভটসো সবু,\nনিরমিল বিবিধ পসার।\nদণ্ডবৎ দূরত,\nভকতিবিনোদ ভেল,\nভকতচরণ করি’ সার॥"
+  ],
+  "iast": [
+   "keśava, tuyā jagata vicitra\nkaramavipāke,\nbhavavana bhramai,\npekhalũ raṅga bahucitra",
+   "tuyā padavismṛti,\nā-mara yantraṇā,\nkleśa-dahane dahi’ yāi\nkapila, patañjali,\ngautama, kaṇabhojī,\njaimini, bauddha āoye dhāi",
+   "tava kai nija mate,\nbhukti mukti yācata,\npātai nānāvidha phā̃da\nso sabu vañcaka,\ntuyā bhakti-bahirmukha,\nghaṭāoye viṣama paramāda",
+   "vaimukha-vañcane,\nbhaṭaso sabu,\nniramila vividha pasāra\ndaṇḍavat dūrata,\nbhakativinoda bhela,\nbhakatacaraṇa kari’ sāra"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 26, November 1928",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 26, ноябрь 1928 года"
+  },
   "en": [
    "Thy world, O Keshaba, is so strange!\nAs the result of selfish acts\nCompelled to roam the wilds of this universe\nI have beheld many a curious sight.",
    "Forgetfulness of Thy feet,\nWhich is suffering unto death,\nBurns me with its scorching pain.\nKapila, Patanjali,\nGautama, Kanada,\nJaimini and Bauddha hasten to my aid.",
    "Every one of them declares his own opinion as Thine\nAnd making offers of enjoyment and salvation\nSets many a trap for me.\nAll those deceivers\nBeing opposed to Thy service\nAre a source of fatal danger.",
    "For the purpose of deceiving the ungodly\nEveryone of them is most cunning\nAnd is provided with many a tempting bait.\nBhaktivinode from afar\nMakes his obeisance to them\nRegarding as essential the refuge of the feet of Thy devotees."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 26, November 1928",
-   "ru": "The Harmonist, том 26, ноябрь 1928 года"
-  }
+  ]
  },
  "saranagati-26": {
+  "bn": [
+   "তুয়া ভক্তি-প্রতিকূল ধর্ম্ম যাতে রয়।\nপরম যতনে তাহা ত্যজিব নিশ্চয়॥",
+   "তুয়া ভক্তি-বহির্ম্মুখ সঙ্গ না করিব।\nগৌরাঙ্গবিরোধি-জন-মুখ না হেরিব॥",
+   "ভক্তি-প্রতিকূল স্থানে না করি বসতি।\nভক্তির অপ্রিয় কার্য্যে নাহি করি রতি॥",
+   "ভক্তির বিরোধী গ্রন্থ পাঠ না করিব।\nভক্তির বিরোধী ব্যাখ্যা কভু না শুনিব॥",
+   "গৌরাঙ্গবর্জ্জিত স্থান তীর্থ নাহি মানি।\nভক্তির বাধক জ্ঞান-কর্ম্ম তুচ্ছ জানি॥",
+   "ভক্তির বাধক কালে না করি আদর।\nভক্তি-বহির্ম্মুখ নিজ জনে জানি পর॥",
+   "ভক্তির বাধিকা স্পৃহা করিব বর্জ্জন।\nঅভক্ত-প্রদত্ত অন্ন না করি গ্রহণ॥",
+   "যাহা কিছু ভক্তিপ্রতিকূল বলি’ জানি।\nত্যজিব যতনে তাহা, এ নিশ্চয় বাণী॥",
+   "ভকতিবিনোদ পড়ি’ প্রভুর চরণে।\nমাগয়ে শকতি প্রাতিকূল্যের বর্জ্জনে॥"
+  ],
+  "iast": [
+   "tuyā bhakti-pratikūla dharma yāte raya\nparama yatane tāhā tyajiba niścaya",
+   "tuyā bhakti-bahirmukha saṅga nā kariba\ngaurāṅgavirodhi-jana-mukha nā heriba",
+   "bhakti-pratikūla sthāne nā kari vasati\nbhaktira apriya kārye nāhi kari rati",
+   "bhaktira virodhī grantha pāṭha nā kariba\nbhaktira virodhī vyākhyā kabhu nā śuniba",
+   "gaurāṅgavarjita sthāna tīrtha nāhi māni\nbhaktira bādhaka jñāna-karma tuccha jāni",
+   "bhaktira bādhaka kāle nā kari ādara\nbhakti-bahirmukha nija jane jāni para",
+   "bhaktira bādhikā spṛhā kariba varjana\nabhakta-pradatta anna nā kari grahaṇa",
+   "yāhā kichu bhaktipratikūla bali’ jāni\ntyajiba yatane tāhā, e niścaya vāṇī",
+   "bhakativinoda paḍi’ prabhura caraṇe\nmāgaye śakati prātikūlyera varjane"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 26, December 1928",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 26, декабрь 1928 года"
+  },
   "en": [
    "That which maintains as duty aversion to Thy service\nI will assuredly discard with the utmost care.",
    "I will not cultivate the society of those who refuse to serve,\nI will not see the faces of those who oppose Gauranga.",
@@ -545,13 +1135,35 @@
    "I will give up every desire that hampers devotion.\nI will not touch the food that is offered by atheists.",
    "Whatever I know to be contrary to devotion\nI will carefully avoid, this I do strongly affirm.",
    "Bhaktivinode falling at the feet of the Lord\nBegs for strength to give up everything opposed to devotion."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 26, December 1928",
-   "ru": "The Harmonist, том 26, декабрь 1928 года"
-  }
+  ]
  },
  "saranagati-27": {
+  "bn": [
+   "বিষয়বিমূঢ় আর মায়াবাদী জন।\nভক্তিশূন্য দুঁহে প্রাণ ধরে অকারণ॥",
+   "এই দুই সঙ্গ নাথ! না হয় আমার।\nপ্রার্থনা করিয়ে আমি চরণে তোমার॥",
+   "সে দুয়ের মধ্যে বিষয়ী তবু ভাল।\nমায়াবাদি-সঙ্গ নাহি মাগি কোন কাল॥",
+   "বিষয়ি-হৃদয় যবে সাধুসঙ্গ পায়।\nঅনায়াসে লভে ভক্তি ভক্তের কৃপায়॥",
+   "মায়াবাদ-দোষ যার হৃদয়ে পশিল।\nকুতর্কে হৃদয় তার বজ্রসম ভেল॥",
+   "ভক্তির স্বরূপ আর “বিষয়”, “আশ্রয়”।\nমায়াবাদী অনিত্য বলিয়া সব কয়॥",
+   "ধিক্ তার কৃষ্ণ-সেবা শ্রবণ কীর্ত্তন।\nকৃষ্ণ-অঙ্গে বজ্র হানে তাহার স্তবন॥",
+   "মায়াবাদ সম ভক্তি-প্রতিকূল নাই।\nঅতএব মায়াবাদি-সঙ্গ নাহি চাই॥",
+   "ভকতিবিনোদ মায়াবাদ দূর করি’।\nবৈষ্ণব-সঙ্গেতে বৈসে নামাশ্রয় ধরি’॥"
+  ],
+  "iast": [
+   "viṣayavimūḍha āra māyāvādī jana\nbhaktiśūnya dũhe prāṇa dhare akāraṇa",
+   "ei dui saṅga nātha! nā haya āmāra\nprārthanā kariye āmi caraṇe tomāra",
+   "se duyera madhye viṣayī tabu bhāla\nmāyāvādi-saṅga nāhi māgi kona kāla",
+   "viṣayi-hṛdaya yabe sādhusaṅga pāya\nanāyāse labhe bhakti bhaktera kṛpāya",
+   "māyāvāda-doṣa yāra hṛdaye paśila\nkutarke hṛdaya tāra vajrasama bhela",
+   "bhaktira svarūpa āra “viṣaya”, “āśraya”\nmāyāvādī anitya baliyā saba kaya",
+   "dhik tāra kṛṣṇa-sevā śravaṇa kīrtana\nkṛṣṇa-aṅge vajra hāne tāhāra stavana",
+   "māyāvāda sama bhakti-pratikūla nāi\nataeva māyāvādi-saṅga nāhi cāi",
+   "bhakativinoda māyāvāda dūra kari’\nvaiṣṇava-saṅgete baise nāmāśraya dhari’"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 26, January 1929",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 26, январь 1929 года"
+  },
   "en": [
    "One intoxicated with worldliness and he who regards everything as illusion,\nBoth live in vain being void of devotion to Thee.",
    "At Thy feet I pray that I may never have cause\nTo associate with either of them.",
@@ -562,13 +1174,33 @@
    "Fie to his pretence of service, listening to and chanting of Krishna!\nHis prayers smite the body of Krishna with blows more cruel than the thunder-bolt.",
    "Mayavad is altogether opposed to devotion,\nAnd for this reason I never covet the society of the mayavadin.",
    "Bhaktivinode casting away illusionism\nAbides in the society of Vaishnavas under the shelter of Thy Holy Name."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 26, January 1929",
-   "ru": "The Harmonist, том 26, январь 1929 года"
-  }
+  ]
  },
  "saranagati-28": {
+  "bn": [
+   "আমি ত’ স্বানন্দ-সুখদবাসী।\nরাধিকামাধব-চরণদাসী॥",
+   "দুহাঁর মিলনে আনন্দ করি।\nদুহাঁর বিয়োগে দুঃখেতে মরি॥",
+   "সখীস্থলী নাহি হেরি নয়নে।\nদেখিলে শৈব্যাকে পড়য়ে মনে॥",
+   "যে যে প্রতিকূল চন্দ্রার সখী।\nপ্রাণে দুঃখ পাই তাহারে দেখি’॥",
+   "রাধিকা-কুঞ্জ আঁধার করি’।\nলইতে চাহে সে রাধার হরি॥",
+   "শ্রীরাধাগোবিন্দ-মিলন-সুখ।\nপ্রতিকূলজন না হেরি মুখ॥",
+   "রাধা-প্রতিকূল যতেক জন।\nসম্ভাষণে কভু না হয় মন॥",
+   "ভকতিবিনোদ শ্রীরাধাচরণে।\nসঁপেছে পরাণ অতীব যতনে॥"
+  ],
+  "iast": [
+   "āmi ta’ svānanda-sukhadavāsī\nrādhikāmādhava-caraṇadāsī",
+   "duhā̃ra milane ānanda kari\nduhā̃ra viyoge duḥkhete mari",
+   "sakhīsthalī nāhi heri nayane\ndekhile śaivyāke paḍaye mane",
+   "ye ye pratikūla candrāra sakhī\nprāṇe duḥkha pāi tāhāre dekhi’",
+   "rādhikā-kuñja ā̃dhāra kari’\nlaite cāhe se rādhāra hari",
+   "śrīrādhāgovinda-milana-sukha\npratikūlajana nā heri mukha",
+   "rādhā-pratikūla yateka jana\nsambhāṣaṇe kabhu nā haya mana",
+   "bhakativinoda śrīrādhācaraṇe\nsãpeche parāṇa atīva yatane"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 26, January 1929",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 26, январь 1929 года"
+  },
   "en": [
    "I, indeed, am denizen of the grove called the pleasaunce of the joy of my own self,\nA hand-maid tending the feet of Radhika and Madhaba.",
    "I rejoice at the union of the Divine Pair\nAnd die by grief at separation that parts them.",
@@ -577,13 +1209,35 @@
    "She wants to take away Hari of Radha\nCausing the grove of Radhika to be overcast with the darkness of gloom!",
    "I never see the faces of those\nWho are opposed to the joy of the union of Sri Radha-Govinda.",
    "Never do I find any pleasure\nIn greeting those who are opposed to Radha."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 26, January 1929",
-   "ru": "The Harmonist, том 26, январь 1929 года"
-  }
+  ]
  },
  "saranagati-29": {
+  "bn": [
+   "তুয়া ভক্তি-অনুকূল যে যে কার্য্য হয়।\nপরম যতনে তাহা করিব নিশ্চয়॥",
+   "ভক্তি-অনুকূল যত বিষয় সংসারে।\nকরিব তাহাতে রতি ইন্দ্রিয়ের দ্বারে॥",
+   "শুনিব তোমার কথা যতন করিয়া।\nদেখিব তোমার ধাম নয়ন ভরিয়া॥",
+   "তোমার প্রসাদে দেহ করিব পোষণ।\nনৈবেদ্য-তুলসী-ঘ্রাণ করিব গ্রহণ॥",
+   "কর-দ্বারে করিব তোমার সেবা সদা।\nতোমার বসতি-স্থলে বসিব সর্ব্বদা॥",
+   "তোমার সেবায় কাম নিয়োগ করিব।\nতোমার বিদ্বেষি-জনে ক্রোধ দেখাইব॥",
+   "এইরূপে সর্ব্ববৃত্তি আর সর্ব্বভাব।\nতুয়া অনুকূল হ’য়ে লভুক প্রভাব॥",
+   "তুয়া ভক্ত-অনুকূল যাহা যাহা করি।\nতুয়া ভক্তি-অনুকূল বলি’ তাহা ধরি॥",
+   "ভকতিবিনোদ নাহি জানে ধর্ম্মাধর্ম্ম।\nভক্তি-অনুকূল তার হউ সব কর্ম্ম॥"
+  ],
+  "iast": [
+   "tuyā bhakti-anukūla ye ye kārya haya\nparama yatane tāhā kariba niścaya",
+   "bhakti-anukūla yata viṣaya saṁsāre\nkariba tāhāte rati indriyera dvāre",
+   "śuniba tomāra kathā yatana kariyā\ndekhiba tomāra dhāma nayana bhariyā",
+   "tomāra prasāde deha kariba poṣaṇa\nnaivedya-tulasī-ghrāṇa kariba grahaṇa",
+   "kara-dvāre kariba tomāra sevā sadā\ntomāra vasati-sthale basiba sarvadā",
+   "tomāra sevāya kāma niyoga kariba\ntomāra vidveṣi-jane krodha dekhāiba",
+   "eirūpe sarvavṛtti āra sarvabhāva\ntuyā anukūla ha’ye labhuka prabhāva",
+   "tuyā bhakta-anukūla yāhā yāhā kari\ntuyā bhakti-anukūla bali’ tāhā dhari",
+   "bhakativinoda nāhi jāne dharmādharma\nbhakti-anukūla tāra hau saba karma"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 26, January 1929",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 26, январь 1929 года"
+  },
   "en": [
    "Whatever activity is favourable for devotion to Thee\nI will most surely practise with the utmost care.",
    "For all things of this world that tend to devotion\nWill I cherish liking by way of the portals of the senses.",
@@ -594,13 +1248,35 @@
    "May all my faculties and thoughts in this manner,\nAugment their influence by serving Thee.",
    "May I esteem what-so-ever I do in pursuance of Thy service\nAs it tends to devotion to Thyself.",
    "Bhaktivinode knows neither good nor bad,\nMay all his activities subserve devotion to Thee."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 26, January 1929",
-   "ru": "The Harmonist, том 26, январь 1929 года"
-  }
+  ]
  },
  "saranagati-30": {
+  "bn": [
+   "গোদ্রুমধামে ভজন-অনুকূলে।\nমাথুর শ্রীনন্দীশ্বর সমতুলে॥",
+   "তঁহি মাহ সুরভি-কুঞ্জ-কুটীরে।\nবৈঠবুঁ হাম সুরতটিনী-তীরে॥",
+   "গৌরভকত-প্রিয়বেশ দধানা।\nতিলক তুলসীমালা শোভমানা॥",
+   "চম্পক বকুল কদম্ব তমাল।\nরোপত নিরমিব কুঞ্জ বিশাল॥",
+   "মাধবী মালতী উঠাবুঁ তাহে।\nছায়া-মণ্ডব করবুঁ তঁহি মাহে॥",
+   "রোপবুঁ তত্র কুসুমবনরাজি।\nযূথি জাতি মল্লী বিরাজব সাজি’॥",
+   "মঞ্চে বসাওবুঁ তুলসী মহারাণী।\nকীর্ত্তন-সজ্জ তঁহি রাখব আনি’॥",
+   "বৈষ্ণবজন সহ গাওবুঁ নাম।\nজয় গোদ্রুম জয় গৌর কি ধাম॥",
+   "ভকতিবিনোদ ভক্তি-অনুকূল।\nজয় কুঞ্জ মুঞ্জ সুরনদীকূল॥"
+  ],
+  "iast": [
+   "godrumadhāme bhajana-anukūle\nmāthura śrīnandīśvara samatule",
+   "tãhi māha surabhi-kuñja-kuṭīre\nbaiṭhabũ hāma surataṭinī-tīre",
+   "gaurabhakata-priyaveśa dadhānā\ntilaka tulasīmālā śobhamānā",
+   "campaka bakula kadamba tamāla\nropata niramiba kuñja viśāla",
+   "mādhavī mālatī uṭhābũ tāhe\nchāyā-maṇḍaba karabũ tãhi māhe",
+   "ropabũ tatra kusumavanarāji\nyūthi jāti mallī virājaba sāji’",
+   "mañce vasāobũ tulasī mahārāṇī\nkīrtana-sajja tãhi rākhaba āni’",
+   "vaiṣṇavajana saha gāobũ nāma\njaya godruma jaya gaura ki dhāma",
+   "bhakativinoda bhakti-anukūla\njaya kuñja muñja suranadīkūla"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 26, February 1929",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 26, февраль 1929 года"
+  },
   "en": [
    "In Godrumadham, favourable to service,\nEqualling Sri Nandisvar in Mathura,—",
    "Inside the same, in the groved cottage of Surabhi,\nI’ll dwell on the bank of the celestial stream,",
@@ -611,13 +1287,33 @@
    "I will make Empress Tulasi take the seat of honour on the terrace,\nI will procure all the requisites for kirtana and place them there.",
    "I will sing the Name in the company of the servants of the Vaishnavas,\nGlory to Godruma! Glory to the abode of Gaur!",
    "Bhaktivinode is favourable to service,\nGlory to the grove in blossom and the bank of the divine stream!"
-  ],
-  "source": {
-   "en": "The Harmonist, volume 26, February 1929",
-   "ru": "The Harmonist, том 26, февраль 1929 года"
-  }
+  ]
  },
  "saranagati-31": {
+  "bn": [
+   "শুদ্ধ ভকত-\nচরণ-রেণু,\nভজন অনুকূল।\nভকত-সেবা,\nপরম-সিদ্ধি,\nপ্রেমলতিকার মূল॥",
+   "মাধব-তিথি,\nভক্তি-জননী,\nযতনে পালন করি।\nকৃষ্ণবসতি,\nবসতি বলি’,\nপরম আদরে বরি॥",
+   "গৌর আমার,\nযে-সব স্থানে,\nকরল ভ্রমণ রঙ্গে।\nসে-সব স্থান,\nহেরিব আমি,\nপ্রণয়ি-ভকতসঙ্গে॥",
+   "মৃদঙ্গবাদ্য,\nশুনিতে মন,\nঅবসর সদা যাচে।\nগৌর-বিহিত,\nকীর্ত্তন শুনি’,\nআনন্দে হৃদয় নাচে॥",
+   "যুগলমূর্ত্তি,\nদেখিয়া মোর,\nপরম আনন্দ হয়।\nপ্রসাদ-সেবা,\nকরিতে হয়,\nসকল প্রপঞ্চ-জয়॥",
+   "যেদিন গৃহে,\nভজন দেখি,\nগৃহেতে গোলোক ভায়।\nচরণ সীধু,\nদেখিয়া গঙ্গা,\nসুখ না সীমা পায়॥",
+   "তুলসী দেখি’,\nজুড়ায় প্রাণ,\nমাধবতোষণী জানি’।\nগৌর-প্রিয়,\nশাক-সেবনে,\nজীবন সার্থক মানি॥",
+   "ভকতিবিনোদ,\nকৃষ্ণভজনে,\nঅনুকূল পায় যাহা।\nপ্রতিদিবসে,\nপরম সুখে,\nস্বীকার করয়ে তাহা॥"
+  ],
+  "iast": [
+   "śuddha bhakata-\ncaraṇa-reṇu,\nbhajana anukūla\nbhakata-sevā,\nparama-siddhi,\npremalatikāra mūla",
+   "mādhava-tithi,\nbhakti-jananī,\nyatane pālana kari\nkṛṣṇavasati,\nvasati bali’,\nparama ādare bari",
+   "gaura āmāra,\nye-saba sthāne,\nkarala bhramaṇa raṅge\nse-saba sthāna,\nheriba āmi,\npraṇayi-bhakatasaṅge",
+   "mṛdaṅgavādya,\nśunite mana,\navasara sadā yāce\ngaura-vihita,\nkīrtana śuni’,\nānande hṛdaya nāce",
+   "yugalamūrti,\ndekhiyā mora,\nparama ānanda haya\nprasāda-sevā,\nkarite haya,\nsakala prapañca-jaya",
+   "yedina gṛhe,\nbhajana dekhi,\ngṛhete goloka bhāya\ncaraṇa sīdhu,\ndekhiyā gaṅgā,\nsukha nā sīmā pāya",
+   "tulasī dekhi’,\njuḍāya prāṇa,\nmādhavatoṣaṇī jāni’\ngaura-priya,\nśāka-sevane,\njīvana sārthaka māni",
+   "bhakativinoda,\nkṛṣṇabhajane,\nanukūla pāya yāhā\npratidivase,\nparama sukhe,\nsvīkāra karaye tāhā"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 26, February 1929",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 26, февраль 1929 года"
+  },
   "en": [
    "The particle of dust of the feet of the pure devotee conduces to devotion,\nTo serve the devotee is the supreme success, the root of the tender creeper of love.",
    "The tithi of Madhaba, mother of devotion, I serve with care;\nThe abode of Krishna I prefer with all my heart as my dwelling place.",
@@ -627,13 +1323,33 @@
    "Goloka flashes in the house every day when I notice there the service of Krishna.\nMy happiness knows no bounds on seeing the Ganges, that stream of nectar issued from the divine feet.",
    "My life is soothed by the sight of the tulasi knowing that she ministers to the pleasure of Govinda,\nI find life worth living by honouring the shaka (leaves) that is loved of Gaura.",
    "Whatever Bhaktivinode chances to have that is favourable for the service of Krishna\nHe accepts daily with the greatest joy."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 26, February 1929",
-   "ru": "The Harmonist, том 26, февраль 1929 года"
-  }
+  ]
  },
  "saranagati-32": {
+  "bn": [
+   "রাধা-কুণ্ডতটকুঞ্জকুটীর।\nগোবর্দ্ধন-পর্ব্বত যামুনতীর॥",
+   "কুসুমসরোবর মানসগঙ্গা।\nকলিন্দনন্দিনী বিপুলতরঙ্গা॥",
+   "বংশীবট গোকুল ধীরসমীর।\nবৃন্দাবন-তরুলতিকা-বানীর॥",
+   "খগমৃগকুল মলয় বাতাস।\nময়ূর ভ্রমর মুরলী বিলাস॥",
+   "বেণু শৃঙ্গ পদচিহ্ন মেঘমালা।\nবসন্ত শশাঙ্ক শঙ্খ করতালা॥",
+   "যুগলবিলাসে অনুকূল জানি।\nলীলা-বিলাস-উদ্দীপক মানি॥",
+   "এ সব ছোড়ত কঁহি নাহি যাঁউ।\nএ সব ছোড়ত পরাণ হারাঁউ॥",
+   "ভকতিবিনোদ কহে শুন কান।\nতুয়া উদ্দীপক হামারা পরাণ॥"
+  ],
+  "iast": [
+   "rādhā-kuṇḍataṭakuñjakuṭīra\ngovardhana-parvata yāmunatīra",
+   "kusumasarovara mānasagaṅgā\nkalindanandinī vipulataraṅgā",
+   "vaṁśīvaṭa gokula dhīrasamīra\nvṛndāvana-tarulatikā-vānīra",
+   "khagamṛgakula malaya bātāsa\nmayūra bhramara muralī vilāsa",
+   "veṇu śṛṅga padacihna meghamālā\nvasanta śaśāṅka śaṅkha karatālā",
+   "yugalavilāse anukūla jāni\nlīlā-vilāsa-uddīpaka māni",
+   "e saba choḍata kãhi nāhi yā̃u\ne saba choḍata parāṇa hārā̃u",
+   "bhakativinoda kahe śuna kāna\ntuyā uddīpaka hāmārā parāṇa"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 26, February 1929",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 26, февраль 1929 года"
+  },
   "en": [
    "The groved cottage by the side of the pool of Radha,\nThe Gobardhan Mount, the Bank of the Yamuna,",
    "The Kusuma Tank, the Manasa Ganga,\nThe Darling Daughter of Kalinda of mighty current,",
@@ -643,47 +1359,79 @@
    "Knowing these to accord well with the blissful sports of the Divine pair\nI cherish as excitants of the resurgence of the Divine pastimes.",
    "I go nowhere leaving these,\nI lose my life if I give them up.",
    "‘Listen, O Kan,’ says Bhaktivinode,\n‘My life is an excitant of Thee’."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 26, February 1929",
-   "ru": "The Harmonist, том 26, февраль 1929 года"
-  }
+  ]
  },
  "saranagati-33": {
+  "bn": [
+   "হরি হে!\nপ্রপঞ্চে পড়িয়া,\nঅগতি হইয়া,\nনা দেখি উপায় আর।\nঅগতির গতি,\nচরণে শরণ,\nতোমায় করিনু সার॥",
+   "করম গেয়ান,\nকিছু নাহি মোর,\nসাধন ভজন নাই।\nতুমি কৃপাময়,\nআমি ত’ কাঙ্গাল,\nঅহৈতুকী কৃপা চাই॥",
+   "বাক্য-মনোবেগ,\nক্রোধ-জিহ্বা-বেগ,\nউদর-উপস্থ-বেগ।\nমিলিয়া এ সব,\nসংসারে ভাসায়ে,\nদিতেছে পরমোদ্বেগ॥",
+   "অনেক যতনে,\nসে সব দমনে,\nছাড়িয়াছি আশা আমি।\nঅনাথের নাথ,\nডাকি তব-নাম,\nএখন ভরসা তুমি॥"
+  ],
+  "iast": [
+   "hari he!\nprapañce paḍiyā,\nagati haiyā,\nnā dekhi upāya āra\nagatira gati,\ncaraṇe śaraṇa,\ntomāya karinu sāra",
+   "karama geyāna,\nkichu nāhi mora,\nsādhana bhajana nāi\ntumi kṛpāmaya,\nāmi ta’ kāṅgāla,\nahaitukī kṛpā cāi",
+   "vākya-manovega,\nkrodha-jihvā-vega,\nudara-upastha-vega\nmiliyā e saba,\nsaṁsāre bhāsāye,\nditeche paramodvega",
+   "aneka yatane,\nse saba damane,\nchāḍiyāchi āśā āmi\nanāthera nātha,\nḍāki tava-nāma,\nekhana bharasā tumi"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 26, March 1929",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 26, март 1929 года"
+  },
   "en": [
    "Hari!\nFallen into this world, rendered helpless,\nI find no other way of deliverance,\nGuide of the guideless! The Refuge of Thy feet\nI seek as essential.",
    "Capacity for work or Knowledge I have none;\nI neither serve Thee nor try.\nThou art full of mercy, I am destitute, indeed;\nThy causeless mercy I crave.",
    "The activities of speech and mind, anger, palate,\nThe stomach and organ of generation,—\nAll these joining together, casting me adrift on the stream of the world,\nAre giving me great trouble.",
    "The hope of subduing them, by using every care,\nI have given up.\nLord of the lordless! I call upon Thy Name.\nThou art now the Hope."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 26, March 1929",
-   "ru": "The Harmonist, том 26, март 1929 года"
-  }
+  ]
  },
  "saranagati-34": {
+  "bn": [
+   "হরি হে!\nঅর্থের সঞ্চয়ে,\nবিষয়-প্রয়াসে,\nআন কথা প্রজল্পনে।\nআন অধিকার,\nনিয়ম আগ্রহে,\nঅসৎসঙ্গ-সংঘটনে॥",
+   "অস্থির সিদ্ধান্তে,\nরহিনু মজিয়া,\nহরিভক্তি রৈল দূরে।\nএ হৃদয়ে মাত্র,\nপরহিংসা-মদ,\nপ্রতিষ্ঠা, শঠতা স্ফুরে॥",
+   "এ সব আগ্রহ,\nছাড়িতে নারিনু,\nআপন দোষেতে মরি।\nজনম বিফল,\nহইল আমার,\nএখন কি করি হরি॥",
+   "আমি ত’ পতিত,\nপতিতপাবন,\nতোমার পবিত্র নাম।\nসে সম্বন্ধ ধরি’,\nতোমার চরণে,\nশরণ লইনু হাম॥"
+  ],
+  "iast": [
+   "hari he!\narthera sañcaye,\nviṣaya-prayāse,\nāna kathā prajalpane\nāna adhikāra,\nniyama āgrahe,\nasatsaṅga-saṁghaṭane",
+   "asthira siddhānte,\nrahinu majiyā,\nharibhakti raila dūre\ne hṛdaye mātra,\nparahiṁsā-mada,\npratiṣṭhā, śaṭhatā sphure",
+   "e saba āgraha,\nchāḍite nārinu,\nāpana doṣete mari\njanama viphala,\nhaila āmāra,\nekhana ki kari hari",
+   "āmi ta’ patita,\npatitapāvana,\ntomāra pavitra nāma\nse sambandha dhari’,\ntomāra caraṇe,\nśaraṇa lainu hāma"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 26, April 1929",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 26, апрель 1929 года"
+  },
   "en": [
    "Hari!\nGathering wealth, striving after things of this world,\nIdle talk on topics of the hour,\nMisunderstanding the sphere of my duties, adherence to the letter of the law,\nContriving to mix with worldly people,",
    "Uncertainty of principle,— continue to enamour me still.\nDevotion to Hari is afar off.\nThis heart only breeds malice against others, pride,\nDesire for fame and cunning.",
    "All these inclinations I could not leave.\nI am ruined by my own fault.\nThis birth of mine is rendered useless\nHari! what now I am to do?",
    "I am fallen, indeed, Thy Holy Name\nIs Saviour of those gone astray.\nBy this relationship at Thy feet\nI take Refuge."
-  ],
-  "source": {
-   "en": "The Harmonist, volume 26, April 1929",
-   "ru": "The Harmonist, том 26, апрель 1929 года"
-  }
+  ]
  },
  "saranagati-35": {
+  "bn": [
+   "হরি হে!\nভজনে উৎসাহ,\nভক্তিতে বিশ্বাস,\nপ্রেমলাভে ধৈর্য্য-ধন।\nভক্তি-অনুকূল,\nকর্ম্ম-প্রবর্ত্তনে,\nঅসৎসঙ্গ বিসর্জ্জন॥",
+   "ভক্তি-সদাচার,\nএই ছয় গুণ,\nনহিল আমার নাথ!\nকেমনে ভজিব,\nতোমার চরণ,\nছাড়িয়া মায়ার সাথ॥",
+   "গর্হিত আচারে,\nরহিলাম মজি’,\nনা করিনু সাধুসঙ্গ।\nল’য়ে সাধু-বেশ,\nআনে উপদেশি,\nএ বড় মায়ার রঙ্গ॥",
+   "এ হেন দশায়,\nঅহৈতুকী কৃপা,\nতোমার পাইব হরি।\nশ্রীগুরু-আশ্রয়ে,\nডাকিব তোমায়,\nকবে বা মিনতি করি’॥"
+  ],
+  "iast": [
+   "hari he!\nbhajane utsāha,\nbhaktite viśvāsa,\npremalābhe dhairya-dhana\nbhakti-anukūla,\nkarma-pravartane,\nasatsaṅga visarjana",
+   "bhakti-sadācāra,\nei chaya guṇa,\nnahila āmāra nātha!\nkemane bhajiba,\ntomāra caraṇa,\nchāḍiyā māyāra sātha",
+   "garhita ācāre,\nrahilāma maji’,\nnā karinu sādhusaṅga\nla’ye sādhu-veśa,\nāne upadeśi,\ne baḍa māyāra raṅga",
+   "e hena daśāya,\nahaitukī kṛpā,\ntomāra pāiba hari\nśrīguru-āśraye,\nḍākiba tomāya,\nkabe bā minati kari’"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940. English translation: The Harmonist, volume 26, April 1929",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год. Английский перевод: The Harmonist, том 26, апрель 1929 года"
+  },
   "en": [
    "Hari!\nZeal in serving, faith in devotion,\nThe treasure of patience in attainment of love,\nDevising act that conduces to devotion,\nAbandonment of worldly association,",
    "Approved devotional practice, these six good qualities,\nLord, have never been mine.\nHow worship Thy feet,\nGiving up all affinity with Thy delusive power?",
    "Of improper activities I am so enamoured;\nAssociation with sadhus I have not practised.\nAssuming the garb of a sadhu I instruct others.\nThis is a funny contrivance of Maya!",
    "In such condition I shall receive,\nHari, Thy cause-less mercy.\nUnder the guidance of the good preceptor, O, when shall I call upon Thee\nWith humble entreaty?"
-  ],
-  "source": {
-   "en": "The Harmonist, volume 26, April 1929",
-   "ru": "The Harmonist, том 26, апрель 1929 года"
-  }
+  ]
  },
  "saragrahi-vaisnava": {
   "own": [
@@ -5675,6 +6423,94 @@
   "source": {
    "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
    "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "saranagati-47": {
+  "bn": [
+   "দেখিতে দেখিতে,\nভুলিব বা কবে,\nনিজ স্থূল পরিচয়।\nনয়নে হেরিব,\nব্রজপুরশোভা,\nনিত্য চিদানন্দময়॥",
+   "বৃষভানুপুরে,\nজনম লইব,\nযাবটে বিবাহ হ’বে।\nব্রজগোপী-ভাব,\nহইবে স্বভাব,\nআন ভাব না রহিবে॥",
+   "নিজ সিদ্ধদেহ,\nনিজ সিদ্ধনাম,\nনিজরূপ স্ববসন।\nরাধাকৃপাবলে,\nলভিব বা কবে,\nকৃষ্ণপ্রেম-প্রকরণ॥",
+   "যামুন সলিল,\nআহরণে গিয়া,\nবুঝিব যুগল-রস।\nপ্রেমমুগ্ধ হ’য়ে,\nপাগলিনী-প্রায়,\nগাইব রাধার যশ॥"
+  ],
+  "iast": [
+   "dekhite dekhite,\nbhuliba bā kabe,\nnija sthūla paricaya\nnayane heriba,\nvrajapuraśobhā,\nnitya cidānandamaya",
+   "vṛṣabhānupure,\njanama laiba,\nyāvaṭe vivāha ha’be\nvrajagopī-bhāva,\nhaibe svabhāva,\nāna bhāva nā rahibe",
+   "nija siddhadeha,\nnija siddhanāma,\nnijarūpa svavasana\nrādhākṛpābale,\nlabhiba bā kabe,\nkṛṣṇaprema-prakaraṇa",
+   "yāmuna salila,\nāharaṇe giyā,\nbujhiba yugala-rasa\npremamugdha ha’ye,\npāgalinī-prāya,\ngāiba rādhāra yaśa"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год"
+  }
+ },
+ "saranagati-48": {
+  "bn": [
+   "বৃষভানুসুতা-\nচরণ-সেবনে,\nহইব যে পাল্যদাসী।\nশ্রীরাধার সুখ,\nসতত সাধনে,\nরহিব আমি প্রয়াসী॥",
+   "শ্রীরাধার সুখে,\nকৃষ্ণের যে সুখ,\nজানিব মনেতে আমি।\nরাধাপদ ছাড়ি’,\nশ্রীকৃষ্ণ-সঙ্গমে,\nকভু না হইব কামী॥",
+   "সখীগণ মম,\nপরম সুহৃৎ,\nযুগল-প্রেমের গুরু।\nতদনুগ হ’য়ে,\nসেবিব রাধার,\nচরণ-কলপ-তরু॥",
+   "রাধাপক্ষ ছাড়ি’,\nযে জন সে জন,\nযে ভাবে সে ভাবে থাকে।\nআমি ত’ রাধিকা-\nপক্ষপাতী সদা,\nকভু নাহি হেরি তা’কে॥"
+  ],
+  "iast": [
+   "vṛṣabhānusutā-\ncaraṇa-sevane,\nhaiba ye pālyadāsī\nśrīrādhāra sukha,\nsatata sādhane,\nrahiba āmi prayāsī",
+   "śrīrādhāra sukhe,\nkṛṣṇera ye sukha,\njāniba manete āmi\nrādhāpada chāḍi’,\nśrīkṛṣṇa-saṅgame,\nkabhu nā haiba kāmī",
+   "sakhīgaṇa mama,\nparama suhṛt,\nyugala-premera guru\ntadanuga ha’ye,\nseviba rādhāra,\ncaraṇa-kalapa-taru",
+   "rādhāpakṣa chāḍi’,\nye jana se jana,\nye bhāve se bhāve thāke\nāmi ta’ rādhikā-\npakṣapātī sadā,\nkabhu nāhi heri tā’ke"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год"
+  }
+ },
+ "saranagati-49": {
+  "bn": [
+   "কবে হ’বে বল সে দিন আমার।\n(আমার) অপরাধ ঘুচি’, শুদ্ধ নামে রুচি,\nকৃপা-বলে হ’বে হৃদয়ে সঞ্চার॥",
+   "তৃণাধিক হীন,\nকবে নিজে মানি’,\nসহিষ্ণুতা-গুণ হৃদয়েতে আনি’।\nসকলে মানদ,\nআপনি অমানী,\nহ’য়ে আস্বাদিব নাম-রস-সার॥",
+   "ধন জন আর,\nকবিতা সুন্দরী,\nবলিব না চাহি দেহ সুখকরী।\nজন্মে জন্মে দাও,\nওহে গৌরহরি,\nঅহৈতুকী ভক্তি চরণে তোমার॥",
+   "করিতে শ্রীকৃষ্ণ-\nনাম উচ্চারণ,\nপুলকিত দেহ গদ্গদ বচন।\nবৈবর্ণ্য-বেপথু,\nহ’বে সংঘটন,\nনিরন্তর নেত্রে ব’বে অশ্রুধার॥",
+   "কবে নবদ্বীপে,\nসুরধুনী-তটে,\nগৌর-নিত্যানন্দ বলি’ নিষ্কপটে।\nনাচিয়া গাইয়া,\nবেড়াইব ছুটে,\nবাতুলের প্রায় ছাড়িয়া বিচার॥",
+   "কবে নিত্যানন্দ,\nমোরে করি’ দয়া,\nছাড়াইবে মোর বিষয়ের মায়া।\nদিয়া মোরে নিজ,\nচরণের ছায়া,\nনামের হাটেতে দিবে অধিকার॥",
+   "কিনিব, লুটিব,\nহরি-নাম-রস,\nনাম-রসে মাতি’ হইব বিবশ।\nরসের রসিক-\nচরণ পরশ,\nকরিয়া মজিব রসে অনিবার॥",
+   "কবে জীবে দয়া,\nহইবে উদয়,\nনিজ সুখ ভুলি’ সুদীন-হৃদয়।\nভকতিবিনোদ,\nকরিয়া বিনয়,\nশ্রীআজ্ঞা-টহল করিবে প্রচার॥"
+  ],
+  "iast": [
+   "kabe ha’be bala se dina āmāra\n(āmāra) aparādha ghuci’, śuddha nāme ruci,\nkṛpā-bale ha’be hṛdaye sañcāra",
+   "tṛṇādhika hīna,\nkabe nije māni’,\nsahiṣṇutā-guṇa hṛdayete āni’\nsakale mānada,\nāpani amānī,\nha’ye āsvādiba nāma-rasa-sāra",
+   "dhana jana āra,\nkavitā sundarī,\nbaliba nā cāhi deha sukhakarī\njanme janme dāo,\nohe gaurahari,\nahaitukī bhakti caraṇe tomāra",
+   "karite śrīkṛṣṇa-\nnāma uccāraṇa,\npulakita deha gadgada vacana\nvaivarṇya-vepathu,\nha’be saṁghaṭana,\nnirantara netre ba’be aśrudhāra",
+   "kabe navadvīpe,\nsuradhunī-taṭe,\ngaura-nityānanda bali’ niṣkapaṭe\nnāciyā gāiyā,\nbeḍāiba chuṭe,\nvātulera prāya chāḍiyā vicāra",
+   "kabe nityānanda,\nmore kari’ dayā,\nchāḍāibe mora viṣayera māyā\ndiyā more nija,\ncaraṇera chāyā,\nnāmera hāṭete dibe adhikāra",
+   "kiniba, luṭiba,\nhari-nāma-rasa,\nnāma-rase māti’ haiba vivaśa\nrasera rasika-\ncaraṇa paraśa,\nkariyā majiba rase anivāra",
+   "kabe jīve dayā,\nhaibe udaya,\nnija sukha bhuli’ sudīna-hṛdaya\nbhakativinoda,\nkariyā vinaya,\nśrīājñā-ṭahala karibe pracāra"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год"
+  }
+ },
+ "saranagati-50": {
+  "bn": [
+   "কৃষ্ণনাম ধরে কত বল।\nবিষয়-বাসনানলে,\nমোর চিত্ত সদা জ্বলে,\nরবিতপ্ত মরুভূমি-সম।\nকর্ণরন্ধ্র পথ দিয়া,\nহৃদি মাঝে প্রবেশিয়া,\nবরিষয় সুধা অনুপম॥",
+   "হৃদয় হইতে বলে,\nজিহ্বার অগ্রেতে চলে,\nশব্দরূপে নাচে অনুক্ষণ।\nকণ্ঠে মোর ভঙ্গে স্বর,\nঅঙ্গ কাঁপে থর থর,\nস্থির হইতে না পারে চরণ॥",
+   "চক্ষে ধারা, দেহে ঘর্ম্ম,\nপুলকিত সব চর্ম্ম,\nবিবর্ণ হইল কলেবর।\nমূর্চ্ছিত হইল মন,\nপ্রলয়ের আগমন,\nভাবে সর্ব্ব দেহ জর জর॥",
+   "করি’ এত উপদ্রব,\nচিত্তে বর্ষে সুধাদ্রব,\nমোরে ডারে প্রেমের সাগরে।\nকিছু না বুঝিতে দিল,\nমোরে ত’ বাতুল কৈল,\nমোর চিত্ত-বিত্ত সব হরে॥",
+   "লইনু আশ্রয় যাঁ’র,\nহেন ব্যবহার তাঁ’র,\nবর্ণিতে না পারি এ সকল।\nকৃষ্ণনাম ইচ্ছাময়,\nযাহে যাহে সুখী হয়,\nসেই মোর সুখের সম্বল॥",
+   "প্রেমের কলিকা নাম,\nঅদ্ভুত রসের ধাম,\nহেন বল করয়ে প্রকাশ।\nঈষৎ বিকশি’ পুনঃ,\nদেখায় নিজ রূপ-গুণ,\nচিত্ত হরি লয় কৃষ্ণপাশ॥",
+   "পূর্ণ বিকশিত হঞা,\nব্রজে মোরে যায় লঞা,\nদেখায় মোরে স্বরূপ-বিলাস।\nমোরে সিদ্ধ দেহ দিয়া,\nকৃষ্ণপাশে রাখে গিয়া,\nএ দেহের করে সর্ব্বনাশ॥",
+   "কৃষ্ণনাম-চিন্তামণি,\nঅখিল রসের খনি,\nনিত্য-মুক্ত শুদ্ধরসময়।\nনামের বালাই যত,\nসব ল’য়ে হই হত,\nতবে মোর সুখের উদয়॥"
+  ],
+  "iast": [
+   "kṛṣṇanāma dhare kata bala\nviṣaya-vāsanānale,\nmora citta sadā jvale,\nravitapta marubhūmi-sama\nkarṇarandhra patha diyā,\nhṛdi mājhe praveśiyā,\nbariṣaya sudhā anupama",
+   "hṛdaya haite bale,\njihvāra agrete cale,\nśabdarūpe nāce anukṣaṇa\nkaṇṭhe mora bhaṅge svara,\naṅga kā̃pe thara thara,\nsthira haite nā pāre caraṇa",
+   "cakṣe dhārā, dehe gharma,\npulakita saba carma,\nvivarṇa haila kalevara\nmūrchita haila mana,\npralayera āgamana,\nbhāve sarva deha jara jara",
+   "kari’ eta upadrava,\ncitte varṣe sudhādrava,\nmore ḍāre premera sāgare\nkichu nā bujhite dila,\nmore ta’ vātula kaila,\nmora citta-vitta saba hare",
+   "lainu āśraya yā̃’ra,\nhena vyavahāra tā̃’ra,\nvarṇite nā pāri e sakala\nkṛṣṇanāma icchāmaya,\nyāhe yāhe sukhī haya,\nsei mora sukhera sambala",
+   "premera kalikā nāma,\nadbhuta rasera dhāma,\nhena bala karaye prakāśa\nīṣat vikaśi’ punaḥ,\ndekhāya nija rūpa-guṇa,\ncitta hari laya kṛṣṇapāśa",
+   "pūrṇa vikaśita hañā,\nvraje more yāya lañā,\ndekhāya more svarūpa-vilāsa\nmore siddha deha diyā,\nkṛṣṇapāśe rākhe giyā,\ne dehera kare sarvanāśa",
+   "kṛṣṇanāma-cintāmaṇi,\nakhila rasera khani,\nnitya-mukta śuddharasamaya\nnāmera bālāi yata,\nsaba la’ye hai hata,\ntabe mora sukhera udaya"
+  ],
+  "source": {
+   "en": "Śaraṇāgati, sixteenth Bengali edition, Gauḍīya Mission, Calcutta, 1940",
+   "ru": "«Шаранагати», шестнадцатое бенгальское издание Гаудия Миссии, Калькутта, 1940 год"
   }
  }
 }
