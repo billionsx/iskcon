@@ -9,6 +9,14 @@
   v.addEventListener("timeupdate", () => { if (v.currentTime > 0) times.set(now, v.currentTime); });
   v.addEventListener("error", () => { const f = v.src && plain.get(new URL(v.src).pathname); if (f) { go.forEach((a) => { a.dataset.film = f; }); v.src = f; v.play().catch(() => {}); } });
 })();
+/* Ряд частей: кружки двигают его на карточки, на краю гаснут; всё видно сразу, кружков нет. */
+(() => {
+  const box = document.querySelector(".sp-parts"); if (!box) return;
+  const row = box.querySelector("ol"), ways = box.querySelector(".sp-ways"), btn = [...ways.children], calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const look = () => { const far = row.scrollWidth - row.clientWidth; ways.hidden = far < 8; btn[0].disabled = row.scrollLeft < 4; btn[1].disabled = row.scrollLeft > far - 4; };
+  btn.forEach((b) => b.addEventListener("click", () => { const one = row.children[0].offsetWidth + 20; row.scrollBy({ left: b.dataset.way * Math.max(1, Math.floor(row.clientWidth / one) - 1) * one, behavior: calm.matches ? "auto" : "smooth" }); }));
+  row.addEventListener("scroll", look, { passive: true }); addEventListener("resize", look); look();
+})();
 /* Вся жизнь Шрилы Прабхупады по дням: год, месяц, день и поиск. Данные приходят одним файлом, когда человек подошёл к хронологии. */
 (() => {
   const box = document.querySelector(".lf"); if (!box) return;

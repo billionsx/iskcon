@@ -96,6 +96,26 @@
   .sp-reel { animation: sp-open linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
 } }
 @keyframes sp-open { from { transform: scale(.86); } }
+/* остальные части: ряд кадров, край соседнего виден, кружки 36 справа под рядом */
+.sp-parts { margin-top: 56px; }
+.sp-parts ol { display: flex; gap: 20px; list-style: none; padding: 0 var(--side); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-left: var(--side); }
+.sp-parts ol::-webkit-scrollbar { display: none; }
+.sp-parts li { flex: none; width: min(80vw, 372px); scroll-snap-align: start; }
+.sp-parts a { position: relative; display: block; text-decoration: none; }
+.sp-parts picture { display: block; overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--r); background: var(--plate); }
+.sp-parts img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--soft); }
+@media (hover: hover) { .sp-parts a:hover img { transform: scale(1.035); } }
+.sp-parts b { position: absolute; left: 14px; top: calc(min(80vw, 372px) * 9 / 16 - 42px); display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 12px 0 8px; border-radius: 14px; background: rgba(0, 0, 0, .56); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); }
+.sp-parts b svg { width: 14px; height: 14px; } .sp-parts b .hold { display: none; } .sp-parts b i { font-style: normal; font-variant-numeric: tabular-nums; }
+.sp-parts :is(span, strong, em) { display: block; font-family: var(--text); font-style: normal; }
+.sp-parts :is(span, em) { font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); }
+.sp-parts span { margin-top: 14px; } .sp-parts em { margin-top: 4px; }
+.sp-parts strong { margin-top: 4px; font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: balance; }
+.sp-ways { display: flex; justify-content: flex-end; gap: 18px; padding: 0 var(--side); margin-top: 24px; }
+.sp-ways[hidden] { display: none; }
+.sp-ways button { position: relative; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: none; border-radius: 50%; background: var(--plate); color: var(--ink); cursor: pointer; transition: opacity .1s linear; } .sp-ways button:disabled { opacity: .42; cursor: default; }
+.sp-ways button::after { content: ""; position: absolute; inset: -4px; }
+.sp-ways svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 /* фильм широкий, поэтому окно меряется по ширине */
 dialog video { width: min(100vw, calc(88dvh * 16 / 9)); height: auto; aspect-ratio: 16 / 9; }
 @media (min-width: 735px) { dialog video { width: min(92vw, calc(88dvh * 16 / 9)); } }

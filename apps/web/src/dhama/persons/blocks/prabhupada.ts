@@ -12,6 +12,8 @@ import { sitePage } from "../../pages";
 import { hotIn, typeset } from "../../type";
 
 interface Row { label?: Words; text: Words; n?: Words }
+/** Часть фильма в ряду под большим кадром. */
+type Part = { n: Words; title: Words; years: Words; media: string; long: string; say: Words; files: Partial<Record<Lang, string>> & { en: string } };
 const own = <T,>(o: Record<string, unknown> | undefined, k: string) => o?.[k] as T;
 const lines = (c: Ctx, t?: Words) => (t ? t[c.lang].split("\n").map((x) => `<span>${set(x, c.lang)}</span>`).join(" ") : "");
 const biggest = (c: Ctx, id: string) => `${c.base}/${id}-${widthsOf(c.p.media[id]).pop()}.webp`;
@@ -55,8 +57,9 @@ export const blocks: Record<string, Block> = {
   "sp-ages": (c, s) => `<div class="wrap narrow"><h2 class="head">${w(c, s.title)}</h2></div><ol class="sp-road">${own<Row[]>(s.own, "rows").map((r) => `<li><p class="sp-age"><b>${r.n![c.lang]}</b><span>${c.lang === "ru" && /[^1][2-4]$/.test(r.n!.ru) ? "года" : w(c, own<Words>(s.own, "unit"))}</span></p><div><h3>${w(c, r.label)}</h3><p>${w(c, r.text)}</p></div></li>`).join("")}</ol>${go(c, "movement", own<Words>(s.own, "go"))}`,
   /** Фильм: рассвет в океане стоит кадром и тихо движется, нажатие открывает проигрыватель. data-best берёт prabhupada.client.js, если экран и браузер его тянут. */
   "sp-film": (c, s) => {
-    const f = own<Record<Lang, string>>(s.own, "files")[c.lang], play = own<Words>(s.own, "play"), m = c.p.media[s.clip!];
-    return `<div class="sp-reel-words"><h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p></div><a class="sp-reel" href="${c.base}/${f}.mp4" data-film="${c.base}/${f}.mp4" data-best="${c.base}/${f}-1080.mp4" aria-label="${esc(`${play[c.lang]}, ${own<Words>(s.own, "say")[c.lang]}`)}">${picture(c, s.media!, `(max-width: 734px) ${filled(c.p.media[s.media!], 100, 0.8)}, 100vw`)}<video data-src="${c.base}/${s.clip}.mp4" width="${m.w}" height="${m.h}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="pill">${PLAY}${w(c, play)}<i>${own<string>(s.own, "long")}</i></span></a>`;
+    const f = own<Record<Lang, string>>(s.own, "files"), file = f[c.lang] ?? f.en, play = own<Words>(s.own, "play"), m = c.p.media[s.clip!], parts = own<Part[] | undefined>(s.own, "parts") ?? [];
+    const row = parts.length ? `<div class="sp-parts"><ol tabindex="0" role="region" aria-label="${w(c, own<Words>(s.own, "all"))}">${parts.map((x) => { const v = `${c.base}/${x.files[c.lang] ?? x.files.en}`; return `<li><a href="${v}.mp4" data-film="${v}.mp4" data-best="${v}-1080.mp4" aria-label="${esc(`${play[c.lang]}: ${x.title[c.lang]}, ${x.say[c.lang]}`)}">${picture(c, x.media, "(max-width: 734px) 80vw, 372px")}<b>${PLAY}<i>${x.long}</i></b><span>${w(c, x.n)}</span><strong>${w(c, x.title)}</strong><em>${w(c, x.years)}</em></a></li>`; }).join("")}</ol><p class="sp-ways">${[["back", "M14.5 5.5L8 12l6.5 6.5"], ["next", "M9.5 5.5L16 12l-6.5 6.5"]].map(([k, d]) => `<button type="button" data-way="${k === "back" ? -1 : 1}" aria-label="${w(c, own<Words>(s.own, k))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`).join("")}</p></div>` : "";
+    return `<div class="sp-reel-words"><h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p></div><a class="sp-reel" href="${c.base}/${file}.mp4" data-film="${c.base}/${file}.mp4" data-best="${c.base}/${file}-1080.mp4" aria-label="${esc(`${play[c.lang]}, ${own<Words>(s.own, "say")[c.lang]}`)}">${picture(c, s.media!, `(max-width: 734px) ${filled(c.p.media[s.media!], 100, 0.8)}, 100vw`)}<video data-src="${c.base}/${s.clip}.mp4" width="${m.w}" height="${m.h}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="pill">${PLAY}${w(c, play)}<i>${own<string>(s.own, "long")}</i></span></a>${row}`;
   },
   /** Последнее письмо: лист, который приближается к читающему. */
   "sp-letter": (c, s) => `<div class="sp-sheet">${date(c, s)}${verse(c, s.cite!)}</div><p class="sp-after">${w(c, s.text)}</p>`,
