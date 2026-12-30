@@ -139,3 +139,26 @@
 }
 :root:is(:lang(hi), :lang(bn)) :is(.mds, .dhs, .lib) { --font-scripture: var(--font-text); --scripture: var(--font-text); }
 :root:is(:lang(hi), :lang(bn)) * { font-style: normal !important; }   /* у цитат презентации курсив стоит в самом теге */
+
+/* Apple Newsroom editorial role, measured 30.12.2026 (docs/dhama/apple-com.md).
+   A reading article is not a product hero. Existing landing-page tokens remain unchanged. */
+:root {
+  --t-editorial-title: 32px; --l-editorial-title: 36px; --k-editorial-title: .128px;
+  --t-editorial-body: 17px; --l-editorial-body: 25px; --k-editorial-body: -.374px;
+  --t-editorial-category: 12px; --l-editorial-category: 16px; --k-editorial-category: -.12px;
+  --t-editorial-date: 14px; --l-editorial-date: 18px; --k-editorial-date: -.224px;
+  --editorial-width: min(87.5%, 362.25px); --editorial-top: 32px; --editorial-paragraph: 24.15625px;
+}
+@media (min-width: 735px) {
+  :root { --t-editorial-title: 40px; --l-editorial-title: 44px; --k-editorial-title: 0px; --editorial-width: 576px; --editorial-top: 40px; }
+}
+@media (min-width: 1069px) {
+  :root { --t-editorial-title: 48px; --l-editorial-title: 52px; --k-editorial-title: -.144px; --t-editorial-body: 19px; --l-editorial-body: 27px; --k-editorial-body: .228px; --editorial-width: 653px; --editorial-top: 52px; --editorial-paragraph: 27px; }
+}
+/* Indic-script accessibility: retain the shared native line-height and tracking approach. */
+:root:is(:lang(hi), :lang(bn)) {
+  --l-editorial-title: calc(var(--t-editorial-title) * 1.34); --k-editorial-title: 0px;
+  --l-editorial-body: calc(var(--t-editorial-body) * 1.6); --k-editorial-body: 0px;
+  --l-editorial-category: calc(var(--t-editorial-category) * 1.6); --k-editorial-category: 0px;
+  --l-editorial-date: calc(var(--t-editorial-date) * 1.6); --k-editorial-date: 0px;
+}
