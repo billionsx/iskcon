@@ -14,7 +14,8 @@ export interface Place { here: string; other: string; name?: string }
 const SHELF = BASE.split("/").pop()!;
 export const placeOf = (tab: string, other: string, name?: string): Place => ({ here: tab === "books" ? SHELF : `${SHELF}/${tab}`, other, name });
 const ELSE = LANG === "ru" ? "en" : "ru";
-const menu = ({ here, other, name }: Place, light: boolean): Menu => ({ l: LANG, here, tongues: { [LANG]: window.location.pathname, [ELSE]: other }, light, places: [], more: [], ...(name ? { name } : here === SHELF ? { name: SHELF_NAME } : {}) });
+const menu = ({ here, other, name }: Place, light: boolean): Menu => ({ l: LANG, here, ...(here === SHELF && !name ? {} : { tongues: { [LANG]: window.location.pathname, [ELSE]: other } }),   /* сама полка есть на всех языках (langs.ts), книга на двух */
+  light, places: [], more: [], ...(name ? { name } : here === SHELF ? { name: SHELF_NAME } : {}) });
 
 function useLight(): boolean {
   const now = () => document.documentElement.getAttribute("data-theme") !== "dark", [light, set] = useState(now);

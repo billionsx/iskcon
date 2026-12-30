@@ -12,7 +12,7 @@ import { dhamaPage } from "../dhama/pages";
 import { personaAt } from "../dhama/persons/address";
 import { bookAt } from "../dhama/book/address";
 import { disciplesAt } from "../dhama/disciples/address";
-import { libraryAt } from "../library/server";
+import { libraryAt, shelfAt } from "../library/server";
 import { worksAt } from "../library/acharya/works";
 import { split } from "./langs";
 import { dress } from "./dress";
@@ -31,7 +31,7 @@ export function isOpen(path: string): boolean {
   if (!slug || path === "/mahabhava") return true;   // /mahabhava показывает главную, её главный адрес «/»
   if (dhamaPage(path) || personaAt(path)?.kind === "page" || bookAt(path)?.page || disciplesAt(path)?.page) return true;
   const work = worksAt(path); if (work) return !!work.page?.open;
-  return !!libraryAt(path)?.page?.open;
+  return !!shelfAt(path)?.page || !!libraryAt(path)?.page?.open;
 }
 /** Та же страница на всех языках, где она есть: тег языка → адрес. */
 export function twinsOf(path: string): Record<string, string> {

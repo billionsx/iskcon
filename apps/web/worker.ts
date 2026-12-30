@@ -38,7 +38,7 @@ import { personaAt } from "./src/dhama/persons/address";
 import { HEADS } from "./src/dhama/persons/heads";
 import { bookAt, BOOK_FILE, BOOK_NAME } from "./src/dhama/book/address";
 import { disciplesAt } from "./src/dhama/disciples/address";
-import { libraryAt, libraryKey, libraryPdf } from "./src/library/server";
+import { libraryAt, libraryKey, libraryPdf, shelfAt } from "./src/library/server";
 import { HINT, isOpen as inSearch, pack, robots } from "./src/seo/policy";
 import { ldTag } from "./src/seo/dress";
 import { fillLibrary, lead } from "./src/library/seo";
@@ -3909,6 +3909,20 @@ export default {
       const own = work.page.text ? await env.ASSETS.fetch(new Request(`${url.origin}/works-shell/t/${work.page.id}.json`)) : null;
       const text2 = own?.ok ? await own.json() as WorkText : null, first = text2 && firstWords(text2, work.page.lang), about = work.page.description, wp = first ? { ...work.page, description: `${about}${/[.!?…»]$/.test(about) ? "" : "."} ${lead(first, Math.max(70, 165 - about.length))}` } : work.page;
       if (got.ok) return new Response(fillWork(await got.text(), wp, url.origin, text2 ? textHtml(text2, wp.lang) : ""), { headers: { "Content-Type": "text/html; charset=utf-8", "Content-Language": work.page.lang, "X-Robots-Tag": NOINDEX, "Cache-Control": "no-store", "Strict-Transport-Security": "max-age=31536000", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "SAMEORIGIN", "Referrer-Policy": "strict-origin-when-cross-origin" } });
+    }
+
+    /* ПОЛКИ НА ХИНДИ И БЕНГАЛИ (src/library/shelf.build.ts, 30.12.2026): готовые страницы, книга с них открывается по-английски. */
+    const shelf = shelfAt(url.pathname);
+    if (shelf?.move) return Response.redirect(url.origin + shelf.move, 302);
+    if (shelf?.page) {
+      const got = await env.ASSETS.fetch(new Request(url.origin + shelf.page, { headers: request.headers }));
+      if (got.ok || got.status === 304) {
+        const out = new Response(got.body, got);
+        out.headers.set("Content-Language", shelf.lang!); out.headers.set("X-Robots-Tag", NOINDEX);
+        for (const k of ["Cache-Control", "CDN-Cache-Control", "Cloudflare-CDN-Cache-Control"]) out.headers.set(k, "no-store");
+        out.headers.set("Strict-Transport-Security", "max-age=31536000"); out.headers.set("X-Content-Type-Options", "nosniff"); out.headers.set("X-Frame-Options", "SAMEORIGIN"); out.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+        return out;
+      }
     }
 
     /* КНИГИ ШРИЛЫ ПРАБХУПАДЫ и вторая полка, книги двух ачарьев (src/library, 29.12.2026): одна точка входа library.html. Служб приложения в ней нет. */

@@ -7,6 +7,7 @@ import catalog from "./catalog.json";
 import readyJson from "./ready.json";
 import acharyaCatalog from "./acharya/catalog.json";
 import acharyaReady from "./acharya/ready.json";
+import { at as addressOf, isOpen as openIn, langAt, twins as twinsAt, type Lang as Tongue } from "../dhama/langs";
 
 type Lang = "en" | "ru";
 type Pair = Record<Lang, string>;
@@ -34,6 +35,14 @@ const TABS = /^(?:search|favorites|notes|note\/[^/]+|print)$/;
 
 /** open: страница для поисковика. Поиск, избранное, заметки и печать это экраны читателя, их в поиске нет. */
 export interface LibPage { open: boolean; lang: Lang; title: string; description: string; image: string; url: string; en: string; ru: string; /** Языки, на которых страница есть на самом деле: тег → адрес. */ twins: [string, string][] }
+/** Полка на хинди и бенгали: готовая страница (shelf.build.ts). Книга внутри неё пока открывается по-английски. */
+export function shelfAt(path: string): { page?: string; lang?: Tongue; move?: string } | null {
+  const [lang, slug] = langAt(path); if (lang === "en" || lang === "ru") return null;
+  const side = SIDES.find((s) => slug === s.root.slice(1) || slug.startsWith(s.root.slice(1) + "/")); if (!side || !openIn(lang, side.root.slice(1))) return null;
+  const home = addressOf(lang, side.root.slice(1)); if (path === home) return { page: `/shelf-pages/${lang}-${side.root.slice(1)}`, lang };
+  if (slug === side.root.slice(1)) return { move: home };
+  const book = side.books.find((b) => b.slug === slug.split("/")[1]); return { move: book && side.ready.en[book.id] ? addressOf("en", slug) : home };
+}
 /** Страница библиотеки по адресу. move — книги на этом языке нет или адрес не её: ведём на полку. */
 export function libraryAt(path: string): { page?: LibPage; move?: string } | null {
   const side = SIDES.find((s) => new RegExp(`^(?:/ru)?${s.root}(?:/|$)`).test(path)); if (!side) return null;
@@ -50,8 +59,8 @@ export function libraryAt(path: string): { page?: LibPage; move?: string } | nul
 }
 
 /** Полки и открытые книги: тег языка → адрес. Для карты сайта. */
-export const libraryBooks = (): Partial<Record<Lang, string>>[] => SIDES.flatMap((s) => [
-  { en: s.root, ru: "/ru" + s.root },
+export const libraryBooks = (): Partial<Record<Tongue, string>>[] => SIDES.flatMap((s) => [
+  Object.fromEntries(twinsAt(s.root.slice(1)).filter(([t]) => t !== "x-default")),
   ...s.books.filter((b) => s.ready.en[b.id] || s.ready.ru[b.id]).map((b) => ({ ...(s.ready.en[b.id] ? { en: `${s.root}/${b.slug}` } : {}), ...(s.ready.ru[b.id] ? { ru: `/ru${s.root}/${b.slug}` } : {}) })),
 ]);
 

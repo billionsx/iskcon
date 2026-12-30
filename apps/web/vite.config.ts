@@ -5,6 +5,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { build as buildPersonas } from "./src/dhama/persons/build";
 import { build as buildWorks } from "./src/library/acharya/works.build";
+import { build as buildShelves } from "./src/library/shelf.build";
 import { build as buildBook } from "./src/dhama/book/build";
 import { build as buildDisciples } from "./src/dhama/disciples/build";
 
@@ -65,6 +66,12 @@ function works(): Plugin {
   return { name: "acharya-works", apply: "build", buildStart() { buildWorks(root, null); }, closeBundle() { buildWorks(root, resolve(process.cwd(), "dist")); } };
 }
 
+/** Две полки библиотеки на хинди и бенгали (src/library/shelf.build.ts): готовые страницы. */
+function shelves(): Plugin {
+  const root = resolve(process.cwd(), "src/library");
+  return { name: "library-shelves", apply: "build", buildStart() { buildShelves(root, null); }, closeBundle() { buildShelves(root, resolve(process.cwd(), "dist")); } };
+}
+
 /** Ученики Шрилы Прабхупады (src/dhama/disciples): страница на двух языках, список в одном файле disciples.json. */
 function disciples(): Plugin {
   const root = resolve(process.cwd(), "src/dhama/disciples");
@@ -93,7 +100,7 @@ function guard(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [guard(), react(), preloadRegularFont(), personas(), book(), disciples(), works(), words()],
+  plugins: [guard(), react(), preloadRegularFont(), personas(), book(), disciples(), works(), shelves(), words()],
   build: {
     outDir: "dist",
     emptyOutDir: true,
