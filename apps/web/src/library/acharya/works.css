@@ -75,6 +75,17 @@ main h1 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spaci
 .other .verses { margin-top: 24px; }
 .notes { margin-top: 40px; display: grid; gap: 14px; color: var(--ink-2); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
 .from { margin-top: 28px; color: var(--ink-2); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
+/* Русский текст: под строфой, а в прозе вместо подлинника. Подлинник открывается одним нажатием. */
+.mean { white-space: pre-line; text-wrap: pretty; }
+.verses .mean { margin-top: 12px; }
+.mean.side { margin-top: 8px; font-weight: 600; }
+.orig { margin-top: 48px; border-block: .5px solid var(--line); }
+.orig summary { display: flex; align-items: center; justify-content: space-between; min-height: 64px; cursor: pointer; list-style: none; font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
+.orig summary::-webkit-details-marker { display: none; }
+.orig summary::after { content: ""; width: 9px; height: 9px; margin-right: 4px; border: solid var(--ink-2); border-width: 0 1.7px 1.7px 0; transform: translateY(-3px) rotate(45deg); }
+.orig[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.orig[open] { padding-bottom: 40px; }
+.orig summary + * { margin-top: 12px; }
 /* iPad и Mac: подлинник слева, передача рядом с ним. */
 @media (min-width: 735px) {
   .pair { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
