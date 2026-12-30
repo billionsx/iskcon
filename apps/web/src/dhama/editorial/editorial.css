@@ -1,0 +1,15 @@
+/* Editorial pages use the existing Apple tokens and shared menu; no white-theme overrides. */
+:root { --display: "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; --text: "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+.dhs.editorial { margin: 0; background: var(--ground); color: var(--ink); color-scheme: dark; font-family: var(--text); padding-top: calc(var(--bar) + env(safe-area-inset-top, 0px)); }
+.editorial * { box-sizing: border-box; }
+.editorial main { padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)); }
+.editorial .article { max-width: 44rem; margin-inline: auto; padding-block: calc(var(--section) / 2) var(--section); }
+.editorial .article h1 { margin: 0; font-family: var(--display); text-wrap: balance; overflow-wrap: anywhere; }
+.editorial .article header { padding-bottom: calc(var(--section) / 3); }
+.editorial .article .eyebrow { margin: 0 0 12px; color: var(--ink-2); }
+.editorial .article .meta { margin: 18px 0 0; color: var(--ink-2); display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.editorial .article .copy p { margin: 0 0 1.5em; white-space: pre-line; overflow-wrap: anywhere; }
+.editorial .article .copy p:last-child { margin-bottom: 0; }
+.editorial .article .source { margin-top: calc(var(--section) / 2); border-top: 1px solid var(--ground-2); padding-top: 24px; color: var(--ink-2); }
+.editorial .article a { color: var(--ink); text-underline-offset: .2em; }
+.editorial a:focus-visible { outline: 2px solid #2997ff; outline-offset: 4px; }
