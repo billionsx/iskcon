@@ -14,7 +14,7 @@ main h1 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spaci
 .work { max-width: 46em; margin-inline: auto; }
 .eyebrow, .by, .soon, .work dt, .near small, .list small, .list em, .list span, .list i { color: var(--ink-2); }
 .eyebrow { margin-bottom: 8px; }
-.iast { margin-top: 8px; font-family: Georgia, serif; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); }
+.iast { margin-top: 8px; font-family: var(--text); font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); }
 .about { margin-top: 12px; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); max-width: 34em; text-wrap: pretty; }
 .by { margin-top: 12px; }
 .by a, .work dd a, .all a { border-bottom: 1px solid var(--line); }
@@ -28,7 +28,6 @@ main h1 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spaci
 .list a { position: relative; display: grid; grid-template-columns: 1fr auto; column-gap: 16px; padding: 13px 0; border-bottom: .5px solid var(--line); min-height: 44px; }
 .list b { font-weight: 600; }
 .list span, .list small { grid-column: 1; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); margin-top: 2px; }
-.list span { font-family: Georgia, serif; }
 .list em { grid-area: 1 / 2; font-style: normal; font-size: var(--t-card); line-height: var(--l-body); letter-spacing: var(--k-card); display: flex; gap: 12px; }
 .list u { text-decoration: none; color: var(--ink); }
 .list a:has(i) { grid-template-columns: 2.4em 1fr auto; }
@@ -53,7 +52,7 @@ main h1 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spaci
 /* текст бхаджана */
 .verses { margin-top: 48px; padding: 0 0 0 2em; display: grid; gap: 28px; }
 .verses li::marker { color: var(--ink-2); font-size: var(--t-card); }
-.verses li { padding-left: 8px; white-space: pre-line; font-family: Georgia, serif; }
+.verses li { padding-left: 8px; white-space: pre-line; font-family: var(--text); }
 .verses :is(.bn, .la, .cy, .read) { display: block; min-width: 0; white-space: pre-line; overflow-wrap: anywhere; }
 .verses .bn { font-family: "Bangla Sangam MN", "Kohinoor Bangla", "Noto Serif Bengali", "Noto Sans Bengali", "Nirmala UI", serif; }
 .verses .read { margin-top: 8px; }
@@ -68,7 +67,7 @@ main h1 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spaci
 .song { font-weight: 400; }
 .song + .song { margin-top: 20px; }
 :is(.side, .prose, .notes) [lang="bn"], [lang="bn"]:is(.prose, .notes) { font-family: "Bangla Sangam MN", "Kohinoor Bangla", "Noto Serif Bengali", "Noto Sans Bengali", "Nirmala UI", serif; }
-.prose { margin-top: 48px; display: grid; gap: 18px; font-family: Georgia, serif; }
+.prose { margin-top: 48px; display: grid; gap: 18px; font-family: var(--text); }
 .prose :is(p, h2) { white-space: pre-line; }
 .prose h2 { margin-top: 18px; font-family: var(--display); font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
 .other { margin-top: 56px; }
