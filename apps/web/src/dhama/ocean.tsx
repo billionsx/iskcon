@@ -81,7 +81,7 @@ void main() {
   if (F.y > 0.) { vec3 a = reel1(u), b = F.w > 0. ? reel2(u) : a;
     if (air > 0.) { vec3 m = vec3(0.); for (int i = 0; i < 8; i++) { vec2 d = clamp(u + vec2((float(i) - 3.5) * .011, .004 + .006 * float((i * 3) % 8)), vec2(.001), vec2(.999)); m += F.w > .5 ? reel2(d) : reel1(d); } m /= 8.; a = mix(a, m, air); b = mix(b, m, air); }   // продолжение неба мягкое: клетки сжатия не вытягиваются в полосы
     c = mix(c, mix(a, b, F.w), F.y); }
-  float say = wide > .5 ? 1. - smoothstep(.34, .56, q.x / S.x) : 1. - smoothstep(.42, .62, q.y / S.y); c *= 1. - mix(.88, .80, wide) * B.w * say;   // золото накрывает экран: под словами оно темнее
+  float say = wide > .5 ? 1. - smoothstep(.34, .56, q.x / S.x) : 1. - smoothstep(.42, .62, q.y / S.y); c *= 1. - mix(.88, .80, wide) * B.w * say; c *= 1. - .9 * B.w * step(D.x, .04) * smoothstep(.76, .92, u.y);   // золото накрывает экран: под словами оно темнее
   c *= mix(1., mix(.46, 1., smoothstep(.20, .60, q.x / S.x)), wide * (1. - B.w));   // Мак: слова слева, за ними вечер темнее
   c *= smoothstep(0., 104., q.y) * smoothstep(S.y, S.y - 60., q.y); c += (h1(gl_FragCoord.xy + fract(T) * 61.) - .5) / 150.; o = vec4(c, 1.);
 }`;
@@ -97,9 +97,9 @@ const place = (w: number, h: number, v: ReturnType<typeof sea>) => {
 const rolls = (v: ReturnType<typeof sea>, t: number): (Roll | null)[] => {
   const water: Roll = [0, t * 30, 1, true];
   if (v.globe > 0) return v.globe < 0.08 ? [[3, 219, 1], [5, v.globe * 179, sm(v.globe / 0.08)]] : [[5, v.globe * 179, 1], [6, t * 30, sm((v.globe - 0.95) / 0.05), true]];
-  if (v.fall > 0) return [[4, t * 30, 1, true], [3, 149 + v.fall * 70, sm(v.fall / 0.18)]];
-  if (v.far > 0.001) return v.far < 0.12 ? [water, [3, v.far * 149, sm(v.far / 0.12)]] : [[3, v.far * 149, 1], [4, t * 30, sm((v.far - 0.9) / 0.1), true]];
-  if (v.k > 0.9) return [[1, v.k * 149, 1], [2, t * 30, sm((v.k - 0.9) / 0.1), true]];
+  if (v.fall > 0) return [[4, t * 30, 1, true], [3, 149 + v.fall * 70, sm(v.fall / 0.06)]];
+  if (v.far > 0.001) return v.far < 0.12 ? [water, [3, v.far * 149, sm(v.far / 0.12)]] : [[3, v.far * 149, 1], [4, t * 30, sm((v.far - 0.96) / 0.04), true]];
+  if (v.k > 0.96) return [[1, v.k * 149, 1], [2, t * 30, sm((v.k - 0.96) / 0.04), true]];
   if (v.k > 0.003) return [water, [1, v.k * (149 + 80 * Math.sin(t * 0.55) * Math.max(0, 1 - v.k * 2)), sm(v.k / 0.12)]];
   return [water, null];
 };
