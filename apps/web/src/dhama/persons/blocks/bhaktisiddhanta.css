@@ -272,7 +272,7 @@
 @media (min-width: 735px) and (max-width: 1068px) { .bs-first .head { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
 
 /* ── подпись под сегодняшним снимком ── */
-.bs-credit { display: inline-block; } .bs-credit a { color: inherit; text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: .5px; }
+.bs-credit { display: inline-block; } .bs-credit a { position: relative; color: inherit; text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: .5px; }
 
 /* ── наставление отца ── */
 .b-bs-will { padding: var(--pad) 0; }
@@ -370,3 +370,4 @@
 .bs-hours p { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); margin-top: 2px; text-wrap: pretty; }
 .bs-samadhi { padding-bottom: var(--pad); } .bs-samadhi img { aspect-ratio: 4 / 5; object-fit: cover; } .bs-samadhi figcaption { padding: 0 var(--side); }
 @media (min-width: 735px) { .bs-samadhi img { aspect-ratio: 16 / 9; max-height: 100svh; } .bs-samadhi figcaption { text-align: center; } }
+.bs-credit a::after { content: ""; position: absolute; inset: -15px 0; }   /* мелкая ссылка нажимается пальцем */

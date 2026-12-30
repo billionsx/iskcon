@@ -23,13 +23,13 @@ export const blocks: Record<string, Block> = {
     return `<div class="bv-name"><h1>${title(c, s.title)}</h1><p class="intro">${w(c, s.text)}</p></div><figure class="bv-face">${picture(c, s.media!, "(max-width: 734px) 88vw, 620px", { eager: true })}</figure><figure class="bv-sign"><i role="img" aria-label="${esc(m.alt![c.lang])}" style="aspect-ratio:${m.w}/${m.h};--ink-of:url(${biggest(c, s.pics![0])})"></i>${note(c, s.note)}</figure>`;
   },
   /** Место явления: снимок раскрывается от карточки до всей ширины. */
-  "bv-birth": (c, s) => `<figure class="bv-open">${picture(c, s.media!, `(max-width: 734px) ${filled(c.p.media[s.media!], 100, .8)}, 100vw`)}</figure><div class="bv-day"><p class="bv-when">${title(c, s.date)}</p><div><h2 class="tale">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p><p class="bv-note">${w(c, s.note)}</p></div></div>`,
+  "bv-birth": (c, s) => `<figure class="bv-open">${picture(c, s.media!, `(max-width: 734px) ${filled(c.p.media[s.media!], 100, .8)}, max(100vw, 113vh)`)}</figure><div class="bv-day"><p class="bv-when">${title(c, s.date)}</p><div><h2 class="tale">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p><p class="bv-note">${w(c, s.note)}</p></div></div>`,
   /** Три возраста: каждый следующий снимок ложится на прежний, как карточки в руках. */
   "bv-ages": (c, s) => `<ol class="bv-pile">${(s.items ?? []).map((x, i) => `<li style="--i:${i}"><figure>${picture(c, x.media!, "(max-width: 734px) 88vw, 560px")}</figure><div><h2>${w(c, x.title)}</h2><p>${w(c, x.text)}</p></div></li>`).join("")}</ol>`,
   /** Поворот: одна речь, свет идёт по словам вслед за чтением. */
   "bv-turn": (c, s) => `<div class="bv-hold"><div class="bv-speech">${date(c, s)}${(s.cites ?? []).map((k, i) => `<p class="bv-loud"><em style="--a:${8 + i * 36}%;--b:${44 + i * 40}%">${c.lang === "ru" ? (i ? "" : "«") : i ? "" : "“"}${set(c.p.sources[k].text[c.lang], c.lang)}${i === s.cites!.length - 1 ? (c.lang === "ru" ? "»" : "”") : ""}</em></p>`).join("")}${by(c, s.cites![0])}</div></div>`,
   /** Пури: лист фактов, строка за строкой. */
-  "bv-facts": (c, s) => `<div class="bv-sheet"><div class="bv-lead"><h2 class="head">${w(c, s.title)}</h2><figure>${picture(c, s.media!, "(max-width: 734px) 88vw, 560px")}${note(c, s.note)}</figure></div><dl>${rows(s.own).map((r) => `<div><dt>${w(c, r.label)}</dt><dd>${r.cite ? `<q>${quoted(c, r.cite)}</q>` : w(c, r.text)}</dd></div>`).join("")}</dl></div>`,
+  "bv-facts": (c, s) => `<div class="bv-sheet"><div class="bv-lead"><h2 class="head">${w(c, s.title)}</h2><figure>${picture(c, s.media!, "(max-width: 1068px) 92vw, 560px")}${note(c, s.note)}</figure></div><dl>${rows(s.own).map((r) => `<div><dt>${w(c, r.label)}</dt><dd>${r.cite ? `<q>${quoted(c, r.cite)}</q>` : w(c, r.text)}</dd></div>`).join("")}</dl></div>`,
   /** Семейный снимок: взгляд подходит к сыну. */
   "bv-family": (c, s) => `<div class="wrap narrow rise">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p></div><div class="bv-walk"><figure class="bv-near"><div class="bv-frame">${picture(c, s.media!, "(max-width: 734px) 240vw, 150vw")}</div>${note(c, s.note)}</figure></div>`,
   /** Встречи: снимок святого и годы. */
@@ -61,7 +61,7 @@ export const blocks: Record<string, Block> = {
   /** Его супруга и слова Шрилы Прабхупады о доме, в котором он жил. */
   "bv-wife": (c, s) => `<div class="bv-pairing"><figure>${picture(c, s.media!, "(max-width: 734px) 60vw, 320px")}${note(c, s.note)}</figure><div><h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p></div></div><div class="wrap"><div class="twin quotes">${(s.cites ?? []).map((k) => `<div class="rise">${verse(c, k)}</div>`).join("")}</div></div>`,
   /** Храм из его книги 1890 года. */
-  "bv-temple": (c, s) => `<div class="wrap narrow rise">${verse(c, s.cite!)}</div><figure class="bv-tower"><div>${picture(c, s.media!, "(max-width: 734px) 160vw, 1100px")}</div>${note(c, s.note)}</figure>`,
+  "bv-temple": (c, s) => `<div class="wrap narrow rise">${verse(c, s.cite!)}</div><figure class="bv-tower"><div>${picture(c, s.media!, "(max-width: 734px) max(160vw, 132vh), 1100px")}</div>${note(c, s.note)}</figure>`,
   /** День в его песнях: небо идёт от ночи к вечеру, пока страницу листают. */
   "bv-day": (c, s) => `<h2 class="head bv-sky-head">${w(c, s.title)}</h2>${(s.own!.hours as Hour[]).map((h, i) => `<div class="bv-hour" data-hour="${i}"><div class="rise"><p class="date">${w(c, h.label)}</p><p class="bv-sung" lang="bn-Latn">${esc(h.translit)}</p><p class="bv-sense">${c.lang === "ru" ? set(h.text.ru, "ru") : set(h.text.en, "en")}</p><p class="bv-from">${w(c, h.ref)}</p></div></div>`).join("")}`,
   /** Отзывы: год крупно, рядом слова. */

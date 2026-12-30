@@ -135,7 +135,7 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
 
 /* ── страны ── */
 .bv-lands { list-style: none; padding: 0 var(--side); margin: 0; }
-.bv-lands li { font-family: var(--display); font-weight: 600; font-size: var(--t-slogan); line-height: var(--l-slogan); letter-spacing: var(--k-slogan); padding: 0 0 26px; }
+.bv-lands li { font-family: var(--display); font-weight: 600; font-size: var(--t-giant); line-height: var(--l-giant); letter-spacing: var(--k-giant); padding: 0 0 26px; }
 .bv-lands small { display: block; font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); margin-top: 6px; }
 .bv-came { padding: 0 var(--side) 28px; font-family: var(--text); font-weight: 600; font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); color: var(--gold); }
 @media (min-width: 735px) { .bv-lands, .bv-came { text-align: center; } .bv-lands li { padding-bottom: 40px; } }
@@ -160,9 +160,8 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
 }
 
 /* ── махабхава ── */
-.b-bv-maha { overflow: clip; --grand: 1.5; }
-@media (min-width: 735px) { .b-bv-maha { --grand: 1.9; } }
-.bv-vast { font-family: var(--display); font-weight: 600; font-size: var(--t-slogan); line-height: var(--l-slogan); letter-spacing: var(--k-slogan); text-align: center; padding: var(--pad) 0 .1em; white-space: nowrap; }
+.b-bv-maha { overflow: clip; }
+.bv-vast { font-family: var(--display); font-weight: 600; font-size: var(--t-giant); line-height: var(--l-giant); letter-spacing: var(--k-giant); text-align: center; padding: var(--pad) 0 .1em; white-space: nowrap; }
 .b-bv-maha .wrap { padding-top: 32px; }
 
 /* ── пять мест одной речи ── */
@@ -298,7 +297,7 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
 @keyframes bv-tag { 0% { opacity: 0; } 12%, 60% { opacity: 1; } 76%, 100% { opacity: 0; } }
 @keyframes bv-tag-first { 0%, 60% { opacity: 1; } 76%, 100% { opacity: 0; } }
 @keyframes bv-tag-last { 0% { opacity: 0; } 12%, 100% { opacity: 1; } }
-@keyframes bv-vast { from { opacity: 0; transform: translate3d(0, 24svh, 0) scale(3.2); } 60% { opacity: 1; } to { opacity: 1; transform: scale(var(--grand)); } }
+@keyframes bv-vast { from { opacity: 0; transform: translate3d(0, 24px, 0) scale(.72); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
 @keyframes bv-after { from { opacity: 0; transform: translate3d(0, 40px, 0); } to { opacity: 1; transform: none; } }
 @keyframes bv-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -2% 0 0); } }
 @keyframes bv-open { from { clip-path: inset(6% var(--side) 6% var(--side) round 28px); } to { clip-path: inset(0 0 0 0 round 0px); } }
