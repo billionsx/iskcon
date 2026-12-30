@@ -25,7 +25,7 @@ jobs:
           mkdir -p dist/books; (bunx wrangler dev --local --local-protocol https --port 8787 > /tmp/dev.log 2>&1 &)
           for i in $(seq 1 40); do curl -sk -o /dev/null https://localhost:8787/robots.txt && break; sleep 1; done
           see() { curl -sk -D /tmp/h -o /tmp/b -w "%{http_code} %{redirect_url}" "https://localhost:8787$1"; echo "  $1  $(grep -o '<title>[^<]*' /tmp/b | head -1) $(grep -ao '<html lang="[a-z]*' /tmp/b | head -1)"; }
-          for u in /acharya-books /ru/acharya-books /acharya-books/the-bhagavat /ru/acharya-books/the-bhagavat/1 /acharya-books/none /prabhupada-books /ru/prabhupada-books /prabhupada-books/nectar-of-instruction/1/2 /ru/prabhupada-books/beyond-birth-and-death /ru/prabhupada-books/raja-vidya / /ru; do see "$u"; done; tail -5 /tmp/dev.log
+          for u in /acharya-books/works /ru/acharya-books/works/saranagati-31 /acharya-books/works/none /acharya-books /ru/acharya-books /acharya-books/the-bhagavat /ru/acharya-books/the-bhagavat/1 /acharya-books/none /prabhupada-books /ru/prabhupada-books /prabhupada-books/nectar-of-instruction/1/2 /ru/prabhupada-books/beyond-birth-and-death /ru/prabhupada-books/raja-vidya / /ru; do see "$u"; done; tail -5 /tmp/dev.log
       - run: |
           python3 - <<'P'
           import json,shutil,pathlib
@@ -34,6 +34,7 @@ jobs:
               d=s/"covers"/l; d.mkdir(parents=True,exist_ok=True)
               for f in pathlib.Path("data/acharya/covers").glob("*.jpg"): shutil.copy(f,d/f.name)
           P
+          bun tools/library/works-pages.ts apps/web/dist apps/web/store/works || exit 1
           cd apps/web && rm -rf dist/media/dhama dist/data && tar czf /tmp/dist.tgz dist store
       - uses: actions/upload-artifact@v4
         with: { name: dist, path: /tmp/dist.tgz, retention-days: 1 }

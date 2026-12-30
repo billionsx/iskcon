@@ -1,7 +1,7 @@
 {
   "photos-pd": {
-    "en": "Portraits, the family, the samādhi ceremony, the manuscript, the signature and the photograph of Śrīla Jagannātha dāsa Bābājī Mahārāja: Bhaktivedanta Research Centre, Kolkata, and Wikimedia Commons, public domain. The temple in Purī, 1890s: public domain. Title page of 1896: Bibliothèque nationale de France, Gallica.",
-    "ru": "Портреты, семья, церемония самадхи, рукопись, подпись и снимок, где Шрила Джаганнатха дас Бабаджи Махарадж: Бхактиведанта Рисёрч Центр, Калькутта, и Викисклад, общественное достояние. Храм в Пури, 1890-е годы: общественное достояние. Титульный лист 1896 года: Национальная библиотека Франции, Gallica."
+    "en": "Portraits, the family, Bhagavatī Devī, the samādhi ceremony, the manuscript, the signature and the photograph of Śrīla Jagannātha dāsa Bābājī Mahārāja: Bhaktivedanta Research Centre, Kolkata, and Wikimedia Commons, public domain. The temple in Purī, 1890s: public domain. Title page of 1896: Bibliothèque nationale de France, Gallica.",
+    "ru": "Портреты, семья, Бхагавати Деви, церемония самадхи, рукопись, подпись и снимок, где Шрила Джаганнатха дас Бабаджи Махарадж: Бхактиведанта Рисёрч Центр, Калькутта, и Викисклад, общественное достояние. Храм в Пури, 1890-е годы: общественное достояние. Титульный лист 1896 года: Национальная библиотека Франции, Gallica."
   },
   "photos-cc": {
     "en": "Birnagar, the house and study in Godruma, the Yogapīṭha: Cinosaur, Wikimedia Commons, CC BY-SA 3.0, cropped.",
@@ -10,5 +10,13 @@
   "passing": {
     "en": "The day of departure: Śrī Harikṛpā dāsa, the life of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, chapter 4. The samādhi ceremony: Sajjana-toṣaṇī, volume 18, issue 1.",
     "ru": "День ухода: Шри Харикрипа дас, жизнеописание, которое посвящено Шриле Бхактисиддханте Сарасвати Тхакуру Прабхупаде, глава 4. Церемония самадхи: «Саджджана-тошани», том 18, выпуск 1."
+  },
+  "lilamrita": {
+    "en": "The years in which the holy name came to these countries: Satsvarūpa dāsa Gosvāmī, Śrīla Prabhupāda-līlāmṛta, volume 1, chapters 20, 30 and 34; volume 2, chapter 62.",
+    "ru": "Годы, когда святое имя пришло в эти страны: Сатсварупа дас Госвами, «Шрила Прабхупада-лиламрита», том 1, главы 20, 30 и 34; том 2, глава 62."
+  },
+  "map": {
+    "en": "The map: relief from Terrain Tiles (SRTM, GMTED2010, ETOPO1), colours from NASA Blue Marble, rivers from Natural Earth.",
+    "ru": "Карта: рельеф Terrain Tiles (SRTM, GMTED2010, ETOPO1), краски NASA Blue Marble, реки Natural Earth."
   }
 }

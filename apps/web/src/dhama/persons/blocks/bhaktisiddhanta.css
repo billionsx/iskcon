@@ -272,3 +272,103 @@
 /* имя в полосе целиком, в две строки: титул в конце не обрезается */
 @media (max-width: 734px) { .ln .ln-name { white-space: normal; text-wrap: balance; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); } }
 @media (min-width: 735px) and (max-width: 1068px) { .bs-first .head { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
+
+/* ── подпись под сегодняшним снимком ── */
+.bs-credit { display: inline-block; } .bs-credit a { color: inherit; text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: .5px; }
+
+/* ── наставление отца ── */
+.b-bs-will { padding: var(--pad) 0; }
+.bs-kin { max-width: 900px; margin: 0 auto 40px !important; }
+.bs-kin figcaption { padding: 0 var(--side); }
+.bs-words { list-style: none; margin: 0 auto; padding: 0 var(--side); max-width: calc(1080px + 2 * var(--side)); }
+.bs-words li { padding: 36px 0; border-bottom: .5px solid var(--line); display: grid; gap: 20px; }
+.bs-ask { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); text-wrap: pretty; }
+.bs-done b { display: block; font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--gold); }
+.bs-done p { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); margin-top: 4px; text-wrap: pretty; }
+.bs-from-whom { padding: 28px var(--side) 0; max-width: calc(1080px + 2 * var(--side)); margin-inline: auto; }
+@media (min-width: 735px) { .bs-kin { padding-inline: var(--side); max-width: calc(900px + 2 * var(--side)); margin-bottom: 64px !important; } .bs-kin img { border-radius: var(--r); } .bs-kin figcaption { padding: 0; text-align: center; } .bs-words li { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); padding: 48px 0; align-items: end; } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .bs-words li { view-timeline: --word; }
+  .bs-done { animation: bs-done linear both; animation-timeline: --word; animation-range: cover 24% cover 40%; }
+} }
+@keyframes bs-done { from { opacity: 0; transform: translate3d(0, 20px, 0); } }
+
+.b-bs-will .narrow, .b-bs-feet .narrow { padding-block: 0; }
+
+/* ── следы ── */
+.b-bs-feet { padding: var(--pad) 0; }
+.bs-stone { display: grid; gap: 36px; }
+.bs-stone figure { overflow: hidden; }
+.bs-stone figure img { aspect-ratio: 1 / 1; object-fit: cover; }
+.bs-stone figcaption { padding: 0 var(--side); }
+.bs-steps { list-style: none; margin: 40px auto 0; padding: 0 var(--side); display: grid; gap: 30px; max-width: calc(860px + 2 * var(--side)); }
+.bs-steps li { width: 62%; }
+.bs-steps li:nth-child(even) { margin-left: 38%; }
+.bs-steps h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
+.bs-steps p { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); margin-top: 4px; text-wrap: balance; }
+.bs-steps .bs-when { color: var(--gold); font-variant-numeric: tabular-nums; }
+@media (min-width: 735px) { .bs-stone figure { padding-inline: var(--side); max-width: calc(1100px + 2 * var(--side)); width: 100%; margin-inline: auto; } .bs-stone figure img { aspect-ratio: auto; border-radius: var(--r); } .bs-stone figcaption { padding: 0; text-align: center; } .bs-stone { gap: 56px; } .bs-steps { margin-top: 64px; gap: 20px; } .bs-steps li { width: 50%; } .bs-steps li:nth-child(even) { margin-left: 50%; } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .bs-steps li { animation: bs-step linear both; animation-timeline: view(); animation-range: entry 60% cover 34%; }
+} }
+@keyframes bs-step { from { opacity: .08; } }
+
+/* ── Йогапитха ── */
+.bs-birth { padding: var(--pad) 0; display: grid; gap: 32px; }
+.bs-up { overflow: hidden; aspect-ratio: 4 / 5; }
+.bs-up picture { display: block; height: 100%; }
+.bs-up img { height: 100% !important; object-fit: cover; transform-origin: 50% 0; }
+.bs-birth figcaption, .bs-spire, .bs-origin { padding: 0 var(--side); }
+.bs-built { padding: 0 var(--side); }
+.bs-built > div { padding: 18px 0; border-bottom: .5px solid var(--line); } .bs-built > div:last-child { border-bottom: 0; }
+.bs-built dt { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); color: var(--gold); }
+.bs-built dd { margin: 6px 0 0; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
+.bs-origin { margin-top: -14px; }
+@media (min-width: 735px) {
+  .bs-birth { padding-inline: var(--side); max-width: calc(1200px + 2 * var(--side)); margin-inline: auto; gap: 48px; }
+  .bs-up { aspect-ratio: 16 / 9; border-radius: var(--r); } .bs-birth figcaption, .bs-spire, .bs-origin, .bs-built { padding: 0; }
+  .bs-built { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; } .bs-built > div { border-bottom: 0; border-top: .5px solid var(--line); }
+  .bs-origin { margin-top: -20px; }
+}
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .bs-birth figure { view-timeline: --spire; }
+  .bs-up img { animation: bs-look linear both; animation-timeline: --spire; animation-range: cover 22% cover 62%; }
+} }
+@keyframes bs-look { from { transform: scale(1.34) translate3d(0, -25%, 0); } to { transform: scale(1.34); } }
+
+/* ── письмо ── */
+.bs-mail { padding: var(--pad) var(--side); max-width: calc(980px + 2 * var(--side)); margin-inline: auto; }
+.bs-mail blockquote { margin: 48px 0; }
+.bs-mail blockquote > p { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); text-wrap: pretty; }
+.bs-mail blockquote .hot { color: var(--gold); }
+.bs-mail blockquote .by { margin-top: 24px; }
+.bs-mail .pill { margin-top: 24px; background: var(--plate); height: auto; min-height: 44px; padding-block: 9px; }
+@media (min-width: 735px) { .bs-mail blockquote > p { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } .bs-mail blockquote { margin: 72px 0; } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .bs-mail blockquote { view-timeline: --mail; }
+  .bs-mail blockquote > p span { animation: bs-lit linear both; animation-timeline: --mail; animation-range: cover var(--a) cover var(--b); }
+} }
+
+/* ── Шри Чайтанья Матх над ветвями ── */
+.bs-matha { max-width: 1080px; margin: 12px auto 48px !important; } .bs-matha figcaption { padding: 0 var(--side); }
+@media (min-width: 735px) { .bs-matha { padding-inline: var(--side); max-width: calc(1080px + 2 * var(--side)); margin-bottom: 72px !important; } .bs-matha img { border-radius: var(--r); aspect-ratio: 16 / 9; object-fit: cover; } .bs-matha figcaption { padding: 0; text-align: center; } }
+
+/* ── год за годом ── */
+.bs-ages { padding: 0 var(--side) var(--pad); max-width: calc(980px + 2 * var(--side)); margin-inline: auto; }
+.bs-ages details { border-bottom: .5px solid var(--line); }
+.bs-ages summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr 24px; gap: 16px; align-items: center; padding: 24px 0; }
+.bs-ages summary b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
+.bs-ages summary i { display: block; font-style: normal; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); }
+.bs-ages summary svg { width: 24px; color: var(--ink-2); transition: transform .3s var(--curve); } .bs-ages details[open] summary svg { transform: rotate(45deg); }
+.bs-ages dl { margin: 0; padding-bottom: 28px; }
+.bs-ages dl > div { padding: 12px 0; }
+.bs-ages dt { font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--gold); font-variant-numeric: tabular-nums; }
+.bs-ages dd { margin: 2px 0 0; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
+@media (min-width: 735px) { .bs-ages dl > div { display: grid; grid-template-columns: 210px 1fr; gap: 24px; } .bs-ages dd { margin: 0; } }
+
+/* ── последние часы и самадхи ── */
+.bs-hours { list-style: none; padding: 0; margin: 36px 0 0; display: grid; gap: 22px; }
+.bs-hours b { display: block; font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--gold); }
+.bs-hours p { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); margin-top: 2px; text-wrap: pretty; }
+.bs-samadhi { padding-bottom: var(--pad); } .bs-samadhi img { aspect-ratio: 4 / 5; object-fit: cover; } .bs-samadhi figcaption { padding: 0 var(--side); }
+@media (min-width: 735px) { .bs-samadhi img { aspect-ratio: 16 / 9; max-height: 100svh; } .bs-samadhi figcaption { text-align: center; } }

@@ -9,18 +9,23 @@
  * одно стекло, один свет. Крестика у Apple нет и здесь нет: закрывают ЖЕСТОМ
  * (свайп вниз), а не кнопкой, которая занимает место транспорта.
  */
-import { tx } from "../i18n";
+import { LIB, tx } from "../i18n";
 import { useEffect, useRef, useState } from "react";
 import { trackSubtitle, usePlayer } from "./store";
 import { PlayIcon, PauseIcon, NextIcon } from "./icons";
 import { BOOKS, bookFullTitle } from "../books";
 import { EqBars, TAP } from "./ui";
 
-export function MiniPlayer({ tabBarVisible }: { tabBarVisible: boolean }) {
+/** page — книга, открытая на экране (библиотека). Запись другой книги, оставшаяся с прошлого раза, на её странице не показывается,
+ *  пока человек сам не включил звук: иначе её принимают за запись открытой книги. */
+export function MiniPlayer({ tabBarVisible, page }: { tabBarVisible: boolean; page?: string | null }) {
   const p = usePlayer();
+  const [heard, setHeard] = useState(false);
+  useEffect(() => { if (p.isPlaying) setHeard(true); }, [p.isPlaying]);
+  const strange = !!page && !heard && !(p.kind === "book" && p.book === page);
   /* ЗКН-Н065: встроенный плеер (если он есть на экране) уступает себе место —
      две капсулы об одном и том же звуке это две правды. */
-  const visible = p.active && !p.expanded && !p.embeddedOn;
+  const visible = p.active && !p.expanded && !p.embeddedOn && !strange;
   const [drag, setDrag] = useState(0);
   const from = useRef<number | null>(null);
 
@@ -39,6 +44,10 @@ export function MiniPlayer({ tabBarVisible }: { tabBarVisible: boolean }) {
     : isAudiobook && abBook && !t?.lilaLabel && t?.chapter == null
       ? bookFullTitle(abBook)
       : trackSubtitle(t, p.mode, p.hasCommentary);
+
+  /* В библиотеке первой строкой стоит название книги, под ним запись и глава. */
+  const own = LIB && abBook ? bookFullTitle(abBook) : null, name = t?.title ?? p.bookTitle;
+  const under = own ? [...new Set([name, subtitle])].filter((x) => x && x !== own).join(" · ") : subtitle;
 
   const pct = p.duration > 0 ? Math.min(100, (p.currentTime / p.duration) * 100) : 0;
   const bottom = tabBarVisible
@@ -77,12 +86,12 @@ export function MiniPlayer({ tabBarVisible }: { tabBarVisible: boolean }) {
             <span style={{ flex: 1, minWidth: 0, fontSize: "var(--text-subhead)", fontWeight: 600,
               color: "var(--color-label)", letterSpacing: "-0.01em",
               overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-              {t?.title ?? p.bookTitle}
+              {own ?? name}
             </span>
           </div>
           <div style={{ fontSize: "var(--text-footnote)", color: "var(--color-label-2)", marginTop: 1,
             overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-            {subtitle}
+            {under}
           </div>
         </div>
 

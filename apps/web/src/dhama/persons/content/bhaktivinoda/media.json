@@ -13,5 +13,8 @@
   "birthplace": {"kind": "image", "w": 1920, "h": 1438, "focus": "42% 50%", "alt": {"en": "The place of his appearance in Birnagar", "ru": "Место его явления в Бирнагаре"}},
   "jagannatha": {"kind": "image", "w": 601, "h": 862, "alt": {"en": "Śrīla Jagannātha dāsa Bābājī Mahārāja", "ru": "Шрила Джаганнатха дас Бабаджи Махарадж"}},
   "puri": {"kind": "image", "w": 767, "h": 549, "alt": {"en": "The temple of Lord Jagannātha in Purī in the 1890s", "ru": "Храм Господа Джаганнатхи в Пури, 1890-е годы"}},
-  "signature": {"kind": "image", "w": 1347, "h": 504, "alt": {"en": "His signature: Kedarnath Dutt Bhakti Vinod, 16 Feb 95", "ru": "Его подпись: Kedarnath Dutt Bhakti Vinod, 16 Feb 95"}}
+  "signature": {"kind": "image", "w": 1347, "h": 504, "alt": {"en": "His signature: Kedarnath Dutt Bhakti Vinod, 16 Feb 95", "ru": "Его подпись: Kedarnath Dutt Bhakti Vinod, 16 Feb 95"}},
+  "service": {"kind": "image", "w": 1584, "h": 1626, "alt": {"en": "Map: Bengal, Bihar and Orissa", "ru": "Карта: Бенгалия, Бихар и Орисса"}},
+  "bhagavati": {"kind": "image", "w": 688, "h": 836, "small": true, "alt": {"en": "Bhagavatī Devī, about 1910", "ru": "Бхагавати Деви, около 1910 года"}},
+  "temple": {"kind": "image", "w": 1100, "h": 638, "alt": {"en": "Temple of the Vedic Planetarium, Māyāpur", "ru": "Храм Ведического Планетария, Маяпур"}}
 }

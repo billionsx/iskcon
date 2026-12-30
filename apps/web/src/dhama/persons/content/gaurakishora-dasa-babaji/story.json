@@ -1,0 +1,440 @@
+[
+ {
+  "id": "hero",
+  "block": "gk-hero",
+  "media": "portrait",
+  "title": {
+   "en": "Śrīla\nGaurakiśora dāsa\nBābājī Mahārāja",
+   "ru": "Шрила\nГаура Кишора дас\nБабаджи Махарадж"
+  },
+  "text": {
+   "en": "He taught one thing: continuous hari-bhajana. His only disciple was Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda.",
+   "ru": "Он учил одному: непрерывной хари-бхаджане. Единственным его учеником стал Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада."
+  }
+ },
+ {
+  "id": "answers",
+  "block": "verse",
+  "cite": "realization"
+ },
+ {
+  "id": "way",
+  "block": "gk-way",
+  "chapter": {
+   "en": "The way",
+   "ru": "Путь"
+  },
+  "media": "radhakunda",
+  "title": {
+   "en": "He walked through Vraja for thirty years.",
+   "ru": "Тридцать лет он ходил по Враджу."
+  },
+  "note": {
+   "en": "Rādhā-kuṇḍa today",
+   "ru": "Радха-кунда сегодня"
+  },
+  "own": {
+   "rows": [
+    {
+     "label": {
+      "en": "The bank of the Padmā",
+      "ru": "Берег Падмы"
+     },
+     "text": {
+      "en": "He was born in a merchant family in the village of Vāgyāna and until the age of twenty-nine traded in grain.",
+      "ru": "Он родился в купеческой семье в деревне Вагьяна и до двадцати девяти лет торговал зерном."
+     }
+    },
+    {
+     "label": {
+      "en": "Vraja",
+      "ru": "Врадж"
+     },
+     "text": {
+      "en": "Śrīla Bhāgavata dāsa Bābājī gave him the dress of a renunciate. He went from village to village, alone with the holy name.",
+      "ru": "Одежду отречённого ему дал Шрила Бхагавата дас Бабаджи. Он ходил из деревни в деревню, один со святым именем."
+     }
+    },
+    {
+     "label": {
+      "en": "Navadvīpa, 1894",
+      "ru": "Навадвипа, 1894 год"
+     },
+     "text": {
+      "en": "He came by the will of Śrīla Jagannātha dāsa Bābājī Mahārāja and stayed until his last day.",
+      "ru": "Он пришёл по воле Шрилы Джаганнатхи даса Бабаджи Махараджа и остался до последнего дня."
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "song",
+  "block": "gk-song",
+  "chapter": {
+   "en": "The song",
+   "ru": "Песня"
+  },
+  "date": {
+   "en": "Godruma, 1898",
+   "ru": "Годрума, 1898 год"
+  },
+  "title": {
+   "en": "He sang of how Śrīla Raghunātha dāsa Gosvāmī calls Śrīmatī Rādhārāṇī.",
+   "ru": "Он пел о том, как Шрила Рагхунатха дас Госвами зовёт Шримати Радхарани."
+  },
+  "text": {
+   "en": "Here he was heard for the first time by the future Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, who wrote the song down. He received strings of tulasī beads and a wooden stamp with the words Hare Kṛṣṇa.",
+   "ru": "Здесь его впервые услышал будущий Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада и записал эту песню. Он получил от него чётки из туласи и деревянную печать со словами «Харе Кришна»."
+  },
+  "cites": [
+   "song-first",
+   "song-last"
+  ],
+  "own": {
+   "work": "kothaya-go-premamayi",
+   "bn": [
+    "kothāya go premamayi rādhe rādhe"
+   ],
+   "places": [
+    {
+     "en": "Keśī-ghāṭa",
+     "ru": "Кеши-гхат"
+    },
+    {
+     "en": "Vaṁśī-vaṭa",
+     "ru": "Вамши-ват"
+    },
+    {
+     "en": "Nidhuvana",
+     "ru": "Нидхуван"
+    },
+    {
+     "en": "Kuñjavana",
+     "ru": "Кунджаван"
+    },
+    {
+     "en": "Rādhā-kuṇḍa",
+     "ru": "Радха-кунда"
+    },
+    {
+     "en": "Śyāma-kuṇḍa",
+     "ru": "Шьяма-кунда"
+    },
+    {
+     "en": "Kusumavana",
+     "ru": "Кусумаван"
+    },
+    {
+     "en": "Govardhana",
+     "ru": "Говардхан"
+    },
+    {
+     "en": "Tālavana",
+     "ru": "Талаван"
+    },
+    {
+     "en": "Tamālavana",
+     "ru": "Тамалаван"
+    }
+   ]
+  }
+ },
+ {
+  "id": "hours",
+  "block": "gk-hours",
+  "media": "house",
+  "title": {
+   "en": "He came at three. He left at five.",
+   "ru": "В три часа он приходил. В пять уходил."
+  },
+  "text": {
+   "en": "In Svānanda-sukhada-kuñja Śrīla Bhaktivinoda Ṭhākura explained Śrīmad-Bhāgavatam, and he listened.",
+   "ru": "В Свананда-сукхада-кундже Шрила Бхактивинода Тхакур объяснял «Шримад-Бхагаватам», а он слушал."
+  },
+  "note": {
+   "en": "The house of Śrīla Bhaktivinoda Ṭhākura in Godruma today",
+   "ru": "Дом Шрилы Бхактивиноды Тхакура в Годруме сегодня"
+  },
+  "own": {
+   "from": {
+    "en": "3 PM",
+    "ru": "15:00"
+   },
+   "to": {
+    "en": "5 PM",
+    "ru": "17:00"
+   }
+  }
+ },
+ {
+  "id": "disciple",
+  "block": "gk-days",
+  "chapter": {
+   "en": "The disciple",
+   "ru": "Ученик"
+  },
+  "date": {
+   "en": "Godruma, about 1900",
+   "ru": "Годрума, около 1900 года"
+  },
+  "title": {
+   "en": "For three days he was asked for initiation.",
+   "ru": "Три дня у него просили посвящения."
+  },
+  "cites": [
+   "day-1",
+   "day-2",
+   "day-3",
+   "humble"
+  ],
+  "text": {
+   "en": "The disciple said he would not leave. And he covered him with the dust of his own feet.",
+   "ru": "Ученик ответил, что не отступит. И он осыпал его пылью со своих стоп."
+  },
+  "own": {
+   "days": [
+    {
+     "en": "Day one",
+     "ru": "День первый"
+    },
+    {
+     "en": "Day two",
+     "ru": "День второй"
+    },
+    {
+     "en": "Day three",
+     "ru": "День третий"
+    }
+   ],
+   "link": {
+    "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+    "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"
+   },
+   "slug": "bhaktisiddhanta"
+  }
+ },
+ {
+  "id": "river",
+  "block": "gk-river",
+  "chapter": {
+   "en": "The night",
+   "ru": "Ночь"
+  },
+  "media": "ferry",
+  "clock": "2:00",
+  "text": {
+   "en": "He was almost blind. From Kuliyā to Māyāpur there was no path and no landing for a boat. In the morning he was found at the birthplace of the Lord.",
+   "ru": "Он почти не видел. Из Кулии в Маяпур не было ни тропы, ни пристани. Утром его нашли на месте явления Господа."
+  },
+  "cites": [
+   "who",
+   "one",
+   "krsna"
+  ]
+ },
+ {
+  "id": "gave",
+  "block": "gk-gave",
+  "chapter": {
+   "en": "Renunciation",
+   "ru": "Отречение"
+  },
+  "title": {
+   "en": "What he was given, and where it went.",
+   "ru": "Что ему дарили и куда это уходило."
+  },
+  "cite": "raghunatha",
+  "own": {
+   "rows": [
+    {
+     "label": {
+      "en": "One hundred rupees from the savings of Śrīla Bhaktivinoda Ṭhākura",
+      "ru": "Сто рупий из сбережений Шрилы Бхактивиноды Тхакура"
+     },
+     "text": {
+      "en": "To the devotees of Vṛndāvana",
+      "ru": "Преданным Вриндавана"
+     }
+    },
+    {
+     "label": {
+      "en": "A costly shawl",
+      "ru": "Дорогая шаль"
+     },
+     "text": {
+      "en": "To the Vaiṣṇavas",
+      "ru": "Вайшнавам"
+     }
+    },
+    {
+     "label": {
+      "en": "Money from guests",
+      "ru": "Деньги гостей"
+     },
+     "text": {
+      "en": "To the Vaiṣṇavas",
+      "ru": "Вайшнавам"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "palace",
+  "block": "gk-palace",
+  "title": {
+   "en": "The Maharaja of Kasimbazar invited him to his palace. He invited the Maharaja to the bank of the Gaṅgā.",
+   "ru": "Махараджа Касимбазара пригласил его во дворец. Он пригласил махараджу на берег Ганги."
+  },
+  "cite": "hut"
+ },
+ {
+  "id": "feast",
+  "block": "gk-feast",
+  "chapter": {
+   "en": "The festival",
+   "ru": "Праздник"
+  },
+  "date": {
+   "en": "The eve of the disappearance day of Śrīla Sanātana Gosvāmī",
+   "ru": "Канун дня ухода Шрилы Санатаны Госвами"
+  },
+  "cite": "feast"
+ },
+ {
+  "id": "dhama",
+  "block": "gk-trees",
+  "chapter": {
+   "en": "The dhāma",
+   "ru": "Дхама"
+  },
+  "cites": [
+   "trees",
+   "residents"
+  ]
+ },
+ {
+  "id": "blessing",
+  "block": "gk-melon",
+  "chapter": {
+   "en": "The blessing",
+   "ru": "Благословение"
+  },
+  "title": {
+   "en": "A guest brought him a watermelon.",
+   "ru": "Гость принёс ему арбуз."
+  },
+  "text": {
+   "en": "He took gifts from almost no one. He took this one: the guest had come from Śrīla Bhaktivinoda Ṭhākura.",
+   "ru": "Он почти ни от кого не принимал даров. Этот принял: гость пришёл от Шрилы Бхактивиноды Тхакура."
+  },
+  "cite": "future",
+  "date": {
+   "en": "November 1, 1920",
+   "ru": "1 ноября 1920 года"
+  },
+  "note": {
+   "en": "The guest became Śrīla Bhakti Pradīpa Tīrtha Mahārāja, the first sannyāsī of the Gauḍīya Maṭha.",
+   "ru": "Гость стал Шрилой Бхакти Прадипой Тиртхой Махараджем, первым санньяси Гаудия Матха."
+  }
+ },
+ {
+  "id": "instruction",
+  "block": "gk-one",
+  "chapter": {
+   "en": "One instruction",
+   "ru": "Одно наставление"
+  },
+  "cites": [
+   "only",
+   "never"
+  ]
+ },
+ {
+  "id": "words",
+  "block": "gk-words",
+  "chapter": {
+   "en": "His words",
+   "ru": "Его слова"
+  },
+  "title": {
+   "en": "What came down from him.",
+   "ru": "Что от него дошло."
+  },
+  "text": {
+   "en": "He wrote no books of his own. His disciple remembered his words and songs, and they were printed.",
+   "ru": "Книг он не писал. Его слова и песни запомнил ученик, и их напечатали."
+  },
+  "own": {
+   "songs": [
+    {
+     "id": "song-kothay",
+     "label": {
+      "en": "Kothāya go premamayi",
+      "ru": "«Котхая го премамайи»"
+     },
+     "text": {
+      "en": "The song he brought to Godruma in 1898",
+      "ru": "Песня, с которой он пришёл в Годруму в 1898 году"
+     },
+     "work": "kothaya-go-premamayi"
+    },
+    {
+     "id": "song-gora",
+     "label": {
+      "en": "Gorā pahũ nā bhajiyā mainu",
+      "ru": "«Гора паху на бхаджийа майну»"
+     },
+     "text": {
+      "en": "A song of Śrīla Narottama dāsa Ṭhākura, which he was often heard to sing",
+      "ru": "Песня Шрилы Нароттамы даса Тхакура, которую он часто пел"
+     },
+     "bn": "gorā pahũ nā bhajiyā mainu\nprema-ratana-dhana helāya hārāinu",
+     "cite": "gora"
+    }
+   ]
+  },
+  "cites": [
+   "company",
+   "heart",
+   "hidden",
+   "comes",
+   "worship",
+   "kunda",
+   "grass",
+   "distress",
+   "lords",
+   "free"
+  ]
+ },
+ {
+  "id": "close",
+  "block": "gk-close",
+  "chapter": {
+   "en": "Departure",
+   "ru": "Уход"
+  },
+  "media": "samadhi",
+  "date": {
+   "en": "Kuliyā, November 17, 1915, before dawn",
+   "ru": "Кулия, 17 ноября 1915 года, перед рассветом"
+  },
+  "title": {
+   "en": "On Utthāna Ekādaśī he entered the eternal pastimes.",
+   "ru": "В Уттхана Экадаши он ушёл в вечные игры."
+  },
+  "cites": [
+   "heads",
+   "life"
+  ],
+  "text": {
+   "en": "In 1932 the Gaṅgā came close to his samādhi, and his disciple moved it to Māyāpur, to Śrī Caitanya Maṭha.",
+   "ru": "В 1932 году Ганга подошла к его самадхи, и ученик перенёс его в Маяпур, в Шри Чайтанья Матх."
+  },
+  "note": {
+   "en": "The samādhi temple in Śrī Caitanya Maṭha, 2024",
+   "ru": "Храм самадхи в Шри Чайтанья Матхе, 2024 год"
+  }
+ }
+]

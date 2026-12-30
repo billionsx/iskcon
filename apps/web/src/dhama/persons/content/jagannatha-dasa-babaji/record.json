@@ -1,0 +1,36 @@
+{
+ "id": "jagannatha-dasa-babaji",
+ "status": "live",
+ "slug": "jagannatha-das-babaji",
+ "aliases": [
+  "jagannatha-babaji",
+  "jagannath-das-babaji",
+  "jagannatha-dasa",
+  "srila-jagannatha-dasa-babaji-maharaja"
+ ],
+ "aliasesRu": [
+  "Джаганнатха-дас-Бабаджи",
+  "Джаганнатх-дас-Бабаджи",
+  "Шрила-Джаганнатха-дас-Бабаджи-Махарадж"
+ ],
+ "library": [
+  "jagannatha-dasa-babaji"
+ ],
+ "name": {
+  "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja",
+  "ru": "Шрила Джаганнатха дас Бабаджи Махарадж"
+ },
+ "short": {
+  "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja",
+  "ru": "Шрила Джаганнатха дас Бабаджи Махарадж"
+ },
+ "title": {
+  "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja. Mahābhāva Dhāma",
+  "ru": "Шрила Джаганнатха дас Бабаджи Махарадж. Махабхава Дхама"
+ },
+ "description": {
+  "en": "Vraja, the meetings with Śrīla Bhaktivinoda Ṭhākura, the kīrtana of 1892, the birthplace of Gaurāṅga Mahāprabhu in Māyāpur and the words that were written down.",
+  "ru": "Врадж, встречи со Шрилой Бхактивинодой Тхакуром, киртан 1892 года, место явления Гауранги Махапрабху в Маяпуре и слова, которые за ним записали."
+ },
+ "share": "portrait"
+}

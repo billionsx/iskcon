@@ -5,6 +5,7 @@
  */
 import type { Head, Lang, Words } from "./heads";
 import { hotIn, typeset } from "../type";
+import shelf from "../../library/acharya/works.json";
 
 export interface Media { kind: "image" | "video" | "audio" | "data"; cam?: Record<string, number[]>; w?: number; h?: number; focus?: string; whole?: boolean; small?: boolean; drawn?: boolean; sound?: boolean; seconds?: number; peaks?: number[]; alt?: Words; from?: { episode?: number; at?: string; telegram?: number } }
 /** by: чьё это слово (ачарья или книга); who: кто говорит в самом стихе; key: слова, ради которых стих стоит здесь. */
@@ -18,6 +19,8 @@ export interface Scene {
   /** Для своих блоков страницы (blocks/<личность>.ts): снимки и любые поля со словами на всех языках. */
   pics?: string[]; own?: Record<string, unknown>;
 }
+/** Запись общего списка произведений: library/acharya/works.json. */
+export interface Work { id: string; by: string; kind: string; in?: string; title: Words; year?: string; href?: string | null; open?: boolean; about?: Words; ord?: number }
 export interface Place { id: string; name: Words; at: [number, number]; top: [number, number]; text: Words; cite: string }
 export interface Episode { n: number; code: string; title: Words; media: string }
 export interface Persona { head: Head; story: Scene[]; sources: Record<string, Cite>; notes: Record<string, Words>; media: Record<string, Media>; series: Episode[]; editions: Record<string, Words> }
@@ -56,7 +59,7 @@ const film = (c: Ctx, id: string, o: { sound?: boolean; once?: boolean } = {}) =
 
 const dasa = `<a class="dasa" href="https://t.me/anudasa" target="_blank" rel="noopener noreferrer" lang="sa-Latn">dāsa</a>`;
 const SPEAKER = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5H4z" fill="currentColor"/><path class="wave" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="cross" d="M15.4 9.6l5 5M20.4 9.6l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`;
-const PLAY = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8 5.6v12.8c0 .7.8 1.1 1.4.7l9.6-6.4c.5-.3.5-1.1 0-1.4L9.4 4.9C8.8 4.5 8 4.9 8 5.6z" fill="currentColor"/><path class="hold" d="M8 5h2.8v14H8zM13.2 5H16v14h-2.8z" fill="currentColor"/></svg>`;
+export const PLAY = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8 5.6v12.8c0 .7.8 1.1 1.4.7l9.6-6.4c.5-.3.5-1.1 0-1.4L9.4 4.9C8.8 4.5 8 4.9 8 5.6z" fill="currentColor"/><path class="hold" d="M8 5h2.8v14H8zM13.2 5H16v14h-2.8z" fill="currentColor"/></svg>`;
 
 export type Block = (c: Ctx, s: Scene) => string;
 export const BLOCKS: Record<string, Block> = {
@@ -107,4 +110,19 @@ export const BLOCKS: Record<string, Block> = {
   word: (c, s) => `<div class="wrap narrow rise"><p class="${s.quiet ? "tale" : "big"}">${s.block === "word" && s.who && !s.quiet ? (c.lang === "ru" ? `«${set(s.text!.ru.replace(/\.$/, ""), "ru")}».` : `“${set(s.text!.en, "en")}”`) : w(c, s.text)}</p>${s.who ? `<p class="who">${w(c, s.who)}</p>` : ""}${s.dasa ? `<p class="who">${dasa}</p>` : ""}</div>`,
   close: (c, s) => `<div class="vision-art close-art">${picture(c, s.media!, "100vw")}</div><div class="wrap narrow rise">${verse(c, s.cite!)}</div>`,
   episodes: (c, s) => `<div class="wrap"><h2 class="rise">${w(c, s.title)}</h2></div><div class="row" tabindex="0" role="region" aria-label="${w(c, s.title)}"><ol>${c.p.series.map((e) => `<li><a href="https://www.instagram.com/reel/${e.code}/" target="_blank" rel="noopener noreferrer" data-film="/media/chronicle/ig-${e.code}.mp4">${picture(c, e.media, `(max-width: 1068px) ${filled(c.p.media[e.media], 214, 0.75, "px")}, ${filled(c.p.media[e.media], 260, 0.75, "px")}`)}<span class="n">${e.n}</span><span class="t">${w(c, e.title)}</span></a></li>`).join("")}</ol></div>`,
+  /** Все произведения одного ачарьи: книги, бхаджаны, статьи и речи, с поиском. Список ведёт библиотека (library/acharya/works.json), здесь только own.by: bvt, bst, jdb, gkdb. Есть страница чтения: строка ведёт на неё; нет: сведения стоят здесь же. */
+  works: (c, s) => {
+    const l = c.lang, mine = (shelf.works as Work[]).filter((x) => x.by === s.own?.by), part = (k: string[]) => mine.filter((x) => k.includes(x.kind));
+    const plainly = (v: string) => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const row = (x: Work) => {
+      const more = [x.kind === "song" ? "" : x.year, x.kind === "song" ? "" : x.about?.[l]].filter(Boolean).map((v) => set(v!, l)).join(" · "), full = x.open ? `<em>${set(c.ui("wk-full"), l)}</em>` : "", body = `<b>${set(x.title[l], l)}</b>${more || full ? `<small>${full}${full && more ? " · " : ""}${more}</small>` : ""}`;
+      return `<li data-q="${esc(plainly(`${x.title.en} ${x.title.ru}`))}">${x.href ? `<a href="${l === "en" ? "" : `/${l}`}${esc(x.href)}">${body}</a>` : `<div>${body}</div>`}</li>`;
+    };
+    const group = (xs: Work[], t?: string) => (xs.length ? `<section class="wk-group">${t ? `<h3>${t}<i>${xs.length}</i></h3>` : ""}<ol>${xs.map(row).join("")}</ol></section>` : "");
+    /* песни и статьи стоят под именем своего сборника или журнала; имя даёт запись самого сборника */
+    const named = (id: string) => mine.find((x) => x.id === id)?.title[l] ?? "", bySet = (xs: Work[]) => [...new Set(xs.map((x) => x.in ?? ""))].map((k) => group(xs.filter((x) => (x.in ?? "") === k).sort((a, b) => (a.ord ?? 0) - (b.ord ?? 0)), k ? set(named(k), l) : undefined)).join("");
+    const books: [string[], string][] = [[["book", "poem", "songs"], "wk-own"], [["commentary"], "wk-notes"], [["edition"], "wk-editions"], [["journal", "almanac"], "wk-journals"]], texts = ["speech", "letter", "saying", "article"];
+    const tabs = ([["books", part(books.flatMap((x) => x[0])).length, books.map(([k, t]) => group(part(k), set(c.ui(t), l))).join("")], ["songs", part(["song"]).length, bySet(part(["song"]))], ["texts", part(texts).length, bySet(part(texts).sort((a, b) => Number(!!a.in) - Number(!!b.in)))]] as [string, number, string][]).filter((x) => x[1]);
+    return `<div class="wrap works" data-all="${esc(c.ui("wk-all"))}"><div class="wk-head rise"><h2 class="head">${w(c, s.title)}</h2>${s.cite ? verse(c, s.cite) : ""}</div><div class="wk-bar"><label class="wk-find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.8 12.8L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input type="search" placeholder="${esc(c.ui("wk-find"))}" aria-label="${esc(c.ui("wk-find"))}" autocomplete="off" enterkeyhint="search"></label>${tabs.length > 1 ? `<div class="wk-tabs">${tabs.map((x, i) => `<button type="button" aria-pressed="${!i}" data-tab="${x[0]}">${c.ui(`wk-${x[0]}`)} <i>${x[1]}</i></button>`).join("")}</div>` : ""}</div>${tabs.map((x) => `<div class="wk-part" data-part="${x[0]}"><h3 class="wk-name">${c.ui(`wk-${x[0]}`)}</h3>${x[2]}</div>`).join("")}<p class="wk-none" hidden>${c.ui("wk-none")}</p></div>`;
+  },
 };
