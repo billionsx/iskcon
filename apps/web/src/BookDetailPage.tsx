@@ -1330,7 +1330,9 @@ function CcContents({ work, onOpenChapter, flashId, onConsumeFlash }: { work: st
     });
     return () => { cancelAnimationFrame(r1); cancelAnimationFrame(r2); };
   }, [flashId, toc, activeDiv]);
-  const totalCh = toc ? toc.divisions.reduce((a, d) => a + d.chapters.length, 0) : 0;
+  // На сайте считаем главы как в tools/library/compile.py. Вступительные разделы остаются в оглавлении.
+  const rows = toc?.divisions.flatMap((d) => d.chapters) ?? [];
+  const totalCh = LIB ? rows.filter((c) => /^\d+$/.test(c.number)).length || rows.length : rows.length;
   const partWord = work === "sb" ? tx("песней") : tx("части");
   const cur = toc?.divisions.find((d) => d.id === activeDiv) ?? null;
   return (

@@ -209,3 +209,50 @@ html:not(.lib-print) .lib [style*="font-weight: 500"] { font-weight: 400 !import
 /* голос писания: New York, системный шрифт Apple с засечками; где его нет — Georgia */
 :where(html:not(.lib-print)) .lib { --font-scripture: ui-serif, Georgia, "Gentium Book Plus", "Times New Roman", serif; }
 html:not(.lib-print) .lib [style*="Georgia"] { font-family: var(--font-scripture) !important; }
+
+/* На странице Чаритамриты у каждой иллюстрации свои пропорции.
+   Панель, изображение и подпись занимают отдельные строки. */
+:root[data-theme='dark'] .bk-hero:has(.lib-cc-cover) { position: static; }
+:root[data-theme='dark'] .lib-cc-cover {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  aspect-ratio: auto !important;
+}
+:root[data-theme='dark'] .lib-cc-cover::before {
+  content: "";
+  grid-area: 2 / 1;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: var(--color-bg);
+}
+:root[data-theme='dark'] .lib-cc-cover > div:has([data-pdf-no-print]) {
+  position: static !important;
+  grid-area: 1 / 1;
+  padding: 8px 16px;
+}
+:root[data-theme='dark'] .lib-cc-cover [data-pdf-no-print] button {
+  width: 44px !important;
+  height: 44px !important;
+}
+:root[data-theme='dark'] .lib-cc-cover > img {
+  grid-area: 2 / 1;
+  position: relative !important;
+  min-height: 0;
+  min-width: 0;
+  contain: size;
+  object-fit: contain !important;
+}
+:root[data-theme='dark'] .lib-cc-cover > button {
+  grid-area: 2 / 1;
+  position: relative !important;
+  inset: auto !important;
+  align-self: stretch;
+  justify-self: start;
+}
+:root[data-theme='dark'] .lib-cc-cover > button + button { justify-self: end; }
+:root[data-theme='dark'] .lib-cc-cover > div[aria-hidden] { display: none; }
+:root[data-theme='dark'] .lib-cc-cover > div:has(.hero-author) { grid-area: 3 / 1; }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme='dark'] .lib-cc-cover > img { transition: none !important; }
+}
