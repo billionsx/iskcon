@@ -1,0 +1,29 @@
+
+══ /history 1440 · экранов 53.0 · находок 3 · 90 с
+  снимок мягкий, крупнее нет: 1
+    /vi/ie5VCrZEgUw/sddefault.jpg ×1 | mds-film.mds-reveal > IMG 0.51
+  пустота: 2
+    после «Through Śrīla Prabhupāda the mercy of Gaurāṅga» ×1 | 525 точек, дальше «“But Lord Śrī Caitanya Mahāprabhu’s transcende» [снизу mds-open:48; сверху mds-reveal.in:24 mds-scene.mds-proofs:64 ab.ab-tone.ab-white:144; внутри LI=70 A=70 LI=70 A=70]
+    после «Madhya‑līlā 8.162» ×1 | 381 точек, дальше «ab.ab-black > BUTTON» [снизу ab-card:28 ab.ab-grey.ab-quotes:144; сверху ab-row:54 ab.ab-black.ab-high:144; внутри ]
+  помеха: картинок без снимка 0 (); с сайта не пришло 1 (/api/media 401)
+
+══ /companions 1440 · экранов 40.6 · находок 2 · 77 с
+  пустота: 2
+    после «ab.ab-tiles > BUTTON» ×1 | 617 точек, дальше «“Simply by remembering the names of all these » [снизу FIGURE:32; сверху mds-scene:116; внутри mds-scene.mds-tight=409 mds-river=337 DIV=67 SPAN=52]
+    после «mds-reveal.in > BUTTON» ×1 | 366 точек, дальше «H.H. Dhanurdhara Svāmī Mahārāja» [снизу mds-reveal.in:22 ab.ab-tone.ab-grey:144; сверху mds-essay.mds-reveal.in:56 ab.ab-tone.ab-white:144; внутри ]
+  помеха: картинок без снимка 0 (); с сайта не пришло 1 (/api/media 401)
+
+══ /goloka 1440 · экранов 38.9 · находок 1 · 67 с
+  пустота: 1
+    после «Purport by Śrīla Prabhupāda» ×1 | 773 точек, дальше «“» [снизу ab.ab-tone.ab-white:144; сверху mds-reveal.in:110 mds-scene:116; внутри DIV=93 mds-words=93 mds-head=44 SPAN=49]
+  помеха: картинок без снимка 0 (); с сайта не пришло 1 (/api/media 401)
+
+══ /everyone 1440 · экранов 16.8 · находок 0 · 36 с
+  помеха: картинок без снимка 0 (); с сайта не пришло 1 (/api/media 401)
+
+══ /acharya-books 1440 · экранов 2.5 · находок 0 · 13 с
+
+══ /prabhupada-books 1440 · экранов 4.6 · находок 2 · 19 с
+  слово разорвано по дефису: 2
+     > H3 ×1 | Bhagavad- / gītā
+     > hero-about ×2 | Śrīmad- / Bhāgavatam
