@@ -1,0 +1,29 @@
+
+══ /ru/bhaktivinoda 820 · экранов 41.4 · находок 8 · 54 с
+  предлог в конце строки: 1
+    b-bv-wife > P ×1 | сделать так много для / распространения учения
+  снимок мягкий: 1
+    /media/persona/bhaktivinoda/birthplace-960.webp ×1 | bv-open > IMG 0.78
+  пустота: 6
+    после «На снимке место явления сегодня.» ×1 | 1681 точек, дальше «b-bv-ages > PICTURE»
+    после «День в его песнях» ×1 | 301 точек, дальше «Перед рассветом»
+    после ««Кальяна‑калпатару» · Уччхваса» ×1 | 651 точек, дальше «Рассвет»
+    после ««Гитавали» · Арунодая‑киртана · песня 2» ×1 | 695 точек, дальше «Полдень»
+    после ««Гитавали» · Бхога‑арати» ×1 | 695 точек, дальше «Вечер»
+    после ««Гитавали» · Арати‑киртана» ×1 | 394 точек, дальше «1896 год»
+
+══ /ru/bhaktisiddhanta 820 · экранов 30.7 · находок 1 · 36 с
+  буквы вне таблицы: 1
+    b-bs-vow > SPAN 106.599998/98.071999 -3.198 ×4 | 1
+
+══ /ru/gaurakishora-das-babaji 820 · экранов 18.8 · находок 1 · 22 с
+  снимок мягкий: 1
+    /media/persona/gaurakishora-dasa-babaji/ferry-960.webp ×1 | b-gk-river > IMG 0.34
+
+══ /ru/praudha-maya 820 · экранов 28.6 · находок 5 · 38 с
+  снимок мягкий: 5
+    /media/persona/praudha-maya/old-temple-960.webp ×1 | b-vision > IMG 0.68
+    /media/persona/praudha-maya/banyan-night-960.webp ×1 | b-vision > IMG 0.68
+    /media/persona/praudha-maya/devi-hibiscus-960.webp ×1 | b-vision > IMG 0.68
+    /media/persona/praudha-maya/navadvipa-960.webp ×1 | b-map > IMG 0.41
+    /media/persona/praudha-maya/devi-side-960.webp ×1 | b-vision > IMG 0.68
