@@ -25,7 +25,7 @@ export const blocks: Record<string, Block> = {
   /** Место явления: снимок раскрывается от карточки до всей ширины. */
   "bv-birth": (c, s) => `<figure class="bv-open">${picture(c, s.media!, `(max-width: 734px) ${filled(c.p.media[s.media!], 100, .8)}, max(100vw, 113vh)`)}</figure><div class="bv-day"><p class="bv-when">${title(c, s.date)}</p><div><h2 class="tale">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p><p class="bv-note">${w(c, s.note)}</p></div></div>`,
   /** Три возраста: каждый следующий снимок ложится на прежний, как карточки в руках. */
-  "bv-ages": (c, s) => `<ol class="bv-pile">${(s.items ?? []).map((x, i) => `<li style="--i:${i}"><figure>${picture(c, x.media!, "(max-width: 734px) 88vw, 560px")}</figure><div><h2>${w(c, x.title)}</h2><p>${w(c, x.text)}</p></div></li>`).join("")}</ol>`,
+  "bv-ages": (c, s) => `<ol class="bv-pile">${(s.items ?? []).map((x, i) => `<li style="--i:${i}"><figure>${picture(c, x.media!, "(max-width: 734px) 88vw, 720px")}</figure><div><h2>${w(c, x.title)}</h2><p>${w(c, x.text)}</p></div></li>`).join("")}</ol>`,
   /** Поворот: одна речь, свет идёт по словам вслед за чтением. */
   "bv-turn": (c, s) => `<div class="bv-hold"><div class="bv-speech">${date(c, s)}${(s.cites ?? []).map((k, i) => `<p class="bv-loud"><em style="--a:${8 + i * 36}%;--b:${44 + i * 40}%">${c.lang === "ru" ? (i ? "" : "«") : i ? "" : "“"}${set(c.p.sources[k].text[c.lang], c.lang)}${i === s.cites!.length - 1 ? (c.lang === "ru" ? "»" : "”") : ""}</em></p>`).join("")}${by(c, s.cites![0])}</div></div>`,
   /** Пури: лист фактов, строка за строкой. */
