@@ -5,8 +5,8 @@
 import { ORIGIN } from "../routes";
 import { DHAMA_SLUGS } from "../dhama/pages";
 import { HEADS } from "../dhama/persons/heads";
+import { LANGS, at as addressOf, langsOf } from "../dhama/langs";
 import { textBooks, textMap } from "../library/seo";
-import { TONGUES, join } from "./langs";
 import { WORKS, worksAt } from "../library/acharya/works";
 import { libraryBooks } from "../library/server";
 import { isOpen } from "./policy";
@@ -15,13 +15,11 @@ type Store = Parameters<typeof textMap>[1];
 
 /** Одна страница на всех её языках: тег языка → адрес. */
 export type Twins = Record<string, string>;
-const each = (slug: string): Twins => Object.fromEntries(TONGUES.map((x) => [x.tag, join(x, slug ? "/" + slug : "/")]));
+const each = (slug: string): Twins => Object.fromEntries(langsOf(slug).map((l) => [LANGS[l].tag, addressOf(l, slug)]));   // языки, на которых страница открыта: src/dhama/langs.ts
 
 export const MAPS: Record<string, () => Twins[]> = {
   pages: () => [
-    each(""),
-    ...DHAMA_SLUGS.map(each),
-    ...HEADS.filter((h) => h.status === "live").map((h) => each(h.slug)),
+    each(""), ...DHAMA_SLUGS.map(each), ...HEADS.filter((h) => h.status === "live").map((h) => each(h.slug)),
     each("disciples"), each("gauranga-book"), each("gauranga-book/read"),
   ],
   books: () => libraryBooks(),

@@ -13,7 +13,8 @@ import { darshanApi, DARSHAN_RE, NON_DARSHAN_RE } from "./src/darshan/server";
  * хотя книга по ЗКН-Н023b живёт В КОРНЕ (`/brahma-samhita`). Ссылка была МЁРТВАЯ —
  * ровно та поломка, ради которой Н020 и написан: адрес переехал, писатель остался. */
 import { ORIGIN, ROUTES, url, SITE_HOST, MAIL_HOST, API_ORIGIN, isServiceHost } from "./src/routes";
-import { DHAMA_NAME, DHAMA_PARTS, dhamaPage, sitePage } from "./src/dhama/pages";
+import { DHAMA_NAME, DHAMA_PARTS, HOME_CARD, MOVEMENT_SAY, dhamaPage, isHome, sitePage } from "./src/dhama/pages";
+import { LANGS, at, indic, isOpen, langAt, say, twins } from "./src/dhama/langs";
 import { readingApi } from "./src/reading/server";
 import { downloaderApi } from "./src/downloader/server";
 import { storiesSyncApi } from "./src/stories/server";
@@ -38,7 +39,7 @@ import { HEADS } from "./src/dhama/persons/heads";
 import { bookAt, BOOK_FILE, bookName } from "./src/dhama/book/address";
 import { disciplesAt } from "./src/dhama/disciples/address";
 import { libraryAt, libraryKey, libraryPdf } from "./src/library/server";
-import { HINT, isOpen, pack, robots } from "./src/seo/policy";
+import { HINT, isOpen as inSearch, pack, robots } from "./src/seo/policy";
 import { ldTag } from "./src/seo/dress";
 import { fillLibrary, lead } from "./src/library/seo";
 import { pre, shareOf, early, wordsAt } from "./src/seo/pre";
@@ -555,7 +556,7 @@ function esc(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-interface OG { title: string; description: string; image: string; url: string; locale?: string; twins?: [string, string][]; }
+interface OG { title: string; description: string; image: string; url: string; locale?: string; /** Для <html lang>. */ lang?: string; twins?: [string, string][]; }
 
 /** Превью разделов: первый сегмент адреса → имя раздела и одна строка о нём.
  *  Адреса берутся из реестра ROUTES, а не строками (ЗКН-Н020). */
@@ -629,28 +630,13 @@ function ogFor(url: URL): OG {
     const title = place ? bookShareTitle(b).replace(". " + OG_BRAND, `${sep}${place}. ${OG_BRAND}`) : bookShareTitle(b);
     return { title, description: b.description, image: origin + bookShareImage(b), url: pageUrl };
   }
-  // Главная — презентация Mahābhāva Dhāma: английская на / (и на прежнем /mahabhava), русская на /ru (слово владельца 28.12.2026).
-  // Имя, строка и кадр превью идут за языком страницы.
-  const home = segs.length === 0 || (segs.length === 1 && (segs[0] === "mahabhava" || segs[0] === "en")), ru = segs.length === 1 && segs[0] === "ru";
-  if (home || ru) {
-    return {
-      title: ru ? "Mahābhāva Dhāma: Махабхава Дхама" : "Mahābhāva Dhāma",
-      description: ru
-        ? "Маленький странствующий храм, где встречаются два океана любви к Богу: игры Шримати Радхарани и Кришны и игры Гауранги Махапрабху."
-        : "A small traveling temple where two oceans of divine love meet: the pastimes of Śrīmatī Rādhārāṇī and Kṛṣṇa and the pastimes of Gaurāṅga Mahāprabhu.",
-      image: origin + shareOf(""),
-      url: ru ? origin + "/ru" : origin + "/",
-      locale: ru ? "ru_RU" : "en_US",
-      twins: [["en", origin + "/"], ["ru", origin + "/ru"], ["x-default", origin + "/"]],
-    };
-  }
-  // Семь частей презентации и рассказ о Шриле Прабхупаде и ИСККОН, каждый на своей странице (слово владельца 29.12.2026).
-  const part = dhamaPage("/" + segs.join("/")); if (part) {
-    const x = DHAMA_PARTS.find((y) => y.slug === part.slug), k = part.ru ? 1 : 0;
-    const title = x ? x.title[k] : sitePage(part.slug)!.name[k];
-    const description = x ? x.say[k] : ["Mahābhāva Dhāma is a humble offering of ISKCON devotees to Śrīla Prabhupāda, the Ācārya of the unprecedented wave of Gaurāṅga-līlā.", "Махабхава Дхама — смиренное подношение преданных ИСККОН Шриле Прабхупаде, Ачарье беспрецедентной волны Гауранга Лилы."][k];
-    const en = origin + ROUTES.part(part.slug), own = origin + ROUTES.part(part.slug, true);
-    return { title: `${title}. ${DHAMA_NAME}`, description, image: origin + shareOf(part.slug), url: part.ru ? own : en, locale: part.ru ? "ru_RU" : "en_US", twins: [["en", en], ["ru", own], ["x-default", en]] };
+  // Презентация Mahābhāva Dhāma: главная (и прежний адрес /mahabhava), семь частей и /movement. Язык берётся из адреса, страницы на других языках — src/dhama/langs.ts.
+  const path = segs[0] === "mahabhava" && segs.length === 1 ? "/" : "/" + segs.join("/"), part = isHome(path) ? { slug: "", lang: langAt(path)[0] } : dhamaPage(path);
+  if (part) {
+    const l = part.lang, x = DHAMA_PARTS.find((y) => y.slug === part.slug), tongues = { url: origin + at(l, part.slug), locale: LANGS[l].og, lang: LANGS[l].tag, twins: twins(part.slug).map(([k, u]): [string, string] => [k, origin + u]) };
+    const site = indic(l) ? say(l, HOME_CARD.name) : DHAMA_NAME;      // на хинди и бенгали имя пишется своим письмом: так его ищут
+    if (!part.slug) return { title: l === "en" ? DHAMA_NAME : `${DHAMA_NAME}: ${say(l, HOME_CARD.name)}`, description: say(l, HOME_CARD.say), image: origin + shareOf(""), ...tongues };
+    return { title: `${say(l, x ? x.title : sitePage(part.slug)!.name)}. ${site}`, description: say(l, x ? x.say : MOVEMENT_SAY), image: origin + shareOf(part.slug), ...tongues };
   }
   const sec = segs[0] ? OG_SECTIONS["/" + segs[0]] : undefined;
   return {
@@ -3989,6 +3975,8 @@ export default {
     }
 
     const map = await sitemapAt(url.pathname, env.MEDIA); if (map) return map;   // robots.txt и карта сайта: src/seo/sitemap.ts
+    /* Страницы, которой на хинди или бенгали ещё нет, человек не увидит пустой: открывается она же по-английски. */
+    const [tongue, there] = langAt(url.pathname); if (indic(tongue) && !isOpen(tongue, there)) return Response.redirect(url.origin + at("en", there) + url.search, 302);
 
     if (/^\/en\/?$/.test(url.pathname)) return Response.redirect(url.origin + "/" + url.search, 301);   // английская страница стала главной (28.12.2026)
 
@@ -4014,13 +4002,13 @@ export default {
     if (ct.includes("text/html")) {
       const og = await ogForEntity(url, env, ogFor(url));
       /* Слова презентации для тех, кто скриптов не запускает: src/seo/pre.ts, собирает tools/seo/text.cjs. */
-      const shown = isOpen(url.pathname) && !url.search.includes("pdf"), at = url.pathname === "/mahabhava" ? "/" : url.pathname, own = async (p: string) => { const r = await env.ASSETS.fetch(new Request(url.origin + p)).catch(() => null), t = r?.ok ? await r.text() : ""; return t.includes("<!doctype") ? "" : t; };
-      const [words, files] = shown ? await Promise.all([own(wordsAt(at)), own("/seo/files.json")]) : ["", ""];
+      const shown = inSearch(url.pathname) && !url.search.includes("pdf"), here = url.pathname === "/mahabhava" ? "/" : url.pathname, own = async (p: string) => { const r = await env.ASSETS.fetch(new Request(url.origin + p)).catch(() => null), t = r?.ok ? await r.text() : ""; return t.includes("<!doctype") ? "" : t; };
+      const [words, files] = shown ? await Promise.all([own(wordsAt(here)), own("/seo/files.json")]) : ["", ""];
       const transformed = new HTMLRewriter()
         .on("#root", { element(el: Element) { if (words) el.setInnerContent(pre(url.pathname, words), { html: true }); } })
-        .on("html", { element(el: Element) { if (og.locale === "en_US") el.setAttribute("lang", "en"); } })
+        .on("html", { element(el: Element) { if (og.lang) el.setAttribute("lang", og.lang); } })
         .on("title", new TitleRewriter(og.title))
-        .on("head", new HeadInjector(ogTagsHtml(og) + early(at, words, files)))
+        .on("head", new HeadInjector(ogTagsHtml(og) + early(here, words, files)))
         .transform(res);
       const out = new Response(transformed.body, transformed);
       out.headers.set("X-Robots-Tag", NOINDEX);

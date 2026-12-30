@@ -41,6 +41,11 @@
 .gn-big a { font-family: var(--f); font-size: var(--t-menu); line-height: var(--l-mbig); letter-spacing: var(--k-menu); font-weight: 600; }
 .gn-small a { font-size: var(--t-msmall); line-height: var(--l-msmall); letter-spacing: var(--k-msmall); font-weight: 600; }
 
+/* лист языков: каждый назван на нём самом, открытый отмечен */
+.gn-tongues .gn-panel a[aria-current] { position: relative; color: var(--m-hot); } .gn-tongues .gn-panel a[aria-current]::after { content: ""; display: inline-block; width: 0.26em; height: 0.52em; margin: 0 0 0.14em 0.6em; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.gn-tongues .gn-top b { font-weight: inherit; }
+@media (max-width: 833.98px) { .gn-tongues .gn-top > svg { display: none; } .gn-tongues .gn-top { width: 100%; text-align: left; } }
+
 /* iPhone и iPad уже 834: меню на весь экран. Остаётся один крестик; часть раскрывается своим листом, шеврон слева возвращает */
 @media (max-width: 833.98px) {
   .gn.full { position: fixed; } .gn.full :is(.gn-mark, .gn-lang, .gn-exit) { opacity: 0; visibility: hidden; transition: opacity 0.24s var(--go), visibility 0.24s step-end; }
@@ -68,7 +73,8 @@
   .gn-bar { justify-content: space-between; padding: 0 max(14px, calc((100vw - 1024px) / 2 + 14px)); }
   .gn-back, .gn-burger { display: none; } .gn-nav, .gn-list { display: contents; }
   .gn-item { display: flex; align-items: center; height: 100%; }
-  .gn .gn-lang { width: auto; margin: 0; padding: 0 8px; font-size: var(--t-link); line-height: 1; letter-spacing: var(--k-link); }
+  /* язык стоит знаком, как поиск и сумка у Apple */
+  .gn .gn-lang { display: none; } .gn-tongues .gn-top b { display: none; } .gn-tongues .gn-top svg { width: 15px; height: 15px; }
   .gn .gn-top { display: flex; align-items: center; height: 100%; padding: 0 8px; font-size: var(--t-link); line-height: 1; letter-spacing: var(--k-link); font-weight: 400; color: var(--m-link); transition: color 0.32s var(--go); } .gn-go { display: none; }
   .gn :is(.gn-top, .gn-lang):hover, .gn .gn-item.on .gn-top { color: var(--m-hot); }
   /* клавиатура: рядом с пунктом стоит стрелка, видна только под фокусом, Enter раскрывает лист */

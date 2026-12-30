@@ -10,15 +10,14 @@ const fs = require("fs"), path = require("path"), ROOT = path.resolve(__dirname,
 const ts = ((c) => { for (const p of c) { try { return require(p); } catch { /* следующий */ } } throw new Error("нет typescript"); })([ROOT + "/apps/web/node_modules/typescript", ROOT + "/node_modules/typescript", "typescript", "/opt/node22/lib/node_modules/typescript"]);
 const js = (f) => ts.transpileModule(fs.readFileSync(D + f, "utf8"), { compilerOptions: { jsx: 2, module: 1, target: 9 } }).outputText;
 const load = (code, req) => { const m = { exports: {} }; new Function("module", "exports", "require", code)(m, m.exports, req); return m.exports; };
-/* языки сайта названы в одном месте: dhama/persons/address.ts */
-const LANGS = load(js("persons/address.ts"), () => ({ HEADS: [], ROUTES: {} })).LANGS;
-const PG = load(js("pages.ts"), () => ({})), MENU = load(js("menu/menu.ts"), () => PG), dict = {};
+const json = (f) => JSON.parse(fs.readFileSync(D + f, "utf8"));
+const LS = load(js("langs.ts"), (n) => json(n.replace("./", ""))), PG = load(js("pages.ts"), () => LS), MENU = load(js("menu/menu.ts"), (n) => (n.includes("langs") ? LS : PG)), TYPE = load(js("type.ts"), () => ({}));
 /** Презентация на языке адреса, как её собирает браузер. */
-async function open(prefix) {
-  global.location = { pathname: prefix || "/", search: "", hash: "" }; global.history = { state: null, replaceState() {} }; global.localStorage = undefined; global.document = {};
-  const lang = load(js("lang.ts"), (n) => (/\.json$/.test(n) ? { __esModule: true, default: (dict[n] ??= JSON.parse(fs.readFileSync(D + n.replace("./", ""), "utf8"))) } : n.includes("pages") ? PG : { useSyncExternalStore: () => "ru" }));
-  const canon = load(js("canon.ts"), (n) => (n.includes("lang") ? lang : {})), any = new Proxy({}, { get: () => () => 1 });
-  const show = load(js("MahabhavaShow.tsx") + "\nexports.build=build;", (n) => (n.includes("canon") ? canon : n.includes("/lang") ? lang : n.includes("/pages") ? PG : n.includes("menu/menu") && !n.includes("client") ? MENU : any));
+async function open(at) {
+  global.location = { pathname: at, search: "", hash: "" }; global.history = { state: null, replaceState() {} }; global.localStorage = undefined; global.document = { documentElement: {} };
+  const lang = load(js("lang.ts"), (n) => { const w = /(en|hi|bn)\.json/.exec(n); return w ? { __esModule: true, default: json(w[0]) } : n.includes("langs") ? LS : n.includes("pages") ? PG : { useSyncExternalStore: () => "ru" }; });
+  const canon = load(js("canon.ts"), (n) => (n.includes("lang") ? lang : n.includes("type") ? TYPE : {})), any = new Proxy({}, { get: () => () => 1 });
+  const show = load(js("MahabhavaShow.tsx") + "\nexports.build=build;", (n) => (n.includes("canon") ? canon : n.includes("/langs") ? LS : n.includes("/lang") ? lang : n.includes("/pages") ? PG : n.includes("menu/menu") && !n.includes("client") ? MENU : any));
   lang.readLang(); await new Promise((r) => setTimeout(r, 50)); return { lang, canon, show };
 }
 /* ── сцена → разметка ── */
@@ -41,15 +40,15 @@ function html(canon) {
 }
 const HERO_TALL = /HERO_TALL = "([^"]+)"/.exec(fs.readFileSync(D + "MahabhavaShow.tsx", "utf8"))[1];
 /** Одна страница: заголовок, вступление, сцены по порядку. */
-function page(o, blocks, slug, prefix) {
-  const { lang, canon, show } = o, en = lang.english(), made = lang.tr(lang.inRussian(() => show.build(structuredClone(blocks), slug))), { w, go } = html(canon), x = made.extras ?? {};
-  const part = PG.DHAMA_PARTS.findIndex((y) => y.slug === slug), k = prefix ? 1 : 0, beside = slug === "movement" ? x.plot?.beside : null, plot = part >= 0 ? x.plot?.parts?.[part] : null;
-  const h1 = slug ? beside?.title ?? plot?.ch ?? PG.DHAMA_PARTS[part]?.title[k] : `ISKCON ${PG.DHAMA_NAME}`, say = slug ? beside?.say ?? plot?.say : [x.eyebrow, x.slogan, made.lead].filter(Boolean).join("\n");
+function page(o, blocks, slug, l) {
+  const { lang, canon, show } = o, made = lang.tr(lang.inRussian(() => show.build(structuredClone(blocks), slug))), { w, go } = html(canon), x = made.extras ?? {};
+  const part = PG.DHAMA_PARTS.findIndex((y) => y.slug === slug), beside = slug === "movement" ? x.plot?.beside : null, plot = part >= 0 ? x.plot?.parts?.[part] : null;
+  const h1 = slug ? beside?.title ?? plot?.ch ?? (part >= 0 ? LS.say(l, PG.DHAMA_PARTS[part].title) : "") : `ISKCON ${PG.DHAMA_NAME}`, say = slug ? beside?.say ?? plot?.say : [x.eyebrow, x.slogan, made.lead].filter(Boolean).join("\n");
   const body = made.scenes.filter((s) => s.t !== "enter" && s.t !== "instagram").map((s) => (s.t === "chronicle" ? "" : go(s, "", 0)));
   if (slug === "companions" && x.visitors) body.push(go(x.visitors, "visitors", 0));
   /* первый снимок главной: браузер берёт его сразу (src/seo/pre.ts → early) */
   const LITE = load(js("lite.ts"), () => ({})), tall = x.hero_tall ?? HERO_TALL, hero = !slug && made.hero ? `<!--hero ${x.hero_tall ? tall : LITE.sharp(made.hero)} ${LITE.sharp(tall)}-->` : "";
-  void en; return `${hero}<h1>${w(h1)}</h1>${String(say ?? "").split("\n").filter(Boolean).map((s) => `<p>${w(s)}</p>`).join("")}${body.join("")}`;
+  return `${hero}<h1>${w(h1)}</h1>${String(say ?? "").split("\n").filter(Boolean).map((s) => `<p>${w(s)}</p>`).join("")}${body.join("")}`;
 }
 (async () => {
   const out = process.argv[2]; if (!out) throw new Error("нужна папка"); let live;
@@ -58,12 +57,11 @@ function page(o, blocks, slug, prefix) {
   if (!live) { console.log("::warning::живые блоки не ответили, слова взяты из запасного снимка"); live = JSON.parse(fs.readFileSync(ROOT + "/apps/web/src/seo/blocks.json", "utf8")); }
   const blocks = live.blocks.filter((b) => b.kind !== "extras"), was = live.blocks.find((b) => b.kind === "extras");
   blocks.push({ kind: "extras", image: null, text: JSON.stringify({ ...(was ? JSON.parse(was.text) : {}), ...JSON.parse(fs.readFileSync(ROOT + "/docs/data/dhama/original-extras.json", "utf8")) }) });
-  const list = []; for (const { tag, prefix } of Object.values(LANGS)) {
-    for (const slug of ["", ...PG.DHAMA_SLUGS]) {
-      const o = await open(prefix + (slug ? "/" + slug : "") || "/"), s = page(o, blocks, slug, prefix), f = path.join(out, "seo", tag, (slug || "home") + ".html");
-      const n = s.replace(/<[^>]+>/g, " ").split(/\s+/).length; if (n < 60) throw new Error(`${prefix}/${slug}: слов всего ${n}`); if (tag === "en" && /[А-Яа-яЁё]/.test(s)) list.push(`::warning::/${slug}: в английских словах русские: ${/.{0,60}[А-Яа-яЁё].{0,60}/.exec(s)[0]}`);
-      fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); list.push(`${tag}/${slug || "home"}: слов ${n}, КБ ${Math.round(s.length / 1024)}`);
-    }
+  const list = []; for (const l of LS.LANG_LIST) for (const slug of ["", ...PG.DHAMA_SLUGS]) {
+    if (!LS.isOpen(l, slug)) continue; const at = LS.at(l, slug), tag = LS.LANGS[l].tag;   // страницы, которой на языке ещё нет, нет и здесь
+    const o = await open(at), s = page(o, blocks, slug, l), f = path.join(out, "seo", tag, (slug || "home") + ".html"), n = s.replace(/<[^>]+>/g, " ").split(/\s+/).length;
+    if (n < 60) throw new Error(`${at}: слов всего ${n}`); if (l !== "ru" && /[А-Яа-яЁё]/.test(s)) list.push(`::warning::${at}: русские слова не на своём языке: ${/.{0,60}[А-Яа-яЁё].{0,60}/.exec(s)[0]}`);
+    fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); list.push(`${at}: слов ${n}, КБ ${Math.round(s.length / 1024)}`);
   }
   console.log(list.join("\n"));
 })().catch((e) => { console.error("::error::слова страниц не собраны: " + e.stack); process.exit(1); });

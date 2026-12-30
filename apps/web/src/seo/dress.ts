@@ -9,7 +9,8 @@ import { DHAMA_NAME, SECTIONS, sectionOf, sitePage } from "../dhama/pages";
 import { personaAt } from "../dhama/persons/address";
 import { bookAt } from "../dhama/book/address";
 import { ACHARYAS, KINDS, WORKS, worksAt } from "../library/acharya/works";
-import { TONGUES, join, say, split } from "./langs";
+import { LANGS, LANG_LIST, isOpen as openIn, say, type Lang } from "../dhama/langs";
+import { join, split } from "./langs";
 import { twinsOf, type Hint } from "./policy";
 
 type Ld = Record<string, unknown>;
@@ -22,53 +23,53 @@ const short = (s: string) => s.replace(/\. (?:Mahābhāva Dhāma|Махабха�
 export const ldTag = (x: unknown) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`;
 
 const SITE = `${ORIGIN}/#website`, ORG = `${ORIGIN}/#organization`, NAMES = ["Махабхава Дхама", "Mahabhava Dhama"];
-const person = (name: string, slug?: string, k = 0): Ld => ({ "@type": "Person", name, ...(slug ? { url: abs(join(TONGUES[k], "/" + slug)) } : {}) });
+const person = (name: string, slug?: string, l: Lang = "en"): Ld => ({ "@type": "Person", name, ...(slug ? { url: abs(join(l, "/" + slug)) } : {}) });
 const YEAR = /^\d{4}$/;
 
 /** Дорога к странице: раздел и страница внутри него. */
-function road(bare: string, k: number, title: string): [name: string, bare: string][] {
+function road(bare: string, l: Lang, title: string): [name: string, bare: string][] {
   const w = worksAt(bare)?.page, one = w?.id ? WORKS.find((x) => x.id === w.id) : undefined, books = SECTIONS.find((s) => s.id === "books")!;
   if (w) {
-    const all = sitePage("acharya-books/works")!, up = one?.in ? WORKS.find((x) => x.id === one.in) : undefined, l = k ? "ru" : "en";
-    return [[say(books.name, k), "/" + books.slug], [say(all.name, k), "/" + all.slug], ...(up ? [[up.title[l], `/acharya-books/works/${up.id}`] as [string, string]] : []), ...(one ? [[one.title[l], bare] as [string, string]] : [])];
+    const all = sitePage("acharya-books/works")!, up = one?.in ? WORKS.find((x) => x.id === one.in) : undefined, two = l === "ru" ? "ru" : "en";
+    return [[say(l, books.name), "/" + books.slug], [say(l, all.name), "/" + all.slug], ...(up ? [[up.title[two], `/acharya-books/works/${up.id}`] as [string, string]] : []), ...(one ? [[one.title[two], bare] as [string, string]] : [])];
   }
   const slug = bare.slice(1), sec = sectionOf(slug), page = sitePage(slug); if (!sec) return [[short(title), bare]];
-  const own: [string, string] = [page ? say(page.name, k) : say(sec.name, k), bare], up = slug.includes("/") ? sitePage(slug.split("/")[0]) : undefined;
-  return sec.slug === slug ? [own] : [[say(sec.name, k), "/" + sec.slug], ...(up ? [[say(up.name, k), "/" + up.slug] as [string, string]] : []), own];
+  const own: [string, string] = [page ? say(l, page.name) : say(l, sec.name), bare], up = slug.includes("/") ? sitePage(slug.split("/")[0]) : undefined;
+  return sec.slug === slug ? [own] : [[say(l, sec.name), "/" + sec.slug], ...(up ? [[say(l, up.name), "/" + up.slug] as [string, string]] : []), own];
 }
 /** О чём страница: личность, книга, труд. Книги библиотеки ставят свои данные сами (library/seo.ts). */
-function subject(path: string, k: number, s: Seen): Ld | null {
+function subject(path: string, l: Lang, s: Seen): Ld | null {
   const hit = personaAt(path); if (hit?.kind === "page") {
     const h = hit.head, names = [...new Set(Object.values(h.name).concat(Object.values(h.short)))].filter((x) => x !== h.name[hit.lang]);
     return { "@type": sitePage(h.slug)?.under === "lineage" ? "Person" : "Thing", name: h.name[hit.lang], alternateName: names, image: s.image, url: abs(path), description: s.about };
   }
   const book = bookAt(path); if (book?.page) {
     const en = book.lang === "en", at = `${ORIGIN}/gauranga-book/${en ? "en/" : ""}GAURANGA`;
-    return { "@type": "Book", "@id": abs(join(TONGUES[k], "/gauranga-book")) + "#book", name: en ? "GAURANGA! The Path from Egoism to Pure Love" : "GAURANGA! Путь от эгоизма к чистой любви", author: person("dāsa"), inLanguage: TONGUES[k].tag, bookFormat: "https://schema.org/EBook", isAccessibleForFree: true, image: s.image, url: abs(join(TONGUES[k], "/gauranga-book")), encoding: [["epub", "application/epub+zip"], ["pdf", "application/pdf"]].map(([x, t]) => ({ "@type": "MediaObject", contentUrl: `${at}.${x}`, encodingFormat: t })) };
+    return { "@type": "Book", "@id": abs(join(l, "/gauranga-book")) + "#book", name: en ? "GAURANGA! The Path from Egoism to Pure Love" : "GAURANGA! Путь от эгоизма к чистой любви", author: person("dāsa"), inLanguage: LANGS[l].tag, bookFormat: "https://schema.org/EBook", isAccessibleForFree: true, image: s.image, url: abs(join(l, "/gauranga-book")), encoding: [["epub", "application/epub+zip"], ["pdf", "application/pdf"]].map(([x, t]) => ({ "@type": "MediaObject", contentUrl: `${at}.${x}`, encodingFormat: t })) };
   }
   const w = worksAt(path)?.page, one = w?.id ? WORKS.find((x) => x.id === w.id) : undefined; if (one && w) {
-    const l = w.lang, up = one.in ? WORKS.find((x) => x.id === one.in) : undefined, who = ACHARYAS[one.by], kind = KINDS.find((x) => x[0] === one.kind)!;
-    return { "@type": one.kind === "chapter" ? "Chapter" : one.kind === "article" ? "Article" : one.kind === "book" || one.kind === "commentary" || one.kind === "songs" ? "Book" : "CreativeWork", name: one.title[l], ...(one.title.en !== one.title[l] ? { alternateName: one.title.en } : {}), ...(one.kind === "article" ? { headline: one.title[l] } : {}), genre: kind[1][l], author: person(who.name[l], who.slug, k), ...(YEAR.test(one.year ?? "") ? { datePublished: one.year } : {}), ...(one.lang?.length ? { inLanguage: one.lang } : {}), ...(up ? { isPartOf: { "@type": "Book", name: up.title[l], url: abs(join(TONGUES[k], `/acharya-books/works/${up.id}`)) } } : {}), url: abs(path) };
+    const own = w.lang, up = one.in ? WORKS.find((x) => x.id === one.in) : undefined, who = ACHARYAS[one.by], kind = KINDS.find((x) => x[0] === one.kind)!;
+    return { "@type": one.kind === "chapter" ? "Chapter" : one.kind === "article" ? "Article" : one.kind === "book" || one.kind === "commentary" || one.kind === "songs" ? "Book" : "CreativeWork", name: one.title[own], ...(one.title.en !== one.title[own] ? { alternateName: one.title.en } : {}), ...(one.kind === "article" ? { headline: one.title[own] } : {}), genre: kind[1][own], author: person(who.name[own], who.slug, l), ...(YEAR.test(one.year ?? "") ? { datePublished: one.year } : {}), ...(one.lang?.length ? { inLanguage: one.lang } : {}), ...(up ? { isPartOf: { "@type": "Book", name: up.title[own], url: abs(join(l, `/acharya-books/works/${up.id}`)) } } : {}), url: abs(path) };
   }
   return null;
 }
 function graph(path: string, s: Seen, way0?: Hint["way"]): Ld {
-  const { t, k, bare } = split(path), url = abs(path), name = short(s.title), list: Ld[] = [];
+  const { l, t, bare } = split(path), url = abs(path), name = short(s.title), list: Ld[] = [];
   const org: Ld = { "@type": "Organization", "@id": ORG, name: DHAMA_NAME, alternateName: NAMES, url: ORIGIN + "/", logo: { "@type": "ImageObject", url: `${ORIGIN}/icon-512.png`, width: 512, height: 512 }, foundingDate: "2009" };
-  const site: Ld = { "@type": "WebSite", "@id": SITE, name: DHAMA_NAME, alternateName: NAMES, url: ORIGIN + "/", inLanguage: TONGUES.filter((x) => x.open !== false).map((x) => x.tag), publisher: { "@id": ORG } };
-  const what = subject(path, k, s), many = bare === "/disciples" || bare === "/acharya-books/works" || bare === "/prabhupada-books" || bare === "/acharya-books";
+  const site: Ld = { "@type": "WebSite", "@id": SITE, name: DHAMA_NAME, alternateName: NAMES, url: ORIGIN + "/", inLanguage: LANG_LIST.filter((x) => openIn(x, "")).map((x) => LANGS[x].tag), publisher: { "@id": ORG } };
+  const what = subject(path, l, s), many = bare === "/disciples" || bare === "/acharya-books/works" || bare === "/prabhupada-books" || bare === "/acharya-books";
   const page: Ld = { "@type": many ? "CollectionPage" : "WebPage", "@id": url + "#page", url, name, description: s.about, inLanguage: t.tag, isPartOf: { "@id": SITE }, ...(s.image ? { primaryImageOfPage: { "@type": "ImageObject", url: s.image } } : {}) };
   if (bare === "/") { page.about = { "@id": ORG }; list.push(site, org, page); return { "@context": "https://schema.org", "@graph": list }; }
-  const way: [string, string][] = [[DHAMA_NAME, "/"], ...(way0 ?? road(bare, k, s.title))];
+  const way: [string, string][] = [[DHAMA_NAME, "/"], ...(way0 ?? road(bare, l, s.title))];
   page.breadcrumb = { "@id": url + "#way" }; if (what) page.mainEntity = what;
-  list.push({ "@type": "WebSite", "@id": SITE, name: DHAMA_NAME, url: ORIGIN + "/" }, page, { "@type": "BreadcrumbList", "@id": url + "#way", itemListElement: way.map(([n, b], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: abs(join(t, b)) })) });
+  list.push({ "@type": "WebSite", "@id": SITE, name: DHAMA_NAME, url: ORIGIN + "/" }, page, { "@type": "BreadcrumbList", "@id": url + "#way", itemListElement: way.map(([n, b], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: abs(join(l, b)) })) });
   return { "@context": "https://schema.org", "@graph": list };
 }
 
 /** Ставит шапку на страницу по её адресу. hint — что о своём месте знает библиотека. */
 export function dress(look: HTMLRewriter, path: string, hint: Hint): void {
   const seen: Seen = { title: "", about: "", image: "" }, twins = hint.twins ?? twinsOf(path), first = twins.en ?? Object.values(twins)[0], drop = { element(el: Element) { el.remove(); } };
-  const { t } = split(path), ogs = Object.keys(twins).map((x) => TONGUES.find((y) => y.tag === x)!.og), take = (k: keyof Seen) => ({ element(el: Element) { seen[k] ||= un(el.getAttribute("content") ?? ""); } });
+  const { t } = split(path), ogs = Object.keys(twins).map((x) => Object.values(LANGS).find((y) => y.tag === x)!.og), take = (k: keyof Seen) => ({ element(el: Element) { seen[k] ||= un(el.getAttribute("content") ?? ""); } });
   look.on("head > title", { text(x: { text: string }) { seen.title += x.text; } })
     .on('meta[name="description"]', take("about")).on('meta[property="og:image"]', take("image"))
     .on('link[rel="canonical"]', drop).on("link[hreflang]", drop).on('meta[property^="og:locale"]', drop).on('meta[property^="og:image:"]', drop)

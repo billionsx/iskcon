@@ -8,7 +8,8 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { set } from "../persons/kit";
-import { ORIGIN, ROUTES } from "../../routes";
+import { ORIGIN } from "../../routes";
+import { at as siteAt } from "../langs";
 import { footBar, globalBar, localBar, nextBar, type Menu } from "../menu/menu";
 
 type Lang = "en" | "ru";
@@ -58,12 +59,12 @@ function head(l: Lang, u: (k: string) => string, css: string, o: { read?: boolea
 }
 
 function landing(b: Book, l: Lang, ui: Record<string, Record<Lang, string>>, css: string, js: string, size: (f: string) => string, pages: number): string {
-  const u = (k: string) => ui[k][l], t = (k: string) => set(u(k), l), other: Lang = l === "en" ? "ru" : "en", home = l === "en" ? ROUTES.home() : ROUTES.homeRu();
+  const u = (k: string) => ui[k][l], t = (k: string) => set(u(k), l), home = siteAt(l);
   const total = b.parts.reduce((n, p) => n + p.chapters.length, 0), hours = Math.round(b.words / (l === "ru" ? 180 : 220) / 60), MEDIA = media(l), txt = (s: string) => own(s, l);
   const span = (p: Part) => `${p.chapters[0].n}–${p.chapters[p.chapters.length - 1].n}`;
   const dasa = (s: string) => s.replace("dāsa", `<a class="dasa" href="https://t.me/anudasa">dāsa</a>`);
   /* меню одно на весь сайт: ../menu/ */
-  const menu: Menu = { l: l === "ru" ? 1 : 0, here: SLUG, other: at(other), name: b.title, title: `${b.title} ${u("subtitle")}`, places: [{ label: u("about"), href: "#about" }, { label: u("contents"), href: "#contents" }, { label: u("download"), href: "#download" }], more: [{ label: u("read"), href: at(l, true) }] };
+  const menu: Menu = { l, here: SLUG, name: b.title, title: `${b.title} ${u("subtitle")}`, places: [{ label: u("about"), href: "#about" }, { label: u("contents"), href: "#contents" }, { label: u("download"), href: "#download" }], more: [{ label: u("read"), href: at(l, true) }] };
   const notes = `<h2>${t("edition")}</h2><p>${t("edition1")}</p><p>${t("edition2")}</p><p>${t("edition3")}</p>`;
   return `${head(l, u, css)}<link rel="preload" as="image" imagesrcset="${MEDIA}/cover-480.webp 480w, ${MEDIA}/cover-960.webp 960w" imagesizes="(max-width: 734px) 62vw, 420px" fetchpriority="high">
 </head>

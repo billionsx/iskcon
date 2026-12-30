@@ -7,13 +7,14 @@
  * Заголовок X-Robots-Tag и мета robots ставит один вызов robots() в конце worker.ts. В шаблонах страниц их не ставить.
  */
 import { SITE_HOST } from "../routes";
+import { LANG_LIST, LANGS, at, isOpen as openIn } from "../dhama/langs";
 import { dhamaPage } from "../dhama/pages";
 import { personaAt } from "../dhama/persons/address";
 import { bookAt } from "../dhama/book/address";
 import { disciplesAt } from "../dhama/disciples/address";
 import { libraryAt } from "../library/server";
 import { worksAt } from "../library/acharya/works";
-import { TONGUES, join, split } from "./langs";
+import { split } from "./langs";
 import { dress } from "./dress";
 
 export const CLOSED = "noindex, nofollow, noarchive, nosnippet, noimageindex";
@@ -26,15 +27,15 @@ export const OPEN = "index, follow, max-image-preview:large, max-snippet:-1, max
 
 /** Страница открыта поисковику? Адрес должен быть главным адресом страницы: переадресации и чужие написания сюда не доходят. */
 export function isOpen(path: string): boolean {
-  const { t, bare } = split(path); if (t.open === false) return false;   // язык ещё собирается
-  if (bare === "/" || path === "/mahabhava") return true;   // /mahabhava показывает главную, её главный адрес «/»
+  const { l, slug } = split(path); if (!openIn(l, slug)) return false;   // страницы на этом языке ещё нет: src/dhama/langs.ts
+  if (!slug || path === "/mahabhava") return true;   // /mahabhava показывает главную, её главный адрес «/»
   if (dhamaPage(path) || personaAt(path)?.kind === "page" || bookAt(path)?.page || disciplesAt(path)?.page) return true;
   const work = worksAt(path); if (work) return !!work.page?.open;
   return !!libraryAt(path)?.page?.open;
 }
 /** Та же страница на всех языках, где она есть: тег языка → адрес. */
 export function twinsOf(path: string): Record<string, string> {
-  const { bare } = split(path); return Object.fromEntries(TONGUES.map((t) => [t.tag, join(t, bare)]).filter(([, p]) => isOpen(p)));
+  const { slug } = split(path); return Object.fromEntries(LANG_LIST.map((l) => [LANGS[l].tag, at(l, slug)]).filter(([, p]) => isOpen(p)));
 }
 /** Снимки, шрифты, стили и код открытых страниц. Без них поисковик видит страницу пустой, а снимков нет в поиске по картинкам. */
 const isFile = (path: string, type: string) => /^(image|video|font|text\/css|text\/javascript|application\/javascript)/.test(type) && !/^\/(api|audio|video|pdf)\b/.test(path);

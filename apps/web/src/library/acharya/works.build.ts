@@ -31,7 +31,7 @@ export function build(root: string, out: string | null): void {
   const css = named("css", ["../../dhama/standard.css", "../../dhama/menu/menu.css", "works.css"].map(src).join("\n")), js = named("js", src("../../dhama/menu/menu.client.js").replace(/^export /gm, "") + "\n" + src("works.client.js"));
   for (const [k, v] of Object.entries(texts)) put(`works-shell/t/${k}.json`, JSON.stringify(v));
   for (const l of ["en", "ru"] as const) {
-    const menu: Menu = { l: l === "ru" ? 1 : 0, here: "acharya-books/works", other: MARK.other };
+    const menu: Menu = { l, here: "acharya-books/works", tongues: { en: MARK.goEn, ru: MARK.goRu } };
     put(`works-shell/${l}.html`, `<!doctype html>
 <html lang="${l}">
 <head>

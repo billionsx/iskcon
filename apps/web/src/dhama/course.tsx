@@ -8,7 +8,8 @@
  * На прокрутке считаются два числа и ничего не меряется: где читатель, говорит наблюдатель пересечений.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type RefObject } from "react";
-import { english, homePath, openPage, pageNow, t, type Page } from "./lang";
+import { homePath, openPage, pageNow, t, tongue, type Lang, type Page } from "./lang";
+import { say } from "./langs";
 import { DHAMA_PARTS, sitePage } from "./pages";
 import { footBar, globalBar, localBar, nextBar, type Link, type Menu } from "./menu/menu";
 import { wireFoot, wireMenu, type MenuControl } from "./menu/menu.client";
@@ -40,20 +41,20 @@ function chart(el: HTMLElement): { parts: Part[]; tail: Stop[] } {
 
 type Names = readonly (readonly [id: string, label: string])[];
 /** Что меню и подвал знают о странице. own — места страницы о Шриле Прабхупаде и ИСККОН. */
-function menuOf(en: boolean, here: string, exit = false, own = ""): Menu {
-  const l = en ? 0 : 1, m: Menu = { l, here, other: (en ? "/ru" : "") + (here ? "/" + here : "") || "/", back: exit }; if (here !== "movement") return m;
+function menuOf(l: Lang, here: string, exit = false, own = ""): Menu {
+  const m: Menu = { l, here, back: exit }; if (here !== "movement") return m;
   const places: Link[] = own ? own.split("\u0002").map((x) => x.split("\u0001")).map(([id, label]) => ({ label: t(label), href: homePath("movement") + "#" + id, to: "movement", hash: id })) : [];
-  return { ...m, name: ["Śrīla Prabhupāda", "Шрила Прабхупада"][l], title: sitePage("movement")?.name[l], places };
+  return { ...m, name: say(l, ["Śrīla Prabhupāda", "Шрила Прабхупада"]), title: say(l, sitePage("movement")!.name), places };
 }
 /** Конец страницы: переход к следующей (кроме главной) и подвал (menu/menu.ts → nextBar, footBar). Ссылки и раскрытие связывает Course. */
-export function Foot({ page, own }: { page: string; own: boolean }) { const en = english(), here = pageNow(), html = useMemo(() => (page === "wait" ? "" : (own ? nextBar(menuOf(en, here)) : "") + footBar(menuOf(en, here))), [en, here, own, page]); return <div dangerouslySetInnerHTML={{ __html: html }} />; }
+export function Foot({ page, own }: { page: string; own: boolean }) { const en = tongue(), here = pageNow(), html = useMemo(() => (page === "wait" ? "" : (own ? nextBar(menuOf(en, here)) : "") + footBar(menuOf(en, here))), [en, here, own, page]); return <div dangerouslySetInnerHTML={{ __html: html }} />; }
 
 /** Меню страницы: part — номер открытой части (0 — главная), parts — места страницы о Шриле Прабхупаде и ИСККОН. */
-export function Course({ root, page, onBack, onLang, part: open1 = 0, parts: own }: { root: RefObject<HTMLDivElement>; page: string; onBack?: () => void; onLang: () => void; part?: number; parts?: Names }) {
+export function Course({ root, page, onBack, onLang, part: open1 = 0, parts: own }: { root: RefObject<HTMLDivElement>; page: string; onBack?: () => void; onLang: (to: Lang) => void; part?: number; parts?: Names }) {
   const NAMES: Names = own ?? PARTS, here1 = pageNow(), names = useRef<Names>(NAMES); names.current = NAMES;
-  const menu = useRef<HTMLDivElement>(null), ctl = useRef<MenuControl | null>(null), acts = useRef<{ onBack?: () => void; onLang: () => void }>({ onBack, onLang }); acts.current = { onBack, onLang };
+  const menu = useRef<HTMLDivElement>(null), ctl = useRef<MenuControl | null>(null), acts = useRef<{ onBack?: () => void; onLang: (to: Lang) => void }>({ onBack, onLang }); acts.current = { onBack, onLang };
   const veil = useRef<HTMLDivElement>(null), flying = useRef<number>(0), seek = useRef<(hash: string) => HTMLElement | null>(() => null);
-  const en = english(), exit = !!onBack, own1 = own ? own.map((x) => x.join("\u0001")).join("\u0002") : "";
+  const en = tongue(), exit = !!onBack, own1 = own ? own.map((x) => x.join("\u0001")).join("\u0002") : "";
   const html = useMemo(() => { const m = menuOf(en, here1, exit, own1); return globalBar(m) + localBar(m); }, [en, here1, exit, own1]);
 
   /** Встать точно в начало места. Сцена к этому мигу уже нарисована: экран на полсекунды темнеет и открывается сразу на ней. */
@@ -78,8 +79,8 @@ export function Course({ root, page, onBack, onLang, part: open1 = 0, parts: own
   useEffect(() => {
     const box = menu.current; if (!box) return; box.innerHTML = html;
     const go = (to: string, hash: string) => { if (to !== pageNow()) { openPage(to, hash, placeOf(root.current)); return true; } const p = hash ? seek.current("#" + hash) : null; if (hash && !p) return true; fly(p); return true; };
-    const c = (ctl.current = wireMenu(box, { scroller: root.current, onGo: go, onTop: () => fly(null), onLang: () => { acts.current.onLang(); return true; }, onBack: () => acts.current.onBack?.() }));
-    const foot = root.current ? wireFoot(root.current, { onGo: go, onLang: () => { acts.current.onLang(); return true; } }) : undefined;
+    const c = (ctl.current = wireMenu(box, { scroller: root.current, onGo: go, onTop: () => fly(null), onLang: (_e, to) => { acts.current.onLang(to as Lang); return true; }, onBack: () => acts.current.onBack?.() }));
+    const foot = root.current ? wireFoot(root.current, { onGo: go, onLang: (_e, to) => { acts.current.onLang(to as Lang); return true; } }) : undefined;
     /* ссылка меню или указателя на страницу вне презентации: «назад» вернёт к той же строке */
     const el = root.current, away = (e: Event) => { const x = (e.target as HTMLElement).closest<HTMLAnchorElement>(":is(.gn, .ln, .nx, .gf) a"); if (x && x.dataset.to === undefined && /^\/(?!\/)/.test(x.getAttribute("href") ?? "")) history.replaceState({ ...(history.state as object | null), dhama: placeOf(el) }, ""); }; el?.addEventListener("click", away);
     return () => { c.stop(); foot?.(); el?.removeEventListener("click", away); if (ctl.current === c) ctl.current = null; };
