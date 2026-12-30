@@ -58,6 +58,7 @@ wireMenu(root, { scroller }); wireFoot(root);
 | Произведения двух ачарьев (`library/acharya/works.json`) | название и пояснение рядом | название переводится письмом само (`library/acharya/native.ts`), пояснение в `about.hi.json`, `about.bn.json`, ключ английский; нет пояснения: труд стоит без него, сборка пишет об этом |
 | Снимок для ссылки у личности | в хранилище, `persona/<id>/share-<язык>.jpg` | `apps/web/public/share/persons/<id>-<язык>.jpg`; нет снимка: сборка останавливается |
 | Полки библиотеки: имена книг и разделов, слова о книгах | `library/catalog.json`, `library/acharya/catalog.json` | `library/shelf.native.json`; нет строки о книге каталога: сборка останавливается |
+| Хронология Шрилы Прабхупады (`persons/content/prabhupada/life/*.json`) | рядом в строке события | `persons/content/prabhupada/life-words/hi.json`, `bn.json`, ключ английская строка события, записи или места; нет перевода: сборка останавливается |
 | Меню, имена страниц, строки `phrase("…", "…")` в коде | рядом, пара `[английское, русское]` | `dhama/menu/words.hi.json`, `words.bn.json`, ключ английская строка |
 
 ## Новая страница или правка слов

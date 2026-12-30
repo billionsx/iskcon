@@ -1,7 +1,7 @@
 /**
  * Блоки страницы Шрилы Прабхупады. Вид: prabhupada.css, движение хронологии: prabhupada.client.js.
  * Снимки подлинные: лицо не дорисовано, не раскрашено и не оживлено, движется только рамка.
- * Хинди и бенгали хронологии: content/prabhupada/life-words/<язык>.json по английской строке. События без перевода на этих языках пока не стоят, сколько их осталось, пишет сборка.
+ * Хинди и бенгали хронологии: content/prabhupada/life-words/<язык>.json по английской строке. Нет перевода хотя бы одного события: сборка останавливается и называет строки.
  * Вся жизнь по дням лежит в content/prabhupada/life/<год>.json, её собирает tools/dhama/life/build_life.py из общей хронологии.
  */
 import { createHash } from "node:crypto";
@@ -26,13 +26,13 @@ type Fact = [number, string, string, string?, string?];
 /** День или срок: d начало, to конец, a «около», e события, r записи, l число писем, i число посвящений, w место дня. */
 interface Day { d: string; to?: string; a?: 1; e?: Fact[]; r?: Fact[]; l?: number; i?: number; w?: [string, string] }
 let life: Record<string, Day[]> = {}, urls: Partial<Record<Lang, string>> = {};
-/** Жизнь на языке: на хинди и бенгали строки подставлены из life-words, события без перевода пропущены, пустые дни не показаны. */
+/** Жизнь на языке: на хинди и бенгали строки подставлены из life-words. */
 let lives: Partial<Record<Lang, Record<string, Day[]>>> = {};
 function told(l: Lang, words: Record<string, string>): Record<string, Day[]> {
-  let gone = 0; const need = (s: string) => { const t = words[s]; if (!t) throw new Error(`life-words/${l}.json: нет «${s}»`); return t; };
-  const fact = (f: Fact): Fact => [f[0], f[1], words[f[2]], f[3], f[4] && need(f[4])];
-  const out = Object.fromEntries(Object.entries(life).map(([y, ds]) => [y, ds.map((x) => ({ ...x, w: x.w && [x.w[0], need(x.w[1])] as [string, string], e: x.e?.filter((f) => words[f[2]] || (f[0] === 1 && need(f[2])) || (gone++, false)).map(fact), r: x.r?.map((f) => (need(f[2]), fact(f))) })).filter((x) => x.e?.length || x.r?.length || x.l || x.i)]).filter((x) => x[1].length));
-  if (gone) console.log(`жизнь Шрилы Прабхупады, ${l}: событий без перевода ${gone}`);
+  const gone = new Set<string>(), need = (t: string) => { if (!words[t]) gone.add(t); return words[t] ?? t; };
+  const fact = (f: Fact): Fact => [f[0], f[1], need(f[2]), f[3], f[4] && need(f[4])];
+  const out = Object.fromEntries(Object.entries(life).map(([y, ds]) => [y, ds.map((x) => ({ ...x, w: x.w && [x.w[0], need(x.w[1])] as [string, string], e: x.e?.map(fact), r: x.r?.map(fact) }))]));
+  if (gone.size) throw new Error(`life-words/${l}.json: нет перевода, строк ${gone.size}:\n${[...gone].slice(0, 20).join("\n")}`);
   return out;
 }
 /** Один файл на язык: места отдельным списком, дни короткими строками. Поисковику и телефону он приходит только тогда, когда человек дошёл до хронологии. */
