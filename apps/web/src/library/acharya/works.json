@@ -17494,7 +17494,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/jagannatha-dasa-amalajoda-kirtana",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "jagannatha-dasa-mayapura-temples",
@@ -17521,7 +17522,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/jagannatha-dasa-mayapura-temples",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "jagannatha-dasa-garden",
@@ -17532,8 +17534,8 @@
     "ru": "О служении в огороде"
    },
    "about": {
-    "en": "His instruction to two disciples",
-    "ru": "Его наставление двум ученикам"
+    "en": "Words to two disciples, spoken at his request by Śrīla Bhaktivinoda Ṭhākura",
+    "ru": "Слова двум ученикам: по его просьбе их сказал Шрила Бхактивинода Тхакур"
    },
    "source": {
     "en": "Told by Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda on 21 December 1927",
@@ -17547,7 +17549,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/jagannatha-dasa-garden",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "sri-harinama-cintamani-00",
