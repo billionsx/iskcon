@@ -166,7 +166,8 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 /* Под листом чтения сохраняем прокрутку, но убираем перекрытые кнопки из обхода клавишей Tab.
    От 1069 глава и стих видны рядом. */
 @media screen {
-  .lib-pane .bk:has(> .rd-page) > :is(header, .bk-body) { visibility: hidden; }
+  .lib-pane .bk:has(> .rd-page) > :is(header, .bk-body),
+  .lib-main > .bk:has(> .rd-page) ~ .lib-end { visibility: hidden; }
 }
 @media screen and (width < 1069px) {
   .lib-pane .bk > .rd-chapter:has(~ .rd-verse) { visibility: hidden; }
