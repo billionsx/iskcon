@@ -20,7 +20,7 @@ import words from "./shelf.native.json";
 
 type In = "hi" | "bn";
 type Said = Record<In, string>;
-interface Book { id: string; slug: string; group: string; year?: { en: string } }
+interface Book { id: string; slug: string; group: string; photo?: boolean; year?: { en: string } }
 const B = words.books as Record<string, { title: Said; about: Said }>, G = words.groups as Record<string, Said>, W = words.words as Record<string, Said>, COVERS = words.covers as Record<string, string>;
 const CLOTH: Record<string, string> = { songs: "#9a6b24", poem: "#6f2b30", book: "#2f5444", commentary: "#34457a" };
 type Count = Record<string, { chapters: number; verses: number }>;
@@ -37,7 +37,7 @@ const card = (o: { href: string; title: string; about?: string; chips: string[];
 function cards(s: Shelf, group: string, l: In): string {
   const own = s.root === "acharya-books", w = (k: string) => W[k][l], year = (y: string) => { const x = y.split(",")[0], m = /^written in (\d{4})$/.exec(x); return m ? w("written").replace("{0}", m[1]) : x; };
   const books = s.books.filter((b) => b.group === group && s.count[b.id]).map((b) => {
-    const c = s.count[b.id]; return card({ href: at("en", `${s.root}/${b.slug}`), lang: "en", title: B[b.id].title[l], about: B[b.id].about[l], cover: COVERS[b.id] ?? `/media/library/covers/en/${b.id}.jpg`, jacket: !COVERS[b.id],
+    const c = s.count[b.id]; return card({ href: at("en", `${s.root}/${b.slug}`), lang: "en", title: B[b.id].title[l], about: B[b.id].about[l], cover: COVERS[b.id] ?? `/media/library/covers/en/${b.id}.jpg`, jacket: !COVERS[b.id] && !b.photo,
       chips: [...(c.chapters > 3 ? [`${c.chapters} ${w(b.id === "lob" ? "texts" : "chapters")}`] : []), ...(c.verses ? [`${c.verses} ${w("verses")}`] : []), ...(b.year ? [year(b.year.en)] : []), w("en")] });
   });
   const works = own ? open.filter((x) => x.by === group).map((x) => card({ href: at(l, `acharya-books/works/${x.id}`), title: titleOf(x, l), cloth: CLOTH[x.kind], own: l === "hi" && /[\u0980-\u09ff]/.test(x.own) ? x.own : undefined, chips: [...(x.n ? [`${x.n} ${w(x.kind === "songs" ? "bhajans" : "chapters")}`] : []), ...(x.year ? [x.year] : []), w(x.lang.join(","))] })) : [];   /* на бенгали подлинное имя уже стоит заголовком */
