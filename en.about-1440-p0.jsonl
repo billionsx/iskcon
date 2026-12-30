@@ -1,0 +1,159 @@
+{"cat":"gaps","kind":"между блоками","scene":"? → ?","text":"после «?» · перед «“Being situated in one’s heart and being watered by śravaṇa‑kīrtana, t»","y":0,"v":163,"px":163,"из_них_в_потоке":163}
+{"cat":"gaps","kind":"между двумя закреплёнными","scene":".is-vines → .mds-way","text":"после «Madhya‑līlā 19.154» · перед «“the seed of devotional service”»","y":2684,"v":162,"px":162,"из_них_в_потоке":52}
+{"cat":"gaps","kind":"между блоками","scene":".mds-hold → .mds-dim","text":"после «Mahābhāva Svarūpiṇī Gaurāṅgī Śrī Rādhā and Her beloved Rasika Śekhara » · перед «“The essence of the hlādinī potency is love of God, the essence of lov»","y":18762,"v":243,"px":243,"из_них_в_потоке":243}
+{"cat":"gaps","kind":"перед закреплённой сценой","scene":".mds-dim → .is-oceans","text":"после «Ādi‑līlā 4.68» · перед «“The pastimes of Śrī Caitanya Mahāprabhu are full of nectar, and the p»","y":19236,"v":329,"px":329,"из_них_в_потоке":238}
+{"cat":"gaps","kind":"между двумя закреплёнными","scene":".is-oceans → .is-lotuses","text":"после «Madhya‑līlā 25.277» · перед «“Nityānanda Prabhu said, ‘Listen to My words! The thirty‑two miles of »","y":22220,"v":293,"px":293,"из_них_в_потоке":52}
+{"cat":"gaps","kind":"после закреплённой сцены","scene":".is-lotuses → слова","text":"после «Śrī Navadvīpa‑dhāma‑māhātmya 5.4–5» · перед «2009»","y":24592,"v":325,"px":325,"из_них_в_потоке":218}
+{"cat":"gaps","kind":"между блоками","scene":"слова → .mds-nums","text":"после «Śrī Navadvīpa‑dhāma‑māhātmya 5.4–5» · перед «The year it all began»","y":25534,"v":308,"px":308,"из_них_в_потоке":308}
+{"cat":"gaps","kind":"между блоками","scene":".mds-nums → .mds-look","text":"после «Personalities in Mahābhāva Dhāma» · перед «?»","y":26558,"v":319,"px":319,"из_них_в_потоке":319}
+{"cat":"gaps","kind":"между блоками","scene":".mds-look → ?","text":"после «Personalities in Mahābhāva Dhāma» · перед «?»","y":29072,"v":298,"px":298,"из_них_в_потоке":298}
+{"cat":"gaps","kind":"между блоками","scene":"? → ?","text":"после «Personalities in Mahābhāva Dhāma» · перед «?»","y":29780,"v":176,"px":176,"из_них_в_потоке":176}
+{"cat":"gaps","kind":"сцена: пустая полоса","scene":".mds-way","text":"“the seed of devotional service” · Śrī Caitanya-caritāmṛta · Madhya-līlā 19.151 · śraddhā ","y":3525,"v":271,"полоса":271,"от_верха":488,"пусто":"62%","шаг":"0","ход":0.06}
+{"cat":"gaps","kind":"сцена: пустая полоса","scene":".mds-way","text":"“becoming a gardener and sowing the seed in his heart” · Śrī Caitanya-caritāmṛta · Madhya-","y":3959,"v":267,"полоса":267,"от_верха":492,"пусто":"57%","шаг":"1","ход":0.09}
+{"cat":"gaps","kind":"сцена: пустая полоса","scene":".is-lotuses","text":"“Nityānanda Prabhu said, ‘Listen to My words! The thirty‑two miles of  · Śrīla Bhaktivinod","y":22272,"v":259,"полоса":259,"от_верха":530,"пусто":"59%","шаг":"0","ход":0}
+{"cat":"stuck","kind":"те же слова, движется только рисунок","scene":".is-vines","text":"“Being situated in one’s heart and being watered by śravaṇa‑kīrtana, t|Śrī Caitanya‑caritā","y":364,"v":1.94,"экранов":1.94,"разница":5.56,"вся_сцена":2.9}
+{"cat":"stuck","kind":"ничего не меняется","scene":".mds-way","text":"“the seed of devotional service”|Śrī Caitanya-caritāmṛta|Madhya-līlā 19.151|śraddhā|faith|","y":2736,"v":10,"экранов":1,"разница":0.5,"вся_сцена":18.8}
+{"cat":"stuck","kind":"ничего не меняется","scene":".mds-way","text":"mahābhāva|the symptoms Gaurāṅga Mahāprabhu displayed|“There were different transformations","y":15794,"v":12.5,"экранов":1.25,"разница":0.03,"вся_сцена":18.8}
+{"cat":"stuck","kind":"те же слова, движется только рисунок","scene":".is-oceans","text":"“The pastimes of Śrī Caitanya Mahāprabhu are full of nectar, and the p|Śrī Caitanya‑caritā","y":19474,"v":2.48,"экранов":2.48,"разница":21.78,"вся_сцена":3.5}
+{"cat":"stuck","kind":"ничего не меняется","scene":".is-lotuses","text":"“‘Within these thirty‑two miles, there are nine islands, which form an|Śrīla Bhaktivinoda ","y":23061,"v":9.4,"экранов":0.94,"разница":1.61,"вся_сцена":2.9}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"0","y":2817,"text":"“the seed of devotional service”","v":331.2,"сдвиг":-331.2}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"0","y":2845,"text":"Śrī Caitanya-caritāmṛta","v":331.59,"сдвиг":-331.6}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"0","y":2863,"text":"Madhya-līlā 19.151","v":331.67,"сдвиг":-331.7}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"1","y":2817,"text":"“becoming a gardener and sowing the seed in his heart”","v":331.69,"сдвиг":-331.7}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"1","y":2870,"text":"Śrī Caitanya-caritāmṛta","v":331.65,"сдвиг":-331.6}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"1","y":2888,"text":"Madhya-līlā 19.152","v":331.24,"сдвиг":-331.2}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"2","y":2817,"text":"“he waters the seed gradually by the process of śravaṇa and ","v":331.41,"сдвиг":-331.4}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"2","y":2870,"text":"Śrī Caitanya-caritāmṛta","v":331.65,"сдвиг":-331.6}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"2","y":2888,"text":"Madhya-līlā 19.152","v":331.24,"сдвиг":-331.2}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"3","y":2817,"text":"“as soon as an intelligent devotee sees an unwanted creeper ","v":331.35,"сдвиг":-331.4}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"3","y":2895,"text":"Śrī Caitanya-caritāmṛta","v":331.65,"сдвиг":-331.6}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"3","y":2913,"text":"Madhya-līlā 19.161","v":331.67,"сдвиг":-331.7}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"4","y":2817,"text":"“the gardener must defend the creeper by fencing it all arou","v":331.37,"сдвиг":-331.4}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"4","y":2870,"text":"Śrī Caitanya-caritāmṛta","v":331.65,"сдвиг":-331.6}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"4","y":2888,"text":"Madhya-līlā 19.157","v":331.37,"сдвиг":-331.4}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"5","y":2817,"text":"“the seed sprouts, and the creeper gradually grows”","v":331.39,"сдвиг":-331.4}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"5","y":2870,"text":"Śrī Caitanya-caritāmṛta","v":331.65,"сдвиг":-331.6}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"5","y":2888,"text":"Madhya-līlā 19.153","v":331.66,"сдвиг":-331.7}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"6","y":2817,"text":"“it penetrates the walls of this universe and goes beyond th","v":331.64,"сдвиг":-331.6}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"6","y":2870,"text":"Śrī Caitanya-caritāmṛta","v":331.65,"сдвиг":-331.6}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"6","y":2888,"text":"Madhya-līlā 19.153","v":331.66,"сдвиг":-331.7}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"7","y":2817,"text":"“it attains the shelter of the desire tree of the lotus feet","v":331.33,"сдвиг":-331.3}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"7","y":2870,"text":"Śrī Caitanya-caritāmṛta","v":331.65,"сдвиг":-331.6}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"7","y":2888,"text":"Madhya-līlā 19.154","v":331.6,"сдвиг":-331.6}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"8","y":2817,"text":"“the creeper greatly expands […] and there it produces the f","v":331.39,"сдвиг":-331.4}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"8","y":2870,"text":"Śrī Caitanya-caritāmṛta","v":331.65,"сдвиг":-331.6}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"8","y":2888,"text":"Madhya-līlā 19.155","v":331.7,"сдвиг":-331.7}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"9","y":2817,"text":"“when love of Godhead increases […] its taste increases”","v":331.26,"сдвиг":-331.3}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"9","y":2870,"text":"Śrī Caitanya-caritāmṛta","v":331.65,"сдвиг":-331.6}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"9","y":2888,"text":"Madhya-līlā 23.44","v":331.57,"сдвиг":-331.6}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"10","y":2817,"text":"“when love of Godhead increases […] its taste increases”","v":331.26,"сдвиг":-331.3}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"10","y":2870,"text":"Śrī Caitanya-caritāmṛta","v":331.65,"сдвиг":-331.6}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"10","y":2888,"text":"Madhya-līlā 23.44","v":331.57,"сдвиг":-331.6}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"11","y":2817,"text":"“when love of Godhead increases […] its taste increases”","v":331.26,"сдвиг":-331.3}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"11","y":2870,"text":"Śrī Caitanya-caritāmṛta","v":331.65,"сдвиг":-331.6}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"11","y":2888,"text":"Madhya-līlā 23.44","v":331.57,"сдвиг":-331.6}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"12","y":2817,"text":"“when love of Godhead increases […] its taste increases”","v":331.26,"сдвиг":-331.3}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"12","y":2870,"text":"Śrī Caitanya-caritāmṛta","v":331.65,"сдвиг":-331.6}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"12","y":2888,"text":"Madhya-līlā 23.44","v":331.57,"сдвиг":-331.6}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"13","y":2817,"text":"“when love of Godhead increases […] its taste increases”","v":331.26,"сдвиг":-331.3}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"13","y":2870,"text":"Śrī Caitanya-caritāmṛta","v":331.65,"сдвиг":-331.6}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"13","y":2888,"text":"Madhya-līlā 23.44","v":331.57,"сдвиг":-331.6}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"14","y":2817,"text":"“when love of Godhead increases […] its taste increases”","v":331.26,"сдвиг":-331.3}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"14","y":2870,"text":"Śrī Caitanya-caritāmṛta","v":331.65,"сдвиг":-331.6}
+{"cat":"fields","kind":"по центру, но не посередине","scene":".mds-way","шаг":"14","y":2888,"text":"Madhya-līlā 23.44","v":331.57,"сдвиг":-331.6}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"0","y":2918,"text":"śraddhā","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"0","y":3025,"text":"faith","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"0","y":3072,"text":"“Śraddhā is confident, firm faith that by rendering transcen","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"0","y":3177,"text":"Śrī Caitanya‑caritāmṛta","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"0","y":3196,"text":"Madhya‑līlā 22.62","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"1","y":2918,"text":"sādhu-saṅga","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"1","y":3025,"text":"association with pure devotees","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"1","y":3072,"text":"“If, by good fortune, a living entity develops faith in Kṛṣṇ","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"1","y":3148,"text":"Śrī Caitanya‑caritāmṛta","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"1","y":3167,"text":"Madhya‑līlā 23.9","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"2","y":2918,"text":"bhajana-kriyā","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"2","y":3025,"text":"initiation and the practice of service","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"2","y":3072,"text":"“When one is encouraged in devotional service by the associa","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"2","y":3206,"text":"Śrī Caitanya‑caritāmṛta","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"2","y":3225,"text":"Madhya‑līlā 23.10","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"3","y":2918,"text":"anartha-nivṛtti","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"3","y":3025,"text":"freedom from everything unwanted","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"3","y":3072,"text":"“Liberation from material contamination is called anartha‑ni","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"3","y":3177,"text":"Śrī Caitanya‑caritāmṛta","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"3","y":3196,"text":"Madhya‑līlā 23.13","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"3","y":3214,"text":"Purport by Śrīla Prabhupāda","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"4","y":2918,"text":"niṣṭhā","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"4","y":3025,"text":"firm faith","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"4","y":3072,"text":"“As soon as irrevocable loving service is established in the","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"4","y":3264,"text":"Śrīmad‑Bhāgavatam","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"4","y":3283,"text":"1.2.19","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"5","y":2918,"text":"ruci","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"5","y":3025,"text":"taste","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"5","y":3072,"text":"“When firm faith in devotional service awakens, a taste for ","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"5","y":3148,"text":"Śrī Caitanya‑caritāmṛta","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"5","y":3167,"text":"Madhya‑līlā 23.11","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"6","y":2918,"text":"āsakti","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"6","y":3025,"text":"deep attachment","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"6","y":3072,"text":"“After taste is awakened, a deep attachment arises, and from","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"6","y":3177,"text":"Śrī Caitanya‑caritāmṛta","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"6","y":3196,"text":"Madhya‑līlā 23.12","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"7","y":2918,"text":"bhāva","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"7","y":3025,"text":"“like a sun‑ray of love for Kṛṣṇa”","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"7","y":3072,"text":"“…the following nine symptoms manifest in one’s behavior:","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"7","y":3136,"text":"forgiveness, concern that time should not be wasted, detachm","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"7","y":3328,"text":"Śrī Caitanya‑caritāmṛta","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"7","y":3347,"text":"Madhya‑līlā 23.5 and 23.18–19","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"8","y":2918,"text":"prema","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"8","y":3025,"text":"love of God","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"8","y":3072,"text":"“When a person is actually advanced and takes pleasure in ch","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"8","y":3264,"text":"Śrī Caitanya‑caritāmṛta","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"8","y":3283,"text":"Madhya‑līlā 23.41","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"9","y":2918,"text":"sneha","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"9","y":3025,"text":"affection","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"9","y":3072,"text":"“That aspect of prema in which the melting of the heart for ","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"9","y":3235,"text":"Śrī Caitanya‑caritāmṛta","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"9","y":3254,"text":"Madhya‑līlā 19.178","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"9","y":3272,"text":"Purport by Śrīla Prabhupāda","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"10","y":2918,"text":"māna","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"10","y":3025,"text":"loving anger","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"10","y":3072,"text":"“When the lover feels novel sweetness by exchanging hearty l","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"10","y":3177,"text":"Śrī Caitanya‑caritāmṛta","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"10","y":3196,"text":"Madhya‑līlā 2.66","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"10","y":3214,"text":"Purport by Śrīla Prabhupāda","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"11","y":2918,"text":"praṇaya","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"11","y":3025,"text":"love","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"11","y":3072,"text":"“When there is a possibility of receiving direct honor but i","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"11","y":3148,"text":"Śrī Caitanya‑caritāmṛta","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"11","y":3167,"text":"Madhya‑līlā 2.66","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"11","y":3185,"text":"Purport by Śrīla Prabhupāda","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"12","y":2918,"text":"rāga","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"12","y":3025,"text":"attachment","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"12","y":3072,"text":"“That stage at which affection for the beloved converts unha","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"12","y":3235,"text":"Śrī Caitanya‑caritāmṛta","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"12","y":3254,"text":"Madhya‑līlā 19.178","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"12","y":3272,"text":"Purport by Śrīla Prabhupāda","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"13","y":2918,"text":"anurāga","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"13","y":3025,"text":"further attachment","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"13","y":3072,"text":"“…even after enjoying the company of the beloved, the devote","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"13","y":3206,"text":"Śrī Caitanya‑caritāmṛta","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"13","y":3225,"text":"Madhya‑līlā 6.13","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"13","y":3243,"text":"Purport by Śrīla Prabhupāda","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"14","y":2918,"text":"bhāva","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"14","y":3025,"text":"ecstasy","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"14","y":3072,"text":"“When anurāga reaches its highest limit and becomes perceiva","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"14","y":3206,"text":"Śrī Caitanya‑caritāmṛta","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"14","y":3225,"text":"Madhya‑līlā 6.13","v":60,"слева":720,"поле":90}
+{"cat":"fields","kind":"левый край не на поле","scene":".mds-way","шаг":"14","y":3243,"text":"Purport by Śrīla Prabhupāda","v":60,"слева":720,"поле":90}
+{"cat":"weights","kind":"мерка","scene":".mds-way×40 .mds-dim×4 .is-oceans×3 .is-vines×2","y":0,"v":51,"шрифт":"Georgia курсив","вес":"400","размер":"21px","строка":"29px","буквы":"0.231px","блоков":51,"букв":4969,"text":"“Being situated in one’s heart and being"}
+{"cat":"weights","kind":"мерка","scene":".mds-src×2 .is-lotuses×2 .is-vines×1 .mds-proofs×1","y":0,"v":7,"шрифт":"-apple-system (SF)","вес":"600","размер":"17px","строка":"21px","буквы":"-0.374px","блоков":7,"букв":167,"text":"Śrī Caitanya‑caritāmṛta"}
+{"cat":"weights","kind":"мерка","scene":".mds-way×54 .mds-src×2 .is-lotuses×2 .is-vines×1","y":0,"v":61,"шрифт":"-apple-system (SF)","вес":"400","размер":"14px","строка":"18px","буквы":"-0.224px","блоков":61,"букв":1225,"text":"Madhya‑līlā 19.154"}
+{"cat":"weights","kind":"мерка","scene":".mds-way×15","y":0,"v":15,"шрифт":"Georgia курсив","вес":"400","размер":"17px","строка":"25px","буквы":"-0.374px","блоков":15,"букв":934,"text":"“the seed of devotional service”"}
+{"cat":"weights","kind":"мерка","scene":".mds-way×17","y":0,"v":17,"шрифт":"Georgia курсив","вес":"400","размер":"80px","строка":"84px","буквы":"-1.2px","блоков":17,"букв":122,"text":"śraddhā"}
+{"cat":"weights","kind":"мерка","scene":".mds-way×17","y":0,"v":17,"шрифт":"-apple-system (SF)","вес":"600","размер":"17px","строка":"25px","буквы":"-0.374px","блоков":17,"букв":321,"text":"faith"}
+{"cat":"weights","kind":"мерка","scene":".mds-way×17","y":0,"v":17,"шрифт":"-apple-system (SF)","вес":"600","размер":"14px","строка":"18px","буквы":"-0.224px","блоков":17,"букв":384,"text":"Śrī Caitanya‑caritāmṛta"}
+{"cat":"weights","kind":"мерка","scene":".mds-nums×2 слова×1","y":0,"v":3,"шрифт":"-apple-system (SF)","вес":"600","размер":"48px","строка":"52px","буквы":"-0.144px","блоков":3,"букв":96,"text":"Mahābhāva Svarūpiṇī Gaurāṅgī Śrī Rādhā a"}
+{"cat":"weights","kind":"мерка","scene":".is-lotuses×4","y":0,"v":4,"шрифт":"Georgia курсив","вес":"400","размер":"28px","строка":"32px","буквы":"0.196px","блоков":4,"букв":396,"text":"“Nityānanda Prabhu said, ‘Listen to My w"}
+{"cat":"weights","kind":"мерка","scene":".mds-nums×3","y":0,"v":3,"шрифт":"-apple-system (SF)","вес":"400","размер":"21px","строка":"29px","буквы":"0.231px","блоков":3,"букв":92,"text":"Personalities in Mahābhāva Dhāma"}
+{"cat":"weights","kind":"мерка не из стандарта","scene":".mds-nums×1","y":0,"v":1001,"шрифт":"-apple-system (SF)","вес":"600","размер":"160px","строка":"147.199997px","буквы":"-4.8px","блоков":1,"букв":4,"text":"2009"}
+{"cat":"holes","kind":"разные рамки в одной сцене","scene":".mds-way","y":2736,"v":52,"text":"","рамки":["252×197 на 594,144 (шаги 15)","252×197 на 594,130 (шаги 16)"]}
+{"cat":"info","kind":"страница","ширина":1440,"высота":789,"язык":"en.about","экранов":38.8,"закреплённых":4,"абзацев":181,"поле":90,"углы":[28,18],"шрифты":{"ссылка на писание":"Georgia","Georgia":"Georgia","SF Pro Text":"-apple-system (SF)"},"движок":"26.0","y":0,"v":0}
