@@ -162,7 +162,7 @@ function logDraw(D: number[], room: Room): Draw {
   d.drop = () => dropSheets(SEA); return d;
 }
 /** Крупная молитва набрана свободнее обычной строки: держатся только предлог и тире. Длинная связка в конце строфы оставляла в Safari слово на строке одно. */
-const loose = (x: string) => x.replace(/(\S*)\u00a0(?=(\S?))/g, (_m, w: string, n: string) => w + (/^[—–]/.test(n) || /^(?:в|к|с|о|и|на|по|со|не|ни|a|an|the)$/i.test(w.split(/[\s\u00a0]/).pop() ?? "") ? "\u00a0" : " "));
+const loose = (x: string) => x.replace(/(\S*)\u00a0(?=(\S?))/g, (_m, w: string, n: string) => w + (/^[—–]/.test(n) || /^(?:(?!же$|ли$|бы$)[а-яё]{1,2}|для|при|над|под|без|a|an|the)$/i.test(w.split(/[\s\u00a0]/).pop() ?? "") ? "\u00a0" : " "));
 const SEA_FIRST = SEA.slice(-2);
 const date = (day: number) => new Intl.DateTimeFormat(english() ? "en-US" : "ru-RU", { month: "long", day: "numeric", timeZone: "UTC" }).format(Date.UTC(1965, 7, 12 + day));
 function Log({ s, k }: { s: Extract<Passage, { t: "log" }>; k: Kit }) {
