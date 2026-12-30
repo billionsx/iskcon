@@ -2,21 +2,22 @@
 /* Список учеников: одна разметка для сборки (build.ts, первый год сразу в странице) и для браузера (client.js, остальные годы и поиск).
    Файл без типов нарочно: сборка кладёт его текст в страницу, сняв слово export. */
 
-/** D.p — ученики по порядку: [имя, окончание 0…3, дата, место, подробности]; D.at — места; D.ru; D.w — слова страницы. */
+/** D.p — ученики по порядку: [имя, окончание 0…3, дата, место, подробности]; D.at — места; D.l — язык; D.w — слова страницы. */
 export function makeView(D) {
-  const W = D.w, ru = D.ru, esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"), nb = "\u00a0";
-  const MON = ru ? ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"] : ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const W = D.w, L = D.l, ru = L === "ru", indic = L === "hi" || L === "bn", esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"), nb = "\u00a0";
+  const MON = L === "hi" ? ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"] : L === "bn" ? ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"] : ru ? ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"] : ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const OF = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
-  const END = ru ? ["", "дас", "деви даси", "даси"] : ["", "dāsa", "devī dāsī", "dāsī"];
+  const SHORT = L === "hi" ? ["जन", "फ़र", "मार्च", "अप्रै", "मई", "जून", "जुल", "अग", "सितं", "अक्टू", "नवं", "दिसं"] : L === "bn" ? ["জানু", "ফেব্রু", "মার্চ", "এপ্রি", "মে", "জুন", "জুলা", "আগ", "সেপ্টে", "অক্টো", "নভে", "ডিসে"] : MON.map((x) => x.slice(0, 3));
+  const END = L === "hi" ? ["", "दास", "देवी दासी", "दासी"] : L === "bn" ? ["", "দাস", "দেবী দাসী", "দাসী"] : ru ? ["", "дас", "деви даси", "даси"] : ["", "dāsa", "devī dāsī", "dāsī"];
   const low = (s) => s[0].toLowerCase() + s.slice(1);
-  const num = (n) => (ru ? String(n).replace(/\B(?=(\d{3})+$)/g, nb) : n.toLocaleString("en-US"));
-  const many = (n) => (ru ? (n % 10 === 1 && n % 100 !== 11 ? "имя" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? "имени" : "имён") : n === 1 ? "name" : "names");
+  const num = (n) => (ru ? String(n).replace(/\B(?=(\d{3})+$)/g, nb) : n.toLocaleString("en-US") + (L === "bn" ? "টি" : ""));
+  const many = (n) => (ru ? (n % 10 === 1 && n % 100 !== 11 ? "имя" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? "имени" : "имён") : L === "hi" ? "नाम" : L === "bn" ? "নাম" : n === 1 ? "name" : "names");
   /** Дата словами ровно той точности, какая известна: день, месяц или год. */
-  const say = (d) => { const [y, m, k] = d.split("-"); if (!m) return ru ? y + nb + "год" : y; if (!k) return MON[m - 1] + (ru ? " " + y + nb + "года" : " " + y); return ru ? +k + nb + OF[m - 1] + " " + y + nb + "года" : MON[m - 1] + nb + +k + ", " + y; };
-  const dayOf = (d) => { const [, m, k] = d.split("-"); return ru ? +k + nb + OF[m - 1] : MON[m - 1] + nb + +k; };
+  const say = (d) => { const [y, m, k] = d.split("-"); if (!m) return ru ? y + nb + "год" : y; if (!k) return MON[m - 1] + (ru ? " " + y + nb + "года" : " " + y); return ru ? +k + nb + OF[m - 1] + " " + y + nb + "года" : indic ? +k + nb + MON[m - 1] + " " + y : MON[m - 1] + nb + +k + ", " + y; };
+  const dayOf = (d) => { const [, m, k] = d.split("-"); return ru ? +k + nb + OF[m - 1] : indic ? +k + nb + MON[m - 1] : MON[m - 1] + nb + +k; };
   const full = (p) => p[0] + (p[1] ? " " + END[p[1]] : ""), where = (p) => (p[3] < 0 ? "" : D.at[p[3]]);
   const name = (i) => { const p = D.p[i]; return `<li><button type="button" data-i="${i}">${esc(p[0])}${p[1] ? ` <i>${END[p[1]].replace(" ", nb)}</i>` : ""}</button></li>`; };
-  const cmp = new Intl.Collator(ru ? "ru" : "en", { sensitivity: "base" }).compare;
+  const cmp = new Intl.Collator(L, { sensitivity: "base" }).compare;
   const block = (head, side, ids, h) => `<div class="g"><div class="w">${head ? `<${h}>${esc(head)}</${h}>` : ""}${side ? `<span>${esc(side)}</span>` : ""}</div><ul>${ids.map(name).join("")}</ul></div>`;
   /** Месяцы внутри выбранных имён; внутри месяца сначала обряды по дням, за ними места по алфавиту. */
   const months = (ids, one, level) => {
@@ -39,7 +40,7 @@ export function makeView(D) {
     const nx = YEARS[YEARS.indexOf(y) + 1], go = `<p class="go-on"><button type="button" class="pill" data-y="${nx || ""}">${W.next} ${nx || low(W.undated)}</button></p>`;
     if (y === "1966") { const a = pick("1953"); return `<div class="first">${a.length ? head("1953", a.length) + months(a, true).replace(/<h3>.*?<\/h3>/, "") : ""}${head(y, ids.length)}${months(ids, true)}</div>${go}`; }
     const ms = [...new Set(ids.map((i) => D.p[i][2].slice(5, 7)))].filter(Boolean);
-    const jump = ms.length > 3 ? `<nav aria-label="${esc(y)}">${ms.map((m) => `<a href="#m${y}-${m}">${ru ? MON[m - 1].slice(0, 3) : MON[m - 1].slice(0, 3)}</a>`).join("")}</nav>` : "";
+    const jump = ms.length > 3 ? `<nav aria-label="${esc(y)}">${ms.map((m) => `<a href="#m${y}-${m}">${SHORT[m - 1]}</a>`).join("")}</nav>` : "";
     return head(y, ids.length, jump) + months(ids, true) + go;
   };
   /** Место целиком: годы по порядку. */

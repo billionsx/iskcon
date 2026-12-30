@@ -25,7 +25,7 @@ export const LANG_LIST: readonly Lang[] = ["en", "ru", "hi", "bn"];
 export const indic = (l: Lang): boolean => l === "hi" || l === "bn";
 
 /** Адреса, которых на хинди и бенгали ещё нет: целиком («disciples») или вместе со всем, что внутри («prabhupada-books/»). «*» закрывает всё. */
-const LATER = ["srila-prabhupada/", "disciples/", "gauranga-book/", "prabhupada-books/", "acharya-books/"] as const;
+const LATER = ["srila-prabhupada/", "gauranga-book/", "prabhupada-books/", "acharya-books/"] as const;
 const CLOSED: Partial<Record<Lang, readonly string[]>> = { hi: LATER, bn: LATER };
 /** Открыта ли страница на языке. slug — адрес без языка и без первой черты, «» — главная. */
 export const isOpen = (l: Lang, slug: string): boolean => !CLOSED[l]?.some((x) => x === "*" || x === slug || (x.endsWith("/") && (slug + "/").startsWith(x)));

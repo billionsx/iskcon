@@ -3947,7 +3947,7 @@ export default {
 
     /* УЧЕНИКИ ШРИЛЫ ПРАБХУПАДЫ (src/dhama/disciples): /disciples и /ru/disciples, готовая страница на языке адреса. */
     const dl = disciplesAt(url.pathname);
-    if (dl?.move) return Response.redirect(url.origin + dl.move + url.search, 301);
+    if (dl?.move) return Response.redirect(url.origin + dl.move + url.search, dl.temp ? 302 : 301);
     if (dl?.page) {
       const got = await env.ASSETS.fetch(new Request(url.origin + dl.page, { headers: request.headers }));
       if (got.ok || got.status === 304) {

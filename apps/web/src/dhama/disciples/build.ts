@@ -1,7 +1,8 @@
 /**
- * Ученики Шрилы Прабхупады: одна страница на двух языках. Слово владельца 30.12.2026: «Сделай страницу учеников».
+ * Ученики Шрилы Прабхупады: одна страница на всех языках сайта. Слово владельца 30.12.2026: «Сделай страницу учеников».
  * Все данные в одном файле disciples.json: место, имя на двух языках, дата первого посвящения той точности, какая известна (год, месяц, день), второе
  * посвящение и санньяса. Обновился список — меняется только он. Мирских имён и всего личного в нём нет и быть не может: проверка ниже.
+ * Хинди и бенгали: имя переводится письмом из латиницы само (../translit.ts); имя без диакритики сначала дополняет marks.json.
  * Слова Шрилы Прабхупады — words.json, надписи — ui.json, разметка списка — view.ts (та же в браузере), поведение — client.js.
  * Зовётся из vite.config.ts при каждой сборке. Отдельно: bun apps/web/src/dhama/disciples/build.ts <папка>
  */
@@ -12,16 +13,20 @@ import { set } from "../persons/kit";
 import { ORIGIN } from "../../routes";
 import { footBar, globalBar, localBar, nextBar, type Menu } from "../menu/menu";
 import { hotIn, typeset } from "../type";
+import { LANGS, at as siteAt, cited, langsOf, type Lang } from "../langs";
+import { native } from "../translit";
+import marks from "./marks.json";
 import { makeView } from "./view";
 
-type Lang = "en" | "ru"; type Words = Record<Lang, string>;
+type Words = Record<Lang, string>;
 interface More { day?: 1; q?: 1; b?: string; l?: string; s2?: [string, string]; s3?: [string, string, string, string] }
 /** имя латиницей, имя по-русски, окончание: m — дас, f — деви даси, d — даси; дата; место; подробности */
 type Row = [en: string, ru: string, end: string, date: string, at: number, more: More];
-interface Data { places: [string, string][]; people: Row[] }
-interface Word { id: string; en: string; ru: string; key: Words; src: Words }
+interface Data { places: [string, string, string, string][]; people: Row[] }
+interface Word extends Words { id: string; key: Words; src: Words }
 
-const ALL: Lang[] = ["en", "ru"], SLUG = "disciples", at = (l: Lang) => `${l === "ru" ? "/ru" : ""}/${SLUG}`;
+const SLUG = "disciples", ALL: Lang[] = langsOf(SLUG), COL: Record<Lang, number> = { en: 0, ru: 1, hi: 2, bn: 3 }, at = (l: Lang) => siteAt(l, SLUG);
+const MARKS = marks as Record<string, string>, own = (en: string, l: Lang) => native(MARKS[en] ?? en, l);
 const read = <T,>(f: string): T => JSON.parse(readFileSync(f, "utf8")) as T, esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const I = (d: string) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const LENS = I(`<circle cx="10.8" cy="10.8" r="6"/><path d="M15.4 15.4L20 20"/>`), CROSS = I(`<path d="M6 6l12 12M18 6L6 18"/>`);
@@ -34,6 +39,7 @@ function check(d: Data, ui: Record<string, Words>, words: Word[]): string[] {
     if (!day.test(p[3])) say(`дата «${p[3]}»`); if ((p[3].length === 10) !== !!x.day) say("день показан без обряда или обряд без дня"); if (p[4] >= d.places.length) say("нет такого места");
     for (const k of Object.keys(x)) if (!["day", "q", "b", "l", "s2", "s3"].includes(k)) say(`лишнее поле «${k}»: о человеке здесь только посвящения`);
   });
+  for (const p of d.places) for (const l of ALL) if (!p[COL[l]]) bad.push(`место «${p[0]}»: нет имени на языке «${l}»`);
   if (d.people.length < 4000) bad.push(`в списке только ${d.people.length} имён`); if (d.people[0]?.[3] !== "1953") bad.push("первым стоит не Ачарья Прабхакара");
   for (const [k, v] of Object.entries(ui)) { for (const l of ALL) if (!v[l]) bad.push(`ui.${k}: нет текста на языке «${l}»`); if (/[А-Яа-яЁё]/.test(v.en)) bad.push(`ui.${k}: в английском тексте русские буквы`); }
   for (const w of words) for (const l of ALL) { if (!w[l].includes(w.key[l])) bad.push(`слова ${w.id}, ${l}: светлой части нет в тексте`); if (w.src[l].split("|").length !== 3) bad.push(`слова ${w.id}, ${l}: источник не полный`); }
@@ -42,14 +48,14 @@ function check(d: Data, ui: Record<string, Words>, words: Word[]): string[] {
 
 /** Данные для браузера на одном языке; имя на другом языке лежит рядом, чтобы поиск находил его в любом написании. */
 const pack = (d: Data, l: Lang, u: (k: string) => string) => {
-  const k = l === "ru" ? 1 : 0, END: Record<string, number> = { "": 0, m: 1, f: 2, d: 3 };
-  const p = d.people.map(([en, ru, end, date, place, x]) => { const y: More = { ...x }; delete y.b; if (x.s3) y.s3 = [x.s3[0], x.s3[1], x.s3[2 + k], x.s3[3 - k]]; return [k ? ru : en, END[end], date, place, y, [k ? en : ru, x.b].filter(Boolean).join(" ")]; });
+  const ru = l === "ru", k = ru ? 1 : 0, name = (en: string, r: string) => (ru ? r : l === "en" ? en : own(en, l)), END: Record<string, number> = { "": 0, m: 1, f: 2, d: 3 };
+  const p = d.people.map(([en, rus, end, date, place, x]) => { const y: More = { ...x }; delete y.b; if (x.s3) y.s3 = [x.s3[0], x.s3[1], name(x.s3[2], x.s3[3]), x.s3[3 - k]]; return [name(en, rus), END[end], date, place, y, [ru ? en : l === "en" ? rus : en, x.b].filter(Boolean).join(" ")]; });
   const w = Object.fromEntries(["undated", "noMonth", "noPlace", "unsure", "found", "none", "more", "first", "second", "sannyasa", "place", "dayKnown", "monthKnown", "yearKnown", "letter", "before", "noDate", "next"].map((x) => [x, u(x)]));
-  return { ru: !!k, w, at: d.places.map((x) => x[k]), at2: d.places.map((x) => x[1 - k]), p };
+  return { l, w, at: d.places.map((x) => x[COL[l]]), at2: d.places.map((x) => x[ru || l !== "en" ? 0 : 1]), p };
 };
 
 const quote = (w: Word, l: Lang) => {
-  const line = typeset(l === "ru" ? `«${w.ru.replace(/\.$/, "")}».` : `“${w.en}”`, l === "en"), hot = hotIn(line, w.key[l].replace(/\.$/, "")), i = hot ? line.indexOf(hot) : -1, [who, what, when] = w.src[l].split("|");
+  const line = typeset(l === "en" ? `“${w.en}”` : cited(w[l], l), l), hot = hotIn(line, w.key[l].replace(/[.।]$/, "")), i = hot ? line.indexOf(hot) : -1, [who, what, when] = w.src[l].split("|");
   return `<section class="word"><blockquote><p>${i < 0 || !hot ? esc(line) : `${esc(line.slice(0, i))}<em>${esc(hot)}</em>${esc(line.slice(i + hot.length))}`}</p><footer><cite>${set(who, l)}</cite><span>${set(what, l)}</span><span>${set(when, l)}</span></footer></blockquote></section>`;
 };
 
@@ -60,32 +66,32 @@ function page(d: Data, l: Lang, ui: Record<string, Words>, words: Word[], css: s
   const menu: Menu = { l, here: SLUG, name: u("title"), title: u("title"), places: [{ label: u("yearsAndPlaces"), href: "#years" }, { label: u("words"), href: "#words" }] };
   const notes = `<h2>${t("about")}</h2><p>${t("about1")}</p><p>${t("about2")}</p><p>${t("exact")}</p>`;
   return `<!doctype html>
-<html lang="${l}">
+<html lang="${LANGS[l].tag}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${a("title")}</title><meta name="description" content="${a("description")}">
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="theme-color" content="#000000">
-<link rel="canonical" href="${url}">${ALL.map((x) => `<link rel="alternate" hreflang="${x}" href="${ORIGIN}${at(x)}">`).join("")}<link rel="alternate" hreflang="x-default" href="${ORIGIN}${at("en")}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Mahābhāva Dhāma"><meta property="og:title" content="${a("title")}"><meta property="og:description" content="${a("description")}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${l === "ru" ? "ru_RU" : "en_US"}"><meta property="og:image" content="${ORIGIN}/media/persona/prabhupada/share-${l}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="${url}">${ALL.map((x) => `<link rel="alternate" hreflang="${LANGS[x].tag}" href="${ORIGIN}${at(x)}">`).join("")}<link rel="alternate" hreflang="x-default" href="${ORIGIN}${at("en")}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mahābhāva Dhāma"><meta property="og:title" content="${a("title")}"><meta property="og:description" content="${a("description")}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${LANGS[l].og}"><meta property="og:image" content="${ORIGIN}${l === "en" || l === "ru" ? `/media/persona/prabhupada/share-${l}.jpg` : `/share/persons/prabhupada-${l}.jpg`}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="${css}"><link rel="preload" as="fetch" type="application/json" href="${list}" crossorigin="anonymous">
 </head>
 <body class="dhs" data-list="${list}">
 ${globalBar(menu)}${localBar(menu)}
 <main>
-<section class="hero"><h1>${esc(u("title")).replace(/(Śrīla|Шрилы) \S+$/, '<span class="sp">$&</span>')}</h1><p class="founder">${t("founder")}</p>
+<section class="hero"><h1>${esc(u("title")).replace(/(Śrīla|Шрилы) \S+$|^(?:श्रील प्रभुपाद|শ্রীল প্রভুপাদের)/, '<span class="sp">$&</span>')}</h1><p class="founder">${t("founder")}</p>
 <form id="ask" role="search">${LENS}<input type="search" id="q" placeholder="${a("search")}" aria-label="${a("search")}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="clear" aria-label="${a("clear")}" hidden>${CROSS}</button></form></section>
 <div id="hits" hidden></div>
 ${quote(words[0], l)}
 <section id="years" data-mode="y"><h2 class="total">${V.num(n)} ${set(u("names"), l)}</h2>
 <fieldset id="facet" aria-label="${a("how")}">${[["y", "years"], ["p", "places"]].map(([v, k], i) => `<label><input type="radio" name="facet" value="${v}"${i ? "" : " checked"}><span>${a(k)}</span></label>`).join("")}</fieldset>
 <div id="pick"><ul id="bars">${years.map((y) => `<li><button type="button" data-y="${y === "1953" ? "1966" : y}"${y <= "1966" ? ' aria-current="true"' : ""} aria-label="${y}: ${V.num(by.get(y)!)} ${V.many(by.get(y)!)}"><b>${y}</b><span style="--v:${(by.get(y)! / top).toFixed(4)}">${by.get(y)}</span></button></li>`).join("")}${by.get("") ? `<li class="last"><button type="button" class="none" data-y=""><b>${a("undated")}</b><span>${by.get("")}</span></button></li>` : ""}</ul>
-<div id="at"><ul>${places.map(([k, c]) => `<li><button type="button" data-p="${k}">${esc(d.places[k][l === "ru" ? 1 : 0])}<span>${c}</span></button></li>`).join("")}</ul><button type="button" class="pill" id="all-places">${a("allPlaces")}</button></div></div>
+<div id="at"><ul>${places.map(([k, c]) => `<li><button type="button" data-p="${k}">${esc(d.places[k][COL[l]])}<span>${c}</span></button></li>`).join("")}</ul><button type="button" class="pill" id="all-places">${a("allPlaces")}</button></div></div>
 <p class="exact">${t("exact")}</p></section>
 <section id="list">${V.year("1966")}</section>
 <div id="words">${words.slice(1).map((w) => quote(w, l)).join("\n")}</div>
 </main>
-<div id="rail" data-mode="y"><div class="r-y">${years.filter((y) => y > "1965").map((y) => `<button type="button" data-y="${y}"${y === "1966" ? ' aria-current="true"' : ""}>${y}</button>`).join("")}</div><div class="r-p">${places.slice(0, 24).map(([k]) => `<button type="button" data-p="${k}">${esc(d.places[k][l === "ru" ? 1 : 0])}</button>`).join("")}</div></div>
+<div id="rail" data-mode="y"><div class="r-y">${years.filter((y) => y > "1965").map((y) => `<button type="button" data-y="${y}"${y === "1966" ? ' aria-current="true"' : ""}>${y}</button>`).join("")}</div><div class="r-p">${places.slice(0, 24).map(([k]) => `<button type="button" data-p="${k}">${esc(d.places[k][COL[l]])}</button>`).join("")}</div></div>
 <dialog id="who" tabindex="-1" autofocus aria-labelledby="who-name"><button type="button" class="x" aria-label="${a("close")}">${CROSS}</button><div id="who-in"></div></dialog>
 ${nextBar(menu)}${footBar(menu, notes)}
 <script src="${js}" defer></script>

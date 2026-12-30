@@ -25,7 +25,7 @@
 
   /* ── поиск ── */
   const prepare = () => { if (!keys) keys = D.p.map((p) => { const x = p[4]; return [fold(p[0]), fold([p[0], p[5], x.s3 ? x.s3[2] + " " + x.s3[3] : ""].join(" ")), fold((p[3] < 0 ? "" : D.at[p[3]] + " " + D.at2[p[3]])) + " " + p[2].slice(0, 4)]; }); };
-  const EMPTY = new Set(["das", "dasa", "dasi", "devi", "dasidevi", "prabu", "prabhu", "mataji", "maharaj", "maharaja"].map(fold));
+  const EMPTY = new Set(["das", "dasa", "dasi", "devi", "dasidevi", "prabu", "prabhu", "mataji", "maharaj", "maharaja", "दास", "दासी", "देवी", "प्रभु", "महाराज", "দাস", "দাসী", "দেবী", "প্রভু", "মহারাজ"].map(fold));
   const find = (text) => { prepare(); let t = text.trim().split(/[\s,.]+/).map(fold).filter(Boolean); const m = t.filter((x) => !EMPTY.has(x)); if (m.length) t = m; if (!t.length) return [];
     const out = []; keys.forEach(([a, b, c], i) => { let s = 0; for (const x of t) { const k = a.startsWith(x) ? 0 : (" " + b).includes(" " + x) ? 1 : b.includes(x) ? 3 : (" " + c).includes(" " + x) ? 2 : -1; if (k < 0) return; s += k; } if (a === t.join(" ")) s -= 1; out.push([s, i]); });
     return out.sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[1]); };
