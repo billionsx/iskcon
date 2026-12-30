@@ -20,3 +20,22 @@
 .editorial .editorial-list a { display: flex; flex-direction: column; gap: 6px; min-height: 44px; padding-block: 18px; text-decoration: none; }
 .editorial .editorial-list a:hover span { text-decoration: underline; }
 .editorial .editorial-list time { color: var(--ink-2); }
+
+/* Role-specific Apple Newsroom geometry is in shared standard.css. */
+.editorial main { padding-inline: 0; }
+.editorial .article { width: var(--editorial-width); max-width: 100%; padding-top: var(--editorial-top); }
+.editorial .article h1 { font-size: var(--t-editorial-title); line-height: var(--l-editorial-title); letter-spacing: var(--k-editorial-title); font-weight: 700; }
+.editorial .article .eyebrow { font-size: var(--t-editorial-category); line-height: var(--l-editorial-category); letter-spacing: var(--k-editorial-category); font-weight: 700; margin: 0; }
+.editorial .article .meta { font-size: var(--t-editorial-date); line-height: var(--l-editorial-date); letter-spacing: var(--k-editorial-date); font-weight: 600; margin: 4px 0 20px; }
+.editorial .article header { padding-bottom: 44px; }
+.editorial .article .copy p { font-size: var(--t-editorial-body); line-height: var(--l-editorial-body); letter-spacing: var(--k-editorial-body); font-weight: 400; margin-bottom: var(--editorial-paragraph); }
+.editorial .article .copy p:last-child { margin-bottom: 0; }
+.editorial .catalogue-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: var(--editorial-paragraph); }
+.editorial .catalogue-controls :is(select,button), .editorial .catalogue-pager button, .editorial .catalogue-search :is(button,input) { font: inherit; min-height: 44px; border-radius: var(--radius-s); color: var(--ink); background: var(--ground-2); border: 1px solid var(--ink-3); padding: 0 14px; }
+.editorial .catalogue-controls button:disabled, .editorial .catalogue-pager button:disabled { opacity: .45; }
+.editorial .catalogue-pager { display: flex; gap: 12px; align-items: center; justify-content: center; margin-top: var(--editorial-paragraph); }
+.editorial .catalogue-search { width: min(90%, 653px); color: var(--ink); border: 1px solid var(--ink-3); border-radius: var(--radius); background: var(--ground-2); padding: 24px; }
+.editorial .catalogue-search::backdrop { background: rgba(0,0,0,.5); }
+.editorial .catalogue-search form { display: flex; gap: 10px; flex-wrap: wrap; }
+.editorial .catalogue-search input { min-width: 0; flex: 1; }
+.editorial [hidden] { display: none !important; }
