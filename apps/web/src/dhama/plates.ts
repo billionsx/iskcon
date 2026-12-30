@@ -253,21 +253,24 @@ void main() {
   float st = max(B.x - .55, 0.), n = floor(st), k = smoothstep(.2, .8, st - n);
   vec2 wind = vec2(sin(T * .62 + u.x * 9. + u.y * 6.) + .6 * sin(T * 1.37 + u.x * 23. - u.y * 13.), .5 * sin(T * .9 + u.x * 17.)) * .0009; wind += (vec2(vn(u * 34. + vec2(T * .5, 0.)), vn(u * 30. + vec2(4., T * .4))) - .5) * .0022; wind *= B.z * smoothstep(.98, .8, u.y);
   vec2 v = clamp(u + wind, .001, .999); vec3 c = mix(cell(n, v), cell(n + 1., v), k); if (F.y > 0.) c = mix(c, reel1(v), F.y);
-  float l = dot(c, vec3(.3, .59, .11)); c *= 1. + (vn(u * 150. + vec2(T * 1.1, -T * .9)) - .5) * .7 * smoothstep(.55, .95, l);   // крупинки и блики мерцают, пока страница стоит
+  float l = dot(c, vec3(.3, .59, .11)); c *= 1. + (vn(u * 60. + vec2(T * 1.1, -T * .9)) - .5) * .34 * smoothstep(.55, .95, l) * smoothstep(14., 13., B.x);   // крупинки и блики мерцают, пока страница стоит; в общем сиянии мерцания нет, иначе видны клетки
   float up = smoothstep(2.9, 4.2, B.x), more = .55 + .45 * smoothstep(8., 9.5, B.x);   // живые крупинки: у семени тихо опускаются, у лианы поднимаются
   for (int i = 0; i < 18; i++) {
     float f = float(i), a = h1(vec2(f, 3.)), b = h1(vec2(f, 7.)), life = fract(T * (.035 + .03 * a) + b), y = mix(life, 1. - life, up); float wide = mix(.09, mix(.24, .40, smoothstep(10.8, 12.2, B.x)), up);
     vec2 s = vec2(.5 + (a - .5) * 2. * wide + .025 * sin(T * .5 + f * 2.1), mix(.06 + y * .46, .04 + y * .80, up)), d = (u - s) * vec2(1., 1.1786); float r = .0016 + .0016 * h1(vec2(f, 11.)), w = dot(d, d) / (r * r);
     c += vec3(1., .74, .36) * (exp(-w) * .9 + exp(-sqrt(w) * 1.5) * .22) * sin(life * 3.1416) * (.55 + .45 * sin(T * 2.1 + f * 1.7)) * more;
   }
-  float edge = smoothstep(0., .035, u.y) * smoothstep(D.x, D.x - A.w * .17, q.y); if (D.z > 0. && A.x > .5) edge *= smoothstep(0., D.z, u.x); if (D.z > 0. && D.y <= 0.) edge *= smoothstep(1., 1. - D.z, u.x); if (D.y > 0.) edge *= smoothstep(D.y, D.y - S.x * .17, q.x);
+  float edge = smoothstep(0., .035, u.y) * smoothstep(D.x, D.x - A.w * mix(.17, .08, smoothstep(10.5, 11.8, B.x)), q.y); if (D.z > 0. && A.x > .5) edge *= smoothstep(0., D.z, u.x); if (D.z > 0. && D.y <= 0.) edge *= smoothstep(1., 1. - D.z, u.x); if (D.y > 0.) edge *= smoothstep(D.y, D.y - S.x * .17, q.x);
   c *= edge * mix(.35, 1., B.y) * (1. - B.w); o = vec4(max(c + (h1(gl_FragCoord.xy) - .5) / 255., 0.), 1.);
 }`;
 /** q — ступень с долей: 0 — семя легло на землю, 15 — свет лианы заполняет кадр, дальше слово за образами махабхавы. say — где на телефоне и iPad начинаются слова. */
 export const creeper = (span: number): Shade => ({ key: "creeper", frag: CREEPER, scale: 2, dense: true, pics: () => [creeperSheet].map(bitmap), reels: () => [creeperReel], set: (w, h, p) => {
-  const q = p * span, B = [q, sm((p + 0.05) / 0.07), 0.25 + 0.75 * sm((q - 3) / 1.5), sm((q - 15.02) / 0.3)], R: (Roll | null)[] = [[0, Math.min(q, 15.2) * 24, 1]], k = 896 / 1056;
-  if (w >= 1069) { const H = Math.max(h * 1.05, Math.min(h * 1.16, (w * 0.5) / k)), W = H * k; return { A: [w * 0.25 - W / 2, (h - H) * 0.5, W, H], B, D: [h, Math.min(w * 0.53, w * 0.25 + W / 2 - 1), 0.1, h], R }; }
-  const room = h * (w >= 735 ? 0.675 : 0.612), H = Math.max(w / k, room), W = H * k; return { A: [(w - W) / 2, (room - H) * 0.42, W, H], B, D: [room, 0, 0, h], R };
+  const q = p * span, whole = sm((q - 10.5) / 1.3), B = [q, sm((p + 0.05) / 0.07), 0.25 + 0.75 * sm((q - 3) / 1.5), sm((q - 15.02) / 0.3)], k = 896 / 1056;   // whole — дерево видно целиком: крона ниже строки меню, корень выше слов
+  const R: (Roll | null)[] = [[0, Math.min(q, 15.2) * 24 + 7 * sm(q - 10.55) * (1 - sm((q - 11.55) / 0.9)), 1]], low = (H: number, y: number) => y + (52 - 0.06 * H - y) * whole;
+  if (w >= 1069) { const H = Math.max(h * 1.05, Math.min(h * 1.16, (w * 0.5) / k)), W = H * k; return { A: [w * 0.25 - W / 2, low(H, (h - H) * 0.5), W, H], B, D: [h, Math.min(w * 0.53, w * 0.25 + W / 2 - 1), 0.1, h], R }; }
+  const room = h * (w >= 735 ? 0.675 : 0.612), full = Math.max(w / k, room), H = full + (Math.min(full, (room * 0.96 - 52) / 0.74) - full) * whole, W = H * k, x = (w - W) / 2;
+  const fence = sm((q - 3.9) / 0.65) * (1 - sm((q - 5.7) / 0.8));   // изгородь у корня видна вся
+  return { A: [x, low(H, (room - H) * (0.42 + 0.46 * fence)), W, H], B, D: [room, 0, x > 0.5 ? Math.min(0.17, (3 * x) / W) : 0, h], R };
 } });
 /** Простой холст: та же картина без движения воды. */
 const still = new Map<string, HTMLImageElement>();
