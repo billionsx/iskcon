@@ -1117,5 +1117,6 @@
 @media (min-width: 1069px) { .mds-devoted { grid-template-columns: minmax(0, 1fr) auto; } .mds-devoted-pic { width: min(38vw, calc((100svh - 150px) * 0.656)); } }   /* снимок виден на экране весь, с головы до посоха */
 .mds.mds .mds-full-say p.more { margin-top: 0.8em; }
 /* Мелкая ссылка отдельной строкой: слово остаётся своего размера, а площадь касания 44 точки, как у Apple */
-.mds .mds-by :is(a, .mds-dasa), .mds .ab .ab-more-link, .mds .ab-white figcaption a, .mds .mds-credit a { position: relative; }
-.mds .mds-by :is(a, .mds-dasa)::after, .mds .ab .ab-more-link::after, .mds .ab-white figcaption a::after, .mds .mds-credit a::after { content: ""; position: absolute; inset: 50% -8px auto; height: 44px; transform: translateY(-50%); }
+.mds :is(.mds-by a, .mds-by .mds-dasa, .mds-card-more, .ab-more-link, .ab-white a[href*="t.me/"]:not(.ab-btn, .mds-dasa), .mds-credit a, .mds-signs-pic figcaption a) { position: relative; }
+.mds :is(.mds-by a, .mds-by .mds-dasa, .mds-card-more, .ab-more-link, .ab-white a[href*="t.me/"]:not(.ab-btn, .mds-dasa), .mds-credit a, .mds-signs-pic figcaption a)::after { content: ""; position: absolute; inset: 50% -8px auto; height: 44px; transform: translateY(-50%); }
+.mds [style*="--text-footnote"][style*="tabular-nums"] { font-size: var(--t-card) !important; line-height: var(--l-card); letter-spacing: var(--k-card); }   /* время записи */
