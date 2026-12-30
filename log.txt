@@ -1,0 +1,26 @@
+
+══ /history 390 · экранов 54.7 · находок 1 · 65 с
+  пустота: 1
+    после «Through Śrīla Prabhupāda the mercy of Gaurāṅga» ×1 | 630 точек, дальше «“But Lord Śrī Caitanya Mahāprabhu’s transcende» [снизу mds-open:28; сверху mds-reveal.in:24 mds-scene.mds-proofs:64 ab.ab-tone.ab-white:112; внутри SECTION=193 H3=21 gn-small=72 LI=39]
+  помеха: картинок без снимка 0 (); с сайта не пришло 1 (/api/media 401)
+
+══ /companions 390 · экранов 46.1 · находок 2 · 57 с
+  пустота: 2
+    после «ab.ab-tiles > BUTTON» ×1 | 442 точек, дальше «“Simply by remembering the names of all these » [снизу FIGURE:48; сверху mds-scene:84; внутри mds-scene.mds-tight=268 mds-river=228 DIV=46 SPAN=36]
+    после «H.H. Bhakti Vijñāna Gosvāmī Mahārāja and H.H. » ×1 | 290 точек, дальше «I’m 70 years old, I never saw anything like th» [снизу ab.ab-tone.ab-grey:112; сверху DIV:40 ab.ab-white.ab-banner:112; внутри ]
+  помеха: картинок без снимка 0 (); с сайта не пришло 1 (/api/media 401)
+
+══ /goloka 390 · экранов 39.8 · находок 1 · 45 с
+  пустота: 1
+    после «Purport by Śrīla Prabhupāda» ×1 | 641 точек, дальше «“» [снизу ab.ab-tone.ab-white:112; сверху mds-reveal.in:56 mds-scene:84; внутри DIV=138 mds-words=138 mds-head=64 SPAN=33]
+  помеха: картинок без снимка 0 (); с сайта не пришло 1 (/api/media 401)
+
+══ /everyone 390 · экранов 16.6 · находок 0 · 22 с
+  помеха: картинок без снимка 0 (); с сайта не пришло 1 (/api/media 401)
+
+══ /acharya-books 390 · экранов 3.7 · находок 0 · 8 с
+
+══ /prabhupada-books 390 · экранов 13.6 · находок 2 · 20 с
+  слово разорвано по дефису: 2
+     > H3 ×1 | Bhagavad- / gītā
+     > hero-about ×2 | rasāmṛta- / sindhu
