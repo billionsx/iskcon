@@ -93,7 +93,7 @@ export function LifeScene({ s, k }: { s: Life; k: Kit }) {
     );
     case "books": return (
       <section className="mds-scene"><div className="mds-books">
-        <div className="mds-shelf mds-reveal">{s.covers.map((x, i) => <figure key={i} style={vars({ "--i": i })}><Photo x={x} /><figcaption>{typo(x.name).replace(/\u2060/g, "").replace(/\u2011/g, "-")}</figcaption></figure>)}</div>
+        <div className="mds-shelf mds-reveal">{s.covers.map((x, i) => <figure key={i} style={vars({ "--i": i })}><Photo x={x} /><figcaption>{typo(x.name).replace(/\u2060/g, "").replace(/\S+/g, (y) => (y.length > 14 ? y.replace(/\u2011/g, "-") : y))}</figcaption></figure>)}</div>
         <div className="mds-books-say mds-reveal"><Quote x={s.say} k={k} /></div>
         <dl className="mds-facts">{s.facts.map((x, i) => <div key={i} className="mds-reveal" style={vars({ "--d": `${i * 110}ms` })}><dt className="mds-gold">{typo(x.n)}</dt><dd>{typo(x.text)}<small>{typo(x.sign)}</small></dd></div>)}</dl>
       </div></section>
