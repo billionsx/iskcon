@@ -8,7 +8,7 @@
  *
  * id — знак части и её место на главной (#lineage), slug — адрес её страницы: /lineage по-английски и /ru/lineage по-русски.
  */
-import { isOpen, langAt, type Lang, type Pair } from "./langs";
+import { isOpen, langAt, say, type Lang, type Pair } from "./langs";
 export type { Pair };
 /** name — имя в меню, строке страницы и подвале. Семь имён утверждены владельцем 29.12.2026: «Да, ставь названия». */
 export interface DhamaPart { id: string; slug: string; label: string; name: Pair; title: Pair; say: Pair; image: string }
@@ -90,3 +90,9 @@ export const HOME_CARD: { name: Pair; say: Pair } = {
 };
 /** Строка о странице внутри презентации, которая не из семи частей. */
 export const MOVEMENT_SAY: Pair = ["Mahābhāva Dhāma is a humble offering of ISKCON devotees to Śrīla Prabhupāda, the Ācārya of the unprecedented wave of Gaurāṅga-līlā.", "Махабхава Дхама — смиренное подношение преданных ИСККОН Шриле Прабхупаде, Ачарье беспрецедентной волны Гауранга Лилы."];
+/** Заголовок вкладки и ссылки в поиске: имя страницы из меню, её заголовок и имя сайта. Один на воркер и на переходы внутри презентации. */
+export function pageTitle(l: Lang, slug: string): string {
+  const site = say(l, HOME_CARD.name), x = DHAMA_PARTS.find((y) => y.slug === slug); if (!slug) return l === "en" ? DHAMA_NAME : `${DHAMA_NAME}: ${site}`;
+  if (!x) return `${say(l, sitePage(slug)!.name)}. ${site}`;
+  const name = say(l, x.name), title = say(l, x.title); return [title.includes(name) ? "" : name, title, title.includes(site) ? "" : site].filter(Boolean).join(". ");
+}

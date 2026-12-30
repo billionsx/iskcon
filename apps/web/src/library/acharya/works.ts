@@ -54,8 +54,10 @@ const PARENTS = new Set(WORKS.filter((w) => w.text && w.in).map((w) => w.in));
 export function worksAt(path: string): { page?: WorkPage; move?: string } | null {
   const m = /^(\/ru)?\/acharya-books\/works(?:\/([a-z0-9-]*))?\/?$/.exec(path); if (!m) return null;
   const lang: Lang = m[1] ? "ru" : "en", id = m[2] ?? "", w = id ? BY_ID.get(id) : undefined; if (id && !w) return { move: (m[1] ?? "") + ROOT };
-  const at = ROOT + (id ? "/" + id : ""), name = w ? w.title[lang] : UI.all[lang];
-  return { page: { lang, id, text: !!w?.text, open: !w || !!w.text || PARENTS.has(id), title: `${name}. ${w ? ACHARYAS[w.by].name[lang] : "Mahābhāva Dhāma"}`, description: w ? [w.about?.[lang] ?? KINDS.find((k) => k[0] === w.kind)![1][lang], w.year].filter(Boolean).join(", ") : UI.about[lang], image: shareOf(w?.by ?? "bvt", lang), en: at, ru: "/ru" + at } };
+  const at = ROOT + (id ? "/" + id : ""), name = w ? w.title[lang] : UI.all[lang], up = w?.in ? BY_ID.get(w.in) : undefined;
+  /* место внутри книги или сборника: «Шаранагати», 5; без него у одноимённых глав были бы одинаковые заголовки */
+  const place = up ? `${up.title[lang]}${w!.ord ? `, ${isPart(w!) ? UI.chapter[lang].toLowerCase() + " " : ""}${w!.ord}` : ""}` : "";
+  return { page: { lang, id, text: !!w?.text, open: !w || !!w.text || PARENTS.has(id), title: `${name}. ${w ? [up && place, ACHARYAS[w.by].name[lang]].filter(Boolean).join(". ") : "Mahābhāva Dhāma"}`, description: w ? [w.about?.[lang] ?? KINDS.find((k) => k[0] === w.kind)![1][lang], up ? place : "", w.year].filter(Boolean).join(", ") : UI.about[lang], image: shareOf(w?.by ?? "bvt", lang), en: at, ru: "/ru" + at } };
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
@@ -119,6 +121,11 @@ export function textHtml(t: Text, l: Lang): string {
 export const worksHtml = (p: WorkPage, text = ""): string => (p.id ? one(BY_ID.get(p.id)!, p.lang, text) : index(p.lang));
 /** Обвязка с метками, которые заменяет воркер. */
 export const MARK = { title: "@@TITLE@@", about: "@@ABOUT@@", url: "@@URL@@", en: "@@EN@@", ru: "@@RU@@", goEn: "/@@GOEN@@", goRu: "/@@GORU@@", image: "@@IMAGE@@", main: "<!--@@MAIN@@-->" } as const;
+/** Первые слова текста на языке страницы: строка описания в поиске у каждого труда своя. */
+export function firstWords(t: Text, l: Lang): string {
+  const own = l === "ru" ? t.ru ?? t.proseRu ?? t.ownRu ?? t.cyr : t.en ?? (t.lang === undefined || t.lang === "en" ? t.prose : undefined) ?? t.own ?? t.iast;
+  return (own ?? t.iast ?? t.say ?? []).filter((x) => !/^(#|=|~)/.test(x)).slice(0, 4).join(" ").replace(/\*\*|[()]/g, "").replace(/\s+/g, " ").trim();
+}
 export function fill(shell: string, p: WorkPage, origin: string, text = ""): string {
   const put: [string, string][] = [[MARK.title, esc(p.title)], [MARK.about, esc(p.description)], [MARK.url, origin + p[p.lang]], [MARK.image, origin + p.image], [MARK.en, origin + p.en], [MARK.ru, origin + p.ru], [MARK.goEn, p.en], [MARK.goRu, p.ru]];
   return put.reduce((s, [k, v]) => s.split(k).join(v), shell).replace(MARK.main, () => worksHtml(p, text));

@@ -3,6 +3,8 @@
 (function () {
   var KEY = "__file_retry", ru = /^\/ru(\/|$)/.test(location.pathname), done = 0;
   function root() { return document.getElementById("root"); }
+  /* слова страницы для читателя без скриптов (src/seo/pre.ts) это ещё не открытая страница */
+  function empty(r) { for (var c = r.firstElementChild; c; c = c.nextElementSibling) if (c.id !== "pre" && !/^(STYLE|NOSCRIPT)$/.test(c.tagName)) return false; return true; }
   function say() {
     var r = root(); if (!r) return;
     var dark = document.documentElement.getAttribute("data-theme") === "dark";
@@ -16,15 +18,15 @@
     var fresh = false;
     try { fresh = Date.now() - Number(sessionStorage.getItem(KEY) || 0) > 600000; if (fresh) { sessionStorage.setItem(KEY, String(Date.now())); fresh = !!sessionStorage.getItem(KEY); } } catch (e) { fresh = false; }
     if (fresh && navigator.onLine !== false) setTimeout(function () { location.reload(); }, 1500);
-    else setTimeout(function () { var r = root(); if (r && !r.childElementCount) say(); }, 300);   // открытую страницу не стираем
+    else setTimeout(function () { var r = root(); if (r && empty(r)) say(); }, 300);   // открытую страницу не стираем
   }
   window.__lost = lost;
   addEventListener("error", function (e) {
     var x = e.target, u = x && (x.src || x.href) || "";
     if (x && (x.tagName === "SCRIPT" || (x.tagName === "LINK" && x.rel === "stylesheet")) && /\/assets\/[^?]+\.(js|css)/.test(u)) return lost();
     /* приложение упало целиком и ничего не показывает */
-    setTimeout(function () { var r = root(); if (r && !r.childElementCount) lost(); }, 800);
+    setTimeout(function () { var r = root(); if (r && empty(r)) lost(); }, 800);
   }, true);
   /* связь висит: через двадцать секунд пустоты — тот же экран; если код всё же придёт, он встанет на его место */
-  setTimeout(function () { var r = root(); if (r && !r.childElementCount && !done) say(); }, 20000);
+  setTimeout(function () { var r = root(); if (r && empty(r) && !done) say(); }, 20000);
 })();

@@ -25,7 +25,20 @@ jobs:
           mkdir -p dist/books; (bunx wrangler dev --local --local-protocol https --port 8787 > /tmp/dev.log 2>&1 &)
           for i in $(seq 1 60); do curl -sk -o /dev/null https://localhost:8787/robots.txt && break; sleep 1; done; tail -5 /tmp/dev.log
       - if: github.event_name == 'push'
+        name: Главы и стихи библиотеки
+        run: bun tools/seo/library.ts
+      - if: github.event_name == 'push'
         env: { NODE_TLS_REJECT_UNAUTHORIZED: "0" }
         run: node tools/seo/check.mjs https://localhost:8787 all
+      - if: github.event_name == 'push'
+        name: Страница встаёт на место слов
+        run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.49.1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1 && cp "$GITHUB_WORKSPACE/tools/seo/speed.mjs" . && node speed.mjs https://localhost:8787 / /ru/history /prabhupada-books /gauranga-book/read
       - if: github.event_name == 'workflow_dispatch'
         run: node tools/seo/check.mjs https://mahabhava.com "${{ inputs.all }}"
+  speed:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.49.1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1 && cp "$GITHUB_WORKSPACE/tools/seo/speed.mjs" . && node speed.mjs https://mahabhava.com

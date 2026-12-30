@@ -41,16 +41,18 @@ const SIGN = {
   next: I(`<path d="M9 5l7 7-7 7"/>`), prev: I(`<path d="M15 5l-7 7 7 7"/>`),
 };
 
-function head(l: Lang, u: (k: string) => string, css: string, o: { read?: boolean } = {}): string {
+function head(l: Lang, u: (k: string) => string, css: string, o: { read?: boolean; about?: string } = {}): string {
   const url = ORIGIN + at(l, o.read), share = `${ORIGIN}${media(l)}/share.jpg`;
+  /* у чтения свои заголовок и описание: имена глав, а не те же слова, что на странице книги */
+  const title = o.read ? `${u("read")} ${u("title")}` : u("title"), about = o.about ?? u("description");
   return `<!doctype html>
 <html lang="${l}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${esc(u("title"))}</title><meta name="description" content="${esc(u("description"))}">
+<title>${esc(title)}</title><meta name="description" content="${esc(about)}">
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="theme-color" content="#000000">
 <link rel="canonical" href="${url}">${ALL.map((x) => `<link rel="alternate" hreflang="${x}" href="${ORIGIN}${at(x, o.read)}">`).join("")}<link rel="alternate" hreflang="x-default" href="${ORIGIN}${at("en", o.read)}">
-<meta property="og:type" content="book"><meta property="og:site_name" content="Mahābhāva Dhāma"><meta property="og:title" content="${esc(u("title"))}"><meta property="og:description" content="${esc(u("description"))}"><meta property="og:url" content="${url}"><meta property="og:image" content="${share}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="book"><meta property="og:site_name" content="Mahābhāva Dhāma"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(about)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${share}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="${css}">
 `;
@@ -97,15 +99,16 @@ function reader(b: Book, l: Lang, ui: Record<string, Record<Lang, string>>, css:
   const u = (k: string) => ui[k][l], MEDIA = media(l), txt = (s: string) => own(s, l), a = (k: string) => esc(u(k)), btn = (id: string, k: string, sign: string, more = "") => `<button type="button" id="${id}" aria-label="${a(k)}" title="${a(k)}"${more}>${sign}</button>`;
   const words = Object.fromEntries(["addMark", "dropMark", "none", "found", "noMarks", "page", "of", "left", "left1", "last"].map((k) => [k, u(k)]));
   const seg = (name: string, k: string, xs: [string, string][]) => `<fieldset class="seg" data-set="${name}"><legend>${a(k)}</legend>${xs.map(([v, w]) => `<label><input type="radio" name="${name}" value="${v}"><span>${a(w)}</span></label>`).join("")}</fieldset>`;
+  let heads = ""; for (const c of b.parts.flatMap((p) => p.chapters)) { const next = `${heads}${heads ? ". " : ""}${c.title.replace(/\s+/g, " ").replace(/\.$/, "")}`; if (next.length > 165) break; heads = next; } heads += ".";
   const block = (x: Block) => (x[0] === "gap" ? `<hr>` : `<p${x[0] === "i" ? ' class="v"' : ""}>${txt(x[1])}</p>`);
-  return `${head(l, u, css, { read: true })}</head>
+  return `${head(l, u, css, { read: true, about: heads })}</head>
 <body data-key="${KEY[l]}" data-back="${at(l)}" data-words="${esc(JSON.stringify(words))}">
 <script>(function(){try{var s=JSON.parse(localStorage.getItem("${KEY[l]}")||"{}").set||{},d=document.documentElement;d.dataset.js="";if(s.theme)d.dataset.theme=s.theme;d.dataset.font=s.font||"serif";d.dataset.mode=s.mode||"paged"}catch(e){document.documentElement.dataset.js=""}})()</script>
 <header id="top"><div>${`<a href="${at(l)}" id="back" aria-label="${a("toBook")}" title="${a("toBook")}">${SIGN.close}</a>`}${btn("toc-b", "contents", SIGN.list)}</div><p id="now" aria-live="polite">${esc(b.title)}</p><div>${btn("find-b", "search", SIGN.search)}${btn("look-b", "look", `<span class="aa" aria-hidden="true"><i>A</i>A</span>`)}${btn("mark-b", "addMark", SIGN.mark, ' aria-pressed="false"')}</div></header>
 <main id="book" tabindex="-1"><div id="track">
-<section class="s cover" id="cover" data-t="${esc(b.title)}"><img src="${MEDIA}/cover-960.webp" srcset="${MEDIA}/cover-480.webp 480w, ${MEDIA}/cover-960.webp 960w, ${MEDIA}/cover-1462.webp 1462w" sizes="(max-width: 734px) 86vw, 560px" width="1462" height="2026" alt="${a("cover")}"></section>
+<section class="s cover" id="cover" data-t="${esc(b.title)}"><h1 class="vh">${esc(u("title"))}</h1><img src="${MEDIA}/cover-960.webp" srcset="${MEDIA}/cover-480.webp 480w, ${MEDIA}/cover-960.webp 960w, ${MEDIA}/cover-1462.webp 1462w" sizes="(max-width: 734px) 86vw, 560px" width="1462" height="2026" alt="${a("cover")}"></section>
 <section class="s front" id="front" data-t="${esc(b.title)}"><div>${b.front.map((x) => `<p>${txt(x)}</p>`).join("")}</div></section>
-${b.parts.map((p, i) => `<section class="s part" id="p${i + 1}" data-t="${esc(p.name)}"><div><p class="nth">${txt(p.title)}</p><h1>${txt(p.name)}</h1><blockquote><p>${txt(p.epigraph)}</p><footer>${txt(p.by)}</footer></blockquote></div></section>
+${b.parts.map((p, i) => `<section class="s part" id="p${i + 1}" data-t="${esc(p.name)}"><div><p class="nth">${txt(p.title)}</p><h2>${txt(p.name)}</h2><blockquote><p>${txt(p.epigraph)}</p><footer>${txt(p.by)}</footer></blockquote></div></section>
 ${p.chapters.map((c) => `<section class="s ch" id="c${c.n}" data-t="${esc(c.title)}"><h2>${txt(c.title)}</h2>${c.text.map(block).join("")}</section>`).join("\n")}`).join("\n")}
 <section class="s after" id="after" data-t="${esc(b.title)}"><div>${b.after.text.map((x) => `<p>${txt(x)}</p>`).join("")}<p>${txt(b.after.about)}</p><p>${txt(b.after.thanks)}</p><p class="wish">${txt(b.after.wish)}</p></div></section>
 </div></main>

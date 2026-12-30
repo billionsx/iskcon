@@ -1,0 +1,13 @@
+/** Скорость открытия на телефоне с обычной связью (1,6 Мбит/с, 150 мс, процессор вчетверо медленнее): node speed.mjs <сайт> [адреса]. Нужен playwright. */
+import { chromium } from "playwright";
+const [base = "https://mahabhava.com", ...rest] = process.argv.slice(2), paths = rest.length ? rest : ["/", "/ru", "/history", "/ru/companions", "/bhaktivinoda", "/disciples", "/gauranga-book", "/prabhupada-books", "/prabhupada-books/bhagavad-gita/2", "/ru/prabhupada-books/bhagavad-gita/2/13", "/acharya-books/works"];
+const b = await chromium.launch(), one = async (p) => {
+  const c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, ignoreHTTPSErrors: true, serviceWorkers: "block" }), g = await c.newPage(), d = await c.newCDPSession(g);
+  await d.send("Network.enable"); await d.send("Network.emulateNetworkConditions", { offline: false, latency: 150, downloadThroughput: 204800, uploadThroughput: 96000 }); await d.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+  await g.addInitScript(() => { window.__v = { lcp: 0, cls: 0, el: "" }; new PerformanceObserver((l) => l.getEntries().forEach((e) => { __v.lcp = e.startTime; __v.el = (e.element?.tagName ?? "") + " " + (e.url || e.element?.textContent || "").slice(-50); })).observe({ type: "largest-contentful-paint", buffered: true }); new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) __v.cls += e.value; })).observe({ type: "layout-shift", buffered: true }); });
+  await g.goto(base + p, { waitUntil: "load", timeout: 60000 }).catch(() => {}); await g.waitForTimeout(6000);
+  const v = await g.evaluate(() => { const n = performance.getEntriesByType("navigation")[0], r = performance.getEntriesByType("resource"); return { ttfb: n.responseStart, fcp: performance.getEntriesByName("first-contentful-paint")[0]?.startTime ?? 0, ...__v, kb: Math.round(r.reduce((a, x) => a + x.transferSize, 0) / 1024), n: r.length, h1: [...document.querySelectorAll("h1")].map((x) => (x.textContent.trim() || x.querySelector("img")?.alt || "").slice(0, 60)), title: document.title, pre: !!document.getElementById("pre"), noAlt: [...document.images].filter((x) => !x.hasAttribute("alt")).length }; });
+  console.log(`${p}\tответ ${v.ttfb | 0}\tпервое ${v.fcp | 0}\tглавное ${v.lcp | 0} (${v.el.trim()})\tсдвиг ${v.cls.toFixed(3)}\t${v.kb} КБ, ${v.n} файлов\th1 ${JSON.stringify(v.h1)}\t${v.title}${v.pre ? "\tСЛОВА НЕ СНЯТЫ" : ""}${v.noAlt ? `\tбез alt ${v.noAlt}` : ""}`); await c.close(); if (v.pre) process.exitCode = 1;
+};
+for (let i = 0; i < paths.length; i += 2) await Promise.all(paths.slice(i, i + 2).map((p) => one(p).catch((e) => console.log(p, String(e).slice(0, 200)))));
+await b.close();

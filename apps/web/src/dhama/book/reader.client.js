@@ -10,7 +10,7 @@
   const paged = () => H.dataset.mode === "paged", bars = (on) => H.toggleAttribute("data-bars", on), hasBars = () => H.hasAttribute("data-bars");
 
   /* ── буквы и абзацы ── */
-  const blocks = S.map((s) => (s.classList.contains("ch") ? [...s.children] : s.id === "cover" ? [s] : $$("p, h1, footer", s).filter((e) => e.textContent.trim() && !(e.tagName === "FOOTER" && $("p", e)))));
+  const blocks = S.map((s) => (s.classList.contains("ch") ? [...s.children] : s.id === "cover" ? [s] : $$("p, h2, footer", s).filter((e) => e.textContent.trim() && !(e.tagName === "FOOTER" && $("p", e)))));
   const size = blocks.map((bs) => bs.map((b) => b.textContent.length)), whole = size.map((x) => x.reduce((a, n) => a + n, 0)), before = whole.map((_, i) => whole.slice(0, i).reduce((a, n) => a + n, 0)), all = whole.reduce((a, n) => a + n, 0);
   const R = document.createRange();
   const spot = (el, o) => { const w = document.createTreeWalker(el, 4); let n, last = null; while ((n = w.nextNode())) { last = n; if (o < n.length) return [n, o]; o -= n.length; } return last ? [last, Math.max(0, last.length - 1)] : null; };

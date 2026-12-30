@@ -38,6 +38,7 @@ const TABS = [
 ] as const;
 type View = { tab: string; book?: string; target?: BookTarget; note?: string };
 
+const SITE = LANG === "ru" ? "Махабхава Дхама" : "Mahābhāva Dhāma";
 function read(path: string): View {
   const b = parseBookPath(path);
   if (b && BOOKS[b.work]) return { tab: "books", book: b.work, target: b.target };
@@ -102,7 +103,8 @@ function Library() {
 
   /* Адрес внутри книги меняется и заменой записи: боковая колонка и смена языка смотрят на строку адреса. */
   useEffect(() => { const t = window.setInterval(() => { const p = window.location.pathname.replace(/\/+$/, ""); setPath((x) => (x === p ? x : p)); }, 400); return () => window.clearInterval(t); }, []);
-  useEffect(() => { document.title = view.book ? `${bookFullTitle(BOOKS[view.book])}. Mahābhāva Dhāma` : `${SHELF_NAME}. Mahābhāva Dhāma`; }, [view.book]);
+  const opened = useRef(window.location.pathname);   // у страницы, с которой открыли библиотеку, заголовок уже свой: с главой и стихом (src/library/seo.ts)
+  useEffect(() => { if (window.location.pathname !== opened.current || !document.title) document.title = view.book ? `${bookFullTitle(BOOKS[view.book])}. ${SITE}` : `${SHELF_NAME}. ${SITE}`; }, [view.book]);
   useEffect(() => { if (main.current) main.current.scrollTop = view.tab === "books" && !view.book ? kept.current : 0; }, [view.tab, view.book, view.note]);
 
   /** Место внутри главы без стихов: открыть и подвести к нужному абзацу. */

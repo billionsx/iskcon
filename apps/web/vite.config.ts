@@ -1,5 +1,6 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { build as buildPersonas } from "./src/dhama/persons/build";
@@ -70,13 +71,25 @@ function disciples(): Plugin {
   return { name: "disciples", apply: "build", buildStart() { buildDisciples(root, null); }, closeBundle() { buildDisciples(root, resolve(process.cwd(), "dist")); } };
 }
 
+/** Слова презентации без скриптов: для поисковика, мессенджера и читателя, у которого скрипты не работают. */
+function words(): Plugin {
+  return { name: "seo-words", apply: "build", generateBundle(_, bundle) {
+    /* файлы страницы презентации: их цепочку браузер иначе узнаёт шаг за шагом (src/seo/pre.ts → early) */
+    const chunks = Object.values(bundle).filter((c) => c.type === "chunk"), by = (end: string) => chunks.find((c) => c.facadeModuleId?.endsWith(end) || c.moduleIds.some((m) => m.endsWith(end))), js = new Set<string>(), css = new Set<string>();
+    const entry = new Set<string>(), walk = (f: string, to: Set<string>) => { if (to.has(f)) return; to.add(f); const c = bundle[f]; if (c?.type === "chunk") { for (const x of (c as { viteMetadata?: { importedCss?: Set<string> } }).viteMetadata?.importedCss ?? []) if (to === js) css.add(x); c.imports.forEach((x) => walk(x, to)); } };
+    const first = chunks.find((c) => c.isEntry && c.name === "index"), show = by("src/dhama/MahabhavaShow.tsx"), page = by("src/ContentDetailPage.tsx"), en = by("src/dhama/en.json"); if (!first || !show || !page || !en) throw new Error("seo-words: не найдены файлы презентации");
+    walk(first.fileName, entry); walk(page.fileName, js); walk(show.fileName, js);
+    this.emitFile({ type: "asset", fileName: "seo/files.json", source: JSON.stringify({ js: [...js].filter((x) => !entry.has(x)), css: [...css], tongue: Object.fromEntries(["en", "hi", "bn"].map((l) => [l, by(`src/dhama/${l}.json`)?.fileName]).filter(([, f]) => f).map(([l, f]) => [l, [f]])) }) });
+  }, closeBundle() { execFileSync(process.execPath, [resolve(process.cwd(), "../../tools/seo/text.cjs"), resolve(process.cwd(), "dist")], { stdio: "inherit" }); } };
+}
+
 /** Сторож пустого экрана (src/ui/guard.js): первым в шапке index.html и library.html, внутри страницы, а не отдельным файлом. */
 function guard(): Plugin {
   return { name: "guard", transformIndexHtml: () => [{ tag: "script", children: readFileSync(resolve(process.cwd(), "src/ui/guard.js"), "utf8"), injectTo: "head-prepend" }] };
 }
 
 export default defineConfig({
-  plugins: [guard(), react(), preloadRegularFont(), personas(), book(), disciples(), works()],
+  plugins: [guard(), react(), preloadRegularFont(), personas(), book(), disciples(), works(), words()],
   build: {
     outDir: "dist",
     emptyOutDir: true,
