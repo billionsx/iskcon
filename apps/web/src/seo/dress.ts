@@ -19,7 +19,7 @@ const abs = (p: string) => ORIGIN + p.split("/").map((x) => encodeURIComponent(d
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const un = (s: string) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 /** Имя страницы без имени сайта в конце. */
-const short = (s: string) => s.replace(/\. (?:Mahābhāva Dhāma|Махабхава Дхама|महाभाव धाम|মহাভাব ধাম)$/, "");
+const short = (s: string) => s.replace(/[.।] (?:Mahābhāva Dhāma|Махабхава Дхама|महाभाव धाम|মহাভাব ধাম)$/, "");
 export const ldTag = (x: unknown) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`;
 
 const SITE = `${ORIGIN}/#website`, ORG = `${ORIGIN}/#organization`, NAMES = ["Махабхава Дхама", "Mahabhava Dhama"];
