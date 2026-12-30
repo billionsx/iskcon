@@ -117,7 +117,7 @@
           "reference": "https://developer.apple.com/design/human-interface-guidelines/sheets",
           "scenario": "Opening, closing and reduced motion",
           "reference_observed": "Apple FAQ was tested with system reduced-motion enabled; HIG recommends familiar disclosure and sheet transitions.",
-          "target_observed": "Default modal up/rise .32s, close returns focus; reduced-motion cases passed. No new gratuitous profile animation; shared site menu retained."
+          "target_observed": "Actual modal up/rise .32s on canonical --ease-ios cubic-bezier(0.32, 0.72, 0, 1), 12 cases all passed after replacing three inherited default curves. Close returns focus; reduced-motion cases passed. No new profile decoration, shared menu retained."
         },
         "visual": {
           "status": "verified",
@@ -306,7 +306,7 @@
           "reference": "https://developer.apple.com/design/human-interface-guidelines/disclosure-controls",
           "scenario": "Opening, closing and reduced motion",
           "reference_observed": "Apple FAQ was tested with system reduced-motion enabled; HIG recommends familiar disclosure and sheet transitions.",
-          "target_observed": "Default modal up/rise .32s, close returns focus; reduced-motion cases passed. No new gratuitous profile animation; shared site menu retained."
+          "target_observed": "Actual modal up/rise .32s on canonical --ease-ios cubic-bezier(0.32, 0.72, 0, 1), 12 cases all passed after replacing three inherited default curves. Close returns focus; reduced-motion cases passed. No new profile decoration, shared menu retained."
         },
         "visual": {
           "status": "verified",
@@ -495,7 +495,7 @@
           "reference": "https://developer.apple.com/design/human-interface-guidelines/disclosure-controls",
           "scenario": "Opening, closing and reduced motion",
           "reference_observed": "Apple FAQ was tested with system reduced-motion enabled; HIG recommends familiar disclosure and sheet transitions.",
-          "target_observed": "Default modal up/rise .32s, close returns focus; reduced-motion cases passed. No new gratuitous profile animation; shared site menu retained."
+          "target_observed": "Actual modal up/rise .32s on canonical --ease-ios cubic-bezier(0.32, 0.72, 0, 1), 12 cases all passed after replacing three inherited default curves. Close returns focus; reduced-motion cases passed. No new profile decoration, shared menu retained."
         },
         "visual": {
           "status": "verified",

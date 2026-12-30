@@ -2896,6 +2896,7 @@
       "motion": {
         "name": "up",
         "duration": "0.32s",
+        "easing": "cubic-bezier(0.32, 0.72, 0, 1)",
         "focus": true
       },
       "tabsInside": 11,
@@ -2907,6 +2908,7 @@
       "motion": {
         "name": "rise",
         "duration": "0.32s",
+        "easing": "cubic-bezier(0.32, 0.72, 0, 1)",
         "focus": true
       },
       "tabsInside": 11,
@@ -2918,6 +2920,7 @@
       "motion": {
         "name": "rise",
         "duration": "0.32s",
+        "easing": "cubic-bezier(0.32, 0.72, 0, 1)",
         "focus": true
       },
       "tabsInside": 11,
@@ -2929,6 +2932,7 @@
       "motion": {
         "name": "up",
         "duration": "0.32s",
+        "easing": "cubic-bezier(0.32, 0.72, 0, 1)",
         "focus": true
       },
       "tabsInside": 11,
@@ -2940,6 +2944,7 @@
       "motion": {
         "name": "rise",
         "duration": "0.32s",
+        "easing": "cubic-bezier(0.32, 0.72, 0, 1)",
         "focus": true
       },
       "tabsInside": 11,
@@ -2951,6 +2956,7 @@
       "motion": {
         "name": "rise",
         "duration": "0.32s",
+        "easing": "cubic-bezier(0.32, 0.72, 0, 1)",
         "focus": true
       },
       "tabsInside": 11,
@@ -2962,6 +2968,7 @@
       "motion": {
         "name": "up",
         "duration": "0.32s",
+        "easing": "cubic-bezier(0.32, 0.72, 0, 1)",
         "focus": true
       },
       "tabsInside": 11,
@@ -2973,6 +2980,7 @@
       "motion": {
         "name": "rise",
         "duration": "0.32s",
+        "easing": "cubic-bezier(0.32, 0.72, 0, 1)",
         "focus": true
       },
       "tabsInside": 11,
@@ -2984,6 +2992,7 @@
       "motion": {
         "name": "rise",
         "duration": "0.32s",
+        "easing": "cubic-bezier(0.32, 0.72, 0, 1)",
         "focus": true
       },
       "tabsInside": 11,
@@ -2995,6 +3004,7 @@
       "motion": {
         "name": "up",
         "duration": "0.32s",
+        "easing": "cubic-bezier(0.32, 0.72, 0, 1)",
         "focus": true
       },
       "tabsInside": 11,
@@ -3006,6 +3016,7 @@
       "motion": {
         "name": "rise",
         "duration": "0.32s",
+        "easing": "cubic-bezier(0.32, 0.72, 0, 1)",
         "focus": true
       },
       "tabsInside": 11,
@@ -3017,6 +3028,7 @@
       "motion": {
         "name": "rise",
         "duration": "0.32s",
+        "easing": "cubic-bezier(0.32, 0.72, 0, 1)",
         "focus": true
       },
       "tabsInside": 11,
@@ -3125,6 +3137,7 @@
     "Actual Apple.com and target rendered in WebKit 26.5 (browser). No iPhone or simulator with iOS 27.3.1 attached; no native OS proof claimed.",
     "Apple leadership reference: identity-first information architecture, measured heading 28/34/40 and body 17/26 (500 title weight). Target: existing project standard --t-title2 27.18/32/40, 17/25 and 600 weight; this is not a pixel-identical copy of a bright corporate profile. Dark site theme, no unlicensed portraits.",
     "Native browser dialog keeps focus out of covered controls; a tab to browser chrome reports BODY, not a background button.",
-    "Date and source-date roles and actual ceremony are distinct."
+    "Date and source-date roles and actual ceremony are distinct.",
+    "The three inherited default curves in the edited disciple sheet were replaced by the exact canonical --ease-ios token extracted at build time from ui/globals.css. Local ratchet decreased default curve debt 9 to 6; remaining errors belong to other files. The 12 normal-motion scenarios were repeated with the computed cubic-bezier(0.32, 0.72, 0, 1)."
   ]
 }

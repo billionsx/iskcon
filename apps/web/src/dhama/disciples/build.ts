@@ -109,7 +109,9 @@ export function build(root: string, out: string | null): string[] {
   if (!out) return [];
   const put = (f: string, s: string) => { const to = join(out, f); mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, s); return "/" + f; };
   const text = (f: string) => readFileSync(join(root, f), "utf8"), named = (n: string, ext: string, s: string) => put(`assets/${n}-${createHash("sha256").update(s).digest("hex").slice(0, 10)}.${ext}`, s), bare = (f: string) => text(f).replace(/^export /gm, "").replace(/^import \{ renderHistory \} from "\.\/history-view";\n/m, "");
-  const css = named("disciples", "css", text("../standard.css") + "\n" + text("../menu/menu.css") + "\n" + text("disciples.css")), js = named("disciples", "js", bare("../menu/menu.client.js") + "\n" + bare("history-view.ts") + "\n" + bare("view.ts") + "\n" + text("client.js"));
+  const ease = /--ease-ios:\s*[^;]+;/.exec(text("../../ui/globals.css"))?.[0];
+  if (!ease) throw Error("Ученики: потерян системный токен --ease-ios");
+  const css = named("disciples", "css", text("../standard.css") + "\n:root{" + ease + "}\n" + text("../menu/menu.css") + "\n" + text("disciples.css")), js = named("disciples", "js", bare("../menu/menu.client.js") + "\n" + bare("history-view.ts") + "\n" + bare("view.ts") + "\n" + text("client.js"));
   const list = ALL.map((l) => put(`disciples-pages/${l}.html`, page(d, l, ui, words, css, js, named(`disciples-${l}`, "json", JSON.stringify(pack(d, l, (k) => ui[k][l]))))));
   const profileJs=named("disciple-profile","js",bare("../menu/menu.client.js")+"\n"+text("profile.client.js"));
   return list.concat(profiles.flatMap(p=>langsOf(p.slug).map(l=>put(`disciples-pages/${p.id}/${l}.html`,profilePage(p,l,css,profileJs)))));

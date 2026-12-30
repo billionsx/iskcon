@@ -104,7 +104,7 @@ blockquote footer { margin-top: 24px; color: var(--d-ink-2); font-size: var(--t-
 #who dt { color: var(--d-ink-2); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); } #who dd { margin: 2px 0 0; } #who dd::first-letter { text-transform: uppercase; } #who small { display: block; color: var(--d-ink-2); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
 #who .x { flex: none; position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--d-well); } #who .x svg { width: 18px; height: 18px; }
 @media (prefers-reduced-motion: no-preference) {
-  #who[open] { animation: up .32s cubic-bezier(.2, .8, .2, 1); } #who[open]::backdrop { animation: dim .24s ease; } #who.bye { transform: translateY(100%); transition: transform .22s var(--apple-ease); } #who.bye::backdrop { opacity: 0; transition: opacity .22s ease; }
+  #who[open] { animation: up .32s var(--ease-ios); } #who[open]::backdrop { animation: dim .24s var(--ease-ios); } #who.bye { transform: translateY(100%); transition: transform .22s var(--ease-ios); } #who.bye::backdrop { opacity: 0; transition: opacity .22s var(--ease-ios); }
   @keyframes up { from { transform: translateY(100%); } } @keyframes dim { from { opacity: 0; } }
 }
 
@@ -122,7 +122,7 @@ blockquote footer { margin-top: 24px; color: var(--d-ink-2); font-size: var(--t-
   .first .g ul { grid-template-columns: 1fr 1fr; margin-top: 0; } .first .g li button { padding: 0 0 12px; }
   #who { inset: 0; width: min(560px, calc(100vw - 80px)); height: fit-content; margin: auto; border-radius: var(--radius); } #who-in { padding: 0 44px 44px; } .who-bar { padding: 26px 44px 16px; }
 }
-@media (min-width: 735px) and (prefers-reduced-motion: no-preference) { #who[open] { animation-name: rise; } #who.bye { transform: none; opacity: 0; transition: opacity .22s ease; } @keyframes rise { from { transform: translateY(24px); opacity: 0; } } }
+@media (min-width: 735px) and (prefers-reduced-motion: no-preference) { #who[open] { animation-name: rise; } #who.bye { transform: none; opacity: 0; transition: opacity .22s var(--ease-ios); } @keyframes rise { from { transform: translateY(24px); opacity: 0; } } }
 @media (min-width: 1069px) {
   #hits ul { grid-template-columns: repeat(3, 1fr); }
   #bars { gap: 16px; } #bars button:not(.none) { height: 420px; }
