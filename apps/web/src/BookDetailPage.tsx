@@ -2776,6 +2776,24 @@ export function BookDetailPage({ book, onBack, onDonate, onOpenCart, about, auth
       if (old.visibility) old.el.style.setProperty("visibility", old.visibility, old.priority); else old.el.style.removeProperty("visibility");
     } };
   }, [darkLibrary, chapterOpen, readerOpen, narrowReader]);
+  // WebKit иногда оставляет фиксированному листу прежнюю ширину после смены режима.
+  // Пересчитываем только при реальном расхождении, до отрисовки кадра, без потери места чтения.
+  useLayoutEffect(() => {
+    if (!darkLibrary || !chapterOpen) return;
+    const root = bookContentRef.current?.parentElement;
+    const chapter = root?.querySelector<HTMLElement>(":scope > .rd-chapter");
+    if (!root || !chapter) return;
+    const expected = readerOpen && !narrowReader ? 380 : root.getBoundingClientRect().width;
+    if (Math.abs(chapter.getBoundingClientRect().width - expected) <= 1) return;
+    const scroll = chapter.querySelector<HTMLElement>(":scope > div");
+    const top = scroll?.scrollTop ?? 0;
+    const display = chapter.style.getPropertyValue("display"), priority = chapter.style.getPropertyPriority("display");
+    chapter.style.setProperty("display", "none");
+    void chapter.offsetWidth;
+    if (display) chapter.style.setProperty("display", display, priority); else chapter.style.removeProperty("display");
+    void chapter.offsetWidth;
+    if (scroll) scroll.scrollTop = top;
+  }, [darkLibrary, chapterOpen, readerOpen, narrowReader]);
   const readerWasOpen = useRef(false);
   const readerReturnFocus = useRef<HTMLElement | null>(null);
   const readerReturnRef = useRef<string | null>(null);
