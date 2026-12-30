@@ -14,7 +14,7 @@
   const step = (state, hash) => { try { history.replaceState({ ...history.state, y: scrollY }, ""); history.pushState(state, "", hash); } catch (e) { /* адрес не меняется */ } };
   const show = async (m, v, go, quiet) => { await ready; if (m === "p" && !D.at[v]) { m = "y"; v = "1966"; } if (!quiet && (m !== mode || v !== now)) step({}, m === "y" ? (v ? "#" + v : "#undated") : "#p" + v); mode = m; now = v; facet(m); list.innerHTML = m === "y" ? V.year(v) : V.place(+v); mark();
     if (go) { const h = list.querySelector("h2"); window.scrollTo({ top: h.getBoundingClientRect().top + scrollY - 96, behavior: "instant" }); h.focus({ preventScroll: true }); } };
-  document.addEventListener("click", (e) => { const b = e.target.closest("[data-y], [data-p]"); if (b) { e.preventDefault(); show(b.dataset.y !== undefined ? "y" : "p", b.dataset.y ?? b.dataset.p, true); return; } const n = e.target.closest("[data-i]"); if (n) { step({ card: +n.dataset.i }); open(+n.dataset.i, n); } });
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-y], [data-p]"); if (b) { e.preventDefault(); show(b.dataset.y !== undefined ? "y" : "p", b.dataset.y ?? b.dataset.p, true); return; } const n = e.target.closest("[data-i]"); if (n) { step({ card: +n.dataset.i, query: q.value, mode, now }); open(+n.dataset.i, n); } });
   document.querySelectorAll("#facet input").forEach((x) => x.addEventListener("change", () => { stage.dataset.mode = rail.dataset.mode = x.value; }));
   const all = $("#all-places"); if (all) all.addEventListener("click", () => { $("#at").classList.add("whole"); all.remove(); });
 
@@ -44,8 +44,9 @@
   /* ── место из адреса ── */
   const place = () => { const h = decodeURIComponent(location.hash.slice(1)), m = /^m?(19(?:6[6-9]|7[0-7]))(?:-\d\d)?$/.exec(h); return m ? ["y", m[1]] : h === "undated" ? ["y", ""] : /^p\d+$/.test(h) ? ["p", h.slice(1)] : ["y", "1966"]; };
   const month = () => { const h = location.hash.slice(1), e = h[0] === "m" && document.getElementById(h); if (e) e.scrollIntoView({ behavior: "instant" }); };
-  const [m0, v0] = place(); if (m0 !== "y" || v0 !== "1966") show(m0, v0, true, true).then(month); if (history.state && history.state.card !== undefined) open(history.state.card);
-  addEventListener("popstate", async () => { const s = history.state || {}, [m, v] = place(); if (s.card !== undefined) { if (!who.open) open(s.card); return; } if (who.open) { hide(); return; }
+  const restoreCard = async (s) => { await ready; if (s.query) { q.value = s.query; await ask(); } else if (s.mode && (s.mode !== mode || s.now !== now)) await show(s.mode, s.now, false, true); const opener = [...document.querySelectorAll(`[data-i="${s.card}"]`)].find(b => b.getClientRects().length); await open(s.card, opener); };
+  const [m0, v0] = place(); if (m0 !== "y" || v0 !== "1966") show(m0, v0, true, true).then(month); if (history.state && history.state.card !== undefined) restoreCard(history.state);
+  addEventListener("popstate", async () => { const s = history.state || {}, [m, v] = place(); if (s.card !== undefined) { if (!who.open) restoreCard(s); return; } if (who.open) { hide(); return; }
     if (m === mode && v === now) return; if (q.value) { q.value = ""; ask(); } const y = s.y; await show(m, v, y === undefined, true); if (y === undefined) { month(); return; } const to = () => window.scrollTo({ top: y, behavior: "instant" }); to(); requestAnimationFrame(() => requestAnimationFrame(to)); });
 
   /* меню одно на весь сайт (../menu/) */

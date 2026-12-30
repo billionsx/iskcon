@@ -10,6 +10,7 @@ import { textBooks, textMap } from "../library/seo";
 import { WORKS, worksAt } from "../library/acharya/works";
 import { libraryBooks } from "../library/server";
 import { isOpen } from "./policy";
+import discipleProfiles from "../dhama/disciples/profiles.json";
 
 type Store = Parameters<typeof textMap>[1];
 
@@ -20,7 +21,7 @@ const each = (slug: string): Twins => Object.fromEntries(langsOf(slug).map((l) =
 export const MAPS: Record<string, () => Twins[]> = {
   pages: () => [
     each(""), ...DHAMA_SLUGS.map(each), ...HEADS.filter((h) => h.status === "live").map((h) => each(h.slug)),
-    each("disciples"), each("gauranga-book"), each("gauranga-book/read"),
+    each("disciples"), ...discipleProfiles.map(p=>each(p.slug)), each("gauranga-book"), each("gauranga-book/read"),
   ],
   books: () => libraryBooks(),
   works: () => [each("acharya-books/works"), ...WORKS.map((w) => each(`acharya-books/works/${w.id}`)).filter((x) => worksAt(x.en)?.page?.open)],

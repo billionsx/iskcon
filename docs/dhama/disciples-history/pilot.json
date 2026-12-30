@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "stage": "research-not-public",
+  "stage": "reviewed-public",
   "sources": {
     "sp-iskcon": {
       "title": "ISKCON: Srila Prabhupada",
@@ -131,6 +131,41 @@
       "title": "Bhakti Ballabh Tirtha Gosvami: Śrīla Bhakti Dayita Mādhava Gosvāmī Mahārāja",
       "url": "https://bbtirtha.org/EN/text/1776/8",
       "kind": "institutional_recollection"
+    },
+    "sd-foundation": {
+      "title": "Sri Chaitanya Saraswat Math: archived home page, 1995",
+      "url": "https://www.scsmath.com/retro/1995/sept/math/home.html",
+      "kind": "historical_registry"
+    },
+    "sd-succession": {
+      "title": "Śrīla Bhakti Rakṣaka Śrīdhara: Declaration of the Spiritual Succession",
+      "url": "https://scsmath.com/docs/successor.html",
+      "kind": "primary_document"
+    },
+    "rp-obituary": {
+      "title": "ISKCON News: Rupanuga Dasa, Early Disciple and ISKCON Pioneer, Departs",
+      "url": "https://iskconnews.org/rupanuga-dasa-early-disciple-and-iskcon-pioneer-departs/",
+      "kind": "official_obituary"
+    },
+    "rp-sannyasa-plan": {
+      "title": "Śrīla Prabhupāda: Letter to Satsvarūpa, 17 May 1972",
+      "url": "https://prabhupadabooks.com/letters/los_angeles/may/17/1972/satsvarupa",
+      "kind": "primary_letter"
+    },
+    "rp-sannyasa-lecture": {
+      "title": "Śrīla Prabhupāda: Sannyāsa initiation lecture, Los Angeles, 27 May 1972",
+      "url": "https://prabhupadabooks.com/classes/initiations/at_sannyasa_initiation/los_angeles/may/27/1972",
+      "kind": "primary_transcript"
+    },
+    "rp-1974-06-08": {
+      "title": "Śrīla Prabhupāda: Letter to Rūpānuga, Paris, 8 June 1974",
+      "url": "https://vedabase.io/en/library/letters/letter-to-rupanuga-49/",
+      "kind": "primary_letter"
+    },
+    "rp-damodara-1974-06-08": {
+      "title": "Śrīla Prabhupāda: Letter to Dāmodara, Paris, 8 June 1974",
+      "url": "https://vedabase.io/en/library/letters/letter-to-damodara-29/",
+      "kind": "primary_letter"
     }
   },
   "people": [
@@ -326,7 +361,8 @@
         "existingId": "sridhara"
       },
       "profile": {
-        "status": "research"
+        "status": "ready",
+        "route": "/disciples/bhakti-rakshak-sridhar"
       },
       "events": [
         {
@@ -344,7 +380,7 @@
           ],
           "status": "documented",
           "summary": {
-            "ru": "Дата рождения указана им самим и подтверждена публикацией матха. Названный в воспоминании день недели не совпадает с григорианским календарём; день недели не переносим как установленный факт. Место — Хапания.",
+            "ru": "Дата рождения указана им самим и подтверждена публикацией матха. Названный в воспоминании день недели не совпадает с григорианским календарём; поэтому день недели не указан. Место — Хапания.",
             "en": "His own recollection and the Math publication give the date of birth; the recollected weekday differs from the Gregorian calendar, so the weekday is not asserted. Place: Hāpāniyā.",
             "hi": "उनके अपने संस्मरण और मठ के प्रकाशन में जन्मतिथि दी गई है। संस्मरण में बताया गया वार ग्रेगोरियन कैलेंडर से मेल नहीं खाता, इसलिए वार निश्चित नहीं माना गया है। स्थान: हापानिया।",
             "bn": "তাঁর স্মৃতিচারণ ও মঠের প্রকাশনায় জন্মতারিখ দেওয়া হয়েছে। স্মৃতিচারণের বার গ্রেগরিয়ান পঞ্জিকার সঙ্গে মেলে না, তাই বার নির্দিষ্ট করা হয়নি। স্থান: হাপানিয়া।"
@@ -356,6 +392,25 @@
               "ru": "Хапания, Бардхаман, Бенгалия"
             }
           ]
+        },
+        {
+          "id": "sd-math-contact",
+          "type": "service",
+          "date": {
+            "value": "1923",
+            "precision": "year",
+            "role": "occurrence"
+          },
+          "sources": [
+            "sd-math"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "Made his first contact with the Gauḍīya Maṭha; full commitment to the mission came later.",
+            "ru": "Впервые познакомился с Гаудия Матхом; полностью посвятил себя миссии позже.",
+            "hi": "पहली बार गौड़ीय मठ के सम्पर्क में आए; मिशन के प्रति पूर्ण समर्पण बाद में हुआ।",
+            "bn": "প্রথম গৌড়ীয় মঠের সংস্পর্শে আসেন; মিশনের প্রতি পূর্ণ আত্মনিবেদন পরে হয়।"
+          }
         },
         {
           "id": "sd-initiation",
@@ -421,6 +476,64 @@
           "receivedName": "Bhakti Rakṣaka Śrīdhara"
         },
         {
+          "id": "sd-foundation",
+          "type": "service",
+          "date": {
+            "value": "1941",
+            "precision": "year",
+            "role": "occurrence"
+          },
+          "sources": [
+            "sd-foundation",
+            "sd-math"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "Founded Śrī Caitanya Sārasvata Maṭha in Navadvīpa.",
+            "ru": "Основал Шри Чайтанья Сарасвата Матх в Навадвипе.",
+            "hi": "नवद्वीप में श्री चैतन्य सारस्वत मठ की स्थापना की।",
+            "bn": "নবদ্বীপে শ্রীচৈতন্য সারস্বত মঠ প্রতিষ্ঠা করেন।"
+          }
+        },
+        {
+          "id": "sd-govinda-sannyasa",
+          "type": "service",
+          "date": {
+            "value": "1985-11-06",
+            "precision": "day",
+            "role": "occurrence"
+          },
+          "sources": [
+            "sd-succession"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "His own declaration records that he awarded sannyāsa to Bhakti Sundara Govinda Mahārāja.",
+            "ru": "В собственном заявлении указал, что дал санньясу Бхакти Сундаре Говинде Махараджу.",
+            "hi": "उनके अपने घोषणापत्र में भक्ति सुन्दर गोविन्द महाराज को संन्यास देने का उल्लेख है।",
+            "bn": "নিজের ঘোষণাপত্রে ভক্তিসুন্দর গোবিন্দ মহারাজকে সন্ন্যাস প্রদানের কথা উল্লেখ করেন।"
+          }
+        },
+        {
+          "id": "sd-succession",
+          "type": "service",
+          "date": {
+            "value": "1986-03-26",
+            "precision": "day",
+            "role": "occurrence"
+          },
+          "sources": [
+            "sd-succession"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "On Gaura Pūrṇimā, publicly entrusted the initiation responsibilities of his Maṭha to Bhakti Sundara Govinda Mahārāja.",
+            "ru": "В Гаура-пурниму публично передал обязанности по посвящению в своём матхе Бхакти Сундаре Говинде Махараджу.",
+            "hi": "गौर पूर्णिमा पर अपने मठ में दीक्षा देने की ज़िम्मेदारी सार्वजनिक रूप से भक्ति सुन्दर गोविन्द महाराज को सौंपी।",
+            "bn": "গৌরপূর্ণিমায় নিজের মঠে দীক্ষা প্রদানের দায়িত্ব প্রকাশ্যে ভক্তিসুন্দর গোবিন্দ মহারাজকে অর্পণ করেন।"
+          }
+        },
+        {
           "id": "sd-death",
           "type": "death",
           "date": {
@@ -456,7 +569,8 @@
         "sannyasaName": "Bhakti Cāru Svāmī"
       },
       "profile": {
-        "status": "research"
+        "status": "ready",
+        "route": "/disciples/bhakti-charu-swami"
       },
       "events": [
         {
@@ -485,6 +599,26 @@
               "ru": "Кути, Брахманбария, Бенгалия (ныне Бангладеш)"
             }
           ]
+        },
+        {
+          "id": "bc-mayapur",
+          "type": "service",
+          "date": {
+            "value": "1976",
+            "precision": "year",
+            "role": "occurrence"
+          },
+          "sources": [
+            "bc-official",
+            "bc-obituary"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "Joined the Māyāpur ISKCON community in the latter part of 1976.",
+            "ru": "Во второй половине 1976 года присоединился к общине ИСККОН в Маяпуре.",
+            "hi": "1976 के उत्तरार्ध में मायापुर के इस्कॉन समुदाय में शामिल हुए।",
+            "bn": "১৯৭৬ সালের দ্বিতীয়ার্ধে মায়াপুরের ইসকন আশ্রমে যোগ দেন।"
+          }
         },
         {
           "id": "bc-meeting",
@@ -608,6 +742,84 @@
               "ru": "Вриндаван"
             }
           ]
+        },
+        {
+          "id": "bc-gbc",
+          "type": "service",
+          "date": {
+            "value": "1987",
+            "precision": "year",
+            "role": "occurrence"
+          },
+          "sources": [
+            "bc-official",
+            "bc-obituary"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "Began serving on ISKCON’s Governing Body Commission and as an initiating spiritual teacher.",
+            "ru": "Вошёл в Руководящий совет ИСККОН и начал служение инициирующего духовного учителя.",
+            "hi": "इस्कॉन के शासी निकाय आयोग में सेवा और दीक्षा गुरु की भूमिका शुरू की।",
+            "bn": "ইসকনের পরিচালনা পর্ষদে এবং দীক্ষাগুরুর ভূমিকায় সেবা শুরু করেন।"
+          }
+        },
+        {
+          "id": "bc-film",
+          "type": "service",
+          "date": {
+            "value": "1995",
+            "precision": "year",
+            "role": "occurrence"
+          },
+          "sources": [
+            "bc-official"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "Began work on the television series Abhay Charan about the life and teachings of Śrīla Prabhupāda.",
+            "ru": "Начал работу над сериалом «Абхай Чаран» о жизни и учении Шрилы Прабхупады.",
+            "hi": "श्रील प्रभुपाद के जीवन और शिक्षाओं पर धारावाहिक अभय चरण का कार्य प्रारम्भ किया।",
+            "bn": "শ্রীল প্রভুপাদের জীবন ও শিক্ষাবিষয়ক অভয়চরণ ধারাবাহিকের কাজ শুরু করেন।"
+          }
+        },
+        {
+          "id": "bc-bengali",
+          "type": "service",
+          "date": {
+            "value": "1996",
+            "precision": "year",
+            "role": "occurrence"
+          },
+          "sources": [
+            "bc-official",
+            "bc-obituary"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The official biography records that his Bengali translation project was completed in the centenary year; the ISKCON obituary reports the major volumes already translated by 1995.",
+            "ru": "Официальная биография относит завершение проекта переводов на бенгали к столетию Шрилы Прабхупады; в сообщении ИСККОН основные тома были переведены уже к 1995 году.",
+            "hi": "आधिकारिक जीवनी के अनुसार बंगाली अनुवाद परियोजना श्रील प्रभुपाद के शताब्दी वर्ष में पूरी हुई; इस्कॉन के स्मृति-लेख में प्रमुख ग्रन्थों का अनुवाद 1995 तक बताया गया है।",
+            "bn": "আধিকারিক জীবনী অনুযায়ী শ্রীল প্রভুপাদের জন্মশতবর্ষে বাংলা অনুবাদ প্রকল্প সমাপ্ত হয়; ইসকনের স্মৃতিলেখে প্রধান গ্রন্থগুলি ১৯৯৫ সালের মধ্যেই অনূদিত বলে উল্লেখ আছে।"
+          }
+        },
+        {
+          "id": "bc-ujjain",
+          "type": "service",
+          "date": {
+            "value": "2005",
+            "precision": "year",
+            "role": "occurrence"
+          },
+          "sources": [
+            "bc-official"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "Started establishing the ISKCON centre in Ujjain.",
+            "ru": "Начал создание центра ИСККОН в Удджайне.",
+            "hi": "उज्जैन में इस्कॉन केन्द्र की स्थापना का काम शुरू किया।",
+            "bn": "উজ্জয়িনীতে ইসকন কেন্দ্র স্থাপনের কাজ শুরু করেন।"
+          }
         },
         {
           "id": "bc-death",
@@ -4414,7 +4626,8 @@
         "existingId": "madhava"
       },
       "profile": {
-        "status": "research"
+        "status": "ready",
+        "route": "/disciples/bhakti-dayita-madhava"
       },
       "events": [
         {
@@ -4609,6 +4822,155 @@
               "ru": "Калькутта"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "sp-0ea05ee4f71d34b5da1b1c1a",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Rūpānuga dāsa",
+        "ru": "Рупануга дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Rūpānuga",
+        "date": "1966-10",
+        "placeIndex": 1,
+        "sannyasaName": "Rūpānuga Gosvāmī"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "rp-meeting",
+          "type": "meeting",
+          "date": {
+            "value": "1966-10",
+            "precision": "month",
+            "role": "occurrence"
+          },
+          "sources": [
+            "rp-obituary"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "First met Śrīla Prabhupāda at Tompkins Square Park, New York.",
+            "ru": "Впервые встретил Шрилу Прабхупаду в парке Томпкинс-сквер в Нью-Йорке.",
+            "hi": "न्यूयॉर्क के टॉम्पकिन्स स्क्वायर पार्क में पहली बार श्रील प्रभुपाद से मिले।",
+            "bn": "নিউ ইয়র্কের টম্পকিন্স স্কোয়ার পার্কে শ্রীল প্রভুপাদের সঙ্গে প্রথম সাক্ষাৎ হয়।"
+          }
+        },
+        {
+          "id": "rp-first",
+          "type": "initiation-first",
+          "date": {
+            "value": "1966-10",
+            "precision": "month",
+            "role": "occurrence"
+          },
+          "sources": [
+            "rp-obituary"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "Received initiation later in October, following his encounter with Śrīla Prabhupāda. The precise day and ceremony location have not been independently established.",
+            "ru": "Получил посвящение в том же октябре, после встречи со Шрилой Прабхупадой. Точный день и место обряда пока отдельно не установлены.",
+            "hi": "श्रील प्रभुपाद से भेंट के बाद उसी अक्टूबर में दीक्षा मिली। संस्कार का ठीक दिन और स्थान स्वतंत्र रूप से निश्चित नहीं हैं।",
+            "bn": "শ্রীল প্রভুপাদের সঙ্গে সাক্ষাতের পর সেই অক্টোবরেই দীক্ষা লাভ করেন। অনুষ্ঠানের সঠিক দিন ও স্থান স্বাধীনভাবে প্রতিষ্ঠিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "unknown"
+        },
+        {
+          "id": "rp-gbc",
+          "type": "service",
+          "date": {
+            "value": "1970",
+            "precision": "year",
+            "role": "occurrence"
+          },
+          "sources": [
+            "rp-obituary"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "Selected for the original ISKCON Governing Body Commission.",
+            "ru": "Шрила Прабхупада включил его в первый состав Руководящего совета ИСККОН.",
+            "hi": "श्रील प्रभुपाद ने उन्हें इस्कॉन के प्रथम शासी निकाय आयोग में चुना।",
+            "bn": "শ্রীল প্রভুপাদ তাঁকে ইসকনের প্রথম পরিচালনা পর্ষদে মনোনীত করেন।"
+          }
+        },
+        {
+          "id": "rp-sannyasa",
+          "type": "sannyasa-received",
+          "date": {
+            "value": "1972-05-27",
+            "precision": "day",
+            "role": "occurrence"
+          },
+          "sources": [
+            "rp-sannyasa-plan",
+            "rp-sannyasa-lecture",
+            "rp-obituary"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "Accepted sannyāsa from Śrīla Prabhupāda in Los Angeles. The letter names him among those scheduled for the 27 May rite; the dated lecture and official obituary corroborate the occasion.",
+            "ru": "Принял санньясу от Шрилы Прабхупады в Лос-Анджелесе. В письме он назван среди участников обряда 27 мая; датированная лекция и памятная публикация ИСККОН подтверждают это событие.",
+            "hi": "लॉस एंजिलिस में श्रील प्रभुपाद से संन्यास लिया। पत्र में 27 मई के संस्कार के लिए उनका नाम है; तिथि सहित व्याख्यान और इस्कॉन का स्मृति-लेख इस अवसर की पुष्टि करते हैं।",
+            "bn": "লস অ্যাঞ্জেলেসে শ্রীল প্রভুপাদের কাছে সন্ন্যাস গ্রহণ করেন। চিঠিতে ২৭ মে অনুষ্ঠানের জন্য তাঁর নাম রয়েছে; তারিখসহ বক্তৃতা ও ইসকনের স্মৃতিলেখ অনুষ্ঠানটি সমর্থন করে।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "personal",
+          "places": [
+            {
+              "role": "ceremony",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес"
+            }
+          ]
+        },
+        {
+          "id": "rp-left",
+          "type": "sannyasa-left",
+          "date": {
+            "value": "1974-06-08",
+            "precision": "day",
+            "role": "source_date"
+          },
+          "sources": [
+            "rp-1974-06-08",
+            "rp-damodara-1974-06-08",
+            "rp-obituary"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "By 8 June 1974 he had resumed householder life. Śrīla Prabhupāda’s letters directed him to continue preaching and serving in that āśrama. The precise transition day is not established.",
+            "ru": "К 8 июня 1974 года вернулся к семейному ашраму. В письмах Шрила Прабхупада наставил его продолжать проповедь и служение в этом ашраме. Точный день перехода не установлен.",
+            "hi": "8 जून 1974 तक गृहस्थ आश्रम में लौट आए थे। श्रील प्रभुपाद ने पत्रों में उसी आश्रम में प्रचार और सेवा जारी रखने का निर्देश दिया। परिवर्तन का ठीक दिन ज्ञात नहीं है।",
+            "bn": "৮ জুন ১৯৭৪-এর মধ্যে গৃহস্থ আশ্রমে ফিরে এসেছিলেন। শ্রীল প্রভুপাদ চিঠিতে সেই আশ্রমে প্রচার ও সেবা চালিয়ে যাওয়ার নির্দেশ দেন। পরিবর্তনের সঠিক দিন জানা যায়নি।"
+          }
+        },
+        {
+          "id": "rp-death",
+          "type": "death",
+          "date": {
+            "value": "2026-09-03",
+            "precision": "day",
+            "role": "occurrence"
+          },
+          "sources": [
+            "rp-obituary"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "Departed on 3 September 2026, according to ISKCON News.",
+            "ru": "Ушёл 3 сентября 2026 года, о чём сообщило ISKCON News.",
+            "hi": "इस्कॉन न्यूज़ के अनुसार 3 सितंबर 2026 को तिरोभाव हुआ।",
+            "bn": "ইসকন নিউজ অনুযায়ী ৩ সেপ্টেম্বর ২০২৬ তিরোভাব হয়।"
+          }
         }
       ]
     }

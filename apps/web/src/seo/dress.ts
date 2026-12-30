@@ -7,6 +7,7 @@
 import { ORIGIN } from "../routes";
 import { DHAMA_NAME, SECTIONS, sectionOf, sitePage } from "../dhama/pages";
 import { personaAt } from "../dhama/persons/address";
+import discipleProfiles from "../dhama/disciples/profiles.json";
 import { BOOK_NAME, bookAt, bookFiles } from "../dhama/book/address";
 import { ACHARYAS, KINDS, WORKS, worksAt } from "../library/acharya/works";
 import { titleOf } from "../library/acharya/native";
@@ -40,6 +41,7 @@ function road(bare: string, l: Lang, title: string): [name: string, bare: string
 }
 /** О чём страница: личность, книга, труд. Книги библиотеки ставят свои данные сами (library/seo.ts). */
 function subject(path: string, l: Lang, s: Seen): Ld | null {
+  const profile = discipleProfiles.find(p=>"/"+p.slug===split(path).bare); if(profile) return {"@type":"Person",name:profile.name[l],alternateName:Object.values(profile.name).filter(x=>x!==profile.name[l]),url:abs(path),description:s.about};
   const hit = personaAt(path); if (hit?.kind === "page") {
     const h = hit.head, names = [...new Set(Object.values(h.name).concat(Object.values(h.short)))].filter((x) => x !== h.name[hit.lang]);
     return { "@type": sitePage(h.slug)?.under === "lineage" ? "Person" : "Thing", name: h.name[hit.lang], alternateName: names, image: s.image, url: abs(path), description: s.about };

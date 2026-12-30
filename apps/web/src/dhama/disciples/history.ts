@@ -12,7 +12,7 @@ type Texts = [string, string, string, string];
 const col: Record<Lang, number> = {en:0,ru:1,hi:2,bn:3};
 const say = (l: Lang, words: Texts) => words[col[l]];
 const labels: Record<string, Texts> = {
- chronology:["Documented chronology","Подтверждённая хронология","स्रोत-आधारित जीवनक्रम","নথিভুক্ত জীবনক্রম"],
+ chronology:["Documented chronology","Хронология по источникам","स्रोत-आधारित जीवनक्रम","নথিভুক্ত জীবনক্রম"],
  birth:["Birth","Рождение","जन्म","আবির্ভাব"],
  death:["Departure","Уход","तिरोभाव","তিরোভাব"],
  meeting:["Meeting the teacher","Встреча с учителем","गुरु से भेंट","গুরুর সঙ্গে সাক্ষাৎ"],
@@ -26,6 +26,7 @@ const labels: Record<string, Texts> = {
  letter:["Letter date, not ceremony date","Дата письма, не обряда","पत्र की तिथि, संस्कार की नहीं","চিঠির তারিখ, অনুষ্ঠানের নয়"],
  disputed:["Sources differ","Источники расходятся","स्रोतों में मतभेद","সূত্রে মতভেদ"],
  partial:["Partially established","Установлено частично","आंशिक पुष्टि","আংশিকভাবে প্রতিষ্ঠিত"],
+ sourceDate:["Document date; exact event date not established","Дата документа; точный день события не установлен","दस्तावेज़ की तिथि; घटना का सही दिन अज्ञात","নথির তারিখ; ঘটনার সঠিক দিন অজানা"],
  approximate:["Reported period","Указанный период","उल्लिखित अवधि","উল্লিখিত সময়কাল"],
  noDate:["Date not established","Дата не установлена","तिथि अज्ञात","তারিখ অজানা"],
  guru:["Initiating teacher","Посвящающий учитель","दीक्षा गुरु","দীক্ষাগুরু"],
@@ -84,7 +85,7 @@ export function spHistoryId(row: RosterRow): string | undefined {
 function date(l:Lang,v?:string|null) {
  if(!v) return say(l,labels.noDate);
  const precision=v.length, date=new Date(v+(precision===4?"-01-01":precision===7?"-01":"")+"T12:00:00Z");
- return Number.isFinite(+date)?new Intl.DateTimeFormat(l,{year:"numeric",...(precision>=7?{month:"long"}:{}),...(precision===10?{day:"numeric"}:{}),timeZone:"UTC"}).format(date):v;
+ return Number.isFinite(+date)?new Intl.DateTimeFormat(l,{numberingSystem:"latn",year:"numeric",...(precision>=7?{month:"long"}:{}),...(precision===10?{day:"numeric"}:{}),timeZone:"UTC"}).format(date):v;
 }
 function display(p:Person|undefined,l:Lang) {
  if(!p)return undefined;
@@ -104,14 +105,16 @@ function display(p:Person|undefined,l:Lang) {
    if(!value)throw Error("История: нет перевода места "+place.en+" "+l);
    details.push([say(l,labels[place.role==="birth"?"birthplace":place.role==="death"?"deathplace":place.role]??labels.reported_location),value]);
   }
-  const badges=[dt.role==="letter_written"?say(l,labels.letter):dt.role==="reported_period"?say(l,labels.approximate):"",e.status==="conflicting"?say(l,labels.disputed):e.status==="partial"?say(l,labels.partial):""].filter(Boolean);
+  const badges=[dt.role==="letter_written"?say(l,labels.letter):dt.role==="reported_period"?say(l,labels.approximate):dt.role==="source_date"?say(l,labels.sourceDate):"",e.status==="conflicting"?say(l,labels.disputed):e.status==="partial"?say(l,labels.partial):""].filter(Boolean);
   const when=dt.precision==="conflict"?(e.dateClaims??[]).map(c=>date(l,c.value)).join(" / "):date(l,dt.value)+(dt.end?" – "+date(l,dt.end):"");
   const sources=e.sources.map(id=>{const s=(pilot.sources as Record<string,{title:string,url:string}>)[id]; if(!s||!s.url.startsWith("https://"))throw Error("История: источник "+id);return {title:s.title,url:s.url};});
-  return {title:say(l,labels[label]??labels.other),date:when,badges,summary:typeset(summary,l),details:details.map(([k,v])=>[typeset(k,l),typeset(v,l)]),sources,order:dt.value??e.dateClaims?.[0]?.value??"9999"};
+  return {title:say(l,labels[label]??labels.other),date:when,badges,summary:typeset(summary.replace(/[০-৯]/g,c=>String("০১২৩৪৫৬৭৮৯".indexOf(c))),l),details:details.map(([k,v])=>[typeset(k,l),typeset(v,l)]),sources,order:dt.value??e.dateClaims?.[0]?.value??"9999"};
  }).sort((a,b)=>a.order.localeCompare(b.order));
- const route=p.profile.status==="existing" && p.profile.route?near(l,p.profile.route):undefined;
- const name=p.roster.sannyasaName ? typeset(l==="en"?p.name.en:l==="ru"?p.name.ru:native(p.name.en,l),l):undefined;
+ const route=["existing","ready","published"].includes(p.profile.status) && p.profile.route?near(l,p.profile.route):undefined;
+ const name=p.roster.sannyasaName && p.name.en===p.roster.sannyasaName ? typeset(l==="en"?p.name.en:l==="ru"?p.name.ru:native(p.name.en,l),l):undefined;
  return {rows,route,name};
 }
 export function spHistory(row:RosterRow,l:Lang){const id=spHistoryId(row);return display(id?people.get(id):undefined,l);}
 export function bstHistory(id:string,l:Lang){const x=bstId.get(id);return display(x?people.get(x):undefined,l);}
+
+export function profileHistory(id:string,l:Lang){const person=people.get(id);if(!person||!["ready","published"].includes(person.profile.status))throw Error("История: профиль не готов "+id);const birth=person.events.find(e=>e.type==="birth")?.date.value,death=person.events.find(e=>e.type==="death")?.date.value;const history=display(person,l);if(!history||!birth||!death)throw Error("История: нет дат жизни "+id);return { ...history,route:undefined,years:birth.slice(0,4)+"–"+death.slice(0,4)};}

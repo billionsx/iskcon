@@ -148,3 +148,27 @@ blockquote footer { margin-top: 24px; color: var(--d-ink-2); font-size: var(--t-
 #who .history-empty { margin-top: 16px; }
 
 html:not([data-theme="light"]) #who :is(.history-sources a,.history-profile) { color: #2997ff; gap: 4px; }
+/* Исторические страницы: имя и годы прежде подробностей; без неподтверждённых портретов. */
+.profile-main { max-width: var(--column); margin-inline: auto; padding-inline: var(--side); }
+.profile-hero { text-align: center; padding-block: var(--section); }
+.profile-eyebrow, .profile-years { color: var(--d-ink-2); font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); }
+.profile-hero h1 { margin-block: var(--l-note); font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
+.profile-intro { margin: var(--l-body) auto; max-width: 36em; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+.profile-teacher { display: inline-block; min-height: 44px; max-width: 100%; padding-block: 12px; text-wrap: balance; color: #2997ff; text-decoration: none; }
+.profile-teacher:hover { text-decoration: underline; }
+.profile-main #chronology { max-width: 780px; margin-inline: auto; }
+.profile-main .disciple-history h2 { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); margin-bottom: var(--l-body); }
+.profile-main .disciple-history ol { list-style: none; padding: 0; }
+.profile-main .disciple-history li { padding-block: var(--l-title2); border-top: .5px solid var(--line); }
+.profile-main .history-heading { margin-bottom: var(--l-note); }
+.profile-main .history-heading h3 { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); }
+.profile-main .history-date, .profile-main .history-badge { display: block; color: var(--d-ink-2); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
+.profile-main .history-badge { margin-bottom: var(--l-note); }
+.profile-main .history-fields { margin-block: var(--l-body); }
+.profile-main .history-fields div { padding-block: 8px; }
+.profile-main .history-fields dt { color: var(--d-ink-2); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
+.profile-main .history-fields dd { margin: 0; }
+.profile-main .history-sources { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.profile-main .history-sources a { display: inline-flex; align-items: center; max-width: 100%; overflow-wrap: anywhere; min-height: 44px; gap: 4px; color: #2997ff; }
+.profile-return { text-align: center; padding-block: var(--section); }
+@media (min-width: 735px) { .profile-main .history-fields { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--l-title2); } }
