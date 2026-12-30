@@ -41,7 +41,7 @@ import { libraryAt, libraryKey, libraryPdf } from "./src/library/server";
 import { HINT, isOpen, pack, robots } from "./src/seo/policy";
 import { ldTag } from "./src/seo/dress";
 import { fillLibrary, lead } from "./src/library/seo";
-import { pre, wordsAt } from "./src/seo/pre";
+import { pre, shareOf, early, wordsAt } from "./src/seo/pre";
 import { sitemapAt } from "./src/seo/sitemap";
 import { fill as fillWork, firstWords, textHtml, worksAt, type Text as WorkText } from "./src/library/acharya/works";
 
@@ -638,7 +638,7 @@ function ogFor(url: URL): OG {
       description: ru
         ? "Маленький странствующий храм, где встречаются два океана любви к Богу: игры Шримати Радхарани и Кришны и игры Гауранги Махапрабху."
         : "A small traveling temple where two oceans of divine love meet: the pastimes of Śrīmatī Rādhārāṇī and Kṛṣṇa and the pastimes of Gaurāṅga Mahāprabhu.",
-      image: origin + "/media/site/9f5feb0637d2f6c112c6.png",
+      image: origin + shareOf(""),
       url: ru ? origin + "/ru" : origin + "/",
       locale: ru ? "ru_RU" : "en_US",
       twins: [["en", origin + "/"], ["ru", origin + "/ru"], ["x-default", origin + "/"]],
@@ -650,7 +650,7 @@ function ogFor(url: URL): OG {
     const title = x ? x.title[k] : sitePage(part.slug)!.name[k];
     const description = x ? x.say[k] : ["Mahābhāva Dhāma is a humble offering of ISKCON devotees to Śrīla Prabhupāda, the Ācārya of the unprecedented wave of Gaurāṅga-līlā.", "Махабхава Дхама — смиренное подношение преданных ИСККОН Шриле Прабхупаде, Ачарье беспрецедентной волны Гауранга Лилы."][k];
     const en = origin + ROUTES.part(part.slug), own = origin + ROUTES.part(part.slug, true);
-    return { title: `${title}. ${DHAMA_NAME}`, description, image: origin + (x?.image ?? "/media/sp/arms-l.webp"), url: part.ru ? own : en, locale: part.ru ? "ru_RU" : "en_US", twins: [["en", en], ["ru", own], ["x-default", en]] };
+    return { title: `${title}. ${DHAMA_NAME}`, description, image: origin + shareOf(part.slug), url: part.ru ? own : en, locale: part.ru ? "ru_RU" : "en_US", twins: [["en", en], ["ru", own], ["x-default", en]] };
   }
   const sec = segs[0] ? OG_SECTIONS["/" + segs[0]] : undefined;
   return {
@@ -4014,12 +4014,13 @@ export default {
     if (ct.includes("text/html")) {
       const og = await ogForEntity(url, env, ogFor(url));
       /* Слова презентации для тех, кто скриптов не запускает: src/seo/pre.ts, собирает tools/seo/text.cjs. */
-      const words = isOpen(url.pathname) ? await env.ASSETS.fetch(new Request(url.origin + wordsAt(url.pathname === "/mahabhava" ? "/" : url.pathname))).then(async (r) => { const t = r.ok ? await r.text() : ""; return t.startsWith("<h1>") ? t : ""; }) : "";
+      const shown = isOpen(url.pathname) && !url.search.includes("pdf"), at = url.pathname === "/mahabhava" ? "/" : url.pathname, own = async (p: string) => { const r = await env.ASSETS.fetch(new Request(url.origin + p)).catch(() => null), t = r?.ok ? await r.text() : ""; return t.includes("<!doctype") ? "" : t; };
+      const [words, files] = shown ? await Promise.all([own(wordsAt(at)), own("/seo/files.json")]) : ["", ""];
       const transformed = new HTMLRewriter()
         .on("#root", { element(el: Element) { if (words) el.setInnerContent(pre(url.pathname, words), { html: true }); } })
         .on("html", { element(el: Element) { if (og.locale === "en_US") el.setAttribute("lang", "en"); } })
         .on("title", new TitleRewriter(og.title))
-        .on("head", new HeadInjector(ogTagsHtml(og)))
+        .on("head", new HeadInjector(ogTagsHtml(og) + early(at, words, files)))
         .transform(res);
       const out = new Response(transformed.body, transformed);
       out.headers.set("X-Robots-Tag", NOINDEX);

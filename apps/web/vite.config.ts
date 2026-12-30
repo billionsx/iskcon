@@ -73,7 +73,14 @@ function disciples(): Plugin {
 
 /** Слова презентации без скриптов: для поисковика, мессенджера и читателя, у которого скрипты не работают. */
 function words(): Plugin {
-  return { name: "seo-words", apply: "build", closeBundle() { execFileSync(process.execPath, [resolve(process.cwd(), "../../tools/seo/text.cjs"), resolve(process.cwd(), "dist")], { stdio: "inherit" }); } };
+  return { name: "seo-words", apply: "build", generateBundle(_, bundle) {
+    /* файлы страницы презентации: их цепочку браузер иначе узнаёт шаг за шагом (src/seo/pre.ts → early) */
+    const chunks = Object.values(bundle).filter((c) => c.type === "chunk"), by = (end: string) => chunks.find((c) => c.facadeModuleId?.endsWith(end) || c.moduleIds.some((m) => m.endsWith(end))), js = new Set<string>(), css = new Set<string>();
+    const entry = new Set<string>(), walk = (f: string, to: Set<string>) => { if (to.has(f)) return; to.add(f); const c = bundle[f]; if (c?.type === "chunk") { for (const x of (c as { viteMetadata?: { importedCss?: Set<string> } }).viteMetadata?.importedCss ?? []) if (to === js) css.add(x); c.imports.forEach((x) => walk(x, to)); } };
+    const first = chunks.find((c) => c.isEntry && c.name === "index"), show = by("src/dhama/MahabhavaShow.tsx"), page = by("src/ContentDetailPage.tsx"), en = by("src/dhama/en.json"); if (!first || !show || !page || !en) throw new Error("seo-words: не найдены файлы презентации");
+    walk(first.fileName, entry); walk(page.fileName, js); walk(show.fileName, js);
+    this.emitFile({ type: "asset", fileName: "seo/files.json", source: JSON.stringify({ js: [...js].filter((x) => !entry.has(x)), css: [...css], tongue: { en: [en.fileName] } }) });
+  }, closeBundle() { execFileSync(process.execPath, [resolve(process.cwd(), "../../tools/seo/text.cjs"), resolve(process.cwd(), "dist")], { stdio: "inherit" }); } };
 }
 
 /** Сторож пустого экрана (src/ui/guard.js): первым в шапке index.html и library.html, внутри страницы, а не отдельным файлом. */

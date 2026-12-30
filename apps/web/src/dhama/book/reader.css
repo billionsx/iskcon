@@ -39,7 +39,8 @@ main:focus, dialog:focus { outline: 0; }
 .front p + p { margin-top: 2em; font-style: italic; }
 .part { text-align: center; }
 .part .nth { color: var(--dim); }
-.part h1 { margin: .35em 0 1.4em; font-size: 1.9em; line-height: 1.15; font-weight: 600; text-wrap: balance; -webkit-hyphens: manual; hyphens: manual; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.part h2 { margin: .35em 0 1.4em; font-size: 1.9em; line-height: 1.15; font-weight: 600; text-wrap: balance; -webkit-hyphens: manual; hyphens: manual; }
 .part blockquote { -webkit-hyphens: manual; hyphens: manual; margin: 0 auto; max-width: 27em; font-style: italic; text-wrap: pretty; }
 .part footer { margin-top: 1em; font-style: normal; color: var(--dim); text-wrap: balance; }
 .after p { text-align: center; -webkit-hyphens: manual; hyphens: manual; text-wrap: pretty; margin: 0 auto; max-width: 27em; } .after p + p { margin-top: 1.4em; } .after .wish { font-style: italic; font-size: 1.25em; }

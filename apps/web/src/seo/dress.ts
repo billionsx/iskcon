@@ -71,7 +71,7 @@ export function dress(look: HTMLRewriter, path: string, hint: Hint): void {
   const { t } = split(path), ogs = Object.keys(twins).map((x) => TONGUES.find((y) => y.tag === x)!.og), take = (k: keyof Seen) => ({ element(el: Element) { seen[k] ||= un(el.getAttribute("content") ?? ""); } });
   look.on("head > title", { text(x: { text: string }) { seen.title += x.text; } })
     .on('meta[name="description"]', take("about")).on('meta[property="og:image"]', take("image"))
-    .on('link[rel="canonical"]', drop).on("link[hreflang]", drop).on('meta[property^="og:locale"]', drop)
+    .on('link[rel="canonical"]', drop).on("link[hreflang]", drop).on('meta[property^="og:locale"]', drop).on('meta[property^="og:image:"]', drop)
     .on("head", { element(el: Element) { (el as unknown as { onEndTag(f: (end: { before(s: string, o: { html: boolean }): void }) => void): void }).onEndTag((end) => {
       seen.title = un(seen.title).trim();
       const langs = Object.entries(twins).length > 1 ? [...Object.entries(twins), ["x-default", first]] : [];
@@ -79,6 +79,8 @@ export function dress(look: HTMLRewriter, path: string, hint: Hint): void {
         `<link rel="canonical" href="${esc(abs(path))}">`,
         ...langs.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${esc(abs(p))}">`),
         `<meta property="og:locale" content="${t.og}">`, ...ogs.filter((x) => x !== t.og).map((x) => `<meta property="og:locale:alternate" content="${x}">`),
+        /* снимки превью всех открытых страниц одного размера: persona/share, share/, книга */
+        ...(/\/share[-/.]/.test(seen.image) ? [`<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`] : []),
         `<meta property="og:image:alt" content="${esc(short(seen.title))}">`,
         ldTag(graph(path, seen, hint.way)),
       ].join(""), { html: true });

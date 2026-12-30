@@ -39,6 +39,7 @@ function html(canon) {
   };
   return { w, go };
 }
+const HERO_TALL = /HERO_TALL = "([^"]+)"/.exec(fs.readFileSync(D + "MahabhavaShow.tsx", "utf8"))[1];
 /** Одна страница: заголовок, вступление, сцены по порядку. */
 function page(o, blocks, slug, prefix) {
   const { lang, canon, show } = o, en = lang.english(), made = lang.tr(lang.inRussian(() => show.build(structuredClone(blocks), slug))), { w, go } = html(canon), x = made.extras ?? {};
@@ -46,7 +47,9 @@ function page(o, blocks, slug, prefix) {
   const h1 = slug ? beside?.title ?? plot?.ch ?? PG.DHAMA_PARTS[part]?.title[k] : `ISKCON ${PG.DHAMA_NAME}`, say = slug ? beside?.say ?? plot?.say : [x.eyebrow, x.slogan, made.lead].filter(Boolean).join("\n");
   const body = made.scenes.filter((s) => s.t !== "enter" && s.t !== "instagram").map((s) => (s.t === "chronicle" ? "" : go(s, "", 0)));
   if (slug === "companions" && x.visitors) body.push(go(x.visitors, "visitors", 0));
-  void en; return `<h1>${w(h1)}</h1>${String(say ?? "").split("\n").filter(Boolean).map((s) => `<p>${w(s)}</p>`).join("")}${body.join("")}`;
+  /* первый снимок главной: браузер берёт его сразу (src/seo/pre.ts → early) */
+  const LITE = load(js("lite.ts"), () => ({})), tall = x.hero_tall ?? HERO_TALL, hero = !slug && made.hero ? `<!--hero ${x.hero_tall ? tall : LITE.sharp(made.hero)} ${LITE.sharp(tall)}-->` : "";
+  void en; return `${hero}<h1>${w(h1)}</h1>${String(say ?? "").split("\n").filter(Boolean).map((s) => `<p>${w(s)}</p>`).join("")}${body.join("")}`;
 }
 (async () => {
   const out = process.argv[2]; if (!out) throw new Error("нужна папка"); let live;

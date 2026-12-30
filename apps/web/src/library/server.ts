@@ -14,8 +14,8 @@ export interface LibBook { id: string; slug: string; title: Pair; about: Pair; y
 export interface Side { root: string; books: LibBook[]; ready: Record<Lang, Record<string, { rev: string; in?: string }>>; name: Pair; image: string }
 /** Полки: у каждой свой корень, каталог и счёт готовых книг. */
 const SIDES: Side[] = [
-  { root: "/prabhupada-books", books: catalog.books as unknown as Side["books"], ready: readyJson as Side["ready"], name: { en: "Books by Śrīla Prabhupāda", ru: "Книги Шрилы Прабхупады" }, image: "/media/sp/arms-l.webp" },
-  { root: "/acharya-books", books: acharyaCatalog.books as unknown as Side["books"], ready: acharyaReady as Side["ready"], name: acharyaCatalog.name, image: "/media/library/covers/en/bvbhagavat.jpg" },
+  { root: "/prabhupada-books", books: catalog.books as unknown as Side["books"], ready: readyJson as Side["ready"], name: { en: "Books by Śrīla Prabhupāda", ru: "Книги Шрилы Прабхупады" }, image: "/share/prabhupada-books.jpg" },
+  { root: "/acharya-books", books: acharyaCatalog.books as unknown as Side["books"], ready: acharyaReady as Side["ready"], name: acharyaCatalog.name, image: "/media/persona/bhaktivinoda/share-en.jpg" },
 ];
 const BOOKS = SIDES.flatMap((s) => s.books.map((b) => ({ ...b, side: s })));
 const SITE = "Mahābhāva Dhāma";
@@ -46,7 +46,7 @@ export function libraryAt(path: string): { page?: LibPage; move?: string } | nul
   if (!b || !READY[lang][b.id]) return { move: b && READY[other][b.id] ? `${base(other)}/${slug}` : base(lang) };
   const at = (l: Lang) => (READY[l][b.id] ? `${base(l)}/${rest}` : base(l));
   const deep = rest !== slug, own = !READY[lang][b.id].in && !!placeAt(path);   // главу и стих открываем там, где текст на языке страницы
-  return make(!deep || own, `${b.title[lang]}. ${SITE}`, b.about[lang], `/media/library/covers/${lang}/${b.id}.jpg`, at("en"), at("ru"), (["en", "ru"] as const).filter((l) => READY[l][b.id]));
+  return make(!deep || own, `${b.title[lang]}. ${SITE}`, b.about[lang], `/share/books/${lang}-${b.id}.jpg`, at("en"), at("ru"), (["en", "ru"] as const).filter((l) => READY[l][b.id]));
 }
 
 /** Полки и открытые книги: тег языка → адрес. Для карты сайта. */
