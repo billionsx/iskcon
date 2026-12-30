@@ -25,8 +25,7 @@ export const shareOf = (slug: string): string => `/share/${slug === "" ? "home" 
 export function early(path: string, words: string, files: string): string {
   if (!words || !files) return "";
   let f: { js: string[]; css: string[]; tongue: Record<string, string[]> }; try { f = JSON.parse(files); } catch { return ""; }
-  const hero = /^<!--hero (\S+) (\S+)-->/.exec(words), { t } = split(path);
-  return (hero ? `<link rel="preload" as="image" href="${hero[1]}" media="(min-aspect-ratio: 4001/5000)" fetchpriority="high"><link rel="preload" as="image" href="${hero[2]}" media="(max-aspect-ratio: 4/5)" fetchpriority="high">` : "")
-    + `<link rel="preload" as="fetch" crossorigin href="/api/content/detail?slug=-mahabhava">`
+  const { t } = split(path);
+  return `<link rel="preload" as="fetch" crossorigin href="/api/content/detail?slug=-mahabhava">`
     + [...f.js, ...(f.tongue[t.tag] ?? [])].map((x) => `<link rel="modulepreload" crossorigin href="/${x}">`).join("") + f.css.map((x) => `<link rel="preload" as="style" crossorigin href="/${x}">`).join("");
 }
