@@ -58,6 +58,7 @@ def main():
         else:
             matched=[x for x in people if x[0]==a['spiritualName'] and x[3]==a['date'] and x[4]==a['placeIndex']
                 and (not a.get('letterDate') or x[5].get('l')==a['letterDate'])
+                and (not a.get('secondLetterDate') or ((x[5].get('s2') or ['',''])[0]==a['secondLetterDate'] and (x[5].get('s2') or ['',''])[1]=='l'))
                 and (not a.get('sannyasaName') or (x[5].get('s3') or ['','',''])[2]==a['sannyasaName'])]
             need(p['teacher']=='srila-prabhupada',pid+' — не тот учитель')
         need(len(matched)==1,pid+' — якорь прежнего списка неоднозначен')
@@ -74,7 +75,9 @@ def main():
             if dt['precision']=='conflict':
                 need(e['status']=='conflicting' and len(e.get('dateClaims',[]))>=2,eid+' — разногласие требует двух показаний')
             if e['type']=='letter-acceptance':
-                need(dt['role']=='letter_written' and e.get('method')=='correspondence',eid+' — нельзя назвать дату письма датой обряда')
+                need(dt['role']=='letter_written' and e.get('method') in ('correspondence','representative'),eid+' — нельзя назвать дату письма датой обряда')
+                need(e.get('initiationStage') in ('first','second','third','unspecified'),eid+' — стадия письма')
+                if e.get('method')=='representative':need(bool(e.get('authorizedRepresentative')) and e.get('methodStatus')=='authorized-not-confirmed-performed',eid+' — порученный обряд не равен проведённому')
                 need(not any(x['role']=='ceremony' for x in e.get('places',[])),eid+' — место обряда не подтверждено одним письмом')
             if e['type'].startswith('initiation-') or e['type']=='sannyasa-received':
                 need(bool(e.get('guru')) and bool(e.get('method')),eid+' — учитель/способ должны быть явно указаны или неизвестны')

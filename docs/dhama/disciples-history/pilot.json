@@ -81,6 +81,11 @@
       "title": "SCSMath International: Remembering Śrīla Guru Mahārāja (2)",
       "url": "https://scsmathinternational.com/guidance/2021/210402-2RememberingSrilaGuruMaharaj.php",
       "kind": "institutional_recollection"
+    },
+    "hd-1975-12-11": {
+      "title": "Śrīla Prabhupāda: letter to Hṛdayānanda, Vṛndāvana, 11 December 1975",
+      "url": "https://vedabase.io/en/library/letters/letter-to-hrdayananda-24/",
+      "kind": "primary_letter"
     }
   },
   "people": [
@@ -603,6 +608,1325 @@
               "en": "Buffalo Temple",
               "ru": "Храм в Буффало"
             }
+          ],
+          "initiationStage": "first"
+        }
+      ]
+    },
+    {
+      "id": "sp-0308fc0df65b1cb1b4d64eed",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Śrīvatsa dāsa",
+        "ru": "Шриватса дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Śrīvatsa",
+        "date": "1975-12",
+        "placeIndex": 95,
+        "letterDate": "1975-12-11"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-0308fc0df65b1cb1b4d64eed-letter-1975-12-11-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1975-12-11",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1975-12-11"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмом от 11 декабря Шрила Прабхупада подтвердил принятие в ученики; Хридаянанде Свами поручил организовать огненный обряд и прочитать мантру на чётках. Указана группа кандидатов, а не место личного обряда. День и факт проведения местного обряда отдельно не установлены.",
+            "en": "In the letter of 11 December, Śrīla Prabhupāda accepted the person as a disciple and authorized Hṛdayānanda Svāmī to arrange a fire ceremony and chant on the beads. The geographic group is not a personal ceremony place. The local rite date and performance are not separately established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Brazil",
+              "ru": "Бразилия"
+            }
+          ],
+          "receivedName": "Śrīvatsa dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-f4fda91a688db638dc1469d7",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Jagajjaitra dāsa",
+        "ru": "Джагаджджайтра дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Jagajjaitra",
+        "date": "1975-12",
+        "placeIndex": 95,
+        "letterDate": "1975-12-11"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-f4fda91a688db638dc1469d7-letter-1975-12-11-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1975-12-11",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1975-12-11"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмом от 11 декабря Шрила Прабхупада подтвердил принятие в ученики; Хридаянанде Свами поручил организовать огненный обряд и прочитать мантру на чётках. Указана группа кандидатов, а не место личного обряда. День и факт проведения местного обряда отдельно не установлены.",
+            "en": "In the letter of 11 December, Śrīla Prabhupāda accepted the person as a disciple and authorized Hṛdayānanda Svāmī to arrange a fire ceremony and chant on the beads. The geographic group is not a personal ceremony place. The local rite date and performance are not separately established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Brazil",
+              "ru": "Бразилия"
+            }
+          ],
+          "receivedName": "Jagajjaitra dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-ebff993a90d6d37a96b6eb3a",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Kālanemihā dāsa",
+        "ru": "Каланемиха дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Kālanemihā",
+        "date": "1975-12",
+        "placeIndex": 95,
+        "letterDate": "1975-12-11"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-ebff993a90d6d37a96b6eb3a-letter-1975-12-11-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1975-12-11",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1975-12-11"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмом от 11 декабря Шрила Прабхупада подтвердил принятие в ученики; Хридаянанде Свами поручил организовать огненный обряд и прочитать мантру на чётках. Указана группа кандидатов, а не место личного обряда. День и факт проведения местного обряда отдельно не установлены.",
+            "en": "In the letter of 11 December, Śrīla Prabhupāda accepted the person as a disciple and authorized Hṛdayānanda Svāmī to arrange a fire ceremony and chant on the beads. The geographic group is not a personal ceremony place. The local rite date and performance are not separately established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Brazil",
+              "ru": "Бразилия"
+            }
+          ],
+          "receivedName": "Kālanemihā dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-c2b8b1c67827d6866b33501e",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Anantakīrti dāsa",
+        "ru": "Анантакирти дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Anantakīrti",
+        "date": "1975-12",
+        "placeIndex": 95,
+        "letterDate": "1975-12-11"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-c2b8b1c67827d6866b33501e-letter-1975-12-11-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1975-12-11",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1975-12-11"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмом от 11 декабря Шрила Прабхупада подтвердил принятие в ученики; Хридаянанде Свами поручил организовать огненный обряд и прочитать мантру на чётках. Указана группа кандидатов, а не место личного обряда. День и факт проведения местного обряда отдельно не установлены.",
+            "en": "In the letter of 11 December, Śrīla Prabhupāda accepted the person as a disciple and authorized Hṛdayānanda Svāmī to arrange a fire ceremony and chant on the beads. The geographic group is not a personal ceremony place. The local rite date and performance are not separately established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Brazil",
+              "ru": "Бразилия"
+            }
+          ],
+          "receivedName": "Anantakīrti dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-4d64b069bc56efae9cfbc8ce",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Viśvavandya dāsa",
+        "ru": "Вишвавандья дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Viśvavandya",
+        "date": "1975-12",
+        "placeIndex": 95,
+        "letterDate": "1975-12-11"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-4d64b069bc56efae9cfbc8ce-letter-1975-12-11-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1975-12-11",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1975-12-11"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмом от 11 декабря Шрила Прабхупада подтвердил принятие в ученики; Хридаянанде Свами поручил организовать огненный обряд и прочитать мантру на чётках. Указана группа кандидатов, а не место личного обряда. День и факт проведения местного обряда отдельно не установлены.",
+            "en": "In the letter of 11 December, Śrīla Prabhupāda accepted the person as a disciple and authorized Hṛdayānanda Svāmī to arrange a fire ceremony and chant on the beads. The geographic group is not a personal ceremony place. The local rite date and performance are not separately established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Brazil",
+              "ru": "Бразилия"
+            }
+          ],
+          "receivedName": "Viśvavandya dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-56cfdf56fcca2028a16f7288",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Kuladeva dāsa",
+        "ru": "Куладева дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Kuladeva",
+        "date": "1975-12",
+        "placeIndex": 95,
+        "letterDate": "1975-12-11"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-56cfdf56fcca2028a16f7288-letter-1975-12-11-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1975-12-11",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1975-12-11"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмом от 11 декабря Шрила Прабхупада подтвердил принятие в ученики; Хридаянанде Свами поручил организовать огненный обряд и прочитать мантру на чётках. Указана группа кандидатов, а не место личного обряда. День и факт проведения местного обряда отдельно не установлены.",
+            "en": "In the letter of 11 December, Śrīla Prabhupāda accepted the person as a disciple and authorized Hṛdayānanda Svāmī to arrange a fire ceremony and chant on the beads. The geographic group is not a personal ceremony place. The local rite date and performance are not separately established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Brazil",
+              "ru": "Бразилия"
+            }
+          ],
+          "receivedName": "Kuladeva dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-81c3f25dd696b49984ad6cb1",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Yajñatrātā dāsa",
+        "ru": "Ягьятрата дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Yajñatrātā",
+        "date": "1975-12",
+        "placeIndex": 95,
+        "letterDate": "1975-12-11"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-81c3f25dd696b49984ad6cb1-letter-1975-12-11-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1975-12-11",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1975-12-11"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмом от 11 декабря Шрила Прабхупада подтвердил принятие в ученики; Хридаянанде Свами поручил организовать огненный обряд и прочитать мантру на чётках. Указана группа кандидатов, а не место личного обряда. День и факт проведения местного обряда отдельно не установлены.",
+            "en": "In the letter of 11 December, Śrīla Prabhupāda accepted the person as a disciple and authorized Hṛdayānanda Svāmī to arrange a fire ceremony and chant on the beads. The geographic group is not a personal ceremony place. The local rite date and performance are not separately established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Brazil",
+              "ru": "Бразилия"
+            }
+          ],
+          "receivedName": "Yajñatrātā dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-3c2fb4a311ea23751511f571",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Dvijapriya dāsa",
+        "ru": "Двиджаприя дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Dvijapriya",
+        "date": "1975-12",
+        "placeIndex": 95,
+        "letterDate": "1975-12-11"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-3c2fb4a311ea23751511f571-letter-1975-12-11-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1975-12-11",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1975-12-11"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмом от 11 декабря Шрила Прабхупада подтвердил принятие в ученики; Хридаянанде Свами поручил организовать огненный обряд и прочитать мантру на чётках. Указана группа кандидатов, а не место личного обряда. День и факт проведения местного обряда отдельно не установлены.",
+            "en": "In the letter of 11 December, Śrīla Prabhupāda accepted the person as a disciple and authorized Hṛdayānanda Svāmī to arrange a fire ceremony and chant on the beads. The geographic group is not a personal ceremony place. The local rite date and performance are not separately established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Brazil",
+              "ru": "Бразилия"
+            }
+          ],
+          "receivedName": "Dvijapriya dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-ad4f14227c03ee0c6f143e68",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Jayadhvaja dāsa",
+        "ru": "Джаядхваджа дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Jayadhvaja",
+        "date": "1975-12",
+        "placeIndex": 78,
+        "letterDate": "1975-12-11"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-ad4f14227c03ee0c6f143e68-letter-1975-12-11-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1975-12-11",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1975-12-11"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмом от 11 декабря Шрила Прабхупада подтвердил принятие в ученики; Хридаянанде Свами поручил организовать огненный обряд и прочитать мантру на чётках. Указана группа кандидатов, а не место личного обряда. День и факт проведения местного обряда отдельно не установлены.",
+            "en": "In the letter of 11 December, Śrīla Prabhupāda accepted the person as a disciple and authorized Hṛdayānanda Svāmī to arrange a fire ceremony and chant on the beads. The geographic group is not a personal ceremony place. The local rite date and performance are not separately established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Argentina",
+              "ru": "Аргентина"
+            }
+          ],
+          "receivedName": "Jayadhvaja dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-04c9a7daf2f2bf43e27a1372",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Sādhyaśreṣṭha dāsa",
+        "ru": "Садхьяшрештха дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Sādhyaśreṣṭha",
+        "date": "1975-12",
+        "placeIndex": 78,
+        "letterDate": "1975-12-11"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-04c9a7daf2f2bf43e27a1372-letter-1975-12-11-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1975-12-11",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1975-12-11"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмом от 11 декабря Шрила Прабхупада подтвердил принятие в ученики; Хридаянанде Свами поручил организовать огненный обряд и прочитать мантру на чётках. Указана группа кандидатов, а не место личного обряда. День и факт проведения местного обряда отдельно не установлены.",
+            "en": "In the letter of 11 December, Śrīla Prabhupāda accepted the person as a disciple and authorized Hṛdayānanda Svāmī to arrange a fire ceremony and chant on the beads. The geographic group is not a personal ceremony place. The local rite date and performance are not separately established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Argentina",
+              "ru": "Аргентина"
+            }
+          ],
+          "receivedName": "Sādhyaśreṣṭha dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-0c8a64b7951c769d838badb2",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Sahasranāma dāsa",
+        "ru": "Сахасранама дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Sahasranāma",
+        "date": "1975-12",
+        "placeIndex": 78,
+        "letterDate": "1975-12-11"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-0c8a64b7951c769d838badb2-letter-1975-12-11-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1975-12-11",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1975-12-11"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмом от 11 декабря Шрила Прабхупада подтвердил принятие в ученики; Хридаянанде Свами поручил организовать огненный обряд и прочитать мантру на чётках. Указана группа кандидатов, а не место личного обряда. День и факт проведения местного обряда отдельно не установлены.",
+            "en": "In the letter of 11 December, Śrīla Prabhupāda accepted the person as a disciple and authorized Hṛdayānanda Svāmī to arrange a fire ceremony and chant on the beads. The geographic group is not a personal ceremony place. The local rite date and performance are not separately established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Argentina",
+              "ru": "Аргентина"
+            }
+          ],
+          "receivedName": "Sahasranāma dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-e3dda8cec61b640e032d39a4",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Dharmānanda dāsa",
+        "ru": "Дхармананда дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Dharmānanda",
+        "date": "1975-12",
+        "placeIndex": 78,
+        "letterDate": "1975-12-11"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-e3dda8cec61b640e032d39a4-letter-1975-12-11-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1975-12-11",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1975-12-11"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмом от 11 декабря Шрила Прабхупада подтвердил принятие в ученики; Хридаянанде Свами поручил организовать огненный обряд и прочитать мантру на чётках. Указана группа кандидатов, а не место личного обряда. День и факт проведения местного обряда отдельно не установлены.",
+            "en": "In the letter of 11 December, Śrīla Prabhupāda accepted the person as a disciple and authorized Hṛdayānanda Svāmī to arrange a fire ceremony and chant on the beads. The geographic group is not a personal ceremony place. The local rite date and performance are not separately established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Argentina",
+              "ru": "Аргентина"
+            }
+          ],
+          "receivedName": "Dharmānanda dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-3c60c57bf42a811896152f86",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Yoginī devī dāsī",
+        "ru": "Йогини деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Yoginī",
+        "date": "1975-12",
+        "placeIndex": 95,
+        "letterDate": "1975-12-11"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-3c60c57bf42a811896152f86-letter-1975-12-11-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1975-12-11",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1975-12-11"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмом от 11 декабря Шрила Прабхупада подтвердил принятие в ученики; Хридаянанде Свами поручил организовать огненный обряд и прочитать мантру на чётках. Указана группа кандидатов, а не место личного обряда. День и факт проведения местного обряда отдельно не установлены. В письме группа Аргентины; в старом списке для этой записи указана Бразилия. Различие сохраняем.",
+            "en": "In the letter of 11 December, Śrīla Prabhupāda accepted the person as a disciple and authorized Hṛdayānanda Svāmī to arrange a fire ceremony and chant on the beads. The geographic group is not a personal ceremony place. The local rite date and performance are not separately established. The letter groups this person under Argentina; the legacy roster lists Brazil. The discrepancy is preserved."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Argentina",
+              "ru": "Аргентина"
+            }
+          ],
+          "receivedName": "Yoginī devī dāsī"
+        }
+      ]
+    },
+    {
+      "id": "sp-05a667919b062efaa1eaa7e2",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Rasavasini devī dāsī",
+        "ru": "Расавасини деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Rasavasini",
+        "date": "1975-12",
+        "placeIndex": 78,
+        "letterDate": "1975-12-11"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-05a667919b062efaa1eaa7e2-letter-1975-12-11-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1975-12-11",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1975-12-11"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмом от 11 декабря Шрила Прабхупада подтвердил принятие в ученики; Хридаянанде Свами поручил организовать огненный обряд и прочитать мантру на чётках. Указана группа кандидатов, а не место личного обряда. День и факт проведения местного обряда отдельно не установлены.",
+            "en": "In the letter of 11 December, Śrīla Prabhupāda accepted the person as a disciple and authorized Hṛdayānanda Svāmī to arrange a fire ceremony and chant on the beads. The geographic group is not a personal ceremony place. The local rite date and performance are not separately established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Argentina",
+              "ru": "Аргентина"
+            }
+          ],
+          "receivedName": "Rasavasini devī dāsī"
+        }
+      ]
+    },
+    {
+      "id": "sp-8589c25f5469b0e12c4aa18d",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Dvijahari dāsa",
+        "ru": "Двиджахари дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Dvijahari",
+        "date": "1975-12",
+        "placeIndex": 60,
+        "letterDate": "1975-12-11"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-8589c25f5469b0e12c4aa18d-letter-1975-12-11-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1975-12-11",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1975-12-11"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмом от 11 декабря Шрила Прабхупада подтвердил принятие в ученики; Хридаянанде Свами поручил организовать огненный обряд и прочитать мантру на чётках. Указана группа кандидатов, а не место личного обряда. День и факт проведения местного обряда отдельно не установлены.",
+            "en": "In the letter of 11 December, Śrīla Prabhupāda accepted the person as a disciple and authorized Hṛdayānanda Svāmī to arrange a fire ceremony and chant on the beads. The geographic group is not a personal ceremony place. The local rite date and performance are not separately established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Mexico City",
+              "ru": "Мехико"
+            }
+          ],
+          "receivedName": "Dvijahari dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-0e618d80fe0e482e65b2503d",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Yajñaphalada dāsa",
+        "ru": "Ягьяпхалада дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Yajñaphalada",
+        "date": "1975-12",
+        "placeIndex": 60,
+        "letterDate": "1975-12-11"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-0e618d80fe0e482e65b2503d-letter-1975-12-11-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1975-12-11",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1975-12-11"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмом от 11 декабря Шрила Прабхупада подтвердил принятие в ученики; Хридаянанде Свами поручил организовать огненный обряд и прочитать мантру на чётках. Указана группа кандидатов, а не место личного обряда. День и факт проведения местного обряда отдельно не установлены.",
+            "en": "In the letter of 11 December, Śrīla Prabhupāda accepted the person as a disciple and authorized Hṛdayānanda Svāmī to arrange a fire ceremony and chant on the beads. The geographic group is not a personal ceremony place. The local rite date and performance are not separately established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Mexico City",
+              "ru": "Мехико"
+            }
+          ],
+          "receivedName": "Yajñaphalada dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-4113f17f82269308ad664e21",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Viṣvaksena dāsa",
+        "ru": "Вишваксена дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Viṣvaksena",
+        "date": "1975-12",
+        "placeIndex": 60,
+        "letterDate": "1975-12-11"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-4113f17f82269308ad664e21-letter-1975-12-11-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1975-12-11",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1975-12-11"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмом от 11 декабря Шрила Прабхупада подтвердил принятие в ученики; Хридаянанде Свами поручил организовать огненный обряд и прочитать мантру на чётках. Указана группа кандидатов, а не место личного обряда. День и факт проведения местного обряда отдельно не установлены.",
+            "en": "In the letter of 11 December, Śrīla Prabhupāda accepted the person as a disciple and authorized Hṛdayānanda Svāmī to arrange a fire ceremony and chant on the beads. The geographic group is not a personal ceremony place. The local rite date and performance are not separately established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Mexico City",
+              "ru": "Мехико"
+            }
+          ],
+          "receivedName": "Viṣvaksena dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-b3603ddefc6619a2779ed281",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Kṛpālu dāsa",
+        "ru": "Крипалу дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Kṛpālu",
+        "date": "1975-12",
+        "placeIndex": 60,
+        "letterDate": "1975-12-11"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-b3603ddefc6619a2779ed281-letter-1975-12-11-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1975-12-11",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1975-12-11"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмом от 11 декабря Шрила Прабхупада подтвердил принятие в ученики; Хридаянанде Свами поручил организовать огненный обряд и прочитать мантру на чётках. Указана группа кандидатов, а не место личного обряда. День и факт проведения местного обряда отдельно не установлены. В письме вокалическое ṛ передано как ri; дата письма и группа совпадают с единственной записью Kṛpālu.",
+            "en": "In the letter of 11 December, Śrīla Prabhupāda accepted the person as a disciple and authorized Hṛdayānanda Svāmī to arrange a fire ceremony and chant on the beads. The geographic group is not a personal ceremony place. The local rite date and performance are not separately established. The letter spells the vocalic ṛ as ri; the letter date and group match the unique Kṛpālu row."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Mexico City",
+              "ru": "Мехико"
+            }
+          ],
+          "receivedName": "Kṛpālu dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-6533d7940f0d4e1b7acfca0a",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Ādityeśa dāsa",
+        "ru": "Адитьеша дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Ādityeśa",
+        "date": "1975-12",
+        "placeIndex": 60,
+        "letterDate": "1975-12-11"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-6533d7940f0d4e1b7acfca0a-letter-1975-12-11-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1975-12-11",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1975-12-11"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмом от 11 декабря Шрила Прабхупада подтвердил принятие в ученики; Хридаянанде Свами поручил организовать огненный обряд и прочитать мантру на чётках. Указана группа кандидатов, а не место личного обряда. День и факт проведения местного обряда отдельно не установлены.",
+            "en": "In the letter of 11 December, Śrīla Prabhupāda accepted the person as a disciple and authorized Hṛdayānanda Svāmī to arrange a fire ceremony and chant on the beads. The geographic group is not a personal ceremony place. The local rite date and performance are not separately established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Mexico City",
+              "ru": "Мехико"
+            }
+          ],
+          "receivedName": "Ādityeśa dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-b20749e5b1d64fd891392801",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Bhūtabhavya dāsa",
+        "ru": "Бхутабхавья дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Bhūtabhavya",
+        "date": "1975-12",
+        "placeIndex": 60,
+        "letterDate": "1975-12-11"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-b20749e5b1d64fd891392801-letter-1975-12-11-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1975-12-11",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1975-12-11"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмом от 11 декабря Шрила Прабхупада подтвердил принятие в ученики; Хридаянанде Свами поручил организовать огненный обряд и прочитать мантру на чётках. Указана группа кандидатов, а не место личного обряда. День и факт проведения местного обряда отдельно не установлены.",
+            "en": "In the letter of 11 December, Śrīla Prabhupāda accepted the person as a disciple and authorized Hṛdayānanda Svāmī to arrange a fire ceremony and chant on the beads. The geographic group is not a personal ceremony place. The local rite date and performance are not separately established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Mexico City",
+              "ru": "Мехико"
+            }
+          ],
+          "receivedName": "Bhūtabhavya dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-3705b600acaae63dc618ad8e",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Stutya dāsa",
+        "ru": "Стутья дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Stutya",
+        "date": "1975-12",
+        "placeIndex": 60,
+        "letterDate": "1975-12-11"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-3705b600acaae63dc618ad8e-letter-1975-12-11-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1975-12-11",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1975-12-11"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмом от 11 декабря Шрила Прабхупада подтвердил принятие в ученики; Хридаянанде Свами поручил организовать огненный обряд и прочитать мантру на чётках. Указана группа кандидатов, а не место личного обряда. День и факт проведения местного обряда отдельно не установлены.",
+            "en": "In the letter of 11 December, Śrīla Prabhupāda accepted the person as a disciple and authorized Hṛdayānanda Svāmī to arrange a fire ceremony and chant on the beads. The geographic group is not a personal ceremony place. The local rite date and performance are not separately established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Mexico City",
+              "ru": "Мехико"
+            }
+          ],
+          "receivedName": "Stutya dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-387cae262f0e9ea0877ddd1f",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Vedasāra dāsa",
+        "ru": "Ведасара дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Vedasāra",
+        "date": "1975-12",
+        "placeIndex": 60,
+        "letterDate": "1975-12-11"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-387cae262f0e9ea0877ddd1f-letter-1975-12-11-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1975-12-11",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1975-12-11"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмом от 11 декабря Шрила Прабхупада подтвердил принятие в ученики; Хридаянанде Свами поручил организовать огненный обряд и прочитать мантру на чётках. Указана группа кандидатов, а не место личного обряда. День и факт проведения местного обряда отдельно не установлены.",
+            "en": "In the letter of 11 December, Śrīla Prabhupāda accepted the person as a disciple and authorized Hṛdayānanda Svāmī to arrange a fire ceremony and chant on the beads. The geographic group is not a personal ceremony place. The local rite date and performance are not separately established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Mexico City",
+              "ru": "Мехико"
+            }
+          ],
+          "receivedName": "Vedasāra dāsa"
+        }
+      ]
+    },
+    {
+      "id": "sp-bec2f269b0acefc48b3af195",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Kamalacaraṇa dāsa",
+        "ru": "Камалачарана дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Kamalacaraṇa",
+        "date": "1975-02",
+        "placeIndex": 60,
+        "secondLetterDate": "1975-12-11"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-bec2f269b0acefc48b3af195-letter-1975-12-11-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1975-12-11",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1975-12-11"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмом от 11 декабря Шрила Прабхупада одобрил второе посвящение и поручил передать гаятри через запись; день и факт местного обряда отдельно не подтверждены.",
+            "en": "The letter of 11 December approved second initiation and instructed transmission of gāyatrī by recording. The local ceremony date and performance are not separately established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Argentina",
+              "ru": "Аргентина"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-3cc1b0183bf3af195d1c419f",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Premaprayojana dāsa",
+        "ru": "Премапрайоджана дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Premaprayojana",
+        "date": "1974-01",
+        "placeIndex": 77,
+        "secondLetterDate": "1975-12-11"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-3cc1b0183bf3af195d1c419f-letter-1975-12-11-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1975-12-11",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1975-12-11"
+          ],
+          "status": "documented",
+          "summary": {
+            "ru": "Письмом от 11 декабря Шрила Прабхупада одобрил второе посвящение и поручил передать гаятри через запись; день и факт местного обряда отдельно не подтверждены.",
+            "en": "The letter of 11 December approved second initiation and instructed transmission of gāyatrī by recording. The local ceremony date and performance are not separately established."
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Argentina",
+              "ru": "Аргентина"
+            }
           ]
         }
       ]
@@ -621,6 +1945,51 @@
         "spiritualName": "Pṛthu",
         "date": "1972-05",
         "placeIndex": 64
+      }
+    },
+    {
+      "id": "hd-1975-12-11-rasasun",
+      "teacher": "srila-prabhupada",
+      "nameAsWritten": "Rasasun",
+      "sources": [
+        "hd-1975-12-11"
+      ],
+      "reason": "Spiritual name spelling differs from the only plausible row carrying this letter date. This is a candidate, not a confirmed identity; reconcile with a second record before attaching.",
+      "candidateRoster": {
+        "spiritualName": "Rasasundari",
+        "date": "1975-12",
+        "placeIndex": 78,
+        "letterDate": "1975-12-11"
+      }
+    },
+    {
+      "id": "hd-1975-12-11-devyahpati",
+      "teacher": "srila-prabhupada",
+      "nameAsWritten": "Devyahpati",
+      "sources": [
+        "hd-1975-12-11"
+      ],
+      "reason": "Spiritual name spelling differs from the only plausible row carrying this letter date. This is a candidate, not a confirmed identity; reconcile with a second record before attaching.",
+      "candidateRoster": {
+        "spiritualName": "Devyapati",
+        "date": "1975-12",
+        "placeIndex": 60,
+        "letterDate": "1975-12-11"
+      }
+    },
+    {
+      "id": "hd-1975-12-11-sananava",
+      "teacher": "srila-prabhupada",
+      "nameAsWritten": "Sananava",
+      "sources": [
+        "hd-1975-12-11"
+      ],
+      "reason": "Spiritual name spelling differs from the only plausible row carrying this letter date. This is a candidate, not a confirmed identity; reconcile with a second record before attaching.",
+      "candidateRoster": {
+        "spiritualName": "Sadanava",
+        "date": "1975-12",
+        "placeIndex": 60,
+        "letterDate": "1975-12-11"
       }
     }
   ]

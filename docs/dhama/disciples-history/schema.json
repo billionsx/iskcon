@@ -2,62 +2,451 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Source-backed disciple chronology",
   "type": "object",
-  "required": ["schemaVersion", "stage", "sources", "people", "unresolved"],
+  "required": [
+    "schemaVersion",
+    "stage",
+    "sources",
+    "people",
+    "unresolved"
+  ],
   "additionalProperties": false,
   "properties": {
-    "schemaVersion": {"const": 1},
-    "stage": {"enum": ["research-not-public", "reviewed-public"]},
-    "sources": {"type": "object", "additionalProperties": {"$ref": "#/$defs/source"}},
-    "people": {"type": "array", "items": {"$ref": "#/$defs/person"}},
-    "unresolved": {"type": "array", "items": {"type": "object", "required": ["id","teacher","nameAsWritten","sources","reason"], "properties": {"id":{"type":"string"},"teacher":{"$ref":"#/$defs/teacher"},"nameAsWritten":{"type":"string"},"sources":{"$ref":"#/$defs/refs"},"reason":{"type":"string"},"candidateRoster":{"type":"object"}}, "additionalProperties": false}}
+    "schemaVersion": {
+      "const": 1
+    },
+    "stage": {
+      "enum": [
+        "research-not-public",
+        "reviewed-public"
+      ]
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "people": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/person"
+      }
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "teacher",
+          "nameAsWritten",
+          "sources",
+          "reason"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "teacher": {
+            "$ref": "#/$defs/teacher"
+          },
+          "nameAsWritten": {
+            "type": "string"
+          },
+          "sources": {
+            "$ref": "#/$defs/refs"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "candidateRoster": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
   },
   "$defs": {
-    "teacher": {"enum": ["srila-prabhupada", "bhaktisiddhanta"]},
-    "refs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+    "teacher": {
+      "enum": [
+        "srila-prabhupada",
+        "bhaktisiddhanta"
+      ]
+    },
+    "refs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
     "source": {
       "type": "object",
-      "required": ["title","url","kind"],
+      "required": [
+        "title",
+        "url",
+        "kind"
+      ],
       "additionalProperties": false,
       "properties": {
-        "title":{"type":"string","minLength":1},
-        "url":{"type":"string","format":"uri","pattern":"^https://"},
-        "kind":{"enum":["primary_letter","primary_transcript","primary_document","first_person_recollection","official_biography","official_obituary","institutional_recollection","publisher_biography","biographical_account","secondary_history","historical_registry"]},
-        "locator":{"type":"string"}
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "kind": {
+          "enum": [
+            "primary_letter",
+            "primary_transcript",
+            "primary_document",
+            "first_person_recollection",
+            "official_biography",
+            "official_obituary",
+            "institutional_recollection",
+            "publisher_biography",
+            "biographical_account",
+            "secondary_history",
+            "historical_registry"
+          ]
+        },
+        "locator": {
+          "type": "string"
+        }
       }
     },
-    "words": {"type":"object","required":["en","ru"],"properties":{"en":{"type":"string"},"ru":{"type":"string"},"hi":{"type":"string"},"bn":{"type":"string"}},"additionalProperties":false},
-    "date": {"type":"object","required":["value","precision","role"],"additionalProperties":false,"properties":{"value":{"type":["string","null"]},"precision":{"enum":["day","month","year","range","unknown","conflict"]},"role":{"enum":["occurrence","letter_written","reported_period","source_date"]},"end":{"type":"string"},"calendar":{"type":"string"}}},
-    "place":{"type":"object","required":["role","en","ru"],"additionalProperties":false,"properties":{"role":{"enum":["ceremony","letter_sender","recipient_context","birth","death","service","reported_location"]},"en":{"type":"string"},"ru":{"type":"string"},"hi":{"type":"string"},"bn":{"type":"string"}}},
-    "event":{
-      "type":"object","required":["id","type","date","sources","status","summary"],"additionalProperties":false,
-      "properties":{
-        "id":{"type":"string","pattern":"^[a-z0-9-]+$"},
-        "type":{"enum":["birth","death","meeting","initiation-first","initiation-second","initiation-third","initiation-unspecified","letter-acceptance","sannyasa-received","sannyasa-left","service","other"]},
-        "date":{"$ref":"#/$defs/date"},
-        "sources":{"$ref":"#/$defs/refs"},
-        "status":{"enum":["documented","partial","conflicting","unverified"]},
-        "summary":{"$ref":"#/$defs/words"},
-        "guru":{"type":"string"},
-        "officiant":{"type":"string"},
-        "method":{"enum":["personal","correspondence","representative","other_documented","unknown"]},
-        "receivedName":{"type":"string"},
-        "sameCeremony":{"type":"string"},
-        "places":{"type":"array","items":{"$ref":"#/$defs/place"}},
-        "dateClaims":{"type":"array","items":{"type":"object","required":["value","precision","basis","sources"],"additionalProperties":false,"properties":{"value":{"type":"string"},"precision":{"enum":["day","month","year","range"]},"basis":{"type":"string"},"sources":{"$ref":"#/$defs/refs"}}}}
+    "words": {
+      "type": "object",
+      "required": [
+        "en",
+        "ru"
+      ],
+      "properties": {
+        "en": {
+          "type": "string"
+        },
+        "ru": {
+          "type": "string"
+        },
+        "hi": {
+          "type": "string"
+        },
+        "bn": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "date": {
+      "type": "object",
+      "required": [
+        "value",
+        "precision",
+        "role"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "precision": {
+          "enum": [
+            "day",
+            "month",
+            "year",
+            "range",
+            "unknown",
+            "conflict"
+          ]
+        },
+        "role": {
+          "enum": [
+            "occurrence",
+            "letter_written",
+            "reported_period",
+            "source_date"
+          ]
+        },
+        "end": {
+          "type": "string"
+        },
+        "calendar": {
+          "type": "string"
+        }
       }
     },
-    "person":{
-      "type":"object","required":["id","teacher","name","roster","profile","events"],"additionalProperties":false,
-      "properties":{
-        "id":{"type":"string","pattern":"^[a-z0-9-]+$"},
-        "teacher":{"$ref":"#/$defs/teacher"},
-        "name":{"$ref":"#/$defs/words"},
-        "roster":{"oneOf":[
-          {"type":"object","required":["kind","existingId"],"additionalProperties":false,"properties":{"kind":{"const":"bst"},"existingId":{"type":"string"}}},
-          {"type":"object","required":["kind","spiritualName","date","placeIndex"],"additionalProperties":false,"properties":{"kind":{"const":"sp"},"spiritualName":{"type":"string"},"date":{"type":"string"},"placeIndex":{"type":"integer"},"letterDate":{"type":"string"},"sannyasaName":{"type":"string"}}}
-        ]},
-        "profile":{"type":"object","required":["status"],"additionalProperties":false,"properties":{"status":{"enum":["research","existing","ready","published"]},"route":{"type":"string","pattern":"^/"}}},
-        "events":{"type":"array","items":{"$ref":"#/$defs/event"}}
+    "place": {
+      "type": "object",
+      "required": [
+        "role",
+        "en",
+        "ru"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "enum": [
+            "ceremony",
+            "letter_sender",
+            "recipient_context",
+            "birth",
+            "death",
+            "service",
+            "reported_location"
+          ]
+        },
+        "en": {
+          "type": "string"
+        },
+        "ru": {
+          "type": "string"
+        },
+        "hi": {
+          "type": "string"
+        },
+        "bn": {
+          "type": "string"
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "date",
+        "sources",
+        "status",
+        "summary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "type": {
+          "enum": [
+            "birth",
+            "death",
+            "meeting",
+            "initiation-first",
+            "initiation-second",
+            "initiation-third",
+            "initiation-unspecified",
+            "letter-acceptance",
+            "sannyasa-received",
+            "sannyasa-left",
+            "service",
+            "other"
+          ]
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "sources": {
+          "$ref": "#/$defs/refs"
+        },
+        "status": {
+          "enum": [
+            "documented",
+            "partial",
+            "conflicting",
+            "unverified"
+          ]
+        },
+        "summary": {
+          "$ref": "#/$defs/words"
+        },
+        "guru": {
+          "type": "string"
+        },
+        "officiant": {
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "personal",
+            "correspondence",
+            "representative",
+            "other_documented",
+            "unknown"
+          ]
+        },
+        "receivedName": {
+          "type": "string"
+        },
+        "sameCeremony": {
+          "type": "string"
+        },
+        "places": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/place"
+          }
+        },
+        "dateClaims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "value",
+              "precision",
+              "basis",
+              "sources"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "precision": {
+                "enum": [
+                  "day",
+                  "month",
+                  "year",
+                  "range"
+                ]
+              },
+              "basis": {
+                "type": "string"
+              },
+              "sources": {
+                "$ref": "#/$defs/refs"
+              }
+            }
+          }
+        },
+        "authorizedRepresentative": {
+          "type": "string"
+        },
+        "methodStatus": {
+          "enum": [
+            "authorized-not-confirmed-performed",
+            "confirmed-performed",
+            "unknown"
+          ]
+        },
+        "initiationStage": {
+          "enum": [
+            "first",
+            "second",
+            "third",
+            "unspecified"
+          ]
+        }
+      }
+    },
+    "person": {
+      "type": "object",
+      "required": [
+        "id",
+        "teacher",
+        "name",
+        "roster",
+        "profile",
+        "events"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "teacher": {
+          "$ref": "#/$defs/teacher"
+        },
+        "name": {
+          "$ref": "#/$defs/words"
+        },
+        "roster": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "existingId"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "bst"
+                },
+                "existingId": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "spiritualName",
+                "date",
+                "placeIndex"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "sp"
+                },
+                "spiritualName": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "placeIndex": {
+                  "type": "integer"
+                },
+                "letterDate": {
+                  "type": "string"
+                },
+                "sannyasaName": {
+                  "type": "string"
+                },
+                "secondLetterDate": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "profile": {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "research",
+                "existing",
+                "ready",
+                "published"
+              ]
+            },
+            "route": {
+              "type": "string",
+              "pattern": "^/"
+            }
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        }
       }
     }
   }
