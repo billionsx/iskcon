@@ -1,0 +1,6 @@
+
+══ /ru/companions 1440 · экранов 40.7 · находок 2 · 73 с
+  пустота: 2
+    после «ab.ab-tiles > BUTTON» ×1 | 617 точек, дальше ««Просто вспоминая имена всех этих вайшнавов, м» [снизу FIGURE:32; сверху mds-scene:116; внутри mds-scene.mds-tight=409 mds-river=337 DIV=67 SPAN=52]
+    после «mds-reveal.in > BUTTON» ×1 | 366 точек, дальше «Е.С. Дханурдхара Свами Махарадж» [снизу mds-reveal.in:22 ab.ab-tone.ab-grey:144; сверху mds-essay.mds-reveal.in:56 ab.ab-tone.ab-white:144; внутри ]
+  помеха: картинок без снимка 0 (); с сайта не пришло 1 (/api/media 401)
