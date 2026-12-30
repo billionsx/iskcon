@@ -44,7 +44,15 @@ with sync_playwright() as play:
                 result["visibleHeld"] = page.evaluate("""() => [...document.querySelectorAll('img.mds-hold')].filter(i => {
                     const b=i.getBoundingClientRect(); return b.top<innerHeight && b.bottom>48 && b.left<innerWidth && b.right>0;
                 }).length""")
+                result["portraits"] = page.evaluate("""() => {
+                    const imgs=[...document.querySelectorAll('.mds-num li:not(.next) img')];
+                    return {count: imgs.length, loaded: imgs.filter(i=>i.complete&&i.naturalWidth>0).length,
+                    visibleOpacity: imgs.map(i=>Number(getComputedStyle(i.closest('li')).opacity))};
+                }""")
+                if touch and not args.baseline:
+                    assert result["portraits"]["count"] > 0 and all(x == 1 for x in result["portraits"]["visibleOpacity"]), result["portraits"]
                 if lang in ("en", "ru"):
+                    page.wait_for_timeout(1200)
                     page.screenshot(path=str(args.output / f"gallery-{lang}-{width}.png"))
                 # Three distant positions of the same pinned scene: text and picture should follow
                 # the actual position of the scroll container, not a previous step or hidden frame.

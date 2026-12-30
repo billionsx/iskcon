@@ -38,6 +38,9 @@ import { holdStops } from "./stops";
 import { LIFE, LifeScene, type Life } from "./life";
 import { Banner, Drifts, Highlights, HomeTiles, Intro, Phrase, QuoteCards, Shelf, Strip, Trio, type As, type Head } from "./blocks/blocks";
 
+// Выбор стабилен на протяжении жизни модуля: desktop сохраняет прежний useEffect.
+const useSceneMountEffect = typeof window !== "undefined" && (window.matchMedia?.("(pointer: coarse)").matches || window.innerWidth < 735) ? useLayoutEffect : useEffect;
+
 interface Block { kind: string; text: string | null; image: string | null }
 
 /** Опора в писаниях: цитата дословно и точная ссылка. Встаёт под словами даса. */
@@ -592,8 +595,8 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
   }, [lang]);
   useEffect(() => () => { document.documentElement.lang = "ru"; }, []);
 
-  // Установка обработчиков до первого видимого кадра: первый свайп не теряется.
-  useLayoutEffect(() => {
+  // На touch — до первого видимого кадра: первый свайп не теряется.
+  useSceneMountEffect(() => {
     const flora = window.setTimeout(warmFlora, 900);   // листва приходит заранее, но не раньше первого экрана
     const el = root.current; if (!el) return;
     // На телефоне видимый контент не зависит от очереди декодирования и виртуализации.
@@ -613,6 +616,9 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     late.observe(el, { childList: true, subtree: true });
     // снимки просятся целым блоком и задолго: ряд, который листается вбок, сам свои дальние снимки не попросит, и вместо фото стояли пустые рамки
     // снимки закреплённых сцен раскрываются заранее и по одному: смена снимка под пальцем не ждёт, пока браузер его разберёт
+    // На первом длинном участке малая галерея успевает взять базовые портреты низким
+    // приоритетом, ещё до первого быстрого перехода вниз. Герой остаётся приоритетным.
+    if (touch) el.querySelectorAll<HTMLImageElement>(".mds-num li:not(.next) img").forEach((x) => { x.fetchPriority = "low"; x.loading = "eager"; });
     const able0 = mayFreeze(); const warm: HTMLImageElement[] = []; let busy = false; const ready = async () => { if (busy) return; busy = true; for (let x = warm.shift(); x; x = warm.shift()) { await Promise.race([x.decode().catch(() => { /* снимок придёт сам */ }), new Promise((ok) => setTimeout(ok, 1500))]); await new Promise((ok) => setTimeout(ok, warm.length > 5 ? 50 : 120)); } busy = false; };
     const early = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; early.unobserve(e.target); e.target.querySelectorAll<HTMLImageElement>("img[loading=lazy]").forEach((x) => { x.loading = "eager"; if (!touch && e.target.classList.contains("mds-pin")) warm.push(x); }); void ready(); }), { root: el, rootMargin: touch ? `${Math.round(el.clientHeight * 2)}px 0px` : "700% 0px" });
     /* Снимки обычных блоков выходят на лист по одному. Без этого блок, проснувшись за два экрана, рисовал весь свой ряд фотографий в один кадр, и прокрутка на Маке

@@ -184,6 +184,11 @@
   .mds-num li:not(.next), .mds-num.in li:not(.next) { opacity: 1; transition: none; animation: mds-gather linear both; animation-timeline: view(); animation-range: entry 0% cover calc(30% + var(--c) * 1.4%); }
 } }
 @keyframes mds-gather { from { opacity: 0; transform: translate(var(--fx, 0px), 56px) scale(0.72); } }
+/* На телефоне основной ряд уже читается при входе, а не ждёт задержек появления.
+   Смена дополнительных портретов остаётся, композиция и размер лиц не меняются. */
+@media (max-width: 734px), (pointer: coarse) {
+  .mds-num li:not(.next), .mds-num.in li:not(.next) { opacity: 1; transform: none; transition: none; animation: none; will-change: auto; }
+}
 .mds-num li:nth-child(3n + 1) { --fx: -34px; } .mds-num li:nth-child(3n) { --fx: 34px; }
 @media (min-width: 735px) { .mds-nums { grid-template-columns: 6fr 7fr; grid-template-rows: auto 1fr; gap: 20px; } .mds-num { padding: 20px; } .mds-num.all { grid-row: 1 / span 2; } }
 @media (min-width: 735px) and (max-width: 1068px) { .mds-nums { grid-template-columns: 1fr 1fr; } }
