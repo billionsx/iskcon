@@ -169,8 +169,9 @@
     "bn"
    ],
    "year": "1863",
-   "open": false,
-   "href": "/acharya-books/works/vijana-grama"
+   "open": true,
+   "href": "/acharya-books/works/vijana-grama",
+   "text": true
   },
   {
    "id": "sannyasi",
@@ -188,8 +189,9 @@
     "bn"
    ],
    "year": "1863",
-   "open": false,
-   "href": "/acharya-books/works/sannyasi"
+   "open": true,
+   "href": "/acharya-books/works/sannyasi",
+   "text": true
   },
   {
    "id": "our-wants",
@@ -2514,8 +2516,9 @@
     "bn"
    ],
    "year": "1900",
-   "open": false,
-   "href": "/acharya-books/works/bange-samajikata"
+   "open": true,
+   "href": "/acharya-books/works/bange-samajikata",
+   "text": true
   },
   {
    "id": "brahmana-o-vaisnavera-taratamya-visayaka-siddhan",
@@ -5973,7 +5976,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/priti",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "pratisthasa-parivarjana",
@@ -6938,7 +6942,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/vairagya",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "asat-sanga",
@@ -17873,6 +17878,90 @@
     "bn"
    ],
    "href": "/acharya-books/works/sri-harinama-cintamani-15",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "bange-samajikata-01",
+   "by": "bst",
+   "kind": "chapter",
+   "title": {
+    "en": "Samāja",
+    "ru": "Самаджа"
+   },
+   "about": {
+    "en": "What society is",
+    "ru": "Что такое общество"
+   },
+   "in": "bange-samajikata",
+   "ord": 1,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/bange-samajikata-01",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "bange-samajikata-02",
+   "by": "bst",
+   "kind": "chapter",
+   "title": {
+    "en": "Vaṅgadeśa",
+    "ru": "Вангадеша"
+   },
+   "about": {
+    "en": "The land of Bengal and its peoples",
+    "ru": "Земля Бенгалии и её народы"
+   },
+   "in": "bange-samajikata",
+   "ord": 2,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/bange-samajikata-02",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "bange-samajikata-03",
+   "by": "bst",
+   "kind": "chapter",
+   "title": {
+    "en": "Varṇa",
+    "ru": "Варна"
+   },
+   "about": {
+    "en": "The varṇas and communities of Bengal",
+    "ru": "Варны и общины Бенгалии"
+   },
+   "in": "bange-samajikata",
+   "ord": 3,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/bange-samajikata-03",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "bange-samajikata-04",
+   "by": "bst",
+   "kind": "chapter",
+   "title": {
+    "en": "Dharma",
+    "ru": "Дхарма"
+   },
+   "about": {
+    "en": "The dharma, its schools, and the one varṇa and dharma of the soul",
+    "ru": "Дхарма, её школы и единственные варна и дхарма души"
+   },
+   "in": "bange-samajikata",
+   "ord": 4,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/bange-samajikata-04",
    "open": true,
    "text": true
   },

@@ -54,7 +54,7 @@ main h1 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spaci
 .verses { margin-top: 48px; padding: 0 0 0 2em; display: grid; gap: 28px; }
 .verses li::marker { color: var(--ink-2); font-size: var(--t-card); }
 .verses li { padding-left: 8px; white-space: pre-line; font-family: Georgia, serif; }
-.verses :is(.bn, .la, .cy, .read) { display: block; white-space: pre-line; }
+.verses :is(.bn, .la, .cy, .read) { display: block; min-width: 0; white-space: pre-line; overflow-wrap: anywhere; }
 .verses .bn { font-family: "Bangla Sangam MN", "Kohinoor Bangla", "Noto Serif Bengali", "Noto Sans Bengali", "Nirmala UI", serif; }
 .verses .read { margin-top: 8px; }
 .verses .cy { font-family: var(--text); }
