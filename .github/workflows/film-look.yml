@@ -1,0 +1,17 @@
+name: film-look (раздел фильма в Safari)
+on:
+  push: { branches: ['persona-look/film'] }
+permissions: { contents: write }
+jobs:
+  look:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "apps/web\ntools/dhama" }
+      - uses: oven-sh/setup-bun@v2
+      - run: |
+          bun apps/web/src/dhama/persons/build.ts /tmp/site >/dev/null
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.57.0 2>&1 | tail -1 && npx playwright install webkit >/dev/null 2>&1
+          cp "$GITHUB_WORKSPACE/tools/dhama/film-look.mjs" . && node film-look.mjs /tmp/site
+          cd out && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Снимки [skip pdf]" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/persona-look-out
