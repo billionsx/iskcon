@@ -60,7 +60,7 @@ export function check(ps: Persona[], repo?: string): string[] {
     for (const s of p.story) {
       const at = `${id}.${s.id}`; if (seen.has(s.id)) bad.push(`${at}: два места с одним именем`); seen.add(s.id);
       if (!BLOCKS[s.block]) bad.push(`${at}: нет блока «${s.block}»`);
-      if (s.block === "lila-account" || s.block === "lila-feature") {
+      if (s.block === "lila-account" || s.block === "lila-feature" || s.block === "lila-scripture" || s.block === "lila-statement" || s.block === "lila-landscape") {
         const refs = s.own?.refs, detail = s.own?.detail;
         if (!Array.isArray(refs) || !refs.length || refs.some(r => !r?.label || typeof r.href !== "string" || !(r.href.startsWith("https://") || /^\/[^/]/.test(r.href)))) bad.push(`${at}: рассказ без проверяемого адреса источника`);
         if (detail && (!Array.isArray(detail) || !detail.length || !s.own?.more)) bad.push(`${at}: нет слов для раскрытия рассказа`);

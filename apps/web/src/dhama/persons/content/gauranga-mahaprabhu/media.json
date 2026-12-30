@@ -50,5 +50,31 @@
       "hi": "गोवर्धन के पास अरिष्टग्राम के दो पवित्र कुण्ड। Aliva Sahoo, अप्रैल 2026।",
       "bn": "গোবর্ধনের কাছে অরিষ্টগ্রামের দুই পবিত্র কুণ্ড। Aliva Sahoo, এপ্রিল 2026।"
     }
+  },
+  "barsana": {
+    "kind": "image",
+    "existing": "/media/deity-lila/barsana.jpg",
+    "w": 1280,
+    "h": 960,
+    "whole": true,
+    "alt": {
+      "en": "Present-day Barsānā viewed from Śrījī temple (not the pond itself). Kridha20, 2019.",
+      "ru": "Современная Барсана, вид от храма Шриджи (не сама кунда). Kridha20, 2019 год.",
+      "hi": "श्रीजी मन्दिर से वर्तमान बरसाना का दृश्य (कुण्ड नहीं)। Kridha20, 2019।",
+      "bn": "শ্রীজি মন্দির থেকে বর্তমান বর্ষাণার দৃশ্য (কুণ্ড নয়)। Kridha20, 2019।"
+    }
+  },
+  "yamuna": {
+    "kind": "image",
+    "existing": "/media/deity-lila/vrindavan-yamuna.jpg",
+    "w": 1280,
+    "h": 960,
+    "whole": true,
+    "alt": {
+      "en": "Vṛndāvana on the Yamunā, view of Madana-mohana temple (not the Imlī-talā tree). Deepak-nsk, October 2026.",
+      "ru": "Вриндаван, берег Ямуны и храм Мадан Мохана (не дерево Имли-Талы). Deepak-nsk, октябрь 2026 года.",
+      "hi": "यमुना से वृन्दावन का मदन मोहन मन्दिर (इमली का वृक्ष नहीं)। Deepak-nsk, अक्टूबर 2026।",
+      "bn": "যমুনা থেকে বৃন্দাবনের মদনমোহন মন্দির (ইমলিতলার বৃক্ষ নয়)। Deepak-nsk, অক্টোবর 2026।"
+    }
   }
 }

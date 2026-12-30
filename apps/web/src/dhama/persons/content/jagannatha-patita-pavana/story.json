@@ -192,7 +192,7 @@
   },
   {
     "id": "return-to-vraja",
-    "block": "lila-account",
+    "block": "lila-statement",
     "chapter": {
       "en": "The reunion in Nidhuvana",
       "ru": "Встреча в Нидхуване",
@@ -376,7 +376,12 @@
             "bn": "আলোকচিত্রের লাইসেন্স · CC BY-SA 3.0"
           }
         }
-      ]
+      ],
+      "original": {
+        "iast": "garuḍera pāche rahi’ karena daraśana\ndekhena, — jagannātha haya muralī-vadana",
+        "bn": "গরুড়ের পাছে রহি’ করেন দরশন ।\nদেখেন, — জগন্নাথ হয় মুরলীবদন ॥ ৮৫ ॥",
+        "language": "bn"
+      }
     },
     "media": "puri"
   },

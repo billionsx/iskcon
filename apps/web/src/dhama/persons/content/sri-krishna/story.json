@@ -18,7 +18,7 @@
   },
   {
     "id": "svayam-bhagavan",
-    "block": "lila-account",
+    "block": "lila-scripture",
     "chapter": {
       "en": "Svayaṁ Bhagavān",
       "ru": "Сваям Бхагаван",
@@ -54,7 +54,11 @@
             "bn": "শ্রীমদ্ভাগবত · স্কন্ধ 1 · অধ্যায় 3 · শ্লোক 28"
           }
         }
-      ]
+      ],
+      "original": {
+        "iast": "ete cāṁśa-kalāḥ puṁsaḥ\nkṛṣṇas tu bhagavān svayam\nindrāri-vyākulaṁ lokaṁ\nmṛḍayanti yuge yuge",
+        "language": "sa"
+      }
     }
   },
   {
@@ -248,7 +252,7 @@
   },
   {
     "id": "three-desires",
-    "block": "lila-account",
+    "block": "lila-statement",
     "chapter": {
       "en": "The three desires of Kṛṣṇa",
       "ru": "Три желания Кришны",
@@ -298,7 +302,7 @@
   },
   {
     "id": "imli-tala",
-    "block": "lila-account",
+    "block": "lila-landscape",
     "chapter": {
       "en": "Imlī-talā. Love in separation.",
       "ru": "Имли-Тала. Любовь в разлуке.",
@@ -360,6 +364,24 @@
             "hi": "श्री चैतन्य-चरितामृत · मध्य-लीला · अध्याय 18 · श्लोक 78",
             "bn": "শ্রীচৈতন্যচরিতামৃত · মধ্যলীলা · অধ্যায় 18 · পদ 78"
           }
+        },
+        {
+          "href": "https://commons.wikimedia.org/wiki/File:Madan_Mohan_Temple_seen_from_the_Yamuna_River,_Vrindavan.jpg",
+          "label": {
+            "en": "Photograph: Deepak-nsk · Wikimedia Commons",
+            "ru": "Фото: Deepak-nsk · Wikimedia Commons",
+            "hi": "चित्र: Deepak-nsk · Wikimedia Commons",
+            "bn": "আলোকচিত্র: Deepak-nsk · Wikimedia Commons"
+          }
+        },
+        {
+          "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "label": {
+            "en": "Photo licence · CC0 1.0",
+            "ru": "Лицензия фото · CC0 1.0",
+            "hi": "चित्र अनुज्ञा · CC0 1.0",
+            "bn": "আলোকচিত্রের লাইসেন্স · CC0 1.0"
+          }
         }
       ],
       "more": {
@@ -388,11 +410,12 @@
           "bn": "শ্রীচৈতন্যচরিতামৃতে পৃথকভাবে বলা হয়েছে, প্রাচীন তেঁতুল গাছটি বৃন্দাবনে ছিল এবং গৌরাঙ্গ মহাপ্রভু তার নীচে বসে হরিনাম করতেন।"
         }
       ]
-    }
+    },
+    "media": "yamuna"
   },
   {
     "id": "pili-pokhar",
-    "block": "lila-account",
+    "block": "lila-feature",
     "chapter": {
       "en": "Pīlī Pokhar. The golden pond.",
       "ru": "Пили-Покхар. Золотая кунда.",
@@ -436,6 +459,24 @@
             "hi": "परम पूज्य शिवराम स्वामी महाराज · Nava Vraja Mahima, खण्ड 2",
             "bn": "শ্রীমৎ শিবরাম স্বামী মহারাজ · Nava Vraja Mahima, খণ্ড 2"
           }
+        },
+        {
+          "href": "https://commons.wikimedia.org/wiki/File:Barsana_View_from_Shriji_Temple.jpg",
+          "label": {
+            "en": "Photograph: Kridha20 · Wikimedia Commons",
+            "ru": "Фото: Kridha20 · Wikimedia Commons",
+            "hi": "चित्र: Kridha20 · Wikimedia Commons",
+            "bn": "আলোকচিত্র: Kridha20 · Wikimedia Commons"
+          }
+        },
+        {
+          "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "label": {
+            "en": "Photo licence · CC BY-SA 4.0",
+            "ru": "Лицензия фото · CC BY-SA 4.0",
+            "hi": "चित्र अनुज्ञा · CC BY-SA 4.0",
+            "bn": "আলোকচিত্রের লাইসেন্স · CC BY-SA 4.0"
+          }
         }
       ],
       "more": {
@@ -458,7 +499,8 @@
           "bn": "গোচারণের পাল থেকে হারিয়ে যাওয়া এক পশুকে খুঁজতে কৃষ্ণ সেখানে আসেন। জলে তাঁর কান্তি সোনালি হয়। উঠে এসে তিনি তাঁর প্রেমে নিমগ্ন হয়ে তাঁরই মতো কৃষ্ণকে ডাকেন ও খোঁজেন। কিছুক্ষণ পরে তাঁর আগের রূপ ফিরে আসে। GAURANGA!-র 31 অধ্যায়েও এই কাহিনি রয়েছে।"
         }
       ]
-    }
+    },
+    "media": "barsana"
   },
   {
     "id": "two-longings",
@@ -566,7 +608,7 @@
   },
   {
     "id": "return-to-vraja",
-    "block": "lila-account",
+    "block": "lila-statement",
     "chapter": {
       "en": "The reunion in Nidhuvana",
       "ru": "Встреча в Нидхуване",

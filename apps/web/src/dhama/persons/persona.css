@@ -301,3 +301,9 @@ dialog svg { width: 18px; }
 .lila-feature { display: grid; align-items: center; gap: var(--pad); max-width: var(--column); margin-inline: auto; padding: var(--pad) var(--side); }
 .lila-feature .wrap { padding: 0; min-width: 0; }
 @media (min-width:1069px) { .lila-feature { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } .lila-feature .narrow { text-align: start; } .lila-feature .lead { margin-inline: 0; } }
+.lila-original { font-family: var(--scripture); font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink); font-weight: 400; margin-block: 1.5em; text-align: center; }
+.lila-original p { text-wrap: balance; }
+
+.lila-landscape { max-width: var(--column); padding: var(--pad) var(--side); margin-inline:auto; }
+.lila-landscape .deity-image { max-width: 860px; margin-inline:auto; }
+.lila-landscape .wrap { padding: var(--pad) 0 0; }
