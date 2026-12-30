@@ -9,11 +9,14 @@ const get = async (u) => { for (let i = 0; i < 3; i++) { const r = await fetch(u
 const locs = (s) => [...s.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(/&amp;/g, "&"));
 if ((await get(`${SITE}/${KEY}.txt`)).trim() !== KEY) throw new Error("файл ключа не на месте");
 const now = []; for (const m of locs(await get(SITE + "/sitemap.xml"))) now.push(...locs(await get(m)));
-const was = new Set(file && fs.existsSync(file) ? fs.readFileSync(file, "utf8").split("\n") : []), list = all === "all" ? now : now.filter((u) => !was.has(u));
-console.log(`в карте ${now.length}, новых ${list.length}`); let ok = true;
-for (let i = 0; i < list.length; i += 5000) for (const to of ["https://api.indexnow.org/indexnow", "https://yandex.com/indexnow"]) {
-  const r = await fetch(to, { method: "POST", headers: { "Content-Type": "application/json; charset=utf-8" }, body: JSON.stringify({ host: "mahabhava.com", key: KEY, keyLocation: `${SITE}/${KEY}.txt`, urlList: list.slice(i, i + 5000) }) }).catch((e) => ({ status: 0, text: async () => String(e) }));
-  console.log(`${to}: ${r.status} ${(await r.text()).slice(0, 200)}`); if (r.status !== 200 && r.status !== 202) ok = false;
+console.log(`в карте ${now.length}`); let ok = true;
+/* у каждого приёмника свой список отправленного: один может подтвердить сайт позже другого, и его адреса уйдут со следующей выкладкой */
+for (const to of ["https://api.indexnow.org/indexnow", "https://yandex.com/indexnow"]) {
+  const mine = file && `${file}.${new URL(to).hostname}`, was = new Set(mine && fs.existsSync(mine) ? fs.readFileSync(mine, "utf8").split("\n") : []), list = all === "all" ? now : now.filter((u) => !was.has(u)); let sent = true;
+  for (let i = 0; i < list.length && sent; i += 5000) {
+    const r = await fetch(to, { method: "POST", headers: { "Content-Type": "application/json; charset=utf-8" }, body: JSON.stringify({ host: "mahabhava.com", key: KEY, keyLocation: `${SITE}/${KEY}.txt`, urlList: list.slice(i, i + 5000) }) }).catch((e) => ({ status: 0, text: async () => String(e) }));
+    const t = await r.text(); console.log(`${to}: новых ${list.length}, ответ ${r.status} ${t.slice(0, 200)}`); sent = r.status === 200 || r.status === 202;
+  }
+  if (sent && mine) fs.writeFileSync(mine, now.join("\n")); ok &&= sent;
 }
-if (ok && file) fs.writeFileSync(file, now.join("\n"));
-process.exitCode = ok ? 0 : 1;
+if (!ok) console.log("::warning::один из приёмников не взял адреса: уйдут со следующей выкладкой");

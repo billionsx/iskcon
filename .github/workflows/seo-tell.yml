@@ -13,5 +13,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
-        with: { path: seo-sent.txt, key: "seo-sent-${{ github.run_id }}", restore-keys: seo-sent- }
-      - run: node tools/seo/tell.mjs seo-sent.txt "${{ inputs.all }}"
+        with: { path: seo-sent, key: "seo-told-${{ github.run_id }}", restore-keys: seo-told- }
+      - run: mkdir -p seo-sent && node tools/seo/tell.mjs seo-sent/list "${{ inputs.all }}"
