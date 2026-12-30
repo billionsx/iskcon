@@ -174,6 +174,17 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
   :root[data-theme='dark'] .lib-pane .bk[data-reader-layer='verse'] > .rd-chapter { visibility: hidden; }
 }
 
+/* На широком экране два листа занимают свои области. В WebKit динамический :has
+   не всегда пересчитывает ширину уже открытой главы; используем состояние самой читалки. */
+@media screen and (min-width: 1069px) {
+  :root[data-theme='dark'] .lib-pane .bk[data-reader-layer='verse'] > .rd-chapter {
+    left: 0; right: auto !important; width: 380px !important; max-width: 380px !important; margin: 0 !important;
+  }
+  :root[data-theme='dark'] .lib-pane .bk[data-reader-layer='verse'] > .rd-verse {
+    left: 380px !important; right: 0; width: auto !important; min-width: 0;
+  }
+}
+
 /* iPad стоя: поле уже 700, страница книги в одну колонку */
 @media (min-width: 735px) and (max-width: 1068px) {
   .bk-body { display: block; padding: 0; }
