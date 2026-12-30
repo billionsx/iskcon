@@ -10,6 +10,7 @@
  */
 import { useEffect, useState, type ReactNode } from "react";
 import { Canvas, Pin, clamp, glow, smooth, stamp, step, type Draw } from "./stage";
+import { creeper } from "./plates";
 import { LEAVES, plant, shoot, sprig } from "./flora";
 import { english, t, tr } from "./lang";
 import { hotIn, typo } from "./canon";
@@ -227,6 +228,8 @@ export const drawPath: Draw = (g, w, h, p, t) => {
 /** «Мадхья 19.151» — полностью: писание не сокращается (слово владельца 28.12.2026: «Что за Мадхья? Это стандарт?»). */
 const where = (at: string) => { const [, c, v] = /(\d+)\.(\d+)/.exec(at) ?? ["", "", ""]; return english() ? `Madhya-līlā ${c}.${v}` : `Мадхья-лила\u00a0· глава\u00a0${c}\u00a0· стих\u00a0${v}`; };
 
+const CREEPER = creeper(SPAN);
+
 /** Сцена пути. source и lit — те же, что у остальных цитат страницы. */
 /** Все ступени стоят и на главной, и на странице части: ни одну нельзя убирать ни до премы, ни после неё (слово владельца 29.12.2026: «те уровни, которые после премы. Их нужно оставить»). */
 export function BhaktiPath({ source, lit }: { source: (sign: string) => ReactNode; lit: (text: string, key?: string) => ReactNode }) {
@@ -244,7 +247,7 @@ export function BhaktiPath({ source, lit }: { source: (sign: string) => ReactNod
   const cut = (x: Stage) => { if (x.brief) return x.brief; const k = x.key; if (!k) return ""; const [a, b] = english() ? ["“", "”"] : ["«", "»"]; const at = x.text.indexOf(k), end = x.text.slice(at + k.length); return a + (at <= 1 ? "" : "…") + k + (/^[.”»]/.test(end) ? "" : "…") + b; };
   return (
     <Pin len={LEN} steps={N} className="mds-way" stops={STOPS} label={t("Путь")} chapter={t("Путь")}>
-      <Canvas draw={drawPath} className="mds-canvas-full" />
+      <Canvas draw={drawPath} shade={CREEPER} className="mds-canvas-full" />
       <div className="mds-steps mds-way-vine">{stages.map((x, k) => <p key={k} {...step(k)}>{k < LIGHT && vine(x)}</p>)}</div>
       <ol className="mds-steps mds-way-say">{stages.map((x, k) => {
         const s = step(k), sun = k >= LIGHT;
