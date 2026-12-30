@@ -166,6 +166,21 @@
       "title": "Śrīla Prabhupāda: Letter to Dāmodara, Paris, 8 June 1974",
       "url": "https://vedabase.io/en/library/letters/letter-to-damodara-29/",
       "kind": "primary_letter"
+    },
+    "hd-1974-08-17": {
+      "title": "Śrīla Prabhupāda: Letter to Hṛdayānanda, Vṛndāvana, 17 August 1974",
+      "url": "https://vedabase.io/en/library/letters/letter-to-hrdayananda-14/",
+      "kind": "primary_letter"
+    },
+    "ks-1974-08-17": {
+      "title": "Śrīla Prabhupāda: Letter to Kuruśreṣṭha, Vṛndāvana, 17 August 1974",
+      "url": "https://www.vanisource.org/wiki/740817_-_Letter_to_Kurusrestha_written_from_Vrndavana",
+      "kind": "primary_letter"
+    },
+    "ck-1974-01-05": {
+      "title": "Śrīla Prabhupāda: Letter to Citsukhānanda, Los Angeles, 5 January 1974",
+      "url": "https://vedabase.io/en/library/letters/letter-to-citsukhananda-19/",
+      "kind": "primary_letter"
     }
   },
   "people": [
@@ -413,46 +428,6 @@
           }
         },
         {
-          "id": "sd-initiation",
-          "type": "initiation-unspecified",
-          "date": {
-            "value": null,
-            "precision": "conflict",
-            "role": "occurrence"
-          },
-          "sources": [
-            "sd-math",
-            "sd-1927"
-          ],
-          "status": "conflicting",
-          "summary": {
-            "ru": "Официальное жизнеописание относит посвящение к 1926 году, а биографическая справка издательства матха — к 1927 году. Дата обряда требует сверки; способ и место не подтверждены.",
-            "en": "The Math biography dates initiation to 1926, but its publisher’s author note gives 1927. The ceremony date requires reconciliation; method and place are not established.",
-            "hi": "मठ की जीवनी में दीक्षा 1926 में बताई गई है, किन्तु प्रकाशक की लेखक-परिचय टिप्पणी में 1927 है। संस्कार की तिथि की पुष्टि बाकी है; विधि और स्थान अज्ञात हैं।",
-            "bn": "মঠের জীবনীতে দীক্ষার সাল ১৯২৬, কিন্তু প্রকাশকের লেখক-পরিচয়ে ১৯২৭। দীক্ষার তারিখ মেলানো বাকি; পদ্ধতি ও স্থান জানা যায়নি।"
-          },
-          "guru": "bhaktisiddhanta",
-          "method": "unknown",
-          "dateClaims": [
-            {
-              "value": "1926",
-              "precision": "year",
-              "basis": "Math biography",
-              "sources": [
-                "sd-math"
-              ]
-            },
-            {
-              "value": "1927",
-              "precision": "year",
-              "basis": "Publisher author note, page 178",
-              "sources": [
-                "sd-1927"
-              ]
-            }
-          ]
-        },
-        {
           "id": "sd-sannyasa",
           "type": "sannyasa-received",
           "date": {
@@ -551,6 +526,46 @@
             "hi": "12 अगस्त 1988 को तिरोभाव हुआ।",
             "bn": "১২ আগস্ট ১৯৮৮ তিরোভাব হয়।"
           }
+        },
+        {
+          "id": "sd-initiation",
+          "type": "initiation-unspecified",
+          "date": {
+            "value": null,
+            "precision": "conflict",
+            "role": "occurrence"
+          },
+          "sources": [
+            "sd-math",
+            "sd-1927"
+          ],
+          "status": "conflicting",
+          "summary": {
+            "ru": "Официальное жизнеописание относит посвящение к 1926 году, а биографическая справка издательства матха — к 1927 году. Дата обряда требует сверки; способ и место не подтверждены.",
+            "en": "The Math biography dates initiation to 1926, but its publisher’s author note gives 1927. The ceremony date requires reconciliation; method and place are not established.",
+            "hi": "मठ की जीवनी में दीक्षा 1926 में बताई गई है, किन्तु प्रकाशक की लेखक-परिचय टिप्पणी में 1927 है। संस्कार की तिथि की पुष्टि बाकी है; विधि और स्थान अज्ञात हैं।",
+            "bn": "মঠের জীবনীতে দীক্ষার সাল ১৯২৬, কিন্তু প্রকাশকের লেখক-পরিচয়ে ১৯২৭। দীক্ষার তারিখ মেলানো বাকি; পদ্ধতি ও স্থান জানা যায়নি।"
+          },
+          "guru": "bhaktisiddhanta",
+          "method": "unknown",
+          "dateClaims": [
+            {
+              "value": "1926",
+              "precision": "year",
+              "basis": "Math biography",
+              "sources": [
+                "sd-math"
+              ]
+            },
+            {
+              "value": "1927",
+              "precision": "year",
+              "basis": "Publisher author note, page 178",
+              "sources": [
+                "sd-1927"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -4973,6 +4988,2229 @@
           }
         }
       ]
+    },
+    {
+      "id": "sp-62bf5f394a9aedd0e6b97e93",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Jayahatakosthaka dāsa",
+        "ru": "Джаяхатакостхака дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Jayahatakosthaka",
+        "date": "1974-08",
+        "placeIndex": 82,
+        "letterDate": "1974-08-17"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-62bf5f394a9aedd0e6b97e93-letter-1974-08-17-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-08-17",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1974-08-17"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван",
+              "hi": "वृन्दावन",
+              "bn": "বৃন্দাবন"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Caracas",
+              "ru": "Каракас",
+              "hi": "काराकास",
+              "bn": "কারাকাস"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-d4db6b3572c3c9c10fc3e2af",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Munipriya dāsa",
+        "ru": "Муниприя дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Munipriya",
+        "date": "1974-08",
+        "placeIndex": 82,
+        "letterDate": "1974-08-17"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-d4db6b3572c3c9c10fc3e2af-letter-1974-08-17-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-08-17",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1974-08-17"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван",
+              "hi": "वृन्दावन",
+              "bn": "বৃন্দাবন"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Caracas",
+              "ru": "Каракас",
+              "hi": "काराकास",
+              "bn": "কারাকাস"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-e2123f276b4d8bb2cbeb1c85",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Tadakari devī dāsī",
+        "ru": "Тадакари деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Tadakari",
+        "date": "1974-08",
+        "placeIndex": 82,
+        "letterDate": "1974-08-17"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-e2123f276b4d8bb2cbeb1c85-letter-1974-08-17-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-08-17",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1974-08-17"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван",
+              "hi": "वृन्दावन",
+              "bn": "বৃন্দাবন"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Caracas",
+              "ru": "Каракас",
+              "hi": "काराकास",
+              "bn": "কারাকাস"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-70e2f71d8454c6cf4c5bceba",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Vanasañcārī dāsa",
+        "ru": "Ванасанчари дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Vanasañcārī",
+        "date": "1974-08",
+        "placeIndex": 82,
+        "letterDate": "1974-08-17"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-70e2f71d8454c6cf4c5bceba-letter-1974-08-17-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-08-17",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1974-08-17"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван",
+              "hi": "वृन्दावन",
+              "bn": "বৃন্দাবন"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Caracas",
+              "ru": "Каракас",
+              "hi": "काराकास",
+              "bn": "কারাকাস"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-c13c7e2f2d6a6ca501a3ed8b",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Adhari dāsa",
+        "ru": "Адхари дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Adhari",
+        "date": "1974-08",
+        "placeIndex": 81,
+        "letterDate": "1974-08-17"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-c13c7e2f2d6a6ca501a3ed8b-letter-1974-08-17-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-08-17",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1974-08-17"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван",
+              "hi": "वृन्दावन",
+              "bn": "বৃন্দাবন"
+            },
+            {
+              "role": "recipient_context",
+              "en": "San Juan",
+              "ru": "Сан-Хуан",
+              "hi": "सैन हुआन",
+              "bn": "সান হুয়ান"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-26442ff1042967e2cfcc29b6",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Gopa dāsa",
+        "ru": "Гопа дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Gopa",
+        "date": "1974-08",
+        "placeIndex": 81,
+        "letterDate": "1974-08-17"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-26442ff1042967e2cfcc29b6-letter-1974-08-17-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-08-17",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1974-08-17"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван",
+              "hi": "वृन्दावन",
+              "bn": "বৃন্দাবন"
+            },
+            {
+              "role": "recipient_context",
+              "en": "San Juan",
+              "ru": "Сан-Хуан",
+              "hi": "सैन हुआन",
+              "bn": "সান হুয়ান"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-3aac44b53245d5b1ff3221bb",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Manoharā devī dāsī",
+        "ru": "Манохара деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Manoharā",
+        "date": "1974-08",
+        "placeIndex": 81,
+        "letterDate": "1974-08-17"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-3aac44b53245d5b1ff3221bb-letter-1974-08-17-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-08-17",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1974-08-17"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван",
+              "hi": "वृन्दावन",
+              "bn": "বৃন্দাবন"
+            },
+            {
+              "role": "recipient_context",
+              "en": "San Juan",
+              "ru": "Сан-Хуан",
+              "hi": "सैन हुआन",
+              "bn": "সান হুয়ান"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-4afc0f42eb1d484c29cfbb30",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Rasakeli devī dāsī",
+        "ru": "Расакели деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Rasakeli",
+        "date": "1974-08",
+        "placeIndex": 87,
+        "letterDate": "1974-08-17"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-4afc0f42eb1d484c29cfbb30-letter-1974-08-17-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-08-17",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1974-08-17"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван",
+              "hi": "वृन्दावन",
+              "bn": "বৃন্দাবন"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Santo Domingo",
+              "ru": "Санто-Доминго",
+              "hi": "सैंटो डोमिंगो",
+              "bn": "সান্তো দোমিঙ্গো"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-7f690c8e1b65aad9be175759",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Jaladhosa devī dāsī",
+        "ru": "Джалагхоша деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Jaladhosa",
+        "date": "1974-08",
+        "placeIndex": 60,
+        "letterDate": "1974-08-17"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-7f690c8e1b65aad9be175759-letter-1974-08-17-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-08-17",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1974-08-17"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван",
+              "hi": "वृन्दावन",
+              "bn": "বৃন্দাবন"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Mexico",
+              "ru": "Мексика",
+              "hi": "मेक्सिको",
+              "bn": "মেক্সিকো"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-446dcb76883f96a9f7dd8131",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Kutahanta dāsa",
+        "ru": "Кутаханта дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Kutahanta",
+        "date": "1974-08",
+        "placeIndex": 60,
+        "letterDate": "1974-08-17"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-446dcb76883f96a9f7dd8131-letter-1974-08-17-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-08-17",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1974-08-17"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван",
+              "hi": "वृन्दावन",
+              "bn": "বৃন্দাবন"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Mexico",
+              "ru": "Мексика",
+              "hi": "मेक्सिको",
+              "bn": "মেক্সিকো"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-50b6475e20cbe01889f694a3",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Mantrī dāsa",
+        "ru": "Мантри дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Mantrī",
+        "date": "1974-08",
+        "placeIndex": 60,
+        "letterDate": "1974-08-17"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-50b6475e20cbe01889f694a3-letter-1974-08-17-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-08-17",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1974-08-17"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван",
+              "hi": "वृन्दावन",
+              "bn": "বৃন্দাবন"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Mexico",
+              "ru": "Мексика",
+              "hi": "मेक्सिको",
+              "bn": "মেক্সিকো"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-c601cf4a39d73e30eba6b037",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Mathurā devī dāsī",
+        "ru": "Матхура деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Mathurā",
+        "date": "1974-08",
+        "placeIndex": 60,
+        "letterDate": "1974-08-17"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-c601cf4a39d73e30eba6b037-letter-1974-08-17-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-08-17",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1974-08-17"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван",
+              "hi": "वृन्दावन",
+              "bn": "বৃন্দাবন"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Mexico",
+              "ru": "Мексика",
+              "hi": "मेक्सिको",
+              "bn": "মেক্সিকো"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-84b710c7311f0613cd7d33fa",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Havi dāsa",
+        "ru": "Хави дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Havi",
+        "date": "1973-12-25",
+        "placeIndex": 3,
+        "secondLetterDate": "1974-08-17"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-84b710c7311f0613cd7d33fa-letter-1974-08-17-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-08-17",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1974-08-17"
+          ],
+          "status": "partial",
+          "summary": {
+            "en": "The letter records dispatch of initiation materials and authorizes a local fire ceremony. The existing roster identifies this as second initiation; the letter does not establish the actual ceremony date.",
+            "ru": "В письме отмечена отправка принадлежностей для посвящения и дано поручение провести огненное жертвоприношение. В прежнем списке это второе посвящение; точный день обряда письмом не установлен.",
+            "hi": "पत्र में दीक्षा की सामग्री भेजने और स्थानीय अग्नि-संस्कार की अनुमति का उल्लेख है। पुरानी सूची इसे दूसरी दीक्षा बताती है; संस्कार की वास्तविक तारीख पत्र से निश्चित नहीं होती।",
+            "bn": "চিঠিতে দীক্ষার উপকরণ পাঠানো ও স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতির উল্লেখ রয়েছে। আগের তালিকায় এটি দ্বিতীয় দীক্ষা; অনুষ্ঠানের প্রকৃত তারিখ চিঠি থেকে স্থির হয় না।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван",
+              "hi": "वृन्दावन",
+              "bn": "বৃন্দাবন"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Caracas",
+              "ru": "Каракас",
+              "hi": "काराकास",
+              "bn": "কারাকাস"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-ae779aca9a71d1161b293d49",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Ūrdhvabhāga dāsa",
+        "ru": "Урдхвабхага дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Ūrdhvabhāga",
+        "date": "1974-01",
+        "placeIndex": 82,
+        "letterDate": "1974-01-05",
+        "secondLetterDate": "1974-08-17"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-ae779aca9a71d1161b293d49-letter-1974-01-05-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-01-05",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ck-1974-01-05"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Citsukhānanda dāsa",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес",
+              "hi": "लॉस एंजिलिस",
+              "bn": "লস অ্যাঞ্জেলেস"
+            }
+          ]
+        },
+        {
+          "id": "sp-ae779aca9a71d1161b293d49-letter-1974-08-17-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-08-17",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1974-08-17"
+          ],
+          "status": "partial",
+          "summary": {
+            "en": "The letter records dispatch of initiation materials and authorizes a local fire ceremony. The existing roster identifies this as second initiation; the letter does not establish the actual ceremony date.",
+            "ru": "В письме отмечена отправка принадлежностей для посвящения и дано поручение провести огненное жертвоприношение. В прежнем списке это второе посвящение; точный день обряда письмом не установлен.",
+            "hi": "पत्र में दीक्षा की सामग्री भेजने और स्थानीय अग्नि-संस्कार की अनुमति का उल्लेख है। पुरानी सूची इसे दूसरी दीक्षा बताती है; संस्कार की वास्तविक तारीख पत्र से निश्चित नहीं होती।",
+            "bn": "চিঠিতে দীক্ষার উপকরণ পাঠানো ও স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতির উল্লেখ রয়েছে। আগের তালিকায় এটি দ্বিতীয় দীক্ষা; অনুষ্ঠানের প্রকৃত তারিখ চিঠি থেকে স্থির হয় না।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван",
+              "hi": "वृन्दावन",
+              "bn": "বৃন্দাবন"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Caracas",
+              "ru": "Каракас",
+              "hi": "काराकास",
+              "bn": "কারাকাস"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-bc0e21b8b4462a99de8a0f9b",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Raghupati Prāṇa dāsa",
+        "ru": "Рагхупати Прана дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Raghupati Prāṇa",
+        "date": "1973-11",
+        "placeIndex": 80,
+        "secondLetterDate": "1974-08-17"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-bc0e21b8b4462a99de8a0f9b-letter-1974-08-17-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-08-17",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1974-08-17"
+          ],
+          "status": "partial",
+          "summary": {
+            "en": "The letter records dispatch of initiation materials and authorizes a local fire ceremony. The existing roster identifies this as second initiation; the letter does not establish the actual ceremony date.",
+            "ru": "В письме отмечена отправка принадлежностей для посвящения и дано поручение провести огненное жертвоприношение. В прежнем списке это второе посвящение; точный день обряда письмом не установлен.",
+            "hi": "पत्र में दीक्षा की सामग्री भेजने और स्थानीय अग्नि-संस्कार की अनुमति का उल्लेख है। पुरानी सूची इसे दूसरी दीक्षा बताती है; संस्कार की वास्तविक तारीख पत्र से निश्चित नहीं होती।",
+            "bn": "চিঠিতে দীক্ষার উপকরণ পাঠানো ও স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতির উল্লেখ রয়েছে। আগের তালিকায় এটি দ্বিতীয় দীক্ষা; অনুষ্ঠানের প্রকৃত তারিখ চিঠি থেকে স্থির হয় না।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван",
+              "hi": "वृन्दावन",
+              "bn": "বৃন্দাবন"
+            },
+            {
+              "role": "recipient_context",
+              "en": "San Juan",
+              "ru": "Сан-Хуан",
+              "hi": "सैन हुआन",
+              "bn": "সান হুয়ান"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-004e790849f6104b7acc0974",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Vaiṣṇavānanda dāsa",
+        "ru": "Вайшнавананда дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Vaiṣṇavānanda",
+        "date": "1972",
+        "placeIndex": 28,
+        "secondLetterDate": "1974-08-17"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-004e790849f6104b7acc0974-letter-1974-08-17-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-08-17",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1974-08-17"
+          ],
+          "status": "partial",
+          "summary": {
+            "en": "The letter records dispatch of initiation materials and authorizes a local fire ceremony. The existing roster identifies this as second initiation; the letter does not establish the actual ceremony date.",
+            "ru": "В письме отмечена отправка принадлежностей для посвящения и дано поручение провести огненное жертвоприношение. В прежнем списке это второе посвящение; точный день обряда письмом не установлен.",
+            "hi": "पत्र में दीक्षा की सामग्री भेजने और स्थानीय अग्नि-संस्कार की अनुमति का उल्लेख है। पुरानी सूची इसे दूसरी दीक्षा बताती है; संस्कार की वास्तविक तारीख पत्र से निश्चित नहीं होती।",
+            "bn": "চিঠিতে দীক্ষার উপকরণ পাঠানো ও স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতির উল্লেখ রয়েছে। আগের তালিকায় এটি দ্বিতীয় দীক্ষা; অনুষ্ঠানের প্রকৃত তারিখ চিঠি থেকে স্থির হয় না।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван",
+              "hi": "वृन्दावन",
+              "bn": "বৃন্দাবন"
+            },
+            {
+              "role": "recipient_context",
+              "en": "San Juan",
+              "ru": "Сан-Хуан",
+              "hi": "सैन हुआन",
+              "bn": "সান হুয়ান"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-fe8ebfd7a77304c9fa50c1c3",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Bhuvana Rasini dāsa",
+        "ru": "Бхувана Расини дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Bhuvana Rasini",
+        "date": "1973",
+        "placeIndex": 81,
+        "secondLetterDate": "1974-08-17"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-fe8ebfd7a77304c9fa50c1c3-letter-1974-08-17-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-08-17",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1974-08-17"
+          ],
+          "status": "partial",
+          "summary": {
+            "en": "The letter records dispatch of initiation materials and authorizes a local fire ceremony. The existing roster identifies this as second initiation; the letter does not establish the actual ceremony date.",
+            "ru": "В письме отмечена отправка принадлежностей для посвящения и дано поручение провести огненное жертвоприношение. В прежнем списке это второе посвящение; точный день обряда письмом не установлен.",
+            "hi": "पत्र में दीक्षा की सामग्री भेजने और स्थानीय अग्नि-संस्कार की अनुमति का उल्लेख है। पुरानी सूची इसे दूसरी दीक्षा बताती है; संस्कार की वास्तविक तारीख पत्र से निश्चित नहीं होती।",
+            "bn": "চিঠিতে দীক্ষার উপকরণ পাঠানো ও স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতির উল্লেখ রয়েছে। আগের তালিকায় এটি দ্বিতীয় দীক্ষা; অনুষ্ঠানের প্রকৃত তারিখ চিঠি থেকে স্থির হয় না।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван",
+              "hi": "वृन्दावन",
+              "bn": "বৃন্দাবন"
+            },
+            {
+              "role": "recipient_context",
+              "en": "San Juan",
+              "ru": "Сан-Хуан",
+              "hi": "सैन हुआन",
+              "bn": "সান হুয়ান"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-1e7944a9a559b03396de42d8",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Kīrtideva dāsa",
+        "ru": "Киртидева дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Kīrtideva",
+        "date": "1973-10",
+        "placeIndex": 43,
+        "secondLetterDate": "1974-08-17"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-1e7944a9a559b03396de42d8-letter-1974-08-17-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-08-17",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "hd-1974-08-17"
+          ],
+          "status": "partial",
+          "summary": {
+            "en": "The letter records dispatch of initiation materials and authorizes a local fire ceremony. The existing roster identifies this as second initiation; the letter does not establish the actual ceremony date.",
+            "ru": "В письме отмечена отправка принадлежностей для посвящения и дано поручение провести огненное жертвоприношение. В прежнем списке это второе посвящение; точный день обряда письмом не установлен.",
+            "hi": "पत्र में दीक्षा की सामग्री भेजने और स्थानीय अग्नि-संस्कार की अनुमति का उल्लेख है। पुरानी सूची इसे दूसरी दीक्षा बताती है; संस्कार की वास्तविक तारीख पत्र से निश्चित नहीं होती।",
+            "bn": "চিঠিতে দীক্ষার উপকরণ পাঠানো ও স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতির উল্লেখ রয়েছে। আগের তালিকায় এটি দ্বিতীয় দীক্ষা; অনুষ্ঠানের প্রকৃত তারিখ চিঠি থেকে স্থির হয় না।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Hṛdayānanda Svāmī",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван",
+              "hi": "वृन्दावन",
+              "bn": "বৃন্দাবন"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Traveling saṅkīrtana party",
+              "ru": "Передвижная группа санкиртаны",
+              "hi": "यात्रारत संकीर्तन दल",
+              "bn": "ভ্রাম্যমাণ সংকীর্তন দল"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-24c7d7fdf43e7fc4b02569c1",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Dugdhapāna dāsa",
+        "ru": "Дугдхапана дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Dugdhapāna",
+        "date": "1974-08",
+        "placeIndex": 44,
+        "letterDate": "1974-08-17"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-24c7d7fdf43e7fc4b02569c1-letter-1974-08-17-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-08-17",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ks-1974-08-17"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Kuruśreṣṭha dāsa",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван",
+              "hi": "वृन्दावन",
+              "bn": "বৃন্দাবন"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Denver",
+              "ru": "Денвер",
+              "hi": "डेनवर",
+              "bn": "ডেনভার"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-9e05fc553e54281465e3aef6",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Khaṇḍitā devī dāsī",
+        "ru": "Кхандита деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Khaṇḍitā",
+        "date": "1974-08",
+        "placeIndex": 44,
+        "letterDate": "1974-08-17"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-9e05fc553e54281465e3aef6-letter-1974-08-17-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-08-17",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ks-1974-08-17"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Kuruśreṣṭha dāsa",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван",
+              "hi": "वृन्दावन",
+              "bn": "বৃন্দাবন"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Denver",
+              "ru": "Денвер",
+              "hi": "डेनवर",
+              "bn": "ডেনভার"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-96e8da98afab0ed869755458",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Setubandha dāsa",
+        "ru": "Сетубандха дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Setubandha",
+        "date": "1974-08",
+        "placeIndex": 44,
+        "letterDate": "1974-08-17"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-96e8da98afab0ed869755458-letter-1974-08-17-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-08-17",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ks-1974-08-17"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Kuruśreṣṭha dāsa",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван",
+              "hi": "वृन्दावन",
+              "bn": "বৃন্দাবন"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Denver",
+              "ru": "Денвер",
+              "hi": "डेनवर",
+              "bn": "ডেনভার"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-058f6a156136dafcd9db278c",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Bhaktapriyā devī dāsī",
+        "ru": "Бхактаприя деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Bhaktapriyā",
+        "date": "1973-10",
+        "placeIndex": 44,
+        "secondLetterDate": "1974-08-17"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-058f6a156136dafcd9db278c-letter-1974-08-17-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-08-17",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ks-1974-08-17"
+          ],
+          "status": "partial",
+          "summary": {
+            "en": "The letter records dispatch of initiation materials and authorizes a local fire ceremony. The existing roster identifies this as second initiation; the letter does not establish the actual ceremony date.",
+            "ru": "В письме отмечена отправка принадлежностей для посвящения и дано поручение провести огненное жертвоприношение. В прежнем списке это второе посвящение; точный день обряда письмом не установлен.",
+            "hi": "पत्र में दीक्षा की सामग्री भेजने और स्थानीय अग्नि-संस्कार की अनुमति का उल्लेख है। पुरानी सूची इसे दूसरी दीक्षा बताती है; संस्कार की वास्तविक तारीख पत्र से निश्चित नहीं होती।",
+            "bn": "চিঠিতে দীক্ষার উপকরণ পাঠানো ও স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতির উল্লেখ রয়েছে। আগের তালিকায় এটি দ্বিতীয় দীক্ষা; অনুষ্ঠানের প্রকৃত তারিখ চিঠি থেকে স্থির হয় না।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Kuruśreṣṭha dāsa",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван",
+              "hi": "वृन्दावन",
+              "bn": "বৃন্দাবন"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Denver",
+              "ru": "Денвер",
+              "hi": "डेनवर",
+              "bn": "ডেনভার"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-eedf1a98f971ce2459ce1a9b",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Bīracandra dāsa",
+        "ru": "Бирачандра дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Bīracandra",
+        "date": "1973-10",
+        "placeIndex": 44,
+        "secondLetterDate": "1974-08-17"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-eedf1a98f971ce2459ce1a9b-letter-1974-08-17-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-08-17",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ks-1974-08-17"
+          ],
+          "status": "partial",
+          "summary": {
+            "en": "The letter records dispatch of initiation materials and authorizes a local fire ceremony. The existing roster identifies this as second initiation; the letter does not establish the actual ceremony date.",
+            "ru": "В письме отмечена отправка принадлежностей для посвящения и дано поручение провести огненное жертвоприношение. В прежнем списке это второе посвящение; точный день обряда письмом не установлен.",
+            "hi": "पत्र में दीक्षा की सामग्री भेजने और स्थानीय अग्नि-संस्कार की अनुमति का उल्लेख है। पुरानी सूची इसे दूसरी दीक्षा बताती है; संस्कार की वास्तविक तारीख पत्र से निश्चित नहीं होती।",
+            "bn": "চিঠিতে দীক্ষার উপকরণ পাঠানো ও স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতির উল্লেখ রয়েছে। আগের তালিকায় এটি দ্বিতীয় দীক্ষা; অনুষ্ঠানের প্রকৃত তারিখ চিঠি থেকে স্থির হয় না।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Kuruśreṣṭha dāsa",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван",
+              "hi": "वृन्दावन",
+              "bn": "বৃন্দাবন"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Denver",
+              "ru": "Денвер",
+              "hi": "डेनवर",
+              "bn": "ডেনভার"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-ae6b0a128afaa6a0c4e30c04",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Pancananda dāsa",
+        "ru": "Панчананда дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Pancananda",
+        "date": "1973-10",
+        "placeIndex": 44,
+        "secondLetterDate": "1974-08-17"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-ae6b0a128afaa6a0c4e30c04-letter-1974-08-17-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-08-17",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ks-1974-08-17"
+          ],
+          "status": "partial",
+          "summary": {
+            "en": "The letter records dispatch of initiation materials and authorizes a local fire ceremony. The existing roster identifies this as second initiation; the letter does not establish the actual ceremony date.",
+            "ru": "В письме отмечена отправка принадлежностей для посвящения и дано поручение провести огненное жертвоприношение. В прежнем списке это второе посвящение; точный день обряда письмом не установлен.",
+            "hi": "पत्र में दीक्षा की सामग्री भेजने और स्थानीय अग्नि-संस्कार की अनुमति का उल्लेख है। पुरानी सूची इसे दूसरी दीक्षा बताती है; संस्कार की वास्तविक तारीख पत्र से निश्चित नहीं होती।",
+            "bn": "চিঠিতে দীক্ষার উপকরণ পাঠানো ও স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতির উল্লেখ রয়েছে। আগের তালিকায় এটি দ্বিতীয় দীক্ষা; অনুষ্ঠানের প্রকৃত তারিখ চিঠি থেকে স্থির হয় না।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Kuruśreṣṭha dāsa",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Vṛndāvana",
+              "ru": "Вриндаван",
+              "hi": "वृन्दावन",
+              "bn": "বৃন্দাবন"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Denver",
+              "ru": "Денвер",
+              "hi": "डेनवर",
+              "bn": "ডেনভার"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-9540f89d08a55bd76d4eafbd",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Vareśa dāsa",
+        "ru": "Вареша дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Vareśa",
+        "date": "1974-01",
+        "placeIndex": 82,
+        "letterDate": "1974-01-05"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-9540f89d08a55bd76d4eafbd-letter-1974-01-05-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-01-05",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ck-1974-01-05"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Citsukhānanda dāsa",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес",
+              "hi": "लॉस एंजिलिस",
+              "bn": "লস অ্যাঞ্জেলেস"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-ea768fb7b463220d8597a02c",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Tārkṣya dāsa",
+        "ru": "Таркшья дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Tārkṣya",
+        "date": "1974-01",
+        "placeIndex": 82,
+        "letterDate": "1974-01-05"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-ea768fb7b463220d8597a02c-letter-1974-01-05-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-01-05",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ck-1974-01-05"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Citsukhānanda dāsa",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес",
+              "hi": "लॉस एंजिलिस",
+              "bn": "লস অ্যাঞ্জেলেস"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-cb110dcbac5176e4de205ca0",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Durantavira dāsa",
+        "ru": "Дурантавира дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Durantavira",
+        "date": "1974-01",
+        "placeIndex": 82,
+        "letterDate": "1974-01-05"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-cb110dcbac5176e4de205ca0-letter-1974-01-05-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-01-05",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ck-1974-01-05"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Citsukhānanda dāsa",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес",
+              "hi": "लॉस एंजिलिस",
+              "bn": "লস অ্যাঞ্জেলেস"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-91ba74d97eb15b671dfe2a66",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Siddhajana dāsa",
+        "ru": "Сиддхаджана дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Siddhajana",
+        "date": "1974-01",
+        "placeIndex": 58,
+        "letterDate": "1974-01-05"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-91ba74d97eb15b671dfe2a66-letter-1974-01-05-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-01-05",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ck-1974-01-05"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Citsukhānanda dāsa",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес",
+              "hi": "लॉस एंजिलिस",
+              "bn": "লস অ্যাঞ্জেলেস"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-74be158f52be72526380f3a5",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Gopeśa dāsa",
+        "ru": "Гопеша дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Gopeśa",
+        "date": "1974-01",
+        "placeIndex": 82,
+        "letterDate": "1974-01-05"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-74be158f52be72526380f3a5-letter-1974-01-05-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-01-05",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ck-1974-01-05"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Citsukhānanda dāsa",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес",
+              "hi": "लॉस एंजिलिस",
+              "bn": "লস অ্যাঞ্জেলেস"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-34cd9def3016557c46e50758",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Kavi dāsa",
+        "ru": "Кави дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Kavi",
+        "date": "1974-01",
+        "placeIndex": 82,
+        "letterDate": "1974-01-05"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-34cd9def3016557c46e50758-letter-1974-01-05-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-01-05",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ck-1974-01-05"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Citsukhānanda dāsa",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес",
+              "hi": "लॉस एंजिलिस",
+              "bn": "লস অ্যাঞ্জেলেস"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-2dc8609b90c2068e71224cb1",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Śubhānanā devī dāsī",
+        "ru": "Шубханана деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Śubhānanā",
+        "date": "1974-01",
+        "placeIndex": 77,
+        "letterDate": "1974-01-05"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-2dc8609b90c2068e71224cb1-letter-1974-01-05-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-01-05",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ck-1974-01-05"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Citsukhānanda dāsa",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес",
+              "hi": "लॉस एंजिलिस",
+              "bn": "লস অ্যাঞ্জেলেস"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-f59fdb05c71c5abe8e459888",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Modani devī dāsī",
+        "ru": "Модани деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Modani",
+        "date": "1974-01",
+        "placeIndex": 82,
+        "letterDate": "1974-01-05"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-f59fdb05c71c5abe8e459888-letter-1974-01-05-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-01-05",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ck-1974-01-05"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Citsukhānanda dāsa",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес",
+              "hi": "लॉस एंजिलिस",
+              "bn": "লস অ্যাঞ্জেলেস"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-1d47b3497e963e04e19f8139",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Vāsuki dāsa",
+        "ru": "Васуки дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Vāsuki",
+        "date": "1974-01",
+        "placeIndex": 58,
+        "letterDate": "1974-01-05"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-1d47b3497e963e04e19f8139-letter-1974-01-05-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-01-05",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ck-1974-01-05"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Citsukhānanda dāsa",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес",
+              "hi": "लॉस एंजिलिस",
+              "bn": "লস অ্যাঞ্জেলেস"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-af0272190ab603409ea4dc14",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Vāma dāsa",
+        "ru": "Вама дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Vāma",
+        "date": "1974-01",
+        "placeIndex": 58,
+        "letterDate": "1974-01-05"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-af0272190ab603409ea4dc14-letter-1974-01-05-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-01-05",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ck-1974-01-05"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Citsukhānanda dāsa",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес",
+              "hi": "लॉस एंजिलिस",
+              "bn": "লস অ্যাঞ্জেলেস"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-869ea4fa49017e994138bf40",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Siṁhadāsa dāsa",
+        "ru": "Симхадаса дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Siṁhadāsa",
+        "date": "1974-01",
+        "placeIndex": 82,
+        "letterDate": "1974-01-05"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-869ea4fa49017e994138bf40-letter-1974-01-05-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-01-05",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ck-1974-01-05"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter records acceptance as a disciple on the recipient’s recommendation and authorizes a local fire ceremony. Its actual date and occurrence are not established by the letter. The letter explicitly places this disciple in Los Angeles at the time of writing; it does not establish the ceremony site.",
+            "ru": "В письме Шрила Прабхупада принял ученика по рекомендации адресата и поручил провести огненное жертвоприношение. Дата и факт проведения обряда отдельно не установлены. В письме указано, что во время его написания ученик находился в Лос-Анджелесе; место обряда этим не установлено.",
+            "hi": "पत्र में शिष्य के रूप में स्वीकृति और स्थानीय अग्नि-संस्कार की अनुमति दर्ज है। संस्कार की वास्तविक तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है। पत्र में लिखने के समय शिष्य के लॉस एंजिलिस में होने का उल्लेख है; संस्कार का स्थान निश्चित नहीं होता।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি নথিভুক্ত আছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়। চিঠিতে লেখার সময় শিষ্যের লস অ্যাঞ্জেলেসে থাকার কথা রয়েছে; অনুষ্ঠানের স্থান নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Citsukhānanda dāsa",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес",
+              "hi": "लॉस एंजिलिस",
+              "bn": "লস অ্যাঞ্জেলেস"
+            },
+            {
+              "role": "reported_location",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес",
+              "hi": "लॉस एंजिलिस",
+              "bn": "লস অ্যাঞ্জেলেস"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-51dffddf232e35dffae4c1bf",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Viraha dāsa",
+        "ru": "Вираха дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Viraha",
+        "date": "1973-12-25",
+        "placeIndex": 3,
+        "secondLetterDate": "1974-01-05"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-51dffddf232e35dffae4c1bf-letter-1974-01-05-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-01-05",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ck-1974-01-05"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter identifies this disciple for second initiation and authorizes local transmission of gāyatrī and a fire ceremony. Its actual date and occurrence are not separately established.",
+            "ru": "Письмо подтверждает одобрение второго посвящения и поручение передать гаятри и провести огненное жертвоприношение. День и факт обряда отдельно не подтверждены.",
+            "hi": "पत्र में दूसरी दीक्षा की स्वीकृति, गायत्री देने और स्थानीय अग्नि-संस्कार की अनुमति है। संस्कार की तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে দ্বিতীয় দীক্ষার অনুমোদন, গায়ত্রী প্রদান ও স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি রয়েছে। অনুষ্ঠানের তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Citsukhānanda dāsa",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес",
+              "hi": "लॉस एंजिलिस",
+              "bn": "লস অ্যাঞ্জেলেস"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-d6ed03174d643a9525f4d2dd",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Tamoha dāsa",
+        "ru": "Тамоха дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Tamoha",
+        "date": "1973-12",
+        "placeIndex": 3,
+        "secondLetterDate": "1974-01-05"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-d6ed03174d643a9525f4d2dd-letter-1974-01-05-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-01-05",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ck-1974-01-05"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter identifies this disciple for second initiation and authorizes local transmission of gāyatrī and a fire ceremony. Its actual date and occurrence are not separately established.",
+            "ru": "Письмо подтверждает одобрение второго посвящения и поручение передать гаятри и провести огненное жертвоприношение. День и факт обряда отдельно не подтверждены.",
+            "hi": "पत्र में दूसरी दीक्षा की स्वीकृति, गायत्री देने और स्थानीय अग्नि-संस्कार की अनुमति है। संस्कार की तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে দ্বিতীয় দীক্ষার অনুমোদন, গায়ত্রী প্রদান ও স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি রয়েছে। অনুষ্ঠানের তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Citsukhānanda dāsa",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес",
+              "hi": "लॉस एंजिलिस",
+              "bn": "লস অ্যাঞ্জেলেস"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-8cd195149f7669cff1883ce4",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Varā devī dāsī",
+        "ru": "Вара деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Varā",
+        "date": "1973-12-25",
+        "placeIndex": 3,
+        "secondLetterDate": "1974-01-05"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-8cd195149f7669cff1883ce4-letter-1974-01-05-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-01-05",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ck-1974-01-05"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter identifies this disciple for second initiation and authorizes local transmission of gāyatrī and a fire ceremony. Its actual date and occurrence are not separately established.",
+            "ru": "Письмо подтверждает одобрение второго посвящения и поручение передать гаятри и провести огненное жертвоприношение. День и факт обряда отдельно не подтверждены.",
+            "hi": "पत्र में दूसरी दीक्षा की स्वीकृति, गायत्री देने और स्थानीय अग्नि-संस्कार की अनुमति है। संस्कार की तिथि और उसके सम्पन्न होने की अलग पुष्टि नहीं है।",
+            "bn": "চিঠিতে দ্বিতীয় দীক্ষার অনুমোদন, গায়ত্রী প্রদান ও স্থানীয় অগ্নি-অনুষ্ঠানের অনুমতি রয়েছে। অনুষ্ঠানের তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Citsukhānanda dāsa",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес",
+              "hi": "लॉस एंजिलिस",
+              "bn": "লস অ্যাঞ্জেলেস"
+            }
+          ]
+        }
+      ]
     }
   ],
   "unresolved": [
@@ -5063,6 +7301,137 @@
         "date": "1973-04",
         "placeIndex": 15,
         "letterDate": "1973-04-21"
+      }
+    },
+    {
+      "id": "hd-1974-08-17-adhara",
+      "teacher": "srila-prabhupada",
+      "nameAsWritten": "Adhara",
+      "sources": [
+        "hd-1974-08-17"
+      ],
+      "reason": "Letter lists a distinct Caracas name; San Juan Adhari is a separate entry."
+    },
+    {
+      "id": "hd-1974-08-17-rajivalicana",
+      "teacher": "srila-prabhupada",
+      "nameAsWritten": "Rajivalicana",
+      "sources": [
+        "hd-1974-08-17"
+      ],
+      "reason": "Spelling differs from Rājīvalocana; identity requires an independent source.",
+      "candidateRoster": {
+        "spiritualName": "Rājīvalocana",
+        "date": "1974-08",
+        "placeIndex": 87,
+        "letterDate": "1974-08-17"
+      }
+    },
+    {
+      "id": "hd-1974-08-17-prabhudas",
+      "teacher": "srila-prabhupada",
+      "nameAsWritten": "Prabhudas",
+      "sources": [
+        "hd-1974-08-17"
+      ],
+      "reason": "Spelling and suffix segmentation differ from Prabhudāsa; further corroboration needed.",
+      "candidateRoster": {
+        "spiritualName": "Prabhudāsa",
+        "date": "1974-08",
+        "placeIndex": 60,
+        "letterDate": "1974-08-17"
+      }
+    },
+    {
+      "id": "ks-1974-08-17-vanecara",
+      "teacher": "srila-prabhupada",
+      "nameAsWritten": "Vanecara",
+      "sources": [
+        "ks-1974-08-17"
+      ],
+      "reason": "Letter and roster Vanecora differ in vowel; hold for independent identity confirmation.",
+      "candidateRoster": {
+        "spiritualName": "Vanecora",
+        "date": "1974-08",
+        "placeIndex": 44,
+        "letterDate": "1974-08-17"
+      }
+    },
+    {
+      "id": "hd-1974-08-17-purujit",
+      "teacher": "srila-prabhupada",
+      "nameAsWritten": "Purujit",
+      "sources": [
+        "hd-1974-08-17"
+      ],
+      "reason": "No second-letter roster anchor; similar Purujita entries in Caracas and Germany must not be conflated."
+    },
+    {
+      "id": "ck-1974-01-05-puruji",
+      "teacher": "srila-prabhupada",
+      "nameAsWritten": "Puruji",
+      "sources": [
+        "ck-1974-01-05"
+      ],
+      "reason": "No exact dated roster anchor; similar Purujita names are not established as this person."
+    },
+    {
+      "id": "ck-1974-01-05-krato",
+      "teacher": "srila-prabhupada",
+      "nameAsWritten": "Krato",
+      "sources": [
+        "ck-1974-01-05"
+      ],
+      "reason": "Kratu differs in the final vowel; identity remains unconfirmed.",
+      "candidateRoster": {
+        "spiritualName": "Kratu",
+        "date": "1974-01",
+        "placeIndex": 82,
+        "letterDate": "1974-01-05"
+      }
+    },
+    {
+      "id": "ck-1974-01-05-tilakaini",
+      "teacher": "srila-prabhupada",
+      "nameAsWritten": "Tilakaini",
+      "sources": [
+        "ck-1974-01-05"
+      ],
+      "reason": "Tilakinī differs in vowel spelling; identity remains unconfirmed.",
+      "candidateRoster": {
+        "spiritualName": "Tilakinī",
+        "date": "1974-01",
+        "placeIndex": 82,
+        "letterDate": "1974-01-05"
+      }
+    },
+    {
+      "id": "ck-1974-01-05-pitamvara",
+      "teacher": "srila-prabhupada",
+      "nameAsWritten": "Pitamvara",
+      "sources": [
+        "ck-1974-01-05"
+      ],
+      "reason": "Pītāmbara differs in transcription; hold until a corroborating source.",
+      "candidateRoster": {
+        "spiritualName": "Pītāmbara",
+        "date": "1974-01",
+        "placeIndex": 58,
+        "letterDate": "1974-01-05"
+      }
+    },
+    {
+      "id": "ck-1974-01-05-pramona",
+      "teacher": "srila-prabhupada",
+      "nameAsWritten": "Pramona",
+      "sources": [
+        "ck-1974-01-05"
+      ],
+      "reason": "Roster Pramāṇa differs in vowel; identification remains unconfirmed.",
+      "candidateRoster": {
+        "spiritualName": "Pramāṇa",
+        "date": "1973-12-25",
+        "placeIndex": 3
       }
     }
   ]
