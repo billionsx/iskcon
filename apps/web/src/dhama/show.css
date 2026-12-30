@@ -415,6 +415,11 @@
 /* путь: лиана бхакти тянется к сиянию; под ней — имя ступени и её признаки, последние две стоят уже в свете */
 /* остановки прокрутки: взмах кончается на ближайшей ступени, а не проносится мимо неё; остальная страница листается свободно */
 .mds:has(.mds-stop):not(.mds-calm, .mds-mouse) { scroll-snap-type: y proximity; }
+/* На touch-экране вертикальный snap уводил палец к далёкой ступени и задерживал появление блока.
+   Сцены по-прежнему следуют своей прокрутке, горизонтальные галереи не меняются. */
+@media (max-width: 734px), (pointer: coarse) {
+  .mds:has(.mds-stop):not(.mds-calm, .mds-mouse) { scroll-snap-type: none; }
+}
 .mds-stop { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; scroll-snap-align: start; scroll-snap-stop: always; }
 .mds-way .mds-canvas-full { z-index: 0; }
 .mds-way-vine { position: absolute; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + clamp(66px, 10svh, 96px)); padding: 0 var(--mds-gutter); justify-items: center; text-align: center; }
