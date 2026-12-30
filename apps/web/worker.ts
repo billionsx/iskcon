@@ -12,7 +12,7 @@ import { darshanApi, DARSHAN_RE, NON_DARSHAN_RE } from "./src/darshan/server";
  * Archive, ссылка подтверждения — в почту. И `bookPageUrl` вёл на `/books/<слаг>`,
  * хотя книга по ЗКН-Н023b живёт В КОРНЕ (`/brahma-samhita`). Ссылка была МЁРТВАЯ —
  * ровно та поломка, ради которой Н020 и написан: адрес переехал, писатель остался. */
-import { ROUTES, url, SITE_HOST, MAIL_HOST, API_ORIGIN, isServiceHost } from "./src/routes";
+import { ORIGIN, ROUTES, url, SITE_HOST, MAIL_HOST, API_ORIGIN, isServiceHost } from "./src/routes";
 import { DHAMA_NAME, DHAMA_PARTS, dhamaPage, sitePage } from "./src/dhama/pages";
 import { readingApi } from "./src/reading/server";
 import { downloaderApi } from "./src/downloader/server";
@@ -38,9 +38,12 @@ import { HEADS } from "./src/dhama/persons/heads";
 import { bookAt, BOOK_FILE, bookName } from "./src/dhama/book/address";
 import { disciplesAt } from "./src/dhama/disciples/address";
 import { libraryAt, libraryKey, libraryPdf } from "./src/library/server";
-import { robots } from "./src/seo/policy";
+import { HINT, isOpen, pack, robots } from "./src/seo/policy";
+import { ldTag } from "./src/seo/dress";
+import { fillLibrary, lead } from "./src/library/seo";
+import { pre, wordsAt } from "./src/seo/pre";
 import { sitemapAt } from "./src/seo/sitemap";
-import { fill as fillWork, textHtml, worksAt, type Text as WorkText } from "./src/library/acharya/works";
+import { fill as fillWork, firstWords, textHtml, worksAt, type Text as WorkText } from "./src/library/acharya/works";
 
 interface Env {
   ASSETS: { fetch: (req: Request) => Promise<Response> };
@@ -3919,19 +3922,22 @@ export default {
     if (work?.page) {
       const got = await env.ASSETS.fetch(new Request(`${url.origin}/works-shell/${work.page.lang}`));
       const own = work.page.text ? await env.ASSETS.fetch(new Request(`${url.origin}/works-shell/t/${work.page.id}.json`)) : null;
-      if (got.ok) return new Response(fillWork(await got.text(), work.page, url.origin, own?.ok ? textHtml(await own.json() as WorkText, work.page.lang) : ""), { headers: { "Content-Type": "text/html; charset=utf-8", "Content-Language": work.page.lang, "X-Robots-Tag": NOINDEX, "Cache-Control": "no-store", "Strict-Transport-Security": "max-age=31536000", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "SAMEORIGIN", "Referrer-Policy": "strict-origin-when-cross-origin" } });
+      const text2 = own?.ok ? await own.json() as WorkText : null, first = text2 && firstWords(text2, work.page.lang), about = work.page.description, wp = first ? { ...work.page, description: `${about}${/[.!?…»]$/.test(about) ? "" : "."} ${lead(first, Math.max(70, 165 - about.length))}` } : work.page;
+      if (got.ok) return new Response(fillWork(await got.text(), wp, url.origin, text2 ? textHtml(text2, wp.lang) : ""), { headers: { "Content-Type": "text/html; charset=utf-8", "Content-Language": work.page.lang, "X-Robots-Tag": NOINDEX, "Cache-Control": "no-store", "Strict-Transport-Security": "max-age=31536000", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "SAMEORIGIN", "Referrer-Policy": "strict-origin-when-cross-origin" } });
     }
 
     /* КНИГИ ШРИЛЫ ПРАБХУПАДЫ и вторая полка, книги двух ачарьев (src/library, 29.12.2026): одна точка входа library.html. Служб приложения в ней нет. */
     const lib = libraryAt(/^\/library(?:\.html)?\/?$/.test(url.pathname) ? "/prabhupada-books/-" : url.pathname);
     if (lib?.move) return Response.redirect(url.origin + lib.move, 302);
     if (lib?.page) {
-      const p = lib.page, got = await env.ASSETS.fetch(new Request(`${url.origin}/library`));
+      const p = lib.page, shut = p.open ? null : { none: true as const };   // поиск, избранное, заметки, печать
+      const [got, words] = await Promise.all([env.ASSETS.fetch(new Request(`${url.origin}/library`)), shut ?? (env.MEDIA ? fillLibrary(url.pathname, ORIGIN, env.MEDIA).catch(() => null) : null)]);
       if (got.ok) {
-        const tags = ogTagsHtml({ title: p.title, description: p.description, image: url.origin + p.image, url: url.origin + p.url, locale: p.lang === "ru" ? "ru_RU" : "en_US", twins: p.twins.map(([l, to]) => [l, url.origin + to]) });
-        const page = new HTMLRewriter().on("html", { element(el: Element) { el.setAttribute("lang", p.lang); } }).on("title", new TitleRewriter(p.title)).on("head", new HeadInjector(tags)).transform(got);
+        const w = words && "html" in words ? words : null;
+        const tags = ogTagsHtml({ title: w?.title ?? p.title, description: w?.description ?? p.description, image: url.origin + p.image, url: url.origin + p.url }) + (w ? w.files.map((f) => `<link rel="preload" as="fetch" crossorigin href="${f}">`).join("") + (w.ld ? ldTag(w.ld) : "") : "");
+        const page = new HTMLRewriter().on("html", { element(el: Element) { el.setAttribute("lang", p.lang); } }).on("title", new TitleRewriter(w?.title ?? p.title)).on("head", new HeadInjector(tags)).on("#root", { element(el: Element) { if (w) el.setInnerContent(pre(url.pathname, w.html), { html: true }); } }).transform(got);
         const out = new Response(page.body, page);
-        out.headers.set("Content-Language", p.lang); out.headers.set("X-Robots-Tag", NOINDEX);
+        out.headers.set("Content-Language", p.lang); out.headers.set("X-Robots-Tag", NOINDEX); if (w || (words && "none" in words)) out.headers.set(HINT, pack(w ? w.hint : { none: true }));
         for (const k of ["Cache-Control", "CDN-Cache-Control", "Cloudflare-CDN-Cache-Control"]) out.headers.set(k, "no-store");
         out.headers.set("Strict-Transport-Security", "max-age=31536000"); out.headers.set("X-Content-Type-Options", "nosniff"); out.headers.set("X-Frame-Options", "SAMEORIGIN"); out.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
         return out;
@@ -3982,7 +3988,7 @@ export default {
       }
     }
 
-    const map = sitemapAt(url.pathname); if (map) return map;   // robots.txt и карта сайта: src/seo/sitemap.ts
+    const map = await sitemapAt(url.pathname, env.MEDIA); if (map) return map;   // robots.txt и карта сайта: src/seo/sitemap.ts
 
     if (/^\/en\/?$/.test(url.pathname)) return Response.redirect(url.origin + "/" + url.search, 301);   // английская страница стала главной (28.12.2026)
 
@@ -4007,7 +4013,10 @@ export default {
     }
     if (ct.includes("text/html")) {
       const og = await ogForEntity(url, env, ogFor(url));
+      /* Слова презентации для тех, кто скриптов не запускает: src/seo/pre.ts, собирает tools/seo/text.cjs. */
+      const words = isOpen(url.pathname) ? await env.ASSETS.fetch(new Request(url.origin + wordsAt(url.pathname === "/mahabhava" ? "/" : url.pathname))).then(async (r) => { const t = r.ok ? await r.text() : ""; return t.startsWith("<h1>") ? t : ""; }) : "";
       const transformed = new HTMLRewriter()
+        .on("#root", { element(el: Element) { if (words) el.setInnerContent(pre(url.pathname, words), { html: true }); } })
         .on("html", { element(el: Element) { if (og.locale === "en_US") el.setAttribute("lang", "en"); } })
         .on("title", new TitleRewriter(og.title))
         .on("head", new HeadInjector(ogTagsHtml(og)))

@@ -25,6 +25,9 @@ jobs:
           mkdir -p dist/books; (bunx wrangler dev --local --local-protocol https --port 8787 > /tmp/dev.log 2>&1 &)
           for i in $(seq 1 60); do curl -sk -o /dev/null https://localhost:8787/robots.txt && break; sleep 1; done; tail -5 /tmp/dev.log
       - if: github.event_name == 'push'
+        name: Главы и стихи библиотеки
+        run: bun tools/seo/library.ts
+      - if: github.event_name == 'push'
         env: { NODE_TLS_REJECT_UNAUTHORIZED: "0" }
         run: node tools/seo/check.mjs https://localhost:8787 all
       - if: github.event_name == 'workflow_dispatch'

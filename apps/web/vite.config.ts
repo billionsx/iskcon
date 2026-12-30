@@ -1,5 +1,6 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { build as buildPersonas } from "./src/dhama/persons/build";
@@ -70,13 +71,18 @@ function disciples(): Plugin {
   return { name: "disciples", apply: "build", buildStart() { buildDisciples(root, null); }, closeBundle() { buildDisciples(root, resolve(process.cwd(), "dist")); } };
 }
 
+/** Слова презентации без скриптов: для поисковика, мессенджера и читателя, у которого скрипты не работают. */
+function words(): Plugin {
+  return { name: "seo-words", apply: "build", closeBundle() { execFileSync(process.execPath, [resolve(process.cwd(), "../../tools/seo/text.cjs"), resolve(process.cwd(), "dist")], { stdio: "inherit" }); } };
+}
+
 /** Сторож пустого экрана (src/ui/guard.js): первым в шапке index.html и library.html, внутри страницы, а не отдельным файлом. */
 function guard(): Plugin {
   return { name: "guard", transformIndexHtml: () => [{ tag: "script", children: readFileSync(resolve(process.cwd(), "src/ui/guard.js"), "utf8"), injectTo: "head-prepend" }] };
 }
 
 export default defineConfig({
-  plugins: [guard(), react(), preloadRegularFont(), personas(), book(), disciples(), works()],
+  plugins: [guard(), react(), preloadRegularFont(), personas(), book(), disciples(), works(), words()],
   build: {
     outDir: "dist",
     emptyOutDir: true,

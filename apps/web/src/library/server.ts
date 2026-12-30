@@ -10,7 +10,8 @@ import acharyaReady from "./acharya/ready.json";
 
 type Lang = "en" | "ru";
 type Pair = Record<Lang, string>;
-interface Side { root: string; books: { id: string; slug: string; title: Pair; about: Pair }[]; ready: Record<Lang, Record<string, { rev: string }>>; name: Pair; image: string }
+export interface LibBook { id: string; slug: string; title: Pair; about: Pair; year?: Pair; by?: string }
+export interface Side { root: string; books: LibBook[]; ready: Record<Lang, Record<string, { rev: string; in?: string }>>; name: Pair; image: string }
 /** Полки: у каждой свой корень, каталог и счёт готовых книг. */
 const SIDES: Side[] = [
   { root: "/prabhupada-books", books: catalog.books as unknown as Side["books"], ready: readyJson as Side["ready"], name: { en: "Books by Śrīla Prabhupāda", ru: "Книги Шрилы Прабхупады" }, image: "/media/sp/arms-l.webp" },
@@ -19,6 +20,16 @@ const SIDES: Side[] = [
 const BOOKS = SIDES.flatMap((s) => s.books.map((b) => ({ ...b, side: s })));
 const SITE = "Mahābhāva Dhāma";
 const LIB_OF: Record<string, string> = { brs: "nod" };
+/** Место в библиотеке: полка, книга и хвост адреса внутри неё. Слова места для страницы без скриптов и карта сайта: ./seo.ts. */
+export interface Place { side: Side; lang: Lang; book?: LibBook; tail: string[] }
+export const libBase = (s: Side, l: Lang) => (l === "ru" ? "/ru" : "") + s.root;
+export const libSides = SIDES;
+export function placeAt(path: string): Place | null {
+  let p: string; try { p = decodeURIComponent(path); } catch { return null; }
+  const side = SIDES.find((s) => new RegExp(`^(?:/ru)?${s.root}(?:/|$)`).test(p)); if (!side) return null;
+  const lang: Lang = p.startsWith("/ru/") ? "ru" : "en", [slug, ...tail] = p.slice(libBase(side, lang).length + 1).split("/"), book = side.books.find((b) => b.slug === slug);
+  return tail.length > 3 || tail.includes("") || (slug && !book) ? null : { side, lang, book, tail };
+}
 const TABS = /^(?:search|favorites|notes|note\/[^/]+|print)$/;
 
 /** open: страница для поисковика. Поиск, избранное, заметки и печать это экраны читателя, их в поиске нет. */
@@ -34,7 +45,8 @@ export function libraryAt(path: string): { page?: LibPage; move?: string } | nul
   const slug = rest.split("/")[0], b = side.books.find((x) => x.slug === slug), other: Lang = lang === "ru" ? "en" : "ru";
   if (!b || !READY[lang][b.id]) return { move: b && READY[other][b.id] ? `${base(other)}/${slug}` : base(lang) };
   const at = (l: Lang) => (READY[l][b.id] ? `${base(l)}/${rest}` : base(l));
-  return make(rest === slug, `${b.title[lang]}. ${SITE}`, b.about[lang], `/media/library/covers/${lang}/${b.id}.jpg`, at("en"), at("ru"), (["en", "ru"] as const).filter((l) => READY[l][b.id]));
+  const deep = rest !== slug, own = !READY[lang][b.id].in && !!placeAt(path);   // главу и стих открываем там, где текст на языке страницы
+  return make(!deep || own, `${b.title[lang]}. ${SITE}`, b.about[lang], `/media/library/covers/${lang}/${b.id}.jpg`, at("en"), at("ru"), (["en", "ru"] as const).filter((l) => READY[l][b.id]));
 }
 
 /** Полки и открытые книги: тег языка → адрес. Для карты сайта. */

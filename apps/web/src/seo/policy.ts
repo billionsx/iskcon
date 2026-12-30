@@ -13,17 +13,28 @@ import { bookAt } from "../dhama/book/address";
 import { disciplesAt } from "../dhama/disciples/address";
 import { libraryAt } from "../library/server";
 import { worksAt } from "../library/acharya/works";
+import { TONGUES, join, split } from "./langs";
+import { dress } from "./dress";
 
 export const CLOSED = "noindex, nofollow, noarchive, nosnippet, noimageindex";
+/** Записка от страницы библиотеки к этой шапке: такого места в книге нет, на каких языках оно есть, дорога к нему. Наружу не уходит. */
+export interface Hint { none?: true; twins?: Record<string, string>; way?: [name: string, bare: string][] }
+export const HINT = "X-Seo", pack = (x: Hint) => encodeURIComponent(JSON.stringify(x));
+const unpack = (s: string | null): Hint => { try { return s ? JSON.parse(decodeURIComponent(s)) as Hint : {}; } catch { return {}; } };
 /** Снимки и видео показывать крупно, строку под заголовком не укорачивать. */
 export const OPEN = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 
 /** Страница открыта поисковику? Адрес должен быть главным адресом страницы: переадресации и чужие написания сюда не доходят. */
 export function isOpen(path: string): boolean {
-  if (path === "/" || path === "/ru" || path === "/mahabhava") return true;   // /mahabhava показывает главную, её главный адрес «/»
+  const { t, bare } = split(path); if (t.open === false) return false;   // язык ещё собирается
+  if (bare === "/" || path === "/mahabhava") return true;   // /mahabhava показывает главную, её главный адрес «/»
   if (dhamaPage(path) || personaAt(path)?.kind === "page" || bookAt(path)?.page || disciplesAt(path)?.page) return true;
   const work = worksAt(path); if (work) return !!work.page?.open;
   return !!libraryAt(path)?.page?.open;
+}
+/** Та же страница на всех языках, где она есть: тег языка → адрес. */
+export function twinsOf(path: string): Record<string, string> {
+  const { bare } = split(path); return Object.fromEntries(TONGUES.map((t) => [t.tag, join(t, bare)]).filter(([, p]) => isOpen(p)));
 }
 /** Снимки, шрифты, стили и код открытых страниц. Без них поисковик видит страницу пустой, а снимков нет в поиске по картинкам. */
 const isFile = (path: string, type: string) => /^(image|video|font|text\/css|text\/javascript|application\/javascript)/.test(type) && !/^\/(api|audio|video|pdf)\b/.test(path);
@@ -33,12 +44,13 @@ export function robots(request: Request, res: Response): Response {
   const url = new URL(request.url), type = res.headers.get("content-type") ?? "", html = type.includes("text/html");
   if (res.status === 101 || (res.status >= 300 && res.status < 400 && res.status !== 304)) return res;
   const own = url.hostname === SITE_HOST && (res.status === 200 || res.status === 206 || res.status === 304);
-  const open = own && (html || res.status === 304 ? isOpen(url.pathname) : isFile(url.pathname, type));
-  const out = new Response(res.body, res);
+  const hint = unpack(res.headers.get(HINT)), open = own && !hint.none && (html || res.status === 304 ? isOpen(url.pathname) : isFile(url.pathname, type));
+  const out = new Response(res.body, res); out.headers.delete(HINT);
   if (open || (own && /^\/(robots\.txt|sitemap[\w-]*\.xml)$/.test(url.pathname))) out.headers.delete("X-Robots-Tag"); else out.headers.set("X-Robots-Tag", CLOSED);
   if (!html || !res.body) return out;
-  return new HTMLRewriter()
+  const look = new HTMLRewriter()
     .on('meta[name="robots"]', { element(el: Element) { el.setAttribute("content", open ? OPEN : CLOSED); } })
-    .on('meta[name="googlebot"]', { element(el: Element) { el.remove(); } })
-    .transform(out);
+    .on('meta[name="googlebot"]', { element(el: Element) { el.remove(); } });
+  if (open) dress(look, url.pathname === "/mahabhava" ? "/" : url.pathname, hint);
+  return look.transform(out);
 }

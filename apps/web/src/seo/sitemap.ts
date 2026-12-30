@@ -2,24 +2,26 @@
  * robots.txt и карта сайта. Собираются из тех же списков, по которым живут страницы: новая страница попадает в карту сама.
  * В карту идут только открытые страницы (policy.ts) и только языки, на которых страница есть.
  */
-import { ORIGIN, ROUTES } from "../routes";
+import { ORIGIN } from "../routes";
 import { DHAMA_SLUGS } from "../dhama/pages";
 import { HEADS } from "../dhama/persons/heads";
-import { LANGS, pathOf } from "../dhama/persons/address";
+import { textBooks, textMap } from "../library/seo";
+import { TONGUES, join } from "./langs";
 import { WORKS, worksAt } from "../library/acharya/works";
 import { libraryBooks } from "../library/server";
 import { isOpen } from "./policy";
 
+type Store = Parameters<typeof textMap>[1];
+
 /** Одна страница на всех её языках: тег языка → адрес. */
 export type Twins = Record<string, string>;
-const TONGUES = Object.values(LANGS);
-const each = (slug: string): Twins => Object.fromEntries(TONGUES.map((x) => [x.tag, `${x.prefix}/${slug}`]));
+const each = (slug: string): Twins => Object.fromEntries(TONGUES.map((x) => [x.tag, join(x, slug ? "/" + slug : "/")]));
 
 export const MAPS: Record<string, () => Twins[]> = {
   pages: () => [
-    { en: ROUTES.home(), ru: ROUTES.homeRu() },
+    each(""),
     ...DHAMA_SLUGS.map(each),
-    ...HEADS.filter((h) => h.status === "live").map((h) => Object.fromEntries((Object.keys(LANGS) as (keyof typeof LANGS)[]).map((l) => [LANGS[l].tag, pathOf(h, l)]))),
+    ...HEADS.filter((h) => h.status === "live").map((h) => each(h.slug)),
     each("disciples"), each("gauranga-book"), each("gauranga-book/read"),
   ],
   books: () => libraryBooks(),
@@ -43,10 +45,11 @@ Disallow: /pdf
 Sitemap: ${ORIGIN}/sitemap.xml
 `;
 
-/** Ответ на /robots.txt, /sitemap.xml и части карты; чужой адрес → null. */
-export function sitemapAt(path: string): Response | null {
+/** Ответ на /robots.txt, /sitemap.xml и части карты; чужой адрес → null. Главы и стихи книги: sitemap-text-<книга>.xml. */
+export async function sitemapAt(path: string, store?: Store): Promise<Response | null> {
   if (path === "/robots.txt") return new Response(ROBOTS, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
-  if (path === "/sitemap.xml") return xml(`<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.keys(MAPS).map((k) => `<sitemap><loc>${ORIGIN}/sitemap-${k}.xml</loc></sitemap>`).join("\n")}\n</sitemapindex>\n`);
-  const part = /^\/sitemap-([a-z]+)\.xml$/.exec(path)?.[1], list = part ? MAPS[part] : undefined;
-  return list ? xml(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${list().map(entry).join("\n")}\n</urlset>\n`) : null;
+  if (path === "/sitemap.xml") return xml(`<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...Object.keys(MAPS), ...(store ? textBooks().map(([, b]) => `text-${b.id}`) : [])].map((k) => `<sitemap><loc>${ORIGIN}/sitemap-${k}.xml</loc></sitemap>`).join("\n")}\n</sitemapindex>\n`);
+  const part = /^\/sitemap-([a-z-]+)\.xml$/.exec(path)?.[1]; if (!part) return null;
+  const list = part.startsWith("text-") && store ? await textMap(part.slice(5), store) : MAPS[part]?.();
+  return list ? xml(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${(list as Twins[]).map(entry).join("\n")}\n</urlset>\n`) : null;
 }

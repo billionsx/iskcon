@@ -40,16 +40,18 @@ const SIGN = {
   next: I(`<path d="M9 5l7 7-7 7"/>`), prev: I(`<path d="M15 5l-7 7 7 7"/>`),
 };
 
-function head(l: Lang, u: (k: string) => string, css: string, o: { read?: boolean } = {}): string {
+function head(l: Lang, u: (k: string) => string, css: string, o: { read?: boolean; about?: string } = {}): string {
   const url = ORIGIN + at(l, o.read), share = `${ORIGIN}${media(l)}/share.jpg`;
+  /* у чтения свои заголовок и описание: имена глав, а не те же слова, что на странице книги */
+  const title = o.read ? `${u("read")} ${u("title")}` : u("title"), about = o.about ?? u("description");
   return `<!doctype html>
 <html lang="${l}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${esc(u("title"))}</title><meta name="description" content="${esc(u("description"))}">
+<title>${esc(title)}</title><meta name="description" content="${esc(about)}">
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="theme-color" content="#000000">
 <link rel="canonical" href="${url}">${ALL.map((x) => `<link rel="alternate" hreflang="${x}" href="${ORIGIN}${at(x, o.read)}">`).join("")}<link rel="alternate" hreflang="x-default" href="${ORIGIN}${at("en", o.read)}">
-<meta property="og:type" content="book"><meta property="og:site_name" content="Mahābhāva Dhāma"><meta property="og:title" content="${esc(u("title"))}"><meta property="og:description" content="${esc(u("description"))}"><meta property="og:url" content="${url}"><meta property="og:image" content="${share}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="book"><meta property="og:site_name" content="Mahābhāva Dhāma"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(about)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${share}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="${css}">
 `;
@@ -96,8 +98,9 @@ function reader(b: Book, l: Lang, ui: Record<string, Record<Lang, string>>, css:
   const u = (k: string) => ui[k][l], MEDIA = media(l), txt = (s: string) => own(s, l), a = (k: string) => esc(u(k)), btn = (id: string, k: string, sign: string, more = "") => `<button type="button" id="${id}" aria-label="${a(k)}" title="${a(k)}"${more}>${sign}</button>`;
   const words = Object.fromEntries(["addMark", "dropMark", "none", "found", "noMarks", "page", "of", "left", "left1", "last"].map((k) => [k, u(k)]));
   const seg = (name: string, k: string, xs: [string, string][]) => `<fieldset class="seg" data-set="${name}"><legend>${a(k)}</legend>${xs.map(([v, w]) => `<label><input type="radio" name="${name}" value="${v}"><span>${a(w)}</span></label>`).join("")}</fieldset>`;
+  let heads = ""; for (const c of b.parts.flatMap((p) => p.chapters)) { const next = `${heads}${heads ? ". " : ""}${c.title.replace(/\s+/g, " ").replace(/\.$/, "")}`; if (next.length > 165) break; heads = next; } heads += ".";
   const block = (x: Block) => (x[0] === "gap" ? `<hr>` : `<p${x[0] === "i" ? ' class="v"' : ""}>${txt(x[1])}</p>`);
-  return `${head(l, u, css, { read: true })}</head>
+  return `${head(l, u, css, { read: true, about: heads })}</head>
 <body data-key="${KEY[l]}" data-back="${at(l)}" data-words="${esc(JSON.stringify(words))}">
 <script>(function(){try{var s=JSON.parse(localStorage.getItem("${KEY[l]}")||"{}").set||{},d=document.documentElement;d.dataset.js="";if(s.theme)d.dataset.theme=s.theme;d.dataset.font=s.font||"serif";d.dataset.mode=s.mode||"paged"}catch(e){document.documentElement.dataset.js=""}})()</script>
 <header id="top"><div>${`<a href="${at(l)}" id="back" aria-label="${a("toBook")}" title="${a("toBook")}">${SIGN.close}</a>`}${btn("toc-b", "contents", SIGN.list)}</div><p id="now" aria-live="polite">${esc(b.title)}</p><div>${btn("find-b", "search", SIGN.search)}${btn("look-b", "look", `<span class="aa" aria-hidden="true"><i>A</i>A</span>`)}${btn("mark-b", "addMark", SIGN.mark, ' aria-pressed="false"')}</div></header>

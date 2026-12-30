@@ -17,7 +17,8 @@ for (const p of SHUT) { const r = await get(p); if (r.status >= 300 && r.status 
 
 /* ── robots.txt и карта ── */
 const robots = await get("/robots.txt"); if (robots.status !== 200 || !/^Sitemap: /m.test(robots.text) || /^Disallow: \/\s*$/m.test(robots.text)) say(`robots.txt: ${robots.status} ${robots.text.slice(0, 200)}`);
-const index = await get("/sitemap.xml"), parts = all(index.text, /<loc>([^<]+)<\/loc>/g).map(pathOf); if (!parts.length) say("sitemap.xml пуст");
+const index = await get("/sitemap.xml"), parts = all(index.text, /<loc>([^<]+)<\/loc>/g).map(pathOf).filter((x) => !LOCAL || !/-text-/.test(x));   // тексты книг лежат в хранилище, в пробной сборке их нет: tools/seo/library.ts
+ if (!parts.length) say("sitemap.xml пуст");
 const pages = []; let total = 0;
 for (const part of parts) {
   const m = await get(part), urls = [...m.text.matchAll(/<url>(.*?)<\/url>/gs)].map((x) => ({ at: pathOf(un(/<loc>([^<]+)/.exec(x[1])[1])), twins: [...x[1].matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)].map((y) => [y[1], pathOf(un(y[2]))]) }));
@@ -37,8 +38,11 @@ const titles = new Map(), words = new Map(), rows = [], one = async ({ at, twins
   const alt = [...head.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((x) => `${x[1]} ${pathOf(un(x[2]))}`).sort().join(), want = twins.map((x) => x.join(" ")).sort().join(); if (twins.length && alt !== want) say(`${at}: языки на странице «${alt}», в карте «${want}»`);
   const img = all(head, /<meta property="og:image" content="([^"]*)"/g); if (img.length !== 1) say(`${at}: снимков для превью ${img.length}`);
   const seen = (m, k, what) => { if (!k) return; const was = m.get(k); if (was) note.push(`${at}: ${what} как у ${was}: ${k.slice(0, 80)}`); else m.set(k, at); }; seen(titles, title[0], "заголовок"); seen(words, about[0], "описание");
+  const raw = LOCAL && /^(\/ru)?\/(prabhupada|acharya)-books\/[a-z-]+$/.test(at) && !/works$/.test(at);   // книга библиотеки: её тексты лежат в хранилище
   const h1 = (s.match(/<h1[\s>]/g) ?? []).length, ld = all(s, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g); for (const x of ld) try { JSON.parse(x); } catch { say(`${at}: данные ld+json не читаются`); }
+  if (!ld.length) say(`${at}: нет данных schema.org`); if (h1 !== 1 && !raw) say(`${at}: заголовков h1 ${h1}`);
   const body = s.replace(/<head>[\s\S]*?<\/head>/, "").replace(/<(script|style|svg|noscript)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  if (body.split(" ").length < 40 && !raw) say(`${at}: без скриптов видно слов ${body.split(" ").length}`);
   rows.push({ at, title: title[0], about: about[0], img: img[0], h1, ld: ld.length, words: body.split(" ").length, noAlt: (s.match(/<img(?![^>]*\balt=)[^>]*>/g) ?? []).length });
 };
 for (let i = 0; i < pages.length; i += 6) await Promise.all(pages.slice(i, i + 6).map(one));
