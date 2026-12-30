@@ -1,0 +1,34 @@
+
+══ /ru 1440 · экранов 69.9 · находок 14 · 127 с
+  снимок мягкий: 14
+    /media/t640/guests/anudasa-984-poster.jpg ×1 | mds-num.met > IMG 0.78
+    /media/t640/guests/anudasa-560-poster.jpg ×1 | mds-num.met > IMG 0.78
+    /media/t640/guests/anudasa-926-poster.jpg ×1 | mds-num.met > IMG 0.78
+    /media/t640/guests/anudasa-437-poster.jpg ×1 | mds-num.met > IMG 0.78
+    /media/t640/guests/anudasa-877-poster.jpg ×1 | mds-num.met > IMG 0.78
+    /media/t1280/site/6c2bc6350aff79045af6.webp ×1 | ab.ab-black > IMG 0.84
+    /media/t1280/site/70fa72152a9167bac9a9.webp ×1 | ab.ab-black > IMG 0.84
+    /media/t1280/site/b9b483aef989555becbe.webp ×1 | ab.ab-black > IMG 0.84
+    /media/t1280/site/b2ad8c856e7c863ff083.webp ×1 | ab.ab-black > IMG 0.84
+    /media/t1280/site/73f358c3905b561a20ed.webp ×1 | ab.ab-black > IMG 0.84
+    /media/t1280/site/ab3831f51d750b84fc7a.webp ×1 | ab.ab-black > IMG 0.84
+    /media/t1280/site/90dc63e82ff2d48f3088.webp ×1 | ab.ab-black > IMG 0.84
+    /media/t1280/site/5511905e8e16eb7212b6.webp ×1 | ab.ab-black > IMG 0.84
+    /media/t1280/site/65ff59d6709e8aa49913.webp ×1 | ab.ab-black > IMG 0.84
+  помеха: картинок без снимка 0 (); с сайта не пришло 1 (/api/media 401)
+
+══ /ru/now 1440 · экранов 26.4 · находок 0 · 50 с
+  помеха: картинок без снимка 0 (); с сайта не пришло 1 (/api/media 401)
+
+══ /ru/about 1440 · экранов 38.5 · находок 9 · 70 с
+  снимок мягкий: 9
+    /media/t1280/site/9f5feb0637d2f6c112c6.webp ×1 | mds-figure.wide > IMG 0.90
+    /media/t640/guests/anudasa-984-poster.jpg ×1 | mds-num.met > IMG 0.78
+    /media/t640/guests/anudasa-560-poster.jpg ×1 | mds-num.met > IMG 0.78
+    /media/t640/guests/anudasa-926-poster.jpg ×1 | mds-num.met > IMG 0.78
+    /media/t640/guests/anudasa-437-poster.jpg ×1 | mds-num.met > IMG 0.78
+    /media/t640/guests/anudasa-877-poster.jpg ×1 | mds-num.met > IMG 0.78
+    /media/t640/guests/anudasa-957-poster.jpg ×1 | mds-num.met > IMG 0.78
+    /media/t640/chronicle/anudasa-872.jpg ×1 | mds-pic.mds-reveal > IMG 0.92
+    /media/t640/chronicle/anudasa-868.jpg ×1 | mds-pic.mds-reveal > IMG 0.92
+  помеха: картинок без снимка 0 (); с сайта не пришло 1 (/api/media 401)
