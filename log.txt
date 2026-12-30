@@ -1,0 +1,29 @@
+
+══ /ru/lineage 1440 · экранов 42.5 · находок 0 · 78 с
+  помеха: картинок без снимка 0 (); с сайта не пришло 1 (/api/media 401)
+
+══ /ru/history 1440 · экранов 53.7 · находок 20 · 87 с
+  снимок мягкий, крупнее нет: 1
+    /vi/ie5VCrZEgUw/sddefault.jpg ×1 | mds-film.mds-reveal > IMG 0.51
+  снимок мягкий: 15
+    /media/t1280/site/6c2bc6350aff79045af6.webp ×1 | ab.ab-black > IMG 0.84
+    /media/t1280/site/70fa72152a9167bac9a9.webp ×1 | ab.ab-black > IMG 0.84
+    /media/t1280/site/b9b483aef989555becbe.webp ×1 | ab.ab-black > IMG 0.84
+    /media/t1280/site/b2ad8c856e7c863ff083.webp ×1 | ab.ab-black > IMG 0.84
+    /media/t1280/site/73f358c3905b561a20ed.webp ×1 | ab.ab-black > IMG 0.84
+    /media/t1280/site/ab3831f51d750b84fc7a.webp ×1 | ab.ab-black > IMG 0.84
+    /media/t1280/site/90dc63e82ff2d48f3088.webp ×1 | ab.ab-black > IMG 0.84
+    /media/t1280/site/5511905e8e16eb7212b6.webp ×1 | ab.ab-black > IMG 0.84
+    /media/t1280/site/65ff59d6709e8aa49913.webp ×1 | ab.ab-black > IMG 0.84
+    /media/t640/site/6c14d9993c00af9d27ef.jpg ×1 | mds-show-row > IMG 0.90
+    /media/t640/site/389edeb38955ce452093.jpg ×1 | mds-pic > IMG 0.82
+    /media/t640/site/34bec4a9579e4107e495.jpg ×1 | mds-pic > IMG 0.82
+    /media/t640/site/e9133ba718cb3b96a7e8.jpg ×1 | mds-pic > IMG 0.82
+    /media/t640/site/de589c6cdf434c8fe85a.jpg ×1 | mds-pic > IMG 0.82
+    … ещё 1
+  пустота: 4
+    после «Через Шрилу Прабхупаду милость Гауранги Махапр» ×1 | 525 точек, дальше ««Миссия Господа Чайтаньи —»
+    после «Мадхья‑лила» ×2 | 417 точек, дальше «mds-figure.wide > IMG»
+    после «Так родилась мечта о Махабхава Дхаме, где встр» ×1 | 362 точек, дальше «mds-figure.wide > IMG»
+    после «Во Врадже, у подножия Говардхана, Махабхава Дх» ×1 | 358 точек, дальше «mds-figure.wide > IMG»
+  помеха: картинок без снимка 0 (); с сайта не пришло 1 (/api/media 401)
