@@ -210,20 +210,6 @@
   },
   {
    "title": {
-    "en": "Vijana-grāma",
-    "ru": "Виджана-грама"
-   },
-   "year": "1863"
-  },
-  {
-   "title": {
-    "en": "Sannyāsī",
-    "ru": "Саннияси"
-   },
-   "year": "1863"
-  },
-  {
-   "title": {
     "en": "Our Wants",
     "ru": "Наши нужды"
    },
@@ -245,13 +231,6 @@
   },
   {
    "title": {
-    "en": "Thakur Haridas (verses on the samādhi)",
-    "ru": "Строфы у самадхи Харидаса Тхакура"
-   },
-   "year": "1871"
-  },
-  {
-   "title": {
     "en": "The Temple of Jagannātha at Purī",
     "ru": "Храм Джаганнатхи в Пури"
    },
@@ -268,13 +247,6 @@
    "title": {
     "en": "The Personality of Godhead",
     "ru": "Личность Бога"
-   },
-   "year": "1871"
-  },
-  {
-   "title": {
-    "en": "Sāragrāhī Vaiṣṇava",
-    "ru": "Сараграхи-вайшнав"
    },
    "year": "1871"
   },
@@ -315,31 +287,10 @@
   },
   {
    "title": {
-    "en": "Datta-kaustubham",
-    "ru": "Датта-каустубха"
-   },
-   "year": "1874"
-  },
-  {
-   "title": {
     "en": "Datta-vaṁśa-mālā",
     "ru": "Датта-вамша-мала"
    },
    "year": "1876"
-  },
-  {
-   "title": {
-    "en": "Śrī Kṛṣṇa-saṁhitā",
-    "ru": "Шри Кришна-самхита"
-   },
-   "year": "1880"
-  },
-  {
-   "title": {
-    "en": "Kalyāṇa-kalpataru",
-    "ru": "Кальяна-калпатару"
-   },
-   "year": "1881"
   },
   {
    "title": {
@@ -399,13 +350,6 @@
   },
   {
    "title": {
-    "en": "Prema-pradīpa",
-    "ru": "Према-прадипа"
-   },
-   "year": "1886"
-  },
-  {
-   "title": {
     "en": "Śrī Caitanyopaniṣad, Caitanya-caraṇāmṛta",
     "ru": "«Шри Чайтанья-упанишад» с комментарием"
    },
@@ -417,27 +361,6 @@
     "ru": "Вайшнава-сиддханта-мала"
    },
    "year": "1888"
-  },
-  {
-   "title": {
-    "en": "Śrī Āmnāya-sūtram",
-    "ru": "Шри Амная-сутра"
-   },
-   "year": "1890"
-  },
-  {
-   "title": {
-    "en": "Śrī Navadvīpa-dhāma-māhātmya, Parikramā-khaṇḍa",
-    "ru": "Шри Навадвипа-дхама-махатмья, Парикрама-кханда"
-   },
-   "year": "1890"
-  },
-  {
-   "title": {
-    "en": "Śrī Navadvīpa-dhāma-māhātmya, Pramāṇa-khaṇḍa",
-    "ru": "Шри Навадвипа-дхама-махатмья, Прамана-кханда"
-   },
-   "year": "1890"
   },
   {
    "title": {
@@ -459,13 +382,6 @@
     "ru": "Шри Годрума-калпатави"
    },
    "year": "1891"
-  },
-  {
-   "title": {
-    "en": "Śrī Harināma",
-    "ru": "Шри Харинама"
-   },
-   "year": "1892"
   },
   {
    "title": {
@@ -497,62 +413,6 @@
   },
   {
    "title": {
-    "en": "Śrīman Mahāprabhura Śikṣā",
-    "ru": "Шриман Махапрабхура Шикша"
-   },
-   "year": "1892"
-  },
-  {
-   "title": {
-    "en": "Tattva-viveka (Śrī Saccidānandānubhūtiḥ)",
-    "ru": "Таттва-вивека"
-   },
-   "year": "1893"
-  },
-  {
-   "title": {
-    "en": "Śokaśātana",
-    "ru": "Шока-шатана"
-   },
-   "year": "1893"
-  },
-  {
-   "title": {
-    "en": "Śaraṇāgati",
-    "ru": "Шаранагати"
-   },
-   "year": "1893"
-  },
-  {
-   "title": {
-    "en": "Gītāvalī",
-    "ru": "Гитавали"
-   },
-   "year": "1893"
-  },
-  {
-   "title": {
-    "en": "Gītamālā",
-    "ru": "Гитамала"
-   },
-   "year": "1893"
-  },
-  {
-   "title": {
-    "en": "Bāula-saṅgīta",
-    "ru": "Баул-сангит"
-   },
-   "year": "1893"
-  },
-  {
-   "title": {
-    "en": "Dālālera Gītā",
-    "ru": "Далалер гита"
-   },
-   "year": "1893"
-  },
-  {
-   "title": {
     "en": "Jaiva-dharma",
     "ru": "Джайва-дхарма"
    },
@@ -560,22 +420,8 @@
   },
   {
    "title": {
-    "en": "Tattva-sūtram",
-    "ru": "Таттва-сутра"
-   },
-   "year": "1894"
-  },
-  {
-   "title": {
     "en": "Īśopaniṣad, Vedārka-dīdhiti",
     "ru": "«Ишопанишад» с «Ведарка-дидхити»"
-   },
-   "year": "1894"
-  },
-  {
-   "title": {
-    "en": "Tattva-muktāvalī (Māyāvāda-śata-dūṣaṇī)",
-    "ru": "Таттва-муктавали"
    },
    "year": "1894"
   },
@@ -651,24 +497,10 @@
   },
   {
    "title": {
-    "en": "Śrī Navadvīpa-bhāva-taraṅga",
-    "ru": "Шри Навадвипа-бхава-таранга"
-   },
-   "year": "1899"
-  },
-  {
-   "title": {
     "en": "The Hindu Idols",
     "ru": "Идолы индусов"
    },
    "year": "1899"
-  },
-  {
-   "title": {
-    "en": "Śrī Harināma-cintāmaṇi",
-    "ru": "Шри Харинама-чинтамани"
-   },
-   "year": "1900"
   },
   {
    "title": {
@@ -686,22 +518,8 @@
   },
   {
    "title": {
-    "en": "Śrī Bhajana-rahasya",
-    "ru": "Шри Бхаджана-рахасья"
-   },
-   "year": "1902"
-  },
-  {
-   "title": {
     "en": "Śrī Nimbārka-daśa-ślokī",
     "ru": "Шри Нимбарка-даша-шлоки"
-   },
-   "year": "1907"
-  },
-  {
-   "title": {
-    "en": "Svaniyama-dvādaśakam",
-    "ru": "Сванияма-двадашака"
    },
    "year": "1907"
   },
@@ -827,13 +645,6 @@
   },
   {
    "title": {
-    "en": "Baṅge Sāmājikatā",
-    "ru": "Банге самаджиката"
-   },
-   "year": "1899"
-  },
-  {
-   "title": {
     "en": "Brāhmaṇa o Vaiṣṇavera tāratamya-viṣayaka siddhānta",
     "ru": "Брахман и вайшнав"
    },
@@ -859,13 +670,6 @@
     "ru": "Навадвипа-панджика"
    },
    "year": "1914"
-  },
-  {
-   "title": {
-    "en": "Prākṛta-rasa-śata-dūṣaṇī",
-    "ru": "Пракрита-раса-шата-душани"
-   },
-   "year": "1916"
   },
   {
    "title": {
