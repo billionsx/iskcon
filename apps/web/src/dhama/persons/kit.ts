@@ -49,6 +49,8 @@ const WIDTHS = [640, 960, 1440, 1920];
 export const widthsOf = (m: Media): number[] => { const all = WIDTHS.filter((x) => x < (m.w ?? 0)); return [...all, m.w ?? 0]; };
 /** Снимок шире своей рамки подрезан по бокам: браузеру называется его настоящая ширина, иначе он берёт мелкую копию. box — ширина рамки к высоте. */
 export const filled = (m: Media, w: number, box: number, unit = "vw"): string => `${Math.ceil(w * Math.max(1, (m.w ?? 1) / (m.h ?? 1) / box))}${unit}`;
+/** То же для рамки во весь экран высотой: снимок не уже экрана и не ниже его. */
+export const cover = (m: Media, high = 100): string => `max(100vw, ${Math.ceil(((m.w ?? 1) / (m.h ?? 1)) * high)}vh)`;
 /** Снимок: размеры известны заранее, поэтому страница не прыгает; браузер сам берёт нужную ширину. */
 export function picture(c: Ctx, id: string, sizes: string, o: { eager?: boolean; cls?: string; tall?: string } = {}): string {
   const m = c.p.media[id], ws = widthsOf(m), set_ = ws.map((x) => `${src(c, id, x, "webp")} ${x}w`).join(", ");

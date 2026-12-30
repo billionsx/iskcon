@@ -21,7 +21,7 @@ p { text-wrap: pretty; }
 /* первый экран: чей это список и поиск */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 64px var(--side) 0; text-align: center; }
 h1 { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); }
-.sp:lang(en) { white-space: nowrap; }
+@media (min-width: 735px) { .sp:lang(en) { white-space: nowrap; } }
 .founder { margin-top: 20px; max-width: 34em; color: var(--d-ink-2); text-wrap: balance; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
 #ask { position: relative; display: flex; align-items: center; width: 100%; max-width: 560px; margin-top: 40px; border-radius: 28px; background: var(--d-field); color: var(--d-ink-2); }
 #ask svg { flex: none; width: 24px; height: 24px; margin-left: 18px; }
@@ -41,7 +41,7 @@ h1 { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(-
 /* годы и места */
 #years { padding: var(--section) var(--side) 0; }
 .total { font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); text-wrap: balance; }
-#facet { display: inline-flex; margin: 28px 0 0; padding: 3px; border: 0; border-radius: 22px; background: var(--d-field); }
+#facet { display: inline-flex; margin: 28px 0 0; padding: 3px; border: 0; border-radius: 980px; background: var(--d-field); }
 #facet label { position: relative; cursor: pointer; } #facet input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 #facet span { display: grid; place-items: center; min-width: 104px; height: 38px; padding: 0 18px; border-radius: 19px; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); transition: background-color var(--move-fade) var(--apple-ease); }
 #facet input:checked + span { background: var(--d-well); } #facet input:focus-visible + span { outline: 2px solid var(--d-ink); outline-offset: 2px; }
@@ -49,7 +49,7 @@ h1 { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(-
 .exact { margin-top: 28px; color: var(--d-ink-2); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
 /* iPhone: год строкой, полоса показывает, сколько имён */
 #bars button { display: grid; grid-template-columns: 52px 1fr; align-items: center; width: 100%; min-height: 40px; }
-#bars b { font-weight: 600; font-variant-numeric: tabular-nums; }
+#bars b { font-weight: 600; letter-spacing: var(--k-body); font-variant-numeric: tabular-nums; }
 #bars span { display: flex; align-items: center; gap: 10px; color: var(--d-ink-2); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); font-variant-numeric: tabular-nums; }
 #bars span::before { content: ""; flex: none; width: calc((100% - 44px) * var(--v)); min-width: 3px; height: 18px; border-radius: 3px; background: var(--d-well); transition: background-color var(--move-fade) var(--apple-ease); }
 #bars button:hover span::before { background: var(--d-ink-2); } #bars [aria-current] span::before { background: var(--gold); } #bars [aria-current] span { color: var(--d-ink); }
@@ -84,7 +84,7 @@ h1 { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(-
 /* полоска годов у нижнего края, пока человек идёт по списку */
 #rail { position: fixed; z-index: 40; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: center; padding: 0 10px; pointer-events: none; visibility: hidden; opacity: 0; transform: translateY(12px); transition: opacity var(--move-open) var(--apple-ease), transform var(--move-open) var(--apple-ease), visibility 0s var(--move-open); }
 #rail.on { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
-#rail div { position: relative; display: flex; gap: 2px; max-width: 100%; padding: 4px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; border-radius: 26px; background: var(--d-card); box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgba(0, 0, 0, .35); pointer-events: auto; } #rail div::-webkit-scrollbar { display: none; }
+#rail div { position: relative; display: flex; gap: 2px; max-width: 100%; padding: 4px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; border-radius: 980px; background: var(--d-card); box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgba(0, 0, 0, .35); pointer-events: auto; } #rail div::-webkit-scrollbar { display: none; }
 #rail[data-mode="y"] .r-p, #rail[data-mode="p"] .r-y { display: none; }
 #rail button { flex: none; height: 44px; padding: 0 14px; border-radius: 22px; white-space: nowrap; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-variant-numeric: tabular-nums; color: var(--d-ink-2); } #rail [aria-current] { background: var(--d-well); color: var(--d-ink); }
 

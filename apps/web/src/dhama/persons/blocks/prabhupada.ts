@@ -7,7 +7,7 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Lang, Words } from "../heads";
-import { by, date, esc, filled, picture, set, verse, w, widthsOf, type Block, type Ctx } from "../kit";
+import { by, date, esc, cover, picture, set, verse, w, widthsOf, type Block, type Ctx } from "../kit";
 import { sitePage } from "../../pages";
 
 interface Row { label?: Words; text: Words; n?: Words }
@@ -41,7 +41,7 @@ export const blocks: Record<string, Block> = {
   /** Он стоит во весь рост посередине, имя по одну сторону, полный титул и подпись по другую. */
   "sp-hero": (c, s) => {
     const m = c.p.media[s.pics![0]];
-    return `<h1>${lines(c, s.title)}</h1><figure class="sp-stand">${picture(c, s.media!, "(max-width: 734px) 100vw, 62vw", { eager: true })}</figure><div class="sp-full"><p>${w(c, s.text)}</p><i role="img" aria-label="${esc(m.alt![c.lang])}" style="aspect-ratio:${m.w}/${m.h};--ink-of:url(${biggest(c, s.pics![0])})"></i></div>`;
+    return `<h1>${lines(c, s.title)}</h1><figure class="sp-stand">${picture(c, s.media!, "(max-width: 1068px) 100vw, 62vw", { eager: true })}</figure><div class="sp-full"><p>${w(c, s.text)}</p><i role="img" aria-label="${esc(m.alt![c.lang])}" style="aspect-ratio:${m.w}/${m.h};--ink-of:url(${biggest(c, s.pics![0])})"></i></div>`;
   },
   /** Скамейка: его слова загораются одно предложение за другим. */
   "sp-bench": (c, s) => {
@@ -60,13 +60,13 @@ export const blocks: Record<string, Block> = {
     return `<div class="wrap narrow">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2></div><ol class="sp-aims">${s.cites!.map((k, i) => { const q = c.p.sources[k], t = q.text[c.lang], key = q.key![c.lang], j = t.indexOf(key); return `<li><b class="sp-n">${i + 1}</b><p class="sp-aim">${esc(t.slice(0, j))}<em>${esc(key)}</em>${esc(t.slice(j + key.length))}</p><ul>${did[i].map((r) => `<li><i>${w(c, r.label)}</i><span>${w(c, r.text)}</span></li>`).join("")}</ul></li>`; }).join("")}</ol><div class="wrap narrow sp-by">${by(c, s.cites![0])}</div>`;
   },
   /** Поездки: каждый следующий снимок накрывает прежний, как карточка в руках. */
-  "sp-lands": (c, s) => `<div class="sp-deck">${s.pics!.map((p, i) => { const n = own<Row[]>(s.own, "notes")[i]; return `<figure>${picture(c, p, `(max-width: 734px) ${filled(c.p.media[p], 100, 0.8)}, 100vw`)}<figcaption><b>${w(c, n.label)}</b><span>${w(c, n.text)}</span></figcaption></figure>`; }).join("")}</div>${go(c, "movement", own<Words>(s.own, "go"))}`,
+  "sp-lands": (c, s) => `<div class="sp-deck">${s.pics!.map((p, i) => { const n = own<Row[]>(s.own, "notes")[i]; return `<figure>${picture(c, p, cover(c.p.media[p]))}<figcaption><b>${w(c, n.label)}</b><span>${w(c, n.text)}</span></figcaption></figure>`; }).join("")}</div>${go(c, "movement", own<Words>(s.own, "go"))}`,
   /** Книги: час ночи, под ним полка по годам. */
   "sp-books": (c, s) => `<div class="sp-night"><p class="sp-hour" aria-hidden="true">${own<Words>(s.own, "clock")[c.lang]}</p><div class="rise">${verse(c, s.cites![0])}</div></div><ol class="sp-shelf">${own<Row[]>(s.own, "rows").map((r) => `<li><i>${w(c, r.label)}</i><b>${w(c, r.text)}</b></li>`).join("")}</ol><div class="wrap narrow rise sp-law">${verse(c, s.cites![1])}</div>${go(c, "prabhupada-books", own<Words>(s.own, "go"))}`,
   /** Святое имя: он поёт во весь экран, студия ложится углом на край. */
   "sp-name": (c, s) => { const n = own<Words[]>(s.own, "notes"); return `<div class="sp-sing"><figure class="sp-voice">${picture(c, s.media!, "(max-width: 734px) 100vw, 56vw")}<figcaption>${w(c, n[0])}</figcaption></figure><div class="sp-rec"><h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p><figure>${picture(c, s.pics![0], "(max-width: 734px) 100vw, 52vw")}<figcaption>${w(c, n[1])}</figcaption></figure></div></div>`; },
   /** Вриндаван: ночь над самадхи, слова под ним. */
-  "sp-last": (c, s) => `<figure class="sp-samadhi">${picture(c, s.media!, `(max-width: 734px) ${filled(c.p.media[s.media!], 100, 0.8)}, 100vw`)}<figcaption>${w(c, s.note)}</figcaption></figure><div class="sp-leave"><div>${date(c, s)}<h2 class="head">${w(c, s.title)}</h2></div><div class="rise">${verse(c, s.cite!)}</div></div>`,
+  "sp-last": (c, s) => `<figure class="sp-samadhi">${picture(c, s.media!, cover(c.p.media[s.media!]))}<figcaption>${w(c, s.note)}</figcaption></figure><div class="sp-leave"><div>${date(c, s)}<h2 class="head">${w(c, s.title)}</h2></div><div class="rise">${verse(c, s.cite!)}</div></div>`,
   /** Вопрос репортёра и ответ. */
   "sp-never": (c, s) => { const q = c.p.sources[s.cite!], k = q.key![c.lang], t = q.text[c.lang], ru = c.lang === "ru", o = ru ? "«" : "“", e = ru ? "»" : "”", ask = own<Words>(s.own, "ask"); return `<div class="sp-talk"><p class="sp-ask"><small>${w(c, own<Words>(s.own, "who"))}</small>${set(o + ask[c.lang] + e, c.lang)}</p><blockquote><p class="sp-big">${set(o + k, c.lang)}.</p><p class="sp-rest">${set(t.slice(k.length + 2).replace(/\.$/, "") + (ru ? "»." : ".”"), c.lang)}</p>${by(c, s.cite!)}</blockquote></div>`; },
   /** Кого ждали, слова «Шри Чайтанья Мангалы» и дальше: парампара идёт через учеников. */

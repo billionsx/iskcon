@@ -25,7 +25,7 @@
 }
 @media (min-width: 1069px) {
   .b-sp-hero { --tall: max(600px, 100svh - var(--bar)); display: grid; grid-template: var(--tall) / minmax(0, 1.2fr) calc(var(--tall) * .6653) minmax(0, 1fr); align-items: center; padding: 0 clamp(28px, 3vw, 72px); }
-  .b-sp-hero h1 { padding: 0; position: relative; z-index: 1; justify-self: end; font: 600 min(5.5vw, 104px)/1.05 var(--display); }   /* имя здесь картина рядом со снимком */
+  .b-sp-hero h1 { padding: 0; position: relative; z-index: 1; justify-self: end; }
   .sp-stand { margin: 0 !important; height: var(--tall); width: auto; -webkit-mask-image: linear-gradient(#000 90%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(#000 90%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-composite: intersect; }
   .sp-stand img { height: 100% !important; object-fit: cover; }
   .sp-full { padding: 0 0 0 clamp(8px, 1.2vw, 28px); max-width: 380px; } .sp-full p { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); }
@@ -51,12 +51,12 @@
 .sp-ledger dl { margin-top: 24px; }
 .sp-ledger dl > div { padding: 26px 0 28px; border-top: .5px solid var(--line); }
 /* число здесь картина: оно занимает строку целиком, чем оно длиннее, тем мельче знак */
-.sp-ledger dt { font: 600 min(calc(132vw / var(--n)), 25vw)/1 var(--display); letter-spacing: var(--k-slogan); font-variant-numeric: tabular-nums; white-space: nowrap; margin-left: -.03em; }
+.sp-ledger dt { font-family: var(--display); font-weight: 600; font-size: min(calc(132vw / var(--n)), var(--t-figure)); line-height: var(--l-figure); letter-spacing: var(--k-figure); font-variant-numeric: tabular-nums; white-space: nowrap; margin-left: -.03em; }
 .sp-ledger dd { margin: 12px 0 0; font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); max-width: 24em; text-wrap: balance; }
 @media (min-width: 735px) {
   .sp-ledger .head { text-align: center; }
   .sp-ledger dl > div { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: center; gap: clamp(28px, 4vw, 64px); padding: 30px 0; }
-  .sp-ledger dt { font: 600 min(calc(76vw / var(--n)), 14vw, 168px)/1 var(--display); } .sp-ledger dd { margin: 0; }
+  .sp-ledger dt { font-size: min(calc(76vw / var(--n)), var(--t-figure)); line-height: var(--l-figure); letter-spacing: var(--k-figure); } .sp-ledger dd { margin: 0; }
 }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
   .sp-ledger dt { animation: sp-grow linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; transform-origin: 0 60%; }
@@ -123,7 +123,7 @@
 /* ── книги ── */
 .sp-night { padding: var(--pad) var(--side); }
 /* час здесь картина во всю ширину, как время на странице Праудха Майи */
-.sp-hour { font: 600 min(42vw, 440px)/.96 var(--display); letter-spacing: var(--k-slogan); font-variant-numeric: tabular-nums; margin-left: -.04em; }
+.sp-hour { font-family: var(--display); font-weight: 600; font-size: var(--t-poster); line-height: var(--l-poster); letter-spacing: var(--k-poster); font-variant-numeric: tabular-nums; margin-left: -.04em; }
 .sp-night .verse { margin-top: 20px; }
 .sp-night .verse p, .sp-law .verse p { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
 .sp-shelf { padding: 0 var(--side) !important; max-width: calc(980px + 2 * var(--side)); margin: 12px auto 0; }
@@ -136,7 +136,7 @@
   .sp-shelf li { animation: sp-shelve linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
   .sp-hour { animation: sp-lit linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
 } }
-@keyframes sp-shelve { from { transform: translate3d(22%, 0, 0); opacity: .1; } }
+@keyframes sp-shelve { from { transform: translate3d(40px, 0, 0); opacity: .1; } }
 
 /* ── святое имя ── */
 .b-sp-name { overflow: clip; padding: var(--pad) 0 var(--gap); }
@@ -172,9 +172,8 @@
 .sp-ask { font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); max-width: 24em; text-wrap: balance; }
 .sp-ask small { display: block; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); margin-bottom: 8px; }
 /* ответ здесь слоган его собственными словами */
-.sp-big { font: 600 min(17vw, 176px)/.98 var(--display); letter-spacing: var(--k-slogan); margin-top: 34px; text-wrap: balance; }
+.sp-big { font-family: var(--display); font-weight: 600; font-size: var(--t-giant); line-height: var(--l-giant); letter-spacing: var(--k-giant); margin-top: 34px; text-wrap: balance; }
 .sp-rest { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); margin-top: 24px; max-width: 20em; text-wrap: balance; }
-@media (min-width: 735px) { .sp-big { font: 600 min(12.4vw, 176px)/.98 var(--display); } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .sp-big { animation: sp-grow linear both; animation-timeline: view(); animation-range: entry 0% cover 46%; transform-origin: 0 50%; } } }
 
 /* ── ученики ── */
@@ -199,7 +198,7 @@
 .lf-marks span { position: absolute; transform: translateX(-50%); } .lf-marks span:first-child { transform: none; margin-left: -4px; } .lf-marks span:last-child { transform: translateX(-100%); margin-left: 4px; }
 .lf-year { min-height: 60svh; }
 .lf-head { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; margin-top: 20px; }
-.lf-head h3 { text-align: center; font: 600 min(24vw, 168px)/1 var(--display); letter-spacing: var(--k-slogan); font-variant-numeric: tabular-nums; }   /* год здесь картина */
+.lf-head h3 { text-align: center; font-family: var(--display); font-weight: 600; font-size: var(--t-figure); line-height: var(--l-figure); letter-spacing: var(--k-figure); font-variant-numeric: tabular-nums; }   /* год здесь картина */
 .lf-head button { width: 44px; height: 44px; border-radius: 50%; background: var(--plate); display: grid; place-items: center; } .lf-head button:disabled { opacity: .3; }
 .lf-head svg { width: 20px; }
 .lf-sum { text-align: center; font-family: var(--text); font-weight: 400; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); margin-top: 10px; text-wrap: balance; }

@@ -25,7 +25,7 @@ export const blocks: Record<string, Block> = {
   /** Переправа: лодка идёт по реке вслед за прокруткой. */
   "jd-boats": (c, s) => `<figure class="jd-water"><div>${picture(c, s.media!, "(max-width: 734px) 230vw, 125vw")}</div></figure><div class="jd-bank"><div>${date(c, s)}<h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p>${s.note ? `<p class="jd-note">${w(c, s.note)}</p>` : ""}</div><div class="rise">${verse(c, s.cite!)}</div></div>`,
   /** Место явления: храм светлеет, пока о нём читают. */
-  "jd-lustre": (c, s) => `<div class="jd-light"><figure>${picture(c, s.media!, "(max-width: 734px) 100vw, 50vw")}${note(c, s.note)}</figure><div><h2 class="head">${w(c, s.title)}</h2>${s.cites!.map((k) => `<div class="rise">${verse(c, k)}</div>`).join("")}</div></div>`,
+  "jd-lustre": (c, s) => `<div class="jd-light"><figure>${picture(c, s.media!, "(max-width: 734px) 100vw, max(50vw, 100vh)")}${note(c, s.note)}</figure><div><h2 class="head">${w(c, s.title)}</h2>${s.cites!.map((k) => `<div class="rise">${verse(c, k)}</div>`).join("")}</div></div>`,
   /** Пранама: четыре строки санскрита и их смысл. */
   "jd-pranama": (c, s) => `<div class="wrap jd-bow"><p lang="sa-Latn">${((s.own?.sa ?? []) as string[]).map((x) => `<span>${esc(x)}</span>`).join(" ")}</p><div class="rise">${verse(c, s.cite!)}</div></div>`,
   /** Огород: руки и уста, две строки одной фразы сходятся. */

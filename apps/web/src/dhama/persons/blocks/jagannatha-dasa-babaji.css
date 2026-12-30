@@ -52,8 +52,8 @@
   .jd-sway > div:not(.jd-sung) { animation: jd-sway linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
   .jd-sway > div:nth-child(even):not(.jd-sung) { animation-name: jd-sway-back; }
 } }
-@keyframes jd-sway { 0% { transform: translate3d(9vw, 0, 0) rotate(1.4deg); } 50% { transform: none; } 100% { transform: translate3d(-5vw, 0, 0) rotate(-1deg); } }
-@keyframes jd-sway-back { 0% { transform: translate3d(-9vw, 0, 0) rotate(-1.4deg); } 50% { transform: none; } 100% { transform: translate3d(5vw, 0, 0) rotate(1deg); } }
+@keyframes jd-sway { 0% { transform: translate3d(12px, 0, 0) rotate(.8deg); } 50% { transform: none; } 100% { transform: translate3d(-8px, 0, 0) rotate(-.5deg); } }
+@keyframes jd-sway-back { 0% { transform: translate3d(-12px, 0, 0) rotate(-.8deg); } 50% { transform: none; } 100% { transform: translate3d(8px, 0, 0) rotate(.5deg); } }
 
 /* ── переправа ── */
 .jd-water { overflow: hidden; }
@@ -96,8 +96,8 @@
 @media (min-width: 735px) { .jd-both > p { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } }
 @media (min-width: 1069px) { .jd-both > p { font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .jd-both { view-timeline: --both; } .jd-both > p span { animation: jd-left linear both; animation-timeline: --both; animation-range: entry 10% cover 42%; } .jd-both > p span + span { animation-name: jd-right; } } }
-@keyframes jd-left { from { transform: translate3d(-24vw, 0, 0); opacity: .1; } }
-@keyframes jd-right { from { transform: translate3d(24vw, 0, 0); opacity: .1; } }
+@keyframes jd-left { from { transform: translate3d(-40px, 0, 0); opacity: .1; } }
+@keyframes jd-right { from { transform: translate3d(40px, 0, 0); opacity: .1; } }
 
 /* ── ачарьи после него ── */
 .jd-three { list-style: none; padding: 0; margin: 36px 0 48px; display: grid; gap: 44px; }

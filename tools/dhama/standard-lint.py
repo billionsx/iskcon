@@ -9,31 +9,40 @@
 import pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2] / "apps/web/src/dhama"
-STYLES = "eyebrow|number|slogan|hero|phrase|title|title2|sub|sub2|body|card|note|sign|menu|link|name|wide|tile|tile2|figure"
-FILES = [ROOT / "show.css", ROOT / "roles.css", ROOT / "trip.css", ROOT / "passage.css", *sorted((ROOT / "persons").glob("**/*.css")), ROOT / "book/book.css", ROOT / "blocks/blocks.css", ROOT / "disciples/disciples.css"]
+STYLES = "eyebrow|number|slogan|hero|phrase|title|title2|sub|sub2|body|card|note|sign|menu|link|name|wide|tile|tile2|figure|giant|poster|mhead|msmall|mbig|family|strip|quick|local|side|read"
+FILES = [ROOT / "show.css", ROOT / "roles.css", ROOT / "trip.css", ROOT / "passage.css", *sorted((ROOT / "persons").glob("**/*.css")), ROOT / "book/book.css", ROOT / "blocks/blocks.css", ROOT / "disciples/disciples.css", ROOT / "menu/menu.css", ROOT.parent / "library/library.css", ROOT.parent / "library/acharya/works.css"]
 CODE = ["MahabhavaShow", "course", "galleries", "life", "visions", "stage", "path", "trip", "passage", "ascent", "dasa"]
 STEPS = {"min": {"735px", "834px", "1069px", "1441px"}, "max": {"734px", "833px", "1068px", "1440px"}}
+RADII = {8, 12, 18, 20, 28, 32, 980, 999}   # 8 только у рамки фокуса, 20 у плиток бегущего ряда, 32 у карточки строки страницы
+MENU = {"вес букв (только 600 и 400)", "порог", "угол"}   # меню снято с apple.com как есть: вес 500, пороги 641 и 833.98, капсулы по высоте
 RULES = [
-    ("размер букв", r"(?<![-\w])font-size:\s*([^;}]+)", rf"var\(--t-({STYLES})\)$"),
-    ("высота строки", r"(?<![-\w])line-height:\s*([^;}]+)", rf"(var\(--l-({STYLES})\)|0|1)$"),
-    ("между буквами", r"(?<![-\w])letter-spacing:\s*([^;}]+)", rf"(var\(--k-({STYLES})\)|0|normal)$"),
-    ("вес букв (только 600 и 400)", r"(?<![-\w])font-weight:\s*([^;}]+)", r"(400|600|inherit)$"),
+    ("размер букв", r"(?<![-\w])font-size:\s*([^;}]+)", rf"(var\(--t-({STYLES})\)|min\(.+, var\(--t-(figure|poster|giant)\)\)|min\(var\(--t-({STYLES})\), [\d.]+vw\))( !important)?$"),
+    ("высота строки", r"(?<![-\w])line-height:\s*([^;}]+)", rf"(var\(--l-({STYLES})\)|0|1)( !important)?$"),
+    ("между буквами", r"(?<![-\w])letter-spacing:\s*([^;}]+)", rf"(var\(--k-({STYLES})\)|0|normal)( !important)?$"),
+    ("вес букв (только 600 и 400)", r"(?<![-\w])font-weight:\s*([^;}]+)", r"(400|600|inherit)( !important)?$"),
+    ("размер букв в сокращении font", r"(?<![-\w])font:\s*([^;}]+)", r"inherit$"),
     ("угол карточки", r"(?<![-\w])border-radius:\s*(clamp\([^;}]+)", r"$^"),
 ]
 bad = []
 for f in FILES:
     if not f.exists(): continue
-    s = f.read_text(); clean = re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m[0]), s, flags=re.S)
+    s = f.read_text(); s = re.sub(r"[^{}]*lib-print[^{}]*\{[^{}]*\}", lambda m: re.sub(r"[^\n]", " ", m[0]), s); clean = re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m[0]), s, flags=re.S)
     at = lambda i: f"{f.name}:{clean[:i].count(chr(10)) + 1}"
     for name, find, ok in RULES:
         for m in re.finditer(find, clean):
+            if f.name == "menu.css" and name in MENU: continue
             if not re.match(ok, m[1].strip()): bad.append(f"{at(m.start())}  {name}: {m[1].strip()}")
+    if f.name != "menu.css":
+     for m in re.finditer(r"\{[^{}]*\}", clean):   # угол: из таблицы, круг, капсула или половина высоты
+        tall = {round(float(x) / 2) for x in re.findall(r"height:\s*([\d.]+)px", m[0])}
+        for r in re.findall(r"border-radius:\s*([\d.]+)px(?=[;\s}])", m[0]):
+            if float(r) > 6 and float(r) not in RADII and round(float(r)) not in tall: bad.append(f"{at(m.start())}  угол {r}px не из таблицы (28, 18, 12) и не половина высоты")
     for m in re.finditer(r"\{[^{}]*\}", clean):   # три числа стиля ходят вместе
         z = re.search(rf"(?<![-\w])font-size:\s*var\(--t-({STYLES})\)", m[0])
-        if z and not (f"var(--l-{z[1]})" in m[0] and f"var(--k-{z[1]})" in m[0]): bad.append(f"{at(m.start())}  стиль {z[1]} без высоты строки или расстояния между буквами")
+        if z and not (f"var(--l-{z[1]})" in m[0] and f"var(--k-{z[1]})" in m[0]) and f.name != "menu.css" and "letter-spacing: 0;" not in m[0]: bad.append(f"{at(m.start())}  стиль {z[1]} без высоты строки или расстояния между буквами")
     for m in re.finditer(r"@media[^{]*", clean):
         for side, v in re.findall(r"(min|max)-width:\s*([\d.]+\w+)", m[0]):
-            if v not in STEPS[side]: bad.append(f"{at(m.start())}  порог экрана: {side}-width {v}")
+            if f.name != "menu.css" and v not in STEPS[side]: bad.append(f"{at(m.start())}  порог экрана: {side}-width {v}")
 for n in CODE:
     f = ROOT / f"{n}.tsx"
     if not f.exists(): continue

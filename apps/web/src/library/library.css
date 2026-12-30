@@ -116,7 +116,7 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
   /* боковая колонка */
   .lib-side { flex: none; display: flex; flex-direction: column; width: var(--side); height: 100%; background: var(--side-bg); border-right: 1px solid var(--color-hairline); }
   .lib-side nav { padding: 12px 10px; flex: none; }
-  .lib-row, .lib-ch, .lib-name { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 8px 10px; border: 0; border-radius: 10px; background: none; color: var(--color-label); font-size: var(--t-side); line-height: var(--l-side); letter-spacing: var(--k-side); text-align: left; cursor: pointer; }
+  .lib-row, .lib-ch, .lib-name { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 8px 10px; border: 0; border-radius: 12px; background: none; color: var(--color-label); font-size: var(--t-side); line-height: var(--l-side); letter-spacing: var(--k-side); text-align: left; cursor: pointer; }
   .lib-ic { width: 22px; height: 22px; color: var(--color-gold-deep); }
   :root[data-theme='dark'] .lib-ic { color: var(--color-gold-400); }
   .lib-row[aria-current], .lib-ch[aria-current] { background: var(--color-fill-1); font-weight: 600; }
@@ -151,7 +151,7 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 
   /* меню и листы — карточкой посреди окна */
   .bms-scrim { align-items: center !important; }
-  .bms-sheet { max-width: 380px !important; border-radius: 22px !important; padding-bottom: 12px !important; animation-name: lib-pop !important; }
+  .bms-sheet { max-width: 380px !important; border-radius: 18px !important; padding-bottom: 12px !important; animation-name: lib-pop !important; }
   .bms-sheet > div:first-child { visibility: hidden; margin: 0 !important; height: 10px !important; }
   .np-sheet { inset: auto auto 24px 50% !important; max-width: 460px !important; height: min(860px, calc(100dvh - 48px)); border-radius: 28px !important; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.4); }
   .np-sheet:not([data-open]) { transform: translateX(-50%) translateY(calc(100% + 60px)) !important; box-shadow: none; }
@@ -164,7 +164,7 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 :root[data-theme='dark'] { --side-bg: #161617; }
 
 /* iPad стоя: поле уже 700, страница книги в одну колонку */
-@media (min-width: 735px) and (max-width: 1023px) {
+@media (min-width: 735px) and (max-width: 1068px) {
   .bk-body { display: block; padding: 0; }
   .bk-hero { position: static; max-width: 392px; margin: 0 auto; padding: 2px 16px 6px !important; }
 }
@@ -180,7 +180,7 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 /* Обложка с фотографией: на ней только название, лицо остаётся открытым. */
 .hero-about:empty { display: none; }
 /* Два полных имени в заголовке полки. */
-.lib-long h1 { font-size: var(--text-title1) !important; line-height: 1.15 !important; }
+.lib-long h1 { font-size: var(--t-title2) !important; line-height: var(--l-title2) !important; letter-spacing: var(--k-title2) !important; }
 /* Стих без перевода в списке главы: каждая строка стиха с новой строки. */
 .lib-own [data-vref] .t-kicker + span { white-space: pre-line; }
 /* Стих, у которого нет свободного перевода: раздел «Перевод» не показываем. */

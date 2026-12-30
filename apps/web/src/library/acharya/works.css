@@ -28,7 +28,7 @@ main h1 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spaci
 .list a { position: relative; display: grid; grid-template-columns: 1fr auto; column-gap: 16px; padding: 13px 0; border-bottom: .5px solid var(--line); min-height: 44px; }
 .list b { font-weight: 600; }
 .list span, .list small { grid-column: 1; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); margin-top: 2px; }
-.list em { grid-area: 1 / 2; font-style: normal; font-size: var(--t-card); line-height: var(--l-body); letter-spacing: var(--k-card); display: flex; gap: 12px; }
+.list em { grid-area: 1 / 2; font-style: normal; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); align-items: center; display: flex; gap: 12px; }
 .list u { text-decoration: none; color: var(--ink); }
 .list a:has(i) { grid-template-columns: 2.4em 1fr auto; }
 .list a:has(i) i { grid-area: 1 / 1; font-style: normal; font-variant-numeric: tabular-nums; }
@@ -40,7 +40,7 @@ main h1 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spaci
 .all { margin-top: 48px; }
 .find { position: relative; display: block; margin-top: 32px; max-width: 34em; }
 .find svg { position: absolute; left: 14px; top: 11px; width: 22px; height: 22px; fill: none; stroke: var(--ink-2); stroke-width: 1.7; stroke-linecap: round; }
-.find input { width: 100%; height: 44px; padding: 0 16px 0 44px; border: 0; border-radius: 12px; background: var(--ground-2); color: var(--ink); font: inherit; letter-spacing: inherit; -webkit-appearance: none; appearance: none; }
+.find input { width: 100%; height: 44px; padding: 0 16px 0 44px; border: 0; border-radius: 12px; background: var(--ground-2); color: var(--ink); font: inherit; letter-spacing: var(--k-body); -webkit-appearance: none; appearance: none; }
 .find input::placeholder { color: var(--ink-2); }
 .works details { border-top: .5px solid var(--line); }
 .works section > details:last-child { border-bottom: .5px solid var(--line); }
@@ -51,7 +51,7 @@ main h1 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spaci
 .none { margin-top: 48px; color: var(--ink-2); }
 /* текст бхаджана */
 .verses { margin-top: 48px; padding: 0 0 0 2em; display: grid; gap: 28px; }
-.verses li::marker { color: var(--ink-2); font-size: var(--t-card); }
+.verses li::marker { color: var(--ink-2); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
 .verses li { padding-left: 8px; white-space: pre-line; font-family: var(--text); }
 .verses :is(.bn, .la, .cy, .read) { display: block; min-width: 0; white-space: pre-line; overflow-wrap: anywhere; }
 .verses .bn { font-family: "Bangla Sangam MN", "Kohinoor Bangla", "Noto Serif Bengali", "Noto Sans Bengali", "Nirmala UI", serif; }

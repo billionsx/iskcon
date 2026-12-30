@@ -56,6 +56,10 @@
   /* крупная цифра во всю плитку бенто */
   --t-figure: min(118px, 30vw); --l-figure: 0.92; --k-figure: -0.03em;
 
+  /* огромный заголовок рассказа (apple.com, 96/100 на MacBook) и число-картина во весь экран: час, счёт. Одна мерка на все страницы */
+  --t-giant: min(48px, 11.6vw); --l-giant: 52px; --k-giant: -0.144px;
+  --t-poster: min(39vw, 420px); --l-poster: 0.98; --k-poster: -0.045em;
+
   /* слово в разрядку над заголовком: GAMECHANGERS (слово владельца 29.12.2026). Последней букве лишний промежуток убирает отступ самой строки */
   --t-wide: 19px; --l-wide: 27px; --k-wide: 0.42em;
 
@@ -76,6 +80,7 @@
 }
 @media (min-width: 735px) {
   :root {
+    --t-giant: 80px; --l-giant: 84px; --k-giant: -1.2px;
     --t-figure: min(118px, 13.6vw); --t-number: 48px; --t-hero: 64px; --l-hero: 68px; --k-hero: -0.576px;
     --t-phrase: 64px; --l-phrase: 68px; --k-phrase: -0.576px;
     --t-tile: 48px; --l-tile: 52px; --k-tile: -0.144px;
@@ -95,6 +100,7 @@
 }
 @media (min-width: 1069px) {
   :root {
+    --t-giant: 96px; --l-giant: 100px; --k-giant: -1.44px;
     --t-figure: 160px; --t-hero: 80px; --l-hero: 84px; --k-hero: -1.2px;
     --t-phrase: 80px; --l-phrase: 84px; --k-phrase: -1.2px;
     --t-tile: 56px; --l-tile: 60px; --k-tile: -0.28px; --t-tile2: 40px; --l-tile2: 44px; --k-tile2: 0px;

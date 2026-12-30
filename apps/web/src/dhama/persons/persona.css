@@ -130,7 +130,7 @@ h1 span { display: block; white-space: nowrap; }
 .land svg { fill: none; stroke: var(--ink); overflow: visible; }
 .land path { stroke-width: 2.5px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s .5s var(--curve); }
 .pin { position: absolute; width: 0; height: 0; opacity: 0; transition: opacity .8s var(--curve); }
-.pin b { position: absolute; bottom: 12px; left: 0; transform: translateX(-50%) scale(calc(1 / var(--z))); transform-origin: 50% 100%; white-space: nowrap; padding: 9px 15px; border-radius: 20px; background: rgba(30, 30, 32, .86); font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
+.pin b { position: absolute; bottom: 12px; left: 0; transform: translateX(-50%) scale(calc(1 / var(--z))); transform-origin: 50% 100%; white-space: nowrap; padding: 9px 15px; border-radius: 980px; background: rgba(30, 30, 32, .86); font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
 .pin::after { content: ""; position: absolute; left: -.75px; bottom: 0; width: 1.5px; height: 12px; background: var(--ink); }
 .stage[data-at="1"] .pin[data-pin="1"], .stage[data-at="2"] .pin { opacity: 1; }
 .stage[data-at="2"] path { stroke-dashoffset: 0; }
@@ -197,7 +197,7 @@ h1 span { display: block; white-space: nowrap; }
 @media (min-width: 735px) and (max-width: 1068px) { :is(.pair-row, .clip.tall, .clip.heard) h2 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
 
 /* ── ночь ── */
-.clock { font: 600 clamp(136px, 39vw, 420px)/.98 var(--display); letter-spacing: var(--k-slogan); font-variant-numeric: tabular-nums; }
+.clock { font-family: var(--display); font-weight: 600; font-size: var(--t-poster); line-height: var(--l-poster); letter-spacing: var(--k-poster); font-variant-numeric: tabular-nums; }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .clock { animation: clock linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; } } }
 @keyframes clock { from { opacity: .1; transform: scale(.84); } }
 .night .lead { margin-top: 12px; }

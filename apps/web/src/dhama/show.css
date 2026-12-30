@@ -798,7 +798,7 @@
 .mds-show-main > div.on { opacity: 1; visibility: visible; transition: opacity 0.45s var(--mds-ease); }
 .mds-show-main .mds-pic { width: 100%; height: 100%; } .mds-show-main .mds-pic img { width: 100%; height: 100%; object-fit: contain; background: none; }
 .mds-show-row { display: flex; gap: 6px; width: fit-content; max-width: 100%; margin: 16px auto 0; padding: 4px var(--mds-gutter); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; } .mds-show-row::-webkit-scrollbar { display: none; }
-.mds-show-row button { flex: 0 0 auto; height: 60px; width: calc(60px * var(--ar)); padding: 0; border: none; border-radius: 10px; overflow: hidden; background: none; cursor: pointer; opacity: 0.45; transition: opacity 0.3s var(--mds-ease); } .mds-show-row button[aria-pressed="true"] { opacity: 1; box-shadow: 0 0 0 2px var(--mds-ink); }
+.mds-show-row button { flex: 0 0 auto; height: 60px; width: calc(60px * var(--ar)); padding: 0; border: none; border-radius: 12px; overflow: hidden; background: none; cursor: pointer; opacity: 0.45; transition: opacity 0.3s var(--mds-ease); } .mds-show-row button[aria-pressed="true"] { opacity: 1; box-shadow: 0 0 0 2px var(--mds-ink); }
 .mds-show-row img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* ── Начало части: одни слова ── */
