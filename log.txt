@@ -1,0 +1,38 @@
+
+══ /ru/prabhupada-books 390 · экранов 8.8 · находок 0 · 14 с
+
+══ /ru/prabhupada-books/bhagavad-gita 390 · экранов 4.4 · находок 0 · 8 с
+
+══ /ru/prabhupada-books/bhagavad-gita/2 390 · экранов 4.4 · находок 1 · 8 с
+  главных заголовков: 1
+    2 ×1 | Бхагавад-гита как она есть. Mahābhāva Dhāma
+
+══ /ru/prabhupada-books/bhagavad-gita/2/13 390 · экранов 4.4 · находок 2 · 8 с
+  слова на словах: 1
+     > BUTTON ×3 | Назад + Назад
+  главных заголовков: 1
+    2 ×1 | Бхагавад-гита как она есть. Mahābhāva Dhāma
+
+══ /ru/prabhupada-books/search 390 · экранов 1.0 · находок 0 · 5 с
+
+══ /prabhupada-books/favorites 390 · экранов 1.0 · находок 1 · 5 с
+  главных заголовков: 1
+    0 ×1 | Books by Śrīla Prabhupāda. Mahābhāva Dhāma
+
+══ /prabhupada-books/notes 390 · экранов 1.0 · находок 1 · 5 с
+  главных заголовков: 1
+    0 ×1 | Books by Śrīla Prabhupāda. Mahābhāva Dhāma
+
+══ /prabhupada-books/bhagavad-gita 390 · экранов 4.3 · находок 0 · 8 с
+
+══ /ru/acharya-books 390 · экранов 3.8 · находок 1 · 8 с
+  буквы вне таблицы: 1
+     > H1 27.183001/41 0.320759 ×1 | ближайший title2: Книги Шрилы Бхактивиноды Тхакура и Шрилы Бхакт
+
+══ /ru/acharya-books/the-bhagavat 390 · экранов 2.4 · находок 1 · 6 с
+  за краем экрана: 1
+     > DIV ×1 | «Бхагаватам»: его философия, этика и богослови
+
+══ /acharya-books 390 · экранов 3.8 · находок 1 · 8 с
+  буквы вне таблицы: 1
+     > H1 27.183001/41 0.320759 ×1 | ближайший title2: Books by Śrīla Bhaktivinoda Ṭhākura and Śrīla 
