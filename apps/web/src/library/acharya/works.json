@@ -1021,8 +1021,9 @@
     "bn"
    ],
    "year": "1892",
-   "open": false,
-   "href": "/acharya-books/works/sri-harinama"
+   "open": true,
+   "href": "/acharya-books/works/sri-harinama",
+   "text": true
   },
   {
    "id": "sri-nama",
