@@ -121,6 +121,16 @@
       "title": "Śrīla Prabhupāda: letter to Jagadisa, Bombay, 1974-03-21",
       "url": "https://vedabase.io/en/library/letters/letter-to-jagadisa-48/",
       "kind": "primary_letter"
+    },
+    "madhava-bbtirtha-about": {
+      "title": "Sree Chaitanya Gaudiya Math: An Introduction to Srila Paramgurudev",
+      "url": "https://bbtirtha.org/EN/text/1506",
+      "kind": "official_biography"
+    },
+    "madhava-bbtirtha-book": {
+      "title": "Bhakti Ballabh Tirtha Gosvami: Śrīla Bhakti Dayita Mādhava Gosvāmī Mahārāja",
+      "url": "https://bbtirtha.org/EN/text/1776/8",
+      "kind": "institutional_recollection"
     }
   },
   "people": [
@@ -4219,6 +4229,202 @@
               "role": "recipient_context",
               "en": "Toronto",
               "ru": "Торонто"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bst-madhava",
+      "teacher": "bhaktisiddhanta",
+      "name": {
+        "en": "Śrīla Bhakti Dayita Mādhava Gosvāmī Mahārāja",
+        "ru": "Шрила Бхакти Дайита Мадхава Госвами Махарадж"
+      },
+      "roster": {
+        "kind": "bst",
+        "existingId": "madhava"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "madhava-birth",
+          "type": "birth",
+          "date": {
+            "value": "1904-11-18",
+            "precision": "day",
+            "role": "occurrence"
+          },
+          "sources": [
+            "madhava-bbtirtha-about",
+            "madhava-bbtirtha-book"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "Born in Kāñcana-pāṛā, East Bengal, on Utthāna Ekādaśī.",
+            "ru": "Родился в Канчанпаре, Восточная Бенгалия, в Уттхана-экадаши."
+          },
+          "places": [
+            {
+              "role": "birth",
+              "en": "Kāñcana-pāṛā, East Bengal",
+              "ru": "Канчанпара, Восточная Бенгалия"
+            }
+          ]
+        },
+        {
+          "id": "madhava-meeting",
+          "type": "meeting",
+          "date": {
+            "value": "1925",
+            "precision": "year",
+            "role": "reported_period"
+          },
+          "sources": [
+            "madhava-bbtirtha-book"
+          ],
+          "status": "partial",
+          "summary": {
+            "en": "Around 1925, first encountered his future spiritual teacher during a visit to Māyāpur.",
+            "ru": "Около 1925 года впервые встретился со своим будущим духовным учителем в Маяпуре."
+          },
+          "places": [
+            {
+              "role": "reported_location",
+              "en": "Māyāpur",
+              "ru": "Маяпур"
+            }
+          ]
+        },
+        {
+          "id": "madhava-first",
+          "type": "initiation-first",
+          "date": {
+            "value": "1927-09-04",
+            "precision": "day",
+            "role": "occurrence"
+          },
+          "sources": [
+            "madhava-bbtirtha-about",
+            "madhava-bbtirtha-book"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "Received the Holy Name at Ultadanga Maṭha on Rādhāṣṭamī; Ācārya Dāsa Deva Śarmā presided over the fire rite.",
+            "ru": "Получил харинаму в Ултаданга Матхе в Радхаштами; огненный обряд проводил Ачарья Дас Дева Шарма."
+          },
+          "guru": "bhaktisiddhanta",
+          "officiant": "Ācārya Dāsa Deva Śarmā",
+          "method": "personal",
+          "receivedName": "Hayagrīva Dāsa Brahmacārī",
+          "sameCeremony": "madhava-ultadanga-1927",
+          "places": [
+            {
+              "role": "ceremony",
+              "en": "Ultadanga Maṭha, Kolkata",
+              "ru": "Ултаданга Матх, Калькутта"
+            }
+          ]
+        },
+        {
+          "id": "madhava-second",
+          "type": "initiation-second",
+          "date": {
+            "value": "1927-09-04",
+            "precision": "day",
+            "role": "occurrence"
+          },
+          "sources": [
+            "madhava-bbtirtha-about",
+            "madhava-bbtirtha-book"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The same account records mantra initiation on the same day.",
+            "ru": "Тот же источник сообщает о мантра-дикше в тот же день."
+          },
+          "guru": "bhaktisiddhanta",
+          "officiant": "Ācārya Dāsa Deva Śarmā",
+          "method": "personal",
+          "sameCeremony": "madhava-ultadanga-1927",
+          "places": [
+            {
+              "role": "ceremony",
+              "en": "Ultadanga Maṭha, Kolkata",
+              "ru": "Ултаданга Матх, Калькутта"
+            }
+          ]
+        },
+        {
+          "id": "madhava-sannyasa",
+          "type": "sannyasa-received",
+          "date": {
+            "value": "1944",
+            "precision": "year",
+            "role": "occurrence"
+          },
+          "sources": [
+            "madhava-bbtirtha-about",
+            "madhava-bbtirtha-book"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "Received sannyāsa from Bhakti Gaurava Vaikhānasa Mahārāja at Ṭoṭā Gopīnātha in Purī on Phālgunī Pūrṇimā. Gregorian day not verified.",
+            "ru": "Принял санньясу от Бхакти Гауравы Вайкханасы Махараджа у храма Тота Гопинатха в Пури, в Пхалгуни-пурниму. День по григорианскому календарю не сверен."
+          },
+          "guru": "bhakti-gaurava-vaikhanasa",
+          "method": "personal",
+          "receivedName": "Bhakti Dayita Mādhava Gosvāmī Mahārāja",
+          "places": [
+            {
+              "role": "ceremony",
+              "en": "Ṭoṭā Gopīnātha, Purī",
+              "ru": "Тота Гопинатх, Пури"
+            }
+          ]
+        },
+        {
+          "id": "madhava-foundation",
+          "type": "service",
+          "date": {
+            "value": "1953",
+            "precision": "year",
+            "role": "occurrence"
+          },
+          "sources": [
+            "madhava-bbtirtha-about",
+            "madhava-bbtirtha-book"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "Established the Sree Chaitanya Gaudiya Math institution.",
+            "ru": "Основал организацию Шри Чайтанья Гаудия Матх."
+          }
+        },
+        {
+          "id": "madhava-death",
+          "type": "death",
+          "date": {
+            "value": "1979-02-27",
+            "precision": "day",
+            "role": "occurrence"
+          },
+          "sources": [
+            "madhava-bbtirtha-about",
+            "madhava-bbtirtha-book"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "Departed at the Kolkata Maṭha; samādhi at Māyāpur followed.",
+            "ru": "Ушёл в матхе в Калькутте; самадхи совершено в Маяпуре."
+          },
+          "places": [
+            {
+              "role": "death",
+              "en": "Kolkata",
+              "ru": "Калькутта"
             }
           ]
         }
