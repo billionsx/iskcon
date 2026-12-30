@@ -13,9 +13,10 @@ import { LANGS, LANG_CODES, mediaBase, pathOf, plain } from "./address";
 import { ORIGIN, ROOTS, ROUTES } from "../../routes";
 import { footBar, globalBar, localBar, nextBar, type Menu } from "../menu/menu";
 import { sitePage } from "../pages";
-import { at as siteAt } from "../langs";
+import { at as siteAt, langsOf } from "../langs";
 
-const ALL = Object.keys(LANGS) as Lang[];
+/** Языки, на которых страница открыта: перевод нужен для них, остальные ждут своего часа (../langs.ts, CLOSED). */
+const openOf = (h: { slug: string }): Lang[] => langsOf(h.slug);
 const read = <T,>(f: string): T => JSON.parse(readFileSync(f, "utf8")) as T;
 export function load(root: string): Persona[] {
   const editions = read<Record<string, Words>>(join(root, "content/editions.json"));
@@ -28,10 +29,11 @@ const RU_BANNED: [RegExp, string][] = [[/алтар/i, "говорим «Мах�
 
 export function check(ps: Persona[], repo?: string): string[] {
   const bad: string[] = [], taken = new Map<string, string>();
+  let ALL: Lang[] = [];
   const words = (v: unknown, at: string, quote = false) => {
     if (!v || typeof v !== "object") return; if (Array.isArray(v)) { v.forEach((x, i) => words(x, `${at}[${i}]`, quote)); return; }
     const o = v as Record<string, unknown>;
-    if (ALL.some((l) => typeof o[l] === "string")) {
+    if ((["en", "ru"] as Lang[]).some((l) => typeof o[l] === "string")) {
       for (const l of ALL) if (typeof o[l] !== "string" || !(o[l] as string).trim()) bad.push(`${at}: нет текста на языке «${l}»`);
       if (/[А-Яа-яЁё]/.test(String(o.en ?? ""))) bad.push(`${at}: в английском тексте русские буквы`);
       if (!quote) for (const [re, why] of RU_BANNED) if (re.test(String(o.ru ?? "").replace(/Гаурангу? ?Махапрабху/g, "").replace(/Шримати Радхаран[а-яё]+/g, ""))) bad.push(`${at}: ${why}`);
@@ -46,7 +48,7 @@ export function check(ps: Persona[], repo?: string): string[] {
   const csv = repo ? join(repo, "docs/entity-registry/entities_all.csv") : ""; const lib = new Set<string>();
   if (csv && existsSync(csv)) readFileSync(csv, "utf8").split("\n").slice(1).forEach((x) => { const id = x.split(",")[0]?.replace(/"/g, "").trim(); if (id) lib.add(id); });
   for (const p of ps) {
-    const h = p.head, id = h.id;
+    const h = p.head, id = h.id; ALL = openOf(h);
     if (h.status === "live" && !sitePage(h.slug)) bad.push(`${id}: открытой страницы нет в списке страниц сайта (src/dhama/pages.ts, SITE_PAGES): на неё не попасть из меню`);
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(h.slug)) bad.push(`${id}: адрес только из латиницы и дефисов`);
     if (lib.size) { if (lib.has(h.slug)) bad.push(`${id}: адрес /${h.slug} занят карточкой библиотеки`); h.library.forEach((x) => { if (!lib.has(x)) bad.push(`${id}: в библиотеке нет карточки «${x}»`); }); }
@@ -62,18 +64,22 @@ export function check(ps: Persona[], repo?: string): string[] {
       if (s.episode && !p.series.some((e) => e.n === s.episode)) bad.push(`${at}: серия ${s.episode} не вышла`);
     }
     p.series.forEach((e) => pic(e.media, `${id}.series.${e.n}`)); pic(h.share, `${id}.share`);
+    if (repo) for (const l of ALL) { const f = shareOf(h, l); if (f.startsWith("/share/") && !existsSync(join(repo, "apps/web/public", f))) bad.push(`${id}: нет снимка для ссылки public${f} (1200×630)`); }
     Object.entries(p.sources).forEach(([k, c]) => { for (const l of ALL) if (!c.key?.[l] || !c.text[l].includes(c.key[l])) bad.push(`${id}.${k}: главные слова стиха не найдены в нём самом («${l}»)`); if (!p.editions[c.edition]) bad.push(`${id}.${k}: не названо издание`); });
   }
   return bad;
 }
 
+/** Снимок для ссылки, 1200×630. Английский и русский лежат в хранилище рядом со снимками страницы, остальные в public/share/persons. */
+export const shareOf = (h: Head, l: Lang): string => (l === "en" || l === "ru" ? `${mediaBase(h)}/share-${l}.jpg` : `/share/persons/${h.id}-${l}.jpg`);
+
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js: string, own = "", act = ""): string {
-  const h = p.head, u = (k: string) => ui[k][lang], c: Ctx = { p, lang, base: mediaBase(h), ui: u }, other = ALL.filter((l) => l !== lang), url = ORIGIN + pathOf(h, lang);
+  const h = p.head, u = (k: string) => ui[k][lang], c: Ctx = { p, lang, base: mediaBase(h), ui: u }, ALL = openOf(h), other = ALL.filter((l) => l !== lang), url = ORIGIN + pathOf(h, lang);
   const chapters = p.story.filter((s) => s.chapter), cites = [...new Set(p.story.flatMap(citesOf))], eds = [...new Set(cites.map((k) => p.sources[k].edition))];
   /* одно издание называется один раз: если короткая строка целиком стоит внутри более полной, остаётся полная */
   const all = eds.map((k) => p.editions[k]), books = all.filter((v) => !all.some((x) => x !== v && x[lang].includes(v[lang].replace(/\.$/, ""))));
-  const share = `${ORIGIN}${mediaBase(h)}/share-${lang}.jpg`, home = siteAt(lang), hero = p.media[p.story[0].media!], img = widthsOf(hero).map((x) => `${c.base}/${p.story[0].media}-${x}.webp ${x}w`).join(", ");
+  const share = ORIGIN + shareOf(h, lang), home = siteAt(lang), hero = p.media[p.story[0].media!], img = widthsOf(hero).map((x) => `${c.base}/${p.story[0].media}-${x}.webp ${x}w`).join(", ");
   const t = (k: string) => set(u(k), lang), line = (v: Words) => set(v[lang].replace(/\n/g, " · "), lang);
   const extra = (s: Scene) => (s.water ? ` data-water="${esc(JSON.stringify(Object.fromEntries(["wide", "tall"].map((k) => { const m = p.media[`${s.water}-${k}`]; return [k, { ...m.cam, map: `${c.base}/${s.water}-${k}.webp` }]; }))))}"` : "");
   /* меню одно на весь сайт: ../menu/ */
@@ -107,7 +113,7 @@ ${nextBar(menu)}${footBar(menu, notes)}
 
 export function build(root: string, out: string | null, repo?: string): string[] {
   const ps = load(root), ui = read<Record<string, Words>>(join(root, "ui.json")), bad = check(ps, repo);
-  for (const [k, v] of Object.entries(ui)) for (const l of ALL) if (!v[l]) bad.push(`ui.${k}: нет текста на языке «${l}»`);
+  for (const [k, v] of Object.entries(ui)) for (const l of new Set(ps.flatMap((p) => openOf(p.head)))) if (!v[l]) bad.push(`ui.${k}: нет текста на языке «${l}»`);
   if (bad.length) throw new Error(`Страницы личностей не собраны:\n  ${bad.join("\n  ")}`);
   if (!out) return ps.map((p) => p.head.id);
   const put = (f: string, s: string) => { const to = join(out, f); mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, s); return "/" + f; };
@@ -120,14 +126,14 @@ export function build(root: string, out: string | null, repo?: string): string[]
     /* своё движение страницы: blocks/<личность>.client.js, и её данные: FILES в blocks/index.ts */
     const move = join(root, "blocks", `${p.head.id}.client.js`), run = existsSync(move) ? readFileSync(move, "utf8") : "", act = run ? put(`assets/persona-${p.head.id}-${createHash("sha256").update(run).digest("hex").slice(0, 10)}.js`, run) : "";
     for (const [f, x] of FILES[p.head.id]?.(root) ?? []) made.push(put(f, x));
-    for (const l of ALL) made.push(put(`persona/${p.head.id}/${l}.html`, page(p, l, ui, css, js, own, act)));
+    for (const l of openOf(p.head)) made.push(put(`persona/${p.head.id}/${l}.html`, page(p, l, ui, css, js, own, act)));
     // та же карточка для приложения
-    made.push(put(`persona/${p.head.id}/data.json`, JSON.stringify({ version: 1, ...p.head, urls: Object.fromEntries(ALL.map((l) => [l, ORIGIN + pathOf(p.head, l)])), mediaBase: ORIGIN + mediaBase(p.head), story: p.story, sources: p.sources, notes: p.notes, media: Object.fromEntries(Object.entries(p.media).map(([k, m]) => [k, { ...m, files: m.kind === "image" ? widthsOf(m).map((x) => `${k}-${x}.webp`) : m.kind === "data" ? [`${k}.webp`] : m.kind === "video" ? [`${k}.mp4`, `${k}.webp`] : [`${k}.m4a`] }])), series: p.series })));
+    made.push(put(`persona/${p.head.id}/data.json`, JSON.stringify({ version: 1, ...p.head, urls: Object.fromEntries(openOf(p.head).map((l) => [l, ORIGIN + pathOf(p.head, l)])), mediaBase: ORIGIN + mediaBase(p.head), story: p.story, sources: p.sources, notes: p.notes, media: Object.fromEntries(Object.entries(p.media).map(([k, m]) => [k, { ...m, files: m.kind === "image" ? widthsOf(m).map((x) => `${k}-${x}.webp`) : m.kind === "data" ? [`${k}.webp`] : m.kind === "video" ? [`${k}.mp4`, `${k}.webp`] : [`${k}.m4a`] }])), series: p.series })));
   }
   return made;
 }
 
 if ((import.meta as unknown as { main?: boolean }).main) {
-  const root = import.meta.dirname, to = process.argv[2] === "--check" ? null : process.argv[2] ?? null, repo = join(root, "../../../..");
+  const root = import.meta.dirname, to = process.argv[2] === "--check" ? null : process.argv[2] ?? null, repo = join(root, "../../../../..");
   try { console.log(build(root, to, repo).join("\n")); } catch (e) { console.error((e as Error).message); process.exit(1); }
 }

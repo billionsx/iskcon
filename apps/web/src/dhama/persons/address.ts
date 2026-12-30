@@ -1,14 +1,12 @@
 /**
- * Адреса страниц личностей. Английская стоит в корне, у остальных языков впереди код языка: /praudha-maya, /ru/praudha-maya, позже /hi/….
+ * Адреса страниц личностей. Английская стоит в корне, у остальных языков впереди код языка: /praudha-maya, /ru/praudha-maya, /hi/praudha-maya.
  * Любое другое написание, кириллица в том числе, ведёт на главный адрес, чтобы у страницы был один.
  */
 import { HEADS, type Head, type Lang } from "./heads";
 import { ROUTES } from "../../routes";
+import { isOpen, LANGS } from "../langs";
 
-export const LANGS: Record<Lang, { prefix: string; tag: string; og: string; label: string }> = {
-  en: { prefix: "", tag: "en", og: "en_US", label: "English" },
-  ru: { prefix: "/ru", tag: "ru", og: "ru_RU", label: "Русский" },
-};
+export { LANGS };
 /** Коды языков, занятые заранее: личность не может получить такой адрес. */
 export const LANG_CODES = ["en", "ru", "hi", "bn", "es", "pt", "zh", "de", "fr", "it", "uk"] as const;
 
@@ -24,7 +22,7 @@ export type Hit = { kind: "page"; head: Head; lang: Lang } | { kind: "move"; to:
 export function personaAt(pathname: string, showHidden = false): Hit {
   let p: string; try { p = decodeURIComponent(pathname); } catch { return null; }
   const seg = p.split("/").filter(Boolean); if (!seg.length || seg.length > 2) return null;
-  const first = seg[0].toLowerCase(), coded = seg.length === 2 ? (first === "ru" || first === "en" ? (first as Lang) : null) : null;
+  const first = seg[0].toLowerCase(), coded = seg.length === 2 ? (first in LANGS ? (first as Lang) : null) : null;
   if (seg.length === 2 && !coded) return null;
   const word = plain(seg[seg.length - 1]); if (word.length < 4) return null;
   for (const h of HEADS) {
@@ -34,6 +32,7 @@ export function personaAt(pathname: string, showHidden = false): Hit {
     const guest = Object.values(h.guests ?? {}).some(has), guestRu = Object.values(h.guestsRu ?? {}).some(has);
     if (!latin && !cyr && !guest && !guestRu) continue;
     const lang: Lang = coded ?? (cyr || guestRu ? "ru" : "en"), to = pathOf(h, lang);
+    if (!isOpen(lang, h.slug)) return { kind: "move", to: pathOf(h, "en"), code: 302 };   // перевода этой страницы ещё нет
     if (p === to) return { kind: "page", head: h, lang };
     return { kind: "move", to, code: guest || guestRu ? 302 : 301 };
   }

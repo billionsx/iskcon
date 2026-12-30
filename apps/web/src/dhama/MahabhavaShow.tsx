@@ -129,7 +129,7 @@ interface Extras {
 
 const isPath = (s: string | null) => !!s && (s.match(/→/g) || []).length >= 4 && s.length < 160;
 /** Слова писаний и ачарьев — всегда в кавычках: часть цитат пришла без них. */
-const quoted = (s: string) => (!/[А-Яа-яЁё]/.test(s) ? `“${s.replace(/[“”]|\.$/g, "")}.”` : /^[«„]/.test(s) ? s : `«${s.replace(/\.$/, "")}».`);
+const quoted = (s: string) => (/[\u0900-\u09FF]/.test(s) ? `“${s.replace(/[“”]|\s*[.।]$/g, "")}${/[॥?!…]$/.test(s) ? "" : "।"}”` : !/[А-Яа-яЁё]/.test(s) ? `“${s.replace(/[“”]|\.$/g, "")}.”` : /^[«„]/.test(s) ? s : `«${s.replace(/\.$/, "")}».`);
 
 /** Блоки страницы → сцены. Первый кадр и вводка уходят в героя. */
 function build(blocks: Block[], page: Page = "") {

@@ -9,7 +9,8 @@ import prabhupada from "./content/prabhupada/record.json";
 import jagannathaDasaBabaji from "./content/jagannatha-dasa-babaji/record.json";
 import gaurakishoraDasaBabaji from "./content/gaurakishora-dasa-babaji/record.json";
 
-export type Lang = "en" | "ru";
+export type { Lang } from "../langs";
+import type { Lang } from "../langs";
 /** Слова на всех языках сайта. Нет одного языка — сборка останавливается. */
 export type Words = Record<Lang, string>;
 export interface Head {

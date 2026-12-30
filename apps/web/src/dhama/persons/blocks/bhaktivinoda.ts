@@ -3,10 +3,11 @@
  * Лицо на снимках не дорисовано и не раскрашено: подлинные отпечатки, рукопись и титульный лист, движется только рамка.
  */
 import type { Words } from "../heads";
-import { by, date, esc, filled, picture, PLAY, quoted, set, verse, w, widthsOf, type Block, type Ctx } from "../kit";
+import { by, date, esc, filled, picture, PLAY, quoted, set, sung, verse, w, widthsOf, type Block, type Ctx } from "../kit";
+import { closed, near, opening } from "../../langs";
 
 interface Stop { at: [number, number]; year: Words; name: Words; text: Words }
-interface Hour { label: Words; translit: string; text: Words; ref: Words }
+interface Hour { label: Words; translit: string; deva?: string; text: Words; ref: Words }
 interface Row { label: Words; text?: Words; cite?: string }
 const rows = (o: Record<string, unknown> | undefined, k = "rows") => (o?.[k] ?? []) as Row[];
 const title = (c: Ctx, t?: Words) => (t ? t[c.lang].split("\n").map((x) => `<span>${set(x, c.lang)}</span>`).join(" ") : "");
@@ -14,7 +15,7 @@ const note = (c: Ctx, t?: Words) => (t ? `<figcaption>${w(c, t)}</figcaption>` :
 const biggest = (c: Ctx, id: string) => `${c.base}/${id}-${widthsOf(c.p.media[id]).pop()}.webp`;
 
 /** Ссылка на страницу чтения в библиотеке сайта: own.read = { href, label }. */
-const read = (c: Ctx, o?: Record<string, unknown>) => { const r = o?.read as { href: string; label: Words } | undefined; return r ? `<p class="bv-read"><a class="pill" href="${c.lang === "en" ? "" : `/${c.lang}`}${esc(r.href)}">${w(c, r.label)}</a></p>` : ""; };
+const read = (c: Ctx, o?: Record<string, unknown>) => { const r = o?.read as { href: string; label: Words } | undefined; return r ? `<p class="bv-read"><a class="pill" href="${esc(near(c.lang, r.href))}">${w(c, r.label)}</a></p>` : ""; };
 
 export const blocks: Record<string, Block> = {
   /** Имя, портрет и его собственная подпись: она проступает слева направо, как была написана. */
@@ -27,7 +28,7 @@ export const blocks: Record<string, Block> = {
   /** Три возраста: каждый следующий снимок ложится на прежний, как карточки в руках. */
   "bv-ages": (c, s) => `<ol class="bv-pile">${(s.items ?? []).map((x, i) => `<li style="--i:${i}"><figure>${picture(c, x.media!, "(max-width: 734px) 88vw, 720px")}</figure><div><h2>${w(c, x.title)}</h2><p>${w(c, x.text)}</p></div></li>`).join("")}</ol>`,
   /** Поворот: одна речь, свет идёт по словам вслед за чтением. */
-  "bv-turn": (c, s) => `<div class="bv-hold"><div class="bv-speech">${date(c, s)}${(s.cites ?? []).map((k, i) => `<p class="bv-loud"><em style="--a:${8 + i * 36}%;--b:${44 + i * 40}%">${c.lang === "ru" ? (i ? "" : "«") : i ? "" : "“"}${set(c.p.sources[k].text[c.lang], c.lang)}${i === s.cites!.length - 1 ? (c.lang === "ru" ? "»" : "”") : ""}</em></p>`).join("")}${by(c, s.cites![0])}</div></div>`,
+  "bv-turn": (c, s) => `<div class="bv-hold"><div class="bv-speech">${date(c, s)}${(s.cites ?? []).map((k, i) => `<p class="bv-loud"><em style="--a:${8 + i * 36}%;--b:${44 + i * 40}%">${set(`${i ? "" : opening(c.lang)}${i === s.cites!.length - 1 ? closed(c.p.sources[k].text[c.lang], c.lang) : c.p.sources[k].text[c.lang]}`, c.lang)}</em></p>`).join("")}${by(c, s.cites![0])}</div></div>`,
   /** Пури: лист фактов, строка за строкой. */
   "bv-facts": (c, s) => `<div class="bv-sheet"><div class="bv-lead"><h2 class="head">${w(c, s.title)}</h2><figure>${picture(c, s.media!, "(max-width: 1068px) 92vw, 560px")}${note(c, s.note)}</figure></div><dl>${rows(s.own).map((r) => `<div><dt>${w(c, r.label)}</dt><dd>${r.cite ? `<q>${quoted(c, r.cite)}</q>` : w(c, r.text)}</dd></div>`).join("")}</dl></div>`,
   /** Семейный снимок: взгляд подходит к сыну. */
@@ -55,7 +56,7 @@ export const blocks: Record<string, Block> = {
     return `<div class="bv-hold"><div class="bv-land"><figure>${picture(c, s.media!, "(max-width: 1068px) 100vw, 760px")}<svg viewBox="0 0 ${X} ${Y}" aria-hidden="true">${st.slice(1).map((_, i) => `<path d="${arc(i + 1)}" pathLength="1" style="--a:${pc(i + .62)};--b:${pc(i + 2)}"/>`).join("")}</svg>${st.map((q, i) => `<i style="left:${(q.at[0] * 100).toFixed(2)}%;top:${(q.at[1] * 100).toFixed(2)}%;${when(i)}"><b>${w(c, q.name)}</b></i>`).join("")}</figure></div><div class="bv-way"><h2 class="head">${w(c, s.title)}</h2><ol>${st.map((q, i) => `<li style="${when(i)}"><b>${w(c, q.year)}</b><h3>${w(c, q.name)}</h3><p>${w(c, q.text)}</p></li>`).join("")}</ol></div></div>`;
   },
   /** Слово из его речи 1869 года: во всю ширину, под ним сама строка. */
-  "bv-maha": (c, s) => `<div class="bv-hold"><p class="bv-vast" lang="${c.lang === "ru" ? "ru" : "sa-Latn"}">${w(c, s.title)}</p><div class="wrap narrow">${verse(c, s.cite!)}</div></div>`,
+  "bv-maha": (c, s) => `<div class="bv-hold"><p class="bv-vast" lang="${c.lang === "en" ? "sa-Latn" : c.lang}">${w(c, s.title)}</p><div class="wrap narrow">${verse(c, s.cite!)}</div></div>`,
   /** Пять мест той же речи: на iPhone листаются в сторону, на MacBook лежат рядом. */
   "bv-deck": (c, s) => `<div class="wrap bv-deck-head"><h2 class="head">${w(c, s.title)}</h2></div><ul class="bv-deck" tabindex="0" aria-label="${w(c, s.title)}">${(s.cites ?? []).map((k) => `<li><p>${quoted(c, k)}</p></li>`).join("")}</ul><div class="wrap bv-deck-foot">${read(c, s.own)}</div>`,
   /** Его супруга и слова Шрилы Прабхупады о доме, в котором он жил. */
@@ -63,7 +64,7 @@ export const blocks: Record<string, Block> = {
   /** Храм из его книги 1890 года. */
   "bv-temple": (c, s) => `<div class="wrap narrow rise">${verse(c, s.cite!)}</div><figure class="bv-tower"><div>${picture(c, s.media!, "(max-width: 734px) max(160vw, 132vh), 1100px")}</div>${note(c, s.note)}</figure>`,
   /** День в его песнях: небо идёт от ночи к вечеру, пока страницу листают. */
-  "bv-day": (c, s) => `<h2 class="head bv-sky-head">${w(c, s.title)}</h2>${(s.own!.hours as Hour[]).map((h, i) => `<div class="bv-hour" data-hour="${i}"><div class="rise"><p class="date">${w(c, h.label)}</p><p class="bv-sung" lang="bn-Latn">${esc(h.translit)}</p><p class="bv-sense">${c.lang === "ru" ? set(h.text.ru, "ru") : set(h.text.en, "en")}</p><p class="bv-from">${w(c, h.ref)}</p></div></div>`).join("")}`,
+  "bv-day": (c, s) => `<h2 class="head bv-sky-head">${w(c, s.title)}</h2>${(s.own!.hours as Hour[]).map((h, i) => `<div class="bv-hour" data-hour="${i}"><div class="rise"><p class="date">${w(c, h.label)}</p>${sung(c, h.translit, "p", "bv-sung", "bn", h.deva)}<p class="${c.lang === "bn" ? "bv-sung" : "bv-sense"}">${set(h.text[c.lang], c.lang)}</p><p class="bv-from">${w(c, h.ref)}</p></div></div>`).join("")}`,
   /** Отзывы: год крупно, рядом слова. */
   "bv-letters": (c, s) => `<div class="wrap"><h2 class="head">${w(c, s.title)}</h2><ol class="bv-letters">${rows(s.own).map((r) => `<li><b>${w(c, r.label)}</b><div class="rise">${verse(c, r.cite!)}</div></li>`).join("")}</ol></div>`,
   /** Подлинная запись лекции: слушать здесь же, полоса ведётся пальцем. */

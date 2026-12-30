@@ -4,7 +4,9 @@
   "code": "DhPRzD7JcT1",
   "title": {
    "en": "3:07",
-   "ru": "3:07"
+   "ru": "3:07",
+   "hi": "3:07",
+   "bn": "3:07"
   },
   "media": "devi-hibiscus"
  },
@@ -13,7 +15,9 @@
   "code": "DhPUuChsCk5",
   "title": {
    "en": "The whisper",
-   "ru": "Шёпот"
+   "ru": "Шёпот",
+   "hi": "फुसफुसाहट",
+   "bn": "ফিসফিস"
   },
   "media": "banyan"
  },
@@ -22,7 +26,9 @@
   "code": "DhPVNleB2PY",
   "title": {
    "en": "The box under the roots",
-   "ru": "Ящик под корнями"
+   "ru": "Ящик под корнями",
+   "hi": "जड़ों के नीचे सन्दूक",
+   "bn": "শিকড়ের নিচে সিন্দুক"
   },
   "media": "place"
  },
@@ -31,7 +37,9 @@
   "code": "DhQczcsvdWm",
   "title": {
    "en": "Ṭhākura Mohana",
-   "ru": "Тхакур Мохан"
+   "ru": "Тхакур Мохан",
+   "hi": "ठाकुर मोहन",
+   "bn": "ঠাকুর মোহন"
   },
   "media": "mohana-today"
  },
@@ -40,7 +48,9 @@
   "code": "DhSI1LWTSMc",
   "title": {
    "en": "This is Prauḍhā Māyā",
-   "ru": "Это Праудха Майя"
+   "ru": "Это Праудха Майя",
+   "hi": "ये प्रौढ़ा माया हैं",
+   "bn": "ইনি প্রৌঢ়ামায়া"
   },
   "media": "jananivasa"
  },
@@ -49,7 +59,9 @@
   "code": "DhUN6UCBrCR",
   "title": {
    "en": "White and red water",
-   "ru": "Белая и алая вода"
+   "ru": "Белая и алая вода",
+   "hi": "श्वेत और लाल जल",
+   "bn": "সাদা ও লাল জল"
   },
   "media": "devi-side"
  },
@@ -58,7 +70,9 @@
   "code": "DhW7wrlPpKQ",
   "title": {
    "en": "The fire and the śilā",
-   "ru": "Огонь и шила"
+   "ru": "Огонь и шила",
+   "hi": "अग्नि और शिला",
+   "bn": "অগ্নি ও শিলা"
   },
   "media": "shila"
  },
@@ -67,7 +81,9 @@
   "code": "DhbBXCGBa_4",
   "title": {
    "en": "The prophecy",
-   "ru": "Пророчество"
+   "ru": "Пророчество",
+   "hi": "भविष्यवाणी",
+   "bn": "ভবিষ্যদ্বাণী"
   },
   "media": "devi-front"
  },
@@ -76,7 +92,9 @@
   "code": "DhcwESmh_Aa",
   "title": {
    "en": "Two Gopālas",
-   "ru": "Два Гопала"
+   "ru": "Два Гопала",
+   "hi": "दो गोपाल",
+   "bn": "দুই গোপাল"
   },
   "media": "madana-gopala"
  }

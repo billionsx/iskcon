@@ -3,7 +3,8 @@
  * Снимки подлинные: лица не раскрашены, не дорисованы и не оживлены, движется только рамка.
  */
 import type { Words } from "../heads";
-import { by, date, esc, picture, quoted, set, verse, w, type Block } from "../kit";
+import { by, date, picture, quoted, set, sung, verse, w, type Block } from "../kit";
+import { closed, opening } from "../../langs";
 import { door, free, lines, loose, note, rows, sentences } from "./babajis";
 
 interface Item { id: string; label: Words; text: Words; to?: string; cite?: string }
@@ -20,19 +21,19 @@ export const blocks: Record<string, Block> = {
   /** Киртан: строки качаются навстречу друг другу, как в танце. */
   "jd-dance": (c, s) => {
     const [lion, ...rest] = s.cites!, tears = rest.pop()!, bn = (s.own?.bn ?? []) as string[];
-    return `<div class="wrap narrow">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2><div class="rise jd-gap">${verse(c, lion)}</div></div><div class="jd-sway">${rest.map((k, i) => `<div><p lang="bn-Latn">${bn[i].split("\n").map((x) => `<span>${esc(x)}</span>`).join(" ")}</p><p class="big">${quoted(c, k)}</p></div>`).join("")}<div class="jd-sung">${by(c, rest[0])}</div></div><div class="wrap narrow rise">${verse(c, tears)}</div>`;
+    return `<div class="wrap narrow">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2><div class="rise jd-gap">${verse(c, lion)}</div></div><div class="jd-sway">${rest.map((k, i) => `<div>${sung(c, bn[i])}<p class="big">${quoted(c, k)}</p></div>`).join("")}<div class="jd-sung">${by(c, rest[0])}</div></div><div class="wrap narrow rise">${verse(c, tears)}</div>`;
   },
   /** Переправа: лодка идёт по реке вслед за прокруткой. */
   "jd-boats": (c, s) => `<figure class="jd-water"><div>${picture(c, s.media!, "(max-width: 734px) 230vw, 125vw")}</div></figure><div class="jd-bank"><div>${date(c, s)}<h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p>${s.note ? `<p class="jd-note">${w(c, s.note)}</p>` : ""}</div><div class="rise">${verse(c, s.cite!)}</div></div>`,
   /** Место явления: храм светлеет, пока о нём читают. */
   "jd-lustre": (c, s) => `<div class="jd-light"><figure>${picture(c, s.media!, "(max-width: 734px) 100vw, max(50vw, 100vh)")}${note(c, s.note)}</figure><div><h2 class="head">${w(c, s.title)}</h2>${s.cites!.map((k) => `<div class="rise">${verse(c, k)}</div>`).join("")}</div></div>`,
   /** Пранама: четыре строки санскрита и их смысл. */
-  "jd-pranama": (c, s) => `<div class="wrap jd-bow"><p lang="sa-Latn">${((s.own?.sa ?? []) as string[]).map((x) => `<span>${esc(x)}</span>`).join(" ")}</p><div class="rise">${verse(c, s.cite!)}</div></div>`,
+  "jd-pranama": (c, s) => `<div class="wrap jd-bow">${sung(c, ((s.own?.sa ?? []) as string[]).join("\n"), "p", "", "sa", ((s.own?.script ?? {}) as Record<string, string>)[c.lang])}<div class="rise">${verse(c, s.cite!)}</div></div>`,
   /** Огород: руки и уста, две строки одной фразы сходятся. */
   "jd-garden": (c, s) => {
-    const [hands, garden] = s.cites!, h = (s.own?.halves ?? []) as Words[], l = c.lang, ru = l === "ru";
+    const [hands, garden] = s.cites!, h = (s.own?.halves ?? []) as Words[], l = c.lang;
     if (h.map((x) => x[l]).join(" ") !== c.p.sources[hands].text[l]) throw new Error("jd-garden: половины не складываются в цитату");
-    return `<div class="wrap narrow"><h2 class="head">${w(c, s.title)}</h2><p class="lead">${loose(w(c, s.text))}</p></div><blockquote class="jd-both"><p><span>${set((ru ? "«" : "“") + h[0][l], l)}</span> <span>${set(ru ? h[1][l].replace(/\.$/, "».") : h[1][l] + "”", l)}</span></p>${by(c, hands)}</blockquote><div class="wrap narrow rise jd-far">${verse(c, garden)}</div>`;
+    return `<div class="wrap narrow"><h2 class="head">${w(c, s.title)}</h2><p class="lead">${loose(w(c, s.text))}</p></div><blockquote class="jd-both"><p><span>${set(opening(l) + h[0][l], l)}</span> <span>${set(closed(h[1][l], l), l)}</span></p>${by(c, hands)}</blockquote><div class="wrap narrow rise jd-far">${verse(c, garden)}</div>`;
   },
   /** Ачарьи после него: три портрета, каждый ведёт на свою страницу. */
   "jd-line": (c, s) => `<div class="wrap"><div class="jd-top"><h2 class="head">${w(c, s.title)}</h2></div><ul class="jd-three">${rows(s.own).map((r, i) => `<li><a href="${door(r.slug!, c.lang)}">${picture(c, s.pics![i], "(max-width: 734px) 110vw, 36vw")}<h3>${loose(w(c, r.label))}</h3><p>${w(c, r.text)}</p></a></li>`).join("")}</ul><div class="rise jd-top">${verse(c, s.cite!)}</div></div>`,

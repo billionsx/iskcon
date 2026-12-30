@@ -5,6 +5,7 @@
  */
 import type { Words } from "../heads";
 import { by, date, esc, picture, quoted, set, verse, w, widthsOf, type Block, type Ctx, type Scene } from "../kit";
+import { closed, near, opening } from "../../langs";
 import people from "../content/bhaktisiddhanta/disciples.json";
 import maths from "../content/bhaktisiddhanta/maths.json";
 import branches from "../content/bhaktisiddhanta/branches.json";
@@ -17,13 +18,13 @@ const rows = (o?: Record<string, unknown>) => (o?.rows ?? []) as Row[];
 const lines = (c: Ctx, t?: Words) => (t ? t[c.lang].split("\n").map((x) => `<span>${set(x, c.lang)}</span>`).join(" ") : "");
 const note = (c: Ctx, t?: Words) => (t ? `<figcaption>${w(c, t)}</figcaption>` : "");
 const biggest = (c: Ctx, id: string) => `${c.base}/${id}-${widthsOf(c.p.media[id]).pop()}.webp`;
-const SAY = { was: { en: "Name before", ru: "Прежнее имя" }, src: { en: "Source", ru: "Источник" }, founder: { en: "Founder", ru: "Основатель" }, founders: { en: "Founders", ru: "Основатели" }, after: { en: "After him", ru: "После него" }, line: { en: "Ācāryas", ru: "Ачарьи" } } satisfies Record<string, Words>;
+const SAY = { was: { en: "Name before", ru: "Прежнее имя", hi: "पहले का नाम", bn: "আগের নাম" }, src: { en: "Source", ru: "Источник", hi: "स्रोत", bn: "সূত্র" }, founder: { en: "Founder", ru: "Основатель", hi: "संस्थापक", bn: "প্রতিষ্ঠাতা" }, founders: { en: "Founders", ru: "Основатели", hi: "संस्थापक", bn: "প্রতিষ্ঠাতা" }, after: { en: "After him", ru: "После него", hi: "उनके बाद", bn: "তাঁর পরে" }, line: { en: "Ācāryas", ru: "Ачарьи", hi: "आचार्य", bn: "আচার্য" }, photo: { en: "Photo", ru: "Фото", hi: "फ़ोटो", bn: "ছবি" }, cut: { en: "cropped", ru: "кадрировано", hi: "काटी हुई", bn: "ছাঁটা" } } satisfies Record<string, Words>;
 /** Подпись под сегодняшним снимком: что на нём, чей он и по какой лицензии открыт. */
-const credit = (c: Ctx, s: Scene) => { const p = s.own!.photo as Photo, ru = c.lang === "ru"; return `<figcaption>${w(c, s.note)} <span class="bs-credit">${ru ? "Фото" : "Photo"}: <a href="${p.href}" target="_blank" rel="license noopener noreferrer">${esc(p.name)}, ${esc(p.type).replace(/ /g, "\u00a0")}</a>, ${ru ? "кадрировано" : "cropped"}</span></figcaption>`; };
+const credit = (c: Ctx, s: Scene) => { const p = s.own!.photo as Photo; return `<figcaption>${w(c, s.note)} <span class="bs-credit">${w(c, SAY.photo)}: <a href="${p.href}" target="_blank" rel="license noopener noreferrer">${esc(p.name)}, ${esc(p.type).replace(/ /g, "\u00a0")}</a>, ${w(c, SAY.cut)}</span></figcaption>`; };
 /** Письмо по словам: каждое загорается в свой черёд. Главные слова остаются золотыми. */
 const letter = (c: Ctx, k: string) => {
-  const q = c.p.sources[k], ru = c.lang === "ru", t = q.text[c.lang], hot = q.key![c.lang], i = t.indexOf(hot), cut = (x: string, on = false) => set(x, c.lang).split(" ").filter(Boolean).map((v) => ({ v, on }));
-  const all = [...cut((ru ? "«" : "“") + t.slice(0, i).trim()), ...cut(hot, true), ...cut(t.slice(i + hot.length).trim().replace(/\.$/, ru ? "»." : ".”"))], n = all.length;
+  const q = c.p.sources[k], t = q.text[c.lang], hot = q.key![c.lang], i = t.indexOf(hot), cut = (x: string, on = false) => set(x, c.lang).split(" ").filter(Boolean).map((v) => ({ v, on }));
+  const all = [...cut(opening(c.lang) + t.slice(0, i).trim()), ...cut(hot, true), ...cut(closed(t.slice(i + hot.length).trim(), c.lang))], n = all.length;
   return all.map((x, j) => `<span${x.on ? ' class="hot"' : ""} style="--a:${(18 + (j / n) * 42).toFixed(1)}%;--b:${(24 + (j / n) * 42).toFixed(1)}%">${x.v}</span>`).join(" ").replace(/<\/span> <span[^>]*>,/g, ",</span>");
 };
 const books = people.sources as Record<string, Words>;
@@ -60,7 +61,7 @@ export const blocks: Record<string, Block> = {
   /** Йогапитха: взгляд поднимается от входа к вершине. */
   "bs-yoga": (c, s) => `<div class="bs-birth"><figure><div class="bs-up">${picture(c, s.media!, "(max-width: 734px) max(200vw, 130vh), 1200px")}</div>${credit(c, s)}</figure><div class="bs-spire">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p></div><dl class="bs-built">${rows(s.own).map((r) => `<div><dt>${w(c, r.label)}</dt><dd>${w(c, r.text)}</dd></div>`).join("")}</dl><p class="bs-note bs-origin">${w(c, s.own!.from as Words)}</p></div>`,
   /** Письмо: слова загораются одно за другим. */
-  "bs-letter": (c, s) => `<div class="bs-mail">${date(c, s)}<h2 class="tale">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p><blockquote><p>${letter(c, s.cite!)}</p>${by(c, s.cite!)}</blockquote><p class="lead bs-since">${w(c, s.note)}</p><p><a class="pill quiet" href="${c.lang === "ru" ? "/ru/movement" : "/movement"}">${w(c, s.play)}</a></p></div>`,
+  "bs-letter": (c, s) => `<div class="bs-mail">${date(c, s)}<h2 class="tale">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p><blockquote><p>${letter(c, s.cite!)}</p>${by(c, s.cite!)}</blockquote><p class="lead bs-since">${w(c, s.note)}</p><p><a class="pill quiet" href="${near(c.lang, "/movement")}">${w(c, s.play)}</a></p></div>`,
   /** Шестьдесят четыре: число и края, под ними весь список. */
   "bs-places": (c, s) => `<div class="wrap"><div class="bs-count"><h2><b>${w(c, s.title)}</b> <span>${w(c, s.text)}</span></h2></div><details class="bs-all"><summary><span class="pill quiet">${w(c, s.play)}</span></summary><div class="bs-lands">${maths.map((x) => `<section><h3>${w(c, x.land)}</h3><ul>${x.list.map((m) => `<li><span>${w(c, m.name)}${m.where ? `<small>${w(c, m.where)}</small>` : ""}</span>${m.year ? `<i>${m.year}</i>` : ""}</li>`).join("")}</ul></section>`).join("")}</div></details></div>`,
   /** Автомобиль: взгляд подходит к нему. */
@@ -72,8 +73,8 @@ export const blocks: Record<string, Block> = {
   },
   /** Последние наставления: строки сходятся с двух сторон в одну. */
   "bs-last": (c, s) => {
-    const q = c.p.sources[s.cite!], t = q.text[c.lang].replace(/\.$/, ""), k = q.key![c.lang], i = t.indexOf(k), j = t.indexOf(":"), ru = c.lang === "ru";
-    const parts = [(ru ? "«" : "“") + t.slice(0, i).trim(), k, t.slice(i + k.length, j + 1).trim(), t.slice(j + 1).trim() + (ru ? "»." : ".”")];
+    const q = c.p.sources[s.cite!], t = q.text[c.lang], k = q.key![c.lang], i = t.indexOf(k), j = t.indexOf(":");
+    const parts = [opening(c.lang) + t.slice(0, i).trim(), k, t.slice(i + k.length, j + 1).trim(), closed(t.slice(j + 1).trim(), c.lang)];
     return `<div class="bs-hold"><blockquote><p>${parts.map((x, n) => `<span${n === 1 ? ' class="hot"' : ""}>${set(x, c.lang)}</span>`).join(" ")}</p>${by(c, s.cite!)}</blockquote></div>`;
   },
   /** Ученики по годам. */

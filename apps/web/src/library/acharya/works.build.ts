@@ -1,9 +1,10 @@
-/** Обвязка страниц трудов на двух языках: меню, подвал, вид. Зовётся из vite.config.ts при каждой сборке; середину ставит воркер (works.ts). Сверяет сам список. */
+/** Обвязка страниц трудов на всех языках: меню, подвал, вид. Зовётся из vite.config.ts при каждой сборке; середину ставит воркер (works.ts). Сверяет сам список. */
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { footBar, globalBar, localBar, nextBar, type Menu } from "../../dhama/menu/menu";
 import texts from "./texts.json";
+import { missing } from "./native";
 import { ACHARYAS, KINDS, MARK, WORKS, type Text } from "./works";
 
 /** Что не так в works.json. */
@@ -22,7 +23,7 @@ export function check(): string[] {
   for (const [k, t] of Object.entries(T)) if ((t.ru && t.ru.length !== (t.bn ?? t.iast)?.length) || (t.proseRu && t.proseRu.length !== t.prose?.length) || (t.notesRu && t.notesRu.length !== t.notes?.length)) bad.push(`${k}: русский текст и подлинник не поровну`);
   for (const [k, t] of Object.entries(T)) if ([t.say, t.sing].some((v) => v && v.length !== t.prose?.filter((x) => /^[=~] /.test(x)).length)) bad.push(`${k}: сутр и их звучания не поровну`);
   for (const [k, t] of Object.entries(T)) if (t.bn && ((t.iast && t.bn.length !== t.iast.length) || (t.cyr && t.bn.length !== t.cyr.length))) bad.push(`${k}: строф бенгальским письмом и в передаче не поровну`);
-  return bad;
+  return [...bad, ...missing(WORKS)];
 }
 export function build(root: string, out: string | null): void {
   const bad = check(); if (bad.length) throw new Error(`Список трудов двух ачарьев не принят:\n  ${bad.join("\n  ")}`); if (!out) return;
