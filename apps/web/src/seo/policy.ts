@@ -50,8 +50,8 @@ export function robots(request: Request, res: Response): Response {
   if (open || (own && /^\/(robots\.txt|sitemap[\w-]*\.xml)$/.test(url.pathname))) out.headers.delete("X-Robots-Tag"); else out.headers.set("X-Robots-Tag", CLOSED);
   if (!html || !res.body) return out;
   const look = new HTMLRewriter()
-    .on('meta[name="robots"]', { element(el: Element) { el.setAttribute("content", open ? OPEN : CLOSED); } })
-    .on('meta[name="googlebot"]', { element(el: Element) { el.remove(); } });
+    .on('meta[name="robots"]', { element(el) { el.setAttribute("content", open ? OPEN : CLOSED); } })
+    .on('meta[name="googlebot"]', { element(el) { el.remove(); } });
   if (open) dress(look, url.pathname === "/mahabhava" ? "/" : url.pathname, hint);
   return look.transform(out);
 }

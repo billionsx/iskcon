@@ -1,0 +1,10 @@
+python3 okean.py kind=greatloop scr=d n=0-180 out=oc/greatloop-d ss=1.15 th=4 f=1
+python3 okean.py kind=waveloop scr=m n=0-180 out=oc/waveloop-m ss=1.15 th=4 f=1
+python3 okean.py kind=great scr=d n=0-150 out=oc/great-d ss=1.15 th=4 f=1
+python3 okean.py kind=wave scr=m n=0-150 out=oc/wave-m ss=1.15 th=4 f=1
+python3 okean.py kind=waveloop scr=d n=0-180 out=oc/waveloop-d ss=1.15 th=4 f=1
+python3 okean.py kind=greatloop scr=m n=0-180 out=oc/greatloop-m ss=1.15 th=4 f=1
+python3 okean.py kind=wave scr=d n=0-150 out=oc/wave-d ss=1.15 th=4 f=1
+python3 okean.py kind=great scr=m n=0-150 out=oc/great-m ss=1.15 th=4 f=1
+python3 okean.py kind=calm scr=d n=0-240 out=oc/twin-d ss=1.2 th=4 sun=0 tw=1 f=1
+python3 okean.py kind=calm scr=m n=0-240 out=oc/twin-m ss=1.2 th=4 sun=0 tw=1 f=1
