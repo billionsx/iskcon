@@ -71,3 +71,6 @@ const knit = (s: string): string => {
 export const hotIn = (text: string, key?: string): string | undefined => key
   ? text.match(new RegExp(key.split(/[\s\u00a0]+/).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[\\s\\u00a0]+").replace(/-/g, "[-\\u2011]").replace(/\\[\])]/g, "\\u2060*$&")))?.[0]
   : undefined;
+
+/** Буквы строки для набора по дуге: [знак, его место]. На хинди и бенгали слог с лигатурой, огласовкой и чандрабинду — один знак: врозь они рассыпаются. */
+export const clusters = (s: string): [string, number][] => [...s.matchAll(/(?:[\u0915-\u0939\u0958-\u095f\u0995-\u09b9\u09dc-\u09df][\u093c\u09bc]?[\u094d\u09cd][\u200c\u200d]?)*[\s\S][\u0300-\u036f\u0900-\u0903\u093a-\u094f\u0951-\u0957\u0962\u0963\u0981-\u0983\u09bc\u09be-\u09cd\u09d7\u200c\u200d]*/gu)].map((m) => [m[0], m.index]);
