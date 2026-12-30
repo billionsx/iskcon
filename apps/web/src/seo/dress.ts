@@ -69,12 +69,13 @@ function graph(path: string, s: Seen, way0?: Hint["way"]): Ld {
 
 /** Ставит шапку на страницу по её адресу. hint — что о своём месте знает библиотека. */
 export function dress(look: HTMLRewriter, path: string, hint: Hint): void {
-  const seen: Seen = { title: "", about: "", image: "" }, twins = hint.twins ?? twinsOf(path), first = twins.en ?? Object.values(twins)[0], drop = { element(el: Element) { el.remove(); } };
-  const { t } = split(path), ogs = Object.keys(twins).map((x) => Object.values(LANGS).find((y) => y.tag === x)!.og), take = (k: keyof Seen) => ({ element(el: Element) { seen[k] ||= un(el.getAttribute("content") ?? ""); } });
+  type Handler = Parameters<HTMLRewriter["on"]>[1];
+  const seen: Seen = { title: "", about: "", image: "" }, twins = hint.twins ?? twinsOf(path), first = twins.en ?? Object.values(twins)[0], drop: Handler = { element(el) { el.remove(); } };
+  const { t } = split(path), ogs = Object.keys(twins).map((x) => Object.values(LANGS).find((y) => y.tag === x)!.og), take = (k: keyof Seen): Handler => ({ element(el) { seen[k] ||= un(el.getAttribute("content") ?? ""); } });
   look.on("head > title", { text(x: { text: string }) { seen.title += x.text; } })
     .on('meta[name="description"]', take("about")).on('meta[property="og:image"]', take("image"))
     .on('link[rel="canonical"]', drop).on("link[hreflang]", drop).on('meta[property^="og:locale"]', drop).on('meta[property^="og:image:"]', drop)
-    .on("head", { element(el: Element) { (el as unknown as { onEndTag(f: (end: { before(s: string, o: { html: boolean }): void }) => void): void }).onEndTag((end) => {
+    .on("head", { element(el) { el.onEndTag((end) => {
       seen.title = un(seen.title).trim();
       const langs = Object.entries(twins).length > 1 ? [...Object.entries(twins), ["x-default", first]] : [];
       end.before([
