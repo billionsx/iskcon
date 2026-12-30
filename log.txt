@@ -1,0 +1,64 @@
+
+══ /ru/bhaktivinoda 390 · экранов 51.7 · находок 14 · 57 с
+  слова на словах: 2
+    b-bv-ages > H2 ×3 | Учитель + Магистрат
+    b-bv-ages > P ×3 | В семь лет он поступил в колледж в Кришнанагар + Он преподавал в Каттаке, Бхадраке и Миднапуре.
+  предлог в конце строки: 1
+    b-bv-wife > P ×1 | «Шрила Бхактивинода Тхакур был / семейным человеком и занимал / важный государственный / пост, но это не помеш
+  снимок мягкий: 1
+    /media/persona/bhaktivinoda/temple-640.webp ×1 | bv-tower > IMG 0.58
+  пустота: 10
+    после «На снимке место явления сегодня.» ×1 | 1314 точек, дальше «b-bv-ages > PICTURE»
+    после «В семь лет он поступил в колледж в Кришнанагар» ×1 | 4512 точек, дальше «b-bv-road > PICTURE»
+    после «Лондон» ×1 | 1365 точек, дальше «Динаджпур»
+    после «абзац 246» ×1 | 1097 точек, дальше «Махабхава»
+    после «Динаджпур» ×1 | 318 точек, дальше «Из речи 1869 года»
+    после «Будущий Шрила Бхактисиддханта Сарасвати Тхакур» ×1 | 1245 точек, дальше «bv-near > PICTURE»
+    после «Слова, которые он услышал во сне в Таракешваре» ×1 | 2145 точек, дальше «Баллал‑дигхи»
+    после ««Кальяна‑калпатару» · Уччхваса» ×1 | 420 точек, дальше «Рассвет»
+    после ««Гитавали» · Арунодая‑киртана · песня 2» ×1 | 458 точек, дальше «Полдень»
+    после ««Гитавали» · Бхога‑арати» ×1 | 458 точек, дальше «Вечер»
+
+══ /ru/bhaktisiddhanta 390 · экранов 48.2 · находок 12 · 48 с
+  буквы вне таблицы: 2
+    b-bs-vow > SPAN 50.700001/50.700001 -2.2815 ×4 | 1
+    b-bs-places > B 241.800003/207.948013 -10.881001 ×1 | 64
+  слова на словах: 1
+    b-bs-places > B ×1 | 64 + матха за восемнадцать лет, от Маяпура до Лондо
+  скобка в конце строки: 1
+    b-bs-one > P ×2 | «В том мире нет / разницы между „твоим“ / учителем и „моим“ / учителем: там говорить / о славе „моего“ учителя
+  снимок мягкий: 4
+    /media/persona/bhaktisiddhanta/child-623.webp ×1 | bs-ride > IMG 0.91
+    /media/persona/bhaktisiddhanta/feet-640.webp ×1 | b-bs-feet > IMG 0.60
+    /media/persona/bhaktisiddhanta/yoga-960.webp ×1 | b-bs-yoga > IMG 0.89
+    /media/persona/bhaktisiddhanta/samadhi-640.webp ×1 | bs-samadhi > IMG 0.80
+  мала для пальца: 4
+    b-bs-feet > A ×1 | 142x15 Rajku6070, CC BY‑SA 3.0
+    b-bs-yoga > A ×1 | 153x15 Amitabha Gupta, CC BY 4.0
+    bs-matha > A ×1 | 153x15 Amitabha Gupta, CC BY 4.0
+    bs-samadhi > A ×1 | 153x15 Amitabha Gupta, CC BY 4.0
+
+══ /ru/gaurakishora-das-babaji 390 · экранов 25.4 · находок 4 · 27 с
+  предлог в конце строки: 1
+    b-gk-days > P ×1 | «Сначала я должен / спросить Шри Чайтанью / Махапрабху, могу ли я / оказать тебе милость».
+  снимок мягкий: 1
+    /media/persona/gaurakishora-dasa-babaji/ferry-960.webp ×1 | b-gk-river > IMG 0.87
+  пустота: 2
+    после «Вриндаван» ×1 | 2220 точек, дальше «b-gk-river > PICTURE»
+    после «b-gk-river > PICTURE» ×1 | 380 точек, дальше «Что ему дарили и куда это уходило.»
+
+══ /ru/praudha-maya 390 · экранов 35.7 · находок 11 · 39 с
+  буквы вне таблицы: 1
+    b-night > clock 152.100006/149.058014 -6.8445 ×1 | 3:07
+  снимок мягкий: 7
+    /media/persona/praudha-maya/old-temple-960.webp ×1 | b-vision > IMG 0.83
+    /media/persona/praudha-maya/mayapur-3-tall-640.webp ×1 | b-film > IMG 0.84
+    /media/persona/praudha-maya/banyan-night-960.webp ×1 | b-vision > IMG 0.83
+    /media/persona/praudha-maya/devi-hibiscus-960.webp ×1 | b-vision > IMG 0.83
+    /media/persona/praudha-maya/navadvipa-1440.webp ×1 | b-map > IMG 0.82
+    /media/persona/praudha-maya/devi-found-960.webp ×1 | b-vision > IMG 0.83
+    /media/persona/praudha-maya/devi-side-960.webp ×1 | b-vision > IMG 0.83
+  пустота: 3
+    после «На берегу Багдеви, рядом с домом Джаганнатхи М» ×1 | 2964 точек, дальше «b-film > IMG»
+    после «Её слова, о которых они забыли» ×1 | 1089 точек, дальше «b-map > PICTURE»
+    после «Запись идёт на экране телефона» ×1 | 676 точек, дальше «b-birth > PICTURE»
