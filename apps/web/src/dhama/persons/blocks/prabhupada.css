@@ -198,7 +198,7 @@
 .lf-marks span { position: absolute; transform: translateX(-50%); } .lf-marks span:first-child { transform: none; margin-left: -4px; } .lf-marks span:last-child { transform: translateX(-100%); margin-left: 4px; }
 .lf-year { min-height: 60svh; }
 .lf-head { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; margin-top: 20px; }
-.lf-head h3 { text-align: center; font-family: var(--display); font-weight: 600; font-size: var(--t-figure); line-height: var(--l-figure); letter-spacing: var(--k-figure); font-variant-numeric: tabular-nums; }   /* год здесь картина */
+.lf-head h3 { text-align: center; font-family: var(--display); font-weight: 600; font-size: min(24vw, var(--t-figure)); line-height: var(--l-figure); letter-spacing: var(--k-figure); font-variant-numeric: tabular-nums; }   /* год здесь картина */
 .lf-head button { width: 44px; height: 44px; border-radius: 50%; background: var(--plate); display: grid; place-items: center; } .lf-head button:disabled { opacity: .3; }
 .lf-head svg { width: 20px; }
 .lf-sum { text-align: center; font-family: var(--text); font-weight: 400; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); margin-top: 10px; text-wrap: balance; }

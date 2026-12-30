@@ -28,7 +28,7 @@ export interface Ctx { p: Persona; lang: Lang; base: string; ui: (k: string) => 
 
 export const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** Имена этой страницы и «до сих пор» строкой не рвутся; местоимение стоит при своём глаголе. */
-const whole = (s: string) => s.replace(/Картик (?=Чандр)/g, "Картик\u00a0").replace(/Kartik (?=Chandra)/g, "Kartik\u00a0").replace(/сих (?=пор)/g, "сих\u00a0")
+export const whole = (s: string) => s.replace(/Картик (?=Чандр)/g, "Картик\u00a0").replace(/Kartik (?=Chandra)/g, "Kartik\u00a0").replace(/сих (?=пор)/g, "сих\u00a0")
   .replace(/(т[ьи]) (её|его|их|ей|ему|им)\u00a0(?=(?:в|на|с|к|у|из|от|за)\u00a0)/g, "$1\u00a0$2 ").replace(/(^|\s)([Oo]f|[Aa]s) (?=[A-ZĀĪŚṚṬḌṆ])/g, "$1$2\u00a0");   // «предложить её / в тех местах», «of Māyāpur»
 /** Набор по тем же правилам, что в презентации: ../type.ts. */
 export const set = (s: string, lang: Lang): string => esc(whole(typeset(s, lang === "en")));
@@ -51,11 +51,13 @@ export const widthsOf = (m: Media): number[] => { const all = WIDTHS.filter((x) 
 export const filled = (m: Media, w: number, box: number, unit = "vw"): string => `${Math.ceil(w * Math.max(1, (m.w ?? 1) / (m.h ?? 1) / box))}${unit}`;
 /** То же для рамки во весь экран высотой: снимок не уже экрана и не ниже его. */
 export const cover = (m: Media, high = 100): string => `max(100vw, ${Math.ceil(((m.w ?? 1) / (m.h ?? 1)) * high)}vh)`;
+/** Safari не понимает max() в sizes, если им начинается список: «не уже 160vw и не ниже 132vh» расписывается условиями. */
+const plain = (sizes: string): string => sizes.replace(/(^|, )(\([^()]*\) )?max\((\d+)vw, (\d+)vh\)/g, (_, a, on = "", x, y) => `${a}${on ? on.trim() + " and " : ""}(max-aspect-ratio: ${y}/${x}) ${y}vh, ${on}${x}vw`);
 /** Снимок: размеры известны заранее, поэтому страница не прыгает; браузер сам берёт нужную ширину. */
 export function picture(c: Ctx, id: string, sizes: string, o: { eager?: boolean; cls?: string; tall?: string } = {}): string {
   const m = c.p.media[id], ws = widthsOf(m), set_ = ws.map((x) => `${src(c, id, x, "webp")} ${x}w`).join(", ");
-  const t = o.tall ? c.p.media[o.tall] : null, tall = t && o.tall ? `<source media="(max-aspect-ratio: 4/5)" srcset="${widthsOf(t).map((x) => `${src(c, o.tall!, x, "webp")} ${x}w`).join(", ")}" sizes="max(120vw, 92vh)" width="${t.w}" height="${t.h}">` : "";
-  return `<picture${o.cls ? ` class="${o.cls}"` : ""}>${tall}<img src="${src(c, id, ws[Math.min(1, ws.length - 1)], "webp")}" srcset="${set_}" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${m.alt ? esc(m.alt[c.lang]) : ""}"${m.focus ? ` style="object-position:${m.focus}"` : ""} ${o.eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></picture>`;
+  const t = o.tall ? c.p.media[o.tall] : null, tall = t && o.tall ? `<source media="(max-aspect-ratio: 4/5)" srcset="${widthsOf(t).map((x) => `${src(c, o.tall!, x, "webp")} ${x}w`).join(", ")}" sizes="${plain("max(120vw, 92vh)")}" width="${t.w}" height="${t.h}">` : "";
+  return `<picture${o.cls ? ` class="${o.cls}"` : ""}>${tall}<img src="${src(c, id, ws[Math.min(1, ws.length - 1)], "webp")}" srcset="${set_}" sizes="${plain(sizes)}" width="${m.w}" height="${m.h}" alt="${m.alt ? esc(m.alt[c.lang]) : ""}"${m.focus ? ` style="object-position:${m.focus}"` : ""} ${o.eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></picture>`;
 }
 const film = (c: Ctx, id: string, o: { sound?: boolean; once?: boolean } = {}) => { const m = c.p.media[id]; return `<video data-src="${c.base}/${id}.mp4" poster="${c.base}/${id}.webp" width="${m.w}" height="${m.h}" muted${o.once ? "" : " loop"} playsinline preload="none"${o.sound ? " data-sound" : ""}></video>`; };
 
