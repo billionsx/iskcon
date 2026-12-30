@@ -696,7 +696,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     if (s.as && ((): boolean => { switch (s.as) {   // виды блоков apple.com: каждой теме свой
       case "tile": case "tiles": if (s.t === "rail") { out.push(<HomeTiles key={i} images={s.images} caps={s.caps} />); return true; } break;
       case "bento": out.push(nums(`${i}n`, true)); tone = "ab-grey"; return true;
-      case "trio": if (s.t === "wave") { out.push(<Wave key={i} s={s} rest={<Trio s={s} />} />); if (s.proofs) out.push(<QuoteCards key={`${i}p`} items={s.proofs} k={kit} />); return true; } break;
+      case "trio": if (s.t === "wave") { out.push(<Wave key={i} s={s} rest={<Trio s={s} />} />); if (s.proofs?.length) out.push(<QuoteCards key={`${i}p`} items={s.proofs} k={kit} />); return true; } break;
       case "head": if (s.t === "chapter") { head = { title: s.title, lead: s.lead, ch: typo(chapterOf(s.title)) }; return true; } break;
       case "shelf": if (s.t === "aside") { out.push(<Shelf key={i} s={s} head={head} k={kit} />); head = null; return true; } break;
       case "highlights": if (s.t === "rail") { out.push(<Highlights key={i} images={s.images} caps={s.caps} head={head} />); head = null; return true; } break;
@@ -705,7 +705,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
       case "banner": if (s.t === "saying") { out.push(<Banner key={i} s={s} />); tone = "ab-white"; return true; } break;
       case "statement": case "split": case "wipe": case "call": if (s.t === "bridge") { out.push(<Phrase key={i} text={s.say} as={s.as} ch={s.title} part={s.n} />); return true; } break;
     } return false; })()) {
-      if (!home && s.proofs && s.as !== "trio") out.push(<QuoteCards key={`${i}q`} items={s.proofs} k={kit} />);   // на странице части стихи под блоком остаются все
+      if (!home && s.proofs?.length && s.as !== "trio") out.push(<QuoteCards key={`${i}q`} items={s.proofs} k={kit} />);   // на странице части стихи под блоком остаются все
       if (!home) { shade = SHADE[s.as] ?? ""; led = false; } return;
     }
     if (s.mark && part) out.push(<div key={`${i}m`} className="mds-mark" data-ch={s.mark} />);
@@ -713,7 +713,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     const cls = "mds-scene" + (tight ? " mds-tight" : "");
     afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road" && s.t !== "vision" && s.t !== "travels" && s.t !== "tide" && s.t !== "bridge" && s.t !== "nums" && s.t !== "verses" && s.t !== "beyond" && s.t !== "more" && s.t !== "enter" && !LIFE.has(s.t) && !PASSAGE.has(s.t);
     if (s.proofs) afterChapter = false;
-    const proofs = s.proofs ? <Proofs key={`${i}p`} items={s.proofs} center={s.t === "quote"} narrow={s.t === "text"} icons={extras.icons} /> : null;
+    const proofs = s.proofs?.length ? <Proofs key={`${i}p`} items={s.proofs} center={s.t === "quote"} narrow={s.t === "text"} icons={extras.icons} /> : null;
     switch (s.t) {
       case "path":
         if (s.steps.length > 9) out.push(<BhaktiPath key={i} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />);
