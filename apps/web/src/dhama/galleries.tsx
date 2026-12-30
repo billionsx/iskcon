@@ -21,8 +21,8 @@ const vars = (o: Record<string, string | number>) => o as unknown as CSSProperti
 /** Снимок: телефон сам берёт копию под свою плотность экрана. whole — снимок стоит во всю колонку: Маку предложена и копия до 2560 точек, если исходник её даёт. */
 export function Pic({ src, alt = "", sizes = "100vw", eager, whole }: { src: string; alt?: string; sizes?: string; eager?: boolean; whole?: boolean }) {
   const d = sizeOf(src); const a = lite(src), b = sharp(src); const w = d ? Math.min(d[0], d[1] >= d[0] ? 1280 : 1920) : 1280; const el = useRef<HTMLImageElement>(null), ar = d ? d[0] / d[1] : 0;
-  /* Рамка меряется до загрузки: широкий кадр в высокой рамке обрезан по бокам, и копию он берёт по высоте рамки, а не по её ширине. Без этого 47 снимков истории стояли мягкими. */
-  useLayoutEffect(() => { const i = el.current; if (!i || !ar) return; const need = Math.ceil(getComputedStyle(i).objectFit === "cover" ? Math.max(i.offsetWidth, i.offsetHeight * ar) : i.offsetWidth); if (need > 24) i.sizes = `${need}px`; }, [src, ar]);
+  /* Рамка меряется до загрузки: широкий кадр в высокой рамке обрезан по бокам, и копию он берёт по высоте рамки, а не по её ширине. Без этого 47 снимков истории стояли мягкими. На iPhone хватает двойной чёткости, как у Apple: тройная втрое тяжелее для памяти. */
+  useLayoutEffect(() => { const i = el.current; if (!i || !ar) return; const need = Math.ceil(getComputedStyle(i).objectFit === "cover" ? Math.max(i.offsetWidth, i.offsetHeight * ar) : i.offsetWidth); if (need > 24) i.sizes = `${Math.ceil(need * Math.min(1, 2 / (window.devicePixelRatio || 1)))}px`; }, [src, ar]);
   return <img ref={el} src={b} srcSet={a !== b && w > 640 ? `${a} 640w, ${b} ${w}w${whole && d && !d[2] && d[0] > w * 1.2 && huge(src) ? `, ${huge(src)} ${Math.min(2560, d[0])}w` : ""}` : undefined} sizes={sizes} width={d?.[0]} height={d?.[1]} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" onError={liteFallback(src)} style={d ? { aspectRatio: `${d[0]} / ${d[1]}` } : undefined} />;
 }
 
