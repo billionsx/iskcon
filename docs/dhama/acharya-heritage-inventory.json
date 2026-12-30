@@ -1,0 +1,1323 @@
+{
+ "schema": 1,
+ "purpose": "Сверяемый рабочий реестр наследия. Не публиковать автоматически; названия фактические, не содержат защищённых переводов или текстов песен. Открытие каждого труда после проверки оригинального издания, прав, перевода, URL и Apple/SEO-стандарта. Содержит все выявленные позиции в источниках, не утверждает исчерпывающую полноту или подтверждённость спорных записей.",
+ "evidenceLegend": {
+  "edition": "В каталоге найден источник текста или конкретное издание; сам текст и права проверяются отдельно.",
+  "bibliographic": "В названной библиографии; исходное издание ещё сверяется.",
+  "bibliographic_review": "Проверить отдельность, точное название, вариант или возможный дубль.",
+  "lost_or_unlocated": "Указывается в библиографии, подтверждённый текст пока не найден.",
+  "incomplete": "Незавершённый труд по библиографии.",
+  "attribution_review": "Спорное авторство; не показывать как достоверное."
+ },
+ "sources": {
+  "vCatalog": "https://grantha.jiva.org/index.php/index.php?author=%22Visvanatha+Cakravartin%22&show=search",
+  "vTrad": "https://www.bbtirtha.org/EN/text/1126",
+  "vStava": "https://grantha.jiva.org/index.php?e_no=559&show=entry",
+  "vMadhurya": "https://archive.org/details/MadhuryaKadambiniBengali",
+  "vGita": "https://grantha.jiva.org/index.php?e_no=729&show=entry",
+  "vBhagavata": "https://grantha.jiva.org/index.php?e_no=766&show=entry",
+  "vBindu": "https://grantha.jiva.org/index.php?e_no=7&show=entry",
+  "vBRS": "https://grantha.jiva.org/index.php?e_no=86&show=entry",
+  "vMahaprabhu": "https://grantha.jiva.org/index.php?e_no=454&show=entry",
+  "bCatalog": "https://grantha.jiva.org/index.php?author=%22Baladeva+Vidyabhusana%22&show=search",
+  "bTrad": "https://www.bbtirtha.org/EN/text/285",
+  "bBooks": "https://vcm.org.in/blog/srila-baladeva-vidyabhushana",
+  "bScholar": "https://www.wisdomlib.org/hinduism/book/a-history-of-indian-philosophy-volume-4/d/doc210055.html",
+  "bGovinda": "https://content.www.wellcomecollection.org/works/rhud2e3z",
+  "bSiddhanta": "https://grantha.jiva.org/index.php?e_no=703&show=entry",
+  "bAisvarya": "https://grantha.jiva.org/index.php?e_no=133&show=entry",
+  "bVedanta": "https://grantha.jiva.org/index.php?e_no=698&show=entry",
+  "bStava": "https://grantha.jiva.org/index.php?e_no=399&show=entry",
+  "bSuksma": "https://grantha.jiva.org/index.php?c_no=18&show=category"
+ },
+ "authors": [
+  {
+   "id": "vishvanatha-chakravarti",
+   "works": [
+    {
+     "id": "madhurya-kadambini",
+     "title": {
+      "iast": "Mādhurya-kādambinī",
+      "ru": "Мадхурья-кадамбини"
+     },
+     "kind": "book",
+     "evidence": "edition",
+     "sources": [
+      "vMadhurya",
+      "vCatalog"
+     ],
+     "note": "Бенгальский скан 1333 বঙ্গ; права на перевод и конкретный скан отдельно.",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "bhakti-rasamrita-sindhu-bindu",
+     "title": {
+      "iast": "Bhakti-rasāmṛta-sindhu-bindu",
+      "ru": "Бхакти-расамрита-синдху-бинду"
+     },
+     "kind": "book",
+     "evidence": "edition",
+     "sources": [
+      "vBindu",
+      "vTrad"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "raga-vartma-chandrika",
+     "title": {
+      "iast": "Rāga-vartma-candrikā",
+      "ru": "Рага-вартма-чандрика"
+     },
+     "kind": "book",
+     "evidence": "edition",
+     "sources": [
+      "vCatalog",
+      "vTrad"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "sarartha-darshini",
+     "title": {
+      "iast": "Sārārtha-darśinī",
+      "ru": "Сарартха-даршини"
+     },
+     "kind": "commentary",
+     "evidence": "edition",
+     "sources": [
+      "vBhagavata",
+      "vTrad"
+     ],
+     "note": "Комментарий к «Шримад-Бхагаватам».",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "sarartha-varshini",
+     "title": {
+      "iast": "Sārārtha-varṣiṇī",
+      "ru": "Сарартха-варшини"
+     },
+     "kind": "commentary",
+     "evidence": "edition",
+     "sources": [
+      "vGita",
+      "vTrad"
+     ],
+     "note": "Комментарий к «Бхагавад-гите».",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "krishna-bhavanamrita",
+     "title": {
+      "iast": "Kṛṣṇa-bhāvanāmṛta",
+      "ru": "Кришна-бхаванамрита"
+     },
+     "kind": "poem",
+     "evidence": "edition",
+     "sources": [
+      "vCatalog",
+      "vTrad"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "bhagavatamrita-kana",
+     "title": {
+      "iast": "Bhāgavatāmṛta-kaṇā",
+      "ru": "Бхагаватамрита-кана"
+     },
+     "kind": "book",
+     "evidence": "edition",
+     "sources": [
+      "vCatalog",
+      "vTrad"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "ujjvala-nilamani-kirana",
+     "title": {
+      "iast": "Ujjvala-nīlamaṇi-kiraṇa",
+      "ru": "Уджджвала-ниламани-кирана"
+     },
+     "kind": "book",
+     "evidence": "edition",
+     "sources": [
+      "vCatalog",
+      "vTrad"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "vraja-riti-chintamani",
+     "title": {
+      "iast": "Vraja-rīti-cintāmaṇi",
+      "ru": "Враджа-рити-чинтамани"
+     },
+     "kind": "poem",
+     "evidence": "edition",
+     "sources": [
+      "vCatalog",
+      "vTrad"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "camatkara-candrika",
+     "title": {
+      "iast": "Camatkāra-candrikā",
+      "ru": "Чаматкара-чандрика"
+     },
+     "kind": "poem",
+     "evidence": "edition",
+     "sources": [
+      "vCatalog",
+      "vTrad"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "prema-samputam",
+     "title": {
+      "iast": "Prema-sampuṭam",
+      "ru": "Према-сампутам"
+     },
+     "kind": "poem",
+     "evidence": "edition",
+     "sources": [
+      "vCatalog",
+      "vTrad"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "svakiya-parakiya-rasa-vicara",
+     "title": {
+      "iast": "Svakīya-parakīya-rasa-vicāra",
+      "ru": "Свакия-паракия-раса-вичара"
+     },
+     "kind": "book",
+     "evidence": "edition",
+     "sources": [
+      "vCatalog"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "radha-kundotpatti-varnanam",
+     "title": {
+      "iast": "Rādhā-kuṇḍotpatti-varṇanam",
+      "ru": "Радха-кундотпатти-варнанам"
+     },
+     "kind": "poem",
+     "evidence": "bibliographic_review",
+     "sources": [
+      "vCatalog"
+     ],
+     "note": "Проверить, отдельное произведение или фрагмент Camatkāra-candrikā.",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "subodhini-alankara-kaustubha",
+     "title": {
+      "iast": "Subodhinī (Alaṅkāra-kaustubha)",
+      "ru": "Субодхини — комментарий к «Аланкара-каустубхе»"
+     },
+     "kind": "commentary",
+     "evidence": "bibliographic",
+     "sources": [
+      "vTrad"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "ananda-candrika",
+     "title": {
+      "iast": "Ānanda-candrikā",
+      "ru": "Ананда-чандрика"
+     },
+     "kind": "commentary",
+     "evidence": "bibliographic",
+     "sources": [
+      "vTrad"
+     ],
+     "note": "Комментарий к «Уджджвала-ниламани»; повтор одного названия в библиографии объединён.",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "gopala-tapani-tika-vishvanatha",
+     "title": {
+      "iast": "Gopāla-tāpanī-upaniṣad-ṭīkā",
+      "ru": "Комментарий к «Гопала-тапани-упанишаде»"
+     },
+     "kind": "commentary",
+     "evidence": "bibliographic",
+     "sources": [
+      "vTrad"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "bhakti-sara-pradarshini",
+     "title": {
+      "iast": "Bhakti-sāra-pradarśinī",
+      "ru": "Бхакти-сара-прадаршини"
+     },
+     "kind": "commentary",
+     "evidence": "edition",
+     "sources": [
+      "vBRS",
+      "vTrad"
+     ],
+     "note": "Комментарий к «Бхакти-расамрита-синдху».",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "dana-keli-kaumudi-tika",
+     "title": {
+      "iast": "Dāna-keli-kaumudī-ṭīkā",
+      "ru": "Комментарий к «Дана-кели-каумуди»"
+     },
+     "kind": "commentary",
+     "evidence": "bibliographic",
+     "sources": [
+      "vTrad"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "lalita-madhava-tika",
+     "title": {
+      "iast": "Lalita-mādhava-ṭīkā",
+      "ru": "Комментарий к «Лалита-мадхаве»"
+     },
+     "kind": "commentary",
+     "evidence": "bibliographic",
+     "sources": [
+      "vTrad"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "caitanya-caritamrita-tika-vishvanatha",
+     "title": {
+      "iast": "Caitanya-caritāmṛta-ṭīkā",
+      "ru": "Комментарий к «Шри Чайтанья-чаритамрите»"
+     },
+     "kind": "commentary",
+     "evidence": "incomplete",
+     "sources": [
+      "vTrad"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "brahma-samhita-tika-vishvanatha",
+     "title": {
+      "iast": "Brahma-saṁhitā-ṭīkā",
+      "ru": "Комментарий к «Брахма-самхите»"
+     },
+     "kind": "commentary",
+     "evidence": "bibliographic",
+     "sources": [
+      "vTrad"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "aisvarya-kadambini-vishvanatha",
+     "title": {
+      "iast": "Aiśvarya-kādambinī",
+      "ru": "Айшварья-кадамбини"
+     },
+     "kind": "book",
+     "evidence": "lost_or_unlocated",
+     "sources": [
+      "vTrad",
+      "bAisvarya"
+     ],
+     "note": "Не путать с одноимённым семиглавным трудом, приписываемым Баладеве.",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "stava-amrita-lahari",
+     "title": {
+      "iast": "Stavāmṛta-laharī",
+      "ru": "Ставамрита-лахари"
+     },
+     "kind": "songs",
+     "evidence": "edition",
+     "sources": [
+      "vStava",
+      "vTrad"
+     ],
+     "note": "Сборник, каталог GGM содержит 27 малых произведений; иные библиографии перечисляют дополнительные названия.",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "mahaprabhor-ashtakaliya-lila-smarana",
+     "title": {
+      "iast": "Mahāprabhor aṣṭakālīya-līlā-smaraṇa-maṅgala-stotram",
+      "ru": "Махапрабхор аштакалия-лила-смарана-мангала-стотрам"
+     },
+     "kind": "song",
+     "evidence": "attribution_review",
+     "sources": [
+      "vCatalog",
+      "vMahaprabhu"
+     ],
+     "note": "Редактор каталога прямо сомневается в авторстве Вишванатхи; не публиковать как несомненное произведение.",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "gurv-ashtaka",
+     "title": {
+      "iast": "Śrī-gurudevāṣṭakam",
+      "ru": "Шри Гурв-аштака"
+     },
+     "kind": "song",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "note": "В каталоге также Śrī-gurudevāṣṭakam; перед открытием текста сверить идентичность, перевод и права на запись. Старые пути пока не индексируются.",
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "guru-carana-smaranashtakam",
+     "title": {
+      "iast": "Śrī-guru-caraṇa-smaraṇāṣṭakam",
+      "ru": "Шри Гуру-чарана-смарана-аштака"
+     },
+     "kind": "song",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "parama-guru-prabhuvarashtakam",
+     "title": {
+      "iast": "Śrī-parama-guru-prabhu-varāṣṭakam",
+      "ru": "Шри Парама-гуру-прабху-вара-аштака"
+     },
+     "kind": "song",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "ganga-narayanashtakam",
+     "title": {
+      "iast": "Śrī-gaṅgā-nārāyaṇāṣṭakam",
+      "ru": "Шри Ганга-Нараяна-аштака"
+     },
+     "kind": "song",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "narottamashtakam",
+     "title": {
+      "iast": "Śrī-narottamāṣṭakam",
+      "ru": "Шри Нароттама-аштака"
+     },
+     "kind": "song",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "lokanathashtakam",
+     "title": {
+      "iast": "Śrī-lokanāthāṣṭakam",
+      "ru": "Шри Локанатха-аштака"
+     },
+     "kind": "song",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "sacinandana-vijayashtakam",
+     "title": {
+      "iast": "Śrī-śacīnandana-vijayāṣṭakam",
+      "ru": "Шри Шачинандана-виджая-аштака"
+     },
+     "kind": "song",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "svarupa-caritashtakam",
+     "title": {
+      "iast": "Śrī-svarūpa-caritāṣṭakam",
+      "ru": "Шри Сварупа-чарита-аштака"
+     },
+     "kind": "song",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "note": "Также Śrīman-mahāprabhor aṣṭakam в оглавлении.",
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "svapna-vilasamritashtakam",
+     "title": {
+      "iast": "Śrī-svapna-vilāsāmṛtāṣṭakam",
+      "ru": "Шри Свапна-виласамрита-аштака"
+     },
+     "kind": "song",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "gopala-devashtakam",
+     "title": {
+      "iast": "Śrī-gopāla-devāṣṭakam",
+      "ru": "Шри Гопала-дева-аштака"
+     },
+     "kind": "song",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "madana-gopalashtakam",
+     "title": {
+      "iast": "Śrī-madana-gopālāṣṭakam",
+      "ru": "Шри Мадана-гопала-аштака"
+     },
+     "kind": "song",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "govinda-devashtakam",
+     "title": {
+      "iast": "Śrī-govinda-devāṣṭakam",
+      "ru": "Шри Говинда-дева-аштака"
+     },
+     "kind": "song",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "gopinathashtakam",
+     "title": {
+      "iast": "Śrī-gopīnāthāṣṭakam",
+      "ru": "Шри Гопинатха-аштака"
+     },
+     "kind": "song",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "gokulanandashtakam",
+     "title": {
+      "iast": "Śrī-gokulānandāṣṭakam",
+      "ru": "Шри Гокулананда-аштака"
+     },
+     "kind": "song",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "svayam-bhagavattashtakam",
+     "title": {
+      "iast": "Śrī-svayaṁ-bhagavattāṣṭakam",
+      "ru": "Шри Сваям-бхагаватта-аштака"
+     },
+     "kind": "song",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "jagan-mohanashtakam",
+     "title": {
+      "iast": "Śrī-jagan-mohanāṣṭakam",
+      "ru": "Шри Джаган-мохана-аштака"
+     },
+     "kind": "song",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "anuraga-valli",
+     "title": {
+      "iast": "Śrī-anurāga-vallī",
+      "ru": "Шри Анурага-валли"
+     },
+     "kind": "song",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "vrindadevi-ashtaka",
+     "title": {
+      "iast": "Śrī-vṛndā-devy-aṣṭakam",
+      "ru": "Шри Вринда-деви-аштака"
+     },
+     "kind": "song",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "radhika-dhyanamrita-stotram",
+     "title": {
+      "iast": "Rādhikā-dhyānāmṛta-stotram",
+      "ru": "Радхика-дхьянамрита-стотра"
+     },
+     "kind": "song",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "rupa-chintamani",
+     "title": {
+      "iast": "Śrī-rūpa-cintāmaṇi",
+      "ru": "Шри Рупа-чинтамани"
+     },
+     "kind": "song",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "nikunja-keli-virudavali",
+     "title": {
+      "iast": "Śrī-nikuñja-keli-virudāvalī",
+      "ru": "Шри Никунджа-кели-вирудавали"
+     },
+     "kind": "song",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "surata-kathamritam",
+     "title": {
+      "iast": "Śrī-surata-kathāmṛtam",
+      "ru": "Шри Сурата-катхамритам"
+     },
+     "kind": "song",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "nandisvarashtakam",
+     "title": {
+      "iast": "Śrī-nandīśvarāṣṭakam",
+      "ru": "Шри Нандишвара-аштака"
+     },
+     "kind": "song",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "vrindavanashtakam",
+     "title": {
+      "iast": "Śrī-vṛndāvanāṣṭakam",
+      "ru": "Шри Вриндавана-аштака"
+     },
+     "kind": "song",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "govardhanashtakam",
+     "title": {
+      "iast": "Śrī-govardhanāṣṭakam",
+      "ru": "Шри Говардхана-аштака"
+     },
+     "kind": "song",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "krishna-kundashtakam",
+     "title": {
+      "iast": "Śrī-kṛṣṇa-kuṇḍāṣṭakam",
+      "ru": "Шри Кришна-кунда-аштака"
+     },
+     "kind": "song",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "note": "Сопоставить с Śyāma-kuṇḍāṣṭakam по самим текстам.",
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "gitavali-vishvanatha",
+     "title": {
+      "iast": "Śrī-śrī-gītāvalī",
+      "ru": "Шри Шри Гитавали"
+     },
+     "kind": "songs",
+     "evidence": "edition",
+     "sources": [
+      "vStava"
+     ],
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "sankalpa-kalpadruma",
+     "title": {
+      "iast": "Saṅkalpa-kalpadruma",
+      "ru": "Санкалпа-калпадрума"
+     },
+     "kind": "poem",
+     "evidence": "edition",
+     "sources": [
+      "vCatalog",
+      "vStava",
+      "vTrad"
+     ],
+     "note": "В GGM отдельно с комментарием Кришнадевы; не дублировать как другой труд.",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "mantra-datri-gurorashtakam",
+     "title": {
+      "iast": "Mantra-dātṛ-guror-aṣṭakam",
+      "ru": "Мантра-датри-гурор-аштака"
+     },
+     "kind": "song",
+     "evidence": "bibliographic_review",
+     "sources": [
+      "vTrad",
+      "vStava"
+     ],
+     "note": "Может совпадать с гуру-чарана-смарана-аштакой; сверить первые строки.",
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "paratpara-gurorashtakam",
+     "title": {
+      "iast": "Parātpara-guror-aṣṭakam",
+      "ru": "Паратпара-гурор-аштака"
+     },
+     "kind": "song",
+     "evidence": "bibliographic_review",
+     "sources": [
+      "vTrad",
+      "vStava"
+     ],
+     "note": "Сопоставить с именованными аштаками духовных предшественников.",
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "parama-paratpara-gurorashtakam",
+     "title": {
+      "iast": "Parama-parātpara-guror-aṣṭakam",
+      "ru": "Парама-паратпара-гурор-аштака"
+     },
+     "kind": "song",
+     "evidence": "bibliographic_review",
+     "sources": [
+      "vTrad",
+      "vStava"
+     ],
+     "note": "Сопоставить с именованными аштаками духовных предшественников.",
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "radha-kundashtakam",
+     "title": {
+      "iast": "Śrī-rādhā-kuṇḍāṣṭakam",
+      "ru": "Шри Радха-кунда-аштака"
+     },
+     "kind": "song",
+     "evidence": "bibliographic_review",
+     "sources": [
+      "vTrad",
+      "vStava"
+     ],
+     "note": "Отдельно в традиционной библиографии.",
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "syama-kundashtakam",
+     "title": {
+      "iast": "Śrī-śyāma-kuṇḍāṣṭakam",
+      "ru": "Шри Шьяма-кунда-аштака"
+     },
+     "kind": "song",
+     "evidence": "bibliographic_review",
+     "sources": [
+      "vTrad",
+      "vStava"
+     ],
+     "note": "Сопоставить с Кришна-кунда-аштакой, не считать дважды.",
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "guru-tattvashtakam",
+     "title": {
+      "iast": "Guru-tattvāṣṭakam",
+      "ru": "Гуру-таттва-аштака"
+     },
+     "kind": "song",
+     "evidence": "bibliographic_review",
+     "sources": [
+      "vTrad",
+      "vStava"
+     ],
+     "note": "Возможно другое название Gurv-aṣṭaka; проверить текст.",
+     "in": "stava-amrita-lahari",
+     "publication": "not_verified_on_site"
+    }
+   ]
+  },
+  {
+   "id": "baladeva-vidyabhushana",
+   "note": "Подтверждённого отдельного авторского сборника бхаджанов в проверенных библиографиях не найдено. Не назначать ему молитвы с чужим авторством; выявлять отдельные авторские молитвы по исходным изданиям.",
+   "works": [
+    {
+     "id": "govinda-bhashya",
+     "title": {
+      "iast": "Govinda-bhāṣya",
+      "ru": "Говинда-бхашья"
+     },
+     "kind": "commentary",
+     "evidence": "edition",
+     "sources": [
+      "bGovinda",
+      "bTrad"
+     ],
+     "note": "Комментарий к сутрам Бадараяны, не авторство сутр.",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "siddhanta-ratna",
+     "title": {
+      "iast": "Siddhānta-ratna",
+      "ru": "Сиддханта-ратна"
+     },
+     "kind": "book",
+     "evidence": "edition",
+     "sources": [
+      "bSiddhanta",
+      "bTrad"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "prameya-ratnavali",
+     "title": {
+      "iast": "Prameya-ratnāvalī",
+      "ru": "Прамея-ратнавали"
+     },
+     "kind": "book",
+     "evidence": "edition",
+     "sources": [
+      "bCatalog",
+      "bTrad"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "kanti-mala",
+     "title": {
+      "iast": "Kānti-mālā",
+      "ru": "Канти-мала"
+     },
+     "kind": "commentary",
+     "evidence": "bibliographic",
+     "sources": [
+      "bScholar",
+      "bCatalog"
+     ],
+     "note": "Комментарий к «Прамея-ратнавали»; проверить авторство по выходным данным.",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "gita-bhushana",
+     "title": {
+      "iast": "Gītā-bhūṣaṇa",
+      "ru": "Гита-бхушана"
+     },
+     "kind": "commentary",
+     "evidence": "edition",
+     "sources": [
+      "vGita",
+      "bTrad"
+     ],
+     "note": "Комментарий к «Бхагавад-гите».",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "aisvarya-kadambini-baladeva",
+     "title": {
+      "iast": "Aiśvarya-kādambinī",
+      "ru": "Айшварья-кадамбини"
+     },
+     "kind": "poem",
+     "evidence": "edition",
+     "sources": [
+      "bAisvarya",
+      "bTrad"
+     ],
+     "note": "Семь глав, не отождествлять с утраченным одноимённым трудом Вишванатхи.",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "siddhanta-darpana",
+     "title": {
+      "iast": "Siddhānta-darpaṇa",
+      "ru": "Сиддханта-дарпана"
+     },
+     "kind": "book",
+     "evidence": "bibliographic",
+     "sources": [
+      "bTrad",
+      "bScholar"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "sahitya-kaumudi",
+     "title": {
+      "iast": "Sāhitya-kaumudī",
+      "ru": "Сахитья-каумуди"
+     },
+     "kind": "book",
+     "evidence": "bibliographic",
+     "sources": [
+      "bTrad",
+      "bScholar"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "krishnanandini-sahitya",
+     "title": {
+      "iast": "Kṛṣṇānandinī",
+      "ru": "Кришнанандини"
+     },
+     "kind": "commentary",
+     "evidence": "bibliographic",
+     "sources": [
+      "bTrad",
+      "bScholar"
+     ],
+     "note": "Комментарий к «Сахитья-каумуди».",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "kavya-kaustubha",
+     "title": {
+      "iast": "Kāvya-kaustubha",
+      "ru": "Кавья-каустубха"
+     },
+     "kind": "book",
+     "evidence": "edition",
+     "sources": [
+      "bCatalog",
+      "bTrad"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "vyakarana-kaumudi",
+     "title": {
+      "iast": "Vyākaraṇa-kaumudī",
+      "ru": "Вьякарана-каумуди"
+     },
+     "kind": "book",
+     "evidence": "lost_or_unlocated",
+     "sources": [
+      "bTrad"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "pada-kaustubha",
+     "title": {
+      "iast": "Pada-kaustubha",
+      "ru": "Пада-каустубха"
+     },
+     "kind": "book",
+     "evidence": "bibliographic",
+     "sources": [
+      "bTrad"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "vaishnava-nandini",
+     "title": {
+      "iast": "Vaiṣṇava-nandinī",
+      "ru": "Вайшнава-нандини"
+     },
+     "kind": "commentary",
+     "evidence": "bibliographic",
+     "sources": [
+      "bTrad",
+      "bBooks"
+     ],
+     "note": "Комментарий к десятой песни «Шримад-Бхагаватам»; не дублировать как другое произведение.",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "gopala-tapani-tika-baladeva",
+     "title": {
+      "iast": "Gopāla-tāpanī-upaniṣad-ṭīkā",
+      "ru": "Комментарий к «Гопала-тапани-упанишаде»"
+     },
+     "kind": "commentary",
+     "evidence": "bibliographic",
+     "sources": [
+      "bTrad"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "ishadi-upanishad-bhashya",
+     "title": {
+      "iast": "Īśādi-upaniṣad-bhāṣya",
+      "ru": "Комментарии к «Иша» и другим упанишадам"
+     },
+     "kind": "commentary",
+     "evidence": "bibliographic",
+     "sources": [
+      "bTrad",
+      "bScholar"
+     ],
+     "note": "Библиография называет Ишу и девять других; состав проверить по изданиям.",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "namartha-sudha",
+     "title": {
+      "iast": "Nāmārtha-sudhā",
+      "ru": "Намартха-судха"
+     },
+     "kind": "commentary",
+     "evidence": "edition",
+     "sources": [
+      "bCatalog",
+      "bTrad"
+     ],
+     "note": "Комментарий к «Вишну-сахасра-наме».",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "saranga-rangada",
+     "title": {
+      "iast": "Sāraṅga-raṅgadā",
+      "ru": "Саранга-рангада"
+     },
+     "kind": "commentary",
+     "evidence": "bibliographic",
+     "sources": [
+      "bTrad",
+      "bScholar"
+     ],
+     "note": "Комментарий к «Лагху-бхагаватамрите» Шрилы Рупы Госвами.",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "stavamala-vibhushana",
+     "title": {
+      "iast": "Stava-mālā-vibhūṣaṇa",
+      "ru": "Става-мала-вибхушана"
+     },
+     "kind": "commentary",
+     "evidence": "edition",
+     "sources": [
+      "bStava",
+      "bTrad"
+     ],
+     "note": "Молитвы сборника написал Шрила Рупа Госвами; здесь автор комментария.",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "tattva-sandarbha-tika",
+     "title": {
+      "iast": "Tattva-sandarbha-ṭīkā",
+      "ru": "Комментарий к «Таттва-сандарбхе»"
+     },
+     "kind": "commentary",
+     "evidence": "bibliographic",
+     "sources": [
+      "bBooks",
+      "bScholar"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "nataka-candrika-tika",
+     "title": {
+      "iast": "Nāṭaka-candrikā-ṭīkā",
+      "ru": "Комментарий к «Натака-чандрике»"
+     },
+     "kind": "commentary",
+     "evidence": "bibliographic",
+     "sources": [
+      "bTrad",
+      "bScholar"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "chanda-kaustubha-bhashya",
+     "title": {
+      "iast": "Chandaḥ-kaustubha-bhāṣya",
+      "ru": "Комментарий к «Чхандах-каустубхе»"
+     },
+     "kind": "commentary",
+     "evidence": "bibliographic",
+     "sources": [
+      "bTrad",
+      "bScholar"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "syamananda-satakam-tika",
+     "title": {
+      "iast": "Śyāmānanda-śataka-ṭīkā",
+      "ru": "Комментарий к «Шьямананда-шатаке»"
+     },
+     "kind": "commentary",
+     "evidence": "bibliographic",
+     "sources": [
+      "bTrad"
+     ],
+     "note": "Оригинал Шрилы Расикананды, комментарий отдельно.",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "candraloka-tika",
+     "title": {
+      "iast": "Candrāloka-ṭīkā",
+      "ru": "Комментарий к «Чандралоке»"
+     },
+     "kind": "commentary",
+     "evidence": "lost_or_unlocated",
+     "sources": [
+      "bTrad",
+      "bScholar"
+     ],
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "gopala-campu-tika",
+     "title": {
+      "iast": "Gopāla-campū-ṭīkā",
+      "ru": "Комментарий к «Гопала-чампу»"
+     },
+     "kind": "commentary",
+     "evidence": "bibliographic_review",
+     "sources": [
+      "bBooks"
+     ],
+     "note": "Проверить существование отдельного издания и точное название.",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "krishna-bhavanamrita-tika-baladeva",
+     "title": {
+      "iast": "Kṛṣṇa-bhāvanāmṛta-ṭīkā",
+      "ru": "Комментарий к «Кришна-бхаванамрите»"
+     },
+     "kind": "commentary",
+     "evidence": "bibliographic_review",
+     "sources": [
+      "bBooks"
+     ],
+     "note": "Не смешивать с оригинальным произведением Вишванатхи.",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "samsaya-satini-tika",
+     "title": {
+      "iast": "Saṁśaya-śātinī-ṭīkā",
+      "ru": "Комментарий к «Самшая-шатини»"
+     },
+     "kind": "commentary",
+     "evidence": "bibliographic_review",
+     "sources": [
+      "bBooks"
+     ],
+     "note": "Наименование следует уточнить по титулу.",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "bhashya-pithaka",
+     "title": {
+      "iast": "Bhāṣya-pīṭhaka",
+      "ru": "Бхашья-питхака"
+     },
+     "kind": "book",
+     "evidence": "bibliographic_review",
+     "sources": [
+      "bBooks",
+      "bSiddhanta"
+     ],
+     "note": "Возможный вариант названия Siddhānta-ratna; не считать отдельной книгой без сверки.",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "govinda-bhashya-tika",
+     "title": {
+      "iast": "Govinda-bhāṣya-ṭīkā",
+      "ru": "Комментарий к «Говинда-бхашье»"
+     },
+     "kind": "commentary",
+     "evidence": "attribution_review",
+     "sources": [
+      "bTrad",
+      "bScholar"
+     ],
+     "note": "Возможно совпадает с Sūkṣma; авторство требует проверки.",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "suksma-tika",
+     "title": {
+      "iast": "Sūkṣma-ṭīkā",
+      "ru": "Сукшма-тика"
+     },
+     "kind": "commentary",
+     "evidence": "attribution_review",
+     "sources": [
+      "bTrad",
+      "bScholar",
+      "bSuksma"
+     ],
+     "note": "Каталог GGM указывает Vedāntavāgīśa; не публиковать как несомненный труд Баладевы.",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "siddhanta-ratna-tika",
+     "title": {
+      "iast": "Siddhānta-ratna-ṭīkā",
+      "ru": "Комментарий к «Сиддханта-ратне»"
+     },
+     "kind": "commentary",
+     "evidence": "attribution_review",
+     "sources": [
+      "bBooks",
+      "bScholar"
+     ],
+     "note": "Авторство комментария спорно; оригинальный трактат подтверждён.",
+     "publication": "not_verified_on_site"
+    },
+    {
+     "id": "vedanta-syamantaka",
+     "title": {
+      "iast": "Vedānta-syamantaka",
+      "ru": "Веданта-сьямантака"
+     },
+     "kind": "book",
+     "evidence": "attribution_review",
+     "sources": [
+      "bTrad",
+      "bScholar",
+      "bVedanta"
+     ],
+     "note": "GGM атрибутирует Шри Радха-Дамодаре Госвами (учителю Баладевы), другие библиографии Баладеве. Не выдавать за его подтверждённую книгу, несмотря на старую запись реестра.",
+     "publication": "not_verified_on_site"
+    }
+   ]
+  }
+ ]
+}
