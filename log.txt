@@ -1,0 +1,29 @@
+
+══ /ru 820 · экранов 64.2 · находок 26 · 94 с
+  снимок мягкий: 26
+    /media/t640/site/bfb4739018bd5efdcd6a.jpg ×1 | ab.ab-black > IMG 0.80
+    /media/t640/site/6c2bc6350aff79045af6.jpg ×1 | ab.ab-black > IMG 0.45
+    /media/t640/site/70fa72152a9167bac9a9.jpg ×1 | ab.ab-black > IMG 0.45
+    /media/t640/site/b9b483aef989555becbe.jpg ×1 | ab.ab-black > IMG 0.45
+    /media/t640/site/b2ad8c856e7c863ff083.jpg ×1 | ab.ab-black > IMG 0.45
+    /media/t640/site/73f358c3905b561a20ed.jpg ×1 | ab.ab-black > IMG 0.45
+    /media/t640/site/ab3831f51d750b84fc7a.jpg ×1 | ab.ab-black > IMG 0.45
+    /media/t640/site/90dc63e82ff2d48f3088.jpg ×1 | ab.ab-black > IMG 0.45
+    /media/t640/site/5511905e8e16eb7212b6.jpg ×1 | ab.ab-black > IMG 0.45
+    /media/t640/site/65ff59d6709e8aa49913.jpg ×1 | ab.ab-black > IMG 0.45
+    /media/t640/chronicle/anudasa-1013-poster.jpg ×1 | ab.ab-white > IMG 0.84
+    /media/t640/chronicle/anudasa-1011-poster.jpg ×1 | ab.ab-white > IMG 0.84
+    /media/t640/chronicle/anudasa-1008-poster.jpg ×1 | ab.ab-white > IMG 0.84
+    /media/t640/chronicle/anudasa-1004-poster.jpg ×1 | ab.ab-white > IMG 0.84
+    … ещё 12
+  помеха: картинок без снимка 0 (); с сайта не пришло 1 (/api/media 401)
+
+══ /ru/now 820 · экранов 24.2 · находок 0 · 36 с
+  помеха: картинок без снимка 0 (); с сайта не пришло 1 (/api/media 401)
+
+══ /ru/about 820 · экранов 34.2 · находок 3 · 48 с
+  снимок мягкий: 3
+    /media/t1280/site/9f5feb0637d2f6c112c6.webp ×1 | mds-figure.wide > IMG 0.90
+    /media/t640/chronicle/anudasa-872.jpg ×1 | mds-pic.mds-reveal > IMG 0.94
+    /media/t640/chronicle/anudasa-868.jpg ×1 | mds-pic.mds-reveal > IMG 0.94
+  помеха: картинок без снимка 0 (); с сайта не пришло 1 (/api/media 401)
