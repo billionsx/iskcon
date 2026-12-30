@@ -1,0 +1,28 @@
+
+══ /gaurakishora-das-babaji 1440 · экранов 24.3 · находок 0 · 43 с
+
+══ /bhaktisiddhanta 1440 · экранов 42.9 · находок 1 · 61 с
+  снимок мягкий: 1
+    /media/persona/bhaktisiddhanta/child-623.webp ×1 | bs-ride > IMG 0.86
+
+══ /bhaktivinoda 1440 · экранов 50.4 · находок 4 · 71 с
+  пустота: 4
+    после «In the photograph: the place of his appearance» ×1 | 1527 точек, дальше «b-bv-ages > PICTURE» [снизу bv-day:58; сверху bv-pile:58; внутри ]
+    после «Kalyāṇa‑kalpataru · Ucchvāsa» ×1 | 395 точек, дальше «Dawn» [снизу bv-hour:64; сверху bv-hour:64; внутри ]
+    после «Gītāvalī · Aruṇodaya‑kīrtana · Song 2» ×1 | 428 точек, дальше «Noon» [снизу bv-hour:64; сверху bv-hour:64; внутри ]
+    после «Gītāvalī · Bhoga‑ārati» ×1 | 428 точек, дальше «Evening» [снизу bv-hour:64; сверху bv-hour:64; внутри ]
+
+══ /jagannatha-das-babaji 1440 · экранов 16.2 · находок 0 · 29 с
+
+══ /srila-prabhupada 1440 · экранов 26.9 · находок 1 · 43 с
+  пустота: 1
+    после «Fourteen times around the earth» ×1 | 615 точек, дальше «“At 1:00 A.M., when no one else was up and it » [снизу b-sp-lands:116; сверху sp-night:58; внутри sp-hour=411]
+
+══ /disciples 1440 · экранов 7.1 · находок 0 · 17 с
+
+══ /movement 1440 · экранов 83.0 · находок 1 · 140 с
+  пустота: 1
+    после «Śrīla Prabhupāda called this the mission of Śr» ×1 | 386 точек, дальше «dāsa» [снизу ab.ab-tone.ab-grey:144; сверху ab.ab-tone.ab-white:144; внутри mds-words=44 mds-head=44 SPAN=49 SPAN=49]
+  помеха: картинок без снимка 0 (); с сайта не пришло 1 (/api/media 401)
+
+══ /praudha-maya 1440 · экранов 37.0 · находок 0 · 62 с
