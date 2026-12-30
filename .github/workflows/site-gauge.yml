@@ -1,7 +1,11 @@
 name: Стандарт apple.com — мерка страниц
 # Каждая страница сайта из этой ветки открывается в движке Safari на iPhone, iPad и MacBook, на двух языках. Меряется то, что видит читатель:
 # размеры и вес букв, расстояния, обрезанные слова, слова на словах, пустые экраны, краска, величина кнопок, движение. Ничего не публикует.
+# После каждого выпуска презентации, личностей и книг прогон идёт сам; красный прогон называет страницу и место, которое не по стандарту.
 on:
+  push:
+    branches: [main]
+    paths: ["apps/web/src/dhama/**", "apps/web/src/library/**"]
   workflow_dispatch:
     inputs:
       runs: { description: "размер@адреса@режим; режим shots — со снимками", required: true }
@@ -10,9 +14,9 @@ on:
 permissions: { contents: write }
 jobs:
   gauge:
-    runs-on: ${{ inputs.os }}
+    runs-on: ${{ inputs.os || 'ubuntu-24.04' }}
     timeout-minutes: 25
-    strategy: { fail-fast: false, matrix: { run: "${{ fromJSON(inputs.runs) }}" } }
+    strategy: { fail-fast: false, matrix: { run: "${{ fromJSON(inputs.runs || '[\"390x844@/ru,/now,/ru/about,/lineage@\",\"390x844@/ru/history,/companions,/ru/goloka,/everyone@\",\"390x844@/ru/srila-prabhupada,/bhaktivinoda,/ru/bhaktisiddhanta,/disciples@\",\"390x844@/jagannatha-das-babaji,/ru/gaurakishora-das-babaji,/praudha-maya,/ru/prabhupada-books,/ru/prabhupada-books/bhagavad-gita/2/13,/acharya-books/works,/gauranga-book@\",\"1440x820@/,/ru/lineage,/ru/companions,/srila-prabhupada@\"]') }}" } }
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -25,11 +29,11 @@ jobs:
           for i in $(seq 1 60); do curl -sk -o /dev/null https://localhost:8787/robots.txt && break; sleep 1; done; curl -sk -o /dev/null -w "%{http_code}\n" https://localhost:8787/ru/disciples; tail -5 /tmp/dev.log
       - name: Мерка
         timeout-minutes: 21
-        continue-on-error: true
-        env: { RUN: "${{ matrix.run }}" }
+        continue-on-error: ${{ github.event_name != 'push' }}
+        env: { RUN: "${{ matrix.run }}", STRICT: "${{ github.event_name == 'push' && '1' || '' }}" }
         run: cp tools/dhama/site-gauge.mjs /tmp/g/ && cd /tmp/g && IFS=@ read -r S P M <<< "$RUN" && EXTRAS="$GITHUB_WORKSPACE/docs/data/dhama/original-extras.json" node site-gauge.mjs https://localhost:8787 "$S" out "$P" "$M"
       - name: Итог
-        if: always()
+        if: always() && github.event_name != 'push'
         env: { TOKEN: "${{ github.token }}", OUT: "${{ inputs.out }}-${{ strategy.job-index }}" }
         run: |
           case "$OUT" in site-gauge-*) ;; *) echo "ветка итога должна начинаться с site-gauge-"; exit 1;; esac

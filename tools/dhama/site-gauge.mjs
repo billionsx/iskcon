@@ -84,3 +84,6 @@ for (const path of list.split(",")) {
   await c.close(); fs.writeFileSync(`${out}/found.json`, JSON.stringify({ size, found })); fs.writeFileSync(`${out}/log.txt`, log.join("\n"));
 }
 console.log(log.join("\n")); await b.close();
+// сторож выпуска: эти находки читатель видит сразу, с ними прогон красный
+const HARD = ["страница не открылась", "страница шире экрана", "буквы вне таблицы", "вес", "обрезан", "пустой экран", "снимок не открылся", "снимок растянут"];
+if (process.env.STRICT) { const bad = Object.entries(found).flatMap(([p, g]) => Object.entries(g).filter(([k]) => HARD.some((x) => k.startsWith(x))).flatMap(([k, v]) => Object.entries(v).map(([key, y]) => `${p} · ${k}: ${key} | ${y.say}`))); if (bad.length) { console.error(`\nНЕ ПО СТАНДАРТУ: ${bad.length}\n` + bad.join("\n")); process.exit(1); } }
