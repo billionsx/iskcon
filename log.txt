@@ -1,0 +1,37 @@
+
+══ /ru/srila-prabhupada 820 · экранов 23.3 · находок 17 · 34 с
+  буквы вне таблицы: 4
+    b-sp-twelve > DT 114.799995/114.800003 -5.166 ×4 | 100+
+    b-sp-twelve > DT 62.32/62.32 -2.8044 ×1 | 55 314 000
+    b-sp-never > sp-big 101.68/99.646393 -4.5756 ×1 | «Я никогда не умру.
+    b-sp-life > H3 168/168 -7.56 ×1 | 1965
+  слова на словах: 3
+    b-sp-lands > B ×6 | Сан‑Франциско + Москва
+    b-sp-lands > SPAN ×6 | Парк Золотые Ворота, февраль 1967 + Красная площадь, июнь 1971
+    b-sp-life > P ×2 | Накануне отплытия Шрила Прабхупада был у самад + Октябрь
+  предлог в конце строки: 1
+    b-sp-seven > sp-aim ×1 | Систематически / распространять в массах / духовное знание и обучать / людей методам духовной / практики, чтоб
+  снимок мягкий: 6
+    /media/persona/prabhupada/danda-640.webp ×1 | sp-stand > IMG 0.62
+    /media/persona/prabhupada/jagannath-960.webp ×1 | b-sp-lands > IMG 0.50
+    /media/persona/prabhupada/moscow-960.webp ×1 | b-sp-lands > IMG 0.42
+    /media/persona/prabhupada/schiphol-960.webp ×1 | b-sp-lands > IMG 0.49
+    /media/persona/prabhupada/walk-960.webp ×1 | b-sp-lands > IMG 0.56
+    /media/persona/prabhupada/samadhi-960.webp ×1 | sp-samadhi > IMG 0.61
+  пустота: 3
+    после «Его Божественная Милость Абхай Чаранаравинда Б» ×1 | 1415 точек, дальше «Скамейка в парке Нью‑Йорка, 1965 год»
+    после «Семь целей ИСККОН, июль 1966 года» ×1 | 4469 точек, дальше «b-sp-lands > PICTURE»
+    после «Четырнадцать раз вокруг Земли» ×1 | 499 точек, дальше ««В час ночи, когда все засыпали и воцарялась т»
+
+══ /ru/jagannatha-das-babaji 820 · экранов 12.5 · находок 6 · 17 с
+  нет поля у края: 3
+    b-jd-dance > SPAN ×5 | nitāi ki nāma eneche re
+    b-jd-dance > dim ×4 | «О, что за Имя
+    b-jd-dance > EM ×3 | принёс Нитай
+  снимок мягкий: 2
+    /media/persona/jagannatha-dasa-babaji/portrait-601.webp ×1 | jd-face > IMG 0.72
+    /media/persona/jagannatha-dasa-babaji/yogapitha-640.webp ×1 | b-jd-lustre > IMG 0.54
+  пустота: 1
+    после «Ганга у Навадвипы сегодня» ×1 | 308 точек, дальше «Они дошли до места явления и начали танцевать.»
+
+══ /ru/disciples 820 · экранов 5.2 · находок 0 · 9 с
