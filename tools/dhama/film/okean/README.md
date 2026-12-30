@@ -9,10 +9,8 @@
 - `tools/dhama/film/reels.sh` — строки новых лент.
 
 ## Осталось
-Ветка не соберётся, пока нет лент из пункта 1 и картин из пункта 3. Имена и годы уже сведены с `main`.
-1. Доснять ленты: команды в `jobs.txt` (`xargs -P2 -I{} sh -c "{}" < jobs.txt`; больше двух сразу не хватает памяти, всего около полутора часов на четырёх ядрах). Кадры ложатся в `oc/<лента>-<d|m>/0000.png`. Диапазон `n=0-180` не включает последнее число.
-2. `SHOTS=<папка> bash okmp4.sh wave waveloop great greatloop twin`, затем `bash tools/dhama/film/reels.sh <папка> apps/web/src/dhama/reels`. Обязательно `ref=3` и стороны кратно 16, иначе Safari не раскрывает ленту.
-3. Картины до загрузки лент, `apps/web/src/dhama/worlds/`: `ocean-{calm,wave,great,twin}-{d,m}.webp` = первый кадр calm, waveloop, greatloop, twin (d 1600×912, m 864×1872). Старые `ocean-calm.webp`, `ocean-wave.webp`, `ocean-great.webp` и ленты `wave1-m`, `wave2-m`, `wave3-m` удалить.
+Все ленты и картины сняты и лежат на местах, имена и годы сведены с `main`. Пункты съёмки (если понадобится переснять): `jobs.txt`, затем `okmp4.sh`, затем `reels.sh`; картины `worlds/ocean-*` — первые кадры calm, waveloop, greatloop, twin.
+
 4. Проверить: `bash tools/dhama/gauge.sh start <имя> shots '["402 714 ru","820 1106 ru","1440 790 ru","1920 960 en"]' '[0]' "mds-tide@12"`, страница `ru.lineage`; сцена `tapes` проверяет ленты в Safari; плавность на Mac `dhama-mac.yml`.
 5. Перед выпуском: standard-lint, two_langs, site_links, voice-lint, css-vars-lint, surface-lint. Выпуск — коммит в `main` со словами `[skip pdf]`.
 

@@ -140,9 +140,9 @@ def shade(ys,us,k,WP,B,OFF,LS,S,SF,NS,P,w,h):
             b0=.0022*m+.030*s1*.55+1.15*s2; b1=.0092*m+.150*s1*.55+.62*s2; b2=.0205*m+.135*s1*.55+.17*s2; fo=ss(-J,-.36,-.05)*foam; f0,f1,f2=.42,.33,.27
             if WAVE:
                 side=1.2-((X0-wx-(Y0-wy)*tAZ)/(ww*1.05))**2; side=min(max(side,0.),1.); sun*=math.exp(-min(s0/wa*3,4.))*(1-.96*k*ss(v0,-1.9,-.6)*(1-ss(v0,0.,.6))*side); sun*=1-.9*k*side*(1-ss(v0,-4.5,-1.2))*.35
-                th=min(s0/max(wa*k,1e-3),1.05); fr=ss(-v0,-.50,-.18); st=ns1(NS,X0/2.4+.10*Y0,Y0/9.+3.-10*P[10])*.6+ns1(NS,X0/.8+.12*Y0,Y0/4.+1.-10*P[10])*.4; tx_=min(max(1+1.9*(px-zx)+1.4*(e[4])+(st-.5)*.9,.25),2.0); kk=min(k*1.15,1.)
-                g=th**2.7*fr*tx_*kk; g2=th**12*fr*tx_*kk; gl=math.exp(-((X0/Y0-tAZ)/.40)**2)*.88+.12; a=(.40+.60*gl)*trg; bb=g2*gl*trg
-                b0+=.012*g*a+1.05*bb+.020*g*gl*trg; b1+=.165*g*a+.62*bb+.030*g*gl*trg; b2+=.185*g*a+.19*bb
+                th=min(s0/max(wa*k,1e-3),1.05); fr=ss(-v0,-.50,-.18); st=ns1(NS,X0/2.4+.10*Y0,Y0/9.+3.-10*P[10])*.6+ns1(NS,X0/.8+.12*Y0,Y0/4.+1.-10*P[10])*.4; tx_=min(max(1+2.3*(px-zx)+1.7*(e[4])+(st-.5)*.9,.25),2.0); kk=min(k*1.15,1.)
+                g=th**2.7*fr*tx_*kk; g2=.62*th**15*fr*tx_*kk; gl=math.exp(-((X0/Y0-tAZ)/.40)**2)*.88+.12; a=(.40+.60*gl)*trg; bb=g2*gl*trg
+                b0+=.012*g*a+1.05*bb+.020*g*gl*trg; b1+=.165*g*a+.62*bb+.030*g*gl*trg; b2+=.185*g*a+.19*bb; gs=ss((px-zx)*1.3+e[4]*1.1+(st-.5)*.35,.22,.62)*g*gl*trg; b0+=.60*gs; b1+=.44*gs; b2+=.25*gs; Fr*=1-.88*ss(th,.55,.92)*kk
                 cr=math.exp(-((th-1.0)/.030)**2)*ss(k,.35,.95); fn=ns1(NS,X0/2.6,Y0/2.2-10*P[10])*.5+ns1(NS,X0/.7,Y0/1.4+.3-10*P[10])*.5; dr=ss(th,.66,1.)*fr*ss(k,.35,.95); fw=max(ss(fn+cr*.50,.80,1.10)*math.sqrt(cr)*.60,ss(fn,.68,.88)*dr*.20); fo=min(fo+fw*(.45+.55*gl),1.); f0=.10+.95*gl; f1=.11+.56*gl; f2=.13+.24*gl
             fg=1-math.exp(-(d/fogd)**1.1); t=1/math.sqrt(Vx*Vx+Vy*Vy+.000144); skyl(SF,Vx*t,Vy*t,.012*t,hz)
             sc=(1.,.60,.24); bd=(b0,b1,b2); ff=(f0,f1,f2)
@@ -196,8 +196,8 @@ def frame(n):
 def spray(im,zb,n,k,w,h,f):      # водяная пыль: срывается с самого гребня назад и вверх, светится против солнца
     r=np.random.default_rng(77); m=int(A.get('spn',120000 if GREAT else 50000)); x=wx+ww*(r.random(m)*2-1)*(1. if not GREAT else 1.25); life=(r.random(m)+n/LOOP*(1+r.integers(0,2,m)))%1; gx=np.linspace(x.min(),x.max(),900); yy=np.linspace(wy-wl*1.2,wy+wl*1.2,161); Xg,Yg=np.meshgrid(gx,yy); z,s=bumps(Xg,Yg,k,WP); Yl=Yg-WP[7]*wa*k*np.clip(s/wa,0,1.3)**2.4
     vis=(z-CAM)/np.maximum(Yl,1); j=vis.argmax(0); ii=np.arange(900); I=lambda q:np.interp(x,gx,q[j,ii]); zc,yc,q=I(z),I(Yl),I(s)/wa      # гребень, как его видит глаз
-    cl=np.clip(np.interp(x*.9+40,np.arange(400),r.random(400))*1.7-.45,0,1); a=np.clip(q*1.5-.62,0,1)*cl*sm(np.float64(k),.35,1.)*(1-life)**1.5*np.minimum(life*14,1); u=wa/10
-    X=x+life*(1.5+r.normal(size=m)*.9)*u+r.normal(size=m)*.06; Y=yc+life*2.; Z=zc-.05*u+life*(.55+.75*np.abs(r.normal(size=m)))*u-life**2*.5*u+r.normal(size=m)*.03
+    cl=np.clip(np.interp(x*.9+40,np.arange(400),r.random(400))*1.7-.45,0,1); a=np.clip(q*1.7-.85,0,1)*cl*sm(np.float64(k),.35,1.)*(1-life)**1.5*np.minimum(life*14,1); u=wa/10
+    X=x+life*(1.5+r.normal(size=m)*.9)*u+r.normal(size=m)*.06; Y=yc+life*2.; Z=zc-.22*u+life**1.5*(.55+.75*np.abs(r.normal(size=m)))*u-life**2*.5*u+r.normal(size=m)*.03
     sx=w/2+X/Y*f; sy=HOR*h-(Z-CAM)/Y*F/RAT*h; gl=np.exp(-((X/Y-math.tan(AZ))/.40)**2)*.88+.12; L=np.zeros((h,w),'f4'); ok=(sx>1)&(sx<w-2)&(sy>1)&(sy<h-2); np.add.at(L,(sy[ok].astype(int),sx[ok].astype(int)),(a*(.25+gl))[ok].astype('f4'))
     s=max(w,h)/1600; L=cv2.GaussianBlur(L,(0,0),.8*s)*.75+cv2.GaussianBlur(L,(0,0),2.2*s)*.75+cv2.GaussianBlur(L,(0,0),6*s)*.35; al=1-np.exp(-L*float(A.get('sp',.8))); return im*(1-al[...,None]*.5)+np.array([1.35,.80,.36])*al[...,None]
 if __name__=='__main__':
