@@ -43,9 +43,12 @@ Disallow: /pdf
 Sitemap: ${ORIGIN}/sitemap.xml
 `;
 
+/** Ключ IndexNow: открытый файл в корне, по которому Bing, Яндекс и другие видят, что адреса присылает сам сайт (tools/seo/tell.mjs). Это не секрет. */
+export const INDEXNOW = "03555e9928d7da04b856f388788b76f2";
 /** Ответ на /robots.txt, /sitemap.xml и части карты; чужой адрес → null. Главы и стихи книги: sitemap-text-<книга>.xml. */
 export async function sitemapAt(path: string, store?: Store): Promise<Response | null> {
   if (path === "/robots.txt") return new Response(ROBOTS, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
+  if (path === `/${INDEXNOW}.txt`) return new Response(INDEXNOW, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
   if (path === "/sitemap.xml") return xml(`<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...Object.keys(MAPS), ...(store ? textBooks().map(([, b]) => `text-${b.id}`) : [])].map((k) => `<sitemap><loc>${ORIGIN}/sitemap-${k}.xml</loc></sitemap>`).join("\n")}\n</sitemapindex>\n`);
   const part = /^\/sitemap-([a-z-]+)\.xml$/.exec(path)?.[1]; if (!part) return null;
   const list = part.startsWith("text-") && store ? await textMap(part.slice(5), store) : MAPS[part]?.();
