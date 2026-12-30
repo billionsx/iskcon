@@ -1682,7 +1682,7 @@ const RESERVED: readonly string[] = [
     <div className="app-viewport">
       <div className={"app-shell" + (overlayTabBar ? " has-overlay-tabbar" : "")}>
         <CardActionsProvider onDonate={openDonate}>
-        <Suspense fallback={<ScreenFallback />}>
+        <Suspense fallback={openCover ? <div role="status" aria-label="Загрузка" style={{ position: "fixed", inset: 0, zIndex: 70, background: "rgb(0,0,0)" }} /> : <ScreenFallback />}>
         {openStoriesTool ? (
           <main style={{ position: "relative", height: "100dvh", overflowX: "hidden", overflowY: "auto", overscrollBehavior: "contain" }}>
             <StoriesToolScreen onBack={goBack} />
