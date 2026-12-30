@@ -1,0 +1,53 @@
+
+══ /ru/prabhupada-books 1440 · экранов 3.5 · находок 1 · 20 с
+  буквы вне таблицы: 1
+     > H3 28/41 0.3304 ×12 | ближайший ios title1/sub: Бхагавад-гита как она есть
+
+══ /ru/prabhupada-books/bhagavad-gita 1440 · экранов 3.8 · находок 1 · 14 с
+  буквы вне таблицы: 1
+     > H1 28/41 0.3304 ×1 | ближайший ios title1/sub: Бхагавад-гита как она есть
+
+══ /ru/prabhupada-books/bhagavad-gita/2 1440 · экранов 3.8 · находок 3 · 14 с
+  буквы вне таблицы: 2
+     > H1 28/41 0.3304 ×1 | ближайший ios title1/sub: Бхагавад-гита как она есть
+     > BUTTON 17/20 -0.2601 ×3 | ближайший ios body/body/name: Назад
+  главных заголовков: 1
+    2 ×1 | Бхагавад-гита как она есть. Mahābhāva Dhāma
+
+══ /ru/prabhupada-books/bhagavad-gita/2/13 1440 · экранов 3.8 · находок 6 · 14 с
+  буквы вне таблицы: 5
+     > H1 28/41 0.3304 ×1 | ближайший ios title1/sub: Бхагавад-гита как она есть
+     > BUTTON 17/20 -0.2601 ×6 | ближайший ios body/body/name: Назад
+     > DIV 17/20 -0.2601 ×5 | ближайший ios body/body/name: ТЕКСТ 13
+     > I 17/20 -0.2601 ×15 | ближайший ios body/body/name: дехинах̣
+     > rd-html 17/20 -0.2601 ×15 | ближайший ios body/body/name: — воплощенного;
+  главных заголовков: 1
+    2 ×1 | Бхагавад-гита как она есть. Mahābhāva Dhāma
+
+══ /ru/prabhupada-books/search 1440 · экранов 1.1 · находок 0 · 11 с
+
+══ /prabhupada-books/favorites 1440 · экранов 1.0 · находок 1 · 11 с
+  главных заголовков: 1
+    0 ×1 | Books by Śrīla Prabhupāda. Mahābhāva Dhāma
+
+══ /prabhupada-books/notes 1440 · экранов 1.0 · находок 1 · 11 с
+  главных заголовков: 1
+    0 ×1 | Books by Śrīla Prabhupāda. Mahābhāva Dhāma
+
+══ /prabhupada-books/bhagavad-gita 1440 · экранов 3.8 · находок 1 · 14 с
+  буквы вне таблицы: 1
+     > H1 28/41 0.3304 ×4 | ближайший ios title1/sub: Bhagavad-gītā
+
+══ /ru/acharya-books 1440 · экранов 2.5 · находок 2 · 12 с
+  буквы вне таблицы: 2
+     > H1 40/41 0.472 ×1 | ближайший tile2/title2/local: Книги Шрилы Бхактивиноды Тхакура и Шрилы Бхакт
+     > H3 19/41 0.2242 ×3 | ближайший read/strip: «Чайтанья Махапрабху: Его жизнь и наставления»
+
+══ /ru/acharya-books/the-bhagavat 1440 · экранов 2.5 · находок 1 · 12 с
+  буквы вне таблицы: 1
+     > H1 28/41 0.3304 ×1 | ближайший ios title1/sub: «Бхагаватам»: его философия, этика и богослови
+
+══ /acharya-books 1440 · экранов 2.5 · находок 2 · 12 с
+  буквы вне таблицы: 2
+     > H1 40/41 0.472 ×1 | ближайший tile2/title2/local: Books by Śrīla Bhaktivinoda Ṭhākura and Śrīla 
+     > H3 19/41 0.2242 ×3 | ближайший read/strip: Chaitanya Mahaprabhu, His Life and Precepts
