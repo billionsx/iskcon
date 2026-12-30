@@ -7,7 +7,7 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Lang, Words } from "../heads";
-import { by, date, esc, cover, whole, picture, set, verse, w, widthsOf, type Block, type Ctx } from "../kit";
+import { by, date, esc, cover, filled, whole, picture, PLAY, set, verse, w, widthsOf, type Block, type Ctx } from "../kit";
 import { sitePage } from "../../pages";
 import { hotIn, typeset } from "../../type";
 
@@ -53,6 +53,11 @@ export const blocks: Record<string, Block> = {
   "sp-twelve": (c, s) => `<div class="sp-ledger"><h2 class="head">${w(c, s.title)}</h2><dl>${own<Row[]>(s.own, "rows").map((r) => `<div style="--n:${r.n![c.lang].length}"><dt>${set(r.n![c.lang], c.lang)}</dt><dd>${w(c, r.text)}</dd></div>`).join("")}</dl></div>`,
   /** До корабля: счёт идёт его возрастом. */
   "sp-ages": (c, s) => `<div class="wrap narrow"><h2 class="head">${w(c, s.title)}</h2></div><ol class="sp-road">${own<Row[]>(s.own, "rows").map((r) => `<li><p class="sp-age"><b>${r.n![c.lang]}</b><span>${c.lang === "ru" && /[^1][2-4]$/.test(r.n!.ru) ? "года" : w(c, own<Words>(s.own, "unit"))}</span></p><div><h3>${w(c, r.label)}</h3><p>${w(c, r.text)}</p></div></li>`).join("")}</ol>${go(c, "movement", own<Words>(s.own, "go"))}`,
+  /** Фильм: рассвет в океане стоит кадром и тихо движется, нажатие открывает проигрыватель. data-best берёт prabhupada.client.js, если экран и браузер его тянут. */
+  "sp-film": (c, s) => {
+    const f = own<Record<Lang, string>>(s.own, "files")[c.lang], play = own<Words>(s.own, "play"), m = c.p.media[s.clip!];
+    return `<div class="sp-reel-words"><h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p></div><a class="sp-reel" href="${c.base}/${f}.mp4" data-film="${c.base}/${f}.mp4" data-best="${c.base}/${f}-1080.mp4" aria-label="${esc(`${play[c.lang]}, ${own<Words>(s.own, "say")[c.lang]}`)}">${picture(c, s.media!, `(max-width: 734px) ${filled(c.p.media[s.media!], 100, 0.8)}, 100vw`)}<video data-src="${c.base}/${s.clip}.mp4" width="${m.w}" height="${m.h}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="pill">${PLAY}${w(c, play)}<i>${own<string>(s.own, "long")}</i></span></a>`;
+  },
   /** Последнее письмо: лист, который приближается к читающему. */
   "sp-letter": (c, s) => `<div class="sp-sheet">${date(c, s)}${verse(c, s.cite!)}</div><p class="sp-after">${w(c, s.text)}</p>`,
   /** Семь целей: слева цель его словами, справа то, что по ней сделано при нём. */

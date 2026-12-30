@@ -78,6 +78,28 @@
   .sp-age b { animation: sp-lit linear both; animation-timeline: view(); animation-range: cover 18% cover 42%; }
 } }
 
+/* ── фильм: кадр во всю ширину, слова над ним, кнопка на воде ── */
+.b-sp-film { padding: var(--pad) 0 var(--gap); }
+.sp-reel-words { padding: 0 var(--side); max-width: calc(860px + 2 * var(--side)); margin-inline: auto; }
+.sp-reel { display: block; position: relative; overflow: hidden; margin-top: 36px; aspect-ratio: 4 / 5; background: #000; text-decoration: none; }
+.sp-reel :is(picture, img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 57% 50%; }
+.sp-reel::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(transparent, rgba(0, 0, 0, .5)); }
+.sp-reel .pill { position: absolute; z-index: 1; left: 50%; bottom: 36px; transform: translateX(-50%); white-space: nowrap; gap: 8px; padding-left: 16px; }
+.sp-reel .pill svg { width: 18px; } .sp-reel .pill .hold { display: none; }
+.sp-reel .pill i { font-style: normal; font-variant-numeric: tabular-nums; opacity: .6; }
+.sp-reel:focus-visible { outline-offset: -6px; }
+@media (min-width: 735px) {
+  .sp-reel-words { text-align: center; } .sp-reel-words .lead { margin-inline: auto; }
+  .sp-reel { aspect-ratio: 16 / 9; max-height: 92svh; width: calc(100% - 2 * var(--side)); margin: 56px auto 0; border-radius: var(--r); } .sp-reel .pill { bottom: 44px; }
+}
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) and (min-width: 735px) {
+  .sp-reel { animation: sp-open linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+} }
+@keyframes sp-open { from { transform: scale(.86); } }
+/* фильм широкий, поэтому окно меряется по ширине */
+dialog video { width: min(100vw, calc(88dvh * 16 / 9)); height: auto; aspect-ratio: 16 / 9; }
+@media (min-width: 735px) { dialog video { width: min(92vw, calc(88dvh * 16 / 9)); } }
+
 /* ── последнее письмо ── */
 .b-sp-letter { padding: var(--pad) var(--side) var(--gap); overflow: clip; }
 .sp-sheet { background: var(--plate); border-radius: var(--r); padding: 34px 24px 36px; max-width: 860px; margin-inline: auto; }
