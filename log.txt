@@ -1,0 +1,24 @@
+
+══ /ru/srila-prabhupada 390 · экранов 29.8 · находок 11 · 34 с
+  страница шире экрана: 1
+     ×1 | 401 при 390
+  буквы вне таблицы: 2
+    b-sp-twelve > DT 51.48/47.361603 -1.5444 ×1 | 55 314 000
+    b-sp-twelve > DT 102.959999/94.723206 -3.0888 ×2 | 3 600
+  предлог в конце строки: 2
+    b-sp-seven > sp-aim ×3 | подлинное единство людей и / установить мир во всем мире.
+    b-sp-life > P ×1 | миновала Ботанический сад и до / 23 часов стояла посреди реки.
+  снимок мягкий: 5
+    /media/persona/prabhupada/jagannath-640.webp ×1 | b-sp-lands > IMG 0.39
+    /media/persona/prabhupada/moscow-640.webp ×1 | b-sp-lands > IMG 0.32
+    /media/persona/prabhupada/schiphol-640.webp ×1 | b-sp-lands > IMG 0.38
+    /media/persona/prabhupada/walk-640.webp ×1 | b-sp-lands > IMG 0.43
+    /media/persona/prabhupada/samadhi-640.webp ×1 | sp-samadhi > IMG 0.47
+  пустота: 1
+    после «Четырнадцать раз вокруг Земли» ×1 | 307 точек, дальше ««В час ночи, когда все засыпали и воцарялась т»
+
+══ /ru/jagannatha-das-babaji 390 · экранов 17.4 · находок 1 · 21 с
+  снимок мягкий: 1
+    /media/persona/jagannatha-dasa-babaji/gaurakisora-640.webp ×1 | b-jd-line > IMG 0.90
+
+══ /ru/disciples 390 · экранов 7.8 · находок 0 · 11 с
