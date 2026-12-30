@@ -46,13 +46,15 @@ const UI = {
   about: { en: "Every book, bhajan, article, speech and letter of the acharyas, each on its own page.", ru: "Каждая книга, бхаджан, статья, речь и письмо ачарьев на своей странице." },
 } satisfies Record<string, Pair>;
 
-export interface WorkPage { lang: Lang; id: string; text: boolean; title: string; description: string; en: string; ru: string }
+/** open: на странице есть что читать, свой текст или список частей с текстом. Страницу, где пока одно название и год, поисковику не показываем; появится текст, откроется сама. */
+export interface WorkPage { lang: Lang; id: string; text: boolean; open: boolean; title: string; description: string; en: string; ru: string }
+const PARENTS = new Set(WORKS.filter((w) => w.text && w.in).map((w) => w.in));
 /** Чья страница по адресу: одна из страниц трудов, общий список или move, если такого труда нет. */
 export function worksAt(path: string): { page?: WorkPage; move?: string } | null {
   const m = /^(\/ru)?\/acharya-books\/works(?:\/([a-z0-9-]*))?\/?$/.exec(path); if (!m) return null;
   const lang: Lang = m[1] ? "ru" : "en", id = m[2] ?? "", w = id ? BY_ID.get(id) : undefined; if (id && !w) return { move: (m[1] ?? "") + ROOT };
   const at = ROOT + (id ? "/" + id : ""), name = w ? w.title[lang] : UI.all[lang];
-  return { page: { lang, id, text: !!w?.text, title: `${name}. ${w ? ACHARYAS[w.by].name[lang] : "Mahābhāva Dhāma"}`, description: w ? [w.about?.[lang] ?? KINDS.find((k) => k[0] === w.kind)![1][lang], w.year].filter(Boolean).join(", ") : UI.about[lang], en: at, ru: "/ru" + at } };
+  return { page: { lang, id, text: !!w?.text, open: !w || !!w.text || PARENTS.has(id), title: `${name}. ${w ? ACHARYAS[w.by].name[lang] : "Mahābhāva Dhāma"}`, description: w ? [w.about?.[lang] ?? KINDS.find((k) => k[0] === w.kind)![1][lang], w.year].filter(Boolean).join(", ") : UI.about[lang], en: at, ru: "/ru" + at } };
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
