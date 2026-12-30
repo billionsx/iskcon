@@ -66,12 +66,12 @@ export function worksAt(path: string): { page?: WorkPage; move?: string } | null
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
-/** Предлог и союз не остаются в конце строки. */
-const glue = (s: string) => esc(s).replace(/(^|[\s«(])([А-Яа-яёЁ]{1,2}|the|a|of|to|in|on|by) (?=\S)/gi, "$1$2\u00a0");
+/** Предлог и союз не остаются в конце строки, короткое слово с дефисом не рвётся. */
+const glue = (s: string) => esc(s).replace(/(^|[\s«(])([А-Яа-яёЁ]{1,2}|the|a|of|to|in|on|by) (?=\S)/gi, "$1$2\u00a0").replace(/[\p{L}\p{M}\d]+(?:-[\p{L}\p{M}\d]+)+/gu, (w) => (w.length <= 18 ? w.replace(/-/g, "\u2011") : w));
 const go = (l: Lang, href: string) => esc(nearest(l, href));
 const page = (w: Work) => `${ROOT}/${w.id}`;
 /** Строка списка. Сразу открывается чтение, если текст стоит на сайте. */
-const row = (l: Lang, w: Work, n = "") => `<li><a href="${go(l, w.href)}">${n ? `<i>${n}</i>` : ""}<b>${glue(titleOf(w, l))}</b>${l === "ru" && w.kind !== "saying" ? `<span lang="sa-Latn">${esc(w.title.en)}</span>` : ""}${w.kind !== "song" && aboutOf(w, l) ? `<small>${glue(aboutOf(w, l)!)}</small>` : l === "ru" && w.line ? `<small>${glue(w.line)}</small>` : ""}${(w.year && !w.ord) || w.open ? `<em>${[w.ord ? "" : w.year ?? "", w.open ? UI.read[l] : ""].filter(Boolean).map((x, i, a) => (i === a.length - 1 && w.open ? `<u>${x}</u>` : esc(x))).join("")}</em>` : ""}</a></li>`;
+const row = (l: Lang, w: Work, n = "") => `<li><a href="${go(l, w.href)}">${n ? `<i>${n}</i>` : ""}<b>${glue(titleOf(w, l))}</b>${l === "ru" && w.kind !== "saying" ? `<span lang="sa-Latn">${glue(w.title.en)}</span>` : ""}${w.kind !== "song" && aboutOf(w, l) ? `<small>${glue(aboutOf(w, l)!)}</small>` : l === "ru" && w.line ? `<small>${glue(w.line)}</small>` : ""}${(w.year && !w.ord) || w.open ? `<em>${[w.ord ? "" : w.year ?? "", w.open ? UI.read[l] : ""].filter(Boolean).map((x, i, a) => (i === a.length - 1 && w.open ? `<u>${x}</u>` : esc(x))).join("")}</em>` : ""}</a></li>`;
 const kids = (id: string) => WORKS.filter((w) => w.in === id).sort((a, b) => place(a) - place(b));
 /** Место части в книге: вступление впереди глав, заключение (end) после них. */
 const place = (w: Work) => (w.end ? 1e3 : w.ord ?? 0);
@@ -85,7 +85,7 @@ function one(w: Work, l: Lang, text: string): string {
   if (w.date && w.date[l] !== w.year) facts.push([UI.date, esc(saidOf(w.date, l))]); else if (w.year) facts.push([UI.year, esc(w.year.replace("-", "–"))]);
   if (w.lang?.length) facts.push([UI.lang, w.lang.map((x) => LANGS[x][l]).join(", ")]); if (w.source) facts.push([w.kind === "saying" ? UI.known : UI.source, up ? `<a href="${go(l, page(up))}">${esc(saidOf(w.source, l))}</a>` : esc(saidOf(w.source, l))]);
   const step = (x: Work | undefined, k: "prev" | "next") => (x ? `<a class="${k}" href="${go(l, page(x))}"><small>${UI[k][l]}</small>${esc(titleOf(x, l))}</a>` : "<span></span>");
-  return `<article class="work"><p class="eyebrow">${kind[1][l]}</p><h1>${glue(titleOf(w, l))}</h1>${l === "ru" && w.kind !== "saying" ? `<p class="iast" lang="sa-Latn">${esc(w.title.en)}</p>` : ""}${aboutOf(w, l) ? `<p class="about">${glue(aboutOf(w, l)!)}</p>` : ""}<p class="by">${live(who.slug) ? `<a href="${go(l, "/" + who.slug)}">${who.name[l]}</a>` : who.name[l]}</p>`
+  return `<article class="work"><p class="eyebrow">${kind[1][l]}</p><h1>${glue(titleOf(w, l))}</h1>${l === "ru" && w.kind !== "saying" ? `<p class="iast" lang="sa-Latn">${glue(w.title.en)}</p>` : ""}${aboutOf(w, l) ? `<p class="about">${glue(aboutOf(w, l)!)}</p>` : ""}<p class="by">${live(who.slug) ? `<a href="${go(l, "/" + who.slug)}">${who.name[l]}</a>` : who.name[l]}</p>`
     + (w.text || (w.open && own.length) ? "" : w.open ? `<p class="go"><a class="pill" href="${go(l, w.href)}">${UI.read[l]}</a></p>` : `<p class="soon">${glue(w.note ? saidOf(w.note, l) : UI.soon[l])}</p>`)
     + (facts.length ? `<dl>${facts.map(([k, v]) => `<div><dt>${k[l]}</dt><dd>${v}</dd></div>`).join("")}</dl>` : "") + text
     + (own.length ? `<ol class="list">${own.map((x) => row(l, x, x.ord ? String(x.ord) : "")).join("")}</ol>` : "")
