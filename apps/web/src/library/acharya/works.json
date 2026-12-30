@@ -1300,7 +1300,7 @@
     "bn"
    ],
    "year": "1893",
-   "open": false,
+   "open": true,
    "href": "/acharya-books/works/jaiva-dharma"
   },
   {
@@ -19157,6 +19157,906 @@
    "in": "sri-krsna-samhita",
    "end": true,
    "href": "/acharya-books/works/sri-krsna-samhita-upasamhara",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-foreword",
+   "by": "bst",
+   "kind": "chapter",
+   "title": {
+    "en": "Upodghāta",
+    "ru": "Уподгхата"
+   },
+   "about": {
+    "en": "The foreword of the 1927 edition",
+    "ru": "Предисловие к изданию 1927 года"
+   },
+   "lang": [
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "href": "/acharya-books/works/jaiva-dharma-foreword",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-01",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Jīvera nitya o naimittika dharma",
+    "ru": "Дживера нитья о наймиттика дхарма"
+   },
+   "about": {
+    "en": "The eternal dharma of the jīva and the dharma of circumstance",
+    "ru": "Вечная и временная дхарма дживы"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 1,
+   "href": "/acharya-books/works/jaiva-dharma-01",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-02",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Jīvera nitya-dharma śuddha o sanātana",
+    "ru": "Дживера нитья-дхарма шуддха о санатана"
+   },
+   "about": {
+    "en": "The eternal dharma of the jīva is pure and without beginning",
+    "ru": "Вечная дхарма дживы чиста и извечна"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 2,
+   "href": "/acharya-books/works/jaiva-dharma-02",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-03",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Naimittika dharma asampūrṇa, heya, miśra o acirasthāyī",
+    "ru": "Наймиттика дхарма асампурна, хея, мишра о ачирастхайи"
+   },
+   "about": {
+    "en": "The dharma of circumstance is incomplete, mixed and does not last",
+    "ru": "Временная дхарма неполна, смешанна и недолговечна"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 3,
+   "href": "/acharya-books/works/jaiva-dharma-03",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-04",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Nitya-dharmera nāmāntara vaiṣṇava-dharma",
+    "ru": "Нитья-дхармера намантара вайшнава-дхарма"
+   },
+   "about": {
+    "en": "Vaiṣṇava dharma is another name of the eternal dharma",
+    "ru": "Вайшнава-дхарма есть другое имя вечной дхармы"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 4,
+   "href": "/acharya-books/works/jaiva-dharma-04",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-05",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Vaidhī-bhakti nitya-dharma, naimittika naya",
+    "ru": "Вайдхи-бхакти нитья-дхарма, наймиттика ная"
+   },
+   "about": {
+    "en": "Bhakti by rule is the eternal dharma, not one of circumstance",
+    "ru": "Вайдхи-бхакти есть вечная дхарма, а не временная"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 5,
+   "href": "/acharya-books/works/jaiva-dharma-05",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-06",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Nitya-dharma o jāti-varṇādi bheda",
+    "ru": "Нитья-дхарма о джати-варнади бхеда"
+   },
+   "about": {
+    "en": "The eternal dharma and the distinctions of birth and varṇa",
+    "ru": "Вечная дхарма и различия рождения и варны"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 6,
+   "href": "/acharya-books/works/jaiva-dharma-06",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-07",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Nitya-dharma o saṁsāra",
+    "ru": "Нитья-дхарма о самсара"
+   },
+   "about": {
+    "en": "The eternal dharma and worldly life",
+    "ru": "Вечная дхарма и мирская жизнь"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 7,
+   "href": "/acharya-books/works/jaiva-dharma-07",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-08",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Nitya-dharma o vyavahāra",
+    "ru": "Нитья-дхарма о вьявахара"
+   },
+   "about": {
+    "en": "The eternal dharma and conduct",
+    "ru": "Вечная дхарма и поведение"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 8,
+   "href": "/acharya-books/works/jaiva-dharma-08",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-09",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Nitya-dharma o prākṛta vijñāna evaṁ sabhyatā",
+    "ru": "Нитья-дхарма о пракрита вигьяна эвам сабхьята"
+   },
+   "about": {
+    "en": "The eternal dharma, material science and civilisation",
+    "ru": "Вечная дхарма, материальная наука и цивилизация"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 9,
+   "href": "/acharya-books/works/jaiva-dharma-09",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-10",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Nitya-dharma o itihāsa",
+    "ru": "Нитья-дхарма о итихаса"
+   },
+   "about": {
+    "en": "The eternal dharma and history",
+    "ru": "Вечная дхарма и история"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 10,
+   "href": "/acharya-books/works/jaiva-dharma-10",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-11",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Nitya-dharma o vyutparasta arthāt pauttalikatā",
+    "ru": "Нитья-дхарма о вьютпараста артхат паутталиката"
+   },
+   "about": {
+    "en": "The eternal dharma and idolatry",
+    "ru": "Вечная дхарма и идолопоклонство"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 11,
+   "href": "/acharya-books/works/jaiva-dharma-11",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-12",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Nitya-dharma o sādhana",
+    "ru": "Нитья-дхарма о садхана"
+   },
+   "about": {
+    "en": "The eternal dharma and sādhana",
+    "ru": "Вечная дхарма и садхана"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 12,
+   "href": "/acharya-books/works/jaiva-dharma-12",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-13",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Pramāṇa-vicāra o prameya ārambha",
+    "ru": "Прамана-вичара о прамея арамбха"
+   },
+   "about": {
+    "en": "Sambandha, abhidheya, prayojana: the evidence and the beginning of what is to be known",
+    "ru": "Самбандха, абхидхея, прайоджана: о свидетельствах и начало о предмете познания"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 13,
+   "href": "/acharya-books/works/jaiva-dharma-13",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-14",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Prameyāntargata śakti-vicāra",
+    "ru": "Прамеянтаргата шакти-вичара"
+   },
+   "about": {
+    "en": "Sambandha, abhidheya, prayojana: the energy of the Lord",
+    "ru": "Самбандха, абхидхея, прайоджана: об энергии Господа"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 14,
+   "href": "/acharya-books/works/jaiva-dharma-14",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-15",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Prameyāntargata jīva-vicāra",
+    "ru": "Прамеянтаргата джива-вичара"
+   },
+   "about": {
+    "en": "Sambandha, abhidheya, prayojana: the jīva",
+    "ru": "Самбандха, абхидхея, прайоджана: о дживе"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 15,
+   "href": "/acharya-books/works/jaiva-dharma-15",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-16",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Prameyāntargata māyā-kavalita jīva-vicāra",
+    "ru": "Прамеянтаргата мая-кавалита джива-вичара"
+   },
+   "about": {
+    "en": "Sambandha, abhidheya, prayojana: the jīva held by māyā",
+    "ru": "Самбандха, абхидхея, прайоджана: о дживе, захваченной майей"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 16,
+   "href": "/acharya-books/works/jaiva-dharma-16",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-17",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Prameyāntargata māyā-mukta jīva-vicāra",
+    "ru": "Прамеянтаргата мая-мукта джива-вичара"
+   },
+   "about": {
+    "en": "Sambandha, abhidheya, prayojana: the jīva free from māyā",
+    "ru": "Самбандха, абхидхея, прайоджана: о дживе, свободной от майи"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 17,
+   "href": "/acharya-books/works/jaiva-dharma-17",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-18",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Prameyāntargata bhedābheda-vicāra",
+    "ru": "Прамеянтаргата бхедабхеда-вичара"
+   },
+   "about": {
+    "en": "Sambandha, abhidheya, prayojana: difference and oneness",
+    "ru": "Самбандха, абхидхея, прайоджана: о различии и единстве"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 18,
+   "href": "/acharya-books/works/jaiva-dharma-18",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-19",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Prameyāntargata abhidheya-vicāra",
+    "ru": "Прамеянтаргата абхидхея-вичара"
+   },
+   "about": {
+    "en": "Sambandha, abhidheya, prayojana: the means",
+    "ru": "Самбандха, абхидхея, прайоджана: о средстве"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 19,
+   "href": "/acharya-books/works/jaiva-dharma-19",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-20",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Abhidheya-vicāra: vaidha-sādhana-bhakti",
+    "ru": "Абхидхея-вичара: вайдха-садхана-бхакти"
+   },
+   "about": {
+    "en": "Sambandha, abhidheya, prayojana: sādhana-bhakti by rule",
+    "ru": "Самбандха, абхидхея, прайоджана: о вайдхи-садхана-бхакти"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 20,
+   "href": "/acharya-books/works/jaiva-dharma-20",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-21",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Abhidheya-vicāra: rāgānugā-sādhana-bhakti",
+    "ru": "Абхидхея-вичара: рагануга-садхана-бхакти"
+   },
+   "about": {
+    "en": "Sambandha, abhidheya, prayojana: sādhana-bhakti that follows attachment",
+    "ru": "Самбандха, абхидхея, прайоджана: о рагануга-садхана-бхакти"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 21,
+   "href": "/acharya-books/works/jaiva-dharma-21",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-22",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Prameyāntargata prayojana-vicārārambha",
+    "ru": "Прамеянтаргата прайоджана-вичарарамбха"
+   },
+   "about": {
+    "en": "Sambandha, abhidheya, prayojana: the beginning of the goal",
+    "ru": "Самбандха, абхидхея, прайоджана: начало о цели"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 22,
+   "href": "/acharya-books/works/jaiva-dharma-22",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-23",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Prameyāntargata nāma-tattva-vicārārambha",
+    "ru": "Прамеянтаргата нама-таттва-вичарарамбха"
+   },
+   "about": {
+    "en": "Sambandha, abhidheya, prayojana: the beginning of the truth of the Name",
+    "ru": "Самбандха, абхидхея, прайоджана: начало об истине Имени"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 23,
+   "href": "/acharya-books/works/jaiva-dharma-23",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-24",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Prameyāntargata nāmāparādha-vicāra",
+    "ru": "Прамеянтаргата намапарадха-вичара"
+   },
+   "about": {
+    "en": "Sambandha, abhidheya, prayojana: offences to the Name",
+    "ru": "Самбандха, абхидхея, прайоджана: об оскорблениях Имени"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 24,
+   "href": "/acharya-books/works/jaiva-dharma-24",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-25",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Prameyāntargata nāmābhāsa-vicāra",
+    "ru": "Прамеянтаргата намабхаса-вичара"
+   },
+   "about": {
+    "en": "Sambandha, abhidheya, prayojana: the semblance of the Name",
+    "ru": "Самбандха, абхидхея, прайоджана: о намабхасе"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 25,
+   "href": "/acharya-books/works/jaiva-dharma-25",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-26",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Rasa-vicāra ārambha",
+    "ru": "Раса-вичара арамбха"
+   },
+   "about": {
+    "en": "The beginning of rasa: vibhāva",
+    "ru": "Начало о расе: вибхава"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 26,
+   "href": "/acharya-books/works/jaiva-dharma-26",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-27",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Rasa-vicāra",
+    "ru": "Раса-вичара"
+   },
+   "about": {
+    "en": "Rasa: anubhāva, sāttvika and vyabhicāri-bhāvas",
+    "ru": "О расе: анубхава, саттвика- и вьябхичари-бхавы"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 27,
+   "href": "/acharya-books/works/jaiva-dharma-27",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-28",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Rasa-vicāra",
+    "ru": "Раса-вичара"
+   },
+   "about": {
+    "en": "Rasa: sthāyi-bhāva",
+    "ru": "О расе: стхайи-бхава"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 28,
+   "href": "/acharya-books/works/jaiva-dharma-28",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-29",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Rasa-vicāra",
+    "ru": "Раса-вичара"
+   },
+   "about": {
+    "en": "Rasa: śānta, dāsya and sakhya",
+    "ru": "О расе: шанта, дасья и сакхья"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 29,
+   "href": "/acharya-books/works/jaiva-dharma-29",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-30",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Rasa-vicāra",
+    "ru": "Раса-вичара"
+   },
+   "about": {
+    "en": "Rasa: vātsalya, and the friendship and enmity of rasas",
+    "ru": "О расе: ватсалья, дружба и вражда рас"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 30,
+   "href": "/acharya-books/works/jaiva-dharma-30",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-31",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Madhura-rasa-vicāra",
+    "ru": "Мадхура-раса-вичара"
+   },
+   "about": {
+    "en": "Madhura-rasa: the ground of it, Goloka and Vraja",
+    "ru": "О мадхура-расе: её основа, Голока и Врадж"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 31,
+   "href": "/acharya-books/works/jaiva-dharma-31",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-32",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Madhura-rasa-vicāra",
+    "ru": "Мадхура-раса-вичара"
+   },
+   "about": {
+    "en": "Madhura-rasa: the hero, and those dear to Him",
+    "ru": "О мадхура-расе: герой и Его возлюбленные"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 32,
+   "href": "/acharya-books/works/jaiva-dharma-32",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-33",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Madhura-rasa-vicāra",
+    "ru": "Мадхура-раса-вичара"
+   },
+   "about": {
+    "en": "Madhura-rasa: Śrīmatī Rādhārāṇī and the heroines",
+    "ru": "О мадхура-расе: Шримати Радхарани и героини"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 33,
+   "href": "/acharya-books/works/jaiva-dharma-33",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-34",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Madhura-rasa-vicāra",
+    "ru": "Мадхура-раса-вичара"
+   },
+   "about": {
+    "en": "Madhura-rasa: the sakhīs",
+    "ru": "О мадхура-расе: сакхи"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 34,
+   "href": "/acharya-books/works/jaiva-dharma-34",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-35",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Madhura-rasa-vicāra",
+    "ru": "Мадхура-раса-вичара"
+   },
+   "about": {
+    "en": "Madhura-rasa: what awakens it and how it shows",
+    "ru": "О мадхура-расе: что её пробуждает и как она проявляется"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 35,
+   "href": "/acharya-books/works/jaiva-dharma-35",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-36",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Madhura-rasa-vicāra",
+    "ru": "Мадхура-раса-вичара"
+   },
+   "about": {
+    "en": "Madhura-rasa: sthāyi-bhāva, from rati to mahābhāva",
+    "ru": "О мадхура-расе: стхайи-бхава, от рати до махабхавы"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 36,
+   "href": "/acharya-books/works/jaiva-dharma-36",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-37",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śṛṅgāra-rasa-vicāra",
+    "ru": "Шрингара-раса-вичара"
+   },
+   "about": {
+    "en": "Śṛṅgāra-rasa: separation",
+    "ru": "О шрингара-расе: разлука"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 37,
+   "href": "/acharya-books/works/jaiva-dharma-37",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-38",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śṛṅgāra-rasa-vicāra",
+    "ru": "Шрингара-раса-вичара"
+   },
+   "about": {
+    "en": "Śṛṅgāra-rasa: meeting, and the pastimes of the eight watches",
+    "ru": "О шрингара-расе: встреча и лилы восьми частей суток"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 38,
+   "href": "/acharya-books/works/jaiva-dharma-38",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-39",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Līlā-praveśa-vicāra",
+    "ru": "Лила-правеша-вичара"
+   },
+   "about": {
+    "en": "Entering the līlā",
+    "ru": "О вхождении в лилу"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 39,
+   "href": "/acharya-books/works/jaiva-dharma-39",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "jaiva-dharma-40",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Sampatti-vicāra",
+    "ru": "Сампатти-вичара"
+   },
+   "about": {
+    "en": "The attainment",
+    "ru": "Об обретении"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "jaiva-dharma",
+   "ord": 40,
+   "href": "/acharya-books/works/jaiva-dharma-40",
    "open": true,
    "text": true
   },
