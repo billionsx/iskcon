@@ -807,8 +807,9 @@
     "bn"
    ],
    "year": "1886",
-   "open": false,
-   "href": "/acharya-books/works/prema-pradipa"
+   "open": true,
+   "href": "/acharya-books/works/prema-pradipa",
+   "text": true
   },
   {
    "id": "sri-visnu-sahasra-nama-stotram",
@@ -17844,6 +17845,216 @@
     "bn"
    ],
    "href": "/acharya-books/works/sri-harinama-cintamani-15",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "prema-pradipa-01",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Prathama prabhā",
+    "ru": "Пратхама прабха"
+   },
+   "about": {
+    "en": "Haridāsa Bābājī and Premadāsa Bābājī meet and set out for Śrī Govardhana",
+    "ru": "Харидаса Бабаджи и Премадаса Бабаджи встречаются и идут к Шри Говардхану"
+   },
+   "in": "prema-pradipa",
+   "ord": 1,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/prema-pradipa-01",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "prema-pradipa-02",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Dvitīya prabhā",
+    "ru": "Двития прабха"
+   },
+   "about": {
+    "en": "The kīrtana of Paṇḍita Bābājī in the cave of Śrī Govardhana, and the question of the yogī",
+    "ru": "Киртан Пандита Бабаджи в пещере Шри Говардхана и вопрос йога"
+   },
+   "in": "prema-pradipa",
+   "ord": 2,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/prema-pradipa-02",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "prema-pradipa-03",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Tṛtīya prabhā",
+    "ru": "Трития прабха"
+   },
+   "about": {
+    "en": "Mallika Mahāśaya, Narena Bābu and Ānanda Bābu come to the yogī; haṭha-yoga; faith in the Vaiṣṇava dharma awakens",
+    "ru": "Маллика Махашая, Нарена Бабу и Ананда Бабу приходят к йогу; хатха-йога; пробуждается вера в вайшнава-дхарму"
+   },
+   "in": "prema-pradipa",
+   "ord": 3,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/prema-pradipa-03",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "prema-pradipa-04",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Caturtha prabhā",
+    "ru": "Чатуртха прабха"
+   },
+   "about": {
+    "en": "The question of yoga and bhakti, the answer of Paṇḍita Bābājī, and the truth about the Deity",
+    "ru": "Вопрос о йоге и бхакти, ответ Пандита Бабаджи и истина о Божестве"
+   },
+   "in": "prema-pradipa",
+   "ord": 4,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/prema-pradipa-04",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "prema-pradipa-05",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Pañcama prabhā",
+    "ru": "Панчама прабха"
+   },
+   "about": {
+    "en": "Rāja-yoga is explained; the two bābus accept the Vaiṣṇava dharma",
+    "ru": "Объясняется раджа-йога; оба бабу принимают вайшнава-дхарму"
+   },
+   "in": "prema-pradipa",
+   "ord": 5,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/prema-pradipa-05",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "prema-pradipa-06",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Ṣaṣṭha prabhā",
+    "ru": "Шаштха прабха"
+   },
+   "about": {
+    "en": "The letters, the talk with a bāula, the essence of the Vaiṣṇava dharma, and the hari-mantra",
+    "ru": "Письма, беседа с баулом, суть вайшнава-дхармы и хари-мантра"
+   },
+   "in": "prema-pradipa",
+   "ord": 6,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/prema-pradipa-06",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "prema-pradipa-07",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Saptama prabhā",
+    "ru": "Саптама прабха"
+   },
+   "about": {
+    "en": "Prema-kuñja: Premabhāvinī reads aloud",
+    "ru": "Према-кунджа: чтение Премабхавини"
+   },
+   "in": "prema-pradipa",
+   "ord": 7,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/prema-pradipa-07",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "prema-pradipa-08",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Aṣṭama prabhā",
+    "ru": "Аштама прабха"
+   },
+   "about": {
+    "en": "A letter from the Brāhma teacher, the answer of Narena Bābu, and the first explanation of rasa",
+    "ru": "Письмо наставника Брахма-самаджа, ответ Нарены Бабу и начало объяснения расы"
+   },
+   "in": "prema-pradipa",
+   "ord": 8,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/prema-pradipa-08",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "prema-pradipa-09",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Navama prabhā",
+    "ru": "Навама прабха"
+   },
+   "about": {
+    "en": "Paṇḍita Bābājī explains the truth of rasa",
+    "ru": "Пандит Бабаджи объясняет истину о расе"
+   },
+   "in": "prema-pradipa",
+   "ord": 9,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/prema-pradipa-09",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "prema-pradipa-10",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Daśama prabhā",
+    "ru": "Дашама прабха"
+   },
+   "about": {
+    "en": "The explanation of rasa is completed; the two bābus become firm in the Vaiṣṇava dharma",
+    "ru": "Объяснение расы завершается; оба бабу утверждаются в вайшнава-дхарме"
+   },
+   "in": "prema-pradipa",
+   "ord": 10,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/prema-pradipa-10",
    "open": true,
    "text": true
   },
