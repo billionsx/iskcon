@@ -1,0 +1,7 @@
+
+══ /ru 390 НЕ ОТКРЫЛАСЬ: page.evaluate: Target crashed 
+
+══ /ru/lineage 390 · экранов 40.1 · находок 1 · 52 с
+  пустота: 1
+    после «mds-pin.mds-earth > mds-pin.mds-earth» ×1 | 294 точек, дальше «dāsa» [снизу ; сверху mds-scene:60; внутри mds-words=192 mds-head=64 SPAN=33 SPAN=33]
+  помеха: картинок без снимка 0 (); с сайта не пришло 1 (/api/media 401)
