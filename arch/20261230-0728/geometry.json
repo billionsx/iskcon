@@ -493,15 +493,13 @@
   "__meta": {
    "href": "https://iskcon-web.ceo-5cb.workers.dev/music",
    "title": "Mahābhāva Dhāma.",
-   "bodyLen": 7612,
-   "head": "Книги\nПродолжить слушать\nБхагавад-гита как она есть\nОбзор армий на поле битвы Курукшетра\nШрила Прабхупада\n1 / 7\nБхагавад-гита\nкак она есть\nBhagavad-gītā·Песнь Бога\n\nЕго Божественная Милость Абхай Чара",
-   "amx": true,
+   "bodyLen": 0,
+   "head": "",
+   "amx": false,
    "scripts": 3,
    "gotoStatus": 200,
    "logs": [],
-   "errs": [
-    "Error: Minified React error #310; visit https://react.dev/errors/310 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
-   ]
+   "errs": []
   },
   ".amx": [
    {
@@ -514,7 +512,7 @@
     "letterSpacing": "normal",
     "fontWeight": "400",
     "color": "rgb(255, 255, 255)",
-    "text": "Книги\nПродолжить слушать\nБхагавад-гита к"
+    "text": "Книги\nШрила Прабхупада\n1 / 7\nБхагавад-ги"
    }
   ],
   ".amx-top": [
@@ -556,23 +554,11 @@
     "letterSpacing": "-0.45px",
     "fontWeight": "700",
     "color": "rgb(255, 255, 255)",
-    "text": "Продолжить слушать"
-   },
-   {
-    "left": 0,
-    "top": 229,
-    "width": 393,
-    "height": 65,
-    "fontSize": "20px",
-    "lineHeight": "25px",
-    "letterSpacing": "-0.45px",
-    "fontWeight": "700",
-    "color": "rgb(255, 255, 255)",
     "text": "Шрила Прабхупада"
    },
    {
     "left": 0,
-    "top": 741.25,
+    "top": 580.25,
     "width": 393,
     "height": 65,
     "fontSize": "20px",
@@ -584,7 +570,7 @@
    },
    {
     "left": 0,
-    "top": 1253.5,
+    "top": 1092.5,
     "width": 393,
     "height": 65,
     "fontSize": "20px",
@@ -596,7 +582,7 @@
    },
    {
     "left": 0,
-    "top": 1765.75,
+    "top": 1604.75,
     "width": 393,
     "height": 65,
     "fontSize": "20px",
@@ -608,7 +594,7 @@
    },
    {
     "left": 0,
-    "top": 2278,
+    "top": 2117,
     "width": 393,
     "height": 65,
     "fontSize": "20px",
@@ -622,7 +608,7 @@
   ".amx-showcase-i": [
    {
     "left": 20,
-    "top": 294,
+    "top": 133,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -634,7 +620,7 @@
    },
    {
     "left": 385,
-    "top": 294,
+    "top": 133,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -646,7 +632,7 @@
    },
    {
     "left": 750,
-    "top": 294,
+    "top": 133,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -658,7 +644,7 @@
    },
    {
     "left": 1115,
-    "top": 294,
+    "top": 133,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -670,7 +656,7 @@
    },
    {
     "left": 1480,
-    "top": 294,
+    "top": 133,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -682,7 +668,7 @@
    },
    {
     "left": 1845,
-    "top": 294,
+    "top": 133,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -694,7 +680,7 @@
    },
    {
     "left": 2210,
-    "top": 294,
+    "top": 133,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -706,7 +692,7 @@
    },
    {
     "left": 2575,
-    "top": 294,
+    "top": 133,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -718,7 +704,7 @@
    },
    {
     "left": 20,
-    "top": 806.25,
+    "top": 645.25,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -730,7 +716,7 @@
    },
    {
     "left": 385,
-    "top": 806.25,
+    "top": 645.25,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -742,7 +728,7 @@
    },
    {
     "left": 750,
-    "top": 806.25,
+    "top": 645.25,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -754,7 +740,7 @@
    },
    {
     "left": 1115,
-    "top": 806.25,
+    "top": 645.25,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -782,7 +768,7 @@
   "[data-amx-mini]": [
    {
     "left": 21,
-    "top": 713,
+    "top": 723,
     "width": 351,
     "height": 48,
     "fontSize": "16px",
@@ -796,7 +782,7 @@
   ".m-art": [
    {
     "left": 28,
-    "top": 719,
+    "top": 729,
     "width": 36,
     "height": 36,
     "fontSize": "16px",
@@ -810,7 +796,7 @@
   ".m-t": [
    {
     "left": 76,
-    "top": 727.5,
+    "top": 737.5,
     "width": 186,
     "height": 19,
     "fontSize": "16px",
@@ -824,7 +810,7 @@
   ".m-b": [
    {
     "left": 274,
-    "top": 717,
+    "top": 727,
     "width": 40,
     "height": 40,
     "fontSize": "16px",
@@ -836,7 +822,7 @@
    },
    {
     "left": 326,
-    "top": 717,
+    "top": 727,
     "width": 40,
     "height": 40,
     "fontSize": "16px",
@@ -850,7 +836,7 @@
   ".amx-tab": [
    {
     "left": 29.69,
-    "top": 777.7,
+    "top": 787.7,
     "width": 65.91,
     "height": 44.59,
     "fontSize": "10px",
@@ -862,7 +848,7 @@
    },
    {
     "left": 95.59,
-    "top": 777.7,
+    "top": 787.7,
     "width": 65.91,
     "height": 44.59,
     "fontSize": "10px",
@@ -874,7 +860,7 @@
    },
    {
     "left": 161.5,
-    "top": 777.7,
+    "top": 787.7,
     "width": 65.91,
     "height": 44.59,
     "fontSize": "10px",
@@ -886,7 +872,7 @@
    },
    {
     "left": 227.41,
-    "top": 777.7,
+    "top": 787.7,
     "width": 65.91,
     "height": 44.59,
     "fontSize": "10px",
@@ -900,7 +886,7 @@
   ".amx-tab span": [
    {
     "left": 45.17,
-    "top": 809.5,
+    "top": 819.5,
     "width": 34.92,
     "height": 11,
     "fontSize": "10px",
@@ -912,7 +898,7 @@
    },
    {
     "left": 108.42,
-    "top": 809.5,
+    "top": 819.5,
     "width": 40.25,
     "height": 11,
     "fontSize": "10px",
@@ -924,7 +910,7 @@
    },
    {
     "left": 170.86,
-    "top": 809.5,
+    "top": 819.5,
     "width": 47.19,
     "height": 11,
     "fontSize": "10px",
@@ -936,7 +922,7 @@
    },
    {
     "left": 232.17,
-    "top": 809.5,
+    "top": 819.5,
     "width": 56.36,
     "height": 11,
     "fontSize": "10px",
@@ -950,7 +936,7 @@
   ".amx-scir": [
    {
     "left": 310,
-    "top": 769,
+    "top": 779,
     "width": 62,
     "height": 62,
     "fontSize": "16px",
