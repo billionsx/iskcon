@@ -1,0 +1,16 @@
+{
+  "release": "PR #25 draft",
+  "blocks": [{
+    "id": "editorial catalogue and article (preview; not release-ready)",
+    "areas": {
+      "architecture": {"status":"pending","reference":"https://www.apple.com/newsroom/archive/","reference_observed":"article/index, category/date/title, local bar and breadcrumbs"},
+      "function": {"status":"pending","reference":"https://www.apple.com/newsroom/archive/","reference_observed":"filter year URL, ten items, reset, deep link and retained filter on back"},
+      "navigation": {"status":"pending"},
+      "layers": {"status":"pending","reference":"https://www.apple.com/newsroom/archive/","reference_observed":"search opens with focus and main aria-hidden; Close restores focus and content"},
+      "motion": {"status":"pending"},
+      "visual": {"status":"pending"},
+      "typography": {"status":"pending","reference":"https://www.apple.com/newsroom/2026/12/apple-begins-mac-mini-final-assembly-in-houston/","reference_observed":"computed desktop CSS title 48/52 and body 19/27; responsive reference stylesheet fixture measured"},
+      "accessibility": {"status":"pending"}
+    }
+  }]
+}

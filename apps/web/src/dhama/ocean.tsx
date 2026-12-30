@@ -4,7 +4,7 @@
  * Слово владельца 28.12.2026: «Этот блок можно сделать креативнее и не таким громоздким, а анимированным и взаимозаменяемым при скролле»
  * и «не ясно, почему и кто выше кого в этих волнах». Поэтому ачарьи одной волны стоят одной строкой и одним размером, три волны одной
  * высоты, а беспрецедентная выходит за края экрана и не опускается: она идёт сейчас. Вода и волна сняты заранее с настоящим светом
- * (сцены: worlds/ocean-*.webp), движение воды и подъём волны считает видеопроцессор. Полный список из «Введения» открывается касанием.
+ * (worlds/ocean-*.webp и ленты reels), видеопроцессор раскрывает нужный кадр. Полный список из «Введения» открывается касанием.
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Canvas, Pin, calm, progress, type Draw } from "./stage";
@@ -16,19 +16,26 @@ import { t } from "./lang";
 import { turns } from "./turns";
 import { linkYears, yearsOf } from "./years";
 import { SCRIPTURE_VOICE } from "../ui/voice";
-import calmSea from "./worlds/ocean-calm.webp";
-import waveSea from "./worlds/ocean-wave.webp";
-import greatSea from "./worlds/ocean-great.webp";
+import calmSea from "./worlds/ocean-calm-m.webp";
+import waveSea from "./worlds/ocean-wave-m.webp";
+import greatSea from "./worlds/ocean-great-m.webp";
+import calmSeaD from "./worlds/ocean-calm-d.webp";
+import waveSeaD from "./worlds/ocean-wave-d.webp";
+import greatSeaD from "./worlds/ocean-great-d.webp";
+import twinSea from "./worlds/ocean-twin-m.webp";
+import twinSeaD from "./worlds/ocean-twin-d.webp";
 import calmM from "./reels/calm-m.mp4";
 import calmD from "./reels/calm-d.mp4";
-import wave1 from "./reels/wave1-m.mp4";
-import wave2 from "./reels/wave2-m.mp4";
-import wave3 from "./reels/wave3-m.mp4";
+import waveM from "./reels/wave-m.mp4";
 import waveD from "./reels/wave-d.mp4";
+import waveLoopM from "./reels/waveloop-m.mp4";
+import waveLoopD from "./reels/waveloop-d.mp4";
 import greatM from "./reels/great-m.mp4";
 import greatD from "./reels/great-d.mp4";
 import greatLoopM from "./reels/greatloop-m.mp4";
 import greatLoopD from "./reels/greatloop-d.mp4";
+import twinM from "./reels/twin-m.mp4";
+import twinD from "./reels/twin-d.mp4";
 
 const VERSE = { ...SCRIPTURE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
 type Said = { text: string; key?: string; sign?: string; note?: string; own?: boolean };
@@ -55,87 +62,68 @@ const sea = (P: Plan, p: number) => {
   const far = sm((u - P.beyond + 0.2) / 0.9); return { u, k: Math.max(k, far), form: far > 0 ? 0 : form, far, gold: sm((u - P.beyond) / Math.max(0.5, P.end - P.beyond)) };
 };
 
-/* ── tX — спокойная вода, tY — волна с прозрачным небом. A: середина волны, уровень воды, точек экрана в точке кадра, широкий экран;
- *  B: подъём, форма, за края, золото; D: размах волны, широкий экран, верх снятого кадра, его ширина. Пока снятые ленты (tape.ts) не пришли,
- *  воду и волну ведёт эта же картина ── */
+/* ── Снятый океан: зыбь по спектру, отражение неба и солнечная дорожка по физике (сцена okean.py). tX — спокойная вода, tY — стоит волна,
+ *  tZ — беспрецедентная: те же кадры картинами, пока ленты (tape.ts) не пришли, поэтому пустого экрана нет. Ленты: первая под второй.
+ *  B: подъём, форма, за края, золото; D: широкий экран, верх снятого кадра, его ширина ── */
 const OCEAN = REELS + `
 uniform vec4 D;
-vec3 water(vec2 x) { x.x = A.w > .5 ? abs(mod(x.x + 1206., 2412.) - 1206.) : x.x; return texture(tX, x / vec2(1206., 2622.)).rgb; }
 void main() {
-  vec2 q = at(); float s = A.z, k = B.x; vec2 pc = vec2((q.x - S.x * .5) / s + 603., (q.y - A.y) / s + 1890.);
-  float dep = sat((pc.y - 1752.) / 700.); vec2 r = vec2(vn(vec2(pc.x * .011, pc.y * .055 - T * .8)), vn(vec2(pc.x * .009 + 7., pc.y * .07 - T * 1.05))) - .5; vec2 rip = r * dep * vec2(46., 22.) * step(1752., pc.y);
-  vec3 c = water(pc + rip); if (A.w > .5) c = mix(c, water(vec2(pc.x * .93 + 811., pc.y) + rip.yx * vec2(1., .5)), smoothstep(.3, .7, vn(pc * vec2(.0021, .006) + 3.)) * step(1752., pc.y));
-  c *= 1. + r.x * dep * .5;
-  float up = (A.y - q.y) / S.y; vec3 dawn = vec3(1., .66, .3); c += dawn * B.w * (.42 * exp(-abs(up - .06) * 4.4) + .10 * exp(-abs(up) * 1.6)) * (up > 0. ? 1. : .35);
-  if (D.y > .5 && B.z > .002) {   // Мак: беспрецедентная волна во всю ширину экрана встаёт из воды
-    float f = B.z, z = max(S.x / 2560., S.y / 1440.) * (1.04 + .05 * B.w), yb = mix(S.y * .76, max(S.y * .83, S.y * .46 + 605. * z), f), up2 = q.y < yb ? mix(.05, 1., f) : 1.; vec2 u = vec2((q.x - S.x) / (2560. * z) + 1., .66 + (q.y - yb) / (1440. * z) / up2); float high = sat((.66 - u.y) * 3.), low = sat((u.y - .66) * 3.);
-    u += (vec2(vn(u * 16. + vec2(T * .5, 0.)), vn(u * 18. + vec2(5., T * .65))) - .5) * vec2(.011, .009) * high * step(.1, u.y) + (vec2(vn(vec2(u.x * 14., u.y * 60. - T * .8)), vn(vec2(u.x * 11. + 7., u.y * 80. - T))) - .5) * vec2(.022, .012) * low;
-    vec3 g = texture(tZ, clamp(u, vec2(.002), vec2(.998))).rgb; g *= 1. + .16 * B.w; g += dawn * B.w * .16 * exp(-length((q - vec2(S.x * .62, S.y * .4)) / S.x) * 3.); g *= mix(.62, 1., smoothstep(.02, .56, q.x / S.x + max(0., q.y / S.y - .42))); c = mix(c, g, smoothstep(0., .4, f)); k = D.y > .5 ? k * (1. - smoothstep(0., .4, f)) : k;
-  }
-  if (k > .002) {
-    float Z = s * D.x; vec2 w = (q - A.xy) / Z; if (B.y > .5 && B.y < 1.5) w.x = -w.x; float n = w.x / 603.; float hill = 1.;
-    if (B.y > .5 && B.y < 1.5) n += .15 * (1. - n * n); if (B.y > 1.5) { n = n * .9 - .13 * (1. - n * n); hill = 1. - .16 * exp(-pow((n + .28) / .16, 2.)); }
-    float side = B.z > .5 ? 1. : smoothstep(1., .72, abs(n)); w.x = n * 603.;
-    float lift = max(k * hill * (.35 + .65 * side), .02); if (w.y < 0.) w.y /= lift; float top = sat(-w.y / 480.);
-    w += (vec2(vn(w * .021 + vec2(T * .55, 0.)), vn(w * .024 + vec2(5., T * .7))) - .5) * vec2(20., 16.) * (.3 + top);   // вода живёт: гребень дышит, пена бежит
-    vec2 uv = vec2(w.x + 603., w.y + 1890. - 1300.); float e = smoothstep(0., 60., uv.x) * smoothstep(1206., 1130., uv.x) * step(0., uv.y) * smoothstep(1322., 1000., uv.y); if (B.z > .5) e = smoothstep(0., 240., uv.x) * smoothstep(1206., 1080., uv.x) * step(0., uv.y) * smoothstep(1322., 1000., uv.y);   // у края снимка волна уходит в спокойную воду, а не тянется полосами
-    e *= mix(1., side, step(0., w.y)) * smoothstep(0., .16, k); vec4 m = texture(tY, uv / vec2(1206., 1322.));
-    c += dawn * B.z * exp(-length((q - vec2(A.x, A.y - 380. * Z)) / S.x) * 3.2) * .26;
-    c = c * (1. - m.a * e) + m.rgb * e * (1. + .16 * B.w);
-  }
-  if (F.y > 0.) {   // снятый океан: под ним спокойная вода или подъём, поверх него волна или её петля
-    float W = D.w, wide = D.y; vec2 u = vec2((q.x - S.x) / W + 1., (q.y - D.z) / (W * mix(2.17442, .5625, wide))); if (wide < .5) u.x = (q.x - S.x * .5) / W + .5;
-    if (wide > .5 && B.z < .001) { float x = sat((u.x - .3) / .7); u.x = mix(u.x, .3 + .7 * pow(x, B.y < .5 ? 1. : B.y < 1.5 ? .84 : 1.2), step(.3, u.x)); }   // три волны одной высоты, у каждой свой гребень
-    float air = smoothstep(.75, .3, u.y); vec2 live = (vec2(vn(u * vec2(34., 26.) + vec2(T * .5, 0.)), vn(u * vec2(30., 28.) + vec2(5., T * .6))) - .5) * vec2(.005, .004) * sat(B.x) * (1. - B.z);
-    u = clamp(u, vec2(.001, .002), vec2(.999, .998)); vec3 a = reel1(u), b = F.w > 0. ? reel2(clamp(u + live, vec2(.001, .002), vec2(.999))) : a; vec3 m = mix(a, b, F.w); if (B.z > .001 && B.z < .14) { float k = F.w, sink = (1. - sm(k)) * mix(.135, .09, wide), y = u.y - sink; b = reel2(clamp(vec2(u.x, y), vec2(.001, .002), vec2(.999))); m = mix(a, b, smoothstep(0., 1., k * 2.4 - 1.4 * smoothstep(.60, .52, y))); }   // золотой вал встаёт из-за горизонта: сперва вода, потом небо
-    m *= 1. + .16 * B.w; m += dawn * B.w * .10 * exp(-abs(up - .3) * 5.) * (1. - sat(dot(m, vec3(.6)))); c = mix(c, m, F.y);
-  }
-  c *= smoothstep(0., 104., q.y) * smoothstep(S.y, S.y - 90., q.y); c += (h1(gl_FragCoord.xy + fract(T) * 61.) - .5) / 220.; o = vec4(c, 1.);
+  vec2 q = at(); float wide = D.y, W = D.w, k = sat(B.x) * (1. - B.z); vec2 u = vec2((q.x - S.x * .5) / W + .5, (q.y - D.z) / (W * mix(2.166667, .57, wide)));
+  float e = B.y < .5 ? 1. : B.y < 1.5 ? .84 : 1.17, x = sat((u.x - .3) / .7); u.x = mix(u.x, .3 + .7 * pow(x, mix(1., e, k)), step(.3, u.x));   // три волны одной высоты, у каждой свой гребень; пока вода спокойна, кадр ровный
+  float air = smoothstep(0., -.02, u.y); if (u.y < 0.) u.y = min(-u.y * .22, .07);   // над снятым кадром небо продолжается отражением, без столбов
+  u = clamp(u, vec2(.001, .0015), vec2(.999, .9985)); float sea = smoothstep(.70, .78, u.y); vec2 v = clamp(u + (vec2(vn(vec2(u.x * 26., u.y * 90. - T * .7)), vn(vec2(u.x * 20. + 7., u.y * 110. - T * .9))) - .5) * vec2(.012, .005) * sea * (1. - F.y), vec2(.001), vec2(.999));
+  vec3 c = mix(mix(texture(tX, v).rgb, texture(tY, v).rgb, smoothstep(.1, .9, k)), texture(tZ, v).rgb, smoothstep(.1, .9, B.z));
+  if (F.y > 0.) { vec3 a = reel1(u), b = F.w > 0. ? reel2(u) : a;
+    if (air > 0.) { vec3 m = vec3(0.); for (int i = 0; i < 8; i++) { vec2 d = clamp(u + vec2((float(i) - 3.5) * .011, .004 + .006 * float((i * 3) % 8)), vec2(.001), vec2(.999)); m += F.w > .5 ? reel2(d) : reel1(d); } m /= 8.; a = mix(a, m, air); b = mix(b, m, air); }   // продолжение неба мягкое: клетки сжатия не вытягиваются в полосы
+    c = mix(c, mix(a, b, F.w), F.y); }
+  float up = (u.y - .64) * W / S.y; c *= 1. + .16 * B.w; c += vec3(1., .66, .3) * B.w * .07 * exp(-abs(up + .3) * 5.) * (1. - sat(dot(c, vec3(.6))));
+  c *= mix(1., mix(.46, 1., smoothstep(.20, .60, q.x / S.x)), wide);   // Мак: слова слева, за ними вечер темнее
+  c *= smoothstep(0., 104., q.y) * smoothstep(S.y, S.y - 60., q.y); c += (h1(gl_FragCoord.xy + fract(T) * 61.) - .5) / 150.; o = vec4(c, 1.);
 }`;
 const bitmap = (src: string): Promise<TexImageSource> => fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(src)))).then((b) => createImageBitmap(b, { premultiplyAlpha: "premultiply" }));
-const place = (w: number, h: number, far: number) => {
-  const wide = w >= 1069; const s = wide ? h / 1250 : Math.min(w / 1206, h / 1900), base = h * (wide ? 0.74 : h < 690 ? 0.8 : 0.745) + h * (wide ? 0.13 : 0.1) * far;
-  return { x: w * (wide ? 0.7 + 0.11 * far : 0.5), y: base, s: wide ? s : Math.max(s, w / 1206), wide, big: 1 + (wide ? 0.56 : 0.62) * far };
+const land = () => window.innerWidth >= 1069;
+/** Где стоит снятый кадр: ширина и верх. Взгляд поднимается раньше беспрецедентной волны: её гребень ни в один миг не заходит на слова. */
+const place = (w: number, h: number, v: ReturnType<typeof sea>) => {
+  const wide = w >= 1069, r = wide ? 0.57 : 2.166667, W = Math.max(w, h / r), H = W * r, tilt = sm(v.far * 2.2), base = h * (h < 690 ? 0.8 : 0.745) - 0.69 * H;
+  return { wide, W, H, top: (wide ? (h - H) / 2 + h * 0.265 * tilt : base + (h * 0.47 - 0.405 * H - base) * tilt) - h * 0.02 * v.gold };
 };
-const BORN = 0.14;   // за эту долю подъёма беспрецедентная волна выходит из спокойной воды
-/** Какие ленты идут сейчас. Спокойная вода идёт сама; волна поднимается и опускается за рукой и, пока стоит, дышит; беспрецедентная поднимается один раз, дальше идёт её петля. */
+/** Какие ленты идут сейчас. Спокойная вода идёт сама; волна поднимается и опускается за рукой, а пока стоит, вода в ней живёт петлёй; беспрецедентная поднимается один раз, дальше идёт её петля. */
 const rolls = (v: ReturnType<typeof sea>, t: number): (Roll | null)[] => {
-  const phone = window.innerWidth < 735, great = phone ? 4 : 2, water: Roll = [0, t * 30, 1, true];
-  if (v.far > 0.001) { const rise: Roll = [great, v.far * 149, 1], loop: Roll = [great + 1, t * 30, sm((v.far - 0.9) / 0.1), true]; rise[1] = Math.max(0, v.far - 0.06) * 158.5; return v.far < BORN ? [water, [great, rise[1], v.far / BORN]] : [rise, loop]; }
-  if (v.k > 0.003) return [water, [phone ? 1 + v.form : 1, v.k * (149 - 7 * (1 - Math.cos(t * 0.8))), sm(v.k / 0.1)]];
+  const water: Roll = [0, t * 30, 1, true];
+  if (v.far > 0.001) { const rise: Roll = [3, v.far * 149, 1]; return v.far < 0.12 ? [water, [3, v.far * 149, sm(v.far / 0.12)]] : [rise, [4, t * 30, sm((v.far - 0.9) / 0.1), true]]; }
+  if (v.k > 0.9) return [[1, v.k * 149, 1], [2, t * 30, sm((v.k - 0.9) / 0.1), true]];
+  if (v.k > 0.003) return [water, [1, v.k * (149 + 80 * Math.sin(t * 0.55) * Math.max(0, 1 - v.k * 2)), sm(v.k / 0.12)]];
   return [water, null];
 };
 const glass = (P: Plan): Shade => ({
-  get key() { return window.innerWidth >= 1069 ? "tide-d" : "tide"; }, frag: OCEAN, scale: 2, dense: true, pics: () => (window.innerWidth >= 1069 ? [calmSea, waveSea, greatSea] : [calmSea, waveSea]).map(bitmap),
-  reels: () => (window.innerWidth >= 1069 ? [calmD, waveD, greatD, greatLoopD] : window.innerWidth < 735 ? [calmM, wave1, wave2, wave3, greatM, greatLoopM] : []),
-  set: (w, h, p, time) => { const v = sea(P, p), a = place(w, h, v.far); const land = w >= 1069, W = Math.max(w, h / (land ? 0.5625 : 2.17442)), H = W * (land ? 0.5625 : 2.17442), tilt = sm(v.far * 2.2), base = h * (h < 690 ? 0.8 : 0.745) - 0.69 * H, top = land ? (h - H) / 2 + h * (0.265 * tilt - 0.02 * v.gold) : base + (h * 0.46 - 0.222 * H - base) * tilt - h * 0.02 * v.gold; /* взгляд поднимается раньше волны: её гребень ни в один миг не заходит на слова */ a.big += (a.wide ? 0.14 : 0.34) * v.far * v.gold; return { A: [a.x + Math.sin(time * 0.17) * w * 0.006, a.y + Math.sin(time * 0.5) * 2, a.s, a.wide || a.s * 1206 < w ? 1 : 0], B: [v.k * (1 + 0.012 * Math.sin(time * 0.6)), v.form, v.far, v.gold], D: [a.big, a.wide ? 1 : 0, top, W], R: rolls(v, time) }; },
+  get key() { return land() ? "tide-d" : "tide"; }, frag: OCEAN, scale: 2, dense: true, pics: () => (land() ? [calmSeaD, waveSeaD, greatSeaD] : [calmSea, waveSea, greatSea]).map(bitmap),
+  reels: () => (land() ? [calmD, waveD, waveLoopD, greatD, greatLoopD] : [calmM, waveM, waveLoopM, greatM, greatLoopM]),
+  set: (w, h, p, time) => { const v = sea(P, p), a = place(w, h, v); return { A: [0, 0, 1, 0], B: [v.k, v.form, v.far, v.gold], D: [0, a.wide ? 1 : 0, a.top, a.W], R: rolls(v, time) }; },
 });
 /* ── два океана: одна вода, два света над ней, синий и золотой; с прокруткой они сходятся, и вода становится одной.
- *  A: уровень горизонта, точек экрана в точке кадра, где два света; B: сближение, где кончается рисунок ── */
-const TWIN = `
+ *  A: уровень горизонта, точек экрана в точке кадра, где два света; B: сближение, где кончается рисунок, ширина снятого кадра, где в нём горизонт ── */
+const TWIN = REELS + `
 void main() {
-  vec2 q = at(); float s = A.y, k = B.x; vec2 pc = vec2((q.x - S.x * .5) / s + 603., (q.y - A.x) / s + 1760.); float below = step(A.x, q.y), dep = sat((pc.y - 1760.) / 760.);
-  vec2 r = vec2(vn(vec2(pc.x * .011, pc.y * .055 - T * .8)), vn(vec2(pc.x * .009 + 7., pc.y * .07 - T * 1.05))) - .5; vec2 x = pc + r * dep * vec2(46., 22.) * below; x.x = abs(mod(x.x + 1206., 2412.) - 1206.);
-  vec3 w = texture(tX, x / vec2(1206., 2622.)).rgb; float glint = sat(dot(w, vec3(.5, .4, .1)) * 1.9 - .16), body = dot(w, vec3(.2, .3, .5));
+  vec2 q = at(); float s = A.y, k = B.x; vec2 pc = vec2((q.x - S.x * .5) / s + 603., (q.y - A.x) / s + 1760.); float below = step(A.x, q.y); vec2 x = clamp(vec2((q.x - S.x * .5) / B.z + .5, B.w + (q.y - A.x) / (B.z * (B.w < .66 ? .57 : 2.166667))), vec2(.001), vec2(.999));
+  vec3 w = texture(tX, x).rgb; if (F.y > 0.) w = mix(w, reel1(x), F.y); float glint = sat(dot(w, vec3(.5, .4, .1)) * 1.8 - .30), body = dot(w, vec3(.2, .3, .5));
   vec3 blue = vec3(.24, .46, 1.), gold = vec3(1., .68, .28); float a = A.z, b = A.w, u = min(S.x, 900.); vec3 c = vec3(.004, .007, .02) + vec3(stars(q, 24.)) * .7 * (1. - below) * sat(1.1 - q.y / A.x);
   float da = length((q - vec2(a, A.x - u * .03)) / u), db = length((q - vec2(b, A.x - u * .03)) / u); float mixd = smoothstep(-.5, .5, (q.x - (a + b) * .5) / (u * .5) + (vn(pc * .006 + 2.) - .5) * .5 * below); vec3 tone = mix(mix(blue, gold, mixd), vec3(1., .68, .28), k * .9);
   if (below < .5) { c += blue * (exp(-da * 17.) * .95 + exp(-da * 5.) * .24) * (1. - k * .8) + gold * (exp(-db * 17.) * (.95 + k * .5) + exp(-db * 5.) * .26); c += tone * exp(-(A.x - q.y) / u * 11.) * .12; }
   else {
-    float y = (q.y - A.x) / u, wa = (q.x - a) / (u * (.055 + y * .5)), wb = (q.x - b) / (u * (.055 + y * .5)); c += tone * body * .34 * exp(-y * 1.3); c += tone * glint * .16 * exp(-y * 1.6);
+    float y = (q.y - A.x) / u, wa = (q.x - a) / (u * (.055 + y * .5)), wb = (q.x - b) / (u * (.055 + y * .5)); c += tone * body * .20 * exp(-y * 1.3); c += tone * glint * .16 * exp(-y * 1.6);
     c += blue * glint * exp(-wa * wa) * 1.15 * (1. - k * .85) + gold * glint * exp(-wb * wb) * (1.2 + k * .3); c += tone * exp(-y * 30.) * .16;
   }
   c *= smoothstep(0., 90., q.y) * smoothstep(B.y, B.y - S.y * .2, q.y); fin(c * 1.1);
 }`;
 export const twin: Shade = {
-  key: "twin", frag: TWIN, scale: 2, dense: true, pics: () => [bitmap(calmSea)],
-  set: (w, h, p) => { const wide = w >= 735, near = sm((p - 0.1) / 0.75), gap = Math.min(w * (wide ? 0.24 : 0.29), 420) * (1 - near); return { A: [h * (wide ? 0.4 : 0.37), Math.max(w / 1206, h / 1500), w / 2 - gap, w / 2 + gap], B: [near, h * 0.84] }; },
+  get key() { return land() ? "twin-d" : "twin"; }, frag: TWIN, scale: 2, dense: true, pics: () => [bitmap(land() ? twinSeaD : twinSea)], reels: () => [land() ? twinD : twinM],
+  set: (w, h, p, time) => { const wide = w >= 735, d = w >= 1069, near = sm((p - 0.1) / 0.75), gap = Math.min(w * (wide ? 0.24 : 0.29), 420) * (1 - near); return { A: [h * (wide ? 0.4 : 0.37), Math.max(w / 1206, h / 1500), w / 2 - gap, w / 2 + gap], B: [near, h * 0.84, d ? Math.max(w, h * 1.7) : Math.max(w, h * 0.95), d ? 0.6415 : 0.6915], R: [[0, time * 30, 1, true], null] }; },
 };
-/** Простой холст: те же два снимка, когда видеопроцессор сцене не по силам. */
+/** Простой холст: те же снимки, когда видеопроцессор сцене не по силам. */
 let pics: HTMLImageElement[] | null = null;
 const flat = (P: Plan): Draw => (g, w, h, p) => {
-  pics ??= [calmSea, waveSea].map((x) => { const i = new Image(); i.src = x; i.onload = () => window.dispatchEvent(new Event("mds-flora")); return i; }); const v = sea(P, p), a = place(w, h, v.far); g.clearRect(0, 0, w, h); const [c, m] = pics; if (!c.complete || !m.complete) return;
-  const W = 1206 * a.s; for (let i = -2; i <= 2; i++) { g.save(); g.translate(w / 2 + i * W, 0); if (i % 2) g.scale(-1, 1); if (Math.abs(i) * W < w / 2 + W / 2) g.drawImage(c, -W / 2, a.y - 1890 * a.s, W + 1, 2622 * a.s); g.restore(); }
-  if (v.k > 0.02) { const z = a.s * a.big; g.save(); g.translate(a.x, a.y); if (v.form === 1) g.scale(-1, 1); g.drawImage(m, 0, 0, 1206, 590, -603 * z, -590 * z * v.k, 1206 * z, 590 * z * v.k); g.restore(); }
+  pics ??= (land() ? [calmSeaD, waveSeaD, greatSeaD] : [calmSea, waveSea, greatSea]).map((x) => { const i = new Image(); i.src = x; i.onload = () => window.dispatchEvent(new Event("mds-flora")); return i; }); const v = sea(P, p), a = place(w, h, v); g.clearRect(0, 0, w, h);
+  pics.forEach((x, i) => { const k = i ? sm(i === 1 ? v.k : v.far) : 1; if (k < 0.01 || !x.complete || !x.naturalWidth) return; g.globalAlpha = k; if (a.top > 0) g.drawImage(x, 0, 0, x.naturalWidth, 4, (w - a.W) / 2, 0, a.W, a.top + 1); g.drawImage(x, (w - a.W) / 2, a.top, a.W, a.H); }); g.globalAlpha = 1;
 };
 
 export function Ocean({ s, lit, source }: { s: Tide; lit: (x: string, key?: string) => ReactNode; source: (x: string) => ReactNode }) {
