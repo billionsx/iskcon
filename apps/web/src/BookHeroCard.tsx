@@ -43,7 +43,7 @@ export function BookHeroCard({ book, topLeft, onOpen, flash, onMenuSelect, prese
 
   return (
     <>
-      <article
+      <article className={LIB && !onOpen && book.work === "cc" ? "lib-cc-cover" : undefined}
         style={{
           position: "relative", width: "100%", aspectRatio: "4 / 5", overflow: "hidden", borderRadius: 20,
           border: "0.5px solid var(--color-hairline, rgba(0,0,0,.08))", background: GRAPHITE,
