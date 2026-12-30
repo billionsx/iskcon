@@ -181,6 +181,21 @@
       "title": "Śrīla Prabhupāda: Letter to Citsukhānanda, Los Angeles, 5 January 1974",
       "url": "https://vedabase.io/en/library/letters/letter-to-citsukhananda-19/",
       "kind": "primary_letter"
+    },
+    "ks-1973-12-15": {
+      "title": "Śrīla Prabhupāda: Letter to Kuruśreṣṭha, Los Angeles, 15 December 1973",
+      "url": "https://vedabase.io/en/library/letters/letter-to-kurusrestha-6/",
+      "kind": "primary_letter"
+    },
+    "ks-1974-12-28": {
+      "title": "Śrīla Prabhupāda: Letter to Kuruśreṣṭha, Bombay, 28 December 1974",
+      "url": "https://vedabase.io/en/library/letters/letter-to-kurusrestha-8/",
+      "kind": "primary_letter"
+    },
+    "ks-1973-10-16": {
+      "title": "Śrīla Prabhupāda: Letter to Kuruśreṣṭha, Bombay, 16 October 1973",
+      "url": "https://vedabase.io/en/library/letters/letter-to-kurusrestha-5/",
+      "kind": "primary_letter"
     }
   },
   "people": [
@@ -6302,6 +6317,46 @@
       },
       "events": [
         {
+          "id": "sp-058f6a156136dafcd9db278c-letter-1973-10-16-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1973-10-16",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ks-1973-10-16"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter accepts this disciple and directs Karandhara to chant on the beads and hold a fire ceremony. The precise ceremony date is not confirmed.",
+            "ru": "Письмом Шрила Прабхупада принял ученика и поручил Карандхаре прочитать мантру на чётках и провести огненное жертвоприношение. Точная дата обряда не подтверждена.",
+            "hi": "पत्र में शिष्य की स्वीकृति तथा करन्धर को माला पर मंत्र जपने और अग्नि-संस्कार करने का निर्देश है। संस्कार की ठीक तारीख निश्चित नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং করন্ধরকে মালায় মন্ত্র জপ ও অগ্নি-অনুষ্ঠান করার নির্দেশ রয়েছে। অনুষ্ঠানের সঠিক তারিখ নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Karandhara dāsa",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay (Mumbai)",
+              "ru": "Бомбей (Мумбаи)",
+              "hi": "बंबई (मुंबई)",
+              "bn": "বোম্বাই (মুম্বাই)"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Denver",
+              "ru": "Денвер",
+              "hi": "डेनवर",
+              "bn": "ডেনভার"
+            }
+          ]
+        },
+        {
           "id": "sp-058f6a156136dafcd9db278c-letter-1974-08-17-second",
           "type": "letter-acceptance",
           "date": {
@@ -6362,6 +6417,46 @@
       },
       "events": [
         {
+          "id": "sp-eedf1a98f971ce2459ce1a9b-letter-1973-10-16-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1973-10-16",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ks-1973-10-16"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter accepts this disciple and directs Karandhara to chant on the beads and hold a fire ceremony. The precise ceremony date is not confirmed.",
+            "ru": "Письмом Шрила Прабхупада принял ученика и поручил Карандхаре прочитать мантру на чётках и провести огненное жертвоприношение. Точная дата обряда не подтверждена.",
+            "hi": "पत्र में शिष्य की स्वीकृति तथा करन्धर को माला पर मंत्र जपने और अग्नि-संस्कार करने का निर्देश है। संस्कार की ठीक तारीख निश्चित नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং করন্ধরকে মালায় মন্ত্র জপ ও অগ্নি-অনুষ্ঠান করার নির্দেশ রয়েছে। অনুষ্ঠানের সঠিক তারিখ নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Karandhara dāsa",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay (Mumbai)",
+              "ru": "Бомбей (Мумбаи)",
+              "hi": "बंबई (मुंबई)",
+              "bn": "বোম্বাই (মুম্বাই)"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Denver",
+              "ru": "Денвер",
+              "hi": "डेनवर",
+              "bn": "ডেনভার"
+            }
+          ]
+        },
+        {
           "id": "sp-eedf1a98f971ce2459ce1a9b-letter-1974-08-17-second",
           "type": "letter-acceptance",
           "date": {
@@ -6421,6 +6516,46 @@
         "status": "research"
       },
       "events": [
+        {
+          "id": "sp-ae6b0a128afaa6a0c4e30c04-letter-1973-10-16-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1973-10-16",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ks-1973-10-16"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter accepts this disciple and directs Karandhara to chant on the beads and hold a fire ceremony. The precise ceremony date is not confirmed.",
+            "ru": "Письмом Шрила Прабхупада принял ученика и поручил Карандхаре прочитать мантру на чётках и провести огненное жертвоприношение. Точная дата обряда не подтверждена.",
+            "hi": "पत्र में शिष्य की स्वीकृति तथा करन्धर को माला पर मंत्र जपने और अग्नि-संस्कार करने का निर्देश है। संस्कार की ठीक तारीख निश्चित नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং করন্ধরকে মালায় মন্ত্র জপ ও অগ্নি-অনুষ্ঠান করার নির্দেশ রয়েছে। অনুষ্ঠানের সঠিক তারিখ নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Karandhara dāsa",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay (Mumbai)",
+              "ru": "Бомбей (Мумбаи)",
+              "hi": "बंबई (मुंबई)",
+              "bn": "বোম্বাই (মুম্বাই)"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Denver",
+              "ru": "Денвер",
+              "hi": "डेनवर",
+              "bn": "ডেনভার"
+            }
+          ]
+        },
         {
           "id": "sp-ae6b0a128afaa6a0c4e30c04-letter-1974-08-17-second",
           "type": "letter-acceptance",
@@ -7211,6 +7346,887 @@
           ]
         }
       ]
+    },
+    {
+      "id": "sp-84d02a56c23e299a835e9440",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Naikarmakrt dāsa",
+        "ru": "Найкакармакрит дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Naikarmakrt",
+        "date": "1973-12",
+        "placeIndex": 44,
+        "letterDate": "1973-12-15"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-84d02a56c23e299a835e9440-letter-1973-12-15-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1973-12-15",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ks-1973-12-15"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter accepts this disciple and authorizes Kīrtanānanda Svāmī to chant on the beads. Actual ceremony date and performance are not established.",
+            "ru": "Письмом Шрила Прабхупада принял ученика и разрешил Киртанананде Свами прочитать мантру на чётках. Дата и факт обряда не установлены.",
+            "hi": "पत्र में शिष्य की स्वीकृति और कीर्तनानन्द स्वामी को माला पर मंत्र जपने की अनुमति है। संस्कार की वास्तविक तिथि और सम्पन्न होना निश्चित नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং কীর্তনানন্দ স্বামীকে মালায় মন্ত্র জপ করার অনুমতি দেওয়া হয়েছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Kīrtanānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес",
+              "hi": "लॉस एंजिलिस",
+              "bn": "লস অ্যাঞ্জেলেস"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Denver",
+              "ru": "Денвер",
+              "hi": "डेनवर",
+              "bn": "ডেনভার"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-42c6a6b8feef1fbd2af59614",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Naikātmā dāsa",
+        "ru": "Найкатма дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Naikātmā",
+        "date": "1973-12",
+        "placeIndex": 44,
+        "letterDate": "1973-12-15"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-42c6a6b8feef1fbd2af59614-letter-1973-12-15-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1973-12-15",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ks-1973-12-15"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter accepts this disciple and authorizes Kīrtanānanda Svāmī to chant on the beads. Actual ceremony date and performance are not established.",
+            "ru": "Письмом Шрила Прабхупада принял ученика и разрешил Киртанананде Свами прочитать мантру на чётках. Дата и факт обряда не установлены.",
+            "hi": "पत्र में शिष्य की स्वीकृति और कीर्तनानन्द स्वामी को माला पर मंत्र जपने की अनुमति है। संस्कार की वास्तविक तिथि और सम्पन्न होना निश्चित नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং কীর্তনানন্দ স্বামীকে মালায় মন্ত্র জপ করার অনুমতি দেওয়া হয়েছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Kīrtanānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес",
+              "hi": "लॉस एंजिलिस",
+              "bn": "লস অ্যাঞ্জেলেস"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Denver",
+              "ru": "Денвер",
+              "hi": "डेनवर",
+              "bn": "ডেনভার"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-09623805310740768c062233",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Svavaśa dāsa",
+        "ru": "Сваваша дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Svavaśa",
+        "date": "1973-12",
+        "placeIndex": 44,
+        "letterDate": "1973-12-15",
+        "secondLetterDate": "1974-12-28"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-09623805310740768c062233-letter-1973-12-15-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1973-12-15",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ks-1973-12-15"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter accepts this disciple and authorizes Kīrtanānanda Svāmī to chant on the beads. Actual ceremony date and performance are not established.",
+            "ru": "Письмом Шрила Прабхупада принял ученика и разрешил Киртанананде Свами прочитать мантру на чётках. Дата и факт обряда не установлены.",
+            "hi": "पत्र में शिष्य की स्वीकृति और कीर्तनानन्द स्वामी को माला पर मंत्र जपने की अनुमति है। संस्कार की वास्तविक तिथि और सम्पन्न होना निश्चित नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং কীর্তনানন্দ স্বামীকে মালায় মন্ত্র জপ করার অনুমতি দেওয়া হয়েছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Kīrtanānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес",
+              "hi": "लॉस एंजिलिस",
+              "bn": "লস অ্যাঞ্জেলেস"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Denver",
+              "ru": "Денвер",
+              "hi": "डेनवर",
+              "bn": "ডেনভার"
+            }
+          ]
+        },
+        {
+          "id": "sp-09623805310740768c062233-letter-1974-12-28-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-12-28",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ks-1974-12-28"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter approves second initiation, provides initiation materials and instructs the recipient to arrange hearing gāyatrī from the recording. The actual ceremony is not independently dated.",
+            "ru": "Письмо подтверждает одобрение второго посвящения, отправку принадлежностей и поручение адресату передать гаятри через запись. Точный день обряда отдельно не установлен.",
+            "hi": "पत्र में दूसरी दीक्षा की स्वीकृति, दीक्षा सामग्री भेजने और रिकॉर्डिंग से गायत्री सुनाने का निर्देश है। संस्कार की वास्तविक तिथि स्वतंत्र रूप से निश्चित नहीं है।",
+            "bn": "চিঠিতে দ্বিতীয় দীক্ষার অনুমোদন, দীক্ষার উপকরণ পাঠানো ও রেকর্ডিং থেকে গায়ত্রী শোনানোর নির্দেশ রয়েছে। অনুষ্ঠানের প্রকৃত তারিখ পৃথকভাবে স্থির নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Kuruśreṣṭha dāsa",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay (Mumbai)",
+              "ru": "Бомбей (Мумбаи)",
+              "hi": "बंबई (मुंबई)",
+              "bn": "বোম্বাই (মুম্বাই)"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Denver",
+              "ru": "Денвер",
+              "hi": "डेनवर",
+              "bn": "ডেনভার"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-8ae1a190e16705d528976f4e",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Vyāpī dāsa",
+        "ru": "Вьяпи дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Vyāpī",
+        "date": "1973-12",
+        "placeIndex": 44,
+        "letterDate": "1973-12-15"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-8ae1a190e16705d528976f4e-letter-1973-12-15-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1973-12-15",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ks-1973-12-15"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter accepts this disciple and authorizes Kīrtanānanda Svāmī to chant on the beads. Actual ceremony date and performance are not established.",
+            "ru": "Письмом Шрила Прабхупада принял ученика и разрешил Киртанананде Свами прочитать мантру на чётках. Дата и факт обряда не установлены.",
+            "hi": "पत्र में शिष्य की स्वीकृति और कीर्तनानन्द स्वामी को माला पर मंत्र जपने की अनुमति है। संस्कार की वास्तविक तिथि और सम्पन्न होना निश्चित नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং কীর্তনানন্দ স্বামীকে মালায় মন্ত্র জপ করার অনুমতি দেওয়া হয়েছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Kīrtanānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Los Angeles",
+              "ru": "Лос-Анджелес",
+              "hi": "लॉस एंजिलिस",
+              "bn": "লস অ্যাঞ্জেলেস"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Denver",
+              "ru": "Денвер",
+              "hi": "डेनवर",
+              "bn": "ডেনভার"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-28de82c7cf00e176fee321b0",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Bahulāvana dāsa",
+        "ru": "Бахулавана дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Bahulāvana",
+        "date": "1974-12",
+        "placeIndex": 44,
+        "letterDate": "1974-12-28"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-28de82c7cf00e176fee321b0-letter-1974-12-28-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-12-28",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ks-1974-12-28"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter accepts this disciple and authorizes Kīrtanānanda Svāmī to chant on the beads. Actual ceremony date and performance are not established.",
+            "ru": "Письмом Шрила Прабхупада принял ученика и разрешил Киртанананде Свами прочитать мантру на чётках. Дата и факт обряда не установлены.",
+            "hi": "पत्र में शिष्य की स्वीकृति और कीर्तनानन्द स्वामी को माला पर मंत्र जपने की अनुमति है। संस्कार की वास्तविक तिथि और सम्पन्न होना निश्चित नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং কীর্তনানন্দ স্বামীকে মালায় মন্ত্র জপ করার অনুমতি দেওয়া হয়েছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Kīrtanānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay (Mumbai)",
+              "ru": "Бомбей (Мумбаи)",
+              "hi": "बंबई (मुंबई)",
+              "bn": "বোম্বাই (মুম্বাই)"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Denver",
+              "ru": "Денвер",
+              "hi": "डेनवर",
+              "bn": "ডেনভার"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-3c3a3466e6d56e588b22837f",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Jalasayi devī dāsī",
+        "ru": "Джалашайи деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Jalasayi",
+        "date": "1974-12",
+        "placeIndex": 44,
+        "letterDate": "1974-12-28"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-3c3a3466e6d56e588b22837f-letter-1974-12-28-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-12-28",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ks-1974-12-28"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter accepts this disciple and authorizes Kīrtanānanda Svāmī to chant on the beads. Actual ceremony date and performance are not established.",
+            "ru": "Письмом Шрила Прабхупада принял ученика и разрешил Киртанананде Свами прочитать мантру на чётках. Дата и факт обряда не установлены.",
+            "hi": "पत्र में शिष्य की स्वीकृति और कीर्तनानन्द स्वामी को माला पर मंत्र जपने की अनुमति है। संस्कार की वास्तविक तिथि और सम्पन्न होना निश्चित नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং কীর্তনানন্দ স্বামীকে মালায় মন্ত্র জপ করার অনুমতি দেওয়া হয়েছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Kīrtanānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay (Mumbai)",
+              "ru": "Бомбей (Мумбаи)",
+              "hi": "बंबई (मुंबई)",
+              "bn": "বোম্বাই (মুম্বাই)"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Denver",
+              "ru": "Денвер",
+              "hi": "डेनवर",
+              "bn": "ডেনভার"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-996094c002a92c3629af3317",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Jitadūṣaṇa dāsa",
+        "ru": "Джитадушана дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Jitadūṣaṇa",
+        "date": "1974-12",
+        "placeIndex": 44,
+        "letterDate": "1974-12-28"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-996094c002a92c3629af3317-letter-1974-12-28-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-12-28",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ks-1974-12-28"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter accepts this disciple and authorizes Kīrtanānanda Svāmī to chant on the beads. Actual ceremony date and performance are not established.",
+            "ru": "Письмом Шрила Прабхупада принял ученика и разрешил Киртанананде Свами прочитать мантру на чётках. Дата и факт обряда не установлены.",
+            "hi": "पत्र में शिष्य की स्वीकृति और कीर्तनानन्द स्वामी को माला पर मंत्र जपने की अनुमति है। संस्कार की वास्तविक तिथि और सम्पन्न होना निश्चित नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং কীর্তনানন্দ স্বামীকে মালায় মন্ত্র জপ করার অনুমতি দেওয়া হয়েছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Kīrtanānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay (Mumbai)",
+              "ru": "Бомбей (Мумбаи)",
+              "hi": "बंबई (मुंबई)",
+              "bn": "বোম্বাই (মুম্বাই)"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Denver",
+              "ru": "Денвер",
+              "hi": "डेनवर",
+              "bn": "ডেনভার"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-528f563d6440d8e39979453b",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Madhvācārya dāsa",
+        "ru": "Мадхвачарья дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Madhvācārya",
+        "date": "1974-12",
+        "placeIndex": 44,
+        "letterDate": "1974-12-28"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-528f563d6440d8e39979453b-letter-1974-12-28-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-12-28",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ks-1974-12-28"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter accepts this disciple and authorizes Kīrtanānanda Svāmī to chant on the beads. Actual ceremony date and performance are not established.",
+            "ru": "Письмом Шрила Прабхупада принял ученика и разрешил Киртанананде Свами прочитать мантру на чётках. Дата и факт обряда не установлены.",
+            "hi": "पत्र में शिष्य की स्वीकृति और कीर्तनानन्द स्वामी को माला पर मंत्र जपने की अनुमति है। संस्कार की वास्तविक तिथि और सम्पन्न होना निश्चित नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং কীর্তনানন্দ স্বামীকে মালায় মন্ত্র জপ করার অনুমতি দেওয়া হয়েছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Kīrtanānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay (Mumbai)",
+              "ru": "Бомбей (Мумбаи)",
+              "hi": "बंबई (मुंबई)",
+              "bn": "বোম্বাই (মুম্বাই)"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Denver",
+              "ru": "Денвер",
+              "hi": "डेनवर",
+              "bn": "ডেনভার"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-2399ddfb01ade50bab2ed48a",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Raṅgajī dāsa",
+        "ru": "Рангаджи дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Raṅgajī",
+        "date": "1974-12",
+        "placeIndex": 44,
+        "letterDate": "1974-12-28"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-2399ddfb01ade50bab2ed48a-letter-1974-12-28-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-12-28",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ks-1974-12-28"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter accepts this disciple and authorizes Kīrtanānanda Svāmī to chant on the beads. Actual ceremony date and performance are not established.",
+            "ru": "Письмом Шрила Прабхупада принял ученика и разрешил Киртанананде Свами прочитать мантру на чётках. Дата и факт обряда не установлены.",
+            "hi": "पत्र में शिष्य की स्वीकृति और कीर्तनानन्द स्वामी को माला पर मंत्र जपने की अनुमति है। संस्कार की वास्तविक तिथि और सम्पन्न होना निश्चित नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং কীর্তনানন্দ স্বামীকে মালায় মন্ত্র জপ করার অনুমতি দেওয়া হয়েছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Kīrtanānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay (Mumbai)",
+              "ru": "Бомбей (Мумбаи)",
+              "hi": "बंबई (मुंबई)",
+              "bn": "বোম্বাই (মুম্বাই)"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Denver",
+              "ru": "Денвер",
+              "hi": "डेनवर",
+              "bn": "ডেনভার"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-55434ee8b804c0e6dc7daf8b",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Siddhānta dāsa",
+        "ru": "Сиддханта дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Siddhānta",
+        "date": "1974-12",
+        "placeIndex": 44,
+        "letterDate": "1974-12-28"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-55434ee8b804c0e6dc7daf8b-letter-1974-12-28-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-12-28",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ks-1974-12-28"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter accepts this disciple and authorizes Kīrtanānanda Svāmī to chant on the beads. Actual ceremony date and performance are not established.",
+            "ru": "Письмом Шрила Прабхупада принял ученика и разрешил Киртанананде Свами прочитать мантру на чётках. Дата и факт обряда не установлены.",
+            "hi": "पत्र में शिष्य की स्वीकृति और कीर्तनानन्द स्वामी को माला पर मंत्र जपने की अनुमति है। संस्कार की वास्तविक तिथि और सम्पन्न होना निश्चित नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং কীর্তনানন্দ স্বামীকে মালায় মন্ত্র জপ করার অনুমতি দেওয়া হয়েছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Kīrtanānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay (Mumbai)",
+              "ru": "Бомбей (Мумбаи)",
+              "hi": "बंबई (मुंबई)",
+              "bn": "বোম্বাই (মুম্বাই)"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Denver",
+              "ru": "Денвер",
+              "hi": "डेनवर",
+              "bn": "ডেনভার"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-0e28c41cd838e440f4fe3f19",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Tṛpti devī dāsī",
+        "ru": "Трипти деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Tṛpti",
+        "date": "1974-12",
+        "placeIndex": 44,
+        "letterDate": "1974-12-28"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-0e28c41cd838e440f4fe3f19-letter-1974-12-28-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-12-28",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ks-1974-12-28"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter accepts this disciple and authorizes Kīrtanānanda Svāmī to chant on the beads. Actual ceremony date and performance are not established.",
+            "ru": "Письмом Шрила Прабхупада принял ученика и разрешил Киртанананде Свами прочитать мантру на чётках. Дата и факт обряда не установлены.",
+            "hi": "पत्र में शिष्य की स्वीकृति और कीर्तनानन्द स्वामी को माला पर मंत्र जपने की अनुमति है। संस्कार की वास्तविक तिथि और सम्पन्न होना निश्चित नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং কীর্তনানন্দ স্বামীকে মালায় মন্ত্র জপ করার অনুমতি দেওয়া হয়েছে। অনুষ্ঠানের প্রকৃত তারিখ ও সম্পন্ন হওয়া নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Kīrtanānanda Svāmī",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay (Mumbai)",
+              "ru": "Бомбей (Мумбаи)",
+              "hi": "बंबई (मुंबई)",
+              "bn": "বোম্বাই (মুম্বাই)"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Denver",
+              "ru": "Денвер",
+              "hi": "डेनवर",
+              "bn": "ডেনভার"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-4221e1329c204ee5af1eab84",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Arthada dāsa",
+        "ru": "Артхада дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Arthada",
+        "date": "1974-03",
+        "placeIndex": 44,
+        "secondLetterDate": "1974-12-28"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-4221e1329c204ee5af1eab84-letter-1974-12-28-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1974-12-28",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ks-1974-12-28"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter approves second initiation, provides initiation materials and instructs the recipient to arrange hearing gāyatrī from the recording. The actual ceremony is not independently dated.",
+            "ru": "Письмо подтверждает одобрение второго посвящения, отправку принадлежностей и поручение адресату передать гаятри через запись. Точный день обряда отдельно не установлен.",
+            "hi": "पत्र में दूसरी दीक्षा की स्वीकृति, दीक्षा सामग्री भेजने और रिकॉर्डिंग से गायत्री सुनाने का निर्देश है। संस्कार की वास्तविक तिथि स्वतंत्र रूप से निश्चित नहीं है।",
+            "bn": "চিঠিতে দ্বিতীয় দীক্ষার অনুমোদন, দীক্ষার উপকরণ পাঠানো ও রেকর্ডিং থেকে গায়ত্রী শোনানোর নির্দেশ রয়েছে। অনুষ্ঠানের প্রকৃত তারিখ পৃথকভাবে স্থির নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Kuruśreṣṭha dāsa",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay (Mumbai)",
+              "ru": "Бомбей (Мумбаи)",
+              "hi": "बंबई (मुंबई)",
+              "bn": "বোম্বাই (মুম্বাই)"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Denver",
+              "ru": "Денвер",
+              "hi": "डेनवर",
+              "bn": "ডেনভার"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-1bc4dffab0942fcd22aee016",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Śrīnivāsa dāsa",
+        "ru": "Шриниваса дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Śrīnivāsa",
+        "date": "1973-10",
+        "placeIndex": 44
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-1bc4dffab0942fcd22aee016-letter-1973-10-16-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1973-10-16",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ks-1973-10-16"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter accepts this disciple and directs Karandhara to chant on the beads and hold a fire ceremony. The precise ceremony date is not confirmed.",
+            "ru": "Письмом Шрила Прабхупада принял ученика и поручил Карандхаре прочитать мантру на чётках и провести огненное жертвоприношение. Точная дата обряда не подтверждена.",
+            "hi": "पत्र में शिष्य की स्वीकृति तथा करन्धर को माला पर मंत्र जपने और अग्नि-संस्कार करने का निर्देश है। संस्कार की ठीक तारीख निश्चित नहीं है।",
+            "bn": "চিঠিতে শিষ্য হিসেবে গ্রহণ এবং করন্ধরকে মালায় মন্ত্র জপ ও অগ্নি-অনুষ্ঠান করার নির্দেশ রয়েছে। অনুষ্ঠানের সঠিক তারিখ নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Karandhara dāsa",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay (Mumbai)",
+              "ru": "Бомбей (Мумбаи)",
+              "hi": "बंबई (मुंबई)",
+              "bn": "বোম্বাই (মুম্বাই)"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Denver",
+              "ru": "Денвер",
+              "hi": "डेनवर",
+              "bn": "ডেনভার"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-e966289eb2b65c1a204ad1cc",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Mākhana Taskara dāsa",
+        "ru": "Макхана Таскара дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Mākhana Taskara",
+        "date": "1972-11",
+        "placeIndex": 44,
+        "letterDate": "1972-11-25",
+        "secondLetterDate": "1973-10-16"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-e966289eb2b65c1a204ad1cc-letter-1973-10-16-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1973-10-16",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ks-1973-10-16"
+          ],
+          "status": "partial",
+          "summary": {
+            "en": "The letter records an enclosed sacred thread and instructions for hearing gāyatrī from a recording. The legacy roster calls this second initiation; actual ceremony date and performance remain unconfirmed.",
+            "ru": "В письме отмечены вложенный священный шнур и указание услышать гаятри в записи. В прежнем списке это второе посвящение, но дата и факт обряда отдельно не подтверждены.",
+            "hi": "पत्र में पवित्र सूत्र भेजने और रिकॉर्डिंग से गायत्री सुनने का निर्देश है। पुरानी सूची इसे दूसरी दीक्षा कहती है; संस्कार की तिथि और सम्पन्न होना अलग से निश्चित नहीं है।",
+            "bn": "চিঠিতে পবিত্র সূত্র পাঠানো ও রেকর্ডিং থেকে গায়ত্রী শোনার নির্দেশ রয়েছে। আগের তালিকায় এটি দ্বিতীয় দীক্ষা; অনুষ্ঠানের তারিখ ও সম্পন্ন হওয়া পৃথকভাবে নিশ্চিত নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "representative",
+          "methodStatus": "authorized-not-confirmed-performed",
+          "authorizedRepresentative": "Karandhara dāsa",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay (Mumbai)",
+              "ru": "Бомбей (Мумбаи)",
+              "hi": "बंबई (मुंबई)",
+              "bn": "বোম্বাই (মুম্বাই)"
+            },
+            {
+              "role": "recipient_context",
+              "en": "Denver",
+              "ru": "Денвер",
+              "hi": "डेनवर",
+              "bn": "ডেনভার"
+            }
+          ]
+        }
+      ]
     }
   ],
   "unresolved": [
@@ -7433,6 +8449,44 @@
         "date": "1973-12-25",
         "placeIndex": 3
       }
+    },
+    {
+      "id": "ks-1974-12-28-dhanavir",
+      "teacher": "srila-prabhupada",
+      "nameAsWritten": "Dhanavir",
+      "sources": [
+        "ks-1974-12-28"
+      ],
+      "reason": "Dānavīra differs in consonant and roster city, so cross-check an independent source.",
+      "candidateRoster": {
+        "spiritualName": "Dānavīra",
+        "date": "1971-02",
+        "placeIndex": 3,
+        "letterDate": "1971-02-11"
+      }
+    },
+    {
+      "id": "ks-1974-12-28-tadit",
+      "teacher": "srila-prabhupada",
+      "nameAsWritten": "Tadit",
+      "sources": [
+        "ks-1974-12-28"
+      ],
+      "reason": "Roster Taḍitā has a different final form and the legacy location differs; further confirmation needed.",
+      "candidateRoster": {
+        "spiritualName": "Taḍitā",
+        "date": "1974-03",
+        "placeIndex": 3
+      }
+    },
+    {
+      "id": "ks-1973-10-16-vamsidas",
+      "teacher": "srila-prabhupada",
+      "nameAsWritten": "Vamsidas",
+      "sources": [
+        "ks-1973-10-16"
+      ],
+      "reason": "Roster Vaṁśī lacks the embedded dāsa element; the month and city agree but identification requires corroboration."
     }
   ]
 }
