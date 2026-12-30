@@ -1771,8 +1771,9 @@
     "bn"
    ],
    "year": "1899",
-   "open": false,
-   "href": "/acharya-books/works/sri-navadvipa-bhava-taranga"
+   "open": true,
+   "href": "/acharya-books/works/sri-navadvipa-bhava-taranga",
+   "text": true
   },
   {
    "id": "the-hindu-idols",
@@ -9830,7 +9831,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-01",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-02",
@@ -9847,7 +9849,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-02",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-03",
@@ -9864,7 +9867,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-03",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-04",
@@ -9881,7 +9885,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-04",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-05",
@@ -9898,7 +9903,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-05",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-06",
@@ -9915,7 +9921,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-06",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-07",
@@ -9932,7 +9939,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-07",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-08",
@@ -9949,7 +9957,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-08",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-09",
@@ -9966,7 +9975,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-09",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-10",
@@ -9983,7 +9993,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-10",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-11",
@@ -10000,7 +10011,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-11",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-12",
@@ -10017,7 +10029,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-12",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-13",
@@ -10034,7 +10047,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-13",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-14",
@@ -10051,7 +10065,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-14",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-15",
@@ -10068,7 +10083,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-15",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-16",
@@ -10085,7 +10101,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-16",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-17",
@@ -10102,7 +10119,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-17",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-18",
@@ -10119,7 +10137,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-18",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-19",
@@ -10136,7 +10155,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-19",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-20",
@@ -10153,7 +10173,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-20",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-21",
@@ -10170,7 +10191,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-21",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-22",
@@ -10187,7 +10209,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-22",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-23",
@@ -10204,7 +10227,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-23",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-24",
@@ -10221,7 +10245,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-24",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-25",
@@ -10238,7 +10263,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-25",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-26",
@@ -10255,7 +10281,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-26",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-27",
@@ -10272,7 +10299,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-27",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-28",
@@ -10289,7 +10317,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-28",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-29",
@@ -10306,7 +10335,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-29",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-30",
@@ -10323,7 +10353,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-30",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-31",
@@ -10340,7 +10371,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-31",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-32",
@@ -10357,7 +10389,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-32",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-33",
@@ -10374,7 +10407,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-33",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-34",
@@ -10391,7 +10425,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-34",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-35",
@@ -10408,7 +10443,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-35",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-36",
@@ -10425,7 +10461,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-36",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-37",
@@ -10442,7 +10479,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-37",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-38",
@@ -10459,7 +10497,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-38",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-39",
@@ -10476,7 +10515,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-39",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-40",
@@ -10493,7 +10533,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-40",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-41",
@@ -10510,7 +10551,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-41",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-42",
@@ -10527,7 +10569,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-42",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-43",
@@ -10544,7 +10587,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-43",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-44",
@@ -10561,7 +10605,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-44",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-45",
@@ -10578,7 +10623,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-45",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-46",
@@ -10595,7 +10641,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-46",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-47",
@@ -10612,7 +10659,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-47",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-48",
@@ -10629,7 +10677,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-48",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-49",
@@ -10646,7 +10695,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-49",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-50",
@@ -10663,7 +10713,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-50",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-51",
@@ -10680,7 +10731,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-51",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-52",
@@ -10697,7 +10749,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-52",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-53",
@@ -10714,7 +10767,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-53",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-54",
@@ -10731,7 +10785,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-54",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-55",
@@ -10748,7 +10803,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-55",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-56",
@@ -10765,7 +10821,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-56",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-57",
@@ -10782,7 +10839,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-57",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-58",
@@ -10799,7 +10857,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-58",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-59",
@@ -10816,7 +10875,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-59",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-60",
@@ -10833,7 +10893,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-60",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-61",
@@ -10850,7 +10911,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-61",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-62",
@@ -10867,7 +10929,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-62",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-63",
@@ -10884,7 +10947,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-63",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kalyana-kalpataru-64",
@@ -10901,7 +10965,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/kalyana-kalpataru-64",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gitamala-01",

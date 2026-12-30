@@ -2985,7 +2985,7 @@
    "svatantra ha’ye yakhana,\nmāyā-prati kainu mana,\nsva-svabhāva chāḍila āmāya\nprapañce māyāra bandhe,\npaḍinu karmera dhandhe,\nkarmacakre āmāre phelāya",
    "māyā tava icchāmate,\nbā̃dhe more e jagate,\nadṛṣṭanirbandha-lauhakare\nsei ta’ nirbandha more,\nāne śrīvāsera ghare,\nputrarūpe mālinī-jaṭhare",
    "se-nirbandha punarāya,\nmore ebe la’ye yāya,\nāmi ta’ thākite nāri āra\ntava icchā suprabala,\nmora icchā sudurbala,\nāmi jīva akiñcana chāra",
-   "yathāya pāṭhāo tumi,\navaśya yāiba āmi,\nkā’ra kebā putra pati pitā\njaḍera sambandha saba,\ntāhā nāhi satya lava,\ntumi jīvera nitya pālayitā",
+   "yathāya pāṭhāo tumi,\navaśya yāiba āmi,\nkā’ra kebā putra pati pitā\njaḍera sambandha saba,\ntāhā nāhi satya laba,\ntumi jīvera nitya pālayitā",
    "saṁyoga-viyoge yini,\nsukha-duḥkha mane gaṇi’,\ntava pade chāḍena āśraya\nmāyāra gardabha ha’ye,\nmajena saṁsāra la’ye,\nbhaktivinodera sei bhaya"
   ],
   "source": {
@@ -3927,6 +3927,1754 @@
   "source": {
    "en": "Prākṛta-rasa-śata-dūṣaṇī, second Bengali edition, Śrī Viśva-vaiṣṇava-rāja-sabhā, Kṛṣṇanagara",
    "ru": "«Пракрита-раса-шата-душани», второе бенгальское издание Шри Вишва-вайшнава-раджа-сабхи, Кришнанагара"
+  }
+ },
+ "sri-navadvipa-bhava-taranga": {
+  "bn": [
+   "সর্ব্বধামশিরোমণি সন্ধিনীবিলাস।\nষোলক্রোশ নবদ্বীপ চিদানন্দবাস॥\nসর্ব্বতীর্থ-দেব-ঋষি-শ্রুতির বিশ্রাম।\nস্ফুরুক্ নয়নে মম নবদ্বীপ ধাম॥",
+   "মাথুর মণ্ডলে ষোলক্রোশ বৃন্দাবন।\nগৌড়ে নবদ্বীপ তথা দেখুক্ নয়ন॥\nএকের প্রকাশ দুই অনাদি চিন্ময়।\nপ্রভুর বিলাস-ভেদে শুদ্ধধামদ্বয়॥",
+   "প্রভুর অচিন্ত্য শক্তি অনাদি চিন্ময়ে।\nজীব নিস্তারিতে আনে প্রপঞ্চ-নিলয়ে॥\nসেই কৃষ্ণকৃপাবলে জড়-বদ্ধ জন।\nবৃন্দাবন নবদ্বীপ করুক দর্শন॥",
+   "যোগ্যতা লভিয়া সব জীবেন্দ্রিয়গণ।\nচিন্ময় বিশেষ সুধা করে আস্বাদন॥\nঅযোগ্য ইন্দ্রিয় তাহা আস্বাদিতে নারে।\nক্ষুদ্র জড় বলি তারে নিন্দে বারে বারে॥",
+   "কৃষ্ণ কৃষ্ণভক্ত-কৃপা যোগ্যতা কারণ।\nজীবে দয়া সাধুসঙ্গে লভে ভক্তজন॥\nজ্ঞানকর্ম্মযোগে সেই যোগ্যতা না হয়।\nশ্রদ্ধাবলে সাধুসঙ্গে করে জড় জয়॥",
+   "জড় জাল জীবেন্দ্রিয়ে ছাড়ে যেই ক্ষণ।\nজীবচক্ষু করে ধাম-শোভা দরশন॥\nআহা কবে সে অবস্থা হইবে আমারে।\nদেখিব শ্রীনবদ্বীপ জড়মায়া পারে॥",
+   "অষ্টদলপদ্মনিভ ধাম নিরমল।\nকোটি চন্দ্র জ্যোৎস্না জিনি অতীব শীতল॥\nকোটি সূর্য্যপ্রভা জিনি অতি তেজময়।\nআমার নয়ন পথে হইবে উদয়॥",
+   "অষ্টদ্বীপ অষ্টদল মধ্যে দ্বীপবর।\nঅন্তর্দ্বীপ নাম তার অতীব সুন্দর॥\nতার মধ্য ভাগে যোগপীঠ মায়াপুর।\nদেখিয়া আনন্দ লাভ করিব প্রচুর॥",
+   "ব্রহ্মপুর বলি শ্রুতিগণ যাকে গায়।\nমায়ামুক্ত চক্ষে আহা মায়াপুর ভায়॥\nসর্ব্বোপরি শ্রীগোকুল নাম মহাবন।\nযথা নিত্যলীলা করে শ্রীশচীনন্দন॥",
+   "ব্রজে সেই ধাম গোপ-গোপীগণালয়।\nনবদ্বীপে শ্রীগোকুল দ্বিজবাস রয়॥\nজগন্নাথমিশ্রগৃহ পরম পাবন।\nমায়াপুর মধ্যে শোভে নিত্য নিকেতন॥",
+   "মায়াজালাবৃত চক্ষু দেখে ক্ষুদ্রাগার।\nজড়ময় ভূমি জল দ্রব্য যত আর॥\nমায়াকৃপা করি জাল উঠায় যখন।\nআঁখি দেখে সুবিশাল চিন্ময় ভবন॥",
+   "যথা নিত্য-মাতাপিতা দাসদাসীগণ।\nশ্রীগৌরাঙ্গে সেবে প্রেমে মত্ত অনুক্ষণ॥\nলক্ষ্মীবিষ্ণুপ্রিয়া সেবে প্রভুর চরণ।\nপঞ্চতত্ত্বাত্মক প্রভু অপূর্ব্ব দর্শন॥",
+   "নিত্যানন্দ শ্রীঅদ্বৈত সেই মায়াপুরে।\nগদাধর শ্রীবাসাদি স্থানে স্থানে স্ফুরে॥\nঅসংখ্য বৈষ্ণবালয় চতুর্দ্দিকে ভায়।\nহেন মায়াপুর কৃপা করুন আমায়॥",
+   "নৈঋতে যমুনা গঙ্গা স্বসৌভাগ্য গণি।\nনাগরূপে সেবা করে গোরা দ্বিজমণি॥\nভাগীরথী-তটে বহু ঘাট দেবালয়।\nপ্রৌঢ়ামায়া বৃদ্ধ শিব উপবনচয়॥",
+   "অসংখ্য ব্রাহ্মণ-গৃহ মায়াপুরে হয়।\nরাজপথ চত্বর বিপিন শিবালয়॥\nপূর্ব্ব দক্ষিণেতে এক সরস্বতী ধার।\nনিরবধি বহে ঈশোদ্যান তটে যার॥",
+   "এসব বৈভব নিত্য চিন্ময় অপার।\nকেন পাবে কলিজীব মায়াবদ্ধ ছার॥\nত্রিনদী-ভাঙ্গন-ছলে লুকাইল মায়া।\nজড় চক্ষু দেখে মাত্র মায়াপুর-ছায়া॥",
+   "সশক্তিক নিত্যানন্দকৃপাবল-ক্রমে।\nস্ফুরুক্ নয়নে মায়াপুরী সসম্ভ্রমে॥\nশ্রীগৌরাঙ্গ-গৃহলীলা করি দরশন।\nঅতি ধন্য হউ এই মূঢ় অকিঞ্চন॥",
+   "অন্তর্দ্বীপ-মধ্যে যেই মায়াপুর গ্রাম।\nঅষ্টদল কমলের কর্ণিকা সে ধাম॥\nগৌরকান্তি পীত জ্যোতির্ম্ময় সুনির্ম্মল।\nকরুন নয়নে মোর সদা ঝলমল॥",
+   "কোন স্থানে উপবন পৃথু সরোবর।\nগোচারণভূমি কত দেখিতে সুন্দর॥\nপ্রবাহপ্রণালী কত শস্যভূমি খণ্ড।\nরাজপথ বকুল কদম্ব বৃক্ষ ষণ্ড॥",
+   "তাহার পশ্চিমে জহ্নু-তনয়ার তট।\nশ্রীগঙ্গানগর নামে প্রসিদ্ধ খর্ব্বট॥\nযথা গঙ্গাদাস-গৃহে বিদ্যানুশীলন।\nকরিলেন প্রভু মোর লয়ে দ্বিজজন॥",
+   "ভরদ্বাজটীলা তথা দেখিতে সুন্দর।\nগৌর ভজি যথা ভরদ্বাজ মুনিবর॥\nলভিয়া চৈতন্যপ্রেম সূত্র প্রকাশিল।\nকতশত বহির্ম্মুখ জনে ভক্তি দিল॥",
+   "পৃথুকুণ্ড উত্তরেতে মথুরা নগর।\nষষ্ঠীতীর্থ মধুবন পরম সুন্দর॥\nবহুজনাকীর্ণ জনপদ সুবিস্তার।\nদর্শনে পবিত্র হউ নয়ন আমার॥",
+   "তদুত্তরে শরডেঙ্গা স্থান মনোহর।\nরক্তবাহুভয়ে যথা শবর প্রবর॥\nনীলাদ্রিপতিকে লয়ে রহে সংগোপনে।\nসেই স্থান দেখি যেন সর্ব্বদা নয়নে॥",
+   "মথুরায় বায়ুকোণে হেরিব নয়নে।\nসীমন্ত-দ্বীপের শোভা জাহ্নবী-সদনে॥\nযথায় পার্ব্বতীদেবী গৌরপদ ধূলি।\nসীমন্তে ধারণ কৈল করিয়া আকুলি॥",
+   "দূর হইতে বিলোকিব বিল্বপক্ষবন।\nযথা গৌরধ্যানে আছে ঋষি চতুঃসন॥\nনিতাইবিলাসভূমি দেখিব সুদূরে।\nযথা সঙ্কর্ষণ-ক্ষেত্র বিজ্ঞজনে স্ফুরে॥",
+   "মায়াপুর-দক্ষিণাংশে জাহ্নবীর তটে।\nসরস্বতী-সঙ্গমের অতীব নিকটে॥\nঈশোদ্যান নাম উপবন সুবিস্তার।\nসর্ব্বদা ভজনস্থান হউক আমার॥",
+   "যে বনে আমার প্রভু শ্রীশচীনন্দন।\nমধ্যাহ্নে করেন লীলা লয়ে ভক্তজন॥\nবনশোভা হেরি রাধাকুণ্ড পড়ে মনে।\nসে সব স্ফুরুক্ সদা আমার নয়নে॥",
+   "বনস্পতি কৃষ্ণলতা নিবিড় দর্শন।\nনানা পক্ষী গায় তথা গৌরগুণগান॥\nসরোবর শ্রীমন্দির অতি শোভা তায়।\nহিরণ্যহীরকনীলপীতমণি ভায়॥",
+   "বহির্ম্মুখজন মায়ামুগ্ধ আঁখিদ্বয়ে।\nকভু নাহি দেখে সেই উপবনচয়ে॥\nদেখে মাত্র কণ্টক-আবৃত ভূমিখণ্ড।\nতটিনীবন্যার বেগে সদা লণ্ডভণ্ড॥",
+   "মধুবন মধ্যভাগে শ্রীবিশ্রামস্থল।\nশ্রীধরকুটীর আর কুণ্ড নিরমল॥\nকাজীরে শোধিয়া প্রভু লয়ে পরিকর।\nযথায় বিশ্রাম কৈল ত্রিদশ-ঈশ্বর॥",
+   "হা গৌরাঙ্গ বলি কবে সে বিশ্রামস্থলে।\nগড়াগড়ি দিয়া আমি কাঁদিব বিরলে॥\nপ্রেমাবেশে দেখিব শ্রীগৌরাঙ্গসুন্দরে।\nলৌহপাত্রে জল পিয়ে শ্রীধরের ঘরে॥",
+   "কবে বা সৌভাগ্যবলে নয়ন আমার।\nহেরিবে কীর্ত্তনমাঝে শচীর কুমার॥\nনিত্যানন্দাদ্বৈত গদাধরশ্রীনিবাসে।\nলয়ে নাচে প্রেম যাচে শ্রীধর আবাসে॥",
+   "তার পূর্ব্বে বিলোকিব সুবর্ণবিহার।\nসুবর্ণসেনের দুর্গ তুল্য নাহি যার॥\nযথায় শ্রীগৌরচন্দ্র সহ পরিকর।\nনাচেন সুবর্ণমূর্ত্তি অতি মনোহর॥",
+   "একাকী বা ভক্তসঙ্গে কবে কাকুস্বরে।\nকাঁদিয়া বেড়াব আমি সুবর্ণনগরে॥\nগৌরপদে শ্রীযুগল-সেবা মাগি লব।\nশ্রীরাধাচরণাশ্রয়ে প্রাণ সমর্পিব॥",
+   "তার পূর্ব্বদক্ষিণেতে শ্রীনৃসিংহ-পুরী।\nকবে বা হেরিব দেবপল্লীর মাধুরী॥\nনরহরি-ক্ষেত্রে প্রেমে গড়াগড়ি দিয়া।\nনিষ্কপট কৃষ্ণপ্রেম লইব মাগিয়া॥",
+   "এ দুষ্ট হৃদয়ে কাম আদি রিপু ছয়।\nকুটিনাটি প্রতিষ্ঠাশা শাঠ্য সদা রয়॥\nহৃদয়শোধন আর কৃষ্ণের বাসনা।\nনৃসিংহ-চরণে মোর এইত কামনা॥",
+   "কাঁদিয়া নৃসিংহ-পদে মাগিব কখন।\nনিরাপদে নবদ্বীপে যুগলভজন॥\nভয়, ভয় পায় যাঁর দর্শনে সে হরি।\nপ্রসন্ন হইবে কবে মোরে দয়া করি॥",
+   "যদ্যপি ভীষণ মূর্ত্তি দুষ্ট জীব প্রতি।\nপ্রহ্লাদাদি কৃষ্ণভক্তজনে ভদ্র অতি॥\nকবে বা প্রসন্ন হ’য়ে সকৃপবচনে।\nনির্ভয় করিবে এই মূঢ় অকিঞ্চনে॥",
+   "স্বচ্ছন্দে বৈস হে বৎস শ্রীগৌরাঙ্গধামে।\nযুগলভজন হউ, রতি হউ নামে॥\nমম ভক্তকৃপাবলে বিঘ্ন যাবে দূর।\nশুদ্ধ চিত্তে ভজ রাধাকৃষ্ণ-রসপুর॥",
+   "এই বলি’ কবে মোর মস্তক-উপর।\nস্বীয় শ্রীচরণ হর্ষে ধরিবে ঈশ্বর॥\nঅমনি যুগল-প্রেমে সাত্ত্বিক বিকারে।\nধরায় লুটিব আমি শ্রীনৃসিংহদ্বারে॥",
+   "সে ক্ষেত্রের পশ্চিমেতে গণ্ডকের ধার।\nশ্রীঅলকানন্দ কাশীক্ষেত্র হয়ে পার॥\nদেখিব গোদ্রুমক্ষেত্র অতি নিরমল।\nইন্দ্রসুরভির যথা ভজনের স্থল॥",
+   "গোদ্রুম-সমান ক্ষেত্র নাহি ত্রিভুবনে।\nমার্কণ্ডেয় গৌরকৃপা পায় যেই বনে॥\nযেমন সংলগ্ন সরস্বতীনদীতটে।\nঈশোদ্যান রাধাকুণ্ড জাহ্নবী-নিকটে॥",
+   "ভজরে ভজরে মন গোদ্রুম-কানন।\nঅচিরে হেরিবে চক্ষে গৌরলীলাধন॥\nসে লীলা-দর্শনে তুমি যুগলবিলাস।\nঅনায়াসে লভিবে পূরিবে তব আশ॥",
+   "গোদ্রুম শ্রীনন্দীশ্বর-ধাম গোপাবাস।\nযথা শ্রীগৌরাঙ্গ করে বিবিধ বিলাস॥\nপূর্ব্বাহ্নে গোপের ঘরে গব্যদ্রব্য খাই’।\nগোপসনে গোচারণ করেন নিমাই॥",
+   "গোপগণ বলে ভাই তুমিত গোপাল।\nদ্বিজরূপ কভু তব নাহি সাজে ভাল॥\nএস কাঁধে করি তোরে গোচারণ করি।\nমায়ের নিকটে লই যথা মায়াপুরী॥",
+   "কোন গোপ স্নেহ করি’ দেয় ছানাক্ষীর।\nকোন গোপ রূপ দেখি হয়ত অস্থির॥\nকোন গোপ নানা ফল-ফুল দিয়া করে।\nবলে ভাই নিতি নিতি আইস মোর ঘরে॥",
+   "বিপ্রের ঠাকুর তুমি গোপের কারণ।\nতোমা ছাড়ি যেতে নারি তুমি ধ্যান জ্ঞান॥\nঐ দেখ গাভি সব তোমারে দেখিয়া।\nহাম্বারবে ডাকে ঘাস বৎস তেয়াগিয়া॥",
+   "আজ বেলা হইল চল জগন্নাথালয়।\nকাল যেন এই স্থানে পুনঃ দেখা হয়॥\nরাখিব তোমার লাগি দধিছানাক্ষীর।\nবেলা হইলে জেন আমি হইব অস্থির॥",
+   "এইরূপে নিতি নিতি শ্রীগোদ্রুম-বনে।\nশ্রীগৌর-নিতাই খেলা করে গোপসনে॥\nবেলা না হইতে পুনঃ করি’ গঙ্গাস্নান।\nশ্রীশচীসদনে যান গৌরভগবান্॥",
+   "হেন দিন আমার কি হইবে উদয়।\nহেরিব গোদ্রুম-লীলা শুদ্ধ-প্রেমময়॥\nগোপসঙ্গে গোপভাবে প্রভু-সেবা-আশে।\nএকমনে বসিব সে গোদ্রুম আবাসে॥",
+   "গোদ্রুম দক্ষিণে মধ্যদ্বীপ মনোহর।\nবনরাজি শোভে যথা দেখিতে সুন্দর॥\nযথায় মধ্যাহ্নে প্রভু ল’য়ে ভক্তগণ।\nসপ্তঋষি কাছে আসি দিল দরশন॥",
+   "যথায় গোমতী-তীরে নৈমিষ-কাননে।\nগৌরভাগবতকথা শুনে ঋষিগণে॥\nশুনিতে সে গৌরকথা দেব-পঞ্চানন।\nসহসা আইলা হয়ে শ্রীহংস-বাহন॥",
+   "কবে আমি ভ্রমিতে ভ্রমিতে সেই বন।\nহেরিব পুরাণ-সভা অপূর্ব্বদর্শন॥\nশুনিব চৈতন্য-কথা শ্রীহরিবাসরে।\nসুপুণ্য কার্ত্তিকমাসে গোমতীর ধারে॥",
+   "শৌনকাদি শ্রোতা ঋষিগণ কৃপা করি।\nপদধূলি দিয়া মাথে হস্তদ্বয় ধরি॥\nবলিবে হে নবদ্বীপবাসি! একমনে।\nশ্রীগৌরাঙ্গ-কথামৃত পিয় এই বনে॥",
+   "তাহার দক্ষিণে শোভে ব্রাহ্মণ-পুষ্কর।\nশ্রীপুষ্করতীর্থে যথা দেখে দ্বিজবর॥\nভজিয়ে গৌরাঙ্গপদ বিপ্র দিবদাস।\nশ্রীগৌরাঙ্গরূপ হেরি পাইল আশ্বাস॥",
+   "তাহার দক্ষিণে ক্ষেত্র উচ্চহট্ট নাম।\nব্রহ্মাবর্ত্ত কুরুক্ষেত্র ত্রিপিষ্টপ-ধাম॥\nযথা দেবগণ করে গৌর-সংকীর্ত্তন।\nকভু ধামবাসী তাহা করেন শ্রবণ॥",
+   "শ্রীগৌরাঙ্গ গণ-সহ মধ্যাহ্ন সময়ে।\nভ্রমেন এসব বনে প্রেমমত্ত হয়ে॥\nভক্তগণে কৃষ্ণলীলা সঙ্কেত বলিয়া।\nনাচেন কীর্ত্তনে রাধা-ভাব আস্বাদিয়া॥",
+   "আমি কবে একাকী বা ভক্তজন-সঙ্গে।\nভাসিব চৈতন্য-প্রেম-সমুদ্র-তরঙ্গে॥\nমধ্যাহ্নে ভ্রমিব মধ্যদ্বীপ বনচয়ে।\nপ্রভুভাব বিভাবিয়া অকিঞ্চন হ’য়ে॥",
+   "মধ্যদ্বীপবাসিভক্তগণ কৃপা করি।\nদেখাইবে ঐ দেখ গৌরাঙ্গশ্রীহরি॥\nব্রহ্মকুণ্ডতীরে ব্রহ্মনগর-ভিতরে।\nকীর্ত্তন ঘটায় নাচে লয়ে পরিকরে॥",
+   "কবে বা দেখিব সেই পুরটসুন্দর।\nঅপূর্ব্বমূরতি গোরা বনমালাধর॥\nদীর্ঘবাহু হ’য়ে উচ্চৈঃস্বরে ডাকি’ বলে।\nহরিনাম বল ভাই একত্রে সকলে॥",
+   "অমনি শ্রীবাস-আদি যত ভক্তজন।\nহরি হরি বলিয়া করিবে সংকীর্ত্তন॥\nকেহ বা বলিবে গৌরহরি বল ভাই।\nগৌর-বিনা রাধাকৃষ্ণ-সেবা নাহি পাই॥",
+   "উচ্চহট্ট সন্নিকটে পঞ্চবেণী নাম।\nদেবতীর্থ যথা দেবগণের বিশ্রাম॥\nজাহ্নবী ত্রিধারা সরস্বতী শ্রীযমুনা।\nমিলিয়াছে গৌরসেবা করিয়া কামনা॥",
+   "গণ-সহ গৌরহরি যথা করি’ স্নান।\nকলিপাপ হইতে তীর্থে কৈল পরিত্রাণ॥\nপঞ্চবেণী হেন তীর্থ এ চৌদ্দ ভুবনে।\nনাহি দেখে বেদব্যাস আর ঋষিগণে॥",
+   "কবে পঞ্চবেণী-জলে করিয়া স্নপন।\nশ্রীগৌরাঙ্গপাদপদ্ম করিব স্মরণ॥\nগৌরপদপূত বারি অঞ্জলি ভরিয়া।\nপিয়া ধন্য হব গৌরপ্রসঙ্গে মাতিয়া॥",
+   "পঞ্চবেণী-পারে কোলদ্বীপ মনোহর।\nকোলরূপে প্রভু যথা ভক্তের গোচর॥\nশ্রীবরাহক্ষেত্র বলি’ সর্ব্বশাস্ত্রে কয়।\nদেবের দুর্ল্লভ স্থান চিদানন্দময়॥",
+   "কুলিয়াপাহাড় নামে প্রসিদ্ধ জগতে।\nশ্রীগৌরাঙ্গলীলাস্থান শ্রেষ্ঠ সর্ব্বমতে॥\nশ্রীকৃষ্ণচৈতন্য যথা সন্ন্যাসের পর।\nব্রজযাত্রা-ছলে দেখে নদীয়া নগর॥",
+   "বিদ্যাবাচস্পতি-বিদ্যালয় যেই স্থানে।\nবিশারদপুত্র তেঁহ কেবা নাহি জানে॥\nপ্রভুর একান্ত ভৃত্য শুদ্ধভক্তিবলে।\nআকর্ষিল নিজপ্রভু গঙ্গাস্নানছলে॥",
+   "কবে আমি গঙ্গাতীরে দাঁড়াইয়া রব।\nবিদ্যাবাচস্পতি-দ্বারে দেখিয়া বৈভব॥\nকতক্ষণে কৃপা করি প্রভু যতীশ্বর।\nহইবে প্রাসাদোপরি নয়নগোচর॥",
+   "দেখিয়া কনককান্তি সন্ন্যাস মূরতি।\nভূমে পড়ি’ বিলোকিব করিয়া আকুতি॥\nদ্বারকায় রাজবেশে শ্রীকৃষ্ণে দেখিয়া।\nকাঁদিল যেমন গোপী যমুনা স্মরিয়া॥",
+   "আমি চাই গৌরচন্দ্রে লইতে মায়াপুরে।\nযথায় কৈশোর বেশ শ্রীঅঙ্গেতে স্ফুরে॥\nযথায় চাঁচর কেশ ত্রিকচ্ছবসনে।\nঈশোদ্যানে লীলা করে ভক্তজন সনে॥",
+   "সেই বটে এই যতি আমি সেই দাস।\nপ্রভুর দর্শন সেই অনন্ত বিলাস॥\nতথাপি আমার চিত্ত পৃথুকুণ্ড তীরে।\nপ্রভুরে লইতে চায় শ্রীবাস-মন্দিরে॥",
+   "তথা হৈতে কিছু আগে করি দরশন।\nশ্রীসমুদ্রগড়তীর্থ জগতপাবন॥\nযথা পূর্ব্বে ভীম যুদ্ধে শ্রীসমুদ্রসেনে।\nদেখা দিল দীনবন্ধু শুদ্ধভক্ত জেনে॥",
+   "যথায় সাগর আসি গঙ্গার আশ্রয়ে।\nনবদ্বীপলীলা দেখে প্রেমে মুগ্ধ হয়ে॥\nশ্রীগঙ্গাসাগর-তীর্থ নবদ্বীপপুরে।\nনিত্য শোভা পায় যথা দেখে সুরাসুরে॥",
+   "ধন্য জীব কোলদ্বীপ করে দরশন।\nপরম আনন্দধাম শ্রীবহুলাবন॥\nকীর্ত্তন-আবেশে যথা শ্রীশচীকুমার।\nভক্তগণ সঙ্গে লয়ে নাচে কতবার॥",
+   "কোলদ্বীপ কৃপা করি এই অকিঞ্চনে।\nদেহ নবদ্বীপবাস ভক্তজন-সনে॥\nশ্রীগৌরাঙ্গ-লীলাধনে দেহ অধিকার।\nজীবনে মরণে প্রভু গৌরাঙ্গ আমার॥",
+   "কোলদ্বীপ-উত্তরাংশে চম্পহট্ট গ্রাম।\nসদা শোভা করে যাঁহা নবদ্বীপ ধাম॥\nমহাতীর্থ চম্পাহট্ট গ্রাম মনোহর।\nজয়দেব যথা ভজে গৌরশশধর॥",
+   "যথা বাণীনাথ-গৃহে শচীর নন্দন।\nসপার্ষদে করিলেন নামসংকীর্ত্তন॥\nবাণীনাথ-গৃহে হৈল মহামহোৎসব।\nগৌরাঙ্গ দেখায় নিজ প্রেমের বৈভব॥",
+   "চম্পাহট্ট গ্রামে আছে চম্পকের বন।\nচম্পলতা করে যথা কুসুম চয়ন॥\nনবদ্বীপে শ্রীখদিরবন সেই গ্রাম।\nব্রজে যথা রামকৃষ্ণ করেন বিশ্রাম॥",
+   "ঋতুদ্বীপ বনময় অতি মনোহর।\nবসন্তাদি ঋতু যথা গৌরসেবাপর॥\nসর্ব্বর্ত্তুসেবিতভূমি আনন্দ-নিলয়।\nরাধাকুণ্ড-প্রদেশের একদেশ হয়॥",
+   "কভু প্রভু সংকীর্ত্তন-রঙ্গে এই স্থানে।\nস্মরি গোচারণ-লীলা কৃষ্ণগুণগানে॥\nশ্যামলি ধবলি বলি ডাকে ঘন ঘন।\nশ্রীদাম সুবল বলি করেন ক্রন্দন॥",
+   "আমি কবে ঋতুদ্বীপে করিয়া ভ্রমণ।\nবন-শোভা হেরি লীলা করিব স্মরণ॥\nরাধাকুণ্ডলীলাস্ফূর্ত্তি হইবে তখন।\nস্তম্ভিত হইয়া তাহা করিব দর্শন॥",
+   "মানসগঙ্গার তীরে গোচারণ-স্থল।\nরামকৃষ্ণ-সহ দাম-বল-মহাবল॥\nঅসংখ্য গোবৎস ল’য়ে নিভৃতে চরায়।\nনানালীলাচ্ছলে সবে কৃষ্ণগুণ গায়॥",
+   "গোপশিশুগণ রহে নানা আলাপনে।\nচরিতে চরিতে সবে যায় দূর বনে॥\nনা দেখিয়া বৎসগণে চিন্তে সর্ব্বজন।\nকৃষ্ণবংশীরবে বৎস আইসে ততক্ষণ॥",
+   "দেখিতে দেখিতে লীলা হৈল অদর্শন।\nভূমিতে পড়িব আমি হ’য়ে অচেতন॥\nকতক্ষণে সংজ্ঞা লভি’ আপনি উঠিব।\nধীরে ধীরে বনমাঝে ভ্রমণ করিব॥",
+   "হা গৌরাঙ্গ! কৃষ্ণচন্দ্র! দয়ার সাগর।\nকাঙ্গালের ধন তুমি আমিত পামর॥\nএই বলি কাঁদি’ কাঁদি’ হ’য়ে অগ্রসর।\nদেখিব সহসা আমি শ্রীবিদ্যানগর॥",
+   "চারিবেদ চতুঃষষ্টি বিদ্যার আলয়।\nসরস্বতী-পীঠ বিদ্যানগর নিশ্চয়॥\nব্রহ্মাশিবঋষিগণ এ পীঠ-আশ্রয়ে।\nসর্ব্ব বিদ্যা প্রকাশিল প্রপঞ্চ নিলয়ে॥",
+   "প্রভু মোর করিবেন বিদ্যার বিলাস।\nইহা জানি’ বৃহস্পতি ছাড়ি’ নিজবাস॥\nবাসুদেবসার্ব্বভৌমরূপে এই স্থানে।\nপ্রচারিল সর্ব্ববিদ্যা বিবিধ বিধানে॥",
+   "যে বিদ্যানগরে বসি’ গৌরগুণ গায়।\nসেই অধ্যাপক ধন্য শোক নাহি পায়॥\nঅবিদ্যা ছাড়য়ে তারে যে বিদ্যানগরে।\nদর্শন করিয়া ভজে গৌরসুধাকরে॥",
+   "আমি কি দেখিব কভু শ্রীগৌরসুন্দরে।\nবিদ্যানুরাগে গিয়া শ্রীবিদ্যানগরে॥\nশ্রীবাসাপরাধে দেবানন্দ-মহাশয়ে।\nদণ্ডিবেন বাক্য-দণ্ডে ভক্তপক্ষ হ’য়ে॥",
+   "আমার প্রভুর লীলা অনন্ত না জানে।\nকখন কি কার্য্যে মাতে থাকে কিবা ধ্যানে॥\nকেন যে কীর্ত্তন ছাড়ি’ পড়ুয়া তাড়ায়।\nপরাজিয়া অধ্যাপকে কিবা সুখ পায়॥",
+   "যাই করে প্রভু তাই আনন্দজনক।\nস্বেচ্ছাময় প্রভু তেঁহ আমিত সেবক॥\nক্ষুদ্র পরিমিত বুদ্ধি সহজে আমার।\nবিচারিতে শক্তি নাই বিধান তাঁহার॥",
+   "নবদ্বীপবাসী অধ্যাপকগণ তাঁর।\nনিত্যলীলা-পুষ্টিকারী প্রণম্য আমার॥\nসকলে করুণা কর দীন অকিঞ্চনে।\nমোরে অধিকার দেহ নামসংকীর্ত্তনে॥",
+   "শ্রীবিদ্যানগর-প্রতি এই নিবেদন।\nযে অবিদ্যা গৌরতত্ত্ব করে আবরণ॥\nসে অবিদ্যা-জালে যেন মানস আমার।\nআবৃত না হয় কভু থাকে মায়াপার॥",
+   "শোভে জহ্নুদ্বীপ বিদ্যানগর-উত্তরে।\nযথা জহ্নু তপোবন ব্যক্ত চরাচরে॥\nগঙ্গারে করিল পান যথা মুনিবর।\nজাহ্নবী-স্বরূপে গঙ্গা হইল গোচর॥",
+   "যথা কৃষ্ণভক্ত ভীষ্ম মুনির আশ্রয়ে।\nভাগবতধর্ম্মশিক্ষা কৈল বিধিক্রমে॥\nযথা জহ্নু নিষ্কপটে করিয়া ভজন।\nঅনায়াসে পায় কৃষ্ণচৈতন্যচরণ॥",
+   "জহ্নুদ্বীপ ভদ্রবন কৃষ্ণলীলাস্থল।\nনয়নগোচর কবে হবে নিরমল॥\nসেই বনে ভীষ্মটীলা পরমপাবন।\nতদুপরি রহি’ আমি করিব ভজন॥",
+   "রাত্র্যাগমে ভীষ্মদেব প্রশান্ত অন্তরে।\nদরশন দিবে মোরে শুদ্ধ কলেবরে॥\nকৃষ্ণবর্ণ বক্ষে তুলসীর মালা করে।\nদ্বাদশতিলকান্বিত নামানন্দভরে॥",
+   "বলিবে নবীন নবদ্বীপবাসি শুন।\nআমার মুখেতে আজ গৌরাঙ্গের গুণ॥\nকুরুক্ষেত্র-রণে পড়ি’ মরণসময়ে।\nদেখিলাম কৃষ্ণচন্দ্র একচিত্ত হ’য়ে॥",
+   "নির্য্যাণসময়ে প্রভু বলিল বচন।\nনবদ্বীপ তুমি পূর্ব্বে করিলা দর্শন॥\nসেই পুণ্যে গৌরকৃপা তোমার ঘটিল।\nনবদ্বীপে নিত্যবাস এখন হইল॥",
+   "অতএব সর্ব্ব আশা পরিত্যাগ করি’।\nনবদ্বীপে বসি’ তুমি ভজ গৌরহরি॥\nআর না করহ ভয় বিষয়-বন্ধনে।\nঅবশ্য লভিবে সেবা গৌরাঙ্গচরণে॥",
+   "প্রভুর ইচ্ছায় এই ধামে সর্ব্বক্ষণ।\nকৃষ্ণলীলা গৌরলীলা দেখে মুক্তজন॥\nশোক ভয় মৃত্যু আর উদ্বেগ-কারণ।\nবহির্ম্মুখ ইচ্ছা নাহি জীবের পীড়ন॥",
+   "শুদ্ধভক্তজন কৃষ্ণকৈঙ্কর্য্য-আসবে।\nনিজ নিজ ভজনেতে মগ্ন সুখার্ণবে॥\nনা জানে অভাব পীড়া সংসার-যাতনা।\nসিদ্ধকাম শুদ্ধদেহ বৈসে সর্ব্বজনা॥",
+   "নিত্যমুক্ত বদ্ধমুক্ত ভক্তি পরিকর।\nঅনন্ত সংখ্যক দাস গণের ঈশ্বর॥\nযার যেই ভাব সেই ভাবে তার সনে।\nনিত্যলীলা করে প্রভু এই সব বনে॥",
+   "এ ধাম অনন্ত, জড়া মায়া হেথা নাই।\nচিচ্ছক্তি হেথায় অধিষ্ঠাত্রী শুন ভাই॥\nতদনুগ দেশকাল করণ শরীর।\nসব নির্ম্মায়িক সত্ত্ব এই তত্ত্ব স্থির॥",
+   "যতদিন না ছাড়িবে প্রভুর ইচ্ছায়।\nমায়িক শরীর ততদিন তো তোমায়॥\nনা স্ফুরিবে পূর্ণরূপে এ ধামের ভাব।\nতব বুদ্ধি না ছাড়িবে জাতীয় স্বভাব॥",
+   "ভাগবতী তনু পাবে প্রভুর ইচ্ছায়।\nঅব্যাহতগতি তব হইবে হেথায়॥\nজড়মায়াজালে আবরণ যাবে দূরে।\nঅসীম আনন্দ পাবে এই নিত্যপুরে॥",
+   "যে পর্য্যন্ত আছে ভাই মায়িক শরীর।\nসাবধানে ভক্তিতত্ত্বে থাক সদা স্থির॥\nভক্তসেবা কৃষ্ণনাম যুগলভজন।\nবিষয়ে শৈথিল্যভাব কর সর্ব্বক্ষণ॥",
+   "ধামকৃপা নামকৃপা ভক্তকৃপাবলে।\nঅসাধু-সম্বন্ধ দূরে রাখহ কৌশলে॥\nঅচিরে পাইবে তুমি নিত্যধামে বাস।\nশুদ্ধ শ্রীযুগলসেবা হইবে প্রকাশ॥",
+   "ভীষ্মদেব-উপদেশ ধরিয়া শ্রবণে।\nসাষ্টাঙ্গে পড়িব আমি তাঁহার চরণে॥\nআশীর্ব্বাদ করি’ তেঁহ হবে অদর্শন।\nকাঁদিতে কাঁদিতে যাব মোদদ্রুম বন॥",
+   "মোদদ্রুম শ্রীভাণ্ডীর হয় এক তত্ত্ব।\nযথা পশুপক্ষীগণে সব শুদ্ধ সত্ত্ব॥\nমনোহর বৃক্ষডালে বসি’ পিকগণ।\nগৌরহরি সীতারাম গায় অনুক্ষণ॥",
+   "কত কত বটবৃক্ষ ছায়া বিস্তারিয়া।\nশোভিছে ভাণ্ডীরবন সূর্য্য আচ্ছাদিয়া॥\nরামকৃষ্ণ-লীলাস্থান প্রত্যক্ষ ভুবনে।\nকবে বা স্ফুরিবে মোর এ দুই নয়নে॥",
+   "দেখিয়া বনের শোভা ভ্রমিতে ভ্রমিতে।\nশ্রীরামকুটীর চক্ষে পড়ে আচম্বিতে॥\nদুর্ব্বাদলবর্ণ রাম ব্রহ্মচারী বেশে।\nলক্ষ্মণ জানকীসহ তার এক দেশে॥",
+   "দেখিয়া শ্রীরামচন্দ্ররূপ মনোহর।\nঅচেতন পড়িব সে কানন ভিতর॥\nপ্রেমে গর গর দেহ না স্ফুরিবে বাণী।\nদুই আঁখি ভরি পিব সেই রূপ খানি॥",
+   "কৃপা করি’ রামানুজ আসি’ ধীরে ধীরে।\nবন ফল রাখি’ পদ দিবে মম শিরে॥\nবলিবেন, বৎস তুমি খাও এই ফল।\nবনবাসে ফলফুলে আতিথ্য কেবল॥",
+   "বলিতে বলিতে লীলা হবে অদর্শন।\nকাঁদিতে কাঁদিতে ফল করিব ভক্ষণ॥\nআর কি দেখিব আমি দুর্ব্বাদলরূপ।\nহৃদয়ে ভাবিব সেই অচিন্ত্য স্বরূপ॥",
+   "আহা! সে ভাণ্ডীরবন চিন্তামণিধাম।\nছাড়িতে হৃদয় কাঁদে না হয় বিরাম॥\nরামকৃষ্ণ করে লীলা গোচারণ-ছলে।\nযথায় কীর্ত্তনে মাতে গোরা নিজ দলে॥",
+   "ধীরে ধীরে যাব যথা শ্রীবৈকুণ্ঠপুর।\nনিঃশ্রেয়স বন যথা ঐশ্বর্য্য প্রচুর॥\nসর্ব্বদেবপ্রপূজিত পরব্যোমনাথ।\nনিত্য বিরাজেন যথা শক্তিত্রয়-সাথ॥",
+   "যদিও মাধুর্য্যময় শ্রীকৃষ্ণ আমার।\nতবুও ঈশ্বর তেঁহ সর্ব্বৈশ্বর্য্যধর॥\nঐশ্বর্য্য না ছাড়ে কৃষ্ণ ব্রজেন্দ্রনন্দন।\nঐশ্বর্য্য না দেখে তবু কৃষ্ণভক্তজন॥",
+   "কৃপা করি’ সর্ব্বেশ্বর ঐশ্য লুকাইয়া।\nতুষিতে নারদচিত্ত গৌরাঙ্গ হইয়া॥\nদেখিয়া সে রূপ আমি আনন্দসাগরে।\nডুবু ডুবু নাচিব কাঁদিব উচ্চৈঃস্বরে॥",
+   "হইয়া বিরজা পার ব্রহ্মাণীনগর।\nছাড়িয়া উঠিব অর্কটীলার উপর॥\nতথা বসি’ একান্তে ভজিব গৌরহরি।\nনামসুধারসে মাতি নাম গান করি॥",
+   "অর্কদেব কৃপা করি’ দিবে দরশন।\nরক্তবর্ণ দীর্ঘবাহু অরুণ বসন॥\nসর্ব্বাঙ্গ তুলসীমালা চর্চ্চিত চন্দনে।\nমুখে সদা গৌরহরি অশ্রু দুনয়নে॥",
+   "বলিবেন, বৎস তুমি গৌরভক্তদাস।\nতোমার নিকট আমি হইনু প্রকাশ॥\nঅধিকৃতদাস মোরা গৌরাঙ্গচরণে।\nগৌরদাস-অনুদাসে ভালবাসি মনে॥",
+   "মম আশীর্ব্বাদে তব হবে কৃষ্ণভক্তি।\nধামবাসে নামগানে হবে তব শক্তি॥\nসুধামাখা কৃষ্ণনাম গাইতে গাইতে।\nসর্ব্বদা আসিও হেথা আমারে তুষিতে॥",
+   "সূর্য্যদেবপদে করি দণ্ডপরণাম।\nঅগ্রসর হ’য়ে পাব মহৎপুর ধাম॥\nমহৎপুর কাম্যবন কৃষ্ণলীলাস্থল।\nযথা গৌরগণ করে কৃষ্ণকোলাহল॥",
+   "যুধিষ্ঠির-আদি পঞ্চ ভাই যেই বনে।\nকত দিন বাস কৈল দ্রৌপদীর সনে॥\nব্যাসদেবে আনি গৌরপুরাণ শুনিল।\nএকান্তে শ্রীগৌরহরি ভজন করিল॥",
+   "অদ্যাপিও কাম্যবনে দেখে ভক্তজন।\nযুধিষ্ঠিরসভা যথা বৈসে ঋষিগণ॥\nভৌম শুক দেবল চ্যবন গর্গমুনি।\nবৃক্ষতলে বসি’ কাঁদে গৌর কথা শুনি’॥",
+   "আমি কবে সে সভায় করিব গমন।\nদূরে দণ্ডবৎ করি’ আসিব তখন॥\nপাষণ্ড-উদ্ধার-লীলা গৌর-ইতিহাস।\nব্যাসমুখে শুনি প্রেমে ছাড়িব নিশ্বাস॥",
+   "কতক্ষণ পরে পুন সভা না দেখিয়া।\nকাঁদিব গৌরাঙ্গ বলি’ ভূমে লুটাইয়া॥\nদ্বিপ্রহর দিনে ক্ষুধা হইলে উদয়।\nভোজনার্থে বনফল করিব সঞ্চয়॥",
+   "এমত সময়ে কৃষ্ণা পাণ্ডব গৃহিণী।\nশাক অন্ন ল’য়ে কবে আসিবে অমনি॥\nবলিবেন, বৎস লহ আতিথ্য আমার।\nগৌরাঙ্গপ্রসাদ অন্নমুষ্টি দুই চার॥",
+   "সাষ্টাঙ্গে প্রণমি তাঁরে আমি অকিঞ্চন।\nকর পাতি’ শাক অন্ন করিব গ্রহণ॥\nগৌরাঙ্গপ্রসাদ অন্ন শাক চমৎকার।\nসেবা করি’ ধন্য হবে রসনা আমার॥",
+   "মহাপ্রসাদের কৃপা যেই জীবে হয়।\nশুদ্ধকৃষ্ণভক্তি তার মিলিবে নিশ্চয়॥\nসেই কৃপা নিত্য যেন হয়ত আমার।\nঅনায়াসে ছাড়ি’ যাব অনন্ত মায়ার॥",
+   "দ্রৌপদী-প্রদত্ত মহাপ্রসাদ পাইয়া।\nউপনীত হব কবে রুদ্রদ্বীপে গিয়া॥\nকৈলাস যাহার প্রভা মাত্র ত্রিভুবনে।\nসেই রুদ্রদ্বীপ শোভে নবদ্বীপবনে॥",
+   "যথা নীল লোহিতাদি রুদ্র একাদশ।\nনৃত্য করে গৌরপ্রেমে হইয়া বিবশ॥\nযথায় দুর্ব্বাসামুনি করিয়া আশ্রম।\nগৌরাঙ্গচরণ ভজে ছাড়ি’ যোগভ্রম॥",
+   "অষ্টাবক্র-দত্তাত্রেয়-আদি যোগিগণ।\nছাড়িয়া অদ্বৈত বুদ্ধি সহ পঞ্চানন॥\nশ্রীকৃষ্ণচৈতন্যপদধ্যানে হয় রত।\nসাযুজ্য মুক্তিকে ছাড়ে হইয়া বিরত॥",
+   "কভু আমি ভ্রমিতে ভ্রমিতে রুদ্রবন।\nমেঢ়্রস্থল-সন্নিকটে করিব গমন॥\nবসিব তথায় গৌরপদ ধ্যান করি।\nঅদূরে দেখিব দেবী পরমা সুন্দরী॥",
+   "বনদেবী মনে করি’ করিব প্রণাম।\nজিজ্ঞাসিব, বল মাতা কিবা তব নাম॥\nঅশ্রুমুখী দেবী তবে বলিবে বচন।\nশুন বাছা মোর দুঃখ অকথ্যকথন॥",
+   "পঞ্চবিধ জ্ঞান কন্যা মোরা পঞ্চজন।\nপঞ্চবিধ মুক্তি নাম করেছ শ্রবণ॥\nসালোক্য সামীপ্য সার্ষ্টি সাযুজ্য নির্ব্বাণ।\nনির্ব্বাণ সাযুজ্য মোরে নাম কৈল দান॥",
+   "চারি ভগ্নী গেলা চলি বৈকুণ্ঠনগর।\nআমিত রহিনু একা হইয়া ফাঁপর॥\nশিবের কৃপায় দত্তাত্রেয় আদিজন।\nকিছুদিন আমা-প্রতি করিল যতন॥",
+   "এবে সেই ঋষিগণ ছাড়িয়া আমায়।\nরুদ্রদ্বীপে বৈসে এই সর্ব্বলোকে গায়॥\nবৃথা আমি অন্বেষণ করি সেই সবে।\nদেখা নাহি পাই আর পাব কোথা কবে॥",
+   "শ্রীগৌরাঙ্গপ্রভু সর্ব্বজনে নিস্তারিল।\nকেবল আমার প্রতি নির্দ্দয় হইল॥\nআমি যেই স্থানে এবে ছাড়িব জীবন।\nনিদয়া বলিয়া স্থান জানু সর্ব্বজন॥",
+   "সাযুজ্যের নাম শুনি’ কাঁপিবে হৃদয়।\nপূতনা রাক্ষসী বলি হবে বড় ভয়॥\nআঁখি মুদি’ সেই স্থানে পড়িয়া রহিব।\nকোন মহাজনস্পর্শে তখন উঠিব॥",
+   "উঠিয়া দেখিব আমি দেবপঞ্চানন।\nববম্ ববম্ বলি’ করিয়া নর্ত্তন॥\nগাইবেন শ্রীশচীনন্দন দয়াময়।\nদয়া কর সর্ব্বজীবে দূর কর ভয়॥",
+   "দেবদেব মহাদেবচরণে পড়িব।\nস্বভাব-শোধন লাগি’ পদে নিবেদিব॥\nদয়া করি বিশ্বেশ্বর মস্তক আমার।\nধরিয়া চরণ দিবে উপদেশ-সার॥",
+   "বলিবেন, ওহে শুন কৃষ্ণভক্তিসার।\nজ্ঞান কর্ম্ম মুক্তিচেষ্টা যোগ আদি ছার॥\nআমার কৃপায় তুমি পরাজিয়া মায়া।\nঅতি শীঘ্র প্রাপ্ত হবে গৌরপদছায়া॥",
+   "দক্ষিণে পুলিন দেখ অতি মনোহর।\nবৃন্দাবনধাম নবদ্বীপের ভিতর॥\nতথা গিয়া কৃষ্ণলীলা কর দরশন।\nঅচিরে পাইবে রাধিকার শ্রীচরণ॥",
+   "শম্ভু অদর্শন হবে উপদেশ দিয়া।\nপ্রণমি’ চলিব আমি কাঁদিয়া কাঁদিয়া॥\nকতক্ষণে শ্রীপুলিন করিয়া দর্শন।\nভূমে গড়াগড়ি দিয়া হব অচেতন॥",
+   "অচেতনকালে স্বপ্ন-স্বরূপ সমাধি।\nউদিবে অপূর্ব্ব মূর্ত্তি নিজকার্য্য সাধি’॥\nতখন জানিব আমি কমলমঞ্জরী।\nশ্রীঅনঙ্গমঞ্জরীর নিত্য বিধিকারী॥",
+   "অনঙ্গমঞ্জরী মোর হৃদয়-ঈশ্বরী।\nদেখাইবে কৃপাকরি’ নিজ যূথেশ্বরী॥\nশ্রীকর্পূরসেবা মোরে করিবে অর্পণ।\nযুগলবিলাস করাইবে প্রদর্শন॥",
+   "পুলিননিকটে স্থান শ্রীরাসমণ্ডল।\nগোপেন্দ্রনন্দনলীলা তথা নিরমল॥\nশতকোটী গোপী মাঝে মহারাসেশ্বরী।\nসহ নৃত্য করে কৃষ্ণ সর্ব্বচিত্ত হরি’॥",
+   "সে রাসলাস্যের শোভা নাহি ত্রিভুবনে।\nবহু ভাগ্যে যেবা দেখে মজে সেই ক্ষণে॥\nস্ব-সমাধি ভাগ্যবলে কেহ কভু পায়।\nসে শোভাদর্শনসুখ ছাড়িতে না চায়॥",
+   "দেখিব যে শোভা তাহা বর্ণিতে নারিব।\nহৃদয়ে রাখিয়া সদা দর্শন করিব॥\nনিজ কুঞ্জে বসি’ হৃদি মাঝে আলোচিব।\nসখীর নির্দ্দেশ মতে সতত সেবিব॥",
+   "অনঙ্গমঞ্জরী সখী রাধিকাভগিনী।\nমোরে কৃপা করি’ ধাম দেখাবে আপনি॥\nরাসস্থলী-পশ্চিমেতে শ্রীধীর সমীর।\nকিছু দূরে বংশীবট শ্রীযমুনাতীর॥",
+   "শ্রীরূপমঞ্জরী-প্রশ্নে ঈশ্বরী-আমার।\nবলিবে এ নবদাসী সখী ললিতার॥\nকমলমঞ্জরী নাম গৌরাঙ্গৈকগতি।\nকৃপা করি’ দেহ এরে রাগমার্গে গতি॥",
+   "ঈশ্বরীর কথা শুনি’ শ্রীরূপ মঞ্জরী।\nবুলাইবে কৃপা-হস্ত মম দেহোপরি॥\nসহসা হইবে মোর রাগের উদয়।\nরূপানুগ ভজনেতে স্পৃহা অতিশয়॥",
+   "তড়িদ্বর্ণা তারাবলি বসন ভূষণে।\nশ্রীকর্পূর পাত্র করে সখীর চরণে॥\nদণ্ডবৎ হয়ে আমি পড়িব তখন।\nমাগিব অনন্যভাবে রাধার চরণ॥",
+   "শ্রীরূপমঞ্জরী ও শ্রীঅনঙ্গমঞ্জরী।\nলবে যথা স্বানন্দসুখদকুঞ্জেশ্বরী॥\nরাধা-শ্রীচরণ-সেবা সদা চিন্তা করে।\nশ্রীললিতা সুললিতা স্বকুঞ্জ-ভিতরে॥",
+   "সাষ্টাঙ্গে বন্দিব আমি তাঁহার চরণ।\nসখী করিবেন মম কথা বিজ্ঞাপন॥\nবলিবেন, নবদ্বীপবাসী এই জন।\nতব দাসী হ’য়ে মাগে যুগলসেবন॥",
+   "প্রসন্ন হইয়া তবে ললিতা সুন্দরী।\nশৈষী শক্তি প্রতি কবে শুন প্রিয়ঙ্করি॥\nতোমার কুঞ্জের পার্শ্বে করি’ স্থান দান।\nরাখিয়া যতন করে ঈপ্সিত বিধান॥",
+   "তোমার সেবার কালে সঙ্গে ল’য়ে যাবে।\nক্রমে তব দাসী রাধাপ্রসাদ পাইবে॥\nশ্রীরাধাপ্রসাদ বিনা শ্রীযুগলসেবা।\nবল দেখি কোন কালে পাইয়াছে কেবা॥",
+   "ললিতার বাক্য শুনি’ অনঙ্গমঞ্জরী।\nরাখিবেন নিজকুঞ্জে নিজদাসী করি’॥\nযুগল সেবার কালে সঙ্গিনী করিয়া।\nলইবে আমারে তেঁহ স্নেহ প্রকাশিয়া॥",
+   "দূরে হৈতে নিজ কার্য্য করি সম্পাদন।\nহেরিব যুগলরূপ প্রিয়-দরশন॥\nকভু বা শ্রীমতী মোরে আজ্ঞা প্রকাশিয়া।\nদেখাইবে নিজ কৃপা পদছায়া দিয়া॥",
+   "সেই ত সেবায় আমি রব চিরদিন।\nক্রমে সেবা-কার্য্যে আমি হইব প্রবীণ॥\nসেবার কৌশলে রাধাগোবিন্দ তুষিব।\nকভু কভু অলঙ্কার প্রসাদ লভিব॥",
+   "স্বপ্ন-ভঙ্গে ধীরে ধীরে কাঁদিয়া কাঁদিয়া।\nভাগীরথী পার হব পুলিন দেখিয়া॥\nঈশোদ্যান-সন্নিকটে নিজ কুঞ্জে বসি’।\nভজিব যুগল ধন শ্রীগৌরাঙ্গ-শশী॥",
+   "স্বনিয়মে থাকি’ রাধাগোবিন্দ ভজিব।\nরাধাকুণ্ড বৃন্দাবন সতত হেরিব॥\nঅনঙ্গমঞ্জরীসখী-চরণ স্মরিয়া।\nনিজ সেবানন্দে রব প্রেমেতে ডুবিয়া॥",
+   "শ্রীকৃষ্ণচৈতন্য প্রভুর দাসের অনুদাস।\nএ ভক্তিবিনোদ মাগে নবদ্বীপ-বাস॥\nরূপরঘুনাথ-পদে আকুতি করিয়া।\nনিজাভীষ্ট-সিদ্ধি মাগে ব্যাকুল হইয়া॥",
+   "নবদ্বীপ-বৃন্দাবন-ক্ষেত্রবাসিগণ।\nঈশাক্ষেত্রে কর মোরে অচিরে স্থাপন॥\nতোমাদের ক্ষেত্র এই আমি মাত্র দাস।\nতোমাসবা-সেবাচ্ছলে পাই ক্ষেত্রবাস॥",
+   "নবদ্বীপ কর মোরে কৃপা বিতরণ।\nতব কৃপা বিনা ক্ষেত্র লভে কোন জন॥\nআমার যোগ্যতা ল’য়ে না কর বিচার।\nজাহ্নবনিতাই-আজ্ঞা করিয়াছি সার॥",
+   "শ্রদ্ধায় পড়িবে যেই এ ভাব-তরঙ্গ।\nউদিবে তাহার মনে গৌররসরঙ্গ॥\nশ্রীস্বরূপদামোদর তারে করি দয়া।\nলইবে নিজের গণে দিয়া পদছায়া॥"
+  ],
+  "iast": [
+   "sarvadhāmaśiromaṇi sandhinīvilāsa\nṣolakrośa navadvīpa cidānandavāsa\nsarvatīrtha-deva-ṛṣi-śrutira viśrāma\nsphuruk nayane mama navadvīpa dhāma",
+   "māthura maṇḍale ṣolakrośa vṛndāvana\ngauḍe navadvīpa tathā dekhuk nayana\nekera prakāśa dui anādi cinmaya\nprabhura vilāsa-bhede śuddhadhāmadvaya",
+   "prabhura acintya śakti anādi cinmaye\njīva nistārite āne prapañca-nilaye\nsei kṛṣṇakṛpābale jaḍa-baddha jana\nvṛndāvana navadvīpa karuka darśana",
+   "yogyatā labhiyā saba jīvendriyagaṇa\ncinmaya viśeṣa sudhā kare āsvādana\nayogya indriya tāhā āsvādite nāre\nkṣudra jaḍa bali tāre ninde bāre bāre",
+   "kṛṣṇa kṛṣṇabhakta-kṛpā yogyatā kāraṇa\njīve dayā sādhusaṅge labhe bhaktajana\njñānakarmayoge sei yogyatā nā haya\nśraddhābale sādhusaṅge kare jaḍa jaya",
+   "jaḍa jāla jīvendriye chāḍe yei kṣaṇa\njīvacakṣu kare dhāma-śobhā daraśana\nāhā kabe se avasthā haibe āmāre\ndekhiba śrīnavadvīpa jaḍamāyā pāre",
+   "aṣṭadalapadmanibha dhāma niramala\nkoṭi candra jyotsnā jini atīva śītala\nkoṭi sūryaprabhā jini ati tejamaya\nāmāra nayana pathe haibe udaya",
+   "aṣṭadvīpa aṣṭadala madhye dvīpavara\nantardvīpa nāma tāra atīva sundara\ntāra madhya bhāge yogapīṭha māyāpura\ndekhiyā ānanda lābha kariba pracura",
+   "brahmapura bali śrutigaṇa yāke gāya\nmāyāmukta cakṣe āhā māyāpura bhāya\nsarvopari śrīgokula nāma mahāvana\nyathā nityalīlā kare śrīśacīnandana",
+   "vraje sei dhāma gopa-gopīgaṇālaya\nnavadvīpe śrīgokula dvijavāsa raya\njagannāthamiśragṛha parama pāvana\nmāyāpura madhye śobhe nitya niketana",
+   "māyājālāvṛta cakṣu dekhe kṣudrāgāra\njaḍamaya bhūmi jala dravya yata āra\nmāyākṛpā kari jāla uṭhāya yakhana\nā̃khi dekhe suviśāla cinmaya bhavana",
+   "yathā nitya-mātāpitā dāsadāsīgaṇa\nśrīgaurāṅge seve preme matta anukṣaṇa\nlakṣmīviṣṇupriyā seve prabhura caraṇa\npañcatattvātmaka prabhu apūrva darśana",
+   "nityānanda śrīadvaita sei māyāpure\ngadādhara śrīvāsādi sthāne sthāne sphure\nasaṁkhya vaiṣṇavālaya caturdike bhāya\nhena māyāpura kṛpā karuna āmāya",
+   "naiṛte yamunā gaṅgā svasaubhāgya gaṇi\nnāgarūpe sevā kare gorā dvijamaṇi\nbhāgīrathī-taṭe bahu ghāṭa devālaya\nprauḍhāmāyā vṛddha śiva upavanacaya",
+   "asaṁkhya brāhmaṇa-gṛha māyāpure haya\nrājapatha catvara vipina śivālaya\npūrva dakṣiṇete eka sarasvatī dhāra\nniravadhi vahe īśodyāna taṭe yāra",
+   "esava vaibhava nitya cinmaya apāra\nkena pābe kalijīva māyābaddha chāra\ntrinadī-bhāṅgana-chale lukāila māyā\njaḍa cakṣu dekhe mātra māyāpura-chāyā",
+   "saśaktika nityānandakṛpābala-krame\nsphuruk nayane māyāpurī sasambhrame\nśrīgaurāṅga-gṛhalīlā kari daraśana\nati dhanya hau ei mūḍha akiñcana",
+   "antardvīpa-madhye yei māyāpura grāma\naṣṭadala kamalera karṇikā se dhāma\ngaurakānti pīta jyotirmaya sunirmala\nkaruna nayane mora sadā jhalamala",
+   "kona sthāne upavana pṛthu sarovara\ngocāraṇabhūmi kata dekhite sundara\npravāhapraṇālī kata śasyabhūmi khaṇḍa\nrājapatha bakula kadamba vṛkṣa ṣaṇḍa",
+   "tāhāra paścime jahnu-tanayāra taṭa\nśrīgaṅgānagara nāme prasiddha kharvaṭa\nyathā gaṅgādāsa-gṛhe vidyānuśīlana\nkarilena prabhu mora laye dvijajana",
+   "bharadvājaṭīlā tathā dekhite sundara\ngaura bhaji yathā bharadvāja munivara\nlabhiyā caitanyaprema sūtra prakāśila\nkataśata bahirmukha jane bhakti dila",
+   "pṛthukuṇḍa uttarete mathurā nagara\nṣaṣṭhītīrtha madhuvana parama sundara\nbahujanākīrṇa janapada suvistāra\ndarśane pavitra hau nayana āmāra",
+   "taduttare śaraḍeṅgā sthāna manohara\nraktabāhubhaye yathā śabara pravara\nnīlādripatike laye rahe saṁgopane\nsei sthāna dekhi yena sarvadā nayane",
+   "mathurāya vāyukoṇe heriba nayane\nsīmanta-dvīpera śobhā jāhnavī-sadane\nyathāya pārvatīdevī gaurapada dhūli\nsīmante dhāraṇa kaila kariyā ākuli",
+   "dūra haite vilokiba vilvapakṣavana\nyathā gauradhyāne āche ṛṣi catuḥsana\nnitāivilāsabhūmi dekhiba sudūre\nyathā saṅkarṣaṇa-kṣetra vijñajane sphure",
+   "māyāpura-dakṣiṇāṁśe jāhnavīra taṭe\nsarasvatī-saṅgamera atīva nikaṭe\nīśodyāna nāma upavana suvistāra\nsarvadā bhajanasthāna hauka āmāra",
+   "ye vane āmāra prabhu śrīśacīnandana\nmadhyāhne karena līlā laye bhaktajana\nvanaśobhā heri rādhākuṇḍa paḍe mane\nse saba sphuruk sadā āmāra nayane",
+   "vanaspati kṛṣṇalatā niviḍa darśana\nnānā pakṣī gāya tathā gauraguṇagāna\nsarovara śrīmandira ati śobhā tāya\nhiraṇyahīrakanīlapītamaṇi bhāya",
+   "bahirmukhajana māyāmugdha ā̃khidvaye\nkabhu nāhi dekhe sei upavanacaye\ndekhe mātra kaṇṭaka-āvṛta bhūmikhaṇḍa\ntaṭinīvanyāra vege sadā laṇḍabhaṇḍa",
+   "madhuvana madhyabhāge śrīviśrāmasthala\nśrīdharakuṭīra āra kuṇḍa niramala\nkājīre śodhiyā prabhu laye parikara\nyathāya viśrāma kaila tridaśa-īśvara",
+   "hā gaurāṅga bali kabe se viśrāmasthale\ngaḍāgaḍi diyā āmi kā̃diba virale\npremāveśe dekhiba śrīgaurāṅgasundare\nlauhapātre jala piye śrīdharera ghare",
+   "kabe bā saubhāgyabale nayana āmāra\nheribe kīrtanamājhe śacīra kumāra\nnityānandādvaita gadādharaśrīnivāse\nlaye nāce prema yāce śrīdhara āvāse",
+   "tāra pūrve vilokiba suvarṇavihāra\nsuvarṇasenera durga tulya nāhi yāra\nyathāya śrīgauracandra saha parikara\nnācena suvarṇamūrti ati manohara",
+   "ekākī bā bhaktasaṅge kabe kākusvare\nkā̃diyā beḍāba āmi suvarṇanagare\ngaurapade śrīyugala-sevā māgi laba\nśrīrādhācaraṇāśraye prāṇa samarpiba",
+   "tāra pūrvadakṣiṇete śrīnṛsiṁha-purī\nkabe bā heriba devapallīra mādhurī\nnarahari-kṣetre preme gaḍāgaḍi diyā\nniṣkapaṭa kṛṣṇaprema laiba māgiyā",
+   "e duṣṭa hṛdaye kāma ādi ripu chaya\nkuṭināṭi pratiṣṭhāśā śāṭhya sadā raya\nhṛdayaśodhana āra kṛṣṇera vāsanā\nnṛsiṁha-caraṇe mora eita kāmanā",
+   "kā̃diyā nṛsiṁha-pade māgiba kakhana\nnirāpade navadvīpe yugalabhajana\nbhaya, bhaya pāya yā̃ra darśane se hari\nprasanna haibe kabe more dayā kari",
+   "yadyapi bhīṣaṇa mūrti duṣṭa jīva prati\nprahlādādi kṛṣṇabhaktajane bhadra ati\nkabe bā prasanna ha’ye sakṛpavacane\nnirbhaya karibe ei mūḍha akiñcane",
+   "svacchande baisa he vatsa śrīgaurāṅgadhāme\nyugalabhajana hau, rati hau nāme\nmama bhaktakṛpābale vighna yābe dūra\nśuddha citte bhaja rādhākṛṣṇa-rasapura",
+   "ei bali’ kabe mora mastaka-upara\nsvīya śrīcaraṇa harṣe dharibe īśvara\namani yugala-preme sāttvika vikāre\ndharāya luṭiba āmi śrīnṛsiṁhadvāre",
+   "se kṣetrera paścimete gaṇḍakera dhāra\nśrīalakānanda kāśīkṣetra haye pāra\ndekhiba godrumakṣetra ati niramala\nindrasurabhira yathā bhajanera sthala",
+   "godruma-samāna kṣetra nāhi tribhuvane\nmārkaṇḍeya gaurakṛpā pāya yei vane\nyemana saṁlagna sarasvatīnadītaṭe\nīśodyāna rādhākuṇḍa jāhnavī-nikaṭe",
+   "bhajare bhajare mana godruma-kānana\nacire heribe cakṣe gauralīlādhana\nse līlā-darśane tumi yugalavilāsa\nanāyāse labhibe pūribe tava āśa",
+   "godruma śrīnandīśvara-dhāma gopāvāsa\nyathā śrīgaurāṅga kare vividha vilāsa\npūrvāhne gopera ghare gavyadravya khāi’\ngopasane gocāraṇa karena nimāi",
+   "gopagaṇa bale bhāi tumita gopāla\ndvijarūpa kabhu tava nāhi sāje bhāla\nesa kā̃dhe kari tore gocāraṇa kari\nmāyera nikaṭe lai yathā māyāpurī",
+   "kona gopa sneha kari’ deya chānākṣīra\nkona gopa rūpa dekhi hayata asthira\nkona gopa nānā phala-phula diyā kare\nbale bhāi niti niti āisa mora ghare",
+   "viprera ṭhākura tumi gopera kāraṇa\ntomā chāḍi yete nāri tumi dhyāna jñāna\nai dekha gābhi saba tomāre dekhiyā\nhāmbārave ḍāke ghāsa vatsa teyāgiyā",
+   "āja belā haila cala jagannāthālaya\nkāla yena ei sthāne punaḥ dekhā haya\nrākhiba tomāra lāgi dadhichānākṣīra\nbelā haile jena āmi haiba asthira",
+   "eirūpe niti niti śrīgodruma-vane\nśrīgaura-nitāi khelā kare gopasane\nbelā nā haite punaḥ kari’ gaṅgāsnāna\nśrīśacīsadane yāna gaurabhagavān",
+   "hena dina āmāra ki haibe udaya\nheriba godruma-līlā śuddha-premamaya\ngopasaṅge gopabhāve prabhu-sevā-āśe\nekamane basiba se godruma āvāse",
+   "godruma dakṣiṇe madhyadvīpa manohara\nvanarāji śobhe yathā dekhite sundara\nyathāya madhyāhne prabhu la’ye bhaktagaṇa\nsaptaṛṣi kāche āsi dila daraśana",
+   "yathāya gomatī-tīre naimiṣa-kānane\ngaurabhāgavatakathā śune ṛṣigaṇe\nśunite se gaurakathā deva-pañcānana\nsahasā āilā haye śrīhaṁsa-vāhana",
+   "kabe āmi bhramite bhramite sei vana\nheriba purāṇa-sabhā apūrvadarśana\nśuniba caitanya-kathā śrīharivāsare\nsupuṇya kārtikamāse gomatīra dhāre",
+   "śaunakādi śrotā ṛṣigaṇa kṛpā kari\npadadhūli diyā māthe hastadvaya dhari\nbalibe he navadvīpavāsi! ekamane\nśrīgaurāṅga-kathāmṛta piya ei vane",
+   "tāhāra dakṣiṇe śobhe brāhmaṇa-puṣkara\nśrīpuṣkaratīrthe yathā dekhe dvijavara\nbhajiye gaurāṅgapada vipra divadāsa\nśrīgaurāṅgarūpa heri pāila āśvāsa",
+   "tāhāra dakṣiṇe kṣetra uccahaṭṭa nāma\nbrahmāvarta kurukṣetra tripiṣṭapa-dhāma\nyathā devagaṇa kare gaura-saṁkīrtana\nkabhu dhāmavāsī tāhā karena śravaṇa",
+   "śrīgaurāṅga gaṇa-saha madhyāhna samaye\nbhramena esava vane premamatta haye\nbhaktagaṇe kṛṣṇalīlā saṅketa baliyā\nnācena kīrtane rādhā-bhāva āsvādiyā",
+   "āmi kabe ekākī bā bhaktajana-saṅge\nbhāsiba caitanya-prema-samudra-taraṅge\nmadhyāhne bhramiba madhyadvīpa vanacaye\nprabhubhāva vibhāviyā akiñcana ha’ye",
+   "madhyadvīpavāsibhaktagaṇa kṛpā kari\ndekhāibe ai dekha gaurāṅgaśrīhari\nbrahmakuṇḍatīre brahmanagara-bhitare\nkīrtana ghaṭāya nāce laye parikare",
+   "kabe bā dekhiba sei puraṭasundara\napūrvamūrati gorā vanamālādhara\ndīrghabāhu ha’ye uccaiḥsvare ḍāki’ bale\nharināma bala bhāi ekatre sakale",
+   "amani śrīvāsa-ādi yata bhaktajana\nhari hari baliyā karibe saṁkīrtana\nkeha bā balibe gaurahari bala bhāi\ngaura-vinā rādhākṛṣṇa-sevā nāhi pāi",
+   "uccahaṭṭa sannikaṭe pañcaveṇī nāma\ndevatīrtha yathā devagaṇera viśrāma\njāhnavī tridhārā sarasvatī śrīyamunā\nmiliyāche gaurasevā kariyā kāmanā",
+   "gaṇa-saha gaurahari yathā kari’ snāna\nkalipāpa haite tīrthe kaila paritrāṇa\npañcaveṇī hena tīrtha e caudda bhuvane\nnāhi dekhe vedavyāsa āra ṛṣigaṇe",
+   "kabe pañcaveṇī-jale kariyā snapana\nśrīgaurāṅgapādapadma kariba smaraṇa\ngaurapadapūta vāri añjali bhariyā\npiyā dhanya haba gauraprasaṅge mātiyā",
+   "pañcaveṇī-pāre koladvīpa manohara\nkolarūpe prabhu yathā bhaktera gocara\nśrīvarāhakṣetra bali’ sarvaśāstre kaya\ndevera durlabha sthāna cidānandamaya",
+   "kuliyāpāhāḍa nāme prasiddha jagate\nśrīgaurāṅgalīlāsthāna śreṣṭha sarvamate\nśrīkṛṣṇacaitanya yathā sannyāsera para\nvrajayātrā-chale dekhe nadīyā nagara",
+   "vidyāvācaspati-vidyālaya yei sthāne\nviśāradaputra tẽha kebā nāhi jāne\nprabhura ekānta bhṛtya śuddhabhaktibale\nākarṣila nijaprabhu gaṅgāsnānachale",
+   "kabe āmi gaṅgātīre dā̃ḍāiyā rava\nvidyāvācaspati-dvāre dekhiyā vaibhava\nkatakṣaṇe kṛpā kari prabhu yatīśvara\nhaibe prāsādopari nayanagocara",
+   "dekhiyā kanakakānti sannyāsa mūrati\nbhūme paḍi’ vilokiba kariyā ākuti\ndvārakāya rājaveśe śrīkṛṣṇe dekhiyā\nkā̃dila yemana gopī yamunā smariyā",
+   "āmi cāi gauracandre laite māyāpure\nyathāya kaiśora veśa śrīaṅgete sphure\nyathāya cā̃cara keśa trikacchavasane\nīśodyāne līlā kare bhaktajana sane",
+   "sei vaṭe ei yati āmi sei dāsa\nprabhura darśana sei ananta vilāsa\ntathāpi āmāra citta pṛthukuṇḍa tīre\nprabhure laite cāya śrīvāsa-mandire",
+   "tathā haite kichu āge kari daraśana\nśrīsamudragaḍatīrtha jagatapāvana\nyathā pūrve bhīma yuddhe śrīsamudrasene\ndekhā dila dīnabandhu śuddhabhakta jene",
+   "yathāya sāgara āsi gaṅgāra āśraye\nnavadvīpalīlā dekhe preme mugdha haye\nśrīgaṅgāsāgara-tīrtha navadvīpapure\nnitya śobhā pāya yathā dekhe surāsure",
+   "dhanya jīva koladvīpa kare daraśana\nparama ānandadhāma śrīvahulāvana\nkīrtana-āveśe yathā śrīśacīkumāra\nbhaktagaṇa saṅge laye nāce katavāra",
+   "koladvīpa kṛpā kari ei akiñcane\ndeha navadvīpavāsa bhaktajana-sane\nśrīgaurāṅga-līlādhane deha adhikāra\njīvane maraṇe prabhu gaurāṅga āmāra",
+   "koladvīpa-uttarāṁśe campahaṭṭa grāma\nsadā śobhā kare yā̃hā navadvīpa dhāma\nmahātīrtha campāhaṭṭa grāma manohara\njayadeva yathā bhaje gauraśaśadhara",
+   "yathā vāṇīnātha-gṛhe śacīra nandana\nsapārṣade karilena nāmasaṁkīrtana\nvāṇīnātha-gṛhe haila mahāmahotsava\ngaurāṅga dekhāya nija premera vaibhava",
+   "campāhaṭṭa grāme āche campakera vana\ncampalatā kare yathā kusuma cayana\nnavadvīpe śrīkhadiravana sei grāma\nvraje yathā rāmakṛṣṇa karena viśrāma",
+   "ṛtudvīpa vanamaya ati manohara\nvasantādi ṛtu yathā gaurasevāpara\nsarvartusevitabhūmi ānanda-nilaya\nrādhākuṇḍa-pradeśera ekadeśa haya",
+   "kabhu prabhu saṁkīrtana-raṅge ei sthāne\nsmari gocāraṇa-līlā kṛṣṇaguṇagāne\nśyāmali dhavali bali ḍāke ghana ghana\nśrīdāma subala bali karena krandana",
+   "āmi kabe ṛtudvīpe kariyā bhramaṇa\nvana-śobhā heri līlā kariba smaraṇa\nrādhākuṇḍalīlāsphūrti haibe takhana\nstambhita haiyā tāhā kariba darśana",
+   "mānasagaṅgāra tīre gocāraṇa-sthala\nrāmakṛṣṇa-saha dāma-bala-mahābala\nasaṁkhya govatsa la’ye nibhṛte carāya\nnānālīlācchale sabe kṛṣṇaguṇa gāya",
+   "gopaśiśugaṇa rahe nānā ālāpane\ncarite carite sabe yāya dūra vane\nnā dekhiyā vatsagaṇe cinte sarvajana\nkṛṣṇavaṁśīrave vatsa āise tatakṣaṇa",
+   "dekhite dekhite līlā haila adarśana\nbhūmite paḍiba āmi ha’ye acetana\nkatakṣaṇe saṁjñā labhi’ āpani uṭhiba\ndhīre dhīre vanamājhe bhramaṇa kariba",
+   "hā gaurāṅga! kṛṣṇacandra! dayāra sāgara\nkāṅgālera dhana tumi āmita pāmara\nei bali kā̃di’ kā̃di’ ha’ye agrasara\ndekhiba sahasā āmi śrīvidyānagara",
+   "cāriveda catuḥṣaṣṭi vidyāra ālaya\nsarasvatī-pīṭha vidyānagara niścaya\nbrahmāśivaṛṣigaṇa e pīṭha-āśraye\nsarva vidyā prakāśila prapañca nilaye",
+   "prabhu mora karibena vidyāra vilāsa\nihā jāni’ bṛhaspati chāḍi’ nijavāsa\nvāsudevasārvabhaumarūpe ei sthāne\npracārila sarvavidyā vividha vidhāne",
+   "ye vidyānagare basi’ gauraguṇa gāya\nsei adhyāpaka dhanya śoka nāhi pāya\navidyā chāḍaye tāre ye vidyānagare\ndarśana kariyā bhaje gaurasudhākare",
+   "āmi ki dekhiba kabhu śrīgaurasundare\nvidyānurāge giyā śrīvidyānagare\nśrīvāsāparādhe devānanda-mahāśaye\ndaṇḍibena vākya-daṇḍe bhaktapakṣa ha’ye",
+   "āmāra prabhura līlā ananta nā jāne\nkakhana ki kārye māte thāke kibā dhyāne\nkena ye kīrtana chāḍi’ paḍuyā tāḍāya\nparājiyā adhyāpake kibā sukha pāya",
+   "yāi kare prabhu tāi ānandajanaka\nsvecchāmaya prabhu tẽha āmita sevaka\nkṣudra parimita buddhi sahaje āmāra\nvicārite śakti nāi vidhāna tā̃hāra",
+   "navadvīpavāsī adhyāpakagaṇa tā̃ra\nnityalīlā-puṣṭikārī praṇamya āmāra\nsakale karuṇā kara dīna akiñcane\nmore adhikāra deha nāmasaṁkīrtane",
+   "śrīvidyānagara-prati ei nivedana\nye avidyā gauratattva kare āvaraṇa\nse avidyā-jāle yena mānasa āmāra\nāvṛta nā haya kabhu thāke māyāpāra",
+   "śobhe jahnudvīpa vidyānagara-uttare\nyathā jahnu tapovana vyakta carācare\ngaṅgāre karila pāna yathā munivara\njāhnavī-svarūpe gaṅgā haila gocara",
+   "yathā kṛṣṇabhakta bhīṣma munira āśraye\nbhāgavatadharmaśikṣā kaila vidhikrame\nyathā jahnu niṣkapaṭe kariyā bhajana\nanāyāse pāya kṛṣṇacaitanyacaraṇa",
+   "jahnudvīpa bhadravana kṛṣṇalīlāsthala\nnayanagocara kabe habe niramala\nsei vane bhīṣmaṭīlā paramapāvana\ntadupari rahi’ āmi kariba bhajana",
+   "rātryāgame bhīṣmadeva praśānta antare\ndaraśana dibe more śuddha kalevare\nkṛṣṇavarṇa bakṣe tulasīra mālā kare\ndvādaśatilakānvita nāmānandabhare",
+   "balibe navīna navadvīpavāsi śuna\nāmāra mukhete āja gaurāṅgera guṇa\nkurukṣetra-raṇe paḍi’ maraṇasamaye\ndekhilāma kṛṣṇacandra ekacitta ha’ye",
+   "niryāṇasamaye prabhu balila vacana\nnavadvīpa tumi pūrve karilā darśana\nsei puṇye gaurakṛpā tomāra ghaṭila\nnavadvīpe nityavāsa ekhana haila",
+   "ataeva sarva āśā parityāga kari’\nnavadvīpe basi’ tumi bhaja gaurahari\nāra nā karaha bhaya viṣaya-bandhane\navaśya labhibe sevā gaurāṅgacaraṇe",
+   "prabhura icchāya ei dhāme sarvakṣaṇa\nkṛṣṇalīlā gauralīlā dekhe muktajana\nśoka bhaya mṛtyu āra udvega-kāraṇa\nbahirmukha icchā nāhi jīvera pīḍana",
+   "śuddhabhaktajana kṛṣṇakaiṅkarya-āsave\nnija nija bhajanete magna sukhārṇave\nnā jāne abhāva pīḍā saṁsāra-yātanā\nsiddhakāma śuddhadeha baise sarvajanā",
+   "nityamukta baddhamukta bhakti parikara\nananta saṁkhyaka dāsa gaṇera īśvara\nyāra yei bhāva sei bhāve tāra sane\nnityalīlā kare prabhu ei saba vane",
+   "e dhāma ananta, jaḍā māyā hethā nāi\ncicchakti hethāya adhiṣṭhātrī śuna bhāi\ntadanuga deśakāla karaṇa śarīra\nsaba nirmāyika sattva ei tattva sthira",
+   "yatadina nā chāḍibe prabhura icchāya\nmāyika śarīra tatadina to tomāya\nnā sphuribe pūrṇarūpe e dhāmera bhāva\ntava buddhi nā chāḍibe jātīya svabhāva",
+   "bhāgavatī tanu pābe prabhura icchāya\navyāhatagati tava haibe hethāya\njaḍamāyājāle āvaraṇa yābe dūre\nasīma ānanda pābe ei nityapure",
+   "ye paryanta āche bhāi māyika śarīra\nsāvadhāne bhaktitattve thāka sadā sthira\nbhaktasevā kṛṣṇanāma yugalabhajana\nviṣaye śaithilyabhāva kara sarvakṣaṇa",
+   "dhāmakṛpā nāmakṛpā bhaktakṛpābale\nasādhu-sambandha dūre rākhaha kauśale\nacire pāibe tumi nityadhāme vāsa\nśuddha śrīyugalasevā haibe prakāśa",
+   "bhīṣmadeva-upadeśa dhariyā śravaṇe\nsāṣṭāṅge paḍiba āmi tā̃hāra caraṇe\nāśīrvāda kari’ tẽha habe adarśana\nkā̃dite kā̃dite yāba modadruma vana",
+   "modadruma śrībhāṇḍīra haya eka tattva\nyathā paśupakṣīgaṇe saba śuddha sattva\nmanohara vṛkṣaḍāle basi’ pikagaṇa\ngaurahari sītārāma gāya anukṣaṇa",
+   "kata kata vaṭavṛkṣa chāyā vistāriyā\nśobhiche bhāṇḍīravana sūrya ācchādiyā\nrāmakṛṣṇa-līlāsthāna pratyakṣa bhuvane\nkabe bā sphuribe mora e dui nayane",
+   "dekhiyā vanera śobhā bhramite bhramite\nśrīrāmakuṭīra cakṣe paḍe ācambite\ndurvādalavarṇa rāma brahmacārī veśe\nlakṣmaṇa jānakīsaha tāra eka deśe",
+   "dekhiyā śrīrāmacandrarūpa manohara\nacetana paḍiba se kānana bhitara\npreme gara gara deha nā sphuribe vāṇī\ndui ā̃khi bhari piba sei rūpa khāni",
+   "kṛpā kari’ rāmānuja āsi’ dhīre dhīre\nvana phala rākhi’ pada dibe mama śire\nbalibena, vatsa tumi khāo ei phala\nvanavāse phalaphule ātithya kevala",
+   "balite balite līlā habe adarśana\nkā̃dite kā̃dite phala kariba bhakṣaṇa\nāra ki dekhiba āmi durvādalarūpa\nhṛdaye bhāviba sei acintya svarūpa",
+   "āhā! se bhāṇḍīravana cintāmaṇidhāma\nchāḍite hṛdaya kā̃de nā haya virāma\nrāmakṛṣṇa kare līlā gocāraṇa-chale\nyathāya kīrtane māte gorā nija dale",
+   "dhīre dhīre yāba yathā śrīvaikuṇṭhapura\nniḥśreyasa vana yathā aiśvarya pracura\nsarvadevaprapūjita paravyomanātha\nnitya virājena yathā śaktitraya-sātha",
+   "yadio mādhuryamaya śrīkṛṣṇa āmāra\ntabuo īśvara tẽha sarvaiśvaryadhara\naiśvarya nā chāḍe kṛṣṇa vrajendranandana\naiśvarya nā dekhe tabu kṛṣṇabhaktajana",
+   "kṛpā kari’ sarveśvara aiśya lukāiyā\ntuṣite nāradacitta gaurāṅga haiyā\ndekhiyā se rūpa āmi ānandasāgare\nḍubu ḍubu nāciba kā̃diba uccaiḥsvare",
+   "haiyā virajā pāra brahmāṇīnagara\nchāḍiyā uṭhiba arkaṭīlāra upara\ntathā basi’ ekānte bhajiba gaurahari\nnāmasudhārase māti nāma gāna kari",
+   "arkadeva kṛpā kari’ dibe daraśana\nraktavarṇa dīrghabāhu aruṇa vasana\nsarvāṅga tulasīmālā carcita candane\nmukhe sadā gaurahari aśru dunayane",
+   "balibena, vatsa tumi gaurabhaktadāsa\ntomāra nikaṭa āmi hainu prakāśa\nadhikṛtadāsa morā gaurāṅgacaraṇe\ngauradāsa-anudāse bhālabāsi mane",
+   "mama āśīrvāde tava habe kṛṣṇabhakti\ndhāmavāse nāmagāne habe tava śakti\nsudhāmākhā kṛṣṇanāma gāite gāite\nsarvadā āsio hethā āmāre tuṣite",
+   "sūryadevapade kari daṇḍaparaṇāma\nagrasara ha’ye pāba mahatpura dhāma\nmahatpura kāmyavana kṛṣṇalīlāsthala\nyathā gauragaṇa kare kṛṣṇakolāhala",
+   "yudhiṣṭhira-ādi pañca bhāi yei vane\nkata dina vāsa kaila draupadīra sane\nvyāsadeve āni gaurapurāṇa śunila\nekānte śrīgaurahari bhajana karila",
+   "adyāpio kāmyavane dekhe bhaktajana\nyudhiṣṭhirasabhā yathā baise ṛṣigaṇa\nbhauma śuka devala cyavana gargamuni\nvṛkṣatale basi’ kā̃de gaura kathā śuni’",
+   "āmi kabe se sabhāya kariba gamana\ndūre daṇḍavat kari’ āsiba takhana\npāṣaṇḍa-uddhāra-līlā gaura-itihāsa\nvyāsamukhe śuni preme chāḍiba niśvāsa",
+   "katakṣaṇa pare puna sabhā nā dekhiyā\nkā̃diba gaurāṅga bali’ bhūme luṭāiyā\ndviprahara dine kṣudhā haile udaya\nbhojanārthe vanaphala kariba sañcaya",
+   "emata samaye kṛṣṇā pāṇḍava gṛhiṇī\nśāka anna la’ye kabe āsibe amani\nbalibena, vatsa laha ātithya āmāra\ngaurāṅgaprasāda annamuṣṭi dui cāra",
+   "sāṣṭāṅge praṇami tā̃re āmi akiñcana\nkara pāti’ śāka anna kariba grahaṇa\ngaurāṅgaprasāda anna śāka camatkāra\nsevā kari’ dhanya habe rasanā āmāra",
+   "mahāprasādera kṛpā yei jīve haya\nśuddhakṛṣṇabhakti tāra milibe niścaya\nsei kṛpā nitya yena hayata āmāra\nanāyāse chāḍi’ yāba ananta māyāra",
+   "draupadī-pradatta mahāprasāda pāiyā\nupanīta haba kabe rudradvīpe giyā\nkailāsa yāhāra prabhā mātra tribhuvane\nsei rudradvīpa śobhe navadvīpavane",
+   "yathā nīla lohitādi rudra ekādaśa\nnṛtya kare gaurapreme haiyā vivaśa\nyathāya durvāsāmuni kariyā āśrama\ngaurāṅgacaraṇa bhaje chāḍi’ yogabhrama",
+   "aṣṭāvakra-dattātreya-ādi yogigaṇa\nchāḍiyā advaita buddhi saha pañcānana\nśrīkṛṣṇacaitanyapadadhyāne haya rata\nsāyujya muktike chāḍe haiyā virata",
+   "kabhu āmi bhramite bhramite rudravana\nmeḍhrasthala-sannikaṭe kariba gamana\nbasiba tathāya gaurapada dhyāna kari\nadūre dekhiba devī paramā sundarī",
+   "vanadevī mane kari’ kariba praṇāma\njijñāsiba, bala mātā kibā tava nāma\naśrumukhī devī tabe balibe vacana\nśuna bāchā mora duḥkha akathyakathana",
+   "pañcavidha jñāna kanyā morā pañcajana\npañcavidha mukti nāma karecha śravaṇa\nsālokya sāmīpya sārṣṭi sāyujya nirvāṇa\nnirvāṇa sāyujya more nāma kaila dāna",
+   "cāri bhagnī gelā cali vaikuṇṭhanagara\nāmita rahinu ekā haiyā phā̃para\nśivera kṛpāya dattātreya ādijana\nkichudina āmā-prati karila yatana",
+   "ebe sei ṛṣigaṇa chāḍiyā āmāya\nrudradvīpe baise ei sarvaloke gāya\nvṛthā āmi anveṣaṇa kari sei sabe\ndekhā nāhi pāi āra pāba kothā kabe",
+   "śrīgaurāṅgaprabhu sarvajane nistārila\nkevala āmāra prati nirdaya haila\nāmi yei sthāne ebe chāḍiba jīvana\nnidayā baliyā sthāna jānu sarvajana",
+   "sāyujyera nāma śuni’ kā̃pibe hṛdaya\npūtanā rākṣasī bali habe baḍa bhaya\nā̃khi mudi’ sei sthāne paḍiyā rahiba\nkona mahājanasparśe takhana uṭhiba",
+   "uṭhiyā dekhiba āmi devapañcānana\nvavam vavam bali’ kariyā nartana\ngāibena śrīśacīnandana dayāmaya\ndayā kara sarvajīve dūra kara bhaya",
+   "devadeva mahādevacaraṇe paḍiba\nsvabhāva-śodhana lāgi’ pade nivediba\ndayā kari viśveśvara mastaka āmāra\ndhariyā caraṇa dibe upadeśa-sāra",
+   "balibena, ohe śuna kṛṣṇabhaktisāra\njñāna karma mukticeṣṭā yoga ādi chāra\nāmāra kṛpāya tumi parājiyā māyā\nati śīghra prāpta habe gaurapadachāyā",
+   "dakṣiṇe pulina dekha ati manohara\nvṛndāvanadhāma navadvīpera bhitara\ntathā giyā kṛṣṇalīlā kara daraśana\nacire pāibe rādhikāra śrīcaraṇa",
+   "śambhu adarśana habe upadeśa diyā\npraṇami’ caliba āmi kā̃diyā kā̃diyā\nkatakṣaṇe śrīpulina kariyā darśana\nbhūme gaḍāgaḍi diyā haba acetana",
+   "acetanakāle svapna-svarūpa samādhi\nudibe apūrva mūrti nijakārya sādhi’\ntakhana jāniba āmi kamalamañjarī\nśrīanaṅgamañjarīra nitya vidhikārī",
+   "anaṅgamañjarī mora hṛdaya-īśvarī\ndekhāibe kṛpākari’ nija yūtheśvarī\nśrīkarpūrasevā more karibe arpaṇa\nyugalavilāsa karāibe pradarśana",
+   "pulinanikaṭe sthāna śrīrāsamaṇḍala\ngopendranandanalīlā tathā niramala\nśatakoṭī gopī mājhe mahārāseśvarī\nsaha nṛtya kare kṛṣṇa sarvacitta hari’",
+   "se rāsalāsyera śobhā nāhi tribhuvane\nbahu bhāgye yebā dekhe maje sei kṣaṇe\nsva-samādhi bhāgyabale keha kabhu pāya\nse śobhādarśanasukha chāḍite nā cāya",
+   "dekhiba ye śobhā tāhā varṇite nāriba\nhṛdaye rākhiyā sadā darśana kariba\nnija kuñje basi’ hṛdi mājhe ālociba\nsakhīra nirdeśa mate satata seviba",
+   "anaṅgamañjarī sakhī rādhikābhaginī\nmore kṛpā kari’ dhāma dekhābe āpani\nrāsasthalī-paścimete śrīdhīra samīra\nkichu dūre vaṁśīvaṭa śrīyamunātīra",
+   "śrīrūpamañjarī-praśne īśvarī-āmāra\nbalibe e navadāsī sakhī lalitāra\nkamalamañjarī nāma gaurāṅgaikagati\nkṛpā kari’ deha ere rāgamārge gati",
+   "īśvarīra kathā śuni’ śrīrūpa mañjarī\nbulāibe kṛpā-hasta mama dehopari\nsahasā haibe mora rāgera udaya\nrūpānuga bhajanete spṛhā atiśaya",
+   "taḍidvarṇā tārāvali vasana bhūṣaṇe\nśrīkarpūra pātra kare sakhīra caraṇe\ndaṇḍavat haye āmi paḍiba takhana\nmāgiba ananyabhāve rādhāra caraṇa",
+   "śrīrūpamañjarī o śrīanaṅgamañjarī\nlabe yathā svānandasukhadakuñjeśvarī\nrādhā-śrīcaraṇa-sevā sadā cintā kare\nśrīlalitā sulalitā svakuñja-bhitare",
+   "sāṣṭāṅge vandiba āmi tā̃hāra caraṇa\nsakhī karibena mama kathā vijñāpana\nbalibena, navadvīpavāsī ei jana\ntava dāsī ha’ye māge yugalasevana",
+   "prasanna haiyā tabe lalitā sundarī\nśaiṣī śakti prati kabe śuna priyaṅkari\ntomāra kuñjera pārśve kari’ sthāna dāna\nrākhiyā yatana kare īpsita vidhāna",
+   "tomāra sevāra kāle saṅge la’ye yābe\nkrame tava dāsī rādhāprasāda pāibe\nśrīrādhāprasāda vinā śrīyugalasevā\nbala dekhi kona kāle pāiyāche kebā",
+   "lalitāra vākya śuni’ anaṅgamañjarī\nrākhibena nijakuñje nijadāsī kari’\nyugala sevāra kāle saṅginī kariyā\nlaibe āmāre tẽha sneha prakāśiyā",
+   "dūre haite nija kārya kari sampādana\nheriba yugalarūpa priya-daraśana\nkabhu bā śrīmatī more ājñā prakāśiyā\ndekhāibe nija kṛpā padachāyā diyā",
+   "sei ta sevāya āmi rava ciradina\nkrame sevā-kārye āmi haiba pravīṇa\nsevāra kauśale rādhāgovinda tuṣiba\nkabhu kabhu alaṅkāra prasāda labhiba",
+   "svapna-bhaṅge dhīre dhīre kā̃diyā kā̃diyā\nbhāgīrathī pāra haba pulina dekhiyā\nīśodyāna-sannikaṭe nija kuñje basi’\nbhajiba yugala dhana śrīgaurāṅga-śaśī",
+   "svaniyame thāki’ rādhāgovinda bhajiba\nrādhākuṇḍa vṛndāvana satata heriba\nanaṅgamañjarīsakhī-caraṇa smariyā\nnija sevānande rava premete ḍubiyā",
+   "śrīkṛṣṇacaitanya prabhura dāsera anudāsa\ne bhaktivinoda māge navadvīpa-vāsa\nrūparaghunātha-pade ākuti kariyā\nnijābhīṣṭa-siddhi māge vyākula haiyā",
+   "navadvīpa-vṛndāvana-kṣetravāsigaṇa\nīśākṣetre kara more acire sthāpana\ntomādera kṣetra ei āmi mātra dāsa\ntomāsavā-sevācchale pāi kṣetravāsa",
+   "navadvīpa kara more kṛpā vitaraṇa\ntava kṛpā vinā kṣetra labhe kona jana\nāmāra yogyatā la’ye nā kara vicāra\njāhnavanitāi-ājñā kariyāchi sāra",
+   "śraddhāya paḍibe yei e bhāva-taraṅga\nudibe tāhāra mane gaurarasaraṅga\nśrīsvarūpadāmodara tāre kari dayā\nlaibe nijera gaṇe diyā padachāyā"
+  ],
+  "source": {
+   "en": "Śrī Navadvīpa-bhāva-taraṅga, second Bengali edition, Śrī Caitanyābda 434 (1920), Kṛṣṇanagara",
+   "ru": "«Шри Навадвипа-бхава-таранга», второе бенгальское издание, 434 год Шри Чайтаньи (1920), Кришнанагара"
+  }
+ },
+ "kalyana-kalpataru-01": {
+  "bn": [
+   "বন্দে বৃন্দাটবীচন্দ্রং রাধিকাক্ষি-মহোৎসবম্।\nব্রহ্মাত্মানন্দধিক্কারি-পূর্ণানন্দরসালয়ম্॥",
+   "চৈতন্যচরণং বন্দে কৃষ্ণভক্তজনাশ্রয়ম্।\nঅদ্বৈতমতধৌরেয়ভারাপনোদনং পরম্॥",
+   "গুরুং বন্দে মহাভাগং কৃষ্ণানন্দস্বরূপকম্।\nযন্মুদে রচয়িষ্যামি কল্যাণকল্পপাদপম্॥",
+   "অপ্রাকৃতরসানন্দে ন যস্য কেবলা রতিঃ।\nতস্যেদং ন সমালোচ্যং পুস্তকং প্রেমসম্পুটম্॥",
+   "অয়ং কল্পতরুর্নাম কল্যাণপাদপঃ শুভঃ।\nবৈকুণ্ঠনিলয়ে ভাতি বনে নিঃশ্রেয়সাহ্বকে॥",
+   "তস্য স্কন্ধত্রয়ং শুদ্ধং বর্ত্ততে বিদুষাং মুদে।\nউপদেশস্তথা চোপলব্ধিস্তূচ্ছ্বাসকঃ কিল॥",
+   "আশ্রিত্য পাদপং বিদ্বান্ কল্যাণং লভতে ফলম্।\nরাধাকৃষ্ণবিলাসেষু দাস্যং বৃন্দাবনে বনে॥",
+   "সংপূজ্য বৈষ্ণবান্ বিপ্রান্ সর্ব্বজীবাংশ্চ নিত্যশঃ।\nকীর্ত্তয়ামি বিনীতোঽহং গীতং ব্রজরসাশ্রিতম্॥"
+  ],
+  "iast": [
+   "vande vṛndāṭavīcandraṁ rādhikākṣi-mahotsavam\nbrahmātmānandadhikkāri-pūrṇānandarasālayam",
+   "caitanyacaraṇaṁ vande kṛṣṇabhaktajanāśrayam\nadvaitamatadhaureyabhārāpanodanaṁ param",
+   "guruṁ vande mahābhāgaṁ kṛṣṇānandasvarūpakam\nyanmude racayiṣyāmi kalyāṇakalpapādapam",
+   "aprākṛtarasānande na yasya kevalā ratiḥ\ntasyedaṁ na samālocyaṁ pustakaṁ premasampuṭam",
+   "ayaṁ kalpatarurnāma kalyāṇapādapaḥ śubhaḥ\nvaikuṇṭhanilaye bhāti vane niḥśreyasāhvake",
+   "tasya skandhatrayaṁ śuddhaṁ vartate viduṣāṁ mude\nupadeśastathā copalabdhistūcchvāsakaḥ kila",
+   "āśritya pādapaṁ vidvān kalyāṇaṁ labhate phalam\nrādhākṛṣṇavilāseṣu dāsyaṁ vṛndāvane vane",
+   "saṁpūjya vaiṣṇavān viprān sarvajīvāṁśca nityaśaḥ\nkīrtayāmi vinīto’haṁ gītaṁ vrajarasāśritam"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-02": {
+  "bn": [
+   "জয় জয় শ্রীচৈতন্য পতিতপাবন।\nজয় নিত্যানন্দ প্রভু অনাথতারণ॥\nজয় জয়াদ্বৈতচন্দ্র কৃপার সাগর।\nজয় রূপ সনাতন, জয় গদাধর॥",
+   "শ্রীজীব গোপালভট্ট রঘুনাথদ্বয়।\nজয় ব্রজধামবাসী বৈষ্ণবনিচয়॥\nজয় জয় নবদ্বীপবাসী ভক্তগণ।\nসবে মিলি’ কৃপা মোরে কর বিতরণ॥",
+   "নিখিল বৈষ্ণবজন দয়া প্রকাশিয়া।\nশ্রীজাহ্নবা-পদে মোরে রাখহ টানিয়া॥\nআমিত’ দুর্ভাগা অতি, বৈষ্ণব না চিনি।\nমোরে কৃপা করিবেন বৈষ্ণব আপনি॥",
+   "শ্রীগুরুচরণে মোরে ভক্তি কর দান।\nযে চরণবলে পাই তত্ত্বের সন্ধান॥\nব্রাহ্মণ সকলে করি’ কৃপা মোর প্রতি।\nবৈষ্ণব-চরণে মোরে দেহ দৃঢ়মতি॥",
+   "উচ্চ নীচ সর্ব্বজীব-চরণে শরণ।\nলইলাম আমি দীন হীন আকিঞ্চন॥\nসকলে করিয়া কৃপা দেহ মোরে বর।\nবৈষ্ণবে করুন এই গ্রন্থের আদর॥",
+   "গ্রন্থদ্বারা বৈষ্ণবজনের কৃপা পাই।\nবৈষ্ণবকৃপায় কৃষ্ণলাভ হয় ভাই॥\nবৈষ্ণব বিমুখ যা’রে, তাহার জীবন।\nনিরর্থক জান ভাই, প্রসিদ্ধ বচন॥",
+   "শ্রীবৈকুণ্ঠধামে আছে নিঃশ্রেয়স বন।\nতাহে শোভা পায় কল্পতরু অগণন॥\nতাহা-মাঝে এ কল্যাণকল্পতরুরাজ।\nনিত্যকাল নিত্যধামে করেন বিরাজ॥",
+   "স্কন্ধত্রয় আছে তা’র অপূর্ব্ব দর্শন।\nউপদেশ, উপলব্ধি, উচ্ছ্বাস গণন॥\nসুভক্তি-প্রসূন তাহে অতি শোভা পায়।\n‘কল্যাণ’ নামক ফল অগণন তায়॥",
+   "যে সুজন এ বিটপী করেন আশ্রয়।\n‘কৃষ্ণসেবা’ সুকল্যাণ-ফল তাঁর হয়॥\nশ্রীগুরুচরণ-কৃপা-সামর্থ্য লভিয়া।\nএ-হেন অপূর্ব্ব বৃক্ষ দিলাম আনিয়া॥",
+   "টানিয়া আনিতে বৃক্ষ এ কর্কশ মন।\nনাশিল ইহার শোভা শুন সাধুজন॥\nতোমরা সকলে হও এ বৃক্ষের মালী।\nশ্রদ্ধা-বারি দিয়া পুনঃ কর রূপশালী॥",
+   "ফলিবে কল্যাণ-ফল—যুগলসেবন।\nকরিব সকলে মিলি’ তাহা আস্বাদন॥\nনৃত্য করি’ হরি বল, খাও সেবা ফল।\nভক্তিবলে কর দূর কুতর্ক-অনল॥"
+  ],
+  "iast": [
+   "jaya jaya śrīcaitanya patitapāvana\njaya nityānanda prabhu anāthatāraṇa\njaya jayādvaitacandra kṛpāra sāgara\njaya rūpa sanātana, jaya gadādhara",
+   "śrījīva gopālabhaṭṭa raghunāthadvaya\njaya vrajadhāmavāsī vaiṣṇavanicaya\njaya jaya navadvīpavāsī bhaktagaṇa\nsabe mili’ kṛpā more kara vitaraṇa",
+   "nikhila vaiṣṇavajana dayā prakāśiyā\nśrījāhnavā-pade more rākhaha ṭāniyā\nāmita’ durbhāgā ati, vaiṣṇava nā cini\nmore kṛpā karibena vaiṣṇava āpani",
+   "śrīgurucaraṇe more bhakti kara dāna\nye caraṇabale pāi tattvera sandhāna\nbrāhmaṇa sakale kari’ kṛpā mora prati\nvaiṣṇava-caraṇe more deha dṛḍhamati",
+   "ucca nīca sarvajīva-caraṇe śaraṇa\nlailāma āmi dīna hīna ākiñcana\nsakale kariyā kṛpā deha more vara\nvaiṣṇave karuna ei granthera ādara",
+   "granthadvārā vaiṣṇavajanera kṛpā pāi\nvaiṣṇavakṛpāya kṛṣṇalābha haya bhāi\nvaiṣṇava vimukha yā’re, tāhāra jīvana\nnirarthaka jāna bhāi, prasiddha vacana",
+   "śrīvaikuṇṭhadhāme āche niḥśreyasa vana\ntāhe śobhā pāya kalpataru agaṇana\ntāhā-mājhe e kalyāṇakalpatarurāja\nnityakāla nityadhāme karena virāja",
+   "skandhatraya āche tā’ra apūrva darśana\nupadeśa, upalabdhi, ucchvāsa gaṇana\nsubhakti-prasūna tāhe ati śobhā pāya\n‘kalyāṇa’ nāmaka phala agaṇana tāya",
+   "ye sujana e viṭapī karena āśraya\n‘kṛṣṇasevā’ sukalyāṇa-phala tā̃ra haya\nśrīgurucaraṇa-kṛpā-sāmarthya labhiyā\ne-hena apūrva vṛkṣa dilāma āniyā",
+   "ṭāniyā ānite vṛkṣa e karkaśa mana\nnāśila ihāra śobhā śuna sādhujana\ntomarā sakale hao e vṛkṣera mālī\nśraddhā-vāri diyā punaḥ kara rūpaśālī",
+   "phalibe kalyāṇa-phala—yugalasevana\nkariba sakale mili’ tāhā āsvādana\nnṛtya kari’ hari bala, khāo sevā phala\nbhaktibale kara dūra kutarka-anala"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-03": {
+  "bn": [
+   "দীক্ষা গুরু কৃপা করি’ মন্ত্র উপদেশ।\nকরিয়া দেখান কৃষ্ণতত্ত্বের নির্দেশ॥",
+   "শিক্ষা গুরুবৃন্দ কৃপা করিয়া অপার।\nসাধকে শিখান সাধনের অঙ্গ সার॥",
+   "শিক্ষাগুরুগণ-পদে করিয়া প্রণতি।\nউপদেশমালা বলি নিজ মনঃপ্রতি॥",
+   "মন রে, কেন মিছে ভজিছ অসার।\nভূতময় এ সংসার,\nজীবের পক্ষেতে ছার,\nঅমঙ্গল-সমুদ্র অপার॥",
+   "ভূতাতীত শুদ্ধজীব,\nনিরঞ্জন সদা শিব,\nমায়াতীত প্রেমের আধার।\nতব শুদ্ধসত্ত্ব তাই,\nএ জড়জগতে ভাই,\nকেন মুগ্ধ হও বার বার॥",
+   "ফিরে দেখ একবার,\nআত্মা অমৃতের ধার,\nতা’তে বুদ্ধি উচিত তোমার।\nতুমি আত্মা-রূপী হ’য়ে,\nশ্রীচৈতন্য-সমাশ্রয়ে,\nবৃন্দাবনে থাক অনিবার॥",
+   "নিত্যকাল সখীসঙ্গে,\nপরানন্দ-সেবা-রঙ্গে,\nযুগল ভজন কর সার।\nএ-হেন যুগল ধন,\nছাড়ে যেই মূর্খজন,\nতা’র গতি নাহি দেখি আর॥"
+  ],
+  "iast": [
+   "dīkṣā guru kṛpā kari’ mantra upadeśa\nkariyā dekhāna kṛṣṇatattvera nirdeśa",
+   "śikṣā guruvṛnda kṛpā kariyā apāra\nsādhake śikhāna sādhanera aṅga sāra",
+   "śikṣāgurugaṇa-pade kariyā praṇati\nupadeśamālā bali nija manaḥprati",
+   "mana re, kena miche bhajicha asāra\nbhūtamaya e saṁsāra,\njīvera pakṣete chāra,\namaṅgala-samudra apāra",
+   "bhūtātīta śuddhajīva,\nnirañjana sadā śiva,\nmāyātīta premera ādhāra\ntava śuddhasattva tāi,\ne jaḍajagate bhāi,\nkena mugdha hao bāra bāra",
+   "phire dekha ekabāra,\nātmā amṛtera dhāra,\ntā’te buddhi ucita tomāra\ntumi ātmā-rūpī ha’ye,\nśrīcaitanya-samāśraye,\nvṛndāvane thāka anivāra",
+   "nityakāla sakhīsaṅge,\nparānanda-sevā-raṅge,\nyugala bhajana kara sāra\ne-hena yugala dhana,\nchāḍe yei mūrkhajana,\ntā’ra gati nāhi dekhi āra"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-04": {
+  "bn": [
+   "মন, তুমি ভালবাস কামের তরঙ্গ।\nজড়কাম পরিহরি’,\nশুদ্ধকাম সেবা করি’,\nবিস্তারহ অপ্রাকৃত রঙ্গ॥",
+   "অনিত্য জড়ীয় কাম,\nশান্তিহীন অবিশ্রাম,\nনাহি তাহে পিপাসার ভঙ্গ।\nকামের সামগ্রী চাও,\nতবু তাহা নাহি পাও,\nপাইলেও ছাড়ে তব সঙ্গ॥",
+   "তুমি সেবা কর যা’রে,\nসে তোমা ভজিতে নারে,\nদুঃখে জ্বলে বিনোদের অঙ্গ।\nছাড় তবে মিছা কাম,\nহও তুমি সত্যকাম,\nভজ বৃন্দাবনের অনঙ্গ।\nযাঁহার কুসুম শরে,\nতব নিত্য কলেবরে,\nব্যাপ্ত হ’বে প্রেম অন্তরঙ্গ॥"
+  ],
+  "iast": [
+   "mana, tumi bhālabāsa kāmera taraṅga\njaḍakāma parihari’,\nśuddhakāma sevā kari’,\nvistāraha aprākṛta raṅga",
+   "anitya jaḍīya kāma,\nśāntihīna aviśrāma,\nnāhi tāhe pipāsāra bhaṅga\nkāmera sāmagrī cāo,\ntabu tāhā nāhi pāo,\npāileo chāḍe tava saṅga",
+   "tumi sevā kara yā’re,\nse tomā bhajite nāre,\nduḥkhe jvale vinodera aṅga\nchāḍa tabe michā kāma,\nhao tumi satyakāma,\nbhaja vṛndāvanera anaṅga\nyā̃hāra kusuma śare,\ntava nitya kalevare,\nvyāpta ha’be prema antaraṅga"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-05": {
+  "bn": [
+   "মন রে, তুমি বড় সন্দিগ্ধ-অন্তর।\nআসিয়াছ এ সংসারে,\nবদ্ধ হ’য়ে জড়াধারে,\nজড়াসক্ত হ’লে নিরন্তর॥",
+   "ভুলিয়া স্বকীয় ধাম,\nসেবি’ জড়গত কাম,\nজড় বিনা না দেখ অপর।\nতোমার তুমিত্ব যিনি,\nআচ্ছাদিত হ’য়ে তিনি,\nলুপ্ত প্রায় দেহের ভিতর॥",
+   "তুমি ত’ জড়ীয় জ্ঞান,\nসদা করিতেছ ধ্যান,\nতাহে সৃষ্টি কর চরাচর।\nএ দুঃখ কহিব কা’রে,\nনিত্যপতি পরিহারে,\nতুচ্ছতত্ত্বে করিলে নির্ভর॥",
+   "নাহি দেখ আত্মতত্ত্ব,\nছাড়ি’ দিলে শুদ্ধসত্ত্ব,\nআত্মা হ’তে নিলে অবসর।\nআত্মা আছে কি না আছে,\nসন্দেহ তোমার কাছে,\nক্রমে ক্রমে পাইল আদর॥",
+   "এইরূপে ক্রমে ক্রমে,\nপড়িয়া জড়ের ভ্রমে,\nআপনা আপনি হ’লে পর।\nএবে কথা রাখ মোর,\nনাহি হও আত্মচোর,\nসাধু-সঙ্গ কর অতঃপর॥",
+   "বৈষ্ণবের কৃপাবলে,\nসন্দেহ যাইবে চ’লে,\nতুমি পুনঃ হইবে তোমার।\nপাবে বৃন্দাবন-ধাম,\nসেবিবে শ্রীরাধাশ্যাম,\nপুলকাশ্রুময় কলেবর॥",
+   "ভক্তিবিনোদের ধন,\nরাধাকৃষ্ণ শ্রীচরণ,\nতাহে রতি রহুঁ নিরন্তর॥"
+  ],
+  "iast": [
+   "mana re, tumi baḍa sandigdha-antara\nāsiyācha e saṁsāre,\nbaddha ha’ye jaḍādhāre,\njaḍāsakta ha’le nirantara",
+   "bhuliyā svakīya dhāma,\nsevi’ jaḍagata kāma,\njaḍa vinā nā dekha apara\ntomāra tumitva yini,\nācchādita ha’ye tini,\nlupta prāya dehera bhitara",
+   "tumi ta’ jaḍīya jñāna,\nsadā karitecha dhyāna,\ntāhe sṛṣṭi kara carācara\ne duḥkha kahiba kā’re,\nnityapati parihāre,\ntucchatattve karile nirbhara",
+   "nāhi dekha ātmatattva,\nchāḍi’ dile śuddhasattva,\nātmā ha’te nile avasara\nātmā āche ki nā āche,\nsandeha tomāra kāche,\nkrame krame pāila ādara",
+   "eirūpe krame krame,\npaḍiyā jaḍera bhrame,\nāpanā āpani ha’le para\nebe kathā rākha mora,\nnāhi hao ātmacora,\nsādhu-saṅga kara ataḥpara",
+   "vaiṣṇavera kṛpābale,\nsandeha yāibe ca’le,\ntumi punaḥ haibe tomāra\npābe vṛndāvana-dhāma,\nsevibe śrīrādhāśyāma,\npulakāśrumaya kalevara",
+   "bhaktivinodera dhana,\nrādhākṛṣṇa śrīcaraṇa,\ntāhe rati rahũ nirantara"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-06": {
+  "bn": [
+   "মন, তুমি বড়ই পামর।\nতোমার ঈশ্বর হরি,\nতাঁকে কেন পরিহরি,\nকামমার্গে ভজ দেবান্তর॥",
+   "পরব্রহ্ম এক তত্ত্ব,\nতাঁহাতে সঁপিয়া সত্ত্ব,\nনিষ্ঠাগুণে করহ আদর।\nআর যত দেবগণ,\nমিশ্রসত্ত্ব অগণন,\nনিজ নিজ কার্য্যের ঈশ্বর॥",
+   "সে সবে সম্মান করি,\nভজ একমাত্র হরি,\nযিনি সর্ব্ব-ঈশ্বর-ঈশ্বর।\nমায়া যাঁর ছায়াশক্তি,\nতাঁতে ঐকান্তিকী ভক্তি,\nসাধি’ কাল কাট নিরন্তর॥",
+   "মূলেতে সিঞ্চিলে জল,\nশাখা-পল্লবের বল,\nশিরে বারি নহে কার্য্যকর।\nহরিভক্তি আছে যাঁ’র,\nসর্ব্বদেব বন্ধু তাঁ’র,\nভক্তে সবে করেন আদর।\nবিনোদ কহিছে মন,\nরাধাকৃষ্ণ-শ্রীচরণ,\nভজ ভজ ভজ নিরন্তর॥"
+  ],
+  "iast": [
+   "mana, tumi baḍai pāmara\ntomāra īśvara hari,\ntā̃ke kena parihari,\nkāmamārge bhaja devāntara",
+   "parabrahma eka tattva,\ntā̃hāte sãpiyā sattva,\nniṣṭhāguṇe karaha ādara\nāra yata devagaṇa,\nmiśrasattva agaṇana,\nnija nija kāryera īśvara",
+   "se sabe sammāna kari,\nbhaja ekamātra hari,\nyini sarva-īśvara-īśvara\nmāyā yā̃ra chāyāśakti,\ntā̃te aikāntikī bhakti,\nsādhi’ kāla kāṭa nirantara",
+   "mūlete siñcile jala,\nśākhā-pallavera bala,\nśire vāri nahe kāryakara\nharibhakti āche yā̃’ra,\nsarvadeva bandhu tā̃’ra,\nbhakte sabe karena ādara\nvinoda kahiche mana,\nrādhākṛṣṇa-śrīcaraṇa,\nbhaja bhaja bhaja nirantara"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-07": {
+  "bn": [
+   "মন, তব কেন এ সংশয়।\nজড় প্রতি ঘৃণা করি’,\nভজিতে প্রেমের হরি,\nস্বরূপ লক্ষিতে কর ভয়॥",
+   "স্বরূপ করিতে ধ্যান,\nপাছে জড় পায় স্থান,\nএই ভয়ে ভাব ব্রহ্মময়।\nনিরাকার নিরঞ্জন,\nসর্ব্বব্যাপী সনাতন,\nসস্বরূপ করিছ নিশ্চয়॥",
+   "অভাব-ধর্ম্মের বশে,\nস্বভাব না চিত্তে পশে,\nভাবের অভাব তাহে হয়।\nত্যজ এই তর্কপাশ,\nপরানন্দ-পরকাশ,\nকৃষ্ণচন্দ্র করহ আশ্রয়॥",
+   "সচ্চিৎ-আনন্দময়,\nকৃষ্ণের স্বরূপ হয়,\nসর্ব্বানন্দ-মাধুর্য্য নিলয়।\nসর্ব্বত্র সম্পূর্ণরূপ,\nএই এক অপরূপ,\nসর্ব্বব্যাপী ব্রহ্মে তাহা নয়॥",
+   "অতএব ব্রহ্ম তাঁ’র,\nঅঙ্গকান্তি সুবিস্তার,\nবৃহৎ বলিয়া তাঁ’রে কয়।\nব্রহ্ম পরব্রহ্ম যেই,\nশ্রীকৃষ্ণস্বরূপ সেই,\nবিনোদের যাহা’তে প্রণয়॥"
+  ],
+  "iast": [
+   "mana, tava kena e saṁśaya\njaḍa prati ghṛṇā kari’,\nbhajite premera hari,\nsvarūpa lakṣite kara bhaya",
+   "svarūpa karite dhyāna,\npāche jaḍa pāya sthāna,\nei bhaye bhāva brahmamaya\nnirākāra nirañjana,\nsarvavyāpī sanātana,\nsasvarūpa karicha niścaya",
+   "abhāva-dharmera vaśe,\nsvabhāva nā citte paśe,\nbhāvera abhāva tāhe haya\ntyaja ei tarkapāśa,\nparānanda-parakāśa,\nkṛṣṇacandra karaha āśraya",
+   "saccit-ānandamaya,\nkṛṣṇera svarūpa haya,\nsarvānanda-mādhurya nilaya\nsarvatra sampūrṇarūpa,\nei eka aparūpa,\nsarvavyāpī brahme tāhā naya",
+   "ataeva brahma tā̃’ra,\naṅgakānti suvistāra,\nbṛhat baliyā tā̃’re kaya\nbrahma parabrahma yei,\nśrīkṛṣṇasvarūpa sei,\nvinodera yāhā’te praṇaya"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-08": {
+  "bn": [
+   "মন, তুমি পড়িলে কি ছার।\nনবদ্বীপে পাঠ করি’,\nন্যায়রত্ন নাম ধরি’,\nভেকের কচ্‌কচি কৈলে সার॥",
+   "দ্রব্যাদি পদার্থজ্ঞান,\nছলাদি নিগ্রহ-স্থান,\nসমবায় করিলে বিচার।\nতর্কের চরমফল,\nভয়ঙ্কর হলাহল,\nনাহি বিচারিলে দুর্নিবার॥",
+   "হৃদয় কঠিন হ’ল,\nভক্তি-বীজ না বাড়িল,\nকিসে হ’বে ভবসিন্ধু পার।\nঅনুমিলে যে ঈশ্বর,\nসে কুলাল চক্রধর,\nসাধন কেমন হ’বে তাঁ’র॥",
+   "সহজ-সমাধি ত্যজি’,\nঅনুমিতি মান ভজি’,\nতর্কনিষ্ঠ হৃদয় তোমার।\nসে হৃদয়ে কৃষ্ণধন,\nনাহি পান সুখাসন,\nঅহো ধিক্ সেই তর্কছার।\nঅন্যায় ন্যায়ের মত,\nদূর কর অবিরত,\nভজ কৃষ্ণচন্দ্র সারাৎসার॥"
+  ],
+  "iast": [
+   "mana, tumi paḍile ki chāra\nnavadvīpe pāṭha kari’,\nnyāyaratna nāma dhari’,\nbhekera kackaci kaile sāra",
+   "dravyādi padārthajñāna,\nchalādi nigraha-sthāna,\nsamavāya karile vicāra\ntarkera caramaphala,\nbhayaṅkara halāhala,\nnāhi vicārile durnivāra",
+   "hṛdaya kaṭhina ha’la,\nbhakti-bīja nā bāḍila,\nkise ha’be bhavasindhu pāra\nanumile ye īśvara,\nse kulāla cakradhara,\nsādhana kemana ha’be tā̃’ra",
+   "sahaja-samādhi tyaji’,\nanumiti māna bhaji’,\ntarkaniṣṭha hṛdaya tomāra\nse hṛdaye kṛṣṇadhana,\nnāhi pāna sukhāsana,\naho dhik sei tarkachāra\nanyāya nyāyera mata,\ndūra kara avirata,\nbhaja kṛṣṇacandra sārātsāra"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-09": {
+  "bn": [
+   "মন, যোগী হ’তে তোমার বাসনা।\nযোগশাস্ত্র অধ্যয়ন,\nনিয়ম, যম-সাধন,\nপ্রাণায়াম আসন-রচনা॥",
+   "প্রত্যাহার, ধ্যান, ধৃতি,\nসমাধিতে হ’লে ব্রতী,\nফল কিবা হইবে বল না।\nদেহ মন শুষ্ক করি’,\nরহিবে কুম্ভক ধরি’,\nব্রহ্মাত্মতা করিবে ভাবনা॥",
+   "অষ্টাদশ সিদ্ধি পা’বে,\nপরমার্থ ভুলে যা’বে,\nঐশ্বর্য্যাদি করিবে কামনা।\nস্থূল জড় পরিহরি’,\nসূক্ষ্মেতে প্রবেশ করি’,\nপুনরায় ভুগিবে যাতনা॥",
+   "আত্মা নিত্য শুদ্ধধন,\nহরিদাস অকিঞ্চন,\nযোগে তা’র কি ফল ঘটনা।\nকর ভক্তি যোগাশ্রয়,\nনা থাকিবে কোন ভয়,\nসহজ অমৃত সম্ভাবনা॥",
+   "বিনোদের এ মিনতি,\nছাড়ি অন্য যোগগতি,\nকর রাধাকৃষ্ণ-আরাধনা॥"
+  ],
+  "iast": [
+   "mana, yogī ha’te tomāra vāsanā\nyogaśāstra adhyayana,\nniyama, yama-sādhana,\nprāṇāyāma āsana-racanā",
+   "pratyāhāra, dhyāna, dhṛti,\nsamādhite ha’le vratī,\nphala kibā haibe bala nā\ndeha mana śuṣka kari’,\nrahibe kumbhaka dhari’,\nbrahmātmatā karibe bhāvanā",
+   "aṣṭādaśa siddhi pā’be,\nparamārtha bhule yā’be,\naiśvaryādi karibe kāmanā\nsthūla jaḍa parihari’,\nsūkṣmete praveśa kari’,\npunarāya bhugibe yātanā",
+   "ātmā nitya śuddhadhana,\nharidāsa akiñcana,\nyoge tā’ra ki phala ghaṭanā\nkara bhakti yogāśraya,\nnā thākibe kona bhaya,\nsahaja amṛta sambhāvanā",
+   "vinodera e minati,\nchāḍi anya yogagati,\nkara rādhākṛṣṇa-ārādhanā"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-10": {
+  "bn": [
+   "ওহে ভাই, মন কেন ব্রহ্ম হ’তে চায়!\nকি আশ্চর্য্য ক’ব কা’কে,\nসদোপাস্য বল যাঁকে,\nতাঁ’তে কেন আপনে মিশায়॥",
+   "বিন্দু নাহি হয় সিন্ধু,\nবামন না স্পর্শে ইন্দু,\nরেণু কি ভূধর-রূপ পায়?\nলাভ মাত্র অপরাধ,\nপরমার্থ হয় বাদ,\nসাযুজ্যবাদীর হায় হায়॥",
+   "এ হেন দুরন্ত বুদ্ধি,\nত্যজি’ কর সত্ত্বশুদ্ধি,\nঅন্বেষহ প্রীতির উপায়।\n‘সাযুজ্য’-‘নির্ব্বাণ’-আদি,\nশাস্ত্রে শব্দ দেখ যদি,\nসে সব ভক্তির অঙ্গে যায়॥",
+   "কৃষ্ণপ্রীতি-ফলময়,\n‘তত্ত্বমসি’ আদি হয়,\nসাধক চরমে কৃষ্ণ পায়।\nঅখণ্ড আনন্দময়,\nবৃন্দাবন কৃষ্ণালয়,\nপরব্রহ্ম-স্বরূপ জানায়॥",
+   "তা’ হ’তে কিরণ জাল,\nব্রহ্মরূপে শোভে ভাল,\nমায়িক জগৎ চমৎকার।\nমায়াবদ্ধজীব তা’হে,\nনির্বৃত হইতে চাহে,\nসূর্য্যাভাবে খদ্যোতের প্রায়॥",
+   "যদি কভু ভাগ্যোদয়ে,\nসাধু-গুরুসমাশ্রয়ে,\nবৃন্দাবন সম্মুখেতে ভায়।\nকৃষ্ণাকৃষ্ট হ’য়ে তবে,\nক্ষুদ্ররস-অনুভবে,\nব্রহ্ম ছাড়ি’ পরব্রহ্মে ধায়॥",
+   "শুকাদির সুজীবন,\nকর ভাই আলোচন,\nএ দাস ধরিছে তব পায়॥"
+  ],
+  "iast": [
+   "ohe bhāi, mana kena brahma ha’te cāya!\nki āścarya ka’ba kā’ke,\nsadopāsya bala yā̃ke,\ntā̃’te kena āpane miśāya",
+   "bindu nāhi haya sindhu,\nvāmana nā sparśe indu,\nreṇu ki bhūdhara-rūpa pāya?\nlābha mātra aparādha,\nparamārtha haya vāda,\nsāyujyavādīra hāya hāya",
+   "e hena duranta buddhi,\ntyaji’ kara sattvaśuddhi,\nanveṣaha prītira upāya\n‘sāyujya’-‘nirvāṇa’-ādi,\nśāstre śabda dekha yadi,\nse saba bhaktira aṅge yāya",
+   "kṛṣṇaprīti-phalamaya,\n‘tattvamasi’ ādi haya,\nsādhaka carame kṛṣṇa pāya\nakhaṇḍa ānandamaya,\nvṛndāvana kṛṣṇālaya,\nparabrahma-svarūpa jānāya",
+   "tā’ ha’te kiraṇa jāla,\nbrahmarūpe śobhe bhāla,\nmāyika jagat camatkāra\nmāyābaddhajīva tā’he,\nnirvṛta haite cāhe,\nsūryābhāve khadyotera prāya",
+   "yadi kabhu bhāgyodaye,\nsādhu-gurusamāśraye,\nvṛndāvana sammukhete bhāya\nkṛṣṇākṛṣṭa ha’ye tabe,\nkṣudrarasa-anubhave,\nbrahma chāḍi’ parabrahme dhāya",
+   "śukādira sujīvana,\nkara bhāi ālocana,\ne dāsa dhariche tava pāya"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-11": {
+  "bn": [
+   "মন রে, কেন আর বর্ণ-অভিমান।\nমরিলে পাতকী হ’য়ে,\nযমদূতে যা’বে ল’য়ে,\nনা করিবে জাতির সম্মান॥",
+   "যদি ভাল কর্ম্ম কর,\nস্বর্গভোগ অতঃপর,\nতা’তে বিপ্র চণ্ডাল সমান।\nনরকেও দুইজনে,\nদণ্ড পা’বে একাসনে,\nজন্মান্তরে সমান বিধান॥",
+   "তবে কেন অভিমান,\nল’য়ে তুচ্ছ বর্ণ-মান,\nমরণ অবধি যা’র মান।\nউচ্চ বর্ণ পদ ধরি’,\nবর্ণান্তরে ঘৃণা করি’,\nনরকের না কর’ সন্ধান॥",
+   "সামাজিক মন ল’য়ে,\nথাক ভাই বিপ্র হ’য়ে,\nবৈষ্ণবে না কর’ অপমান।\nআদার ব্যাপারী হ’য়ে,\nবিবাদ জাহাজ ল’য়ে,\nকভু নাহি করে’ বুদ্ধিমান॥",
+   "তবে যদি কৃষ্ণভক্তি,\nসাধ’ তুমি যথাশক্তি,\nসোনায় সোহাগা পা’বে স্থান।\nসার্থক হইবে সূত্র,\nসর্ব্বলাভ ইহামুত্র,\nবিনোদ করিবে স্তুতিগান॥"
+  ],
+  "iast": [
+   "mana re, kena āra varṇa-abhimāna\nmarile pātakī ha’ye,\nyamadūte yā’be la’ye,\nnā karibe jātira sammāna",
+   "yadi bhāla karma kara,\nsvargabhoga ataḥpara,\ntā’te vipra caṇḍāla samāna\nnarakeo duijane,\ndaṇḍa pā’be ekāsane,\njanmāntare samāna vidhāna",
+   "tabe kena abhimāna,\nla’ye tuccha varṇa-māna,\nmaraṇa avadhi yā’ra māna\nucca varṇa pada dhari’,\nvarṇāntare ghṛṇā kari’,\nnarakera nā kara’ sandhāna",
+   "sāmājika mana la’ye,\nthāka bhāi vipra ha’ye,\nvaiṣṇave nā kara’ apamāna\nādāra vyāpārī ha’ye,\nvivāda jāhāja la’ye,\nkabhu nāhi kare’ buddhimāna",
+   "tabe yadi kṛṣṇabhakti,\nsādha’ tumi yathāśakti,\nsonāya sohāgā pā’be sthāna\nsārthaka haibe sūtra,\nsarvalābha ihāmutra,\nvinoda karibe stutigāna"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-12": {
+  "bn": [
+   "মন রে, কেন কর বিদ্যার গৌরব।\nস্মৃতি শাস্ত্র, ব্যাকরণ,\nনানাভাষা-আলোচন,\nবৃদ্ধি করে’ যশের সৌরভ॥",
+   "কিন্তু দেখ চিন্তা করি’,\nযদি না ভজিলে হরি,\nবিদ্যা তব কেবল রৌরব।\nকৃষ্ণ-প্রতি অনুরক্তি,\nসেই বীজে জন্মে ভক্তি,\nবিদ্যা হ’তে তাহা অসম্ভব॥",
+   "বিদ্যায় মার্জন তা’র,\nকভু কভু অপকার,\nজগতেতে করি অনুভব।\nযে বিদ্যার আলোচনে,\nকৃষ্ণরতি স্ফুরে মনে,\nতাহারি আদর জান’ সব॥",
+   "ভক্তি বাধা যাহা হ’তে,\nসে বিদ্যার মস্তকেতে,\nপদাঘাত কর’ অকৈতব।\nসরস্বতী কৃষ্ণপ্রিয়া,\nকৃষ্ণভক্তি তা’র হিয়া,\nবিনোদের সেই সে বৈভব॥"
+  ],
+  "iast": [
+   "mana re, kena kara vidyāra gaurava\nsmṛti śāstra, vyākaraṇa,\nnānābhāṣā-ālocana,\nvṛddhi kare’ yaśera saurabha",
+   "kintu dekha cintā kari’,\nyadi nā bhajile hari,\nvidyā tava kevala raurava\nkṛṣṇa-prati anurakti,\nsei bīje janme bhakti,\nvidyā ha’te tāhā asambhava",
+   "vidyāya mārjana tā’ra,\nkabhu kabhu apakāra,\njagatete kari anubhava\nye vidyāra ālocane,\nkṛṣṇarati sphure mane,\ntāhāri ādara jāna’ saba",
+   "bhakti bādhā yāhā ha’te,\nse vidyāra mastakete,\npadāghāta kara’ akaitava\nsarasvatī kṛṣṇapriyā,\nkṛṣṇabhakti tā’ra hiyā,\nvinodera sei se vaibhava"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-13": {
+  "bn": [
+   "রূপের গৌরব কেন ভাই?\nঅনিত্য এ কলেবর,\nকভু নহে স্থিরতর,\nশমন আইলে কিছু নাই।\nএ অঙ্গ শীতল হ’বে,\nআঁখি স্পন্দহীন র’বে,\nচিতার আগুনে হবে ছাই॥",
+   "যে মুখসৌন্দর্য্য হের,\nদর্পণেতে নিরন্তর,\nশ্ব-শিবার হইবে ভোজন।\nযে বস্ত্রে আদর কর’,\nযেবা আভরণ পর’,\nকোথা সব রহিবে তখন?॥",
+   "দারা সুত বন্ধু সবে,\nশ্মশানে তোমারে ল’বে,\nদগ্ধ করি’ গৃহেতে আসিবে।\nতুমি কা’র কে তোমার,\nএবে বুঝি’ দেখ সার,\nদেহ-নাশ অবশ্য ঘটিবে॥",
+   "সুনিত্য-সম্বল চাও,\nহরিগুণ সদা গাও,\nহরিনাম জপহ সদাই।\nকুতর্ক ছাড়িয়া মন,\nকর কৃষ্ণ আরাধন,\nবিনোদের আশ্রয় তাহাই॥"
+  ],
+  "iast": [
+   "rūpera gaurava kena bhāi?\nanitya e kalevara,\nkabhu nahe sthiratara,\nśamana āile kichu nāi\ne aṅga śītala ha’be,\nā̃khi spandahīna ra’be,\ncitāra āgune habe chāi",
+   "ye mukhasaundarya hera,\ndarpaṇete nirantara,\nśva-śivāra haibe bhojana\nye vastre ādara kara’,\nyebā ābharaṇa para’,\nkothā saba rahibe takhana?",
+   "dārā suta bandhu sabe,\nśmaśāne tomāre la’be,\ndagdha kari’ gṛhete āsibe\ntumi kā’ra ke tomāra,\nebe bujhi’ dekha sāra,\ndeha-nāśa avaśya ghaṭibe",
+   "sunitya-sambala cāo,\nhariguṇa sadā gāo,\nharināma japaha sadāi\nkutarka chāḍiyā mana,\nkara kṛṣṇa ārādhana,\nvinodera āśraya tāhāi"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-14": {
+  "bn": [
+   "মন রে, ধনমদ নিতান্ত অসার।\nধন জন বিত্ত যত,\nএ দেহের অনুগত,\nদেহ গেলে সে-সকল ছার॥",
+   "বিদ্যার যতেক চেষ্টা,\nচিকিৎসক উপদেষ্টা,\nকেহ দেহ রাখিবারে নারে।\nঅজপা হইলে শেষ,\nদেহ মাত্র অবশেষ,\nজীব নাহি থাকেন আধারে॥",
+   "ধনে যদি প্রাণ দিত,\nধনী রাজা না মরিত,\nধরামর হইত রাবণ।\nধনে নাহি রাখে দেহ,\nদেহ গেলে নহে কেহ,\nঅতএব কি করিবে ধন॥",
+   "যদি থাকে বহু ধন,\nনিজে হ’বে অকিঞ্চন,\nবৈষ্ণবের কর উপকার।\nজীবে দয়া অনুক্ষণ,\nরাধা-কৃষ্ণ আরাধন,\nকর সদা হ’য়ে সদাচার॥"
+  ],
+  "iast": [
+   "mana re, dhanamada nitānta asāra\ndhana jana vitta yata,\ne dehera anugata,\ndeha gele se-sakala chāra",
+   "vidyāra yateka ceṣṭā,\ncikitsaka upadeṣṭā,\nkeha deha rākhibāre nāre\najapā haile śeṣa,\ndeha mātra avaśeṣa,\njīva nāhi thākena ādhāre",
+   "dhane yadi prāṇa dita,\ndhanī rājā nā marita,\ndharāmara haita rāvaṇa\ndhane nāhi rākhe deha,\ndeha gele nahe keha,\nataeva ki karibe dhana",
+   "yadi thāke bahu dhana,\nnije ha’be akiñcana,\nvaiṣṇavera kara upakāra\njīve dayā anukṣaṇa,\nrādhā-kṛṣṇa ārādhana,\nkara sadā ha’ye sadācāra"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-15": {
+  "bn": [
+   "মন, তুমি সন্ন্যাসী সাজিতে কেন চাও।\nবাহিরের সাজ যত,\nঅন্তরেতে ফাঁকি তত,\nদম্ভ পূজি’ শরীর নাচাও॥",
+   "আমার বচন ধর,\nঅন্তর বিশুদ্ধ কর,\nকৃষ্ণামৃত সদা কর পান।\nজীবন সহজে যায়,\nভক্তি বাধা নাহি পায়,\nতদুপায় করহ সন্ধান॥",
+   "অনায়াসে যাহা পাও,\nতাহে তুষ্ট হ’য়ে যাও,\nআড়ম্বরে না কর প্রয়াস।\nপূর্ণবস্ত্র যদি নাই,\nকৌপীন পরহে ভাই,\nশীতবস্ত্র কন্থা বহির্ব্বাস॥",
+   "অগুরু চন্দন নাই,\nমৃত্তিকা তিলক ভাই,\nহারের বদলে ধর মালা।\nএইরূপে আশা-পাশ,\nসুখাদির কুবিলাস,\nখর্বি ছাড় সংসারে জ্বালা॥",
+   "সন্ন্যাস-বৈরাগ্য-বিধি,\nসেহ আশ্রমের নিধি,\nতাহে কভু না কর আদর।\nসে সব আদরে ভাই,\nসংসারে নিস্তার নাই,\nদাম্ভিকের লিঙ্গ নিরন্তর॥",
+   "তুমি ত’ চৈতন্যদাস,\nহরিভক্তি তব আশ,\nআশ্রমের লিঙ্গে কিবা ফল।\nপ্রতিষ্ঠা করহ দূর,\nবাস তব শান্তিপুর,\nসাধু-কৃপা তোমার সম্বল॥",
+   "বৈষ্ণবের পরিচয়,\nআবশ্যক নাহি হয়,\nআড়ম্বরে কভু নাহি যাও।\nবিনোদের নিবেদন,\nরাধাকৃষ্ণ-গুণগণ,\nফুকারি’ ফুকারি’ সদা গাও॥"
+  ],
+  "iast": [
+   "mana, tumi sannyāsī sājite kena cāo\nbāhirera sāja yata,\nantarete phā̃ki tata,\ndambha pūji’ śarīra nācāo",
+   "āmāra vacana dhara,\nantara viśuddha kara,\nkṛṣṇāmṛta sadā kara pāna\njīvana sahaje yāya,\nbhakti bādhā nāhi pāya,\ntadupāya karaha sandhāna",
+   "anāyāse yāhā pāo,\ntāhe tuṣṭa ha’ye yāo,\nāḍambare nā kara prayāsa\npūrṇavastra yadi nāi,\nkaupīna parahe bhāi,\nśītavastra kanthā bahirvāsa",
+   "aguru candana nāi,\nmṛttikā tilaka bhāi,\nhārera badale dhara mālā\neirūpe āśā-pāśa,\nsukhādira kuvilāsa,\nkharvi chāḍa saṁsāre jvālā",
+   "sannyāsa-vairāgya-vidhi,\nseha āśramera nidhi,\ntāhe kabhu nā kara ādara\nse saba ādare bhāi,\nsaṁsāre nistāra nāi,\ndāmbhikera liṅga nirantara",
+   "tumi ta’ caitanyadāsa,\nharibhakti tava āśa,\nāśramera liṅge kibā phala\npratiṣṭhā karaha dūra,\nvāsa tava śāntipura,\nsādhu-kṛpā tomāra sambala",
+   "vaiṣṇavera paricaya,\nāvaśyaka nāhi haya,\nāḍambare kabhu nāhi yāo\nvinodera nivedana,\nrādhākṛṣṇa-guṇagaṇa,\nphukāri’ phukāri’ sadā gāo"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-16": {
+  "bn": [
+   "মন, তুমি তীর্থে সদা রত।\nঅযোধ্যা, মথুরা, মায়া,\nকাশী, কাঞ্চী, অবন্তীয়া,\nদ্বারাবতী আর আছে যত॥",
+   "তুমি চাহ ভ্রমিবারে,\nএ সকল বারে বারে,\nমুক্তিলাভ করিবার তরে।\nসে কেবল তব ভ্রম,\nনিরর্থক পরিশ্রম,\nচিত্ত স্থির তীর্থে নাহি করে॥",
+   "তীর্থফল সাধুসঙ্গ,\nসাধুসঙ্গে অন্তরঙ্গ,\nশ্রীকৃষ্ণভজন মনোহর।\nযথা সাধু, তথা তীর্থ,\nস্থির করি’ নিজ-চিত্ত,\nসাধুসঙ্গ কর নিরন্তর॥",
+   "যে তীর্থে বৈষ্ণব নাই,\nসে তীর্থেতে নাহি যাই,\nকি লাভ হাঁটিয়া দূরদেশ।\nযথায় বৈষ্ণবগণ,\nসেই স্থান বৃন্দাবন,\nসেই স্থানে আনন্দ অশেষ॥",
+   "কৃষ্ণভক্তি যেই স্থানে,\nমুক্তিদাসী সেইখানে,\nসলিল তথায় মন্দাকিনী।\nগিরি তথা গোবর্ধন,\nভূমি তথা বৃন্দাবন,\nআবির্ভূতা আপনি হ্লাদিনী॥",
+   "বিনোদ কহিছে ভাই,\nভ্রমিয়া কি ফল পাই,\nবৈষ্ণব-সেবন মোর ব্রত॥"
+  ],
+  "iast": [
+   "mana, tumi tīrthe sadā rata\nayodhyā, mathurā, māyā,\nkāśī, kāñcī, avantīyā,\ndvārāvatī āra āche yata",
+   "tumi cāha bhramibāre,\ne sakala bāre bāre,\nmuktilābha karibāra tare\nse kevala tava bhrama,\nnirarthaka pariśrama,\ncitta sthira tīrthe nāhi kare",
+   "tīrthaphala sādhusaṅga,\nsādhusaṅge antaraṅga,\nśrīkṛṣṇabhajana manohara\nyathā sādhu, tathā tīrtha,\nsthira kari’ nija-citta,\nsādhusaṅga kara nirantara",
+   "ye tīrthe vaiṣṇava nāi,\nse tīrthete nāhi yāi,\nki lābha hā̃ṭiyā dūradeśa\nyathāya vaiṣṇavagaṇa,\nsei sthāna vṛndāvana,\nsei sthāne ānanda aśeṣa",
+   "kṛṣṇabhakti yei sthāne,\nmuktidāsī seikhāne,\nsalila tathāya mandākinī\ngiri tathā govardhana,\nbhūmi tathā vṛndāvana,\nāvirbhūtā āpani hlādinī",
+   "vinoda kahiche bhāi,\nbhramiyā ki phala pāi,\nvaiṣṇava-sevana mora vrata"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-17": {
+  "bn": [
+   "দেখ মন, ব্রতে যেন না হও আচ্ছন্ন।\nকৃষ্ণভক্তি আশা করি’,\nআছ নানা ব্রত ধরি’,\nরাধাকৃষ্ণ করিতে প্রসন্ন॥",
+   "ভক্তি যে সহজ তত্ত্ব,\nচিত্তে তা’র আছে সত্ত্ব,\nতাহার সমৃদ্ধি তব আশ।\nদেখিবে বিচার করি’,\nসু-কঠিন ব্রত ধরি’,\nসহজের না কর বিনাশ॥",
+   "কৃষ্ণ-অর্থে কায়ক্লেশ,\nতা’র ফল আছে শেষ,\nকিন্তু তাহা সামান্য না হয়।\nভক্তির বাধক হ’লে,\nভক্তি আর নাহি ফলে,\nতপঃফল হইবে নিশ্চয়॥",
+   "কিন্তু ভেবে দেখ ভাই,\nতপস্যায় কাজ নাই,\nযদি হরি আরাধিত হ’ন।\nভক্তি যদি না ফলিল,\nতপস্যার তুচ্ছ ফল,\nবৈষ্ণব না লয় কদাচন॥",
+   "ইহাতে যে গূঢ় মর্ম্ম,\nবুঝ বৈষ্ণবের ধর্ম্ম,\nপাত্রভেদে অধিকার ভিন্ন।\nবিনোদের নিবেদন,\nবিধিমুক্ত অনুক্ষণ,\nসারগ্রাহী শ্রীকৃষ্ণপ্রপন্ন॥"
+  ],
+  "iast": [
+   "dekha mana, vrate yena nā hao ācchanna\nkṛṣṇabhakti āśā kari’,\nācha nānā vrata dhari’,\nrādhākṛṣṇa karite prasanna",
+   "bhakti ye sahaja tattva,\ncitte tā’ra āche sattva,\ntāhāra samṛddhi tava āśa\ndekhibe vicāra kari’,\nsu-kaṭhina vrata dhari’,\nsahajera nā kara vināśa",
+   "kṛṣṇa-arthe kāyakleśa,\ntā’ra phala āche śeṣa,\nkintu tāhā sāmānya nā haya\nbhaktira bādhaka ha’le,\nbhakti āra nāhi phale,\ntapaḥphala haibe niścaya",
+   "kintu bhebe dekha bhāi,\ntapasyāya kāja nāi,\nyadi hari ārādhita ha’na\nbhakti yadi nā phalila,\ntapasyāra tuccha phala,\nvaiṣṇava nā laya kadācana",
+   "ihāte ye gūḍha marma,\nbujha vaiṣṇavera dharma,\npātrabhede adhikāra bhinna\nvinodera nivedana,\nvidhimukta anukṣaṇa,\nsāragrāhī śrīkṛṣṇaprapanna"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-18": {
+  "bn": [
+   "মন, তুমি বড়ই চঞ্চল।\nএকান্ত সরল ভক্ত,\nজনে নহে অনুরক্ত,\nধূর্ত্তজনে আসক্তি প্রবল॥",
+   "বুজ্‌রুগী জানে যেই,\nতব সাধুজন সেই,\nতা’র সঙ্গ তোমারে নাচায়।\nক্রূর বেশ দেখ যা’র,\nশ্রদ্ধাস্পদে সে তোমার,\nভক্তি করি’ পড় তা’র পায়॥",
+   "ভক্ত-সঙ্গ হয় যাঁ’র,\nভক্তিফল ফলে তাঁ’র,\nঅকৈতবে শান্ত ভাব ধর।\nচঞ্চলতা ছাড়ি’ মন,\nভজ কৃষ্ণ-শ্রীচরণ,\nধূর্ত্তসঙ্গ দূরে পরিহর॥"
+  ],
+  "iast": [
+   "mana, tumi baḍai cañcala\nekānta sarala bhakta,\njane nahe anurakta,\ndhūrtajane āsakti prabala",
+   "bujrugī jāne yei,\ntava sādhujana sei,\ntā’ra saṅga tomāre nācāya\nkrūra veśa dekha yā’ra,\nśraddhāspade se tomāra,\nbhakti kari’ paḍa tā’ra pāya",
+   "bhakta-saṅga haya yā̃’ra,\nbhaktiphala phale tā̃’ra,\nakaitave śānta bhāva dhara\ncañcalatā chāḍi’ mana,\nbhaja kṛṣṇa-śrīcaraṇa,\ndhūrtasaṅga dūre parihara"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-19": {
+  "bn": [
+   "মন, তোরে বলি এ বারতা!\nঅপক্ব বয়সে হায়,\nবঞ্চিত বঞ্চক পায়,\nবিকাইলে নিজ স্বতন্ত্রতা॥",
+   "সম্প্রদায়ে দোষবুদ্ধি,\nজানি’ তুমি আত্মশুদ্ধি,\nকরিবারে হৈলে সাবধান।\nনা নিলে তিলক-মালা,\nত্যজিলে দীক্ষার জ্বালা,\nনিজে কৈলে নবীন বিধান॥",
+   "পূর্ব্বমতে তালি দিয়া,\nনিজমত প্রচারিয়া,\nনিজে অবতার বুদ্ধি ধরি’।\nব্রতাচার না মানিলে,\nপূর্ব্বপথ জলে দিলে,\nমহাজনে ভ্রমদৃষ্টি করি’॥",
+   "ফোঁটা দীক্ষা মালা ধরি’,\nধূর্ত্ত করে সুচাতুরী,\nতাই তাহে তোমার বিরাগ।\nমহাজন-পথে দোষ,\nদেখিয়া তোমার রোষ,\nপথ-প্রতি ছাড় অনুরাগ॥",
+   "এখন দেখহ ভাই,\nস্বর্ণ ছাড়ি’ লৈলে ছাই,\nইহকাল পরকাল যায়।\nকপট বলিল সবে,\nভকতি বা পেলে কবে,\nদেহান্তে বা কি হ’বে উপায়॥"
+  ],
+  "iast": [
+   "mana, tore bali e vāratā!\napakva vayase hāya,\nvañcita vañcaka pāya,\nbikāile nija svatantratā",
+   "sampradāye doṣabuddhi,\njāni’ tumi ātmaśuddhi,\nkaribāre haile sāvadhāna\nnā nile tilaka-mālā,\ntyajile dīkṣāra jvālā,\nnije kaile navīna vidhāna",
+   "pūrvamate tāli diyā,\nnijamata pracāriyā,\nnije avatāra buddhi dhari’\nvratācāra nā mānile,\npūrvapatha jale dile,\nmahājane bhramadṛṣṭi kari’",
+   "phõṭā dīkṣā mālā dhari’,\ndhūrta kare sucāturī,\ntāi tāhe tomāra virāga\nmahājana-pathe doṣa,\ndekhiyā tomāra roṣa,\npatha-prati chāḍa anurāga",
+   "ekhana dekhaha bhāi,\nsvarṇa chāḍi’ laile chāi,\nihakāla parakāla yāya\nkapaṭa balila sabe,\nbhakati bā pele kabe,\ndehānte bā ki ha’be upāya"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-20": {
+  "bn": [
+   "কি আর বলিব তোরে মন।\nমুখে বল “প্রেম প্রেম”,\nবস্তুতঃ ত্যজিয়া হেম,\nশূন্যগ্রন্থি অঞ্চলে বন্ধন॥",
+   "অভ্যাসিয়া অশ্রুপাত,\nলম্ফ ঝম্প অকস্মাৎ,\nমূর্চ্ছা-প্রায় থাকহ পড়িয়া।\nএ লোক বঞ্চিতে রঙ্গ,\nপ্রচারিয়া অসৎসঙ্গ,\nকামিনী-কাঞ্চন লভ গিয়া॥",
+   "প্রেমের সাধন—‘ভক্তি’,\nতা’তে নৈল অনুরক্তি,\nশুদ্ধপ্রেম কেমনে মিলিবে?\nদশ-অপরাধ ত্যজি’,\nনিরন্তর নাম ভজি’,\nকৃপা হ’লে সুপ্রেম পাইবে॥",
+   "না মানিলে সুভজন,\nসাধুসঙ্গে সঙ্কীর্ত্তন,\nনা করিলে নির্জনে স্মরণ।\nনা উঠিয়া বৃক্ষোপরি,\nটানাটানি ফল ধরি’,\nদুষ্টফল করিলে অর্জন॥",
+   "অকৈতব কৃষ্ণ-প্রেম,\nযেন সুবিমল হেম,\nএই ফল নৃলোকে দুর্ল্লভ।\nকৈতবে বঞ্চনা-মাত্র,\nহও আগে যোগ্যপাত্র,\nতবে প্রেম হইবে সুলভ॥",
+   "কামে-প্রেমে দেখ ভাই,\nলক্ষণেতে ভেদ নাই,\nতবু কাম-‘প্রেম’ নাহি হয়।\nতুমি ত’ বরিলে কাম,\nমিথ্যা তাহে ‘প্রেম’-নাম,\nআরোপিলে কিসে শুভ হয়॥"
+  ],
+  "iast": [
+   "ki āra baliba tore mana\nmukhe bala “prema prema”,\nvastutaḥ tyajiyā hema,\nśūnyagranthi añcale bandhana",
+   "abhyāsiyā aśrupāta,\nlampha jhampa akasmāt,\nmūrchā-prāya thākaha paḍiyā\ne loka vañcite raṅga,\npracāriyā asatsaṅga,\nkāminī-kāñcana labha giyā",
+   "premera sādhana—‘bhakti’,\ntā’te naila anurakti,\nśuddhaprema kemane milibe?\ndaśa-aparādha tyaji’,\nnirantara nāma bhaji’,\nkṛpā ha’le suprema pāibe",
+   "nā mānile subhajana,\nsādhusaṅge saṅkīrtana,\nnā karile nirjane smaraṇa\nnā uṭhiyā vṛkṣopari,\nṭānāṭāni phala dhari’,\nduṣṭaphala karile arjana",
+   "akaitava kṛṣṇa-prema,\nyena suvimala hema,\nei phala nṛloke durlabha\nkaitave vañcanā-mātra,\nhao āge yogyapātra,\ntabe prema haibe sulabha",
+   "kāme-preme dekha bhāi,\nlakṣaṇete bheda nāi,\ntabu kāma-‘prema’ nāhi haya\ntumi ta’ barile kāma,\nmithyā tāhe ‘prema’-nāma,\nāropile kise śubha haya"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-21": {
+  "bn": [
+   "কেন মন, কামেরে নাচাও প্রেম প্রায়।\nচর্ম্মমাংসময়-কাম,\nজড়সুখ অবিরাম,\nজড় বিষয়েতে সদা ধায়॥",
+   "জীবের স্বরূপ-ধর্ম্ম,\nচিৎস্বরূপে প্রেম-মর্ম্ম,\nতাহার বিষয়মাত্র হরি।\nকাম-আবরণে হায়,\nপ্রেম এবে সুপ্ত-প্রায়,\nপ্রেমে জাগাও কাম দূর করি॥",
+   "শ্রদ্ধা হৈতে সাধুসঙ্গে,\nভজনের ক্রিয়া-রঙ্গে,\nনিষ্ঠা-রুচি-আসক্তি-উদয়।\nআসক্তি হইতে ভাব,\nতাহে প্রেম প্রাদুর্ভাব,\nএই ক্রমে প্রেম উপজয়॥",
+   "ইহাতে যতন যা’র,\nসেই পায় প্রেমসার,\nক্রমত্যাগে প্রেম নাহি জাগে।\nএ-ক্রম-সাধনে ভয়,\nকেন কর’ দুরাশয়,\nকামে প্রেম কভু নাহি লাগে॥",
+   "নাটকাভিনয় প্রায়,\nসকপট প্রেম ভায়,\nতাহে মাত্র ইন্দ্রিয় সন্তোষ।\nইন্দ্রিয়-তোষণ ছার,\nসদা কর’ পরিহার,\nছাড়’ ভাই অপরাধ-দোষ॥"
+  ],
+  "iast": [
+   "kena mana, kāmere nācāo prema prāya\ncarmamāṁsamaya-kāma,\njaḍasukha avirāma,\njaḍa viṣayete sadā dhāya",
+   "jīvera svarūpa-dharma,\ncitsvarūpe prema-marma,\ntāhāra viṣayamātra hari\nkāma-āvaraṇe hāya,\nprema ebe supta-prāya,\npreme jāgāo kāma dūra kari",
+   "śraddhā haite sādhusaṅge,\nbhajanera kriyā-raṅge,\nniṣṭhā-ruci-āsakti-udaya\nāsakti haite bhāva,\ntāhe prema prādurbhāva,\nei krame prema upajaya",
+   "ihāte yatana yā’ra,\nsei pāya premasāra,\nkramatyāge prema nāhi jāge\ne-krama-sādhane bhaya,\nkena kara’ durāśaya,\nkāme prema kabhu nāhi lāge",
+   "nāṭakābhinaya prāya,\nsakapaṭa prema bhāya,\ntāhe mātra indriya santoṣa\nindriya-toṣaṇa chāra,\nsadā kara’ parihāra,\nchāḍa’ bhāi aparādha-doṣa"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-22": {
+  "bn": [
+   "আমি অতি পামর দুর্জ্জন।\nকি করিনু হায় হায়,\nপ্রকৃতির দাসতায়,\nকাটাইনু অমূল্য জীবন॥",
+   "কতদিন গর্ভাবাসে,\nকাটাইনু অনায়াসে,\nবাল্য গেল বালধর্ম্মবশে।\nগ্রাম্য-ধর্ম্মে এ যৌবন,\nমিছে দিনু বিসর্জ্জন,\nবৃদ্ধকাল এল অবশেষে॥",
+   "বিষয়ে নাহিক সুখ,\nভোগশক্তি সুবৈমুখ,\nঅন্ত দন্ত, শরীর অশক্ত।\nজীবন যন্ত্রণাময়,\nমরণেতে সদা ভয়,\nবল কিসে হই অনুরক্ত॥",
+   "ভোগ্যবস্তু-ভোগশক্তি,\nতা’তে ছিল আনুরক্তি,\nযে পর্য্যন্ত ছিল দেহে বল।\nসমস্ত বিগত হ’ল,\nকি লইয়া থাকি বল,\nএবে চিত্ত সদাই চঞ্চল॥",
+   "সামর্থ্য থাকিতে কায়,\nহরি না ভজিনু হায়,\nআসন্ন কালেতে কিবা করি।\nধিক্ মোর এ জীবনে,\nনা সাধিনু নিত্যধনে,\nমিত্র ছাড়ি, ভজিলাম অরি॥"
+  ],
+  "iast": [
+   "āmi ati pāmara durjana\nki karinu hāya hāya,\nprakṛtira dāsatāya,\nkāṭāinu amūlya jīvana",
+   "katadina garbhāvāse,\nkāṭāinu anāyāse,\nbālya gela bāladharmavaśe\ngrāmya-dharme e yauvana,\nmiche dinu visarjana,\nvṛddhakāla ela avaśeṣe",
+   "viṣaye nāhika sukha,\nbhogaśakti suvaimukha,\nanta danta, śarīra aśakta\njīvana yantraṇāmaya,\nmaraṇete sadā bhaya,\nbala kise hai anurakta",
+   "bhogyavastu-bhogaśakti,\ntā’te chila ānurakti,\nye paryanta chila dehe bala\nsamasta vigata ha’la,\nki laiyā thāki bala,\nebe citta sadāi cañcala",
+   "sāmarthya thākite kāya,\nhari nā bhajinu hāya,\nāsanna kālete kibā kari\ndhik mora e jīvane,\nnā sādhinu nityadhane,\nmitra chāḍi, bhajilāma ari"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-23": {
+  "bn": [
+   "সাধু সঙ্গ না হইল হায়।\nগেল দিন অকারণ,\nকরি, অর্থ উপার্জ্জন,\nপরমার্থ রহিল কোথায়॥",
+   "সুবর্ণ করিয়া ত্যাগ,\nতুচ্ছ লোষ্ট্রে অনুরাগ,\nদুর্ভাগার এই ত’ লক্ষণ।\nকৃষ্ণেতর সঙ্গ করি’,\nসাধুজনে পরিহরি’,\nমদগর্বে কাটা’নু জীবন॥",
+   "ভক্তিমুদ্রা-দরশনে,\nহাস্য করিতাম মনে,\nবাতুলতা বলিয়া তাহায়।\nযে সভ্যতা শ্রেষ্ঠ গণি’,\nহারাইনু চিন্তামণি,\nশেষে তাহা রহিল কোথায়?॥",
+   "জ্ঞানের গরিমা বলে,\nভক্তিরূপ সুসম্বলে,\nউপেক্ষিনু স্বার্থ পাশরিয়া।\nদুষ্ট জড়াশ্রিত জ্ঞান,\nএবে হ’ল অন্তর্ধান,\nকর্ম্মভোগে আমাকে রাখিয়া॥",
+   "এবে যদি সাধুজনে,\nকৃপা করি’ এ দুর্জ্জনে,\nদেন ভক্তি-সমুদ্রের বিন্দু।\nতা’ হইলে অনায়াসে,\nমুক্ত হ’য়ে ভবপাশে,\nপার হই এই সংসারসিন্ধু॥"
+  ],
+  "iast": [
+   "sādhu saṅga nā haila hāya\ngela dina akāraṇa,\nkari, artha upārjana,\nparamārtha rahila kothāya",
+   "suvarṇa kariyā tyāga,\ntuccha loṣṭre anurāga,\ndurbhāgāra ei ta’ lakṣaṇa\nkṛṣṇetara saṅga kari’,\nsādhujane parihari’,\nmadagarve kāṭā’nu jīvana",
+   "bhaktimudrā-daraśane,\nhāsya karitāma mane,\nvātulatā baliyā tāhāya\nye sabhyatā śreṣṭha gaṇi’,\nhārāinu cintāmaṇi,\nśeṣe tāhā rahila kothāya?",
+   "jñānera garimā bale,\nbhaktirūpa susambale,\nupekṣinu svārtha pāśariyā\nduṣṭa jaḍāśrita jñāna,\nebe ha’la antardhāna,\nkarmabhoge āmāke rākhiyā",
+   "ebe yadi sādhujane,\nkṛpā kari’ e durjane,\ndena bhakti-samudrera bindu\ntā’ haile anāyāse,\nmukta ha’ye bhavapāśe,\npāra hai ei saṁsārasindhu"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-24": {
+  "bn": [
+   "ওরে মন, কর্ম্মের কুহরে গেল কাল।\nস্বর্গাদি সুখের আশে,\nপড়িলাম কর্ম্ম-ফাঁসে,\nঊর্ণনাভি-সম কর্ম্মজাল॥",
+   "উপবাস-ব্রত ধরি’,\nনানা কায়ক্লেশ করি’,\nভস্মে ঘৃত ঢালিয়া অপার।\nমরিলাম নিজ দোষে,\nজরা-মরণের ফাঁসে,\nহইবারে নারিনু উদ্ধার॥",
+   "বর্ণাশ্রম-ধর্ম্ম যজি’,\nনানা দেবদেবী ভজি’,\nমদগর্বে কাটানু জীবন।\nস্থির না হইল মন,\nনা লভিনু শান্তিধন,\nনা ভজিনু শ্রীকৃষ্ণ-চরণ॥",
+   "ধিক্ মোর এ জীবনে,\nধিক্ মোর এ ধনজনে,\nধিক্ মোর বর্ণ-অভিমান।\nধিক্ মোর কুলমানে,\nধিক্ শাস্ত্র অধ্যয়নে,\nহরিভক্তি না পাইল স্থান॥"
+  ],
+  "iast": [
+   "ore mana, karmera kuhare gela kāla\nsvargādi sukhera āśe,\npaḍilāma karma-phā̃se,\nūrṇanābhi-sama karmajāla",
+   "upavāsa-vrata dhari’,\nnānā kāyakleśa kari’,\nbhasme ghṛta ḍhāliyā apāra\nmarilāma nija doṣe,\njarā-maraṇera phā̃se,\nhaibāre nārinu uddhāra",
+   "varṇāśrama-dharma yaji’,\nnānā devadevī bhaji’,\nmadagarve kāṭānu jīvana\nsthira nā haila mana,\nnā labhinu śāntidhana,\nnā bhajinu śrīkṛṣṇa-caraṇa",
+   "dhik mora e jīvane,\ndhik mora e dhanajane,\ndhik mora varṇa-abhimāna\ndhik mora kulamāne,\ndhik śāstra adhyayane,\nharibhakti nā pāila sthāna"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-25": {
+  "bn": [
+   "ওরে মন, কি বিপদ্ হইল আমার।\nমায়ার দৌরাত্ম্য-জ্বরে,\nবিকার জীবেরে ধরে,\nতাহা হৈতে পাইতে নিস্তার॥",
+   "সাধিনু অদ্বৈত মত,\nযাহে মায়া হয় হত,\nবিষ সেবি’ বিকার কাটিল।\nকিন্তু এ দুর্ভাগ্য মোর,\nবিকার কাটিল ঘোর,\nবিষের জ্বালায় প্রাণ গেল॥",
+   "‘আমি ব্রহ্ম একমাত্র’,\nএ জ্বালায় দহে গাত্র,\nইহার উপায় কিবা ভাই?\nবিকার যে ছিল ভাল,\nঔষধ জঞ্জাল হ’ল,\nঔষধ-ঔষধ কোথা পাই?॥",
+   "মায়াদত্ত-কু-বিচার,\nমায়াবাদ বিষভার,\nএই দুই আপদ-নিবারণ।\nহরিনামামৃত-পান,\nসাধু-বৈদ্য-সুবিধান,\nশ্রীকৃষ্ণচৈতন্য-চরণ॥"
+  ],
+  "iast": [
+   "ore mana, ki vipad haila āmāra\nmāyāra daurātmya-jvare,\nvikāra jīvere dhare,\ntāhā haite pāite nistāra",
+   "sādhinu advaita mata,\nyāhe māyā haya hata,\nviṣa sevi’ vikāra kāṭila\nkintu e durbhāgya mora,\nvikāra kāṭila ghora,\nviṣera jvālāya prāṇa gela",
+   "‘āmi brahma ekamātra’,\ne jvālāya dahe gātra,\nihāra upāya kibā bhāi?\nvikāra ye chila bhāla,\nauṣadha jañjāla ha’la,\nauṣadha-auṣadha kothā pāi?",
+   "māyādatta-ku-vicāra,\nmāyāvāda viṣabhāra,\nei dui āpada-nivāraṇa\nharināmāmṛta-pāna,\nsādhu-vaidya-suvidhāna,\nśrīkṛṣṇacaitanya-caraṇa"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-26": {
+  "bn": [
+   "ওরে মন, ক্লেশ তাপ দেখি যে অশেষ।\nঅবিদ্যা, অস্মিতা আর,\nঅভিনিবেশ দুর্ব্বার,\nরাগ, দ্বেষ—এই পঞ্চ ক্লেশ॥",
+   "অবিদ্যাত্মবিস্মরণ,\nঅস্মিতান্যবিভাবন,\nঅভিনিবেশান্যে গাঢ়মতি।\nঅন্যে প্রীতি রাগান্ধতা,\nবিদ্বেষাত্মাবিশুদ্ধতা,\nপঞ্চ ক্লেশ সদাই দুর্গতি॥",
+   "ভুলিয়া বৈকুণ্ঠতত্ত্ব,\nমায়া-ভোগে সুপ্রমত্ত,\n‘আমি’ ‘আমি’ করিয়া বেড়াই।\n‘এ আমার, সে আমার’,\nএ ভাবনা অনিবার,\nব্যস্ত করে মোর চিত্ত ভাই॥",
+   "এ রোগ-শমনোপায়,\nঅন্বেষিয়া হায় হায়,\nমিলে বৈদ্য সদ্য যমোপম।\n‘আমি ব্রহ্ম মায়াভ্রম’,\nএই ঔষধের ক্রম,\nদেখি’ চিন্তা হইল বিষম॥",
+   "একে ত’ রোগের কষ্ট,\nযমোপম বৈদ্য ভ্রষ্ট,\nএ যন্ত্রণা কিসে যায় মোর।\nশ্রীচৈতন্য দয়াময়,\nকর’ যদি সমাশ্রয়,\nপার হ’বে, এ বিপদ ঘোর॥"
+  ],
+  "iast": [
+   "ore mana, kleśa tāpa dekhi ye aśeṣa\navidyā, asmitā āra,\nabhiniveśa durvāra,\nrāga, dveṣa—ei pañca kleśa",
+   "avidyātmavismaraṇa,\nasmitānyavibhāvana,\nabhiniveśānye gāḍhamati\nanye prīti rāgāndhatā,\nvidveṣātmāviśuddhatā,\npañca kleśa sadāi durgati",
+   "bhuliyā vaikuṇṭhatattva,\nmāyā-bhoge supramatta,\n‘āmi’ ‘āmi’ kariyā beḍāi\n‘e āmāra, se āmāra’,\ne bhāvanā anivāra,\nvyasta kare mora citta bhāi",
+   "e roga-śamanopāya,\nanveṣiyā hāya hāya,\nmile vaidya sadya yamopama\n‘āmi brahma māyābhrama’,\nei auṣadhera krama,\ndekhi’ cintā haila viṣama",
+   "eke ta’ rogera kaṣṭa,\nyamopama vaidya bhraṣṭa,\ne yantraṇā kise yāya mora\nśrīcaitanya dayāmaya,\nkara’ yadi samāśraya,\npāra ha’be, e vipada ghora"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-27": {
+  "bn": [
+   "ওরে মন, ভাল নাহি লাগে এ সংসার।\nজনম মরণ জরা,\nযে সংসারে আছে ভরা,\nতাহে কিবা আছে বল সার॥",
+   "ধন-জন-পরিবার,\nকেহ নহে কভু কা’র,\nকালে মিত্র, অকালে অপর॥",
+   "যাহা রাখিবারে চাই,\nতাহা নাহি থাকে ভাই,\nঅনিত্য সমস্ত বিনশ্বর॥",
+   "আয়ু অতি অল্পদিন,\nক্রমে তাহা হয় ক্ষীণ,\nশমনের নিকট দর্শন।\nরোগ শোক অনিবার,\nচিত্ত করে ছারখার,\nবান্ধব-বিয়োগ দুর্ঘটন॥",
+   "ভাল ক’রে দেখ ভাই,\nঅমিশ্র আনন্দ নাই,\nযে আছে, সে দুঃখের কারণ।\nসে সুখের তরে তবে,\nকেন মায়া-দাস হ’বে,\nহারাইবে পরমার্থ-ধন॥",
+   "ইতিহাস আলোচনে,\nভেবে দেখ নিজ মনে,\nকত আসুরিক দুরাশয়।\nইন্দ্রিয় তর্পণ সার,\nকরি’ কত দুরাচার,\nশেষে লভে মরণ নিশ্চয়॥",
+   "মরণ-সময় তা’রা,\nউপায় হইয়া হারা,\nঅনুতাপ-অনলে জ্বলিল।\nকুক্কুরাদি পশুপ্রায়,\nজীবন কাটায় হায়,\nপরমার্থ কভু না চিন্তিল॥",
+   "এমন বিষয়ে মন,\nকেন থাক অচেতন,\nছাড় ছাড় বিষয়ের আশা।\nশ্রীগুরু-চরণাশ্রয়,\nকর সবে ভব জয়,\nএ দাসের সেই ত’ ভরসা॥"
+  ],
+  "iast": [
+   "ore mana, bhāla nāhi lāge e saṁsāra\njanama maraṇa jarā,\nye saṁsāre āche bharā,\ntāhe kibā āche bala sāra",
+   "dhana-jana-parivāra,\nkeha nahe kabhu kā’ra,\nkāle mitra, akāle apara",
+   "yāhā rākhibāre cāi,\ntāhā nāhi thāke bhāi,\nanitya samasta vinaśvara",
+   "āyu ati alpadina,\nkrame tāhā haya kṣīṇa,\nśamanera nikaṭa darśana\nroga śoka anivāra,\ncitta kare chārakhāra,\nbāndhava-viyoga durghaṭana",
+   "bhāla ka’re dekha bhāi,\namiśra ānanda nāi,\nye āche, se duḥkhera kāraṇa\nse sukhera tare tabe,\nkena māyā-dāsa ha’be,\nhārāibe paramārtha-dhana",
+   "itihāsa ālocane,\nbhebe dekha nija mane,\nkata āsurika durāśaya\nindriya tarpaṇa sāra,\nkari’ kata durācāra,\nśeṣe labhe maraṇa niścaya",
+   "maraṇa-samaya tā’rā,\nupāya haiyā hārā,\nanutāpa-anale jvalila\nkukkurādi paśuprāya,\njīvana kāṭāya hāya,\nparamārtha kabhu nā cintila",
+   "emana viṣaye mana,\nkena thāka acetana,\nchāḍa chāḍa viṣayera āśā\nśrīguru-caraṇāśraya,\nkara sabe bhava jaya,\ne dāsera sei ta’ bharasā"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-28": {
+  "bn": [
+   "ওরে মন, বাড়িবার আশা কেন কর?\nপার্থিব উন্নতি যত,\nশেষে অবনতি তত,\nশান্ত হও মোর বাক্য ধর’॥",
+   "আশার ইয়ত্তা নাই,\nআশা পথ সদা ভাই,\nনৈরাশ্য-কণ্টকে রুদ্ধ আছে।\nবাড়’ যত আশা তত,\nআশা নাহি হয় হত,\nআশা নাহি নিত্যানিত্য বাছে॥",
+   "এক রাজ্য আজ পাও,\nঅন্য রাজ্য কা’ল চাও,\nসর্ব্বরাজ্য কর যদি লাভ।\nতবু আশা নহে শেষ,\nইন্দ্রপদ অবশেষ,\nছাড়ি’ চা’বে ব্রহ্মার প্রভাব॥",
+   "ব্রহ্মত্ব ছাড়িয়া ভাই,\nশিবপদ কিসে পাই,\nএইচিন্তা হবে অবিরত।\nশিবত্ব লভিয়া নর,\nব্রহ্মসাম্য তদন্তর,\nআশা করে শঙ্করানুগত॥",
+   "অতএব আশা-পাশ,\nযাহে হয় সর্ব্বনাশ,\nহৃদয় হইতে রাখ দূরে।\nঅকিঞ্চন-ভাব ল’য়ে,\nচৈতন্য-চরণাশ্রয়ে,\nবাস কর সদা শান্তিপুরে॥"
+  ],
+  "iast": [
+   "ore mana, bāḍibāra āśā kena kara?\npārthiva unnati yata,\nśeṣe avanati tata,\nśānta hao mora vākya dhara’",
+   "āśāra iyattā nāi,\nāśā patha sadā bhāi,\nnairāśya-kaṇṭake ruddha āche\nbāḍa’ yata āśā tata,\nāśā nāhi haya hata,\nāśā nāhi nityānitya bāche",
+   "eka rājya āja pāo,\nanya rājya kā’la cāo,\nsarvarājya kara yadi lābha\ntabu āśā nahe śeṣa,\nindrapada avaśeṣa,\nchāḍi’ cā’be brahmāra prabhāva",
+   "brahmatva chāḍiyā bhāi,\nśivapada kise pāi,\neicintā habe avirata\nśivatva labhiyā nara,\nbrahmasāmya tadantara,\nāśā kare śaṅkarānugata",
+   "ataeva āśā-pāśa,\nyāhe haya sarvanāśa,\nhṛdaya haite rākha dūre\nakiñcana-bhāva la’ye,\ncaitanya-caraṇāśraye,\nvāsa kara sadā śāntipure"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-29": {
+  "bn": [
+   "ওরে মন, ভুক্তি-মুক্তি-স্পৃহা কর’ দূর।\nভোগের নাহিক শেষ,\nতাহে নাহি সুখলেশ,\nনিরানন্দ তাহাতে প্রচুর॥",
+   "ইন্দ্রিয়তর্পণ বই,\nভোগে আর সুখ কই,\nসেও সুখ অভাব-পূরণ।\nযে সুখেতে আছে ভয়,\nতা’কে সুখ বলা নয়,\nতাকে দুঃখ বলে’ বিজ্ঞ-জন॥",
+   "শাস্ত্রে ফলশ্রুতি যত,\nসেই লোভে কতশত,\nমূঢ়জন ভোগ-প্রতি ধায়।\nসে-সব কৈতব জানি’,\nছাড়িয়া বৈষ্ণব-জ্ঞানী,\nমুখ্যফল কৃষ্ণরতি পায়॥",
+   "মুক্তি-বাঞ্ছা দুষ্ট অতি,\nনষ্ট করে’ শিষ্টমতি,\nমুক্তি-স্পৃহা কৈতব-প্রধান।\nতাহা যে ছাড়িতে নারে,\nমায়া নাহি ছাড়ে তা’রে,\nতা’র যত্ন নহে ফলবান্॥",
+   "অতএব স্পৃহাদয়,\nছাড়ি’ শোধ’ এ-হৃদয়,\nনাহি রাখ কামের বাসনা।\nভোগ-মোক্ষ নাহি চাই,\nশ্রীকৃষ্ণ-চরণ পাই,\nবিনোদের এই ত’ সাধনা॥"
+  ],
+  "iast": [
+   "ore mana, bhukti-mukti-spṛhā kara’ dūra\nbhogera nāhika śeṣa,\ntāhe nāhi sukhaleśa,\nnirānanda tāhāte pracura",
+   "indriyatarpaṇa bai,\nbhoge āra sukha kai,\nseo sukha abhāva-pūraṇa\nye sukhete āche bhaya,\ntā’ke sukha balā naya,\ntāke duḥkha bale’ vijña-jana",
+   "śāstre phalaśruti yata,\nsei lobhe kataśata,\nmūḍhajana bhoga-prati dhāya\nse-saba kaitava jāni’,\nchāḍiyā vaiṣṇava-jñānī,\nmukhyaphala kṛṣṇarati pāya",
+   "mukti-vāñchā duṣṭa ati,\nnaṣṭa kare’ śiṣṭamati,\nmukti-spṛhā kaitava-pradhāna\ntāhā ye chāḍite nāre,\nmāyā nāhi chāḍe tā’re,\ntā’ra yatna nahe phalavān",
+   "ataeva spṛhādaya,\nchāḍi’ śodha’ e-hṛdaya,\nnāhi rākha kāmera vāsanā\nbhoga-mokṣa nāhi cāi,\nśrīkṛṣṇa-caraṇa pāi,\nvinodera ei ta’ sādhanā"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-30": {
+  "bn": [
+   "দুর্ল্লভ মানবজন্ম লভিয়া সংসারে।\nকৃষ্ণ না ভজিনু,—দুঃখ কহিব কাহারে?॥",
+   "‘সংসার’ ‘সংসার’ ক’রে মিছে গেল কাল।\nলাভ না হইল কিছু ঘটিল জঞ্জাল॥",
+   "কিসের সংসার এই, ছায়াবাজী প্রায়।\nইহাতে মমতা করি’ বৃথা দিন যায়॥",
+   "এই দেহ পতন হলে কি র’বে আমার।\nকেহ সুখ নাহি দিবে পুত্র-পরিবার॥",
+   "গর্দ্দভের মত আমি করি পরিশ্রম।\nকা’র লাগি’ এত করি না ঘুচিল ভ্রম॥",
+   "দিন যায় মিছা কাজে, নিশা নিদ্রাবশে।\nনাহি ভাবি—মরণ নিকটে আছে ব’সে॥",
+   "ভাল মন্দ খাই, হেরি, পরি, চিন্তাহীন।\nনাহি ভাবি, এ দেহ ছাড়িব কোন্ দিন॥",
+   "দেহ-গেহ-কলত্রাদি-চিন্তা অবিরত।\nজাগিছে হৃদয়ে মোর বুদ্ধি করি’ হত॥",
+   "হায়! হায়! নাহি ভাবি,—অনিত্য এ সব।\nজীবন বিগতে কোথা রহিবে বৈভব?॥",
+   "শ্মশানে শরীর মম পড়িয়া রহিবে।\nবিহঙ্গ পতঙ্গ তায় বিহার করিবে॥",
+   "কুক্কুর শৃগাল সব আনন্দিত হ’য়ে।\nমহোৎসব করিবে আমার দেহ ল’য়ে॥",
+   "যে দেহের এই গতি, তা’র অনুগত।\nসংসার-বৈভব আর বন্ধুজন যত॥",
+   "অতএব মায়ামোহ ছাড়ি’ বুদ্ধিমান্।\nনিত্যতত্ত্ব কৃষ্ণভক্তি করুন সন্ধান॥"
+  ],
+  "iast": [
+   "durlabha mānavajanma labhiyā saṁsāre\nkṛṣṇa nā bhajinu,—duḥkha kahiba kāhāre?",
+   "‘saṁsāra’ ‘saṁsāra’ ka’re miche gela kāla\nlābha nā haila kichu ghaṭila jañjāla",
+   "kisera saṁsāra ei, chāyābājī prāya\nihāte mamatā kari’ vṛthā dina yāya",
+   "ei deha patana hale ki ra’be āmāra\nkeha sukha nāhi dibe putra-parivāra",
+   "gardabhera mata āmi kari pariśrama\nkā’ra lāgi’ eta kari nā ghucila bhrama",
+   "dina yāya michā kāje, niśā nidrāvaśe\nnāhi bhāvi—maraṇa nikaṭe āche ba’se",
+   "bhāla manda khāi, heri, pari, cintāhīna\nnāhi bhāvi, e deha chāḍiba kon dina",
+   "deha-geha-kalatrādi-cintā avirata\njāgiche hṛdaye mora buddhi kari’ hata",
+   "hāya! hāya! nāhi bhāvi,—anitya e saba\njīvana vigate kothā rahibe vaibhava?",
+   "śmaśāne śarīra mama paḍiyā rahibe\nvihaṅga pataṅga tāya vihāra karibe",
+   "kukkura śṛgāla saba ānandita ha’ye\nmahotsava karibe āmāra deha la’ye",
+   "ye dehera ei gati, tā’ra anugata\nsaṁsāra-vaibhava āra bandhujana yata",
+   "ataeva māyāmoha chāḍi’ buddhimān\nnityatattva kṛṣṇabhakti karuna sandhāna"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-31": {
+  "bn": [
+   "শরীরের সুখে, মন, দেহ জলাঞ্জলি।\nএ দেহ তোমার নয়,\nবরঞ্চ এ শত্রু হয়,\nসিদ্ধ-দেহ-সাধন সময়ে।\nসর্ব্বদা ইহার বলে রহিয়াছ বলী॥\nকিন্তু নাহি জান মন,\nএ শরীর অচেতন,\nপ’ড়ে রয় জীবন-বিলয়ে॥",
+   "দেহের সৌন্দর্য্য, বল—নহে চিরদিন।\nঅতএব তাহা ল’য়ে,\nনা থাক গর্ব্বিত হ’য়ে,\nতোমা’ প্রতি এই অনুনয়।\nশুদ্ধজীব সিদ্ধদেহ সদাই নবীন॥\nজড়ীভূত দেহ-যোগ,\nজীবনের কর্ম্মভোগ,\nজীবের পতন যদাশ্রয়॥",
+   "যে পর্য্যন্ত এ দেহেতে জীবের সঙ্গতি।\nচক্ষু, কর্ণ, নাসা, জিহ্বা,\nত্বগাদির জড়স্পৃহা,\nজীবে ল’য়ে ক’রে টানাটানি।\nদেখ, দেখ, ভয়ঙ্কর জীবের দুর্গতি॥\nজীব চায় কৃষ্ণ ভজি,\nদেহ জড়ে যায় মজি’,\nশেষে জীব পাশরে আপনি॥",
+   "আর কেন জীব জড়ে করিবে সমর?\nজড় দেও বিসর্জ্জন,\nশুদ্ধজীব-প্রবোধন,\nসহজসমাধি-যোগে সাধ’।\nক্রমে ক্রমে জড়সত্তা হ’বে অবসর॥\nসিদ্ধদেহ-অনুগত,\nকর’ দেহ জড়াশ্রিত,\nপরমার্থ না হইবে বাধ॥"
+  ],
+  "iast": [
+   "śarīrera sukhe, mana, deha jalāñjali\ne deha tomāra naya,\nvarañca e śatru haya,\nsiddha-deha-sādhana samaye\nsarvadā ihāra bale rahiyācha balī\nkintu nāhi jāna mana,\ne śarīra acetana,\npa’ḍe raya jīvana-vilaye",
+   "dehera saundarya, bala—nahe ciradina\nataeva tāhā la’ye,\nnā thāka garvita ha’ye,\ntomā’ prati ei anunaya\nśuddhajīva siddhadeha sadāi navīna\njaḍībhūta deha-yoga,\njīvanera karmabhoga,\njīvera patana yadāśraya",
+   "ye paryanta e dehete jīvera saṅgati\ncakṣu, karṇa, nāsā, jihvā,\ntvagādira jaḍaspṛhā,\njīve la’ye ka’re ṭānāṭāni\ndekha, dekha, bhayaṅkara jīvera durgati\njīva cāya kṛṣṇa bhaji,\ndeha jaḍe yāya maji’,\nśeṣe jīva pāśare āpani",
+   "āra kena jīva jaḍe karibe samara?\njaḍa deo visarjana,\nśuddhajīva-prabodhana,\nsahajasamādhi-yoge sādha’\nkrame krame jaḍasattā ha’be avasara\nsiddhadeha-anugata,\nkara’ deha jaḍāśrita,\nparamārtha nā haibe bādha"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-32": {
+  "bn": [
+   "ওরে মন, বলি, শুন তত্ত্ব-বিবরণ।\nযাঁহার বিস্মৃতি-জন্য জীবের বন্ধন॥\nতত্ত্ব এক অদ্বিতীয় অতুল্য অপার।\nসেই তত্ত্ব পরব্রহ্ম সর্ব্বসারাৎসার॥",
+   "সেই তত্ত্ব শক্তিমান্ সম্পূর্ণ সুন্দর।\nশক্তি, শক্তিমান্—এক বস্তু নিরন্তর॥\nনিত্যশক্তি নিত্যসর্ব্ব-বিলাস-পোষক।\nবিলাসার্থ বৃন্দাবন, বৈকুণ্ঠ, গোলোক॥",
+   "বিলাসার্থ নাম-ধাম-গুণ-পরিকর।\nদেশ-কাল-পাত্র সব শক্তি অনুচর॥\nশক্তির প্রভাব আর প্রভুর বিলাস।\nপরব্রহ্ম-সহ নিত্য একাত্ম-প্রকাশ॥",
+   "অতএব ব্রহ্ম আগে শক্তি-কার্য্য পরে।\nযে করে, সিদ্ধান্ত, সেই মূর্খ এ সংসারে॥\nপূর্ণচন্দ্র বলিলে কিরণ-সহ জানি।\nঅকিরণ চন্দ্রসত্তা কভু নাহি মানি॥",
+   "ব্রহ্ম আর ব্রহ্মশক্তি-সহ পরিকর।\nসমকাল নিত্য বলি’ মানি অতঃপর॥\nঅখণ্ড বিলাসময় পরব্রহ্ম যেই।\nঅপ্রাকৃত বৃন্দাবনে কৃষ্ণচন্দ্র সেই॥",
+   "সেই সে অদ্বয়তত্ত্ব পরানন্দাকার।\nকৃপায় প্রকট হৈল ভারতে আমার॥\nকৃষ্ণ সে পরমতত্ত্ব প্রকৃতির পর।\nব্রজেতে বিলাস কৃষ্ণ করে’ নিরন্তর॥",
+   "চিদ্ধাম-ভাস্কর কৃষ্ণ, তার জ্যোতির্গত।\nঅনন্ত চিৎকণ জীব তিষ্ঠে অবিরত॥\nসেই জীব প্রেমধর্মী, কৃষ্ণগতপ্রাণ।\nসদা কৃষ্ণাকৃষ্ট, ভক্তিসুধা করে’ পান॥",
+   "নানাভাবমিশ্রিত পিয়া দাস্য-রস।\nকৃষ্ণের অনন্তগুণে সদা থাকে বশ॥\nকৃষ্ণ মাতা, কৃষ্ণ পিতা, কৃষ্ণ সখা, পতি।\nএই সব ভিন্নভাবে কৃষ্ণে করে’ রতি॥",
+   "কৃষ্ণ সে পুরুষ এক, নিত্য বৃন্দাবনে।\nজীবগণ নারীবৃন্দ, রমে কৃষ্ণসনে॥\nসেই ত’ আনন্দ-লীলা যা’র নাই অন্ত।\nঅতএব কৃষ্ণলীলা অখণ্ড অনন্ত॥",
+   "যে সব জীবের ভোগ-বাঞ্ছা উপজিল।\nপুরুষ-ভাবেতে তা’রা জড়ে প্রবেশিল॥\nমায়া-কার্য্য জড়, মায়া—নিত্যশক্তি-ছায়া।\nকৃষ্ণদাসী সেহ সত্য, কারা-কর্ত্রী মায়া॥",
+   "সেই মায়া আদর্শের সমস্ত বিশেষ।\nলইয়া গঠিল বিশ্ব যাহে পূর্ণ ক্লেশ॥\nজীব যদি হইলেন কৃষ্ণ-বহির্মুখ।\nমায়াদেবী তবে তা’রে যাচিলেন সুখ॥",
+   "মায়া-সুখে মত্ত জীব শ্রীকৃষ্ণ ভুলিল।\nসেই সে অবিদ্যা-বশে অস্মিতা জন্মিল॥\nঅস্মিতা হইতে হৈল মায়াভিনিবেশ।\nতাহা হইতে জড়গত রাগ আর দ্বেষ॥",
+   "এইরূপে জীব কর্ম্মচক্রে প্রবেশিয়া।\nউচ্চাবচ-গতিক্রমে ফিরেন ভ্রমিয়া॥\nকোথা সে বৈকুণ্ঠানন্দ, শ্রীকৃষ্ণ-বিলাস।\nকোথা মায়াগত সুখ, দুঃখ, সর্ব্বনাশ॥",
+   "চিত্তত্ত্ব হইয়া জীবের মায়াভিরমণ।\nঅতি তুচ্ছ জুগুপ্সিত অনন্ত পতন॥\nমায়িক দেহের ভাবাভাবে দাস্য করি’।\nপরতত্ত্ব জীবের কি কষ্ট আহা মরি॥",
+   "ভ্রমিতে ভ্রমিতে যদি সাধুসঙ্গ হয়।\nপুনরায় গুপ্ত নিত্যধর্ম্মের উদয়॥\nসাধুসঙ্গে কৃষ্ণকথা হয় আলোচন।\nপূর্ব্বভাব উদি’ কাটে মায়ার বন্ধন॥",
+   "কৃষ্ণ-প্রতি জীব যবে করেন ঈক্ষণ।\nবিদ্যা-রূপা মায়া করে’ বন্ধন ছেদন॥\nমায়িক জগতে বিদ্যা নিত্য-বৃন্দাবন।\nজীবের সাধন-জন্য করে’ বিভাবন॥",
+   "সেই বৃন্দাবনে জীব ভাবাবিষ্ট হ’য়ে।\nনিত্য-সেবা লাভ করে চৈতন্য-আশ্রয়ে॥\nপ্রকটিত লীলা আর গোলোক-বিলাস।\nএক তত্ত্ব, ভিন্ন নয়, দ্বিবিধ প্রকাশ॥",
+   "নিত্যলীলা নিত্যদাসগণের নিলয়।\nএ প্রকট-লীলা বদ্ধজীবের আশ্রয়॥\nঅতএব বৃন্দাবন জীবের আবাস।\nঅসার সংসারে নিত্যতত্ত্বের প্রকাশ॥",
+   "বৃন্দাবন-লীলা জীব করহ আশ্রয়।\nআত্মগত রতি-তত্ত্ব যাহে নিত্য হয়॥\nজড়রতি-খদ্যোতের আলোক অধম।\nআত্মরতি-সূর্য্যোদয়ে হয় উপশম॥",
+   "জড়রতিগত যত শুভাশুভ কর্ম্ম।\nজীবের সম্বন্ধে সব ঔপাধিক ধর্ম্ম॥\nজড়রতি হৈতে লোক-ভোগ অবিরত।\nজড়রতি ঐশ্বর্য্যের সদা অনুগত॥",
+   "জড়রতি, জড়দেহ প্রভু-সম ভায়।\nমায়িক বিষয়-সুখে জীবকে নাচায়॥\nকভু তা’রে ল’য়ে যায় ব্রহ্মলোক যথা।\nকভু তা’রে শিক্ষা দেয় যোগৈশ্বর্য্য-কথা॥",
+   "যোগৈশ্বর্য্য, ভোগৈশ্বর্য্য—সকলি সভয়।\nবৃন্দাবনে আত্মরতি জীবের অভয়॥\nশ্রীকৃষ্ণ-বিমুখ জন ঐশ্বর্য্যের আশে।\nমায়িক জড়ীয় সুখে বদ্ধ মায়া-পাশে॥",
+   "অকিঞ্চন আত্মরত কৃষ্ণরতিসার।\nজানি’ ভুক্তি মুক্তি-আশা করে’ পরিহার॥\nসংসারে জীবন-যাত্রা অনায়াসে করি’।\nনিত্য-দেহে নিত্য সেবে আত্মপ্রদ হরি॥",
+   "বর্ণমদ, বলমদ, রূপমদ যত।\nবিসর্জ্জন দিয়া ভক্তিপথে হন রত॥\nআশ্রমাদি বিধানেতে রাগদ্বেষহীন।\nএকমাত্র কৃষ্ণভক্তি জানি’ সমীচীন॥",
+   "সাধুগণ সঙ্গে সদা হরিলীলা-রসে।\nযাপন করেন কাল নিত্যধর্ম্মবশে॥\nজীবন-যাত্রার জন্য বৈদিক-বিধান।\nরাগ-দ্বেষ বিসর্জ্জিয়া করেন সম্মান॥",
+   "সামান্য বৈদিকধর্ম্ম অর্থফলপ্রদ।\nঅর্থ হইতে কাম-লাভ মূঢ়ের সম্পদ॥\nসেই ধর্ম্ম, সেই অর্থ, সেই কাম যত।\nস্বীকার করেন দিন-যাপনের মত॥",
+   "তাহাতে জীবনযাত্রা করেন নির্ব্বাহ।\nজীবনের অর্থ—কৃষ্ণভক্তির প্রবাহ॥\nঅতএব লিঙ্গহীন সদা সাধুজন।\nদ্বন্দ্বাতীত হ’য়ে করেন শ্রীকৃষ্ণ-ভজন॥",
+   "জ্ঞানের প্রয়াসে কাল না করি’ যাপন।\nভক্তিবলে নিত্যজ্ঞান করেন সাধন॥\nযথা তথা বাস করি’, যে-সে বস্ত্র পরি’।\nসুলব্ধ-ভোজনদ্বারা দেহ রক্ষা করি’॥",
+   "কৃষ্ণভক্ত কৃষ্ণসেবা-আনন্দে মাতিয়া।\nসদা কৃষ্ণপ্রেমরসে ফিরেন গাহিয়া॥\nনবদ্বীপে শ্রীচৈতন্য-প্রভু অবতার।\nভকতিবিনোদ গায় কৃপায় তাঁহার॥"
+  ],
+  "iast": [
+   "ore mana, bali, śuna tattva-vivaraṇa\nyā̃hāra vismṛti-janya jīvera bandhana\ntattva eka advitīya atulya apāra\nsei tattva parabrahma sarvasārātsāra",
+   "sei tattva śaktimān sampūrṇa sundara\nśakti, śaktimān—eka vastu nirantara\nnityaśakti nityasarva-vilāsa-poṣaka\nvilāsārtha vṛndāvana, vaikuṇṭha, goloka",
+   "vilāsārtha nāma-dhāma-guṇa-parikara\ndeśa-kāla-pātra saba śakti anucara\nśaktira prabhāva āra prabhura vilāsa\nparabrahma-saha nitya ekātma-prakāśa",
+   "ataeva brahma āge śakti-kārya pare\nye kare, siddhānta, sei mūrkha e saṁsāre\npūrṇacandra balile kiraṇa-saha jāni\nakiraṇa candrasattā kabhu nāhi māni",
+   "brahma āra brahmaśakti-saha parikara\nsamakāla nitya bali’ māni ataḥpara\nakhaṇḍa vilāsamaya parabrahma yei\naprākṛta vṛndāvane kṛṣṇacandra sei",
+   "sei se advayatattva parānandākāra\nkṛpāya prakaṭa haila bhārate āmāra\nkṛṣṇa se paramatattva prakṛtira para\nvrajete vilāsa kṛṣṇa kare’ nirantara",
+   "ciddhāma-bhāskara kṛṣṇa, tāra jyotirgata\nananta citkaṇa jīva tiṣṭhe avirata\nsei jīva premadharmī, kṛṣṇagataprāṇa\nsadā kṛṣṇākṛṣṭa, bhaktisudhā kare’ pāna",
+   "nānābhāvamiśrita piyā dāsya-rasa\nkṛṣṇera anantaguṇe sadā thāke vaśa\nkṛṣṇa mātā, kṛṣṇa pitā, kṛṣṇa sakhā, pati\nei saba bhinnabhāve kṛṣṇe kare’ rati",
+   "kṛṣṇa se puruṣa eka, nitya vṛndāvane\njīvagaṇa nārīvṛnda, rame kṛṣṇasane\nsei ta’ ānanda-līlā yā’ra nāi anta\nataeva kṛṣṇalīlā akhaṇḍa ananta",
+   "ye saba jīvera bhoga-vāñchā upajila\npuruṣa-bhāvete tā’rā jaḍe praveśila\nmāyā-kārya jaḍa, māyā—nityaśakti-chāyā\nkṛṣṇadāsī seha satya, kārā-kartrī māyā",
+   "sei māyā ādarśera samasta viśeṣa\nlaiyā gaṭhila viśva yāhe pūrṇa kleśa\njīva yadi hailena kṛṣṇa-bahirmukha\nmāyādevī tabe tā’re yācilena sukha",
+   "māyā-sukhe matta jīva śrīkṛṣṇa bhulila\nsei se avidyā-vaśe asmitā janmila\nasmitā haite haila māyābhiniveśa\ntāhā haite jaḍagata rāga āra dveṣa",
+   "eirūpe jīva karmacakre praveśiyā\nuccāvaca-gatikrame phirena bhramiyā\nkothā se vaikuṇṭhānanda, śrīkṛṣṇa-vilāsa\nkothā māyāgata sukha, duḥkha, sarvanāśa",
+   "cittattva haiyā jīvera māyābhiramaṇa\nati tuccha jugupsita ananta patana\nmāyika dehera bhāvābhāve dāsya kari’\nparatattva jīvera ki kaṣṭa āhā mari",
+   "bhramite bhramite yadi sādhusaṅga haya\npunarāya gupta nityadharmera udaya\nsādhusaṅge kṛṣṇakathā haya ālocana\npūrvabhāva udi’ kāṭe māyāra bandhana",
+   "kṛṣṇa-prati jīva yabe karena īkṣaṇa\nvidyā-rūpā māyā kare’ bandhana chedana\nmāyika jagate vidyā nitya-vṛndāvana\njīvera sādhana-janya kare’ vibhāvana",
+   "sei vṛndāvane jīva bhāvāviṣṭa ha’ye\nnitya-sevā lābha kare caitanya-āśraye\nprakaṭita līlā āra goloka-vilāsa\neka tattva, bhinna naya, dvividha prakāśa",
+   "nityalīlā nityadāsagaṇera nilaya\ne prakaṭa-līlā baddhajīvera āśraya\nataeva vṛndāvana jīvera āvāsa\nasāra saṁsāre nityatattvera prakāśa",
+   "vṛndāvana-līlā jīva karaha āśraya\nātmagata rati-tattva yāhe nitya haya\njaḍarati-khadyotera āloka adhama\nātmarati-sūryodaye haya upaśama",
+   "jaḍaratigata yata śubhāśubha karma\njīvera sambandhe saba aupādhika dharma\njaḍarati haite loka-bhoga avirata\njaḍarati aiśvaryera sadā anugata",
+   "jaḍarati, jaḍadeha prabhu-sama bhāya\nmāyika viṣaya-sukhe jīvake nācāya\nkabhu tā’re la’ye yāya brahmaloka yathā\nkabhu tā’re śikṣā deya yogaiśvarya-kathā",
+   "yogaiśvarya, bhogaiśvarya—sakali sabhaya\nvṛndāvane ātmarati jīvera abhaya\nśrīkṛṣṇa-vimukha jana aiśvaryera āśe\nmāyika jaḍīya sukhe baddha māyā-pāśe",
+   "akiñcana ātmarata kṛṣṇaratisāra\njāni’ bhukti mukti-āśā kare’ parihāra\nsaṁsāre jīvana-yātrā anāyāse kari’\nnitya-dehe nitya seve ātmaprada hari",
+   "varṇamada, balamada, rūpamada yata\nvisarjana diyā bhaktipathe hana rata\nāśramādi vidhānete rāgadveṣahīna\nekamātra kṛṣṇabhakti jāni’ samīcīna",
+   "sādhugaṇa saṅge sadā harilīlā-rase\nyāpana karena kāla nityadharmavaśe\njīvana-yātrāra janya vaidika-vidhāna\nrāga-dveṣa visarjiyā karena sammāna",
+   "sāmānya vaidikadharma arthaphalaprada\nartha haite kāma-lābha mūḍhera sampada\nsei dharma, sei artha, sei kāma yata\nsvīkāra karena dina-yāpanera mata",
+   "tāhāte jīvanayātrā karena nirvāha\njīvanera artha—kṛṣṇabhaktira pravāha\nataeva liṅgahīna sadā sādhujana\ndvandvātīta ha’ye karena śrīkṛṣṇa-bhajana",
+   "jñānera prayāse kāla nā kari’ yāpana\nbhaktibale nityajñāna karena sādhana\nyathā tathā vāsa kari’, ye-se vastra pari’\nsulabdha-bhojanadvārā deha rakṣā kari’",
+   "kṛṣṇabhakta kṛṣṇasevā-ānande mātiyā\nsadā kṛṣṇapremarase phirena gāhiyā\nnavadvīpe śrīcaitanya-prabhu avatāra\nbhakativinoda gāya kṛpāya tā̃hāra"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-33": {
+  "bn": [
+   "অপূর্ব্ব বৈষ্ণব-তত্ত্ব! আত্মার আনন্দ-\nপ্রস্রবণ! নাহি যা’র তুলনা সংসারে।\nস্বধর্ম্ম বলিয়া যা’র আছে পরিচয়\nএ জগতে! এ তত্ত্বের শুন বিবরণ।",
+   "পরব্রহ্ম সনাতন আনন্দ-স্বরূপ,\nনিত্যকাল রস-রূপ, রসের আধার—\nপরাৎপর, অদ্বিতীয়, অনন্ত, অপার!\nতথাপি স্বরূপতত্ত্ব, শক্তি, শক্তিমান্,\nলীলারস-পরকাষ্ঠা, আশ্রয়-স্বরূপ।",
+   "তর্ক কি সে তত্ত্ব কভু স্পর্শিবারে পারে?\nরসতত্ত্ব-সুগম্ভীর! সমাধি-আশ্রয়ে\nউপলব্ধ! আহা মরি, সমাধি কি ধন!!",
+   "সমাধিস্থ হ’য়ে দেখ, সুস্থির অন্তরে,\nহে সাধক! রসতত্ত্ব অখণ্ড আনন্দ,\nকিন্তু তাহে আস্বাদক-আস্বাদ্য-বিধান,\nনিত্যধর্ম্ম অনুস্যূত! অদ্বিতীয় প্রভু,\nআস্বাদক কৃষ্ণরূপ,—আস্বাদ্য রাধিকা,\nদ্বৈতানন্দ! পরানন্দ-পীঠ বৃন্দাবন!",
+   "প্রাকৃত জগতে যাঁ’র প্রকাশ-বিশেষ,\nযোগমায়া প্রকাশিতা! তাঁহার আশ্রয়ে\nলভিছে সাধকবৃন্দ নিত্য প্রেমতত্ত্ব—\nআদর্শ, যাহার নাম বিকুণ্ঠ-কল্যাণ!!",
+   "যদি চাহ নিত্যানন্দ প্রবাহ সেবিতে\nঅবিরত, গুরুপাদাশ্রয় কর জীব।\nনীরস ভজন সমুদয় পরিহরি,—\nব্রহ্মচিন্তা আদি যত, সদা সাধ’ রতি,\nকুসুমিত বৃন্দাবনে শ্রীরাসমণ্ডলে।",
+   "পুরুষত্ব-অহঙ্কার নিতান্ত দুর্ব্বল\nতব! তুমি শুদ্ধ জীব! আস্বাদ্য স্বজন,\nশ্রীরাধিকার নিত্যসখী! পরানন্দরস\nঅনুভবি’! মায়াভোগ তোমার পতন!!"
+  ],
+  "iast": [
+   "apūrva vaiṣṇava-tattva! ātmāra ānanda-\nprasravaṇa! nāhi yā’ra tulanā saṁsāre\nsvadharma baliyā yā’ra āche paricaya\ne jagate! e tattvera śuna vivaraṇa",
+   "parabrahma sanātana ānanda-svarūpa,\nnityakāla rasa-rūpa, rasera ādhāra—\nparātpara, advitīya, ananta, apāra!\ntathāpi svarūpatattva, śakti, śaktimān,\nlīlārasa-parakāṣṭhā, āśraya-svarūpa",
+   "tarka ki se tattva kabhu sparśibāre pāre?\nrasatattva-sugambhīra! samādhi-āśraye\nupalabdha! āhā mari, samādhi ki dhana!!",
+   "samādhistha ha’ye dekha, susthira antare,\nhe sādhaka! rasatattva akhaṇḍa ānanda,\nkintu tāhe āsvādaka-āsvādya-vidhāna,\nnityadharma anusyūta! advitīya prabhu,\nāsvādaka kṛṣṇarūpa,—āsvādya rādhikā,\ndvaitānanda! parānanda-pīṭha vṛndāvana!",
+   "prākṛta jagate yā̃’ra prakāśa-viśeṣa,\nyogamāyā prakāśitā! tā̃hāra āśraye\nlabhiche sādhakavṛnda nitya prematattva—\nādarśa, yāhāra nāma vikuṇṭha-kalyāṇa!!",
+   "yadi cāha nityānanda pravāha sevite\navirata, gurupādāśraya kara jīva\nnīrasa bhajana samudaya parihari,—\nbrahmacintā ādi yata, sadā sādha’ rati,\nkusumita vṛndāvane śrīrāsamaṇḍale",
+   "puruṣatva-ahaṅkāra nitānta durbala\ntava! tumi śuddha jīva! āsvādya svajana,\nśrīrādhikāra nityasakhī! parānandarasa\nanubhavi’! māyābhoga tomāra patana!!"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-34": {
+  "bn": [
+   "চিজ্জড়ের দ্বৈত যিনি করেন স্থাপন\nজড়ীয় কুতর্কবলে হায়!\nভ্রমজাল তা’র বুদ্ধি করে আচ্ছাদন,\nবিজ্ঞান আলোক নাহি তায়॥",
+   "চিত্তত্ত্বে আদর্শ বলি’ জানে যেই জনে\nজড়ে অনুকৃতি বলি’ মানি’।\nতাহার বিজ্ঞান শুদ্ধ রহস্য সাধনে\nসমর্থ বলিয়া আমি জানি॥",
+   "অতএব এ জগতে যাহা লক্ষ্য হয়\nবৈকুণ্ঠের জড় অনুকৃতি।\nনির্দোষ বৈকুণ্ঠগত-সত্তা সমুদয়\nসদোষ জড়ীয় পরিমিতি॥",
+   "বৈকুণ্ঠ-নিলয়ে যেই অপ্রাকৃত রতি\nসুমধুর মহাভাবাবধি।\nতা’র তুচ্ছ অনুকৃতি পুরুষ-প্রকৃতি\nসঙ্গসুখ-সংক্লেশ জলধি॥",
+   "অপ্রাকৃত সিদ্ধদেহ করিয়া আশ্রয়\nসহজসমাধি যোগবলে।\nসাধক প্রকৃতিভাবে শ্রীনন্দ-তনয়\nভজেন সর্ব্বদা কৌতূহলে॥"
+  ],
+  "iast": [
+   "cijjaḍera dvaita yini karena sthāpana\njaḍīya kutarkabale hāya!\nbhramajāla tā’ra buddhi kare ācchādana,\nvijñāna āloka nāhi tāya",
+   "cittattve ādarśa bali’ jāne yei jane\njaḍe anukṛti bali’ māni’\ntāhāra vijñāna śuddha rahasya sādhane\nsamartha baliyā āmi jāni",
+   "ataeva e jagate yāhā lakṣya haya\nvaikuṇṭhera jaḍa anukṛti\nnirdoṣa vaikuṇṭhagata-sattā samudaya\nsadoṣa jaḍīya parimiti",
+   "vaikuṇṭha-nilaye yei aprākṛta rati\nsumadhura mahābhāvāvadhi\ntā’ra tuccha anukṛti puruṣa-prakṛti\nsaṅgasukha-saṁkleśa jaladhi",
+   "aprākṛta siddhadeha kariyā āśraya\nsahajasamādhi yogabale\nsādhaka prakṛtibhāve śrīnanda-tanaya\nbhajena sarvadā kautūhale"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-35": {
+  "bn": [
+   "‘জীবন সমাপ্তি কালে করিব ভজন,\nএবে করি গৃহসুখ।’\nকখন একথা নাহি বলে বিজ্ঞজন,\nএ দেহ পতনোন্মুখ॥",
+   "আজি বা শতেক বর্ষে অবশ্য মরণ,\nনিশ্চিন্ত না থাক ভাই।\nযত শীঘ্র পার ভজ শ্রীকৃষ্ণ-চরণ,\nজীবনের ঠিক নাই॥",
+   "সংসার নির্ব্বাহ করি’ যা’ব আমি বৃন্দাবন,\nঋণত্রয় শোধিবারে করিতেছি সুযতন,\nএ আশায় নাহি প্রয়োজন।\nএমন দুরাশা বশে, যা’বে প্রাণ অবশেষে,\nনা হইবে দীনবন্ধু-চরণ-সেবন॥",
+   "যদি সুমঙ্গল চাও, সদা কৃষ্ণনাম গাও,\nগৃহে থাক, বনে থাক, ইথে তর্ক অকারণ॥"
+  ],
+  "iast": [
+   "‘jīvana samāpti kāle kariba bhajana,\nebe kari gṛhasukha’\nkakhana ekathā nāhi bale vijñajana,\ne deha patanonmukha",
+   "āji bā śateka varṣe avaśya maraṇa,\nniścinta nā thāka bhāi\nyata śīghra pāra bhaja śrīkṛṣṇa-caraṇa,\njīvanera ṭhika nāi",
+   "saṁsāra nirvāha kari’ yā’ba āmi vṛndāvana,\nṛṇatraya śodhibāre karitechi suyatana,\ne āśāya nāhi prayojana\nemana durāśā vaśe, yā’be prāṇa avaśeṣe,\nnā haibe dīnabandhu-caraṇa-sevana",
+   "yadi sumaṅgala cāo, sadā kṛṣṇanāma gāo,\ngṛhe thāka, vane thāka, ithe tarka akāraṇa"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-36": {
+  "bn": [
+   "কবে শ্রীচৈতন্য মোরে করিবেন দয়া।\nকবে আমি পাইব বৈষ্ণব-পদ-ছায়া॥\nকবে আমি ছাড়িব এ বিষয়াভিমান।\nকবে বিষ্ণুজনে আমি করিব সম্মান॥",
+   "গলবস্ত্র কৃতাঞ্জলি বৈষ্ণব-নিকটে।\nদন্তে তৃণ করি’ দাঁড়াইব নিষ্কপটে॥\nকাঁদিয়া কাঁদিয়া জানাইব দুঃখগ্রাম।\nসংসার অনল হৈতে মাগিব বিশ্রাম॥",
+   "শুনিয়া আমার দুঃখ বৈষ্ণব ঠাকুর।\nআমা লাগি’ কৃষ্ণে আবেদিবেন প্রচুর॥\nবৈষ্ণবের আবেদনে কৃষ্ণ দয়াময়।\nএ হেন পামর প্রতি হ’বেন সদয়॥",
+   "বিনোদের নিবেদন বৈষ্ণব-চরণে।\nকৃপা করি’ সঙ্গে লহ এই অকিঞ্চনে॥"
+  ],
+  "iast": [
+   "kabe śrīcaitanya more karibena dayā\nkabe āmi pāiba vaiṣṇava-pada-chāyā\nkabe āmi chāḍiba e viṣayābhimāna\nkabe viṣṇujane āmi kariba sammāna",
+   "galavastra kṛtāñjali vaiṣṇava-nikaṭe\ndante tṛṇa kari’ dā̃ḍāiba niṣkapaṭe\nkā̃diyā kā̃diyā jānāiba duḥkhagrāma\nsaṁsāra anala haite māgiba viśrāma",
+   "śuniyā āmāra duḥkha vaiṣṇava ṭhākura\nāmā lāgi’ kṛṣṇe āvedibena pracura\nvaiṣṇavera āvedane kṛṣṇa dayāmaya\ne hena pāmara prati ha’vena sadaya",
+   "vinodera nivedana vaiṣṇava-caraṇe\nkṛpā kari’ saṅge laha ei akiñcane"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-37": {
+  "bn": [
+   "আমি ত’ দুর্জ্জন অতি সদা দুরাচার।\nকোটি কোটি জন্মে মোর নাহিক উদ্ধার॥\nএ হেন দয়ালু কেবা এ জগতে আছে।\nএমত পামরে উদ্ধারিয়া ল’বে কাছে॥",
+   "শুনিয়াছি শ্রীচৈতন্য পতিতপাবন।\nঅনন্ত-পাতকী জনে করিলা মোচন॥\nএমত দয়ার সিন্ধু কৃপা বিতরিয়া।\nকবে উদ্ধারিবে মোরে শ্রীচরণ দিয়া॥",
+   "এইবার বুঝা যা’বে করুণা তোমার।\nযদি এ পামর জনে করিবে উদ্ধার॥\nকর্ম্ম নাই, জ্ঞান নাই, কৃষ্ণভক্তি নাই।\nতবে বল কিরূপে ও শ্রীচরণ পাই॥",
+   "ভরসা আমার মাত্র করুণা তোমার।\nঅহৈতুকী সে করুণা বেদের বিচার॥\nতুমি ত’ পবিত্র পদ, আমি দুরাশয়।\nকেমনে তোমার পদে পাইব আশ্রয়?॥",
+   "কাঁদিয়া কাঁদিয়া বলে’ এ পতিত ছার।\nপতিতপাবন নাম প্রসিদ্ধ তোমার॥"
+  ],
+  "iast": [
+   "āmi ta’ durjana ati sadā durācāra\nkoṭi koṭi janme mora nāhika uddhāra\ne hena dayālu kebā e jagate āche\nemata pāmare uddhāriyā la’be kāche",
+   "śuniyāchi śrīcaitanya patitapāvana\nananta-pātakī jane karilā mocana\nemata dayāra sindhu kṛpā vitariyā\nkabe uddhāribe more śrīcaraṇa diyā",
+   "eibāra bujhā yā’be karuṇā tomāra\nyadi e pāmara jane karibe uddhāra\nkarma nāi, jñāna nāi, kṛṣṇabhakti nāi\ntabe bala kirūpe o śrīcaraṇa pāi",
+   "bharasā āmāra mātra karuṇā tomāra\nahaitukī se karuṇā vedera vicāra\ntumi ta’ pavitra pada, āmi durāśaya\nkemane tomāra pade pāiba āśraya?",
+   "kā̃diyā kā̃diyā bale’ e patita chāra\npatitapāvana nāma prasiddha tomāra"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-38": {
+  "bn": [
+   "ভবার্ণবে প’ড়ে মোর আকুল পরাণ।\nকিসে কূল পা’ব তা’র না পাই সন্ধান॥\nনা আছে করম-বল, নাহি জ্ঞান-বল।\nযাগ-যোগ-তপোধর্ম্ম—না আছে সম্বল॥",
+   "নিতান্ত দুর্ব্বল আমি না জানি সাঁতার।\nএ বিপদে কে আমারে করিবে উদ্ধার?॥\nবিষয়-কুম্ভীর তাহে ভীষণ-দর্শন।\nকামের তরঙ্গ সদা করে’ উত্তেজন॥",
+   "প্রাক্তন-বায়ুর বেগ সহিতে না পারি।\nকাঁদিয়া অস্থির মন, না দেখি কাণ্ডারী॥\nওগো শ্রীজাহ্নবা দেবী! এ দাসে করুণা।\nকর আজি নিজগুণে ঘুচাও যন্ত্রণা॥",
+   "তোমার চরণ-তরী করিয়া আশ্রয়।\nভবার্ণব পার হ’ব ক’রেছি নিশ্চয়॥\nতুমি নিত্যানন্দ-শক্তি, কৃষ্ণভক্তি-গুরু।\nএ দাসে করহ দান পদ, কল্পতরু॥",
+   "কত কত পামরেরে ক’রেছ উদ্ধার।\nতোমার চরণে আজ এ কাঙ্গাল ছার॥"
+  ],
+  "iast": [
+   "bhavārṇave pa’ḍe mora ākula parāṇa\nkise kūla pā’ba tā’ra nā pāi sandhāna\nnā āche karama-bala, nāhi jñāna-bala\nyāga-yoga-tapodharma—nā āche sambala",
+   "nitānta durbala āmi nā jāni sā̃tāra\ne vipade ke āmāre karibe uddhāra?\nviṣaya-kumbhīra tāhe bhīṣaṇa-darśana\nkāmera taraṅga sadā kare’ uttejana",
+   "prāktana-vāyura vega sahite nā pāri\nkā̃diyā asthira mana, nā dekhi kāṇḍārī\nogo śrījāhnavā devī! e dāse karuṇā\nkara āji nijaguṇe ghucāo yantraṇā",
+   "tomāra caraṇa-tarī kariyā āśraya\nbhavārṇava pāra ha’ba ka’rechi niścaya\ntumi nityānanda-śakti, kṛṣṇabhakti-guru\ne dāse karaha dāna pada, kalpataru",
+   "kata kata pāmarere ka’recha uddhāra\ntomāra caraṇe āja e kāṅgāla chāra"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-39": {
+  "bn": [
+   "বিষয়-বাসনারূপ চিত্তের বিকার।\nআমার হৃদয়ে ভোগ করে অনিবার॥\nকত যে যতন আমি করিলাম হায়।\nনা গেল বিকার, বুঝি শেষে প্রাণ যায়॥",
+   "এ ঘোর বিকার মোরে করিল অস্থির।\nশান্তি না পাইল স্থান, অন্তর অধীর॥\nশ্রীরূপ গোস্বামী মোরে কৃপা বিতরিয়া।\nউদ্ধারিবে কবে যুক্ত বৈরাগ্য অর্পিয়া॥",
+   "কবে সনাতন মোরে ছাড়ায়ে বিষয়।\nনিত্যানন্দে সমর্পিবে হইয়া সদয়॥\nশ্রীজীব গোস্বামী কবে সিদ্ধান্ত-সলিলে।\nনিবাইবে তর্কানল, চিত্ত যাহে জ্বলে॥",
+   "শ্রীচৈতন্য-নাম শু’নে উদিবে পুলক।\nরাধাকৃষ্ণামৃত-পানে হইবে অশোক॥\nকাঙ্গালের সুকাঙ্গাল দুর্জ্জন এ জন।\nবৈষ্ণব-চরণাশ্রয় যাচে অকিঞ্চন॥"
+  ],
+  "iast": [
+   "viṣaya-vāsanārūpa cittera vikāra\nāmāra hṛdaye bhoga kare anivāra\nkata ye yatana āmi karilāma hāya\nnā gela vikāra, bujhi śeṣe prāṇa yāya",
+   "e ghora vikāra more karila asthira\nśānti nā pāila sthāna, antara adhīra\nśrīrūpa gosvāmī more kṛpā vitariyā\nuddhāribe kabe yukta vairāgya arpiyā",
+   "kabe sanātana more chāḍāye viṣaya\nnityānande samarpibe haiyā sadaya\nśrījīva gosvāmī kabe siddhānta-salile\nnibāibe tarkānala, citta yāhe jvale",
+   "śrīcaitanya-nāma śu’ne udibe pulaka\nrādhākṛṣṇāmṛta-pāne haibe aśoka\nkāṅgālera sukāṅgāla durjana e jana\nvaiṣṇava-caraṇāśraya yāce akiñcana"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-40": {
+  "bn": [
+   "আমার সমান হীন নাহি এ সংসারে।\nঅস্থির হ’য়েছি পড়ি’ ভব-পারাবারে॥\nকুলদেবী যোগমায়া মোরে কৃপা করি’।\nআবরণ সম্বরিবে কবে বিশ্বোদরী॥",
+   "শুনেছি আগমে-বেদে মহিমা তোমার।\nশ্রীকৃষ্ণ বিমুখে বাঁধি’ করাও সংসার॥\nশ্রীকৃষ্ণ-সাম্মুখ্য যা’র ভাগ্যক্রমে হয়।\nতা’রে মুক্তি দিয়া কর অশোক অভয়॥",
+   "এ দাসে জননি! করি’ অকৈতব দয়া।\nবৃন্দাবনে দেহ’ স্থান, তুমি যোগমায়া॥\nতোমাকে লঙ্ঘিয়া কোথা জীবে কৃষ্ণ পায়!\nকৃষ্ণ রাস প্রকটিল তোমার কৃপায়॥",
+   "তুমি কৃষ্ণ-অনুচরী জগৎ-জননী।\nতুমি দেখাইলে মোরে কৃষ্ণচিন্তামণি॥\nনিষ্কপট হ’য়ে মাতা চাও মোরে পানে।\nবৈষ্ণবে বিশ্বাস বৃদ্ধি হ’ক প্রতিক্ষণে॥",
+   "বৈষ্ণব-চরণ বিনা ভব পারাবার।\nভকতিবিনোদ নারে হইবারে পার॥"
+  ],
+  "iast": [
+   "āmāra samāna hīna nāhi e saṁsāre\nasthira ha’yechi paḍi’ bhava-pārāvāre\nkuladevī yogamāyā more kṛpā kari’\nāvaraṇa sambaribe kabe viśvodarī",
+   "śunechi āgame-vede mahimā tomāra\nśrīkṛṣṇa vimukhe bā̃dhi’ karāo saṁsāra\nśrīkṛṣṇa-sāmmukhya yā’ra bhāgyakrame haya\ntā’re mukti diyā kara aśoka abhaya",
+   "e dāse janani! kari’ akaitava dayā\nvṛndāvane deha’ sthāna, tumi yogamāyā\ntomāke laṅghiyā kothā jīve kṛṣṇa pāya!\nkṛṣṇa rāsa prakaṭila tomāra kṛpāya",
+   "tumi kṛṣṇa-anucarī jagat-jananī\ntumi dekhāile more kṛṣṇacintāmaṇi\nniṣkapaṭa ha’ye mātā cāo more pāne\nvaiṣṇave viśvāsa vṛddhi ha’ka pratikṣaṇe",
+   "vaiṣṇava-caraṇa vinā bhava pārāvāra\nbhakativinoda nāre haibāre pāra"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-41": {
+  "bn": [
+   "কবে মোর শুভদিন হইবে উদয়।\nবৃন্দাবনধাম মম হইবে আশ্রয়॥\nঘুচিবে সংসারজ্বালা বিষয়-বাসনা।\nবৈষ্ণব-সংসর্গে মোর পুরিবে কামনা॥",
+   "ধূলায় ধূসর হ’য়ে হরি-সংকীর্ত্তনে।\nমত্ত হ’য়ে প’ড়ে র’ব বৈষ্ণব-চরণে॥\nকবে শ্রীযমুনাতীরে কদম্ব-কাননে।\nহেরিব যুগলরূপ হৃদয়-নয়নে॥",
+   "কবে সখী কৃপা করি’ যুগল-সেবায়।\nনিযুক্ত করিবে মোরে রাখি’ নিজ পা’য়॥\nকবে বা যুগললীলা করি’ দরশন।\nপ্রেমানন্দভরে আমি হব অচেতন॥",
+   "কতক্ষণ অচেতন পড়িয়া রহিব।\nআপন শরীর আমি কবে পাশরিব?॥\nউঠিয়া স্মরিব পুনঃ অচেতন-কালে।\nযা দেখিনু কৃষ্ণলীলা ভা’সি আঁখি-জলে॥",
+   "কাকুতি মিনতি করি, বৈষ্ণবসদনে।\nবলিব ভকতি-বিন্দু দেহ এ দুর্জ্জনে॥\nশ্রীঅনঙ্গমঞ্জরীর চরণ শরণ।\nএ ভক্তিবিনোদ আশা করে’ অনুক্ষণ॥"
+  ],
+  "iast": [
+   "kabe mora śubhadina haibe udaya\nvṛndāvanadhāma mama haibe āśraya\nghucibe saṁsārajvālā viṣaya-vāsanā\nvaiṣṇava-saṁsarge mora puribe kāmanā",
+   "dhūlāya dhūsara ha’ye hari-saṁkīrtane\nmatta ha’ye pa’ḍe ra’ba vaiṣṇava-caraṇe\nkabe śrīyamunātīre kadamba-kānane\nheriba yugalarūpa hṛdaya-nayane",
+   "kabe sakhī kṛpā kari’ yugala-sevāya\nniyukta karibe more rākhi’ nija pā’ya\nkabe bā yugalalīlā kari’ daraśana\npremānandabhare āmi haba acetana",
+   "katakṣaṇa acetana paḍiyā rahiba\nāpana śarīra āmi kabe pāśariba?\nuṭhiyā smariba punaḥ acetana-kāle\nyā dekhinu kṛṣṇalīlā bhā’si ā̃khi-jale",
+   "kākuti minati kari, vaiṣṇavasadane\nbaliba bhakati-bindu deha e durjane\nśrīanaṅgamañjarīra caraṇa śaraṇa\ne bhaktivinoda āśā kare’ anukṣaṇa"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-42": {
+  "bn": [
+   "শ্রীগুরু-বৈষ্ণবে-কৃপা কত দিনে হ’বে।\nউপাধি-রহিত রতি চিত্তে উপজিবে॥\nকবে সিদ্ধদেহ মোর হইবে প্রকাশ।\nসখী দেখাইবে মোরে যুগল-বিলাস॥",
+   "দেখিতে দেখিতে রূপ হইব বাতুল।\nকদম্ব-কাননে যা’ব ত্যজি জাতি কুল॥\nস্বেদ-কম্প-পুলকাশ্রু-বৈবর্ণ প্রলয়।\nস্তম্ভ-স্বরভেদ কবে হইবে উদয়॥",
+   "ভাবময় বৃন্দাবন হেরিব নয়নে।\nসখীর কিঙ্করী হ’য়ে সেবিব দু’জনে॥\nকবে নরোত্তম-সহ সাক্ষাৎ হইবে।\nকবে বা প্রার্থনা-রস চিত্তে প্রবেশিবে॥",
+   "চৈতন্যদাসের দাস ছাড়ি’ অন্য রতি।\nকরযুড়ি’ মাগে আজ শ্রীচৈতন্যে মতি॥"
+  ],
+  "iast": [
+   "śrīguru-vaiṣṇave-kṛpā kata dine ha’be\nupādhi-rahita rati citte upajibe\nkabe siddhadeha mora haibe prakāśa\nsakhī dekhāibe more yugala-vilāsa",
+   "dekhite dekhite rūpa haiba vātula\nkadamba-kānane yā’ba tyaji jāti kula\nsveda-kampa-pulakāśru-vaivarṇa pralaya\nstambha-svarabheda kabe haibe udaya",
+   "bhāvamaya vṛndāvana heriba nayane\nsakhīra kiṅkarī ha’ye seviba du’jane\nkabe narottama-saha sākṣāt haibe\nkabe bā prārthanā-rasa citte praveśibe",
+   "caitanyadāsera dāsa chāḍi’ anya rati\nkarayuḍi’ māge āja śrīcaitanye mati"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-43": {
+  "bn": [
+   "আমার এমন ভাগ্য কত দিনে হ’বে।\nআমারে আপন বলি’ জানিবে বৈষ্ণবে॥\nশ্রীগুরুচরণামৃত-মাধ্বিক-সেবনে।\nমত্ত হ’য়ে কৃষ্ণগুণ গা’ব বৃন্দাবনে॥",
+   "কর্মী, জ্ঞানী, কৃষ্ণদ্বেষী বহির্মুখ-জন।\nঘৃণা করি’ অকিঞ্চনে করিবে বর্জ্জন॥\nকর্ম্ম-জড়-স্মার্ত্তগণ করিবে সিদ্ধান্ত।\nআচার-রহিত এই নিতান্ত অশান্ত॥",
+   "বাতুল বলিয়া মোরে পণ্ডিতাভিমানী।\nত্যজিবে আমার সঙ্গ মায়াবাদী জ্ঞানী॥\nকুসঙ্গ-রহিত দেখি’ বৈষ্ণব-সুজন।\nকৃপা করি’ আমারে দিবেন আলিঙ্গন॥",
+   "স্পর্শিয়া বৈষ্ণব-দেহ এ দুর্জ্জন ছার।\nআনন্দে লভিবে কবে সাত্ত্বিক বিকার॥"
+  ],
+  "iast": [
+   "āmāra emana bhāgya kata dine ha’be\nāmāre āpana bali’ jānibe vaiṣṇave\nśrīgurucaraṇāmṛta-mādhvika-sevane\nmatta ha’ye kṛṣṇaguṇa gā’ba vṛndāvane",
+   "karmī, jñānī, kṛṣṇadveṣī bahirmukha-jana\nghṛṇā kari’ akiñcane karibe varjana\nkarma-jaḍa-smārtagaṇa karibe siddhānta\nācāra-rahita ei nitānta aśānta",
+   "vātula baliyā more paṇḍitābhimānī\ntyajibe āmāra saṅga māyāvādī jñānī\nkusaṅga-rahita dekhi’ vaiṣṇava-sujana\nkṛpā kari’ āmāre dibena āliṅgana",
+   "sparśiyā vaiṣṇava-deha e durjana chāra\nānande labhibe kabe sāttvika vikāra"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-44": {
+  "bn": [
+   "চৈতন্যচন্দ্রের লীলা-সমুদ্র অপার।\nবুঝিতে শকতি নাহি এই কথা সার॥\nশাস্ত্রের অগম্য তত্ত্ব শ্রীকৃষ্ণ আমার।\nতাঁ’র লীলা-অন্ত বুঝে শকতি কাহার॥",
+   "তবে মূর্খ-জন কেন শাস্ত্র বিচারিয়া।\nগৌর-লীলা নাহি মানে অন্ত না পাইয়া?॥\nঅনন্তের অন্ত আছে কোন্ শাস্ত্রে গায়?\nশাস্ত্রাধীন কৃষ্ণ, ইহা শুনি’ হাসি পায়॥",
+   "কৃষ্ণ হইবেন গোরা, ইচ্ছা হ’ল তাঁ’র।\nসবৈকুণ্ঠ নবদ্বীপে হৈলা অবতার॥\nযখন আসেন কৃষ্ণ জীব উদ্ধারিতে।\nসঙ্গে সব সহচর আসে পৃথিবীতে॥",
+   "গোরা অবতারে তাঁ’র শ্রীজয়-বিজয়।\nনবদ্বীপে শত্রুভাবে হইল উদয়॥\nপূর্ব্ব পূর্ব্ব অবতারে অসুর আছিল।\nশাস্ত্রে বলে পণ্ডিত হইয়া জনমিল॥",
+   "স্মৃতি-তর্ক-শাস্ত্র-বলে বৈরী প্রকাশিয়া।\nগোরাচাঁদ-সহ রণ করিল মাতিয়া॥\nঅতএব নবদ্বীপবাসী যত জন।\nশ্রীচৈতন্য লীলা পুষ্টি করে অনুক্ষণ॥",
+   "এখন সে ব্রহ্মকুলে চৈতন্যের অরি।\nতাঁ’কে জানি চৈতন্যের লীলা-পুষ্টিকারী॥\nশ্রীচৈতন্য-অনুচর শত্রু-মিত্র যত।\nসকলের শ্রীচরণে হইলাম নত॥",
+   "তোমরা করহ কৃপা এ দাসের প্রতি।\nচৈতন্যে সুদৃঢ় কর বিনোদের মতি॥"
+  ],
+  "iast": [
+   "caitanyacandrera līlā-samudra apāra\nbujhite śakati nāhi ei kathā sāra\nśāstrera agamya tattva śrīkṛṣṇa āmāra\ntā̃’ra līlā-anta bujhe śakati kāhāra",
+   "tabe mūrkha-jana kena śāstra vicāriyā\ngaura-līlā nāhi māne anta nā pāiyā?\nanantera anta āche kon śāstre gāya?\nśāstrādhīna kṛṣṇa, ihā śuni’ hāsi pāya",
+   "kṛṣṇa haibena gorā, icchā ha’la tā̃’ra\nsavaikuṇṭha navadvīpe hailā avatāra\nyakhana āsena kṛṣṇa jīva uddhārite\nsaṅge saba sahacara āse pṛthivīte",
+   "gorā avatāre tā̃’ra śrījaya-vijaya\nnavadvīpe śatrubhāve haila udaya\npūrva pūrva avatāre asura āchila\nśāstre bale paṇḍita haiyā janamila",
+   "smṛti-tarka-śāstra-bale vairī prakāśiyā\ngorācā̃da-saha raṇa karila mātiyā\nataeva navadvīpavāsī yata jana\nśrīcaitanya līlā puṣṭi kare anukṣaṇa",
+   "ekhana se brahmakule caitanyera ari\ntā̃’ke jāni caitanyera līlā-puṣṭikārī\nśrīcaitanya-anucara śatru-mitra yata\nsakalera śrīcaraṇe hailāma nata",
+   "tomarā karaha kṛpā e dāsera prati\ncaitanye sudṛḍha kara vinodera mati"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-45": {
+  "bn": [
+   "কবে মোর মূঢ় মন ছাড়ি’ অন্য ধ্যান।\nশ্রীকৃষ্ণ-চরণে পা’বে বিশ্রামের স্থান॥\nকবে আমি জানিব আপনে অকিঞ্চন।\nআমার অপেক্ষা ক্ষুদ্র নাহি অন্যজন॥",
+   "কবে আমি আচণ্ডালে করিব প্রণতি।\nকৃষ্ণভক্তি মাগি’ ল’ব করিয়া মিনতি॥\nসর্ব্বজীবে দয়া মোর কতদিনে হবে।\nজীবের দুর্গতি দেখি’ লোতক পড়িবে॥",
+   "কাঁদিতে কাঁদিতে আমি যা’ব বৃন্দাবন।\nব্রজধামে বৈষ্ণবের লইব শরণ॥\nব্রজবাসি-সন্নিধানে যুড়ি’ দুই কর।\nজিজ্ঞাসিব লীলাস্থান হইয়া কাতর॥",
+   "ওহে ব্রজবাসি! মোরে অনুগ্রহ করি’।\nদেখাও কোথায় লীলা করিলেন হরি॥\nতবে কোন ব্রজ-জন সকৃপ-অন্তরে।\nআমারে যা’বেন ল’য়ে বিপিন-ভিতরে॥",
+   "বলিবেন, দেখ এই কদম্ব-কানন।\nযথা রাসলীলা কৈল ব্রজেন্দ্রনন্দন॥\nঐ দেখ নন্দগ্রাম নন্দের আবাস।\nঐ দেখ বলদেব যথা কৈল বাস॥",
+   "ঐ দেখ যথা হৈল দুকূল-হরণ।\nঐ স্থানে বকাসুর হইল নিধন॥\nএইরূপ ব্রজ-জন-সহ বৃন্দাবনে।\nদেখিব লীলার স্থান সতৃষ্ণ-নয়নে॥",
+   "কভু বা যমুনাতীরে শুনি’ বংশীধ্বনি।\nঅবশ হইয়া লাভ করিব ধরণী॥\nকৃপাময় ব্রজ-জন ‘কৃষ্ণ’ ‘কৃষ্ণ’ বলি’।\nপান করাইবে জল পুরিয়া অঞ্জলি॥",
+   "হরিনাম শু’নে পুনঃ পাইয়া চেতন।\nব্রজ-জন-সহ আমি করিব ভ্রমণ॥\nকবে হেন শুভদিন হইবে আমার।\nমাধুকরী করি’ বেড়াইব দ্বার দ্বার॥",
+   "যমুনা-সলিল পিব অঞ্জলি ভরিয়া।\nদেবদ্বারে রাত্রিকালে রহিব শুইয়া॥\nযখন আসিবে কাল এ ভৌতিক পুর।\nজলজন্তু-মহোৎসব হইবে প্রচুর॥",
+   "সিদ্ধ-দেহে নিজ-কুঞ্জে সখীর চরণে।\nনিত্যকাল থাকিয়া সেবিব কৃষ্ণধনে॥\nএই সে প্রার্থনা করে এ পামর ছার।\nশ্রীজাহ্নবা মোরে দয়া কর এইবার॥"
+  ],
+  "iast": [
+   "kabe mora mūḍha mana chāḍi’ anya dhyāna\nśrīkṛṣṇa-caraṇe pā’be viśrāmera sthāna\nkabe āmi jāniba āpane akiñcana\nāmāra apekṣā kṣudra nāhi anyajana",
+   "kabe āmi ācaṇḍāle kariba praṇati\nkṛṣṇabhakti māgi’ la’ba kariyā minati\nsarvajīve dayā mora katadine habe\njīvera durgati dekhi’ lotaka paḍibe",
+   "kā̃dite kā̃dite āmi yā’ba vṛndāvana\nvrajadhāme vaiṣṇavera laiba śaraṇa\nvrajavāsi-sannidhāne yuḍi’ dui kara\njijñāsiba līlāsthāna haiyā kātara",
+   "ohe vrajavāsi! more anugraha kari’\ndekhāo kothāya līlā karilena hari\ntabe kona vraja-jana sakṛpa-antare\nāmāre yā’vena la’ye vipina-bhitare",
+   "balibena, dekha ei kadamba-kānana\nyathā rāsalīlā kaila vrajendranandana\nai dekha nandagrāma nandera āvāsa\nai dekha baladeva yathā kaila vāsa",
+   "ai dekha yathā haila dukūla-haraṇa\nai sthāne bakāsura haila nidhana\neirūpa vraja-jana-saha vṛndāvane\ndekhiba līlāra sthāna satṛṣṇa-nayane",
+   "kabhu bā yamunātīre śuni’ vaṁśīdhvani\navaśa haiyā lābha kariba dharaṇī\nkṛpāmaya vraja-jana ‘kṛṣṇa’ ‘kṛṣṇa’ bali’\npāna karāibe jala puriyā añjali",
+   "harināma śu’ne punaḥ pāiyā cetana\nvraja-jana-saha āmi kariba bhramaṇa\nkabe hena śubhadina haibe āmāra\nmādhukarī kari’ beḍāiba dvāra dvāra",
+   "yamunā-salila piba añjali bhariyā\ndevadvāre rātrikāle rahiba śuiyā\nyakhana āsibe kāla e bhautika pura\njalajantu-mahotsava haibe pracura",
+   "siddha-dehe nija-kuñje sakhīra caraṇe\nnityakāla thākiyā seviba kṛṣṇadhane\nei se prārthanā kare e pāmara chāra\nśrījāhnavā more dayā kara eibāra"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-46": {
+  "bn": [
+   "হরি হরি কবে মোর হ’বে হেন দিন।\nবিমল বৈষ্ণবে,\nরতি উপজিবে,\nবাসনা হইবে ক্ষীণ॥",
+   "অন্তরে-বাহিরে,\nসম ব্যবহার,\nঅমানী মানদ হ’ব।\nকৃষ্ণ-সংকীর্ত্তনে,\nশ্রীকৃষ্ণ-স্মরণে,\nসতত মজিয়া র’ব॥",
+   "এ দেহের ক্রিয়া,\nঅভ্যাসে করিব,\nজীবন যাপন লাগি’।\nশ্রীকৃষ্ণ-ভজনে,\nঅনুকূল যাহা,\nতাহে হ’ব অনুরাগী॥",
+   "ভজনের যাহা,\nপ্রতিকূল তাহা,\nদৃঢ়ভাবে তেয়াগিব।\nভজিতে ভজিতে,\nসময় আসিলে,\nএ দেহ ছাড়িয়া দিব॥",
+   "ভকতিবিনোদ,\nএই আশা করি,\nবসিয়া গোদ্রুমবনে।\nপ্রভু-কৃপা লাগি’,\nব্যাকুল অন্তরে,\nসদা কাঁদে সঙ্গোপনে॥"
+  ],
+  "iast": [
+   "hari hari kabe mora ha’be hena dina\nvimala vaiṣṇave,\nrati upajibe,\nvāsanā haibe kṣīṇa",
+   "antare-bāhire,\nsama vyavahāra,\namānī mānada ha’ba\nkṛṣṇa-saṁkīrtane,\nśrīkṛṣṇa-smaraṇe,\nsatata majiyā ra’ba",
+   "e dehera kriyā,\nabhyāse kariba,\njīvana yāpana lāgi’\nśrīkṛṣṇa-bhajane,\nanukūla yāhā,\ntāhe ha’ba anurāgī",
+   "bhajanera yāhā,\npratikūla tāhā,\ndṛḍhabhāve teyāgiba\nbhajite bhajite,\nsamaya āsile,\ne deha chāḍiyā diba",
+   "bhakativinoda,\nei āśā kari,\nbasiyā godrumavane\nprabhu-kṛpā lāgi’,\nvyākula antare,\nsadā kā̃de saṅgopane"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-47": {
+  "bn": [
+   "কবে মুই বৈষ্ণব চিনিব হরি হরি।\nবৈষ্ণব-চরণ,\nকল্যাণের খনি,\nমাতিব হৃদয়ে ধরি’॥",
+   "বৈষ্ণব ঠাকুর,\nঅপ্রাকৃত সদা,\nনির্দোষ, আনন্দময়।\nকৃষ্ণনামে প্রীত,\nজড়ে উদাসীন,\nজীবেতে দয়ার্দ্র হয়॥",
+   "অভিমানহীন,\nভজনে প্রবীণ,\nবিষয়েতে অনাসক্ত।\nঅন্তর-বাহিরে,\nনিষ্কপট সদা,\nনিত্য-লীলা-অনুরক্ত॥",
+   "কনিষ্ঠ, মধ্যম,\nউত্তম প্রভেদে,\nবৈষ্ণব ত্রিবিধ গণি।\nকনিষ্ঠে আদর,\nমধ্যমে প্রণতি,\nউত্তমে শুশ্রূষা শুনি॥",
+   "যে যেন বৈষ্ণব,\nচিনিয়া লইয়া,\nআদর করিব যবে।\nবৈষ্ণবের কৃপা,\nযাহে সর্ব্বসিদ্ধি,\nঅবশ্য পাইব তবে॥",
+   "বৈষ্ণব-চরিত্র,\nসর্ব্বদা পবিত্র,\nযেই নিন্দে হিংসা করি’।\nভকতিবিনোদ,\nনা সম্ভাষে তাঁ’রে,\nথাকে সদা মৌন ধরি’॥"
+  ],
+  "iast": [
+   "kabe mui vaiṣṇava ciniba hari hari\nvaiṣṇava-caraṇa,\nkalyāṇera khani,\nmātiba hṛdaye dhari’",
+   "vaiṣṇava ṭhākura,\naprākṛta sadā,\nnirdoṣa, ānandamaya\nkṛṣṇanāme prīta,\njaḍe udāsīna,\njīvete dayārdra haya",
+   "abhimānahīna,\nbhajane pravīṇa,\nviṣayete anāsakta\nantara-bāhire,\nniṣkapaṭa sadā,\nnitya-līlā-anurakta",
+   "kaniṣṭha, madhyama,\nuttama prabhede,\nvaiṣṇava trividha gaṇi\nkaniṣṭhe ādara,\nmadhyame praṇati,\nuttame śuśrūṣā śuni",
+   "ye yena vaiṣṇava,\nciniyā laiyā,\nādara kariba yabe\nvaiṣṇavera kṛpā,\nyāhe sarvasiddhi,\navaśya pāiba tabe",
+   "vaiṣṇava-caritra,\nsarvadā pavitra,\nyei ninde hiṁsā kari’\nbhakativinoda,\nnā sambhāṣe tā̃’re,\nthāke sadā mauna dhari’"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-48": {
+  "bn": [
+   "কৃপা কর বৈষ্ণব ঠাকুর।\nসম্বন্ধ জানিয়া,\nভজিতে ভজিতে,\nঅভিমান হউ দূর॥",
+   "‘আমি ত’ বৈষ্ণব’,\nএ বুদ্ধি হইলে,\nঅমানী না হ’ব আমি।\nপ্রতিষ্ঠাশা আসি’,\nহৃদয় দূষিবে,\nহইব নিরয়গামী॥",
+   "তোমার কিঙ্কর,\nআপনে জানিব,\n‘গুরু’-অভিমান ত্যজি’।\nতোমার উচ্ছিষ্ট,\nপদজল-রেণু,\nসদা নিষ্কপটে ভজি॥",
+   "‘নিজে শ্রেষ্ঠ’ জানি,\nউচ্ছিষ্টাদি দানে,\nহ’বে অভিমান ভার।\nতাই শিষ্য তব,\nথাকিয়া সর্ব্বদা,\nনা লইব পূজা কা’র॥",
+   "অমানী মানদ,\nহইলে কীর্ত্তনে,\nঅধিকার দিবে তুমি।\nতোমার চরণে,\nনিষ্কপটে আমি,\nকাঁদিয়া লুটিব ভূমি॥"
+  ],
+  "iast": [
+   "kṛpā kara vaiṣṇava ṭhākura\nsambandha jāniyā,\nbhajite bhajite,\nabhimāna hau dūra",
+   "‘āmi ta’ vaiṣṇava’,\ne buddhi haile,\namānī nā ha’ba āmi\npratiṣṭhāśā āsi’,\nhṛdaya dūṣibe,\nhaiba nirayagāmī",
+   "tomāra kiṅkara,\nāpane jāniba,\n‘guru’-abhimāna tyaji’\ntomāra ucchiṣṭa,\npadajala-reṇu,\nsadā niṣkapaṭe bhaji",
+   "‘nije śreṣṭha’ jāni,\nucchiṣṭādi dāne,\nha’be abhimāna bhāra\ntāi śiṣya tava,\nthākiyā sarvadā,\nnā laiba pūjā kā’ra",
+   "amānī mānada,\nhaile kīrtane,\nadhikāra dibe tumi\ntomāra caraṇe,\nniṣkapaṭe āmi,\nkā̃diyā luṭiba bhūmi"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-49": {
+  "bn": [
+   "কবে হ’বে হেন দশা মোর।\nত্যজি’ জড় আশা,\nবিবিধ বন্ধন,\nছাড়িব সংসার ঘোর॥",
+   "বৃন্দাবনাভেদে,\nনবদ্বীপ-ধামে,\nবাঁধিব কুঠিরখানি।\nশচীর নন্দন,\nচরণ-আশ্রয়,\nকরিব সম্বন্ধ মানি’॥",
+   "জাহ্নবী-পুলিনে,\nচিন্ময়-কাননে,\nবসিয়া বিজন-স্থলে।\nকৃষ্ণনামামৃত,\nনিরন্তর পিব,\nডাকিব ‘গৌরাঙ্গ’ ব’লে॥",
+   "হা গৌর নিতাই,\nতোরা দুটি ভাই,\nপতিতজনের বন্ধু।\nঅধম পতিত,\nআমি হে দুর্জ্জন,\nহও মোরে কৃপাসিন্ধু॥",
+   "কাঁদিতে কাঁদিতে,\nষোলক্রোশ-ধাম,\nজাহ্নবী-উভয়কূলে।\nভ্রমিতে ভ্রমিতে,\nকভু ভাগ্যফলে,\nদেখি কিছু তরুমূলে॥",
+   "‘হা হা মনোহর,\nকি দেখিনু আমি’,\nবলিয়া মূর্চ্ছিত হ’ব।\nসম্বিৎ পাইয়া,\nকাঁদিব গোপনে,\nস্মরি’ দুঁহু কৃপা-লব॥"
+  ],
+  "iast": [
+   "kabe ha’be hena daśā mora\ntyaji’ jaḍa āśā,\nvividha bandhana,\nchāḍiba saṁsāra ghora",
+   "vṛndāvanābhede,\nnavadvīpa-dhāme,\nbā̃dhiba kuṭhirakhāni\nśacīra nandana,\ncaraṇa-āśraya,\nkariba sambandha māni’",
+   "jāhnavī-puline,\ncinmaya-kānane,\nbasiyā vijana-sthale\nkṛṣṇanāmāmṛta,\nnirantara piba,\nḍākiba ‘gaurāṅga’ ba’le",
+   "hā gaura nitāi,\ntorā duṭi bhāi,\npatitajanera bandhu\nadhama patita,\nāmi he durjana,\nhao more kṛpāsindhu",
+   "kā̃dite kā̃dite,\nṣolakrośa-dhāma,\njāhnavī-ubhayakūle\nbhramite bhramite,\nkabhu bhāgyaphale,\ndekhi kichu tarumūle",
+   "‘hā hā manohara,\nki dekhinu āmi’,\nbaliyā mūrchita ha’ba\nsambit pāiyā,\nkā̃diba gopane,\nsmari’ dũhu kṛpā-laba"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-50": {
+  "bn": [
+   "হা হা মোর গৌরকিশোর।\nকবে দয়া করি’,\nশ্রীগোদ্রুম-বনে,\nদেখা দিবে মনচোর॥",
+   "আনন্দ-সুখদ-\nকুঞ্জের ভিতরে,\nগদাধরে বামে করি’।\nকাঞ্চন-বরণ,\nচাঁচর চিকুর,\nনটন সুবেশ ধরি’॥",
+   "দেখিতে দেখিতে,\nশ্রীরাধা-মাধব,\nরূপেতে করিবে আলা।\nসখীগণ-সঙ্গে,\nকরিবে নটন,\nগলেতে মোহনমালা॥",
+   "অনঙ্গ-মঞ্জরী,\nসদয় হইয়া,\nএ-দাসী-করেতে ধরি’।\nদুঁহে নিবেদিবে,\nদুঁহার মাধুরী,\nহেরিব নয়ন ভরি’॥"
+  ],
+  "iast": [
+   "hā hā mora gaurakiśora\nkabe dayā kari’,\nśrīgodruma-vane,\ndekhā dibe manacora",
+   "ānanda-sukhada-\nkuñjera bhitare,\ngadādhare vāme kari’\nkāñcana-varaṇa,\ncā̃cara cikura,\nnaṭana suveśa dhari’",
+   "dekhite dekhite,\nśrīrādhā-mādhava,\nrūpete karibe ālā\nsakhīgaṇa-saṅge,\nkaribe naṭana,\ngalete mohanamālā",
+   "anaṅga-mañjarī,\nsadaya haiyā,\ne-dāsī-karete dhari’\ndũhe nivedibe,\ndũhāra mādhurī,\nheriba nayana bhari’"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-51": {
+  "bn": [
+   "হা হা কবে গৌর-নিতাই।\nএ পতিতজনে,\nউরু কৃপা করি’,\nদেখা দিবে দু’টি ভাই॥",
+   "দুঁহু কৃপাবলে,\nনবদ্বীপ-ধামে,\nদেখিব ব্রজের শোভা।\nআনন্দ-সুখদ-\nকুঞ্জ মনোহর,\nহেরিব নয়ন-লোভা॥",
+   "তাহার নিকটে,\nশ্রীললিতা-কুণ্ড,\nরত্নবেদী কত শত।\nযথা রাধাকৃষ্ণ,\nলীলা বিস্তারিয়া,\nবিহরেন অবিরত॥",
+   "সখীগণ যথা,\nলীলার সহায়,\nনানা সেবা-সুখ পায়।\nএ দাসী তথায়,\nসখীর আজ্ঞাতে,\nকার্য্যে ইতি উতি ধায়॥",
+   "মালতীর মালা,\nগাঁথিয়া আনিব,\nদিব তবে সখী-করে।\nরাধাকৃষ্ণ-গলে,\nসখী পরাইবে,\nনাচিব আনন্দভরে॥"
+  ],
+  "iast": [
+   "hā hā kabe gaura-nitāi\ne patitajane,\nuru kṛpā kari’,\ndekhā dibe du’ṭi bhāi",
+   "dũhu kṛpābale,\nnavadvīpa-dhāme,\ndekhiba vrajera śobhā\nānanda-sukhada-\nkuñja manohara,\nheriba nayana-lobhā",
+   "tāhāra nikaṭe,\nśrīlalitā-kuṇḍa,\nratnavedī kata śata\nyathā rādhākṛṣṇa,\nlīlā vistāriyā,\nviharena avirata",
+   "sakhīgaṇa yathā,\nlīlāra sahāya,\nnānā sevā-sukha pāya\ne dāsī tathāya,\nsakhīra ājñāte,\nkārye iti uti dhāya",
+   "mālatīra mālā,\ngā̃thiyā āniba,\ndiba tabe sakhī-kare\nrādhākṛṣṇa-gale,\nsakhī parāibe,\nnāciba ānandabhare"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-52": {
+  "bn": [
+   "কবে আহা গৌরাঙ্গ বলিয়া।\nভোজন-শয়নে,\nদেহের যতন,\nছাড়িব বিরক্ত হঞা॥",
+   "নবদ্বীপ-ধামে,\nনগরে নগরে,\nঅভিমান পরিহরি’।\nধামবাসী-ঘরে,\nমাধুকরী ল’ব,\nখাইব উদর ভরি’॥",
+   "নদীতটে গিয়া,\nঅঞ্জলি অঞ্জলি,\nপিব প্রভু-পদজল।\nতরুতলে পড়ি’,\nআলস্য ত্যজিব,\nপাইব শরীরে বল॥",
+   "কাকুতি করিয়া,\n‘গৌর-গদাধর’,\n‘শ্রীরাধামাধব’ নাম।\nকাঁদিয়া কাঁদিয়া,\nডাকি’ উচ্চরবে,\nভ্রমিব সকল ধাম॥",
+   "বৈষ্ণব দেখিয়া,\nপড়িব চরণে,\nহৃদয়ের বন্ধু জানি’।\nবৈষ্ণব ঠাকুর,\n‘প্রভুর কীর্ত্তনে’,\nদেখাইবে দাস মানি’॥"
+  ],
+  "iast": [
+   "kabe āhā gaurāṅga baliyā\nbhojana-śayane,\ndehera yatana,\nchāḍiba virakta hañā",
+   "navadvīpa-dhāme,\nnagare nagare,\nabhimāna parihari’\ndhāmavāsī-ghare,\nmādhukarī la’ba,\nkhāiba udara bhari’",
+   "nadītaṭe giyā,\nañjali añjali,\npiba prabhu-padajala\ntarutale paḍi’,\nālasya tyajiba,\npāiba śarīre bala",
+   "kākuti kariyā,\n‘gaura-gadādhara’,\n‘śrīrādhāmādhava’ nāma\nkā̃diyā kā̃diyā,\nḍāki’ uccarave,\nbhramiba sakala dhāma",
+   "vaiṣṇava dekhiyā,\npaḍiba caraṇe,\nhṛdayera bandhu jāni’\nvaiṣṇava ṭhākura,\n‘prabhura kīrtane’,\ndekhāibe dāsa māni’"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-53": {
+  "bn": [
+   "গোপীনাথ, মম নিবেদন শুন।\nবিষয়ী দুর্জ্জন,\nসদা কামরত,\nকিছু নাহি মোর গুণ॥",
+   "গোপীনাথ, আমার ভরসা তুমি।\nতোমার চরণে,\nলইনু শরণ,\nতোমার কিঙ্কর আমি॥",
+   "গোপীনাথ, কেমনে শোধিবে মোরে।\nনা জানি ভকতি,\nকর্ম্মে জড়মতি,\nপড়েছি সংসার-ঘোরে॥",
+   "গোপীনাথ, সকলি তোমার মায়া।\nনাহি মম বল,\nজ্ঞান সুনির্ম্মল,\nস্বাধীন নহে এ কায়া॥",
+   "গোপীনাথ, নিয়ত চরণে স্থান।\nমাগে এ পামর,\nকাঁদিয়া কাঁদিয়া,\nকরহে করুণা দান॥",
+   "গোপীনাথ, তুমি ত’ সকলি পার।\nদুর্জ্জন তারিতে,\nতোমার শকতি,\nকে আছে পাপীর আর॥",
+   "গোপীনাথ, তুমি কৃপা-পারাবার।\nজীবের কারণে,\nআসিয়া প্রপঞ্চে,\nলীলা কৈলে সুবিস্তার॥",
+   "গোপীনাথ, আমি কি দোষের দোষী।\nঅসুর সকল,\nপাইল চরণ,\nবিনোদ থাকিল বসি’॥"
+  ],
+  "iast": [
+   "gopīnātha, mama nivedana śuna\nviṣayī durjana,\nsadā kāmarata,\nkichu nāhi mora guṇa",
+   "gopīnātha, āmāra bharasā tumi\ntomāra caraṇe,\nlainu śaraṇa,\ntomāra kiṅkara āmi",
+   "gopīnātha, kemane śodhibe more\nnā jāni bhakati,\nkarme jaḍamati,\npaḍechi saṁsāra-ghore",
+   "gopīnātha, sakali tomāra māyā\nnāhi mama bala,\njñāna sunirmala,\nsvādhīna nahe e kāyā",
+   "gopīnātha, niyata caraṇe sthāna\nmāge e pāmara,\nkā̃diyā kā̃diyā,\nkarahe karuṇā dāna",
+   "gopīnātha, tumi ta’ sakali pāra\ndurjana tārite,\ntomāra śakati,\nke āche pāpīra āra",
+   "gopīnātha, tumi kṛpā-pārāvāra\njīvera kāraṇe,\nāsiyā prapañce,\nlīlā kaile suvistāra",
+   "gopīnātha, āmi ki doṣera doṣī\nasura sakala,\npāila caraṇa,\nvinoda thākila basi’"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-54": {
+  "bn": [
+   "গোপীনাথ, ঘুচাও সংসার-জ্বালা।\nঅবিদ্যা-যাতনা,\nআর নাহি সহে,\nজনম-মরণ-মালা॥",
+   "গোপীনাথ, আমি ত’ কামের দাস।\nবিষয়-বাসনা,\nজাগিছে হৃদয়ে,\nফাঁদিছে করম-ফাঁস॥",
+   "গোপীনাথ, কবে বা জাগিব আমি।\nকামরূপ অরি,\nদূরে তেয়াগিব,\nহৃদয়ে স্ফুরিবে তুমি॥",
+   "গোপীনাথ, আমি ত’ তোমার জন।\nতোমারে ছাড়িয়া,\nসংসার ভজিনু,\nভুলিয়া আপন ধন॥",
+   "গোপীনাথ, তুমি ত’ সকলি জান।\nআপনার জনে,\nদণ্ডিয়া এখন,\nশ্রীচরণে দেহ স্থান॥",
+   "গোপীনাথ, এই কি বিচার তব।\nবিমুখ দেখিয়া,\nছাড় নিজ জনে,\nনা কর করুণা-লব॥",
+   "গোপীনাথ, আমি ত’ মুরখ অতি।\nকিসে ভাল হয়,\nকভু না বুঝিনু,\nতাই হেন মম গতি॥",
+   "গোপীনাথ, তুমি ত’ পণ্ডিতবর।\nমূঢ়ের মঙ্গল,\nতুমি অন্বেষিবে,\nএ দাসে না ভাব’ পর॥"
+  ],
+  "iast": [
+   "gopīnātha, ghucāo saṁsāra-jvālā\navidyā-yātanā,\nāra nāhi sahe,\njanama-maraṇa-mālā",
+   "gopīnātha, āmi ta’ kāmera dāsa\nviṣaya-vāsanā,\njāgiche hṛdaye,\nphā̃diche karama-phā̃sa",
+   "gopīnātha, kabe bā jāgiba āmi\nkāmarūpa ari,\ndūre teyāgiba,\nhṛdaye sphuribe tumi",
+   "gopīnātha, āmi ta’ tomāra jana\ntomāre chāḍiyā,\nsaṁsāra bhajinu,\nbhuliyā āpana dhana",
+   "gopīnātha, tumi ta’ sakali jāna\nāpanāra jane,\ndaṇḍiyā ekhana,\nśrīcaraṇe deha sthāna",
+   "gopīnātha, ei ki vicāra tava\nvimukha dekhiyā,\nchāḍa nija jane,\nnā kara karuṇā-laba",
+   "gopīnātha, āmi ta’ murakha ati\nkise bhāla haya,\nkabhu nā bujhinu,\ntāi hena mama gati",
+   "gopīnātha, tumi ta’ paṇḍitavara\nmūḍhera maṅgala,\ntumi anveṣibe,\ne dāse nā bhāva’ para"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-55": {
+  "bn": [
+   "গোপীনাথ, আমার উপায় নাই।\nতুমি কৃপা করি’,\nআমারে লইলে,\nসংসারে উদ্ধার পাই॥",
+   "গোপীনাথ, প’ড়েছি মায়ার ফেরে।\nধন, দারা, সুত,\nঘিরেছে আমারে,\nকামেতে রেখেছে জেরে॥",
+   "গোপীনাথ, মন যে পাগল মোর।\nনা মানে শাসন,\nসদা অচেতন,\nবিষয়ে রয়েছে ঘোর॥",
+   "গোপীনাথ, হার যে মেনেছি আমি।\nঅনেক যতন,\nহইল বিফল,\nএখন ভরসা তুমি॥",
+   "গোপীনাথ, কেমনে হইবে গতি।\nপ্রবল ইন্দ্রিয়,\nবশীভূত মন,\nনা ছাড়ে বিষয়-রতি॥",
+   "গোপীনাথ, হৃদয়ে বসিয়া মোর।\nমনকে শমিয়া,\nলহ নিজ-পানে,\nঘুচিবে বিপদ ঘোর॥",
+   "গোপীনাথ, অনাথ দেখিয়া মোরে।\nতুমি হৃষীকেশ,\nহৃষীক দমিয়া,\nতা’র হে সংসৃতি-ঘোরে॥",
+   "গোপীনাথ, গলায় লেগেছে ফাঁস।\nকৃপা-অসি ধরি’,\nবন্ধন ছেদিয়া,\nবিনোদে করহ দাস॥"
+  ],
+  "iast": [
+   "gopīnātha, āmāra upāya nāi\ntumi kṛpā kari’,\nāmāre laile,\nsaṁsāre uddhāra pāi",
+   "gopīnātha, pa’ḍechi māyāra phere\ndhana, dārā, suta,\nghireche āmāre,\nkāmete rekheche jere",
+   "gopīnātha, mana ye pāgala mora\nnā māne śāsana,\nsadā acetana,\nviṣaye rayeche ghora",
+   "gopīnātha, hāra ye menechi āmi\naneka yatana,\nhaila viphala,\nekhana bharasā tumi",
+   "gopīnātha, kemane haibe gati\nprabala indriya,\nvaśībhūta mana,\nnā chāḍe viṣaya-rati",
+   "gopīnātha, hṛdaye basiyā mora\nmanake śamiyā,\nlaha nija-pāne,\nghucibe vipada ghora",
+   "gopīnātha, anātha dekhiyā more\ntumi hṛṣīkeśa,\nhṛṣīka damiyā,\ntā’ra he saṁsṛti-ghore",
+   "gopīnātha, galāya legeche phā̃sa\nkṛpā-asi dhari’,\nbandhana chediyā,\nvinode karaha dāsa"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-56": {
+  "bn": [
+   "শ্রীরাধাকৃষ্ণপদকমলে মন।\nকেমনে লভিবে চরম শরণ॥\nচিরদিন করিয়া ও’ চরণ-আশ।\nআছে হে বসিয়া এ অধম দাস॥",
+   "হে রাধে, হে কৃষ্ণচন্দ্র ভক্ত-প্রাণ।\nপামরে যুগল-ভক্তি কর’ দান॥\nভক্তিহীন বলি’ না কর উপেক্ষা।\nমূর্খজনে দেহ জ্ঞান-সুশিক্ষা॥\nবিষয়-পিপাসা-প্রপীড়িত দাসে।\nদেহ’ অধিকার যুগল-বিলাসে॥",
+   "চঞ্চল জীবন-\nস্রোত প্রবাহিয়া,\nকালের সাগরে ধায়।\nগেল যে দিবস,\nনা আসিবে আর,\nএবে কৃষ্ণ কি উপায়॥",
+   "তুমি পতিতজনের বন্ধু।\nজানিহে তোমারে নাথ,\nতুমি ত’ করুণা-জলসিন্ধু॥",
+   "আমি ভাগ্যহীন,\nঅতি অর্ব্বাচীন,\nনা জানি ভকতি-লেশ।\nনিজ-গুণে নাথ,\nকর’ আত্মসাৎ,\nঘুচাইয়া ভব-ক্লেশ॥",
+   "সিদ্ধ-দেহ দিয়া,\nবৃন্দাবন-মাঝে,\nসেবামৃত কর দান।\nপিয়াইয়া প্রেম,\nমত্ত করি’ মোরে,\nশুন নিজ গুণগান॥",
+   "যুগল সেবায়,\nশ্রীরাসমণ্ডলে,\nনিযুক্ত কর’ আমায়।\nললিতা সখীর,\nঅযোগ্যা কিঙ্করী,\nবিনোদ ধরিছে পায়॥"
+  ],
+  "iast": [
+   "śrīrādhākṛṣṇapadakamale mana\nkemane labhibe carama śaraṇa\nciradina kariyā o’ caraṇa-āśa\nāche he basiyā e adhama dāsa",
+   "he rādhe, he kṛṣṇacandra bhakta-prāṇa\npāmare yugala-bhakti kara’ dāna\nbhaktihīna bali’ nā kara upekṣā\nmūrkhajane deha jñāna-suśikṣā\nviṣaya-pipāsā-prapīḍita dāse\ndeha’ adhikāra yugala-vilāse",
+   "cañcala jīvana-\nsrota pravāhiyā,\nkālera sāgare dhāya\ngela ye divasa,\nnā āsibe āra,\nebe kṛṣṇa ki upāya",
+   "tumi patitajanera bandhu\njānihe tomāre nātha,\ntumi ta’ karuṇā-jalasindhu",
+   "āmi bhāgyahīna,\nati arvācīna,\nnā jāni bhakati-leśa\nnija-guṇe nātha,\nkara’ ātmasāt,\nghucāiyā bhava-kleśa",
+   "siddha-deha diyā,\nvṛndāvana-mājhe,\nsevāmṛta kara dāna\npiyāiyā prema,\nmatta kari’ more,\nśuna nija guṇagāna",
+   "yugala sevāya,\nśrīrāsamaṇḍale,\nniyukta kara’ āmāya\nlalitā sakhīra,\nayogyā kiṅkarī,\nvinoda dhariche pāya"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-57": {
+  "bn": [
+   "কলি-কুক্কুর-কদন যদি চাও হে।\nকলিযুগ-পাবন,\nকলিভয়-নাশন,\nশ্রীশচী-নন্দন গাও হে॥",
+   "গদাধর-মাদন,\nনিতাই-এর প্রাণধন,\nঅদ্বৈতের প্রপূজিত গোরা।\nনিমাই বিশ্বম্ভর,\nশ্রীনিবাস-ঈশ্বর,\nভক্তসমূহ-চিতচোরা॥",
+   "নদীয়া-শশধর,\nমায়াপুর-ঈশ্বর,\nনাম-প্রবর্ত্তন শূর।\nগৃহি-জন-শিক্ষক,\nন্যাসিকুল-নায়ক,\nমাধব-রাধাভাবপুর॥",
+   "সার্ব্বভৌম-শোধন,\nগজপতি-তারণ,\nরামানন্দ-পোষণ-বীর।\nরূপানন্দ-বর্দ্ধন,\nসনাতন পালন,\nহরিদাস-মোদন ধীর॥",
+   "ব্রজরস-ভাবন,\nদুষ্টমত-শাতন,\nকপটী-বিঘাতন-কাম।\nশুদ্ধভক্ত-পালন,\nশুষ্কজ্ঞান-তাড়ন,\nছলভক্তি-দূষণ-রাম॥"
+  ],
+  "iast": [
+   "kali-kukkura-kadana yadi cāo he\nkaliyuga-pāvana,\nkalibhaya-nāśana,\nśrīśacī-nandana gāo he",
+   "gadādhara-mādana,\nnitāi-era prāṇadhana,\nadvaitera prapūjita gorā\nnimāi viśvambhara,\nśrīnivāsa-īśvara,\nbhaktasamūha-citacorā",
+   "nadīyā-śaśadhara,\nmāyāpura-īśvara,\nnāma-pravartana śūra\ngṛhi-jana-śikṣaka,\nnyāsikula-nāyaka,\nmādhava-rādhābhāvapura",
+   "sārvabhauma-śodhana,\ngajapati-tāraṇa,\nrāmānanda-poṣaṇa-vīra\nrūpānanda-vardhana,\nsanātana pālana,\nharidāsa-modana dhīra",
+   "vrajarasa-bhāvana,\nduṣṭamata-śātana,\nkapaṭī-vighātana-kāma\nśuddhabhakta-pālana,\nśuṣkajñāna-tāḍana,\nchalabhakti-dūṣaṇa-rāma"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-58": {
+  "bn": [
+   "বিভাবরী-শেষ,\nআলোক-প্রবেশ,\nনিদ্রা ছাড়ি’ উঠ জীব।\nবল হরি হরি,\nমুকুন্দ মুরারি,\nরাম-কৃষ্ণ হয়গ্রীব॥",
+   "নৃসিংহ বামন,\nশ্রীমধুসূদন,\nব্রজেন্দ্রনন্দন শ্যাম।\nপূতনা-ঘাতন,\nকৈটভ-শাতন,\nজয় দাশরথি-রাম॥",
+   "যশোদা-দুলাল,\nগোবিন্দ গোপাল,\nবৃন্দাবন-পুরন্দর।\nগোপী-প্রিয়জন,\nরাধিকা-রমণ,\nভুবন-সুন্দর-বর॥",
+   "রাবণান্তকর,\nমাখন-তস্কর,\nগোপীজন-বস্ত্রহারী।\nব্রজের রাখাল,\nগোপবৃন্দ-পাল,\nচিত্তহারী বংশীধারী॥",
+   "যোগীন্দ্র-বন্দন,\nশ্রীনন্দ-নন্দন,\nব্রজজন-ভয়হারী।\nনবীন নীরদ,\nরূপ মনোহর,\nমোহন-বংশীবিহারী॥",
+   "যশোদা-নন্দন,\nকংস-নিসূদন,\nনিকুঞ্জ-রাসবিলাসী।\nকদম্ব-কানন,\nরাসপরায়ণ,\nবৃন্দাবিপিন-নিবাসী॥",
+   "আনন্দ-বর্দ্ধন,\nপ্রেম-নিকেতন,\nফুলশর-যোজক কাম।\nগোপাঙ্গনাগণ,\nচিত্ত-বিনোদন,\nসমস্ত গুণগণ-ধাম॥",
+   "যামুন-জীবন,\nকেলিপরায়ণ,\nমানস-চন্দ্রচকোর।\nহরিনাম-সুধারস,\nগাও কৃষ্ণ-যশ,\nরাখ বচন মন মোর॥"
+  ],
+  "iast": [
+   "vibhāvarī-śeṣa,\nāloka-praveśa,\nnidrā chāḍi’ uṭha jīva\nbala hari hari,\nmukunda murāri,\nrāma-kṛṣṇa hayagrīva",
+   "nṛsiṁha vāmana,\nśrīmadhusūdana,\nvrajendranandana śyāma\npūtanā-ghātana,\nkaiṭabha-śātana,\njaya dāśarathi-rāma",
+   "yaśodā-dulāla,\ngovinda gopāla,\nvṛndāvana-purandara\ngopī-priyajana,\nrādhikā-ramaṇa,\nbhuvana-sundara-vara",
+   "rāvaṇāntakara,\nmākhana-taskara,\ngopījana-vastrahārī\nvrajera rākhāla,\ngopavṛnda-pāla,\ncittahārī vaṁśīdhārī",
+   "yogīndra-vandana,\nśrīnanda-nandana,\nvrajajana-bhayahārī\nnavīna nīrada,\nrūpa manohara,\nmohana-vaṁśīvihārī",
+   "yaśodā-nandana,\nkaṁsa-nisūdana,\nnikuñja-rāsavilāsī\nkadamba-kānana,\nrāsaparāyaṇa,\nvṛndāvipina-nivāsī",
+   "ānanda-vardhana,\nprema-niketana,\nphulaśara-yojaka kāma\ngopāṅganāgaṇa,\ncitta-vinodana,\nsamasta guṇagaṇa-dhāma",
+   "yāmuna-jīvana,\nkeliparāyaṇa,\nmānasa-candracakora\nharināma-sudhārasa,\ngāo kṛṣṇa-yaśa,\nrākha vacana mana mora"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-59": {
+  "bn": [
+   "জনম সফল তা’র,\nকৃষ্ণ-দরশন যা’র,\nভাগ্যে হইয়াছে একবার।\nবিকশিয়া হৃন্নয়ন,\nকরি’ কৃষ্ণ-দরশন,\nছাড়ে জীব চিত্তের বিকার॥",
+   "বৃন্দাবন-কেলি-চতুর বনমালী।\nত্রিভঙ্গ-ভঙ্গিম রূপ,\nবংশীধারী অপরূপ,\nরসময়নিধি, গুণশালী॥",
+   "বর্ণ-নবজলধর,\nশিরে শিখিপিচ্ছবর,\nঅলকা তিলক শোভা পায়।\nপরিধানে পীতবাস,\nবদনে মধুর হাস,\nহেন রূপ জগত মাতায়॥",
+   "ইন্দ্রনীল জিনি,\nকৃষ্ণরূপখানি,\nহেরিয়া কদম্বমূলে।\nমন উচাটন,\nনা চলে চরণ,\nসংসার গেলাম ভুলে॥",
+   "(সখি হে) সুধাময়, সেরূপ মাধুরী।\nদেখিলে নয়ন,\nহয় অচেতন,\nঝরে প্রেমময় বারি॥",
+   "কিবা চূড়া শিরে,\nকিবা বংশী করে,\nকিবা সে ত্রিভঙ্গ ঠাম।\nচরণকমলে,\nঅমিয়া উছলে,\nতাহাতে নূপুরদাম॥",
+   "সদা আশা করি,\nভৃঙ্গরূপ ধরি’,\nচরণকমলে স্থান।\nঅনায়াসে পাই,\nকৃষ্ণগুণ গাই,\nআর না ভজিব আন॥"
+  ],
+  "iast": [
+   "janama saphala tā’ra,\nkṛṣṇa-daraśana yā’ra,\nbhāgye haiyāche ekabāra\nvikaśiyā hṛnnayana,\nkari’ kṛṣṇa-daraśana,\nchāḍe jīva cittera vikāra",
+   "vṛndāvana-keli-catura vanamālī\ntribhaṅga-bhaṅgima rūpa,\nvaṁśīdhārī aparūpa,\nrasamayanidhi, guṇaśālī",
+   "varṇa-navajaladhara,\nśire śikhipicchavara,\nalakā tilaka śobhā pāya\nparidhāne pītavāsa,\nvadane madhura hāsa,\nhena rūpa jagata mātāya",
+   "indranīla jini,\nkṛṣṇarūpakhāni,\nheriyā kadambamūle\nmana ucāṭana,\nnā cale caraṇa,\nsaṁsāra gelāma bhule",
+   "(sakhi he) sudhāmaya, serūpa mādhurī\ndekhile nayana,\nhaya acetana,\njhare premamaya vāri",
+   "kibā cūḍā śire,\nkibā vaṁśī kare,\nkibā se tribhaṅga ṭhāma\ncaraṇakamale,\namiyā uchale,\ntāhāte nūpuradāma",
+   "sadā āśā kari,\nbhṛṅgarūpa dhari’,\ncaraṇakamale sthāna\nanāyāse pāi,\nkṛṣṇaguṇa gāi,\nāra nā bhajiba āna"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-60": {
+  "bn": [
+   "বহির্মুখ হ’য়ে,\nমায়ারে ভজিয়ে,\nসংসারে হইনু রাগী।\nকৃষ্ণ দয়াময়,\nপ্রপঞ্চে উদয়,\nহইলা আমার লাগি’॥",
+   "(সখি হে) কৃষ্ণচন্দ্র গুণের সাগর।\nঅপরাধী জনে,\nকৃপা বিতরণে,\nশোধিতে নহে কাতর॥",
+   "সংসারে আসিয়া,\nপ্রকৃতি ভজিয়া,\nপুরুষাভিমানে মরি।\nকৃষ্ণ দয়া করি’,\nনিজে অবতরি’,\nবংশীরবে নিলা হরি’॥",
+   "এমন রতনে,\nবিশেষ যতনে,\nভজ সখি! অবিরত।\nবিনোদ এখনে,\nশ্রীকৃষ্ণচরণে,\nগুণে বাঁধা, সদা নত॥"
+  ],
+  "iast": [
+   "bahirmukha ha’ye,\nmāyāre bhajiye,\nsaṁsāre hainu rāgī\nkṛṣṇa dayāmaya,\nprapañce udaya,\nhailā āmāra lāgi’",
+   "(sakhi he) kṛṣṇacandra guṇera sāgara\naparādhī jane,\nkṛpā vitaraṇe,\nśodhite nahe kātara",
+   "saṁsāre āsiyā,\nprakṛti bhajiyā,\npuruṣābhimāne mari\nkṛṣṇa dayā kari’,\nnije avatari’,\nvaṁśīrave nilā hari’",
+   "emana ratane,\nviśeṣa yatane,\nbhaja sakhi! avirata\nvinoda ekhane,\nśrīkṛṣṇacaraṇe,\nguṇe bā̃dhā, sadā nata"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-61": {
+  "bn": [
+   "শুন হে রসিক জন,\nকৃষ্ণগুণ অগণন,\nঅনন্ত কহিতে নাহি পারে।\nকৃষ্ণ জগতের গুরু,\nকৃষ্ণ বাঞ্ছাকল্পতরু,\nনাবিক সে ভব-পারাবারে॥",
+   "হৃদয় পীড়িত যা’র,\nকৃষ্ণ চিকিৎসক তা’র,\nভব-রোগ নাশিতে চতুর।\nকৃষ্ণ বহির্মুখজনে,\nপ্রেমামৃত-বিতরণে,\nক্রমে লয় নিজ অন্তঃপুর॥",
+   "কর্ম্মবন্ধ-জ্ঞানবন্ধ,\nআবেশে মানব অন্ধ,\nতা’রে কৃষ্ণ করুণা-সাগর।\nপাদপদ্ম-মধু দিয়া,\nঅন্ধভাব ঘুচাইয়া,\nচরণে করেন অনুচর॥",
+   "বিধিমার্গরত জনে,\nস্বাধীনতা-রত্নদানে,\nরাগমার্গে করান প্রবেশ।\nরাগ-বশবর্তী হ’য়ে,\nপারকীয় ভাবাশ্রয়ে,\nলভে জীব কৃষ্ণপ্রেমাবেশ॥",
+   "প্রেমামৃত-বারিধারা,\nসদা পানরত তাঁ’রা,\nকৃষ্ণ তাঁহাদের বন্ধু পতি।\nসেই সব ব্রজ জন,\nসুকল্যাণ-নিকেতন,\nদীনহীন বিনোদের গতি॥"
+  ],
+  "iast": [
+   "śuna he rasika jana,\nkṛṣṇaguṇa agaṇana,\nananta kahite nāhi pāre\nkṛṣṇa jagatera guru,\nkṛṣṇa vāñchākalpataru,\nnāvika se bhava-pārāvāre",
+   "hṛdaya pīḍita yā’ra,\nkṛṣṇa cikitsaka tā’ra,\nbhava-roga nāśite catura\nkṛṣṇa bahirmukhajane,\npremāmṛta-vitaraṇe,\nkrame laya nija antaḥpura",
+   "karmabandha-jñānabandha,\nāveśe mānava andha,\ntā’re kṛṣṇa karuṇā-sāgara\npādapadma-madhu diyā,\nandhabhāva ghucāiyā,\ncaraṇe karena anucara",
+   "vidhimārgarata jane,\nsvādhīnatā-ratnadāne,\nrāgamārge karāna praveśa\nrāga-vaśavartī ha’ye,\npārakīya bhāvāśraye,\nlabhe jīva kṛṣṇapremāveśa",
+   "premāmṛta-vāridhārā,\nsadā pānarata tā̃’rā,\nkṛṣṇa tā̃hādera bandhu pati\nsei saba vraja jana,\nsukalyāṇa-niketana,\ndīnahīna vinodera gati"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-62": {
+  "bn": [
+   "জীবে কৃপা করি,\nগোলোকের হরি,\nব্রজভাব প্রকাশিল।\nসে ভাবরসজ্ঞ,\nবৃন্দাবন-যোগ্য,\nজড়বুদ্ধি না হইল॥",
+   "কৃষ্ণলীলা-সমুদ্র অপার।\nবৈকুণ্ঠ-বিহার,\nসমান ইঁহার,\nকভু নহে জা’ন সার॥",
+   "কৃষ্ণ নরাকার,\nসর্ব্ব-রসাধার,\nশৃঙ্গারের বিশেষতঃ।\nবৈকুণ্ঠসাধক,\nসখ্যে অপারক,\nমধুরে না হয় রত॥",
+   "ব্রজে কৃষ্ণধন,\nনবীন মদন,\nঅপ্রাকৃত-রসময়।\nজীবের সহিত,\nনিত্যলীলোচিত,\nকৃষ্ণ-গুণগণ হয়॥"
+  ],
+  "iast": [
+   "jīve kṛpā kari,\ngolokera hari,\nvrajabhāva prakāśila\nse bhāvarasajña,\nvṛndāvana-yogya,\njaḍabuddhi nā haila",
+   "kṛṣṇalīlā-samudra apāra\nvaikuṇṭha-vihāra,\nsamāna ĩhāra,\nkabhu nahe jā’na sāra",
+   "kṛṣṇa narākāra,\nsarva-rasādhāra,\nśṛṅgārera viśeṣataḥ\nvaikuṇṭhasādhaka,\nsakhye apāraka,\nmadhure nā haya rata",
+   "vraje kṛṣṇadhana,\nnavīna madana,\naprākṛta-rasamaya\njīvera sahita,\nnityalīlocita,\nkṛṣṇa-guṇagaṇa haya"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-63": {
+  "bn": [
+   "যমুনা পুলিনে,\nকদম্ব-কাননে,\nকি হেরিনু সখি! আজ।\nশ্যাম বংশীধারী,\nমণিমঞ্চোপরি,\nকরে লীলা রসরাজ॥",
+   "কৃষ্ণকেলি সুধা-প্রস্রবণ।\nঅষ্টদলোপরি,\nশ্রীরাধা শ্রীহরি,\nঅষ্টসখী পরিজন॥",
+   "সুগীত-নর্তনে,\nসব সখীগণে,\nতুষিছে যুগলধনে।\nকৃষ্ণলীলা হেরি’,\nপ্রকৃতি সুন্দরী,\nবিস্তারিছে শোভা বনে॥",
+   "ঘরে না যাইব,\nবনে প্রবেশিব,\nও লীলা-রসের তরে।\nত্যজি’ কুললাজ,\nভজ ব্রজরাজ,\nবিনোদ মিনতি করে॥"
+  ],
+  "iast": [
+   "yamunā puline,\nkadamba-kānane,\nki herinu sakhi! āja\nśyāma vaṁśīdhārī,\nmaṇimañcopari,\nkare līlā rasarāja",
+   "kṛṣṇakeli sudhā-prasravaṇa\naṣṭadalopari,\nśrīrādhā śrīhari,\naṣṭasakhī parijana",
+   "sugīta-nartane,\nsaba sakhīgaṇe,\ntuṣiche yugaladhane\nkṛṣṇalīlā heri’,\nprakṛti sundarī,\nvistāriche śobhā vane",
+   "ghare nā yāiba,\nvane praveśiba,\no līlā-rasera tare\ntyaji’ kulalāja,\nbhaja vrajarāja,\nvinoda minati kare"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
+  }
+ },
+ "kalyana-kalpataru-64": {
+  "bn": [
+   "কৃষ্ণ বংশীগীত শুনি’,\nদেখি’ চিত্রপটখানি,\nলোকমুখে গুণ শ্রবণিয়া।\nপূর্ব্বরাগাক্রান্ত চিত,\nউন্মাদ-লক্ষণান্বিত,\nসখীসঙ্গে চলিল ধাইয়া॥",
+   "নিকুঞ্জকাননে করিল অভিসার।\nনা মানিল নিবারণ,\nগৃহকার্য্য অগণন,\nধর্ম্মাধর্ম্ম না করিল বিচার॥",
+   "যমুনাপুলিনে গিয়া,\nসখীগণে সম্বোধিয়া,\nজিজ্ঞাসিল প্রিয়ের উদ্দেশ।\nছাড়িল প্রাণের ভয়,\nবনেতে প্রবেশ হয়,\nবংশীধ্বনি করিয়া নির্দ্দেশ॥",
+   "নদী যথা সিন্ধু-প্রতি,\nধায় অতি বেগবতী,\nসেইরূপ রসবতী সতী।\nঅতি বেগে কুঞ্জবনে,\nগিয়া কৃষ্ণ সন্নিধানে,\nআত্ম-নিবেদনে কৈল মতি॥",
+   "কেন মোর দুর্ব্বলা লেখনী নাহি সরে?\nঅভিসার আরম্ভিয়া সকম্প অন্তরে॥\nমিলন, সম্ভোগ, বিপ্রলম্ভাদি-বর্ণন।\nপ্রকাশ করিতে নাহি সরে মম মন॥",
+   "দুর্ভাগা না বুঝে রাসলীলা-তত্ত্বসার।\nশূকর যেমন নাহি চিনে মুক্তাহার॥\nঅধিকারহীন-জন-মঙ্গল চিন্তিয়া।\nকীর্ত্তন করিনু শেষ, কাল বিচারিয়া॥"
+  ],
+  "iast": [
+   "kṛṣṇa vaṁśīgīta śuni’,\ndekhi’ citrapaṭakhāni,\nlokamukhe guṇa śravaṇiyā\npūrvarāgākrānta cita,\nunmāda-lakṣaṇānvita,\nsakhīsaṅge calila dhāiyā",
+   "nikuñjakānane karila abhisāra\nnā mānila nivāraṇa,\ngṛhakārya agaṇana,\ndharmādharma nā karila vicāra",
+   "yamunāpuline giyā,\nsakhīgaṇe sambodhiyā,\njijñāsila priyera uddeśa\nchāḍila prāṇera bhaya,\nvanete praveśa haya,\nvaṁśīdhvani kariyā nirdeśa",
+   "nadī yathā sindhu-prati,\ndhāya ati vegavatī,\nseirūpa rasavatī satī\nati vege kuñjavane,\ngiyā kṛṣṇa sannidhāne,\nātma-nivedane kaila mati",
+   "kena mora durbalā lekhanī nāhi sare?\nabhisāra ārambhiyā sakampa antare\nmilana, sambhoga, vipralambhādi-varṇana\nprakāśa karite nāhi sare mama mana",
+   "durbhāgā nā bujhe rāsalīlā-tattvasāra\nśūkara yemana nāhi cine muktāhāra\nadhikārahīna-jana-maṅgala cintiyā\nkīrtana karinu śeṣa, kāla vicāriyā"
+  ],
+  "source": {
+   "en": "Kalyāṇa-kalpataru, Bengali edition of Śrī Caitanya Sārasvata Maṭha, Navadvīpa, 1988",
+   "ru": "«Кальяна-калпатару», бенгальское издание Шри Чайтанья Сарасвата Матха, Навадвипа, 1988 год"
   }
  }
 }
