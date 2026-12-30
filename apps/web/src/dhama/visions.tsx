@@ -11,7 +11,7 @@
 import { easel } from "./gauge";
 import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from "react";
 import { mind, say } from "./dasa";
-import { english, t as word } from "./lang";
+import { english, phrase, t as word } from "./lang";
 import { LEAVES, plant, shoot, sprig } from "./flora";
 import { WORLDS, drawJourney, dropPlates, plate } from "./ascent";
 import mala from "./worlds/mala.webp"; import diyaPlate from "./worlds/diya.webp"; import flameSheet from "./worlds/flame.webp";
@@ -222,7 +222,7 @@ const drawHill: Draw = (g, w, h, p, t) => {
 /* ── десять тысяч лет: точка — год; сначала виден один огонь, потом весь простор впереди ── */
 const drawYears: Draw = (g, w, h, p, t) => {   // одна линия времени: сперва видны прошедшие годы, потом взгляд отходит, и видно, как мало прошло
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const big = w >= 735, m = big ? Math.max(w * 0.0625, (w - 1260) / 2) : 24, L = w - 2 * m, past = new Date().getFullYear() - 1486, k = smooth((p - 0.3) / 0.42), span = 640 * Math.pow(10000 / 640, k), X = (y: number) => m + (y / span) * L, y0 = h * (big ? 0.44 : 0.4), grow = smooth(p / 0.24), lit = X(past * grow);
-  const face = (n: number, b: number) => `${b} ${n}px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", sans-serif`, year = (n: number) => { const s = Math.round(n), x = s >= 10000 ? (english() ? "10,000" : "10\u00a0000") : english() ? s.toLocaleString("en-US") : s >= 1000 ? `${Math.floor(s / 1000)}\u00a0${String(s % 1000).padStart(3, "0")}` : String(s); if (english()) return `${x} years`; const a = s % 100, c = s % 10; return `${x}\u00a0${a > 10 && a < 15 ? "лет" : c === 1 ? "год" : c > 1 && c < 5 ? "года" : "лет"}`; };
+  const face = (n: number, b: number) => `${b} ${n}px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", sans-serif`, year = (n: number) => { const s = Math.round(n), x = s >= 10000 ? (english() ? "10,000" : "10\u00a0000") : english() ? s.toLocaleString("en-US") : s >= 1000 ? `${Math.floor(s / 1000)}\u00a0${String(s % 1000).padStart(3, "0")}` : String(s); if (english()) return phrase("{0} years", "", x); const a = s % 100, c = s % 10; return `${x}\u00a0${a > 10 && a < 15 ? "лет" : c === 1 ? "год" : c > 1 && c < 5 ? "года" : "лет"}`; };
   g.lineCap = "round"; g.textBaseline = "alphabetic"; g.textAlign = "left"; g.strokeStyle = "rgb(66,66,69)"; g.lineWidth = 3; g.beginPath(); g.moveTo(m, y0); g.lineTo(m + L, y0); g.stroke();
   for (const [d, tall, a] of [[100, 8, 1 - smooth(k * 2.2)], [1000, 12, smooth((k - 0.35) / 0.4)]] as const) { if (a < 0.02) continue; g.globalAlpha = a; g.lineWidth = 1.5; g.strokeStyle = "rgb(110,110,115)"; g.beginPath(); for (let y = d; X(y) <= m + L + 1; y += d) { g.moveTo(X(y), y0 + 12); g.lineTo(X(y), y0 + 12 + tall); } g.stroke(); } g.globalAlpha = 1;
   const c = g.createLinearGradient(m, 0, Math.max(lit, m + 1), 0); c.addColorStop(0, "rgb(176,126,44)"); c.addColorStop(1, "rgb(255,220,132)"); g.strokeStyle = c; g.lineWidth = 5; g.beginPath(); g.moveTo(m, y0); g.lineTo(Math.max(lit, m + 0.1), y0); g.stroke(); g.globalCompositeOperation = "lighter"; const r = 46 + 4 * Math.sin(t * 1.6), s = glow(); g.drawImage(s, lit - r, y0 - r, r * 2, r * 2); g.globalCompositeOperation = "source-over"; g.fillStyle = "rgb(255,248,226)"; g.beginPath(); g.arc(lit, y0, 5, 0, TAU); g.fill();

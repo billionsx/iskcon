@@ -12,7 +12,7 @@ import { Pic, useColumns } from "../galleries";
 import { PlayGlyph, type GuestItem } from "../DhamaGuests";
 import { clock, ratioOf } from "../lite";
 import { leave } from "../course";
-import { english, homePath, t } from "../lang";
+import { homePath, phrase, t } from "../lang";
 import { calm } from "../stage";
 import { SCRIPTURE_VOICE } from "../../ui/voice";
 import { zoom, type Turn } from "../turn";
@@ -47,7 +47,7 @@ const Ways = ({ end, go }: { end: boolean[]; go: (d: number) => void }) => end[0
 /** Снимок во весь экран по нажатию. */
 function useViewer(images: string[], caps: (string | null)[]) {
   const [at, setAt] = useState<number | null>(null), n = images.length;
-  const name = (i: number) => (caps[i] ? (english() ? `Open photo: ${caps[i]}` : `Открыть фото: ${caps[i]}`) : english() ? `Open photo ${i + 1} of ${n}` : `Открыть фото ${i + 1} из ${n}`);
+  const name = (i: number) => (caps[i] ? `${phrase("Open photo", "Открыть фото")}: ${caps[i]}` : phrase("Open photo {0} of {1}", "Открыть фото {0} из {1}", i + 1, n));
   return { open: setAt, name, view: at === null ? null : <FilmViewer frames={images.map((src, i): Frame => ({ kind: "image", src, title: caps[i] ? typo(caps[i] as string) : null }))} start={at} onClose={() => setAt(null)} /> };
 }
 /** Слова на карточке: писание своим голосом, слово dāsa прямым. */
@@ -151,8 +151,8 @@ export function Highlights({ images, caps, head }: { images: string[]; caps: (st
     <section ref={box} className="ab ab-black ab-high" data-ch={head?.ch}>
       {head && <div className="ab-in"><h2 className="ab-title">{say(typo(head.title))}</h2>{head.lead && <p>{say(typo([first, rest].filter(Boolean).join(" ")))}</p>}</div>}
       <ul className="ab-row" ref={row}>{images.map((src, i) => <li key={src} className={i === at ? "on" : undefined} style={vars({ "--ar": ratioOf(src) })}><button type="button" aria-label={v.name(i)} onClick={() => v.open(i)}><Pic src={src} sizes="(min-width: 735px) 50vw, 88vw" alt={caps[i] ?? ""} /></button>{caps[i] && <span>{typo(caps[i] as string)}</span>}</li>)}</ul>
-      <div className="ab-dots" data-play={play && seen ? "" : undefined}><div role="group" aria-label={english() ? "Photos" : "Фотографии"}>{images.map((src, i) => <button key={src} type="button" aria-label={v.name(i).replace(/^(Open|Открыть) /, "")} aria-current={i === at || undefined} onClick={() => { setPlay(false); to(i); }}><i>{i === at && <b key={`${at}`} onAnimationEnd={() => to(at === n - 1 ? 0 : at + 1)} />}</i></button>)}</div>
-        <button type="button" className="ab-play" aria-label={play ? (english() ? "Pause" : "Остановить") : english() ? "Play" : "Продолжить"} onClick={() => setPlay(!play)}>{play ? <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4h2.6v12H6zM11.4 4H14v12h-2.6z" fill="currentColor" /></svg> : <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.4 3.8v12.4L16 10z" fill="currentColor" /></svg>}</button></div>
+      <div className="ab-dots" data-play={play && seen ? "" : undefined}><div role="group" aria-label={phrase("Photos", "Фотографии")}>{images.map((src, i) => <button key={src} type="button" aria-label={v.name(i).replace(/^(Open|Открыть) /, "")} aria-current={i === at || undefined} onClick={() => { setPlay(false); to(i); }}><i>{i === at && <b key={`${at}`} onAnimationEnd={() => to(at === n - 1 ? 0 : at + 1)} />}</i></button>)}</div>
+        <button type="button" className="ab-play" aria-label={play ? phrase("Pause", "Остановить") : phrase("Play", "Продолжить")} onClick={() => setPlay(!play)}>{play ? <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4h2.6v12H6zM11.4 4H14v12h-2.6z" fill="currentColor" /></svg> : <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.4 3.8v12.4L16 10z" fill="currentColor" /></svg>}</button></div>
       {v.view}
     </section>
   );
@@ -170,7 +170,7 @@ export function Banner({ s }: { s: Extract<Life, { t: "saying" }> }) {
 
 /* ── Лента: снимки одного роста, подпись под каждым, новые подгружаются на ходу ── */
 const kindOf = (x: GuestItem) => (x.kind === "video" ? "video" : "image") as "video" | "image", faceOf = (x: GuestItem) => (x.kind === "image" ? x.src : x.poster) ?? "";
-const watch = (x: GuestItem, more = "") => `${x.kind === "video" ? (english() ? "Watch" : "Смотреть") : english() ? "Open photo" : "Открыть фото"}: ${[own(x.cap) || t("Махабхава Дхама"), more].filter(Boolean).join(", ")}`;
+const watch = (x: GuestItem, more = "") => `${x.kind === "video" ? phrase("Watch", "Смотреть") : phrase("Open photo", "Открыть фото")}: ${[own(x.cap) || t("Махабхава Дхама"), more].filter(Boolean).join(", ")}`;
 export function Strip({ title, items }: { title: string; items: GuestItem[] }) {
   const list = items.filter((x) => x.kind !== "audio"), [n, setN] = useState(16), { row, end, go } = useRow<HTMLUListElement>(n), [open, setOpen] = useState<number | null>(null);
   useEffect(() => { const el = row.current; if (!el) return; const on = () => { if (el.scrollLeft > el.scrollWidth - el.clientWidth * 2.2) setN((x) => Math.min(list.length, Math.max(x, x + 12))); }; el.addEventListener("scroll", on, { passive: true }); return () => el.removeEventListener("scroll", on); }, [list.length, row]);

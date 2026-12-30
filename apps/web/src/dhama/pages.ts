@@ -8,10 +8,10 @@
  *
  * id — знак части и её место на главной (#lineage), slug — адрес её страницы: /lineage по-английски и /ru/lineage по-русски.
  */
-/** Слово на двух языках: английское, русское. */
-export type Pair = readonly [en: string, ru: string];
+import { langAt, type Lang, type Pair } from "./langs";
+export type { Pair };
 /** name — имя в меню, строке страницы и подвале. Семь имён утверждены владельцем 29.12.2026: «Да, ставь названия». */
-export interface DhamaPart { id: string; slug: string; label: string; name: Pair; title: [en: string, ru: string]; say: [en: string, ru: string]; image: string }
+export interface DhamaPart { id: string; slug: string; label: string; name: Pair; title: Pair; say: Pair; image: string }
 export const DHAMA_PARTS: readonly DhamaPart[] = [
   { id: "dhama", slug: "about", label: "Махабхава Дхама", name: ["Mahābhāva Dhāma", "Махабхава Дхама"], title: ["What Mahābhāva Dhāma is", "Что такое Махабхава Дхама"], image: "/media/site/9f5feb0637d2f6c112c6.png",
     say: ["The bhakti creeper from śraddhā to mahābhāva, two oceans of divine love and the lotus of Navadvīpa.", "Лиана бхакти от шраддхи до махабхавы, два океана любви к Богу и лотос Навадвипы."] },
@@ -77,7 +77,7 @@ export const SITE_ORDER: readonly { slug: string; name: Pair; spa: boolean }[] =
 
 /** Слаги страниц, которые открываются внутри презентации, кроме главной. */
 export const DHAMA_SLUGS: readonly string[] = SITE_ORDER.filter((x) => x.spa).map((x) => x.slug);
-/** /lineage, /ru/lineage → { slug, ru }; чужой адрес → null. */
-export function dhamaPage(path: string): { slug: string; ru: boolean } | null {
-  const m = /^(\/ru)?\/([a-z-]+)\/?$/.exec(path); return m && DHAMA_SLUGS.includes(m[2]) ? { slug: m[2], ru: !!m[1] } : null;
+/** /lineage, /ru/lineage, /hi/lineage → { slug, lang }; чужой адрес → null. */
+export function dhamaPage(path: string): { slug: string; lang: Lang } | null {
+  const [lang, slug] = langAt(path); return DHAMA_SLUGS.includes(slug) ? { slug, lang } : null;
 }

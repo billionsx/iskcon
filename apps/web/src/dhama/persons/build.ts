@@ -76,7 +76,7 @@ function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js
   const t = (k: string) => set(u(k), lang), line = (v: Words) => set(v[lang].replace(/\n/g, " · "), lang);
   const extra = (s: Scene) => (s.water ? ` data-water="${esc(JSON.stringify(Object.fromEntries(["wide", "tall"].map((k) => { const m = p.media[`${s.water}-${k}`]; return [k, { ...m.cam, map: `${c.base}/${s.water}-${k}.webp` }]; }))))}"` : "");
   /* меню одно на весь сайт: ../menu/ */
-  const menu: Menu = { l: lang === "ru" ? 1 : 0, here: h.slug, other: pathOf(h, other[0]), name: h.short[lang], title: h.name[lang], places: chapters.map((s) => ({ label: s.chapter![lang], href: `#${s.id}` })) };
+  const menu: Menu = { l: lang, here: h.slug, name: h.short[lang], title: h.name[lang], places: chapters.map((s) => ({ label: s.chapter![lang], href: `#${s.id}` })) };
   const notes = `<h2>${t("sources")}</h2><ul>${[...new Set(cites.map((k) => line(p.sources[k].ref)))].map((x) => `<li>${x}</li>`).join("")}</ul>${books.map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.notes).map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.media).some((m) => m.drawn) ? `<p>${t("drawn")}</p>` : ""}`;
   return `<!doctype html>
 <html lang="${LANGS[lang].tag}">

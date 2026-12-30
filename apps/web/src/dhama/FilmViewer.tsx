@@ -6,7 +6,7 @@
  */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { english, t } from "./lang";
+import { phrase, t } from "./lang";
 import "./standard.css";
 import "./show.css";
 import { fast, liteFallback, sharp } from "./lite";
@@ -79,7 +79,7 @@ export function FilmViewer({ frames, start, onClose }: { frames: Frame[]; start:
     <div ref={box} className="mds-view" role="dialog" aria-modal="true" aria-label={t("Просмотр")} tabIndex={-1}>
       <div className="mds-view-bar">
         <button type="button" className="mds-view-btn" aria-label={t("Закрыть")} onClick={onClose}><Glyph d="M6 6l12 12M18 6L6 18" /></button>
-        {n > 1 && <div className="mds-view-count" aria-live="polite">{idx + 1} {english() ? "of" : "из"} {n}</div>}
+        {n > 1 && <div className="mds-view-count" aria-live="polite">{phrase("{0} of {1}", "{0} из {1}", idx + 1, n)}</div>}
       </div>
       <div ref={track} className="mds-view-track" onScroll={onScroll} onPointerDown={free} onWheel={free} onTouchStart={free}>
         {frames.map((f, i) => {

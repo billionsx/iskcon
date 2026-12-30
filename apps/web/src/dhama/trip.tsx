@@ -7,7 +7,7 @@
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { hotIn, typo } from "./canon";
-import { english, t } from "./lang";
+import { english, inIndic, locale, phrase, t } from "./lang";
 import { ROUNDS, type Shade, EARTH_FRAG } from "./shade";
 import { Canvas, Pin, calm, glow, landPoints, progress, type Draw } from "./stage";
 import { SCRIPTURE_VOICE } from "../ui/voice";
@@ -17,9 +17,9 @@ import "./trip.css";
 
 export interface Travels { t: "travels"; chapter?: string; text: string; key?: string; sign: string }
 
-const place = (k: number) => PLACES[k][english() ? 1 : 0];
-const MONTH = (y: number, m: number) => { const s = new Intl.DateTimeFormat(english() ? "en-US" : "ru-RU", { month: "long", timeZone: "UTC" }).format(Date.UTC(y, m - 1, 15)); return s[0].toUpperCase() + s.slice(1); };
-const DAY = (l: Leg) => (l.loose ? MONTH(l.year, l.month) : new Intl.DateTimeFormat(english() ? "en-US" : "ru-RU", { month: "long", day: "numeric", timeZone: "UTC" }).format(Date.UTC(l.year, l.month - 1, l.day)));
+const place = (k: number) => (inIndic() ? t(PLACES[k][0]) : PLACES[k][english() ? 1 : 0]);
+const MONTH = (y: number, m: number) => { const s = new Intl.DateTimeFormat(locale(), { month: "long", timeZone: "UTC" }).format(Date.UTC(y, m - 1, 15)); return s[0].toUpperCase() + s.slice(1); };
+const DAY = (l: Leg) => (l.loose ? MONTH(l.year, l.month) : new Intl.DateTimeFormat(locale(), { month: "long", day: "numeric", timeZone: "UTC" }).format(Date.UTC(l.year, l.month - 1, l.day)));
 const HOW = () => ["", t("Корабль «Джаладута»"), t("Самолёт"), t("Поезд"), t("Машина"), t("Автобус")];
 /** Знаки дороги: одна сетка 24, одна толщина. */
 const SIGNS = ["", "M4 15.5h16l-2.2 4.2H6.2zM7 15.5V11h10v4.500M10 11V6.500h4V11", "M12 3.500c.9 0 1.300 1.100 1.300 2.300v4l6.700 4v1.900l-6.700-2v3.900l1.900 1.400v1.500L12 19.700l-3.200.8V19l1.900-1.400v-3.900l-6.700 2v-1.900l6.700-4v-4c0-1.200.4-2.300 1.300-2.300z", "M7.500 4h9A1.500 1.500 0 0 1 18 5.500v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-10A1.500 1.500 0 0 1 7.500 4zM6 11h12M9 17.500L7 20.500M15 17.500l2 3M9 14.300h.01M15 14.300h.01", "M4 16v-3.500l2-5A1.800 1.800 0 0 1 7.700 6.300h8.600A1.800 1.800 0 0 1 18 7.500l2 5V16zM5 12h14M6.500 16v2M17.500 16v2M7.500 14h.01M16.500 14h.01", "M6.500 5h11A1.500 1.500 0 0 1 19 6.500V17H5V6.500A1.500 1.500 0 0 1 6.500 5zM5 12h14M7.500 17v2M16.500 17v2M8 14.500h.01M16 14.500h.01"];
@@ -74,7 +74,7 @@ export function TravelsScene({ s, lit, source }: { s: Travels; lit: (x: string, 
 /** Весь путь по годам: листок поверх сцены. */
 function All({ onClose }: { onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null), T = trip(), words = HOW(); useEffect(() => { const d = ref.current; if (d && !d.open) { d.showModal(); d.style.setProperty("--head", `${(d.querySelector("header")?.offsetHeight ?? 64) - 1}px`); } return () => d?.close(); }, []);
-  const real = T.legs.filter((l) => l.month), sum = english() ? `${real.length} journeys, ${T.places} cities and places` : `${real.length} переездов, ${T.places} городов и мест`;
+  const real = T.legs.filter((l) => l.month), sum = phrase("{0} journeys, {1} cities and places", "{0} переездов, {1} городов и мест", real.length, T.places);
   return (
     <dialog ref={ref} className="mds-sheet mds-trip-sheet" aria-label={t("Путешествия Шрилы Прабхупады")} onClose={onClose} onClick={(e: { target: unknown }) => { if (e.target === ref.current) ref.current?.close(); }}>
       <div><header><h2>{typo(t("Путешествия Шрилы Прабхупады"))}</h2><button type="button" aria-label={t("Закрыть")} onClick={() => ref.current?.close()}><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button></header>

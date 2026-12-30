@@ -11,7 +11,7 @@ import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode, type Re
 import { hotIn, own, typo } from "./canon";
 import { INDIA, SEA, at, bend, drawRivers, drawSheets, dropSheets, fetchSheets, fly, sm, spot, trace, up, way, type Look, type View, type Way } from "./chart";
 import { say } from "./dasa";
-import { english, t } from "./lang";
+import { locale, t } from "./lang";
 import { Canvas, Pin, calm, entry, glow, progress, step, type Draw } from "./stage";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 import "./passage.css";
@@ -164,7 +164,7 @@ function logDraw(D: number[], room: Room): Draw {
 /** Крупная молитва набрана свободнее обычной строки: держатся только предлог и тире. Длинная связка в конце строфы оставляла в Safari слово на строке одно. */
 const loose = (x: string) => x.replace(/(\S*)\u00a0(?=(\S?))/g, (_m, w: string, n: string) => w + (/^[—–]/.test(n) || /^(?:(?!же$|ли$|бы$)[а-яё]{1,2}|для|при|над|под|без|a|an|the)$/i.test(w.split(/[\s\u00a0]/).pop() ?? "") ? "\u00a0" : " "));
 const SEA_FIRST = SEA.slice(-2);
-const date = (day: number) => new Intl.DateTimeFormat(english() ? "en-US" : "ru-RU", { month: "long", day: "numeric", timeZone: "UTC" }).format(Date.UTC(1965, 7, 12 + day));
+const date = (day: number) => new Intl.DateTimeFormat(locale(), { month: "long", day: "numeric", timeZone: "UTC" }).format(Date.UTC(1965, 7, 12 + day));
 function Log({ s, k }: { s: Extract<Passage, { t: "log" }>; k: Kit }) {
   const box = useRef<HTMLDivElement>(null), n = s.steps.length, key = s.steps.map((x) => x.day).join(), D = useMemo(() => key.split(",").map(Number), [key]), room = useMemo(newRoom, []), says = useRef<HTMLDivElement>(null), draw = useMemo(() => logDraw(D, room), [D, room]), was = useRef(0); useSheets(box, SEA_FIRST); useRoom(says, room, box);
   useGo(box, (p) => { const el = box.current, d = Math.round(dayAt(D, p * (n + 0.8))); if (!el || d === was.current) return; was.current = d; const b = el.querySelector("b"), m = el.querySelector("time"); if (b) b.textContent = `${t("День")} ${d}`; if (m) m.textContent = typo(date(d)); });

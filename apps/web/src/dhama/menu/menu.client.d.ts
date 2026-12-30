@@ -6,7 +6,7 @@ export interface MenuHooks {
   onGo?: (to: string, hash: string) => boolean | void;
   /** Имя страницы в строке: наверх. */
   onTop?: () => void;
-  onLang?: (e: MouseEvent) => boolean | void;
+  onLang?: (e: MouseEvent, tag: string) => boolean | void;
   onBack?: () => void;
 }
 export interface MenuControl { place: (k: number) => void; quiet: (on: boolean) => void; close: () => void; stop: () => void }

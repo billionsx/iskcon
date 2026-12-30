@@ -115,8 +115,8 @@ export function textHtml(t: Text, l: Lang): string {
 /** Середина страницы. text — готовая разметка текста, если он стоит на самой странице. */
 export const worksHtml = (p: WorkPage, text = ""): string => (p.id ? one(BY_ID.get(p.id)!, p.lang, text) : index(p.lang));
 /** Обвязка с метками, которые заменяет воркер. */
-export const MARK = { title: "@@TITLE@@", about: "@@ABOUT@@", url: "@@URL@@", en: "@@EN@@", ru: "@@RU@@", other: "/@@OTHER@@", main: "<!--@@MAIN@@-->" } as const;
+export const MARK = { title: "@@TITLE@@", about: "@@ABOUT@@", url: "@@URL@@", en: "@@EN@@", ru: "@@RU@@", goEn: "/@@GOEN@@", goRu: "/@@GORU@@", main: "<!--@@MAIN@@-->" } as const;
 export function fill(shell: string, p: WorkPage, origin: string, text = ""): string {
-  const put: [string, string][] = [[MARK.title, esc(p.title)], [MARK.about, esc(p.description)], [MARK.url, origin + p[p.lang]], [MARK.en, origin + p.en], [MARK.ru, origin + p.ru], [MARK.other, p[p.lang === "ru" ? "en" : "ru"]]];
+  const put: [string, string][] = [[MARK.title, esc(p.title)], [MARK.about, esc(p.description)], [MARK.url, origin + p[p.lang]], [MARK.en, origin + p.en], [MARK.ru, origin + p.ru], [MARK.goEn, p.en], [MARK.goRu, p.ru]];
   return put.reduce((s, [k, v]) => s.split(k).join(v), shell).replace(MARK.main, () => worksHtml(p, text));
 }
