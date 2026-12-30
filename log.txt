@@ -1,0 +1,9 @@
+
+══ /ru 1440 НЕ ОТКРЫЛАСЬ: page.evaluate: Target page, context or browser has been closed
+
+══ /ru/companions 1440 · экранов 41.2 · находок 3 · 67 с
+  пустота: 3
+    после «ab.ab-tiles > BUTTON» ×1 | 617 точек, дальше ««Просто вспоминая имена всех этих вайшнавов, м» [снизу FIGURE:32; сверху mds-scene:116]
+    после «mds-arrow > mds-arrow» ×1 | 445 точек, дальше «В Махабхава Дхаме» [снизу mds-look.ab.ab-grey:144; сверху ab.ab-tone.ab-white:144]
+    после «mds-reveal.in > BUTTON» ×1 | 366 точек, дальше «Е.С. Дханурдхара Свами Махарадж» [снизу mds-reveal.in:22 ab.ab-tone.ab-grey:144; сверху mds-essay.mds-reveal.in:56 ab.ab-tone.ab-white:144]
+  помеха: картинок без снимка 0 (); с сайта не пришло 1 (/api/media 401)
