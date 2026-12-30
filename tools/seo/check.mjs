@@ -44,7 +44,7 @@ const titles = new Map(), words = new Map(), rows = [], one = async ({ at, twins
 for (let i = 0; i < pages.length; i += 6) await Promise.all(pages.slice(i, i + 6).map(one));
 if (!LOCAL) for (const u of new Set(rows.map((x) => x.img))) { const r = await get(pathOf(u), { method: "HEAD" }); if (r.status !== 200 || !/^image\//.test(r.h.get("content-type") ?? "")) say(`снимок превью не открывается: ${u} (${r.status})`); }
 rows.sort((a, b) => a.words - b.words);
-for (const x of rows) console.log(`${x.at}\t${x.title}\t${(x.about ?? "").slice(0, 160)}\th1 ${x.h1}\tld ${x.ld}\tслов ${x.words}\tбез подписи ${x.noAlt}`);
+for (const x of ALL ? rows.filter((y, i) => i % 12 === 0 || y.words < 60) : rows) console.log(`${x.at}\t${x.title}\t${(x.about ?? "").slice(0, 160)}\th1 ${x.h1}\tld ${x.ld}\tслов ${x.words}\tбез подписи ${x.noAlt}`);
 console.log(`\n${note.join("\n")}\n\nВ карте ${total}, просмотрено ${rows.length}, нарушений ${bad.length}`);
 for (const x of bad.slice(0, 200)) console.log("::error::" + x);
-process.exit(bad.length ? 1 : 0);
+process.exitCode = bad.length ? 1 : 0;   // не exit(): он обрывает журнал
