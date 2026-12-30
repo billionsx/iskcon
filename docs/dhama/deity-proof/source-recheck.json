@@ -1,0 +1,2220 @@
+{
+  "code_revision": "6c87858eca22b09933e5a55c875f1a2276986056",
+  "engine": "Playwright WebKit 26.5 desktop engine, adaptive viewports; not native iOS 27.3.1",
+  "production_deployed": false,
+  "rechecked": [
+    {
+      "h1": 1,
+      "lang": "en",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1928,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 33,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/sri-krishna",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "sri-krishna",
+      "locale": "en",
+      "width": 390,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "en",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1928,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 33,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/sri-krishna",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "sri-krishna",
+      "locale": "en",
+      "width": 820,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "en",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1928,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 33,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/sri-krishna",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "sri-krishna",
+      "locale": "en",
+      "width": 1440,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "ru",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1928,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 33,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/ru/sri-krishna",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "sri-krishna",
+      "locale": "ru",
+      "width": 390,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "ru",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1928,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 33,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/ru/sri-krishna",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "sri-krishna",
+      "locale": "ru",
+      "width": 820,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "ru",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1928,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 33,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/ru/sri-krishna",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "sri-krishna",
+      "locale": "ru",
+      "width": 1440,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "hi",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1928,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 33,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/hi/sri-krishna",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "sri-krishna",
+      "locale": "hi",
+      "width": 390,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "hi",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1928,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 33,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/hi/sri-krishna",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "sri-krishna",
+      "locale": "hi",
+      "width": 820,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "hi",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1928,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 33,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/hi/sri-krishna",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "sri-krishna",
+      "locale": "hi",
+      "width": 1440,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "bn",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1928,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 33,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/bn/sri-krishna",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "sri-krishna",
+      "locale": "bn",
+      "width": 390,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "bn",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1928,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 33,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/bn/sri-krishna",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "sri-krishna",
+      "locale": "bn",
+      "width": 820,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "bn",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1928,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 33,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/bn/sri-krishna",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "sri-krishna",
+      "locale": "bn",
+      "width": 1440,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "en",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1928,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 51,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/gauranga-mahaprabhu",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "gauranga-mahaprabhu",
+      "locale": "en",
+      "width": 390,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "en",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1928,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 51,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/gauranga-mahaprabhu",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "gauranga-mahaprabhu",
+      "locale": "en",
+      "width": 820,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "en",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1928,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 51,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/gauranga-mahaprabhu",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "gauranga-mahaprabhu",
+      "locale": "en",
+      "width": 1440,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "ru",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1928,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 51,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/ru/gauranga-mahaprabhu",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "gauranga-mahaprabhu",
+      "locale": "ru",
+      "width": 390,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "ru",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1928,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 51,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/ru/gauranga-mahaprabhu",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "gauranga-mahaprabhu",
+      "locale": "ru",
+      "width": 820,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "ru",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1928,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 51,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/ru/gauranga-mahaprabhu",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "gauranga-mahaprabhu",
+      "locale": "ru",
+      "width": 1440,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "hi",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1928,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 51,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/hi/gauranga-mahaprabhu",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "gauranga-mahaprabhu",
+      "locale": "hi",
+      "width": 390,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "hi",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1928,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 51,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/hi/gauranga-mahaprabhu",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "gauranga-mahaprabhu",
+      "locale": "hi",
+      "width": 820,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "hi",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1928,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 51,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/hi/gauranga-mahaprabhu",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "gauranga-mahaprabhu",
+      "locale": "hi",
+      "width": 1440,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "bn",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1928,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 51,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/bn/gauranga-mahaprabhu",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "gauranga-mahaprabhu",
+      "locale": "bn",
+      "width": 390,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "bn",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1928,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 51,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/bn/gauranga-mahaprabhu",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "gauranga-mahaprabhu",
+      "locale": "bn",
+      "width": 820,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "bn",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ],
+        [
+          true,
+          1928,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 51,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/bn/gauranga-mahaprabhu",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "gauranga-mahaprabhu",
+      "locale": "bn",
+      "width": 1440,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "en",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1928,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1600,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 25,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/jagannatha-patita-pavana",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "jagannatha-patita-pavana",
+      "locale": "en",
+      "width": 390,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "en",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1928,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1600,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 25,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/jagannatha-patita-pavana",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "jagannatha-patita-pavana",
+      "locale": "en",
+      "width": 820,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "en",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1928,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1600,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 25,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/jagannatha-patita-pavana",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "jagannatha-patita-pavana",
+      "locale": "en",
+      "width": 1440,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "ru",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1928,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1600,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 25,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/ru/jagannatha-patita-pavana",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "jagannatha-patita-pavana",
+      "locale": "ru",
+      "width": 390,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "ru",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1928,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1600,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 25,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/ru/jagannatha-patita-pavana",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "jagannatha-patita-pavana",
+      "locale": "ru",
+      "width": 820,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "ru",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1928,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1600,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 25,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/ru/jagannatha-patita-pavana",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "jagannatha-patita-pavana",
+      "locale": "ru",
+      "width": 1440,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "hi",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1928,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1600,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 25,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/hi/jagannatha-patita-pavana",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "jagannatha-patita-pavana",
+      "locale": "hi",
+      "width": 390,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "hi",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1928,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1600,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 25,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/hi/jagannatha-patita-pavana",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "jagannatha-patita-pavana",
+      "locale": "hi",
+      "width": 820,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "hi",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1928,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1600,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 25,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/hi/jagannatha-patita-pavana",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "jagannatha-patita-pavana",
+      "locale": "hi",
+      "width": 1440,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "bn",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1928,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1600,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 25,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/bn/jagannatha-patita-pavana",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "jagannatha-patita-pavana",
+      "locale": "bn",
+      "width": 390,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "bn",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1928,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1600,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 25,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/bn/jagannatha-patita-pavana",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "jagannatha-patita-pavana",
+      "locale": "bn",
+      "width": 820,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "bn",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1928,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1600,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 25,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/bn/jagannatha-patita-pavana",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "jagannatha-patita-pavana",
+      "locale": "bn",
+      "width": 1440,
+      "errors": []
+    }
+  ],
+  "unchanged_baseline": [
+    {
+      "h1": 1,
+      "lang": "en",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 20,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/srimati-radharani",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "srimati-radharani",
+      "locale": "en",
+      "width": 390,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "en",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 20,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/srimati-radharani",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "srimati-radharani",
+      "locale": "en",
+      "width": 820,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "en",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 20,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/srimati-radharani",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "srimati-radharani",
+      "locale": "en",
+      "width": 1440,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "ru",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 20,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/ru/srimati-radharani",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "srimati-radharani",
+      "locale": "ru",
+      "width": 390,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "ru",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 20,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/ru/srimati-radharani",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "srimati-radharani",
+      "locale": "ru",
+      "width": 820,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "ru",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 20,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/ru/srimati-radharani",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "srimati-radharani",
+      "locale": "ru",
+      "width": 1440,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "hi",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 20,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/hi/srimati-radharani",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "srimati-radharani",
+      "locale": "hi",
+      "width": 390,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "hi",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 20,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/hi/srimati-radharani",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "srimati-radharani",
+      "locale": "hi",
+      "width": 820,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "hi",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 20,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/hi/srimati-radharani",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "srimati-radharani",
+      "locale": "hi",
+      "width": 1440,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "bn",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 20,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/bn/srimati-radharani",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "srimati-radharani",
+      "locale": "bn",
+      "width": 390,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "bn",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 20,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/bn/srimati-radharani",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "srimati-radharani",
+      "locale": "bn",
+      "width": 820,
+      "errors": []
+    },
+    {
+      "h1": 1,
+      "lang": "bn",
+      "overflow": 0,
+      "bodyOverflow": 0,
+      "overlap": false,
+      "images": [
+        [
+          true,
+          1680,
+          "contain"
+        ],
+        [
+          true,
+          1923,
+          "contain"
+        ],
+        [
+          true,
+          1280,
+          "contain"
+        ]
+      ],
+      "badTargets": 0,
+      "titleOverflow": false,
+      "langPreview": false,
+      "links": 20,
+      "related": 3,
+      "robots": "noindex, nofollow, noarchive",
+      "canonical": "https://mahabhava.com/bn/srimati-radharani",
+      "alternates": 5,
+      "menuOK": true,
+      "localOK": true,
+      "slug": "srimati-radharani",
+      "locale": "bn",
+      "width": 1440,
+      "errors": []
+    }
+  ],
+  "baseline_revision": "5ba19b987e255ab6ddf10e18b0525b4ec0e02893",
+  "routes": [
+    "/srimati-radharani OK",
+    "/ru/srimati-radharani OK",
+    "/hi/srimati-radharani OK",
+    "/bn/srimati-radharani OK",
+    "/sri-krishna OK",
+    "/ru/sri-krishna OK",
+    "/hi/sri-krishna OK",
+    "/bn/sri-krishna OK",
+    "/gauranga-mahaprabhu OK",
+    "/ru/gauranga-mahaprabhu OK",
+    "/hi/gauranga-mahaprabhu OK",
+    "/bn/gauranga-mahaprabhu OK",
+    "/jagannatha-patita-pavana OK",
+    "/ru/jagannatha-patita-pavana OK",
+    "/hi/jagannatha-patita-pavana OK",
+    "/bn/jagannatha-patita-pavana OK",
+    "16 публичных адресов в тестовой сборке; не доказательство выкладки."
+  ],
+  "code_ci": {
+    "run": 52847666064,
+    "job": 163597062993,
+    "main_run": 52799208817,
+    "normalized_errors": 26,
+    "new_errors": 0
+  }
+}
