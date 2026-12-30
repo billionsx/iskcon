@@ -1116,3 +1116,6 @@
   .mds-devoted-pic { grid-column: 2; grid-row: 1 / span 3; margin: 0; } .mds-devoted-pic img { border-radius: var(--radius); } .mds-devoted-pic figcaption { margin: 14px 0 0; } .mds-devoted-say { grid-column: 1; grid-row: 1; margin-top: 0; } .mds-devoted-quotes { grid-column: 1; grid-row: 2; margin-top: clamp(36px, 4.4vw, 64px); } }
 @media (min-width: 1069px) { .mds-devoted { grid-template-columns: minmax(0, 1fr) auto; } .mds-devoted-pic { width: min(38vw, calc((100svh - 150px) * 0.656)); } }   /* снимок виден на экране весь, с головы до посоха */
 .mds.mds .mds-full-say p.more { margin-top: 0.8em; }
+/* Мелкая ссылка отдельной строкой: слово остаётся своего размера, а площадь касания 44 точки, как у Apple */
+.mds .mds-by :is(a, .mds-dasa), .mds .ab .ab-more-link, .mds .ab-white figcaption a, .mds .mds-credit a { position: relative; }
+.mds .mds-by :is(a, .mds-dasa)::after, .mds .ab .ab-more-link::after, .mds .ab-white figcaption a::after, .mds .mds-credit a::after { content: ""; position: absolute; inset: 50% -8px auto; height: 44px; transform: translateY(-50%); }
