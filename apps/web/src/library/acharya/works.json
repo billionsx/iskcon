@@ -1120,7 +1120,7 @@
     "bn"
    ],
    "year": "1892",
-   "open": false,
+   "open": true,
    "href": "/acharya-books/works/sriman-mahaprabhura-siksa"
   },
   {
@@ -1970,8 +1970,9 @@
     "bn"
    ],
    "year": "1907",
-   "open": false,
-   "href": "/acharya-books/works/svaniyama-dvadasakam"
+   "open": true,
+   "href": "/acharya-books/works/svaniyama-dvadasakam",
+   "text": true
   },
   {
    "id": "navadvipa-satakam",
@@ -3881,7 +3882,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/panca-samskara",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "chaya-gosvami-sambandhe-abda-nirnaya",
@@ -4707,7 +4709,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/sri-sri-mahaprabhura-sambandhe-vitarka",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "acara-o-pracara",
@@ -4731,7 +4734,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/acara-o-pracara",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "sri-sri-jagannathadevera-mandira",
@@ -4875,7 +4879,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/nitya-dharma-suryodaya",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "vivada-rahasya-prabandhera-samalocana",
@@ -4947,7 +4952,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/sampradaya-pranali",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "asat-sanga-parityaga",
@@ -4971,7 +4977,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/asat-sanga-parityaga",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "vaisnava-seva-o-pracalita-mahotsava-pratha",
@@ -5043,7 +5050,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/matsarya",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "jivera-daya",
@@ -5067,7 +5075,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/jivera-daya",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "sraddha-o-saranagati",
@@ -5187,7 +5196,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/sad-guna-o-bhakti",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "vaisnava-ninda",
@@ -5211,7 +5221,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/vaisnava-ninda",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "vairagi-vaisnavadigera-caritra-visesatah-nirmala",
@@ -5235,7 +5246,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/vairagi-vaisnavadigera-caritra-visesatah-nirmala",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "vaisnavera-sancaya",
@@ -5499,7 +5511,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/grhastha-vaisnavadigera-jivana-vrtti",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "aparadha-bhanjana-pata-kuliya-kothaya",
@@ -5523,7 +5536,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/aparadha-bhanjana-pata-kuliya-kothaya",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "sri-acyutanandera-niryana",
@@ -5595,7 +5609,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/sri-artha-pancaka",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "kuliyaya-aparadha-bhanjanera-pata",
@@ -5691,7 +5706,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/dharma-o-vijnana",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "sri-nimbadityacarya",
@@ -5787,7 +5803,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/vaisnava-seva",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "vedanta-darsana",
@@ -5811,7 +5828,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/vedanta-darsana",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "nutana-gauranga",
@@ -5979,7 +5997,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/pratisthasa-parivarjana",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "bhaktira-prati-aparadha",
@@ -6315,7 +6334,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/sri-ganga-devira-mahatmya-visaye-arthavada",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "sadhu-jana-sanga",
@@ -6339,7 +6359,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/sadhu-jana-sanga",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "vrndavana-rahasya",
@@ -6435,7 +6456,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/sri-purusottama-masa-mahatmya",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "bhakta-manovedana",
@@ -6891,7 +6913,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/sri-krsna-nama",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "vairagya",
@@ -7035,7 +7058,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/sadhana",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "sri-guru-bhakti",
@@ -7131,7 +7155,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/sri-vaisnavera-varnasrama",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "gata-varsa",
@@ -7330,7 +7355,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/bhagavad-gita-dasa-mula",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "amnaya-dasa-mula",
@@ -7348,7 +7374,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/amnaya-dasa-mula",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "prema-bhakti-o-sri-gaurangadeva",
@@ -7388,7 +7415,8 @@
     "bn"
    ],
    "href": "/acharya-books/works/gitara-janma-rahasya",
-   "open": false
+   "open": true,
+   "text": true
   },
   {
    "id": "sri-murti-seva-o-pauttalikata",
@@ -17845,6 +17873,257 @@
     "bn"
    ],
    "href": "/acharya-books/works/sri-harinama-cintamani-15",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sriman-mahaprabhura-siksa-00",
+   "by": "bst",
+   "kind": "chapter",
+   "title": {
+    "en": "Upodghāta",
+    "ru": "Уподгхата"
+   },
+   "about": {
+    "en": "The preface of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+    "ru": "Вступление Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады"
+   },
+   "in": "sriman-mahaprabhura-siksa",
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sriman-mahaprabhura-siksa-00",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sriman-mahaprabhura-siksa-01",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Daśa-mūla-tattva",
+    "ru": "Даша-мула-таттва"
+   },
+   "about": {
+    "en": "The ten root truths",
+    "ru": "Десять коренных истин"
+   },
+   "in": "sriman-mahaprabhura-siksa",
+   "ord": 1,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sriman-mahaprabhura-siksa-01",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sriman-mahaprabhura-siksa-02",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Āmnāya-vākya-i mūla pramāṇa",
+    "ru": "Амная-вакья-и мула прамана"
+   },
+   "about": {
+    "en": "The word of the Vedas, received through the disciplic succession, is the root evidence",
+    "ru": "Слово Вед, принятое по ученической преемственности, есть главное свидетельство"
+   },
+   "in": "sriman-mahaprabhura-siksa",
+   "ord": 2,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sriman-mahaprabhura-siksa-02",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sriman-mahaprabhura-siksa-03",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Kṛṣṇa-i parama-tattva",
+    "ru": "Шри Кришна-и парама-таттва"
+   },
+   "about": {
+    "en": "Śrī Kṛṣṇa is the Supreme Truth",
+    "ru": "Шри Кришна есть высшая истина"
+   },
+   "in": "sriman-mahaprabhura-siksa",
+   "ord": 3,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sriman-mahaprabhura-siksa-03",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sriman-mahaprabhura-siksa-04",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Kṛṣṇa sarva-śakti-sampanna",
+    "ru": "Шри Кришна сарва-шакти-сампанна"
+   },
+   "about": {
+    "en": "Śrī Kṛṣṇa possesses all energies",
+    "ru": "Шри Кришна обладает всеми энергиями"
+   },
+   "in": "sriman-mahaprabhura-siksa",
+   "ord": 4,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sriman-mahaprabhura-siksa-04",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sriman-mahaprabhura-siksa-05",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Kṛṣṇa-i akhila-rasāmṛta-samudra",
+    "ru": "Шри Кришна-и акхила-расамрита-самудра"
+   },
+   "about": {
+    "en": "Śrī Kṛṣṇa is the ocean of the nectar of all rasas",
+    "ru": "Шри Кришна есть океан нектара всех рас"
+   },
+   "in": "sriman-mahaprabhura-siksa",
+   "ord": 5,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sriman-mahaprabhura-siksa-05",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sriman-mahaprabhura-siksa-06",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Jīva-sakala harira vibhinnāṁśa-tattva",
+    "ru": "Джива-сакала харира вибхиннамша-таттва"
+   },
+   "about": {
+    "en": "The souls are separated parts of Hari",
+    "ru": "Души суть отделённые частицы Хари"
+   },
+   "in": "sriman-mahaprabhura-siksa",
+   "ord": 6,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sriman-mahaprabhura-siksa-06",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sriman-mahaprabhura-siksa-07",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Taṭastha-dharma-vaśataḥ jīva baddha-daśāya māyā-kavalita",
+    "ru": "Татастха-дхарма-вашата джива баддха-дашая мая-кавалита"
+   },
+   "about": {
+    "en": "The soul in the bound state, held by māyā",
+    "ru": "Душа в обусловленном состоянии, во власти майи"
+   },
+   "in": "sriman-mahaprabhura-siksa",
+   "ord": 7,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sriman-mahaprabhura-siksa-07",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sriman-mahaprabhura-siksa-08",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Taṭastha-gaṭhana-vaśataḥ jīva mukta-daśāya prakṛti-mukta",
+    "ru": "Татастха-гатхана-вашата джива мукта-дашая пракрити-мукта"
+   },
+   "about": {
+    "en": "The soul in the liberated state, free from matter",
+    "ru": "Душа в освобождённом состоянии, свободная от материи"
+   },
+   "in": "sriman-mahaprabhura-siksa",
+   "ord": 8,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sriman-mahaprabhura-siksa-08",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sriman-mahaprabhura-siksa-09",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Jīva jaḍa samasta-i Kṛṣṇa haite yugapat bheda abheda",
+    "ru": "Джива джара самаста-и Кришна хайте югапат бхеда абхеда"
+   },
+   "about": {
+    "en": "The soul and matter are at once one with Kṛṣṇa and different from Him",
+    "ru": "Душа и материя едины с Кришной и отличны от Него"
+   },
+   "in": "sriman-mahaprabhura-siksa",
+   "ord": 9,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sriman-mahaprabhura-siksa-09",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sriman-mahaprabhura-siksa-10",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śuddha-bhakti-i jīvera sādhana",
+    "ru": "Шуддха-бхакти-и дживера садхана"
+   },
+   "about": {
+    "en": "Pure bhakti is the soul’s practice",
+    "ru": "Чистая бхакти есть садхана души"
+   },
+   "in": "sriman-mahaprabhura-siksa",
+   "ord": 10,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sriman-mahaprabhura-siksa-10",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sriman-mahaprabhura-siksa-11",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Kṛṣṇa-prīti-i jīvera sādhya",
+    "ru": "Шри Кришна-прити-и дживера садхья"
+   },
+   "about": {
+    "en": "Love for Śrī Kṛṣṇa is the soul’s goal",
+    "ru": "Любовь к Шри Кришне есть цель души"
+   },
+   "in": "sriman-mahaprabhura-siksa",
+   "ord": 11,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sriman-mahaprabhura-siksa-11",
    "open": true,
    "text": true
   },
