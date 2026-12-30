@@ -1,0 +1,36 @@
+{
+  "id": "sri-krishna",
+  "status": "live",
+  "slug": "sri-krishna",
+  "aliases": [],
+  "aliasesRu": [],
+  "library": [
+    "krishna"
+  ],
+  "name": {
+    "en": "Śrī Kṛṣṇa",
+    "ru": "Кришна",
+    "hi": "श्रीकृष्ण",
+    "bn": "শ্রীকৃষ্ণ"
+  },
+  "short": {
+    "en": "Śrī Kṛṣṇa",
+    "ru": "Кришна",
+    "hi": "श्रीकृष्ण",
+    "bn": "শ্রীকৃষ্ণ"
+  },
+  "title": {
+    "en": "Śrī Kṛṣṇa. Mahābhāva Dhāma",
+    "ru": "Кришна. Махабхава Дхама",
+    "hi": "श्रीकृष्ण. महाभाव धाम",
+    "bn": "শ্রীকৃষ্ণ. মহাভাব ধাম"
+  },
+  "description": {
+    "en": "The Lord who wished to taste the love of Śrīmatī Rādhārāṇī.",
+    "ru": "Господь, пожелавший вкусить любовь Шримати Радхарани.",
+    "hi": "भगवान जिन्होंने श्रीमती राधारानी के प्रेम का आस्वादन चाहा।",
+    "bn": "ভগবান যিনি শ্রীমতী রাধারাণীর প্রেমের আস্বাদন চাইলেন।"
+  },
+  "share": "pair",
+  "shareImage": "/share/persons/sri-krishna.jpg"
+}

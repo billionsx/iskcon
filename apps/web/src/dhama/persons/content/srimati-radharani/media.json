@@ -1,0 +1,41 @@
+{
+  "pair": {
+    "kind": "image",
+    "existing": "/media/site/454ee250cf5a8afc39a4.jpg",
+    "w": 1680,
+    "h": 2986,
+    "whole": true,
+    "alt": {
+      "en": "Mahābhāva Svarūpiṇī Gaurāṅgī Śrī Rādhā and Her beloved Rasika Śekhara Rasarāja Śyāmasundara",
+      "ru": "Махабхава Сварупини Гауранги Шри Радха и Её возлюбленный Расика Шекхар Расарадж Шьямасундара",
+      "hi": "महाभाव स्वरूपिणी गौरांगी श्री राधा और उनके प्रियतम रसिक शेखर रसराज श्यामसुन्दर",
+      "bn": "মহাভাব স্বরূপিণী গৌরাঙ্গী শ্রীরাধা এবং তাঁর প্রিয়তম রসিকশেখর রসরাজ শ্যামসুন্দর"
+    }
+  },
+  "gauranga": {
+    "kind": "image",
+    "existing": "/media/chronicle/anudasa-858.jpg",
+    "w": 1923,
+    "h": 2560,
+    "whole": true,
+    "alt": {
+      "en": "Nitāi Mahābhāva Rasarāja Gaurāṅga Mahāprabhu",
+      "ru": "Нитай Махабхава Расарадж Гауранга Махапрабху",
+      "hi": "निताई महाभाव रसराज गौरांग महाप्रभु",
+      "bn": "নিতাই মহাভাব রসরাজ গৌরাঙ্গ মহাপ্রভু"
+    }
+  },
+  "barsana": {
+    "kind": "image",
+    "existing": "/media/deity-lila/barsana.jpg",
+    "w": 1280,
+    "h": 960,
+    "whole": true,
+    "alt": {
+      "en": "Present-day Barsānā viewed from Śrījī temple (not the pond itself). Kridha20, 2019.",
+      "ru": "Современная Барсана, вид от храма Шриджи (не сама кунда). Kridha20, 2019 год.",
+      "hi": "श्रीजी मन्दिर से वर्तमान बरसाना का दृश्य (कुण्ड नहीं)। Kridha20, 2019।",
+      "bn": "শ্রীজি মন্দির থেকে বর্তমান বর্ষাণার দৃশ্য (কুণ্ড নয়)। Kridha20, 2019।"
+    }
+  }
+}

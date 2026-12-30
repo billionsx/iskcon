@@ -7,7 +7,10 @@
  * Второе правило — слово владельца 28.12.2026: «Галерея, когда я не могу пролистать вниз, пока не пролистаю
  * все фото — глупость». Ни одна галерея не держит страницу: вбок листает палец, вниз — всегда страница.
  */
-import { english, phrase, t } from "./lang";
+import { english, phrase, t, tongue } from "./lang";
+import { at } from "./langs";
+import { leave } from "./course";
+import { HEADS } from "./persons/heads";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject, type TouchEvent } from "react";
 import { FilmViewer, type Frame } from "./FilmViewer";
 import { AudioShowcaseCard } from "../AudioShowcaseCard";
@@ -164,7 +167,18 @@ const Album = ({ s, tap }: Look) => {
 };
 
 /** 15 · Божества: каждый лик крупно и целиком, под ним — полное имя. */
-const Deities = ({ s, tap }: Look) => <div className="mds-deities">{s.images.map((_, k) => <figure key={k}>{tap(k, "mds-reveal", undefined, "(min-width: 735px) 46vw, 100vw")}{s.caps[k] && <figcaption className="mds-reveal">{typo(s.caps[k] as string)}</figcaption>}</figure>)}</div>;
+const DEITY_PAGES: Record<string, readonly string[]> = {
+  "/media/site/454ee250cf5a8afc39a4.jpg": ["srimati-radharani", "sri-krishna"],
+  "/media/chronicle/anudasa-858.jpg": ["gauranga-mahaprabhu"],
+  "/media/chronicle/anudasa-859.jpg": ["jagannatha-patita-pavana"],
+};
+const Deities = ({ s, tap }: Look) => {
+  const l = tongue();
+  return <div className="mds-deities">{s.images.map((src, k) => {
+    const pages = (DEITY_PAGES[src] ?? []).flatMap(id => HEADS.filter(h => h.id === id && h.status === "live"));
+    return <figure key={k}>{tap(k, "mds-reveal", undefined, "(min-width: 735px) 46vw, 100vw")}{s.caps[k] && <figcaption className="mds-reveal">{typo(s.caps[k] as string)}</figcaption>}{!!pages.length && <div className="mds-deity-links">{pages.map(h=><a key={h.id} href={at(l,h.slug)} onClick={leave}>{h.name[l]}</a>)}</div>}</figure>;
+  })}</div>;
+};
 
 /** 16 · Такт: крупный лик, за ним два рядом, и снова крупный. */
 /** Ритм по шесть снимков: крупный и два малых. Остаток на iPad и Маке встаёт ровным рядом: одна высота, ширина по самому снимку, поэтому ни чёрных дыр, ни срезанных краёв. */

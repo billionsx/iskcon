@@ -36,7 +36,7 @@ export function check(ps: Persona[], repo?: string): string[] {
     if ((["en", "ru"] as Lang[]).some((l) => typeof o[l] === "string")) {
       for (const l of ALL) if (typeof o[l] !== "string" || !(o[l] as string).trim()) bad.push(`${at}: нет текста на языке «${l}»`);
       if (/[А-Яа-яЁё]/.test(String(o.en ?? ""))) bad.push(`${at}: в английском тексте русские буквы`);
-      if (!quote) for (const [re, why] of RU_BANNED) if (re.test(String(o.ru ?? "").replace(/Гаурангу? ?Махапрабху/g, "").replace(/Шримати Радхаран[а-яё]+/g, ""))) bad.push(`${at}: ${why}`);
+      if (!quote) for (const [re, why] of RU_BANNED) if (re.test(String(o.ru ?? "").replace(/Гаурангу? ?Махапрабху/g, "").replace(/Шримати Радхаран[а-яё]+/g, "").replace(/Махабхава Сварупини Гауранги Шри Радха и Е[её] возлюбленный Расика Шекхар Расарадж Шьямасундара/g, ""))) bad.push(`${at}: ${why}`);
       return;
     }
     for (const [k, x] of Object.entries(o)) words(x, `${at}.${k}`, quote);
@@ -53,11 +53,19 @@ export function check(ps: Persona[], repo?: string): string[] {
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(h.slug)) bad.push(`${id}: адрес только из латиницы и дефисов`);
     if (lib.size) { if (lib.has(h.slug)) bad.push(`${id}: адрес /${h.slug} занят карточкой библиотеки`); h.library.forEach((x) => { if (!lib.has(x)) bad.push(`${id}: в библиотеке нет карточки «${x}»`); }); }
     [h.slug, ...h.aliases, ...h.aliasesRu].forEach((x) => claim(x, id)); Object.entries({ ...h.guests }).forEach(([g, xs]) => xs.forEach((x) => claim(x, g))); Object.entries({ ...h.guestsRu }).forEach(([g, xs]) => xs.forEach((x) => claim(x, g)));
+    for (const [key, m] of Object.entries(p.media)) if (m.existing && (m.kind !== "image" || !/^\/media\/[a-z0-9][a-z0-9._/-]*\.(jpg|jpeg|webp|png)$/i.test(m.existing) || m.existing.includes("..") || !m.w || !m.h)) bad.push(`${id}.${key}: неверный адрес существующего снимка`);
+    if (h.shareImage && !/^\/share\/persons\/[a-z0-9-]+\.jpg$/.test(h.shareImage)) bad.push(`${id}: неверный адрес снимка ссылки`);
     words(h, id); words(p.story, `${id}.story`); words(p.notes, `${id}.notes`); words(p.media, `${id}.media`); words(p.series, `${id}.series`); words(p.sources, `${id}.sources`, true);
     const seen = new Set<string>(); const pic = (m: string | undefined, at: string) => { if (!m) return; if (!p.media[m]) bad.push(`${at}: нет снимка или видео «${m}»`); else if (p.media[m].kind === "image" && !p.media[m].alt) bad.push(`${m}: снимок без описания`); };
-    for (const s of p.story) {
-      const at = `${id}.${s.id}`; if (seen.has(s.id)) bad.push(`${at}: два места с одним именем`); seen.add(s.id);
+    for (const [index, s] of p.story.entries()) {
+      const at = `${id}.${s.id}`;
+      if (p.story[0]?.block === "deity-hero" && index && s.block === p.story[index-1].block) bad.push(`${at}: два одинаковых соседних блока`); if (seen.has(s.id)) bad.push(`${at}: два места с одним именем`); seen.add(s.id);
       if (!BLOCKS[s.block]) bad.push(`${at}: нет блока «${s.block}»`);
+      if (s.block === "lila-account" || s.block === "lila-feature" || s.block === "lila-scripture" || s.block === "lila-statement" || s.block === "lila-landscape") {
+        const refs = s.own?.refs, detail = s.own?.detail;
+        if (!Array.isArray(refs) || !refs.length || refs.some(r => !r?.label || typeof r.href !== "string" || !(r.href.startsWith("https://") || /^\/[^/]/.test(r.href)))) bad.push(`${at}: рассказ без проверяемого адреса источника`);
+        if (detail && (!Array.isArray(detail) || !detail.length || !s.own?.more)) bad.push(`${at}: нет слов для раскрытия рассказа`);
+      }
       [s.media, ...(s.pics ?? []), s.clip, s.before, s.after, s.map, ...(s.items ?? []).map((x) => x.media), ...(s.water ? ["wide", "tall"].map((k) => `${s.water}-${k}`) : []), typeof s.sound === "string" ? s.sound : undefined, ...(s.film ?? []).flatMap((f) => [`${f}-wide`, `${f}-tall`])].forEach((m) => pic(m, at));
       citesOf(s).forEach((c) => { if (c && !p.sources[c]) bad.push(`${at}: нет источника «${c}»`); });
       [s.source, ...(s.steps ?? []).map((x) => x.source)].forEach((c) => { if (c && !p.notes[c]) bad.push(`${at}: нет примечания «${c}»`); });
@@ -71,7 +79,7 @@ export function check(ps: Persona[], repo?: string): string[] {
 }
 
 /** Снимок для ссылки, 1200×630. Английский и русский лежат в хранилище рядом со снимками страницы, остальные в public/share/persons. */
-export const shareOf = (h: Head, l: Lang): string => (l === "en" || l === "ru" ? `${mediaBase(h)}/share-${l}.jpg` : `/share/persons/${h.id}-${l}.jpg`);
+export const shareOf = (h: Head, l: Lang): string => h.shareImage ?? (l === "en" || l === "ru" ? `${mediaBase(h)}/share-${l}.jpg` : `/share/persons/${h.id}-${l}.jpg`);
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js: string, own = "", act = ""): string {
@@ -83,7 +91,7 @@ function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js
   const t = (k: string) => set(u(k), lang), line = (v: Words) => set(v[lang].replace(/\n/g, " · "), lang);
   const extra = (s: Scene) => (s.water ? ` data-water="${esc(JSON.stringify(Object.fromEntries(["wide", "tall"].map((k) => { const m = p.media[`${s.water}-${k}`]; return [k, { ...m.cam, map: `${c.base}/${s.water}-${k}.webp` }]; }))))}"` : "");
   /* меню одно на весь сайт: ../menu/ */
-  const menu: Menu = { l: lang, here: h.slug, name: h.short[lang], title: h.name[lang], places: chapters.map((s) => ({ label: s.chapter![lang], href: `#${s.id}` })) };
+  const menu: Menu = { l: lang, here: h.slug, name: h.short[lang], title: h.name[lang], places: chapters.map((s) => ({ label: s.chapter![lang], href: `#${s.id}` })), ...(h.status === "hidden" ? { tongues: Object.fromEntries(ALL.map(l => [l, `${pathOf(h,l)}?preview`])) } : {}) };
   const notes = `<h2>${t("sources")}</h2><ul>${[...new Set(cites.map((k) => line(p.sources[k].ref)))].map((x) => `<li>${x}</li>`).join("")}</ul>${books.map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.notes).map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.media).some((m) => m.drawn) ? `<p>${t("drawn")}</p>` : ""}`;
   return `<!doctype html>
 <html lang="${LANGS[lang].tag}">
@@ -94,7 +102,7 @@ function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js
 <link rel="canonical" href="${url}">${ALL.map((l) => `<link rel="alternate" hreflang="${LANGS[l].tag}" href="${ORIGIN}${pathOf(h, l)}">`).join("")}<link rel="alternate" hreflang="x-default" href="${ORIGIN}${pathOf(h, "en")}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Mahābhāva Dhāma"><meta property="og:locale" content="${LANGS[lang].og}">${other.map((l) => `<meta property="og:locale:alternate" content="${LANGS[l].og}">`).join("")}<meta property="og:title" content="${esc(h.name[lang])}"><meta property="og:description" content="${esc(h.description[lang])}"><meta property="og:url" content="${url}"><meta property="og:image" content="${share}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${share}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
-<link rel="preload" as="image" imagesrcset="${img}" imagesizes="(max-width: 734px) 100vw, 62vw" fetchpriority="high"><link rel="stylesheet" href="${css}">${own ? `<link rel="stylesheet" href="${own}">` : ""}
+${hero.existing ? `<link rel="preload" as="image" href="${esc(hero.existing)}" fetchpriority="high">` : `<link rel="preload" as="image" imagesrcset="${img}" imagesizes="(max-width: 734px) 100vw, 62vw" fetchpriority="high">`}<link rel="stylesheet" href="${css}">${own ? `<link rel="stylesheet" href="${own}">` : ""}
 </head>
 <body class="dhs" data-persona="${h.id}" data-sound="${esc(u("sound"))}" data-mute="${esc(u("mute"))}">
 ${globalBar(menu)}${localBar(menu)}
@@ -128,7 +136,7 @@ export function build(root: string, out: string | null, repo?: string): string[]
     for (const [f, x] of FILES[p.head.id]?.(root) ?? []) made.push(put(f, x));
     for (const l of openOf(p.head)) made.push(put(`persona/${p.head.id}/${l}.html`, page(p, l, ui, css, js, own, act)));
     // та же карточка для приложения
-    made.push(put(`persona/${p.head.id}/data.json`, JSON.stringify({ version: 1, ...p.head, urls: Object.fromEntries(openOf(p.head).map((l) => [l, ORIGIN + pathOf(p.head, l)])), mediaBase: ORIGIN + mediaBase(p.head), story: p.story, sources: p.sources, notes: p.notes, media: Object.fromEntries(Object.entries(p.media).map(([k, m]) => [k, { ...m, files: m.kind === "image" ? widthsOf(m).map((x) => `${k}-${x}.webp`) : m.kind === "data" ? [`${k}.webp`] : m.kind === "video" ? [`${k}.mp4`, `${k}.webp`] : [`${k}.m4a`] }])), series: p.series })));
+    made.push(put(`persona/${p.head.id}/data.json`, JSON.stringify({ version: 1, ...p.head, urls: Object.fromEntries(openOf(p.head).map((l) => [l, ORIGIN + pathOf(p.head, l)])), mediaBase: ORIGIN + mediaBase(p.head), story: p.story, sources: p.sources, notes: p.notes, media: Object.fromEntries(Object.entries(p.media).map(([k, m]) => [k, { ...m, files: m.existing ? [] : m.kind === "image" ? widthsOf(m).map((x) => `${k}-${x}.webp`) : m.kind === "data" ? [`${k}.webp`] : m.kind === "video" ? [`${k}.mp4`, `${k}.webp`] : [`${k}.m4a`] }])), series: p.series })));
   }
   return made;
 }

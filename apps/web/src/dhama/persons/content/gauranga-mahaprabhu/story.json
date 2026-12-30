@@ -1,0 +1,1208 @@
+[
+  {
+    "id": "hero",
+    "block": "deity-hero",
+    "media": "gauranga",
+    "title": {
+      "en": "Gaurāṅga Mahāprabhu",
+      "ru": "Гауранга Махапрабху",
+      "hi": "गौरांग महाप्रभु",
+      "bn": "গৌরাঙ্গ মহাপ্রভু"
+    },
+    "text": {
+      "en": "Kṛṣṇa in the mood and radiance of Śrīmatī Rādhārāṇī.",
+      "ru": "Кришна в настроении и сиянии Шримати Радхарани.",
+      "hi": "श्रीमती राधारानी के भाव और कान्ति में कृष्ण।",
+      "bn": "শ্রীমতী রাধারাণীর ভাব ও কান্তিতে কৃষ্ণ।"
+    }
+  },
+  {
+    "id": "unity",
+    "block": "lila-feature",
+    "chapter": {
+      "en": "Two forms, one identity",
+      "ru": "Две формы. Одно целое.",
+      "hi": "दो रूप, एक तत्त्व",
+      "bn": "দুই রূপ, এক তত্ত্ব"
+    },
+    "title": {
+      "en": "Two forms, one identity",
+      "ru": "Две формы. Одно целое.",
+      "hi": "दो रूप, एक तत्त्व",
+      "bn": "দুই রূপ, এক তত্ত্ব"
+    },
+    "text": {
+      "en": "Śrīmatī Rādhārāṇī and Kṛṣṇa eternally relish Their love in two forms. In Gaurāṅga Mahāprabhu They are united: Kṛṣṇa accepts Her mood and golden radiance.",
+      "ru": "Шримати Радхарани и Кришна вечно вкушают Свою любовь в двух формах. В Гауранге Махапрабху Они едины: Кришна принимает Её настроение и золотое сияние.",
+      "hi": "श्रीमती राधारानी और कृष्ण दो रूपों में नित्य अपने प्रेम का आस्वादन करते हैं। गौरांग महाप्रभु में दोनों एक हैं: कृष्ण उनका भाव और स्वर्णिम कान्ति धारण करते हैं।",
+      "bn": "শ্রীমতী রাধারাণী ও কৃষ্ণ দুই রূপে নিত্য তাঁদের প্রেমের আস্বাদন করেন। গৌরাঙ্গ মহাপ্রভুতে তাঁরা এক: কৃষ্ণ তাঁর ভাব ও সোনালি কান্তি ধারণ করেন।"
+    },
+    "own": {
+      "kind": {
+        "en": "Śāstra",
+        "ru": "Писание",
+        "hi": "शास्त्र",
+        "bn": "শাস্ত্র"
+      },
+      "refs": [
+        {
+          "href": "https://vedabase.io/en/library/cc/adi/1/5/",
+          "label": {
+            "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 1 · 5",
+            "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 1 · стих 5",
+            "hi": "श्री चैतन्य-चरितामृत · आदि-लीला · अध्याय 1 · श्लोक 5",
+            "bn": "শ্রীচৈতন্যচরিতামৃত · আদিলীলা · অধ্যায় 1 · পদ 5"
+          }
+        },
+        {
+          "href": "https://vedabase.io/en/library/cc/adi/4/56/",
+          "label": {
+            "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 4 · 56",
+            "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 4 · стих 56",
+            "hi": "श्री चैतन्य-चरितामृत · आदि-लीला · अध्याय 4 · श्लोक 56",
+            "bn": "শ্রীচৈতন্যচরিতামৃত · আদিলীলা · অধ্যায় 4 · পদ 56"
+          }
+        },
+        {
+          "href": "https://premadharma.org/sri-sri-navadvipa-dhama-mahatmya/",
+          "label": {
+            "en": "Śrīla Bhaktivinoda Ṭhākura · Śrī Navadvīpa-dhāma-māhātmya · Parikramā-khaṇḍa · Chapter 1, verse 40; Chapter 8, verses 30–34",
+            "ru": "Шрила Бхактивинода Тхакур · «Шри Навадвипа-дхама-махатмья» · Парикрама-кханда · глава 1, стих 40; глава 8, стихи 30–34",
+            "hi": "श्रील भक्तिविनोद ठाकुर · श्री नवद्वीप-धाम-माहात्म्य · परिक्रमा-खण्ड · अध्याय 1, श्लोक 40; अध्याय 8, श्लोक 30–34",
+            "bn": "শ্রীল ভক্তিবিনোদ ঠাকুর · শ্রীনবদ্বীপধাম মাহাত্ম্য · পরিক্রমাখণ্ড · অধ্যায় 1, পদ 40; অধ্যায় 8, পদ 30–34"
+          }
+        }
+      ],
+      "more": {
+        "en": "The teaching of Śrīla Bhaktivinoda Ṭhākura",
+        "ru": "Слова Шрилы Бхактивиноды Тхакура",
+        "hi": "श्रील भक्तिविनोद ठाकुर की वाणी",
+        "bn": "শ্রীল ভক্তিবিনোদ ঠাকুরের বাণী"
+      },
+      "detail": [
+        {
+          "en": "In Śrī Navadvīpa-dhāma-māhātmya, Parikramā-khaṇḍa 1.40, Śrīla Bhaktivinoda Ṭhākura describes Gaurāṅga Mahāprabhu’s eternal pastimes in Vṛndāvana as Śrīmatī Rādhārāṇī and Kṛṣṇa. In 8.30–34, he explains the profound unity between Navadvīpa and Vraja without effacing the distinct forms of the Divine Couple.",
+          "ru": "В «Шри Навадвипа-дхама-махатмье», Парикрама-кханда, глава 1, стих 40, Шрила Бхактивинода Тхакур описывает вечную Лилу Гауранги Махапрабху во Вриндаване в формах Шримати Радхарани и Кришны. В главе 8, стихах 30–34, он объясняет сокровенное единство Навадвипы и Враджа, не стирая различия форм Божественной Четы.",
+          "hi": "श्री नवद्वीप-धाम-माहात्म्य के परिक्रमा-खण्ड 1.40 में श्रील भक्तिविनोद ठाकुर वृन्दावन में गौरांग महाप्रभु की श्रीमती राधारानी और कृष्ण के रूप में नित्य लीला बताते हैं। 8.30–34 में वे दिव्य युगल के पृथक् रूपों को न मिटाते हुए नवद्वीप और व्रज का गूढ़ ऐक्य बताते हैं।",
+          "bn": "শ্রীনবদ্বীপধাম মাহাত্ম্যের পরিক্রমাখণ্ড 1.40-এ শ্রীল ভক্তিবিনোদ ঠাকুর বৃন্দাবনে শ্রীমতী রাধারাণী ও কৃষ্ণরূপে গৌরাঙ্গ মহাপ্রভুর নিত্যলীলা বর্ণনা করেছেন। 8.30–34-এ তিনি দিব্য যুগলের পৃথক রূপ অক্ষুণ্ণ রেখে নবদ্বীপ ও ব্রজের গভীর ঐক্য ব্যাখ্যা করেন।"
+        }
+      ]
+    },
+    "media": "pair"
+  },
+  {
+    "id": "rasa-darshan",
+    "block": "lila-statement",
+    "chapter": {
+      "en": "Śiva beheld Him during the rāsa dance",
+      "ru": "Шива видел Его во время раса-лилы",
+      "hi": "शिव ने रासलीला में उनका दर्शन किया",
+      "bn": "রাসলীলায় শিব তাঁকে দেখেছিলেন"
+    },
+    "title": {
+      "en": "Śiva beheld Him during the rāsa dance",
+      "ru": "Шива видел Его во время раса-лилы",
+      "hi": "शिव ने रासलीला में उनका दर्शन किया",
+      "bn": "রাসলীলায় শিব তাঁকে দেখেছিলেন"
+    },
+    "text": {
+      "en": "In the Ananta-saṁhitā, Lord Śiva tells Pārvatī that he once saw the Lord of the rāsa dance, Kṛṣṇa, manifest in Vṛndāvana as Gaurāṅga Mahāprabhu. Śrīla Bhaktivinoda Ṭhākura records this testimony in Navadvīpa-dhāma-māhātmya.",
+      "ru": "В «Ананта-самхите» Господь Шива рассказывает Парвати, что видел во Вриндаване во время раса-лилы, как Кришна явил форму Гауранги Махапрабху. Это свидетельство приводит Шрила Бхактивинода Тхакур в «Шри Навадвипа-дхама-махатмье».",
+      "hi": "अनन्त-संहिता में भगवान शिव पार्वती को बताते हैं कि वृन्दावन की रासलीला में उन्होंने कृष्ण को गौरांग महाप्रभु के रूप में प्रकट होते देखा था। श्रील भक्तिविनोद ठाकुर ने नवद्वीप-धाम-माहात्म्य में यह प्रमाण संकलित किया है।",
+      "bn": "অনন্ত-সংহিতায় ভগবান শিব পার্বতীকে বলেছেন যে বৃন্দাবনের রাসলীলায় তিনি কৃষ্ণকে গৌরাঙ্গ মহাপ্রভুর রূপে প্রকাশিত হতে দেখেছিলেন। শ্রীল ভক্তিবিনোদ ঠাকুর নবদ্বীপধাম মাহাত্ম্যে এই প্রমাণ লিপিবদ্ধ করেছেন।"
+    },
+    "own": {
+      "kind": {
+        "en": "Śāstra",
+        "ru": "Писание",
+        "hi": "शास्त्र",
+        "bn": "শাস্ত্র"
+      },
+      "refs": [
+        {
+          "href": "https://library.srigaurangasamaj.com/read/navadvipa-dhama-mahatmya-vol-2-pramana-khanda/en/4.43",
+          "label": {
+            "en": "Śrī Navadvīpa-dhāma-māhātmya · Pramāṇa-khaṇḍa · Chapter 2 · Section 4 · 43 (Ananta-saṁhitā)",
+            "ru": "«Шри Навадвипа-дхама-махатмья» · Прамана-кханда · глава 2 · раздел 4 · стих 43 («Ананта-самхита»)",
+            "hi": "श्री नवद्वीप-धाम-माहात्म्य · प्रमाण-खण्ड · अध्याय 2 · भाग 4 · श्लोक 43 (अनन्त-संहिता)",
+            "bn": "শ্রীনবদ্বীপধাম মাহাত্ম্য · প্রমাণখণ্ড · অধ্যায় 2 · বিভাগ 4 · শ্লোক 43 (অনন্ত-সংহিতা)"
+          }
+        },
+        {
+          "href": "https://library.srigaurangasamaj.com/read/navadvipa-dhama-mahatmya-vol-2-pramana-khanda/en/4.44",
+          "label": {
+            "en": "Śrī Navadvīpa-dhāma-māhātmya · Pramāṇa-khaṇḍa · Chapter 2 · Section 4 · 44 (Ananta-saṁhitā)",
+            "ru": "«Шри Навадвипа-дхама-махатмья» · Прамана-кханда · глава 2 · раздел 4 · стих 44 («Ананта-самхита»)",
+            "hi": "श्री नवद्वीप-धाम-माहात्म्य · प्रमाण-खण्ड · अध्याय 2 · भाग 4 · श्लोक 44 (अनन्त-संहिता)",
+            "bn": "শ্রীনবদ্বীপধাম মাহাত্ম্য · প্রমাণখণ্ড · অধ্যায় 2 · বিভাগ 4 · শ্লোক 44 (অনন্ত-সংহিতা)"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "navadvipa-origin",
+    "block": "lila-account",
+    "chapter": {
+      "en": "The abode She created for Him",
+      "ru": "Обитель, которую Она создала для Него",
+      "hi": "उनके लिए बनाया हुआ धाम",
+      "bn": "তাঁর জন্য সৃষ্টি করা ধাম"
+    },
+    "title": {
+      "en": "The abode She created for Him",
+      "ru": "Обитель, которую Она создала для Него",
+      "hi": "उनके लिए बनाया हुआ धाम",
+      "bn": "তাঁর জন্য সৃষ্টি করা ধাম"
+    },
+    "text": {
+      "en": "The Ananta-saṁhitā connects the Vraja story of Śrīmatī Rādhārāṇī and Kṛṣṇa with the manifestation of Navadvīpa. She creates an abode of nine groves for His delight; He promises a new form and new pastimes together there.",
+      "ru": "«Ананта-самхита» соединяет Лилу Шримати Радхарани и Кришны во Врадже с явлением Навадвипы. Она создаёт для Его радости обитель девяти рощ. Кришна обещает явить там новую форму и новые совместные игры.",
+      "hi": "अनन्त-संहिता श्रीमती राधारानी और कृष्ण की व्रजलीला को नवद्वीप के प्राकट्य से जोड़ती है। वे उनके आनन्द के लिए नौ कुञ्जों का धाम बनाती हैं। कृष्ण वहाँ नये रूप और नयी संयुक्त लीलाओं का वचन देते हैं।",
+      "bn": "অনন্ত-সংহিতা শ্রীমতী রাধারাণী ও কৃষ্ণের ব্রজলীলার সঙ্গে নবদ্বীপের প্রকাশকে যুক্ত করেছে। তিনি কৃষ্ণের আনন্দের জন্য নয় কুঞ্জের ধাম সৃষ্টি করেন। কৃষ্ণ সেখানে নতুন রূপ ও নতুন যৌথ লীলার প্রতিশ্রুতি দেন।"
+    },
+    "own": {
+      "kind": {
+        "en": "Śāstra",
+        "ru": "Писание",
+        "hi": "शास्त्र",
+        "bn": "শাস্ত্র"
+      },
+      "refs": [
+        {
+          "href": "https://library.srigaurangasamaj.com/read/navadvipa-dhama-mahatmya-vol-2-pramana-khanda/en/4.5",
+          "label": {
+            "en": "Śrī Navadvīpa-dhāma-māhātmya · Pramāṇa-khaṇḍa · Chapter 2 · Section 4 · 5–6 (Ananta-saṁhitā)",
+            "ru": "«Шри Навадвипа-дхама-махатмья» · Прамана-кханда · глава 2 · раздел 4 · стих 5–6 («Ананта-самхита»)",
+            "hi": "श्री नवद्वीप-धाम-माहात्म्य · प्रमाण-खण्ड · अध्याय 2 · भाग 4 · श्लोक 5–6 (अनन्त-संहिता)",
+            "bn": "শ্রীনবদ্বীপধাম মাহাত্ম্য · প্রমাণখণ্ড · অধ্যায় 2 · বিভাগ 4 · শ্লোক 5–6 (অনন্ত-সংহিতা)"
+          }
+        },
+        {
+          "href": "https://library.srigaurangasamaj.com/read/navadvipa-dhama-mahatmya-vol-2-pramana-khanda/en/4.10",
+          "label": {
+            "en": "Śrī Navadvīpa-dhāma-māhātmya · Pramāṇa-khaṇḍa · Chapter 2 · Section 4 · 10 (Ananta-saṁhitā)",
+            "ru": "«Шри Навадвипа-дхама-махатмья» · Прамана-кханда · глава 2 · раздел 4 · стих 10 («Ананта-самхита»)",
+            "hi": "श्री नवद्वीप-धाम-माहात्म्य · प्रमाण-खण्ड · अध्याय 2 · भाग 4 · श्लोक 10 (अनन्त-संहिता)",
+            "bn": "শ্রীনবদ্বীপধাম মাহাত্ম্য · প্রমাণখণ্ড · অধ্যায় 2 · বিভাগ 4 · শ্লোক 10 (অনন্ত-সংহিতা)"
+          }
+        },
+        {
+          "href": "https://library.srigaurangasamaj.com/read/navadvipa-dhama-mahatmya-vol-2-pramana-khanda/en/4.15",
+          "label": {
+            "en": "Śrī Navadvīpa-dhāma-māhātmya · Pramāṇa-khaṇḍa · Chapter 2 · Section 4 · 15 (Ananta-saṁhitā)",
+            "ru": "«Шри Навадвипа-дхама-махатмья» · Прамана-кханда · глава 2 · раздел 4 · стих 15 («Ананта-самхита»)",
+            "hi": "श्री नवद्वीप-धाम-माहात्म्य · प्रमाण-खण्ड · अध्याय 2 · भाग 4 · श्लोक 15 (अनन्त-संहिता)",
+            "bn": "শ্রীনবদ্বীপধাম মাহাত্ম্য · প্রমাণখণ্ড · অধ্যায় 2 · বিভাগ 4 · শ্লোক 15 (অনন্ত-সংহিতা)"
+          }
+        },
+        {
+          "href": "https://library.srigaurangasamaj.com/read/navadvipa-dhama-mahatmya-vol-2-pramana-khanda/en/4.20",
+          "label": {
+            "en": "Śrī Navadvīpa-dhāma-māhātmya · Pramāṇa-khaṇḍa · Chapter 2 · Section 4 · 20–21 (Ananta-saṁhitā)",
+            "ru": "«Шри Навадвипа-дхама-махатмья» · Прамана-кханда · глава 2 · раздел 4 · стих 20–21 («Ананта-самхита»)",
+            "hi": "श्री नवद्वीप-धाम-माहात्म्य · प्रमाण-खण्ड · अध्याय 2 · भाग 4 · श्लोक 20–21 (अनन्त-संहिता)",
+            "bn": "শ্রীনবদ্বীপধাম মাহাত্ম্য · প্রমাণখণ্ড · অধ্যায় 2 · বিভাগ 4 · শ্লোক 20–21 (অনন্ত-সংহিতা)"
+          }
+        },
+        {
+          "href": "https://library.srigaurangasamaj.com/read/navadvipa-dhama-mahatmya-vol-2-pramana-khanda/en/4.26",
+          "label": {
+            "en": "Śrī Navadvīpa-dhāma-māhātmya · Pramāṇa-khaṇḍa · Chapter 2 · Section 4 · 26 (Ananta-saṁhitā)",
+            "ru": "«Шри Навадвипа-дхама-махатмья» · Прамана-кханда · глава 2 · раздел 4 · стих 26 («Ананта-самхита»)",
+            "hi": "श्री नवद्वीप-धाम-माहात्म्य · प्रमाण-खण्ड · अध्याय 2 · भाग 4 · श्लोक 26 (अनन्त-संहिता)",
+            "bn": "শ্রীনবদ্বীপধাম মাহাত্ম্য · প্রমাণখণ্ড · অধ্যায় 2 · বিভাগ 4 · শ্লোক 26 (অনন্ত-সংহিতা)"
+          }
+        },
+        {
+          "href": "https://library.srigaurangasamaj.com/read/navadvipa-dhama-mahatmya-vol-2-pramana-khanda/en/4.32",
+          "label": {
+            "en": "Śrī Navadvīpa-dhāma-māhātmya · Pramāṇa-khaṇḍa · Chapter 2 · Section 4 · 32 (Ananta-saṁhitā)",
+            "ru": "«Шри Навадвипа-дхама-махатмья» · Прамана-кханда · глава 2 · раздел 4 · стих 32 («Ананта-самхита»)",
+            "hi": "श्री नवद्वीप-धाम-माहात्म्य · प्रमाण-खण्ड · अध्याय 2 · भाग 4 · श्लोक 32 (अनन्त-संहिता)",
+            "bn": "শ্রীনবদ্বীপধাম মাহাত্ম্য · প্রমাণখণ্ড · অধ্যায় 2 · বিভাগ 4 · শ্লোক 32 (অনন্ত-সংহিতা)"
+          }
+        },
+        {
+          "href": "https://library.srigaurangasamaj.com/read/navadvipa-dhama-mahatmya-vol-2-pramana-khanda/en/4.37",
+          "label": {
+            "en": "Śrī Navadvīpa-dhāma-māhātmya · Pramāṇa-khaṇḍa · Chapter 2 · Section 4 · 37 (Ananta-saṁhitā)",
+            "ru": "«Шри Навадвипа-дхама-махатмья» · Прамана-кханда · глава 2 · раздел 4 · стих 37 («Ананта-самхита»)",
+            "hi": "श्री नवद्वीप-धाम-माहात्म्य · प्रमाण-खण्ड · अध्याय 2 · भाग 4 · श्लोक 37 (अनन्त-संहिता)",
+            "bn": "শ্রীনবদ্বীপধাম মাহাত্ম্য · প্রমাণখণ্ড · অধ্যায় 2 · বিভাগ 4 · শ্লোক 37 (অনন্ত-সংহিতা)"
+          }
+        }
+      ],
+      "more": {
+        "en": "Read the account",
+        "ru": "Читать историю",
+        "hi": "कथा पढ़ें",
+        "bn": "কাহিনি পড়ুন"
+      },
+      "detail": [
+        {
+          "en": "Hearing that Kṛṣṇa was with Virajā, Śrīmatī Rādhārāṇī goes to find Him. Kṛṣṇa disappears and Virajā becomes a river. Śrīmatī Rādhārāṇī and Her friends then bring forth a blissful abode full of trees, flowers and groves.",
+          "ru": "Услышав, что Кришна находится с Вираджей, Шримати Радхарани идёт к Нему. Кришна скрывается, а Вираджа становится рекой. Затем Шримати Радхарани с подругами создаёт прекрасную обитель с деревьями, цветами и беседками.",
+          "hi": "सुनकर कि कृष्ण विरजा के साथ हैं, श्रीमती राधारानी उन्हें खोजने जाती हैं। कृष्ण अन्तर्धान हो जाते हैं और विरजा नदी बन जाती हैं। फिर श्रीमती राधारानी सखियों के साथ वृक्षों, फूलों और कुञ्जों से युक्त आनन्दमय धाम बनाती हैं।",
+          "bn": "কৃষ্ণ বিরজার সঙ্গে আছেন শুনে শ্রীমতী রাধারাণী তাঁর কাছে যান। কৃষ্ণ অন্তর্ধান করেন, বিরজা নদী হন। তারপর শ্রীমতী রাধারাণী সখীদের সঙ্গে বৃক্ষ, ফুল ও কুঞ্জে ভরা আনন্দময় ধাম সৃষ্টি করেন।"
+        },
+        {
+          "en": "She plays the flute; hearing its enchanting sound, Kṛṣṇa comes. She takes His hand. He names their new abode Navadvīpa, promises to stay with Her, and joins with Her in one form. Lalitā, Viśākhā and the other sakhīs accept forms suitable for serving Gaurāṅga Mahāprabhu there.",
+          "ru": "Она играет на флейте. Услышав этот чарующий звук, Кришна приходит к Ней. Она берёт Его за руку. Он называет Их новую обитель Навадвипой, обещает остаться с Ней и соединяется с Ней в одной форме. Лалита, Вишакха и другие сакхи принимают формы для служения Гауранге Махапрабху в этой обители.",
+          "hi": "वे मुरली बजाती हैं। उसकी मधुर ध्वनि सुनकर कृष्ण उनके पास आते हैं। वे उनका हाथ थाम लेती हैं। कृष्ण नये धाम को नवद्वीप कहते हैं, उनके साथ रहने का वचन देते हैं और उनके साथ एक रूप में संयुक्त होते हैं। ललिता, विशाखा और अन्य सखियाँ वहाँ गौरांग महाप्रभु की सेवा के अनुरूप रूप धारण करती हैं।",
+          "bn": "তিনি মুরলী বাজান। মধুর ধ্বনি শুনে কৃষ্ণ তাঁর কাছে আসেন। তিনি কৃষ্ণের হাত ধরেন। কৃষ্ণ নতুন ধামের নাম নবদ্বীপ দেন, তাঁর সঙ্গে থাকার প্রতিশ্রুতি দেন এবং তাঁর সঙ্গে এক রূপে মিলিত হন। ললিতা, বিশাখা ও অন্য সখীরা সেখানে গৌরাঙ্গ মহাপ্রভুর সেবার উপযোগী রূপ ধারণ করেন।"
+        }
+      ]
+    }
+  },
+  {
+    "id": "three-desires",
+    "block": "lila-statement",
+    "chapter": {
+      "en": "The three desires of Kṛṣṇa",
+      "ru": "Три желания Кришны",
+      "hi": "कृष्ण की तीन इच्छाएँ",
+      "bn": "কৃষ্ণের তিনটি আকাঙ্ক্ষা"
+    },
+    "title": {
+      "en": "The three desires of Kṛṣṇa",
+      "ru": "Три желания Кришны",
+      "hi": "कृष्ण की तीन इच्छाएँ",
+      "bn": "কৃষ্ণের তিনটি আকাঙ্ক্ষা"
+    },
+    "text": {
+      "en": "Kṛṣṇa wished to know the greatness of Her love, the sweetness of Himself that She alone experiences, and the happiness She finds in loving Him.",
+      "ru": "Кришна пожелал познать величие Её любви, Свою сладость, которую только Она вкушает, и то счастье, которое Она испытывает, любя Его.",
+      "hi": "कृष्ण ने उनके प्रेम की महिमा, अपने उस माधुर्य को जिसका आस्वादन केवल वे करती हैं, और उनके प्रेम के आनन्द को जानना चाहा।",
+      "bn": "কৃষ্ণ তাঁর প্রেমের মহিমা, নিজের যে মাধুর্য কেবল তিনিই আস্বাদন করেন এবং কৃষ্ণকে ভালোবেসে তিনি যে আনন্দ পান, তা জানতে চাইলেন।"
+    },
+    "own": {
+      "kind": {
+        "en": "Śāstra",
+        "ru": "Писание",
+        "hi": "शास्त्र",
+        "bn": "শাস্ত্র"
+      },
+      "refs": [
+        {
+          "href": "https://vedabase.io/en/library/cc/adi/1/6/",
+          "label": {
+            "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 1 · 6",
+            "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 1 · стих 6",
+            "hi": "श्री चैतन्य-चरितामृत · आदि-लीला · अध्याय 1 · श्लोक 6",
+            "bn": "শ্রীচৈতন্যচরিতামৃত · আদিলীলা · অধ্যায় 1 · পদ 6"
+          }
+        },
+        {
+          "href": "https://vedabase.io/en/library/cc/madhya/8/288/",
+          "label": {
+            "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 8 · 288",
+            "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 8 · стих 288",
+            "hi": "श्री चैतन्य-चरितामृत · मध्य-लीला · अध्याय 8 · श्लोक 288",
+            "bn": "শ্রীচৈতন্যচরিতামৃত · মধ্যলীলা · অধ্যায় 8 · পদ 288"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "pili-pokhar",
+    "block": "lila-feature",
+    "chapter": {
+      "en": "Pīlī Pokhar. The golden pond.",
+      "ru": "Пили-Покхар. Золотая кунда.",
+      "hi": "पीली पोखर। स्वर्णिम कुण्ड।",
+      "bn": "পিলি পোখর। সোনালি কুণ্ড।"
+    },
+    "title": {
+      "en": "Pīlī Pokhar. The golden pond.",
+      "ru": "Пили-Покхар. Золотая кунда.",
+      "hi": "पीली पोखर। स्वर्णिम कुण्ड।",
+      "bn": "পিলি পোখর। সোনালি কুণ্ড।"
+    },
+    "text": {
+      "en": "In a Vraja account, the pond near Barsānā reveals the change at the heart of Gaurāṅga Mahāprabhu’s appearance: Kṛṣṇa experiences the love of Śrīmatī Rādhārāṇī.",
+      "ru": "В предании Враджа кунда у Барсаны открывает сокровенный смысл явления Гауранги Махапрабху: Кришна переживает любовь Шримати Радхарани.",
+      "hi": "व्रज की एक कथा में बरसाना के पास का कुण्ड गौरांग महाप्रभु के आविर्भाव का गूढ़ अर्थ प्रकट करता है: कृष्ण श्रीमती राधारानी के प्रेम का अनुभव करते हैं।",
+      "bn": "ব্রজের একটি কথায় বর্ষাণার কাছে এই কুণ্ড গৌরাঙ্গ মহাপ্রভুর আবির্ভাবের গভীর অর্থ প্রকাশ করে: কৃষ্ণ শ্রীমতী রাধারাণীর প্রেম অনুভব করেন।"
+    },
+    "own": {
+      "kind": {
+        "en": "Vraja kathā",
+        "ru": "Предание Враджа",
+        "hi": "व्रज-कथा",
+        "bn": "ব্রজকথা"
+      },
+      "refs": [
+        {
+          "href": "/gauranga-book/read#c31",
+          "label": {
+            "en": "GAURANGA! · Chapter 31",
+            "ru": "«GAURANGA!» · глава 31",
+            "hi": "GAURANGA! · अध्याय 31",
+            "bn": "GAURANGA! · অধ্যায় 31"
+          }
+        },
+        {
+          "href": "https://www.dandavats.com/?p=16631",
+          "label": {
+            "en": "H.H. Śivarāma Swami · Nava Vraja Mahima, Vol. 2",
+            "ru": "Е.С. Шиварама Свами Махарадж · Nava Vraja Mahima, том 2",
+            "hi": "परम पूज्य शिवराम स्वामी महाराज · Nava Vraja Mahima, खण्ड 2",
+            "bn": "শ্রীমৎ শিবরাম স্বামী মহারাজ · Nava Vraja Mahima, খণ্ড 2"
+          }
+        },
+        {
+          "href": "https://commons.wikimedia.org/wiki/File:Barsana_View_from_Shriji_Temple.jpg",
+          "label": {
+            "en": "Photograph: Kridha20 · Wikimedia Commons",
+            "ru": "Фото: Kridha20 · Wikimedia Commons",
+            "hi": "चित्र: Kridha20 · Wikimedia Commons",
+            "bn": "আলোকচিত্র: Kridha20 · Wikimedia Commons"
+          }
+        },
+        {
+          "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "label": {
+            "en": "Photo licence · CC BY-SA 4.0",
+            "ru": "Лицензия фото · CC BY-SA 4.0",
+            "hi": "चित्र अनुज्ञा · CC BY-SA 4.0",
+            "bn": "আলোকচিত্রের লাইসেন্স · CC BY-SA 4.0"
+          }
+        },
+        {
+          "href": "https://grantha.jiva.org/index.php?e_no=838&show=entry",
+          "label": {
+            "en": "Bhakti-ratnākara · Fifth wave · Verses 915–918 · 1913 edition",
+            "ru": "«Бхакти-ратнакара» · пятая волна · стихи 915–918 · издание 1913 года",
+            "hi": "भक्ति-रत्नाकर · पाँचवीं तरंग · पद 915–918 · 1913 का संस्करण",
+            "bn": "ভক্তিরত্নাকর · পঞ্চম তরঙ্গ · পদ 915–918 · 1913 সংস্করণ"
+          }
+        }
+      ],
+      "more": {
+        "en": "Read the account",
+        "ru": "Читать историю",
+        "hi": "कथा पढ़ें",
+        "bn": "কাহিনি পড়ুন"
+      },
+      "detail": [
+        {
+          "en": "Mother Yaśodā applies turmeric to the hands of Śrīmatī Rādhārāṇī as a sign of her wish for the Divine Couple’s marriage. On the road home to Barsānā, Her friends suggest that She wash it off. Absorbed in thoughts of Kṛṣṇa, She washes until the pond has become golden.",
+          "ru": "Матушка Яшода наносит куркуму на ладони Шримати Радхарани в знак желания соединить Их с Кришной. По дороге в Барсану подруги предлагают Ей смыть куркуму. Погружённая в мысли о Кришне, Она омывает руки, и вся кунда становится золотой.",
+          "hi": "माता यशोदा दिव्य युगल के विवाह की अपनी इच्छा के चिह्न के रूप में श्रीमती राधारानी की हथेलियों पर हल्दी लगाती हैं। बरसाना लौटते समय सखियाँ हल्दी धोने को कहती हैं। कृष्ण के चिन्तन में मग्न होकर वे हाथ धोती रहती हैं और कुण्ड स्वर्णिम हो जाता है।",
+          "bn": "মা যশোদা দিব্য যুগলের বিবাহের আশায় শ্রীমতী রাধারাণীর হাতে হলুদ মাখান। বর্ষাণায় ফেরার পথে সখীরা তা ধুয়ে ফেলতে বলেন। কৃষ্ণচিন্তায় নিমগ্ন হয়ে তিনি হাত ধুতে থাকেন, আর কুণ্ড সোনালি হয়ে যায়।"
+        },
+        {
+          "en": "Kṛṣṇa arrives in search of a lost animal from His herd. In the waters He takes on a golden radiance. He emerges absorbed in Her love, calling and seeking Kṛṣṇa as She does. After some time His usual form returns. The story is also told in the book GAURANGA!, chapter 31.",
+          "ru": "Кришна приходит в поисках потерявшегося животного из Своего стада. В водах кунды Его тело обретает золотое сияние. Выйдя на берег, Он поглощён Её любовью и зовёт Кришну, как Она. Через некоторое время Он возвращается к Своему прежнему облику. Эта история рассказана и в книге «GAURANGA!», глава 31.",
+          "hi": "अपनी गायों के झुण्ड से बिछड़े एक पशु को खोजते हुए कृष्ण वहाँ आते हैं। जल में उनकी कान्ति स्वर्णिम हो जाती है। बाहर आकर वे उनके प्रेम में मग्न होकर उन्हीं की तरह कृष्ण को पुकारते और खोजते हैं। कुछ समय बाद उनका पूर्व रूप लौट आता है। यह कथा GAURANGA! के अध्याय 31 में भी है।",
+          "bn": "গোচারণের পাল থেকে হারিয়ে যাওয়া এক পশুকে খুঁজতে কৃষ্ণ সেখানে আসেন। জলে তাঁর কান্তি সোনালি হয়। উঠে এসে তিনি তাঁর প্রেমে নিমগ্ন হয়ে তাঁরই মতো কৃষ্ণকে ডাকেন ও খোঁজেন। কিছুক্ষণ পরে তাঁর আগের রূপ ফিরে আসে। GAURANGA!-র 31 অধ্যায়েও এই কাহিনি রয়েছে।"
+        },
+        {
+          "en": "The fifth wave of Bhakti-ratnākara records Piyāla-sarovara and Pilu-khora as places of the Divine Couple’s pastimes with Their friends. Those verses describe the location and the gathering of fruit; they do not themselves describe the golden transformation.",
+          "ru": "Пятая волна «Бхакти-ратнакары» описывает Пияла-саровара и Пилу-кхору, места игр Божественной Четы с подругами. Эти стихи говорят о месте и сборе плодов, а не о самом явлении золотого облика.",
+          "hi": "भक्ति-रत्नाकर की पाँचवीं तरंग पियाल-सरोवर और पीलु-खोरा को सखियों के साथ दिव्य युगल की लीला-स्थली बताती है। ये पद स्थान और फल चुनने की लीला बताते हैं, स्वर्णिम रूप के प्राकट्य का वर्णन नहीं करते।",
+          "bn": "ভক্তিরত্নাকরের পঞ্চম তরঙ্গে পিয়াল-সরোবর ও পিলুখোরাকে সখীদের সঙ্গে দিব্য যুগলের লীলাস্থল বলা হয়েছে। এই পদগুলি স্থান ও ফল সংগ্রহের লীলা বর্ণনা করে, সোনালি রূপের প্রকাশ নয়।"
+        }
+      ]
+    },
+    "media": "barsana"
+  },
+  {
+    "id": "imli-tala",
+    "block": "lila-landscape",
+    "chapter": {
+      "en": "Imlī-talā. Love in separation.",
+      "ru": "Имли-Тала. Любовь в разлуке.",
+      "hi": "इमली तला। विरह में प्रेम।",
+      "bn": "ইমলিতলা। বিরহে প্রেম।"
+    },
+    "title": {
+      "en": "Imlī-talā. Love in separation.",
+      "ru": "Имли-Тала. Любовь в разлуке.",
+      "hi": "इमली तला। विरह में प्रेम।",
+      "bn": "ইমলিতলা। বিরহে প্রেম।"
+    },
+    "text": {
+      "en": "A Vraja tradition recounts that beneath a tamarind tree, Kṛṣṇa remembered Śrīmatī Rādhārāṇī so deeply in separation that Her golden radiance covered His dark complexion.",
+      "ru": "Предание Враджа рассказывает, как под тамариндом Кришна в разлуке настолько погрузился в память о Шримати Радхарани, что Её золотое сияние покрыло Его тёмное тело.",
+      "hi": "व्रज की परम्परा कहती है कि इमली के वृक्ष के नीचे विरह में कृष्ण श्रीमती राधारानी के स्मरण में ऐसे मग्न हुए कि उनकी स्वर्णिम कान्ति ने कृष्ण की श्याम कान्ति को ढक लिया।",
+      "bn": "ব্রজের পরম্পরায় বলা হয়, তেঁতুল গাছের নীচে বিরহে কৃষ্ণ শ্রীমতী রাধারাণীর স্মরণে এত নিমগ্ন হলেন যে তাঁর সোনালি কান্তি কৃষ্ণের শ্যামকান্তি ঢেকে দিল।"
+    },
+    "own": {
+      "kind": {
+        "en": "Vraja kathā",
+        "ru": "Предание Враджа",
+        "hi": "व्रज-कथा",
+        "bn": "ব্রজকথা"
+      },
+      "refs": [
+        {
+          "href": "https://www.purebhakti.com/resources/ebooks-magazines/bhakti-books/english/209-acarya-kesari-sri-srimad-bhakti-prajnana-kesava-gosvami-his-life-and-teachings/file#page=361",
+          "label": {
+            "en": "Ācārya Kesarī: Śrī Śrīmad Bhakti Prajñāna Keśava Gosvāmī · His Life and Teachings · p. 343 (Varāha-saṁhitā)",
+            "ru": "«Ачарья Кесари: жизнь и учение Шрилы Бхакти Прагьяны Кешавы Госвами» · стр. 343 («Вараха-самхита»)",
+            "hi": "आचार्य केसरी: श्री श्रीमद् भक्ति प्रज्ञान केशव गोस्वामी · His Life and Teachings · पृष्ठ 343 (वराह-संहिता)",
+            "bn": "আচার্য কেশরী: শ্রীশ্রীমদ্ ভক্তি প্রজ্ঞান কেশব গোস্বামী · His Life and Teachings · পৃষ্ঠা 343 (বরাহসংহিতা)"
+          }
+        },
+        {
+          "href": "https://www.rupanugabhajanashram.com/writings/krishna-talk-articles/swami-bv-giri/prema-dhama-deva-stotram-with-the-narasingha-sevaka-commentary-verses-41-45/",
+          "label": {
+            "en": "Prema Dhāma Deva Stotram · Narasiṅgha Sevaka commentary on verse 42",
+            "ru": "«Према-дхама-дева-стотрам» · комментарий Narasiṅgha Sevaka к стиху 42",
+            "hi": "प्रेम धाम देव स्तोत्रम् · श्लोक 42 की Narasiṅgha Sevaka टीका",
+            "bn": "প্রেমধামদেবস্তোত্রম্ · 42 পদের Narasiṅgha Sevaka টীকা"
+          }
+        },
+        {
+          "href": "https://vedabase.io/en/library/cc/madhya/18/76/",
+          "label": {
+            "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 18 · 76",
+            "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 18 · стих 76",
+            "hi": "श्री चैतन्य-चरितामृत · मध्य-लीला · अध्याय 18 · श्लोक 76",
+            "bn": "শ্রীচৈতন্যচরিতামৃত · মধ্যলীলা · অধ্যায় 18 · পদ 76"
+          }
+        },
+        {
+          "href": "https://vedabase.io/en/library/cc/madhya/18/78/",
+          "label": {
+            "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 18 · 78",
+            "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 18 · стих 78",
+            "hi": "श्री चैतन्य-चरितामृत · मध्य-लीला · अध्याय 18 · श्लोक 78",
+            "bn": "শ্রীচৈতন্যচরিতামৃত · মধ্যলীলা · অধ্যায় 18 · পদ 78"
+          }
+        },
+        {
+          "href": "https://commons.wikimedia.org/wiki/File:Madan_Mohan_Temple_seen_from_the_Yamuna_River,_Vrindavan.jpg",
+          "label": {
+            "en": "Photograph: Deepak-nsk · Wikimedia Commons",
+            "ru": "Фото: Deepak-nsk · Wikimedia Commons",
+            "hi": "चित्र: Deepak-nsk · Wikimedia Commons",
+            "bn": "আলোকচিত্র: Deepak-nsk · Wikimedia Commons"
+          }
+        },
+        {
+          "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "label": {
+            "en": "Photo licence · CC0 1.0",
+            "ru": "Лицензия фото · CC0 1.0",
+            "hi": "चित्र अनुज्ञा · CC0 1.0",
+            "bn": "আলোকচিত্রের লাইসেন্স · CC0 1.0"
+          }
+        },
+        {
+          "href": "https://grantha.jiva.org/index.php?e_no=838&show=entry",
+          "label": {
+            "en": "Bhakti-ratnākara · Fifth wave · Verses 2093–2095, 2233–2234 · 1913 edition",
+            "ru": "«Бхакти-ратнакара» · пятая волна · стихи 2093–2095, 2233–2234 · издание 1913 года",
+            "hi": "भक्ति-रत्नाकर · पाँचवीं तरंग · पद 2093–2095, 2233–2234 · 1913 का संस्करण",
+            "bn": "ভক্তিরত্নাকর · পঞ্চম তরঙ্গ · পদ 2093–2095, 2233–2234 · 1913 সংস্করণ"
+          }
+        }
+      ],
+      "more": {
+        "en": "Read the account",
+        "ru": "Читать историю",
+        "hi": "कथा पढ़ें",
+        "bn": "কাহিনি পড়ুন"
+      },
+      "detail": [
+        {
+          "en": "In the traditional account, when Śrīmatī Rādhārāṇī could no longer be found in the forest, Kṛṣṇa sat beneath the tree, called Her name, and became immersed in remembrance of Her. When She returned with Her friends, She saw Him in a golden form. This episode is recounted in the Narasiṅgha Sevaka commentary; the original source there named is Varāha-saṁhitā.",
+          "ru": "Согласно преданию, когда Кришна не мог найти Шримати Радхарани в лесу, Он сел под деревом, повторял Её имя и погрузился в память о Ней. Когда Она пришла с подругами, то увидела Его в золотом облике. Эта история изложена в комментарии Narasiṅgha Sevaka со ссылкой на «Вараха-самхиту».",
+          "hi": "परम्परा के अनुसार जब कृष्ण को वन में श्रीमती राधारानी नहीं मिलीं, वे वृक्ष के नीचे बैठे, उनका नाम लिया और उनके स्मरण में निमग्न हो गये। सखियों के साथ लौटकर उन्होंने कृष्ण को स्वर्णिम रूप में देखा। यह वृत्तान्त Narasiṅgha Sevaka टीका में वराह-संहिता के उल्लेख के साथ मिलता है।",
+          "bn": "পরম্পরা অনুযায়ী বনে শ্রীমতী রাধারাণীকে না পেয়ে কৃষ্ণ বৃক্ষতলে বসে তাঁর নাম উচ্চারণ ও স্মরণে নিমগ্ন হন। সখীদের সঙ্গে ফিরে এসে তিনি কৃষ্ণকে সোনালি রূপে দেখেন। Narasiṅgha Sevaka টীকায় বরাহসংহিতার উল্লেখসহ এই কাহিনি আছে।"
+        },
+        {
+          "en": "The Varāha-saṁhitā verse preserved in the commentary on Śrī Śrī Rādhā-Vinoda-bihārī Tattvāṣṭakam describes Kṛṣṇa overwhelmed by prema in separation, repeating Her mantra and perceiving Her everywhere. The commentary identifies Imlī-talā as the place of this līlā.",
+          "ru": "В стихе «Вараха-самхиты», приведённом в комментарии к Śrī Śrī Rādhā-Vinoda-bihārī Tattvāṣṭakam, описан Кришна, охваченный премой в разлуке: Он повторяет Её мантру, созерцает Её и видит Её повсюду. Комментарий называет Имли-Талу местом этой Лилы.",
+          "hi": "श्री श्री राधा-विनोद-विहारी तत्त्वाष्टकम् की टीका में उद्धृत वराह-संहिता का पद प्रेम-विरह में अभिभूत कृष्ण का वर्णन करता है: वे उनका मन्त्र जपते, उनका ध्यान करते और उन्हें सर्वत्र देखते हैं। टीका इमली तला को यह लीलास्थल बताती है।",
+          "bn": "শ্রীশ্রী রাধা-বিনোদবিহারী তত্ত্বাষ্টকমের টীকায় উদ্ধৃত বরাহসংহিতার শ্লোকে প্রেমবিরহে অভিভূত কৃষ্ণের বর্ণনা আছে: তিনি তাঁর মন্ত্র জপ করেন, তাঁকে ধ্যান করেন ও সর্বত্র তাঁকে দেখেন। টীকায় ইমলিতলাকে এই লীলাস্থল বলা হয়েছে।"
+        },
+        {
+          "en": "The Śrī Caitanya-caritāmṛta separately records that the old tamarind tree still stood in Vṛndāvana and that Gaurāṅga Mahāprabhu sat beneath it chanting the holy name.",
+          "ru": "Отдельно «Шри Чайтанья-чаритамрита» свидетельствует, что древний тамаринд стоял во Вриндаване и Гауранга Махапрабху сидел под ним, воспевая святое имя.",
+          "hi": "श्री चैतन्य-चरितामृत में अलग से लिखा है कि वह प्राचीन इमली वृन्दावन में विद्यमान थी और गौरांग महाप्रभु उसके नीचे बैठकर हरिनाम करते थे।",
+          "bn": "শ্রীচৈতন্যচরিতামৃতে পৃথকভাবে বলা হয়েছে, প্রাচীন তেঁতুল গাছটি বৃন্দাবনে ছিল এবং গৌরাঙ্গ মহাপ্রভু তার নীচে বসে হরিনাম করতেন।"
+        },
+        {
+          "en": "Bhakti-ratnākara also names this ancient tamarind tree as a place of the Divine Couple’s pastimes and records Gaurāṅga Mahāprabhu’s visits. He sat there in His own ecstasy, with tears in His eyes.",
+          "ru": "«Бхакти-ратнакара» также называет древний тамаринд местом игр Божественной Четы и рассказывает о посещениях Гауранги Махапрабху. Он сидел под деревом, погружённый в Свой экстаз, со слезами на глазах.",
+          "hi": "भक्ति-रत्नाकर भी इस प्राचीन इमली के वृक्ष को दिव्य युगल की लीलास्थली बताता है और गौरांग महाप्रभु के वहाँ आने का वर्णन करता है। वे वृक्ष के नीचे अपने प्रेमानन्द में मग्न, अश्रुपूर्ण नेत्रों से बैठते थे।",
+          "bn": "ভক্তিরত্নাকরও প্রাচীন তেঁতুল গাছটিকে দিব্য যুগলের লীলাস্থল বলে এবং গৌরাঙ্গ মহাপ্রভুর সেখানে আসার কথা জানায়। তিনি বৃক্ষতলে নিজ প্রেমানন্দে নিমগ্ন, অশ্রুপূর্ণ নয়নে বসতেন।"
+        }
+      ]
+    },
+    "media": "yamuna"
+  },
+  {
+    "id": "two-kundas",
+    "block": "lila-feature",
+    "chapter": {
+      "en": "The lakes concealed in the fields",
+      "ru": "Кунды, скрытые в полях",
+      "hi": "खेतों में लुप्त कुण्ड",
+      "bn": "ক্ষেতে লুপ্ত কুণ্ড"
+    },
+    "title": {
+      "en": "The lakes concealed in the fields",
+      "ru": "Кунды, скрытые в полях",
+      "hi": "खेतों में लुप्त कुण्ड",
+      "bn": "ক্ষেতে লুপ্ত কুণ্ড"
+    },
+    "text": {
+      "en": "At Ariṣṭagrāma, Gaurāṅga Mahāprabhu recognised Rādhā-kuṇḍa and Śyāma-kuṇḍa in two rice fields. Although only a little water remained, He bathed in them.",
+      "ru": "В Ариштраграме Гауранга Махапрабху узнал две священные кунды в рисовых полях. Хотя там оставалось совсем мало воды, Он совершил омовение.",
+      "hi": "अरिष्टग्राम में गौरांग महाप्रभु ने दो धान के खेतों में राधाकुण्ड और श्यामकुण्ड को पहचाना। बहुत थोड़ा जल शेष था, फिर भी उन्होंने उनमें स्नान किया।",
+      "bn": "অরিষ্টগ্রামে গৌরাঙ্গ মহাপ্রভু দুটি ধানক্ষেতে রাধাকুণ্ড ও শ্যামকুণ্ড চিনতে পারলেন। অল্প জল ছিল, তবু তিনি সেখানে স্নান করলেন।"
+    },
+    "own": {
+      "kind": {
+        "en": "Śāstra",
+        "ru": "Писание",
+        "hi": "शास्त्र",
+        "bn": "শাস্ত্র"
+      },
+      "refs": [
+        {
+          "href": "https://vedabase.io/en/library/cc/madhya/18/5/",
+          "label": {
+            "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 18 · 5",
+            "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 18 · стих 5",
+            "hi": "श्री चैतन्य-चरितामृत · मध्य-लीला · अध्याय 18 · श्लोक 5",
+            "bn": "শ্রীচৈতন্যচরিতামৃত · মধ্যলীলা · অধ্যায় 18 · পদ 5"
+          }
+        },
+        {
+          "href": "https://vedabase.io/en/library/cc/madhya/18/14/",
+          "label": {
+            "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 18 · 14",
+            "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 18 · стих 14",
+            "hi": "श्री चैतन्य-चरितामृत · मध्य-लीला · अध्याय 18 · श्लोक 14",
+            "bn": "শ্রীচৈতন্যচরিতামৃত · মধ্যলীলা · অধ্যায় 18 · পদ 14"
+          }
+        },
+        {
+          "href": "https://commons.wikimedia.org/wiki/File:Radha_Kund_and_Shyam_Kund_(70800).jpg",
+          "label": {
+            "en": "Photograph: Aliva Sahoo · Wikimedia Commons",
+            "ru": "Фото: Aliva Sahoo · Wikimedia Commons",
+            "hi": "चित्र: Aliva Sahoo · Wikimedia Commons",
+            "bn": "আলোকচিত্র: Aliva Sahoo · Wikimedia Commons"
+          }
+        },
+        {
+          "href": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "label": {
+            "en": "Photo licence · CC BY-SA 3.0",
+            "ru": "Лицензия фото · CC BY-SA 3.0",
+            "hi": "चित्र अनुज्ञा · CC BY-SA 3.0",
+            "bn": "আলোকচিত্রের লাইসেন্স · CC BY-SA 3.0"
+          }
+        }
+      ]
+    },
+    "media": "kundas"
+  },
+  {
+    "id": "vraja-darshan",
+    "block": "lila-account",
+    "chapter": {
+      "en": "Vraja recognised the son of Nanda",
+      "ru": "Во Врадже узнали сына Нанды",
+      "hi": "व्रज ने नन्दनन्दन को पहचाना",
+      "bn": "ব্রজ নন্দনন্দনকে চিনল"
+    },
+    "title": {
+      "en": "Vraja recognised the son of Nanda",
+      "ru": "Во Врадже узнали сына Нанды",
+      "hi": "व्रज ने नन्दनन्दन को पहचाना",
+      "bn": "ব্রজ নন্দনন্দনকে চিনল"
+    },
+    "text": {
+      "en": "When Gaurāṅga Mahāprabhu visited Vṛndāvana, the inhabitants recognised Kṛṣṇa beneath His golden radiance. This scene follows the account of a mistaken rumour about Kṛṣṇa appearing at Kāliya-hrada.",
+      "ru": "Когда Гауранга Махапрабху посетил Вриндаван, жители узнали Кришну под золотым сиянием. Эта встреча следует за рассказом о том, как ложный слух о явлении Кришны у Калия-храды был рассеян.",
+      "hi": "गौरांग महाप्रभु वृन्दावन आये तो व्रजवासियों ने उनकी स्वर्णिम कान्ति के भीतर कृष्ण को पहचाना। इसके पहले कालिय-ह्रद में कृष्ण के दर्शन की गलत अफ़वाह का वर्णन है।",
+      "bn": "গৌরাঙ্গ মহাপ্রভু বৃন্দাবনে এলে ব্রজবাসীরা তাঁর সোনালি কান্তির আড়ালে কৃষ্ণকে চিনতে পারলেন। এর আগে কালিয়হ্রদে কৃষ্ণদর্শনের ভুল গুজবের বর্ণনা আছে।"
+    },
+    "own": {
+      "kind": {
+        "en": "Śāstra",
+        "ru": "Писание",
+        "hi": "शास्त्र",
+        "bn": "শাস্ত্র"
+      },
+      "refs": [
+        {
+          "href": "https://vedabase.io/en/library/cc/madhya/18/118/",
+          "label": {
+            "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 18 · 118",
+            "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 18 · стих 118",
+            "hi": "श्री चैतन्य-चरितामृत · मध्य-लीला · अध्याय 18 · श्लोक 118",
+            "bn": "শ্রীচৈতন্যচরিতামৃত · মধ্যলীলা · অধ্যায় 18 · পদ 118"
+          }
+        },
+        {
+          "href": "https://vedabase.io/en/library/cc/madhya/18/99/",
+          "label": {
+            "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 18 · 99",
+            "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 18 · стих 99",
+            "hi": "श्री चैतन्य-चरितामृत · मध्य-लीला · अध्याय 18 · श्लोक 99",
+            "bn": "শ্রীচৈতন্যচরিতামৃত · মধ্যলীলা · অধ্যায় 18 · পদ 99"
+          }
+        },
+        {
+          "href": "https://grantha.jiva.org/index.php?e_no=838&show=entry",
+          "label": {
+            "en": "Bhakti-ratnākara · Fifth wave · Verses 1828–1839",
+            "ru": "«Бхакти-ратнакара» · пятая волна · стихи 1828–1839",
+            "hi": "भक्ति-रत्नाकर · पाँचवीं तरंग · पद 1828–1839",
+            "bn": "ভক্তিরত্নাকর · পঞ্চম তরঙ্গ · পদ 1828–1839"
+          }
+        }
+      ],
+      "more": {
+        "en": "Read the account at Rāvala",
+        "ru": "Читать историю в Равале",
+        "hi": "रावल की कथा पढ़ें",
+        "bn": "রাবলের কাহিনি পড়ুন"
+      },
+      "detail": [
+        {
+          "en": "Śrīla Rāghava Paṇḍita recounts a distinct episode at Rāvala, the place of Rādhikā’s childhood pastimes. Gaurāṅga Mahāprabhu came from Gokula with His companions and was deeply overcome with emotion. People ran from every direction chanting Hari’s name. Some recognised Kṛṣṇa wandering Vraja in this guise; others, beholding His golden form, could not express what arose in their hearts. The account ends by linking hearing such pastimes with attaining the feet of Rādhā, Kṛṣṇa and Caitanya.",
+          "ru": "Шрила Рагхава Пандит описывает отдельную встречу в Равале, месте детских Лил Шримати Радхарани. Гауранга Махапрабху пришёл из Гокулы со Своими спутниками и был охвачен глубоким чувством. Люди сбегались со всех сторон, восклицая имя Хари. Одни узнали Кришну, странствующего во Врадже в этом облике; другие, увидев Его золотую форму, не могли выразить то, что возникло в их сердце. Рассказ завершается прославлением слушания этих Лил, ведущего к стопам Шримати Радхарани, Кришны и Гауранги Махапрабху.",
+          "hi": "श्रील राघव पण्डित रावल की अलग कथा सुनाते हैं, जहाँ राधिका की बाल्य-लीलाएँ हुईं। गौरांग महाप्रभु अपने पार्षदों के साथ गोकुल से आये और गहरे भाव में डूब गये। चारों ओर से लोग हरिनाम लेते हुए दौड़े। कुछ ने इस वेश में व्रज में विचरण करते कृष्ण को पहचाना; कुछ उनके गौर स्वरूप को देखकर हृदय के भाव कह न सके। कथा का अन्त इन लीलाओं के श्रवण को राधा, कृष्ण और चैतन्य के चरणों की प्राप्ति से जोड़ता है।",
+          "bn": "শ্রীল রাঘব পণ্ডিত রাবলের এক পৃথক ঘটনার কথা বলেন, যেখানে রাধিকার বাল্যলীলা হয়েছিল। গৌরাঙ্গ মহাপ্রভু পার্ষদদের সঙ্গে গোকুল থেকে এসে গভীর ভাবে আবিষ্ট হলেন। চারদিক থেকে লোকেরা হরিনাম করতে করতে ছুটে এলেন। কেউ এই বেশে ব্রজে বিচরণকারী কৃষ্ণকে চিনলেন; কেউ তাঁর গৌররূপ দেখে হৃদয়ের ভাব প্রকাশ করতে পারলেন না। কাহিনির শেষে এই লীলা শ্রবণকে রাধা, কৃষ্ণ ও চৈতন্যের চরণপ্রাপ্তির সঙ্গে যুক্ত করা হয়েছে।"
+        }
+      ]
+    }
+  },
+  {
+    "id": "radha-ramana-gaura",
+    "block": "lila-scripture",
+    "chapter": {
+      "en": "Rādhā-ramaṇa becomes Gaurasundara",
+      "ru": "Радха-Раман являет форму Гауранги Махапрабху",
+      "hi": "राधारमण ने गौरसुन्दर का रूप प्रकट किया",
+      "bn": "রাধারমণ গৌরসুন্দরের রূপ প্রকাশ করলেন"
+    },
+    "title": {
+      "en": "Rādhā-ramaṇa becomes Gaurasundara",
+      "ru": "Радха-Раман являет форму Гауранги Махапрабху",
+      "hi": "राधारमण ने गौरसुन्दर का रूप प्रकट किया",
+      "bn": "রাধারমণ গৌরসুন্দরের রূপ প্রকাশ করলেন"
+    },
+    "text": {
+      "en": "In Vṛndāvana, the deity of Śrī Rādhā-ramaṇa revealed the form of Gaurasundara to Śrīla Gopāla Bhaṭṭa Gosvāmī. Bhakti-ratnākara explicitly describes this manifestation in its fourth wave.",
+      "ru": "Во Вриндаване Божество Шри Радха-Раман явило форму Гауранги Махапрабху Шриле Гопала Бхатте Госвами. «Бхакти-ратнакара» прямо описывает это явление в четвёртой волне.",
+      "hi": "वृन्दावन में श्री राधारमण विग्रह ने श्रील गोपाल भट्ट गोस्वामी के समक्ष गौरसुन्दर का रूप प्रकट किया। भक्ति-रत्नाकर की चौथी तरंग में इस प्राकट्य का स्पष्ट वर्णन है।",
+      "bn": "বৃন্দাবনে শ্রী রাধারমণ বিগ্রহ শ্রীল গোপাল ভট্ট গোস্বামীর কাছে গৌরসুন্দরের রূপ প্রকাশ করলেন। ভক্তিরত্নাকরের চতুর্থ তরঙ্গে এই প্রকাশের সুস্পষ্ট বর্ণনা আছে।"
+    },
+    "own": {
+      "kind": {
+        "en": "Scriptural account",
+        "ru": "Свидетельство писания",
+        "hi": "शास्त्रीय वृत्तान्त",
+        "bn": "শাস্ত্রীয় বিবরণ"
+      },
+      "refs": [
+        {
+          "href": "https://grantha.jiva.org/index.php?e_no=838&show=entry",
+          "label": {
+            "en": "Bhakti-ratnākara · Fourth wave · Verses 342–349 · 1913 edition",
+            "ru": "«Бхакти-ратнакара» · четвёртая волна · стихи 342–349 · издание 1913 года",
+            "hi": "भक्ति-रत्नाकर · चौथी तरंग · पद 342–349 · 1913 का संस्करण",
+            "bn": "ভক্তিরত্নাকর · চতুর্থ তরঙ্গ · পদ 342–349 · 1913 সংস্করণ"
+          }
+        }
+      ],
+      "original": {
+        "iast": "gopālera premādhīna śrī-rādhāramaṇa |\nśrī-gaurasundara mūrti hailā seikṣaṇa ||345||",
+        "bn": "গোপালের প্রেমাধীন শ্রী-রাধারমণ ।\nশ্রী-গৌরসুন্দর মূর্তি হইলা সেইক্ষণ ॥ ৩৪৫ ॥",
+        "language": "bn"
+      },
+      "more": {
+        "en": "Read the account",
+        "ru": "Читать историю",
+        "hi": "कथा पढ़ें",
+        "bn": "কাহিনি পড়ুন"
+      },
+      "detail": [
+        {
+          "en": "While serving Rādhā-ramaṇa, Śrīla Gopāla Bhaṭṭa remembered serving Gaurāṅga Mahāprabhu at his father’s home. The memory overwhelmed him; tears flowed as he gazed again and again upon Rādhā-ramaṇa. In response to his love, the deity manifested Gaurasundara’s youthful, beautiful form. Gopāla Bhaṭṭa fell to the ground in ecstasy and sang the glories of Rādhā-ramaṇa and Gaura. The account is a manifestation through a deity, not an episode of the Lord’s historical journey.",
+          "ru": "Служа Шри Радха-Раману, Шрила Гопал Бхатта вспоминал, как служил Гауранге Махапрабху в доме отца. Воспоминания охватили его, из глаз текли слёзы, и он вновь и вновь смотрел на Радха-Рамана. В ответ на его любовь Божество явило юную прекрасную форму Гауранги Махапрабху. Гопал Бхатта в экстазе упал на землю и воспел славу Радха-Рамана и Гауранги Махапрабху. Это явление через Божество, а не эпизод земного путешествия Махапрабху.",
+          "hi": "श्री राधारमण की सेवा करते हुए श्रील गोपाल भट्ट ने अपने पिता के घर गौरांग महाप्रभु की सेवा को याद किया। स्मरण से वे अभिभूत हुए, आँसू बहने लगे और वे बार-बार राधारमण को निहारते रहे। उनके प्रेम के वशीभूत विग्रह ने गौरसुन्दर का नवयौवनमय सुन्दर रूप प्रकट किया। गोपाल भट्ट प्रेमावेश में भूमि पर गिर पड़े और राधारमण तथा गौर की महिमा गाने लगे। यह विग्रह के माध्यम से प्राकट्य है, महाप्रभु की ऐतिहासिक यात्रा की घटना नहीं।",
+          "bn": "শ্রী রাধারমণের সেবা করতে করতে শ্রীল গোপাল ভট্ট পিতার বাড়িতে গৌরাঙ্গ মহাপ্রভুর সেবার কথা স্মরণ করলেন। স্মরণে তিনি বিহ্বল হলেন, অশ্রু ঝরতে লাগল এবং বারবার রাধারমণের দিকে তাকালেন। তাঁর প্রেমের অধীন বিগ্রহ গৌরসুন্দরের নবীন সুন্দর রূপ প্রকাশ করলেন। গোপাল ভট্ট প্রেমাবেশে মাটিতে পড়ে রাধারমণ ও গৌরের গুণগান করলেন। এটি বিগ্রহের মাধ্যমে প্রকাশ, মহাপ্রভুর ঐতিহাসিক ভ্রমণের ঘটনা নয়।"
+        }
+      ]
+    }
+  },
+  {
+    "id": "sanatana-darshan",
+    "block": "lila-statement",
+    "chapter": {
+      "en": "A darśana at Dvādaśāditya-ṭilā",
+      "ru": "Даршан на Двадашадитья-тиле",
+      "hi": "द्वादशादित्य-टीला में दर्शन",
+      "bn": "দ্বাদশাদিত্য টিলায় দর্শন"
+    },
+    "title": {
+      "en": "A darśana at Dvādaśāditya-ṭilā",
+      "ru": "Даршан на Двадашадитья-тиле",
+      "hi": "द्वादशादित्य-टीला में दर्शन",
+      "bn": "দ্বাদশাদিত্য টিলায় দর্শন"
+    },
+    "text": {
+      "en": "Bhakti-ratnākara recounts that Śrīla Sanātana Gosvāmī received a darśana of Gaurāṅga Mahāprabhu in a dream at Dvādaśāditya-ṭilā, near Kāliya-hrada in Vṛndāvana.",
+      "ru": "«Бхакти-ратнакара» рассказывает, что во Вриндаване, на Двадашадитья-тиле неподалёку от Калия-храды, Шрила Санатана Госвами получил во сне даршан Гауранги Махапрабху.",
+      "hi": "भक्ति-रत्नाकर वर्णन करता है कि वृन्दावन में कालिय-ह्रद के पास द्वादशादित्य-टीला में श्रील सनातन गोस्वामी ने स्वप्न में गौरांग महाप्रभु का दर्शन पाया।",
+      "bn": "ভক্তিরত্নাকরে বলা হয়েছে, বৃন্দাবনে কালিয়হ্রদের কাছে দ্বাদশাদিত্য টিলায় শ্রীল সনাতন গোস্বামী স্বপ্নে গৌরাঙ্গ মহাপ্রভুকে দর্শন করেছিলেন।"
+    },
+    "own": {
+      "kind": {
+        "en": "Scriptural account",
+        "ru": "Свидетельство писания",
+        "hi": "शास्त्रीय वृत्तान्त",
+        "bn": "শাস্ত্রীয় বিবরণ"
+      },
+      "refs": [
+        {
+          "href": "https://grantha.jiva.org/index.php?e_no=838&show=entry",
+          "label": {
+            "en": "Bhakti-ratnākara · Fifth wave · Verses 2023–2028 · 1913 edition",
+            "ru": "«Бхакти-ратнакара» · пятая волна · стихи 2023–2028 · издание 1913 года",
+            "hi": "भक्ति-रत्नाकर · पाँचवीं तरंग · पद 2023–2028 · 1913 का संस्करण",
+            "bn": "ভক্তিরত্নাকর · পঞ্চম তরঙ্গ · পদ 2023–2028 · 1913 সংস্করণ"
+          }
+        }
+      ],
+      "more": {
+        "en": "Read the account",
+        "ru": "Читать историю",
+        "hi": "कथा पढ़ें",
+        "bn": "কাহিনি পড়ুন"
+      },
+      "detail": [
+        {
+          "en": "Śrīla Rāghava Paṇḍita shows Śrīnivāsa the secluded place where Śrīla Sanātana Gosvāmī stayed by the Lord’s order. The Lord, seeing Sanātana’s anxiety, mercifully appears to him in a dream, seated upon a divine seat. Sanātana falls at His feet. The Lord embraces him, consoles him and disappears. The account ends by marvelling at how the Lord freely moves through Vṛndāvana.",
+          "ru": "Шрила Рагхава Пандит показывает Шринивасу уединённое место, где Шрила Санатана Госвами жил по воле Господа. Видя тревогу Санатаны, Гауранга Махапрабху милостиво является ему во сне, восседая на дивном сиденье. Санатана падает к Его стопам. Господь крепко обнимает его, утешает и исчезает. Рассказ завершается восхищением непостижимой Лилой Господа во Вриндаване.",
+          "hi": "श्रील राघव पण्डित श्रीनिवास को वह एकान्त स्थान दिखाते हैं जहाँ श्रील सनातन गोस्वामी भगवान की आज्ञा से रहते थे। सनातन की व्याकुलता देखकर गौरांग महाप्रभु कृपा से स्वप्न में दिव्य आसन पर विराजमान होकर दर्शन देते हैं। सनातन उनके चरणों में गिरते हैं। प्रभु उन्हें दृढ़ आलिंगन देते, सांत्वना देते और अन्तर्धान हो जाते हैं। कथा वृन्दावन में प्रभु की अचिन्त्य लीला की महिमा पर समाप्त होती है।",
+          "bn": "শ্রীল রাঘব পণ্ডিত শ্রীনিবাসকে সেই নির্জন স্থান দেখান যেখানে শ্রীল সনাতন গোস্বামী প্রভুর আজ্ঞায় থাকতেন। সনাতনের ব্যাকুলতা দেখে গৌরাঙ্গ মহাপ্রভু কৃপা করে স্বপ্নে দিব্য আসনে উপবিষ্ট হয়ে দর্শন দেন। সনাতন তাঁর চরণে পড়েন। প্রভু তাঁকে দৃঢ় আলিঙ্গন ও সান্ত্বনা দিয়ে অন্তর্ধান করেন। বৃন্দাবনে প্রভুর অচিন্ত্য লীলার মাহাত্ম্য দিয়ে বিবরণ শেষ হয়।"
+        }
+      ]
+    }
+  },
+  {
+    "id": "revelation",
+    "block": "lila-scripture",
+    "chapter": {
+      "en": "Rasarāja and mahābhāva",
+      "ru": "Расарадж и махабхава",
+      "hi": "रसराज और महाभाव",
+      "bn": "রসরাজ ও মহাভাব"
+    },
+    "title": {
+      "en": "Rasarāja and mahābhāva",
+      "ru": "Расарадж и махабхава",
+      "hi": "रसराज और महाभाव",
+      "bn": "রসরাজ ও মহাভাব"
+    },
+    "text": {
+      "en": "In His conversation with Rāmānanda Rāya, Gaurāṅga Mahāprabhu revealed the one form in which the supreme relisher of rasa and the embodiment of mahābhāva are united.",
+      "ru": "В беседе с Раманандой Раем Гауранга Махапрабху явил единую форму, в которой соединены Расарадж и воплощение махабхавы.",
+      "hi": "रामानन्द राय से वार्ता में गौरांग महाप्रभु ने वह एक रूप दिखाया जिसमें रसराज और महाभाव की स्वरूपिणी एक हैं।",
+      "bn": "রামানন্দ রায়ের সঙ্গে কথোপকথনে গৌরাঙ্গ মহাপ্রভু সেই এক রূপ প্রকাশ করলেন যেখানে রসরাজ ও মহাভাবের স্বরূপিণী এক।"
+    },
+    "own": {
+      "kind": {
+        "en": "Śāstra",
+        "ru": "Писание",
+        "hi": "शास्त्र",
+        "bn": "শাস্ত্র"
+      },
+      "refs": [
+        {
+          "href": "https://vedabase.io/en/library/cc/madhya/8/282/",
+          "label": {
+            "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 8 · 282",
+            "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 8 · стих 282",
+            "hi": "श्री चैतन्य-चरितामृत · मध्य-लीला · अध्याय 8 · श्लोक 282",
+            "bn": "শ্রীচৈতন্যচরিতামৃত · মধ্যলীলা · অধ্যায় 8 · পদ 282"
+          }
+        },
+        {
+          "href": "https://vedabase.io/en/library/cc/madhya/8/288/",
+          "label": {
+            "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 8 · 288",
+            "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 8 · стих 288",
+            "hi": "श्री चैतन्य-चरितामृत · मध्य-लीला · अध्याय 8 · श्लोक 288",
+            "bn": "শ্রীচৈতন্যচরিতামৃত · মধ্যলীলা · অধ্যায় 8 · পদ 288"
+          }
+        }
+      ],
+      "original": {
+        "iast": "tabe hāsi’ tāṅre prabhu dekhāila svarūpa\n‘rasa-rāja’, ‘mahā-bhāva’ — dui eka rūpa",
+        "bn": "তবে হাসি’ তাঁরে প্রভু দেখাইল স্বরূপ ।\n‘রসরাজ’, ‘মহাভাব’ — দুই এক রূপ ॥ ২৮২ ॥",
+        "language": "bn"
+      }
+    }
+  },
+  {
+    "id": "nanda-mahotsava",
+    "block": "lila-account",
+    "chapter": {
+      "en": "Nanda-mahotsava in Purī",
+      "ru": "Нанда-махотсава в Пури",
+      "hi": "पुरी में नन्द-महोत्सव",
+      "bn": "পুরীতে নন্দ-মহোৎসব"
+    },
+    "title": {
+      "en": "Nanda-mahotsava in Purī",
+      "ru": "Нанда-махотсава в Пури",
+      "hi": "पुरी में नन्द-महोत्सव",
+      "bn": "পুরীতে নন্দ-মহোৎসব"
+    },
+    "text": {
+      "en": "At the celebration of Kṛṣṇa’s birth in Purī, Gaurāṅga Mahāprabhu and His companions dressed as cowherd boys. Two devotees took the roles of Nanda Mahārāja and mother Yaśodā, and the Lord bowed to them as His own parents.",
+      "ru": "На празднике явления Кришны в Пури Гауранга Махапрабху и Его спутники предстали в облике пастушков. Двое преданных приняли облики Нанды Махараджа и матушки Яшоды. Господь поклонился им как Своим родителям.",
+      "hi": "पुरी में कृष्ण के जन्मोत्सव पर गौरांग महाप्रभु और उनके पार्षद गोपों का वेश धारण करके आये। दो भक्तों ने नन्द महाराज और माता यशोदा का वेश धारण किया। प्रभु ने उन्हें अपने माता-पिता मानकर प्रणाम किया।",
+      "bn": "পুরীতে কৃষ্ণের আবির্ভাব উৎসবে গৌরাঙ্গ মহাপ্রভু ও তাঁর পার্ষদেরা গোপবালকের বেশ ধারণ করলেন। দুই ভক্ত নন্দ মহারাজ ও মা যশোদার বেশ ধারণ করলেন। প্রভু তাঁদের নিজের পিতা-মাতা জ্ঞানে প্রণাম করলেন।"
+    },
+    "own": {
+      "kind": {
+        "en": "Śāstra",
+        "ru": "Писание",
+        "hi": "शास्त्र",
+        "bn": "শাস্ত্র"
+      },
+      "refs": [
+        {
+          "href": "https://vedabase.io/en/library/cc/madhya/15/17/",
+          "label": {
+            "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 15 · 17–21",
+            "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 15 · стих 17–21",
+            "hi": "श्री चैतन्य-चरितामृत · मध्य-लीला · अध्याय 15 · श्लोक 17–21",
+            "bn": "শ্রীচৈতন্যচরিতামৃত · মধ্যলীলা · অধ্যায় 15 · পদ 17–21"
+          }
+        },
+        {
+          "href": "https://vedabase.io/en/library/cc/madhya/15/29/",
+          "label": {
+            "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 15 · 29–30",
+            "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 15 · стих 29–30",
+            "hi": "श्री चैतन्य-चरितामृत · मध्य-लीला · अध्याय 15 · श्लोक 29–30",
+            "bn": "শ্রীচৈতন্যচরিতামৃত · মধ্যলীলা · অধ্যায় 15 · পদ 29–30"
+          }
+        }
+      ],
+      "more": {
+        "en": "Read the account",
+        "ru": "Читать историю",
+        "hi": "कथा पढ़ें",
+        "bn": "কাহিনি পড়ুন"
+      },
+      "detail": [
+        {
+          "en": "The devotees came to the celebration carrying milk and yoghurt and calling out the holy name of Hari. Dancing together, they were drenched in milk, yoghurt and water coloured with turmeric. In the joy of the festival, the two devotees in the roles of the parents shared their wealth. Gaurāṅga Mahāprabhu rejoiced and bowed to both of them. The account belongs to the Lord’s manifest pastimes in Purī: the moods of Vraja came alive in His company there.",
+          "ru": "Преданные пришли на праздник с молоком и йогуртом, восклицая святое имя Хари. Все вместе танцевали, обливаясь молоком, йогуртом и водой, окрашенной куркумой. В радости праздника двое преданных, представшие в обликах родителей Кришны, раздали свои богатства. Гауранга Махапрабху обрадовался и поклонился обоим. Это событие проявленной Лилы Господа в Пури: в Его обществе ожили настроения Враджа.",
+          "hi": "भक्त दूध और दही लेकर हरिनाम का उच्चारण करते हुए उत्सव में पहुँचे। साथ नृत्य करते हुए वे दूध, दही और हल्दी के जल से भीग गये। कृष्ण के माता-पिता का वेश धारण करने वाले दोनों भक्तों ने उत्सव के आनन्द में अपनी सम्पत्ति बाँट दी। गौरांग महाप्रभु हर्षित हुए और दोनों को प्रणाम किया। यह पुरी में प्रभु की प्रकट लीला थी, जिसमें उनके सान्निध्य में व्रज के भाव सजीव हो उठे।",
+          "bn": "ভক্তেরা দুধ ও দই নিয়ে হরিনাম উচ্চারণ করতে করতে উৎসবে পৌঁছালেন। একসঙ্গে নৃত্য করতে করতে তাঁরা দুধ, দই ও হলুদমেশানো জলে ভিজে গেলেন। কৃষ্ণের পিতা-মাতার বেশধারী দুই ভক্ত উৎসবের আনন্দে তাঁদের ধন বিতরণ করলেন। গৌরাঙ্গ মহাপ্রভু আনন্দিত হয়ে তাঁদের দুজনকে প্রণাম করলেন। এটি পুরীতে প্রভুর প্রকট লীলার ঘটনা, যেখানে তাঁর সান্নিধ্যে ব্রজের ভাব সজীব হয়ে উঠেছিল।"
+        }
+      ]
+    }
+  },
+  {
+    "id": "two-longings",
+    "block": "lila-feature",
+    "chapter": {
+      "en": "Two directions of one love",
+      "ru": "Два направления одной любви",
+      "hi": "एक प्रेम, विरह की दो दिशाएँ",
+      "bn": "এক প্রেম, বিরহের দুই দিক"
+    },
+    "title": {
+      "en": "Two directions of one love",
+      "ru": "Два направления одной любви",
+      "hi": "एक प्रेम, विरह की दो दिशाएँ",
+      "bn": "এক প্রেম, বিরহের দুই দিক"
+    },
+    "text": {
+      "en": "At Nīlācala, H.H. Gour Govinda Swami described Gaurāṅga Mahāprabhu as absorbed in longing for Kṛṣṇa and Jagannātha as Kṛṣṇa overwhelmed by longing for Śrīmatī Rādhārāṇī.",
+      "ru": "Е.С. Гоур Говинда Свами Махарадж объясняет: в Нилачале Гауранга Махапрабху переживает разлуку с Кришной, а Джаганнатх — это Кришна, погружённый в разлуку со Шримати Радхарани.",
+      "hi": "परम पूज्य गौर गोविन्द स्वामी महाराज ने समझाया कि नीलाचल में गौरांग महाप्रभु कृष्ण-विरह में और जगन्नाथ, स्वयं कृष्ण, श्रीमती राधारानी के विरह में निमग्न हैं।",
+      "bn": "শ্রীমৎ গৌর গোবিন্দ স্বামী মহারাজ ব্যাখ্যা করেছেন, নীলাচলে গৌরাঙ্গ মহাপ্রভু কৃষ্ণবিরহে এবং জগন্নাথ, স্বয়ং কৃষ্ণ, শ্রীমতী রাধারাণীর বিরহে নিমগ্ন।"
+    },
+    "own": {
+      "kind": {
+        "en": "Teachings of a Vaiṣṇava",
+        "ru": "Слова вайшнава",
+        "hi": "वैष्णव की वाणी",
+        "bn": "বৈষ্ণবের বাণী"
+      },
+      "refs": [
+        {
+          "href": "https://gopaljiu.org/archive/",
+          "label": {
+            "en": "Gour Govinda Swami · The Embankment of Separation · Chapter 8 · pp. 91 · publisher archive",
+            "ru": "Е.С. Гоур Говинда Свами Махарадж · The Embankment of Separation · глава 8 · стр. 91 · архив издателя",
+            "hi": "गौर गोविन्द स्वामी · The Embankment of Separation · अध्याय 8 · पृष्ठ 91 · प्रकाशक का संग्रह",
+            "bn": "গৌর গোবিন্দ স্বামী · The Embankment of Separation · অধ্যায় 8 · পৃষ্ঠা 91 · প্রকাশকের সংগ্রহ"
+          }
+        },
+        {
+          "href": "https://www.youtube.com/watch?v=5JFedjP7Qwc",
+          "label": {
+            "en": "H.H. Gour Govinda Swami · Snāna-yātrā, June 23, 1994 · ISKCON Bhubaneswar",
+            "ru": "Е.С. Гоур Говинда Свами Махарадж · Снана-ятра, 23 июня 1994 года · ИСККОН Бхубанешвар",
+            "hi": "परम पूज्य गौर गोविन्द स्वामी महाराज · स्नान-यात्रा, 23 जून 1994 · इस्कॉन भुवनेश्वर",
+            "bn": "শ্রীমৎ গৌর গোবিন্দ স্বামী মহারাজ · স্নানযাত্রা, 23 জুন 1994 · ইসকন ভুবনেশ্বর"
+          }
+        },
+        {
+          "href": "https://www.gourgovindaswami.org/the-disappearance-pastimes",
+          "label": {
+            "en": "Disciples’ remembrance of the discourse on February 9, 1996",
+            "ru": "Воспоминания учеников о беседе 9 февраля 1996 года",
+            "hi": "9 फ़रवरी 1996 के प्रवचन का शिष्यों द्वारा स्मरण",
+            "bn": "9 ফেব্রুয়ারি 1996-এর কথার শিষ্যদের স্মৃতিচারণ"
+          }
+        },
+        {
+          "href": "https://vedabase.io/en/library/cc/madhya/8/288/",
+          "label": {
+            "en": "Śrī Caitanya-caritāmṛta · Madhya-līlā · Chapter 8 · 288",
+            "ru": "«Шри Чайтанья-чаритамрита» · Мадхья-лила · глава 8 · стих 288",
+            "hi": "श्री चैतन्य-चरितामृत · मध्य-लीला · अध्याय 8 · श्लोक 288",
+            "bn": "শ্রীচৈতন্যচরিতামৃত · মধ্যলীলা · অধ্যায় 8 · পদ 288"
+          }
+        },
+        {
+          "href": "https://gurudevtv.com/2023/08/12/12-08-23-evening-sri-ksetra-mandala-parikrama-day-1-the-separating-moods-of-radha-and-krsna-english-translation-jagannatha-puri-india-srila-bv-vana-maharaja/",
+          "label": {
+            "en": "The Separating Moods of Rādhā and Kṛṣṇa · August 12, 2023 · Vanamadhuryam archive",
+            "ru": "The Separating Moods of Rādhā and Kṛṣṇa · 12 августа 2023 года · архив Vanamadhuryam",
+            "hi": "The Separating Moods of Rādhā and Kṛṣṇa · 12 अगस्त 2023 · Vanamadhuryam संग्रह",
+            "bn": "The Separating Moods of Rādhā and Kṛṣṇa · 12 আগস্ট 2023 · Vanamadhuryam সংগ্রহ"
+          }
+        },
+        {
+          "href": "https://ebooks.iskcondesiretree.com/pdf/Sri_Krishna_Kathamrita_Bindu/Sri_Krishna_Kathamrita_-_Bindu484.pdf#page=4",
+          "label": {
+            "en": "Śrī Kṛṣṇa Kathāmṛta Bindu · Issue 484 · p. 4 · Gopal Jiu Publications",
+            "ru": "«Шри Кришна-катхамрита-бинду» · выпуск 484 · стр. 4 · Gopal Jiu Publications",
+            "hi": "श्री कृष्ण कथामृत बिन्दु · अंक 484 · पृष्ठ 4 · Gopal Jiu Publications",
+            "bn": "শ্রীকৃষ্ণকথামৃত বিন্দু · সংখ্যা 484 · পৃষ্ঠা 4 · Gopal Jiu Publications"
+          }
+        }
+      ],
+      "more": {
+        "en": "The two moods of separation",
+        "ru": "Два настроения разлуки",
+        "hi": "विरह के दो भाव",
+        "bn": "বিরহের দুই ভাব"
+      },
+      "detail": [
+        {
+          "en": "The lecture of June 23, 1994 expressly distinguishes the two directions of longing. The first is Kṛṣṇa-viraha: the love of Śrīmatī Rādhārāṇī for Kṛṣṇa, experienced by Gaurāṅga Mahāprabhu. The second is Rādhā-viraha: Kṛṣṇa’s longing for Her, expressed in the form of Jagannātha.",
+          "ru": "В лекции от 23 июня 1994 года различены два направления разлуки. Первое — кришна-вираха: любовь Шримати Радхарани к Кришне, которую переживает Гауранга Махапрабху. Второе — радха-вираха: разлука Кришны с Ней, выраженная в форме Джаганнатха.",
+          "hi": "23 जून 1994 के प्रवचन में विरह की दो दिशाएँ बतायी गयी हैं। पहला कृष्ण-विरह है: श्रीमती राधारानी का कृष्ण के प्रति प्रेम, जिसका अनुभव गौरांग महाप्रभु करते हैं। दूसरा राधा-विरह है: कृष्ण की उनके प्रति उत्कण्ठा, जगन्नाथ रूप में व्यक्त।",
+          "bn": "23 জুন 1994-এর কথায় বিরহের দুটি দিক আলাদা করা হয়েছে। প্রথম কৃষ্ণবিরহ: কৃষ্ণের প্রতি শ্রীমতী রাধারাণীর প্রেম, যা গৌরাঙ্গ মহাপ্রভু অনুভব করেন। দ্বিতীয় রাধাবিরহ: তাঁর জন্য কৃষ্ণের আকুলতা, জগন্নাথরূপে প্রকাশিত।"
+        },
+        {
+          "en": "The tradition uses the term mahābhāva-prakāśa for this extraordinary manifestation of the Lord’s ecstatic love.",
+          "ru": "В этой традиции необыкновенное проявление экстатической любви Господа называется махабхава-пракаша.",
+          "hi": "इस परम्परा में भगवान के प्रेमावेश की इस असाधारण अभिव्यक्ति को महाभाव-प्रकाश कहा जाता है।",
+          "bn": "এই পরম্পরায় ভগবানের প্রেমাবেশের এই অসাধারণ প্রকাশকে মহাভাব-প্রকাশ বলা হয়।"
+        },
+        {
+          "en": "The Gopal Jiu Publications explanation identifies both forms as manifestations of Kṛṣṇa’s mahābhāva, while distinguishing the loving experience of each. This is the bridge between the Vraja, Purī and Gaurāṅga līlās.",
+          "ru": "Издание Gopal Jiu Publications поясняет, что обе формы проявляют махабхаву Кришны, сохраняя различие переживаемых Ими настроений. Здесь открывается связь Лилы Враджа, Пури и Гауранга Лилы.",
+          "hi": "Gopal Jiu Publications की व्याख्या दोनों रूपों को कृष्ण के महाभाव का प्रकाश बताती है, साथ ही दोनों के अनुभव किये भावों में भेद रखती है। यही व्रज, पुरी और गौरांग लीला की कड़ी है।",
+          "bn": "Gopal Jiu Publications-এর ব্যাখ্যায় দুই রূপই কৃষ্ণের মহাভাবের প্রকাশ, অথচ তাঁদের অনুভূত ভাবের পার্থক্য বজায় থাকে। এই হল ব্রজ, পুরী ও গৌরাঙ্গ লীলার যোগসূত্র।"
+        },
+        {
+          "en": "In his book The Embankment of Separation, chapter 8, page 91, Gour Govinda Swami explains why the two forms meet in Purī: Gaurāṅga Mahāprabhu sees Śyāmasundara in Jagannātha, while Jagannātha sees Śrīmatī Rādhārāṇī in Gaurāṅga Mahāprabhu. Thus their meeting reveals the reunion of the Divine Couple. In this teaching, separation nourishes prema without contradicting their eternal unity.",
+          "ru": "В книге The Embankment of Separation, глава 8, стр. 91, Е.С. Гоур Говинда Свами Махарадж объясняет смысл Их встречи в Пури: Гауранга Махапрабху видит в Джаганнатхе Шьямасундару, а Джаганнатх видит в Гауранге Махапрабху Шримати Радхарани. Так Их встреча раскрывает воссоединение Божественной Четы. В этом учении разлука питает прему, не противореча Их вечному единству.",
+          "hi": "The Embankment of Separation के आठवें अध्याय, पृष्ठ 91 में गौर गोविन्द स्वामी पुरी में दोनों रूपों के मिलन का रहस्य बताते हैं। गौरांग महाप्रभु जगन्नाथ में श्यामसुन्दर को देखते हैं और जगन्नाथ गौरांग महाप्रभु में श्रीमती राधारानी को देखते हैं। इस प्रकार उनका मिलन दिव्य युगल के पुनर्मिलन को प्रकट करता है। इस शिक्षा में विरह उनकी शाश्वत एकता के विपरीत नहीं, बल्कि प्रेम को पोषित करता है।",
+          "bn": "The Embankment of Separation-এর অষ্টম অধ্যায়, পৃষ্ঠা 91-এ গৌর গোবিন্দ স্বামী পুরীতে দুই রূপের মিলনের তাৎপর্য ব্যাখ্যা করেন। গৌরাঙ্গ মহাপ্রভু জগন্নাথের মধ্যে শ্যামসুন্দরকে দেখেন, আর জগন্নাথ গৌরাঙ্গ মহাপ্রভুর মধ্যে শ্রীমতী রাধারাণীকে দেখেন। এই মিলন দিব্য যুগলের পুনর্মিলন প্রকাশ করে। এই শিক্ষায় বিরহ তাঁদের শাশ্বত ঐক্যের বিরোধী নয়, বরং প্রেমকে পুষ্ট করে।"
+        }
+      ]
+    },
+    "media": "jagannatha"
+  },
+  {
+    "id": "garuda",
+    "block": "lila-scripture",
+    "chapter": {
+      "en": "In Jagannātha, He saw the flute-player",
+      "ru": "В Джаганнатхе Он увидел Кришну с флейтой",
+      "hi": "जगन्नाथ में उन्होंने मुरलीधर को देखा",
+      "bn": "জগন্নাথে তিনি মুরলীধরকে দেখলেন"
+    },
+    "title": {
+      "en": "In Jagannātha, He saw the flute-player",
+      "ru": "В Джаганнатхе Он увидел Кришну с флейтой",
+      "hi": "जगन्नाथ में उन्होंने मुरलीधर को देखा",
+      "bn": "জগন্নাথে তিনি মুরলীধরকে দেখলেন"
+    },
+    "text": {
+      "en": "Standing behind the Garuḍa pillar in Purī, Gaurāṅga Mahāprabhu beheld Jagannātha as the Kṛṣṇa of Vṛndāvana, flute at His lips. The scripture places these forms in a single living encounter.",
+      "ru": "Стоя за Гаруда-стамбхой в Пури, Гауранга Махапрабху увидел в Джаганнатхе Кришну Вриндавана, с флейтой у губ. Писание соединяет эти формы в одной живой встрече.",
+      "hi": "पुरी में गरुड़-स्तम्भ के पीछे खड़े गौरांग महाप्रभु ने जगन्नाथ में वृन्दावन के कृष्ण को अधरों पर मुरली लिये देखा। शास्त्र में ये रूप एक ही साक्षात्कार में मिलते हैं।",
+      "bn": "পুরীতে গরুড়স্তম্ভের পিছনে দাঁড়িয়ে গৌরাঙ্গ মহাপ্রভু জগন্নাথের মধ্যে বৃন্দাবনের কৃষ্ণকে অধরে মুরলীসহ দেখলেন। শাস্ত্রে এই রূপগুলি একই দর্শনে মিলিত।"
+    },
+    "own": {
+      "kind": {
+        "en": "Śāstra",
+        "ru": "Писание",
+        "hi": "शास्त्र",
+        "bn": "শাস্ত্র"
+      },
+      "refs": [
+        {
+          "href": "https://vedabase.io/en/library/cc/antya/16/85/",
+          "label": {
+            "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 16 · 85",
+            "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 16 · стих 85",
+            "hi": "श्री चैतन्य-चरितामृत · अन्त्य-लीला · अध्याय 16 · श्लोक 85",
+            "bn": "শ্রীচৈতন্যচরিতামৃত · অন্ত্যলীলা · অধ্যায় 16 · পদ 85"
+          }
+        }
+      ],
+      "original": {
+        "iast": "garuḍera pāche rahi’ karena daraśana\ndekhena, — jagannātha haya muralī-vadana",
+        "bn": "গরুড়ের পাছে রহি’ করেন দরশন ।\nদেখেন, — জগন্নাথ হয় মুরলীবদন ॥ ৮৫ ॥",
+        "language": "bn"
+      }
+    }
+  },
+  {
+    "id": "gambhira",
+    "block": "lila-account",
+    "chapter": {
+      "en": "The nights in Purī",
+      "ru": "Ночи в Пури",
+      "hi": "पुरी की रात्रियाँ",
+      "bn": "পুরীর রাত্রি"
+    },
+    "title": {
+      "en": "The nights in Purī",
+      "ru": "Ночи в Пури",
+      "hi": "पुरी की रात्रियाँ",
+      "bn": "পুরীর রাত্রি"
+    },
+    "text": {
+      "en": "In the final years of His manifest pastimes, Gaurāṅga Mahāprabhu lived absorbed in the mood of Śrīmatī Rādhārāṇī in separation from Kṛṣṇa. Svarūpa Dāmodara and Rāmānanda Rāya served Him in this confidential time.",
+      "ru": "В последние годы Своей проявленной Лилы Гауранга Махапрабху был погружён в настроение Шримати Радхарани в разлуке с Кришной. В это сокровенное время Ему служили Сварупа Дамодара Госвами и Рамананда Рай.",
+      "hi": "अपनी प्रकट लीला के अन्तिम वर्षों में गौरांग महाप्रभु कृष्णविरह में श्रीमती राधारानी के भाव में निमग्न रहते थे। इस अन्तरंग समय में स्वरूप दामोदर गोस्वामी और रामानन्द राय उनकी सेवा करते थे।",
+      "bn": "প্রকটলীলার শেষ বছরগুলিতে গৌরাঙ্গ মহাপ্রভু কৃষ্ণবিরহে শ্রীমতী রাধারাণীর ভাবে নিমগ্ন থাকতেন। এই অন্তরঙ্গ সময়ে স্বরূপ দামোদর গোস্বামী ও রামানন্দ রায় তাঁর সেবা করতেন।"
+    },
+    "own": {
+      "kind": {
+        "en": "Śāstra",
+        "ru": "Писание",
+        "hi": "शास्त्र",
+        "bn": "শাস্ত্র"
+      },
+      "refs": [
+        {
+          "href": "https://vedabase.io/en/library/cc/adi/13/43/",
+          "label": {
+            "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 13 · 43",
+            "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 13 · стих 43",
+            "hi": "श्री चैतन्य-चरितामृत · आदि-लीला · अध्याय 13 · श्लोक 43",
+            "bn": "শ্রীচৈতন্যচরিতামৃত · আদিলীলা · অধ্যায় 13 · পদ 43"
+          }
+        },
+        {
+          "href": "https://vedabase.io/en/library/cc/antya/15/11/",
+          "label": {
+            "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 15 · 11",
+            "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 15 · стих 11",
+            "hi": "श्री चैतन्य-चरितामृत · अन्त्य-लीला · अध्याय 15 · श्लोक 11",
+            "bn": "শ্রীচৈতন্যচরিতামৃত · অন্ত্যলীলা · অধ্যায় 15 · পদ 11"
+          }
+        },
+        {
+          "href": "https://vedabase.io/en/library/cc/antya/15/12/",
+          "label": {
+            "en": "Śrī Caitanya-caritāmṛta · Antya-līlā · Chapter 15 · 12",
+            "ru": "«Шри Чайтанья-чаритамрита» · Антья-лила · глава 15 · стих 12",
+            "hi": "श्री चैतन्य-चरितामृत · अन्त्य-लीला · अध्याय 15 · श्लोक 12",
+            "bn": "শ্রীচৈতন্যচরিতামৃত · অন্ত্যলীলা · অধ্যায় 15 · পদ 12"
+          }
+        },
+        {
+          "href": "https://www.gourgovindaswami.org/oriya-biographies-of-sri-krishna-caitanya-mahaprabhu/maha-bhava-prakash",
+          "label": {
+            "en": "Kānāñi Khuṭiyā · Mahābhāva-prakāśa · Chapter 2 · Verses 20–22 · published Odia text",
+            "ru": "Канай Кхунтия · «Махабхава-пракаша» · глава 2 · стихи 20–22 · опубликованный подлинник на одиа",
+            "hi": "कानाइ खुँटिया · महाभाव-प्रकाश · अध्याय 2 · पद 20–22 · प्रकाशित ओड़िया मूल पाठ",
+            "bn": "কানাই খুঁটিয়া · মহাভাব-প্রকাশ · অধ্যায় 2 · পদ 20–22 · প্রকাশিত ওড়িয়া মূল পাঠ"
+          }
+        }
+      ],
+      "more": {
+        "en": "Read the account",
+        "ru": "Читать историю",
+        "hi": "कथा पढ़ें",
+        "bn": "কাহিনি পড়ুন"
+      },
+      "detail": [
+        {
+          "en": "Mahābhāva-prakāśa, composed by the Purī associate Kānāñi Khuṭiyā, records another aspect of this confidential life. Its surviving Odia text, chapter 2, verses 20–22, recounts how Rāmānanda Rāya heard that Gaurāṅga Mahāprabhu was relishing Rādhā-rasa in Śrī Kṣetra, relinquished his duties to the king and joined the Lord, absorbed in chanting Rādhā’s name. This is a separate testimony to the unity of the pastimes of Vraja and Purī.",
+          "ru": "«Махабхава-пракаша», труд спутника Господа Каная Кхунтии, раскрывает ещё одну сторону этой сокровенной Лилы. В сохранившемся подлиннике на одиа, глава 2, стихи 20–22, рассказывается, как Рамананда Рай услышал, что Гауранга Махапрабху вкушает радха-расу в Шри Кшетре, передал свои обязанности царю и присоединился к Господу, погрузившись в воспевание имени Шримати Радхарани. Это отдельное свидетельство единства Лил Враджа и Пури.",
+          "hi": "पुरी के पार्षद कानाइ खुँटिया की रचना महाभाव-प्रकाश इस अन्तरंग लीला का एक और पक्ष बताती है। बचे हुए ओड़िया मूल पाठ के दूसरे अध्याय, पद 20–22 में कहा गया है कि रामानन्द राय ने सुना कि गौरांग महाप्रभु श्रीक्षेत्र में राधा-रस का आस्वादन कर रहे हैं। उन्होंने अपने दायित्व राजा को सौंप दिये और श्रीमती राधारानी के नाम में निमग्न होकर प्रभु के पास आ गये। यह व्रज और पुरी की लीलाओं की एकता का अलग प्रमाण है।",
+          "bn": "পুরীর পার্ষদ কানাই খুঁটিয়ার রচনা মহাভাব-প্রকাশ এই অন্তরঙ্গ লীলার আরেকটি দিক প্রকাশ করে। অবশিষ্ট ওড়িয়া মূল পাঠের দ্বিতীয় অধ্যায়ের 20–22 পদে বলা হয়েছে, রামানন্দ রায় শুনলেন যে গৌরাঙ্গ মহাপ্রভু শ্রীক্ষেত্রে রাধারস আস্বাদন করছেন। তিনি নিজের দায়িত্ব রাজাকে দিয়ে শ্রীমতী রাধারাণীর নামস্মরণে নিমগ্ন হয়ে প্রভুর কাছে এলেন। এটি ব্রজ ও পুরীর লীলার ঐক্যের একটি পৃথক সাক্ষ্য।"
+        }
+      ]
+    }
+  },
+  {
+    "id": "prema",
+    "block": "lila-statement",
+    "chapter": {
+      "en": "Taste and give",
+      "ru": "Вкусить и даровать",
+      "hi": "आस्वादन और वितरण",
+      "bn": "আস্বাদন ও দান"
+    },
+    "title": {
+      "en": "Taste and give",
+      "ru": "Вкусить и даровать",
+      "hi": "आस्वादन और वितरण",
+      "bn": "আস্বাদন ও দান"
+    },
+    "text": {
+      "en": "The Lord’s confidential desire to taste prema and His mercy in giving spontaneous devotion are inseparable motives for His appearance.",
+      "ru": "Сокровенное желание Господа вкусить прему и Его милость даровать спонтанное преданное служение неотделимы друг от друга.",
+      "hi": "प्रेम का आस्वादन करने की भगवान की अन्तरंग इच्छा और रागमय भक्ति देने की उनकी करुणा उनके आविर्भाव के अभिन्न हेतु हैं।",
+      "bn": "প্রেম আস্বাদনের ভগবানের অন্তরঙ্গ ইচ্ছা ও রাগময় ভক্তি দানের তাঁর করুণা তাঁর আবির্ভাবের অবিচ্ছেদ্য হেতু।"
+    },
+    "own": {
+      "kind": {
+        "en": "Śāstra",
+        "ru": "Писание",
+        "hi": "शास्त्र",
+        "bn": "শাস্ত্র"
+      },
+      "refs": [
+        {
+          "href": "https://vedabase.io/en/library/cc/adi/4/15-16/",
+          "label": {
+            "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 4 · Verses 15–16",
+            "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 4 · стихи 15–16",
+            "hi": "श्री चैतन्य-चरितामृत · आदि-लीला · अध्याय 4 · श्लोक 15–16",
+            "bn": "শ্রীচৈতন্যচরিতামৃত · আদিলীলা · অধ্যায় 4 · পদ 15–16"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "related",
+    "block": "lila-related"
+  }
+]

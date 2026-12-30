@@ -275,3 +275,35 @@ dialog video { height: min(88dvh, calc(92vw * 16 / 9)); width: auto; border-radi
 dialog button { position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); right: 18px; width: 44px; height: 44px; border-radius: 50%; background: rgba(66, 66, 69, .9); display: grid; place-items: center; }
 dialog svg { width: 18px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Четыре страницы одной Лилы. Подлинная фотография целиком; никакого перекрытия и кадрирования. */
+.deity-lead { display: grid; gap: var(--pad); align-items: center; padding: var(--pad) var(--side); max-width: var(--column); margin-inline: auto; }
+.deity-name h1 { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); }
+.deity-name h1 span { white-space: normal; overflow-wrap: normal; }
+.deity-image { margin: 0; min-width: 0; }
+.deity-image img { width: 100%; height: auto; max-height: 70svh; object-fit: contain; }
+.deity-image figcaption { margin-top: .75em; color: var(--ink-2); font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); text-align: center; }
+@media (min-width:1069px) { .deity-lead { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } }
+@media (max-width:1068px) { .deity-name { text-align:center; } .deity-name .intro { margin-inline:auto; } }
+.lila-kind { color: var(--ink-2); font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); margin-bottom: .75em; }
+.lila-account details { text-align: start; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 1.5em; }
+.lila-account summary { min-height: 44px; display: flex; gap: 1em; align-items: center; justify-content: space-between; cursor: pointer; color: #2997ff; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); list-style: none; }
+.lila-account summary::-webkit-details-marker { display:none; }
+.lila-account summary::after { content: "+"; flex: none; }
+.lila-account details[open] summary::after { content: "−"; }
+.lila-detail { padding-bottom: 1.5em; }
+.lila-detail p { text-align: start; text-wrap: pretty !important; margin: 1em 0; }
+.lila-refs, .lila-related ul { list-style: none; padding: 0; margin: 1.5em 0 0; text-align: start; }
+.lila-refs a, .lila-related a { color: #2997ff; min-height: 44px; display: flex; align-items: center; padding-block: .25em; text-decoration: none; }
+.lila-refs a { font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); }
+.lila-refs a:hover, .lila-related a:hover { text-decoration: underline; }
+.lila-related a { justify-content: space-between; gap: 1em; border-top: 1px solid var(--line); }
+.lila-feature { display: grid; align-items: center; gap: var(--pad); max-width: var(--column); margin-inline: auto; padding: var(--pad) var(--side); }
+.lila-feature .wrap { padding: 0; min-width: 0; }
+@media (min-width:1069px) { .lila-feature { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } .lila-feature .narrow { text-align: start; } .lila-feature .lead { margin-inline: 0; } }
+.lila-original { font-family: var(--scripture); font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink); font-weight: 400; margin-block: 1.5em; text-align: center; }
+.lila-original p { text-wrap: balance; }
+
+.lila-landscape { max-width: var(--column); padding: var(--pad) var(--side); margin-inline:auto; }
+.lila-landscape .deity-image { max-width: 860px; margin-inline:auto; }
+.lila-landscape .wrap { padding: var(--pad) 0 0; }

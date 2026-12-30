@@ -1,0 +1,34 @@
+{
+  "id": "jagannatha-patita-pavana",
+  "status": "live",
+  "slug": "jagannatha-patita-pavana",
+  "aliases": [],
+  "aliasesRu": [],
+  "library": [],
+  "name": {
+    "en": "Jagannātha Patita Pāvana",
+    "ru": "Джаганнатх Патита Павана",
+    "hi": "जगन्नाथ पतितपावन",
+    "bn": "জগন্নাথ পতিতপাবন"
+  },
+  "short": {
+    "en": "Jagannātha Patita Pāvana",
+    "ru": "Джаганнатх Патита Павана",
+    "hi": "जगन्नाथ पतितपावन",
+    "bn": "জগন্নাথ পতিতপাবন"
+  },
+  "title": {
+    "en": "Jagannātha Patita Pāvana. Mahābhāva Dhāma",
+    "ru": "Джаганнатх Патита Павана. Махабхава Дхама",
+    "hi": "जगन्नाथ पतितपावन. महाभाव धाम",
+    "bn": "জগন্নাথ পতিতপাবন. মহাভাব ধাম"
+  },
+  "description": {
+    "en": "Kṛṣṇa in the profound longing for Śrīmatī Rādhārāṇī.",
+    "ru": "Кришна в глубокой разлуке со Шримати Радхарани.",
+    "hi": "श्रीमती राधारानी के गहरे विरह में कृष्ण।",
+    "bn": "শ্রীমতী রাধারাণীর গভীর বিরহে কৃষ্ণ।"
+  },
+  "share": "jagannatha",
+  "shareImage": "/share/persons/jagannatha-patita-pavana.jpg"
+}
