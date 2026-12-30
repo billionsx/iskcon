@@ -1,0 +1,1 @@
+ИТОГ сцен 9 (is-vines 2, mds-way 17, is-lotuses 2, is-wait 3, is-union 3, mds-earth 3, is-hill 2, is-goloka 4, is-one 5), остановок 192, замечаний 0
