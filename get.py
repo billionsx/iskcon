@@ -22,7 +22,7 @@ for q in ['title:(মহাপ্রভুর AND শিক্ষা) AND mediat
 (o/"found.json").write_text(json.dumps(found,ensure_ascii=False,indent=0))
 B=json.load(open("urls.json"))
 for i,x in found.items():
-    if i not in B.values() and i!="20191213_20191213_2209" and re.search("[\u0980-\u09ff]|(?i)bengali",str(x.get("title"))+str(x.get("language"))) and len(B)<4: B["s%d"%len(B)]=i
+    if i not in B.values() and i!="20191213_20191213_2209" and re.search("(?i)[\u0980-\u09ff]|bengali",str(x.get("title"))+str(x.get("language"))) and len(B)<4: B["s%d"%len(B)]=i
 for k,i in B.items():
     try:
         m=json.loads(g("https://archive.org/metadata/"+i)); (o/f"{k}.meta.json").write_text(json.dumps([m.get("metadata"),[[x["name"],x.get("size")] for x in m.get("files",[])]],ensure_ascii=False)); time.sleep(4)
