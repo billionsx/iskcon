@@ -48,6 +48,8 @@ import gauReelD from "./reels/gauranga-d.mp4";
 import vrajaReel from "./reels/vraja-d.mp4";
 import treeReelM from "./reels/tree-m.mp4";
 import treeReelD from "./reels/tree-d.mp4";
+import creeperSheet from "./worlds/creeper.webp";
+import creeperReel from "./reels/creeper.mp4";
 
 const cl = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
 const sm = (x: number) => { const k = cl(x); return k * k * (3 - 2 * k); };
@@ -239,6 +241,34 @@ PLATES.name = { get key() { return roomy() ? "holy-d" : "holy-m"; }, frag: HOLY,
   const [W, y, low] = now; return { A: [(w - W) / 2, y, W, W * 1.433], B, D: [Math.min(low, room - 6), room, 0, 0], R };
 } };
 PLATES.candles = make("candles", CANDLES, () => [wide() ? candlesD : candlesM], { m: [1300, 1300], d: [1300, 1300], at: { m: [0.5, 0.47], d: [0.5, 0.5] }, foot: 0.6, size: 0.585, shift: 0, low: 0, dark: 0, field: 0.45, sky: 20, pull: 0.05, fit: 1.04 }, (p) => [p * 11.8, sm((p + 0.06) / 0.07), 0, 0]);
+/* лиана бхакти («маленькое семечко… вьётся вокруг дерева тамала… крупинки светящиеся», «Сразу выгружай на сайт», 29–30.12.2026): семя, росток, тамала, цветы, плоды премы,
+   новые побеги, вся крона и сияние сняты одним движением (исходник «Лиана бхакти, движение», tools/dhama/film/reels.sh), и оно идёт за прокруткой: 24 кадра на ступень. Картина одна для трёх экранов: на телефоне и
+   iPad стоя она над словами, на Маке слева от них. tX — лист 4×4: по кадру на ступень, он стоит, пока лента не пришла или когда просят меньше движения.
+   A — место кадра, B — ступень, вход, сила ветра, уход в чёрный перед махабхавой; D — низ рисунка, край слов справа (0 — слова внизу), мягкость боков, низ экрана */
+const CREEPER = REELS + `
+uniform vec4 D;
+vec3 cell(float n, vec2 u) { n = clamp(n, 0., 15.); return texture(tX, (vec2(mod(n, 4.), floor(n / 4.)) + clamp(u, .004, .996)) / 4.).rgb; }
+void main() {
+  vec2 q = at(), u = (q - A.xy) / A.zw; if (u.x < 0. || u.x > 1. || u.y < 0. || u.y > 1.) { o = vec4(0., 0., 0., 1.); return; }
+  float st = max(B.x - .55, 0.), n = floor(st), k = smoothstep(.2, .8, st - n);
+  vec2 wind = vec2(sin(T * .62 + u.x * 9. + u.y * 6.) + .6 * sin(T * 1.37 + u.x * 23. - u.y * 13.), .5 * sin(T * .9 + u.x * 17.)) * .0009; wind += (vec2(vn(u * 34. + vec2(T * .5, 0.)), vn(u * 30. + vec2(4., T * .4))) - .5) * .0022; wind *= B.z * smoothstep(.98, .8, u.y);
+  vec2 v = clamp(u + wind, .001, .999); vec3 c = mix(cell(n, v), cell(n + 1., v), k); if (F.y > 0.) c = mix(c, reel1(v), F.y);
+  float l = dot(c, vec3(.3, .59, .11)); c *= 1. + (vn(u * 150. + vec2(T * 1.1, -T * .9)) - .5) * .7 * smoothstep(.55, .95, l);   // крупинки и блики мерцают, пока страница стоит
+  float up = smoothstep(2.9, 4.2, B.x), more = .55 + .45 * smoothstep(8., 9.5, B.x);   // живые крупинки: у семени тихо опускаются, у лианы поднимаются
+  for (int i = 0; i < 18; i++) {
+    float f = float(i), a = h1(vec2(f, 3.)), b = h1(vec2(f, 7.)), life = fract(T * (.035 + .03 * a) + b), y = mix(life, 1. - life, up); float wide = mix(.09, mix(.24, .40, smoothstep(10.8, 12.2, B.x)), up);
+    vec2 s = vec2(.5 + (a - .5) * 2. * wide + .025 * sin(T * .5 + f * 2.1), mix(.06 + y * .46, .04 + y * .80, up)), d = (u - s) * vec2(1., 1.1786); float r = .0016 + .0016 * h1(vec2(f, 11.)), w = dot(d, d) / (r * r);
+    c += vec3(1., .74, .36) * (exp(-w) * .9 + exp(-sqrt(w) * 1.5) * .22) * sin(life * 3.1416) * (.55 + .45 * sin(T * 2.1 + f * 1.7)) * more;
+  }
+  float edge = smoothstep(0., .035, u.y) * smoothstep(D.x, D.x - A.w * .17, q.y); if (D.z > 0. && A.x > .5) edge *= smoothstep(0., D.z, u.x); if (D.z > 0. && D.y <= 0.) edge *= smoothstep(1., 1. - D.z, u.x); if (D.y > 0.) edge *= smoothstep(D.y, D.y - S.x * .17, q.x);
+  c *= edge * mix(.35, 1., B.y) * (1. - B.w); o = vec4(max(c + (h1(gl_FragCoord.xy) - .5) / 255., 0.), 1.);
+}`;
+/** q — ступень с долей: 0 — семя легло на землю, 15 — свет лианы заполняет кадр, дальше слово за образами махабхавы. say — где на телефоне и iPad начинаются слова. */
+export const creeper = (span: number): Shade => ({ key: "creeper", frag: CREEPER, scale: 2, dense: true, pics: () => [creeperSheet].map(bitmap), reels: () => [creeperReel], set: (w, h, p) => {
+  const q = p * span, B = [q, sm((p + 0.05) / 0.07), 0.25 + 0.75 * sm((q - 3) / 1.5), sm((q - 15.02) / 0.3)], R: (Roll | null)[] = [[0, Math.min(q, 15.2) * 24, 1]], k = 896 / 1056;
+  if (w >= 1069) { const H = Math.max(h * 1.05, Math.min(h * 1.16, (w * 0.5) / k)), W = H * k; return { A: [w * 0.25 - W / 2, (h - H) * 0.5, W, H], B, D: [h, Math.min(w * 0.53, w * 0.25 + W / 2 - 1), 0.1, h], R }; }
+  const room = h * (w >= 735 ? 0.675 : 0.612), H = Math.max(w / k, room), W = H * k; return { A: [(w - W) / 2, (room - H) * 0.42, W, H], B, D: [room, 0, 0, h], R };
+} });
 /** Простой холст: та же картина без движения воды. */
 const still = new Map<string, HTMLImageElement>();
 const load = (src: string) => { let i = still.get(src); if (!i) { i = new Image(); i.src = src; i.onload = () => window.dispatchEvent(new Event("mds-flora")); still.set(src, i); } return i; };
