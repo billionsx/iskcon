@@ -2,7 +2,7 @@
  * robots.txt и карта сайта. Собираются из тех же списков, по которым живут страницы: новая страница попадает в карту сама.
  * В карту идут только открытые страницы (policy.ts) и только языки, на которых страница есть.
  */
-import { ORIGIN } from "../routes";
+import { ORIGIN, SITE_HOST } from "../routes";
 import { DHAMA_SLUGS } from "../dhama/pages";
 import { HEADS } from "../dhama/persons/heads";
 import { LANGS, at as addressOf, langsOf } from "../dhama/langs";
@@ -33,7 +33,7 @@ const entry = (x: Twins) => {
   return live.map(([, p]) => `<url><loc>${at(p)}</loc>${links}</url>`).join("\n");
 };
 
-const ROBOTS = `# mahabhava.com
+const ROBOTS = `# ${SITE_HOST}
 User-agent: *
 Allow: /
 Disallow: /api/
