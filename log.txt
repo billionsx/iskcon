@@ -1,0 +1,53 @@
+.gn-bar 0,0,1440,44 16px/normal normal 400 rgb(245, 245, 247) Mahābhāva DhāmaMahābhāva
+.gn-mark 222,0,50,44 16px/normal normal 400 rgb(245, 245, 247) 
+.gn-top 303.2,0,123.2,44 12px/12px -0.12px 400 rgba(255, 255, 255, 0.8) Mahābhāva Dhāma
+.gn-top 457.6,0,92.9,44 12px/12px -0.12px 400 rgba(255, 255, 255, 0.8) Gaurāṅga Līlā
+.gn-top 581.7,0,76.6,44 12px/12px -0.12px 400 rgba(255, 255, 255, 0.8) Paramparā
+.gn-top 689.5,0,55.8,44 12px/12px -0.12px 400 rgba(255, 255, 255, 0.8) History
+.gn-top 776.5,0,86.9,44 12px/12px -0.12px 400 rgba(255, 255, 255, 0.8) Personalities
+.gn-top 894.6,0,54.9,44 12px/12px -0.12px 400 rgba(255, 255, 255, 0.8) Goloka
+.gn-top 980.6,0,91.9,44 12px/12px -0.12px 400 rgba(255, 255, 255, 0.8) Sampradāyas
+.gn-top 1103.8,0,50.6,44 12px/12px -0.12px 400 rgba(255, 255, 255, 0.8) Books
+.gn-lang 1185.5,0,32.4,44 12px/12px -0.12px 400 rgba(255, 255, 255, 0.8) RU
+.gn-panel h3 230,84,402,16 12px/16px -0.12px 400 rgb(134, 134, 139) Personalities
+.gn-panel h3 720,84,201,16 12px/16px -0.12px 400 rgb(134, 134, 139) Explore
+.gn-panel h3 965,84,162.8,16 12px/16px -0.12px 400 rgb(134, 134, 139) Latest
+.gn-panel a 219,106,161.8,42 24px/28px 0.216px 600 rgb(232, 232, 237) Who is here
+.gn-panel a 219,142,424,70 24px/28px 0.216px 600 rgb(232, 232, 237) Prauḍhā Māyā Devī and Vṛ
+.gn-panel a 709,110,223,46 12px/16px -0.12px 600 rgb(232, 232, 237) The companions of Gaurāṅ
+.gn-panel a 709,150,223,46 12px/16px -0.12px 600 rgb(232, 232, 237) The Lord’s expansions an
+.gn-panel a 709,190,223,46 12px/16px -0.12px 600 rgb(232, 232, 237) The personalities of Mah
+.gn-panel a 709,230,223,46 12px/16px -0.12px 600 rgb(232, 232, 237) There is nothing else li
+.gn-panel a 709,270,129.3,30 12px/16px -0.12px 600 rgb(232, 232, 237) Vraja and Māyāpur
+.gn-panel a 709,294,189,30 12px/16px -0.12px 600 rgb(232, 232, 237) Guests of Mahābhāva Dhām
+.gn-panel a 954,110,184.8,30 12px/16px -0.12px 600 rgb(232, 232, 237) The Mahābhāva Dhāma feed
+.gn-panel a 954,134,79.2,30 12px/16px -0.12px 600 rgb(232, 232, 237) Instagram
+.gn-sheet 0,44,1440,354 16px/normal normal 400 rgb(245, 245, 247) 
+.ln-strip 208,10,1024,52 16px/normal normal 400 rgb(245, 245, 247) Mahābhāva DhāmaExplore
+.ln-name 228,24.5,912.3,23 19px/23px 0.228px 600 rgb(245, 245, 247) Mahābhāva Dhāma
+.ln-open 1150.3,22,61.7,28 12px/16px -0.12px 400 rgb(245, 245, 247) Explore
+.ln-card 208,10,1024,800 16px/normal normal 400 rgb(245, 245, 247) Mahābhāva DhāmaOverviewM
+.ln-close 1182,24,36,36 16px/normal normal 400 rgb(18, 18, 18) 
+.ln-head h2 258,78,370.6,44 40px/44px normal 600 rgb(245, 245, 247) Mahābhāva Dhāma
+.ln h3 208,166,1024,37 19px/23px 0.228px 500 rgb(134, 134, 139) Overview
+.ln-places a 293,218,182.3,41 17px/25px -0.374px 500 rgb(18, 18, 18) Mahābhāva Dhāma
+.ln-places a 293,269,139.3,41 17px/25px -0.374px 500 rgb(245, 245, 247) Gaurāṅga Līlā
+.ln-places a 293,320,116.9,41 17px/25px -0.374px 500 rgb(245, 245, 247) Paramparā
+.ln-places a 293,371,88,41 17px/25px -0.374px 500 rgb(245, 245, 247) History
+.ln-places a 547.3,218,131.6,41 17px/25px -0.374px 500 rgb(245, 245, 247) Personalities
+.ln-places a 547.3,269,86.5,41 17px/25px -0.374px 500 rgb(245, 245, 247) Goloka
+.ln-places a 547.3,320,138.7,41 17px/25px -0.374px 500 rgb(245, 245, 247) Sampradāyas
+.ln-more a 288,453,264.5,23 19px/23px 0.228px 500 rgb(41, 151, 255) Books by Śrīla Prabhupād
+.ln-more a 288,504,374.1,23 19px/23px 0.228px 500 rgb(41, 151, 255) Śrīla Jagannātha dāsa Bā
+.ln-more a 288,555,263.4,23 19px/23px 0.228px 500 rgb(41, 151, 255) Śrīla Bhaktivinoda Ṭhāku
+.ln-more a 288,606,377.4,23 19px/23px 0.228px 500 rgb(41, 151, 255) Śrīla Gaurakiśora dāsa B
+.ln-more a 288,657,501.7,23 19px/23px 0.228px 500 rgb(41, 151, 255) Śrīla Bhaktisiddhānta Sa
+.ln-more a 288,708,173.8,23 19px/23px 0.228px 500 rgb(41, 151, 255) Śrīla Prabhupāda
+.ln-more a 288,759,293.1,23 19px/23px 0.228px 500 rgb(41, 151, 255) Śrīla Prabhupāda and ISK
+.ln-more a 288,810,287.9,23 19px/23px 0.228px 500 rgb(41, 151, 255) Disciples of Śrīla Prabh
+.ln-more a 288,861,350.7,23 19px/23px 0.228px 500 rgb(41, 151, 255) Prauḍhā Māyā Devī and Vṛ
+.ln-more a 288,912,222.2,23 19px/23px 0.228px 500 rgb(41, 151, 255) GAURANGA! The book
+.ln-more a 288,963,756.1,46 19px/23px 0.228px 500 rgb(41, 151, 255) Books by Śrīla Bhaktivin
+.ln-more a 288,1037,279.3,23 19px/23px 0.228px 500 rgb(41, 151, 255) The Mahābhāva Dhāma feed
+.ln-more a 288,1088,106.6,23 19px/23px 0.228px 500 rgb(41, 151, 255) Instagram
+1440- клавиши: 1804/59601/ln-open; Space 1804; PageDown 1804; ArrowDown 1804; длинная сцена mds-pin mds-way soon 3285 15416: пробел 60 раз, стоим на 3285; колесо 90 раз, стоим на 3285; End 3285/59601; Home 3285; круглых стрелок 0
