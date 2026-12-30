@@ -10,8 +10,22 @@ def page(a):
     k,f,i=a; b=f"w/{k}-{i:03d}"
     subprocess.run(["pdftoppm","-r","200","-f",str(i),"-l",str(i),"-gray","-singlefile",f,b],check=False)
     subprocess.run(["convert",b+".pgm","-resize","1000x","-quality","55",f"out/{k}-{i:03d}.jpg"],check=False); pathlib.Path(b+".pgm").unlink(missing_ok=True)
-import urllib.parse as up
-for k,i in json.load(open("urls.json")).items():
+import urllib.parse as up,re
+# Второй экземпляр «Навадвипа-дхама-махатмьи» нужен для двух порванных страниц; заодно список других старых изданий двух ачарьев.
+known=set(json.load(open("urls.json")).values()); found={}
+Q=['title:(nabadwip OR navadvipa OR navadwip OR nabadvip OR nabadwipdham OR navadvip) AND title:(mahatmya OR mahatmyam OR dham OR dhama) AND mediatype:texts','title:(নবদ্বীপ OR নবদ্বীপধাম) AND mediatype:texts','creator:(bhaktivinoda OR bhaktivinod OR ভক্তিবিনোদ OR "Kedarnath Datta") AND language:(ben OR Bengali OR san OR Sanskrit)','title:(ভক্তিবিনোদ OR bhaktivinod) AND mediatype:texts','creator:(bhaktisiddhanta OR ভক্তিসিদ্ধান্ত) AND mediatype:texts']
+for q in Q:
+    try:
+        d=json.loads(g("https://archive.org/advancedsearch.php?"+up.urlencode({"q":q,"rows":200,"output":"json"})+"&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=date&fl[]=language&fl[]=imagecount"))
+        for x in d["response"]["docs"]: found[x["identifier"]]=x
+    except Exception as e: log.append([q,str(e)])
+    time.sleep(5)
+(o/"found.json").write_text(json.dumps(found,ensure_ascii=False,indent=0))
+pick={}
+for i,x in found.items():
+    t=str(x.get("title"))
+    if i not in known and re.search(r"(?i)na[bv]ad[wv]?[wvi]*p.*mah[aā]?tm|নবদ্বীপ ?ধাম.*মাহাত্ম",t) and not re.search(r"(?i)english|hindi|muktamala",t+str(x.get("language"))) and len(pick)<4: pick["n%d"%len(pick)]=i
+for k,i in pick.items():
     try:
         m=json.loads(g("https://archive.org/metadata/"+i)); (o/f"{k}.meta.json").write_text(json.dumps([m.get("metadata"),[[x["name"],x.get("size")] for x in m.get("files",[])]],ensure_ascii=False)); time.sleep(4)
         F=[x["name"] for x in m["files"]]; p=[x for x in F if x.lower().endswith(".pdf") and not x.endswith("_text.pdf")]; t=[x for x in F if x.endswith("_djvu.txt")]
