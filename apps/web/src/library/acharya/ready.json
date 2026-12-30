@@ -24,26 +24,23 @@
  "ru": {
   "bstharmonist": {
    "chapters": 3,
-   "in": "en",
    "prose": 1,
-   "rev": "665a43cb97",
+   "rev": "db6f76b7e8",
    "verses": 0,
-   "words": 6367
+   "words": 4702
   },
   "bvbhagavat": {
    "chapters": 1,
-   "in": "en",
    "prose": 1,
-   "rev": "b45b0009b1",
+   "rev": "d76e17bbef",
    "verses": 0,
-   "words": 9036
+   "words": 7085
   },
   "bvlife": {
    "chapters": 4,
-   "in": "en",
-   "rev": "d1dc45d07c",
+   "rev": "ee9df749bd",
    "verses": 112,
-   "words": 15965
+   "words": 17034
   }
  }
 }
