@@ -179,7 +179,7 @@
    "kind": "poem",
    "title": {
     "en": "Sannyāsī",
-    "ru": "Саннияси"
+    "ru": "Санньяси"
    },
    "about": {
     "en": "The renunciant",
@@ -596,7 +596,7 @@
     "bn"
    ],
    "year": "1880",
-   "open": false,
+   "open": true,
    "href": "/acharya-books/works/sri-krsna-samhita"
   },
   {
@@ -17878,6 +17878,308 @@
     "bn"
    ],
    "href": "/acharya-books/works/sri-harinama-cintamani-15",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-krsna-samhita-mula-bhagavata",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Mūla-bhāgavatam catuḥ-ślokam",
+    "ru": "Мула-бхагаватам чату-шлокам"
+   },
+   "about": {
+    "en": "The four root verses of the Bhāgavata and their meaning",
+    "ru": "Четыре коренных стиха «Бхагаватам» и их смысл"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-krsna-samhita",
+   "href": "/acharya-books/works/sri-krsna-samhita-mula-bhagavata",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-krsna-samhita-vijnapana",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Vijñāpana",
+    "ru": "Вигьяпана"
+   },
+   "about": {
+    "en": "The author’s word to the reader",
+    "ru": "Слово автора к читателю"
+   },
+   "lang": [
+    "bn"
+   ],
+   "in": "sri-krsna-samhita",
+   "href": "/acharya-books/works/sri-krsna-samhita-vijnapana",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-krsna-samhita-upakramanika",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Upakramaṇikā",
+    "ru": "Упакраманика"
+   },
+   "about": {
+    "en": "The introduction: the supreme aim, the history of India, and how the scriptures came",
+    "ru": "Введение: высшая цель, история Индии и появление шастр"
+   },
+   "lang": [
+    "bn"
+   ],
+   "in": "sri-krsna-samhita",
+   "href": "/acharya-books/works/sri-krsna-samhita-upakramanika",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-krsna-samhita-01",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Vaikuṇṭha-varṇanam",
+    "ru": "Вайкунтха-варнанам"
+   },
+   "about": {
+    "en": "The description of Vaikuṇṭha",
+    "ru": "Описание Вайкунтхи"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-krsna-samhita",
+   "ord": 1,
+   "href": "/acharya-books/works/sri-krsna-samhita-01",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-krsna-samhita-02",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Bhagavac-chakti-varṇanam",
+    "ru": "Бхагавач-чхакти-варнанам"
+   },
+   "about": {
+    "en": "The energies of the Lord",
+    "ru": "Энергии Господа"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-krsna-samhita",
+   "ord": 2,
+   "href": "/acharya-books/works/sri-krsna-samhita-02",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-krsna-samhita-03",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Avatāra-līlā",
+    "ru": "Аватара-лила"
+   },
+   "about": {
+    "en": "The pastimes of the avatāras",
+    "ru": "Лилы аватар"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-krsna-samhita",
+   "ord": 3,
+   "href": "/acharya-books/works/sri-krsna-samhita-03",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-krsna-samhita-04",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Kṛṣṇa-līlā",
+    "ru": "Кришна-лила"
+   },
+   "about": {
+    "en": "From the birth in Mathurā to the slaying of Pralamba",
+    "ru": "От рождения в Матхуре до победы над Праламбой"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-krsna-samhita",
+   "ord": 4,
+   "href": "/acharya-books/works/sri-krsna-samhita-04",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-krsna-samhita-05",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Kṛṣṇa-līlā",
+    "ru": "Шри Кришна-лила"
+   },
+   "about": {
+    "en": "From the song of the flute and the rāsa-līlā to Mathurā and Dvārakā",
+    "ru": "От песни флейты и раса-лилы до Матхуры и Двараки"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-krsna-samhita",
+   "ord": 5,
+   "href": "/acharya-books/works/sri-krsna-samhita-05",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-krsna-samhita-06",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Kṛṣṇa-līlā",
+    "ru": "Шри Кришна-лила"
+   },
+   "about": {
+    "en": "From Dvārakā to the return to Gokula",
+    "ru": "От Двараки до возвращения в Гокулу"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-krsna-samhita",
+   "ord": 6,
+   "href": "/acharya-books/works/sri-krsna-samhita-06",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-krsna-samhita-07",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Kṛṣṇa-līlā",
+    "ru": "Шри Кришна-лила"
+   },
+   "about": {
+    "en": "The truth of Kṛṣṇa’s pastimes: they are eternal in Goloka",
+    "ru": "Истина о лилах Кришны: они вечны на Голоке"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-krsna-samhita",
+   "ord": 7,
+   "href": "/acharya-books/works/sri-krsna-samhita-07",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-krsna-samhita-08",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Vraja-bhāvānām anvaya-vyatireka-vicāraḥ",
+    "ru": "Враджа-бхаванам анвая-вьятирека-вичара"
+   },
+   "about": {
+    "en": "The moods of Vraja, and what stands in their way",
+    "ru": "Чувства Враджа и то, что им мешает"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-krsna-samhita",
+   "ord": 8,
+   "href": "/acharya-books/works/sri-krsna-samhita-08",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-krsna-samhita-09",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Kṛṣṇāpti-varṇanam",
+    "ru": "Шри Кришнапти-варнанам"
+   },
+   "about": {
+    "en": "How Kṛṣṇa is attained",
+    "ru": "Как обретают Кришну"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-krsna-samhita",
+   "ord": 9,
+   "href": "/acharya-books/works/sri-krsna-samhita-09",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-krsna-samhita-10",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Kṛṣṇāpta-jana-caritam",
+    "ru": "Шри Кришнапта-джана-чаритам"
+   },
+   "about": {
+    "en": "How those who have attained Kṛṣṇa live",
+    "ru": "Как живут обретшие Кришну"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-krsna-samhita",
+   "ord": 10,
+   "href": "/acharya-books/works/sri-krsna-samhita-10",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-krsna-samhita-upasamhara",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Upasaṁhāra",
+    "ru": "Упасамхара"
+   },
+   "about": {
+    "en": "The conclusion: sambandha, prayojana and abhidheya",
+    "ru": "Заключение: самбандха, прайоджана и абхидхея"
+   },
+   "lang": [
+    "bn"
+   ],
+   "in": "sri-krsna-samhita",
+   "end": true,
+   "href": "/acharya-books/works/sri-krsna-samhita-upasamhara",
    "open": true,
    "text": true
   },

@@ -9,7 +9,7 @@ import { HEADS } from "../../dhama/persons/heads";
 
 type Lang = "en" | "ru";
 type Pair = Record<Lang, string>;
-export interface Work { id: string; by: string; kind: string; title: Pair; about?: Pair; year?: string; date?: Pair; lang?: string[]; in?: string; part?: Pair; ord?: number; source?: Pair; note?: Pair; href: string; open: boolean; /** Текст стоит на самой странице труда (texts.json). */ text?: boolean }
+export interface Work { id: string; by: string; kind: string; title: Pair; about?: Pair; year?: string; date?: Pair; lang?: string[]; in?: string; part?: Pair; ord?: number; end?: boolean; source?: Pair; note?: Pair; href: string; open: boolean; /** Текст стоит на самой странице труда (texts.json). */ text?: boolean }
 export const WORKS = (data as unknown as { works: Work[] }).works;
 const BY_ID = new Map(WORKS.map((w) => [w.id, w])), ROOT = "/acharya-books/works";
 
@@ -62,7 +62,9 @@ const go = (l: Lang, href: string) => esc((l === "ru" ? "/ru" : "") + href);
 const page = (w: Work) => `${ROOT}/${w.id}`;
 /** Строка списка. Сразу открывается чтение, если текст стоит на сайте. */
 const row = (l: Lang, w: Work, n = "") => `<li><a href="${go(l, w.href)}">${n ? `<i>${n}</i>` : ""}<b>${glue(w.title[l])}</b>${l === "ru" && w.kind !== "saying" ? `<span lang="sa-Latn">${esc(w.title.en)}</span>` : ""}${w.about && w.kind !== "song" ? `<small>${glue(w.about[l])}</small>` : ""}${(w.year && !w.ord) || w.open ? `<em>${[w.ord ? "" : w.year ?? "", w.open ? UI.read[l] : ""].filter(Boolean).map((x, i, a) => (i === a.length - 1 && w.open ? `<u>${x}</u>` : esc(x))).join("")}</em>` : ""}</a></li>`;
-const kids = (id: string) => WORKS.filter((w) => w.in === id).sort((a, b) => (a.ord ?? 0) - (b.ord ?? 0));
+const kids = (id: string) => WORKS.filter((w) => w.in === id).sort((a, b) => place(a) - place(b));
+/** Место части в книге: вступление впереди глав, заключение (end) после них. */
+const place = (w: Work) => (w.end ? 1e3 : w.ord ?? 0);
 const isPart = (w: Work) => w.kind === "chapter";
 
 function one(w: Work, l: Lang, text: string): string {
@@ -80,7 +82,7 @@ function one(w: Work, l: Lang, text: string): string {
     + (i >= 0 && near.length > 1 ? `<nav class="near">${step(near[i - 1], "prev")}${step(near[i + 1], "next")}</nav>` : "") + `<p class="all"><a href="${go(l, ROOT)}">${UI.all[l]}</a></p></article>`;
 }
 function index(l: Lang): string {
-  const group = (by: string, [kind, , many]: (typeof KINDS)[number]) => { const list = WORKS.filter((w) => w.by === by && w.kind === kind); if (!list.length) return ""; list.sort((a, b) => (a.year ?? "9").localeCompare(b.year ?? "9") || (a.in ?? "").localeCompare(b.in ?? "") || (a.ord ?? 0) - (b.ord ?? 0)); return `<details><summary>${many[l]}<span>${list.length}</span></summary><ol class="list">${list.map((w) => row(l, w)).join("")}</ol></details>`; };
+  const group = (by: string, [kind, , many]: (typeof KINDS)[number]) => { const list = WORKS.filter((w) => w.by === by && w.kind === kind); if (!list.length) return ""; list.sort((a, b) => (a.year ?? "9").localeCompare(b.year ?? "9") || (a.in ?? "").localeCompare(b.in ?? "") || place(a) - place(b)); return `<details><summary>${many[l]}<span>${list.length}</span></summary><ol class="list">${list.map((w) => row(l, w)).join("")}</ol></details>`; };
   return `<div class="works"><h1>${UI.all[l]}</h1><p class="about">${glue(UI.about[l])}</p><label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6"/><path d="M15.4 15.4L20 20"/></svg><input type="search" placeholder="${UI.find[l]}" aria-label="${UI.find[l]}" autocomplete="off" enterkeyhint="search"></label>`
     + Object.entries(ACHARYAS).map(([by, a]) => `<section id="${by}"><h2>${a.name[l]}</h2>${KINDS.filter((k) => k[0] !== "chapter").map((k) => group(by, k)).join("")}</section>`).join("") + `<p class="none" hidden>${UI.none[l]}</p></div>`;
 }
