@@ -304,21 +304,6 @@
   ]
  },
  {
-  "id": "jaiva-dharma",
-  "by": "bvt",
-  "kind": "book",
-  "title": {
-   "en": "Jaiva-dharma",
-   "ru": "Джайва-дхарма"
-  },
-  "own": "জৈবধর্ম্ম",
-  "year": "1893",
-  "n": 41,
-  "lang": [
-   "bn"
-  ]
- },
- {
   "id": "tattva-sutram",
   "by": "bvt",
   "kind": "commentary",
@@ -347,6 +332,21 @@
   "n": 0,
   "lang": [
    "sa",
+   "bn"
+  ]
+ },
+ {
+  "id": "jaiva-dharma",
+  "by": "bvt",
+  "kind": "book",
+  "title": {
+   "en": "Jaiva-dharma",
+   "ru": "Джайва-дхарма"
+  },
+  "own": "জৈবধর্ম্ম",
+  "year": "1897",
+  "n": 41,
+  "lang": [
    "bn"
   ]
  },
