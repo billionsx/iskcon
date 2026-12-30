@@ -122,6 +122,12 @@ async function tongues(live) {
     out.push(...shown.map(([s, ps]) => `нет слов на языке ${l} (${[...ps].map((p) => "/" + p).join(", ")}): ${s.slice(0, 100)}`)); console.log(`${l}: не переведено ${lack.size}, из них на открытых страницах ${shown.length}`);
     if (to > 0) { const e = set("en"); await new Promise((r) => setTimeout(r, 20)); fs.writeFileSync(path.join(process.argv[to + 1], `lack.${l}.json`), JSON.stringify([...lack].map(([ru, ps]) => ({ ru, en: e.canon.own(ru), pages: [...ps] })), null, 1)); }
   }
+  /* имена страниц, меню и строки phrase(): без перевода они молча встают по-английски, поэтому каждая пара «английское, русское» в коде сверяется со словарями */
+  const W = { hi: json("menu/words.hi.json"), bn: json("menu/words.bn.json") }, files = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((x) => (x.isDirectory() ? files(d + x.name + "/") : [d + x.name]));
+  for (const f of files(D).filter((x) => /\.tsx?$/.test(x) && !/\.test\./.test(x))) {
+    const s = ts.createSourceFile(f, fs.readFileSync(f, "utf8"), 9, true), pair = (a, b, nd) => { if (!a || !b || !ts.isStringLiteralLike(a) || !ts.isStringLiteralLike(b) || a.text.length < 2 || RU.test(a.text) || !RU.test(b.text)) return; const no = ["hi", "bn"].filter((l) => !W[l][a.text]); if (no.length) out.push(`нет слов на языке ${no.join(" и ")} (${path.relative(D, f)}:${s.getLineAndCharacterOfPosition(nd.getStart()).line + 1}): ${a.text.slice(0, 100)}`); };
+    (function look(nd) { if (ts.isArrayLiteralExpression(nd) && nd.elements.length === 2) pair(nd.elements[0], nd.elements[1], nd); if (ts.isCallExpression(nd) && /\bphrase$/.test(nd.expression.getText())) pair(nd.arguments[0], nd.arguments[1], nd); ts.forEachChild(nd, look); })(s);
+  }
   if (out.length) out.push("каждой строке выше нужен перевод в src/dhama/hi.json и bn.json (слова меню и phrase() в menu/words.*.json): CLAUDE.md, «Четыре языка»; имена по docs/dhama/names.md");
   void en; return out;
 }
