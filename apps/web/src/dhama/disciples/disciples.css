@@ -1,10 +1,11 @@
 /* Страница учеников Шрилы Прабхупады. Размеры, краски и отступы только из ../standard.css (сборка кладёт его первым).
-   Краски тем (--s-*) берутся, если они есть; нет — страница тёмная, как весь сайт. */
+   Краски двух тем (--s-*) стоят там же. */
 :root {
   --line: var(--s-line, rgb(66, 66, 69)); --side: max(var(--gutter), env(safe-area-inset-left, 0px)); --gold: rgb(244, 214, 122);
   --d-page: var(--s-page, rgb(0, 0, 0)); --d-ink: var(--s-ink, var(--ink)); --d-ink-2: var(--s-ink-2, rgb(152, 152, 157)); --d-card: var(--s-card, var(--ground-2)); --d-well: var(--s-disc, rgb(51, 51, 54)); --d-field: var(--s-2, var(--ground-2)); --d-pick: var(--s-pick, var(--ink)); --d-pick-ink: var(--s-pick-ink, rgb(0, 0, 0));
   --display: "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; --text: "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 }
+:root:not([data-theme="dark"]) { --gold: var(--s-blue); --d-scheme: light; }
 * { box-sizing: border-box; margin: 0; }
 html { background: var(--d-page); color-scheme: var(--d-scheme, dark); -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

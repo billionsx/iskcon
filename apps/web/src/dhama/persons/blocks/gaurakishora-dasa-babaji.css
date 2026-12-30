@@ -5,6 +5,8 @@
 /* имя в полосе целиком, в две строки: титул в конце не обрезается */
 @media (max-width: 734px) { .ln .ln-name { white-space: normal; text-wrap: balance; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); } }
 [class*="b-gk-"] { --plate: var(--s-2, var(--ground-2)); overflow: clip; }
+/* разделы чередуются, как у Apple: белый и серый, в тёмной теме чёрный и графитовый */
+.b-gk-way, .b-gk-hours, .b-gk-palace, .b-gk-trees, .b-gk-one { background: var(--s-2, transparent); --plate: var(--s-card, var(--ground-2)); }
 .b-gk-river { overflow: visible; }
 [class*="b-gk-"] figure { margin: 0; }
 [class*="b-gk-"] figure img { width: 100%; height: auto; }

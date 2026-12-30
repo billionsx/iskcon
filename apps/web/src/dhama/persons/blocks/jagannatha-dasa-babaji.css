@@ -5,13 +5,16 @@
 /* имя в полосе целиком, в две строки: титул в конце не обрезается */
 @media (max-width: 734px) { .ln .ln-name { white-space: normal; text-wrap: balance; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); } }
 [class*="b-jd-"] { --plate: var(--s-2, var(--ground-2)); overflow: clip; }
+/* разделы чередуются, как у Apple: белый и серый, в тёмной теме чёрный и графитовый */
+.b-jd-road, .b-jd-lustre, .b-jd-garden, .b-jd-words { background: var(--s-2, transparent); --plate: var(--s-card, var(--ground-2)); }
 [class*="b-jd-"] figure { margin: 0; }
 [class*="b-jd-"] figure img { width: 100%; height: auto; }
 [class*="b-jd-"] figcaption, .jd-note { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); margin-top: 14px; text-wrap: balance; }
 [class*="b-jd-"] blockquote { margin: 0; }
 .jd-gap { margin-top: 32px; }
 
-/* ── первый экран: снимок выходит из темноты ── */
+/* ── первый экран: снимок выходит из темноты, поэтому он чёрный в обеих темах ── */
+.b-jd-hero { background: #000; }
 .jd-face { max-width: 620px; margin-inline: auto !important; }
 .jd-face img { -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 76%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(transparent, #000 10%, #000 76%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-composite: intersect; }
 .jd-name { position: relative; padding: 0 var(--side) 40px; margin-top: -8vw; }

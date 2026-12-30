@@ -2,6 +2,8 @@
    Краски берутся у страницы, поэтому блоки живут и в нынешнем виде, и в светлой и тёмной теме. Движение ведёт прокрутка (view timeline);
    где браузер её не умеет, всё стоит готовым и ничего не спрятано. */
 [class*="b-sp-"] { --plate: var(--s-2, var(--ground-2)); }
+/* разделы чередуются, как у Apple: белый и серый, в тёмной теме чёрный и графитовый */
+.b-sp-twelve, .b-sp-letter, .b-sp-books, .b-sp-never { background: var(--s-2, transparent); --plate: var(--s-card, var(--ground-2)); }
 [class*="b-sp-"] figure { margin: 0; }
 [class*="b-sp-"] figure img { width: 100%; height: auto; }
 [class*="b-sp-"] figcaption { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); margin-top: 14px; text-wrap: balance; }
@@ -91,7 +93,7 @@
 .sp-aims { padding: 0 var(--side) !important; max-width: calc(1180px + 2 * var(--side)); margin: 12px auto 0; }
 .sp-aims > li { position: relative; padding: 30px 0 34px; border-top: .5px solid var(--line); }
 .sp-n { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-number); line-height: var(--l-number); letter-spacing: var(--k-number); color: var(--gold); }
-.sp-aim { font-family: var(--scripture); font-style: italic; font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: rgba(235, 235, 245, .62); margin-top: 8px; text-wrap: pretty; max-width: 34em; }
+.sp-aim { font-family: var(--scripture); font-style: italic; font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); margin-top: 8px; text-wrap: pretty; max-width: 34em; }
 .sp-aim em { font-style: inherit; color: var(--ink); }
 .sp-aims ul { margin-top: 20px; display: grid; gap: 14px; }
 .sp-aims ul i { display: block; font-family: var(--text); font-style: normal; font-weight: 600; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); }
@@ -166,6 +168,8 @@
 .sp-leave .verse p { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
 @media (min-width: 735px) { .sp-samadhi img { height: 92svh !important; object-position: 50% 30%; } .sp-samadhi figcaption { text-align: center; } .sp-leave { grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); max-width: calc(1180px + 2 * var(--side)); margin-inline: auto; padding-top: 56px; } }
 
+:root:not([data-theme="dark"]) .sp-samadhi picture { -webkit-mask-image: none; mask-image: none; } :root:not([data-theme="dark"]) .sp-samadhi figcaption { margin-top: 14px !important; }
+
 /* ── вопрос и ответ ── */
 .sp-talk { padding: var(--pad) var(--side) var(--gap); max-width: calc(1180px + 2 * var(--side)); margin-inline: auto; }
 .sp-talk blockquote { margin: 0; }
@@ -183,7 +187,7 @@
 .b-sp-next .verse p { text-wrap: pretty; }
 
 /* ── вся жизнь по дням ── */
-.lf { --lf-bg: var(--s-1, #000); padding: 4px var(--side) var(--gap); max-width: calc(980px + 2 * var(--side)); margin-inline: auto; }
+.lf { --lf-bg: var(--s-page, #000); padding: 4px var(--side) var(--gap); max-width: calc(980px + 2 * var(--side)); margin-inline: auto; }
 .lf-ask { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border-radius: 24px; background: var(--plate); }
 .lf-ask svg { width: 20px; color: var(--ink-2); }
 .lf-ask input { appearance: none; -webkit-appearance: none; border: 0; background: none; color: inherit; width: 100%; height: 48px; outline: 0; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }

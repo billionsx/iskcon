@@ -2,7 +2,7 @@
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { footBar, globalBar, localBar, nextBar, type Menu } from "../../dhama/menu/menu";
+import { footBar, globalBar, localBar, nextBar, TONE_FIRST, type Menu } from "../../dhama/menu/menu";
 import texts from "./texts.json";
 import { ACHARYAS, KINDS, MARK, WORKS, type Text } from "./works";
 
@@ -35,14 +35,14 @@ export function build(root: string, out: string | null): void {
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${MARK.title}</title><meta name="description" content="${MARK.about}">
-<meta name="robots" content="noindex, nofollow, noarchive"><meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="theme-color" content="#ffffff">${TONE_FIRST}
 <link rel="canonical" href="${MARK.url}"><link rel="alternate" hreflang="en" href="${MARK.en}"><link rel="alternate" hreflang="ru" href="${MARK.ru}"><link rel="alternate" hreflang="x-default" href="${MARK.en}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Mahābhāva Dhāma"><meta property="og:title" content="${MARK.title}"><meta property="og:description" content="${MARK.about}"><meta property="og:url" content="${MARK.url}"><meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="${css}">
 </head>
 <body class="dhs">
 ${globalBar(menu)}${localBar(menu)}
-<main id="top">${MARK.main}</main>
+<main id="top" data-light>${MARK.main}</main>
 ${nextBar(menu)}${footBar(menu)}
 <script src="${js}" defer></script>
 </body>

@@ -1,8 +1,9 @@
 /* Страницы трудов двух ачарьев. Размеры, краски и отступы только из ../../dhama/standard.css (сборка кладёт его первым). */
-:root { --line: rgba(255, 255, 255, .14); --gold: rgb(244, 214, 122); --side: max(var(--gutter), env(safe-area-inset-left, 0px)); --display: "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; --text: "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+:root { --ink: var(--s-ink); --ink-2: var(--s-ink-2); --line: var(--s-line); color-scheme: light; --side: max(var(--gutter), env(safe-area-inset-left, 0px)); --display: "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; --text: "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
 * { box-sizing: border-box; margin: 0; }
-html { background: #000; color-scheme: dark; -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
-body { background: #000; color: var(--ink); font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); -webkit-font-smoothing: antialiased; overflow-x: clip; padding-top: calc(var(--bar) + env(safe-area-inset-top, 0px)); }
+html[data-theme="dark"] { color-scheme: dark; }
+html { background: var(--s-page); -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
+body { background: var(--s-page); color: var(--ink); font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); -webkit-font-smoothing: antialiased; overflow-x: clip; padding-top: calc(var(--bar) + env(safe-area-inset-top, 0px)); }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 8px; }
 [hidden] { display: none !important; }
@@ -19,7 +20,7 @@ main h1 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spaci
 .by { margin-top: 12px; }
 .by a, .work dd a, .all a { border-bottom: 1px solid var(--line); }
 .go { margin-top: 28px; }
-.pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 22px; background: var(--ink); color: #000; white-space: nowrap; }
+.pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 22px; background: var(--ink); color: var(--s-page); white-space: nowrap; }
 .soon { margin-top: 24px; }
 .work dl { margin-top: 36px; border-top: .5px solid var(--line); }
 .work dl div { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px; padding: 12px 0; border-bottom: .5px solid var(--line); }
@@ -41,7 +42,7 @@ main h1 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spaci
 .all { margin-top: 48px; }
 .find { position: relative; display: block; margin-top: 32px; max-width: 34em; }
 .find svg { position: absolute; left: 14px; top: 11px; width: 22px; height: 22px; fill: none; stroke: var(--ink-2); stroke-width: 1.7; stroke-linecap: round; }
-.find input { width: 100%; height: 44px; padding: 0 16px 0 44px; border: 0; border-radius: 12px; background: var(--ground-2); color: var(--ink); font: inherit; letter-spacing: inherit; -webkit-appearance: none; appearance: none; }
+.find input { width: 100%; height: 44px; padding: 0 16px 0 44px; border: 0; border-radius: 12px; background: var(--s-2); color: var(--ink); font: inherit; letter-spacing: inherit; -webkit-appearance: none; appearance: none; }
 .find input::placeholder { color: var(--ink-2); }
 .works details { border-top: .5px solid var(--line); }
 .works section > details:last-child { border-bottom: .5px solid var(--line); }

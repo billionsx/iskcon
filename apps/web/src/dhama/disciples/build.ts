@@ -10,7 +10,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { set } from "../persons/kit";
 import { ORIGIN } from "../../routes";
-import { footBar, globalBar, localBar, nextBar, type Menu } from "../menu/menu";
+import { footBar, globalBar, localBar, nextBar, TONE_FIRST, type Menu } from "../menu/menu";
 import { hotIn, typeset } from "../type";
 import { makeView } from "./view";
 
@@ -64,7 +64,7 @@ function page(d: Data, l: Lang, ui: Record<string, Words>, words: Word[], css: s
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${a("title")}</title><meta name="description" content="${a("description")}">
-<meta name="robots" content="noindex, nofollow, noarchive"><meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="theme-color" content="#ffffff">${TONE_FIRST}
 <link rel="canonical" href="${url}">${ALL.map((x) => `<link rel="alternate" hreflang="${x}" href="${ORIGIN}${at(x)}">`).join("")}<link rel="alternate" hreflang="x-default" href="${ORIGIN}${at("en")}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Mahābhāva Dhāma"><meta property="og:title" content="${a("title")}"><meta property="og:description" content="${a("description")}"><meta property="og:url" content="${url}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -72,7 +72,7 @@ function page(d: Data, l: Lang, ui: Record<string, Words>, words: Word[], css: s
 </head>
 <body class="dhs" data-list="${list}">
 ${globalBar(menu)}${localBar(menu)}
-<main>
+<main data-light>
 <section class="hero"><h1>${esc(u("title")).replace(/(Śrīla|Шрилы) \S+$/, '<span class="sp">$&</span>')}</h1><p class="founder">${t("founder")}</p>
 <form id="ask" role="search">${LENS}<input type="search" id="q" placeholder="${a("search")}" aria-label="${a("search")}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="clear" aria-label="${a("clear")}" hidden>${CROSS}</button></form></section>
 <div id="hits" hidden></div>

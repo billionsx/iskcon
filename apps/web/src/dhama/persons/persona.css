@@ -12,7 +12,7 @@
 /* две темы: слова стоят на белом или на чёрном, сцены (фильм, карта, рождение, ночь) чёрные в обеих */
 :root { --dim: rgba(235, 235, 245, .62); --on-ink: rgb(0, 0, 0); --quiet: rgba(255, 255, 255, .13); --wave: rgba(255, 255, 255, .26); color-scheme: dark; }
 :root:not([data-theme="dark"]) { --ink: var(--s-ink); --ink-2: var(--s-ink-2); --ink-3: var(--s-ink-2); --gold: var(--s-ink-2); --line: var(--s-line); --dim: rgb(110, 110, 115); --on-ink: rgb(255, 255, 255); --quiet: rgb(232, 232, 237); --wave: rgb(210, 210, 215); color-scheme: light; }
-:root:not([data-theme="dark"]) :is(.b-film, .b-map, .b-birth, .b-night) { --ink: rgb(245, 245, 247); --ink-2: rgb(134, 134, 139); --ink-3: rgb(110, 110, 115); --gold: rgb(244, 214, 122); --line: rgba(255, 255, 255, .14); --dim: rgba(235, 235, 245, .62); --on-ink: rgb(0, 0, 0); --quiet: rgba(255, 255, 255, .13); --wave: rgba(255, 255, 255, .26); color: var(--ink); }
+:root:not([data-theme="dark"]) :is(.b-film, .b-map, .b-birth, .b-night, .b-sp-hero, .b-jd-hero, .b-gk-river) { --ink: rgb(245, 245, 247); --ink-2: rgb(134, 134, 139); --ink-3: rgb(110, 110, 115); --gold: rgb(244, 214, 122); --line: rgba(255, 255, 255, .14); --dim: rgba(235, 235, 245, .62); --on-ink: rgb(0, 0, 0); --quiet: rgba(255, 255, 255, .13); --wave: rgba(255, 255, 255, .26); color: var(--ink); }
 
 * { box-sizing: border-box; margin: 0; }
 html { background: var(--s-page); -webkit-text-size-adjust: 100%; scroll-padding-top: 44px; }
