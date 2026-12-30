@@ -2739,6 +2739,34 @@ export function BookDetailPage({ book, onBack, onDonate, onOpenCart, about, auth
   const [contentsFlashId, setContentsFlashId] = useState<string | null>(null); // глава, которую подсветить в содержании при «К содержанию»
   const bookContentRef = useRef<HTMLDivElement>(null);
   const readerOpen = !!readerRef;
+  const chapterOpen = !!openChapter;
+  const [narrowReader, setNarrowReader] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width:1068px)").matches);
+  useEffect(() => {
+    if (!LIB) return;
+    const mq = window.matchMedia("(max-width:1068px)");
+    const update = () => setNarrowReader(mq.matches);
+    mq.addEventListener("change", update); update();
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  // Перекрытый лист не должен оставаться в дереве доступности или Tab даже при запоздалом пересчёте CSS браузером.
+  useLayoutEffect(() => {
+    if (!darkLibrary || (!chapterOpen && !readerOpen)) return;
+    const root = bookContentRef.current?.parentElement;
+    if (!root) return;
+    const hidden = [root.querySelector<HTMLElement>(":scope > header"), bookContentRef.current,
+      root.parentElement?.querySelector<HTMLElement>(":scope > .bk ~ .lib-end")];
+    if (readerOpen && narrowReader) hidden.push(root.querySelector<HTMLElement>(":scope > .rd-chapter"));
+    const previous = hidden.filter((el): el is HTMLElement => !!el).map((el) => {
+      const old = { el, inert: el.inert, aria: el.getAttribute("aria-hidden"), visibility: el.style.getPropertyValue("visibility"), priority: el.style.getPropertyPriority("visibility") };
+      el.inert = true; el.setAttribute("aria-hidden", "true"); el.style.setProperty("visibility", "hidden", "important");
+      return old;
+    });
+    return () => { for (const old of previous) {
+      old.el.inert = old.inert;
+      if (old.aria === null) old.el.removeAttribute("aria-hidden"); else old.el.setAttribute("aria-hidden", old.aria);
+      if (old.visibility) old.el.style.setProperty("visibility", old.visibility, old.priority); else old.el.style.removeProperty("visibility");
+    } };
+  }, [darkLibrary, chapterOpen, readerOpen, narrowReader]);
   const readerWasOpen = useRef(false);
   const readerReturnFocus = useRef<HTMLElement | null>(null);
   const readerReturnRef = useRef<string | null>(null);
