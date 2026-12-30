@@ -1,3 +1,14 @@
+/* Фильм: полное качество тем, чей экран и браузер его берут; на iPhone сразу во весь экран. Окно открывает persona.client.js. */
+(() => {
+  const go = [...document.querySelectorAll("a[data-best]")], v = document.querySelector("dialog video"); if (!go.length || !v) return;
+  const plain = new Map(go.map((a) => [a.dataset.best, a.dataset.film])), lean = navigator.connection && navigator.connection.saveData, times = new Map(); let now = "";
+  if (!lean && Math.max(screen.width, screen.height) * devicePixelRatio > 1400 && v.canPlayType('video/mp4; codecs="hvc1.2.4.L120.90, mp4a.40.2"')) go.forEach((a) => { a.dataset.film = a.dataset.best; });
+  if (matchMedia("(max-width: 734px)").matches) { v.removeAttribute("playsinline"); v.addEventListener("webkitendfullscreen", () => v.closest("dialog").close()); }
+  /* закрыли на середине: в следующий раз фильм продолжится с того же места */
+  v.addEventListener("loadedmetadata", () => { now = new URL(v.src).pathname; const t = times.get(now) || 0; if (t > 5 && t < v.duration - 20) v.currentTime = t; });
+  v.addEventListener("timeupdate", () => { if (v.currentTime > 0) times.set(now, v.currentTime); });
+  v.addEventListener("error", () => { const f = v.src && plain.get(new URL(v.src).pathname); if (f) { go.forEach((a) => { a.dataset.film = f; }); v.src = f; v.play().catch(() => {}); } });
+})();
 /* Вся жизнь Шрилы Прабхупады по дням: год, месяц, день и поиск. Данные приходят одним файлом, когда человек подошёл к хронологии. */
 (() => {
   const box = document.querySelector(".lf"); if (!box) return;
