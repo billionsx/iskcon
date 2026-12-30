@@ -70,13 +70,15 @@ uniform vec4 D;
 void main() {
   vec2 q = at(); float wide = D.y, W = D.w, k = sat(B.x) * (1. - B.z); vec2 u = vec2((q.x - S.x * .5) / W + .5, (q.y - D.z) / (W * mix(2.166667, .57, wide)));
   float e = B.y < .5 ? 1. : B.y < 1.5 ? .84 : 1.17, x = sat((u.x - .3) / .7); u.x = mix(u.x, .3 + .7 * pow(x, mix(1., e, k)), step(.3, u.x));   // три волны одной высоты, у каждой свой гребень; пока вода спокойна, кадр ровный
-  if (u.y < 0.) u.y = min(-u.y * .22, .07);   // над снятым кадром небо продолжается отражением, без столбов
+  float air = smoothstep(0., -.02, u.y); if (u.y < 0.) u.y = min(-u.y * .22, .07);   // над снятым кадром небо продолжается отражением, без столбов
   u = clamp(u, vec2(.001, .0015), vec2(.999, .9985)); float sea = smoothstep(.70, .78, u.y); vec2 v = clamp(u + (vec2(vn(vec2(u.x * 26., u.y * 90. - T * .7)), vn(vec2(u.x * 20. + 7., u.y * 110. - T * .9))) - .5) * vec2(.012, .005) * sea * (1. - F.y), vec2(.001), vec2(.999));
   vec3 c = mix(mix(texture(tX, v).rgb, texture(tY, v).rgb, smoothstep(.1, .9, k)), texture(tZ, v).rgb, smoothstep(.1, .9, B.z));
-  if (F.y > 0.) { vec3 a = reel1(u), b = F.w > 0. ? reel2(u) : a; c = mix(c, mix(a, b, F.w), F.y); }
+  if (F.y > 0.) { vec3 a = reel1(u), b = F.w > 0. ? reel2(u) : a;
+    if (air > 0.) { vec3 m = vec3(0.); for (int i = 0; i < 8; i++) { vec2 d = clamp(u + vec2((float(i) - 3.5) * .011, .004 + .006 * float((i * 3) % 8)), vec2(.001), vec2(.999)); m += F.w > .5 ? reel2(d) : reel1(d); } m /= 8.; a = mix(a, m, air); b = mix(b, m, air); }   // продолжение неба мягкое: клетки сжатия не вытягиваются в полосы
+    c = mix(c, mix(a, b, F.w), F.y); }
   float up = (u.y - .64) * W / S.y; c *= 1. + .16 * B.w; c += vec3(1., .66, .3) * B.w * .07 * exp(-abs(up + .3) * 5.) * (1. - sat(dot(c, vec3(.6))));
   c *= mix(1., mix(.46, 1., smoothstep(.20, .60, q.x / S.x)), wide);   // Мак: слова слева, за ними вечер темнее
-  c *= smoothstep(0., 104., q.y) * smoothstep(S.y, S.y - 60., q.y); c += (h1(gl_FragCoord.xy + fract(T) * 61.) - .5) / 220.; o = vec4(c, 1.);
+  c *= smoothstep(0., 104., q.y) * smoothstep(S.y, S.y - 60., q.y); c += (h1(gl_FragCoord.xy + fract(T) * 61.) - .5) / 150.; o = vec4(c, 1.);
 }`;
 const bitmap = (src: string): Promise<TexImageSource> => fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(src)))).then((b) => createImageBitmap(b, { premultiplyAlpha: "premultiply" }));
 const land = () => window.innerWidth >= 1069;
