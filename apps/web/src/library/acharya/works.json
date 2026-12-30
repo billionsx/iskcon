@@ -923,7 +923,7 @@
     "bn"
    ],
    "year": "1890",
-   "open": false,
+   "open": true,
    "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-parikrama-khanda"
   },
   {
@@ -943,7 +943,7 @@
     "bn"
    ],
    "year": "1890",
-   "open": false,
+   "open": true,
    "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-pramana-khanda"
   },
   {
@@ -1014,8 +1014,8 @@
     "ru": "Шри Харинама"
    },
    "about": {
-    "en": "A leaflet of the Nāma-haṭṭa",
-    "ru": "Листок Нама-хатты"
+    "en": "A speech of 1884, printed as a leaflet of the Nāma-haṭṭa",
+    "ru": "Речь 1884 года, напечатанная листком Нама-хатты"
    },
    "lang": [
     "bn"
@@ -17844,6 +17844,492 @@
     "bn"
    ],
    "href": "/acharya-books/works/sri-harinama-cintamani-15",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-navadvipa-dhama-mahatmya-parikrama-khanda-01",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Śrī Navadvīpa-dhāmera sādhāraṇa māhātmya kathana",
+    "ru": "Шри Шри Навадвипа-дхамера садхарана махатмья катхана"
+   },
+   "about": {
+    "en": "The glory of Navadvīpa-dhāma",
+    "ru": "Величие Навадвипа-дхамы"
+   },
+   "in": "sri-navadvipa-dhama-mahatmya-parikrama-khanda",
+   "ord": 1,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-parikrama-khanda-01",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-navadvipa-dhama-mahatmya-parikrama-khanda-02",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Śrī Gauḍa-maṇḍala o Śrī Śrī Navadvīpa-dhāmera bāhya-svarūpa o parimāṇa",
+    "ru": "Шри Шри Гауда-мандала о Шри Шри Навадвипа-дхамера бахья-сварупа о паримана"
+   },
+   "about": {
+    "en": "The outer form and the measure of Gauḍa-maṇḍala and Navadvīpa-dhāma",
+    "ru": "Внешний облик и размеры Гауда-мандалы и Навадвипа-дхамы"
+   },
+   "in": "sri-navadvipa-dhama-mahatmya-parikrama-khanda",
+   "ord": 2,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-parikrama-khanda-02",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-navadvipa-dhama-mahatmya-parikrama-khanda-03",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Śrī Navadvīpa-dhāma parikramāra sādhāraṇa vidhi",
+    "ru": "Шри Шри Навадвипа-дхама парикрамара садхарана видхи"
+   },
+   "about": {
+    "en": "How the parikramā of Navadvīpa-dhāma is made",
+    "ru": "Как совершают парикраму Навадвипа-дхамы"
+   },
+   "in": "sri-navadvipa-dhama-mahatmya-parikrama-khanda",
+   "ord": 3,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-parikrama-khanda-03",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-navadvipa-dhama-mahatmya-parikrama-khanda-04",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Jīvera āgamana",
+    "ru": "Шри Дживера агамана"
+   },
+   "about": {
+    "en": "Śrī Jīva Gosvāmī arrives, and Śrī Nityānanda Prabhu tells him the truth about Navadvīpa",
+    "ru": "Приход Шри Дживы Госвами: Шри Нитьянанда Прабху открывает ему истину о Навадвипе"
+   },
+   "in": "sri-navadvipa-dhama-mahatmya-parikrama-khanda",
+   "ord": 4,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-parikrama-khanda-04",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-navadvipa-dhama-mahatmya-parikrama-khanda-05",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Māyāpura o Śrī Antardvīpera kathā",
+    "ru": "Шри Маяпура о Шри Антардвипера катха"
+   },
+   "about": {
+    "en": "Māyāpura and Antardvīpa",
+    "ru": "Маяпур и Антардвипа"
+   },
+   "in": "sri-navadvipa-dhama-mahatmya-parikrama-khanda",
+   "ord": 5,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-parikrama-khanda-05",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-navadvipa-dhama-mahatmya-parikrama-khanda-06",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Gaṅgānagara, Śrī Pṛthukuṇḍa, Śrī Śrī Sīmantadvīpa, Śrī Viśrāma-sthānādi darśana",
+    "ru": "Шри Ганганагара, Шри Притхукунда, Шри Шри Симантадвипа, Шри Вишрама-стханади даршана"
+   },
+   "about": {
+    "en": "Gaṅgānagara, Pṛthukuṇḍa, Sīmantadvīpa and the place of rest",
+    "ru": "Ганганагара, Притхукунда, Симантадвипа и место отдыха"
+   },
+   "in": "sri-navadvipa-dhama-mahatmya-parikrama-khanda",
+   "ord": 6,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-parikrama-khanda-06",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-navadvipa-dhama-mahatmya-parikrama-khanda-07",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Suvarṇavihāra o Śrī Devapalli varṇana",
+    "ru": "Шри Суварнавихара о Шри Девапалли варнана"
+   },
+   "about": {
+    "en": "Suvarṇavihāra and Devapalli",
+    "ru": "Суварнавихара и Девапалли"
+   },
+   "in": "sri-navadvipa-dhama-mahatmya-parikrama-khanda",
+   "ord": 7,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-parikrama-khanda-07",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-navadvipa-dhama-mahatmya-parikrama-khanda-08",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Harihara-kṣetra, Śrī Mahāvārāṇasī o Śrī Śrī Godrumadvīpa varṇana",
+    "ru": "Шри Харихара-кшетра, Шри Махаваранаси о Шри Шри Годрумадвипа варнана"
+   },
+   "about": {
+    "en": "Harihara-kṣetra, Mahāvārāṇasī and Godrumadvīpa",
+    "ru": "Харихара-кшетра, Махаваранаси и Годрумадвипа"
+   },
+   "in": "sri-navadvipa-dhama-mahatmya-parikrama-khanda",
+   "ord": 8,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-parikrama-khanda-08",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-navadvipa-dhama-mahatmya-parikrama-khanda-09",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Madhyadvīpa o Naimiṣa varṇana",
+    "ru": "Шри Мадхьядвипа о Наймиша варнана"
+   },
+   "about": {
+    "en": "Madhyadvīpa and Naimiṣa",
+    "ru": "Мадхьядвипа и Наймиша"
+   },
+   "in": "sri-navadvipa-dhama-mahatmya-parikrama-khanda",
+   "ord": 9,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-parikrama-khanda-09",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-navadvipa-dhama-mahatmya-parikrama-khanda-10",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Brāhmaṇa-puṣkara o Śrī Uccahaṭṭādi varṇana",
+    "ru": "Шри Брахмана-пушкара о Шри Уччахаттади варнана"
+   },
+   "about": {
+    "en": "Brāhmaṇa-puṣkara, Uccahaṭṭa and the order of the parikramā",
+    "ru": "Брахмана-пушкара, Уччахатта и порядок парикрамы"
+   },
+   "in": "sri-navadvipa-dhama-mahatmya-parikrama-khanda",
+   "ord": 10,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-parikrama-khanda-10",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-navadvipa-dhama-mahatmya-parikrama-khanda-11",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Śrī Koladvīpa, Śrī Samudragaḍa, Śrī Campāhaṭṭa o Śrī Jayadeva-kathā varṇanā",
+    "ru": "Шри Шри Коладвипа, Шри Самудрагара, Шри Чампахатта о Шри Джаядева-катха варнана"
+   },
+   "about": {
+    "en": "Koladvīpa, Samudragaḍa, Campāhaṭṭa and the story of Śrī Jayadeva",
+    "ru": "Коладвипа, Самудрагара, Чампахатта и повесть о Шри Джаядеве"
+   },
+   "in": "sri-navadvipa-dhama-mahatmya-parikrama-khanda",
+   "ord": 11,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-parikrama-khanda-11",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-navadvipa-dhama-mahatmya-parikrama-khanda-12",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Śrī Ṛtudvīpa, Śrī Rādhākuṇḍa varṇana",
+    "ru": "Шри Шри Ритудвипа, Шри Радхакунда варнана"
+   },
+   "about": {
+    "en": "Ṛtudvīpa and Rādhākuṇḍa",
+    "ru": "Ритудвипа и Радхакунда"
+   },
+   "in": "sri-navadvipa-dhama-mahatmya-parikrama-khanda",
+   "ord": 12,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-parikrama-khanda-12",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-navadvipa-dhama-mahatmya-parikrama-khanda-13",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Vidyānagara o Śrī Śrī Jahnudvīpa varṇana",
+    "ru": "Шри Видьянагара о Шри Шри Джахнудвипа варнана"
+   },
+   "about": {
+    "en": "Vidyānagara and Jahnudvīpa",
+    "ru": "Видьянагара и Джахнудвипа"
+   },
+   "in": "sri-navadvipa-dhama-mahatmya-parikrama-khanda",
+   "ord": 13,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-parikrama-khanda-13",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-navadvipa-dhama-mahatmya-parikrama-khanda-14",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Śrī Modadrumadvīpa, Śrī Rāma-līlā varṇana",
+    "ru": "Шри Шри Модадрумадвипа, Шри Рама-лила варнана"
+   },
+   "about": {
+    "en": "Modadrumadvīpa and the pastimes of Lord Rāma",
+    "ru": "Модадрумадвипа и лила Господа Рамы"
+   },
+   "in": "sri-navadvipa-dhama-mahatmya-parikrama-khanda",
+   "ord": 14,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-parikrama-khanda-14",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-navadvipa-dhama-mahatmya-parikrama-khanda-15",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Vaikuṇṭhapura, Śrī Rudrapura o Pulina varṇana",
+    "ru": "Шри Вайкунтхапура, Шри Рудрапура о Пулина варнана"
+   },
+   "about": {
+    "en": "Vaikuṇṭhapura, Rudrapura and Pulina",
+    "ru": "Вайкунтхапура, Рудрапура и Пулина"
+   },
+   "in": "sri-navadvipa-dhama-mahatmya-parikrama-khanda",
+   "ord": 15,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-parikrama-khanda-15",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-navadvipa-dhama-mahatmya-parikrama-khanda-16",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Bilvapakṣa o Śrī Bharadvāja-ṭilā varṇana",
+    "ru": "Шри Билвапакша о Шри Бхарадваджа-тила варнана"
+   },
+   "about": {
+    "en": "Bilvapakṣa and the hill of Bharadvāja",
+    "ru": "Билвапакша и холм Бхарадваджи"
+   },
+   "in": "sri-navadvipa-dhama-mahatmya-parikrama-khanda",
+   "ord": 16,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-parikrama-khanda-16",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-navadvipa-dhama-mahatmya-parikrama-khanda-17",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Jīva Gosvāmīra praśnottara",
+    "ru": "Шри Джива Госвамира прашноттара"
+   },
+   "about": {
+    "en": "The questions of Śrī Jīva Gosvāmī, and the answers",
+    "ru": "Вопросы Шри Дживы Госвами и ответы на них"
+   },
+   "in": "sri-navadvipa-dhama-mahatmya-parikrama-khanda",
+   "ord": 17,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-parikrama-khanda-17",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-navadvipa-dhama-mahatmya-parikrama-khanda-18",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Śrī Jīva Gosvāmīra saṁśaya-cheda o Śrī Vṛndāvana-yātrā",
+    "ru": "Шри Джива Госвамира самшая-чхеда о Шри Вриндавана-ятра"
+   },
+   "about": {
+    "en": "The doubts of Śrī Jīva Gosvāmī are cut, and he leaves for Vṛndāvana",
+    "ru": "Сомнения Шри Дживы Госвами рассечены, он уходит во Вриндаван"
+   },
+   "in": "sri-navadvipa-dhama-mahatmya-parikrama-khanda",
+   "ord": 18,
+   "lang": [
+    "bn"
+   ],
+   "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-parikrama-khanda-18",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-navadvipa-dhama-mahatmya-pramana-khanda-01",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Pramāṇa-khaṇḍa, 1",
+    "ru": "Прамана-кханда, 1"
+   },
+   "about": {
+    "en": "From the Upaniṣads",
+    "ru": "Из Упанишад"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-navadvipa-dhama-mahatmya-pramana-khanda",
+   "ord": 1,
+   "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-pramana-khanda-01",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-navadvipa-dhama-mahatmya-pramana-khanda-02",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Pramāṇa-khaṇḍa, 2",
+    "ru": "Прамана-кханда, 2"
+   },
+   "about": {
+    "en": "From the Ananta-saṁhitā and the Ūrdhvāmnāya-saṁhitā",
+    "ru": "Из «Ананта-самхиты» и «Урдхвамная-самхиты»"
+   },
+   "lang": [
+    "sa"
+   ],
+   "in": "sri-navadvipa-dhama-mahatmya-pramana-khanda",
+   "ord": 2,
+   "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-pramana-khanda-02",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-navadvipa-dhama-mahatmya-pramana-khanda-03",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Pramāṇa-khaṇḍa, 3",
+    "ru": "Прамана-кханда, 3"
+   },
+   "about": {
+    "en": "From Śrīmad-Bhāgavatam, the Purāṇas, the Mahābhārata and the Garga-saṁhitā",
+    "ru": "Из «Шримад-Бхагаватам», Пуран, «Махабхараты» и «Гарга-самхиты»"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-navadvipa-dhama-mahatmya-pramana-khanda",
+   "ord": 3,
+   "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-pramana-khanda-03",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-navadvipa-dhama-mahatmya-pramana-khanda-04",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Pramāṇa-khaṇḍa, 4",
+    "ru": "Прамана-кханда, 4"
+   },
+   "about": {
+    "en": "From the Tantras",
+    "ru": "Из Тантр"
+   },
+   "lang": [
+    "sa",
+    "bn"
+   ],
+   "in": "sri-navadvipa-dhama-mahatmya-pramana-khanda",
+   "ord": 4,
+   "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-pramana-khanda-04",
+   "open": true,
+   "text": true
+  },
+  {
+   "id": "sri-navadvipa-dhama-mahatmya-pramana-khanda-05",
+   "by": "bvt",
+   "kind": "chapter",
+   "title": {
+    "en": "Pramāṇa-khaṇḍa, 5",
+    "ru": "Прамана-кханда, 5"
+   },
+   "about": {
+    "en": "From the words of the great devotees",
+    "ru": "Из слов великих преданных"
+   },
+   "lang": [
+    "sa"
+   ],
+   "in": "sri-navadvipa-dhama-mahatmya-pramana-khanda",
+   "ord": 5,
+   "href": "/acharya-books/works/sri-navadvipa-dhama-mahatmya-pramana-khanda-05",
    "open": true,
    "text": true
   }
