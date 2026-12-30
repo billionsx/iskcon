@@ -82,7 +82,7 @@
 .b-sp-film { padding: var(--pad) 0 var(--gap); }
 .sp-reel-words { padding: 0 var(--side); max-width: calc(860px + 2 * var(--side)); margin-inline: auto; }
 .sp-reel { display: block; position: relative; overflow: hidden; margin-top: 36px; aspect-ratio: 4 / 5; background: #000; text-decoration: none; }
-.sp-reel :is(picture, img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 57% 50%; }
+.sp-reel :is(picture, img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 53% 50%; }
 .sp-reel::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(transparent, rgba(0, 0, 0, .5)); }
 .sp-reel .pill { position: absolute; z-index: 1; left: 50%; bottom: 36px; transform: translateX(-50%); white-space: nowrap; gap: 8px; padding-left: 16px; }
 .sp-reel .pill svg { width: 18px; } .sp-reel .pill .hold { display: none; }

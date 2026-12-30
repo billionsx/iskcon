@@ -87,22 +87,6 @@
    "ru": "Самадхи Шрилы Прабхупады во Вриндаване ночью"
   }
  },
- "voda": {
-  "kind": "image",
-  "w": 1920,
-  "h": 1080,
-  "focus": "57% 50%",
-  "alt": {
-   "en": "The Jaladuta on a calm ocean at sunrise, a scene from the film",
-   "ru": "«Джаладута» в спокойном океане на рассвете, кадр из фильма"
-  }
- },
- "voda-loop": {
-  "kind": "video",
-  "w": 1600,
-  "h": 900,
-  "seconds": 10
- },
  "voda-en": {
   "kind": "video",
   "w": 1280,
@@ -116,5 +100,21 @@
   "h": 720,
   "sound": true,
   "seconds": 392
+ },
+ "dawn": {
+  "kind": "image",
+  "w": 1920,
+  "h": 1080,
+  "focus": "53% 50%",
+  "alt": {
+   "en": "The Jaladuta on a calm ocean at sunrise, a scene from the film",
+   "ru": "«Джаладута» в спокойном океане на рассвете, кадр из фильма"
+  }
+ },
+ "dawn-loop": {
+  "kind": "video",
+  "w": 1600,
+  "h": 900,
+  "seconds": 10
  }
 }

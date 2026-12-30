@@ -246,11 +246,11 @@
    "ru": "Посланник воды"
   },
   "text": {
-   "en": "He gave this name to his shipboard diary. The film follows his path from Calcutta in 1896 to the pier in New York in 1965, in his own words.",
-   "ru": "Так он назвал свой корабельный дневник. Фильм проходит его путь от Калькутты 1896 года до причала Нью-Йорка в 1965-м, его собственными словами."
+   "en": "He gave this name to his shipboard diary. His path from Calcutta in 1896 to New York in 1965, in his own words.",
+   "ru": "Так он назвал свой корабельный дневник. Путь от Калькутты 1896 года до Нью-Йорка 1965-го, его собственными словами."
   },
-  "media": "voda",
-  "clip": "voda-loop",
+  "media": "dawn",
+  "clip": "dawn-loop",
   "source": "film",
   "own": {
    "play": {
