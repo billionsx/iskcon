@@ -1,0 +1,31 @@
+
+══ /ru/lineage 390 · экранов 40.1 · находок 2 · 50 с
+  мала для пальца: 1
+    mds-dasa > mds-dasa ×1 | 32x17 dāsa
+  пустота: 1
+    после «mds-pin.mds-earth > mds-pin.mds-earth» ×1 | 294 точек, дальше «dāsa»
+  помеха: картинок без снимка 0 (); с сайта не пришло 1 (/api/media 401)
+
+══ /ru/history 390 · экранов 55.4 · находок 50 · 62 с
+  снимок мягкий: 47
+    /media/t640/site/6c2bc6350aff79045af6.jpg ×1 | ab.ab-black > IMG 0.54
+    /media/t640/site/70fa72152a9167bac9a9.jpg ×1 | ab.ab-black > IMG 0.54
+    /media/t640/site/b9b483aef989555becbe.jpg ×1 | ab.ab-black > IMG 0.54
+    /media/t640/site/b2ad8c856e7c863ff083.jpg ×1 | ab.ab-black > IMG 0.54
+    /media/t640/site/73f358c3905b561a20ed.jpg ×1 | ab.ab-black > IMG 0.54
+    /media/t640/site/ab3831f51d750b84fc7a.jpg ×1 | ab.ab-black > IMG 0.54
+    /media/t640/site/90dc63e82ff2d48f3088.jpg ×1 | ab.ab-black > IMG 0.54
+    /media/t640/site/5511905e8e16eb7212b6.jpg ×1 | ab.ab-black > IMG 0.54
+    /media/t640/site/65ff59d6709e8aa49913.jpg ×1 | ab.ab-black > IMG 0.54
+    /media/t640/site/1db2d6923d4a48d06344.jpg ×1 | mds-pic > IMG 0.83
+    /media/t640/site/e72b79ddf260641716b4.jpg ×1 | mds-pic > IMG 0.91
+    /media/t640/site/dd907ea48b0d91b3b0b6.jpg ×1 | mds-pic > IMG 0.51
+    /media/t640/site/7ff574466e998f4eeaf9.jpg ×1 | mds-pic > IMG 0.91
+    /media/t640/site/07a42df2f706ced7352b.jpg ×1 | mds-pic > IMG 0.51
+    … ещё 33
+  мала для пальца: 1
+    mds-dasa > mds-dasa ×1 | 32x17 dāsa
+  пустота: 2
+    после «Через Шрилу Прабхупаду милость Гауранги Махапр» ×1 | 603 точек, дальше ««Миссия Господа Чайтаньи —»
+    после «Мадхья‑лила» ×1 | 285 точек, дальше «mds-figure.wide > IMG»
+  помеха: картинок без снимка 0 (); с сайта не пришло 1 (/api/media 401)
