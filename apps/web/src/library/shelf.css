@@ -18,5 +18,10 @@
 .bk em { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; font-style: normal; }
 .bk u { text-decoration: none; padding: 4px 12px; border-radius: 13px; background: rgba(255, 255, 255, .16); font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); white-space: nowrap; }
 @media (min-width: 1069px) { .bks { grid-template-columns: repeat(4, minmax(0, 1fr)); } .bk b, .bk > i { font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); } }
+/* У трудов без снимка высоту задают названия и сведения об издании.
+   Бенгальское название остаётся в потоке и может занимать несколько строк. */
+.bk:not(:has(img)) { aspect-ratio: auto; min-height: 100%; }
+.bk:not(:has(img)) > i { position: static; padding: 24px 24px 0; margin-bottom: auto; }
+.bk:not(:has(img))::before { inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.32), rgba(0,0,0,.76)); }
 @media (hover: hover) { .bk > img:not(.bk-back) { transition: transform .5s cubic-bezier(.4, 0, .2, 1); } .bk:hover > img:not(.bk-back) { transform: scale(1.03); } }
 @media (prefers-reduced-motion: reduce) { .bk > img { transition: none; } }
