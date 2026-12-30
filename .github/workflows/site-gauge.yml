@@ -1,0 +1,34 @@
+name: Стандарт apple.com — мерка страниц
+# Каждая страница сайта из этой ветки открывается в движке Safari на iPhone, iPad и MacBook, на двух языках. Меряется то, что видит читатель:
+# размеры и вес букв, расстояния, обрезанные слова, слова на словах, пустые экраны, краска, величина кнопок, движение. Ничего не публикует.
+on:
+  workflow_dispatch:
+    inputs:
+      runs: { description: "размер@адреса@режим; режим shots — со снимками", required: true }
+      os: { description: "ubuntu-24.04 или macos-15", default: "ubuntu-24.04" }
+      out: { description: "ветка для итога, к ней прибавится номер", default: "site-gauge-out" }
+permissions: { contents: write }
+jobs:
+  gauge:
+    runs-on: ${{ inputs.os }}
+    timeout-minutes: 25
+    strategy: { fail-fast: false, matrix: { run: "${{ fromJSON(inputs.runs) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: latest }
+      - name: Собрать сайт и раздать его тем же воркером
+        run: |
+          bun install > /dev/null; cd apps/web && bun run build > /tmp/build.log 2>&1 || { tail -30 /tmp/build.log; exit 1; }
+          mkdir -p dist/books; (bunx wrangler dev --local --local-protocol https --port 8787 > /tmp/dev.log 2>&1 &)
+          mkdir -p /tmp/g && cd /tmp/g && npm init -y > /dev/null && npm i playwright@1.57.0 sharp@0.34.5 > /dev/null 2>&1; [ "$RUNNER_OS" = Linux ] && sudo bash "$GITHUB_WORKSPACE/tools/dhama/look_fonts.sh"; npx playwright install $([ "$RUNNER_OS" = Linux ] && echo --with-deps) webkit > /tmp/pw.log 2>&1 || tail -5 /tmp/pw.log
+          for i in $(seq 1 60); do curl -sk -o /dev/null https://localhost:8787/robots.txt && break; sleep 1; done; curl -sk -o /dev/null -w "%{http_code}\n" https://localhost:8787/ru/disciples; tail -5 /tmp/dev.log
+      - name: Мерка
+        env: { RUN: "${{ matrix.run }}" }
+        run: cp tools/dhama/site-gauge.mjs /tmp/g/ && cd /tmp/g && IFS=@ read -r S P M <<< "$RUN" && EXTRAS="$GITHUB_WORKSPACE/docs/data/dhama/original-extras.json" timeout 1260 node site-gauge.mjs https://localhost:8787 "$S" out "$P" "$M" || true
+      - name: Итог
+        if: always()
+        env: { TOKEN: "${{ github.token }}", OUT: "${{ inputs.out }}-${{ strategy.job-index }}" }
+        run: |
+          case "$OUT" in site-gauge-*) ;; *) echo "ветка итога должна начинаться с site-gauge-"; exit 1;; esac
+          cd /tmp/g/out && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Мерка страниц [skip pdf]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" "HEAD:refs/heads/$OUT"
