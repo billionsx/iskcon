@@ -484,7 +484,6 @@
    "logs": [],
    "errs": [
     "Error: useAuth должен вызываться внутри <AuthProvider>",
-    "Error: useAuth должен вызываться внутри <AuthProvider>",
     "Error: useAuth должен вызываться внутри <AuthProvider>"
    ]
   }
@@ -493,9 +492,9 @@
   "__meta": {
    "href": "https://iskcon-web.ceo-5cb.workers.dev/music",
    "title": "Mahābhāva Dhāma.",
-   "bodyLen": 0,
-   "head": "",
-   "amx": false,
+   "bodyLen": 7529,
+   "head": "Книги\nШрила Прабхупада\n1 / 7\nБхагавад-гита\nкак она есть\nBhagavad-gītā·Песнь Бога\n\nЕго Божественная Милость Абхай Чаранаравинда Бхактиведанта Свами Шрила Прабхупада, Ачарья-основатель Международного об",
+   "amx": true,
    "scripts": 3,
    "gotoStatus": 200,
    "logs": [],
@@ -768,7 +767,7 @@
   "[data-amx-mini]": [
    {
     "left": 21,
-    "top": 723,
+    "top": 713,
     "width": 351,
     "height": 48,
     "fontSize": "16px",
@@ -782,7 +781,7 @@
   ".m-art": [
    {
     "left": 28,
-    "top": 729,
+    "top": 719,
     "width": 36,
     "height": 36,
     "fontSize": "16px",
@@ -796,7 +795,7 @@
   ".m-t": [
    {
     "left": 76,
-    "top": 737.5,
+    "top": 727.5,
     "width": 186,
     "height": 19,
     "fontSize": "16px",
@@ -810,7 +809,7 @@
   ".m-b": [
    {
     "left": 274,
-    "top": 727,
+    "top": 717,
     "width": 40,
     "height": 40,
     "fontSize": "16px",
@@ -822,7 +821,7 @@
    },
    {
     "left": 326,
-    "top": 727,
+    "top": 717,
     "width": 40,
     "height": 40,
     "fontSize": "16px",
@@ -836,7 +835,7 @@
   ".amx-tab": [
    {
     "left": 29.69,
-    "top": 787.7,
+    "top": 777.7,
     "width": 65.91,
     "height": 44.59,
     "fontSize": "10px",
@@ -848,7 +847,7 @@
    },
    {
     "left": 95.59,
-    "top": 787.7,
+    "top": 777.7,
     "width": 65.91,
     "height": 44.59,
     "fontSize": "10px",
@@ -860,7 +859,7 @@
    },
    {
     "left": 161.5,
-    "top": 787.7,
+    "top": 777.7,
     "width": 65.91,
     "height": 44.59,
     "fontSize": "10px",
@@ -872,7 +871,7 @@
    },
    {
     "left": 227.41,
-    "top": 787.7,
+    "top": 777.7,
     "width": 65.91,
     "height": 44.59,
     "fontSize": "10px",
@@ -886,7 +885,7 @@
   ".amx-tab span": [
    {
     "left": 45.17,
-    "top": 819.5,
+    "top": 809.5,
     "width": 34.92,
     "height": 11,
     "fontSize": "10px",
@@ -898,7 +897,7 @@
    },
    {
     "left": 108.42,
-    "top": 819.5,
+    "top": 809.5,
     "width": 40.25,
     "height": 11,
     "fontSize": "10px",
@@ -910,7 +909,7 @@
    },
    {
     "left": 170.86,
-    "top": 819.5,
+    "top": 809.5,
     "width": 47.19,
     "height": 11,
     "fontSize": "10px",
@@ -922,7 +921,7 @@
    },
    {
     "left": 232.17,
-    "top": 819.5,
+    "top": 809.5,
     "width": 56.36,
     "height": 11,
     "fontSize": "10px",
@@ -936,7 +935,7 @@
   ".amx-scir": [
    {
     "left": 310,
-    "top": 779,
+    "top": 769,
     "width": 62,
     "height": 62,
     "fontSize": "16px",
@@ -985,7 +984,7 @@
     "letterSpacing": "normal",
     "fontWeight": "400",
     "color": "rgb(255, 255, 255)",
-    "text": "Книги\nШрила Прабхупада\n1 / 7\nБхагавад-ги"
+    "text": "Книги\nШрила Прабхупада\n2 / 7\nБхагавад-ги"
    }
   ],
   ".amx-top": [
@@ -1089,7 +1088,7 @@
     "letterSpacing": "normal",
     "fontWeight": "400",
     "color": "rgb(255, 255, 255)",
-    "text": "1 / 7\nБхагавад-гита\nкак она есть\nBhagava"
+    "text": "2 / 7\nБхагавад-гита\nкак она есть\nBhagava"
    },
    {
     "left": 385,
@@ -1101,7 +1100,7 @@
     "letterSpacing": "normal",
     "fontWeight": "400",
     "color": "rgb(255, 255, 255)",
-    "text": "1 / 25\nШримад-\nБхагаватам\nЗрелый плод др"
+    "text": "2 / 25\nШримад-\nБхагаватам\nЗрелый плод др"
    },
    {
     "left": 750,
@@ -1113,7 +1112,7 @@
     "letterSpacing": "normal",
     "fontWeight": "400",
     "color": "rgb(255, 255, 255)",
-    "text": "1 / 20\nШри Чайтанья-\nчаритамрита\nНектар "
+    "text": "2 / 20\nШри Чайтанья-\nчаритамрита\nНектар "
    },
    {
     "left": 1115,
