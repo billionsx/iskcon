@@ -27,3 +27,9 @@
 Официальные источники: [Google Search Central: переезд сайта](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes), [Яндекс Вебмастер: переезд](https://www.yandex.com/support/webmaster/en/yandex-indexing/moving-site.html).
 
 Этот документ и таблица — подготовка, не переключение домена, не публикация и не подтверждение индексации.
+
+### Реализация HTTP-переадресаций между доменами
+
+По [документации Tilda](https://help.tilda.cc/redirect) редиректы в Site Settings и блок T223 не подходят для полноценного HTTP 301 со старого домена на другой домен. Поэтому не создаём иллюзию переезда через HTML/JS. Возможный механизм — [Cloudflare Bulk Redirects](https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/) или сервер переадресации, обслуживающий старый хост. Сначала проверить права, DNS proxy и сертификат обоих старых хостов; 30 декабря исходный apex отвечает 200 с заголовком x-tilda-server, www отвечает 301 на apex, а mahabhava.com возвращает cf-ray. Это не подтверждает, что старый домен уже проксируется Cloudflare. Не менять NS, DNS, почтовые записи или действующие маршруты на основании этой проверки.
+
+При включении использовать только проверенные строки реестра, точное сопоставление пути, отдельную проверку www и HTTP/HTTPS, без wildcard на главную. Формат CSV Bulk Redirects проверять по текущей [официальной спецификации](https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/reference/csv-file-format/). До переключения протестировать симуляцией правила и один согласованный URL; после переключения независимо измерить фактические HTTP-ответы.
