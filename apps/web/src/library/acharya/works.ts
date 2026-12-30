@@ -66,6 +66,8 @@ export function worksAt(path: string): { page?: WorkPage; move?: string } | null
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+/** Только пробелы русского отображаемого текста; оригинал и сохранённый перевод не меняются. */
+const keepRuPrep = (s: string, lang: string) => lang === "ru" ? s.replace(/(?<![\p{L}\p{M}])(для|при|над|под|без) (?=\S)/giu, "$1\u00a0") : s;
 /** Предлог и союз не остаются в конце строки, короткое слово с дефисом не рвётся. */
 const glue = (s: string) => esc(s).replace(/(^|[\s«(])([А-Яа-яёЁ]{1,2}|для|при|над|под|без|the|a|of|to|in|on|by) (?=\S)/gi, "$1$2\u00a0").replace(/[\p{L}\p{M}\d]+(?:-[\p{L}\p{M}\d]+)+/gu, (w) => (w.length <= 18 ? w.replace(/-/g, "\u2011") : w));
 const go = (l: Lang, href: string) => esc(nearest(l, href));
@@ -106,29 +108,29 @@ export function textHtml(t: Text, l: Lang): string {
   const sound = (la?: string, cy?: string, lang = "bn") => (cy ? `<span class="cy" lang="ru">${esc(cy)}</span>` : "") + (!la || l === "bn" ? "" : l === "hi" ? `<span class="dv" lang="${lang}-Deva">${esc(native(la, "hi"))}</span>` : `<span class="la" lang="${lang}-Latn">${esc(la)}</span>`);
   const heard = (s: string) => (l === "bn" ? "" : `<span class="read">${s}</span>`);
   const two = l === "bn" ? "" : " pair";
-  const list = (v: string[], lang: string) => `<ol class="verses">${v.map((x) => `<li lang="${lang}">${esc(x)}</li>`).join("")}</ol>`;
+  const list = (v: string[], lang: string) => `<ol class="verses">${v.map((x) => `<li lang="${lang}">${esc(keepRuPrep(x, lang))}</li>`).join("")}</ol>`;
   /* Строка с «## » это боковой заголовок издания: строфы идут дальше тем же счётом. */
   /* Абзац с «= » это сутра или стих самой книги: стоит заголовком к своему объяснению, рядом её звучание. Абзац с «~ » это двустишие автора, тоже со звучанием. */
   const prose = (t: Text, l: Lang) => {
     let n = 0; const ru = saidIn(t, l).prose, box = `<div class="prose" lang="${ru ? l : t.lang ?? "en"}">`;
     return (box + t.prose!.map((own, k) => {
       const x = /^[=~] /.test(own) || !ru ? own : ru[k]!;
-      if (/^[=~] /.test(x)) { const v = x[0] === "=", tag = v ? "h2" : "div", i = n++, cy = l === "ru" ? t.sing?.[i] : undefined; return `</div><${tag} class="side${two} sutra${v ? "" : " song"}"><span lang="bn">${esc(x.slice(2))}</span>${heard(sound(t.say?.[i], cy, v ? "sa" : "bn"))}</${tag}>${box}${ru ? `<p class="mean">${esc(ru[k]!)}</p>` : ""}`; }
-      return x.startsWith("# ") ? `<h2>${esc(x.slice(2))}</h2>` : `<p>${esc(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</p>`;
+      if (/^[=~] /.test(x)) { const v = x[0] === "=", tag = v ? "h2" : "div", i = n++, cy = l === "ru" ? t.sing?.[i] : undefined; return `</div><${tag} class="side${two} sutra${v ? "" : " song"}"><span lang="bn">${esc(x.slice(2))}</span>${heard(sound(t.say?.[i], cy, v ? "sa" : "bn"))}</${tag}>${box}${ru ? `<p class="mean">${esc(keepRuPrep(ru[k]!, l))}</p>` : ""}`; }
+      return x.startsWith("# ") ? `<h2>${esc(keepRuPrep(x.slice(2), ru ? l : t.lang ?? "en"))}</h2>` : `<p>${esc(keepRuPrep(x, ru ? l : t.lang ?? "en")).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</p>`;
     }).join("") + "</div>").split(`${box}</div>`).join("");
   };
   const pair = (bn: string[], la?: string[], cy?: string[], num?: number[], ru?: string[]) => {
     let out = "", n = 0, open = false; const end = () => { if (open) out += "</ol>"; open = false; };
     const read = (i: number) => heard(sound(la?.[i], cy?.[i]));
     bn.forEach((x, i) => {
-      if (x.startsWith("## ")) { end(); out += `<h2 class="side${two}"><span lang="bn">${esc(x.slice(3))}</span>${read(i)}</h2>${ru ? `<p class="mean side" lang="${l}">${esc(ru[i]!)}</p>` : ""}`; return; }
+      if (x.startsWith("## ")) { end(); out += `<h2 class="side${two}"><span lang="bn">${esc(x.slice(3))}</span>${read(i)}</h2>${ru ? `<p class="mean side" lang="${l}">${esc(keepRuPrep(ru[i]!, l))}</p>` : ""}`; return; }
       if (!open) { out += `<ol class="verses"${n ? ` start="${n + 1}"` : ""}>`; open = true; } n++;
-      out += `<li${num?.[i] && num[i] !== n ? ` value="${n = num[i]!}"` : ""}><div class="${two.trim()}"><span class="bn" lang="bn">${esc(x)}</span>${read(i)}</div>${ru ? `<p class="mean" lang="${l}">${glue(ru[i]!)}</p>` : ""}</li>`;
+      out += `<li${num?.[i] && num[i] !== n ? ` value="${n = num[i]!}"` : ""}><div class="${two.trim()}"><span class="bn" lang="bn">${esc(x)}</span>${read(i)}</div>${ru ? `<p class="mean" lang="${l}">${glue(keepRuPrep(ru[i]!, l))}</p>` : ""}</li>`;
     }); end(); return out;
   };
   const to = saidIn(t, l), told = to.notes;
   return (t.bn ? pair(t.bn, t.iast, l === "ru" ? t.cyr : undefined, t.num, to.v) : t.iast ? (indic(l) ? list(t.iast.map((x) => native(x, l)), l === "hi" ? "bn-Deva" : "bn") : list(t.iast, "bn-Latn")) : "") + (t.own ? (l === "ru" && t.ownRu ? list(t.ownRu, "ru") : list(t.own, "en")) : "") + (t.prose ? prose(t, l) + (to.prose ? `<details class="orig"><summary>${UI.own[l]}</summary>${prose({ ...t, proseRu: undefined, to: undefined }, l === "ru" ? "en" : l)}</details>` : "") : "") + (t.en && !(l === "ru" && t.ru) ? `<section class="other"><h2>${UI.en[l]}</h2>${list(t.en, "en")}</section>` : "")
-    + (t.notes ? `<div class="notes" lang="${told ? l : t.lang ?? "en"}">${(told ?? t.notes).map((x) => `<p>${esc(x)}</p>`).join("")}</div>` : "") + (t.source ? `<p class="from">${esc(saidOf(t.source, l))}</p>` : "");
+    + (t.notes ? `<div class="notes" lang="${told ? l : t.lang ?? "en"}">${(told ?? t.notes).map((x) => `<p>${esc(keepRuPrep(x, told ? l : t.lang ?? "en"))}</p>`).join("")}</div>` : "") + (t.source ? `<p class="from">${esc(saidOf(t.source, l))}</p>` : "");
 }
 /** Середина страницы. text — готовая разметка текста, если он стоит на самой странице. */
 export const worksHtml = (p: WorkPage, text = ""): string => (p.id ? one(BY_ID.get(p.id)!, p.lang, text) : index(p.lang));
