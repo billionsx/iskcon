@@ -53,7 +53,7 @@ import { api } from "./api";
 import { useCartCount } from "./shop/cart";
 import { getDhama } from "./dhama/dhamas";
 import { ROUTES, url, canonicalPath, ROOTS } from "./routes";
-import { dhamaPage } from "./dhama/pages";
+import { dhamaPage, isHome } from "./dhama/pages";
 import { homePath, readLang } from "./dhama/lang";
 import { HUB_TOP } from "./ui/HubHeader";
 import { ErrorBoundary } from "./ui/ErrorBoundary";
@@ -1092,7 +1092,7 @@ const RESERVED: readonly string[] = [
   function applyPath(path: string) {
     fromPop.current = true;
     const clean = (path || "/").replace(/\/+$/, "") || "/";
-    readLang();   // язык презентации читается с адреса: главная — английская, /ru — русская
+    readLang();   // язык презентации читается с адреса: dhama/langs.ts
     if (clean === "/donate") { setDonate(true); return; }   // оверлей доната — подложку не трогаем
     setDonate(false);
     setOpenCover(false);
@@ -1112,7 +1112,7 @@ const RESERVED: readonly string[] = [
       if (base) setTab(base);
     }
 
-    if (clean === ROUTES.home() || clean === ROUTES.homeRu() || dhamaPage(clean)) { setTab(HOME_TAB); setOpenCover(true); return; }
+    if (isHome(clean) || dhamaPage(clean)) { setTab(HOME_TAB); setOpenCover(true); return; }
     // ЗКН-Н005: разделы Садханы — свои адреса (Практика / Календарь / Кабинет)
     /* ЗКН-Н023 — САДХАНА: каждый инструмент в КОРНЕ (схема основателя).
      *   /sadhana /japa /story /verse /promise /progress /darshan /calendar /ekadashi /id */

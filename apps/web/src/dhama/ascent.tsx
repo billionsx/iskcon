@@ -9,7 +9,7 @@
  */
 import { easel } from "./gauge";
 import { clamp, glow, smooth, stamp, type Draw } from "./stage";
-import { english, t as word } from "./lang";
+import { t as word, tongue } from "./lang";
 import earth from "./worlds/earth.webp"; import fire from "./worlds/fire.webp"; import wheel from "./worlds/wheel.webp"; import mahar from "./worlds/mahar.webp"; import satya from "./worlds/satya.webp"; import egg from "./worlds/egg.webp"; import river from "./worlds/river.webp"; import light from "./worlds/light.webp"; import shiva from "./worlds/shiva.webp"; import vaikuntha from "./worlds/vaikuntha.webp"; import ayodhya from "./worlds/ayodhya.webp"; import dvaraka from "./worlds/dvaraka.webp"; import goloka from "./worlds/goloka.webp"; import lower from "./worlds/lower.webp";
 
 type G = CanvasRenderingContext2D; const TAU = Math.PI * 2;
@@ -43,7 +43,7 @@ let road: { key: string; rows: Row[][]; f: number; tab: Float32Array; L: number;
 /** Слова дороги. Слово владельца 28.12.2026: «Режется махамантра». На телефоне половина мантры — две строки по четыре
  *  имени, одна сменяет другую на том же месте; на широком экране вся половина видна сразу; строка рисуется один раз, тихой и зажжённой, дальше только копируется по словам. */
 function letters(g: G, A: number, B: number, lift: number, most: number, two: boolean) {
-  const key = `${A | 0}|${B | 0}|${lift | 0}|${two}|${english()}`; if (road?.key === key) return road; const halves = ROAD.map((x) => { const q = word(x).split(" "); return two ? [q.slice(0, 4), q.slice(4)] : [q]; }); const n = 160, tab = new Float32Array(n + 1); const pt = (a: number) => [A * Math.sin(a), B * Math.cos(a) - (lift * (a + EDGE)) / (2 * EDGE)]; for (let i = 1; i <= n; i++) { const [x0, y0] = pt(-EDGE + (2 * EDGE * (i - 1)) / n), [x1, y1] = pt(-EDGE + (2 * EDGE * i) / n); tab[i] = tab[i - 1] + Math.hypot(x1 - x0, y1 - y0); }
+  const key = `${A | 0}|${B | 0}|${lift | 0}|${two}|${tongue()}`; if (road?.key === key) return road; const halves = ROAD.map((x) => { const q = word(x).split(" "); return two ? [q.slice(0, 4), q.slice(4)] : [q]; }); const n = 160, tab = new Float32Array(n + 1); const pt = (a: number) => [A * Math.sin(a), B * Math.cos(a) - (lift * (a + EDGE)) / (2 * EDGE)]; for (let i = 1; i <= n; i++) { const [x0, y0] = pt(-EDGE + (2 * EDGE * (i - 1)) / n), [x1, y1] = pt(-EDGE + (2 * EDGE * i) / n); tab[i] = tab[i - 1] + Math.hypot(x1 - x0, y1 - y0); }
   const L = tab[n], face = (typeof document !== "undefined" && getComputedStyle(document.documentElement).getPropertyValue("--font-display")) || "system-ui, sans-serif", font = (f: number) => `600 ${f}px ${face}`; g.font = font(100);
   const f = Math.min(most, ...halves.flat().map((x) => (L * 0.97 * 100) / g.measureText(x.join(" ")).width)); g.font = font(f); const d = Math.min(2, window.devicePixelRatio || 1), W = 2 * A + f * 3, mid = f * 1.6 + lift, H = B + mid + f * 1.6;
   const angle = (s: number) => { let i = 1; while (i < n && tab[i] < s) i++; const k = (s - tab[i - 1]) / Math.max(1e-3, tab[i] - tab[i - 1]); return -EDGE + (2 * EDGE * (i - 1 + k)) / n; };

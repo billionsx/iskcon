@@ -13,7 +13,8 @@ import { SHELF_NAME } from "./shell";
 export interface Place { here: string; other: string; name?: string }
 const SHELF = BASE.split("/").pop()!;
 export const placeOf = (tab: string, other: string, name?: string): Place => ({ here: tab === "books" ? SHELF : `${SHELF}/${tab}`, other, name });
-const menu = ({ here, other, name }: Place, light: boolean): Menu => ({ l: LANG === "ru" ? 1 : 0, here, other, light, places: [], more: [], ...(name ? { name } : here === SHELF ? { name: SHELF_NAME } : {}) });
+const ELSE = LANG === "ru" ? "en" : "ru";
+const menu = ({ here, other, name }: Place, light: boolean): Menu => ({ l: LANG, here, tongues: { [LANG]: window.location.pathname, [ELSE]: other }, light, places: [], more: [], ...(name ? { name } : here === SHELF ? { name: SHELF_NAME } : {}) });
 
 function useLight(): boolean {
   const now = () => document.documentElement.getAttribute("data-theme") !== "dark", [light, set] = useState(now);
@@ -29,7 +30,7 @@ export function SiteBar({ place }: { place: Place }) {
     const c = wireMenu(el, {}); c.quiet(true);      // строка страницы не всплывает: разделы полки и оглавление книги всегда на экране
     return () => c.stop();
   }, [html]);
-  useEffect(() => { box.current?.querySelector(".gn-lang")?.setAttribute("href", other); }, [other, html]);
+  useEffect(() => { box.current?.querySelector(`.gn-tongue[hreflang="${ELSE}"]`)?.setAttribute("href", other); }, [other, html]);
   return <div ref={box} className="lib-site" />;
 }
 

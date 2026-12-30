@@ -18,6 +18,8 @@ export function check(): string[] {
   }
   for (const w of WORKS) if (w.in && !ids.has(w.in)) bad.push(`${w.id}: нет сборника «${w.in}»`);
   const T = texts as Record<string, Text>; for (const w of WORKS) if (!!w.text !== !!(T[w.id]?.bn ?? T[w.id]?.iast ?? T[w.id]?.own ?? T[w.id]?.en ?? T[w.id]?.prose)) bad.push(`${w.id}: текст и отметка о нём расходятся`); for (const k of Object.keys(T)) if (!ids.has(k)) bad.push(`${k}: текст без записи в списке`);
+  for (const [k, t] of Object.entries(T)) if (t.ownRu && t.ownRu.length !== t.own?.length) bad.push(`${k}: слова на двух языках не поровну`);
+  for (const [k, t] of Object.entries(T)) if ((t.ru && t.ru.length !== (t.bn ?? t.iast)?.length) || (t.proseRu && t.proseRu.length !== t.prose?.length) || (t.notesRu && t.notesRu.length !== t.notes?.length)) bad.push(`${k}: русский текст и подлинник не поровну`);
   for (const [k, t] of Object.entries(T)) if ([t.say, t.sing].some((v) => v && v.length !== t.prose?.filter((x) => /^[=~] /.test(x)).length)) bad.push(`${k}: сутр и их звучания не поровну`);
   for (const [k, t] of Object.entries(T)) if (t.bn && ((t.iast && t.bn.length !== t.iast.length) || (t.cyr && t.bn.length !== t.cyr.length))) bad.push(`${k}: строф бенгальским письмом и в передаче не поровну`);
   return bad;
@@ -29,7 +31,7 @@ export function build(root: string, out: string | null): void {
   const css = named("css", ["../../dhama/standard.css", "../../dhama/menu/menu.css", "works.css"].map(src).join("\n")), js = named("js", src("../../dhama/menu/menu.client.js").replace(/^export /gm, "") + "\n" + src("works.client.js"));
   for (const [k, v] of Object.entries(texts)) put(`works-shell/t/${k}.json`, JSON.stringify(v));
   for (const l of ["en", "ru"] as const) {
-    const menu: Menu = { l: l === "ru" ? 1 : 0, here: "acharya-books/works", other: MARK.other };
+    const menu: Menu = { l, here: "acharya-books/works", tongues: { en: MARK.goEn, ru: MARK.goRu } };
     put(`works-shell/${l}.html`, `<!doctype html>
 <html lang="${l}">
 <head>
@@ -37,7 +39,7 @@ export function build(root: string, out: string | null): void {
 <title>${MARK.title}</title><meta name="description" content="${MARK.about}">
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="theme-color" content="#000000">
 <link rel="canonical" href="${MARK.url}"><link rel="alternate" hreflang="en" href="${MARK.en}"><link rel="alternate" hreflang="ru" href="${MARK.ru}"><link rel="alternate" hreflang="x-default" href="${MARK.en}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Mahābhāva Dhāma"><meta property="og:title" content="${MARK.title}"><meta property="og:description" content="${MARK.about}"><meta property="og:url" content="${MARK.url}"><meta name="twitter:card" content="summary">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mahābhāva Dhāma"><meta property="og:title" content="${MARK.title}"><meta property="og:description" content="${MARK.about}"><meta property="og:url" content="${MARK.url}"><meta property="og:locale" content="${l === "ru" ? "ru_RU" : "en_US"}"><meta property="og:image" content="${MARK.image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="${css}">
 </head>
 <body class="dhs">

@@ -27,7 +27,10 @@ import { CHAPTERS } from "./menu/menu";
 import { DHAMA_PARTS } from "./pages";
 import { Numbers } from "./numbers";
 import { Vision, flatDraws, rehearseScenes, type VisionFx, type VisionPart } from "./visions";
-import { english, pageNow, setLang, t, tr, useLang, usePage, inRussian, type Page } from "./lang";
+import { english, pageNow, phrase, setLang, t, tongue, tr, useLang, usePage, inRussian, type Lang, type Page } from "./lang";
+import { LANGS } from "./langs";
+/** Каким письмом стоит подлинник на странице каждого языка. */
+const LETTERS = { en: "bn-Latn", ru: "bn-Cyrl", hi: "bn-Deva", bn: "bn" } as const;
 import { Aside as Beside, BeyondCards, Enter, Opening, type Beyond, type Card } from "./beyond";
 import { warmFlora } from "./flora"; import { studio, warmShades } from "./shade"; import { PLATES } from "./plates"; import { warmBrushes } from "./brushes";
 import { drawPath, BhaktiPath } from "./path";
@@ -373,7 +376,7 @@ function Prophecy({ s }: { s: Extract<Scene, { t: "prophecy" }> }) {
         <small>{typo("Огни: города с храмами и центрами ИСККОН")}</small>
         <figure className="mds-steps">
           <div {...at(0)}>
-            <p lang={english() ? "bn-Latn" : "bn-Cyrl"} style={VERSE}>{s.translit.split("\n").map((x, k) => <span key={k}>{x}</span>)}</p>
+            <p lang={LETTERS[tongue()]} style={VERSE}>{s.translit.split("\n").map((x, k) => <span key={k}>{x}</span>)}</p>
             <blockquote style={VERSE}>{typo(quoted(s.verse))}</blockquote>
             <Sign text={s.source} />
           </div>
@@ -418,7 +421,7 @@ function Road({ s }: { s: Extract<Scene, { t: "road" }> }) {
       <h2 className="mds-headline mds-reveal">{say(typo(s.title))}</h2>
       <ul className="mds-road">{s.stops.map((x, k) => (
         <li key={k} className="mds-reveal" style={vars({ "--d": `${k * 120}ms`, "--ar": ratioOf(x.poster ?? x.src, 9 / 16) })}>
-          <button type="button" aria-label={`${english() ? (x.kind === "video" ? "Watch" : "Open photo") : x.kind === "video" ? "Смотреть" : "Открыть фото"}: ${x.place}, ${x.when}`} onClick={() => setOpen(k)} style={vars({ "--ar": ratioOf(x.poster ?? x.src, 9 / 16) })}>
+          <button type="button" aria-label={`${x.kind === "video" ? phrase("Watch", "Смотреть") : phrase("Open photo", "Открыть фото")}: ${x.place}, ${x.when}`} onClick={() => setOpen(k)} style={vars({ "--ar": ratioOf(x.poster ?? x.src, 9 / 16) })}>
             <Pic src={x.poster ?? x.src} sizes="(min-width: 760px) 33vw, 100vw" />
             {x.kind === "video" && <Loop src={x.src} />}
             {x.kind === "video" && <span className="mds-tile-time"><PlayGlyph />{clock(x.dur)}</span>}
@@ -460,7 +463,7 @@ function RosterList({ g, onOpen }: { g: RosterGroup; onOpen?: (id: string) => vo
             : <span>{typo(it.name)}</span>}</li>
         ))}
       </ul>
-      {!all && <button type="button" className="mds-more mds-more-quiet" onClick={() => setAll(true)}>{english() ? "Show all" : "Показать все"} {g.items.length}</button>}
+      {!all && <button type="button" className="mds-more mds-more-quiet" onClick={() => setAll(true)}>{phrase("Show all {0}", "Показать все {0}", g.items.length)}</button>}
     </div>
   );
 }
@@ -482,7 +485,7 @@ function Sign({ text, gloss }: { text: string; gloss?: Proof["gloss"] }) {
   if (english()) return <figcaption className="mds-src">{t(text).split("||").map((x, i) => { const q = x.split("|"), by = q.filter((y) => y[0] === "~"), [first, ...rest] = q.filter((y) => y[0] !== "~"); return <span key={i}><cite>{say(typo(first))}</cite>{rest.length > 0 && <i>{typo(rest.reduce((a, y) => a + (/^\d/.test(y) ? "\u00a0" : ", ") + y))}</i>}{by.map((y, k) => <small key={k}>{typo(y.slice(1))}</small>)}</span>; })}</figcaption>;
   return (
     <>
-      {gloss && <dl className="mds-gloss"><dt lang={english() ? "bn-Latn" : "bn-Cyrl"}>{typo(gloss.term)}</dt><dd>{typo(gloss.mean)}</dd></dl>}
+      {gloss && <dl className="mds-gloss"><dt lang={LETTERS[tongue()]}>{typo(gloss.term)}</dt><dd>{typo(gloss.mean)}</dd></dl>}
       <figcaption className="mds-src">{text.replace(/ · (?=«)/g, ", ").split(/\s+·\s+/).map((x, i) => {
         if (/^(?:перевод|наш перевод|комментарий|объяснение)/i.test(x)) return <small key={i}>{typo(x.slice(0, 1).toLocaleUpperCase("ru") + x.slice(1))}</small>;
         const [y, by] = x.split(/,? (?=(?:комментарий|объяснение) )/); const m = y.match(/^(«[^»]+»|[^,«]+?)(?:,? (?=«)|, )([\s\S]+)$/);
@@ -576,13 +579,13 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
   const lang = useLang(), page = pageNow(); const { scenes, hero, lead, visits, extras } = useMemo(() => tr(inRussian(() => build(blocks, page))), [blocks, lang, page]); const near = page === "movement" ? extras.plot?.beside : undefined, part = DHAMA_PARTS.findIndex((x) => x.slug === page) + 1, sub = !!near || part > 0;
   /* язык меняется на том же месте страницы: запоминаем сцену под глазами и долю её высоты, после смены слов возвращаемся туда же */
   const seat = useRef<{ i: number; f: number; by: string; d: number } | null>(null); const mark = (n: Element) => n.getAttribute("data-part") ?? n.querySelector("img")?.getAttribute("src") ?? "";   // на двух языках блоков бывает поровну не всегда: место узнаём по снимку или по номеру части
-  const swap = () => {
+  const swap = (to: Lang) => {
     const el = root.current, all = [...(el?.querySelector(".mds-main")?.children ?? [])]; const i = all.findIndex((n) => n.getBoundingClientRect().bottom > 80);
     if (el && el.scrollTop > el.clientHeight * 0.6 && i >= 0) { const r = all[i].getBoundingClientRect(); let d = 0; while (d < i && !mark(all[i - d])) d++; seat.current = { i, f: (80 - r.top) / Math.max(1, r.height), by: mark(all[i - d]), d }; } else seat.current = null;
-    setLang(english() ? "ru" : "en");
+    setLang(to);
   };
   useLayoutEffect(() => {
-    document.documentElement.lang = lang === "en" ? "en" : "ru"; const el = root.current, at = seat.current; if (!el || !at || lang === "wait") return; seat.current = null;
+    document.documentElement.lang = lang === "wait" ? "" : LANGS[lang].tag; const el = root.current, at = seat.current; if (!el || !at || lang === "wait") return; seat.current = null;
     const land = () => { const all = [...(el.querySelector(".mds-main")?.children ?? [])], k = at.by ? all.findIndex((x) => mark(x) === at.by) : -1; const n = k < 0 ? all[at.i] : all[k + at.d]; if (!n) return; const r = n.getBoundingClientRect(); el.scrollTop += r.top + r.height * at.f - 80; };
     let free = false; const stop = () => { free = true; }; el.addEventListener("wheel", stop, { once: true, passive: true }); el.addEventListener("touchstart", stop, { once: true, passive: true });
     land(); requestAnimationFrame(land); const late = [120, 300, 600, 1000, 1600].map((ms) => setTimeout(() => { if (!free) land(); }, ms)); return () => { late.forEach(clearTimeout); el.removeEventListener("wheel", stop); el.removeEventListener("touchstart", stop); };

@@ -14,6 +14,7 @@
  * Хардкод `${ORIGIN}/...` в компонентах запрещён (линтер роняет сборку).
  */
 import { DHAMA_SLUGS } from "./dhama/pages";
+import { LANG_LIST, at, langsOf } from "./dhama/langs";
 
 /* ЗКН-Н087 — ДОМЕН ЖИВЁТ В РЕЕСТРЕ, ПЕРЕЕЗД = ОДНА СТРОКА.
  *
@@ -101,10 +102,7 @@ export const isServiceHost = (host: string): boolean => host.endsWith(".workers.
  */
 export const ROUTES = {
   home: () => "/",
-  /** Главная — английская, та же страница по-русски живёт на своём адресе (слово владельца 28.12.2026). */
-  homeRu: () => "/ru",
-  /** Семь частей презентации и рассказ о Шриле Прабхупаде и ИСККОН, каждый на своей странице (слово владельца 29.12.2026): dhama/pages.ts. */
-  part: (slug: string, ru = false) => `${ru ? "/ru" : ""}/${slug}`,
+  /* Главная — английская, на других языках она живёт на /ru, /hi, /bn; страницы презентации — dhama/pages.ts, их адреса на языках — dhama/langs.ts. */
 
   // ── API-адреса, уходящие НАРУЖУ (в консоли OAuth-провайдеров) ──
   // Redirect URI регистрируется у Apple/Google/Яндекс/VK буквально: смена пути
@@ -191,7 +189,7 @@ export const ROOTS = [
   // разделы
   "iskcon", "krishna", "gauranga",
   // служебные
-  "search", "favorites", "notes", "cart", "donate", "feed", "map", "admin", "my", "persona", "gauranga-book", "book-pages", "disciples", "disciples-pages", "app", ...DHAMA_SLUGS,
+  "search", "favorites", "notes", "cart", "donate", "feed", "map", "admin", "my", "persona", "gauranga-book", "book-pages", "disciples", "disciples-pages", "app", ...DHAMA_SLUGS, ...LANG_LIST,
 ] as const;
 
 /** ЗКН-Н023 §6: старый адрес → новый. Ломать чужую ссылку = ломать обещание. */
@@ -268,7 +266,7 @@ export function url(path: string): string {
 /** Все канонические пути — для аудита живости ссылок (tools/links-audit.py). */
 export function allCanonicalPaths(): string[] {
   return [
-    ROUTES.home(), ROUTES.homeRu(), ...DHAMA_SLUGS.flatMap((x) => [ROUTES.part(x), ROUTES.part(x, true)]), ROUTES.practice(), ROUTES.calendar(), ROUTES.account(),
+    ...["", ...DHAMA_SLUGS].flatMap((x) => langsOf(x).map((l) => at(l, x))), ROUTES.practice(), ROUTES.calendar(), ROUTES.account(),
     ROUTES.dhana(), ROUTES.books(), ROUTES.katha(), ROUTES.bhajans(), ROUTES.kirtans(),
     ROUTES.prasad(), ROUTES.dhama(), ROUTES.iskcon(),
     ROUTES.krishna(), ROUTES.gauranga(), ROUTES.cookbook(),

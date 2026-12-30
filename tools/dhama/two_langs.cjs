@@ -12,13 +12,14 @@ const fs = require("fs"), path = require("path"), ROOT = path.resolve(__dirname,
 const ts = ((c) => { for (const p of c) { try { return require(p); } catch { /* следующий */ } } throw new Error("нет typescript"); })([ROOT + "/apps/web/node_modules/typescript", ROOT + "/node_modules/typescript", "typescript", "/opt/node22/lib/node_modules/typescript"]);
 const RU = /[А-Яа-яЁё]/, js = (f) => ts.transpileModule(fs.readFileSync(D + f, "utf8"), { compilerOptions: { jsx: 2, module: 1, target: 9 } }).outputText;
 const load = (code, req) => { const m = { exports: {} }; new Function("module", "exports", "require", code)(m, m.exports, req); return m.exports; };
-const EN = JSON.parse(fs.readFileSync(D + "en.json", "utf8"));
-const PG = load(js("pages.ts"), () => ({})), MENU = load(js("menu/menu.ts"), () => PG);
-const set = (en) => {
-  global.location = { pathname: en ? "/" : "/ru", search: "", hash: "" }; global.history = { state: null, replaceState() {} }; global.localStorage = undefined;
-  const lang = load(js("lang.ts"), (n) => (n.includes("en.json") ? { __esModule: true, default: EN } : n.includes("pages") ? PG : { useSyncExternalStore: () => "ru" }));
-  const canon = load(js("canon.ts"), (n) => (n.includes("lang") ? lang : {})); const any = new Proxy({}, { get: () => () => 1 });
-  const show = load(js("MahabhavaShow.tsx") + "\nexports.build=build;", (n) => (n.includes("canon") ? canon : n.includes("/lang") ? lang : n.includes("/pages") ? PG : n.includes("menu/menu") && !n.includes("client") ? MENU : any)); lang.readLang(); return { lang, canon, show };
+const json = (f) => JSON.parse(fs.readFileSync(D + f, "utf8")), EN = json("en.json"), DICT = { en: EN, hi: json("hi.json"), bn: json("bn.json") };
+/* langs.ts читается как есть, кроме одного: здесь страницы хинди и бенгали открыты все, чтобы сверить их до выхода */
+const LS = load(js("langs.ts"), (n) => json(n.replace("./", ""))), PG = load(js("pages.ts"), () => LS), MENU = load(js("menu/menu.ts"), (n) => (n.includes("langs") ? LS : PG)), TYPE = load(js("type.ts"), () => ({}));
+const set = (l) => {
+  if (l === true || l === false) l = l ? "en" : "ru"; global.location = { pathname: LS.at(l), search: "", hash: "" }; global.history = { state: null, replaceState() {} }; global.localStorage = undefined;
+  const lang = load(js("lang.ts"), (n) => (/(en|hi|bn)\.json/.test(n) ? { __esModule: true, default: DICT[/(en|hi|bn)\.json/.exec(n)[1]] } : n.includes("langs") ? { ...LS, isOpen: () => true } : n.includes("pages") ? PG : { useSyncExternalStore: () => "ru" }));
+  const canon = load(js("canon.ts"), (n) => (n.includes("lang") ? lang : n.includes("type") ? TYPE : {})); const any = new Proxy({}, { get: () => () => 1 });
+  const show = load(js("MahabhavaShow.tsx") + "\nexports.build=build;", (n) => (n.includes("canon") ? canon : n.includes("/langs") ? LS : n.includes("/lang") ? lang : n.includes("/pages") ? PG : n.includes("menu/menu") && !n.includes("client") ? MENU : any)); lang.readLang(); return { lang, canon, show };
 };
 /** На экране всегда одна надпись («Косяк», владелец, 29.12.2026: титул лежал поверх стиха). Смена слов проигрывается с рваными кадрами и прыжками прокрутки. */
 function oneWord() {
@@ -59,13 +60,15 @@ function oneWord() {
     if (!fs.existsSync(D + f)) continue; const text = fs.readFileSync(D + f, "utf8"), sf = ts.createSourceFile(f, text, 99, true, f.endsWith("x") ? 4 : 3);
     const go = (nd) => {
       if ((ts.isStringLiteral(nd) || ts.isNoSubstitutionTemplateLiteral(nd) || ts.isJsxText(nd)) && RU.test(nd.text)) {
-        let p = nd, ok = false; for (let i = 0; i < 9 && p; i++, p = p.parent) if (/english\(\)|\ben:|lang === "en"/.test(p.getText?.().slice(0, 1400) ?? "")) { ok = true; break; }
+        let p = nd, ok = false; for (let i = 0; i < 9 && p; i++, p = p.parent) if (/english\(\)|\bphrase\(|\ben:|lang === "en"/.test(p.getText?.().slice(0, 1400) ?? "")) { ok = true; break; }
+        const row = nd.parent; if (ts.isArrayLiteralExpression(row) && row.elements[1] === nd && ts.isStringLiteral(row.elements[0]) && !RU.test(row.elements[0].text)) ok = true;   // [английское, русское]
         const q = flat(nd.text); k++; if (!ok && !(q in EN) && !(flat(canon.own(q)) in EN) && !(flat(canon.canon(q)) in EN)) ODD.push(`${f}:${sf.getLineAndCharacterOfPosition(nd.getStart()).line + 1}: ${q.slice(0, 90)}`);
       }
       ts.forEachChild(nd, go);
     }; go(sf);
   }
   console.log(`русских надписей в коде ${k}`); bad.push(...ODD.filter((x) => !KNOWN.some((r) => r.test(x))).map((x) => "надпись в коде без английской: " + x));
+  if (live) bad.push(...await tongues(live));
   if (bad.length) { bad.forEach((x) => console.log("::error::" + x)); console.log(`ДВА ЯЗЫКА: разошлось ${bad.length}`); process.exit(1); } console.log("ДВА ЯЗЫКА: одно и то же");
 })();
 /**
@@ -105,6 +108,21 @@ function short(a) {
   if (names !== "śraddhā, sādhu-saṅga, bhajana-kriyā, anartha-nivṛtti, niṣṭhā, ruci, āsakti, bhāva, prema, sneha, māna, praṇaya, rāga, anurāga, bhāva, mahābhāva, mahābhāva") out.push("в лиане бхакти пропущена или сместилась ступень: " + names);
   for (const [t, fx] of [["prophecy"], ["vision", "hill"], ["path"]]) if (!a.home.some((s) => s.t === t && (!fx || s.fx === fx))) out.push(`на главной нет сцены, которую владелец хвалил: ${fx ?? t}`);
   return out;
+}
+/** Хинди и бенгали. Словари hi.json и bn.json держат те же русские строки, что en.json. Чего в них нет, то на открытой странице останавливает выкладку, на ещё закрытой
+ *  только считается. Полный список недостающего с английскими словами: node tools/dhama/two_langs.cjs файл --tongues папка */
+async function tongues(live) {
+  const out = [], to = process.argv.indexOf("--tongues"), en = set("en"); await new Promise((r) => setTimeout(r, 20)); const skip = new Set(["src", "poster", "id", "img", "images", "link", "t", "fx", "look", "kind", "mark", "key", "ar", "slug", "href", "url", "by", "as"]);
+  const blocks = (live.page ?? live.item ?? live).blocks ?? live.blocks, pages = ["", ...PG.DHAMA_SLUGS], all = (x) => pages.map((p) => [p, x.lang.inRussian(() => x.show.build(structuredClone(blocks), p))]);
+  const words = (v, k, f) => { if (typeof v === "string") { if (!skip.has(k) && v.trim()) f(v); } else if (Array.isArray(v)) v.forEach((y) => words(y, k, f)); else if (v && typeof v === "object") for (const q in v) words(v[q], q, f); };
+  for (const l of ["hi", "bn"]) {
+    const x = set(l), lack = new Map(); await new Promise((r) => setTimeout(r, 20));
+    for (const [p, { scenes, lead, extras }] of all(x)) words([scenes, lead, ["eyebrow", "slogan", "visitors", "icons"].map((k) => extras[k])], "", (s) => { const y = x.canon.typo(x.canon.own(s)); if (RU.test(y) || (/[āīūṛṝṅñṭḍṇśṣḥṁ]/i.test(y.replace(/dāsa/g, "")) && !/[\u0900-\u09ff]/.test(y))) (lack.get(s) ?? lack.set(s, new Set()).get(s)).add(p); });
+    const shown = [...lack].filter(([, ps]) => [...ps].some((p) => LS.isOpen(l, p)));
+    out.push(...shown.map(([s, ps]) => `нет слов на языке ${l} (${[...ps].map((p) => "/" + p).join(", ")}): ${s.slice(0, 100)}`)); console.log(`${l}: не переведено ${lack.size}, из них на открытых страницах ${shown.length}`);
+    if (to > 0) { const e = set("en"); await new Promise((r) => setTimeout(r, 20)); fs.writeFileSync(path.join(process.argv[to + 1], `lack.${l}.json`), JSON.stringify([...lack].map(([ru, ps]) => ({ ru, en: e.canon.own(ru), pages: [...ps] })), null, 1)); }
+  }
+  void en; return out;
 }
 const ODD = [];
 /** Русские слова, которых читатель не видит: по ним код узнаёт место в тексте базы. */
