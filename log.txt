@@ -1,0 +1,35 @@
+
+══ /ru/srila-prabhupada 390 · экранов 29.8 · находок 16 · 36 с
+  буквы вне таблицы: 4
+    b-sp-twelve > DT 97.5/97.5 -4.3875 ×4 | 100+
+    b-sp-twelve > DT 51.48/51.48 -2.3166 ×1 | 55 314 000
+    b-sp-never > sp-big 66.300003/64.974007 -2.9835 ×1 | «Я никогда не умру.
+    b-sp-life > H3 93.600006/93.600006 -4.212 ×1 | 1965
+  слова на словах: 2
+    b-sp-lands > B ×6 | Сан‑Франциско + Москва
+    b-sp-lands > SPAN ×6 | Парк Золотые Ворота, февраль 1967 + Красная площадь, июнь 1971
+  предлог в конце строки: 2
+    b-sp-seven > sp-aim ×3 | Систематически распространять / в массах духовное знание / и обучать людей методам / духовной практики, чтобы 
+    b-sp-life > P ×1 | В 13:30 «Джаладута» отошла от причала, / миновала Ботанический сад и до / 23 часов стояла посреди реки.
+  снимок мягкий: 5
+    /media/persona/prabhupada/jagannath-960.webp ×1 | b-sp-lands > IMG 0.72
+    /media/persona/prabhupada/moscow-960.webp ×1 | b-sp-lands > IMG 0.72
+    /media/persona/prabhupada/schiphol-960.webp ×1 | b-sp-lands > IMG 0.72
+    /media/persona/prabhupada/walk-960.webp ×1 | b-sp-lands > IMG 0.72
+    /media/persona/prabhupada/samadhi-960.webp ×1 | sp-samadhi > IMG 0.78
+  пустота: 3
+    после «Его Божественная Милость Абхай Чаранаравинда Б» ×1 | 1035 точек, дальше «Скамейка в парке Нью‑Йорка, 1965 год»
+    после «Семь целей ИСККОН, июль 1966 года» ×1 | 3436 точек, дальше «b-sp-lands > PICTURE»
+    после «Четырнадцать раз вокруг Земли» ×1 | 315 точек, дальше ««В час ночи, когда все засыпали и воцарялась т»
+
+══ /ru/jagannatha-das-babaji 390 · экранов 17.4 · находок 4 · 20 с
+  нет поля у края: 3
+    b-jd-dance > SPAN ×3 | nitāi ki nāma eneche re
+    b-jd-dance > dim ×2 | «О, что за Имя
+    b-jd-dance > EM ×2 | принёс Нитай
+  снимок мягкий: 1
+    /media/persona/jagannatha-dasa-babaji/gaurakisora-640.webp ×1 | b-jd-line > IMG 0.90
+
+══ /ru/disciples 390 · экранов 7.8 · находок 1 · 11 с
+  буквы вне таблицы: 1
+     > B 17/25 0 ×14 | ближайший body/mhead/msmall: 1953
