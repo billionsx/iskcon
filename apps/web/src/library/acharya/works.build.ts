@@ -33,7 +33,7 @@ export function build(root: string, out: string | null): void {
   const gone = [...missing(WORKS), ...unsaid([...WORKS.flatMap((w) => [w.part, w.source, w.note, w.date]), ...Object.values(texts as Record<string, Text>).map((t) => t.source)].filter((p) => p !== undefined)).map((x) => `source.json: «${x}»`)]; if (gone.length) console.log(`Труды ачарьев, хинди и бенгали: пояснений без перевода ${gone.length}\n  ${gone.slice(0, 6).join("\n  ")}`);
   const put = (f: string, s: string) => { const to = join(out, f); mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, s); return "/" + f; }, src = (f: string) => readFileSync(join(root, f), "utf8");
   const named = (ext: string, s: string) => put(`assets/works-${createHash("sha256").update(s).digest("hex").slice(0, 10)}.${ext}`, s);
-  const css = named("css", ["../../dhama/standard.css", "../../dhama/menu/menu.css", "works.css"].map(src).join("\n")), js = named("js", src("../../dhama/menu/menu.client.js").replace(/^export /gm, "") + "\n" + src("works.client.js"));
+  const css = named("css", ["../../dhama/standard.css", "../../dhama/menu/menu.css", "works.css"].map(src).join("\n")), js = named("js", src("../../dhama/menu/menu.client.js").replace(/^export /gm, "") + "\nwireMenu(document.body, {}); wireFoot(document.body, {});\n" + src("works.client.js"));
   for (const [k, v] of Object.entries(texts)) put(`works-shell/t/${k}.json`, JSON.stringify(v));
   const ALL = langsOf("acharya-books/works"); for (const l of ALL) {
     const menu: Menu = { l, here: "acharya-books/works", tongues: Object.fromEntries(ALL.map((x) => [x, goTo(x)])) };
