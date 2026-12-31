@@ -1,21 +1,26 @@
-"""Bibliographic catalog. Offline only; never fetches media or grants rights."""
+"""Offline bibliography, not a count of original films and not permission to play."""
 import csv
 import datetime as dt
+import io
 import json
 import re
+import sys
 from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 
 ROOT = Path(__file__).resolve().parent
-
+FIELDS = "title|speaker|about|date|date_to|precision|place|language|kind|topic|duration|moments|author|owner|owner_evidence|url|other_urls|quality|color|sound|license|open_for_public|notes".split("|")
+FILES = ("A-vani-itv.psv", "D-archives-yt.psv", "D-clips.psv")
+KINDS = set("lecture walk conversation festival arrival kirtan installation documentary news tv compilation raw other".split())
+# A catalogue page describing a box of films is not a video identity.
+BOX = "https://exoticindia.com/product/audiovideo/iskcon-cinema-classics-early-films-of-hare-krishna-movement-1974-1986-set-of-two-dvds-video-icp077"
 
 def rows(name):
     with (ROOT / name).open(encoding="utf-8", newline="") as f:
         for i, row in enumerate(csv.DictReader(f, delimiter="|"), 2):
             assert None not in row and None not in row.values(), (name, i)
             yield f"{name}:{i}", row
-
 
 def key(url):
     p = urlsplit(url)
@@ -29,95 +34,140 @@ def key(url):
     assert p.scheme in ("https", "http") and host
     return host + p.path + ("?" + p.query if p.query else "")
 
-
 def date(s):
     if not s:
         return
     assert re.fullmatch(r"\d{4}(?:-\d{2}(?:-\d{2})?)?", s), s
-    dt.date.fromisoformat(s + {4: "-01-01", 7: "-01", 10: ""}[len(s)])
+    dt.date.fromisoformat(s + {4:"-01-01",7:"-01",10:""}[len(s)])
 
+def uniq(values):
+    return sorted(set(filter(None, values)))
 
 def agree(values):
-    v = sorted(set(filter(None, values)), key=lambda s: (len(s), s))
-    if v and all(s == v[0] for s in v):
-        return v[0]
+    v = uniq(values)
+    return v[0] if len(v) == 1 else ""
+
+def urls(value):
+    return re.findall(r"https?://[^\s;]+", value)
+
+def topic(title):
+    # Expand only an explicit book/chapter/verse reference from a catalogue title.
+    m = re.search(r"\b(?:lecture on|talk on)\s+(?:BG|Bhagavad-g[iī]t[aā])\s+(\d+)\.(\d+(?:[-–]\d+)?)\b", title, re.I)
+    if m:
+        return f"Bhagavad-gītā, chapter {m[1]}, verse {m[2]}"
+    m = re.search(r"\b(?:lecture on|talk on)\s+(?:SB|Srimad Bhagavatam|Śrīmad-Bhāgavatam)\s+(\d+)\.(\d+)\.(\d+(?:[-–]\d+)?)\b", title, re.I)
+    if m:
+        return f"Śrīmad-Bhāgavatam, canto {m[1]}, chapter {m[2]}, verse {m[3]}"
+    m = re.search(r"\bLecture on CC (Adi|Madhya|Antya)-lila (\d+)\.(\d+(?:[-–]\d+)?)\b", title, re.I)
+    if m:
+        part = {"adi":"Ādi","madhya":"Madhya","antya":"Antya"}[m[1].lower()]
+        return f"Śrī Caitanya-caritāmṛta, {part}-līlā, chapter {m[2]}, verse {m[3]}"
     return ""
 
-
-def main():
+def consolidate():
     grouped = defaultdict(list)
-    primary = {}
-    for name in ("A-vani-itv.psv", "D-archives-yt.psv", "D-clips.psv"):
+    known = []
+    by_url = defaultdict(set)
+    for name in FILES:
         for ref, r in rows(name):
             if name == "D-clips.psv":
-                r = dict(title=r["title"], url=r["youtube url"],
-                         date=r["date"], place=r["place"], precision="day" if r["date"] else "unknown",
-                         kind="other", notes="Source recording: " + r["source lecture"])
+                r = dict(title=r["title"],url=r["youtube url"],date=r["date"],place=r["place"],
+                         precision="day" if r["date"] else "unknown",kind="other",
+                         notes="Source recording: "+r["source lecture"],source_lecture=r["source lecture"])
             date(r.get("date"))
             date(r.get("date_to"))
             k = key(r["url"])
-            primary[k] = True
-            grouped[k].append((ref, r))
-    # Exact Vimeo IDs are duplicates of the same listing, not another film.
-    with (ROOT / "vanimedia.psv").open() as file:
-        for i, line in enumerate(file, 1):
-            v, title = line.rstrip("\n").split("|", 1)
+            by_url[k].add(r["title"])
+            # Keep 8 named films distinct; the shared URL is bibliographic evidence.
+            if r["url"] == BOX:
+                k += "#" + r["title"]
+            grouped[k].append((ref,r))
+            known.append(ref)
+    # Catalogue entries with same direct ID can be joined; shared non-video page
+    # with multiple titles must be explicitly handled, never silently merged.
+    for k, titles in by_url.items():
+        assert len(titles) == 1 or k.startswith(("vimeo-", "youtube-")) or k == key(BOX), (k,titles)
+    with (ROOT / "vanimedia.psv").open(encoding="utf-8") as f:
+        for i,line in enumerate(f,1):
+            v,title = line.rstrip("\n").split("|",1)
             assert v.isdigit()
             url = "https://vimeo.com/" + v
-            grouped[key(url)].append((f"vanimedia.psv:{i}", dict(title=title, url=url)))
-    # Explicit cross-listing from the same Vanimedia series only. Multipart,
-    # clips and other uploads remain separate records pending human inspection.
-    candidate = []
+            ref = f"vanimedia.psv:{i}"
+            grouped[key(url)].append((ref,dict(title=title,url=url)))
+            known.append(ref)
+    # Explicit cross-listings from the same collection: only one exact Vimeo ID.
+    # Different URLs alone do not identify different films, nor prove identity.
+    links = []
     for k, entries in list(grouped.items()):
-        for ref, r in entries:
+        for ref,r in entries:
             if not ref.startswith("D-archives"):
                 continue
-            urls = re.findall(r"https?://[^\s;]+", r.get("other_urls", ""))
-            matches = [key(u) for u in urls if re.fullmatch(r"https://vimeo.com/\d+", u)]
-            if (len(urls) == 1 and len(matches) == 1
-                    and "in vanimedia.psv" in r.get("notes", "")
-                    and "NOT in vanimedia.psv" not in r.get("notes", "")
-                    and matches[0] in grouped):
-                candidate.append((k, matches[0]))
-    for k, target in candidate:
+            listed = urls(r.get("other_urls",""))
+            refs = [key(u) for u in listed if re.fullmatch(r"https://vimeo.com/\d+",u)]
+            if (len(listed)==len(refs)==1 and refs[0] in grouped and
+                "in vanimedia.psv" in r.get("notes","") and "NOT in vanimedia.psv" not in r.get("notes","")):
+                links.append((k,refs[0]))
+    for k,target in links:
         assert k != target and k in grouped
         grouped[target].extend(grouped.pop(k))
-    result = []
-    for k, entries in sorted(grouped.items()):
-        # Keep all original claims at row level. If two sources give different
-        # values, no selection is made. A single claim is not verified independently.
-        values = lambda field: [r.get(field, "") for ref, r in entries]
-        conflicts = [f for f in ("date", "date_to", "place", "precision", "kind", "duration")
-                     if len(set(filter(None, values(f)))) > 1]
-        discrepancy = any(re.search(r"title says|list says|not verified|possibly| or duplicate|discrep|conflict", n, re.I)
-                          for n in values("notes"))
-        date_start = "" if discrepancy or "date" in conflicts else agree(values("date"))
-        date_end = "" if discrepancy or "date_to" in conflicts or not date_start else agree(values("date_to"))
-        place = "" if discrepancy or "place" in conflicts else agree(values("place"))
-        result.append(dict(id=k, title=entries[0][1]["title"], date=date_start,
-                           date_to=date_end, precision=agree(values("precision")) if date_start else "unknown",
-                           place=place, kind=agree(values("kind")) or "other",
-                           author_claims=sorted(set(filter(None, values("author")))),
-                           owner="unknown", owner_claims=sorted(set(filter(None, values("owner")))),
-                           public_playback=False, rights_status="unverified",
-                           source_urls=sorted(set(values("url"))), source_rows=[ref for ref, r in entries],
-                           conflicts=conflicts, discrepancy_in_notes=discrepancy,
-                           metadata_status="unverified-source-claims"))
-    assert len({v["id"] for v in result}) == len(result)
-    assert len({x for v in result for x in v["source_rows"]}) == sum(len(v["source_rows"]) for v in result)
-    assert sum(len(v["source_rows"]) for v in result) == sum(1 for f in ("A-vani-itv.psv", "D-archives-yt.psv", "D-clips.psv") for _ in rows(f)) + len((ROOT/"vanimedia.psv").read_text().splitlines())
-    assert len({u for v in result for u in v["source_urls"]}) == sum(len(v["source_urls"]) for v in result)
-    assert not any(v["public_playback"] or v["owner"] != "unknown" for v in result)
-    output = "\n".join(json.dumps(v, ensure_ascii=False, separators=(",", ":")) for v in result) + "\n"
-    return output
+    records, proven = [], []
+    for k,entries in sorted(grouped.items()):
+        values=lambda field:[r.get(field,"") for _,r in entries]
+        conflicts=[f for f in FIELDS if len(uniq(values(f)))>1 and f not in ("title","notes","url","other_urls","owner_evidence")]
+        discrepancy=any(re.search(r"title says|list says|not verified|possibly| or duplicate|discrep|conflict",n,re.I) for n in values("notes"))
+        rec = dict.fromkeys(FIELDS,"")
+        rec["title"]=entries[0][1]["title"]
+        rec["date"]="" if discrepancy else agree(values("date"))
+        rec["date_to"]="" if discrepancy or not rec["date"] else agree(values("date_to"))
+        rec["place"]="" if discrepancy else agree(values("place"))
+        rec["precision"]=agree(values("precision")) if rec["date"] else "unknown"
+        if not rec["precision"]: rec["precision"]="unknown"
+        rec["kind"]=agree(values("kind")) or "other"
+        rec["author"]=agree(values("author"))
+        rec["owner"]="unknown"  # no per-record proof accepted yet
+        rec["owner_evidence"]=agree(values("owner_evidence"))
+        rec["url"]=entries[0][1]["url"]
+        alternate=uniq([*values("url"),*(u for raw in values("other_urls") for u in urls(raw))])
+        rec["other_urls"]="; ".join(u for u in alternate if u!=rec["url"])
+        for f in ("duration","quality","color","sound","license"):
+            rec[f]=agree(values(f))
+        rec["open_for_public"]=agree(values("open_for_public")) or "unknown"  # source visibility, NOT permission
+        explicit_speaker=any(re.search(r"\bSrila Prabhupada(?:'s|’s)? (?:Arrival |Ratha-yatra |Srimad Bhagavatam )?Lecture\b",t,re.I) for t in values("title"))
+        if explicit_speaker: rec["speaker"]="Śrīla Prabhupāda"
+        if any(re.search(r"\b(?:following|documentary about) Srila Prabhupada\b|\bSrila Prabhupada documentary\b",t,re.I) for t in values("title")):
+            rec["about"]="prabhupada"  # roster id, explicit title subject only
+        rec["topic"]=agree(topic(t) for t in values("title")+values("source_lecture"))
+        # Languages and timecodes cannot be inferred from titles alone.
+        rec["notes"]="; ".join(uniq(values("notes")))
+        if conflicts or discrepancy:
+            rec["notes"] += ("; " if rec["notes"] else "") + "Unresolved source discrepancy; see provenance."
+        if rec["url"]==BOX:
+            rec["notes"] += ("; " if rec["notes"] else "") + "Shared DVD set listing, not a direct individual film."
+        assert all("|" not in v and "\n" not in v for v in rec.values()), (k,rec)
+        records.append(rec)
+        proven.append(dict(row=len(records)+1,key=k,source_rows=[ref for ref,_ in entries],source_titles=uniq(values("title")),source_urls=uniq(values("url")),
+                           author_claims=uniq(values("author")),owner_claims=uniq(values("owner")),owner_evidence_claims=uniq(values("owner_evidence")),
+                           conflicts={f:uniq(values(f)) for f in conflicts},discrepancy_in_notes=discrepancy))
+    # Regression: all source rows represented exactly once; common box listing
+    # remains 8 films, while matched Vimeo/YouTube IDs remain one record.
+    actual=[x for g in proven for x in g["source_rows"]]
+    assert len(actual)==len(set(actual)) and set(actual)==set(known)
+    box=[r for r in records if r["url"]==BOX]
+    assert len(box)==len({r["title"] for r in box})==8
+    assert links and all(any(g["key"]==target and
+        any(key(u)==k for u in g["source_urls"]) for g in proven) for k,target in links)
+    assert len({g["key"] for g in proven})==len(records)
+    assert all(r["owner"]=="unknown" and r["kind"] in KINDS and r["open_for_public"] in {"yes","no","gone","unknown"} for r in records)
+    out=io.StringIO()
+    out.write("|".join(FIELDS)+"\n")
+    for r in records: out.write("|".join(r[f] for f in FIELDS)+"\n")
+    return out.getvalue(), "\n".join(json.dumps(p,ensure_ascii=False,separators=(",",":")) for p in proven)+"\n",len(records),len(links)
 
-
-if __name__ == "__main__":
-    import sys
-    output = main()
-    path = ROOT / "catalog.jsonl"
-    if "--check" in sys.argv:
-        assert path.read_text(encoding="utf-8") == output, "Regenerate catalog.jsonl"
-    else:
-        path.write_text(output, encoding="utf-8")
-    print(f"{len(output.splitlines())} bibliographic groups; reproducible; no playback granted")
+if __name__=="__main__":
+    psv,prov,count,links=consolidate()
+    for filename,value in (("catalog.psv",psv),("provenance.jsonl",prov)):
+        path=ROOT/filename
+        if "--check" in sys.argv:
+            assert path.read_text(encoding="utf-8")==value, f"Regenerate {filename}"
+        else: path.write_text(value,encoding="utf-8")
+    print(f"{count} bibliographic groups, 23 columns; {links} explicit cross-listings merged; 8 box films separate; 0 rights cleared")
