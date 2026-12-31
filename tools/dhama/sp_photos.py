@@ -31,8 +31,9 @@ def get(url, tries=4):
                 bad[0] += 1
                 if e.code in (401, 403) and bad[0] >= 3 or bad[0] >= 12:
                     print(f"::error::сервер отказывает: {e.code} {url[:120]}; сбор остановлен", flush=True); stop.set(); return None
+            print("::warning::", e.code, "ждать", e.headers.get("Retry-After"), url[:110], flush=True)
             wait = int(e.headers.get("Retry-After") or 0) if str(e.headers.get("Retry-After") or "0").isdigit() else 0
-            time.sleep(max(wait, 15 * (a + 1)))
+            time.sleep(min(600, max(wait, 15 * (a + 1))))
         except Exception as e:
             print(f"::warning::{type(e).__name__} {url[:110]}", flush=True); time.sleep(5 * (a + 1))
     return None
@@ -185,12 +186,11 @@ def cut_one(r):
 
 
 GOOD = {  # кто снял, лицензия, место, дата: только то, что стоит на странице самого файла
-    "Swami Prabhupada.jpg": 0, "Satsvarupa-das-goswami-ACBSP.jpg": 0, "Ginsberg Prabhupada Ohio State University 1969.jpg": 0,
+    "Satsvarupa-das-goswami-ACBSP.jpg": 0, "Ginsberg Prabhupada Ohio State University 1969.jpg": 0,
     "Prabhupada's arrival in San Francisco, January 17, 1967.jpg": 0, "Prabhupada's arrival in San Francisco 1967.jpg": 0, "Prabhupada Germany Studio.jpg": 0,
     "Prabhupada and the devotees outside Schloss Rettershof, Frankfurt.jpg": 0, "Prabhupada on a morning walk with Baron von Durkheim in Frankfurt.jpg": 0,
     "Prabhupada singing (Germany 1974).jpg": 0, "Prabhupada with danda (Germany 1974).jpg": 0, "Prabhupada on a morning walk in Germany 1974.jpg": 0,
     "Prabhupada on a morning walk with Father Emmanuel Jungclaussen.jpg": 0, "Prabhupada in Moscow 1971.tif": 0, "Bhaktivedanta Swami with Jagannath in Golden Gate Park, February 1967.jpg": 0,
-    "Malati Dasi with Bhaktivedanta Swami in Vrindavan 1975.jpg": 0, "A. C. Bhaktivedanta Swami Prabhupada and Kirtanananda Swami.jpg": 0,
 }
 
 
@@ -204,9 +204,8 @@ def free():
     cats = {c for c in cats if c == "Category:Prabhupada"}; print(cats, flush=True)
     for c in list(cats):
         for j in every("commons.wikimedia.org", action="query", list="categorymembers", cmtitle=c, cmlimit=500, cmtype="file"): more |= {m["title"] for m in (j.get("query") or {}).get("categorymembers", [])}
-    for w in ("Swami Bhaktivedanta and Allen Ginsberg DPLA", "Leider van Hare Krishna beweging op Schiphol"):
-        for j in every("commons.wikimedia.org", action="query", list="search", srsearch=w, srnamespace=6, srlimit=100):
-            names += [m["title"] for m in (j.get("query") or {}).get("search", []) if "DPLA" in m["title"] and "Bhaktivedanta" in m["title"] or "Schiphol" in m["title"] and "Krishna" in m["title"]]
+    for w in ("Swami Bhaktivedanta and Allen Ginsberg", "Leider van Hare Krishna beweging op Schiphol"):  # по началу имени: поиск у них бывает занят
+        for j in every("commons.wikimedia.org", action="query", list="allimages", aiprefix=w, ailimit=500): names += [m["title"] for m in (j.get("query") or {}).get("allimages", [])]
     names = list(dict.fromkeys(names)); out = []
     for i in range(0, len(names), 40):
         j = api("commons.wikimedia.org", action="query", titles="|".join(names[i:i + 40]), prop="imageinfo", iiprop="url|size|sha1|mime|extmetadata", iiurlwidth=2560)
@@ -215,10 +214,10 @@ def free():
             if not ii: print("::warning::нет файла", p.get("title"), flush=True); continue
             m = {k: re.sub(r"\s+", " ", re.sub("<[^>]+>", "", str((ii.get("extmetadata") or {}).get(k, {}).get("value", "")))).strip()[:500] for k in ("DateTimeOriginal", "Artist", "LicenseShortName", "LicenseUrl", "ImageDescription", "Credit")}
             n = p["title"][5:]; r = {"file": n, "key": "free-" + hashlib.sha1(n.encode()).hexdigest()[:8], "page": ii.get("descriptionurl"), "w": ii["width"], "h": ii["height"], "sha": ii["sha1"], **m}
-            url = ii["thumburl"] if ii["mime"] == "image/tiff" or ii["width"] > 6000 else ii["url"]; d = get(url); time.sleep(1.2)
+            url = ii["thumburl"] if ii["mime"] == "image/tiff" or ii["width"] > 6000 else ii["url"]; d = get(url); time.sleep(3)
             if not d: print("::warning::не скачан", n, flush=True); continue
-            make(r, d, s3); r["cut"] = CUT; out.append(r)
-    (OUT / "free.json").write_text(json.dumps(out, ensure_ascii=False, indent=0)); (OUT / "free-more.json").write_text(json.dumps(sorted(more - set(names)), ensure_ascii=False, indent=0)); print("свободных", len(out), "ещё в категориях", len(more), flush=True)
+            make(r, d, s3); r["cut"] = CUT; out.append(r); print(n, r["fw"], r["fh"], flush=True)
+    s3.put_object(Bucket=vm.BUCKET, Key="sp-archive/free.json", Body=json.dumps(out, ensure_ascii=False, indent=0).encode(), ContentType="application/json"); print("ещё в категориях:", sorted(more - set(names)), flush=True); print("свободных", len(out), "ещё в категориях", len(more), flush=True)
 
 
 def cut():
@@ -226,13 +225,25 @@ def cut():
     s3 = vm.s3(); body = lambda k: json.loads(s3.get_object(Bucket=vm.BUCKET, Key=k)["Body"].read())
     try: done = {r["key"]: r for r in body("sp-archive/cut.json") if r.get("cut") == CUT}
     except Exception: done = {}
-    rows = [r for r in body("sp-archive/index.json") if r["key"] not in done]; t0 = time.time(); print("обрезать", len(rows), "готово", len(done), flush=True)
+    part, parts = int(os.environ.get("PART", 0)), int(os.environ.get("PARTS", 1))
+    rows = [r for r in body("sp-archive/index.json") if r["key"] not in done][part::parts]; done = {}; t0 = time.time(); print("обрезать", len(rows), "готово", len(done), flush=True)
     with cf.ProcessPoolExecutor(os.cpu_count() * 2) as ex:
         for n, r in enumerate(ex.map(cut_one, rows, chunksize=8), 1):
             if r: done[r["key"]] = r
             if n % 500 == 0: print(n, f"{n / (time.time() - t0):.0f}/с", flush=True)
+    s3.put_object(Bucket=vm.BUCKET, Key=f"sp-archive/cut-{part}.json", Body=json.dumps(list(done.values()), ensure_ascii=False).encode(), ContentType="application/json"); print("часть", part, len(done), flush=True)
+
+
+def merge():
+    """Части обрезки и свободные снимки вместе: всё, что можно показать, в ветке foto-cut."""
+    s3 = vm.s3(); done = {}
+    for k in ["cut", *(f"cut-{n}" for n in range(int(os.environ.get("PARTS", 1))))]:
+        try: done |= {r["key"]: r for r in json.loads(s3.get_object(Bucket=vm.BUCKET, Key=f"sp-archive/{k}.json")["Body"].read()) if r.get("cut") == CUT}
+        except Exception as e: print("::warning::", k, type(e).__name__, flush=True)
     b = json.dumps(sorted(done.values(), key=lambda r: r["key"]), ensure_ascii=False, separators=(",", ":"))
     s3.put_object(Bucket=vm.BUCKET, Key="sp-archive/cut.json", Body=b.encode(), ContentType="application/json"); (OUT / "cut.json").write_text(b); print(f"::notice::готово {len(done)}", flush=True)
+    try: (OUT / "free.json").write_bytes(s3.get_object(Bucket=vm.BUCKET, Key="sp-archive/free.json")["Body"].read())
+    except Exception: print("::warning::свободных пока нет", flush=True)
 
 
 def sheet():
@@ -257,6 +268,6 @@ if __name__ == "__main__":
     mode = sys.argv[1]
     if mode == "index":
         (OUT / "vani.json").write_text(json.dumps(vani(), ensure_ascii=False)); (OUT / "commons.json").write_text(json.dumps(commons(), ensure_ascii=False, indent=0)); push("списки")
-    elif mode in ("cut", "sheet", "free"): globals()[mode]()
+    elif mode in ("cut", "merge", "sheet", "free"): globals()[mode]()
     elif mode == "push": push(sys.argv[2])
     else: pull(int(sys.argv[2]) if len(sys.argv) > 2 else 0)
