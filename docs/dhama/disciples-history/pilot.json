@@ -361,6 +361,16 @@
       "title": "Śrīla Prabhupāda: letter to Karandhara, New Delhi, 1973-11-14",
       "url": "https://www.vanisource.org/wiki/731114_-_Letter_to_Karandhara_written_from_Delhi",
       "kind": "primary_letter"
+    },
+    "ku-1977-04-28": {
+      "title": "Śrīla Prabhupāda: letter to Kulādri, Bombay, 1977-04-28",
+      "url": "https://vedabase.io/en/library/letters/letter-to-kuladri-3/",
+      "kind": "primary_letter"
+    },
+    "ki-1975-11-10": {
+      "title": "Śrīla Prabhupāda: letter to Kīrtanānanda, Bombay, 1975-11-10",
+      "url": "https://vedabase.io/en/library/letters/letter-to-kirtanananda-60/",
+      "kind": "primary_letter"
     }
   },
   "people": [
@@ -13305,6 +13315,45 @@
               "bn": "নিউ বৃন্দাবন"
             }
           ]
+        },
+        {
+          "id": "sp-62e00ddf74c43c59a6492c2e-letter-1977-04-28-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1977-04-28",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ku-1977-04-28"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "Śrīla Prabhupāda confirmed approval for second initiation, enclosing three mantra sheets. He did not confirm when or whether the recipient heard Gāyatrī.",
+            "ru": "Шрила Прабхупада подтвердил согласие на второе посвящение. К письму он приложил три листа с мантрой. Состоялось ли слушание Гаятри и когда, не установлено.",
+            "hi": "श्रील प्रभुपाद ने दूसरी दीक्षा की स्वीकृति की पुष्टि की और मंत्र के तीन पत्रक भेजे। गायत्री सुनी गई या नहीं और कब, यह ज्ञात नहीं है।",
+            "bn": "শ্রীল প্রভুপাদ দ্বিতীয় দীক্ষার অনুমোদন নিশ্চিত করেন এবং মন্ত্র লেখা তিনটি পত্র পাঠান। গায়ত্রী শোনা হয়েছিল কি না এবং কবে, তা জানা যায় না।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "methodStatus": "unknown",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей",
+              "hi": "बम्बई",
+              "bn": "বোম্বাই"
+            },
+            {
+              "role": "recipient_context",
+              "en": "New Vrindaban",
+              "ru": "Нью-Вриндаван",
+              "hi": "न्यू वृन्दावन",
+              "bn": "নিউ বৃন্দাবন"
+            }
+          ]
         }
       ]
     },
@@ -16707,6 +16756,341 @@
           ]
         }
       ]
+    },
+    {
+      "id": "sp-4222047859eb72d6fb0d977a",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Mahāprabhu Kṛpā dāsa",
+        "ru": "Махапрабху Крипа дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Mahāprabhu Kṛpā",
+        "date": "1977-03",
+        "placeIndex": 7,
+        "letterDate": "1977-04-28"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-4222047859eb72d6fb0d977a-letter-1977-04-28-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1977-04-28",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ku-1977-04-28"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter to Kulādri repeats an earlier telegram announcing the initiated names. The telegram is undated. Śrīla Prabhupāda expected that the fire ceremony had already taken place but did not confirm it.",
+            "ru": "В письме Куладри Шрила Прабхупада приводит отправленную ранее телеграмму с духовными именами. Дата телеграммы не указана. Он предполагал, что огненный обряд уже состоялся, но не подтверждал этого.",
+            "hi": "कुलाद्रि को लिखे पत्र में श्रील प्रभुपाद ने पहले भेजे गए तार के दीक्षा नाम दोहराए। तार की तिथि नहीं दी गई है। उन्होंने अनुमान किया कि अग्नि यज्ञ हो चुका होगा, पर इसकी पुष्टि नहीं की।",
+            "bn": "কুলাদ্রিকে লেখা চিঠিতে শ্রীল প্রভুপাদ আগের তারবার্তায় পাঠানো দীক্ষানামগুলি আবার উল্লেখ করেন। তারবার্তার তারিখ জানা যায় না। তিনি অনুমান করেছিলেন যে অগ্নিযজ্ঞ হয়ে গেছে, তবে তা নিশ্চিত করেননি।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "methodStatus": "unknown",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей",
+              "hi": "बम्बई",
+              "bn": "বোম্বাই"
+            },
+            {
+              "role": "recipient_context",
+              "en": "New Vrindaban",
+              "ru": "Нью-Вриндаван",
+              "hi": "न्यू वृन्दावन",
+              "bn": "নিউ বৃন্দাবন"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-c7a62988f424c1da4c464f31",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Pippalāda dāsa",
+        "ru": "Пиппалада дас"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Pippalāda",
+        "date": "1977-03",
+        "placeIndex": 7,
+        "letterDate": "1977-04-28"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-c7a62988f424c1da4c464f31-letter-1977-04-28-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1977-04-28",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ku-1977-04-28"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter to Kulādri repeats an earlier telegram announcing the initiated names. The telegram is undated. Śrīla Prabhupāda expected that the fire ceremony had already taken place but did not confirm it.",
+            "ru": "В письме Куладри Шрила Прабхупада приводит отправленную ранее телеграмму с духовными именами. Дата телеграммы не указана. Он предполагал, что огненный обряд уже состоялся, но не подтверждал этого.",
+            "hi": "कुलाद्रि को लिखे पत्र में श्रील प्रभुपाद ने पहले भेजे गए तार के दीक्षा नाम दोहराए। तार की तिथि नहीं दी गई है। उन्होंने अनुमान किया कि अग्नि यज्ञ हो चुका होगा, पर इसकी पुष्टि नहीं की।",
+            "bn": "কুলাদ্রিকে লেখা চিঠিতে শ্রীল প্রভুপাদ আগের তারবার্তায় পাঠানো দীক্ষানামগুলি আবার উল্লেখ করেন। তারবার্তার তারিখ জানা যায় না। তিনি অনুমান করেছিলেন যে অগ্নিযজ্ঞ হয়ে গেছে, তবে তা নিশ্চিত করেননি।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "methodStatus": "unknown",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей",
+              "hi": "बम्बई",
+              "bn": "বোম্বাই"
+            },
+            {
+              "role": "recipient_context",
+              "en": "New Vrindaban",
+              "ru": "Нью-Вриндаван",
+              "hi": "न्यू वृन्दावन",
+              "bn": "নিউ বৃন্দাবন"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-6357b5a8e7f3c8d5ff9b651d",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Śyāmā devī dāsī",
+        "ru": "Шьяма деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Śyāmā",
+        "date": "1977-03",
+        "placeIndex": 7,
+        "letterDate": "1977-04-28"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-6357b5a8e7f3c8d5ff9b651d-letter-1977-04-28-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1977-04-28",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ku-1977-04-28"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "The letter to Kulādri repeats an earlier telegram announcing the initiated names. The telegram is undated. Śrīla Prabhupāda expected that the fire ceremony had already taken place but did not confirm it.",
+            "ru": "В письме Куладри Шрила Прабхупада приводит отправленную ранее телеграмму с духовными именами. Дата телеграммы не указана. Он предполагал, что огненный обряд уже состоялся, но не подтверждал этого.",
+            "hi": "कुलाद्रि को लिखे पत्र में श्रील प्रभुपाद ने पहले भेजे गए तार के दीक्षा नाम दोहराए। तार की तिथि नहीं दी गई है। उन्होंने अनुमान किया कि अग्नि यज्ञ हो चुका होगा, पर इसकी पुष्टि नहीं की।",
+            "bn": "কুলাদ্রিকে লেখা চিঠিতে শ্রীল প্রভুপাদ আগের তারবার্তায় পাঠানো দীক্ষানামগুলি আবার উল্লেখ করেন। তারবার্তার তারিখ জানা যায় না। তিনি অনুমান করেছিলেন যে অগ্নিযজ্ঞ হয়ে গেছে, তবে তা নিশ্চিত করেননি।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "methodStatus": "unknown",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей",
+              "hi": "बम्बई",
+              "bn": "বোম্বাই"
+            },
+            {
+              "role": "recipient_context",
+              "en": "New Vrindaban",
+              "ru": "Нью-Вриндаван",
+              "hi": "न्यू वृन्दावन",
+              "bn": "নিউ বৃন্দাবন"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-90f2cdf1852a2552469ff5e8",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Pītāmbarā devī dāsī",
+        "ru": "Питамбара деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Pītāmbarā",
+        "date": "1977-04",
+        "placeIndex": 7,
+        "letterDate": "1977-04-28"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-90f2cdf1852a2552469ff5e8-letter-1977-04-28-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1977-04-28",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ku-1977-04-28"
+          ],
+          "status": "partial",
+          "summary": {
+            "en": "The letter to Kulādri repeats an earlier telegram announcing the initiated names. The telegram is undated. Śrīla Prabhupāda expected that the fire ceremony had already taken place but did not confirm it.",
+            "ru": "В письме Куладри Шрила Прабхупада приводит отправленную ранее телеграмму с духовными именами. Дата телеграммы не указана. Он предполагал, что огненный обряд уже состоялся, но не подтверждал этого.",
+            "hi": "कुलाद्रि को लिखे पत्र में श्रील प्रभुपाद ने पहले भेजे गए तार के दीक्षा नाम दोहराए। तार की तिथि नहीं दी गई है। उन्होंने अनुमान किया कि अग्नि यज्ञ हो चुका होगा, पर इसकी पुष्टि नहीं की।",
+            "bn": "কুলাদ্রিকে লেখা চিঠিতে শ্রীল প্রভুপাদ আগের তারবার্তায় পাঠানো দীক্ষানামগুলি আবার উল্লেখ করেন। তারবার্তার তারিখ জানা যায় না। তিনি অনুমান করেছিলেন যে অগ্নিযজ্ঞ হয়ে গেছে, তবে তা নিশ্চিত করেননি।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "methodStatus": "unknown",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей",
+              "hi": "बम्बई",
+              "bn": "বোম্বাই"
+            },
+            {
+              "role": "recipient_context",
+              "en": "New Vrindaban",
+              "ru": "Нью-Вриндаван",
+              "hi": "न्यू वृन्दावन",
+              "bn": "নিউ বৃন্দাবন"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sp-e4009c9d9b97e2c3d0ce80ca",
+      "teacher": "srila-prabhupada",
+      "name": {
+        "en": "Sukulīnā devī dāsī",
+        "ru": "Сукулина деви даси"
+      },
+      "roster": {
+        "kind": "sp",
+        "spiritualName": "Sukulīnā",
+        "date": "1975-11",
+        "placeIndex": 7,
+        "letterDate": "1975-11-10",
+        "secondLetterDate": "1977-04-28"
+      },
+      "profile": {
+        "status": "research"
+      },
+      "events": [
+        {
+          "id": "sp-e4009c9d9b97e2c3d0ce80ca-letter-1975-11-10-first",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1975-11-10",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ki-1975-11-10"
+          ],
+          "status": "documented",
+          "summary": {
+            "en": "Śrīla Prabhupāda accepted the disciple by letter. This is a documented date of acceptance, not a confirmed date of the initiation rite.",
+            "ru": "Шрила Прабхупада принял в ученики письмом. Это подтверждённая дата принятия, а не установленная дата обряда.",
+            "hi": "श्रील प्रभुपाद ने पत्र द्वारा शिष्य को स्वीकार किया। यह स्वीकृति की प्रमाणित तिथि है, संस्कार की तिथि नहीं।",
+            "bn": "শ্রীল প্রভুপাদ চিঠিতে শিষ্যকে গ্রহণ করেন। এটি গ্রহণের প্রমাণিত তারিখ, অনুষ্ঠানের তারিখ নয়।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "methodStatus": "unknown",
+          "initiationStage": "first",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей",
+              "hi": "बम्बई",
+              "bn": "বোম্বাই"
+            },
+            {
+              "role": "recipient_context",
+              "en": "New Vrindaban",
+              "ru": "Нью-Вриндаван",
+              "hi": "न्यू वृन्दावन",
+              "bn": "নিউ বৃন্দাবন"
+            }
+          ]
+        },
+        {
+          "id": "sp-e4009c9d9b97e2c3d0ce80ca-letter-1977-04-28-second",
+          "type": "letter-acceptance",
+          "date": {
+            "value": "1977-04-28",
+            "precision": "day",
+            "role": "letter_written"
+          },
+          "sources": [
+            "ku-1977-04-28"
+          ],
+          "status": "partial",
+          "summary": {
+            "en": "Śrīla Prabhupāda confirmed approval for second initiation, enclosing three mantra sheets. He did not confirm when or whether the recipient heard Gāyatrī.",
+            "ru": "Шрила Прабхупада подтвердил согласие на второе посвящение. К письму он приложил три листа с мантрой. Состоялось ли слушание Гаятри и когда, не установлено.",
+            "hi": "श्रील प्रभुपाद ने दूसरी दीक्षा की स्वीकृति की पुष्टि की और मंत्र के तीन पत्रक भेजे। गायत्री सुनी गई या नहीं और कब, यह ज्ञात नहीं है।",
+            "bn": "শ্রীল প্রভুপাদ দ্বিতীয় দীক্ষার অনুমোদন নিশ্চিত করেন এবং মন্ত্র লেখা তিনটি পত্র পাঠান। গায়ত্রী শোনা হয়েছিল কি না এবং কবে, তা জানা যায় না।"
+          },
+          "guru": "srila-prabhupada",
+          "method": "correspondence",
+          "methodStatus": "unknown",
+          "initiationStage": "second",
+          "places": [
+            {
+              "role": "letter_sender",
+              "en": "Bombay",
+              "ru": "Бомбей",
+              "hi": "बम्बई",
+              "bn": "বোম্বাই"
+            },
+            {
+              "role": "recipient_context",
+              "en": "New Vrindaban",
+              "ru": "Нью-Вриндаван",
+              "hi": "न्यू वृन्दावन",
+              "bn": "নিউ বৃন্দাবন"
+            }
+          ]
+        }
+      ]
     }
   ],
   "unresolved": [
@@ -17271,6 +17655,15 @@
         "placeIndex": 3,
         "secondLetterDate": "1973-11-14"
       }
+    },
+    {
+      "id": "ku-1977-04-28-aravinda",
+      "teacher": "srila-prabhupada",
+      "nameAsWritten": "Aravinda Dasa",
+      "sources": [
+        "ku-1977-04-28"
+      ],
+      "reason": "Second initiation approved; a thread and instructions for hearing Gāyatrī from tape are mentioned. Neither bare Aravinda roster entry (1968 or 1975) has a matching second letter date. No identity or ceremony assigned."
     }
   ]
 }
