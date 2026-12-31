@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { ORIGIN } from "../../routes";
-import { at, tongueOf, tonguesOf, type AnyLang } from "../langs";
+import { at, tongueOf, tonguesOf, twins, type AnyLang } from "../langs";
 import { footBar, globalBar, localBar, nextBar, type Menu } from "../menu/menu";
 import { CHRONO } from "../pages";
 import { check, SOULS } from "./data";
@@ -30,6 +30,7 @@ function page(v: Voice, css: string, js: string): string {
 <title>${esc(u.title)}</title><meta name="description" content="${esc(u.description)}">
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="theme-color" content="#000000">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Mahābhāva Dhāma"><meta property="og:title" content="${esc(u.title)}"><meta property="og:description" content="${esc(u.description)}"><meta property="og:url" content="${ORIGIN}${at(l, CHRONO)}"><meta property="og:image" content="${ORIGIN}${share}"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="${ORIGIN}${at(l, CHRONO)}">${twins(CHRONO).map(([h, u2]) => `<link rel="alternate" hreflang="${h}" href="${ORIGIN}${u2}">`).join("")}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="${css}">
 </head>

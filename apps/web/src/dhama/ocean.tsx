@@ -15,7 +15,6 @@ import { mind } from "./dasa";
 import { t } from "./lang";
 import { turns } from "./turns";
 import { linkYears, yearsOf } from "./years";
-import { SCRIPTURE_VOICE } from "../ui/voice";
 import calmSea from "./worlds/ocean-calm-m.webp";
 import waveSea from "./worlds/ocean-wave-m.webp";
 import greatSea from "./worlds/ocean-tsu-m.webp";
@@ -41,7 +40,6 @@ import planetLoopD from "./reels/planetloop-d.mp4";
 import twinM from "./reels/twin-m.mp4";
 import twinD from "./reels/twin-d.mp4";
 
-const VERSE = { ...SCRIPTURE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
 type Said = { text: string; key?: string; sign?: string; note?: string; own?: boolean };
 /** len — сколько экранов прокрутки живёт кадр; wave — с этого кадра поднимается волна такой формы, hold — стоит дальше, пусто — вода спокойна. */
 export interface Beat extends Partial<Said> { len: number; roll?: string[]; label?: string; names?: string[]; honor?: string; after?: string; wave?: 0 | 1 | 2 | "swell" | "beyond"; hold?: boolean }
@@ -169,7 +167,7 @@ export function Ocean({ s, lit, source }: { s: Tide; lit: (x: string, key?: stri
             {b.roll && <ol>{b.roll.map((x, j) => <li key={j} data-roll className={x.length > 27 ? "long" : x.length > 20 ? "mid" : undefined}><span>{typo(x)}<Years x={x} /></span></li>)}</ol>}
             {b.names && <ul className={b.names.length > 4 ? "many" : b.names.length > 1 ? "few" : b.names[0].length > 24 ? "full" : undefined}>{b.names.map((x, j) => <li key={j}><span>{typo(x)}</span><Years x={x} /></li>)}</ul>}
             {b.after && <small>{typo(b.after)}</small>}
-            {b.text && (b.own ? <p>{mind(own(b.text))}</p> : <figure><blockquote className={b.text.length > 210 ? "long" : undefined} style={VERSE}>{lit(typo(b.text), hotIn(typo(b.text), b.key))}</blockquote>{b.sign && source(b.sign)}{b.note && <small>{typo(own(b.note))}</small>}</figure>)}
+            {b.text && (b.own ? <p>{mind(own(b.text))}</p> : <figure><blockquote className={b.text.length > 210 ? "long" : undefined}>{lit(typo(b.text), hotIn(typo(b.text), b.key))}</blockquote>{b.sign && source(b.sign)}{b.note && <small>{typo(own(b.note))}</small>}</figure>)}
           </div>
         ))}
       </div>
