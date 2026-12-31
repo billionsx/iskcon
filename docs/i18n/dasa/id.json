@@ -43,7 +43,12 @@
     },
     {
       "id": 2008,
-      "text": "Pertemuan pertama dāsa dengan guru kerohaniannya, H.H. Bhakti Vijñāna Gosvāmī Mahārāja. Pada tahun yang sama, ia pertama kali mengikuti Bhakti Saṅgama. Kīrtana yang dipimpin H.G. Sarvātmā Prabhu di Yevpatoria masih membekas dalam ingatannya."
+      "text": "Pertemuan pertama dāsa dengan guru kerohaniannya, H.H. Bhakti Vijñāna Gosvāmī Mahārāja.",
+      "also": [
+        "Untuk pertama kalinya, dāsa mengikuti Bhakti Saṅgama. Kīrtana yang dipimpin H.G. Sarvātmā Prabhu di Yevpatoria masih membekas dalam ingatannya.",
+        "Kursus bhakti-yoga di Kyiv bersama H.G. Vraja Vallabha Prabhu.",
+        "H.G. Śrī Jiṣṇu Prabhu memberi dāsa petunjuk dan inspirasi untuk menulis buku tentang bhakti."
+      ]
     },
     {
       "id": 2009,
@@ -129,6 +134,14 @@
       "text": "H.G. Audārya Dhāma Prabhu"
     },
     {
+      "id": "vraja",
+      "text": "H.G. Vraja Vallabha Prabhu"
+    },
+    {
+      "id": "jisnu",
+      "text": "H.G. Śrī Jiṣṇu Prabhu"
+    },
+    {
       "id": "pavana",
       "text": "H.G. Pāvana Prabhu"
     },
@@ -157,6 +170,14 @@
     {
       "id": "audarya",
       "text": "Ceramah-ceramahnya memperkenalkan dāsa pada kesadaran Kṛṣṇa."
+    },
+    {
+      "id": "vraja",
+      "text": "Kursus bhakti-yoga di Kyiv."
+    },
+    {
+      "id": "jisnu",
+      "text": "Beliau memberi dāsa petunjuk dan inspirasi untuk menulis buku tentang bhakti."
     },
     {
       "id": "pavana",

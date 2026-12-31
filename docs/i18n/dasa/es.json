@@ -43,7 +43,12 @@
     },
     {
       "id": 2008,
-      "text": "Primer encuentro con su maestro espiritual, Su Santidad Bhakti Vijñāna Gosvāmī Mahārāja. Ese mismo año, el primer Bhakti Saṅgama de dāsa. Los kīrtanas de Su Gracia Sarvātmā Prabhu en Eupatoria quedaron en su memoria."
+      "text": "Primer encuentro con su maestro espiritual, Su Santidad Bhakti Vijñāna Gosvāmī Mahārāja.",
+      "also": [
+        "El primer Bhakti Saṅgama de dāsa. Los kīrtanas de Su Gracia Sarvātmā Prabhu en Eupatoria quedaron en su memoria.",
+        "Un curso de bhakti-yoga en Kiev con Su Gracia Vraja Vallabha Prabhu.",
+        "Su Gracia Śrī Jiṣṇu Prabhu dio a dāsa la instrucción y la inspiración para escribir libros sobre el bhakti."
+      ]
     },
     {
       "id": 2009,
@@ -129,6 +134,14 @@
       "text": "Su Gracia Audārya Dhāma Prabhu"
     },
     {
+      "id": "vraja",
+      "text": "Su Gracia Vraja Vallabha Prabhu"
+    },
+    {
+      "id": "jisnu",
+      "text": "Su Gracia Śrī Jiṣṇu Prabhu"
+    },
+    {
       "id": "pavana",
       "text": "Su Gracia Pāvana Prabhu"
     },
@@ -157,6 +170,14 @@
     {
       "id": "audarya",
       "text": "Sus conferencias dieron a conocer a dāsa la conciencia de Kṛṣṇa."
+    },
+    {
+      "id": "vraja",
+      "text": "Un curso de bhakti-yoga en Kiev."
+    },
+    {
+      "id": "jisnu",
+      "text": "Dio a dāsa la instrucción y la inspiración para escribir libros sobre el bhakti."
     },
     {
       "id": "pavana",

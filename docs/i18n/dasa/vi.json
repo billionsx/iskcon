@@ -43,7 +43,12 @@
     },
     {
       "id": 2008,
-      "text": "dāsa lần đầu gặp vị thầy tâm linh của mình, H.H. Bhakti Vijñāna Gosvāmī Mahārāja. Cùng năm ấy, anh lần đầu tham dự Bhakti Saṅgama và vẫn nhớ mãi những buổi kīrtana do H.G. Sarvātmā Prabhu dẫn dắt ở Yevpatoria."
+      "text": "dāsa lần đầu gặp vị thầy tâm linh của mình, H.H. Bhakti Vijñāna Gosvāmī Mahārāja.",
+      "also": [
+        "Lần đầu tiên dāsa tham dự Bhakti Saṅgama. Anh vẫn nhớ mãi những buổi kīrtana do H.G. Sarvātmā Prabhu dẫn dắt ở Yevpatoria.",
+        "Khóa học bhakti-yoga tại Kyiv cùng H.G. Vraja Vallabha Prabhu.",
+        "H.G. Śrī Jiṣṇu Prabhu đã chỉ dạy và truyền cảm hứng cho dāsa viết sách về bhakti."
+      ]
     },
     {
       "id": 2009,
@@ -129,6 +134,14 @@
       "text": "H.G. Audārya Dhāma Prabhu"
     },
     {
+      "id": "vraja",
+      "text": "H.G. Vraja Vallabha Prabhu"
+    },
+    {
+      "id": "jisnu",
+      "text": "H.G. Śrī Jiṣṇu Prabhu"
+    },
+    {
       "id": "pavana",
       "text": "H.G. Pāvana Prabhu"
     },
@@ -157,6 +170,14 @@
     {
       "id": "audarya",
       "text": "Những bài giảng ấy đã đưa dāsa đến với tâm thức Kṛṣṇa."
+    },
+    {
+      "id": "vraja",
+      "text": "Khóa học bhakti-yoga tại Kyiv."
+    },
+    {
+      "id": "jisnu",
+      "text": "Đã chỉ dạy và truyền cảm hứng cho dāsa viết sách về bhakti."
     },
     {
       "id": "pavana",

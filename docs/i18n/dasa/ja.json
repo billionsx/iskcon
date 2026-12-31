@@ -43,7 +43,12 @@
     },
     {
       "id": 2008,
-      "text": "dāsa は師である H.H. Bhakti Vijñāna Gosvāmī Mahārāja に初めて会いました。同じ年、初めてバクティ・サンガマに参加しました。エフパトリアでの H.G. Sarvātmā Prabhu のキールタンが、今も心に残っています。"
+      "text": "dāsa は師である H.H. Bhakti Vijñāna Gosvāmī Mahārāja に初めて会いました。",
+      "also": [
+        "dāsa は初めてバクティ・サンガマに参加しました。エフパトリアでの H.G. Sarvātmā Prabhu のキールタンが、今も心に残っています。",
+        "キーウでの H.G. Vraja Vallabha Prabhu とのバクティ・ヨーガ講座。",
+        "H.G. Śrī Jiṣṇu Prabhu は dāsa に、バクティについての本を書くよう教え、その励ましを与えました。"
+      ]
     },
     {
       "id": 2009,
@@ -129,6 +134,14 @@
       "text": "H.G. Audārya Dhāma Prabhu"
     },
     {
+      "id": "vraja",
+      "text": "H.G. Vraja Vallabha Prabhu"
+    },
+    {
+      "id": "jisnu",
+      "text": "H.G. Śrī Jiṣṇu Prabhu"
+    },
+    {
       "id": "pavana",
       "text": "H.G. Pāvana Prabhu"
     },
@@ -157,6 +170,14 @@
     {
       "id": "audarya",
       "text": "その講話を通して、dāsa はクリシュナ意識を知りました。"
+    },
+    {
+      "id": "vraja",
+      "text": "キーウでのバクティ・ヨーガ講座。"
+    },
+    {
+      "id": "jisnu",
+      "text": "dāsa に、バクティについての本を書くよう教え、その励ましを与えました。"
     },
     {
       "id": "pavana",

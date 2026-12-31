@@ -43,7 +43,12 @@
     },
     {
       "id": 2008,
-      "text": "dāsa 第一次見到他的靈性導師 H.H. Bhakti Vijñāna Gosvāmī Mahārāja。同年，他第一次參加 Bhakti Saṅgama。至今令他難忘的，是 H.G. Sarvātmā Prabhu 在葉夫帕托里亞領唱的聖名。"
+      "text": "dāsa 第一次見到他的靈性導師 H.H. Bhakti Vijñāna Gosvāmī Mahārāja。",
+      "also": [
+        "dāsa 第一次參加 Bhakti Saṅgama。至今令他難忘的，是 H.G. Sarvātmā Prabhu 在葉夫帕托里亞領唱的聖名。",
+        "在基輔參加 H.G. Vraja Vallabha Prabhu 的奉愛瑜伽課程。",
+        "H.G. Śrī Jiṣṇu Prabhu 訓示並啟發 dāsa 撰寫關於奉愛的書籍。"
+      ]
     },
     {
       "id": 2009,
@@ -129,6 +134,14 @@
       "text": "H.G. Audārya Dhāma Prabhu"
     },
     {
+      "id": "vraja",
+      "text": "H.G. Vraja Vallabha Prabhu"
+    },
+    {
+      "id": "jisnu",
+      "text": "H.G. Śrī Jiṣṇu Prabhu"
+    },
+    {
       "id": "pavana",
       "text": "H.G. Pāvana Prabhu"
     },
@@ -157,6 +170,14 @@
     {
       "id": "audarya",
       "text": "他的講座讓 dāsa 認識了奎師那知覺。"
+    },
+    {
+      "id": "vraja",
+      "text": "基輔的奉愛瑜伽課程。"
+    },
+    {
+      "id": "jisnu",
+      "text": "他訓示並啟發 dāsa 撰寫關於奉愛的書籍。"
     },
     {
       "id": "pavana",

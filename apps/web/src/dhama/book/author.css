@@ -19,6 +19,7 @@ ul,ol { list-style: none; padding: 0; }
 .journal .years li,.journal .notes a { display: grid; gap: 8px; padding-block: 22px; }
 .journal .years a, .journal .out { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--gold); width: fit-content; }
 .journal .years strong { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+.journal .years p + p { margin-top: 12px; }
 .journal .years p,.journal .shelf p,.journal .company p { max-width: 36em; text-wrap: pretty; }
 .journal .notes a { grid-template-columns: 1fr auto; align-items: baseline; }
 .journal time { color: var(--ink-2); }
