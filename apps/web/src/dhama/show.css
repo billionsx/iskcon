@@ -1159,3 +1159,4 @@ html.first .mds:not(#first) :is(.mds-hero-pin picture, .mds-hero h1, .mds-hero-s
 /* Голос писания: системный шрифт Apple с засечками (New York), где его нет — Georgia. Знаки санскрита проверены на macOS: r, s, t с точкой, долгие гласные, кириллица с диакритикой. */
 .mds { --font-scripture: ui-serif, Georgia, "Gentium Book Plus", "Times New Roman", serif; }
 .mds [style*="Georgia"] { font-family: var(--font-scripture) !important; }
+@media (max-width: 734px) { .is-union .mds-canvas { display: none; } }
