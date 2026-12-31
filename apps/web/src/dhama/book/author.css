@@ -32,7 +32,7 @@ ul,ol { list-style: none; padding: 0; }
 .journal :is(.company,.shelf) p { color: var(--ink-2); margin-top: 12px; }
 .journal a:hover { text-decoration: underline; text-underline-offset: .18em; }
 @media (min-width:735px) {
-  .journal .years li { grid-template-columns: max(24%, calc(var(--t-title2) * 5.8)) 1fr; align-items: baseline; }
+  .journal .years li { grid-template-columns: max(24%, calc(var(--t-title2) * 6.4)) 1fr; align-items: baseline; }
   .journal .notes a { grid-template-columns: 24% 1fr auto; }
   .journal .notes time { grid-column: auto; }
   .journal .shelf,.journal .company { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px; }
