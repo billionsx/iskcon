@@ -58,6 +58,15 @@ class Site:
         return self.fetch(url)
 
 
+def keep(s3, **kw):
+    """Запись в хранилище: его минутный сбой (30.12.2026) не должен останавливать сбор на полпути."""
+    for k in range(8):
+        try: return s3.put_object(**kw)
+        except Exception as e:  # noqa: BLE001
+            if k == 7: raise
+            print(f"::warning::хранилище не приняло {kw['Key']}: {str(e)[:120]}", flush=True); time.sleep(20 * (k + 1))
+
+
 def body(html):
     s = BeautifulSoup(html, "lxml"); m = s.find("main") or s.find(id="content") or s.body
     for t in m.find_all(["script", "style", "svg", "noscript"]): t.decompose()
@@ -99,7 +108,7 @@ def covers(site, s3, bucket, lang):
         if s3.list_objects_v2(Bucket=bucket, Prefix=key).get("KeyCount"): continue
         if not src.startswith(SITE + "/") or not site.robots.can_fetch(UA, src): print("::warning::обложка вне правил сайта", src); continue
         b = site.fetch(src, raw=True)
-        if b: s3.put_object(Bucket=bucket, Key=key, Body=b, ContentType="image/jpeg"); n += 1
+        if b: keep(s3, Bucket=bucket, Key=key, Body=b, ContentType="image/jpeg"); n += 1
     return n
 
 
@@ -134,7 +143,7 @@ def main(args):
                     raw = site.page(p)
                     if not raw: lost.append(p); continue
                     html = f"<html><body>{body(raw)}</body></html>"
-                    s3.put_object(Bucket=vm.BUCKET, Key=key, Body=gzip.compress(html.encode()), ContentType="application/gzip"); have.add(p); new += 1
+                    keep(s3, Bucket=vm.BUCKET, Key=key, Body=gzip.compress(html.encode()), ContentType="application/gzip"); have.add(p); new += 1
                 n += 1; more = [k for k in kids(html, p) if k not in seen and k.count("/") <= deep]; seen.update(more); todo = more + todo
                 if new and new % 50 == 0 and p in have: print(f"{p}: новых {new}, в очереди {len(todo)}", flush=True)
             state[root] = n; print(f"::notice::{root}: страниц {n}", flush=True)

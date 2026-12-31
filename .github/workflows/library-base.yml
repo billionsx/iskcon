@@ -1,0 +1,26 @@
+name: "library-base (русские книги из базы приложения, полнота и сверка)"
+
+# Базу только читает. Выгрузка ложится в закрытую часть хранилища (library/raw/base/), в журнале счётчики и адреса стихов.
+on:
+  workflow_dispatch:
+    inputs: { run: { description: "что запустить, например audit sb; twin bg", default: "audit sb cc" } }
+  push: { branches: ['library/base**'] }
+permissions: { contents: read }
+concurrency: { group: "library-base-${{ github.ref_name }}", cancel-in-progress: true }
+jobs:
+  base:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q beautifulsoup4 lxml boto3
+      - env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: d5cbe19470dc38599873eabfe148e6d1
+          D1_DATABASE_ID: 6226aded-dd03-4e74-977f-9cd0b509e73d
+          PYTHONUNBUFFERED: "1"
+          RUN: ${{ inputs.run }}
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          [ -n "$RUN" ] || RUN="$(printf '%s' "$MSG" | sed -n 's/^база: //p')"
+          printf '%s' "$RUN" | tr ';' '\n' | while read -r L; do [ -n "$L" ] && (set -f; python tools/library/base.py $L); done
