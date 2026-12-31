@@ -1,7 +1,7 @@
 /* Лендинг личности по логике страницы продукта apple.com 2027: первый экран, «Главное», глава (blocks/landing.ts).
    Размеры букв и отступы: ../standard.css. Движение ведёт прокрутка; где браузер её не умеет, всё стоит готовым. */
 [class*="b-pl-"] figure, [class*="b-pl-"] blockquote, [class*="b-rr-"] blockquote { margin: 0; }
-.pl-ref { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--gold); margin-top: 14px; font-variant-numeric: tabular-nums; text-wrap: balance; }
+.pl-ref, .verse p.pl-ref, .pl-line p.pl-ref { font-family: var(--text); font-style: normal; max-width: none; font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--gold); margin-top: 14px; font-variant-numeric: tabular-nums; text-wrap: balance; }
 .pl-ref span { display: inline-block; }
 .pl-ref span:not(:last-child)::after { content: "·"; margin: 0 .5em; color: var(--ink-3); }
 .pl-gap { margin-top: 44px; }
@@ -9,7 +9,7 @@
 
 /* ── первый экран ── */
 .pl-top { padding: 28px var(--side) 32px; animation: rise-in .9s .1s var(--soft) both; }
-.pl-line p { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--ink-2); margin-top: 16px; max-width: 620px; text-wrap: balance; }
+.pl-line p:first-child { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--ink-2); margin-top: 16px; max-width: 620px; text-wrap: balance; }
 .pl-photo { padding: 0 var(--side); }
 .pl-photo picture { overflow: hidden; border-radius: var(--r); }
 .pl-photo img { width: 100%; height: auto; animation: open 1.5s var(--soft) both; }
@@ -26,10 +26,10 @@
 .pl-row { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 28px 0 var(--pad); scroll-snap-type: x mandatory; scroll-padding-left: var(--side); }
 .pl-row::-webkit-scrollbar { display: none; }
 .pl-row ol { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0 var(--side); width: max-content; }
-.pl-row li { width: min(78vw, 300px); scroll-snap-align: start; display: flex; }
+.pl-row li { width: min(84vw, 340px); scroll-snap-align: start; display: flex; }
 .pl-row a { display: flex; flex-direction: column; width: 100%; min-height: 320px; padding: 28px; border-radius: var(--r); background: var(--ground-2); text-decoration: none; transition: transform .3s cubic-bezier(0, 0, .5, 1); }
 @media (hover: hover) { .pl-row a:hover { transform: scale(1.015); } }
 .pl-eye { font-family: var(--text); font-weight: 600; font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); color: var(--ink-2); }
-.pl-say { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); margin-top: 12px; text-wrap: balance; }
+.pl-say { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); margin-top: 12px; text-wrap: balance; overflow-wrap: break-word; }
 .pl-row .pl-ref { margin-top: auto; padding-top: 28px; }
-@media (min-width: 1069px) { .pl-row li { width: 372px; } .pl-row a { min-height: 400px; padding: 36px; } }
+@media (min-width: 1069px) { .pl-row li { width: 420px; } .pl-row a { min-height: 400px; padding: 36px; } }

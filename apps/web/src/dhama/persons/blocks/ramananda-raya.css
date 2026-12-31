@@ -7,6 +7,7 @@
 .rr-reply .tale { text-wrap: pretty; }
 @media (min-width: 735px) { .rr-ladder li { grid-template-columns: 28px 1fr 1fr; gap: clamp(24px, 5vw, 72px); padding: 44px 0; } }
 .rr-top { margin-top: 56px; padding-top: 56px; border-top: .5px solid var(--line); max-width: 1060px; margin-inline: auto; }
+@media (max-width: 734px) { .rr-top .big { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
 @media (min-width: 735px) { .rr-top .by { margin-inline: auto; } }
 
 /* ── истинный образ: два слова сходятся в одну строку ── */
