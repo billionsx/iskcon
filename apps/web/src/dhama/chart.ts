@@ -37,8 +37,8 @@ const nap = (ms: number) => new Promise((ok) => { setTimeout(ok, ms); });
 const SIDE = 1024, LAP = 2; let bench: CanvasRenderingContext2D | null = null;
 const cut = async (b: ImageBitmap, whole: boolean): Promise<Whole> => {
   const out: Whole = { w: b.width, h: b.height, tiles: [] }; if (whole) { out.tiles.push({ im: b, x: 0, y: 0 }); return out; }
-  if (!bench) { const c = easel(); c.width = c.height = 64; bench = c.getContext("2d"); }
-  for (let y = 0; y < b.height; y += SIDE) for (let x = 0; x < b.width; x += SIDE) { const im = await createImageBitmap(b, x, y, Math.min(SIDE + LAP, b.width - x), Math.min(SIDE + LAP, b.height - y)); out.tiles.push({ im, x, y }); bench?.drawImage(im, 0, 0, 64, 64, 0, 0, 64, 64); await nap(34); }
+  if (!bench) { const c = easel(); c.width = c.height = 256; bench = c.getContext("2d"); }   // меньше 128 точек Chrome рисует холст без видеопроцессора, и часть туда не попадала
+  for (let y = 0; y < b.height; y += SIDE) for (let x = 0; x < b.width; x += SIDE) { const im = await createImageBitmap(b, x, y, Math.min(SIDE + LAP, b.width - x), Math.min(SIDE + LAP, b.height - y)); out.tiles.push({ im, x, y }); bench?.drawImage(im, 0, 0, 256, 256, 0, 0, 256, 256); await nap(34); }
   b.close(); return out;
 };
 const line: Sheet[] = []; let busy = false;
