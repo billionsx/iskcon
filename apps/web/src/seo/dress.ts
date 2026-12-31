@@ -10,7 +10,7 @@ import { personaAt } from "../dhama/persons/address";
 import { BOOK_NAME, bookAt, bookFiles } from "../dhama/book/address";
 import { ACHARYAS, KINDS, WORKS, worksAt } from "../library/acharya/works";
 import { titleOf } from "../library/acharya/native";
-import { LANGS, LANG_LIST, isOpen as openIn, say, type Lang } from "../dhama/langs";
+import { ALL_LANGS, LANGS, LANG_LIST, isOpen as openIn, say, tongueOf, type Lang } from "../dhama/langs";
 import { join, split } from "./langs";
 import { twinsOf, type Hint } from "./policy";
 
@@ -74,7 +74,7 @@ function graph(path: string, s: Seen, way0?: Hint["way"]): Ld {
 export function dress(look: HTMLRewriter, path: string, hint: Hint): void {
   type Handler = Parameters<HTMLRewriter["on"]>[1];
   const seen: Seen = { title: "", about: "", image: "" }, twins = hint.twins ?? twinsOf(path), first = twins.en ?? Object.values(twins)[0], drop: Handler = { element(el) { el.remove(); } };
-  const { t } = split(path), ogs = Object.keys(twins).map((x) => Object.values(LANGS).find((y) => y.tag === x)!.og), take = (k: keyof Seen): Handler => ({ element(el) { seen[k] ||= un(el.getAttribute("content") ?? ""); } });
+  const { t } = split(path), ogs = Object.keys(twins).map((x) => ALL_LANGS.map(tongueOf).find((y) => y.tag === x)!.og), take = (k: keyof Seen): Handler => ({ element(el) { seen[k] ||= un(el.getAttribute("content") ?? ""); } });
   look.on("head > title", { text(x: { text: string }) { seen.title += x.text; } })
     .on('meta[name="description"]', take("about")).on('meta[property="og:image"]', take("image"))
     .on('link[rel="canonical"]', drop).on("link[hreflang]", drop).on('meta[property^="og:locale"]', drop).on('meta[property^="og:image:"]', drop)

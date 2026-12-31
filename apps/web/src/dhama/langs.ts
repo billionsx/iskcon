@@ -9,6 +9,7 @@
  */
 import hi from "./menu/words.hi.json";
 import bn from "./menu/words.bn.json";
+import more from "./menu/words.more.json";
 
 /** Русские оригиналы. Список сверяется со всеми карточками при сборке. */
 export const noteSlugs: readonly string[] = [
@@ -78,8 +79,24 @@ export const LANGS: Record<Lang, Tongue> = {
   bn: { prefix: "/bn", tag: "bn", og: "bn_IN", label: "বাংলা" },
 };
 export const LANG_LIST: readonly Lang[] = ["en", "ru", "hi", "bn"];
+/**
+ * Ещё десять вариантов языков. Слово владельца 31.12.2026: «все страницы … существующие и все новые делаются сразу же на 13 языках». Английский, русский,
+ * хинди и бенгали стоят на всём сайте, эти открываются по страницам: EARLY называет те, что на них уже есть. Ссылка с такой страницы на ту, которой на её
+ * языке ещё нет, ведёт на английскую и подписана по-английски.
+ */
+export type MoreLang = "es" | "pt-br" | "fr" | "zh-hans" | "zh-hant" | "ja" | "vi" | "ko" | "id" | "ar";
+export type AnyLang = Lang | MoreLang;
+export const MORE: Record<MoreLang, Tongue> = {
+  es: { prefix: "/es", tag: "es", og: "es_ES", label: "Español" }, "pt-br": { prefix: "/pt-br", tag: "pt-BR", og: "pt_BR", label: "Português (Brasil)" }, fr: { prefix: "/fr", tag: "fr", og: "fr_FR", label: "Français" },
+  "zh-hans": { prefix: "/zh-hans", tag: "zh-Hans", og: "zh_CN", label: "简体中文" }, "zh-hant": { prefix: "/zh-hant", tag: "zh-Hant", og: "zh_TW", label: "繁體中文" }, ja: { prefix: "/ja", tag: "ja", og: "ja_JP", label: "日本語" },
+  vi: { prefix: "/vi", tag: "vi", og: "vi_VN", label: "Tiếng Việt" }, ko: { prefix: "/ko", tag: "ko", og: "ko_KR", label: "한국어" }, id: { prefix: "/id", tag: "id", og: "id_ID", label: "Bahasa Indonesia" }, ar: { prefix: "/ar", tag: "ar", og: "ar_AR", label: "العربية" },
+};
+export const isMore = (l: string): l is MoreLang => l in MORE;
+export const tongueOf = (l: AnyLang): Tongue => (isMore(l) ? MORE[l] : LANGS[l]);
+export const ALL_LANGS: readonly AnyLang[] = [...LANG_LIST, ...(Object.keys(MORE) as MoreLang[])];
+const EARLY: readonly string[] = ["parampara-chronology"];
 /** Индийское письмо: своя высота строки, без разрядки и курсива (menu/tongues.css), без склеек русского и английского набора (type.ts). */
-export const indic = (l: Lang): boolean => l === "hi" || l === "bn";
+export const indic = (l: AnyLang): boolean => l === "hi" || l === "bn";
 
 /** Адреса, которых на хинди и бенгали ещё нет: целиком («disciples») или вместе со всем, что внутри («prabhupada-books/»). «*» закрывает всё. */
 const LATER = ["prabhupada-books/", "acharya-books/"] as const;
@@ -89,16 +106,18 @@ const READY = ["acharya-books/works"] as const;
 const SHELVES = ["prabhupada-books", "acharya-books"];
 const CLOSED: Partial<Record<Lang, readonly string[]>> = { hi: LATER, bn: LATER };
 /** Открыта ли страница на языке. slug — адрес без языка и без первой черты, «» — главная. */
-export const isOpen = (l: Lang, slug: string): boolean => slug.startsWith("dasa/") ? l === "ru" : SHELVES.includes(slug) || READY.some((x) => (slug + "/").startsWith(x + "/")) || !CLOSED[l]?.some((x) => x === "*" || x === slug || (x.endsWith("/") && (slug + "/").startsWith(x)));
+export const isOpen = (l: AnyLang, slug: string): boolean => slug.startsWith("dasa/") ? l === "ru" : isMore(l) ? EARLY.includes(slug) : SHELVES.includes(slug) || READY.some((x) => (slug + "/").startsWith(x + "/")) || !CLOSED[l]?.some((x) => x === "*" || x === slug || (x.endsWith("/") && (slug + "/").startsWith(x)));
 /** Языки, на которых страница открыта. */
 export const langsOf = (slug: string): Lang[] => LANG_LIST.filter((l) => isOpen(l, slug));
+/** То же вместе с десятью новыми языками. */
+export const tonguesOf = (slug: string): AnyLang[] => ALL_LANGS.filter((l) => isOpen(l, slug));
 /** Адрес страницы на языке: at("hi", "lineage") → /hi/lineage. */
-export const at = (l: Lang, slug = "", hash = ""): string => (LANGS[l].prefix + (slug ? "/" + slug : "") || "/") + (hash ? "#" + hash : "");
+export const at = (l: AnyLang, slug = "", hash = ""): string => (tongueOf(l).prefix + (slug ? "/" + slug : "") || "/") + (hash ? "#" + hash : "");
 /** Ссылка со страницы на языке: пока страницы на нём нет, ведёт на английскую. href — адрес без языка, можно с якорем. */
-export const near = (l: Lang, href: string): string => { const [path, hash] = href.replace(/^\//, "").split("#"); return at(isOpen(l, path) ? l : "en", path, hash); };
-/** Язык и адрес без языка: /hi/lineage → ["hi", "lineage"]. */
+export const near = (l: AnyLang, href: string): string => { const [path, hash] = href.replace(/^\//, "").split("#"); return at(isOpen(l, path) ? l : "en", path, hash); };
+/** Язык и адрес без языка: /hi/lineage → ["hi", "lineage"]. Код новых языков приходит так же; какая страница на нём есть, отвечает isOpen. */
 export function langAt(path: string): [Lang, string] {
-  const p = path.replace(/^\/+|\/+$/g, ""), k = LANG_LIST.find((l) => l !== "en" && (p === l || p.startsWith(l + "/"))); return k ? [k, p.slice(k.length + 1)] : ["en", p];
+  const p = path.replace(/^\/+|\/+$/g, ""), k = ALL_LANGS.find((l) => l !== "en" && (p === l || p.startsWith(l + "/"))) as Lang | undefined; return k ? [k, p.slice(k.length + 1)] : ["en", p];
 }
 /** Месяцы словами: у браузеров и Node они на хинди и бенгали пишутся по-разному, на сайте всегда одинаково. */
 export const MONTHS: Partial<Record<Lang, readonly string[]>> = {
@@ -106,7 +125,7 @@ export const MONTHS: Partial<Record<Lang, readonly string[]>> = {
   bn: ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"],
 };
 /** Для canonical, hreflang и карты сайта: [код, адрес] на всех языках, где страница открыта. Последний — x-default. */
-export const twins = (slug: string): [string, string][] => [...langsOf(slug).map((l): [string, string] => [LANGS[l].tag, at(l, slug)]), ["x-default", at("en", slug)]];
+export const twins = (slug: string): [string, string][] => [...tonguesOf(slug).map((l): [string, string] => [tongueOf(l).tag, at(l, slug)]), ["x-default", at("en", slug)]];
 
 /** Кавычки и конец фразы: «…». — “…” с точкой внутри — “…।” */
 const MARKS: Record<Lang, [open: string, close: string, stop: string]> = { en: ["“", "”", "."], ru: ["«", "»", "."], hi: ["“", "”", "।"], bn: ["“", "”", "।"] };
@@ -115,6 +134,6 @@ export const opening = (l: Lang): string => MARKS[l][0];
 export const closed = (s: string, l: Lang): string => { const t = s.replace(/[.।]$/, ""), stop = /[?!…॥]$/.test(t) ? "" : MARKS[l][2]; return l === "ru" ? `${t}»${stop}` : `${t}${stop}”`; };
 export const cited = (s: string, l: Lang): string => opening(l) + closed(l === "ru" ? s : s.replace(/“/g, "‘").replace(/”/g, "’"), l);
 
-const WORDS: Partial<Record<Lang, Record<string, string>>> = { hi, bn };
+const WORDS: Partial<Record<AnyLang, Record<string, string>>> = { hi, bn, ...more };
 /** Слово меню, имя или строка о странице на языке. Нет перевода — английское: чего не хватает, показывает tools/dhama/tongues.cjs. */
-export const say = (l: Lang, w: Pair): string => (l === "en" ? w[0] : l === "ru" ? w[1] : WORDS[l]?.[w[0]] ?? w[0]);
+export const say = (l: AnyLang, w: Pair): string => (l === "en" ? w[0] : l === "ru" ? w[1] : WORDS[l]?.[w[0]] ?? w[0]);
