@@ -15,7 +15,8 @@ export interface Voice { l: AnyLang; w: Words; en: Words }
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const CORE = ["en", "ru", "hi", "bn"];
 /** Склейки слов есть у четырёх языков сайта; у французского перед двоеточием и точкой с запятой неразрывный пробел. */
-const set = (v: Voice, s: string) => esc(CORE.includes(v.l) ? typeset(s, v.l as Lang) : s.replace(/ (?=[:;?!»])/g, "\u00a0"));
+/** По-арабски строка идёт справа налево, а годы читаются слева направо: «1324–1333» стоит отдельным куском. */
+const set = (v: Voice, s: string) => esc(v.l === "ar" ? s.replace(/~?\d{4}(?:–\d{4})?/g, "\u2066$&\u2069") : CORE.includes(v.l) ? typeset(s, v.l as Lang) : s.replace(/ (?=[:;?!»])/g, "\u00a0"));
 export const nameOf = (v: Voice, id: string) => v.w.names[id] ?? v.en.names[id];
 const put = (s: string, x: string | number) => s.replace("{0}", String(x));
 /** Письмо не латинское: рядом с именем в окне стоит и латинское, по нему имя находят в книгах. */
