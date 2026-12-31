@@ -33,13 +33,13 @@ for n in range(1, 25):
     check(key in sections and f"](#s{key})" in text, f"Нет раздела или ссылки {key}")
     for i in range(1, 6):
         check(f"{key}.{i:02}" in codes, f"Пропущен пункт {key}.{i:02}")
-for key in ("08.06", "18.06"):
+for key in ("05.06", "06.06", "07.06", "08.06", "18.06", "18.07"):
     check(key in codes, f"Нет {key}")
 for key in ("04", "24"):
     part = text.split(f'<a id="s{key}"></a>')[-1].split('<a id="s')[0]
     check("apple.com 2027" in part, f"Нет эталона в §{key}")
 check(text.count("**Приёмка.**") == len(sections), "Не для всех разделов есть приёмка")
-for number in ("010", "011", "012"):
+for number in ("010", "011", "012", "013", "014", "015", "016"):
     check(index.count(f"| ЗКН-Пр{number} |") == 1, f"Проверить ID Пр{number} в реестре")
     check(plain.count(f"**Пр{number}.") == 1, f"Нет объяснения Пр{number}")
 for line in index.splitlines():
