@@ -54,7 +54,7 @@ import { useCartCount } from "./shop/cart";
 import { getDhama } from "./dhama/dhamas";
 import { ROUTES, url, canonicalPath, ROOTS } from "./routes";
 import { dhamaPage, isHome } from "./dhama/pages";
-import { homePath, readLang } from "./dhama/lang";
+import { homeRouteArgs, readLang } from "./dhama/lang";
 import { HUB_TOP } from "./ui/HubHeader";
 import { ErrorBoundary } from "./ui/ErrorBoundary";
 
@@ -87,10 +87,6 @@ function AISearchIcon(p: IconProps) {
 }
 function MapPinIcon(p: IconProps) {
   return <svg {...sp(p)}><path {...STROKE} d="M12 22c-1.6-1.5-7.5-7-7.5-12 0-4.14 3.36-7.5 7.5-7.5s7.5 3.36 7.5 7.5c0 5-5.9 10.5-7.5 12Z" /><circle {...STROKE} cx="12" cy="10.2" r="2.8" /></svg>;
-}
-function HeartIcon(p: IconProps) {
-  const d = "M12 21c-7.4-4.6-9.9-8.7-9.9-12.5 0-2.85 2.04-5.2 4.85-5.2 1.97 0 3.6 1.05 5.05 3.07 1.45-2.02 3.08-3.07 5.05-3.07 2.81 0 4.85 2.35 4.85 5.2 0 3.8-2.5 7.9-9.9 12.5Z";
-  return p.filled ? <svg {...sp(p)}><path d={d} fill="currentColor" /></svg> : <svg {...sp(p)}><path {...STROKE} d={d} /></svg>;
 }
 function ShareIcon(p: IconProps) {
   return <svg {...sp(p)}><path {...STROKE} d="M12 3v13M8 7l4-4 4 4" /><path {...STROKE} d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" /></svg>;
@@ -175,7 +171,7 @@ function ComingSoon({ src, title, subtitle }: { src?: string; title: string; sub
           <svg width="58" height="58" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M12 11.6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" /><path d="M5.8 20c.7-3.6 3.1-5.5 6.2-5.5s5.5 1.9 6.2 5.5z" /></svg>
         </span>
       )}
-      <h1 style={{ margin: "24px 0 0", fontFamily: "var(--font-display)", fontSize: "var(--text-title1)", fontWeight: "var(--weight-heavy)", letterSpacing: 'var(--ls-title1)', color: "var(--color-label)" }}>{title}</h1>
+      <h1 style={{ margin: "24px 0 0", fontFamily: "var(--font-display)", fontSize: "var(--text-title1)", fontWeight: "var(--weight-bold)", letterSpacing: 'var(--ls-title1)', color: "var(--color-label)" }}>{title}</h1>
       <p style={{ margin: "8px 0 0", fontSize: "var(--text-subhead)", color: "var(--color-label-2)", lineHeight: 1.45, maxWidth: 290 }}>{subtitle}</p>
     </div>
   );
@@ -441,7 +437,7 @@ function BhajanCatalog({ onOpen, onBack }: { onOpen: (slug: string) => void; onB
 
           {groups.map((g) => (
             <section key={g.author} style={{ marginBottom: 26 }}>
-              <h2 style={{ margin: "0 0 10px", fontSize: "var(--text-body)", fontWeight: 800, letterSpacing: "-0.2px", color: "var(--color-label)" }}>{g.author}</h2>
+              <h2 style={{ margin: "0 0 10px", fontSize: "var(--text-body)", fontWeight: 600, letterSpacing: "-0.2px", color: "var(--color-label)" }}>{g.author}</h2>
               {g.books.map((bk) => (
                 <div key={(g.author) + "|" + (bk.book ?? "_")} style={{ marginBottom: 12 }}>
                   {bk.book && <div className="t-kicker2" style={{ fontWeight: 600, color: "var(--color-gold-deep)", margin: "8px 2px 6px" }}>{bk.book}</div>}
@@ -519,7 +515,7 @@ function FeedScreen({ onOpen }: { onOpen: (slug: string) => void }) {
     <div>
       <div style={{ marginBottom: "var(--space-2)" }}>
         <div style={{ fontFamily: "var(--font-text)", fontSize: "var(--text-caption2)", fontWeight: "var(--weight-semibold)", letterSpacing: 'var(--ls-caption2)', textTransform: "uppercase", color: "var(--color-gold-deep)" }}>ISKCON ONE LOVE</div>
-        <h1 style={{ margin: "2px 0 0", fontFamily: "var(--font-display)", fontSize: "var(--text-title1)", fontWeight: "var(--weight-heavy)", letterSpacing: 'var(--ls-title1)', color: "var(--color-label)" }}>Лента</h1>
+        <h1 style={{ margin: "2px 0 0", fontFamily: "var(--font-display)", fontSize: "var(--text-title1)", fontWeight: "var(--weight-bold)", letterSpacing: 'var(--ls-title1)', color: "var(--color-label)" }}>Лента</h1>
       </div>
       <ContentSection eyebrow="Личности" title="Кришна, аватары и спутники" endpoint="/content/personalities" onOpen={onOpen} />
       <ContentSection eyebrow="Заметки на полях сердца" title="Статьи" endpoint="/content/articles" onOpen={onOpen} />
@@ -613,7 +609,7 @@ export function sadSubFromPath(path: string): string {
   return SAD_SUBS[0];   // ЗКН-Н045: корень «/» — ПЕРВЫЙ раздел, а не вписанный руками
 }
 function BogatstvaHall({ onOpenBook, onBookMenu, onOpenEntity, onOpenCollection, onOpenPath, flash, onOpenArtist, onOpenBhajan, onOpenCatalog }: {
-  onOpenBook: (work: string) => void; onBookMenu: (work: string) => void; onOpenEntity: (id: string, type: string | null) => void;
+  onOpenBook: (work: string) => void; onBookMenu: (work: string, id: string) => void; onOpenEntity: (id: string, type: string | null) => void;
   onOpenCollection: (key: string) => void; onOpenPath: (path: string) => void;
   /* ЗКН-Ф016: flash — ФУНКЦИЯ показа сообщения, а не строка. Тип врал. */
   flash?: (m: string) => void;
@@ -639,10 +635,10 @@ function BogatstvaHall({ onOpenBook, onBookMenu, onOpenEntity, onOpenCollection,
 
   /* Раздел Прасада — ИЗ АДРЕСА: /prasad → книга, /prasad/recipes → рецепты и т.д. */
   const prasadFromPath = () => {
-    if (typeof window === "undefined") return "book";
+    if (typeof window === "undefined") return "book" as const;
     const seg = window.location.pathname.split("/").filter(Boolean);
     const s2 = seg[0] === "prasad" ? (seg[1] || "") : "";
-    return (["recipes", "match", "deities", "offering"] as const).includes(s2 as never) ? s2 : "book";
+    switch (s2) { case "recipes": case "match": case "deities": case "offering": return s2; default: return "book" as const; }
   };
   const [prasadSection, setPrasadSection] = useState(prasadFromPath);
   useEffect(() => subscribeNav(() => setPrasadSection(prasadFromPath())), []);
@@ -797,14 +793,14 @@ function Screen({ tab, onChange, onOpenBook, onOpenBhajan, onOpenKirtanArtist, o
   const bookMenu = (work: string, id: string) => {
     const b = BOOKS[work];
     if (!b) return;
-    const shareUrl = url(ROUTES.book(work));
+    const shareUrl = url(bookPath(work));
     if (id === "share") {
-      if (typeof navigator !== "undefined" && navigator.share) navigator.share({ title: bookFullTitle(b), shareUrl }).catch(() => {});
+      if (typeof navigator !== "undefined" && navigator.share) navigator.share({ title: bookFullTitle(b), url: shareUrl }).catch(() => {});
       else if (typeof navigator !== "undefined") navigator.clipboard?.writeText(shareUrl).catch(() => {});
       return;
     }
     if (id === "pdf") { setPdfHidden(false); void downloadBookPdf({ work: b.work, book: b, onStatus: flash, onProgress: setBookPct, onTitle: setBookPctTitle, cancelRef: pdfCancel, abortRef: pdfAbort }); return; }
-    if (id === "qr") { setQr({ shareUrl, data: { kind: "book", bookTitle: bookFullTitle(b), tagline: b.tagline, cover: b.covers[0] } }); return; }
+    if (id === "qr") { setQr({ url: shareUrl, data: { kind: "book", bookTitle: bookFullTitle(b), tagline: b.tagline, cover: b.covers[0] } }); return; }
     if (id === "donate") { onDonate(); return; }
     if (id === "report") { setReportOpen(true); return; }
     if (id === "note") { requestNote({ kind: "book", ref: `book:${work}`, title: bookFullTitle(b), subtitle: b.tagline, href: bookPath(work) }); return; }
@@ -1012,7 +1008,7 @@ const RESERVED: readonly string[] = [
      * а роутер — от корня (искал личность и не находил). Экран пуст, «назад» —
      * и молитва открывалась. Адрес состояния строит ТОТ ЖЕ словарь, что читает
      * роутер (ЗКН-Н041), и он всегда абсолютный. */
-    if (openCover) return homePath();
+    if (openCover) return ROUTES.presentation(...homeRouteArgs());
     if (openBhajan) return ROUTES.bhajan(openBhajan);
     if (openKirtanArtist) return "/kirtans/" + openKirtanArtist;
     if (openFavorites) return "/favorites";
@@ -1113,6 +1109,7 @@ const RESERVED: readonly string[] = [
       if (base) setTab(base);
     }
 
+    if (clean === "/") { setTab(HOME_TAB); setOpenCover(true); return; }
     if (isHome(clean) || dhamaPage(clean)) { setTab(HOME_TAB); setOpenCover(true); return; }
     // ЗКН-Н005: разделы Садханы — свои адреса (Практика / Календарь / Кабинет)
     /* ЗКН-Н023 — САДХАНА: каждый инструмент в КОРНЕ (схема основателя).

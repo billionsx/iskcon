@@ -7,6 +7,11 @@
 остальное — одним блоком kind="extras" (ord 8999), его читает презентация.
 Идемпотентен. Env: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, D1_DATABASE_ID.
 """
+if __package__:
+    from .source_http import read_source
+else:
+    from source_http import read_source
+
 import json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -21,7 +26,8 @@ if x.get("fetch"):
     s3 = vm.s3()
     for key, url in x["fetch"].items():
         if s3.list_objects_v2(Bucket=vm.BUCKET, Prefix=key).get("KeyCount"): continue
-        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=90) as r: im = Image.open(io.BytesIO(r.read())).convert("RGB")
+        raw = read_source(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=90, operation="Исходное фото")
+        im = Image.open(io.BytesIO(raw)).convert("RGB")
         im.thumbnail((1600, 1600), Image.LANCZOS); b = io.BytesIO(); im.save(b, "JPEG", quality=88, optimize=True, progressive=True)
         s3.put_object(Bucket=vm.BUCKET, Key=key, Body=b.getvalue(), ContentType="image/jpeg", CacheControl="public, max-age=31536000, immutable"); print(f"::notice::{key}: {im.size}, {len(b.getvalue()) // 1024} КБ")
 n = 0

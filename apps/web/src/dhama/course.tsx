@@ -9,8 +9,9 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type RefObject } from "react";
 import { homePath, openPage, pageNow, t, tongue, type Lang, type Page } from "./lang";
+import { rememberNavState, replaceAnchor } from "../nav";
 import { say } from "./langs";
-import { DHAMA_PARTS, sitePage } from "./pages";
+import { DHAMA_PARTS, LEVELS, sitePage } from "./pages";
 import { footBar, globalBar, localBar, nextBar, type Link, type Menu } from "./menu/menu";
 import { wireFoot, wireMenu, type MenuControl } from "./menu/menu.client";
 import { calm } from "./stage";
@@ -23,7 +24,7 @@ const placeOf = (el: HTMLElement | null): Place | null => { const kids = [...(el
 /** Ссылка внутри презентации: страница меняется сразу, без пустого экрана. Открыть в новой вкладке можно как любую ссылку. */
 export const way = (to: Page, hash = "") => ({ href: homePath(to) + (hash ? "#" + hash : ""), onClick: (e: MouseEvent<HTMLAnchorElement>) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return; e.preventDefault(); if (to !== pageNow()) openPage(to, hash, placeOf((e.currentTarget as HTMLElement).closest<HTMLElement>(".mds"))); } });
 /** Ссылка на страницу вне презентации: место запоминается, и «назад» вернёт к той же строке, даже если браузер собрал страницу заново. */
-export const leave = (e: MouseEvent<HTMLAnchorElement>) => history.replaceState({ ...(history.state as object | null), dhama: placeOf((e.currentTarget as HTMLElement).closest<HTMLElement>(".mds")) }, "");
+export const leave = (e: MouseEvent<HTMLAnchorElement>) => rememberNavState({ dhama: placeOf((e.currentTarget as HTMLElement).closest<HTMLElement>(".mds")) });
 interface Stop { el: HTMLElement; title: string }
 interface Part extends Stop { n: number; inner: Stop[] }
 const vars = (o: Record<string, string | number>) => o as unknown as CSSProperties;
@@ -42,7 +43,7 @@ function chart(el: HTMLElement): { parts: Part[]; tail: Stop[] } {
 type Names = readonly (readonly [id: string, label: string])[];
 /** Что меню и подвал знают о странице. own — места страницы о Шриле Прабхупаде и ИСККОН. */
 function menuOf(l: Lang, here: string, exit = false, own = ""): Menu {
-  const m: Menu = { l, here, back: exit }; if (here !== "movement") return m;
+  const m: Menu = { l, here, back: exit }; if (here === LEVELS) return { ...m, name: say(l, sitePage(LEVELS)!.name) }; if (here !== "movement") return m;
   const places: Link[] = own ? own.split("\u0002").map((x) => x.split("\u0001")).map(([id, label]) => ({ label: t(label), href: homePath("movement") + "#" + id, to: "movement", hash: id })) : [];
   return { ...m, name: say(l, ["Śrīla Prabhupāda", "Шрила Прабхупада"]), title: say(l, sitePage("movement")!.name), places };
 }
@@ -82,7 +83,7 @@ export function Course({ root, page, onBack, onLang, part: open1 = 0, parts: own
     const c = (ctl.current = wireMenu(box, { scroller: root.current, onGo: go, onTop: () => fly(null), onLang: (_e, to) => { acts.current.onLang(to as Lang); return true; }, onBack: () => acts.current.onBack?.() }));
     const foot = root.current ? wireFoot(root.current, { onGo: go, onLang: (_e, to) => { acts.current.onLang(to as Lang); return true; } }) : undefined;
     /* ссылка меню или указателя на страницу вне презентации: «назад» вернёт к той же строке */
-    const el = root.current, away = (e: Event) => { const x = (e.target as HTMLElement).closest<HTMLAnchorElement>(":is(.gn, .ln, .nx, .gf) a"); if (x && x.dataset.to === undefined && /^\/(?!\/)/.test(x.getAttribute("href") ?? "")) history.replaceState({ ...(history.state as object | null), dhama: placeOf(el) }, ""); }; el?.addEventListener("click", away);
+    const el = root.current, away = (e: Event) => { const x = (e.target as HTMLElement).closest<HTMLAnchorElement>(":is(.gn, .ln, .nx, .gf) a"); if (x && x.dataset.to === undefined && /^\/(?!\/)/.test(x.getAttribute("href") ?? "")) rememberNavState({ dhama: placeOf(el) }); }; el?.addEventListener("click", away);
     return () => { c.stop(); foot?.(); el?.removeEventListener("click", away); if (ctl.current === c) ctl.current = null; };
   }, [html, fly, root]);
 
@@ -107,7 +108,7 @@ export function Course({ root, page, onBack, onLang, part: open1 = 0, parts: own
     }, { root: el, rootMargin: "-42% 0px -57.8% 0px" }); kids.forEach((k) => line.observe(k));
     /* строка страницы парит всегда, как у Apple. Адрес пишется, когда страница встала */
     const note = () => {
-      const p = m.parts[part]; const hash = p && !open1 ? `#${names.current[p.n - 1]?.[0] ?? ""}` : ""; if (window.location.hash !== hash && (hash || find(window.location.hash))) history.replaceState(history.state, "", window.location.pathname + window.location.search + hash);
+      const p = m.parts[part]; const hash = p && !open1 ? `#${names.current[p.n - 1]?.[0] ?? ""}` : ""; if (window.location.hash !== hash && (hash || find(window.location.hash))) replaceAnchor(window.location.pathname + window.location.search + hash);
     };
     const on = () => {
       clearTimeout(idle); idle = window.setTimeout(note, 450);

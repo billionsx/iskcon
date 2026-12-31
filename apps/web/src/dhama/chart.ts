@@ -6,6 +6,7 @@
  * места в свою чёткость. Границ государств на карте нет.
  * Камера зависит только от хода сцены: листай вперёд или назад, картина та же.
  */
+import { easel } from "./gauge";
 import india from "./worlds/map-india.webp";
 import braj from "./worlds/map-braj.webp";
 import bengal from "./worlds/map-bengal.webp";
@@ -26,21 +27,34 @@ export const INDIA: Sheet[] = [{ src: india, w: 64, s: 4, e: 96, n: 36, from: 0 
 export const SEA: Sheet[] = [sea0, sea1, sea2, sea3].map((src, i) => ({ src, w: -80 + 44 * i, s: 2, e: -36 + 44 * i, n: 47.5, from: 0 }));
 
 /** Листы приходят, когда сцена подходит к экрану, и уходят из памяти, когда она осталась далеко. */
-const held = new Map<string, ImageBitmap | null>();
+interface Tile { im: ImageBitmap; x: number; y: number }
+interface Whole { w: number; h: number; tiles: Tile[] }
+const held = new Map<string, Whole | null>();
+const shut = (b: Whole) => b.tiles.forEach((t) => t.im.close());
+const nap = (ms: number) => new Promise((ok) => { setTimeout(ok, ms); });
+/** Лист режется на части, и каждая ложится в видеопамять отдельно, пока сцена ещё далеко: целый лист в первом кадре сцены держал
+ *  прокрутку на MacBook Air до 0,27 с (замер 31.12.2026). Соседние части заходят друг на друга на две точки, шва не видно. */
+const SIDE = 1024, LAP = 2; let bench: CanvasRenderingContext2D | null = null;
+const cut = async (b: ImageBitmap, whole: boolean): Promise<Whole> => {
+  const out: Whole = { w: b.width, h: b.height, tiles: [] }; if (whole) { out.tiles.push({ im: b, x: 0, y: 0 }); return out; }
+  if (!bench) { const c = easel(); c.width = c.height = 256; bench = c.getContext("2d"); }   // меньше 128 точек Chrome рисует холст без видеопроцессора, и часть туда не попадала
+  for (let y = 0; y < b.height; y += SIDE) for (let x = 0; x < b.width; x += SIDE) { const im = await createImageBitmap(b, x, y, Math.min(SIDE + LAP, b.width - x), Math.min(SIDE + LAP, b.height - y)); out.tiles.push({ im, x, y }); bench?.drawImage(im, 0, 0, 256, 256, 0, 0, 256, 256); await nap(34); }
+  b.close(); return out;
+};
 const line: Sheet[] = []; let busy = false;
 /** Листы раскрываются по одному: два больших снимка в одном кадре останавливали прокрутку. */
 const unfold = async () => {
   if (busy) return; busy = true;
   for (let x = line.shift(); x; x = line.shift()) {
     if (held.get(x.src) !== null) continue; const { src } = x;   // пока лист ждал, сцена ушла
-    try { const r = await fetch(src); if (!r.ok) throw new Error(src); const b = await createImageBitmap(await r.blob()); if (held.has(src)) { held.set(src, b); window.dispatchEvent(new Event("mds-flora")); } else b.close(); } catch { held.delete(src); await new Promise((ok) => setTimeout(ok, 2000)); }
+    try { const r = await fetch(src); if (!r.ok) throw new Error(src); const b = await cut(await createImageBitmap(await r.blob()), x.from > 0); if (held.has(src)) { held.set(src, b); window.dispatchEvent(new Event("mds-flora")); } else shut(b); } catch { held.delete(src); await new Promise((ok) => setTimeout(ok, 2000)); }
     await new Promise((ok) => setTimeout(ok, 180));
   }
   busy = false;
 };
 export function fetchSheets(list: Sheet[]) { for (const x of list) if (!held.has(x.src)) { held.set(x.src, null); line.push(x); } if (line.length) void unfold(); }
 /** И закрываются по одному, по той же причине. */
-export const dropSheets = (list: Sheet[]) => { let k = 0; for (const x of list) { const b = held.get(x.src); held.delete(x.src); if (b) setTimeout(() => b.close(), 180 * k++); } };
+export const dropSheets = (list: Sheet[]) => { let k = 0; for (const x of list) { const b = held.get(x.src); held.delete(x.src); if (b) setTimeout(() => shut(b), 180 * k++); } };
 
 /** Взгляд: середина карты на экране, долгота и широта в ней и крупность, точек на градус. */
 export interface View { cx: number; cy: number; lon: number; y: number; z: number }
@@ -54,13 +68,13 @@ export function fly(a: Look, b: Look, t: number): [number, number, number] {
 }
 
 export function drawSheets(g: CanvasRenderingContext2D, w: number, h: number, v: View, list: Sheet[]) {
-  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "medium";
   for (const x of list) {
     const im = held.get(x.src); if (!im) continue; const a = x.from ? sm((v.z - x.from) / x.from) : 1; if (a <= 0) continue;
     const top = up(x.n), low = up(x.s), L = v.cx + (x.w - v.lon) * v.z, T = v.cy - (top - v.y) * v.z, W = (x.e - x.w) * v.z, H = (top - low) * v.z; if (L > w || T > h || L + W < 0 || T + H < 0) continue;
     // берётся только видимая часть листа: целый лист, растянутый в десять экранов, видеопроцессор рисует дольше кадра
-    const kx = im.width / W, ky = im.height / H, l = Math.max(0, -L), t = Math.max(0, -T), r = Math.min(W, w - L), b = Math.min(H, h - T);
-    g.globalAlpha = a; g.drawImage(im, l * kx, t * ky, (r - l) * kx, (b - t) * ky, L + l, T + t, r - l, b - t);
+    const kx = im.w / W, ky = im.h / H, l = Math.max(0, -L) * kx, t = Math.max(0, -T) * ky, r = Math.min(W, w - L) * kx, b = Math.min(H, h - T) * ky; g.globalAlpha = a;
+    for (const q of im.tiles) { const x0 = Math.max(l, q.x), y0 = Math.max(t, q.y), x1 = Math.min(r, q.x + q.im.width), y1 = Math.min(b, q.y + q.im.height); if (x1 > x0 && y1 > y0) g.drawImage(q.im, x0 - q.x, y0 - q.y, x1 - x0, y1 - y0, L + x0 / kx, T + y0 / ky, (x1 - x0) / kx + (x1 === im.w && !x.from ? 1 : 0), (y1 - y0) / ky); }   // правый край листа заходит под соседний: между листами моря светилась тонкая линия
   }
   g.globalAlpha = 1;
 }

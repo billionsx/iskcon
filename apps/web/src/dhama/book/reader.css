@@ -132,6 +132,8 @@ input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .sheet[open], .pop[open] { animation: rise .3s cubic-bezier(.22, .8, .24, 1); } @keyframes rise { from { transform: translateY(40px); opacity: 0; } }
+  dialog[open]::backdrop { animation: dim .3s var(--curve); } @keyframes dim { from { opacity: 0; } }
+  :is(.sheet, .pop)[open].bye { animation: fall .24s var(--curve) both; } dialog[open].bye::backdrop { animation: gone .24s var(--curve) both; } @keyframes fall { to { transform: translateY(40px); opacity: 0; } } @keyframes gone { to { opacity: 0; } }
 }
 
 /* ── хинди и бенгали: своё письмо, строка выше, курсива и переноса слов нет ── */

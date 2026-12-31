@@ -87,16 +87,24 @@ export async function fillLibrary(path: string, origin: string, store: Store): P
   const twins = async (v?: string) => { const out: Record<string, string> = {}; for (const x of LANGS) { if (x === l) { out[x] = `${here}${v ? "/" + v : ""}`; continue; } if (!side.ready[x][book.id] || side.ready[x][book.id].in) continue; const t = await file<Toc>(store, side, book, x, "toc"), r = t && rows(t).find((y) => tailOf(t, y) === want); if (!r) continue; if (v) { const o = await file<Chapter>(store, side, book, x, `l/${cid(r)}`); if (!o?.verses?.some((y) => seg(y.ref) === v)) continue; } out[x] = `${libBase(side, x)}/${book.slug}/${want}${v ? "/" + v : ""}`; } return out; };
   const nav = (a?: [string, string], b?: [string, string]) => `<nav>${a ? `<p>${UI.prev[l]}: ${link(...a)}</p>` : ""}${b ? `<p>${UI.next[l]}: ${link(...b)}</p>` : ""}<p>${link(home, title)}</p></nav>`, by = (x?: Row): [string, string] | undefined => x && [`${home}/${tailOf(toc, x)}`, bare(x.title_ru)];
   const ldCh = { "@type": "Chapter", "@id": `${abs(here)}#chapter`, name: head, ...(/^\d+$/.test(c.number) ? { position: +c.number } : {}), url: abs(here), inLanguage: own.in ?? l, isPartOf: { "@type": "Book", "@id": ldBook["@id"], name: title, url: ldBook.url, author: ldBook.author } };
+  // Ссылка из оглавления различает части и главы даже при одинаковых переводах.
+  const division = toc.divisions?.find((d) => d.chapters.includes(c));
+  const scope = [title, division && bare(division.title_ru)].filter(Boolean).join(", ");
+  const chapter = /^\d+$/.test(c.number) ? c.number : head;
   if (num === undefined) {
     const body = ch.verses ? `${blocks(ch.intro)}${ch.verses.map((v) => `<h2>${link(`${here}/${seg(v.ref)}`, v.label)}</h2>${v.translation ? `<p>${esc(bare(v.translation))}</p>` : ""}`).join("")}` : blocks(ch.blocks);
-    const text = ch.verses ? ch.verses.map((v) => v.translation ?? "").join(" ") : (ch.blocks ?? []).filter(([k]) => k === "p").map(([, h]) => h).join(" ");
-    return { title: `${head}. ${[title, kick].filter(Boolean).join(", ")}`, description: lead(text) || `${title}. ${head}`, files: [...files, `${folder}l/${encodeURIComponent(cid(c))}.json`], ld: { "@context": "https://schema.org", ...ldCh }, hint: { way: [...way, [head, same]], twins: await twins() }, html: `<h1>${esc(head)}</h1><p>${esc([title, kick].filter(Boolean).join(", "))}. ${esc(who)}</p>${body}${nav(by(list[i - 1]), by(list[i + 1]))}` };
+    const intro = (ch.verses ? ch.intro ?? [] : ch.blocks ?? []).filter(([k]) => k === "p").map(([, h]) => h).join(" ");
+    const heading = [kick || (chapter === head ? "" : chapter), head].filter(Boolean).join(": ");
+    const description = ch.verses?.length
+      ? lead([`${scope}, ${heading}`, intro || ch.verses[0]?.translation].filter(Boolean).join(". "))
+      : lead(intro) || `${title}. ${head}`;
+    return { title: `${head}. ${[title, kick].filter(Boolean).join(", ")}`, description, files: [...files, `${folder}l/${encodeURIComponent(cid(c))}.json`], ld: { "@context": "https://schema.org", ...ldCh }, hint: { way: [...way, [head, same]], twins: await twins() }, html: `<h1>${esc(head)}</h1><p>${esc([title, kick].filter(Boolean).join(", "))}. ${esc(who)}</p>${body}${nav(by(list[i - 1]), by(list[i + 1]))}` };
   }
   const k = ch.verses?.findIndex((v) => seg(v.ref) === num) ?? -1, row = ch.verses?.[k]; if (!row) return { none: true };
   const v = await file<Verse>(store, side, book, l, `v/${row.ref}`); if (!v) return { none: true };
   const spot = `${title} ${/^\d/.test(v.ref) ? v.ref : v.label}`, near = (x?: Verse): [string, string] | undefined => x && [`${here}/${seg(x.ref)}`, x.label];
   return {
-    title: `${spot}. ${head}`, description: lead(v.translation ?? "") || spot, files: [...files, `${folder}v/${encodeURIComponent(row.ref)}.json`],
+    title: `${spot}. ${head}`, description: lead(`${scope} ${chapter}.${num}: ${v.translation || head}`), files: [...files, `${folder}v/${encodeURIComponent(row.ref)}.json`],
     ld: { "@context": "https://schema.org", "@type": "CreativeWork", name: spot, url: abs(`${here}/${num}`), inLanguage: own.in ?? l, ...(v.translation ? { abstract: bare(v.translation) } : {}), isPartOf: ldCh },
     hint: { way: [...way, [head, same], [v.label, `${same}/${num}`]], twins: await twins(num) },
     html: `<h1>${esc(spot)}</h1><p>${link(here, head)}. ${esc(who)}</p>${v.devanagari ? `<p lang="sa">${lines(v.devanagari)}</p>` : ""}${v.translit ? `<p lang="sa-Latn">${lines(v.translit)}</p>` : ""}${v.words ? `<p>${v.words}</p>` : ""}${v.translation ? `<p><strong>${esc(bare(v.translation))}</strong></p>` : ""}${blocks(v.blocks)}${nav(near(ch.verses![k - 1]), near(ch.verses![k + 1]))}`,

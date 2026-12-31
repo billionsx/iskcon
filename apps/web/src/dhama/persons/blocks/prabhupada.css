@@ -10,26 +10,24 @@
 .sp-go .pill { text-wrap: balance; background: var(--plate); }
 @media (min-width: 735px) { .sp-go { text-align: center; } }
 
-/* ── первый экран: он стоит во весь рост ── */
-.b-sp-hero { overflow: clip; background: #000; }
-.b-sp-hero h1 { padding: 20px var(--side) 0; font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); }
-.sp-stand { margin-top: 10px !important; -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); }
-.sp-full { padding: 22px var(--side) var(--pad); }
-.sp-full p { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); text-wrap: balance; }
-.sp-full i { display: block; width: min(62vw, 100%, 300px); margin-top: 30px; background: var(--ink); -webkit-mask: var(--ink-of) 0 0 / 100% 100% no-repeat; mask: var(--ink-of) 0 0 / 100% 100% no-repeat; }
+/* ── первый экран: он стоит во весь рост ──
+   Мерки те же, что у остальных личностей («Кривая верстка», владелец, 31.12.2026): имя одной строкой, под ним воздух, снимок по полям страницы с тем же углом.
+   Раньше имя лежало двумя крупными строками вплотную к снимку, а снимок начинался резким краем во всю ширину экрана. */
+.b-sp-hero h1 { padding: 28px var(--side) 32px; }
+.sp-stand { margin: 0 var(--side) !important; border-radius: var(--r); overflow: clip; }
 .sp-stand img { animation: open 2.4s var(--soft) both; transform-origin: 46% 20%; }
-@media (min-width: 735px) and (max-width: 1068px) {
-  .b-sp-hero h1 { text-align: center; } .b-sp-hero h1 span { display: inline; }
-  .sp-stand { width: min(100%, 74svh); margin-inline: auto !important; -webkit-mask-image: linear-gradient(#000 88%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(#000 88%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-composite: intersect; }
-  .sp-full { text-align: center; max-width: 720px; margin-inline: auto; } .sp-full i { margin-inline: auto; }
+.sp-full { padding: 32px var(--side) var(--pad); }
+.sp-full p { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--ink-2); text-wrap: balance; }
+.sp-full i { display: block; width: min(64vw, 100%, 330px); margin-top: 32px; background: var(--ink); -webkit-mask: var(--ink-of) 0 0 / 100% 100% no-repeat; mask: var(--ink-of) 0 0 / 100% 100% no-repeat; }
+@media (max-width: 734px) { .b-sp-hero h1 span { display: inline; } }
+@media (min-width: 735px) {
+  .b-sp-hero { display: grid; grid-template: "name face" 1fr "full face" 1fr / 1.08fr 1fr; column-gap: clamp(24px, 4vw, 72px); padding: 40px var(--side) var(--pad); }
+  .b-sp-hero h1 { grid-area: name; align-self: end; padding: 0; }
+  .sp-full { grid-area: full; padding: 16px 0 0; } .sp-full i { margin-top: 44px; }
+  .sp-stand { grid-area: face; justify-self: end; align-self: center; width: fit-content; margin: 0 !important; }
+  [class*="b-sp-"] .sp-stand img { width: auto; max-width: 100%; max-height: calc(100svh - 170px); }
 }
-@media (min-width: 1069px) {
-  .b-sp-hero { --tall: max(600px, 100svh - var(--bar)); display: grid; grid-template: var(--tall) / minmax(0, 1.2fr) calc(var(--tall) * .6653) minmax(0, 1fr); align-items: center; padding: 0 clamp(28px, 3vw, 72px); }
-  .b-sp-hero h1 { padding: 0; position: relative; z-index: 1; justify-self: end; }
-  .sp-stand { margin: 0 !important; height: var(--tall); width: auto; -webkit-mask-image: linear-gradient(#000 90%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(#000 90%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-composite: intersect; }
-  .sp-stand img { height: 100% !important; object-fit: cover; }
-  .sp-full { padding: 0 0 0 clamp(8px, 1.2vw, 28px); max-width: 380px; } .sp-full p { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); }
-}
+@media (min-width: 735px) and (max-width: 1068px) { .b-sp-hero h1 { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } }
 
 /* ── скамейка ── */
 .sp-hold { padding: var(--gap) var(--side); }
@@ -263,3 +261,29 @@ dialog video { width: min(100vw, calc(88dvh * 16 / 9)); height: auto; aspect-rat
   .lf-months button { padding: 0 11px; }
   .lf-months { gap: 4px; margin-inline: 0; padding-inline: 0; flex-wrap: wrap; overflow: visible; justify-content: center; }
 }
+
+/* Фототека: естественный формат, подпись под снимком, отдельный просмотр. */
+.sp-photos { width:min(980px,87.5%);margin:var(--section) auto 0;scroll-margin-top:90px;text-align:center }
+.sp-photos [hidden] { display:none }
+.sp-photos .sp-enter,.sp-photos .sp-controls { margin-block:32px }
+.sp-controls,.sp-photos .sp-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px }
+.sp-controls :is(input,select) { min-width:0;min-height:48px;border:none;border-radius:var(--radius-s);background:var(--plate);color:var(--ink);padding-inline:16px;font:inherit }
+.sp-photos .sp-grid { margin-block:32px;row-gap:36px }
+.sp-grid button { width:100%;display:block;color:inherit;text-align:start }
+.sp-grid .sp-frame { display:grid;place-items:center;aspect-ratio:4/3 }
+.sp-grid .sp-frame img { height:100%;width:100%;object-fit:contain;min-height:0 }
+.sp-grid .sp-frame { grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) }
+.sp-grid .sp-note,.sp-view .sp-note { display:block;text-align:start;font-weight:600;font-size:var(--t-note);line-height:var(--l-note);font-family:var(--text);letter-spacing:var(--k-note);margin-top:16px;color:var(--ink-2);overflow-wrap:anywhere }
+.sp-view { width:min(816px,calc(100vw - 20px));max-height:92dvh;overflow:auto;border-radius:28px;background:var(--ground-2);color:var(--ink);padding:16px;box-sizing:border-box }
+.sp-view::backdrop { background:rgba(0,0,0,.48);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px) }
+.sp-view .sp-large { width:100%;height:55dvh;object-fit:contain;display:block }
+.sp-view button { position:static;min-width:44px;min-height:44px;color:inherit }
+.sp-view .sp-actions { display:flex;align-items:center;justify-content:space-between;gap:12px }
+.sp-view a,.sp-photos label,.sp-photos .sp-catalog a { display:inline-flex;align-items:center;min-height:44px;gap:8px;color:var(--ink) }
+.sp-view button:disabled { opacity:.35 }
+.sp-photos .sp-catalog { grid-column:1/-1;text-align:start }
+.sp-photos .sp-catalog a { text-decoration:underline }
+.sp-photos :focus-visible,.sp-view :focus-visible { outline:2px solid currentColor;outline-offset:3px }
+@media(max-width:1068px){.sp-photos .sp-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }.sp-grid .sp-note { margin-top:12px }}
+@media(max-width:734px){.sp-photos .sp-grid,.sp-controls { grid-template-columns:minmax(0,1fr);gap:12px }.sp-photos .sp-grid{row-gap:32px}.sp-view {padding:12px}}
+@media(prefers-reduced-motion:no-preference){.sp-view[open]{animation:sp-appear .8s cubic-bezier(.65,0,.35,1)}@keyframes sp-appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}}

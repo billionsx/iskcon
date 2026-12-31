@@ -62,7 +62,9 @@ export function worksAt(path: string): { page?: WorkPage; move?: string } | null
   const name = w ? titleOf(w, lang) : UI.all[lang], up = w?.in ? BY_ID.get(w.in) : undefined, stop = indic(lang) ? "। " : ". ";
   /* место внутри книги или сборника: «Шаранагати», 5; без него у одноимённых глав были бы одинаковые заголовки */
   const place = up ? `${titleOf(up, lang)}${w!.ord ? `, ${isPart(w!) ? UI.chapter[lang].toLowerCase() + " " : ""}${w!.ord}` : ""}` : "";
-  return { page: { lang, id, text: !!w?.text, open: !w || !!w.text || PARENTS.has(id), title: `${name}${stop}${w ? [up && place, ACHARYAS[w.by].name[lang]].filter(Boolean).join(stop) : lang === "hi" ? "महाभाव धाम" : lang === "bn" ? "মহাভাব ধাম" : "Mahābhāva Dhāma"}`, description: w ? [aboutOf(w, lang) ?? KINDS.find((k) => k[0] === w.kind)![1][lang], up ? place : "", w.year].filter(Boolean).join(", ") : UI.about[lang], image: shareOf(w?.by ?? "bvt", lang), at: Object.fromEntries(langsOf(slug).map((l) => [l, addressOf(l, slug)])) } };
+  /* У статей одного журнала за один год без аннотаций описание различается названием. */
+  const about = w && aboutOf(w, lang);
+  return { page: { lang, id, text: !!w?.text, open: !w || !!w.text || PARENTS.has(id), title: `${name}${stop}${w ? [up && place, ACHARYAS[w.by].name[lang]].filter(Boolean).join(stop) : lang === "hi" ? "महाभाव धाम" : lang === "bn" ? "মহাভাব ধাম" : "Mahābhāva Dhāma"}`, description: w ? [!about && w.kind === "article" ? name : "", about ?? KINDS.find((k) => k[0] === w.kind)![1][lang], up ? place : "", w.year].filter(Boolean).join(", ") : UI.about[lang], image: shareOf(w?.by ?? "bvt", lang), at: Object.fromEntries(langsOf(slug).map((l) => [l, addressOf(l, slug)])) } };
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");

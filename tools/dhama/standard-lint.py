@@ -49,6 +49,8 @@ for n in CODE:
     for i, line in enumerate(f.read_text().split("\n"), 1):
         for m in re.finditer(r"\b(fontSize|lineHeight|letterSpacing|fontWeight):\s*([^,}]+)", line):
             if "var(--" not in m[2]: bad.append(f"{f.name}:{i}  размер в коде: {m[0]}")
+hold = re.search(r"\bLEN = 1 \+ ([\d.]+)", (ROOT / "path.tsx").read_text())   # лиана бхакти: «раз десять сейчас прокрутить» (владелец, 31.12.2026)
+if not hold or float(hold[1]) > 3: bad.append("path.tsx  лиана держит экран дольше трёх экранов прокрутки: ступени целиком стоят на /what-is-mahabhava")
 if "--count" in sys.argv: print(len(bad)); sys.exit(0)
 if bad:
     print(f"СТАНДАРТ: вне таблицы {len(bad)} мест. Возьмите ближайший стиль из standard.css:"); print("\n".join(bad)); sys.exit(1)

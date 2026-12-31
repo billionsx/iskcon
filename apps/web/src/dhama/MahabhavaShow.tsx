@@ -20,23 +20,25 @@ import "./roles.css";
 import { PlayGlyph, type Guest } from "./DhamaGuests";
 import { FilmViewer, type Frame } from "./FilmViewer";
 import { SCRIPTURE_VOICE } from "../ui/voice";
-import { meter } from "./meter"; import { turns, type Turns } from "./turns"; import { Wave, type Turn } from "./turn"; import { Ocean, type Tide } from "./ocean"; import { TravelsScene, type Travels } from "./trip"; import { PASSAGE, PassageScene, type Passage } from "./passage"; import { Canvas, GlobeCanvas, Loop, Pin, River, calm, entry, progress, step as at } from "./stage";
+import { meter } from "./meter"; import { turns, type Turns } from "./turns"; import { Wave, type Turn } from "./turn"; import { Ocean, type Tide } from "./ocean"; import { Chrono } from "./chrono/Chrono"; import { TravelsScene, type Travels } from "./trip"; import { PASSAGE, PassageScene, type Passage } from "./passage"; import { Canvas, GlobeCanvas, Loop, Pin, River, calm, entry, progress, step as at } from "./stage";
 import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName, useColumns } from "./galleries";
 import { Course, Foot } from "./course";
 import { CHAPTERS } from "./menu/menu";
-import { DHAMA_PARTS } from "./pages";
+import { DHAMA_PARTS, LEVELS, LEVELS_SAY, sitePage } from "./pages";
 import { Numbers } from "./numbers";
 import { Vision, flatDraws, rehearseScenes, type VisionFx, type VisionPart } from "./visions";
 import { english, pageNow, phrase, setLang, t, tongue, tr, useLang, usePage, inRussian, type Lang, type Page } from "./lang";
-import { LANGS } from "./langs";
+import { LANGS, say as word } from "./langs";
 /** Каким письмом стоит подлинник на странице каждого языка. */
 const LETTERS = { en: "bn-Latn", ru: "bn-Cyrl", hi: "bn-Deva", bn: "bn" } as const;
 import { Aside as Beside, BeyondCards, Enter, Opening, type Beyond, type Card } from "./beyond";
-import { warmFlora } from "./flora"; import { studio, warmShades } from "./shade"; import { PLATES } from "./plates"; import { warmBrushes } from "./brushes";
-import { drawPath, BhaktiPath } from "./path";
-import { holdStops } from "./stops";
+import { unveil } from "./first"; import { warmFlora } from "./flora"; import { studio, warmShades } from "./shade"; import { PLATES } from "./plates"; import { warmBrushes } from "./brushes";
+import { drawPath, BhaktiPath } from "./path"; import { Levels } from "./levels";
 import { LIFE, LifeScene, type Life } from "./life";
 import { Banner, Drifts, Highlights, HomeTiles, Intro, Phrase, QuoteCards, Shelf, Strip, Trio, type As, type Head } from "./blocks/blocks";
+
+// Выбор стабилен на протяжении жизни модуля: desktop сохраняет прежний useEffect.
+const useSceneMountEffect = typeof window !== "undefined" && (window.matchMedia?.("(pointer: coarse)").matches || window.innerWidth < 735) ? useLayoutEffect : useEffect;
 
 interface Block { kind: string; text: string | null; image: string | null }
 
@@ -71,6 +73,7 @@ type Scene = { proofs?: Proof[]; mark?: string; as?: As } & (   // as — вид
   | { t: "instagram"; feed: Guest[] }
   | ({ t: "beyond" } & Beyond)   // карточки внизу главной: каждая ведёт на свою главу /movement
   | { t: "enter"; slug: string; text: string }   // вход в страницу части
+  | { t: "chrono" }   // хронология Парампары (chrono/Chrono.tsx)
   | { t: "more"; text: string });
 
 interface Icon { has: string; src: string; alt: string; ar: [number, number] }
@@ -142,6 +145,19 @@ function build(blocks: Block[], page: Page = "") {
   if (xb?.text) { try { extras = JSON.parse(xb.text) as Extras; } catch { extras = {}; } }
   setDims(extras.dims);
   const words = Object.entries(extras.words ?? {});
+  // Уточнение владельца от 31.12.2026 для прежней версии рассказа в кеше и API.
+  const earlier = "Имя Гауранги Махапрабху привело dāsa к Е.М. Паване Прабху, наставнику в брахмачари-ашраме. По его милости в 2010 году dāsa впервые увидел Кришну, и жизнь его изменилась. В сердце появилась привязанность к Кришне, ещё совсем маленькая. dāsa изучал, как Кришна связан с Гаурангой Махапрабху, и понемногу открывалась наука о Боге.";
+  const history = words.find(([, text]) => text.split("\n", 1)[0] === earlier);
+  if (history) {
+    const [, community, ...rest] = history[1].split("\n");
+    history[1] = [
+      "Имя Гауранга привело dāsa к Е.М. Паване Прабху, наставнику в брахмачари-ашраме и духовному брату dāsa. В 2010 году по милости духовного учителя и Е.М. Паваны Прабху dāsa впервые встретился с Кришной.",
+      "С этой встречи dāsa начал понемногу отличать себя от ролей, которые играл всю жизнь и принимал за самого себя. В сердце зародилась привязанность к Кришне. Изучая, как Кришна связан с Гаурангой Махапрабху, dāsa постепенно открывал для себя науку о Боге.",
+      community,
+      "В 2014 году из исследования таттвы, Абсолютной Истины, родилась книга «Внутренний маркетинг». В ней dāsa утверждает: Шри Кришна, Верховная Личность Бога, — единственный, кто пребывает в сердце души и никогда её не оставляет.",
+      ...rest,
+    ].filter(Boolean).join("\n");
+  }
   if (words.length) blocks = blocks.map((b) => { if (!b.text || b.kind === "extras" || b.text.length > 6000) return b; const t = clean(b.text); const w = words.find(([k]) => t.startsWith(k)); return w ? { ...b, text: w[1] } : b; });
   const yt = [...(extras.youtube ?? [])];
   const filmAfter = (text: string) => {
@@ -239,6 +255,10 @@ function build(blocks: Block[], page: Page = "") {
   if (extras.trade) for (const x of scenes) if (x.t === "rail") x.images = x.images.map((y) => extras.trade![y] ?? y);
   const old = scenes.slice();   // сцены базы по порядку — по нему старые снимки находят новое место
   for (const x of extras.scenes ?? []) {
+    // Уточнённая владельцем русская редакция для прежнего снимка API.
+    if (x.scene.t === "saying" && x.scene.text === "В истории было много великих учителей, и каждый дал нам своё наставление. А тому, что делают Шрила Прабхупада и его последователи, учится весь мир.") {
+      x.scene = { ...x.scene, text: "В истории было много великих учителей, и каждый из них нас чему-то учил. Но тому, что делают Шрила Прабхупада и его последователи, учится весь мир." };
+    }
     const a = x.before ?? x.after; if (!a) continue;
     const at = scenes.findIndex((s) => s.t === a.t && (!a.has || JSON.stringify(s).includes(a.has)));
     // места не нашлось (текст в базе поправили) — сцена встаёт перед гостями, а не пропадает
@@ -282,7 +302,7 @@ const DARK_LOOKS = new Set<LookName>(["cinema", "showcase", "depth", "rivers", "
 /** Краска, на которой кончается блок: следующий светлый раздел берёт другую. */
 const SHADE: Partial<Record<As, string>> = { bento: "ab-grey", trio: "ab-grey", shelf: "ab-grey", lineup: "ab-grey", tile: "ab-grey", tiles: "ab-white", intro: "ab-white", banner: "ab-white" };
 /** Блоки, которые называют свою главу сами. */
-const OWN_NAME = new Set(["chapter", "path", "wave", "road", "guests"]);
+const OWN_NAME = new Set(["chrono", "chapter", "path", "wave", "road", "guests"]);
 /** Блоки — по пути читателя. Каждый берётся один раз; блок, которому место не назначено, не пропадает: он встаёт на «*».
  *  Семь частей целиком стоят на своих страницах, главная берёт из каждой самое сильное (brief) и входит в неё (enter): слово владельца 29.12.2026 «Да, сделай так». */
 function follow(scenes: Scene[], plot: Plot, page: Page): { scenes: Scene[]; book: number[][] } {
@@ -309,8 +329,9 @@ function follow(scenes: Scene[], plot: Plot, page: Page): { scenes: Scene[]; boo
   });
   const [rk, ri] = rest ?? [made.length - 1, made[made.length - 1].length]; made[rk].splice(ri, 0, ...left);
   if (near) { const q = near.link.after; for (const out of made) { const k = out.findIndex((x) => fits(x, q)); if (k >= 0) { out.splice(k + 1, 0, { t: "more", text: near.link.text }); break; } } }
+  for (const out of made) { const k = out.findIndex((x) => x.t === "tide"); if (k >= 0) out.splice(k + 1, 0, { t: "chrono" }); }   // под океаном — хронология: кто когда жил и у кого учился (chrono/)
   const book = made.map(chapterize);
-  if (page === "movement") return { scenes: aside, book };
+  if (page === "movement") return { scenes: aside, book }; if (page === LEVELS) return { scenes: made.flat().filter((x) => x.t === "path"), book };
   const own1 = DHAMA_PARTS.findIndex((x) => x.slug === page); const bridge = (k: number, say: string): Scene => { const p = plot.parts[k]; return { t: "bridge", n: k + 1, title: p.ch, say, fx: p.fx, more: p.more }; };
   if (own1 >= 0) return { scenes: [bridge(own1, ""), ...made[own1]], book };   // строка о части стоит вверху её страницы
   const out = plot.parts.flatMap((p, k): Scene[] => [{ ...bridge(k, p.say), as: p.as }, ...p.brief.flatMap((q): Scene[] => {
@@ -576,7 +597,7 @@ const Hero = ({ wide, tall, side }: { wide: string; tall: string; side: boolean 
 export const MahabhavaShow = (x: Parameters<typeof Show>[0]) => <Show key={usePage()} {...x} />;
 function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: Block[]; onBack: () => void; cover?: boolean; onOpen?: (id: string) => void }) {
   const root = useRef<HTMLDivElement>(null);
-  const lang = useLang(), page = pageNow(); const { scenes, hero, lead, visits, extras } = useMemo(() => tr(inRussian(() => build(blocks, page))), [blocks, lang, page]); const near = page === "movement" ? extras.plot?.beside : undefined, part = DHAMA_PARTS.findIndex((x) => x.slug === page) + 1, sub = !!near || part > 0;
+  const lang = useLang(), page = pageNow(); const { scenes, hero, lead, visits, extras } = useMemo(() => tr(inRussian(() => build(blocks, page))), [blocks, lang, page]); const near = page === "movement" ? extras.plot?.beside : undefined, part = DHAMA_PARTS.findIndex((x) => x.slug === page) + 1, levels = page === LEVELS, sub = !!near || levels || part > 0;
   /* язык меняется на том же месте страницы: запоминаем сцену под глазами и долю её высоты, после смены слов возвращаемся туда же */
   const seat = useRef<{ i: number; f: number; by: string; d: number } | null>(null); const mark = (n: Element) => n.getAttribute("data-part") ?? n.querySelector("img")?.getAttribute("src") ?? "";   // на двух языках блоков бывает поровну не всегда: место узнаём по снимку или по номеру части
   const swap = (to: Lang) => {
@@ -591,13 +612,21 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     land(); requestAnimationFrame(land); const late = [120, 300, 600, 1000, 1600].map((ms) => setTimeout(() => { if (!free) land(); }, ms)); return () => { late.forEach(clearTimeout); el.removeEventListener("wheel", stop); el.removeEventListener("touchstart", stop); };
   }, [lang]);
   useEffect(() => () => { document.documentElement.lang = "ru"; }, []);
+  useLayoutEffect(() => (lang === "wait" || !root.current ? undefined : unveil(root.current)), [lang === "wait"]);   // первый экран из самой страницы уходит, когда живой готов
 
-  useEffect(() => {
+  // На touch — до первого видимого кадра: первый свайп не теряется.
+  useSceneMountEffect(() => {
     const flora = window.setTimeout(warmFlora, 900);   // листва приходит заранее, но не раньше первого экрана
     const el = root.current; if (!el) return;
-    let hush = 0; const still = () => performance.now() - hush > 420; const stir = () => { hush = performance.now(); }; el.addEventListener("scroll", stir, { passive: true }); let undo: (() => void) | null = null, cool = () => { /* ещё не начинали */ }; let wash = () => { /* ещё не начинали */ }; const paints = calm() ? 0 : window.setTimeout(() => { wash = warmBrushes(el); }, 700); const glass = window.setTimeout(() => { cool = warmShades(el.clientWidth > 1100); }, 500);
-    const plate = el.clientWidth > 1100 && !calm() ? window.setTimeout(() => { const [fx, ...others] = [...new Set(scenes.map((s) => ("fx" in s ? String(s.fx) : "")))].filter((x) => PLATES[x]); if (fx) studio()?.want(PLATES[fx]); const later = () => { if (!others.length || !el.isConnected) return; if (still()) studio()?.want(PLATES[others.shift()!], true); window.setTimeout(later, 700); }; window.setTimeout(later, 900); }, 1900) : 0;   // остальные собираются по одной и только пока страница стоит   // первая большая картина страницы ложится в видеопамять, пока открыт первый экран
-    const drill = calm() ? 0 : window.setTimeout(() => { undo = rehearseScenes([drawPath, ...flatDraws(scenes.map((s) => ("fx" in s ? String(s.fx) : "")))], el.clientWidth, el.clientHeight, still); }, 1500);
+    // На телефоне видимый контент не зависит от очереди декодирования и виртуализации.
+    // Нативная прокрутка должна вести рисунок и слова непосредственно за пальцем.
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const touch = coarse || el.clientWidth < 735;
+    const mayFreeze = () => !coarse && el.clientWidth >= 735 && "contentVisibility" in document.documentElement.style;
+    let hush = 0; const still = (ms = 420) => performance.now() - hush > ms; const stir = () => { hush = performance.now(); }; el.addEventListener("scroll", stir, { passive: true }); let undo: (() => void) | null = null, cool = () => { /* ещё не начинали */ }; let wash = () => { /* ещё не начинали */ }; const paints = calm() || touch ? 0 : window.setTimeout(() => { wash = warmBrushes(el); }, 700); const glass = window.setTimeout(() => { cool = warmShades(el.clientWidth > 1100); }, 500);
+    const plate = !calm() ? window.setTimeout(() => { const others = [...new Set(scenes.map((s) => ("fx" in s ? String(s.fx) : "")))].filter((x) => PLATES[x]); if (others.length && el.clientWidth > 1100) studio()?.want(PLATES[others.shift()!]);   // на телефоне заранее собираются только программы сцен, картины приходят у самой сцены
+      const later = () => { if (!others.length || !el.isConnected) return; if (still(140)) studio()?.want(PLATES[others.shift()!], true); window.setTimeout(later, 260); }; window.setTimeout(later, 300); }, 900) : 0;   // остальные собираются следом, одна за другой, пока открыт первый экран: сцена, до которой дочитали раньше сборки, держала страницу до 0,4 с (замер 31.12.2026)   // первая большая картина страницы ложится в видеопамять, пока открыт первый экран
+    const drill = calm() || touch ? 0 : window.setTimeout(() => { undo = rehearseScenes([drawPath, ...flatDraws(scenes.map((s) => ("fx" in s ? String(s.fx) : "")))], el.clientWidth, el.clientHeight, still); }, 1500);
     const unguard = guardShots(el); el.classList.toggle("mds-calm", calm());   // «уменьшение движения»: сцены не закрепляются, шаги стоят подряд
     // появления
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: el, threshold: 0, rootMargin: "0px 0px 30% 0px" }   /* порог 0: высокая сцена (гости) никогда не наберёт долю видимости */);
@@ -607,26 +636,29 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     late.observe(el, { childList: true, subtree: true });
     // снимки просятся целым блоком и задолго: ряд, который листается вбок, сам свои дальние снимки не попросит, и вместо фото стояли пустые рамки
     // снимки закреплённых сцен раскрываются заранее и по одному: смена снимка под пальцем не ждёт, пока браузер его разберёт
-    const able0 = "contentVisibility" in document.documentElement.style; const warm: HTMLImageElement[] = []; let busy = false; const ready = async () => { if (busy) return; busy = true; for (let x = warm.shift(); x; x = warm.shift()) { await Promise.race([x.decode().catch(() => { /* снимок придёт сам */ }), new Promise((ok) => setTimeout(ok, 1500))]); await new Promise((ok) => setTimeout(ok, warm.length > 5 ? 50 : 120)); } busy = false; };
-    const early = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; early.unobserve(e.target); e.target.querySelectorAll<HTMLImageElement>("img[loading=lazy]").forEach((x) => { x.loading = "eager"; if (e.target.classList.contains("mds-pin")) warm.push(x); }); void ready(); }), { root: el, rootMargin: el.clientWidth >= 735 ? "700% 0px" : "500% 0px" });
+    // На первом длинном участке малая галерея успевает взять базовые портреты низким
+    // приоритетом, ещё до первого быстрого перехода вниз. Герой остаётся приоритетным.
+    if (touch) el.querySelectorAll<HTMLImageElement>(".mds-num li:not(.next) img").forEach((x) => { x.fetchPriority = "low"; x.loading = "eager"; });
+    const able0 = mayFreeze(); const warm: HTMLImageElement[] = []; let busy = false; const ready = async () => { if (busy) return; busy = true; for (let x = warm.shift(); x; x = warm.shift()) { await Promise.race([x.decode().catch(() => { /* снимок придёт сам */ }), new Promise((ok) => setTimeout(ok, 1500))]); await new Promise((ok) => setTimeout(ok, warm.length > 5 ? 50 : 120)); } busy = false; };
+    const early = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; early.unobserve(e.target); e.target.querySelectorAll<HTMLImageElement>("img[loading=lazy]").forEach((x) => { x.loading = "eager"; if (!touch && e.target.classList.contains("mds-pin")) warm.push(x); }); void ready(); }), { root: el, rootMargin: touch ? `${Math.round(el.clientHeight * 2)}px 0px` : "700% 0px" });
     /* Снимки обычных блоков выходят на лист по одному. Без этого блок, проснувшись за два экрана, рисовал весь свой ряд фотографий в один кадр, и прокрутка на Маке
        вставала до пятой доли секунды. Пока снимок не раскрыт, он придержан (.mds-hold); у самого экрана придержанных не остаётся. */
     const queue: HTMLImageElement[] = []; let turnOut = 0; const free = (x: HTMLImageElement) => x.classList.remove("mds-hold");
     const usher = async () => { if (turnOut) return; turnOut = 1; for (let x = queue.shift(); x; x = queue.shift()) { if (!x.classList.contains("mds-hold")) continue; const y = x; await Promise.race([y.decode().catch(() => { /* снимок придёт сам */ }), new Promise((ok) => setTimeout(ok, 700))]); free(y); await new Promise((ok) => setTimeout(ok, 34)); } turnOut = 0; };
     const lead = (n: HTMLElement) => { const list = [...n.querySelectorAll<HTMLImageElement>("img.mds-hold")]; if (list.length) { queue.push(...list); void usher(); } };
     const hold = calm() || !able0 ? null : new IntersectionObserver((es) => es.forEach((e) => { const n = e.target as HTMLElement; if (e.isIntersecting) { n.querySelectorAll<HTMLImageElement>("img.mds-hold").forEach(free); hold?.unobserve(n); } }), { root: el, rootMargin: "45% 0px" });
-    if (hold) window.setTimeout(() => [...(el.querySelector(".mds-main")?.children ?? [])].forEach((n) => { if (!(n instanceof HTMLElement) || n.matches(".mds-pin") || n.querySelector(".mds-pin") || n.getBoundingClientRect().top < el.clientHeight * 1.5) return; const list = n.querySelectorAll("img"); if (!list.length) return; list.forEach((x) => { if (!x.closest(".next")) x.classList.add("mds-hold"); }); hold.observe(n); }), 700);
+    const holdTimer = hold ? window.setTimeout(() => [...(el.querySelector(".mds-main")?.children ?? [])].forEach((n) => { if (!(n instanceof HTMLElement) || n.matches(".mds-pin") || n.querySelector(".mds-pin") || n.getBoundingClientRect().top < el.clientHeight * 1.5) return; const list = n.querySelectorAll("img"); if (!list.length) return; list.forEach((x) => { if (!x.closest(".next")) x.classList.add("mds-hold"); }); hold.observe(n); }), 700) : 0;
     [...(el.querySelector(".mds-main")?.children ?? [])].forEach((n) => early.observe(n));
     // в работе только то, что рядом с экраном. Страница длинная, под две сотни экранов; браузер держал её всю и на каждом кадре
     // заново перебирал слои. Блок, ушедший дальше двух экранов, сохраняет свою высоту, а его содержимое браузер не трогает.
-    const kids = [...(el.querySelector(".mds-main")?.children ?? [])].filter((n): n is HTMLElement => n instanceof HTMLElement && !n.querySelector(".mds-stop")), able = "contentVisibility" in document.documentElement.style; let wide = el.clientWidth, again = 0;
+    const kids = [...(el.querySelector(".mds-main")?.children ?? [])].filter((n): n is HTMLElement => n instanceof HTMLElement); let wide = el.clientWidth, again = 0;
     const show = (n: HTMLElement) => { n.style.removeProperty("content-visibility"); n.style.removeProperty("height"); };
     // Поля и рамка блока, у которого высота меряется по содержимому: без этого отдыхающий блок становился выше на свои поля и сдвигал всё под собой.
     // У самой черты он то отдыхал, то просыпался каждый кадр, и карточки «Садху» и «Святая Дхама» виделись дважды: «Косяк при прокрутке» (владелец, 29.12.2026).
     const frame = (n: HTMLElement) => { const c = getComputedStyle(n); return c.boxSizing === "border-box" ? 0 : [c.paddingTop, c.paddingBottom, c.borderTopWidth, c.borderBottomWidth].reduce((x, y) => x + (parseFloat(y) || 0), 0); };
     const calmly = new IntersectionObserver((es) => { const off = es.filter((e) => !e.isIntersecting && (e.target as HTMLElement).style.contentVisibility !== "auto").map((e) => [e.target as HTMLElement, e.target.getBoundingClientRect().height] as const).filter((x) => x[1] > 0); es.forEach((e) => { if (e.isIntersecting) { show(e.target as HTMLElement); lead(e.target as HTMLElement); } }); off.forEach(([n, h]) => { n.style.height = `${h - frame(n)}px`; n.style.setProperty("content-visibility", "auto"); }); }, { root: el, rootMargin: "230% 0px" });
-    const settle = window.setTimeout(() => { if (able) kids.forEach((n) => calmly.observe(n)); }, 700);
-    const turned = () => { if (el.clientWidth === wide) return; wide = el.clientWidth; calmly.disconnect(); kids.forEach(show); clearTimeout(again); again = window.setTimeout(() => { if (able) kids.forEach((n) => calmly.observe(n)); }, 600); }; window.addEventListener("resize", turned);
+    const settle = window.setTimeout(() => { if (mayFreeze()) kids.forEach((n) => calmly.observe(n)); }, 700);
+    const turned = () => { if (el.clientWidth === wide) return; wide = el.clientWidth; calmly.disconnect(); kids.forEach(show); clearTimeout(again); if (!mayFreeze()) { clearTimeout(holdTimer); hold?.disconnect(); queue.length = 0; el.querySelectorAll<HTMLImageElement>("img.mds-hold").forEach(free); } again = window.setTimeout(() => { if (mayFreeze()) kids.forEach((n) => calmly.observe(n)); }, 600); }; window.addEventListener("resize", turned);
     // прокрутка → --p. Ход пишется только сценам у экрана и никогда — корню страницы: свойство на корне заставляло
     // телефон пересчитывать стили всех узлов на каждом кадре, отсюда и рывки. Сначала все замеры, потом все записи.
     let raf = 0, quick = false; let lastTop = el.scrollTop, lastAt = performance.now();
@@ -637,23 +669,31 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     const paint = () => {
       raf = 0; const vh = el.clientHeight; const top = el.scrollTop;
       const now = performance.now(); quick = Math.abs(top - lastTop) / Math.max(1, now - lastAt) > vh * 0.0026; lastTop = top; lastAt = now;   // быстрый свайп: слова сцены ждут, пока ход успокоится
-      const seen = [...near].map((n) => [n, n.getBoundingClientRect()] as const);
+      // После быстрого свайпа наблюдатель может ещё помнить предыдущую сцену. На touch
+      // считываем геометрию отмеченных сцен одним пакетным замером, не ожидая его callback.
+      const seen = [...(touch ? marked : near)].map((n) => [n, n.getBoundingClientRect()] as const)
+        .filter(([, r]) => !touch || (r.bottom > -vh && r.top < vh * 2));
       for (const [n, r] of seen) {
-        const kind = n.dataset.p; let e = 1; if (kind === "pin") { e = Math.max(0, Math.min(1, 1 - r.top / Math.max(1, vh))); n.classList.toggle("soon", e < 0.86); }
+        const kind = n.dataset.p; let e = 1; if (kind === "pin") { e = Math.max(0, Math.min(1, 1 - r.top / Math.max(1, vh))); n.classList.toggle("soon", !touch && e < 0.86); }
         const raw = kind === "hero" ? Math.min(1, top / Math.max(1, vh)) : kind === "pin" ? -r.top / Math.max(1, r.height - vh) : (vh * 0.9 - r.top) / (r.height + vh * 0.42);
-        const to0 = Math.max(0, Math.min(1, raw)); let m = ways.get(n); if (!m) { ways.set(n, (m = { p: to0, v: 0, to: to0, e, ev: 0, et: e, w: -1 })); progress.set(n, to0); entry.set(n, e); } m.to = to0; m.et = e; if (direct || Math.abs(to0 - m.p) > 0.5) { m.p = to0; m.v = 0; m.e = e; m.ev = 0; } live.add(n);
+        const to0 = Math.max(0, Math.min(1, raw)); let m = ways.get(n); if (!m) { ways.set(n, (m = { p: to0, v: 0, to: to0, e, ev: 0, et: e, w: -1 })); progress.set(n, to0); entry.set(n, e); } m.to = to0; m.et = e; if (directScroll || Math.abs(to0 - m.p) > 0.5) { m.p = to0; m.v = 0; m.e = e; m.ev = 0; }
+        if (touch) {
+          progress.set(n, to0); entry.set(n, e);
+          if (m.w !== to0) { m.w = to0; if (moved(n)) n.style.setProperty("--p", to0.toFixed(5)); }
+          if (direct) steps(n, to0, 0); else live.add(n);   // рисунок идёт прямо за пальцем, а слова гаснут и загораются, как у Apple: мгновенная смена виделась морганием
+        } else live.add(n);
       }
-      if (!run) { run = requestAnimationFrame(glide); clock = 0; }
+      if (live.size && !run) { run = requestAnimationFrame(glide); clock = 0; }
     };
     /* Ход сцен. Прокрутка остаётся родной, а рисунок, слова и свет мягко догоняют её по времени, а не по числу кадров: колесо мыши идёт
        ступенями, и всё, что привязано к прокрутке прямо, дёргается вместе с ним. Слово владельца 28.12.2026: «На маке анимация дерганная не
        плавная и не как apple». Это пружина без отскока: скорость тоже меняется плавно, без толчка на каждой ступени. Один ход на всех. */
-    type Way = { p: number; v: number; to: number; e: number; ev: number; et: number; w: number }; const ways = new Map<HTMLElement, Way>(), live = new Set<HTMLElement>(); let run = 0, clock = 0; const direct = calm(), W0 = window.matchMedia("(pointer: coarse)").matches ? 26 : 13;
+    type Way = { p: number; v: number; to: number; e: number; ev: number; et: number; w: number }; const ways = new Map<HTMLElement, Way>(), live = new Set<HTMLElement>(); let run = 0, clock = 0; const direct = calm(), directScroll = direct || touch, W0 = 13;
     const pull = (x: number, v: number, to: number, dt: number): [number, number] => { const k = Math.exp(-W0 * dt), d = x - to, q = (v + W0 * d) * dt; return [to + (d + q) * k, (v - W0 * q) * k]; };
     const glide = (t: number) => {
       run = 0; const dt = Math.min(0.05, clock ? (t - clock) / 1000 : 1 / 60); clock = t; const top = 0.7 * dt;
       for (const n of live) {
-        const m = ways.get(n)!; if (!direct) { let [p, v] = pull(m.p, m.v, m.to, dt); if (Math.abs(p - m.p) > top) { p = m.p + Math.sign(p - m.p) * top; v = Math.sign(v) * 0.7; } m.p = Math.abs(m.to - p) < 0.00004 && Math.abs(v) < 0.0006 ? m.to : p; m.v = m.p === m.to ? 0 : v; [m.e, m.ev] = pull(m.e, m.ev, m.et, dt); if (Math.abs(m.et - m.e) < 0.0004) { m.e = m.et; m.ev = 0; } }
+        const m = ways.get(n)!; if (!directScroll) { let [p, v] = pull(m.p, m.v, m.to, dt); if (Math.abs(p - m.p) > top) { p = m.p + Math.sign(p - m.p) * top; v = Math.sign(v) * 0.7; } m.p = Math.abs(m.to - p) < 0.00004 && Math.abs(v) < 0.0006 ? m.to : p; m.v = m.p === m.to ? 0 : v; [m.e, m.ev] = pull(m.e, m.ev, m.et, dt); if (Math.abs(m.et - m.e) < 0.0004) { m.e = m.et; m.ev = 0; } }
         const p = Math.max(0, Math.min(1, m.p)); progress.set(n, p); entry.set(n, m.e); if (Math.abs(p - m.w) > 0.0002 || (p === m.to && p !== m.w)) { m.w = p; if (moved(n)) n.style.setProperty("--p", p.toFixed(5)); }
         if (steps(n, p, dt) && m.p === m.to && m.e === m.et) live.delete(n);
       }
@@ -667,7 +707,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
         const tail = /mds-(story|turn|deeds)|is-plain/.test(n.className) ? 0.15 : 0.8;   // снимок не стоит после последних слов
         const x = p * (all + tail); const cur = Number(n.dataset.k ?? -1); let to = Math.min(all - 1, Math.floor(x)), held = false;   // последний шаг стоит дольше
         if (Math.abs(to - cur) === 1 && (to > cur ? x - to : cur - x) < 0.07) to = cur;   // у самой границы шаг не мечется туда и обратно
-        if (to !== cur && cur >= 0 && quick && performance.now() - lastAt < 110 && p > 0 && p < 1 && !n.matches(".mds-way")) { to = cur; held = true; }   // быстрый свайп: слова ждут, пока ход успокоится
+        if (to !== cur && cur >= 0 && !touch && quick && performance.now() - lastAt < 110 && p > 0 && p < 1 && !n.matches(".mds-way")) { to = cur; held = true; }   // быстрый свайп: слова ждут, пока ход успокоится
         if (to !== cur) n.dataset.k = String(to);
         let list = parts.get(n); if (!list) parts.set(n, (list = [...n.querySelectorAll<HTMLElement>("[data-step]")])); const row = list, words = row.filter((y) => y.classList.contains("mds-step"));
         let go = swaps.get(n); if (!go) { words.forEach((y) => { y.style.opacity = ""; });
@@ -677,10 +717,9 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     const watch = new IntersectionObserver((es) => { es.forEach((e) => { const n = e.target as HTMLElement; n.classList.toggle("mds-live", e.isIntersecting); if (e.isIntersecting) near.add(n); else near.delete(n); }); onScroll(); }, { root: el, rootMargin: "80% 0px" });
     const marked = el.querySelectorAll<HTMLElement>("[data-p]"); marked.forEach((n) => { near.add(n); watch.observe(n); });
     function onScroll() { if (!raf) raf = requestAnimationFrame(paint); }
-    const loose = calm() ? () => { /* без движения остановок нет */ } : holdStops(el);
     el.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", onScroll);
     paint(); const unmeter = meter(el);
-    return () => { loose(); unguard(); clearTimeout(drill); undo?.(); el.removeEventListener("scroll", stir); clearTimeout(flora); clearTimeout(glass); clearTimeout(plate); cool(); clearTimeout(paints); wash(); clearTimeout(settle); clearTimeout(again); calmly.disconnect(); kids.forEach(show); window.removeEventListener("resize", turned); swaps.forEach((x) => x.clear()); io.disconnect(); late.disconnect(); early.disconnect(); hold?.disconnect(); queue.length = 0; el.querySelectorAll<HTMLImageElement>("img.mds-hold").forEach(free); watch.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); cancelAnimationFrame(run); unmeter?.(); };
+    return () => { unguard(); clearTimeout(drill); undo?.(); el.removeEventListener("scroll", stir); clearTimeout(flora); clearTimeout(glass); clearTimeout(plate); cool(); clearTimeout(paints); wash(); clearTimeout(settle); clearTimeout(again); clearTimeout(holdTimer); calmly.disconnect(); kids.forEach(show); window.removeEventListener("resize", turned); swaps.forEach((x) => x.clear()); io.disconnect(); late.disconnect(); early.disconnect(); hold?.disconnect(); queue.length = 0; el.querySelectorAll<HTMLImageElement>("img.mds-hold").forEach(free); watch.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); cancelAnimationFrame(run); unmeter?.(); };
   }, [scenes]);
 
   let afterChapter = false; let numsShown = sub || scenes.some((s) => s.t === "nums");
@@ -714,12 +753,13 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     if (s.mark && part) out.push(<div key={`${i}m`} className="mds-mark" data-ch={s.mark} />);
     const tight = afterChapter && (s.t === "rail" || s.t === "figure" || s.t === "text" || s.t === "mile" || s.t === "statement" || s.t === "roster");
     const cls = "mds-scene" + (tight ? " mds-tight" : "");
-    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road" && s.t !== "vision" && s.t !== "travels" && s.t !== "tide" && s.t !== "bridge" && s.t !== "nums" && s.t !== "verses" && s.t !== "beyond" && s.t !== "more" && s.t !== "enter" && !LIFE.has(s.t) && !PASSAGE.has(s.t);
+    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road" && s.t !== "vision" && s.t !== "travels" && s.t !== "tide" && s.t !== "chrono" && s.t !== "bridge" && s.t !== "nums" && s.t !== "verses" && s.t !== "beyond" && s.t !== "more" && s.t !== "enter" && !LIFE.has(s.t) && !PASSAGE.has(s.t);
     if (s.proofs) afterChapter = false;
     const proofs = s.proofs?.length ? <Proofs key={`${i}p`} items={s.proofs} center={s.t === "quote"} narrow={s.t === "text"} icons={extras.icons} /> : null;
     switch (s.t) {
       case "path":
-        if (s.steps.length > 9) out.push(<BhaktiPath key={i} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />);
+        if (levels) { out.push(<Levels key={i} proofs={s.proofs ?? []} k={kit} />); return; }
+        if (s.steps.length > 9) out.push(<BhaktiPath key={i} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />, <Beside key={`${i}w`} to={LEVELS} text={word(tongue(), sitePage(LEVELS)!.name)} />);
         else out.push(
           <section key={i} className="mds-scene"><div className="mds-col" style={{ maxWidth: "var(--column)" }}>
             <div className="mds-eyebrow mds-reveal">{t("Путь")}</div>
@@ -771,6 +811,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
       case "wave": out.push(<Wave key={i} s={s} />); break;
       case "travels": out.push(<TravelsScene key={i} s={s} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break;
       case "tide": out.push(<Ocean key={i} s={s} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break;
+      case "chrono": out.push(<Chrono key={i} />); break;
       case "prophecy": out.push(<Prophecy key={i} s={s} />); break;
       case "clip": out.push(<section key={i} className="mds-scene"><Clip s={s} /></section>); break;
       case "road": out.push(<section key={i} className="mds-scene" data-ch={typo("Врадж и Маяпур")}><Road s={s} /></section>); break;
@@ -811,7 +852,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
   return (
     <div ref={root} className="mds" lang={lang === "en" ? "en" : "ru"} aria-busy={lang === "wait" || undefined}>
       <Course root={root} page={lang} onBack={cover ? undefined : onBack} onLang={swap} part={part} parts={near?.parts.map((x) => [x.card?.id ?? x.id ?? "", x.ch] as const)} />
-      {sub ? <Opening n={part || undefined} title={lang === "wait" ? "" : near?.title ?? extras.plot?.parts[part - 1]?.ch ?? ""} say={lang === "wait" ? "" : near?.say ?? extras.plot?.parts[part - 1]?.say ?? ""} /> : <section className="mds-hero" data-p="hero">
+      {levels ? <Opening title={lang === "wait" ? "" : word(tongue(), sitePage(LEVELS)!.name)} say={lang === "wait" ? "" : word(tongue(), LEVELS_SAY)} /> : sub ? <Opening n={part || undefined} title={lang === "wait" ? "" : near?.title ?? extras.plot?.parts[part - 1]?.ch ?? ""} say={lang === "wait" ? "" : near?.say ?? extras.plot?.parts[part - 1]?.say ?? ""} /> : <section className="mds-hero" data-p="hero">
         <div className="mds-hero-pin">
           {hero && <Hero wide={extras.hero_tall ?? hero} tall={extras.hero_tall ?? HERO_TALL} side={!!extras.hero_tall} />}
           <div className="mds-hero-veil" aria-hidden />

@@ -2,13 +2,18 @@
 
 Запуск на GitHub: python tools/dhama/en_sources.py адреса.txt папка. Каждая строка — путь в vedabase.io/en/library/.
 Кладёт перевод и комментарий в out/<путь>.txt и живую страницу Дхамы в out/live.json. Ничего не публикует."""
+if __package__:
+    from .source_http import read_source
+else:
+    from source_http import read_source
+
 import json, re, sys, time, urllib.request
 from pathlib import Path
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"}
 def get(u):
     for k in range(3):
         try:
-            with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60) as r: return r.read().decode("utf-8", "replace")
+            return read_source(urllib.request.Request(u, headers=UA), timeout=60, operation="Проверка текста").decode("utf-8", "replace")
         except Exception as e: err = str(e)[:80]; time.sleep(2 + 3 * k)
     return "ОШИБКА " + err
 out = Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)

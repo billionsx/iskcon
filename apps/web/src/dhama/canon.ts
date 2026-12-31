@@ -39,7 +39,7 @@ const mahaprabhu = (s: string) => s
   .replace(/Шри Гауранг([а-яё]+) Махапрабху/g, "Гауранг$1 Махапрабху")
   .replace(/^GAURANGA$/, "Гауранга Махапрабху")
   .replace(/Спутники Махапрабху/g, "Спутники Гауранги Махапрабху")
-  .replace(/(^|[^А-Яа-яЁё])((?:Нитай )?)(Гауранг(?:а|и|е|у|ой))(?! (?:Махапрабху|Лил|Махабхава|Шри Рад))(?![а-яё]|-)/g, (m, a, n, w, i: number, all: string) => (n || /(^|[^а-яё])имя $/.test(all.slice(0, i + a.length)) || (a === "«" && all[i + m.length] === "»") ? m : `${a}${w} Махапрабху`));   // «имя Гауранга» и центр «Гауранга» — само имя
+  .replace(/(^|[^А-Яа-яЁё])((?:Нитай )?)(Гауранг(?:а|и|е|у|ой))(?! (?:Махапрабху|Лил|Махабхава|Шри Рад))(?![а-яё]|-)/g, (m, a, n, w, i: number, all: string) => (n || /(^|[^а-яё])[Ии]мя $/.test(all.slice(0, i + a.length)) || (a === "«" && all[i + m.length] === "»") ? m : `${a}${w} Махапрабху`));   // «имя Гауранга» и центр «Гауранга» — само имя
 
 export const own = (s: string | null | undefined): string => (english() ? t((s ?? "").trim()) : ownRu(s));
 const ownRu = (s: string | null | undefined): string => mahaprabhu(canon(s))

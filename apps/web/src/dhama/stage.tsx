@@ -28,12 +28,11 @@ export const smooth = (x: number) => { const k = clamp(x); return k * k * (3 - 2
 /** Шаги закреплённой сцены: на экране один, остальные ждут; при уменьшении движения стоят подряд. */
 export const step = (k: number) => ({ "data-step": k, className: "mds-step" + (k === 0 ? " on" : "") });
 
-/** Сцена длиной len экранов; внутри — неподвижный экран. stops — где прокрутка останавливается, в экранах от начала сцены. */
-export function Pin({ len, steps, stops, className, label, chapter, part, style, children }: { len: number; steps?: number; stops?: number[]; className?: string; label?: string; chapter?: string; part?: number; style?: CSSProperties; children: ReactNode }) {
+/** Сцена длиной len экранов; внутри — неподвижный экран. Остановок прокрутки нет нигде: страница apple.com всегда идёт свободно. */
+export function Pin({ len, steps, className, label, chapter, part, style, children }: { len: number; steps?: number; className?: string; label?: string; chapter?: string; part?: number; style?: CSSProperties; children: ReactNode }) {
   return (
     <section className={"mds-pin" + (className ? ` ${className}` : "")} data-p="pin" data-steps={steps} data-ch={chapter} data-part={part} aria-label={label} style={{ ...vars({ "--len": len, "--n": steps ?? 1 }), ...style }}>
       <div className="mds-stage">{children}</div>
-      {stops?.map((x) => <i key={x} className="mds-stop" aria-hidden style={{ top: `${(x * 100).toFixed(2)}svh` }} />)}
     </section>
   );
 }
@@ -132,7 +131,7 @@ function Flat({ draw, className, lead, ahead = "40% 0px" }: { draw: Draw; classN
       w = box.clientWidth; h = box.clientHeight; if (!w || !h) return; if (first) { first = false; if (w > 1100) flats.g = 0; } if (made < 0) made = flats.step();
       if (!c) { c = lend(); g = c.getContext("2d"); box.appendChild(c); } if (!g) return;
       const d = fit(w, h, Math.min(GRADES[still ? 0 : made], window.devicePixelRatio || 1)), W = Math.max(1, Math.round(w * d)), H = Math.max(1, Math.round(h * d));
-      if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } else { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, W, H); } g.setTransform(d, 0, 0, d, 0, 0);
+      if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } else { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, W, H); } g.setTransform(d, 0, 0, d, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "low";   // холст общий, и настройка прежней сцены оставалась на нём: с «high» Chrome на MacBook Air рисовал кадр за 25–37 мс вместо 16,7. «medium» здесь нельзя: Safari на iPhone строит к каждому снимку уменьшенные копии, и начало главной вставало до секунды (замеры 31.12.2026)
     };
     let leave = 0; const free = () => { if (c) back(c); c = g = null; made = grow = -1; clearTimeout(leave); if (draw.drop) leave = window.setTimeout(draw.drop, 5000); };
     const tick = (now: number) => {

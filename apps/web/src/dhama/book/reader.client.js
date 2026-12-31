@@ -110,10 +110,11 @@
   const seek = $("#seek"); seek.addEventListener("input", () => { seek.dataset.live = "1"; seek.style.setProperty("--at", seek.value / 10 + "%"); $("#now").textContent = S[from(seek.value / 1000).s].dataset.t; }); seek.addEventListener("change", () => { delete seek.dataset.live; go(+seek.value >= 1000 ? { s: S.length - 1 } : from(seek.value / 1000)); });
 
   /* ── листы ── */
-  const open = (d) => { d.showModal(); }, shut = () => $$("dialog[open]").forEach((d) => d.close());
-  $$("dialog").forEach((d) => { d.addEventListener("click", (e) => { if (e.target === d) { const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); } }); const x = $(".x", d); if (x) x.addEventListener("click", () => d.close()); });
+  const bye = (d) => { if (!d.open || d.classList.contains("bye")) return; if (matchMedia("(prefers-reduced-motion: reduce)").matches) { d.close(); return; } d.classList.add("bye"); setTimeout(() => { d.classList.remove("bye"); if (d.open) d.close(); }, 240); };   // окно гаснет, а не пропадает
+  const open = (d) => { d.showModal(); }, shut = () => $$("dialog[open]").forEach(bye);
+  $$("dialog").forEach((d) => { d.addEventListener("click", (e) => { if (e.target === d) { const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) bye(d); } }); d.addEventListener("cancel", (e) => { e.preventDefault(); bye(d); }); const x = $(".x", d); if (x) x.addEventListener("click", () => bye(d)); });
   $("#toc-b").addEventListener("click", () => { $$("#list a").forEach((a) => a.toggleAttribute("aria-current", a.hash === "#" + S[here.s].id)); drawMarks(); open($("#toc")); const c = $("#list a[aria-current]"); if (c) c.scrollIntoView({ block: "center" }); });
-  $("#list").addEventListener("click", (e) => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); shut(); unhit(); go({ s: at.get(a.hash.slice(1)) }); });
+  $("#list").addEventListener("click", (e) => { const a = e.target.closest("a"); if (!a || !a.hash) return; e.preventDefault(); shut(); unhit(); go({ s: at.get(a.hash.slice(1)) }); });
   $$("input[name=tab]").forEach((r) => r.addEventListener("change", () => { $("#list").hidden = r.value !== "list"; $("#marks").hidden = r.value !== "marks"; }));
   const el = (t, o = {}, ...c) => { const x = Object.assign(document.createElement(t), o); x.append(...c); return x; };
   const line = (m) => { const s = at.get(m.s); if (s === undefined || !blocks[s][m.b]) return ""; const t = blocks[s][m.b].textContent, a = m.o ? t.slice(0, m.o).search(/\S+$/) : 0, x = t.slice(a < 0 ? m.o : a); return x.length > 110 ? x.slice(0, 110).replace(/[\s.,:;!?…—–]+\S*$/, "") + "…" : x; };
