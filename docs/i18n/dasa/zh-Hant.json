@@ -23,6 +23,10 @@
   "channel": "在 Telegram 上閱讀全部隨筆",
   "years": [
     {
+      "id": 2007,
+      "text": "dāsa 聆聽 H.G. Audārya Dhāma Prabhu 的講座，由此認識了奎師那知覺。"
+    },
+    {
       "id": 2008,
       "text": "dāsa 第一次參加 Bhakti Saṅgama。至今令他難忘的，是 H.G. Sarvātmā Prabhu 在葉夫帕托里亞領唱的聖名。"
     },
@@ -106,6 +110,10 @@
       "text": "H.H. Bhakti Vijñāna Gosvāmī Mahārāja"
     },
     {
+      "id": "audarya",
+      "text": "H.G. Audārya Dhāma Prabhu"
+    },
+    {
       "id": "pavana",
       "text": "H.G. Pāvana Prabhu"
     },
@@ -130,6 +138,10 @@
     {
       "id": "guru",
       "text": "dāsa 的靈性導師。2014年，他指引 dāsa 前往茹阿妲昆達湖畔。"
+    },
+    {
+      "id": "audarya",
+      "text": "他的講座讓 dāsa 認識了奎師那知覺。"
     },
     {
       "id": "pavana",

@@ -23,6 +23,10 @@
   "channel": "Toutes les notes sur Telegram",
   "years": [
     {
+      "id": 2007,
+      "text": "dāsa a découvert la conscience de Kṛṣṇa en écoutant les conférences de Sa Grâce Audārya Dhāma Prabhu."
+    },
+    {
       "id": 2008,
       "text": "Le premier Bhakti Saṅgama de dāsa. Il a gardé le souvenir des kīrtanas de Sa Grâce Sarvātmā Prabhu à Eupatoria."
     },
@@ -106,6 +110,10 @@
       "text": "Sa Sainteté Bhakti Vijñāna Gosvāmī Mahārāja"
     },
     {
+      "id": "audarya",
+      "text": "Sa Grâce Audārya Dhāma Prabhu"
+    },
+    {
       "id": "pavana",
       "text": "Sa Grâce Pāvana Prabhu"
     },
@@ -130,6 +138,10 @@
     {
       "id": "guru",
       "text": "Son maître spirituel, qui l’a envoyé sur les rives de Rādhā Kuṇḍa en 2014."
+    },
+    {
+      "id": "audarya",
+      "text": "Ses conférences ont fait découvrir à dāsa la conscience de Kṛṣṇa."
     },
     {
       "id": "pavana",

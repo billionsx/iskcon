@@ -23,6 +23,10 @@
   "channel": "Todas las notas en Telegram",
   "years": [
     {
+      "id": 2007,
+      "text": "dāsa conoció la conciencia de Kṛṣṇa escuchando las conferencias de Su Gracia Audārya Dhāma Prabhu."
+    },
+    {
       "id": 2008,
       "text": "El primer Bhakti Saṅgama de dāsa. Los kīrtanas de Su Gracia Sarvātmā Prabhu en Eupatoria quedaron en su memoria."
     },
@@ -106,6 +110,10 @@
       "text": "Su Santidad Bhakti Vijñāna Gosvāmī Mahārāja"
     },
     {
+      "id": "audarya",
+      "text": "Su Gracia Audārya Dhāma Prabhu"
+    },
+    {
       "id": "pavana",
       "text": "Su Gracia Pāvana Prabhu"
     },
@@ -130,6 +138,10 @@
     {
       "id": "guru",
       "text": "Su maestro espiritual, que en 2014 lo envió a las orillas de Rādhā Kuṇḍa."
+    },
+    {
+      "id": "audarya",
+      "text": "Sus conferencias dieron a conocer a dāsa la conciencia de Kṛṣṇa."
     },
     {
       "id": "pavana",

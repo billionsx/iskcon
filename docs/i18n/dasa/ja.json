@@ -23,6 +23,10 @@
   "channel": "Telegram で随想をすべて読む",
   "years": [
     {
+      "id": 2007,
+      "text": "dāsa は H.G. Audārya Dhāma Prabhu の講話を聴き、クリシュナ意識を知りました。"
+    },
+    {
       "id": 2008,
       "text": "dāsa は初めてバクティ・サンガマに参加しました。エフパトリアでの H.G. Sarvātmā Prabhu のキールタンが、今も心に残っています。"
     },
@@ -106,6 +110,10 @@
       "text": "H.H. Bhakti Vijñāna Gosvāmī Mahārāja"
     },
     {
+      "id": "audarya",
+      "text": "H.G. Audārya Dhāma Prabhu"
+    },
+    {
       "id": "pavana",
       "text": "H.G. Pāvana Prabhu"
     },
@@ -130,6 +138,10 @@
     {
       "id": "guru",
       "text": "dāsa の師。2014年、dāsa をラーダー・クンダのほとりへと送り出しました。"
+    },
+    {
+      "id": "audarya",
+      "text": "その講話を通して、dāsa はクリシュナ意識を知りました。"
     },
     {
       "id": "pavana",

@@ -23,6 +23,10 @@
   "channel": "Xem tất cả ghi chép trên Telegram",
   "years": [
     {
+      "id": 2007,
+      "text": "dāsa biết đến tâm thức Kṛṣṇa khi lắng nghe các bài giảng của H.G. Audārya Dhāma Prabhu."
+    },
+    {
       "id": 2008,
       "text": "Lần đầu tiên dāsa tham dự Bhakti Saṅgama. Anh vẫn nhớ mãi những buổi kīrtana do H.G. Sarvātmā Prabhu dẫn dắt ở Yevpatoria."
     },
@@ -106,6 +110,10 @@
       "text": "H.H. Bhakti Vijñāna Gosvāmī Mahārāja"
     },
     {
+      "id": "audarya",
+      "text": "H.G. Audārya Dhāma Prabhu"
+    },
+    {
       "id": "pavana",
       "text": "H.G. Pāvana Prabhu"
     },
@@ -130,6 +138,10 @@
     {
       "id": "guru",
       "text": "Vị thầy tâm linh của dāsa. Năm 2014, thầy đã cử dāsa đến bên bờ hồ Rādhā Kuṇḍa."
+    },
+    {
+      "id": "audarya",
+      "text": "Những bài giảng ấy đã đưa dāsa đến với tâm thức Kṛṣṇa."
     },
     {
       "id": "pavana",

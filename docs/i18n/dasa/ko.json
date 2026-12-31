@@ -23,6 +23,10 @@
   "channel": "텔레그램에서 단상 전체 보기",
   "years": [
     {
+      "id": 2007,
+      "text": "dāsa는 H.G. Audārya Dhāma Prabhu의 강연을 들으며 끄리쉬나 의식을 알게 되었습니다."
+    },
+    {
       "id": 2008,
       "text": "dāsa가 처음으로 박띠 상가마에 참가했습니다. 예프파토리야에서 H.G. Sarvātmā Prabhu가 이끈 끼르따나는 지금도 마음에 남아 있습니다."
     },
@@ -106,6 +110,10 @@
       "text": "H.H. Bhakti Vijñāna Gosvāmī Mahārāja"
     },
     {
+      "id": "audarya",
+      "text": "H.G. Audārya Dhāma Prabhu"
+    },
+    {
       "id": "pavana",
       "text": "H.G. Pāvana Prabhu"
     },
@@ -130,6 +138,10 @@
     {
       "id": "guru",
       "text": "dāsa의 영적 스승입니다. 2014년에 dāsa를 라다 꾼다 호숫가로 보내셨습니다."
+    },
+    {
+      "id": "audarya",
+      "text": "그의 강연을 통해 dāsa는 끄리쉬나 의식을 알게 되었습니다."
     },
     {
       "id": "pavana",
