@@ -1,0 +1,13 @@
+{
+  "delayed": {
+    "count": 1,
+    "loaded": 1,
+    "missing": [],
+    "visibleOpacity": [
+      1
+    ],
+    "waitMs": 504
+  },
+  "brokenRejected": true,
+  "brokenDiagnostic": "Portraits did not decode within 1500 ms: {'count': 1, 'loaded': 0, 'missing': ['data:image/png;base64,broken'], 'visibleOpacity': [1]}"
+}

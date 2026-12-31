@@ -25,6 +25,8 @@ import re
 import sys
 from pathlib import Path
 
+import laws_exact
+
 ROOT = Path(__file__).resolve().parents[1]
 CI = ROOT / ".github" / "workflows"
 WEB = ROOT / "apps" / "web"
@@ -391,11 +393,9 @@ def check_f022():
     bad = []
     wf = ROOT / ".github" / "workflows"
     for f in sorted(wf.glob("*.yml")):
-        t = read(f)
-        commits = re.search(r"git\s+(add|commit)", t) and "apps/web/" in t
-        if not commits:
-            continue
-        if "deploy-web.yml/dispatches" in t:
+        # Не «слово git рядом с apps/web», а сам закон: пуш в main без вызова выкладки.
+        # Снимки и данные в свою ветку людям не выкладывают (laws_exact.f022_breaks).
+        if not laws_exact.f022_breaks(read(f)):
             continue
         if f.name in F022_DEBT:
             continue

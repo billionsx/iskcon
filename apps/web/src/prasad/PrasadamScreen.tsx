@@ -232,7 +232,7 @@ function RecipesSection({ onOpenRecipe, onOpenBook, flash }: { onOpenRecipe: (sl
       <div style={{ marginTop: 14 }}><Eyebrow>Диета</Eyebrow></div>
       {/* ЗКН-Н006: Tier-4 — общий FilterChips (контур) */}
       <NavFilterChips items={DIET_NAV} active={diet ?? "any"}
-        onChange={(v) => setDiet(v === "any" ? null : v)} ariaLabel="Диета" />
+        onChange={(v) => setDiet(DIETS.find((d) => d.id === v)?.id ?? null)} ariaLabel="Диета" />
 
       <div style={{ margin: "20px 0 10px", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", fontWeight: 600, color: "var(--color-label-3)" }}>
         {results.length === 0 ? "Ничего не найдено — смягчите фильтры." : `Найдено: ${results.length}`}
