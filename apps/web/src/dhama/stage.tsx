@@ -132,7 +132,7 @@ function Flat({ draw, className, lead, ahead = "40% 0px" }: { draw: Draw; classN
       w = box.clientWidth; h = box.clientHeight; if (!w || !h) return; if (first) { first = false; if (w > 1100) flats.g = 0; } if (made < 0) made = flats.step();
       if (!c) { c = lend(); g = c.getContext("2d"); box.appendChild(c); } if (!g) return;
       const d = fit(w, h, Math.min(GRADES[still ? 0 : made], window.devicePixelRatio || 1)), W = Math.max(1, Math.round(w * d)), H = Math.max(1, Math.round(h * d));
-      if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } else { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, W, H); } g.setTransform(d, 0, 0, d, 0, 0);
+      if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } else { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, W, H); } g.setTransform(d, 0, 0, d, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "medium";   // холст общий, и настройка прежней сцены оставалась на нём: с «high» Chrome на MacBook Air рисовал кадр за 25–37 мс вместо 16,7, а на глаз разницы нет (замер 31.12.2026)
     };
     let leave = 0; const free = () => { if (c) back(c); c = g = null; made = grow = -1; clearTimeout(leave); if (draw.drop) leave = window.setTimeout(draw.drop, 5000); };
     const tick = (now: number) => {
