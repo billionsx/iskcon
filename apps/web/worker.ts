@@ -1555,6 +1555,25 @@ async function kirtanManifest(env: Env, origin: string, albumId: string): Promis
   return json({ book: albumId, kind: "kirtan", modes: { plain: { identifier: album.archive, tracks } } });
 }
 
+// Один согласованный PDF, не весь каталог документов R2.
+const editionKey = "books/s-class/ru-2016.pdf";
+const jacketKey = "books/s-class/cover-2016.jpg";
+async function editionPage(page: Response, env: Env) {
+  const present = async (key: string, size: number) =>
+    (await env.MEDIA?.head(key).catch(() => null))?.size === size;
+  const [pdf, cover] = await Promise.all([present(editionKey, 5293508), present(jacketKey, 252251)]);
+  if (pdf && cover) return page;
+  const view = new HTMLRewriter();
+  if (!pdf) view.on("main.edition a.open", { element(el) { el.remove(); } });
+  if (!cover) {
+    view.on("main.edition img", { element(el) { el.remove(); } })
+      .on("main.edition .spread", { element(el) { el.setAttribute("class", "spread without-cover"); } })
+      .on('meta[property="og:image"]', { element(el) { el.setAttribute("content", url("/media/site/9f5feb0637d2f6c112c6.png")); } })
+      .on('meta[property="og:image:alt"]', { element(el) { el.remove(); } });
+  }
+  return view.transform(page);
+}
+
 // Файл из своего хранилища R2: /media/<ключ>. Range — чтобы видео и звук перематывались.
 const MEDIA_CT: Record<string, string> = {
   mp4: "video/mp4", webm: "video/webm", mov: "video/quicktime", m4v: "video/mp4",
@@ -2722,6 +2741,16 @@ export default {
     const libKey = libraryKey(url.pathname);
     if (libKey !== undefined) return libKey ? serveMediaCached(request, env, ctx, libKey) : new Response("not found", { status: 404, headers: { "Cache-Control": "no-store" } });
 
+    if (url.pathname === "/media/" + editionKey) {
+      const file = await serveMedia(request, env, editionKey);
+      if (file.ok) {
+        file.headers.set("Content-Type", "application/pdf");
+        file.headers.set("Content-Disposition", 'inline; filename="S-class.pdf"');
+        file.headers.set("X-Content-Type-Options", "nosniff");
+        file.headers.set("Cache-Control", "no-cache");
+      }
+      return file;
+    }
     // ── Своё хранилище: /media/<папка>/<файл> → R2 ──
     const mediaM = url.pathname.match(/^\/media\/([a-z0-9][a-z0-9._-]*(?:\/[a-z0-9][a-z0-9._-]*)*\.(?:mp4|webm|mov|m4v|mp3|m4a|ogg|oga|aac|wav|flac|jpe?g|png|webp|avif|gif))$/i);
     if (mediaM) {
@@ -3945,7 +3974,8 @@ export default {
     }
 
     /* КНИГА dāsa «GAURANGA!» (src/dhama/book, 29.12.2026): страница книги, чтение и два файла для скачивания. */
-    const gb = sClassAt(url.pathname) ?? bookAt(url.pathname);
+    const edition = sClassAt(url.pathname);
+    const gb = edition ?? bookAt(url.pathname);
     if (gb?.move) return Response.redirect(url.origin + gb.move + url.search, 301);
     const gbFile = BOOK_FILE.exec(url.pathname);
     if (gb?.page || gbFile) {
@@ -3956,7 +3986,7 @@ export default {
         if (gbFile) { out.headers.set("Content-Type", gbFile[2] === "epub" ? "application/epub+zip" : "application/pdf"); out.headers.set("Content-Disposition", `attachment; filename="GAURANGA.${gbFile[2]}"; filename*=UTF-8''${encodeURIComponent(`${BOOK_NAME[(gbFile[1] ?? "ru") as keyof typeof BOOK_NAME]}.${gbFile[2]}`)}`); }
         for (const k of ["Cache-Control", "CDN-Cache-Control", "Cloudflare-CDN-Cache-Control"]) out.headers.set(k, gb ? "no-store" : "no-cache");
         out.headers.set("X-Robots-Tag", NOINDEX); out.headers.set("Strict-Transport-Security", "max-age=31536000"); out.headers.set("X-Content-Type-Options", "nosniff"); out.headers.set("X-Frame-Options", "SAMEORIGIN"); out.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
-        return out;
+        return edition?.page && out.body ? editionPage(out, env) : out;
       }
     }
 

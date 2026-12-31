@@ -14,3 +14,4 @@
   .edition .by { margin-block:12px 20px; }
   .edition h1 { margin:8px auto; }
 }
+.edition .spread.without-cover { grid-template-columns:100%; text-align:center; justify-items:center; }
