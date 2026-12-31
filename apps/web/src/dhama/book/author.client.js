@@ -10,3 +10,19 @@
   addEventListener("scroll", mark, { passive: true });
   mark();
 })();
+
+const edition = document.querySelector("#book-2016 [data-edition]");
+if (edition) {
+  const cover = document.querySelector("#book-2016 img");
+  if (cover) {
+    const reveal = () => { if (cover.naturalWidth) cover.hidden = false; };
+    cover.addEventListener("load", reveal, { once: true });
+    reveal();
+  }
+  fetch(edition.querySelector("a").href, { method: "HEAD", cache: "no-store" })
+    .then(res => {
+      if (res.ok && res.headers.get("content-type")?.startsWith("application/pdf") &&
+          Number(res.headers.get("content-length")) > 0) edition.hidden = false;
+    })
+    .catch(() => {}); // Без файла оставляем описание книги.
+}

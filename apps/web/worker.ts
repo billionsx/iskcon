@@ -2722,6 +2722,18 @@ export default {
     const libKey = libraryKey(url.pathname);
     if (libKey !== undefined) return libKey ? serveMediaCached(request, env, ctx, libKey) : new Response("not found", { status: 404, headers: { "Cache-Control": "no-store" } });
 
+    // Разрешённое издание из R2. Другие документы хранилища не открываем.
+    if (url.pathname === "/media/books/s-class-2016.pdf") {
+      const book = await serveMedia(request, env, "books/s-class-2016.pdf");
+      if (book.ok) {
+        book.headers.set("Content-Type", "application/pdf");
+        book.headers.set("Content-Disposition", 'inline; filename="S-class.pdf"');
+        book.headers.set("X-Content-Type-Options", "nosniff");
+        book.headers.set("X-Robots-Tag", "noindex");
+        book.headers.set("Cache-Control", "no-cache");
+      }
+      return book;
+    }
     // ── Своё хранилище: /media/<папка>/<файл> → R2 ──
     const mediaM = url.pathname.match(/^\/media\/([a-z0-9][a-z0-9._-]*(?:\/[a-z0-9][a-z0-9._-]*)*\.(?:mp4|webm|mov|m4v|mp3|m4a|ogg|oga|aac|wav|flac|jpe?g|png|webp|avif|gif))$/i);
     if (mediaM) {

@@ -1,3 +1,4 @@
+import { sClassCard } from "./s-class";
 import { url } from "../../routes";
 import { at, twins, type Lang } from "../langs";
 import { globalBar, localBar, nextBar, footBar, type Menu } from "../menu/menu";
@@ -45,7 +46,7 @@ export function authorPage(l: Lang, css: string, js: string) {
 <nav aria-label="${name}">${places.map(p=>`<a class="t-card" href="${p.href}">${esc(p.label)}</a>`).join("")}</nav></header>
 <section>${heading(0)}<ol class="years">${years}</ol>${link(history, txt(data.more))}</section>
 <section>${heading(1)}<ul class="notes">${notes}</ul>${link(channel,txt(data.channel))}</section>
-<section>${heading(2)}<ul class="shelf">${books}</ul></section>
+<section>${heading(2)}<ul class="shelf">${books}${sClassCard(l)}</ul></section>
 <section>${heading(3)}<ul class="company">${people}</ul></section>
 </main>${nextBar(menu)}${footBar(menu)}<script src="${js}" defer></script></body></html>`;
 }

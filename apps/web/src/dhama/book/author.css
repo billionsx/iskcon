@@ -45,3 +45,12 @@ ul,ol { list-style: none; padding: 0; }
   .journal > header nav { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
   .journal > header nav a { justify-content: center; padding-inline: 8px; text-align: center; }
 }
+.journal #book-2016 { grid-column: 1 / -1; display: grid; align-items: center; gap: var(--radius); }
+#book-2016 img { width: min(100%, 12em); height: auto; margin-inline: auto; }
+#book-2016 [data-edition]:not([hidden]) { display: flex; flex-wrap: wrap; column-gap: var(--radius-s); margin-top: 1em; }
+.journal #book-2016 p { color: var(--ink); }
+.journal #book-2016 a { color: #2997ff; align-items: center; }
+@media (min-width:735px) {
+  .journal #book-2016:has(img:not([hidden])) { grid-template-columns: 32% 1fr; }
+  #book-2016 img { width: 100%; }
+}
