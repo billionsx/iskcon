@@ -45,6 +45,7 @@ import vrajaReel from "./reels/vraja-d.mp4";
 import treeReelM from "./reels/tree-m.mp4";
 import treeReelD from "./reels/tree-d.mp4";
 import creeperSheet from "./worlds/creeper.webp";
+import kadambaSheet from "./worlds/kadamba.webp";
 import creeperReel from "./reels/creeper.mp4";
 
 const cl = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
@@ -268,13 +269,13 @@ export const creeper = (at: (p: number) => number): Shade => ({ key: "creeper", 
   return { A: [x, low(H, up), W, H], B, D: [room, 0, x > 0.5 ? Math.min(0.17, (3 * x) / W) : 0, h], R };
 } });
 /* Парампара: та же лиана бхакти, от золотого побега до сияющих плодов.
- * В узком окне рисунок над стихом, в широком справа. Лист 4×4 уже есть в проекте:
- * не загружаем ещё одну ленту при прокрутке. */
+ * В узком окне рисунок над стихом, в широком справа. Здесь цветёт кадамба: лист 4×2, те же восемь
+ * картин роста с седьмой по четырнадцатую (слово владельца 31.12.2026: лианы на сайте разные). */
 const lineageVine = (w: number, h: number, p: number, still: boolean) => {
   const side = wide(), bottom = side || still ? h : h * 0.58;
   const top = Math.min(52, bottom * 0.16), H = Math.min(bottom - top, w * (side ? 0.5 : 1.18)), W = H * 896 / 1056;
   const x = w * (side ? 0.75 : 0.5) - W / 2, y = top + (bottom - top - H) / 2;
-  const frame = 7 + 7.45 * sm((p - 0.06) / 0.57);
+  const frame = 7.45 * sm((p - 0.06) / 0.57);
   return { x, y, W, H, frame };
 };
 /** Простой холст: та же картина без движения воды. */
@@ -295,16 +296,16 @@ export const flatCreeper = (at: (p: number) => number): Draw => {
 };
 export const flatPlate = (fx: string): Draw => (g, w, h, p, t) => {
   if (fx === "seed") {
-    const im = load(creeperSheet);
+    const im = load(kadambaSheet);
     g.clearRect(0, 0, w, h);
     if (!im.complete || !im.naturalWidth) return;
     const { x, y, W, H, frame } = lineageVine(w, h, p, t === 0 && p === 1);
-    const n = Math.floor(frame), sw = im.naturalWidth / 4, sh = im.naturalHeight / 4;
+    const n = Math.min(7, Math.floor(frame)), sw = im.naturalWidth / 4, sh = im.naturalHeight / 2;
     g.save();
     const cell = (j: number) => g.drawImage(im, (j % 4) * sw + 1, Math.floor(j / 4) * sh + 1, sw - 2, sh - 2, x, y, W, H);
     cell(n);
     g.globalAlpha = sm((frame - n - 0.2) / 0.6);
-    if (g.globalAlpha > 0) cell(n + 1);
+    if (n < 7 && g.globalAlpha > 0) cell(n + 1);
     g.globalAlpha = 1;
     // Мягкие искры поднимаются от корня; в режиме покоя время не идёт.
     g.globalCompositeOperation = "lighter";

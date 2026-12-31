@@ -12,7 +12,7 @@ import { easel } from "./gauge";
 import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from "react";
 import { mind, say } from "./dasa";
 import { english, phrase, t as word } from "./lang";
-import { LEAVES, plant, shoot, sprig } from "./flora";
+import { CHAMPA_FLOWERS, CHAMPA_LEAVES, LEAVES, plant, shoot, sprig } from "./flora";
 import { WORLDS, drawJourney, dropPlates, plate } from "./ascent";
 import mala from "./worlds/mala.webp"; import diyaPlate from "./worlds/diya.webp"; import flameSheet from "./worlds/flame.webp";
 import { film } from "./film"; import { drawPillars, drawVoyage } from "./gift";
@@ -412,7 +412,7 @@ const orb = (key: string, [a, b, c]: [string, string, string]) => stamp("orb-" +
 });
 
 
-/* ── лианы первого экрана ──
+/* ── лианы первого экрана: золотая чампа ──
  * Слово владельца 28.12.2026: «Сейчас начало презентации стало скучным, нужно вернуть лианы в начало куда-то». Живая арка: лианы
  * поднимаются с двух сторон, смыкаются над словами и расцветают (ЧЧ Мадхья 19.151–155). Слова стоят в просвете и на рисунок не
  * заходят. Лиана ступеней бхакти в шестой части — другая: там одна лиана растёт из семени по шестнадцати ступеням. */
@@ -442,7 +442,7 @@ function vines(w: number, h: number) {
   }
   return (arch = { key, U, all });
 }
-const BARK: [string, string, string] = ["rgb(50,54,32)", "rgb(112,114,70)", "rgb(178,178,130)"];
+const BARK: [string, string, string] = ["rgb(44,62,26)", "rgb(98,126,56)", "rgb(178,196,118)"];
 const drawVines: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const { U, all } = vines(w, h), wide = w >= 735; const grow = 0.56 + p * 0.76, sun = smooth((p + 0.3) / 0.6);   // арка видна сразу, как экран показался, дальше она смыкается и расцветает
  
@@ -455,15 +455,18 @@ const drawVines: Draw = (g, w, h, p, t) => {
     const one = (q: Vine["leaf"][number], id: number) => {
       const d = ((tip - q.i) * per) / L; if (d <= 0.05) return; const k = smooth(d / 2.4), x = X(q.i), y = Y(q.i), a0 = v.a[Math.min(N, q.i | 0)]; const S = L * q.k * (0.14 + 0.86 * k); const wave = Math.sin(t * 0.7 + id * 1.7 + v.from * 9) * 0.05 + Math.sin(t * 0.31 + id) * 0.035; const a = a0 + q.side * (0.35 + (0.72 + q.t * 0.5) * k) + wave;
       const px = x + Math.cos(a - q.side * 0.3) * S * 0.2, py = y + Math.sin(a - q.side * 0.3) * S * 0.2; if (S > 9) shoot(g, [x, y, (x + px) / 2, (y + py) / 2 - S * 0.02, px, py], () => Math.max(1, S * 0.042), ["rgb(62,70,38)", "rgb(122,130,78)", "rgb(178,182,126)"], dim);
-      const open = (0.24 + 0.76 * k) * (0.84 + 0.16 * Math.sin(q.t * 9 + t * 0.45)) * q.side, fresh = 1 - smooth((d - 1.4) / 2.6); if (fresh < 1) sprig(g, LEAVES[Math.floor(q.f * 2.99)], px, py, S, a + q.side * 0.14 * k, dim, open); if (fresh > 0.01) sprig(g, "young", px, py, S * 0.94, a + q.side * 0.14 * k, dim * fresh, open);
+      const open = (0.24 + 0.76 * k) * (0.84 + 0.16 * Math.sin(q.t * 9 + t * 0.45)) * q.side, fresh = 1 - smooth((d - 1.4) / 2.6); if (fresh < 1) sprig(g, CHAMPA_LEAVES[Math.floor(q.f * 2.99)], px, py, S, a + q.side * 0.14 * k, dim, open); if (fresh > 0.01) sprig(g, "champaYoung", px, py, S * 0.94, a + q.side * 0.14 * k, dim * fresh, open);
     };
     v.leaf.forEach((q, i) => { if (q.b < 0.5) one(q, i); }); v.leaf.forEach((q, i) => { if (q.b >= 0.5) one(q, i); });
     v.leaf.forEach((q, i) => {   // цветы раскрываются там, где лиана уже окрепла
-      if (i % 5 !== 2) return; const d = ((tip - q.i) * per) / L, b = clamp((d - 2.2) / 5) * smooth((grow - 0.3 - q.t * 0.25) / 0.3); if (b <= 0.02) return; const wake = smooth((b - 0.25) / 0.6), S = L * (0.74 + 0.34 * q.f), x0 = X(q.i), y0 = Y(q.i), a = v.a[q.i | 0] - q.side * 1.25, x = x0 + Math.cos(a) * L * 0.42, y = y0 + Math.sin(a) * L * 0.42 + S * 0.05; const sway = Math.sin(t * 0.6 + i * 2.1) * 0.05;
-      shoot(g, [x0, y0, (x0 + x) / 2, (y0 + y) / 2 - L * 0.04, x, y], () => Math.max(1, L * 0.035), ["rgb(74,86,42)", "rgb(142,156,86)", "rgb(196,204,144)"], dim * b); if (wake < 1) sprig(g, "bud", x, y, S * 0.6, a + sway, dim * smooth(b / 0.2) * (1 - smooth((wake - 0.45) / 0.55)), 1);
-      if (wake > 0) { plant(g, "flower", x, y, S * (0.36 + 0.64 * wake), dim * smooth(wake / 0.5), q.t * 6 + sway - (1 - wake) * 0.7, 0.8 + 0.18 * q.k); if (!far) { g.globalCompositeOperation = "lighter"; light(g, x, y, S * 0.8, 0.12 * wake); g.globalCompositeOperation = "source-over"; } }
+      if (i % 4 !== 2) return; const d = ((tip - q.i) * per) / L, b = clamp((d - 2.2) / 5) * smooth((grow - 0.3 - q.t * 0.25) / 0.3); if (b <= 0.02) return; const wake = smooth((b - 0.25) / 0.6), S = L * (1.3 + 0.5 * q.f), x0 = X(q.i), y0 = Y(q.i), a = v.a[q.i | 0] - q.side * 1.25, x = x0 + Math.cos(a) * L * 0.42, y = y0 + Math.sin(a) * L * 0.42 + S * 0.05; const sway = Math.sin(t * 0.6 + i * 2.1) * 0.05;
+      shoot(g, [x0, y0, (x0 + x) / 2, (y0 + y) / 2 - L * 0.04, x, y], () => Math.max(1, L * 0.035), ["rgb(74,86,42)", "rgb(142,156,86)", "rgb(196,204,144)"], dim * b); if (wake < 1) sprig(g, "champaBud", x, y, S * 0.56, a + sway, dim * smooth(b / 0.2) * (1 - smooth((wake - 0.45) / 0.55)), 1);
+      if (wake > 0) { plant(g, CHAMPA_FLOWERS[(i >> 2) % 3], x, y, S * (0.36 + 0.64 * wake), dim * smooth(wake / 0.5), (q.t - 0.5) * 1.3 + sway - (1 - wake) * 0.7); if (!far) { g.globalCompositeOperation = "lighter"; light(g, x, y, S * 0.62, 0.16 * wake); g.globalCompositeOperation = "source-over"; } }
     });
-    if (tip < N - 0.5 || p < 1) { const a = v.a[Math.min(N, tip | 0)], x = X(Math.min(N - 0.01, tip)), y = Y(Math.min(N - 0.01, tip)); sprig(g, "young", x, y, L * 0.56, a - 0.34 + Math.sin(t * 0.8) * 0.05, dim, -0.6); sprig(g, "young", x, y, L * 0.48, a + 0.4, dim, 0.56); }
+    v.leaf.forEach((q, i) => {   // усики раскручиваются из пазух листьев
+      if (i % 5 !== 0) return; const d = ((tip - q.i) * per) / L, k = smooth((d - 1) / 4); if (k <= 0.03) return; sprig(g, "champaCurl", X(q.i), Y(q.i), L * (0.7 + 0.5 * q.t) * (0.3 + 0.7 * k), v.a[q.i | 0] - q.side * (0.75 + 0.35 * q.f) + Math.sin(t * 0.5 + i) * 0.06, dim * smooth(k * 3), q.side);
+    });
+    if (tip < N - 0.5 || p < 1) { const a = v.a[Math.min(N, tip | 0)], x = X(Math.min(N - 0.01, tip)), y = Y(Math.min(N - 0.01, tip)); sprig(g, "champaYoung", x, y, L * 0.56, a - 0.34 + Math.sin(t * 0.8) * 0.05, dim, -0.6); sprig(g, "champaYoung", x, y, L * 0.48, a + 0.4, dim, 0.56); }
   }
   g.globalCompositeOperation = "lighter"; for (let i = 0; i < 22; i++) { const u = (t * (0.018 + (i % 5) * 0.004) + i * 0.137) % 1, x = w * (((i * 0.618) % 1) + 0.02 * Math.sin(t * 0.3 + i)), y = h * (wide ? 1.02 - u * 1.05 : 0.5 - u * 0.5); light(g, x, y, U * (0.004 + 0.004 * (i % 3)), 0.55 * sun * Math.sin(u * Math.PI)); }   // пыльца в свете
   if (wide) { g.globalAlpha = 1; g.globalCompositeOperation = "destination-out"; const f = g.createLinearGradient(0, h * 0.8, 0, h); f.addColorStop(0, "rgba(0,0,0,0)"); f.addColorStop(1, "rgba(0,0,0,1)"); g.fillStyle = f; g.fillRect(0, h * 0.8, w, h * 0.2 + 1); }   // внизу лианы тают: при прокрутке нет прямого среза
