@@ -48,7 +48,8 @@
         "Untuk pertama kalinya, dāsa mengikuti Bhakti Saṅgama. Kīrtana yang dipimpin H.G. Sarvātmā Prabhu di Yevpatoria masih membekas dalam ingatannya.",
         "Kursus bhakti-yoga di Kyiv bersama H.G. Vraja Vallabha Prabhu.",
         "H.G. Śrī Jiṣṇu Prabhu memberi dāsa petunjuk dan inspirasi untuk menulis buku tentang bhakti.",
-        "dāsa mengembangkan Nīlācala, kafe vegetarian di kuil Kharkiv, dan berdakwah di sana."
+        "dāsa mengembangkan Nīlācala, kafe vegetarian di kuil Kharkiv, dan berdakwah di sana.",
+        "dāsa berdakwah di Yevpatoria, dan yātrā di sana pun dimulai."
       ]
     },
     {
@@ -60,7 +61,10 @@
     },
     {
       "id": 2010,
-      "text": "Berkat karunia guru kerohaniannya dan H.G. Pāvana Prabhu, saudara seperguruannya yang juga membimbingnya di brahmacārī-āśrama, dāsa bertemu dengan Kṛṣṇa."
+      "text": "Berkat karunia guru kerohaniannya dan H.G. Pāvana Prabhu, saudara seperguruannya yang juga membimbingnya di brahmacārī-āśrama, dāsa bertemu dengan Kṛṣṇa.",
+      "also": [
+        "dāsa tinggal di brahmacārī-āśrama dan membantu membangun komunitas di Volzhsky, tempat sebuah kuil dan āśrama didirikan."
+      ]
     },
     {
       "id": 2011,
@@ -72,7 +76,10 @@
     {
       "id": 2011,
       "to": 2014,
-      "text": "dāsa melayani di dewan sebuah komunitas besar dan memberikan seminar di kuil-kuil."
+      "text": "dāsa menerima inisiasi dari guru kerohaniannya.",
+      "also": [
+        "dāsa melayani di dewan sebuah komunitas besar dan memberikan seminar di kuil-kuil."
+      ]
     },
     {
       "id": 2014,
@@ -87,8 +94,23 @@
       "text": "Pada bulan Juni, arca Śrī Śrī Rādhā dan Śyāmasundara hadir dalam kehidupan dāsa."
     },
     {
+      "id": 2018,
+      "to": 2019,
+      "text": "dāsa berdakwah di Batumi."
+    },
+    {
       "id": 2019,
       "text": "Di kaki Bukit Govardhana, H.H. Bhakti Vijñāna Gosvāmī Mahārāja dan H.H. Ānanda Vardhana Svāmī Mahārāja melihat Mahābhāva Dhāma untuk pertama kalinya."
+    },
+    {
+      "id": 2020,
+      "to": 2022,
+      "text": "Vraja dari Mahābhāva Dhāma terwujud di Yevpatoria."
+    },
+    {
+      "id": 2022,
+      "to": 2026,
+      "text": "Pelayanan di Govardhana."
     },
     {
       "id": 2025,

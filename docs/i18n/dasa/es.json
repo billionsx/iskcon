@@ -48,7 +48,8 @@
         "El primer Bhakti Saṅgama de dāsa. Los kīrtanas de Su Gracia Sarvātmā Prabhu en Eupatoria quedaron en su memoria.",
         "Un curso de bhakti-yoga en Kiev con Su Gracia Vraja Vallabha Prabhu.",
         "Su Gracia Śrī Jiṣṇu Prabhu dio a dāsa la instrucción y la inspiración para escribir libros sobre el bhakti.",
-        "dāsa impulsó Nīlācala, el café vegetariano del templo de Járkiv, y predicó allí."
+        "dāsa impulsó Nīlācala, el café vegetariano del templo de Járkiv, y predicó allí.",
+        "dāsa predicó en Eupatoria, y así comenzó allí la yātrā."
       ]
     },
     {
@@ -60,7 +61,10 @@
     },
     {
       "id": 2010,
-      "text": "Por la misericordia de su maestro espiritual y de Su Gracia Pāvana Prabhu, su hermano espiritual y mentor en el brahmacārī-āśrama, dāsa se encontró con Kṛṣṇa."
+      "text": "Por la misericordia de su maestro espiritual y de Su Gracia Pāvana Prabhu, su hermano espiritual y mentor en el brahmacārī-āśrama, dāsa se encontró con Kṛṣṇa.",
+      "also": [
+        "dāsa vivió en el brahmacārī-āśrama y ayudó a formar la comunidad de Volzhski, donde se construyeron un templo y un āśrama."
+      ]
     },
     {
       "id": 2011,
@@ -72,7 +76,10 @@
     {
       "id": 2011,
       "to": 2014,
-      "text": "dāsa sirvió en el consejo de una gran comunidad y dio seminarios en los templos."
+      "text": "dāsa recibió la iniciación de su maestro espiritual.",
+      "also": [
+        "dāsa sirvió en el consejo de una gran comunidad y dio seminarios en los templos."
+      ]
     },
     {
       "id": 2014,
@@ -87,8 +94,23 @@
       "text": "En junio, las Deidades de Śrī Śrī Rādhā y Śyāmasundara llegaron a su vida."
     },
     {
+      "id": 2018,
+      "to": 2019,
+      "text": "dāsa predicó en Batumi."
+    },
+    {
       "id": 2019,
       "text": "Al pie de Govardhana, Su Santidad Bhakti Vijñāna Gosvāmī Mahārāja y Su Santidad Ānanda Vardhana Svāmī Mahārāja vieron por primera vez Mahābhāva Dhāma."
+    },
+    {
+      "id": 2020,
+      "to": 2022,
+      "text": "En Eupatoria se manifestaba el Vraja de Mahābhāva Dhāma."
+    },
+    {
+      "id": 2022,
+      "to": 2026,
+      "text": "Servicio en Govardhana."
     },
     {
       "id": 2025,
