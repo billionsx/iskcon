@@ -3,6 +3,7 @@
  * В карту идут только открытые страницы (policy.ts) и только языки, на которых страница есть.
  */
 import { ROUTES, SITE_HOST, url as canonicalUrl } from "../routes";
+import { noteSlugs } from "../dhama/langs";
 import { DHAMA_SLUGS } from "../dhama/pages";
 import { HEADS } from "../dhama/persons/heads";
 import { LANGS, at as addressOf, langsOf } from "../dhama/langs";
@@ -20,7 +21,7 @@ const each = (slug: string): Twins => Object.fromEntries(langsOf(slug).map((l) =
 export const MAPS: Record<string, () => Twins[]> = {
   pages: () => [
     each(""), ...DHAMA_SLUGS.map(each), ...HEADS.filter((h) => h.status === "live").map((h) => each(h.slug)),
-    each("disciples"), each("gauranga-book"), each("gauranga-book/read"),
+    each("dasa"), ...noteSlugs.map(x => each("dasa/" + x)), each("disciples"), each("gauranga-book"), each("gauranga-book/read"),
   ],
   books: () => libraryBooks(),
   works: () => [each("acharya-books/works"), ...WORKS.map((w) => each(`acharya-books/works/${w.id}`)).filter((x) => worksAt(x.en)?.page?.open)],

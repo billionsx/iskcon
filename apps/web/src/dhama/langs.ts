@@ -10,6 +10,63 @@
 import hi from "./menu/words.hi.json";
 import bn from "./menu/words.bn.json";
 
+/** Русские оригиналы. Список сверяется со всеми карточками при сборке. */
+export const noteSlugs: readonly string[] = [
+  "1-10000-ya-chast",
+  "attribute-of-bhava",
+  "bez-interesa-k-krishne-nevozmozhno-ochistitsya",
+  "bhava-i-svarupa",
+  "bhavu-mozhno-razvit-cherez",
+  "blagosloveniya-dautsya-iz-lubvi",
+  "buketi-cvetov-rodnomy",
+  "cheto-darpana-marjanam",
+  "chistaya-archana",
+  "chto-mne-do-vsego-etogo-esli-pryamo-seychas-aindra-baba",
+  "darshan-premi",
+  "dorogoi-papa",
+  "dva-okeana-premi",
+  "esli-krishna-vse-je-roditsya-v-vashem-serdce",
+  "esli-sadhu-ne-raskrivaet-svoe-serdze",
+  "jiva-prema-doya",
+  "kakoy-mir-tebya-zhdet",
+  "krishna-otvet-pochemu",
+  "lichnost",
+  "mir-nishhego-sadhu",
+  "na-chto-operetsya-esli-net-lubvi-k-krishne",
+  "nachni-smotret-v-storony-krishni",
+  "namek-na-krishna-lilu",
+  "narottam-narottam-narottam",
+  "nezapolnyaemaya-toska",
+  "opisanie-zhivogo-vrindavana",
+  "otkuda-poyavlyaetsya-spontannost",
+  "perezhivanie-toski-po-krishne",
+  "prabhupada-zhitel-vrindavana",
+  "predlagai-svoemy-krishne",
+  "predloji-svoe-serdze",
+  "prema-devi",
+  "puls-dvoih",
+  "run-through-the-living-vrindavan",
+  "sadhu-povtoryaet-ne-svyatoe-imya",
+  "shuddha-tamas-i-serdze-sputnika-krishni",
+  "smotri-na-lyubuyu-chast-vraja-kak-na-chast-altarya-krishni",
+  "v-storone-prekrasnih-zhiteley-vradja",
+  "vechnie-otnoshenia",
+  "vi-suschestvuete",
+  "vijti-iz-bhadjana-ne-vojdya-v-nego",
+  "vitri-slezami",
+  "voshischenie-formoi-krishni",
+  "vozvraschay-svoe-serdce",
+  "vpusti-krishnu-v-serdce",
+  "vrajavasi-abhiman",
+  "vremenniy-krishna",
+  "vremya-poter-i-vremya-lubvi",
+  "vstrecha-s-krishnoj-na-svobode",
+  "vstrecha-s-shrimati-radharani",
+  "vsya-tyazholaya-zhizn-dlya-odnogo-mgnoveniya",
+  "ya-skuchau-po-tem-kto-plachet-ot-toski",
+  "zhivaya-bhava-v-dhame",
+  "zhivoi-altar-v-serdce"
+];
 export type Lang = "en" | "ru" | "hi" | "bn";
 /** Слова на английском и русском; хинди и бенгали к ним лежат в словарях по английской строке. */
 export type Pair = readonly [en: string, ru: string];
@@ -32,7 +89,7 @@ const READY = ["acharya-books/works"] as const;
 const SHELVES = ["prabhupada-books", "acharya-books"];
 const CLOSED: Partial<Record<Lang, readonly string[]>> = { hi: LATER, bn: LATER };
 /** Открыта ли страница на языке. slug — адрес без языка и без первой черты, «» — главная. */
-export const isOpen = (l: Lang, slug: string): boolean => SHELVES.includes(slug) || READY.some((x) => (slug + "/").startsWith(x + "/")) || !CLOSED[l]?.some((x) => x === "*" || x === slug || (x.endsWith("/") && (slug + "/").startsWith(x)));
+export const isOpen = (l: Lang, slug: string): boolean => slug.startsWith("dasa/") ? l === "ru" : SHELVES.includes(slug) || READY.some((x) => (slug + "/").startsWith(x + "/")) || !CLOSED[l]?.some((x) => x === "*" || x === slug || (x.endsWith("/") && (slug + "/").startsWith(x)));
 /** Языки, на которых страница открыта. */
 export const langsOf = (slug: string): Lang[] => LANG_LIST.filter((l) => isOpen(l, slug));
 /** Адрес страницы на языке: at("hi", "lineage") → /hi/lineage. */

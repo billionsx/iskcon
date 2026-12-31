@@ -7,6 +7,8 @@
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { articles, notePage } from "../editorial/notes";
+import { authorPage } from "./author";
 import { set } from "../persons/kit";
 import { ORIGIN } from "../../routes";
 import { LANG_LIST, at as siteAt, indic, langsOf, type Lang } from "../langs";
@@ -65,7 +67,7 @@ function landing(b: Book, l: Lang, ui: Record<string, Record<Lang, string>>, css
   const u = (k: string) => ui[k][l], t = (k: string) => set(u(k), l), home = siteAt(l);
   const total = b.parts.reduce((n, p) => n + p.chapters.length, 0), hours = Math.round(b.words / PACE[l] / 60), MEDIA = media(l), txt = (s: string) => own(s, l);
   const span = (p: Part) => `${p.chapters[0].n}–${p.chapters[p.chapters.length - 1].n}`;
-  const dasa = (s: string) => s.replace("dāsa", `<a class="dasa" href="https://t.me/anudasa">dāsa</a>`);
+  const dasa = (s: string) => s.replace("dāsa", `<a class="dasa" href="${siteAt(l, "dasa")}">dāsa</a>`);
   /* меню одно на весь сайт: ../menu/ */
   const menu: Menu = { l, here: SLUG, name: b.title, title: `${b.title} ${u("subtitle")}`, places: [{ label: u("about"), href: "#about" }, { label: u("contents"), href: "#contents" }, { label: u("download"), href: "#download" }], more: [{ label: u("read"), href: at(l, true) }] };
   const notes = `<h2>${t("edition")}</h2><p>${t("edition1")}</p><p>${t("edition2")}</p><p>${t("edition3")}</p>`;
@@ -118,7 +120,7 @@ ${p.chapters.map((c) => `<section class="s ch" id="c${c.n}" data-t="${esc(c.titl
 ${btn("prev", "prev", SIGN.prev)}${btn("next", "next", SIGN.next)}
 <footer id="foot"><input type="range" id="seek" min="0" max="1000" value="0" aria-label="${a("place")}"><p><span id="page"></span><span id="rest"></span></p></footer>
 <dialog id="toc" class="sheet" tabindex="-1" autofocus aria-label="${a("contents")}"><div class="sheet-top"><fieldset class="seg tabs"><label><input type="radio" name="tab" value="list" checked><span>${a("contents")}</span></label><label><input type="radio" name="tab" value="marks"><span>${a("marks")}</span></label></fieldset><button type="button" class="x" aria-label="${a("close")}">${SIGN.close}</button></div>
-<nav id="list" class="roll"><a href="#cover">${esc(b.title)}</a>${b.parts.map((p, i) => `<a class="pt" href="#p${i + 1}">${txt(p.name)}</a>${p.chapters.map((c) => `<a href="#c${c.n}"><i>${c.n}</i><span>${txt(c.title)}</span></a>`).join("")}`).join("")}</nav><div id="marks" class="roll" hidden></div></dialog>
+<nav id="list" class="roll"><a href="#cover">${esc(b.title)}</a><a href="${siteAt(l, "dasa")}" lang="sa-Latn">dāsa</a>${b.parts.map((p, i) => `<a class="pt" href="#p${i + 1}">${txt(p.name)}</a>${p.chapters.map((c) => `<a href="#c${c.n}"><i>${c.n}</i><span>${txt(c.title)}</span></a>`).join("")}`).join("")}</nav><div id="marks" class="roll" hidden></div></dialog>
 <dialog id="find" class="sheet" tabindex="-1" autofocus aria-label="${a("search")}"><div class="sheet-top"><label class="field">${SIGN.search}<input type="search" id="q" placeholder="${a("search")}" aria-label="${a("search")}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label><button type="button" class="x" aria-label="${a("close")}">${SIGN.close}</button></div><div id="hits" class="roll"></div></dialog>
 <dialog id="look" class="pop" tabindex="-1" autofocus aria-label="${a("look")}"><div class="size">${btn("less", "smaller", LETTER[l][0])}<output id="step" aria-hidden="true">${"<i></i>".repeat(9)}</output>${btn("more", "larger", LETTER[l][0])}</div>
 <fieldset class="tones" data-set="theme"><legend>${a("colour")}</legend>${["white", "paper", "grey", "black"].map((k) => `<label class="tone-${k}"><input type="radio" name="theme" value="${k}"><span aria-hidden="true">${LETTER[l][1]}</span><b>${a(k)}</b></label>`).join("")}</fieldset>
@@ -150,10 +152,14 @@ export function build(root: string, out: string | null, files: string): string[]
   const put = (f: string, s: string) => { const to = join(out, f); mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, s); return "/" + f; };
   const text = (f: string) => readFileSync(join(root, f), "utf8"), named = (n: string, ext: string, s: string) => put(`assets/${n}-${createHash("sha256").update(s).digest("hex").slice(0, 10)}.${ext}`, s);
   const css = named("book", "css", text("../standard.css") + "\n" + text("../menu/menu.css") + "\n" + text("book.css")), js = named("book", "js", text("../menu/menu.client.js").replace(/^export /gm, "") + "\n" + text("book.client.js")), rcss = named("reader", "css", text("reader.css")), rjs = named("reader", "js", text("reader.client.js"));
+  const profileCss = named("author", "css", [text("../standard.css"), text("../menu/menu.css"), text("author.css")].join("\n"));
+  const profileJs = named("author", "js", text("../menu/menu.client.js").replace(/^export /gm, "") + "\n" + text("author.client.js"));
   const made: string[] = [];
+  articles.forEach((a,i) => made.push(put("book-pages/notes/" + a.slug + ".html", notePage(a, i, profileCss, profileJs))));
   for (const l of OPEN) {
     const b = books[l], dir = l === "ru" ? files : join(files, l), { pages } = read<{ pages: number }>(join(dir, "files.json"));
     const size = (f: string) => { const n = statSync(join(dir, f)).size, mb = n / 1048576; return mb >= 1 ? `${mb.toFixed(1).replace(".", l === "ru" ? "," : ".")} ${ui.mb[l]}` : `${Math.round(n / 1024)} ${ui.kb[l]}`; };
+    made.push(put(`book-pages/${l}-author.html`, authorPage(l, profileCss, profileJs)));
     made.push(put(`book-pages/${l}-index.html`, landing(b, l, ui, css, js, size, pages)), put(`book-pages/${l}-read.html`, reader(b, l, ui, rcss, rjs)));
   }
   return made;

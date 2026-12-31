@@ -195,7 +195,7 @@ export const ROOTS = [
   // разделы
   "iskcon", "krishna", "gauranga",
   // служебные
-  "search", "favorites", "notes", "cart", "donate", "feed", "map", "admin", "my", "persona", "gauranga-book", "book-pages", "disciples", "disciples-pages", "app", ...DHAMA_SLUGS, ...LANG_LIST,
+  "search", "favorites", "notes", "cart", "donate", "feed", "map", "admin", "my", "persona", "dasa", "gauranga-book", "book-pages", "disciples", "disciples-pages", "app", ...DHAMA_SLUGS, ...LANG_LIST,
 ] as const;
 
 /** ЗКН-Н023 §6: старый адрес → новый. Ломать чужую ссылку = ломать обещание. */

@@ -1,0 +1,47 @@
+:root { --display: "SF Pro Display", -apple-system, system-ui, sans-serif; --text: "SF Pro Text", -apple-system, system-ui, sans-serif; --line: rgba(255,255,255,.18); --gold: rgb(244,214,122); }
+* { box-sizing: border-box; margin: 0; }
+html { background: #000; color-scheme: dark; scroll-padding-top: calc(88px + env(safe-area-inset-top, 0px)); -webkit-text-size-adjust: 100%; }
+body { color: var(--ink); font: 400 var(--t-body)/var(--l-body) var(--text); letter-spacing: var(--k-body); }
+button { font: inherit; border: 0; background: none; color: inherit; cursor: pointer; padding: 0; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible,button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+ul,ol { list-style: none; padding: 0; }
+.journal { max-width: calc(980px + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); padding-bottom: var(--section); }
+.journal header { padding-block: clamp(54px,10vw,132px) 0; }
+.journal :is(h1,h2,h3,strong) { font-family: var(--display); text-wrap: balance; }
+.journal h1 { max-width: 14em; }
+.journal header p { max-width: 32em; margin-top: 22px; text-wrap: pretty; color: var(--ink-2); }
+.journal nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+.journal nav a { display: inline-flex; min-height: 44px; align-items: center; padding-inline: 18px; background: rgb(29,29,31); border-radius: 24px; }
+.journal section { padding-top: var(--section); }
+.journal h2 { margin-bottom: 24px; }
+.journal :is(.years,.notes) li, .company li { border-top: 1px solid var(--line); }
+.journal .years li,.journal .notes a { display: grid; gap: 8px; padding-block: 22px; }
+.journal .years a, .journal .out { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--gold); width: fit-content; }
+.journal .years p,.journal .shelf p,.journal .company p { max-width: 36em; text-wrap: pretty; }
+.journal .notes a { grid-template-columns: 1fr auto; align-items: baseline; }
+.journal time { color: var(--ink-2); }
+.journal .notes time { grid-column: 1 / -1; }
+.journal .notes span { color: var(--gold); }
+.journal .shelf,.journal .company { display: grid; gap: 18px; }
+.journal .shelf li { background: rgb(29,29,31); padding: 28px; border-radius: var(--radius); }
+.journal .shelf h3 { margin-top: 12px; }
+.journal .shelf .out { color: inherit; align-items: baseline; }
+.journal .company li { padding-top: 22px; }
+.journal :is(.company,.shelf) p { color: var(--ink-2); margin-top: 12px; }
+.journal a:hover { text-decoration: underline; text-underline-offset: .18em; }
+@media (min-width:735px) {
+  .journal .years li { grid-template-columns: 24% 1fr; align-items: baseline; }
+  .journal .notes a { grid-template-columns: 24% 1fr auto; }
+  .journal .notes time { grid-column: auto; }
+  .journal .shelf,.journal .company { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px; }
+}
+.journal .entry { max-width: 680px; margin-inline: auto; }
+.journal .entry h1 { margin-top: 16px; max-width: none; }
+.journal .entry .prose { margin-block: 32px; overflow-wrap: anywhere; }
+.journal .entry .prose p + p { margin-top: 1.2em; }
+.journal .entry .prose strong { font-weight: 600; }
+@media (max-width: 460px) {
+  .journal > header nav { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .journal > header nav a { justify-content: center; padding-inline: 8px; text-align: center; }
+}
