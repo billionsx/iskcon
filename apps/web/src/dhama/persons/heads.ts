@@ -1,3 +1,5 @@
+import rns from "./content/radhanath-swami/record.json";
+import bvg from "./content/bhakti-vijnana-goswami/record.json";
 /**
  * Личности, у которых есть своя страница. Одна запись на личность: из неё берут адрес сайт, воркер и будущее приложение.
  * Новая страница — папка в content/ и строка здесь. Порядок описан в README.md.
@@ -33,4 +35,4 @@ export interface Head {
   library: string[];
   name: Words; short: Words; title: Words; description: Words; share: string; localImage?: string;
 }
-export const HEADS: Head[] = [praudhaMaya as Head, bhaktivinoda as Head, bhaktisiddhanta as Head, jagannathaDasaBabaji as Head, gaurakishoraDasaBabaji as Head, prabhupada as Head, pilgrim0 as Head, pilgrim1 as Head, pilgrim2 as Head, pilgrim3 as Head, pilgrim4 as Head];
+export const HEADS: Head[] = [praudhaMaya as Head, bhaktivinoda as Head, bhaktisiddhanta as Head, jagannathaDasaBabaji as Head, gaurakishoraDasaBabaji as Head, prabhupada as Head, pilgrim0 as Head, pilgrim1 as Head, pilgrim2 as Head, pilgrim3 as Head, pilgrim4 as Head, bvg as Head, rns as Head];

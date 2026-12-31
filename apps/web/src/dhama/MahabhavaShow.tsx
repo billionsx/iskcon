@@ -10,6 +10,7 @@
  * --p (0…1), всё остальное считает CSS (show.css). Перерисовок React на прокрутке нет.
  */
 import { clock, guardShots, liteFallback, ratioOf, setDims, sharp } from "./lite";
+import { personHref } from "./persons/person-links";
 import { mind, say } from "./dasa";
 import { canon as clean, hotIn, own, paras, thought, typo } from "./canon";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
@@ -479,7 +480,7 @@ function RosterList({ g, onOpen }: { g: RosterGroup; onOpen?: (id: string) => vo
       <div className="mds-roster-head"><h3 className="mds-eyebrow">{typo(clean(g.title))}</h3><span className="mds-roster-n">{g.items.length}</span></div>
       <ul>
         {list.map((it, k) => (
-          <li key={k}>{NAMES_OPEN && it.id && onOpen
+          <li key={k}>{personHref(it.id,tongue()) ? <a href={personHref(it.id,tongue())}>{typo(it.name)}</a> : NAMES_OPEN && it.id && onOpen
             ? <button type="button" onClick={() => onOpen(it.id as string)}>{typo(it.name)}<Chevron dir="right" /></button>
             : <span>{typo(it.name)}</span>}</li>
         ))}

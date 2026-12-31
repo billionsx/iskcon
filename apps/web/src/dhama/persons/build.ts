@@ -1,3 +1,4 @@
+import { archive } from "./archive";
 /**
  * Сборка страниц личностей: проверяет данные и пишет готовые страницы на всех языках.
  * Зовётся из vite.config.ts при каждой сборке сайта: нет перевода, снимка или стиха — сайт не публикуется.
@@ -105,6 +106,7 @@ ${globalBar(menu)}${localBar(menu)}
 <main id="top">
 ${p.story.map((s) => `<section id="${s.id}" class="b-${s.block}"${extra(s)}>${BLOCKS[s.block](c, s)}</section>`).join("\n")}
 ${placesFor(h.id, lang)}
+${archive(h.id, lang)}
 </main>
 <div class="end"><div class="end-go"><a class="pill" href="${home}">${t("toHome")}</a><button type="button" class="pill quiet share" data-done="${esc(u("copied"))}">${t("share")}</button></div></div>
 ${nextBar(menu)}${footBar(menu, notes)}

@@ -1,0 +1,80 @@
+{
+ "id": "bhakti-vijnana-goswami",
+ "status": "hidden",
+ "slug": "bhakti-vijnana-goswami-maharaj",
+ "aliases": [
+  "bvgoswami"
+ ],
+ "aliasesRu": [
+  "бхакти-вигьяна-госвами-махарадж"
+ ],
+ "library": [
+  "bhakti-vijnana-goswami"
+ ],
+ "name": {
+  "ru": "Шрила Бхакти Вигьяна Госвами Махарадж",
+  "en": "Śrīla Bhakti Vijñāna Gosvāmī Mahārāja",
+  "hi": "श्रील भक्ति विज्ञान गोस्वामी महाराज",
+  "bn": "শ্রীল ভক্তি বিজ্ঞান গোস্বামী মহারাজ",
+  "es": "Śrīla Bhakti Vijñāna Gosvāmī Mahārāja",
+  "fr": "Śrīla Bhakti Vijñāna Gosvāmī Mahārāja",
+  "pt-br": "Śrīla Bhakti Vijñāna Gosvāmī Mahārāja",
+  "zh-hans": "施瑞拉·巴克提·维吉亚纳·哥斯瓦米·玛哈拉吉",
+  "zh-hant": "施瑞拉・巴克提・維吉亞納・哥斯瓦米・瑪哈拉吉",
+  "id": "Śrīla Bhakti Vijñāna Gosvāmī Mahārāja",
+  "ja": "シュリーラ・バクティ・ヴィジュニャーナ・ゴースヴァーミー・マハーラージャ",
+  "ko": "스릴라 박티 비즈냐나 고스와미 마하라자",
+  "ar": "شريلا بهاكتي فيغيانا غوسوامي مهاراج",
+  "vi": "Śrīla Bhakti Vijñāna Gosvāmī Mahārāja"
+ },
+ "short": {
+  "ru": "Бхакти Вигьяна Госвами",
+  "en": "Bhakti Vijñāna Gosvāmī",
+  "hi": "श्रील भक्ति विज्ञान गोस्वामी महाराज",
+  "bn": "শ্রীল ভক্তি বিজ্ঞান গোস্বামী মহারাজ",
+  "es": "Bhakti Vijñāna Gosvāmī",
+  "fr": "Bhakti Vijñāna Gosvāmī",
+  "pt-br": "Bhakti Vijñāna Gosvāmī",
+  "zh-hans": "施瑞拉·巴克提·维吉亚纳·哥斯瓦米·玛哈拉吉",
+  "zh-hant": "施瑞拉・巴克提・維吉亞納・哥斯瓦米・瑪哈拉吉",
+  "id": "Bhakti Vijñāna Gosvāmī",
+  "ja": "シュリーラ・バクティ・ヴィジュニャーナ・ゴースヴァーミー・マハーラージャ",
+  "ko": "스릴라 박티 비즈냐나 고스와미 마하라자",
+  "ar": "شريلا بهاكتي فيغيانا غوسوامي مهاراج",
+  "vi": "Bhakti Vijñāna Gosvāmī"
+ },
+ "title": {
+  "ru": "Шрила Бхакти Вигьяна Госвами Махарадж · Mahābhāva Dhāma",
+  "en": "Śrīla Bhakti Vijñāna Gosvāmī Mahārāja · Mahābhāva Dhāma",
+  "hi": "श्रील भक्ति विज्ञान गोस्वामी महाराज · Mahābhāva Dhāma",
+  "bn": "শ্রীল ভক্তি বিজ্ঞান গোস্বামী মহারাজ · Mahābhāva Dhāma",
+  "es": "Śrīla Bhakti Vijñāna Gosvāmī Mahārāja · Mahābhāva Dhāma",
+  "fr": "Śrīla Bhakti Vijñāna Gosvāmī Mahārāja · Mahābhāva Dhāma",
+  "pt-br": "Śrīla Bhakti Vijñāna Gosvāmī Mahārāja · Mahābhāva Dhāma",
+  "zh-hans": "施瑞拉·巴克提·维吉亚纳·哥斯瓦米·玛哈拉吉 · Mahābhāva Dhāma",
+  "zh-hant": "施瑞拉・巴克提・維吉亞納・哥斯瓦米・瑪哈拉吉 · Mahābhāva Dhāma",
+  "id": "Śrīla Bhakti Vijñāna Gosvāmī Mahārāja · Mahābhāva Dhāma",
+  "ja": "シュリーラ・バクティ・ヴィジュニャーナ・ゴースヴァーミー・マハーラージャ · Mahābhāva Dhāma",
+  "ko": "스릴라 박티 비즈냐나 고스와미 마하라자 · Mahābhāva Dhāma",
+  "ar": "شريلا بهاكتي فيغيانا غوسوامي مهاراج · Mahābhāva Dhāma",
+  "vi": "Śrīla Bhakti Vijñāna Gosvāmī Mahārāja · Mahābhāva Dhāma"
+ },
+ "description": {
+  "ru": "Духовный учитель гаудия-вайшнавской традиции, учёный, переводчик и автор книг о бхакти-йоге.",
+  "en": "Spiritual teacher in the Gauḍīya Vaiṣṇava tradition, scientist, translator and author of books on bhakti-yoga.",
+  "hi": "गौड़ीय वैष्णव परंपरा के आध्यात्मिक गुरु, वैज्ञानिक, अनुवादक और भक्ति-योग पर पुस्तकों के लेखक।",
+  "bn": "গৌড়ীয় বৈষ্ণব পরম্পরার আধ্যাত্মিক শিক্ষক, বিজ্ঞানী, অনুবাদক ও ভক্তিযোগ বিষয়ক গ্রন্থের লেখক।",
+  "es": "Maestro espiritual de la tradición gauḍīya vaiṣṇava, científico, traductor y autor de libros sobre bhakti-yoga.",
+  "fr": "Maître spirituel de la tradition gauḍīya vaiṣṇava, scientifique, traducteur et auteur d’ouvrages sur le bhakti-yoga.",
+  "pt-br": "Mestre espiritual da tradição gauḍīya vaiṣṇava, cientista, tradutor e autor de livros sobre bhakti-yoga.",
+  "zh-hans": "高迪亚毗湿奴派灵性导师、科学家、译者及奉爱瑜伽著作的作者。",
+  "zh-hant": "高迪亞毗濕奴派靈性導師、科學家、譯者及奉愛瑜伽著作的作者。",
+  "id": "Guru kerohanian dalam tradisi Gauḍīya Vaiṣṇava, ilmuwan, penerjemah, dan penulis buku tentang bhakti-yoga.",
+  "ja": "ガウディーヤ・ヴァイシュナヴァの伝統に連なる精神指導者。科学者、翻訳家、バクティ・ヨーガの著述家でもあります。",
+  "ko": "가우디야 바이슈나바 전통의 영적 스승이자 과학자, 번역가, 박티 요가 관련 저술가입니다.",
+  "ar": "معلّم روحي من تقليد غاوديا الفايشنافا، وعالم ومترجم ومؤلّف كتب عن بهاكتي يوغا.",
+  "vi": "Vị thầy tâm linh thuộc truyền thống Gauḍīya Vaiṣṇava, nhà khoa học, dịch giả và tác giả nhiều sách về bhakti-yoga."
+ },
+ "share": "view",
+ "localImage": "/images/lineage/bhakti-vijnana-goswami.webp"
+}

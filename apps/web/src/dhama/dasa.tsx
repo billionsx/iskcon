@@ -1,4 +1,5 @@
 /** Упоминание автора открывает его страницу на языке читателя. */
+import { personParts } from "./persons/person-links";
 import { at as address } from "./langs";
 import { tongue } from "./lang";
 import type { ReactNode } from "react";
@@ -6,6 +7,11 @@ import { thought, typo } from "./canon";
 
 /** Текст, в котором каждое «dāsa» — ссылка на автора. */
 export function say(text: string): ReactNode {
+  const matches = personParts(text, tongue());
+  if (matches.some(x=>x.href)) return matches.map((x,k)=>x.href ? <a key={k} href={x.href} className="mds-dasa">{x.text}</a> : <span key={k}>{authorText(x.text)}</span>);
+  return authorText(text);
+}
+function authorText(text:string): ReactNode {
   // в английских именах есть своё «dāsa» (Raghunātha dāsa Gosvāmī): ссылка — только там, где слово стоит само
   const parts: string[] = [""]; let from = 0;
   for (const m of text.matchAll(/dāsa/g)) {

@@ -1,3 +1,4 @@
+import { personHref, personText } from "../persons/person-links";
 import { url } from "../../routes";
 import { at, twins, type Lang } from "../langs";
 import { globalBar, localBar, nextBar, footBar, type Menu } from "../menu/menu";
@@ -16,9 +17,10 @@ export function authorPage(l: Lang, css: string, js: string) {
   const link = (href: string, label: string) => `<a class="out" href="${esc(href)}">${label}<span aria-hidden="true">↗</span></a>`;
   const history = at(l, "history");
   const people = data.people.map(x => {
+    const profile = personHref(x.id === "guru" ? "bhakti-vijnana-goswami" : undefined, l);
     const story = data.company.find(c => c.id === x.id)!;
     const year = ({ guru: 2008, audarya: 2007, vraja: 2008, jisnu: 2008, pavana: 2010, vamana: 2014, sulocana: 2014, ananda: 2014, dhanurdhara: 2025 } as Record<string, number>)[x.id];
-    return `<li id="person-${x.id}"><h3 class="t-sub">${txt(x.text)}</h3><p>${txt(story.text)}</p>${link(x.id === "dhanurdhara" ? visit : "#y" + year, String(year))}</li>`;
+    return `<li id="person-${x.id}"><h3 class="t-sub">${profile ? `<a class="person-ref" href="${profile}">${txt(x.text)}</a>` : personText(txt(x.text),l)}</h3><p>${personText(txt(story.text),l)}</p>${link(x.id === "dhanurdhara" ? visit : "#y" + year, String(year))}</li>`;
   }).join("");
   const years = (data.years as { id: number | string; to?: number; label?: Record<Lang, string>; text: Record<Lang, string>; also?: Record<Lang, string>[] }[]).map(x => {
     const refs: Record<string, string> = { 2007: "#person-audarya", 2008: channel + "/678", 2009: "#person-guru", 2010: "#person-pavana", 2011: "#book-2011", 2014: "#book-2014", 2016: "#notes", 2017: channel + "/646", 2019: "#person-ananda", 2025: visit, 2026: channel + "/1027" };
@@ -26,7 +28,7 @@ export function authorPage(l: Lang, css: string, js: string) {
     const when = x.label ? txt(x.label) : x.to ? `${x.id}–${x.to}` : String(x.id);
     // Без источника на странице год стоит словом, не ссылкой.
     const head = ref ? `<a class="t-title2" href="${ref}">${when}<span aria-hidden="true"> ›</span></a>` : `<strong class="t-title2">${when}</strong>`;
-    return `<li id="y${x.id}${x.to ? "-" + x.to : ""}">${head}<div>${[x.text, ...(x.also ?? [])].map(e => `<p>${txt(e)}</p>`).join("")}</div></li>`;
+    return `<li id="y${x.id}${x.to ? "-" + x.to : ""}">${head}<div>${[x.text, ...(x.also ?? [])].map(e => `<p>${personText(txt(e),l)}</p>`).join("")}</div></li>`;
   }).join("");
   const notes = l === "ru" ? articles.map(x => {
     const day = new Date(x.date+"T00:00:00Z").toLocaleDateString("ru",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});

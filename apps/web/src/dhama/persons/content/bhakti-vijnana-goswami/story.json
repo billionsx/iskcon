@@ -1,0 +1,863 @@
+[
+ {
+  "id": "intro",
+  "block": "journey",
+  "media": "view",
+  "own": {
+   "credit": {
+    "author": "Ananda Govinda Dasa",
+    "url": "https://commons.wikimedia.org/wiki/File:Бхакти_Вигьяна_Госвами_в_день_своей_Вьяса-пуджи.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "place": "2012-08-19",
+    "w": 1600,
+    "h": 1067
+   }
+  },
+  "text": {
+   "en": "Vyāsa-pūjā, 19 August 2012.",
+   "ru": "Вьяса-пуджа, 19 августа 2012 года.",
+   "hi": "व्यास पूजा, 19 अगस्त 2012।",
+   "bn": "ব্যাসপূজা, ১৯ আগস্ট ২০১২।",
+   "es": "Vyāsa-pūjā, 19 de agosto de 2012.",
+   "pt-br": "Vyāsa-pūjā, 19 de agosto de 2012.",
+   "fr": "Vyāsa-pūjā, le 19 août 2012.",
+   "zh-hans": "维亚萨祭，2012年8月19日。",
+   "zh-hant": "維亞薩祭，2012年8月19日。",
+   "ja": "2012年8月19日、ヴィヤーサ・プージャー。",
+   "vi": "Lễ Vyāsa-pūjā, ngày 19 tháng 8 năm 2012.",
+   "ko": "2012년 8월 19일, 비아사 푸자.",
+   "id": "Vyāsa-pūjā, 19 Agustus 2012.",
+   "ar": "فياسا بوجا، 19 أغسطس 2012."
+  }
+ },
+ {
+  "id": "life",
+  "chapter": {
+   "en": "Life",
+   "ru": "Жизнь",
+   "hi": "जीवन",
+   "bn": "জীবন",
+   "es": "Vida",
+   "pt-br": "Vida",
+   "fr": "Vie",
+   "zh-hans": "生平",
+   "zh-hant": "生平",
+   "ja": "生涯",
+   "vi": "Cuộc đời",
+   "ko": "생애",
+   "id": "Kehidupan",
+   "ar": "السيرة"
+  },
+  "block": "journey",
+  "own": {
+   "moments": [
+    {
+     "title": {
+      "ru": "1956 • Детство в Ташкенте",
+      "en": "1956 • Childhood in Tashkent",
+      "hi": "1956 • ताशकंद में बचपन",
+      "bn": "১৯৫৬ • তাশখন্দে শৈশব",
+      "es": "1956 • Infancia en Taskent",
+      "fr": "1956 • Enfance à Tachkent",
+      "pt-br": "1956 • Infância em Tashkent",
+      "zh-hans": "1956 • 塔什干的童年",
+      "zh-hant": "1956 • 塔什干的童年",
+      "id": "1956 • Masa kecil di Tashkent",
+      "ja": "1956年 • タシケントでの幼少期",
+      "ko": "1956년 • 타슈켄트에서 보낸 어린 시절",
+      "ar": "1956 • الطفولة في طشقند",
+      "vi": "1956 • Tuổi thơ ở Tashkent"
+     },
+     "text": {
+      "ru": "Родился в семье учёных. В юности начал искать ответ на вопрос о смысле жизни.",
+      "en": "He was born into a family of academics. As a young man he began to ask what gives life its meaning.",
+      "hi": "उनका जन्म विद्वानों के परिवार में हुआ। युवावस्था में ही वे जीवन के अर्थ की खोज करने लगे।",
+      "bn": "বিদ্বৎসমাজের এক পরিবারে তাঁর জন্ম। কৈশোর থেকেই জীবনের অর্থ অন্বেষণ করতে শুরু করেন।",
+      "es": "Nació en una familia de académicos. Ya de joven empezó a buscar el sentido de la vida.",
+      "fr": "Né dans une famille de scientifiques, il s’interrogea dès sa jeunesse sur le sens de la vie.",
+      "pt-br": "Nasceu em uma família de acadêmicos e, ainda jovem, começou a buscar o sentido da vida.",
+      "zh-hans": "他出生于学术世家，年轻时便开始探索生命的意义。",
+      "zh-hant": "他出生於學術世家，年輕時便開始探索生命的意義。",
+      "id": "Lahir dalam keluarga akademisi, sejak muda ia mulai mencari jawaban tentang makna hidup.",
+      "ja": "学者の一家に生まれ、若い頃から人生の意味を探求し始めました。",
+      "ko": "학자 집안에서 태어났으며 젊은 시절부터 삶의 의미를 탐구하기 시작했습니다.",
+      "ar": "وُلد في أسرة من الأكاديميين، وبدأ منذ شبابه يبحث عن معنى الحياة.",
+      "vi": "Sinh ra trong một gia đình trí thức, từ khi còn trẻ ngài đã bắt đầu đi tìm ý nghĩa của cuộc sống."
+     },
+     "source": 0
+    },
+    {
+     "title": {
+      "ru": "1973–1987 • Наука",
+      "en": "1973–1987 • Scientific studies",
+      "hi": "1973–1987 • वैज्ञानिक अध्ययन",
+      "bn": "১৯৭৩–১৯৮৭ • বিজ্ঞানচর্চা",
+      "es": "1973–1987 • La ciencia",
+      "fr": "1973–1987 • Études scientifiques",
+      "pt-br": "1973–1987 • Estudos científicos",
+      "zh-hans": "1973–1987 • 科学研究",
+      "zh-hant": "1973–1987 • 科學研究",
+      "id": "1973–1987 • Menekuni sains",
+      "ja": "1973〜1987年 • 科学の研究",
+      "ko": "1973~1987년 • 과학 연구",
+      "ar": "1973–1987 • البحث العلمي",
+      "vi": "1973–1987 • Nghiên cứu khoa học"
+     },
+     "text": {
+      "ru": "Изучал химию в Московском университете, затем занимался молекулярной биологией. В 1987 году получил учёную степень.",
+      "en": "He studied chemistry at Moscow State University and pursued research in molecular biology, earning an advanced research degree in 1987.",
+      "hi": "मॉस्को स्टेट यूनिवर्सिटी में रसायन विज्ञान पढ़ने के बाद उन्होंने आणविक जीवविज्ञान में शोध किया। 1987 में उन्होंने शोध की उच्च उपाधि प्राप्त की।",
+      "bn": "মস্কো স্টেট ইউনিভার্সিটিতে রসায়ন অধ্যয়নের পর আণবিক জীববিজ্ঞান নিয়ে গবেষণা করেন। ১৯৮৭ সালে উচ্চতর গবেষণা ডিগ্রি অর্জন করেন।",
+      "es": "Estudió química en la Universidad Estatal de Moscú y se dedicó a la investigación en biología molecular. En 1987 obtuvo un grado superior de investigación.",
+      "fr": "Il étudia la chimie à l’Université d’État de Moscou avant de se consacrer à la recherche en biologie moléculaire, où il obtint un diplôme supérieur en 1987.",
+      "pt-br": "Estudou química na Universidade Estatal de Moscou e dedicou-se à pesquisa em biologia molecular. Em 1987, obteve um grau acadêmico avançado.",
+      "zh-hans": "他在莫斯科国立大学学习化学，随后从事分子生物学研究，1987年获得高级研究学位。",
+      "zh-hant": "他就讀莫斯科國立大學化學系，隨後從事分子生物學研究，於1987年獲得高等研究學位。",
+      "id": "Ia belajar kimia di Universitas Negeri Moskwa, kemudian meneliti biologi molekuler dan memperoleh gelar penelitian lanjutan pada 1987.",
+      "ja": "モスクワ大学で化学を学び、その後は分子生物学の研究に従事。1987年に研究学位を取得しました。",
+      "ko": "모스크바 국립대학교에서 화학을 공부하고 분자생물학을 연구해 1987년 연구 학위를 취득했습니다.",
+      "ar": "درس الكيمياء في جامعة موسكو الحكومية، ثم تخصّص في أبحاث البيولوجيا الجزيئية وحصل على درجة علمية عليا عام 1987.",
+      "vi": "Ngài học hóa học tại Đại học Quốc gia Moskva, sau đó nghiên cứu sinh học phân tử và nhận học vị nghiên cứu bậc cao vào năm 1987."
+     },
+     "source": 1
+    },
+    {
+     "title": {
+      "ru": "1980 • Обращение к бхакти",
+      "en": "1980 • Discovering bhakti",
+      "hi": "1980 • भक्ति का मार्ग",
+      "bn": "১৯৮০ • ভক্তির পথে",
+      "es": "1980 • El descubrimiento de la bhakti",
+      "fr": "1980 • Découverte de la bhakti",
+      "pt-br": "1980 • O encontro com a bhakti",
+      "zh-hans": "1980 • 走上奉爱之路",
+      "zh-hant": "1980 • 走上奉愛之路",
+      "id": "1980 • Menemukan jalan bhakti",
+      "ja": "1980年 • バクティとの出会い",
+      "ko": "1980년 • 박티와의 만남",
+      "ar": "1980 • اكتشاف طريق البهاكتي",
+      "vi": "1980 • Tìm thấy con đường bhakti"
+     },
+     "text": {
+      "ru": "Во времена советских гонений на верующих начал повторять маха-мантру Харе Кришна. Этот опыт стал поворотным для его духовного поиска.",
+      "en": "During Soviet persecution of religious practitioners, he began chanting the Hare Kṛṣṇa mahā-mantra. The experience marked a turning point in his spiritual search.",
+      "hi": "सोवियत शासन में धार्मिक साधकों के उत्पीड़न के दौर में उन्होंने हरे कृष्ण महामंत्र का जप आरंभ किया। यह अनुभव उनकी आध्यात्मिक खोज में एक महत्वपूर्ण मोड़ बना।",
+      "bn": "সোভিয়েত আমলে ধর্মচর্চাকারীদের ওপর নিপীড়ন চলাকালে তিনি হরে কৃষ্ণ মহামন্ত্র জপ শুরু করেন। এই অভিজ্ঞতা তাঁর আধ্যাত্মিক অনুসন্ধানে এক নতুন মোড় নিয়ে আসে।",
+      "es": "En plena persecución soviética de los creyentes, comenzó a recitar el mahā-mantra Hare Kṛṣṇa. Aquella experiencia cambió el rumbo de su búsqueda espiritual.",
+      "fr": "À une époque où les croyants étaient persécutés en Union soviétique, il commença à chanter le mahā-mantra Hare Kṛṣṇa. Cette expérience fut un tournant dans sa quête spirituelle.",
+      "pt-br": "Em meio à perseguição soviética aos praticantes religiosos, começou a cantar o mahā-mantra Hare Kṛṣṇa. Essa experiência marcou uma mudança decisiva em sua busca espiritual.",
+      "zh-hans": "在苏联宗教修行者受到迫害期间，他开始念诵哈瑞奎师那大曼陀罗。这段经历成为其灵性探索的转折点。",
+      "zh-hant": "在蘇聯宗教修行者受到迫害期間，他開始念誦哈瑞奎師那大曼陀羅。這段經歷成為其靈性探索的轉捩點。",
+      "id": "Di tengah penindasan terhadap umat beragama di Uni Soviet, ia mulai melantunkan mahā-mantra Hare Kṛṣṇa. Pengalaman ini menjadi titik balik dalam pencarian spiritualnya.",
+      "ja": "ソ連で宗教者が迫害されていた時代に、ハレー・クリシュナのマハー・マントラを唱え始めました。この体験が精神的探求の転機となりました。",
+      "ko": "소련에서 종교인들이 박해받던 시기에 하레 크리슈나 마하 만트라를 염송하기 시작했습니다. 이 경험은 영적 탐구의 전환점이 되었습니다.",
+      "ar": "في فترة اضطهاد المتدينين في الاتحاد السوفيتي، بدأ يردّد مها مانترا هاري كريشنا. وكانت هذه التجربة نقطة تحوّل في بحثه الروحي.",
+      "vi": "Trong thời kỳ người thực hành tôn giáo bị đàn áp tại Liên Xô, ngài bắt đầu tụng mahā-mantra Hare Kṛṣṇa. Trải nghiệm này đánh dấu bước ngoặt trên hành trình tìm kiếm tâm linh của ngài."
+     },
+     "source": 2
+    },
+    {
+     "title": {
+      "ru": "1983–1995 • Посвящение и книги",
+      "en": "1983–1995 • Initiation and publishing",
+      "hi": "1983–1995 • दीक्षा और प्रकाशन",
+      "bn": "১৯৮৩–১৯৯৫ • দীক্ষা ও গ্রন্থপ্রকাশ",
+      "es": "1983–1995 • Iniciación y publicaciones",
+      "fr": "1983–1995 • Initiation et édition",
+      "pt-br": "1983–1995 • Iniciação e publicações",
+      "zh-hans": "1983–1995 • 入门与出版",
+      "zh-hant": "1983–1995 • 入門與出版",
+      "id": "1983–1995 • Inisiasi dan penerbitan",
+      "ja": "1983〜1995年 • 入門と出版",
+      "ko": "1983~1995년 • 입문과 출판",
+      "ar": "1983–1995 • التلمذة والنشر",
+      "vi": "1983–1995 • Nhập môn và xuất bản"
+     },
+     "text": {
+      "ru": "В 1983 году получил имя Вайдьянатха дас при посвящении от Харикеши Свами. В 1988 году из-за преследований уехал в Швецию, где работал над русскими изданиями вайшнавской литературы.",
+      "en": "In 1983 Harikeśa Svāmī initiated him as Vaidyanātha Dāsa. In 1988 persecution led him to Sweden, where he worked on Russian editions of Vaiṣṇava literature.",
+      "hi": "1983 में हरिकेश स्वामी से दीक्षा लेकर उन्हें वैद्यनाथ दास नाम मिला। उत्पीड़न के कारण 1988 में वे स्वीडन चले गए, जहाँ उन्होंने वैष्णव साहित्य के रूसी संस्करणों पर काम किया।",
+      "bn": "১৯৮৩ সালে হরিকেশ স্বামীর কাছে দীক্ষা নিয়ে বৈদ্যনাথ দাস নাম পান। নিপীড়নের কারণে ১৯৮৮ সালে সুইডেনে চলে যান, যেখানে বৈষ্ণব সাহিত্যের রুশ সংস্করণ প্রকাশের কাজ করেন।",
+      "es": "En 1983 Harikeśa Svāmī lo inició con el nombre de Vaidyanātha Dāsa. La persecución lo llevó a Suecia en 1988, donde trabajó en ediciones rusas de literatura vaiṣṇava.",
+      "fr": "Harikeśa Svāmī l’initia en 1983 sous le nom de Vaidyanātha Dāsa. Contraint de partir en Suède en 1988, il y travailla aux éditions russes de la littérature vaiṣṇava.",
+      "pt-br": "Em 1983, Harikeśa Svāmī o iniciou com o nome de Vaidyanātha Dāsa. Em razão da perseguição, mudou-se para a Suécia em 1988 e trabalhou nas edições russas de literatura vaiṣṇava.",
+      "zh-hans": "1983年，他接受哈里克沙·斯瓦米的入门仪式，获赐名瓦伊迪亚纳塔·达斯。1988年因受迫害离开苏联前往瑞典，从事毗湿奴派文献俄语版的出版工作。",
+      "zh-hant": "1983年，他接受哈里克沙・斯瓦米的入門儀式，獲賜名瓦伊迪亞納塔・達斯。1988年因受迫害離開蘇聯前往瑞典，從事毗濕奴派文獻俄語版的出版工作。",
+      "id": "Pada 1983, Harikeśa Svāmī memberinya inisiasi dan nama Vaidyanātha Dāsa. Karena penindasan, ia pindah ke Swedia pada 1988 dan mengerjakan edisi berbahasa Rusia dari literatur Vaiṣṇava.",
+      "ja": "1983年、ハリケーシャ・スヴァーミーから入門の儀式を受け、ヴァイディヤナータ・ダーサの名を授かりました。迫害を逃れて1988年にスウェーデンへ渡り、ヴァイシュナヴァ文献のロシア語版出版に携わりました。",
+      "ko": "1983년 하리케샤 스와미에게 입문하여 바이디야나타 다사라는 이름을 받았습니다. 박해로 1988년 스웨덴으로 떠나 바이슈나바 문헌의 러시아어판 출판에 힘썼습니다.",
+      "ar": "في عام 1983 قبله هاريكيشا سوامي تلميذًا ومنحه اسم فايدياناتها داسا. وغادر إلى السويد عام 1988 بسبب الاضطهاد، حيث عمل على إصدار الكتب الفايشنافية باللغة الروسية.",
+      "vi": "Năm 1983, ngài được Harikeśa Svāmī truyền pháp và ban tên Vaidyanātha Dāsa. Vì bị đàn áp, năm 1988 ngài sang Thụy Điển, nơi ngài góp sức xuất bản văn học Vaiṣṇava bằng tiếng Nga."
+     },
+     "source": 0
+    },
+    {
+     "title": {
+      "ru": "1995–1998 • Возвращение и служение",
+      "en": "1995–1998 • Returning to serve",
+      "hi": "1995–1998 • वापसी और सेवा",
+      "bn": "১৯৯৫–১৯৯৮ • প্রত্যাবর্তন ও সেবা",
+      "es": "1995–1998 • Regreso y servicio",
+      "fr": "1995–1998 • Retour et service",
+      "pt-br": "1995–1998 • Retorno e serviço",
+      "zh-hans": "1995–1998 • 回归与奉献",
+      "zh-hant": "1995–1998 • 回歸與奉獻",
+      "id": "1995–1998 • Kembali untuk mengabdi",
+      "ja": "1995〜1998年 • 帰国と奉仕",
+      "ko": "1995~1998년 • 귀국과 봉사",
+      "ar": "1995–1998 • العودة والخدمة",
+      "vi": "1995–1998 • Trở về phụng sự"
+     },
+     "text": {
+      "ru": "После возвращения в Россию возглавил Центр обществ сознания Кришны, в 1997 году вошёл в GBC, а в 1998 году принял прибежище у Радханатхи Свами.",
+      "en": "He returned to Russia to lead its Centre for Krishna Consciousness Societies, joined the GBC in 1997, and took shelter of Rādhānātha Svāmī in 1998.",
+      "hi": "रूस लौटकर उन्होंने कृष्णभावनामृत समाजों के केंद्र का नेतृत्व किया। 1997 में जीबीसी के सदस्य बने और 1998 में राधानाथ स्वामी की शरण ली।",
+      "bn": "রাশিয়ায় ফিরে কৃষ্ণভাবনামৃত সমাজগুলির কেন্দ্রীয় সংস্থার নেতৃত্ব নেন। ১৯৯৭ সালে জিবিসির সদস্য হন এবং ১৯৯৮ সালে রাধানাথ স্বামীর আশ্রয় গ্রহণ করেন।",
+      "es": "Tras regresar a Rusia, dirigió el Centro de Sociedades para la Conciencia de Krishna. En 1997 se incorporó al GBC y en 1998 tomó refugio en Rādhānātha Svāmī.",
+      "fr": "De retour en Russie, il dirigea le Centre des sociétés pour la conscience de Krishna. Il intégra le GBC en 1997 et prit refuge auprès de Rādhānātha Svāmī en 1998.",
+      "pt-br": "De volta à Rússia, assumiu a direção do Centro das Sociedades para a Consciência de Krishna. Integrou o GBC em 1997 e tomou refúgio em Rādhānātha Svāmī em 1998.",
+      "zh-hans": "返回俄罗斯后，他主持奎师那知觉协会的中央机构。1997年加入管理委员会（GBC），1998年皈依拉妲纳塔·斯瓦米。",
+      "zh-hant": "返回俄羅斯後，他主持奎師那知覺協會的中央機構。1997年加入管理委員會（GBC），1998年皈依拉妲納塔・斯瓦米。",
+      "id": "Sekembalinya ke Rusia, ia memimpin Pusat Perhimpunan Kesadaran Krishna, menjadi anggota GBC pada 1997, dan berlindung kepada Rādhānātha Svāmī pada 1998.",
+      "ja": "ロシアに帰国後、クリシュナ意識協会の中央組織を率い、1997年にGBCのメンバーとなりました。1998年にはラーダーナータ・スヴァーミーを精神的なよりどころとしました。",
+      "ko": "러시아로 돌아와 크리슈나 의식 협회의 중앙 기관을 이끌었습니다. 1997년 GBC 위원이 되었고, 1998년 라다나타 스와미에게 영적 귀의를 했습니다.",
+      "ar": "عاد إلى روسيا وتولّى رئاسة مركز جمعيات وعي كريشنا. انضم إلى مجلس إدارة إيسكون عام 1997، ولجأ إلى رادهاناتها سوامي مرشدًا روحيًا عام 1998.",
+      "vi": "Trở về Nga, ngài lãnh đạo Trung tâm các Hội Ý thức Krishna, gia nhập GBC năm 1997 và nương tựa Rādhānātha Svāmī năm 1998."
+     },
+     "source": 1
+    },
+    {
+     "title": {
+      "ru": "2001–2005 • Санньяса и духовное наставничество",
+      "en": "2001–2005 • Sannyāsa and spiritual guidance",
+      "hi": "2001–2005 • संन्यास और आध्यात्मिक मार्गदर्शन",
+      "bn": "২০০১–২০০৫ • সন্ন্যাস ও আধ্যাত্মিক পথনির্দেশ",
+      "es": "2001–2005 • Sannyāsa y guía espiritual",
+      "fr": "2001–2005 • Sannyāsa et guidance",
+      "pt-br": "2001–2005 • Sannyāsa e orientação",
+      "zh-hans": "2001–2005 • 出家与指导",
+      "zh-hant": "2001–2005 • 出家與指導",
+      "id": "2001–2005 • Sannyāsa dan bimbingan rohani",
+      "ja": "2001〜2005年 • サンニャーサと指導",
+      "ko": "2001~2005년 • 산냐사와 영적 지도",
+      "ar": "2001–2005 • السانياسا والإرشاد الروحي",
+      "vi": "2001–2005 • Sannyāsa và hướng dẫn tâm linh"
+     },
+     "text": {
+      "ru": "Принял санньясу в 2001 году и получил имя Бхакти Вигьяна Госвами. В 2005 году начал давать духовные посвящения в ИСККОН.",
+      "en": "He accepted sannyāsa in 2001 and received the name Bhakti Vijñāna Gosvāmī. In 2005 he began serving as an initiating guru in ISKCON.",
+      "hi": "2001 में संन्यास ग्रहण करने पर उन्हें भक्ति विज्ञान गोस्वामी नाम मिला। 2005 में उन्होंने इस्कॉन में दीक्षा गुरु के रूप में सेवा आरंभ की।",
+      "bn": "২০০১ সালে সন্ন্যাস গ্রহণ করে ভক্তি বিজ্ঞান গোস্বামী নাম পান। ২০০৫ সালে ইসকনে দীক্ষাগুরু হিসেবে সেবা শুরু করেন।",
+      "es": "En 2001 recibió sannyāsa y el nombre de Bhakti Vijñāna Gosvāmī. En 2005 comenzó su servicio como guru iniciador de ISKCON.",
+      "fr": "En 2001, il reçut le sannyāsa et le nom de Bhakti Vijñāna Gosvāmī. En 2005, il commença à transmettre l’initiation spirituelle au sein de l’ISKCON.",
+      "pt-br": "Recebeu sannyāsa e o nome de Bhakti Vijñāna Gosvāmī em 2001. Em 2005, começou a atuar como guru iniciador da ISKCON.",
+      "zh-hans": "2001年接受出家阶（sannyāsa），获名巴克提·维吉亚纳·哥斯瓦米。2005年开始担任国际奎师那知觉协会（ISKCON）的入门导师。",
+      "zh-hant": "2001年接受出家階（sannyāsa），獲名巴克提・維吉亞納・哥斯瓦米。2005年開始擔任國際奎師那知覺協會（ISKCON）的入門導師。",
+      "id": "Pada 2001 ia menerima sannyāsa dan nama Bhakti Vijñāna Gosvāmī. Pada 2005, ia mulai mengabdi sebagai guru pemberi inisiasi di ISKCON.",
+      "ja": "2001年にサンニャーサを受け、バクティ・ヴィジュニャーナ・ゴースヴァーミーの名を授かりました。2005年からISKCONで入門を授けるグルとして奉仕しています。",
+      "ko": "2001년 산냐사를 받아 박티 비즈냐나 고스와미라는 이름을 받았습니다. 2005년부터 ISKCON에서 입문을 주는 구루로 봉사했습니다.",
+      "ar": "دخل سلك السانياسا عام 2001 ومُنح اسم بهاكتي فيغيانا غوسوامي. وفي عام 2005 بدأ خدمته معلّمًا يمنح التكريس الروحي في إيسكون.",
+      "vi": "Năm 2001, ngài thọ giới sannyāsa và được ban tên Bhakti Vijñāna Gosvāmī. Năm 2005, ngài bắt đầu phụng sự với tư cách vị guru truyền pháp trong ISKCON."
+     },
+     "source": 1
+    },
+    {
+     "title": {
+      "ru": "2018 • Признание служения",
+      "en": "2018 • Recognition of service",
+      "hi": "2018 • सेवा का सम्मान",
+      "bn": "২০১৮ • সেবার স্বীকৃতি",
+      "es": "2018 • Reconocimiento a su servicio",
+      "fr": "2018 • Reconnaissance de son service",
+      "pt-br": "2018 • Reconhecimento pelo serviço",
+      "zh-hans": "2018 • 服务获得肯定",
+      "zh-hant": "2018 • 服務獲得肯定",
+      "id": "2018 • Penghargaan atas pengabdian",
+      "ja": "2018年 • 奉仕への顕彰",
+      "ko": "2018년 • 봉사에 대한 인정",
+      "ar": "2018 • تكريم خدمته",
+      "vi": "2018 • Ghi nhận những đóng góp"
+     },
+     "text": {
+      "ru": "GBC присвоил ему почётный статус GBC Emeritus и выразил благодарность за многолетнее руководство российской общиной и заботу о духовном развитии преданных.",
+      "en": "The GBC conferred Emeritus status on him and thanked him for his many years of leadership in Russia and support for the devotees’ spiritual growth.",
+      "hi": "जीबीसी ने उन्हें मानद एमेरिटस पद प्रदान किया और रूसी समुदाय का वर्षों तक नेतृत्व करने तथा भक्तों के आध्यात्मिक विकास में योगदान के लिए आभार व्यक्त किया।",
+      "bn": "জিবিসি তাঁকে এমেরিটাস মর্যাদা প্রদান করে এবং রাশিয়ার ভক্তসমাজের দীর্ঘকালীন নেতৃত্ব ও ভক্তদের আধ্যাত্মিক উন্নয়নে তাঁর অবদানের জন্য কৃতজ্ঞতা জানায়।",
+      "es": "El GBC le concedió la distinción de miembro emérito y le agradeció sus años de liderazgo en Rusia y su apoyo al crecimiento espiritual de los devotos.",
+      "fr": "Le GBC lui décerna le titre de membre émérite, saluant ses années de responsabilité en Russie et son soutien à la croissance spirituelle des fidèles.",
+      "pt-br": "O GBC lhe concedeu o título de membro emérito e agradeceu seus anos de liderança na Rússia e apoio ao desenvolvimento espiritual dos devotos.",
+      "zh-hans": "GBC授予他荣誉退休委员称号，感谢他长期领导俄罗斯奉爱者团体，并帮助奉爱者增进灵性修养。",
+      "zh-hant": "GBC授予他榮譽退休委員稱號，感謝他長期領導俄羅斯奉愛者團體，並幫助奉愛者增進靈性修養。",
+      "id": "GBC menganugerahinya gelar anggota emeritus serta menyampaikan terima kasih atas kepemimpinannya di Rusia dan perhatiannya pada perkembangan spiritual para penyembah.",
+      "ja": "GBCから名誉委員の称号を授与され、ロシアでの長年の指導と信徒の精神的成長を支えてきたことに対して感謝が表されました。",
+      "ko": "GBC는 그에게 명예 위원 칭호를 수여하고 러시아에서 오랫동안 공동체를 이끌고 헌애자들의 영적 성장을 도운 공로에 감사를 표했습니다.",
+      "ar": "منحه مجلس الإدارة لقب العضو الفخري المتقاعد وشكره على سنوات طويلة من قيادة الجماعة في روسيا ودعم النمو الروحي للمريدين.",
+      "vi": "GBC trao cho ngài danh hiệu thành viên danh dự và bày tỏ lòng biết ơn vì nhiều năm dẫn dắt cộng đồng tại Nga cũng như chăm lo cho sự trưởng thành tâm linh của các tín đồ."
+     },
+     "source": 3
+    },
+    {
+     "title": {
+      "ru": "Книги и передача знания",
+      "en": "Books and teaching",
+      "hi": "पुस्तकें और ज्ञान का प्रसार",
+      "bn": "গ্রন্থ ও জ্ঞানের প্রসার",
+      "es": "Libros y enseñanzas",
+      "fr": "Livres et transmission",
+      "pt-br": "Livros e transmissão de conhecimento",
+      "zh-hans": "著作与传授",
+      "zh-hant": "著作與傳授",
+      "id": "Buku dan penyampaian ajaran",
+      "ja": "著作と教えの伝承",
+      "ko": "저서와 가르침",
+      "ar": "الكتب ونقل المعرفة",
+      "vi": "Sách và truyền trao tri thức"
+     },
+     "text": {
+      "ru": "В книгах и лекциях он раскрывает учение бхакти. В 2026 году вышел «Танцующий Бог» о детских и юношеских играх Кришны.",
+      "en": "Through his books and lectures he explains the teachings of bhakti. His 2026 book The Dancing God explores Kṛṣṇa’s childhood and youthful pastimes.",
+      "hi": "वे पुस्तकों और प्रवचनों से भक्ति की शिक्षाएँ समझाते हैं। 2026 में कृष्ण की बाल और किशोर लीलाओं पर उनकी पुस्तक ‘नृत्य करते भगवान’ प्रकाशित हुई।",
+      "bn": "তিনি গ্রন্থ ও বক্তৃতার মাধ্যমে ভক্তির শিক্ষা ব্যাখ্যা করেন। ২০২৬ সালে কৃষ্ণের বাল্য ও কৈশোরলীলার ওপর তাঁর ‘নৃত্যরত ভগবান’ গ্রন্থটি প্রকাশিত হয়।",
+      "es": "Expone las enseñanzas de la bhakti a través de libros y conferencias. En 2026 publicó El Dios danzante, dedicado a los pasatiempos de infancia y juventud de Kṛṣṇa.",
+      "fr": "Il expose les enseignements de la bhakti par ses livres et ses conférences. En 2026 parut Le Dieu qui danse, consacré aux jeux divins de l’enfance et de la jeunesse de Kṛṣṇa.",
+      "pt-br": "Por meio de livros e palestras, apresenta os ensinamentos da bhakti. Em 2026, publicou O Deus que dança, sobre os passatempos de infância e juventude de Kṛṣṇa.",
+      "zh-hans": "他通过著作和讲座阐释奉爱教义。2026年出版《起舞的神》，讲述奎师那童年和少年时期的神圣游戏。",
+      "zh-hant": "他透過著作和演講闡釋奉愛教義。2026年出版《起舞的神》，講述奎師那童年和少年時期的神聖遊戲。",
+      "id": "Ia menguraikan ajaran bhakti melalui buku dan ceramah. Pada 2026, buku Tuhan yang Menari terbit, membahas lila Kṛṣṇa pada masa kanak-kanak dan remaja.",
+      "ja": "著作や講演を通してバクティの教えを説いています。2026年には、クリシュナの幼年期と少年期の神聖な遊戯を描いた『踊る神』が刊行されました。",
+      "ko": "책과 강연을 통해 박티의 가르침을 전합니다. 2026년에 크리슈나의 어린 시절과 소년 시절의 신성한 유희를 다룬 『춤추는 신』을 출간했습니다.",
+      "ar": "يشرح تعاليم البهاكتي في كتبه ومحاضراته. وفي عام 2026 صدر كتابه «الإله الراقص» عن المآثر الإلهية لكريشنا في طفولته وصباه.",
+      "vi": "Qua sách và các buổi giảng, ngài giải thích giáo lý bhakti. Năm 2026, cuốn sách Vị Thần Múa ra mắt, kể về những cuộc vui thiêng liêng thời thơ ấu và thiếu niên của Kṛṣṇa."
+     },
+     "source": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "gallery",
+  "chapter": {
+   "en": "Photographs",
+   "ru": "Фотографии",
+   "hi": "चित्र",
+   "bn": "ছবি",
+   "es": "Fotografías",
+   "pt-br": "Fotografias",
+   "fr": "Photographies",
+   "zh-hans": "照片",
+   "zh-hant": "相片",
+   "ja": "写真",
+   "vi": "Hình ảnh",
+   "ko": "사진",
+   "id": "Foto",
+   "ar": "الصور"
+  },
+  "block": "journey",
+  "own": {
+   "gallery": [
+    {
+     "src": "/images/lineage/bvg-6.webp",
+     "author": "Ananda Govinda Dasa",
+     "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%85%D0%B0%D0%BA%D1%82%D0%B8_%D0%92%D0%B8%D0%B3%D1%8C%D1%8F%D0%BD%D0%B0_%D0%93%D0%BE%D1%81%D0%B2%D0%B0%D0%BC%D0%B8.jpg",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "2011-06-19",
+     "people": [
+      "Bhakti Vijnana Goswami"
+     ],
+     "w": 960,
+     "h": 640
+    },
+    {
+     "src": "/images/lineage/bvg-4.webp",
+     "author": "Vrajendranandana Das",
+     "url": "https://commons.wikimedia.org/wiki/File:President_of_India_Pratibha_Patil_with_Russian_Bhagavad_Gita_As_It_Is.JPG",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "2012-02-27",
+     "people": [
+      "Bhakti Vijnana Goswami",
+      "Pratibha Patil",
+      "Gopal Krishna Goswami",
+      "Vrajendranandana Das"
+     ],
+     "w": 960,
+     "h": 640
+    },
+    {
+     "src": "/images/lineage/bvg-8.webp",
+     "author": "Ananda Govinda Dasa",
+     "url": "https://commons.wikimedia.org/wiki/File:%D0%A2%D0%92_%D0%94%D0%BE%D0%B6%D0%B4%D1%8C.jpg",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "2012-03-22",
+     "people": [
+      "Radhanath Swami",
+      "Alex Dubas",
+      "Bhakti Vijnana Goswami"
+     ],
+     "w": 960,
+     "h": 640
+    },
+    {
+     "src": "/images/lineage/bvg-7.webp",
+     "author": "Ananda Govinda Dasa",
+     "url": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B0%D0%B4%D1%85%D0%B0%D0%BD%D0%B0%D1%82%D1%85%D0%B0_%D0%A1%D0%B2%D0%B0%D0%BC%D0%B8_%D0%91%D1%85%D0%B0%D0%BA%D1%82%D0%B8_%D0%92%D0%B8%D0%B3%D1%8C%D1%8F%D0%BD%D0%B0_%D0%93%D0%BE%D1%81%D0%B2%D0%B0%D0%BC%D0%B8.jpg",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "2012-03-23",
+     "people": [
+      "Radhanath Swami",
+      "Bhakti Vijnana Goswami"
+     ],
+     "w": 960,
+     "h": 640
+    },
+    {
+     "src": "/images/lineage/bhakti-vijnana-goswami.webp",
+     "author": "Ananda Govinda Dasa",
+     "url": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%85%D0%B0%D0%BA%D1%82%D0%B8_%D0%92%D0%B8%D0%B3%D1%8C%D1%8F%D0%BD%D0%B0_%D0%93%D0%BE%D1%81%D0%B2%D0%B0%D0%BC%D0%B8_%D0%B2_%D0%B4%D0%B5%D0%BD%D1%8C_%D1%81%D0%B2%D0%BE%D0%B5%D0%B9_%D0%92%D1%8C%D1%8F%D1%81%D0%B0-%D0%BF%D1%83%D0%B4%D0%B6%D0%B8.jpg",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "2012-08-19",
+     "people": [
+      "Bhakti Vijnana Goswami"
+     ],
+     "w": 1600,
+     "h": 1067
+    },
+    {
+     "src": "/images/lineage/bvg-1.webp",
+     "author": "Gaura",
+     "url": "https://commons.wikimedia.org/wiki/File:Bhakti_Vijnana_Goswami.jpg",
+     "license": "Public domain",
+     "licenseUrl": "https://commons.wikimedia.org/wiki/File:Bhakti_Vijnana_Goswami.jpg",
+     "date": "",
+     "people": [
+      "Bhakti Vijnana Goswami"
+     ],
+     "w": 600,
+     "h": 450
+    },
+    {
+     "src": "/images/lineage/bvg-2.webp",
+     "author": "Gaura",
+     "url": "https://commons.wikimedia.org/wiki/File:BVG.png",
+     "license": "Public domain",
+     "licenseUrl": "https://commons.wikimedia.org/wiki/File:BVG.png",
+     "date": "",
+     "people": [
+      "Bhakti Vijnana Goswami"
+     ],
+     "w": 476,
+     "h": 539
+    }
+   ]
+  }
+ },
+ {
+  "id": "works",
+  "chapter": {
+   "en": "Works and bhajans",
+   "ru": "Труды и бхаджаны",
+   "hi": "रचनाएँ और भजन",
+   "bn": "রচনা ও ভজন",
+   "es": "Obras y bhajans",
+   "pt-br": "Obras e bhajans",
+   "fr": "Œuvres et bhajans",
+   "zh-hans": "著作与赞歌",
+   "zh-hant": "著作與讚歌",
+   "ja": "著作とバジャン",
+   "vi": "Tác phẩm và bhajan",
+   "ko": "저술과 바잔",
+   "id": "Karya dan bhajan",
+   "ar": "المؤلفات والأناشيد"
+  },
+  "block": "journey",
+  "own": {
+   "works": [
+    {
+     "name": "Стрела милости",
+     "url": "https://goswami.ru/book/3950/",
+     "kind": "book",
+     "source": 0
+    },
+    {
+     "name": "Кришна входит в Матхуру",
+     "url": "https://goswami.ru/book/3951/",
+     "kind": "book",
+     "source": 6
+    },
+    {
+     "name": "На берегу океана бхакти",
+     "url": "https://goswamibooks.ru/news/journal-vaishnavizm-of-2016/",
+     "kind": "book",
+     "source": 8
+    },
+    {
+     "name": "Уроки любви",
+     "url": "https://goswami.ru/book/3946/",
+     "kind": "book",
+     "source": 4
+    },
+    {
+     "name": "Путь Вед: катехизис искателя истины",
+     "url": "https://goswami.ru/book/4355/",
+     "kind": "book",
+     "source": 4
+    },
+    {
+     "name": "Вкус дикого мёда",
+     "url": "https://goswami.ru/book/5463/",
+     "kind": "book",
+     "source": 4
+    },
+    {
+     "name": "Танцующий Бог",
+     "url": "https://goswami.ru/book/6124/",
+     "kind": "book",
+     "source": 4
+    },
+    {
+     "name": "Молитва блудного сына",
+     "url": "https://goswami.ru/book/3945/",
+     "kind": "collection",
+     "source": 4
+    },
+    {
+     "name": "У истоков Гаудия-сампрадаи",
+     "url": "https://goswami.ru/book/3942/",
+     "kind": "book",
+     "source": 4
+    },
+    {
+     "name": "Параллели",
+     "url": "https://goswami.ru/book/3943/",
+     "kind": "book",
+     "source": 4
+    },
+    {
+     "name": "Исцеляющие молитвы",
+     "url": "https://goswami.ru/book/3957/",
+     "kind": "book",
+     "source": 4
+    },
+    {
+     "name": "Śaraṇāgati · Śrīla Bhaktivinoda Ṭhākura",
+     "url": "https://goswami.ru/book/3948/",
+     "kind": "collection",
+     "source": 0,
+     "translation": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "lectures",
+  "chapter": {
+   "en": "Lectures",
+   "ru": "Лекции",
+   "hi": "प्रवचन",
+   "bn": "প্রবচন",
+   "es": "Conferencias",
+   "pt-br": "Palestras",
+   "fr": "Conférences",
+   "zh-hans": "讲座",
+   "zh-hant": "講座",
+   "ja": "講話",
+   "vi": "Bài giảng",
+   "ko": "강연",
+   "id": "Ceramah",
+   "ar": "المحاضرات"
+  },
+  "block": "journey",
+  "own": {
+   "works": [
+    {
+     "name": "Vṛndāvana",
+     "url": "https://goswami.ru/lecture/3714/",
+     "source": 9
+    },
+    {
+     "name": "Govardhana · Govinda-kuṇḍa",
+     "url": "https://goswami.ru/lecture/3711",
+     "source": 10
+    },
+    {
+     "name": "Rādhā-kuṇḍa · Śyāma-kuṇḍa",
+     "url": "https://folio.goswami.ru/?p=4956",
+     "source": 11
+    },
+    {
+     "name": "Māyāpura",
+     "url": "https://folio.goswami.ru/?p=1782",
+     "source": 12
+    },
+    {
+     "name": "Govardhana · 2026-11-19",
+     "source": 14,
+     "url": "https://goswami.ru/lecture/6178/"
+    },
+    {
+     "name": "Dīpāvalī · 2026-11-08",
+     "source": 15,
+     "url": "https://goswami.ru/lecture/6154/"
+    },
+    {
+     "name": "Kīrtana",
+     "source": 16,
+     "url": "https://goswami.ru/?filter=1123"
+    }
+   ]
+  }
+ },
+ {
+  "id": "places",
+  "chapter": {
+   "en": "Places",
+   "ru": "Места",
+   "hi": "स्थान",
+   "bn": "স্থান",
+   "es": "Lugares",
+   "pt-br": "Lugares",
+   "fr": "Lieux",
+   "zh-hans": "足迹",
+   "zh-hant": "足跡",
+   "ja": "ゆかりの地",
+   "vi": "Địa danh",
+   "ko": "발자취",
+   "id": "Tempat",
+   "ar": "الأماكن"
+  },
+  "block": "journey",
+  "own": {
+   "places": [
+    {
+     "name": "Tashkent",
+     "source": 2
+    },
+    {
+     "name": "Moscow",
+     "source": 0
+    },
+    {
+     "name": "Sweden",
+     "source": 0
+    },
+    {
+     "name": "Russia",
+     "source": 5
+    },
+    {
+     "name": "Israel",
+     "source": 5
+    },
+    {
+     "name": "Germany",
+     "source": 5
+    },
+    {
+     "name": "United Kingdom",
+     "source": 5
+    },
+    {
+     "name": "India",
+     "source": 0
+    },
+    {
+     "name": "Vṛndāvana",
+     "source": 9
+    },
+    {
+     "name": "Govardhana",
+     "source": 10
+    },
+    {
+     "name": "Govinda-kuṇḍa",
+     "source": 10
+    },
+    {
+     "name": "Rādhā-kuṇḍa",
+     "source": 11
+    },
+    {
+     "name": "Śyāma-kuṇḍa",
+     "source": 11
+    },
+    {
+     "name": "Māyāpura",
+     "source": 12
+    },
+    {
+     "name": "New Delhi · 2012-02-27",
+     "source": 13
+    }
+   ]
+  }
+ },
+ {
+  "id": "meetings",
+  "chapter": {
+   "en": "Meetings",
+   "ru": "Встречи",
+   "hi": "भेंटें",
+   "bn": "সাক্ষাৎ",
+   "es": "Encuentros",
+   "pt-br": "Encontros",
+   "fr": "Rencontres",
+   "zh-hans": "会面",
+   "zh-hant": "會面",
+   "ja": "出会い",
+   "vi": "Những lần gặp gỡ",
+   "ko": "만남",
+   "id": "Pertemuan",
+   "ar": "اللقاءات"
+  },
+  "block": "journey",
+  "own": {
+   "related": [
+    {
+     "href": "/dasa#y2008",
+     "label": "dāsa · 2008"
+    },
+    {
+     "href": "/dasa#y2009",
+     "label": "dāsa · 2009"
+    },
+    {
+     "href": "/dasa#y2010",
+     "label": "dāsa · 2010"
+    },
+    {
+     "href": "/dasa#y2011",
+     "label": "dāsa · 2011"
+    },
+    {
+     "href": "/dasa#y2019",
+     "label": "dāsa · 2019"
+    },
+    {
+     "href": "/companions#3",
+     "label": "Mahābhāva Dhāma"
+    },
+    {
+     "href": "/history#3",
+     "label": "Mahābhāva Dhāma · 02"
+    },
+    {
+     "href": "/gauranga-book",
+     "label": "GAURANGA!"
+    },
+    {
+     "href": "/history#4",
+     "label": "Govardhana · 2019"
+    },
+    {
+     "href": "/companions#5",
+     "label": "Vyāsakī Prabhu"
+    },
+    {
+     "href": "/gauranga-book/read#after",
+     "label": "GAURANGA! · dāsa"
+    },
+    {
+     "person": "radhanath-swami",
+     "label": "Rādhānātha Svāmī"
+    }
+   ]
+  }
+ },
+ {
+  "id": "sources",
+  "chapter": {
+   "en": "Sources",
+   "ru": "Источники",
+   "hi": "स्रोत",
+   "bn": "সূত্র",
+   "es": "Fuentes",
+   "pt-br": "Fontes",
+   "fr": "Sources",
+   "zh-hans": "资料来源",
+   "zh-hant": "資料來源",
+   "ja": "出典",
+   "vi": "Nguồn tư liệu",
+   "ko": "출처",
+   "id": "Sumber",
+   "ar": "المصادر"
+  },
+  "block": "journey",
+  "own": {
+   "sources": [
+    {
+     "label": "goswami.ru",
+     "url": "https://goswami.ru/about_maharaj/goswami/"
+    },
+    {
+     "label": "gbc.iskcon.org",
+     "url": "https://gbc.iskcon.org/ministries/"
+    },
+    {
+     "label": "gbc.iskcon.org",
+     "url": "https://gbc.iskcon.org/bhakti-vijnana-goswami-3/"
+    },
+    {
+     "label": "gbc.iskcon.org",
+     "url": "https://gbc.iskcon.org/gbc-resolutions/resolutions-2018/"
+    },
+    {
+     "label": "goswami.ru",
+     "url": "https://goswami.ru/books/"
+    },
+    {
+     "label": "goswamibooks.ru",
+     "url": "https://goswamibooks.ru/bvgm/"
+    },
+    {
+     "label": "goswamibooks.ru",
+     "url": "https://goswamibooks.ru/news/krishna-vhodit-v-mathuru/"
+    },
+    {
+     "label": "goswamibooks.ru",
+     "url": "https://goswamibooks.ru/catalog"
+    },
+    {
+     "label": "goswamibooks.ru",
+     "url": "https://goswamibooks.ru/news/journal-vaishnavizm-of-2016/"
+    },
+    {
+     "label": "goswami.ru",
+     "url": "https://goswami.ru/lecture/3714/"
+    },
+    {
+     "label": "goswami.ru",
+     "url": "https://goswami.ru/lecture/3711"
+    },
+    {
+     "label": "folio.goswami.ru",
+     "url": "https://folio.goswami.ru/?p=4956"
+    },
+    {
+     "label": "folio.goswami.ru",
+     "url": "https://folio.goswami.ru/?p=1782"
+    },
+    {
+     "label": "Wikimedia Commons",
+     "url": "https://commons.wikimedia.org/wiki/File:President_of_India_Pratibha_Patil_with_Russian_Bhagavad_Gita_As_It_Is.JPG"
+    },
+    {
+     "label": "goswami.ru",
+     "url": "https://goswami.ru/lecture/6178/"
+    },
+    {
+     "label": "goswami.ru",
+     "url": "https://goswami.ru/lecture/6154/"
+    },
+    {
+     "label": "goswami.ru",
+     "url": "https://goswami.ru/?filter=1123"
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,776 @@
+[
+ {
+  "id": "intro",
+  "block": "journey",
+  "media": "view",
+  "own": {
+   "credit": {
+    "author": "Ilya Mauter",
+    "url": "https://commons.wikimedia.org/wiki/File:Radhanath_Swami_at_Santiago_de_Compostela.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "place": "Santiago de Compostela · 2012-08-23",
+    "w": 1280,
+    "h": 1600
+   }
+  },
+  "text": {
+   "en": "Santiago de Compostela, Spain, 23 August 2012.",
+   "ru": "Сантьяго-де-Компостела, Испания, 23 августа 2012 года.",
+   "hi": "सान्तियागो दे कोम्पोस्तेला, स्पेन, 23 अगस्त 2012।",
+   "bn": "সান্তিয়াগো দে কম্পোস্তেলা, স্পেন, ২৩ আগস্ট ২০১২।",
+   "es": "Santiago de Compostela, España, 23 de agosto de 2012.",
+   "pt-br": "Santiago de Compostela, Espanha, 23 de agosto de 2012.",
+   "fr": "Saint-Jacques-de-Compostelle, Espagne, le 23 août 2012.",
+   "zh-hans": "西班牙圣地亚哥-德孔波斯特拉，2012年8月23日。",
+   "zh-hant": "西班牙聖地牙哥德孔波斯特拉，2012年8月23日。",
+   "ja": "2012年8月23日、スペインのサンティアゴ・デ・コンポステーラ。",
+   "vi": "Santiago de Compostela, Tây Ban Nha, ngày 23 tháng 8 năm 2012.",
+   "ko": "2012년 8월 23일, 스페인 산티아고데콤포스텔라.",
+   "id": "Santiago de Compostela, Spanyol, 23 Agustus 2012.",
+   "ar": "سانتياغو دي كومبوستيلا، إسبانيا، 23 أغسطس 2012."
+  }
+ },
+ {
+  "id": "life",
+  "chapter": {
+   "en": "Life",
+   "ru": "Жизнь",
+   "hi": "जीवन",
+   "bn": "জীবন",
+   "es": "Vida",
+   "pt-br": "Vida",
+   "fr": "Vie",
+   "zh-hans": "生平",
+   "zh-hant": "生平",
+   "ja": "生涯",
+   "vi": "Cuộc đời",
+   "ko": "생애",
+   "id": "Kehidupan",
+   "ar": "السيرة"
+  },
+  "block": "journey",
+  "own": {
+   "moments": [
+    {
+     "title": {
+      "ru": "1950 • Детство в Чикаго",
+      "en": "1950 • Childhood in Chicago",
+      "hi": "1950 • शिकागो में बचपन",
+      "bn": "১৯৫০ • শিকাগোতে শৈশব",
+      "es": "1950 • Infancia en Chicago",
+      "fr": "1950 • Enfance à Chicago",
+      "pt-br": "1950 • Infância em Chicago",
+      "zh-hans": "1950 • 芝加哥的童年",
+      "zh-hant": "1950 • 芝加哥的童年",
+      "id": "1950 • Masa kecil di Chicago",
+      "ja": "1950年 • シカゴでの幼少期",
+      "ko": "1950년 • 시카고의 어린 시절",
+      "ar": "1950 • الطفولة في شيكاغو",
+      "vi": "1950 • Tuổi thơ ở Chicago"
+     },
+     "text": {
+      "ru": "Ричард Славин родился в семье рабочих. В юности он участвовал в движении за гражданские права и искал ответ на вопрос о смысле жизни.",
+      "en": "Born into a working-class family as Richard Slavin, he took part in the civil rights movement in his youth and began searching for life’s meaning.",
+      "hi": "उनका जन्म रिचर्ड स्लाविन के रूप में एक श्रमिक परिवार में हुआ। युवावस्था में उन्होंने नागरिक अधिकार आंदोलन में भाग लिया और जीवन का अर्थ खोजने लगे।",
+      "bn": "এক শ্রমজীবী পরিবারে রিচার্ড স্লাভিন নামে জন্মগ্রহণ করেন। তরুণ বয়সে নাগরিক অধিকার আন্দোলনে অংশ নেন এবং জীবনের অর্থ খুঁজতে শুরু করেন।",
+      "es": "Nació en una familia trabajadora con el nombre de Richard Slavin. De joven participó en el movimiento por los derechos civiles y comenzó a buscar el sentido de la vida.",
+      "fr": "Né Richard Slavin dans une famille ouvrière, il participa dans sa jeunesse au mouvement des droits civiques et s’interrogea sur le sens de la vie.",
+      "pt-br": "Nascido Richard Slavin em uma família trabalhadora, participou na juventude do movimento pelos direitos civis e começou a buscar o sentido da vida.",
+      "zh-hans": "他原名理查德·斯拉文，出生于工薪家庭。青年时期参与民权运动，并开始探索生命的意义。",
+      "zh-hant": "他原名理查德・斯拉文，出生於工薪家庭。青年時期參與民權運動，並開始探索生命的意義。",
+      "id": "Terlahir dengan nama Richard Slavin dalam keluarga pekerja, ia terlibat dalam gerakan hak-hak sipil sejak muda dan mulai mencari makna hidup.",
+      "ja": "リチャード・スラヴィンとして労働者の家庭に生まれ、青年期には公民権運動に参加し、人生の意味を探求し始めました。",
+      "ko": "리처드 슬래빈이라는 이름으로 노동자 가정에서 태어났습니다. 젊은 시절 민권 운동에 참여하며 삶의 의미를 탐구하기 시작했습니다.",
+      "ar": "وُلد باسم ريتشارد سلافين في أسرة من الطبقة العاملة. وشارك في شبابه في حركة الحقوق المدنية وبدأ يبحث عن معنى الحياة.",
+      "vi": "Sinh ra với tên Richard Slavin trong một gia đình lao động, thuở trẻ ngài tham gia phong trào dân quyền và bắt đầu đi tìm ý nghĩa cuộc sống."
+     },
+     "source": 0
+    },
+    {
+     "title": {
+      "ru": "1970 • Путь в Индию",
+      "en": "1970 • Journey to India",
+      "hi": "1970 • भारत की यात्रा",
+      "bn": "১৯৭০ • ভারতের পথে",
+      "es": "1970 • Viaje a la India",
+      "fr": "1970 • Le voyage vers l’Inde",
+      "pt-br": "1970 • A viagem à Índia",
+      "zh-hans": "1970 • 前往印度",
+      "zh-hant": "1970 • 前往印度",
+      "id": "1970 • Perjalanan ke India",
+      "ja": "1970年 • インドへの旅",
+      "ko": "1970년 • 인도로의 여정",
+      "ar": "1970 • الرحلة إلى الهند",
+      "vi": "1970 • Hành trình đến Ấn Độ"
+     },
+     "text": {
+      "ru": "В девятнадцать лет отправился в духовное путешествие через Европу, Турцию, Иран, Афганистан и Пакистан. В Индии и Непале общался с разными духовными практиками, в том числе с йогами Гималаев.",
+      "en": "At nineteen, he set out on a spiritual journey through Europe, Turkey, Iran, Afghanistan and Pakistan. In India and Nepal he encountered many spiritual practitioners, including Himalayan yogis.",
+      "hi": "उन्नीस वर्ष की आयु में वे यूरोप, तुर्की, ईरान, अफ़ग़ानिस्तान और पाकिस्तान होते हुए आध्यात्मिक यात्रा पर निकले। भारत और नेपाल में वे हिमालय के योगियों सहित अनेक आध्यात्मिक साधकों से मिले।",
+      "bn": "উনিশ বছর বয়সে ইউরোপ, তুরস্ক, ইরান, আফগানিস্তান ও পাকিস্তান হয়ে আধ্যাত্মিক অনুসন্ধানে পা বাড়ান। ভারত ও নেপালে হিমালয়ের যোগীসহ বহু আধ্যাত্মিক সাধকের সান্নিধ্যে আসেন।",
+      "es": "A los diecinueve años emprendió un viaje espiritual por Europa, Turquía, Irán, Afganistán y Pakistán. En India y Nepal conoció a numerosos practicantes espirituales, entre ellos yoguis del Himalaya.",
+      "fr": "À dix-neuf ans, il entreprit une quête spirituelle à travers l’Europe, la Turquie, l’Iran, l’Afghanistan et le Pakistan. En Inde et au Népal, il côtoya de nombreux pratiquants, notamment des yogis de l’Himalaya.",
+      "pt-br": "Aos dezenove anos, iniciou uma jornada espiritual pela Europa, Turquia, Irã, Afeganistão e Paquistão. Na Índia e no Nepal, conheceu muitos praticantes espirituais, entre eles iogues dos Himalaias.",
+      "zh-hans": "十九岁时，他踏上灵性寻访之旅，途经欧洲、土耳其、伊朗、阿富汗和巴基斯坦。在印度和尼泊尔，他接触了许多修行者，其中包括喜马拉雅山中的瑜伽士。",
+      "zh-hant": "十九歲時，他踏上靈性尋訪之旅，途經歐洲、土耳其、伊朗、阿富汗和巴基斯坦。在印度和尼泊爾，他接觸了許多修行者，其中包括喜馬拉雅山中的瑜伽士。",
+      "id": "Pada usia sembilan belas tahun, ia memulai perjalanan spiritual melalui Eropa, Turki, Iran, Afghanistan, dan Pakistan. Di India dan Nepal ia bertemu berbagai praktisi spiritual, termasuk para yogi di Himalaya.",
+      "ja": "19歳で、ヨーロッパからトルコ、イラン、アフガニスタン、パキスタンを経る精神的な旅に出ました。インドとネパールでは、ヒマラヤのヨーギーをはじめ多くの修行者に出会いました。",
+      "ko": "열아홉 살에 유럽, 튀르키예, 이란, 아프가니스탄, 파키스탄을 거치는 영적 여정을 떠났습니다. 인도와 네팔에서는 히말라야의 요기들을 비롯해 수많은 영적 수행자를 만났습니다.",
+      "ar": "في التاسعة عشرة انطلق في رحلة روحية عبر أوروبا وتركيا وإيران وأفغانستان وباكستان. وفي الهند ونيبال التقى بعدد كبير من السالكين في الدروب الروحية، ومنهم يوغيو الهيمالايا.",
+      "vi": "Năm mười chín tuổi, ngài lên đường tìm kiếm đời sống tâm linh, qua châu Âu, Thổ Nhĩ Kỳ, Iran, Afghanistan và Pakistan. Tại Ấn Độ và Nepal, ngài gặp nhiều người tu tập, trong đó có các yogi vùng Himalaya."
+     },
+     "source": 0
+    },
+    {
+     "title": {
+      "ru": "1971 • Встреча со Шрилой Прабхупадой",
+      "en": "1971 • Meeting Śrīla Prabhupāda",
+      "hi": "1971 • श्रील प्रभुपाद से भेंट",
+      "bn": "১৯৭১ • শ্রীল প্রভুপাদের সঙ্গে সাক্ষাৎ",
+      "es": "1971 • Encuentro con Śrīla Prabhupāda",
+      "fr": "1971 • Rencontre avec Śrīla Prabhupāda",
+      "pt-br": "1971 • O encontro com Śrīla Prabhupāda",
+      "zh-hans": "1971 • 邂逅施瑞拉·帕布帕德",
+      "zh-hant": "1971 • 邂逅施瑞拉・帕布帕德",
+      "id": "1971 • Bertemu Śrīla Prabhupāda",
+      "ja": "1971年 • シュリーラ・プラブパーダとの出会い",
+      "ko": "1971년 • 스릴라 프라부파다와의 만남",
+      "ar": "1971 • لقاء شريلا برابهوبادا",
+      "vi": "1971 • Gặp Śrīla Prabhupāda"
+     },
+     "text": {
+      "ru": "Во Вриндаване его духовный поиск привёл к традиции бхакти. В Шриле А. Ч. Бхактиведанте Свами Прабхупаде он нашёл духовного учителя, наставлениям которого решил следовать.",
+      "en": "In Vṛndāvana his search led him to the bhakti tradition. In A. C. Bhaktivedanta Svāmī Prabhupāda he found the spiritual teacher whose guidance he chose to follow.",
+      "hi": "वृंदावन में उनकी खोज उन्हें भक्ति परंपरा तक ले आई। श्रील ए. सी. भक्तिवेदांत स्वामी प्रभुपाद में उन्हें वह आध्यात्मिक गुरु मिला, जिनके मार्गदर्शन को उन्होंने अपनाया।",
+      "bn": "বৃন্দাবনে তাঁর অনুসন্ধান তাঁকে ভক্তির পরম্পরার কাছে নিয়ে আসে। শ্রীল এ. সি. ভক্তিবেদান্ত স্বামী প্রভুপাদকে তিনি আধ্যাত্মিক শিক্ষক হিসেবে গ্রহণ করার সিদ্ধান্ত নেন।",
+      "es": "En Vṛndāvana su búsqueda lo acercó a la tradición de la bhakti. Encontró en A. C. Bhaktivedanta Svāmī Prabhupāda al maestro espiritual cuya guía decidió seguir.",
+      "fr": "À Vṛndāvana, sa quête le mena vers la tradition de la bhakti. En A. C. Bhaktivedanta Svāmī Prabhupāda, il trouva le maître spirituel dont il décida de suivre les enseignements.",
+      "pt-br": "Em Vṛndāvana, sua busca o levou à tradição da bhakti. Encontrou em A. C. Bhaktivedanta Svāmī Prabhupāda o mestre espiritual cujas orientações decidiu seguir.",
+      "zh-hans": "在温达文，他的探索引领他走入奉爱传统。他找到了自己的灵性导师A. C. 巴克提维丹塔·斯瓦米·帕布帕德，并决定遵循其教导。",
+      "zh-hant": "在溫達文，他的探索引領他走入奉愛傳統。他找到了自己的靈性導師A. C. 巴克提維丹塔・斯瓦米・帕布帕德，並決定遵循其教導。",
+      "id": "Di Vṛndāvana, pencariannya mengantarkannya pada tradisi bhakti. Ia menemukan sosok guru kerohanian dalam diri A. C. Bhaktivedanta Svāmī Prabhupāda dan memutuskan mengikuti bimbingannya.",
+      "ja": "ヴリンダーヴァンでの探求を通してバクティの伝統に出会い、A・C・バクティヴェーダーンタ・スヴァーミー・プラブパーダを生涯の精神的な師として、その導きに従うことを決意しました。",
+      "ko": "브린다반에서 그의 탐구는 박티 전통으로 이어졌습니다. A. C. 박티베단타 스와미 프라부파다를 영적 스승으로 삼고 그 가르침을 따르기로 결심했습니다.",
+      "ar": "قاده بحثه في فريندافانا إلى تقليد البهاكتي. ووجد في إيه سي بهاكتيفيدانتا سوامي برابهوبادا المعلّم الروحي الذي قرر اتباع إرشاداته.",
+      "vi": "Tại Vṛndāvana, hành trình tìm kiếm đưa ngài đến với truyền thống bhakti. Ngài tìm thấy ở A. C. Bhaktivedanta Svāmī Prabhupāda vị thầy tâm linh mà ngài quyết tâm noi theo."
+     },
+     "source": 0
+    },
+    {
+     "title": {
+      "ru": "1973–1979 • Посвящение и служение",
+      "en": "1973–1979 • Initiation and service",
+      "hi": "1973–1979 • दीक्षा और सेवा",
+      "bn": "১৯৭৩–১৯৭৯ • দীক্ষা ও সেবা",
+      "es": "1973–1979 • Iniciación y servicio",
+      "fr": "1973–1979 • Initiation et service",
+      "pt-br": "1973–1979 • Iniciação e serviço",
+      "zh-hans": "1973–1979 • 入门与奉献",
+      "zh-hant": "1973–1979 • 入門與奉獻",
+      "id": "1973–1979 • Inisiasi dan pelayanan",
+      "ja": "1973〜1979年 • 入門と奉仕",
+      "ko": "1973~1979년 • 입문과 봉사",
+      "ar": "1973–1979 • التلمذة والخدمة",
+      "vi": "1973–1979 • Nhập môn và phụng sự"
+     },
+     "text": {
+      "ru": "Получил посвящение от Шрилы Прабхупады в 1973 году, служил в общине Нью-Вриндабан в Западной Вирджинии. В 1979 году начал развивать образовательные программы в университетах США.",
+      "en": "He received initiation from Śrīla Prabhupāda in 1973 and served at New Vrindaban in West Virginia. In 1979 he began developing educational programmes at universities and colleges in the United States.",
+      "hi": "1973 में श्रील प्रभुपाद से दीक्षा प्राप्त की और वेस्ट वर्जीनिया के न्यू वृंदावन समुदाय में सेवा की। 1979 में अमेरिका के महाविद्यालयों और विश्वविद्यालयों में शैक्षिक कार्यक्रम विकसित करने लगे।",
+      "bn": "১৯৭৩ সালে শ্রীল প্রভুপাদের কাছে দীক্ষা নেন এবং পশ্চিম ভার্জিনিয়ার নিউ বৃন্দাবন সমাজে সেবা করেন। ১৯৭৯ সালে মার্কিন যুক্তরাষ্ট্রের কলেজ ও বিশ্ববিদ্যালয়গুলিতে শিক্ষামূলক কর্মসূচি গড়ে তোলার কাজে যুক্ত হন।",
+      "es": "Recibió la iniciación de Śrīla Prabhupāda en 1973 y sirvió en la comunidad de New Vrindaban, en Virginia Occidental. En 1979 empezó a desarrollar programas educativos en universidades y centros de enseñanza superior de Estados Unidos.",
+      "fr": "Il reçut l’initiation de Śrīla Prabhupāda en 1973 et servit la communauté de New Vrindaban, en Virginie-Occidentale. En 1979, il commença à développer des programmes éducatifs dans l’enseignement supérieur américain.",
+      "pt-br": "Recebeu iniciação de Śrīla Prabhupāda em 1973 e serviu na comunidade de New Vrindaban, na Virgínia Ocidental. Em 1979, começou a desenvolver programas educacionais em faculdades e universidades dos Estados Unidos.",
+      "zh-hans": "1973年，他接受施瑞拉·帕布帕德的入门仪式，在美国西弗吉尼亚州的新温达文社群奉献服务。1979年，他开始在美国大学和学院发展教育项目。",
+      "zh-hant": "1973年，他接受施瑞拉・帕布帕德的入門儀式，在美國西維吉尼亞州的新溫達文社群奉獻服務。1979年，他開始在美國大學和學院發展教育計畫。",
+      "id": "Ia menerima inisiasi dari Śrīla Prabhupāda pada 1973 dan melayani di komunitas New Vrindaban, Virginia Barat. Pada 1979, ia mulai mengembangkan program pendidikan di perguruan tinggi Amerika Serikat.",
+      "ja": "1973年にシュリーラ・プラブパーダから入門を授かり、ウェストバージニア州のニュー・ヴリンダーヴァンで奉仕しました。1979年には、米国の大学などで教育プログラムの構築を始めました。",
+      "ko": "1973년 스릴라 프라부파다에게 입문을 받고 웨스트버지니아의 뉴 브린다반 공동체에서 봉사했습니다. 1979년 미국 대학들을 위한 교육 프로그램 개발에 나섰습니다.",
+      "ar": "تلقّى التكريس الروحي من شريلا برابهوبادا عام 1973 وخدم في جماعة نيو فريندافانا في ولاية فرجينيا الغربية. وفي عام 1979 بدأ تطوير برامج تعليمية في الجامعات والكليات الأمريكية.",
+      "vi": "Năm 1973, ngài được Śrīla Prabhupāda truyền pháp và phụng sự tại cộng đồng New Vrindaban ở Tây Virginia. Năm 1979, ngài bắt đầu xây dựng các chương trình giáo dục tại những trường đại học và cao đẳng Hoa Kỳ."
+     },
+     "source": 1
+    },
+    {
+     "title": {
+      "ru": "1980–1990-е • Санньяса и общины",
+      "en": "1980s–1990s • Sannyāsa and communities",
+      "hi": "1980–1990 के दशक • संन्यास और समुदाय",
+      "bn": "১৯৮০–১৯৯০-এর দশক • সন্ন্যাস ও ভক্তসমাজ",
+      "es": "Décadas de 1980 y 1990 • Sannyāsa y comunidades",
+      "fr": "Années 1980–1990 • Sannyāsa et communautés",
+      "pt-br": "Décadas de 1980 e 1990 • Sannyāsa e comunidades",
+      "zh-hans": "1980至1990年代 • 出家与社群",
+      "zh-hant": "1980至1990年代 • 出家與社群",
+      "id": "1980–1990-an • Sannyāsa dan komunitas",
+      "ja": "1980〜90年代 • サンニャーサと共同体",
+      "ko": "1980~1990년대 • 산냐사와 공동체",
+      "ar": "ثمانينيات وتسعينيات القرن العشرين • السانياسا والجماعات",
+      "vi": "Thập niên 1980–1990 • Sannyāsa và cộng đồng"
+     },
+     "text": {
+      "ru": "Принял санньясу и вернулся к служению в Индии. Его деятельность способствовала развитию храма и общины в Чоупатти (Мумбаи). В 1996 году вошёл в Руководящий совет ИСККОН (GBC).",
+      "en": "He accepted sannyāsa and returned to serve in India. His work helped develop the temple and community at Chowpatty in Mumbai. In 1996 he joined ISKCON’s Governing Body Commission (GBC).",
+      "hi": "संन्यास ग्रहण कर वे भारत में सेवा करने लौटे। उनके कार्य से मुंबई के चौपाटी मंदिर और समुदाय का विकास हुआ। 1996 में वे इस्कॉन की शासी निकाय समिति (जीबीसी) में शामिल हुए।",
+      "bn": "সন্ন্যাস গ্রহণ করে ভারতে সেবা করতে ফিরে আসেন। তাঁর উদ্যোগে মুম্বইয়ের চৌপাট্টি মন্দির ও ভক্তসমাজের বিকাশ ঘটে। ১৯৯৬ সালে তিনি ইসকনের পরিচালনা পরিষদ জিবিসিতে যোগ দেন।",
+      "es": "Aceptó sannyāsa y regresó a la India para servir. Su labor contribuyó al desarrollo del templo y la comunidad de Chowpatty, en Bombay. En 1996 se incorporó al órgano de gobierno de ISKCON (GBC).",
+      "fr": "Il embrassa le sannyāsa et retourna servir en Inde. Son travail contribua au développement du temple et de la communauté de Chowpatty, à Mumbai. En 1996, il entra au GBC, le conseil de direction de l’ISKCON.",
+      "pt-br": "Aceitou sannyāsa e voltou a servir na Índia. Seu trabalho contribuiu para o desenvolvimento do templo e da comunidade de Chowpatty, em Mumbai. Em 1996, tornou-se membro do GBC, o conselho gestor da ISKCON.",
+      "zh-hans": "接受出家阶（sannyāsa）后，他回到印度服务，推动孟买乔帕蒂寺院及社群的发展。1996年，他加入国际奎师那知觉协会管理委员会（GBC）。",
+      "zh-hant": "接受出家階（sannyāsa）後，他回到印度服務，推動孟買喬帕蒂寺院及社群的發展。1996年，他加入國際奎師那知覺協會管理委員會（GBC）。",
+      "id": "Ia menerima sannyāsa dan kembali melayani di India. Pengabdiannya turut membangun kuil dan komunitas Chowpatty di Mumbai. Pada 1996, ia menjadi anggota Dewan Pimpinan ISKCON (GBC).",
+      "ja": "サンニャーサを受け、インドでの奉仕に戻りました。ムンバイのチョウパティ寺院と共同体の発展に寄与し、1996年にはISKCONの運営委員会（GBC）のメンバーとなりました。",
+      "ko": "산냐사를 받아 인도로 돌아와 봉사했습니다. 뭄바이 차우파티 사원과 공동체 발전에 기여했으며 1996년 ISKCON 운영위원회(GBC)에 합류했습니다.",
+      "ar": "دخل سلك السانياسا وعاد للخدمة في الهند. وأسهم عمله في تنمية معبد تشاوباتي وجماعته في مومباي، ثم انضم عام 1996 إلى مجلس إدارة إيسكون (GBC).",
+      "vi": "Ngài thọ giới sannyāsa rồi trở về phụng sự tại Ấn Độ. Hoạt động của ngài góp phần phát triển đền thờ và cộng đồng Chowpatty ở Mumbai. Năm 1996, ngài gia nhập Ban Điều hành ISKCON (GBC)."
+     },
+     "source": 1
+    },
+    {
+     "title": {
+      "ru": "1998 • Бхактиведанта Госпиталь",
+      "en": "1998 • Bhaktivedanta Hospital",
+      "hi": "1998 • भक्तिवेदांत अस्पताल",
+      "bn": "১৯৯৮ • ভক্তিবেদান্ত হাসপাতাল",
+      "es": "1998 • Hospital Bhaktivedanta",
+      "fr": "1998 • Hôpital Bhaktivedanta",
+      "pt-br": "1998 • Hospital Bhaktivedanta",
+      "zh-hans": "1998 • 巴克提维丹塔医院",
+      "zh-hant": "1998 • 巴克提維丹塔醫院",
+      "id": "1998 • Rumah Sakit Bhaktivedanta",
+      "ja": "1998年 • バクティヴェーダーンタ病院",
+      "ko": "1998년 • 박티베단타 병원",
+      "ar": "1998 • مستشفى بهاكتيفيدانتا",
+      "vi": "1998 • Bệnh viện Bhaktivedanta"
+     },
+     "text": {
+      "ru": "Вдохновлённая им медицинская инициатива, начавшаяся с выездных программ, привела к официальному открытию Бхактиведанта Госпиталя в Мумбаи, ориентированного на комплексную помощь пациентам.",
+      "en": "The medical initiative he inspired began with outreach camps and led to the formal establishment of Bhaktivedanta Hospital in Mumbai, focused on holistic patient care.",
+      "hi": "उनकी प्रेरणा से चिकित्सा शिविरों के रूप में आरंभ हुई पहल ने मुंबई में भक्तिवेदांत अस्पताल की स्थापना का मार्ग प्रशस्त किया, जहाँ रोगियों की समग्र देखभाल पर बल दिया जाता है।",
+      "bn": "তাঁর অনুপ্রেরণায় চিকিৎসা শিবির দিয়ে শুরু হওয়া উদ্যোগের ফলে মুম্বইয়ে ভক্তিবেদান্ত হাসপাতাল আনুষ্ঠানিকভাবে প্রতিষ্ঠিত হয়, যেখানে রোগীদের সামগ্রিক যত্নের ওপর গুরুত্ব দেওয়া হয়।",
+      "es": "La iniciativa médica que inspiró comenzó con campañas sanitarias y culminó en la apertura oficial del Hospital Bhaktivedanta en Bombay, centrado en la atención integral del paciente.",
+      "fr": "L’initiative médicale qu’il inspira commença par des missions de soins et aboutit à l’établissement officiel de l’hôpital Bhaktivedanta, à Mumbai, axé sur une prise en charge globale des patients.",
+      "pt-br": "A iniciativa médica que inspirou começou com ações itinerantes de saúde e levou à instalação oficial do Hospital Bhaktivedanta em Mumbai, voltado ao cuidado integral do paciente.",
+      "zh-hans": "他倡导的医疗项目起初以外展医疗营的形式开展，后来在孟买正式成立巴克提维丹塔医院，注重患者的身心整体照护。",
+      "zh-hant": "他倡導的醫療計畫起初以外展醫療營的形式推行，後來在孟買正式成立巴克提維丹塔醫院，重視患者的身心整體照護。",
+      "id": "Prakarsa medis yang terinspirasi olehnya berawal dari kegiatan layanan kesehatan keliling, hingga Rumah Sakit Bhaktivedanta resmi berdiri di Mumbai dengan penekanan pada perawatan pasien secara menyeluruh.",
+      "ja": "彼が後押ししていた出張医療活動が発展し、ムンバイにバクティヴェーダーンタ病院が正式に設立されました。患者一人ひとりを総合的にケアすることを目指しています。",
+      "ko": "그의 독려로 시작된 의료 봉사 캠프는 뭄바이 박티베단타 병원의 정식 설립으로 이어졌습니다. 병원은 환자를 전인적으로 돌보는 것을 지향합니다.",
+      "ar": "بدأت المبادرة الطبية التي ألهمها في صورة مخيمات للرعاية الصحية، ثم أدّت إلى التأسيس الرسمي لمستشفى بهاكتيفيدانتا في مومباي الذي يركز على الرعاية الشاملة للمرضى.",
+      "vi": "Sáng kiến y tế do ngài truyền cảm hứng khởi đầu từ các đợt khám chữa bệnh lưu động và dẫn tới việc chính thức thành lập Bệnh viện Bhaktivedanta ở Mumbai, chú trọng chăm sóc người bệnh một cách toàn diện."
+     },
+     "source": 4
+    },
+    {
+     "title": {
+      "ru": "2011 • Говардхан Эковилладж",
+      "en": "2011 • Govardhan Ecovillage",
+      "hi": "2011 • गोवर्धन इकोविलेज",
+      "bn": "২০১১ • গোবর্ধন ইকোভিলেজ",
+      "es": "2011 • Govardhan Ecovillage",
+      "fr": "2011 • Govardhan Ecovillage",
+      "pt-br": "2011 • Govardhan Ecovillage",
+      "zh-hans": "2011 • 戈瓦尔丹生态村",
+      "zh-hant": "2011 • 戈瓦爾丹生態村",
+      "id": "2011 • Govardhan Ecovillage",
+      "ja": "2011年 • ゴーヴァルダン・エコビレッジ",
+      "ko": "2011년 • 고바르단 에코빌리지",
+      "ar": "2011 • قرية غوفاردهان البيئية",
+      "vi": "2011 • Làng sinh thái Govardhan"
+     },
+     "text": {
+      "ru": "24 декабря Махарадж возглавил открытие Говардхан Эковилладж в Махараштре, сообщества, объединяющего духовную жизнь, органическое земледелие, образование и заботу о природе.",
+      "en": "On 24 December Mahārāja presided over the opening of Govardhan Ecovillage in Maharashtra, a community bringing together spiritual life, organic farming, education and care for nature.",
+      "hi": "24 दिसंबर को महाराज ने महाराष्ट्र में गोवर्धन इकोविलेज के उद्घाटन की अध्यक्षता की। यह समुदाय आध्यात्मिक जीवन, जैविक खेती, शिक्षा और प्रकृति की देखभाल को जोड़ता है।",
+      "bn": "২৪ ডিসেম্বর মহারাজ মহারাষ্ট্রে গোবর্ধন ইকোভিলেজের উদ্বোধনী অনুষ্ঠানে নেতৃত্ব দেন। এই সমাজ আধ্যাত্মিক জীবন, জৈব কৃষি, শিক্ষা ও প্রকৃতির প্রতি যত্নকে একত্র করে।",
+      "es": "El 24 de diciembre presidió la inauguración de Govardhan Ecovillage en Maharashtra, una comunidad que reúne vida espiritual, agricultura ecológica, educación y cuidado de la naturaleza.",
+      "fr": "Le 24 décembre, il présida l’inauguration de Govardhan Ecovillage, dans le Maharashtra, une communauté qui réunit vie spirituelle, agriculture biologique, éducation et respect de la nature.",
+      "pt-br": "Em 24 de dezembro, presidiu a inauguração de Govardhan Ecovillage, em Maharashtra, uma comunidade que reúne vida espiritual, agricultura orgânica, educação e cuidado com a natureza.",
+      "zh-hans": "12月24日，他主持了马哈拉施特拉邦戈瓦尔丹生态村的启用仪式。这个社群融合灵性生活、有机农业、教育与自然保护。",
+      "zh-hant": "12月24日，他主持了馬哈拉施特拉邦戈瓦爾丹生態村的啟用典禮。這個社群融合靈性生活、有機農業、教育與自然保育。",
+      "id": "Pada 24 Desember, Mahārāja memimpin peresmian Govardhan Ecovillage di Maharashtra, komunitas yang memadukan kehidupan spiritual, pertanian organik, pendidikan, dan kepedulian terhadap alam.",
+      "ja": "12月24日、マハーラーシュトラ州のゴーヴァルダン・エコビレッジの開設式を主宰しました。精神生活、有機農業、教育、自然保護を結びつける共同体です。",
+      "ko": "12월 24일 마하라슈트라의 고바르단 에코빌리지 개소식을 주관했습니다. 영적 생활과 유기농업, 교육, 자연환경 보호를 잇는 공동체입니다.",
+      "ar": "في 24 ديسمبر ترأس افتتاح قرية غوفاردهان البيئية في ماهاراشترا، وهي جماعة تجمع بين الحياة الروحية والزراعة العضوية والتعليم والعناية بالطبيعة.",
+      "vi": "Ngày 24 tháng 12, ngài chủ trì lễ khánh thành Làng sinh thái Govardhan tại Maharashtra, một cộng đồng kết hợp đời sống tâm linh, nông nghiệp hữu cơ, giáo dục và bảo vệ thiên nhiên."
+     },
+     "source": 6
+    },
+    {
+     "title": {
+      "ru": "Книги о духовном пути",
+      "en": "Books on the spiritual journey",
+      "hi": "आध्यात्मिक यात्रा पर पुस्तकें",
+      "bn": "আধ্যাত্মিক যাত্রার গ্রন্থ",
+      "es": "Libros sobre el camino espiritual",
+      "fr": "Livres sur le chemin spirituel",
+      "pt-br": "Livros sobre a jornada espiritual",
+      "zh-hans": "灵性之旅的著作",
+      "zh-hant": "靈性之旅的著作",
+      "id": "Buku tentang perjalanan spiritual",
+      "ja": "精神的探求を伝える著作",
+      "ko": "영적 여정을 담은 저서",
+      "ar": "كتب عن الرحلة الروحية",
+      "vi": "Những cuốn sách về hành trình tâm linh"
+     },
+     "text": {
+      "ru": "В автобиографии «Путешествие домой» он рассказывает о поиске духовной истины, а в «Путешествии внутрь себя» раскрывает практику бхакти через личный опыт.",
+      "en": "His memoir The Journey Home recounts his search for spiritual truth, while The Journey Within explores bhakti practice through personal experience.",
+      "hi": "आत्मकथा ‘द जर्नी होम’ में वे आध्यात्मिक सत्य की खोज का वर्णन करते हैं और ‘द जर्नी विदिन’ में अपने अनुभवों के माध्यम से भक्ति की साधना समझाते हैं।",
+      "bn": "আত্মজীবনী ‘দ্য জার্নি হোম’-এ তিনি আধ্যাত্মিক সত্যের সন্ধানের কাহিনি বলেছেন, আর ‘দ্য জার্নি উইদিন’-এ ব্যক্তিগত অভিজ্ঞতার মাধ্যমে ভক্তির অনুশীলন ব্যাখ্যা করেছেন।",
+      "es": "En sus memorias The Journey Home relata su búsqueda de la verdad espiritual, mientras que The Journey Within explora la práctica de la bhakti a través de su experiencia personal.",
+      "fr": "Dans son autobiographie The Journey Home, il raconte sa quête de vérité spirituelle, tandis que The Journey Within présente la pratique de la bhakti à partir de son expérience personnelle.",
+      "pt-br": "Em suas memórias The Journey Home, narra a busca pela verdade espiritual; em The Journey Within, apresenta a prática da bhakti a partir de experiências pessoais.",
+      "zh-hans": "在回忆录《回家之旅》（The Journey Home）中，他讲述寻求灵性真理的历程；《内在之旅》（The Journey Within）则通过亲身经历探索奉爱修行。",
+      "zh-hant": "在回憶錄《回家之旅》（The Journey Home）中，他講述尋求靈性真理的歷程；《內在之旅》（The Journey Within）則透過親身經歷探索奉愛修行。",
+      "id": "Dalam memoarnya The Journey Home ia mengisahkan pencariannya akan kebenaran spiritual, sedangkan The Journey Within menguraikan praktik bhakti melalui pengalaman pribadinya.",
+      "ja": "自伝的回想録『The Journey Home』では真理を求めた道のりを描き、『The Journey Within』では自身の経験からバクティの実践を説いています。",
+      "ko": "회고록 『The Journey Home』에서 영적 진리를 탐구한 여정을 그리고, 『The Journey Within』에서는 자신의 경험을 통해 박티 수행을 풀어냅니다.",
+      "ar": "يروي في مذكراته The Journey Home رحلته بحثًا عن الحقيقة الروحية، ويستكشف في The Journey Within ممارسة البهاكتي من خلال تجاربه الشخصية.",
+      "vi": "Trong hồi ký The Journey Home, ngài kể lại cuộc tìm kiếm chân lý tâm linh của mình; còn The Journey Within trình bày việc thực hành bhakti qua những trải nghiệm của chính ngài."
+     },
+     "source": 7
+    }
+   ]
+  }
+ },
+ {
+  "id": "gallery",
+  "chapter": {
+   "en": "Photographs",
+   "ru": "Фотографии",
+   "hi": "चित्र",
+   "bn": "ছবি",
+   "es": "Fotografías",
+   "pt-br": "Fotografias",
+   "fr": "Photographies",
+   "zh-hans": "照片",
+   "zh-hant": "相片",
+   "ja": "写真",
+   "vi": "Hình ảnh",
+   "ko": "사진",
+   "id": "Foto",
+   "ar": "الصور"
+  },
+  "block": "journey",
+  "own": {
+   "gallery": [
+    {
+     "src": "/images/lineage/rns-16.webp",
+     "author": "Ilya Mauter",
+     "url": "https://commons.wikimedia.org/wiki/File:Radhanath_Swami_Tirupati.png",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "2007-01-31",
+     "people": [
+      "Radhanath Swami"
+     ],
+     "w": 661,
+     "h": 409
+    },
+    {
+     "src": "/images/lineage/bvg-8.webp",
+     "author": "Ananda Govinda Dasa",
+     "url": "https://commons.wikimedia.org/wiki/File:%D0%A2%D0%92_%D0%94%D0%BE%D0%B6%D0%B4%D1%8C.jpg",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "2012-03-22",
+     "people": [
+      "Radhanath Swami",
+      "Alex Dubas",
+      "Bhakti Vijnana Goswami"
+     ],
+     "w": 960,
+     "h": 640
+    },
+    {
+     "src": "/images/lineage/bvg-7.webp",
+     "author": "Ananda Govinda Dasa",
+     "url": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B0%D0%B4%D1%85%D0%B0%D0%BD%D0%B0%D1%82%D1%85%D0%B0_%D0%A1%D0%B2%D0%B0%D0%BC%D0%B8_%D0%91%D1%85%D0%B0%D0%BA%D1%82%D0%B8_%D0%92%D0%B8%D0%B3%D1%8C%D1%8F%D0%BD%D0%B0_%D0%93%D0%BE%D1%81%D0%B2%D0%B0%D0%BC%D0%B8.jpg",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "2012-03-23",
+     "people": [
+      "Radhanath Swami",
+      "Bhakti Vijnana Goswami"
+     ],
+     "w": 960,
+     "h": 640
+    },
+    {
+     "src": "/images/lineage/radhanath-swami.webp",
+     "author": "Ilya Mauter",
+     "url": "https://commons.wikimedia.org/wiki/File:Radhanath_Swami_at_Santiago_de_Compostela.JPG",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "2012-08-23",
+     "people": [
+      "Radhanath Swami"
+     ],
+     "w": 1280,
+     "h": 1600
+    },
+    {
+     "src": "/images/lineage/rns-17.webp",
+     "author": "Rakesh",
+     "url": "https://commons.wikimedia.org/wiki/File:Radhanath_Swami.jpg",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2015-05-31",
+     "people": [
+      "Radhanath Swami"
+     ],
+     "w": 960,
+     "h": 638
+    },
+    {
+     "src": "/images/lineage/rns-13.webp",
+     "author": "Kavesh 1",
+     "url": "https://commons.wikimedia.org/wiki/File:Radhanath_Swami_holding_a_small_calf.jpg",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "",
+     "people": [
+      "Radhanath Swami"
+     ],
+     "w": 609,
+     "h": 545
+    },
+    {
+     "src": "/images/lineage/rns-14.webp",
+     "author": "Kavesh 1",
+     "url": "https://commons.wikimedia.org/wiki/File:Radhanath_swami_in_his_Bhaktivedanta_Hospital.jpg",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "date": "",
+     "people": [
+      "Radhanath Swami"
+     ],
+     "w": 248,
+     "h": 315
+    },
+    {
+     "src": "/images/lineage/rns-15.webp",
+     "author": "Kavesh 1",
+     "url": "https://commons.wikimedia.org/wiki/File:Radhanath_Swami_on_eyecamp.jpg",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "date": "",
+     "people": [
+      "Radhanath Swami"
+     ],
+     "w": 960,
+     "h": 545
+    },
+    {
+     "src": "/images/lineage/rns-18.webp",
+     "author": "GourangaUK at English Wikipedia",
+     "url": "https://commons.wikimedia.org/wiki/File:RadhanathaSwami.jpg",
+     "license": "Public domain",
+     "licenseUrl": "https://commons.wikimedia.org/wiki/File:RadhanathaSwami.jpg",
+     "date": "",
+     "people": [
+      "Radhanath Swami",
+      "Sachinandana Swami"
+     ],
+     "w": 800,
+     "h": 600
+    }
+   ]
+  }
+ },
+ {
+  "id": "works",
+  "chapter": {
+   "en": "Works and bhajans",
+   "ru": "Труды и бхаджаны",
+   "hi": "रचनाएँ और भजन",
+   "bn": "রচনা ও ভজন",
+   "es": "Obras y bhajans",
+   "pt-br": "Obras e bhajans",
+   "fr": "Œuvres et bhajans",
+   "zh-hans": "著作与赞歌",
+   "zh-hant": "著作與讚歌",
+   "ja": "著作とバジャン",
+   "vi": "Tác phẩm và bhajan",
+   "ko": "저술과 바잔",
+   "id": "Karya dan bhajan",
+   "ar": "المؤلفات والأناشيد"
+  },
+  "block": "journey",
+  "own": {
+   "works": [
+    {
+     "name": "The Journey Home: Autobiography of an American Swami",
+     "url": "https://www.simonandschuster.com/books/The-Journey-Home/Radhanath-Swami/9781601090560",
+     "kind": "book",
+     "source": 8
+    },
+    {
+     "name": "The Journey Within: Exploring the Path of Bhakti",
+     "url": "https://www.simonandschuster.com/books/The-Journey-Within/Radhanath-Swami/9781608871575",
+     "kind": "book",
+     "source": 9
+    }
+   ]
+  }
+ },
+ {
+  "id": "lectures",
+  "chapter": {
+   "en": "Lectures",
+   "ru": "Лекции",
+   "hi": "प्रवचन",
+   "bn": "প্রবচন",
+   "es": "Conferencias",
+   "pt-br": "Palestras",
+   "fr": "Conférences",
+   "zh-hans": "讲座",
+   "zh-hant": "講座",
+   "ja": "講話",
+   "vi": "Bài giảng",
+   "ko": "강연",
+   "id": "Ceramah",
+   "ar": "المحاضرات"
+  },
+  "block": "journey",
+  "own": {
+   "works": [
+    {
+     "name": "Introduction to Radhanath Swami’s teachings",
+     "url": "https://www.radhanathswami.com/introduction-to-radhanath-swamis-teachings/",
+     "kind": "collection",
+     "source": 10
+    },
+    {
+     "name": "Radhanath Swami — talks and videos",
+     "url": "https://www.radhanathswami.com/media-videos-radhanath-swami/",
+     "kind": "collection",
+     "source": 11
+    },
+    {
+     "name": "Katha Sindhu",
+     "url": "https://listen.kathasindhu.com/",
+     "source": 16
+    }
+   ]
+  }
+ },
+ {
+  "id": "places",
+  "chapter": {
+   "en": "Places",
+   "ru": "Места",
+   "hi": "स्थान",
+   "bn": "স্থান",
+   "es": "Lugares",
+   "pt-br": "Lugares",
+   "fr": "Lieux",
+   "zh-hans": "足迹",
+   "zh-hant": "足跡",
+   "ja": "ゆかりの地",
+   "vi": "Địa danh",
+   "ko": "발자취",
+   "id": "Tempat",
+   "ar": "الأماكن"
+  },
+  "block": "journey",
+  "own": {
+   "places": [
+    {
+     "name": "Chicago",
+     "source": 0
+    },
+    {
+     "name": "Turkey",
+     "source": 0
+    },
+    {
+     "name": "Iran",
+     "source": 0
+    },
+    {
+     "name": "Afghanistan",
+     "source": 0
+    },
+    {
+     "name": "Pakistan",
+     "source": 0
+    },
+    {
+     "name": "Himālaya",
+     "source": 0
+    },
+    {
+     "name": "Nepal",
+     "source": 0
+    },
+    {
+     "name": "Vṛndāvana",
+     "source": 0
+    },
+    {
+     "name": "New Vrindaban, West Virginia",
+     "source": 3
+    },
+    {
+     "name": "Mumbai — Śrī Śrī Rādhā-Gopīnātha Mandir, Chowpatty",
+     "source": 3
+    },
+    {
+     "name": "Belagavi",
+     "source": 1
+    },
+    {
+     "name": "Govardhan Ecovillage, Maharashtra",
+     "source": 13
+    },
+    {
+     "name": "Varṣāṇā",
+     "source": 4
+    },
+    {
+     "name": "Villa Vrindavana, Italy",
+     "source": 1
+    },
+    {
+     "name": "Bhaktivedanta College, Belgium",
+     "source": 1
+    },
+    {
+     "name": "Santiago de Compostela, Spain",
+     "source": 14
+    },
+    {
+     "name": "Gita Nagari Yoga Farm, Port Royal, Pennsylvania, USA",
+     "source": 15
+    }
+   ]
+  }
+ },
+ {
+  "id": "people",
+  "chapter": {
+   "en": "People",
+   "ru": "Личности",
+   "hi": "व्यक्तित्व",
+   "bn": "ব্যক্তিত্ব",
+   "es": "Personas",
+   "pt-br": "Pessoas",
+   "fr": "Personnes",
+   "zh-hans": "相关人物",
+   "zh-hant": "相關人物",
+   "ja": "ゆかりの人々",
+   "vi": "Nhân vật",
+   "ko": "관련 인물",
+   "id": "Tokoh terkait",
+   "ar": "الشخصيات"
+  },
+  "block": "journey",
+  "own": {
+   "people": [
+    {
+     "id": "prabhupada",
+     "role": 5
+    },
+    {
+     "id": "bhakti-vijnana-goswami",
+     "role": 14
+    }
+   ]
+  }
+ },
+ {
+  "id": "sources",
+  "chapter": {
+   "en": "Sources",
+   "ru": "Источники",
+   "hi": "स्रोत",
+   "bn": "সূত্র",
+   "es": "Fuentes",
+   "pt-br": "Fontes",
+   "fr": "Sources",
+   "zh-hans": "资料来源",
+   "zh-hant": "資料來源",
+   "ja": "出典",
+   "vi": "Nguồn tư liệu",
+   "ko": "출처",
+   "id": "Sumber",
+   "ar": "المصادر"
+  },
+  "block": "journey",
+  "own": {
+   "sources": [
+    {
+     "label": "www.radhanathswami.com",
+     "url": "https://www.radhanathswami.com/about-radhanath-swami/"
+    },
+    {
+     "label": "gbc.iskcon.org",
+     "url": "https://gbc.iskcon.org/radhanath-swami/"
+    },
+    {
+     "label": "vedabase.io",
+     "url": "https://vedabase.io/en/library/letters/letter-to-kirtanananda-47/"
+    },
+    {
+     "label": "iskconsannyasa.com",
+     "url": "https://iskconsannyasa.com/present-sannyasis"
+    },
+    {
+     "label": "www.radhanathswami.com",
+     "url": "https://www.radhanathswami.com/philanthropy-radhanath-swami/bhaktivedanta-hospital/"
+    },
+    {
+     "label": "www.radhanathswami.com",
+     "url": "https://www.radhanathswami.com/philanthropy-radhanath-swami/midday-meals/"
+    },
+    {
+     "label": "transcriptions.radhanathswami.com",
+     "url": "https://transcriptions.radhanathswami.com/news/radhanath-swami-inaugurates-govardhan-ecovillage/"
+    },
+    {
+     "label": "www.radhanathswami.com",
+     "url": "https://www.radhanathswami.com/books-radhanath-swami/"
+    },
+    {
+     "label": "www.simonandschuster.com",
+     "url": "https://www.simonandschuster.com/books/The-Journey-Home/Radhanath-Swami/9781601090560"
+    },
+    {
+     "label": "www.simonandschuster.com",
+     "url": "https://www.simonandschuster.com/books/The-Journey-Within/Radhanath-Swami/9781608871575"
+    },
+    {
+     "label": "www.radhanathswami.com",
+     "url": "https://www.radhanathswami.com/introduction-to-radhanath-swamis-teachings/"
+    },
+    {
+     "label": "www.radhanathswami.com",
+     "url": "https://www.radhanathswami.com/media-videos-radhanath-swami/"
+    },
+    {
+     "label": "bvgoswami.com",
+     "url": "https://bvgoswami.com/about_maharaj/swami"
+    },
+    {
+     "label": "www.radhanathswami.com",
+     "url": "https://www.radhanathswami.com/philanthropy-radhanath-swami/govardhan-eco-village/"
+    },
+    {
+     "label": "Wikimedia Commons",
+     "url": "https://commons.wikimedia.org/wiki/File:Radhanath_Swami_at_Santiago_de_Compostela.JPG"
+    },
+    {
+     "label": "Wikimedia Commons",
+     "url": "https://commons.wikimedia.org/wiki/File:Radhanath_Swami.jpg"
+    },
+    {
+     "label": "Katha Sindhu",
+     "url": "https://listen.kathasindhu.com/"
+    }
+   ]
+  }
+ }
+]
