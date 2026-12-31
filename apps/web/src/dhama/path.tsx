@@ -9,7 +9,7 @@
  * Бхав две: восьмая ступень, луч солнца премы, и пятнадцатая, вершина анураги (6.13, комментарий). «Бхава пропущена в лиане» (владелец, 29.12.2026).
  */
 import { useEffect, useState, type ReactNode } from "react";
-import { Canvas, Pin, clamp, glow, smooth, stamp, step, type Draw } from "./stage";
+import { Canvas, Pin, calm, clamp, glow, smooth, stamp, step, type Draw } from "./stage";
 import { creeper } from "./plates";
 import { LEAVES, plant, shoot, sprig } from "./flora";
 import { english, phrase, t, tr } from "./lang";
@@ -247,7 +247,8 @@ export function BhaktiPath({ source, lit }: { source: (sign: string) => ReactNod
   const cut = (x: Stage) => { if (x.brief) return x.brief; const k = x.key; if (!k) return ""; const [a, b] = english() ? ["“", "”"] : ["«", "»"]; const at = x.text.indexOf(k), end = x.text.slice(at + k.length); return a + (at <= 1 ? "" : "…") + k + (/^[.”»]/.test(end) ? "" : "…") + b; };
   return (
     <Pin len={LEN} steps={N} className="mds-way" stops={STOPS} label={t("Путь")} chapter={t("Путь")}>
-      <Canvas draw={drawPath} shade={CREEPER} className="mds-canvas-full" />
+      {/* В упрощённом движении 2D-рисунок даёт статичную взрослую лиану; shader на последнем шаге гаснет. */}
+      <Canvas draw={drawPath} shade={calm() ? undefined : CREEPER} className="mds-canvas-full" />
       <div className="mds-steps mds-way-vine">{stages.map((x, k) => <p key={k} {...step(k)}>{k < LIGHT && vine(x)}</p>)}</div>
       <ol className="mds-steps mds-way-say">{stages.map((x, k) => {
         const s = step(k), sun = k >= LIGHT;
