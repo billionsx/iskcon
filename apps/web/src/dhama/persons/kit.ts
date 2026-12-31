@@ -12,7 +12,7 @@ import shelf from "../../library/acharya/works.json";
 
 export interface Media { kind: "image" | "video" | "audio" | "data"; cam?: Record<string, number[]>; w?: number; h?: number; focus?: string; whole?: boolean; small?: boolean; drawn?: boolean; sound?: boolean; seconds?: number; peaks?: number[]; alt?: Words; from?: { episode?: number; at?: string; telegram?: number } }
 /** by: чьё это слово (ачарья или книга); who: кто говорит в самом стихе; key: слова, ради которых стих стоит здесь. */
-export interface Cite { ref: Words; by?: Words; who: Words; text: Words; key?: Words; edition: string }
+export interface Cite { ref: Words; by?: Words; who: Words; text: Words; key?: Words; edition: string; /** Текст уже несёт свои кавычки: печатается как в издании, без вторых кавычек вокруг. */ bare?: boolean }
 export interface Step { cite?: string; text?: Words; source?: string }
 export interface Scene {
   id: string; block: string; chapter?: Words; title?: Words; text?: Words; date?: Words; quote?: Words; note?: Words; who?: Words; play?: Words;
@@ -38,7 +38,7 @@ export const set = (s: string, lang: Lang): string => esc(whole(typeset(s, lang)
 export const w = (c: Ctx, v?: Words) => (v ? set(v[c.lang], c.lang) : "");
 /** Стих целиком, а слова, ради которых он стоит, светлее остальных. */
 export const quoted = (c: Ctx, k: string) => {
-  const s = c.p.sources[k], line = whole(typeset(cited(s.text[c.lang], c.lang), c.lang)), hot = hotIn(line, s.key?.[c.lang]), i = hot ? line.indexOf(hot) : -1;
+  const s = c.p.sources[k], raw = s.text[c.lang], own = !!s.bare && (c.lang === "ru" ? raw.includes("«") : raw.includes("“")), asIs = c.lang === "ru" || /^[“‘]/.test(raw) ? raw : `“${raw.replace(/“/g, "‘").replace(/”/g, "’")}”`, line = whole(typeset(own ? asIs : cited(raw, c.lang), c.lang)), hot = hotIn(line, s.key?.[c.lang]), i = hot ? line.indexOf(hot) : -1;
   return hot && i >= 0 ? `<span class="dim">${esc(line.slice(0, i))}<em>${esc(hot)}</em>${esc(line.slice(i + hot.length))}</span>` : esc(line);
 };
 /** Источник пишется целиком: чьё слово, писание, под ним своей строкой часть, глава и стих, последней кто говорит в самом стихе. */
