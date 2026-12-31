@@ -8,3 +8,15 @@ title|date|date_to|precision|place|kind|author|owner|owner_evidence|duration|col
 - license: exact licence text if any. open_for_public: yes / no / gone / unknown
 - notes: discrepancy, what it is a re-edit or re-upload of, who else appears if stated
 Never guess: unknown stays empty.
+
+## Единая запись лекции и видео (с 1 января 2027)
+Одна запись служит и видеобиблиотеке, и страницам личностей (`docs/dhama/landing-lichnosti.md`, параметр Н5). Сводный каталог пишется в этих полях, старые файлы черновика приводятся к ним:
+
+title|speaker|about|date|date_to|precision|place|language|kind|topic|duration|moments|author|owner|owner_evidence|url|other_urls|quality|color|sound|license|open_for_public|notes
+
+- speaker: кто говорит, полное имя с титулом по разделу 4 `AGENTS.md`; несколько через «;». Пусто, если источник не называет.
+- about: о ком запись, id личностей из `docs/data/dhama/original-extras.json` через «;». Личность, которой нет в списке Дхамы, сюда не вносится.
+- language: язык речи кодом (en, ru, hi, bn); перевод или субтитры в notes.
+- topic: тема одной фразой, по источнику; стих или книга полной ссылкой, если лекция по стиху.
+- moments: минуты важных мест, «мм:сс что»; несколько через «;». Только то, что сам услышал или что указано в источнике.
+- Остальные поля как выше. Чего источник не говорит, остаётся пустым.
