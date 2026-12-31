@@ -32,7 +32,7 @@ import { LANGS, say as word } from "./langs";
 /** Каким письмом стоит подлинник на странице каждого языка. */
 const LETTERS = { en: "bn-Latn", ru: "bn-Cyrl", hi: "bn-Deva", bn: "bn" } as const;
 import { Aside as Beside, BeyondCards, Enter, Opening, type Beyond, type Card } from "./beyond";
-import { warmFlora } from "./flora"; import { studio, warmShades } from "./shade"; import { PLATES } from "./plates"; import { warmBrushes } from "./brushes";
+import { unveil } from "./first"; import { warmFlora } from "./flora"; import { studio, warmShades } from "./shade"; import { PLATES } from "./plates"; import { warmBrushes } from "./brushes";
 import { drawPath, BhaktiPath } from "./path"; import { Levels } from "./levels";
 import { LIFE, LifeScene, type Life } from "./life";
 import { Banner, Drifts, Highlights, HomeTiles, Intro, Phrase, QuoteCards, Shelf, Strip, Trio, type As, type Head } from "./blocks/blocks";
@@ -612,6 +612,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     land(); requestAnimationFrame(land); const late = [120, 300, 600, 1000, 1600].map((ms) => setTimeout(() => { if (!free) land(); }, ms)); return () => { late.forEach(clearTimeout); el.removeEventListener("wheel", stop); el.removeEventListener("touchstart", stop); };
   }, [lang]);
   useEffect(() => () => { document.documentElement.lang = "ru"; }, []);
+  useLayoutEffect(() => (lang === "wait" || !root.current ? undefined : unveil(root.current)), [lang === "wait"]);   // первый экран из самой страницы уходит, когда живой готов
 
   // На touch — до первого видимого кадра: первый свайп не теряется.
   useSceneMountEffect(() => {

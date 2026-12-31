@@ -79,7 +79,7 @@
 .mds-cut.on { opacity: 1; visibility: visible; transition: opacity 0.2s var(--mds-ease), visibility 0s; }
 /* мимо длинной сцены */
 @media (prefers-reduced-motion: reduce) { .mds-cut, .mds-cut.on { transition: none; } }
-.mds-hero h1.mds-hero-logo { margin: 0; line-height: 0; text-shadow: none; }
+.mds-hero h1.mds-hero-logo, .mds-hero .h1.mds-hero-logo { margin: 0; line-height: 0; text-shadow: none; }
 .mds-hero-logo img { width: clamp(132px, min(32vw, 17.5svh), 184px); height: auto; }
 .mds-hero-logo + .mds-hero-slogan { margin-top: 26px; }
 
@@ -127,7 +127,7 @@
   text-align: center;
 }
 .mds-eyebrow { font-family: var(--font-text); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); font-weight: 600; text-wrap: balance; color: var(--mds-gold-a); }
-.mds-hero h1 {
+.mds-hero h1, .mds-hero .h1 {
   margin: 14px 0 0; font-family: var(--font-display); font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); font-weight: 600; color: var(--mds-ink);
   text-wrap: balance; animation: mds-rise 0.9s 0.06s var(--mds-ease) both;
 }
@@ -243,6 +243,10 @@
 .mds-guests { max-width: var(--column); margin: 0 auto; }
 .mds-guests > .mds-headline + .mds-reveal { margin-top: clamp(14px, 2vw, 28px); }
 
+/* первый экран из самой страницы (first.ts): живой встаёт под ним и уже не въезжает; верхняя строка над ним открыта */
+#first { z-index: 71; overflow: hidden; pointer-events: none; clip-path: inset(var(--bar) 0 0 0); }
+#first.other :is(.mds-hero-slogan, .mds-hero-lead) { visibility: hidden; }
+html.first .mds:not(#first) :is(.mds-hero-pin picture, .mds-hero h1, .mds-hero-slogan, .mds-hero-lead, .mds-eyebrow) { animation: none; }
 @keyframes mds-hero-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes mds-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 @keyframes mds-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
@@ -250,7 +254,7 @@
 @media (prefers-reduced-motion: reduce) {
   .mds-words span { color: inherit; } .mds-path li { opacity: 1; }
   .mds-hero-pin picture, .mds-sheet[open], .mds-sheet[open]::backdrop, .mds-view { animation: none !important; }
-  .mds-hero-img { transform: none; animation: none; } .mds-hero h1, .mds-hero-slogan, .mds-hero-lead, .mds-hero .mds-eyebrow { animation: none; }
+  .mds-hero-img { transform: none; animation: none; } .mds-hero h1, .mds-hero .h1, .mds-hero-slogan, .mds-hero-lead, .mds-hero .mds-eyebrow { animation: none; }
 }
 
 /* фильм */
@@ -1131,7 +1135,7 @@
 }
 @media (hover: hover) { .mds-beyond li i { transition: background 0.32s var(--apple-ease); } .mds-beyond li a:hover i { background: rgba(255, 255, 255, 0.26); } }
 .mds-open { padding: calc(var(--bar) + clamp(56px, 9vw, 104px)) var(--mds-gutter) clamp(28px, 4vw, 48px); } .mds-open > div { width: 100%; margin: 0 auto; } .mds-open.air { padding-bottom: var(--section); }
-.mds-open h1 { margin: 0; max-width: 11em; font-family: var(--font-display); font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); font-weight: 600; color: var(--ink); text-wrap: balance; }
+.mds-open h1, .mds-open .h1 { margin: 0; max-width: 11em; font-family: var(--font-display); font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); font-weight: 600; color: var(--ink); text-wrap: balance; }
 .mds-open p { margin: 20px 0 0; max-width: 30em; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--ink-2); text-wrap: balance; }
 /* ── короткая главная и страницы частей. Слово владельца 29.12.2026: «Да, сделай так». Вход в часть — капсула, как «Learn more» на apple.com ── */
 .mds-enter { padding-top: 40px; text-align: center; } .mds-vision + .mds-enter { padding-top: 0; }

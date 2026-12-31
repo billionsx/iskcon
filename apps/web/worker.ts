@@ -43,7 +43,7 @@ import { libraryAt, libraryKey, libraryPdf, shelfAt } from "./src/library/server
 import { HINT, isOpen as inSearch, pack, robots } from "./src/seo/policy";
 import { ldTag } from "./src/seo/dress";
 import { fillLibrary, lead } from "./src/library/seo";
-import { pre, shareOf, early, wordsAt } from "./src/seo/pre";
+import { pre, first, firstAt, shareOf, early, wordsAt } from "./src/seo/pre";
 import { sitemapAt } from "./src/seo/sitemap";
 import { fill as fillWork, firstWords, textHtml, worksAt, type Text as WorkText } from "./src/library/acharya/works";
 
@@ -4048,10 +4048,10 @@ export default {
       const og = await ogForEntity(url, env, ogFor(url));
       /* Слова презентации для тех, кто скриптов не запускает: src/seo/pre.ts, собирает tools/seo/text.cjs. */
       const shown = inSearch(url.pathname) && !url.search.includes("pdf"), here = url.pathname === "/mahabhava" ? "/" : url.pathname, own = async (p: string) => { const r = await env.ASSETS.fetch(new Request(url.origin + p)).catch(() => null), t = r?.ok ? await r.text() : ""; return t.includes("<!doctype") ? "" : t; };
-      const [words, files] = shown ? await Promise.all([own(wordsAt(here)), own("/seo/files.json")]) : ["", ""];
+      const [words, files, top] = shown ? await Promise.all([own(wordsAt(here)), own("/seo/files.json"), own(firstAt(here))]) : ["", "", ""];
       const transformed = new HTMLRewriter()
-        .on("#root", { element(el: Element) { if (words) el.setInnerContent(pre(url.pathname, words), { html: true }); } })
-        .on("html", { element(el: Element) { if (og.lang) el.setAttribute("lang", og.lang); } })
+        .on("#root", { element(el: Element) { if (words) el.setInnerContent(pre(url.pathname, words), { html: true }); if (top) el.after(first(here, top), { html: true }); } })
+        .on("html", { element(el: Element) { if (og.lang) el.setAttribute("lang", og.lang); if (top) el.setAttribute("class", "first"); } })
         .on("title", new TitleRewriter(og.title))
         .on("head", new HeadInjector(ogTagsHtml(og) + early(here, words, files)))
         .transform(res);
