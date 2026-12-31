@@ -4,7 +4,7 @@
  * Каждый вид блока снят с apple.com в конце декабря 2026 (мерки: docs/dhama/apple-com.md и blocks.css): сетка, высоты, шаг, кнопки, движение. Слова и
  * снимки — только свои. У каждой темы свой вид, на одной странице вид не повторяется. Раздел на графите помечен data-tone: краски внутри даёт .ab[data-tone].
  */
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { own, thought, typo } from "../canon";
 import { mind, say } from "../dasa";
 import { FilmViewer, type Frame } from "../FilmViewer";
@@ -12,7 +12,9 @@ import { Pic, useColumns } from "../galleries";
 import { PlayGlyph, type GuestItem } from "../DhamaGuests";
 import { clock, ratioOf } from "../lite";
 import { leave } from "../course";
-import { homePath, phrase, t } from "../lang";
+import { homePath, pageNow, phrase, t, tongue } from "../lang";
+import { at } from "../langs";
+import sayings from "./nityananda.json";
 import { calm } from "../stage";
 import { SCRIPTURE_VOICE } from "../../ui/voice";
 import { zoom, type Turn } from "../turn";
@@ -113,6 +115,33 @@ export function Intro({ title, lead, ch }: Head) {
   return <section className="ab ab-white ab-intro" data-tone="" data-ch={ch}><div className="ab-in"><h2 className="ab-title">{say(typo(title))}</h2>{head && <h3>{say(typo(head))}</h3>}{rest && <p>{say(typo(rest))}</p>}</div></section>;
 }
 
+/* Прямая речь Нитьянанды Прабху в рассказе Шрилы Бхактивиноды Тхакура.
+ * Три строки на язык из library/acharya/texts.json, не вся библиотека в первом экране. */
+function NameCards({ k }: { k: Kit }) {
+  const l = tongue();
+  const [speaker, book, part, chapter, verse, place] = {
+    ru: ["Нитьянанда Прабху", "Шри Навадвипа-дхама-махатмья", "Парикрама-кханда", "глава", "стих", "О Харихара-кшетре"],
+    en: ["Nityānanda Prabhu", "Śrī Navadvīpa-dhāma-māhātmya", "Parikramā-khaṇḍa", "Chapter", "Verse", "On Harihara-kṣetra"],
+    hi: ["नित्यानन्द प्रभु", "श्री नवद्वीप-धाम-माहात्म्य", "परिक्रमा-खण्ड", "अध्याय", "श्लोक", "हरिहर-क्षेत्र के विषय में"],
+    bn: ["নিত্যানন্দ প্রভু", "শ্রীনবদ্বীপধাম মাহাত্ম্য", "পরিক্রমাখণ্ড", "অধ্যায়", "শ্লোক", "হরিহরক্ষেত্র সম্বন্ধে"],
+  }[l];
+  return <>{sayings.map((x) => {
+    const text = x.words[l].replace(/\n/g, " "), quoted = l === "ru" ? "«" + text + "»" : "“" + text + "”";
+    const num = (v: number) => v.toLocaleString(l);
+    return <li key={x.work + x.verse} data-ndm={x.chapter + "." + x.verse}>
+      <figure className="ab-card"><div className="ab-say">
+        {x.verse === 20 && <p className="ab-note">{place}</p>}
+        <Words x={{ text: quoted }} k={k} />
+        <figcaption className="mds-src"><span><cite>{speaker}</cite>
+          <a href={at(l, "acharya-books/works/" + x.work)}>
+            <i>{book}</i><i>{part} · {chapter} {num(x.chapter)} · {verse} {num(x.verse)}</i>
+          </a>
+        </span></figcaption>
+      </div></figure>
+    </li>;
+  })}</>;
+}
+
 /* ── Полка магазина: высокие карточки разной ширины, у каждой своё ── */
 export function Shelf({ s, head, k }: { s: Extract<Life, { t: "aside" }>; head: Head | null; k: Kit }) {
   const { row, end, go } = useRow<HTMLUListElement>();
@@ -122,12 +151,13 @@ export function Shelf({ s, head, k }: { s: Extract<Life, { t: "aside" }>; head: 
       <ul className="ab-row" ref={row}>{s.steps.map((x, i) => {
         const pic = i === 0 ? s.photos[0] : undefined;
         return (
-          <li key={i} className={pic ? "wide" : x.book ? "book" : x.own && !/[.!?] \S/.test(x.text) ? "one" : undefined}><figure className="ab-card">
+          <Fragment key={i}><li className={pic ? "wide" : x.book ? "book" : x.own && !/[.!?] \S/.test(x.text) ? "one" : undefined}><figure className="ab-card">
             <div className="ab-say"><Words x={x} k={k} mine={x.own} />{x.note && <p className="ab-note">{typo(own(x.note))}</p>}
             {x.book && <div className="ab-go"><a className="ab-btn" href={homePath("gauranga-book/read")}>{typo(t("Читать"))}</a><a className="ab-btn line" href={homePath("gauranga-book") + "#download"}>{typo(t("Скачать"))}</a></div>}</div>
             {x.book && <a className="ab-cover" href={homePath("gauranga-book")} aria-label={typo(t("О книге"))}><img src={x.book.src} alt={x.book.alt ? typo(x.book.alt) : ""} width={x.book.ar[0]} height={x.book.ar[1]} {...lazy} /></a>}
             {pic && <img className="ab-photo" src={pic.src} alt={pic.alt ? typo(pic.alt) : ""} width={pic.ar[0]} height={pic.ar[1]} {...lazy} />}
           </figure></li>
+          {i === 0 && pageNow() === "history" && <NameCards k={k} />}</Fragment>
         );
       })}</ul>
       <div className="ab-in"><Ways end={end} go={go} /></div>
