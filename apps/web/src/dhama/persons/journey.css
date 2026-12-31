@@ -30,3 +30,7 @@
 :lang(ko) .b-journey { word-break:keep-all; }
 @media(max-width:734px){.jr-time li{display:block;padding-block:22px}.jr-time li h3{margin-bottom:12px}.jr-wrap h2{margin-bottom:24px}.jr-grid{gap:12px}.jr-head p{margin-block:18px 30px}}
 @media(prefers-reduced-motion:no-preference){.jr-grid a{transition:transform .2s}.jr-grid a:active{transform:scale(.98)}}
+.jr-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px 24px; }
+.jr-gallery figure > a { display:block; }
+.jr-gallery figcaption { text-wrap:pretty; }
+@media(max-width:734px){.jr-gallery { grid-template-columns:minmax(0,1fr); gap:32px; }}

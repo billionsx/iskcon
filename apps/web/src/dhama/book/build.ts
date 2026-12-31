@@ -4,6 +4,7 @@
  * Зовётся из vite.config.ts при каждой сборке. Отдельно: bun apps/web/src/dhama/book/build.ts <папка>
  * Файлы EPUB и PDF собирает tools/dhama/book_files.py из тех же файлов.
  */
+import { personText } from "../persons/person-links";
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -70,7 +71,7 @@ function landing(b: Book, l: Lang, ui: Record<string, Record<Lang, string>>, css
   const dasa = (s: string) => s.replace("dāsa", `<a class="dasa" href="${siteAt(l, "dasa")}">dāsa</a>`);
   /* меню одно на весь сайт: ../menu/ */
   const menu: Menu = { l, here: SLUG, name: b.title, title: `${b.title} ${u("subtitle")}`, places: [{ label: u("about"), href: "#about" }, { label: u("contents"), href: "#contents" }, { label: u("download"), href: "#download" }], more: [{ label: u("read"), href: at(l, true) }] };
-  const notes = `<h2>${t("edition")}</h2><p>${t("edition1")}</p><p>${t("edition2")}</p><p>${t("edition3")}</p>`;
+  const notes = `<h2>${t("edition")}</h2><p>${t("edition1")}</p><p>${t("edition2")}</p><p>${personText(t("edition3"),l)}</p>`;
   return `${head(l, u, css)}<link rel="preload" as="image" imagesrcset="${MEDIA}/cover-480.webp 480w, ${MEDIA}/cover-960.webp 960w" imagesizes="(max-width: 734px) 62vw, 420px" fetchpriority="high">
 </head>
 <body class="dhs" data-key="${KEY(l)}">
@@ -115,7 +116,7 @@ function reader(b: Book, l: Lang, ui: Record<string, Record<Lang, string>>, css:
 <section class="s front" id="front" data-t="${esc(b.title)}"><div>${b.front.map((x) => `<p>${txt(x)}</p>`).join("")}</div></section>
 ${b.parts.map((p, i) => `<section class="s part" id="p${i + 1}" data-t="${esc(p.name)}"><div><p class="nth">${txt(p.title)}</p><h2>${txt(p.name)}</h2><blockquote><p>${txt(p.epigraph)}</p><footer>${txt(p.by)}</footer></blockquote></div></section>
 ${p.chapters.map((c) => `<section class="s ch" id="c${c.n}" data-t="${esc(c.title)}"><h2>${txt(c.title)}</h2>${c.text.map(block).join("")}</section>`).join("\n")}`).join("\n")}
-<section class="s after" id="after" data-t="${esc(b.title)}"><div>${b.after.text.map((x) => `<p>${txt(x)}</p>`).join("")}<p>${txt(b.after.about)}</p><p>${txt(b.after.thanks)}</p><p class="wish">${txt(b.after.wish)}</p></div></section>
+<section class="s after" id="after" data-t="${esc(b.title)}"><div>${b.after.text.map((x) => `<p>${txt(x)}</p>`).join("")}<p>${txt(b.after.about)}</p><p>${personText(txt(b.after.thanks),l)}</p><p class="wish">${txt(b.after.wish)}</p></div></section>
 </div></main>
 ${btn("prev", "prev", SIGN.prev)}${btn("next", "next", SIGN.next)}
 <footer id="foot"><input type="range" id="seek" min="0" max="1000" value="0" aria-label="${a("place")}"><p><span id="page"></span><span id="rest"></span></p></footer>

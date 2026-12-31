@@ -1,15 +1,18 @@
+import { personText } from "../person-links";
 import { personTitle } from "../person-title";
 /** Пять биографий: та же карточка для главы, фотографии, событий и обратных ссылок. */
 import { esc, set, type Block, type Persona } from "../kit";
 import { HEADS, type Words } from "../heads";
-import { at, isMore, tonguesOf, type AnyLang } from "../../langs";
+import { at, near, isMore, tonguesOf, type AnyLang } from "../../langs";
 import labels from "../journey-ui.json";
 import visits from "../visits.json";
 import { PLACES, ROAD } from "../../travelsData";
 
 type Ref = { label: string; url: string };
-type Item = { name: string; source: number; url?: string; traditional?: boolean };
+type Item = { name: string; source: number; url?: string; traditional?: boolean; translation?: boolean };
 type Part = {
+  related?: { href: string; label: string }[];
+  gallery?: { src:string; author:string; url:string; license:string; licenseUrl:string; date:string; people:string[]; w:number; h:number }[];
   credit?: { place: string; url: string; author: string; license: string; licenseUrl: string };
   moments?: { title: Words; text: Words; source: number }[];
   works?: Item[]; places?: Item[]; people?: { id: string; role: number }[]; sources?: Ref[];
@@ -30,8 +33,10 @@ export const journey: Block = ({ p, lang }, s) => {
     <figure><img src="${esc(h.localImage!)}" width="${img.w}" height="${img.h}" alt="${esc(img.alt![lang])}" fetchpriority="high">
     <figcaption class="t-card"><bdi>${esc(c.place)}</bdi> · <a href="${web(c.url)}">${ui[10]}: ${esc(c.author)}</a> · <a href="${web(c.licenseUrl)}">${esc(c.license)}</a> · WebP ${img.w} × ${img.h}</figcaption></figure>`;
   }
-  if (own.moments) return wrap(`<ol class="jr-time">${own.moments.map((x,i)=>`<li id="moment-${i+1}"><h3 class="t-title2">${txt(x.title)}</h3><p>${txt(x.text)}</p>${src(x.source)}</li>`).join("")}</ol>`);
-  if (own.works) return wrap(`<ul class="jr-grid">${own.works.map(x=>`<li><a href="${web(x.url || refs[x.source].url)}"><bdi class="t-sub">${esc(x.name)}</bdi><small class="t-card">${x.traditional ? ui[9] : ui[4]} · ${esc(refs[x.source].label)} ↗</small></a></li>`).join("")}</ul>`);
+  if (own.moments) return wrap(`<ol class="jr-time">${own.moments.map((x,i)=>`<li id="moment-${i+1}"><h3 class="t-title2">${txt(x.title)}</h3><p>${personText(txt(x.text),lang,h.id,h.status==="hidden")}</p>${src(x.source)}</li>`).join("")}</ol>`);
+  if (own.gallery) return wrap(`<ul class="jr-gallery">${own.gallery.map(x=>`<li><figure><a href="${web(x.url)}"><img loading="lazy" width="${x.w}" height="${x.h}" src="${esc(x.src)}" alt="${esc(x.people.join(", "))}"></a><figcaption class="t-card"><bdi>${esc(x.date)}</bdi> ${esc(x.people.join(", "))}<br><a href="${web(x.url)}">${esc(x.author)}</a> · <a href="${web(x.licenseUrl)}">${esc(x.license)}</a> · WebP</figcaption></figure></li>`).join("")}</ul>`);
+  if (own.related) return wrap(`<ul class="jr-spots">${own.related.map(x=>`<li><a href="${esc(near(lang,x.href))}"><bdi>${esc(x.label)}</bdi> ↗</a></li>`).join("")}</ul>`);
+  if (own.works) return wrap(`<ul class="jr-grid">${own.works.map(x=>`<li><a href="${web(x.url || refs[x.source].url)}"><bdi class="t-sub">${esc(x.name)}</bdi><small class="t-card">${x.translation ? ui[15] : x.traditional ? ui[9] : ui[4]} · ${esc(refs[x.source].label)} ↗</small></a></li>`).join("")}</ul>`);
   if (own.places) return wrap(`<ul class="jr-spots">${own.places.map(x=>`<li><a href="${web(refs[x.source].url)}"><bdi>${esc(x.name)}</bdi> ↗</a></li>`).join("")}</ul>`);
   if (own.people) return wrap(`<ul class="jr-grid">${own.people.map(x=>{
     const to = HEADS.find(a=>a.id===x.id)!;

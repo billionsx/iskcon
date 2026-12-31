@@ -11,7 +11,11 @@
   "Friend",
   "Traditional attribution",
   "Photo",
-  "Collection"
+  "Collection",
+  "Photographs",
+  "Lectures",
+  "Meetings",
+  "Translation"
  ],
  "ru": [
   "Жизнь",
@@ -25,7 +29,11 @@
   "Друг",
   "Традиционная атрибуция",
   "Фото",
-  "Сборник"
+  "Сборник",
+  "Фотографии",
+  "Лекции",
+  "Встречи",
+  "Перевод"
  ],
  "hi": [
   "जीवन",
@@ -39,7 +47,11 @@
   "मित्र",
   "परंपरा के अनुसार",
   "चित्र",
-  "संग्रह"
+  "संग्रह",
+  "चित्र",
+  "प्रवचन",
+  "भेंटें",
+  "अनुवाद"
  ],
  "bn": [
   "জীবন",
@@ -53,7 +65,11 @@
   "বন্ধু",
   "প্রচলিত মত অনুসারে",
   "ছবি",
-  "সংকলন"
+  "সংকলন",
+  "ছবি",
+  "প্রবচন",
+  "সাক্ষাৎ",
+  "অনুবাদ"
  ],
  "es": [
   "Vida",
@@ -67,7 +83,11 @@
   "Amigo",
   "Atribución tradicional",
   "Foto",
-  "Colección"
+  "Colección",
+  "Fotografías",
+  "Conferencias",
+  "Encuentros",
+  "Traducción"
  ],
  "pt-br": [
   "Vida",
@@ -81,7 +101,11 @@
   "Amigo",
   "Atribuição tradicional",
   "Foto",
-  "Coletânea"
+  "Coletânea",
+  "Fotografias",
+  "Palestras",
+  "Encontros",
+  "Tradução"
  ],
  "fr": [
   "Vie",
@@ -95,7 +119,11 @@
   "Ami",
   "Attribution traditionnelle",
   "Photo",
-  "Recueil"
+  "Recueil",
+  "Photographies",
+  "Conférences",
+  "Rencontres",
+  "Traduction"
  ],
  "zh-hans": [
   "生平",
@@ -109,7 +137,11 @@
   "好友",
   "传统归属",
   "照片",
-  "合集"
+  "合集",
+  "照片",
+  "讲座",
+  "会面",
+  "译作"
  ],
  "zh-hant": [
   "生平",
@@ -123,7 +155,11 @@
   "摯友",
   "傳統歸屬",
   "相片",
-  "合集"
+  "合集",
+  "相片",
+  "講座",
+  "會面",
+  "譯作"
  ],
  "ja": [
   "生涯",
@@ -137,7 +173,11 @@
   "友人",
   "伝承による帰属",
   "写真",
-  "作品集"
+  "作品集",
+  "写真",
+  "講話",
+  "出会い",
+  "翻訳"
  ],
  "vi": [
   "Cuộc đời",
@@ -151,7 +191,11 @@
   "Bạn hữu",
   "Theo truyền thống",
   "Ảnh",
-  "Tuyển tập"
+  "Tuyển tập",
+  "Hình ảnh",
+  "Bài giảng",
+  "Những lần gặp gỡ",
+  "Bản dịch"
  ],
  "ko": [
   "생애",
@@ -165,7 +209,11 @@
   "벗",
   "전승에 따른 저작",
   "사진",
-  "선집"
+  "선집",
+  "사진",
+  "강연",
+  "만남",
+  "번역"
  ],
  "id": [
   "Kehidupan",
@@ -179,7 +227,11 @@
   "Sahabat",
   "Menurut tradisi",
   "Foto",
-  "Kumpulan"
+  "Kumpulan",
+  "Foto",
+  "Ceramah",
+  "Pertemuan",
+  "Terjemahan"
  ],
  "ar": [
   "السيرة",
@@ -193,6 +245,10 @@
   "الصديق",
   "منسوب إليه في التراث",
   "الصورة",
-  "مجموعة"
+  "مجموعة",
+  "الصور",
+  "المحاضرات",
+  "اللقاءات",
+  "ترجمة"
  ]
 }
