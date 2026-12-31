@@ -1,5 +1,5 @@
 /** Полка: карточки книг ISKCON ONE LOVE, поиск по названию, группы, «Продолжить чтение» и дневная цель. */
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { BOOKS, AUDIO_WORKS, bookFullTitle } from "../books";
 import { BookHeroCard } from "../BookHeroCard";
 import { ContinueShelf, ReadingGoalCard } from "../BooksHub";
@@ -32,6 +32,16 @@ function List({ title, items }: { title: string; items: { title: string; note?: 
 
 export default function LibShelf({ group, onGroup, onNavigate, onBookMenu, flash, tools, foot }: { tools?: ReactNode; foot?: ReactNode; group: string; onGroup: (g: string) => void; onNavigate: (p: string) => void; onBookMenu: (work: string, id: string) => void; flash: (m: string) => void }) {
   const [q, setQ] = useState("");
+  // На узкой полке видны две карточки, оставляем ещё одну готовой к прокрутке.
+  // На MacBook видны два ряда по четыре. Остальные обложки браузер подгружает сам.
+  const [desktop, setDesktop] = useState(() => window.matchMedia("(min-width: 1069px)").matches);
+  useEffect(() => {
+    const m = window.matchMedia("(min-width: 1069px)");
+    const change = () => setDesktop(m.matches);
+    m.addEventListener("change", change);
+    return () => m.removeEventListener("change", change);
+  }, []);
+  const eagerCovers = desktop ? 8 : 3;
   const groups = useMemo(shelf, []);
   const all = groups.flatMap((g) => g.works), w = flat(q).trim();
   const list = (group === "all" ? all : groups.find((g) => g.group.id === group)?.works ?? all)
@@ -49,7 +59,7 @@ export default function LibShelf({ group, onGroup, onNavigate, onBookMenu, flash
       {!w && group === "all" && <div className="lib-today">{recent.length > 0 && <ContinueShelf items={recent} onOpenPath={onNavigate} />}</div>}
       {w && !list.length && !works.length ? <HubEmpty query={q.trim()} /> : (
         <div className="lib-grid">
-          {list.map((x) => <BookHeroCard key={x} book={BOOKS[x]} topLeft={BOOKS[x].publisher === "bbt" ? <Mark /> : undefined} flash={flash} onOpen={() => onNavigate(bookPath(x))} onMenuSelect={(id) => onBookMenu(x, id)} onListen={AUDIO_WORKS[x] ? undefined : () => {}} />)}
+          {list.map((x, i) => <BookHeroCard key={x} book={BOOKS[x]} lazyCover={i >= eagerCovers} topLeft={BOOKS[x].publisher === "bbt" ? <Mark /> : undefined} flash={flash} onOpen={() => onNavigate(bookPath(x))} onMenuSelect={(id) => onBookMenu(x, id)} onListen={AUDIO_WORKS[x] ? undefined : () => {}} />)}
           {works.map((x) => <WorkCard key={x.id} w={x} />)}
         </div>
       )}

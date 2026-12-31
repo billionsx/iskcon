@@ -31,7 +31,7 @@ export function ActionBtn({ active, activeColor, ariaLabel, onClick, children }:
   );
 }
 
-export function BookHeroCard({ book, topLeft, onOpen, flash, onMenuSelect, presentational, coverActions, onListen, canOrder }: { book: BookData; topLeft?: ReactNode; onOpen?: () => void; flash?: (m: string) => void; onMenuSelect?: (id: string) => void; presentational?: boolean; coverActions?: ReactNode; onListen?: () => void; canOrder?: boolean }) {
+export function BookHeroCard({ book, topLeft, onOpen, flash, onMenuSelect, presentational, coverActions, onListen, canOrder, lazyCover = false }: { book: BookData; topLeft?: ReactNode; onOpen?: () => void; flash?: (m: string) => void; onMenuSelect?: (id: string) => void; presentational?: boolean; coverActions?: ReactNode; onListen?: () => void; canOrder?: boolean; lazyCover?: boolean }) {
   const { on: favorited, toggle: toggleFav } = useFavorite(`book:${book.work}`, { t: bookFullTitle(book), s: book.tagline, h: bookPath(book.work) });
   const Title = LIB && !onOpen ? (offBase(location.pathname).split("/").filter(Boolean).length > 1 ? "h2" : "h1") : "h3";   // на странице самой книги её имя — главный заголовок, под открытой главой — второй
   const [inCart, setInCart] = useState(false);
@@ -51,9 +51,9 @@ export function BookHeroCard({ book, topLeft, onOpen, flash, onMenuSelect, prese
           display: "flex", flexDirection: "column", justifyContent: "flex-end",
         }}>
         {n === 0 && <CoverFallback dark />}
-        {book.jacket && <><img src={book.jacket} alt="" aria-hidden decoding="async" draggable={false} className="lib-jacket-back" /><span className="lib-jacket"><img src={book.jacket} alt={bookFullTitle(book)} decoding="async" draggable={false} /></span></>}
+        {book.jacket && <><img src={book.jacket} alt="" aria-hidden loading={lazyCover ? "lazy" : "eager"} decoding="async" draggable={false} className="lib-jacket-back" /><span className="lib-jacket"><img src={book.jacket} alt={bookFullTitle(book)} loading={lazyCover ? "lazy" : "eager"} decoding="async" draggable={false} /></span></>}
         {book.covers.map((src, i) => (
-          <img key={src} src={src} alt={bookFullTitle(book)} loading={i === 0 ? "eager" : "lazy"} decoding="async" draggable={false}
+          <img key={src} src={src} alt={bookFullTitle(book)} loading={i === 0 && !lazyCover ? "eager" : "lazy"} decoding="async" draggable={false}
             style={{ position: "absolute", inset: 0, height: "100%", width: "100%", objectFit: "cover", opacity: i === idx ? 1 : 0, transition: "opacity .35s var(--ease-ios)" }} />
         ))}
         <div aria-hidden style={{ position: "absolute", insetInline: 0, top: 0, height: 120, pointerEvents: "none", background: "linear-gradient(to bottom, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 100%)" }} />
