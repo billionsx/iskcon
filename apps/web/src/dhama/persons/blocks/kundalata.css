@@ -1,0 +1,3 @@
+/* Первый экран страницы Кундалаты Деви (kundalata.ts): имя и первая мысль без снимка. Размеры букв и отступы: ../../standard.css. */
+.kl-name { padding: var(--section) var(--side) 0; animation: rise-in .9s .1s var(--soft) both; }
+@media (min-width: 735px) { .kl-name { text-align: center; } .kl-name .intro { margin-inline: auto; } }

@@ -1,0 +1,256 @@
+[
+  {
+    "id": "name",
+    "block": "kl-name",
+    "title": {
+      "en": "Kundalatā Devī",
+      "ru": "Кундалата Деви"
+    },
+    "text": {
+      "en": "Again and again, at Yaśodā’s word, she brings Śrīmatī Rādhārāṇī to the house of the king of Vraja to cook for Kṛṣṇa.",
+      "ru": "Снова и снова по слову Яшоды она ведёт Шримати Радхарани в дом царя Враджа готовить для Кришны."
+    }
+  },
+  {
+    "id": "prayer",
+    "block": "verse",
+    "cite": "vvs-32",
+    "plain": true,
+    "chapter": {
+      "en": "Who she is",
+      "ru": "Кто она"
+    }
+  },
+  {
+    "id": "prayer-told",
+    "block": "say",
+    "title": {
+      "en": "This is how Śrīla Raghunātha dāsa Gosvāmī worships her.",
+      "ru": "Так ей поклоняется Шрила Рагхунатха дас Госвами."
+    },
+    "text": {
+      "en": "The verse says she is most lovely in her friendship, bright with gentle joking. By the order of the queen of Vraja she leads Śrīmatī Rādhārāṇī to cook, and all along the path she lovingly delights Her with news of Hari. He prays that she be pleased, and says that he worships her. Her name is given in two parts: the latā, the vine, that has kunda before it.",
+      "ru": "В стихе сказано: она прекрасна своей дружбой, полной доброй шутки. По велению царицы Враджа она ведёт Шримати Радхарани готовить и всю дорогу с любовью радует Её вестями о Хари. Он просит, чтобы она была довольна, и говорит, что поклоняется ей. Имя её названо по частям: лата, лиана, перед которой стоит кунда."
+    }
+  },
+  {
+    "id": "names",
+    "block": "faces",
+    "cite": "gl-3-17",
+    "items": [
+      {
+        "title": {
+          "en": "Kundalatā",
+          "ru": "Кундалата"
+        },
+        "text": {
+          "en": "in the Rādhā-kṛṣṇa-gaṇoddeśa-dīpikā and the Govinda-līlāmṛta",
+          "ru": "в «Радха-кришна-ганоддеша-дипике» и «Говинда-лиламрите»"
+        }
+      },
+      {
+        "title": {
+          "en": "Kundavallī",
+          "ru": "Кундавалли"
+        },
+        "text": {
+          "en": "in the Govinda-līlāmṛta",
+          "ru": "в «Говинда-лиламрите»"
+        }
+      }
+    ]
+  },
+  {
+    "id": "family",
+    "block": "say",
+    "chapter": {
+      "en": "Her family",
+      "ru": "Родство"
+    },
+    "title": {
+      "en": "She is the wife of Subhadra, the son of Upananda.",
+      "ru": "Она жена Субхадры, сына Упананды."
+    },
+    "text": {
+      "en": "So say the Rādhā-kṛṣṇa-gaṇoddeśa-dīpikā and the Govinda-līlāmṛta. Subhadra’s mother is Tulā. Upananda lives in Sāhāra, and Kṛṣṇa is his brother’s son: these are the words of the Vraja-vilāsa-stava.",
+      "ru": "Так говорят «Радха-кришна-ганоддеша-дипика» и «Говинда-лиламрита». Мать Субхадры зовут Тула. Упананда живёт в Сахаре, а Кришна ему сын брата: это слова «Враджа-виласа-ставы»."
+    }
+  },
+  {
+    "id": "family-verses",
+    "block": "pairverse",
+    "cites": [
+      "rkgd-28",
+      "gl-3-13"
+    ]
+  },
+  {
+    "id": "devara",
+    "block": "word",
+    "quiet": true,
+    "text": {
+      "en": "Lalitā calls Hari her devara. That is the word for a husband’s brother.",
+      "ru": "Лалита называет Хари её деваром. Так зовут брата мужа."
+    },
+    "who": {
+      "en": "Śrī Govinda-līlāmṛta, sarga 8, verse 87",
+      "ru": "«Шри Говинда-лиламрита», сарга 8, стих 87"
+    }
+  },
+  {
+    "id": "errand",
+    "block": "say",
+    "chapter": {
+      "en": "Her service",
+      "ru": "Служение"
+    },
+    "title": {
+      "en": "Yaśodā sends her for Śrīmatī Rādhārāṇī.",
+      "ru": "Яшода посылает её за Шримати Радхарани."
+    },
+    "text": {
+      "en": "Durvāsā gave Śrīmatī Rādhārāṇī a boon: what She cooks is sweet as nectar, and whoever eats it lives long. Knowing this, Yaśodā calls Her to cook in her house. Kundalatā happens to come and bows, and Yaśodā asks her to carry the request to the mother of Śrīmatī Rādhārāṇī’s husband.",
+      "ru": "Дурваса дал Шримати Радхарани дар: приготовленное Ею сладко, как нектар, а кто это ест, живёт долго. Зная об этом, Яшода зовёт Её готовить в своём доме. Кундалата как раз приходит и кланяется, и Яшода просит её передать эту просьбу матери мужа Шримати Радхарани."
+    },
+    "source": "gl-retold"
+  },
+  {
+    "id": "errand-verse",
+    "block": "verse",
+    "cite": "gl-3-15",
+    "plain": true
+  },
+  {
+    "id": "anew",
+    "block": "word",
+    "quiet": true,
+    "text": {
+      "en": "Yaśodā brings Her through Kundalatā again and again, and each time asks as if for the first time. For those who live in Vraja, maddened by love for Kṛṣṇa, everything is ever new.",
+      "ru": "Яшода приводит Её через Кундалату снова и снова и каждый раз просит как впервые. Для живущих во Врадже, опьянённых любовью к Кришне, всё всегда ново."
+    },
+    "who": {
+      "en": "Śrī Govinda-līlāmṛta, sarga 3, verse 16",
+      "ru": "«Шри Говинда-лиламрита», сарга 3, стих 16"
+    }
+  },
+  {
+    "id": "jatila",
+    "block": "say",
+    "title": {
+      "en": "She carries the message to Jaṭilā.",
+      "ru": "Она несёт эту просьбу Джатиле."
+    },
+    "text": {
+      "en": "Clever Kundalatā comes to Jaṭilā and tells her the message of the queen of Vraja. Jaṭilā hears the order, fears Kṛṣṇa for her daughter-in-law, remembers the instruction of Paurṇamāsī, and answers Kundalatā with affection.",
+      "ru": "Разумная Кундалата приходит к Джатиле и передаёт ей слова царицы Враджа. Джатила слышит повеление, опасается Кришны из-за невестки, вспоминает наставление Паурнамаси и с теплом отвечает Кундалате."
+    },
+    "source": "gl-retold"
+  },
+  {
+    "id": "jatila-verse",
+    "block": "verse",
+    "cite": "gl-3-19",
+    "plain": true
+  },
+  {
+    "id": "day",
+    "block": "two",
+    "chapter": {
+      "en": "Until evening",
+      "ru": "До вечера"
+    },
+    "cite": "gl-20-22",
+    "title": {
+      "en": "In the Govinda-līlāmṛta she is beside Śrīmatī Rādhārāṇī until evening.",
+      "ru": "В «Говинда-лиламрите» она рядом с Шримати Радхарани до вечера."
+    },
+    "items": [
+      {
+        "title": {
+          "en": "Sarga 5, verse 58",
+          "ru": "Сарга 5, стих 58"
+        },
+        "text": {
+          "en": "Śrīmatī Rādhārāṇī loses consciousness. Kundalatā, herself shaken, carefully leads Her away together with Her friends.",
+          "ru": "Шримати Радхарани лишается чувств. Кундалата, сама в тревоге, бережно уводит Её вместе с Её подругами."
+        }
+      },
+      {
+        "title": {
+          "en": "Sarga 8, verse 82",
+          "ru": "Сарга 8, стих 82"
+        },
+        "text": {
+          "en": "Bold in speech, she answers Vṛndā that Śrīmatī Rādhārāṇī was entrusted to her for the worship of Sūrya.",
+          "ru": "Смелая в слове, она отвечает Вринде, что Шримати Радхарани доверена ей для поклонения Сурье."
+        }
+      },
+      {
+        "title": {
+          "en": "Sarga 18, verse 46",
+          "ru": "Сарга 18, стих 46"
+        },
+        "text": {
+          "en": "Śrīmatī Rādhārāṇī calls her sabhikā, the one who keeps the game of dice.",
+          "ru": "Шримати Радхарани называет её сабхикой: той, кто ведёт игру в кости."
+        }
+      },
+      {
+        "title": {
+          "en": "Sarga 20, verse 22",
+          "ru": "Сарга 20, стих 22"
+        },
+        "text": {
+          "en": "In the evening Śrīmatī Rādhārāṇī secretly sends food to Kṛṣṇa through her, and through her receives what He has left.",
+          "ru": "Вечером Шримати Радхарани тайно передаёт через неё угощение Кришне и через неё получает то, что осталось после Него."
+        }
+      }
+    ],
+    "source": "gl-retold"
+  },
+  {
+    "id": "vrinda",
+    "block": "say",
+    "chapter": {
+      "en": "With Vṛndā",
+      "ru": "Рядом с Вриндой"
+    },
+    "title": {
+      "en": "Śrīla Rūpa Gosvāmī names her beside Vṛndā.",
+      "ru": "Шрила Рупа Госвами называет её рядом с Вриндой."
+    },
+    "text": {
+      "en": "The Rādhā-kṛṣṇa-gaṇoddeśa-dīpikā has a line about the sakhīs of the forests and groves: Vṛndā, Kundalatā and others.",
+      "ru": "В «Радха-кришна-ганоддеша-дипике» есть строка о сакхи лесов и рощ: Вринда, Кундалата и другие."
+    }
+  },
+  {
+    "id": "vrinda-verse",
+    "block": "verse",
+    "cite": "rkgd-187",
+    "plain": true
+  },
+  {
+    "id": "sahara",
+    "block": "say",
+    "chapter": {
+      "en": "Sāhāra",
+      "ru": "Сахара-грама"
+    },
+    "title": {
+      "en": "Sāhāra-grāma, the home of Upananda.",
+      "ru": "Сахара-грама, дом Упананды."
+    },
+    "text": {
+      "en": "In the fifth wave of the Bhakti-ratnākara, Narahari Cakravartī Ṭhākura tells of this village of Vraja. There he names Kundalatā as the wife of Subhadra and one of the companions of Śrīmatī Rādhārāṇī, and repeats the verse about her from the Vraja-vilāsa-stava.",
+      "ru": "В пятой волне «Бхакти-ратнакары» Нарахари Чакраварти Тхакур рассказывает об этом селении Враджа. Там он называет Кундалату женой Субхадры и одной из спутниц Шримати Радхарани и повторяет стих о ней из «Враджа-виласа-ставы»."
+    },
+    "source": "bhakti-ratnakara"
+  },
+  {
+    "id": "sahara-verse",
+    "block": "verse",
+    "cite": "vvs-15",
+    "plain": true
+  }
+]
