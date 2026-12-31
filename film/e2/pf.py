@@ -119,10 +119,10 @@ def main():
         for s in m.SH:
             a=ffn(m.OUT+s['id']+'.mp4') if os.path.exists(m.OUT+s['id']+'.mp4') else 0;N=int(round(s['dur']*FPS))+(FPS if s is m.SH[-1] else 0);b=[ffn(f'{m.OUT}{q}_{l}_{s["id"]}.mp4') if os.path.exists(f'{m.OUT}{q}_{l}_{s["id"]}.mp4') else 0 for q in('seg','lite') for l in('ru','en')];g=a==nf(s) and all(x==N for x in b);ok&=g;print(s['id'],s['kind'],a,'/',nf(s),b,'/',N,'верно' if g else 'НЕТ')
         print('начала кадров:',{k:round(v,1) for k,v in m.START.items()},'всего',m.TOTAL,'с');sys.exit(0 if ok else 1)
-    elif c=='sound': import sound;sound.build(m)
+    elif c=='sound': import voice;voice.build(m)
     elif c=='final':
-        import sound
-        if 'nosound' not in op: sound.build(m)
+        import voice
+        if 'nosound' not in op: voice.build(m)
         for l in('ru','en'):
             for q,o,br in(('seg',f'final_{l}.mp4','192k'),('lite',f'final_{l}_720.mp4','128k')):
                 f=f'{m.OUT}{q}_{l}.txt';open(f,'w').write(''.join(f"file '{m.OUT}{q}_{l}_{k}.mp4'\n" for k in m.ids));subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i',f,'-i',m.OUT+'sound.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a',br,'-metadata','title='+getattr(m,'TITLE',{}).get(l,''),'-movflags','+faststart','-shortest',m.OUT+o],check=True);print(m.OUT+o,ffn(m.OUT+o),'кадров',os.path.getsize(m.OUT+o)>>20,'МБ')
