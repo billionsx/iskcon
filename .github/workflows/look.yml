@@ -1,0 +1,16 @@
+name: look-live-scroll
+# Разовая проверка: прокрутка живого сайта на ширине iPhone. Только смотрит, ничего не выкладывает.
+on: { push: { branches: [look-live-scroll] } }
+permissions: { contents: write }
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    container: { image: "mcr.microsoft.com/playwright:v1.57.0-noble", options: "--ipc=host" }
+    steps:
+      - uses: actions/checkout@v4
+      - env: { TOKEN: "${{ github.token }}", HOME: /root }
+        run: |
+          npm init -y >/dev/null; npm i playwright@1.57.0 sharp@0.34.5 2>&1 | tail -1
+          for p in /ru / /ru/goloka /ru/lineage /ru/srila-prabhupada; do node look.mjs $p & done; wait
+          cd out && git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Прокрутка живого сайта [skip ci]" && git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" HEAD:refs/heads/look-live-out
