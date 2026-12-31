@@ -1,6 +1,6 @@
 /** Адреса книги dāsa «GAURANGA!»: /gauranga-book и /gauranga-book/read, на остальных языках под /ru, /hi, /bn. Файлы русской книги лежат в /gauranga-book, остальных в /gauranga-book/<язык>, и отдаются как загрузка. */
 import { noteSlugs as notes } from "../langs";
-import { at, isOpen, type Lang } from "../langs";
+import { at, isOpen, langAt, tongueOf, type Lang } from "../langs";
 
 const PAGE = /^\/(?:(ru|en|hi|bn)\/)?gauranga-book(\/read)?(\/)?$/i;
 export const BOOK_FILE = /^\/gauranga-book\/(?:(en|hi|bn)\/)?GAURANGA\.(epub|pdf)$/;
@@ -11,6 +11,15 @@ export const BOOK_NAME: Record<Lang, string> = {
 };
 /** Папка с файлами книги. */
 export const bookFiles = (l: Lang) => `/gauranga-book${l === "ru" ? "" : `/${l}`}`;
+
+export function sClassAt(path: string): { page?: string; lang?: string; move?: string } | null {
+  const [language, slug] = langAt(path.toLowerCase().replace(/^\/en\//, "/"));
+  if (slug === "s-class") {
+    const to = at(language, slug);
+    return path === to ? { page: "/book-pages/" + language + "-s-class", lang: tongueOf(language).tag } : { move: to };
+  }
+  return null;
+}
 
 export function bookAt(path: string): { page?: string; lang?: Lang; move?: string } | null {
   const note = /^\/ru\/dasa\/([a-z0-9-]+)\/?$/.exec(path);

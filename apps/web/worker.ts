@@ -36,7 +36,7 @@ import { EmailMessage } from "cloudflare:email";
 import { createMimeMessage } from "mimetext/browser";
 import { personaAt } from "./src/dhama/persons/address";
 import { HEADS } from "./src/dhama/persons/heads";
-import { bookAt, BOOK_FILE, BOOK_NAME } from "./src/dhama/book/address";
+import { sClassAt, bookAt, BOOK_FILE, BOOK_NAME } from "./src/dhama/book/address";
 import { disciplesAt } from "./src/dhama/disciples/address";
 import { chronoAt } from "./src/dhama/chrono/address";
 import { libraryAt, libraryKey, libraryPdf, shelfAt } from "./src/library/server";
@@ -3945,7 +3945,7 @@ export default {
     }
 
     /* КНИГА dāsa «GAURANGA!» (src/dhama/book, 29.12.2026): страница книги, чтение и два файла для скачивания. */
-    const gb = bookAt(url.pathname);
+    const gb = sClassAt(url.pathname) ?? bookAt(url.pathname);
     if (gb?.move) return Response.redirect(url.origin + gb.move + url.search, 301);
     const gbFile = BOOK_FILE.exec(url.pathname);
     if (gb?.page || gbFile) {

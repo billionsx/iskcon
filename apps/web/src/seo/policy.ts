@@ -10,7 +10,7 @@ import { SITE_HOST } from "../routes";
 import { ALL_LANGS, at, isOpen as openIn, tongueOf } from "../dhama/langs";
 import { dhamaPage } from "../dhama/pages";
 import { personaAt } from "../dhama/persons/address";
-import { bookAt } from "../dhama/book/address";
+import { sClassAt, bookAt } from "../dhama/book/address";
 import { disciplesAt } from "../dhama/disciples/address";
 import { chronoAt } from "../dhama/chrono/address";
 import { libraryAt, shelfAt } from "../library/server";
@@ -30,7 +30,7 @@ export const OPEN = "index, follow, max-image-preview:large, max-snippet:-1, max
 export function isOpen(path: string): boolean {
   const { l, slug } = split(path); if (!openIn(l, slug)) return false;   // страницы на этом языке ещё нет: src/dhama/langs.ts
   if (!slug || path === "/mahabhava") return true;   // /mahabhava показывает главную, её главный адрес «/»
-  if (dhamaPage(path) || personaAt(path)?.kind === "page" || bookAt(path)?.page || disciplesAt(path)?.page || chronoAt(path)?.page) return true;
+  if (dhamaPage(path) || personaAt(path)?.kind === "page" || sClassAt(path)?.page || bookAt(path)?.page || disciplesAt(path)?.page || chronoAt(path)?.page) return true;
   const work = worksAt(path); if (work) return !!work.page?.open;
   return !!shelfAt(path)?.page || !!libraryAt(path)?.page?.open;
 }

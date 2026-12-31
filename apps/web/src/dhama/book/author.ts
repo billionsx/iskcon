@@ -2,6 +2,7 @@ import { url } from "../../routes";
 import { at, twins, type Lang } from "../langs";
 import { globalBar, localBar, nextBar, footBar, type Menu } from "../menu/menu";
 import { articles } from "../editorial/notes";
+import { sClassLabel } from "./s-class";
 import data from "./author.json";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
@@ -45,7 +46,7 @@ export function authorPage(l: Lang, css: string, js: string) {
 <nav aria-label="${name}">${places.map(p=>`<a class="t-card" href="${p.href}">${esc(p.label)}</a>`).join("")}</nav></header>
 <section>${heading(0)}<ol class="years">${years}</ol>${link(history, txt(data.more))}</section>
 <section>${heading(1)}<ul class="notes">${notes}</ul>${link(channel,txt(data.channel))}</section>
-<section>${heading(2)}<ul class="shelf">${books}</ul></section>
+<section>${heading(2)}<ul class="shelf">${books}<li id="book-2016"><time class="t-card">2016</time><h3 class="t-title2">${link(at(l,"s-class"),sClassLabel(l))}</h3></li></ul></section>
 <section>${heading(3)}<ul class="company">${people}</ul></section>
 </main>${nextBar(menu)}${footBar(menu)}<script src="${js}" defer></script></body></html>`;
 }
