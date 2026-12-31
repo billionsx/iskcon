@@ -29,7 +29,7 @@ jobs:
         if: always() && !inputs.mask
         run: |
           git config user.name "library"; git config user.email "library@users.noreply.github.com"
-          git add apps/web/src/library/ready.json
+          git add apps/web/src/library/ready.json apps/web/src/library/about/ready.json
           git diff --cached --quiet && exit 0
           git commit -qm "Библиотека: оглавления книг ($(date -u +%F)) [skip ci]"
           git push -f origin HEAD:refs/heads/library/data

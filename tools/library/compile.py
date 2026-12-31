@@ -2,7 +2,7 @@
 """Книги Шрилы Прабхупады: из собранных страниц (R2, library/raw/) в текст для экранов чтения (R2, library/app/<книга>/<язык>/<сборка>/).
 
 Текст не меняется ни в одной букве: снимается только разметка страницы, остаются абзацы, стихи, курсив и жирный.
-Какая сборка открыта на сайте, решает apps/web/src/library/ready.json: язык → книга → сборка и счёт глав и стихов. Старые сборки не стираются.
+Какая сборка открыта на сайте, решает ready.json полки (apps/web/src/library/ и about/ в ней): язык → книга → сборка и счёт глав и стихов. Старые сборки не стираются.
 В журнал идут только счётчики и список того, чего не хватает: текстов книг в журнале нет.
 
   python tools/library/compile.py en/noi ru/noi …            собрать и положить в хранилище
@@ -16,7 +16,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup, Comment, NavigableString
 
 REPO = Path(__file__).resolve().parents[2]
-READY = REPO / "apps/web/src/library/ready.json"
+SHELVES = [REPO / "apps/web/src/library", REPO / "apps/web/src/library/about"]      # книги Шрилы Прабхупады и книги о нём: у каждой полки свои catalog.json и ready.json
 RAW, TEXT = "library/raw/", "library/app/"
 SHARD = 24_000
 WORK = {"nod": "brs"}      # шифр книги в приложении, где он другой
@@ -335,24 +335,25 @@ def main(a):
             print("==", p, "|", pg.kick, "|", pg.title, "| страниц ниже:", len(pg.kids), pg.kids[:2])
             for b in bl[:14]: print("  ", b[0], *b[2:], x(b[1])[:260])
         print(dict(odd)); return 0
-    ready = json.loads(READY.read_text()) if READY.exists() else {"en": {}, "ru": {}}; bad, got = 0, {}
+    shelves = [({b["id"] for b in json.loads((d / "catalog.json").read_text())["books"]}, json.loads((d / "ready.json").read_text())) for d in SHELVES]; bad, got = 0, {}
+    at = lambda i: next((r for ids, r in shelves if i in ids), shelves[0][1])
     if books == ["new"]:      # всё, что ещё не открыто или открыто не до конца
-        ids = [b["id"] for b in json.loads(READY.with_name("catalog.json").read_text())["books"]]
-        books = [f"{l}/{i}" for i in ids for l in ("en", "ru") if i not in ready[l] or ready[l][i].get("soon")]
-    if out: ready = {"en": {}, "ru": {}}
+        books = [f"{l}/{i}" for ids, r in shelves for i in sorted(ids) for l in ("en", "ru") if i not in r[l] or r[l][i].get("soon")]
+    if out: shelves = [(ids, {"en": {}, "ru": {}}) for ids, _ in shelves]
     for r in books:
         m = compile_book(st, r)
         if not m: bad += 1; continue
         keys = m.pop("keys"); got[r] = keys
         if m.pop("bad"): bad += 1; print(f"::warning::{r}: не полна, в ready.json не записана"); continue
-        ready[m["lang"]][m["id"]] = {k: m[k] for k in ("rev", "words", "verses", "chapters", "parts", "prose", "soon") if k in m}
+        at(m["id"])[m["lang"]][m["id"]] = {k: m[k] for k in ("rev", "words", "verses", "chapters", "parts", "prose", "soon") if k in m}
     # два языка рядом
     for r in [x for x in got if x.startswith("en/") and "ru/" + x[3:] in got]:
         e, u = got[r], got["ru/" + r[3:]]
         for k, name in (("c", "главы"), ("v", "стихи")):
             print(f"{r[3:]}: {name}: только по-английски {[x for x in e[k] if x not in set(u[k])][:24]}, только по-русски {[x for x in u[k] if x not in set(e[k])][:24]}")
-    f = Path(out) / "ready.json" if out else READY; f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps(ready, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    for d, (_, r) in zip(SHELVES, shelves):
+        f = (Path(out) / d.name if out else d) / "ready.json"; f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps(r, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print("необычное в разметке:", dict(odd.most_common(40)))
     return 1 if bad and not out else 0
 
