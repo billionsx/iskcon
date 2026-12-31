@@ -1,0 +1,284 @@
+[
+ {
+  "id": "name",
+  "block": "rd-name",
+  "title": {
+   "en": "Raṅgadevī",
+   "ru": "Рангадеви"
+  },
+  "text": {
+   "en": "The seventh of the eight principal sakhīs of Śrīmatī Rādhārāṇī. Every word here comes from a named work and a named verse.",
+   "ru": "Седьмая из восьми главных сакхи Шримати Радхарани. Каждое слово здесь взято из названного труда и названного стиха."
+  }
+ },
+ {
+  "id": "eight",
+  "block": "verse",
+  "chapter": {
+   "en": "The eight sakhīs",
+   "ru": "Восемь сакхи"
+  },
+  "cite": "rkgd-79"
+ },
+ {
+  "id": "names",
+  "block": "faces",
+  "cite": "un-4-54",
+  "items": [
+   {
+    "text": {
+     "en": "Śrī Śrī Rādhā-Kṛṣṇa-gaṇoddeśa-dīpikā, Bṛhad-bhāga, verse 94",
+     "ru": "«Шри Шри Радха-Кришна-ганоддеша-дипика», Брихад-бхага, стих 94"
+    },
+    "title": {
+     "en": "The seventh",
+     "ru": "Седьмая"
+    }
+   },
+   {
+    "text": {
+     "en": "Ujjvala-nīlamaṇi, chapter 4, verse 54",
+     "ru": "«Уджвала-ниламани», глава 4, стих 54"
+    },
+    "title": {
+     "en": "One of the eight foremost",
+     "ru": "Одна из восьми первых"
+    }
+   },
+   {
+    "text": {
+     "en": "Jaiva-dharma, chapter 33",
+     "ru": "«Джайва-дхарма», глава 33"
+    },
+    "title": {
+     "en": "Parama-preṣṭha-sakhī",
+     "ru": "Парама-прештха-сакхи"
+    }
+   }
+  ]
+ },
+ {
+  "id": "look",
+  "block": "say",
+  "chapter": {
+   "en": "Her form",
+   "ru": "Облик"
+  },
+  "title": {
+   "en": "The colour of lotus filaments",
+   "ru": "Цвет тычинок лотоса"
+  },
+  "text": {
+   "en": "Śrīla Rūpa Gosvāmī names Raṅgadevī as the seventh of the eight. Her complexion is that of the filaments of a lotus, and her garment is red like the javā flower. She is seven days younger than Śrīmatī Rādhārāṇī, and in her qualities she is close to Campakalatā. Verses 94 and 95.",
+   "ru": "Шрила Рупа Госвами называет Рангадеви седьмой из восьми. Её тело цвета тычинок лотоса, одежда красная, как цветок джава. Она на семь дней младше Шримати Радхарани, а достоинствами близка Чампакалате. Стихи 94 и 95."
+  }
+ },
+ {
+  "id": "look-verse",
+  "block": "verse",
+  "cite": "rkgd-94"
+ },
+ {
+  "id": "family",
+  "block": "two",
+  "title": {
+   "en": "Her family",
+   "ru": "Семья"
+  },
+  "cite": "rkgd-96",
+  "items": [
+   {
+    "title": {
+     "en": "Parents and husband",
+     "ru": "Родители и супруг"
+    },
+    "text": {
+     "en": "Her mother is Karuṇā and her father is Raṅgasāra. Her husband is Vakrekṣaṇa, the younger brother of Bhairava. Verse 95.",
+     "ru": "Мать Каруна, отец Рангасара. Супруг Вакрекшана, младший брат Бхайравы. Стих 95."
+    }
+   },
+   {
+    "title": {
+     "en": "Her twin sister",
+     "ru": "Сестра-близнец"
+    },
+    "text": {
+     "en": "Sudevī, the eighth, is gentle by nature. She is so like her sister in form and qualities that one is taken for the other. She is married to Vakrekṣaṇa’s younger brother. Verse 96.",
+     "ru": "Судеви, восьмая, мягкая нравом. Обликом и достоинствами она так похожа на сестру, что одну принимают за другую. Она замужем за младшим братом Вакрекшаны. Стих 96."
+    }
+   }
+  ]
+ },
+ {
+  "id": "mood",
+  "block": "say",
+  "chapter": {
+   "en": "Her nature",
+   "ru": "Нрав"
+  },
+  "title": {
+   "en": "She jokes with her friend even before Kṛṣṇa",
+   "ru": "Шутит с подругой даже при Кришне"
+  },
+  "text": {
+   "en": "Raṅgadevī is always high in spirit, and her gestures and hints come wave after wave. Even in front of Kṛṣṇa she delights in joking with her dear friend. Of the six means of diplomacy she excels in the fourth. Long before, by austerity, she received a mantra that attracts Kṛṣṇa. Verses 194 and 195.",
+   "ru": "Рангадеви всегда высока духом, её жесты и намёки идут волна за волной. Даже перед Кришной ей в радость шутить с дорогой подругой. Из шести приёмов дипломатии она особенно сильна в четвёртом. Ещё прежде она подвижничеством обрела мантру, которая привлекает Кришну. Стихи 194 и 195."
+  }
+ },
+ {
+  "id": "mood-verse",
+  "block": "verse",
+  "cite": "rkgd-194"
+ },
+ {
+  "id": "service",
+  "block": "two",
+  "chapter": {
+   "en": "Her service",
+   "ru": "Служение"
+  },
+  "title": {
+   "en": "What is entrusted to her",
+   "ru": "Что ей поручено"
+  },
+  "cite": "rkgd-196",
+  "items": [
+   {
+    "title": {
+     "en": "Fragrance and designs",
+     "ru": "Благовония и узоры"
+    },
+    "text": {
+     "en": "Under her care are eight sakhīs headed by Kalakaṇṭhī. They are skilled in painted designs and in fragrances, they burn incense, carry coals in winter and fan in the hot season. Verses 196 and 197.",
+     "ru": "Под её началом восемь сакхи во главе с Калакантхи. Они искусны в узорах и в благовониях, возжигают курения, зимой носят угли, в жару обмахивают. Стихи 196 и 197."
+    }
+   },
+   {
+    "title": {
+     "en": "The animals of the forest",
+     "ru": "Лесные звери"
+    },
+    "text": {
+     "en": "She also oversees those who look after the animals of the forest, the lions and the deer. Verse 198.",
+     "ru": "Ей же подчинены те, кто смотрит за лесными зверями, за львами и оленями. Стих 198."
+    }
+   }
+  ]
+ },
+ {
+  "id": "kunja",
+  "block": "say",
+  "chapter": {
+   "en": "Her kuñja",
+   "ru": "Кунджа"
+  },
+  "title": {
+   "en": "A kuñja named Sukhada",
+   "ru": "Кунджа по имени Сукхада"
+  },
+  "text": {
+   "en": "Śrīla Dhyānacandra Gosvāmī writes that Raṅgadevī lives for ever in a kuñja named Sukhada, dark, of the colour śyāma. Her service is sandalwood, and her home is in Yāvaṭa. Her age is fourteen years, two months and four and a half days. He names her father Raṅgasāgara, while Śrīla Rūpa Gosvāmī names him Raṅgasāra. Verses 259 to 262.",
+   "ru": "Шрила Дхьяначандра Госвами пишет: Рангадеви вечно живёт в кундже по имени Сукхада, тёмной, цвета шьяма. Её служение сандал, её дом в Явате. Её возраст четырнадцать лет, два месяца и четыре с половиной дня. Отца он называет Рангасагара, а Шрила Рупа Госвами называет его Рангасара. Стихи с 259 по 262."
+  }
+ },
+ {
+  "id": "kunja-verse",
+  "block": "verse",
+  "cite": "ggs-259"
+ },
+ {
+  "id": "prayer",
+  "block": "say",
+  "chapter": {
+   "en": "A prayer",
+   "ru": "Молитва"
+  },
+  "title": {
+   "en": "Two syllables of nectar",
+   "ru": "Два нектарных слога"
+  },
+  "text": {
+   "en": "In the Sva-saṅkalpa-prakāśa-stotra Śrīla Raghunātha dāsa Gosvāmī turns to the sakhīs one after another. The tenth verse stands between the verse to Indulekhā and the verse to Sudevī. It does not speak her name in full: it names its first two syllables, raṅ-ga, full of nectar. The verse speaks of dancing and of betel for Rādhā-Kṛṣṇa.",
+   "ru": "В «Сва-санкалпа-пракаша-стотре» Шрила Рагхунатха дас Госвами обращается к сакхи по очереди. Десятый стих стоит между стихом об Индулекхе и стихом о Судеви. Имя в нём не произнесено целиком: названы два его первых слога, «ран-га», полные нектара. Стих говорит о танце и о бетеле для Радха-Кришны."
+  }
+ },
+ {
+  "id": "prayer-verse",
+  "block": "verse",
+  "cite": "svs-10"
+ },
+ {
+  "id": "identity",
+  "block": "say",
+  "chapter": {
+   "en": "Gaurāṅga Līlā",
+   "ru": "Гауранга Лила"
+  },
+  "title": {
+   "en": "Two testimonies",
+   "ru": "Два свидетельства"
+  },
+  "text": {
+   "en": "The works differ on who Raṅgadevī became in Gaurāṅga Līlā. Śrīla Kavi Karṇapūra says: Gadādhara Bhaṭṭa. Śrīla Dhyānacandra Gosvāmī gives the name Govindānanda Ghoṣa. Both testimonies stand here as they are.",
+   "ru": "Кем Рангадеви пришла в Гауранга Лилу, труды говорят по-разному. Шрила Кави Карнапура называет Гададхару Бхатту. Шрила Дхьяначандра Госвами называет имя Говиндананда Гхоша. Оба свидетельства стоят здесь как есть."
+  }
+ },
+ {
+  "id": "identity-verses",
+  "block": "pairverse",
+  "cites": [
+   "ggd-165",
+   "ggs-263"
+  ]
+ },
+ {
+  "id": "thakura",
+  "block": "say",
+  "chapter": {
+   "en": "Śrīla Bhaktivinoda Ṭhākura",
+   "ru": "Шрила Бхактивинода Тхакур"
+  },
+  "title": {
+   "en": "Love at its furthest limit",
+   "ru": "Према на высшем пределе"
+  },
+  "text": {
+   "en": "In Jaiva-dharma Śrīla Bhaktivinoda Ṭhākura gives the eight principal sakhīs their name and explains it.",
+   "ru": "В «Джайва-дхарме» Шрила Бхактивинода Тхакур называет имя восьми главных сакхи и объясняет его."
+  }
+ },
+ {
+  "id": "thakura-verse",
+  "block": "verse",
+  "cite": "jd-33"
+ },
+ {
+  "id": "song",
+  "block": "word",
+  "quiet": true,
+  "text": {
+   "en": "The song Śrī Śrī Rūpānuga-bhajana-darpaṇa names Raṅgadevī among the eight parama-preṣṭha-sakhīs who serve Rādhā-Kṛṣṇa with one mind.",
+   "ru": "Песня «Шри Шри Рупануга-бхаджана-дарпана» называет Рангадеви среди восьми парама-прештха-сакхи, которые служат Радха-Кришне единым умом."
+  },
+  "who": {
+   "en": "Śrīla Bhaktivinoda Ṭhākura, Gītamālā, 1893, song 29",
+   "ru": "Шрила Бхактивинода Тхакур, «Гитамала», 1893 год, песня 29"
+  }
+ },
+ {
+  "id": "dhama",
+  "block": "say",
+  "chapter": {
+   "en": "Mahābhāva Dhāma",
+   "ru": "Махабхава Дхама"
+  },
+  "title": {
+   "en": "In Mahābhāva Dhāma",
+   "ru": "В Махабхава Дхаме"
+  },
+  "text": {
+   "en": "In Mahābhāva Dhāma Raṅgadevī is named among the heroes of the Līlā of Śrīmatī Rādhārāṇī and Śrī Kṛṣṇa, together with Lalitā, Viśākhā, Campakalatā, Indulekhā, Citrā, Tuṅgavidyā and Sudevī.",
+   "ru": "В Махабхава Дхаме Рангадеви названа среди героев Лилы Шримати Радхарани и Шри Кришны, вместе с Лалитой, Вишакхой, Чампакалатой, Индулекхой, Читрой, Тунгавидьей и Судеви."
+  }
+ }
+]

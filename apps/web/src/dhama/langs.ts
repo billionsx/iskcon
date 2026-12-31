@@ -99,7 +99,7 @@ const EARLY: readonly string[] = ["parampara-chronology", "s-class"];
 export const indic = (l: AnyLang): boolean => l === "hi" || l === "bn";
 
 /** Адреса, которых на хинди и бенгали ещё нет: целиком («disciples») или вместе со всем, что внутри («prabhupada-books/»). «*» закрывает всё. */
-const LATER = ["prabhupada-books/", "acharya-books/"] as const;
+const LATER = ["prabhupada-books/", "acharya-books/", "rangadevi-sakhi"] as const;
 /** Открыто раньше раздела, в котором стоит: полки ещё закрыты, а страницы трудов двух ачарьев уже есть. */
 const READY = ["acharya-books/works"] as const;
 /** Полки открыты, а книги на них ещё по-английски: их адреса внутри полки закрыты (library/shelf.build.ts). */

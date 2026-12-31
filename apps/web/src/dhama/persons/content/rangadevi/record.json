@@ -1,0 +1,43 @@
+{
+ "id": "rangadevi",
+ "status": "hidden",
+ "slug": "rangadevi-sakhi",
+ "aliases": [
+  "ranga-devi-sakhi",
+  "rangadevi-gopi",
+  "sri-rangadevi"
+ ],
+ "aliasesRu": [
+  "Рангадеви-сакхи",
+  "Рангадеви-гопи",
+  "Шри Рангадеви"
+ ],
+ "library": [
+  "rangadevi",
+  "sudevi",
+  "radharani",
+  "gadadhara-bhatta",
+  "radha-krishna-ganoddesa-dipika",
+  "ujjvala-nilamani",
+  "ggd",
+  "stavavali",
+  "jaiva-dharma"
+ ],
+ "name": {
+  "en": "Raṅgadevī",
+  "ru": "Рангадеви"
+ },
+ "short": {
+  "en": "Raṅgadevī",
+  "ru": "Рангадеви"
+ },
+ "title": {
+  "en": "Raṅgadevī. Mahābhāva Dhāma",
+  "ru": "Рангадеви. Махабхава Дхама"
+ },
+ "description": {
+  "en": "Raṅgadevī, the seventh of the eight principal sakhīs of Śrīmatī Rādhārāṇī: what Śrīla Rūpa Gosvāmī and the ācāryas say of her, verse by verse.",
+  "ru": "Рангадеви, седьмая из восьми главных сакхи Шримати Радхарани: что говорят о ней Шрила Рупа Госвами и ачарьи, стих за стихом."
+ },
+ "share": ""
+}

@@ -1,0 +1,3 @@
+/* Первый экран страницы Рангадеви (rangadevi.ts): имя и слово о странице, без снимка. Размеры букв и отступы: ../../standard.css и ../persona.css. */
+.rd-name { padding: var(--gap) var(--side) var(--pad); animation: rise-in .9s .1s var(--soft) both; }
+@media (min-width: 735px) { .rd-name { text-align: center; } .rd-name .intro { margin-inline: auto; } }
