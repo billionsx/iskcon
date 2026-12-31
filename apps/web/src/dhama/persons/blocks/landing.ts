@@ -48,5 +48,5 @@ export const blocks: Record<string, Block> = {
   /** Святой день: дата этого года крупно, под ней титхи. */
   "pl-day": (c, s) => { const o = s.own as Record<string, Words>; return `<div class="wrap"><div class="pl-mid rise"><p class="date">${w(c, s.chapter)}</p><h2 class="pl-hide">${w(c, s.title)}</h2><p class="pl-date">${w(c, o.date)}</p><p class="tale">${w(c, s.title)}</p><p class="lead">${w(c, o.tithi)}</p><p class="pl-note">${w(c, o.note)}</p></div></div>`; },
   /** В Махабхава Дхаме: образ и место личности среди других. */
-  "pl-dhama": (c, s) => `<div class="pl-in"><figure class="rise">${picture(c, s.media!, "(max-width: 734px) 70vw, 372px")}</figure><div class="rise"><p class="date">${w(c, s.chapter)}</p><h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p><p class="pl-door"><a class="pill quiet" href="${esc(go(c, String(s.own?.href)))}">${w(c, s.own?.go as Words)}</a></p></div></div>`,
+  "pl-dhama": (c, s) => `<div class="pl-in"><figure class="rise">${picture(c, s.media!, "(max-width: 734px) 248px, 372px")}</figure><div class="rise"><p class="date">${w(c, s.chapter)}</p><h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p><p class="pl-door"><a class="pill quiet" href="${esc(go(c, String(s.own?.href)))}">${w(c, s.own?.go as Words)}</a></p></div></div>`,
 };
