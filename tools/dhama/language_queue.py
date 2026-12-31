@@ -40,5 +40,5 @@ if __name__=='__main__':
         w=csv.writer(f,delimiter='\t',lineterminator='\n')
         w.writerow(['path','check','listed','needed'])
         for path,(kind,listed) in sorted(m.items()):
-            w.writerow([path,kind,','.join(l for l in LANGS if l in listed),','.join(l for l in LANGS if l not in listed)])
+            w.writerow([path,kind,','.join(l for l in LANGS if l in listed),','.join(l for l in LANGS if l not in listed) or 'none'])
     print(len(m),'paths,',sum(len(x[1]) for x in m.values()),'listed variants')
