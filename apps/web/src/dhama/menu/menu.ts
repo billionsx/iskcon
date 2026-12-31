@@ -14,7 +14,11 @@
  * единого сайта mahabhava.com через удобную навигацию в точности apple.com».
  */
 import { DHAMA_NAME, DHAMA_PARTS, SECTIONS, SITE_ORDER, SITE_PAGES, pagesOf, sectionOf, type Section, type SitePage } from "../pages";
-import { LANGS, LANG_LIST, at, isOpen, langsOf, say, type Lang, type Pair, near as nearest } from "../langs";
+import { ALL_LANGS, at as siteAt, isMore, isOpen, say, tongueOf, tonguesOf, type AnyLang, type Pair, near as nearest } from "../langs";
+
+type Lang = AnyLang;
+/** Адрес страницы; с новых языков (../langs.ts, MORE) на страницу, которой на них ещё нет, ведёт английская. */
+const at = (l: Lang, slug = "", hash = ""): string => (isMore(l) && !isOpen(l, slug) ? siteAt("en", slug, hash) : siteAt(l, slug, hash));
 
 export type { Pair };
 export interface Link { label: string; href: string; to?: string; hash?: string }
@@ -28,7 +32,7 @@ const v = (en: string, ru: string, fx: string): Chapter => ({ name: [en, ru], t:
 export const CHAPTERS: readonly (readonly Chapter[])[] = [
   [b("The creeper of bhakti", "Лиана бхакти", "path"), v("Two oceans of divine love", "Два океана любви к Богу", "oceans"), v("The lotus of Navadvīpa", "Лотос Навадвипы", "lotuses")],
   [v("Kṛṣṇa’s līlā is happening now", "Кришна Лила прямо сейчас", "wait"), v("The hidden līlā of Kṛṣṇa", "Скрытая Лила Кришны", "hidden"), b("To whom He foretold His coming", "Кому Он открыл Свой приход", "heard"), b("Companions from Goloka", "Спутники из Голоки", "aside")],
-  [b("The paramparā and the waves", "Парампара и волны", "tide"), b("Rādhā-Dāmodara", "Радха Дамодар", "tale"), b("The unprecedented wave", "Беспрецедентная волна", "wave"), v("Prema in the form of a seed", "Према в форме семени", "seed"), b("Ācārya Śiromaṇi", "Ачарья Широмани", "prophecy"), v("The garland of holy names", "Гирлянда святых имён", "garland")],
+  [b("The paramparā and the waves", "Парампара и волны", "tide"), b("The chronology of the paramparā", "Хронология Парампары", "chrono"), b("Rādhā-Dāmodara", "Радха Дамодар", "tale"), b("The unprecedented wave", "Беспрецедентная волна", "wave"), v("Prema in the form of a seed", "Према в форме семени", "seed"), b("Ācārya Śiromaṇi", "Ачарья Широмани", "prophecy"), v("The garland of holy names", "Гирлянда святых имён", "garland")],
   [b("The seven purposes of ISKCON", "Семь целей ИСККОН", "aims"), v("Our beloved spiritual master", "Возлюбленный духовный учитель", "lamps"), b("The story of the manifestation", "История проявления", "chapter", "История проявления"), b("The main Deities", "Главные Божества", "chapter", "В июне 2017"), v("The nitya-rūpa of Govardhana", "Нитья-рупа Говардхана", "hill"), v("Signs of the golden age", "Знаки золотого века", "dawn")],
   [b("The companions of Gaurāṅga Mahāprabhu", "Спутники Гауранги Махапрабху", "chapter", "Спутники Гауранги"), v("The Lord’s expansions and energies", "Экспансии Господа и Его энергии", "candles"), b("The personalities of Mahābhāva Dhāma", "Личности Махабхава Дхамы", "rail", "Личности Махабхава Дхамы"), b("There is nothing else like it in the world", "Такого в мире больше нет", "chapter", "Такого в мире больше нет"), b("Vraja and Māyāpur", "Врадж и Маяпур", "road"), b("Guests of Mahābhāva Dhāma", "Гости Махабхава Дхамы", "guests")],
   [v("The holy name", "Святое имя", "name"), b("The six forms of Kṛṣṇa", "Шесть форм Кришны", "forms"), v("The journey of the soul", "Путешествие души", "journey"), v("Goloka Dhāma", "Голока Дхама", "goloka")],
@@ -72,9 +76,9 @@ export interface Menu {
 }
 
 /** Языки этой страницы и её адреса на них. */
-const tongues = (m: Menu): [Lang, string][] => (m.tongues ? LANG_LIST.filter((x) => m.tongues![x]) : langsOf(m.here)).map((x) => [x, m.tongues?.[x] ?? at(x, m.here)]);
+const tongues = (m: Menu): [Lang, string][] => (m.tongues ? ALL_LANGS.filter((x) => m.tongues![x]) : tonguesOf(m.here)).map((x) => [x, m.tongues?.[x] ?? siteAt(x, m.here)]);
 /** Открыта ли страница или раздел на языке меню: ссылка на страницу, которой на нём ещё нет, не ставится. */
-const has = (l: Lang) => (x: { slug: string }) => isOpen(l, x.slug);
+const has = (l: Lang) => (x: { slug: string }) => isOpen(isMore(l) ? "en" : l, x.slug);
 const SHOWN = (l: Lang) => SECTIONS.filter(has(l)), pagesIn = (l: Lang, id: string) => pagesOf(id).filter(has(l)), PAGES = (l: Lang) => SITE_PAGES.filter(has(l)), ORDER = (l: Lang) => SITE_ORDER.filter(has(l));
 const a = (x: Link, cls = "") => `<a${cls ? ` class="${cls}"` : ""} href="${esc(x.href)}"${x.to === undefined ? "" : ` data-to="${esc(x.to)}" data-hash="${esc(x.hash ?? "")}"`}>${glue(x.label)}</a>`;
 const place = (l: Lang, slug: string, label: string, hash = ""): Link => ({ label, href: at(l, slug, hash), to: slug, hash });
@@ -109,11 +113,11 @@ export function globalBar(m: Menu): string {
       + (small.length > 2 ? g(1, ...small[0]) + `<div class="gn-stack">${small.slice(1).map(([head, list], n) => g(n + 2, head, list)).join("")}</div>` : small.map(([head, list], n) => g(n + 1, head, list)).join("")) + `</div></div></li>`;
   };
   /* язык: у Apple справа в строке стоят знаки, и под знаком раскрывается такой же лист. На iPhone и iPad тот же лист открывает знак в строке */
-  const sections = SHOWN(l), tongue = `<li class="gn-item gn-tongues" style="--i:${sections.length}"><button type="button" class="gn-top" aria-label="${esc(`${u("lang")}: ${LANGS[l].label}`)}">${GLOBE}<b>${u("lang")}</b><span class="gn-go" aria-hidden="true">${RIGHT}</span></button><button type="button" class="gn-more" aria-expanded="false" aria-label="${esc(`${u("open")}: ${u("lang")}`)}">${DOWN}</button>`
-    + `<div class="gn-panel" role="group" aria-label="${u("lang")}"><div class="gn-cols"><section style="--g:0"><h3 style="--i:0">${u("lang")}</h3><ul class="gn-big">${tongues(m).map(([x, href], n) => `<li style="--i:${n + 1}"><a class="gn-tongue" href="${esc(href)}" hreflang="${LANGS[x].tag}" lang="${LANGS[x].tag}"${x === l ? ` aria-current="true"` : ""}>${LANGS[x].label}</a></li>`).join("")}</ul></section></div></div></li>`;
+  const sections = SHOWN(l), tongue = `<li class="gn-item gn-tongues" style="--i:${sections.length}"><button type="button" class="gn-top" aria-label="${esc(`${u("lang")}: ${tongueOf(l).label}`)}">${GLOBE}<b>${u("lang")}</b><span class="gn-go" aria-hidden="true">${RIGHT}</span></button><button type="button" class="gn-more" aria-expanded="false" aria-label="${esc(`${u("open")}: ${u("lang")}`)}">${DOWN}</button>`
+    + `<div class="gn-panel" role="group" aria-label="${u("lang")}"><div class="gn-cols"><section style="--g:0"><h3 style="--i:0">${u("lang")}</h3><ul class="gn-big">${tongues(m).map(([x, href], n) => `<li style="--i:${n + 1}"><a class="gn-tongue" href="${esc(href)}" hreflang="${tongueOf(x).tag}" lang="${tongueOf(x).tag}"${x === l ? ` aria-current="true"` : ""}>${tongueOf(x).label}</a></li>`).join("")}</ul></section></div></div></li>`;
   return `<header class="gn${m.light ? " lit" : ""}"><div class="gn-bar">${m.back ? `<button type="button" class="gn-exit" aria-label="${u("back")}">${LEFT}</button>` : ""}<a class="gn-mark" href="${at(l, "")}" data-to="" data-hash="" aria-label="ISKCON ${DHAMA_NAME}: ${u("home")}"><i></i></a><button type="button" class="gn-back" aria-label="${u("back")}">${LEFT}</button>`
     + `<nav class="gn-nav" aria-label="${u("parts")}"><ul class="gn-list">${sections.map(item).join("")}${tongue}</ul></nav>`
-    + `<button type="button" class="gn-lang" aria-label="${esc(`${u("lang")}: ${LANGS[l].label}`)}">${GLOBE}</button><button type="button" class="gn-burger" aria-expanded="false" data-open="${u("menu")}" data-close="${u("close")}" aria-label="${u("menu")}"><i></i><i></i></button></div><div class="gn-sheet" aria-hidden="true"></div><div class="gn-veil" aria-hidden="true"></div></header>`;
+    + `<button type="button" class="gn-lang" aria-label="${esc(`${u("lang")}: ${tongueOf(l).label}`)}">${GLOBE}</button><button type="button" class="gn-burger" aria-expanded="false" data-open="${u("menu")}" data-close="${u("close")}" aria-label="${u("menu")}"><i></i><i></i></button></div><div class="gn-sheet" aria-hidden="true"></div><div class="gn-veil" aria-hidden="true"></div></header>`;
 }
 
 /** Куда ведёт «Далее»: на следующую страницу по порядку чтения, с последней — к началу. */
@@ -157,11 +161,11 @@ export function footBar(m: Menu, notes = ""): string {
   const { l } = m, u = (k: keyof typeof UI) => say(l, UI[k]), own = sectionOf(m.here), top = !own || own.slug === m.here, mine = top ? undefined : SITE_PAGES.find((x) => x.slug === m.here), name = (mine && say(l, mine.name)) ?? m.title ?? (own && say(l, own.name)) ?? m.name ?? say(l, HOME);
   const out = ([label, href]: readonly [string, string]) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
   const block = (n: number, head: string, list: string[]) => `<section style="--n:${n}"><h3><button type="button" aria-expanded="false" aria-controls="gf-${n}">${head}${TURN}</button><span>${head}</span></h3><ul id="gf-${n}">${list.map((x) => `<li>${x}</li>`).join("")}</ul></section>`;
-  /* раздел указателя: его страница, все страницы внутри него, главы */
-  const part = (j: number) => { const s = SECTIONS[j]; return !has(l)(s) ? "" : block(j + 1, glue(say(l, s.name)), [link(l, s.slug, s.title, s.spa), ...PAGES(l).filter((p) => p.under === s.id).map(page(l)), ...chapters(l, j)].map((x) => a(x))); }, N = SECTIONS.length;
+  /* раздел указателя: его страница, все страницы внутри него, главы; глава с именем страницы второй раз не стоит */
+  const part = (j: number) => { const s = SECTIONS[j], own = PAGES(l).filter((p) => p.under === s.id).map(page(l)); return !has(l)(s) ? "" : block(j + 1, glue(say(l, s.name)), [link(l, s.slug, s.title, s.spa), ...own, ...chapters(l, j).filter((x) => !own.some((y) => y.label === x.label))].map((x) => a(x))); }, N = SECTIONS.length;
   const news = block(N + 1, u("feed"), feed(l).slice(0, 1).map((x) => a(x))), [insta, tele] = SOCIAL.map(([head, list], j) => block(N + 2 + j, head, list.map(out)));
   const crumb = own && !top ? `<a class="gf-up" href="${open(l, own.slug)}"${own.spa ? ` data-to="${own.slug}" data-hash=""` : ""}>${glue(say(l, own.name))}</a>${STEP}` : "";
-  const tongue = ([x, href]: [Lang, string]) => (x === l ? `<span lang="${LANGS[x].tag}">${LANGS[x].label}</span>` : `<a class="gf-tongue" href="${esc(href)}" hreflang="${LANGS[x].tag}" lang="${LANGS[x].tag}">${LANGS[x].label}</a>`);
+  const tongue = ([x, href]: [Lang, string]) => (x === l ? `<span lang="${tongueOf(x).tag}">${tongueOf(x).label}</span>` : `<a class="gf-tongue" href="${esc(href)}" hreflang="${tongueOf(x).tag}" lang="${tongueOf(x).tag}">${tongueOf(x).label}</a>`);
   return `<footer class="gf${m.light ? " lit" : ""}"${m.light ? " data-light" : ""}><div class="gf-in">${notes ? `<div class="gf-notes">${notes}</div>` : ""}`
     + `<nav class="gf-path" aria-label="${esc(name)}"><a class="gf-home" href="${at(l, "")}" data-to="" data-hash="" aria-label="ISKCON ${DHAMA_NAME}: ${u("home")}"><i></i></a>${STEP}${crumb}<span aria-current="page">${glue(name)}</span></nav>`
     + `<nav class="gf-map" aria-label="${u("parts")}">${[part(0) + part(1), part(2) + news, part(3) + part(7), part(4) + insta, part(5) + part(6) + tele].map((x) => `<div>${x}</div>`).join("")}</nav>`

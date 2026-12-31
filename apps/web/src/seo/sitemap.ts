@@ -3,9 +3,9 @@
  * В карту идут только открытые страницы (policy.ts) и только языки, на которых страница есть.
  */
 import { ROUTES, SITE_HOST, url as canonicalUrl } from "../routes";
-import { DHAMA_SLUGS } from "../dhama/pages";
+import { CHRONO, DHAMA_SLUGS } from "../dhama/pages";
 import { HEADS } from "../dhama/persons/heads";
-import { LANGS, at as addressOf, langsOf } from "../dhama/langs";
+import { at as addressOf, tongueOf, tonguesOf } from "../dhama/langs";
 import { textBooks, textMap } from "../library/seo";
 import { WORKS, worksAt } from "../library/acharya/works";
 import { libraryBooks } from "../library/server";
@@ -15,12 +15,12 @@ type Store = Parameters<typeof textMap>[1];
 
 /** Одна страница на всех её языках: тег языка → адрес. */
 export type Twins = Record<string, string>;
-const each = (slug: string): Twins => Object.fromEntries(langsOf(slug).map((l) => [LANGS[l].tag, addressOf(l, slug)]));   // языки, на которых страница открыта: src/dhama/langs.ts
+const each = (slug: string): Twins => Object.fromEntries(tonguesOf(slug).map((l) => [tongueOf(l).tag, addressOf(l, slug)]));   // языки, на которых страница открыта: src/dhama/langs.ts
 
 export const MAPS: Record<string, () => Twins[]> = {
   pages: () => [
     each(""), ...DHAMA_SLUGS.map(each), ...HEADS.filter((h) => h.status === "live").map((h) => each(h.slug)),
-    each("disciples"), each("gauranga-book"), each("gauranga-book/read"),
+    each("disciples"), each(CHRONO), each("gauranga-book"), each("gauranga-book/read"),
   ],
   books: () => libraryBooks(),
   works: () => [each("acharya-books/works"), ...WORKS.map((w) => each(`acharya-books/works/${w.id}`)).filter((x) => worksAt(x.en)?.page?.open)],
