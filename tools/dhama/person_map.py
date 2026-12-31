@@ -25,11 +25,34 @@ def clip(ring, closed):
     return [c for c in out if len(c) > 2]
 
 path = lambda pts, close: "M" + "L".join(f"{x:g} {y:g}" for x, y in pts) + ("Z" if close else "")
+
+def cut(ring):
+    """Суша режется по рамке честно (Сазерленд — Ходжман): берег остаётся берегом, а не хордой через море."""
+    pts = [tuple(p[:2]) for p in ring]
+    for axis, lim, keep in ((0, W, 1), (0, E, -1), (1, S, 1), (1, N, -1)):
+        inside = lambda p: (p[axis] - lim) * keep >= 0
+        def meet(a, b): t = (lim - a[axis]) / (b[axis] - a[axis]); return (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]))
+        out = []
+        for i, q in enumerate(pts):
+            pr = pts[i - 1]
+            if inside(q):
+                if not inside(pr): out.append(meet(pr, q))
+                out.append(q)
+            elif inside(pr): out.append(meet(pr, q))
+        pts = out
+        if not pts: return []
+    res, last = [], None
+    for lon, lat in pts:
+        q = xy(lon, lat)
+        if last is None or abs(q[0] - last[0]) + abs(q[1] - last[1]) > .6: res.append(q); last = q
+    return res if len(res) > 2 else []
+
 land = []
 for f in json.load(open(NE / "ne_10m_land.geojson"))["features"]:
     g = f["geometry"]; polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
     for poly in polys:
-        for part in clip(poly[0], True): land.append(path(part, True))
+        part = cut(poly[0])
+        if part: land.append(path(part, True))
 water = []
 for f in json.load(open(NE / "ne_10m_rivers_lake_centerlines.geojson"))["features"]:
     name = (f["properties"].get("name") or "").lower()
