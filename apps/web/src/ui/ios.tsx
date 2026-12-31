@@ -485,12 +485,19 @@ export function SearchField({ value, onChange, placeholder, inputRef, onKeyDown,
         }} />
       {value && onClear && (
         <button type="button" aria-label={tx("Очистить")} onClick={onClear}
-          style={{ flexShrink: 0, display: "grid", placeItems: "center", width: 18, height: 18, padding: 0,
-            border: "none", borderRadius: "50%", background: "var(--color-label-3)",
+          // Круг остаётся 18 и на прежнем месте; 44 точки принадлежат кнопке,
+          // не накладываются на поле ввода. Половина разницы уходит в правую врезку.
+          style={{ flexShrink: 0, display: "grid", placeItems: "center",
+            width: "var(--control-circle)", height: "var(--control-circle)",
+            marginInlineEnd: "calc(9px - var(--control-circle) / 2)", padding: 0,
+            border: "none", borderRadius: 0, background: "transparent",
             color: "var(--color-card)", cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>
-          <svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden>
-            <path d="M1.6 1.6l6.8 6.8M8.4 1.6l-6.8 6.8" stroke="currentColor" strokeWidth="1.33" strokeLinecap="round" />
-          </svg>
+          <span aria-hidden style={{ display: "grid", placeItems: "center", width: 18, height: 18,
+            borderRadius: "50%", background: "var(--color-label-3)" }}>
+            <svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden>
+              <path d="M1.6 1.6l6.8 6.8M8.4 1.6l-6.8 6.8" stroke="currentColor" strokeWidth="1.33" strokeLinecap="round" />
+            </svg>
+          </span>
         </button>
       )}
     </div>
