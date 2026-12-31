@@ -92,7 +92,8 @@
 /* ── связи ── */
 .pl-ties { list-style: none; margin: 56px auto 0; padding: 0; max-width: 1260px; display: grid; gap: 20px; }
 .pl-ties li { min-width: 0; background: var(--ground-2); border-radius: var(--r); padding: 28px; display: flex; flex-direction: column; }
-.pl-ties b { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); margin-top: 8px; text-wrap: balance; }
+.pl-ties b { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); margin-top: 8px; text-wrap: balance; overflow-wrap: anywhere; }
+.pl-ties li:first-child b { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
 .pl-ties b + p { font-family: var(--scripture); font-style: italic; font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); margin-top: 14px; text-wrap: pretty; }
 .pl-ties .pl-ref { margin-top: auto; padding-top: 20px; }
 @media (min-width: 735px) { .pl-ties { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pl-ties li:first-child { grid-column: 1 / -1; } }
@@ -100,7 +101,8 @@
 
 /* ── в двух лилах: два имени сходятся ── */
 .b-pl-two { overflow: clip; }
-.pl-pair { display: grid; gap: 28px; margin-top: 8px; }
+.pl-pair { display: grid; gap: 28px; margin-top: 16px; }
+@media (min-width: 735px) and (max-width: 1068px) { .pl-pair { text-align: center; } }
 .pl-pair span { display: block; font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); margin-bottom: 6px; }
 .pl-pair b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); text-wrap: balance; }
 @media (min-width: 1069px) { .pl-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 6vw, 96px); max-width: 1060px; margin-inline: auto; } .pl-a { text-align: right; } .pl-b { text-align: left; } }
