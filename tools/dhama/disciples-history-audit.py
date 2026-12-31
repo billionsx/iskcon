@@ -25,9 +25,10 @@ def main():
     sp=read(ROOT/'apps/web/src/dhama/disciples/disciples.json')
     bst=read(ROOT/'apps/web/src/dhama/persons/content/bhaktisiddhanta/disciples.json')
     d=read(REG);errors=[]
+    schema=read(REG.parent/'schema.json') if (REG.parent/'schema.json').exists() else read(folder/'schema.json')
+    event_types=set(schema['$defs']['event']['properties']['type']['enum'])
     try:
         import jsonschema
-        schema=read(REG.parent/'schema.json') if (REG.parent/'schema.json').exists() else read(folder/'schema.json')
         jsonschema.Draft202012Validator(schema,format_checker=jsonschema.FormatChecker()).validate(d)
     except ImportError:pass
     except Exception as exc: errors.append('JSON schema: '+str(exc).splitlines()[0])
@@ -70,6 +71,7 @@ def main():
         profile=p['profile']
         for e in p['events']:
             eid=e['id'];need(eid not in event_ids,eid+' — повтор события');event_ids.add(eid)
+            need(e['type'] in event_types,eid+' — неизвестный вид события')
             linked(e['sources'],eid)
             dt=e['date'];need(date_ok(dt),eid+' — дата/точность не совпадают')
             if dt['precision']=='conflict':
@@ -82,8 +84,6 @@ def main():
             if e['type'].startswith('initiation-') or e['type']=='sannyasa-received':
                 need(bool(e.get('guru')) and bool(e.get('method')),eid+' — учитель/способ должны быть явно указаны или неизвестны')
                 need(dt['role']!='letter_written',eid+' — письмо не обряд')
-            if e['type']=='sannyasa-left':
-                need(len(e['sources'])>=2 or any(refs.get(k,{}).get('kind') in ('primary_document','first_person_recollection') for k in e['sources']),eid+' — требуется прямое свидетельство или два источника')
             for c in e.get('dateClaims',[]):linked(c['sources'],eid+' — альтернативная дата')
             if d.get('stage')=='reviewed-public':
                 need(set(e['summary'])=={'en','ru','hi','bn'},eid+' — нет всех четырёх языков')

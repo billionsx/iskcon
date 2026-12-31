@@ -156,16 +156,6 @@
       "title": "Śrīla Prabhupāda: Sannyāsa initiation lecture, Los Angeles, 27 May 1972",
       "url": "https://prabhupadabooks.com/classes/initiations/at_sannyasa_initiation/los_angeles/may/27/1972",
       "kind": "primary_transcript"
-    },
-    "rp-1974-06-08": {
-      "title": "Śrīla Prabhupāda: Letter to Rūpānuga, Paris, 8 June 1974",
-      "url": "https://vedabase.io/en/library/letters/letter-to-rupanuga-49/",
-      "kind": "primary_letter"
-    },
-    "rp-damodara-1974-06-08": {
-      "title": "Śrīla Prabhupāda: Letter to Dāmodara, Paris, 8 June 1974",
-      "url": "https://vedabase.io/en/library/letters/letter-to-damodara-29/",
-      "kind": "primary_letter"
     }
   },
   "people": [
@@ -4928,27 +4918,6 @@
               "ru": "Лос-Анджелес"
             }
           ]
-        },
-        {
-          "id": "rp-left",
-          "type": "sannyasa-left",
-          "date": {
-            "value": "1974-06-08",
-            "precision": "day",
-            "role": "source_date"
-          },
-          "sources": [
-            "rp-1974-06-08",
-            "rp-damodara-1974-06-08",
-            "rp-obituary"
-          ],
-          "status": "documented",
-          "summary": {
-            "en": "By 8 June 1974 he had resumed householder life. Śrīla Prabhupāda’s letters directed him to continue preaching and serving in that āśrama. The precise transition day is not established.",
-            "ru": "К 8 июня 1974 года вернулся к семейному ашраму. В письмах Шрила Прабхупада наставил его продолжать проповедь и служение в этом ашраме. Точный день перехода не установлен.",
-            "hi": "8 जून 1974 तक गृहस्थ आश्रम में लौट आए थे। श्रील प्रभुपाद ने पत्रों में उसी आश्रम में प्रचार और सेवा जारी रखने का निर्देश दिया। परिवर्तन का ठीक दिन ज्ञात नहीं है।",
-            "bn": "৮ জুন ১৯৭৪-এর মধ্যে গৃহস্থ আশ্রমে ফিরে এসেছিলেন। শ্রীল প্রভুপাদ চিঠিতে সেই আশ্রমে প্রচার ও সেবা চালিয়ে যাওয়ার নির্দেশ দেন। পরিবর্তনের সঠিক দিন জানা যায়নি।"
-          }
         },
         {
           "id": "rp-death",
