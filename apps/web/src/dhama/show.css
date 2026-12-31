@@ -249,6 +249,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .mds-words span { color: inherit; } .mds-path li { opacity: 1; }
+  .mds-hero-pin picture, .mds-sheet[open], .mds-sheet[open]::backdrop, .mds-view { animation: none !important; }
   .mds-hero-img { transform: none; animation: none; } .mds-hero h1, .mds-hero-slogan, .mds-hero-lead, .mds-hero .mds-eyebrow { animation: none; }
 }
 
