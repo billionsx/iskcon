@@ -4,6 +4,11 @@
 view — скачать все в полном размере, сложить уменьшенные копии листами и размеры: выбрать, что встанет в презентацию.
 put папка/имя@ширина=адрес … — WebP нужной ширины; put имя=адрес … — положить выбранные оригиналы в своё хранилище (/media/site/…), без ссылок на чужой сервер.
 """
+if __package__:
+    from .source_http import read_source
+else:
+    from source_http import read_source
+
 import io, json, re, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -17,7 +22,10 @@ def grab(u):
         import subprocess; src, sec = u[6:].split(","); return subprocess.run(["ffmpeg", "-v", "error", "-ss", sec, "-i", "https://mahabhava.com" + src, "-frames:v", "1", "-f", "image2pipe", "-c:v", "png", "-"], capture_output=True).stdout or None
     if u.startswith("/media/"): u = "https://mahabhava.com" + u
     try:
-        with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=90) as r: return r.read()
+        raw = read_source(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=90, operation="Фото главной")
+        return raw
+    except urllib.error.HTTPError:
+        return None
     except Exception as e:
         print("::warning::", u, e); return None
 
