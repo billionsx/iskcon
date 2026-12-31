@@ -4,6 +4,7 @@
  */
 import { LANG, tx } from "../i18n";
 import acharya from "./acharya/catalog.json";
+import about from "./about/catalog.json";
 import { authorOf, facts, ready } from "./shell";
 
 const EN = LANG === "en";
@@ -45,7 +46,7 @@ const PATH: [year: string, en: string, ru: string][] = [
   ["1977", "Departed from this world in Vṛndāvana at the age of 81.", "Оставил этот мир во Вриндаване в возрасте 81 года."],
 ];
 export function Author({ work }: { work: string }) {
-  const f = facts(work), [name, ...rest] = authorOf(f).split(", "), path = f?.by ? (acharya.paths as unknown as Record<string, typeof PATH>)[f.by] : PATH;
+  const f = facts(work), [name, ...rest] = authorOf(f).split(", "), path = f?.by ? (({ ...acharya.paths, ...about.paths } as unknown as Record<string, typeof PATH>)[f.by] ?? []) : PATH;
   return (
     <div className="lib-about">
       <p className="lib-lead">{name}</p>

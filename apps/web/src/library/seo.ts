@@ -5,6 +5,7 @@
  * Берут worker.ts (fillLibrary) и карта сайта (textMap).
  */
 import acharya from "./acharya/catalog.json";
+import about from "./about/catalog.json";
 import { libBase, libSides, placeAt, siteName, type LibBook, type Place, type Side } from "./server";
 import type { Hint } from "../seo/policy";
 
@@ -22,7 +23,7 @@ const UI = {
   /* те же слова, что стоят в заголовке полки */
   author: { en: "Śrīla Prabhupāda", ru: "Шрила Прабхупада" },
 };
-const AUTHORS = (acharya as unknown as { authors: Record<string, Record<Lang, string>> }).authors;
+const AUTHORS = ({ ...acharya.authors, ...about.authors } as Record<string, Record<Lang, string>>);
 export const authorOf = (b: LibBook, l: Lang): string => (b.by ? AUTHORS[b.by] : UI.author)[l];
 
 /* Файлы хранилища вечные: в адресе стоит сборка книги. Держим последние в памяти воркера. */

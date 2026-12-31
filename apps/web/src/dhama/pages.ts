@@ -9,6 +9,7 @@
  * id — знак части и её место на главной (#lineage), slug — адрес её страницы: /lineage по-английски и /ru/lineage по-русски.
  */
 import { isOpen, langAt, noteSlugs, say, type Lang, type Pair } from "./langs";
+import { ABOUT_OPEN } from "../library/about/availability";
 export type { Pair };
 /** name — имя в меню, строке страницы и подвале. Семь имён утверждены владельцем 29.12.2026: «Да, ставь названия». */
 export interface DhamaPart { id: string; slug: string; label: string; name: Pair; title: Pair; say: Pair; image: string }
@@ -75,6 +76,7 @@ export const SITE_PAGES: readonly SitePage[] = [
   { slug: "prabhupada-books/favorites", under: "books", name: ["Favorites", "Избранное"], minor: true },
   { slug: "prabhupada-books/notes", under: "books", name: ["Notes", "Заметки"], minor: true },
   { slug: "acharya-books", under: "books", name: ["Books by Śrīla Bhaktivinoda Ṭhākura and Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda", "Книги Шрилы Бхактивиноды Тхакура и Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады"], near: ["lineage"] },
+  ...(ABOUT_OPEN ? [{ slug: "books-about-prabhupada", under: "books", name: ["Books about Śrīla Prabhupāda", "Книги о Шриле Прабхупаде"] as Pair, near: ["lineage"] }] : []),
   { slug: "acharya-books/works", under: "books", name: ["All works of the acharyas", "Все труды ачарьев"], near: ["lineage"], minor: true },
 ];
 export const sitePage = (slug: string): SitePage | undefined => SITE_PAGES.find((x) => x.slug === slug);

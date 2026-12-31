@@ -1,0 +1,45 @@
+{
+ "name": {
+  "en": "Books about Śrīla Prabhupāda",
+  "ru": "Книги о Шриле Прабхупаде"
+ },
+ "authors": {
+  "sdg": {
+   "en": "Satsvarūpa dāsa Goswami",
+   "ru": "Сатсварупа дас Госвами"
+  }
+ },
+ "paths": {
+  "sdg": []
+ },
+ "groups": [
+  {
+   "id": "lives",
+   "name": {
+    "en": "Biographies",
+    "ru": "Жизнеописания"
+   }
+  }
+ ],
+ "books": [
+  {
+   "id": "spl",
+   "slug": "prabhupada-lilamrita",
+   "group": "lives",
+   "by": "sdg",
+   "title": {
+    "en": "Śrīla Prabhupāda-līlāmṛta",
+    "ru": "Шрила Прабхупада-лиламрита"
+   },
+   "year": {
+    "en": "1980–1983",
+    "ru": "1980–1983"
+   },
+   "about": {
+    "en": "A biography of Śrīla Prabhupāda by Satsvarūpa dāsa Goswami, arranged in two volumes in the online edition.",
+    "ru": "Биография Шрилы Прабхупады, написанная Сатсварупой дасом Госвами. В онлайн-издании представлена в двух томах."
+   }
+  }
+ ],
+ "waiting": []
+}

@@ -6,6 +6,9 @@ import spCatalog from "./catalog.json";
 import spReady from "./ready.json";
 import acharyaCatalog from "./acharya/catalog.json";
 import acharyaReady from "./acharya/ready.json";
+import aboutCatalog from "./about/catalog.json";
+import { ABOUT_READY as aboutReady } from "./about/availability";
+
 import en from "./en.json";
 import ru from "./ru.json";
 import { LANG, SHELF, baseOf, offBase, type Lang } from "../i18n";
@@ -15,7 +18,8 @@ export interface Facts { id: string; slug: string; group: string; title: Record<
 export interface Ready { rev: string; words: number; verses: number; chapters: number; parts?: number; prose?: number; soon?: number; /** Язык самого текста, если он не язык страницы: подлинник, которому перевода нет. */ in?: Tongue }
 export type Tongue = Lang | "bn" | "sa";
 export const own = SHELF === "acharya";
-const catalog = own ? acharyaCatalog : spCatalog, readyJson = own ? acharyaReady : spReady;
+const about = SHELF === "about";
+const catalog = own ? acharyaCatalog : about ? aboutCatalog : spCatalog, readyJson = own ? acharyaReady : about ? aboutReady : spReady;
 export const GROUPS = catalog.groups as { id: string; name: Record<Lang, string> }[];
 const FACTS = catalog.books as unknown as Facts[];
 const READY = readyJson as unknown as Record<Lang, Record<string, Ready>>;
@@ -44,10 +48,10 @@ export const AUTHOR: Record<Lang, string> = {
   ru: BOOKS.bg.author,
 };
 /** Имена двух ачарьев второй полки. */
-const AUTHORS: Record<string, Record<Lang, string>> = acharyaCatalog.authors;
+const AUTHORS: Record<string, Record<Lang, string>> = { ...acharyaCatalog.authors, ...aboutCatalog.authors };
 export const authorOf = (f: Facts | undefined): string => (f?.by ? AUTHORS[f.by] : AUTHOR)[LANG];
 /** Имя полки: заголовок и название вкладки. */
-export const SHELF_NAME: string = own ? acharyaCatalog.name[LANG] : LANG === "en" ? "Books by Śrīla Prabhupāda" : "Книги Шрилы Прабхупады";
+export const SHELF_NAME: string = own ? acharyaCatalog.name[LANG] : about ? aboutCatalog.name[LANG] : LANG === "en" ? "Books by Śrīla Prabhupāda" : "Книги Шрилы Прабхупады";
 const TONGUE: Record<Tongue, Record<Lang, string>> = { en: { en: "in English", ru: "на английском языке" }, ru: { en: "in Russian", ru: "на русском языке" }, bn: { en: "in Bengali", ru: "на бенгали" }, sa: { en: "in Sanskrit", ru: "на санскрите" } };
 /** Большая книга открывается частями. */
 const SOON: Record<Lang, [string, string]> = { en: ["The remaining parts are coming soon", "The remaining cantos are coming soon"], ru: ["Остальные части готовятся", "Остальные песни готовятся"] };
@@ -78,7 +82,7 @@ function install(): void {
   }
   /* Звук есть только по-русски: записи русской аудиобиблиотеки приложения. */
   /* Новые записи не открываем, пока владелец не ответил о разрешении на них: звучат только те, что уже стояли на сайте 29.12.2026. */
-  for (const k of Object.keys(AUDIO_WORKS)) if (LANG === "en" || !["noi", "iso", "brs"].includes(k)) delete AUDIO_WORKS[k];
+  for (const k of Object.keys(AUDIO_WORKS)) if (about || LANG === "en" || !["noi", "iso", "brs"].includes(k)) delete AUDIO_WORKS[k];
 }
 
 /** Папка книги в хранилище. */
