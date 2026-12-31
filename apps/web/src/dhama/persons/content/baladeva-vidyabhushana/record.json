@@ -1,0 +1,41 @@
+{
+ "id": "baladeva-vidyabhushana",
+ "status": "hidden",
+ "slug": "baladeva-vidyabhusana",
+ "aliases": [
+  "srila-baladeva-vidyabhushana",
+  "baladev-vidyabhushan"
+ ],
+ "aliasesRu": [
+  "Баладева-Видьябхушана",
+  "Шрила-Баладева-Видьябхушана"
+ ],
+ "library": [
+  "baladeva-vidyabhushana"
+ ],
+ "name": {
+  "en": "Śrīla Baladeva Vidyābhūṣaṇa",
+  "ru": "Шрила Баладева Видьябхушана",
+  "hi": "श्रील बलदेव विद्याभूषण",
+  "bn": "শ্রীল বলদেব বিদ্যাভূষণ"
+ },
+ "short": {
+  "en": "Baladeva Vidyābhūṣaṇa",
+  "ru": "Баладева Видьябхушана",
+  "hi": "बलदेव विद्याभूषण",
+  "bn": "বলদেব বিদ্যাভূষণ"
+ },
+ "title": {
+  "en": "Śrīla Baladeva Vidyābhūṣaṇa",
+  "ru": "Шрила Баладева Видьябхушана",
+  "hi": "श्रील बलदेव विद्याभूषण",
+  "bn": "শ্রীল বলদেব বিদ্যাভূষণ"
+ },
+ "description": {
+  "en": "Why Śrīla Prabhupāda dedicated Bhagavad-gītā As It Is to Śrīla Baladeva Vidyābhūṣaṇa, the author of Govinda-bhāṣya.",
+  "ru": "Кому Шрила Прабхупада посвятил «Бхагавад-гиту как она есть» и как в Джайпуре появилась «Говинда-бхашья».",
+  "hi": "श्रील प्रभुपाद ने भगवद्गीता यथारूप किसे समर्पित की और जयपुर में गोविन्दभाष्य की रचना कैसे हुई।",
+  "bn": "শ্রীল প্রভুপাদ কাকে শ্রীমদ্ভগবদ্গীতা যথাযথ উৎসর্গ করেছিলেন আর জয়পুরে কীভাবে গোবিন্দভাষ্য রচিত হয়েছিল।"
+ },
+ "share": "baladeva"
+}

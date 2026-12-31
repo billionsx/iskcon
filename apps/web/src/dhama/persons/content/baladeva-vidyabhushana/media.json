@@ -1,0 +1,17 @@
+{
+ "baladeva": {
+  "kind": "image",
+  "w": 744,
+  "h": 784,
+  "whole": true,
+  "alt": {
+   "en": "Śrīla Baladeva Vidyābhūṣaṇa among rose petals",
+   "ru": "Шрила Баладева Видьябхушана среди лепестков роз",
+   "hi": "गुलाब की पंखुड़ियों के बीच श्रील बलदेव विद्याभूषण",
+   "bn": "গোলাপের পাপড়ির মাঝে শ্রীল বলদেব বিদ্যাভূষণ"
+  },
+  "from": {
+   "at": "apps/web/public/who/baladeva.webp"
+  }
+ }
+}
