@@ -1,0 +1,9 @@
+личности: 
+ru взмахов по 1,2 экрана через лиану: 5
+ru what-is-mahabhava 200 | title Что такое махабхава. Махабхава Дхама | desc Махабхава — высшее проявление экстатической любви. Все ступени бхакти от шраддхи до махабхавы словами «Шри Чайтанья Чаритамриты». | canon https://mahabhava.com/ru/what-is-mahabhava | img https://mahabhava.com/share/what-is-mahabhava.jpg | hreflang 5 | robots  | h1 1 | слов 1426
+карта 2177
+ru vines экранов 2.00 держит 1.00 вся страница 57.4
+ru way экранов 3.60 держит 2.60 вся страница 57.4
+ru lotus экранов 2.94 держит 1.94 вся страница 57.4
+ru what-is-mahabhava экранов 16.6 ширина 390
+ru srila-prabhupada экранов 36.8 ширина 390
