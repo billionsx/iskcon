@@ -1,0 +1,16 @@
+
+══ /ru/history 820 · экранов 35.3 · находок 2 · 50 с
+  снимок мягкий, крупнее нет: 1
+    /vi/ie5VCrZEgUw/sddefault.jpg ×1 | mds-film.mds-reveal > IMG 0.89
+  пустота: 1
+    после «Через Шрилу Прабхупаду милость Гауранги Махапр» ×1 | 469 точек, дальше ««Миссия Господа Чайтаньи —» [снизу mds-open:33; сверху mds-scene.mds-proofs:64 ab.ab-tone.ab-white:120; внутри LI=47 A=47 LI=47 A=47]
+
+══ /companions 820 · экранов 33.5 · находок 1 · 50 с
+  пустота: 1
+    после «ab.ab-tiles > BUTTON» ×1 | 465 точек, дальше «“Simply by remembering the names of all these » [снизу FIGURE:40; сверху mds-scene:92; внутри mds-scene.mds-tight=284 mds-river=284 DIV=57 SPAN=44]
+
+══ /ru/goloka 820 · экранов 33.1 · находок 1 · 44 с
+  пустота: 1
+    после «Комментарий Шрилы Прабхупады» ×1 | 496 точек, дальше ««Слова, дела и отличительные черты того, кто о» [снизу ab.ab-tone.ab-white:120; сверху mds-reveal.in:66; внутри DIV=85 mds-words=85 mds-head=36 SPAN=39]
+
+══ /everyone 820 · экранов 15.6 · находок 0 · 24 с
