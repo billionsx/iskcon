@@ -39,8 +39,12 @@ def get(url, tries=4):
 
 
 def api(host, **q):
-    b = get(f"https://{host}/w/api.php?" + urllib.parse.urlencode({"format": "json", "formatversion": 2, **q})); time.sleep(.5)
-    return json.loads(b) if b else {}
+    for a in range(4):
+        b = get(f"https://{host}/w/api.php?" + urllib.parse.urlencode({"format": "json", "formatversion": 2, **q})); time.sleep(.5 + a * 6)
+        j = json.loads(b) if b else {}
+        if "error" not in j: return j
+        print("::warning::", host, str(j["error"])[:300], flush=True)
+    return {}
 
 
 def every(host, **q):
@@ -197,12 +201,12 @@ def free():
     Image.MAX_IMAGE_PIXELS = None; s3 = vm.s3(); names = ["File:" + n for n in GOOD]; cats, more = set(), set()
     for i in range(0, len(names), 40):
         for p in (api("commons.wikimedia.org", action="query", titles="|".join(names[i:i + 40]), prop="categories", cllimit=500).get("query") or {}).get("pages", []): cats |= {c["title"] for c in p.get("categories", [])}
-    cats = {c for c in cats if re.search("prabhup|bhaktived|hare krishna|iskcon", c, re.I)}; print(cats, flush=True)
+    cats = {c for c in cats if c == "Category:Prabhupada"}; print(cats, flush=True)
     for c in list(cats):
-        for j in every("commons.wikimedia.org", action="query", list="categorymembers", cmtitle=c, cmlimit=500, cmtype="file"): more |= {m["title"] for m in j["query"]["categorymembers"]}
+        for j in every("commons.wikimedia.org", action="query", list="categorymembers", cmtitle=c, cmlimit=500, cmtype="file"): more |= {m["title"] for m in (j.get("query") or {}).get("categorymembers", [])}
     for w in ("Swami Bhaktivedanta and Allen Ginsberg DPLA", "Leider van Hare Krishna beweging op Schiphol"):
         for j in every("commons.wikimedia.org", action="query", list="search", srsearch=w, srnamespace=6, srlimit=100):
-            names += [m["title"] for m in j["query"]["search"] if "DPLA" in m["title"] and "Bhaktivedanta" in m["title"] or "Schiphol" in m["title"] and "Krishna" in m["title"]]
+            names += [m["title"] for m in (j.get("query") or {}).get("search", []) if "DPLA" in m["title"] and "Bhaktivedanta" in m["title"] or "Schiphol" in m["title"] and "Krishna" in m["title"]]
     names = list(dict.fromkeys(names)); out = []
     for i in range(0, len(names), 40):
         j = api("commons.wikimedia.org", action="query", titles="|".join(names[i:i + 40]), prop="imageinfo", iiprop="url|size|sha1|mime|extmetadata", iiurlwidth=2560)
