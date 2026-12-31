@@ -16,14 +16,17 @@ export function authorPage(l: Lang, css: string, js: string) {
   const heading = (i: number) => `<h2 class="t-title" id="${data.nav[i].id}">${txt(data.nav[i].text)}</h2>`;
   const link = (href: string, label: string) => `<a class="out" href="${esc(href)}">${label}<span aria-hidden="true">↗</span></a>`;
   const history = at(l, "history");
-  const people = data.people.map((x,i) => {
+  const people = data.people.map(x => {
     const story = data.company.find(c => c.id === x.id)!;
-    const year = [2009,2010,2014,2014,2014,2025][i];
+    const year = ({ guru: 2008, audarya: 2007, pavana: 2010, vamana: 2014, sulocana: 2014, ananda: 2014, dhanurdhara: 2025 } as Record<string, number>)[x.id];
     return `<li id="person-${x.id}"><h3 class="t-sub">${txt(x.text)}</h3><p>${txt(story.text)}</p>${link(x.id === "dhanurdhara" ? visit : "#y" + year, String(year))}</li>`;
   }).join("");
-  const years = data.years.map(x => {
-    const refs: Record<number, string> = { 2008: channel + "/678", 2009: "#person-guru", 2010: "#person-pavana", 2011: "#book-2011", 2014: "#book-2014", 2016: "#notes", 2017: channel + "/646", 2019: "#person-ananda", 2025: visit };
-    return `<li id="y${x.id}"><a class="t-title2" href="${refs[x.id]}">${x.id}<span aria-hidden="true"> ›</span></a><p>${txt(x.text)}</p></li>`;
+  const years = (data.years as { id: number | string; to?: number; label?: Record<Lang, string>; text: Record<Lang, string> }[]).map(x => {
+    const refs: Record<string, string> = { 2007: "#person-audarya", 2008: channel + "/678", 2009: "#person-guru", 2010: "#person-pavana", 2011: "#book-2011", 2014: "#book-2014", 2016: "#notes", 2017: channel + "/646", 2019: "#person-ananda", 2025: visit };
+    const when = x.label ? txt(x.label) : x.to ? `${x.id}–${x.to}` : String(x.id);
+    // Без источника на странице год стоит словом, не ссылкой.
+    const head = refs[x.id] ? `<a class="t-title2" href="${refs[x.id]}">${when}<span aria-hidden="true"> ›</span></a>` : `<strong class="t-title2">${when}</strong>`;
+    return `<li id="y${x.id}">${head}<p>${txt(x.text)}</p></li>`;
   }).join("");
   const notes = l === "ru" ? articles.map(x => {
     const day = new Date(x.date+"T00:00:00Z").toLocaleDateString("ru",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});

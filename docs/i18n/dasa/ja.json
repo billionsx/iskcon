@@ -23,8 +23,27 @@
   "channel": "Telegram で随想をすべて読む",
   "years": [
     {
+      "id": "childhood",
+      "label": "幼少期",
+      "text": "dāsa は祖母から贈られた聖書を読んでいました。"
+    },
+    {
+      "id": 1999,
+      "to": 2003,
+      "text": "末日聖徒イエス・キリスト教会。dāsa は執事として聖餐を配り、説教をしました。"
+    },
+    {
+      "id": 2003,
+      "to": 2006,
+      "text": "dāsa はカルロス・カスタネダとその実践を学びました。"
+    },
+    {
+      "id": 2007,
+      "text": "dāsa は H.G. Audārya Dhāma Prabhu の講話を聴き、クリシュナ意識を知りました。"
+    },
+    {
       "id": 2008,
-      "text": "dāsa は初めてバクティ・サンガマに参加しました。エフパトリアでの H.G. Sarvātmā Prabhu のキールタンが、今も心に残っています。"
+      "text": "dāsa は師である H.H. Bhakti Vijñāna Gosvāmī Mahārāja に初めて会いました。同じ年、初めてバクティ・サンガマに参加しました。エフパトリアでの H.G. Sarvātmā Prabhu のキールタンが、今も心に残っています。"
     },
     {
       "id": 2009,
@@ -106,6 +125,10 @@
       "text": "H.H. Bhakti Vijñāna Gosvāmī Mahārāja"
     },
     {
+      "id": "audarya",
+      "text": "H.G. Audārya Dhāma Prabhu"
+    },
+    {
       "id": "pavana",
       "text": "H.G. Pāvana Prabhu"
     },
@@ -130,6 +153,10 @@
     {
       "id": "guru",
       "text": "dāsa の師。2014年、dāsa をラーダー・クンダのほとりへと送り出しました。"
+    },
+    {
+      "id": "audarya",
+      "text": "その講話を通して、dāsa はクリシュナ意識を知りました。"
     },
     {
       "id": "pavana",

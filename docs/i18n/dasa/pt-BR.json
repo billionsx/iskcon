@@ -23,8 +23,27 @@
   "channel": "Todas as notas no Telegram",
   "years": [
     {
+      "id": "childhood",
+      "label": "Infância",
+      "text": "dāsa lia a Bíblia que sua avó lhe havia dado."
+    },
+    {
+      "id": 1999,
+      "to": 2003,
+      "text": "A Igreja de Jesus Cristo dos Santos dos Últimos Dias. dāsa foi diácono, distribuía o sacramento e fazia sermões."
+    },
+    {
+      "id": 2003,
+      "to": 2006,
+      "text": "dāsa estudou Carlos Castaneda e suas práticas."
+    },
+    {
+      "id": 2007,
+      "text": "dāsa conheceu a consciência de Kṛṣṇa ouvindo as palestras de Sua Graça Audārya Dhāma Prabhu."
+    },
+    {
       "id": 2008,
-      "text": "O primeiro Bhakti Saṅgama de dāsa. Os kīrtanas de Sua Graça Sarvātmā Prabhu em Ievpatoria ficaram em sua memória."
+      "text": "Primeiro encontro com seu mestre espiritual, Sua Santidade Bhakti Vijñāna Gosvāmī Mahārāja. No mesmo ano, o primeiro Bhakti Saṅgama de dāsa. Os kīrtanas de Sua Graça Sarvātmā Prabhu em Ievpatoria ficaram em sua memória."
     },
     {
       "id": 2009,
@@ -106,6 +125,10 @@
       "text": "Sua Santidade Bhakti Vijñāna Gosvāmī Mahārāja"
     },
     {
+      "id": "audarya",
+      "text": "Sua Graça Audārya Dhāma Prabhu"
+    },
+    {
       "id": "pavana",
       "text": "Sua Graça Pāvana Prabhu"
     },
@@ -130,6 +153,10 @@
     {
       "id": "guru",
       "text": "Seu mestre espiritual, que em 2014 o enviou às margens de Rādhā Kuṇḍa."
+    },
+    {
+      "id": "audarya",
+      "text": "Suas palestras apresentaram a dāsa a consciência de Kṛṣṇa."
     },
     {
       "id": "pavana",
