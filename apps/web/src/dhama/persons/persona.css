@@ -275,3 +275,20 @@ dialog video { height: min(88dvh, calc(92vw * 16 / 9)); width: auto; border-radi
 dialog button { position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); right: 18px; width: 44px; height: 44px; border-radius: 50%; background: rgba(66, 66, 69, .9); display: grid; place-items: center; }
 dialog svg { width: 18px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Титул и имя сохраняют общий центр или левый край исходного заголовка. */
+h1 .honorific {
+  display: block;
+  margin-block-end: 8px;
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: var(--t-eyebrow);
+  font-weight: 600;
+  line-height: var(--l-eyebrow);
+  letter-spacing: var(--k-eyebrow);
+}
+h1:has(> .honorific) > span { white-space: normal; max-width: 100%; }
+.bv-name h1:lang(ru) { margin-inline: -6px; }
+@media (min-width:1069px) {
+  .jd-name h1:lang(ru) { font-size:var(--t-tile); line-height:var(--l-tile); letter-spacing:var(--k-tile); }
+}

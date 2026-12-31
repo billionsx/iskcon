@@ -1,3 +1,4 @@
+import { personTitle } from "../person-title";
 /**
  * Блоки страницы Шрилы Гаура Кишоры даса Бабаджи Махараджа. Вид: gaurakishora-dasa-babaji.css.
  * Снимки подлинные: лица не раскрашены, не дорисованы и не оживлены, движется только рамка.
@@ -5,7 +6,7 @@
 import type { Words } from "../heads";
 import { by, date, picture, quoted, set, sung, verse, w, type Block } from "../kit";
 import { near } from "../../langs";
-import { door, lines, loose, note, rows, sentences } from "./babajis";
+import { door, loose, note, rows, sentences } from "./babajis";
 
 interface Song { id: string; label: Words; text: Words; work?: string; bn?: string; cite?: string }
 const list = (o: Record<string, unknown> | undefined, k: string) => (o?.[k] ?? []) as Words[];
@@ -16,7 +17,7 @@ const small = (c: Parameters<Block>[0], k: string) => `<blockquote class="verse"
 
 export const blocks: Record<string, Block> = {
   /** Имя, под ним снимок во весь рост кадра. */
-  "gk-hero": (c, s) => `<div class="gk-name"><h1>${lines(c, s.title)}</h1><p class="intro">${loose(w(c, s.text))}</p></div><figure class="gk-face">${picture(c, s.media!, "(max-width: 734px) 100vw, 640px", { eager: true })}</figure>`,
+  "gk-hero": (c, s) => `<div class="gk-name"><h1>${personTitle(s.title![c.lang], c.lang)}</h1><p class="intro">${loose(w(c, s.text))}</p></div><figure class="gk-face">${picture(c, s.media!, "(max-width: 734px) 100vw, 640px", { eager: true })}</figure>`,
   /** Путь: вода Радха-кунды во всю ширину, под ней три берега его жизни. */
   "gk-way": (c, s) => `<figure class="gk-kunda"><div>${picture(c, s.media!, "(max-width: 734px) 190vw, (max-width: 1068px) 262vw, 100vw")}</div></figure><div class="wrap gk-banks"><p class="gk-note">${w(c, s.note)}</p><h2 class="head">${w(c, s.title)}</h2><ol>${rows(s.own).map((r) => `<li><h3>${w(c, r.label)}</h3><p>${w(c, r.text)}</p></li>`).join("")}</ol></div>`,
   /** Песня: зов идёт от места к месту, имя каждого загорается по очереди. */

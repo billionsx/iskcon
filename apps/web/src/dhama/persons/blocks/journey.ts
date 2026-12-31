@@ -1,3 +1,4 @@
+import { personTitle } from "../person-title";
 /** Пять биографий: та же карточка для главы, фотографии, событий и обратных ссылок. */
 import { esc, set, type Block, type Persona } from "../kit";
 import { HEADS, type Words } from "../heads";
@@ -25,7 +26,7 @@ export const journey: Block = ({ p, lang }, s) => {
   const wrap = (body: string) => `<div class="jr-wrap"><h2 class="t-title">${txt(s.chapter!)}</h2>${body}</div>`;
   if (own.credit) {
     const c = own.credit, img = p.media.view;
-    return `<div class="jr-head"><h1>${txt(h.name).replace(" дас Кавирадж"," дас&nbsp;Кавирадж")}</h1><p class="t-sub2">${txt(h.description)}</p></div>
+    return `<div class="jr-head"><h1>${personTitle(h.name[lang], lang, false)}</h1><p class="t-sub2">${txt(h.description)}</p></div>
     <figure><img src="${esc(h.localImage!)}" width="${img.w}" height="${img.h}" alt="${esc(img.alt![lang])}" fetchpriority="high">
     <figcaption class="t-card"><bdi>${esc(c.place)}</bdi> · <a href="${web(c.url)}">${ui[10]}: ${esc(c.author)}</a> · <a href="${web(c.licenseUrl)}">${esc(c.license)}</a> · WebP ${img.w} × ${img.h}</figcaption></figure>`;
   }
