@@ -15,7 +15,7 @@ import { english, phrase, t as word } from "./lang";
 import { LEAVES, plant, shoot, sprig } from "./flora";
 import { WORLDS, drawJourney, dropPlates, plate } from "./ascent";
 import mala from "./worlds/mala.webp"; import diyaPlate from "./worlds/diya.webp"; import flameSheet from "./worlds/flame.webp";
-import { film } from "./film"; import { drawPillars, drawSeed, drawVoyage } from "./gift";
+import { film } from "./film"; import { drawPillars, drawVoyage } from "./gift";
 import { Canvas, earth, Pin, calm, clamp, glow, smooth, stamp, step, type Draw, sky } from "./stage";
 import { hotIn, typo, wholePlace } from "./canon";
 import { twin } from "./ocean"; import { PLATES, flatPlate, streams } from "./plates"; import { SHADES, type Shade } from "./shade";
@@ -485,7 +485,7 @@ const drawOrbit: Draw = (g, w, h) => { g.clearRect(0, 0, w, h); const wide = w >
 const FLATS: Record<string, Draw> = Object.fromEntries(Object.keys(PLATES).map((x) => [x, flatPlate(x)]));
 /** Без рисунка: крупная мысль на чистом экране. */
 const drawPlain: Draw = (g, w, h) => { g.clearRect(0, 0, w, h); };
-export const SCENES = { union: drawPlain, plain: drawPlain, orbit: drawOrbit, vines: drawVines, journey: drawJourney, goloka: drawGoloka, wait: drawWait, hidden: drawHidden, dharma: drawDharma, braid: drawBraid, one: drawOne, tree: drawTree, oceans: drawOceans, drop: drawDrop, garland: drawGarland, name: drawPlain, hill: drawHill, years: drawYears, lamps: drawLamps, voyage: drawVoyage, seed: drawSeed, pillars: drawPillars, dawn: drawPillars, lotuses: drawPillars, candles: drawPillars, };
+export const SCENES = { union: drawPlain, plain: drawPlain, orbit: drawOrbit, vines: drawVines, journey: drawJourney, goloka: drawGoloka, wait: drawWait, hidden: drawHidden, dharma: drawDharma, braid: drawBraid, one: drawOne, tree: drawTree, oceans: drawOceans, drop: drawDrop, garland: drawGarland, name: drawPlain, hill: drawHill, years: drawYears, lamps: drawLamps, voyage: drawVoyage, seed: flatPlate("seed"), pillars: drawPillars, dawn: drawPillars, lotuses: drawPillars, candles: drawPillars, };
 /** Сколько действия проходит на входе: сцена встаёт уже живой, а не пустой. */
 const LEAD: Partial<Record<keyof typeof SCENES, number>> = { union: 0.04, orbit: 0.08, vines: 0.34, wait: 0.12, hidden: 0.42, dharma: 0.2, braid: 0.12, one: 0.06, tree: 0.2, oceans: 0.12, drop: 0.16, garland: 0.1, name: 0.04, hill: 0.42, years: 0.22, lamps: 0.16, voyage: 0.04, seed: 0.06, pillars: 0.08, dawn: 0.26, lotuses: 0.08, };
 /** Где кончается рисунок сцены, в долях её холста: [телефон, широкий экран]. Слово владельца 28.12.2026 о древе и светильниках:
@@ -532,7 +532,7 @@ export function Vision({ fx, parts, legend, chapter, part, of, source, lit }: { 
   }, []);
   return (
     <Pin len={fx === "plain" ? 1 + (n + 0.15) * 0.8 : lines && !FILMS.has(fx) ? 1.2 + n * 0.4 : 1.5 + n * (n > 2 ? 0.66 : 0.72)} steps={n} className={`mds-vision is-${fx}`} chapter={chapter && typo(chapter)} part={part} style={{ "--foot": foot[0], "--foot-w": foot[1], "--foot-p": foot[1] === 1 && UPRIGHT.has(fx) ? foot[0] : foot[1] } as CSSProperties}>
-      {fx !== "plain" && <Canvas draw={draw} shade={fx === "oceans" ? twin : fx === "braid" ? streams : PLATES[fx] ?? (SHADES as Partial<Record<string, Shade>>)[fx]} lead={LEAD[fx] ?? 0} className="mds-canvas-full" />}
+      {fx !== "plain" && <Canvas draw={draw} ahead={fx === "seed" ? "125% 0px" : undefined} shade={fx === "oceans" ? twin : fx === "braid" ? streams : PLATES[fx] ?? (SHADES as Partial<Record<string, Shade>>)[fx]} lead={LEAD[fx] ?? 0} className="mds-canvas-full" />}
       <figure ref={fig}>
         <div className={lines ? undefined : "mds-steps"}>
           {lines ? <blockquote className="mds-lines" style={{ ...SCRIPTURE_VOICE, hyphens: "manual" }}>{lines.map((x, k) => <span key={k} data-step={k} className={k ? undefined : "on"}>{typo(x)} </span>)}</blockquote>

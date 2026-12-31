@@ -43,3 +43,9 @@
 
 /* управление */
 .mds.mds :is(.mds-cta, .mds-more, .mds-link) { font-weight: 400; }
+
+/* Вступление к волнам после ряда имён: единая группа над горизонтом. */
+@media (max-width: 734px) and (orientation: portrait) {
+  .mds:not(.mds-calm) .mds-tide .beat.roll + .beat > p:only-child { padding-top: clamp(24px, 11svh, 104px); }
+  .mds:not(.mds-calm) .mds-tide .beat.roll + .beat > p:only-child .mds-head + .mds-rest { max-width: 15em; margin: 12px auto 0; }
+}

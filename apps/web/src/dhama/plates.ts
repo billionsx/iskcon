@@ -14,10 +14,6 @@ import dropM from "./worlds/drop-m.webp";
 import dropD from "./worlds/drop-d.webp";
 import nectarM from "./worlds/nectar-m.webp";
 import nectarD from "./worlds/nectar-d.webp";
-import sproutM from "./worlds/sprout-m.webp";
-import sproutD from "./worlds/sprout-d.webp";
-import bimbaM from "./worlds/bimba-m.webp";
-import bimbaD from "./worlds/bimba-d.webp";
 import dawnM from "./worlds/dawn-m.webp";
 import dawnD from "./worlds/dawn-d.webp";
 import treeM from "./worlds/tree-m.webp";
@@ -88,14 +84,6 @@ void main() {
   vec3 a = plate(v), b = texture(tY, v).rgb; float up = (sea - u.y) / sea, edge = u.y > sea ? -r * .1 : up * .9 + (fbm(vec2(u.x * 5. + T * .03, u.y * 7. - T * .05)) - .5) * .16, x = B.x * 1.32 - .16, on = smoothstep(edge - .09, edge + .09, x);
   vec3 c = mix(a, b, on); c *= 1. + w * wet * .24; float l = dot(b, vec3(.3, .59, .11)); c += b * vec3(1., .74, .34) * exp(-pow((edge - x) / .075, 2.)) * .55 * sat(l * 1.6) * step(.004, B.x) * step(u.y, sea) * (1. - step(.996, B.x)); c += b * vec3(1., .72, .32) * on * (.05 + .05 * sin(T * .8 + u.x * 6.)) * sat(l * 1.4); done(c * mix(.55, 1., B.y) * (D.z > .5 ? smoothstep(0., .1, u.y) * smoothstep(1., .9, u.y) : 1.), q);
 }`;
-const BIMBA = TOP + `
-void main() {
-  vec2 q = at(), u = place(q); float k = B.x; vec2 g = D.z > .5 ? u : vec2(u.x, u.y);
-  vec2 sway = vec2(sin(T * .7 + u.y * 5.) * .0022 * smoothstep(.75, .1, u.y), 0.); vec3 a = plate(u), b = texture(tY, u + sway).rgb;
-  vec2 root = D.z > .5 ? vec2(.565, .45) : vec2(.52, .43); float far = length((g - root) * (D.z > .5 ? vec2(1.81, 1.) : vec2(1., 1.4))); float edge = far + (fbm(g * vec2(9., 7.)) - .5) * .3; float on = smoothstep(edge - .05, edge + .05, k * 1.75 - .16);
-  vec3 c = mix(a, b, on); c += vec3(.5, .8, .3) * exp(-pow((edge - k * 1.75 + .16) / .035, 2.)) * .22 * step(.01, k) * (1. - step(.995, k)) * dot(b, vec3(.5)); done(c, q);
-}`;
-
 /* древо любви к Богу: живое дерево, листву трогает ветер, плоды спеют от ствола к краям кроны. tX — без плодов, tY — с плодами; B.x — спелость, B.y — свет */
 const TREE = TOP + `
 void main() {
@@ -213,7 +201,6 @@ export const PLATES: Record<string, Shade> = {
   wait: make("grove", GROVE, () => [wide() ? groveD : groveM], { m: [1080, 1326], d: [1760, 1856], at: { m: [0.55, 0.52], d: [0.6, 0.5] }, foot: 0.62, size: 0.62, shift: 0, low: 0, dark: 0, field: 0.56 }, (p) => [sm((p - 0.08) / 0.7), 0, 0, 0]),
   pillars: make("pillars", PILLARS, () => [wide() ? pillarsD : pillarsM], { m: [1300, 1082], d: [2400, 1326], at: { m: [0.5, 0.5], d: [0.5, 0.5] }, foot: 0.6, size: 1, shift: 0.1, low: 0, dark: 0.03, field: 0.56 }, (p) => [sm((p - 0.3) / 0.22), sm((p - 0.57) / 0.2), 0, 0]),
   drop: make("nectar", DROP, () => (wide() ? [dropD, nectarD] : [dropM, nectarM]), { m: [1300, 1430], d: [2400, 1326], at: { m: [0.5, 0.6], d: [0.98, 0.5] }, foot: 0.62, size: 1, shift: 0, low: 0, dark: 0.3, field: 0.5, sky: 60, pull: 0.03, cap: 1.12 }, (p) => [sm((p - 0.16) / 0.66), sm((p + 0.05) / 0.25), 0, 0]),
-  seed: make("bimba", BIMBA, () => (wide() ? [sproutD, bimbaD] : [sproutM, bimbaM]), { m: [1206, 1421], d: [2400, 1326], at: { m: [0.5, 0], d: [0.5, 0] }, foot: 0.58, size: 1, shift: 0.12, low: 34, dark: 0, field: 0.64, sky: 26 }, (p) => [sm((p - 0.34) / 0.34), 0, 0, 0]),
 };
 PLATES.dawn = make("dawn", DAWN, () => [wide() ? dawnD : dawnM], { m: [900, 1250], d: [1800, 994], at: { m: [0.5, 0.3], d: [0.5, 0.36] }, foot: 0.64, size: 1, shift: 0.14, low: 0, dark: 0.05, field: 0.56, sky: 60 }, (p) => [hourOf(p), 0, 0, 0]);
 PLATES.one = make("tree", TREE, () => (wide() ? [treeD, fruitD] : [treeM, fruitM]), { m: [1300, 1420], d: [1760, 1100], at: { m: [0.5, 0.55], d: [0.5, 0.5] }, foot: 0.61, size: 1, shift: 0.22, low: 0, dark: 0, field: 0.44, sky: 10, pull: 0.015 }, (p) => [sm((p - 0.3) / 0.7), sm((p + 0.05) / 0.3), 0, 0]);
@@ -279,15 +266,57 @@ export const creeper = (at: (p: number) => number): Shade => ({ key: "creeper", 
   const fence = sm((q - 3.9) / 0.65) * (1 - sm((q - 5.7) / 0.8));   // изгородь у корня видна вся
   return { A: [x, low(H, (room - H) * (0.42 + 0.46 * fence)), W, H], B, D: [room, 0, x > 0.5 ? Math.min(0.17, (3 * x) / W) : 0, h], R };
 } });
+/* Парампара: та же лиана бхакти, от золотого побега до сияющих плодов.
+ * В узком окне рисунок над стихом, в широком справа. Лист 4×4 уже есть в проекте:
+ * не загружаем ещё одну ленту при прокрутке. */
+const lineageVine = (w: number, h: number, p: number, still: boolean) => {
+  const side = wide(), bottom = side || still ? h : h * 0.58;
+  const top = Math.min(52, bottom * 0.16), H = Math.min(bottom - top, w * (side ? 0.5 : 1.18)), W = H * 896 / 1056;
+  const x = w * (side ? 0.75 : 0.5) - W / 2, y = top + (bottom - top - H) / 2;
+  const frame = 7 + 7.45 * sm((p - 0.06) / 0.57);
+  return { x, y, W, H, frame };
+};
 /** Простой холст: та же картина без движения воды. */
 const still = new Map<string, HTMLImageElement>();
 const load = (src: string) => { let i = still.get(src); if (!i) { i = new Image(); i.src = src; i.onload = () => window.dispatchEvent(new Event("mds-flora")); still.set(src, i); } return i; };
-export const flatPlate = (fx: string): Draw => (g, w, h, p) => {
+export const flatPlate = (fx: string): Draw => (g, w, h, p, t) => {
+  if (fx === "seed") {
+    const im = load(creeperSheet);
+    g.clearRect(0, 0, w, h);
+    if (!im.complete || !im.naturalWidth) return;
+    const { x, y, W, H, frame } = lineageVine(w, h, p, t === 0 && p === 1);
+    const n = Math.floor(frame), sw = im.naturalWidth / 4, sh = im.naturalHeight / 4;
+    g.save();
+    const cell = (j: number) => g.drawImage(im, (j % 4) * sw + 1, Math.floor(j / 4) * sh + 1, sw - 2, sh - 2, x, y, W, H);
+    cell(n);
+    g.globalAlpha = sm((frame - n - 0.2) / 0.6);
+    if (g.globalAlpha > 0) cell(n + 1);
+    g.globalAlpha = 1;
+    // Мягкие искры поднимаются от корня; в режиме покоя время не идёт.
+    g.globalCompositeOperation = "lighter";
+    g.fillStyle = "rgb(255, 219, 139)";
+    for (let i = 0; i < 22; i++) {
+      const u = (i * 0.618 + t * (0.04 + (i % 4) * 0.008)) % 1;
+      const cx = x + W * (0.5 + 0.34 * Math.sin(i * 47 + 0.16 * Math.sin(t + i)));
+      const cy = y + H * (0.93 - u * 0.86);
+      g.globalAlpha = Math.sin(u * Math.PI) * (0.55 + 0.35 * Math.cos(i + t * 1.7));
+      g.beginPath(); g.arc(cx, cy, W * (0.0018 + (i % 3) * 0.0008), 0, Math.PI * 2); g.fill();
+    }
+    g.globalAlpha = 1;
+    g.globalCompositeOperation = "destination-in";
+    for (const fade of [g.createLinearGradient(x, y, x + W, y), g.createLinearGradient(x, y, x, y + H)]) {
+      fade.addColorStop(0, "transparent"); fade.addColorStop(0.14, "black");
+      fade.addColorStop(0.86, "black"); fade.addColorStop(1, "transparent");
+      g.fillStyle = fade; g.fillRect(0, 0, w, h);
+    }
+    g.restore();
+    return;
+  }
   if (fx === "name") {   // последняя картина в тех же местах: над ней её верхняя кромка, внизу перед словами свет гаснет
     const v = PLATES.name.set(w, h, 1, 0), [x, y, W, V] = v.A, [low, end, kind] = v.D!, im = load(roomy() ? holyD : holyM); g.clearRect(0, 0, w, h); if (!im.complete || !im.naturalWidth) return; g.drawImage(im, x, y, W, V); if (y > 0) { const soft = document.createElement("canvas"); soft.width = 48; soft.height = 1; const s = soft.getContext("2d")!; s.drawImage(im, 0, 0, im.naturalWidth, im.naturalHeight * 0.012, 0, 0, 48, 1); g.drawImage(soft, x, 0, W, y + 1); if (kind) for (let k = 0; k < 8; k++) { g.globalAlpha = 1 - k / 8; g.drawImage(soft, x, y + (k * V * 0.012) / 8, W, (V * 0.012) / 8 + 0.5); } g.globalAlpha = 1; const top = g.createLinearGradient(0, 0, 0, y); top.addColorStop(0, kind ? "rgb(0,0,0)" : "rgba(0,0,0,0.35)"); top.addColorStop(1, kind ? "rgba(0,0,0,0)" : "rgba(0,0,0,0.35)"); g.fillStyle = top; g.fillRect(0, 0, w, y); }
     if (low < h) { const fade = g.createLinearGradient(0, low, 0, end); fade.addColorStop(0, "rgba(0,0,0,0)"); fade.addColorStop(1, "rgb(0,0,0)"); g.fillStyle = fade; g.fillRect(0, low, w, h); if (kind !== 1 && x > 1) [0, 1].forEach((k) => { const at = k ? x + W : x, side = g.createLinearGradient(at, 0, at + (k ? -1 : 1) * W * 0.1, 0); side.addColorStop(0, "rgb(0,0,0)"); side.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = side; g.fillRect(k ? at - W * 0.1 : at, 0, W * 0.1, h); }); } return;
   }
-  const big = wide(), files: Record<string, string[]> = { wait: [big ? groveD : groveM], pillars: [big ? pillarsD : pillarsM], drop: big ? [dropD, nectarD] : [dropM, nectarM], seed: big ? [sproutD, bimbaD] : [sproutM, bimbaM], one: big ? [treeD, fruitD] : [treeM, fruitM], tree: [big ? isleD : isleM], lotuses: big ? [vrajaD, navaD] : [vrajaM, navaM], union: [big ? gauD : gauM] }; const film = fx === "union", v = PLATES[fx].set(w, h, film ? 1 : p, 0), [x, y, W, V] = v.A; g.clearRect(0, 0, w, h);
+  const big = wide(), files: Record<string, string[]> = { wait: [big ? groveD : groveM], pillars: [big ? pillarsD : pillarsM], drop: big ? [dropD, nectarD] : [dropM, nectarM], one: big ? [treeD, fruitD] : [treeM, fruitM], tree: [big ? isleD : isleM], lotuses: big ? [vrajaD, navaD] : [vrajaM, navaM], union: [big ? gauD : gauM] }; const film = fx === "union", v = PLATES[fx].set(w, h, film ? 1 : p, 0), [x, y, W, V] = v.A; g.clearRect(0, 0, w, h);
   if (fx === "dawn") { const im = load(big ? dawnD : dawnM), t = v.B![0], a = Math.min(2, Math.floor(t)); if (im.complete && im.naturalWidth) { const iw = im.naturalWidth / 2, ih = im.naturalHeight / 2; [a, a + 1].forEach((n, i) => { g.globalAlpha = i ? t - a : 1; g.drawImage(im, (n % 2) * iw, Math.floor(n / 2) * ih, iw, ih, x, y, W, V); }); } }
   if (fx === "candles") { const im = load(big ? candlesD : candlesM), t = v.B![0]; if (im.complete && im.naturalWidth) { const s = im.naturalWidth / 3; g.globalCompositeOperation = "lighter"; [0, 1, 2, 3, 4, 6].forEach((k, n) => { g.globalAlpha = sm((t - k + 0.16) / 0.46 + (k ? 0 : 1)); g.drawImage(im, (n % 3) * s, Math.floor(n / 3) * s, s, s, x, y, W, V); }); g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; } }
   files[fx]?.forEach((f, i) => { const im = load(f); if (!im.complete || !im.naturalWidth) return; g.globalAlpha = i ? v.B![0] : fx === "lotuses" ? 1 - v.B![0] : 1; g.drawImage(im, x, y, W, V); }); g.globalAlpha = 1; 
