@@ -1,0 +1,40 @@
+{
+ "id": "vishvanatha-chakravarti",
+ "status": "hidden",
+ "slug": "vishvanatha",
+ "aliases": [
+  "visvanatha-cakravarti-thakura",
+  "vishvanatha-chakravarti-thakur"
+ ],
+ "aliasesRu": [
+  "Вишванатха-Чакраварти-Тхакур"
+ ],
+ "library": [
+  "vishvanatha-chakravarti"
+ ],
+ "name": {
+  "en": "Śrīla Viśvanātha Cakravartī Ṭhākura",
+  "ru": "Шрила Вишванатха Чакраварти Тхакур",
+  "hi": "श्रील विश्वनाथ चक्रवर्ती ठाकुर",
+  "bn": "শ্রীল বিশ্বনাথ চক্রবর্তী ঠাকুর"
+ },
+ "short": {
+  "en": "Viśvanātha Cakravartī",
+  "ru": "Вишванатха Чакраварти",
+  "hi": "विश्वनाथ चक्रवर्ती",
+  "bn": "বিশ্বনাথ চক্রবর্তী"
+ },
+ "title": {
+  "en": "Śrīla Viśvanātha Cakravartī Ṭhākura",
+  "ru": "Шрила Вишванатха Чакраварти Тхакур",
+  "hi": "श्रील विश्वनाथ चक्रवर्ती ठाकुर",
+  "bn": "শ্রীল বিশ্বনাথ চক্রবর্তী ঠাকুর"
+ },
+ "description": {
+  "en": "The opening prayer of Śrī Gurv-aṣṭaka and two commentaries by Śrīla Viśvanātha Cakravartī Ṭhākura.",
+  "ru": "Первая молитва «Шри Гурв-аштаки» и два комментария Шрилы Вишванатхи Чакраварти Тхакура.",
+  "hi": "श्री गुरुवष्टक की पहली प्रार्थना और श्रील विश्वनाथ चक्रवर्ती ठाकुर की दो टीकाएँ।",
+  "bn": "শ্রীগুর্বষ্টকের প্রথম প্রার্থনা ও শ্রীল বিশ্বনাথ চক্রবর্তী ঠাকুরের দুটি টীকা।"
+ },
+ "share": "vrindavan"
+}

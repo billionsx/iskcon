@@ -1,0 +1,16 @@
+{
+ "vrindavan": {
+  "kind": "image",
+  "w": 1600,
+  "h": 1200,
+  "alt": {
+   "en": "Temple courtyard in Vṛndāvana",
+   "ru": "Храмовый двор во Вриндаване",
+   "hi": "वृन्दावन में मन्दिर का प्रांगण",
+   "bn": "বৃন্দাবনে মন্দিরের প্রাঙ্গণ"
+  },
+  "from": {
+   "at": "apps/web/public/media/vrindavan.webp"
+  }
+ }
+}
