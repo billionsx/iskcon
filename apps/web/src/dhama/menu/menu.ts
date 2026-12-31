@@ -16,8 +16,6 @@
 import { DHAMA_NAME, DHAMA_PARTS, SECTIONS, SITE_ORDER, SITE_PAGES, pagesOf, sectionOf, type Section, type SitePage } from "../pages";
 import { ALL_LANGS, at as siteAt, isMore, isOpen, say, tongueOf, tonguesOf, type AnyLang, type Pair, near as nearest } from "../langs";
 
-import bookWords from "./books.words.json";
-
 type Lang = AnyLang;
 /** Адрес страницы; с новых языков (../langs.ts, MORE) на страницу, которой на них ещё нет, ведёт английская. */
 const at = (l: Lang, slug = "", hash = ""): string => (isMore(l) && !isOpen(l, slug) ? siteAt("en", slug, hash) : siteAt(l, slug, hash));
@@ -82,7 +80,9 @@ export interface Menu {
 const tongues = (m: Menu): [Lang, string][] => (m.tongues ? ALL_LANGS.filter((x) => m.tongues![x]) : tonguesOf(m.here)).map((x) => [x, m.tongues?.[x] ?? siteAt(x, m.here)]);
 /** Открыта ли страница или раздел на языке меню: ссылка на страницу, которой на нём ещё нет, не ставится. */
 const has = (l: Lang) => (x: { slug: string }) => isOpen(isMore(l) ? "en" : l, x.slug);
-const SHOWN = (l: Lang) => SECTIONS.filter(has(l)), pagesIn = (l: Lang, id: string) => pagesOf(id).filter(has(l)), PAGES = (l: Lang) => SITE_PAGES.filter(x => !x.slug.startsWith("dasa/") && has(l)(x)), ORDER = (l: Lang) => SITE_ORDER.filter(has(l));
+const SHOWN = (l: Lang) => SECTIONS.filter(has(l)), pagesIn = (l: Lang, id: string) => pagesOf(id).filter(has(l)), ORDER = (l: Lang) => SITE_ORDER.filter(has(l));
+// Читалка открывается со страницы GAURANGA!, а не вторым пунктом той же книги.
+const PAGES = (l: Lang) => SITE_PAGES.filter(x => !x.slug.startsWith("dasa/") && x.slug !== "gauranga-book/read" && has(l)(x));
 const a = (x: Link, cls = "") => `<a${cls ? ` class="${cls}"` : ""} href="${esc(x.href)}"${x.to === undefined ? "" : ` data-to="${esc(x.to)}" data-hash="${esc(x.hash ?? "")}"`}>${glue(x.label)}</a>`;
 const place = (l: Lang, slug: string, label: string, hash = ""): Link => ({ label, href: at(l, slug, hash), to: slug, hash });
 /** Ссылка на страницу сайта: внутри презентации она меняется без перезагрузки. */
@@ -90,35 +90,10 @@ const place = (l: Lang, slug: string, label: string, hash = ""): Link => ({ labe
 const open = (l: Lang, slug: string) => nearest(l, at("en", slug));
 const link = (l: Lang, slug: string, name: Pair, spa?: boolean): Link => (spa ? place(l, slug, say(l, name)) : { label: say(l, name), href: open(l, slug) });
 const page = (l: Lang) => (p: SitePage): Link => link(l, p.slug, p.name, p.spa);
-/** Три полки. Маршруты не меняются; #books — существующая глава страницы dāsa.
- * Поиск — одна общая точка входа. Избранное, заметки и чтение остаются в своих продуктах. */
-export const bookShelves = (l: Lang, search = true): Link[] => [
-  { label: bookWords[l][0], href: nearest(l, "/dasa#books") },
-  { label: bookWords[l][1], href: open(l, "prabhupada-books") },
-  { label: bookWords[l][2], href: open(l, "acharya-books") },
-  ...(search ? [{ label: bookWords[l][3], href: open(l, "prabhupada-books/search") }] : []),
-];
-/** Если биография ещё не переведена, меню даёт прямой доступ к местному изданию.
- * Полка остаётся общей. Язык перехода указан явно, название книги не повторяется на её странице. */
-function menuLink(m: Menu, x: Link): string {
-  const { l, here } = m;
-  if (isOpen(l, "dasa") || x.href !== "/dasa#books") return a(x);
-  const shelf = `<a href="${esc(x.href)}"><span>${glue(x.label)} <bdi class="book-lang" lang="en">English</bdi></span></a>`;
-  const local = SITE_PAGES.find(p => p.slug === "s-class" && p.slug !== here && isOpen(l, p.slug));
-  return local ? `<span role="group" aria-label="${esc(x.label)}">${shelf}<span class="book-local gn-small">${a(page(l)(local))}</span></span>` : shelf;
-}
-const isBookLeaf = (p: SitePage) => p.under === "books";
-const ownBookShelf = (l: Lang, slug: string) => bookShelves(l, false).find(x => x.href === open(l, slug));
-/** Действия принадлежат продукту, а не глобальному каталогу. */
-const bookActions = (l: Lang, here: string): Link[] => {
-  const slugs = here === "prabhupada-books" ? ["prabhupada-books/favorites", "prabhupada-books/notes"] : here === "acharya-books" ? ["acharya-books/works"] : [];
-  return slugs.map(slug => SITE_PAGES.find(p => p.slug === slug)).filter((p): p is SitePage => !!p && isOpen(l, p.slug)).map(page(l));
-};
-
 /** Страницы раздела, за ними те, о которых в нём уместно напомнить. not — открытая сейчас. */
-const near = (l: Lang, s: Section, not = "", minor = true): Link[] => s.id === "books" ? bookShelves(l, minor).filter(x => x.href !== open(l, not)) : [...PAGES(l).filter((p) => p.under === s.id), ...PAGES(l).filter((p) => p.near?.includes(s.id))].filter((p) => p.slug !== not && !isBookLeaf(p) && (minor || !p.minor)).map(page(l));
+const near = (l: Lang, s: Section, not = "", minor = true): Link[] => [...PAGES(l).filter((p) => p.under === s.id), ...PAGES(l).filter((p) => p.near?.includes(s.id))].filter((p) => p.slug !== not && (minor || !p.minor)).map(page(l));
 /** Все страницы сайта вне семи частей. */
-const others = (l: Lang): Link[] => [...bookShelves(l), ...SECTIONS.slice(DHAMA_PARTS.length).filter(has(l)).filter(s => s.id !== "books").map((s) => link(l, s.slug, s.title, s.spa)), ...PAGES(l).filter((p) => !p.minor && !isBookLeaf(p)).map(page(l))];
+const others = (l: Lang): Link[] => [...SECTIONS.slice(DHAMA_PARTS.length).filter(has(l)).map((s) => link(l, s.slug, s.title, s.spa)), ...PAGES(l).filter((p) => !p.minor).map(page(l))];
 const chapters = (l: Lang, k: number): Link[] => (CHAPTERS[k] ?? []).map((c, i) => place(l, SECTIONS[k].slug, say(l, c.name), String(i + 1)));
 /** Тематические группы навигации. Порядок чтения и адреса остаются в pages.ts. */
 const GROUPS = [
@@ -131,23 +106,23 @@ const GROUPS = [
 const groups = (l: Lang) => GROUPS.map(g => ({ ...g, sections: SHOWN(l).filter(s => (g.ids as readonly string[]).includes(s.id)) })).filter(g => g.sections.length);
 const unique = (xs: readonly Link[]) => xs.filter((x, i) => xs.findIndex(y => y.href === x.href) === i);
 const photoLink = (l: Lang): Link => ({ label: say(l, UI.photos), href: nearest(l, siteAt("en", "srila-prabhupada", "photos")) });
-const sectionLinks = (l: Lang, s: Section) => s.id === "books" ? bookShelves(l) : unique([link(l, s.slug, s.name, s.spa), ...PAGES(l).filter(p => p.under === s.id).map(page(l)), ...(s.id === "lineage" ? [photoLink(l)] : [])]);
+const sectionLinks = (l: Lang, s: Section) => unique([link(l, s.slug, s.name, s.spa), ...PAGES(l).filter(p => p.under === s.id).map(page(l)), ...(s.id === "lineage" ? [photoLink(l)] : [])]);
 const groupLinks = (l: Lang, ss: readonly Section[]) => unique(ss.flatMap(s => sectionLinks(l, s)));
 const feed = (l: Lang): Link[] => [place(l, "", say(l, UI.stream), "feed"), place(l, "", "Instagram", "instagram")];
 
 /** Верхнее меню: тематические группы, под ними прямые ссылки на страницы и главы. */
 export function globalBar(m: Menu): string {
   const { l } = m, u = (k: keyof typeof UI) => say(l, UI[k]), gs = groups(l);
-  const col = (n: number, head: string, list: Link[], small = false) => list.length ? `<section style="--g:${n}"><h3 style="--i:0">${glue(head)}</h3><ul class="${small ? "gn-small" : "gn-big"}">${list.map((y, j) => `<li style="--i:${j + 1}">${menuLink(m, y)}</li>`).join("")}</ul></section>` : "";
+  const col = (n: number, head: string, list: Link[], small = false) => list.length ? `<section style="--g:${n}"><h3 style="--i:0">${glue(head)}</h3><ul class="${small ? "gn-small" : "gn-big"}">${list.map((y, j) => `<li style="--i:${j + 1}">${a(y)}</li>`).join("")}</ul></section>` : "";
   const item = (g: typeof gs[number], k: number) => {
     const entries = groupLinks(l, g.sections), minor = new Set(PAGES(l).filter(p => p.minor).map(p => open(l, p.slug)));
     const main = g.sections.map((s, n) => {
-      const own = s.id === "books" ? bookShelves(l, false) : sectionLinks(l, s).filter(y => !minor.has(y.href));
+      const own = sectionLinks(l, s).filter(y => !minor.has(y.href));
       const list = (xs: Link[], cls: string, shift: number) => xs.length ? `<ul class="${cls}">${xs.map((y, j) => `<li style="--i:${j + shift}">${a(y)}</li>`).join("")}</ul>` : "";
-      return s.id === "books" ? col(n, u("explore"), own) : `<section style="--g:${n}"><h3 style="--i:0">${glue(say(l, s.title))}</h3>${list(own.slice(0, 1), "gn-big", 1)}${list(own.slice(1), "gn-small", 2)}</section>`;
+      return `<section style="--g:${n}"><h3 style="--i:0">${glue(say(l, s.title))}</h3>${list(own.slice(0, 1), "gn-big", 1)}${list(own.slice(1), "gn-small", 2)}</section>`;
     });
     const chaptersIn = unique(g.sections.flatMap(s => chapters(l, SECTIONS.indexOf(s))));
-    const extra = g.sections.some(s => s.id === "books") ? bookShelves(l).slice(3) : unique([...entries.filter(y => minor.has(y.href)), ...g.sections.flatMap(s => near(l, s)).filter(y => !entries.some(z => z.href === y.href))]);
+    const extra = unique([...entries.filter(y => minor.has(y.href)), ...g.sections.flatMap(s => near(l, s)).filter(y => !entries.some(z => z.href === y.href))]);
     const title = say(l, g.name), current = g.sections.some(s => sectionOf(m.here)?.id === s.id);
     return `<li class="gn-item" style="--i:${k}"><button type="button" class="gn-top" aria-expanded="false" aria-controls="gn-panel-${k}"${current ? ' data-current="true"' : ""}>${glue(title)}<span class="gn-go" aria-hidden="true">${RIGHT}</span></button><button hidden type="button" class="gn-more" aria-expanded="false" tabindex="-1" aria-label="${esc(u("open"))}">${DOWN}</button>`
       + `<div id="gn-panel-${k}" class="gn-panel" role="group" aria-label="${esc(title)}" inert><div class="gn-cols grouped">${main.join("")}${col(main.length, u("explore"), chaptersIn, true)}${col(main.length + 1, u("more"), extra, true)}${k === 0 ? col(main.length + 2, u("feed"), feed(l), true) : ""}</div></div></li>`;
@@ -155,22 +130,14 @@ export function globalBar(m: Menu): string {
   const tongue = `<li class="gn-item gn-tongues" style="--i:${gs.length}"><button type="button" class="gn-top" aria-expanded="false" aria-controls="gn-panel-lang" aria-label="${esc(`${u("lang")}: ${tongueOf(l).label}`)}">${GLOBE}<b>${u("lang")}</b><span class="gn-go" aria-hidden="true">${RIGHT}</span></button><button hidden type="button" class="gn-more" aria-expanded="false" tabindex="-1" aria-label="${esc(u("open"))}">${DOWN}</button>`
     + `<div id="gn-panel-lang" class="gn-panel" role="group" aria-label="${u("lang")}" inert><div class="gn-cols tongues"><section style="--g:0"><h3 style="--i:0">${u("lang")}</h3><ul class="gn-big">${tongues(m).map(([x, href], n) => `<li style="--i:${n + 1}"><a class="gn-tongue" href="${esc(href)}" hreflang="${tongueOf(x).tag}" lang="${tongueOf(x).tag}"${x === l ? ` aria-current="true"` : ""}>${tongueOf(x).label}</a></li>`).join("")}</ul></section></div></div></li>`;
   // На узких экранах прямой указатель оставляет путь в два касания: открыть меню, выбрать страницу.
-  const directory = `<li class="gn-directory"><h3>${u("directory")}</h3><div>${gs.map(g => `<section><h4>${glue(say(l, g.name))}</h4><ul>${groupLinks(l, g.sections).map(x => `<li>${menuLink(m, x)}</li>`).join("")}</ul></section>`).join("")}</div></li>`;
+  const directory = `<li class="gn-directory"><h3>${u("directory")}</h3><div>${gs.map(g => `<section><h4>${glue(say(l, g.name))}</h4><ul>${groupLinks(l, g.sections).map(x => `<li>${a(x)}</li>`).join("")}</ul></section>`).join("")}</div></li>`;
   return `<header class="gn${m.light ? " lit" : ""}"><div class="gn-bar">${m.back ? `<button type="button" class="gn-exit" aria-label="${u("back")}">${LEFT}</button>` : ""}<a class="gn-mark" href="${at(l, "")}" data-to="" data-hash="" aria-label="ISKCON ${DHAMA_NAME}: ${u("home")}"><i></i></a><button type="button" class="gn-back" aria-label="${u("back")}">${LEFT}</button>`
     + `<nav class="gn-nav" aria-label="${u("parts")}"><ul class="gn-list">${gs.map(item).join("")}${tongue}${directory}</ul></nav>`
     + `<button type="button" class="gn-lang" aria-label="${esc(`${u("lang")}: ${tongueOf(l).label}`)}">${GLOBE}</button><button type="button" class="gn-burger" aria-expanded="false" data-open="${u("menu")}" data-close="${u("close")}" aria-label="${u("menu")}"><i></i><i></i></button></div><div class="gn-sheet" aria-hidden="true"></div><div class="gn-veil" aria-hidden="true"></div></header>`;
 }
 
 /** Куда ведёт «Далее»: на следующую страницу по порядку чтения, с последней — к началу. */
-const nextOf = (slug: string) => (l: Lang): Link | undefined => {
-  const section = sectionOf(slug);
-  if (section?.id === "books") {
-    const shelves = bookShelves(l, false), current = slug.startsWith("prabhupada-books") ? 1 : slug.startsWith("acharya-books") ? 2 : 0;
-    return shelves[(current + 1) % shelves.length];
-  }
-  const all = ORDER(l), i = all.findIndex(x => x.slug === slug), x = all[(i + 1) % all.length];
-  return i < 0 ? undefined : sectionOf(x.slug)?.id === "books" ? bookShelves(l, false)[0] : link(l, x.slug, x.name, x.spa);
-};
+const nextOf = (slug: string) => (l: Lang): Link | undefined => { const all = ORDER(l), i = all.findIndex((x) => x.slug === slug), x = all[(i + 1) % all.length]; return i < 0 ? undefined : link(l, x.slug, x.name, x.spa); };
 /**
  * Конец страницы, как у Apple под каждой линейкой (apple.com/iphone: «Explore iPhone», «Shop iPhone», «More from iPhone»): крупно — остальные страницы
  * этого раздела, рядом следующий раздел и другие страницы. Раздел из одной страницы сразу показывает следующие. Первая ссылка — та же, что у «Далее».
@@ -179,9 +146,9 @@ export function nextBar(m: Menu): string {
   const { l } = m, own = sectionOf(m.here); if (!own || !SITE_ORDER.some((x) => x.slug === m.here)) return ""; const S = SHOWN(l);
   const whole = (s: Section) => [{ slug: s.slug, name: s.title, spa: s.spa }, ...pagesIn(l, s.id)].filter(has(l)), k = Math.max(0, S.indexOf(own)), i = whole(own).findIndex((x) => x.slug === m.here), ahead = [...whole(own).slice(i + 1), ...whole(own).slice(0, i)];
   const ways = [...(i + 1 < whole(own).length ? [[own, ahead] as const] : []), ...[1, 2].map((d) => S[(k + d) % S.length]).map((s) => [s, whole(s)] as const)].slice(0, 2);
-  const shown = new Set([m.here, ...ways.flatMap(([, list]) => list.map((x) => x.slug))]), rest = [...(own.id === "books" ? [] : ahead.map((x) => link(l, x.slug, x.name, x.spa))), ...near(l, own, m.here, false), ...others(l)].filter((x, j, all) => all.findIndex((y) => y.href === x.href) === j && ![...shown].some((s) => at(l, s) === x.href) && !((own.id === "books" || ways.some(([s]) => s.id === "books")) && bookShelves(l).some(b => b.href === x.href))).slice(0, 4);
-  const col = (n: number, head: string, list: Link[]) => `<section style="--g:${n}"><h3 style="--i:0">${glue(head)}</h3><ul>${list.map((x, j) => `<li style="--i:${j + 1}">${menuLink(m, x)}</li>`).join("")}</ul></section>`;
-  return `<nav class="nx${m.light ? " lit" : ""}"${m.light ? " data-light" : ""} aria-label="${say(l, UI.on)}"><h2>${say(l, UI.on)}</h2><div class="nx-cols">${(own.id === "books" ? col(0, say(l, ["Books","Книги"]), unique([nextOf(m.here)(l)!, ...bookShelves(l)].filter(x => x.href !== open(l, m.here)))) + ways.filter(([s]) => s.id !== "books").slice(0,1).map(([s,list]) => col(1,say(l,s.name),list.map(x => link(l,x.slug,x.name,x.spa)))).join("") : ways.map(([s, list], n) => col(n, say(l, s.name), s.id === "books" ? bookShelves(l) : list.map((x) => link(l, x.slug, x.name, x.spa)))).join(""))}${rest.length ? col(2, say(l, UI.more), rest) : ""}</div></nav>`;
+  const shown = new Set([m.here, ...ways.flatMap(([, list]) => list.map((x) => x.slug))]), rest = [...ahead.map((x) => link(l, x.slug, x.name, x.spa)), ...near(l, own, m.here, false), ...others(l)].filter((x, j, all) => all.findIndex((y) => y.href === x.href) === j && ![...shown].some((s) => at(l, s) === x.href)).slice(0, 4);
+  const col = (n: number, head: string, list: Link[]) => `<section style="--g:${n}"><h3 style="--i:0">${glue(head)}</h3><ul>${list.map((x, j) => `<li style="--i:${j + 1}">${a(x)}</li>`).join("")}</ul></section>`;
+  return `<nav class="nx${m.light ? " lit" : ""}"${m.light ? " data-light" : ""} aria-label="${say(l, UI.on)}"><h2>${say(l, UI.on)}</h2><div class="nx-cols">${ways.map(([s, list], n) => col(n, say(l, s.name), list.map((x) => link(l, x.slug, x.name, x.spa)))).join("")}${rest.length ? col(2, say(l, UI.more), rest) : ""}</div></nav>`;
 }
 
 /** Строка страницы и карточка, в которую она раскрывается. */
@@ -190,11 +157,11 @@ export function localBar(m: Menu): string {
   const name = m.name ?? (own ? say(l, own.name) : say(l, HOME)), title = m.title ?? name;
   const localPlaces = m.places ?? (part ? chapters(l, k) : home ? DHAMA_PARTS.map((x) => place(l, "", say(l, x.name), x.id)) : []);
   const places = m.here === "srila-prabhupada" && !localPlaces.some(x => x.href.endsWith("#photos")) ? [...localPlaces, { label: u("photos"), href: "#photos" }] : localPlaces;
-  const more = [...(m.more ?? []), ...bookActions(l, m.here), ...(home ? [...others(l), ...feed(l)] : own ? [...(own.slug === m.here ? [] : [ownBookShelf(l, own.slug) ?? link(l, own.slug, own.spa ? own.name : own.title, own.spa)]), ...near(l, own, m.here, false).filter((x) => !m.more?.some((y) => y.href === x.href))] : [])];
+  const more = [...(m.more ?? []), ...(home ? [...others(l), ...feed(l)] : own ? [...(own.slug === m.here ? [] : [link(l, own.slug, own.spa ? own.name : own.title, own.spa)]), ...near(l, own, m.here, false).filter((x) => !m.more?.some((y) => y.href === x.href))] : [])];
   const go = !home && after ? `<a class="ln-go" href="${esc(after.href)}"${after.to === undefined ? "" : ` data-to="${after.to}" data-hash=""`} aria-label="${esc(`${u("next")}: ${after.label}`)}">${u("next")}</a>` : "";
   return `<div class="ln${m.light ? " lit" : ""}" inert><div class="ln-strip${name.length > 14 ? " long" : ""}${name.length > 20 ? " full" : ""}"><a class="ln-name" href="${at(l, m.here)}" data-top>${esc(name)}</a><button type="button" class="ln-open" aria-haspopup="dialog" aria-expanded="false">${u("explore")}</button>${go}</div>`
     + `<div class="ln-card" role="dialog" aria-modal="true" aria-label="${esc(title)}" inert><button type="button" class="ln-close" aria-label="${u("close")}">${CROSS}</button><div class="ln-in">`
-    + `<div class="ln-head"><h2>${glue(title)}</h2>${go}</div>${places.length ? `<h3>${u("over")}</h3><ul class="ln-places" style="--rows:${Math.ceil(places.length / 2)}">${places.map((x) => `<li>${a(x)}</li>`).join("")}</ul>` : ""}${more.length ? `<h3>${u("related")}</h3><ul class="ln-more">${unique(more).map((x) => `<li>${menuLink(m, x)}</li>`).join("")}</ul>` : ""}<h3>${u("directory")}</h3><div class="ln-directory">${groups(l).map(g => ({...g, links: groupLinks(l, g.sections).filter(x => x.href !== at(l, m.here) && !more.some(y => y.href === x.href))})).filter(g => g.links.length).map(g => `<section><h4>${glue(say(l, g.name))}</h4><ul>${g.links.map(x => `<li>${menuLink(m, x)}</li>`).join("")}</ul></section>`).join("")}</div></div></div></div><div class="ln-veil" aria-hidden="true"></div>`;
+    + `<div class="ln-head"><h2>${glue(title)}</h2>${go}</div>${places.length ? `<h3>${u("over")}</h3><ul class="ln-places" style="--rows:${Math.ceil(places.length / 2)}">${places.map((x) => `<li>${a(x)}</li>`).join("")}</ul>` : ""}${more.length ? `<h3>${u("related")}</h3><ul class="ln-more">${unique(more).map((x) => `<li>${a(x)}</li>`).join("")}</ul>` : ""}<h3>${u("directory")}</h3><div class="ln-directory">${groups(l).map(g => ({...g, links: groupLinks(l, g.sections).filter(x => x.href !== at(l, m.here) && !more.some(y => y.href === x.href))})).filter(g => g.links.length).map(g => `<section><h4>${glue(say(l, g.name))}</h4><ul>${g.links.map(x => `<li>${a(x)}</li>`).join("")}</ul></section>`).join("")}</div></div></div></div><div class="ln-veil" aria-hidden="true"></div>`;
 }
 
 /* ── подвал ── */
@@ -212,7 +179,7 @@ export function footBar(m: Menu, notes = ""): string {
   const out = ([label, href]: readonly [string, string]) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
   const block = (n: number, head: string, list: string[]) => `<section style="--n:${n}"><h3><button type="button" aria-expanded="false" aria-controls="gf-${n}">${head}${TURN}</button><span>${head}</span></h3><ul id="gf-${n}">${list.map((x) => `<li>${x}</li>`).join("")}</ul></section>`;
   const gs = groups(l), N = gs.length;
-  const group = (g: typeof gs[number], j: number) => block(j + 1, glue(say(l, g.name)), unique(g.sections.flatMap(s => [...sectionLinks(l, s), ...chapters(l, SECTIONS.indexOf(s))])).map(x => menuLink(m, x)));
+  const group = (g: typeof gs[number], j: number) => block(j + 1, glue(say(l, g.name)), unique(g.sections.flatMap(s => [...sectionLinks(l, s), ...chapters(l, SECTIONS.indexOf(s))])).map(x => a(x)));
   const news = block(N + 1, u("feed"), feed(l).map(x => a(x))), [insta, tele] = SOCIAL.map(([head, list], j) => block(N + 2 + j, head, list.map(out)));
   const crumb = own && !top ? `<a class="gf-up" href="${open(l, own.slug)}"${own.spa ? ` data-to="${own.slug}" data-hash=""` : ""}>${glue(say(l, own.name))}</a>${STEP}` : "";
   const tongue = ([x, href]: [Lang, string]) => (x === l ? `<span lang="${tongueOf(x).tag}">${tongueOf(x).label}</span>` : `<a class="gf-tongue" href="${esc(href)}" hreflang="${tongueOf(x).tag}" lang="${tongueOf(x).tag}">${tongueOf(x).label}</a>`);

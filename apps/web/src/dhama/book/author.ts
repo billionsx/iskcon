@@ -4,7 +4,6 @@ import { globalBar, localBar, nextBar, footBar, type Menu } from "../menu/menu";
 import { articles } from "../editorial/notes";
 import { sClassLabel } from "./s-class";
 import data from "./author.json";
-import bookUI from "./ui.json";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const channel = "https://t.me/anudasa";
@@ -38,7 +37,7 @@ export function authorPage(l: Lang, css: string, js: string) {
     const when = new Date(day+"T00:00:00Z").toLocaleDateString(l,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
     return `<li><a href="${channel}/${post}"><time class="t-card" datetime="${day}">${when}</time><strong class="t-sub">${txt(x.text)}</strong><span aria-hidden="true">↗</span></a></li>`;
   }).join("");
-  const books = data.books.map(x => `<li id="book-${x.id}"><time class="t-card">${x.id}</time><h3 class="t-title2">${link(x.id === 2011 ? at(l,"gauranga-book") : channel + "/759", txt(x.text))}</h3>${x.id===2014 ? "<p>"+txt(data.heart)+"</p>" : ""}${x.id===2011 ? `<p><a class="out" href="${at(l,"gauranga-book/read")}">${txt(bookUI.read)} <span aria-hidden="true">›</span></a></p>` : ""}</li>`).join("");
+  const books = data.books.map(x => `<li id="book-${x.id}"><time class="t-card">${x.id}</time><h3 class="t-title2">${link(x.id === 2011 ? at(l,"gauranga-book") : channel + "/759", txt(x.text))}</h3>${x.id===2014 ? "<p>"+txt(data.heart)+"</p>" : ""}</li>`).join("");
   return `<!doctype html><html lang="${l}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${name} · Mahābhāva Dhāma</title><meta name="description" content="${desc}"><meta name="robots" content="noindex, nofollow, noarchive">
