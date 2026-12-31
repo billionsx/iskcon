@@ -12,6 +12,8 @@ for w in (640, 960, 1440, 1680):
     (im if w == W else im.resize((w, round(H * w / W)), Image.LANCZOS)).save(out / f"hero-{w}.webp", "WEBP", quality=88, method=6)
 h = round(W * 630 / 1200); top = round((H - h) * 0.42); share = im.crop((0, top, W, top + h)).resize((1200, 630), Image.LANCZOS)
 for l in ("en", "ru"): share.save(out / f"share-{l}.jpg", "JPEG", quality=90, optimize=True)
+card = Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request("https://mahabhava.com/who/ramananda.webp", headers={"User-Agent": "Mozilla/5.0"}), timeout=120).read())).convert("RGB"); print("::notice::карточка", card.size); assert card.size == (744, 784), card.size
+card.save(out / "card-744.webp", "WEBP", quality=90, method=6); card.resize((640, round(784 * 640 / 744)), Image.LANCZOS).save(out / "card-640.webp", "WEBP", quality=88, method=6)
 TOK, ACC, B, P = os.environ["CLOUDFLARE_API_TOKEN"], os.environ["CLOUDFLARE_ACCOUNT_ID"], "mahabhava-media", "persona/ramananda-raya/"
 me = json.load(urllib.request.urlopen(urllib.request.Request("https://api.cloudflare.com/client/v4/user/tokens/verify", headers={"Authorization": f"Bearer {TOK}"})))
 s3 = boto3.client("s3", endpoint_url=f"https://{ACC}.r2.cloudflarestorage.com", region_name="auto", aws_access_key_id=me["result"]["id"], aws_secret_access_key=hashlib.sha256(TOK.encode()).hexdigest())
