@@ -22,7 +22,7 @@ import { FilmViewer, type Frame } from "./FilmViewer";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 import { meter } from "./meter"; import { turns, type Turns } from "./turns"; import { Wave, type Turn } from "./turn"; import { Ocean, type Tide } from "./ocean"; import { Chrono } from "./chrono/Chrono"; import { TravelsScene, type Travels } from "./trip"; import { PASSAGE, PassageScene, type Passage } from "./passage"; import { Canvas, GlobeCanvas, Loop, Pin, River, calm, entry, progress, step as at } from "./stage";
 import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName, useColumns } from "./galleries";
-import { Course, Foot } from "./course";
+import { Course, Foot, way } from "./course";
 import { CHAPTERS } from "./menu/menu";
 import { DHAMA_PARTS, LEVELS, LEVELS_SAY, sitePage } from "./pages";
 import { Numbers } from "./numbers";
@@ -47,7 +47,7 @@ interface Proof { text: string; sign: string; key?: string; gloss?: { term: stri
 type Scene = { proofs?: Proof[]; mark?: string; as?: As } & (   // as — вид блока Apple на главной (blocks/blocks.tsx)
   | Life   // рассказ о Шриле Прабхупаде и его плодах (life.tsx)
   | { t: "path"; steps: string[] }
-  | { t: "chapter"; title: string; lead: string | null }
+  | { t: "chapter"; title: string; lead: string | null; period?: string }
   | { t: "statement"; text: string }
   | { t: "rail"; images: string[]; caps: (string | null)[]; eyebrow: string | null; look?: LookName }
   | { t: "youtube"; id: string }
@@ -66,7 +66,7 @@ type Scene = { proofs?: Proof[]; mark?: string; as?: As } & (   // as — вид
   | { t: "road"; title: string; stops: Stop[] }
   | { t: "essay"; title: string | null; byline: string | null; paras: string[]; link: string | null }
   | { t: "guests"; guests: Guest[] }
-  | { t: "bridge"; n: number; title: string; say: string; fx?: VisionFx; more?: VisionPart[] }   // связка: чем часть вытекает из прежней
+  | { t: "bridge"; n: number; title: string; say: string; fx?: VisionFx; more?: VisionPart[]; opening?: { title: string; lead: string; visit: string } }   // связка: чем часть вытекает из прежней
   | { t: "nums" }
   | { t: "verses"; items: Proof[] }   // несколько цитат об одном — одним блоком
   | { t: "chronicle"; months: Guest[] }
@@ -283,6 +283,30 @@ function build(blocks: Block[], page: Page = "") {
   for (const s of scenes) if (s.t === "rail" && s.images.length > 3) { const keep = s.images.map((x) => !told.has(x)); s.images = s.images.filter((_, i) => keep[i]); s.caps = s.caps.filter((_, i) => keep[i]); } else if (s.t === "chronicle") s.months = s.months.map((m) => ({ ...m, items: m.items.filter((x) => !shown.has(x.src)) })).filter((m) => m.items.length);
   if (hero && extras.hero_tall) scenes.push({ t: "figure", src: hero, cap: null });   // широкий снимок всей Дхамы стоит дальше, в свою величину: на весь экран Мака его точек не хватает
   const laid = extras.plot ? follow(scenes, extras.plot, page) : { scenes, book: [] as number[][] };
+  // Авторское вступление: одно определение на снимке, его смысл и первый вход перед длинной сценой.
+  // Сборка без скриптов вызывает тот же build. Не дробим произвольный новый текст из базы по знакам препинания.
+  const start = laid.scenes[0];
+  if (!page && start?.t === "bridge" && start.fx === "vines" && lead === "Махабхава Дхама — маленький странствующий храм, сокровенный и невероятный. В нём встречаются два океана любви к Богу: игры Шримати Радхарани и Кришны и игры Гауранги Махапрабху.") {
+    lead = "Махабхава Дхама — маленький странствующий храм, сокровенный и невероятный.";
+    start.opening = { title: "Здесь встречаются два океана любви к Богу.", lead: "Игры Шримати Радхарани и Кришны и игры Гауранги Махапрабху.", visit: "Кто на алтаре" };
+  }
+
+  // Полные имена один раз: на главной при первом даршане, в истории в заголовке.
+  // После сборки глав, чтобы не менять поиск по исходным словам, якоря и порядок глав.
+  if (!page || page === "history") {
+    const portrait = laid.scenes.find((s) => s.t === "rail" && s.as === "tile");
+    for (const scene of laid.scenes) {
+      if (scene.t !== "chapter" || scene.title !== "Махабхава Сварупини Гауранги Шри Радха и Ее возлюбленный Расика Шекхар Расарадж Шьямасундара") continue;
+      if (scene.lead !== `В июне 2017 года в жизнь dāsa пришли прекрасные Божества: ${scene.title}. Они сотканы из Махабхава Премы, высшей любви к Богу.`) continue;
+      if (!page && portrait?.t === "rail" && portrait.caps.includes(scene.title)) {
+        // title остаётся полным именем главы в содержании. У галереи свой заголовок — дата.
+        scene.period = "Июнь 2017 года";
+        scene.lead = "В жизнь dāsa пришли прекрасные Божества. Они сотканы из Махабхава Премы, высшей любви к Богу.";
+      } else {
+        scene.lead = "В июне 2017 года в жизнь dāsa пришли прекрасные Божества. Они сотканы из Махабхава Премы, высшей любви к Богу.";
+      }
+    }
+  }
   return { ...laid, hero, lead, guests: stat, visits: scenes.flatMap((s) => (s.t === "guests" ? s.guests : [])), extras };
 }
 
@@ -733,13 +757,16 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     out.push(<div key={`${i}t`} className={`ab ab-tone ${shade}` + (led ? " led" : "")} data-tone="">{out.splice(from)}</div>);
   };
   let head: Head | null = null, tone = "";   // head — заголовок, который берёт следующий блок; tone — краска светлого раздела, на котором стоит вход в часть
+  const start = scenes[0];
+  const openingEntry = home && start?.t === "bridge" && start.opening
+    ? scenes.find((s) => s.t === "enter" && s.slug === DHAMA_PARTS[0].slug) : undefined;
   scenes.forEach((s, i) => {
     const was = tone, from = out.length; tone = "";
     if (s.as && ((): boolean => { switch (s.as) {   // виды блоков apple.com: каждой теме свой
       case "tile": case "tiles": if (s.t === "rail") { out.push(<HomeTiles key={i} images={s.images} caps={s.caps} />); return true; } break;
       case "bento": out.push(nums(`${i}n`, true)); tone = "ab-grey"; return true;
       case "trio": if (s.t === "wave") { out.push(<Wave key={i} s={s} rest={<Trio s={s} />} />); if (s.proofs?.length) out.push(<QuoteCards key={`${i}p`} items={s.proofs} k={kit} />); return true; } break;
-      case "head": if (s.t === "chapter") { head = { title: s.title, lead: s.lead, ch: typo(chapterOf(s.title)) }; return true; } break;
+      case "head": if (s.t === "chapter") { head = { title: s.period ?? s.title, lead: s.lead, ch: typo(chapterOf(s.title)) }; return true; } break;
       case "shelf": if (s.t === "aside") { out.push(<Shelf key={i} s={s} head={head} k={kit} />); head = null; return true; } break;
       case "highlights": if (s.t === "rail") { out.push(<Highlights key={i} images={s.images} caps={s.caps} head={head} />); head = null; return true; } break;
       case "intro": if (s.t === "chapter") { out.push(<Intro key={i} title={s.title} lead={s.lead} ch={typo(chapterOf(s.title))} />); return true; } break;
@@ -771,7 +798,21 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
         if (proofs) out.push(proofs);
         if (!numsShown) { numsShown = true; out.push(nums(`${i}n`)); }
         break;
-      case "bridge": if (s.fx) { out.push(<Vision key={i} fx={s.fx} chapter={s.title} part={s.n} parts={[...(s.say ? [{ text: s.say, own: true }] : []), ...(s.more ?? [])]} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break; } if (!s.say) { out.push(<div key={i} className="mds-mark" data-ch={typo(s.title)} data-part={s.n} />); break; }   /* вступление части снято словом владельца 28.12.2026: в меню часть остаётся и ведёт к первому блоку */ out.push(<Bridge key={i} n={s.n} title={s.title} say={s.say} />); break;
+      case "bridge": if (s.fx) {
+        if (s.opening) {
+          out.push(<section key={`${i}open`} className="ab ab-split ab-black ab-welcome" data-part={s.n} data-ch={typo(s.title)} aria-label={typo(s.title)}>
+            <div className="ab-in">
+              <h2>{typo(s.opening.title)}</h2>
+              <div><p>{typo(s.opening.lead)}</p>
+                <div className="ab-welcome-links">
+                  {openingEntry?.t === "enter" && <a className="ab-btn" {...way(openingEntry.slug)}>{typo(openingEntry.text)}</a>}
+                  <a className="mds-tale-more" {...way("companions", "3")}>{typo(s.opening.visit)}<i aria-hidden /></a>
+                </div>
+              </div>
+            </div>
+          </section>);
+        }
+        out.push(<Vision key={i} fx={s.fx} chapter={s.opening ? undefined : s.title} part={s.opening ? undefined : s.n} parts={[...(s.say ? [{ text: s.say, own: true }] : []), ...(s.more ?? [])]} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break; } if (!s.say) { out.push(<div key={i} className="mds-mark" data-ch={typo(s.title)} data-part={s.n} />); break; }   /* вступление части снято словом владельца 28.12.2026: в меню часть остаётся и ведёт к первому блоку */ out.push(<Bridge key={i} n={s.n} title={s.title} say={s.say} />); break;
       case "nums": out.push(nums(`${i}n`)); break;
       case "verses": out.push(<Proofs key={i} items={s.items} center={false} narrow={false} free icons={extras.icons} />); break;
       case "chapter":
@@ -806,7 +847,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
         </figure></section>);
         break;
       case "beyond": out.push(<BeyondCards key={i} s={s} />); break;
-      case "enter": out.push(<Enter key={i} slug={s.slug} text={s.text} tone={was} />); break;
+      case "enter": if (s !== openingEntry) out.push(<Enter key={i} slug={s.slug} text={s.text} tone={was} />); break;
       case "more": out.push(<Beside key={i} text={s.text} />); break;
       case "wave": out.push(<Wave key={i} s={s} />); break;
       case "travels": out.push(<TravelsScene key={i} s={s} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break;

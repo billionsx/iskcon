@@ -90,6 +90,9 @@
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .mds.mds.mds .ab-wipe h2 { animation: ab-wipe linear both; animation-timeline: view(); animation-range: entry 60% cover 52%; } } }
 @keyframes ab-wipe { from { background-position: 0 100%; } to { background-position: 0 0; } }
 .mds.mds.mds .ab-split .ab-in { display: grid; gap: 16px; } .mds.mds.mds .ab-split h2 { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } .mds.mds.mds .ab-split p { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); font-weight: 600; color: var(--ink-2); text-wrap: pretty; } @media (min-width: 735px) { .mds.mds.mds .ab-split .ab-in { grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; } .mds.mds.mds .ab-split p { padding-top: 10px; } }
+.mds.mds.mds .ab-welcome .ab-welcome-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; }
+.mds.mds.mds .ab-welcome .ab-welcome-links a { min-height: 44px; margin: 0; text-wrap: balance; }
+.mds.mds.mds .ab-welcome .ab-welcome-links .mds-tale-more { color: var(--ab-blue); }
 .mds.mds.mds .ab-intro h3 { margin-top: 24px; font-family: var(--font-display); font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; text-wrap: balance; } .mds.mds.mds .ab-intro p { max-width: 40em; margin-top: 12px; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); text-wrap: pretty; }
 .mds.mds.mds .ab-split + .ab-intro { padding-top: 0; } .mds.mds.mds .ab-split + .ab-intro .ab-in::before { content: ""; display: block; height: 1px; margin-bottom: var(--section); background: var(--s-line); }
 

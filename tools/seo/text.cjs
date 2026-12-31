@@ -32,6 +32,8 @@ function html(canon) {
     if (typeof v === "string") return ok(v) && !SKIP.has(k) ? (HEAD.has(k) && v.length < 90 ? `<h${deep > 1 ? 3 : 2}>${w(v)}</h${deep > 1 ? 3 : 2}>` : p(v)) : "";
     if (Array.isArray(v)) { if (SKIP.has(k)) return ""; const names = v.filter((x) => ok(x)); if (names.length === v.length && v.length > 2 && v.every((x) => x.length < 90)) return `<ul>${names.map((x) => `<li>${w(x)}</li>`).join("")}</ul>`; const named = v.filter((x) => x && typeof x === "object" && ok(x.name) && !WORDS.some((q) => ok(x[q]))); if (named.length === v.length && v.length > 2) return `<ul>${v.map((x) => `<li>${w(x.name)}</li>`).join("")}</ul>`; return v.map((x) => go(x, k, deep)).join(""); }
     if (!v || typeof v !== "object" || (SKIP.has(k) && k !== "photo")) return "";
+    // У исторической галереи название главы остаётся в меню, читателю на главной показываем дату.
+    if (v.t === "chapter" && v.period) return go(v.period, "title", deep) + go(v.lead, "lead", deep);
     const q = WORDS.find((x) => ok(v[x])), s = SIGN.find((x) => ok(v[x])); let out = "", rest = Object.entries(v);
     if (q && s && !v.own) { const text = w(v[q]); out = ["title", "chapter", "eyebrow"].filter((x) => ok(v[x])).map((x) => go(v[x], x, deep)).join(""); if (!seen.has(text)) { seen.add(text); out += `<blockquote><p>${text}</p><footer>${w(v[s])}${ok(v.about) ? `, ${w(v.about)}` : ""}</footer></blockquote>`; } rest = rest.filter(([x]) => ![q, s, "about", "title", "chapter", "eyebrow", "date"].includes(x)); }
     return out + rest.map(([x, y]) => go(y, x, deep + 1)).join("");
