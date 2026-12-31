@@ -1,0 +1,37 @@
+{
+ "id": "ramananda-raya",
+ "status": "live",
+ "slug": "ramananda-ray",
+ "aliases": [
+  "ramananda",
+  "ramananda-rai",
+  "ramananda-roy",
+  "srila-ramananda-raya",
+  "srila-ramananda-ray"
+ ],
+ "aliasesRu": [
+  "Рамананда-Рай",
+  "Рамананда",
+  "Шрила-Рамананда-Рай"
+ ],
+ "library": [
+  "ramananda-raya"
+ ],
+ "name": {
+  "en": "Śrīla Rāmānanda Rāya",
+  "ru": "Шрила Рамананда Рай"
+ },
+ "short": {
+  "en": "Śrīla Rāmānanda Rāya",
+  "ru": "Шрила Рамананда Рай"
+ },
+ "title": {
+  "en": "Śrīla Rāmānanda Rāya. Mahābhāva Dhāma",
+  "ru": "Шрила Рамананда Рай. Махабхава Дхама"
+ },
+ "description": {
+  "en": "The meeting on the bank of the Godāvarī, the conversation on the ultimate goal of life, Rasarāja and Mahābhāva in one form, and the words of the Lord about him.",
+  "ru": "Встреча на берегу Годавари, беседа о высшей цели жизни, Расарадж и Махабхава в одном образе и слова Господа о нём."
+ },
+ "share": "hero"
+}
