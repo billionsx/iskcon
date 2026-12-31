@@ -26,6 +26,8 @@ import re
 import sys
 from pathlib import Path
 
+import laws_exact
+
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "apps" / "web" / "src"
 
@@ -256,7 +258,12 @@ def check_rules():
                     continue
                 if "lint-ok" in line:      # явное исключение с объяснением рядом
                     continue
-                if r["pattern"].search(line):
+                # Н010 в CSS разбирает check_n010_css: там видно, второй ли это слой.
+                if r["id"] == "ЗКН-Н010" and fp.suffix == ".css":
+                    continue
+                # И002: сверенная дословная цитата с источником остаётся как в книге.
+                probe = laws_exact.without_exact_quotes(line) if r["id"] == "ЗКН-И002" else line
+                if r["pattern"].search(probe):
                     bad.append((r, str(fp.relative_to(ROOT)), i, line.strip()[:90]))
 
     if tool_rules:
@@ -269,6 +276,20 @@ def check_rules():
                 for r in tool_rules:
                     if r["pattern"].search(line):
                         bad.append((r, str(fp.relative_to(ROOT)), i, line.strip()[:90]))
+    return bad
+
+
+def check_n010_css():
+    """ЗКН-Н010 в CSS: нарушение — ВТОРОЙ липкий слой на top:0, а не любой (laws_exact.n010_layers)."""
+    rule = next(r for r in RULES if r["id"] == "ЗКН-Н010")
+    menu = SRC / "dhama" / "menu" / "menu.css"
+    strip = laws_exact.page_strip(menu.read_text(encoding="utf-8")) if menu.exists() else 0
+    bad = []
+    for fp in sorted(SRC.rglob("*.css")):
+        if "/music/" in str(fp) or "/play/" in str(fp):
+            continue
+        for i, sel, why in laws_exact.n010_layers(fp.read_text(encoding="utf-8"), strip):
+            bad.append((rule, str(fp.relative_to(ROOT)), i, "%s — %s" % (sel[:50], why)))
     return bad
 
 
@@ -727,7 +748,7 @@ def check_d016_liquidglass():
 
     Гейт держит три опоры материала:
       1) слои линзирования .gtab-lens-mag / .gtab-lens-edge существуют
-         и в CSS, и в разметке TabBar (App.tsx рендерит копии .gtab-lens-row);
+         и в CSS, и в разметке того TabBar, который импортирует App.tsx;
       2) меню невыделяемо: в globals.css есть `-webkit-user-select: none`;
       3) цветные плёнки на выделении запрещены: маркеры старой «дисперсии»
          `rgba(230, 120, 220` / `rgba(90, 150, 255` в globals.css отсутствуют.
@@ -738,13 +759,11 @@ def check_d016_liquidglass():
     css = SRC / "ui" / "globals.css"
     app = SRC / "App.tsx"
     ct = css.read_text(encoding="utf-8")
-    at = app.read_text(encoding="utf-8")
     for marker in ("gtab-lens-mag", "gtab-lens-edge", "-webkit-user-select: none"):
         if marker not in ct:
             bad.append((rule, str(css.relative_to(ROOT)), 1, "нет обязательного слоя/правила: " + marker))
-    for marker in ("gtab-lens-mag", "gtab-lens-edge", "gtab-lens-row"):
-        if marker not in at:
-            bad.append((rule, str(app.relative_to(ROOT)), 1, "TabBar не рендерит слой линзы: " + marker))
+    for src, marker in laws_exact.d016_missing(app):
+        bad.append((rule, str(src.relative_to(ROOT)), 1, "TabBar не рендерит слой линзы: " + marker))
     for i, line in enumerate(ct.split("\n"), 1):
         if "rgba(230, 120, 220" in line or "rgba(90, 150, 255" in line:
             bad.append((rule, str(css.relative_to(ROOT)), i, line.strip()[:80]))
@@ -755,7 +774,7 @@ def main():
     if "--update-baseline" in sys.argv:
         check_ratchet(update=True)
         return 0
-    bad = (check_rules() + check_prose_law() + check_floor_law() + check_missing_imports()
+    bad = (check_rules() + check_n010_css() + check_prose_law() + check_floor_law() + check_missing_imports()
            + check_unique_ids() + check_cyrillic_b() + check_d002_primitives() + check_f022_glob() + check_d016_liquidglass() + check_ratchet())
     if not bad:
         print("\nЛИНТЕР ЗАКОНОВ: нарушений нет ✓")
