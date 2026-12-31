@@ -264,7 +264,8 @@ export const creeper = (at: (p: number) => number): Shade => ({ key: "creeper", 
   if (w >= 1069) { const H = Math.max(h * 1.05, Math.min(h * 1.16, (w * 0.5) / k)), W = H * k; return { A: [w * 0.25 - W / 2, low(H, (h - H) * 0.5), W, H], B, D: [h, Math.min(w * 0.53, w * 0.25 + W / 2 - 1), 0.1, h], R }; }
   const room = h * (w >= 735 ? 0.675 : 0.612), full = Math.max(w / k, room), H = full + (Math.min(full, (room * 0.96 - 52) / 0.74) - full) * whole, W = H * k, x = (w - W) / 2;
   const fence = sm((q - 3.9) / 0.65) * (1 - sm((q - 5.7) / 0.8));   // изгородь у корня видна вся
-  return { A: [x, low(H, (room - H) * (0.42 + 0.46 * fence)), W, H], B, D: [room, 0, x > 0.5 ? Math.min(0.17, (3 * x) / W) : 0, h], R };
+  const sprout = sm((q - 2.2) / 0.5) * (1 - sm((q - 4.05) / 0.5)), y = (room - H) * (0.42 + 0.46 * fence), up = y + (Math.max(y, 52 - 0.09 * H) - y) * sprout;   // верхушка ростка не заходит под строку меню
+  return { A: [x, low(H, up), W, H], B, D: [room, 0, x > 0.5 ? Math.min(0.17, (3 * x) / W) : 0, h], R };
 } });
 /* Парампара: та же лиана бхакти, от золотого побега до сияющих плодов.
  * В узком окне рисунок над стихом, в широком справа. Лист 4×4 уже есть в проекте:
@@ -279,6 +280,19 @@ const lineageVine = (w: number, h: number, p: number, still: boolean) => {
 /** Простой холст: та же картина без движения воды. */
 const still = new Map<string, HTMLImageElement>();
 const load = (src: string) => { let i = still.get(src); if (!i) { i = new Image(); i.src = src; i.onload = () => window.dispatchEvent(new Event("mds-flora")); still.set(src, i); } return i; };
+/** Лиана картинами: на любой остановке стоит один кадр, соседний сменяет его по времени, и два роста не просвечивают друг сквозь друга. */
+export const flatCreeper = (at: (p: number) => number): Draw => {
+  const S = creeper(at); let was = -1, now = -1, k = 1, last = 0;
+  return (g, w, h, p, t) => {
+    const rest = t === 0 && p === 1, ripe = 8.6; let x = p; if (rest) { let a = 0, b = 1; for (let i = 0; i < 24; i++) { x = (a + b) / 2; if (at(x) < ripe) a = x; else b = x; } }
+    const im = load(creeperSheet); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); if (!im.complete || !im.naturalWidth) return;
+    const n = Math.max(0, Math.min(15, Math.round(at(x) - 0.55))), dt = Math.min(0.05, Math.max(0, t - last)); last = t; if (now < 0 || rest) { was = now = n; k = 1; } else if (n !== now && k >= 1) { was = now; now = n; k = 0; } k = Math.min(1, k + dt / 0.35);
+    const v = S.set(w, h, x, 0), [X, Y, W, H] = v.A, [low, end, side] = v.D!, cw = im.naturalWidth / 4, ch = im.naturalHeight / 4, put = (c: number, a: number) => { g.globalAlpha = a; g.drawImage(im, (c % 4) * cw + 2, Math.floor(c / 4) * ch + 2, cw - 4, ch - 4, X, Y, W, H); };
+    if (k < 1) put(was, 1); put(now, sm(k)); g.globalAlpha = 1;
+    const dark = (x0: number, y0: number, x1: number, y1: number) => { const f = g.createLinearGradient(x0, y0, x1, y1); f.addColorStop(0, "rgba(0,0,0,0)"); f.addColorStop(1, "rgb(0,0,0)"); g.fillStyle = f; g.fillRect(0, 0, w, h); };
+    dark(0, low - H * 0.13, 0, low); dark(0, Y + H * 0.035, 0, Y); if (side > 0) { if (X > 0.5) dark(X + W * side, 0, X, 0); if (end <= 0) dark(X + W * (1 - side), 0, X + W, 0); } if (end > 0) dark(end - w * 0.17, 0, end, 0);
+  };
+};
 export const flatPlate = (fx: string): Draw => (g, w, h, p, t) => {
   if (fx === "seed") {
     const im = load(creeperSheet);
