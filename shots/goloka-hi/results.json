@@ -1,0 +1,82 @@
+[
+  {
+    "language": "hi",
+    "phase": "before",
+    "meta": {
+      "og:description": "आत्मा की घर, गोलोक की यात्रा: वृन्दावन और मायापुर।",
+      "description": "आत्मा की घर, गोलोक की यात्रा: वृन्दावन और मायापुर।",
+      "twitter:description": "आत्मा की घर, गोलोक की यात्रा: वृन्दावन और मायापुर।"
+    },
+    "jsonLd": "आत्मा की घर, गोलोक की यात्रा: वृन्दावन और मायापुर।"
+  },
+  {
+    "language": "hi",
+    "phase": "after-final",
+    "meta": {
+      "og:description": "अपने घर गोलोक की ओर आत्मा की यात्रा: वृन्दावन और मायापुर।",
+      "description": "अपने घर गोलोक की ओर आत्मा की यात्रा: वृन्दावन और मायापुर।",
+      "twitter:description": "अपने घर गोलोक की ओर आत्मा की यात्रा: वृन्दावन और मायापुर।"
+    },
+    "jsonLd": "अपने घर गोलोक की ओर आत्मा की यात्रा: वृन्दावन और मायापुर।"
+  },
+  {
+    "language": "bn",
+    "phase": "before",
+    "meta": {
+      "og:description": "আত্মার ঘরে, গোলোকে ফেরার যাত্রা: বৃন্দাবন ও মায়াপুর।",
+      "description": "আত্মার ঘরে, গোলোকে ফেরার যাত্রা: বৃন্দাবন ও মায়াপুর।",
+      "twitter:description": "আত্মার ঘরে, গোলোকে ফেরার যাত্রা: বৃন্দাবন ও মায়াপুর।"
+    },
+    "jsonLd": "আত্মার ঘরে, গোলোকে ফেরার যাত্রা: বৃন্দাবন ও মায়াপুর।"
+  },
+  {
+    "language": "bn",
+    "phase": "after-final",
+    "meta": {
+      "og:description": "আত্মার ঘরে, গোলোকে ফেরার যাত্রা: বৃন্দাবন ও মায়াপুর।",
+      "description": "আত্মার ঘরে, গোলোকে ফেরার যাত্রা: বৃন্দাবন ও মায়াপুর।",
+      "twitter:description": "আত্মার ঘরে, গোলোকে ফেরার যাত্রা: বৃন্দাবন ও মায়াপুর।"
+    },
+    "jsonLd": "আত্মার ঘরে, গোলোকে ফেরার যাত্রা: বৃন্দাবন ও মায়াপুর।"
+  },
+  {
+    "language": "ru",
+    "phase": "before",
+    "meta": {
+      "og:description": "Путь души домой, на Голоку: Вриндаван и Маяпур.",
+      "description": "Путь души домой, на Голоку: Вриндаван и Маяпур.",
+      "twitter:description": "Путь души домой, на Голоку: Вриндаван и Маяпур."
+    },
+    "jsonLd": "Путь души домой, на Голоку: Вриндаван и Маяпур."
+  },
+  {
+    "language": "ru",
+    "phase": "after-final",
+    "meta": {
+      "og:description": "Путь души домой, на Голоку: Вриндаван и Маяпур.",
+      "description": "Путь души домой, на Голоку: Вриндаван и Маяпур.",
+      "twitter:description": "Путь души домой, на Голоку: Вриндаван и Маяпур."
+    },
+    "jsonLd": "Путь души домой, на Голоку: Вриндаван и Маяпур."
+  },
+  {
+    "language": "en",
+    "phase": "before",
+    "meta": {
+      "og:description": "The soul’s journey home, to Goloka: Vṛndāvana and Māyāpur.",
+      "description": "The soul’s journey home, to Goloka: Vṛndāvana and Māyāpur.",
+      "twitter:description": "The soul’s journey home, to Goloka: Vṛndāvana and Māyāpur."
+    },
+    "jsonLd": "The soul’s journey home, to Goloka: Vṛndāvana and Māyāpur."
+  },
+  {
+    "language": "en",
+    "phase": "after-final",
+    "meta": {
+      "og:description": "The soul’s journey home, to Goloka: Vṛndāvana and Māyāpur.",
+      "description": "The soul’s journey home, to Goloka: Vṛndāvana and Māyāpur.",
+      "twitter:description": "The soul’s journey home, to Goloka: Vṛndāvana and Māyāpur."
+    },
+    "jsonLd": "The soul’s journey home, to Goloka: Vṛndāvana and Māyāpur."
+  }
+]
