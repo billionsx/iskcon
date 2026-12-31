@@ -9,6 +9,7 @@ import { build as buildShelves } from "./src/library/shelf.build";
 import { build as buildBook } from "./src/dhama/book/build";
 import { build as buildDisciples } from "./src/dhama/disciples/build";
 import { build as buildChrono } from "./src/dhama/chrono/build";
+import { build as buildPhotos } from "./src/dhama/archive/photos/build";
 
 /**
  * Preload основного шрифта (Gentium Regular woff2) в <head>.
@@ -85,6 +86,12 @@ function chrono(): Plugin {
   return { name: "chrono", apply: "build", buildStart() { buildChrono(root, null); }, closeBundle() { buildChrono(root, resolve(process.cwd(), "dist")); } };
 }
 
+/** Фотоархив Шрилы Прабхупады (src/dhama/archive/photos): готовая страница на английском и русском. */
+function photos(): Plugin {
+  const root = resolve(process.cwd(), "src/dhama/archive/photos");
+  return { name: "photos", apply: "build", buildStart() { buildPhotos(root, null); }, closeBundle() { buildPhotos(root, resolve(process.cwd(), "dist")); } };
+}
+
 /** Слова презентации без скриптов: для поисковика, мессенджера и читателя, у которого скрипты не работают. */
 function words(): Plugin {
   return { name: "seo-words", apply: "build", generateBundle(_, bundle) {
@@ -107,7 +114,7 @@ function guard(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [guard(), react(), preloadRegularFont(), personas(), book(), disciples(), chrono(), works(), shelves(), words()],
+  plugins: [guard(), react(), preloadRegularFont(), personas(), book(), disciples(), chrono(), photos(), works(), shelves(), words()],
   build: {
     outDir: "dist",
     emptyOutDir: true,

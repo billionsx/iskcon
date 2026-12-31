@@ -21,7 +21,7 @@ const each = (slug: string): Twins => Object.fromEntries(tonguesOf(slug).map((l)
 export const MAPS: Record<string, () => Twins[]> = {
   pages: () => [
     each(""), ...DHAMA_SLUGS.map(each), ...HEADS.filter((h) => h.status === "live").map((h) => each(h.slug)),
-    each("dasa"), ...noteSlugs.map(x => each("dasa/" + x)), each("disciples"), each(CHRONO), each("s-class"), each("gauranga-book"), each("gauranga-book/read"),
+    each("dasa"), ...noteSlugs.map(x => each("dasa/" + x)), each("disciples"), each(CHRONO), each("srila-prabhupada/photos"), each("s-class"), each("gauranga-book"), each("gauranga-book/read"),
   ],
   books: () => libraryBooks(),
   works: () => [each("acharya-books/works"), ...WORKS.map((w) => each(`acharya-books/works/${w.id}`)).filter((x) => worksAt(x.en)?.page?.open)],
