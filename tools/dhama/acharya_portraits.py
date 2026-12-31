@@ -6,6 +6,11 @@ MODE=frames — кадры ролика из хранилища (PICKS: ключ
 MODE=photos — снимки самой страницы листами с ключами (PICKS: ключи через |; пусто — все, что без имён);
 MODE=store — кладёт выбранные (PICKS: имя=Файл) в R2 site/acharya/ целиком, без обрезки и правки.
 """
+if __package__:
+    from .source_http import read_source
+else:
+    from source_http import read_source
+
 import io, json, os, sys, urllib.parse, urllib.request
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -15,7 +20,7 @@ Q = {"bhaktivinoda": ["Bhaktivinoda Thakur", "Bhaktivinoda Thakura portrait", "K
      "prabhupada": ["Bhaktivedanta Swami Prabhupada", "A. C. Bhaktivedanta Swami", "Srila Prabhupada 1970", "Prabhupada portrait"]}
 
 
-def get(u): return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
+def get(u): return read_source(urllib.request.Request(u, headers=UA), timeout=60, operation="Портреты: источник")
 def api(**k): return json.loads(get(API + "?" + urllib.parse.urlencode({"format": "json", "action": "query", "prop": "imageinfo", "iiprop": "size|url|extmetadata|mime", "iiurlwidth": 480, **k})))
 
 
