@@ -11,7 +11,7 @@
 import { easel } from "./gauge";
 import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from "react";
 import { mind, say } from "./dasa";
-import { english, phrase, t as word } from "./lang";
+import { english, pageNow, phrase, t as word } from "./lang";
 import { CHAMPA_FLOWERS, CHAMPA_LEAVES, LEAVES, plant, shoot, sprig } from "./flora";
 import { WORLDS, drawJourney, dropPlates, plate } from "./ascent";
 import mala from "./worlds/mala.webp"; import diyaPlate from "./worlds/diya.webp"; import flameSheet from "./worlds/flame.webp";
@@ -509,7 +509,7 @@ export function rehearseScenes(draws: Draw[], w: number, h: number, quiet: () =>
   at = window.setTimeout(next, 0); return end;
 }
 /** Чем рисуют сцены этой страницы на простом холсте. Фильм Голоки на репетицию не идёт: его кадры грузятся, когда он близко. */
-export const flatDraws = (fx: string[]) => [...new Set(fx)].filter((x) => x in SCENES && !(x in SHADES) && !(x in PLATES) && x !== "oceans" && x !== "braid" && x !== "goloka" && x !== "plain").map((x) => SCENES[x as VisionFx]);
+export const flatDraws = (fx: string[]) => [...new Set(fx)].filter((x) => x in SCENES && !(x in SHADES) && !(x in PLATES) && x !== "oceans" && x !== "braid" && x !== "goloka" && x !== "plain" && !(x === "vines" && pageNow() === "")).map((x) => SCENES[x as VisionFx]);
 interface Dweller { name: string; sign?: string; img?: string }
 export interface VisionPart { text: string; sign?: string | null; own?: boolean; key?: string; note?: string; name?: string; eyebrow?: string; honor?: string; img?: string; ar?: [number, number]; alt?: string; who?: Dweller | Dweller[] }   // honor — полный титул мелкой строкой над именем; name — имя места или мира над словами, who — кто там живёт
 
@@ -522,6 +522,7 @@ const flat = (s: string) => { const x = s.split("|").filter((y) => !/^~/.test(y)
 const FILMS = new Set<VisionFx>(["union", "name"]);
 export function Vision({ fx, parts, legend, chapter, part, of, source, lit }: { fx: VisionFx; parts: VisionPart[]; of?: number; legend?: string; chapter?: string; part?: number; source: (sign: string) => ReactNode; lit: (text: string, key?: string) => ReactNode }) {
   const only = parts.length === 1 && !parts[0].eyebrow ? parts[0] : null;   // слова с именем части стоят как есть, не построчно
+  const homeVerse = fx === "vines" && pageNow() === "" && only && !only.own;
   const lines = only ? (only.text.match(/[^.!?।॥]+(?:[.!?।॥]+[»“”’]*)+/g) ?? [only.text]).map((x) => x.trim()) : null;
   const n = lines ? lines.length : parts.length, base = PLATES[fx] ? FLATS[fx] : SCENES[fx] ?? drawHill; const draw = useMemo<Draw>(() => { if (!of || of <= n) return base; const k = (n + 0.8) / (of + 0.8), d: Draw = (g, w, h, p, t) => base(g, w, h, t === 0 && p === 1 ? p : p * k, t); d.drop = base.drop; return d; }, [base, n, of]); const fig = useRef<HTMLElement>(null); const foot = FOOT[fx] ?? [0.6, 0.6];
   useEffect(() => {   // --room — от верха экрана до первой строки: столько места у рисунка
@@ -532,7 +533,23 @@ export function Vision({ fx, parts, legend, chapter, part, of, source, lit }: { 
       const aside = fx === "garland" || fx === "plain" || (f.offsetTop < 2 && (fx !== "journey" || (st.clientWidth >= 735 && window.innerWidth > window.innerHeight))) || calm(), box = f.querySelector<HTMLElement>(".mds-steps"), full = st.clientHeight; if (aside || !box || list.length < 2) { sky.delete(pin); st.style.removeProperty("--sky"); return; }
       const ends = list.map((x) => top + (x.querySelector(".mds-vision-pic") ? 0 : Math.max(0, box.offsetHeight - x.offsetHeight))), most = Math.max(...ends), k = full && st.clientWidth >= 735 ? (full > st.clientWidth && foot[1] === 1 && UPRIGHT.has(fx) ? foot[0] : foot[1]) : foot[0], tall = Math.min(full * 1.4, most / k); st.style.setProperty("--sky", `${Math.round(most)}px`); sky.set(pin, ends.map((y) => Math.min(1, y / k / tall)));
     }; const ro = new ResizeObserver(on); ro.observe(f); ro.observe(st); list.forEach((x) => ro.observe(x)); on(); return () => ro.disconnect();
-  }, []);
+  }, [homeVerse]);
+  // На главной сразу за стихом растёт живая лиана по ступеням бхакти.
+  // Сам стих читается целиком, без фиксации экрана. На /about остаётся арка.
+  if (homeVerse) {
+    return (
+      <section className="mds-home-verse" data-ch={chapter && typo(chapter)} data-part={part}>
+        <figure className="mds-quote">
+          <blockquote className="mid" style={{ ...SCRIPTURE_VOICE, hyphens: "manual" }}>
+            {lit(typo(only.text), hotIn(typo(only.text), only.key))}
+          </blockquote>
+          {only.sign && source(only.sign)}
+          {only.note && <p className="mds-vision-note">{typo(only.note)}</p>}
+          {legend && <small>{typo(legend)}</small>}
+        </figure>
+      </section>
+    );
+  }
   return (
     <Pin len={fx === "plain" ? 1 + (n + 0.15) * 0.8 : lines && !FILMS.has(fx) ? 1.2 + n * 0.4 : 1.5 + n * (n > 2 ? 0.66 : 0.72)} steps={n} className={`mds-vision is-${fx}`} chapter={chapter && typo(chapter)} part={part} style={{ "--foot": foot[0], "--foot-w": foot[1], "--foot-p": foot[1] === 1 && UPRIGHT.has(fx) ? foot[0] : foot[1] } as CSSProperties}>
       {fx !== "plain" && <Canvas draw={draw} ahead={fx === "seed" ? "125% 0px" : undefined} shade={fx === "oceans" ? twin : fx === "braid" ? streams : PLATES[fx] ?? (SHADES as Partial<Record<string, Shade>>)[fx]} lead={LEAD[fx] ?? 0} className="mds-canvas-full" />}
