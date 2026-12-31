@@ -1,4 +1,5 @@
 /** Свои блоки страниц личностей. Общий набор живёт в ../kit.ts, здесь то, что сделано для одной страницы: <личность>.ts и <личность>.css рядом. */
+import { journey } from "./journey";
 import { BLOCKS } from "../kit";
 import { blocks as bhaktivinoda } from "./bhaktivinoda";
 import { blocks as bhaktisiddhanta } from "./bhaktisiddhanta";
@@ -6,6 +7,6 @@ import { blocks as prabhupada, files as prabhupadaFiles } from "./prabhupada";
 import { blocks as jagannathaDasaBabaji } from "./jagannatha-dasa-babaji";
 import { blocks as gaurakishoraDasaBabaji } from "./gaurakishora-dasa-babaji";
 
-Object.assign(BLOCKS, bhaktivinoda, bhaktisiddhanta, jagannathaDasaBabaji, gaurakishoraDasaBabaji, prabhupada);
+Object.assign(BLOCKS, { journey }, bhaktivinoda, bhaktisiddhanta, jagannathaDasaBabaji, gaurakishoraDasaBabaji, prabhupada);
 /** Свои файлы страницы: имя с отпечатком и содержимое. Собираются до разметки, поэтому блок уже знает их адрес. */
 export const FILES: Record<string, (root: string) => [string, string][]> = { prabhupada: prabhupadaFiles };

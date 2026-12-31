@@ -1,3 +1,4 @@
+import { personTitle } from "../person-title";
 /**
  * Блоки страницы Шрилы Прабхупады. Вид: prabhupada.css, движение хронологии: prabhupada.client.js.
  * Снимки подлинные: лицо не дорисовано, не раскрашено и не оживлено, движется только рамка.
@@ -16,7 +17,6 @@ import { cited, closed, indic, langsOf, MONTHS, near, opening } from "../../lang
 
 interface Row { label?: Words; text: Words; n?: Words }
 const own = <T,>(o: Record<string, unknown> | undefined, k: string) => o?.[k] as T;
-const lines = (c: Ctx, t?: Words) => (t ? t[c.lang].split("\n").map((x) => `<span>${set(x, c.lang)}</span>`).join(" ") : "");
 const biggest = (c: Ctx, id: string) => `${c.base}/${id}-${widthsOf(c.p.media[id]).pop()}.webp`;
 /** Дорога на другую страницу сайта. Пока страницы нет в общем списке, ссылка не ставится. */
 const go = (c: Ctx, slug: string, t?: Words, hash = "") => (t && (slug === "prabhupada-books" || sitePage(slug)) ? `<p class="sp-go"><a class="pill quiet" href="${near(c.lang, "/" + slug + hash)}">${w(c, t)}</a></p>` : "");
@@ -60,7 +60,7 @@ export const blocks: Record<string, Block> = {
   /** Он стоит во весь рост: на телефоне имя, снимок, полный титул и подпись друг под другом, на iPad и Маке снимок справа, слова слева. */
   "sp-hero": (c, s) => {
     const m = c.p.media[s.pics![0]];
-    return `<h1>${lines(c, s.title)}</h1><figure class="sp-stand">${picture(c, s.media!, "(max-width: 734px) 88vw, 46vw", { eager: true })}</figure><div class="sp-full"><p>${w(c, s.text)}</p><i role="img" aria-label="${esc(m.alt![c.lang])}" style="aspect-ratio:${m.w}/${m.h};--ink-of:url(${biggest(c, s.pics![0])})"></i></div>`;
+    return `<h1>${personTitle(s.title![c.lang], c.lang)}</h1><figure class="sp-stand">${picture(c, s.media!, "(max-width: 734px) 88vw, 46vw", { eager: true })}</figure><div class="sp-full"><p>${w(c, s.text)}</p><i role="img" aria-label="${esc(m.alt![c.lang])}" style="aspect-ratio:${m.w}/${m.h};--ink-of:url(${biggest(c, s.pics![0])})"></i></div>`;
   },
   /** Скамейка: его слова загораются одно предложение за другим. */
   "sp-bench": (c, s) => {

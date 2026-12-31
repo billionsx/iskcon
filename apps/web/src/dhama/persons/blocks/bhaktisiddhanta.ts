@@ -1,3 +1,4 @@
+import { personTitle } from "../person-title";
 /**
  * Блоки страницы Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады. Вид: bhaktisiddhanta.css.
  * Снимки подлинные: не раскрашены, не дорисованы и не оживлены, движется только рамка.
@@ -15,7 +16,6 @@ interface Row { label: Words; text: Words }
 interface Photo { name: string; type: string; href: string }
 interface Person { id: string; year?: number; name: Words; was?: Words | null; when?: Words; where?: Words | null; path?: Words | null; src: string[] }
 const rows = (o?: Record<string, unknown>) => (o?.rows ?? []) as Row[];
-const lines = (c: Ctx, t?: Words) => (t ? t[c.lang].split("\n").map((x) => `<span>${set(x, c.lang)}</span>`).join(" ") : "");
 const note = (c: Ctx, t?: Words) => (t ? `<figcaption>${w(c, t)}</figcaption>` : "");
 const biggest = (c: Ctx, id: string) => `${c.base}/${id}-${widthsOf(c.p.media[id]).pop()}.webp`;
 const SAY = { was: { en: "Name before", ru: "Прежнее имя", hi: "पहले का नाम", bn: "আগের নাম" }, src: { en: "Source", ru: "Источник", hi: "स्रोत", bn: "সূত্র" }, founder: { en: "Founder", ru: "Основатель", hi: "संस्थापक", bn: "প্রতিষ্ঠাতা" }, founders: { en: "Founders", ru: "Основатели", hi: "संस्थापक", bn: "প্রতিষ্ঠাতা" }, after: { en: "After him", ru: "После него", hi: "उनके बाद", bn: "তাঁর পরে" }, line: { en: "Ācāryas", ru: "Ачарьи", hi: "आचार्य", bn: "আচার্য" }, photo: { en: "Photo", ru: "Фото", hi: "फ़ोटो", bn: "ছবি" }, cut: { en: "cropped", ru: "кадрировано", hi: "काटी हुई", bn: "ছাঁটা" } } satisfies Record<string, Words>;
@@ -36,7 +36,7 @@ export const blocks: Record<string, Block> = {
   /** Имя и портрет рядом, под именем его подпись. */
   "bs-hero": (c, s) => {
     const m = c.p.media[s.pics![0]];
-    return `<div class="bs-name"><h1>${lines(c, s.title)}</h1><p class="intro">${w(c, s.text)}</p><figure class="bs-sign"><i role="img" aria-label="${esc(m.alt![c.lang])}" style="aspect-ratio:${m.w}/${m.h};--ink-of:url(${biggest(c, s.pics![0])})"></i></figure></div><figure class="bs-face">${picture(c, s.media!, "(max-width: 734px) 100vw, 50vw", { eager: true })}</figure>`;
+    return `<div class="bs-name"><h1>${personTitle(s.title![c.lang], c.lang)}</h1><p class="intro">${w(c, s.text)}</p><figure class="bs-sign"><i role="img" aria-label="${esc(m.alt![c.lang])}" style="aspect-ratio:${m.w}/${m.h};--ink-of:url(${biggest(c, s.pics![0])})"></i></figure></div><figure class="bs-face">${picture(c, s.media!, "(max-width: 734px) 100vw, 50vw", { eager: true })}</figure>`;
   },
   /** Колесница: снимок едет вслед за прокруткой и останавливается; тогда проступают три дня. */
   "bs-cart": (c, s) => `<div class="bs-hold"><figure class="bs-ride">${picture(c, s.media!, "(max-width: 734px) 62vw, 420px")}</figure><div class="bs-stop">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2><div class="bs-stay"><p class="bs-days">${w(c, s.who)}</p><p class="lead">${w(c, s.text)}</p><p class="bs-note">${w(c, s.note)}</p></div></div></div>`,

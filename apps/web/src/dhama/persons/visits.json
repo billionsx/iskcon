@@ -1,0 +1,344 @@
+{
+  "gaurakishora-dasa-babaji": [
+    {
+      "place": "Vāgyāna",
+      "anchor": "way",
+      "source": "https://mahabhava.com/gaurakishora-das-babaji#way"
+    },
+    {
+      "place": "Vraja",
+      "anchor": "way",
+      "source": "https://mahabhava.com/gaurakishora-das-babaji#way"
+    },
+    {
+      "place": "Navadvīpa",
+      "anchor": "way",
+      "source": "https://mahabhava.com/gaurakishora-das-babaji#way"
+    },
+    {
+      "place": "Godruma",
+      "anchor": "song",
+      "source": "https://mahabhava.com/gaurakishora-das-babaji#song"
+    },
+    {
+      "place": "Svānanda-sukhada-kuñja",
+      "anchor": "hours",
+      "source": "https://mahabhava.com/gaurakishora-das-babaji#hours"
+    },
+    {
+      "place": "Kuliyā",
+      "anchor": "close",
+      "source": "https://mahabhava.com/gaurakishora-das-babaji#close"
+    },
+    {
+      "place": "Māyāpur",
+      "anchor": "river",
+      "source": "https://mahabhava.com/gaurakishora-das-babaji#river"
+    }
+  ],
+  "bhaktivinoda": [
+    {
+      "place": "Ulā (Birnagar)",
+      "anchor": "birth",
+      "source": "https://mahabhava.com/bhaktivinoda#birth"
+    },
+    {
+      "place": "Kṛṣṇanagara",
+      "anchor": "ages",
+      "source": "https://mahabhava.com/bhaktivinoda#ages"
+    },
+    {
+      "place": "Cuttack",
+      "anchor": "ages",
+      "source": "https://mahabhava.com/bhaktivinoda#ages"
+    },
+    {
+      "place": "Bhadrak",
+      "anchor": "ages",
+      "source": "https://mahabhava.com/bhaktivinoda#ages"
+    },
+    {
+      "place": "Midnapore",
+      "anchor": "ages",
+      "source": "https://mahabhava.com/bhaktivinoda#ages"
+    },
+    {
+      "place": "Chapra",
+      "anchor": "road",
+      "source": "https://mahabhava.com/bhaktivinoda#road"
+    },
+    {
+      "place": "Vṛndāvana",
+      "anchor": "saint",
+      "source": "https://mahabhava.com/bhaktivinoda#saint"
+    },
+    {
+      "place": "Dinajpur",
+      "anchor": "turn",
+      "source": "https://mahabhava.com/bhaktivinoda#turn"
+    },
+    {
+      "place": "Purī",
+      "anchor": "puri",
+      "source": "https://mahabhava.com/bhaktivinoda#puri"
+    },
+    {
+      "place": "Narail",
+      "anchor": "name",
+      "source": "https://mahabhava.com/bhaktivinoda#name"
+    },
+    {
+      "place": "Serampore",
+      "anchor": "road",
+      "source": "https://mahabhava.com/bhaktivinoda#road"
+    },
+    {
+      "place": "Navadvīpa",
+      "anchor": "light",
+      "source": "https://mahabhava.com/bhaktivinoda#light"
+    },
+    {
+      "place": "Ballāl-dīghi",
+      "anchor": "light",
+      "source": "https://www.bbtirtha.org/EN/text/1334/8"
+    },
+    {
+      "place": "Godruma",
+      "anchor": "godruma",
+      "source": "https://mahabhava.com/bhaktivinoda#godruma"
+    },
+    {
+      "place": "Ramjivanpur",
+      "anchor": "godruma",
+      "source": "https://mahabhava.com/bhaktivinoda#godruma"
+    },
+    {
+      "place": "Ghatal",
+      "anchor": "godruma",
+      "source": "https://mahabhava.com/bhaktivinoda#godruma"
+    },
+    {
+      "place": "Basirhat",
+      "anchor": "godruma",
+      "source": "https://mahabhava.com/bhaktivinoda#godruma"
+    },
+    {
+      "place": "Kolkata (Calcutta)",
+      "anchor": "hand",
+      "source": "https://mahabhava.com/bhaktivinoda#hand"
+    },
+    {
+      "place": "Tārakeśvara",
+      "anchor": "years",
+      "source": "https://www.bbtirtha.org/EN/text/1334/8"
+    },
+    {
+      "place": "Māyāpur",
+      "anchor": "light",
+      "source": "https://www.bbtirtha.org/EN/text/1334/8"
+    }
+  ],
+  "praudha-maya": [
+    {
+      "place": "Māyāpur",
+      "anchor": "temple",
+      "source": "https://mahabhava.com/praudha-maya#temple"
+    },
+    {
+      "place": "Kuliyā",
+      "anchor": "flood",
+      "source": "https://mahabhava.com/praudha-maya#flood"
+    }
+  ],
+  "prabhupada": [
+    {
+      "place": "Kolkata (Calcutta)",
+      "anchor": "before",
+      "source": "https://mahabhava.com/srila-prabhupada#before"
+    },
+    {
+      "place": "Prayāgarāja (Allahabad)",
+      "anchor": "before",
+      "source": "https://mahabhava.com/srila-prabhupada#before"
+    },
+    {
+      "place": "Rādhā-kuṇḍa",
+      "anchor": "before",
+      "source": "https://mahabhava.com/srila-prabhupada#before"
+    },
+    {
+      "place": "Mathurā",
+      "anchor": "before",
+      "source": "https://mahabhava.com/srila-prabhupada#before"
+    },
+    {
+      "place": "Purī",
+      "anchor": "letter",
+      "source": "https://mahabhava.com/srila-prabhupada#letter"
+    },
+    {
+      "place": "New York",
+      "anchor": "bench",
+      "source": "https://mahabhava.com/srila-prabhupada#bench"
+    },
+    {
+      "place": "Māyāpur",
+      "anchor": "seven",
+      "source": "https://mahabhava.com/srila-prabhupada#seven"
+    },
+    {
+      "place": "San Francisco",
+      "anchor": "seven",
+      "source": "https://mahabhava.com/srila-prabhupada#seven"
+    },
+    {
+      "place": "Moscow",
+      "anchor": "lands",
+      "source": "https://mahabhava.com/srila-prabhupada#lands"
+    },
+    {
+      "place": "Amsterdam",
+      "anchor": "lands",
+      "source": "https://mahabhava.com/srila-prabhupada#lands"
+    },
+    {
+      "place": "Vṛndāvana",
+      "anchor": "last",
+      "source": "https://mahabhava.com/srila-prabhupada#last"
+    }
+  ],
+  "bhaktisiddhanta": [
+    {
+      "place": "Purī",
+      "anchor": "birth",
+      "source": "https://mahabhava.com/bhaktisiddhanta#birth"
+    },
+    {
+      "place": "Kolkata (Calcutta)",
+      "anchor": "learned",
+      "source": "https://mahabhava.com/bhaktisiddhanta#learned"
+    },
+    {
+      "place": "Navadvīpa",
+      "anchor": "guru",
+      "source": "https://mahabhava.com/bhaktisiddhanta#guru"
+    },
+    {
+      "place": "Māyāpur",
+      "anchor": "vow",
+      "source": "https://mahabhava.com/bhaktisiddhanta#vow"
+    },
+    {
+      "place": "Bagbazar",
+      "anchor": "bagbazar",
+      "source": "https://mahabhava.com/bhaktisiddhanta#bagbazar"
+    },
+    {
+      "place": "Prayāgarāja (Allahabad)",
+      "anchor": "abhay",
+      "source": "https://mahabhava.com/bhaktisiddhanta#abhay"
+    },
+    {
+      "place": "Kānāi Nāṭaśālā",
+      "anchor": "feet",
+      "source": "https://www.prabhupadarays.com/kanai-natasala/"
+    },
+    {
+      "place": "Mandāra",
+      "anchor": "feet",
+      "source": "https://www.prabhupadarays.com/mandar/"
+    },
+    {
+      "place": "Jajpur",
+      "anchor": "feet",
+      "source": "https://www.bbtirtha.org/EN/text/1516"
+    },
+    {
+      "place": "Kūrmakṣetra",
+      "anchor": "feet",
+      "source": "https://www.bbtirtha.org/EN/text/1516"
+    },
+    {
+      "place": "Siṁhācalam",
+      "anchor": "feet",
+      "source": "https://www.bbtirtha.org/EN/text/1516"
+    },
+    {
+      "place": "Kovvur",
+      "anchor": "feet",
+      "source": "https://www.bbtirtha.org/EN/text/1516"
+    },
+    {
+      "place": "Maṅgalagiri",
+      "anchor": "feet",
+      "source": "https://www.bbtirtha.org/EN/text/1516"
+    },
+    {
+      "place": "Chatrabhoga",
+      "anchor": "feet",
+      "source": "https://mahabhava.com/bhaktisiddhanta#feet"
+    },
+    {
+      "place": "Naimiṣāraṇya",
+      "anchor": "road",
+      "source": "https://mahabhava.com/bhaktisiddhanta#road"
+    }
+  ],
+  "jagannatha-dasa-babaji": [
+    {
+      "place": "Sūrya-kuṇḍa",
+      "anchor": "vraja",
+      "source": "https://mahabhava.com/jagannatha-das-babaji#vraja"
+    },
+    {
+      "place": "Vraja",
+      "anchor": "vraja",
+      "source": "https://mahabhava.com/jagannatha-das-babaji#vraja"
+    },
+    {
+      "place": "Vṛndāvana",
+      "anchor": "meetings",
+      "source": "https://mahabhava.com/jagannatha-das-babaji#meetings"
+    },
+    {
+      "place": "Kolkata (Calcutta)",
+      "anchor": "meetings",
+      "source": "https://mahabhava.com/jagannatha-das-babaji#meetings"
+    },
+    {
+      "place": "Navadvīpa",
+      "anchor": "crossing",
+      "source": "https://mahabhava.com/jagannatha-das-babaji#crossing"
+    },
+    {
+      "place": "Kuliyā",
+      "anchor": "meetings",
+      "source": "https://mahabhava.com/jagannatha-das-babaji#meetings"
+    },
+    {
+      "place": "Āmalājoḍā",
+      "anchor": "kirtana",
+      "source": "https://mahabhava.com/jagannatha-das-babaji#kirtana"
+    },
+    {
+      "place": "Godruma",
+      "anchor": "meetings",
+      "source": "https://mahabhava.com/jagannatha-das-babaji#meetings"
+    },
+    {
+      "place": "Māyāpur",
+      "anchor": "meetings",
+      "source": "https://mahabhava.com/jagannatha-das-babaji#meetings"
+    },
+    {
+      "place": "Surabhi-kuñja",
+      "anchor": "meetings",
+      "source": "https://mahabhava.com/jagannatha-das-babaji#meetings"
+    },
+    {
+      "place": "Koladvīpa",
+      "anchor": "close",
+      "source": "https://mahabhava.com/jagannatha-das-babaji#close"
+    }
+  ]
+}

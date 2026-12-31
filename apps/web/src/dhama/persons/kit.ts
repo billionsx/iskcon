@@ -5,7 +5,7 @@
  */
 import type { Head, Lang, Words } from "./heads";
 import { hotIn, typeset } from "../type";
-import { cited, near } from "../langs";
+import { cited, near, isMore } from "../langs";
 import { native } from "../translit";
 import { aboutOf, latin, titleOf } from "../../library/acharya/native";
 import shelf from "../../library/acharya/works.json";
@@ -34,7 +34,7 @@ export const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;")
 export const whole = (s: string) => s.replace(/Картик (?=Чандр)/g, "Картик\u00a0").replace(/Kartik (?=Chandra)/g, "Kartik\u00a0").replace(/сих (?=пор)/g, "сих\u00a0")
   .replace(/(т[ьи]) (её|его|их|ей|ему|им)\u00a0(?=(?:в|на|с|к|у|из|от|за)\u00a0)/g, "$1\u00a0$2 ").replace(/(^|\s)([Oo]f|[Aa]s) (?=[A-ZĀĪŚṚṬḌṆ])/g, "$1$2\u00a0");   // «предложить её / в тех местах», «of Māyāpur»
 /** Набор по тем же правилам, что в презентации: ../type.ts. */
-export const set = (s: string, lang: Lang): string => esc(whole(typeset(s, lang)));
+export const set = (s: string, lang: Lang): string => isMore(lang) ? esc(s) : esc(whole(typeset(s, lang)));
 export const w = (c: Ctx, v?: Words) => (v ? set(v[c.lang], c.lang) : "");
 /** Стих целиком, а слова, ради которых он стоит, светлее остальных. */
 export const quoted = (c: Ctx, k: string) => {

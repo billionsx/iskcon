@@ -1,0 +1,385 @@
+[
+ {
+  "id": "intro",
+  "block": "journey",
+  "media": "view",
+  "own": {
+   "credit": {
+    "author": "Apurv013",
+    "url": "https://commons.wikimedia.org/wiki/File:Khirachora_Gopinath_Temple%2C_Remuna%2C_Balasore%2C_Odisha_11.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "place": "Kṣīracorā Gopīnātha Temple, Remuṇā",
+    "w": 1600,
+    "h": 1201
+   }
+  }
+ },
+ {
+  "id": "life",
+  "block": "journey",
+  "chapter": {
+   "en": "Life",
+   "ru": "Жизнь",
+   "hi": "जीवन",
+   "bn": "জীবন",
+   "es": "Vida",
+   "pt-br": "Vida",
+   "fr": "Vie",
+   "zh-hans": "生平",
+   "zh-hant": "生平",
+   "ja": "生涯",
+   "vi": "Cuộc đời",
+   "ko": "생애",
+   "id": "Kehidupan",
+   "ar": "السيرة"
+  },
+  "own": {
+   "moments": [
+    {
+     "title": {
+      "ru": "Рохини. 1512 год эры Шака",
+      "en": "Rohiṇī, Śaka year 1512",
+      "hi": "रोहिणी, शक संवत् 1512",
+      "bn": "রোহিণী, ১৫১২ শকাব্দ",
+      "es": "Rohiṇī, año 1512 de la era Śaka",
+      "fr": "Rohiṇī, an 1512 de l’ère Śaka",
+      "pt-br": "Rohiṇī, ano 1512 da era Śaka",
+      "zh-hans": "罗希尼，塞迦历1512年",
+      "zh-hant": "羅希尼，塞迦曆1512年",
+      "id": "Rohiṇī, tahun 1512 era Śaka",
+      "vi": "Rohiṇī, năm 1512 lịch Śaka",
+      "ja": "ローヒニー、シャカ暦1512年",
+      "ko": "로히니, 샤카력 1512년",
+      "ar": "روهيني، سنة 1512 من تقويم شاكا"
+     },
+     "text": {
+      "ru": "Его ученик Гопиджанаваллабха дас в «Расика-мангале» относит явление Расики Мурари к 1512 году эры Шака (1590–1591). Его родителями были Ачьюта и Бхавани.",
+      "en": "His disciple Gopījanavallabha Dāsa dates the birth of Rasika Murāri to Śaka 1512 (1590–1591) in the Rasika-maṅgala. His parents were Acyuta and Bhavānī.",
+      "hi": "उनके शिष्य गोपीजनवल्लभ दास ने रसिक-मंगल में रसिक मुरारि का आविर्भाव शक संवत् 1512 (1590–1591 ई.) में बताया है। उनके माता-पिता अच्युत और भवानी थे।",
+      "bn": "শিষ্য গোপীজনবল্লভ দাস তাঁর রসিকমঙ্গল গ্রন্থে রসিক মুরারির আবির্ভাবকাল হিসেবে ১৫১২ শকাব্দের (১৫৯০–১৫৯১ খ্রিস্টাব্দ) উল্লেখ করেছেন। তাঁর পিতা অচ্যুত ও মাতা ভবানী।",
+      "es": "En el Rasika-maṅgala, su discípulo Gopījanavallabha Dāsa sitúa el nacimiento de Rasika Murāri en el año 1512 de la era Śaka (1590–1591). Sus padres fueron Acyuta y Bhavānī.",
+      "fr": "Dans le Rasika-maṅgala, son disciple Gopījanavallabha Dāsa situe la naissance de Rasika Murāri en l’an 1512 de l’ère Śaka (1590–1591). Ses parents étaient Acyuta et Bhavānī.",
+      "pt-br": "No Rasika-maṅgala, seu discípulo Gopījanavallabha Dāsa situa o nascimento de Rasika Murāri no ano 1512 da era Śaka (1590–1591). Seus pais eram Acyuta e Bhavānī.",
+      "zh-hans": "弟子戈比贾纳瓦拉巴·达萨在《拉西卡·曼加拉》中记载，拉西卡·穆拉里于塞迦历1512年（公元1590—1591年）降生，父亲为阿丘塔，母亲为巴瓦妮。",
+      "zh-hant": "弟子戈比賈納瓦拉巴·達薩在《拉西卡·曼加拉》中記載，拉西卡·穆拉里於塞迦曆1512年（西元1590–1591年）降生，父親為阿丘塔，母親為巴瓦妮。",
+      "id": "Dalam Rasika-maṅgala, muridnya, Gopījanavallabha Dāsa, mencatat bahwa Rasika Murāri lahir pada tahun 1512 era Śaka (1590–1591). Orang tuanya adalah Acyuta dan Bhavānī.",
+      "vi": "Trong Rasika-maṅgala, đệ tử Gopījanavallabha Dāsa ghi lại rằng Rasika Murāri ra đời vào năm 1512 lịch Śaka (1590–1591). Cha mẹ ngài là Acyuta và Bhavānī.",
+      "ja": "弟子ゴーピージャナヴァッラバ・ダーサは『ラシカ・マンガラ』に、ラシカ・ムラーリの誕生をシャカ暦1512年（西暦1590～1591年）と記しています。父はアチュタ、母はバヴァーニーでした。",
+      "ko": "제자 고피자나발라바 다사는 《라시카 망갈라》에서 라시카 무라리의 탄생을 샤카력 1512년(서기 1590–1591년)으로 기록했습니다. 부모는 아츄타와 바바니였습니다.",
+      "ar": "يذكر تلميذه غوبي جانافالابها داسا في كتاب راسيكا مانغالا أن راسيكا موراري وُلد سنة 1512 من تقويم شاكا (1590–1591 ميلادية). وكان والداه أتشيوتا وبهافاني."
+     },
+     "source": 0
+    },
+    {
+     "title": {
+      "ru": "Встреча с духовным учителем",
+      "en": "Meeting his spiritual master",
+      "hi": "गुरुदेव से मिलन",
+      "bn": "গুরুদেবের সঙ্গে সাক্ষাৎ",
+      "es": "El encuentro con su maestro espiritual",
+      "fr": "La rencontre avec son maître spirituel",
+      "pt-br": "O encontro com seu mestre espiritual",
+      "zh-hans": "遇见灵性导师",
+      "zh-hant": "遇見靈性導師",
+      "id": "Bertemu guru rohaninya",
+      "vi": "Gặp bậc thầy tâm linh",
+      "ja": "霊的な師との出会い",
+      "ko": "영적 스승과의 만남",
+      "ar": "لقاؤه بمعلمه الروحي"
+     },
+     "text": {
+      "ru": "В Гханташиле Расика Мурари искал духовного учителя. В жизнеописании говорится, что здесь он встретил Шрилу Шьямананду Пандита и получил от него мантру Шримати Радхарани и Шри Кришны.",
+      "en": "Rasika Murāri was seeking a spiritual master in Ghaṇṭāśilā. His biography recounts that he met Śrīla Śyāmānanda Paṇḍita there and received the Rādhā-Kṛṣṇa mantra from him.",
+      "hi": "घण्टाशिला में रसिक मुरारि सद्गुरु की खोज में थे। उनके चरित के अनुसार वहीं श्रील श्यामानन्द पण्डित से उनकी भेंट हुई और उनसे राधा-कृष्ण मंत्र प्राप्त हुआ।",
+      "bn": "ঘণ্টাশিলায় রসিক মুরারি সদ্‌গুরুর সন্ধান করছিলেন। জীবনী অনুসারে সেখানেই শ্রীল শ্যামানন্দ পণ্ডিতের সঙ্গে তাঁর সাক্ষাৎ হয় এবং তিনি রাধাকৃষ্ণ মন্ত্র লাভ করেন।",
+      "es": "Rasika Murāri buscaba un maestro espiritual en Ghaṇṭāśilā. Según su biografía, allí conoció a Śrīla Śyāmānanda Paṇḍita y recibió de él el mantra de Rādhā y Kṛṣṇa.",
+      "fr": "À Ghaṇṭāśilā, Rasika Murāri cherchait un maître spirituel. D’après sa biographie, il y rencontra Śrīla Śyāmānanda Paṇḍita, qui lui transmit le mantra de Rādhā et Kṛṣṇa.",
+      "pt-br": "Rasika Murāri procurava um mestre espiritual em Ghaṇṭāśilā. Segundo sua biografia, foi ali que encontrou Śrīla Śyāmānanda Paṇḍita e dele recebeu o mantra de Rādhā e Kṛṣṇa.",
+      "zh-hans": "拉西卡·穆拉里在甘塔希拉寻找灵性导师。传记记载，他在那里遇见施瑞拉·夏玛南达·班迪特，并从他那里领受了拉达与克里希纳的曼陀罗。",
+      "zh-hant": "拉西卡·穆拉里在甘塔希拉尋找靈性導師。傳記記載，他在那裡遇見施瑞拉·夏瑪南達·班迪特，並從他那裡領受了拉達與克里希納的曼陀羅。",
+      "id": "Di Ghaṇṭāśilā, Rasika Murāri sedang mencari seorang guru rohani. Riwayat hidupnya menyebutkan bahwa di sanalah ia bertemu Śrīla Śyāmānanda Paṇḍita dan menerima mantra Rādhā-Kṛṣṇa darinya.",
+      "vi": "Tại Ghaṇṭāśilā, Rasika Murāri hằng mong gặp được một bậc thầy tâm linh. Tiểu sử kể rằng tại đây ngài gặp Śrīla Śyāmānanda Paṇḍita và nhận thần chú Rādhā-Kṛṣṇa từ vị thầy này.",
+      "ja": "ガンターシラーで霊的な師を求めていたラシカ・ムラーリは、伝記によればそこでシュリーラ・シャーマーナンダ・パンディタに出会い、ラーダーとクリシュナのマントラを授かりました。",
+      "ko": "간타실라에서 라시카 무라리는 영적 스승을 찾고 있었습니다. 전기에 따르면 그곳에서 스릴라 샤마난다 판디타를 만나 라다와 크리슈나의 만트라를 받았습니다.",
+      "ar": "كان راسيكا موراري يبحث عن معلم روحي في غانتاشيلا. وتروي سيرته أنه التقى هناك بشريلا شياماناندا بانديتا وتلقى منه مانترا رادها وكريشنا."
+     },
+     "source": 1
+    },
+    {
+     "title": {
+      "ru": "Служение Говинде",
+      "en": "Serving Govinda",
+      "hi": "गोविन्द की सेवा",
+      "bn": "গোবিন্দের সেবা",
+      "es": "El servicio a Govinda",
+      "fr": "Au service de Govinda",
+      "pt-br": "O serviço a Govinda",
+      "zh-hans": "服务戈文达",
+      "zh-hant": "服務戈文達",
+      "id": "Mengabdi kepada Govinda",
+      "vi": "Phụng sự Govinda",
+      "ja": "ゴーヴィンダへの奉仕",
+      "ko": "고빈다를 향한 봉사",
+      "ar": "في خدمة غوفيندا"
+     },
+     "text": {
+      "ru": "Шрила Шьямананда Пандит доверил своему ученику поклонение Говинде в Гопибаллабхапуре. Служение Божеству стало одним из центров его миссии.",
+      "en": "Śrīla Śyāmānanda Paṇḍita entrusted his disciple with the worship of Govinda at Gopīvallabhapura. Service to the Deity became a focal point of his mission.",
+      "hi": "श्रील श्यामानन्द पण्डित ने गोपीवल्लभपुर में गोविन्द की आराधना का दायित्व अपने शिष्य को सौंपा। विग्रह-सेवा उनके प्रचार का प्रमुख केंद्र बनी।",
+      "bn": "শ্রীল শ্যামানন্দ পণ্ডিত গোপীবল্লভপুরে গোবিন্দের সেবার ভার তাঁর শিষ্যকে অর্পণ করেন। বিগ্রহসেবা তাঁর প্রচারের অন্যতম কেন্দ্র হয়ে উঠল।",
+      "es": "Śrīla Śyāmānanda Paṇḍita confió a su discípulo la adoración de Govinda en Gopīvallabhapura. El servicio a la Deidad se convirtió en uno de los ejes de su misión.",
+      "fr": "Śrīla Śyāmānanda Paṇḍita confia à son disciple le culte de Govinda à Gopīvallabhapura. Le service de la Déité devint un point d’ancrage de sa mission.",
+      "pt-br": "Śrīla Śyāmānanda Paṇḍita confiou ao discípulo a adoração de Govinda em Gopīvallabhapura. O serviço à Deidade passou a ocupar um lugar central em sua missão.",
+      "zh-hans": "施瑞拉·夏玛南达·班迪特将戈比瓦拉巴普拉的戈文达崇拜托付给弟子。奉侍神像由此成为其传教使命的重要核心。",
+      "zh-hant": "施瑞拉·夏瑪南達·班迪特將戈比瓦拉巴普拉的戈文達崇拜託付給弟子。奉侍神像由此成為其弘法使命的重要核心。",
+      "id": "Śrīla Śyāmānanda Paṇḍita mempercayakan pemujaan Govinda di Gopīvallabhapura kepada muridnya. Pelayanan kepada Arca menjadi salah satu pusat kegiatannya.",
+      "vi": "Śrīla Śyāmānanda Paṇḍita giao cho đệ tử việc thờ phụng Govinda tại Gopīvallabhapura. Phụng sự Thánh tượng trở thành một trọng tâm trong sứ mệnh của ngài.",
+      "ja": "シュリーラ・シャーマーナンダ・パンディタは、ゴーピーヴァッラバプラでのゴーヴィンダの礼拝を弟子に託しました。神像への奉仕は布教活動の柱となりました。",
+      "ko": "스릴라 샤마난다 판디타는 고피발라바푸라의 고빈다 예배를 제자에게 맡겼습니다. 신상에 대한 봉사는 그의 사명을 지탱하는 중요한 중심이 되었습니다.",
+      "ar": "أوكل شريلا شياماناندا بانديتا إلى تلميذه عبادة غوفيندا في غوبيفالابهابورا. وأصبحت خدمة الصورة الإلهية إحدى ركائز رسالته."
+     },
+     "source": 1
+    },
+    {
+     "title": {
+      "ru": "Святое имя для каждого",
+      "en": "The holy name for everyone",
+      "hi": "सबके लिए हरिनाम",
+      "bn": "সকলের জন্য হরিনাম",
+      "es": "El santo nombre para todos",
+      "fr": "Le saint nom pour tous",
+      "pt-br": "O santo nome para todos",
+      "zh-hans": "圣名属于每一个人",
+      "zh-hant": "聖名屬於每一個人",
+      "id": "Nama suci bagi semua orang",
+      "vi": "Thánh danh dành cho mọi người",
+      "ja": "すべての人に聖名を",
+      "ko": "모두를 위한 성명",
+      "ar": "الاسم المقدس للجميع"
+     },
+     "text": {
+      "ru": "По наставлению духовного учителя он передавал святое имя людям независимо от их происхождения. После ухода учителя Расикананда продолжил служение и проповедь в Уткале.",
+      "en": "Following his guru’s instruction, he shared the holy name with people of every background. After his guru’s departure, Rasikānanda continued his service and preaching in Utkala.",
+      "hi": "गुरुदेव की आज्ञा का पालन करते हुए उन्होंने भेदभाव के बिना लोगों को हरिनाम दिया। गुरुदेव के तिरोभाव के बाद भी उत्कल में रसिकानन्द की सेवा और प्रचार जारी रहे।",
+      "bn": "গুরুদেবের আদেশ অনুসারে জাতি বা পরিচয় নির্বিশেষে তিনি সকলকে হরিনাম দান করেন। গুরুদেবের তিরোভাবের পরও উৎকলে তাঁর সেবা ও প্রচার অব্যাহত থাকে।",
+      "es": "Siguiendo las instrucciones de su maestro, compartió el santo nombre con personas de cualquier procedencia. Tras la partida de su guru, continuó sirviendo y predicando en Utkala.",
+      "fr": "Obéissant à son maître, il transmit le saint nom à tous, sans distinction d’origine. Après le départ de son guru, Rasikānanda poursuivit son service et son enseignement en Utkala.",
+      "pt-br": "Seguindo a orientação de seu mestre, compartilhou o santo nome com pessoas de todas as origens. Após a partida de seu guru, Rasikānanda continuou servindo e pregando em Utkala.",
+      "zh-hans": "遵照导师嘱托，他不论出身，向所有人传扬圣名。导师离世后，拉西卡南达继续在乌特卡拉奉献服务、弘扬教法。",
+      "zh-hant": "遵照導師囑託，他不分出身，向所有人傳揚聖名。導師離世後，拉西卡南達繼續在烏特卡拉奉獻服務、弘揚教法。",
+      "id": "Sesuai petunjuk gurunya, ia menyebarkan nama suci kepada siapa pun tanpa membedakan asal-usul. Sepeninggal gurunya, Rasikānanda terus melayani dan menyebarkan ajaran di Utkala.",
+      "vi": "Vâng lời thầy, ngài truyền bá thánh danh cho mọi người, không phân biệt xuất thân. Sau khi thầy rời cõi đời, Rasikānanda tiếp tục phụng sự và hoằng pháp tại Utkala.",
+      "ja": "師の教えに従い、出自を問わず人々に聖名を伝えました。師が世を去った後も、ラシカーナンダはウトカラで奉仕と布教を続けました。",
+      "ko": "스승의 가르침에 따라 그는 출신에 관계없이 모든 이에게 성명을 전했습니다. 스승이 세상을 떠난 뒤에도 웃칼라에서 봉사와 가르침을 이어갔습니다.",
+      "ar": "عملاً بتوجيهات معلمه، نقل الاسم المقدس إلى الناس دون تمييز على أساس أصولهم. وبعد رحيل معلمه، واصل راسيكاناندا خدمته ونشر تعاليمه في أوتكالا."
+     },
+     "source": 0
+    },
+    {
+     "title": {
+      "ru": "Ремуна",
+      "en": "Remuṇā",
+      "hi": "रेमुणा",
+      "bn": "রেমুণা",
+      "es": "Remuṇā",
+      "fr": "Remuṇā",
+      "pt-br": "Remuṇā",
+      "zh-hans": "雷穆纳",
+      "zh-hant": "雷穆納",
+      "id": "Remuṇā",
+      "vi": "Remuṇā",
+      "ja": "レムナー",
+      "ko": "레무나",
+      "ar": "ريمونا"
+     },
+     "text": {
+      "ru": "Семь учеников сопровождали Расикананду в заключительном паломничестве. Согласно традиционному жизнеописанию, он завершил свою земную лилу в храме Кширачора Гопинатхи в Ремуне, где почитается его пушпа-самадхи.",
+      "en": "Seven disciples accompanied Rasikānanda on his final pilgrimage. Tradition records that he concluded his earthly līlā at the Kṣīracora Gopīnātha temple in Remuṇā, where his flower samādhi is revered.",
+      "hi": "अंतिम तीर्थयात्रा में सात शिष्य उनके साथ थे। परंपरागत चरित के अनुसार रेमुणा के क्षीरचोर गोपीनाथ मंदिर में उनकी प्रकट लीला समाप्त हुई। वहीं उनकी पुष्प-समाधि की पूजा होती है।",
+      "bn": "শেষ তীর্থযাত্রায় রসিকানন্দের সঙ্গে সাতজন শিষ্য ছিলেন। পরম্পরাগত জীবনী অনুসারে রেমুণার ক্ষীরচোর গোপীনাথ মন্দিরে তাঁর প্রকট লীলার অবসান হয়। সেখানেই তাঁর পুষ্পসমাধি শ্রদ্ধার সঙ্গে পূজিত হয়।",
+      "es": "Siete discípulos lo acompañaron en su última peregrinación. Según la tradición, concluyó su līlā terrenal en el templo de Kṣīracora Gopīnātha en Remuṇā, donde se venera su samādhi de flores.",
+      "fr": "Sept disciples l’accompagnèrent lors de son dernier pèlerinage. Selon la tradition, sa līlā terrestre s’acheva au temple de Kṣīracora Gopīnātha à Remuṇā, où son samādhi de fleurs est vénéré.",
+      "pt-br": "Sete discípulos acompanharam Rasikānanda em sua última peregrinação. Segundo a tradição, ele encerrou sua līlā terrena no templo de Kṣīracora Gopīnātha em Remuṇā, onde seu samādhi de flores é reverenciado.",
+      "zh-hans": "七位弟子陪同他踏上最后一次朝圣之旅。根据传统传记，他在雷穆纳的克希拉乔拉·戈比纳特神庙圆满结束了人间的神圣逍遥时光，那里至今供奉着他的花三摩地。",
+      "zh-hant": "七位弟子陪同他踏上最後一次朝聖之旅。根據傳統傳記，他於雷穆納的克希拉喬拉·戈比納特神廟圓滿結束人間的神聖逍遙時光，那裡至今供奉著他的花三摩地。",
+      "id": "Tujuh murid menyertai Rasikānanda dalam ziarah terakhirnya. Menurut tradisi, līlā beliau di dunia berakhir di kuil Kṣīracora Gopīnātha di Remuṇā; samādhi bunganya dihormati di sana.",
+      "vi": "Bảy đệ tử theo ngài trong chuyến hành hương cuối cùng. Theo truyền thống, ngài khép lại các līlā nơi trần thế tại đền Kṣīracora Gopīnātha ở Remuṇā, nơi tháp hoa samādhi của ngài được tôn kính.",
+      "ja": "最後の巡礼には七人の弟子が付き添いました。伝承によると、レムナーのクシーラチョーラ・ゴーピーナータ寺院で地上のリーラーを終え、現在もその地で花のサマーディが敬われています。",
+      "ko": "마지막 순례길에 일곱 제자가 동행했습니다. 전승에 따르면 레무나의 크시라초라 고피나타 사원에서 지상 릴라를 마쳤으며, 그곳에서 그의 꽃 사마디가 공경을 받고 있습니다.",
+      "ar": "رافقه سبعة تلاميذ في رحلة الحج الأخيرة. وتروي السيرة التقليدية أن ليلاه الأرضية انتهت في معبد كشيراشورا غوبيناثا في ريمونا، حيث يحظى ضريحه الزهري بالتوقير."
+     },
+     "source": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "works",
+  "block": "journey",
+  "chapter": {
+   "en": "Works and bhajans",
+   "ru": "Труды и бхаджаны",
+   "hi": "रचनाएँ और भजन",
+   "bn": "রচনা ও ভজন",
+   "es": "Obras y bhajans",
+   "pt-br": "Obras e bhajans",
+   "fr": "Œuvres et bhajans",
+   "zh-hans": "著作与赞歌",
+   "zh-hant": "著作與讚歌",
+   "ja": "著作とバジャン",
+   "vi": "Tác phẩm và bhajan",
+   "ko": "저술과 바잔",
+   "id": "Karya dan bhajan",
+   "ar": "المؤلفات والأناشيد"
+  },
+  "own": {
+   "works": [
+    {
+     "name": "Sādhanā-sāra-catuḥ-ślokī",
+     "url": "https://books.bvks.com/book/view/syamananda-satakam.html",
+     "kind": "prayer",
+     "source": 2,
+     "traditional": false
+    },
+    {
+     "name": "Kuñja-keli-dvādaśakam",
+     "url": "https://books.bvks.com/book/view/syamananda-satakam.html",
+     "kind": "prayer",
+     "source": 2,
+     "traditional": false
+    },
+    {
+     "name": "Bhāgavatāṣṭakam",
+     "url": "https://books.bvks.com/book/view/syamananda-satakam.html",
+     "kind": "prayer",
+     "source": 2,
+     "traditional": false
+    },
+    {
+     "name": "Śyāmānanda-śatakam",
+     "url": "https://books.bvks.com/book/view/syamananda-satakam.html",
+     "kind": "prayer",
+     "source": 2,
+     "traditional": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "places",
+  "block": "journey",
+  "chapter": {
+   "en": "Places",
+   "ru": "Места",
+   "hi": "स्थान",
+   "bn": "স্থান",
+   "es": "Lugares",
+   "pt-br": "Lugares",
+   "fr": "Lieux",
+   "zh-hans": "足迹",
+   "zh-hant": "足跡",
+   "ja": "ゆかりの地",
+   "vi": "Địa danh",
+   "ko": "발자취",
+   "id": "Tempat",
+   "ar": "الأماكن"
+  },
+  "own": {
+   "places": [
+    {
+     "name": "Rohiṇī (Rāyanī)",
+     "source": 0
+    },
+    {
+     "name": "Ghaṇṭāśilā",
+     "source": 1
+    },
+    {
+     "name": "Gopīvallabhapura",
+     "source": 4
+    },
+    {
+     "name": "Dhārenda",
+     "source": 1
+    },
+    {
+     "name": "Remuṇā",
+     "source": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "people",
+  "block": "journey",
+  "chapter": {
+   "en": "People",
+   "ru": "Личности",
+   "hi": "व्यक्तित्व",
+   "bn": "ব্যক্তিত্ব",
+   "es": "Personas",
+   "pt-br": "Pessoas",
+   "fr": "Personnes",
+   "zh-hans": "相关人物",
+   "zh-hant": "相關人物",
+   "ja": "ゆかりの人々",
+   "vi": "Nhân vật",
+   "ko": "관련 인물",
+   "id": "Tokoh terkait",
+   "ar": "الشخصيات"
+  },
+  "own": {
+   "people": [
+    {
+     "id": "shyamananda-pandita",
+     "role": 5
+    }
+   ]
+  }
+ },
+ {
+  "id": "sources",
+  "block": "journey",
+  "chapter": {
+   "en": "Sources",
+   "ru": "Источники",
+   "hi": "स्रोत",
+   "bn": "সূত্র",
+   "es": "Fuentes",
+   "pt-br": "Fontes",
+   "fr": "Sources",
+   "zh-hans": "资料来源",
+   "zh-hant": "資料來源",
+   "ja": "出典",
+   "vi": "Nguồn tư liệu",
+   "ko": "출처",
+   "id": "Sumber",
+   "ar": "المصادر"
+  },
+  "own": {
+   "sources": [
+    {
+     "label": "indiadivine.org",
+     "url": "https://www.indiadivine.org/rasika-mangala-of-gopijanavallabha-das-biography-of-sri-rasikananda/"
+    },
+    {
+     "label": "bbtirtha.org",
+     "url": "https://bbtirtha.org/EN/text/652"
+    },
+    {
+     "label": "books.bvks.com",
+     "url": "https://books.bvks.com/book/view/syamananda-satakam.html"
+    },
+    {
+     "label": "harekrsna.com",
+     "url": "https://www.harekrsna.com/sun/editorials/br/br171.htm"
+    },
+    {
+     "label": "magazines.odisha.gov.in",
+     "url": "https://magazines.odisha.gov.in/orissareview/june2006/engpdf/or-june-06.pdf#page=84"
+    }
+   ]
+  }
+ }
+]

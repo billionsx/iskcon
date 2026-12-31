@@ -1,0 +1,399 @@
+[
+ {
+  "id": "intro",
+  "block": "journey",
+  "media": "view",
+  "own": {
+   "credit": {
+    "author": "GourangaUK at English Wikipedia",
+    "url": "https://commons.wikimedia.org/wiki/File:Yamuna_%28Kesi_Ghata%29.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Yamuna_%28Kesi_Ghata%29.jpg",
+    "place": "Yamunā, Keśī-ghāṭa, Vṛndāvana",
+    "w": 1024,
+    "h": 768
+   }
+  }
+ },
+ {
+  "id": "life",
+  "block": "journey",
+  "chapter": {
+   "en": "Life",
+   "ru": "Жизнь",
+   "hi": "जीवन",
+   "bn": "জীবন",
+   "es": "Vida",
+   "pt-br": "Vida",
+   "fr": "Vie",
+   "zh-hans": "生平",
+   "zh-hant": "生平",
+   "ja": "生涯",
+   "vi": "Cuộc đời",
+   "ko": "생애",
+   "id": "Kehidupan",
+   "ar": "السيرة"
+  },
+  "own": {
+   "moments": [
+    {
+     "title": {
+      "ru": "Два брата",
+      "en": "Two brothers",
+      "hi": "दो भाई",
+      "bn": "দুই ভাই",
+      "es": "Dos hermanos",
+      "fr": "Deux frères",
+      "pt-br": "Dois irmãos",
+      "id": "Dua bersaudara",
+      "vi": "Hai anh em",
+      "zh-hans": "兄弟二人",
+      "zh-hant": "兄弟二人",
+      "ja": "詩人の兄弟",
+      "ko": "시인이 된 형제",
+      "ar": "أخوان شاعران"
+     },
+     "text": {
+      "ru": "У Чирандживы и Сунанды выросли два сына-поэта. Рамачандра был старшим, Говинда младшим. Оба жили сначала в Шрикханде, затем в Кумаранагаре на берегу Ганги.",
+      "en": "Two sons of Cirañjīva and Sunandā became poets: Rāmacandra and his younger brother Govinda. Both lived first in Śrīkhaṇḍa and later in Kumāranagara on the banks of the Ganges.",
+      "hi": "चिरंजीव और सुनन्दा के दो पुत्र कवि हुए। बड़े थे रामचन्द्र और छोटे गोविन्द। दोनों पहले श्रीखण्ड में रहे और फिर गंगा तट पर बसे कुमारनगर में।",
+      "bn": "চিরঞ্জীব ও সুনন্দার দুই ছেলে কবি হয়েছিলেন। বড় রামচন্দ্র, ছোট গোবিন্দ। দুজনেই প্রথমে শ্রীখণ্ডে, পরে গঙ্গার তীরে কুমারনগরে থাকতেন।",
+      "es": "Dos hijos de Cirañjīva y Sunandā fueron poetas: Rāmacandra y su hermano menor, Govinda. Ambos vivieron primero en Śrīkhaṇḍa y después en Kumāranagara, a orillas del Ganges.",
+      "fr": "Deux fils de Cirañjīva et de Sunandā devinrent poètes : Rāmacandra et son frère cadet, Govinda. Tous deux vécurent d’abord à Śrīkhaṇḍa, puis à Kumāranagara, sur les rives du Gange.",
+      "pt-br": "Dois filhos de Cirañjīva e Sunandā se tornaram poetas: Rāmacandra e seu irmão mais novo, Govinda. Os dois viveram primeiro em Śrīkhaṇḍa e depois em Kumāranagara, às margens do Ganges.",
+      "id": "Dua putra Cirañjīva dan Sunandā menjadi penyair: Rāmacandra dan adiknya, Govinda. Keduanya mula-mula tinggal di Śrīkhaṇḍa, lalu di Kumāranagara, di tepi Sungai Gangga.",
+      "vi": "Hai người con của Cirañjīva và Sunandā đều trở thành thi sĩ: Rāmacandra và người em trai Govinda. Ban đầu, hai anh em sống ở Śrīkhaṇḍa, sau đó chuyển đến Kumāranagara bên bờ sông Hằng.",
+      "zh-hans": "奇兰吉瓦和苏南达的两个儿子都成了诗人。哥哥拉玛昌德拉和弟弟哥文达起初住在施里坎达，后来迁到恒河畔的库马拉纳加尔。",
+      "zh-hant": "奇蘭吉瓦和蘇南達的兩個兒子都成了詩人。哥哥拉瑪昌德拉和弟弟哥文達起初住在施里坎達，後來遷到恆河畔的庫馬拉納加爾。",
+      "ja": "チランジーヴァとスナンダーの息子、ラーマチャンドラと弟のゴーヴィンダは、二人とも詩人になった。兄弟は初めシュリーカンダに暮らし、のちにガンジス川沿いのクマーラナガラに移り住んだ。",
+      "ko": "치란지바와 수난다의 두 아들 라마찬드라와 동생 고빈다는 모두 시인이 되었다. 형제는 처음에 슈리칸다에서 살다가 갠지스강 기슭의 쿠마라나가라로 이주했다.",
+      "ar": "نبغ في الشعر اثنان من أبناء تشيرانجيفا وسوناندا، هما راماتشاندرا وأخوه الأصغر غوفيندا. عاش الأخوان أولًا في شريكاندا، ثم انتقلا إلى كوماراناغارا على ضفة نهر الغانج."
+     },
+     "source": 0
+    },
+    {
+     "title": {
+      "ru": "Как Рамачандра стал Кавираджем",
+      "en": "The title of Kavirāja",
+      "hi": "कविराज की उपाधि",
+      "bn": "কবিরাজ উপাধি",
+      "es": "El título de Kavirāja",
+      "fr": "Le titre de Kavirāja",
+      "pt-br": "O título de Kavirāja",
+      "id": "Gelar Kavirāja",
+      "vi": "Danh hiệu Kavirāja",
+      "zh-hans": "卡维拉杰的称号",
+      "zh-hant": "卡維拉傑的稱號",
+      "ja": "カヴィラージャの称号",
+      "ko": "카비라자라는 칭호",
+      "ar": "لقب كافيراجا"
+     },
+     "text": {
+      "ru": "Во Вриндаване Джива Госвами, тронутый преданностью Рамачандры Кришне, дал ему титул Кавираджа.",
+      "en": "In Vṛndāvana, Jīva Gosvāmī was so moved by Rāmacandra’s devotion to Kṛṣṇa that he gave him the title of Kavirāja.",
+      "hi": "वृन्दावन में रामचन्द्र की कृष्णभक्ति से प्रसन्न होकर जीव गोस्वामी ने उन्हें कविराज की उपाधि दी।",
+      "bn": "বৃন্দাবনে রামচন্দ্রের কৃষ্ণভক্তি দেখে মুগ্ধ হন জীব গোস্বামী। তিনিই তাঁকে কবিরাজ উপাধি দেন।",
+      "es": "En Vṛndāvana, la devoción de Rāmacandra por Kṛṣṇa conmovió tanto a Jīva Gosvāmī que le otorgó el título de Kavirāja.",
+      "fr": "À Vṛndāvana, Jīva Gosvāmī fut si touché par la dévotion de Rāmacandra envers Kṛṣṇa qu’il lui décerna le titre de Kavirāja.",
+      "pt-br": "Em Vṛndāvana, Jīva Gosvāmī ficou tão comovido com a devoção de Rāmacandra por Kṛṣṇa que lhe deu o título de Kavirāja.",
+      "id": "Di Vṛndāvana, Jīva Gosvāmī begitu tersentuh oleh bakti Rāmacandra kepada Kṛṣṇa hingga ia menganugerahkan gelar Kavirāja kepadanya.",
+      "vi": "Tại Vṛndāvana, cảm động trước lòng sùng kính mà Rāmacandra dành cho Kṛṣṇa, Jīva Gosvāmī đã trao cho ông danh hiệu Kavirāja.",
+      "zh-hans": "在温达文，吉瓦·哥斯瓦米深受拉玛昌德拉对奎师那的虔诚奉爱所感动，授予他「卡维拉杰」的称号。",
+      "zh-hant": "在溫達文，吉瓦·哥斯瓦米深受拉瑪昌德拉對奎師那的虔誠奉愛所感動，授予他「卡維拉傑」的稱號。",
+      "ja": "ヴリンダーヴァナで、ジーヴァ・ゴースワーミーはラーマチャンドラがクリシュナに捧げる深い献愛に心を打たれ、カヴィラージャの称号を贈った。",
+      "ko": "브린다바나에서 지바 고스와미는 크리슈나를 향한 라마찬드라의 깊은 헌신에 감동해 그에게 카비라자라는 칭호를 내렸다.",
+      "ar": "في فريندافانا، تأثّر جيفا غوسوامي بعمق محبة راماتشاندرا لكريشنا وتفانيه في خدمته، فمنحه لقب كافيراجا."
+     },
+     "source": 2
+    },
+    {
+     "title": {
+      "ru": "Дорога в Кхетури",
+      "en": "The road to Kheturī",
+      "hi": "खेतुरी की यात्रा",
+      "bn": "খেতুরির পথে",
+      "es": "Camino de Kheturī",
+      "fr": "En route pour Kheturī",
+      "pt-br": "A caminho de Kheturī",
+      "id": "Perjalanan ke Kheturī",
+      "vi": "Đường đến Kheturī",
+      "zh-hans": "前往凯图里",
+      "zh-hant": "前往凱圖里",
+      "ja": "ケートゥリーへの旅",
+      "ko": "케투리로 가는 길",
+      "ar": "الطريق إلى كيتوري"
+     },
+     "text": {
+      "ru": "Шриниваса поручил Рамачандру заботам Нароттама и отправил их вместе в Кхетури. Там они первым делом пошли на даршан Гауранги Махапрабху и лишь потом спросили, как идут приготовления к празднику.",
+      "en": "Śrīnivāsa entrusted Rāmacandra to Narottama’s care and sent them to Kheturī together. Only after taking darśana of Gaurāṅga did they ask how preparations for the festival were going.",
+      "hi": "श्रीनिवास ने रामचन्द्र को नरोत्तम के संरक्षण में सौंपा और दोनों को साथ भेजा। खेतुरी पहुँचते ही उन्होंने पहले गौरांग के दर्शन किए, फिर उत्सव की तैयारियों का हाल पूछा।",
+      "bn": "শ্রীনিবাস রামচন্দ্রের ভার নরোত্তমের হাতে দিয়ে দুজনকে একসঙ্গে খেতুরিতে পাঠালেন। সেখানে পৌঁছে তাঁরা আগে গৌরাঙ্গের দর্শন করলেন, তারপর খোঁজ নিলেন উৎসবের আয়োজন কত দূর এগিয়েছে।",
+      "es": "Śrīnivāsa confió a Rāmacandra al cuidado de Narottama y los envió juntos a Kheturī. Al llegar, fueron a recibir el darśana de Gaurāṅga. Solo entonces preguntaron cómo iban los preparativos de la fiesta.",
+      "fr": "Śrīnivāsa confia Rāmacandra aux bons soins de Narottama et les envoya ensemble à Kheturī. À leur arrivée, ils allèrent d’abord recevoir le darśana de Gaurāṅga avant de s’enquérir des préparatifs de la fête.",
+      "pt-br": "Śrīnivāsa confiou Rāmacandra aos cuidados de Narottama e enviou os dois juntos a Kheturī. Ao chegar, foram primeiro receber o darśana de Gaurāṅga. Só então perguntaram como iam os preparativos para a festa.",
+      "id": "Śrīnivāsa menitipkan Rāmacandra kepada Narottama dan mengutus mereka berdua ke Kheturī. Setibanya di sana, mereka terlebih dahulu menghadap Gaurāṅga untuk menerima darśana. Barulah mereka menanyakan persiapan perayaan.",
+      "vi": "Śrīnivāsa gửi gắm Rāmacandra cho Narottama rồi cử cả hai cùng đến Kheturī. Vừa tới nơi, họ đến chiêm bái Gaurāṅga trước rồi mới hỏi thăm việc chuẩn bị lễ hội.",
+      "zh-hans": "施里尼瓦萨把拉玛昌德拉托付给纳罗塔姆，让两人结伴前往凯图里。他们一到当地，先去瞻仰高朗伽，随后才询问庆典筹备得如何。",
+      "zh-hant": "施里尼瓦薩把拉瑪昌德拉託付給納羅塔姆，讓兩人結伴前往凱圖里。他們一到當地，先去瞻仰高朗伽，隨後才詢問慶典籌備得如何。",
+      "ja": "シュリーニヴァーサはラーマチャンドラをナロッタマに託し、二人をケートゥリーへ送り出した。到着すると、二人はまずガウラーンガを拝し、それから祭りの準備の様子を尋ねた。",
+      "ko": "슈리니바사는 나롯타마에게 라마찬드라를 보살펴 달라고 부탁하고 두 사람을 함께 케투리로 보냈다. 두 사람은 도착하자마자 먼저 가우랑가를 뵙고 나서 축제 준비가 어떻게 되어 가는지 물었다.",
+      "ar": "عهد شرينيفاسا إلى ناروتّاما برعاية راماتشاندرا وأرسلهما معًا إلى كيتوري. وما إن وصلا حتى قصدا غاورانغا ليتبرّكا برؤيته، ثم سألا عن سير الاستعدادات للاحتفال."
+     },
+     "source": 1
+    },
+    {
+     "title": {
+      "ru": "Стихи на бенгали",
+      "en": "Poetry in Bengali",
+      "hi": "बांग्ला के पद",
+      "bn": "বাংলা পদ",
+      "es": "Poesía en bengalí",
+      "fr": "Des poèmes en bengali",
+      "pt-br": "Poesia em bengali",
+      "id": "Puisi berbahasa Bengali",
+      "vi": "Thơ tiếng Bengal",
+      "zh-hans": "孟加拉语诗作",
+      "zh-hant": "孟加拉語詩作",
+      "ja": "ベンガル語の詩",
+      "ko": "벵골어로 쓴 시",
+      "ar": "شعره بالبنغالية"
+     },
+     "text": {
+      "ru": "В сборник «Пада-калпалатика» вошли бенгальские стихи Рамачандры. Среди его трудов биографический словарь «Чаритабхидхана» называет и «Смарана-дарпану».",
+      "en": "The anthology Pada-kalpalatikā preserves Rāmacandra’s Bengali verse. The biographical dictionary Caritābhidhāna also lists Smaraṇa-darpaṇa among his works.",
+      "hi": "‘पदकल्पलतिका’ में रामचन्द्र के बांग्ला पद संकलित हैं। ‘चरिताभिधान’ में उनकी रचनाओं में ‘स्मरणदर्पण’ का भी उल्लेख है।",
+      "bn": "‘পদকল্পলতিকা’য় রামচন্দ্রের বাংলা পদ সংকলিত হয়েছে। ‘চরিতাভিধান’ তাঁর রচিত গ্রন্থের তালিকায় ‘স্মরণদর্পণ’-এর কথাও বলেছে।",
+      "es": "La antología Pada-kalpalatikā recoge versos de Rāmacandra en bengalí. El diccionario biográfico Caritābhidhāna también incluye el Smaraṇa-darpaṇa entre sus obras.",
+      "fr": "L’anthologie Pada-kalpalatikā rassemble des vers de Rāmacandra en bengali. Le dictionnaire biographique Caritābhidhāna compte aussi le Smaraṇa-darpaṇa parmi ses œuvres.",
+      "pt-br": "A antologia Pada-kalpalatikā reúne versos de Rāmacandra em bengali. O dicionário biográfico Caritābhidhāna também inclui o Smaraṇa-darpaṇa entre suas obras.",
+      "id": "Antologi Pada-kalpalatikā memuat puisi Rāmacandra dalam bahasa Bengali. Kamus biografi Caritābhidhāna juga mencatat Smaraṇa-darpaṇa sebagai salah satu karyanya.",
+      "vi": "Tuyển tập Pada-kalpalatikā lưu giữ những vần thơ của Rāmacandra bằng tiếng Bengal. Từ điển tiểu sử Caritābhidhāna cũng ghi nhận Smaraṇa-darpaṇa là một tác phẩm của ông.",
+      "zh-hans": "诗集《Pada-kalpalatikā》收录了拉玛昌德拉的孟加拉语诗作。传记辞典《Caritābhidhāna》还将《Smaraṇa-darpaṇa》列为他的著作。",
+      "zh-hant": "詩集《Pada-kalpalatikā》收錄了拉瑪昌德拉的孟加拉語詩作。傳記辭典《Caritābhidhāna》也將《Smaraṇa-darpaṇa》列為他的著作。",
+      "ja": "詩集『Pada-kalpalatikā』にはラーマチャンドラのベンガル語の詩が収められている。人名事典『Caritābhidhāna』は『Smaraṇa-darpaṇa』も彼の著作に挙げている。",
+      "ko": "시선집 《Pada-kalpalatikā》에는 라마찬드라가 벵골어로 쓴 시가 실려 있다. 인명사전 《Caritābhidhāna》는 《Smaraṇa-darpaṇa》도 그의 저서로 꼽는다.",
+      "ar": "تضمّ مختارات «بادا كالبالاتيكا» أشعارًا لراماتشاندرا باللغة البنغالية. ويذكر معجم التراجم «تشاريتابهيدانا» كتاب «سمارانا داربانا» ضمن مؤلفاته أيضًا."
+     },
+     "source": 3
+    },
+    {
+     "title": {
+      "ru": "Рядом с учителем",
+      "en": "Beside his teacher",
+      "hi": "गुरुदेव के समीप",
+      "bn": "গুরুর পাশে",
+      "es": "Junto a su maestro",
+      "fr": "Auprès de son maître",
+      "pt-br": "Ao lado do mestre",
+      "id": "Di sisi sang guru",
+      "vi": "Bên thầy",
+      "zh-hans": "长伴师侧",
+      "zh-hant": "長伴師側",
+      "ja": "師のそばに",
+      "ko": "스승 곁에",
+      "ar": "إلى جوار معلّمه"
+     },
+     "text": {
+      "ru": "В Дхира-самира-кундже самадхи Рамачандры находится рядом с самадхи Шринивасы Ачарьи.",
+      "en": "In Dhīra-samīra-kuñja, Rāmacandra’s samādhi stands next to that of Śrīnivāsa Ācārya.",
+      "hi": "धीरसमीर कुंज में रामचन्द्र की समाधि श्रीनिवास आचार्य की समाधि के ठीक पास है।",
+      "bn": "ধীরসমীর কুঞ্জে শ্রীনিবাস আচার্যের সমাধির পাশেই রামচন্দ্রের সমাধি।",
+      "es": "En Dhīra-samīra-kuñja, el samādhi de Rāmacandra está junto al de Śrīnivāsa Ācārya.",
+      "fr": "À Dhīra-samīra-kuñja, le samādhi de Rāmacandra se trouve tout près de celui de Śrīnivāsa Ācārya.",
+      "pt-br": "Em Dhīra-samīra-kuñja, o samādhi de Rāmacandra fica ao lado do de Śrīnivāsa Ācārya.",
+      "id": "Di Dhīra-samīra-kuñja, samādhi Rāmacandra berdampingan dengan samādhi Śrīnivāsa Ācārya.",
+      "vi": "Tại Dhīra-samīra-kuñja, tháp samādhi của Rāmacandra nằm ngay bên tháp samādhi của Śrīnivāsa Ācārya.",
+      "zh-hans": "在迪拉萨米拉林苑，拉玛昌德拉的三摩地塔紧邻施里尼瓦萨·阿阇梨的塔。",
+      "zh-hant": "在迪拉薩米拉林苑，拉瑪昌德拉的三摩地塔緊鄰施里尼瓦薩·阿闍梨的塔。",
+      "ja": "ディーラ・サミーラ・クンジャでは、ラーマチャンドラのサマーディ廟が師シュリーニヴァーサ・アーチャーリヤの廟に寄り添うように建っている。",
+      "ko": "디라 사미라 쿤자에는 라마찬드라의 사마디가 슈리니바사 아차리야의 사마디 바로 곁에 있다.",
+      "ar": "في حديقة دهيرا ساميرا كونجا، يقع ضريح راماتشاندرا إلى جوار ضريح شرينيفاسا آتشاريا."
+     },
+     "source": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "works",
+  "block": "journey",
+  "chapter": {
+   "en": "Works and bhajans",
+   "ru": "Труды и бхаджаны",
+   "hi": "रचनाएँ और भजन",
+   "bn": "রচনা ও ভজন",
+   "es": "Obras y bhajans",
+   "pt-br": "Obras e bhajans",
+   "fr": "Œuvres et bhajans",
+   "zh-hans": "著作与赞歌",
+   "zh-hant": "著作與讚歌",
+   "ja": "著作とバジャン",
+   "vi": "Tác phẩm và bhajan",
+   "ko": "저술과 바잔",
+   "id": "Karya dan bhajan",
+   "ar": "المؤلفات والأناشيد"
+  },
+  "own": {
+   "works": [
+    {
+     "name": "Smaraṇa-darpaṇa",
+     "source": 3,
+     "kind": "book",
+     "url": "https://www.ebanglalibrary.com/181835/%E0%A6%B0%E0%A6%BE%E0%A6%AE%E0%A6%9A%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0-%E0%A6%95%E0%A6%AC%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%9C/",
+     "traditional": true
+    },
+    {
+     "name": "Smaraṇa-camatkāra",
+     "source": 2,
+     "kind": "book",
+     "url": "https://gaudiyahistory.iskcondesiretree.com/sri-ramacandra-kaviraja/",
+     "traditional": true
+    },
+    {
+     "name": "Siddhānta-candrikā",
+     "source": 2,
+     "kind": "book",
+     "url": "https://gaudiyahistory.iskcondesiretree.com/sri-ramacandra-kaviraja/",
+     "traditional": true
+    },
+    {
+     "name": "Vaṅga-jaya",
+     "source": 3,
+     "kind": "book",
+     "url": "https://www.ebanglalibrary.com/181835/%E0%A6%B0%E0%A6%BE%E0%A6%AE%E0%A6%9A%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0-%E0%A6%95%E0%A6%AC%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%9C/",
+     "traditional": true
+    },
+    {
+     "name": "Sādhana-candrikā",
+     "source": 3,
+     "kind": "book",
+     "url": "https://www.ebanglalibrary.com/181835/%E0%A6%B0%E0%A6%BE%E0%A6%AE%E0%A6%9A%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0-%E0%A6%95%E0%A6%AC%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%9C/",
+     "traditional": true
+    },
+    {
+     "name": "Śrīnivāsa Ācāryera Jīvanacarita",
+     "source": 3,
+     "kind": "book",
+     "url": "https://www.ebanglalibrary.com/181835/%E0%A6%B0%E0%A6%BE%E0%A6%AE%E0%A6%9A%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0-%E0%A6%95%E0%A6%AC%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%9C/",
+     "traditional": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "places",
+  "block": "journey",
+  "chapter": {
+   "en": "Places",
+   "ru": "Места",
+   "hi": "स्थान",
+   "bn": "স্থান",
+   "es": "Lugares",
+   "pt-br": "Lugares",
+   "fr": "Lieux",
+   "zh-hans": "足迹",
+   "zh-hant": "足跡",
+   "ja": "ゆかりの地",
+   "vi": "Địa danh",
+   "ko": "발자취",
+   "id": "Tempat",
+   "ar": "الأماكن"
+  },
+  "own": {
+   "places": [
+    {
+     "name": "Śrīkhaṇḍa",
+     "source": 0
+    },
+    {
+     "name": "Kumāranagara",
+     "source": 0
+    },
+    {
+     "name": "Vṛndāvana",
+     "source": 2
+    },
+    {
+     "name": "Kheturī",
+     "source": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "people",
+  "block": "journey",
+  "chapter": {
+   "en": "People",
+   "ru": "Личности",
+   "hi": "व्यक्तित्व",
+   "bn": "ব্যক্তিত্ব",
+   "es": "Personas",
+   "pt-br": "Pessoas",
+   "fr": "Personnes",
+   "zh-hans": "相关人物",
+   "zh-hant": "相關人物",
+   "ja": "ゆかりの人々",
+   "vi": "Nhân vật",
+   "ko": "관련 인물",
+   "id": "Tokoh terkait",
+   "ar": "الشخصيات"
+  },
+  "own": {
+   "people": [
+    {
+     "id": "srinivasa-acharya",
+     "role": 5
+    },
+    {
+     "id": "narottama-dasa-thakura",
+     "role": 8
+    }
+   ]
+  }
+ },
+ {
+  "id": "sources",
+  "block": "journey",
+  "chapter": {
+   "en": "Sources",
+   "ru": "Источники",
+   "hi": "स्रोत",
+   "bn": "সূত্র",
+   "es": "Fuentes",
+   "pt-br": "Fontes",
+   "fr": "Sources",
+   "zh-hans": "资料来源",
+   "zh-hant": "資料來源",
+   "ja": "出典",
+   "vi": "Nguồn tư liệu",
+   "ko": "출처",
+   "id": "Sumber",
+   "ar": "المصادر"
+  },
+  "own": {
+   "sources": [
+    {
+     "label": "vedabase.io",
+     "url": "https://vedabase.io/en/library/cc/adi/11/51/"
+    },
+    {
+     "label": "dandavats.com",
+     "url": "https://www.dandavats.com/?p=68025"
+    },
+    {
+     "label": "gaudiyahistory.iskcondesiretree.com",
+     "url": "https://gaudiyahistory.iskcondesiretree.com/sri-ramacandra-kaviraja/"
+    },
+    {
+     "label": "ebanglalibrary.com",
+     "url": "https://www.ebanglalibrary.com/181835/%E0%A6%B0%E0%A6%BE%E0%A6%AE%E0%A6%9A%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%B0-%E0%A6%95%E0%A6%AC%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%9C/"
+    },
+    {
+     "label": "milansagar.com",
+     "url": "https://www.milansagar.com/kobi_6/boishnabpodaboli/ramchandra_das/kobi-ramchandradas_porichiti.html"
+    }
+   ]
+  }
+ }
+]

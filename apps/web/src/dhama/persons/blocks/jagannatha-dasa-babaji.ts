@@ -1,3 +1,4 @@
+import { personTitle } from "../person-title";
 /**
  * Блоки страницы Шрилы Джаганнатхи даса Бабаджи Махараджа. Вид: jagannatha-dasa-babaji.css.
  * Снимки подлинные: лица не раскрашены, не дорисованы и не оживлены, движется только рамка.
@@ -5,7 +6,7 @@
 import type { Words } from "../heads";
 import { by, date, picture, quoted, set, sung, verse, w, type Block } from "../kit";
 import { closed, opening } from "../../langs";
-import { door, free, lines, loose, note, rows, sentences } from "./babajis";
+import { door, free, loose, note, rows, sentences } from "./babajis";
 
 interface Item { id: string; label: Words; text: Words; to?: string; cite?: string }
 const PLUS = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
@@ -13,7 +14,7 @@ const UP = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V5M5 9.5L
 
 export const blocks: Record<string, Block> = {
   /** Снимок тёмный сам по себе: он выходит из черноты страницы, имя стоит рядом. */
-  "jd-hero": (c, s) => `<figure class="jd-face">${picture(c, s.media!, "(max-width: 734px) 100vw, 46vw", { eager: true })}</figure><div class="jd-name"><h1>${lines(c, s.title)}</h1><p class="intro">${w(c, s.text)}</p></div>`,
+  "jd-hero": (c, s) => `<figure class="jd-face">${picture(c, s.media!, "(max-width: 734px) 100vw, 46vw", { eager: true })}</figure><div class="jd-name"><h1>${personTitle(s.title![c.lang], c.lang)}</h1><p class="intro">${w(c, s.text)}</p></div>`,
   /** Врадж его лет: старый отпечаток на своём листе. */
   "jd-vraja": (c, s) => `<div class="jd-album"><figure><div class="jd-print">${picture(c, s.media!, "(max-width: 734px) 80vw, 560px")}</div>${note(c, s.note)}</figure><div><h2 class="head">${w(c, s.title)}</h2><div class="rise">${verse(c, s.cite!)}</div></div></div>`,
   /** Встречи: год загорается, когда доходит до середины экрана. */
