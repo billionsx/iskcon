@@ -54,7 +54,7 @@ export function fly(a: Look, b: Look, t: number): [number, number, number] {
 }
 
 export function drawSheets(g: CanvasRenderingContext2D, w: number, h: number, v: View, list: Sheet[]) {
-  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "medium";
   for (const x of list) {
     const im = held.get(x.src); if (!im) continue; const a = x.from ? sm((v.z - x.from) / x.from) : 1; if (a <= 0) continue;
     const top = up(x.n), low = up(x.s), L = v.cx + (x.w - v.lon) * v.z, T = v.cy - (top - v.y) * v.z, W = (x.e - x.w) * v.z, H = (top - low) * v.z; if (L > w || T > h || L + W < 0 || T + H < 0) continue;

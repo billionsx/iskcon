@@ -33,11 +33,13 @@ export function wireChrono(root, scroller) {
 
   /* окно с подробностями: имя внутри окна ведёт к следующему имени */
   const dlg = $("dialog.chr-card"), room = dlg.querySelector("div"); let back = null;
+  const bye = (d) => { if (!d.open || d.classList.contains("bye")) return; if (matchMedia("(prefers-reduced-motion: reduce)").matches) { d.close(); return; } d.classList.add("bye"); setTimeout(() => { d.classList.remove("bye"); if (d.open) d.close(); }, 240); };   // окно гаснет, а не пропадает
   const show = (id, first) => { const a = root.querySelector("#chr-" + id); if (!a) return; const c = a.cloneNode(true); c.hidden = false; c.removeAttribute("id"); room.replaceChildren(c); if (first) dlg.showModal(); dlg.scrollTop = 0; c.querySelector("h3").focus({ preventScroll: true }); };
   on(root, "click", (e) => {
     const b = e.target.closest("[data-open]"); if (b && root.contains(b)) { if (!dlg.open) { back = b; show(b.dataset.open, true); } else show(b.dataset.open, false); return; }
-    if (e.target === dlg || e.target.closest(".chr-x")) dlg.close();
+    if (e.target === dlg || e.target.closest(".chr-x")) bye(dlg);
   });
+  on(dlg, "cancel", (e) => { e.preventDefault(); bye(dlg); });
   on(dlg, "close", () => { room.replaceChildren(); if (back) back.focus({ preventScroll: true }); back = null; });
   return () => { eye.disconnect(); fit.disconnect(); cancelAnimationFrame(raf); off.forEach((f) => f()); if (dlg.open) dlg.close(); };
 }

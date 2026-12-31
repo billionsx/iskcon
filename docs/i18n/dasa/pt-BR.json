@@ -47,20 +47,39 @@
       "also": [
         "O primeiro Bhakti Saṅgama de dāsa. Os kīrtanas de Sua Graça Sarvātmā Prabhu em Ievpatoria ficaram em sua memória.",
         "Um curso de bhakti-yoga em Kiev com Sua Graça Vraja Vallabha Prabhu.",
-        "Sua Graça Śrī Jiṣṇu Prabhu deu a dāsa a instrução e a inspiração para escrever livros sobre bhakti."
+        "Sua Graça Śrī Jiṣṇu Prabhu deu a dāsa a instrução e a inspiração para escrever livros sobre bhakti.",
+        "dāsa desenvolveu o Nīlācala, o café vegetariano do templo de Kharkiv, e pregou ali.",
+        "dāsa pregou em Ievpatoria, e assim começou ali a yātrā."
       ]
     },
     {
       "id": 2009,
-      "text": "Depois do encontro com seu mestre espiritual, Sua Santidade Bhakti Vijñāna Gosvāmī Mahārāja, o nome Gaurāṅga manifestou-se no coração de dāsa, tomou toda a sua atenção e o encantou."
+      "text": "Depois do encontro com seu mestre espiritual, Sua Santidade Bhakti Vijñāna Gosvāmī Mahārāja, o nome Gaurāṅga manifestou-se no coração de dāsa, tomou toda a sua atenção e o encantou.",
+      "also": [
+        "Em Kharkiv foi aberto o centro de pregação Gaurāṅga. dāsa estudou todos os livros sobre Gaurāṅga Mahāprabhu que encontrou."
+      ]
     },
     {
       "id": 2010,
-      "text": "Pela misericórdia de seu mestre espiritual e de Sua Graça Pāvana Prabhu, seu irmão espiritual e mentor no brahmacārī-āśrama, dāsa encontrou Kṛṣṇa."
+      "text": "Pela misericórdia de seu mestre espiritual e de Sua Graça Pāvana Prabhu, seu irmão espiritual e mentor no brahmacārī-āśrama, dāsa encontrou Kṛṣṇa.",
+      "also": [
+        "dāsa viveu no brahmacārī-āśrama e ajudou a formar a comunidade de Volzhsky, onde foram construídos um templo e um āśrama."
+      ]
     },
     {
       "id": 2011,
-      "text": "Das palestras de seu mestre espiritual e dos livros que leu nasceu GAURANGA! O caminho do egoísmo ao amor puro."
+      "text": "Das palestras de seu mestre espiritual e dos livros que leu nasceu GAURANGA! O caminho do egoísmo ao amor puro.",
+      "also": [
+        "Por volta dessa época, abriu em Ievpatoria o café vegetariano Gaurāṅga, com prasādam, os livros de Śrīla Prabhupāda e leituras matinais do Śrīmad-Bhāgavatam. dāsa participou desse serviço."
+      ]
+    },
+    {
+      "id": 2011,
+      "to": 2014,
+      "text": "dāsa recebeu a iniciação de seu mestre espiritual.",
+      "also": [
+        "dāsa serviu no conselho de uma grande comunidade e deu seminários em templos."
+      ]
     },
     {
       "id": 2014,
@@ -75,12 +94,34 @@
       "text": "Em junho, as Deidades de Śrī Śrī Rādhā e Śyāmasundara chegaram à sua vida."
     },
     {
+      "id": 2018,
+      "to": 2019,
+      "text": "dāsa pregou em Batumi."
+    },
+    {
       "id": 2019,
       "text": "Aos pés de Govardhana, Sua Santidade Bhakti Vijñāna Gosvāmī Mahārāja e Sua Santidade Ānanda Vardhana Svāmī Mahārāja viram Mahābhāva Dhāma pela primeira vez."
     },
     {
+      "id": 2020,
+      "to": 2022,
+      "text": "Em Ievpatoria manifestava-se o Vraja de Mahābhāva Dhāma."
+    },
+    {
+      "id": 2022,
+      "to": 2026,
+      "text": "Serviço em Govardhana."
+    },
+    {
       "id": 2025,
-      "text": "Em 31 de março, Sua Santidade Dhanurdhara Svāmī publicou um relato de sua visita a Mahābhāva Dhāma e de suas conversas com dāsa."
+      "text": "Em 31 de março, Sua Santidade Dhanurdhara Svāmī publicou um relato de sua visita a Mahābhāva Dhāma e de suas conversas com dāsa.",
+      "also": [
+        "Durante dois meses, em Phuket, os kīrtanas de Sua Graça Sarvātmā Prabhu soaram sem pausa em Mahābhāva Dhāma."
+      ]
+    },
+    {
+      "id": 2026,
+      "text": "No outono, Mahābhāva Dhāma esteve em Māyāpur. Em dezembro, houve ali o primeiro kīrtana com a oração para que Prauḍhā Māyā Devī volte ao Seu mandira."
     }
   ],
   "notes": [
