@@ -1,0 +1,29 @@
+* { box-sizing: border-box; }
+html { background: #000; color-scheme: dark; scroll-padding-top: 84px; }
+body.ph-page { margin: 0; background: #000; color: #f5f5f7; font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; padding-top: calc(var(--bar) + env(safe-area-inset-top, 0px)); }
+.ph-main { padding: 32px var(--gutter) var(--section); }
+.ph-main h1 { margin: 0; text-wrap: balance; }
+.ph-main header p { margin: 16px 0 24px; color: #a1a1a6; }
+.ph-filter { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; }
+.ph-filter label { display: grid; gap: 8px; min-width: 0; }
+.ph-filter label:first-child { flex: 1 1 240px; }
+.ph-filter input, .ph-filter select, .ph-main button { font: inherit; min-height: 44px; max-width: 100%; color: inherit; background: #1d1d1f; border: 1px solid #86868b; border-radius: var(--radius-s); padding: 8px 16px; }
+.ph-main :focus-visible { outline: 2px solid #2997ff; outline-offset: 4px; }
+.ph-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 12px; }
+.ph-tile { display: grid; place-items: center; aspect-ratio: 4/3; border-radius: var(--radius-s); background: #1d1d1f; overflow: hidden; }
+.ph-tile img { width: 100%; height: 100%; object-fit: contain; }
+.ph-grid p { margin: 8px 0 0; }
+.ph-grid p span { color: #a1a1a6; }
+.ph-more { display: block; margin: 32px auto 0; }
+.ph-more[hidden] { display: none; }
+.ph-dialog { margin: auto; width: min(100%, 1260px); max-height: 100%; background: #1d1d1f; color: #f5f5f7; border: 0; border-radius: var(--radius); padding: 24px; overscroll-behavior: contain; }
+.ph-dialog::backdrop { background: rgba(0,0,0,.88); }
+.ph-view { position: relative; padding-top: 52px; }
+.ph-view figure { margin: 0; }
+.ph-large { display: block; width: 100%; height: auto; max-height: 60vh; object-fit: contain; background: #000; }
+.ph-view figcaption { margin-top: 16px; }
+.ph-close { position: absolute; top: 0; right: 0; min-width: 44px; }
+.ph-controls, .ph-links { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0; }
+.ph-links a { color: #2997ff; min-height: 44px; display: inline-flex; align-items: center; }
+@media(min-width:735px) { .ph-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px 20px; } }
+@media(min-width:1069px) { .ph-grid { grid-template-columns: repeat(4,minmax(0,1fr)); } }
