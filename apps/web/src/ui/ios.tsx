@@ -487,13 +487,16 @@ export function SearchField({ value, onChange, placeholder, inputRef, onKeyDown,
         <button type="button" aria-label={tx("Очистить")} onClick={onClear}
           // Круг остаётся 18 и на прежнем месте; 44 точки принадлежат кнопке,
           // не накладываются на поле ввода. Половина разницы уходит в правую врезку.
+          // Нижний край остаётся на границе капсулы, чтобы следующий ряд не перехватывал касание.
           style={{ flexShrink: 0, display: "grid", placeItems: "center",
             width: "var(--control-circle)", height: "var(--control-circle)",
             marginInlineEnd: "calc(9px - var(--control-circle) / 2)", padding: 0,
+            position: "relative", top: "calc((var(--search-h) - var(--control-circle)) / 2)",
             border: "none", borderRadius: 0, background: "transparent",
             color: "var(--color-card)", cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>
           <span aria-hidden style={{ display: "grid", placeItems: "center", width: 18, height: 18,
-            borderRadius: "50%", background: "var(--color-label-3)" }}>
+            borderRadius: "50%", background: "var(--color-label-3)",
+            position: "relative", top: "calc((var(--control-circle) - var(--search-h)) / 2)" }}>
             <svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden>
               <path d="M1.6 1.6l6.8 6.8M8.4 1.6l-6.8 6.8" stroke="currentColor" strokeWidth="1.33" strokeLinecap="round" />
             </svg>
