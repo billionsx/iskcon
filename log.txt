@@ -1,0 +1,39 @@
+
+══ /ru/prabhupada-books/bhagavad-gita/1/1 820 · экранов 3.0 · находок 3 · 12 с
+  слова на словах: 3
+     > DIV ×1 | ТЕКСТ 1 + Книга GAURANGA!
+     > A ×1 | Книга GAURANGA! + Глава 1 · Бхагавад-гита как она есть
+     > BUTTON ×3 | Назад + Назад
+
+══ /ru/prabhupada-books/bhagavad-gita/18/66 820 · экранов 3.0 · находок 3 · 8 с
+  слова на словах: 3
+     > DIV ×1 | ТЕКСТ 66 + Книга GAURANGA!
+     > A ×1 | Книга GAURANGA! + Глава 18 · Бхагавад-гита как она есть
+     > BUTTON ×3 | Назад + Назад
+
+══ /prabhupada-books/bhagavad-gita/1/1 820 · экранов 3.0 · находок 2 · 8 с
+  слова на словах: 2
+     > A ×1 | To Heaven in an S-Class + TEXT 1
+     > BUTTON ×3 | Previous + Previous
+
+══ /prabhupada-books/bhagavad-gita/18/66 820 · экранов 3.0 · находок 2 · 8 с
+  слова на словах: 2
+     > A ×1 | To Heaven in an S-Class + TEXT 66
+     > BUTTON ×3 | Previous + Previous
+
+══ /prabhupada-books/caitanya-caritamrta/adi/1/2 820 · экранов 3.3 · находок 6 · 9 с
+  слова на словах: 6
+     > A ×6 | To Heaven in an S-Class + Text 2
+     > DIV ×1 | বন্দে শ্রীকৃষ্ণচৈতন্যনিত্যানন্দৌ সহোদিতৌ । গৌড + Books by Śrīla Bhaktivinoda Ṭhākura and Śrīla 
+     > H3 ×2 | Mahābhāva Dhāma + citrau śan-dau tamo-nudau
+     > rd-html ×2 | — simultaneously arisen; + The chronology of the paramparā
+     > I ×2 | gauḍa + The chronology of the paramparā
+     > BUTTON ×3 | Previous + Previous
+
+══ /prabhupada-books/caitanya-caritamrta/adi/1/3 820 · экранов 3.3 · находок 5 · 8 с
+  слова на словах: 5
+     > A ×6 | To Heaven in an S-Class + Text 3
+     > DIV ×3 | যদদ্বৈতং ব্রহ্মোপনিষদি তদপ্যস্য তনুভা য আত্মান + Books by Śrīla Bhaktivinoda Ṭhākura and Śrīla 
+     > rd-html ×2 | — nondual; + The chronology of the paramparā
+     > I ×1 | brahma + The chronology of the paramparā
+     > BUTTON ×3 | Previous + Previous
