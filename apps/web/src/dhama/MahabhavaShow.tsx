@@ -24,16 +24,16 @@ import { meter } from "./meter"; import { turns, type Turns } from "./turns"; im
 import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName, useColumns } from "./galleries";
 import { Course, Foot } from "./course";
 import { CHAPTERS } from "./menu/menu";
-import { DHAMA_PARTS } from "./pages";
+import { DHAMA_PARTS, LEVELS, LEVELS_SAY, sitePage } from "./pages";
 import { Numbers } from "./numbers";
 import { Vision, flatDraws, rehearseScenes, type VisionFx, type VisionPart } from "./visions";
 import { english, pageNow, phrase, setLang, t, tongue, tr, useLang, usePage, inRussian, type Lang, type Page } from "./lang";
-import { LANGS } from "./langs";
+import { LANGS, say as word } from "./langs";
 /** Каким письмом стоит подлинник на странице каждого языка. */
 const LETTERS = { en: "bn-Latn", ru: "bn-Cyrl", hi: "bn-Deva", bn: "bn" } as const;
 import { Aside as Beside, BeyondCards, Enter, Opening, type Beyond, type Card } from "./beyond";
 import { warmFlora } from "./flora"; import { studio, warmShades } from "./shade"; import { PLATES } from "./plates"; import { warmBrushes } from "./brushes";
-import { drawPath, BhaktiPath } from "./path";
+import { drawPath, BhaktiPath } from "./path"; import { Levels } from "./levels";
 import { holdStops } from "./stops";
 import { LIFE, LifeScene, type Life } from "./life";
 import { Banner, Drifts, Highlights, HomeTiles, Intro, Phrase, QuoteCards, Shelf, Strip, Trio, type As, type Head } from "./blocks/blocks";
@@ -313,7 +313,7 @@ function follow(scenes: Scene[], plot: Plot, page: Page): { scenes: Scene[]; boo
   const [rk, ri] = rest ?? [made.length - 1, made[made.length - 1].length]; made[rk].splice(ri, 0, ...left);
   if (near) { const q = near.link.after; for (const out of made) { const k = out.findIndex((x) => fits(x, q)); if (k >= 0) { out.splice(k + 1, 0, { t: "more", text: near.link.text }); break; } } }
   const book = made.map(chapterize);
-  if (page === "movement") return { scenes: aside, book };
+  if (page === "movement") return { scenes: aside, book }; if (page === LEVELS) return { scenes: made.flat().filter((x) => x.t === "path"), book };
   const own1 = DHAMA_PARTS.findIndex((x) => x.slug === page); const bridge = (k: number, say: string): Scene => { const p = plot.parts[k]; return { t: "bridge", n: k + 1, title: p.ch, say, fx: p.fx, more: p.more }; };
   if (own1 >= 0) return { scenes: [bridge(own1, ""), ...made[own1]], book };   // строка о части стоит вверху её страницы
   const out = plot.parts.flatMap((p, k): Scene[] => [{ ...bridge(k, p.say), as: p.as }, ...p.brief.flatMap((q): Scene[] => {
@@ -579,7 +579,7 @@ const Hero = ({ wide, tall, side }: { wide: string; tall: string; side: boolean 
 export const MahabhavaShow = (x: Parameters<typeof Show>[0]) => <Show key={usePage()} {...x} />;
 function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: Block[]; onBack: () => void; cover?: boolean; onOpen?: (id: string) => void }) {
   const root = useRef<HTMLDivElement>(null);
-  const lang = useLang(), page = pageNow(); const { scenes, hero, lead, visits, extras } = useMemo(() => tr(inRussian(() => build(blocks, page))), [blocks, lang, page]); const near = page === "movement" ? extras.plot?.beside : undefined, part = DHAMA_PARTS.findIndex((x) => x.slug === page) + 1, sub = !!near || part > 0;
+  const lang = useLang(), page = pageNow(); const { scenes, hero, lead, visits, extras } = useMemo(() => tr(inRussian(() => build(blocks, page))), [blocks, lang, page]); const near = page === "movement" ? extras.plot?.beside : undefined, part = DHAMA_PARTS.findIndex((x) => x.slug === page) + 1, levels = page === LEVELS, sub = !!near || levels || part > 0;
   /* язык меняется на том же месте страницы: запоминаем сцену под глазами и долю её высоты, после смены слов возвращаемся туда же */
   const seat = useRef<{ i: number; f: number; by: string; d: number } | null>(null); const mark = (n: Element) => n.getAttribute("data-part") ?? n.querySelector("img")?.getAttribute("src") ?? "";   // на двух языках блоков бывает поровну не всегда: место узнаём по снимку или по номеру части
   const swap = (to: Lang) => {
@@ -739,7 +739,8 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     const proofs = s.proofs?.length ? <Proofs key={`${i}p`} items={s.proofs} center={s.t === "quote"} narrow={s.t === "text"} icons={extras.icons} /> : null;
     switch (s.t) {
       case "path":
-        if (s.steps.length > 9) out.push(<BhaktiPath key={i} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />);
+        if (levels) { out.push(<Levels key={i} proofs={s.proofs ?? []} k={kit} />); return; }
+        if (s.steps.length > 9) out.push(<BhaktiPath key={i} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />, <Beside key={`${i}w`} to={LEVELS} text={word(tongue(), sitePage(LEVELS)!.name)} />);
         else out.push(
           <section key={i} className="mds-scene"><div className="mds-col" style={{ maxWidth: "var(--column)" }}>
             <div className="mds-eyebrow mds-reveal">{t("Путь")}</div>
@@ -831,7 +832,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
   return (
     <div ref={root} className="mds" lang={lang === "en" ? "en" : "ru"} aria-busy={lang === "wait" || undefined}>
       <Course root={root} page={lang} onBack={cover ? undefined : onBack} onLang={swap} part={part} parts={near?.parts.map((x) => [x.card?.id ?? x.id ?? "", x.ch] as const)} />
-      {sub ? <Opening n={part || undefined} title={lang === "wait" ? "" : near?.title ?? extras.plot?.parts[part - 1]?.ch ?? ""} say={lang === "wait" ? "" : near?.say ?? extras.plot?.parts[part - 1]?.say ?? ""} /> : <section className="mds-hero" data-p="hero">
+      {levels ? <Opening title={lang === "wait" ? "" : word(tongue(), sitePage(LEVELS)!.name)} say={lang === "wait" ? "" : word(tongue(), LEVELS_SAY)} /> : sub ? <Opening n={part || undefined} title={lang === "wait" ? "" : near?.title ?? extras.plot?.parts[part - 1]?.ch ?? ""} say={lang === "wait" ? "" : near?.say ?? extras.plot?.parts[part - 1]?.say ?? ""} /> : <section className="mds-hero" data-p="hero">
         <div className="mds-hero-pin">
           {hero && <Hero wide={extras.hero_tall ?? hero} tall={extras.hero_tall ?? HERO_TALL} side={!!extras.hero_tall} />}
           <div className="mds-hero-veil" aria-hidden />

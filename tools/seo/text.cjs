@@ -38,9 +38,16 @@ function html(canon) {
   };
   return { w, go };
 }
+/** Страница ступеней: слова лежат в коде сцены пути (path.tsx), порядок тот же, что у читателя (levels.tsx): махабхава, стихи о пути, ступени. */
+function levels(o, made) {
+  const { lang, canon } = o, any = new Proxy({}, { get: () => () => 1 }), P = load(js("path.tsx"), (n) => (n.includes("canon") ? canon : n.includes("/lang") ? lang : any)), { w } = html(canon), all = lang.tr(P.STAGES);
+  const cite = (text, sign) => `<blockquote><p>${w(text)}</p><footer>${w(sign)}</footer></blockquote>`, one = (x) => `<h2>${w(x.name)}</h2><p>${w(x.ru)}</p>${cite(x.text + (x.signs ? " " + x.signs.join(", ") : ""), x.sign)}`;
+  return all.slice(P.HIGH).map(one).join("") + (made.scenes[0].proofs ?? []).map((x) => cite(x.text, x.sign)).join("") + all.slice(0, P.HIGH).map((x) => one(x) + cite(x.vine, `${lang.phrase("Śrī Caitanya-caritāmṛta", "Шри Чайтанья Чаритамрита")}, ${P.where(x.at)}`)).join("");
+}
 /** Одна страница: заголовок, вступление, сцены по порядку. */
 function page(o, blocks, slug, l) {
   const { lang, canon, show } = o, made = lang.tr(lang.inRussian(() => show.build(structuredClone(blocks), slug))), { w, go } = html(canon), x = made.extras ?? {};
+  if (slug === PG.LEVELS) return `<h1>${w(LS.say(l, PG.sitePage(slug).name))}</h1><p>${w(LS.say(l, PG.LEVELS_SAY))}</p>${levels(o, made)}`;
   const part = PG.DHAMA_PARTS.findIndex((y) => y.slug === slug), beside = slug === "movement" ? x.plot?.beside : null, plot = part >= 0 ? x.plot?.parts?.[part] : null;
   const h1 = slug ? beside?.title ?? plot?.ch ?? (part >= 0 ? LS.say(l, PG.DHAMA_PARTS[part].title) : "") : `ISKCON ${PG.DHAMA_NAME}`, say = slug ? beside?.say ?? plot?.say : [x.eyebrow, x.slogan, made.lead].filter(Boolean).join("\n");
   const body = made.scenes.filter((s) => s.t !== "enter" && s.t !== "instagram").map((s) => (s.t === "chronicle" ? "" : go(s, "", 0)));

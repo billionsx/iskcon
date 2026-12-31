@@ -38,7 +38,7 @@ function oneWord() {
   if (live) {
     const blocks = (live.page ?? live.item ?? live).blocks ?? live.blocks, eb = blocks.find((b) => b.kind === "extras"); eb.text = JSON.stringify({ ...JSON.parse(eb.text), ...JSON.parse(fs.readFileSync(ROOT + "/docs/data/dhama/original-extras.json", "utf8")) });
     // семь страниц частей по порядку, потом главная и /movement (слова владельца 29.12.2026): вместе в них все блоки прежней длинной главной
-    const both = (show) => { const at = (p) => show.build(structuredClone(blocks), p), m = at(""), whole = PG.DHAMA_PARTS.map((x) => at(x.slug).scenes), q = at("movement").scenes; return { ...m, home: m.scenes, book: whole.map((x) => x.length), scenes: [...whole.flat(), ...m.scenes, ...q] }; };
+    const both = (show) => { const at = (p) => show.build(structuredClone(blocks), p), m = at(""), whole = PG.DHAMA_PARTS.map((x) => at(x.slug).scenes), q = at("movement").scenes; if (at(PG.LEVELS).scenes.length !== 1) throw new Error("страница ступеней: " + PG.LEVELS + " собралась не из одной сцены пути"); return { ...m, home: m.scenes, book: whole.map((x) => x.length), scenes: [...whole.flat(), ...m.scenes, ...q] }; };
     const ru = set(false), a = both(ru.show), en = set(true); await new Promise((r) => setTimeout(r, 50));
     const e = en.lang.tr(en.lang.inRussian(() => both(en.show))); if (!en.lang.english()) bad.push("английские слова не загрузились");
     bad.push(...accepted(a.scenes), ...short(a));
@@ -56,7 +56,7 @@ function oneWord() {
   }
   // надписи внутри сцен и кнопки: русская строка в коде обязана стоять рядом с английской или лежать в словаре
   const flat = (s) => s.replace(/\u2060/g, "").replace(/\u00a0/g, " ").trim(), { canon } = set(false); let k = 0;
-  for (const f of ["MahabhavaShow.tsx", "beyond.tsx", "pages.ts", "ascent.tsx", "course.tsx", "galleries.tsx", "gift.ts", "journey.tsx", "life.tsx", "path.tsx", "stage.tsx", "visions.tsx", "waters.ts", "shade.ts", "dasa.tsx", "FilmViewer.tsx", "blocks/blocks.tsx", "turn.tsx", "numbers.tsx", "trip.tsx", "passage.tsx", "travels.ts"]) {
+  for (const f of ["MahabhavaShow.tsx", "beyond.tsx", "pages.ts", "ascent.tsx", "course.tsx", "galleries.tsx", "gift.ts", "journey.tsx", "life.tsx", "path.tsx", "levels.tsx", "stage.tsx", "visions.tsx", "waters.ts", "shade.ts", "dasa.tsx", "FilmViewer.tsx", "blocks/blocks.tsx", "turn.tsx", "numbers.tsx", "trip.tsx", "passage.tsx", "travels.ts"]) {
     if (!fs.existsSync(D + f)) continue; const text = fs.readFileSync(D + f, "utf8"), sf = ts.createSourceFile(f, text, 99, true, f.endsWith("x") ? 4 : 3);
     const go = (nd) => {
       if ((ts.isStringLiteral(nd) || ts.isNoSubstitutionTemplateLiteral(nd) || ts.isJsxText(nd)) && RU.test(nd.text)) {

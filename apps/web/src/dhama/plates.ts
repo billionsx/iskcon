@@ -131,8 +131,9 @@ void main() {
   if (D.z > .5 && B.x < 1.) { vec2 f = (u * vec2(2880., 1800.) - vec2(1045., 393.5)) / vec2(1835., 1013.4); float m = smoothstep(0., .07, f.x) * smoothstep(0., .1, f.y) * smoothstep(1., .92, f.y); vec3 s = a * mix(.16, 1., B.z), n = mix(s, texture(tZ, f).rgb, (1. - smoothstep(.0, 1., B.z)) * step(0., f.x)); a = mix(s, mix(n, reel1(f), F.y), m); la = dot(a, vec3(.3, .59, .11)); }   // бутон раскрывается за рукой, последний кадр ленты и есть картина
   a *= mix(1., .72 + .75 * vn(u * 260. + vec2(T * .9, -T * .7)), smoothstep(.5, .95, la)); a += a * vec3(.5, .34, .14) * exp(-dot(g, g) * 5.) * (.5 + .5 * sin(T * .8)) * .16;   // огни мерцают, сердце дышит светом
   vec3 b = texture(tY, u).rgb; float lb = dot(b, vec3(.3, .59, .11)); float mist = fbm(vec2(u.x * 3.4 - T * .02, u.y * 7. + T * .008)); b += b * vec3(1., .82, .6) * smoothstep(.42, .8, mist) * .55; b *= .82 + .3 * vn(vec2(u.x * 2.2 - T * .05, u.y * 2.6));
-  float edge = length(g) + (fbm(u * 7.) - .5) * .26, x = B.x * 1.75 - .2, on = smoothstep(edge - .1, edge + .1, x);
-  vec3 c = mix(a, b, on); c += vec3(1., .72, .3) * (max(la, lb) * .8 + .015) * exp(-pow((edge - x) / .09, 2.)) * step(.002, B.x) * (1. - step(.998, B.x)) * smoothstep(1.2, .3, length(g)); c *= mix(.25, 1., B.y); done(c, q);
+  // два лотоса никогда не просвечивают друг сквозь друга: сначала свет Враджа уходит, потом из сердца раскрывается Навадвипа («Кривая анимация», владелец, 31.12.2026)
+  float x = max(0., B.x - .42) / .58, on = 1. - smoothstep(x * 1.95 - .5, x * 1.95, length(g));
+  vec3 c = a * (1. - smoothstep(0., .42, B.x)) + b * on; c *= mix(.25, 1., B.y); done(c, q);
 }`;
 
 /* свечи Шрилы Кришнадаса Кавираджа Госвами: свет каждой группы снят отдельно и лежит на листе 3×2 (первая, первая экспансия, полные части; части частей, воплощения, лотосы), здесь он складывается, как складывается настоящий свет.
@@ -202,7 +203,7 @@ const seat = (s: Seat, w: number, h: number, near: number): Pick<Params, "A" | "
   const big = wide(), H = big ? h : h * s.foot, [iw, ih] = big ? s.d : s.m, box = big ? w * s.size : w; const k = Math.max(box / iw, H / ih) * (1 + (s.pull ?? 0.07) * (1 - near)), k0 = big ? Math.min(k, (box * (s.cap ?? 9)) / iw) : s.fit ? Math.min(k, (box * s.fit) / iw) : k, W = iw * k0, V = ih * k0, [fx, fy] = big ? s.at.d : s.at.m; const cx = big ? w * (1 - s.size / 2 + s.shift) : w / 2;
   const x = Math.min(big ? w - s.size * w + s.shift * w : 0, Math.max(w - W, cx - fx * W)), y = V < H ? (H - V) * 0.6 : Math.min(big ? s.low : 0, Math.max(H - V, H / 2 - fy * V)); return { A: [x, y, W, V], D: [s.field, big ? h : H * 1.02, big ? 1 : 0, s.dark] };
 };
-const make = (key: string, frag: string, pics: () => string[], s: Seat, set: (p: number) => number[], reels?: () => string[], roll?: (p: number, t: number) => Roll | null): Shade => ({ get key() { return wide() ? `${key}-d` : `${key}-m`; }, frag, scale: 2, dense: true, pics: () => pics().map(bitmap), reels, set: (w, h, p, t) => ({ ...seat(s, w, h, sm(p)), B: [...set(p).slice(0, 3), s.sky ?? 80], R: roll ? [roll(p, t)] : undefined }) });
+const make = (key: string, frag: string, pics: () => string[], s: Seat, set: (p: number, t: number) => number[], reels?: () => string[], roll?: (p: number, t: number) => Roll | null): Shade => ({ get key() { return wide() ? `${key}-d` : `${key}-m`; }, frag, scale: 2, dense: true, pics: () => pics().map(bitmap), reels, set: (w, h, p, t) => ({ ...seat(s, w, h, sm(p)), B: [...set(p, t).slice(0, 3), s.sky ?? 80], R: roll ? [roll(p, t)] : undefined }) });
 
 /** Час меняется у начала каждой новой мысли и успевает прийти, пока её читают. */
 const hourOf = (p: number) => { const x = p * 4.8; return sm((x - 0.92) / 0.6) + sm((x - 1.92) / 0.6) + sm((x - 2.92) / 0.6); };
@@ -217,8 +218,13 @@ export const PLATES: Record<string, Shade> = {
 PLATES.dawn = make("dawn", DAWN, () => [wide() ? dawnD : dawnM], { m: [900, 1250], d: [1800, 994], at: { m: [0.5, 0.3], d: [0.5, 0.36] }, foot: 0.64, size: 1, shift: 0.14, low: 0, dark: 0.05, field: 0.56, sky: 60 }, (p) => [hourOf(p), 0, 0, 0]);
 PLATES.one = make("tree", TREE, () => (wide() ? [treeD, fruitD] : [treeM, fruitM]), { m: [1300, 1420], d: [1760, 1100], at: { m: [0.5, 0.55], d: [0.5, 0.5] }, foot: 0.61, size: 1, shift: 0.22, low: 0, dark: 0, field: 0.44, sky: 10, pull: 0.015 }, (p) => [sm((p - 0.3) / 0.7), sm((p + 0.05) / 0.3), 0, 0]);
 PLATES.tree = make("isle", ISLE, () => [wide() ? isleD : isleM], { m: [1300, 1379], d: [2880, 1800], at: { m: [0.5, 0.42], d: [0.98, 0.5] }, foot: 0.61, size: 1, shift: 0, low: 0, dark: 0, field: 0.44, sky: 64, pull: 0.03 }, (p) => [sm((p - 0.16) / 0.7), sm((p + 0.05) / 0.3), 0, 0], () => [wide() ? treeReelD : treeReelM], (_, t) => [0, t * 30, 1, true]);
-PLATES.lotuses = make("lotuses", LOTUSES, () => (wide() ? [vrajaD, navaD, vrajaBud] : [vrajaM, navaM]), { m: [1300, 1650], d: [2880, 1800], at: { m: [0.5, 0.5], d: [0.98, 0.48] }, foot: 0.6, size: 1, shift: 0, low: 0, dark: 0, field: 0.36, sky: 10, pull: 0.012 }, (p) => [sm((p - 0.42) / 0.26), sm((p + 0.06) / 0.2), openAt(p), 0], () => (wide() ? [vrajaReel] : []), (p) => (wide() ? [0, 90 * openAt(p), 1 - sm((p - 0.36) / 0.05)] : null));
-const sung = (p: number) => { const x = 24 + 563 * cl(p / 0.97); return wide() ? x / 2 : x; };   // 588 кадров движения; на Маке в ленте каждый второй: быстрая прокрутка не ждёт видеопроцессор
+/** Смена лотоса идёт сама по времени, как только сменились слова: прокрутка, вставшая на полпути, не оставляет на экране половину одной картины и половину другой. */
+const TURN = 1.5, turned = { x: 0, at: -1 };
+const turnAt = (p: number, t: number): number => {
+  const to = p > 0.375 ? 1 : 0, dt = t - turned.at; turned.x = t === 0 || turned.at < 0 || dt < 0 || dt > 0.6 ? to : to > turned.x ? Math.min(to, turned.x + dt / TURN) : Math.max(to, turned.x - dt / TURN); turned.at = t; return turned.x;
+};
+PLATES.lotuses = make("lotuses", LOTUSES, () => (wide() ? [vrajaD, navaD, vrajaBud] : [vrajaM, navaM]), { m: [1300, 1650], d: [2880, 1800], at: { m: [0.5, 0.5], d: [0.98, 0.48] }, foot: 0.6, size: 1, shift: 0, low: 0, dark: 0, field: 0.36, sky: 10, pull: 0.012 }, (p, t) => [turnAt(p, t), sm((p + 0.06) / 0.2), openAt(p), 0], () => (wide() ? [vrajaReel] : []), (p) => (wide() ? [0, 90 * openAt(p), 1] : null));
+const sung = (p: number) => { const x = 24 + 388 * cl(p / 0.97); return wide() ? x / 2 : x; };   // 413 кадров движения: санскрит и сразу латиница, русских букв внутри картины нет (31.12.2026, tools/dhama/film/reels.sh); на Маке в ленте каждый второй: быстрая прокрутка не ждёт видеопроцессор
 PLATES.union = { get key() { return wide() ? "gauranga-d" : "gauranga-m"; }, frag: GAURANGA, scale: 2, dense: true, pics: () => (wide() ? [stringsD, gauD] : [stringsM, gauM]).map(bitmap), reels: () => [wide() ? gauReelD : gauReelM], set: (w, h, p) => {
   const B = [0, sm((p + 0.06) / 0.1), taped() ? 0 : 1, 0], R: (Roll | null)[] = [[0, sung(p), 1]];
   if (wide()) { const W = Math.min(Math.max(w, h * 1.811), w * 1.02), H = W / 1.811; return { A: [w - W, (h - H) / 2, W, H], B, D: [0.4, h, 1, 0], R }; }
@@ -231,13 +237,13 @@ const roomy = () => window.innerWidth >= 735;
 /** Где в кадре имена и где Они, в долях его высоты; строка страницы наверху кончается на 66. */
 const BAR = 66, FORMS = { m: [0.088, 0.905], d: [0.02, 0.955] };
 PLATES.name = { get key() { return roomy() ? "holy-d" : "holy-m"; }, frag: HOLY, scale: 2, dense: true, pics: () => (roomy() ? [voiceD, holyD] : [voiceM, holyM]).map(bitmap), reels: () => [roomy() ? holyReelD : holyReelM], set: (w, h, p) => {
-  const x = cl(p / 0.97), f = taped() ? (x < 0.542 ? 40 + 480 * x : 300 + 380 * (x - 0.542)) : 521, B = [sm((f - 446) / 30), sm((p + 0.06) / 0.1), sm((f - 318) / 40), 0], R: (Roll | null)[] = [[0, roomy() ? f / 2 : f, 1]];   // 522 кадра, на Маке в ленте каждый второй; Они проступают с третьей мыслью, а когда свет улёгся, страница идёт дальше
+  const x = cl(p / 0.97), f = taped() ? (x < 0.542 ? 40 + 317 * x : 212 + 380 * (x - 0.542)) : 433, B = [sm((f - 358) / 30), sm((p + 0.06) / 0.1), sm((f - 230) / 40), 0], R: (Roll | null)[] = [[0, roomy() ? f / 2 : f, 1]];   // 434 кадра, на Маке в ленте каждый второй; Они проступают с третьей мыслью, а когда свет улёгся, страница идёт дальше
   const [a, z] = roomy() ? FORMS.d : FORMS.m;
   if (wide()) { const W = Math.min(((h - BAR - 4) / (z - a)) * 1.811, w * 1.05), H = W / 1.811; const y = BAR - a * H, whole = y + H > h - 1; return { A: [w - W, y, W, H], B, D: [whole ? h + 1 : y + z * H, whole ? h + 2 : y + H, 1, 0], R }; }   // iPad лёжа: снимок ниже экрана, внизу он так же уходит в чёрный
   const room = h * 0.62 - 2;
   if (roomy()) { const H = Math.min(w / 0.57 / 1.811, (room - BAR - 10) / (z - a)), W = H * 1.811, y = BAR - a * H; return { A: [w / 2 - W * 0.715, y, W, H], B, D: [Math.min(room - 8, y + z * H), Math.min(room, y + H), 2, 0], R }; }
   const fit = ([t, b]: number[], air: number, up: number) => { const W = Math.min(w, (room - BAR - air) / ((b - t) * 1.433)), H = W * 1.433, top = BAR + (room - BAR - (b - t) * H) * up; return [W, top - t * H, top + (b - t) * H]; };
-  let now = fit([0.205, 0.755], 14, 0.45); for (const [to, from, run] of [[fit([0.3, 0.715], 22, 0.45), 130, 34], [fit([a, z], 8, 0), 300, 50]] as [number[], number, number][]) { const k = sm((f - from) / run); now = now.map((v, n) => v + (to[n] - v) * k); }
+  let now = fit([0.205, 0.755], 14, 0.45); for (const [to, from, run] of [[fit([0.3, 0.715], 22, 0.45), 130, 34], [fit([a, z], 8, 0), 212, 50]] as [number[], number, number][]) { const k = sm((f - from) / run); now = now.map((v, n) => v + (to[n] - v) * k); }
   const [W, y, low] = now; return { A: [(w - W) / 2, y, W, W * 1.433], B, D: [Math.min(low, room - 6), room, 0, 0], R };
 } };
 PLATES.candles = make("candles", CANDLES, () => [wide() ? candlesD : candlesM], { m: [1300, 1300], d: [1300, 1300], at: { m: [0.5, 0.47], d: [0.5, 0.5] }, foot: 0.6, size: 0.585, shift: 0, low: 0, dark: 0, field: 0.45, sky: 20, pull: 0.05, fit: 1.04 }, (p) => [p * 11.8, sm((p + 0.06) / 0.07), 0, 0]);
@@ -264,8 +270,9 @@ void main() {
   c *= edge * mix(.35, 1., B.y) * (1. - B.w); o = vec4(max(c + (h1(gl_FragCoord.xy) - .5) / 255., 0.), 1.);
 }`;
 /** q — ступень с долей: 0 — семя легло на землю, 15 — свет лианы заполняет кадр, дальше слово за образами махабхавы. say — где на телефоне и iPad начинаются слова. */
-export const creeper = (span: number): Shade => ({ key: "creeper", frag: CREEPER, scale: 2, dense: true, pics: () => [creeperSheet].map(bitmap), reels: () => [creeperReel], set: (w, h, p) => {
-  const q = p * span, whole = sm((q - 10.5) / 1.3), B = [q, sm((p + 0.05) / 0.07), 0.25 + 0.75 * sm((q - 3) / 1.5), sm((q - 15.02) / 0.3)], k = 896 / 1056;   // whole — дерево видно целиком: крона ниже строки меню, корень выше слов
+/** at — какая ступень стоит при этом ходе сцены: её знает path.tsx. */
+export const creeper = (at: (p: number) => number): Shade => ({ key: "creeper", frag: CREEPER, scale: 2, dense: true, pics: () => [creeperSheet].map(bitmap), reels: () => [creeperReel], set: (w, h, p) => {
+  const q = at(p), whole = sm((q - 10.5) / 1.3), B = [q, sm((p + 0.05) / 0.07), 0.25 + 0.75 * sm((q - 3) / 1.5), sm((q - 15.02) / 0.3)], k = 896 / 1056;   // whole — дерево видно целиком: крона ниже строки меню, корень выше слов
   const R: (Roll | null)[] = [[0, Math.min(q, 15.2) * 24 + 7 * sm(q - 10.55) * (1 - sm((q - 11.55) / 0.9)), 1]], low = (H: number, y: number) => y + (52 - 0.06 * H - y) * whole;
   if (w >= 1069) { const H = Math.max(h * 1.05, Math.min(h * 1.16, (w * 0.5) / k)), W = H * k; return { A: [w * 0.25 - W / 2, low(H, (h - H) * 0.5), W, H], B, D: [h, Math.min(w * 0.53, w * 0.25 + W / 2 - 1), 0.1, h], R }; }
   const room = h * (w >= 735 ? 0.675 : 0.612), full = Math.max(w / k, room), H = full + (Math.min(full, (room * 0.96 - 52) / 0.74) - full) * whole, W = H * k, x = (w - W) / 2;
@@ -283,7 +290,7 @@ export const flatPlate = (fx: string): Draw => (g, w, h, p) => {
   const big = wide(), files: Record<string, string[]> = { wait: [big ? groveD : groveM], pillars: [big ? pillarsD : pillarsM], drop: big ? [dropD, nectarD] : [dropM, nectarM], seed: big ? [sproutD, bimbaD] : [sproutM, bimbaM], one: big ? [treeD, fruitD] : [treeM, fruitM], tree: [big ? isleD : isleM], lotuses: big ? [vrajaD, navaD] : [vrajaM, navaM], union: [big ? gauD : gauM] }; const film = fx === "union", v = PLATES[fx].set(w, h, film ? 1 : p, 0), [x, y, W, V] = v.A; g.clearRect(0, 0, w, h);
   if (fx === "dawn") { const im = load(big ? dawnD : dawnM), t = v.B![0], a = Math.min(2, Math.floor(t)); if (im.complete && im.naturalWidth) { const iw = im.naturalWidth / 2, ih = im.naturalHeight / 2; [a, a + 1].forEach((n, i) => { g.globalAlpha = i ? t - a : 1; g.drawImage(im, (n % 2) * iw, Math.floor(n / 2) * ih, iw, ih, x, y, W, V); }); } }
   if (fx === "candles") { const im = load(big ? candlesD : candlesM), t = v.B![0]; if (im.complete && im.naturalWidth) { const s = im.naturalWidth / 3; g.globalCompositeOperation = "lighter"; [0, 1, 2, 3, 4, 6].forEach((k, n) => { g.globalAlpha = sm((t - k + 0.16) / 0.46 + (k ? 0 : 1)); g.drawImage(im, (n % 3) * s, Math.floor(n / 3) * s, s, s, x, y, W, V); }); g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; } }
-  files[fx]?.forEach((f, i) => { const im = load(f); if (!im.complete || !im.naturalWidth) return; g.globalAlpha = i ? v.B![0] : 1; g.drawImage(im, x, y, W, V); }); g.globalAlpha = 1; 
+  files[fx]?.forEach((f, i) => { const im = load(f); if (!im.complete || !im.naturalWidth) return; g.globalAlpha = i ? v.B![0] : fx === "lotuses" ? 1 - v.B![0] : 1; g.drawImage(im, x, y, W, V); }); g.globalAlpha = 1; 
   if (film && !big && x > 1) { const im = load(files[fx][0]); if (im.complete && im.naturalWidth) [0, 1].forEach((k) => { g.drawImage(im, k ? im.naturalWidth - 3 : 2, 0, 1, im.naturalHeight, k ? x + W - 1 : 0, y, x + 1, V); const side = g.createLinearGradient(k ? x + W : x, 0, k ? w : 0, 0); side.addColorStop(0, "rgba(0,0,0,0)"); side.addColorStop(1, "rgb(0,0,0)"); g.fillStyle = side; g.fillRect(k ? x + W - 1 : 0, 0, x + 1, h); }); }   // свет картины продолжается за её краем
   if (film) { const top = g.createLinearGradient(0, 0, 0, 44); top.addColorStop(0, "rgb(0,0,0)"); top.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = top; g.fillRect(0, 0, w, 44); }
   const low = v.D![1], run = film && !big ? Math.max(12, low - v.D![0]) : h * 0.17, fade = g.createLinearGradient(0, low - run, 0, low); fade.addColorStop(0, "rgba(0,0,0,0)"); fade.addColorStop(1, "rgb(0,0,0)"); g.fillStyle = fade; g.fillRect(0, low - run, w, h);

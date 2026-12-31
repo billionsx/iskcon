@@ -13,7 +13,7 @@ import { darshanApi, DARSHAN_RE, NON_DARSHAN_RE } from "./src/darshan/server";
  * хотя книга по ЗКН-Н023b живёт В КОРНЕ (`/brahma-samhita`). Ссылка была МЁРТВАЯ —
  * ровно та поломка, ради которой Н020 и написан: адрес переехал, писатель остался. */
 import { ORIGIN, ROUTES, url, SITE_HOST, MAIL_HOST, API_ORIGIN, isServiceHost } from "./src/routes";
-import { DHAMA_NAME, DHAMA_PARTS, HOME_CARD, MOVEMENT_SAY, dhamaPage, isHome, pageTitle } from "./src/dhama/pages";
+import { HOME_CARD, dhamaPage, isHome, pageTitle, sayOf } from "./src/dhama/pages";
 import { LANGS, at, indic, isOpen, langAt, say, twins } from "./src/dhama/langs";
 import { readingApi } from "./src/reading/server";
 import { downloaderApi } from "./src/downloader/server";
@@ -630,12 +630,12 @@ function ogFor(url: URL): OG {
     const title = place ? bookShareTitle(b).replace(". " + OG_BRAND, `${sep}${place}. ${OG_BRAND}`) : bookShareTitle(b);
     return { title, description: b.description, image: origin + bookShareImage(b), url: pageUrl };
   }
-  // Презентация Mahābhāva Dhāma: главная (и прежний адрес /mahabhava), семь частей и /movement. Язык берётся из адреса, страницы на других языках — src/dhama/langs.ts.
+  // Презентация Mahābhāva Dhāma: главная (и прежний адрес /mahabhava), семь частей, /what-is-mahabhava и /movement. Язык берётся из адреса, страницы на других языках — src/dhama/langs.ts.
   const path = segs[0] === "mahabhava" && segs.length === 1 ? "/" : "/" + segs.join("/"), part = isHome(path) ? { slug: "", lang: langAt(path)[0] } : dhamaPage(path);
   if (part) {
-    const l = part.lang, x = DHAMA_PARTS.find((y) => y.slug === part.slug), tongues = { url: origin + at(l, part.slug), locale: LANGS[l].og, lang: LANGS[l].tag, twins: twins(part.slug).map(([k, u]): [string, string] => [k, origin + u]) };
+    const l = part.lang, tongues = { url: origin + at(l, part.slug), locale: LANGS[l].og, lang: LANGS[l].tag, twins: twins(part.slug).map(([k, u]): [string, string] => [k, origin + u]) };
     if (!part.slug) return { title: pageTitle(l, ""), description: say(l, HOME_CARD.say), image: origin + shareOf(""), ...tongues };
-    return { title: pageTitle(l, part.slug), description: say(l, x ? x.say : MOVEMENT_SAY), image: origin + shareOf(part.slug), ...tongues };
+    return { title: pageTitle(l, part.slug), description: say(l, sayOf(part.slug)), image: origin + shareOf(part.slug), ...tongues };
   }
   const sec = segs[0] ? OG_SECTIONS["/" + segs[0]] : undefined;
   return {

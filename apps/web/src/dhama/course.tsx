@@ -11,7 +11,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, 
 import { homePath, openPage, pageNow, t, tongue, type Lang, type Page } from "./lang";
 import { rememberNavState, replaceAnchor } from "../nav";
 import { say } from "./langs";
-import { DHAMA_PARTS, sitePage } from "./pages";
+import { DHAMA_PARTS, LEVELS, sitePage } from "./pages";
 import { footBar, globalBar, localBar, nextBar, type Link, type Menu } from "./menu/menu";
 import { wireFoot, wireMenu, type MenuControl } from "./menu/menu.client";
 import { calm } from "./stage";
@@ -43,7 +43,7 @@ function chart(el: HTMLElement): { parts: Part[]; tail: Stop[] } {
 type Names = readonly (readonly [id: string, label: string])[];
 /** Что меню и подвал знают о странице. own — места страницы о Шриле Прабхупаде и ИСККОН. */
 function menuOf(l: Lang, here: string, exit = false, own = ""): Menu {
-  const m: Menu = { l, here, back: exit }; if (here !== "movement") return m;
+  const m: Menu = { l, here, back: exit }; if (here === LEVELS) return { ...m, name: say(l, sitePage(LEVELS)!.name) }; if (here !== "movement") return m;
   const places: Link[] = own ? own.split("\u0002").map((x) => x.split("\u0001")).map(([id, label]) => ({ label: t(label), href: homePath("movement") + "#" + id, to: "movement", hash: id })) : [];
   return { ...m, name: say(l, ["Śrīla Prabhupāda", "Шрила Прабхупада"]), title: say(l, sitePage("movement")!.name), places };
 }

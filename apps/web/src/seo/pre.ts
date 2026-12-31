@@ -2,7 +2,7 @@
  * Слова страницы внутри #root: их видит поисковик, мессенджер и читатель без скриптов. React при первой отрисовке ставит на это место страницу.
  * Читателю со скриптами до той отрисовки экран виден прежним: слова начинаются ниже первого экрана. Сторож пустого экрана (ui/guard.js) их не считает.
  */
-import { DHAMA_NAME, SECTIONS, pagesOf } from "../dhama/pages";
+import { DHAMA_NAME, LEVELS, SECTIONS, pagesOf } from "../dhama/pages";
 import { say } from "../dhama/langs";
 import { join, split } from "./langs";
 
@@ -18,7 +18,7 @@ export const pre = (path: string, html: string) => `${LOOK}<div id="pre"><div>${
 export const wordsAt = (path: string): string => { const { t, bare } = split(path); return `/seo/${t.tag}/${bare === "/" ? "home" : bare.slice(1)}`; };
 
 /** Снимок превью страницы презентации, 1200×630: public/share. У части без своего снимка стоит снимок Дхамы. */
-const SHARES = ["about", "now", "lineage", "movement", "history", "companions", "goloka"];
+const SHARES = ["about", "now", "lineage", "movement", "history", "companions", "goloka", LEVELS];
 export const shareOf = (slug: string): string => `/share/${slug === "" ? "home" : SHARES.includes(slug) ? slug : "about"}.jpg`;
 
 /** Файлы, которые страница презентации попросит следующими: браузер берёт их сразу, а не по цепочке один за другим. Список пишет сборка (vite.config.ts → words). */

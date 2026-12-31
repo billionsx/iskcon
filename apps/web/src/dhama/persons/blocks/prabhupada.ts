@@ -51,10 +51,10 @@ const count = (ds: Day[]) => ds.reduce((n, x) => n + (x.e?.length ?? 0) + (x.r?.
 const FROM = 1896, TO = 1977;
 
 export const blocks: Record<string, Block> = {
-  /** Он стоит во весь рост посередине, имя по одну сторону, полный титул и подпись по другую. */
+  /** Он стоит во весь рост: на телефоне имя, снимок, полный титул и подпись друг под другом, на iPad и Маке снимок справа, слова слева. */
   "sp-hero": (c, s) => {
     const m = c.p.media[s.pics![0]];
-    return `<h1>${lines(c, s.title)}</h1><figure class="sp-stand">${picture(c, s.media!, "(max-width: 1068px) 100vw, 62vw", { eager: true })}</figure><div class="sp-full"><p>${w(c, s.text)}</p><i role="img" aria-label="${esc(m.alt![c.lang])}" style="aspect-ratio:${m.w}/${m.h};--ink-of:url(${biggest(c, s.pics![0])})"></i></div>`;
+    return `<h1>${lines(c, s.title)}</h1><figure class="sp-stand">${picture(c, s.media!, "(max-width: 734px) 88vw, 46vw", { eager: true })}</figure><div class="sp-full"><p>${w(c, s.text)}</p><i role="img" aria-label="${esc(m.alt![c.lang])}" style="aspect-ratio:${m.w}/${m.h};--ink-of:url(${biggest(c, s.pics![0])})"></i></div>`;
   },
   /** Скамейка: его слова загораются одно предложение за другим. */
   "sp-bench": (c, s) => {

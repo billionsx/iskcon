@@ -6,13 +6,15 @@
  * ступени и признаки — из наставлений Шриле Санатане Госвами (ЧЧ Мадхья 23) и комментариев к ним.
  * Цитаты дословны; их сверяет с библиотекой tools/dhama/path_check.py.
  * Порядок: девять ступеней до премы по ЧЧ Мадхья 23.9–13, после неё снеха, мана, праная, рага, анурага, бхава, махабхава по 23.42.
+ * Полностью ступени стоят на своей странице (levels.tsx), здесь лиана вырастает за четыре шага и называет их все: «Здесь нужно раз десять сейчас
+ * прокрутить пока прокрутится. Я думаю, что определения махабхавы нужно перенести на отдельную страницу» (владелец, 31.12.2026).
  * Бхав две: восьмая ступень, луч солнца премы, и пятнадцатая, вершина анураги (6.13, комментарий). «Бхава пропущена в лиане» (владелец, 29.12.2026).
  */
-import { useEffect, useState, type ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { Canvas, Pin, calm, clamp, glow, smooth, stamp, step, type Draw } from "./stage";
 import { creeper } from "./plates";
 import { LEAVES, plant, shoot, sprig } from "./flora";
-import { english, phrase, t, tr } from "./lang";
+import { phrase, t, tr } from "./lang";
 import { hotIn, typo } from "./canon";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 
@@ -54,11 +56,20 @@ export const STAGES: Stage[] = [
   { name: "mahābhāva", ru: "признаки, которые явил Гауранга Махапрабху", vine: "", at: "",
     text: "«Он цепенел, Его бросало в дрожь, Он покрывался испариной, бледнел, проливал потоки слез, и голос Его прерывался. Все Его существование было пронизано духовным счастьем».", sign: M + "2, стих 72", img: "/media/site/acharya/gauranga-arati.jpg", ar: [1544, 1004], alt: "Гауранга Махапрабху" },
 ];
-const N = STAGES.length, SPAN = N + 0.8, LEN = 1 + SPAN,   // на ступень целый экран: палец, пока лежит на стекле, дальше соседней ступени не дойдёт
-  LIGHT = N - 2;   // LIGHT — ступень, с которой лиана уступает место махабхаве
+/** С какой ступени начинается махабхава: Шримати Радхарани и Гауранга Махапрабху, две последние. */
+export const HIGH = STAGES.length - 2;
 
-/** Остановки прокрутки: по одной на ступень, на её середине. Взмах пальцем и клавиша листают ровно на ступень и ни одну не перескакивают (29.12.2026). */
-const STOPS = STAGES.map((_, k) => ((k + 0.55) / SPAN) * (LEN - 1));
+/** Четыре шага сцены: ступени from…to названы по имени, слова берутся у ступени at. tail — только последнее предложение её цитаты. */
+const STEPS: readonly { from: number; to: number; at: number; tail?: true }[] = [{ from: 0, to: 6, at: 6 }, { from: 7, to: 7, at: 7 }, { from: 8, to: 8, at: 8 }, { from: 9, to: 15, at: 14, tail: true }];
+const N = STEPS.length, SPAN = N + 0.8, LEN = 1 + 2.6;   // вся лиана за 2,6 экрана: три взмаха пальцем вместо прежних восемнадцати экранов
+/** Какая ступень стоит на лиане в каждый миг сцены: в начале шагов и в самом конце. Рисунок (plates.ts) и имена идут по одной мере. */
+const GROWN = [0, 6.9, 8, 9.4, 14.8] as const;
+export const levelAt = (p: number): number => { const x = clamp(p) * SPAN, i = Math.min(N - 1, Math.floor(x)), run = i === N - 1 ? 1.8 : 1; return GROWN[i] + (GROWN[i + 1] - GROWN[i]) * clamp((x - i) / run); };
+/** Когда в шаге k загорается имя j из n: они идут ровно, вместе с ростом лианы, и все горят раньше, чем шаг кончится. */
+const litAt = (k: number, j: number, n: number): number => (k + ((j + 0.2) / n) * (k === N - 1 ? 1.5 : 0.85)) / SPAN;
+
+/** Остановки прокрутки на Маке: по одной на шаг, там, где все его имена уже горят. На телефоне и iPad лиана идёт за пальцем без остановок. */
+const STOPS = [0.95, 1.55, 2.55, 4.7].map((x) => (x / SPAN) * (LEN - 1));
 
 /* ── лиана ── */
 const seeded = (s: number) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
@@ -87,8 +98,7 @@ const spark = (g: CanvasRenderingContext2D, x: number, y: number, r: number, a: 
 
 export const drawPath: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h);
-  const still = t === 0 && p === 1; const q = still ? 9.4 : p * SPAN; const wide = w >= 1069, EARTH = earth(w, h);
-  const flood = still ? 0 : smooth((q - LIGHT + 0.12) / 0.3);   // лиана гаснет вместе со сменой слов: чёрного места над словами между ними не бывает
+  const still = t === 0 && p === 1; const q = still ? 9.4 : levelAt(p); const wide = w >= 1069, EARTH = earth(w, h);
   const u = wide ? Math.min(h, w * 1.9) : Math.min(h * 0.72, w * 1.3) * (1.7 - 0.7 * smooth((q - 2) / 3.4)); const ox = wide ? w * 0.27 : w / 2;   // у телефона камера отъезжает от семени, пока лиана растёт
   const land = EARTH - 0.2 * (1 - smooth((q - 1.1) / 1.7)); const tip = wide ? reach(q) : (lift(q) * h) / u; const top = wide ? h * 0.3 + h * 0.2 * (1 - smooth((q - 2) / 2.2)) : h * land - tip * u;
   const foot = h * 1.1;
@@ -184,10 +194,10 @@ export const drawPath: Draw = (g, w, h, p, t) => {
     if ((wide ? id % 7 < 2 : id % 3 === 0) && q > 7.8) {   // плод премы: чем дальше ступень, тем он спелее
       const b = bloom(f.y, 7.8) * clamp(d / 0.12); if (b > 0.01) {
         const ripe = smooth((q - 8.4) / 5); const S = u * (0.036 + 0.02 * ripe) * b, fx = x + f.side * u * 0.045 + Math.sin(t * 0.7 + i) * u * 0.002, fy = y + u * 0.042;
-        g.globalCompositeOperation = "lighter"; spark(g, fx, fy, S * (1 + 0.7 * ripe), b * (0.14 + 0.24 * ripe) * (1 - flood)); g.globalCompositeOperation = "source-over";
+        g.globalCompositeOperation = "lighter"; spark(g, fx, fy, S * (1 + 0.7 * ripe), b * (0.14 + 0.24 * ripe)); g.globalCompositeOperation = "source-over";
         shoot(g, [x, y, (x + fx) / 2 + f.side * u * 0.008, y - u * 0.004, fx, fy - S * 0.36], () => Math.max(1, u * 0.0032 * b), ["rgb(70,66,36)", "rgb(132,124,72)", "rgb(186,178,126)"], b);
         plant(g, "fruit", fx, fy, S, b, Math.sin(t * 0.7 + i) * 0.05); sprig(g, "young", fx, fy - S * 0.36, S * 0.62, -0.35 * f.side + (f.side > 0 ? 0.6 : Math.PI - 0.6), b, 0.8 * f.side);
-        const fl = (t * 0.16 + f.twin) % 1; if (ripe > 0.12) { g.globalCompositeOperation = "lighter"; spark(g, fx, fy + S * 0.4 + fl * u * 0.14, u * 0.006, ripe * Math.sin(fl * Math.PI) * (1 - flood)); g.globalCompositeOperation = "source-over"; }   // сок плода
+        const fl = (t * 0.16 + f.twin) % 1; if (ripe > 0.12) { g.globalCompositeOperation = "lighter"; spark(g, fx, fy + S * 0.4 + fl * u * 0.14, u * 0.006, ripe * Math.sin(fl * Math.PI)); g.globalCompositeOperation = "source-over"; }   // сок плода
       }
     }
   });
@@ -212,12 +222,11 @@ export const drawPath: Draw = (g, w, h, p, t) => {
   /* внизу лиана тает под словами */
   g.globalAlpha = 1;
   if (!wide && q > 2.2) { g.globalCompositeOperation = "destination-out"; g.globalAlpha = smooth((q - 2.2) / 0.6); const f = g.createLinearGradient(0, h * (EARTH + 0.005), 0, h * (EARTH + 0.05)); f.addColorStop(0, "rgba(0,0,0,0)"); f.addColorStop(1, "rgba(0,0,0,1)"); g.fillStyle = f; g.fillRect(0, h * (EARTH + 0.005), w, h); g.globalAlpha = 1; }
-  if (flood > 0) { g.globalCompositeOperation = "destination-out"; g.globalAlpha = smooth((flood - 0.35) / 0.65); g.fillStyle = "rgb(0,0,0)"; g.fillRect(0, 0, w, h); g.globalAlpha = 1; }   // у махабхавы лиана уходит, остаются образ и слово
 
-  /* сияние: искра у семени, лучи на ступени бхавы, у махабхавы — тихий отсвет за образом */
-  g.globalCompositeOperation = "destination-over"; const cx = tip > 0.2 ? bend(tip) * (1 - flood) + (w < 735 ? w * 0.36 : w / 2) * flood : ox; const cy = top + (h * (w < 735 ? 0.24 : 0.32) - top) * flood;   // у махабхавы фон тот же чёрный, а за образом остаётся тихий золотой отсвет
-  const rays = smooth((q - 6.8) / 0.9) * (1 - flood);
-  const far = Math.max(w, h); const R = far * (0.24 + 0.18 * smooth(q / 9) + 0.12 * smooth((q - 8) / 6)); const a = (0.62 + 0.23 * smooth(q / 9)) * (1 - 0.68 * flood);
+  /* сияние: искра у семени, лучи на ступени бхавы */
+  g.globalCompositeOperation = "destination-over"; const cx = tip > 0.2 ? bend(tip) : ox; const cy = top;
+  const rays = smooth((q - 6.8) / 0.9);
+  const far = Math.max(w, h); const R = far * (0.24 + 0.18 * smooth(q / 9) + 0.12 * smooth((q - 8) / 6)); const a = (0.62 + 0.23 * smooth(q / 9));
   if (rays > 0.01) for (const dir of [1, -0.6]) { const s = rayfan(); const r = R * 0.95; g.save(); g.translate(cx, cy); g.rotate(t * 0.03 * dir + dir); g.globalAlpha = rays * (0.5 + 0.12 * Math.sin(t * 0.8 + dir * 2)); g.drawImage(s, -r, -r, r * 2, r * 2); g.restore(); }
   g.globalAlpha = 1; const f = g.createRadialGradient(cx, cy, 0, cx, cy, R); const al = (k: number) => (k * a).toFixed(3);
   f.addColorStop(0, `rgba(255,214,122,${al(0.62)})`); f.addColorStop(0.16, `rgba(244,190,84,${al(0.36)})`); f.addColorStop(0.4, `rgba(190,132,34,${al(0.13)})`); f.addColorStop(1, "rgba(120,80,14,0)");
@@ -226,49 +235,36 @@ export const drawPath: Draw = (g, w, h, p, t) => {
 };
 
 /** «Мадхья 19.151» — полностью: писание не сокращается (слово владельца 28.12.2026: «Что за Мадхья? Это стандарт?»). */
-const where = (at: string) => { const [, c, v] = /(\d+)\.(\d+)/.exec(at) ?? ["", "", ""]; return phrase("Madhya-līlā {0}.{1}", "Мадхья-лила\u00a0· глава\u00a0{0}\u00a0· стих\u00a0{1}", c, v); };
+export const where = (at: string) => { const [, c, v] = /(\d+)\.(\d+)/.exec(at) ?? ["", "", ""]; return phrase("Madhya-līlā {0}.{1}", "Мадхья-лила\u00a0· глава\u00a0{0}\u00a0· стих\u00a0{1}", c, v); };
 
-const CREEPER = creeper(SPAN);
+const CREEPER = creeper(levelAt);
+/** Главные слова цитаты: целиком она стоит на странице ступеней. */
+const cut = (x: Stage): string => { if (x.brief) return x.brief; const k = x.key; if (!k) return x.text; const i = x.text.indexOf(k), end = x.text.slice(i + k.length); return x.text[0] + (i <= 1 ? "" : "…") + k + (/^[.”»]/.test(end) ? "" : "…") + (x.text[0] === "«" ? "»" : "”"); };
+/** Последнее предложение цитаты: оно целое, поэтому стоит в кавычках одно. */
+const last = (x: Stage): string => { const i = x.text.indexOf("[…] "); return i < 0 ? x.text : x.text[0] + x.text.slice(i + 4); };
 
-/** Сцена пути. source и lit — те же, что у остальных цитат страницы. */
-/** Все ступени стоят и на главной, и на странице части: ни одну нельзя убирать ни до премы, ни после неё (слово владельца 29.12.2026: «те уровни, которые после премы. Их нужно оставить»). */
+/**
+ * Сцена лианы. source и lit — те же, что у остальных цитат страницы. Все ступени названы и до премы, и после неё (слово владельца 29.12.2026: «те уровни,
+ * которые после премы. Их нужно оставить»), имена загораются одно за другим, когда до них дорастает лиана.
+ */
 export function BhaktiPath({ source, lit }: { source: (sign: string) => ReactNode; lit: (text: string, key?: string) => ReactNode }) {
-  const stages = tr(STAGES), [open, setOpen] = useState(-1);
-  const verse = { ...SCRIPTURE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
-  useEffect(() => {   // стих на весь экран закрывается сам, как только человек листает дальше
-    if (open < 0) return; const shut = () => setOpen(-1), key = (e: KeyboardEvent) => { if (e.key === "Escape") shut(); };
-    document.addEventListener("scroll", shut, { capture: true, passive: true }); document.addEventListener("keydown", key); return () => { document.removeEventListener("scroll", shut, { capture: true }); document.removeEventListener("keydown", key); };
-  }, [open]);
-  const vine = (x: Stage) => <><span style={verse}>{typo(x.vine)}</span><small><span>{phrase("Śrī Caitanya-caritāmṛta", "Шри Чайтанья Чаритамрита")}</span><span>{where(x.at)}</span></small></>;
-  const words = (x: Stage) => <>
-    <blockquote style={verse}>{x.signs ? typo(x.text) : lit(typo(x.text), hotIn(typo(x.text), x.key))}</blockquote>
-    {x.signs && <ul style={verse}>{x.signs.map((y, j) => <li key={y} style={{ "--i": j } as Record<string, number>}>{typo(y)}{j < x.signs!.length - 1 ? ", " : ""}</li>)}</ul>}
-  </>;
-  const cut = (x: Stage) => { if (x.brief) return x.brief; const k = x.key; if (!k) return ""; const [a, b] = english() ? ["“", "”"] : ["«", "»"]; const at = x.text.indexOf(k), end = x.text.slice(at + k.length); return a + (at <= 1 ? "" : "…") + k + (/^[.”»]/.test(end) ? "" : "…") + b; };
+  const stages = tr(STAGES), verse = { ...SCRIPTURE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
   return (
     <Pin len={LEN} steps={N} className="mds-way" stops={STOPS} label={t("Путь")} chapter={t("Путь")}>
-      {/* В упрощённом движении 2D-рисунок даёт статичную взрослую лиану; shader на последнем шаге гаснет. */}
+      {/* В упрощённом движении 2D-рисунок даёт статичную взрослую лиану. */}
       <Canvas draw={drawPath} shade={calm() ? undefined : CREEPER} className="mds-canvas-full" />
-      <div className="mds-steps mds-way-vine">{stages.map((x, k) => <p key={k} {...step(k)}>{k < LIGHT && vine(x)}</p>)}</div>
-      <ol className="mds-steps mds-way-say">{stages.map((x, k) => {
-        const s = step(k), sun = k >= LIGHT;
+      <div className="mds-steps mds-way-vine">{STEPS.map((x, k) => <p key={k} {...step(k)}><span style={verse}>{typo(stages[x.at].vine)}</span><small><span>{phrase("Śrī Caitanya-caritāmṛta", "Шри Чайтанья Чаритамрита")}</span><span>{where(x.tail ? stages[x.from].at : stages[x.at].at)}</span></small></p>)}</div>
+      <ol className="mds-steps mds-way-say">{STEPS.map(({ from, to, at, tail }, k) => {
+        const x = stages[at], names = stages.slice(from, to + 1);
         return (
-          <li key={k} {...s} className={s.className + (sun ? " sun" : "")}>
-            {x.img && <img className="mds-way-pic" src={x.img} alt={x.alt} width={x.ar?.[0]} height={x.ar?.[1]} loading="lazy" decoding="async" />}
-            <b style={verse}>{x.name}</b>
-            <strong>{typo(x.ru)}</strong>
-            {words(x)}
-            {!sun && <blockquote className="brief" style={verse}>{typo(cut(x))}</blockquote>}
+          <li key={k} {...step(k)}>
+            {names.length > 1 ? <b className="row" style={verse}>{names.map((y, j) => <Fragment key={j}>{j > 0 && " "}<span style={{ "--at": litAt(k, j, names.length).toFixed(4) } as Record<string, string>}>{y.name}{j < names.length - 1 && ","}</span></Fragment>)}</b> : <><b style={verse}>{x.name}</b><strong>{typo(x.ru)}</strong></>}
+            {tail ? <blockquote style={verse}>{typo(last(x))}</blockquote> : <><blockquote className="whole" style={verse}>{x.brief ? typo(x.brief) : lit(typo(x.text), hotIn(typo(x.text), x.key))}</blockquote><blockquote className="brief" style={verse}>{typo(cut(x))}</blockquote></>}
             {source(x.sign)}
-            {!sun && <button type="button" className="mds-way-plus" aria-label={t("Весь стих") + ": " + x.name} onClick={() => setOpen(k)} />}
           </li>
         );
       })}</ol>
-      {open >= 0 && <div className="mds-way-full" role="dialog" aria-label={stages[open].name} onClick={() => setOpen(-1)}>
-        <div><p className="mds-way-full-vine">{vine(stages[open])}</p><b style={verse}>{stages[open].name}</b><strong>{typo(stages[open].ru)}</strong>{words(stages[open])}{source(stages[open].sign)}</div>
-        <button type="button" aria-label={t("Закрыть")} />
-      </div>}
-      <div className="mds-way-line" aria-hidden>{stages.map((_, k) => <i key={k} style={{ "--i": k } as Record<string, number>} />)}</div>
+      <div className="mds-way-line" aria-hidden>{STEPS.map((_, k) => <i key={k} style={{ "--i": k } as Record<string, number>} />)}</div>
     </Pin>
   );
 }
