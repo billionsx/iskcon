@@ -1,1 +1,14 @@
-{}
+{
+ "unknown": {
+  "en": "Not found in the sources: the years of his appearance and disappearance, the place of his samādhi, a praṇāma-mantra addressed to him. Differing statements: the Gaura-gaṇoddeśa-dīpikā (120–124) names Arjuna; some name Lalitā, others Viśākhā; Śrīla Prabhupāda’s purport to Madhya-līlā 8.23 names Viśākhā. The month of his day of disappearance is named differently in different calendars.",
+  "ru": "В источниках не найдено: годы его явления и ухода, место самадхи, пранама-мантра, обращённая к нему. Разные слова: «Гаура-ганоддеша-дипика» (120–124) называет Арджуну; одни называют Лалиту, другие Вишакху; комментарий Шрилы Прабхупады к Мадхья-лиле 8.23 называет Вишакху. Месяц дня его ухода календари называют по-разному."
+ },
+ "years": {
+  "en": "Years of the first editions of Teachings of Lord Caitanya (1968) and of the Madhya-līlā of Śrī Caitanya-caritāmṛta (1975): the Bhaktivedanta Book Trust. Places today: Kovvur on the Godāvarī and Purī, by the town. The map is drawn from Natural Earth data.",
+  "ru": "Годы первых изданий книги «Учение Шри Чайтаньи» (1968) и Мадхья-лилы «Шри Чайтанья-чаритамриты» (1975): издательство «Бхактиведанта Бук Траст». Места сегодня: Коввур на Годавари и Пури, по городу. Карта построена по данным Natural Earth."
+ },
+ "checked": {
+  "en": "Checked against the sources on January 1, 2027.",
+  "ru": "Сверено с источниками 1 января 2027 года."
+ }
+}
