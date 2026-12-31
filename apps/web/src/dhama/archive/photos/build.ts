@@ -1,0 +1,36 @@
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { ORIGIN } from "../../../routes";
+import { at, twins } from "../../langs";
+import { globalBar, localBar, nextBar, footBar, type Menu } from "../../menu/menu";
+import { PHOTOS } from "./address";
+import batch from "./ct14.json";
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+type Photo = typeof batch[number];
+const labels = {
+ en: { title:"Photo archive of Śrīla Prabhupāda", place:"New York", description:"216 archival photographs, New York, 1976.", search:"Search by archive number, year or place", year:"Year", city:"Place", all:"All", reset:"Reset", more:"Show more", open:"View photograph", close:"Close", previous:"Previous photograph", next:"Next photograph", rights:"Rights: BBT", credit:"Photographer", source:"Source", original:"Original scan", empty:"No photographs match. Reset your search.", result:"photographs", error:"Photograph unavailable. Try the original scan." },
+ ru: { title:"Фотоархив Шрилы Прабхупады", place:"Нью-Йорк", description:"216 архивных фотографий, Нью-Йорк, 1976 год.", search:"Поиск по номеру, году или месту", year:"Год", city:"Место", all:"Все", reset:"Сбросить", more:"Показать ещё", open:"Открыть фотографию", close:"Закрыть", previous:"Предыдущая фотография", next:"Следующая фотография", rights:"Правообладатель: BBT", credit:"Фотограф", source:"Источник", original:"Оригинал скана", empty:"Ничего не найдено. Сбросьте поиск.", result:"фото", error:"Фотография недоступна. Откройте оригинал скана." }
+};
+function render(l: "en" | "ru", css: string, js: string) {
+  const u=labels[l], url=at(l,PHOTOS), menu:Menu={l,here:PHOTOS,name:u.title,title:u.title,places:[{label:u.title,href:"#archive"}]};
+  const card=(p:Photo)=>`<article><a class="ph-tile" href="#${p.id}" data-photo="${p.id}" aria-label="${u.open} ${p.id.toUpperCase()}"><img src="/media/sp-archive/small/${p.id}.webp" width="${p.width}" height="${p.height}" loading="lazy" decoding="async" alt="${esc(u.title)}, ${u.place}, ${p.year}, ${p.id.toUpperCase()}"></a><p class="t-card">${u.place} · ${p.year}<br><span>${p.id.toUpperCase()}</span></p></article>`;
+  return `<!doctype html><html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>${u.title} · Mahābhāva Dhāma</title><meta name="description" content="${u.description}"><meta name="theme-color" content="#000000"><meta property="og:title" content="${u.title}"><meta property="og:description" content="${u.description}"><meta property="og:url" content="${ORIGIN+url}"><meta property="og:image" content="${ORIGIN}/media/persona/prabhupada/share-${l}.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${ORIGIN+url}">${twins(PHOTOS).map(([h,a])=>`<link rel="alternate" hreflang="${h}" href="${ORIGIN+a}">`).join("")}<link rel="stylesheet" href="${css}"></head>
+<body class="dhs ph-page">${globalBar(menu)}${localBar(menu)}
+<main class="ph-main" id="archive"><header><h1 class="t-title">${u.title}</h1><p class="t-sub2">${u.description}</p></header>
+<form class="ph-filter"><label class="t-card">${u.search}<input type="search" name="q" autocomplete="off"></label><label class="t-card">${u.year}<select name="year"><option value="">${u.all}</option><option>1976</option></select></label><label class="t-card">${u.city}<select name="place"><option value="">${u.all}</option><option value="New York">${u.place}</option></select></label><button type="reset" class="t-body">${u.reset}</button></form>
+<p class="t-card" role="status" id="ph-count">${batch.length} ${u.result}</p><div class="ph-grid">${batch.slice(0,12).map(card).join("")}</div><button class="ph-more t-body" type="button">${u.more}</button>
+<dialog class="ph-dialog" aria-labelledby="ph-caption"><div class="ph-view"><button class="ph-close t-body" aria-label="${u.close}">×</button><figure><img class="ph-large" alt=""><figcaption id="ph-caption" class="t-body"></figcaption></figure><div class="ph-controls"><button class="ph-prev t-body">${u.previous}</button><button class="ph-next t-body">${u.next}</button></div><p class="t-card ph-credit"></p><p class="t-card ph-links"><a target="_blank" rel="noopener" class="ph-original">${u.original}</a><a target="_blank" rel="noopener" class="ph-source">${u.source}</a><a href="https://yoga.krishna.com/sp/_index.pdf" target="_blank" rel="noopener">Archives Photo Scanning - LOG</a></p><p class="t-card ph-error" hidden>${u.error}</p></div></dialog>
+</main>${nextBar(menu)}${footBar(menu)}<script id="ph-data" type="application/json">${JSON.stringify({photos:batch,u}).replace(/</g,"\\u003c")}</script><script src="${js}" defer></script></body></html>`;
+}
+export function build(root:string,out:string|null) {
+ if (batch.length!==216 || new Set(batch.map(x=>x.id)).size!==batch.length || batch.some(x=>!/^ct14-\d{3}$/.test(x.id)||x.width<=0||x.height<=0||x.year!=="1976"||x.place!=="New York"||x.indexLine!==48)) throw Error("Invalid CT14 catalogue");
+ if(!out)return [];
+ const put=(f:string,s:string)=>{ const to=join(out,f);mkdirSync(dirname(to),{recursive:true});writeFileSync(to,s);return "/"+f; };
+ const text=(f:string)=>readFileSync(join(root,f),"utf8");
+ const named=(ext:string,s:string)=>put(`assets/photos-${createHash("sha256").update(s).digest("hex").slice(0,10)}.${ext}`,s);
+ const css=named("css",["../../standard.css","../../menu/menu.css","photos.css"].map(text).join("\n"));
+ const js=named("js",text("../../menu/menu.client.js").replace(/^export /gm,"")+"\n"+text("client.js")+"\nwireMenu(document.body); wireFoot(document.body); wirePhotos();");
+ return (["en","ru"] as const).map(l=>put(`photo-pages/${l}.html`,render(l,css,js)));
+}
+if((import.meta as unknown as { main?: boolean }).main)console.log(build(import.meta.dirname,process.argv[2]??null));
