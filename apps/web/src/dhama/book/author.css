@@ -16,9 +16,14 @@ ul,ol { list-style: none; padding: 0; }
 .journal section { padding-top: var(--section); }
 .journal h2 { margin-bottom: 24px; }
 .journal :is(.years,.notes) li, .company li { border-top: 1px solid var(--line); }
-.journal .years li,.journal .notes a { display: grid; gap: 8px; padding-block: 22px; }
+.journal .years li,.journal .notes a { padding-block: 22px; }
+.journal .notes a { display: grid; gap: 8px; }
+/* Год стоит под шапкой, пока идут его события. */
+.journal .years li > :first-child { position: sticky; top: calc(52px + env(safe-area-inset-top, 0px)); display: flex; width: 100%; background: #000; }
 .journal .years a, .journal .out { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--gold); width: fit-content; }
 .journal .years strong { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+.journal .years p { margin-top: 8px; }
+.journal .years p + p { margin-top: 16px; }
 .journal .years p,.journal .shelf p,.journal .company p { max-width: 36em; text-wrap: pretty; }
 .journal .notes a { grid-template-columns: 1fr auto; align-items: baseline; }
 .journal time { color: var(--ink-2); }
@@ -32,7 +37,8 @@ ul,ol { list-style: none; padding: 0; }
 .journal :is(.company,.shelf) p { color: var(--ink-2); margin-top: 12px; }
 .journal a:hover { text-decoration: underline; text-underline-offset: .18em; }
 @media (min-width:735px) {
-  .journal .years li { grid-template-columns: max(24%, calc(var(--t-title2) * 6.4)) 1fr; align-items: baseline; }
+  .journal .years li { display: grid; gap: 8px; grid-template-columns: max(24%, calc(var(--t-title2) * 6.4)) 1fr; align-items: baseline; }
+  .journal .years p:first-child { margin-top: 0; }
   .journal .notes a { grid-template-columns: 24% 1fr auto; }
   .journal .notes time { grid-column: auto; }
   .journal .shelf,.journal .company { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px; }

@@ -171,3 +171,66 @@
   .gf .gf-society { margin: 0; padding: 17px 0 8px; border: none; } .gf-end { flex-direction: column-reverse; padding: 9px 0 17px; } .gf-end > p:first-child { padding-top: 17px; }
 }
 @media (prefers-reduced-motion: reduce) { .gf h3 svg, .gf-map section.on ul { transition: none; } }
+
+/* Тематический указатель: страницы и главы доступны из одного листа. */
+.gn .gn-more[hidden] { display: none; }
+.gn .gn-top[data-current] { color: var(--m-hot); }
+.gn .gn-top { text-align: start; }
+.gn-cols.grouped { display: grid; gap: 32px; }
+.gn-cols.grouped section { min-width: 0; max-width: none; padding-right: 0; }
+.gn-cols.grouped > section:first-child { max-width: none; }
+.gn-cols.grouped h3 { display: block; }
+.gn-cols.grouped a { overflow-wrap: anywhere; }
+.gn-cols.tongues .gn-big { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+.gn-cols.tongues > section:first-child { max-width: none; width: 100%; padding-right: 0; }
+.gn-cols.tongues .gn-big li:first-child { margin-top: 0; }
+.gn-cols.tongues .gn-big a { font-size: var(--t-quick); line-height: var(--l-quick); letter-spacing: var(--k-quick); overflow-wrap: anywhere; }
+.ln-directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 0 30px; margin-top: 12px; }
+.ln-directory h4 { margin: 0; color: var(--m-off); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); font-weight: 600; }
+.ln-directory li { margin-top: 10px; }
+.ln-directory a { display: flex; align-items: center; min-height: 44px; color: var(--m-blue); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); font-weight: 400; overflow-wrap: anywhere; }
+.ln-more { margin-top: 12px; }
+.gf-map > div { min-width: 0; }
+.gf-map li a { overflow-wrap: anywhere; }
+@media (max-width: 833.98px) {
+  .gn-cols.grouped { gap: 28px; }
+  .gn-cols.grouped section, .gn-cols.grouped section:last-child { padding-bottom: 0; }
+  .gn-cols.grouped { padding-bottom: 48px; }
+  .gn-cols.grouped :is(.gn-big,.gn-small) a, .gn-cols.tongues a { display: flex; align-items: center; min-height: 44px; }
+  .gn .gn-go { opacity: 1; }
+  .gf h3 button { height: auto; min-height: 44px; }
+  .gf-map li a { display: flex; align-items: center; min-height: 44px; }
+  .gn-cols.tongues .gn-big { grid-template-columns: 1fr; }
+}
+@media (min-width: 735px) {
+  .ln-directory { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0 80px; }
+}
+@media (min-width: 641px) {
+  .gn-cols.grouped { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 834px) {
+  .gn-cols.grouped { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 44px; }
+  .gn-cols.tongues .gn-big { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gn-cols.grouped > section { width: auto; }
+  .gn .gn-top { padding-inline: 12px; }
+}
+.gn-directory { display: none; }
+@media (max-width: 833.98px) {
+  .gn .gn-top { width: 100%; padding-inline-end: 48px; }
+  .gn.full:not(.sub) .gn-directory { display: block; margin: 28px 48px 0; padding-top: 20px; border-top: 1px solid var(--m-line); }
+  .gn-directory > div { display: grid; gap: 24px; }
+  .gn-directory h3, .gn-directory h4 { color: var(--m-head); font-size: var(--t-mhead); line-height: var(--l-mhead); letter-spacing: var(--k-mhead); font-weight: 600; }
+  .gn-directory h3 { margin: 0 0 20px; }
+  .gn-directory h4 { margin: 0 0 8px; }
+  .gn-directory a { display: flex; align-items: center; min-height: 44px; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); font-weight: 400; overflow-wrap: anywhere; }
+}
+@media (min-width: 641px) and (max-width: 833.98px) {
+  .gn-directory > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.gn-cols.grouped > section:first-child h3 { display: block; }
+.gn-cols.grouped .gn-big + .gn-small { margin-top: 8px; }
+/* Порядок вкладок совпадает с визуальным порядком указателя. */
+@media (min-width: 834px) {
+  .gf-map { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; gap: 24px 0; }
+  .gf-map > section + section { padding-top: 0; }
+}
