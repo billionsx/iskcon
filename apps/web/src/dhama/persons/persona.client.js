@@ -67,9 +67,10 @@
 
   // серия открывается здесь же
   const d = $("dialog:not(.jr-dialog)"); if (d && d.showModal) {
+    const bye = (d) => { if (!d.open || d.classList.contains("bye")) return; if (matchMedia("(prefers-reduced-motion: reduce)").matches) { d.close(); return; } d.classList.add("bye"); setTimeout(() => { d.classList.remove("bye"); if (d.open) d.close(); }, 240); };   // окно гаснет, а не пропадает
     const v = $("video", d); const shut = () => { v.pause(); v.removeAttribute("src"); v.load(); };
     $$("a[data-film]").forEach((a) => a.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); hush(null); stopVoice(); v.src = a.dataset.film; d.showModal(); v.play().catch(() => {}); }));
-    v.addEventListener("error", () => {}); $("button", d).addEventListener("click", () => d.close()); d.addEventListener("click", (e) => { if (e.target === d) d.close(); }); d.addEventListener("close", shut);
+    v.addEventListener("error", () => {}); $("button", d).addEventListener("click", () => bye(d)); d.addEventListener("click", (e) => { if (e.target === d) bye(d); }); d.addEventListener("cancel", (e) => { e.preventDefault(); bye(d); }); d.addEventListener("close", shut);
   }
   const s = $(".share"); if (s) s.addEventListener("click", async () => { const url = location.origin + location.pathname; try { if (navigator.share) await navigator.share({ title: document.title, url }); else { await navigator.clipboard.writeText(url); const was = s.textContent; s.textContent = s.dataset.done; setTimeout(() => { s.textContent = was; }, 1800); } } catch (e) { /* человек передумал */ } });
 })();

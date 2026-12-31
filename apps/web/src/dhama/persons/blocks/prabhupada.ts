@@ -5,6 +5,7 @@ import { personTitle } from "../person-title";
  * Хинди и бенгали хронологии: content/prabhupada/life-words/<язык>.json по английской строке. Нет перевода хотя бы одного события: сборка останавливается и называет строки.
  * Вся жизнь по дням лежит в content/prabhupada/life/<год>.json, её собирает tools/dhama/life/build_life.py из общей хронологии.
  */
+import photoUI from "./photos-ui.json";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -41,10 +42,15 @@ function packed(lang: Lang): string {
   const y = Object.fromEntries(Object.entries(lives[lang]!).map(([k, ds]) => [k, ds.map((x) => [x.d, x.to ?? "", x.a ?? 0, spot(x.w?.[at]), (x.e ?? []).map((f) => [f[0], f[1 + at], spot(f[3 + at] as string)]), (x.r ?? []).map((f) => [f[1 + at], spot(f[3 + at] as string)]), x.l ?? 0, x.i ?? 0])]));
   return JSON.stringify({ places, y });
 }
+let photoPath = "";
 export function files(root: string): [string, string][] {
   const d = join(root, "content/prabhupada/life"); life = Object.fromEntries(readdirSync(d).sort().map((f) => [f.slice(0, 4), JSON.parse(readFileSync(join(d, f), "utf8")) as Day[]]));
   lives = Object.fromEntries(langsOf("srila-prabhupada").map((l) => [l, indic(l) ? told(l, JSON.parse(readFileSync(join(root, `content/prabhupada/life-words/${l}.json`), "utf8"))) : life]));
-  return langsOf("srila-prabhupada").map((l) => { const s = packed(l), f = `assets/life-${l}-${createHash("sha256").update(s).digest("hex").slice(0, 10)}.json`; urls[l] = "/" + f; return [f, s]; });
+  const readPhoto = (n:string) => JSON.parse(readFileSync(join(root,"content/prabhupada/photos"+n+".json"),"utf8"));
+  const index=JSON.stringify({...readPhoto(""),rows:[0,1,2,3,4].flatMap(n=>readPhoto("-"+n))});
+  photoPath = "assets/photos-"+createHash("sha256").update(index).digest("hex").slice(0,12)+".json";
+  const result:[string,string][]=[[photoPath,index]];
+  return result.concat(langsOf("srila-prabhupada").map((l) => { const s = packed(l), f = `assets/life-${l}-${createHash("sha256").update(s).digest("hex").slice(0, 10)}.json`; urls[l] = "/" + f; return [f, s] as [string,string]; }));
 }
 const part = (d: string, l: Lang) => { const [y, m, n] = d.split("-").map(Number), own = MONTHS[l]; if (own) return m ? `${n ? `${n} ` : ""}${own[m - 1]}` : ""; const t = Date.UTC(y, (m || 1) - 1, n || 1), f = (o: Intl.DateTimeFormatOptions) => new Date(t).toLocaleDateString(l === "ru" ? "ru" : "en-US", { timeZone: "UTC", ...o }); return n ? f({ day: "numeric", month: "long" }) : m ? f({ month: "long" }) : ""; };
 const count = (ds: Day[]) => ds.reduce((n, x) => n + (x.e?.length ?? 0) + (x.r?.length ?? 0) + (x.l ? 1 : 0) + (x.i ? 1 : 0), 0);
@@ -91,6 +97,7 @@ export const blocks: Record<string, Block> = {
   "sp-next": (c, s) => `<div class="wrap narrow"><h2 class="sp-jewel">${w(c, s.title).replace(/Это(\u00a0|&nbsp;)/, "Это ")}</h2><div class="rise">${verse(c, s.cites![0])}</div></div><div class="wrap narrow sp-flow"><h2 class="head">${w(c, own<Words>(s.own, "on"))}</h2><div class="rise">${verse(c, s.cites![1])}</div></div>${go(c, "disciples", own<Words>(s.own, "go"))}`,
   /** Вся жизнь: волна лет, год, месяц, день и поиск. Без программы остаётся список главного. */
   "sp-life": (c, s) => {
+    const ph=photoUI[c.lang as keyof typeof photoUI];
     const u = own<Record<string, Words>>(s.own, "ui"), at = c.lang === "ru" ? 1 : 2, life = lives[c.lang]!, years = Object.keys(life).map(Number), top = Math.max(...years.map((y) => count(life[y]))), W = (TO - FROM + 1) * 10;
     const bars = years.map((y) => { const h = 5 + 95 * Math.sqrt(count(life[y]) / top); return `<rect data-y="${y}" x="${(y - FROM) * 10 + 1.5}" y="${(100 - h).toFixed(1)}" width="7" height="${h.toFixed(1)}" rx="1.5"/>`; }).join("");
     const main = years.map((y) => [y, life[y].flatMap((x) => (x.e ?? []).filter((f) => f[0] === 1).map((f) => `<li><i>${esc(part(x.d, c.lang))}</i><span>${set(f[at] as string, c.lang)}</span></li>`))] as const).filter((x) => x[1].length);
@@ -101,6 +108,12 @@ export const blocks: Record<string, Block> = {
 <div class="lf-pick"><div class="lf-wave"><svg viewBox="0 0 ${W} 100" preserveAspectRatio="none" aria-hidden="true">${bars}</svg><input type="range" min="${FROM}" max="${TO}" value="1965" step="1" aria-label="${esc(u.year[c.lang])}"></div><p class="lf-marks" aria-hidden="true">${[1896, 1922, 1944, 1965, 1977].map((y) => `<span style="left:${((y - FROM + .5) / (TO - FROM + 1) * 100).toFixed(2)}%">${y}</span>`).join("")}</p>
 <div class="lf-year" aria-live="polite"></div></div>
 <details class="lf-all"><summary><span class="pill quiet">${w(c, u.all)}</span></summary>${main.map(([y, x]) => `<section><h3>${y}</h3><ul>${x.join("")}</ul></section>`).join("")}</details>
+</div>
+<div id="photos" class="sp-photos" data-index="/${photoPath}" data-labels="${esc(JSON.stringify(ph))}">
+<h2 class="head">${esc(ph[0])}</h2>
+<button type="button" class="pill quiet sp-enter" aria-expanded="false" aria-controls="sp-results">${esc(ph[1])}</button>
+<div id="sp-results" hidden></div>
+<noscript><a href="https://vanimedia.org/wiki/Images">Vanimedia</a></noscript>
 </div>`;
   },
 };

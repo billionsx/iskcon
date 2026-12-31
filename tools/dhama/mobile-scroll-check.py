@@ -146,7 +146,7 @@ with sync_playwright() as play:
                         assert result["snap"] == "none", result
                         assert all(abs(c["active"]-c["expected"]) <= 1 and c["visible"] == [c["active"]] for c in checks), checks
                     else:
-                        assert result["snap"] != "none", result
+                        assert result["snap"] == "none", result   # страница нигде не останавливает прокрутку, как apple.com
                 result["passed"] = True
                 print(lang, width, "PASS", result["frozen"], result["visibleHeld"], checks, flush=True)
             except Exception as e:

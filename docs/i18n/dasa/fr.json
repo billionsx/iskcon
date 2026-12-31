@@ -47,20 +47,39 @@
       "also": [
         "Le premier Bhakti Saṅgama de dāsa. Il a gardé le souvenir des kīrtanas de Sa Grâce Sarvātmā Prabhu à Eupatoria.",
         "Un cours de bhakti-yoga à Kiev avec Sa Grâce Vraja Vallabha Prabhu.",
-        "Sa Grâce Śrī Jiṣṇu Prabhu a donné à dāsa l’instruction et l’inspiration d’écrire des livres sur la bhakti."
+        "Sa Grâce Śrī Jiṣṇu Prabhu a donné à dāsa l’instruction et l’inspiration d’écrire des livres sur la bhakti.",
+        "dāsa a développé Nīlācala, le café végétarien du temple de Kharkiv, et y a prêché.",
+        "dāsa a prêché à Eupatoria, et la yātrā y a commencé."
       ]
     },
     {
       "id": 2009,
-      "text": "Après la rencontre avec son maître spirituel, Sa Sainteté Bhakti Vijñāna Gosvāmī Mahārāja, le nom Gaurāṅga s’est manifesté dans le cœur de dāsa, a captivé toute son attention et l’a enchanté."
+      "text": "Après la rencontre avec son maître spirituel, Sa Sainteté Bhakti Vijñāna Gosvāmī Mahārāja, le nom Gaurāṅga s’est manifesté dans le cœur de dāsa, a captivé toute son attention et l’a enchanté.",
+      "also": [
+        "Le centre de prédication Gaurāṅga a ouvert à Kharkiv. dāsa a étudié tous les livres sur Gaurāṅga Mahāprabhu qu’il trouvait."
+      ]
     },
     {
       "id": 2010,
-      "text": "Par la miséricorde de son maître spirituel et de Sa Grâce Pāvana Prabhu, son frère spirituel et mentor au brahmacārī-āśrama, dāsa a rencontré Kṛṣṇa."
+      "text": "Par la miséricorde de son maître spirituel et de Sa Grâce Pāvana Prabhu, son frère spirituel et mentor au brahmacārī-āśrama, dāsa a rencontré Kṛṣṇa.",
+      "also": [
+        "dāsa vivait au brahmacārī-āśrama et a aidé à fonder la communauté de Voljski, où un temple et un āśrama ont été construits."
+      ]
     },
     {
       "id": 2011,
-      "text": "Les enseignements de son maître spirituel et ses lectures ont donné naissance à GAURANGA ! Le chemin de l’égoïsme à l’amour pur."
+      "text": "Les enseignements de son maître spirituel et ses lectures ont donné naissance à GAURANGA ! Le chemin de l’égoïsme à l’amour pur.",
+      "also": [
+        "Vers cette époque, le café végétarien Gaurāṅga a ouvert à Eupatoria, avec du prasādam, les livres de Śrīla Prabhupāda et des lectures matinales du Śrīmad-Bhāgavatam. dāsa a pris part à ce service."
+      ]
+    },
+    {
+      "id": 2011,
+      "to": 2014,
+      "text": "dāsa a reçu l’initiation de son maître spirituel.",
+      "also": [
+        "dāsa a servi au conseil d’une grande communauté et donné des séminaires dans les temples."
+      ]
     },
     {
       "id": 2014,
@@ -75,12 +94,34 @@
       "text": "En juin, les Déités de Śrī Śrī Rādhā et Śyāmasundara sont entrées dans sa vie."
     },
     {
+      "id": 2018,
+      "to": 2019,
+      "text": "dāsa a prêché à Batoumi."
+    },
+    {
       "id": 2019,
       "text": "Au pied de Govardhana, Sa Sainteté Bhakti Vijñāna Gosvāmī Mahārāja et Sa Sainteté Ānanda Vardhana Svāmī Mahārāja ont vu Mahābhāva Dhāma pour la première fois."
     },
     {
+      "id": 2020,
+      "to": 2022,
+      "text": "Le Vraja de Mahābhāva Dhāma se manifestait à Eupatoria."
+    },
+    {
+      "id": 2022,
+      "to": 2026,
+      "text": "Service à Govardhana."
+    },
+    {
       "id": 2025,
-      "text": "Le 31 mars, Sa Sainteté Dhanurdhara Svāmī a publié un récit de sa visite à Mahābhāva Dhāma et de ses conversations avec dāsa."
+      "text": "Le 31 mars, Sa Sainteté Dhanurdhara Svāmī a publié un récit de sa visite à Mahābhāva Dhāma et de ses conversations avec dāsa.",
+      "also": [
+        "Pendant deux mois, à Phuket, les kīrtanas de Sa Grâce Sarvātmā Prabhu ont résonné sans interruption à Mahābhāva Dhāma."
+      ]
+    },
+    {
+      "id": 2026,
+      "text": "À l’automne, Mahābhāva Dhāma était à Māyāpur. En décembre s’y est tenu le premier kīrtana, avec la prière que Prauḍhā Māyā Devī revienne dans Son mandira."
     }
   ],
   "notes": [

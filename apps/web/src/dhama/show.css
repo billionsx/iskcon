@@ -100,7 +100,7 @@
 .mds-hero-img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
 }
-.mds-hero-pin picture { animation: mds-hero-in 1.8s var(--mds-ease) both; }
+.mds-hero-pin picture { animation: mds-hero-open 0.8s var(--apple-ease) both; } @keyframes mds-hero-open { from { opacity: 0.4; } }   /* снимок виден с первого мига, пустого чёрного экрана нет */
 .mds-hero-veil { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0.42) 50%, rgba(0,0,0,0.78) 74%, rgba(0,0,0,0.96) 100%); }
 /* Телефон: Божества стоят целиком над знаком и словами, ни знак, ни текст Их не закрывают */
 @media (max-aspect-ratio: 4/5) {
@@ -129,12 +129,12 @@
 .mds-eyebrow { font-family: var(--font-text); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); font-weight: 600; text-wrap: balance; color: var(--mds-gold-a); }
 .mds-hero h1 {
   margin: 14px 0 0; font-family: var(--font-display); font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); font-weight: 600; color: var(--mds-ink);
-  text-wrap: balance; animation: mds-rise 1.2s 0.15s var(--mds-ease) both;
+  text-wrap: balance; animation: mds-rise 0.9s 0.06s var(--mds-ease) both;
 }
-.mds-hero .mds-eyebrow { animation: mds-rise 1.1s 0.05s var(--mds-ease) both; }
+.mds-hero .mds-eyebrow { animation: mds-rise 0.9s var(--mds-ease) both; }
 .mds-hero-lead {
   margin: 22px auto 0; max-width: 31em; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); font-weight: 400; color: rgba(245, 245, 247, 0.82);
-  text-wrap: balance; animation: mds-rise 1.2s 0.3s var(--mds-ease) both;
+  text-wrap: balance; animation: mds-rise 0.9s 0.14s var(--mds-ease) both;
 }
 
 /* ── сцены ── */
@@ -256,7 +256,7 @@
 .mds-film { position: relative; max-width: var(--column); margin: 0 auto; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--mds-card); }
 .mds-film iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .mds-film button { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: none; cursor: pointer; background: none; }
-.mds-film img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--mds-ease); }
+.mds-film img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s cubic-bezier(0, 0, 0.5, 1); }
 @media (hover: hover) { .mds-film button:hover img { transform: scale(1.03); } }
 /* кнопка в углу, а не посередине: в центре кадра — лик, закрывать его нельзя */
 .mds-film-play { position: absolute; right: clamp(14px, 2vw, 24px); bottom: clamp(14px, 2vw, 24px); display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; padding-left: 3px;
@@ -294,7 +294,7 @@
 
 
 /* ── слоган: имя храма — строкой, слово «Беспрецедентно» — во всю ширину кадра ── */
-.mds-hero-slogan { margin: 6px calc(-1 * var(--mds-gutter) + 14px) 0; font-family: var(--font-display); font-size: var(--t-slogan); line-height: var(--l-slogan); letter-spacing: var(--k-slogan); font-weight: 600; white-space: nowrap; color: var(--mds-ink); animation: mds-rise 1.2s 0.22s var(--mds-ease) both; }
+.mds-hero-slogan { margin: 6px calc(-1 * var(--mds-gutter) + 14px) 0; font-family: var(--font-display); font-size: var(--t-slogan); line-height: var(--l-slogan); letter-spacing: var(--k-slogan); font-weight: 600; white-space: nowrap; color: var(--mds-ink); animation: mds-rise 0.9s 0.1s var(--mds-ease) both; }
 .mds-hero-slogan + .mds-hero-lead { margin-top: 18px; }
 @media (min-width: 1069px) { .mds-hero .mds-hero-lead { max-width: 44em; margin-top: 12px; } .mds-hero .mds-hero-copy { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(44px, 7svh, 84px)); } }   /* лотос знака не заходит на Божеств в середине снимка */
 
@@ -320,7 +320,7 @@
 /* дорога странствующего храма */
 .mds-road { list-style: none; display: grid; gap: 44px; margin: clamp(36px, 5vw, 64px) 0 0; padding: 0; }
 .mds-road button { position: relative; display: block; width: 100%; max-width: none; aspect-ratio: var(--ar, 0.5625); padding: 0; border: none; cursor: pointer; overflow: hidden; border-radius: var(--radius); background: var(--mds-card); }
-.mds-road img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--mds-ease); }
+.mds-road img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s cubic-bezier(0, 0, 0.5, 1); }
 @media (hover: hover) { .mds-road button:hover img { transform: scale(1.03); } }
 .mds-road h3 { margin: 18px 0 0; font-family: var(--font-display); font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; color: var(--mds-ink); }
 .mds-road-when { margin-top: 4px; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); font-weight: 400; color: var(--mds-gold-a); }
@@ -358,7 +358,8 @@
 .mds-sound { max-width: 734px; margin-top: clamp(16px, 2vw, 22px); }
 
 /* ── просмотр во весь экран ── */
-.mds-view { position: fixed; inset: 0; z-index: 120; display: flex; flex-direction: column; outline: none; color-scheme: dark; background: rgb(0, 0, 0); color: rgb(245, 245, 247); font-family: var(--font-text); animation: mds-hero-in 0.2s var(--ease-ios) both; }
+.mds-view { position: fixed; inset: 0; z-index: 120; display: flex; flex-direction: column; outline: none; color-scheme: dark; background: rgb(0, 0, 0); color: rgb(245, 245, 247); font-family: var(--font-text); animation: mds-hero-in 0.3s var(--apple-ease) both; }
+.mds-view.bye { animation: mds-view-out 0.24s var(--apple-ease) both; } @keyframes mds-view-out { to { opacity: 0; } }
 .mds-view * { box-sizing: border-box; }
 .mds-view-bar { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: calc(env(safe-area-inset-top, 0px) + 8px) 12px 8px; }
 .mds-view-count { padding-right: 6px; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); font-variant-numeric: tabular-nums; color: rgb(161, 161, 166); }
@@ -418,14 +419,6 @@
 .mds-lines span { opacity: 0.36; transition: opacity 0.7s var(--mds-ease); } .mds-lines :is(.on, .past), .mds-calm .mds-lines span { opacity: 1; }
 
 /* путь: лиана бхакти тянется к сиянию; под ней — имя ступени и её признаки, последние две стоят уже в свете */
-/* остановки прокрутки: взмах кончается на ближайшей ступени, а не проносится мимо неё; остальная страница листается свободно */
-.mds:has(.mds-stop):not(.mds-calm, .mds-mouse) { scroll-snap-type: y proximity; }
-/* На touch-экране вертикальный snap уводил палец к далёкой ступени и задерживал появление блока.
-   Сцены по-прежнему следуют своей прокрутке, горизонтальные галереи не меняются. */
-@media (max-width: 734px), (pointer: coarse) {
-  .mds:has(.mds-stop):not(.mds-calm, .mds-mouse) { scroll-snap-type: none; }
-}
-.mds-stop { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; scroll-snap-align: start; scroll-snap-stop: always; }
 .mds-way .mds-canvas-full { z-index: 0; }
 .mds-way-vine { position: absolute; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + clamp(66px, 10svh, 96px)); padding: 0 var(--mds-gutter); justify-items: center; text-align: center; }
 .mds-way-vine p { max-width: 22em; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: rgb(244, 222, 160); text-wrap: balance; }
@@ -627,7 +620,7 @@
 .mds-cast ul { display: flex; gap: 14px; margin: 0; padding: 0 var(--edge) 4px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: var(--edge); scrollbar-width: none; } .mds-cast ul::-webkit-scrollbar { display: none; }
 .mds-cast li { flex: 0 0 min(66vw, 372px); scroll-snap-align: start; }
 .mds-cast li button { display: block; width: 100%; padding: 0; border: none; background: none; cursor: pointer; text-align: left; color: var(--mds-ink); border-radius: var(--radius); }
-.mds-cast li i { display: block; overflow: hidden; border-radius: var(--radius); aspect-ratio: 744 / 784; background: rgb(28, 14, 22); transform: translateZ(0); } .mds-cast li img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--mds-ease); }
+.mds-cast li i { display: block; overflow: hidden; border-radius: var(--radius); aspect-ratio: 744 / 784; background: rgb(28, 14, 22); transform: translateZ(0); } .mds-cast li img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s cubic-bezier(0, 0, 0.5, 1); }
 .mds-cast li strong { display: block; margin: 18px 4px 0; font-family: var(--font-display); font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); font-weight: 600; text-wrap: balance; } .mds-cast li span { display: block; margin: 6px 4px 0; font-family: var(--font-text); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); font-weight: 400; color: rgba(245, 245, 247, 0.62); text-wrap: balance; }
 .mds-cast-ways { display: flex; justify-content: flex-end; gap: 12px; margin-top: 22px; padding: 0 var(--edge); }
 @media (hover: hover) { .mds-cast li button:hover img { transform: scale(1.035); } }
@@ -825,7 +818,7 @@
 /* ════ рассказ о Шриле Прабхупаде и плоды семени (life.tsx) ════ */
 .mds-story .mds-stage { display: grid; } .mds-story-in { position: relative; z-index: 2; align-self: center; display: grid; gap: clamp(20px, 3.2svh, 36px); width: 100%; box-sizing: border-box; padding: calc(env(safe-area-inset-top, 0px) + 62px) var(--mds-gutter) calc(env(safe-area-inset-bottom, 0px) + 28px); }
 .mds-story-pic { position: relative; width: min(100%, calc(42svh * var(--ar))); aspect-ratio: var(--ar); margin: 0 auto; }
-.mds-story-pic > div { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transition: opacity 0.9s var(--mds-ease); } .mds-story-pic > div.on { opacity: 1; }
+.mds-story-pic > div { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transition: opacity 0.9s cubic-bezier(0.45, 0, 0.55, 1); } .mds-story-pic > div.on { opacity: 1; }
 .mds-story-pic img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: var(--radius); } .mds-story-pic.same img { width: 100%; height: 100%; object-fit: cover; }
 .mds-story blockquote { max-width: 26em; margin: 0; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--mds-ink); text-wrap: balance; } .mds-story blockquote.own { font-family: var(--font-display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); text-wrap: balance; }
 @media (min-width: 1069px) { .mds-story-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(40px, 5vw, 96px); max-width: 1360px; margin: 0 auto; padding-left: 48px; padding-right: 48px; } .mds-story-pic { width: min(100%, 480px); justify-self: center; } .mds-story .mds-steps { align-items: center; } }
@@ -977,7 +970,7 @@
 /* дела учеников Шрилы Прабхупады: снимок от края до края, под ним одно дело */
 .mds-deeds .mds-stage { background: rgb(0, 0, 0); }
 .mds-deeds-pic { position: absolute; z-index: 1; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + var(--bar)); height: 60svh; }
-.mds-deeds-pic > div { position: absolute; inset: 0; opacity: 0; transition: opacity 0.7s var(--mds-ease); } .mds-deeds-pic > div.on { opacity: 1; }
+.mds-deeds-pic > div { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s cubic-bezier(0.45, 0, 0.55, 1); } .mds-deeds-pic > div.on { opacity: 1; }
 .mds-deeds-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .mds-deeds-pic::after { content: ""; position: absolute; inset: auto 0 -1px; height: 34%; background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgb(0, 0, 0)); }
 .mds-deeds .mds-steps { position: absolute; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + var(--bar) + 58svh); padding: 0 var(--mds-gutter); }
@@ -1072,7 +1065,7 @@
 .mds-sheet li em { display: block; font-style: normal; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--mds-ink-2); font-variant-numeric: tabular-nums; } .mds-sheet li span + span { margin-top: 6px; }
 @media (min-width: 1069px) { .mds-tide .roll ol { height: 124px; } .mds .mds-tide :is(.roll, ul:not(.many)) .yrs { margin-top: 6px; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); } .mds-tide ul.many { gap: 22px 32px; } .mds-tide ul.many li { line-height: var(--l-sub2); } }
 /* листок поверх страницы: полный список */
-.mds-sheet { width: min(100vw, 680px); max-width: none; max-height: min(86svh, 900px); margin: auto auto 0; padding: 0; border: none; border-radius: var(--radius) var(--radius) 0 0; background: rgb(29, 29, 31); color: var(--mds-ink); overflow: auto; overscroll-behavior: contain; } .mds-sheet::backdrop { background: rgba(0, 0, 0, 0.6); } .mds-sheet[open] { animation: mds-sheet 0.42s var(--mds-ease); } @keyframes mds-sheet { from { transform: translateY(60px); opacity: 0; } }
+.mds-sheet { width: min(100vw, 680px); max-width: none; max-height: min(86svh, 900px); margin: auto auto 0; padding: 0; border: none; border-radius: var(--radius) var(--radius) 0 0; background: rgb(29, 29, 31); color: var(--mds-ink); overflow: auto; overscroll-behavior: contain; } .mds-sheet::backdrop { background: rgba(0, 0, 0, 0.6); } .mds-sheet[open] { animation: mds-sheet 0.42s var(--mds-ease); } .mds-sheet[open]::backdrop { animation: mds-hero-in 0.32s var(--apple-ease); } @keyframes mds-sheet { from { transform: translateY(60px); opacity: 0; } } .mds-sheet[open].bye { animation: mds-sheet-out 0.24s var(--apple-ease) both; } .mds-sheet[open].bye::backdrop { animation: mds-view-out 0.24s var(--apple-ease) both; } @keyframes mds-sheet-out { to { transform: translateY(40px); opacity: 0; } }
 .mds-sheet > div { padding: 0 var(--mds-gutter) calc(env(safe-area-inset-bottom, 0px) + 40px); } .mds-sheet header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 18px 0 14px; background: rgb(29, 29, 31); } .mds-sheet h2 { margin: 0; font-family: var(--font-display); font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); font-weight: 600; } .mds-sheet header button { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -8px; border: none; border-radius: 50%; background: rgba(255, 255, 255, 0.1); color: var(--mds-ink); cursor: pointer; }
 .mds-sheet ol { margin: 0 0 24px; padding: 0; list-style: none; } .mds-sheet li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, 0.1); } .mds-sheet li > i { padding-top: 3px; font-style: normal; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--mds-ink-2); font-variant-numeric: tabular-nums; } .mds-sheet small { display: block; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); } .mds-sheet b { display: block; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 600; } .mds-sheet li span { display: block; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--mds-ink-2); }
 @media (min-width: 735px) { .mds-sheet { margin: auto; border-radius: var(--radius); } .mds-sheet > div { padding: 0 40px 40px; } }

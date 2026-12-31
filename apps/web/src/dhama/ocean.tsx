@@ -6,6 +6,7 @@
  * высоты, а беспрецедентная выходит за края экрана и не опускается: она идёт сейчас. Вода и волна сняты заранее с настоящим светом
  * (worlds/ocean-*.webp и ленты reels), видеопроцессор раскрывает нужный кадр. Полный список из «Введения» открывается касанием.
  */
+import { bye } from "./bye";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Canvas, Pin, calm, progress, type Draw } from "./stage";
 import { REELS } from "./tape";
@@ -184,8 +185,8 @@ const Years = ({ x }: { x: string }) => { const y = yearsOf(x); return y ? <smal
 function Whole({ s, source, onClose }: { s: Tide["whole"]; source: (x: string) => ReactNode; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null); useEffect(() => { const d = ref.current; if (d && !d.open) d.showModal(); return () => d?.close(); }, []);
   return (
-    <dialog ref={ref} className="mds-sheet" aria-label={typo(s.title)} onClose={onClose} onClick={(e: { target: unknown }) => { if (e.target === ref.current) ref.current?.close(); }}>
-      <div><header><h2>{typo(s.title)}</h2><button type="button" aria-label={t("Закрыть")} onClick={() => ref.current?.close()}><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button></header>
+    <dialog ref={ref} className="mds-sheet" aria-label={typo(s.title)} onClose={onClose} onClick={(e: { target: unknown }) => { if (e.target === ref.current) bye(ref.current); }} onCancel={(e: { preventDefault: () => void }) => { e.preventDefault(); bye(ref.current); }}>
+      <div><header><h2>{typo(s.title)}</h2><button type="button" aria-label={t("Закрыть")} onClick={() => bye(ref.current)}><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button></header>
         <ol>{s.names.map((x, k) => { const m = x.match(/^(.+?) (\(.+\))$/); return <li key={k}><i>{k + 1}</i><div>{s.marks[k] && <small className="mds-gold">{typo(s.marks[k])}</small>}<b>{typo(m ? m[1] : x)}</b>{m && <span>{typo(m[2])}</span>}{linkYears(k, s.full?.[k]).map(([a, y], j) => <span key={j}>{a && typo(a)}{y && <em>{y}</em>}</span>)}</div></li>; })}</ol>
         {source(s.sign)}</div>
     </dialog>

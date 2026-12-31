@@ -23,11 +23,12 @@ export function authorPage(l: Lang, css: string, js: string) {
     return `<li id="person-${x.id}"><h3 class="t-sub">${profile ? `<a class="person-ref" href="${profile}">${txt(x.text)}</a>` : personText(txt(x.text),l)}</h3><p>${personText(txt(story.text),l)}</p>${link(x.id === "dhanurdhara" ? visit : "#y" + year, String(year))}</li>`;
   }).join("");
   const years = (data.years as { id: number | string; to?: number; label?: Record<Lang, string>; text: Record<Lang, string>; also?: Record<Lang, string>[] }[]).map(x => {
-    const refs: Record<string, string> = { 2007: "#person-audarya", 2008: channel + "/678", 2009: "#person-guru", 2010: "#person-pavana", 2011: "#book-2011", 2014: "#book-2014", 2016: "#notes", 2017: channel + "/646", 2019: "#person-ananda", 2025: visit };
+    const refs: Record<string, string> = { 2007: "#person-audarya", 2008: channel + "/678", 2009: "#person-guru", 2010: "#person-pavana", 2011: "#book-2011", 2014: "#book-2014", 2016: "#notes", 2017: channel + "/646", 2019: "#person-ananda", 2025: visit, 2026: channel + "/1027" };
+    const ref = x.to ? "" : refs[x.id];
     const when = x.label ? txt(x.label) : x.to ? `${x.id}–${x.to}` : String(x.id);
     // Без источника на странице год стоит словом, не ссылкой.
-    const head = refs[x.id] ? `<a class="t-title2" href="${refs[x.id]}">${when}<span aria-hidden="true"> ›</span></a>` : `<strong class="t-title2">${when}</strong>`;
-    return `<li id="y${x.id}">${head}<div>${[x.text, ...(x.also ?? [])].map(e => `<p>${personText(txt(e),l)}</p>`).join("")}</div></li>`;
+    const head = ref ? `<a class="t-title2" href="${ref}">${when}<span aria-hidden="true"> ›</span></a>` : `<strong class="t-title2">${when}</strong>`;
+    return `<li id="y${x.id}${x.to ? "-" + x.to : ""}">${head}<div>${[x.text, ...(x.also ?? [])].map(e => `<p>${personText(txt(e),l)}</p>`).join("")}</div></li>`;
   }).join("");
   const notes = l === "ru" ? articles.map(x => {
     const day = new Date(x.date+"T00:00:00Z").toLocaleDateString("ru",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});

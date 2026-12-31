@@ -21,12 +21,14 @@ const STOPS: Stop[] = [
   { src: egg, pad: 1.16, size: 0.98, air: "150,130,220" }, { src: river, pad: 1, size: 2.05, air: "255,214,160" }, { src: light, pad: 1, size: 2.1, air: "255,200,130" }, { src: shiva, pad: 1.32, size: 1, air: "130,180,255" }, { src: vaikuntha, pad: 1.32, size: 1.04, air: "255,196,110" }, { src: ayodhya, pad: 1.32, size: 1, air: "255,206,130" }, { src: dvaraka, pad: 1.32, size: 1, air: "110,176,255" }, { src: goloka, pad: 1.32, size: 1.06, air: "255,160,170" },
 ];
 export const WORLDS = { upper: satya, middle: earth, lower };
-const got = new Map<string, HTMLCanvasElement | null>();
+const got = new Map<string, HTMLCanvasElement | null>(); let turn: Promise<unknown> = Promise.resolve();
 /** Картинка мира: просится один раз и сразу ложится на холст нужной величины, на телефоне меньшей: память занимает только то,
  *  что видно. Пока её нет, на её месте ровное сияние. */
 export function plate(src: string) {
   const x = got.get(src); if (x !== undefined) return x; got.set(src, null); if (typeof Image === "undefined") return null; const im = new Image(); im.decoding = "async";
-  im.onload = () => { const n = window.innerWidth >= 735 ? im.naturalWidth : 640, c = easel(); c.width = c.height = n; const g = c.getContext("2d"); if (!g) return; g.imageSmoothingQuality = "high"; g.drawImage(im, 0, 0, n, n); im.onerror = null; im.src = ""; got.set(src, c); window.dispatchEvent(new Event("mds-flora")); }; im.onerror = () => { if (!got.get(src)) got.delete(src); }; im.src = src; return null;
+  const lay = () => { const n = window.innerWidth >= 735 ? im.naturalWidth : 640, c = easel(); c.width = c.height = n; const g = c.getContext("2d"); if (!g) return; g.imageSmoothingQuality = "medium"; g.drawImage(im, 0, 0, n, n); im.onerror = null; im.src = ""; got.set(src, c); window.dispatchEvent(new Event("mds-flora")); };
+  // снимок сперва разбирается в стороне, и миры ложатся на холсты по одному: иначе вход в сцену стоял до 0,17 с (замер 31.12.2026)
+  im.onload = () => { turn = turn.then(() => im.decode().catch(() => { /* ляжет как есть */ })).then(() => { if (got.get(src) === null) lay(); return new Promise((ok) => { setTimeout(ok, 40); }); }); }; im.onerror = () => { if (!got.get(src)) got.delete(src); }; im.src = src; return null;
 }
 /** Миры, которые уже позади, отдают память; понадобятся снова — придут из запаса браузера. */
 export const dropPlates = () => { for (const [k, c] of got) if (c) { c.width = c.height = 1; got.delete(k); } };
