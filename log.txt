@@ -1,0 +1,26 @@
+
+══ /ru/gauranga-book 390 · экранов 6.1 · находок 1 · 14 с
+  предлог в конце строки: 1
+    about > P ×1 | соскользнут оттуда, и никто не / сможет удержать их. Неважно
+
+══ /s-class 390 · экранов 3.0 · находок 0 · 7 с
+
+══ /ru/prabhupada-books 390 · экранов 8.8 · находок 0 · 19 с
+
+══ /acharya-books 390 · экранов 19.7 · находок 24 · 25 с
+  пустота: 24
+    после « > IMG» ×1 | 357 точек, дальше «Vijana‑grāma» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «1863» ×2 | 382 точек, дальше «Sannyāsī» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «1871» ×2 | 341 точек, дальше «Sāragrāhī Vaiṣṇava» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри ]
+    после «1874» ×1 | 350 точек, дальше «Śrī Kṛṣṇa‑saṁhitā» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «in Sanskrit and Bengali» ×4 | 396 точек, дальше «Kalyāṇa‑kalpataru» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «64 bhajans» ×1 | 382 точек, дальше «Prema‑pradīpa» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «10 chapters» ×1 | 309 точек, дальше «Śrī Āmnāya‑sūtram» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «18 chapters» ×1 | 368 точек, дальше «Śrī Navadvīpa-dhāma-māhātmya, Pramāṇa‑khaṇḍa» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «5 chapters» ×1 | 382 точек, дальше «Śrī Harināma» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «1892» ×1 | 300 точек, дальше «Śrīman Mahāprabhura Śikṣā» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «12 chapters» ×1 | 368 точек, дальше «Tattva‑viveka (Śrī Saccidānandānubhūtiḥ)» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «2 chapters» ×1 | 382 точек, дальше «Śokaśātana» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «13 chapters» ×1 | 382 точек, дальше «Śaraṇāgati» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «50 bhajans» ×1 | 382 точек, дальше «Gītāvalī» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    … ещё 10
