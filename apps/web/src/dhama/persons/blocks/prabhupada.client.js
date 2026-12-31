@@ -84,10 +84,10 @@
  function show({places,dates,own,rows}){
   const photos=rows.map(r=>{
    const [code,l,d,h,bb]=r.split(" "), loc=places[l], date=dates[d], year=/^19\d\d($|-\d\d(-\d\d)?)?$/.test(date)?date.slice(0,4):"";
-   const meta=own[code],vm=h&&h!=="-",file=code+".JPG",tail=vm?h[0]+"/"+h+"/"+file:"";
+   const meta=own[code],vm=h&&h!=="-",file=code+".JPG";
    const source=meta?meta[0]:vm?"https://vanimedia.org/wiki/File:"+file:bb?"https://www.images.bbtmedia.com/node/"+bb:"https://krishna.com/srila-prabhupada/photo-archive/sp-"+code.slice(0,2).toLowerCase()+code.slice(2,4).padStart(3,"0")+"/";
-   const preview=meta?"/images/sp-archive/"+code+".webp":vm?"https://vanimedia.org/w/images/thumb/"+tail+"/200px-"+file:"";
-   const full=meta?meta[1]:vm?"https://vanimedia.org/w/images/"+tail:"";
+   const preview=meta?"/images/sp-archive/"+code+".webp":"";
+   const full=preview;
    const name=[loc,date||u[10],code].filter(Boolean).join(" · ");
    return {code,loc,date,year,source,preview,full,name,meta};
   });
@@ -108,7 +108,7 @@
    img.loading=big?"eager":"lazy";img.decoding="async";
    img.onerror=()=>{if(img.getAttribute("src")!==x.preview){img.src=x.preview;return}
     img.replaceWith(el("span",u[14],"sp-note"))};
-   img.src=(big||(!x.meta&&!navigator.connection?.saveData))?x.full:x.preview;return img;
+   img.src=big?x.full:x.preview;return img;
   }
   function step(dir){
    let j=pos+dir;while(selected[j]&&!selected[j].preview)j+=dir;
