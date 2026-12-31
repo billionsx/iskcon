@@ -1,0 +1,31 @@
+
+══ /ru/ramananda-ray 1440 · экранов 19.0 · находок 9 · 34 с
+  страница шире экрана: 1
+     ×1 | 1572 при 1440
+  за краем экрана: 5
+    b-pl-ties > B ×2 | Шрила Бхавананда Рай
+    b-pl-ties > P ×1 | «царь любезно согласился освободить меня от ми
+    b-pl-ties > SPAN ×1 | глава 11
+    b-pl-two > SPAN ×1 | Радха Кришна Лила
+    b-pl-two > B ×1 | Вишакха
+  обрезано: 2
+    b-pl-two > SPAN ×1 | Радха Кришна Лила
+    b-pl-two > B ×1 | Вишакха
+  предлог в конце строки: 1
+    b-pl-wave > tale ×1 | Госвами рассказал её в / «Шри Чайтанья-чаритамрите».
+
+══ /ramananda-ray 1440 · экранов 18.4 · находок 10 · 31 с
+  страница шире экрана: 1
+     ×1 | 1555 при 1440
+  за краем экрана: 5
+    b-pl-ties > B ×1 | Śrīla Bhavānanda Rāya
+    b-pl-ties > P ×1 | “your five sons appeared as the five Pāṇḍavas”
+    b-pl-ties > SPAN ×2 | Text 132
+    b-pl-two > SPAN ×1 | Pastimes of Rādhā and Kṛṣṇa
+    b-pl-two > B ×1 | Viśākhā
+  нет поля у края: 2
+    b-pl-ties > B ×1 | King Pratāparudra
+    b-pl-ties > P ×1 | “the King was pleased to relieve me of these m
+  обрезано: 2
+    b-pl-two > SPAN ×1 | Pastimes of Rādhā and Kṛṣṇa
+    b-pl-two > B ×1 | Viśākhā
