@@ -79,7 +79,7 @@ export interface Menu {
 const tongues = (m: Menu): [Lang, string][] => (m.tongues ? ALL_LANGS.filter((x) => m.tongues![x]) : tonguesOf(m.here)).map((x) => [x, m.tongues?.[x] ?? siteAt(x, m.here)]);
 /** Открыта ли страница или раздел на языке меню: ссылка на страницу, которой на нём ещё нет, не ставится. */
 const has = (l: Lang) => (x: { slug: string }) => isOpen(isMore(l) ? "en" : l, x.slug);
-const SHOWN = (l: Lang) => SECTIONS.filter(has(l)), pagesIn = (l: Lang, id: string) => pagesOf(id).filter(has(l)), PAGES = (l: Lang) => SITE_PAGES.filter(has(l)), ORDER = (l: Lang) => SITE_ORDER.filter(has(l));
+const SHOWN = (l: Lang) => SECTIONS.filter(has(l)), pagesIn = (l: Lang, id: string) => pagesOf(id).filter(has(l)), PAGES = (l: Lang) => SITE_PAGES.filter(x => !x.slug.startsWith("dasa/") && has(l)(x)), ORDER = (l: Lang) => SITE_ORDER.filter(has(l));
 const a = (x: Link, cls = "") => `<a${cls ? ` class="${cls}"` : ""} href="${esc(x.href)}"${x.to === undefined ? "" : ` data-to="${esc(x.to)}" data-hash="${esc(x.hash ?? "")}"`}>${glue(x.label)}</a>`;
 const place = (l: Lang, slug: string, label: string, hash = ""): Link => ({ label, href: at(l, slug, hash), to: slug, hash });
 /** Ссылка на страницу сайта: внутри презентации она меняется без перезагрузки. */

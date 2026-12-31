@@ -1,0 +1,155 @@
+{
+  "name": "Gaurāṅga Nāma dāsa",
+  "lead": "自从初遇奎师那，dāsa 才渐渐分清了真正的自己和那些他一生都在扮演、一直以为就是自己的角色。",
+  "nav": [
+    {
+      "id": "years",
+      "text": "年表"
+    },
+    {
+      "id": "notes",
+      "text": "随笔"
+    },
+    {
+      "id": "books",
+      "text": "著作"
+    },
+    {
+      "id": "people",
+      "text": "毗湿奴奉献者"
+    }
+  ],
+  "more": "玛哈巴瓦圣地的故事",
+  "channel": "在 Telegram 上阅读全部随笔",
+  "years": [
+    {
+      "id": 2008,
+      "text": "dāsa 第一次参加 Bhakti Saṅgama。至今令他难忘的，是 H.G. Sarvātmā Prabhu 在叶夫帕托里亚领唱的圣名。"
+    },
+    {
+      "id": 2009,
+      "text": "dāsa 第一次听到高朗伽·玛哈帕布的圣名，是从他的灵性导师 H.H. Bhakti Vijñāna Gosvāmī Mahārāja 口中。"
+    },
+    {
+      "id": 2010,
+      "text": "蒙灵性导师和同门师兄 H.G. Pāvana Prabhu 的慈悲，dāsa 得以与奎师那相遇。H.G. Pāvana Prabhu 也是他在独身修行院的导师。"
+    },
+    {
+      "id": 2011,
+      "text": "灵性导师的讲课和他读过的书，促成了《GAURANGA！从自私走向纯粹的爱》一书的诞生。"
+    },
+    {
+      "id": 2014,
+      "text": "在探究绝对真理（tattva）的过程中，dāsa 写成了《内在营销》。同年，H.G. Vāmana Prabhu 将奎师那的神像交给了他。"
+    },
+    {
+      "id": 2016,
+      "text": "温达文与高朗伽的逍遥时光在他心中融为一体。玛哈巴瓦圣地的梦想就这样萌生了。"
+    },
+    {
+      "id": 2017,
+      "text": "六月，圣圣茹阿妲与夏玛孙达拉的神像来到 dāsa 身边。"
+    },
+    {
+      "id": 2019,
+      "text": "在哥瓦尔丹山脚下，H.H. Bhakti Vijñāna Gosvāmī Mahārāja 和 H.H. Ānanda Vardhana Svāmī Mahārāja 第一次见到了玛哈巴瓦圣地。"
+    },
+    {
+      "id": 2025,
+      "text": "3月31日，H.H. Dhanurdhara Svāmī 发表了一篇文章，记述他探访玛哈巴瓦圣地的经历和与 dāsa 的交谈。"
+    }
+  ],
+  "notes": [
+    {
+      "id": "2016-09-28/612",
+      "text": "我心中奎师那的泪水"
+    },
+    {
+      "id": "2016-10-28/618",
+      "text": "温达文鲜活的模样"
+    },
+    {
+      "id": "2017-05-17/635",
+      "text": "有生命的祭坛"
+    },
+    {
+      "id": "2017-06-15/646",
+      "text": "圣地中鲜活的巴瓦（bhāva）"
+    },
+    {
+      "id": "2017-06-16/681",
+      "text": "为奎师那的形貌而赞叹"
+    },
+    {
+      "id": "2018-11-13/557",
+      "text": "一杯水也能滋养巴瓦（bhāva）"
+    },
+    {
+      "id": "2021-07-20/708",
+      "text": "什么也填不满的思念"
+    }
+  ],
+  "books": [
+    {
+      "id": 2011,
+      "text": "GAURANGA！从自私走向纯粹的爱"
+    },
+    {
+      "id": 2014,
+      "text": "内在营销"
+    }
+  ],
+  "heart": "唯有至尊人格神圣奎师那常住于灵魂的心中，从不离弃它。",
+  "people": [
+    {
+      "id": "guru",
+      "text": "H.H. Bhakti Vijñāna Gosvāmī Mahārāja"
+    },
+    {
+      "id": "pavana",
+      "text": "H.G. Pāvana Prabhu"
+    },
+    {
+      "id": "vamana",
+      "text": "H.G. Vāmana Prabhu"
+    },
+    {
+      "id": "sulocana",
+      "text": "H.G. Sulocana Prabhu"
+    },
+    {
+      "id": "ananda",
+      "text": "H.H. Ānanda Vardhana Svāmī Mahārāja"
+    },
+    {
+      "id": "dhanurdhara",
+      "text": "H.H. Dhanurdhara Svāmī"
+    }
+  ],
+  "company": [
+    {
+      "id": "guru",
+      "text": "dāsa 的灵性导师。2014年，他指引 dāsa 前往茹阿妲昆达湖畔。"
+    },
+    {
+      "id": "pavana",
+      "text": "同门师兄，也是他在独身修行院的导师。"
+    },
+    {
+      "id": "vamana",
+      "text": "两人曾在修行院一同服务。"
+    },
+    {
+      "id": "sulocana",
+      "text": "在温达文，dāsa 常与他长谈。从他身上，dāsa 看到了何谓 ruci，那份对奎师那发自内心的喜爱。"
+    },
+    {
+      "id": "ananda",
+      "text": "遵照灵性导师的指引，dāsa 在茹阿妲昆达湖畔与他相见。这次相遇决定了 dāsa 此后的人生方向。"
+    },
+    {
+      "id": "dhanurdhara",
+      "text": "2025年3月31日发表的玛哈巴瓦圣地回忆录。"
+    }
+  ]
+}

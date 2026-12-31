@@ -45,6 +45,8 @@ function subject(path: string, l: Lang, s: Seen): Ld | null {
     const h = hit.head, names = [...new Set(Object.values(h.name).concat(Object.values(h.short)))].filter((x) => x !== h.name[hit.lang]);
     return { "@type": sitePage(h.slug)?.under === "lineage" ? "Person" : "Thing", name: h.name[hit.lang], alternateName: names, image: s.image, url: abs(path), description: s.about };
   }
+  if (path === join(l, "/dasa")) return { "@type": "Person", name: "dāsa", url: abs(path), description: s.about };
+  if (path.startsWith(join(l, "/dasa/")) && bookAt(path)?.page) return { "@type": "Article", author: person("dāsa"), url: abs(path), description: s.about };
   const book = bookAt(path); if (book?.page) {
     const at = canonicalUrl(`${bookFiles(book.lang!)}/GAURANGA`);
     return { "@type": "Book", "@id": abs(join(l, "/gauranga-book")) + "#book", name: BOOK_NAME[book.lang!], author: person("dāsa"), inLanguage: LANGS[l].tag, bookFormat: "https://schema.org/EBook", isAccessibleForFree: true, image: s.image, url: abs(join(l, "/gauranga-book")), encoding: [["epub", "application/epub+zip"], ["pdf", "application/pdf"]].map(([x, t]) => ({ "@type": "MediaObject", contentUrl: `${at}.${x}`, encodingFormat: t })) };
