@@ -1,0 +1,26 @@
+/* Свои сцены страницы Шрилы Рамананды Рая (ramananda-raya.ts). Размеры букв и отступы: ../../standard.css. */
+/* ── беседа: ответ и слово Господа, ступень за ступенью ── */
+.rr-ladder { list-style: none; margin: 56px auto 0; padding: 0; max-width: 1060px; }
+.rr-ladder li { display: grid; gap: 20px; padding: 32px 0; border-top: .5px solid var(--line); }
+.rr-n { font-family: var(--text); font-weight: 600; font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.rr-ladder .verse p { max-width: none; text-wrap: pretty; }
+.rr-reply .tale { text-wrap: pretty; }
+@media (min-width: 735px) and (max-width: 1068px) { .rr-ladder { max-width: 620px; } }
+@media (min-width: 1069px) { .rr-ladder li { grid-template-columns: 28px 1fr 1fr; gap: clamp(24px, 5vw, 72px); padding: 44px 0; } }
+.rr-top { margin-top: 56px; padding-top: 56px; border-top: .5px solid var(--line); max-width: 1060px; margin-inline: auto; }
+@media (max-width: 1068px) { .rr-top .big { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
+@media (min-width: 735px) { .rr-top .by { margin-inline: auto; } }
+
+/* ── истинный образ: два слова сходятся в одну строку ── */
+.b-rr-form { overflow: clip; }
+.rr-one { font-family: var(--display); font-weight: 600; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); display: grid; justify-items: start; }
+.rr-one span { display: block; white-space: nowrap; }
+@media (min-width: 735px) { .rr-one { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .3em; } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .rr-one { view-timeline: --rr-one; }
+  .rr-one span { animation: rr-in linear both; animation-timeline: --rr-one; animation-range: entry 40% cover 40%; }
+  .rr-one .rr-a { animation-name: rr-left; } .rr-one .rr-b { animation-name: rr-right; } .rr-one .rr-c { animation-range: cover 34% cover 48%; }
+} }
+@keyframes rr-left { from { transform: translate3d(-24vw, 0, 0); opacity: .2; } }
+@keyframes rr-right { from { transform: translate3d(24vw, 0, 0); opacity: .2; } }
+@keyframes rr-in { from { opacity: 0; } }
