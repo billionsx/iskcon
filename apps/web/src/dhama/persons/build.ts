@@ -9,14 +9,15 @@ import { dirname, join } from "node:path";
 import { FILES } from "./blocks";
 import { BLOCKS, set, widthsOf, type Cite, type Ctx, type Episode, type Media, type Persona, type Scene } from "./kit";
 import { HEADS, type Head, type Lang, type Words } from "./heads";
-import { LANGS, LANG_CODES, mediaBase, pathOf, plain } from "./address";
+import { LANG_CODES, mediaBase, pathOf, plain } from "./address";
 import { ORIGIN, ROOTS, ROUTES } from "../../routes";
 import { footBar, globalBar, localBar, nextBar, type Menu } from "../menu/menu";
 import { sitePage } from "../pages";
-import { at as siteAt, langsOf } from "../langs";
+import { hasVisits, placesFor, visitsLabel, verifyJourney } from "./blocks/journey";
+import { langsOf, tonguesOf, tongueOf, isMore, near } from "../langs";
 
 /** Языки, на которых страница открыта: перевод нужен для них, остальные ждут своего часа (../langs.ts, CLOSED). */
-const openOf = (h: { slug: string }): Lang[] => langsOf(h.slug);
+const openOf = (h: { slug: string }): Lang[] => tonguesOf(h.slug) as Lang[];
 const read = <T,>(f: string): T => JSON.parse(readFileSync(f, "utf8")) as T;
 export function load(root: string): Persona[] {
   const editions = read<Record<string, Words>>(join(root, "content/editions.json"));
@@ -67,32 +68,35 @@ export function check(ps: Persona[], repo?: string): string[] {
     if (repo) for (const l of ALL) { const f = shareOf(h, l); if (f.startsWith("/share/") && !existsSync(join(repo, "apps/web/public", f))) bad.push(`${id}: нет снимка для ссылки public${f} (1200×630)`); }
     Object.entries(p.sources).forEach(([k, c]) => { for (const l of ALL) if (!c.key?.[l] || !c.text[l].includes(c.key[l])) bad.push(`${id}.${k}: главные слова стиха не найдены в нём самом («${l}»)`); if (!p.editions[c.edition]) bad.push(`${id}.${k}: не названо издание`); });
   }
+  for (const p of ps) verifyJourney(p);
   return bad;
 }
 
 /** Снимок для ссылки, 1200×630. Английский и русский лежат в хранилище рядом со снимками страницы, остальные в public/share/persons. */
-export const shareOf = (h: Head, l: Lang): string => (l === "en" || l === "ru" ? `${mediaBase(h)}/share-${l}.jpg` : `/share/persons/${h.id}-${l}.jpg`);
+export const shareOf = (h: Head, l: Lang): string => h.localImage ?? (l === "en" || l === "ru" ? `${mediaBase(h)}/share-${l}.jpg` : `/share/persons/${h.id}-${l}.jpg`);
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js: string, own = "", act = ""): string {
-  const h = p.head, u = (k: string) => ui[k][lang], c: Ctx = { p, lang, base: mediaBase(h), ui: u }, ALL = openOf(h), other = ALL.filter((l) => l !== lang), url = ORIGIN + pathOf(h, lang);
+  const h = p.head, u = (k: string) => ui[k][lang], c: Ctx = { p, lang, base: mediaBase(h), ui: u }, ALL = tonguesOf(h.slug) as Lang[], other = ALL.filter((l) => l !== lang), url = ORIGIN + pathOf(h, lang);
   const chapters = p.story.filter((s) => s.chapter), cites = [...new Set(p.story.flatMap(citesOf))], eds = [...new Set(cites.map((k) => p.sources[k].edition))];
   /* одно издание называется один раз: если короткая строка целиком стоит внутри более полной, остаётся полная */
   const all = eds.map((k) => p.editions[k]), books = all.filter((v) => !all.some((x) => x !== v && x[lang].includes(v[lang].replace(/\.$/, ""))));
-  const share = ORIGIN + shareOf(h, lang), home = siteAt(lang), hero = p.media[p.story[0].media!], img = widthsOf(hero).map((x) => `${c.base}/${p.story[0].media}-${x}.webp ${x}w`).join(", ");
-  const t = (k: string) => set(u(k), lang), line = (v: Words) => set(v[lang].replace(/\n/g, " · "), lang);
+  const share = ORIGIN + shareOf(h, lang), home = near(lang, "/"), hero = p.media[p.story[0].media!], img = h.localImage || widthsOf(hero).map((x) => `${c.base}/${p.story[0].media}-${x}.webp ${x}w`).join(", ");
+  const t = (k: string) => isMore(lang) ? esc(u(k)) : set(u(k), lang), line = (v: Words) => set(v[lang].replace(/\n/g, " · "), lang);
   const extra = (s: Scene) => (s.water ? ` data-water="${esc(JSON.stringify(Object.fromEntries(["wide", "tall"].map((k) => { const m = p.media[`${s.water}-${k}`]; return [k, { ...m.cam, map: `${c.base}/${s.water}-${k}.webp` }]; }))))}"` : "");
   /* меню одно на весь сайт: ../menu/ */
   const menu: Menu = { l: lang, here: h.slug, name: h.short[lang], title: h.name[lang], places: chapters.map((s) => ({ label: s.chapter![lang], href: `#${s.id}` })) };
+  if (hasVisits(h.id)) menu.places!.push({ label: visitsLabel(lang), href: "#visit-index" });
+  if (h.status !== "live") menu.tongues = Object.fromEntries(ALL.map(l => [l,pathOf(h,l)+"?preview"]));
   const notes = `<h2>${t("sources")}</h2><ul>${[...new Set(cites.map((k) => line(p.sources[k].ref)))].map((x) => `<li>${x}</li>`).join("")}</ul>${books.map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.notes).map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.media).some((m) => m.drawn) ? `<p>${t("drawn")}</p>` : ""}`;
   return `<!doctype html>
-<html lang="${LANGS[lang].tag}">
+<html lang="${tongueOf(lang).tag}"${String(lang) === "ar" ? ' dir="rtl"' : ""}>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(h.title[lang])}</title><meta name="description" content="${esc(h.description[lang])}">
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="theme-color" content="#000000">
-<link rel="canonical" href="${url}">${ALL.map((l) => `<link rel="alternate" hreflang="${LANGS[l].tag}" href="${ORIGIN}${pathOf(h, l)}">`).join("")}<link rel="alternate" hreflang="x-default" href="${ORIGIN}${pathOf(h, "en")}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Mahābhāva Dhāma"><meta property="og:locale" content="${LANGS[lang].og}">${other.map((l) => `<meta property="og:locale:alternate" content="${LANGS[l].og}">`).join("")}<meta property="og:title" content="${esc(h.name[lang])}"><meta property="og:description" content="${esc(h.description[lang])}"><meta property="og:url" content="${url}"><meta property="og:image" content="${share}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${share}">
+<link rel="canonical" href="${url}">${ALL.map((l) => `<link rel="alternate" hreflang="${tongueOf(l).tag}" href="${ORIGIN}${pathOf(h, l)}">`).join("")}<link rel="alternate" hreflang="x-default" href="${ORIGIN}${pathOf(h, "en")}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mahābhāva Dhāma"><meta property="og:locale" content="${tongueOf(lang).og}">${other.map((l) => `<meta property="og:locale:alternate" content="${tongueOf(l).og}">`).join("")}<meta property="og:title" content="${esc(h.name[lang])}"><meta property="og:description" content="${esc(h.description[lang])}"><meta property="og:url" content="${url}"><meta property="og:image" content="${share}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${share}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" as="image" imagesrcset="${img}" imagesizes="(max-width: 734px) 100vw, 62vw" fetchpriority="high"><link rel="stylesheet" href="${css}">${own ? `<link rel="stylesheet" href="${own}">` : ""}
 </head>
@@ -100,6 +104,7 @@ function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js
 ${globalBar(menu)}${localBar(menu)}
 <main id="top">
 ${p.story.map((s) => `<section id="${s.id}" class="b-${s.block}"${extra(s)}>${BLOCKS[s.block](c, s)}</section>`).join("\n")}
+${placesFor(h.id, lang)}
 </main>
 <div class="end"><div class="end-go"><a class="pill" href="${home}">${t("toHome")}</a><button type="button" class="pill quiet share" data-done="${esc(u("copied"))}">${t("share")}</button></div></div>
 ${nextBar(menu)}${footBar(menu, notes)}
@@ -119,16 +124,17 @@ export function build(root: string, out: string | null, repo?: string): string[]
   const put = (f: string, s: string) => { const to = join(out, f); mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, s); return "/" + f; };
   /* мерка Apple и меню одни на весь сайт: ../standard.css и ../menu/ идут первыми */
   const named = (f: string[], ext: string) => { const s = (ext === "css" ? ["standard.css", "menu/menu.css"] : ["menu/menu.client.js"]).map((x) => readFileSync(join(root, "..", x), "utf8").replace(/^export /gm, "")).join("\n") + "\n" + f.map((x) => readFileSync(join(root, x), "utf8")).join("\n"); return put(`assets/persona-${createHash("sha256").update(s).digest("hex").slice(0, 10)}.${ext}`, s); };
-  const css = named(["persona.css", "works.css"], "css"), js = named(["persona.client.js", "persona.water.js"], "js"), made: string[] = [];
+  const css = named(["persona.css", "works.css", "journey.css"], "css"), js = named(["persona.client.js", "persona.water.js"], "js"), made: string[] = [];
   for (const p of ps) {
+    if (p.head.localImage && repo && !existsSync(join(repo, "apps/web/public", p.head.localImage))) throw Error(p.head.localImage);
     /* свой вид страницы: blocks/<личность>.css грузится только на ней */
     const mine = join(root, "blocks", `${p.head.id}.css`), look = existsSync(mine) ? readFileSync(mine, "utf8") : "", own = look ? put(`assets/persona-${p.head.id}-${createHash("sha256").update(look).digest("hex").slice(0, 10)}.css`, look) : "";
     /* своё движение страницы: blocks/<личность>.client.js, и её данные: FILES в blocks/index.ts */
     const move = join(root, "blocks", `${p.head.id}.client.js`), run = existsSync(move) ? readFileSync(move, "utf8") : "", act = run ? put(`assets/persona-${p.head.id}-${createHash("sha256").update(run).digest("hex").slice(0, 10)}.js`, run) : "";
     for (const [f, x] of FILES[p.head.id]?.(root) ?? []) made.push(put(f, x));
-    for (const l of openOf(p.head)) made.push(put(`persona/${p.head.id}/${l}.html`, page(p, l, ui, css, js, own, act)));
+    for (const l of tonguesOf(p.head.slug) as Lang[]) made.push(put(`persona/${p.head.id}/${l}.html`, page(p, l, ui, css, js, own, act)));
     // та же карточка для приложения
-    made.push(put(`persona/${p.head.id}/data.json`, JSON.stringify({ version: 1, ...p.head, urls: Object.fromEntries(openOf(p.head).map((l) => [l, ORIGIN + pathOf(p.head, l)])), mediaBase: ORIGIN + mediaBase(p.head), story: p.story, sources: p.sources, notes: p.notes, media: Object.fromEntries(Object.entries(p.media).map(([k, m]) => [k, { ...m, files: m.kind === "image" ? widthsOf(m).map((x) => `${k}-${x}.webp`) : m.kind === "data" ? [`${k}.webp`] : m.kind === "video" ? [`${k}.mp4`, `${k}.webp`] : [`${k}.m4a`] }])), series: p.series })));
+    made.push(put(`persona/${p.head.id}/data.json`, JSON.stringify({ version: 1, ...p.head, urls: Object.fromEntries((tonguesOf(p.head.slug) as Lang[]).map((l) => [l, ORIGIN + pathOf(p.head, l)])), mediaBase: ORIGIN + mediaBase(p.head), story: p.story, sources: p.sources, notes: p.notes, media: Object.fromEntries(Object.entries(p.media).map(([k, m]) => [k, { ...m, files: m.kind === "image" ? widthsOf(m).map((x) => `${k}-${x}.webp`) : m.kind === "data" ? [`${k}.webp`] : m.kind === "video" ? [`${k}.mp4`, `${k}.webp`] : [`${k}.m4a`] }])), series: p.series })));
   }
   return made;
 }

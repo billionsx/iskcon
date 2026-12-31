@@ -1,0 +1,462 @@
+[
+ {
+  "id": "intro",
+  "block": "journey",
+  "media": "view",
+  "own": {
+   "credit": {
+    "author": "A Vahanvati",
+    "url": "https://commons.wikimedia.org/wiki/File:Vrindavan_-_India_%2812955794664%29.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "place": "Rādhā-Madana-mohana Temple, Vṛndāvana",
+    "w": 1600,
+    "h": 1068
+   }
+  }
+ },
+ {
+  "id": "life",
+  "block": "journey",
+  "chapter": {
+   "en": "Life",
+   "ru": "Жизнь",
+   "hi": "जीवन",
+   "bn": "জীবন",
+   "es": "Vida",
+   "pt-br": "Vida",
+   "fr": "Vie",
+   "zh-hans": "生平",
+   "zh-hant": "生平",
+   "ja": "生涯",
+   "vi": "Cuộc đời",
+   "ko": "생애",
+   "id": "Kehidupan",
+   "ar": "السيرة"
+  },
+  "own": {
+   "moments": [
+    {
+     "title": {
+      "ru": "Детство в Кхетури",
+      "en": "Childhood in Kheturī",
+      "hi": "खेतुरी में बचपन",
+      "bn": "খেতুরীতে শৈশব",
+      "es": "Infancia en Kheturī",
+      "fr": "L'enfance à Kheturī",
+      "pt-br": "Infância em Kheturī",
+      "zh-hans": "凯图里的童年",
+      "zh-hant": "凱圖里的童年",
+      "id": "Masa kecil di Kheturī",
+      "ja": "ケートゥリーでの幼少期",
+      "ko": "케뚜리에서 보낸 어린 시절",
+      "ar": "الطفولة في خيتوري",
+      "vi": "Tuổi thơ ở Kheturī"
+     },
+     "text": {
+      "ru": "Родился в семье Кришнананды Датты и Нараяни Деви в полнолуние месяца Магха. Брахман Кришнадас рассказывал юному Нароттаму о Гауранге Махапрабху и Его спутниках.",
+      "en": "Born to Kṛṣṇānanda Datta and Nārāyaṇī Devī on the full moon of Māgha. His traditional biography recounts how the young Narottama found his greatest joy in the brāhmaṇa Kṛṣṇadāsa's stories of Caitanya and his companions.",
+      "hi": "माघ पूर्णिमा के दिन कृष्णानंद दत्त और नारायणी देवी के घर जन्म हुआ। पारंपरिक जीवनचरित के अनुसार बालक नरोत्तम को ब्राह्मण कृष्णदास से श्री चैतन्य और उनके पार्षदों की कथाएँ सुनने में सबसे अधिक आनंद मिलता था।",
+      "bn": "মাঘী পূর্ণিমায় কৃষ্ণানন্দ দত্ত ও নারায়ণী দেবীর ঘরে তাঁর জন্ম। প্রাচীন জীবনচরিত অনুসারে, ছোটবেলায় ব্রাহ্মণ কৃষ্ণদাসের মুখে শ্রীচৈতন্য ও তাঁর পার্ষদদের কথা শোনাই ছিল নরোত্তমের সবচেয়ে বড় আনন্দ।",
+      "es": "Nació en la familia de Kṛṣṇānanda Datta y Nārāyaṇī Devī en la luna llena de Māgha. Según su biografía tradicional, su mayor alegría de niño era escuchar al brāhmaṇa Kṛṣṇadāsa contar las historias de Caitanya y sus compañeros.",
+      "fr": "Il naquit de Kṛṣṇānanda Datta et Nārāyaṇī Devī le jour de la pleine lune de Māgha. Selon sa biographie traditionnelle, le jeune Narottama trouvait sa plus grande joie à écouter les récits du brahmane Kṛṣṇadāsa sur Caitanya et ses compagnons.",
+      "pt-br": "Nasceu no dia de lua cheia de Māgha, filho de Kṛṣṇānanda Datta e Nārāyaṇī Devī. Segundo sua biografia tradicional, a maior alegria do jovem Narottama era ouvir do brāhmaṇa Kṛṣṇadāsa as histórias de Caitanya e de seus companheiros.",
+      "zh-hans": "他在摩伽月的满月之日诞生于奎师那南达·达塔和娜拉雅妮·黛维的家中。据传统传记记载，童年的他最爱听婆罗门奎师那达萨讲述采坦亚与其同游者的故事。",
+      "zh-hant": "他在摩伽月的滿月之日誕生於奎師那南達·達塔和娜拉雅妮·黛維的家中。據傳統傳記記載，童年的他最愛聽婆羅門奎師那達薩講述采坦亞與其同遊者的故事。",
+      "id": "Lahir dari pasangan Kṛṣṇānanda Datta dan Nārāyaṇī Devī pada saat purnama Māgha. Menurut riwayat tradisionalnya, kebahagiaan terbesar Narottama kecil adalah mendengarkan kisah Caitanya dan para sahabat-Nya dari brāhmaṇa Kṛṣṇadāsa.",
+      "ja": "マーガ月の満月の日、クリシュナーナンダ・ダッタとナーラーヤニー・デーヴィーのもとに生まれた。伝統的な伝記によれば、幼いナロッタマの何よりの楽しみは、ブラーフマナのクリシュナダーサからチャイタニヤとその仲間たちの物語を聞くことだった。",
+      "ko": "마가월의 보름날에 끄리쉬나난다 닷따와 나라야니 데비 사이에서 태어났다. 전해 오는 전기에 따르면 어린 나로따마에게 가장 큰 기쁨은 브라흐마나 끄리쉬나다사가 들려주는 짜이따냐와 그 동료들의 이야기였다.",
+      "ar": "وُلد في يوم اكتمال قمر شهر ماغا لأبويه كريشناناندا داتّا وناراياني ديفي. وتروي سيرته التقليدية أن أعظم ما كان يسعد ناروتّاما في صغره هو الاستماع إلى البراهماني كريشناداسا وهو يقصّ عليه أخبار تشايتانيا ورفاقه.",
+      "vi": "Ngài sinh ra trong gia đình Kṛṣṇānanda Datta và Nārāyaṇī Devī vào ngày rằm tháng Māgha. Theo tiểu sử truyền thống, niềm vui lớn nhất của Narottama thuở nhỏ là được nghe vị bà-la-môn Kṛṣṇadāsa kể chuyện về Caitanya và các bạn đồng hành của Ngài."
+     },
+     "source": 0
+    },
+    {
+     "title": {
+      "ru": "Милость на берегу Падмы",
+      "en": "Grace on the riverbank",
+      "hi": "पद्मा के तट पर कृपा",
+      "bn": "পদ্মার তীরে কৃপা",
+      "es": "La gracia junto al río",
+      "fr": "La grâce au bord du fleuve",
+      "pt-br": "A graça às margens do rio",
+      "zh-hans": "河畔的恩慈",
+      "zh-hant": "河畔的恩慈",
+      "id": "Anugerah di tepi sungai",
+      "ja": "川辺で授かった慈悲",
+      "ko": "강가에서 받은 자비",
+      "ar": "النعمة على ضفة النهر",
+      "vi": "Ân huệ bên bờ sông"
+     },
+     "text": {
+      "ru": "Согласно традиции, Нитьянанда явился Нароттаме во сне и велел ему омыться в реке Падмавати, где его ожидала милость Гауранги Махапрабху в форме премы, любви к Богу.",
+      "en": "According to tradition, Nityānanda appeared to Narottama in a dream and told him to bathe in the Padmāvatī, where Gaurāṅga's mercy awaited him as prema, divine love.",
+      "hi": "परंपरा के अनुसार नित्यानंद प्रभु ने स्वप्न में नरोत्तम को पद्मावती नदी में स्नान करने का निर्देश दिया, जहाँ भगवत्-प्रेम के रूप में गौरांग की कृपा उनकी प्रतीक्षा कर रही थी।",
+      "bn": "প্রচলিত আখ্যান অনুযায়ী, নিত্যানন্দ প্রভু স্বপ্নে নরোত্তমকে পদ্মাবতী নদীতে স্নান করতে বলেছিলেন। সেখানে ভগবৎপ্রেমের রূপে গৌরাঙ্গের কৃপা তাঁর জন্য অপেক্ষা করছিল।",
+      "es": "Según la tradición, Nityānanda se le apareció en sueños y le pidió bañarse en el Padmāvatī, donde lo aguardaba la gracia de Gaurāṅga en forma de prema, amor divino.",
+      "fr": "Selon la tradition, Nityānanda apparut en rêve à Narottama et lui demanda de se baigner dans le Padmāvatī, où l'attendait la grâce de Gaurāṅga sous la forme de prema, l'amour divin.",
+      "pt-br": "Segundo a tradição, Nityānanda apareceu em sonho a Narottama e lhe pediu que se banhasse no Padmāvatī, onde a graça de Gaurāṅga o esperava na forma de prema, o amor divino.",
+      "zh-hans": "相传，尼提安南达在梦中向他显现，告诉他前往帕德玛瓦蒂河沐浴。高朗伽的恩慈正以神圣之爱（prema）的形式在那里等待着他。",
+      "zh-hant": "相傳，尼提安南達在夢中向他顯現，請他到帕德瑪瓦蒂河沐浴。高朗伽的恩慈正以神聖之愛（prema）的形式在那裡等候著他。",
+      "id": "Menurut tradisi, Nityānanda menemui Narottama dalam mimpi dan menyuruhnya mandi di Sungai Padmāvatī, tempat anugerah Gaurāṅga menantinya dalam wujud prema, cinta ilahi.",
+      "ja": "伝承によると、ニティヤーナンダが夢に現れ、パドマーヴァティー川で沐浴するように告げた。そこには神への純粋な愛（プレーマ）という形で、ガウラーンガの慈悲が彼を待っていた。",
+      "ko": "전승에 따르면 니땨난다가 꿈에 나타나 빠드마바띠강에서 몸을 씻으라고 일렀다. 그곳에는 신을 향한 사랑인 쁘레마의 형태로 가우랑가의 자비가 그를 기다리고 있었다.",
+      "ar": "وفقًا للرواية التقليدية، ظهر نيتياناندا لناروتّاما في المنام وأرشده إلى الاغتسال في نهر بادمافاتي، حيث كانت تنتظره نعمة غاورانغا في صورة بريما، أي المحبة الإلهية.",
+      "vi": "Theo truyền thống, Nityānanda hiện đến trong giấc mơ và bảo Narottama tắm ở sông Padmāvatī, nơi ân huệ của Gaurāṅga đang chờ đón ngài dưới hình thức prema, tình yêu thiêng liêng dành cho Thượng Đế."
+     },
+     "source": 1
+    },
+    {
+     "title": {
+      "ru": "Учение во Вриндаване",
+      "en": "Learning in Vṛndāvana",
+      "hi": "वृंदावन में शिक्षा",
+      "bn": "বৃন্দাবনে শিক্ষা",
+      "es": "El aprendizaje en Vṛndāvana",
+      "fr": "L'enseignement à Vṛndāvana",
+      "pt-br": "Aprendizado em Vṛndāvana",
+      "zh-hans": "在温达文求学",
+      "zh-hant": "在溫達文求學",
+      "id": "Belajar di Vṛndāvana",
+      "ja": "ヴリンダーヴァナでの学び",
+      "ko": "브린다바나에서의 배움",
+      "ar": "التعلّم في فريندافانا",
+      "vi": "Học đạo tại Vṛndāvana"
+     },
+     "text": {
+      "ru": "Оставив родной дом, Нароттама отправился во Вриндаван. Он получил посвящение от Локанатхи Госвами и изучал труды госвами под руководством Дживы Госвами.",
+      "en": "Leaving his family home, Narottama journeyed to Vṛndāvana. He received initiation from Lokanātha Gosvāmī and studied the works of the Gosvāmīs under Jīva Gosvāmī.",
+      "hi": "घर छोड़कर नरोत्तम वृंदावन पहुँचे। लोकनाथ गोस्वामी से दीक्षा ली और जीव गोस्वामी के मार्गदर्शन में गोस्वामियों के ग्रंथों का अध्ययन किया।",
+      "bn": "গৃহত্যাগ করে নরোত্তম বৃন্দাবনে যান। লোকনাথ গোস্বামীর কাছে দীক্ষা গ্রহণ করেন এবং জীব গোস্বামীর তত্ত্বাবধানে গোস্বামীদের রচনাবলি অধ্যয়ন করেন।",
+      "es": "Dejó su hogar y viajó a Vṛndāvana. Recibió la iniciación de Lokanātha Gosvāmī y estudió las obras de los Gosvāmīs bajo la guía de Jīva Gosvāmī.",
+      "fr": "Quittant son foyer familial, Narottama se rendit à Vṛndāvana. Il reçut l'initiation de Lokanātha Gosvāmī et étudia les œuvres des Gosvāmīs sous la direction de Jīva Gosvāmī.",
+      "pt-br": "Deixando a casa da família, Narottama partiu para Vṛndāvana. Recebeu iniciação de Lokanātha Gosvāmī e estudou as obras dos Gosvāmīs sob a orientação de Jīva Gosvāmī.",
+      "zh-hans": "他离开家乡，来到温达文，接受洛卡纳塔·哥斯瓦米的皈依仪式，并在吉瓦·哥斯瓦米的指导下研读诸位哥斯瓦米的著作。",
+      "zh-hant": "他離開家鄉前往溫達文，接受洛卡納塔·哥斯瓦米的入門儀式，並在吉瓦·哥斯瓦米的指導下研讀諸位哥斯瓦米的著作。",
+      "id": "Setelah meninggalkan rumah keluarganya, Narottama pergi ke Vṛndāvana. Ia menerima inisiasi dari Lokanātha Gosvāmī dan mempelajari karya para Gosvāmī di bawah bimbingan Jīva Gosvāmī.",
+      "ja": "生家を離れてヴリンダーヴァナへ向かったナロッタマは、ローカナータ・ゴースヴァーミーから入門の儀礼を受け、ジーヴァ・ゴースヴァーミーの指導のもとでゴースヴァーミーたちの著作を学んだ。",
+      "ko": "고향을 떠나 브린다바나에 이른 나로따마는 로까나타 고스와미에게 입문을 받고, 지바 고스와미의 지도 아래 고스와미들의 저술을 공부했다.",
+      "ar": "غادر ناروتّاما منزل أسرته واتجه إلى فريندافانا. تلقّى التلقين الروحي من لوكاناثا غوسفامي، ودرس مؤلفات الغوسفاميين بإرشاد جيفا غوسفامي.",
+      "vi": "Rời mái nhà của gia đình, Narottama lên đường đến Vṛndāvana. Ngài thọ pháp từ Lokanātha Gosvāmī và nghiên cứu trước tác của các vị Gosvāmī dưới sự hướng dẫn của Jīva Gosvāmī."
+     },
+     "source": 0
+    },
+    {
+     "title": {
+      "ru": "Путь рукописей",
+      "en": "The journey of the manuscripts",
+      "hi": "पांडुलिपियों की यात्रा",
+      "bn": "পুঁথির যাত্রা",
+      "es": "El viaje de los manuscritos",
+      "fr": "Le voyage des manuscrits",
+      "pt-br": "A jornada dos manuscritos",
+      "zh-hans": "手稿的旅程",
+      "zh-hant": "手稿的旅程",
+      "id": "Perjalanan naskah",
+      "ja": "写本を携えた旅",
+      "ko": "필사본을 전하는 여정",
+      "ar": "رحلة المخطوطات",
+      "vi": "Hành trình của những bản thảo"
+     },
+     "text": {
+      "ru": "Джива Госвами поручил Шринивасе Ачарье, Нароттаме и Шьямананде доставить вайшнавские рукописи в Бенгалию. По наставлению Локанатхи Нароттама вернулся в Кхетури и стал распространять там учение о бхакти.",
+      "en": "Jīva Gosvāmī entrusted Śrīnivāsa Ācārya, Narottama and Śyāmānanda with taking Vaiṣṇava manuscripts to Bengal. Following Lokanātha's instructions, Narottama returned to Kheturī to spread the teachings of bhakti.",
+      "hi": "जीव गोस्वामी ने श्रीनिवास आचार्य, नरोत्तम और श्यामानंद को वैष्णव ग्रंथों की पांडुलिपियाँ बंगाल ले जाने का दायित्व सौंपा। लोकनाथ के निर्देश पर नरोत्तम खेतुरी लौटे और भक्ति का प्रचार किया।",
+      "bn": "জীব গোস্বামী শ্রীনিবাস আচার্য, নরোত্তম ও শ্যামানন্দকে বৈষ্ণব গ্রন্থের পাণ্ডুলিপি বাংলায় নিয়ে যাওয়ার দায়িত্ব দেন। লোকনাথের নির্দেশে নরোত্তম খেতুরীতে ফিরে ভক্তির তত্ত্ব প্রচার করেন।",
+      "es": "Jīva Gosvāmī encomendó a Śrīnivāsa Ācārya, Narottama y Śyāmānanda llevar manuscritos vaiṣṇavas a Bengala. Siguiendo las instrucciones de Lokanātha, Narottama regresó a Kheturī para difundir las enseñanzas de la bhakti.",
+      "fr": "Jīva Gosvāmī chargea Śrīnivāsa Ācārya, Narottama et Śyāmānanda d'apporter des manuscrits vaiṣṇavas au Bengale. Sur les instructions de Lokanātha, Narottama retourna à Kheturī pour y transmettre les enseignements de la bhakti.",
+      "pt-br": "Jīva Gosvāmī encarregou Śrīnivāsa Ācārya, Narottama e Śyāmānanda de levar manuscritos vaiṣṇavas a Bengala. Seguindo a orientação de Lokanātha, Narottama voltou a Kheturī para transmitir os ensinamentos da bhakti.",
+      "zh-hans": "吉瓦·哥斯瓦米委托施瑞尼瓦萨·阿阇黎、纳罗塔玛与夏玛南达将毗湿奴派经书手稿带往孟加拉。遵循洛卡纳塔的指示，纳罗塔玛回到凯图里，传播奉爱（bhakti）的教导。",
+      "zh-hant": "吉瓦·哥斯瓦米委託施瑞尼瓦薩·阿闍梨、納羅塔瑪與夏瑪南達將毗濕奴派經典的手稿帶往孟加拉。遵循洛卡納塔的指示，納羅塔瑪回到凱圖里，傳揚奉愛（bhakti）的教導。",
+      "id": "Jīva Gosvāmī menugaskan Śrīnivāsa Ācārya, Narottama dan Śyāmānanda membawa naskah-naskah Vaiṣṇava ke Benggala. Atas petunjuk Lokanātha, Narottama kembali ke Kheturī dan menyebarkan ajaran bhakti.",
+      "ja": "ジーヴァ・ゴースヴァーミーはシュリーニヴァーサ・アーチャーリヤ、ナロッタマ、シャーマーナンダに、ヴァイシュナヴァの聖典の写本をベンガルまで届けるよう託した。ローカナータの指示に従い、ナロッタマはケートゥリーに戻り、バクティの教えを伝えた。",
+      "ko": "지바 고스와미는 스리니바사 아짜리야와 나로따마, 샤마난다에게 바이쉬나바 경전의 필사본을 벵골로 가져갈 임무를 맡겼다. 나로따마는 로까나타의 가르침에 따라 케뚜리로 돌아가 박띠의 가르침을 전했다.",
+      "ar": "عهد جيفا غوسفامي إلى شرينيفاسا آتشاريا وناروتّاما وشياماناندا بنقل المخطوطات الفايشنافية إلى البنغال. وعملًا بتوجيه لوكاناثا، عاد ناروتّاما إلى خيتوري لنشر تعاليم البهاكتي.",
+      "vi": "Jīva Gosvāmī giao cho Śrīnivāsa Ācārya, Narottama và Śyāmānanda nhiệm vụ đưa những bản thảo kinh điển Vaiṣṇava về Bengal. Tuân theo lời chỉ dạy của Lokanātha, Narottama trở về Kheturī để truyền bá giáo lý bhakti."
+     },
+     "source": 0
+    },
+    {
+     "title": {
+      "ru": "Праздник в Кхетури",
+      "en": "The Kheturī festival",
+      "hi": "खेतुरी का महोत्सव",
+      "bn": "খেতুরীর মহোৎসব",
+      "es": "El festival de Kheturī",
+      "fr": "Le festival de Kheturī",
+      "pt-br": "O festival de Kheturī",
+      "zh-hans": "凯图里盛会",
+      "zh-hant": "凱圖里盛會",
+      "id": "Perayaan Kheturī",
+      "ja": "ケートゥリーの大祭",
+      "ko": "케뚜리의 대축제",
+      "ar": "مهرجان خيتوري",
+      "vi": "Đại lễ Kheturī"
+     },
+     "text": {
+      "ru": "В Кхетури состоялось большое собрание вайшнавов с участием Джахнавы Деви. Шриниваса совершил обряд установления шести божеств, среди которых был Гауранга Махапрабху.",
+      "en": "A great assembly of Vaiṣṇavas took place in Kheturī with Jāhnavā Devī among them. Śrīnivāsa officiated at the installation of six deities, including Śrī Gaurāṅga.",
+      "hi": "खेतुरी में वैष्णवों का विशाल समागम हुआ, जिसमें जाह्नवा देवी भी उपस्थित थीं। श्रीनिवास ने श्री गौरांग सहित छह विग्रहों की प्रतिष्ठा का अनुष्ठान संपन्न किया।",
+      "bn": "খেতুরীতে জাহ্নবা দেবীসহ বহু বৈষ্ণবের বিরাট সমাবেশ হয়। শ্রীনিবাস শ্রীগৌরাঙ্গসহ ছয়টি বিগ্রহের প্রতিষ্ঠা অনুষ্ঠান সম্পন্ন করেন।",
+      "es": "En Kheturī se celebró una gran reunión de vaiṣṇavas en la que participó Jāhnavā Devī. Śrīnivāsa ofició la instalación de seis deidades, entre ellas Śrī Gaurāṅga.",
+      "fr": "Une grande assemblée de vaiṣṇavas se tint à Kheturī en présence de Jāhnavā Devī. Śrīnivāsa présida à l'installation de six divinités, dont Śrī Gaurāṅga.",
+      "pt-br": "Kheturī recebeu uma grande reunião de vaiṣṇavas, com a presença de Jāhnavā Devī. Śrīnivāsa realizou a cerimônia de instalação de seis deidades, entre elas Śrī Gaurāṅga.",
+      "zh-hans": "毗湿奴奉献者们在凯图里举行盛大聚会，贾赫纳瓦·黛维也参加其中。施瑞尼瓦萨主持了六尊神像的安奉仪式，其中包括圣高朗伽。",
+      "zh-hant": "毗濕奴奉獻者在凱圖里舉行盛大聚會，賈赫納瓦·黛維也參與其中。施瑞尼瓦薩主持了六尊神像的安奉儀式，其中包括聖高朗伽。",
+      "id": "Pertemuan agung para Vaiṣṇava diadakan di Kheturī dengan kehadiran Jāhnavā Devī. Śrīnivāsa memimpin upacara pemasangan enam arca suci, termasuk Śrī Gaurāṅga.",
+      "ja": "ケートゥリーでヴァイシュナヴァの大きな集いが開かれ、ジャーハナヴァー・デーヴィーも参列した。シュリーニヴァーサは、シュリー・ガウラーンガを含む六体の御神像の奉安式を執り行った。",
+      "ko": "케뚜리에서 바이쉬나바들의 큰 모임이 열렸으며 자흐나바 데비도 참석했다. 스리니바사는 스리 가우랑가를 비롯한 여섯 신상의 봉안 의식을 집전했다.",
+      "ar": "شهدت خيتوري اجتماعًا كبيرًا للفايشنافيين بحضور جاهنافا ديفي. وتولّى شرينيفاسا مراسم تنصيب ستة تماثيل مقدسة للعبادة، من بينها شري غاورانغا.",
+      "vi": "Các tín đồ Vaiṣṇava tổ chức một cuộc hội ngộ lớn ở Kheturī với sự hiện diện của Jāhnavā Devī. Śrīnivāsa chủ trì nghi thức an vị sáu thánh tượng, trong đó có Śrī Gaurāṅga."
+     },
+     "source": 0
+    },
+    {
+     "title": {
+      "ru": "Наследие молитв",
+      "en": "A legacy of prayers",
+      "hi": "प्रार्थनाओं की विरासत",
+      "bn": "প্রার্থনার উত্তরাধিকার",
+      "es": "Un legado de oraciones",
+      "fr": "Un héritage de prières",
+      "pt-br": "Um legado de orações",
+      "zh-hans": "祈祷诗的传承",
+      "zh-hant": "祈禱詩的傳承",
+      "id": "Warisan doa",
+      "ja": "祈りの遺産",
+      "ko": "기도의 유산",
+      "ar": "إرث من الصلوات",
+      "vi": "Di sản của những lời cầu nguyện"
+     },
+     "text": {
+      "ru": "В «Прартхане» и «Према-бхакти-чандрике» Нароттама выразил духовный опыт и наставления на бенгальском языке. Эти произведения остаются важной частью практики гаудия-вайшнавов.",
+      "en": "In Prārthanā and Prema-bhakti-candrikā Narottama expressed his spiritual experience and teachings in Bengali. These works remain an important part of Gauḍīya Vaiṣṇava practice.",
+      "hi": "प्रार्थना और प्रेम-भक्ति-चन्द्रिका में नरोत्तम ने बंगाली भाषा में अपना आध्यात्मिक अनुभव और उपदेश व्यक्त किए। ये रचनाएँ आज भी गौड़ीय वैष्णव साधना का महत्वपूर्ण अंग हैं।",
+      "bn": "প্রার্থনা ও প্রেমভক্তিচন্দ্রিকায় নরোত্তম বাংলায় তাঁর আধ্যাত্মিক অনুভব ও উপদেশ প্রকাশ করেছেন। আজও এই রচনা দুটি গৌড়ীয় বৈষ্ণব সাধনার গুরুত্বপূর্ণ অঙ্গ।",
+      "es": "En Prārthanā y Prema-bhakti-candrikā, Narottama expresó en bengalí su experiencia espiritual y sus enseñanzas. Ambas obras siguen siendo una parte importante de la práctica vaiṣṇava gauḍīya.",
+      "fr": "Dans Prārthanā et Prema-bhakti-candrikā, Narottama exprima en bengali son expérience spirituelle et ses enseignements. Ces deux œuvres occupent toujours une place importante dans la pratique des gauḍīya vaiṣṇavas.",
+      "pt-br": "Em Prārthanā e Prema-bhakti-candrikā, Narottama expressou em bengali sua experiência espiritual e seus ensinamentos. Essas obras continuam a ocupar um lugar importante na prática dos vaiṣṇavas gauḍīyas.",
+      "zh-hans": "纳罗塔玛在《Prārthanā》和《Prema-bhakti-candrikā》中以孟加拉语表达自己的灵性体悟与教诲。两部著作至今仍是高迪亚毗湿奴派修持的重要组成部分。",
+      "zh-hant": "納羅塔瑪在《Prārthanā》和《Prema-bhakti-candrikā》中，以孟加拉語表達了自身的靈性體悟與教誨。這兩部著作至今仍是高迪亞毗濕奴派修持的重要一環。",
+      "id": "Dalam Prārthanā dan Prema-bhakti-candrikā, Narottama mengungkapkan pengalaman serta ajaran rohaninya dalam bahasa Bengali. Kedua karya itu tetap menjadi bagian penting praktik Vaiṣṇava Gauḍīya.",
+      "ja": "『プラールタナー』と『プレーマ・バクティ・チャンドリカー』において、ナロッタマは自らの霊的体験と教えをベンガル語で表した。これらの著作は今も、ガウディーヤ・ヴァイシュナヴァの実践にとって重要な位置を占めている。",
+      "ko": "나로따마는 『Prārthanā』와 『Prema-bhakti-candrikā』에서 자신의 영적 체험과 가르침을 벵골어로 표현했다. 이 두 작품은 지금도 가우디야 바이쉬나바 수행의 중요한 부분이다.",
+      "ar": "عبّر ناروتّاما عن تجربته الروحية وتعاليمه باللغة البنغالية في كتابيه «برارثانا» و«بريما بهاكتي تشاندريكا». وما زالا يحتلّان مكانة مهمة في الممارسة الروحية للغاوديا الفايشنافيين.",
+      "vi": "Trong Prārthanā và Prema-bhakti-candrikā, Narottama đã diễn đạt những trải nghiệm và lời chỉ dạy tâm linh của mình bằng tiếng Bengal. Đến nay, hai tác phẩm vẫn giữ vị trí quan trọng trong thực hành tâm linh của truyền thống Vaiṣṇava Gauḍīya."
+     },
+     "source": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "works",
+  "block": "journey",
+  "chapter": {
+   "en": "Works and bhajans",
+   "ru": "Труды и бхаджаны",
+   "hi": "रचनाएँ और भजन",
+   "bn": "রচনা ও ভজন",
+   "es": "Obras y bhajans",
+   "pt-br": "Obras e bhajans",
+   "fr": "Œuvres et bhajans",
+   "zh-hans": "著作与赞歌",
+   "zh-hant": "著作與讚歌",
+   "ja": "著作とバジャン",
+   "vi": "Tác phẩm và bhajan",
+   "ko": "저술과 바잔",
+   "id": "Karya dan bhajan",
+   "ar": "المؤلفات والأناشيد"
+  },
+  "own": {
+   "works": [
+    {
+     "name": "Prārthanā",
+     "url": "https://ebooks.iskcondesiretree.com/pdf/Gaudiya_Books%20/Narottama_dasa_Thakura/Narottama_dasa_Thakura_Prarthana.pdf",
+     "kind": "collection",
+     "source": 2,
+     "traditional": false
+    },
+    {
+     "name": "Prema-bhakti-candrikā",
+     "url": "https://www.gaudiyabooks.com/product-page/sri-sri-prema-bhakti-chandrika-by-gadadharaprana-dasa",
+     "kind": "book",
+     "source": 3,
+     "traditional": false
+    },
+    {
+     "name": "Śrī Guru-vandanā",
+     "url": "https://vaishnavsongs.iskcondesiretree.com/sri-guru-caran-padma/",
+     "kind": "prayer",
+     "source": 4,
+     "traditional": false
+    },
+    {
+     "name": "Lālasāmayī Prārthanā",
+     "url": "https://vaishnavsongs.iskcondesiretree.com/gauranga-bolite-habe/",
+     "kind": "prayer",
+     "source": 5,
+     "traditional": false
+    },
+    {
+     "name": "Iṣṭa-deve Vijñapti",
+     "url": "https://vaishnavsongs.iskcondesiretree.com/hari-hari-bifale/",
+     "kind": "prayer",
+     "source": 6,
+     "traditional": false
+    },
+    {
+     "name": "Nāma-saṅkīrtana",
+     "url": "https://vaishnavsongs.iskcondesiretree.com/hari-haraye-namah/",
+     "kind": "bhajan",
+     "source": 7,
+     "traditional": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "places",
+  "block": "journey",
+  "chapter": {
+   "en": "Places",
+   "ru": "Места",
+   "hi": "स्थान",
+   "bn": "স্থান",
+   "es": "Lugares",
+   "pt-br": "Lugares",
+   "fr": "Lieux",
+   "zh-hans": "足迹",
+   "zh-hant": "足跡",
+   "ja": "ゆかりの地",
+   "vi": "Địa danh",
+   "ko": "발자취",
+   "id": "Tempat",
+   "ar": "الأماكن"
+  },
+  "own": {
+   "places": [
+    {
+     "name": "Kheturī",
+     "source": 0
+    },
+    {
+     "name": "Padmāvatī",
+     "source": 1
+    },
+    {
+     "name": "Vṛndāvana",
+     "source": 0
+    },
+    {
+     "name": "Navadvīpa",
+     "source": 1
+    },
+    {
+     "name": "Jagannātha Purī",
+     "source": 1
+    },
+    {
+     "name": "Bhajanaṭuli",
+     "source": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "people",
+  "block": "journey",
+  "chapter": {
+   "en": "People",
+   "ru": "Личности",
+   "hi": "व्यक्तित्व",
+   "bn": "ব্যক্তিত্ব",
+   "es": "Personas",
+   "pt-br": "Pessoas",
+   "fr": "Personnes",
+   "zh-hans": "相关人物",
+   "zh-hant": "相關人物",
+   "ja": "ゆかりの人々",
+   "vi": "Nhân vật",
+   "ko": "관련 인물",
+   "id": "Tokoh terkait",
+   "ar": "الشخصيات"
+  },
+  "own": {
+   "people": [
+    {
+     "id": "srinivasa-acharya",
+     "role": 7
+    },
+    {
+     "id": "shyamananda-pandita",
+     "role": 7
+    },
+    {
+     "id": "ramachandra-kaviraja",
+     "role": 8
+    }
+   ]
+  }
+ },
+ {
+  "id": "sources",
+  "block": "journey",
+  "chapter": {
+   "en": "Sources",
+   "ru": "Источники",
+   "hi": "स्रोत",
+   "bn": "সূত্র",
+   "es": "Fuentes",
+   "pt-br": "Fontes",
+   "fr": "Sources",
+   "zh-hans": "资料来源",
+   "zh-hant": "資料來源",
+   "ja": "出典",
+   "vi": "Nguồn tư liệu",
+   "ko": "출처",
+   "id": "Sumber",
+   "ar": "المصادر"
+  },
+  "own": {
+   "sources": [
+    {
+     "label": "ebooks.iskcondesiretree.com",
+     "url": "https://ebooks.iskcondesiretree.com/pdf/Gaudiya_Books%20/Narahari_Cakravarti_Thakura/Narahari_Cakravarti_Thakura_Narottama_vilasa.pdf"
+    },
+    {
+     "label": "bbtirtha.org",
+     "url": "https://www.bbtirtha.org/EN/text/857"
+    },
+    {
+     "label": "ebooks.iskcondesiretree.com",
+     "url": "https://ebooks.iskcondesiretree.com/pdf/Gaudiya_Books%20/Narottama_dasa_Thakura/Narottama_dasa_Thakura_Prarthana.pdf"
+    },
+    {
+     "label": "gaudiyabooks.com",
+     "url": "https://www.gaudiyabooks.com/product-page/sri-sri-prema-bhakti-chandrika-by-gadadharaprana-dasa"
+    },
+    {
+     "label": "vaishnavsongs.iskcondesiretree.com",
+     "url": "https://vaishnavsongs.iskcondesiretree.com/sri-guru-caran-padma/"
+    },
+    {
+     "label": "vaishnavsongs.iskcondesiretree.com",
+     "url": "https://vaishnavsongs.iskcondesiretree.com/gauranga-bolite-habe/"
+    },
+    {
+     "label": "vaishnavsongs.iskcondesiretree.com",
+     "url": "https://vaishnavsongs.iskcondesiretree.com/hari-hari-bifale/"
+    },
+    {
+     "label": "vaishnavsongs.iskcondesiretree.com",
+     "url": "https://vaishnavsongs.iskcondesiretree.com/hari-haraye-namah/"
+    },
+    {
+     "label": "iskcondesiretree.com",
+     "url": "https://iskcondesiretree.com/page/bhajans-by-narottam-das-thakur"
+    }
+   ]
+  }
+ }
+]

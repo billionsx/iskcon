@@ -9,6 +9,12 @@ import prabhupada from "./content/prabhupada/record.json";
 import jagannathaDasaBabaji from "./content/jagannatha-dasa-babaji/record.json";
 import gaurakishoraDasaBabaji from "./content/gaurakishora-dasa-babaji/record.json";
 
+import pilgrim0 from "./content/srinivasa-acharya/record.json";
+import pilgrim1 from "./content/narottama-dasa-thakura/record.json";
+import pilgrim2 from "./content/shyamananda-pandita/record.json";
+import pilgrim3 from "./content/rasikananda/record.json";
+import pilgrim4 from "./content/ramachandra-kaviraja/record.json";
+
 export type { Lang } from "../langs";
 import type { Lang } from "../langs";
 /** Слова на всех языках сайта. Нет одного языка — сборка останавливается. */
@@ -25,6 +31,6 @@ export interface Head {
   guests?: Record<string, string[]>; guestsRu?: Record<string, string[]>;
   /** Карточки библиотеки о той же личности. */
   library: string[];
-  name: Words; short: Words; title: Words; description: Words; share: string;
+  name: Words; short: Words; title: Words; description: Words; share: string; localImage?: string;
 }
-export const HEADS: Head[] = [praudhaMaya as Head, bhaktivinoda as Head, bhaktisiddhanta as Head, jagannathaDasaBabaji as Head, gaurakishoraDasaBabaji as Head, prabhupada as Head];
+export const HEADS: Head[] = [praudhaMaya as Head, bhaktivinoda as Head, bhaktisiddhanta as Head, jagannathaDasaBabaji as Head, gaurakishoraDasaBabaji as Head, prabhupada as Head, pilgrim0 as Head, pilgrim1 as Head, pilgrim2 as Head, pilgrim3 as Head, pilgrim4 as Head];

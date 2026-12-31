@@ -1,0 +1,449 @@
+[
+ {
+  "id": "intro",
+  "block": "journey",
+  "media": "view",
+  "own": {
+   "credit": {
+    "author": "कृष्ण कान्त शर्मा",
+    "url": "https://commons.wikimedia.org/wiki/File:Radha_Kund.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "place": "Rādhā-kuṇḍa",
+    "w": 1600,
+    "h": 1200
+   }
+  }
+ },
+ {
+  "id": "life",
+  "block": "journey",
+  "chapter": {
+   "en": "Life",
+   "ru": "Жизнь",
+   "hi": "जीवन",
+   "bn": "জীবন",
+   "es": "Vida",
+   "pt-br": "Vida",
+   "fr": "Vie",
+   "zh-hans": "生平",
+   "zh-hant": "生平",
+   "ja": "生涯",
+   "vi": "Cuộc đời",
+   "ko": "생애",
+   "id": "Kehidupan",
+   "ar": "السيرة"
+  },
+  "own": {
+   "moments": [
+    {
+     "title": {
+      "ru": "Юность",
+      "en": "Early devotion",
+      "hi": "बचपन की भक्ति",
+      "bn": "শৈশবের ভক্তি",
+      "es": "Una infancia de devoción",
+      "fr": "Une enfance dans la dévotion",
+      "pt-br": "Devoção desde a infância",
+      "zh-hans": "童年的奉爱",
+      "zh-hant": "童年的奉愛",
+      "id": "Bhakti sejak kecil",
+      "ja": "幼少期の信仰",
+      "ko": "어린 시절의 신애",
+      "ar": "التعبّد منذ الطفولة",
+      "vi": "Lòng sùng kính từ thuở nhỏ"
+     },
+     "text": {
+      "ru": "В семье Кришны Мандалы его назвали Духкхи. Он вырос в Дандешваре и с детства любил слушать повествования о Гауранге Махапрабху и Нитьянанде.",
+      "en": "Born into Kṛṣṇa Maṇḍala’s family, he was called Duḥkhī. He grew up in Daṇḍeśvara and loved hearing about Gaurāṅga and Nityānanda from childhood.",
+      "hi": "कृष्ण मंडल के परिवार में जन्मे बालक का नाम दुःखी रखा गया। दंडेश्वर में पले-बढ़े और बचपन से ही गौरांग तथा नित्यानंद की कथाएँ सुनना उन्हें प्रिय था।",
+      "bn": "কৃষ্ণ মণ্ডলের পরিবারে জন্মানো শিশুটির নাম রাখা হয় দুঃখী। দণ্ডেশ্বরে তাঁর শৈশব কাটে। ছোটবেলা থেকেই গৌরাঙ্গ ও নিত্যানন্দের কথা শুনতে তিনি ভালোবাসতেন।",
+      "es": "Nació en la familia de Kṛṣṇa Maṇḍala y recibió el nombre de Duḥkhī. Creció en Daṇḍeśvara, donde desde niño disfrutaba escuchando relatos de Gaurāṅga y Nityānanda.",
+      "fr": "Né dans la famille de Kṛṣṇa Maṇḍala, il reçut le nom de Duḥkhī. Il grandit à Daṇḍeśvara et, dès son enfance, aimait écouter les récits consacrés à Gaurāṅga et Nityānanda.",
+      "pt-br": "Nasceu na família de Kṛṣṇa Maṇḍala e recebeu o nome de Duḥkhī. Cresceu em Daṇḍeśvara e, desde menino, gostava de ouvir histórias sobre Gaurāṅga e Nityānanda.",
+      "zh-hans": "他出生于奎师那·曼达拉家中，取名杜克希，在丹德什瓦拉长大，从小就爱听高朗嘎与尼提亚南达的事迹。",
+      "zh-hant": "他出生於奎師那・曼達拉家中，取名杜克希，在丹德什瓦拉長大，從小就愛聽高朗嘎與尼提亞南達的事蹟。",
+      "id": "Lahir dalam keluarga Kṛṣṇa Maṇḍala, ia diberi nama Duḥkhī. Ia tumbuh besar di Daṇḍeśvara dan sejak kecil senang mendengarkan kisah-kisah tentang Gaurāṅga dan Nityānanda.",
+      "ja": "クリシュナ・マンダラの家に生まれ、ドゥフキーと名付けられました。ダンデーシュヴァラで育ち、幼い頃からガウラーンガとニティヤーナンダの物語に耳を傾けることを好みました。",
+      "ko": "크리슈나 만달라의 가정에서 태어나 두흐키라는 이름을 받았습니다. 단데슈바라에서 자라며 어릴 때부터 가우랑가와 니티아난다의 이야기를 듣기 좋아했습니다.",
+      "ar": "وُلد في أسرة كريشنا ماندالا وسُمّي دوهخي. ونشأ في دانديشفارا، وكان منذ صغره يحب الاستماع إلى أخبار غاورانغا ونيتياناندا.",
+      "vi": "Sinh ra trong gia đình Kṛṣṇa Maṇḍala, ngài được đặt tên là Duḥkhī. Lớn lên ở Daṇḍeśvara, thuở nhỏ ngài đã thích nghe những câu chuyện về Gaurāṅga và Nityānanda."
+     },
+     "source": 0
+    },
+    {
+     "title": {
+      "ru": "Прибежище у учителя",
+      "en": "Finding his teacher",
+      "hi": "गुरु की शरण",
+      "bn": "গুরুর আশ্রয়",
+      "es": "Encuentro con su maestro",
+      "fr": "Auprès de son maître",
+      "pt-br": "O encontro com seu mestre",
+      "zh-hans": "皈依灵性导师",
+      "zh-hant": "皈依靈性導師",
+      "id": "Berlindung kepada guru",
+      "ja": "師との出会い",
+      "ko": "스승을 만나다",
+      "ar": "لقاء المعلّم الروحي",
+      "vi": "Nương tựa vị thầy"
+     },
+     "text": {
+      "ru": "В Амбике Калне Хридая Чайтанья принял его в ученики и дал имя Кришна дас. По наставлению учителя юноша отправился во Вриндаван.",
+      "en": "At Ambikā Kālnā, Hṛdaya Caitanya accepted him as a disciple and named him Kṛṣṇadāsa. At his teacher’s direction, he departed for Vṛndāvana.",
+      "hi": "अंबिका कालना में हृदय चैतन्य ने उन्हें शिष्य बनाया और कृष्णदास नाम दिया। गुरु के निर्देश पर वे वृंदावन के लिए चल पड़े।",
+      "bn": "অম্বিকা কালনায় হৃদয় চৈতন্য তাঁকে শিষ্য হিসেবে গ্রহণ করে কৃষ্ণদাস নাম দেন। গুরুর নির্দেশে তিনি বৃন্দাবনের পথে রওনা হন।",
+      "es": "En Ambikā Kālnā, Hṛdaya Caitanya lo acogió como discípulo y le dio el nombre de Kṛṣṇadāsa. Siguiendo sus indicaciones, el joven emprendió el camino hacia Vṛndāvana.",
+      "fr": "À Ambikā Kālnā, Hṛdaya Caitanya l’accueillit comme disciple et lui donna le nom de Kṛṣṇadāsa. Sur ses conseils, le jeune homme partit pour Vṛndāvana.",
+      "pt-br": "Em Ambikā Kālnā, Hṛdaya Caitanya o acolheu como discípulo e lhe deu o nome de Kṛṣṇadāsa. Seguindo as orientações do mestre, partiu para Vṛndāvana.",
+      "zh-hans": "他在安比卡·卡尔纳拜赫里达亚·柴坦尼亚为师，获赐名奎师那·达斯。遵照导师的指引，他踏上前往温达文的旅程。",
+      "zh-hant": "他在安比卡・卡爾納拜赫里達亞・柴坦尼亞為師，獲賜名奎師那・達斯。遵照導師的指引，他踏上前往溫達文的旅程。",
+      "id": "Di Ambikā Kālnā, Hṛdaya Caitanya menerima dirinya sebagai murid dan memberinya nama Kṛṣṇadāsa. Atas petunjuk sang guru, ia berangkat ke Vṛndāvana.",
+      "ja": "アンビカー・カルナーでフリダヤ・チャイタンニャの弟子となり、クリシュナダーサの名を授かりました。師の指示に従い、ヴリンダーヴァンへと旅立ちました。",
+      "ko": "암비카 칼나에서 흐리다야 차이탄야의 제자가 되어 크리슈나다사라는 이름을 받았습니다. 스승의 뜻에 따라 브린다반으로 떠났습니다.",
+      "ar": "في أمبيكا كالنا، قبله هريدايا تشايتانيا تلميذًا ومنحه اسم كريشناداسا. واستجابةً لتوجيه معلّمه، انطلق إلى فريندافانا.",
+      "vi": "Tại Ambikā Kālnā, Hṛdaya Caitanya nhận ngài làm đệ tử và ban tên Kṛṣṇadāsa. Theo lời chỉ dạy của thầy, ngài lên đường đến Vṛndāvana."
+     },
+     "source": 0
+    },
+    {
+     "title": {
+      "ru": "Обучение во Врадже",
+      "en": "Life in Vraja",
+      "hi": "व्रज में अध्ययन",
+      "bn": "ব্রজে অধ্যয়ন",
+      "es": "Aprendizaje en Vraja",
+      "fr": "Formation à Vraja",
+      "pt-br": "Estudo em Vraja",
+      "zh-hans": "在弗拉佳求学",
+      "zh-hant": "在弗拉佳求學",
+      "id": "Menimba ilmu di Vraja",
+      "ja": "ヴラジャでの学び",
+      "ko": "브라자에서의 배움",
+      "ar": "التعلّم في فراجا",
+      "vi": "Tu học tại Vraja"
+     },
+     "text": {
+      "ru": "На Радха-кунде он встретил Рагхунатху даса Госвами, а затем изучал бхакти у Дживы Госвами вместе со Шринивасом Ачарьей и Нароттамой. Здесь он стал известен как Шьямананда.",
+      "en": "At Rādhā-kuṇḍa he met Raghunātha Dāsa Gosvāmī, then studied bhakti with Jīva Gosvāmī, alongside Śrīnivāsa Ācārya and Narottama. Here he became known as Śyāmānanda.",
+      "hi": "राधाकुंड में उनकी भेंट रघुनाथ दास गोस्वामी से हुई। बाद में उन्होंने श्रीनिवास आचार्य और नरोत्तम के साथ जीव गोस्वामी से भक्ति का अध्ययन किया। यहीं वे श्यामानंद के नाम से प्रसिद्ध हुए।",
+      "bn": "রাধাকুণ্ডে রঘুনাথ দাস গোস্বামীর সঙ্গে তাঁর সাক্ষাৎ হয়। পরে শ্রীনিবাস আচার্য ও নরোত্তমের সঙ্গে জীব গোস্বামীর কাছে ভক্তিশাস্ত্র অধ্যয়ন করেন। এখানেই তিনি শ্যামানন্দ নামে পরিচিত হন।",
+      "es": "En Rādhā-kuṇḍa conoció a Raghunātha Dāsa Gosvāmī. Después estudió bhakti con Jīva Gosvāmī, junto a Śrīnivāsa Ācārya y Narottama. Allí llegó a ser conocido como Śyāmānanda.",
+      "fr": "À Rādhā-kuṇḍa, il rencontra Raghunātha Dāsa Gosvāmī. Puis il étudia la bhakti auprès de Jīva Gosvāmī avec Śrīnivāsa Ācārya et Narottama. C’est là qu’il devint connu sous le nom de Śyāmānanda.",
+      "pt-br": "Em Rādhā-kuṇḍa, encontrou Raghunātha Dāsa Gosvāmī. Em seguida, estudou bhakti com Jīva Gosvāmī, ao lado de Śrīnivāsa Ācārya e Narottama. Foi ali que passou a ser conhecido como Śyāmānanda.",
+      "zh-hans": "他在拉妲昆达拜见拉古纳特·达斯·哥斯瓦米，后来与施利尼瓦斯·阿阇黎及纳罗塔玛一同向吉瓦·哥斯瓦米学习奉爱之道。他从此以希亚玛南达之名为人所知。",
+      "zh-hant": "他在拉妲昆達拜見拉古納特・達斯・哥斯瓦米，後來與施利尼瓦斯・阿闍黎及納羅塔瑪一同向吉瓦・哥斯瓦米學習奉愛之道。他從此以希亞瑪南達之名為人所知。",
+      "id": "Di Rādhā-kuṇḍa ia bertemu Raghunātha Dāsa Gosvāmī, lalu mendalami bhakti di bawah bimbingan Jīva Gosvāmī bersama Śrīnivāsa Ācārya dan Narottama. Di sanalah ia dikenal sebagai Śyāmānanda.",
+      "ja": "ラーダー・クンダでラグナータ・ダーサ・ゴースヴァーミーに出会い、その後シュリーニヴァーサ・アーチャーリヤやナロッタマとともにジーヴァ・ゴースヴァーミーからバクティを学びました。この地でシャーマーナンダと呼ばれるようになりました。",
+      "ko": "라다 쿤다에서 라구나타 다사 고스와미를 만난 뒤 슈리니바사 아차리야, 나로타마와 함께 지바 고스와미에게 박티를 배웠습니다. 이곳에서 샤마난다라는 이름으로 알려지게 되었습니다.",
+      "ar": "التقى راغوناثا داسا غوسوامي عند رادها كوندا. ثم درس البهاكتي على يد جيفا غوسوامي مع شرينيفاسا آتشاريا وناروتاما. وهناك اشتهر باسم شياماناندا.",
+      "vi": "Bên hồ Rādhā-kuṇḍa, ngài gặp Raghunātha Dāsa Gosvāmī. Sau đó, ngài cùng Śrīnivāsa Ācārya và Narottama học về bhakti dưới sự hướng dẫn của Jīva Gosvāmī. Từ đây, ngài được biết đến với tên Śyāmānanda."
+     },
+     "source": 1
+    },
+    {
+     "title": {
+      "ru": "Милость Шримати Радхарани",
+      "en": "Rādhārāṇī’s grace",
+      "hi": "राधारानी की कृपा",
+      "bn": "রাধারাণীর কৃপা",
+      "es": "La gracia de Rādhārāṇī",
+      "fr": "La grâce de Rādhārāṇī",
+      "pt-br": "A graça de Rādhārāṇī",
+      "zh-hans": "拉妲拉妮的恩慈",
+      "zh-hant": "拉妲拉妮的恩慈",
+      "id": "Karunia Rādhārāṇī",
+      "ja": "ラーダーラーニーの慈悲",
+      "ko": "라다라니의 은총",
+      "ar": "نعمة رادهاراني",
+      "vi": "Ân điển của Rādhārāṇī"
+     },
+     "text": {
+      "ru": "Согласно вайшнавскому преданию, подметая место раса-лилы во Вриндаване, Шьямананда нашёл ножной браслет Шримати Радхарани. Его прикосновение оставило на лбу знак, известный в этой ученической традиции как нупура-тилака.",
+      "en": "According to Vaiṣṇava tradition, while sweeping the site of the rāsa dance in Vṛndāvana, Śyāmānanda found Rādhārāṇī’s anklet. Its touch left a mark on his forehead, commemorated by the distinctive nūpura-tilaka of his lineage.",
+      "hi": "वैष्णव परंपरा के अनुसार वृंदावन में रासलीला का स्थल बुहारते समय श्यामानंद को राधारानी का नूपुर मिला। उसके स्पर्श से उनके मस्तक पर एक चिह्न बन गया, जिसे उनकी शिष्य परंपरा में नूपुर-तिलक के नाम से जाना जाता है।",
+      "bn": "বৈষ্ণব পরম্পরার বর্ণনা অনুযায়ী, বৃন্দাবনে রাসলীলা স্থল পরিষ্কার করার সময় শ্যামানন্দ রাধারাণীর নূপুর খুঁজে পান। তার স্পর্শে তাঁর ললাটে যে চিহ্ন ফুটে ওঠে, তাঁর শিষ্যপরম্পরায় তা নূপুর-তিলক নামে পরিচিত।",
+      "es": "Según la tradición vaiṣṇava, mientras barría el lugar de la danza rāsa en Vṛndāvana, Śyāmānanda encontró una tobillera de Rādhārāṇī. Al tocar su frente con ella, quedó una señal que su linaje recuerda con el característico nūpura-tilaka.",
+      "fr": "Selon la tradition vaiṣṇava, alors qu’il balayait le lieu de la danse rāsa à Vṛndāvana, Śyāmānanda trouva un bracelet de cheville de Rādhārāṇī. À son contact, une marque apparut sur son front, conservée dans sa lignée sous la forme du nūpura-tilaka.",
+      "pt-br": "Segundo a tradição vaiṣṇava, enquanto varria o local da dança rāsa em Vṛndāvana, Śyāmānanda encontrou uma tornozeleira de Rādhārāṇī. O toque dela deixou uma marca em sua testa, lembrada pelo característico nūpura-tilaka de sua linhagem.",
+      "zh-hans": "依照毗湿奴派的传承，当希亚玛南达清扫温达文的拉萨舞圣地时，发现了拉妲拉妮的脚镯。脚镯触及额间留下了印记，他的传承以独特的努普拉提拉克纪念此事。",
+      "zh-hant": "依照毗濕奴派的傳承，當希亞瑪南達清掃溫達文的拉薩舞聖地時，發現了拉妲拉妮的腳鐲。腳鐲觸及額間留下了印記，他的傳承以獨特的努普拉提拉克紀念此事。",
+      "id": "Menurut tradisi Vaiṣṇava, ketika menyapu tempat tarian rāsa di Vṛndāvana, Śyāmānanda menemukan gelang kaki Rādhārāṇī. Sentuhannya meninggalkan tanda di dahi, yang dikenang dalam garis perguruannya melalui nūpura-tilaka khas mereka.",
+      "ja": "ヴァイシュナヴァの伝承によれば、シャーマーナンダはヴリンダーヴァンでラーサの舞が行われた聖地を掃き清めていたときに、ラーダーラーニーの足飾りを見つけました。それに触れた額に印が残り、弟子の伝統ではヌープラ・ティラカとして受け継がれています。",
+      "ko": "바이슈나바 전승에 따르면 샤마난다는 브린다반에서 라사 춤의 성지를 쓸다가 라다라니의 발목 장신구를 발견했습니다. 그것을 이마에 대자 자국이 남았고, 그의 제자 전통에서는 이를 누푸라 틸라카로 기념합니다.",
+      "ar": "بحسب تقليد الفايشنافا، وجد شياماناندا خلخال رادهاراني حين كان يكنس موضع رقصة الراسا في فريندافانا. وترك الخلخال أثرًا على جبينه عند ملامسته له، وتخلّد سلالة تلاميذه ذكرى هذا الأثر بعلامة النوبورا تيلاكا المميّزة.",
+      "vi": "Theo truyền thống Vaiṣṇava, khi đang quét dọn nơi diễn ra vũ điệu rāsa tại Vṛndāvana, Śyāmānanda tìm thấy chiếc vòng chân của Rādhārāṇī. Khi ngài chạm nó vào trán, một dấu ấn hiện ra, được truyền thừa của ngài ghi nhớ qua dấu nūpura-tilaka đặc trưng."
+     },
+     "source": 3
+    },
+    {
+     "title": {
+      "ru": "Книги Госвами",
+      "en": "Carrying the manuscripts",
+      "hi": "गोस्वामियों की पांडुलिपियाँ",
+      "bn": "গোস্বামীদের গ্রন্থ",
+      "es": "Los manuscritos de los Gosvāmīs",
+      "fr": "Les manuscrits des Gosvāmīs",
+      "pt-br": "Os manuscritos dos Gosvāmīs",
+      "zh-hans": "护送哥斯瓦米们的典籍",
+      "zh-hant": "護送哥斯瓦米們的典籍",
+      "id": "Membawa naskah para Gosvāmī",
+      "ja": "ゴースヴァーミーたちの文献",
+      "ko": "고스와미들의 경전",
+      "ar": "مخطوطات الغوسواميين",
+      "vi": "Những bản thảo của các Gosvāmī"
+     },
+     "text": {
+      "ru": "Вместе со Шринивасом и Нароттамой он повёз в восточные земли рукописи Госвами. Когда похищенные книги вернул Шринивас, Шьямананда отправился из Кхетури в Уткалу.",
+      "en": "He accompanied Śrīnivāsa and Narottama eastward with the Gosvāmīs’ manuscripts. After Śrīnivāsa recovered the stolen books, Śyāmānanda left Kheturī for Utkala.",
+      "hi": "वे श्रीनिवास और नरोत्तम के साथ गोस्वामियों की पांडुलिपियाँ लेकर पूर्वी भारत गए। श्रीनिवास ने चोरी हुई पुस्तकें वापस प्राप्त कीं, जिसके बाद श्यामानंद खेतुरी से उत्कल चले गए।",
+      "bn": "শ্রীনিবাস ও নরোত্তমের সঙ্গে গোস্বামীদের পাণ্ডুলিপি নিয়ে তিনি পূর্ব ভারতে যাত্রা করেন। শ্রীনিবাস চুরি যাওয়া গ্রন্থগুলি উদ্ধার করার পর শ্যামানন্দ খেতুরী থেকে উৎকলে চলে যান।",
+      "es": "Viajó hacia el este con Śrīnivāsa y Narottama, llevando los manuscritos de los Gosvāmīs. Cuando Śrīnivāsa recuperó los libros robados, Śyāmānanda partió de Kheturī hacia Utkala.",
+      "fr": "Avec Śrīnivāsa et Narottama, il emporta les manuscrits des Gosvāmīs vers l’est. Lorsque Śrīnivāsa eut retrouvé les ouvrages dérobés, Śyāmānanda quitta Kheturī pour Utkala.",
+      "pt-br": "Junto de Śrīnivāsa e Narottama, viajou para o leste levando os manuscritos dos Gosvāmīs. Depois que Śrīnivāsa recuperou os livros roubados, Śyāmānanda deixou Kheturī e seguiu para Utkala.",
+      "zh-hans": "他与施利尼瓦斯、纳罗塔玛携带哥斯瓦米们的手稿前往印度东部。施利尼瓦斯寻回被盗的典籍后，希亚玛南达离开凯图里，前往乌特卡拉。",
+      "zh-hant": "他與施利尼瓦斯、納羅塔瑪攜帶哥斯瓦米們的手稿前往印度東部。施利尼瓦斯尋回失竊的典籍後，希亞瑪南達離開凱圖里，前往烏特卡拉。",
+      "id": "Ia menemani Śrīnivāsa dan Narottama dalam perjalanan ke timur dengan membawa naskah para Gosvāmī. Setelah Śrīnivāsa berhasil mendapatkan kembali kitab-kitab yang dicuri, Śyāmānanda meninggalkan Kheturī menuju Utkala.",
+      "ja": "シュリーニヴァーサやナロッタマとともにゴースヴァーミーたちの写本を携え、インド東部へ向かいました。シュリーニヴァーサが盗まれた書物を取り戻した後、シャーマーナンダはケートゥリーからウトカラへ向かいました。",
+      "ko": "슈리니바사, 나로타마와 함께 고스와미들의 필사본을 가지고 인도 동부로 향했습니다. 슈리니바사가 도난당한 서적을 되찾은 뒤 샤마난다는 케투리에서 웃칼라로 떠났습니다.",
+      "ar": "رافق شرينيفاسا وناروتاما في رحلتهما شرقًا حاملين مخطوطات الغوسواميين. وبعد أن استعاد شرينيفاسا الكتب المسروقة، غادر شياماناندا خيتوري متجهًا إلى أوتكالا.",
+      "vi": "Ngài cùng Śrīnivāsa và Narottama mang bản thảo của các Gosvāmī về miền đông Ấn Độ. Sau khi Śrīnivāsa tìm lại được các sách bị đánh cắp, Śyāmānanda rời Kheturī để đến Utkala."
+     },
+     "source": 2
+    },
+    {
+     "title": {
+      "ru": "Служение в Уткале",
+      "en": "A mission in Utkala",
+      "hi": "उत्कल में सेवा",
+      "bn": "উৎকলে সেবা",
+      "es": "La misión en Utkala",
+      "fr": "Une mission à Utkala",
+      "pt-br": "A missão em Utkala",
+      "zh-hans": "在乌特卡拉的使命",
+      "zh-hant": "在烏特卡拉的使命",
+      "id": "Pengabdian di Utkala",
+      "ja": "ウトカラでの奉仕",
+      "ko": "웃칼라에서의 봉사",
+      "ar": "الخدمة في أوتكالا",
+      "vi": "Phụng sự tại Utkala"
+     },
+     "text": {
+      "ru": "Шьямананда посвятил себя распространению бхакти в землях современной Одиши и её окрестностях. Его учеником и продолжателем этого служения стал Расикананда.",
+      "en": "Śyāmānanda dedicated himself to spreading bhakti in what is now Odisha and the surrounding region. Rasikānanda became his disciple and carried on this mission.",
+      "hi": "श्यामानंद ने वर्तमान ओडिशा और उसके आसपास भक्ति के प्रसार में स्वयं को समर्पित किया। उनके शिष्य रसिकानंद ने इस सेवा को आगे बढ़ाया।",
+      "bn": "বর্তমান ওড়িশা ও পার্শ্ববর্তী অঞ্চলে ভক্তি প্রচারের কাজে শ্যামানন্দ নিজেকে উৎসর্গ করেন। তাঁর শিষ্য রসিকানন্দ এই সেবা এগিয়ে নিয়ে যান।",
+      "es": "Śyāmānanda se dedicó a difundir la bhakti en la actual Odisha y las regiones vecinas. Su discípulo Rasikānanda dio continuidad a esta labor.",
+      "fr": "Śyāmānanda se consacra à la diffusion de la bhakti dans l’Odisha actuelle et les régions voisines. Son disciple Rasikānanda poursuivit cette mission.",
+      "pt-br": "Śyāmānanda dedicou-se à difusão da bhakti na atual Odisha e nas regiões próximas. Seu discípulo Rasikānanda deu continuidade a esse trabalho.",
+      "zh-hans": "希亚玛南达致力于在今奥迪沙及其周边地区传播奉爱之道。他的弟子拉西卡南达继承了这一使命。",
+      "zh-hant": "希亞瑪南達致力於在今奧迪沙及其周邊地區傳播奉愛之道。他的弟子拉西卡南達繼承了這項使命。",
+      "id": "Śyāmānanda mendedikasikan diri untuk menyebarkan bhakti di wilayah yang kini dikenal sebagai Odisha dan sekitarnya. Muridnya, Rasikānanda, melanjutkan pengabdian tersebut.",
+      "ja": "現在のオディシャとその周辺地域でバクティを伝えることに力を尽くしました。その志は弟子のラシカーナンダに受け継がれました。",
+      "ko": "오늘날 오디샤와 그 주변 지역에 박티를 전하는 일에 헌신했습니다. 제자 라시카난다가 이 사명을 이어받았습니다.",
+      "ar": "كرّس شياماناندا نفسه لنشر البهاكتي في ما يُعرف اليوم بأوديشا والمناطق المحيطة بها. وواصل تلميذه راسيكاناندا هذه الرسالة.",
+      "vi": "Śyāmānanda dốc lòng truyền bá bhakti tại vùng nay là Odisha và các khu vực lân cận. Người đệ tử Rasikānanda đã tiếp nối sứ mệnh ấy."
+     },
+     "source": 3
+    }
+   ]
+  }
+ },
+ {
+  "id": "works",
+  "block": "journey",
+  "chapter": {
+   "en": "Works and bhajans",
+   "ru": "Труды и бхаджаны",
+   "hi": "रचनाएँ और भजन",
+   "bn": "রচনা ও ভজন",
+   "es": "Obras y bhajans",
+   "pt-br": "Obras e bhajans",
+   "fr": "Œuvres et bhajans",
+   "zh-hans": "著作与赞歌",
+   "zh-hant": "著作與讚歌",
+   "ja": "著作とバジャン",
+   "vi": "Tác phẩm và bhajan",
+   "ko": "저술과 바잔",
+   "id": "Karya dan bhajan",
+   "ar": "المؤلفات والأناشيد"
+  },
+  "own": {
+   "works": [
+    {
+     "name": "Maṅgala āroti yugala kiśora",
+     "url": "https://kksongs.org/songs/m/mangalaaratiyugalakisora.html",
+     "kind": "bhajan",
+     "source": 4,
+     "traditional": false
+    },
+    {
+     "name": "Vṛndāvana-parikramā",
+     "url": "https://harekrishnamandir.org/acharyas/sri-shyamananda-prabhu",
+     "kind": "book",
+     "source": 5,
+     "traditional": true
+    },
+    {
+     "name": "Upāsanā-sāra-saṅgraha",
+     "url": "https://harekrishnamandir.org/acharyas/sri-shyamananda-prabhu",
+     "kind": "book",
+     "source": 5,
+     "traditional": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "places",
+  "block": "journey",
+  "chapter": {
+   "en": "Places",
+   "ru": "Места",
+   "hi": "स्थान",
+   "bn": "স্থান",
+   "es": "Lugares",
+   "pt-br": "Lugares",
+   "fr": "Lieux",
+   "zh-hans": "足迹",
+   "zh-hant": "足跡",
+   "ja": "ゆかりの地",
+   "vi": "Địa danh",
+   "ko": "발자취",
+   "id": "Tempat",
+   "ar": "الأماكن"
+  },
+  "own": {
+   "places": [
+    {
+     "name": "Daṇḍeśvara",
+     "source": 0
+    },
+    {
+     "name": "Ambikā Kālnā",
+     "source": 0
+    },
+    {
+     "name": "Navadvīpa",
+     "source": 0
+    },
+    {
+     "name": "Rādhā-kuṇḍa",
+     "source": 1
+    },
+    {
+     "name": "Vṛndāvana",
+     "source": 1
+    },
+    {
+     "name": "Kheturī",
+     "source": 2
+    },
+    {
+     "name": "Utkala",
+     "source": 0
+    },
+    {
+     "name": "Gopīvallabhapura",
+     "source": 3
+    },
+    {
+     "name": "Dharendā-Bahādurapura",
+     "source": 3
+    },
+    {
+     "name": "Rohiṇī",
+     "source": 3
+    },
+    {
+     "name": "Nṛsiṃhapura",
+     "source": 3
+    }
+   ]
+  }
+ },
+ {
+  "id": "people",
+  "block": "journey",
+  "chapter": {
+   "en": "People",
+   "ru": "Личности",
+   "hi": "व्यक्तित्व",
+   "bn": "ব্যক্তিত্ব",
+   "es": "Personas",
+   "pt-br": "Pessoas",
+   "fr": "Personnes",
+   "zh-hans": "相关人物",
+   "zh-hant": "相關人物",
+   "ja": "ゆかりの人々",
+   "vi": "Nhân vật",
+   "ko": "관련 인물",
+   "id": "Tokoh terkait",
+   "ar": "الشخصيات"
+  },
+  "own": {
+   "people": [
+    {
+     "id": "srinivasa-acharya",
+     "role": 7
+    },
+    {
+     "id": "narottama-dasa-thakura",
+     "role": 7
+    },
+    {
+     "id": "rasikananda",
+     "role": 6
+    }
+   ]
+  }
+ },
+ {
+  "id": "sources",
+  "block": "journey",
+  "chapter": {
+   "en": "Sources",
+   "ru": "Источники",
+   "hi": "स्रोत",
+   "bn": "সূত্র",
+   "es": "Fuentes",
+   "pt-br": "Fontes",
+   "fr": "Sources",
+   "zh-hans": "资料来源",
+   "zh-hant": "資料來源",
+   "ja": "出典",
+   "vi": "Nguồn tư liệu",
+   "ko": "출처",
+   "id": "Sumber",
+   "ar": "المصادر"
+  },
+  "own": {
+   "sources": [
+    {
+     "label": "nimaipandit.ning.com",
+     "url": "https://nimaipandit.ning.com/profiles/blogs/bhakti-ratnakara-chapter-1"
+    },
+    {
+     "label": "harekrsna.com",
+     "url": "https://www.harekrsna.com/sun/editorials/br/br62.htm"
+    },
+    {
+     "label": "dandavats.com",
+     "url": "https://www.dandavats.com/?p=68025"
+    },
+    {
+     "label": "bbtirtha.org",
+     "url": "https://www.bbtirtha.org/EN/text/8"
+    },
+    {
+     "label": "kksongs.org",
+     "url": "https://kksongs.org/songs/m/mangalaaratiyugalakisora.html"
+    },
+    {
+     "label": "harekrishnamandir.org",
+     "url": "https://harekrishnamandir.org/acharyas/sri-shyamananda-prabhu"
+    }
+   ]
+  }
+ }
+]

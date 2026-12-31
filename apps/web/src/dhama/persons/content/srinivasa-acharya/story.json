@@ -1,0 +1,478 @@
+[
+ {
+  "id": "intro",
+  "block": "journey",
+  "media": "view",
+  "own": {
+   "credit": {
+    "place": "Jagannātha Purī",
+    "url": "https://commons.wikimedia.org/wiki/File:Shri_Jagannath_temple.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "Prachites",
+    "w": 1600,
+    "h": 1010
+   }
+  }
+ },
+ {
+  "id": "life",
+  "block": "journey",
+  "chapter": {
+   "en": "Life",
+   "ru": "Жизнь",
+   "hi": "जीवन",
+   "bn": "জীবন",
+   "es": "Vida",
+   "pt-br": "Vida",
+   "fr": "Vie",
+   "zh-hans": "生平",
+   "zh-hant": "生平",
+   "ja": "生涯",
+   "vi": "Cuộc đời",
+   "ko": "생애",
+   "id": "Kehidupan",
+   "ar": "السيرة"
+  },
+  "own": {
+   "moments": [
+    {
+     "title": {
+      "ru": "Бенгалия · XVI век",
+      "en": "Bengal · 16th century",
+      "hi": "बंगाल · सोलहवीं शताब्दी",
+      "bn": "বাংলা · ষোড়শ শতক",
+      "es": "Bengala · Siglo XVI",
+      "fr": "Bengale · XVIᵉ siècle",
+      "pt-br": "Bengala · Século XVI",
+      "id": "Benggala · Abad ke-16",
+      "vi": "Bengal · Thế kỷ XVI",
+      "zh-hans": "十六世纪的孟加拉",
+      "zh-hant": "十六世紀的孟加拉",
+      "ja": "16世紀のベンガル",
+      "ko": "16세기 벵골",
+      "ar": "البنغال في القرن السادس عشر"
+     },
+     "text": {
+      "ru": "Шриниваса родился в деревне Чакханди в полнолуние месяца вайшакха. Отец рассказывал ему об играх Шримати Радхарани и Кришны, а мать учила петь киртан.",
+      "en": "Śrīnivāsa was born in the village of Cākhandi on the full moon of Vaiśākha. His father told him stories of Rādhā and Kṛṣṇa, and his mother taught him to sing kīrtana.",
+      "hi": "वैशाख पूर्णिमा के दिन चाखन्दी गाँव में श्रीनिवास का जन्म हुआ। पिता उन्हें राधा-कृष्ण की लीलाएँ सुनाते थे और माँ ने उन्हें कीर्तन करना सिखाया।",
+      "bn": "বৈশাখী পূর্ণিমায় চাখন্দি গ্রামে শ্রীনিবাসের জন্ম। বাবার মুখে শুনতেন রাধাকৃষ্ণের লীলাকথা। মায়ের কাছে শিখেছিলেন কীর্তন।",
+      "es": "Śrīnivāsa nació en la aldea de Cākhandi el día de luna llena del mes de Vaiśākha. Su padre le contaba los pasatiempos de Rādhā y Kṛṣṇa. Su madre le enseñó a cantar kīrtana.",
+      "fr": "Śrīnivāsa naquit au village de Cākhandi, le jour de la pleine lune de Vaiśākha. Son père lui racontait les jeux divins de Rādhā et Kṛṣṇa. Sa mère l’initia au chant du kīrtana.",
+      "pt-br": "Śrīnivāsa nasceu no vilarejo de Cākhandi, no dia de lua cheia do mês de Vaiśākha. O pai lhe contava os passatempos de Rādhā e Kṛṣṇa. A mãe o ensinou a cantar kīrtana.",
+      "id": "Śrīnivāsa lahir di Desa Cākhandi saat purnama bulan Vaiśākha. Ayahnya kerap menuturkan kisah Rādhā dan Kṛṣṇa, sedangkan ibunya mengajarinya melantunkan kīrtana.",
+      "vi": "Śrīnivāsa chào đời ở làng Cākhandi vào ngày rằm tháng Vaiśākha. Cha thường kể cho ông nghe về những cuộc du hí của Rādhā và Kṛṣṇa, còn mẹ dạy ông hát kīrtana.",
+      "zh-hans": "施里尼瓦萨出生在外沙卡月的满月日，家乡是查坎迪村。父亲常给他讲茹阿妲与奎师那的神圣逍遥时光，母亲则教他唱诵圣名。",
+      "zh-hant": "施里尼瓦薩出生於外沙卡月的滿月日，家鄉是查坎迪村。父親常說起茹阿妲與奎師那的神聖逍遙時光，母親則教他唱誦聖名。",
+      "ja": "シュリーニヴァーサはヴァイシャーカ月の満月の日にチャーカンディ村で生まれました。父はラーダーとクリシュナの神聖な遊戯を語り聞かせ、母はキールタンの歌い方を教えました。",
+      "ko": "스리니바사는 바이샤카월 보름날 차칸디 마을에서 태어났습니다. 아버지는 라다와 끄리쉬나의 신성한 유희를 들려주었고 어머니는 키르탄을 부르는 법을 가르쳐 주었습니다.",
+      "ar": "وُلد شرينيڤاسا في قرية تشاخاندي يوم اكتمال البدر من شهر ڤايشاخا. كان أبوه يروي له حكايات رادها وكريشنا، وعلّمته أمّه إنشاد الكيرتان."
+     },
+     "source": 0
+    },
+    {
+     "title": {
+      "ru": "Два учителя во Вриндаване",
+      "en": "Two teachers in Vṛndāvana",
+      "hi": "वृन्दावन में दो गुरु",
+      "bn": "বৃন্দাবনে দুই গুরু",
+      "es": "Dos maestros en Vṛndāvana",
+      "fr": "Deux maîtres à Vṛndāvana",
+      "pt-br": "Dois mestres em Vṛndāvana",
+      "id": "Dua guru di Vṛndāvana",
+      "vi": "Hai vị thầy ở Vṛndāvana",
+      "zh-hans": "温达文的两位老师",
+      "zh-hant": "溫達文的兩位老師",
+      "ja": "ヴリンダーヴァナの二人の師",
+      "ko": "브린다바나의 두 스승",
+      "ar": "معلّمان في ڤرينداڤانا"
+     },
+     "text": {
+      "ru": "Гопала Бхатта Госвами дал Шринивасе посвящение. Под руководством Дживы Госвами он изучал вайшнавские писания.",
+      "en": "Gopāla Bhaṭṭa Gosvāmī initiated Śrīnivāsa. Jīva Gosvāmī guided his study of the Vaiṣṇava scriptures.",
+      "hi": "श्रीनिवास ने गोपाल भट्ट गोस्वामी से दीक्षा ली और जीव गोस्वामी के मार्गदर्शन में वैष्णव शास्त्रों का अध्ययन किया।",
+      "bn": "গোপাল ভট্ট গোস্বামীর কাছে দীক্ষা নেন শ্রীনিবাস। জীব গোস্বামীর কাছে অধ্যয়ন করেন বৈষ্ণব শাস্ত্র।",
+      "es": "Recibió la iniciación de Gopāla Bhaṭṭa Gosvāmī y estudió las escrituras vaiṣṇavas bajo la guía de Jīva Gosvāmī.",
+      "fr": "Il reçut l’initiation de Gopāla Bhaṭṭa Gosvāmī et étudia les écritures vaiṣṇavas auprès de Jīva Gosvāmī.",
+      "pt-br": "Śrīnivāsa recebeu iniciação de Gopāla Bhaṭṭa Gosvāmī e estudou as escrituras vaiṣṇavas sob a orientação de Jīva Gosvāmī.",
+      "id": "Śrīnivāsa menerima inisiasi dari Gopāla Bhaṭṭa Gosvāmī dan mempelajari kitab suci Vaiṣṇava di bawah bimbingan Jīva Gosvāmī.",
+      "vi": "Śrīnivāsa thọ pháp từ Gopāla Bhaṭṭa Gosvāmī và học kinh điển Vaiṣṇava dưới sự chỉ dẫn của Jīva Gosvāmī.",
+      "zh-hans": "戈帕尔·巴塔·哥斯瓦米为他举行了入门仪式。他又跟随吉瓦·哥斯瓦米研习毗湿奴派经典。",
+      "zh-hant": "戈帕爾·巴塔·哥斯瓦米為他舉行了入門儀式。他又跟隨吉瓦·哥斯瓦米研習毗濕奴派經典。",
+      "ja": "ゴーパーラ・バッタ・ゴースワーミーから入門の儀式を受け、ジーヴァ・ゴースワーミーのもとでヴァイシュナヴァの聖典を学びました。",
+      "ko": "스리니바사는 고팔라 밧타 고스와미에게 입문을 받고 지바 고스와미의 가르침을 받으며 바이쉬나바 경전을 공부했습니다.",
+      "ar": "تلقّى شرينيڤاسا طقوس التلمذة على يد غوبالا بهاتّا غوسوامي، ودرس نصوص الڤايشناڤا المقدّسة على يد جيڤا غوسوامي."
+     },
+     "source": 1
+    },
+    {
+     "title": {
+      "ru": "Рукописи в пути",
+      "en": "Manuscripts on the road",
+      "hi": "बैलगाड़ी में पाण्डुलिपियाँ",
+      "bn": "গোরুর গাড়িতে পুঁথি",
+      "es": "Rumbo a Bengala",
+      "fr": "En route pour le Bengale",
+      "pt-br": "A caminho da Bengala",
+      "id": "Menuju Benggala",
+      "vi": "Trên đường về Bengal",
+      "zh-hans": "牛车上的手抄本",
+      "zh-hant": "牛車上的手抄本",
+      "ja": "写本を牛車に載せて",
+      "ko": "소달구지에 실은 필사본",
+      "ar": "المخطوطات في طريقها إلى البنغال"
+     },
+     "text": {
+      "ru": "По поручению Дживы Госвами и вайшнавов Враджа Шриниваса, Нароттам и Шьямананда повезли рукописи в Бенгалию на повозке, запряжённой волами.",
+      "en": "At the request of Jīva Gosvāmī and the Vaiṣṇavas of Vraja, Śrīnivāsa, Narottama and Śyāmānanda set out for Bengal with the manuscripts on a bullock cart.",
+      "hi": "जीव गोस्वामी और ब्रज के वैष्णवों की आज्ञा से श्रीनिवास, नरोत्तम और श्यामानन्द पाण्डुलिपियाँ बैलगाड़ी पर रखकर बंगाल के लिए निकले।",
+      "bn": "জীব গোস্বামী ও ব্রজের বৈষ্ণবদের আদেশে শ্রীনিবাস, নরোত্তম আর শ্যামানন্দ গোরুর গাড়িতে পুঁথি নিয়ে বাংলার পথে রওনা হলেন।",
+      "es": "Por encargo de Jīva Gosvāmī y los vaiṣṇavas de Vraja, Śrīnivāsa, Narottama y Śyāmānanda partieron hacia Bengala con los manuscritos en una carreta de bueyes.",
+      "fr": "À la demande de Jīva Gosvāmī et des vaiṣṇavas de Vraja, Śrīnivāsa, Narottama et Śyāmānanda partirent pour le Bengale. Une charrette tirée par des bœufs transportait les manuscrits.",
+      "pt-br": "A pedido de Jīva Gosvāmī e dos vaiṣṇavas de Vraja, Śrīnivāsa, Narottama e Śyāmānanda partiram rumo à Bengala com os manuscritos num carro de boi.",
+      "id": "Atas amanat Jīva Gosvāmī dan para Vaiṣṇava di Vraja, Śrīnivāsa, Narottama, dan Śyāmānanda berangkat ke Benggala. Mereka mengangkut naskah itu dengan pedati.",
+      "vi": "Theo lời dặn của Jīva Gosvāmī và các vị Vaiṣṇava ở Vraja, Śrīnivāsa, Narottama và Śyāmānanda chất các bản chép tay lên xe bò rồi lên đường về Bengal.",
+      "zh-hans": "受吉瓦·哥斯瓦米和布茹阿佳众位奉献者的嘱托，施里尼瓦萨与纳若塔姆、夏玛南达将手抄本装上牛车，启程前往孟加拉。",
+      "zh-hant": "受吉瓦·哥斯瓦米和布茹阿佳眾位奉獻者所託，施里尼瓦薩與納若塔姆、夏瑪南達將手抄本裝上牛車，啟程前往孟加拉。",
+      "ja": "ジーヴァ・ゴースワーミーとヴラジャの信徒たちの依頼を受け、シュリーニヴァーサはナロッタマ、シャーマーナンダとともに、写本を牛車に載せてベンガルへ向かいました。",
+      "ko": "지바 고스와미와 브라자의 신도들의 부탁을 받은 스리니바사는 나롯타마, 샤마난다와 함께 필사본을 소달구지에 싣고 벵골로 떠났습니다.",
+      "ar": "عهد جيڤا غوسوامي وأتباع الڤايشناڤا في ڤراجا إلى شرينيڤاسا وناروتّاما وشياماناندا بنقل المخطوطات إلى البنغال. فحملوها على عربة تجرّها الثيران وانطلقوا."
+     },
+     "source": 0
+    },
+    {
+     "title": {
+      "ru": "Царь Вишнупура",
+      "en": "The king of Viṣṇupura",
+      "hi": "विष्णुपुर के राजा",
+      "bn": "বিষ্ণুপুরের রাজা",
+      "es": "El rey de Viṣṇupura",
+      "fr": "Le roi de Viṣṇupura",
+      "pt-br": "O rei de Viṣṇupura",
+      "id": "Raja Viṣṇupura",
+      "vi": "Vua xứ Viṣṇupura",
+      "zh-hans": "毗湿奴普尔的国王",
+      "zh-hant": "毗濕奴普爾的國王",
+      "ja": "ヴィシュヌプラの王",
+      "ko": "비쉬누푸라의 왕",
+      "ar": "ملك ڤيشنوبورا"
+     },
+     "text": {
+      "ru": "По преданию, в Вишнупуре сундук с рукописями похитили. Царь Вира Хамбира, слушавший объяснения Шринивасы к «Бхагаватам», вернул книги и позднее стал его учеником.",
+      "en": "Tradition tells of a chest of manuscripts stolen in Viṣṇupura. King Vīra Hambīra heard Śrīnivāsa expound the Bhāgavatam, returned the books and later became his disciple.",
+      "hi": "कथा है कि विष्णुपुर में पाण्डुलिपियों का सन्दूक चोरी हो गया। राजा वीर हम्बीर ने श्रीनिवास से भागवत की कथा सुनी, ग्रन्थ लौटा दिए और बाद में उनके शिष्य बन गए।",
+      "bn": "কথিত আছে, বিষ্ণুপুরে পুঁথির সিন্দুক চুরি যায়। রাজা বীর হাম্বীর শ্রীনিবাসের মুখে ভাগবতের ব্যাখ্যা শোনেন। তিনি পুঁথি ফিরিয়ে দেন এবং পরে তাঁর শিষ্য হন।",
+      "es": "Cuenta la tradición que en Viṣṇupura les robaron el cofre con los manuscritos. El rey Vīra Hambīra escuchó a Śrīnivāsa explicar el Bhāgavatam, devolvió los libros y más tarde se hizo discípulo suyo.",
+      "fr": "La tradition raconte qu’à Viṣṇupura, on leur déroba le coffre contenant les manuscrits. Le roi Vīra Hambīra écouta Śrīnivāsa commenter le Bhāgavatam, restitua les livres et devint par la suite son disciple.",
+      "pt-br": "Conta a tradição que em Viṣṇupura roubaram o baú com os manuscritos. O rei Vīra Hambīra ouviu Śrīnivāsa explicar o Bhāgavatam, devolveu os livros e mais tarde se tornou seu discípulo.",
+      "id": "Menurut kisah yang diwariskan turun-temurun, peti berisi naskah itu dicuri di Viṣṇupura. Raja Vīra Hambīra mendengarkan uraian Śrīnivāsa tentang Bhāgavatam, mengembalikan kitab-kitab itu, lalu menjadi muridnya.",
+      "vi": "Tương truyền, chiếc rương đựng các bản chép tay bị đánh cắp ở Viṣṇupura. Vua Vīra Hambīra nghe Śrīnivāsa giảng giải Bhāgavatam, trao trả sách rồi sau đó trở thành đệ tử của ông.",
+      "zh-hans": "相传，装着手抄本的箱子在毗湿奴普尔被盗。维拉·汉比尔国王听施里尼瓦萨讲解《圣典博伽瓦谭》后，归还了书稿，后来还拜他为师。",
+      "zh-hant": "相傳，裝著手抄本的箱子在毗濕奴普爾遭竊。維拉·漢比爾國王聽施里尼瓦薩講解《聖典博伽瓦譚》後，歸還了書稿，日後還拜他為師。",
+      "ja": "伝承によれば、写本の入った箱はヴィシュヌプラで盗まれました。ヴィーラ・ハンビーラ王はシュリーニヴァーサの『バーガヴァタム』の講義を聴き、写本を返しました。のちに王自身も彼の弟子となります。",
+      "ko": "전승에 따르면 일행은 비쉬누푸라에서 필사본을 담은 궤짝을 도둑맞았습니다. 비라 함비라 왕은 스리니바사의 《바가바땀》 강의를 듣고 책을 돌려주었습니다. 훗날 왕도 그의 제자가 되었습니다.",
+      "ar": "تروي التقاليد أن صندوق المخطوطات سُرق في ڤيشنوبورا. واستمع الملك ڤيرا هامبيرا إلى شرينيڤاسا وهو يشرح البهاغاڤاتام، فأعاد الكتب ثم أصبح من تلاميذه."
+     },
+     "source": 0
+    },
+    {
+     "title": {
+      "ru": "Ученики в Яджиграме",
+      "en": "Students in Yājigrāma",
+      "hi": "याजीग्राम के शिष्य",
+      "bn": "যাজিগ্রামে শিষ্যদের সঙ্গে",
+      "es": "Los discípulos de Yājigrāma",
+      "fr": "Les disciples de Yājigrāma",
+      "pt-br": "Os discípulos de Yājigrāma",
+      "id": "Para murid di Yājigrāma",
+      "vi": "Các đệ tử ở Yājigrāma",
+      "zh-hans": "在亚吉格拉姆授课",
+      "zh-hant": "在亞吉格拉姆授課",
+      "ja": "ヤージグラーマの弟子たち",
+      "ko": "야지그라마의 제자들",
+      "ar": "تلاميذ ياجيغراما"
+     },
+     "text": {
+      "ru": "Здесь Шриниваса разбирал с учениками труды Госвами. Среди его учеников был Рамачандра Кавирадж.",
+      "en": "Here Śrīnivāsa taught the works of the Gosvāmīs. Among his disciples was Rāmacandra Kavirāja.",
+      "hi": "यहाँ श्रीनिवास अपने शिष्यों को गोस्वामियों के ग्रन्थ समझाते थे। रामचन्द्र कविराज भी उनके शिष्यों में से एक थे।",
+      "bn": "এখানে শ্রীনিবাস শিষ্যদের গোস্বামীদের গ্রন্থ পড়াতেন। তাঁর অন্যতম শিষ্য ছিলেন রামচন্দ্র কবিরাজ।",
+      "es": "Allí Śrīnivāsa enseñaba las obras de los Gosvāmīs a sus discípulos. Uno de ellos era Rāmacandra Kavirāja.",
+      "fr": "Śrīnivāsa y expliquait les ouvrages des Gosvāmīs à ses disciples, parmi lesquels figurait Rāmacandra Kavirāja.",
+      "pt-br": "Ali, Śrīnivāsa ensinava aos discípulos as obras dos Gosvāmīs. Um deles era Rāmacandra Kavirāja.",
+      "id": "Di sini Śrīnivāsa mengajarkan karya para Gosvāmī kepada murid-muridnya. Salah satunya ialah Rāmacandra Kavirāja.",
+      "vi": "Tại đây, Śrīnivāsa giảng giải các tác phẩm của các vị Gosvāmī cho đệ tử. Trong số đó có Rāmacandra Kavirāja.",
+      "zh-hans": "施里尼瓦萨在这里为弟子讲解哥斯瓦米们的著作。茹阿玛昌德拉·卡维拉杰就是他的弟子之一。",
+      "zh-hant": "施里尼瓦薩在此為弟子講解哥斯瓦米們的著作。茹阿瑪昌德拉·卡維拉傑便是他的弟子之一。",
+      "ja": "ここでシュリーニヴァーサは弟子たちにゴースワーミーの著作を講じました。弟子の一人がラーマチャンドラ・カヴィラージャです。",
+      "ko": "이곳에서 스리니바사는 제자들에게 고스와미들의 저술을 가르쳤습니다. 라마찬드라 카비라자도 그중 한 사람이었습니다.",
+      "ar": "هنا كان شرينيڤاسا يشرح لتلاميذه مؤلفات الغوسواميين. وكان من بينهم راماتشاندرا كاڤيراجا."
+     },
+     "source": 0
+    },
+    {
+     "title": {
+      "ru": "Полнолуние в Кхетури",
+      "en": "The full moon at Kheturī",
+      "hi": "खेतुरी में फाल्गुन पूर्णिमा",
+      "bn": "খেতুরিতে ফাল্গুনী পূর্ণিমা",
+      "es": "Luna llena en Kheturī",
+      "fr": "Pleine lune à Kheturī",
+      "pt-br": "Lua cheia em Kheturī",
+      "id": "Purnama di Kheturī",
+      "vi": "Ngày rằm ở Kheturī",
+      "zh-hans": "凯图里的满月节庆",
+      "zh-hant": "凱圖里的滿月慶典",
+      "ja": "ケートゥリーの満月祭",
+      "ko": "케투리의 보름 축제",
+      "ar": "يوم البدر في خيتوري"
+     },
+     "text": {
+      "ru": "На празднике Нароттама даса Тхакура в полнолуние месяца пхалгуна Шриниваса провёл обряд установления Божеств и совершил первую пуджу.",
+      "en": "At Narottama Dāsa Ṭhākura’s festival on the full moon of Phālguna, Śrīnivāsa installed the Deities and offered the first pūjā.",
+      "hi": "नरोत्तम दास ठाकुर के उत्सव में श्रीनिवास ने विग्रहों की प्रतिष्ठा की और पहली पूजा की।",
+      "bn": "নরোত্তম দাস ঠাকুরের মহোৎসবে শ্রীনিবাস বিগ্রহ প্রতিষ্ঠা করেন। প্রথম পূজাও তিনিই করেন।",
+      "es": "En la fiesta que organizó Narottama Dāsa Ṭhākura en la luna llena de Phālguna, Śrīnivāsa presidió la instalación de las Deidades y ofreció la primera pūjā.",
+      "fr": "Lors de la fête organisée par Narottama Dāsa Ṭhākura à la pleine lune de Phālguna, Śrīnivāsa présida la cérémonie d’installation des Divinités et célébra la première pūjā.",
+      "pt-br": "No festival que Narottama Dāsa Ṭhākura organizou na lua cheia de Phālguna, Śrīnivāsa conduziu a instalação das Deidades e ofereceu a primeira pūjā.",
+      "id": "Saat purnama bulan Phālguna, Narottama Dāsa Ṭhākura menggelar perayaan di Kheturī. Śrīnivāsa memimpin upacara peresmian Arca dan mempersembahkan pūjā pertama.",
+      "vi": "Trong lễ hội do Narottama Dāsa Ṭhākura tổ chức vào ngày rằm tháng Phālguna, Śrīnivāsa chủ trì lễ an vị các Thánh tượng và cử hành nghi thức pūjā đầu tiên.",
+      "zh-hans": "帕尔古纳月的满月日，纳若塔姆·达斯·塔库尔在凯图里举办庆典。施里尼瓦萨主持了神像安奉仪式，并献上首次礼拜。",
+      "zh-hant": "帕爾古納月的滿月日，納若塔姆·達斯·塔庫爾在凱圖里舉辦慶典。施里尼瓦薩主持了神像安奉儀式，並獻上首次禮拜。",
+      "ja": "ファールグナ月の満月の日、ナロッタマ・ダーサ・タークラが催した祭りで、シュリーニヴァーサは神像をお迎えする儀式を執り行い、最初のプージャーを捧げました。",
+      "ko": "팔구나월 보름날 나롯타마 다사 타쿠라가 연 축제에서 스리니바사는 신상 봉안식을 주관하고 첫 푸자를 올렸습니다.",
+      "ar": "في مهرجان أقامه ناروتّاما داسا تهاكورا عند اكتمال بدر شهر فالغونا، تولّى شرينيڤاسا مراسم تنصيب التماثيل المقدّسة وأدّى أول شعائر البوجا."
+     },
+     "source": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "works",
+  "block": "journey",
+  "chapter": {
+   "en": "Works and bhajans",
+   "ru": "Труды и бхаджаны",
+   "hi": "रचनाएँ और भजन",
+   "bn": "রচনা ও ভজন",
+   "es": "Obras y bhajans",
+   "pt-br": "Obras e bhajans",
+   "fr": "Œuvres et bhajans",
+   "zh-hans": "著作与赞歌",
+   "zh-hant": "著作與讚歌",
+   "ja": "著作とバジャン",
+   "vi": "Tác phẩm và bhajan",
+   "ko": "저술과 바잔",
+   "id": "Karya dan bhajan",
+   "ar": "المؤلفات والأناشيد"
+  },
+  "own": {
+   "works": [
+    {
+     "name": "Śrī Śrī Ṣaḍ-gosvāmy-aṣṭaka",
+     "url": "https://kksongs.org/songs/k/krsnotkirtana.html",
+     "kind": "prayer",
+     "source": 3,
+     "traditional": false
+    },
+    {
+     "name": "Premaka Puñjarī Śuna Guṇa Mañjarī",
+     "url": "https://harekrishnamandir.org/songs/premaka-punjari-suna-guna-manjari",
+     "kind": "bhajan",
+     "source": 4,
+     "traditional": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "places",
+  "block": "journey",
+  "chapter": {
+   "en": "Places",
+   "ru": "Места",
+   "hi": "स्थान",
+   "bn": "স্থান",
+   "es": "Lugares",
+   "pt-br": "Lugares",
+   "fr": "Lieux",
+   "zh-hans": "足迹",
+   "zh-hant": "足跡",
+   "ja": "ゆかりの地",
+   "vi": "Địa danh",
+   "ko": "발자취",
+   "id": "Tempat",
+   "ar": "الأماكن"
+  },
+  "own": {
+   "places": [
+    {
+     "name": "Cākhandi",
+     "source": 0
+    },
+    {
+     "name": "Yājigrāma",
+     "source": 0
+    },
+    {
+     "name": "Śrīkhaṇḍa",
+     "source": 0
+    },
+    {
+     "name": "Jagannātha Purī",
+     "source": 0
+    },
+    {
+     "name": "Śāntipura",
+     "source": 0
+    },
+    {
+     "name": "Khaḍadaha",
+     "source": 0
+    },
+    {
+     "name": "Khānākula Kṛṣṇanagara",
+     "source": 0
+    },
+    {
+     "name": "Agradvīpa",
+     "source": 0
+    },
+    {
+     "name": "Kāṭwā",
+     "source": 0
+    },
+    {
+     "name": "Maureśvara",
+     "source": 0
+    },
+    {
+     "name": "Ekacakrā",
+     "source": 0
+    },
+    {
+     "name": "Kāśī",
+     "source": 0
+    },
+    {
+     "name": "Ayodhyā",
+     "source": 0
+    },
+    {
+     "name": "Prayāga",
+     "source": 0
+    },
+    {
+     "name": "Vṛndāvana",
+     "source": 0
+    },
+    {
+     "name": "Rādhā-kuṇḍa",
+     "source": 0
+    },
+    {
+     "name": "Viṣṇupura",
+     "source": 0
+    },
+    {
+     "name": "Navadvīpa",
+     "source": 0
+    },
+    {
+     "name": "Kāñcanagaḍiyā",
+     "source": 0
+    },
+    {
+     "name": "Budharī",
+     "source": 0
+    },
+    {
+     "name": "Kheturī",
+     "source": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "people",
+  "block": "journey",
+  "chapter": {
+   "en": "People",
+   "ru": "Личности",
+   "hi": "व्यक्तित्व",
+   "bn": "ব্যক্তিত্ব",
+   "es": "Personas",
+   "pt-br": "Pessoas",
+   "fr": "Personnes",
+   "zh-hans": "相关人物",
+   "zh-hant": "相關人物",
+   "ja": "ゆかりの人々",
+   "vi": "Nhân vật",
+   "ko": "관련 인물",
+   "id": "Tokoh terkait",
+   "ar": "الشخصيات"
+  },
+  "own": {
+   "people": [
+    {
+     "id": "narottama-dasa-thakura",
+     "role": 7
+    },
+    {
+     "id": "shyamananda-pandita",
+     "role": 7
+    },
+    {
+     "id": "ramachandra-kaviraja",
+     "role": 6
+    }
+   ]
+  }
+ },
+ {
+  "id": "sources",
+  "block": "journey",
+  "chapter": {
+   "en": "Sources",
+   "ru": "Источники",
+   "hi": "स्रोत",
+   "bn": "সূত্র",
+   "es": "Fuentes",
+   "pt-br": "Fontes",
+   "fr": "Sources",
+   "zh-hans": "资料来源",
+   "zh-hant": "資料來源",
+   "ja": "出典",
+   "vi": "Nguồn tư liệu",
+   "ko": "출처",
+   "id": "Sumber",
+   "ar": "المصادر"
+  },
+  "own": {
+   "sources": [
+    {
+     "label": "iskconbangalore.org",
+     "url": "https://www.iskconbangalore.org/blog/sri-srinivasa-acharya/"
+    },
+    {
+     "label": "jayapatakaswamiarchives.net",
+     "url": "https://jayapatakaswamiarchives.net/20210216.html"
+    },
+    {
+     "label": "vedabase.io",
+     "url": "https://vedabase.io/en/library/cc/adi/10/105/"
+    },
+    {
+     "label": "kksongs.org",
+     "url": "https://kksongs.org/authors/list/srinivasa.html"
+    },
+    {
+     "label": "harekrishnamandir.org",
+     "url": "https://harekrishnamandir.org/songs/authors/srinivasa-acarya"
+    }
+   ]
+  }
+ }
+]

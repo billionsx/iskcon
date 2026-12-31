@@ -1,0 +1,78 @@
+{
+ "id": "srinivasa-acharya",
+ "slug": "shrinivas-acharya",
+ "status": "hidden",
+ "aliases": [],
+ "aliasesRu": [
+  "шринивас-ачарья"
+ ],
+ "library": [
+  "srinivasa-acharya"
+ ],
+ "name": {
+  "ru": "Шрила Шринивас Ачарья",
+  "en": "Śrīnivāsa Ācārya",
+  "hi": "श्रीनिवास आचार्य",
+  "bn": "শ্রীনিবাস আচার্য",
+  "es": "Śrīnivāsa Ācārya",
+  "fr": "Śrīnivāsa Ācārya",
+  "pt-br": "Śrīnivāsa Ācārya",
+  "id": "Śrīnivāsa Ācārya",
+  "vi": "Śrīnivāsa Ācārya",
+  "zh-hans": "施里尼瓦萨·阿查尔亚",
+  "zh-hant": "施里尼瓦薩·阿查爾亞",
+  "ja": "シュリーニヴァーサ・アーチャーリヤ",
+  "ko": "스리니바사 아차리야",
+  "ar": "شرينيڤاسا آتشاريا"
+ },
+ "short": {
+  "ru": "Шринивас Ачарья",
+  "en": "Śrīnivāsa Ācārya",
+  "hi": "श्रीनिवास आचार्य",
+  "bn": "শ্রীনিবাস আচার্য",
+  "es": "Śrīnivāsa Ācārya",
+  "fr": "Śrīnivāsa Ācārya",
+  "pt-br": "Śrīnivāsa Ācārya",
+  "id": "Śrīnivāsa Ācārya",
+  "vi": "Śrīnivāsa Ācārya",
+  "zh-hans": "施里尼瓦萨·阿查尔亚",
+  "zh-hant": "施里尼瓦薩·阿查爾亞",
+  "ja": "シュリーニヴァーサ・アーチャーリヤ",
+  "ko": "스리니바사 아차리야",
+  "ar": "شرينيڤاسا آتشاريا"
+ },
+ "title": {
+  "ru": "Шрила Шринивас Ачарья · Mahābhāva Dhāma",
+  "en": "Śrīnivāsa Ācārya · Mahābhāva Dhāma",
+  "hi": "श्रीनिवास आचार्य · Mahābhāva Dhāma",
+  "bn": "শ্রীনিবাস আচার্য · Mahābhāva Dhāma",
+  "es": "Śrīnivāsa Ācārya · Mahābhāva Dhāma",
+  "fr": "Śrīnivāsa Ācārya · Mahābhāva Dhāma",
+  "pt-br": "Śrīnivāsa Ācārya · Mahābhāva Dhāma",
+  "id": "Śrīnivāsa Ācārya · Mahābhāva Dhāma",
+  "vi": "Śrīnivāsa Ācārya · Mahābhāva Dhāma",
+  "zh-hans": "施里尼瓦萨·阿查尔亚 · Mahābhāva Dhāma",
+  "zh-hant": "施里尼瓦薩·阿查爾亞 · Mahābhāva Dhāma",
+  "ja": "シュリーニヴァーサ・アーチャーリヤ · Mahābhāva Dhāma",
+  "ko": "스리니바사 아차리야 · Mahābhāva Dhāma",
+  "ar": "شرينيڤاسا آتشاريا · Mahābhāva Dhāma"
+ },
+ "description": {
+  "ru": "Из Вриндавана в Бенгалию Шриниваса вёз рукописи Госвами. Позже в Яджиграме он читал эти труды вместе с учениками.",
+  "en": "Śrīnivāsa carried the Gosvāmīs’ manuscripts from Vṛndāvana to Bengal. In Yājigrāma he would sit down with his students to study those very works.",
+  "hi": "श्रीनिवास वृन्दावन से गोस्वामियों के ग्रन्थों की पाण्डुलिपियाँ बंगाल ले आए। बाद में याजीग्राम में उन्होंने अपने शिष्यों को यही ग्रन्थ पढ़ाए।",
+  "bn": "বৃন্দাবন থেকে গোস্বামীদের লেখা পুঁথি বাংলায় নিয়ে এসেছিলেন শ্রীনিবাস। পরে যাজিগ্রামে শিষ্যদের সেই সব গ্রন্থ পড়াতেন তিনি।",
+  "es": "Śrīnivāsa llevó a Bengala los manuscritos de los Gosvāmīs de Vṛndāvana. Tiempo después, en Yājigrāma, estudiaría esas mismas obras con sus discípulos.",
+  "fr": "De Vṛndāvana, Śrīnivāsa rapporta au Bengale les manuscrits des Gosvāmīs. C’est à Yājigrāma qu’il étudia ensuite ces mêmes ouvrages avec ses disciples.",
+  "pt-br": "Śrīnivāsa levou os manuscritos dos Gosvāmīs de Vṛndāvana para a Bengala. Mais tarde, em Yājigrāma, estudou essas mesmas obras com seus discípulos.",
+  "id": "Śrīnivāsa membawa naskah karya para Gosvāmī dari Vṛndāvana ke Benggala. Di Yājigrāma, ia kemudian mengkaji karya-karya itu bersama para muridnya.",
+  "vi": "Śrīnivāsa mang những bản chép tay các tác phẩm của các vị Gosvāmī từ Vṛndāvana về Bengal. Về sau, tại Yājigrāma, ông cùng các đệ tử tìm hiểu chính những tác phẩm ấy.",
+  "zh-hans": "施里尼瓦萨把哥斯瓦米们的著作手抄本从温达文带回孟加拉。后来，他在亚吉格拉姆和弟子们一起研读这些著作。",
+  "zh-hant": "施里尼瓦薩把哥斯瓦米們的著作手抄本從溫達文帶回孟加拉。後來，他在亞吉格拉姆與弟子們一同研讀這些著作。",
+  "ja": "シュリーニヴァーサは、ゴースワーミーたちの著作を写本の形でヴリンダーヴァナからベンガルへ持ち帰りました。のちにヤージグラーマで、弟子たちとともにその書物を読み解きます。",
+  "ko": "스리니바사는 고스와미들의 저술을 필사본으로 브린다바나에서 벵골까지 가져왔습니다. 훗날 그는 야지그라마에서 제자들과 함께 그 책들을 읽고 뜻을 풀었습니다.",
+  "ar": "حمل شرينيڤاسا مخطوطات مؤلفات الغوسواميين من ڤرينداڤانا إلى البنغال. وفي ياجيغراما، جلس لاحقًا مع تلاميذه يتدارسون تلك المؤلفات."
+ },
+ "share": "view",
+ "localImage": "/media/puri.webp"
+}
