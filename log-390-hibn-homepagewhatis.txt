@@ -1,0 +1,11 @@
+личности: bhaktisiddhanta bhaktivinoda gaurakishora-dasa-babaji jagannatha-dasa-babaji prabhupada praudha-maya
+hi vines экранов 1.60 держит 0.60 вся страница 48.9
+hi way экранов 3.60 держит 2.60 вся страница 48.9
+hi lotus экранов 2.94 держит 1.94 вся страница 48.9
+hi what-is-mahabhava экранов 12.3 ширина 390
+hi srila-prabhupada экранов 29.3 ширина 390
+bn vines экранов 1.60 держит 0.60 вся страница 49.3
+bn way экранов 3.60 держит 2.60 вся страница 49.3
+bn lotus экранов 2.94 держит 1.94 вся страница 49.3
+bn what-is-mahabhava экранов 11.9 ширина 390
+bn srila-prabhupada экранов 30.0 ширина 390
