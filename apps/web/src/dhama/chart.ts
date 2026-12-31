@@ -74,7 +74,7 @@ export function drawSheets(g: CanvasRenderingContext2D, w: number, h: number, v:
     const top = up(x.n), low = up(x.s), L = v.cx + (x.w - v.lon) * v.z, T = v.cy - (top - v.y) * v.z, W = (x.e - x.w) * v.z, H = (top - low) * v.z; if (L > w || T > h || L + W < 0 || T + H < 0) continue;
     // берётся только видимая часть листа: целый лист, растянутый в десять экранов, видеопроцессор рисует дольше кадра
     const kx = im.w / W, ky = im.h / H, l = Math.max(0, -L) * kx, t = Math.max(0, -T) * ky, r = Math.min(W, w - L) * kx, b = Math.min(H, h - T) * ky; g.globalAlpha = a;
-    for (const q of im.tiles) { const x0 = Math.max(l, q.x), y0 = Math.max(t, q.y), x1 = Math.min(r, q.x + q.im.width), y1 = Math.min(b, q.y + q.im.height); if (x1 > x0 && y1 > y0) g.drawImage(q.im, x0 - q.x, y0 - q.y, x1 - x0, y1 - y0, L + x0 / kx, T + y0 / ky, (x1 - x0) / kx, (y1 - y0) / ky); }
+    for (const q of im.tiles) { const x0 = Math.max(l, q.x), y0 = Math.max(t, q.y), x1 = Math.min(r, q.x + q.im.width), y1 = Math.min(b, q.y + q.im.height); if (x1 > x0 && y1 > y0) g.drawImage(q.im, x0 - q.x, y0 - q.y, x1 - x0, y1 - y0, L + x0 / kx, T + y0 / ky, (x1 - x0) / kx + (x1 === im.w && !x.from ? 1 : 0), (y1 - y0) / ky); }   // правый край листа заходит под соседний: между листами моря светилась тонкая линия
   }
   g.globalAlpha = 1;
 }
