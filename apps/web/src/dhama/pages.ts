@@ -47,8 +47,10 @@ export interface SitePage {
   near?: readonly string[];
   /** Открывается внутри презентации без перезагрузки. */
   spa?: true;
-  /** Служебная: есть в меню раздела и в указателе, но не в переходах «Дальше». */
+  /** Служебная: не в переходах «Дальше»; в меню и указателе, если не inside. */
   minor?: true;
+  /** Вложенная: открывается из своей страницы, без отдельного пункта в меню и указателе. */
+  inside?: true;
 }
 /** Все ступени от шраддхи до махабхавы на своей странице (levels.tsx; слово владельца 31.12.2026). Короткий адрес /mahabhava занят: он открывает главную. */
 export const LEVELS = "what-is-mahabhava";
@@ -63,14 +65,14 @@ export const SITE_PAGES: readonly SitePage[] = [
   { slug: "bhaktisiddhanta", under: "lineage", name: ["Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda", "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"], near: ["now"] },
   { slug: "srila-prabhupada", under: "lineage", name: ["Śrīla Prabhupāda", "Шрила Прабхупада"], near: ["now", "books", "everyone"] },
   { slug: "movement", under: "lineage", name: ["Śrīla Prabhupāda and ISKCON", "Шрила Прабхупада и ИСККОН"], near: ["dhama", "unprecedented", "everyone", "books"], spa: true },
-  ...noteSlugs.map(slug => ({ slug: "dasa/" + slug, under: "unprecedented", name: ["dāsa", "dāsa"] as Pair, minor: true as const })),
+  ...noteSlugs.map(slug => ({ slug: "dasa/" + slug, under: "unprecedented", name: ["dāsa", "dāsa"] as Pair, minor: true as const, inside: true as const })),
   { slug: "dasa", under: "unprecedented", name: ["dāsa", "dāsa"], near: ["books"] },
   { slug: "disciples", under: "lineage", name: ["Disciples of Śrīla Prabhupāda", "Ученики Шрилы Прабхупады"] },
   { slug: "praudha-maya", under: "here", name: ["Prauḍhā Māyā Devī and Vṛddha Śiva", "Праудха Майя Деви и Вриддха Шива"], near: ["now", "unprecedented"] },
   { slug: "ramananda-ray", under: "here", name: ["Śrīla Rāmānanda Rāya", "Шрила Рамананда Рай"] },
   { slug: "s-class", under: "books", name: ["To Heaven in an S-Class", "В рай на S-class’e"], near: ["unprecedented"] },
   { slug: "gauranga-book", under: "books", name: ["GAURANGA! The book", "Книга GAURANGA!"], near: ["dhama", "home"] },
-  { slug: "gauranga-book/read", under: "books", name: ["Read GAURANGA!", "Читать GAURANGA!"], minor: true },
+  { slug: "gauranga-book/read", under: "books", name: ["Read GAURANGA!", "Читать GAURANGA!"], minor: true, inside: true },
   { slug: "prabhupada-books/search", under: "books", name: ["Search the books", "Поиск по книгам"], minor: true },
   { slug: "prabhupada-books/favorites", under: "books", name: ["Favorites", "Избранное"], minor: true },
   { slug: "prabhupada-books/notes", under: "books", name: ["Notes", "Заметки"], minor: true },

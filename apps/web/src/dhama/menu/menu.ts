@@ -81,8 +81,8 @@ const tongues = (m: Menu): [Lang, string][] => (m.tongues ? ALL_LANGS.filter((x)
 /** Открыта ли страница или раздел на языке меню: ссылка на страницу, которой на нём ещё нет, не ставится. */
 const has = (l: Lang) => (x: { slug: string }) => isOpen(isMore(l) ? "en" : l, x.slug);
 const SHOWN = (l: Lang) => SECTIONS.filter(has(l)), pagesIn = (l: Lang, id: string) => pagesOf(id).filter(has(l)), ORDER = (l: Lang) => SITE_ORDER.filter(has(l));
-// Читалка открывается со страницы GAURANGA!, а не вторым пунктом той же книги.
-const PAGES = (l: Lang) => SITE_PAGES.filter(x => !x.slug.startsWith("dasa/") && x.slug !== "gauranga-book/read" && has(l)(x));
+// Вложенные страницы открываются из своих разделов, без отдельных пунктов в общем меню и указателе.
+const PAGES = (l: Lang) => SITE_PAGES.filter(x => !x.inside && has(l)(x));
 const a = (x: Link, cls = "") => `<a${cls ? ` class="${cls}"` : ""} href="${esc(x.href)}"${x.to === undefined ? "" : ` data-to="${esc(x.to)}" data-hash="${esc(x.hash ?? "")}"`}>${glue(x.label)}</a>`;
 const place = (l: Lang, slug: string, label: string, hash = ""): Link => ({ label, href: at(l, slug, hash), to: slug, hash });
 /** Ссылка на страницу сайта: внутри презентации она меняется без перезагрузки. */
