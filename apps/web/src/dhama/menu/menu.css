@@ -160,8 +160,8 @@
 .gf .gf-up { flex: none; } .gf-up + svg { margin-left: 12px !important; } .gf-path svg { flex: none; margin: 0 12px 0 6px; color: var(--k48); } .gf .gf-path span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gf-map { display: flex; } .gf-map > div { flex: 0 0 20%; } .gf-map section + section { padding-top: 24px; } .gf h3 { color: var(--k88); } .gf h3 span { display: block; margin: 0 20px 9.6px 0; font-weight: 600; } .gf h3 button { display: none; }
 .gf-map ul { margin-right: 20px; } .gf-map li { --apart: calc((var(--l-link) - 0.72 * var(--t-link)) * 1.7); padding-bottom: var(--apart); } .gf-map li a { position: relative; display: inline-block; text-wrap: balance; } .gf-map li a::after { content: ""; position: absolute; inset: -4px -20px -4px 0; }
-.gf .gf-society { margin-top: 37px; padding-bottom: 19px; border-bottom: 1px solid var(--k16); } .gf-end { display: flex; justify-content: space-between; padding: 21px 0 19px; }
-.gf .gf-lang { flex: none; white-space: nowrap; } .gf .gf-lang > * { display: inline; color: var(--k72); } .gf .gf-lang > * + * { margin-left: 7px; padding-left: 8px; border-left: 1px solid var(--k56); }
+.gf .gf-society { margin-top: 37px; padding-bottom: 19px; border-bottom: 1px solid var(--k16); } .gf-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 21px 0 19px; } .gf-end > p:first-child { white-space: nowrap; }
+.gf .gf-lang { display: flex; flex-wrap: wrap; row-gap: 8px; margin-left: -9px; clip-path: inset(0 0 0 9px); } .gf .gf-lang > * { display: block; margin-right: 7px; padding-left: 8px; border-left: 1px solid var(--k56); white-space: nowrap; color: var(--k72); }
 @media (max-width: 833.98px) {
   .gf-in { padding: 0 16px env(safe-area-inset-bottom, 0px); } .gf-path { height: 59px; border-bottom: 1px solid var(--k16); }
   .gf-map { flex-direction: column; } .gf-map > div { display: contents; } .gf-map section, .gf-map section + section { order: var(--n); position: relative; padding: 0; border-bottom: 1px solid var(--k16); overflow: hidden; }

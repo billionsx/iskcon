@@ -14,7 +14,7 @@
  * Хардкод `${ORIGIN}/...` в компонентах запрещён (линтер роняет сборку).
  */
 import { DHAMA_SLUGS } from "./dhama/pages";
-import { LANG_LIST, at, langsOf, type Lang } from "./dhama/langs";
+import { ALL_LANGS, at, langsOf, type Lang } from "./dhama/langs";
 
 /* ЗКН-Н087 — ДОМЕН ЖИВЁТ В РЕЕСТРЕ, ПЕРЕЕЗД = ОДНА СТРОКА.
  *
@@ -195,7 +195,7 @@ export const ROOTS = [
   // разделы
   "iskcon", "krishna", "gauranga",
   // служебные
-  "search", "favorites", "notes", "cart", "donate", "feed", "map", "admin", "my", "persona", "gauranga-book", "book-pages", "disciples", "disciples-pages", "app", ...DHAMA_SLUGS, ...LANG_LIST,
+  "search", "favorites", "notes", "cart", "donate", "feed", "map", "admin", "my", "persona", "gauranga-book", "book-pages", "disciples", "disciples-pages", "parampara-chronology", "chrono-pages", "app", ...DHAMA_SLUGS, ...ALL_LANGS,
 ] as const;
 
 /** ЗКН-Н023 §6: старый адрес → новый. Ломать чужую ссылку = ломать обещание. */

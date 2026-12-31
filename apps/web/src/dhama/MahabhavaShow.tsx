@@ -20,7 +20,7 @@ import "./roles.css";
 import { PlayGlyph, type Guest } from "./DhamaGuests";
 import { FilmViewer, type Frame } from "./FilmViewer";
 import { SCRIPTURE_VOICE } from "../ui/voice";
-import { meter } from "./meter"; import { turns, type Turns } from "./turns"; import { Wave, type Turn } from "./turn"; import { Ocean, type Tide } from "./ocean"; import { TravelsScene, type Travels } from "./trip"; import { PASSAGE, PassageScene, type Passage } from "./passage"; import { Canvas, GlobeCanvas, Loop, Pin, River, calm, entry, progress, step as at } from "./stage";
+import { meter } from "./meter"; import { turns, type Turns } from "./turns"; import { Wave, type Turn } from "./turn"; import { Ocean, type Tide } from "./ocean"; import { Chrono } from "./chrono/Chrono"; import { TravelsScene, type Travels } from "./trip"; import { PASSAGE, PassageScene, type Passage } from "./passage"; import { Canvas, GlobeCanvas, Loop, Pin, River, calm, entry, progress, step as at } from "./stage";
 import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName, useColumns } from "./galleries";
 import { Course, Foot } from "./course";
 import { CHAPTERS } from "./menu/menu";
@@ -74,6 +74,7 @@ type Scene = { proofs?: Proof[]; mark?: string; as?: As } & (   // as — вид
   | { t: "instagram"; feed: Guest[] }
   | ({ t: "beyond" } & Beyond)   // карточки внизу главной: каждая ведёт на свою главу /movement
   | { t: "enter"; slug: string; text: string }   // вход в страницу части
+  | { t: "chrono" }   // хронология Парампары (chrono/Chrono.tsx)
   | { t: "more"; text: string });
 
 interface Icon { has: string; src: string; alt: string; ar: [number, number] }
@@ -302,7 +303,7 @@ const DARK_LOOKS = new Set<LookName>(["cinema", "showcase", "depth", "rivers", "
 /** Краска, на которой кончается блок: следующий светлый раздел берёт другую. */
 const SHADE: Partial<Record<As, string>> = { bento: "ab-grey", trio: "ab-grey", shelf: "ab-grey", lineup: "ab-grey", tile: "ab-grey", tiles: "ab-white", intro: "ab-white", banner: "ab-white" };
 /** Блоки, которые называют свою главу сами. */
-const OWN_NAME = new Set(["chapter", "path", "wave", "road", "guests"]);
+const OWN_NAME = new Set(["chrono", "chapter", "path", "wave", "road", "guests"]);
 /** Блоки — по пути читателя. Каждый берётся один раз; блок, которому место не назначено, не пропадает: он встаёт на «*».
  *  Семь частей целиком стоят на своих страницах, главная берёт из каждой самое сильное (brief) и входит в неё (enter): слово владельца 29.12.2026 «Да, сделай так». */
 function follow(scenes: Scene[], plot: Plot, page: Page): { scenes: Scene[]; book: number[][] } {
@@ -329,6 +330,7 @@ function follow(scenes: Scene[], plot: Plot, page: Page): { scenes: Scene[]; boo
   });
   const [rk, ri] = rest ?? [made.length - 1, made[made.length - 1].length]; made[rk].splice(ri, 0, ...left);
   if (near) { const q = near.link.after; for (const out of made) { const k = out.findIndex((x) => fits(x, q)); if (k >= 0) { out.splice(k + 1, 0, { t: "more", text: near.link.text }); break; } } }
+  for (const out of made) { const k = out.findIndex((x) => x.t === "tide"); if (k >= 0) out.splice(k + 1, 0, { t: "chrono" }); }   // под океаном — хронология: кто когда жил и у кого учился (chrono/)
   const book = made.map(chapterize);
   if (page === "movement") return { scenes: aside, book }; if (page === LEVELS) return { scenes: made.flat().filter((x) => x.t === "path"), book };
   const own1 = DHAMA_PARTS.findIndex((x) => x.slug === page); const bridge = (k: number, say: string): Scene => { const p = plot.parts[k]; return { t: "bridge", n: k + 1, title: p.ch, say, fx: p.fx, more: p.more }; };
@@ -751,7 +753,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     if (s.mark && part) out.push(<div key={`${i}m`} className="mds-mark" data-ch={s.mark} />);
     const tight = afterChapter && (s.t === "rail" || s.t === "figure" || s.t === "text" || s.t === "mile" || s.t === "statement" || s.t === "roster");
     const cls = "mds-scene" + (tight ? " mds-tight" : "");
-    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road" && s.t !== "vision" && s.t !== "travels" && s.t !== "tide" && s.t !== "bridge" && s.t !== "nums" && s.t !== "verses" && s.t !== "beyond" && s.t !== "more" && s.t !== "enter" && !LIFE.has(s.t) && !PASSAGE.has(s.t);
+    afterChapter = s.t !== "essay" && s.t !== "guests" && s.t !== "chronicle" && s.t !== "instagram" && s.t !== "path" && s.t !== "youtube" && s.t !== "roster" && s.t !== "wave" && s.t !== "prophecy" && s.t !== "clip" && s.t !== "road" && s.t !== "vision" && s.t !== "travels" && s.t !== "tide" && s.t !== "chrono" && s.t !== "bridge" && s.t !== "nums" && s.t !== "verses" && s.t !== "beyond" && s.t !== "more" && s.t !== "enter" && !LIFE.has(s.t) && !PASSAGE.has(s.t);
     if (s.proofs) afterChapter = false;
     const proofs = s.proofs?.length ? <Proofs key={`${i}p`} items={s.proofs} center={s.t === "quote"} narrow={s.t === "text"} icons={extras.icons} /> : null;
     switch (s.t) {
@@ -809,6 +811,7 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
       case "wave": out.push(<Wave key={i} s={s} />); break;
       case "travels": out.push(<TravelsScene key={i} s={s} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break;
       case "tide": out.push(<Ocean key={i} s={s} source={(x) => <Sign text={x} />} lit={(x, key) => <Lit text={x} hot={key} />} />); break;
+      case "chrono": out.push(<Chrono key={i} />); break;
       case "prophecy": out.push(<Prophecy key={i} s={s} />); break;
       case "clip": out.push(<section key={i} className="mds-scene"><Clip s={s} /></section>); break;
       case "road": out.push(<section key={i} className="mds-scene" data-ch={typo("Врадж и Маяпур")}><Road s={s} /></section>); break;
