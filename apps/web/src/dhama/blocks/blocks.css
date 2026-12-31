@@ -161,3 +161,7 @@
 /* ── 18. Стыки ── */
 .mds.mds.mds .mds-main > .mds-pin:first-child { margin-top: 0; }   /* сцена продолжает первый экран без чёрной полосы между ними */
 .mds.mds.mds .ab:not(.ab-tiles) + .ab, .mds.mds.mds .ab:not(.ab-tiles) + .mds-mark + .ab, .mds.mds.mds .ab + .mds-scene:not(.ab), .mds.mds.mds .ab + .mds-look:not(.ab) { padding-top: 0; }   /* два поля подряд на одной краске дают дыру */
+
+/* Ссылка открывает главу целиком, две строки дают одну область нажатия. */
+.mds .ab-shelf [data-ndm] .mds-src a { display: block; min-height: 44px; color: var(--ink-2); text-underline-offset: 0.2em; }
+.mds .ab-shelf [data-ndm] .ab-note { margin: 0 0 12px; }
