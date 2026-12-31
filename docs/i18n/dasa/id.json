@@ -23,12 +23,27 @@
   "channel": "Semua catatan di Telegram",
   "years": [
     {
+      "id": "childhood",
+      "label": "Masa kecil",
+      "text": "dāsa membaca Alkitab pemberian neneknya."
+    },
+    {
+      "id": 1999,
+      "to": 2003,
+      "text": "Gereja Yesus Kristus dari Orang-Orang Suci Zaman Akhir. dāsa menjadi diaken, mengedarkan sakramen, dan menyampaikan khotbah."
+    },
+    {
+      "id": 2003,
+      "to": 2006,
+      "text": "dāsa mempelajari Carlos Castaneda dan praktik-praktiknya."
+    },
+    {
       "id": 2007,
       "text": "dāsa mengenal kesadaran Kṛṣṇa dengan mendengarkan ceramah H.G. Audārya Dhāma Prabhu."
     },
     {
       "id": 2008,
-      "text": "Untuk pertama kalinya, dāsa mengikuti Bhakti Saṅgama. Kīrtana yang dipimpin H.G. Sarvātmā Prabhu di Yevpatoria masih membekas dalam ingatannya."
+      "text": "Pertemuan pertama dāsa dengan guru kerohaniannya, H.H. Bhakti Vijñāna Gosvāmī Mahārāja. Pada tahun yang sama, ia pertama kali mengikuti Bhakti Saṅgama. Kīrtana yang dipimpin H.G. Sarvātmā Prabhu di Yevpatoria masih membekas dalam ingatannya."
     },
     {
       "id": 2009,

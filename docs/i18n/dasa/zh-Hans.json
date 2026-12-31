@@ -23,12 +23,27 @@
   "channel": "在 Telegram 上阅读全部随笔",
   "years": [
     {
+      "id": "childhood",
+      "label": "童年",
+      "text": "dāsa 常读奶奶送给他的《圣经》。"
+    },
+    {
+      "id": 1999,
+      "to": 2003,
+      "text": "耶稣基督后期圣徒教会。dāsa 担任执事，传递圣餐，并在教会中讲道。"
+    },
+    {
+      "id": 2003,
+      "to": 2006,
+      "text": "dāsa 研读卡洛斯·卡斯塔尼达，并学习他的修炼方法。"
+    },
+    {
       "id": 2007,
       "text": "dāsa 聆听 H.G. Audārya Dhāma Prabhu 的讲座，由此认识了奎师那知觉。"
     },
     {
       "id": 2008,
-      "text": "dāsa 第一次参加 Bhakti Saṅgama。至今令他难忘的，是 H.G. Sarvātmā Prabhu 在叶夫帕托里亚领唱的圣名。"
+      "text": "dāsa 第一次见到他的灵性导师 H.H. Bhakti Vijñāna Gosvāmī Mahārāja。同年，他第一次参加 Bhakti Saṅgama。至今令他难忘的，是 H.G. Sarvātmā Prabhu 在叶夫帕托里亚领唱的圣名。"
     },
     {
       "id": 2009,

@@ -23,12 +23,27 @@
   "channel": "Xem tất cả ghi chép trên Telegram",
   "years": [
     {
+      "id": "childhood",
+      "label": "Thời thơ ấu",
+      "text": "dāsa đọc cuốn Kinh Thánh được bà tặng."
+    },
+    {
+      "id": 1999,
+      "to": 2003,
+      "text": "Giáo Hội Các Thánh Hữu Ngày Sau của Chúa Giê Su Ky Tô. dāsa là thầy trợ tế, chuyền Tiệc Thánh và thuyết giảng."
+    },
+    {
+      "id": 2003,
+      "to": 2006,
+      "text": "dāsa tìm hiểu Carlos Castaneda và các phép thực hành của ông."
+    },
+    {
       "id": 2007,
       "text": "dāsa biết đến tâm thức Kṛṣṇa khi lắng nghe các bài giảng của H.G. Audārya Dhāma Prabhu."
     },
     {
       "id": 2008,
-      "text": "Lần đầu tiên dāsa tham dự Bhakti Saṅgama. Anh vẫn nhớ mãi những buổi kīrtana do H.G. Sarvātmā Prabhu dẫn dắt ở Yevpatoria."
+      "text": "dāsa lần đầu gặp vị thầy tâm linh của mình, H.H. Bhakti Vijñāna Gosvāmī Mahārāja. Cùng năm ấy, anh lần đầu tham dự Bhakti Saṅgama và vẫn nhớ mãi những buổi kīrtana do H.G. Sarvātmā Prabhu dẫn dắt ở Yevpatoria."
     },
     {
       "id": 2009,

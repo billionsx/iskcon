@@ -23,12 +23,27 @@
   "channel": "Toutes les notes sur Telegram",
   "years": [
     {
+      "id": "childhood",
+      "label": "Enfance",
+      "text": "dāsa lisait la Bible que sa grand-mère lui avait offerte."
+    },
+    {
+      "id": 1999,
+      "to": 2003,
+      "text": "L’Église de Jésus-Christ des Saints des Derniers Jours. dāsa y était diacre, distribuait la Sainte-Cène et prononçait des sermons."
+    },
+    {
+      "id": 2003,
+      "to": 2006,
+      "text": "dāsa a étudié Carlos Castaneda et ses pratiques."
+    },
+    {
       "id": 2007,
       "text": "dāsa a découvert la conscience de Kṛṣṇa en écoutant les conférences de Sa Grâce Audārya Dhāma Prabhu."
     },
     {
       "id": 2008,
-      "text": "Le premier Bhakti Saṅgama de dāsa. Il a gardé le souvenir des kīrtanas de Sa Grâce Sarvātmā Prabhu à Eupatoria."
+      "text": "Première rencontre avec son maître spirituel, Sa Sainteté Bhakti Vijñāna Gosvāmī Mahārāja. La même année, le premier Bhakti Saṅgama de dāsa. Il a gardé le souvenir des kīrtanas de Sa Grâce Sarvātmā Prabhu à Eupatoria."
     },
     {
       "id": 2009,
