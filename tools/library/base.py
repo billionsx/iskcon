@@ -4,6 +4,7 @@
 Базу только читает. В журнал идут счётчики и адреса стихов, без текста книг.
   python tools/library/base.py dump sb cc bg      D1 → R2 library/raw/base/<книга>.json.gz
   python tools/library/base.py audit sb cc        полнота по песням, лилам и главам
+  python tools/library/base.py where sb.1          счёт по главам и адреса пустых слоёв, без текста
   python tools/library/base.py twin bg            текст базы рядом с собранной страницей издания, слой за слоем
 """
 import gzip, json, os, re, sys, unicodedata
@@ -85,6 +86,22 @@ def audit(w):
     print("образец:", v["id"], v["ref"], v["source_url"], repr(v["devanagari"])[:160], repr(v["translit"])[:160], v["tokens"][:4], repr(tx["translation"])[:160], repr(tx["purport"])[:500], "…", repr(tx["purport"])[-160:])
 
 
+def where(g):
+    """Адреса мест, где слой пуст или комментарий оборван, и счёт по главам: where sb.1. Без текста книг."""
+    w = g.split(".")[0]; d = load(w); by = defaultdict(list)
+    for v in d["verses"]: by[v["division_id"]].append(v)
+    for x in d["divisions"]:
+        if not (x["id"] == g or x["id"].startswith(g + ".")) or not by.get(x["id"]): continue
+        vs = by[x["id"]]; n = 0; hole = defaultdict(list)
+        for v in vs:
+            m = re.fullmatch(r"(\d+)(?:-(\d+))?[a-zа-я]?", v["id"].split(".")[-1]); n += int(m[2] or m[1]) - int(m[1]) + 1 if m else 0; tx = text(v, w)
+            for k, val in (("письмо", v["devanagari"]), ("транслит", v["translit"]), ("пословный", v["tokens"]), ("перевод", tx["translation"])):
+                if not val: hole["нет: " + k].append(v["id"])
+            s = tx["purport"] or ""
+            if s and not re.search(r"[.!?…»)\]”\"’'—:;*\d]\s*$", s): hole["обрыв purport"].append(f"{v['id']} (знаков {len(s)})")
+        print(x["id"], f"страниц {len(vs)}, стихов {n}, с комментарием {sum(1 for v in vs if text(v, w)['purport'])}", dict(hole) or "")
+
+
 flat = lambda s: re.sub(r"\s+", " ", unicodedata.normalize("NFC", s or "").replace("\u00a0", " ").replace("\u00ad", "")).strip()
 letters = lambda s: re.sub(r"[\W_]+", "", unicodedata.normalize("NFC", s or "")).lower()
 
@@ -113,5 +130,5 @@ def twin(w):
 
 if __name__ == "__main__":
     for w in sys.argv[2:]:
-        try: {"dump": dump, "audit": audit, "twin": twin}[sys.argv[1]](w)
+        try: {"dump": dump, "audit": audit, "twin": twin, "where": where}[sys.argv[1]](w)
         except Exception as e: print(f"::error::{sys.argv[1]} {w}: {type(e).__name__} {e}", flush=True)
