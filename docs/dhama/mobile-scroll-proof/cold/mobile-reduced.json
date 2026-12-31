@@ -1,0 +1,105 @@
+[
+  {
+    "path": "/ru",
+    "motion": "reduce",
+    "engine": "WebKit mobile context, deterministic reduced-motion scroll",
+    "errors": [],
+    "initial": {
+      "y": 0,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": true,
+      "width": 390
+    },
+    "first": {
+      "y": 1240,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": true,
+      "width": 390
+    },
+    "start": {
+      "y": 1742,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": true,
+      "width": 390
+    },
+    "forward": {
+      "y": 2982,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": true,
+      "width": 390
+    },
+    "reverse": {
+      "y": 1742,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": true,
+      "width": 390
+    },
+    "reducedSteps": {
+      "count": 17,
+      "visible": 17
+    },
+    "staticVinePainted": true,
+    "passed": true
+  },
+  {
+    "path": "/ru/goloka",
+    "motion": "reduce",
+    "engine": "WebKit mobile context, deterministic reduced-motion scroll",
+    "errors": [],
+    "initial": {
+      "y": 0,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": true,
+      "width": 390
+    },
+    "first": {
+      "y": 1240,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": true,
+      "width": 390
+    },
+    "start": {
+      "y": 12533,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": true,
+      "width": 390
+    },
+    "forward": {
+      "y": 13773,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": true,
+      "width": 390
+    },
+    "reverse": {
+      "y": 12533,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": true,
+      "width": 390
+    },
+    "reducedSteps": {
+      "count": 14,
+      "visible": 14
+    },
+    "passed": true
+  }
+]

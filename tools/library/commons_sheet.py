@@ -5,6 +5,8 @@
 """
 import io, json, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from http.client import responses
+from urllib.error import HTTPError
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -17,7 +19,15 @@ def img(r):
     for a in range(4):
         try:
             q = urllib.request.Request(r["thumb"], headers={"User-Agent": "MahabhavaLibraryBot/1.0 (https://mahabhava.com)"})
-            im = Image.open(io.BytesIO(urllib.request.urlopen(q, timeout=40).read())).convert("RGB"); im.thumbnail((W - 6, H - 30)); return im
+            with urllib.request.urlopen(q, timeout=40) as response:
+                im = Image.open(io.BytesIO(response.read())).convert("RGB")
+            im.thumbnail((W - 6, H - 30))
+            return im
+        except HTTPError as exc:
+            detail = responses.get(exc.code, "Unknown HTTP status")
+            print(f"::error::Викисклад: превью, попытка {a+1}/4: HTTP {exc.code} {detail}")
+            exc.close()
+            time.sleep(3 * (a + 1))
         except Exception: time.sleep(3 * (a + 1))
     return None
 

@@ -1,0 +1,950 @@
+[
+  {
+    "language": "ru",
+    "width": 390,
+    "errors": [],
+    "blocks": 38,
+    "images": 139,
+    "height": 58017,
+    "snap": "none",
+    "frozen": 0,
+    "held": 0,
+    "visibleHeld": 0,
+    "portraits": {
+      "count": 12,
+      "loaded": 9,
+      "missing": [
+        "/media/t1280/guests/anudasa-984-poster.webp",
+        "/media/t1280/guests/anudasa-560-poster.webp",
+        "/media/t1280/guests/anudasa-926-poster.webp"
+      ],
+      "visibleOpacity": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "eventualPortraits": {
+      "count": 12,
+      "loaded": 12,
+      "missing": [],
+      "visibleOpacity": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "waitMs": 4190
+    },
+    "steps": [
+      {
+        "expected": 2,
+        "active": 2,
+        "visible": [
+          2
+        ],
+        "y": 5578,
+        "progress": 0.14994529290138994
+      },
+      {
+        "expected": 8,
+        "active": 8,
+        "visible": [
+          8
+        ],
+        "y": 10836,
+        "progress": 0.4999375964654638
+      },
+      {
+        "expected": 14,
+        "active": 14,
+        "visible": [
+          14
+        ],
+        "y": 15644,
+        "progress": 0.8199762034521635
+      }
+    ],
+    "passed": true
+  },
+  {
+    "language": "ru",
+    "width": 820,
+    "errors": [],
+    "blocks": 38,
+    "images": 139,
+    "height": 73562,
+    "snap": "none",
+    "frozen": 0,
+    "held": 0,
+    "visibleHeld": 0,
+    "portraits": {
+      "count": 12,
+      "loaded": 12,
+      "missing": [],
+      "visibleOpacity": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "eventualPortraits": {
+      "count": 12,
+      "loaded": 12,
+      "missing": [],
+      "visibleOpacity": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "waitMs": 10
+    },
+    "steps": [
+      {
+        "expected": 2,
+        "active": 2,
+        "visible": [
+          2
+        ],
+        "y": 7820,
+        "progress": 0.14996250714149686
+      },
+      {
+        "expected": 8,
+        "active": 8,
+        "visible": [
+          8
+        ],
+        "y": 15172,
+        "progress": 0.4999910731289278
+      },
+      {
+        "expected": 14,
+        "active": 14,
+        "visible": [
+          14
+        ],
+        "y": 21893,
+        "progress": 0.8199777423347934
+      }
+    ],
+    "passed": true
+  },
+  {
+    "language": "ru",
+    "width": 1440,
+    "errors": [],
+    "blocks": 38,
+    "images": 139,
+    "height": 60173,
+    "snap": "y",
+    "frozen": 0,
+    "held": 0,
+    "visibleHeld": 0,
+    "portraits": {
+      "count": 12,
+      "loaded": 0,
+      "missing": [
+        "/who/s/madhavendra.webp",
+        "/who/s/jahnava.webp",
+        "/who/s/yamuna.webp",
+        "/who/s/svarupa.webp",
+        "/who/s/baladeva.webp",
+        "/who/s/ramananda.webp",
+        "/who/s/bhakti-tirtha.webp",
+        "/who/s/raghunatha-dasa.webp",
+        "/who/s/sacinandana.webp",
+        "/media/t1280/guests/anudasa-984-poster.webp",
+        "/media/t1280/guests/anudasa-560-poster.webp",
+        "/media/t1280/guests/anudasa-926-poster.webp"
+      ],
+      "visibleOpacity": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "steps": [
+      {
+        "expected": 2,
+        "active": 16,
+        "visible": [
+          16
+        ],
+        "y": 5839,
+        "progress": 0.14325842696629212
+      },
+      {
+        "expected": 8,
+        "active": 16,
+        "visible": [
+          16
+        ],
+        "y": 11554,
+        "progress": 0.5
+      },
+      {
+        "expected": 14,
+        "active": 15,
+        "visible": [
+          16
+        ],
+        "y": 16639,
+        "progress": 0.8174157303370787
+      }
+    ],
+    "passed": true
+  },
+  {
+    "language": "en",
+    "width": 390,
+    "errors": [],
+    "blocks": 38,
+    "images": 139,
+    "height": 57768,
+    "snap": "none",
+    "frozen": 0,
+    "held": 0,
+    "visibleHeld": 0,
+    "portraits": {
+      "count": 12,
+      "loaded": 12,
+      "missing": [],
+      "visibleOpacity": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "eventualPortraits": {
+      "count": 12,
+      "loaded": 12,
+      "missing": [],
+      "visibleOpacity": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "waitMs": 31
+    },
+    "steps": [
+      {
+        "expected": 2,
+        "active": 2,
+        "visible": [
+          2
+        ],
+        "y": 5578,
+        "progress": 0.14994529290138994
+      },
+      {
+        "expected": 8,
+        "active": 8,
+        "visible": [
+          8
+        ],
+        "y": 10836,
+        "progress": 0.4999375964654638
+      },
+      {
+        "expected": 14,
+        "active": 14,
+        "visible": [
+          14
+        ],
+        "y": 15644,
+        "progress": 0.8199762034521635
+      }
+    ],
+    "passed": true
+  },
+  {
+    "language": "en",
+    "width": 820,
+    "errors": [],
+    "blocks": 38,
+    "images": 139,
+    "height": 73373,
+    "snap": "none",
+    "frozen": 0,
+    "held": 0,
+    "visibleHeld": 0,
+    "portraits": {
+      "count": 12,
+      "loaded": 12,
+      "missing": [],
+      "visibleOpacity": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "eventualPortraits": {
+      "count": 12,
+      "loaded": 12,
+      "missing": [],
+      "visibleOpacity": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "waitMs": 36
+    },
+    "steps": [
+      {
+        "expected": 2,
+        "active": 2,
+        "visible": [
+          2
+        ],
+        "y": 7820,
+        "progress": 0.14996250714149686
+      },
+      {
+        "expected": 8,
+        "active": 8,
+        "visible": [
+          8
+        ],
+        "y": 15172,
+        "progress": 0.4999910731289278
+      },
+      {
+        "expected": 14,
+        "active": 14,
+        "visible": [
+          14
+        ],
+        "y": 21893,
+        "progress": 0.8199777423347934
+      }
+    ],
+    "passed": true
+  },
+  {
+    "language": "en",
+    "width": 1440,
+    "errors": [],
+    "blocks": 38,
+    "images": 139,
+    "height": 60067,
+    "snap": "y",
+    "frozen": 0,
+    "held": 0,
+    "visibleHeld": 0,
+    "portraits": {
+      "count": 12,
+      "loaded": 0,
+      "missing": [
+        "/who/s/madhavendra.webp",
+        "/who/s/jahnava.webp",
+        "/who/s/yamuna.webp",
+        "/who/s/svarupa.webp",
+        "/who/s/baladeva.webp",
+        "/who/s/ramananda.webp",
+        "/who/s/bhakti-tirtha.webp",
+        "/who/s/raghunatha-dasa.webp",
+        "/who/s/sacinandana.webp",
+        "/media/t1280/guests/anudasa-984-poster.webp",
+        "/media/t1280/guests/anudasa-560-poster.webp",
+        "/media/t1280/guests/anudasa-926-poster.webp"
+      ],
+      "visibleOpacity": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "steps": [
+      {
+        "expected": 2,
+        "active": 16,
+        "visible": [
+          16
+        ],
+        "y": 5839,
+        "progress": 0.14325842696629212
+      },
+      {
+        "expected": 8,
+        "active": 3,
+        "visible": [
+          3
+        ],
+        "y": 11554,
+        "progress": 0.5
+      },
+      {
+        "expected": 14,
+        "active": 14,
+        "visible": [
+          14
+        ],
+        "y": 16639,
+        "progress": 0.8174157303370787
+      }
+    ],
+    "passed": true
+  },
+  {
+    "language": "hi",
+    "width": 390,
+    "errors": [],
+    "blocks": 38,
+    "images": 139,
+    "height": 55090,
+    "snap": "none",
+    "frozen": 0,
+    "held": 0,
+    "visibleHeld": 0,
+    "portraits": {
+      "count": 12,
+      "loaded": 12,
+      "missing": [],
+      "visibleOpacity": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "eventualPortraits": {
+      "count": 12,
+      "loaded": 12,
+      "missing": [],
+      "visibleOpacity": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "waitMs": 571
+    },
+    "steps": [
+      {
+        "expected": 2,
+        "active": 2,
+        "visible": [
+          2
+        ],
+        "y": 4971,
+        "progress": 0.14999105549338315
+      },
+      {
+        "expected": 8,
+        "active": 8,
+        "visible": [
+          8
+        ],
+        "y": 10229,
+        "progress": 0.499983359057457
+      },
+      {
+        "expected": 14,
+        "active": 14,
+        "visible": [
+          14
+        ],
+        "y": 15036,
+        "progress": 0.8199554022739848
+      }
+    ],
+    "passed": true
+  },
+  {
+    "language": "hi",
+    "width": 820,
+    "errors": [],
+    "blocks": 38,
+    "images": 139,
+    "height": 70257,
+    "snap": "none",
+    "frozen": 0,
+    "held": 0,
+    "visibleHeld": 0,
+    "portraits": {
+      "count": 12,
+      "loaded": 12,
+      "missing": [],
+      "visibleOpacity": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "eventualPortraits": {
+      "count": 12,
+      "loaded": 12,
+      "missing": [],
+      "visibleOpacity": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "waitMs": 1016
+    },
+    "steps": [
+      {
+        "expected": 2,
+        "active": 2,
+        "visible": [
+          2
+        ],
+        "y": 6971,
+        "progress": 0.14999077556655874
+      },
+      {
+        "expected": 8,
+        "active": 8,
+        "visible": [
+          8
+        ],
+        "y": 14322,
+        "progress": 0.4999717315749381
+      },
+      {
+        "expected": 14,
+        "active": 14,
+        "visible": [
+          14
+        ],
+        "y": 21043,
+        "progress": 0.8199584007808036
+      }
+    ],
+    "passed": true
+  },
+  {
+    "language": "hi",
+    "width": 1440,
+    "errors": [],
+    "blocks": 38,
+    "images": 139,
+    "height": 57914,
+    "snap": "y",
+    "frozen": 0,
+    "held": 0,
+    "visibleHeld": 0,
+    "portraits": {
+      "count": 12,
+      "loaded": 0,
+      "missing": [
+        "/who/s/madhavendra.webp",
+        "/who/s/jahnava.webp",
+        "/who/s/yamuna.webp",
+        "/who/s/svarupa.webp",
+        "/who/s/baladeva.webp",
+        "/who/s/ramananda.webp",
+        "/who/s/bhakti-tirtha.webp",
+        "/who/s/raghunatha-dasa.webp",
+        "/who/s/sacinandana.webp",
+        "/media/t1280/guests/anudasa-984-poster.webp",
+        "/media/t1280/guests/anudasa-560-poster.webp",
+        "/media/t1280/guests/anudasa-926-poster.webp"
+      ],
+      "visibleOpacity": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "steps": [
+      {
+        "expected": 2,
+        "active": 16,
+        "visible": [
+          16
+        ],
+        "y": 5191,
+        "progress": 0.14325842696629212
+      },
+      {
+        "expected": 8,
+        "active": 16,
+        "visible": [
+          16
+        ],
+        "y": 10906,
+        "progress": 0.5
+      },
+      {
+        "expected": 14,
+        "active": 16,
+        "visible": [
+          16
+        ],
+        "y": 15991,
+        "progress": 0.8174157303370787
+      }
+    ],
+    "passed": true
+  },
+  {
+    "language": "bn",
+    "width": 390,
+    "errors": [],
+    "blocks": 38,
+    "images": 139,
+    "height": 55313,
+    "snap": "none",
+    "frozen": 0,
+    "held": 0,
+    "visibleHeld": 0,
+    "portraits": {
+      "count": 12,
+      "loaded": 12,
+      "missing": [],
+      "visibleOpacity": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "eventualPortraits": {
+      "count": 12,
+      "loaded": 12,
+      "missing": [],
+      "visibleOpacity": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "waitMs": 694
+    },
+    "steps": [
+      {
+        "expected": 2,
+        "active": 2,
+        "visible": [
+          2
+        ],
+        "y": 4971,
+        "progress": 0.14999105549338315
+      },
+      {
+        "expected": 8,
+        "active": 8,
+        "visible": [
+          8
+        ],
+        "y": 10229,
+        "progress": 0.499983359057457
+      },
+      {
+        "expected": 14,
+        "active": 14,
+        "visible": [
+          14
+        ],
+        "y": 15036,
+        "progress": 0.8199554022739848
+      }
+    ],
+    "passed": true
+  },
+  {
+    "language": "bn",
+    "width": 820,
+    "errors": [],
+    "blocks": 38,
+    "images": 139,
+    "height": 70429,
+    "snap": "none",
+    "frozen": 0,
+    "held": 0,
+    "visibleHeld": 0,
+    "portraits": {
+      "count": 12,
+      "loaded": 12,
+      "missing": [],
+      "visibleOpacity": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "eventualPortraits": {
+      "count": 12,
+      "loaded": 12,
+      "missing": [],
+      "visibleOpacity": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "waitMs": 105
+    },
+    "steps": [
+      {
+        "expected": 2,
+        "active": 2,
+        "visible": [
+          2
+        ],
+        "y": 6971,
+        "progress": 0.14999077556655874
+      },
+      {
+        "expected": 8,
+        "active": 8,
+        "visible": [
+          8
+        ],
+        "y": 14322,
+        "progress": 0.4999717315749381
+      },
+      {
+        "expected": 14,
+        "active": 14,
+        "visible": [
+          14
+        ],
+        "y": 21043,
+        "progress": 0.8199584007808036
+      }
+    ],
+    "passed": true
+  },
+  {
+    "language": "bn",
+    "width": 1440,
+    "errors": [],
+    "blocks": 38,
+    "images": 139,
+    "height": 58315,
+    "snap": "y",
+    "frozen": 0,
+    "held": 0,
+    "visibleHeld": 0,
+    "portraits": {
+      "count": 12,
+      "loaded": 0,
+      "missing": [
+        "/who/s/madhavendra.webp",
+        "/who/s/jahnava.webp",
+        "/who/s/yamuna.webp",
+        "/who/s/svarupa.webp",
+        "/who/s/baladeva.webp",
+        "/who/s/ramananda.webp",
+        "/who/s/bhakti-tirtha.webp",
+        "/who/s/raghunatha-dasa.webp",
+        "/who/s/sacinandana.webp",
+        "/media/t1280/guests/anudasa-984-poster.webp",
+        "/media/t1280/guests/anudasa-560-poster.webp",
+        "/media/t1280/guests/anudasa-926-poster.webp"
+      ],
+      "visibleOpacity": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "steps": [
+      {
+        "expected": 2,
+        "active": 16,
+        "visible": [
+          16
+        ],
+        "y": 5191,
+        "progress": 0.14325842696629212
+      },
+      {
+        "expected": 8,
+        "active": 16,
+        "visible": [
+          16
+        ],
+        "y": 10906,
+        "progress": 0.5
+      },
+      {
+        "expected": 14,
+        "active": 16,
+        "visible": [
+          16
+        ],
+        "y": 15991,
+        "progress": 0.8174157303370787
+      }
+    ],
+    "passed": true
+  }
+]

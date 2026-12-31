@@ -76,6 +76,10 @@
 
   /* движение */
   --apple-ease: cubic-bezier(0.4, 0, 0.6, 1);
+  /* Standalone HTML does not load ui/globals.css; the same existing iOS token is required here. */
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Elapsed-time indicator, not a transition: equal distance for equal time. */
+  --progress-timing: linear;
   --move-open: 0.24s; --move-fade: 0.32s;
 }
 @media (min-width: 735px) {

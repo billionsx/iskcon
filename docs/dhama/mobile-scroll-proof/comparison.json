@@ -1,0 +1,26 @@
+{
+  "live": {
+    "blocks": 38,
+    "height": 58214,
+    "vertical_snap": "y",
+    "frozen_blocks": 34,
+    "first_jump": {
+      "scroll": 22724,
+      "hidden_images_y_intersection": 12,
+      "after_1_3s": 0
+    },
+    "errors": []
+  },
+  "candidate_before_step_fix": {
+    "blocks": 38,
+    "height": 58214,
+    "vertical_snap": "none",
+    "frozen_blocks": 0,
+    "first_jump": {
+      "scroll": 22724,
+      "hidden_images_y_intersection": 0,
+      "after_1_3s": 0
+    },
+    "errors": []
+  }
+}
