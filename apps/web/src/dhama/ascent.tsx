@@ -66,7 +66,9 @@ export const drawJourney: Draw = (g, w, h, p, t) => {
   // Узкая сцена: две неподвижные пары строк. При смене мира движется только планета.
   const line = R.f * 1.5, cy = (top + bot) / 2;
   const r = wide ? wideRadius : Math.max(0, Math.min(w * 0.255, (box / 2 - 2.5 * line) / 1.06));
-  const S = box * 1.08;
+  // На узком экране центр смещается ровно на свободную часть радиуса.
+  // При смене миров |Yk - cy| + радиус шара не превышает 1.06 * r.
+  const S = wide ? box * 1.08 : r * 1.06;
   const n0 = Math.floor(j + 0.2), cam = Math.min(LAST, n0 < 1 ? 0 : n0 - 1 + smooth((j - n0 + 0.2) / 0.4)); const Yk = (k: number) => cy - (k - cam) * S, many = wide ? 1 : 2; const out = smooth((cam - 5.6) / 1.2);
   /* небо: звёзды трёх глубин медленно уходят вниз; за пределами вселенной их сменяет тёплый свет и дальние планеты духовного неба */
   for (const s of STARS) { const y = ((s.y + cam * s.d * 0.3) % 1) * (bot + 40) - 20, x = s.x * w; const a = (0.16 + 0.8 * s.b * s.b) * (0.8 + 0.2 * Math.sin(t * (0.6 + s.c) + s.x * 90)) * (1 - 0.65 * out) * (wide ? 0.35 + 0.65 * smooth((x / w - 0.3) / 0.2) : 1); g.globalAlpha = a; g.fillStyle = s.c > 0.8 ? "rgb(255,214,170)" : s.c > 0.5 ? "rgb(196,214,255)" : "rgb(255,255,255)"; const z = 0.4 + s.d * 0.8 * (0.4 + s.b); g.fillRect(x - z, y - z, z * 2, z * 2); }
@@ -79,12 +81,12 @@ export const drawJourney: Draw = (g, w, h, p, t) => {
     : cy + (u ? 1 : -1) * (r * 1.06 + line * (u ? 1 + i : 2 - i));
   const front = (u: number, v: number): [number, number, number] => { const i = Math.min(many - 1, Math.floor(v * many)), e = v * many - i, row = R.rows[u][i], s = row.from + e * row.len; let m = 1; while (m < 160 && R.tab[m] < s) m++; const c = (s - R.tab[m - 1]) / Math.max(1e-3, R.tab[m] - R.tab[m - 1]), q = -EDGE + (2 * EDGE * (m - 1 + c)) / 160; return [cx + A * Math.sin(q), baseline(n, u, i) + B * Math.cos(q) - (lift * (q + EDGE)) / (2 * EDGE), Math.min(1, e * 9, (1 - e) * 9)]; };
   const seen = [n - 1, n, n + 1, n + 2].filter((k) => k >= 0 && k <= LAST && Math.abs(k - cam) < 1.25); for (let k = Math.max(0, n - 1); k <= Math.min(LAST, n + 2); k++) plate(STOPS[k].src);
-  const veil = (k: number) => 1 - smooth((Math.abs(k - cam) - 0.45) / 0.75);
+  const veil = (k: number) => 1 - smooth((Math.abs(k - cam) - 0.45) / (wide ? 0.75 : 0.55));
   const up2 = f >= 0.44, soul = front(up2 ? 1 : 0, up2 ? v2 : v1), on = soul[2]; soul[1] += R.f * (wide ? 1.05 : 0.76);   // огонь души идёт под строкой: ни один слог имени он не закрывает
   //   // за миром душа скрыта: сама дорога — имена, и линий поверх них нет
   const me = () => { g.globalCompositeOperation = "lighter"; if (!wide) { spark(g, soul[0], soul[1], R.f * 0.36, on); return; } const beat = (t * 0.9) % 1; for (let i = 0; i < 2; i++) { const e = (beat + i / 2) % 1; g.globalAlpha = on * 0.5 * (1 - e) * (1 - e); g.strokeStyle = "rgb(255,226,170)"; g.lineWidth = 1.2; g.beginPath(); g.ellipse(soul[0], soul[1], r * (0.05 + 0.2 * e), r * (0.02 + 0.08 * e), 0, 0, TAU); g.stroke(); } spark(g, soul[0], soul[1], r * 0.2, 0.75 * on); spark(g, soul[0], soul[1], r * 0.075, on); g.globalCompositeOperation = "source-over"; };
   for (const k of seen) {
-    const s = STOPS[k], a = veil(k), y = Yk(k), z = r * s.size * (1 - 0.1 * Math.abs(k - cam)), im = plate(s.src); if (a <= 0) continue; g.globalCompositeOperation = "lighter"; halo(g, cx, y, z * (k === 6 || k === 7 ? 1.2 : 2.3), s.air, 0.32 * a * (im ? 1 : 1.6)); g.globalCompositeOperation = "source-over"; if (!im) continue;
+    const s = STOPS[k], a = veil(k), y = Yk(k), z = r * s.size * Math.max(0, 1 - (wide ? 0.1 : 1) * Math.abs(k - cam)), im = plate(s.src); if (a <= 0) continue; g.globalCompositeOperation = "lighter"; halo(g, cx, y, z * (k === 6 || k === 7 ? 1.2 : 2.3), s.air, 0.32 * a * (im ? 1 : 1.6)); g.globalCompositeOperation = "source-over"; if (!im) continue;
     g.globalAlpha = a; const q = z * s.pad; if (k === 5) { const m = smooth((f - 0.35) / 0.5) * (n === 5 ? 1 : n > 5 ? 1 : 0); if (m > 0) for (let i = 0; i < 9; i++) { const e = i * 2.4, d = z * (1.55 + 0.42 * ((i * 0.618) % 1)), o = z * (0.1 + 0.1 * ((i * 0.37) % 1)); g.globalAlpha = a * m * 0.6; g.drawImage(im, cx + Math.cos(e) * d - o, y + Math.sin(e) * d * 0.86 - o, o * 2, o * 2); } g.globalAlpha = a; }
     if (k === 2) { g.save(); g.translate(cx, y); g.rotate(-0.24); g.scale(1, 0.62); g.rotate(-t * 0.035 - cam * 0.5); g.drawImage(im, -q, -q, q * 2, q * 2); g.restore(); g.globalCompositeOperation = "lighter"; spark(g, cx, y, r * 0.3, a * (0.8 + 0.2 * Math.sin(t))); g.globalCompositeOperation = "source-over"; }
     else if (k === 7) { const b = 1 + 0.03 * Math.sin(t * 0.7); g.save(); g.translate(cx, y); g.rotate(t * 0.012); g.drawImage(im, -q * b, -q * b, q * 2 * b, q * 2 * b); g.rotate(-t * 0.03 + 1); g.globalAlpha = a * 0.5; g.globalCompositeOperation = "lighter"; g.drawImage(im, -q, -q, q * 2, q * 2); g.restore(); }
