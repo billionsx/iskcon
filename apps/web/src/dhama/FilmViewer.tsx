@@ -6,6 +6,7 @@
  */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { BYE } from "./bye";
 import { phrase, t } from "./lang";
 import "./standard.css";
 import "./show.css";
@@ -22,7 +23,13 @@ export function FilmViewer({ frames, start, onClose }: { frames: Frame[]; start:
   const track = useRef<HTMLDivElement>(null);
   const goal = useRef<number | null>(null);
   const at = useRef(start);
-  const close = useRef(onClose); close.current = onClose;
+  const gone = useRef(false);
+  const leave = () => {   // просмотр гаснет, а не пропадает
+    if (gone.current) return; gone.current = true;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { onClose(); return; }
+    box.current?.querySelector("video")?.pause(); box.current?.classList.add("bye"); window.setTimeout(onClose, BYE);
+  };
+  const close = useRef(leave); close.current = leave;
   const [idx, setIdx] = useState(start);
   const n = frames.length;
 
@@ -78,7 +85,7 @@ export function FilmViewer({ frames, start, onClose }: { frames: Frame[]; start:
   return createPortal(
     <div ref={box} className="mds-view" role="dialog" aria-modal="true" aria-label={t("Просмотр")} tabIndex={-1}>
       <div className="mds-view-bar">
-        <button type="button" className="mds-view-btn" aria-label={t("Закрыть")} onClick={onClose}><Glyph d="M6 6l12 12M18 6L6 18" /></button>
+        <button type="button" className="mds-view-btn" aria-label={t("Закрыть")} onClick={leave}><Glyph d="M6 6l12 12M18 6L6 18" /></button>
         {n > 1 && <div className="mds-view-count" aria-live="polite">{phrase("{0} of {1}", "{0} из {1}", idx + 1, n)}</div>}
       </div>
       <div ref={track} className="mds-view-track" onScroll={onScroll} onPointerDown={free} onWheel={free} onTouchStart={free}>
@@ -86,7 +93,7 @@ export function FilmViewer({ frames, start, onClose }: { frames: Frame[]; start:
           const near = Math.abs(i - idx) <= 1;
           return (
             <figure key={i} className="mds-view-slide" aria-hidden={i !== idx}>
-              <div className="mds-view-media" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+              <div className="mds-view-media" onClick={(e) => { if (e.target === e.currentTarget) leave(); }}>
                 {f.kind === "video" && i === idx
                   ? <video src={fast(f.src)} poster={sharp(f.poster) || undefined} controls autoPlay playsInline preload="auto" aria-label={f.title ?? t("Видео")} onError={(e) => { const v = e.currentTarget; if (v.dataset.full !== "1") { v.dataset.full = "1"; v.src = f.src; } }} />
                   : near && (f.kind === "image" || f.poster) ? <img src={sharp(f.kind === "image" ? f.src : f.poster)} onError={liteFallback(f.kind === "image" ? f.src : f.poster)} alt={f.title ?? ""} decoding="async" /> : null}

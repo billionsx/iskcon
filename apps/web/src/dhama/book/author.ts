@@ -1,0 +1,56 @@
+import { url } from "../../routes";
+import { at, twins, type Lang } from "../langs";
+import { globalBar, localBar, nextBar, footBar, type Menu } from "../menu/menu";
+import { articles } from "../editorial/notes";
+import { sClassLabel } from "./s-class";
+import data from "./author.json";
+
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const channel = "https://t.me/anudasa";
+const visit = "https://wavesofdevotion.com/2025/03/31/monday-morning-greetings-2025-14-mahabhava-dhama/";
+export function authorPage(l: Lang, css: string, js: string) {
+  const txt = (a: Record<Lang, string>) => esc(a[l]);
+  const places = data.nav.map(x => ({ label: x.text[l], href: "#" + x.id }));
+  const menu: Menu = { l, here: "dasa", name: "dāsa", places };
+  const name = txt(data.name), desc = txt(data.lead), canonical = url(at(l, "dasa"));
+  const heading = (i: number) => `<h2 class="t-title" id="${data.nav[i].id}">${txt(data.nav[i].text)}</h2>`;
+  const link = (href: string, label: string) => `<a class="out" href="${esc(href)}">${label}<span aria-hidden="true">↗</span></a>`;
+  const history = at(l, "history");
+  const people = data.people.map(x => {
+    const story = data.company.find(c => c.id === x.id)!;
+    const year = ({ guru: 2008, audarya: 2007, vraja: 2008, jisnu: 2008, pavana: 2010, vamana: 2014, sulocana: 2014, ananda: 2014, dhanurdhara: 2025 } as Record<string, number>)[x.id];
+    return `<li id="person-${x.id}"><h3 class="t-sub">${txt(x.text)}</h3><p>${txt(story.text)}</p>${link(x.id === "dhanurdhara" ? visit : "#y" + year, String(year))}</li>`;
+  }).join("");
+  const years = (data.years as { id: number | string; to?: number; label?: Record<Lang, string>; text: Record<Lang, string>; also?: Record<Lang, string>[] }[]).map(x => {
+    const refs: Record<string, string> = { 2007: "#person-audarya", 2008: channel + "/678", 2009: "#person-guru", 2010: "#person-pavana", 2011: "#book-2011", 2014: "#book-2014", 2016: "#notes", 2017: channel + "/646", 2019: "#person-ananda", 2025: visit, 2026: channel + "/1027" };
+    const ref = x.to ? "" : refs[x.id];
+    const when = x.label ? txt(x.label) : x.to ? `${x.id}–${x.to}` : String(x.id);
+    // Без источника на странице год стоит словом, не ссылкой.
+    const head = ref ? `<a class="t-title2" href="${ref}">${when}<span aria-hidden="true"> ›</span></a>` : `<strong class="t-title2">${when}</strong>`;
+    return `<li id="y${x.id}${x.to ? "-" + x.to : ""}">${head}<div>${[x.text, ...(x.also ?? [])].map(e => `<p>${txt(e)}</p>`).join("")}</div></li>`;
+  }).join("");
+  const notes = l === "ru" ? articles.map(x => {
+    const day = new Date(x.date+"T00:00:00Z").toLocaleDateString("ru",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+    return `<li><a href="${at(l, "dasa/" + x.slug)}"><time class="t-card" datetime="${x.date}">${day}</time><strong class="t-sub">${esc(x.translations.ru.title)}</strong><span aria-hidden="true">›</span></a></li>`;
+  }).join("") : data.notes.map(x => {
+    const [day,post]=x.id.split("/");
+    const when = new Date(day+"T00:00:00Z").toLocaleDateString(l,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+    return `<li><a href="${channel}/${post}"><time class="t-card" datetime="${day}">${when}</time><strong class="t-sub">${txt(x.text)}</strong><span aria-hidden="true">↗</span></a></li>`;
+  }).join("");
+  const books = data.books.map(x => `<li id="book-${x.id}"><time class="t-card">${x.id}</time><h3 class="t-title2">${link(x.id === 2011 ? at(l,"gauranga-book") : channel + "/759", txt(x.text))}</h3>${x.id===2014 ? "<p>"+txt(data.heart)+"</p>" : ""}</li>`).join("");
+  return `<!doctype html><html lang="${l}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${name} · Mahābhāva Dhāma</title><meta name="description" content="${desc}"><meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="canonical" href="${canonical}">${twins("dasa").map(([tag,path])=>`<link rel="alternate" hreflang="${tag}" href="${url(path)}">`).join("")}
+<meta property="og:type" content="profile"><meta property="og:url" content="${canonical}"><meta property="og:title" content="${name}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${url("/media/site/9f5feb0637d2f6c112c6.png")}">
+<link rel="stylesheet" href="${css}"><link rel="icon" href="/favicon.svg"></head>
+<body class="dhs">${globalBar(menu)}${localBar(menu)}
+<main class="journal">
+<header><h1 class="t-hero">${name}</h1><p class="t-sub2">${desc}</p>
+<nav aria-label="${name}">${places.map(p=>`<a class="t-card" href="${p.href}">${esc(p.label)}</a>`).join("")}</nav></header>
+<section>${heading(0)}<ol class="years">${years}</ol>${link(history, txt(data.more))}</section>
+<section>${heading(1)}<ul class="notes">${notes}</ul>${link(channel,txt(data.channel))}</section>
+<section>${heading(2)}<ul class="shelf">${books}<li id="book-2016"><time class="t-card">2016</time><h3 class="t-title2">${link(at(l,"s-class"),sClassLabel(l))}</h3></li></ul></section>
+<section>${heading(3)}<ul class="company">${people}</ul></section>
+</main>${nextBar(menu)}${footBar(menu)}<script src="${js}" defer></script></body></html>`;
+}

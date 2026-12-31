@@ -8,7 +8,7 @@
  *
  * id — знак части и её место на главной (#lineage), slug — адрес её страницы: /lineage по-английски и /ru/lineage по-русски.
  */
-import { isOpen, langAt, say, type Lang, type Pair } from "./langs";
+import { isOpen, langAt, noteSlugs, say, type Lang, type Pair } from "./langs";
 export type { Pair };
 /** name — имя в меню, строке страницы и подвале. Семь имён утверждены владельцем 29.12.2026: «Да, ставь названия». */
 export interface DhamaPart { id: string; slug: string; label: string; name: Pair; title: Pair; say: Pair; image: string }
@@ -50,15 +50,25 @@ export interface SitePage {
   /** Служебная: есть в меню раздела и в указателе, но не в переходах «Дальше». */
   minor?: true;
 }
+/** Все ступени от шраддхи до махабхавы на своей странице (levels.tsx; слово владельца 31.12.2026). Короткий адрес /mahabhava занят: он открывает главную. */
+export const LEVELS = "what-is-mahabhava";
+/** Хронология Парампары со всеми источниками (chrono/): страница, открытая сразу на 14 вариантах языков. */
+export const CHRONO = "parampara-chronology";
 export const SITE_PAGES: readonly SitePage[] = [
+  { slug: LEVELS, under: "dhama", name: ["What mahābhāva is", "Что такое махабхава"], near: ["now", "home"], spa: true },
+  { slug: CHRONO, under: "lineage", name: ["The chronology of the paramparā", "Хронология Парампары"], near: ["now"] },
   { slug: "jagannatha-das-babaji", under: "lineage", name: ["Śrīla Jagannātha dāsa Bābājī Mahārāja", "Шрила Джаганнатха дас Бабаджи Махарадж"] },
   { slug: "bhaktivinoda", under: "lineage", name: ["Śrīla Bhaktivinoda Ṭhākura", "Шрила Бхактивинода Тхакур"], near: ["now"] },
   { slug: "gaurakishora-das-babaji", under: "lineage", name: ["Śrīla Gaurakiśora dāsa Bābājī Mahārāja", "Шрила Гаура Кишора дас Бабаджи Махарадж"] },
   { slug: "bhaktisiddhanta", under: "lineage", name: ["Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda", "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"], near: ["now"] },
   { slug: "srila-prabhupada", under: "lineage", name: ["Śrīla Prabhupāda", "Шрила Прабхупада"], near: ["now", "books", "everyone"] },
   { slug: "movement", under: "lineage", name: ["Śrīla Prabhupāda and ISKCON", "Шрила Прабхупада и ИСККОН"], near: ["dhama", "unprecedented", "everyone", "books"], spa: true },
+  ...noteSlugs.map(slug => ({ slug: "dasa/" + slug, under: "unprecedented", name: ["dāsa", "dāsa"] as Pair, minor: true as const })),
+  { slug: "dasa", under: "unprecedented", name: ["dāsa", "dāsa"], near: ["books"] },
   { slug: "disciples", under: "lineage", name: ["Disciples of Śrīla Prabhupāda", "Ученики Шрилы Прабхупады"] },
   { slug: "praudha-maya", under: "here", name: ["Prauḍhā Māyā Devī and Vṛddha Śiva", "Праудха Майя Деви и Вриддха Шива"], near: ["now", "unprecedented"] },
+  { slug: "ramananda-ray", under: "here", name: ["Śrīla Rāmānanda Rāya", "Шрила Рамананда Рай"] },
+  { slug: "s-class", under: "books", name: ["To Heaven in an S-Class", "В рай на S-class’e"], near: ["unprecedented"] },
   { slug: "gauranga-book", under: "books", name: ["GAURANGA! The book", "Книга GAURANGA!"], near: ["dhama", "home"] },
   { slug: "gauranga-book/read", under: "books", name: ["Read GAURANGA!", "Читать GAURANGA!"], minor: true },
   { slug: "prabhupada-books/search", under: "books", name: ["Search the books", "Поиск по книгам"], minor: true },
@@ -90,6 +100,10 @@ export const HOME_CARD: { name: Pair; say: Pair } = {
 };
 /** Строка о странице внутри презентации, которая не из семи частей. */
 export const MOVEMENT_SAY: Pair = ["Mahābhāva Dhāma is a humble offering of ISKCON devotees to Śrīla Prabhupāda, the Ācārya of the unprecedented wave of Gaurāṅga-līlā.", "Махабхава Дхама — смиренное подношение преданных ИСККОН Шриле Прабхупаде, Ачарье беспрецедентной волны Гауранга Лилы."];
+/** Строка о странице ступеней: она стоит под заголовком и в карточке ссылки. */
+export const LEVELS_SAY: Pair = ["Mahābhāva is the highest expression of ecstatic love. Every stage of bhakti from śraddhā to mahābhāva, with the words of Śrī Caitanya-caritāmṛta.", "Махабхава — высшее проявление экстатической любви. Все ступени бхакти от шраддхи до махабхавы словами «Шри Чайтанья Чаритамриты»."];
+/** Строка о странице презентации по её адресу. */
+export const sayOf = (slug: string): Pair => DHAMA_PARTS.find((x) => x.slug === slug)?.say ?? (slug === LEVELS ? LEVELS_SAY : MOVEMENT_SAY);
 /** Заголовок вкладки и ссылки в поиске: имя страницы из меню, её заголовок и имя сайта. Один на воркер и на переходы внутри презентации. */
 export function pageTitle(l: Lang, slug: string): string {
   const site = say(l, HOME_CARD.name), end = l === "hi" || l === "bn" ? "। " : ". ", x = DHAMA_PARTS.find((y) => y.slug === slug); if (!slug) return l === "en" ? DHAMA_NAME : `${DHAMA_NAME}: ${site}`;

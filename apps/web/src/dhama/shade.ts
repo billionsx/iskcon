@@ -153,8 +153,9 @@ export function studio(): Studio | null {
   const make = (type: number, src: string) => { const x = g.createShader(type)!; g.shaderSource(x, src); g.compileShader(x); return x; };
   const lay = (im: TexImageSource, i: number) => { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, g.createTexture()); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im); g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.REPEAT); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); if (typeof ImageBitmap !== "undefined" && im instanceof ImageBitmap) im.close(); maps++; if (maps === 3) { for (const k of kits.values()) if (k.tex && k.built) touch(k.pr); tell(); } };
   const load = () => { if (!pics) { pics = LANDS.map(plain); pics.forEach((x) => { x.catch(() => { /* ответ ждёт earth */ }); }); } return pics; };
+  let hurry = false, moved = 0; window.addEventListener("scroll", () => { moved = performance.now(); }, { capture: true, passive: true });
   const earth = async () => {   // только когда шейдер уже собран: иначе загрузка снимка стоит в очереди за ним, а вместе с ней и страница
-    if (asked) return; asked = true; const rest = () => new Promise((ok) => { setTimeout(ok, 90); }); try { for (const [i, x] of load().entries()) { const im = await x; await rest(); if (gone) return; lay(im, i); } await rest(); const c = cities(); await rest(); if (!gone) lay(c, 2); } catch { fail(); }
+    if (asked) return; asked = true; const rest = () => new Promise<void>((ok) => { const look = () => { if (hurry || performance.now() - moved > 300) ok(); else setTimeout(look, 90); }; setTimeout(look, 90); });   // пока сцена далеко, снимки Земли ложатся в видеопамять, только когда страница стоит try { for (const [i, x] of load().entries()) { const im = await x; await rest(); if (gone) return; lay(im, i); } await rest(); const c = cities(); await rest(); if (!gone) lay(c, 2); } catch { fail(); }
   };
   /** Картинки сцены ложатся в видеопамять по одной, с передышкой: страница этого не замечает. */
   const dress = async (s: Shade, kit: Kit, U: (n: string) => WebGLUniformLocation | null) => {
@@ -188,12 +189,12 @@ export function studio(): Studio | null {
   const spareRoom = (mine: Kit) => { const held = [...kits.values()].filter((k) => k !== mine && k !== using && k.own?.length && !k.wait).sort((x, y) => (x.at ?? 0) - (y.at ?? 0)); while (held.length > (window.innerWidth < 735 ? 1 : 3)) { const k = held.shift()!; k.own!.forEach((x) => g.deleteTexture(x)); unwind(k); k.own = []; k.wait = 1; k.cold = true; } };
   /** early — только собрать шейдер, пока открыт первый экран; картинки сцены придут, когда она будет близко. Сборка посреди листания держала страницу на Маке до 0,1 с. */
   const want = (s: Shade, early = false) => {
-    if (gone) return; if (s.tex) load(); const had = kits.get(s.key); if (had) { if (early) return; had.early = false; if (had.cold && s.pics) { had.cold = false; const pr = had.pr; void dress(s, had, (n) => g.getUniformLocation(pr, n)); } return; }
+    if (gone) return; if (s.tex && !early) { hurry = true; void load(); } const had = kits.get(s.key); if (had) { if (early) return; if (had.early && had.tex && had.built) void earth(); had.early = false; if (had.cold && s.pics) { had.cold = false; const pr = had.pr; void dress(s, had, (n) => g.getUniformLocation(pr, n)); } return; }
     const pr = g.createProgram(), v = make(g.VERTEX_SHADER, "#version 300 es\nvoid main() { vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2. - 1., 0., 1.); }"), f = make(g.FRAGMENT_SHADER, HEAD + s.frag); if (!pr) { fail(); return; } g.attachShader(pr, v); g.attachShader(pr, f); g.linkProgram(pr); g.flush(); const kit: Kit = { pr, f, built: false, tex: !!s.tex, wait: s.pics ? 1 : 0, early }; kits.set(s.key, kit);
     const wait = () => {   // первый вопрос видеопроцессору — не сразу: любой ответ страница ждёт стоя
       if (gone) return; if (side && !g.getProgramParameter(pr, side.COMPLETION_STATUS_KHR)) { setTimeout(wait, 120); return; }
       if (!g.getProgramParameter(pr, g.LINK_STATUS)) { if (!g.isContextLost()) console.warn("shade", s.key, g.getShaderInfoLog(f)); fail(); return; }
-      const U = (n: string) => g.getUniformLocation(pr, n); Object.assign(kit, { S: U("S"), K: U("K"), P: U("P"), T: U("T"), A: U("A"), B: U("B"), D: U("D"), F: U("F") }); if (s.pics) { if (kit.early) kit.cold = true; else void dress(s, kit, U); } g.useProgram(pr); using = kit; if (s.tex) ["tL", "tF", "tC"].forEach((n, i) => g.uniform1i(U(n), i)); g.viewport(0, 0, 1, 1); g.drawArrays(g.TRIANGLES, 0, 3); kit.built = true; if (s.tex) void earth(); tell();   // один кадр в точку: первый настоящий уже ничего не собирает
+      const U = (n: string) => g.getUniformLocation(pr, n); Object.assign(kit, { S: U("S"), K: U("K"), P: U("P"), T: U("T"), A: U("A"), B: U("B"), D: U("D"), F: U("F") }); if (s.pics) { if (kit.early) kit.cold = true; else void dress(s, kit, U); } g.useProgram(pr); using = kit; if (s.tex) ["tL", "tF", "tC"].forEach((n, i) => g.uniform1i(U(n), i)); g.viewport(0, 0, 1, 1); g.drawArrays(g.TRIANGLES, 0, 3); kit.built = true; if (s.tex) { if (kit.early) setTimeout(() => { void earth(); }, 700); else void earth(); } tell();   // один кадр в точку: первый настоящий уже ничего не собирает
     };
     setTimeout(wait, 900);
   };
@@ -211,7 +212,8 @@ report(() => ({ contexts: shop ? 1 : 0, ...shop?.count() }));
  *  Холст сразу встаёт в свой полный размер и больше его не меняет: смена размера заставляла страницу ждать весь видеопроцессор, на Маке по две десятых секунды у каждой сцены. */
 export const warmShades = (all: boolean) => {
   const s = studio(); if (!s) return () => { /* нечего собирать */ }; const list = [SHADES.hidden, ...(all ? [SHADES.globe] : []), SHADES.voyage]; let at = 0;
-  if (all) s.fix(); const next = () => { const x = list.shift(); if (!x) { s.prime(); return; } s.want(x); at = window.setTimeout(next, 160); }; next(); return () => clearTimeout(at);
+  if (all) s.fix(); const next = () => { const x = list.shift(); if (!x) { if (!all) s.want(SHADES.globe, true); s.prime(); return; }   // на телефоне земной шар заранее только собирается: без этого его сборка ждала на сцене с именем Гауранга, до 0,17 с; снимки Земли ложатся следом, пока страница стоит
+    s.want(x); at = window.setTimeout(next, 160); }; next(); return () => clearTimeout(at);
 };
 
 /** Земля для путешествия души: готовый диск из тех же снимков, посчитанный один раз. */

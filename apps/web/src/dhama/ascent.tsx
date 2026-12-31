@@ -21,12 +21,14 @@ const STOPS: Stop[] = [
   { src: egg, pad: 1.16, size: 0.98, air: "150,130,220" }, { src: river, pad: 1, size: 2.05, air: "255,214,160" }, { src: light, pad: 1, size: 2.1, air: "255,200,130" }, { src: shiva, pad: 1.32, size: 1, air: "130,180,255" }, { src: vaikuntha, pad: 1.32, size: 1.04, air: "255,196,110" }, { src: ayodhya, pad: 1.32, size: 1, air: "255,206,130" }, { src: dvaraka, pad: 1.32, size: 1, air: "110,176,255" }, { src: goloka, pad: 1.32, size: 1.06, air: "255,160,170" },
 ];
 export const WORLDS = { upper: satya, middle: earth, lower };
-const got = new Map<string, HTMLCanvasElement | null>();
+const got = new Map<string, HTMLCanvasElement | null>(); let turn: Promise<unknown> = Promise.resolve();
 /** Картинка мира: просится один раз и сразу ложится на холст нужной величины, на телефоне меньшей: память занимает только то,
  *  что видно. Пока её нет, на её месте ровное сияние. */
 export function plate(src: string) {
   const x = got.get(src); if (x !== undefined) return x; got.set(src, null); if (typeof Image === "undefined") return null; const im = new Image(); im.decoding = "async";
-  im.onload = () => { const n = window.innerWidth >= 735 ? im.naturalWidth : 640, c = easel(); c.width = c.height = n; const g = c.getContext("2d"); if (!g) return; g.imageSmoothingQuality = "high"; g.drawImage(im, 0, 0, n, n); im.onerror = null; im.src = ""; got.set(src, c); window.dispatchEvent(new Event("mds-flora")); }; im.onerror = () => { if (!got.get(src)) got.delete(src); }; im.src = src; return null;
+  const lay = () => { const n = window.innerWidth >= 735 ? im.naturalWidth : 640, c = easel(); c.width = c.height = n; const g = c.getContext("2d"); if (!g) return; g.imageSmoothingQuality = "medium"; g.drawImage(im, 0, 0, n, n); im.onerror = null; im.src = ""; got.set(src, c); window.dispatchEvent(new Event("mds-flora")); };
+  // снимок сперва разбирается в стороне, и миры ложатся на холсты по одному: иначе вход в сцену стоял до 0,17 с (замер 31.12.2026)
+  im.onload = () => { turn = turn.then(() => im.decode().catch(() => { /* ляжет как есть */ })).then(() => { if (got.get(src) === null) lay(); return new Promise((ok) => { setTimeout(ok, 40); }); }); }; im.onerror = () => { if (!got.get(src)) got.delete(src); }; im.src = src; return null;
 }
 /** Миры, которые уже позади, отдают память; понадобятся снова — придут из запаса браузера. */
 export const dropPlates = () => { for (const [k, c] of got) if (c) { c.width = c.height = 1; got.delete(k); } };
@@ -42,15 +44,15 @@ const EDGE = 1.08;   // до какого угла виток виден спе�
 interface Row { f: number; from: number; len: number; names: { x0: number; x1: number; s: number }[]; art: [HTMLCanvasElement, HTMLCanvasElement] }
 let road: { key: string; rows: Row[][]; f: number; tab: Float32Array; L: number; W: number; H: number; mid: number } | null = null;
 /** Слова дороги. Слово владельца 28.12.2026: «Режется махамантра». На телефоне половина мантры — две строки по четыре
- *  имени, одна сменяет другую на том же месте; на широком экране вся половина видна сразу; строка рисуется один раз, тихой и зажжённой, дальше только копируется по словам. */
+ *  имени, обе видны одновременно; на широком экране вся половина видна сразу; строка рисуется один раз, тихой и зажжённой, дальше только копируется по словам. */
 function letters(g: G, A: number, B: number, lift: number, most: number, two: boolean) {
-  const key = `${A | 0}|${B | 0}|${lift | 0}|${two}|${tongue()}`; if (road?.key === key) return road; const halves = ROAD.map((x) => { const q = word(x).split(" "); return two ? [q.slice(0, 4), q.slice(4)] : [q]; }); const n = 160, tab = new Float32Array(n + 1); const pt = (a: number) => [A * Math.sin(a), B * Math.cos(a) - (lift * (a + EDGE)) / (2 * EDGE)]; for (let i = 1; i <= n; i++) { const [x0, y0] = pt(-EDGE + (2 * EDGE * (i - 1)) / n), [x1, y1] = pt(-EDGE + (2 * EDGE * i) / n); tab[i] = tab[i - 1] + Math.hypot(x1 - x0, y1 - y0); }
+  const key = `${A | 0}|${B | 0}|${lift | 0}|${most}|${two}|${tongue()}`; if (road?.key === key) return road; const halves = ROAD.map((x) => { const q = word(x).split(" "); return two ? [q.slice(0, 4), q.slice(4)] : [q]; }); const n = 160, tab = new Float32Array(n + 1); const pt = (a: number) => [A * Math.sin(a), B * Math.cos(a) - (lift * (a + EDGE)) / (2 * EDGE)]; for (let i = 1; i <= n; i++) { const [x0, y0] = pt(-EDGE + (2 * EDGE * (i - 1)) / n), [x1, y1] = pt(-EDGE + (2 * EDGE * i) / n); tab[i] = tab[i - 1] + Math.hypot(x1 - x0, y1 - y0); }
   const L = tab[n], face = (typeof document !== "undefined" && getComputedStyle(document.documentElement).getPropertyValue("--font-display")) || "system-ui, sans-serif", font = (f: number) => `600 ${f}px ${face}`; g.font = font(100);
   const f = Math.min(most, ...halves.flat().map((x) => (L * 0.97 * 100) / g.measureText(x.join(" ")).width)); g.font = font(f); const d = Math.min(2, window.devicePixelRatio || 1), W = 2 * A + f * 3, mid = f * 1.6 + lift, H = B + mid + f * 1.6;
   const angle = (s: number) => { let i = 1; while (i < n && tab[i] < s) i++; const k = (s - tab[i - 1]) / Math.max(1e-3, tab[i] - tab[i - 1]); return -EDGE + (2 * EDGE * (i - 1 + k)) / n; };
   const rows = halves.map((h) => h.map((names): Row => {
     const text = names.join(" "), len = g.measureText(text).width, from = (L - len) / 2, gap = g.measureText(" ").width; let at = 0; const cut = (s: number) => W / 2 + A * Math.sin(angle(s)); const marks = names.map((x) => { const a = from + g.measureText(text.slice(0, at)).width, b = a + g.measureText(x).width; at += x.length + 1; return { x0: cut(a - gap / 2), x1: cut(b + gap / 2), s: (a + b) / 2 }; }); marks[0].x0 = 0; marks[marks.length - 1].x1 = W;
-    const make = (color: string) => { const c = easel(); c.width = Math.ceil(W * d); c.height = Math.ceil(H * d); const e = c.getContext("2d")!; e.scale(d, d); e.font = font(f); e.textAlign = "center"; e.textBaseline = "alphabetic"; e.fillStyle = color; clusters(text).forEach(([x, i]) => { if (x === " ") return; const a = angle(from + g.measureText(text.slice(0, i)).width + g.measureText(x).width / 2), [px, py] = pt(a); e.save(); e.translate(W / 2 + px, mid + py); e.rotate(Math.atan2(-B * Math.sin(a) - lift / (2 * EDGE), A * Math.cos(a))); e.fillText(x, 0, f * 0.34); e.restore(); }); return c; };
+    const make = (color: string) => { const c = easel(); c.width = Math.ceil(W * d); c.height = Math.ceil(H * d); const e = c.getContext("2d")!; e.scale(d, d); e.font = font(f); e.textAlign = "center"; e.textBaseline = "alphabetic"; e.fillStyle = color; if (two) e.fillText(text, W / 2, mid + f * 0.34); else clusters(text).forEach(([x, i]) => { if (x === " ") return; const a = angle(from + g.measureText(text.slice(0, i)).width + g.measureText(x).width / 2), [px, py] = pt(a); e.save(); e.translate(W / 2 + px, mid + py); e.rotate(Math.atan2(-B * Math.sin(a) - lift / (2 * EDGE), A * Math.cos(a))); e.fillText(x, 0, f * 0.34); e.restore(); }); return c; };
     return { f, from, len, names: marks, art: [make("rgb(206,212,232)"), make("rgb(255,214,134)")] };
   }));
   return (road = { key, rows, f, tab, L, W, H, mid });
@@ -60,25 +62,33 @@ const LAST = STOPS.length - 1;
 const STEPS = 14, aloft = (p: number) => p * (STEPS + 0.8) - 1;
 export const drawJourney: Draw = (g, w, h, p, t) => {
   g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, w, h); const wide = w >= 735 && window.innerWidth > window.innerHeight, still = t === 0 && p === 1; const j = still ? LAST + 0.86 : clamp(aloft(p), 0, LAST + 0.999);
-  const top = wide ? 52 : 50, bot = wide ? h : h * 0.6 - 24, box = bot - top, cx = wide ? w * 0.705 : w / 2, most = wide ? 27 : h < 640 ? 16 : 19, A = wide ? Math.min(w * 0.225, Math.min(box * 0.226, w * 0.14) * 1.86) : w * 0.465, B = A * 0.2;
-  const r = wide ? Math.min(box * 0.226, w * 0.14) : Math.min(w * 0.255, (box - B - most * 3.2 - 4) / 2.26), lift = r * 0.16, S = box * 1.08, down = wide ? r * 1.1 : r * 1.04 - B + most, up = wide ? r * 1.5 : r * 1.06 + B + most * 0.6;   // на телефоне над миром и под ним — по четыре имени сразу: строка сменяет строку целиком на том же месте
-  const cy = wide ? (top + bot) / 2 : bot - 2 - (r * 1.04 + most * 1.5) - Math.max(0, box - B - most * 3.2 - 4 - r * 2.26) / 2;
-  const n0 = Math.floor(j + 0.2), cam = Math.min(LAST, n0 < 1 ? 0 : n0 - 1 + smooth((j - n0 + 0.2) / 0.4)); const Yk = (k: number) => cy - (k - cam) * S, R = letters(g, A, B, lift, most, !wide), many = wide ? 1 : 2; const out = smooth((cam - 5.6) / 1.2);
+  const top = wide ? 52 : 66, bot = wide ? h : h * 0.6 - 18, box = bot - top, cx = wide ? w * 0.705 : w / 2, most = wide ? 27 : Math.min(h < 640 ? 16 : 19, Math.max(1, box / 10)), A = wide ? Math.min(w * 0.225, Math.min(box * 0.226, w * 0.14) * 1.86) : w * 0.465, B = wide ? A * 0.2 : 0;
+  const wideRadius = Math.min(box * 0.226, w * 0.14), lift = wide ? wideRadius * 0.16 : 0;
+  const R = letters(g, A, B, lift, most, !wide);
+  // Узкая сцена: две неподвижные пары строк. При смене мира движется только планета.
+  const line = R.f * 1.5, cy = (top + bot) / 2;
+  const r = wide ? wideRadius : Math.max(0, Math.min(w * 0.255, (box / 2 - 2.5 * line) / 1.06));
+  // На узком экране центр смещается ровно на свободную часть радиуса.
+  // При смене миров |Yk - cy| + радиус шара не превышает 1.06 * r.
+  const S = wide ? box * 1.08 : r * 1.06;
+  const n0 = Math.floor(j + 0.2), cam = Math.min(LAST, n0 < 1 ? 0 : n0 - 1 + smooth((j - n0 + 0.2) / 0.4)); const Yk = (k: number) => cy - (k - cam) * S, many = wide ? 1 : 2; const out = smooth((cam - 5.6) / 1.2);
   /* небо: звёзды трёх глубин медленно уходят вниз; за пределами вселенной их сменяет тёплый свет и дальние планеты духовного неба */
   for (const s of STARS) { const y = ((s.y + cam * s.d * 0.3) % 1) * (bot + 40) - 20, x = s.x * w; const a = (0.16 + 0.8 * s.b * s.b) * (0.8 + 0.2 * Math.sin(t * (0.6 + s.c) + s.x * 90)) * (1 - 0.65 * out) * (wide ? 0.35 + 0.65 * smooth((x / w - 0.3) / 0.2) : 1); g.globalAlpha = a; g.fillStyle = s.c > 0.8 ? "rgb(255,214,170)" : s.c > 0.5 ? "rgb(196,214,255)" : "rgb(255,255,255)"; const z = 0.4 + s.d * 0.8 * (0.4 + s.b); g.fillRect(x - z, y - z, z * 2, z * 2); }
   g.globalCompositeOperation = "lighter"; if (out > 0) { halo(g, cx, cy, Math.max(box, w * 0.5), "150,92,70", 0.34 * out); halo(g, cx - A * 0.8, cy + box * 0.3, box * 0.6, "70,60,150", 0.3 * out); } g.globalCompositeOperation = "source-over";
   const sky = smooth((cam - 7.7) / 0.8); if (sky > 0) for (const s of FAR) { const im = plate([vaikuntha, ayodhya, dvaraka, goloka][s.k]); if (!im) continue; const y = top + (((s.y + cam * s.d * 0.22) % 1) * 1.2 - 0.1) * box, z = r * (0.05 + 0.13 * s.d * s.d), x = wide ? w * (0.46 + 0.54 * s.x) : s.x * w; g.globalAlpha = sky * (0.25 + 0.45 * s.d) * smooth((y - top) / 60) * smooth((bot - y) / 60); g.drawImage(im, x - z * 1.32, y - z * 1.32, z * 2.64, z * 2.64); }
   /* где сейчас душа: виток спереди внизу, за миром, виток спереди вверху, переход к следующему миру */
   const n = Math.min(LAST, Math.max(0, Math.floor(j + 0.12))), f = j - n; const v1 = clamp((f - 0.08) / 0.32), v2 = clamp((f - 0.48) / 0.34);
-  const low = (k: number) => Yk(k) + down, high = (k: number) => Yk(k) - up; 
-  const front = (u: number, v: number): [number, number, number] => { const i = Math.min(many - 1, Math.floor(v * many)), e = v * many - i, row = R.rows[u][i], s = row.from + e * row.len; let m = 1; while (m < 160 && R.tab[m] < s) m++; const c = (s - R.tab[m - 1]) / Math.max(1e-3, R.tab[m] - R.tab[m - 1]), q = -EDGE + (2 * EDGE * (m - 1 + c)) / 160; return [cx + A * Math.sin(q), (u ? low(n) : high(n)) + B * Math.cos(q) - (lift * (q + EDGE)) / (2 * EDGE), Math.min(1, e * 9, (1 - e) * 9)]; };
+  const baseline = (k: number, u: number, i: number) => wide
+    ? Yk(k) + (u ? r * 1.1 : -r * 1.5)
+    : cy + (u ? 1 : -1) * (r * 1.06 + line * (u ? 1 + i : 2 - i));
+  const front = (u: number, v: number): [number, number, number] => { const i = Math.min(many - 1, Math.floor(v * many)), e = v * many - i, row = R.rows[u][i], s = row.from + e * row.len; let m = 1; while (m < 160 && R.tab[m] < s) m++; const c = (s - R.tab[m - 1]) / Math.max(1e-3, R.tab[m] - R.tab[m - 1]), q = -EDGE + (2 * EDGE * (m - 1 + c)) / 160; return [cx + A * Math.sin(q), baseline(n, u, i) + B * Math.cos(q) - (lift * (q + EDGE)) / (2 * EDGE), Math.min(1, e * 9, (1 - e) * 9)]; };
   const seen = [n - 1, n, n + 1, n + 2].filter((k) => k >= 0 && k <= LAST && Math.abs(k - cam) < 1.25); for (let k = Math.max(0, n - 1); k <= Math.min(LAST, n + 2); k++) plate(STOPS[k].src);
-  const veil = (k: number) => 1 - smooth((Math.abs(k - cam) - 0.45) / 0.75);
-  const up2 = f >= 0.44, soul = front(up2 ? 1 : 0, up2 ? v2 : v1), on = soul[2]; soul[1] += R.f * 1.05;   // огонь души идёт под строкой: ни один слог имени он не закрывает
+  const veil = (k: number) => 1 - smooth((Math.abs(k - cam) - 0.45) / (wide ? 0.75 : 0.55));
+  const up2 = f >= 0.44, soul = front(up2 ? 1 : 0, up2 ? v2 : v1), on = soul[2]; soul[1] += R.f * (wide ? 1.05 : 0.76);   // огонь души идёт под строкой: ни один слог имени он не закрывает
   //   // за миром душа скрыта: сама дорога — имена, и линий поверх них нет
-  const me = () => { g.globalCompositeOperation = "lighter"; const beat = (t * 0.9) % 1; for (let i = 0; i < 2; i++) { const e = (beat + i / 2) % 1; g.globalAlpha = on * 0.5 * (1 - e) * (1 - e); g.strokeStyle = "rgb(255,226,170)"; g.lineWidth = 1.2; g.beginPath(); g.ellipse(soul[0], soul[1], r * (0.05 + 0.2 * e), r * (0.02 + 0.08 * e), 0, 0, TAU); g.stroke(); } spark(g, soul[0], soul[1], r * 0.2, 0.75 * on); spark(g, soul[0], soul[1], r * 0.075, on); g.globalCompositeOperation = "source-over"; };
+  const me = () => { g.globalCompositeOperation = "lighter"; if (!wide) { spark(g, soul[0], soul[1], R.f * 0.36, on); return; } const beat = (t * 0.9) % 1; for (let i = 0; i < 2; i++) { const e = (beat + i / 2) % 1; g.globalAlpha = on * 0.5 * (1 - e) * (1 - e); g.strokeStyle = "rgb(255,226,170)"; g.lineWidth = 1.2; g.beginPath(); g.ellipse(soul[0], soul[1], r * (0.05 + 0.2 * e), r * (0.02 + 0.08 * e), 0, 0, TAU); g.stroke(); } spark(g, soul[0], soul[1], r * 0.2, 0.75 * on); spark(g, soul[0], soul[1], r * 0.075, on); g.globalCompositeOperation = "source-over"; };
   for (const k of seen) {
-    const s = STOPS[k], a = veil(k), y = Yk(k), z = r * s.size * (1 - 0.1 * Math.abs(k - cam)), im = plate(s.src); if (a <= 0) continue; g.globalCompositeOperation = "lighter"; halo(g, cx, y, z * (k === 6 || k === 7 ? 1.2 : 2.3), s.air, 0.32 * a * (im ? 1 : 1.6)); g.globalCompositeOperation = "source-over"; if (!im) continue;
+    const s = STOPS[k], a = veil(k), y = Yk(k), z = r * s.size * Math.max(0, 1 - (wide ? 0.1 : 1) * Math.abs(k - cam)), im = plate(s.src); if (a <= 0) continue; g.globalCompositeOperation = "lighter"; halo(g, cx, y, z * (k === 6 || k === 7 ? 1.2 : 2.3), s.air, 0.32 * a * (im ? 1 : 1.6)); g.globalCompositeOperation = "source-over"; if (!im) continue;
     g.globalAlpha = a; const q = z * s.pad; if (k === 5) { const m = smooth((f - 0.35) / 0.5) * (n === 5 ? 1 : n > 5 ? 1 : 0); if (m > 0) for (let i = 0; i < 9; i++) { const e = i * 2.4, d = z * (1.55 + 0.42 * ((i * 0.618) % 1)), o = z * (0.1 + 0.1 * ((i * 0.37) % 1)); g.globalAlpha = a * m * 0.6; g.drawImage(im, cx + Math.cos(e) * d - o, y + Math.sin(e) * d * 0.86 - o, o * 2, o * 2); } g.globalAlpha = a; }
     if (k === 2) { g.save(); g.translate(cx, y); g.rotate(-0.24); g.scale(1, 0.62); g.rotate(-t * 0.035 - cam * 0.5); g.drawImage(im, -q, -q, q * 2, q * 2); g.restore(); g.globalCompositeOperation = "lighter"; spark(g, cx, y, r * 0.3, a * (0.8 + 0.2 * Math.sin(t))); g.globalCompositeOperation = "source-over"; }
     else if (k === 7) { const b = 1 + 0.03 * Math.sin(t * 0.7); g.save(); g.translate(cx, y); g.rotate(t * 0.012); g.drawImage(im, -q * b, -q * b, q * 2 * b, q * 2 * b); g.rotate(-t * 0.03 + 1); g.globalAlpha = a * 0.5; g.globalCompositeOperation = "lighter"; g.drawImage(im, -q, -q, q * 2, q * 2); g.restore(); }
@@ -89,10 +99,13 @@ export const drawJourney: Draw = (g, w, h, p, t) => {
     }
   }
   /* сама дорога: имена стоят спереди целиком; зажжено то, что душа уже пропела. У края кадра строка гаснет вся, раньше, чем её срежет */
-  for (const k of seen) for (const u of [0, 1]) R.rows[u].forEach((row, i) => {
-    const y = u ? low(k) : high(k), sung = (k < n ? 1 : k > n ? 0 : u ? v2 : v1) * many, v = clamp(sung - i), turn = many < 2 ? 1 : i ? smooth((sung - 1) / 0.12) : 1 - smooth((sung - 0.94) / 0.08), a = turn * veil(k) * smooth((y - lift - R.f * 0.5 - top + (wide ? 0 : 12)) / 20) * smooth((bot + (wide ? 0 : 12) - (y + B + R.f * 0.5)) / 20); if (a <= 0.02) return;
+  for (const k of wide ? seen : [n]) for (const u of [0, 1]) R.rows[u].forEach((row, i) => {
+    const y = baseline(k, u, i), sung = (k < n ? 1 : k > n ? 0 : u ? v2 : v1) * many, v = clamp(sung - i), a = wide
+      ? veil(k) * smooth((y - lift - R.f * 0.5 - top) / 20) * smooth((bot - (y + B + R.f * 0.5)) / 20)
+      : 1;
+    if (a <= 0.02) return;
     const x0 = cx - R.W / 2, y0 = y - R.mid, z = row.art[0].width / R.W, head = row.from + v * row.len;
-    for (const m of row.names) { const lit = v >= 1 ? 1 : v <= 0 ? 0 : smooth((head - m.s) / (R.f * 1.6) + 0.5), copy = (im: HTMLCanvasElement, o: number) => { if (o <= 0.01) return; g.globalAlpha = o; g.drawImage(im, m.x0 * z, 0, (m.x1 - m.x0) * z, im.height, x0 + m.x0, y0, m.x1 - m.x0, R.H); }; copy(row.art[0], a * 0.62 * (1 - lit)); copy(row.art[1], a * lit); }
+    for (const m of row.names) { const lit = v >= 1 ? 1 : v <= 0 ? 0 : smooth((head - m.s) / (R.f * 1.6) + 0.5), copy = (im: HTMLCanvasElement, o: number) => { if (o <= 0.01) return; g.globalAlpha = o; g.drawImage(im, m.x0 * z, 0, (m.x1 - m.x0) * z, im.height, x0 + m.x0, y0, m.x1 - m.x0, R.H); }; copy(row.art[0], a * (wide ? 0.62 : 0.88) * (1 - lit)); copy(row.art[1], a * lit); }
   });
   if (on > 0.01) me(); g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
 };

@@ -1,0 +1,17 @@
+.edition .spread { display:grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items:center; gap:var(--gutter); padding-block:var(--section); }
+.edition img { width:100%; height:auto; display:block; border-radius:4px; }
+.edition h1 { margin-block:16px; }
+.edition .by { margin-block:16px 28px; }
+.edition .t-card { color:var(--gold); }
+.edition .open { display:inline-flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px; min-height:48px; padding:12px 22px; background:var(--ink); color:var(--ground); border-radius:32px; }
+.edition article,.edition section { max-width:42em; margin-inline:auto; }
+.edition article p,.edition section p { margin-block:20px; }
+.edition .spread div,.edition nav a { overflow-wrap:anywhere; }
+.edition:lang(ko) { word-break:keep-all; }
+@media (max-width:734px) {
+  .edition .spread { grid-template-columns:100%; justify-items:center; gap:24px; text-align:center; padding-block:48px; }
+  .edition img { width:min(48vw, 25svh); }
+  .edition .by { margin-block:12px 20px; }
+  .edition h1 { margin:8px auto; }
+}
+.edition .spread.without-cover { grid-template-columns:100%; text-align:center; justify-items:center; }

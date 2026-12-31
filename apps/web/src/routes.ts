@@ -14,7 +14,7 @@
  * Хардкод `${ORIGIN}/...` в компонентах запрещён (линтер роняет сборку).
  */
 import { DHAMA_SLUGS } from "./dhama/pages";
-import { LANG_LIST, at, langsOf } from "./dhama/langs";
+import { ALL_LANGS, at, langsOf, type Lang } from "./dhama/langs";
 
 /* ЗКН-Н087 — ДОМЕН ЖИВЁТ В РЕЕСТРЕ, ПЕРЕЕЗД = ОДНА СТРОКА.
  *
@@ -102,7 +102,13 @@ export const isServiceHost = (host: string): boolean => host.endsWith(".workers.
  */
 export const ROUTES = {
   home: () => "/",
+  presentation: (lang: Lang = "en", slug = "") => at(lang, slug),
   /* Главная — английская, на других языках она живёт на /ru, /hi, /bn; страницы презентации — dhama/pages.ts, их адреса на языках — dhama/langs.ts. */
+
+  // Служебные публичные адреса SEO (сами URL не меняются).
+  robots: () => "/robots.txt",
+  sitemap: (part?: string) => part ? `/sitemap-${part}.xml` : "/sitemap.xml",
+  siteIcon: () => "/icon-512.png",
 
   // ── API-адреса, уходящие НАРУЖУ (в консоли OAuth-провайдеров) ──
   // Redirect URI регистрируется у Apple/Google/Яндекс/VK буквально: смена пути
@@ -189,7 +195,7 @@ export const ROOTS = [
   // разделы
   "iskcon", "krishna", "gauranga",
   // служебные
-  "search", "favorites", "notes", "cart", "donate", "feed", "map", "admin", "my", "persona", "gauranga-book", "book-pages", "disciples", "disciples-pages", "app", ...DHAMA_SLUGS, ...LANG_LIST,
+  "search", "favorites", "notes", "cart", "donate", "feed", "map", "admin", "my", "persona", "dasa", "s-class", "gauranga-book", "book-pages", "disciples", "disciples-pages", "parampara-chronology", "chrono-pages", "app", ...DHAMA_SLUGS, ...ALL_LANGS,
 ] as const;
 
 /** ЗКН-Н023 §6: старый адрес → новый. Ломать чужую ссылку = ломать обещание. */

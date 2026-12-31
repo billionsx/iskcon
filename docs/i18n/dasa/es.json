@@ -1,0 +1,247 @@
+{
+  "name": "Gaurāṅga Nāma dāsa",
+  "lead": "Tras encontrarse con Kṛṣṇa, dāsa comenzó a distinguirse de los papeles que había desempeñado toda su vida y que había confundido con su propio ser.",
+  "nav": [
+    {
+      "id": "years",
+      "text": "Cronología"
+    },
+    {
+      "id": "notes",
+      "text": "Notas"
+    },
+    {
+      "id": "books",
+      "text": "Libros"
+    },
+    {
+      "id": "people",
+      "text": "Vaiṣṇavas"
+    }
+  ],
+  "more": "La historia de Mahābhāva Dhāma",
+  "channel": "Todas las notas en Telegram",
+  "years": [
+    {
+      "id": "childhood",
+      "label": "Infancia",
+      "text": "dāsa leía la Biblia que le había regalado su abuela."
+    },
+    {
+      "id": 1999,
+      "to": 2003,
+      "text": "La Iglesia de Jesucristo de los Santos de los Últimos Días. dāsa fue diácono, repartía la Santa Cena y daba sermones."
+    },
+    {
+      "id": 2003,
+      "to": 2006,
+      "text": "dāsa estudió a Carlos Castaneda y sus prácticas."
+    },
+    {
+      "id": 2007,
+      "text": "dāsa conoció la conciencia de Kṛṣṇa escuchando las conferencias de Su Gracia Audārya Dhāma Prabhu."
+    },
+    {
+      "id": 2008,
+      "text": "Primer encuentro con su maestro espiritual, Su Santidad Bhakti Vijñāna Gosvāmī Mahārāja.",
+      "also": [
+        "El primer Bhakti Saṅgama de dāsa. Los kīrtanas de Su Gracia Sarvātmā Prabhu en Eupatoria quedaron en su memoria.",
+        "Un curso de bhakti-yoga en Kiev con Su Gracia Vraja Vallabha Prabhu.",
+        "Su Gracia Śrī Jiṣṇu Prabhu dio a dāsa la instrucción y la inspiración para escribir libros sobre el bhakti.",
+        "dāsa predicó en Eupatoria, y así comenzó allí la yātrā."
+      ]
+    },
+    {
+      "id": 2009,
+      "text": "Tras el encuentro con su maestro espiritual, Su Santidad Bhakti Vijñāna Gosvāmī Mahārāja, el nombre Gaurāṅga se manifestó en el corazón de dāsa, captó toda su atención y lo cautivó.",
+      "also": [
+        "En Járkiv abrió el centro de prédica Gaurāṅga. dāsa estudió todos los libros sobre Gaurāṅga Mahāprabhu que encontró.",
+        "dāsa impulsó Nīlācala, un café védico de prédica en el templo de Járkiv."
+      ]
+    },
+    {
+      "id": 2010,
+      "text": "Por la misericordia de su maestro espiritual y de Su Gracia Pāvana Prabhu, su hermano espiritual y mentor en el brahmacārī-āśrama, dāsa se encontró con Kṛṣṇa.",
+      "also": [
+        "dāsa vivió en el brahmacārī-āśrama y ayudó a formar la comunidad de Volzhski, donde se construyeron un templo y un āśrama."
+      ]
+    },
+    {
+      "id": 2011,
+      "text": "El 2 de febrero, en Volzhski, dāsa recibió la primera iniciación.",
+      "also": [
+        "De las enseñanzas de su maestro espiritual y de los libros que leyó nació GAURANGA! El camino del egoísmo al amor puro.",
+        "Gaurāṅga, un café de prédica en Járkiv.",
+        "Por esa época abrió en Eupatoria el café vegetariano Gaurāṅga, con prasādam, los libros de Śrīla Prabhupāda y lecturas matutinas del Śrīmad-Bhāgavatam. dāsa participó en este servicio."
+      ]
+    },
+    {
+      "id": 2011,
+      "to": 2014,
+      "text": "dāsa sirvió en el consejo de la comunidad vaiṣṇava de Járkiv, la segunda más grande del país, y dio seminarios en los templos."
+    },
+    {
+      "id": 2014,
+      "text": "Al estudiar el tattva, la Verdad Absoluta, dāsa escribió Marketing interno. Ese mismo año, Su Gracia Vāmana Prabhu le entregó la Deidad de Kṛṣṇa."
+    },
+    {
+      "id": 2016,
+      "text": "En su corazón se unieron Vṛndāvana y Gaurāṅga Līlā. Así nació el sueño de Mahābhāva Dhāma."
+    },
+    {
+      "id": 2017,
+      "text": "En junio, las Deidades de Śrī Śrī Rādhā y Śyāmasundara llegaron a su vida."
+    },
+    {
+      "id": 2018,
+      "to": 2019,
+      "text": "dāsa predicó en Batumi."
+    },
+    {
+      "id": 2019,
+      "text": "Al pie de Govardhana, Su Santidad Bhakti Vijñāna Gosvāmī Mahārāja y Su Santidad Ānanda Vardhana Svāmī Mahārāja vieron por primera vez Mahābhāva Dhāma."
+    },
+    {
+      "id": 2020,
+      "to": 2022,
+      "text": "En Eupatoria se manifestaba el Vraja de Mahābhāva Dhāma."
+    },
+    {
+      "id": 2022,
+      "text": "En Gaura Pūrṇimā, en Govardhana, dāsa recibió la segunda iniciación."
+    },
+    {
+      "id": 2022,
+      "to": 2026,
+      "text": "Servicio en Govardhana."
+    },
+    {
+      "id": 2025,
+      "text": "El 31 de marzo, Su Santidad Dhanurdhara Svāmī publicó un relato de su visita a Mahābhāva Dhāma y de sus conversaciones con dāsa.",
+      "also": [
+        "Durante dos meses, en Phuket, los kīrtanas de Su Gracia Sarvātmā Prabhu sonaron sin pausa en Mahābhāva Dhāma."
+      ]
+    },
+    {
+      "id": 2026,
+      "text": "En otoño, Mahābhāva Dhāma estuvo en Māyāpur. En diciembre se celebró allí el primer kīrtana con la oración de que Prauḍhā Māyā Devī regrese a Su mandira."
+    }
+  ],
+  "notes": [
+    {
+      "id": "2016-09-28/612",
+      "text": "Las lágrimas de Kṛṣṇa en mi corazón"
+    },
+    {
+      "id": "2016-10-28/618",
+      "text": "Un retrato de Vṛndāvana vivo"
+    },
+    {
+      "id": "2017-05-17/635",
+      "text": "El altar vivo"
+    },
+    {
+      "id": "2017-06-15/646",
+      "text": "El bhāva vivo en el Dhāma"
+    },
+    {
+      "id": "2017-06-16/681",
+      "text": "El asombro ante la forma de Kṛṣṇa"
+    },
+    {
+      "id": "2018-11-13/557",
+      "text": "Cómo un vaso de agua puede despertar el bhāva"
+    },
+    {
+      "id": "2021-07-20/708",
+      "text": "Una añoranza que nada puede colmar"
+    }
+  ],
+  "books": [
+    {
+      "id": 2011,
+      "text": "GAURANGA! El camino del egoísmo al amor puro"
+    },
+    {
+      "id": 2014,
+      "text": "Marketing interno"
+    }
+  ],
+  "heart": "Śrī Kṛṣṇa, la Suprema Personalidad de Dios, es el único que mora en el corazón del alma y nunca la abandona.",
+  "people": [
+    {
+      "id": "guru",
+      "text": "Su Santidad Bhakti Vijñāna Gosvāmī Mahārāja"
+    },
+    {
+      "id": "audarya",
+      "text": "Su Gracia Audārya Dhāma Prabhu"
+    },
+    {
+      "id": "vraja",
+      "text": "Su Gracia Vraja Vallabha Prabhu"
+    },
+    {
+      "id": "jisnu",
+      "text": "Su Gracia Śrī Jiṣṇu Prabhu"
+    },
+    {
+      "id": "pavana",
+      "text": "Su Gracia Pāvana Prabhu"
+    },
+    {
+      "id": "vamana",
+      "text": "Su Gracia Vāmana Prabhu"
+    },
+    {
+      "id": "sulocana",
+      "text": "Su Gracia Sulocana Prabhu"
+    },
+    {
+      "id": "ananda",
+      "text": "Su Santidad Ānanda Vardhana Svāmī Mahārāja"
+    },
+    {
+      "id": "dhanurdhara",
+      "text": "Su Santidad Dhanurdhara Svāmī"
+    }
+  ],
+  "company": [
+    {
+      "id": "guru",
+      "text": "Su maestro espiritual, que en 2014 lo envió a las orillas de Rādhā Kuṇḍa."
+    },
+    {
+      "id": "audarya",
+      "text": "Sus conferencias dieron a conocer a dāsa la conciencia de Kṛṣṇa."
+    },
+    {
+      "id": "vraja",
+      "text": "Un curso de bhakti-yoga en Kiev."
+    },
+    {
+      "id": "jisnu",
+      "text": "Dio a dāsa la instrucción y la inspiración para escribir libros sobre el bhakti."
+    },
+    {
+      "id": "pavana",
+      "text": "Su hermano espiritual y mentor en el brahmacārī-āśrama."
+    },
+    {
+      "id": "vamana",
+      "text": "Sirvieron juntos en el āśrama."
+    },
+    {
+      "id": "sulocana",
+      "text": "En sus largas conversaciones en Vṛndāvana, dāsa vio en él un ejemplo de ruci, el gusto vivo por Kṛṣṇa."
+    },
+    {
+      "id": "ananda",
+      "text": "Su encuentro en Rādhā Kuṇḍa, por indicación de su maestro espiritual, marcó el rumbo de su vida."
+    },
+    {
+      "id": "dhanurdhara",
+      "text": "Un relato sobre Mahābhāva Dhāma publicado el 31 de marzo de 2025."
+    }
+  ]
+}

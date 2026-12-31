@@ -21,8 +21,8 @@ const lazy = { loading: "lazy", decoding: "async" } as const;
 const way = (d: string) => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
 /** Карточка узкая: вместе держатся только предлог со словом, число и титул с именем, длинные связки typo рвали слово посередине. */
 const even = (x: string) => typo(x).replace(/\u2060/g, "").split(/[ \u00a0]/).reduce((a, w, i, all) => a + (i ? (/^[«„“(]*([а-яёa-z]{1,2}|Шрил[аыеу]|Śrīla|вокруг|around|the|~?\d+)$/i.test(all[i - 1]) ? "\u00a0" : " ") : "") + w, "");
-/** Тихая ссылка в главном рассказе. */
-export const Aside = ({ text }: { text: string }) => <section className="mds-scene mds-on"><a className="mds-tale-more mds-reveal" {...go("movement")}>{typo(text)}{way("M9.5 5.5L16 12l-6.5 6.5")}</a></section>;
+/** Тихая ссылка в главном рассказе: без to ведёт к рассказу о Шриле Прабхупаде и ИСККОН. */
+export const Aside = ({ text, to = "movement" }: { text: string; to?: string }) => <section className="mds-scene mds-on"><a className="mds-tale-more mds-reveal" {...go(to)}>{typo(text)}{way("M9.5 5.5L16 12l-6.5 6.5")}</a></section>;
 
 export function BeyondCards({ s }: { s: Beyond }) {
   const row = useRef<HTMLUListElement>(null), [end, setEnd] = useState([true, true]);
