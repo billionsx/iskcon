@@ -108,7 +108,7 @@
 - Старые документы в `docs/` говорят о прежнем приложении. Для mahabhava.com главные вот эти:
   1. `CLAUDE.md`: как связаны страницы и как добавить новую
   2. `docs/dhama/apple-com.md`: стандарт
-  3. `docs/dhama/names.md`: имена и титулы на четырёх языках (`docs/STANDARD_canonical_names.md` старше)
+  3. `docs/dhama/names.md`: имена и титулы (таблицы новых языков названы там же) (`docs/STANDARD_canonical_names.md` старше)
   4. `apps/web/src/dhama/persons/README.md`: страницы личностей
   5. `docs/DECISIONS.md`: решения, читать с конца
 
