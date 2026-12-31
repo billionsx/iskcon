@@ -52,8 +52,11 @@ export interface SitePage {
 }
 /** Все ступени от шраддхи до махабхавы на своей странице (levels.tsx; слово владельца 31.12.2026). Короткий адрес /mahabhava занят: он открывает главную. */
 export const LEVELS = "what-is-mahabhava";
+/** Хронология Парампары со всеми источниками (chrono/): единственная страница, открытая сразу на 14 вариантах языков. */
+export const CHRONO = "parampara-chronology";
 export const SITE_PAGES: readonly SitePage[] = [
   { slug: LEVELS, under: "dhama", name: ["What mahābhāva is", "Что такое махабхава"], near: ["now", "home"], spa: true },
+  { slug: CHRONO, under: "lineage", name: ["The chronology of the paramparā", "Хронология Парампары"], near: ["now"] },
   { slug: "jagannatha-das-babaji", under: "lineage", name: ["Śrīla Jagannātha dāsa Bābājī Mahārāja", "Шрила Джаганнатха дас Бабаджи Махарадж"] },
   { slug: "bhaktivinoda", under: "lineage", name: ["Śrīla Bhaktivinoda Ṭhākura", "Шрила Бхактивинода Тхакур"], near: ["now"] },
   { slug: "gaurakishora-das-babaji", under: "lineage", name: ["Śrīla Gaurakiśora dāsa Bābājī Mahārāja", "Шрила Гаура Кишора дас Бабаджи Махарадж"] },

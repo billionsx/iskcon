@@ -7,11 +7,12 @@
  * Заголовок X-Robots-Tag и мета robots ставит один вызов robots() в конце worker.ts. В шаблонах страниц их не ставить.
  */
 import { SITE_HOST } from "../routes";
-import { LANG_LIST, LANGS, at, isOpen as openIn } from "../dhama/langs";
+import { ALL_LANGS, at, isOpen as openIn, tongueOf } from "../dhama/langs";
 import { dhamaPage } from "../dhama/pages";
 import { personaAt } from "../dhama/persons/address";
 import { bookAt } from "../dhama/book/address";
 import { disciplesAt } from "../dhama/disciples/address";
+import { chronoAt } from "../dhama/chrono/address";
 import { libraryAt, shelfAt } from "../library/server";
 import { worksAt } from "../library/acharya/works";
 import { split } from "./langs";
@@ -29,13 +30,13 @@ export const OPEN = "index, follow, max-image-preview:large, max-snippet:-1, max
 export function isOpen(path: string): boolean {
   const { l, slug } = split(path); if (!openIn(l, slug)) return false;   // страницы на этом языке ещё нет: src/dhama/langs.ts
   if (!slug || path === "/mahabhava") return true;   // /mahabhava показывает главную, её главный адрес «/»
-  if (dhamaPage(path) || personaAt(path)?.kind === "page" || bookAt(path)?.page || disciplesAt(path)?.page) return true;
+  if (dhamaPage(path) || personaAt(path)?.kind === "page" || bookAt(path)?.page || disciplesAt(path)?.page || chronoAt(path)?.page) return true;
   const work = worksAt(path); if (work) return !!work.page?.open;
   return !!shelfAt(path)?.page || !!libraryAt(path)?.page?.open;
 }
 /** Та же страница на всех языках, где она есть: тег языка → адрес. */
 export function twinsOf(path: string): Record<string, string> {
-  const { slug } = split(path); return Object.fromEntries(LANG_LIST.map((l) => [LANGS[l].tag, at(l, slug)]).filter(([, p]) => isOpen(p)));
+  const { slug } = split(path); return Object.fromEntries(ALL_LANGS.map((l) => [tongueOf(l).tag, at(l, slug)]).filter(([, p]) => isOpen(p)));
 }
 /** Снимки, шрифты, стили и код открытых страниц. Без них поисковик видит страницу пустой, а снимков нет в поиске по картинкам. */
 const isFile = (path: string, type: string) => /^(image|video|font|text\/css|text\/javascript|application\/javascript)/.test(type) && !/^\/(api|audio|video|pdf)\b/.test(path);

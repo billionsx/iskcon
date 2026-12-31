@@ -38,6 +38,7 @@ import { personaAt } from "./src/dhama/persons/address";
 import { HEADS } from "./src/dhama/persons/heads";
 import { bookAt, BOOK_FILE, BOOK_NAME } from "./src/dhama/book/address";
 import { disciplesAt } from "./src/dhama/disciples/address";
+import { chronoAt } from "./src/dhama/chrono/address";
 import { libraryAt, libraryKey, libraryPdf, shelfAt } from "./src/library/server";
 import { HINT, isOpen as inSearch, pack, robots } from "./src/seo/policy";
 import { ldTag } from "./src/seo/dress";
@@ -3960,7 +3961,8 @@ export default {
     }
 
     /* УЧЕНИКИ ШРИЛЫ ПРАБХУПАДЫ (src/dhama/disciples): /disciples и /ru/disciples, готовая страница на языке адреса. */
-    const dl = disciplesAt(url.pathname);
+    /* ХРОНОЛОГИЯ ПАРАМПАРЫ (src/dhama/chrono): /parampara-chronology на 14 вариантах языков, так же готовой страницей. */
+    const dl = disciplesAt(url.pathname) ?? chronoAt(url.pathname);
     if (dl?.move) return Response.redirect(url.origin + dl.move + url.search, dl.temp ? 302 : 301);
     if (dl?.page) {
       const got = await env.ASSETS.fetch(new Request(url.origin + dl.page, { headers: request.headers }));
@@ -3989,7 +3991,7 @@ export default {
 
     const map = await sitemapAt(url.pathname, env.MEDIA); if (map) return map;   // robots.txt и карта сайта: src/seo/sitemap.ts
     /* Страницы, которой на хинди или бенгали ещё нет, человек не увидит пустой: открывается она же по-английски. */
-    const [tongue, there] = langAt(url.pathname); if (indic(tongue) && !isOpen(tongue, there)) return Response.redirect(url.origin + at("en", there) + url.search, 302);
+    const [tongue, there] = langAt(url.pathname); if (tongue !== "en" && tongue !== "ru" && !isOpen(tongue, there)) return Response.redirect(url.origin + at("en", there) + url.search, 302);
 
     if (/^\/en\/?$/.test(url.pathname)) return Response.redirect(url.origin + "/" + url.search, 301);   // английская страница стала главной (28.12.2026)
 
