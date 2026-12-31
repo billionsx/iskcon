@@ -1,0 +1,17 @@
+
+══ /ru/srila-prabhupada 1440 · экранов 27.8 · находок 1 · 45 с
+  пустота: 1
+    после «Четырнадцать раз вокруг Земли» ×1 | 615 точек, дальше ««В час ночи, когда все засыпали и воцарялась т» [снизу b-sp-lands:116; сверху sp-night:58; внутри sp-hour=411]
+
+══ /bhaktivinoda 1440 · экранов 48.4 · находок 5 · 65 с
+  слово разорвано по дефису: 1
+    b-bv-day > bv-sung ×1 | āloka- / praveśa
+  пустота: 4
+    после «In the photograph: the place of his appearance» ×1 | 1649 точек, дальше «b-bv-ages > PICTURE» [снизу bv-day:58; сверху bv-pile:58; внутри ]
+    после «Kalyāṇa‑kalpataru · Ucchvāsa» ×1 | 459 точек, дальше «Dawn» [снизу bv-hour:64; сверху bv-hour:64; внутри ]
+    после «Gītāvalī · Aruṇodaya‑kīrtana · Song 2» ×1 | 495 точек, дальше «Noon» [снизу bv-hour:64; сверху bv-hour:64; внутри ]
+    после «Gītāvalī · Bhoga‑ārati» ×1 | 495 точек, дальше «Evening» [снизу bv-hour:64; сверху bv-hour:64; внутри ]
+
+══ /ru/bhaktisiddhanta 1440 · экранов 40.5 · находок 1 · 56 с
+  снимок мягкий: 1
+    /media/persona/bhaktisiddhanta/child-623.webp ×1 | bs-ride > IMG 0.86
