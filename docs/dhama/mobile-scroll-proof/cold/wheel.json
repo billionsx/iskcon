@@ -1,0 +1,215 @@
+[
+  {
+    "path": "/ru",
+    "motion": "no-preference",
+    "engine": "WebKit narrow desktop context, coarse pointer, browser wheel",
+    "errors": [],
+    "initial": {
+      "y": 0,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": false,
+      "width": 390
+    },
+    "first": {
+      "y": 1240,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": false,
+      "width": 390
+    },
+    "start": {
+      "y": 7832,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": false,
+      "width": 390
+    },
+    "forward": {
+      "y": 9072,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": false,
+      "width": 390
+    },
+    "reverse": {
+      "y": 7832,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": false,
+      "width": 390
+    },
+    "scene": {
+      "progress": 0.2999800308689484,
+      "active": 5,
+      "expected": 5,
+      "visible": [
+        5
+      ]
+    },
+    "passed": true
+  },
+  {
+    "path": "/ru",
+    "motion": "reduce",
+    "engine": "WebKit narrow desktop context, coarse pointer, browser wheel",
+    "errors": [],
+    "initial": {
+      "y": 0,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": true,
+      "width": 390
+    },
+    "first": {
+      "y": 655,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": true,
+      "width": 390
+    },
+    "start": {
+      "y": 1742,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": true,
+      "width": 390
+    },
+    "forward": {
+      "y": 2982,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": true,
+      "width": 390
+    },
+    "reverse": {
+      "y": 1742,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": true,
+      "width": 390
+    },
+    "reducedSteps": {
+      "count": 17,
+      "visible": 17
+    },
+    "staticVinePainted": true,
+    "passed": true
+  },
+  {
+    "path": "/ru/goloka",
+    "motion": "no-preference",
+    "engine": "WebKit narrow desktop context, coarse pointer, browser wheel",
+    "errors": [],
+    "initial": {
+      "y": 0,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": false,
+      "width": 390
+    },
+    "first": {
+      "y": 1039,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": false,
+      "width": 390
+    },
+    "start": {
+      "y": 16696,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": false,
+      "width": 390
+    },
+    "forward": {
+      "y": 17936,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": false,
+      "width": 390
+    },
+    "reverse": {
+      "y": 16696,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": false,
+      "width": 390
+    },
+    "scene": {
+      "progress": 0.2999781416610437,
+      "active": 4,
+      "expected": 4,
+      "visible": [
+        4
+      ]
+    },
+    "passed": true
+  },
+  {
+    "path": "/ru/goloka",
+    "motion": "reduce",
+    "engine": "WebKit narrow desktop context, coarse pointer, browser wheel",
+    "errors": [],
+    "initial": {
+      "y": 0,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": true,
+      "width": 390
+    },
+    "first": {
+      "y": 620,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": true,
+      "width": 390
+    },
+    "start": {
+      "y": 12533,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": true,
+      "width": 390
+    },
+    "forward": {
+      "y": 13773,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": true,
+      "width": 390
+    },
+    "reverse": {
+      "y": 12533,
+      "snap": "none",
+      "held": 0,
+      "frozen": 0,
+      "calm": true,
+      "width": 390
+    },
+    "reducedSteps": {
+      "count": 14,
+      "visible": 14
+    },
+    "passed": true
+  }
+]

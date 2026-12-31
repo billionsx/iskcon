@@ -536,6 +536,9 @@
 .mds-calm .mds-steps { gap: 0.6em; }
 .mds-calm .mds-way-line, .mds-calm .mds-way-vine { display: none; }
 .mds-calm .mds-way-say { position: static; }
+/* В раскрытой сцене нет рисунка за словами: убираем вынесенные за экран
+   декоративные градиенты, иначе они увеличивают горизонтальную область. */
+.mds-calm .mds-way-say > li:not(.sun) b::before, .mds-calm .mds-earth figure::before { display: none; }
 .mds-calm .mds-way-say > li { min-height: 0; margin: 0 auto 2.4em; }
 .mds-calm .mds-canvas-wave { position: relative; height: 40svh; }
 .mds-calm .mds-canvas-globe { flex: none; height: 60svh; }
