@@ -48,10 +48,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
-          ASSET=$(gh release view d1-mirror --json assets             --jq '.assets | sort_by(.updated_at) | last | .name')
+          ASSET=$(gh release view d1-mirror --json assets --jq '.assets | map(select(.state == "uploaded" and .size > 0 and (.name | test("^d1-content-[0-9]{8}[.]sqlite[.]gz$")))) | max_by(.name) | .name // empty')
+          if [ -z "$ASSET" ]; then
+            echo "::error::В релизе d1-mirror нет загруженного снимка d1-content-YYYYMMDD.sqlite.gz"
+            exit 1
+          fi
           gh release download d1-mirror --pattern "$ASSET" --clobber
           gunzip -f "$ASSET"
-          mv d1-content-*.sqlite mirror.sqlite
+          mv "${ASSET%.gz}" mirror.sqlite
           echo "зеркало: $ASSET"
           echo "path=$PWD/mirror.sqlite" >> "$GITHUB_OUTPUT"
 
