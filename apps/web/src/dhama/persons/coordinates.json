@@ -1,0 +1,470 @@
+{
+ "Ambikā Kālnā": {
+  "lat": 23.2211,
+  "lon": 88.3592,
+  "source": "https://mapcarta.com/Ambika_Kalna",
+  "precision": "city"
+ },
+ "Navadvīpa": {
+  "lat": 23.4087,
+  "lon": 88.3658,
+  "source": "https://mapcarta.com/Nabadwip",
+  "precision": "city"
+ },
+ "Rādhā-kuṇḍa": {
+  "lat": 27.5251,
+  "lon": 77.4913,
+  "source": "https://mapcarta.com/W335571302",
+  "precision": "site"
+ },
+ "Vṛndāvana": {
+  "lat": 27.58105,
+  "lon": 77.69662,
+  "source": "https://www.geonames.org/1253079/vrindavan.html",
+  "precision": "city"
+ },
+ "Gopīvallabhapura": {
+  "lat": 22.20917,
+  "lon": 86.89739,
+  "source": "https://mapcarta.com/14887574",
+  "precision": "city"
+ },
+ "Rohiṇī": {
+  "lat": 22.16404,
+  "lon": 87.09006,
+  "source": "https://www.geonames.org/1258088/rohini.html",
+  "precision": "city"
+ },
+ "Rohiṇī (Rāyanī)": {
+  "lat": 22.16404,
+  "lon": 87.09006,
+  "source": "https://www.geonames.org/1258088/rohini.html",
+  "precision": "city"
+ },
+ "Yājigrāma": {
+  "lat": 23.628653,
+  "lon": 88.103813,
+  "source": "https://www.latlong.net/place/jajigram-west-bengal-india-13841.html",
+  "precision": "city"
+ },
+ "Śrīkhaṇḍa": {
+  "lat": 23.60219,
+  "lon": 88.07715,
+  "source": "https://mapcarta.com/14856968",
+  "precision": "city"
+ },
+ "Jagannātha Purī": {
+  "lat": 19.81056,
+  "lon": 85.83139,
+  "source": "https://en.wikipedia.org/wiki/Puri_(city)",
+  "precision": "city"
+ },
+ "Śāntipura": {
+  "lat": 23.2464,
+  "lon": 88.4437,
+  "source": "https://mapcarta.com/Santipur",
+  "precision": "city"
+ },
+ "Khaḍadaha": {
+  "lat": 22.7157,
+  "lon": 88.3816,
+  "source": "https://mapcarta.com/Khardaha",
+  "precision": "city"
+ },
+ "Kāṭwā": {
+  "lat": 23.641028,
+  "lon": 88.1265,
+  "source": "https://en.wikipedia.org/wiki/Katwa",
+  "precision": "city"
+ },
+ "Maureśvara": {
+  "lat": 23.99078,
+  "lon": 87.764734,
+  "source": "https://en.wikipedia.org/wiki/Mayureswar",
+  "precision": "city"
+ },
+ "Ekacakrā": {
+  "lat": 24.061434,
+  "lon": 87.847789,
+  "source": "https://en.wikipedia.org/wiki/Ekachakra",
+  "precision": "city"
+ },
+ "Kāśī": {
+  "lat": 25.336,
+  "lon": 83.0077,
+  "source": "https://wiki.openstreetmap.org/wiki/Varanasi",
+  "precision": "city"
+ },
+ "Ayodhyā": {
+  "lat": 26.79917,
+  "lon": 82.20444,
+  "source": "https://en.wikipedia.org/wiki/Ayodhya",
+  "precision": "city"
+ },
+ "Prayāga": {
+  "lat": 25.44478,
+  "lon": 81.84322,
+  "source": "https://www.geonames.org/1278994/prayagraj.html",
+  "precision": "city"
+ },
+ "Viṣṇupura": {
+  "lat": 23.07361111111111,
+  "lon": 87.31972222222223,
+  "source": "https://www.mindat.org/feature-1275462.html",
+  "precision": "city"
+ },
+ "Kāñcanagaḍiyā": {
+  "lat": 23.8559,
+  "lon": 88.1233,
+  "source": "https://panchayats.in/west-bengal/murshidabad/bharatpur-i/kanchangaria/",
+  "precision": "city"
+ },
+ "Cākhandi": {
+  "lat": 23.63354,
+  "lon": 88.23628000000001,
+  "source": "https://www.wikidata.org/wiki/Q60610386",
+  "precision": "city"
+ },
+ "Ghaṇṭāśilā": {
+  "lat": 22.58531,
+  "lon": 86.47682,
+  "source": "https://www.geonames.org/1271319/gh-ts-la.html",
+  "precision": "city"
+ },
+ "Remuṇā": {
+  "lat": 21.52798,
+  "lon": 86.87156,
+  "source": "https://mapcarta.com/14862136",
+  "precision": "city"
+ },
+ "Tashkent": {
+  "lat": 41.3123,
+  "lon": 69.2787,
+  "source": "https://mapcarta.com/Tashkent",
+  "precision": "city"
+ },
+ "Moscow": {
+  "lat": 55.75204,
+  "lon": 37.61781,
+  "source": "https://www.geonames.org/524901/moskva.html",
+  "precision": "city"
+ },
+ "Govardhana": {
+  "lat": 27.4973,
+  "lon": 77.4612,
+  "source": "https://mapcarta.com/Govardhan",
+  "precision": "city"
+ },
+ "Govinda-kuṇḍa": {
+  "lat": 27.468608333333332,
+  "lon": 77.44064166666666,
+  "source": "https://www.upbtvp.in/pdf/Braj_Development_plan.pdf#page=227",
+  "precision": "site"
+ },
+ "Śyāma-kuṇḍa": {
+  "lat": 27.5252,
+  "lon": 77.4925,
+  "source": "https://mapcarta.com/W335571305",
+  "precision": "site"
+ },
+ "Māyāpura": {
+  "lat": 23.4382755,
+  "lon": 88.3928686,
+  "source": "https://en.wikipedia.org/wiki/Mayapur",
+  "precision": "city"
+ },
+ "Amsterdam": {
+  "lat": 52.37278,
+  "lon": 4.89361,
+  "source": "https://en.wikipedia.org/wiki/Amsterdam",
+  "precision": "city"
+ },
+ "Bagbazar": {
+  "lat": 22.60284,
+  "lon": 88.37352,
+  "source": "https://commons.wikimedia.org/wiki/Category:Sri_Gaudiya_Math,_Bagbazar",
+  "precision": "site"
+ },
+ "Ballāl-dīghi": {
+  "lat": 23.4409901,
+  "lon": 88.3972997,
+  "source": "https://srimayapurdhama.com/balladighi-prthu-kunda/",
+  "precision": "site"
+ },
+ "Basirhat": {
+  "lat": 22.66111,
+  "lon": 88.86611,
+  "source": "https://en.wikipedia.org/wiki/Basirhat",
+  "precision": "city"
+ },
+ "Bhadrak": {
+  "lat": 21.06,
+  "lon": 86.5,
+  "source": "https://en.wikipedia.org/wiki/Bhadrak",
+  "precision": "city"
+ },
+ "Chapra": {
+  "lat": 25.7848,
+  "lon": 84.7274,
+  "source": "https://en.wikipedia.org/wiki/Chhapra",
+  "precision": "city"
+ },
+ "Chatrabhoga": {
+  "lat": 22.1223,
+  "lon": 88.4247,
+  "source": "https://en.wikipedia.org/wiki/Chhatrabhog",
+  "precision": "city"
+ },
+ "Cuttack": {
+  "lat": 20.52361,
+  "lon": 85.78806,
+  "source": "https://en.wikipedia.org/wiki/Cuttack",
+  "precision": "city"
+ },
+ "Dinajpur": {
+  "lat": 25.62745,
+  "lon": 88.63779,
+  "source": "https://www.geonames.org/1203891",
+  "precision": "city"
+ },
+ "Ghatal": {
+  "lat": 22.66244,
+  "lon": 87.73399,
+  "source": "https://www.geonames.org/1271346/ghatal.html",
+  "precision": "city"
+ },
+ "Jajpur": {
+  "lat": 20.85,
+  "lon": 86.33,
+  "source": "https://en.wikipedia.org/wiki/Jajpur",
+  "precision": "city"
+ },
+ "Koladvīpa": {
+  "lat": 23.4156071,
+  "lon": 88.3709073,
+  "source": "https://srimayapurdhama.com/bhajan-kutir-of-jagannatha-dasa-babaji-maharaja/",
+  "precision": "site"
+ },
+ "Kolkata (Calcutta)": {
+  "lat": 22.5675,
+  "lon": 88.37,
+  "source": "https://en.wikipedia.org/wiki/Kolkata",
+  "precision": "city"
+ },
+ "Kovvur": {
+  "lat": 17.01767,
+  "lon": 81.73143,
+  "source": "https://mapcarta.com/14877450",
+  "precision": "city"
+ },
+ "Kānāi Nāṭaśālā": {
+  "lat": 25.098728,
+  "lon": 87.7662269,
+  "source": "https://srimayapurdhama.com/kanai-natasala/",
+  "precision": "site"
+ },
+ "Kūrmakṣetra": {
+  "lat": 18.27,
+  "lon": 84.0066,
+  "source": "https://en.wikipedia.org/wiki/Kurmanathaswamy_temple%2C_Srikurmam",
+  "precision": "site"
+ },
+ "Kṛṣṇanagara": {
+  "lat": 23.4058,
+  "lon": 88.4959,
+  "source": "https://mapcarta.com/Krishnanagar",
+  "precision": "city"
+ },
+ "Mathurā": {
+  "lat": 27.4925,
+  "lon": 77.67361,
+  "source": "https://en.wikipedia.org/wiki/Mathura",
+  "precision": "city"
+ },
+ "Maṅgalagiri": {
+  "lat": 16.437035,
+  "lon": 80.570101,
+  "source": "https://holyshrines.in/panakala-lakshmi-narasimha-swamy-temple-mangalagiri/",
+  "precision": "site"
+ },
+ "Midnapore": {
+  "lat": 22.4207,
+  "lon": 87.327,
+  "source": "https://mapcarta.com/Midnapore",
+  "precision": "city"
+ },
+ "Māyāpur": {
+  "lat": 23.4382755,
+  "lon": 88.3928686,
+  "source": "https://en.wikipedia.org/wiki/Mayapur",
+  "precision": "city"
+ },
+ "Naimiṣāraṇya": {
+  "lat": 27.35,
+  "lon": 80.5,
+  "source": "https://sd2.tourism.gov.in/DocumentRepoFiles/MasterPlan/MP47b1230b-67af-4784-9245-1eb5f1f73460.pdf#page=28",
+  "precision": "city"
+ },
+ "Narail": {
+  "lat": 23.18,
+  "lon": 89.5,
+  "source": "https://en.wikipedia.org/wiki/Narail",
+  "precision": "city"
+ },
+ "New York": {
+  "lat": 40.7128,
+  "lon": -74.0061,
+  "source": "https://en.wikipedia.org/wiki/New_York_City",
+  "precision": "city"
+ },
+ "Prayāgarāja (Allahabad)": {
+  "lat": 25.44478,
+  "lon": 81.84322,
+  "source": "https://www.geonames.org/1278994/prayagraj.html",
+  "precision": "city"
+ },
+ "Purī": {
+  "lat": 19.81056,
+  "lon": 85.83139,
+  "source": "https://en.wikipedia.org/wiki/Puri_%28city%29",
+  "precision": "city"
+ },
+ "Ramjivanpur": {
+  "lat": 22.83,
+  "lon": 87.62,
+  "source": "https://en.wikipedia.org/wiki/Ramjibanpur",
+  "precision": "city"
+ },
+ "San Francisco": {
+  "lat": 37.7775,
+  "lon": -122.41639,
+  "source": "https://en.wikipedia.org/wiki/San_Francisco",
+  "precision": "city"
+ },
+ "Serampore": {
+  "lat": 22.75,
+  "lon": 88.34,
+  "source": "https://en.wikipedia.org/wiki/Serampore",
+  "precision": "city"
+ },
+ "Siṁhācalam": {
+  "lat": 17.7664,
+  "lon": 83.2505,
+  "source": "https://en.wikipedia.org/wiki/Varaha_Lakshmi_Narasimha_temple,_Simhachalam",
+  "precision": "site"
+ },
+ "Surabhi-kuñja": {
+  "lat": 23.415171,
+  "lon": 88.3911791,
+  "source": "https://srimayapurdhama.com/surabhi-kunj/",
+  "precision": "site"
+ },
+ "Svānanda-sukhada-kuñja": {
+  "lat": 23.415217,
+  "lon": 88.3923362,
+  "source": "https://srimayapurdhama.com/srilabhaktivinodathakura-bhajankutir/",
+  "precision": "site"
+ },
+ "Tārakeśvara": {
+  "lat": 22.881,
+  "lon": 88.0145,
+  "source": "https://mapcarta.com/Tarakeswar",
+  "precision": "city"
+ },
+ "Ulā (Birnagar)": {
+  "lat": 23.2433,
+  "lon": 88.5582,
+  "source": "https://en.wikipedia.org/wiki/Birnagar",
+  "precision": "city"
+ },
+ "Āmalājoḍā": {
+  "lat": 23.466199,
+  "lon": 87.383495,
+  "source": "https://en.wikipedia.org/wiki/Amlajora",
+  "precision": "city"
+ },
+ "Chicago": {
+  "lat": 41.85003,
+  "lon": -87.65005,
+  "source": "https://auden.acdh.oeaw.ac.at/amp_place_id_129.html",
+  "precision": "city"
+ },
+ "Mumbai — Śrī Śrī Rādhā-Gopīnātha Mandir, Chowpatty": {
+  "lat": 18.95758,
+  "lon": 72.8098,
+  "source": "https://mumbai.worldplaces.me/review/34767801-iskcon-chowpatty-sri-sri-radha-gopinath-temple.html",
+  "precision": "site"
+ },
+ "Belagavi": {
+  "lat": 15.85727,
+  "lon": 74.50693,
+  "source": "https://wiki.openstreetmap.org/wiki/Belgaum",
+  "precision": "city"
+ },
+ "Govardhan Ecovillage, Maharashtra": {
+  "lat": 19.655533,
+  "lon": 72.965639,
+  "source": "https://commons.wikimedia.org/wiki/Category%3AGovardhan_Ecovillage",
+  "precision": "site"
+ },
+ "Varṣāṇā": {
+  "lat": 27.64814,
+  "lon": 77.37647,
+  "source": "https://mapcarta.com/14899392",
+  "precision": "city"
+ },
+ "Villa Vrindavana, Italy": {
+  "lat": 43.6863,
+  "lon": 11.20534,
+  "source": "https://mapcarta.com/W69261898",
+  "precision": "site"
+ },
+ "Bhaktivedanta College, Belgium": {
+  "lat": 50.347798,
+  "lon": 5.406142,
+  "source": "https://radhadesh.com/how-to-come/",
+  "precision": "site"
+ },
+ "Студия телеканала Дождь": {
+  "lat": 55.75204,
+  "lon": 37.61781,
+  "source": "https://www.geonames.org/524901/moskva.html",
+  "precision": "city"
+ },
+ "Mumbai, India": {
+  "lat": 18.96,
+  "lon": 72.82,
+  "source": "https://dm.mcgm.gov.in/assets/pdf/city_profile.pdf",
+  "precision": "city"
+ },
+ "Santiago de Compostela, Spain": {
+  "lat": 42.88052,
+  "lon": -8.54569,
+  "source": "https://www.geonames.org/3109642/santiago-de-compostela.html",
+  "precision": "city"
+ },
+ "Bhaktivedanta Hospital": {
+  "lat": 19.2700147,
+  "lon": 72.8705335,
+  "source": "https://www.latlong.net/poi/bhaktivedanta-hospital-370467",
+  "precision": "site"
+ },
+ "Barsana Eye Camp": {
+  "lat": 27.64814,
+  "lon": 77.37647,
+  "source": "https://mapcarta.com/14899392",
+  "precision": "city"
+ },
+ "Tirupati, India (название файла)": {
+  "lat": 13.63551,
+  "lon": 79.41989,
+  "source": "https://www.geonames.org/1254360",
+  "precision": "city"
+ },
+ "Gita Nagari Yoga Farm, Port Royal, Pennsylvania, USA": {
+  "lat": 40.4904,
+  "lon": -77.4614,
+  "source": "https://www.hundily.com/en/temples/radha-damodara-port-royal",
+  "precision": "site"
+ }
+}

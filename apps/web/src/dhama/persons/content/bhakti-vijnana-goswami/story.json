@@ -13,6 +13,22 @@
     "w": 1600,
     "h": 1067
    }
+  },
+  "text": {
+   "en": "Vyāsa-pūjā, 19 August 2012.",
+   "ru": "Вьяса-пуджа, 19 августа 2012 года.",
+   "hi": "व्यास पूजा, 19 अगस्त 2012।",
+   "bn": "ব্যাসপূজা, ১৯ আগস্ট ২০১২।",
+   "es": "Vyāsa-pūjā, 19 de agosto de 2012.",
+   "pt-br": "Vyāsa-pūjā, 19 de agosto de 2012.",
+   "fr": "Vyāsa-pūjā, le 19 août 2012.",
+   "zh-hans": "维亚萨祭，2012年8月19日。",
+   "zh-hant": "維亞薩祭，2012年8月19日。",
+   "ja": "2012年8月19日、ヴィヤーサ・プージャー。",
+   "vi": "Lễ Vyāsa-pūjā, ngày 19 tháng 8 năm 2012.",
+   "ko": "2012년 8월 19일, 비아사 푸자.",
+   "id": "Vyāsa-pūjā, 19 Agustus 2012.",
+   "ar": "فياسا بوجا، 19 أغسطس 2012."
   }
  },
  {
@@ -744,6 +760,10 @@
     {
      "href": "/gauranga-book/read#after",
      "label": "GAURANGA! · dāsa"
+    },
+    {
+     "person": "radhanath-swami",
+     "label": "Rādhānātha Svāmī"
     }
    ]
   }

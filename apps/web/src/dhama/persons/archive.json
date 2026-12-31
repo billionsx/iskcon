@@ -1,0 +1,67 @@
+{
+  "photos": [
+    {
+      "src": "/images/lineage/sp-w014.webp",
+      "w": 1000,
+      "h": 675,
+      "place": "Columbus",
+      "date": "1969-05-12",
+      "url": "https://commons.wikimedia.org/wiki/File:Ginsberg_Prabhupada_Ohio_State_University_1969.jpg",
+      "author": "Albin Vineyard Shirk",
+      "license": "Public domain"
+    },
+    {
+      "src": "/images/lineage/sp-w017.webp",
+      "w": 1000,
+      "h": 669,
+      "place": "Schiphol",
+      "date": "1972-07-28",
+      "url": "https://commons.wikimedia.org/wiki/File:Leider_van_Hare_Krishna_beweging_op_Schiphol,_Bestanddeelnr_925-7730.jpg",
+      "author": "W. Punt for Anefo",
+      "license": "CC0"
+    },
+    {
+      "src": "/images/lineage/sp-w018.webp",
+      "w": 1000,
+      "h": 665,
+      "place": "Schiphol",
+      "date": "1972-07-28",
+      "url": "https://commons.wikimedia.org/wiki/File:Leider_van_Hare_Krishna_beweging_op_Schiphol,_Bestanddeelnr_925-7731.jpg",
+      "author": "W. Punt for Anefo",
+      "license": "CC0"
+    },
+    {
+      "src": "/images/lineage/sp-w019.webp",
+      "w": 662,
+      "h": 1000,
+      "place": "Schiphol",
+      "date": "1972-07-28",
+      "url": "https://commons.wikimedia.org/wiki/File:Leider_van_Hare_Krishna_beweging_op_Schiphol,_Bestanddeelnr_925-7732.jpg",
+      "author": "W. Punt for Anefo",
+      "license": "CC0"
+    },
+    {
+      "src": "/images/lineage/sp-w020.webp",
+      "w": 1000,
+      "h": 665,
+      "place": "Schiphol",
+      "date": "1972-07-28",
+      "url": "https://commons.wikimedia.org/wiki/File:Leider_van_Hare_Krishna_beweging_op_Schiphol,_Bestanddeelnr_925-7733.jpg",
+      "author": "W. Punt for Anefo",
+      "license": "CC0"
+    },
+    {
+      "src": "/images/lineage/sp-w021.webp",
+      "w": 1000,
+      "h": 665,
+      "place": "Schiphol",
+      "date": "1972-07-28",
+      "url": "https://commons.wikimedia.org/wiki/File:Leider_van_Hare_Krishna_beweging_op_Schiphol,_tijdens_persconferentie,_Bestanddeelnr_925-7728.jpg",
+      "author": "W. Punt for Anefo",
+      "license": "CC0"
+    }
+  ],
+  "lecture": "https://vanisource.org/wiki/690512_-_Lecture_with_Allen_Ginsberg_at_Ohio_State_University_-_Columbus",
+  "film": "https://store.devavision.org/product/universal-teacher-srila-bhaktisiddhanta-sarasvati-thakura/",
+  "letter": "https://swaminarasingha.com/writings/letters/film-of-bhaktisiddhanta-sarasvati-%E1%B9%ADhakura-01-28-06/"
+}

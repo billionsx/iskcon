@@ -1,0 +1,32 @@
+{
+ "view": {
+  "kind": "image",
+  "w": 1280,
+  "h": 1600,
+  "alt": {
+   "ru": "Шрила Радханатх Свами Махарадж",
+   "en": "Śrīla Rādhānātha Svāmī Mahārāja",
+   "hi": "श्रील राधानाथ स्वामी महाराज",
+   "bn": "শ্রীল রাধানাথ স্বামী মহারাজ",
+   "es": "Śrīla Rādhānātha Svāmī Mahārāja",
+   "fr": "Śrīla Rādhānātha Svāmī Mahārāja",
+   "pt-br": "Śrīla Rādhānātha Svāmī Mahārāja",
+   "zh-hans": "施瑞拉·拉妲纳塔·斯瓦米·玛哈拉吉",
+   "zh-hant": "施瑞拉・拉妲納塔・斯瓦米・瑪哈拉吉",
+   "id": "Śrīla Rādhānātha Svāmī Mahārāja",
+   "ja": "シュリーラ・ラーダーナータ・スヴァーミー・マハーラージャ",
+   "ko": "스릴라 라다나타 스와미 마하라자",
+   "ar": "شريلا رادهاناتها سوامي مهاراج",
+   "vi": "Śrīla Rādhānātha Svāmī Mahārāja"
+  },
+  "credit": {
+   "author": "Ilya Mauter",
+   "url": "https://commons.wikimedia.org/wiki/File:Radhanath_Swami_at_Santiago_de_Compostela.JPG",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "place": "Santiago de Compostela · 2012-08-23",
+   "w": 1280,
+   "h": 1600
+  }
+ }
+}
