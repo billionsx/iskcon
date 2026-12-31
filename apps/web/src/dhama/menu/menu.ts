@@ -137,7 +137,10 @@ export function globalBar(m: Menu): string {
 }
 
 /** Куда ведёт «Далее»: на следующую страницу по порядку чтения, с последней — к началу. */
-const nextOf = (slug: string) => (l: Lang): Link | undefined => { const all = ORDER(l), i = all.findIndex((x) => x.slug === slug), x = all[(i + 1) % all.length]; return i < 0 ? undefined : link(l, x.slug, x.name, x.spa); };
+const nextOf = (slug: string) => (l: Lang): Link | undefined => {
+  /* страница личности ведёт к следующей личности, последняя: ко всем личностям (docs/dhama/landing-lichnosti.md, блок «Дальше») */
+  const own = sectionOf(slug); if (own?.id === "here" && slug !== own.slug) { const mine = pagesOf("here").filter((x) => isOpen(l, x.slug)), k = mine.findIndex((x) => x.slug === slug), nx = mine[k + 1]; return nx ? link(l, nx.slug, nx.name, nx.spa) : link(l, own.slug, own.name, own.spa); }
+  const all = ORDER(l), i = all.findIndex((x) => x.slug === slug), x = all[(i + 1) % all.length]; return i < 0 ? undefined : link(l, x.slug, x.name, x.spa); };
 /**
  * Конец страницы, как у Apple под каждой линейкой (apple.com/iphone: «Explore iPhone», «Shop iPhone», «More from iPhone»): крупно — остальные страницы
  * этого раздела, рядом следующий раздел и другие страницы. Раздел из одной страницы сразу показывает следующие. Первая ссылка — та же, что у «Далее».

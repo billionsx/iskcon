@@ -33,3 +33,96 @@
 .pl-say { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); margin-top: 12px; text-wrap: balance; }
 .pl-row .pl-ref { margin-top: auto; padding-top: 28px; }
 @media (min-width: 1069px) { .pl-row li { width: 372px; } .pl-row a { min-height: 300px; padding: 36px; } }
+.pl-hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pl-note { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); margin-top: 14px; text-wrap: balance; }
+.pl-note.pl-mid { margin-top: 44px; }
+
+/* ── паспорт: пять ответов одной строкой ── */
+.pl-pass { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0 auto; max-width: 1260px; }
+.pl-pass > div { border-top: .5px solid var(--line); padding: 24px 0; }
+.pl-pass a { display: block; text-decoration: none; }
+.pl-pass dt { font-family: var(--text); font-weight: 600; font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); color: var(--ink-2); }
+.pl-pass dd { margin: 8px 0 0; font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); text-wrap: balance; }
+.pl-pass .pl-ref { margin-top: 10px; }
+.pl-pass .pl-note { margin-top: 6px; }
+.pl-go { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink); margin-top: 10px; }
+.pl-go::after { content: " ›"; }
+@media (min-width: 735px) { .pl-pass { grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 6vw, 96px); } }
+@media (min-width: 1069px) { .pl-pass { grid-template-columns: repeat(3, 1fr); } }
+
+/* ── путь: настоящая карта, остановки по порядку ── */
+.pl-map { position: relative; margin: 44px auto 0; max-width: 1060px; aspect-ratio: var(--ar); }
+.pl-map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pl-land { fill: var(--ground-2); }
+.pl-river { fill: none; stroke: rgb(86, 124, 168); stroke-width: 2.5px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.pl-route { fill: none; stroke: var(--ink); stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 1; }
+.pl-map circle { fill: var(--ink); }
+.pl-pin { position: absolute; transform: translate(14px, -50%); white-space: nowrap; font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
+.pl-pin.left { transform: translate(calc(-100% - 14px), -50%); }
+@media (max-width: 734px) { .pl-map { margin-inline: calc(-1 * var(--side)); overflow: clip; } .pl-pin { white-space: normal; width: 9em; } .pl-pin.left { text-align: right; } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .pl-map { view-timeline: --pl-map; }
+  .pl-route { animation: pl-draw linear both; animation-timeline: --pl-map; animation-range: entry 60% cover 55%; }
+} }
+@keyframes pl-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.pl-stops { list-style: none; margin: 44px auto 0; padding: 0; max-width: 1060px; display: grid; gap: 32px; }
+.pl-stops li { border-top: .5px solid var(--line); padding-top: 24px; }
+.pl-n { font-family: var(--text); font-weight: 600; font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.pl-stops h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); margin-top: 8px; text-wrap: balance; }
+.pl-stops h3 + p { font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); margin-top: 10px; text-wrap: pretty; }
+@media (min-width: 735px) { .pl-stops { grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 6vw, 96px); } }
+
+/* ── главная сцена: линия идёт от времени личности к нашему ── */
+.pl-wave { list-style: none; margin: 56px auto 0; padding: 0 0 0 28px; max-width: 860px; position: relative; }
+.pl-wave::before, .pl-wave::after { content: ""; position: absolute; left: 3px; top: 8px; bottom: 8px; width: 2px; border-radius: 1px; background: var(--line); }
+.pl-wave::after { background: var(--gold); transform-origin: 50% 0; }
+.pl-wave li { position: relative; padding: 0 0 56px; }
+.pl-wave li:last-child { padding-bottom: 0; }
+.pl-wave li::before { content: ""; position: absolute; left: -29px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 6px #000; z-index: 1; }
+.pl-when { font-family: var(--text); font-weight: 600; font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); color: var(--gold); margin-bottom: 10px; }
+.pl-wave .tale { text-wrap: pretty; }
+.pl-wave .verse { margin-top: 16px; }
+.pl-wave .verse p { max-width: none; text-wrap: pretty; }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .pl-wave { view-timeline: --pl-wave; }
+  .pl-wave::after { animation: pl-grow linear both; animation-timeline: --pl-wave; animation-range: entry 40% exit 30%; }
+} }
+@keyframes pl-grow { from { transform: scaleY(0); } }
+
+/* ── связи ── */
+.pl-ties { list-style: none; margin: 56px auto 0; padding: 0; max-width: 1260px; display: grid; gap: 20px; }
+.pl-ties li { min-width: 0; background: var(--ground-2); border-radius: var(--r); padding: 28px; display: flex; flex-direction: column; }
+.pl-ties b { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); margin-top: 8px; text-wrap: balance; overflow-wrap: anywhere; }
+.pl-ties li:first-child b { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
+.pl-ties b + p { font-family: var(--scripture); font-style: italic; font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); margin-top: 14px; text-wrap: pretty; }
+.pl-ties .pl-ref { margin-top: auto; padding-top: 20px; }
+@media (min-width: 735px) { .pl-ties { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pl-ties li:first-child { grid-column: 1 / -1; } }
+@media (min-width: 1069px) { .pl-ties { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ── в двух лилах: два имени сходятся ── */
+.b-pl-two { overflow: clip; }
+.pl-pair { display: grid; gap: 28px; margin-top: 16px; }
+@media (min-width: 735px) and (max-width: 1068px) { .pl-pair { text-align: center; } }
+.pl-pair span { display: block; font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); margin-bottom: 6px; }
+.pl-pair b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); text-wrap: balance; }
+@media (min-width: 1069px) { .pl-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 6vw, 96px); max-width: 1060px; margin-inline: auto; } .pl-a { text-align: right; } .pl-b { text-align: left; } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .pl-pair { view-timeline: --pl-pair; }
+  .pl-pair p { animation: pl-from-left linear both; animation-timeline: --pl-pair; animation-range: entry 30% cover 40%; }
+  .pl-pair .pl-b { animation-name: pl-from-right; }
+} }
+@keyframes pl-from-left { from { transform: translate3d(-28px, 0, 0); opacity: .2; } }
+@keyframes pl-from-right { from { transform: translate3d(28px, 0, 0); opacity: .2; } }
+.b-pl-two .pl-eye { display: block; margin-bottom: 14px; }
+
+/* ── святой день ── */
+.pl-date { font-family: var(--display); font-weight: 600; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); font-variant-numeric: tabular-nums; text-wrap: balance; margin-bottom: 12px; }
+.b-pl-day .tale { color: var(--ink-2); }
+
+/* ── в Махабхава Дхаме ── */
+.pl-in { padding: var(--pad) var(--side); display: grid; gap: 36px; max-width: calc(1060px + 2 * var(--side)); margin-inline: auto; }
+.pl-in figure { max-width: 248px; }
+@media (min-width: 735px) { .pl-in figure { max-width: 372px; } }
+.pl-in img { width: 100%; height: auto; border-radius: var(--r); }
+.pl-door { margin-top: 28px; }
+@media (min-width: 735px) { .pl-in { grid-template-columns: minmax(0, 372px) 1fr; align-items: center; gap: clamp(40px, 6vw, 96px); } }
