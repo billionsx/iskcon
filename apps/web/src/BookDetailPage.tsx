@@ -3034,6 +3034,9 @@ export function BookDetailPage({ book, onBack, onDonate, onOpenCart, about, auth
   useEffect(() => {
     if (navLock.current || typeof window === "undefined") return;
     if (book.hierarchical) {
+      // На прямом входе дождаться оглавления: иначе push книги и replace главы
+      // создают две одинаковые записи главы и «Назад» не выходит из неё.
+      if (darkLibrary && initialTarget?.chapter && !chapterOrder) return;
       const base = bookPath(book.work);
       let path = base;
       /* ЗКН-Н079 + ЗКН-Н092: адрес строит ОДИН модуль по ключу раздела (id + number).
