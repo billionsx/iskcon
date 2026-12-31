@@ -256,6 +256,10 @@ function build(blocks: Block[], page: Page = "") {
   if (extras.trade) for (const x of scenes) if (x.t === "rail") x.images = x.images.map((y) => extras.trade![y] ?? y);
   const old = scenes.slice();   // сцены базы по порядку — по нему старые снимки находят новое место
   for (const x of extras.scenes ?? []) {
+    // Уточнённая владельцем русская редакция для прежнего снимка API.
+    if (x.scene.t === "saying" && x.scene.text === "В истории было много великих учителей, и каждый дал нам своё наставление. А тому, что делают Шрила Прабхупада и его последователи, учится весь мир.") {
+      x.scene = { ...x.scene, text: "В истории было много великих учителей, и каждый из них нас чему-то учил. Но тому, что делают Шрила Прабхупада и его последователи, учится весь мир." };
+    }
     const a = x.before ?? x.after; if (!a) continue;
     const at = scenes.findIndex((s) => s.t === a.t && (!a.has || JSON.stringify(s).includes(a.has)));
     // места не нашлось (текст в базе поправили) — сцена встаёт перед гостями, а не пропадает
