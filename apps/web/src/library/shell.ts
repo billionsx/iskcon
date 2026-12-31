@@ -71,7 +71,7 @@ function install(): void {
       abbr: ruBook?.abbr,
       titleLine1: f.title[LANG],
       iast: LANG === "ru" ? f.title.en : "", hideCardIast: true, tagline: "",
-      author: authorOf(f), description: f.photo ? "" : f.about[LANG], covers: f.photo ? [jacketOf(f.id)] : was?.covers ?? [], jacket: f.photo || was?.covers?.length ? undefined : jacketOf(f.id),
+      author: authorOf(f), description: f.photo ? "" : f.about[LANG], covers: about ? [] : f.photo ? [jacketOf(f.id)] : was?.covers ?? [], jacket: about || f.photo || was?.covers?.length ? undefined : jacketOf(f.id),
       chips: [
         ...(r.parts && f.id !== "nod" ? [word(r.parts, f.id === "sb" ? "canto" : "part", f.id === "sb" ? ["песнь", "песни", "песней"] : ["часть", "части", "частей"])] : []),
         ...(r.chapters > 3 ? [f.id === "lob" ? word(r.chapters, "text", ["текст", "текста", "текстов"]) : word(r.chapters, "chapter", ["глава", "главы", "глав"])] : []), ...(r.verses ? [word(r.verses, "verse", ["стих", "стиха", "стихов"])] : []), ...(f.year ? [f.year[LANG].split(",")[0]] : []), ...(r.in && r.in !== LANG ? [TONGUE[r.in][LANG]] : []),
