@@ -85,13 +85,13 @@ ${globalBar(menu)}${localBar(menu)}
 ${quote(words[0], l)}
 <section id="years" data-mode="y"><h2 class="total">${V.num(n)} ${set(u("names"), l)}</h2>
 <fieldset id="facet" aria-label="${a("how")}">${[["y", "years"], ["p", "places"]].map(([v, k], i) => `<label><input type="radio" name="facet" value="${v}"${i ? "" : " checked"}><span>${a(k)}</span></label>`).join("")}</fieldset>
-<div id="pick"><ul id="bars">${years.map((y) => `<li><button type="button" data-y="${y === "1953" ? "1966" : y}"${y <= "1966" ? ' aria-current="true"' : ""} aria-label="${y}: ${V.num(by.get(y)!)} ${V.many(by.get(y)!)}"><b>${y}</b><span style="--v:${(by.get(y)! / top).toFixed(4)}">${by.get(y)}</span></button></li>`).join("")}${by.get("") ? `<li class="last"><button type="button" class="none" data-y=""><b>${a("undated")}</b><span>${by.get("")}</span></button></li>` : ""}</ul>
+<div id="pick"><ul id="bars">${years.map((y) => `<li><button type="button" data-y="${y}"${y === "1966" ? ' aria-current="true"' : ""} aria-label="${y}: ${V.num(by.get(y)!)} ${V.many(by.get(y)!)}"><b>${y}</b><span style="--v:${(by.get(y)! / top).toFixed(4)}">${by.get(y)}</span></button></li>`).join("")}${by.get("") ? `<li class="last"><button type="button" class="none" data-y=""><b>${a("undated")}</b><span>${by.get("")}</span></button></li>` : ""}</ul>
 <div id="at"><ul>${places.map(([k, c]) => `<li><button type="button" data-p="${k}">${esc(d.places[k][COL[l]])}<span>${c}</span></button></li>`).join("")}</ul><button type="button" class="pill" id="all-places">${a("allPlaces")}</button></div></div>
 <p class="exact">${t("exact")}</p></section>
 <section id="list">${V.year("1966")}</section>
 <div id="words">${words.slice(1).map((w) => quote(w, l)).join("\n")}</div>
 </main>
-<div id="rail" data-mode="y"><div class="r-y">${years.filter((y) => y > "1965").map((y) => `<button type="button" data-y="${y}"${y === "1966" ? ' aria-current="true"' : ""}>${y}</button>`).join("")}</div><div class="r-p">${places.slice(0, 24).map(([k]) => `<button type="button" data-p="${k}">${esc(d.places[k][COL[l]])}</button>`).join("")}</div></div>
+<div id="rail" data-mode="y"><div class="r-y">${years.map((y) => `<button type="button" data-y="${y}"${y === "1966" ? ' aria-current="true"' : ""}>${y}</button>`).join("")}</div><div class="r-p">${places.slice(0, 24).map(([k]) => `<button type="button" data-p="${k}">${esc(d.places[k][COL[l]])}</button>`).join("")}</div></div>
 <dialog id="who" tabindex="-1" autofocus aria-labelledby="who-name"><button type="button" class="x" aria-label="${a("close")}">${CROSS}</button><div id="who-in"></div></dialog>
 ${nextBar(menu)}${footBar(menu, notes)}
 <script src="${js}" defer></script>

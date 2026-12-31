@@ -11,9 +11,12 @@
     const c = rail.querySelector("[aria-current]"), box = c && c.closest("div"); if (box) box.scrollTo({ left: c.offsetLeft - (box.clientWidth - c.offsetWidth) / 2, behavior: calm.matches ? "auto" : "smooth" }); };
   const facet = (m) => { stage.dataset.mode = rail.dataset.mode = m; document.querySelectorAll("#facet input").forEach((x) => { x.checked = x.value === m; }); };
   /* каждый выбранный год, место и карточка остаются в истории: «Назад» возвращает к прежнему виду и месту, а не уводит со страницы */
-  const step = (state, hash) => { try { history.replaceState({ ...history.state, y: scrollY }, ""); history.pushState(state, "", hash); } catch (e) { /* адрес не меняется */ } };
-  const show = async (m, v, go, quiet) => { await ready; if (m === "p" && !D.at[v]) { m = "y"; v = "1966"; } if (!quiet && (m !== mode || v !== now)) step({}, m === "y" ? (v ? "#" + v : "#undated") : "#p" + v); mode = m; now = v; facet(m); list.innerHTML = m === "y" ? V.year(v) : V.place(+v); mark();
-    if (go) { const h = list.querySelector("h2"); window.scrollTo({ top: h.getBoundingClientRect().top + scrollY - 96, behavior: "instant" }); h.focus({ preventScroll: true }); } };
+  const step = (state, hash) => { try { const active = document.activeElement, group = active?.closest("#bars, #at, #rail"), key = active?.dataset.y !== undefined ? "y" : active?.dataset.p !== undefined ? "p" : "";
+    history.replaceState({ ...history.state, y: scrollY, picker: group && key ? [group.id, key, active.dataset[key]] : null }, ""); history.pushState(state, "", hash); } catch (e) { /* адрес не меняется */ } };
+  // 1953 и 1966 показаны в общем списке, но выбор каждого года ведёт к его собственному заголовку.
+  const heading = () => (mode === "y" && Array.from(list.querySelectorAll("h2")).find((h) => h.textContent === now)) || list.querySelector("h2");
+  const show = async (m, v, go, quiet) => { await ready; if (m === "p" && !D.at[v]) { m = "y"; v = "1966"; } const hash = m === "y" ? (v ? "#" + v : "#undated") : "#p" + v; if (!quiet && (m !== mode || v !== now || location.hash !== hash)) step({}, hash); mode = m; now = v; facet(m); list.innerHTML = m === "y" ? V.year(v === "1953" ? "1966" : v) : V.place(+v); mark();
+    if (go) { const h = heading(); window.scrollTo({ top: h.getBoundingClientRect().top + scrollY - 96, behavior: "instant" }); h.focus({ preventScroll: true }); } };
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-y], [data-p]"); if (b) { e.preventDefault(); show(b.dataset.y !== undefined ? "y" : "p", b.dataset.y ?? b.dataset.p, true); return; } const n = e.target.closest("[data-i]"); if (n) { step({ card: +n.dataset.i }); open(+n.dataset.i); } });
   document.querySelectorAll("#facet input").forEach((x) => x.addEventListener("change", () => { stage.dataset.mode = rail.dataset.mode = x.value; }));
   const all = $("#all-places"); if (all) all.addEventListener("click", () => { $("#at").classList.add("whole"); all.remove(); });
@@ -42,11 +45,14 @@
   who.addEventListener("cancel", (e) => { e.preventDefault(); shut(); }); who.addEventListener("click", (e) => { if (e.target === who || e.target.closest(".x")) shut(); }); who.addEventListener("close", () => { if (back) back.focus({ preventScroll: true }); });
 
   /* ── место из адреса ── */
-  const place = () => { const h = decodeURIComponent(location.hash.slice(1)), m = /^m?(19(?:6[6-9]|7[0-7]))(?:-\d\d)?$/.exec(h); return m ? ["y", m[1]] : h === "undated" ? ["y", ""] : /^p\d+$/.test(h) ? ["p", h.slice(1)] : ["y", "1966"]; };
+  const place = () => { const h = decodeURIComponent(location.hash.slice(1)), m = /^m?(19(?:53|6[6-9]|7[0-7]))(?:-\d\d)?$/.exec(h); return m ? ["y", m[1]] : h === "undated" ? ["y", ""] : /^p\d+$/.test(h) ? ["p", h.slice(1)] : ["y", "1966"]; };
   const month = () => { const h = location.hash.slice(1), e = h[0] === "m" && document.getElementById(h); if (e) e.scrollIntoView({ behavior: "instant" }); };
-  const [m0, v0] = place(); if (m0 !== "y" || v0 !== "1966") show(m0, v0, true, true).then(month); if (history.state && history.state.card !== undefined) open(history.state.card);
+  const [m0, v0] = place(); if (m0 !== "y" || v0 !== "1966" || /^#(?:m)?1966(?:-\d\d)?$/.test(location.hash)) show(m0, v0, true, true).then(month); if (history.state && history.state.card !== undefined) open(history.state.card);
   addEventListener("popstate", async () => { const s = history.state || {}, [m, v] = place(); if (s.card !== undefined) { if (!who.open) open(s.card); return; } if (who.open) { hide(); return; }
-    if (m === mode && v === now) return; if (q.value) { q.value = ""; ask(); } const y = s.y; await show(m, v, y === undefined, true); if (y === undefined) { month(); return; } const to = () => window.scrollTo({ top: y, behavior: "instant" }); to(); requestAnimationFrame(() => requestAnimationFrame(to)); });
+    const y = s.y; if (m === mode && v === now && y === undefined && location.hash !== "#" + v) return;
+    if (q.value) { q.value = ""; ask(); } await show(m, v, y === undefined, true); if (y === undefined) { month(); return; } const to = () => window.scrollTo({ top: y, behavior: "instant" }); to(); const [group, key, value] = Array.isArray(s.picker) ? s.picker : [], picker = ["bars", "at", "rail"].includes(group) && ["y", "p"].includes(key) && Array.from(document.getElementById(group).querySelectorAll("button")).find((b) => b.dataset[key] === value && b.getClientRects().length);
+    const visible = (el) => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth; };
+    const h = heading(); if (picker && visible(picker)) picker.focus({ preventScroll: true }); else if (visible(h)) h.focus({ preventScroll: true }); requestAnimationFrame(() => requestAnimationFrame(to)); });
 
   /* меню одно на весь сайт (../menu/) */
   const tongue = (e) => { const a = e.target.closest("a"); try { localStorage.setItem("mds-lang", a.hreflang); } catch (x) { /* память закрыта */ } }, menu = wireMenu(body, { onLang: tongue }); wireFoot(body, { onLang: tongue });
