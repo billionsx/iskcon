@@ -2797,6 +2797,13 @@ export function BookDetailPage({ book, onBack, onDonate, onOpenCart, about, auth
   const readerWasOpen = useRef(false);
   const readerReturnFocus = useRef<HTMLElement | null>(null);
   const readerReturnRef = useRef<string | null>(null);
+  const readerReturnTop = useRef<number | null>(null);
+  // Привязка к строке, а не к абсолютному scrollTop: при раскрытии соседнего
+  // листа строки главы переносятся и прежний scrollTop указывает на другой стих.
+  const alignReaderRow = (row: HTMLElement, top: number) => {
+    const scroll = row.closest(".rd-chapter")?.querySelector<HTMLElement>(":scope > div");
+    if (scroll) scroll.scrollTop += row.getBoundingClientRect().top - scroll.getBoundingClientRect().top - top;
+  };
   const readerNavigationFocus = useRef<number | null>(null);
   useLayoutEffect(() => {
     const wasOpen = readerWasOpen.current;
@@ -2804,9 +2811,13 @@ export function BookDetailPage({ book, onBack, onDonate, onOpenCart, about, auth
     if (!darkLibrary || wasOpen === readerOpen) return;
     const root = bookContentRef.current?.parentElement;
     if (readerOpen) {
+      if (!narrowReader && readerReturnFocus.current && readerReturnTop.current !== null) {
+        alignReaderRow(readerReturnFocus.current, readerReturnTop.current);
+      }
       root?.querySelector<HTMLElement>(".rd-verse > header button")?.focus({ preventScroll: true });
     } else {
-      const opener = readerReturnFocus.current, ref = readerReturnRef.current;
+      const opener = readerReturnFocus.current, ref = readerReturnRef.current, top = readerReturnTop.current;
+      readerReturnTop.current = null;
       readerReturnFocus.current = null; readerReturnRef.current = null; readerNavigationFocus.current = null;
       // История может пересобрать список главы после первого кадра. Возвращаемся по ключу стиха, не по старому DOM.
       let frame = 0, raf = 0, last: HTMLElement | null = null;
@@ -2820,6 +2831,7 @@ export function BookDetailPage({ book, onBack, onDonate, onOpenCart, about, auth
         const target = row ?? (opener?.isConnected ? opener : (!ref || frame > 25 ? now.querySelector<HTMLElement>(".rd-chapter > header button, :scope > header button") : null));
         if (target && getComputedStyle(target).visibility === "visible") {
           if (active !== target) target.focus({ preventScroll: true });
+          if (row && row !== last && top !== null && !chapterScrollTo) alignReaderRow(row, top);
           last = target;
         }
         if (++frame < 60) raf = requestAnimationFrame(restore);
@@ -3327,7 +3339,7 @@ export function BookDetailPage({ book, onBack, onDonate, onOpenCart, about, auth
       )}
       {openChapter && (book.prose || openChapter.prose
         ? <ProseChapterPage Heading={darkLibrary && readerRef ? "h2" : "h1"} splitReader={darkLibrary && readerOpen && !narrowReader} chapter={openChapter} chapters={chapterOrder} bookTitle={bookFullTitle(book)} work={book.work} onBack={goBack} onMenuAction={menuAction} onQr={openQr} flash={flash} onOpenChapter={setOpenChapter} onToContents={toContents} />
-        : <ChapterPage Heading={darkLibrary && readerRef ? "h2" : "h1"} splitReader={darkLibrary && readerOpen && !narrowReader} chapter={openChapter} chapters={chapters} hierOrder={hierOrder} hierWeights={hierWeights} divisionInfo={hierDivByCh && openChapter ? (hierDivByCh[openChapter.id] ?? null) : null} bookTitle={bookFullTitle(book)} work={book.work} hierarchical={!!book.hierarchical} onOpenVerse={(ref) => { if (darkLibrary) { readerReturnRef.current = ref; const rows = bookContentRef.current?.parentElement?.querySelectorAll<HTMLElement>(".rd-chapter [data-vref]"); readerReturnFocus.current = rows ? Array.from(rows).find((el) => el.dataset.vref === ref)?.querySelector<HTMLElement>("button") ?? null : null; } setReaderRef(ref); }} onBack={goBack} onMenuAction={menuAction} onQr={openQr} flash={flash} scrollToVerse={chapterScrollTo} onConsumeScroll={() => setChapterScrollTo(null)} prevChapter={prevChapter} nextChapter={nextChapter} onOpenChapter={setOpenChapter} onToContents={toContents} />)}
+        : <ChapterPage Heading={darkLibrary && readerRef ? "h2" : "h1"} splitReader={darkLibrary && readerOpen && !narrowReader} chapter={openChapter} chapters={chapters} hierOrder={hierOrder} hierWeights={hierWeights} divisionInfo={hierDivByCh && openChapter ? (hierDivByCh[openChapter.id] ?? null) : null} bookTitle={bookFullTitle(book)} work={book.work} hierarchical={!!book.hierarchical} onOpenVerse={(ref) => { if (darkLibrary) { readerReturnRef.current = ref; const rows = bookContentRef.current?.parentElement?.querySelectorAll<HTMLElement>(".rd-chapter [data-vref]"); readerReturnFocus.current = rows ? Array.from(rows).find((el) => el.dataset.vref === ref)?.querySelector<HTMLElement>("button") ?? null : null; const scroll = readerReturnFocus.current?.closest(".rd-chapter")?.querySelector<HTMLElement>(":scope > div"); readerReturnTop.current = !narrowReader && scroll && readerReturnFocus.current ? readerReturnFocus.current.getBoundingClientRect().top - scroll.getBoundingClientRect().top : null; } setReaderRef(ref); }} onBack={goBack} onMenuAction={menuAction} onQr={openQr} flash={flash} scrollToVerse={chapterScrollTo} onConsumeScroll={() => setChapterScrollTo(null)} prevChapter={prevChapter} nextChapter={nextChapter} onOpenChapter={setOpenChapter} onToContents={toContents} />)}
       {readerRef && <VerseReader key={readerRef} semanticHeading={darkLibrary} splitReader={darkLibrary && !narrowReader} navigationFocus={darkLibrary ? readerNavigationFocus.current : null} onConsumeNavigationFocus={() => { readerNavigationFocus.current = null; }} refStr={readerRef} bookTitle={bookFullTitle(book)} work={book.work} chapters={chapters} hierOrder={hierOrder} hierWeights={hierWeights} hierDivByCh={hierDivByCh} onNavigate={(ref) => { if (darkLibrary) { const buttons = bookContentRef.current?.parentElement?.querySelectorAll<HTMLButtonElement>(".rd-verse > nav button"); const i = buttons ? Array.from(buttons).findIndex((b) => b === document.activeElement) : -1; readerNavigationFocus.current = i >= 0 ? i : null; } setReaderRef(ref); }} onClose={goBack} onToChapter={goToChapter} flash={flash} onMenuAction={menuAction} onQr={openQr} />}
       {bookPrint && (
         <div ref={bookPrintRef} aria-hidden style={{ position: "fixed", left: -10000, top: 0, width: 760 }}>
