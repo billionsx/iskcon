@@ -67,9 +67,6 @@ export const levelAt = (p: number): number => { const x = clamp(p) * SPAN, i = M
 /** Когда в шаге k загорается имя j из n: они идут ровно, вместе с ростом лианы, и все горят раньше, чем шаг кончится. */
 const litAt = (k: number, j: number, n: number): number => (k + ((j + 0.2) / n) * (k === N - 1 ? 1.5 : 0.85)) / SPAN;
 
-/** Остановки прокрутки на Маке: по одной на шаг, там, где все его имена уже горят. На телефоне и iPad лиана идёт за пальцем без остановок. */
-const STOPS = [0.95, 1.55, 2.55, 4.7].map((x) => (x / SPAN) * (LEN - 1));
-
 /** Простой холст и упрощённое движение: та же лиана, что в ленте, по кадру на ступень. Рисованной лианы больше нет: «Это не лиана бхакти, это плющ.
  *  Лиана должна быть нежной, красивой, цветущей, сияющей, с усика» (владелец, 31.12.2026). */
 export const drawPath: Draw = flatCreeper(levelAt);
@@ -90,7 +87,7 @@ const last = (x: Stage): string => { const i = x.text.indexOf("[…] "); return 
 export function BhaktiPath({ source, lit }: { source: (sign: string) => ReactNode; lit: (text: string, key?: string) => ReactNode }) {
   const stages = tr(STAGES), verse = { ...SCRIPTURE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
   return (
-    <Pin len={LEN} steps={N} className="mds-way" stops={STOPS} label={t("Путь")} chapter={t("Путь")}>
+    <Pin len={LEN} steps={N} className="mds-way" label={t("Путь")} chapter={t("Путь")}>
       {/* В упрощённом движении стоит один кадр: лиана в цвету и с плодами премы. */}
       <Canvas draw={drawPath} shade={calm() ? undefined : CREEPER} className="mds-canvas-full" />
       <div className="mds-steps mds-way-vine">{STEPS.map((x, k) => <p key={k} {...step(k)}><span style={verse}>{typo(stages[x.at].vine)}</span><small><span>{phrase("Śrī Caitanya-caritāmṛta", "Шри Чайтанья Чаритамрита")}</span><span>{where(x.tail ? stages[x.from].at : stages[x.at].at)}</span></small></p>)}</div>
