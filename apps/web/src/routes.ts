@@ -102,11 +102,12 @@ export const isServiceHost = (host: string): boolean => host.endsWith(".workers.
  */
 export const ROUTES = {
   home: () => "/",
+  /* Главная — английская, на других языках она живёт на /ru, /hi, /bn; страницы презентации — dhama/pages.ts, их адреса на языках — dhama/langs.ts. */
+
   // Служебные публичные адреса SEO (сами URL не меняются).
   robots: () => "/robots.txt",
   sitemap: (part?: string) => part ? `/sitemap-${part}.xml` : "/sitemap.xml",
   siteIcon: () => "/icon-512.png",
-  /* Главная — английская, на других языках она живёт на /ru, /hi, /bn; страницы презентации — dhama/pages.ts, их адреса на языках — dhama/langs.ts. */
 
   // ── API-адреса, уходящие НАРУЖУ (в консоли OAuth-провайдеров) ──
   // Redirect URI регистрируется у Apple/Google/Яндекс/VK буквально: смена пути
