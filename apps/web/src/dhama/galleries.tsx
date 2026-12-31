@@ -15,7 +15,7 @@ import type { Guest, GuestItem } from "./DhamaGuests";
 import { PlayGlyph } from "./DhamaGuests";
 import { clock, fast, huge, lite, liteFallback, ratioOf, sharp, sizeOf } from "./lite";
 import { own, typo } from "./canon";
-
+import { gone, side } from "./rows";
 const vars = (o: Record<string, string | number>) => o as unknown as CSSProperties;
 
 /** Снимок: телефон сам берёт копию под свою плотность экрана. whole — снимок стоит во всю колонку: Маку предложена и копия до 2560 точек, если исходник её даёт. */
@@ -43,7 +43,7 @@ function Swipe({ kind, n, children }: { kind: string; n: number; children: React
   // колода на iPad и Маке открывается с третьего снимка: слева от первого стояла пустая половина экрана
   useEffect(() => {
     const el = ref.current; if (kind !== "deck" || !el || n < 5 || window.innerWidth < 735) return;
-    const io = new IntersectionObserver((es) => { const c = el.children[2] as HTMLElement | undefined; if (!es.some((e) => e.isIntersecting) || !c || !c.offsetWidth) return; io.disconnect(); if (el.scrollLeft < 2) el.scrollTo({ left: c.offsetLeft - (el.clientWidth - c.offsetWidth) / 2, behavior: "instant" }); paint(); }, { root: el.closest(".mds"), rootMargin: "60% 0px" });
+    const io = new IntersectionObserver((es) => { const c = el.children[2] as HTMLElement | undefined; if (!es.some((e) => e.isIntersecting) || !c || !c.offsetWidth) return; io.disconnect(); if (gone(el) < 2) el.scrollTo({ left: c.offsetLeft - (el.clientWidth - c.offsetWidth) / 2, behavior: "instant" }); paint(); }, { root: el.closest(".mds"), rootMargin: "60% 0px" });
     io.observe(el); return () => io.disconnect();
   }, []);
   const raf = useRef(0); const on = () => { if (!raf.current) raf.current = requestAnimationFrame(() => { raf.current = 0; paint(); }); };
@@ -101,7 +101,7 @@ function Ribbon({ s, tap, n }: Look) {
   const [at, setAt] = useState(0);
   return (
     <div className="mds-ribbon mds-reveal">
-      <div className="mds-ribbon-track" onScroll={(e) => { const el = e.currentTarget; const k = el.scrollLeft / Math.max(1, el.scrollWidth - el.clientWidth); setAt(Math.round(k * (n - 1))); }}>
+      <div className="mds-ribbon-track" onScroll={(e) => { const el = e.currentTarget; const k = gone(el) / Math.max(1, el.scrollWidth - el.clientWidth); setAt(Math.round(k * (n - 1))); }}>
         {s.images.map((src, k) => <figure key={k} style={vars({ "--ar": ratioOf(src) })}>{tap(k, undefined, undefined, "(min-width: 735px) 50vw, 86vw")}{s.caps[k] && <figcaption>{typo(s.caps[k] as string)}</figcaption>}</figure>)}
       </div>
       <div className="mds-ribbon-bar" aria-hidden style={vars({ "--f": (at + 1) / n })}><i /></div>
@@ -121,7 +121,7 @@ function Showcase({ s, tap, n }: Look) {
   const go = (k: number) => { const j = Math.max(0, Math.min(n - 1, k)); setAt(j); const el = row.current, b = el?.children[j] as HTMLElement | undefined; if (el && b) el.scrollTo({ left: b.offsetLeft - (el.clientWidth - b.offsetWidth) / 2, behavior: "smooth" }); };
   return (
     <div className="mds-show mds-reveal">
-      <div className="mds-show-main" style={vars({ "--ar": ratioOf(s.images[at]) })} onTouchStart={(e: TouchEvent) => { x0.current = e.touches[0].clientX; }} onTouchEnd={(e: TouchEvent) => { const d = e.changedTouches[0].clientX - x0.current; if (Math.abs(d) > 44) go(at + (d < 0 ? 1 : -1)); }}>
+      <div className="mds-show-main" style={vars({ "--ar": ratioOf(s.images[at]) })} onTouchStart={(e: TouchEvent) => { x0.current = e.touches[0].clientX; }} onTouchEnd={(e: TouchEvent) => { const d = e.changedTouches[0].clientX - x0.current; if (Math.abs(d) > 44) go(at + (d * side(e.currentTarget) < 0 ? 1 : -1)); }}>
         {s.images.map((_, k) => <div key={k} className={k === at ? "on" : undefined} aria-hidden={k !== at}>{tap(k, undefined, undefined, "(min-width: 735px) 60vw, 100vw")}</div>)}
       </div>
       <div ref={row} className="mds-show-row">{s.images.map((src, k) => <button key={k} type="button" style={vars({ "--ar": ratioOf(src) })} aria-label={phrase("Show photo {0}", "Показать фото {0}", k + 1)} aria-pressed={k === at} onClick={() => go(k)}><Pic src={src} sizes="96px" /></button>)}</div>
@@ -217,9 +217,9 @@ function Cast({ s, show }: { s: Shots; show: (i: number) => void }) {
   const row = useRef<HTMLUListElement>(null); const [g, setG] = useState(-1), [end, setEnd] = useState([true, false]), thumb = useThumb<HTMLDivElement>(g);
   const all = Object.entries(WHO).map(([name, w]) => ({ name, img: w[0], g: w[1], line: w[2], i: s.caps.findIndex((c) => c === name || c === t(name)) })).filter((x) => x.i >= 0);
   const list = g < 0 ? all : all.filter((x) => x.g === g);
-  const look = () => { const el = row.current; if (el) setEnd([el.scrollLeft < 8, el.scrollLeft > el.scrollWidth - el.clientWidth - 8]); };
+  const look = () => { const el = row.current; if (el) setEnd([gone(el) < 8, gone(el) > el.scrollWidth - el.clientWidth - 8]); };
   useEffect(() => { const el = row.current; if (el) el.scrollLeft = 0; look(); window.addEventListener("resize", look); return () => window.removeEventListener("resize", look); }, [g]);
-  const go = (k: number) => { const el = row.current, c = el?.children[0] as HTMLElement | undefined; if (el && c) el.scrollBy({ left: k * Math.max(1, Math.floor((el.clientWidth - 40) / (c.offsetWidth + 20)) - 1) * (c.offsetWidth + 20), behavior: "smooth" }); };
+  const go = (k: number) => { const el = row.current, c = el?.children[0] as HTMLElement | undefined; if (el && c) el.scrollBy({ left: side(el) * k * Math.max(1, Math.floor((el.clientWidth - 40) / (c.offsetWidth + 20)) - 1) * (c.offsetWidth + 20), behavior: "smooth" }); };
   return (
     <div className="mds-cast">
       <div className="mds-cast-head"><h2 className="mds-headline mds-reveal">{typo(s.eyebrow ?? "")}</h2></div>

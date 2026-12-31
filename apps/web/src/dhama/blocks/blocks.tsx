@@ -20,7 +20,7 @@ import { SCRIPTURE_VOICE } from "../../ui/voice";
 import { zoom, type Turn } from "../turn";
 import type { Life } from "../life";
 import "./blocks.css";
-
+import { gone, side } from "../rows";
 /** Вид блока Apple, в котором стоит сцена на главной: записан рядом со сценой в original-extras.json (brief → as). */
 export type As = "tile" | "bento" | "trio" | "statement" | "head" | "shelf" | "highlights" | "split" | "intro" | "tiles" | "lineup" | "banner" | "wipe" | "call";
 export interface Kit { brief: (text: string, hot?: string) => string; source: (x: string) => ReactNode; lit: (x: string, key?: string) => ReactNode }
@@ -37,10 +37,10 @@ const NEXT = "M9.5 5.5L16 12l-6.5 6.5", PREV = "M14.5 5.5L8 12l6.5 6.5";
 function useRow<T extends HTMLElement>(key?: unknown): { row: RefObject<T>; end: boolean[]; go: (d: number) => void } {
   const row = useRef<T>(null), [end, setEnd] = useState([true, true]);
   useEffect(() => {
-    const el = row.current; if (!el) return; const look = () => { const a = el.scrollLeft < 8, z = el.scrollLeft > el.scrollWidth - el.clientWidth - 8; setEnd((x) => (x[0] === a && x[1] === z ? x : [a, z])); };
+    const el = row.current; if (!el) return; const look = () => { const a = gone(el) < 8, z = gone(el) > el.scrollWidth - el.clientWidth - 8; setEnd((x) => (x[0] === a && x[1] === z ? x : [a, z])); };
     look(); const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(look); ro?.observe(el); el.addEventListener("scroll", look, { passive: true }); return () => { ro?.disconnect(); el.removeEventListener("scroll", look); };
   }, [key]);
-  const go = (d: number) => { const el = row.current, a = el?.children[0] as HTMLElement | undefined; if (el && a) el.scrollBy({ left: d * Math.max(a.offsetWidth + 20, Math.floor(el.clientWidth * 0.62 / (a.offsetWidth + 20)) * (a.offsetWidth + 20)), behavior: calm() ? "auto" : "smooth" }); };
+  const go = (d: number) => { const el = row.current, a = el?.children[0] as HTMLElement | undefined; if (el && a) el.scrollBy({ left: side(el) * d * Math.max(a.offsetWidth + 20, Math.floor(el.clientWidth * 0.62 / (a.offsetWidth + 20)) * (a.offsetWidth + 20)), behavior: calm() ? "auto" : "smooth" }); };
   return { row, end, go };
 }
 const Ways = ({ end, go }: { end: boolean[]; go: (d: number) => void }) => end[0] && end[1] ? null : (
@@ -203,7 +203,7 @@ const kindOf = (x: GuestItem) => (x.kind === "video" ? "video" : "image") as "vi
 const watch = (x: GuestItem, more = "") => `${x.kind === "video" ? phrase("Watch", "Смотреть") : phrase("Open photo", "Открыть фото")}: ${[own(x.cap) || t("Махабхава Дхама"), more].filter(Boolean).join(", ")}`;
 export function Strip({ title, items }: { title: string; items: GuestItem[] }) {
   const list = items.filter((x) => x.kind !== "audio"), [n, setN] = useState(16), { row, end, go } = useRow<HTMLUListElement>(n), [open, setOpen] = useState<number | null>(null);
-  useEffect(() => { const el = row.current; if (!el) return; const on = () => { if (el.scrollLeft > el.scrollWidth - el.clientWidth * 2.2) setN((x) => Math.min(list.length, Math.max(x, x + 12))); }; el.addEventListener("scroll", on, { passive: true }); return () => el.removeEventListener("scroll", on); }, [list.length, row]);
+  useEffect(() => { const el = row.current; if (!el) return; const on = () => { if (gone(el) > el.scrollWidth - el.clientWidth * 2.2) setN((x) => Math.min(list.length, Math.max(x, x + 12))); }; el.addEventListener("scroll", on, { passive: true }); return () => el.removeEventListener("scroll", on); }, [list.length, row]);
   const now = new Date().getFullYear(), day = (x: GuestItem) => (x.when ?? "").replace(new RegExp(`,? ${now}$`), "");
   return (
     <section className="ab ab-white ab-strip mds-after" data-tone="" data-ch={typo(title)} data-at="feed">

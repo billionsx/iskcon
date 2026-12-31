@@ -69,7 +69,7 @@
 .mds .mds-first h3 { margin: 4px 0 0; font-family: var(--font-display); font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); font-weight: 600; color: var(--mds-ink); text-wrap: balance; }
 .mds .mds-first li:last-child h3 { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); }
 .mds-first :is(p, blockquote) { margin: 10px 0 0; max-width: 30em; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--mds-ink); } .mds-first .mds-src { margin-top: 14px; }
-@media (min-width: 735px) { .mds-first li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 24px; padding-left: 36px; } .mds-first time { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); padding-top: 10px; } }
+@media (min-width: 735px) { .mds-first li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 24px; padding-inline-start: 36px; } .mds-first time { font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); padding-top: 10px; } }
 
 /* без движения: сцены не закрепляются, шаги стоят подряд */
 .mds-calm .mds-passage-say, .mds-calm .mds .mds-passage-say { position: static; width: auto; padding-block: 32px 0; } .mds-calm :is(.mds-passage, .mds-log, .mds-vessel) .mds-steps { gap: 36px; }

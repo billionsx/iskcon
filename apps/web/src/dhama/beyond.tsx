@@ -13,7 +13,7 @@ import { t } from "./lang";
 import { SCRIPTURE_VOICE } from "../ui/voice";
 import pillars from "./worlds/pillars-m.webp";
 import type { Shot } from "./life";
-
+import { gone, side } from "./rows";
 export interface Card { id: string; name: string; text?: string; photo?: Shot; books?: Shot[]; world?: "pillars"; quote?: string; by?: string }
 export interface Beyond { title: string; say: string; cards: Card[] }
 const vars = (o: Record<string, string | number>) => o as unknown as CSSProperties;
@@ -27,10 +27,10 @@ export const Aside = ({ text, to = "movement" }: { text: string; to?: string }) 
 export function BeyondCards({ s }: { s: Beyond }) {
   const row = useRef<HTMLUListElement>(null), [end, setEnd] = useState([true, true]);
   useEffect(() => {
-    const el = row.current; if (!el) return; const look = () => { const a = el.scrollLeft < 8, z = el.scrollLeft > el.scrollWidth - el.clientWidth - 8; setEnd((x) => (x[0] === a && x[1] === z ? x : [a, z])); };
+    const el = row.current; if (!el) return; const look = () => { const a = gone(el) < 8, z = gone(el) > el.scrollWidth - el.clientWidth - 8; setEnd((x) => (x[0] === a && x[1] === z ? x : [a, z])); };
     look(); el.addEventListener("scroll", look, { passive: true }); window.addEventListener("resize", look); return () => { el.removeEventListener("scroll", look); window.removeEventListener("resize", look); };
   }, []);
-  const move = (d: number) => { const el = row.current, one = el?.querySelector("li"); if (el && one) el.scrollBy({ left: d * (one.clientWidth + 20) * Math.max(1, Math.floor(el.clientWidth / (one.clientWidth + 20)) - 1), behavior: "smooth" }); };
+  const move = (d: number) => { const el = row.current, one = el?.querySelector("li"); if (el && one) el.scrollBy({ left: side(el) * d * (one.clientWidth + 20) * Math.max(1, Math.floor(el.clientWidth / (one.clientWidth + 20)) - 1), behavior: "smooth" }); };
   return (
     <section className="mds-beyond mds-after ab ab-white" data-tone="" data-ch={typo(s.title)} data-at="movement">
       <div className="mds-beyond-head"><h2 className="mds-headline mds-reveal">{typo(s.title)}</h2><p className="mds-reveal">{typo(s.say)}</p></div>
