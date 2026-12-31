@@ -1,0 +1,37 @@
+{
+ "id": "vrinda-devi",
+ "status": "hidden",
+ "slug": "vrinda",
+ "aliases": [
+  "vrnda",
+  "vrnda-devi",
+  "brinda-devi",
+  "vrinda-devi-mahabhava"
+ ],
+ "aliasesRu": [
+  "Вринда",
+  "Вринда-Деви",
+  "Вриндадеви",
+  "Шримати-Вринда-Деви"
+ ],
+ "library": [
+  "vrinda-devi"
+ ],
+ "name": {
+  "en": "Vṛndā Devī",
+  "ru": "Вринда Деви"
+ },
+ "short": {
+  "en": "Vṛndā Devī",
+  "ru": "Вринда Деви"
+ },
+ "title": {
+  "en": "Vṛndā Devī. Mahābhāva Dhāma",
+  "ru": "Вринда Деви. Махабхава Дхама"
+ },
+ "description": {
+  "en": "Who Vṛndā Devī is in the books of the Gosvāmīs and of Śrīla Prabhupāda: the messenger who arranges the pastimes in Vṛndāvana, her name and Tulasī, her places in Vraja.",
+  "ru": "Кто такая Вринда Деви по книгам Госвами и Шрилы Прабхупады: посланница, которая устраивает игры во Вриндаване, её имя и Туласи, её места во Врадже."
+ },
+ "share": ""
+}

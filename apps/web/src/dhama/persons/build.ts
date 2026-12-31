@@ -79,7 +79,7 @@ function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js
   const chapters = p.story.filter((s) => s.chapter), cites = [...new Set(p.story.flatMap(citesOf))], eds = [...new Set(cites.map((k) => p.sources[k].edition))];
   /* одно издание называется один раз: если короткая строка целиком стоит внутри более полной, остаётся полная */
   const all = eds.map((k) => p.editions[k]), books = all.filter((v) => !all.some((x) => x !== v && x[lang].includes(v[lang].replace(/\.$/, ""))));
-  const share = ORIGIN + shareOf(h, lang), home = siteAt(lang), hero = p.media[p.story[0].media!], img = widthsOf(hero).map((x) => `${c.base}/${p.story[0].media}-${x}.webp ${x}w`).join(", ");
+  const share = ORIGIN + shareOf(h, lang), home = siteAt(lang), hero = p.media[p.story[0].media ?? ""], img = hero ? widthsOf(hero).map((x) => `${c.base}/${p.story[0].media}-${x}.webp ${x}w`).join(", ") : "";   /* пока у личности нет снимка с ясными правами, первый экран стоит без него */
   const t = (k: string) => set(u(k), lang), line = (v: Words) => set(v[lang].replace(/\n/g, " · "), lang);
   const extra = (s: Scene) => (s.water ? ` data-water="${esc(JSON.stringify(Object.fromEntries(["wide", "tall"].map((k) => { const m = p.media[`${s.water}-${k}`]; return [k, { ...m.cam, map: `${c.base}/${s.water}-${k}.webp` }]; }))))}"` : "");
   /* меню одно на весь сайт: ../menu/ */
@@ -92,9 +92,9 @@ function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js
 <title>${esc(h.title[lang])}</title><meta name="description" content="${esc(h.description[lang])}">
 <meta name="robots" content="noindex, nofollow, noarchive"><meta name="theme-color" content="#000000">
 <link rel="canonical" href="${url}">${ALL.map((l) => `<link rel="alternate" hreflang="${LANGS[l].tag}" href="${ORIGIN}${pathOf(h, l)}">`).join("")}<link rel="alternate" hreflang="x-default" href="${ORIGIN}${pathOf(h, "en")}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Mahābhāva Dhāma"><meta property="og:locale" content="${LANGS[lang].og}">${other.map((l) => `<meta property="og:locale:alternate" content="${LANGS[l].og}">`).join("")}<meta property="og:title" content="${esc(h.name[lang])}"><meta property="og:description" content="${esc(h.description[lang])}"><meta property="og:url" content="${url}"><meta property="og:image" content="${share}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${share}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mahābhāva Dhāma"><meta property="og:locale" content="${LANGS[lang].og}">${other.map((l) => `<meta property="og:locale:alternate" content="${LANGS[l].og}">`).join("")}<meta property="og:title" content="${esc(h.name[lang])}"><meta property="og:description" content="${esc(h.description[lang])}"><meta property="og:url" content="${url}">${h.share ? `<meta property="og:image" content="${share}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${share}">` : ""}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
-<link rel="preload" as="image" imagesrcset="${img}" imagesizes="(max-width: 734px) 100vw, 62vw" fetchpriority="high"><link rel="stylesheet" href="${css}">${own ? `<link rel="stylesheet" href="${own}">` : ""}
+${img ? `<link rel="preload" as="image" imagesrcset="${img}" imagesizes="(max-width: 734px) 100vw, 62vw" fetchpriority="high">` : ""}<link rel="stylesheet" href="${css}">${own ? `<link rel="stylesheet" href="${own}">` : ""}
 </head>
 <body class="dhs" data-persona="${h.id}" data-sound="${esc(u("sound"))}" data-mute="${esc(u("mute"))}">
 ${globalBar(menu)}${localBar(menu)}

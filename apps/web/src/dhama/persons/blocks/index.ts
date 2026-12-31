@@ -5,7 +5,8 @@ import { blocks as bhaktisiddhanta } from "./bhaktisiddhanta";
 import { blocks as prabhupada, files as prabhupadaFiles } from "./prabhupada";
 import { blocks as jagannathaDasaBabaji } from "./jagannatha-dasa-babaji";
 import { blocks as gaurakishoraDasaBabaji } from "./gaurakishora-dasa-babaji";
+import { blocks as vrindaDevi } from "./vrinda-devi";
 
-Object.assign(BLOCKS, bhaktivinoda, bhaktisiddhanta, jagannathaDasaBabaji, gaurakishoraDasaBabaji, prabhupada);
+Object.assign(BLOCKS, bhaktivinoda, bhaktisiddhanta, jagannathaDasaBabaji, gaurakishoraDasaBabaji, prabhupada, vrindaDevi);
 /** Свои файлы страницы: имя с отпечатком и содержимое. Собираются до разметки, поэтому блок уже знает их адрес. */
 export const FILES: Record<string, (root: string) => [string, string][]> = { prabhupada: prabhupadaFiles };

@@ -1,0 +1,8 @@
+/* Страница Вринды Деви. Первый экран без снимка: имя стоит посередине своего раздела. Размеры только из ../../standard.css. */
+.b-vd-hero { display: grid; align-content: center; padding-block: var(--section); }
+/* Длинное название книги переносится по дефису и не раздвигает колонку. */
+.b-vd-list .twin { grid-template-columns: minmax(0, 1fr); }
+.b-vd-list .twin h3 { overflow-wrap: anywhere; }
+@media (min-width: 735px) { .b-vd-list .twin { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* MacBook: без снимка справа имя стоит по той же оси, что и стихи под ним. */
+@media (min-width: 1069px) { .b-vd-hero .hero-words { max-width: none; padding-inline: var(--side); text-align: center; } }

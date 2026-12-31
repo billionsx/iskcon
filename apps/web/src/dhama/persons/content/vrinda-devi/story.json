@@ -1,0 +1,355 @@
+[
+ {
+  "id": "hero",
+  "block": "vd-hero",
+  "title": {
+   "en": "Vṛndā Devī",
+   "ru": "Вринда Деви"
+  },
+  "text": {
+   "en": "She arranges the pastimes of Śrīmatī Rādhārāṇī and Kṛṣṇa in the forests of Vṛndāvana.",
+   "ru": "Она устраивает игры Шримати Радхарани и Кришны в лесах Вриндавана."
+  }
+ },
+ {
+  "id": "who",
+  "block": "verse",
+  "chapter": {
+   "en": "Who she is",
+   "ru": "Кто она"
+  },
+  "cite": "nod-26",
+  "plain": true
+ },
+ {
+  "id": "look",
+  "block": "say",
+  "title": {
+   "en": "Her complexion is the colour of molten gold, and her garments are blue.",
+   "ru": "Её тело цвета расплавленного золота, её одежды синие."
+  },
+  "text": {
+   "en": "So Śrīla Rūpa Gosvāmī describes her in Śrī Śrī Rādhā-Kṛṣṇa-gaṇoddeśa-dīpikā, part two, verses 95 to 97. She is adorned with pearls and flowers. Her father is Candrabhānu, her mother Phullarā, her husband Mahīpāla, her sister Mañjarī. She always stays in Vṛndāvana, absorbed in love for Śrīmatī Rādhārāṇī and Kṛṣṇa.",
+   "ru": "Так описывает её Шрила Рупа Госвами в «Шри Шри Радха-Кришна-ганоддеша-дипике», часть вторая, стихи 95–97. Она украшена жемчугом и цветами. Её отец Чандрабхану, мать Пхуллара, муж Махипала, сестра Манджари. Она всегда остаётся во Вриндаване, поглощённая любовью к Шримати Радхарани и Кришне."
+  },
+  "source": "rkgd"
+ },
+ {
+  "id": "messengers",
+  "block": "two",
+  "chapter": {
+   "en": "The messenger",
+   "ru": "Посланница"
+  },
+  "title": {
+   "en": "Kṛṣṇa has two trusted messengers.",
+   "ru": "У Кришны две доверенные посланницы."
+  },
+  "items": [
+   {
+    "title": {
+     "en": "Vīrā",
+     "ru": "Вира"
+    },
+    "text": {
+     "en": "Clever in bold speech.",
+     "ru": "Искусна в смелой речи."
+    }
+   },
+   {
+    "title": {
+     "en": "Vṛndā",
+     "ru": "Вринда"
+    },
+    "text": {
+     "en": "Clever in pleasing speech.",
+     "ru": "Искусна в речи ласковой."
+    }
+   }
+  ],
+  "cite": "jd-32"
+ },
+ {
+  "id": "best",
+  "block": "word",
+  "quiet": true,
+  "text": {
+   "en": "Among all the messengers Vṛndā Devī is the best: she is expert in arranging the meetings of Śrīmatī Rādhārāṇī and Kṛṣṇa and knows the places of Vṛndāvana.",
+   "ru": "Среди всех посланниц Вринда Деви лучшая: она искусно устраивает встречи Шримати Радхарани и Кришны и знает места Вриндавана."
+  },
+  "who": {
+   "en": "Śrī Śrī Rādhā-Kṛṣṇa-gaṇoddeśa-dīpikā, part two, verses 87, 88 and 184; part one, verse 164",
+   "ru": "«Шри Шри Радха-Кришна-ганоддеша-дипика», часть вторая, стихи 87, 88 и 184; часть первая, стих 164"
+  }
+ },
+ {
+  "id": "dawn",
+  "block": "verse",
+  "chapter": {
+   "en": "Day and night",
+   "ru": "Сутки лилы"
+  },
+  "cite": "br-1-38",
+  "plain": true
+ },
+ {
+  "id": "narada",
+  "block": "say",
+  "title": {
+   "en": "She herself tells Nārada how the day of the līlā passes.",
+   "ru": "Она сама рассказывает Нараде, как проходят сутки лилы."
+  },
+  "text": {
+   "en": "In chapter 38 of Jaiva-dharma Śrīla Bhaktivinoda Ṭhākura gives the pastimes of the eight periods of the day in the words of Śrī Vṛndā. Nārada asks, and she answers, from the end of the night to the night that follows.",
+   "ru": "В 38-й главе «Джайва-дхармы» Шрила Бхактивинода Тхакур приводит лилы восьми частей суток словами Шри Вринды. Нарада спрашивает, она отвечает: от конца ночи до следующей ночи."
+  }
+ },
+ {
+  "id": "birds",
+  "block": "verse",
+  "cite": "jd-38",
+  "plain": true
+ },
+ {
+  "id": "night",
+  "block": "pairverse",
+  "cites": [
+   "br-7-24",
+   "br-8-25"
+  ]
+ },
+ {
+  "id": "words",
+  "block": "say",
+  "chapter": {
+   "en": "Her words",
+   "ru": "Её слова"
+  },
+  "title": {
+   "en": "The verse given as the example of mahābhāva is spoken by her.",
+   "ru": "Стих, который приводят как пример махабхавы, говорит она."
+  },
+  "text": {
+   "en": "The verse is from Ujjvala-nīlamaṇi of Śrīla Rūpa Gosvāmī, Sthāyi-bhāva-prakaraṇa 155. Rāmānanda Rāya recites it in Śrī Caitanya-caritāmṛta, Madhya-līlā, chapter 8, verse 195. Śrīla Bhaktivinoda Ṭhākura writes in chapter 36 of Jaiva-dharma that here Vṛndā Devī is speaking to Kṛṣṇa.",
+   "ru": "Это стих из «Уджвала-ниламани» Шрилы Рупы Госвами, Стхайи-бхава-пракарана 155. Рамананда Рай читает его в «Шри Чайтанья-чаритамрите», Мадхья-лила, глава 8, стих 195. Шрила Бхактивинода Тхакур пишет в 36-й главе «Джайва-дхармы», что здесь Вринда Деви говорит Кришне."
+  }
+ },
+ {
+  "id": "lac",
+  "block": "verse",
+  "cite": "jd-36",
+  "plain": true
+ },
+ {
+  "id": "tulasi",
+  "block": "two",
+  "chapter": {
+   "en": "Tulasī",
+   "ru": "Туласи"
+  },
+  "title": {
+   "en": "Vṛndā Devī and Tulasī Devī: what the books say.",
+   "ru": "Вринда Деви и Туласи Деви: что сказано в книгах."
+  },
+  "items": [
+   {
+    "title": {
+     "en": "Śrīla Prabhupāda",
+     "ru": "Шрила Прабхупада"
+    },
+    "text": {
+     "en": "He writes the two names side by side, and in The Nectar of Devotion, chapter 26, he calls Vṛndā the gopī after whom Vṛndāvana was named.",
+     "ru": "Он ставит два имени рядом, а в 26-й главе «Нектара преданности» называет Вринду гопи, в честь которой назван Вриндаван."
+    }
+   },
+   {
+    "title": {
+     "en": "Śrīla Viśvanātha Cakravartī Ṭhākura",
+     "ru": "Шрила Вишванатха Чакраварти Тхакур"
+    },
+    "text": {
+     "en": "Śrī Vṛndādevy-aṣṭaka, verse 7: those who know the sātvata-tantras praise her as the energy of Kṛṣṇa named Līlā, and Tulasī is her form in the world of men.",
+     "ru": "«Шри Вриндадевй-аштака», стих 7: знатоки сатвата-тантр славят её как энергию Кришны по имени Лила, а Туласи есть её образ в мире людей."
+    }
+   }
+  ],
+  "cite": "cc-madhya-17-193",
+  "source": "stava"
+ },
+ {
+  "id": "gaura",
+  "block": "say",
+  "chapter": {
+   "en": "In Gaurāṅga Līlā",
+   "ru": "В Гауранга Лиле"
+  },
+  "title": {
+   "en": "In Gaurāṅga Līlā she is Mukunda dāsa of Śrīkhaṇḍa.",
+   "ru": "В Гауранга Лиле она Мукунда дас из Шрикханды."
+  },
+  "text": {
+   "en": "So says Śrīla Kavi Karṇapūra in his book on the associates of Gaurāṅga Mahāprabhu, verse 175: she who governed Vraja under the name Vṛndā Devī is now Śrī Mukunda dāsa, who lives in Khaṇḍa and is dear to the Lord.",
+   "ru": "Так говорит Шрила Кави Карнапур в книге о спутниках Гауранги Махапрабху, стих 175: та, что под именем Вринды Деви управляла Враджем, ныне Шри Мукунда дас, житель Кханды, дорогой Господу."
+  },
+  "source": "ggd"
+ },
+ {
+  "id": "mukunda",
+  "block": "verse",
+  "cite": "cc-adi-10-78",
+  "plain": true
+ },
+ {
+  "id": "places",
+  "block": "vd-list",
+  "chapter": {
+   "en": "Places",
+   "ru": "Места"
+  },
+  "title": {
+   "en": "Two places in Vraja where she is worshiped.",
+   "ru": "Два места во Врадже, где ей поклоняются."
+  },
+  "own": {
+   "rows": [
+    {
+     "label": {
+      "en": "Vṛndā-kuṇḍa, Nandagrāma",
+      "ru": "Вринда-кунда, Нандаграм"
+     },
+     "text": {
+      "en": "At the foot of Nandīśvara Hill, about one kilometre from Nandagrāma, not far from Pāvana-sarovara. The Deity of Vṛndā Devī in the temple by the kuṇḍa was installed in the early 1980s by Bābā Mādhava dāsa. In 1989 he entrusted her worship to the devotees of ISKCON. 27.7112° N, 77.3698° E.",
+      "ru": "У подножия холма Нандишвара, примерно в километре от Нандаграма, недалеко от Павана-саровары. Божество Вринды Деви в храме у кунды установил в начале 1980-х годов Баба Мадхава дас. В 1989 году он доверил поклонение ей преданным ИСККОН. 27,7112° с. ш., 77,3698° в. д."
+     }
+    },
+    {
+     "label": {
+      "en": "Kāmyavana",
+      "ru": "Камьяван"
+     },
+     "text": {
+      "en": "The town of Kaman in Rajasthan. The Deity of Vṛndā Devī is worshiped here in the temple of Rādhā-Govinda. The site of the Vṛndā-kuṇḍa temple names Kāmyavana and Vṛndā-kuṇḍa as the two places of her worship. 27.6491° N, 77.2702° E.",
+      "ru": "Город Каман в Раджастхане. Божеству Вринды Деви поклоняются здесь в храме Радха-Говинды. Сайт храма Вринда-кунды называет Камьяван и Вринда-кунду двумя местами её почитания. 27,6491° с. ш., 77,2702° в. д."
+     }
+    }
+   ]
+  },
+  "source": "places"
+ },
+ {
+  "id": "prayers",
+  "block": "say",
+  "chapter": {
+   "en": "Prayers",
+   "ru": "Молитвы"
+  },
+  "title": {
+   "en": "The ācāryas take shelter of her.",
+   "ru": "Ачарьи ищут у неё прибежища."
+  },
+  "text": {
+   "en": "Śrīla Raghunātha dāsa Gosvāmī, Vraja-vilāsa-stava, verse 31: full of love, she adorns each new bower with fragrant flowers and holds a festival there for Śrīmatī Rādhārāṇī and Kṛṣṇa, who are surrounded by Their dear ones. “I take shelter of her.” Śrīla Viśvanātha Cakravartī Ṭhākura composed Śrī Vṛndādevy-aṣṭaka, eight verses and a closing ninth. Each of the eight ends with obeisances to her lotus feet.",
+   "ru": "Шрила Рагхунатха дас Госвами, «Враджа-виласа-става», стих 31: полная любви, она украшает каждую новую кунджу душистыми цветами и устраивает там праздник для Шримати Радхарани и Кришны, окружённых близкими. «У неё я ищу прибежища». Шрила Вишванатха Чакраварти Тхакур сложил «Шри Вриндадевй-аштаку», восемь стихов и девятый, завершающий. Каждый из восьми кончается поклоном её лотосным стопам."
+  },
+  "source": "stava"
+ },
+ {
+  "id": "books",
+  "block": "vd-list",
+  "chapter": {
+   "en": "Books",
+   "ru": "Книги"
+  },
+  "title": {
+   "en": "Where to read about her.",
+   "ru": "Где о ней читать."
+  },
+  "own": {
+   "rows": [
+    {
+     "label": {
+      "en": "Śrī Śrī Rādhā-Kṛṣṇa-gaṇoddeśa-dīpikā",
+      "ru": "«Шри Шри Радха-Кришна-ганоддеша-дипика»"
+     },
+     "text": {
+      "en": "Śrīla Rūpa Gosvāmī. Part one, verse 164. Part two, verses 87, 88, 95 to 97 and 184.",
+      "ru": "Шрила Рупа Госвами. Часть первая, стих 164. Часть вторая, стихи 87, 88, 95–97 и 184."
+     }
+    },
+    {
+     "label": {
+      "en": "Ujjvala-nīlamaṇi",
+      "ru": "«Уджвала-ниламани»"
+     },
+     "text": {
+      "en": "Śrīla Rūpa Gosvāmī. Sthāyi-bhāva-prakaraṇa 155.",
+      "ru": "Шрила Рупа Госвами. Стхайи-бхава-пракарана 155."
+     }
+    },
+    {
+     "label": {
+      "en": "Govinda-līlāmṛta",
+      "ru": "«Говинда-лиламрита»"
+     },
+     "text": {
+      "en": "Śrīla Kṛṣṇadāsa Kavirāja Gosvāmī. Chapter 21, verse 1, and chapter 22, verse 1.",
+      "ru": "Шрила Кришнадас Кавираджа Госвами. Глава 21, стих 1, и глава 22, стих 1."
+     }
+    },
+    {
+     "label": {
+      "en": "Vraja-vilāsa-stava",
+      "ru": "«Враджа-виласа-става»"
+     },
+     "text": {
+      "en": "Śrīla Raghunātha dāsa Gosvāmī. Verse 31.",
+      "ru": "Шрила Рагхунатха дас Госвами. Стих 31."
+     }
+    },
+    {
+     "label": {
+      "en": "Śrī Vṛndādevy-aṣṭaka",
+      "ru": "«Шри Вриндадевй-аштака»"
+     },
+     "text": {
+      "en": "Śrīla Viśvanātha Cakravartī Ṭhākura. Nine verses.",
+      "ru": "Шрила Вишванатха Чакраварти Тхакур. Девять стихов."
+     }
+    },
+    {
+     "label": {
+      "en": "Jaiva-dharma",
+      "ru": "«Джайва-дхарма»"
+     },
+     "text": {
+      "en": "Śrīla Bhaktivinoda Ṭhākura. Chapters 32, 36 and 38.",
+      "ru": "Шрила Бхактивинода Тхакур. Главы 32, 36 и 38."
+     },
+     "href": "/acharya-books/works/jaiva-dharma-38"
+    },
+    {
+     "label": {
+      "en": "Śrī Bhajana-rahasya",
+      "ru": "«Шри Бхаджана-рахасья»"
+     },
+     "text": {
+      "en": "Śrīla Bhaktivinoda Ṭhākura. Chapters 1, 7 and 8.",
+      "ru": "Шрила Бхактивинода Тхакур. Главы 1, 7 и 8."
+     },
+     "href": "/acharya-books/works/sri-bhajana-rahasya-01"
+    },
+    {
+     "label": {
+      "en": "The books of Śrīla Prabhupāda",
+      "ru": "Книги Шрилы Прабхупады"
+     },
+     "text": {
+      "en": "The Nectar of Devotion, chapter 26. Śrī Caitanya-caritāmṛta: Ādi-līlā, chapter 10, verses 78–79, purport; Madhya-līlā, chapter 8, verse 195, and chapter 17, verse 193, purport.",
+      "ru": "«Нектар преданности», глава 26. «Шри Чайтанья-чаритамрита»: Ади-лила, глава 10, стихи 78–79, комментарий; Мадхья-лила, глава 8, стих 195, и глава 17, стих 193, комментарий."
+     },
+     "slug": "srila-prabhupada"
+    }
+   ]
+  }
+ }
+]

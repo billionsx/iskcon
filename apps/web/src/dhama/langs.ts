@@ -104,7 +104,9 @@ const LATER = ["prabhupada-books/", "acharya-books/"] as const;
 const READY = ["acharya-books/works"] as const;
 /** Полки открыты, а книги на них ещё по-английски: их адреса внутри полки закрыты (library/shelf.build.ts). */
 const SHELVES = ["prabhupada-books", "acharya-books"];
-const CLOSED: Partial<Record<Lang, readonly string[]>> = { hi: LATER, bn: LATER };
+/** Страницы личностей, которые пока готовятся только на русском и английском (поручение владельца 01.01.2027). */
+const PERSONS_LATER = ["vrinda"] as const;
+const CLOSED: Partial<Record<Lang, readonly string[]>> = { hi: [...LATER, ...PERSONS_LATER], bn: [...LATER, ...PERSONS_LATER] };
 /** Открыта ли страница на языке. slug — адрес без языка и без первой черты, «» — главная. */
 export const isOpen = (l: AnyLang, slug: string): boolean => slug.startsWith("dasa/") ? l === "ru" : isMore(l) ? EARLY.includes(slug) : SHELVES.includes(slug) || READY.some((x) => (slug + "/").startsWith(x + "/")) || !CLOSED[l]?.some((x) => x === "*" || x === slug || (x.endsWith("/") && (slug + "/").startsWith(x)));
 /** Языки, на которых страница открыта. */
