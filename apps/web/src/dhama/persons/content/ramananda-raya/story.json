@@ -1,0 +1,181 @@
+[
+ {
+  "id": "top",
+  "block": "pl-hero",
+  "title": {
+   "en": "Śrīla\nRāmānanda Rāya",
+   "ru": "Шрила\nРамананда Рай"
+  },
+  "media": "hero",
+  "cite": "an7",
+  "note": {
+   "en": "Śrīla Rāmānanda Rāya in Mahābhāva Dhāma",
+   "ru": "Шрила Рамананда Рай в Махабхава Дхаме"
+  }
+ },
+ {
+  "id": "glance",
+  "block": "pl-glance",
+  "cites": [
+   "m22",
+   "m57",
+   "m98",
+   "m282",
+   "a134",
+   "m23p"
+  ],
+  "own": {
+   "cards": [
+    {
+     "label": {
+      "en": "The meeting",
+      "ru": "Встреча"
+     },
+     "cite": "m22",
+     "to": "meeting"
+    },
+    {
+     "label": {
+      "en": "The question",
+      "ru": "Вопрос"
+     },
+     "cite": "m57",
+     "to": "talk"
+    },
+    {
+     "label": {
+      "en": "The summit",
+      "ru": "Вершина"
+     },
+     "cite": "m98",
+     "to": "talk"
+    },
+    {
+     "label": {
+      "en": "Rasarāja and Mahābhāva",
+      "ru": "Расарадж и Махабхава"
+     },
+     "cite": "m282",
+     "to": "form"
+    },
+    {
+     "label": {
+      "en": "The Lord’s word",
+      "ru": "Слово Господа"
+     },
+     "cite": "a134",
+     "to": "word"
+    },
+    {
+     "label": {
+      "en": "In Kṛṣṇa’s pastimes",
+      "ru": "В Кришна-лиле"
+     },
+     "cite": "m23p",
+     "to": "vraja"
+    }
+   ]
+  }
+ },
+ {
+  "id": "meeting",
+  "block": "pl-chapter",
+  "chapter": {
+   "en": "The meeting",
+   "ru": "Встреча"
+  },
+  "title": {
+   "en": "The bank of the Godāvarī",
+   "ru": "Берег Годавари"
+  },
+  "text": {
+   "en": "Gaurāṅga Mahāprabhu was walking south and came to the river Godāvarī. Śrīla Rāmānanda Rāya arrived at the same place on a palanquin, to the sound of music. The Lord asked whether he was Rāmānanda Rāya.",
+   "ru": "Гауранга Махапрабху шёл на юг и вышел к реке Годавари. Туда же под звуки музыки прибыл на паланкине Шрила Рамананда Рай. Господь спросил, он ли Рамананда Рай."
+  },
+  "cite": "m22",
+  "cites": [
+   "m10",
+   "m14",
+   "m21"
+  ]
+ },
+ {
+  "id": "talk",
+  "block": "rr-talk",
+  "chapter": {
+   "en": "The conversation",
+   "ru": "Беседа"
+  },
+  "title": {
+   "en": "The ultimate goal of life",
+   "ru": "Высшая цель жизни"
+  },
+  "text": {
+   "en": "Gaurāṅga Mahāprabhu asked, and Śrīla Rāmānanda Rāya answered. The Lord accepted each answer and asked him to go further.",
+   "ru": "Гауранга Махапрабху спрашивал, Шрила Рамананда Рай отвечал. Каждый ответ Господь принимал и просил идти дальше."
+  },
+  "cite": "m57",
+  "cites": [
+   "m57r",
+   "m59",
+   "m68r",
+   "m71",
+   "m98",
+   "m101",
+   "m196"
+  ]
+ },
+ {
+  "id": "form",
+  "block": "rr-form",
+  "chapter": {
+   "en": "The real form",
+   "ru": "Истинный образ"
+  },
+  "cite": "m282",
+  "cites": [
+   "m283",
+   "m288"
+  ],
+  "note": {
+   "en": "Both words stand in the name of the Deity of Mahābhāva Dhāma: Nitāi Mahābhāva Rasarāja Gaurāṅga Mahāprabhu.",
+   "ru": "Оба слова стоят в имени Божества Махабхава Дхамы: Нитай Махабхава Расарадж Гауранга Махапрабху."
+  },
+  "own": {
+   "line": [
+    "‘rasa-rāja’,",
+    "‘mahābhāva’",
+    "— dui eka rūpa"
+   ]
+  }
+ },
+ {
+  "id": "word",
+  "block": "pl-chapter",
+  "chapter": {
+   "en": "The Lord’s word",
+   "ru": "Слово Господа"
+  },
+  "title": {
+   "en": "What the Lord said of him",
+   "ru": "Что Господь сказал о нём"
+  },
+  "cites": [
+   "a134",
+   "an7"
+  ]
+ },
+ {
+  "id": "vraja",
+  "block": "pl-chapter",
+  "chapter": {
+   "en": "In Kṛṣṇa’s pastimes",
+   "ru": "В Кришна-лиле"
+  },
+  "title": {
+   "en": "The gopī Viśākhā",
+   "ru": "Гопи Вишакха"
+  },
+  "cite": "m23p"
+ }
+]
