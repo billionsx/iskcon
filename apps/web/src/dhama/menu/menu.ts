@@ -161,8 +161,8 @@ export function footBar(m: Menu, notes = ""): string {
   const { l } = m, u = (k: keyof typeof UI) => say(l, UI[k]), own = sectionOf(m.here), top = !own || own.slug === m.here, mine = top ? undefined : SITE_PAGES.find((x) => x.slug === m.here), name = (mine && say(l, mine.name)) ?? m.title ?? (own && say(l, own.name)) ?? m.name ?? say(l, HOME);
   const out = ([label, href]: readonly [string, string]) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
   const block = (n: number, head: string, list: string[]) => `<section style="--n:${n}"><h3><button type="button" aria-expanded="false" aria-controls="gf-${n}">${head}${TURN}</button><span>${head}</span></h3><ul id="gf-${n}">${list.map((x) => `<li>${x}</li>`).join("")}</ul></section>`;
-  /* раздел указателя: его страница, все страницы внутри него, главы */
-  const part = (j: number) => { const s = SECTIONS[j]; return !has(l)(s) ? "" : block(j + 1, glue(say(l, s.name)), [link(l, s.slug, s.title, s.spa), ...PAGES(l).filter((p) => p.under === s.id).map(page(l)), ...chapters(l, j)].map((x) => a(x))); }, N = SECTIONS.length;
+  /* раздел указателя: его страница, все страницы внутри него, главы; глава с именем страницы второй раз не стоит */
+  const part = (j: number) => { const s = SECTIONS[j], own = PAGES(l).filter((p) => p.under === s.id).map(page(l)); return !has(l)(s) ? "" : block(j + 1, glue(say(l, s.name)), [link(l, s.slug, s.title, s.spa), ...own, ...chapters(l, j).filter((x) => !own.some((y) => y.label === x.label))].map((x) => a(x))); }, N = SECTIONS.length;
   const news = block(N + 1, u("feed"), feed(l).slice(0, 1).map((x) => a(x))), [insta, tele] = SOCIAL.map(([head, list], j) => block(N + 2 + j, head, list.map(out)));
   const crumb = own && !top ? `<a class="gf-up" href="${open(l, own.slug)}"${own.spa ? ` data-to="${own.slug}" data-hash=""` : ""}>${glue(say(l, own.name))}</a>${STEP}` : "";
   const tongue = ([x, href]: [Lang, string]) => (x === l ? `<span lang="${tongueOf(x).tag}">${tongueOf(x).label}</span>` : `<a class="gf-tongue" href="${esc(href)}" hreflang="${tongueOf(x).tag}" lang="${tongueOf(x).tag}">${tongueOf(x).label}</a>`);

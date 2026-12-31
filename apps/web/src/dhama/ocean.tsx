@@ -165,7 +165,7 @@ export function Ocean({ s, lit, source }: { s: Tide; lit: (x: string, key?: stri
             {b.label && <span className="mds-gold">{typo(b.label)}</span>}
             {b.honor && <small>{typo(b.honor)}</small>}
             {b.roll && <ol>{b.roll.map((x, j) => <li key={j} data-roll className={x.length > 27 ? "long" : x.length > 20 ? "mid" : undefined}><span>{typo(x)}<Years x={x} /></span></li>)}</ol>}
-            {b.names && <ul className={b.names.length > 4 ? "many" : b.names.length > 1 ? "few" : b.names[0].length > 24 ? "full" : undefined}>{b.names.map((x, j) => <li key={j}><span>{typo(x)}</span><Years x={x} /></li>)}</ul>}
+            {b.names && <ul className={b.names.length > 4 ? "many" : b.names.length > 1 ? "few" : b.names[0].length > 24 ? "full" : undefined}>{b.names.map((x, j) => <li key={j}><span>{b.names!.length > 4 ? typo(x).replace(/\u00a0/g, " ") : typo(x)}</span><Years x={x} /></li>)}</ul>}
             {b.after && <small>{typo(b.after)}</small>}
             {b.text && (b.own ? <p>{mind(own(b.text))}</p> : <figure><blockquote className={b.text.length > 210 ? "long" : undefined}>{lit(typo(b.text), hotIn(typo(b.text), b.key))}</blockquote>{b.sign && source(b.sign)}{b.note && <small>{typo(own(b.note))}</small>}</figure>)}
           </div>
