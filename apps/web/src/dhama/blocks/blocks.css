@@ -164,4 +164,4 @@
 
 /* Ссылка открывает главу целиком, две строки дают одну область нажатия. */
 .mds .ab-shelf [data-ndm] .mds-src a { display: block; min-height: 44px; color: var(--ink-2); text-underline-offset: 0.2em; }
-.mds .ab-shelf [data-ndm] .ab-note { margin: 0 0 12px; }
+.mds .ab-shelf [data-ndm] .ab-note { margin: 0 0 12px; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
