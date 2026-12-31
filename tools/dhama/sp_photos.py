@@ -3,7 +3,7 @@
 
 Слово владельца 31.12.2026: BBT разрешил свои фото на mahabhava.com; «Да, через GitHub» о сборке с Vanimedia.
 index — списки файлов с размерами, SHA-1 и лицензиями; pull — подлинник (sp-archive/o/), снимок без чёрной рамки
-слайда (sp-archive/f/) и малый (sp-archive/t/). Снимки не дорисовываются и не перекрашиваются, срезается только рамка.
+слайда (sp-archive/full/) и малый (sp-archive/small/). Снимки не дорисовываются и не перекрашиваются, срезается только рамка.
 Качает бережно: два потока с паузой. Отказ сервера (403, 429 подряд) останавливает сбор, обхода нет.
 """
 import concurrent.futures as cf, hashlib, io, json, os, sys, threading, time, urllib.error, urllib.parse, urllib.request
@@ -94,19 +94,20 @@ def commons():
 
 
 def frame(im):
-    """Поле внутри чёрной рамки слайда. Сторона срезается не больше чем на 14 %, и только пока полоса действительно чёрная."""
+    """Поле внутри чёрной рамки слайда. Рамка узкая и ровная, есть хотя бы с трёх сторон; тёмный снимок без рамки не режется."""
     import numpy as np
-    a = np.asarray(im.convert("L"), dtype="float32"); h, w = a.shape
+    a = np.asarray(im.convert("L"), dtype="float32"); h, w = a.shape; most = .075
 
-    def edge(lines, size):
-        lim, k = int(size * .14), 0
-        for i in range(lim):
-            v = lines(i)
-            if np.percentile(v, 70) < 26 or v.mean() < 20: k = i + 1
-            elif i - k > 4: break
-        return k + 3 if k else 0
-    l = edge(lambda i: a[int(h * .2):int(h * .8), i], w); r = edge(lambda i: a[int(h * .2):int(h * .8), w - 1 - i], w)
-    t = edge(lambda i: a[i, int(w * .2):int(w * .8)], h); b = edge(lambda i: a[h - 1 - i, int(w * .2):int(w * .8)], h)
+    def run(line, size):
+        k = 0
+        while k < size * .25 and np.percentile(line(k), 85) <= 30 and line(k).mean() <= 22: k += 1
+        return k
+    mid = lambda v: v[int(len(v) * .1):int(len(v) * .9)]
+    k = [run(lambda i: mid(a[:, i]), w), run(lambda i: mid(a[i]), h), run(lambda i: mid(a[:, w - 1 - i]), w), run(lambda i: mid(a[h - 1 - i]), h)]
+    size = (w, h, w, h); sure = [n for n, z in zip(k, size) if z * .006 < n <= z * most]
+    if len(sure) < 3: return 0, 0, w, h
+    usual = sorted(sure)[len(sure) // 2]; more = max(3, round(min(w, h) * .007))
+    k = [min(n, usual) if n > z * most else n for n, z in zip(k, size)]; l, t, r, b = [n + more if n else 0 for n in k]
     return l, t, w - r, h - b
 
 
@@ -121,7 +122,7 @@ def look(im):
     return {"hash": hx(bits), "sharp": round(float(lap.var()), 1), "mean": round(float(a.mean()), 1), "dev": round(float(a.std()), 1), "rgb": "%02x%02x%02x" % c}
 
 
-def make(row, data, s3):
+def make(row, data, s3, keep=True):
     from PIL import Image, ImageOps
     im = ImageOps.exif_transpose(Image.open(io.BytesIO(data))); im = im if im.mode == "L" else im.convert("RGB")
     box = frame(im) if row.get("g") else (0, 0, im.width, im.height)
@@ -132,13 +133,13 @@ def make(row, data, s3):
         s3.put_object(Bucket=vm.BUCKET, Key=k, Body=b.getvalue(), ContentType="image/webp", CacheControl="public, max-age=31536000, immutable"); return b.tell()
     big = cut.copy(); big.thumbnail((2560, 2560), Image.LANCZOS)
     small = cut.copy(); small.thumbnail((100000, 420) if cut.width >= cut.height else (420, 100000), Image.LANCZOS)
-    s3.put_object(Bucket=vm.BUCKET, Key=f"sp-archive/o/{key}.jpg", Body=data, ContentType="image/jpeg", CacheControl="public, max-age=31536000, immutable")
-    row.update(box=box, fw=big.width, fh=big.height, tw=small.width, th=small.height, fb=put(f"sp-archive/f/{key}.webp", big, 84), tb=put(f"sp-archive/t/{key}.webp", small, 74), **look(cut))
+    if keep: s3.put_object(Bucket=vm.BUCKET, Key=f"sp-archive/o/{key}.jpg", Body=data, ContentType="image/jpeg", CacheControl="public, max-age=31536000, immutable")
+    row.update(box=box, fw=big.width, fh=big.height, tw=small.width, th=small.height, fb=put(f"sp-archive/full/{key}.webp", big, 84), tb=put(f"sp-archive/small/{key}.webp", small, 74), **look(cut))
 
 
 def push(tag):
     print(f"сохраняю {tag}", flush=True)
-    os.system(f"cd {OUT} && (test -d .git || git init -q) && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm 'Фотоархив: {tag} [skip ci]' ; git push -qf \"https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY\" HEAD:refs/heads/foto-data")
+    os.system(f"cd {OUT} && (test -d .git || git init -q) && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm 'Фотоархив: {tag} [skip ci]' ; git push -qf \"https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY\" HEAD:refs/heads/{os.environ.get('DATA_BRANCH', 'foto-data')}")
 
 
 def pull(limit):
@@ -170,8 +171,88 @@ def pull(limit):
     save(); print(f"::notice::в хранилище {len(done)} из {len(rows)}", flush=True)
 
 
+CUT = 2  # версия обрезки: новая меняет ключи, старые копии у браузеров не мешают
+
+
+def cut_one(r):
+    s3 = vm.s3()
+    try: d = s3.get_object(Bucket=vm.BUCKET, Key=f"sp-archive/o/{r['key']}.jpg")["Body"].read(); make(r, d, s3, False); r["cut"] = CUT; return r
+    except Exception as e: print("::warning::", r["key"], type(e).__name__, str(e)[:160], flush=True); return None
+
+
+GOOD = {  # кто снял, лицензия, место, дата: только то, что стоит на странице самого файла
+    "Swami Prabhupada.jpg": 0, "Satsvarupa-das-goswami-ACBSP.jpg": 0, "Ginsberg Prabhupada Ohio State University 1969.jpg": 0,
+    "Prabhupada's arrival in San Francisco, January 17, 1967.jpg": 0, "Prabhupada's arrival in San Francisco 1967.jpg": 0, "Prabhupada Germany Studio.jpg": 0,
+    "Prabhupada and the devotees outside Schloss Rettershof, Frankfurt.jpg": 0, "Prabhupada on a morning walk with Baron von Durkheim in Frankfurt.jpg": 0,
+    "Prabhupada singing (Germany 1974).jpg": 0, "Prabhupada with danda (Germany 1974).jpg": 0, "Prabhupada on a morning walk in Germany 1974.jpg": 0,
+    "Prabhupada on a morning walk with Father Emmanuel Jungclaussen.jpg": 0, "Prabhupada in Moscow 1971.tif": 0, "Bhaktivedanta Swami with Jagannath in Golden Gate Park, February 1967.jpg": 0,
+    "Malati Dasi with Bhaktivedanta Swami in Vrindavan 1975.jpg": 0, "A. C. Bhaktivedanta Swami Prabhupada and Kirtanananda Swami.jpg": 0,
+}
+
+
+def free():
+    """Викисклад: снимки из списка GOOD, вся съёмка Колумбуса и Схипхола; заодно список категорий, где лежат его фото, чтобы ничего не пропустить."""
+    import re
+    from PIL import Image
+    Image.MAX_IMAGE_PIXELS = None; s3 = vm.s3(); names = ["File:" + n for n in GOOD]; cats, more = set(), set()
+    for i in range(0, len(names), 40):
+        for p in (api("commons.wikimedia.org", action="query", titles="|".join(names[i:i + 40]), prop="categories", cllimit=500).get("query") or {}).get("pages", []): cats |= {c["title"] for c in p.get("categories", [])}
+    cats = {c for c in cats if re.search("prabhup|bhaktived|hare krishna|iskcon", c, re.I)}; print(cats, flush=True)
+    for c in list(cats):
+        for j in every("commons.wikimedia.org", action="query", list="categorymembers", cmtitle=c, cmlimit=500, cmtype="file"): more |= {m["title"] for m in j["query"]["categorymembers"]}
+    for w in ("Swami Bhaktivedanta and Allen Ginsberg DPLA", "Leider van Hare Krishna beweging op Schiphol"):
+        for j in every("commons.wikimedia.org", action="query", list="search", srsearch=w, srnamespace=6, srlimit=100):
+            names += [m["title"] for m in j["query"]["search"] if "DPLA" in m["title"] and "Bhaktivedanta" in m["title"] or "Schiphol" in m["title"] and "Krishna" in m["title"]]
+    names = list(dict.fromkeys(names)); out = []
+    for i in range(0, len(names), 40):
+        j = api("commons.wikimedia.org", action="query", titles="|".join(names[i:i + 40]), prop="imageinfo", iiprop="url|size|sha1|mime|extmetadata", iiurlwidth=2560)
+        for p in (j.get("query") or {}).get("pages", []):
+            ii = (p.get("imageinfo") or [None])[0]
+            if not ii: print("::warning::нет файла", p.get("title"), flush=True); continue
+            m = {k: re.sub(r"\s+", " ", re.sub("<[^>]+>", "", str((ii.get("extmetadata") or {}).get(k, {}).get("value", "")))).strip()[:500] for k in ("DateTimeOriginal", "Artist", "LicenseShortName", "LicenseUrl", "ImageDescription", "Credit")}
+            n = p["title"][5:]; r = {"file": n, "key": "free-" + hashlib.sha1(n.encode()).hexdigest()[:8], "page": ii.get("descriptionurl"), "w": ii["width"], "h": ii["height"], "sha": ii["sha1"], **m}
+            url = ii["thumburl"] if ii["mime"] == "image/tiff" or ii["width"] > 6000 else ii["url"]; d = get(url); time.sleep(1.2)
+            if not d: print("::warning::не скачан", n, flush=True); continue
+            make(r, d, s3); r["cut"] = CUT; out.append(r)
+    (OUT / "free.json").write_text(json.dumps(out, ensure_ascii=False, indent=0)); (OUT / "free-more.json").write_text(json.dumps(sorted(more - set(names)), ensure_ascii=False, indent=0)); print("свободных", len(out), "ещё в категориях", len(more), flush=True)
+
+
+def cut():
+    """Подлинники из хранилища: снова рамка, оба размера и приметы. Новое добавляется к уже сделанному."""
+    s3 = vm.s3(); body = lambda k: json.loads(s3.get_object(Bucket=vm.BUCKET, Key=k)["Body"].read())
+    try: done = {r["key"]: r for r in body("sp-archive/cut.json") if r.get("cut") == CUT}
+    except Exception: done = {}
+    rows = [r for r in body("sp-archive/index.json") if r["key"] not in done]; t0 = time.time(); print("обрезать", len(rows), "готово", len(done), flush=True)
+    with cf.ProcessPoolExecutor(os.cpu_count() * 2) as ex:
+        for n, r in enumerate(ex.map(cut_one, rows, chunksize=8), 1):
+            if r: done[r["key"]] = r
+            if n % 500 == 0: print(n, f"{n / (time.time() - t0):.0f}/с", flush=True)
+    b = json.dumps(sorted(done.values(), key=lambda r: r["key"]), ensure_ascii=False, separators=(",", ":"))
+    s3.put_object(Bucket=vm.BUCKET, Key="sp-archive/cut.json", Body=b.encode(), ContentType="application/json"); (OUT / "cut.json").write_text(b); print(f"::notice::готово {len(done)}", flush=True)
+
+
+def sheet():
+    """Листы для глаз: какие ключи и сколько в ряд, говорит sheets.json в ветке. Лежат в хранилище, в код не идут."""
+    from PIL import Image, ImageDraw
+    s3 = vm.s3()
+    for name, keys in json.loads((Path(__file__).parent / "sp_photos.sheets.json").read_text()).items():
+        n, W = 10, 150; im = Image.new("RGB", (n * W, -(-len(keys) // n) * (W + 14)), "black"); dr = ImageDraw.Draw(im)
+
+        def one(k):
+            try: return k, Image.open(io.BytesIO(s3.get_object(Bucket=vm.BUCKET, Key=f"sp-archive/small/{k}.webp")["Body"].read())).convert("RGB")
+            except Exception: return k, None
+        with cf.ThreadPoolExecutor(12) as ex:
+            for i, (k, p) in enumerate(ex.map(one, keys)):
+                x, y = i % n * W, i // n * (W + 14)
+                if p: p.thumbnail((W - 4, W - 2)); im.paste(p, (x, y))
+                dr.text((x + 2, y + W), k, fill="white")
+        b = io.BytesIO(); im.save(b, "JPEG", quality=80); s3.put_object(Bucket=vm.BUCKET, Key=f"sp-archive/sheet/{name}.jpg", Body=b.getvalue(), ContentType="image/jpeg"); print(name, len(keys), flush=True)
+
+
 if __name__ == "__main__":
     mode = sys.argv[1]
     if mode == "index":
         (OUT / "vani.json").write_text(json.dumps(vani(), ensure_ascii=False)); (OUT / "commons.json").write_text(json.dumps(commons(), ensure_ascii=False, indent=0)); push("списки")
+    elif mode in ("cut", "sheet", "free"): globals()[mode]()
+    elif mode == "push": push(sys.argv[2])
     else: pull(int(sys.argv[2]) if len(sys.argv) > 2 else 0)
