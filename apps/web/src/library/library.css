@@ -171,6 +171,10 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
   :root[data-theme='dark'] .lib-pane .bk[data-reader-layer] > :is(header, .bk-body),
   :root[data-theme='dark'] .lib-main > .bk[data-reader-layer] ~ .lib-end { visibility: hidden; }
   :root[data-theme='dark'] .lib-pane .rd-page > :is(header, nav) button { min-width: 44px; min-height: 44px; flex-shrink: 0; }
+  /* Между 44px целью и заголовком — 8px: четыре в главе и один в стихе
+     уже даёт gap шапки. Остальное — отступ только блока названия. */
+  :root[data-theme='dark'] .lib-pane .rd-chapter > header > button:first-child + div { padding-inline-start: 4px !important; }
+  :root[data-theme='dark'] .lib-pane .rd-verse > header > button:first-child + div { padding-inline-start: 7px !important; }
 }
 @media screen and (width < 1069px) {
   :root[data-theme='dark'] .lib-pane .bk[data-reader-layer='verse'] > .rd-chapter { visibility: hidden; }
