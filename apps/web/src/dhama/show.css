@@ -1155,3 +1155,27 @@
 /* Голос писания: системный шрифт Apple с засечками (New York), где его нет — Georgia. Знаки санскрита проверены на macOS: r, s, t с точкой, долгие гласные, кириллица с диакритикой. */
 .mds { --font-scripture: ui-serif, Georgia, "Gentium Book Plus", "Times New Roman", serif; }
 .mds [style*="Georgia"] { font-family: var(--font-scripture) !important; }
+
+/* Лиана на странице ступеней: исходный лист, одна картина рядом с рассказом, без остановок прокрутки. */
+.lv-journey { margin-top: 56px; }
+.lv-road .lv-journey > ol { margin-top: 0; min-width: 0; }
+.lv-creeper { position: sticky; top: calc(var(--bar) + env(safe-area-inset-top, 0px)); z-index: 1; display: grid; place-items: center; padding: 12px 0; background: var(--color-bg); pointer-events: none; }
+.lv-creeper-motion, .lv-creeper-still { position: relative; aspect-ratio: 896 / 1056; width: min(100%, 180px, 23svh); overflow: hidden; border-radius: var(--radius); }
+.lv-creeper-cell { position: absolute; inset: 0; background-size: 400% 400%; background-repeat: no-repeat; }
+.lv-creeper-next { animation: lv-creeper-in 0.24s var(--mds-ease) both; }
+@keyframes lv-creeper-in { from { opacity: 0; } to { opacity: 1; } }
+.lv-creeper-still { display: none; }
+.lv-journey .lv-row, .lv-journey .lv-row a { scroll-margin-top: calc(var(--bar) + 28svh + env(safe-area-inset-top, 0px)); }
+@media (min-width: 1069px) {
+  .lv-journey { margin-top: 72px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: clamp(36px, 6vw, 96px); }
+  .lv-creeper-motion, .lv-creeper-still { width: min(100%, 390px, 60svh); }
+  .lv-journey .lv-row { display: block; }
+  .lv-journey .lv-row > div + div { margin-top: 18px; }
+  .lv-journey .lv-row, .lv-journey .lv-row a { scroll-margin-top: calc(var(--bar) + env(safe-area-inset-top, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lv-creeper { position: static; }
+  .lv-creeper-motion { display: none; }
+  .lv-creeper-still { display: block; }
+  .lv-journey .lv-row, .lv-journey .lv-row a { scroll-margin-top: calc(var(--bar) + env(safe-area-inset-top, 0px)); }
+}
