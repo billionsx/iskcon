@@ -9,6 +9,8 @@ import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { articles, notePage } from "../editorial/notes";
 import { authorPage } from "./author";
+import { sClassPage } from "./s-class";
+import { tonguesOf } from "../langs";
 import { set } from "../persons/kit";
 import { ORIGIN } from "../../routes";
 import { LANG_LIST, at as siteAt, indic, langsOf, type Lang } from "../langs";
@@ -155,6 +157,8 @@ export function build(root: string, out: string | null, files: string): string[]
   const profileCss = named("author", "css", [text("../standard.css"), text("../menu/menu.css"), text("author.css")].join("\n"));
   const profileJs = named("author", "js", text("../menu/menu.client.js").replace(/^export /gm, "") + "\n" + text("author.client.js"));
   const made: string[] = [];
+  const classCss = named("s-class", "css", ["../standard.css","../menu/menu.css","author.css","s-class.css"].map(text).join("\n"));
+  for (const l of tonguesOf("s-class")) made.push(put(`book-pages/${l}-s-class.html`, sClassPage(l, classCss, profileJs)));
   articles.forEach((a,i) => made.push(put("book-pages/notes/" + a.slug + ".html", notePage(a, i, profileCss, profileJs))));
   for (const l of OPEN) {
     const b = books[l], dir = l === "ru" ? files : join(files, l), { pages } = read<{ pages: number }>(join(dir, "files.json"));

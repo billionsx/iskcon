@@ -52,7 +52,7 @@ export interface SitePage {
 }
 /** Все ступени от шраддхи до махабхавы на своей странице (levels.tsx; слово владельца 31.12.2026). Короткий адрес /mahabhava занят: он открывает главную. */
 export const LEVELS = "what-is-mahabhava";
-/** Хронология Парампары со всеми источниками (chrono/): единственная страница, открытая сразу на 14 вариантах языков. */
+/** Хронология Парампары со всеми источниками (chrono/): страница, открытая сразу на 14 вариантах языков. */
 export const CHRONO = "parampara-chronology";
 export const SITE_PAGES: readonly SitePage[] = [
   { slug: LEVELS, under: "dhama", name: ["What mahābhāva is", "Что такое махабхава"], near: ["now", "home"], spa: true },
@@ -67,6 +67,7 @@ export const SITE_PAGES: readonly SitePage[] = [
   { slug: "dasa", under: "unprecedented", name: ["dāsa", "dāsa"], near: ["books"] },
   { slug: "disciples", under: "lineage", name: ["Disciples of Śrīla Prabhupāda", "Ученики Шрилы Прабхупады"] },
   { slug: "praudha-maya", under: "here", name: ["Prauḍhā Māyā Devī and Vṛddha Śiva", "Праудха Майя Деви и Вриддха Шива"], near: ["now", "unprecedented"] },
+  { slug: "s-class", under: "books", name: ["To Heaven in an S-Class", "В рай на S-class’e"], near: ["unprecedented"] },
   { slug: "gauranga-book", under: "books", name: ["GAURANGA! The book", "Книга GAURANGA!"], near: ["dhama", "home"] },
   { slug: "gauranga-book/read", under: "books", name: ["Read GAURANGA!", "Читать GAURANGA!"], minor: true },
   { slug: "prabhupada-books/search", under: "books", name: ["Search the books", "Поиск по книгам"], minor: true },

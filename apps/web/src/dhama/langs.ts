@@ -94,7 +94,7 @@ export const MORE: Record<MoreLang, Tongue> = {
 export const isMore = (l: string): l is MoreLang => l in MORE;
 export const tongueOf = (l: AnyLang): Tongue => (isMore(l) ? MORE[l] : LANGS[l]);
 export const ALL_LANGS: readonly AnyLang[] = [...LANG_LIST, ...(Object.keys(MORE) as MoreLang[])];
-const EARLY: readonly string[] = ["parampara-chronology"];
+const EARLY: readonly string[] = ["parampara-chronology", "s-class"];
 /** Индийское письмо: своя высота строки, без разрядки и курсива (menu/tongues.css), без склеек русского и английского набора (type.ts). */
 export const indic = (l: AnyLang): boolean => l === "hi" || l === "bn";
 

@@ -47,6 +47,7 @@ function subject(path: string, l: Lang, s: Seen): Ld | null {
   }
   if (path === join(l, "/dasa")) return { "@type": "Person", name: "dāsa", url: abs(path), description: s.about };
   if (path.startsWith(join(l, "/dasa/")) && bookAt(path)?.page) return { "@type": "Article", author: person("dāsa"), url: abs(path), description: s.about };
+  if (path === join(l, "/s-class")) return { "@type": "Book", name: "В рай на S-class’e", inLanguage: "ru", datePublished: "2016", isbn: "978-5-906871-32-9", image: s.image, url: abs(path), author: [person("Олег Калашников"), person("Евгений Иванов")], publisher: { "@type": "Organization", name: "Перо" } };
   const book = bookAt(path); if (book?.page) {
     const at = canonicalUrl(`${bookFiles(book.lang!)}/GAURANGA`);
     return { "@type": "Book", "@id": abs(join(l, "/gauranga-book")) + "#book", name: BOOK_NAME[book.lang!], author: person("dāsa"), inLanguage: LANGS[l].tag, bookFormat: "https://schema.org/EBook", isAccessibleForFree: true, image: s.image, url: abs(join(l, "/gauranga-book")), encoding: [["epub", "application/epub+zip"], ["pdf", "application/pdf"]].map(([x, t]) => ({ "@type": "MediaObject", contentUrl: `${at}.${x}`, encodingFormat: t })) };
