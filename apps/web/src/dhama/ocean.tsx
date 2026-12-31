@@ -6,6 +6,7 @@
  * высоты, а беспрецедентная выходит за края экрана и не опускается: она идёт сейчас. Вода и волна сняты заранее с настоящим светом
  * (worlds/ocean-*.webp и ленты reels), видеопроцессор раскрывает нужный кадр. Полный список из «Введения» открывается касанием.
  */
+import { bye } from "./bye";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Canvas, Pin, calm, progress, type Draw } from "./stage";
 import { REELS } from "./tape";
@@ -15,7 +16,6 @@ import { mind } from "./dasa";
 import { t } from "./lang";
 import { turns } from "./turns";
 import { linkYears, yearsOf } from "./years";
-import { SCRIPTURE_VOICE } from "../ui/voice";
 import calmSea from "./worlds/ocean-calm-m.webp";
 import waveSea from "./worlds/ocean-wave-m.webp";
 import greatSea from "./worlds/ocean-tsu-m.webp";
@@ -41,7 +41,6 @@ import planetLoopD from "./reels/planetloop-d.mp4";
 import twinM from "./reels/twin-m.mp4";
 import twinD from "./reels/twin-d.mp4";
 
-const VERSE = { ...SCRIPTURE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
 type Said = { text: string; key?: string; sign?: string; note?: string; own?: boolean };
 /** len — сколько экранов прокрутки живёт кадр; wave — с этого кадра поднимается волна такой формы, hold — стоит дальше, пусто — вода спокойна. */
 export interface Beat extends Partial<Said> { len: number; roll?: string[]; label?: string; names?: string[]; honor?: string; after?: string; wave?: 0 | 1 | 2 | "swell" | "beyond"; hold?: boolean }
@@ -167,9 +166,9 @@ export function Ocean({ s, lit, source }: { s: Tide; lit: (x: string, key?: stri
             {b.label && <span className="mds-gold">{typo(b.label)}</span>}
             {b.honor && <small>{typo(b.honor)}</small>}
             {b.roll && <ol>{b.roll.map((x, j) => <li key={j} data-roll className={x.length > 27 ? "long" : x.length > 20 ? "mid" : undefined}><span>{typo(x)}<Years x={x} /></span></li>)}</ol>}
-            {b.names && <ul className={b.names.length > 4 ? "many" : b.names.length > 1 ? "few" : b.names[0].length > 24 ? "full" : undefined}>{b.names.map((x, j) => <li key={j}><span>{typo(x)}</span><Years x={x} /></li>)}</ul>}
+            {b.names && <ul className={b.names.length > 4 ? "many" : b.names.length > 1 ? "few" : b.names[0].length > 24 ? "full" : undefined}>{b.names.map((x, j) => <li key={j}><span>{b.names!.length > 4 ? typo(x).replace(/\u00a0/g, " ") : typo(x)}</span><Years x={x} /></li>)}</ul>}
             {b.after && <small>{typo(b.after)}</small>}
-            {b.text && (b.own ? <p>{mind(own(b.text))}</p> : <figure><blockquote className={b.text.length > 210 ? "long" : undefined} style={VERSE}>{lit(typo(b.text), hotIn(typo(b.text), b.key))}</blockquote>{b.sign && source(b.sign)}{b.note && <small>{typo(own(b.note))}</small>}</figure>)}
+            {b.text && (b.own ? <p>{mind(own(b.text))}</p> : <figure><blockquote className={b.text.length > 210 ? "long" : undefined}>{lit(typo(b.text), hotIn(typo(b.text), b.key))}</blockquote>{b.sign && source(b.sign)}{b.note && <small>{typo(own(b.note))}</small>}</figure>)}
           </div>
         ))}
       </div>
@@ -186,8 +185,8 @@ const Years = ({ x }: { x: string }) => { const y = yearsOf(x); return y ? <smal
 function Whole({ s, source, onClose }: { s: Tide["whole"]; source: (x: string) => ReactNode; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null); useEffect(() => { const d = ref.current; if (d && !d.open) d.showModal(); return () => d?.close(); }, []);
   return (
-    <dialog ref={ref} className="mds-sheet" aria-label={typo(s.title)} onClose={onClose} onClick={(e: { target: unknown }) => { if (e.target === ref.current) ref.current?.close(); }}>
-      <div><header><h2>{typo(s.title)}</h2><button type="button" aria-label={t("Закрыть")} onClick={() => ref.current?.close()}><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button></header>
+    <dialog ref={ref} className="mds-sheet" aria-label={typo(s.title)} onClose={onClose} onClick={(e: { target: unknown }) => { if (e.target === ref.current) bye(ref.current); }} onCancel={(e: { preventDefault: () => void }) => { e.preventDefault(); bye(ref.current); }}>
+      <div><header><h2>{typo(s.title)}</h2><button type="button" aria-label={t("Закрыть")} onClick={() => bye(ref.current)}><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button></header>
         <ol>{s.names.map((x, k) => { const m = x.match(/^(.+?) (\(.+\))$/); return <li key={k}><i>{k + 1}</i><div>{s.marks[k] && <small className="mds-gold">{typo(s.marks[k])}</small>}<b>{typo(m ? m[1] : x)}</b>{m && <span>{typo(m[2])}</span>}{linkYears(k, s.full?.[k]).map(([a, y], j) => <span key={j}>{a && typo(a)}{y && <em>{y}</em>}</span>)}</div></li>; })}</ol>
         {source(s.sign)}</div>
     </dialog>

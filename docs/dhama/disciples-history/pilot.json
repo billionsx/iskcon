@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "stage": "reviewed-public",
+  "stage": "research-not-public",
   "sources": {
     "sp-iskcon": {
       "title": "ISKCON: Srila Prabhupada",
@@ -361,8 +361,7 @@
         "existingId": "sridhara"
       },
       "profile": {
-        "status": "ready",
-        "route": "/disciples/bhakti-rakshak-sridhar"
+        "status": "research"
       },
       "events": [
         {
@@ -569,8 +568,7 @@
         "sannyasaName": "Bhakti Cāru Svāmī"
       },
       "profile": {
-        "status": "ready",
-        "route": "/disciples/bhakti-charu-swami"
+        "status": "research"
       },
       "events": [
         {
@@ -4626,8 +4624,7 @@
         "existingId": "madhava"
       },
       "profile": {
-        "status": "ready",
-        "route": "/disciples/bhakti-dayita-madhava"
+        "status": "research"
       },
       "events": [
         {

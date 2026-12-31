@@ -1,7 +1,7 @@
 /**
  * Ученики Шрилы Прабхупады: одна страница на всех языках сайта. Слово владельца 30.12.2026: «Сделай страницу учеников».
  * Все данные в одном файле disciples.json: место, имя на двух языках, дата первого посвящения той точности, какая известна (год, месяц, день), второе
- * посвящение и санньяса. Обновился список — меняется только он. Мирских имён и закрытых сведений в публичной хронологии нет. По слову владельца 30.12.2026 добавлены только подтверждённые публичные исторические этапы из отдельного реестра; исходный список сохраняется.
+ * посвящение и санньяса. Обновился список — меняется только он. Мирских имён и всего личного в нём нет и быть не может: проверка ниже.
  * Хинди и бенгали: имя переводится письмом из латиницы само (../translit.ts); имя без диакритики сначала дополняет marks.json.
  * Слова Шрилы Прабхупады — words.json, надписи — ui.json, разметка списка — view.ts (та же в браузере), поведение — client.js.
  * Зовётся из vite.config.ts при каждой сборке. Отдельно: bun apps/web/src/dhama/disciples/build.ts <папка>
@@ -17,8 +17,6 @@ import { LANGS, at as siteAt, cited, langsOf, type Lang } from "../langs";
 import { native } from "../translit";
 import marks from "./marks.json";
 import { makeView } from "./view";
-import { historyLabels, spHistory } from "./history";
-import { profiles, profilePage } from "./profile";
 
 type Words = Record<Lang, string>;
 interface More { day?: 1; q?: 1; b?: string; l?: string; s2?: [string, string]; s3?: [string, string, string, string] }
@@ -53,8 +51,7 @@ const pack = (d: Data, l: Lang, u: (k: string) => string) => {
   const ru = l === "ru", k = ru ? 1 : 0, name = (en: string, r: string) => (ru ? r : l === "en" ? en : own(en, l)), END: Record<string, number> = { "": 0, m: 1, f: 2, d: 3 };
   const p = d.people.map(([en, rus, end, date, place, x]) => { const y: More = { ...x }; delete y.b; if (x.s3) y.s3 = [x.s3[0], x.s3[1], name(x.s3[2], x.s3[3]), x.s3[3 - k]]; return [name(en, rus), END[end], date, place, y, [ru ? en : l === "en" ? rus : en, x.b].filter(Boolean).join(" ")]; });
   const w = Object.fromEntries(["undated", "noMonth", "noPlace", "unsure", "found", "none", "more", "first", "second", "sannyasa", "place", "dayKnown", "monthKnown", "yearKnown", "letter", "before", "noDate", "next"].map((x) => [x, u(x)]));
-  const history = Object.fromEntries(d.people.flatMap((row, i) => { const h = spHistory(row, l); return h ? [[i, h]] : []; }));
-  return { l, w, history, historyWords: historyLabels(l), at: d.places.map((x) => x[COL[l]]), at2: d.places.map((x) => x[ru || l !== "en" ? 0 : 1]), p };
+  return { l, w, at: d.places.map((x) => x[COL[l]]), at2: d.places.map((x) => x[ru || l !== "en" ? 0 : 1]), p };
 };
 
 const quote = (w: Word, l: Lang) => {
@@ -95,7 +92,7 @@ ${quote(words[0], l)}
 <div id="words">${words.slice(1).map((w) => quote(w, l)).join("\n")}</div>
 </main>
 <div id="rail" data-mode="y"><div class="r-y">${years.filter((y) => y > "1965").map((y) => `<button type="button" data-y="${y}"${y === "1966" ? ' aria-current="true"' : ""}>${y}</button>`).join("")}</div><div class="r-p">${places.slice(0, 24).map(([k]) => `<button type="button" data-p="${k}">${esc(d.places[k][COL[l]])}</button>`).join("")}</div></div>
-<dialog id="who" aria-labelledby="who-name"><header class="who-bar"><h2 id="who-name"></h2><button type="button" class="x" aria-label="${a("close")}">${CROSS}</button></header><div id="who-in"></div></dialog>
+<dialog id="who" tabindex="-1" autofocus aria-labelledby="who-name"><button type="button" class="x" aria-label="${a("close")}">${CROSS}</button><div id="who-in"></div></dialog>
 ${nextBar(menu)}${footBar(menu, notes)}
 <script src="${js}" defer></script>
 </body>
@@ -108,13 +105,9 @@ export function build(root: string, out: string | null): string[] {
   if (bad.length) throw new Error(`Страница учеников не собрана:\n  ${bad.slice(0, 40).join("\n  ")}`);
   if (!out) return [];
   const put = (f: string, s: string) => { const to = join(out, f); mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, s); return "/" + f; };
-  const text = (f: string) => readFileSync(join(root, f), "utf8"), named = (n: string, ext: string, s: string) => put(`assets/${n}-${createHash("sha256").update(s).digest("hex").slice(0, 10)}.${ext}`, s), bare = (f: string) => text(f).replace(/^export /gm, "").replace(/^import \{ renderHistory \} from "\.\/history-view";\n/m, "");
-  const ease = /--ease-ios:\s*[^;]+;/.exec(text("../../ui/globals.css"))?.[0];
-  if (!ease) throw Error("Ученики: потерян системный токен --ease-ios");
-  const css = named("disciples", "css", text("../standard.css") + "\n:root{" + ease + "}\n" + text("../menu/menu.css") + "\n" + text("disciples.css")), js = named("disciples", "js", bare("../menu/menu.client.js") + "\n" + bare("history-view.ts") + "\n" + bare("view.ts") + "\n" + text("client.js"));
-  const list = ALL.map((l) => put(`disciples-pages/${l}.html`, page(d, l, ui, words, css, js, named(`disciples-${l}`, "json", JSON.stringify(pack(d, l, (k) => ui[k][l]))))));
-  const profileJs=named("disciple-profile","js",bare("../menu/menu.client.js")+"\n"+text("profile.client.js"));
-  return list.concat(profiles.flatMap(p=>langsOf(p.slug).map(l=>put(`disciples-pages/${p.id}/${l}.html`,profilePage(p,l,css,profileJs)))));
+  const text = (f: string) => readFileSync(join(root, f), "utf8"), named = (n: string, ext: string, s: string) => put(`assets/${n}-${createHash("sha256").update(s).digest("hex").slice(0, 10)}.${ext}`, s), bare = (f: string) => text(f).replace(/^export /gm, "");
+  const css = named("disciples", "css", text("../standard.css") + "\n" + text("../menu/menu.css") + "\n" + text("disciples.css")), js = named("disciples", "js", bare("../menu/menu.client.js") + "\n" + bare("view.ts") + "\n" + text("client.js"));
+  return ALL.map((l) => put(`disciples-pages/${l}.html`, page(d, l, ui, words, css, js, named(`disciples-${l}`, "json", JSON.stringify(pack(d, l, (k) => ui[k][l]))))));
 }
 
 if ((import.meta as unknown as { main?: boolean }).main) {

@@ -13,7 +13,7 @@ import { darshanApi, DARSHAN_RE, NON_DARSHAN_RE } from "./src/darshan/server";
  * хотя книга по ЗКН-Н023b живёт В КОРНЕ (`/brahma-samhita`). Ссылка была МЁРТВАЯ —
  * ровно та поломка, ради которой Н020 и написан: адрес переехал, писатель остался. */
 import { ORIGIN, ROUTES, url, SITE_HOST, MAIL_HOST, API_ORIGIN, isServiceHost } from "./src/routes";
-import { DHAMA_NAME, DHAMA_PARTS, HOME_CARD, MOVEMENT_SAY, dhamaPage, isHome, pageTitle } from "./src/dhama/pages";
+import { HOME_CARD, dhamaPage, isHome, pageTitle, sayOf } from "./src/dhama/pages";
 import { LANGS, at, indic, isOpen, langAt, say, twins } from "./src/dhama/langs";
 import { readingApi } from "./src/reading/server";
 import { downloaderApi } from "./src/downloader/server";
@@ -36,13 +36,14 @@ import { EmailMessage } from "cloudflare:email";
 import { createMimeMessage } from "mimetext/browser";
 import { personaAt } from "./src/dhama/persons/address";
 import { HEADS } from "./src/dhama/persons/heads";
-import { bookAt, BOOK_FILE, BOOK_NAME } from "./src/dhama/book/address";
+import { sClassAt, bookAt, BOOK_FILE, BOOK_NAME } from "./src/dhama/book/address";
 import { disciplesAt } from "./src/dhama/disciples/address";
+import { chronoAt } from "./src/dhama/chrono/address";
 import { libraryAt, libraryKey, libraryPdf, shelfAt } from "./src/library/server";
 import { HINT, isOpen as inSearch, pack, robots } from "./src/seo/policy";
 import { ldTag } from "./src/seo/dress";
 import { fillLibrary, lead } from "./src/library/seo";
-import { pre, shareOf, early, wordsAt } from "./src/seo/pre";
+import { pre, first, firstAt, shareOf, early, wordsAt } from "./src/seo/pre";
 import { sitemapAt } from "./src/seo/sitemap";
 import { fill as fillWork, firstWords, textHtml, worksAt, type Text as WorkText } from "./src/library/acharya/works";
 
@@ -630,12 +631,12 @@ function ogFor(url: URL): OG {
     const title = place ? bookShareTitle(b).replace(". " + OG_BRAND, `${sep}${place}. ${OG_BRAND}`) : bookShareTitle(b);
     return { title, description: b.description, image: origin + bookShareImage(b), url: pageUrl };
   }
-  // Презентация Mahābhāva Dhāma: главная (и прежний адрес /mahabhava), семь частей и /movement. Язык берётся из адреса, страницы на других языках — src/dhama/langs.ts.
+  // Презентация Mahābhāva Dhāma: главная (и прежний адрес /mahabhava), семь частей, /what-is-mahabhava и /movement. Язык берётся из адреса, страницы на других языках — src/dhama/langs.ts.
   const path = segs[0] === "mahabhava" && segs.length === 1 ? "/" : "/" + segs.join("/"), part = isHome(path) ? { slug: "", lang: langAt(path)[0] } : dhamaPage(path);
   if (part) {
-    const l = part.lang, x = DHAMA_PARTS.find((y) => y.slug === part.slug), tongues = { url: origin + at(l, part.slug), locale: LANGS[l].og, lang: LANGS[l].tag, twins: twins(part.slug).map(([k, u]): [string, string] => [k, origin + u]) };
+    const l = part.lang, tongues = { url: origin + at(l, part.slug), locale: LANGS[l].og, lang: LANGS[l].tag, twins: twins(part.slug).map(([k, u]): [string, string] => [k, origin + u]) };
     if (!part.slug) return { title: pageTitle(l, ""), description: say(l, HOME_CARD.say), image: origin + shareOf(""), ...tongues };
-    return { title: pageTitle(l, part.slug), description: say(l, x ? x.say : MOVEMENT_SAY), image: origin + shareOf(part.slug), ...tongues };
+    return { title: pageTitle(l, part.slug), description: say(l, sayOf(part.slug)), image: origin + shareOf(part.slug), ...tongues };
   }
   const sec = segs[0] ? OG_SECTIONS["/" + segs[0]] : undefined;
   return {
@@ -1552,6 +1553,25 @@ async function kirtanManifest(env: Env, origin: string, albumId: string): Promis
   const artist = kirtanArtistBySlug(album.artist)?.name ?? "";
   const tracks = await kirtanTracks(album.archive, origin, artist, album.title);
   return json({ book: albumId, kind: "kirtan", modes: { plain: { identifier: album.archive, tracks } } });
+}
+
+// Один согласованный PDF, не весь каталог документов R2.
+const editionKey = "books/s-class/ru-2016.pdf";
+const jacketKey = "books/s-class/cover-2016.jpg";
+async function editionPage(page: Response, env: Env) {
+  const present = async (key: string, size: number) =>
+    (await env.MEDIA?.head(key).catch(() => null))?.size === size;
+  const [pdf, cover] = await Promise.all([present(editionKey, 5293508), present(jacketKey, 252251)]);
+  if (pdf && cover) return page;
+  const view = new HTMLRewriter();
+  if (!pdf) view.on("main.edition a.open", { element(el) { el.remove(); } });
+  if (!cover) {
+    view.on("main.edition img", { element(el) { el.remove(); } })
+      .on("main.edition .spread", { element(el) { el.setAttribute("class", "spread without-cover"); } })
+      .on('meta[property="og:image"]', { element(el) { el.setAttribute("content", url("/media/site/9f5feb0637d2f6c112c6.png")); } })
+      .on('meta[property="og:image:alt"]', { element(el) { el.remove(); } });
+  }
+  return view.transform(page);
 }
 
 // Файл из своего хранилища R2: /media/<ключ>. Range — чтобы видео и звук перематывались.
@@ -2721,6 +2741,16 @@ export default {
     const libKey = libraryKey(url.pathname);
     if (libKey !== undefined) return libKey ? serveMediaCached(request, env, ctx, libKey) : new Response("not found", { status: 404, headers: { "Cache-Control": "no-store" } });
 
+    if (url.pathname === "/media/" + editionKey) {
+      const file = await serveMedia(request, env, editionKey);
+      if (file.ok) {
+        file.headers.set("Content-Type", "application/pdf");
+        file.headers.set("Content-Disposition", 'inline; filename="S-class.pdf"');
+        file.headers.set("X-Content-Type-Options", "nosniff");
+        file.headers.set("Cache-Control", "no-cache");
+      }
+      return file;
+    }
     // ── Своё хранилище: /media/<папка>/<файл> → R2 ──
     const mediaM = url.pathname.match(/^\/media\/([a-z0-9][a-z0-9._-]*(?:\/[a-z0-9][a-z0-9._-]*)*\.(?:mp4|webm|mov|m4v|mp3|m4a|ogg|oga|aac|wav|flac|jpe?g|png|webp|avif|gif))$/i);
     if (mediaM) {
@@ -3944,7 +3974,8 @@ export default {
     }
 
     /* КНИГА dāsa «GAURANGA!» (src/dhama/book, 29.12.2026): страница книги, чтение и два файла для скачивания. */
-    const gb = bookAt(url.pathname);
+    const edition = sClassAt(url.pathname);
+    const gb = edition ?? bookAt(url.pathname);
     if (gb?.move) return Response.redirect(url.origin + gb.move + url.search, 301);
     const gbFile = BOOK_FILE.exec(url.pathname);
     if (gb?.page || gbFile) {
@@ -3955,12 +3986,13 @@ export default {
         if (gbFile) { out.headers.set("Content-Type", gbFile[2] === "epub" ? "application/epub+zip" : "application/pdf"); out.headers.set("Content-Disposition", `attachment; filename="GAURANGA.${gbFile[2]}"; filename*=UTF-8''${encodeURIComponent(`${BOOK_NAME[(gbFile[1] ?? "ru") as keyof typeof BOOK_NAME]}.${gbFile[2]}`)}`); }
         for (const k of ["Cache-Control", "CDN-Cache-Control", "Cloudflare-CDN-Cache-Control"]) out.headers.set(k, gb ? "no-store" : "no-cache");
         out.headers.set("X-Robots-Tag", NOINDEX); out.headers.set("Strict-Transport-Security", "max-age=31536000"); out.headers.set("X-Content-Type-Options", "nosniff"); out.headers.set("X-Frame-Options", "SAMEORIGIN"); out.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
-        return out;
+        return edition?.page && out.body ? editionPage(out, env) : out;
       }
     }
 
     /* УЧЕНИКИ ШРИЛЫ ПРАБХУПАДЫ (src/dhama/disciples): /disciples и /ru/disciples, готовая страница на языке адреса. */
-    const dl = disciplesAt(url.pathname);
+    /* ХРОНОЛОГИЯ ПАРАМПАРЫ (src/dhama/chrono): /parampara-chronology на 14 вариантах языков, так же готовой страницей. */
+    const dl = disciplesAt(url.pathname) ?? chronoAt(url.pathname);
     if (dl?.move) return Response.redirect(url.origin + dl.move + url.search, dl.temp ? 302 : 301);
     if (dl?.page) {
       const got = await env.ASSETS.fetch(new Request(url.origin + dl.page, { headers: request.headers }));
@@ -3989,7 +4021,7 @@ export default {
 
     const map = await sitemapAt(url.pathname, env.MEDIA); if (map) return map;   // robots.txt и карта сайта: src/seo/sitemap.ts
     /* Страницы, которой на хинди или бенгали ещё нет, человек не увидит пустой: открывается она же по-английски. */
-    const [tongue, there] = langAt(url.pathname); if (indic(tongue) && !isOpen(tongue, there)) return Response.redirect(url.origin + at("en", there) + url.search, 302);
+    const [tongue, there] = langAt(url.pathname); if (tongue !== "en" && tongue !== "ru" && !isOpen(tongue, there)) return Response.redirect(url.origin + at("en", there) + url.search, 302);
 
     if (/^\/en\/?$/.test(url.pathname)) return Response.redirect(url.origin + "/" + url.search, 301);   // английская страница стала главной (28.12.2026)
 
@@ -4016,10 +4048,10 @@ export default {
       const og = await ogForEntity(url, env, ogFor(url));
       /* Слова презентации для тех, кто скриптов не запускает: src/seo/pre.ts, собирает tools/seo/text.cjs. */
       const shown = inSearch(url.pathname) && !url.search.includes("pdf"), here = url.pathname === "/mahabhava" ? "/" : url.pathname, own = async (p: string) => { const r = await env.ASSETS.fetch(new Request(url.origin + p)).catch(() => null), t = r?.ok ? await r.text() : ""; return t.includes("<!doctype") ? "" : t; };
-      const [words, files] = shown ? await Promise.all([own(wordsAt(here)), own("/seo/files.json")]) : ["", ""];
+      const [words, files, top] = shown ? await Promise.all([own(wordsAt(here)), own("/seo/files.json"), own(firstAt(here))]) : ["", "", ""];
       const transformed = new HTMLRewriter()
-        .on("#root", { element(el: Element) { if (words) el.setInnerContent(pre(url.pathname, words), { html: true }); } })
-        .on("html", { element(el: Element) { if (og.lang) el.setAttribute("lang", og.lang); } })
+        .on("#root", { element(el: Element) { if (words) el.setInnerContent(pre(url.pathname, words), { html: true }); if (top) el.after(first(here, top), { html: true }); } })
+        .on("html", { element(el: Element) { if (og.lang) el.setAttribute("lang", og.lang); if (top) el.setAttribute("class", "first"); } })
         .on("title", new TitleRewriter(og.title))
         .on("head", new HeadInjector(ogTagsHtml(og) + early(here, words, files)))
         .transform(res);

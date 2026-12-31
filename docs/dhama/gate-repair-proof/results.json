@@ -1,0 +1,140 @@
+{
+  "browser": "WebKit desktop engine, adaptive viewports; not native iOS 27.3.1",
+  "results": [
+    {
+      "lang": "en",
+      "width": 390,
+      "home": true,
+      "back_forward": true,
+      "preserved_place": true,
+      "language_query": true,
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 820,
+      "home": true,
+      "back_forward": true,
+      "preserved_place": true,
+      "language_query": true,
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "home": true,
+      "back_forward": true,
+      "preserved_place": true,
+      "language_query": true,
+      "errors": []
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "home": true,
+      "back_forward": true,
+      "preserved_place": true,
+      "language_query": true,
+      "errors": []
+    },
+    {
+      "lang": "ru",
+      "width": 820,
+      "home": true,
+      "back_forward": true,
+      "preserved_place": true,
+      "language_query": true,
+      "errors": []
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "home": true,
+      "back_forward": true,
+      "preserved_place": true,
+      "language_query": true,
+      "errors": []
+    },
+    {
+      "lang": "hi",
+      "width": 390,
+      "home": true,
+      "back_forward": true,
+      "preserved_place": true,
+      "language_query": true,
+      "errors": []
+    },
+    {
+      "lang": "hi",
+      "width": 820,
+      "home": true,
+      "back_forward": true,
+      "preserved_place": true,
+      "language_query": true,
+      "errors": []
+    },
+    {
+      "lang": "hi",
+      "width": 1440,
+      "home": true,
+      "back_forward": true,
+      "preserved_place": true,
+      "language_query": true,
+      "errors": []
+    },
+    {
+      "lang": "bn",
+      "width": 390,
+      "home": true,
+      "back_forward": true,
+      "preserved_place": true,
+      "language_query": true,
+      "errors": []
+    },
+    {
+      "lang": "bn",
+      "width": 820,
+      "home": true,
+      "back_forward": true,
+      "preserved_place": true,
+      "language_query": true,
+      "errors": []
+    },
+    {
+      "lang": "bn",
+      "width": 1440,
+      "home": true,
+      "back_forward": true,
+      "preserved_place": true,
+      "language_query": true,
+      "errors": []
+    },
+    {
+      "dialog": "ru",
+      "width": 390,
+      "motion": "cubic-bezier(0.32, 0.72, 0, 1)",
+      "closed": true
+    },
+    {
+      "dialog": "ru",
+      "width": 820,
+      "motion": "cubic-bezier(0.32, 0.72, 0, 1)",
+      "closed": true
+    },
+    {
+      "dialog": "ru",
+      "width": 1440,
+      "motion": "cubic-bezier(0.32, 0.72, 0, 1)",
+      "closed": true
+    },
+    {
+      "book_share": "https://mahabhava.com/bhagavad-gita",
+      "qr_rendered": true
+    },
+    {
+      "diet_filter": "vegan and reset",
+      "selected": true
+    }
+  ],
+  "errors": []
+}

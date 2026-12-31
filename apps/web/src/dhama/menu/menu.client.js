@@ -11,13 +11,13 @@ export function wireMenu(root, hooks) {
   /* ── верхняя строка ── */
   let cur = -1, late = 0, full = false; const pace = (px) => gn.style.setProperty("--rate", `${Math.round(px / 2)}ms`);   // у Apple лист высотой 552 раскрывается за 276 мс, весь экран iPhone — за 422
   const panel = (k, by) => {   // лист под пунктом на Маке; лист части на iPhone и iPad
-    clearTimeout(late); if (k === cur) return; const first = cur < 0; items.forEach((x, j) => { x.classList.toggle("on", j === k); $(".gn-more", x).setAttribute("aria-expanded", String(j === k)); });
+    clearTimeout(late); if (k === cur) return; const first = cur < 0; items.forEach((x, j) => { x.classList.toggle("on", j === k); $(".gn-more", x).setAttribute("aria-expanded", String(j === k)); $(".gn-top", x).setAttribute("aria-expanded", String(j === k)); $(".gn-panel", x).inert = j !== k; });
     gn.toggleAttribute("data-swap", !first && k >= 0); gn.classList.toggle("was", k < 0 && full); cur = k; gn.classList.toggle("sub", !wide.matches && k >= 0);
     if (wide.matches) { gn.classList.toggle("open", k >= 0); const tall = k >= 0 ? $(".gn-panel", items[k]).offsetHeight : 0; if (tall) pace(tall + 44); sheet.style.height = tall ? `${tall}px` : ""; } else if (k >= 0) { $(".gn-panel", items[k]).scrollTop = 0; if (by === "key") $(".gn-back").focus(); }
   };
   const whole = (on1, focus) => { if (on1) pace(innerHeight); full = on1; gn.classList.remove("was"); gn.classList.toggle("open", on1); gn.classList.toggle("full", on1); burger.setAttribute("aria-expanded", String(on1)); burger.setAttribute("aria-label", burger.dataset[on1 ? "close" : "open"]); if (!on1) { panel(-1); direct = false; } hold(on1); if (on1) list.scrollTop = 0; if (focus) burger.focus(); };
-  const shut = (focus) => { if (full) whole(false, focus); else if (cur >= 0) { const b = $(".gn-more", items[cur]); panel(-1); if (focus) b.focus(); } };
-  on(burger, "click", () => whole(!full));
+  const shut = (focus) => { if (full) whole(false, focus); else if (cur >= 0) { const b = $(".gn-top", items[cur]); panel(-1); if (focus) b.focus(); } };
+  on(burger, "click", () => { whole(!full); if (full) $(".gn-top", items[0])?.focus({ preventScroll: true }); });
   /* знак языка в строке на iPhone и iPad: сразу лист языков на весь экран, шаг назад закрывает его */
   const world = $(".gn-lang"), last = items.length - 1; let direct = false; if (world) on(world, "click", () => { if (wide.matches) return; whole(true); panel(last, "key"); direct = true; });
   on($(".gn-back"), "click", () => { const k = cur; if (direct) { direct = false; whole(false); world.focus({ preventScroll: true }); return; } panel(-1); if (k >= 0) $(".gn-top", items[k]).focus({ preventScroll: true }); });
