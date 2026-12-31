@@ -261,3 +261,29 @@ dialog video { width: min(100vw, calc(88dvh * 16 / 9)); height: auto; aspect-rat
   .lf-months button { padding: 0 11px; }
   .lf-months { gap: 4px; margin-inline: 0; padding-inline: 0; flex-wrap: wrap; overflow: visible; justify-content: center; }
 }
+
+/* Фототека: естественный формат, подпись под снимком, отдельный просмотр. */
+.sp-photos { width:min(980px,87.5%);margin:var(--section) auto 0;scroll-margin-top:90px;text-align:center }
+.sp-photos [hidden] { display:none }
+.sp-photos .sp-enter,.sp-photos .sp-controls { margin-block:32px }
+.sp-controls,.sp-photos .sp-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px }
+.sp-controls :is(input,select) { min-width:0;min-height:48px;border:none;border-radius:var(--radius-s);background:var(--plate);color:var(--ink);padding-inline:16px;font:inherit }
+.sp-photos .sp-grid { margin-block:32px;row-gap:36px }
+.sp-grid button { width:100%;display:block;color:inherit;text-align:start }
+.sp-grid .sp-frame { display:grid;place-items:center;aspect-ratio:4/3 }
+.sp-grid .sp-frame img { height:100%;width:100%;object-fit:contain;min-height:0 }
+.sp-grid .sp-frame { grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) }
+.sp-grid .sp-note,.sp-view .sp-note { display:block;text-align:start;font-weight:600;font-size:var(--t-note);line-height:var(--l-note);font-family:var(--text);letter-spacing:var(--k-note);margin-top:16px;color:var(--ink-2);overflow-wrap:anywhere }
+.sp-view { width:min(816px,calc(100vw - 20px));max-height:92dvh;overflow:auto;border-radius:28px;background:var(--ground-2);color:var(--ink);padding:16px;box-sizing:border-box }
+.sp-view::backdrop { background:rgba(0,0,0,.48);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px) }
+.sp-view .sp-large { width:100%;height:55dvh;object-fit:contain;display:block }
+.sp-view button { position:static;min-width:44px;min-height:44px;color:inherit }
+.sp-view .sp-actions { display:flex;align-items:center;justify-content:space-between;gap:12px }
+.sp-view a,.sp-photos label,.sp-photos .sp-catalog a { display:inline-flex;align-items:center;min-height:44px;gap:8px;color:var(--ink) }
+.sp-view button:disabled { opacity:.35 }
+.sp-photos .sp-catalog { grid-column:1/-1;text-align:start }
+.sp-photos .sp-catalog a { text-decoration:underline }
+.sp-photos :focus-visible,.sp-view :focus-visible { outline:2px solid currentColor;outline-offset:3px }
+@media(max-width:1068px){.sp-photos .sp-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }.sp-grid .sp-note { margin-top:12px }}
+@media(max-width:734px){.sp-photos .sp-grid,.sp-controls { grid-template-columns:minmax(0,1fr);gap:12px }.sp-photos .sp-grid{row-gap:32px}.sp-view {padding:12px}}
+@media(prefers-reduced-motion:no-preference){.sp-view[open]{animation:sp-appear .8s cubic-bezier(.65,0,.35,1)}@keyframes sp-appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}}
