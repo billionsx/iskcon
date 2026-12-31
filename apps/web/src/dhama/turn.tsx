@@ -20,7 +20,7 @@ export function Wave({ s, rest }: { s: Turn; rest?: ReactNode }) {
   return (
     <>
       <section className="mds-now" data-ch={t("Беспрецедентная волна")} aria-label={typo(own(s.eyebrow))}>
-        <div className="mds-now-pic" data-p="pass"><img src={s.photo.src} alt="" width={s.photo.ar[0]} height={s.photo.ar[1]} loading="lazy" decoding="async" /></div>
+        <div className="mds-now-pic" data-p="pass"><picture>{/\/wave-amsterdam\.webp$/.test(s.photo.src) && <source media="(max-width: 734px)" srcSet={s.photo.src.replace(/^\/media\/(.+)\.webp$/, "/media/t1280/$1-tall.webp")} />}<img src={s.photo.src} alt="" width={s.photo.ar[0]} height={s.photo.ar[1]} loading="lazy" decoding="async" /></picture></div>
         <div className="mds-now-say"><h2>{typo(s.word)}</h2><p>{typo(own(s.intro))}</p><small>{typo(s.photo.credit)}</small></div>
       </section>
       {rest ?? <><div className="mds-turn-top mds-reveal">{s.over && <p>{s.over}</p>}<h2 className="mds-turn-head">{typo(s.turn)}</h2></div>

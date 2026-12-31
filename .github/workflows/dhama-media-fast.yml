@@ -9,6 +9,10 @@ on:
         description: "Переделать готовые"
         type: boolean
         default: false
+      tall:
+        description: "Только кадры для сцен во весь экран iPhone"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -21,7 +25,19 @@ env:
   PYTHONUNBUFFERED: "1"
 
 jobs:
+  tall:
+    if: ${{ inputs.tall }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q boto3 pillow
+      - run: python tools/dhama/media_fast.py
+        env: { MODE: tall }
   photo:
+    if: ${{ !inputs.tall }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -32,6 +48,7 @@ jobs:
       - run: python tools/dhama/media_fast.py
         env: { MODE: photo }
   video:
+    if: ${{ !inputs.tall }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:

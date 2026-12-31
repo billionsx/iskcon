@@ -455,6 +455,7 @@ html.first .mds:not(#first) :is(.mds-hero-pin picture, .mds-hero h1, .mds-hero-s
 /* беспрецедентная волна: снимок во весь экран, под ним одно слово (turn.tsx) */
 .mds-now { position: relative; min-height: 100svh; margin-top: var(--section); overflow: hidden; background: rgb(0, 0, 0); }
 .mds-now-pic { position: absolute; left: 0; right: 0; top: 0; height: 66svh; overflow: hidden; }
+.mds-now-pic picture { display: contents; }
 .mds-now-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform: scale(calc(1.14 - 0.14 * var(--p, 1))); transform-origin: 50% 40%; will-change: transform; }
 .mds-now-pic::after { content: ""; position: absolute; inset: auto 0 -1px; height: 46%; background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.72) 62%, rgb(0, 0, 0)); }
 .mds-now-say { position: relative; padding: 58svh var(--mds-gutter) 0; }

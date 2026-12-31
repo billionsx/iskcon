@@ -133,4 +133,14 @@ def videos():
     print(f"::notice::{i + 1}/{n}: копий {done} из {len(mine)}, {was / 1e9:.2f} ГБ → {now / 1e9:.2f} ГБ", flush=True)
 
 
-(photos(), full()) if os.environ.get("MODE") == "photo" else videos()
+TALL = {"sp/wave-amsterdam": (0.9, 1440)}   # ключ: (ширина к высоте, ширина копии)
+
+
+def tall():
+    """t1280/<ключ>-tall.webp: середина широкого снимка для сцены во весь экран iPhone. Целый кадр в 5,5 Мпикс Safari раскрывал посреди листания до 0,17 с."""
+    for k, (ar, side) in TALL.items():
+        im = ImageOps.exif_transpose(Image.open(io.BytesIO(s3.get_object(Bucket=vm.BUCKET, Key=k + ".webp")["Body"].read()))); w = round(im.height * ar); x = (im.width - w) // 2
+        webp(im.crop((x, 0, x + w, im.height)), f"t1280/{k}-tall.webp", 84, side); print(f"::notice::{k}: {im.size} → {side}", flush=True)
+
+
+tall() if os.environ.get("MODE") == "tall" else (photos(), full()) if os.environ.get("MODE") == "photo" else videos()
