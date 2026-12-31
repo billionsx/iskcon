@@ -38,6 +38,9 @@ import { holdStops } from "./stops";
 import { LIFE, LifeScene, type Life } from "./life";
 import { Banner, Drifts, Highlights, HomeTiles, Intro, Phrase, QuoteCards, Shelf, Strip, Trio, type As, type Head } from "./blocks/blocks";
 
+// Выбор стабилен на протяжении жизни модуля: desktop сохраняет прежний useEffect.
+const useSceneMountEffect = typeof window !== "undefined" && (window.matchMedia?.("(pointer: coarse)").matches || window.innerWidth < 735) ? useLayoutEffect : useEffect;
+
 interface Block { kind: string; text: string | null; image: string | null }
 
 /** Опора в писаниях: цитата дословно и точная ссылка. Встаёт под словами даса. */
@@ -592,12 +595,18 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
   }, [lang]);
   useEffect(() => () => { document.documentElement.lang = "ru"; }, []);
 
-  useEffect(() => {
+  // На touch — до первого видимого кадра: первый свайп не теряется.
+  useSceneMountEffect(() => {
     const flora = window.setTimeout(warmFlora, 900);   // листва приходит заранее, но не раньше первого экрана
     const el = root.current; if (!el) return;
-    let hush = 0; const still = () => performance.now() - hush > 420; const stir = () => { hush = performance.now(); }; el.addEventListener("scroll", stir, { passive: true }); let undo: (() => void) | null = null, cool = () => { /* ещё не начинали */ }; let wash = () => { /* ещё не начинали */ }; const paints = calm() ? 0 : window.setTimeout(() => { wash = warmBrushes(el); }, 700); const glass = window.setTimeout(() => { cool = warmShades(el.clientWidth > 1100); }, 500);
+    // На телефоне видимый контент не зависит от очереди декодирования и виртуализации.
+    // Нативная прокрутка должна вести рисунок и слова непосредственно за пальцем.
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const touch = coarse || el.clientWidth < 735;
+    const mayFreeze = () => !coarse && el.clientWidth >= 735 && "contentVisibility" in document.documentElement.style;
+    let hush = 0; const still = () => performance.now() - hush > 420; const stir = () => { hush = performance.now(); }; el.addEventListener("scroll", stir, { passive: true }); let undo: (() => void) | null = null, cool = () => { /* ещё не начинали */ }; let wash = () => { /* ещё не начинали */ }; const paints = calm() || touch ? 0 : window.setTimeout(() => { wash = warmBrushes(el); }, 700); const glass = window.setTimeout(() => { cool = warmShades(el.clientWidth > 1100); }, 500);
     const plate = el.clientWidth > 1100 && !calm() ? window.setTimeout(() => { const [fx, ...others] = [...new Set(scenes.map((s) => ("fx" in s ? String(s.fx) : "")))].filter((x) => PLATES[x]); if (fx) studio()?.want(PLATES[fx]); const later = () => { if (!others.length || !el.isConnected) return; if (still()) studio()?.want(PLATES[others.shift()!], true); window.setTimeout(later, 700); }; window.setTimeout(later, 900); }, 1900) : 0;   // остальные собираются по одной и только пока страница стоит   // первая большая картина страницы ложится в видеопамять, пока открыт первый экран
-    const drill = calm() ? 0 : window.setTimeout(() => { undo = rehearseScenes([drawPath, ...flatDraws(scenes.map((s) => ("fx" in s ? String(s.fx) : "")))], el.clientWidth, el.clientHeight, still); }, 1500);
+    const drill = calm() || touch ? 0 : window.setTimeout(() => { undo = rehearseScenes([drawPath, ...flatDraws(scenes.map((s) => ("fx" in s ? String(s.fx) : "")))], el.clientWidth, el.clientHeight, still); }, 1500);
     const unguard = guardShots(el); el.classList.toggle("mds-calm", calm());   // «уменьшение движения»: сцены не закрепляются, шаги стоят подряд
     // появления
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: el, threshold: 0, rootMargin: "0px 0px 30% 0px" }   /* порог 0: высокая сцена (гости) никогда не наберёт долю видимости */);
@@ -607,26 +616,29 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     late.observe(el, { childList: true, subtree: true });
     // снимки просятся целым блоком и задолго: ряд, который листается вбок, сам свои дальние снимки не попросит, и вместо фото стояли пустые рамки
     // снимки закреплённых сцен раскрываются заранее и по одному: смена снимка под пальцем не ждёт, пока браузер его разберёт
-    const able0 = "contentVisibility" in document.documentElement.style; const warm: HTMLImageElement[] = []; let busy = false; const ready = async () => { if (busy) return; busy = true; for (let x = warm.shift(); x; x = warm.shift()) { await Promise.race([x.decode().catch(() => { /* снимок придёт сам */ }), new Promise((ok) => setTimeout(ok, 1500))]); await new Promise((ok) => setTimeout(ok, warm.length > 5 ? 50 : 120)); } busy = false; };
-    const early = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; early.unobserve(e.target); e.target.querySelectorAll<HTMLImageElement>("img[loading=lazy]").forEach((x) => { x.loading = "eager"; if (e.target.classList.contains("mds-pin")) warm.push(x); }); void ready(); }), { root: el, rootMargin: el.clientWidth >= 735 ? "700% 0px" : "500% 0px" });
+    // На первом длинном участке малая галерея успевает взять базовые портреты низким
+    // приоритетом, ещё до первого быстрого перехода вниз. Герой остаётся приоритетным.
+    if (touch) el.querySelectorAll<HTMLImageElement>(".mds-num li:not(.next) img").forEach((x) => { x.fetchPriority = "low"; x.loading = "eager"; });
+    const able0 = mayFreeze(); const warm: HTMLImageElement[] = []; let busy = false; const ready = async () => { if (busy) return; busy = true; for (let x = warm.shift(); x; x = warm.shift()) { await Promise.race([x.decode().catch(() => { /* снимок придёт сам */ }), new Promise((ok) => setTimeout(ok, 1500))]); await new Promise((ok) => setTimeout(ok, warm.length > 5 ? 50 : 120)); } busy = false; };
+    const early = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; early.unobserve(e.target); e.target.querySelectorAll<HTMLImageElement>("img[loading=lazy]").forEach((x) => { x.loading = "eager"; if (!touch && e.target.classList.contains("mds-pin")) warm.push(x); }); void ready(); }), { root: el, rootMargin: touch ? `${Math.round(el.clientHeight * 2)}px 0px` : "700% 0px" });
     /* Снимки обычных блоков выходят на лист по одному. Без этого блок, проснувшись за два экрана, рисовал весь свой ряд фотографий в один кадр, и прокрутка на Маке
        вставала до пятой доли секунды. Пока снимок не раскрыт, он придержан (.mds-hold); у самого экрана придержанных не остаётся. */
     const queue: HTMLImageElement[] = []; let turnOut = 0; const free = (x: HTMLImageElement) => x.classList.remove("mds-hold");
     const usher = async () => { if (turnOut) return; turnOut = 1; for (let x = queue.shift(); x; x = queue.shift()) { if (!x.classList.contains("mds-hold")) continue; const y = x; await Promise.race([y.decode().catch(() => { /* снимок придёт сам */ }), new Promise((ok) => setTimeout(ok, 700))]); free(y); await new Promise((ok) => setTimeout(ok, 34)); } turnOut = 0; };
     const lead = (n: HTMLElement) => { const list = [...n.querySelectorAll<HTMLImageElement>("img.mds-hold")]; if (list.length) { queue.push(...list); void usher(); } };
     const hold = calm() || !able0 ? null : new IntersectionObserver((es) => es.forEach((e) => { const n = e.target as HTMLElement; if (e.isIntersecting) { n.querySelectorAll<HTMLImageElement>("img.mds-hold").forEach(free); hold?.unobserve(n); } }), { root: el, rootMargin: "45% 0px" });
-    if (hold) window.setTimeout(() => [...(el.querySelector(".mds-main")?.children ?? [])].forEach((n) => { if (!(n instanceof HTMLElement) || n.matches(".mds-pin") || n.querySelector(".mds-pin") || n.getBoundingClientRect().top < el.clientHeight * 1.5) return; const list = n.querySelectorAll("img"); if (!list.length) return; list.forEach((x) => { if (!x.closest(".next")) x.classList.add("mds-hold"); }); hold.observe(n); }), 700);
+    const holdTimer = hold ? window.setTimeout(() => [...(el.querySelector(".mds-main")?.children ?? [])].forEach((n) => { if (!(n instanceof HTMLElement) || n.matches(".mds-pin") || n.querySelector(".mds-pin") || n.getBoundingClientRect().top < el.clientHeight * 1.5) return; const list = n.querySelectorAll("img"); if (!list.length) return; list.forEach((x) => { if (!x.closest(".next")) x.classList.add("mds-hold"); }); hold.observe(n); }), 700) : 0;
     [...(el.querySelector(".mds-main")?.children ?? [])].forEach((n) => early.observe(n));
     // в работе только то, что рядом с экраном. Страница длинная, под две сотни экранов; браузер держал её всю и на каждом кадре
     // заново перебирал слои. Блок, ушедший дальше двух экранов, сохраняет свою высоту, а его содержимое браузер не трогает.
-    const kids = [...(el.querySelector(".mds-main")?.children ?? [])].filter((n): n is HTMLElement => n instanceof HTMLElement && !n.querySelector(".mds-stop")), able = "contentVisibility" in document.documentElement.style; let wide = el.clientWidth, again = 0;
+    const kids = [...(el.querySelector(".mds-main")?.children ?? [])].filter((n): n is HTMLElement => n instanceof HTMLElement && !n.querySelector(".mds-stop")); let wide = el.clientWidth, again = 0;
     const show = (n: HTMLElement) => { n.style.removeProperty("content-visibility"); n.style.removeProperty("height"); };
     // Поля и рамка блока, у которого высота меряется по содержимому: без этого отдыхающий блок становился выше на свои поля и сдвигал всё под собой.
     // У самой черты он то отдыхал, то просыпался каждый кадр, и карточки «Садху» и «Святая Дхама» виделись дважды: «Косяк при прокрутке» (владелец, 29.12.2026).
     const frame = (n: HTMLElement) => { const c = getComputedStyle(n); return c.boxSizing === "border-box" ? 0 : [c.paddingTop, c.paddingBottom, c.borderTopWidth, c.borderBottomWidth].reduce((x, y) => x + (parseFloat(y) || 0), 0); };
     const calmly = new IntersectionObserver((es) => { const off = es.filter((e) => !e.isIntersecting && (e.target as HTMLElement).style.contentVisibility !== "auto").map((e) => [e.target as HTMLElement, e.target.getBoundingClientRect().height] as const).filter((x) => x[1] > 0); es.forEach((e) => { if (e.isIntersecting) { show(e.target as HTMLElement); lead(e.target as HTMLElement); } }); off.forEach(([n, h]) => { n.style.height = `${h - frame(n)}px`; n.style.setProperty("content-visibility", "auto"); }); }, { root: el, rootMargin: "230% 0px" });
-    const settle = window.setTimeout(() => { if (able) kids.forEach((n) => calmly.observe(n)); }, 700);
-    const turned = () => { if (el.clientWidth === wide) return; wide = el.clientWidth; calmly.disconnect(); kids.forEach(show); clearTimeout(again); again = window.setTimeout(() => { if (able) kids.forEach((n) => calmly.observe(n)); }, 600); }; window.addEventListener("resize", turned);
+    const settle = window.setTimeout(() => { if (mayFreeze()) kids.forEach((n) => calmly.observe(n)); }, 700);
+    const turned = () => { if (el.clientWidth === wide) return; wide = el.clientWidth; calmly.disconnect(); kids.forEach(show); clearTimeout(again); if (!mayFreeze()) { clearTimeout(holdTimer); hold?.disconnect(); queue.length = 0; el.querySelectorAll<HTMLImageElement>("img.mds-hold").forEach(free); } again = window.setTimeout(() => { if (mayFreeze()) kids.forEach((n) => calmly.observe(n)); }, 600); }; window.addEventListener("resize", turned);
     // прокрутка → --p. Ход пишется только сценам у экрана и никогда — корню страницы: свойство на корне заставляло
     // телефон пересчитывать стили всех узлов на каждом кадре, отсюда и рывки. Сначала все замеры, потом все записи.
     let raf = 0, quick = false; let lastTop = el.scrollTop, lastAt = performance.now();
@@ -637,23 +649,31 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     const paint = () => {
       raf = 0; const vh = el.clientHeight; const top = el.scrollTop;
       const now = performance.now(); quick = Math.abs(top - lastTop) / Math.max(1, now - lastAt) > vh * 0.0026; lastTop = top; lastAt = now;   // быстрый свайп: слова сцены ждут, пока ход успокоится
-      const seen = [...near].map((n) => [n, n.getBoundingClientRect()] as const);
+      // После быстрого свайпа наблюдатель может ещё помнить предыдущую сцену. На touch
+      // считываем геометрию отмеченных сцен одним пакетным замером, не ожидая его callback.
+      const seen = [...(touch ? marked : near)].map((n) => [n, n.getBoundingClientRect()] as const)
+        .filter(([, r]) => !touch || (r.bottom > -vh && r.top < vh * 2));
       for (const [n, r] of seen) {
-        const kind = n.dataset.p; let e = 1; if (kind === "pin") { e = Math.max(0, Math.min(1, 1 - r.top / Math.max(1, vh))); n.classList.toggle("soon", e < 0.86); }
+        const kind = n.dataset.p; let e = 1; if (kind === "pin") { e = Math.max(0, Math.min(1, 1 - r.top / Math.max(1, vh))); n.classList.toggle("soon", !touch && e < 0.86); }
         const raw = kind === "hero" ? Math.min(1, top / Math.max(1, vh)) : kind === "pin" ? -r.top / Math.max(1, r.height - vh) : (vh * 0.9 - r.top) / (r.height + vh * 0.42);
-        const to0 = Math.max(0, Math.min(1, raw)); let m = ways.get(n); if (!m) { ways.set(n, (m = { p: to0, v: 0, to: to0, e, ev: 0, et: e, w: -1 })); progress.set(n, to0); entry.set(n, e); } m.to = to0; m.et = e; if (direct || Math.abs(to0 - m.p) > 0.5) { m.p = to0; m.v = 0; m.e = e; m.ev = 0; } live.add(n);
+        const to0 = Math.max(0, Math.min(1, raw)); let m = ways.get(n); if (!m) { ways.set(n, (m = { p: to0, v: 0, to: to0, e, ev: 0, et: e, w: -1 })); progress.set(n, to0); entry.set(n, e); } m.to = to0; m.et = e; if (directScroll || Math.abs(to0 - m.p) > 0.5) { m.p = to0; m.v = 0; m.e = e; m.ev = 0; }
+        if (touch) {
+          progress.set(n, to0); entry.set(n, e);
+          if (m.w !== to0) { m.w = to0; if (moved(n)) n.style.setProperty("--p", to0.toFixed(5)); }
+          steps(n, to0, 0);
+        } else live.add(n);
       }
-      if (!run) { run = requestAnimationFrame(glide); clock = 0; }
+      if (live.size && !run) { run = requestAnimationFrame(glide); clock = 0; }
     };
     /* Ход сцен. Прокрутка остаётся родной, а рисунок, слова и свет мягко догоняют её по времени, а не по числу кадров: колесо мыши идёт
        ступенями, и всё, что привязано к прокрутке прямо, дёргается вместе с ним. Слово владельца 28.12.2026: «На маке анимация дерганная не
        плавная и не как apple». Это пружина без отскока: скорость тоже меняется плавно, без толчка на каждой ступени. Один ход на всех. */
-    type Way = { p: number; v: number; to: number; e: number; ev: number; et: number; w: number }; const ways = new Map<HTMLElement, Way>(), live = new Set<HTMLElement>(); let run = 0, clock = 0; const direct = calm(), W0 = window.matchMedia("(pointer: coarse)").matches ? 26 : 13;
+    type Way = { p: number; v: number; to: number; e: number; ev: number; et: number; w: number }; const ways = new Map<HTMLElement, Way>(), live = new Set<HTMLElement>(); let run = 0, clock = 0; const direct = calm(), directScroll = direct || touch, W0 = 13;
     const pull = (x: number, v: number, to: number, dt: number): [number, number] => { const k = Math.exp(-W0 * dt), d = x - to, q = (v + W0 * d) * dt; return [to + (d + q) * k, (v - W0 * q) * k]; };
     const glide = (t: number) => {
       run = 0; const dt = Math.min(0.05, clock ? (t - clock) / 1000 : 1 / 60); clock = t; const top = 0.7 * dt;
       for (const n of live) {
-        const m = ways.get(n)!; if (!direct) { let [p, v] = pull(m.p, m.v, m.to, dt); if (Math.abs(p - m.p) > top) { p = m.p + Math.sign(p - m.p) * top; v = Math.sign(v) * 0.7; } m.p = Math.abs(m.to - p) < 0.00004 && Math.abs(v) < 0.0006 ? m.to : p; m.v = m.p === m.to ? 0 : v; [m.e, m.ev] = pull(m.e, m.ev, m.et, dt); if (Math.abs(m.et - m.e) < 0.0004) { m.e = m.et; m.ev = 0; } }
+        const m = ways.get(n)!; if (!directScroll) { let [p, v] = pull(m.p, m.v, m.to, dt); if (Math.abs(p - m.p) > top) { p = m.p + Math.sign(p - m.p) * top; v = Math.sign(v) * 0.7; } m.p = Math.abs(m.to - p) < 0.00004 && Math.abs(v) < 0.0006 ? m.to : p; m.v = m.p === m.to ? 0 : v; [m.e, m.ev] = pull(m.e, m.ev, m.et, dt); if (Math.abs(m.et - m.e) < 0.0004) { m.e = m.et; m.ev = 0; } }
         const p = Math.max(0, Math.min(1, m.p)); progress.set(n, p); entry.set(n, m.e); if (Math.abs(p - m.w) > 0.0002 || (p === m.to && p !== m.w)) { m.w = p; if (moved(n)) n.style.setProperty("--p", p.toFixed(5)); }
         if (steps(n, p, dt) && m.p === m.to && m.e === m.et) live.delete(n);
       }
@@ -667,20 +687,20 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
         const tail = /mds-(story|turn|deeds)|is-plain/.test(n.className) ? 0.15 : 0.8;   // снимок не стоит после последних слов
         const x = p * (all + tail); const cur = Number(n.dataset.k ?? -1); let to = Math.min(all - 1, Math.floor(x)), held = false;   // последний шаг стоит дольше
         if (Math.abs(to - cur) === 1 && (to > cur ? x - to : cur - x) < 0.07) to = cur;   // у самой границы шаг не мечется туда и обратно
-        if (to !== cur && cur >= 0 && quick && performance.now() - lastAt < 110 && p > 0 && p < 1 && !n.matches(".mds-way")) { to = cur; held = true; }   // быстрый свайп: слова ждут, пока ход успокоится
+        if (to !== cur && cur >= 0 && !touch && quick && performance.now() - lastAt < 110 && p > 0 && p < 1 && !n.matches(".mds-way")) { to = cur; held = true; }   // быстрый свайп: слова ждут, пока ход успокоится
         if (to !== cur) n.dataset.k = String(to);
         let list = parts.get(n); if (!list) parts.set(n, (list = [...n.querySelectorAll<HTMLElement>("[data-step]")])); const row = list, words = row.filter((y) => y.classList.contains("mds-step"));
         let go = swaps.get(n); if (!go) { words.forEach((y) => { y.style.opacity = ""; });
           swaps.set(n, (go = turns((k) => (words.length > 1 ? words.filter((y) => Number(y.dataset.step) === k) : []), (k) => row.forEach((y) => { const a = Number(y.dataset.step), z = Number(y.dataset.until ?? a); y.classList.toggle("on", k >= a && k <= z); y.classList.toggle("past", k > z); })))); }
-        return go(to, dt, direct || (wide >= 1069 && n.classList.contains("mds-turn"))) && !held;   // на Маке портреты стоят рядом и друг друга не сменяют
+        return go(to, dt, directScroll || (wide >= 1069 && n.classList.contains("mds-turn"))) && !held;   // на Маке портреты стоят рядом и друг друга не сменяют
     };
     const watch = new IntersectionObserver((es) => { es.forEach((e) => { const n = e.target as HTMLElement; n.classList.toggle("mds-live", e.isIntersecting); if (e.isIntersecting) near.add(n); else near.delete(n); }); onScroll(); }, { root: el, rootMargin: "80% 0px" });
     const marked = el.querySelectorAll<HTMLElement>("[data-p]"); marked.forEach((n) => { near.add(n); watch.observe(n); });
     function onScroll() { if (!raf) raf = requestAnimationFrame(paint); }
-    const loose = calm() ? () => { /* без движения остановок нет */ } : holdStops(el);
+    const loose = calm() || touch ? () => { /* без движения остановок нет */ } : holdStops(el);
     el.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", onScroll);
     paint(); const unmeter = meter(el);
-    return () => { loose(); unguard(); clearTimeout(drill); undo?.(); el.removeEventListener("scroll", stir); clearTimeout(flora); clearTimeout(glass); clearTimeout(plate); cool(); clearTimeout(paints); wash(); clearTimeout(settle); clearTimeout(again); calmly.disconnect(); kids.forEach(show); window.removeEventListener("resize", turned); swaps.forEach((x) => x.clear()); io.disconnect(); late.disconnect(); early.disconnect(); hold?.disconnect(); queue.length = 0; el.querySelectorAll<HTMLImageElement>("img.mds-hold").forEach(free); watch.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); cancelAnimationFrame(run); unmeter?.(); };
+    return () => { loose(); unguard(); clearTimeout(drill); undo?.(); el.removeEventListener("scroll", stir); clearTimeout(flora); clearTimeout(glass); clearTimeout(plate); cool(); clearTimeout(paints); wash(); clearTimeout(settle); clearTimeout(again); clearTimeout(holdTimer); calmly.disconnect(); kids.forEach(show); window.removeEventListener("resize", turned); swaps.forEach((x) => x.clear()); io.disconnect(); late.disconnect(); early.disconnect(); hold?.disconnect(); queue.length = 0; el.querySelectorAll<HTMLImageElement>("img.mds-hold").forEach(free); watch.disconnect(); el.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); cancelAnimationFrame(run); unmeter?.(); };
   }, [scenes]);
 
   let afterChapter = false; let numsShown = sub || scenes.some((s) => s.t === "nums");

@@ -184,6 +184,11 @@
   .mds-num li:not(.next), .mds-num.in li:not(.next) { opacity: 1; transition: none; animation: mds-gather linear both; animation-timeline: view(); animation-range: entry 0% cover calc(30% + var(--c) * 1.4%); }
 } }
 @keyframes mds-gather { from { opacity: 0; transform: translate(var(--fx, 0px), 56px) scale(0.72); } }
+/* На телефоне основной ряд уже читается при входе, а не ждёт задержек появления.
+   Смена дополнительных портретов остаётся, композиция и размер лиц не меняются. */
+@media (max-width: 734px), (pointer: coarse) {
+  .mds-num li:not(.next), .mds-num.in li:not(.next) { opacity: 1; transform: none; transition: none; animation: none; will-change: auto; }
+}
 .mds-num li:nth-child(3n + 1) { --fx: -34px; } .mds-num li:nth-child(3n) { --fx: 34px; }
 @media (min-width: 735px) { .mds-nums { grid-template-columns: 6fr 7fr; grid-template-rows: auto 1fr; gap: 20px; } .mds-num { padding: 20px; } .mds-num.all { grid-row: 1 / span 2; } }
 @media (min-width: 735px) and (max-width: 1068px) { .mds-nums { grid-template-columns: 1fr 1fr; } }
@@ -415,6 +420,11 @@
 /* путь: лиана бхакти тянется к сиянию; под ней — имя ступени и её признаки, последние две стоят уже в свете */
 /* остановки прокрутки: взмах кончается на ближайшей ступени, а не проносится мимо неё; остальная страница листается свободно */
 .mds:has(.mds-stop):not(.mds-calm, .mds-mouse) { scroll-snap-type: y proximity; }
+/* На touch-экране вертикальный snap уводил палец к далёкой ступени и задерживал появление блока.
+   Сцены по-прежнему следуют своей прокрутке, горизонтальные галереи не меняются. */
+@media (max-width: 734px), (pointer: coarse) {
+  .mds:has(.mds-stop):not(.mds-calm, .mds-mouse) { scroll-snap-type: none; }
+}
 .mds-stop { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; scroll-snap-align: start; scroll-snap-stop: always; }
 .mds-way .mds-canvas-full { z-index: 0; }
 .mds-way-vine { position: absolute; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + clamp(66px, 10svh, 96px)); padding: 0 var(--mds-gutter); justify-items: center; text-align: center; }
@@ -526,6 +536,9 @@
 .mds-calm .mds-steps { gap: 0.6em; }
 .mds-calm .mds-way-line, .mds-calm .mds-way-vine { display: none; }
 .mds-calm .mds-way-say { position: static; }
+/* В раскрытой сцене нет рисунка за словами: убираем вынесенные за экран
+   декоративные градиенты, иначе они увеличивают горизонтальную область. */
+.mds-calm .mds-way-say > li:not(.sun) b::before, .mds-calm .mds-earth figure::before { display: none; }
 .mds-calm .mds-way-say > li { min-height: 0; margin: 0 auto 2.4em; }
 .mds-calm .mds-canvas-wave { position: relative; height: 40svh; }
 .mds-calm .mds-canvas-globe { flex: none; height: 60svh; }

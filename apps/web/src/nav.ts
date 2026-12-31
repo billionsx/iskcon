@@ -105,6 +105,21 @@ export function applyRoute(path: string): void {
   notifyNav(clean);
 }
 
+/** Метаданные ТЕКУЩЕЙ записи, включая appIdx. Храним позицию чтения и при
+ *  первом чтении адреса до navInit (например, после перезагрузки). */
+function currentEntry(): Record<string, unknown> {
+  const st = window.history.state;
+  const data = st && typeof st === "object" ? st as Record<string, unknown> : {};
+  if (typeof data.appIdx === "number") idx = data.appIdx;
+  return { ...data, appIdx: idx };
+}
+
+/** Запись памяти места без смены URL и без нового уровня навигации. */
+export function rememberNavState(patch: Record<string, unknown>): void {
+  if (typeof window === "undefined") return;
+  try { window.history.replaceState({ ...currentEntry(), ...patch, appIdx: idx }, ""); } catch { /* noop */ }
+}
+
 /** Новый уровень навигации (новая запись истории). Экран МЕНЯЕТСЯ → роутер применяет путь. */
 export function pushUrl(url: string): void {
   if (typeof window === "undefined") return;
@@ -118,10 +133,11 @@ export function pushUrl(url: string): void {
  * appIdx не меняется. Экран УЖЕ верный — его поставил тот, кто зовёт replace,
  * поэтому роутер не трогаем (иначе он сбросил бы оверлей, который сам и рисуется).
  * Но подписчиков будим: они обязаны видеть свежий адрес. */
-export function replaceUrl(url: string): void {
+export function replaceUrl(url: string, preserveState = false): void {
   if (typeof window === "undefined") return;
-  const abs = absUrl(url);                       // ЗКН-Н060: одна нормализация — до записи
-  try { window.history.replaceState({ appIdx: idx }, "", abs); } catch { /* noop */ }
+  const abs = absUrl(url);
+  const entry = preserveState ? currentEntry() : { appIdx: idx };
+  try { window.history.replaceState(entry, "", abs); } catch { /* noop */ }
   notifyNav(pathOf(abs));
 }
 
@@ -135,7 +151,7 @@ export function replaceUrl(url: string): void {
 export function replaceAnchor(url: string): void {
   if (typeof window === "undefined") return;
   const abs = absUrl(url);
-  try { window.history.replaceState({ appIdx: idx }, "", abs); } catch { /* noop */ }
+  try { window.history.replaceState(currentEntry(), "", abs); } catch { /* noop */ }
 }
 
 /** Есть ли под нами запись приложения, на которую можно вернуться через history.back(). */
