@@ -1,0 +1,170 @@
+[
+  {
+    "width": 1440,
+    "lang": "en",
+    "errors": [],
+    "langAttr": "en",
+    "initialOverflow": 0,
+    "initialCurrentYears": 2,
+    "chosen1953": {
+      "bar": "1953",
+      "focus": "1953",
+      "hash": "",
+      "scroll": 1763,
+      "top": 96
+    },
+    "chosen1966": {
+      "bar": "1966",
+      "focus": "1953",
+      "hash": "",
+      "scroll": 1763,
+      "top": 403
+    },
+    "sizes": {
+      "min": 29,
+      "under28": 0,
+      "under44": 450,
+      "n": 450
+    }
+  },
+  {
+    "width": 1440,
+    "lang": "ru",
+    "errors": [],
+    "langAttr": "ru",
+    "initialOverflow": 0,
+    "initialCurrentYears": 2,
+    "chosen1953": {
+      "bar": "1953",
+      "focus": "1953",
+      "hash": "",
+      "scroll": 1763,
+      "top": 96
+    },
+    "chosen1966": {
+      "bar": "1966",
+      "focus": "1953",
+      "hash": "",
+      "scroll": 1763,
+      "top": 403
+    },
+    "sizes": {
+      "min": 29,
+      "under28": 0,
+      "under44": 450,
+      "n": 450
+    }
+  },
+  {
+    "width": 390,
+    "lang": "en",
+    "errors": [],
+    "langAttr": "en",
+    "initialOverflow": 0,
+    "initialCurrentYears": 2,
+    "chosen1953": {
+      "bar": "1953",
+      "focus": "1953",
+      "hash": "",
+      "scroll": 1963,
+      "top": 96
+    },
+    "chosen1966": {
+      "bar": "1966",
+      "focus": "1953",
+      "hash": "",
+      "scroll": 1963,
+      "top": 385
+    },
+    "sizes": {
+      "min": 30,
+      "under28": 0,
+      "under44": 443,
+      "n": 450
+    }
+  },
+  {
+    "width": 390,
+    "lang": "ru",
+    "errors": [],
+    "langAttr": "ru",
+    "initialOverflow": 0,
+    "initialCurrentYears": 2,
+    "chosen1953": {
+      "bar": "1953",
+      "focus": "1953",
+      "hash": "",
+      "scroll": 2006,
+      "top": 96
+    },
+    "chosen1966": {
+      "bar": "1966",
+      "focus": "1953",
+      "hash": "",
+      "scroll": 2006,
+      "top": 385
+    },
+    "sizes": {
+      "min": 30,
+      "under28": 0,
+      "under44": 429,
+      "n": 450
+    }
+  },
+  {
+    "width": 820,
+    "lang": "en",
+    "errors": [],
+    "langAttr": "en",
+    "initialOverflow": 0,
+    "initialCurrentYears": 2,
+    "chosen1953": {
+      "bar": "1953",
+      "focus": "1953",
+      "hash": "",
+      "scroll": 1707,
+      "top": 96
+    },
+    "chosen1966": {
+      "bar": "1966",
+      "focus": "1953",
+      "hash": "",
+      "scroll": 1707,
+      "top": 411
+    },
+    "sizes": {
+      "min": 29,
+      "under28": 0,
+      "under44": 449,
+      "n": 450
+    }
+  },
+  {
+    "width": 820,
+    "lang": "ru",
+    "errors": [],
+    "langAttr": "ru",
+    "initialOverflow": 0,
+    "initialCurrentYears": 2,
+    "chosen1953": {
+      "bar": "1953",
+      "focus": "1953",
+      "hash": "",
+      "scroll": 1707,
+      "top": 96
+    },
+    "chosen1966": {
+      "bar": "1966",
+      "focus": "1953",
+      "hash": "",
+      "scroll": 1707,
+      "top": 411
+    },
+    "sizes": {
+      "min": 29,
+      "under28": 0,
+      "under44": 441,
+      "n": 450
+    }
+  }
+]
