@@ -17,6 +17,64 @@
   }
  },
  {
+  "id": "pass",
+  "block": "pl-pass",
+  "two": true,
+  "own": {
+   "rows": [
+    {
+     "label": {
+      "en": "Wave of Gaurāṅga Līlā",
+      "ru": "Волна Гауранга Лилы"
+     },
+     "value": {
+      "en": "ISKCON. The unprecedented wave of Gaurāṅga Līlā",
+      "ru": "ИСККОН. Беспрецедентная волна Гауранга Лилы"
+     },
+     "note": {
+      "en": "By the list of Mahābhāva Dhāma",
+      "ru": "По списку Махабхава Дхамы"
+     },
+     "href": "/lineage#1",
+     "go": {
+      "en": "Paramparā and the waves",
+      "ru": "Парампара и волны"
+     }
+    },
+    {
+     "label": {
+      "en": "In the paramparā",
+      "ru": "В парампаре"
+     },
+     "value": {
+      "en": "After Śrīla Baladeva Vidyābhūṣaṇa, before Śrīla Bhaktivinoda Ṭhākura",
+      "ru": "После Шрилы Баладевы Видьябхушаны, перед Шрилой Бхактивинодой Тхакуром"
+     },
+     "note": {
+      "en": "Śrīla Prabhupāda, Bhagavad-gītā As It Is, Introduction",
+      "ru": "Шрила Прабхупада, «Бхагавад-гита как она есть», Введение"
+     },
+     "href": "/lineage"
+    },
+    {
+     "label": {
+      "en": "Day of disappearance",
+      "ru": "День ухода"
+     },
+     "value": {
+      "en": "March 9, 2027",
+      "ru": "9 марта 2027 года"
+     },
+     "note": {
+      "en": "By the Māyāpur calendar",
+      "ru": "По календарю Маяпура"
+     },
+     "href": "#day"
+    }
+   ]
+  }
+ },
+ {
   "id": "vraja",
   "block": "jd-vraja",
   "chapter": {
@@ -258,7 +316,11 @@
   "block": "jd-pranama",
   "cite": "pranama",
   "own": {
-   "script": {"hi": "गौराविर्भावभूमेस्त्वं\nनिर्देष्टा सज्जनप्रियः\nवैष्णवसार्वभौमः\nश्रीजगन्नाथाय ते नमः", "bn": "গৌরাবির্ভাবভূমেস্ত্বং\nনির্দেষ্টা সজ্জনপ্রিয়ঃ\nবৈষ্ণবসার্বভৌমঃ\nশ্রীজগন্নাথায় তে নমঃ"}, "sa": [
+   "script": {
+    "hi": "गौराविर्भावभूमेस्त्वं\nनिर्देष्टा सज्जनप्रियः\nवैष्णवसार्वभौमः\nश्रीजगन्नाथाय ते नमः",
+    "bn": "গৌরাবির্ভাবভূমেস্ত্বং\nনির্দেষ্টা সজ্জনপ্রিয়ঃ\nবৈষ্ণবসার্বভৌমঃ\nশ্রীজগন্নাথায় তে নমঃ"
+   },
+   "sa": [
     "gaurāvirbhāva-bhūmes tvaṁ",
     "nirdeṣṭā saj-jana-priyaḥ",
     "vaiṣṇava-sārvabhaumaḥ",
@@ -461,6 +523,37 @@
      "to": "service"
     }
    ]
+  }
+ },
+ {
+  "id": "day",
+  "block": "pl-day",
+  "two": true,
+  "chapter": {
+   "en": "Holy day",
+   "ru": "Святой день"
+  },
+  "title": {
+   "en": "Day of disappearance",
+   "ru": "День ухода"
+  },
+  "own": {
+   "days": [
+    {
+     "date": {
+      "en": "March 9, 2027",
+      "ru": "9 марта 2027 года"
+     },
+     "name": {
+      "en": "Day of disappearance",
+      "ru": "День ухода"
+     }
+    }
+   ],
+   "note": {
+    "en": "The date is for Māyāpur; in other places it may differ by a day. The calendars keep no day of his appearance.",
+    "ru": "Дата дана для Маяпура; в других местах она может отличаться на день. Дня явления календари не называют."
+   }
   }
  },
  {

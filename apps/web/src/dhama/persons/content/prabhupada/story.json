@@ -20,6 +20,79 @@
   }
  },
  {
+  "id": "pass",
+  "block": "pl-pass",
+  "two": true,
+  "own": {
+   "rows": [
+    {
+     "label": {
+      "en": "Wave of Gaurāṅga Līlā",
+      "ru": "Волна Гауранга Лилы"
+     },
+     "value": {
+      "en": "The unprecedented wave",
+      "ru": "Беспрецедентная волна"
+     },
+     "note": {
+      "en": "By the page “Paramparā and the waves”",
+      "ru": "По странице «Парампара и волны»"
+     },
+     "href": "/lineage#1",
+     "go": {
+      "en": "Paramparā and the waves",
+      "ru": "Парампара и волны"
+     }
+    },
+    {
+     "label": {
+      "en": "In the paramparā",
+      "ru": "В парампаре"
+     },
+     "value": {
+      "en": "After Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda; the line goes on in his disciples",
+      "ru": "После Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады; линия продолжается в его учениках"
+     },
+     "note": {
+      "en": "Śrīla Prabhupāda, Bhagavad-gītā As It Is, Introduction",
+      "ru": "Шрила Прабхупада, «Бхагавад-гита как она есть», Введение"
+     },
+     "href": "/lineage"
+    },
+    {
+     "label": {
+      "en": "Day of appearance",
+      "ru": "День явления"
+     },
+     "value": {
+      "en": "August 26, 2027",
+      "ru": "26 августа 2027 года"
+     },
+     "note": {
+      "en": "By the Māyāpur calendar",
+      "ru": "По календарю Маяпура"
+     },
+     "href": "#day"
+    },
+    {
+     "label": {
+      "en": "Day of disappearance",
+      "ru": "День ухода"
+     },
+     "value": {
+      "en": "November 2, 2027",
+      "ru": "2 ноября 2027 года"
+     },
+     "note": {
+      "en": "By the Māyāpur calendar",
+      "ru": "По календарю Маяпура"
+     },
+     "href": "#day"
+    }
+   ]
+  }
+ },
+ {
   "id": "bench",
   "block": "sp-bench",
   "chapter": {
@@ -964,6 +1037,47 @@
     "ru": "Его ученики по именам",
     "hi": "उनके शिष्यों के नाम",
     "bn": "তাঁর শিষ্যদের নাম"
+   }
+  }
+ },
+ {
+  "id": "day",
+  "block": "pl-day",
+  "two": true,
+  "chapter": {
+   "en": "Holy days",
+   "ru": "Святые дни"
+  },
+  "title": {
+   "en": "Holy days",
+   "ru": "Святые дни"
+  },
+  "own": {
+   "days": [
+    {
+     "date": {
+      "en": "August 26, 2027",
+      "ru": "26 августа 2027 года"
+     },
+     "name": {
+      "en": "Day of appearance",
+      "ru": "День явления"
+     }
+    },
+    {
+     "date": {
+      "en": "November 2, 2027",
+      "ru": "2 ноября 2027 года"
+     },
+     "name": {
+      "en": "Day of disappearance",
+      "ru": "День ухода"
+     }
+    }
+   ],
+   "note": {
+    "en": "The dates are for Māyāpur; in other places they may differ by a day.",
+    "ru": "Даты даны для Маяпура; в других местах они могут отличаться на день."
    }
   }
  },

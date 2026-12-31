@@ -116,7 +116,13 @@
 .b-pl-two .pl-eye { display: block; margin-bottom: 14px; }
 
 /* ── святой день ── */
-.pl-date { font-family: var(--display); font-weight: 600; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); font-variant-numeric: tabular-nums; text-wrap: balance; margin-bottom: 12px; }
+.pl-days p { margin: 0; }
+.pl-date { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); font-variant-numeric: tabular-nums; text-wrap: balance; margin-bottom: 12px; }
+.pl-days .tale { display: block; }
+.pl-days2 { display: grid; gap: 40px; }
+.pl-days2 .pl-date { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
+@media (min-width: 735px) { .pl-days2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 96px); } }
+.pl-days + .lead { margin-top: 16px; }
 .b-pl-day .tale { color: var(--ink-2); }
 
 /* ── в Махабхава Дхаме ── */

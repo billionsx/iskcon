@@ -17,6 +17,64 @@
   }
  },
  {
+  "id": "pass",
+  "block": "pl-pass",
+  "two": true,
+  "own": {
+   "rows": [
+    {
+     "label": {
+      "en": "Wave of Gaurāṅga Līlā",
+      "ru": "Волна Гауранга Лилы"
+     },
+     "value": {
+      "en": "Preparation of the unprecedented wave",
+      "ru": "Подготовка беспрецедентной волны"
+     },
+     "note": {
+      "en": "By the page “Paramparā and the waves”",
+      "ru": "По странице «Парампара и волны»"
+     },
+     "href": "/lineage#1",
+     "go": {
+      "en": "Paramparā and the waves",
+      "ru": "Парампара и волны"
+     }
+    },
+    {
+     "label": {
+      "en": "In the paramparā",
+      "ru": "В парампаре"
+     },
+     "value": {
+      "en": "After Śrīla Bhaktivinoda Ṭhākura, before Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+      "ru": "После Шрилы Бхактивиноды Тхакура, перед Шрилой Бхактисиддхантой Сарасвати Тхакуром Прабхупадой"
+     },
+     "note": {
+      "en": "Śrīla Prabhupāda, Bhagavad-gītā As It Is, Introduction",
+      "ru": "Шрила Прабхупада, «Бхагавад-гита как она есть», Введение"
+     },
+     "href": "/lineage"
+    },
+    {
+     "label": {
+      "en": "Day of disappearance",
+      "ru": "День ухода"
+     },
+     "value": {
+      "en": "November 10, 2027",
+      "ru": "10 ноября 2027 года"
+     },
+     "note": {
+      "en": "By the Māyāpur calendar",
+      "ru": "По календарю Маяпура"
+     },
+     "href": "#day"
+    }
+   ]
+  }
+ },
+ {
   "id": "answers",
   "block": "verse",
   "cite": "realization"
@@ -537,6 +595,37 @@
    "lords",
    "free"
   ]
+ },
+ {
+  "id": "day",
+  "block": "pl-day",
+  "two": true,
+  "chapter": {
+   "en": "Holy day",
+   "ru": "Святой день"
+  },
+  "title": {
+   "en": "Day of disappearance",
+   "ru": "День ухода"
+  },
+  "own": {
+   "days": [
+    {
+     "date": {
+      "en": "November 10, 2027",
+      "ru": "10 ноября 2027 года"
+     },
+     "name": {
+      "en": "Day of disappearance",
+      "ru": "День ухода"
+     }
+    }
+   ],
+   "note": {
+    "en": "The date is for Māyāpur; in other places it may differ by a day. The calendars keep no day of his appearance.",
+    "ru": "Дата дана для Маяпура; в других местах она может отличаться на день. Дня явления календари не называют."
+   }
+  }
  },
  {
   "id": "close",
