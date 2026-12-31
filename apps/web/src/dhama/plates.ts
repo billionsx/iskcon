@@ -269,15 +269,13 @@ export const creeper = (at: (p: number) => number): Shade => ({ key: "creeper", 
 /* Парампара: та же лиана бхакти, от золотого побега до сияющих плодов.
  * В узком окне рисунок над стихом, в широком справа. Лист 4×4 уже есть в проекте:
  * не загружаем ещё одну ленту при прокрутке. */
-const lineageVine = (w: number, h: number, p: number, still = false): Params => {
+const lineageVine = (w: number, h: number, p: number, still: boolean) => {
   const side = wide(), bottom = side || still ? h : h * 0.58;
   const top = Math.min(52, bottom * 0.16), H = Math.min(bottom - top, w * (side ? 0.5 : 1.18)), W = H * 896 / 1056;
   const x = w * (side ? 0.75 : 0.5) - W / 2, y = top + (bottom - top - H) / 2;
   const frame = 7 + 7.45 * sm((p - 0.06) / 0.57);
-  return { A: [x, y, W, H], B: [frame + 0.55, 1, 1, 0], D: [y + H, 0, 0.14, h] };
+  return { x, y, W, H, frame };
 };
-PLATES.seed = { key: "lineage-creeper", frag: CREEPER, scale: 2, pics: () => [bitmap(creeperSheet)], set: (w, h, p) => lineageVine(w, h, p) };
-
 /** Простой холст: та же картина без движения воды. */
 const still = new Map<string, HTMLImageElement>();
 const load = (src: string) => { let i = still.get(src); if (!i) { i = new Image(); i.src = src; i.onload = () => window.dispatchEvent(new Event("mds-flora")); still.set(src, i); } return i; };
@@ -286,13 +284,24 @@ export const flatPlate = (fx: string): Draw => (g, w, h, p, t) => {
     const im = load(creeperSheet);
     g.clearRect(0, 0, w, h);
     if (!im.complete || !im.naturalWidth) return;
-    const { A: [x, y, W, H], B } = lineageVine(w, h, p, t === 0 && p === 1);
-    const frame = B![0] - 0.55, n = Math.floor(frame), sw = im.naturalWidth / 4, sh = im.naturalHeight / 4;
+    const { x, y, W, H, frame } = lineageVine(w, h, p, t === 0 && p === 1);
+    const n = Math.floor(frame), sw = im.naturalWidth / 4, sh = im.naturalHeight / 4;
     g.save();
     const cell = (j: number) => g.drawImage(im, (j % 4) * sw + 1, Math.floor(j / 4) * sh + 1, sw - 2, sh - 2, x, y, W, H);
     cell(n);
     g.globalAlpha = sm((frame - n - 0.2) / 0.6);
     if (g.globalAlpha > 0) cell(n + 1);
+    g.globalAlpha = 1;
+    // Мягкие искры поднимаются от корня; в режиме покоя время не идёт.
+    g.globalCompositeOperation = "lighter";
+    g.fillStyle = "rgb(255, 219, 139)";
+    for (let i = 0; i < 22; i++) {
+      const u = (i * 0.618 + t * (0.04 + (i % 4) * 0.008)) % 1;
+      const cx = x + W * (0.5 + 0.34 * Math.sin(i * 47 + 0.16 * Math.sin(t + i)));
+      const cy = y + H * (0.93 - u * 0.86);
+      g.globalAlpha = Math.sin(u * Math.PI) * (0.55 + 0.35 * Math.cos(i + t * 1.7));
+      g.beginPath(); g.arc(cx, cy, W * (0.0018 + (i % 3) * 0.0008), 0, Math.PI * 2); g.fill();
+    }
     g.globalAlpha = 1;
     g.globalCompositeOperation = "destination-in";
     for (const fade of [g.createLinearGradient(x, y, x + W, y), g.createLinearGradient(x, y, x, y + H)]) {
