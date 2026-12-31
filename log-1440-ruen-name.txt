@@ -1,0 +1,3 @@
+личности: 
+ru история {"y":9293.765625,"h":263,"v":900,"pin":false,"t":"Всё началось в 2009 году с духовного учителя.После встречи с Е.С. Бхакти Вигьяной Госвами Махараджем в сердце dāsa проявилось имя Гауранга, которого он прежде никогда не слышал."}
+en история {"y":9186.765625,"h":231,"v":900,"pin":false,"t":"It all began in 2009 with the spiritual master.After dāsa met H.H. Bhakti Vijñāna Gosvāmī Mahārāja, the name Gaurāṅga, which he had never heard before, manifested in his heart."}
