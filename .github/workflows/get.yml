@@ -1,0 +1,13 @@
+name: film-sound (открытая запись Шрилы Прабхупады с Викисклада)
+on: { push: { branches: ['film-sound'] } }
+permissions: { contents: write }
+jobs:
+  get:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 get.py
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add -A sound; git commit -qm "Запись «Яшомати-нандана» и её лицензия [skip pdf]"; git push -q
