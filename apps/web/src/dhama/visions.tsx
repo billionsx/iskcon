@@ -532,7 +532,7 @@ export function Vision({ fx, parts, legend, chapter, part, of, source, lit }: { 
   }, []);
   return (
     <Pin len={fx === "plain" ? 1 + (n + 0.15) * 0.8 : lines && !FILMS.has(fx) ? 1.2 + n * 0.4 : 1.5 + n * (n > 2 ? 0.66 : 0.72)} steps={n} className={`mds-vision is-${fx}`} chapter={chapter && typo(chapter)} part={part} style={{ "--foot": foot[0], "--foot-w": foot[1], "--foot-p": foot[1] === 1 && UPRIGHT.has(fx) ? foot[0] : foot[1] } as CSSProperties}>
-      {fx !== "plain" && <Canvas draw={draw} shade={fx === "oceans" ? twin : fx === "braid" ? streams : PLATES[fx] ?? (SHADES as Partial<Record<string, Shade>>)[fx]} lead={LEAD[fx] ?? 0} className="mds-canvas-full" />}
+      {fx !== "plain" && <Canvas draw={draw} shade={fx === "seed" && calm() ? undefined : fx === "oceans" ? twin : fx === "braid" ? streams : PLATES[fx] ?? (SHADES as Partial<Record<string, Shade>>)[fx]} lead={LEAD[fx] ?? 0} className="mds-canvas-full" />}
       <figure ref={fig}>
         <div className={lines ? undefined : "mds-steps"}>
           {lines ? <blockquote className="mds-lines" style={{ ...SCRIPTURE_VOICE, hyphens: "manual" }}>{lines.map((x, k) => <span key={k} data-step={k} className={k ? undefined : "on"}>{typo(x)} </span>)}</blockquote>
