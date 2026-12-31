@@ -1,0 +1,47 @@
+[
+  {
+    "source": "https://iskcone.com/mahabhava",
+    "candidate": "https://mahabhava.com/ru",
+    "oldHttp": "200",
+    "newHttp": "200",
+    "checked": "2026-12-31T23:25:16.025455+00:00",
+    "redirectReady": false,
+    "oldTitle": "Махāбхāва Дхāма",
+    "newTitle": "ISKCON Mahābhāva Dhāma",
+    "canonical": true,
+    "oldMediaReferences": 198,
+    "newMediaReferences": 2,
+    "oldRecordCount": 69,
+    "warning": "Назначение сходно, но требуется поэлементная сверка. Счёт DOM в первоначальном HTML, не визуальный или медиа-паритет после hydration."
+  },
+  {
+    "source": "https://iskcone.com/en/mahabhava",
+    "candidate": "https://mahabhava.com/",
+    "oldHttp": "200",
+    "newHttp": "200",
+    "checked": "2026-12-31T23:25:28.675486+00:00",
+    "redirectReady": false,
+    "oldTitle": "Mahābhāva Dhāma",
+    "newTitle": "ISKCON Mahābhāva Dhāma",
+    "canonical": true,
+    "oldMediaReferences": 199,
+    "newMediaReferences": 2,
+    "oldRecordCount": 69,
+    "warning": "Назначение сходно, но требуется поэлементная сверка. Счёт DOM в первоначальном HTML, не визуальный или медиа-паритет после hydration."
+  },
+  {
+    "source": "https://iskcone.com/ru/lila",
+    "candidate": "https://mahabhava.com/ru/companions",
+    "oldHttp": "200",
+    "newHttp": "200",
+    "checked": "2026-12-31T23:25:41.408050+00:00",
+    "redirectReady": false,
+    "oldTitle": "Два океана любви",
+    "newTitle": "Кто здесь",
+    "canonical": true,
+    "oldMediaReferences": 13,
+    "newMediaReferences": 0,
+    "oldRecordCount": 21,
+    "warning": "Назначение сходно, но требуется поэлементная сверка. Счёт DOM в первоначальном HTML, не визуальный или медиа-паритет после hydration."
+  }
+]
