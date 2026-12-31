@@ -11,11 +11,11 @@ const ts = ((c) => { for (const p of c) { try { return require(p); } catch { /* 
 const js = (f) => ts.transpileModule(fs.readFileSync(D + f, "utf8"), { compilerOptions: { jsx: 2, module: 1, target: 9 } }).outputText;
 const load = (code, req) => { const m = { exports: {} }; new Function("module", "exports", "require", code)(m, m.exports, req); return m.exports; };
 const json = (f) => JSON.parse(fs.readFileSync(D + f, "utf8"));
-const LS = load(js("langs.ts"), (n) => json(n.replace("./", ""))), PG = load(js("pages.ts"), () => LS), MENU = load(js("menu/menu.ts"), (n) => (n.includes("langs") ? LS : PG)), TYPE = load(js("type.ts"), () => ({}));
+const LS = load(js("langs.ts"), (n) => json(n.replace("./", ""))), PG = load(js("pages.ts"), () => LS), MENU = load(js("menu/menu.ts"), (n) => (n.includes("langs") ? LS : PG)), TYPE = load(js("type.ts"), () => ({})), NAV = load(js("../nav.ts"), () => ({}));
 /** Презентация на языке адреса, как её собирает браузер. */
 async function open(at) {
   global.location = { pathname: at, search: "", hash: "" }; global.history = { state: null, replaceState() {} }; global.localStorage = undefined; global.document = { documentElement: {} };
-  const lang = load(js("lang.ts"), (n) => { const w = /(en|hi|bn)\.json/.exec(n); return w ? { __esModule: true, default: json(w[0]) } : n.includes("langs") ? LS : n.includes("pages") ? PG : { useSyncExternalStore: () => "ru" }; });
+  const lang = load(js("lang.ts"), (n) => { const w = /(en|hi|bn)\.json/.exec(n); return w ? { __esModule: true, default: json(w[0]) } : n.includes("langs") ? LS : n.includes("pages") ? PG : n === "../nav" ? NAV : { useSyncExternalStore: () => "ru" }; });
   const canon = load(js("canon.ts"), (n) => (n.includes("lang") ? lang : n.includes("type") ? TYPE : {})), any = new Proxy({}, { get: () => () => 1 });
   const show = load(js("MahabhavaShow.tsx") + "\nexports.build=build;", (n) => (n.includes("canon") ? canon : n.includes("/langs") ? LS : n.includes("/lang") ? lang : n.includes("/pages") ? PG : n.includes("menu/menu") && !n.includes("client") ? MENU : any));
   lang.readLang(); await new Promise((r) => setTimeout(r, 50)); return { lang, canon, show };
