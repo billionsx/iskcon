@@ -14,7 +14,7 @@ import { tonguesOf } from "../langs";
 import { set } from "../persons/kit";
 import { ORIGIN } from "../../routes";
 import { LANG_LIST, at as siteAt, indic, langsOf, type Lang } from "../langs";
-import { footBar, globalBar, localBar, nextBar, type Menu } from "../menu/menu";
+import { footBar, globalBar, localBar, nextBar, bookShelves, type Menu } from "../menu/menu";
 
 type Block = ["p" | "i", string] | ["gap"];
 interface Chapter { n: number; title: string; text: Block[] }
@@ -122,7 +122,7 @@ ${p.chapters.map((c) => `<section class="s ch" id="c${c.n}" data-t="${esc(c.titl
 ${btn("prev", "prev", SIGN.prev)}${btn("next", "next", SIGN.next)}
 <footer id="foot"><input type="range" id="seek" min="0" max="1000" value="0" aria-label="${a("place")}"><p><span id="page"></span><span id="rest"></span></p></footer>
 <dialog id="toc" class="sheet" tabindex="-1" autofocus aria-label="${a("contents")}"><div class="sheet-top"><fieldset class="seg tabs"><label><input type="radio" name="tab" value="list" checked><span>${a("contents")}</span></label><label><input type="radio" name="tab" value="marks"><span>${a("marks")}</span></label></fieldset><button type="button" class="x" aria-label="${a("close")}">${SIGN.close}</button></div>
-<nav id="list" class="roll"><a href="#cover">${esc(b.title)}</a><a href="${siteAt(l, "dasa")}" lang="sa-Latn">dāsa</a>${b.parts.map((p, i) => `<a class="pt" href="#p${i + 1}">${txt(p.name)}</a>${p.chapters.map((c) => `<a href="#c${c.n}"><i>${c.n}</i><span>${txt(c.title)}</span></a>`).join("")}`).join("")}</nav><div id="marks" class="roll" hidden></div></dialog>
+<nav id="list" class="roll"><a href="#cover">${esc(b.title)}</a><a href="${siteAt(l, "dasa")}" lang="sa-Latn">dāsa</a>${b.parts.map((p, i) => `<a class="pt" href="#p${i + 1}">${txt(p.name)}</a>${p.chapters.map((c) => `<a href="#c${c.n}"><i>${c.n}</i><span>${txt(c.title)}</span></a>`).join("")}`).join("")}${bookShelves(l, false).slice(1).map(x=>`<a href="${esc(x.href)}">${esc(x.label)}</a>`).join("")}</nav><div id="marks" class="roll" hidden></div></dialog>
 <dialog id="find" class="sheet" tabindex="-1" autofocus aria-label="${a("search")}"><div class="sheet-top"><label class="field">${SIGN.search}<input type="search" id="q" placeholder="${a("search")}" aria-label="${a("search")}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label><button type="button" class="x" aria-label="${a("close")}">${SIGN.close}</button></div><div id="hits" class="roll"></div></dialog>
 <dialog id="look" class="pop" tabindex="-1" autofocus aria-label="${a("look")}"><div class="size">${btn("less", "smaller", LETTER[l][0])}<output id="step" aria-hidden="true">${"<i></i>".repeat(9)}</output>${btn("more", "larger", LETTER[l][0])}</div>
 <fieldset class="tones" data-set="theme"><legend>${a("colour")}</legend>${["white", "paper", "grey", "black"].map((k) => `<label class="tone-${k}"><input type="radio" name="theme" value="${k}"><span aria-hidden="true">${LETTER[l][1]}</span><b>${a(k)}</b></label>`).join("")}</fieldset>

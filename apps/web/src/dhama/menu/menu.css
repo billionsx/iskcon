@@ -234,3 +234,8 @@
   .gf-map { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; gap: 24px 0; }
   .gf-map > section + section { padding-top: 0; }
 }
+/* Книга на языке посетителя — подпункт полки, не ещё один раздел. */
+.gn-panel .book-lang { font-size: var(--t-card); }
+.book-lang { font-weight: 400; white-space: nowrap; }
+.book-local { display: block; padding-inline-start: 1em; }
+.book-local a { overflow-wrap: anywhere; }
