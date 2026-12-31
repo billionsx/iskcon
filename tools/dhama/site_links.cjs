@@ -19,7 +19,7 @@ const bad = [], own = LS.at, tongueOf = (to) => LS.langAt(to)[0], bare = (to) =>
 /* ── страницы: адрес → разметка ── */
 const pages = new Map(), kind = new Map(), put = (at, html, what) => { pages.set(at, html); kind.set(at, what); };
 const shell = (m, end = true) => MENU.globalBar(m) + MENU.localBar(m) + (end ? MENU.nextBar(m) : "") + MENU.footBar(m);
-for (const slug of ["", ...PG.DHAMA_SLUGS]) for (const l of LS.langsOf(slug)) put(own(l, slug), shell({ l, here: slug }, !!slug), slug ? "презентация" : "главная");
+for (const slug of ["", ...PG.DHAMA_SLUGS]) for (const l of LS.tonguesOf(slug)) put(own(l, slug), shell({ l, here: slug }, !!slug), slug ? "презентация" : "главная");
 persons.build(SRC + "dhama/persons", tmp); for (const h of HEADS.filter((x) => x.status === "live")) LS.langsOf(h.slug).forEach((l) => put(own(l, h.slug), fs.readFileSync(`${tmp}/persona/${h.id}/${l}.html`, "utf8"), "личность"));
 shelves.build(SRC + "library", tmp); book.build(SRC + "dhama/book", tmp, ROOT + "/apps/web/public/gauranga-book"); disciples.build(SRC + "dhama/disciples", tmp); chrono.build(SRC + "dhama/chrono", tmp); const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((x) => (x.isDirectory() ? walk(d + "/" + x.name) : [d + "/" + x.name]));
 for (const f of walk(tmp)) { const s = f.endsWith(".html") && !f.includes("/persona/") && fs.readFileSync(f, "utf8"), at = s && /<link rel="canonical" href="https?:\/\/[^/"]+([^"]*)"/.exec(s)?.[1]; if (at) put(at, s, /-books$/.test(at) ? "полка" : at.endsWith("/read") ? "чтение" : /disciples$/.test(at) ? "ученики" : /parampara-chronology$/.test(at) ? "хронология" : "книга"); }

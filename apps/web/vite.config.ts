@@ -9,6 +9,7 @@ import { build as buildShelves } from "./src/library/shelf.build";
 import { build as buildBook } from "./src/dhama/book/build";
 import { build as buildDisciples } from "./src/dhama/disciples/build";
 import { build as buildChrono } from "./src/dhama/chrono/build";
+import { MORE } from "./src/dhama/langs";
 
 /**
  * Preload основного шрифта (Gentium Regular woff2) в <head>.
@@ -93,7 +94,7 @@ function words(): Plugin {
     const entry = new Set<string>(), walk = (f: string, to: Set<string>) => { if (to.has(f)) return; to.add(f); const c = bundle[f]; if (c?.type === "chunk") { c.imports.forEach((x) => walk(x, to)); for (const x of (c as { viteMetadata?: { importedCss?: Set<string> } }).viteMetadata?.importedCss ?? []) if (to === js) css.add(x); } };
     const first = chunks.find((c) => c.isEntry && c.name === "index"), show = by("src/dhama/MahabhavaShow.tsx"), page = by("src/ContentDetailPage.tsx"), en = by("src/dhama/en.json"); if (!first || !show || !page || !en) throw new Error("seo-words: не найдены файлы презентации");
     walk(first.fileName, entry); walk(page.fileName, js); walk(show.fileName, js);
-    this.emitFile({ type: "asset", fileName: "seo/files.json", source: JSON.stringify({ js: [...js].filter((x) => !entry.has(x)), css: [...css], tongue: Object.fromEntries(["en", "hi", "bn"].map((l) => [l, by(`src/dhama/${l}.json`)?.fileName]).filter(([, f]) => f).map(([l, f]) => [l, [f]])) }) });
+    this.emitFile({ type: "asset", fileName: "seo/files.json", source: JSON.stringify({ js: [...js].filter((x) => !entry.has(x)), css: [...css], tongue: Object.fromEntries([...["en", "hi", "bn"].map((l) => [l, `src/dhama/${l}.json`]), ...Object.entries(MORE).map(([l, x]) => [x.tag, `src/dhama/tongues/${l}.json`])].map(([l, f]) => [l, by(f)?.fileName]).filter(([, f]) => f).map(([l, f]) => [l, [f]])) }) });
   }, closeBundle() {
     /* куски, в которых был один css, сборка убирает в самом конце: просьба о таком файле давала 404, и сторож перезагружал страницу */
     const list = resolve(process.cwd(), "dist/seo/files.json"), all = JSON.parse(readFileSync(list, "utf8")) as { js: string[]; css: string[]; tongue: Record<string, string[]> }, here = (f: string) => existsSync(resolve(process.cwd(), "dist", f));

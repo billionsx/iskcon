@@ -12,7 +12,7 @@ import { Pic, useColumns } from "../galleries";
 import { PlayGlyph, type GuestItem } from "../DhamaGuests";
 import { clock, ratioOf } from "../lite";
 import { leave } from "../course";
-import { homePath, pageNow, phrase, t, tongue } from "../lang";
+import { homePath, pageNow, phrase, t, tongue, locale } from "../lang";
 import { at } from "../langs";
 import sayings from "./nityananda.json";
 import { calm } from "../stage";
@@ -124,10 +124,10 @@ function NameCards({ k }: { k: Kit }) {
     en: ["Nityānanda Prabhu", "Śrī Navadvīpa-dhāma-māhātmya", "Parikramā-khaṇḍa", "Chapter", "Verse", "On Harihara-kṣetra"],
     hi: ["नित्यानन्द प्रभु", "श्री नवद्वीप-धाम-माहात्म्य", "परिक्रमा-खण्ड", "अध्याय", "श्लोक", "हरिहर-क्षेत्र के विषय में"],
     bn: ["নিত্যানন্দ প্রভু", "শ্রীনবদ্বীপধাম মাহাত্ম্য", "পরিক্রমাখণ্ড", "অধ্যায়", "শ্লোক", "হরিহরক্ষেত্র সম্বন্ধে"],
-  }[l];
+  }[l as "en"];
   return <>{sayings.map((x) => {
-    const text = x.words[l].replace(/\n/g, " "), quoted = l === "ru" ? "«" + text + "»" : "“" + text + "”";
-    const num = (v: number) => v.toLocaleString(l);
+    const text = (x.words as Record<string, string>)[l].replace(/\n/g, " "), quoted = l === "ru" ? "«" + text + "»" : "“" + text + "”";
+    const num = (v: number) => v.toLocaleString(locale());
     return <li key={x.work + x.verse} data-ndm={x.chapter + "." + x.verse}>
       <figure className="ab-card"><div className="ab-say">
         {x.verse === 20 && <p className="ab-note">{place}</p>}

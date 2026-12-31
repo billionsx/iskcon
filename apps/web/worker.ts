@@ -14,7 +14,7 @@ import { darshanApi, DARSHAN_RE, NON_DARSHAN_RE } from "./src/darshan/server";
  * ровно та поломка, ради которой Н020 и написан: адрес переехал, писатель остался. */
 import { ORIGIN, ROUTES, url, SITE_HOST, MAIL_HOST, API_ORIGIN, isServiceHost } from "./src/routes";
 import { HOME_CARD, dhamaPage, isHome, pageTitle, sayOf } from "./src/dhama/pages";
-import { LANGS, at, indic, isOpen, langAt, say, twins } from "./src/dhama/langs";
+import { at, indic, isOpen, langAt, rtl, say, tongueOf, twins } from "./src/dhama/langs";
 import { readingApi } from "./src/reading/server";
 import { downloaderApi } from "./src/downloader/server";
 import { storiesSyncApi } from "./src/stories/server";
@@ -557,7 +557,7 @@ function esc(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-interface OG { title: string; description: string; image: string; url: string; locale?: string; /** Для <html lang>. */ lang?: string; twins?: [string, string][]; }
+interface OG { title: string; description: string; image: string; url: string; locale?: string; /** Для <html lang>. */ lang?: string; /** Для <html dir>: справа налево. */ dir?: string; twins?: [string, string][]; }
 
 /** Превью разделов: первый сегмент адреса → имя раздела и одна строка о нём.
  *  Адреса берутся из реестра ROUTES, а не строками (ЗКН-Н020). */
@@ -634,7 +634,7 @@ function ogFor(url: URL): OG {
   // Презентация Mahābhāva Dhāma: главная (и прежний адрес /mahabhava), семь частей, /what-is-mahabhava и /movement. Язык берётся из адреса, страницы на других языках — src/dhama/langs.ts.
   const path = segs[0] === "mahabhava" && segs.length === 1 ? "/" : "/" + segs.join("/"), part = isHome(path) ? { slug: "", lang: langAt(path)[0] } : dhamaPage(path);
   if (part) {
-    const l = part.lang, tongues = { url: origin + at(l, part.slug), locale: LANGS[l].og, lang: LANGS[l].tag, twins: twins(part.slug).map(([k, u]): [string, string] => [k, origin + u]) };
+    const l = part.lang, tongues = { url: origin + at(l, part.slug), locale: tongueOf(l).og, lang: tongueOf(l).tag, dir: rtl(l) ? "rtl" : undefined, twins: twins(part.slug).map(([k, u]): [string, string] => [k, origin + u]) };
     if (!part.slug) return { title: pageTitle(l, ""), description: say(l, HOME_CARD.say), image: origin + shareOf(""), ...tongues };
     return { title: pageTitle(l, part.slug), description: say(l, sayOf(part.slug)), image: origin + shareOf(part.slug), ...tongues };
   }
@@ -4051,7 +4051,7 @@ export default {
       const [words, files, top] = shown ? await Promise.all([own(wordsAt(here)), own("/seo/files.json"), own(firstAt(here))]) : ["", "", ""];
       const transformed = new HTMLRewriter()
         .on("#root", { element(el: Element) { if (words) el.setInnerContent(pre(url.pathname, words), { html: true }); if (top) el.after(first(here, top), { html: true }); } })
-        .on("html", { element(el: Element) { if (og.lang) el.setAttribute("lang", og.lang); if (top) el.setAttribute("class", "first"); } })
+        .on("html", { element(el: Element) { if (og.lang) el.setAttribute("lang", og.lang); if (og.dir) el.setAttribute("dir", og.dir); if (top) el.setAttribute("class", "first"); } })
         .on("title", new TitleRewriter(og.title))
         .on("head", new HeadInjector(ogTagsHtml(og) + early(here, words, files)))
         .transform(res);

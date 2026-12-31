@@ -14,7 +14,7 @@
  * Хардкод `${ORIGIN}/...` в компонентах запрещён (линтер роняет сборку).
  */
 import { DHAMA_SLUGS } from "./dhama/pages";
-import { ALL_LANGS, at, langsOf, type Lang } from "./dhama/langs";
+import { ALL_LANGS, at, tonguesOf, type AnyLang, type Lang } from "./dhama/langs";
 
 /* ЗКН-Н087 — ДОМЕН ЖИВЁТ В РЕЕСТРЕ, ПЕРЕЕЗД = ОДНА СТРОКА.
  *
@@ -102,7 +102,7 @@ export const isServiceHost = (host: string): boolean => host.endsWith(".workers.
  */
 export const ROUTES = {
   home: () => "/",
-  presentation: (lang: Lang = "en", slug = "") => at(lang, slug),
+  presentation: (lang: AnyLang = "en", slug = "") => at(lang, slug),
   /* Главная — английская, на других языках она живёт на /ru, /hi, /bn; страницы презентации — dhama/pages.ts, их адреса на языках — dhama/langs.ts. */
 
   // Служебные публичные адреса SEO (сами URL не меняются).
@@ -272,7 +272,7 @@ export function url(path: string): string {
 /** Все канонические пути — для аудита живости ссылок (tools/links-audit.py). */
 export function allCanonicalPaths(): string[] {
   return [
-    ...["", ...DHAMA_SLUGS].flatMap((x) => langsOf(x).map((l) => at(l, x))), ROUTES.practice(), ROUTES.calendar(), ROUTES.account(),
+    ...["", ...DHAMA_SLUGS].flatMap((x) => tonguesOf(x).map((l) => at(l, x))), ROUTES.practice(), ROUTES.calendar(), ROUTES.account(),
     ROUTES.dhana(), ROUTES.books(), ROUTES.katha(), ROUTES.bhajans(), ROUTES.kirtans(),
     ROUTES.prasad(), ROUTES.dhama(), ROUTES.iskcon(),
     ROUTES.krishna(), ROUTES.gauranga(), ROUTES.cookbook(),

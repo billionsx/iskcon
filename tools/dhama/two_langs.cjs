@@ -13,11 +13,12 @@ const ts = ((c) => { for (const p of c) { try { return require(p); } catch { /* 
 const RU = /[А-Яа-яЁё]/, js = (f) => ts.transpileModule(fs.readFileSync(D + f, "utf8"), { compilerOptions: { jsx: 2, module: 1, target: 9 } }).outputText;
 const load = (code, req) => { const m = { exports: {} }; new Function("module", "exports", "require", code)(m, m.exports, req); return m.exports; };
 const json = (f) => JSON.parse(fs.readFileSync(D + f, "utf8")), EN = json("en.json"), DICT = { en: EN, hi: json("hi.json"), bn: json("bn.json") };
+const REST = fs.readdirSync(D + "tongues").filter((x) => x.endsWith(".json")).map((x) => x.slice(0, -5)); for (const l of REST) DICT[l] = json(`tongues/${l}.json`);
 /* langs.ts читается как есть, кроме одного: здесь страницы хинди и бенгали открыты все, чтобы сверить их до выхода */
 const LS = load(js("langs.ts"), (n) => json(n.replace("./", ""))), PG = load(js("pages.ts"), () => LS), MENU = load(js("menu/menu.ts"), (n) => (n.includes("langs") ? LS : PG)), TYPE = load(js("type.ts"), () => ({}));
 const set = (l) => {
   if (l === true || l === false) l = l ? "en" : "ru"; global.location = { pathname: LS.at(l), search: "", hash: "" }; global.history = { state: null, replaceState() {} }; global.localStorage = undefined;
-  const lang = load(js("lang.ts"), (n) => (/(en|hi|bn)\.json/.test(n) ? { __esModule: true, default: DICT[/(en|hi|bn)\.json/.exec(n)[1]] } : n.includes("langs") ? { ...LS, isOpen: () => true } : n.includes("pages") ? PG : { useSyncExternalStore: () => "ru" }));
+  const lang = load(js("lang.ts"), (n) => (n.endsWith(".json") ? { __esModule: true, default: DICT[/([a-z-]+)\.json$/.exec(n)[1]] } : n.includes("langs") ? { ...LS, isOpen: () => true } : n.includes("pages") ? PG : { useSyncExternalStore: () => "ru" }));
   const canon = load(js("canon.ts"), (n) => (n.includes("lang") ? lang : n.includes("type") ? TYPE : {})); const any = new Proxy({}, { get: () => () => 1 });
   const show = load(js("MahabhavaShow.tsx") + "\nexports.build=build;", (n) => (n.includes("canon") ? canon : n.includes("/langs") ? LS : n.includes("/lang") ? lang : n.includes("/pages") ? PG : n.includes("menu/menu") && !n.includes("client") ? MENU : any)); lang.readLang(); return { lang, canon, show };
 };
@@ -115,22 +116,24 @@ async function tongues(live) {
   const out = [], to = process.argv.indexOf("--tongues"), en = set("en"); await new Promise((r) => setTimeout(r, 20)); const skip = new Set(["src", "poster", "id", "img", "images", "link", "t", "fx", "look", "kind", "mark", "key", "ar", "slug", "href", "url", "by", "as"]);
   const blocks = (live.page ?? live.item ?? live).blocks ?? live.blocks, pages = ["", ...PG.DHAMA_SLUGS], all = (x) => pages.map((p) => [p, x.lang.inRussian(() => x.show.build(structuredClone(blocks), p))]);
   const words = (v, k, f) => { if (typeof v === "string") { if (!skip.has(k) && v.trim()) f(v); } else if (Array.isArray(v)) v.forEach((y) => words(y, k, f)); else if (v && typeof v === "object") for (const q in v) words(v[q], q, f); };
-  for (const l of ["hi", "bn"]) {
-    const x = set(l), lack = new Map(); await new Promise((r) => setTimeout(r, 20));
-    for (const [p, { scenes, lead, extras }] of all(x)) words([scenes, lead, ["eyebrow", "slogan", "visitors", "icons"].map((k) => extras[k])], "", (s) => { const y = x.canon.typo(x.canon.own(s)); if (RU.test(y) || (/[āīūṛṝṅñṭḍṇśṣḥṁ]/i.test(y.replace(/dāsa/g, "")) && !/[\u0900-\u09ff]/.test(y))) (lack.get(s) ?? lack.set(s, new Set()).get(s)).add(p); });
+  for (const l of ["hi", "bn", ...REST]) {
+    const x = set(l), latin = /^(es|pt-br|fr|vi|id)$/.test(l), own = /[\u0600-\u06ff\u0900-\u09ff\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/, lack = new Map(); await new Promise((r) => setTimeout(r, 20));
+    for (const [p, { scenes, lead, extras }] of all(x)) words([scenes, lead, ["eyebrow", "slogan", "visitors", "icons"].map((k) => extras[k])], "", (s) => { const y = x.canon.typo(x.canon.own(s)); if (RU.test(y) || (!latin && /[āīūṛṝṅñṭḍṇśṣḥṁ]/i.test(y.replace(/dāsa/g, "")) && !own.test(y) && !/translit/.test(p) && !BENGALI.test(y))) (lack.get(s) ?? lack.set(s, new Set()).get(s)).add(p); });
     const shown = [...lack].filter(([, ps]) => [...ps].some((p) => LS.isOpen(l, p)));
     out.push(...shown.map(([s, ps]) => `нет слов на языке ${l} (${[...ps].map((p) => "/" + p).join(", ")}): ${s.slice(0, 100)}`)); console.log(`${l}: не переведено ${lack.size}, из них на открытых страницах ${shown.length}`);
     if (to > 0) { const e = set("en"); await new Promise((r) => setTimeout(r, 20)); fs.writeFileSync(path.join(process.argv[to + 1], `lack.${l}.json`), JSON.stringify([...lack].map(([ru, ps]) => ({ ru, en: e.canon.own(ru), pages: [...ps] })), null, 1)); }
   }
   /* имена страниц, меню и строки phrase(): без перевода они молча встают по-английски, поэтому каждая пара «английское, русское» в коде сверяется со словарями */
-  const W = { hi: json("menu/words.hi.json"), bn: json("menu/words.bn.json") }, files = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((x) => (x.isDirectory() ? files(d + x.name + "/") : [d + x.name]));
+  const W = { hi: json("menu/words.hi.json"), bn: json("menu/words.bn.json"), ...json("menu/words.more.json") }, files = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((x) => (x.isDirectory() ? files(d + x.name + "/") : [d + x.name]));
   for (const f of files(D).filter((x) => /\.tsx?$/.test(x) && !/\.test\./.test(x))) {
-    const s = ts.createSourceFile(f, fs.readFileSync(f, "utf8"), 9, true), pair = (a, b, nd) => { if (!a || !b || !ts.isStringLiteralLike(a) || !ts.isStringLiteralLike(b) || a.text.length < 2 || RU.test(a.text) || !RU.test(b.text)) return; const no = ["hi", "bn"].filter((l) => !W[l][a.text]); if (no.length) out.push(`нет слов на языке ${no.join(" и ")} (${path.relative(D, f)}:${s.getLineAndCharacterOfPosition(nd.getStart()).line + 1}): ${a.text.slice(0, 100)}`); };
+    const s = ts.createSourceFile(f, fs.readFileSync(f, "utf8"), 9, true), pair = (a, b, nd) => { if (!a || !b || !ts.isStringLiteralLike(a) || !ts.isStringLiteralLike(b) || a.text.length < 2 || RU.test(a.text) || !RU.test(b.text)) return; const no = ["hi", "bn", ...REST].filter((l) => !W[l][a.text]); if (no.length) out.push(`нет слов на языке ${no.join(" и ")} (${path.relative(D, f)}:${s.getLineAndCharacterOfPosition(nd.getStart()).line + 1}): ${a.text.slice(0, 100)}`); };
     (function look(nd) { if (ts.isArrayLiteralExpression(nd) && nd.elements.length === 2) pair(nd.elements[0], nd.elements[1], nd); if (ts.isCallExpression(nd) && /\bphrase$/.test(nd.expression.getText())) pair(nd.arguments[0], nd.arguments[1], nd); ts.forEachChild(nd, look); })(s);
   }
   if (out.length) out.push("каждой строке выше нужен перевод в src/dhama/hi.json и bn.json (слова меню и phrase() в menu/words.*.json): CLAUDE.md, «Четыре языка»; имена по docs/dhama/names.md");
   void en; return out;
 }
 const ODD = [];
+/** Стих письмом подлинника: на языках без индийского письма стоит латиницей. */
+const BENGALI = /(āche yata|pracāra haibe|vigrahārādhana|Golokera|Rādhike)/;
 /** Русские слова, которых читатель не видит: по ним код узнаёт место в тексте базы. */
 const KNOWN = [/: vec|: float|: uniform/, /MahabhavaShow\.tsx:\d+: (С 2017 года проявлено более 150 Личностей|стихи?|песнь|глава)$/, /path\.tsx:\d+: (Мадхья [\d.]+|\d+, стихи? .*|Шри Чайтанья Чаритамрита, Мадхья-лила, глава|· комментарий Шрилы Прабхупады)$/];   // ссылки собираются из частей и переводятся целиком

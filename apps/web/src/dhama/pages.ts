@@ -8,7 +8,7 @@
  *
  * id — знак части и её место на главной (#lineage), slug — адрес её страницы: /lineage по-английски и /ru/lineage по-русски.
  */
-import { isOpen, langAt, noteSlugs, say, type Lang, type Pair } from "./langs";
+import { indic, isOpen, langAt, noteSlugs, say, solid, type AnyLang, type Pair } from "./langs";
 export type { Pair };
 /** name — имя в меню, строке страницы и подвале. Семь имён утверждены владельцем 29.12.2026: «Да, ставь названия». */
 export interface DhamaPart { id: string; slug: string; label: string; name: Pair; title: Pair; say: Pair; image: string }
@@ -87,7 +87,7 @@ export const SITE_ORDER: readonly { slug: string; name: Pair; spa: boolean }[] =
 /** Слаги страниц, которые открываются внутри презентации, кроме главной. */
 export const DHAMA_SLUGS: readonly string[] = SITE_ORDER.filter((x) => x.spa).map((x) => x.slug);
 /** /lineage, /ru/lineage, /hi/lineage → { slug, lang }; чужой адрес и страница, которой на этом языке ещё нет, → null. */
-export function dhamaPage(path: string): { slug: string; lang: Lang } | null {
+export function dhamaPage(path: string): { slug: string; lang: AnyLang } | null {
   const [lang, slug] = langAt(path); return DHAMA_SLUGS.includes(slug) && isOpen(lang, slug) ? { slug, lang } : null;
 }
 /** Главная на одном из языков: /, /ru, /hi, /bn. */
@@ -104,8 +104,8 @@ export const LEVELS_SAY: Pair = ["Mahābhāva is the highest expression of ecsta
 /** Строка о странице презентации по её адресу. */
 export const sayOf = (slug: string): Pair => DHAMA_PARTS.find((x) => x.slug === slug)?.say ?? (slug === LEVELS ? LEVELS_SAY : MOVEMENT_SAY);
 /** Заголовок вкладки и ссылки в поиске: имя страницы из меню, её заголовок и имя сайта. Один на воркер и на переходы внутри презентации. */
-export function pageTitle(l: Lang, slug: string): string {
-  const site = say(l, HOME_CARD.name), end = l === "hi" || l === "bn" ? "। " : ". ", x = DHAMA_PARTS.find((y) => y.slug === slug); if (!slug) return l === "en" ? DHAMA_NAME : `${DHAMA_NAME}: ${site}`;
+export function pageTitle(l: AnyLang, slug: string): string {
+  const site = say(l, HOME_CARD.name), end = indic(l) ? "। " : solid(l) ? "。" : ". ", x = DHAMA_PARTS.find((y) => y.slug === slug); if (!slug) return l === "en" ? DHAMA_NAME : `${DHAMA_NAME}: ${site}`;
   if (!x) return say(l, sitePage(slug)!.name) + end + site;
   const name = say(l, x.name), title = say(l, x.title); return [title.includes(name) ? "" : name, title, title.includes(site) ? "" : site].filter(Boolean).join(end);
 }

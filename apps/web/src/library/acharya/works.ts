@@ -56,7 +56,7 @@ export interface WorkPage { lang: Lang; id: string; text: boolean; open: boolean
 const PARENTS = new Set(WORKS.filter((w) => w.text && w.in).map((w) => w.in));
 /** Чья страница по адресу: одна из страниц трудов, общий список или move, если такого труда нет. */
 export function worksAt(path: string): { page?: WorkPage; move?: string } | null {
-  const [lang, bare] = langAt(path), m = /^acharya-books\/works(?:\/([a-z0-9-]*))?$/.exec(bare); if (!m || !path.startsWith("/")) return null;
+  const [lang, bare] = langAt(path) as [Lang, string], m = /^acharya-books\/works(?:\/([a-z0-9-]*))?$/.exec(bare); if (!m || !path.startsWith("/")) return null;
   const id = m[1] ?? "", w = id ? BY_ID.get(id) : undefined, slug = ROOT.slice(1) + (id ? "/" + id : ""); if (id && !w) return { move: nearest(lang, ROOT) };
   if (!isOpen(lang, slug)) return { move: addressOf("en", slug) };
   const name = w ? titleOf(w, lang) : UI.all[lang], up = w?.in ? BY_ID.get(w.in) : undefined, stop = indic(lang) ? "। " : ". ";

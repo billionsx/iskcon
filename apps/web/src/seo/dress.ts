@@ -10,7 +10,7 @@ import { personaAt } from "../dhama/persons/address";
 import { BOOK_NAME, bookAt, bookFiles } from "../dhama/book/address";
 import { ACHARYAS, KINDS, WORKS, worksAt } from "../library/acharya/works";
 import { titleOf } from "../library/acharya/native";
-import { ALL_LANGS, LANGS, LANG_LIST, isOpen as openIn, say, tongueOf, type Lang } from "../dhama/langs";
+import { ALL_LANGS, LANGS, isOpen as openIn, near, say, tongueOf, type Lang } from "../dhama/langs";
 import { join, split } from "./langs";
 import { twinsOf, type Hint } from "./policy";
 
@@ -61,13 +61,13 @@ function subject(path: string, l: Lang, s: Seen): Ld | null {
 function graph(path: string, s: Seen, way0?: Hint["way"]): Ld {
   const { l, t, bare } = split(path), url = abs(path), name = short(s.title), list: Ld[] = [];
   const org: Ld = { "@type": "Organization", "@id": ORG, name: DHAMA_NAME, alternateName: NAMES, url: SITE_URL, logo: { "@type": "ImageObject", url: canonicalUrl(ROUTES.siteIcon()), width: 512, height: 512 }, foundingDate: "2009" };
-  const site: Ld = { "@type": "WebSite", "@id": SITE, name: DHAMA_NAME, alternateName: NAMES, url: SITE_URL, inLanguage: LANG_LIST.filter((x) => openIn(x, "")).map((x) => LANGS[x].tag), publisher: { "@id": ORG } };
+  const site: Ld = { "@type": "WebSite", "@id": SITE, name: DHAMA_NAME, alternateName: NAMES, url: SITE_URL, inLanguage: ALL_LANGS.filter((x) => openIn(x, "")).map((x) => tongueOf(x).tag), publisher: { "@id": ORG } };
   const what = subject(path, l, s), many = bare === "/disciples" || bare === "/acharya-books/works" || bare === "/prabhupada-books" || bare === "/acharya-books";
   const page: Ld = { "@type": many ? "CollectionPage" : "WebPage", "@id": url + "#page", url, name, description: s.about, inLanguage: t.tag, isPartOf: { "@id": SITE }, ...(s.image ? { primaryImageOfPage: { "@type": "ImageObject", url: s.image } } : {}) };
   if (bare === "/") { page.about = { "@id": ORG }; list.push(site, org, page); return { "@context": "https://schema.org", "@graph": list }; }
   const way: [string, string][] = [[DHAMA_NAME, "/"], ...(way0 ?? road(bare, l, s.title))];
   page.breadcrumb = { "@id": url + "#way" }; if (what) page.mainEntity = what;
-  list.push({ "@type": "WebSite", "@id": SITE, name: DHAMA_NAME, url: SITE_URL }, page, { "@type": "BreadcrumbList", "@id": url + "#way", itemListElement: way.map(([n, b], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: abs(join(l, b)) })) });
+  list.push({ "@type": "WebSite", "@id": SITE, name: DHAMA_NAME, url: SITE_URL }, page, { "@type": "BreadcrumbList", "@id": url + "#way", itemListElement: way.map(([n, b], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: abs(near(l, b)) })) });
   return { "@context": "https://schema.org", "@graph": list };
 }
 

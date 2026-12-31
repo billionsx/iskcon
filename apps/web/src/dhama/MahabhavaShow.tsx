@@ -27,10 +27,10 @@ import { CHAPTERS } from "./menu/menu";
 import { DHAMA_PARTS, LEVELS, LEVELS_SAY, sitePage } from "./pages";
 import { Numbers } from "./numbers";
 import { Vision, flatDraws, rehearseScenes, type VisionFx, type VisionPart } from "./visions";
-import { english, pageNow, phrase, setLang, t, tongue, tr, useLang, usePage, inRussian, type Lang, type Page } from "./lang";
-import { LANGS, say as word } from "./langs";
+import { english, pageNow, phrase, setLang, t, tongue, tr, useLang, usePage, inRussian, dirOf, tagOf, type Lang, type Page } from "./lang";
+import { quoteIn, say as word } from "./langs";
 /** Каким письмом стоит подлинник на странице каждого языка. */
-const LETTERS = { en: "bn-Latn", ru: "bn-Cyrl", hi: "bn-Deva", bn: "bn" } as const;
+const LETTERS: Partial<Record<Lang, string>> = { ru: "bn-Cyrl", hi: "bn-Deva", bn: "bn" }, letters = () => LETTERS[tongue()] ?? "bn-Latn";
 import { Aside as Beside, BeyondCards, Enter, Opening, type Beyond, type Card } from "./beyond";
 import { unveil } from "./first"; import { warmFlora } from "./flora"; import { studio, warmShades } from "./shade"; import { PLATES } from "./plates"; import { warmBrushes } from "./brushes";
 import { drawPath, BhaktiPath } from "./path"; import { Levels } from "./levels";
@@ -132,7 +132,7 @@ interface Extras {
 
 const isPath = (s: string | null) => !!s && (s.match(/→/g) || []).length >= 4 && s.length < 160;
 /** Слова писаний и ачарьев — всегда в кавычках: часть цитат пришла без них. */
-const quoted = (s: string) => (/[\u0900-\u09FF]/.test(s) ? `“${s.replace(/[“”]|\s*[.।]$/g, "")}${/[॥?!…]$/.test(s) ? "" : "।"}”` : !/[А-Яа-яЁё]/.test(s) ? `“${s.replace(/[“”]|\.$/g, "")}.”` : /^[«„]/.test(s) ? s : `«${s.replace(/\.$/, "")}».`);
+const quoted = (s: string) => (!/[А-Яа-яЁё]/.test(s) && !["en", "ru", "hi", "bn"].includes(tongue()) ? quoteIn(s, tongue()) : /[\u0900-\u09FF]/.test(s) ? `“${s.replace(/[“”]|\s*[.।]$/g, "")}${/[॥?!…]$/.test(s) ? "" : "।"}”` : !/[А-Яа-яЁё]/.test(s) ? `“${s.replace(/[“”]|\.$/g, "")}.”` : /^[«„]/.test(s) ? s : `«${s.replace(/\.$/, "")}».`);
 
 /** Блоки страницы → сцены. Первый кадр и вводка уходят в героя. */
 function build(blocks: Block[], page: Page = "") {
@@ -397,7 +397,7 @@ function Prophecy({ s }: { s: Extract<Scene, { t: "prophecy" }> }) {
         <small>{typo("Огни: города с храмами и центрами ИСККОН")}</small>
         <figure className="mds-steps">
           <div {...at(0)}>
-            <p lang={LETTERS[tongue()]} style={VERSE}>{s.translit.split("\n").map((x, k) => <span key={k}>{x}</span>)}</p>
+            <p lang={letters()} style={VERSE}>{s.translit.split("\n").map((x, k) => <span key={k}>{x}</span>)}</p>
             <blockquote style={VERSE}>{typo(quoted(s.verse))}</blockquote>
             <Sign text={s.source} />
           </div>
@@ -506,7 +506,7 @@ function Sign({ text, gloss }: { text: string; gloss?: Proof["gloss"] }) {
   if (english()) return <figcaption className="mds-src">{t(text).split("||").map((x, i) => { const q = x.split("|"), by = q.filter((y) => y[0] === "~"), [first, ...rest] = q.filter((y) => y[0] !== "~"); return <span key={i}><cite>{say(typo(first))}</cite>{rest.length > 0 && <i>{typo(rest.reduce((a, y) => a + (/^\d+(?!\d| ?\p{L})/u.test(y) ? "\u00a0" : ", ") + y))}</i>}{by.map((y, k) => <small key={k}>{typo(y.slice(1))}</small>)}</span>; })}</figcaption>;
   return (
     <>
-      {gloss && <dl className="mds-gloss"><dt lang={LETTERS[tongue()]}>{typo(gloss.term)}</dt><dd>{typo(gloss.mean)}</dd></dl>}
+      {gloss && <dl className="mds-gloss"><dt lang={letters()}>{typo(gloss.term)}</dt><dd>{typo(gloss.mean)}</dd></dl>}
       <figcaption className="mds-src">{text.replace(/ · (?=«)/g, ", ").split(/\s+·\s+/).map((x, i) => {
         if (/^(?:перевод|наш перевод|комментарий|объяснение)/i.test(x)) return <small key={i}>{typo(x.slice(0, 1).toLocaleUpperCase("ru") + x.slice(1))}</small>;
         const [y, by] = x.split(/,? (?=(?:комментарий|объяснение) )/); const m = y.match(/^(«[^»]+»|[^,«]+?)(?:,? (?=«)|, )([\s\S]+)$/);
@@ -529,10 +529,10 @@ function Lit({ text, hot }: { text: string; hot?: string }) {
  *  держит пустоту под соседними: «Конченные пустые места» (владелец, 28.12.2026). */
 const LONG = 190;
 function brief(text: string, hot?: string): string {
-  if (text.length <= LONG + 50) return text; const bits = text.match(/[^.!?…]+(?:[.!?…]+[»“”’)\]⁠]*\s*|$)/g) ?? [text]; if (bits.join("") !== text || bits.length < 2) return text;
+  if (text.length <= LONG + 50) return text; const bits = text.match(/[^.!?…。！？؟]+(?:[.!?…。！？؟]+[»“”’」』)\]⁠\u202f]*\s*|$)/g) ?? [text]; if (bits.join("") !== text || bits.length < 2) return text;
   let a = 0, z = 0; if (hot) { const at = text.indexOf(hot); let sum = 0; for (let i = 0; i < bits.length; i++) { if (sum <= at) a = i; if (sum < at + hot.length) z = i; sum += bits[i].length; } }
   const size = () => bits.slice(a, z + 1).join("").length; for (let go = true; go;) { go = false; if (z < bits.length - 1 && size() + bits[z + 1].length <= LONG) { z++; go = true; } else if (a > 0 && size() + bits[a - 1].length <= LONG) { a--; go = true; } }
-  if (size() > text.length - 50) return text; const open = /^[«“]/.test(text) ? text[0] : "", shut = /[»”]\.?$/.exec(text)?.[0] ?? "";
+  if (size() > text.length - 50) return text; const open = /^[«“「]/.test(text) ? text[0] : "", shut = /[»”」]\.?$/.exec(text)?.[0] ?? "";
   return (a ? open + "…" : "") + bits.slice(a, z + 1).join("").trim() + (z < bits.length - 1 ? " …" + shut : "");
 }
 function CardQuote({ x, row }: { x: Proof; row: boolean }) {
@@ -606,12 +606,12 @@ function Show({ name, blocks, onBack, cover, onOpen }: { name: string; blocks: B
     setLang(to);
   };
   useLayoutEffect(() => {
-    document.documentElement.lang = lang === "wait" ? "" : LANGS[lang].tag; const el = root.current, at = seat.current; if (!el || !at || lang === "wait") return; seat.current = null;
+    document.documentElement.lang = lang === "wait" ? "" : tagOf(lang); document.documentElement.dir = dirOf(lang); const el = root.current, at = seat.current; if (!el || !at || lang === "wait") return; seat.current = null;
     const land = () => { const all = [...(el.querySelector(".mds-main")?.children ?? [])], k = at.by ? all.findIndex((x) => mark(x) === at.by) : -1; const n = k < 0 ? all[at.i] : all[k + at.d]; if (!n) return; const r = n.getBoundingClientRect(); el.scrollTop += r.top + r.height * at.f - 80; };
     let free = false; const stop = () => { free = true; }; el.addEventListener("wheel", stop, { once: true, passive: true }); el.addEventListener("touchstart", stop, { once: true, passive: true });
     land(); requestAnimationFrame(land); const late = [120, 300, 600, 1000, 1600].map((ms) => setTimeout(() => { if (!free) land(); }, ms)); return () => { late.forEach(clearTimeout); el.removeEventListener("wheel", stop); el.removeEventListener("touchstart", stop); };
   }, [lang]);
-  useEffect(() => () => { document.documentElement.lang = "ru"; }, []);
+  useEffect(() => () => { document.documentElement.lang = "ru"; document.documentElement.dir = "ltr"; }, []);
   useLayoutEffect(() => (lang === "wait" || !root.current ? undefined : unveil(root.current)), [lang === "wait"]);   // первый экран из самой страницы уходит, когда живой готов
 
   // На touch — до первого видимого кадра: первый свайп не теряется.

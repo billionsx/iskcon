@@ -4,6 +4,6 @@
 import { at, tongueOf, langAt, type Lang, type Tongue } from "../dhama/langs";
 
 /** /ru/history → { l: "ru", t, slug: "history", bare: "/history" }; /ru → { l: "ru", t, slug: "", bare: "/" }. */
-export function split(path: string): { l: Lang; t: Tongue; slug: string; bare: string } { const [l, slug] = langAt(path); return { l, t: tongueOf(l), slug, bare: "/" + slug }; }
+export function split(path: string): { l: Lang; t: Tongue; slug: string; bare: string } { const [l, slug] = langAt(path) as [Lang, string]; return { l, t: tongueOf(l), slug, bare: "/" + slug }; }
 /** Та же страница на языке: join("hi", "/history") → /hi/history. */
 export const join = (l: Lang, bare: string): string => at(l, bare.slice(1));

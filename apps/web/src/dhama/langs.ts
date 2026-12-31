@@ -94,7 +94,7 @@ export const MORE: Record<MoreLang, Tongue> = {
 export const isMore = (l: string): l is MoreLang => l in MORE;
 export const tongueOf = (l: AnyLang): Tongue => (isMore(l) ? MORE[l] : LANGS[l]);
 export const ALL_LANGS: readonly AnyLang[] = [...LANG_LIST, ...(Object.keys(MORE) as MoreLang[])];
-const EARLY: readonly string[] = ["parampara-chronology", "s-class"];
+const EARLY: readonly string[] = ["", "parampara-chronology", "s-class"];
 /** Индийское письмо: своя высота строки, без разрядки и курсива (menu/tongues.css), без склеек русского и английского набора (type.ts). */
 export const indic = (l: AnyLang): boolean => l === "hi" || l === "bn";
 
@@ -116,8 +116,8 @@ export const at = (l: AnyLang, slug = "", hash = ""): string => (tongueOf(l).pre
 /** Ссылка со страницы на языке: пока страницы на нём нет, ведёт на английскую. href — адрес без языка, можно с якорем. */
 export const near = (l: AnyLang, href: string): string => { const [path, hash] = href.replace(/^\//, "").split("#"); return at(isOpen(l, path) ? l : "en", path, hash); };
 /** Язык и адрес без языка: /hi/lineage → ["hi", "lineage"]. Код новых языков приходит так же; какая страница на нём есть, отвечает isOpen. */
-export function langAt(path: string): [Lang, string] {
-  const p = path.replace(/^\/+|\/+$/g, ""), k = ALL_LANGS.find((l) => l !== "en" && (p === l || p.startsWith(l + "/"))) as Lang | undefined; return k ? [k, p.slice(k.length + 1)] : ["en", p];
+export function langAt(path: string): [AnyLang, string] {
+  const p = path.replace(/^\/+|\/+$/g, ""), k = ALL_LANGS.find((l) => l !== "en" && (p === l || p.startsWith(l + "/"))) ; return k ? [k, p.slice(k.length + 1)] : ["en", p];
 }
 /** Месяцы словами: у браузеров и Node они на хинди и бенгали пишутся по-разному, на сайте всегда одинаково. */
 export const MONTHS: Partial<Record<Lang, readonly string[]>> = {
@@ -128,8 +128,15 @@ export const MONTHS: Partial<Record<Lang, readonly string[]>> = {
 export const twins = (slug: string): [string, string][] => [...tonguesOf(slug).map((l): [string, string] => [tongueOf(l).tag, at(l, slug)]), ["x-default", at("en", slug)]];
 
 /** Кавычки и конец фразы: «…». — “…” с точкой внутри — “…।” */
-const MARKS: Record<Lang, [open: string, close: string, stop: string]> = { en: ["“", "”", "."], ru: ["«", "»", "."], hi: ["“", "”", "।"], bn: ["“", "”", "।"] };
-export const opening = (l: Lang): string => MARKS[l][0];
+const MARKS: Record<AnyLang, [open: string, close: string, stop: string]> = { en: ["“", "”", "."], ru: ["«", "»", "."], hi: ["“", "”", "।"], bn: ["“", "”", "।"],
+  es: ["“", "”", "."], "pt-br": ["“", "”", "."], fr: ["«\u202f", "\u202f»", "."], "zh-hans": ["“", "”", "。"], "zh-hant": ["「", "」", "。"], ja: ["「", "」", ""], vi: ["“", "”", "."], ko: ["“", "”", "."], id: ["“", "”", "."], ar: ["«", "»", "."] };
+export const opening = (l: AnyLang): string => MARKS[l][0];
+/** Строка читается справа налево. */
+export const rtl = (l: AnyLang): boolean => l === "ar";
+/** Слова пишутся без пробелов: переносы ставит сам браузер (word-break: auto-phrase), склеек слов нет. */
+export const solid = (l: AnyLang): boolean => l === "zh-hans" || l === "zh-hant" || l === "ja";
+/** Цитата, которую код собирает сам: без кавычек и точки на входе, со своими на выходе. */
+export const quoteIn = (s: string, l: AnyLang): string => { const [a, z, stop] = MARKS[l], t = s.replace(/^[“«「\s\u202f\u00a0]+|[”»」\s\u202f\u00a0]+$/g, "").replace(/\s*[.।。]$/, ""); return a + t + (/[?!…॥？！]$/.test(t) ? "" : stop) + z; };
 /** Цитата с закрывающей кавычкой и точкой на своём месте: по-русски точка после кавычки, на остальных языках внутри. */
 export const closed = (s: string, l: Lang): string => { const t = s.replace(/[.।]$/, ""), stop = /[?!…॥]$/.test(t) ? "" : MARKS[l][2]; return l === "ru" ? `${t}»${stop}` : `${t}${stop}”`; };
 export const cited = (s: string, l: Lang): string => opening(l) + closed(l === "ru" ? s : s.replace(/“/g, "‘").replace(/”/g, "’"), l);

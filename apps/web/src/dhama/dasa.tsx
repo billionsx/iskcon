@@ -12,7 +12,8 @@ export function say(text: string): ReactNode {
     const at = m.index ?? 0, before = text.slice(0, at), after = text.slice(at + 4);
     const word = before.match(/([\p{L}\p{M}]+)[\s\u00a0]+$/u)?.[1];
     const name = word && /^\p{Script=Latin}/u.test(word) && /^\p{Lu}/u.test(word) && !/^(As|But|Somehow|When|For|Then|If|With|To|And|How|Why|So|From|After|Before|Yet|Once)$/.test(word);
-    if (/[\p{L}\p{M}]$/u.test(before) || /^[\p{L}\p{M}]/u.test(after) || name || /^\s+(Bābājī|Gosvāmī|Ṭhākura|Kavirāja|Prabhu|Mahārāja)/u.test(after)) continue;
+    const other = !["en", "ru", "hi", "bn"].includes(tongue());   // на остальных языках имя узнаётся по диакритике или по списку: «Cuando dāsa conoció» не имя
+    if (/[\p{Script=Latin}\p{M}]$/u.test(before) || /^[\p{Script=Latin}\p{M}]/u.test(after) || (name && (!other || /[āīūṛṣṇṅñṭḍśḥṁ]/.test(word) || /^(Narottama|Mukunda|Locana|Ananta|Vinoda)$/.test(word))) || /^\s+(Bābājī|Gosvāmī|Ṭhākura|Kavirāja|Prabhu|Mahārāja)/u.test(after)) continue;
     parts[parts.length - 1] += text.slice(from, at); parts.push(""); from = at + 4;
   }
   parts[parts.length - 1] += text.slice(from); if (parts.length === 1) return text;

@@ -37,7 +37,7 @@ const TABS = /^(?:search|favorites|notes|note\/[^/]+|print)$/;
 export interface LibPage { open: boolean; lang: Lang; title: string; description: string; image: string; url: string; en: string; ru: string; /** Языки, на которых страница есть на самом деле: тег → адрес. */ twins: [string, string][] }
 /** Полка на хинди и бенгали: готовая страница (shelf.build.ts). Книга внутри неё пока открывается по-английски. */
 export function shelfAt(path: string): { page?: string; lang?: Tongue; move?: string } | null {
-  const [lang, slug] = langAt(path); if (lang === "en" || lang === "ru") return null;
+  const [lang, slug] = langAt(path) as [Tongue, string]; if (lang === "en" || lang === "ru") return null;
   const side = SIDES.find((s) => slug === s.root.slice(1) || slug.startsWith(s.root.slice(1) + "/")); if (!side || !openIn(lang, side.root.slice(1))) return null;
   const home = addressOf(lang, side.root.slice(1)); if (path === home) return { page: `/shelf-pages/${lang}-${side.root.slice(1)}`, lang };
   if (slug === side.root.slice(1)) return { move: home };

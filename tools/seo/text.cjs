@@ -15,7 +15,7 @@ const LS = load(js("langs.ts"), (n) => json(n.replace("./", ""))), PG = load(js(
 /** Презентация на языке адреса, как её собирает браузер. */
 async function open(at) {
   global.location = { pathname: at, search: "", hash: "" }; global.history = { state: null, replaceState() {} }; global.localStorage = undefined; global.document = { documentElement: {} };
-  const lang = load(js("lang.ts"), (n) => { const w = /(en|hi|bn)\.json/.exec(n); return w ? { __esModule: true, default: json(w[0]) } : n.includes("langs") ? LS : n.includes("pages") ? PG : n === "../nav" ? NAV : { useSyncExternalStore: () => "ru" }; });
+  const lang = load(js("lang.ts"), (n) => { const w = /\.\/((?:tongues\/)?[a-z-]+\.json)$/.exec(n); return w ? { __esModule: true, default: json(w[1]) } : n.includes("langs") ? LS : n.includes("pages") ? PG : n === "../nav" ? NAV : { useSyncExternalStore: () => "ru" }; });
   const canon = load(js("canon.ts"), (n) => (n.includes("lang") ? lang : n.includes("type") ? TYPE : {})), any = new Proxy({}, { get: () => () => 1 });
   const show = load(js("MahabhavaShow.tsx") + "\nexports.build=build;", (n) => (n.includes("canon") ? canon : n.includes("/langs") ? LS : n.includes("/lang") ? lang : n.includes("/pages") ? PG : n.includes("menu/menu") && !n.includes("client") ? MENU : any));
   lang.readLang(); await new Promise((r) => setTimeout(r, 50)); return { lang, canon, show };
@@ -73,10 +73,10 @@ function first(o, blocks, slug, l) {
   if (!live) { console.log("::warning::живые блоки не ответили, слова взяты из запасного снимка"); live = JSON.parse(fs.readFileSync(ROOT + "/apps/web/src/seo/blocks.json", "utf8")); }
   const blocks = live.blocks.filter((b) => b.kind !== "extras"), was = live.blocks.find((b) => b.kind === "extras");
   blocks.push({ kind: "extras", image: null, text: JSON.stringify({ ...(was ? JSON.parse(was.text) : {}), ...JSON.parse(fs.readFileSync(ROOT + "/docs/data/dhama/original-extras.json", "utf8")) }) });
-  const list = []; for (const l of LS.LANG_LIST) for (const slug of ["", ...PG.DHAMA_SLUGS]) {
-    if (!LS.isOpen(l, slug)) continue; const at = LS.at(l, slug), tag = LS.LANGS[l].tag;   // страницы, которой на языке ещё нет, нет и здесь
+  const list = []; for (const l of LS.ALL_LANGS) for (const slug of ["", ...PG.DHAMA_SLUGS]) {
+    if (!LS.isOpen(l, slug)) continue; const at = LS.at(l, slug), tag = LS.tongueOf(l).tag;   // страницы, которой на языке ещё нет, нет и здесь
     const o = await open(at), s = page(o, blocks, slug, l), f = path.join(out, "seo", tag, (slug || "home") + ".html"), n = s.replace(/<[^>]+>/g, " ").split(/\s+/).length;
-    if (n < 60) throw new Error(`${at}: слов всего ${n}`); if (l !== "ru" && /[А-Яа-яЁё]/.test(s)) list.push(`::warning::${at}: русские слова не на своём языке: ${/.{0,60}[А-Яа-яЁё].{0,60}/.exec(s)[0]}`);
+    if (n < 60 && !LS.solid(l)) throw new Error(`${at}: слов всего ${n}`); if (l !== "ru" && /[А-Яа-яЁё]/.test(s)) list.push(`::warning::${at}: русские слова не на своём языке: ${/.{0,60}[А-Яа-яЁё].{0,60}/.exec(s)[0]}`);
     const top = first(o, blocks, slug, l); if (!top) list.push(`::warning::${at}: первого экрана нет, до скриптов страница чёрная`); else if (l !== "ru" && /[А-Яа-яЁё]/.test(top)) throw new Error(`${at}: русские слова в первом экране`);
     fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); fs.writeFileSync(f.replace(/\.html$/, ".first.html"), top); list.push(`${at}: слов ${n}, КБ ${Math.round(s.length / 1024)}`);
   }
