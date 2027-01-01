@@ -130,6 +130,12 @@ export function exportToPdf(
 /** В библиотеке печатается своя страница: точка входа (src/library/shell.ts) дописывает к адресу язык и сборку книги. */
 const libPdf = (path: string): string => (globalThis as { __LIBPDF?: (p: string) => string }).__LIBPDF?.(path) ?? path;
 
+/** MIME может быть общим (application/octet-stream), но файл должен начинаться с заголовка PDF. */
+function hasPdfSignature(bytes: Uint8Array): boolean {
+  return bytes.length >= 8 && bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46 && bytes[4] === 0x2d
+    && bytes[5] >= 0x30 && bytes[5] <= 0x39 && bytes[6] === 0x2e && bytes[7] >= 0x30 && bytes[7] <= 0x39; // %PDF-x.y
+}
+
 /**
  * Скачивает PDF, отрендеренный на сервере (Cloudflare Browser Rendering),
  * и сохраняет файлом одним действием. При ошибке вызывает запасной
@@ -165,6 +171,7 @@ export async function downloadServerPdf(
     if (!res.ok) throw new Error("status " + res.status);
     const blob = await res.blob();
     if (!blob.size) throw new Error("empty");
+    if (!hasPdfSignature(new Uint8Array(await blob.slice(0, 8).arrayBuffer()))) throw new Error("not PDF");
     if (timer) { clearInterval(timer); timer = undefined; }
     onProgress?.(100);
     const url = URL.createObjectURL(blob);
@@ -209,6 +216,7 @@ export async function fetchServerPdfBytes(
     }
     const buf = new Uint8Array(await res.arrayBuffer());
     if (!buf.length) throw new Error("empty");
+    if (!hasPdfSignature(buf)) throw new Error("not PDF");
     return buf;
   } catch (e) {
     const reason = opts?.signal?.aborted ? tx("таймаут") : (e instanceof Error ? e.message : tx("ошибка"));
@@ -220,6 +228,7 @@ export async function fetchServerPdfBytes(
 /** Сохраняет готовые байты PDF одним действием (для склеенного файла). */
 export function savePdfBytes(bytes: Uint8Array, filename: string): void {
   if (typeof window === "undefined") return;
+  if (!hasPdfSignature(bytes)) throw new Error("not PDF");
   const blob = new Blob([bytes as unknown as BlobPart], { type: "application/pdf" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
