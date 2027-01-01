@@ -62,6 +62,8 @@ def audit(root, entry, expected_manifest=None):
     for g in groups:
         for row in g.get("chapters",[]):
             full=row.get("id","")
+            if not isinstance(full,str) or not re.fullmatch(r"spl\.[12]\.[a-z0-9-]{1,80}",full):
+                errors["toc_key"].append("invalid-id"); continue
             k=full.removeprefix("spl.")
             if not full.startswith("spl.") or not k.startswith(g.get("slug","")+".") or k in rows:
                 errors["toc_key"].append(k)
