@@ -1,0 +1,12 @@
+
+══ /ru/ramananda-ray 1440 · экранов 13.1 · находок 6 · 27 с
+  обрезано: 3
+    b-rr-glance > pl-say ×1 | «В знании трансцендентных взаимоотношений с ни
+    b-rr-glance > SPAN ×2 | Расарадж
+    b-rr-glance > pl-big ×1 | Вишакха
+  за краем экрана: 1
+    b-rr-glance > SPAN ×2 | Расарадж
+  слова на словах: 1
+    b-rr-glance > SPAN ×1 | Махабхава + Вишакха
+  снимок мягкий: 1
+    /media/persona/ramananda-raya/hero-640.webp ×1 | b-rr-glance > IMG 0.43
