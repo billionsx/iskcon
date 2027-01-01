@@ -13,8 +13,8 @@
   "w": 744,
   "h": 784,
   "alt": {
-   "en": "Śrīla Rāmānanda Rāya, his form in Mahābhāva Dhāma",
-   "ru": "Шрила Рамананда Рай, его образ в Махабхава Дхаме"
+   "en": "Śrīla Rāmānanda Rāya as he is manifested in Mahābhāva Dhāma",
+   "ru": "Шрила Рамананда Рай, проявленный в Махабхава Дхаме"
   }
  },
  "svarupa": {
@@ -22,8 +22,44 @@
   "w": 744,
   "h": 784,
   "alt": {
-   "en": "Śrīla Svarūpa Dāmodara Gosvāmī, his form in Mahābhāva Dhāma",
-   "ru": "Шрила Сварупа Дамодара Госвами, его образ в Махабхава Дхаме"
+   "en": "Śrīla Svarūpa Dāmodara Gosvāmī as he is manifested in Mahābhāva Dhāma",
+   "ru": "Шрила Сварупа Дамодара Госвами, проявленный в Махабхава Дхаме"
+  }
+ },
+ "godavari-b": {
+  "kind": "image",
+  "w": 1920,
+  "h": 1285,
+  "alt": {
+   "en": "Sunset over the Godāvarī at Rajahmundry, the arch bridge and the bathing ghat",
+   "ru": "Закат над Годавари у Раджамандри, арочный мост и гхат"
+  }
+ },
+ "puri-temple-b": {
+  "kind": "image",
+  "w": 1920,
+  "h": 1371,
+  "alt": {
+   "en": "The temple of Lord Jagannātha in Puri at blue hour",
+   "ru": "Храм Господа Джаганнатхи в Пури в синий час"
+  }
+ },
+ "puri-shore-b": {
+  "kind": "image",
+  "w": 1920,
+  "h": 1234,
+  "alt": {
+   "en": "Sunrise over the waves on the sea shore at Puri",
+   "ru": "Восход над волнами на берегу моря в Пури"
+  }
+ },
+ "remuna-b": {
+  "kind": "image",
+  "w": 1920,
+  "h": 1440,
+  "alt": {
+   "en": "The painted front of the Khirachora Gopīnātha temple at Remuna under a blue sky",
+   "ru": "Расписной фасад храма Кшира-чоры Гопинатхи в Ремуне под синим небом"
   }
  }
 }

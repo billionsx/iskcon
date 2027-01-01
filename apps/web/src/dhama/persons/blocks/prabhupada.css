@@ -273,17 +273,30 @@ dialog video { width: min(100vw, calc(88dvh * 16 / 9)); height: auto; aspect-rat
 .sp-grid .sp-frame { display:grid;place-items:center;aspect-ratio:4/3 }
 .sp-grid .sp-frame img { height:100%;width:100%;object-fit:contain;min-height:0 }
 .sp-grid .sp-frame { grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) }
-.sp-grid .sp-note,.sp-view .sp-note { display:block;text-align:start;font-weight:600;font-size:var(--t-note);line-height:var(--l-note);font-family:var(--text);letter-spacing:var(--k-note);margin-top:16px;color:var(--ink-2);overflow-wrap:anywhere }
-.sp-view { width:min(816px,calc(100vw - 20px));max-height:92dvh;overflow:auto;border-radius:28px;background:var(--ground-2);color:var(--ink);padding:16px;box-sizing:border-box }
-.sp-view::backdrop { background:rgba(0,0,0,.48);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px) }
-.sp-view .sp-large { width:100%;height:55dvh;object-fit:contain;display:block }
-.sp-view button { position:static;min-width:44px;min-height:44px;color:inherit }
-.sp-view .sp-actions { display:flex;align-items:center;justify-content:space-between;gap:12px }
-.sp-view a,.sp-photos label,.sp-photos .sp-catalog a { display:inline-flex;align-items:center;min-height:44px;gap:8px;color:var(--ink) }
+.sp-grid .sp-note { display:block;text-align:start;font-weight:600;font-size:var(--t-note);line-height:var(--l-note);font-family:var(--text);letter-spacing:var(--k-note);margin-top:16px;color:var(--ink-2);overflow-wrap:anywhere }
+/* Просмотр снимка: во весь экран, снимок по центру в своём размере, стрелки по краям, закрытие справа сверху, подпись снизу. */
+.sp-view { position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;box-sizing:border-box;background:var(--ground);color:var(--ink);overflow:hidden }
+.sp-view[open] { display:grid;grid-template-rows:minmax(0,1fr) auto }
+.sp-view::backdrop { background:var(--ground) }
+.sp-view .sp-stage { display:grid;place-items:center;min-height:0;padding:68px 84px 0 }
+.sp-view .sp-large { display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 68px - 148px);object-fit:contain }
+.sp-view .sp-cap { width:min(816px,100% - 48px);margin-inline:auto;padding:20px 0 calc(24px + env(safe-area-inset-bottom));text-align:center;font-family:var(--text);font-size:var(--t-note);line-height:var(--l-note);letter-spacing:var(--k-note) }
+.sp-view .sp-cap p { margin:0 }
+.sp-view .sp-where { font-weight:600;color:var(--ink) }
+.sp-view .sp-credit,.sp-view .sp-count { color:var(--ink-2) }
+.sp-view .sp-count { font-variant-numeric:tabular-nums }
+.sp-view button { position:absolute;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--plate);color:var(--ink);cursor:pointer }
+.sp-view .sp-x { top:12px;right:12px }
+.sp-view .sp-pad { top:calc(50% - 74px);transform:translateY(-50%) }
+.sp-view .sp-prev { left:20px }
+.sp-view .sp-next { right:20px }
+.sp-photos label,.sp-photos .sp-catalog a { display:inline-flex;align-items:center;min-height:44px;gap:8px;color:var(--ink) }
+.sp-view a { display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none }
+.sp-view a:hover { text-decoration:underline }
 .sp-view button:disabled { opacity:.35 }
 .sp-photos .sp-catalog { grid-column:1/-1;text-align:start }
 .sp-photos .sp-catalog a { text-decoration:underline }
 .sp-photos :focus-visible,.sp-view :focus-visible { outline:2px solid currentColor;outline-offset:3px }
 @media(max-width:1068px){.sp-photos .sp-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }.sp-grid .sp-note { margin-top:12px }}
-@media(max-width:734px){.sp-photos .sp-grid,.sp-controls { grid-template-columns:minmax(0,1fr);gap:12px }.sp-photos .sp-grid{row-gap:32px}.sp-view {padding:12px}}
-@media(prefers-reduced-motion:no-preference){.sp-view[open]{animation:sp-appear .8s cubic-bezier(.65,0,.35,1)}@keyframes sp-appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}}
+@media(max-width:734px){.sp-photos .sp-grid,.sp-controls { grid-template-columns:minmax(0,1fr);gap:12px }.sp-photos .sp-grid{row-gap:32px}.sp-view .sp-stage { padding:68px 0 0 }.sp-view .sp-large { max-height:calc(100dvh - 68px - 216px) }.sp-view .sp-cap { padding-bottom:calc(76px + env(safe-area-inset-bottom)) }.sp-view .sp-pad { top:auto;bottom:calc(16px + env(safe-area-inset-bottom));transform:none }.sp-view .sp-prev { left:16px }.sp-view .sp-next { right:16px }}
+@media(prefers-reduced-motion:no-preference){.sp-view[open]{animation:sp-appear .3s ease}@keyframes sp-appear{from{opacity:0}to{opacity:1}}}

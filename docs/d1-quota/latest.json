@@ -1,10 +1,10 @@
 {
- "measured_at": "2026-12-31T07Z",
+ "measured_at": "2027-01-01T07Z",
  "window_24h": {
-  "from": "2026-12-30T07:00:00Z",
-  "to": "2026-12-31T07:00:00Z",
-  "rowsRead": 3980431,
-  "rowsWritten": 7423
+  "from": "2026-12-31T07:00:00Z",
+  "to": "2027-01-01T07:00:00Z",
+  "rowsRead": 7491041,
+  "rowsWritten": 7593
  },
  "target": {
   "rowsRead": 500000,
@@ -15,300 +15,300 @@
   "rowsWritten": 100000
  },
  "per_day_utc": {
-  "2026-12-31": {
-   "rowsRead": 519059,
-   "rowsWritten": 159,
-   "readQueries": 8054,
-   "writeQueries": 83,
+  "2027-01-01": {
+   "rowsRead": 1456877,
+   "rowsWritten": 200,
+   "readQueries": 9691,
+   "writeQueries": 104,
    "hours": 8
   },
-  "2026-12-30": {
-   "rowsRead": 14464281,
-   "rowsWritten": 8136,
-   "readQueries": 82289,
-   "writeQueries": 1375,
+  "2026-12-31": {
+   "rowsRead": 6564368,
+   "rowsWritten": 7552,
+   "readQueries": 60607,
+   "writeQueries": 1100,
    "hours": 24
   },
-  "2026-12-29": {
-   "rowsRead": 26228089,
-   "rowsWritten": 8765,
-   "readQueries": 67904,
-   "writeQueries": 2069,
+  "2026-12-30": {
+   "rowsRead": 5454270,
+   "rowsWritten": 7540,
+   "readQueries": 56218,
+   "writeQueries": 1038,
    "hours": 17
   }
  },
  "top_queries": [
   {
-   "count": 201,
-   "dimensions": {
-    "query": "SELECT d.id, d.number,\n            json_extract(d.title,'$.ru') AS title_ru,\n            json_extract(d.title,'$.en') AS title_en,\n            d.source_url,\n            COUNT(v.id) AS verses\n     FROM divisions d\n     LEFT JOIN verses v ON v.division_id = d.id\n     WHERE d.work_id = ?\n     GROUP BY d.id\n     ORDER BY CAST(d.number AS INTEGER)"
-   },
-   "sum": {
-    "queryDurationMs": 2089.6206,
-    "rowsRead": 898807,
-    "rowsWritten": 0
-   }
-  },
-  {
-   "count": 6208,
-   "dimensions": {
-    "query": "SELECT ord, kind, text, image FROM content_blocks WHERE slug = ? ORDER BY ord"
-   },
-   "sum": {
-    "queryDurationMs": 16868.4523,
-    "rowsRead": 774198,
-    "rowsWritten": 0
-   }
-  },
-  {
-   "count": 209,
-   "dimensions": {
-    "query": "SELECT e.id AS id, e.type AS type,\n             (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='ru' AND n.kind='canonical' LIMIT ?) AS name_ru,\n             (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='iast' AND n.kind='canonical' LIMIT 1) AS name_iast,\n             (SELECT MIN(length(x.nv)) FROM search_index x WHERE x.kind='name' AND x.id=e.id AND instr(x.nv, ?1) > 0) AS best\n           FROM entities e\n           WHERE e.type=?2 AND e.id IN (SELECT id FROM search_index WHERE kind='name' AND instr(nv, ?1) > 0)\n           ORDER BY e.id LIMIT 400"
-   },
-   "sum": {
-    "queryDurationMs": 880.3910000000001,
-    "rowsRead": 735962,
-    "rowsWritten": 0
-   }
-  },
-  {
-   "count": 39,
-   "dimensions": {
-    "query": "SELECT b.id, b.speaker_slug, b.title, b.archive, b.year, b.note,\n                  COUNT(t.id) AS n, SUM(COALESCE(t.duration, 0)) AS secs\n             FROM katha_albums b LEFT JOIN katha_tracks t ON t.album_id = b.id\n            GROUP BY b.id ORDER BY b.sort, b.title"
-   },
-   "sum": {
-    "queryDurationMs": 585.2386,
-    "rowsRead": 307632,
-    "rowsWritten": 0
-   }
-  },
-  {
-   "count": 145,
-   "dimensions": {
-    "query": "SELECT id, type, name, slug, country, region, city, lat, lng, address, timezone,\n              languages, phone, whatsapp, email, website, photos\n       FROM centers WHERE status = 'live'\n       /* 27.12.2026: порядка не было вовсе — каталог открывался Австралией (порядок заливки). Читатель\n          русскоязычный: сначала Россия и соседи, затем Индия, дальше страны по алфавиту. */\n       ORDER BY CASE upper(country) WHEN 'RU' THEN 0 WHEN 'RUSSIA' THEN 0 WHEN 'BY' THEN 1 WHEN 'BELARUS' THEN 1\n                WHEN 'UA' THEN 2 WHEN 'UKRAINE' THEN 2 WHEN 'KZ' THEN 3 WHEN 'KAZAKHSTAN' THEN 3\n                WHEN 'IN' THEN 4 WHEN 'INDIA' THEN 4 ELSE 5 END, country, city, name\n       LIMIT ? OFFSET ?"
-   },
-   "sum": {
-    "queryDurationMs": 627.7123000000001,
-    "rowsRead": 277820,
-    "rowsWritten": 0
-   }
-  },
-  {
-   "count": 16,
+   "count": 50,
    "dimensions": {
     "query": "SELECT v.id, v.work_id, v.ref, substr(vt.translation,1,160) AS trans, snippet(verse_fts, 1, '', '', '…', 12) AS hl, NULL AS vtext\n             FROM verse_fts f JOIN verses v ON v.id=f.verse_id LEFT JOIN verse_texts vt ON vt.verse_id=v.id\n             WHERE verse_fts MATCH ?1\n             ORDER BY (CASE WHEN v.work_id IN ('owk','sc','lob','tqk','pop','spl','rv','bbd','poy') THEN 1 ELSE 0 END), rank LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 5201.4978,
-    "rowsRead": 257680,
+    "queryDurationMs": 12331.645199999999,
+    "rowsRead": 805250,
     "rowsWritten": 0
    }
   },
   {
-   "count": 10,
+   "count": 6480,
    "dimensions": {
-    "query": "SELECT e.id AS slug,\n            (SELECT n.value FROM entity_names n WHERE n.entity_id = e.id AND n.lang='ru' AND n.kind='canonical' LIMIT ?) AS name,\n            e.tattva AS tattva,\n            e.note AS note,\n            ep.summary AS summary,\n            (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND (ec.category LIKE 'wave-%' OR ec.category LIKE 'rasa:%' OR ec.category LIKE 'bhag-%') LIMIT 1) AS sub,\n            (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND (ec.category LIKE 'w1-%' OR ec.category LIKE 'w2-%' OR ec.category LIKE 'ws-%' OR ec.category LIKE 'wi-%') LIMIT 1) AS grp,\n            (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND ec.category LIKE 'lila-%' LIMIT 1) AS lila,\n            (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND ec.category LIKE 'wave-%' LIMIT 1) AS wave,\n            (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND ec.category LIKE 'rasa:%' LIMIT 1) AS rasa,\n            /* 26.12.2026: здесь стоял json_tree() по тексту КАЖДОЙ из 926 карточек (до 500 КБ каждая) — на каждое\n               открытие приложения, без кэша. Ответ шёл от 1 до 9 с и грузил базу всем остальным. Число цитат —\n               то же самое число ключей \"byId\", посчитанное по длине строки. */\n            (length(COALESCE(ep.longform, '')) - length(replace(COALESCE(ep.longform, ''), '\"byId\"', ''))) / 6 AS n_quotes\n       FROM entities e\n       LEFT JOIN entity_profiles ep ON ep.entity_id = e.id\n      WHERE e.type = 'personality' AND e.status = 'published'\n      ORDER BY name"
+    "query": "SELECT ord, kind, text, image FROM content_blocks WHERE slug = ? ORDER BY ord"
    },
    "sum": {
-    "queryDurationMs": 924.6569999999999,
-    "rowsRead": 217470,
-    "rowsWritten": 0
-   }
-  },
-  {
-   "count": 29,
-   "dimensions": {
-    "query": "SELECT t.identifier, t.file, t.title, t.duration, t.album_id, t.speaker_slug,\n            b.title AS album, b.sort AS bsort, s.name AS speaker\n       FROM katha_tracks t\n       LEFT JOIN katha_albums b ON b.id = t.album_id\n       LEFT JOIN katha_speakers s ON s.slug = t.speaker_slug\n      WHERE t.speaker_slug='prabhupada'\n      ORDER BY COALESCE(b.sort, 9999), b.title, t.sort, t.file LIMIT ? OFFSET ?"
-   },
-   "sum": {
-    "queryDurationMs": 138.95229999999998,
-    "rowsRead": 143173,
-    "rowsWritten": 0
-   }
-  },
-  {
-   "count": 62,
-   "dimensions": {
-    "query": "SELECT id, artist_slug, identifier, file, title, duration, msg_id FROM kirtan_tracks ORDER BY artist_slug, file"
-   },
-   "sum": {
-    "queryDurationMs": 771.7615999999999,
-    "rowsRead": 131688,
-    "rowsWritten": 0
-   }
-  },
-  {
-   "count": 78,
-   "dimensions": {
-    "query": "SELECT t.id AS id, t.dhama_id AS dhama, t.name AS name, t.iast AS iast FROM tirthas t\n          WHERE (t.dhama_id || '/' || t.id) IN (SELECT id FROM search_index WHERE kind='tirtha' AND instr(nv, ?1) > 0)\n          ORDER BY length(t.name) LIMIT ?"
-   },
-   "sum": {
-    "queryDurationMs": 831.1092000000001,
-    "rowsRead": 103038,
+    "queryDurationMs": 14849.848700000002,
+    "rowsRead": 777600,
     "rowsWritten": 0
    }
   },
   {
    "count": 176,
    "dimensions": {
-    "query": "SELECT id, date, temple_name, deities, caption, images_json, created_at FROM darshan WHERE tg_message_id IS NULL ORDER BY created_at DESC LIMIT ?"
+    "query": "SELECT e.id AS id, e.type AS type,\n             (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='ru' AND n.kind='canonical' LIMIT ?) AS name_ru,\n             (SELECT value FROM entity_names n WHERE n.entity_id=e.id AND n.lang='iast' AND n.kind='canonical' LIMIT 1) AS name_iast,\n             (SELECT MIN(length(x.nv)) FROM search_index x WHERE x.kind='name' AND x.id=e.id AND instr(x.nv, ?1) > 0) AS best\n           FROM entities e\n           WHERE e.type=?2 AND e.id IN (SELECT id FROM search_index WHERE kind='name' AND instr(nv, ?1) > 0)\n           ORDER BY e.id LIMIT 400"
    },
    "sum": {
-    "queryDurationMs": 365.41589999999997,
-    "rowsRead": 97328,
+    "queryDurationMs": 593.1208999999999,
+    "rowsRead": 599546,
     "rowsWritten": 0
    }
   },
   {
-   "count": 75,
+   "count": 20,
    "dimensions": {
-    "query": "SELECT COUNT(*) AS n FROM katha_tracks t WHERE t.speaker_slug='prabhupada'"
+    "query": "SELECT d.id, d.parent_id, d.level, d.number,\n            json_extract(d.title,'$.ru') AS title_ru,\n            COUNT(v.id) AS verses\n     FROM divisions d\n     LEFT JOIN verses v ON v.division_id = d.id\n     WHERE d.work_id = ?\n     GROUP BY d.id\n     ORDER BY d.ordinal"
    },
    "sum": {
-    "queryDurationMs": 30.936899999999998,
-    "rowsRead": 92625,
+    "queryDurationMs": 2054.4001,
+    "rowsRead": 468349,
     "rowsWritten": 0
    }
   },
   {
-   "count": 243,
+   "count": 6,
    "dimensions": {
-    "query": "SELECT tg_message_id AS mid, images_json AS imgs FROM darshan WHERE tg_message_id IN (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
+    "query": "\n        SELECT COUNT(*) FROM verse_texts t\n        JOIN editions e ON e.id = t.edition_id\n        WHERE e.license = 'own-translation'\n          AND instr(COALESCE(t.purport,''), '\"status\": \"published\"') > 0\n          AND instr(COALESCE(t.purport,''), '\"reviewer\"') = 0\n    "
    },
    "sum": {
-    "queryDurationMs": 139.0521,
-    "rowsRead": 68769,
+    "queryDurationMs": 1063.8683999999998,
+    "rowsRead": 412896,
     "rowsWritten": 0
    }
   },
   {
-   "count": 59,
+   "count": 14,
    "dimensions": {
-    "query": "SELECT d.id, d.work_id, d.level, json_extract(d.title,'$.ru') AS title\n         FROM divisions d\n         WHERE d.id IN (SELECT id FROM search_index WHERE kind='div' AND instr(nv, ?1) > 0)\n         ORDER BY d.work_id, d.ordinal LIMIT ?"
+    "query": "SELECT e.id AS slug,\n            (SELECT n.value FROM entity_names n WHERE n.entity_id = e.id AND n.lang='ru' AND n.kind='canonical' LIMIT ?) AS name,\n            e.tattva AS tattva,\n            e.note AS note,\n            ep.summary AS summary,\n            (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND (ec.category LIKE 'wave-%' OR ec.category LIKE 'rasa:%' OR ec.category LIKE 'bhag-%') LIMIT 1) AS sub,\n            (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND (ec.category LIKE 'w1-%' OR ec.category LIKE 'w2-%' OR ec.category LIKE 'ws-%' OR ec.category LIKE 'wi-%') LIMIT 1) AS grp,\n            (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND ec.category LIKE 'lila-%' LIMIT 1) AS lila,\n            (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND ec.category LIKE 'wave-%' LIMIT 1) AS wave,\n            (SELECT ec.category FROM entity_categories ec WHERE ec.entity_id = e.id AND ec.category LIKE 'rasa:%' LIMIT 1) AS rasa,\n            /* 26.12.2026: здесь стоял json_tree() по тексту КАЖДОЙ из 926 карточек (до 500 КБ каждая) — на каждое\n               открытие приложения, без кэша. Ответ шёл от 1 до 9 с и грузил базу всем остальным. Число цитат —\n               то же самое число ключей \"byId\", посчитанное по длине строки. */\n            (length(COALESCE(ep.longform, '')) - length(replace(COALESCE(ep.longform, ''), '\"byId\"', ''))) / 6 AS n_quotes\n       FROM entities e\n       LEFT JOIN entity_profiles ep ON ep.entity_id = e.id\n      WHERE e.type = 'personality' AND e.status = 'published'\n      ORDER BY name"
    },
    "sum": {
-    "queryDurationMs": 83.1682,
-    "rowsRead": 64723,
+    "queryDurationMs": 1990.7522,
+    "rowsRead": 304458,
     "rowsWritten": 0
    }
   },
   {
-   "count": 28,
+   "count": 207,
+   "dimensions": {
+    "query": "SELECT d.id, d.number,\n            json_extract(d.title,'$.ru') AS title_ru,\n            json_extract(d.title,'$.en') AS title_en,\n            d.source_url,\n            COUNT(v.id) AS verses\n     FROM divisions d\n     LEFT JOIN verses v ON v.division_id = d.id\n     WHERE d.work_id = ?\n     GROUP BY d.id\n     ORDER BY CAST(d.number AS INTEGER)"
+   },
+   "sum": {
+    "queryDurationMs": 494.51779999999997,
+    "rowsRead": 304191,
+    "rowsWritten": 0
+   }
+  },
+  {
+   "count": 37,
+   "dimensions": {
+    "query": "SELECT b.id, b.speaker_slug, b.title, b.archive, b.year, b.note,\n                  COUNT(t.id) AS n, SUM(COALESCE(t.duration, 0)) AS secs\n             FROM katha_albums b LEFT JOIN katha_tracks t ON t.album_id = b.id\n            GROUP BY b.id ORDER BY b.sort, b.title"
+   },
+   "sum": {
+    "queryDurationMs": 1413.0636,
+    "rowsRead": 291856,
+    "rowsWritten": 0
+   }
+  },
+  {
+   "count": 3,
+   "dimensions": {
+    "query": "SELECT COUNT(*) FROM verses WHERE source_url IS NULL OR source_url=''"
+   },
+   "sum": {
+    "queryDurationMs": 1182.7182,
+    "rowsRead": 206448,
+    "rowsWritten": 0
+   }
+  },
+  {
+   "count": 340,
+   "dimensions": {
+    "query": "SELECT verse_id, ordinal, term, gloss FROM verse_tokens WHERE verse_id IN (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17,?18,?19,?20,?21,?22,?23,?24,?25,?26,?27,?28,?29,?30,?31,?32,?33,?34,?35,?36,?37,?38,?39,?40) ORDER BY verse_id, ordinal"
+   },
+   "sum": {
+    "queryDurationMs": 496.21960000000007,
+    "rowsRead": 175637,
+    "rowsWritten": 0
+   }
+  },
+  {
+   "count": 84,
    "dimensions": {
     "query": "SELECT slug, name, city FROM centers\n         WHERE status='live' AND slug IN (SELECT id FROM search_index WHERE kind='center' AND instr(nv, ?1) > 0)\n         LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 39.949200000000005,
-    "rowsRead": 53676,
+    "queryDurationMs": 136.932,
+    "rowsRead": 161028,
     "rowsWritten": 0
    }
   },
   {
-   "count": 76,
+   "count": 95,
    "dimensions": {
-    "query": "SELECT c.slug, c.name, c.subtitle,\n                (SELECT substr(pt.text,1,4000) FROM page_text pt WHERE pt.slug=c.slug) AS body\n         FROM content_items c\n         LEFT JOIN search_index sn ON sn.kind='ci_name' AND sn.id=c.slug AND sn.seq=0\n         LEFT JOIN search_index ss ON ss.kind='ci_sub' AND ss.id=c.slug AND ss.seq=0\n         WHERE c.lang='ru' AND c.type='prayer'\n           AND (instr(sn.nv, ?1) > 0 OR instr(ss.nv, ?1) > 0 OR c.slug IN (SELECT id FROM search_index WHERE kind='pt' AND instr(nv, ?1) > 0))\n         ORDER BY (sn.nv = ?1) DESC, (instr(sn.nv, ?1) = 1) DESC, (instr(sn.nv, ?1) > 0) DESC, (coalesce(instr(ss.nv, ?1), 0) > 0) DESC,\n                  length(c.name), c.name LIMIT ?"
+    "query": "SELECT COUNT(*) AS n FROM katha_tracks t WHERE t.speaker_slug='prabhupada'"
    },
    "sum": {
-    "queryDurationMs": 589.9295999999999,
-    "rowsRead": 28804,
+    "queryDurationMs": 28.401799999999998,
+    "rowsRead": 117325,
     "rowsWritten": 0
    }
   },
   {
    "count": 50,
    "dimensions": {
+    "query": "SELECT id, type, name, slug, country, region, city, lat, lng, address, timezone,\n              languages, phone, whatsapp, email, website, photos\n       FROM centers WHERE status = 'live'\n       /* 27.12.2026: порядка не было вовсе — каталог открывался Австралией (порядок заливки). Читатель\n          русскоязычный: сначала Россия и соседи, затем Индия, дальше страны по алфавиту. */\n       ORDER BY CASE upper(country) WHEN 'RU' THEN 0 WHEN 'RUSSIA' THEN 0 WHEN 'BY' THEN 1 WHEN 'BELARUS' THEN 1\n                WHEN 'UA' THEN 2 WHEN 'UKRAINE' THEN 2 WHEN 'KZ' THEN 3 WHEN 'KAZAKHSTAN' THEN 3\n                WHEN 'IN' THEN 4 WHEN 'INDIA' THEN 4 ELSE 5 END, country, city, name\n       LIMIT ? OFFSET ?"
+   },
+   "sum": {
+    "queryDurationMs": 75.0911,
+    "rowsRead": 95800,
+    "rowsWritten": 0
+   }
+  },
+  {
+   "count": 32,
+   "dimensions": {
+    "query": "SELECT id, artist_slug, identifier, file, title, duration, msg_id FROM kirtan_tracks ORDER BY artist_slug, file"
+   },
+   "sum": {
+    "queryDurationMs": 346.4152,
+    "rowsRead": 67968,
+    "rowsWritten": 0
+   }
+  },
+  {
+   "count": 56,
+   "dimensions": {
+    "query": "SELECT d.id, d.work_id, d.level, json_extract(d.title,'$.ru') AS title\n         FROM divisions d\n         WHERE d.id IN (SELECT id FROM search_index WHERE kind='div' AND instr(nv, ?1) > 0)\n         ORDER BY d.work_id, d.ordinal LIMIT ?"
+   },
+   "sum": {
+    "queryDurationMs": 60.84200000000001,
+    "rowsRead": 61432,
+    "rowsWritten": 0
+   }
+  },
+  {
+   "count": 431,
+   "dimensions": {
+    "query": "SELECT verse_id, edition_id, translation, purport FROM verse_texts WHERE verse_id IN (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17,?18,?19,?20,?21,?22,?23,?24,?25,?26,?27,?28,?29,?30,?31,?32,?33,?34,?35,?36,?37,?38,?39,?40)"
+   },
+   "sum": {
+    "queryDurationMs": 381.4718,
+    "rowsRead": 51720,
+    "rowsWritten": 0
+   }
+  },
+  {
+   "count": 90,
+   "dimensions": {
     "query": "SELECT slug, name, author_name, hero_image, category, length(COALESCE(text,'')) AS tlen,\n            EXISTS(SELECT 1 FROM prayer_media m WHERE m.slug = prayers.slug AND m.kind = 'recording') AS has_rec\n       FROM prayers\n      WHERE is_section = 0 AND is_catalog = 0\n      ORDER BY (author_name IS NULL), length(text) ASC"
    },
    "sum": {
-    "queryDurationMs": 2323.3088000000002,
-    "rowsRead": 24950,
+    "queryDurationMs": 3158.4249,
+    "rowsRead": 44910,
     "rowsWritten": 0
    }
   },
   {
-   "count": 24025,
+   "count": 423,
    "dimensions": {
-    "query": "SELECT value FROM app_config WHERE key = 'shot_token' LIMIT ?"
+    "query": "SELECT id, ref, ordinal, devanagari, translit, uvaca, source_url, division_id FROM verses WHERE division_id = ?1 ORDER BY ordinal, id"
    },
    "sum": {
-    "queryDurationMs": 3515.5207,
-    "rowsRead": 24025,
+    "queryDurationMs": 266.5059,
+    "rowsRead": 41761,
     "rowsWritten": 0
    }
   },
   {
-   "count": 30,
+   "count": 146,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 219056 ORDER BY rowid LIMIT ?"
+    "query": "SELECT ord FROM content_blocks WHERE slug = ? AND kind = 'image' AND image IN (?,?,?,?,?)"
    },
    "sum": {
-    "queryDurationMs": 123.84599999999999,
-    "rowsRead": 24000,
+    "queryDurationMs": 61.8294,
+    "rowsRead": 35478,
     "rowsWritten": 0
    }
   },
   {
-   "count": 30,
+   "count": 23,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 221456 ORDER BY rowid LIMIT ?"
+    "query": "SELECT t.id AS id, t.dhama_id AS dhama, t.name AS name, t.iast AS iast FROM tirthas t\n          WHERE (t.dhama_id || '/' || t.id) IN (SELECT id FROM search_index WHERE kind='tirtha' AND instr(nv, ?1) > 0)\n          ORDER BY length(t.name) LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 106.965,
-    "rowsRead": 24000,
+    "queryDurationMs": 299.97090000000003,
+    "rowsRead": 30383,
     "rowsWritten": 0
    }
   },
   {
-   "count": 27,
+   "count": 36,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 332945 ORDER BY rowid LIMIT ?"
+    "query": "SELECT verse_id, ordinal, term, gloss FROM verse_tokens WHERE verse_id IN (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17,?18,?19,?20,?21,?22,?23,?24,?25,?26,?27,?28,?29,?30,?31,?32,?33,?34,?35,?36,?37,?38) ORDER BY verse_id, ordinal"
    },
    "sum": {
-    "queryDurationMs": 66.4497,
-    "rowsRead": 21600,
+    "queryDurationMs": 51.696,
+    "rowsRead": 24516,
+    "rowsWritten": 0
+   }
+  },
+  {
+   "count": 43,
+   "dimensions": {
+    "query": "SELECT verse_id, ordinal, term, gloss FROM verse_tokens WHERE verse_id IN (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17,?18,?19,?20,?21,?22,?23,?24,?25,?26,?27,?28,?29,?30,?31,?32,?33,?34) ORDER BY verse_id, ordinal"
+   },
+   "sum": {
+    "queryDurationMs": 49.665099999999995,
+    "rowsRead": 21700,
     "rowsWritten": 0
    }
   },
   {
    "count": 24,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 335056 ORDER BY rowid LIMIT ?"
+    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 312656 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 78.7368,
+    "queryDurationMs": 55.137600000000006,
     "rowsRead": 19200,
     "rowsWritten": 0
    }
   },
   {
-   "count": 21,
+   "count": 17567,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"tilda_assets\" WHERE rowid > 365745 ORDER BY rowid LIMIT ?"
+    "query": "SELECT value FROM app_config WHERE key = 'shot_token' LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 100.275,
-    "rowsRead": 16800,
+    "queryDurationMs": 2395.8934,
+    "rowsRead": 17567,
     "rowsWritten": 0
    }
   },
   {
    "count": 21,
    "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"sb_audio\" WHERE rowid > 9780 ORDER BY rowid LIMIT ?"
+    "query": "SELECT rowid AS _rid, * FROM \"verse_tokens\" WHERE rowid > 137456 ORDER BY rowid LIMIT ?"
    },
    "sum": {
-    "queryDurationMs": 146.643,
-    "rowsRead": 16800,
-    "rowsWritten": 0
-   }
-  },
-  {
-   "count": 21,
-   "dimensions": {
-    "query": "SELECT rowid AS _rid, * FROM \"verses\" WHERE rowid > 23202 ORDER BY rowid LIMIT ?"
-   },
-   "sum": {
-    "queryDurationMs": 356.202,
+    "queryDurationMs": 49.8078,
     "rowsRead": 16800,
     "rowsWritten": 0
    }
@@ -317,11 +317,275 @@
  "hourly": [
   {
    "dimensions": {
+    "datetimeHour": "2027-01-01T07:00:00Z"
+   },
+   "sum": {
+    "readQueries": 2995,
+    "rowsRead": 429434,
+    "rowsWritten": 100,
+    "writeQueries": 52
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2027-01-01T06:00:00Z"
+   },
+   "sum": {
+    "readQueries": 3052,
+    "rowsRead": 638852,
+    "rowsWritten": 75,
+    "writeQueries": 39
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2027-01-01T05:00:00Z"
+   },
+   "sum": {
+    "readQueries": 573,
+    "rowsRead": 134854,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2027-01-01T04:00:00Z"
+   },
+   "sum": {
+    "readQueries": 15,
+    "rowsRead": 9,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2027-01-01T03:00:00Z"
+   },
+   "sum": {
+    "readQueries": 21,
+    "rowsRead": 10,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2027-01-01T02:00:00Z"
+   },
+   "sum": {
+    "readQueries": 19,
+    "rowsRead": 60,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2027-01-01T01:00:00Z"
+   },
+   "sum": {
+    "readQueries": 210,
+    "rowsRead": 46156,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2027-01-01T00:00:00Z"
+   },
+   "sum": {
+    "readQueries": 2806,
+    "rowsRead": 207502,
+    "rowsWritten": 25,
+    "writeQueries": 13
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-31T23:00:00Z"
+   },
+   "sum": {
+    "readQueries": 6603,
+    "rowsRead": 603421,
+    "rowsWritten": 100,
+    "writeQueries": 52
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-31T22:00:00Z"
+   },
+   "sum": {
+    "readQueries": 6659,
+    "rowsRead": 764322,
+    "rowsWritten": 75,
+    "writeQueries": 39
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-31T21:00:00Z"
+   },
+   "sum": {
+    "readQueries": 19,
+    "rowsRead": 60,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-31T20:00:00Z"
+   },
+   "sum": {
+    "readQueries": 50,
+    "rowsRead": 1009,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-31T19:00:00Z"
+   },
+   "sum": {
+    "readQueries": 25,
+    "rowsRead": 254,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-31T18:00:00Z"
+   },
+   "sum": {
+    "readQueries": 28,
+    "rowsRead": 324,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-31T17:00:00Z"
+   },
+   "sum": {
+    "readQueries": 73,
+    "rowsRead": 2714,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-31T16:00:00Z"
+   },
+   "sum": {
+    "readQueries": 100,
+    "rowsRead": 1536,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-31T15:00:00Z"
+   },
+   "sum": {
+    "readQueries": 18,
+    "rowsRead": 8,
+    "rowsWritten": 0,
+    "writeQueries": 0
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-31T14:00:00Z"
+   },
+   "sum": {
+    "readQueries": 2043,
+    "rowsRead": 105662,
+    "rowsWritten": 25,
+    "writeQueries": 13
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-31T13:00:00Z"
+   },
+   "sum": {
+    "readQueries": 14322,
+    "rowsRead": 873451,
+    "rowsWritten": 339,
+    "writeQueries": 204
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-31T12:00:00Z"
+   },
+   "sum": {
+    "readQueries": 5913,
+    "rowsRead": 455608,
+    "rowsWritten": 191,
+    "writeQueries": 124
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-31T11:00:00Z"
+   },
+   "sum": {
+    "readQueries": 3190,
+    "rowsRead": 222147,
+    "rowsWritten": 77,
+    "writeQueries": 40
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-31T10:00:00Z"
+   },
+   "sum": {
+    "readQueries": 2751,
+    "rowsRead": 165058,
+    "rowsWritten": 50,
+    "writeQueries": 26
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-31T09:00:00Z"
+   },
+   "sum": {
+    "readQueries": 5206,
+    "rowsRead": 1099563,
+    "rowsWritten": 6436,
+    "writeQueries": 467
+   }
+  },
+  {
+   "dimensions": {
+    "datetimeHour": "2026-12-31T08:00:00Z"
+   },
+   "sum": {
+    "readQueries": 5036,
+    "rowsRead": 1739027,
+    "rowsWritten": 100,
+    "writeQueries": 52
+   }
+  },
+  {
+   "dimensions": {
     "datetimeHour": "2026-12-31T07:00:00Z"
    },
    "sum": {
-    "readQueries": 543,
-    "rowsRead": 25237,
+    "readQueries": 1060,
+    "rowsRead": 36382,
     "rowsWritten": 0,
     "writeQueries": 0
    }
@@ -588,270 +852,6 @@
     "rowsRead": 1992898,
     "rowsWritten": 276,
     "writeQueries": 144
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-30T06:00:00Z"
-   },
-   "sum": {
-    "readQueries": 9254,
-    "rowsRead": 1824034,
-    "rowsWritten": 99,
-    "writeQueries": 51
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-30T05:00:00Z"
-   },
-   "sum": {
-    "readQueries": 10696,
-    "rowsRead": 5735900,
-    "rowsWritten": 197,
-    "writeQueries": 130
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-30T04:00:00Z"
-   },
-   "sum": {
-    "readQueries": 1683,
-    "rowsRead": 897201,
-    "rowsWritten": 75,
-    "writeQueries": 39
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-30T03:00:00Z"
-   },
-   "sum": {
-    "readQueries": 482,
-    "rowsRead": 62951,
-    "rowsWritten": 25,
-    "writeQueries": 13
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-30T02:00:00Z"
-   },
-   "sum": {
-    "readQueries": 492,
-    "rowsRead": 63408,
-    "rowsWritten": 25,
-    "writeQueries": 13
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-30T01:00:00Z"
-   },
-   "sum": {
-    "readQueries": 583,
-    "rowsRead": 92095,
-    "rowsWritten": 25,
-    "writeQueries": 13
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-30T00:00:00Z"
-   },
-   "sum": {
-    "readQueries": 2881,
-    "rowsRead": 334422,
-    "rowsWritten": 150,
-    "writeQueries": 78
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-29T23:00:00Z"
-   },
-   "sum": {
-    "readQueries": 3850,
-    "rowsRead": 2114765,
-    "rowsWritten": 284,
-    "writeQueries": 175
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-29T22:00:00Z"
-   },
-   "sum": {
-    "readQueries": 7169,
-    "rowsRead": 6084963,
-    "rowsWritten": 432,
-    "writeQueries": 309
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-29T21:00:00Z"
-   },
-   "sum": {
-    "readQueries": 5713,
-    "rowsRead": 1467073,
-    "rowsWritten": 232,
-    "writeQueries": 176
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-29T20:00:00Z"
-   },
-   "sum": {
-    "readQueries": 5823,
-    "rowsRead": 3663096,
-    "rowsWritten": 222,
-    "writeQueries": 172
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-29T19:00:00Z"
-   },
-   "sum": {
-    "readQueries": 173,
-    "rowsRead": 44631,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-29T18:00:00Z"
-   },
-   "sum": {
-    "readQueries": 334,
-    "rowsRead": 32340,
-    "rowsWritten": 0,
-    "writeQueries": 0
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-29T17:00:00Z"
-   },
-   "sum": {
-    "readQueries": 1717,
-    "rowsRead": 946699,
-    "rowsWritten": 25,
-    "writeQueries": 13
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-29T16:00:00Z"
-   },
-   "sum": {
-    "readQueries": 7767,
-    "rowsRead": 3603785,
-    "rowsWritten": 111,
-    "writeQueries": 57
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-29T15:00:00Z"
-   },
-   "sum": {
-    "readQueries": 3347,
-    "rowsRead": 2610796,
-    "rowsWritten": 50,
-    "writeQueries": 26
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-29T14:00:00Z"
-   },
-   "sum": {
-    "readQueries": 1914,
-    "rowsRead": 315340,
-    "rowsWritten": 86,
-    "writeQueries": 73
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-29T13:00:00Z"
-   },
-   "sum": {
-    "readQueries": 4216,
-    "rowsRead": 578430,
-    "rowsWritten": 141,
-    "writeQueries": 100
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-29T12:00:00Z"
-   },
-   "sum": {
-    "readQueries": 3035,
-    "rowsRead": 513445,
-    "rowsWritten": 136,
-    "writeQueries": 99
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-29T11:00:00Z"
-   },
-   "sum": {
-    "readQueries": 4269,
-    "rowsRead": 660484,
-    "rowsWritten": 163,
-    "writeQueries": 113
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-29T10:00:00Z"
-   },
-   "sum": {
-    "readQueries": 5789,
-    "rowsRead": 1165099,
-    "rowsWritten": 186,
-    "writeQueries": 125
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-29T09:00:00Z"
-   },
-   "sum": {
-    "readQueries": 5186,
-    "rowsRead": 1299580,
-    "rowsWritten": 6405,
-    "writeQueries": 451
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-29T08:00:00Z"
-   },
-   "sum": {
-    "readQueries": 3208,
-    "rowsRead": 467529,
-    "rowsWritten": 143,
-    "writeQueries": 103
-   }
-  },
-  {
-   "dimensions": {
-    "datetimeHour": "2026-12-29T07:00:00Z"
-   },
-   "sum": {
-    "readQueries": 4394,
-    "rowsRead": 660034,
-    "rowsWritten": 149,
-    "writeQueries": 77
    }
   }
  ]

@@ -15,7 +15,7 @@
  * Только инлайн-SVG и токены приложения (без сторонних зависимостей).
  */
 import { tx, foreign } from "./i18n";
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useFavorites, removeFavorite, repairFavoriteHref, type FavItem } from "./cardActions";
 import { useNotes, requestNote, requestOpenNote, type Note } from "./notes";
 import { BOOKS, bookFullTitle } from "./books";
@@ -262,7 +262,7 @@ function Tile({ it, sref }: { it: FavItem; sref: ScriptureRef | null }) {
 }
 
 /* ── строка со свайпом «Убрать» ── */
-function Row({ it, first, last, onTap, reduce, notes }: { it: FavItem; first: boolean; last: boolean; onTap: () => void; reduce: boolean; notes: Note[] }) {
+function Row({ it, first, last, onTap, onRemove, reduce, notes }: { it: FavItem; first: boolean; last: boolean; onTap: () => void; onRemove: () => void; reduce: boolean; notes: Note[] }) {
   const [dx, setDx] = useState(0);
   const [removing, setRemoving] = useState(false);
   const removingOnce = useRef(false);
@@ -271,8 +271,13 @@ function Row({ it, first, last, onTap, reduce, notes }: { it: FavItem; first: bo
   const start = useRef(0);
   const REVEAL = 86;
   const THRESH = 132;
+  const rowRef = useRef<HTMLDivElement>(null);
+  const revealed = dx <= -REVEAL;
+  const closeAction = () => { setDx(0); rowRef.current?.focus(); };
+  const revealAction = () => { setDx(-REVEAL); };
+  const cancelSwipe = () => { drag.current = false; setDx(0); };
 
-  const commit = () => { if (removingOnce.current) return; removingOnce.current = true; if (reduce) { removeFavorite(it.key); return; } setRemoving(true); window.setTimeout(() => removeFavorite(it.key), 240); };
+  const commit = () => { if (removingOnce.current) return; removingOnce.current = true; if (reduce) { onRemove(); return; } setRemoving(true); window.setTimeout(onRemove, 240); };
   const onNote = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (dx !== 0) { setDx(0); return; }
@@ -294,28 +299,22 @@ function Row({ it, first, last, onTap, reduce, notes }: { it: FavItem; first: bo
     if (-dx >= THRESH) commit();
     else setDx(-dx >= REVEAL * 0.55 ? -REVEAL : 0);
   };
-  const tap = () => { if (moved.current || dx !== 0) { setDx(0); return; } onTap(); };
+  const tap = () => { if (moved.current) { moved.current = false; return; } if (dx !== 0) { setDx(0); return; } onTap(); };
 
   const title = titleFor(it);
   const sref = srefFor(it);
 
   return (
-    <div style={{ position: "relative", maxHeight: removing ? 0 : 240, opacity: removing ? 0 : 1, overflow: "hidden",
+    <div style={{ position: "relative", background: dx < 0 ? RED : undefined, maxHeight: removing ? 0 : 240, opacity: removing ? 0 : 1, overflow: "hidden",
       transition: reduce ? "none" : "max-height .24s ease, opacity .2s ease" }}>
       {/* подложка действия */}
-      <button type="button" aria-label={tx("Убрать из избранного")} onClick={commit}
-        style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 7, paddingRight: 22,
-          background: RED, color: "#fff", border: "none", cursor: "pointer", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: 600 }}>
-        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden><path {...STROKE} stroke="#fff" d="M5 7h14M9.5 7V5.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V7M7 7l.8 12a1 1 0 0 0 1 .9h6.4a1 1 0 0 0 1-.9L18 7" /></svg>
-        {tx("Убрать")}
-      </button>
       {/* строка */}
-      <div role="button" tabIndex={0} onClick={tap}
-        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onTap(); } }}
-        onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
-        style={{ position: "relative", display: "flex", alignItems: "center", gap: 13, padding: "11px 14px", minHeight: 46,
+      <div ref={rowRef} data-fav-row={it.key} role="button" tabIndex={0} onClick={tap} aria-expanded={revealed} aria-keyshortcuts="ArrowLeft Delete Escape"
+        onKeyDown={(e) => { if (e.target !== e.currentTarget) return; if (e.key === "ArrowLeft" || e.key === "Delete") { e.preventDefault(); revealAction(); } else if (e.key === "Escape" || e.key === "ArrowRight") { if (revealed) { e.preventDefault(); closeAction(); } } else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (revealed) closeAction(); else onTap(); } }}
+        onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={cancelSwipe}
+        style={{ position: "relative", zIndex: 1, outlineOffset: -3, display: "flex", alignItems: "center", gap: 13, padding: "11px 14px", minHeight: 46,
           background: "var(--color-bg-2)", cursor: "pointer", transform: `translateX(${dx}px)`,
-          transition: drag.current ? "none" : "transform .26s cubic-bezier(.22,.61,.36,1)", touchAction: "pan-y", WebkitTapHighlightColor: "transparent" }}>
+          transition: reduce || drag.current ? "none" : "transform .26s cubic-bezier(.22,.61,.36,1)", touchAction: "pan-y", WebkitTapHighlightColor: "transparent" }}>
         <Tile it={it} sref={sref} />
         <span style={{ minWidth: 0, flex: 1 }}>
           <span style={{ display: "block", fontFamily: "var(--font-display)", fontSize: "var(--text-body)", fontWeight: 600,
@@ -348,6 +347,13 @@ function Row({ it, first, last, onTap, reduce, notes }: { it: FavItem; first: bo
         <Chevron />
         {!last && <span aria-hidden style={{ position: "absolute", left: 73, right: 0, bottom: 0, height: 0.5, background: LINE }} />}
       </div>
+      <button type="button" aria-label={tx("Убрать из избранного")} tabIndex={revealed ? 0 : -1} aria-hidden={!revealed} disabled={!revealed}
+        onKeyDown={(e) => { if (e.key === "Escape" || e.key === "ArrowRight") { e.preventDefault(); closeAction(); } }} onClick={commit}
+        style={{ position: "absolute", zIndex: 0, top: 0, right: 0, bottom: 0, width: REVEAL, display: "flex", alignItems: "center", justifyContent: "center", gap: 4, padding: 3, visibility: dx === 0 ? "hidden" : "visible", outlineOffset: -3,
+          background: RED, color: "#fff", border: "none", cursor: "pointer", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: 600 }}>
+        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden><path {...STROKE} stroke="#fff" d="M5 7h14M9.5 7V5.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V7M7 7l.8 12a1 1 0 0 0 1 .9h6.4a1 1 0 0 0 1-.9L18 7" /></svg>
+        {tx("Убрать")}
+      </button>
     </div>
   );
 }
@@ -369,7 +375,7 @@ function Pill({ label, count, active, accent, onClick }: { label: string; count:
 }
 
 /* ── секция категории (inset-карточка) ── */
-function Section({ title, accent, items, onNavigate, reduce, notesByRef }: { title?: string; accent?: string; items: FavItem[]; onNavigate: (h: string) => void; reduce: boolean; notesByRef: Map<string, Note[]> }) {
+function Section({ title, accent, items, onNavigate, onRemove, reduce, notesByRef }: { title?: string; accent?: string; items: FavItem[]; onNavigate: (h: string) => void; onRemove: (it: FavItem) => void; reduce: boolean; notesByRef: Map<string, Note[]> }) {
   return (
     <div style={{ margin: "0 0 22px" }}>
       {title && (
@@ -382,7 +388,7 @@ function Section({ title, accent, items, onNavigate, reduce, notesByRef }: { tit
       <div style={{ borderRadius: 16, overflow: "hidden", border: `0.5px solid ${LINE}`, background: "var(--color-bg-2)", boxShadow: "0 1px 3px rgba(0,0,0,0.03)" }}>
         {items.map((it, i) => (
           <Row key={it.key} it={it} first={i === 0} last={i === items.length - 1} reduce={reduce} notes={notesByRef.get(it.key) ?? EMPTY_NOTES}
-            onTap={() => { void openFav(it, onNavigate); }} />
+            onTap={() => { void openFav(it, onNavigate); }} onRemove={() => onRemove(it)} />
         ))}
       </div>
     </div>
@@ -394,6 +400,25 @@ const EMPTY_NOTES: Note[] = [];
 export default function FavoritesScreen({ onBack, onNavigate }: { onBack: () => void; onNavigate: (href: string) => void }) {
   const favs = useFavorites();
   const notes = useNotes();
+  const screenRef = useRef<HTMLDivElement>(null), searchRef = useRef<HTMLInputElement>(null), backRef = useRef<HTMLButtonElement>(null);
+  const pendingFocus = useRef<{ deleted: string; next: string | null } | null>(null);
+  const remove = (it: FavItem) => {
+    const rows = Array.from(screenRef.current?.querySelectorAll<HTMLElement>("[data-fav-row]") ?? []);
+    const i = rows.findIndex((el) => el.dataset.favRow === it.key);
+    const active = document.activeElement;
+    if (!active || active === document.body || rows[i]?.parentElement?.contains(active)) {
+      pendingFocus.current = { deleted: it.key, next: (i < 0 ? null : (rows[i + 1] ?? rows[i - 1])?.dataset.favRow) ?? null };
+    }
+    removeFavorite(it.key);
+  };
+  useLayoutEffect(() => {
+    const pending = pendingFocus.current;
+    if (!pending || favs.some((it) => it.key === pending.deleted)) return;
+    pendingFocus.current = null;
+    const rows = Array.from(screenRef.current?.querySelectorAll<HTMLElement>("[data-fav-row]") ?? []);
+    const target = rows.find((el) => el.dataset.favRow === pending.next) ?? rows[0] ?? searchRef.current ?? backRef.current;
+    target?.focus();
+  }, [favs]);
   const notesByRef = useMemo(() => {
     const m = new Map<string, Note[]>();
     for (const n of notes) {
@@ -438,10 +463,10 @@ export default function FavoritesScreen({ onBack, onNavigate }: { onBack: () => 
     borderBottom: `0.5px solid ${LINE}` };
 
   return (
-    <div className="rd-tab" style={{ position: "fixed", top: 0, bottom: 0, left: "var(--safe-l)", right: "var(--safe-r)", margin: "0 auto", width: "100%", maxWidth: "var(--sheet-max)", zIndex: 70, display: "flex", flexDirection: "column", background: "var(--color-bg)" }}>
+    <div ref={screenRef} className="rd-tab" style={{ position: "fixed", top: 0, bottom: 0, left: "var(--safe-l)", right: "var(--safe-r)", margin: "0 auto", width: "100%", maxWidth: "var(--sheet-max)", zIndex: 70, display: "flex", flexDirection: "column", background: "var(--color-bg)" }}>
       {/* навбар */}
       <header style={navStyle}>
-        <button type="button" className="rd-tab-back" aria-label={tx("Назад")} onClick={onBack}
+        <button ref={backRef} type="button" className="rd-tab-back" aria-label={tx("Назад")} onClick={onBack}
           style={{ display: "grid", height: 38, width: 38, placeItems: "center", borderRadius: "50%", border: "none", background: "none", color: INK, cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>
           <Back />
         </button>
@@ -460,7 +485,7 @@ export default function FavoritesScreen({ onBack, onNavigate }: { onBack: () => 
           {/* поиск */}
           <div style={{ padding: "12px 16px 8px" }}>
             {/* ЗКН-Д019 — строка поиска = эталон App Store (ui/ios.tsx) */}
-            <SearchField value={q} onChange={setQ} placeholder={tx("Поиск в избранном")} onClear={() => setQ("")} />
+            <SearchField inputRef={(el) => { searchRef.current = el; }} value={q} onChange={setQ} placeholder={tx("Поиск в избранном")} onClear={() => setQ("")} />
           </div>
 
           {/* липкий фильтр-категории */}
@@ -482,10 +507,10 @@ export default function FavoritesScreen({ onBack, onNavigate }: { onBack: () => 
               visibleCats.map((k) => {
                 const items = shown.filter((f) => catOf(f.type) === k);
                 if (!items.length) return null;
-                return <Section key={k} title={CAT_META[k].label} accent={CAT_META[k].accent} items={items} onNavigate={onNavigate} reduce={!!reduce} notesByRef={notesByRef} />;
+                return <Section key={k} title={CAT_META[k].label} accent={CAT_META[k].accent} items={items} onNavigate={onNavigate} onRemove={remove} reduce={!!reduce} notesByRef={notesByRef} />;
               })
             ) : (
-              <Section items={shown} onNavigate={onNavigate} reduce={!!reduce} notesByRef={notesByRef} />
+              <Section items={shown} onNavigate={onNavigate} onRemove={remove} reduce={!!reduce} notesByRef={notesByRef} />
             )}
           </div>
         </div>

@@ -20,6 +20,28 @@
     new IntersectionObserver((es) => { seen = es[0].isIntersecting; tick(); }, { threshold: .6 }).observe(row);
     show();
   });
+  /* появление: блок проявляется, когда входит в экран */
+  const count = (li) => { const b = li.querySelector("b"), t = b && b.textContent.trim(), m = t && /^(\d+)(\D*)$/.exec(t); if (!m || calm) return; const n = +m[1]; let i = 0; b.textContent = "0"; const id = setInterval(() => { i++; b.textContent = i >= n ? t : String(i); if (i >= n) clearInterval(id); }, Math.max(60, 700 / n)); };
+  const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("on"); if (e.target.classList.contains("num")) count(e.target); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".pl-io").forEach((x) => seen.observe(x));
+  /* в лестнице открыта одна ступень */
+  document.querySelectorAll(".pl-ladder details").forEach((d) => d.addEventListener("toggle", () => { if (d.open) document.querySelectorAll(".pl-ladder details[open]").forEach((o) => { if (o !== d) o.open = false; }); }));
+  /* чтение: ссылка на стихи главы раскрывает эту главу */
+  const openAt = (h) => { const d = h && h.startsWith("#read-") && document.getElementById(h.slice(1)); if (d) d.open = true; };
+  document.querySelectorAll("a[data-open]").forEach((a) => a.addEventListener("click", () => openAt(a.getAttribute("href")))); openAt(location.hash);
+  /* прокрутка ведёт сцены: у каждой своя доля пути от 0 до 1 */
+  const sp = [...document.querySelectorAll("[data-sp]")], pins = calm ? [] : [...document.querySelectorAll("[data-pin]")];
+  pins.forEach((x) => x.classList.add("live"));
+  if (!calm && (sp.length || pins.length)) {
+    let wait = false; const cut = (v) => Math.min(1, Math.max(0, v));
+    const run = () => { wait = false; const vh = innerHeight;
+      sp.forEach((x) => { const r = x.getBoundingClientRect(); if (!r.height || r.bottom < -300 || r.top > vh + 300) return; x.style.setProperty("--p", cut(x.dataset.sp === "out" ? -r.top / r.height : (vh - r.top) / (vh + r.height)).toFixed(4)); });
+      pins.forEach((x) => { const r = x.getBoundingClientRect(); if (r.bottom < -300 || r.top > vh + 300) return; const inn = x.firstElementChild, top = parseFloat(getComputedStyle(inn).top) || 0, n = +x.style.getPropertyValue("--n") || 1, p = cut((top - r.top) / Math.max(1, r.height - inn.offsetHeight)), at = Math.min(n - 1, Math.floor(p * n));
+        x.style.setProperty("--p", cut((p * n) / Math.max(1, n - 1)).toFixed(4)); if (x.dataset.at === String(at)) return; x.dataset.at = at;
+        x.querySelectorAll(".pl-stops > li").forEach((li, i) => li.classList.toggle("at", i === at)); x.querySelectorAll(".pl-pin").forEach((b, i) => b.classList.toggle("lit", i <= at)); x.querySelectorAll("circle").forEach((c, i) => c.classList.toggle("lit", i <= at)); }); };
+    const ask = () => { if (!wait) { wait = true; requestAnimationFrame(run); } };
+    addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); document.querySelectorAll(".pl-act").forEach((d) => d.addEventListener("toggle", ask)); run();
+  }
   /* лента глав */
   const tabs = document.querySelector(".pl-tabs"); if (!tabs) return;
   const links = [...tabs.querySelectorAll("a")], parts = links.map((a) => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
