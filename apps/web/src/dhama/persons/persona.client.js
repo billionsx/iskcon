@@ -66,7 +66,7 @@
   all.forEach((s) => line.observe(s));
 
   // серия открывается здесь же
-  const d = $("dialog"); if (d && d.showModal) {
+  const d = $("dialog:not(.pl-sheet)"); if (d && d.showModal) {
     const bye = (d) => { if (!d.open || d.classList.contains("bye")) return; if (matchMedia("(prefers-reduced-motion: reduce)").matches) { d.close(); return; } d.classList.add("bye"); setTimeout(() => { d.classList.remove("bye"); if (d.open) d.close(); }, 240); };   // окно гаснет, а не пропадает
     const v = $("video", d); const shut = () => { v.pause(); v.removeAttribute("src"); v.load(); };
     $$("a[data-film]").forEach((a) => a.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); hush(null); stopVoice(); v.src = a.dataset.film; d.showModal(); v.play().catch(() => {}); }));

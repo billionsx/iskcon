@@ -115,11 +115,11 @@ export function chapterPath(work: string, key?: ChapterKey | null, ref?: string 
  * стиха установить нельзя, возвращает null: НЕ выдаёт адрес книги за адрес стиха
  * (именно эта подмена и была багом — закладка «сохранялась», но вела не туда).
  */
-export function versePath(work: string, key: ChapterKey | null | undefined, ref: string | null | undefined): string | null {
+export function versePath(work: string, key: ChapterKey | null | undefined, ref: string | null | undefined, root = bookPath(work)): string | null {
   const seg = verseSeg(ref);
   const tail = chapterTail(work, key, ref);
   if (!seg || !tail) return null;
-  return `${bookPath(work)}/${tail}/${seg}`;
+  return `${root}/${tail}/${seg}`;
 }
 
 /** Цель внутри книги — то, что роутер кладёт в состояние. */

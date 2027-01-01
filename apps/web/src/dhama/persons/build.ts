@@ -7,6 +7,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { FILES } from "./blocks";
+import { placeSheets } from "./blocks/landing";
 import { BLOCKS, set, widthsOf, type Cite, type Ctx, type Episode, type Media, type Persona, type Scene } from "./kit";
 import { HEADS, type Head, type Lang, type Words } from "./heads";
 import { LANGS, LANG_CODES, mediaBase, pathOf, plain } from "./address";
@@ -24,7 +25,7 @@ export function load(root: string): Persona[] {
 }
 
 const citesOf = (s: Scene): string[] => [s.cite, ...(s.cites ?? []), ...(s.steps ?? []).map((x) => x.cite), ...(s.places ?? []).map((x) => x.cite)].filter(Boolean) as string[];
-/** Что запрещено каноном слов: слова владельца 27–28.12.2026. Цитаты сюда не входят. */
+/** Что запрещено каноном слов: слова владельца 27–28.12.2026. Цитаты сюда не входят. «Радха Кришна Лила» (слово владельца, группа в списке Дхамы) и названия книг остаются как есть. */
 const RU_BANNED: [RegExp, string][] = [[/алтар/i, "говорим «Махабхава Дхама», не «алтарь»"], [/Гауранга-лил/i, "«Гауранга Лила» без дефиса"], [/Чайтань[яеюи] Махапрабху/, "имя Господа: «Гауранга Махапрабху»"], [/Гауранг[аиеуой]+(?! (?:Махапрабху|Лил))/, "имя Господа целиком: «Гауранга Махапрабху»"], [/(^|[^а-яё-])Гаур(?!анг|ачандр|а Кишор)[а-яё]*/i, "в наших словах только «Гауранга», не «Гаура»"], [/(^|[^а-яё-])Радх(а|и|е|у|ой|ою|арани)(?![а-яё-])/i, "в наших словах «Шримати Радхарани»"], [/Бхактисиддхант[а-яё]+ Сарасвати(?! Тхакур[а-яё]* Прабхупад)/, "полный титул: «Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада»"], [/даса(?![а-яё])(?! (?:Бабаджи|Госвами|Тхакур))/i, "пишем «dāsa»"]];
 
 export function check(ps: Persona[], repo?: string): string[] {
@@ -36,7 +37,7 @@ export function check(ps: Persona[], repo?: string): string[] {
     if ((["en", "ru"] as Lang[]).some((l) => typeof o[l] === "string")) {
       for (const l of ALL) if (typeof o[l] !== "string" || !(o[l] as string).trim()) bad.push(`${at}: нет текста на языке «${l}»`);
       if (/[А-Яа-яЁё]/.test(String(o.en ?? ""))) bad.push(`${at}: в английском тексте русские буквы`);
-      if (!quote) for (const [re, why] of RU_BANNED) if (re.test(String(o.ru ?? "").replace(/Гаурангу? ?Махапрабху/g, "").replace(/Шримати Радхаран[а-яё]+/g, ""))) bad.push(`${at}: ${why}`);
+      if (!quote) for (const [re, why] of RU_BANNED) if (re.test(String(o.ru ?? "").replace(/Махабхава Сварупини Гауранги Шри Радха/g, "").replace(/Гауранг[а-яё]+ ?Махапрабху/g, "").replace(/Шримати Радхаран[а-яё]+/g, "").replace(/Радха Кришна Лил[а-яё]+/g, "").replace(/«Гаура-ганоддеша-дипик[а-яё]+»/g, ""))) bad.push(`${at}: ${why}`);
       return;
     }
     for (const [k, x] of Object.entries(o)) words(x, `${at}.${k}`, quote);
@@ -53,7 +54,7 @@ export function check(ps: Persona[], repo?: string): string[] {
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(h.slug)) bad.push(`${id}: адрес только из латиницы и дефисов`);
     if (lib.size) { if (lib.has(h.slug)) bad.push(`${id}: адрес /${h.slug} занят карточкой библиотеки`); h.library.forEach((x) => { if (!lib.has(x)) bad.push(`${id}: в библиотеке нет карточки «${x}»`); }); }
     [h.slug, ...h.aliases, ...h.aliasesRu].forEach((x) => claim(x, id)); Object.entries({ ...h.guests }).forEach(([g, xs]) => xs.forEach((x) => claim(x, g))); Object.entries({ ...h.guestsRu }).forEach(([g, xs]) => xs.forEach((x) => claim(x, g)));
-    words(h, id); words(p.story, `${id}.story`); words(p.notes, `${id}.notes`); words(p.media, `${id}.media`); words(p.series, `${id}.series`); words(p.sources, `${id}.sources`, true);
+    words(h, id); words(p.story.filter((x) => !x.two), `${id}.story`); { const keep = ALL; ALL = ALL.filter((l) => l === "en" || l === "ru"); words(p.story.filter((x) => x.two), `${id}.story`); ALL = keep; } words(p.notes, `${id}.notes`); words(p.media, `${id}.media`); words(p.series, `${id}.series`); words(p.sources, `${id}.sources`, true);
     const seen = new Set<string>(); const pic = (m: string | undefined, at: string) => { if (!m) return; if (!p.media[m]) bad.push(`${at}: нет снимка или видео «${m}»`); else if (p.media[m].kind === "image" && !p.media[m].alt) bad.push(`${m}: снимок без описания`); };
     for (const s of p.story) {
       const at = `${id}.${s.id}`; if (seen.has(s.id)) bad.push(`${at}: два места с одним именем`); seen.add(s.id);
@@ -76,15 +77,19 @@ export const shareOf = (h: Head, l: Lang): string => (l === "en" || l === "ru" ?
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js: string, own = "", act = ""): string {
   const h = p.head, u = (k: string) => ui[k][lang], c: Ctx = { p, lang, base: mediaBase(h), ui: u }, ALL = openOf(h), other = ALL.filter((l) => l !== lang), url = ORIGIN + pathOf(h, lang);
-  const chapters = p.story.filter((s) => s.chapter), cites = [...new Set(p.story.flatMap(citesOf))], eds = [...new Set(cites.map((k) => p.sources[k].edition))];
+  /* сцена с пометкой two есть только на английском и русском: новые блоки стандарта лендинга личности (docs/dhama/landing-lichnosti.md) */
+  const story = p.story.filter((s) => !s.two || lang === "en" || lang === "ru");
+  const chapters = story.filter((s) => s.chapter), cites = [...new Set(story.flatMap(citesOf))], eds = [...new Set(cites.map((k) => p.sources[k].edition))];
   /* одно издание называется один раз: если короткая строка целиком стоит внутри более полной, остаётся полная */
   const all = eds.map((k) => p.editions[k]), books = all.filter((v) => !all.some((x) => x !== v && x[lang].includes(v[lang].replace(/\.$/, ""))));
   const share = ORIGIN + shareOf(h, lang), home = siteAt(lang), hero = p.media[p.story[0].media!], img = widthsOf(hero).map((x) => `${c.base}/${p.story[0].media}-${x}.webp ${x}w`).join(", ");
   const t = (k: string) => set(u(k), lang), line = (v: Words) => set(v[lang].replace(/\n/g, " · "), lang);
   const extra = (s: Scene) => (s.water ? ` data-water="${esc(JSON.stringify(Object.fromEntries(["wide", "tall"].map((k) => { const m = p.media[`${s.water}-${k}`]; return [k, { ...m.cam, map: `${c.base}/${s.water}-${k}.webp` }]; }))))}"` : "");
   /* меню одно на весь сайт: ../menu/ */
-  const menu: Menu = { l: lang, here: h.slug, name: h.short[lang], title: h.name[lang], places: chapters.map((s) => ({ label: s.chapter![lang], href: `#${s.id}` })) };
-  const notes = `<h2>${t("sources")}</h2><ul>${[...new Set(cites.map((k) => line(p.sources[k].ref)))].map((x) => `<li>${x}</li>`).join("")}</ul>${books.map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.notes).map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.media).some((m) => m.drawn) ? `<p>${t("drawn")}</p>` : ""}`;
+  const menu: Menu = { l: lang, here: h.slug, name: h.short[lang], title: h.name[lang], places: (story.some((s) => s.own?.tab) ? story.filter((s) => s.own?.tab) : chapters).map((s) => ({ label: ((s.own?.tab as Words | undefined) ?? s.chapter!)[lang], href: `#${s.id}` })) };
+  /* на лендинге с лентой глав длинный список источников открывается по нажатию, счёт виден сразу */
+  const refs = [...new Set(cites.map((k) => line(p.sources[k].ref)))], fold = story.some((x) => x.block === "pl-tabs");
+  const notes = `${fold ? `<details class="pl-src"><summary><h2>${t("sources")} · ${refs.length}</h2></summary>` : `<h2>${t("sources")}</h2>`}<ul>${refs.map((x) => `<li>${x}</li>`).join("")}</ul>${fold ? "</details>" : ""}${books.map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.notes).map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.media).some((m) => m.drawn) ? `<p>${t("drawn")}</p>` : ""}`;
   return `<!doctype html>
 <html lang="${LANGS[lang].tag}">
 <head>
@@ -99,7 +104,7 @@ function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js
 <body class="dhs" data-persona="${h.id}" data-sound="${esc(u("sound"))}" data-mute="${esc(u("mute"))}">
 ${globalBar(menu)}${localBar(menu)}
 <main id="top">
-${p.story.map((s) => `<section id="${s.id}" class="b-${s.block}"${extra(s)}>${BLOCKS[s.block](c, s)}</section>`).join("\n")}
+${((body: string) => body + (body.includes('data-place="place-') ? `\n<div class="b-pl-sheets">${placeSheets(c)}</div>` : ""))(story.map((s) => `<section id="${s.id}" class="b-${s.block}"${extra(s)}>${BLOCKS[s.block](c, s)}</section>`).join("\n"))}
 </main>
 <div class="end"><div class="end-go"><a class="pill" href="${home}">${t("toHome")}</a><button type="button" class="pill quiet share" data-done="${esc(u("copied"))}">${t("share")}</button></div></div>
 ${nextBar(menu)}${footBar(menu, notes)}
@@ -119,7 +124,7 @@ export function build(root: string, out: string | null, repo?: string): string[]
   const put = (f: string, s: string) => { const to = join(out, f); mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, s); return "/" + f; };
   /* мерка Apple и меню одни на весь сайт: ../standard.css и ../menu/ идут первыми */
   const named = (f: string[], ext: string) => { const s = (ext === "css" ? ["standard.css", "menu/menu.css"] : ["menu/menu.client.js"]).map((x) => readFileSync(join(root, "..", x), "utf8").replace(/^export /gm, "")).join("\n") + "\n" + f.map((x) => readFileSync(join(root, x), "utf8")).join("\n"); return put(`assets/persona-${createHash("sha256").update(s).digest("hex").slice(0, 10)}.${ext}`, s); };
-  const css = named(["persona.css", "works.css"], "css"), js = named(["persona.client.js", "persona.water.js"], "js"), made: string[] = [];
+  const css = named(["persona.css", "works.css", "landing.css"], "css"), js = named(["persona.client.js", "persona.water.js", "landing.client.js"], "js"), made: string[] = [];
   for (const p of ps) {
     /* свой вид страницы: blocks/<личность>.css грузится только на ней */
     const mine = join(root, "blocks", `${p.head.id}.css`), look = existsSync(mine) ? readFileSync(mine, "utf8") : "", own = look ? put(`assets/persona-${p.head.id}-${createHash("sha256").update(look).digest("hex").slice(0, 10)}.css`, look) : "";

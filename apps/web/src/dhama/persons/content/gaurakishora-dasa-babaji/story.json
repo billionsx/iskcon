@@ -17,6 +17,84 @@
   }
  },
  {
+  "id": "tabs",
+  "block": "pl-tabs",
+  "two": true
+ },
+ {
+  "id": "who",
+  "block": "pl-who",
+  "two": true,
+  "chapter": {
+   "en": "Who he is",
+   "ru": "Кто он"
+  },
+  "title": {
+   "en": "He taught one thing: unbroken hari-bhajana",
+   "ru": "Он учил одному: непрерывной хари-бхаджане"
+  },
+  "own": {
+   "tab": {
+    "en": "Who he is",
+    "ru": "Кто он"
+   },
+   "dayLabel": {
+    "en": "by our calendar in {y}",
+    "ru": "по нашему календарю в {y} году"
+   },
+   "facts": [
+    {
+     "label": {
+      "en": "Appearance",
+      "ru": "Явление"
+     },
+     "text": {
+      "en": "In a merchant family in the village of Vāgyāna on the bank of the Padmā; until the age of twenty-nine he traded in grain.",
+      "ru": "В купеческой семье в деревне Вагьяна на берегу Падмы; до двадцати девяти лет он торговал зерном."
+     },
+     "src": {
+      "en": "Paramaguru Śrī Gaurakiśora, compiled by disciples of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, 1934",
+      "ru": "«Парамагуру Шри Гаура Кишора», составлено учениками Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады, 1934 год"
+     }
+    },
+    {
+     "label": {
+      "en": "Disciple",
+      "ru": "Ученик"
+     },
+     "text": {
+      "en": "His only disciple was Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda.",
+      "ru": "Единственным его учеником стал Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада."
+     },
+     "cite": "day-1"
+    },
+    {
+     "label": {
+      "en": "Disappearance",
+      "ru": "Уход"
+     },
+     "day": "Srila Gaura Kisora Dasa Babaji -- Disappearance",
+     "text": {
+      "en": "November 17, 1915, before dawn, on Utthāna Ekādaśī, at Kuliyā in Navadvīpa.",
+      "ru": "17 ноября 1915 года, перед рассветом, в Уттхана Экадаши, в Кулии, Навадвипа."
+     },
+     "cite": "heads"
+    },
+    {
+     "label": {
+      "en": "Samādhi",
+      "ru": "Самадхи"
+     },
+     "text": {
+      "en": "At Śrī Caitanya Maṭha in Māyāpur: in 1932 the Gaṅgā came up to his samādhi, and his disciple moved it there.",
+      "ru": "В Шри Чайтанья Матхе в Маяпуре: в 1932 году Ганга подошла к его самадхи, и ученик перенёс его туда."
+     },
+     "cite": "heads"
+    }
+   ]
+  }
+ },
+ {
   "id": "answers",
   "block": "verse",
   "cite": "realization"
@@ -87,7 +165,13 @@
       "bn": "তিনি শ্রীল জগন্নাথ দাস বাবাজী মহারাজের ইচ্ছায় আসেন এবং শেষ দিন পর্যন্ত এখানেই থাকেন।"
      }
     }
-   ]
+   ],
+   "tab": {
+    "en": "The way",
+    "ru": "Путь",
+    "hi": "मार्ग",
+    "bn": "পথ"
+   }
   }
  },
  {
@@ -187,7 +271,13 @@
      "hi": "तमालवन",
      "bn": "তমালবন"
     }
-   ]
+   ],
+   "tab": {
+    "en": "The song",
+    "ru": "Песня",
+    "hi": "भजन",
+    "bn": "গান"
+   }
   }
  },
  {
@@ -287,7 +377,13 @@
     "hi": "श्रील भक्तिसिद्धान्त सरस्वती ठाकुर प्रभुपाद",
     "bn": "শ্রীল ভক্তিসিদ্ধান্ত সরস্বতী ঠাকুর প্রভুপাদ"
    },
-   "slug": "bhaktisiddhanta"
+   "slug": "bhaktisiddhanta",
+   "tab": {
+    "en": "The disciple",
+    "ru": "Ученик",
+    "hi": "शिष्य",
+    "bn": "শিষ্য"
+   }
   }
  },
  {
@@ -311,7 +407,15 @@
    "who",
    "one",
    "krsna"
-  ]
+  ],
+  "own": {
+   "tab": {
+    "en": "The night",
+    "ru": "Ночь",
+    "hi": "रात",
+    "bn": "রাত্রি"
+   }
+  }
  },
  {
   "id": "gave",
@@ -373,7 +477,13 @@
       "bn": "বৈষ্ণবদের"
      }
     }
-   ]
+   ],
+   "tab": {
+    "en": "Renunciation",
+    "ru": "Отречение",
+    "hi": "वैराग्य",
+    "bn": "বৈরাগ্য"
+   }
   }
  },
  {
@@ -402,7 +512,15 @@
    "hi": "श्रील सनातन गोस्वामी के तिरोभाव-दिवस की पूर्वसंध्या",
    "bn": "শ্রীল সনাতন গোস্বামীর তিরোভাব-তিথির আগের দিন"
   },
-  "cite": "feast"
+  "cite": "feast",
+  "own": {
+   "tab": {
+    "en": "The festival",
+    "ru": "Праздник",
+    "hi": "उत्सव",
+    "bn": "উৎসব"
+   }
+  }
  },
  {
   "id": "dhama",
@@ -416,7 +534,15 @@
   "cites": [
    "trees",
    "residents"
-  ]
+  ],
+  "own": {
+   "tab": {
+    "en": "The dhāma",
+    "ru": "Дхама",
+    "hi": "धाम",
+    "bn": "ধাম"
+   }
+  }
  },
  {
   "id": "blessing",
@@ -451,6 +577,14 @@
    "ru": "Гость стал Шрилой Бхакти Прадипой Тиртхой Махараджем, первым санньяси Гаудия Матха.",
    "hi": "वे अतिथि श्रील भक्ति प्रदीप तीर्थ महाराज बने, गौड़ीय मठ के प्रथम संन्यासी।",
    "bn": "সেই অতিথি হলেন শ্রীল ভক্তিপ্রদীপ তীর্থ মহারাজ, গৌড়ীয় মঠের প্রথম সন্ন্যাসী।"
+  },
+  "own": {
+   "tab": {
+    "en": "The blessing",
+    "ru": "Благословение",
+    "hi": "आशीर्वाद",
+    "bn": "আশীর্বাদ"
+   }
   }
  },
  {
@@ -465,7 +599,15 @@
   "cites": [
    "only",
    "never"
-  ]
+  ],
+  "own": {
+   "tab": {
+    "en": "One instruction",
+    "ru": "Одно наставление",
+    "hi": "एक ही उपदेश",
+    "bn": "একটিই উপদেশ"
+   }
+  }
  },
  {
   "id": "words",
@@ -523,7 +665,13 @@
      "bn": "gorā pahũ nā bhajiyā mainu\nprema-ratana-dhana helāya hārāinu",
      "cite": "gora"
     }
-   ]
+   ],
+   "tab": {
+    "en": "His words",
+    "ru": "Его слова",
+    "hi": "उनके शब्द",
+    "bn": "তাঁর কথা"
+   }
   },
   "cites": [
    "company",
@@ -575,6 +723,14 @@
    "ru": "Храм самадхи в Шри Чайтанья Матхе, 2024 год",
    "hi": "श्री चैतन्य मठ का समाधि-मन्दिर, 2024",
    "bn": "শ্রীচৈতন্য মঠের সমাধিমন্দির, 2024"
+  },
+  "own": {
+   "tab": {
+    "en": "Departure",
+    "ru": "Уход",
+    "hi": "तिरोभाव",
+    "bn": "তিরোভাব"
+   }
   }
  }
 ]

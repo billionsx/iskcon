@@ -1,0 +1,128 @@
+[
+ {
+  "id": "book-jagannatha-vallabha-nataka",
+  "ru": "«Джаганнатха-валлабха-натак[а-я]+»",
+  "en": "Jagannātha-vallabha-nāṭaka"
+ },
+ {
+  "id": "book-cc",
+  "page": {
+   "en": "/prabhupada-books/caitanya-caritamrta",
+   "ru": "/prabhupada-books"
+  },
+  "ru": "«Шри[  ]Чайтанья-чаритамрит[а-я]+»",
+  "en": "Śrī[  ]Caitanya-caritāmṛta"
+ },
+ {
+  "id": "book-tlc",
+  "page": {
+   "en": "/prabhupada-books/teachings-of-lord-caitanya",
+   "ru": "/prabhupada-books"
+  },
+  "ru": "«Учени[а-я]+[  ]Шри[  ]Чайтаньи»",
+  "en": "Teachings[  ]of[  ]Lord[  ]Caitanya"
+ },
+ {
+  "id": "book-cb",
+  "ru": "«Шри[  ]Чайтанья-бхагават[а-я]+»",
+  "en": "Śrī[  ]Caitanya-bhāgavata"
+ },
+ {
+  "id": "book-cm",
+  "ru": "«Шри[  ]Чайтанья-мангал[а-я]+»",
+  "en": "Śrī[  ]Caitanya-maṅgala"
+ },
+ {
+  "id": "book-ggd",
+  "ru": "«Гаура-ганоддеша-дипик[а-я]+»",
+  "en": "Śrī[  ]Gaura-gaṇoddeśa-dīpikā"
+ },
+ {
+  "id": "bhaktisiddhanta",
+  "page": "/bhaktisiddhanta",
+  "ru": "(?:Шрил[а-я]+[  ])?Бхактисиддхант[а-я]+[  ]Сарасвати[  ]Тхакур[а-я]*(?:[  ]Прабхупад[а-я]+)?",
+  "en": "(?:Śrīla[  ])?Bhaktisiddhānta[  ]Sarasvatī[  ]Ṭhākura(?:[  ]Prabhupāda)?(?:’s)?"
+ },
+ {
+  "id": "bhaktivinoda",
+  "page": "/bhaktivinoda",
+  "ru": "(?:Шрил[а-я]+[  ])?Бхактивинод[а-я]+[  ]Тхакур[а-я]*",
+  "en": "(?:Śrīla[  ])?Bhaktivinoda[  ]Ṭhākura(?:’s)?"
+ },
+ {
+  "id": "prabhupada",
+  "page": "/srila-prabhupada",
+  "ru": "Шрил[а-я]+[  ]Прабхупад[а-я]+",
+  "en": "Śrīla[  ]Prabhupāda(?:’s)?"
+ },
+ {
+  "id": "svarupa-damodara",
+  "ru": "(?:Шрил[а-я]+[  ])?Сваруп[а-я]+[  ]Дамодар[а-я]+(?:[  ]Госвами)?",
+  "en": "(?:Śrīla[  ])?Svarūpa[  ]Dāmodara(?:[  ]Gosvāmī)?"
+ },
+ {
+  "id": "sarvabhauma",
+  "ru": "(?:Шрил[а-я]+[  ])?Сарвабхаум[а-я]+[  ]Бхаттачарь[а-яё]+",
+  "en": "(?:Śrīla[  ])?Sārvabhauma[  ]Bhaṭṭācārya"
+ },
+ {
+  "id": "rupa",
+  "ru": "Шрил[а-я]+[  ]Руп[а-я]+[  ]Госвами",
+  "en": "Śrīla[  ]Rūpa[  ]Gosvāmī(?:’s)?"
+ },
+ {
+  "id": "pratavarudra",
+  "ru": "(?:цар[а-яё]+[  ])?Пратапарудр[а-я]+",
+  "en": "(?:King[  ])?Pratāparudra"
+ },
+ {
+  "id": "gauranga",
+  "ru": "Гауранг[а-я]+[  ]Махапрабху",
+  "en": "Gaurāṅga[  ]Mahāprabhu(?:’s)?"
+ },
+ {
+  "id": "bhavananda",
+  "ru": "(?:Шрил[а-я]+[  ])?Бхавананд[а-я]+[  ]Ра[йяюем]+",
+  "en": "Bhavānanda[  ]Rāya"
+ },
+ {
+  "id": "pradyumna-mishra",
+  "ru": "Прадьюмн[а-я]+[  ]Мишр[а-я]+",
+  "en": "Pradyumna[  ]Miśra"
+ },
+ {
+  "id": "place-puri",
+  "ru": "Джаганнатха[  ]Пури",
+  "en": "Jagannātha[  ]Purī"
+ },
+ {
+  "id": "place-vidyanagara",
+  "ru": "Видьянагар[а-я]*",
+  "en": "Vidyānagara"
+ },
+ {
+  "id": "place-godavari",
+  "ru": "Годавари",
+  "en": "Godāvarī"
+ },
+ {
+  "id": "place-vrindavan",
+  "ru": "Вриндаван[а-я]*",
+  "en": "Vṛndāvana"
+ },
+ {
+  "id": "place-remuna",
+  "ru": "Ремун[а-я]+",
+  "en": "Remuṇā"
+ },
+ {
+  "id": "place-kataka",
+  "ru": "Каттак[а-я]*",
+  "en": "Kaṭaka"
+ },
+ {
+  "id": "place-alalanatha",
+  "ru": "Алаланатх[а-я]+",
+  "en": "Ālālanātha"
+ }
+]

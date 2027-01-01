@@ -21,6 +21,7 @@ ul,ol { list-style: none; padding: 0; }
 /* Год стоит под шапкой, пока идут его события. */
 .journal .years li > :first-child { position: sticky; top: calc(52px + env(safe-area-inset-top, 0px)); display: flex; width: 100%; background: #000; }
 .journal .years a, .journal .out { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--gold); width: fit-content; }
+.journal .out { min-inline-size: 44px; }
 .journal .years strong { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
 .journal .years p { margin-top: 8px; }
 .journal .years p + p { margin-top: 16px; }
@@ -52,3 +53,6 @@ ul,ol { list-style: none; padding: 0; }
   .journal > header nav { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
   .journal > header nav a { justify-content: center; padding-inline: 8px; text-align: center; }
 }
+
+/* Только /dasa: видимый набор без изменения текста и ссылок. */
+.dasa-author .dasa-word-unit { display: inline-block; max-inline-size: 100%; overflow-wrap: anywhere; }

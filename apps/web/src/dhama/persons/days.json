@@ -1,0 +1,87 @@
+{
+ "_": "Дни явления и ухода личностей: один общий список. Титхи и источник записаны здесь; дата по нашему календарю берётся из общего вайшнавского календаря сайта по ключу события. Где источники дня не называют, стоит null.",
+ "ramananda-raya": {
+  "appearance": null,
+  "disappearance": {
+   "event": "Sri Ramananda Raya -- Disappearance",
+   "tithi": {
+    "en": "Kṛṣṇa Pañcamī, the fifth day of the dark fortnight, month of Trivikrama",
+    "ru": "Кришна Панчами, пятый день тёмной половины месяца, месяц Тривикрама"
+   },
+   "source": {
+    "en": "The Vaiṣṇava calendar of the GBC · computed for Māyāpur",
+    "ru": "Вайшнавский календарь Руководящего совета ИСККОН · расчёт для Маяпура"
+   }
+  }
+ },
+ "prabhupada": {
+  "appearance": {
+   "event": "Srila Prabhupada -- Appearance",
+   "tithi": {
+    "en": "Nandotsava, the day after Janmāṣṭamī",
+    "ru": "Нандотсава, день после Джанмаштами"
+   },
+   "source": {
+    "en": "Śrīla Prabhupāda-līlāmṛta · Volume One · Chapter 1",
+    "ru": "«Шрила Прабхупада-лиламрита» · том 1 · глава 1"
+   }
+  },
+  "disappearance": {
+   "event": "Srila Prabhupada -- Disappearance",
+   "tithi": null,
+   "source": {
+    "en": "Śrīla Prabhupāda-līlāmṛta · Volume Two · Chapter 55",
+    "ru": "«Шрила Прабхупада-лиламрита» · том 2 · глава 55"
+   }
+  }
+ },
+ "bhaktisiddhanta": {
+  "appearance": {
+   "event": "Srila Bhaktisiddhanta Sarasvati Thakura -- Appearance",
+   "tithi": null,
+   "source": {
+    "en": "Bhakti Vikāśa Swami · Śrī Bhaktisiddhānta Vaibhava · Volume 1 · page 1",
+    "ru": "Бхакти Викаша Свами · «Шри Бхактисиддханта Вайбхава» · том 1 · страница 1"
+   }
+  },
+  "disappearance": {
+   "event": "Srila Bhaktisiddhanta Sarasvati Thakura -- Disappearance",
+   "tithi": null,
+   "source": {
+    "en": "Śrīla Prabhupāda-līlāmṛta · Volume One · Chapter 4",
+    "ru": "«Шрила Прабхупада-лиламрита» · том 1 · глава 4"
+   }
+  }
+ },
+ "bhaktivinoda": {
+  "appearance": {
+   "event": "Srila Bhaktivinoda Thakura -- Appearance",
+   "tithi": null,
+   "source": {
+    "en": "Autobiography Svalikhita-jīvanī · sections 2 and 4",
+    "ru": "Автобиография «Свалкхита-дживани» · абзацы 2 и 4"
+   }
+  },
+  "disappearance": {
+   "event": "Srila Bhaktivinoda Thakura -- Disappearance",
+   "tithi": null,
+   "source": null
+  }
+ },
+ "gaurakishora-dasa-babaji": {
+  "appearance": null,
+  "disappearance": {
+   "event": "Srila Gaura Kisora Dasa Babaji -- Disappearance",
+   "tithi": null,
+   "source": null
+  }
+ },
+ "jagannatha-dasa-babaji": {
+  "appearance": null,
+  "disappearance": {
+   "event": "Srila Jagannatha Dasa Babaji -- Disappearance",
+   "tithi": null,
+   "source": null
+  }
+ }
+}

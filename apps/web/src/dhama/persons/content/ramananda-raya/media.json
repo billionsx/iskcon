@@ -1,0 +1,86 @@
+{
+ "hero": {
+  "kind": "image",
+  "w": 1680,
+  "h": 1013,
+  "alt": {
+   "en": "Śrīla Rāmānanda Rāya in Mahābhāva Dhāma, hands folded at his heart, among pink petals",
+   "ru": "Шрила Рамананда Рай в Махабхава Дхаме: руки сложены у сердца, вокруг розовые лепестки"
+  }
+ },
+ "card": {
+  "kind": "image",
+  "w": 744,
+  "h": 784,
+  "alt": {
+   "en": "Śrīla Rāmānanda Rāya as he is manifested in Mahābhāva Dhāma",
+   "ru": "Шрила Рамананда Рай, проявленный в Махабхава Дхаме"
+  }
+ },
+ "svarupa": {
+  "kind": "image",
+  "w": 744,
+  "h": 784,
+  "alt": {
+   "en": "Śrīla Svarūpa Dāmodara Gosvāmī as he is manifested in Mahābhāva Dhāma",
+   "ru": "Шрила Сварупа Дамодара Госвами, проявленный в Махабхава Дхаме"
+  }
+ },
+ "godavari-c": {
+  "kind": "image",
+  "w": 1920,
+  "h": 797,
+  "alt": {
+   "en": "The Godāvarī among wooded hills: still water and a long sandbank",
+   "ru": "Годавари среди лесистых холмов: тихая вода и длинная песчаная отмель"
+  }
+ },
+ "puri-temple-c": {
+  "kind": "image",
+  "w": 1920,
+  "h": 963,
+  "alt": {
+   "en": "The stone spire of the temple of Lord Jagannātha in Purī above the old wall, a palm beside it",
+   "ru": "Каменный шпиль храма Господа Джаганнатхи в Пури над старой стеной, рядом пальма"
+  }
+ },
+ "puri-shore-c": {
+  "kind": "image",
+  "w": 1920,
+  "h": 1152,
+  "alt": {
+   "en": "Sunrise over the waves on the sea shore at Purī",
+   "ru": "Восход над волнами на берегу моря в Пури"
+  }
+ },
+ "plate-mad3-p23": {
+  "kind": "image",
+  "w": 1440,
+  "h": 1080,
+  "whole": true,
+  "alt": {
+   "en": "Painting: Gaurāṅga Mahāprabhu embraces Śrīla Rāmānanda Rāya on the bank of the Godāvarī; brāhmaṇas and musicians stand behind",
+   "ru": "Картина: Гауранга Махапрабху обнимает Шрилу Рамананду Рая на берегу Годавари; позади брахманы и музыканты"
+  }
+ },
+ "plate-mad3-p31": {
+  "kind": "image",
+  "w": 1440,
+  "h": 1908,
+  "whole": true,
+  "alt": {
+   "en": "Painting: Śrīla Rāmānanda Rāya, seated, sees Gaurāṅga Mahāprabhu in golden light between Kṛṣṇa and Śrīmatī Rādhārāṇī",
+   "ru": "Картина: Шрила Рамананда Рай сидя видит Гаурангу Махапрабху в золотом сиянии между Кришной и Шримати Радхарани"
+  }
+ },
+ "plate-ant5-p31": {
+  "kind": "image",
+  "w": 1440,
+  "h": 1910,
+  "whole": true,
+  "alt": {
+   "en": "Painting: Gaurāṅga Mahāprabhu in separation holds two companions; above them Kṛṣṇa leaves on a chariot",
+   "ru": "Картина: Гауранга Махапрабху в разлуке держится за двух спутников; над ними Кришна уезжает на колеснице"
+  }
+ }
+}

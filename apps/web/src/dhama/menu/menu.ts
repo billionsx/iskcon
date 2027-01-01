@@ -80,7 +80,9 @@ export interface Menu {
 const tongues = (m: Menu): [Lang, string][] => (m.tongues ? ALL_LANGS.filter((x) => m.tongues![x]) : tonguesOf(m.here)).map((x) => [x, m.tongues?.[x] ?? siteAt(x, m.here)]);
 /** Открыта ли страница или раздел на языке меню: ссылка на страницу, которой на нём ещё нет, не ставится. */
 const has = (l: Lang) => (x: { slug: string }) => isOpen(isMore(l) ? "en" : l, x.slug);
-const SHOWN = (l: Lang) => SECTIONS.filter(has(l)), pagesIn = (l: Lang, id: string) => pagesOf(id).filter(has(l)), PAGES = (l: Lang) => SITE_PAGES.filter(x => !x.slug.startsWith("dasa/") && has(l)(x)), ORDER = (l: Lang) => SITE_ORDER.filter(has(l));
+const SHOWN = (l: Lang) => SECTIONS.filter(has(l)), pagesIn = (l: Lang, id: string) => pagesOf(id).filter(has(l)), ORDER = (l: Lang) => SITE_ORDER.filter(has(l));
+// Читалка открывается со страницы GAURANGA!, а не вторым пунктом той же книги.
+const PAGES = (l: Lang) => SITE_PAGES.filter(x => !x.slug.startsWith("dasa/") && x.slug !== "gauranga-book/read" && has(l)(x));
 const a = (x: Link, cls = "") => `<a${cls ? ` class="${cls}"` : ""} href="${esc(x.href)}"${x.to === undefined ? "" : ` data-to="${esc(x.to)}" data-hash="${esc(x.hash ?? "")}"`}>${glue(x.label)}</a>`;
 const place = (l: Lang, slug: string, label: string, hash = ""): Link => ({ label, href: at(l, slug, hash), to: slug, hash });
 /** Ссылка на страницу сайта: внутри презентации она меняется без перезагрузки. */
@@ -135,7 +137,10 @@ export function globalBar(m: Menu): string {
 }
 
 /** Куда ведёт «Далее»: на следующую страницу по порядку чтения, с последней — к началу. */
-const nextOf = (slug: string) => (l: Lang): Link | undefined => { const all = ORDER(l), i = all.findIndex((x) => x.slug === slug), x = all[(i + 1) % all.length]; return i < 0 ? undefined : link(l, x.slug, x.name, x.spa); };
+const nextOf = (slug: string) => (l: Lang): Link | undefined => {
+  /* страница личности ведёт к следующей личности, последняя: ко всем личностям (docs/dhama/landing-lichnosti.md, блок «Дальше») */
+  const own = sectionOf(slug); if (own?.id === "here" && slug !== own.slug) { const mine = pagesOf("here").filter((x) => isOpen(l, x.slug)), k = mine.findIndex((x) => x.slug === slug), nx = mine[k + 1]; return nx ? link(l, nx.slug, nx.name, nx.spa) : link(l, own.slug, own.name, own.spa); }
+  const all = ORDER(l), i = all.findIndex((x) => x.slug === slug), x = all[(i + 1) % all.length]; return i < 0 ? undefined : link(l, x.slug, x.name, x.spa); };
 /**
  * Конец страницы, как у Apple под каждой линейкой (apple.com/iphone: «Explore iPhone», «Shop iPhone», «More from iPhone»): крупно — остальные страницы
  * этого раздела, рядом следующий раздел и другие страницы. Раздел из одной страницы сразу показывает следующие. Первая ссылка — та же, что у «Далее».

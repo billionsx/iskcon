@@ -58,9 +58,12 @@ const NUMERIC = /^\d/;
 const RANGE = /[-\u2010-\u2015\u2212]/; // дефис и все виды тире
 
 /** Подпись стиха с корректным числом: «Текст 17» | «Тексты 13-14». */
-function verseWord(seg: string, work = ""): string {
-  if (work === "iso") return NUMERIC.test(seg) ? tx("Мантра {0}", seg) : tx("Обращение");
-  return `${RANGE.test(seg) ? tx("Тексты") : tx("Текст")} ${seg}`;
+type Words = (key: string, value?: string) => string;
+interface EditionLabel { title: string; words: Words; hierarchical: boolean }
+
+function verseWord(seg: string, work = "", words: Words = tx): string {
+  if (work === "iso") return NUMERIC.test(seg) ? words("Мантра {0}", seg) : words("Обращение");
+  return `${RANGE.test(seg) ? words("Тексты") : words("Текст")} ${seg}`;
 }
 
 /** Разбор одной строки в чистые числовые/лила-сегменты иерархии.
@@ -79,13 +82,14 @@ function segsOf(raw: string, work: string): string[] {
  * шифр книги (`sb`/`cc`/`bg`); `path` — предпочтительно сохранённый slug-путь `h`,
  * иначе division/хвост ключа (страховка для legacy-записей без `h`).
  */
-export function scriptureRef(kind: "verse" | "chapter", work: string, path: string | null | undefined): ScriptureRef | null {
+export function scriptureRef(kind: "verse" | "chapter", work: string, path: string | null | undefined, edition?: EditionLabel): ScriptureRef | null {
   const b = BOOKS[work];
-  if (!b) return null;
+  if (!b && !edition) return null;
+  const words: Words = edition?.words ?? tx;
   const segs = path ? segsOf(path, work) : [];
   if (!segs.length) return null;
 
-  const hierarchical = !!b.hierarchical;
+  const hierarchical = edition?.hierarchical ?? !!b.hierarchical;
   const lead: string[] = [];
   let chapter: string | undefined;
   let verse: string | undefined;
@@ -95,8 +99,11 @@ export function scriptureRef(kind: "verse" | "chapter", work: string, path: stri
     const div = segs[0];
     chapter = segs[1];
     verse = segs[2];
-    if (NUMERIC.test(div)) lead.push(`${work === "sb" ? tx("Песнь") : tx("Часть")} ${div}`);
-    else lead.push(LILA_LABEL[div] ?? div);
+    if (NUMERIC.test(div)) lead.push(`${work === "sb" ? words("Песнь") : words("Часть")} ${div}`);
+    else {
+      const names: Record<string, string> = { adi: "Ади-лила", madhya: "Мадхья-лила", antya: "Антья-лила" };
+      lead.push(edition && names[div] ? words(names[div]) : LILA_LABEL[div] ?? div);
+    }
   } else {
     // Плоская книга (БГ): [глава, (стих)].
     chapter = segs[0];
@@ -105,22 +112,22 @@ export function scriptureRef(kind: "verse" | "chapter", work: string, path: stri
 
   const anchor =
     kind === "verse"
-      ? verseWord(verse || chapter || "", LIB ? work : "")
-      : tx("Глава {0}", chapter || segs[0] || "");
+      ? verseWord(verse || chapter || "", (LIB || edition) ? work : "", words)
+      : words("Глава {0}", chapter || segs[0] || "");
 
   /* Библиотека: у предисловия и вступления номера нет, его имя уже стоит в названии закладки. */
-  const plain = LIB && !/^\d+$/.test(chapter ?? "");
+  const plain = (LIB || !!edition) && !/^\d+$/.test(chapter ?? "");
   if (plain && kind === "chapter") return null;
   // Для стиха глава уходит в путь; для главы — глава и есть якорь.
-  if (kind === "verse" && chapter && !plain) lead.push(tx("Глава {0}", chapter));
+  if (kind === "verse" && chapter && !plain && (!edition || verse)) lead.push(words("Глава {0}", chapter));
 
-  return { scripture: scriptureName(b), abbr: scriptureAbbr(b), lead, anchor };
+  return { scripture: edition?.title ?? scriptureName(b), abbr: b ? scriptureAbbr(b) : "", lead, anchor };
 }
 
 /** Плоская подпись «Песнь 1 · Глава 17 · Текст 17» — путь + якорь одной строкой
  *  (для снимка `s` в избранном, share-текста, где спотлайт не нужен). */
-export function scriptureRefLine(kind: "verse" | "chapter", work: string, path: string | null | undefined): string | null {
-  const r = scriptureRef(kind, work, path);
+export function scriptureRefLine(kind: "verse" | "chapter", work: string, path: string | null | undefined, edition?: EditionLabel): string | null {
+  const r = scriptureRef(kind, work, path, edition);
   if (!r) return null;
-  return [...r.lead, r.anchor].join(" · ");
+  return [...(edition ? [r.scripture] : []), ...r.lead, r.anchor].join(" · ");
 }

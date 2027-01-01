@@ -1,0 +1,18 @@
+/* Своя сцена страницы Шрилы Рамананды Рая (ramananda-raya.ts). Размеры букв и отступы: ../../standard.css. */
+/* ── истинный образ: два слова сходятся в одну строку ── */
+.b-rr-form { overflow: clip; }
+.rr-one { font-family: var(--display); font-weight: 600; font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); display: grid; justify-items: start; }
+.rr-a { background: linear-gradient(100deg, rgb(255, 240, 190), var(--gold) 45%, rgb(214, 150, 70)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rr-b { background: linear-gradient(100deg, rgb(255, 226, 214), rgb(240, 150, 150) 50%, rgb(226, 106, 136)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rr-one span { display: block; white-space: nowrap; }
+.rr-orig { font-family: var(--scripture); font-style: italic; font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); margin-top: 16px; }
+.rr-orig span { display: inline; }
+@media (min-width: 735px) { .rr-one { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .3em; } }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  .rr-one { view-timeline: --rr-one; }
+  .rr-one span { animation: rr-in linear both; animation-timeline: --rr-one; animation-range: entry 40% cover 40%; }
+  .rr-one .rr-a { animation-name: rr-left; } .rr-one .rr-b { animation-name: rr-right; } .rr-one .rr-c { animation-range: cover 34% cover 48%; }
+} }
+@keyframes rr-left { from { transform: translate3d(-24vw, 0, 0); opacity: .2; } }
+@keyframes rr-right { from { transform: translate3d(24vw, 0, 0); opacity: .2; } }
+@keyframes rr-in { from { opacity: 0; } }

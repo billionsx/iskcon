@@ -67,6 +67,7 @@ export const SITE_PAGES: readonly SitePage[] = [
   { slug: "dasa", under: "unprecedented", name: ["dāsa", "dāsa"], near: ["books"] },
   { slug: "disciples", under: "lineage", name: ["Disciples of Śrīla Prabhupāda", "Ученики Шрилы Прабхупады"] },
   { slug: "praudha-maya", under: "here", name: ["Prauḍhā Māyā Devī and Vṛddha Śiva", "Праудха Майя Деви и Вриддха Шива"], near: ["now", "unprecedented"] },
+  { slug: "ramananda-ray", under: "here", name: ["Śrīla Rāmānanda Rāya", "Шрила Рамананда Рай"] },
   { slug: "s-class", under: "books", name: ["To Heaven in an S-Class", "В рай на S-class’e"], near: ["unprecedented"] },
   { slug: "gauranga-book", under: "books", name: ["GAURANGA! The book", "Книга GAURANGA!"], near: ["dhama", "home"] },
   { slug: "gauranga-book/read", under: "books", name: ["Read GAURANGA!", "Читать GAURANGA!"], minor: true },
