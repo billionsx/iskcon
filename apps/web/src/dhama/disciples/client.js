@@ -52,20 +52,29 @@
   const find = text => (search ??= makeSearch(D, V))(text);
   const draw = () => { hits.innerHTML = `<p class="sum" role="status">${found.length ? `${D.w.found} ${V.num(found.length)}` : D.w.none}</p>${found.length ? `<ul>${found.slice(0, shown).map(V.hit).join("")}</ul>` : ""}${found.length > shown ? `<p class="go-on"><button type="button" class="pill" id="more">${D.w.more}</button></p>` : ""}`; };
   const ask = async () => { const v = q.value; await ready; if (v !== q.value) return; const on = !!v.trim(); body.classList.toggle("asking", on); hits.hidden = !on; $("#clear").hidden = !on; strip(); if (!on) { hits.innerHTML = ""; return; } shown = 60; found = find(v); draw(); };
-  q.addEventListener("input", ask); $("#ask").addEventListener("submit", (e) => { e.preventDefault(); q.blur(); });
+  const rememberQuery = () => { try { history.replaceState({ ...history.state, q:q.value, focus:"#q", y:scrollY }, ""); } catch{} };
+  q.addEventListener("input", () => { rememberQuery(); void ask(); }); $("#ask").addEventListener("submit", (e) => { e.preventDefault(); q.blur(); });
   q.addEventListener("focus", () => { if (innerWidth < 735) setTimeout(() => window.scrollTo({ top: q.getBoundingClientRect().top + scrollY - 76, behavior: calm.matches ? "auto" : "smooth" }), 60); });
-  $("#clear").addEventListener("click", () => { q.value = ""; ask(); q.focus(); });
+  $("#clear").addEventListener("click", () => { q.value = ""; rememberQuery(); void ask(); q.focus(); });
   hits.addEventListener("click", (e) => { if (e.target.id === "more") { shown += 120; draw(); } });
 
   /* ── карточка ── */
-  let back = null; const open = async (i) => { await ready; back = document.activeElement; $("#who-in").innerHTML = V.card(i); who.showModal(); };
+  let back = null; const returnContext=()=>{const saved=history.state?.contextReturn,link=who.querySelector(".context-person");if(!saved||!link||!who.open)return;requestAnimationFrame(()=>{if(!who.open)return;link.focus({preventScroll:true});who.scrollTop=saved.scroll;});};const open = async (i) => { await ready; const saved=history.state?.contextReturn;if(saved&&q.value!==saved.q){q.value=saved.q;await ask();} back = document.activeElement; $("#who-in").innerHTML = V.card(i); who.showModal();returnContext(); };
+  who.addEventListener("click",e=>{if(e.target.closest(".context-person")&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){try{history.replaceState({...history.state,contextReturn:{q:q.value,scroll:who.scrollTop}},"");}catch{}}});
+  addEventListener("pageshow",e=>{if(e.persisted)returnContext();});
   const hide = () => { if (!who.open || who.classList.contains("bye")) return; if (calm.matches) { who.close(); return; } who.classList.add("bye"); setTimeout(() => { who.classList.remove("bye"); who.close(); }, 220); }, shut = () => { if (!who.open || who.classList.contains("bye")) return; if (history.state && history.state.card !== undefined) history.back(); else hide(); };
   who.addEventListener("cancel", (e) => { e.preventDefault(); shut(); }); who.addEventListener("click", (e) => { if (e.target === who || e.target.closest(".x")) shut(); }); who.addEventListener("close", () => { if (back) back.focus({ preventScroll: true }); });
 
   /* ── year, place and stage from address ── */
   const place=()=>{let h="";try{h=decodeURIComponent(location.hash.slice(1));}catch(e){}const m=/^m?(19\d{2})(?:-\d\d)?$/.exec(h);return m?["y",m[1]]:h==="undated"?["y",""]:/^p-?\d+$/.test(h)?["p",h.slice(1)]:["y",null];};
   const month=()=>{const h=location.hash.slice(1),e=h[0]==="m"&&document.getElementById(h);if(e)e.scrollIntoView({behavior:"instant"});};
-  ready.then(async()=>{const [m,v]=place(), n=stageAt(); if(n||v!==null||m!=="y")await show(m,v??makeView(D,n).DEFAULT,true,true,n);month();if(history.state?.card!==undefined&&V.data[history.state.card])open(history.state.card);});
+  const langMemory = "mds-disciples-language";
+  const arrivingQuery = () => { try { const item=sessionStorage.getItem(langMemory);sessionStorage.removeItem(langMemory);const saved=item&&JSON.parse(item);return saved?.to===location.pathname+location.search+location.hash&&typeof saved.q==="string"&&typeof saved.at==="number"&&Date.now()-saved.at>=0&&Date.now()-saved.at<60000?saved.q:null; }catch{return null;} };
+  const restoreList = async () => {const state=history.state||{}, incoming=arrivingQuery(), value=incoming??state.q;if(typeof value==="string"&&q.value!==value){q.value=value;await ask();}
+    if(incoming!==null){try{history.replaceState({...history.state,q:incoming},"");}catch{}return;}
+    if(state.card===undefined&&state.focus){const restore=()=>{try{const el=document.querySelector(state.focus);if(el&&el.getClientRects().length)el.focus({preventScroll:true});if(typeof state.y==="number")window.scrollTo({top:state.y,behavior:"instant"});}catch{}};requestAnimationFrame(()=>requestAnimationFrame(restore));}
+  };
+  ready.then(async()=>{const [m,v]=place(), n=stageAt(); if(n||v!==null||m!=="y")await show(m,v??makeView(D,n).DEFAULT,true,true,n);month();await restoreList();if(history.state?.card!==undefined&&V.data[history.state.card])open(history.state.card);});
   const closeForHistory = () => who.open ? new Promise(resolve => { who.addEventListener("close",resolve,{once:true});hide(); }) : Promise.resolve();
   addEventListener("popstate",async()=>{await ready;const state=history.state||{},[m,v0]=place(),n=stageAt(),v=v0??makeView(D,n).DEFAULT;
     const changed=m!==mode||v!==now||n!==selected, closing=who.open;
@@ -91,6 +100,7 @@
       const n=stageAt(); if(n)u.searchParams.set("step",String(n));else u.searchParams.delete("step");
       const h=location.hash; if(/^#(?:m?19\d{2}(?:-\d{2})?|undated|p-?\d+)$/.test(h))u.hash=h;
       a.href=u.href;
+      if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&(!a.target||a.target==="_self")){try{const state=history.state||{},current=q.value;history.replaceState({...state,q:current,focus:state.q===current&&state.focus?state.focus:"#q",y:state.q===current&&typeof state.y==="number"?state.y:scrollY},"");sessionStorage.setItem(langMemory,JSON.stringify({to:u.pathname+u.search+u.hash,q:current,at:Date.now()}));}catch{}}
     }
   }, menu = wireMenu(body, { onLang: tongue }); wireFoot(body, { onLang: tongue });
   const spots = ["years", "words"], past = (id) => document.getElementById(id).getBoundingClientRect().top < innerHeight * .5; addEventListener("scroll", () => menu.place(spots.filter(past).length - 1), { passive: true });

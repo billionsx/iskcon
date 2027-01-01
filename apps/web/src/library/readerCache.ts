@@ -5,6 +5,8 @@ type Saved = { text: string; status: number; statusText: string; headers: Header
 const prefix = /^\/media\/library\/app\/[^/]+\/[^/]+\/[^/]+\/(?:toc\.json|[lv]\/[^/?#]+\.json)$/;
 let scope = "", cache = new Map<string, Promise<Saved>>();
 export function clearReadingCache(): void { scope = ""; cache = new Map(); }
+/** Invalid verified identity must not make a retry read the same bad record. */
+export function discardReadingUrl(url: string): void { cache.delete(url); }
 
 export function readingFetch(url: string, init?: RequestInit): Promise<Response> {
   if (!prefix.test(url) || init && Object.keys(init).some(k => k !== "signal")) return fetch(url, init);

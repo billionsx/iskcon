@@ -28,6 +28,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { HomeSheet } from "./HomeSheet";
 import { api } from "./api";
+import { loadCalendarLocations } from "./calendarLocations";
 import { pushUrl, subscribeNav } from "./nav";
 import { EventCard, TypeIcon, TYPE_WORD, HERO_TYPES, fmtDay, goEvent, eventTarget, type EventBrief } from "./EventCard";
 import { FilterChips as NavFilterChips } from "./ui/nav4";
@@ -110,13 +111,8 @@ async function loadPast(loc: LocCity): Promise<CalEvent[]> {
 }
 
 
-let locsCache: LocCountry[] | null = null;
-async function loadLocs(): Promise<LocCountry[]> {
-  if (locsCache) return locsCache;
-  const r = await fetch("/data/vaisnava-locations.json");
-  const j = await r.json();
-  locsCache = (j.countries || []) as LocCountry[];
-  return locsCache;
+function loadLocs(): Promise<LocCountry[]> {
+  return loadCalendarLocations();
 }
 
 const MONTH_H = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];

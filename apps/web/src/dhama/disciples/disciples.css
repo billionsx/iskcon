@@ -138,7 +138,7 @@ blockquote footer { margin-top: 24px; color: var(--d-ink-2); font-size: var(--t-
 #who .steps dt { color: var(--d-ink); font-weight: 600; }
 #who .step-number { color: var(--d-ink-2); font-weight: 400; }
 #who .step-place, #who .step-name { display: block; }
-#who .steps a { display: flex; align-items: center; min-height: 44px; color: inherit; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); overflow-wrap: anywhere; }
+#who .steps a, #who .context-person { display: flex; align-items: center; min-height: 44px; color: inherit; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); overflow-wrap: anywhere; }
 #who .steps dd { overflow-wrap: anywhere; }
 #who { max-height: calc(100% - env(safe-area-inset-top, 0px)); overflow-y: auto; }
 .w span { flex: 0 1 auto; }
