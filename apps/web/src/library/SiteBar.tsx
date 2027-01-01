@@ -4,6 +4,7 @@
  */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { footBar, globalBar, localBar, nextBar, type Menu } from "../dhama/menu/menu";
+import { parseBookPath } from "../bookPath";
 import { wireFoot, wireMenu } from "../dhama/menu/menu.client";
 import "../dhama/menu/menu.css";
 import { BASE, LANG } from "../i18n";
@@ -22,6 +23,46 @@ function useLight(): boolean {
   const now = () => document.documentElement.getAttribute("data-theme") !== "dark", [light, set] = useState(now);
   useEffect(() => { const see = new MutationObserver(() => set(now())); see.observe(document.documentElement, { attributeFilter: ["data-theme"] }); return () => see.disconnect(); }, []);
   return light;
+}
+
+function bindReaderNext(root: HTMLElement, main: HTMLElement, path: string, close: () => void) {
+  const target = parseBookPath(path)?.target;
+  if (!target) return;
+  // Не вычисляем адрес по номеру: объединённые стихи и переходы между
+  // разделами уже учитывает сама читалка. На время загрузки перехода нет.
+  const layer = () => main.querySelector<HTMLElement>("[data-reader-layer]")?.dataset.readerLayer;
+  const next = () => main.querySelector<HTMLButtonElement>(
+    (layer() === "verse" ? ".rd-verse" : ".rd-chapter") + " .rd-next [data-reader-next]:enabled",
+  );
+  const buttons = Array.from(root.querySelectorAll<HTMLAnchorElement>(".ln a.ln-go"), (link) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "ln-go";
+    button.textContent = link.textContent;
+    button.onclick = () => {
+      const action = next();
+      if (!action) return;
+      close();
+      // bind снимает inert после закрытия листа; не меняем его за диалог.
+      queueMicrotask(() => {
+        if (main.inert || action !== next()) return;
+        action.focus({ preventScroll: true });
+        action.click();
+      });
+    };
+    return { link, button };
+  });
+  const sync = () => {
+    // Переход внутри книги меняет слой раньше, чем обновится адрес.
+    const reading = !!layer() || !!target?.chapter;
+    const visible = reading && !!next();
+    for (const { link, button } of buttons) {
+      if (reading && link.isConnected) link.replaceWith(button);
+      if (!reading && button.isConnected) button.replaceWith(link);
+      button.style.display = visible ? "" : "none";
+    }
+  };
+  return sync;
 }
 
 /** Внутри книги прокручивается не окно, а активный лист. */
@@ -54,7 +95,9 @@ export function SiteBar({ verseBar, place, work, path, tabs, go }: {
     let wired: ReturnType<typeof wireMenu> | undefined;
     let last: HTMLElement | undefined;
     const wasInert = main.inert;
+    const syncNext = bindReaderNext(el, main, path, () => wired?.close());
     const bind = () => {
+      syncNext?.();
       // При позднем открытии стиха сохраняем обработчики Escape и фокус диалога.
       main.inert = wasInert || !!el.querySelector(".ln.open, .gn.full");
       if (wired && el.querySelector(".ln.open, .gn.open")) return;
@@ -77,7 +120,7 @@ export function SiteBar({ verseBar, place, work, path, tabs, go }: {
     bind();
     if (focused instanceof HTMLElement && verseBar.contains(focused)) focused.focus({ preventScroll: true });
     const observer = new MutationObserver(bind);
-    observer.observe(main, { childList: true, subtree: true });
+    observer.observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled", "data-reader-layer"] });
     observer.observe(el, { attributes: true, attributeFilter: ["class"], subtree: true });
     return () => { observer.disconnect(); wired?.stop(); control.current = null; main.inert = wasInert; };
   }, [html, path, verseBar]);

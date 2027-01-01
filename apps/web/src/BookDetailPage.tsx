@@ -2150,7 +2150,7 @@ function NavAction({ arrow, disabled, onClick, children }: { arrow?: "prev" | "n
   const [pressed, setPressed] = useState(false);
   const off = () => setPressed(false);
   return (
-    <button type="button" disabled={disabled} onClick={onClick}
+    <button type="button" data-reader-next={LIB && arrow === "next" ? "" : undefined} disabled={disabled} onClick={onClick}
       onPointerDown={() => { if (!disabled) setPressed(true); }} onPointerUp={off} onPointerLeave={off} onPointerCancel={off}
       style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 5, height: 40, padding: LIB ? "0 8px" : "0 14px", whiteSpace: "nowrap", borderRadius: 12, border: "none", cursor: disabled ? "default" : "pointer", background: !disabled && pressed ? FILL : "transparent", color: disabled ? INK3 : INK, opacity: disabled ? .45 : 1, fontSize: "var(--text-subhead)", fontWeight: 600, fontFamily: "var(--font-text)", transition: "background .12s", WebkitTapHighlightColor: "transparent" }}>
       {arrow === "prev" && <BackIcon size={18} />}
