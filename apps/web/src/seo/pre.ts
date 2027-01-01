@@ -25,11 +25,16 @@ export const SLOT = "<!--words-->";
 const MENU = /\/menu\.client-[\w-]+\.js$/;
 const menuOf = (files: string): string => { try { return (JSON.parse(files) as { js?: string[] }).js?.find((x) => MENU.test(x)) ?? ""; } catch { return ""; } };
 /** Просьба о файле меню: воркер ставит её в шапке раньше основного кода и стилей (worker.ts), чтобы меню ответило на нажатие, как только его видно. */
-export const menuFirst = (files: string): string => { const m = menuOf(files); return m ? `<link rel="modulepreload" crossorigin fetchpriority="high" href="/${m}">` : ""; };
+export const menuFirst = (files: string, path = ""): string => {
+  const m = menuOf(files); if (!m) return "";
+  const here = path ? split(path).slug : "";
+  /* Модуль меню стоит в шапке сразу за просьбой о файле: файл меню уходит в сеть раньше снимка и остального кода в любом браузере; страница до скриптов к этому мигу может быть ещё не разобрана, тогда модуль ждёт её. */
+  return `<link rel="modulepreload" crossorigin fetchpriority="high" href="/${m}"><script type="module" async>import{wireMenu as w,wireFoot as u}from"/${m}";function go(){var f=document.getElementById("first");if(f&&!f.__menu&&f.isConnected){var c=w(f,{scroller:f,onTop:function(){f.scrollTop=0},onGo:function(to,hash){if(to!==${JSON.stringify(here)})return false;if(hash)location.hash=hash;else f.scrollTop=0;return true}}),d=u(f);f.__menu={stop:function(){c.stop();d()}}}}(function t(){var f=document.getElementById("first");if(f&&f.nextSibling||document.readyState!=="loading")go();else setTimeout(t,40)})()</script>`;
+};
 export function first(path: string, html: string, words = "", files = ""): string {
   if (!html) return "";
-  const { l, slug: here } = split(path), menu = menuOf(files);   // файла нет — меню оживит основной код
-  const live = menu ? `<script type="module" async>import{wireMenu as w,wireFoot as u}from"/${menu}";var f=document.getElementById("first");if(f&&!f.__menu){var c=w(f,{scroller:f,onTop:function(){f.scrollTop=0},onGo:function(to,hash){if(to!==${JSON.stringify(here)})return false;if(hash)location.hash=hash;else f.scrollTop=0;return true}}),d=u(f);f.__menu={stop:function(){c.stop();d()}}}</script>` : "";
+  const { l } = split(path);   // файла нет — меню оживит основной код
+  const live = "";   // модуль меню стоит в шапке (menuFirst)
   /* Модуль меню стоит раньше обычного скрипта: обычный скрипт ждёт всех стилей шапки и держит разбор страницы, а модулю стили не нужны. */
   return `<div id="first" class="mds" tabindex="-1" lang="${l === "en" ? "en" : "ru"}">${html.replace(SLOT, words)}</div>${live}<script>(function(){var f=document.getElementById("first"),s=history.state,k=null;try{k=localStorage.getItem("mds-lang")}catch(e){}if(location.hash||s&&s.dhama){if(f.__menu)f.__menu.stop();f.remove()}else{if(location.pathname==="/"&&k&&k!=="en")f.className+=" other";f.focus({preventScroll:true})}})()</script>`;
 }
