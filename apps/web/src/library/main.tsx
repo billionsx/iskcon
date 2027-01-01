@@ -5,11 +5,11 @@
  * с PDF-печатью и всем остальным». Своя точка входа (library.html): остальных служб приложения в ней нет вовсе.
  */
 import "./shell";
-import { initTheme } from "../theme";
 import "../ui/globals.css";
 import "../styles.css";
 import "../dhama/standard.css";
 import "./library.css";
 
-initTheme();
+/* Сайт чёрный при любой теме системы и любом сохранённом выборе: светлая версия не показывается, пока владелец к ней не вернётся. */
+document.documentElement.setAttribute("data-theme", "dark");
 void import("./LibraryApp").then((m) => m.start(document.getElementById("root")!)).catch(() => (window as { __lost?: () => void }).__lost?.());

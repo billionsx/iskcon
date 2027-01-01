@@ -47,7 +47,7 @@ export default function LibSide({ tabs, tab, work, path, go, foot }: { tabs: rea
           {shelf().map((g) => <div key={g.group.id}><h3>{tie(g.group.name[LANG])}</h3>{g.works.map((w) => <button key={w} type="button" className="lib-ch" onClick={() => go(bookPath(w))}><span>{bookFullTitle(BOOKS[w])}</span></button>)}{SHELF === "acharya" && OPEN.filter((w) => w.by === g.group.id).map((w) => <button key={w.id} type="button" className="lib-ch" onClick={() => { location.href = workHref(w.id); }}><span>{w.title[LANG]}</span></button>)}</div>)}
         </div>
       )}
-      <div className="lib-foot">{foot}</div>
+      {foot && <div className="lib-foot">{foot}</div>}
     </aside>
   );
 }
