@@ -1,111 +1,198 @@
-/* Лендинг личности по логике страницы продукта apple.com 2027: первый экран, «Главное», глава (blocks/landing.ts).
-   Размеры букв и отступы: ../standard.css. Движение ведёт прокрутка; где браузер её не умеет, всё стоит готовым. */
-[class*="b-pl-"] figure, [class*="b-pl-"] blockquote, [class*="b-rr-"] blockquote { margin: 0; }
-.pl-ref, .verse p.pl-ref, .pl-line p.pl-ref { font-family: var(--text); font-style: normal; max-width: none; font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--gold); margin-top: 14px; font-variant-numeric: tabular-nums; text-wrap: balance; }
-.pl-ref span { display: inline-block; }
-.pl-ref span:not(:last-child)::after { content: "·"; margin: 0 .5em; color: var(--ink-3); }
-.pl-gap { margin-top: 44px; }
-@media (min-width: 735px) { .pl-mid { text-align: center; max-width: 860px; margin-inline: auto; } .pl-mid :is(.lead, .verse p, .tale) { margin-inline: auto; text-wrap: balance; } .pl-gap { margin-top: 56px; } }
-
-/* ── первый экран ── */
-.pl-top { padding: 28px var(--side) 32px; animation: rise-in .9s .1s var(--soft) both; }
-.pl-line p:first-child { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--ink-2); margin-top: 16px; max-width: 620px; text-wrap: balance; }
-.pl-photo { padding: 0 var(--side); }
-.pl-photo picture { overflow: hidden; border-radius: var(--r); }
-.pl-photo img { width: 100%; height: auto; animation: open 1.5s var(--soft) both; }
-.pl-photo figcaption { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); margin-top: 14px; }
-@media (min-width: 735px) { .pl-top { text-align: center; padding: 56px var(--side) 48px; } .pl-line p { margin-inline: auto; } .pl-photo { max-width: calc(1260px + 2 * var(--side)); margin-inline: auto; } .pl-photo figcaption { text-align: center; } }
-
-/* ── главное ── */
-.pl-bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding-bottom: 0; }
-.pl-pad { display: none; gap: 14px; }
-@media (hover: hover) and (min-width: 735px) { .pl-pad { display: flex; } }
-.pl-pad button { width: 36px; height: 36px; border-radius: 50%; background: rgba(66, 66, 69, .72); display: grid; place-items: center; transition: opacity .3s var(--curve); }
-.pl-pad button[disabled] { opacity: .36; cursor: default; }
-.pl-pad svg { width: 36px; }
-.pl-row { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 28px 0 var(--pad); scroll-snap-type: x mandatory; scroll-padding-left: var(--side); }
-.pl-row::-webkit-scrollbar { display: none; }
-.pl-row ol { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0 var(--side); width: max-content; }
-.pl-row li { width: min(84vw, 340px); scroll-snap-align: start; display: flex; }
-.pl-row a { display: flex; flex-direction: column; width: 100%; min-height: 260px; padding: 28px; border-radius: var(--r); background: var(--ground-2); text-decoration: none; transition: transform .3s cubic-bezier(0, 0, .5, 1); }
-@media (hover: hover) { .pl-row a:hover { transform: scale(1.015); } }
-.pl-eye { font-family: var(--text); font-weight: 600; font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); color: var(--ink-2); }
-.pl-say { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); margin-top: 12px; text-wrap: balance; }
-.pl-row .pl-ref { margin-top: auto; padding-top: 28px; }
-@media (min-width: 1069px) { .pl-row li { width: 372px; } .pl-row a { min-height: 300px; padding: 36px; } }
+/* Лендинг личности (blocks/landing.ts), спроектирован с iPhone: снимок во весь первый экран, лента глав, галерея «Главное»,
+   плитка «Коротко», главы каждая своей формы, стихи по нажатию. Размеры букв и отступы: ../standard.css.
+   Движение ведёт прокрутка и палец; где браузер этого не умеет, всё стоит готовым. */
+:where([class*="b-pl-"], [class*="b-rr-"]) :where(figure, blockquote) { margin: 0; }
+:where([class*="b-pl-"], [class*="b-rr-"]) :where(ol, ul) { list-style: none; margin: 0; padding: 0; }
 .pl-hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.pl-note { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); margin-top: 14px; text-wrap: balance; }
-.pl-note.pl-mid { margin-top: 44px; }
+.pl-under { padding-top: 0; }
 
-/* ── паспорт: пять ответов одной строкой ── */
-.pl-pass { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0 auto; max-width: 1260px; }
-.pl-pass > div { border-top: .5px solid var(--line); padding: 24px 0; }
-.pl-pass a { display: block; text-decoration: none; }
-.pl-pass dt { font-family: var(--text); font-weight: 600; font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); color: var(--ink-2); }
-.pl-pass dd { margin: 8px 0 0; font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); text-wrap: balance; }
-.pl-pass .pl-ref { margin-top: 10px; }
-.pl-pass .pl-note { margin-top: 6px; }
-.pl-go { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink); margin-top: 10px; }
-.pl-go::after { content: " ›"; }
-@media (min-width: 735px) { .pl-pass { grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 6vw, 96px); } }
-@media (min-width: 1069px) { .pl-pass { grid-template-columns: repeat(3, 1fr); } }
+/* источник: тихая строка под словами */
+.pl-ref { font-family: var(--text); font-style: normal; font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); margin-top: 10px; font-variant-numeric: tabular-nums; max-width: none; }
+.pl-ref span { display: inline-block; }
+.pl-ref span:not(:last-child)::after { content: "·"; margin: 0 .45em; }
+.pl-note { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); margin-top: 8px; text-wrap: pretty; }
+.pl-eye { display: block; font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); }
 
-/* ── путь: настоящая карта, остановки по порядку ── */
-.pl-map { position: relative; margin: 44px auto 0; max-width: 1060px; aspect-ratio: var(--ar); }
-.pl-map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent); mask-composite: intersect; }
+/* заголовок главы: малая строка цветом, крупное название, одна фраза */
+.pl-head { max-width: 860px; }
+.pl-kick { font-family: var(--text); font-weight: 600; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--gold); margin-bottom: 8px; }
+.pl-head h2, .pl-bar h2 { font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); text-wrap: balance; }
+.pl-lead { font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); margin-top: 14px; text-wrap: pretty; max-width: 620px; }
+@media (min-width: 735px) { .pl-head { text-align: center; margin-inline: auto; } .pl-lead { margin-inline: auto; text-wrap: balance; } }
+
+/* крупная цитата главы */
+.pl-pull { margin-top: 36px; max-width: 860px; }
+.pl-pull > p { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); color: var(--ink-2); text-wrap: pretty; }
+.pl-pull > p em { font-style: normal; color: var(--ink); }
+.pl-pull .by i { color: var(--ink-2); }
+@media (min-width: 735px) { .pl-pull { margin: 48px auto 0; text-align: center; } .pl-pull > p { text-wrap: balance; } }
+
+/* стихи по нажатию */
+.pl-more { margin-top: 28px; max-width: 860px; }
+.pl-more summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 8px 0 20px; border-radius: 980px; background: var(--ground-2); cursor: pointer; list-style: none; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+.pl-more summary::-webkit-details-marker { display: none; }
+.pl-more summary i, .pl-plus { position: relative; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, .16); flex: none; transition: transform .4s var(--soft); }
+.pl-more summary i::before, .pl-more summary i::after, .pl-plus::before, .pl-plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; border-radius: 1px; background: var(--ink); }
+.pl-more summary i::after, .pl-plus::after { transform: rotate(90deg); }
+.pl-more[open] summary i { transform: rotate(45deg); }
+.pl-more > div { display: grid; gap: 32px; padding: 28px; margin-top: 16px; border-radius: var(--r); background: var(--ground-2); text-align: left; }
+.pl-more .verse p { max-width: none; text-wrap: pretty; }
+@media (min-width: 735px) { .pl-more { margin-inline: auto; text-align: center; } }
+
+/* ── первый экран: снимок во весь экран, слова у его нижнего края ── */
+.pl-hero { position: relative; }
+.pl-hero figure { position: relative; height: min(58svh, 500px); overflow: hidden; }
+.pl-hero picture, .pl-hero img { width: 100%; height: 100%; }
+.pl-hero img { object-fit: cover; object-position: 50% 42%; animation: open 1.5s var(--soft) both; }
+.pl-hero figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0, 0, 0, .28) 0%, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 52%, #000 100%); }
+.pl-hero-in { position: relative; margin-top: -132px; padding: 0 var(--side) 28px; animation: rise-in .9s .1s var(--soft) both; }
+.pl-hero h1 { font-family: var(--display); font-weight: 600; font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); text-wrap: balance; }
+.pl-hero h1 span { display: block; white-space: normal; }
+.pl-line > p:first-child { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--ink-2); margin-top: 14px; text-wrap: balance; }
+@media (max-width: 734px) { .pl-hero h1 { font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); } }
+@media (min-width: 735px) { .pl-hero figure { height: min(78svh, 860px); } .pl-hero-in { text-align: center; margin-top: -168px; padding-bottom: 44px; } .pl-hero h1 span { display: inline; } }
+@media (min-width: 735px) and (max-width: 1068px) { .pl-hero figure { height: min(60svh, 680px); } }
+
+/* ── лента глав ── */
+.b-pl-tabs { position: sticky; top: calc(52px + env(safe-area-inset-top, 0px)); z-index: 40; background: rgba(0, 0, 0, .82); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 1px 0 var(--line); }
+.pl-tabs { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.pl-tabs::-webkit-scrollbar { display: none; }
+.pl-tabs ol { display: flex; gap: 6px; width: max-content; padding: 8px var(--side); margin-inline: auto; }
+.pl-tabs a { display: flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 980px; text-decoration: none; white-space: nowrap; font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); transition: background-color .3s var(--curve), color .3s var(--curve); }
+.pl-tabs a[aria-current] { background: var(--ink); color: #000; }
+[class*="b-pl-"], [class*="b-rr-"] { scroll-margin-top: 104px; }
+
+/* ── ряд под пальцем: общая основа галереи, ступеней и связей ── */
+.pl-bar { padding-bottom: 0; }
+.pl-row { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 24px 0 0; scroll-snap-type: x mandatory; scroll-padding-left: var(--side); }
+.pl-row::-webkit-scrollbar { display: none; }
+.pl-row > ol { display: flex; gap: 14px; padding: 0 var(--side); width: max-content; }
+.pl-row > ol > li { scroll-snap-align: start; }
+.pl-dots { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 20px var(--side) var(--pad); }
+.pl-dots ol { display: flex; align-items: center; gap: 0; height: 44px; padding: 0 14px; border-radius: 980px; background: var(--ground-2); }
+.pl-dots li button { display: grid; place-items: center; width: 20px; height: 44px; }
+.pl-dots li button::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, .34); transition: width .4s var(--soft), background-color .4s var(--soft); }
+.pl-dots li button[aria-current]::before { width: 28px; background: var(--ink); }
+.pl-dots li:has(button[aria-current]) button { width: 40px; }
+.pl-play { width: 44px; height: 44px; border-radius: 50%; background: var(--ground-2); display: grid; place-items: center; }
+.pl-play svg { width: 36px; }
+.pl-play .pl-ic-play, .pl-play.paused .pl-ic-pause { display: none; }
+.pl-play.paused .pl-ic-play { display: block; }
+
+/* ── главное: большие карточки, каждая своего вида ── */
+.pl-card { width: min(82vw, 340px); }
+.pl-card a { position: relative; display: flex; flex-direction: column; height: min(118vw, 480px); padding: 24px; border-radius: var(--r); background: var(--ground-2); overflow: hidden; text-decoration: none; }
+.pl-card .pl-eye { position: relative; color: var(--ink); }
+.pl-say { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); margin-top: auto; text-wrap: balance; }
+.pl-cap { position: relative; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); margin-top: 10px; text-wrap: pretty; }
+.pl-big { font-family: var(--display); font-weight: 600; font-size: var(--t-number); line-height: var(--l-number); letter-spacing: var(--k-number); margin-top: auto; text-wrap: balance; font-variant-numeric: tabular-nums; }
+.pl-card-photo picture, .pl-card-photo img, .pl-shade, .pl-chart { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pl-card-photo img { object-fit: cover; object-position: 50% 40%; }
+.pl-shade { background: linear-gradient(to bottom, rgba(0, 0, 0, .5) 0%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .86) 100%); }
+.pl-card-photo .pl-cap, .pl-card-map .pl-cap { margin-top: auto; color: var(--ink); }
+.pl-gold { display: grid; margin-top: auto; font-family: var(--display); font-weight: 600; font-size: var(--t-number); line-height: var(--l-number); letter-spacing: var(--k-number); }
+.pl-gold span { background: linear-gradient(100deg, rgb(255, 240, 190), var(--gold) 45%, rgb(214, 150, 70)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pl-gold span + span { background-image: linear-gradient(100deg, rgb(255, 226, 214), rgb(240, 150, 150) 50%, rgb(226, 106, 136)); }
+.pl-card-words a, .pl-card-name a { background: linear-gradient(160deg, rgb(38, 30, 18), rgb(16, 16, 18) 70%); }
+.pl-card-name a { background: linear-gradient(160deg, rgb(44, 20, 34), rgb(16, 16, 18) 70%); }
+.pl-card-date a { background: linear-gradient(160deg, rgb(18, 30, 44), rgb(16, 16, 18) 70%); }
+.pl-chart svg { width: 100%; height: 100%; }
+.pl-card-map a { background: #000; box-shadow: inset 0 0 0 1px var(--line); }
+.pl-card-map .pl-eye, .pl-card-map .pl-cap { text-shadow: 0 1px 12px #000; }
+@media (min-width: 735px) { .pl-say { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); } }
+@media (min-width: 1069px) { .pl-card { width: 372px; } .pl-card a { height: 520px; padding: 32px; } .pl-row > ol { gap: 20px; } }
+
+/* ── коротко и конец страницы: плитка ── */
+.pl-bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+.pl-bento > li { min-width: 0; display: flex; }
+.pl-bento > li.wide { grid-column: 1 / -1; }
+.pl-bento > li > :is(a, div) { position: relative; display: flex; flex-direction: column; width: 100%; min-height: 148px; padding: 20px; border-radius: var(--r); background: var(--ground-2); text-decoration: none; }
+.pl-bento b { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); margin-top: 8px; text-wrap: balance; }
+.pl-bento .big b { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
+.pl-bento .pl-ref { margin-top: auto; padding-top: 14px; }
+.pl-bento .pl-plus { position: absolute; right: 14px; bottom: 14px; }
+.pl-bento a:has(.pl-plus) { padding-bottom: 52px; }
+.pl-bento li:first-child > :is(a, div) { background: linear-gradient(140deg, rgb(52, 40, 18), rgb(22, 22, 24) 75%); }
+@media (min-width: 735px) { .pl-bento { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; max-width: 1060px; margin-inline: auto; margin-top: 44px; } .pl-bento > li.wide { grid-column: span 2; } .pl-bento > li > :is(a, div) { min-height: 200px; padding: 28px; } }
+.pl-in figure { width: 120px; margin: -4px 0 16px; }
+.pl-in img { width: 100%; height: auto; border-radius: 20px; }
+.pl-last { margin-top: 0; }
+
+/* ── путь: настоящая карта во весь экран, остановки по порядку ── */
+.pl-map { position: relative; margin: 28px 0 0; aspect-ratio: 1 / 1; }
+.pl-map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent); }
 .pl-land { fill: var(--ground-2); }
 .pl-river { fill: none; stroke: rgb(86, 124, 168); stroke-width: 2.5px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
-.pl-route { fill: none; stroke: var(--ink); stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 1; }
-.pl-map circle { fill: var(--ink); }
-.pl-pin { position: absolute; transform: translate(14px, -50%); white-space: nowrap; font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
-.pl-pin.left { transform: translate(calc(-100% - 14px), -50%); }
-@media (max-width: 734px) { .pl-map { margin-inline: calc(-1 * var(--side)); } .pl-pin { white-space: normal; width: 9em; } .pl-pin.left { text-align: right; } }
+.pl-route { fill: none; stroke: var(--gold); stroke-width: 2.5px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 1; }
+:is(.pl-map, .pl-chart) circle { fill: var(--ink); }
+.pl-pin { position: absolute; transform: translate(14px, -50%); width: 9em; font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); text-shadow: 0 1px 10px #000; }
+.pl-pin.left { transform: translate(calc(-100% - 14px), -50%); text-align: right; }
+@media (min-width: 735px) { .pl-map { aspect-ratio: var(--ar); max-width: 1260px; margin: 44px auto 0; } .pl-pin { width: auto; white-space: nowrap; } .pl-map svg { -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%); } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
   .pl-map { view-timeline: --pl-map; }
-  .pl-route { animation: pl-draw linear both; animation-timeline: --pl-map; animation-range: entry 60% cover 55%; }
+  .pl-map .pl-route { animation: pl-draw linear both; animation-timeline: --pl-map; animation-range: entry 70% cover 55%; }
 } }
 @keyframes pl-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-.pl-stops { list-style: none; margin: 44px auto 0; padding: 0; max-width: 1060px; display: grid; gap: 32px; }
-.pl-stops li { border-top: .5px solid var(--line); padding-top: 24px; }
-.pl-n { font-family: var(--text); font-weight: 600; font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.pl-stops h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); margin-top: 8px; text-wrap: balance; }
-.pl-stops h3 + p { font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); margin-top: 10px; text-wrap: pretty; }
-@media (min-width: 735px) { .pl-stops { grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 6vw, 96px); } }
+.pl-stops { display: grid; gap: 12px; max-width: 1060px; margin: 20px auto 0; }
+.pl-stops li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 8px; padding: 20px; border-radius: var(--r); background: var(--ground-2); min-width: 0; }
+.pl-stops li > :not(.pl-n) { grid-column: 2; }
+.pl-stops .pl-n { grid-row: 1 / span 3; }
+.pl-n { font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); color: var(--gold); font-variant-numeric: tabular-nums; }
+.pl-stops h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); margin-top: 6px; text-wrap: balance; }
+.pl-stops h3 + p { font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); margin-top: 6px; text-wrap: pretty; }
+@media (min-width: 735px) { .pl-stops { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } .pl-stops li { padding: 28px; } }
+
+/* ── ступени беседы: одна ступень на карточку ── */
+.pl-stairs > ol > li { width: min(84vw, 420px); min-height: min(124vw, 560px); display: flex; flex-direction: column; padding: 24px; border-radius: var(--r); background: var(--ground-2); }
+.pl-num { font-family: var(--display); font-weight: 600; font-size: var(--t-giant); line-height: var(--l-giant); letter-spacing: var(--k-giant); color: var(--gold); font-variant-numeric: tabular-nums; margin-bottom: 12px; }
+.pl-ans { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); text-wrap: pretty; }
+.pl-ans em, .pl-reply em { font-style: normal; color: var(--ink); font-weight: 600; }
+.pl-reply { margin-top: auto; padding-top: 20px; }
+.pl-reply { border-top: 1px solid var(--line); }
+.pl-reply > p:first-child { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--ink); text-wrap: pretty; }
+.pl-reply em { color: var(--gold); }
+.pl-stairs .pl-peak { background: linear-gradient(150deg, rgb(56, 42, 16), rgb(22, 22, 24) 80%); justify-content: flex-end; }
+.pl-peak .pl-eye { color: var(--gold); margin-bottom: 12px; }
+.pl-peak .pl-ans { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); color: var(--ink-2); }
+.pl-peak .pl-ans em { font-weight: 600; }
+@media (min-width: 735px) { .pl-stairs > ol > li { width: 420px; min-height: 560px; padding: 32px; } .pl-stairs > ol > li:nth-child(2) { margin-top: -0px; } }
 
 /* ── главная сцена: линия идёт от времени личности к нашему ── */
-.pl-wave { list-style: none; margin: 56px auto 0; padding: 0 0 0 28px; max-width: 860px; position: relative; }
+.pl-wave { margin: 40px auto 0; padding: 0 0 0 28px; max-width: 720px; position: relative; }
 .pl-wave::before, .pl-wave::after { content: ""; position: absolute; left: 3px; top: 8px; bottom: 8px; width: 2px; border-radius: 1px; background: var(--line); }
 .pl-wave::after { background: var(--gold); transform-origin: 50% 0; }
-.pl-wave li { position: relative; padding: 0 0 56px; }
+.pl-wave li { position: relative; padding: 0 0 44px; }
 .pl-wave li:last-child { padding-bottom: 0; }
-.pl-wave li::before { content: ""; position: absolute; left: -29px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 6px #000; z-index: 1; }
-.pl-when { font-family: var(--text); font-weight: 600; font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); color: var(--gold); margin-bottom: 10px; }
-.pl-wave .tale { text-wrap: pretty; }
-.pl-wave .verse { margin-top: 16px; }
-.pl-wave .verse p { max-width: none; text-wrap: pretty; }
+.pl-wave li::before { content: ""; position: absolute; left: -29px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 6px #000; z-index: 1; }
+.pl-when { font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--gold); margin-bottom: 6px; }
+.pl-what { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); text-wrap: pretty; }
+.pl-wave blockquote { margin-top: 10px; }
+.pl-wave blockquote > p:first-child { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); text-wrap: pretty; }
+.pl-wave .pl-ref { margin-top: 6px; }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
   .pl-wave { view-timeline: --pl-wave; }
   .pl-wave::after { animation: pl-grow linear both; animation-timeline: --pl-wave; animation-range: entry 40% exit 30%; }
 } }
 @keyframes pl-grow { from { transform: scaleY(0); } }
 
-/* ── связи ── */
-.pl-ties { list-style: none; margin: 56px auto 0; padding: 0; max-width: 1260px; display: grid; gap: 20px; }
-.pl-ties li { min-width: 0; background: var(--ground-2); border-radius: var(--r); padding: 28px; display: flex; flex-direction: column; }
-.pl-ties b { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); margin-top: 8px; text-wrap: balance; overflow-wrap: anywhere; }
-.pl-ties li:first-child b { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
-.pl-ties b + p { font-family: var(--scripture); font-style: italic; font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); margin-top: 14px; text-wrap: pretty; }
-.pl-ties .pl-ref { margin-top: auto; padding-top: 20px; }
-@media (min-width: 735px) { .pl-ties { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pl-ties li:first-child { grid-column: 1 / -1; } }
-@media (min-width: 1069px) { .pl-ties { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* ── связи: ряд карточек ── */
+.pl-people { padding-bottom: var(--pad); }
+.pl-people > ol > li { width: min(68vw, 280px); min-height: 220px; display: flex; flex-direction: column; padding: 20px; border-radius: var(--r); background: var(--ground-2); }
+.pl-people b { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); margin-top: 6px; text-wrap: balance; }
+.pl-people b + p { font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); margin-top: 12px; text-wrap: pretty; }
+.pl-people .pl-ref { margin-top: auto; padding-top: 14px; }
+.pl-people > ol > li:first-child { background: linear-gradient(150deg, rgb(56, 42, 16), rgb(22, 22, 24) 80%); }
+.b-pl-ties .pl-under { margin-top: calc(-1 * var(--pad) + 16px); padding-bottom: var(--pad); }
 
 /* ── в двух лилах: два имени сходятся ── */
 .b-pl-two { overflow: clip; }
-.pl-pair { display: grid; gap: 28px; margin-top: 16px; }
-@media (min-width: 735px) and (max-width: 1068px) { .pl-pair { text-align: center; } }
-.pl-pair span { display: block; font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); margin-bottom: 6px; }
+.pl-pair { display: grid; gap: 20px; margin-top: 8px; }
+.pl-pair p { margin: 0; }
+.pl-pair span { display: block; font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); margin-bottom: 4px; }
 .pl-pair b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); text-wrap: balance; }
-@media (min-width: 1069px) { .pl-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 6vw, 96px); max-width: 1060px; margin-inline: auto; } .pl-a { text-align: right; } .pl-b { text-align: left; } }
+.pl-pair .pl-b b { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); }
+.pl-b b { background: linear-gradient(100deg, rgb(255, 226, 214), rgb(240, 150, 150) 50%, rgb(226, 106, 136)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (min-width: 735px) { .pl-pair { text-align: center; } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
   .pl-pair { view-timeline: --pl-pair; }
   .pl-pair p { animation: pl-from-left linear both; animation-timeline: --pl-pair; animation-range: entry 30% cover 40%; }
@@ -113,16 +200,11 @@
 } }
 @keyframes pl-from-left { from { transform: translate3d(-28px, 0, 0); opacity: .2; } }
 @keyframes pl-from-right { from { transform: translate3d(28px, 0, 0); opacity: .2; } }
-.b-pl-two .pl-eye { display: block; margin-bottom: 14px; }
 
-/* ── святой день ── */
-.pl-date { font-family: var(--display); font-weight: 600; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); font-variant-numeric: tabular-nums; text-wrap: balance; margin-bottom: 12px; }
-.b-pl-day .tale { color: var(--ink-2); }
-
-/* ── в Махабхава Дхаме ── */
-.pl-in { padding: var(--pad) var(--side); display: grid; gap: 36px; max-width: calc(1060px + 2 * var(--side)); margin-inline: auto; }
-.pl-in figure { max-width: 248px; }
-@media (min-width: 735px) { .pl-in figure { max-width: 372px; } }
-.pl-in img { width: 100%; height: auto; border-radius: var(--r); }
-.pl-door { margin-top: 28px; }
-@media (min-width: 735px) { .pl-in { grid-template-columns: minmax(0, 372px) 1fr; align-items: center; gap: clamp(40px, 6vw, 96px); } }
+/* ── источники в подвале: счёт виден, список по нажатию ── */
+.pl-src summary { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; min-height: 44px; }
+.pl-src summary::-webkit-details-marker { display: none; }
+.pl-src summary::after { content: "+"; }
+.pl-src[open] summary::after { content: "–"; }
+.pl-people figure { width: 96px; margin-bottom: 14px; }
+.pl-people figure img { width: 100%; height: auto; border-radius: 20px; }
