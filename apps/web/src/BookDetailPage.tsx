@@ -9,7 +9,7 @@
  */
 import { Blocks, Rich, type Block } from "./ui/Blocks";
 import { tx, LIB, LANG, BRAND } from "./i18n";
-import { createPortal } from "react-dom";
+import { createPortal, flushSync } from "react-dom";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { SCRIPTURE_VOICE } from "./ui/voice";
 import { plural } from "./ui/primitives";
@@ -2914,7 +2914,10 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
     const frame = requestAnimationFrame(() => pdfResume.current?.focus({ preventScroll: true }));
     return () => cancelAnimationFrame(frame);
   }, [pdfHidden]);
-  const hideLibraryPdf = () => setPdfHidden(true);
+  const hideLibraryPdf = () => {
+    flushSync(() => setPdfHidden(true));
+    pdfResume.current?.focus({ preventScroll: true });
+  };
   const updateBookPct = (pct: number) => {
     if (LIB && pct === 0) {
       if (pdfResume.current && document.activeElement === pdfResume.current) requestAnimationFrame(() => pdfOrigin.current?.focus({ preventScroll: true }));
