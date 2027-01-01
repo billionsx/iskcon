@@ -1,0 +1,21 @@
+  якорь /ru/prabhupada-books/bhagavad-gita/2/13#purport: было 572, колесо, стало 1072
+  содержание a: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":1404,"more":true,"last":2227,"pane":890,"links":56}
+  содержание b: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":1404,"more":true,"last":1525,"pane":890,"links":56}
+  содержание c: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":1404,"more":false,"last":823,"pane":890,"links":56}
+
+══ /ru/prabhupada-books/bhagavad-gita/2/13#purport 1440 · экранов 2.7 · находок 0 · 24 с
+  содержание a: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":966,"more":true,"last":1789,"pane":890,"links":37}
+  содержание b: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":966,"more":true,"last":1306,"pane":890,"links":37}
+  содержание c: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":966,"more":false,"last":823,"pane":890,"links":37}
+
+══ /ru/acharya-books/chaitanya-mahaprabhu-his-life-and-precepts/2 1440 · экранов 42.1 · находок 0 · 64 с
+  содержание a: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":873,"more":true,"last":1696,"pane":890,"links":32}
+  содержание b: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":873,"more":true,"last":1260,"pane":890,"links":32}
+  содержание c: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":873,"more":false,"last":823,"pane":890,"links":32}
+
+══ /ru/dasa 1440 · экранов 11.6 · находок 0 · 27 с
+  содержание a: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":994,"more":true,"last":1817,"pane":890,"links":37}
+  содержание b: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":994,"more":true,"last":1320,"pane":890,"links":37}
+  содержание c: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":994,"more":false,"last":823,"pane":890,"links":37}
+
+══ /movement 1440 · экранов 78.4 · находок 0 · 157 с
