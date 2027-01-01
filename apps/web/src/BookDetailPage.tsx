@@ -46,7 +46,7 @@ import { useFavorite } from "./cardActions";
 import { scriptureRef } from "./bookRef";
 import { recordRead } from "./account/track";
 import { getReading, noteOpen, noteProgress, notePosition, noteReadingTime, addReadingMs } from "./reading";
-import { pushUrl, replaceUrl, canGoBack } from "./nav";
+import { pushUrl, replaceUrl, canGoBack, rememberNavState } from "./nav";
 import { usePlayer } from "./player/store";
 import { BookMenuSheet } from "./BookMenuSheet";
 import { NotesAtSource } from "./NotesAtSource";
@@ -2411,6 +2411,16 @@ function VerseReader({ verseBar, semanticHeading = false, splitReader = false, n
   const verseContentRef = useRef<HTMLDivElement>(null);
   const vScrollRef = useRef<HTMLDivElement>(null);
   const readerPageRef = useRef<HTMLDivElement>(null);
+  // При возврате из заметки читалка создаётся заново. Позиция принадлежит
+  // записи истории стиха, а не книге в целом или следующему посещению.
+  useLayoutEffect(() => {
+    if (!semanticHeading || !data || !vScrollRef.current) return;
+    const saved = window.history.state?.libNoteOrigin;
+    if (saved?.work !== work || saved?.ref !== refStr || !Number.isFinite(saved.top)) return;
+    vScrollRef.current.scrollTop = saved.top;
+    vMoreRef.current?.querySelector("button")?.focus({ preventScroll: true });
+    rememberNavState({ libNoteOrigin: null });
+  }, [semanticHeading, data, work, refStr]);
   useLayoutEffect(() => {
     if (!semanticHeading || navigationFocus == null || !data) return;
     const page = readerPageRef.current;
@@ -2688,6 +2698,9 @@ function VerseReader({ verseBar, semanticHeading = false, splitReader = false, n
       <BookMenuSheet open={vMenu} onClose={() => setVMenu(false)} withNote onSelect={(id) => {
         setVMenu(false);
         if (id === "note") {
+          if (semanticHeading && vScrollRef.current) {
+            rememberNavState({ libNoteOrigin: { work, ref: refStr, top: vScrollRef.current.scrollTop } });
+          }
           requestNote({
             kind: "verse",
             ref: `verse:${work}/${refStr}`,
