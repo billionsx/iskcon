@@ -7,7 +7,7 @@ import { footBar, globalBar, localBar, nextBar, type Menu } from "../dhama/menu/
 import { parseBookPath } from "../bookPath";
 import { wireFoot, wireMenu } from "../dhama/menu/menu.client";
 import "../dhama/menu/menu.css";
-import { BASE, LANG } from "../i18n";
+import { BASE, LANG, tx } from "../i18n";
 import { useLibraryLinks } from "./useLibraryLinks";
 import { SHELF_NAME } from "./shell";
 
@@ -74,8 +74,10 @@ export function SiteBar({ verseBar, place, work, path, tabs, go }: {
   const route = useRef(go);
   route.current = go;
   const { links, current } = useLibraryLinks(work, path);
-  const places = [...tabs, ...links].map(x => ({
-    ...x, ...(x.href === BASE || x.href.startsWith(BASE + "/") ? { to: x.href } : {}),
+  const places = [...tabs, ...links].map((x, i) => ({
+    // Название книги уже стоит над содержанием.
+    ...x, ...(work && i === tabs.length ? { label: tx("О книге") } : {}),
+    ...(x.href === BASE || x.href.startsWith(BASE + "/") ? { to: x.href } : {}),
   }));
   const m = { ...menu(place, false), places };
   // Пока грузятся главы, оставляем на месте кнопки, диалог и ссылки самой полки.
@@ -125,8 +127,11 @@ export function SiteBar({ verseBar, place, work, path, tabs, go }: {
     return () => { observer.disconnect(); wired?.stop(); control.current = null; main.inert = wasInert; };
   }, [html, path, verseBar]);
   useEffect(() => {
-    const list = box.current?.querySelector<HTMLElement>(".ln-places");
-    if (!list) return;
+    const first = box.current?.querySelector<HTMLElement>(".ln-places");
+    if (!first) return;
+    // Отделяем полку один раз, не пересоздавая кнопки, когда оглавление ещё грузится.
+    const list = work ? bookContents(first, tabs.length) : first;
+    const keep = work ? 1 : fixed;
     // Разметка и экранирование остаются у localBar. wireMenu делегирует клики корню.
     if (contents) {
       const template = document.createElement("template");
@@ -137,11 +142,11 @@ export function SiteBar({ verseBar, place, work, path, tabs, go }: {
         list.style.setProperty("--rows", String(Math.ceil(list.childElementCount / 2)));
       }
     }
-    control.current?.place(active);
+    control.current?.place(work && active >= 0 ? active - tabs.length : active);
     return () => {
-      while (list.childElementCount > fixed) list.lastElementChild!.remove();
+      while (list.childElementCount > keep) list.lastElementChild!.remove();
     };
-  }, [html, path, contents, fixed, active]);
+  }, [html, path, contents, fixed, active, work, tabs.length]);
   return <div ref={box} className="lib-site" data-pinned-menu="" />;
 }
 
@@ -150,4 +155,22 @@ export function SiteFoot({ place, next }: { place: Place; next?: boolean }) {
   const box = useRef<HTMLDivElement>(null), light = useLight(), { here, other, name } = place, html = useMemo(() => { const m = menu(place, light); return (next ? nextBar(m) : "") + footBar(m); }, [here, other, name, light, next]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => wireFoot(box.current!), [html]);
   return <div ref={box} className="lib-end" dangerouslySetInnerHTML={{ __html: html }} />;
+}
+
+
+function bookContents(shelf: HTMLElement, tabs: number): HTMLElement {
+  if (shelf.hasAttribute("data-book-contents")) return shelf;
+  const heading = shelf.previousElementSibling;
+  if (!heading || heading.tagName !== "H3") return shelf;
+  heading.textContent = SHELF_NAME;
+  const title = document.createElement("h3");
+  title.textContent = tx("Содержание");
+  const contents = document.createElement("ul");
+  contents.className = "ln-places";
+  contents.setAttribute("data-book-contents", "");
+  contents.append(...Array.from(shelf.children).slice(tabs));
+  contents.style.setProperty("--rows", "1");
+  shelf.style.setProperty("--rows", String(Math.ceil(tabs / 2)));
+  heading.before(title, contents);
+  return contents;
 }
