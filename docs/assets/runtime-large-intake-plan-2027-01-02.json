@@ -1,0 +1,1067 @@
+{
+  "schema": "p6-assets-intake-plan-v1",
+  "baseline": "d51bcfa4309a078fcf2e5cd29e0e075ef515f37a",
+  "note": "Read-only source and prior inventory metadata; no binary reads or external HEAD. Proposed keys are logical IDs, not existing objects. Historical /assets URLs from prior build, not asserted current.",
+  "releaseEvidence": {
+    "run": 53207225345,
+    "job": 164768084179,
+    "steps": [
+      17,
+      25,
+      26
+    ],
+    "status": "success",
+    "limit": "keep_assets only lists names, no per-object size/hash. Eligible 26 expected but presence unverified."
+  },
+  "counts": {
+    "publicpdf": {
+      "n": 4,
+      "bytes": 4916638
+    },
+    "publicimage": {
+      "n": 7,
+      "bytes": 3922739
+    },
+    "viterel": {
+      "n": 24,
+      "bytes": 69483556
+    },
+    "viteimage": {
+      "n": 2,
+      "bytes": 1481998
+    }
+  },
+  "rows": [
+    {
+      "path": "apps/web/public/gauranga-book/GAURANGA.pdf",
+      "bytes": 791588,
+      "address": "/gauranga-book/GAURANGA.pdf",
+      "group": "publicpdf",
+      "depends": {
+        "file": "apps/web/src/dhama/book/build.ts",
+        "lang": "ru",
+        "uses": [
+          24,
+          94,
+          165
+        ],
+        "shared": [
+          "files.json page metadata",
+          "Vite public copy",
+          "/media excludes pdf"
+        ]
+      },
+      "stableKey": "gauranga-book/ru/GAURANGA.pdf",
+      "r2Candidate": null,
+      "r2Verified": false,
+      "checks": [
+        "retain per-language public URL, download name, size and page count",
+        "separate approved resolver before move; do not use /media mechanically",
+        "build statSync input manifest or keep original; compare SHA256 and PDF completeness"
+      ]
+    },
+    {
+      "path": "apps/web/public/gauranga-book/bn/GAURANGA.pdf",
+      "bytes": 1620187,
+      "address": "/gauranga-book/bn/GAURANGA.pdf",
+      "group": "publicpdf",
+      "depends": {
+        "file": "apps/web/src/dhama/book/build.ts",
+        "lang": "bn",
+        "uses": [
+          24,
+          94,
+          165
+        ],
+        "shared": [
+          "files.json page metadata",
+          "Vite public copy",
+          "/media excludes pdf"
+        ]
+      },
+      "stableKey": "gauranga-book/bn/GAURANGA.pdf",
+      "r2Candidate": null,
+      "r2Verified": false,
+      "checks": [
+        "retain per-language public URL, download name, size and page count",
+        "separate approved resolver before move; do not use /media mechanically",
+        "build statSync input manifest or keep original; compare SHA256 and PDF completeness"
+      ]
+    },
+    {
+      "path": "apps/web/public/gauranga-book/en/GAURANGA.pdf",
+      "bytes": 755199,
+      "address": "/gauranga-book/en/GAURANGA.pdf",
+      "group": "publicpdf",
+      "depends": {
+        "file": "apps/web/src/dhama/book/build.ts",
+        "lang": "en",
+        "uses": [
+          24,
+          94,
+          165
+        ],
+        "shared": [
+          "files.json page metadata",
+          "Vite public copy",
+          "/media excludes pdf"
+        ]
+      },
+      "stableKey": "gauranga-book/en/GAURANGA.pdf",
+      "r2Candidate": null,
+      "r2Verified": false,
+      "checks": [
+        "retain per-language public URL, download name, size and page count",
+        "separate approved resolver before move; do not use /media mechanically",
+        "build statSync input manifest or keep original; compare SHA256 and PDF completeness"
+      ]
+    },
+    {
+      "path": "apps/web/public/gauranga-book/hi/GAURANGA.pdf",
+      "bytes": 1749664,
+      "address": "/gauranga-book/hi/GAURANGA.pdf",
+      "group": "publicpdf",
+      "depends": {
+        "file": "apps/web/src/dhama/book/build.ts",
+        "lang": "hi",
+        "uses": [
+          24,
+          94,
+          165
+        ],
+        "shared": [
+          "files.json page metadata",
+          "Vite public copy",
+          "/media excludes pdf"
+        ]
+      },
+      "stableKey": "gauranga-book/hi/GAURANGA.pdf",
+      "r2Candidate": null,
+      "r2Verified": false,
+      "checks": [
+        "retain per-language public URL, download name, size and page count",
+        "separate approved resolver before move; do not use /media mechanically",
+        "build statSync input manifest or keep original; compare SHA256 and PDF completeness"
+      ]
+    },
+    {
+      "path": "apps/web/public/media/personalities/krishna/krishna-0011.jpg",
+      "bytes": 527094,
+      "address": "/media/personalities/krishna/krishna-0011.jpg",
+      "group": "publicimage",
+      "depends": {
+        "file": "apps/web/src/personaGallery.ts",
+        "useLines": [
+          25
+        ],
+        "shared": [
+          "apps/web/src/EntityPage.tsx:1524,1546",
+          "apps/web/worker.ts:2761-2786"
+        ]
+      },
+      "stableKey": "personalities/krishna/krishna-0011.jpg",
+      "r2Candidate": "personalities/krishna/krishna-0011.jpg",
+      "r2Verified": false,
+      "checks": [
+        "existing /media address and gallery ordering",
+        "object API exact bytes and MIME, distinguish ASSETS fallback/edge cache",
+        "close/reopen portrait gallery and original image"
+      ]
+    },
+    {
+      "path": "apps/web/public/media/personalities/krishna/krishna-0012.jpg",
+      "bytes": 524680,
+      "address": "/media/personalities/krishna/krishna-0012.jpg",
+      "group": "publicimage",
+      "depends": {
+        "file": "apps/web/src/personaGallery.ts",
+        "useLines": [
+          26
+        ],
+        "shared": [
+          "apps/web/src/EntityPage.tsx:1524,1546",
+          "apps/web/worker.ts:2761-2786"
+        ]
+      },
+      "stableKey": "personalities/krishna/krishna-0012.jpg",
+      "r2Candidate": "personalities/krishna/krishna-0012.jpg",
+      "r2Verified": false,
+      "checks": [
+        "existing /media address and gallery ordering",
+        "object API exact bytes and MIME, distinguish ASSETS fallback/edge cache",
+        "close/reopen portrait gallery and original image"
+      ]
+    },
+    {
+      "path": "apps/web/public/media/personalities/krishna/krishna-0020.jpg",
+      "bytes": 593751,
+      "address": "/media/personalities/krishna/krishna-0020.jpg",
+      "group": "publicimage",
+      "depends": {
+        "file": "apps/web/src/personaGallery.ts",
+        "useLines": [
+          34
+        ],
+        "shared": [
+          "apps/web/src/EntityPage.tsx:1524,1546",
+          "apps/web/worker.ts:2761-2786"
+        ]
+      },
+      "stableKey": "personalities/krishna/krishna-0020.jpg",
+      "r2Candidate": "personalities/krishna/krishna-0020.jpg",
+      "r2Verified": false,
+      "checks": [
+        "existing /media address and gallery ordering",
+        "object API exact bytes and MIME, distinguish ASSETS fallback/edge cache",
+        "close/reopen portrait gallery and original image"
+      ]
+    },
+    {
+      "path": "apps/web/public/media/personalities/krishna/krishna-0027.jpg",
+      "bytes": 606033,
+      "address": "/media/personalities/krishna/krishna-0027.jpg",
+      "group": "publicimage",
+      "depends": {
+        "file": "apps/web/src/personaGallery.ts",
+        "useLines": [
+          40
+        ],
+        "shared": [
+          "apps/web/src/EntityPage.tsx:1524,1546",
+          "apps/web/worker.ts:2761-2786"
+        ]
+      },
+      "stableKey": "personalities/krishna/krishna-0027.jpg",
+      "r2Candidate": "personalities/krishna/krishna-0027.jpg",
+      "r2Verified": false,
+      "checks": [
+        "existing /media address and gallery ordering",
+        "object API exact bytes and MIME, distinguish ASSETS fallback/edge cache",
+        "close/reopen portrait gallery and original image"
+      ]
+    },
+    {
+      "path": "apps/web/public/media/personalities/krishna/krishna-0028.jpg",
+      "bytes": 555275,
+      "address": "/media/personalities/krishna/krishna-0028.jpg",
+      "group": "publicimage",
+      "depends": {
+        "file": "apps/web/src/personaGallery.ts",
+        "useLines": [
+          41
+        ],
+        "shared": [
+          "apps/web/src/EntityPage.tsx:1524,1546",
+          "apps/web/worker.ts:2761-2786"
+        ]
+      },
+      "stableKey": "personalities/krishna/krishna-0028.jpg",
+      "r2Candidate": "personalities/krishna/krishna-0028.jpg",
+      "r2Verified": false,
+      "checks": [
+        "existing /media address and gallery ordering",
+        "object API exact bytes and MIME, distinguish ASSETS fallback/edge cache",
+        "close/reopen portrait gallery and original image"
+      ]
+    },
+    {
+      "path": "apps/web/public/media/personalities/krishna/krishna-0029.jpg",
+      "bytes": 570401,
+      "address": "/media/personalities/krishna/krishna-0029.jpg",
+      "group": "publicimage",
+      "depends": {
+        "file": "apps/web/src/personaGallery.ts",
+        "useLines": [
+          42
+        ],
+        "shared": [
+          "apps/web/src/EntityPage.tsx:1524,1546",
+          "apps/web/worker.ts:2761-2786"
+        ]
+      },
+      "stableKey": "personalities/krishna/krishna-0029.jpg",
+      "r2Candidate": "personalities/krishna/krishna-0029.jpg",
+      "r2Verified": false,
+      "checks": [
+        "existing /media address and gallery ordering",
+        "object API exact bytes and MIME, distinguish ASSETS fallback/edge cache",
+        "close/reopen portrait gallery and original image"
+      ]
+    },
+    {
+      "path": "apps/web/public/media/personalities/krishna/krishna-003.jpg",
+      "bytes": 545505,
+      "address": "/media/personalities/krishna/krishna-003.jpg",
+      "group": "publicimage",
+      "depends": {
+        "file": "apps/web/src/personaGallery.ts",
+        "useLines": [
+          17
+        ],
+        "shared": [
+          "apps/web/src/EntityPage.tsx:1524,1546",
+          "apps/web/worker.ts:2761-2786"
+        ]
+      },
+      "stableKey": "personalities/krishna/krishna-003.jpg",
+      "r2Candidate": "personalities/krishna/krishna-003.jpg",
+      "r2Verified": false,
+      "checks": [
+        "existing /media address and gallery ordering",
+        "object API exact bytes and MIME, distinguish ASSETS fallback/edge cache",
+        "close/reopen portrait gallery and original image"
+      ]
+    },
+    {
+      "path": "apps/web/src/dhama/reels/calm-d.mp4",
+      "bytes": 3504381,
+      "address": "/assets/calm-d-BpBAoz-L.mp4",
+      "group": "viterel",
+      "depends": {
+        "file": "apps/web/src/dhama/ocean.tsx",
+        "importLine": 28,
+        "useLines": [
+          116
+        ],
+        "shared": [
+          "apps/web/src/dhama/shade.ts:173,182",
+          "apps/web/src/dhama/tape.ts:15-48",
+          "tools/dhama/film/reels.sh"
+        ]
+      },
+      "stableKey": "reels/calm-d.mp4",
+      "r2Candidate": "web/assets/calm-d-BpBAoz-L.mp4",
+      "r2Verified": false,
+      "checks": [
+        "original exact bytes, SHA256",
+        "one video track H.264 avc1 no B frames",
+        "GOP every6; same sample count/order/canvas variant",
+        "old hashed URL compatibility, 200 full GET no HTML",
+        "reduced-motion/saveData static fallback"
+      ]
+    },
+    {
+      "path": "apps/web/src/dhama/reels/calm-m.mp4",
+      "bytes": 3720918,
+      "address": "/assets/calm-m-CQC34D9I.mp4",
+      "group": "viterel",
+      "depends": {
+        "file": "apps/web/src/dhama/ocean.tsx",
+        "importLine": 27,
+        "useLines": [
+          116
+        ],
+        "shared": [
+          "apps/web/src/dhama/shade.ts:173,182",
+          "apps/web/src/dhama/tape.ts:15-48",
+          "tools/dhama/film/reels.sh"
+        ]
+      },
+      "stableKey": "reels/calm-m.mp4",
+      "r2Candidate": "web/assets/calm-m-CQC34D9I.mp4",
+      "r2Verified": false,
+      "checks": [
+        "original exact bytes, SHA256",
+        "one video track H.264 avc1 no B frames",
+        "GOP every6; same sample count/order/canvas variant",
+        "old hashed URL compatibility, 200 full GET no HTML",
+        "reduced-motion/saveData static fallback"
+      ]
+    },
+    {
+      "path": "apps/web/src/dhama/reels/creeper.mp4",
+      "bytes": 4564981,
+      "address": "/assets/creeper-B_dG9sHM.mp4",
+      "group": "viterel",
+      "depends": {
+        "file": "apps/web/src/dhama/plates.ts",
+        "importLine": 49,
+        "useLines": [
+          262
+        ],
+        "shared": [
+          "apps/web/src/dhama/shade.ts:173,182",
+          "apps/web/src/dhama/tape.ts:15-48",
+          "tools/dhama/film/reels.sh"
+        ]
+      },
+      "stableKey": "reels/creeper.mp4",
+      "r2Candidate": "web/assets/creeper-B_dG9sHM.mp4",
+      "r2Verified": false,
+      "checks": [
+        "original exact bytes, SHA256",
+        "one video track H.264 avc1 no B frames",
+        "GOP every6; same sample count/order/canvas variant",
+        "old hashed URL compatibility, 200 full GET no HTML",
+        "reduced-motion/saveData static fallback"
+      ]
+    },
+    {
+      "path": "apps/web/src/dhama/reels/gauranga-d.mp4",
+      "bytes": 1555925,
+      "address": "/assets/gauranga-d-DNyKK9MP.mp4",
+      "group": "viterel",
+      "depends": {
+        "file": "apps/web/src/dhama/plates.ts",
+        "importLine": 43,
+        "useLines": [
+          216
+        ],
+        "shared": [
+          "apps/web/src/dhama/shade.ts:173,182",
+          "apps/web/src/dhama/tape.ts:15-48",
+          "tools/dhama/film/reels.sh"
+        ]
+      },
+      "stableKey": "reels/gauranga-d.mp4",
+      "r2Candidate": "web/assets/gauranga-d-DNyKK9MP.mp4",
+      "r2Verified": false,
+      "checks": [
+        "original exact bytes, SHA256",
+        "one video track H.264 avc1 no B frames",
+        "GOP every6; same sample count/order/canvas variant",
+        "old hashed URL compatibility, 200 full GET no HTML",
+        "reduced-motion/saveData static fallback"
+      ]
+    },
+    {
+      "path": "apps/web/src/dhama/reels/gauranga-m.mp4",
+      "bytes": 2333327,
+      "address": "/assets/gauranga-m-CDF_IRTr.mp4",
+      "group": "viterel",
+      "depends": {
+        "file": "apps/web/src/dhama/plates.ts",
+        "importLine": 42,
+        "useLines": [
+          216
+        ],
+        "shared": [
+          "apps/web/src/dhama/shade.ts:173,182",
+          "apps/web/src/dhama/tape.ts:15-48",
+          "tools/dhama/film/reels.sh"
+        ]
+      },
+      "stableKey": "reels/gauranga-m.mp4",
+      "r2Candidate": "web/assets/gauranga-m-CDF_IRTr.mp4",
+      "r2Verified": false,
+      "checks": [
+        "original exact bytes, SHA256",
+        "one video track H.264 avc1 no B frames",
+        "GOP every6; same sample count/order/canvas variant",
+        "old hashed URL compatibility, 200 full GET no HTML",
+        "reduced-motion/saveData static fallback"
+      ]
+    },
+    {
+      "path": "apps/web/src/dhama/reels/holy-d.mp4",
+      "bytes": 2833637,
+      "address": "/assets/holy-d-hExGy_pA.mp4",
+      "group": "viterel",
+      "depends": {
+        "file": "apps/web/src/dhama/plates.ts",
+        "importLine": 41,
+        "useLines": [
+          227
+        ],
+        "shared": [
+          "apps/web/src/dhama/shade.ts:173,182",
+          "apps/web/src/dhama/tape.ts:15-48",
+          "tools/dhama/film/reels.sh"
+        ]
+      },
+      "stableKey": "reels/holy-d.mp4",
+      "r2Candidate": "web/assets/holy-d-hExGy_pA.mp4",
+      "r2Verified": false,
+      "checks": [
+        "original exact bytes, SHA256",
+        "one video track H.264 avc1 no B frames",
+        "GOP every6; same sample count/order/canvas variant",
+        "old hashed URL compatibility, 200 full GET no HTML",
+        "reduced-motion/saveData static fallback"
+      ]
+    },
+    {
+      "path": "apps/web/src/dhama/reels/holy-m.mp4",
+      "bytes": 3746292,
+      "address": "/assets/holy-m-LhxCQxew.mp4",
+      "group": "viterel",
+      "depends": {
+        "file": "apps/web/src/dhama/plates.ts",
+        "importLine": 40,
+        "useLines": [
+          227
+        ],
+        "shared": [
+          "apps/web/src/dhama/shade.ts:173,182",
+          "apps/web/src/dhama/tape.ts:15-48",
+          "tools/dhama/film/reels.sh"
+        ]
+      },
+      "stableKey": "reels/holy-m.mp4",
+      "r2Candidate": "web/assets/holy-m-LhxCQxew.mp4",
+      "r2Verified": false,
+      "checks": [
+        "original exact bytes, SHA256",
+        "one video track H.264 avc1 no B frames",
+        "GOP every6; same sample count/order/canvas variant",
+        "old hashed URL compatibility, 200 full GET no HTML",
+        "reduced-motion/saveData static fallback"
+      ]
+    },
+    {
+      "path": "apps/web/src/dhama/reels/planet-d.mp4",
+      "bytes": 2650453,
+      "address": "/assets/planet-d-BaKQUs6D.mp4",
+      "group": "viterel",
+      "depends": {
+        "file": "apps/web/src/dhama/ocean.tsx",
+        "importLine": 39,
+        "useLines": [
+          116
+        ],
+        "shared": [
+          "apps/web/src/dhama/shade.ts:173,182",
+          "apps/web/src/dhama/tape.ts:15-48",
+          "tools/dhama/film/reels.sh"
+        ]
+      },
+      "stableKey": "reels/planet-d.mp4",
+      "r2Candidate": "web/assets/planet-d-BaKQUs6D.mp4",
+      "r2Verified": false,
+      "checks": [
+        "original exact bytes, SHA256",
+        "one video track H.264 avc1 no B frames",
+        "GOP every6; same sample count/order/canvas variant",
+        "old hashed URL compatibility, 200 full GET no HTML",
+        "reduced-motion/saveData static fallback"
+      ]
+    },
+    {
+      "path": "apps/web/src/dhama/reels/planet-m.mp4",
+      "bytes": 2769013,
+      "address": "/assets/planet-m-B0E4kbCW.mp4",
+      "group": "viterel",
+      "depends": {
+        "file": "apps/web/src/dhama/ocean.tsx",
+        "importLine": 36,
+        "useLines": [
+          116
+        ],
+        "shared": [
+          "apps/web/src/dhama/shade.ts:173,182",
+          "apps/web/src/dhama/tape.ts:15-48",
+          "tools/dhama/film/reels.sh"
+        ]
+      },
+      "stableKey": "reels/planet-m.mp4",
+      "r2Candidate": "web/assets/planet-m-B0E4kbCW.mp4",
+      "r2Verified": false,
+      "checks": [
+        "original exact bytes, SHA256",
+        "one video track H.264 avc1 no B frames",
+        "GOP every6; same sample count/order/canvas variant",
+        "old hashed URL compatibility, 200 full GET no HTML",
+        "reduced-motion/saveData static fallback"
+      ]
+    },
+    {
+      "path": "apps/web/src/dhama/reels/planetloop-d.mp4",
+      "bytes": 1467464,
+      "address": "/assets/planetloop-d-C5abUqY8.mp4",
+      "group": "viterel",
+      "depends": {
+        "file": "apps/web/src/dhama/ocean.tsx",
+        "importLine": 40,
+        "useLines": [
+          116
+        ],
+        "shared": [
+          "apps/web/src/dhama/shade.ts:173,182",
+          "apps/web/src/dhama/tape.ts:15-48",
+          "tools/dhama/film/reels.sh"
+        ]
+      },
+      "stableKey": "reels/planetloop-d.mp4",
+      "r2Candidate": "web/assets/planetloop-d-C5abUqY8.mp4",
+      "r2Verified": false,
+      "checks": [
+        "original exact bytes, SHA256",
+        "one video track H.264 avc1 no B frames",
+        "GOP every6; same sample count/order/canvas variant",
+        "old hashed URL compatibility, 200 full GET no HTML",
+        "reduced-motion/saveData static fallback"
+      ]
+    },
+    {
+      "path": "apps/web/src/dhama/reels/planetloop-m.mp4",
+      "bytes": 1450058,
+      "address": "/assets/planetloop-m-B6gcKmU6.mp4",
+      "group": "viterel",
+      "depends": {
+        "file": "apps/web/src/dhama/ocean.tsx",
+        "importLine": 37,
+        "useLines": [
+          116
+        ],
+        "shared": [
+          "apps/web/src/dhama/shade.ts:173,182",
+          "apps/web/src/dhama/tape.ts:15-48",
+          "tools/dhama/film/reels.sh"
+        ]
+      },
+      "stableKey": "reels/planetloop-m.mp4",
+      "r2Candidate": "web/assets/planetloop-m-B6gcKmU6.mp4",
+      "r2Verified": false,
+      "checks": [
+        "original exact bytes, SHA256",
+        "one video track H.264 avc1 no B frames",
+        "GOP every6; same sample count/order/canvas variant",
+        "old hashed URL compatibility, 200 full GET no HTML",
+        "reduced-motion/saveData static fallback"
+      ]
+    },
+    {
+      "path": "apps/web/src/dhama/reels/tree-d.mp4",
+      "bytes": 4435386,
+      "address": "/assets/tree-d-B59Yn_nx.mp4",
+      "group": "viterel",
+      "depends": {
+        "file": "apps/web/src/dhama/plates.ts",
+        "importLine": 46,
+        "useLines": [
+          208
+        ],
+        "shared": [
+          "apps/web/src/dhama/shade.ts:173,182",
+          "apps/web/src/dhama/tape.ts:15-48",
+          "tools/dhama/film/reels.sh"
+        ]
+      },
+      "stableKey": "reels/tree-d.mp4",
+      "r2Candidate": "web/assets/tree-d-B59Yn_nx.mp4",
+      "r2Verified": false,
+      "checks": [
+        "original exact bytes, SHA256",
+        "one video track H.264 avc1 no B frames",
+        "GOP every6; same sample count/order/canvas variant",
+        "old hashed URL compatibility, 200 full GET no HTML",
+        "reduced-motion/saveData static fallback"
+      ]
+    },
+    {
+      "path": "apps/web/src/dhama/reels/tree-m.mp4",
+      "bytes": 2902343,
+      "address": "/assets/tree-m-Dqcwpxnm.mp4",
+      "group": "viterel",
+      "depends": {
+        "file": "apps/web/src/dhama/plates.ts",
+        "importLine": 45,
+        "useLines": [
+          208
+        ],
+        "shared": [
+          "apps/web/src/dhama/shade.ts:173,182",
+          "apps/web/src/dhama/tape.ts:15-48",
+          "tools/dhama/film/reels.sh"
+        ]
+      },
+      "stableKey": "reels/tree-m.mp4",
+      "r2Candidate": "web/assets/tree-m-Dqcwpxnm.mp4",
+      "r2Verified": false,
+      "checks": [
+        "original exact bytes, SHA256",
+        "one video track H.264 avc1 no B frames",
+        "GOP every6; same sample count/order/canvas variant",
+        "old hashed URL compatibility, 200 full GET no HTML",
+        "reduced-motion/saveData static fallback"
+      ]
+    },
+    {
+      "path": "apps/web/src/dhama/reels/tsu-d.mp4",
+      "bytes": 3803087,
+      "address": "/assets/tsu-d-CdsXztYO.mp4",
+      "group": "viterel",
+      "depends": {
+        "file": "apps/web/src/dhama/ocean.tsx",
+        "importLine": 34,
+        "useLines": [
+          116
+        ],
+        "shared": [
+          "apps/web/src/dhama/shade.ts:173,182",
+          "apps/web/src/dhama/tape.ts:15-48",
+          "tools/dhama/film/reels.sh"
+        ]
+      },
+      "stableKey": "reels/tsu-d.mp4",
+      "r2Candidate": "web/assets/tsu-d-CdsXztYO.mp4",
+      "r2Verified": false,
+      "checks": [
+        "original exact bytes, SHA256",
+        "one video track H.264 avc1 no B frames",
+        "GOP every6; same sample count/order/canvas variant",
+        "old hashed URL compatibility, 200 full GET no HTML",
+        "reduced-motion/saveData static fallback"
+      ]
+    },
+    {
+      "path": "apps/web/src/dhama/reels/tsu-m.mp4",
+      "bytes": 3763772,
+      "address": "/assets/tsu-m-D03aek3g.mp4",
+      "group": "viterel",
+      "depends": {
+        "file": "apps/web/src/dhama/ocean.tsx",
+        "importLine": 33,
+        "useLines": [
+          116
+        ],
+        "shared": [
+          "apps/web/src/dhama/shade.ts:173,182",
+          "apps/web/src/dhama/tape.ts:15-48",
+          "tools/dhama/film/reels.sh"
+        ]
+      },
+      "stableKey": "reels/tsu-m.mp4",
+      "r2Candidate": "web/assets/tsu-m-D03aek3g.mp4",
+      "r2Verified": false,
+      "checks": [
+        "original exact bytes, SHA256",
+        "one video track H.264 avc1 no B frames",
+        "GOP every6; same sample count/order/canvas variant",
+        "old hashed URL compatibility, 200 full GET no HTML",
+        "reduced-motion/saveData static fallback"
+      ]
+    },
+    {
+      "path": "apps/web/src/dhama/reels/tsuloop-d.mp4",
+      "bytes": 3467498,
+      "address": "/assets/tsuloop-d-DScQmRSK.mp4",
+      "group": "viterel",
+      "depends": {
+        "file": "apps/web/src/dhama/ocean.tsx",
+        "importLine": 38,
+        "useLines": [
+          116
+        ],
+        "shared": [
+          "apps/web/src/dhama/shade.ts:173,182",
+          "apps/web/src/dhama/tape.ts:15-48",
+          "tools/dhama/film/reels.sh"
+        ]
+      },
+      "stableKey": "reels/tsuloop-d.mp4",
+      "r2Candidate": "web/assets/tsuloop-d-DScQmRSK.mp4",
+      "r2Verified": false,
+      "checks": [
+        "original exact bytes, SHA256",
+        "one video track H.264 avc1 no B frames",
+        "GOP every6; same sample count/order/canvas variant",
+        "old hashed URL compatibility, 200 full GET no HTML",
+        "reduced-motion/saveData static fallback"
+      ]
+    },
+    {
+      "path": "apps/web/src/dhama/reels/tsuloop-m.mp4",
+      "bytes": 3136974,
+      "address": "/assets/tsuloop-m-ChJSXQQw.mp4",
+      "group": "viterel",
+      "depends": {
+        "file": "apps/web/src/dhama/ocean.tsx",
+        "importLine": 35,
+        "useLines": [
+          116
+        ],
+        "shared": [
+          "apps/web/src/dhama/shade.ts:173,182",
+          "apps/web/src/dhama/tape.ts:15-48",
+          "tools/dhama/film/reels.sh"
+        ]
+      },
+      "stableKey": "reels/tsuloop-m.mp4",
+      "r2Candidate": "web/assets/tsuloop-m-ChJSXQQw.mp4",
+      "r2Verified": false,
+      "checks": [
+        "original exact bytes, SHA256",
+        "one video track H.264 avc1 no B frames",
+        "GOP every6; same sample count/order/canvas variant",
+        "old hashed URL compatibility, 200 full GET no HTML",
+        "reduced-motion/saveData static fallback"
+      ]
+    },
+    {
+      "path": "apps/web/src/dhama/reels/twin-d.mp4",
+      "bytes": 3457097,
+      "address": "/assets/twin-d-BQq2PkBL.mp4",
+      "group": "viterel",
+      "depends": {
+        "file": "apps/web/src/dhama/ocean.tsx",
+        "importLine": 42,
+        "useLines": [
+          135
+        ],
+        "shared": [
+          "apps/web/src/dhama/shade.ts:173,182",
+          "apps/web/src/dhama/tape.ts:15-48",
+          "tools/dhama/film/reels.sh"
+        ]
+      },
+      "stableKey": "reels/twin-d.mp4",
+      "r2Candidate": "web/assets/twin-d-BQq2PkBL.mp4",
+      "r2Verified": false,
+      "checks": [
+        "original exact bytes, SHA256",
+        "one video track H.264 avc1 no B frames",
+        "GOP every6; same sample count/order/canvas variant",
+        "old hashed URL compatibility, 200 full GET no HTML",
+        "reduced-motion/saveData static fallback"
+      ]
+    },
+    {
+      "path": "apps/web/src/dhama/reels/twin-m.mp4",
+      "bytes": 2888900,
+      "address": "/assets/twin-m-BWsxS7HF.mp4",
+      "group": "viterel",
+      "depends": {
+        "file": "apps/web/src/dhama/ocean.tsx",
+        "importLine": 41,
+        "useLines": [
+          135
+        ],
+        "shared": [
+          "apps/web/src/dhama/shade.ts:173,182",
+          "apps/web/src/dhama/tape.ts:15-48",
+          "tools/dhama/film/reels.sh"
+        ]
+      },
+      "stableKey": "reels/twin-m.mp4",
+      "r2Candidate": "web/assets/twin-m-BWsxS7HF.mp4",
+      "r2Verified": false,
+      "checks": [
+        "original exact bytes, SHA256",
+        "one video track H.264 avc1 no B frames",
+        "GOP every6; same sample count/order/canvas variant",
+        "old hashed URL compatibility, 200 full GET no HTML",
+        "reduced-motion/saveData static fallback"
+      ]
+    },
+    {
+      "path": "apps/web/src/dhama/reels/vraja-d.mp4",
+      "bytes": 1707911,
+      "address": "/assets/vraja-d-D7pgmWYf.mp4",
+      "group": "viterel",
+      "depends": {
+        "file": "apps/web/src/dhama/plates.ts",
+        "importLine": 44,
+        "useLines": [
+          214
+        ],
+        "shared": [
+          "apps/web/src/dhama/shade.ts:173,182",
+          "apps/web/src/dhama/tape.ts:15-48",
+          "tools/dhama/film/reels.sh"
+        ]
+      },
+      "stableKey": "reels/vraja-d.mp4",
+      "r2Candidate": "web/assets/vraja-d-D7pgmWYf.mp4",
+      "r2Verified": false,
+      "checks": [
+        "original exact bytes, SHA256",
+        "one video track H.264 avc1 no B frames",
+        "GOP every6; same sample count/order/canvas variant",
+        "old hashed URL compatibility, 200 full GET no HTML",
+        "reduced-motion/saveData static fallback"
+      ]
+    },
+    {
+      "path": "apps/web/src/dhama/reels/wave-d.mp4",
+      "bytes": 1976100,
+      "address": "/assets/wave-d-C13eFh5a.mp4",
+      "group": "viterel",
+      "depends": {
+        "file": "apps/web/src/dhama/ocean.tsx",
+        "importLine": 30,
+        "useLines": [
+          116
+        ],
+        "shared": [
+          "apps/web/src/dhama/shade.ts:173,182",
+          "apps/web/src/dhama/tape.ts:15-48",
+          "tools/dhama/film/reels.sh"
+        ]
+      },
+      "stableKey": "reels/wave-d.mp4",
+      "r2Candidate": "web/assets/wave-d-C13eFh5a.mp4",
+      "r2Verified": false,
+      "checks": [
+        "original exact bytes, SHA256",
+        "one video track H.264 avc1 no B frames",
+        "GOP every6; same sample count/order/canvas variant",
+        "old hashed URL compatibility, 200 full GET no HTML",
+        "reduced-motion/saveData static fallback"
+      ]
+    },
+    {
+      "path": "apps/web/src/dhama/reels/wave-m.mp4",
+      "bytes": 2059327,
+      "address": "/assets/wave-m-DdokMGjC.mp4",
+      "group": "viterel",
+      "depends": {
+        "file": "apps/web/src/dhama/ocean.tsx",
+        "importLine": 29,
+        "useLines": [
+          116
+        ],
+        "shared": [
+          "apps/web/src/dhama/shade.ts:173,182",
+          "apps/web/src/dhama/tape.ts:15-48",
+          "tools/dhama/film/reels.sh"
+        ]
+      },
+      "stableKey": "reels/wave-m.mp4",
+      "r2Candidate": "web/assets/wave-m-DdokMGjC.mp4",
+      "r2Verified": false,
+      "checks": [
+        "original exact bytes, SHA256",
+        "one video track H.264 avc1 no B frames",
+        "GOP every6; same sample count/order/canvas variant",
+        "old hashed URL compatibility, 200 full GET no HTML",
+        "reduced-motion/saveData static fallback"
+      ]
+    },
+    {
+      "path": "apps/web/src/dhama/reels/waveloop-d.mp4",
+      "bytes": 2590603,
+      "address": "/assets/waveloop-d-tOjJVqu8.mp4",
+      "group": "viterel",
+      "depends": {
+        "file": "apps/web/src/dhama/ocean.tsx",
+        "importLine": 32,
+        "useLines": [
+          116
+        ],
+        "shared": [
+          "apps/web/src/dhama/shade.ts:173,182",
+          "apps/web/src/dhama/tape.ts:15-48",
+          "tools/dhama/film/reels.sh"
+        ]
+      },
+      "stableKey": "reels/waveloop-d.mp4",
+      "r2Candidate": "web/assets/waveloop-d-tOjJVqu8.mp4",
+      "r2Verified": false,
+      "checks": [
+        "original exact bytes, SHA256",
+        "one video track H.264 avc1 no B frames",
+        "GOP every6; same sample count/order/canvas variant",
+        "old hashed URL compatibility, 200 full GET no HTML",
+        "reduced-motion/saveData static fallback"
+      ]
+    },
+    {
+      "path": "apps/web/src/dhama/reels/waveloop-m.mp4",
+      "bytes": 2698109,
+      "address": "/assets/waveloop-m-COKiry8-.mp4",
+      "group": "viterel",
+      "depends": {
+        "file": "apps/web/src/dhama/ocean.tsx",
+        "importLine": 31,
+        "useLines": [
+          116
+        ],
+        "shared": [
+          "apps/web/src/dhama/shade.ts:173,182",
+          "apps/web/src/dhama/tape.ts:15-48",
+          "tools/dhama/film/reels.sh"
+        ]
+      },
+      "stableKey": "reels/waveloop-m.mp4",
+      "r2Candidate": "web/assets/waveloop-m-COKiry8-.mp4",
+      "r2Verified": false,
+      "checks": [
+        "original exact bytes, SHA256",
+        "one video track H.264 avc1 no B frames",
+        "GOP every6; same sample count/order/canvas variant",
+        "old hashed URL compatibility, 200 full GET no HTML",
+        "reduced-motion/saveData static fallback"
+      ]
+    },
+    {
+      "path": "apps/web/src/dhama/worlds/dawn-d.webp",
+      "bytes": 603100,
+      "address": "/assets/dawn-d-qak7tOji.webp",
+      "group": "viteimage",
+      "depends": {
+        "file": "apps/web/src/dhama/plates.ts",
+        "importLine": 18,
+        "useLines": [
+          206,
+          335
+        ]
+      },
+      "stableKey": "worlds/dawn-d.webp",
+      "r2Candidate": "web/assets/dawn-d-qak7tOji.webp",
+      "r2Verified": false,
+      "checks": [
+        "same geometry, sprite atlas or map coordinates",
+        "old hashed URL 200 decoded image and fallback, SHA256"
+      ]
+    },
+    {
+      "path": "apps/web/src/dhama/worlds/map-india.webp",
+      "bytes": 878898,
+      "address": "/assets/map-india-xpiq3QPm.webp",
+      "group": "viteimage",
+      "depends": {
+        "file": "apps/web/src/dhama/chart.ts",
+        "importLine": 10,
+        "useLines": [
+          26
+        ]
+      },
+      "stableKey": "worlds/map-india.webp",
+      "r2Candidate": "web/assets/map-india-xpiq3QPm.webp",
+      "r2Verified": false,
+      "checks": [
+        "same geometry, sprite atlas or map coordinates",
+        "old hashed URL 200 decoded image and fallback, SHA256"
+      ]
+    }
+  ],
+  "stage": "read-only-preflight-review",
+  "prior_inventory_commit": "2440fb29dde06896292a438dc6e36c0847b7af00",
+  "routing_crosscheck": {
+    "ref": "9a45c8f51c6f9b02360062a36ebc6637680c6d8f",
+    "sections": [
+      "serveMedia/serveMediaCached",
+      "/media fallback",
+      "/assets retained fallback"
+    ],
+    "allByteIdenticalToBaseline": true
+  },
+  "groups_note": {
+    "viterel": "24 frame-accurate MP4, statically imported by Vite. Not ordinary streaming video. tape.ts uses full-arraybuffer AVC1, one track, GOP 6, fixed sample indexing, no B frames. Preserving old URL compatibility and exact bytes is mandatory; ordinary media_fast GOP60 transcoding is not suitable.",
+    "viteimage": "2 static WEBP, one sprite atlas and one map. Preserve geometry and Vite asset URLs.",
+    "publicimage": "7 gallery JPG, existing /media/personality URL with ASSETS fallback. An HTTP response alone would not prove a separate copy.",
+    "publicpdf": "4 language-specific PDFs, statSync at build time; /media router excludes PDF. Requires separately accepted resolver or retained source, not a mechanical replacement."
+  },
+  "fresh_media_fast": {
+    "ref": "d51bcfa4309a078fcf2e5cd29e0e075ef515f37a",
+    "scope": "guest/chronicle audio-video and site/guests/chronicle imagery, no overlap with these 37 objects",
+    "hero": "Separate hero at /media/chronicle/anudasa-857.jpg; may use t2560 variant, fallback GET can return original JPEG/PNG under variant URL for 300s. Neither response success nor fallback demonstrates a WebP object exists.",
+    "no_execution": true
+  },
+  "acceptance_order": [
+    "Record rights, content SHA256, bytes and exact source path before changes; retain working original and independent backup approved by Claude.",
+    "Verify each named R2 candidate by authorized object API using size and independent checksum; existence and ETag alone do not verify bytes; 33 candidates are not confirmed copies and four PDF routes have no approved resolver.",
+    "Verify original/retained/public URL, Content-Type, caching, conditional and appropriate Range/full-body behavior in approved test environment; distinguish ASSETS and edge cache.",
+    "Per-object checks listed below plus actual device and official release measurement, including scroll continuity, keyboard/navigation and old tabs. Test fallback of reduced motion and no WebCodecs for tapes.",
+    "Only Claude may design and approve migration of routes/build dependencies and eventual removal; require reversible rollback and independent backup. No removal, media download, re-encoding, or publication in this review."
+  ],
+  "validation": {
+    "rows": 37,
+    "uniquePaths": 37,
+    "bytes": 79804931,
+    "allReferenced": true,
+    "candidateKeys": 33,
+    "confirmedCopies": 0
+  }
+}
