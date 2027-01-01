@@ -168,5 +168,9 @@ function wirePhotos() {
   }
  }
  window.addEventListener("popstate",hash);window.addEventListener("hashchange",hash);
+ // Fragment navigation may restore page focus after the modal opened during parsing.
+ function restoreModalFocus(){if(dialog.open&&document.hasFocus()&&!dialog.contains(document.activeElement))$(".ph-close").focus({preventScroll:true});}
+ dialog.addEventListener("focusout",()=>{setTimeout(restoreModalFocus,0);requestAnimationFrame(restoreModalFocus);});
+ window.addEventListener("pageshow",()=>requestAnimationFrame(()=>requestAnimationFrame(restoreModalFocus)));
  if(form.elements.q.value)apply();else {grid.querySelectorAll("img").forEach((img,i)=>img.loading=i<firstRow()?"eager":"lazy");checkPreviews();updateTail();}hash();
 }
