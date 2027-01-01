@@ -45,6 +45,60 @@ def read_map(text,old):
     if any(k not in expected[5,16][2] for k in PENDING):raise ValueError("pending map key")
     return expected
 
+def known_refs(canto,old,expected):
+    """Exact map for 3–12; ungrouped chapters only for 1–2."""
+    if canto>=3:return {ch:row[2] for (n,ch),row in expected.items() if n==canto}
+    return {ch:[f"sb.{canto}.{ch}.{v}" for v in range(1,n+1)]
+            for ch,(p,n,_) in enumerate(old.BASE[canto],1) if p==n}
+
+def compare_compiled(root,selected,old,expected,base_refs):
+    """Only metadata: filenames, numeric TOC and known source refs; no verse JSON."""
+    toc=json.loads((root/"toc.json").read_text(encoding="utf8"))
+    if not (root/"v").is_dir():raise ValueError("compiled v directory missing")
+    errors={}
+    def add(k,v):errors.setdefault(k,[]).append(v)
+    groups=toc.get("divisions",[])
+    if [g.get("slug") for g in groups]!=list(map(str,selected)):add("toc_cantos","wrong order/membership")
+    actual=collections.Counter()
+    for p in (root/"v").glob("*.json"):
+        if not p.is_file():continue
+        key="sb."+p.stem;m=REF.fullmatch(key)
+        if not m or int(m[1]) not in selected or int(m[3])<1 or (m[4] is not None and int(m[4])<=int(m[3])):
+            add("invalid_compiled_ref",p.stem);continue
+        actual[key]+=1
+    wanted=collections.Counter(base_refs)
+    for ref in sorted((wanted-actual).elements()):add("missing_compiled_ref",ref)
+    for ref in sorted((actual-wanted).elements()):add("unexpected_compiled_ref",ref)
+    for n in selected:
+        known=known_refs(n,old,expected)
+        for ch,refs in known.items():
+            got=collections.Counter({r:c for r,c in actual.items() if r.startswith(f"sb.{n}.{ch}.")})
+            want=collections.Counter(refs)
+            for ref in sorted((want-got).elements()):add("missing_independent_compiled_ref",ref)
+            for ref in sorted((got-want).elements()):add("unexpected_independent_compiled_ref",ref)
+        if n<=2:
+            for ref in old.REFERENCE[n]|old.NO_SCRIPT[n]:
+                if actual[ref]!=1:add("missing_known_compiled_ref",ref)
+    ordered=[]
+    for g in groups:
+        c=g.get("slug")
+        if g.get("id")!="sb."+str(c):add("toc_canto_id",str(c))
+        for row in g.get("chapters",[]):
+            k=row.get("id","")
+            m=re.fullmatch(r"sb\.(\d+)\.(\d+)",k) if isinstance(k,str) else None
+            if not m:
+                # Named prose is outside the numbered index.
+                if not isinstance(k,str) or not re.fullmatch(r"sb\.\d+\.[a-z0-9_-]+",k):add("toc_chapter_id","malformed")
+                continue
+            n,ch=map(int,m.groups());ordered.append(k)
+            if str(n)!=c or n not in selected or not 1<=ch<=old.TOTALS[n][0]:
+                add("toc_chapter_identity",k);continue
+            count=old.BASE[n][ch-1][1] if n<=2 else expected[n,ch][1]
+            if type(row.get("verses")) is not int or row["verses"]!=count:add("toc_number_count",k)
+    if ordered!=[f"sb.{n}.{h}" for n in selected for h in range(1,old.TOTALS[n][0]+1)]:
+        add("toc_chapter_order","wrong numeric chapter order/membership")
+    return errors
+
 def check(data,canto,old,expected):
     original=old.check(data,canto)
     actual=collections.defaultdict(list);format_errors=[];bad_identity=[]
@@ -73,19 +127,33 @@ def check(data,canto,old,expected):
         if extra:errors["unexpected_or_duplicate_ref"]=extra
         if order:errors["wrong_order_with_same_refs"]=order
         if changed:errors["independent_chapter_count"]=changed
+    if canto<=2:
+        # Only chapters with pages==numbers have a complete determinate map.
+        for ch,refs in known_refs(canto,old,expected).items():
+            got=actual.get(f"sb.{canto}.{ch}",[])
+            if got!=refs:errors.setdefault("exact_ungrouped_chapter",[]).append(f"sb.{canto}.{ch}")
     pending=[k for k in PENDING if k.startswith(f"sb.{canto}.")]
     return {"canto":canto,"legacy_errors":original["errors"],"legacy_counts":original["counts"],"exact_reference_errors":errors,
-            "reference_granularity":"chapter_totals_only_1_2" if canto<=2 else "exact_group_ref_map_3_12",
+            "reference_granularity":"ungrouped_exact_grouped_chapters_partial_1_2" if canto<=2 else "exact_group_ref_map_3_12",
+            "unverified_grouped_chapters":[f"sb.{canto}.{h}" for h,(p,n,_) in enumerate(old.BASE.get(canto,[]),1) if p!=n],
             "pending_RU_href":pending,"independent_commentary_counts":"not_established_for_3_12" if canto>=3 else "existing_counts_only",
             "blocked":bool(original["errors"] or errors or pending)}
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("source",type=Path);p.add_argument("map",type=Path);p.add_argument("old",type=Path);p.add_argument("--canto",type=int,choices=range(1,13));a=p.parse_args()
+    p.add_argument("source",type=Path);p.add_argument("map",type=Path);p.add_argument("old",type=Path);scope=p.add_mutually_exclusive_group();scope.add_argument("--canto",type=int,choices=range(1,13));scope.add_argument("--through",type=int,choices=range(1,13));p.add_argument("--compiled",type=Path,help="optional existing revision directory, no verse JSON read");a=p.parse_args()
     try:
         old=load_audit(a.old); expected=read_map(a.map.read_bytes().decode("utf8"),old)
         with gzip.open(a.source,"rt",encoding="utf8") as f:data=json.load(f)
-        result=[check(data,c,old,expected) for c in ([a.canto] if a.canto else range(1,13))]
+        selected=[a.canto] if a.canto else list(range(1,(a.through or 12)+1))
+        result=[check(data,c,old,expected) for c in selected]
+        if a.compiled:
+            base_refs=[v["id"] for v in data["verses"] if any(v["division_id"].startswith(f"sb.{c}.") for c in selected)]
+            errors=compare_compiled(a.compiled,selected,old,expected,base_refs)
+            result.append({"compiled_exact_index_errors":errors,
+                           "unverified_grouped_chapters":[k for x in result for k in x["unverified_grouped_chapters"]],
+                           "blocked":bool(errors or any(x["unverified_grouped_chapters"] or x["pending_RU_href"] for x in result)),
+                           "scope":"numeric TOC/filenames only, not #159 layers or search; unresolved group boundaries and pending RU href remain"})
     except (OSError,ValueError,KeyError,TypeError,AttributeError) as e: print(json.dumps({"error":type(e).__name__}));raise SystemExit(2)
     print(json.dumps(result,ensure_ascii=False,sort_keys=True))
     raise SystemExit(int(any(x["blocked"] for x in result)))

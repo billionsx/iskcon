@@ -93,6 +93,34 @@ def run(oldpath,comparepath,mappath):
             except ValueError:pass
             else:raise AssertionError("invalid map structure accepted")
     finally:new.MAP_SHA256=pin
+    # Compiled filenames and TOC: prove the previous source-only check cannot
+    # detect a compensated shift confined to the compiled result.
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td);(root/"v").mkdir()
+        d=fixture(3);ids=[v["id"] for v in d["verses"]]
+        toc={"divisions":[{"id":"sb.3","slug":"3","chapters":[
+            {"id":f"sb.3.{h}","verses":row[1]} for (n,h),row in e.items() if n==3]}]}
+        (root/"toc.json").write_text(json.dumps(toc))
+        for ref in ids:(root/"v"/(ref.removeprefix("sb.")+".json")).touch()
+        assert new.compare_compiled(root,[3],old,e,ids)=={}
+        for before,after in [("3.9.27-28","3.9.27"),("3.9.29","3.9.28-29")]:
+            (root/"v"/(before+".json")).rename(root/"v"/(after+".json"))
+        assert not new.check(d,3,old,e)["exact_reference_errors"]
+        r=new.compare_compiled(root,[3],old,e,ids)
+        assert len(r["missing_independent_compiled_ref"])==2 and len(r["unexpected_independent_compiled_ref"])==2
+        for before,after in [("3.9.27","3.9.27-28"),("3.9.28-29","3.9.29")]:
+            (root/"v"/(before+".json")).rename(root/"v"/(after+".json"))
+        toc["divisions"][0]["chapters"][0]["verses"]+=1
+        (root/"toc.json").write_text(json.dumps(toc))
+        assert new.compare_compiled(root,[3],old,e,ids)["toc_number_count"]==["sb.3.1"]
+        toc["divisions"][0]["chapters"][0]["verses"]-=1
+        toc["divisions"][0]["chapters"][:2]=reversed(toc["divisions"][0]["chapters"][:2])
+        (root/"toc.json").write_text(json.dumps(toc))
+        assert "toc_chapter_order" in new.compare_compiled(root,[3],old,e,ids)
+    for c in (1,2):
+        r=new.check(fixture(c),c,old,e)
+        assert len(r["unverified_grouped_chapters"])+len(new.known_refs(c,old,e))==old.TOTALS[c][0]
+        assert not r["exact_reference_errors"]
     # CLI end-to-end: the valid synthetic extract remains blocked, invalid map
     # and unreviewed old script give the sanitized input-error exit2.
     with tempfile.TemporaryDirectory() as td:
@@ -106,7 +134,7 @@ def run(oldpath,comparepath,mappath):
         rc,out=cli(mappath,oldpath);assert rc==1 and out[0]["blocked"] and not out[0]["exact_reference_errors"]
         for m,o in [(badmap,oldpath),(mappath,badold)]:
             rc,out=cli(m,o);assert rc==2 and out=={"error":"ValueError"}
-    print("OK: 12 baseline, 4 compensated/degenerate, 5 structural negatives, 4 pin refusals, 3 structure refusals, 3 CLI; 335 chapters / 13000 synthetic refs / 14090 numbers")
+    print("OK: compiled 4 scenarios; 1–2 partial 2 controls; 12 baseline, 4 compensated/degenerate, 5 structural negatives, 4 pin refusals, 3 structure refusals, 3 CLI; 335 chapters / 13000 synthetic refs / 14090 numbers")
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
