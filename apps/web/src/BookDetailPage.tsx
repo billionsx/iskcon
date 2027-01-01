@@ -55,6 +55,7 @@ import { bookProduct } from "./shop/catalog";
 import { exportToPdf, downloadServerPdf } from "./pdf";
 import { Skt, renderTerms, renderTitle } from "./ui/Skt";
 import { downloadCcBookPdf, downloadBookPdf } from "./bookPdf";
+import { LibraryQr } from "./library/LibraryQr";
 import { QrSheet, type QrData } from "./QrSheet";
 import { ReportSheet } from "./ReportSheet";
 import { SectionSubTabs } from "./SectionSubTabs";
@@ -2892,6 +2893,7 @@ export function BookDetailPage({ book, onBack, onDonate, onOpenCart, about, auth
   const pdfCancel = useRef(false);
   const pdfAbort = useRef<AbortController | null>(null);
   const [qr, setQr] = useState<{ url: string; data: QrData } | null>(null);
+  const ReaderQr = LIB ? LibraryQr : QrSheet;
   const openQr = (url: string, data: QrData) => setQr({ url, data });
   const [reportOpen, setReportOpen] = useState(false);
 
@@ -3390,7 +3392,7 @@ export function BookDetailPage({ book, onBack, onDonate, onOpenCart, about, auth
           <BookPrint book={book} chapters={bookPrint.chapters} versesByCh={bookPrint.versesByCh} />
         </div>
       )}
-      {qr && <QrSheet url={qr.url} data={qr.data} onClose={() => setQr(null)} />}
+      {qr && <ReaderQr url={qr.url} data={qr.data} onClose={() => setQr(null)} />}
       <ReportSheet open={reportOpen} onClose={() => setReportOpen(false)} context={readerRef ? readerRef : openChapter ? tx("{0}, глава {1}", bookFullTitle(book), openChapter.number) : bookFullTitle(book)} />
     </div>
   );

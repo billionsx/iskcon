@@ -15,7 +15,7 @@ import { OPEN_NOTES_EVENT, createNote, requestNote, takePendingNotes } from "../
 import { MiniPlayer } from "../player/MiniPlayer";
 import { NowPlaying } from "../player/NowPlaying";
 import { PlayerProvider } from "../player/store";
-import { QrSheet } from "../QrSheet";
+import { LibraryQr, LibraryQrScope } from "./LibraryQr";
 import { ReportSheet } from "../ReportSheet";
 import { About, Author } from "./About";
 import LibPrint from "./LibPrint";
@@ -125,7 +125,7 @@ function Library() {
           {toast && <div className="lib-toast" role="status">{toast}</div>}
         </div>
         <NowPlaying onOpenPath={go} />
-        {qr && <QrSheet url={window.location.origin + bookPath(qr)} data={{ kind: "book", bookTitle: bookFullTitle(BOOKS[qr]), tagline: BOOKS[qr].tagline, cover: BOOKS[qr].covers[0] ?? BOOKS[qr].jacket }} onClose={() => setQr(null)} />}
+        {qr && <LibraryQr url={window.location.origin + bookPath(qr)} data={{ kind: "book", bookTitle: bookFullTitle(BOOKS[qr]), tagline: BOOKS[qr].tagline, cover: BOOKS[qr].covers[0] ?? BOOKS[qr].jacket }} onClose={() => setQr(null)} />}
         <ReportSheet open={!!report} onClose={() => setReport(null)} context={report ?? ""} />
       </div>
     </PlayerProvider>
@@ -139,5 +139,5 @@ export function start(el: HTMLElement): void {
   const b = parseBookPath(window.location.pathname);
   if (b && !BOOKS[b.work]) replaceUrl(BASE);
   document.documentElement.lang = LANG;
-  createRoot(el).render(<StrictMode>{print ? <LibPrint /> : <Library />}</StrictMode>);
+  createRoot(el).render(<StrictMode>{print ? <LibPrint /> : <LibraryQrScope><Library /></LibraryQrScope>}</StrictMode>);
 }
