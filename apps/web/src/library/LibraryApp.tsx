@@ -42,6 +42,14 @@ function read(path: string): View {
 }
 
 function Library() {
+  const [compact, setCompact] = useState(() => window.matchMedia("(max-width: 734px)").matches);
+  useEffect(() => {
+    if (!own) return;
+    const screen = window.matchMedia("(max-width: 734px)");
+    const resize = () => setCompact(screen.matches);
+    screen.addEventListener("change", resize);
+    return () => screen.removeEventListener("change", resize);
+  }, []);
   const [path, setPath] = useState(() => window.location.pathname.replace(/\/+$/, "") || "/");
   const [view, setView] = useState<View>(() => read(path));
   const [group, setGroup] = useState("all");
@@ -102,7 +110,9 @@ function Library() {
     if (id === "report") setReport(title);
   };
 
-  const slug = view.book ? facts(view.book)?.slug ?? null : null, place = placeOf(view.tab, twin(path, slug), view.book ? bookFullTitle(BOOKS[view.book]) : undefined);
+  const slug = view.book ? facts(view.book)?.slug ?? null : null;
+  const shelfLabel = own && compact && view.tab === "books" ? tx("Книги ачарьев") : undefined;
+  const place = placeOf(view.tab, twin(path, slug), view.book ? bookFullTitle(BOOKS[view.book]) : shelfLabel);
   const about = view.book && (LANG === "en" || !["bg", "sb", "cc", "brs"].includes(view.book) && !BOOK_ABOUT[view.book]) ? <About work={view.book} /> : undefined;
   const screen: ReactNode = view.book
     ? <><BookDetailPage key={view.book} book={BOOKS[view.book]} onBack={() => go(BASE)} onDonate={() => {}} onOpenCart={() => {}} initialTarget={view.target} about={about} author={<Author work={view.book} />} /><SiteFoot place={place} next /></>
