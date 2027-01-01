@@ -13,8 +13,11 @@ body.ph-page { margin: 0; background: var(--ground); color: var(--ink); font-fam
 .ph-main [hidden], .ph-dialog [hidden] { display: none; }
 #ph-count { margin: 4px 0 14px; color: var(--ink-2); }
 .ph-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: 20px 12px; }
-.ph-tile { display: block; border-radius: var(--radius-s); overflow: hidden; }
-.ph-tile img { display: block; width: 100%; height: auto; }
+.ph-tile { --ph-ratio: 1 / 1; display: block; min-height: 44px; border-radius: var(--radius-s); overflow: hidden; }
+.ph-tile img { display: block; width: 100%; height: auto; aspect-ratio: auto var(--ph-ratio); }
+.ph-tile.ph-unavailable { display: grid; grid-template-columns: minmax(0,1fr); place-items: center; background: var(--ground-2); }
+.ph-tile.ph-unavailable::before { content: ""; grid-area: 1 / 1; width: 100%; aspect-ratio: var(--ph-ratio); }
+.ph-preview-status { grid-area: 1 / 1; display: grid; place-items: center; min-height: 44px; min-width: 0; max-width: 100%; color: var(--ink-2); padding: 8px; text-align: center; text-wrap: balance; overflow-wrap: anywhere; }
 .ph-grid p { margin: 8px 0 0; color: var(--ink-2); }
 .ph-tail { display: grid; justify-items: center; margin-top: 28px; }
 .ph-tail:empty { margin: 0; }
