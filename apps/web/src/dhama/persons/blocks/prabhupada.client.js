@@ -81,6 +81,9 @@
  const link=(href,title)=>{const a=el("a",title);a.href=href;a.target="_blank";a.rel="noreferrer";return a};
  const btn=(title,label)=>{const b=el("button",title);b.type="button";b.setAttribute("aria-label",label);return b};
  const formatter=new Intl.NumberFormat(document.documentElement.lang);
+ /* Дата снимка словами на языке страницы: «февраль 1967», «12 мая 1969». Иная запись остаётся как есть. */
+ const lang=document.documentElement.lang,fmtM=new Intl.DateTimeFormat(lang,{month:"long",year:"numeric",timeZone:"UTC"}),fmtD=new Intl.DateTimeFormat(lang,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+ const day=d=>{const m=/^(\d{4})-(\d\d)(?:-(\d\d))?$/.exec(d||"");if(!m)return d;return (m[3]?fmtD:fmtM).format(new Date(Date.UTC(+m[1],m[2]-1,+(m[3]||1)))).replace(/\s*г\.$/,"")};
  function show({places,dates,own,rows}){
   const photos=rows.map(r=>{
    const [code,l,d,h,bb]=r.split(" "), loc=places[l], date=dates[d], year=/^19\d\d($|-\d\d(-\d\d)?)?$/.test(date)?date.slice(0,4):"";
@@ -88,7 +91,7 @@
    const source=meta?meta[0]:vm?"https://vanimedia.org/wiki/File:"+file:bb?"https://www.images.bbtmedia.com/node/"+bb:"https://krishna.com/srila-prabhupada/photo-archive/sp-"+code.slice(0,2).toLowerCase()+code.slice(2,4).padStart(3,"0")+"/";
    const preview=meta?"/images/sp-archive/"+code+".webp":"";
    const full=preview;
-   const where=[loc,date].filter(Boolean).join(" · "), name=[where,code].filter(Boolean).join(" · ");
+   const where=[loc,day(date)].filter(Boolean).join(" · "), name=[where,code].filter(Boolean).join(" · ");
    return {code,loc,date,year,source,preview,full,name,where,meta};
   });
   photos.sort((a,b)=>(a.year?a.date:"9999").localeCompare(b.year?b.date:"9999")||a.code.localeCompare(b.code));
