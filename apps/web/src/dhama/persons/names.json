@@ -38,6 +38,24 @@
   "en": "Śrī[  ]Gaura-gaṇoddeśa-dīpikā"
  },
  {
+  "id": "ramananda",
+  "page": "/ramananda-ray",
+  "ru": "(?:Шрил[а-я]+[  ])?Рамананд[а-я]+[  ]Ра[йяюем]+",
+  "en": "(?:Śrīla[  ])?Rāmānanda[  ]Rāya(?:’s)?"
+ },
+ {
+  "id": "jagannatha-babaji",
+  "page": "/jagannatha-das-babaji",
+  "ru": "(?:Шрил[а-я]+[  ])?Джаганнатх[а-я]+[  ]дас[а-я]*[  ]Бабаджи(?:[  ]Махарадж[а-я]*)?",
+  "en": "(?:Śrīla[  ])?Jagannātha[  ]dāsa[  ]Bābājī(?:[  ]Mahārāja)?(?:’s)?"
+ },
+ {
+  "id": "gaurakishora",
+  "page": "/gaurakishora-das-babaji",
+  "ru": "(?:Шрил[а-я]+[  ])?Гаур[а-я]+[  ]Кишор[а-я]+[  ]дас[а-я]*[  ]Бабаджи(?:[  ]Махарадж[а-я]*)?",
+  "en": "(?:Śrīla[  ])?Gaurakiśora[  ]dāsa[  ]Bābājī(?:[  ]Mahārāja)?(?:’s)?"
+ },
+ {
   "id": "bhaktisiddhanta",
   "page": "/bhaktisiddhanta",
   "ru": "(?:Шрил[а-я]+[  ])?Бхактисиддхант[а-я]+[  ]Сарасвати[  ]Тхакур[а-я]*(?:[  ]Прабхупад[а-я]+)?",

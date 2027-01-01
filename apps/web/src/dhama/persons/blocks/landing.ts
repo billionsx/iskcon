@@ -23,7 +23,16 @@ const UI = {
 /** Источник одной строкой, целиком: писание, часть, глава, текст. */
 /** Имена личностей и святых мест в своих словах: размечены из одного списка (../names.json). Где у личности или места есть страница, имя ведёт на неё; где страницы ещё нет, разметка уже стоит. */
 const NAMES = (namesList as { id: string; page?: string | Record<string, string>; ru: string; en: string }[]).map((n) => ({ ...n, re: { ru: new RegExp(n.ru, "g"), en: new RegExp(n.en, "g") } }));
-export const named = (c: Ctx, html: string) => { const keep: string[] = []; let t = html; for (const n of NAMES) t = t.replace(n.re[two(c)], (m) => { const pg = typeof n.page === "string" ? n.page : n.page?.[two(c)]; keep.push(n.id in PLACES ? `<a class="pl-nm pl-place" href="#${n.id}" data-place="${n.id}" aria-haspopup="dialog">${m}</a>` : pg ? `<a class="pl-nm" href="${esc(near(c.lang, pg))}">${m}</a>` : `<span class="pl-nm" data-to="${n.id}">${m}</span>`); return `\u0001${keep.length - 1}\u0002`; }); return t.replace(/\u0001(\d+)\u0002/g, (_, k) => keep[+k]); };
+export const named = (c: Ctx, html: string, own?: string) => { const keep: string[] = []; let t = html; for (const n of NAMES) t = t.replace(n.re[two(c)], (m) => { const pg = typeof n.page === "string" ? n.page : n.page?.[two(c)]; if (own && pg === own) { keep.push(m); return `\u0001${keep.length - 1}\u0002`; } keep.push(n.id in PLACES ? `<a class="pl-nm pl-place" href="#${n.id}" data-place="${n.id}" aria-haspopup="dialog">${m}</a>` : pg ? `<a class="pl-nm" href="${esc(near(c.lang, pg))}">${m}</a>` : `<span class="pl-nm" data-to="${n.id}">${m}</span>`); return `\u0001${keep.length - 1}\u0002`; }); return t.replace(/\u0001(\d+)\u0002/g, (_, k) => keep[+k]); };
+/** Имена и места на всей странице: размечается текст вне ссылок, кнопок, заголовков, окон и уже размеченных имён. Имя самой личности на её странице ссылкой не становится. */
+const SKIP = new Set(["a", "button", "h1", "h2", "h3", "script", "style", "dialog", "nav", "svg", "summary", "title", "select", "textarea", "video", "audio", "cite"]);
+const VOID = new Set(["img", "br", "hr", "input", "source", "meta", "link", "track", "wbr", "col", "area", "base", "embed", "param"]);
+export const nameAll = (c: Ctx, html: string): string => { if (c.lang !== "ru" && c.lang !== "en") return html; const own = `/${c.p.head.slug}`; const out: string[] = []; const stack: boolean[] = []; let off = 0;
+  for (const part of html.split(/(<[^>]+>)/)) { if (!part) continue;
+    if (part[0] === "<") { out.push(part); const m = /^<\/?([a-zA-Z0-9-]+)/.exec(part); if (!m || part.startsWith("<!")) continue; const tag = m[1].toLowerCase();
+      if (part[1] === "/") { const was = stack.pop(); if (was) off--; } else if (!VOID.has(tag) && !part.endsWith("/>")) { const skip = SKIP.has(tag) || /class="[^"]*\b(pl-nm|pl-ref|pl-eye|pl-kick|gn-|ln-)/.test(part); stack.push(skip); if (skip) off++; } continue; }
+    out.push(off ? part : named(c, part, own)); }
+  return out.join(""); };
 /** Места: одно всплывающее окно на место. В нём где это на земле, что это за место, карты Google и Apple и кто ещё из героев сайта там был. */
 const PLACES = placesData as unknown as Record<string, { name: Words; where: Words; about: Words; google: string; apple: string; who: string[] }>;
 const PEOPLE = peopleData as unknown as Record<string, Words>;

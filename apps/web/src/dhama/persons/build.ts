@@ -7,7 +7,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { FILES } from "./blocks";
-import { placeSheets } from "./blocks/landing";
+import { placeSheets, nameAll } from "./blocks/landing";
 import { BLOCKS, set, widthsOf, type Cite, type Ctx, type Episode, type Media, type Persona, type Scene } from "./kit";
 import { HEADS, type Head, type Lang, type Words } from "./heads";
 import { LANGS, LANG_CODES, mediaBase, pathOf, plain } from "./address";
@@ -104,7 +104,7 @@ function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js
 <body class="dhs" data-persona="${h.id}" data-sound="${esc(u("sound"))}" data-mute="${esc(u("mute"))}">
 ${globalBar(menu)}${localBar(menu)}
 <main id="top">
-${((body: string) => body + (body.includes('data-place="place-') ? `\n<div class="b-pl-sheets">${placeSheets(c)}</div>` : ""))(story.map((s) => `<section id="${s.id}" class="b-${s.block}"${extra(s)}>${BLOCKS[s.block](c, s)}</section>`).join("\n"))}
+${((body: string) => body + (body.includes('data-place="place-') ? `\n<div class="b-pl-sheets">${placeSheets(c)}</div>` : ""))(nameAll(c, story.map((s) => `<section id="${s.id}" class="b-${s.block}"${extra(s)}>${BLOCKS[s.block](c, s)}</section>`).join("\n")))}
 </main>
 <div class="end"><div class="end-go"><a class="pill" href="${home}">${t("toHome")}</a><button type="button" class="pill quiet share" data-done="${esc(u("copied"))}">${t("share")}</button></div></div>
 ${nextBar(menu)}${footBar(menu, notes)}
