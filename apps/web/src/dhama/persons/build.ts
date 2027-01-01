@@ -10,8 +10,8 @@ import { FILES } from "./blocks";
 import { placeSheets, nameAll } from "./blocks/landing";
 /** Знак препинания после ссылки или имени не уходит на новую строку один. */
 /* В заголовке и в шапке узкой карточки длинное имя с титулом переносится по словам: неразрывный пробел остаётся только после короткого слова (предлог, «дас»), иначе заголовок уходит за край экрана iPhone. */
-const heads = (html: string) => html.replace(/<h([1-4])\b[^>]*>[\s\S]*?<\/h\1>|<span class="pl-eye">[\s\S]*?<\/span>\s*<b>[\s\S]*?<\/b>/g, (h) => h.replace(/([A-Za-zА-Яа-яЁёĀ-ſḀ-ỿ]{5,}[»”,.:]?(?:<\/(?:a|span)>)?\u2060?)\u00a0/g, "$1 "));
-const glue = (html: string) => html.replace(/(<\/(?:a|span)>)(?=[.,;:!?»)])/g, "$1\u2060").replace(/(^|[\s>(«\u00a0])([А-Яа-яЁё]|на|по|из|от|до|за|не|для|при|над|под|без|of|in|to|by|on|at) (?=<(?:a|span) class="pl-nm)/g, "$1$2\u00a0");
+const heads = (html: string) => html.replace(/<h([1-4])\b[^>]*>[\s\S]*?<\/h\1>|<span class="pl-eye">(?:(?!<\/span>)[\s\S])*<\/span><b>(?:(?!<\/b>)[\s\S])*<\/b>/g, (h) => h.replace(/([A-Za-zА-Яа-яЁёĀ-ſḀ-ỿ]{5,}[»”,.:]?(?:<\/(?:a|span)>)?\u2060?)\u00a0/g, "$1 "));
+const glue = (html: string) => html.replace(/ (—|–) /g, "\u00a0$1 ").replace(/(<\/(?:a|span)>)(?=[.,;:!?»)])/g, "$1\u2060").replace(/(^|[\s>(«\u00a0])([А-Яа-яЁё]|на|по|из|от|до|за|не|для|при|над|под|без|of|in|to|by|on|at) (?=<(?:a|span) class="pl-nm)/g, "$1$2\u00a0");
 import { BLOCKS, set, widthsOf, type Cite, type Ctx, type Episode, type Media, type Persona, type Scene } from "./kit";
 import { HEADS, type Head, type Lang, type Words } from "./heads";
 import { LANGS, LANG_CODES, mediaBase, pathOf, plain } from "./address";
