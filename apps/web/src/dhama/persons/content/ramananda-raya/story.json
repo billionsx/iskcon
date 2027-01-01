@@ -11,30 +11,40 @@
   "note": {
    "en": "Śrīla Rāmānanda Rāya in Mahābhāva Dhāma",
    "ru": "Шрила Рамананда Рай в Махабхава Дхаме"
+  },
+  "chapter": {
+   "en": "Heroes of Gaurāṅga Līlā",
+   "ru": "Герои Гауранга Лилы"
   }
  },
  {
+  "id": "tabs",
+  "block": "pl-tabs"
+ },
+ {
   "id": "glance",
-  "block": "pl-glance",
+  "block": "rr-glance",
   "cites": [
-   "m23",
    "m764",
-   "m196",
-   "m282",
-   "a134",
-   "m23p"
+   "a134"
   ],
   "own": {
    "cards": [
     {
+     "kind": "photo",
      "label": {
-      "en": "The meeting",
-      "ru": "Встреча"
+      "en": "In Mahābhāva Dhāma",
+      "ru": "В Махабхава Дхаме"
      },
-     "cite": "m23",
-     "to": "meeting"
+     "media": "hero",
+     "small": {
+      "en": "His form among the heroes of Gaurāṅga Līlā",
+      "ru": "Его образ среди героев Гауранга Лилы"
+     },
+     "to": "dhama"
     },
     {
+     "kind": "quote",
      "label": {
       "en": "Knowledge of rasa",
       "ru": "Знание расы"
@@ -43,45 +53,94 @@
      "to": "talk"
     },
     {
+     "kind": "map",
      "label": {
-      "en": "The conversation",
-      "ru": "Беседа"
+      "en": "The path",
+      "ru": "Путь"
      },
-     "cite": "m196",
-     "to": "talk"
+     "small": {
+      "en": "From the Godāvarī to Jagannātha Purī",
+      "ru": "От Годавари до Джаганнатха Пури"
+     },
+     "to": "path"
     },
     {
+     "kind": "words",
      "label": {
-      "en": "Rasarāja and Mahābhāva",
-      "ru": "Расарадж и Махабхава"
+      "en": "The real form",
+      "ru": "Истинный образ"
      },
-     "cite": "m282",
+     "lines": [
+      {
+       "en": "Rasarāja",
+       "ru": "Расарадж"
+      },
+      {
+       "en": "Mahābhāva",
+       "ru": "Махабхава"
+      }
+     ],
+     "small": {
+      "en": "To him the Lord revealed His real form",
+      "ru": "Ему Господь явил Свой истинный образ"
+     },
      "to": "form"
     },
     {
+     "kind": "name",
+     "label": {
+      "en": "In the pastimes of Rādhā and Kṛṣṇa",
+      "ru": "В Радха Кришна Лиле"
+     },
+     "big": {
+      "en": "Viśākhā",
+      "ru": "Вишакха"
+     },
+     "small": {
+      "en": "So writes Śrīla Prabhupāda",
+      "ru": "Так пишет Шрила Прабхупада"
+     },
+     "to": "vraja"
+    },
+    {
+     "kind": "quote",
      "label": {
       "en": "The Lord’s word",
       "ru": "Слово Господа"
      },
      "cite": "a134",
-     "to": "word"
+     "to": "ties"
     },
     {
+     "kind": "date",
      "label": {
-      "en": "In the pastimes of Rādhā and Kṛṣṇa",
-      "ru": "В Радха Кришна Лиле"
+      "en": "Day of disappearance",
+      "ru": "День ухода"
      },
-     "cite": "m23p",
-     "to": "vraja"
+     "big": {
+      "en": "May 25",
+      "ru": "25 мая"
+     },
+     "small": {
+      "en": "2027, by the Māyāpur calendar",
+      "ru": "2027 года, по календарю Маяпура"
+     },
+     "to": "day"
     }
    ]
   }
  },
  {
-  "id": "pass",
-  "block": "pl-pass",
+  "id": "brief",
+  "block": "pl-bento",
+  "cites": [
+   "m23p",
+   "m278",
+   "m762",
+   "m277"
+  ],
   "own": {
-   "rows": [
+   "tiles": [
     {
      "label": {
       "en": "Wave of Gaurāṅga Līlā",
@@ -92,14 +151,12 @@
       "ru": "Герои Гауранга Лилы"
      },
      "note": {
-      "en": "By the list of Mahābhāva Dhāma",
-      "ru": "По списку Махабхава Дхамы"
+      "en": "By the list of Mahābhāva Dhāma. Paramparā and the waves",
+      "ru": "По списку Махабхава Дхамы. Парампара и волны"
      },
      "href": "/lineage#1",
-     "go": {
-      "en": "Paramparā and the waves",
-      "ru": "Парампара и волны"
-     }
+     "wide": true,
+     "big": true
     },
     {
      "label": {
@@ -111,10 +168,6 @@
       "ru": "Вишакха"
      },
      "cite": "m23p",
-     "note": {
-      "en": "Other statements are given below",
-      "ru": "Другие слова приведены ниже"
-     },
      "href": "#vraja"
     },
     {
@@ -138,30 +191,23 @@
       "ru": "Видьянагар на Годавари и Джаганнатха Пури"
      },
      "cite": "m762",
-     "href": "#path"
+     "href": "#path",
+     "wide": true
     },
     {
      "label": {
-      "en": "Day of disappearance",
-      "ru": "День ухода"
+      "en": "His work",
+      "ru": "Его труд"
      },
      "value": {
-      "en": "May 25, 2027",
-      "ru": "25 мая 2027 года"
+      "en": "Jagannātha-vallabha-nāṭaka",
+      "ru": "«Джаганнатха-валлабха-натака»"
      },
-     "note": {
-      "en": "By the Māyāpur calendar",
-      "ru": "По календарю Маяпура"
-     },
-     "href": "#day"
+     "cite": "m277",
+     "wide": true
     }
    ]
-  },
-  "cites": [
-   "m23p",
-   "m278",
-   "m762"
-  ]
+  }
  },
  {
   "id": "meeting",
@@ -182,8 +228,15 @@
   "cites": [
    "m10",
    "m14",
-   "m21"
-  ]
+   "m21",
+   "m23"
+  ],
+  "own": {
+   "tab": {
+    "en": "The meeting",
+    "ru": "Встреча"
+   }
+  }
  },
  {
   "id": "path",
@@ -242,12 +295,16 @@
      },
      "cite": "m1118"
     }
-   ]
+   ],
+   "tab": {
+    "en": "The path",
+    "ru": "Путь"
+   }
   }
  },
  {
   "id": "talk",
-  "block": "rr-talk",
+  "block": "pl-steps",
   "chapter": {
    "en": "The conversation",
    "ru": "Беседа"
@@ -257,10 +314,9 @@
    "ru": "Высшая цель жизни"
   },
   "text": {
-   "en": "Gaurāṅga Mahāprabhu asked, and Śrīla Rāmānanda Rāya answered. The Lord called the first answer external and asked him to go further, step after step.",
-   "ru": "Гауранга Махапрабху спрашивал, Шрила Рамананда Рай отвечал. Первый ответ Господь назвал внешним и просил идти дальше, ступень за ступенью."
+   "en": "The Lord asked, he answered. Each answer goes one step higher.",
+   "ru": "Господь спрашивал, он отвечал. Каждый ответ на ступень выше."
   },
-  "cite": "m57",
   "cites": [
    "m57r",
    "m59",
@@ -269,7 +325,28 @@
    "m98",
    "m101",
    "m196"
-  ]
+  ],
+  "own": {
+   "tab": {
+    "en": "The conversation",
+    "ru": "Беседа"
+   },
+   "steps": [
+    {
+     "say": "m57r",
+     "reply": "m59"
+    },
+    {
+     "say": "m68r",
+     "reply": "m71"
+    },
+    {
+     "say": "m98",
+     "reply": "m101"
+    }
+   ],
+   "top": "m196"
+  }
  },
  {
   "id": "form",
@@ -299,6 +376,14 @@
    "c": {
     "en": "in one form",
     "ru": "в одном образе"
+   },
+   "tab": {
+    "en": "The real form",
+    "ru": "Образ"
+   },
+   "more": {
+    "en": "What happened next",
+    "ru": "Что было дальше"
    }
   }
  },
@@ -364,7 +449,53 @@
      },
      "cite": "m282"
     }
-   ]
+   ],
+   "tab": {
+    "en": "Today",
+    "ru": "Сегодня"
+   }
+  }
+ },
+ {
+  "id": "vraja",
+  "block": "pl-two",
+  "chapter": {
+   "en": "In two pastimes",
+   "ru": "В двух лилах"
+  },
+  "title": {
+   "en": "In the pastimes of Rādhā and Kṛṣṇa",
+   "ru": "В Радха Кришна Лиле"
+  },
+  "cite": "m23p",
+  "cites": [
+   "a134ggd"
+  ],
+  "own": {
+   "here": {
+    "en": "Śrīla Rāmānanda Rāya",
+    "ru": "Шрила Рамананда Рай"
+   },
+   "hereIn": {
+    "en": "Gaurāṅga Līlā",
+    "ru": "Гауранга Лила"
+   },
+   "there": {
+    "en": "Viśākhā",
+    "ru": "Вишакха"
+   },
+   "thereIn": {
+    "en": "Pastimes of Rādhā and Kṛṣṇa",
+    "ru": "Радха Кришна Лила"
+   },
+   "other": {
+    "en": "What else is said",
+    "ru": "Что сказано ещё"
+   },
+   "tab": {
+    "en": "Two līlās",
+    "ru": "Две лилы"
+   }
   }
  },
  {
@@ -470,95 +601,39 @@
    "note": {
     "en": "The sources name no disciples by initiation. His conversation comes to us through the line shown above.",
     "ru": "Учеников по посвящению источники не называют. Его беседа идёт к нам по линии, показанной выше."
+   },
+   "tab": {
+    "en": "Ties",
+    "ru": "Связи"
    }
   }
  },
  {
-  "id": "vraja",
-  "block": "pl-two",
+  "id": "dhama",
+  "block": "pl-end",
   "chapter": {
-   "en": "In two pastimes",
-   "ru": "В двух лилах"
+   "en": "In Mahābhāva Dhāma",
+   "ru": "В Махабхава Дхаме"
   },
   "title": {
-   "en": "In the pastimes of Rādhā and Kṛṣṇa",
-   "ru": "В Радха Кришна Лиле"
-  },
-  "cite": "m23p",
-  "cites": [
-   "a134ggd"
-  ],
-  "own": {
-   "here": {
-    "en": "Śrīla Rāmānanda Rāya",
-    "ru": "Шрила Рамананда Рай"
-   },
-   "hereIn": {
-    "en": "Gaurāṅga Līlā",
-    "ru": "Гауранга Лила"
-   },
-   "there": {
-    "en": "Viśākhā",
-    "ru": "Вишакха"
-   },
-   "thereIn": {
-    "en": "Pastimes of Rādhā and Kṛṣṇa",
-    "ru": "Радха Кришна Лила"
-   },
-   "other": {
-    "en": "What else is said",
-    "ru": "Что сказано ещё"
-   }
-  }
- },
- {
-  "id": "word",
-  "block": "pl-chapter",
-  "chapter": {
-   "en": "The Lord’s word",
-   "ru": "Слово Господа"
-  },
-  "title": {
-   "en": "What the Lord said of him",
-   "ru": "Что Господь сказал о нём"
-  },
-  "cites": [
-   "a134",
-   "an7"
-  ]
- },
- {
-  "id": "works",
-  "block": "pl-chapter",
-  "chapter": {
-   "en": "Works",
-   "ru": "Труды"
-  },
-  "title": {
-   "en": "Jagannātha-vallabha-nāṭaka",
-   "ru": "«Джаганнатха-валлабха-натака»"
+   "en": "Among the heroes of Gaurāṅga Līlā",
+   "ru": "Среди героев Гауранга Лилы"
   },
   "text": {
-   "en": "His play. Gaurāṅga Mahāprabhu listened to passages from it day and night in the company of Śrīla Svarūpa Dāmodara Gosvāmī and Śrīla Rāmānanda Rāya himself.",
-   "ru": "Его пьеса. Отрывки из неё Гауранга Махапрабху слушал днём и ночью в обществе Шрилы Сварупы Дамодары Госвами и самого Шрилы Рамананды Рая."
+   "en": "In Mahābhāva Dhāma he stands among the companions of Gaurāṅga Mahāprabhu, beside Śrīla Svarūpa Dāmodara Gosvāmī.",
+   "ru": "В Махабхава Дхаме он стоит среди спутников Гауранги Махапрабху, рядом со Шрилой Сварупой Дамодарой Госвами."
   },
-  "cite": "m277",
-  "cites": [
-   "a134nat"
-  ]
- },
- {
-  "id": "day",
-  "block": "pl-day",
-  "chapter": {
-   "en": "Holy day",
-   "ru": "Святой день"
-  },
-  "title": {
-   "en": "Day of disappearance",
-   "ru": "День ухода"
-  },
+  "media": "card",
   "own": {
+   "tab": {
+    "en": "In the Dhāma",
+    "ru": "В Дхаме"
+   },
+   "href": "/companions",
+   "dayLabel": {
+    "en": "Day of disappearance",
+    "ru": "День ухода"
+   },
    "date": {
     "en": "May 25, 2027",
     "ru": "25 мая 2027 года"
@@ -570,30 +645,6 @@
    "note": {
     "en": "The date is for Māyāpur; in other places it may differ by a day. The calendars keep no day of his appearance.",
     "ru": "Дата дана для Маяпура; в других местах она может отличаться на день. Дня явления календари не называют."
-   }
-  }
- },
- {
-  "id": "dhama",
-  "block": "pl-dhama",
-  "chapter": {
-   "en": "In Mahābhāva Dhāma",
-   "ru": "В Махабхава Дхаме"
-  },
-  "title": {
-   "en": "Among the heroes of Gaurāṅga Līlā",
-   "ru": "Среди героев Гауранга Лилы"
-  },
-  "media": "card",
-  "text": {
-   "en": "In Mahābhāva Dhāma he stands among the companions of Gaurāṅga Mahāprabhu, beside Śrīla Svarūpa Dāmodara Gosvāmī.",
-   "ru": "В Махабхава Дхаме он стоит среди спутников Гауранги Махапрабху, рядом со Шрилой Сварупой Дамодарой Госвами."
-  },
-  "own": {
-   "href": "/companions",
-   "go": {
-    "en": "All personalities of Mahābhāva Dhāma",
-    "ru": "Все личности Махабхава Дхамы"
    }
   }
  }
