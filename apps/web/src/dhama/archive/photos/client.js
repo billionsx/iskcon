@@ -15,9 +15,24 @@ function wirePhotos() {
   if(visible>old)grid.insertAdjacentHTML("beforeend",filtered.slice(old,visible).map((p,i)=>card(p,old+i)).join(""));
   updateTail();
  }
+ const norm=s=>s.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/[‐‑‒–—−_-]/g," ").trim().replace(/\s+/g," ");
+ function matchesPhoto(p,raw,u){
+  const q=norm(raw);if(!q)return true;
+  const fields=[p.id,p.year,p.place,u.place,p.author,p.author==="Visakha"?"Вишакха":"",p.place==="New York"?"Нью‑Йорк":""].map(norm);
+  const id=Number(p.id.slice(5)),year=p.year;
+  // Preserve explicit shorter archive prefix semantics. Full codes are exact.
+  const terms=q.split(" ");
+  for(let i=0;i<terms.length;i++){
+   const t=terms[i];
+   if(t==="ct14"&&/^\d{1,6}$/.test(terms[i+1]||"")){
+    const n=terms[++i];if(!(n.length<3?p.id.slice(5).startsWith(n):Number(n)===id))return false;
+   }else if(/^\d{1,6}$/.test(t)){if(t!==year&&Number(t)!==id)return false;}
+   else if(!fields.some(s=>s.includes(t)))return false;
+  }
+  return true;
+ }
  function apply() {
-  const q=form.elements.q.value.trim().toLowerCase().replace(/[‑–]/g,"-");
-  filtered=photos.filter(p=>!q||[p.id,p.year,p.place,u.place.replace(/[‑–]/g,"-"),p.author].some(s=>s.toLowerCase().includes(q)));
+  filtered=photos.filter(p=>matchesPhoto(p,form.elements.q.value,u));
   count.textContent=filtered.length?filtered.length+" "+u.result:u.empty;
   reset.hidden=!form.elements.q.value;
   grid.replaceChildren();append(visible);
