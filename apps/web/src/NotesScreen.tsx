@@ -163,12 +163,15 @@ export default function NotesScreen({ onBack, onNavigate, initial }: { onBack: (
   const notes = useNotes();
   const [q, setQ] = useState("");
   const lastNonce = useRef<number>(-1);
-  const screenRef = useRef<HTMLDivElement>(null), newRef = useRef<HTMLButtonElement>(null);
+  const screenRef = useRef<HTMLDivElement>(null), newRef = useRef<HTMLButtonElement>(null), searchRef = useRef<HTMLInputElement>(null);
   const pendingFocus = useRef<{ deleted: string; next: string | null } | null>(null);
   const remove = (n: Note) => {
     const rows = Array.from(screenRef.current?.querySelectorAll<HTMLElement>("[data-note-row]") ?? []);
     const i = rows.findIndex((el) => el.dataset.noteRow === n.id);
-    pendingFocus.current = { deleted: n.id, next: (rows[i + 1] ?? rows[i - 1])?.dataset.noteRow ?? null };
+    const active = document.activeElement;
+    if (!active || active === document.body || rows[i]?.parentElement?.contains(active)) {
+      pendingFocus.current = { deleted: n.id, next: (i < 0 ? null : (rows[i + 1] ?? rows[i - 1])?.dataset.noteRow) ?? null };
+    }
     deleteNote(n.id);
   };
   useLayoutEffect(() => {
@@ -176,7 +179,7 @@ export default function NotesScreen({ onBack, onNavigate, initial }: { onBack: (
     if (!pending || notes.some((n) => n.id === pending.deleted)) return;
     pendingFocus.current = null;
     const rows = Array.from(screenRef.current?.querySelectorAll<HTMLElement>("[data-note-row]") ?? []);
-    const target = rows.find((el) => el.dataset.noteRow === pending.next) ?? rows[0] ?? newRef.current;
+    const target = rows.find((el) => el.dataset.noteRow === pending.next) ?? rows[0] ?? searchRef.current ?? newRef.current;
     target?.focus();
   }, [notes]);
   const reduce = useMemo(() => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches, []);
@@ -219,7 +222,7 @@ export default function NotesScreen({ onBack, onNavigate, initial }: { onBack: (
         <div style={{ flex: 1, overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch" }}>
           <div style={{ padding: "12px 16px 8px" }}>
             {/* ЗКН-Д019 — строка поиска = эталон App Store (ui/ios.tsx) */}
-            <SearchField value={q} onChange={setQ} placeholder={tx("Поиск в заметках")} onClear={() => setQ("")} />
+            <SearchField inputRef={(el) => { searchRef.current = el; }} value={q} onChange={setQ} placeholder={tx("Поиск в заметках")} onClear={() => setQ("")} />
           </div>
 
           <div style={{ padding: "4px 16px calc(96px + env(safe-area-inset-bottom,0px))" }}>
