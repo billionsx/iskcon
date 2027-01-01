@@ -142,3 +142,11 @@ blockquote footer { margin-top: 24px; color: var(--d-ink-2); font-size: var(--t-
 #who .steps dd { overflow-wrap: anywhere; }
 #who { max-height: calc(100% - env(safe-area-inset-top, 0px)); overflow-y: auto; }
 .w span { flex: 0 1 auto; }
+
+/* Preserve the measured compact sheet. Only an overflowing card gets a persistent close row. */
+#who-close { display: contents; }
+#who.long-card #who-close { position: sticky; top: 0; z-index: 2; display: flex; justify-content: flex-end; padding: calc(var(--sp-4) + 2px); background: var(--d-card); }
+#who.long-card #who-close .x { position: relative; top: auto; right: auto; }
+#who.long-card #who-in { padding-top: 0; }
+#who.long-card h2 { padding-right: 0; }
+#who.long-card { scroll-padding-block: var(--sp-20) var(--sp-2); }
