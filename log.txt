@@ -1,0 +1,6 @@
+  окно place-puri: 194…706 из 900
+
+══ /ru/gaurakishora-das-babaji 1440 · экранов 21.9 · находок 2 · 36 с
+  левых линий на экране: 2: 2
+    130: b-gk-words > h3 ¦ 770: b-gk-words > h3 ×1 | экраны 17
+    230: b-pl-wave > h2, b-pl-wave > li ¦ 770: b-gk-words > h3 ×1 | экраны 18
