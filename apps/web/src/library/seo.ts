@@ -163,7 +163,11 @@ export async function fillLibrary(path: string, origin: string, store: Store): P
     const heading = [kick || (chapter === head ? "" : chapter), head].filter(Boolean).join(": ");
     // Прозаические главы могут открываться одним и тем же абзацем.
     // Их отличают название книги, часть и место в оглавлении, как у глав со стихами.
-    const label = !ch.verses?.length && kick && chapter !== head && !kick.includes(chapter) ? chapter + ": " + heading : heading;
+    const mark = /^\d+$/.test(chapter) ? new RegExp(`^(?:(?:Chapter|Глава|Text|Текст)\\s+)?${chapter}(?=$|[\\s.,:;–—-])`, "iu") : null;
+    // Номер из оглавления должен оставаться в начале и при одинаковой рубрике.
+    // Если глава уже названа номером, не повторяем его: ставим это название первым.
+    const label = !mark ? heading : (mark.test(kick.trim())
+      ? [kick, head] : mark.test(head.trim()) ? [head, kick] : [chapter, kick, head]).filter(Boolean).join(": ");
     const description = passageDescription([`${scope}, ${label}`, intro || ch.verses?.[0]?.translation].filter(Boolean).join(". "));
     return { title: `${head}. ${[title, kick].filter(Boolean).join(", ")}`, description, files: [...files, `${folder}l/${encodeURIComponent(cid(c))}.json`], ld: { "@context": "https://schema.org", ...ldCh }, hint: { way: [...way, [head, same]], twins: await twins() }, html: `<h1>${esc(head)}</h1><p>${esc([title, kick].filter(Boolean).join(", "))}. ${esc(who)}</p>${body}${nav(by(list[i - 1]), by(list[i + 1]))}` };
   }
