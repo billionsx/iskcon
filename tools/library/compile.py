@@ -209,7 +209,7 @@ def cc_ru_structure(chapters, groups, expected=CC_RU_EXPECTED):
             last = 0
             for x in c["v"]:
                 m = re.fullmatch(r"(\d+)(?:-(\d+))?", x["n"])
-                if not m or int(m[1]) != last + 1 or int(m[2] or m[1]) < int(m[1]):
+                if not m or int(m[1]) != last + 1 or (m[2] is not None and int(m[2]) <= int(m[1])):
                     errs.append(f"{c['id']}.{x['n']}: разрыв или повтор номера")
                 if m: last = int(m[2] or m[1])
                 if not any(b[0] == "r" and len(b) == 2 and bare(b[1]).strip() for b in x["b"]):
@@ -409,3 +409,4 @@ def main(a):
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
+
