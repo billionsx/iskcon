@@ -55,7 +55,12 @@ export function libraryAt(path: string): { page?: LibPage; move?: string } | nul
   if (!b || !READY[lang][b.id]) return { move: b && READY[other][b.id] ? `${base(other)}/${slug}` : base(lang) };
   const at = (l: Lang) => (READY[l][b.id] ? `${base(l)}/${rest}` : base(l));
   const deep = rest !== slug, own = !READY[lang][b.id].in && !!placeAt(path);   // главу и стих открываем там, где текст на языке страницы
-  return make(!deep || own, `${b.title[lang]}. ${SITE[lang]}`, b.about[lang], `/share/books/${lang}-${b.id}.jpg`, at("en"), at("ru"), (["en", "ru"] as const).filter((l) => READY[l][b.id]));
+  // Без оглавления из хранилища одинаковая аннотация не должна стать описанием трёх разных книг.
+  const lectures = side === SIDES[0] && b.about.en === "From his lectures.";
+  const description = !lectures ? b.about[lang] : lang === "ru"
+    ? `«${b.title.ru}». По лекциям Шрилы Прабхупады.`
+    : `${b.title.en}. Based on lectures by Śrīla Prabhupāda.`;
+  return make(!deep || own, `${b.title[lang]}. ${SITE[lang]}`, description, `/share/books/${lang}-${b.id}.jpg`, at("en"), at("ru"), (["en", "ru"] as const).filter((l) => READY[l][b.id]));
 }
 
 /** Полки и открытые книги: тег языка → адрес. Для карты сайта. */
