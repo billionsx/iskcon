@@ -1,0 +1,43 @@
+https://mahabhava.com/ru · webkit 390x844 сеть без ограничений
+{"первый экран в странице":334,"приложение встало":334,"живая страница":1919,"есть что прокручивать":1919,"первый экран убран":2310,"меню в странице":2512,"меню видно":2522,"nav":{"ttfb":276,"dcl":568,"load":577},"прокрутка работает":2190,"загрузок страницы":2,"с начала, мс":5292}
+запросов 48, всего 3.15 МБ
+   315 →    406 мс     79 КБ script /assets/index-BGdwbqFR.js
+   317 →    398 мс     59 КБ script /assets/react-vendor-D7IcJDl8.js
+   320 →    530 мс     21 КБ script /assets/styles-DrPfdRxR.js
+   321 →    355 мс      7 КБ stylesheet /assets/styles-CyiNjzpE.css
+   321 →    375 мс     32 КБ stylesheet /assets/ContentDetailPage-DpmLr3yX.css
+   321 →    386 мс      2 КБ stylesheet /assets/standard-Cb_31GKk.css
+   321 →    388 мс      6 КБ stylesheet /assets/menu-97_0AbIW.css
+   321 →    406 мс     75 КБ script /assets/pdf-DabD_fQg.js
+   321 →    533 мс    446 КБ image /media/t1280/chronicle/anudasa-857.webp
+   353 →   1391 мс     72 КБ fetch /api/content/detail?slug=mahabhava
+   354 →    404 мс     10 КБ script /assets/menu.client-MOG3m-HS.js
+   354 →    412 мс      6 КБ script /assets/Skt-B379gh7D.js
+   354 →    524 мс    150 КБ script /assets/ContentDetailPage-CwV4NH0Y.js
+   354 →    529 мс      0 КБ script /assets/voice-APRb7VMK.js
+   652 →    940 мс      0 КБ fetch /api/auth/me
+  1455 →   2209 мс    510 КБ image /media/chronicle/anudasa-857.jpg
+  1779 →   2222 мс     91 КБ font /assets/GentiumBookPlus-Italic.sub-BdcGvksp.woff2
+  1933 →   2357 мс     13 КБ image /who/s/jahnava.webp
+  1933 →   2365 мс     13 КБ image /who/s/madhavendra.webp
+  1934 →   2365 мс     13 КБ image /who/s/yamuna.webp
+  1936 →   2359 мс     13 КБ image /who/s/svarupa.webp
+  1936 →   2359 мс     12 КБ image /who/s/baladeva.webp
+  1937 →   2359 мс     11 КБ image /who/s/ramananda.webp
+  1937 →   2359 мс      9 КБ image /who/s/bhakti-tirtha.webp
+  1937 →   2359 мс     68 КБ image /media/t640/guests/anudasa-984-poster.jpg
+  1937 →   2359 мс     11 КБ image /who/s/sacinandana.webp
+  1937 →   2365 мс     80 КБ image /media/t640/guests/anudasa-560-poster.jpg
+  1937 →   2365 мс     13 КБ image /who/s/raghunatha-dasa.webp
+  1937 →   2365 мс    178 КБ image /media/t640/guests/anudasa-926-poster.jpg
+  2579 →   3082 мс    356 КБ image /assets/flora-Sb_-_6NB.webp
+  2579 →   3084 мс     63 КБ image /assets/champa-DdejLNr-.webp
+  3084 →   3166 мс      5 КБ script /assets/BooksHub-CI0D4yiR.js
+  3084 →   3167 мс      6 КБ script /assets/AcharyaScreen-rorCFe7U.js
+  3084 →   3171 мс      0 КБ script /assets/bookCatalog-BlMw5V5m.js
+  3085 →   3169 мс      3 КБ script /assets/BookHeroCard-Bz26lEYw.js
+  3085 →   3172 мс      3 КБ script /assets/PracticeHub-De7F6AhZ.js
+  3085 →   3172 мс      9 КБ script /assets/AccountScreen-DRQGtba1.js
+  3085 →   3172 мс      2 КБ script /assets/reading-CJ09202p.js
+  3085 →   3172 мс      1 КБ script /assets/bookSearch-CAvZX7uw.js
+  4503 →   4691 мс    505 КБ fetch /assets/creeper-B4M0uv0m.webp
