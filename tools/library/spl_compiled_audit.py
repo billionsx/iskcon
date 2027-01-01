@@ -9,6 +9,7 @@ import html
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 from collections import Counter, defaultdict
 
@@ -31,6 +32,52 @@ def plain(s):
 def norm(s):
     s = re.sub(r"^\s*\d+\.\s+","",plain(s))
     return " ".join(s.split()).casefold()
+
+def tokens(s):
+    # Same normalization as compile.py's token_plain(bare(s)).
+    s = plain(s).lower().replace("ё", "е").replace("й", "\u0001")
+    s = "".join(c for c in unicodedata.normalize("NFD",s) if not unicodedata.combining(c)).replace("\u0001","й")
+    return {w for w in re.findall(r"[^\W_]+",s) if len(w)>1}
+
+def audit_index(files, order, errors):
+    index=files.get("x",{})
+    starts=index.get("starts",[])
+    if not isinstance(starts,list) or not starts or any(not isinstance(s,str) or not s for s in starts) or starts!=sorted(set(starts)):
+        errors["index_starts"].append("x")
+        return
+    expected=defaultdict(list)
+    for i,k in enumerate(order):
+        f=files.get("l/"+k)
+        if not isinstance(f,dict): continue
+        blocks=f.get("blocks")
+        if not isinstance(blocks,list) or any(not isinstance(b,list) or len(b)!=2 or b[0] not in KINDS or not isinstance(b[1],str) for b in blocks):
+            continue
+        words=set()
+        for _,s in blocks: words.update(tokens(s))
+        for w in words: expected[w].append(i)
+    seen=set(); mismatches=0
+    for i,start in enumerate(starts):
+        name=f"x/{i}"
+        shard=files.get(name)
+        if not isinstance(shard,dict) or not shard:
+            errors["index_shard_shape"].append(name)
+            continue
+        if min(shard)!=start or any(w<start or (i+1<len(starts) and w>=starts[i+1]) for w in shard):
+            errors["index_shard_boundary"].append(name)
+        for w,ids in shard.items():
+            if w in seen:
+                errors["index_duplicate_word"].append(name)
+            seen.add(w)
+            if not isinstance(ids,list) or not ids or any(type(n) is not int for n in ids) or ids[0]<0 or any(n<=0 for n in ids[1:]) or sum(ids)>=len(order):
+                errors["index_posting_shape"].append(name)
+                continue
+            want=expected.get(w,[])
+            if ids != ([want[0]]+[b-a for a,b in zip(want,want[1:])] if want else []):
+                mismatches+=1
+    # Only counts/file keys in reports; never vocabulary or book content.
+    if mismatches: errors["index_posting_mismatch"].append(str(mismatches))
+    misses=len(set(expected)-seen)
+    if misses: errors["index_missing_words"].append(str(misses))
 
 def revision(files):
     # Exactly compile.py's revision algorithm, not a hash of directory names.
@@ -112,12 +159,11 @@ def audit(root, entry, expected_manifest=None):
     starts=index.get("starts",[])
     if units!=["@"+k for k in order] or len(units)!=len(set(units)):
         errors["index_units"].append("x")
-    if not isinstance(starts,list) or not starts or len(starts)!=len(set(starts)):
-        errors["index_starts"].append("x")
-    else:
+    if isinstance(starts,list):
         shards={k for k in files if k.startswith("x/")}
         if shards!={f"x/{i}" for i in range(len(starts))}:
             errors["index_shards"].append("x")
+    audit_index(files,order,errors)
     wanted={"toc","x"}|{"l/"+k for k in lkeys}|{k for k in files if k.startswith("x/")}
     errors["unexpected_compiled_file"]+=sorted(set(files)-wanted)
     return {"rev":rev,"compiledManifestSha256":fingerprint,"compiledTocSha256":hashes.get("toc.json"),
