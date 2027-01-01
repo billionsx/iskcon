@@ -468,11 +468,11 @@ a.pl-nm { color: inherit; text-decoration: underline; text-decoration-color: cur
 
 /* места: имя места открывает окно с картами и связями */
 a.pl-place { cursor: pointer; }
-.pl-sheet { position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; margin: 0; padding: var(--sp-6) var(--side) calc(var(--sp-6) + env(safe-area-inset-bottom)); border: 0; border-radius: 28px 28px 0 0; background: var(--ground-2); color: var(--ink); text-align: left; max-height: 86svh; overflow-y: auto; }
+.pl-sheet { position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; margin: 0; padding: var(--sp-6) var(--side) calc(var(--sp-6) + env(safe-area-inset-bottom)); border: 0; border-radius: 28px 28px 0 0; background: var(--ground-2); color: var(--ink); text-align: left; max-height: 86svh; overflow-y: auto; overflow-x: hidden; }
 .pl-sheet[open] { animation: pl-sheet-in .45s var(--soft) both; }
 .pl-sheet::backdrop { background: rgba(0, 0, 0, .6); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 @keyframes pl-sheet-in { from { transform: translate3d(0, 40px, 0); opacity: 0; } to { transform: none; opacity: 1; } }
-.pl-sheet h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); margin-top: var(--sp-kicker); padding-right: var(--sp-12); text-wrap: balance; }
+.pl-sheet h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); overflow-wrap: break-word; margin-top: var(--sp-kicker); padding-right: var(--sp-12); text-wrap: balance; }
 .pl-sheet .pl-kick { padding-right: var(--sp-12); }
 .pl-sheet .pl-eye { margin-top: var(--sp-6); color: var(--ink-2); }
 .pl-x { position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, .16); }
