@@ -13,7 +13,7 @@ function authorWords(text: string, l: Lang): string {
   if (l !== "ru" && l !== "en") return esc(text);
   const tokens = text.match(/\S+|\s+/gu) ?? [];
   const small = (s: string) => l === "ru" && /^[«“(\[]*(?:[А-Яа-яЁё]|на|по|из|от|до|за|не|для|при|над|под|без|Е\.[СМ]\.)$/iu.test(s);
-  const hyphenated = (s: string) => /[\p{L}\p{M}\d][-\u2011][\p{L}\p{M}\d]/u.test(s) && s.length <= 16;
+  const hyphenated = (s: string) => /[\p{L}\p{M}\d][-\u2011][\p{L}\p{M}\d]/u.test(s) && s.length <= 24;
   const keep = (s: string) => `<span class="dasa-word-unit">${esc(s)}</span>`;
   let out = "";
   for (let i = 0; i < tokens.length; i++) {
