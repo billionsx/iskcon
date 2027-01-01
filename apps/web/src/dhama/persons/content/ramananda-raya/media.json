@@ -52,5 +52,35 @@
    "en": "Sunrise over the waves on the sea shore at Purī",
    "ru": "Восход над волнами на берегу моря в Пури"
   }
+ },
+ "plate-mad3-p23": {
+  "kind": "image",
+  "w": 1440,
+  "h": 1080,
+  "whole": true,
+  "alt": {
+   "en": "Painting: Gaurāṅga Mahāprabhu embraces Śrīla Rāmānanda Rāya on the bank of the Godāvarī; brāhmaṇas and musicians stand behind",
+   "ru": "Картина: Гауранга Махапрабху обнимает Шрилу Рамананду Рая на берегу Годавари; позади брахманы и музыканты"
+  }
+ },
+ "plate-mad3-p31": {
+  "kind": "image",
+  "w": 1440,
+  "h": 1908,
+  "whole": true,
+  "alt": {
+   "en": "Painting: Śrīla Rāmānanda Rāya, seated, sees Gaurāṅga Mahāprabhu in golden light between Kṛṣṇa and Śrīmatī Rādhārāṇī",
+   "ru": "Картина: Шрила Рамананда Рай сидя видит Гаурангу Махапрабху в золотом сиянии между Кришной и Шримати Радхарани"
+  }
+ },
+ "plate-ant5-p31": {
+  "kind": "image",
+  "w": 1440,
+  "h": 1910,
+  "whole": true,
+  "alt": {
+   "en": "Painting: Gaurāṅga Mahāprabhu in separation holds two companions; above them Kṛṣṇa leaves on a chariot",
+   "ru": "Картина: Гауранга Махапрабху в разлуке держится за двух спутников; над ними Кришна уезжает на колеснице"
+  }
  }
 }

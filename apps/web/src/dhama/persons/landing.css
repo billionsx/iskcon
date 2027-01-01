@@ -531,3 +531,8 @@ a.pl-ed-go { display: inline-flex; align-items: center; min-height: 44px; paddin
 .pl-ed { margin-top: var(--g-text); border-top: 1px solid var(--line); }
 .pl-ed > div { display: grid; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .pl-sheet .pl-note { margin-top: var(--g-text); }
+
+/* картина из книги: целиком, без обрезки и без движения */
+.pl-lilas .pl-lila-pic.pl-plate > div { aspect-ratio: auto; border-radius: 12px; max-width: 820px; }
+.pl-plate picture { height: auto; margin: 0; transform: none; }
+.pl-plate img { height: auto; object-fit: contain; }
