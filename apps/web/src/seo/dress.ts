@@ -86,11 +86,17 @@ function graph(path: string, s: Seen, way0?: Hint["way"]): Ld {
 export function dress(look: HTMLRewriter, path: string, hint: Hint): void {
   type Handler = Parameters<HTMLRewriter["on"]>[1];
   const seen: Seen = { title: "", about: "", image: "" }, twins = hint.twins ?? twinsOf(path), first = twins.en ?? Object.values(twins)[0], drop: Handler = { element(el) { el.remove(); } };
+  // Сохраняем редакторское описание обложки на RU/EN странице книги.
+  const keepImageAlt = path === "/s-class" || path === "/ru/s-class";
+  let imageAltKept = false;
   const { t } = split(path), ogs = Object.keys(twins).map((x) => ALL_LANGS.map(tongueOf).find((y) => y.tag === x)!.og), take = (k: keyof Seen): Handler => ({ element(el) { seen[k] ||= un(el.getAttribute("content") ?? ""); } });
   if (path === "/") for (const name of checks) look.on(`meta[name="${name}"]`, drop);
   look.on("head > title", { text(x: { text: string }) { seen.title += x.text; } })
     .on('meta[name="description"]', take("about")).on('meta[property="og:image"]', take("image"))
-    .on('link[rel="canonical"]', drop).on("link[hreflang]", drop).on('meta[property^="og:locale"]', drop).on('meta[property^="og:image:"]', drop)
+    .on('link[rel="canonical"]', drop).on("link[hreflang]", drop).on('meta[property^="og:locale"]', drop).on('meta[property^="og:image:"]', { element(el) {
+      if (keepImageAlt && !imageAltKept && el.getAttribute("property") === "og:image:alt" && el.getAttribute("content")?.trim()) { imageAltKept = true; return; }
+      el.remove();
+    } })
     .on("head", { element(el) { el.onEndTag((end) => {
       seen.title = un(seen.title).trim();
       const langs = Object.entries(twins).length > 1 ? [...Object.entries(twins), ["x-default", first]] : [];
@@ -101,7 +107,7 @@ export function dress(look: HTMLRewriter, path: string, hint: Hint): void {
         `<meta property="og:locale" content="${t.og}">`, ...ogs.filter((x) => x !== t.og).map((x) => `<meta property="og:locale:alternate" content="${x}">`),
         /* снимки превью всех открытых страниц одного размера: persona/share, share/, книга */
         ...(/\/share[-/.]/.test(seen.image) ? [`<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`] : []),
-        `<meta property="og:image:alt" content="${esc(short(seen.title))}">`,
+        ...(!imageAltKept ? [`<meta property="og:image:alt" content="${esc(short(seen.title))}">`] : []),
         ldTag(graph(path, seen, hint.way)),
       ].join(""), { html: true });
     }); } });

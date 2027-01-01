@@ -34,6 +34,7 @@ import type { SVGProps, ReactNode, CSSProperties } from "react";
 import type { BookData } from "./books";
 import { resolveVerseRef } from "./bookVerseRef";
 import { readingFetch } from "./library/readerCache";
+import { resolveVerseNavigation } from "./library/verseNavigation";
 // ЗКН-Н092: адрес книги/главы/стиха строит ОДИН модуль (см. bookPath.ts).
 // Ручная сборка пути здесь запрещена гейтом — она и была корнем «стих открывает книгу».
 import { bookPath, chapterPath, versePath, verseSeg as verseSegOf, isHierBook, pathReachesVerse, parseBookPath } from "./bookPath";
@@ -65,6 +66,7 @@ import { ReportSheet } from "./ReportSheet";
 import { SectionSubTabs } from "./SectionSubTabs";
 import { url } from "./routes";
 import { subscribeNav } from "./nav";
+import { shareLibraryLink } from "./library/shareLink";
 
 /* ───────── palette (fixed: white · graphite · gold) ───────── */
 const PAPER = "var(--rd-paper, #ffffff)";
@@ -1753,6 +1755,7 @@ function ChapterPage({ activeLayer = true, chapterBar, darkLibrary = false, Head
   const shareChapter = async () => {
     const label = dots(chNo(chapter.number), chapter.title_ru);
     const shareUrl = url(favHref);
+    if (LIB) { await shareLibraryLink({ title: `${label} · ${bookTitle}`, text: `${label} — ${bookTitle}`, url: shareUrl }, moreRef.current?.querySelector("button") ?? null, flash); return; }
     try {
       if (typeof navigator !== "undefined" && (navigator as Navigator).share) {
         await (navigator as Navigator).share({ title: `${label} · ${bookTitle}`, text: `${label} — ${bookTitle}`, url: shareUrl });
@@ -2377,6 +2380,7 @@ function ProseChapterPage({ activeLayer = true, chapterBar, Heading = "h1", spli
 
   const shareChapter = async () => {
     const shareUrl = url(chapterPath(work, { divisionId: chapter.id, number: chapter.number }));
+    if (LIB) { await shareLibraryLink({ title: `${chapter.title_ru} · ${bookTitle}`, text: `${chapter.title_ru} — ${bookTitle}`, url: shareUrl }, moreRef.current?.querySelector("button") ?? null, flash); return; }
     try {
       if (typeof navigator !== "undefined" && (navigator as Navigator).share) {
         await (navigator as Navigator).share({ title: `${chapter.title_ru} · ${bookTitle}`, text: `${chapter.title_ru} — ${bookTitle}`, url: shareUrl });
@@ -2473,7 +2477,7 @@ function ProseChapterPage({ activeLayer = true, chapterBar, Heading = "h1", spli
 }
 
 
-function VerseReader({ verseBar, semanticHeading = false, splitReader = false, navigationFocus, onConsumeNavigationFocus, refStr, bookTitle, work = "bg", chapters, hierOrder, hierWeights, hierDivByCh, onNavigate, onClose, onToChapter, flash, onMenuAction, onQr }: { verseBar?: HTMLDivElement; semanticHeading?: boolean; splitReader?: boolean; navigationFocus?: number | null; onConsumeNavigationFocus?: () => void; refStr: string; bookTitle: string; work?: string; chapters: ChapterRow[] | null; hierOrder?: string[] | null; hierWeights?: number[] | null; hierDivByCh?: Record<string, { num: string; title: string; slug: string }> | null; onNavigate: (ref: string) => void; onClose: () => void; onToChapter: () => void; flash: (m: string) => void; onMenuAction: (label: string) => void; onQr: (url: string, data: QrData) => void }) {
+function VerseReader({ navigationPending = false, verseBar, semanticHeading = false, splitReader = false, navigationFocus, onConsumeNavigationFocus, refStr, bookTitle, work = "bg", chapters, hierOrder, hierWeights, hierDivByCh, onNavigate, onClose, onToChapter, flash, onMenuAction, onQr }: { navigationPending?: boolean; verseBar?: HTMLDivElement; semanticHeading?: boolean; splitReader?: boolean; navigationFocus?: number | null; onConsumeNavigationFocus?: () => void; refStr: string; bookTitle: string; work?: string; chapters: ChapterRow[] | null; hierOrder?: string[] | null; hierWeights?: number[] | null; hierDivByCh?: Record<string, { num: string; title: string; slug: string }> | null; onNavigate: (ref: string) => void; onClose: () => void; onToChapter: () => void; flash: (m: string) => void; onMenuAction: (label: string) => void; onQr: (url: string, data: QrData) => void }) {
   const [data, setData] = useState<VerseDetail | null>(null);
   const [error, setError] = useState(false);
   const [vMenu, setVMenu] = useState(false);
@@ -2629,6 +2633,7 @@ function VerseReader({ verseBar, semanticHeading = false, splitReader = false, n
   const shareVerse = async () => {
     const label = data?.label ?? refStr;
     const url = verseUrl;
+    if (LIB) { await shareLibraryLink({ title: `${label} · ${bookTitle}`, text: `${label} — ${bookTitle}`, url }, vMoreRef.current?.querySelector("button") ?? null, flash); return; }
     try {
       if (typeof navigator !== "undefined" && (navigator as Navigator).share) {
         await (navigator as Navigator).share({ title: `${label} · ${bookTitle}`, text: `${label} — ${bookTitle}`, url });
@@ -2641,7 +2646,7 @@ function VerseReader({ verseBar, semanticHeading = false, splitReader = false, n
 
   const VerseTitle = semanticHeading ? "h1" : "div";
   const nextBar = (
-    <nav className={LIB ? "rd-next" : undefined} style={LIB ? undefined : { flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 10px calc(8px + env(safe-area-inset-bottom))", background: PAPER, borderTop: `0.5px solid ${LINE}` }}>
+    <nav className={LIB ? "rd-next" : undefined} aria-busy={LIB && navigationPending ? true : undefined} style={LIB ? undefined : { flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 10px calc(8px + env(safe-area-inset-bottom))", background: PAPER, borderTop: `0.5px solid ${LINE}` }}>
         <NavAction arrow="prev" disabled={!data?.prev} onClick={() => data?.prev && onNavigate(data.prev)}>{tx("Назад#глава")}</NavAction>
         <NavAction onClick={onToChapter}>{tx("К главе")}</NavAction>
         <NavAction arrow="next" disabled={!data?.next} onClick={() => data?.next && onNavigate(data.next)}>{tx("Вперёд#глава")}</NavAction>
@@ -2940,6 +2945,14 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
     if (scroll) scroll.scrollTop += row.getBoundingClientRect().top - scroll.getBoundingClientRect().top - top;
   };
   const readerNavigationFocus = useRef<number | null>(null);
+  const verseNavigationRequest = useRef<AbortController | null>(null);
+  const [verseNavigationPending, setVerseNavigationPending] = useState(false);
+  const cancelVerseNavigation = () => {
+    if (!verseNavigationRequest.current) return;
+    verseNavigationRequest.current.abort(); verseNavigationRequest.current = null;
+    setVerseNavigationPending(false);
+  };
+  useEffect(() => () => { verseNavigationRequest.current?.abort(); verseNavigationRequest.current = null; }, []);
   useLayoutEffect(() => {
     const wasOpen = readerWasOpen.current;
     readerWasOpen.current = readerOpen;
@@ -3274,6 +3287,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
   // URL/QR, под нами нет записи приложения) спускаемся на уровень вручную через replace.
   const goBack = () => {
     if (typeof window === "undefined") return;
+    if (LIB) cancelVerseNavigation();
     if (canGoBack()) { window.history.back(); return; }
     const base = bookPath(book.work);
     // ЗКН-Н092: спуск на уровень главы — общий построитель (иерархия внутри него).
@@ -3289,6 +3303,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
   // (редкий случай межглавной навигации) — выводим её из ссылки стиха.
   const goToChapter = () => {
     if (!readerRef) return;
+    if (LIB) cancelVerseNavigation();
     setChapterScrollTo(readerRef); // проскроллить главу к этому стиху
     if (openChapter) {
       replaceUrl(chapterPath(book.work, { divisionId: openChapter.id, number: openChapter.number }));
@@ -3324,6 +3339,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
    * race-ятся, порядок не гарантирован. Владелец `popstate` — App; он разбирает
    * маршрут и ТОЛЬКО ПОТОМ оповещает подписчиков. Порядок детерминирован. */
   useEffect(() => subscribeNav((path) => {
+    if (LIB) cancelVerseNavigation();
     const base = bookPath(book.work);
     if (!path.startsWith(base)) return;
     if (book.prose && !LIB) return;       // прозовые книги не используют глубоких URL глав
@@ -3365,6 +3381,29 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
     setToast(msg);
     if (toastTimer.current) clearTimeout(toastTimer.current);
     toastTimer.current = setTimeout(() => setToast(null), 2200);
+  };
+
+  const navigateVerse = (ref: string) => {
+    const buttons = darkLibrary ? bookContentRef.current?.parentElement?.querySelectorAll<HTMLButtonElement>(".rd-verse > nav button, .rd-verse > [data-read-scroll] > nav button") : null;
+    const i = buttons ? Array.from(buttons).findIndex(b => b === document.activeElement) : -1;
+    if (!LIB) { if (darkLibrary) readerNavigationFocus.current = i >= 0 ? i : null; setReaderRef(ref); return; }
+    cancelVerseNavigation();
+    if (!chapterOrder || !readerRef) { flash(tx("Не удалось загрузить стих.")); return; }
+    const request = new AbortController(), origin = window.location.href;
+    verseNavigationRequest.current = request; setVerseNavigationPending(true);
+    const current = () => verseNavigationRequest.current === request && !request.signal.aborted && window.location.href === origin;
+    void resolveVerseNavigation(book.work, ref, chapterOrder, request.signal).then(target => {
+      if (!current()) return;
+      // Both state values are changed together; the existing single URL builder
+      // performs the canonical replace (verse-to-verse) using the new chapter.
+      verseNavigationRequest.current = null; setVerseNavigationPending(false);
+      readerNavigationFocus.current = i >= 0 ? i : null;
+      setChapterScrollTo(null); setOpenChapter(target.chapter); setReaderRef(target.ref);
+    }).catch(() => {
+      if (current()) flash(tx("Не удалось загрузить стих."));
+    }).finally(() => {
+      if (verseNavigationRequest.current === request) { verseNavigationRequest.current = null; setVerseNavigationPending(false); }
+    });
   };
 
   useEffect(() => {
@@ -3416,6 +3455,10 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
   const shareBook = async () => {
     const shareUrl = typeof window !== "undefined" ? window.location.href : url("/");
     const payload = { title: bookShareTitle(book), text: book.description, url: shareUrl };
+    if (LIB) {
+      const opener = Array.from(bookContentRef.current?.querySelectorAll<HTMLButtonElement>(".bk-hero button") ?? []).find(b => b.getAttribute("aria-label") === tx("Ещё")) ?? null;
+      await shareLibraryLink(payload, opener, flash); return;
+    }
     try {
       if (typeof navigator !== "undefined" && (navigator as Navigator).share) {
         await (navigator as Navigator).share(payload);
@@ -3484,7 +3527,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
         </div>
       </div>
 
-      <Toast msg={toast} />
+      <Toast msg={LIB && verseNavigationPending ? tx("Загрузка стиха…") : toast} />
       {bookPct > 0 && !pdfHidden && (LIB ? <LibraryPdfProgress title={bookPctTitle} pct={bookPct} onCancel={cancelPdf} onHide={hideLibraryPdf} origin={pdfOrigin.current} /> :
         <div style={{ position: "fixed", inset: 0, zIndex: 3000, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(0,0,0,0.45)" }}>
           <div style={{ position: "relative", width: 300, maxWidth: "calc(100% - 48px)", background: "#fff", borderRadius: 20, padding: "26px 22px 20px", boxShadow: "0 20px 60px rgba(0,0,0,0.35)", fontFamily: "var(--font-text)", textAlign: "center" }}>
@@ -3508,7 +3551,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
       {openChapter && (book.prose || openChapter.prose
         ? <ProseChapterPage activeLayer={!LIB || (!readerRef && goal.current !== "*")} chapterBar={darkLibrary && !readerRef ? verseBar : undefined} Heading={darkLibrary && readerRef ? "h2" : "h1"} splitReader={darkLibrary && readerOpen && !narrowReader} chapter={openChapter} chapters={chapterOrder} bookTitle={bookFullTitle(book)} work={book.work} onBack={goBack} onMenuAction={menuAction} onQr={openQr} flash={flash} onOpenChapter={setOpenChapter} onToContents={toContents} />
         : <ChapterPage activeLayer={!LIB || (!readerRef && goal.current !== "*")} chapterBar={darkLibrary && !readerRef ? verseBar : undefined} darkLibrary={darkLibrary} Heading={darkLibrary && readerRef ? "h2" : "h1"} splitReader={darkLibrary && readerOpen && !narrowReader} chapter={openChapter} chapters={chapters} hierOrder={hierOrder} hierWeights={hierWeights} divisionInfo={hierDivByCh && openChapter ? (hierDivByCh[openChapter.id] ?? null) : null} bookTitle={bookFullTitle(book)} work={book.work} hierarchical={!!book.hierarchical} onOpenVerse={(ref) => { if (darkLibrary) { readerReturnRef.current = ref; const rows = bookContentRef.current?.parentElement?.querySelectorAll<HTMLElement>(".rd-chapter [data-vref]"); readerReturnFocus.current = rows ? Array.from(rows).find((el) => el.dataset.vref === ref)?.querySelector<HTMLElement>("button") ?? null : null; const scroll = readerReturnFocus.current?.closest(".rd-chapter")?.querySelector<HTMLElement>(":scope > div"); readerReturnTop.current = !narrowReader && scroll && readerReturnFocus.current ? readerReturnFocus.current.getBoundingClientRect().top - scroll.getBoundingClientRect().top : null; } setReaderRef(ref); }} onBack={goBack} onMenuAction={menuAction} onQr={openQr} flash={flash} scrollToVerse={chapterScrollTo} onConsumeScroll={() => setChapterScrollTo(null)} prevChapter={prevChapter} nextChapter={nextChapter} onOpenChapter={setOpenChapter} onToContents={toContents} />)}
-      {readerRef && <VerseReader verseBar={verseBar} key={readerRef} semanticHeading={darkLibrary} splitReader={darkLibrary && !narrowReader} navigationFocus={darkLibrary ? readerNavigationFocus.current : null} onConsumeNavigationFocus={() => { readerNavigationFocus.current = null; }} refStr={readerRef} bookTitle={bookFullTitle(book)} work={book.work} chapters={chapters} hierOrder={hierOrder} hierWeights={hierWeights} hierDivByCh={hierDivByCh} onNavigate={(ref) => { if (darkLibrary) { const buttons = bookContentRef.current?.parentElement?.querySelectorAll<HTMLButtonElement>(".rd-verse > nav button, .rd-verse > [data-read-scroll] > nav button"); const i = buttons ? Array.from(buttons).findIndex((b) => b === document.activeElement) : -1; readerNavigationFocus.current = i >= 0 ? i : null; } setReaderRef(ref); }} onClose={goBack} onToChapter={goToChapter} flash={flash} onMenuAction={menuAction} onQr={openQr} />}
+      {readerRef && <VerseReader navigationPending={verseNavigationPending} verseBar={verseBar} key={readerRef} semanticHeading={darkLibrary} splitReader={darkLibrary && !narrowReader} navigationFocus={darkLibrary ? readerNavigationFocus.current : null} onConsumeNavigationFocus={() => { readerNavigationFocus.current = null; }} refStr={readerRef} bookTitle={bookFullTitle(book)} work={book.work} chapters={chapters} hierOrder={hierOrder} hierWeights={hierWeights} hierDivByCh={hierDivByCh} onNavigate={navigateVerse} onClose={goBack} onToChapter={goToChapter} flash={flash} onMenuAction={menuAction} onQr={openQr} />}
       {bookPrint && (
         <div ref={bookPrintRef} aria-hidden style={{ position: "fixed", left: -10000, top: 0, width: 760 }}>
           <BookPrint book={book} chapters={bookPrint.chapters} versesByCh={bookPrint.versesByCh} />
