@@ -172,6 +172,21 @@
     },
     {
      "label": {
+      "en": "Day of disappearance",
+      "ru": "День ухода"
+     },
+     "value": {
+      "en": "May 25, 2027",
+      "ru": "25 мая 2027 года"
+     },
+     "note": {
+      "en": "By the Māyāpur calendar",
+      "ru": "По календарю Маяпура"
+     },
+     "href": "#day"
+    },
+    {
+     "label": {
       "en": "With the Lord",
       "ru": "С Господом"
      },
@@ -179,7 +194,8 @@
       "en": "Friendly affection",
       "ru": "Дружеская привязанность"
      },
-     "cite": "m278"
+     "cite": "m278",
+     "wide": true
     },
     {
      "label": {

@@ -86,7 +86,9 @@ function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js
   const extra = (s: Scene) => (s.water ? ` data-water="${esc(JSON.stringify(Object.fromEntries(["wide", "tall"].map((k) => { const m = p.media[`${s.water}-${k}`]; return [k, { ...m.cam, map: `${c.base}/${s.water}-${k}.webp` }]; }))))}"` : "");
   /* меню одно на весь сайт: ../menu/ */
   const menu: Menu = { l: lang, here: h.slug, name: h.short[lang], title: h.name[lang], places: chapters.map((s) => ({ label: s.chapter![lang], href: `#${s.id}` })) };
-  const notes = `<h2>${t("sources")}</h2><ul>${[...new Set(cites.map((k) => line(p.sources[k].ref)))].map((x) => `<li>${x}</li>`).join("")}</ul>${books.map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.notes).map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.media).some((m) => m.drawn) ? `<p>${t("drawn")}</p>` : ""}`;
+  /* на лендинге с лентой глав длинный список источников открывается по нажатию, счёт виден сразу */
+  const refs = [...new Set(cites.map((k) => line(p.sources[k].ref)))], fold = story.some((x) => x.block === "pl-tabs");
+  const notes = `${fold ? `<details class="pl-src"><summary><h2>${t("sources")} · ${refs.length}</h2></summary>` : `<h2>${t("sources")}</h2>`}<ul>${refs.map((x) => `<li>${x}</li>`).join("")}</ul>${fold ? "</details>" : ""}${books.map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.notes).map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.media).some((m) => m.drawn) ? `<p>${t("drawn")}</p>` : ""}`;
   return `<!doctype html>
 <html lang="${LANGS[lang].tag}">
 <head>
