@@ -1,0 +1,26 @@
+
+══ /ru/jagannatha-das-babaji 1440 · экранов 15.9 · находок 0 · 31 с
+
+══ /jagannatha-das-babaji 1440 · экранов 16.1 · находок 0 · 27 с
+  окно place-puri: 193…707 из 900
+
+══ /ru/praudha-maya 1440 · экранов 35.8 · находок 0 · 58 с
+  окно place-puri: 193…707 из 900
+
+══ /praudha-maya 1440 · экранов 35.7 · находок 0 · 58 с
+  окно place-puri: 193…707 из 900
+  окно ed-tlc: 139…761 из 900
+
+══ /ru/ramananda-ray 1440 · экранов 43.5 · находок 2 · 63 с
+  знак в начале строки: 1
+    b-pl-read > P ×1 | В течение следующих двух лет Шри Чайтанья Махапрабху пытался пойти во Вриндаван / , однако из‑за уловок Рамана
+  главных заголовков: 1
+    0 ×1 | Шрила Рамананда Рай. Махабхава Дхама
+  окно place-puri: 193…707 из 900
+  окно ed-tlc: 139…761 из 900
+
+══ /ramananda-ray 1440 · экранов 42.8 · находок 2 · 61 с
+  знак в начале строки: 1
+    b-pl-read > P ×1 | Once the Lord mistook the forest on the bank of the river Godāvarī to be Vṛndāvana / . In that place He happen
+  главных заголовков: 1
+    0 ×1 | Śrīla Rāmānanda Rāya. Mahābhāva Dhāma
