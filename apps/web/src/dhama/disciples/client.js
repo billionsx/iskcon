@@ -66,12 +66,18 @@
   const place=()=>{let h="";try{h=decodeURIComponent(location.hash.slice(1));}catch(e){}const m=/^m?(19\d{2})(?:-\d\d)?$/.exec(h);return m?["y",m[1]]:h==="undated"?["y",""]:/^p-?\d+$/.test(h)?["p",h.slice(1)]:["y",null];};
   const month=()=>{const h=location.hash.slice(1),e=h[0]==="m"&&document.getElementById(h);if(e)e.scrollIntoView({behavior:"instant"});};
   ready.then(async()=>{const [m,v]=place(), n=stageAt(); if(n||v!==null||m!=="y")await show(m,v??makeView(D,n).DEFAULT,true,true,n);month();if(history.state?.card!==undefined&&V.data[history.state.card])open(history.state.card);});
+  const closeForHistory = () => who.open ? new Promise(resolve => { who.addEventListener("close",resolve,{once:true});hide(); }) : Promise.resolve();
   addEventListener("popstate",async()=>{await ready;const state=history.state||{},[m,v0]=place(),n=stageAt(),v=v0??makeView(D,n).DEFAULT;
-    if(state.card!==undefined){if(!who.open&&V.data[state.card])open(state.card);return;}
-    if(who.open){hide();return;}
+    const changed=m!==mode||v!==now||n!==selected, closing=who.open;
+    if(closing)await closeForHistory();
+    if(state.card!==undefined){
+      if(changed)await show(m,v,false,true,n);
+      if(V.data[state.card])open(state.card);return;
+    }
+    if(changed)await show(m,v,state.y===undefined,true,n);
     if(q.value!==(state.q||"")){q.value=state.q||"";await ask();}
-    if(m===mode&&v===now&&n===selected)return;
-    const y=state.y;await show(m,v,y===undefined,true,n);if(y===undefined){month();return;}
+    if(!changed&&!closing)return;
+    const y=state.y;if(y===undefined){if(changed)month();return;}
     const to=()=>window.scrollTo({top:y,behavior:"instant"});const restore=()=>{if(state.focus){try{const el=document.querySelector(state.focus);if(el&&el.getClientRects().length)el.focus({preventScroll:true});}catch(e){}}};restore();to();requestAnimationFrame(()=>requestAnimationFrame(()=>{to();restore();}));
   });
 
