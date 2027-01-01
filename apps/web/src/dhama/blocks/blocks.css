@@ -1,15 +1,15 @@
 /* ════════════════════════════════════════════════════════════════════════════
    БЛОКИ apple.com. Мерки сняты из живых стилей 29.12.2026: docs/dhama/apple-com.md. Разметка — blocks.tsx.
-   Фон всех разделов один, чистый чёрный: слово владельца 30.12.2026 «Мешает серый раздел». Графит только у карточек: rgb(29, 29, 31), серое rgb(134, 134, 139), ссылка rgb(41, 151, 255). Размеры букв — только из ../standard.css.
+   Фон всех разделов один, чистый чёрный: слово владельца 30.12.2026 «Мешает серый раздел». Графит только у карточек: rgb(29, 29, 31), серое rgb(134, 134, 139), выделения и ссылки-действия золотые, --accent. Размеры букв — только из ../standard.css.
    ════════════════════════════════════════════════════════════════════════════ */
 .mds {
   --s-page: rgb(0, 0, 0); --s-1: rgb(0, 0, 0); --s-2: rgb(0, 0, 0); --s-card: rgb(29, 29, 31); --s-well: rgb(29, 29, 31); --s-disc: rgb(51, 51, 54); --s-line: rgb(66, 66, 69);
-  --s-ink: rgb(245, 245, 247); --s-ink-2: rgb(134, 134, 139); --s-rgb: 245, 245, 247; --s-blue: rgb(41, 151, 255); --s-new: rgb(255, 121, 27); --s-pick: rgb(245, 245, 247); --s-pick-ink: rgb(0, 0, 0); --s-shade: transparent;
+  --s-ink: rgb(245, 245, 247); --s-ink-2: rgb(134, 134, 139); --s-rgb: 245, 245, 247; --s-pick: rgb(245, 245, 247); --s-pick-ink: rgb(0, 0, 0); --s-shade: transparent;
 }
-.mds.mds.mds .ab { position: relative; padding: var(--section) 0; --ab-blue: rgb(41, 151, 255); --ab-disc: rgba(66, 66, 69, 0.72); --ab-mark: rgb(245, 245, 247); --ab-new: rgb(255, 121, 27); --ab-edge: max(var(--gutter), calc((100vw - var(--column)) / 2)); color: var(--ink); font-family: var(--font-text); }
+.mds.mds.mds .ab { position: relative; padding: var(--section) 0; --ab-disc: rgba(66, 66, 69, 0.72); --ab-mark: rgb(245, 245, 247); --ab-edge: max(var(--gutter), calc((100vw - var(--column)) / 2)); color: var(--ink); font-family: var(--font-text); }
 .mds.mds.mds .ab[data-tone] {
   --ink: var(--s-ink); --ink-2: var(--s-ink-2); --ink-3: var(--s-ink-2); --mds-ink: var(--s-ink); --mds-ink-2: var(--s-ink-2); --mds-ink-3: var(--s-ink-2); --mds-card: var(--s-card); --mds-line: var(--s-line);
-  --mds-soft: var(--s-ink); --mds-mute: var(--s-ink-2); --mds-gold-a: var(--s-ink-2); --mds-gold-b: var(--s-ink); --ab-blue: var(--s-blue); --ab-disc: var(--s-disc); --ab-mark: var(--s-ink); --ab-new: var(--s-new);
+  --mds-soft: var(--s-ink); --mds-mute: var(--s-ink-2); --mds-gold-a: var(--s-ink-2); --mds-gold-b: var(--s-ink); --ab-disc: var(--s-disc); --ab-mark: var(--s-ink);
 }
 /* раздел отделяют воздух и заголовок, а не краска: поле между соседями одно, а не два */
 .mds.mds.mds .ab-white { background: var(--s-1); } .mds.mds.mds .ab-grey { background: var(--s-2); } .mds.mds.mds .ab-black { background: rgb(0, 0, 0); }
@@ -23,9 +23,9 @@
 .mds.mds.mds .ab[data-tone] .mds-dim { color: var(--s-ink-2); } .mds.mds.mds .ab[data-tone] .mds-dim em { color: var(--s-ink); } .mds.mds.mds .ab[data-tone] .mds-src small { color: var(--s-ink-2); } .mds.mds.mds .ab:where(:not(.ab-tone)) .mds-src { margin: 0; gap: 8px; } .mds.mds.mds .ab .mds-src i { color: var(--ink-2); }
 
 /* кнопки: 44, поля 21, слова 17/20; вторая с тонким контуром */
-.mds.mds.mds .ab .ab-btn { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 21px; border: 1px solid rgb(0, 113, 227); border-radius: 980px; cursor: pointer; background: rgb(0, 113, 227); color: rgb(255, 255, 255); font-family: var(--font-text); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 400; text-decoration: none; white-space: nowrap; transition: background-color 0.1s linear, color 0.1s linear; }
-.mds.mds.mds .ab .ab-btn.line { border-color: var(--ab-blue); background: none; color: var(--ab-blue); }
-@media (hover: hover) { .mds.mds.mds .ab .ab-btn:hover { background: rgb(0, 118, 223); } .mds.mds.mds .ab .ab-btn.line:hover { border-color: rgb(0, 113, 227); background: rgb(0, 113, 227); color: rgb(255, 255, 255); } }
+.mds.mds.mds .ab .ab-btn { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 21px; border: 1px solid var(--accent); border-radius: 980px; cursor: pointer; background: var(--accent); color: var(--on-accent); font-family: var(--font-text); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 400; text-decoration: none; white-space: nowrap; transition: background-color 0.1s linear, color 0.1s linear; }
+.mds.mds.mds .ab .ab-btn.line { border-color: var(--accent); background: none; color: var(--accent); }
+@media (hover: hover) { .mds.mds.mds .ab .ab-btn:hover { background: var(--accent-hot); } .mds.mds.mds .ab .ab-btn.line:hover { border-color: var(--accent); background: var(--accent); color: var(--on-accent); } }
 
 /* ряд карточек: край по сетке, просвет 20, стрелки 36 справа под рядом */
 .mds.mds.mds .ab .ab-row { display: flex; gap: 20px; margin-top: 40px; padding: 6px var(--ab-edge) 10px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: var(--ab-edge); scrollbar-width: none; } .mds.mds.mds .ab .ab-row::-webkit-scrollbar { display: none; } .mds.mds.mds .ab .ab-row > li { flex: none; scroll-snap-align: start; }
@@ -58,7 +58,7 @@
 
 /* 3. ряд моделей */
 .mds.mds.mds .ab-trio li { display: flex; flex-direction: column; align-items: flex-start; width: min(78vw, 300px); } .mds.mds.mds .ab-trio .pic { width: 100%; margin-bottom: 24px; border-radius: var(--radius); overflow: hidden; aspect-ratio: 407 / 460; background: var(--s-well); transform: translateZ(0); } .mds.mds.mds .ab-trio .pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
-.mds.mds.mds .ab .ab-new { font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); font-weight: 600; color: var(--ab-new); }
+.mds.mds.mds .ab .ab-new { font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); font-weight: 600; color: var(--accent); }
 .mds.mds.mds .ab-trio .pic { position: relative; } .mds.mds.mds .ab-trio .pic.dim::before { content: ""; position: absolute; z-index: 1; inset: 0; background: radial-gradient(ellipse 74% 78% at 49% 40%, rgba(0, 0, 0, 0) 34%, rgba(0, 0, 0, 0.34) 62%, rgba(0, 0, 0, 0.62) 100%); }
 .mds.mds.mds .ab-trio h3 { margin: 2px 0; font-family: var(--font-display); font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; color: var(--ink); text-wrap: balance; } .mds.mds.mds .ab-trio .ab-new { margin-bottom: 6px; } .mds.mds.mds .ab-trio :is(.ab-new, cite) { text-wrap: balance; }
 .mds.mds.mds .ab-trio small { font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); text-wrap: balance; } .mds.mds.mds .ab-trio p { margin-top: 12px; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink); text-wrap: pretty; } .mds.mds.mds .ab-trio .ab-over { margin: 0 0 10px; font-size: var(--t-eyebrow); line-height: var(--l-eyebrow); letter-spacing: var(--k-eyebrow); color: var(--ink-2); } .mds.mds.mds .ab-trio cite { margin-top: 12px; font-style: normal; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); }
@@ -67,7 +67,7 @@
   .mds.mds.mds .ab-trio h3 { font-size: var(--t-name); line-height: var(--l-name); letter-spacing: var(--k-name); overflow-wrap: break-word; } .mds.mds.mds .ab-trio :is(p, small) { font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); } .mds.mds.mds .ab-trio p { margin-top: 8px; } }
 
 /* ссылка на страницу вайшнава стоит под словами, а нажать можно на весь портрет («Поставь ссылки», владелец, 29.12.2026) */
-.mds.mds.mds .ab-trio li { position: relative; } .mds.mds.mds .ab-trio .ab-link { display: inline-flex; align-items: center; gap: 2px; margin-top: 12px; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ab-blue); text-decoration: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); } .mds.mds.mds .ab-trio .ab-link::after { content: ""; position: absolute; z-index: 2; inset: 0; }
+.mds.mds.mds .ab-trio li { position: relative; } .mds.mds.mds .ab-trio .ab-link { display: inline-flex; align-items: center; gap: 2px; margin-top: 12px; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--accent); text-decoration: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); } .mds.mds.mds .ab-trio .ab-link::after { content: ""; position: absolute; z-index: 2; inset: 0; }
 @media (min-width: 1069px) { .mds.mds.mds .ab-trio .ab-link { font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); } } @media (hover: hover) { .mds.mds.mds .ab-trio li:hover .ab-link { text-decoration: underline; } }
 /* слово с промежутками между буквами: слово владельца 29.12.2026, «G A M E C H A N G E R S» */
 .mds.mds.mds .ab-trio .ab-over.wide { font-size: var(--t-wide); line-height: var(--l-wide); letter-spacing: var(--k-wide); font-weight: 400; color: var(--mds-gold, var(--ink-2)); }
@@ -79,7 +79,7 @@
 @media (min-width: 735px) { .mds.mds.mds .ab-quotes li { width: clamp(300px, calc(56px + var(--n) * 2.5px), 380px); } .mds.mds.mds .ab-quotes li:has(blockquote:not(.short)) { width: clamp(340px, calc(56px + var(--n) * 2.4px), 640px); } .mds.mds.mds .ab-quotes li:has(blockquote.tiny) { width: 384px; } .mds.mds.mds .ab-quotes .ab-card blockquote.tiny { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
 @media (min-width: 1069px) { .mds.mds.mds .ab-quotes li { width: clamp(380px, calc(64px + var(--n) * 3.4px), 460px); } .mds.mds.mds .ab-quotes li:has(blockquote.tiny) { width: 468px; } .mds.mds.mds .ab-quotes li:has(blockquote:not(.short)) { width: clamp(360px, calc(64px + var(--n) * 2.1px), 760px); } .mds.mds.mds .ab-quotes .ab-card { padding: 32px 32px 28px; } }
 
-.mds.mds.mds .ab .ab-more-link { align-self: flex-start; margin-top: 12px; padding: 0; border: none; background: none; cursor: pointer; font-family: var(--font-text); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ab-blue); } .mds.mds.mds .ab .ab-more-link:hover { text-decoration: underline; }
+.mds.mds.mds .ab .ab-more-link { align-self: flex-start; margin-top: 12px; padding: 0; border: none; background: none; cursor: pointer; font-family: var(--font-text); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--accent); } .mds.mds.mds .ab .ab-more-link:hover { text-decoration: underline; }
 
 /* 5. крупная фраза посередине; 11. фраза, по которой проходит свет; 12. обращение */
 .mds.mds.mds .ab :is(.ab-in) > h2 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; }
@@ -123,7 +123,7 @@
 .mds.mds.mds .ab .mds-cast { --edge: var(--ab-edge); } .mds.mds.mds .ab .mds-cast li span { color: var(--s-ink-2); } .mds.mds.mds .ab .mds-cast .mds-arrow { display: grid; width: 36px; height: 36px; background: var(--s-disc); color: var(--s-ink-2); } .mds.mds.mds .ab .mds-cast-ways { gap: 18px; }
 
 /* 10. баннер в две половины */
-.mds.mds.mds .ab-banner figure { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius); background: var(--s-well); } .mds.mds.mds .ab-banner figure > div { padding: 40px 28px; } .mds.mds.mds .ab-banner blockquote { font-family: var(--font-display); font-size: var(--t-tile2); line-height: var(--l-tile2); letter-spacing: var(--k-tile2); font-weight: 600; color: var(--ink); text-wrap: balance; } .mds.mds.mds .ab-banner figcaption { display: grid; justify-items: start; gap: 4px; margin-top: 24px; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); } .mds.mds.mds .ab-banner b { font-weight: 600; } .mds.mds.mds .ab-banner figcaption span { color: var(--ink-2); text-wrap: balance; } .mds.mds.mds .ab-banner a { display: inline-flex; align-items: center; gap: 2px; margin-top: 8px; color: var(--ab-blue); text-decoration: none; } .mds.mds.mds .ab-banner a:hover { text-decoration: underline; } .mds.mds.mds .ab-banner figure > img { display: block; width: 100%; height: auto; }
+.mds.mds.mds .ab-banner figure { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius); background: var(--s-well); } .mds.mds.mds .ab-banner figure > div { padding: 40px 28px; } .mds.mds.mds .ab-banner blockquote { font-family: var(--font-display); font-size: var(--t-tile2); line-height: var(--l-tile2); letter-spacing: var(--k-tile2); font-weight: 600; color: var(--ink); text-wrap: balance; } .mds.mds.mds .ab-banner figcaption { display: grid; justify-items: start; gap: 4px; margin-top: 24px; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); } .mds.mds.mds .ab-banner b { font-weight: 600; } .mds.mds.mds .ab-banner figcaption span { color: var(--ink-2); text-wrap: balance; } .mds.mds.mds .ab-banner a { display: inline-flex; align-items: center; gap: 2px; margin-top: 8px; color: var(--accent); text-decoration: none; } .mds.mds.mds .ab-banner a:hover { text-decoration: underline; } .mds.mds.mds .ab-banner figure > img { display: block; width: 100%; height: auto; }
 @media (min-width: 735px) { .mds.mds.mds .ab-banner figure { flex-direction: row; align-items: stretch; } .mds.mds.mds .ab-banner figure > div { flex: 1; display: grid; align-content: center; padding: 40px clamp(32px, 6vw, 88px); } .mds.mds.mds .ab-banner figure > img { flex: none; width: 360px; height: 480px; object-fit: cover; } } @media (min-width: 735px) and (max-width: 1068px) { .mds.mds.mds .ab-banner figure > img { width: 300px; height: 400px; } }
 
 /* 13. лента */
@@ -139,7 +139,7 @@
 
 /* 16. карточки внизу (../beyond.tsx) и кнопка входа в часть */
 .mds.mds.mds .mds-beyond.ab { padding: var(--section) 0; } .mds.mds.mds .mds-beyond.ab li i { background: var(--s-disc); color: var(--s-ink-2); } .mds.mds.mds .mds-beyond.ab .mds-beyond-ways button { background: var(--s-disc); color: var(--s-ink-2); } .mds.mds.mds .mds-beyond.ab li a { background: var(--s-well); } .mds.mds.mds .mds-beyond.ab ul { padding-bottom: 14px; }
-.mds.mds.mds .mds-enter a { min-height: 44px; padding: 0 21px; border-radius: 980px; background: rgb(0, 113, 227); color: rgb(255, 255, 255); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); transition: background-color 0.1s linear; } @media (hover: hover) { .mds.mds.mds .mds-enter a:hover { background: rgb(0, 118, 223); } }
+.mds.mds.mds .mds-enter a { min-height: 44px; padding: 0 21px; border-radius: 980px; background: var(--accent); color: var(--on-accent); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); transition: background-color 0.1s linear; } @media (hover: hover) { .mds.mds.mds .mds-enter a:hover { background: var(--accent-hot); } }
 .mds.mds.mds .mds-enter:not(.ab) { padding-bottom: 80px; } .mds.mds.mds .mds-enter:not(.ab):has(+ .ab-black) { padding-bottom: 0; }
 .mds.mds.mds .mds-enter.ab { padding: 0 var(--gutter) var(--section); } .mds.mds.mds .ab:has(+ .mds-enter.ab) { padding-bottom: 56px; }
 
@@ -152,7 +152,7 @@
 @media (min-width: 735px) { .mds.mds.mds .ab-tone .mds-mile { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 40px; } }
 .mds.mds.mds .ab-tone .mds-words span { color: rgba(var(--s-rgb), clamp(0.5, calc(var(--p, 0) * (var(--n) + 6) - var(--i)), 1)); }
 .mds.mds.mds .ab-tone .mds-text { max-width: 44em; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink); text-wrap: pretty; }
-.mds.mds.mds .ab-tone .mds-aside-go a:first-child, .mds.mds.mds .ab-tone .mds-more:not(.mds-more-quiet) { background: rgb(0, 113, 227); color: rgb(255, 255, 255); } .mds.mds.mds .ab-tone .mds-aside-go a + a { color: var(--ab-blue); }
+.mds.mds.mds .ab-tone .mds-aside-go a:first-child, .mds.mds.mds .ab-tone .mds-more:not(.mds-more-quiet) { background: var(--accent); color: var(--on-accent); } .mds.mds.mds .ab-tone .mds-aside-go a + a { color: var(--accent); }
 
 /* ── 17. Стихи на разделе с тоном: на iPhone ряд карточек виден карточками; один стих идёт широкой карточкой, рядом с ним нет пустоты ── */
 .mds.mds.mds .ab-tone.ab-white .mds-proof-grid.many { --mds-card: var(--s-well); }
