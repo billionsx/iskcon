@@ -10,6 +10,7 @@ import en from "./en.json";
 import ru from "./ru.json";
 import { LANG, SHELF, baseOf, offBase, type Lang } from "../i18n";
 import { BOOKS, WORK_TO_SLUG, SLUG_TO_WORK, AUDIO_WORKS, type BookData } from "../books";
+import { verseSeg } from "../bookPath";
 
 export interface Facts { id: string; slug: string; group: string; title: Record<Lang, string>; year?: Record<Lang, string>; about: Record<Lang, string>; edition?: Record<Lang, string>; note?: Record<Lang, string>; /** Чей труд: ключ AUTHORS. */ by?: string; /** Обложка: снимок во всю карточку, а не переплёт. */ photo?: number; publisher?: Record<Lang, string> }
 export interface Ready { rev: string; words: number; verses: number; chapters: number; parts?: number; prose?: number; soon?: number; /** Язык самого текста, если он не язык страницы: подлинник, которому перевода нет. */ in?: Tongue }
@@ -26,6 +27,47 @@ export const libId = (work: string): string => LIB_OF[work] ?? work;
 export const facts = (work: string): Facts | undefined => FACTS.find((f) => f.id === libId(work));
 export const ready = (work: string, lang: Lang = LANG): Ready | undefined => READY[lang][libId(work)];
 export const jacketOf = (id: string, lang: Lang = LANG): string => `/media/library/covers/${READY[lang][id] ? lang : "en"}/${id}.jpg`;
+
+/** Сохранённое место в книге, которой на языке экрана нет. Адрес не меняем. */
+export interface OtherEdition { title: string; lang: Lang; href: string | null; id: string; tail: string[] }
+export function otherEdition(path: string): OtherEdition | null {
+  const clean = offBase(path).split(/[?#]/, 1)[0].replace(/\/+$/, ""), [slug, ...tail] = clean.slice(1).split("/");
+  const f = FACTS.find((x) => x.slug === slug);
+  if (!f || READY[LANG][f.id]) return null;
+  const lang = LANG === "en" ? "ru" : "en", r = READY[lang][f.id];
+  return { title: f.title[LANG], lang, href: r && !r.in && tail.length <= 3 && tail.every(Boolean) ? baseOf(lang) + clean : null, id: f.id, tail };
+}
+
+/** Кроме полки, проверяем файл именно того места: оглавление → глава → стих.
+ * Адрес сохраняется исходный; не достраиваем его догадкой и не подменяем главу книгой. */
+export async function otherEditionReady(edition: OtherEdition, signal: AbortSignal): Promise<boolean> {
+  const r = READY[edition.lang][edition.id];
+  if (!edition.href || !r || r.in) return false;
+  const at = `/media/library/app/${edition.id}/${edition.lang}/${r.rev}/`;
+  const get = async <T,>(name: string): Promise<T | null> => {
+    const res = await fetch(at + name + ".json", { signal });
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error(String(res.status));
+    return res.json() as Promise<T>;
+  };
+  type Row = { id: string; number: string; prose?: number };
+  const toc = await get<{ chapters?: Row[]; divisions?: { chapters: Row[] }[] }>("toc");
+  if (!toc) return false;
+  const rows = toc.chapters ?? toc.divisions?.flatMap((d) => d.chapters) ?? [];
+  if (!rows.length) return false;
+  const tail = edition.tail;
+  if (!tail.length) return true;
+  const n = toc.divisions ? 2 : 1, id = (c: Row) => c.id.split(".").slice(1).join(".");
+  const row = rows.find((c) => (toc.divisions ? id(c).split(".").slice(0, 2).join("/") : String(c.number)) === tail.slice(0, n).join("/"));
+  if (!row || tail.length < n || tail.length > n + 1) return false;
+  const chapter = await get<{ id: string; verses?: { ref: string }[]; blocks?: unknown[] }>("l/" + encodeURIComponent(id(row)));
+  if (!chapter || chapter.id !== row.id) return false;
+  if (tail.length === n) return !!(chapter.verses?.length || chapter.blocks?.length);
+  const match = chapter.verses?.find((v) => verseSeg(v.ref) === tail[n]);
+  if (!match) return false;
+  const verse = await get<{ ref: string; division: string }>("v/" + encodeURIComponent(match.ref));
+  return !!verse && verse.ref === match.ref && verse.division === row.id;
+}
 
 /** Книги, открытые на этом языке, в порядке каталога. */
 export const shelf = (): { group: (typeof GROUPS)[number]; works: string[] }[] =>
