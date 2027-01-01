@@ -52,5 +52,36 @@
     "ru": "«Шрила Прабхупада-лиламрита» · том 1 · глава 4"
    }
   }
+ },
+ "bhaktivinoda": {
+  "appearance": {
+   "event": "Srila Bhaktivinoda Thakura -- Appearance",
+   "tithi": null,
+   "source": {
+    "en": "Autobiography Svalikhita-jīvanī · sections 2 and 4",
+    "ru": "Автобиография «Свалкхита-дживани» · абзацы 2 и 4"
+   }
+  },
+  "disappearance": {
+   "event": "Srila Bhaktivinoda Thakura -- Disappearance",
+   "tithi": null,
+   "source": null
+  }
+ },
+ "gaurakishora-dasa-babaji": {
+  "appearance": null,
+  "disappearance": {
+   "event": "Srila Gaura Kisora Dasa Babaji -- Disappearance",
+   "tithi": null,
+   "source": null
+  }
+ },
+ "jagannatha-dasa-babaji": {
+  "appearance": null,
+  "disappearance": {
+   "event": "Srila Jagannatha Dasa Babaji -- Disappearance",
+   "tithi": null,
+   "source": null
+  }
  }
 }
