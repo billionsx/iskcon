@@ -2396,8 +2396,9 @@ function VerseReader({ refStr, bookTitle, work = "bg", chapters, hierOrder, hier
 
   useEffect(() => {
     let live = true;
+    const controller = new AbortController();
     setData(null); setError(false);
-    fetch(api(`/books/${work}/verses/${encodeURIComponent(refStr)}`))
+    fetch(api(`/books/${work}/verses/${encodeURIComponent(refStr)}`), { signal: controller.signal })
       .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
       .then((d) => {
         if (!live) return;
@@ -2424,7 +2425,7 @@ function VerseReader({ refStr, bookTitle, work = "bg", chapters, hierOrder, hier
         setVProg({ idx, total, weight, totalWeight });
       })
       .catch(() => { if (live) setError(true); });
-    return () => { live = false; };
+    return () => { live = false; controller.abort(); };
   }, [refStr]);
 
   // Прогресс по стиху: глубину скролла НЕ учитываем (это один стих, а не вся глава) —
