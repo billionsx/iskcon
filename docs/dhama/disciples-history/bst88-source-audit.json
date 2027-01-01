@@ -1,0 +1,1230 @@
+{
+  "schema": "bst-source-editorial-index-v1",
+  "stage": "research-not-public",
+  "baseline": "d51bcfa4309a078fcf2e5cd29e0e075ef515f37a",
+  "roster_blob": "22b00586cf77c84b4e6203b58709f2e524a3a9ed",
+  "anchors_blob": "f2fda2a20f0ebef11fb4106542b089a695438981",
+  "note": "Редакторская опись опубликованных источников. Не реестр событий, не разрешение на публикацию. contextual_named — контекст без доказательства ступени; direct_named — именное свидетельство, не обязательно первичный документ; reproduced_named — перепечатка; ambiguous/conflict/duplicate_candidate — не связывать автоматически; not_found — точное подтверждение не найдено в проверенных источниках. supplemental — иной источник, не считается заменой библиографического кода. Сведения и даты не переносились.",
+  "records": [
+    {
+      "id": "bst-rohini",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "D",
+        "T"
+      ],
+      "sources": [
+        {
+          "code": "T",
+          "level": "direct_named",
+          "url": "https://bbtirtha.org/EN/text/1516"
+        }
+      ]
+    },
+    {
+      "id": "bst-parvata",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "S",
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "S",
+          "level": "direct_named",
+          "url": "https://shyamdasbaba.com/associates2/srila-bhakti-swarup-parvat-goswami-maharaj/"
+        }
+      ]
+    },
+    {
+      "id": "bst-audulomi",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "M",
+        "G"
+      ],
+      "sources": [
+        {
+          "code": "M",
+          "level": "direct_named",
+          "url": "https://gaudiyamission.org/130th-advent-day-of-srimad-bhakti-kevala-audulomi-maharaj"
+        }
+      ]
+    },
+    {
+      "id": "bst-paramananda",
+      "status": "contextual_named",
+      "bibliographic_codes": [
+        "D"
+      ],
+      "sources": [
+        {
+          "code": "supplemental:G",
+          "level": "contextual_named",
+          "url": "https://srilagurudeva.org/srila-prabhupada/"
+        }
+      ]
+    },
+    {
+      "id": "bst-vilasa",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "P",
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "P",
+          "level": "direct_named",
+          "url": "https://www.prabhupadarays.com/srila-bhakti-vilas-tirtha-goswami-maharaj/"
+        }
+      ]
+    },
+    {
+      "id": "bst-keshava",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "K",
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "K",
+          "level": "direct_named",
+          "url": "https://www.purebhakti.com/resources/ebooks-magazines/bhakti-books/english/209-acarya-kesari-sri-srimad-bhakti-prajnana-kesava-gosvami-his-life-and-teachings/file"
+        }
+      ]
+    },
+    {
+      "id": "bst-haripada",
+      "status": "contextual_named",
+      "bibliographic_codes": [
+        "D",
+        "K"
+      ],
+      "sources": [
+        {
+          "code": "K",
+          "level": "contextual_named",
+          "url": "https://www.purebhakti.com/resources/ebooks-magazines/bhakti-books/english/209-acarya-kesari-sri-srimad-bhakti-prajnana-kesava-gosvami-his-life-and-teachings/file"
+        }
+      ]
+    },
+    {
+      "id": "bst-vasudeva",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "D",
+        "M"
+      ],
+      "sources": [
+        {
+          "code": "M",
+          "level": "direct_named",
+          "url": "https://gaudiyamission.org/guru-parampara"
+        },
+        {
+          "code": "supplemental:P",
+          "level": "direct_named",
+          "url": "https://www.prabhupadarays.com/srila-ananta-vasudeva-prabhu/"
+        }
+      ]
+    },
+    {
+      "id": "bst-yashoda",
+      "status": "not_found",
+      "bibliographic_codes": [
+        "D"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bst-narahari",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "D",
+        "K"
+      ],
+      "sources": [
+        {
+          "code": "K",
+          "level": "direct_named",
+          "url": "https://www.purebhakti.com/resources/ebooks-magazines/bhakti-books/english/209-acarya-kesari-sri-srimad-bhakti-prajnana-kesava-gosvami-his-life-and-teachings/file"
+        }
+      ]
+    },
+    {
+      "id": "bst-saranga",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "G",
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "V",
+          "level": "direct_named",
+          "url": "https://www.visuddhacaitanyavani.com/single-post/2017/06/27/Srila-Bhakti-Saranga-Gosvami-Maharaja"
+        }
+      ]
+    },
+    {
+      "id": "bst-babaji",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "V",
+        "C"
+      ],
+      "sources": [
+        {
+          "code": "C",
+          "level": "direct_named",
+          "url": "https://www.backtogodhead.in/akincana-krsnadasa-babaji-maharaja-passes-away-by-bhaktisiddhanta-dasa/"
+        }
+      ]
+    },
+    {
+      "id": "bst-sundarananda",
+      "status": "contextual_named",
+      "bibliographic_codes": [
+        "D"
+      ],
+      "sources": [
+        {
+          "code": "supplemental:G",
+          "level": "contextual_named",
+          "url": "https://srilagurudeva.org/srila-prabhupada/"
+        }
+      ]
+    },
+    {
+      "id": "bst-sharat",
+      "status": "not_found",
+      "bibliographic_codes": [
+        "D"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bst-puri",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "O",
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "O",
+          "level": "direct_named",
+          "url": "https://www.gopinathgaudiyamath.com/srila-bhakti-pramode-puri-goswami-thakur/"
+        }
+      ]
+    },
+    {
+      "id": "bst-siddhanti",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "G",
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "G",
+          "level": "direct_named",
+          "url": "https://srilagurudeva.org/sparshd-prabhupad/sri_rup_sidhanti/"
+        }
+      ]
+    },
+    {
+      "id": "bst-yayavara",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "G",
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "V",
+          "level": "direct_named",
+          "url": "https://www.visuddhacaitanyavani.com/single-post/2017/10/11/sri-srimad-bhakti-vicara-yayavara-gosvami-maharaja-part-1-of-2"
+        }
+      ]
+    },
+    {
+      "id": "bst-shrauti",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "G",
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "supplemental:S",
+          "level": "direct_named",
+          "url": "https://shyamdasbaba.com/associates2/srila-bhakti-bhudeva-srauti-gosvami-maharaja/"
+        }
+      ]
+    },
+    {
+      "id": "bst-bhaktisara",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "S",
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "V",
+          "level": "direct_named",
+          "url": "https://www.visuddhacaitanyavani.com/single-post/2017/05/22/sri-srimad-bhakti-saurabha-bhaktisara-gosvami-maharaja"
+        }
+      ]
+    },
+    {
+      "id": "bst-vaikuntha",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "V",
+        "D"
+      ],
+      "sources": [
+        {
+          "code": "V",
+          "level": "direct_named",
+          "url": "https://www.visuddhacaitanyavani.com/single-post/2017/12/31/sri-srimad-bhakti-kumuda-santa-gosvami-maharaja"
+        }
+      ]
+    },
+    {
+      "id": "bst-ratnamayi",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "V",
+          "level": "direct_named",
+          "url": "https://www.visuddhacaitanyavani.com/single-post/2017/12/31/sri-srimad-bhakti-kumuda-santa-gosvami-maharaja"
+        }
+      ]
+    },
+    {
+      "id": "bst-radhashyama",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "V",
+          "level": "direct_named",
+          "url": "https://www.visuddhacaitanyavani.com/single-post/2017/12/31/sri-srimad-bhakti-kumuda-santa-gosvami-maharaja"
+        }
+      ]
+    },
+    {
+      "id": "bst-radhavinoda",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "V",
+          "level": "direct_named",
+          "url": "https://www.visuddhacaitanyavani.com/single-post/2017/12/31/sri-srimad-bhakti-kumuda-santa-gosvami-maharaja"
+        }
+      ]
+    },
+    {
+      "id": "bst-nayanananda",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "S"
+      ],
+      "sources": [
+        {
+          "code": "S",
+          "level": "direct_named",
+          "url": "https://shyamdasbaba.com/associates2/srila-nayanananda-das-babaji-maharaj/"
+        }
+      ]
+    },
+    {
+      "id": "bst-vaikhanasa",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "G",
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "V",
+          "level": "direct_named",
+          "url": "https://www.visuddhacaitanyavani.com/single-post/2017/06/27/Sri-Srimad-BGVaikhanasaMhj-Viraha-Mahotsava"
+        }
+      ]
+    },
+    {
+      "id": "bst-santa",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "V",
+          "level": "direct_named",
+          "url": "https://www.visuddhacaitanyavani.com/single-post/2017/12/31/sri-srimad-bhakti-kumuda-santa-gosvami-maharaja"
+        }
+      ]
+    },
+    {
+      "id": "bst-sadananda",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "X",
+        "S"
+      ],
+      "sources": [
+        {
+          "code": "X",
+          "level": "direct_named",
+          "url": "https://sadananda.com/txt/en/text_downloads/other_text/en/touchstone-en.pdf#page=4"
+        }
+      ]
+    },
+    {
+      "id": "bst-ashrama",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "P",
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "P",
+          "level": "direct_named",
+          "url": "https://www.prabhupadarays.com/srila-bhakti-saudha-ashram-goswami-maharaj/"
+        }
+      ]
+    },
+    {
+      "id": "bst-bhagavata",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "P",
+        "M"
+      ],
+      "sources": [
+        {
+          "code": "P",
+          "level": "direct_named",
+          "url": "https://www.prabhupadarays.com/srila-bhakti-srirup-bhagavata-goswami-maharaj/"
+        }
+      ]
+    },
+    {
+      "id": "bst-madana",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "P",
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "P",
+          "level": "direct_named",
+          "url": "https://www.prabhupadarays.com/srila-madanmohan-dasadhikari-prabhu/"
+        }
+      ]
+    },
+    {
+      "id": "bst-vaibhava",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "P",
+        "I"
+      ],
+      "sources": [
+        {
+          "code": "I",
+          "level": "direct_named",
+          "url": "https://www.ikcm.org/bvpm-1"
+        }
+      ]
+    },
+    {
+      "id": "bst-tirtha",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "G",
+        "T",
+        "M"
+      ],
+      "sources": [
+        {
+          "code": "T",
+          "level": "direct_named",
+          "url": "https://bbtirtha.org/EN/text/1516"
+        }
+      ]
+    },
+    {
+      "id": "bst-bharati",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "G",
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "V",
+          "level": "direct_named",
+          "url": "https://www.visuddhacaitanyavani.com/single-post/2018/02/19/srimad-bhakti-viveka-bharati-gosvami"
+        }
+      ]
+    },
+    {
+      "id": "bst-vana",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "A",
+        "G"
+      ],
+      "sources": [
+        {
+          "code": "G",
+          "level": "direct_named",
+          "url": "https://srilagurudeva.org/srila-prabhupada/"
+        },
+        {
+          "code": "supplemental:V",
+          "level": "direct_named",
+          "url": "https://www.visuddhacaitanyavani.com/single-post/2017/05/19/sri-srimad-bhakti-hrdaya-vana-gosvami"
+        },
+        {
+          "code": "A",
+          "level": "reproduced_named",
+          "url": "https://swamibon.blogspot.com/p/life-sketch-of-swami-bon.html?m=0"
+        }
+      ]
+    },
+    {
+      "id": "bst-giri",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "G",
+        "P",
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "V",
+          "level": "direct_named",
+          "url": "https://www.visuddhacaitanyavani.com/_files/ugd/d98dba_bb0ddd720dbb4267b6bce6f6c2bda7de.pdf#page=25"
+        }
+      ]
+    },
+    {
+      "id": "bst-prakasha",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "D",
+        "S"
+      ],
+      "sources": [
+        {
+          "code": "S",
+          "level": "direct_named",
+          "url": "https://shyamdasbaba.com/associates2/sri-srimad-bhakti-prakasa-ara%E1%B9%87ya-gosvami-maharaja/"
+        }
+      ]
+    },
+    {
+      "id": "bst-turyashrami",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "P",
+        "G"
+      ],
+      "sources": [
+        {
+          "code": "P",
+          "level": "direct_named",
+          "url": "https://www.prabhupadarays.com/hdg-srila-bhakti-sambandha-turyashrami-goswami-maharaja/"
+        }
+      ]
+    },
+    {
+      "id": "bst-puri-sh",
+      "status": "ambiguous",
+      "bibliographic_codes": [
+        "G",
+        "Q"
+      ],
+      "sources": [
+        {
+          "code": "Q",
+          "level": "ambiguous",
+          "url": "https://bhaktinotes.org/harmonist/september-4-1934/round-the-gaudiya-maths/"
+        }
+      ]
+    },
+    {
+      "id": "bst-bodhayana",
+      "status": "contextual_named",
+      "bibliographic_codes": [
+        "G",
+        "Q"
+      ],
+      "sources": [
+        {
+          "code": "Q",
+          "level": "contextual_named",
+          "url": "https://bhaktinotes.org/harmonist/september-4-1934/round-the-gaudiya-maths/"
+        }
+      ]
+    },
+    {
+      "id": "bst-nemi",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "S",
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "S",
+          "level": "direct_named",
+          "url": "https://shyamdasbaba.com/associates2/srila-bhakti-vilas-gabhastinemi-goswami-maharaj/"
+        }
+      ]
+    },
+    {
+      "id": "bst-ashrama-v",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "G",
+        "S"
+      ],
+      "sources": [
+        {
+          "code": "G",
+          "level": "direct_named",
+          "url": "https://srilagurudeva.org/sparshd-prabhupad/srila_ashram_goswami_m/"
+        }
+      ]
+    },
+    {
+      "id": "bst-sambala",
+      "status": "not_found",
+      "bibliographic_codes": [
+        "G"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bst-yachaka",
+      "status": "not_found",
+      "bibliographic_codes": [
+        "G"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bst-paramahamsa",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "P",
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "V",
+          "level": "direct_named",
+          "url": "https://www.visuddhacaitanyavani.com/single-post/2017/06/21/sri-srimad-bhaktyaloka-paramhamsa-maharaja"
+        }
+      ]
+    },
+    {
+      "id": "bst-madhusudana",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "V",
+          "level": "direct_named",
+          "url": "https://www.visuddhacaitanyavani.com/single-post/2017/05/19/sri-srimad-bhakti-kamala-madhusudana-gosvami-maharaja"
+        }
+      ]
+    },
+    {
+      "id": "bst-shramana",
+      "status": "not_found",
+      "bibliographic_codes": [
+        "P"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bst-janardana",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "P",
+        "S"
+      ],
+      "sources": [
+        {
+          "code": "P",
+          "level": "direct_named",
+          "url": "https://www.prabhupadarays.com/srila-bhakti-jivan-janardan-goswami-maharaj/"
+        }
+      ]
+    },
+    {
+      "id": "bst-hrishikesha",
+      "status": "contextual_named",
+      "bibliographic_codes": [
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "V",
+          "level": "contextual_named",
+          "url": "https://www.visuddhacaitanyavani.com/single-post/2018/11/26/sri-srimad-bhakti-vikasa-hrsikesa-gosvami-maharaja"
+        }
+      ]
+    },
+    {
+      "id": "bst-shanta",
+      "status": "contextual_named",
+      "bibliographic_codes": [
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "V",
+          "level": "contextual_named",
+          "url": "https://www.visuddhacaitanyavani.com/_files/ugd/d98dba_bb0ddd720dbb4267b6bce6f6c2bda7de.pdf#page=96"
+        }
+      ]
+    },
+    {
+      "id": "bst-sagara",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "S"
+      ],
+      "sources": [
+        {
+          "code": "S",
+          "level": "direct_named",
+          "url": "https://shyamdasbaba.com/associates2/srila-bhakti-vijay-sagar-goswami-maharaj/"
+        }
+      ]
+    },
+    {
+      "id": "bst-bharati-v",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "V",
+          "level": "direct_named",
+          "url": "https://www.visuddhacaitanyavani.com/single-post/2018/03/30/srimad-bhakti-vilasa-bharati-gosvami-maharaja"
+        }
+      ]
+    },
+    {
+      "id": "bst-mayukha",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "V",
+        "P"
+      ],
+      "sources": [
+        {
+          "code": "V",
+          "level": "direct_named",
+          "url": "https://www.visuddhacaitanyavani.com/single-post/2017/12/13/srila-bhakti-mayukh-bhagavata-gosvami-maharaja"
+        }
+      ]
+    },
+    {
+      "id": "bst-satya",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "S",
+        "P"
+      ],
+      "sources": [
+        {
+          "code": "P",
+          "level": "direct_named",
+          "url": "https://www.prabhupadarays.com/srila-bhakti-sarvasva-satya-govinda-goswami-maharaj/"
+        }
+      ]
+    },
+    {
+      "id": "bst-paramarthi",
+      "status": "ambiguous",
+      "bibliographic_codes": [
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "V",
+          "level": "ambiguous",
+          "url": "https://www.visuddhacaitanyavani.com/_files/ugd/d98dba_bb0ddd720dbb4267b6bce6f6c2bda7de.pdf#page=167"
+        }
+      ]
+    },
+    {
+      "id": "bst-dandi",
+      "status": "not_found",
+      "bibliographic_codes": [
+        "V"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bst-vsagara",
+      "status": "conflict",
+      "bibliographic_codes": [
+        "R"
+      ],
+      "sources": [
+        {
+          "code": "R",
+          "level": "conflict",
+          "url": "https://gopinath108math.wordpress.com/wp-content/uploads/2010/12/our-family-the-gaudiya-math.pdf"
+        }
+      ]
+    },
+    {
+      "id": "bst-damodara",
+      "status": "reproduced_named",
+      "bibliographic_codes": [
+        "R"
+      ],
+      "sources": [
+        {
+          "code": "R",
+          "level": "reproduced_named",
+          "url": "https://gopinath108math.wordpress.com/wp-content/uploads/2010/12/our-family-the-gaudiya-math.pdf"
+        }
+      ]
+    },
+    {
+      "id": "bst-gambhira",
+      "status": "not_found",
+      "bibliographic_codes": [
+        "R"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bst-bhushana",
+      "status": "reproduced_named",
+      "bibliographic_codes": [
+        "R"
+      ],
+      "sources": [
+        {
+          "code": "R",
+          "level": "reproduced_named",
+          "url": "https://gopinath108math.wordpress.com/wp-content/uploads/2010/12/our-family-the-gaudiya-math.pdf"
+        }
+      ]
+    },
+    {
+      "id": "bst-vamana",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "K"
+      ],
+      "sources": [
+        {
+          "code": "K",
+          "level": "direct_named",
+          "url": "https://www.purebhakti.com/resources/ebooks-magazines/bhakti-books/english/209-acarya-kesari-sri-srimad-bhakti-prajnana-kesava-gosvami-his-life-and-teachings/file"
+        }
+      ]
+    },
+    {
+      "id": "bst-kkeshava",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "V",
+          "level": "direct_named",
+          "url": "https://www.visuddhacaitanyavani.com/single-post/2017/06/29/sripada-krsna-kesava-brahmacari"
+        }
+      ]
+    },
+    {
+      "id": "bst-nishikanta",
+      "status": "contextual_named",
+      "bibliographic_codes": [
+        "D"
+      ],
+      "sources": [
+        {
+          "code": "supplemental:T",
+          "level": "contextual_named",
+          "url": "https://bbtirtha.org/EN/text/1516"
+        }
+      ]
+    },
+    {
+      "id": "bst-bhaktiranjana",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "D",
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "V",
+          "level": "direct_named",
+          "url": "https://www.visuddhacaitanyavani.com/single-post/2017/06/30/sri-jagad-bandhu-bhakti-ranjana"
+        }
+      ]
+    },
+    {
+      "id": "bst-sakhi",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "D",
+        "N"
+      ],
+      "sources": [
+        {
+          "code": "supplemental:published-periodical",
+          "level": "contextual_named",
+          "url": "https://gosai.com/writings/a-new-temple-on-the-birth-site-of-the-supreme-lord-sri-krsna-caitanya"
+        },
+        {
+          "code": "supplemental:S",
+          "level": "direct_named",
+          "url": "https://shyamdasbaba.com/associates2/srila-sakhi-charan-das-babaji/"
+        }
+      ]
+    },
+    {
+      "id": "bst-samvid",
+      "status": "contextual_named",
+      "bibliographic_codes": [
+        "T",
+        "D"
+      ],
+      "sources": [
+        {
+          "code": "supplemental:G",
+          "level": "contextual_named",
+          "url": "https://srilagurudeva.org/srila-prabhupada/"
+        }
+      ]
+    },
+    {
+      "id": "bst-kapoor",
+      "status": "reproduced_named",
+      "bibliographic_codes": [
+        "Z",
+        "Y"
+      ],
+      "sources": [
+        {
+          "code": "Z",
+          "level": "reproduced_named",
+          "url": "https://padmanabhdas.wordpress.com/2013/02/04/dissapearance-of-dr-o-b-l-kapoor/"
+        }
+      ]
+    },
+    {
+      "id": "bst-pishima",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "C"
+      ],
+      "sources": [
+        {
+          "code": "C",
+          "level": "direct_named",
+          "url": "https://www.backtogodhead.in/srila-prabhupadas-sister-passes-away-bhakti-caru-swami/"
+        }
+      ]
+    },
+    {
+      "id": "bst-saroja",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "K"
+      ],
+      "sources": [
+        {
+          "code": "K",
+          "level": "direct_named",
+          "url": "https://www.purebhakti.com/resources/ebooks-magazines/bhakti-books/english/209-acarya-kesari-sri-srimad-bhakti-prajnana-kesava-gosvami-his-life-and-teachings/file"
+        }
+      ]
+    },
+    {
+      "id": "bst-priyatama",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "K"
+      ],
+      "sources": [
+        {
+          "code": "K",
+          "level": "direct_named",
+          "url": "https://www.purebhakti.com/resources/ebooks-magazines/bhakti-books/english/209-acarya-kesari-sri-srimad-bhakti-prajnana-kesava-gosvami-his-life-and-teachings/file"
+        }
+      ]
+    },
+    {
+      "id": "bst-shaivalini",
+      "status": "not_found",
+      "bibliographic_codes": [
+        "T"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bst-aparna",
+      "status": "not_found",
+      "bibliographic_codes": [
+        "D"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bst-sushama",
+      "status": "not_found",
+      "bibliographic_codes": [
+        "D"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bst-datta",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "K"
+      ],
+      "sources": [
+        {
+          "code": "K",
+          "level": "direct_named",
+          "url": "https://www.purebhakti.com/resources/ebooks-magazines/bhakti-books/english/209-acarya-kesari-sri-srimad-bhakti-prajnana-kesava-gosvami-his-life-and-teachings/file"
+        }
+      ]
+    },
+    {
+      "id": "bst-atulananda",
+      "status": "not_found",
+      "bibliographic_codes": [
+        "V",
+        "Y"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bst-vaishnava",
+      "status": "ambiguous",
+      "bibliographic_codes": [
+        "D",
+        "J"
+      ],
+      "sources": [
+        {
+          "code": "J",
+          "level": "ambiguous",
+          "url": "https://www.bvmlu.org/contemporary/JD_tsots.html"
+        }
+      ]
+    },
+    {
+      "id": "bst-queth",
+      "status": "contextual_named",
+      "bibliographic_codes": [
+        "S"
+      ],
+      "sources": [
+        {
+          "code": "supplemental:X",
+          "level": "contextual_named",
+          "url": "https://sadananda.com/txt/en/text_downloads/other_text/en/touchstone-en.pdf#page=4"
+        }
+      ]
+    },
+    {
+      "id": "bst-janananda",
+      "status": "not_found",
+      "bibliographic_codes": [
+        "D",
+        "T"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bst-pranavananda",
+      "status": "duplicate_candidate",
+      "bibliographic_codes": [
+        "D"
+      ],
+      "sources": [
+        {
+          "code": "supplemental:O",
+          "level": "duplicate_candidate",
+          "url": "https://www.gopinathgaudiyamath.com/srila-bhakti-pramode-puri-goswami-thakur/"
+        },
+        {
+          "code": "supplemental:S",
+          "level": "duplicate_candidate",
+          "url": "https://shyamdasbaba.com/associates2/srila-bhakti-sarvasva-satya-govinda-goswami-maharaj/"
+        }
+      ]
+    },
+    {
+      "id": "bst-atindra",
+      "status": "not_found",
+      "bibliographic_codes": [
+        "D"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bst-navina",
+      "status": "contextual_named",
+      "bibliographic_codes": [
+        "T"
+      ],
+      "sources": [
+        {
+          "code": "T",
+          "level": "contextual_named",
+          "url": "https://bbtirtha.org/EN/text/1516"
+        }
+      ]
+    },
+    {
+      "id": "bst-jagannatham",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "T"
+      ],
+      "sources": [
+        {
+          "code": "T",
+          "level": "direct_named",
+          "url": "https://bbtirtha.org/EN/text/1516"
+        }
+      ]
+    },
+    {
+      "id": "bst-shyamasundara",
+      "status": "not_found",
+      "bibliographic_codes": [
+        "Y"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bst-ananda",
+      "status": "not_found",
+      "bibliographic_codes": [
+        "Y"
+      ],
+      "sources": []
+    },
+    {
+      "id": "bst-khagena",
+      "status": "contextual_named",
+      "bibliographic_codes": [
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "V",
+          "level": "contextual_named",
+          "url": "https://www.visuddhacaitanyavani.com/_files/ugd/d98dba_bb0ddd720dbb4267b6bce6f6c2bda7de.pdf#page=140"
+        }
+      ]
+    },
+    {
+      "id": "bst-narayana",
+      "status": "contextual_named",
+      "bibliographic_codes": [
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "V",
+          "level": "contextual_named",
+          "url": "https://www.visuddhacaitanyavani.com/_files/ugd/d98dba_bb0ddd720dbb4267b6bce6f6c2bda7de.pdf#page=53"
+        }
+      ]
+    },
+    {
+      "id": "bst-lilamaya",
+      "status": "contextual_named",
+      "bibliographic_codes": [
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "V",
+          "level": "contextual_named",
+          "url": "https://www.visuddhacaitanyavani.com/_files/ugd/d98dba_bb0ddd720dbb4267b6bce6f6c2bda7de.pdf#page=158"
+        }
+      ]
+    },
+    {
+      "id": "bst-jagamohana",
+      "status": "direct_named",
+      "bibliographic_codes": [
+        "V"
+      ],
+      "sources": [
+        {
+          "code": "V",
+          "level": "direct_named",
+          "url": "https://www.visuddhacaitanyavani.com/_files/ugd/d98dba_bb0ddd720dbb4267b6bce6f6c2bda7de.pdf#page=54"
+        }
+      ]
+    },
+    {
+      "id": "bst-pandita",
+      "status": "not_found",
+      "bibliographic_codes": [
+        "V"
+      ],
+      "sources": []
+    }
+  ],
+  "counts": {
+    "records": 88,
+    "source_rows": 77,
+    "distinct_urls": 55,
+    "statuses": {
+      "direct_named": 51,
+      "contextual_named": 13,
+      "not_found": 16,
+      "ambiguous": 3,
+      "conflict": 1,
+      "reproduced_named": 3,
+      "duplicate_candidate": 1
+    }
+  }
+}
