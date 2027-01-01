@@ -1,0 +1,16 @@
+
+══ /ru/ramananda-ray 390 · экранов 63.4 · находок 4 · 64 с
+  страница шире экрана: 1
+     ×1 | 402 при 390
+  буквы вне таблицы: 2
+    b-pl-who > pl-nm.pl-place 19/27 0 ×2 | ближайший sub2/strip/wide: Годавари
+    b-pl-wave > pl-nm.pl-place 21/25 0 ×1 | ближайший sub/eyebrow: Годавари
+  ошибка кода: 1
+    null is not an object (evaluating 'v.addEventListener') ×1 | 
+
+══ /ramananda-ray 390 · экранов 60.9 · находок 3 · 60 с
+  буквы вне таблицы: 2
+    b-pl-who > pl-nm.pl-place 19/27 0 ×2 | ближайший sub2/strip/wide: Godāvarī
+    b-pl-wave > pl-nm.pl-place 21/25 0 ×1 | ближайший sub/eyebrow: Godāvarī
+  ошибка кода: 1
+    null is not an object (evaluating 'v.addEventListener') ×1 | 
