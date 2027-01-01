@@ -62,7 +62,10 @@
     const y = s.y; if (m === mode && v === now && y === undefined && location.hash !== "#" + v) return;
     if (q.value) { q.value = ""; ask(); } await show(m, v, y === undefined, true); if (y === undefined) { month(); return; } const to = () => window.scrollTo({ top: y, behavior: "instant" }); to(); const [group, key, value] = Array.isArray(s.picker) ? s.picker : [], picker = ["bars", "at", "rail"].includes(group) && ["y", "p"].includes(key) && Array.from(document.getElementById(group).querySelectorAll("button")).find((b) => b.dataset[key] === value && b.getClientRects().length);
     const visible = (el) => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth; };
-    const h = heading(); if (picker && visible(picker)) picker.focus({ preventScroll: true }); else if (visible(h)) h.focus({ preventScroll: true }); requestAnimationFrame(() => requestAnimationFrame(to)); });
+    const h = heading(); if (group !== "rail" && picker && visible(picker)) picker.focus({ preventScroll: true }); else if (group !== "rail" && picker && visible(h)) h.focus({ preventScroll: true });
+    const active = document.activeElement, hash = location.hash; requestAnimationFrame(() => requestAnimationFrame(() => { if (location.hash !== hash || document.activeElement !== active) return; to(); if (group !== "rail" || !picker?.isConnected || !rail.classList.contains("on") || history.state?.picker?.join() !== s.picker?.join() || getComputedStyle(picker).visibility !== "visible") return;
+      const box = picker.parentElement, r = picker.getBoundingClientRect(), b = box.getBoundingClientRect();
+      if (!visible(box) || !r.width || !r.height) return; box.scrollBy({ left: r.left < b.left + 4 ? r.left - b.left - 4 : r.right > b.right - 4 ? r.right - b.right + 4 : 0, behavior: "instant" }); if (visible(picker)) picker.focus({ preventScroll: true }); })); });
 
   /* меню одно на весь сайт (../menu/) */
   const tongue = (e) => { const a = e.target.closest("a"); try { localStorage.setItem("mds-lang", a.hreflang); } catch (x) { /* память закрыта */ } }, menu = wireMenu(body, { onLang: tongue }); wireFoot(body, { onLang: tongue });
