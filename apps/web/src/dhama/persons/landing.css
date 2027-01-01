@@ -54,7 +54,7 @@
 @media (min-width: 735px) and (max-width: 1068px) { .pl-hero figure { height: min(60svh, 680px); } }
 
 /* ── лента глав ── */
-.b-pl-tabs { position: sticky; top: calc(52px + env(safe-area-inset-top, 0px)); z-index: 40; background: rgba(0, 0, 0, .82); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 1px 0 var(--line); }
+.b-pl-tabs { position: sticky; top: calc(52px + env(safe-area-inset-top, 0px)); z-index: 40; background: #000; box-shadow: 0 1px 0 var(--line); }
 .pl-tabs { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
 .pl-tabs::-webkit-scrollbar { display: none; }
 .pl-tabs ol { display: flex; gap: 6px; width: max-content; padding: 8px var(--side); margin-inline: auto; }
