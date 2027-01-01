@@ -556,7 +556,10 @@ a.pl-nm.pl-place, a[aria-haspopup="dialog"].pl-nm { text-decoration-style: dotte
 .pl-lilas .pl-lila-pic figcaption { text-align: left; }
 
 /* Одна левая линия страницы (слово владельца 1 января 2027, «косяк верстки»): полка источников, кнопки в конце и подвал стоят в той же колонке, что шапка и подвал сайта (1024 − 2 × 22). Название источника набрано шрифтом текста, цветом текста, без курсива и золота: оно не спорит с заголовками страницы. */
-.pl-shelf { max-width: 980px; }
+@media (min-width: 1069px) {
+  .pl-facts, .pl-lilas, .pl-shelf, .pl-wave, .pl-ladder, .pl-read, .pl-readmore, .pl-acts, .pl-kin, .pl-kinnote, .pl-more { max-width: 980px; }
+  .pl-lilas > li > p, .pl-lilas > li > h3, .pl-lilas > li > blockquote, .pl-lilas .pl-said, .pl-shelf > li > p, .pl-shelf > li > h3, .pl-wave > li > p, .pl-wave > li > blockquote, .pl-ladder > li > *, .pl-read > details > div > *, .pl-acts > li > * { max-width: 720px; }
+}
 .pl-shelf h3 { font-family: var(--display); font-style: normal; font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--ink); text-wrap: pretty; overflow-wrap: normal; }
 .pl-shelf h3 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: currentColor; }
 .pl-shelf h3 + .pl-where { margin-top: var(--sp-1); font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); }
