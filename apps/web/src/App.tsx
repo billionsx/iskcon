@@ -910,7 +910,7 @@ export default function App() {
   }, []);
   // Прогрев чанков основных вкладок в простое браузера → переключение между
   // разделами открывается мгновенно, без скелетона (модуль уже в кэше).
-  useEffect(() => { prefetchTopScreens(); }, []);
+  useEffect(() => { if (!openCover) return prefetchTopScreens(); }, [openCover]);
   const [openDiary, setOpenDiary] = useState(false);
   const [openVow, setOpenVow] = useState(false);
   const [openDarshan, setOpenDarshan] = useState(false);
@@ -1671,7 +1671,7 @@ const RESERVED: readonly string[] = [
   // Читалки (fixed, z70) и модалки перекрывают пилюлю (z40) сами → конфликта нет.
   const overlayTabBar = !donate && (!!openBook || !!openBhajan || !!openCatalog || !!openCollection || !!openEntity || !!openContent);
   return (
-    <AuthProvider>
+    <AuthProvider enabled={!openCover || showOnboarding}>
     <PlayerProvider quiet={openCover}>
     {/* ЗКН-Н084 — оболочка приколота к динамическому вьюпорту (100dvh), body/#root не скроллят.
         ЗКН-Н085 — в ландшафте телефона приложение предъявляется спроектированным центрированным

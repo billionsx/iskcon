@@ -4060,6 +4060,11 @@ export default {
       const shown = inSearch(url.pathname) && !url.search.includes("pdf"), here = url.pathname === "/mahabhava" ? "/" : url.pathname, own = async (p: string) => { const r = await env.ASSETS.fetch(new Request(url.origin + p)).catch(() => null), t = r?.ok ? await r.text() : ""; return t.includes("<!doctype") ? "" : t; };
       const [words, files, top] = shown ? await Promise.all([own(wordsAt(here)), own("/seo/files.json"), own(firstAt(here))]) : ["", "", ""];
       const transformed = new HTMLRewriter()
+        // На первом экране главной системный шрифт; Gentium понадобится
+        // цитатам ниже. CSS и загрузка по требованию остаются, как прежде.
+        .on('link[rel="preload"][as="font"]', { element(el: Element) {
+          if (shown && isHome(here) && /\/GentiumBookPlus-Regular\.sub-[^/]+\.woff2$/.test(el.getAttribute("href") ?? "")) el.remove();
+        } })
         .on("#root", { element(el: Element) { if (words) el.setInnerContent(pre(url.pathname, words), { html: true }); if (top) el.after(first(here, top), { html: true }); } })
         .on("html", { element(el: Element) { if (og.lang) el.setAttribute("lang", og.lang); if (top) el.setAttribute("class", "first"); } })
         .on("title", new TitleRewriter(og.title))

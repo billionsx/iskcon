@@ -8,7 +8,7 @@
  * Провайдер живёт НАД плеером, но плеер от него не зависит (он общается с
  * телеметрией через модульный pub/sub в ./track) — поэтому циклов импорта нет.
  */
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { accountClient, type AccountUser } from "./api";
 import { setAuthed } from "./track";
 
@@ -26,12 +26,17 @@ interface AuthApi {
 
 const AuthContext = createContext<AuthApi | null>(null);
 
-export function AuthProvider({ children }: { children: ReactNode }) {
+export function AuthProvider({ children, enabled = true }: { children: ReactNode; enabled?: boolean }) {
   const [user, setUser] = useState<AccountUser | null>(null);
   const [status, setStatus] = useState<AuthStatus>("loading");
 
+  // Презентация не требует сессии. После первого входа в приложение провайдер остаётся живым.
+  const mounted = useRef(false), started = useRef(false), generation = useRef(0);
+  useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
+
   // Любое изменение пользователя зеркалим в модульный флаг телеметрии.
   const apply = useCallback((u: AccountUser | null) => {
+    generation.current++;
     setUser(u);
     setStatus(u ? "authed" : "guest");
     setAuthed(!!u);
@@ -43,19 +48,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [apply]);
 
   useEffect(() => {
-    let alive = true;
-    accountClient
-      .me()
-      .then((u) => {
-        if (alive) apply(u);
-      })
-      .catch(() => {
-        if (alive) apply(null);
-      });
-    return () => {
-      alive = false;
+    if (!enabled || started.current || generation.current) return;
+    started.current = true;
+    const before = generation.current;
+    const finish = (u: AccountUser | null) => {
+      // Не перетираем более новую сессию, например после входа или выхода,
+      // и не сбрасываем результат при возврате к презентации. StrictMode
+      // повторно включает mounted, но не запускает второй GET.
+      if (mounted.current && generation.current === before) apply(u);
     };
-  }, [apply]);
+    void accountClient.me().then(finish, () => finish(null));
+  }, [enabled, apply]);
 
   const login = useCallback(
     async (email: string, password: string) => {
