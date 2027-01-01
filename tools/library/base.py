@@ -117,6 +117,11 @@ def adi(mode):
     print("adi uvaca", "всего", len(uv), "в ади", sum(1 for x in uv if x[0].startswith("cc.adi.")), "длины", sorted({x[1] for x in uv})[:12], "латиница", sum(1 for x in uv if x[2]), [x[0] for x in uv if x[0].startswith("cc.adi.")][:40], flush=True)
     m = adi_ru.convert(data, st)
     print("adi", mode, json.dumps({k: m.get(k) for k in ("id", "lang", "rev", "words", "verses", "chapters", "parts", "soon", "bad")}, ensure_ascii=False, sort_keys=True), flush=True)
+    if mode != "put":      # строка uvaca не повторяет ли первую строку письма
+        f26 = json.loads(next(iter(out.rglob("v/adi.2.6.json"))).read_text(encoding="utf-8")); L = f26["devanagari"].split("\n")
+        print("adi 2.6", "строк письма", len(L), "повторов", len(L) - len({flat(x) for x in L}), "длины", [len(x) for x in L], flush=True)
+        dup = [v["id"] for v in data["verses"] if v["id"].startswith("cc.adi.") and v.get("uvaca") and flat(v["uvaca"]) in flat(v["devanagari"])]
+        print("adi uvaca уже в письме", len(dup), dup, flush=True)
     if mode != "put": fs = [f for f in out.rglob("*") if f.is_file()]; print("adi files", len(fs), sum(f.stat().st_size for f in fs), sorted(str(f.relative_to(out)) for f in fs)[:12], flush=True)
 
 
