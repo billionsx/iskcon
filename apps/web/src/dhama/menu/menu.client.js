@@ -71,7 +71,7 @@ export function wireMenu(root, hooks) {
   const under = new Set(), light = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) under.add(e.target); else under.delete(e.target); }); ln.classList.toggle("lit", under.size > 0); }, { root: scroller, rootMargin: "-4% 0px -95% 0px" });
   const seen = new WeakSet(), scan = () => (scroller || document).querySelectorAll("[data-light]").forEach((x) => { if (!seen.has(x)) { seen.add(x); light.observe(x); } }); scan();
   const fresh = new MutationObserver(scan); fresh.observe(scroller || document.body, { childList: true, subtree: true }); off.push(() => { light.disconnect(); fresh.disconnect(); });
-  const roll = () => { const y = topOf(), want = y > innerHeight * .5; if (y > 60 && cur >= 0 && !full) panel(-1); if (want !== shown) { shown = want; set(); } };
+  const roll = () => { const y = topOf(), want = root.hasAttribute("data-pinned-menu") || y > innerHeight * .5; if (y > 60 && cur >= 0 && !full) panel(-1); if (want !== shown) { shown = want; set(); } };
   on(scroller || window, "scroll", roll, { passive: true }); roll();
 
   /* ── общее: ссылки и клавиатура ── */

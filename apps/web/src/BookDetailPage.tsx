@@ -1721,6 +1721,16 @@ function ChapterPage({ darkLibrary = false, Heading = "h1", splitReader = false,
     catch { flash(shareUrl); }
   };
 
+  const nextBar = (
+    (onToContents || prevChapter || nextChapter) && (
+        <nav className={LIB ? "nx rd-next" : undefined} style={LIB ? undefined : { flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 10px calc(8px + env(safe-area-inset-bottom))", background: PAPER, borderTop: `0.5px solid ${LINE}` }}>
+          <NavAction arrow="prev" disabled={!prevChapter} onClick={() => prevChapter && onOpenChapter?.(prevChapter)}>{tx("Назад#глава")}</NavAction>
+          <NavAction onClick={() => onToContents?.(chapter.id)}>{tx("К содержанию")}</NavAction>
+          <NavAction arrow="next" disabled={!nextChapter} onClick={() => nextChapter && onOpenChapter?.(nextChapter)}>{tx("Вперёд#глава")}</NavAction>
+        </nav>
+      )
+  );
+
   return (
     <div className="rd-page rd-chapter" style={{ background: PAPER, ...(splitReader ? { left: 0, right: "auto", width: 380, maxWidth: 380, margin: 0 } : {}) }}>
       <header style={{ flexShrink: 0, height: 56, display: "flex", alignItems: "center", gap: 4, padding: "0 6px", background: PAPER, borderBottom: `0.5px solid ${collapsed ? LINE : "transparent"}`, transition: "border-color .2s", zIndex: 2 }}>
@@ -1756,7 +1766,7 @@ function ChapterPage({ darkLibrary = false, Heading = "h1", splitReader = false,
         <span ref={moreRef} style={{ display: "inline-flex" }}><NavBtn ariaLabel={tx("Ещё")} onClick={() => setMenu(true)} size={36}><MoreIcon size={16} /></NavBtn></span>
       </header>
 
-      <div ref={scrollElRef} onScroll={(e) => setCollapsed((e.target as HTMLDivElement).scrollTop > 56)}
+      <div data-read-scroll="" ref={scrollElRef} onScroll={(e) => setCollapsed((e.target as HTMLDivElement).scrollTop > 56)}
         style={{ flex: 1, overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch" }}>
         <div style={{ margin: "0 auto", padding: "16px 22px calc(40px + env(safe-area-inset-bottom) + var(--player-extra))" }}>
           <div style={{ textAlign: "center", marginBottom: 2 }}>
@@ -1800,15 +1810,9 @@ function ChapterPage({ darkLibrary = false, Heading = "h1", splitReader = false,
           )}
           <div style={{ marginTop: 14 }}><NotesAtSource kind="chapter" refId={`chapter:${work}/${chapter.id || chapter.number}`} accent={GOLD} /></div>
         </div>
+        {LIB && nextBar}
       </div>
-
-      {(onToContents || prevChapter || nextChapter) && (
-        <nav style={{ flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 10px calc(8px + env(safe-area-inset-bottom))", background: PAPER, borderTop: `0.5px solid ${LINE}` }}>
-          <NavAction arrow="prev" disabled={!prevChapter} onClick={() => prevChapter && onOpenChapter?.(prevChapter)}>{tx("Назад#глава")}</NavAction>
-          <NavAction onClick={() => onToContents?.(chapter.id)}>{tx("К содержанию")}</NavAction>
-          <NavAction arrow="next" disabled={!nextChapter} onClick={() => nextChapter && onOpenChapter?.(nextChapter)}>{tx("Вперёд#глава")}</NavAction>
-        </nav>
-      )}
+      {!LIB && nextBar}
 
       <BookMenuSheet open={menu} onClose={() => setMenu(false)} withNote onSelect={(id) => {
         setMenu(false);
@@ -2322,6 +2326,14 @@ function ProseChapterPage({ Heading = "h1", splitReader = false, chapter, chapte
     catch { flash(shareUrl); }
   };
 
+  const nextBar = (
+    <nav className={LIB ? "nx rd-next" : undefined} style={LIB ? undefined : { flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 10px calc(8px + env(safe-area-inset-bottom))", background: PAPER, borderTop: `0.5px solid ${LINE}` }}>
+        <NavAction arrow="prev" disabled={!prev} onClick={() => prev && onOpenChapter(prev)}>{tx("Назад#глава")}</NavAction>
+        <NavAction onClick={() => onToContents(chapter.id)}>{tx("К содержанию")}</NavAction>
+        <NavAction arrow="next" disabled={!next} onClick={() => next && onOpenChapter(next)}>{tx("Вперёд#глава")}</NavAction>
+      </nav>
+  );
+
   return (
     <div className="rd-page rd-chapter" style={{ background: PAPER, ...(splitReader ? { left: 0, right: "auto", width: 380, maxWidth: 380, margin: 0 } : {}) }}>
       <header style={{ flexShrink: 0, height: 56, display: "flex", alignItems: "center", gap: 4, padding: "0 6px", background: PAPER, borderBottom: `0.5px solid ${collapsed ? LINE : "transparent"}`, transition: "border-color .2s", zIndex: 2 }}>
@@ -2335,7 +2347,7 @@ function ProseChapterPage({ Heading = "h1", splitReader = false, chapter, chapte
         <span ref={moreRef} style={{ display: "inline-flex" }}><NavBtn ariaLabel={tx("Ещё")} onClick={() => setMenu(true)} size={36}><MoreIcon size={16} /></NavBtn></span>
       </header>
 
-      <div ref={scrollRef} onScroll={(e) => setCollapsed((e.target as HTMLDivElement).scrollTop > 56)}
+      <div data-read-scroll="" ref={scrollRef} onScroll={(e) => setCollapsed((e.target as HTMLDivElement).scrollTop > 56)}
         style={{ flex: 1, overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch" }}>
         <div style={{ margin: "0 auto", padding: "16px 24px calc(48px + env(safe-area-inset-bottom) + var(--player-extra))" }}>
           <div style={{ textAlign: "center", marginBottom: 2 }}>
@@ -2355,13 +2367,9 @@ function ProseChapterPage({ Heading = "h1", splitReader = false, chapter, chapte
             </div>
           )}
         </div>
+        {LIB && nextBar}
       </div>
-
-      <nav style={{ flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 10px calc(8px + env(safe-area-inset-bottom))", background: PAPER, borderTop: `0.5px solid ${LINE}` }}>
-        <NavAction arrow="prev" disabled={!prev} onClick={() => prev && onOpenChapter(prev)}>{tx("Назад#глава")}</NavAction>
-        <NavAction onClick={() => onToContents(chapter.id)}>{tx("К содержанию")}</NavAction>
-        <NavAction arrow="next" disabled={!next} onClick={() => next && onOpenChapter(next)}>{tx("Вперёд#глава")}</NavAction>
-      </nav>
+      {!LIB && nextBar}
 
       <BookMenuSheet open={menu} onClose={() => setMenu(false)} withNote onSelect={(id) => {
         setMenu(false);
@@ -2549,6 +2557,14 @@ function VerseReader({ semanticHeading = false, splitReader = false, navigationF
   };
 
   const VerseTitle = semanticHeading ? "h1" : "div";
+  const nextBar = (
+    <nav className={LIB ? "nx rd-next" : undefined} style={LIB ? undefined : { flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 10px calc(8px + env(safe-area-inset-bottom))", background: PAPER, borderTop: `0.5px solid ${LINE}` }}>
+        <NavAction arrow="prev" disabled={!data?.prev} onClick={() => data?.prev && onNavigate(data.prev)}>{tx("Назад#глава")}</NavAction>
+        <NavAction onClick={onToChapter}>{tx("К главе")}</NavAction>
+        <NavAction arrow="next" disabled={!data?.next} onClick={() => data?.next && onNavigate(data.next)}>{tx("Вперёд#глава")}</NavAction>
+      </nav>
+  );
+
   return (
     <div ref={readerPageRef} className="rd-page rd-verse" style={{ background: PAPER, ...(splitReader ? { left: 380, right: 0, width: "auto", minWidth: 0, margin: 0 } : {}) }}>
       <header style={{ flexShrink: 0, height: 54, display: "flex", alignItems: "center", gap: 1, padding: "0 6px", background: PAPER, borderBottom: `0.5px solid ${LINE}`, zIndex: 3 }}>
@@ -2582,7 +2598,7 @@ function VerseReader({ semanticHeading = false, splitReader = false, navigationF
         <span ref={vMoreRef} style={{ display: "inline-flex" }}><NavBtn ariaLabel={tx("Ещё")} onClick={() => setVMenu(true)} size={36}><MoreIcon size={16} /></NavBtn></span>
       </header>
 
-      <div ref={vScrollRef} style={{ flex: 1, overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch" }}>
+      <div data-read-scroll="" ref={vScrollRef} style={{ flex: 1, overflowY: "auto", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch" }}>
         <div ref={verseContentRef} style={{ margin: "0 auto", padding: "22px 20px calc(40px + env(safe-area-inset-bottom) + var(--player-extra))" }}>
           {!data && !error && <div style={{ textAlign: "center", color: INK2, padding: "40px 0", fontSize: "var(--text-subhead)" }}>{tx("Загрузка стиха…")}</div>}
           {error && (
@@ -2654,13 +2670,9 @@ function VerseReader({ semanticHeading = false, splitReader = false, navigationF
             </>
           )}
         </div>
+        {LIB && nextBar}
       </div>
-
-      <nav style={{ flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 10px calc(8px + env(safe-area-inset-bottom))", background: PAPER, borderTop: `0.5px solid ${LINE}` }}>
-        <NavAction arrow="prev" disabled={!data?.prev} onClick={() => data?.prev && onNavigate(data.prev)}>{tx("Назад#глава")}</NavAction>
-        <NavAction onClick={onToChapter}>{tx("К главе")}</NavAction>
-        <NavAction arrow="next" disabled={!data?.next} onClick={() => data?.next && onNavigate(data.next)}>{tx("Вперёд#глава")}</NavAction>
-      </nav>
+      {!LIB && nextBar}
 
       <BookMenuSheet open={vMenu} onClose={() => setVMenu(false)} withNote onSelect={(id) => {
         setVMenu(false);
@@ -2785,14 +2797,7 @@ export function BookDetailPage({ book, onBack, onDonate, onOpenCart, about, auth
   const bookContentRef = useRef<HTMLDivElement>(null);
   const readerOpen = !!readerRef;
   const chapterOpen = !!openChapter;
-  const [narrowReader, setNarrowReader] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width:1068px)").matches);
-  useEffect(() => {
-    if (!LIB) return;
-    const mq = window.matchMedia("(max-width:1068px)");
-    const update = () => setNarrowReader(mq.matches);
-    mq.addEventListener("change", update); update();
-    return () => mq.removeEventListener("change", update);
-  }, []);
+  const narrowReader = LIB || (typeof window !== "undefined" && window.matchMedia("(max-width:1068px)").matches);
   // Перекрытый лист не должен оставаться в дереве доступности или Tab даже при запоздалом пересчёте CSS браузером.
   useLayoutEffect(() => {
     if (!darkLibrary || (!chapterOpen && !readerOpen)) return;

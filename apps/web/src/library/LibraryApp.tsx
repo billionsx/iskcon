@@ -1,8 +1,5 @@
-/**
- * Оболочка библиотеки. На iPhone — экраны и нижняя панель ISKCON ONE LOVE, на iPad и MacBook — боковая колонка и поле чтения.
- * Здесь же единственный в библиотеке роутер: он знает только книги, поиск, избранное и заметки. Других служб приложения нет.
- */
-import { StrictMode, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+/** Навигация библиотеки общая с сайтом. */
+import { StrictMode, useEffect, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { BASE, LANG, LIB, onBase, tx } from "../i18n";
 import { applyRoute, canGoBack, navInit, navSetIdxFromState, pushUrl, replaceUrl, setRouter } from "../nav";
@@ -20,20 +17,18 @@ import { NowPlaying } from "../player/NowPlaying";
 import { PlayerProvider } from "../player/store";
 import { QrSheet } from "../QrSheet";
 import { ReportSheet } from "../ReportSheet";
-import { TabBar } from "../ui/TabBar";
 import { About, Author } from "./About";
 import LibPrint from "./LibPrint";
 import LibSearch from "./LibSearch";
 import LibShelf from "./LibShelf";
-import LibSide from "./LibSide";
 import { SiteBar, SiteFoot, placeOf } from "./SiteBar";
 import { SHELF_NAME, facts, own, twin } from "./shell";
 
 const TABS = [
-  { id: "books", label: tx("Книги"), src: "/library-icons/books.svg", wide: false, href: BASE },
-  { id: "search", label: tx("Поиск"), src: "/library-icons/search.svg", wide: false, href: BASE + "/search" },
-  { id: "favorites", label: tx("Избранное"), src: "/library-icons/favorites.svg", wide: false, href: BASE + "/favorites" },
-  { id: "notes", label: tx("Заметки"), src: "/library-icons/notes.svg", wide: false, href: BASE + "/notes" },
+  { id: "books", label: tx("Книги"), href: BASE },
+  { id: "search", label: tx("Поиск"), href: BASE + "/search" },
+  { id: "favorites", label: tx("Избранное"), href: BASE + "/favorites" },
+  { id: "notes", label: tx("Заметки"), href: BASE + "/notes" },
 ] as const;
 type View = { tab: string; book?: string; target?: BookTarget; note?: string };
 
@@ -46,14 +41,6 @@ function read(path: string): View {
   return { tab: TABS.some((t) => t.id === a) ? a : "books" };
 }
 
-/** Широкий экран: iPad и MacBook. Порог — как у стандарта страниц Махабхава Дхамы. */
-function useWide(): boolean {
-  const m = useMemo(() => window.matchMedia("(min-width: 735px)"), []);
-  const [w, setW] = useState(m.matches);
-  useEffect(() => { const f = () => setW(m.matches); m.addEventListener("change", f); return () => m.removeEventListener("change", f); }, [m]);
-  return w;
-}
-
 function Library() {
   const [path, setPath] = useState(() => window.location.pathname.replace(/\/+$/, "") || "/");
   const [view, setView] = useState<View>(() => read(path));
@@ -62,7 +49,6 @@ function Library() {
   const [qr, setQr] = useState<string | null>(null);
   const [report, setReport] = useState<string | null>(null);
   const [pdf, setPdf] = useState({ pct: 0, title: "" });
-  const wide = useWide();
   const main = useRef<HTMLElement>(null);
   const cur = useRef(view); cur.current = view;
   const kept = useRef(0);
@@ -125,19 +111,16 @@ function Library() {
     : view.tab === "notes" ? <NotesScreen onBack={() => go(BASE)} onNavigate={go} />
     : view.tab === "search" ? <><LibSearch onOpen={openHit} /><SiteFoot place={place} /></>
     : <LibShelf group={group} onGroup={setGroup} onNavigate={go} onBookMenu={menu} flash={flash} tools={null} foot={<SiteFoot place={place} next />} />;
-  const bar = !wide && !view.note;
 
   return (
     <PlayerProvider>
-      <SiteBar place={place} />
-      <div className="app-viewport lib" data-wide={wide || undefined}>
-        {wide && <LibSide tabs={TABS} tab={view.tab} work={view.book ?? null} path={path} go={go} foot={null} />}
-        <div className={"app-shell lib-pane" + (bar ? " has-overlay-tabbar" : "")}>
+      <SiteBar place={place} work={view.book} path={path} tabs={TABS} go={go} />
+      <div className="app-viewport lib">
+        <div className="app-shell lib-pane">
           <CardActionsProvider onDonate={() => {}}>
             <main ref={main} className={own ? "lib-main lib-own" : "lib-main"} key={view.book ?? view.note ?? view.tab}>{screen}</main>
           </CardActionsProvider>
-          {bar && <TabBar tabs={TABS} label={tx("Разделы библиотеки")} active={view.tab} onChange={(id) => go(TABS.find((t) => t.id === id)!.href)} scrollRef={main} />}
-          <MiniPlayer tabBarVisible={bar} page={view.book} />
+          <MiniPlayer tabBarVisible={false} page={view.book} />
           {pdf.pct > 0 && <div className="lib-pdf" role="status"><span>{pdf.title || tx("Готовлю PDF книги")}</span><b>{pdf.pct}%</b><button type="button" onClick={() => { cancel.current = true; abort.current?.abort(); setPdf({ pct: 0, title: "" }); }}>{tx("Отменить")}</button></div>}
           {toast && <div className="lib-toast" role="status">{toast}</div>}
         </div>
