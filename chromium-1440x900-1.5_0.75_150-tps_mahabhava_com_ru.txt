@@ -1,0 +1,29 @@
+https://mahabhava.com/ru · chromium 1440x900 1.5/0.75/150
+{"первый экран в странице":968,"приложение встало":968,"живая страница":5368,"есть что прокручивать":5368,"меню в странице":5412,"меню видно":5416,"первый экран убран":5419,"nav":{"ttfb":256,"dcl":3675,"load":0},"прокрутка работает":5376,"загрузок страницы":2,"с начала, мс":8423}
+запросов 28, всего 0.77 МБ
+   299 →   3631 мс     83 КБ font /assets/GentiumBookPlus-Regular.sub-C9QD0XdK.woff2
+   309 →   1773 мс     22 КБ script /assets/styles-DrPfdRxR.js
+   309 →   3093 мс     61 КБ script /assets/react-vendor-D7IcJDl8.js
+   309 →   3574 мс     79 КБ script /assets/pdf-DabD_fQg.js
+   309 →   3670 мс     83 КБ script /assets/index-BGdwbqFR.js
+   310 →    547 мс      0 КБ script /assets/voice-APRb7VMK.js
+   310 →    642 мс      2 КБ stylesheet /assets/standard-Cb_31GKk.css
+   310 →    931 мс      7 КБ stylesheet /assets/menu-97_0AbIW.css
+   310 →    956 мс      6 КБ script /assets/Skt-B379gh7D.js
+   310 →    971 мс      7 КБ stylesheet /assets/styles-CyiNjzpE.css
+   310 →   1212 мс     10 КБ script /assets/menu.client-MOG3m-HS.js
+   310 →   2269 мс     35 КБ stylesheet /assets/ContentDetailPage-DpmLr3yX.css
+   310 →   4985 мс    155 КБ script /assets/ContentDetailPage-CwV4NH0Y.js
+   339 →   1131 мс      8 КБ image /mahabhava-dhama-logo-2009-white.svg
+   339 →   1236 мс     10 КБ script /beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092
+   972 →   5191 мс     73 КБ fetch /api/content/detail?slug=mahabhava
+  3692 →   4386 мс      0 КБ fetch /api/auth/me
+  3704 →   3892 мс      1 КБ script /assets/bookCatalog-BlMw5V5m.js
+  3704 →   3987 мс      2 КБ script /assets/reading-CJ09202p.js
+  3704 →   4035 мс      3 КБ script /assets/BookHeroCard-Bz26lEYw.js
+  3704 →   4059 мс      3 КБ script /assets/PracticeHub-De7F6AhZ.js
+  3704 →   4067 мс      2 КБ script /assets/bookSearch-CAvZX7uw.js
+  3704 →   4115 мс      5 КБ script /assets/BooksHub-CI0D4yiR.js
+  3704 →   4147 мс      7 КБ script /assets/AcharyaScreen-rorCFe7U.js
+  3704 →   4252 мс     10 КБ script /assets/AccountScreen-DRQGtba1.js
+  5470 →   8189 мс     63 КБ image /assets/champa-DdejLNr-.webp
