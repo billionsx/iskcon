@@ -8,21 +8,7 @@
 [class*="b-bs-"] figure img { width: 100%; height: auto; }
 [class*="b-bs-"] figcaption, .bs-note { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); margin-top: var(--sp-caption); text-wrap: balance; }
 
-/* ── имя, подпись, портрет ── */
-.bs-name { padding: var(--sp-6) var(--side) var(--sp-8); }
-.bs-sign { margin-top: var(--sp-6) !important; }
-.bs-sign i { display: block; width: min(64vw, 330px); background: var(--ink); -webkit-mask: var(--ink-of) 0 0 / 100% 100% no-repeat; mask: var(--ink-of) 0 0 / 100% 100% no-repeat; }
-.bs-face { padding: 0 var(--side); }
-.bs-face img { border-radius: var(--r); }
-@media (min-width: 735px) {
-  .b-bs-hero { display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: clamp(var(--sp-6), 4vw, var(--sp-20)); padding: var(--sp-10) var(--side) var(--pad); }
-  .bs-name, .bs-face { padding: 0; }
-  .b-bs-hero .intro { margin-left: 0; }
-  .bs-sign { margin-top: var(--sp-12) !important; }
-  .bs-face img { width: auto !important; max-height: calc(100svh - 170px); max-width: 100%; margin-left: auto; }
-}
-.b-bs-hero .intro { text-wrap: balance; }
-@media (min-width: 735px) and (max-width: 1068px) { .b-bs-hero h1 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
+/* первый экран: общий блок pl-hero (../landing.css) */
 
 /* ── колесница ── */
 .b-bs-cart .bs-hold { padding: var(--pad) var(--side); display: grid; gap: var(--sp-8); }

@@ -10,24 +10,7 @@
 .sp-go .pill { text-wrap: balance; background: var(--plate); }
 @media (min-width: 735px) { .sp-go { text-align: center; } }
 
-/* ── первый экран: он стоит во весь рост ──
-   Мерки те же, что у остальных личностей («Кривая верстка», владелец, 31.12.2026): имя одной строкой, под ним воздух, снимок по полям страницы с тем же углом.
-   Раньше имя лежало двумя крупными строками вплотную к снимку, а снимок начинался резким краем во всю ширину экрана. */
-.b-sp-hero h1 { padding: var(--sp-6) var(--side) var(--sp-8); }
-.sp-stand { margin: 0 var(--side) !important; border-radius: var(--r); overflow: clip; }
-.sp-stand img { animation: open 2.4s var(--soft) both; transform-origin: 46% 20%; }
-.sp-full { padding: var(--sp-8) var(--side) var(--pad); }
-.sp-full p { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--ink-2); text-wrap: balance; }
-.sp-full i { display: block; width: min(64vw, 100%, 330px); margin-top: var(--sp-8); background: var(--ink); -webkit-mask: var(--ink-of) 0 0 / 100% 100% no-repeat; mask: var(--ink-of) 0 0 / 100% 100% no-repeat; }
-@media (max-width: 734px) { .b-sp-hero h1 span { display: inline; } }
-@media (min-width: 735px) {
-  .b-sp-hero { display: grid; grid-template: "name face" 1fr "full face" 1fr / 1.08fr 1fr; column-gap: clamp(var(--sp-6), 4vw, var(--sp-20)); padding: var(--sp-10) var(--side) var(--pad); }
-  .b-sp-hero h1 { grid-area: name; align-self: end; padding: 0; }
-  .sp-full { grid-area: full; padding: var(--sp-4) 0 0; } .sp-full i { margin-top: var(--sp-12); }
-  .sp-stand { grid-area: face; justify-self: end; align-self: center; width: fit-content; margin: 0 !important; }
-  [class*="b-sp-"] .sp-stand img { width: auto; max-width: 100%; max-height: calc(100svh - 170px); }
-}
-@media (min-width: 735px) and (max-width: 1068px) { .b-sp-hero h1 { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } }
+/* первый экран: общий блок pl-hero (../landing.css) */
 
 /* ── скамейка ── */
 .sp-hold { padding: var(--gap) var(--side); }
@@ -350,7 +333,7 @@ body:has(.b-pl-tabs) .sp-deck { --deck-top: calc(104px + env(safe-area-inset-top
   .lf-all section { grid-template-columns: 200px minmax(0, 1fr); column-gap: var(--sp-6); }
 }
 @media (min-width: 1069px) {
-  .b-sp-hero, .b-sp-library { padding-inline: var(--col-side); }
+  .b-sp-library { padding-inline: var(--col-side); }
   .sp-ledger, .sp-road, .sp-aims, .b-sp-seven > .wrap, .b-sp-ages > .narrow, .lf { max-width: 980px; padding-inline: 0 !important; }
   .b-sp-ages > .narrow { margin-inline: auto; }
   .b-sp-ages > .narrow .head { max-width: 720px; }

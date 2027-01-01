@@ -9,7 +9,7 @@ import placesData from "../places.json";
 import peopleData from "../people.json";
 import gcalMayapur from "../../../../public/data/gcal/mayapur-india.json";
 import type { Words } from "../heads";
-import { by, esc, picture, quoted, set, verse, w, type Block, type Ctx, type Scene } from "../kit";
+import { by, esc, picture, quoted, set, verse, w, widthsOf, type Block, type Ctx, type Scene } from "../kit";
 import { near } from "../../langs";
 
 type Two = { en: string; ru: string };
@@ -106,8 +106,17 @@ interface Tile { label: Words; value: Words; cite?: string; note?: Words; href?:
 interface Step { say: string; reply: string }
 
 export const blocks: Record<string, Block> = {
-  /** Первый экран: подлинный снимок во весь экран, имя и одна строка писания поверх его нижнего края. */
-  "pl-hero": (c, s) => `<div class="pl-hero" data-sp="out"><figure>${picture(c, s.media!, "(max-width: 734px) 220vw, 140vw", { eager: true })}</figure><div class="pl-hero-in"><p class="pl-kick">${w(c, s.chapter)}</p><h1>${s.title![c.lang].split("\n").map((x) => `<span>${set(x, c.lang)}</span>`).join(" ")}</h1><blockquote class="pl-line"><p>${keyOf(c, s.cite!)}</p>${ref(c, s.cite!)}</blockquote></div></div>`,
+  /** Первый экран, один на все лендинги личностей: снимок, имя с титулом, одна строка и подпись руки, где она есть (pics[0]).
+      Строка: свои слова сцены (text) либо слова писания (cite). Имя переносится по словам: неразрывным остаётся только короткое слово.
+      Рамка снимка: на MacBook портрет стоит целиком, широкий кадр не шире 4:3; на iPhone и iPad рамка от 4:5 до 4:3.
+      sizes те же, что у предзагрузки первого снимка в build.ts: браузер берёт один файл, а не два. Вид: ../landing.css. */
+  "pl-hero": (c, s) => {
+    const m = c.p.media[s.media!], r = (m.w ?? 1) / (m.h ?? 1), sign = s.pics?.[0], g = sign ? c.p.media[sign] : null;
+    const name = s.title![c.lang].split("\n").map((x) => `<span>${set(x, c.lang).replace(/([\p{L}\p{M}]{3,})\u00a0/gu, "$1 ")}</span>`).join(" ");
+    const line = s.text ? `<p class="pl-hero-line">${w(c, s.text)}</p>` : s.cite ? `<blockquote class="pl-line"><p>${keyOf(c, s.cite)}</p>${ref(c, s.cite)}</blockquote>` : "";
+    const hand = g ? `<figure class="pl-hero-sign"><i role="img" aria-label="${esc(g.alt![c.lang])}" style="aspect-ratio:${g.w}/${g.h};--ink-of:url(${c.base}/${sign}-${widthsOf(g).pop()}.webp)"></i>${s.note ? `<figcaption>${w(c, s.note)}</figcaption>` : ""}</figure>` : "";
+    return `<div class="pl-hero"><div class="pl-hero-top"><figure class="pl-hero-pic" style="--w:${m.w};--ar:${Math.min(r, 4 / 3).toFixed(4)};--ar-s:${Math.min(Math.max(r, 4 / 5), 4 / 3).toFixed(4)}">${picture(c, s.media!, "(max-width: 734px) 100vw, (max-width: 1068px) 130vw, 600px", { eager: true })}</figure><div class="pl-hero-in">${s.chapter ? `<p class="pl-kick">${w(c, s.chapter)}</p>` : ""}<h1>${name}</h1>${line}</div></div>${hand}</div>`;
+  },
   /** Лента глав: всегда под рукой, показывает, где читатель. */
   "pl-tabs": (c) => `<nav class="pl-tabs" aria-label="${say(c, UI.tabs)}"><ol>${c.p.story.filter((x) => x.own?.tab && !x.old).map((x) => `<li><a href="#${x.id}">${w(c, x.own!.tab as Words)}</a></li>`).join("")}</ol></nav>`,
   "pl-glance": glanceBlock(),
