@@ -1,0 +1,28 @@
+  окно place-puri: 193…707 из 900
+
+══ /ru/bhaktivinoda 1440 · экранов 48.8 · находок 1 · 70 с
+  слово разорвано по дефису: 1
+    b-bv-day > bv-sung ×1 | āloka- / praveśa
+  окно place-puri: 193…707 из 900
+
+══ /bhaktivinoda 1440 · экранов 49.0 · находок 1 · 67 с
+  слово разорвано по дефису: 1
+    b-bv-day > bv-sung ×1 | āloka- / praveśa
+  окно place-puri: 193…707 из 900
+
+══ /ru/bhaktisiddhanta 1440 · экранов 41.3 · находок 1 · 59 с
+  снимок мягкий: 1
+    /media/persona/bhaktisiddhanta/child-623.webp ×1 | bs-ride > IMG 0.86
+  окно place-puri: 193…707 из 900
+
+══ /bhaktisiddhanta 1440 · экранов 40.7 · находок 1 · 58 с
+  снимок мягкий: 1
+    /media/persona/bhaktisiddhanta/child-623.webp ×1 | bs-ride > IMG 0.86
+  окно place-puri: 193…707 из 900
+
+══ /ru/gaurakishora-das-babaji 1440 · экранов 23.5 · находок 0 · 39 с
+
+══ /ru/jagannatha-das-babaji 1440 · экранов 15.9 · находок 0 · 27 с
+  окно place-puri: 193…707 из 900
+
+══ /ru/praudha-maya 1440 · экранов 35.8 · находок 0 · 60 с
