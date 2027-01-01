@@ -75,7 +75,7 @@ const glue = (s: string) => esc(s).replace(/(^|[\s«(])([А-Яа-яёЁ]{1,2}|д
 const go = (l: Lang, href: string) => esc(nearest(l, href));
 const page = (w: Work) => `${ROOT}/${w.id}`;
 /** Строка списка. Сразу открывается чтение, если текст стоит на сайте. */
-const row = (l: Lang, w: Work, n = "") => `<li><a href="${go(l, w.href)}">${n ? `<i>${n}</i>` : ""}<b>${glue(titleOf(w, l))}</b>${l === "ru" && w.kind !== "saying" ? `<span lang="sa-Latn">${glue(w.title.en)}</span>` : ""}${w.kind !== "song" && aboutOf(w, l) ? `<small>${glue(aboutOf(w, l)!)}</small>` : l === "ru" && w.line ? `<small>${glue(w.line)}</small>` : ""}${(w.year && !w.ord) || w.open ? `<em>${[w.ord ? "" : w.year ?? "", w.open ? UI.read[l] : ""].filter(Boolean).map((x, i, a) => (i === a.length - 1 && w.open ? `<u>${x}</u>` : esc(x))).join("")}</em>` : ""}</a></li>`;
+const row = (l: Lang, w: Work, n = "") => `<li data-search="${esc(w.title.en + " " + w.title.ru)}"><a href="${go(l, w.href)}">${n ? `<i>${n}</i>` : ""}<b>${glue(titleOf(w, l))}</b>${l === "ru" && w.kind !== "saying" ? `<span lang="sa-Latn">${glue(w.title.en)}</span>` : ""}${w.kind !== "song" && aboutOf(w, l) ? `<small>${glue(aboutOf(w, l)!)}</small>` : l === "ru" && w.line ? `<small>${glue(w.line)}</small>` : ""}${(w.year && !w.ord) || w.open ? `<em>${[w.ord ? "" : w.year ?? "", w.open ? UI.read[l] : ""].filter(Boolean).map((x, i, a) => (i === a.length - 1 && w.open ? `<u>${x}</u>` : esc(x))).join("")}</em>` : ""}</a></li>`;
 const kids = (id: string) => WORKS.filter((w) => w.in === id).sort((a, b) => place(a) - place(b));
 /** Место части в книге: вступление впереди глав, заключение (end) после них. */
 const place = (w: Work) => (w.end ? 1e3 : w.ord ?? 0);
@@ -96,7 +96,7 @@ function one(w: Work, l: Lang, text: string): string {
     + (i >= 0 && near.length > 1 ? `<nav class="near">${step(near[i - 1], "prev")}${step(near[i + 1], "next")}</nav>` : "") + `<p class="all"><a href="${go(l, ROOT)}">${UI.all[l]}</a></p></article>`;
 }
 function index(l: Lang): string {
-  const group = (by: string, [kind, , many]: (typeof KINDS)[number]) => { const list = WORKS.filter((w) => w.by === by && w.kind === kind); if (!list.length) return ""; list.sort((a, b) => (a.year ?? "9").localeCompare(b.year ?? "9") || (a.in ?? "").localeCompare(b.in ?? "") || place(a) - place(b)); return `<details><summary>${many[l]}<span>${list.length}</span></summary><ol class="list">${list.map((w) => row(l, w)).join("")}</ol></details>`; };
+  const group = (by: string, [kind, , many]: (typeof KINDS)[number]) => { const list = WORKS.filter((w) => w.by === by && w.kind === kind); if (!list.length) return ""; list.sort((a, b) => (a.year ?? "9").localeCompare(b.year ?? "9") || (a.in ?? "").localeCompare(b.in ?? "") || place(a) - place(b)); return `<details data-kind="${esc(kind)}"><summary>${many[l]}<span>${list.length}</span></summary><ol class="list">${list.map((w) => row(l, w)).join("")}</ol></details>`; };
   return `<div class="works"><h1>${UI.all[l]}</h1><p class="about">${glue(UI.about[l])}</p><label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6"/><path d="M15.4 15.4L20 20"/></svg><input type="search" placeholder="${UI.find[l]}" aria-label="${UI.find[l]}" autocomplete="off" enterkeyhint="search"></label>`
     + Object.entries(ACHARYAS).map(([by, a]) => `<section id="${by}"><h2>${a.name[l]}</h2>${KINDS.filter((k) => k[0] !== "chapter").map((k) => group(by, k)).join("")}</section>`).join("") + `<p class="none" hidden>${UI.none[l]}</p></div>`;
 }
