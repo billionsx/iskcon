@@ -1,10 +1,29 @@
-/* Ряд «Главное» на лендинге личности: стрелки листают по одной карточке, палец листает сам. */
+/* Лендинг личности: лента глав показывает, где читатель; ряды под пальцем знают свою карточку; «Главное» листается само, пока его видно. */
 (() => {
-  document.querySelectorAll(".b-pl-glance").forEach((b) => {
-    const row = b.querySelector(".pl-row"), pads = b.querySelectorAll(".pl-pad button"); if (!row || pads.length < 2) return;
-    const step = () => { const li = row.querySelector("li"); return li ? li.getBoundingClientRect().width + 20 : 320; };
-    const mark = () => { pads[0].disabled = row.scrollLeft < 8; pads[1].disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 8; };
-    pads[0].addEventListener("click", () => row.scrollBy({ left: -step(), behavior: "smooth" })); pads[1].addEventListener("click", () => row.scrollBy({ left: step(), behavior: "smooth" }));
-    row.addEventListener("scroll", mark, { passive: true }); addEventListener("resize", mark); mark();
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* ряд и его точки */
+  document.querySelectorAll(".pl-row").forEach((row) => {
+    const dots = row.nextElementSibling && row.nextElementSibling.classList.contains("pl-dots") ? row.nextElementSibling : null; if (!dots) return;
+    const items = [...row.querySelectorAll(":scope > ol > li")], btns = [...dots.querySelectorAll("li button")], play = dots.querySelector(".pl-play");
+    let at = 0, seen = false, held = calm, timer = 0;
+    const left = (i) => items[i].offsetLeft - items[0].offsetLeft;
+    const mark = () => { const x = row.scrollLeft; let best = 0; items.forEach((_, i) => { if (Math.abs(left(i) - x) < Math.abs(left(best) - x)) best = i; }); if (x > row.scrollWidth - row.clientWidth - 8) best = Math.max(best, items.length - 1); if (best !== at) { at = best; btns.forEach((b, i) => (i === at ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"))); } };
+    const go = (i) => row.scrollTo({ left: left(i), behavior: calm ? "auto" : "smooth" });
+    btns.forEach((b, i) => b.addEventListener("click", () => { hold(); go(i); }));
+    row.addEventListener("scroll", mark, { passive: true });
+    if (!play || !row.classList.contains("pl-auto")) return;
+    const show = () => { play.classList.toggle("paused", held); play.setAttribute("aria-label", held ? play.dataset.play : play.dataset.pause); };
+    const tick = () => { clearInterval(timer); if (!held && seen) timer = setInterval(() => go((at + 1) % items.length), 4500); };
+    function hold() { held = true; show(); tick(); }
+    play.addEventListener("click", () => { held = !held; show(); tick(); });
+    ["pointerdown", "wheel", "keydown"].forEach((e) => row.addEventListener(e, hold, { passive: true }));
+    new IntersectionObserver((es) => { seen = es[0].isIntersecting; tick(); }, { threshold: .6 }).observe(row);
+    show();
   });
+  /* лента глав */
+  const tabs = document.querySelector(".pl-tabs"); if (!tabs) return;
+  const links = [...tabs.querySelectorAll("a")], parts = links.map((a) => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
+  const light = (cur) => links.forEach((a) => { const on = a.getAttribute("href") === "#" + cur.id; if (on) { a.setAttribute("aria-current", "true"); tabs.scrollTo({ left: a.offsetLeft - (tabs.clientWidth - a.offsetWidth) / 2, behavior: calm ? "auto" : "smooth" }); } else a.removeAttribute("aria-current"); });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) light(e.target); }), { rootMargin: "-38% 0px -60% 0px" });
+  parts.forEach((x) => io.observe(x));
 })();
