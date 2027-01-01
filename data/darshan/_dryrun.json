@@ -1,0 +1,73 @@
+{
+  "mode": "live",
+  "at": "2027-01-01T22:31:17.159Z",
+  "channel": "@iskcone",
+  "db_rows": 287,
+  "progress": [],
+  "items": [
+    {
+      "slug": "mayapur",
+      "kind": "site",
+      "date": "2026-12-31",
+      "temple_name": "ИСККОН Маяпур · Шри Дхама Маяпур",
+      "deities": "Джайа Панча-таттва · Радха-Мадхава и Аштасакхи · Шри Нрисимхадев",
+      "src_channel": "site:mayapur",
+      "src_post_id": "album/794",
+      "src_url": "https://www.mayapur.com/media/album/794",
+      "gallery_name": "Daily Darshan",
+      "photo_count": 10,
+      "albums_planned": 1,
+      "photos": [
+        "https://www.mayapur.com/storage/albums/794/6qKAbsYc_image.jpg",
+        "https://www.mayapur.com/storage/albums/794/QfsjxepR_image.jpg",
+        "https://www.mayapur.com/storage/albums/794/oKUgf3rV_image.jpg",
+        "https://www.mayapur.com/storage/albums/794/1A0FEH1y_image.jpg",
+        "https://www.mayapur.com/storage/albums/794/HH7pU6ic_image.jpg",
+        "https://www.mayapur.com/storage/albums/794/d3Oi3EtK_image.jpg",
+        "https://www.mayapur.com/storage/albums/794/1aEBoJQ6_image.jpg",
+        "https://www.mayapur.com/storage/albums/794/z7klgHtj_image.jpg",
+        "https://www.mayapur.com/storage/albums/794/5TpFBXKQ_image.jpg",
+        "https://www.mayapur.com/storage/albums/794/LQ7aRsYr_image.jpg"
+      ],
+      "caption_preview": "<b>Радха-Мадхава и Аштасакхи · Панча-таттва · Прахлада-Нрисимхадев</b>\n\nЕжедневный даршан\n\nИСККОН Маяпур\n\n<a href=\"https://t.me/iskcone\">ISKCON ONE LOVE</a>",
+      "posted": "skip (dedup)"
+    },
+    {
+      "slug": "vrindavan",
+      "date": "2027-01-02",
+      "error": "site gallery empty"
+    },
+    {
+      "slug": "mayapur",
+      "kind": "site",
+      "date": "2026-12-31",
+      "temple_name": "ИСККОН Маяпур · Шри Дхама Маяпур",
+      "deities": "Джайа Панча-таттва · Радха-Мадхава и Аштасакхи · Шри Нрисимхадев",
+      "src_channel": "site:mayapur",
+      "src_post_id": "album/794",
+      "src_url": "https://www.mayapur.com/media/album/794",
+      "gallery_name": "Daily Darshan",
+      "photo_count": 10,
+      "albums_planned": 1,
+      "photos": [
+        "https://www.mayapur.com/storage/albums/794/6qKAbsYc_image.jpg",
+        "https://www.mayapur.com/storage/albums/794/QfsjxepR_image.jpg",
+        "https://www.mayapur.com/storage/albums/794/oKUgf3rV_image.jpg",
+        "https://www.mayapur.com/storage/albums/794/1A0FEH1y_image.jpg",
+        "https://www.mayapur.com/storage/albums/794/HH7pU6ic_image.jpg",
+        "https://www.mayapur.com/storage/albums/794/d3Oi3EtK_image.jpg",
+        "https://www.mayapur.com/storage/albums/794/1aEBoJQ6_image.jpg",
+        "https://www.mayapur.com/storage/albums/794/z7klgHtj_image.jpg",
+        "https://www.mayapur.com/storage/albums/794/5TpFBXKQ_image.jpg",
+        "https://www.mayapur.com/storage/albums/794/LQ7aRsYr_image.jpg"
+      ],
+      "caption_preview": "<b>Радха-Мадхава и Аштасакхи · Панча-таттва · Прахлада-Нрисимхадев</b>\n\nЕжедневный даршан\n\nИСККОН Маяпур\n\n<a href=\"https://t.me/iskcone\">ISKCON ONE LOVE</a>",
+      "posted": "skip (dedup)"
+    },
+    {
+      "slug": "vrindavan",
+      "date": "2027-01-01",
+      "error": "site gallery empty"
+    }
+  ]
+}
