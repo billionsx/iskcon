@@ -143,27 +143,21 @@ _SCALE = None
 
 
 def _scale():
-    """Шкала отступов --sp-* из standard.css: {"--sp-16": 64.0}. Отступ записывают её знаком, а не числом."""
+    """Ступени шкалы отступов из standard.css: отступ, записанный ступенью var(--sp-16), читается тем же числом, что и 64px."""
     global _SCALE
     if _SCALE is None:
-        import pathlib
-        f = pathlib.Path(__file__).resolve().parents[1] / "apps/web/src/dhama/standard.css"
-        found = re.findall(r"(--sp-\d+):\s*(\d+(?:\.\d+)?)px", f.read_text(encoding="utf-8")) if f.exists() else []
-        _SCALE = {}
-        for k, v in found:          # знак задан на нескольких экранах: верим наименьшему
-            _SCALE[k] = min(float(v), _SCALE.get(k, float(v)))
+        f = ROOT / "apps/web/src/dhama/standard.css"
+        _SCALE = {k: float(v) for k, v in re.findall(r"(--sp-\d+):\s*(\d+(?:\.\d+)?)px", f.read_text(encoding="utf-8"))} if f.exists() else {}
     return _SCALE
 
 
 def _px_top(body):
     v = _decl(body, "padding-top") or [x.split()[0] for x in _decl(body, "padding")]
-    if not v:
-        return 0.0
-    m = re.fullmatch(r"(\d+(?:\.\d+)?)px", v[-1])
+    m = re.fullmatch(r"(\d+(?:\.\d+)?)px", v[-1]) if v else None
     if m:
         return float(m.group(1))
-    m = re.fullmatch(r"var\((--sp-\d+)\)", v[-1])
-    return _scale().get(m.group(1), 0.0) if m else 0.0
+    step = re.fullmatch(r"var\((--sp-\d+)\)", v[-1]) if v else None
+    return _scale().get(step.group(1), 0.0) if step else 0.0
 
 
 def n010_layers(text, strip_px):
