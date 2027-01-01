@@ -136,26 +136,30 @@
    "facts": [
     {
      "label": {
-      "en": "Day of appearance",
-      "ru": "День явления"
+      "en": "Time of his life",
+      "ru": "Время жизни"
      },
      "text": {
-      "en": "The scriptures and the Vaiṣṇava calendar name neither the day nor the year of his appearance.",
-      "ru": "Писания и вайшнавский календарь не называют ни дня, ни года его явления."
-     }
-    },
-    {
-     "label": {
-      "en": "Place of appearance",
-      "ru": "Место явления"
-     },
-     "text": {
-      "en": "Bentapur in the district of Purī, Orissa: so says the tradition recorded by Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda.",
-      "ru": "Бентапур в округе Пури, штат Орисса: так говорит предание, которое приводит Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада."
+      "en": "The end of the fifteenth century and the first half of the sixteenth: from the 1470s to the 1530s, as Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda reckons.",
+      "ru": "Конец XV века и первая половина XVI века: с 1470-х по 1530-е годы, по оценке Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады."
      },
      "src": {
       "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda · Rai Ramananda · Chapter 1",
       "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада · «Рай Рамананда» · глава 1"
+     }
+    },
+    {
+     "label": {
+      "en": "Appearance",
+      "ru": "Явление"
+     },
+     "text": {
+      "en": "Before Gaurāṅga Mahāprabhu, who appeared in 1486: by the same reckoning, about ten years earlier. The place, by tradition, is Bentapur in the district of Purī, Orissa.",
+      "ru": "Раньше Гауранги Махапрабху, который явился в 1486 году: по той же оценке, примерно на десять лет раньше. Место, по преданию, Бентапур в округе Пури, штат Орисса."
+     },
+     "src": {
+      "en": "Śrī Caitanya-caritāmṛta · Ādi-līlā · Chapter 13 · Text 89; Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda · Rai Ramananda · Chapter 1",
+      "ru": "«Шри Чайтанья-чаритамрита» · Ади-лила · глава 13 · текст 89; Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада · «Рай Рамананда» · глава 1"
      }
     },
     {
@@ -182,12 +186,12 @@
     },
     {
      "label": {
-      "en": "Years of life",
-      "ru": "Годы жизни"
+      "en": "Age at the meeting on the Godāvarī",
+      "ru": "Возраст при встрече на Годавари"
      },
      "text": {
-      "en": "From the eighth decade of the fifteenth century to the fourth decade of the sixteenth, as Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda reckons. The scriptures give no exact years.",
-      "ru": "С восьмого десятилетия XV века по четвёртое десятилетие XVI века, по оценке Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады. Точных лет писания не называют."
+      "en": "About thirty to forty: Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda places the meeting about the year 1512. The age is reckoned from his years, not written in the scriptures.",
+      "ru": "Примерно от тридцати до сорока лет: Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада относит встречу примерно к 1512 году. Возраст выведен из названных им лет, в писаниях его нет."
      },
      "src": {
       "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda · Rai Ramananda · Chapter 1",
@@ -211,12 +215,12 @@
     },
     {
      "label": {
-      "en": "Place of disappearance, who was near",
-      "ru": "Место ухода, кто был рядом"
+      "en": "Disappearance",
+      "ru": "Уход"
      },
      "text": {
-      "en": "The scriptures do not say where and how he left this world or who was near. After leaving the service he lived in the Jagannātha-vallabha garden in Jagannātha Purī.",
-      "ru": "Писания не говорят, где и как он ушёл и кто был рядом. Оставив службу, он жил в саду Джаганнатха-валлабха в Джаганнатха Пури."
+      "en": "In the 1530s, the decade in which Gaurāṅga Mahāprabhu left this world; he was then about sixty, by the same reckoning. After leaving the service he lived in the Jagannātha-vallabha garden in Jagannātha Purī.",
+      "ru": "В 1530-х годах, в то же десятилетие, когда ушёл Гауранга Махапрабху; ему было тогда около шестидесяти лет, по той же оценке. Оставив службу, он жил в саду Джаганнатха-валлабха в Джаганнатха Пури."
      },
      "src": {
       "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda · Rai Ramananda · Chapter 1",
@@ -225,22 +229,12 @@
     },
     {
      "label": {
-      "en": "Samādhi",
-      "ru": "Самадхи"
+      "en": "Who heard from him",
+      "ru": "Кто слушал от него"
      },
      "text": {
-      "en": "The sources name no samādhi of Śrīla Rāmānanda Rāya.",
-      "ru": "Источники не называют самадхи Шрилы Рамананды Рая."
-     }
-    },
-    {
-     "label": {
-      "en": "Disciples and followers",
-      "ru": "Ученики и последователи"
-     },
-     "text": {
-      "en": "The scriptures name no disciples initiated by him. At the word of Gaurāṅga Mahāprabhu, Śrīla Pradyumna Miśra heard about Kṛṣṇa from him.",
-      "ru": "Писания не называют учеников, которым он дал посвящение. По слову Гауранги Махапрабху от него слушал о Кришне Шрила Прадьюмна Мишра."
+      "en": "At the word of Gaurāṅga Mahāprabhu, Śrīla Pradyumna Miśra heard about Kṛṣṇa from Śrīla Rāmānanda Rāya.",
+      "ru": "По слову Гауранги Махапрабху от Шрилы Рамананды Рая слушал о Кришне Шрила Прадьюмна Мишра."
      },
      "cite": "a5_8"
     }
@@ -1788,10 +1782,6 @@
      "to": "rupa"
     }
    ],
-   "note": {
-    "en": "The scriptures name no disciples initiated by Śrīla Rāmānanda Rāya.",
-    "ru": "Писания не называют учеников, которым Шрила Рамананда Рай дал посвящение."
-   },
    "tab": {
     "en": "Family and ties",
     "ru": "Семья и связи"
@@ -2678,8 +2668,8 @@
     "ru": "Кришна Панчами, пятый день тёмной половины месяца"
    },
    "note": {
-    "en": "The date is computed for Māyāpur by the Vaiṣṇava calendar of the GBC; in other places it may differ by a day. The calendars keep no day of his appearance.",
-    "ru": "Дата вычислена для Маяпура по вайшнавскому календарю Руководящего совета ИСККОН; в других местах она может отличаться на день. Дня явления календари не называют."
+    "en": "The date is computed for Māyāpur by the Vaiṣṇava calendar of the GBC; in other places it may differ by a day.",
+    "ru": "Дата вычислена для Маяпура по вайшнавскому календарю Руководящего совета ИСККОН; в других местах она может отличаться на день."
    },
    "event": "Sri Ramananda Raya -- Disappearance"
   }

@@ -38,10 +38,22 @@
   "en": "Śrī[  ]Gaura-gaṇoddeśa-dīpikā"
  },
  {
+  "id": "bhaktisiddhanta",
+  "page": "/bhaktisiddhanta",
+  "ru": "(?:Шрил[а-я]+[  ])?Бхактисиддхант[а-я]+[  ]Сарасвати[  ]Тхакур[а-я]*(?:[  ]Прабхупад[а-я]+)?",
+  "en": "(?:Śrīla[  ])?Bhaktisiddhānta[  ]Sarasvatī[  ]Ṭhākura(?:[  ]Prabhupāda)?(?:’s)?"
+ },
+ {
+  "id": "bhaktivinoda",
+  "page": "/bhaktivinoda",
+  "ru": "(?:Шрил[а-я]+[  ])?Бхактивинод[а-я]+[  ]Тхакур[а-я]*",
+  "en": "(?:Śrīla[  ])?Bhaktivinoda[  ]Ṭhākura(?:’s)?"
+ },
+ {
   "id": "prabhupada",
   "page": "/srila-prabhupada",
-  "ru": "(?:Шрил[а-я]+[  ])?Прабхупад[а-я]+",
-  "en": "(?:Śrīla[  ])?Prabhupāda(?:’s)?"
+  "ru": "Шрил[а-я]+[  ]Прабхупад[а-я]+",
+  "en": "Śrīla[  ]Prabhupāda(?:’s)?"
  },
  {
   "id": "svarupa-damodara",
