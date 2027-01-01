@@ -97,6 +97,10 @@ function words(): Plugin {
   }, closeBundle() {
     /* куски, в которых был один css, сборка убирает в самом конце: просьба о таком файле давала 404, и сторож перезагружал страницу */
     const list = resolve(process.cwd(), "dist/seo/files.json"), all = JSON.parse(readFileSync(list, "utf8")) as { js: string[]; css: string[]; tongue: Record<string, string[]> }, here = (f: string) => existsSync(resolve(process.cwd(), "dist", f));
+    // Для 404 нужен только общий верх и подвал. Не загружаем оболочку приложения.
+    const menu = (file: string) => readFileSync(resolve(process.cwd(), "src/dhama/menu", file), "utf8");
+    writeFileSync(resolve(process.cwd(), "dist/seo/menu.css"), menu("menu.css"));
+    writeFileSync(resolve(process.cwd(), "dist/seo/menu.js"), menu("menu.client.js") + "\nwireMenu(document.body); wireFoot(document.body);\n");
     writeFileSync(list, JSON.stringify({ js: all.js.filter(here), css: all.css.filter(here), tongue: Object.fromEntries(Object.entries(all.tongue).map(([l, x]) => [l, x.filter(here)])) }));
     execFileSync(process.execPath, [resolve(process.cwd(), "../../tools/seo/text.cjs"), resolve(process.cwd(), "dist")], { stdio: "inherit" }); } };
 }

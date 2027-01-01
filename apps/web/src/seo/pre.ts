@@ -32,6 +32,7 @@ export function early(path: string, words: string, files: string): string {
   if (!words || !files) return "";
   let f: { js: string[]; css: string[]; tongue: Record<string, string[]> }; try { f = JSON.parse(files); } catch { return ""; }
   const { t } = split(path);
-  return `<link rel="preload" as="fetch" crossorigin href="/api/content/detail?slug=-mahabhava">`
+  // Данные страницы едут одновременно со скриптами и один раз: их забирает ContentDetailPage (window.__detail). Адрес тот же, что спрашивает приложение.
+  return `<script>window.__detail={slug:"mahabhava",data:fetch("/api/content/detail?slug=mahabhava").then(function(r){return r.json()})}</script>`
     + [...f.js, ...(f.tongue[t.tag] ?? [])].map((x) => `<link rel="modulepreload" crossorigin href="/${x}">`).join("") + `<style>html.first,html.first body{background:rgb(0,0,0)}</style>` + sheets(f.css).map((x) => `<link rel="stylesheet" crossorigin href="/${x}">`).join("");
 }
