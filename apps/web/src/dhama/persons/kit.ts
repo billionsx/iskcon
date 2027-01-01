@@ -32,7 +32,7 @@ export interface Ctx { p: Persona; lang: Lang; base: string; ui: (k: string) => 
 export const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** Имена этой страницы и «до сих пор» строкой не рвутся; местоимение стоит при своём глаголе. */
 export const whole = (s: string) => s.replace(/Картик (?=Чандр)/g, "Картик\u00a0").replace(/Kartik (?=Chandra)/g, "Kartik\u00a0").replace(/сих (?=пор)/g, "сих\u00a0")
-  .replace(/(т[ьи]) (её|его|их|ей|ему|им)\u00a0(?=(?:в|на|с|к|у|из|от|за)\u00a0)/g, "$1\u00a0$2 ").replace(/(^|\s)([Oo]f|[Aa]s) (?=[A-ZĀĪŚṚṬḌṆ])/g, "$1$2\u00a0");   // «предложить её / в тех местах», «of Māyāpur»
+  .replace(/(т[ьи]) (её|его|их|ей|ему|им)\u00a0(?=(?:в|на|с|к|у|из|от|за)\u00a0)/g, "$1\u00a0$2 ").replace(/(^|\s)([Oo]f|[Aa]s) (?=[A-ZĀĪŚṚṬḌṆ])/g, "$1$2\u00a0").replace(/(^|[\s\u00a0(])([А-Яа-яЁё]|на|по|из|от|до|за|для|при|над|под|без) (?=[«“])/g, "$1$2\u00a0");   // «предложить её / в тех местах», «of Māyāpur»
 /** Набор по тем же правилам, что в презентации: ../type.ts. */
 export const set = (s: string, lang: Lang): string => esc(whole(typeset(s, lang)));
 export const w = (c: Ctx, v?: Words) => (v ? set(v[c.lang], c.lang) : "");
