@@ -1,3 +1,5 @@
+import { profiles1969to1971 } from "./profiles-1969-1971";
+import { profiles1972 } from "./profiles-1972";
 import { profiles1968 } from "./profiles-1968";
 import { profiles1967 } from "./profiles-1967";
 import type { Lang } from "../langs";
@@ -25,9 +27,29 @@ const ARTICLES: Record<string, string> = {
   "remembering-silavati-devi-dasi": "Remembering Silavati Devi Dasi",
   "remembering-yamuna-devi-dasi": "Remembering Yamuna Devi Dasi",
   "richard-l-thompson-lecture-series-inaugural-event-2": "Richard L. Thompson Lecture Series Inaugural Event",
+  "balabhadra-das-a-lifetime-of-loving-and-protecting-cows": "Balabhadra Das: A Lifetime of Loving and Protecting Cows",
+  "hh-gopal-krishna-goswami-has-departed-this-world": "HH Gopal Krishna Goswami has Departed this World",
+  "ill-build-you-a-temple-the-juhu-story-giriraj-swamis-book-launched": "I’ll Build You a Temple: The Juhu Story – Giriraj Swami’s Book Launched",
+  "significant-milestone-reached-in-historic-prabhupada-film-restoration-project": "Significant Milestone Reached in Historic Prabhupada Film Restoration Project",
+  "new-book-shares-srila-prabhupadas-instructions-on-health": "New Book Shares Srila Prabhupada’s Instructions on Health",
+  "tribhuvanatha-das-remembrance-festival-celebrates-legendary-preacher": "Tribhuvanatha Das Remembrance Festival Celebrates Legendary Preacher",
+  "gbc-executive-committee-shares-statement-on-the-sudden-passing-of-hh-badrinarayan-swami": "GBC Executive Committee Shares Statement on the Sudden Passing of HH Badrinarayan Swami",
+  "classes-underway-at-mayapurs-deity-worship-academy": "Classes Underway at Mayapur’s Deity Worship Academy",
+  "jiva-goswamis-gopala-champu-gets-new-translation": "Jiva Goswami’s Gopala-champu Gets New Translation",
+  "pm-modi-honors-jagattarini-dasi-on-radio-broadcast": "PM Modi Honors Jagattarini Dasi on Radio Broadcast",
+  "moscow-devotees-celebrate-40th-anniversary-of-prabhupadas-visit": "Moscow Devotees Celebrate 40th Anniversary of Prabhupada’s Visit",
+  "iskcon-perth-celebrates-50th-anniversary-of-srila-prabhupadas-historic-visit": "ISKCON Perth Celebrates 50th Anniversary of Srila Prabhupada’s Historic Visit",
+  "iskcon-uk-hit-hard-by-covid-19-uk-gbc-exhorts-devotees-to-comply-with-all-government-directives": "ISKCON UK Hit Hard by COVID-19; UK GBC Exhorts Devotees to Comply with All Government Directives",
+  "new-prabhupada-biography-comes-for-iskcons-50th": "New Prabhupada Biography Comes for ISKCON’s 50th",
+  "the-legacy-of-the-bhaktivedanta-institute-toward-fulfilling-srila-prabhupadas-vision": "Fulfilling Srila Prabhupada’s Vision",
+  "prabhupada-seminars-loving-prabhupada-is-easy": "Prabhupada Seminars: “Loving Prabhupada is Easy”",
+  "dishes-with-a-difference": "Dishes With a Difference",
+  "hari-sauri-retires-bhaktivedanta-research-centre-continues": "Hari Sauri Retires, Bhaktivedanta Research Centre Continues",
+  "ananta-shanti-das-prabhupadas-first-russian-disciple-passes-away": "Ananta Shanti Das, Prabhupada’s First Russian Disciple Passes Away",
+  "book-review-krishnas-wonderful-form-a-guide-for-the-perplexed-by-krishna-kshetra-swami": "Book Review: “Krishna’s Wonderful Form – A Guide for the Perplexed” by Krishna Kshetra Swami",
 };
 export const news = (slug: string): Source => {
-  const name = ARTICLES[slug.replace(/^(?:bn|hi)\//, "")];
+  const name = ARTICLES[slug.replace(/^(?:bn|hi|es)\//, "")];
   if (!name) throw Error("disciples: нет названия статьи " + slug);
   return { title: words(`ISKCON News: ${name}`, `ISKCON News: ${name}`, `इस्कॉन न्यूज़: ${name}`, `ইসকন নিউজ: ${name}`), url: "https://iskconnews.org/" + slug + "/" };
 };
@@ -85,12 +107,12 @@ const profiles: Profile[] = [
 
 export function profilesFor(people: [string, string, string, string, ...unknown[]][], lang: Lang) {
   const cards: Record<number, { label: string; value: string; date?: string; source: string; url: string }[]> = {};
-  for (const [name, date, facts] of [...profiles, ...profiles1967(), ...profiles1968()]) {
+  for (const [name, date, facts] of [...profiles, ...profiles1967(), ...profiles1968(), ...profiles1969to1971(), ...profiles1972()]) {
     const matches = people.flatMap(([en, , , initiation], i) => en === name && initiation === date ? [i] : []);
     const index = matches[0];
     if (matches.length !== 1 || cards[index]) throw new Error(`disciples: проверьте имя и посвящение: ${name}, ${date}`);
     cards[index] = facts.map(([kind, ref, text, day]) => {
-      if (!text[lang]?.trim() || !ref.title[lang]?.trim() || !/^https:\/\/(vedabase\.io|iskconnews\.org|www\.jayapatakaswami\.com)\//.test(ref.url))
+      if (!text[lang]?.trim() || !ref.title[lang]?.trim() || !/^https:\/\/(vedabase\.io|iskconnews\.org|www\.jayapatakaswami\.com|gbc\.iskcon\.org|iskconroorkee\.in)\//.test(ref.url))
         throw new Error(`disciples: нет текста или источника: ${name}, ${lang}, ${kind}`);
       if (day && new Date(day).toISOString().slice(0, 10) !== day) throw new Error(`disciples: неверная дата: ${name}, ${day}`);
       return { label: labels[kind][lang], value: text[lang], date: day, source: ref.title[lang], url: ref.url };
