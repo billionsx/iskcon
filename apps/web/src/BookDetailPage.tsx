@@ -13,6 +13,7 @@ import { createPortal } from "react-dom";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { SCRIPTURE_VOICE } from "./ui/voice";
 import { plural } from "./ui/primitives";
+import { loadChapterAnchor, restoreChapterAnchor, useChapterReadingAnchor, chapterLayoutReady, chapterProgressAllowed, type ChapterAnchor, type ChapterLayout } from "./library/chapterAnchor";
 import { splitInsets } from "./ui/verseInset";
 
 /** Комментарий: проза абзацами, санскритский стих-вставка — отдельным блоком, строка под строкой (27.12.2026:
@@ -1403,6 +1404,8 @@ function useReadProgress(o: {
   minDwellMs?: number;
   countScroll?: boolean;
   savePos?: string;
+  positionReady?: () => boolean;
+  progressAllowed?: (node: HTMLElement) => boolean;
 }): void {
   const { work, enabled, idx, total, weight, totalWeight } = o;
   const floor = o.floor ?? 0;
@@ -1417,6 +1420,10 @@ function useReadProgress(o: {
   // держим живую ссылку на getScrollEl, чтобы не перезапускать эффект каждый рендер
   const getEl = useRef(o.getScrollEl);
   getEl.current = o.getScrollEl;
+  const positionReady = useRef(o.positionReady);
+  positionReady.current = o.positionReady;
+  const progressAllowed = useRef(o.progressAllowed);
+  progressAllowed.current = o.progressAllowed;
 
   useEffect(() => {
     if (typeof window === "undefined" || typeof document === "undefined") return;
@@ -1433,15 +1440,16 @@ function useReadProgress(o: {
 
     const measure = () => {
       const node = getEl.current();
-      if (!node) return;
+      if (!node || (LIB && positionReady.current && !positionReady.current())) return false;
       const denom = node.scrollHeight - node.clientHeight;
       let d: number;
       if (denom > 4) d = node.scrollTop / denom;
       else if (node.scrollHeight > 240) d = 1; // помещается на экран и контент реально загружен → видно целиком
-      else return; // контент ещё не загрузился — не измеряем (иначе ложное «прочитано»)
+      else return false; // контент ещё не загрузился — не измеряем (иначе ложное «прочитано»)
       const cl = Math.min(1, Math.max(0, d));
       curFrac.current = cl;
-      maxDepth.current = Math.max(maxDepth.current, cl);
+      if (!LIB || !progressAllowed.current || progressAllowed.current(node)) maxDepth.current = Math.max(maxDepth.current, cl);
+      return true;
     };
 
     const dwellNow = () => activeMs.current + (lastStart.current ? Date.now() - lastStart.current : 0);
@@ -1458,19 +1466,32 @@ function useReadProgress(o: {
       noteProgress({ work, idx, frac, weight, total, totalWeight });
     };
 
+    let pendingPos: number | null = null, posTimer = 0, posWrittenAt = 0;
     const persistPos = (force = false) => {
       if (!savePos || !countScroll) return;
       const now = Date.now();
+      if (LIB) {
+        if (pendingPos === null) return;
+        if (!force && now - posWrittenAt < 800) {
+          if (!posTimer) posTimer = window.setTimeout(() => { posTimer = 0; persistPos(true); }, Math.max(0, 800 - (now - posWrittenAt)));
+          return;
+        }
+        window.clearTimeout(posTimer); posTimer = 0;
+        notePosition({ work, ref: savePos, frac: pendingPos });
+        pendingPos = null; posWrittenAt = now; return;
+      }
       if (!force && now - lastSave.current < 800) return;
       lastSave.current = now;
       notePosition({ work, ref: savePos, frac: curFrac.current });
     };
 
     const onScroll = () => {
-      measure();
+      const valid = measure();
+      if (LIB && valid && (positionReady.current?.() ?? true)) pendingPos = curFrac.current;
       report();
       persistPos();
     };
+    const onPageHide = () => persistPos(true);
     const onVis = () => {
       if (document.visibilityState === "hidden") {
         if (lastStart.current) {
@@ -1500,6 +1521,7 @@ function useReadProgress(o: {
     document.addEventListener("visibilitychange", onVis);
     window.addEventListener("blur", onBlur);
     window.addEventListener("focus", onFocus);
+    if (LIB) window.addEventListener("pagehide", onPageHide);
     // зафиксировать «прочитано» по истечении порога, даже если не скроллил (глава влезла на экран / floor)
     const t = window.setTimeout(report, minDwell + 60);
 
@@ -1509,7 +1531,9 @@ function useReadProgress(o: {
       document.removeEventListener("visibilitychange", onVis);
       window.removeEventListener("blur", onBlur);
       window.removeEventListener("focus", onFocus);
-      persistPos(true); // сохранить точную позицию ухода
+      if (LIB) window.removeEventListener("pagehide", onPageHide);
+      persistPos(true);
+      window.clearTimeout(posTimer); // сохранить точную позицию ухода
       report(); // финальная фиксация прогресса
       const sessMs = dwellNow();
       if (sessMs >= 3000) addReadingMs(sessMs); // дневные минуты — любое активное чтение (главы и стихи)
@@ -1576,11 +1600,17 @@ function ChapterPage({ darkLibrary = false, Heading = "h1", splitReader = false,
 
   // возобновление точно по месту: фиксируем сохранённое смещение при монтировании (до noteOpen)
   const resumeAnchor = useRef<{ ref: string; frac: number } | null>(null);
-  if (resumeAnchor.current === null) {
+  const resumeSemantic = useRef<ChapterAnchor | null>(null);
+  const chapterLayout = useRef<ChapterLayout | null>(null);
+  const restoredRef = useRef(false);
+  const resumeIdentity = useRef<string | null>(null), loadedIdentity = useRef<string | null>(null);
+  if (resumeAnchor.current === null || (LIB && resumeIdentity.current !== chRef)) {
     const r = getReading(work);
+    resumeIdentity.current = chRef;
+    restoredRef.current = false;
+    resumeSemantic.current = loadChapterAnchor(work, chRef);
     resumeAnchor.current = r && r.ref === chRef ? { ref: chRef, frac: r.posFrac || 0 } : { ref: "", frac: 0 };
   }
-  const restoredRef = useRef(false);
 
   useEffect(() => {
     if (!printing) return;
@@ -1608,6 +1638,7 @@ function ChapterPage({ darkLibrary = false, Heading = "h1", splitReader = false,
 
   useEffect(() => {
     let live = true;
+    loadedIdentity.current = null;
     setVerses(null);
     if (scrollElRef.current) scrollElRef.current.scrollTop = 0;
     recordRead({ work, ref: chRef, label: chLabel, href: favHref, kind: "chapter" });
@@ -1616,7 +1647,7 @@ function ChapterPage({ darkLibrary = false, Heading = "h1", splitReader = false,
       : api(`/books/${work}/chapters/${chapter.number}/read`);
     fetch(readUrl)
       .then((r) => r.json())
-      .then((d) => { if (live) { setVerses(d.verses ?? []); setIntro(d.intro ?? null); } })
+      .then((d) => { if (live) { const rows = LIB ? (Array.isArray(d.verses) ? d.verses : []) : (d.verses ?? []); loadedIdentity.current = rows.length ? chRef : null; setVerses(rows); setIntro(d.intro ?? null); } })
       .catch(() => { if (live) setVerses([]); });
     return () => { live = false; };
   }, [chapter.id, chapter.number, work, hierarchical]);
@@ -1628,14 +1659,15 @@ function ChapterPage({ darkLibrary = false, Heading = "h1", splitReader = false,
   }, [work, chRef, chLabel, favHref, prog]);
 
   // Прогресс главы по скроллу + времени.
-  useReadProgress({ work, enabled: prog.idx > 0 && prog.total > 0, idx: prog.idx, total: prog.total, weight: prog.weight, totalWeight: prog.totalWeight, savePos: chRef, getScrollEl: () => scrollElRef.current });
+  useReadProgress({ work, enabled: prog.idx > 0 && prog.total > 0, idx: prog.idx, total: prog.total, weight: prog.weight, totalWeight: prog.totalWeight, savePos: chRef, positionReady: () => restoredRef.current && loadedIdentity.current === chRef && !!verses?.length && chapterLayoutReady(scrollElRef.current, chapterLayout.current), progressAllowed: (node) => chapterProgressAllowed(node, chapterLayout.current), getScrollEl: () => scrollElRef.current });
 
   // Восстановить позицию после загрузки стихов (один раз, только для главы возобновления).
   useEffect(() => {
-    if (verses === null || restoredRef.current) return;
+    if (verses === null || restoredRef.current || (LIB && (loadedIdentity.current !== chRef || !Array.isArray(verses) || !verses.length))) return;
     if (scrollToVerse) { restoredRef.current = true; return; } // явный таргет «К главе» — не восстанавливаем сохранённую позицию
     const a = resumeAnchor.current;
-    if (!a || a.ref !== chRef || a.frac <= 0.02) { restoredRef.current = true; return; }
+    const semantic = LIB && resumeSemantic.current?.chapter === chRef ? resumeSemantic.current : null;
+    if (!semantic && (!a || a.ref !== chRef || a.frac <= (LIB ? 0 : 0.02))) { restoredRef.current = true; return; }
     let r1 = 0;
     let r2 = 0;
     r1 = requestAnimationFrame(() => {
@@ -1643,13 +1675,14 @@ function ChapterPage({ darkLibrary = false, Heading = "h1", splitReader = false,
         const el = scrollElRef.current;
         if (el) {
           const denom = el.scrollHeight - el.clientHeight;
-          if (denom > 4) el.scrollTop = Math.min(denom, a.frac * denom);
+          if (!(semantic && restoreChapterAnchor(el, semantic)) && denom > 4 && a?.ref === chRef) el.scrollTop = Math.min(denom, a.frac * denom);
         }
         restoredRef.current = true;
       });
     });
     return () => { cancelAnimationFrame(r1); cancelAnimationFrame(r2); };
   }, [verses, chRef]);
+  useChapterReadingAnchor({ work, chapter: chRef, node: scrollElRef, loaded: loadedIdentity.current === chRef && !!verses?.length, restored: restoredRef, layout: chapterLayout });
 
   // «К главе» из стиха → проскроллить к этому стиху в списке главы и коротко подсветить.
   // Работает во всех книгах со стихами (компонент один). Контейнер главы уже
@@ -2235,6 +2268,7 @@ function ProseChapterPage({ Heading = "h1", splitReader = false, chapter, chapte
   const { on: fav, toggle: toggleFav } = useFavorite(`chapter:${work}/${chapter.id || chapter.number}`, { t: chapter.title_ru, s: dots(chNo(chapter.number), bookTitle), h: chapterPath(work, { divisionId: chapter.id, number: chapter.number }) });
   const moreRef = useRef<HTMLSpanElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const proseLoadedIdentity = useRef<string | null>(null);
   const printRef = useRef<HTMLDivElement>(null);
   const player = usePlayer();
   const [printing, setPrinting] = useState(false);
@@ -2251,6 +2285,7 @@ function ProseChapterPage({ Heading = "h1", splitReader = false, chapter, chapte
 
   useEffect(() => {
     let live = true;
+    proseLoadedIdentity.current = null;
     setParas(null);
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
     recordRead({ work, ref: chapter.id, label: prLabel, href: prHref, kind: "prose" });
@@ -2259,6 +2294,7 @@ function ProseChapterPage({ Heading = "h1", splitReader = false, chapter, chapte
       .then((r) => r.json())
       .then((d) => {
         if (!live) return;
+        proseLoadedIdentity.current = (Array.isArray(d.blocks) && d.blocks.length > 0) || (Array.isArray(d.verses) && d.verses.length > 0) ? chapter.id : null;
         if (d.blocks) { setBlocks(d.blocks); setParas([{ ref: chapter.id, translation: null }]); return; }
         setParas((d.verses ?? []).map((v: ProsePara) => ({ ref: v.ref, translation: v.translation })));
       })
@@ -2285,18 +2321,20 @@ function ProseChapterPage({ Heading = "h1", splitReader = false, chapter, chapte
   }, [printing, chapter.id, chapter.number, chapter.title_ru, work, numbered, bookTitle]);
 
   const resumeAnchor = useRef<{ ref: string; frac: number } | null>(null);
-  if (resumeAnchor.current === null) {
+  const restoredRef = useRef(false), proseResumeIdentity = useRef<string | null>(null);
+  if (resumeAnchor.current === null || (LIB && proseResumeIdentity.current !== chapter.id)) {
     const r = getReading(work);
+    proseResumeIdentity.current = chapter.id;
+    restoredRef.current = false;
     resumeAnchor.current = r && r.ref === chapter.id ? { ref: chapter.id, frac: r.posFrac || 0 } : { ref: "", frac: 0 };
   }
-  const restoredRef = useRef(false);
 
-  useReadProgress({ work, enabled: prog.idx > 0 && prog.total > 0, idx: prog.idx, total: prog.total, weight: prog.weight, totalWeight: prog.totalWeight, savePos: chapter.id, getScrollEl: () => scrollRef.current });
+  useReadProgress({ work, enabled: prog.idx > 0 && prog.total > 0, idx: prog.idx, total: prog.total, weight: prog.weight, totalWeight: prog.totalWeight, savePos: chapter.id, positionReady: () => restoredRef.current && proseLoadedIdentity.current === chapter.id && !!paras?.length && (!blocks || !!blocks.length), getScrollEl: () => scrollRef.current });
 
   useEffect(() => {
-    if (paras === null || restoredRef.current) return;
+    if (paras === null || restoredRef.current || (LIB && (proseLoadedIdentity.current !== chapter.id || !paras.length || (blocks && !blocks.length)))) return;
     const a = resumeAnchor.current;
-    if (!a || a.ref !== chapter.id || a.frac <= 0.02) { restoredRef.current = true; return; }
+    if (!a || a.ref !== chapter.id || a.frac <= (LIB ? 0 : 0.02)) { restoredRef.current = true; return; }
     let r1 = 0;
     let r2 = 0;
     r1 = requestAnimationFrame(() => {
