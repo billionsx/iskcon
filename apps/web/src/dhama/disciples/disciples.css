@@ -155,3 +155,8 @@ blockquote footer { margin-top: 24px; color: var(--d-ink-2); font-size: var(--t-
 .hero h1 { max-width: 100%; overflow-wrap: anywhere; }
 .hero h1 .sp { white-space: normal; }
 #who-in, #who h2 { overflow-wrap: anywhere; }
+
+/* Keep the static first year readable if the catalogue request fails. */
+#catalogue-state { display: grid; justify-items: center; gap: var(--sp-3); max-width: 100%; overflow-wrap: anywhere; }
+#catalogue-state .pill { max-width: 100%; white-space: normal; }
+#catalogue-state .pill:disabled { opacity: .6; cursor: default; }

@@ -85,7 +85,8 @@ function page(d: Data, l: Lang, ui: Record<string, Words>, words: Word[], css: s
 ${globalBar(menu)}${localBar(menu)}
 <main>
 <section class="hero"><h1>${esc(u("title")).replace(/(Śrīla|Шрилы) \S+$|^(?:श्रील प्रभुपाद|শ্রীল প্রভুপাদের)/, '<span class="sp">$&</span>')}</h1><p class="founder">${t("founder")}</p>
-<form id="ask" role="search">${LENS}<input type="search" id="q" placeholder="${a("search")}" aria-label="${a("search")}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="clear" aria-label="${a("clear")}" hidden>${CROSS}</button></form></section>
+<form id="ask" role="search">${LENS}<input type="search" id="q" placeholder="${a("search")}" aria-label="${a("search")}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="clear" aria-label="${a("clear")}" hidden>${CROSS}</button></form>
+<div id="catalogue-state" hidden data-loading="${a("catalogueLoading")}" data-error="${a("catalogueError")}"><p id="catalogue-status" role="status" aria-live="polite" aria-atomic="true"></p><button type="button" class="pill" id="catalogue-retry" hidden>${a("catalogueRetry")}</button></div></section>
 <div id="hits" hidden></div>
 ${quote(words[0], l)}
 <section id="years" data-mode="y"><h2 class="total" aria-live="polite">${V.num(n)} ${V.many(n)} ${a("orderAll")}</h2>
