@@ -82,7 +82,8 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js: string, own = "", act = ""): string {
   const h = p.head, u = (k: string) => ui[k][lang], c: Ctx = { p, lang, base: mediaBase(h), ui: u }, ALL = openOf(h), other = ALL.filter((l) => l !== lang), url = ORIGIN + pathOf(h, lang);
   /* сцена с пометкой two есть только на английском и русском: новые блоки стандарта лендинга личности (docs/dhama/landing-lichnosti.md) */
-  const story = p.story.filter((s) => !s.two || lang === "en" || lang === "ru");
+  /* сцена с пометкой old — прежний блок страницы: он остаётся только там, где новых блоков стандарта ещё нет (хинди, бенгали) */
+  const story = p.story.filter((s) => (lang === "en" || lang === "ru") ? !s.old : !s.two);
   const chapters = story.filter((s) => s.chapter), cites = [...new Set(story.flatMap(citesOf))], eds = [...new Set(cites.map((k) => p.sources[k].edition))];
   /* одно издание называется один раз: если короткая строка целиком стоит внутри более полной, остаётся полная */
   const all = eds.map((k) => p.editions[k]), books = all.filter((v) => !all.some((x) => x !== v && x[lang].includes(v[lang].replace(/\.$/, ""))));

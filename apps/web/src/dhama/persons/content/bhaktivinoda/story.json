@@ -13,16 +13,16 @@
    "bn": "শ্রীল সচ্চিদানন্দ\nভক্তিবিনোদ ঠাকুর"
   },
   "text": {
-   "en": "He longed for the day when England, France, Russia and America would sing the name of Gaurāṅga Mahāprabhu.",
-   "ru": "Он ждал дня, когда Англия, Франция, Россия и Америка запоют имя Гауранги Махапрабху.",
-   "hi": "उन्हें उस दिन की लालसा थी, जब इंग्लैंड, फ़्रांस, रूस और अमेरिका गौरांग महाप्रभु का नाम गाएँगे।",
-   "bn": "তিনি সেই দিনের জন্য আকুল ছিলেন, যখন ইংল্যান্ড, ফ্রান্স, রাশিয়া ও আমেরিকা গৌরাঙ্গ মহাপ্রভুর নাম গাইবে।"
+   "en": "Found the place of the appearance of Gaurāṅga Mahāprabhu in Māyāpur. The father of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda.",
+   "ru": "Открыл место явления Гауранги Махапрабху в Маяпуре. Отец Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады.",
+   "hi": "मायापुर में गौरांग महाप्रभु का आविर्भाव-स्थान खोजा। श्रील भक्तिसिद्धान्त सरस्वती ठाकुर प्रभुपाद के पिता।",
+   "bn": "মায়াপুরে গৌরাঙ্গ মহাপ্রভুর আবির্ভাবস্থান আবিষ্কার করেন। শ্রীল ভক্তিসিদ্ধান্ত সরস্বতী ঠাকুর প্রভুপাদের পিতা।"
   },
   "note": {
-   "en": "His signature, February 16, 1895",
-   "ru": "Его подпись, 16 февраля 1895 года",
-   "hi": "उनके हस्ताक्षर, 16 फ़रवरी 1895",
-   "bn": "তাঁর স্বাক্ষর, 16 ফেব্রুয়ারি 1895"
+   "en": "The signature of Śrīla Bhaktivinoda Ṭhākura, February 16, 1895",
+   "ru": "Подпись Шрилы Бхактивиноды Тхакура, 16 февраля 1895 года",
+   "hi": "श्रील भक्तिविनोद ठाकुर के हस्ताक्षर, 16 फ़रवरी 1895",
+   "bn": "শ্রীল ভক্তিবিনোদ ঠাকুরের স্বাক্ষর, 16 ফেব্রুয়ারি 1895"
   }
  },
  {
@@ -35,17 +35,17 @@
   "block": "pl-who",
   "two": true,
   "chapter": {
-   "en": "Who he is",
-   "ru": "Кто он"
+   "en": "Appearance and disappearance",
+   "ru": "Явление и уход"
   },
   "title": {
-   "en": "He prepared the wave without precedent",
-   "ru": "Тот, кто подготовил беспрецедентную волну"
+   "en": "The main facts about Śrīla Bhaktivinoda Ṭhākura",
+   "ru": "Основные сведения о Шриле Бхактивиноде Тхакуре"
   },
   "own": {
    "tab": {
-    "en": "Who he is",
-    "ru": "Кто он"
+    "en": "Appearance and disappearance",
+    "ru": "Явление и уход"
    },
    "dayLabel": {
     "en": "by our calendar in {y}",
@@ -59,8 +59,8 @@
      },
      "day": "Srila Bhaktivinoda Thakura -- Appearance",
      "text": {
-      "en": "In 1838 in the village of Ulā, also called Birnagar, in the district of Nadia, in the home of his maternal grandfather.",
-      "ru": "В 1838 году в селении Ула, которое называют и Бирнагар, округ Надия, в доме деда по матери."
+      "en": "In 1838 in the village of Ulā, also called Birnagar, in the district of Nadia.",
+      "ru": "В 1838 году в селении Ула, которое называют и Бирнагар, округ Надия."
      },
      "src": {
       "en": "Autobiography Svalikhita-jīvanī",
@@ -73,13 +73,24 @@
       "ru": "Семья"
      },
      "text": {
-      "en": "Father Ānandacandra Datta, mother Jaganmohinī. The boy was named Kedāranātha Datta.",
-      "ru": "Отец Анандачандра Датта, мать Джаганмохини. Мальчика назвали Кедаранатха Датта."
+      "en": "Father Ānandacandra Datta, mother Jaganmohinī. The name given at birth: Kedāranātha Datta.",
+      "ru": "Отец Анандачандра Датта, мать Джаганмохини. Имя при рождении: Кедаранатха Датта."
      },
      "src": {
       "en": "Autobiography Svalikhita-jīvanī",
       "ru": "Автобиография «Свалкхита-дживани»"
      }
+    },
+    {
+     "label": {
+      "en": "Son",
+      "ru": "Сын"
+     },
+     "text": {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda.",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада."
+     },
+     "cite": "sb-3-22-19"
     },
     {
      "label": {
@@ -92,8 +103,8 @@
       "ru": "23 июня 1914 года в Калькутте, в доме Бхакти Бхаван, под звуки нама-санкиртаны, в день ухода Шрилы Гададхары Пандита."
      },
      "src": {
-      "en": "Harikṛpā Dāsa · The Disappearance of Śrīla Bhaktivinoda Ṭhākura, from chapter 4 of his book about Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
-      "ru": "Харикрипа дас · «Уход Шрилы Бхактивиноды Тхакура», из главы 4 его книги о Шриле Бхактисиддханте Сарасвати Тхакуре Прабхупаде"
+      "en": "Harikṛpā Dāsa · The Disappearance of Śrīla Bhaktivinoda Ṭhākura, chapter 4 of the book about Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+      "ru": "Харикрипа дас · «Уход Шрилы Бхактивиноды Тхакура», глава 4 книги о Шриле Бхактисиддханте Сарасвати Тхакуре Прабхупаде"
      }
     },
     {
@@ -102,8 +113,8 @@
       "ru": "Самадхи"
      },
      "text": {
-      "en": "On the island of Godruma in Navadvīpa; the samādhi ceremony was held in the month of Pauṣa after his disappearance.",
-      "ru": "На острове Годрума в Навадвипе; церемония самадхи прошла в месяце пауша после его ухода."
+      "en": "On the island of Godruma in Navadvīpa; the samādhi ceremony was held in the month of Pauṣa after the disappearance.",
+      "ru": "На острове Годрума в Навадвипе; церемония самадхи прошла в месяце пауша после ухода."
      },
      "src": {
       "en": "Paramānanda Dāsa Brahmacārī · Samādhi Observance · Sajjana-toṣaṇī, volume 18, issue 1, 1915",
@@ -111,10 +122,13 @@
      }
     }
    ]
-  }
+  },
+  "cites": [
+   "sb-3-22-19"
+  ]
  },
  {
-  "id": "birth",
+  "id": "birth-was",
   "block": "bv-birth",
   "chapter": {
    "en": "Appearance",
@@ -147,12 +161,58 @@
    "hi": "चित्र में: उनका आविर्भाव-स्थल आज।",
    "bn": "ছবিতে: তাঁর আবির্ভাবস্থান আজ।"
   },
+  "old": true
+ },
+ {
+  "id": "birth",
+  "block": "pl-lila",
+  "two": true,
+  "chapter": {
+   "en": "1838",
+   "ru": "1838 год"
+  },
+  "title": {
+   "en": "The appearance of Śrīla Bhaktivinoda Ṭhākura in Birnagar",
+   "ru": "Явление Шрилы Бхактивиноды Тхакура в Бирнагаре"
+  },
+  "text": {
+   "en": "Birnagar, district of Nadia",
+   "ru": "Бирнагар, округ Надия"
+  },
   "own": {
    "tab": {
-    "en": "Appearance",
-    "ru": "Явление",
-    "hi": "आविर्भाव",
-    "bn": "আবির্ভাব"
+    "en": "Birnagar, 1838",
+    "ru": "Бирнагар, 1838"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "Śrīla Bhaktivinoda Ṭhākura appears in the home of the maternal grandfather",
+      "ru": "Шрила Бхактивинода Тхакур является в доме деда по матери"
+     },
+     "where": {
+      "en": "The village of Ulā (Birnagar), district of Nadia, September 2, 1838",
+      "ru": "Селение Ула (Бирнагар), округ Надия, 2 сентября 1838 года"
+     },
+     "text": {
+      "en": "Śrīla Bhaktivinoda Ṭhākura appeared on September 2, 1838, in the village of Ulā, in the home of the maternal grandfather.",
+      "ru": "Шрила Бхактивинода Тхакур явился 2 сентября 1838 года в селении Ула, в доме деда по матери."
+     },
+     "ref": {
+      "en": "the autobiography Svalikhita-jīvanī",
+      "ru": "автобиография «Свалкхита-дживани»"
+     },
+     "read": "sources",
+     "media": "birthplace",
+     "cap": {
+      "en": "The place of the appearance of Śrīla Bhaktivinoda Ṭhākura in Birnagar today",
+      "ru": "Место явления Шрилы Бхактивиноды Тхакура в Бирнагаре сегодня"
+     }
+    }
+   ],
+   "versesLabel": {
+    "en": "Where it is told",
+    "ru": "Где сказано"
    }
   }
  },
@@ -169,10 +229,10 @@
      "bn": "ছাত্র"
     },
     "text": {
-     "en": "At seven he entered the college in Krishnanagar. In time he knew seven languages: English, Latin, Urdu, Persian, Oriya, Bengali and Sanskrit.",
-     "ru": "В семь лет он поступил в колледж в Кришнанагаре. Со временем знал семь языков: английский, латынь, урду, персидский, ория, бенгали и санскрит.",
-     "hi": "सात वर्ष की आयु में वे कृष्णनगर के कॉलेज में प्रविष्ट हुए। आगे चलकर वे सात भाषाएँ जानते थे: अंग्रेज़ी, लैटिन, उर्दू, फ़ारसी, उड़िया, बंगला और संस्कृत।",
-     "bn": "সাত বছর বয়সে তিনি কৃষ্ণনগরের কলেজে ভর্তি হন। পরে তিনি সাতটি ভাষা জানতেন: ইংরেজি, লাতিন, উর্দু, ফারসি, ওড়িয়া, বাংলা ও সংস্কৃত।"
+     "en": "Entered the college in Krishnanagar at the age of seven. In time knew seven languages: English, Latin, Urdu, Persian, Oriya, Bengali and Sanskrit.",
+     "ru": "В семь лет поступил в колледж в Кришнанагаре. Со временем знал семь языков: английский, латынь, урду, персидский, ория, бенгали и санскрит.",
+     "hi": "सात वर्ष की आयु में कृष्णनगर के कॉलेज में प्रवेश। आगे चलकर सात भाषाओं का ज्ञान: अंग्रेज़ी, लैटिन, उर्दू, फ़ारसी, उड़िया, बंगला और संस्कृत।",
+     "bn": "সাত বছর বয়সে কৃষ্ণনগরের কলেজে ভর্তি। পরে সাতটি ভাষার জ্ঞান: ইংরেজি, লাতিন, উর্দু, ফারসি, ওড়িয়া, বাংলা ও সংস্কৃত।"
     }
    },
    {
@@ -184,10 +244,10 @@
      "bn": "শিক্ষক"
     },
     "text": {
-     "en": "He taught in Cuttack, Bhadrak and Midnapore. In 1860 his book on the maṭhas of Orissa came out in English.",
-     "ru": "Он преподавал в Каттаке, Бхадраке и Миднапуре. В 1860 году вышла его книга о матхах Ориссы на английском.",
-     "hi": "उन्होंने कटक, भद्रक और मेदिनीपुर में पढ़ाया। 1860 में उड़ीसा के मठों पर उनकी पुस्तक अंग्रेज़ी में प्रकाशित हुई।",
-     "bn": "তিনি কটক, ভদ্রক ও মেদিনীপুরে পড়িয়েছেন। 1860 সালে উড়িষ্যার মঠ সম্বন্ধে তাঁর গ্রন্থ ইংরেজিতে প্রকাশিত হয়।"
+     "en": "Taught in Cuttack, Bhadrak and Midnapore. In 1860 the book on the maṭhas of Orissa came out in English.",
+     "ru": "Преподавал в Каттаке, Бхадраке и Миднапуре. В 1860 году вышла книга о матхах Ориссы на английском.",
+     "hi": "कटक, भद्रक और मेदिनीपुर में अध्यापन। 1860 में उड़ीसा के मठों पर पुस्तक अंग्रेज़ी में प्रकाशित हुई।",
+     "bn": "কটক, ভদ্রক ও মেদিনীপুরে শিক্ষকতা। 1860 সালে উড়িষ্যার মঠ সম্বন্ধে গ্রন্থ ইংরেজিতে প্রকাশিত হয়।"
     }
    },
    {
@@ -199,10 +259,10 @@
      "bn": "ম্যাজিস্ট্রেট"
     },
     "text": {
-     "en": "From 1866 to 1894 he served the government, first in Chapra, then in Dinajpur, Purī, Narail and Krishnanagar.",
-     "ru": "С 1866 по 1894 год он был на государственной службе: Чхапра, Динаджпур, Пури, Нараил, Кришнанагар.",
-     "hi": "1866 से 1894 तक वे सरकारी सेवा में रहे, पहले छपरा में, फिर दिनाजपुर, पुरी, नड़ाइल और कृष्णनगर में।",
-     "bn": "1866 থেকে 1894 পর্যন্ত তিনি সরকারি চাকরি করেন, প্রথমে ছাপরায়, পরে দিনাজপুর, পুরী, নড়াইল ও কৃষ্ণনগরে।"
+     "en": "From 1866 to 1894, government service: first in Chapra, then in Dinajpur, Purī, Narail and Krishnanagar.",
+     "ru": "С 1866 по 1894 год государственная служба: Чхапра, Динаджпур, Пури, Нараил, Кришнанагар.",
+     "hi": "1866 से 1894 तक सरकारी सेवा: पहले छपरा में, फिर दिनाजपुर, पुरी, नड़ाइल और कृष्णनगर में।",
+     "bn": "1866 থেকে 1894 পর্যন্ত সরকারি চাকরি: প্রথমে ছাপরায়, পরে দিনাজপুর, পুরী, নড়াইল ও কৃষ্ণনগরে।"
     }
    }
   ]
@@ -212,10 +272,10 @@
   "block": "bv-road",
   "media": "service",
   "title": {
-   "en": "The road of his service",
-   "ru": "Дорога его служения",
-   "hi": "उनकी सेवा का मार्ग",
-   "bn": "তাঁর সেবার পথ"
+   "en": "The places of the service of Śrīla Bhaktivinoda Ṭhākura on the map",
+   "ru": "Места служения Шрилы Бхактивиноды Тхакура на карте",
+   "hi": "मानचित्र पर श्रील भक्तिविनोद ठाकुर की सेवा के स्थान",
+   "bn": "মানচিত্রে শ্রীল ভক্তিবিনোদ ঠাকুরের সেবার স্থান"
   },
   "own": {
    "stops": [
@@ -237,10 +297,10 @@
       "bn": "উলা"
      },
      "text": {
-      "en": "Here he appeared.",
-      "ru": "Здесь он явился.",
-      "hi": "यहाँ वे प्रकट हुए।",
-      "bn": "এখানে তিনি আবির্ভূত হন।"
+      "en": "The place of appearance.",
+      "ru": "Место явления.",
+      "hi": "आविर्भाव-स्थान।",
+      "bn": "আবির্ভাবস্থান।"
      }
     },
     {
@@ -285,10 +345,10 @@
       "bn": "ছাপরা"
      },
      "text": {
-      "en": "Government service begins. The same year he sees Vṛndāvana for the first time.",
-      "ru": "Начало государственной службы. Тогда же он впервые видит Вриндаван.",
-      "hi": "सरकारी सेवा का आरम्भ। उसी वर्ष वे पहली बार वृन्दावन के दर्शन करते हैं।",
-      "bn": "সরকারি চাকরি শুরু। সেই বছরেই তিনি প্রথমবার বৃন্দাবন দর্শন করেন।"
+      "en": "Government service begins. The same year, the first pilgrimage to Vṛndāvana.",
+      "ru": "Начало государственной службы. В том же году первое паломничество во Вриндаван.",
+      "hi": "सरकारी सेवा का आरम्भ। उसी वर्ष वृन्दावन की पहली यात्रा।",
+      "bn": "সরকারি চাকরি শুরু। সেই বছরেই বৃন্দাবনে প্রথম তীর্থযাত্রা।"
      }
     },
     {
@@ -309,10 +369,10 @@
       "bn": "দিনাজপুর"
      },
      "text": {
-      "en": "Śrīmad-Bhāgavatam and Śrī Caitanya-caritāmṛta reach his hands.",
-      "ru": "К нему в руки приходят «Шримад-Бхагаватам» и «Шри Чайтанья-чаритамрита».",
-      "hi": "श्रीमद्भागवतम् और श्री चैतन्य-चरितामृत उनके हाथ आते हैं।",
-      "bn": "শ্রীমদ্ভাগবত ও শ্রীচৈতন্যচরিতামৃত তাঁর হাতে আসে।"
+      "en": "Śrīmad-Bhāgavatam and Śrī Caitanya-caritāmṛta come to hand.",
+      "ru": "В руки приходят «Шримад-Бхагаватам» и «Шри Чайтанья-чаритамрита».",
+      "hi": "श्रीमद्भागवतम् और श्री चैतन्य-चरितामृत हाथ आते हैं।",
+      "bn": "শ্রীমদ্ভাগবত ও শ্রীচৈতন্যচরিতামৃত হাতে আসে।"
      }
     },
     {
@@ -333,10 +393,10 @@
       "bn": "পুরী"
      },
      "text": {
-      "en": "He looks after the temple of Lord Jagannātha.",
-      "ru": "Он следит за порядком в храме Господа Джаганнатхи.",
-      "hi": "वे भगवान जगन्नाथ के मन्दिर की देखरेख करते हैं।",
-      "bn": "তিনি ভগবান জগন্নাথের মন্দিরের তত্ত্বাবধান করেন।"
+      "en": "Care of the temple of Lord Jagannātha.",
+      "ru": "Надзор за порядком в храме Господа Джаганнатхи.",
+      "hi": "भगवान जगन्नाथ के मन्दिर की देखरेख।",
+      "bn": "ভগবান জগন্নাথের মন্দিরের তত্ত্বাবধান।"
      }
     },
     {
@@ -381,10 +441,10 @@
       "bn": "শ্রীরামপুর"
      },
      "text": {
-      "en": "Across the river from Calcutta, near his house, Bhakti Bhavan.",
-      "ru": "Недалеко от Калькутты, где стоит его дом Бхакти Бхаван.",
-      "hi": "कलकत्ता से नदी के उस पार, अपने घर भक्ति भवन के निकट।",
-      "bn": "কলকাতার ওপারে, তাঁর বাড়ি ভক্তিভবনের কাছে।"
+      "en": "Across the river from Calcutta, near the house Bhakti Bhavan.",
+      "ru": "Недалеко от Калькутты, где стоит дом Бхакти Бхаван.",
+      "hi": "कलकत्ता से नदी के उस पार, भक्ति भवन के निकट।",
+      "bn": "কলকাতার ওপারে, ভক্তিভবনের কাছে।"
      }
     },
     {
@@ -405,10 +465,10 @@
       "bn": "কৃষ্ণনগর"
      },
      "text": {
-      "en": "Every Saturday he goes to Navadvīpa.",
-      "ru": "Каждую субботу он едет в Навадвипу.",
-      "hi": "हर शनिवार वे नवद्वीप जाते हैं।",
-      "bn": "প্রতি শনিবার তিনি নবদ্বীপে যান।"
+      "en": "Every Saturday, a journey to Navadvīpa.",
+      "ru": "Каждую субботу поездка в Навадвипу.",
+      "hi": "हर शनिवार नवद्वीप की यात्रा।",
+      "bn": "প্রতি শনিবার নবদ্বীপ যাত্রা।"
      }
     },
     {
@@ -429,10 +489,10 @@
       "bn": "মায়াপুর"
      },
      "text": {
-      "en": "The Deities of Gaurāṅga Mahāprabhu are installed. He leaves government service.",
-      "ru": "Установлены Мурти Гауранги Махапрабху. Он оставляет государственную службу.",
-      "hi": "गौरांग महाप्रभु के श्रीविग्रह स्थापित होते हैं। वे सरकारी सेवा छोड़ देते हैं।",
-      "bn": "গৌরাঙ্গ মহাপ্রভুর বিগ্রহ প্রতিষ্ঠিত হন। তিনি সরকারি চাকরি ছেড়ে দেন।"
+      "en": "The Deities of Gaurāṅga Mahāprabhu are installed. Government service is left.",
+      "ru": "Установлены Мурти Гауранги Махапрабху. Государственная служба оставлена.",
+      "hi": "गौरांग महाप्रभु के श्रीविग्रह स्थापित होते हैं। सरकारी सेवा का त्याग।",
+      "bn": "গৌরাঙ্গ মহাপ্রভুর বিগ্রহ প্রতিষ্ঠিত হন। সরকারি চাকরি ত্যাগ।"
      }
     }
    ]
@@ -441,7 +501,8 @@
  {
   "id": "stage",
   "block": "verse",
-  "cite": "any-stage"
+  "cite": "any-stage",
+  "old": true
  },
  {
   "id": "turn",
@@ -462,19 +523,13 @@
    "turn-2",
    "turn-3"
   ],
-  "own": {
-   "tab": {
-    "en": "The turn",
-    "ru": "Поворот",
-    "hi": "मोड़",
-    "bn": "মোড়"
-   }
-  }
+  "old": true
  },
  {
   "id": "god",
   "block": "verse",
-  "cite": "god"
+  "cite": "god",
+  "old": true
  },
  {
   "id": "mahabhava",
@@ -485,7 +540,8 @@
    "hi": "महाभाव",
    "bn": "মহাভাব"
   },
-  "cite": "maha"
+  "cite": "maha",
+  "old": true
  },
  {
   "id": "speech",
@@ -513,6 +569,85 @@
      "bn": "সম্পূর্ণ ভাষণ পড়ুন"
     }
    }
+  },
+  "old": true
+ },
+ {
+  "id": "dinajpur",
+  "block": "pl-lila",
+  "two": true,
+  "chapter": {
+   "en": "1868–1869",
+   "ru": "1868–1869 годы"
+  },
+  "title": {
+   "en": "Service in Dinajpur and the speech “The Bhagavat”",
+   "ru": "Служба в Динаджпуре и речь «The Bhagavat»"
+  },
+  "text": {
+   "en": "Dinajpur",
+   "ru": "Динаджпур"
+  },
+  "cites": [
+   "god",
+   "turn-3"
+  ],
+  "own": {
+   "tab": {
+    "en": "Dinajpur, 1868–1869",
+    "ru": "Динаджпур, 1868–1869"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "Śrīmad-Bhāgavatam and Śrī Caitanya-caritāmṛta reach Śrīla Bhaktivinoda Ṭhākura",
+      "ru": "«Шримад-Бхагаватам» и «Шри Чайтанья-чаритамрита» приходят к Шриле Бхактивиноде Тхакуру"
+     },
+     "where": {
+      "en": "Dinajpur, 1868",
+      "ru": "Динаджпур, 1868 год"
+     },
+     "text": {
+      "en": "In 1868 Śrīla Bhaktivinoda Ṭhākura is in government service in Dinajpur. Here Śrīmad-Bhāgavatam and Śrī Caitanya-caritāmṛta come to hand. What followed this reading Śrīla Bhaktivinoda Ṭhākura wrote down in the autobiography.",
+      "ru": "В 1868 году Шрила Бхактивинода Тхакур на государственной службе в Динаджпуре. Здесь в руки приходят «Шримад-Бхагаватам» и «Шри Чайтанья-чаритамрита». О том, что последовало за этим чтением, Шрила Бхактивинода Тхакур написал в автобиографии."
+     },
+     "ref": {
+      "en": "the autobiography Svalikhita-jīvanī, paragraph 246",
+      "ru": "автобиография «Свалкхита-дживани», абзац 246"
+     },
+     "read": "sources",
+     "cite": "god"
+    },
+    {
+     "title": {
+      "en": "Śrīla Bhaktivinoda Ṭhākura delivers the speech “The Bhagavat” in Dinajpur",
+      "ru": "Шрила Бхактивинода Тхакур произносит в Динаджпуре речь «The Bhagavat»"
+     },
+     "where": {
+      "en": "Dinajpur, 1869",
+      "ru": "Динаджпур, 1869 год"
+     },
+     "text": {
+      "en": "In 1869 in Dinajpur Śrīla Bhaktivinoda Ṭhākura delivers the speech “The Bhagavat”. The speech also tells how a book about Gaurāṅga Mahāprabhu came to hand by accident.",
+      "ru": "В 1869 году в Динаджпуре Шрила Бхактивинода Тхакур произносит речь «The Bhagavat». В речи сказано и о том, как книга о Гауранге Махапрабху случайно попала в руки."
+     },
+     "ref": {
+      "en": "the speech “The Bhagavat”, 1869",
+      "ru": "речь «The Bhagavat», 1869 год"
+     },
+     "read": "sources",
+     "cite": "turn-3",
+     "href": "#words"
+    }
+   ],
+   "versesLabel": {
+    "en": "Where it is told",
+    "ru": "Где сказано"
+   },
+   "toScene": {
+    "en": "To the instructions from this speech",
+    "ru": "К наставлениям из этой речи"
+   }
   }
  },
  {
@@ -526,10 +661,10 @@
   },
   "media": "puri",
   "title": {
-   "en": "Almost five years beside Lord Jagannātha.",
-   "ru": "Почти пять лет рядом с Господом Джаганнатхой.",
-   "hi": "लगभग पाँच वर्ष भगवान जगन्नाथ के पास।",
-   "bn": "প্রায় পাঁচ বছর ভগবান জগন্নাথের কাছে।"
+   "en": "The service of Śrīla Bhaktivinoda Ṭhākura in Purī: almost five years from 1871",
+   "ru": "Служба Шрилы Бхактивиноды Тхакура в Пури: почти пять лет с 1871 года",
+   "hi": "पुरी में श्रील भक्तिविनोद ठाकुर की सेवा: 1871 से लगभग पाँच वर्ष",
+   "bn": "পুরীতে শ্রীল ভক্তিবিনোদ ঠাকুরের সেবা: 1871 থেকে প্রায় পাঁচ বছর"
   },
   "note": {
    "en": "The temple in Purī, 1890s",
@@ -541,10 +676,10 @@
    "rows": [
     {
      "label": {
-      "en": "Every day",
-      "ru": "Каждый день",
-      "hi": "प्रतिदिन",
-      "bn": "প্রতিদিন"
+      "en": "Every day, in the words of the autobiography",
+      "ru": "Каждый день, словами автобиографии",
+      "hi": "प्रतिदिन, आत्मकथा के शब्दों में",
+      "bn": "প্রতিদিন, আত্মজীবনীর ভাষায়"
      },
      "cite": "puri-day"
     },
@@ -556,18 +691,18 @@
       "bn": "মন্দিরে"
      },
      "text": {
-      "en": "The offerings to the Lord began to be made exactly on time.",
-      "ru": "Подношения Господу стали проходить точно в срок.",
-      "hi": "भगवान को भोग ठीक समय पर लगने लगा।",
-      "bn": "ভগবানের ভোগ ঠিক সময়ে নিবেদিত হতে লাগল।"
+      "en": "The offerings to Lord Jagannātha began to be made exactly on time.",
+      "ru": "Подношения Господу Джаганнатхе стали проходить точно в срок.",
+      "hi": "भगवान जगन्नाथ को भोग ठीक समय पर लगने लगा।",
+      "bn": "ভগবান জগন্নাথের ভোগ ঠিক সময়ে নিবেদিত হতে লাগল।"
      }
     },
     {
      "label": {
-      "en": "Read",
-      "ru": "Прочёл",
-      "hi": "पढ़ा",
-      "bn": "পড়েছেন"
+      "en": "Reading",
+      "ru": "Прочитано",
+      "hi": "पठन",
+      "bn": "পাঠ"
      },
      "text": {
       "en": "All twelve cantos of Śrīmad-Bhāgavatam with the commentary of Śrīdhara Svāmī.",
@@ -579,9 +714,9 @@
     {
      "label": {
       "en": "Copied by hand",
-      "ru": "Переписал своей рукой",
-      "hi": "हाथ से लिखा",
-      "bn": "হাতে লিখে নিয়েছেন"
+      "ru": "Переписано от руки",
+      "hi": "हाथ से लिखा गया",
+      "bn": "হাতে লেখা"
      },
      "text": {
       "en": "The Ṣaṭ-sandarbhas and the Govinda-bhāṣya.",
@@ -592,10 +727,10 @@
     },
     {
      "label": {
-      "en": "Spoke",
-      "ru": "Говорил",
-      "hi": "प्रवचन किया",
-      "bn": "প্রবচন করেছেন"
+      "en": "Talks",
+      "ru": "Беседы",
+      "hi": "प्रवचन",
+      "bn": "প্রবচন"
      },
      "text": {
       "en": "On Śrīmad-Bhāgavatam in the Jagannātha-vallabha garden.",
@@ -606,33 +741,33 @@
     },
     {
      "label": {
-      "en": "Judged",
-      "ru": "Судил",
-      "hi": "न्याय किया",
-      "bn": "বিচার করেছেন"
+      "en": "Court",
+      "ru": "Суд",
+      "hi": "न्याय",
+      "bn": "বিচার"
      },
      "text": {
       "en": "Biṣakiṣana, who had declared himself Viṣṇu: a year and a half in prison.",
-      "ru": "Бишакишену, который объявил себя Вишну: полтора года тюрьмы.",
+      "ru": "Бишакишена, который объявил себя Вишну, получает полтора года тюрьмы.",
       "hi": "विषकिषण, जिसने स्वयं को विष्णु घोषित किया था: डेढ़ वर्ष का कारावास।",
       "bn": "বিষকিষণ, যে নিজেকে বিষ্ণু বলে ঘোষণা করেছিল: দেড় বছরের কারাদণ্ড।"
      }
     },
     {
      "label": {
-      "en": "Śrīla Svarūpa dāsa Bābājī told him",
-      "ru": "Ему сказал Шрила Сварупа дас Бабаджи",
-      "hi": "श्रील स्वरूप दास बाबाजी ने उनसे कहा",
-      "bn": "শ্রীল স্বরূপ দাস বাবাজী তাঁকে বলেন"
+      "en": "The instruction of Śrīla Svarūpa dāsa Bābājī",
+      "ru": "Наставление Шрилы Сварупы даса Бабаджи",
+      "hi": "श्रील स्वरूप दास बाबाजी का उपदेश",
+      "bn": "শ্রীল স্বরূপ দাস বাবাজীর উপদেশ"
      },
      "cite": "puri-name"
     }
    ],
    "tab": {
-    "en": "Purī",
-    "ru": "Пури",
-    "hi": "पुरी",
-    "bn": "পুরী"
+    "en": "Purī, from 1871",
+    "ru": "Пури, с 1871 года",
+    "hi": "पुरी, 1871 से",
+    "bn": "পুরী, 1871 থেকে"
    }
   }
  },
@@ -647,10 +782,10 @@
    "bn": "6 ফেব্রুয়ারি 1874"
   },
   "title": {
-   "en": "In Purī his son Bimalā Prasāda appeared.",
-   "ru": "В Пури явился его сын Бимала Прасада.",
-   "hi": "पुरी में उनके पुत्र बिमला प्रसाद प्रकट हुए।",
-   "bn": "পুরীতে তাঁর পুত্র বিমলাপ্রসাদ আবির্ভূত হন।"
+   "en": "Bimalā Prasāda, the son of Śrīla Bhaktivinoda Ṭhākura, appears in Purī",
+   "ru": "В Пури явился Бимала Прасада, сын Шрилы Бхактивиноды Тхакура",
+   "hi": "पुरी में श्रील भक्तिविनोद ठाकुर के पुत्र बिमला प्रसाद प्रकट हुए",
+   "bn": "পুরীতে শ্রীল ভক্তিবিনোদ ঠাকুরের পুত্র বিমলাপ্রসাদ আবির্ভূত হন"
   },
   "text": {
    "en": "The future Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda. The child’s first food was the prasāda of Lord Jagannātha.",
@@ -668,23 +803,114 @@
  {
   "id": "prayer",
   "block": "verse",
-  "cite": "sb-3-22-19"
+  "cite": "sb-3-22-19",
+  "old": true
+ },
+ {
+  "id": "narail",
+  "block": "pl-lila",
+  "two": true,
+  "chapter": {
+   "en": "1878–1886",
+   "ru": "1878–1886 годы"
+  },
+  "title": {
+   "en": "Narail and Calcutta: dīkṣā, the journal and the name Bhaktivinoda",
+   "ru": "Нараил и Калькутта: дикша, журнал и имя Бхактивинода"
+  },
+  "text": {
+   "en": "Narail, Calcutta",
+   "ru": "Нараил, Калькутта"
+  },
+  "cites": [
+   "rost"
+  ],
+  "own": {
+   "tab": {
+    "en": "Narail and Calcutta, 1878–1886",
+    "ru": "Нараил и Калькутта, 1878–1886"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "Dīkṣā in Narail and the beginning of the journal Sajjana-toṣaṇī",
+      "ru": "Дикша в Нараиле и начало журнала «Саджджана-тошани»"
+     },
+     "where": {
+      "en": "Narail, from 1878",
+      "ru": "Нараил, с 1878 года"
+     },
+     "text": {
+      "en": "From 1878 Śrīla Bhaktivinoda Ṭhākura serves in Narail. Here dīkṣā is taken, and here in 1881 the journal Sajjana-toṣaṇī is begun.",
+      "ru": "С 1878 года Шрила Бхактивинода Тхакур служит в Нараиле. Здесь принята дикша, здесь же в 1881 году начат журнал «Саджджана-тошани»."
+     },
+     "ref": {
+      "en": "the autobiography Svalikhita-jīvanī",
+      "ru": "автобиография «Свалкхита-дживани»"
+     },
+     "read": "sources"
+    },
+    {
+     "title": {
+      "en": "Dr. Reinhold Rost writes to Śrīla Bhaktivinoda Ṭhākura from London",
+      "ru": "Доктор Рейнхольд Рост пишет Шриле Бхактивиноде Тхакуру из Лондона"
+     },
+     "where": {
+      "en": "London, April 16, 1880",
+      "ru": "Лондон, 16 апреля 1880 года"
+     },
+     "text": {
+      "en": "In 1880 Śrī Kṛṣṇa-saṁhitā comes out. On April 16 of that year Dr. Reinhold Rost of the India Office Library writes a letter from London.",
+      "ru": "В 1880 году выходит «Шри Кришна-самхита». 16 апреля того же года из Лондона приходит письмо: пишет доктор Рейнхольд Рост, библиотека Индийского ведомства."
+     },
+     "ref": {
+      "en": "the letter from London, April 16, 1880",
+      "ru": "письмо из Лондона, 16 апреля 1880 года"
+     },
+     "read": "sources",
+     "cite": "rost"
+    },
+    {
+     "title": {
+      "en": "In 1886 the Gosvāmīs give the name Bhaktivinoda",
+      "ru": "В 1886 году Госвами дают имя Бхактивинода"
+     },
+     "where": {
+      "en": "1886",
+      "ru": "1886 год"
+     },
+     "text": {
+      "en": "In 1882 the house Bhakti Bhavan appears in Calcutta. In 1886 the Gosvāmīs give the name Bhaktivinoda. The same year Śrī Caitanya-śikṣāmṛta and the Bhagavad-gītā come out from the press of Śrīla Bhaktivinoda Ṭhākura.",
+      "ru": "В 1882 году в Калькутте появляется дом Бхакти Бхаван. В 1886 году Госвами дают имя Бхактивинода. В том же году в собственной типографии Шрилы Бхактивиноды Тхакура выходят «Шри Чайтанья-шикшамрита» и «Бхагавад-гита»."
+     },
+     "ref": {
+      "en": "the autobiography Svalikhita-jīvanī",
+      "ru": "автобиография «Свалкхита-дживани»"
+     },
+     "read": "sources"
+    }
+   ],
+   "versesLabel": {
+    "en": "Where it is told",
+    "ru": "Где сказано"
+   }
+  }
  },
  {
   "id": "saint",
   "block": "bv-meet",
   "media": "jagannatha",
   "title": {
-   "en": "Śrīla Jagannātha\ndāsa Bābājī Mahārāja",
-   "ru": "Шрила Джаганнатха\nдас Бабаджи Махарадж",
-   "hi": "श्रील जगन्नाथ\nदास बाबाजी महाराज",
-   "bn": "শ্রীল জগন্নাথ\nদাস বাবাজী মহারাজ"
+   "en": "Meetings with Śrīla Jagannātha\ndāsa Bābājī Mahārāja",
+   "ru": "Встречи со Шрилой Джаганнатхой\nдасом Бабаджи Махараджем",
+   "hi": "श्रील जगन्नाथ दास बाबाजी महाराज\nसे भेंटें",
+   "bn": "শ্রীল জগন্নাথ দাস বাবাজী মহারাজের\nসঙ্গে সাক্ষাৎ"
   },
   "note": {
-   "en": "About 1890",
-   "ru": "Около 1890 года",
-   "hi": "लगभग 1890",
-   "bn": "প্রায় 1890"
+   "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja, about 1890",
+   "ru": "Шрила Джаганнатха дас Бабаджи Махарадж, около 1890 года",
+   "hi": "श्रील जगन्नाथ दास बाबाजी महाराज, लगभग 1890",
+   "bn": "শ্রীল জগন্নাথ দাস বাবাজী মহারাজ, প্রায় 1890"
   },
   "own": {
    "rows": [
@@ -710,10 +936,10 @@
       "bn": "কলকাতা"
      },
      "text": {
-      "en": "He came to the house of Bhaktivinoda Ṭhākura, Bhakti Bhavan. His servant Bihārī dāsa carried him on his shoulders.",
-      "ru": "Он приезжал в дом Бхактивиноды Тхакура, Бхакти Бхаван. Слуга Бихари дас нёс его на плечах.",
-      "hi": "वे भक्तिविनोद ठाकुर के घर भक्ति भवन आए। उनके सेवक बिहारी दास उन्हें कन्धों पर लाए।",
-      "bn": "তিনি ভক্তিবিনোদ ঠাকুরের বাড়ি ভক্তিভবনে আসেন। তাঁর সেবক বিহারী দাস তাঁকে কাঁধে করে এনেছিলেন।"
+      "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja came to Bhakti Bhavan, the house of Śrīla Bhaktivinoda Ṭhākura, carried on the shoulders of the servant Bihārī dāsa.",
+      "ru": "Шрила Джаганнатха дас Бабаджи Махарадж приезжал в Бхакти Бхаван, дом Шрилы Бхактивиноды Тхакура; слуга Бихари дас нёс святого на плечах.",
+      "hi": "श्रील जगन्नाथ दास बाबाजी महाराज श्रील भक्तिविनोद ठाकुर के घर भक्ति भवन आए; सेवक बिहारी दास सन्त को कन्धों पर लाए।",
+      "bn": "শ্রীল জগন্নাথ দাস বাবাজী মহারাজ শ্রীল ভক্তিবিনোদ ঠাকুরের বাড়ি ভক্তিভবনে আসেন; সেবক বিহারী দাস সাধুকে কাঁধে করে এনেছিলেন।"
      }
     },
     {
@@ -738,10 +964,10 @@
       "bn": "1893"
      },
      "text": {
-      "en": "He comes to Māyāpur and Godruma together with many vaiṣṇavas.",
-      "ru": "Он приходит в Маяпур и Годруму вместе со многими вайшнавами.",
-      "hi": "वे अनेक वैष्णवों के साथ मायापुर और गोद्रुम आते हैं।",
-      "bn": "তিনি বহু বৈষ্ণবের সঙ্গে মায়াপুর ও গোদ্রুমে আসেন।"
+      "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja comes to Māyāpur and Godruma together with many vaiṣṇavas.",
+      "ru": "Шрила Джаганнатха дас Бабаджи Махарадж приходит в Маяпур и Годруму вместе со многими вайшнавами.",
+      "hi": "श्रील जगन्नाथ दास बाबाजी महाराज अनेक वैष्णवों के साथ मायापुर और गोद्रुम आते हैं।",
+      "bn": "শ্রীল জগন্নাথ দাস বাবাজী মহারাজ বহু বৈষ্ণবের সঙ্গে মায়াপুর ও গোদ্রুমে আসেন।"
      }
     }
    ]
@@ -750,7 +976,8 @@
  {
   "id": "guru",
   "block": "verse",
-  "cite": "jdb"
+  "cite": "jdb",
+  "old": true
  },
  {
   "id": "name",
@@ -772,23 +999,24 @@
    "ru": "В Нараиле он вместе с супругой принял дикшу и начал журнал «Саджджана-тошани». В 1886 году в его собственной типографии вышли «Шри Чайтанья-шикшамрита» и «Бхагавад-гита».",
    "hi": "नड़ाइल में उन्होंने और उनकी पत्नी ने दीक्षा ली थी, और वहीं उन्होंने सज्जन-तोषणी पत्रिका आरम्भ की। 1886 में उनके अपने मुद्रणालय से श्री चैतन्य-शिक्षामृत और भगवद्गीता प्रकाशित हुईं।",
    "bn": "নড়াইলে তিনি ও তাঁর স্ত্রী দীক্ষা নিয়েছিলেন, আর সেখানেই তিনি সজ্জনতোষণী পত্রিকা শুরু করেন। 1886 সালে তাঁর নিজের মুদ্রণালয় থেকে শ্রীচৈতন্যশিক্ষামৃত ও ভগবদ্গীতা প্রকাশিত হয়।"
-  }
+  },
+  "old": true
  },
  {
   "id": "wife",
   "block": "bv-wife",
   "media": "bhagavati",
   "title": {
-   "en": "Bhagavatī Devī",
-   "ru": "Бхагавати Деви",
-   "hi": "भगवती देवी",
-   "bn": "ভগবতী দেবী"
+   "en": "Bhagavatī Devī, the wife of Śrīla Bhaktivinoda Ṭhākura",
+   "ru": "Бхагавати Деви, супруга Шрилы Бхактивиноды Тхакура",
+   "hi": "भगवती देवी, श्रील भक्तिविनोद ठाकुर की पत्नी",
+   "bn": "ভগবতী দেবী, শ্রীল ভক্তিবিনোদ ঠাকুরের পত্নী"
   },
   "text": {
-   "en": "His wife. In Narail they took dīkṣā together.",
-   "ru": "Его супруга. В Нараиле они вместе приняли дикшу.",
-   "hi": "उनकी पत्नी। नड़ाइल में उन्होंने साथ दीक्षा ली।",
-   "bn": "তাঁর স্ত্রী। নড়াইলে তাঁরা একসঙ্গে দীক্ষা নেন।"
+   "en": "In Narail husband and wife took dīkṣā together.",
+   "ru": "Дикшу в Нараиле супруги приняли вместе.",
+   "hi": "नड़ाइल में पति-पत्नी ने साथ दीक्षा ली।",
+   "bn": "নড়াইলে স্বামী-স্ত্রী একসঙ্গে দীক্ষা নেন।"
   },
   "note": {
    "en": "Photograph taken about 1910",
@@ -811,14 +1039,7 @@
    "bn": "মায়াপুর"
   },
   "cite": "dream",
-  "own": {
-   "tab": {
-    "en": "Māyāpur",
-    "ru": "Маяпур",
-    "hi": "मायापुर",
-    "bn": "মায়াপুর"
-   }
-  }
+  "old": true
  },
  {
   "id": "light",
@@ -875,12 +1096,14 @@
      }
     }
    ]
-  }
+  },
+  "old": true
  },
  {
   "id": "found",
   "block": "verse",
-  "cite": "mayapur"
+  "cite": "mayapur",
+  "old": true
  },
  {
   "id": "rupee",
@@ -909,7 +1132,8 @@
    "ru": "столько он просил у каждого.",
    "hi": "वे हर व्यक्ति से इतना ही माँगते थे।",
    "bn": "প্রত্যেকের কাছে তিনি এইটুকুই চাইতেন।"
-  }
+  },
+  "old": true
  },
  {
   "id": "temple",
@@ -921,7 +1145,8 @@
    "ru": "Храм Ведического Планетария в Маяпуре, образ архитекторов",
    "hi": "मायापुर का वैदिक तारामण्डल मन्दिर, वास्तुकारों का चित्र",
    "bn": "মায়াপুরের বৈদিক তারামণ্ডল মন্দির, স্থপতিদের আঁকা ছবি"
-  }
+  },
+  "old": true
  },
  {
   "id": "godruma",
@@ -963,12 +1188,165 @@
      "bn": "তাঁর পড়ার ঘর"
     }
    }
-  ]
+  ],
+  "old": true
  },
  {
   "id": "hatta",
   "block": "verse",
-  "cite": "hatta"
+  "cite": "hatta",
+  "old": true
+ },
+ {
+  "id": "mayapur",
+  "block": "pl-lila",
+  "two": true,
+  "chapter": {
+   "en": "1887–1894",
+   "ru": "1887–1894 годы"
+  },
+  "title": {
+   "en": "Navadvīpa and Māyāpur: the place of the appearance of Gaurāṅga Mahāprabhu",
+   "ru": "Навадвипа и Маяпур: место явления Гауранги Махапрабху"
+  },
+  "text": {
+   "en": "Tarakeshwar, Navadvīpa, Godruma, Māyāpur",
+   "ru": "Таракешвар, Навадвипа, Годрума, Маяпур"
+  },
+  "cites": [
+   "dream",
+   "mayapur",
+   "temple",
+   "hatta",
+   "rupee"
+  ],
+  "own": {
+   "tab": {
+    "en": "Navadvīpa and Māyāpur, 1887–1894",
+    "ru": "Навадвипа и Маяпур, 1887–1894"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "The dream in Tarakeshwar: words about Navadvīpa",
+      "ru": "Сон в Таракешваре: слова о Навадвипе"
+     },
+     "where": {
+      "en": "Tarakeshwar, 1887",
+      "ru": "Таракешвар, 1887 год"
+     },
+     "text": {
+      "en": "In 1887 in Tarakeshwar Śrīla Bhaktivinoda Ṭhākura hears words in a dream and writes them down in the autobiography. The same year brings the service in Krishnanagar and the first journey to Navadvīpa.",
+      "ru": "В 1887 году в Таракешваре Шрила Бхактивинода Тхакур слышит во сне слова и записывает их в автобиографии. В том же году начинается служба в Кришнанагаре и первая поездка в Навадвипу."
+     },
+     "ref": {
+      "en": "the autobiography Svalikhita-jīvanī, paragraph 341",
+      "ru": "автобиография «Свалкхита-дживани», абзац 341"
+     },
+     "read": "sources",
+     "cite": "dream"
+    },
+    {
+     "title": {
+      "en": "Śrīla Bhaktivinoda Ṭhākura finds the place of the appearance of Gaurāṅga Mahāprabhu",
+      "ru": "Шрила Бхактивинода Тхакур находит место явления Гауранги Махапрабху"
+     },
+     "where": {
+      "en": "Navadvīpa and Ballāl-dīghi, district of Nadia",
+      "ru": "Навадвипа и Баллал-дигхи, округ Надия"
+     },
+     "text": {
+      "en": "From Krishnanagar Śrīla Bhaktivinoda Ṭhākura goes to Navadvīpa every Saturday. At ten o’clock at night, from a roof in Navadvīpa, a large building flooded with light is seen across the Ganges to the north; in the morning a palm tree stands on that spot. The old residents at Ballāl-dīghi tell that Gaurāṅga Mahāprabhu appeared near this place. Śrīla Prabhupāda spoke of this finding in London in 1971.",
+      "ru": "Из Кришнанагара Шрила Бхактивинода Тхакур каждую субботу едет в Навадвипу. В десять часов вечера с крыши в Навадвипе видно за Гангой, на севере, большое здание, залитое светом; утром на том месте стоит пальма. Старожилы у Баллал-дигхи рассказывают: рядом с этим местом явился Гауранга Махапрабху. Об этом открытии Шрила Прабхупада говорил в Лондоне в 1971 году."
+     },
+     "ref": {
+      "en": "the lecture of Śrīla Prabhupāda, London, September 3, 1971",
+      "ru": "лекция Шрилы Прабхупады, Лондон, 3 сентября 1971 года"
+     },
+     "read": "sources",
+     "cite": "mayapur",
+     "media": "yogapitha",
+     "cap": {
+      "en": "The Yogapīṭha in Māyāpur today",
+      "ru": "Йогапитх в Маяпуре сегодня"
+     }
+    },
+    {
+     "title": {
+      "en": "The book Śrī Navadvīpa-dhāma-māhātmya comes out",
+      "ru": "Выходит книга «Шри Навадвипа-дхама-махатмья»"
+     },
+     "where": {
+      "en": "1890",
+      "ru": "1890 год"
+     },
+     "text": {
+      "en": "In 1888 the land of Surabhi-kuñja in Godruma is obtained. In 1890 Śrīla Bhaktivinoda Ṭhākura brings out the book Śrī Navadvīpa-dhāma-māhātmya. The book speaks of a temple and of the worship of Gaurāṅga Mahāprabhu.",
+      "ru": "В 1888 году получена земля Сурабхи-кундж в Годруме. В 1890 году Шрила Бхактивинода Тхакур выпускает книгу «Шри Навадвипа-дхама-махатмья». В книге сказано о храме и о поклонении Гауранге Махапрабху."
+     },
+     "ref": {
+      "en": "Śrī Navadvīpa-dhāma-māhātmya, Parikramā-khaṇḍa, chapter 5",
+      "ru": "«Шри Навадвипа-дхама-махатмья», Парикрама-кханда, глава 5"
+     },
+     "read": "sources",
+     "cite": "temple",
+     "media": "house",
+     "cap": {
+      "en": "The house of Śrīla Bhaktivinoda Ṭhākura in Godruma",
+      "ru": "Дом Шрилы Бхактивиноды Тхакура в Годруме"
+     }
+    },
+    {
+     "title": {
+      "en": "Nāma-haṭṭa in Godruma and two years of preaching",
+      "ru": "Нама-хатта в Годруме и два года проповеди"
+     },
+     "where": {
+      "en": "Godruma, Navadvīpa, 1890–1891",
+      "ru": "Годрума, Навадвипа, 1890–1891 годы"
+     },
+     "text": {
+      "en": "In 1890 nāma-haṭṭa, the marketplace of the holy name, begins in Godruma. In 1891 Śrīla Bhaktivinoda Ṭhākura takes a leave of two years and goes out to preach: Ramjivanpur, Ghatal, Basirhat. A song of the Gītāvalī sings of the marketplace of the holy name in Godruma.",
+      "ru": "В 1890 году в Годруме начинается нама-хатта, рынок святого имени. В 1891 году Шрила Бхактивинода Тхакур берёт отпуск на два года и едет проповедовать: Рамдживанпур, Гхатал, Басирхат. О рынке святого имени в Годруме поёт песня из «Гитавали»."
+     },
+     "ref": {
+      "en": "Gītāvalī, Śrī Nagara-kīrtana, Song 1",
+      "ru": "«Гитавали», Шри Нагара-киртана, песня 1"
+     },
+     "read": "sources",
+     "cite": "hatta",
+     "media": "study",
+     "cap": {
+      "en": "The study of Śrīla Bhaktivinoda Ṭhākura in the house in Godruma",
+      "ru": "Кабинет Шрилы Бхактивиноды Тхакура в доме в Годруме"
+     }
+    },
+    {
+     "title": {
+      "en": "The Deities of Gaurāṅga Mahāprabhu are installed in Māyāpur; collecting for the temple begins",
+      "ru": "В Маяпуре установлены Мурти Гауранги Махапрабху; начат сбор на храм"
+     },
+     "where": {
+      "en": "Māyāpur and Calcutta, 1894",
+      "ru": "Маяпур и Калькутта, 1894 год"
+     },
+     "text": {
+      "en": "In the spring of 1894 the Deities of Gaurāṅga Mahāprabhu are installed in Māyāpur. On October 4 Śrīla Bhaktivinoda Ṭhākura leaves government service and goes to collect for the temple, asking one rupee of each person. On December 6, 1894, the newspaper Amrita Bazar Patrika writes about it; Babu Kedar Nath Dutt in the report is Śrīla Bhaktivinoda Ṭhākura.",
+      "ru": "Весной 1894 года в Маяпуре установлены Мурти Гауранги Махапрабху. 4 октября Шрила Бхактивинода Тхакур оставляет государственную службу и идёт собирать на храм: у каждого просит одну рупию. 6 декабря 1894 года об этом пишет газета «Амрита Базар Патрика»; Бабу Кедарнатх Датта в заметке и есть Шрила Бхактивинода Тхакур."
+     },
+     "ref": {
+      "en": "Amrita Bazar Patrika, December 6, 1894",
+      "ru": "«Амрита Базар Патрика», 6 декабря 1894 года"
+     },
+     "read": "sources",
+     "cite": "rupee"
+    }
+   ],
+   "versesLabel": {
+    "en": "Where it is told",
+    "ru": "Где сказано"
+   }
+  }
  },
  {
   "id": "hand",
@@ -981,10 +1359,10 @@
    "bn": "21 জুন 1896"
   },
   "title": {
-   "en": "He wrote down his life himself, in a letter to his son.",
-   "ru": "Свою жизнь он записал сам, в письме сыну.",
-   "hi": "अपना जीवन उन्होंने स्वयं लिखा, अपने पुत्र को पत्र में।",
-   "bn": "নিজের জীবন তিনি নিজেই লিখেছেন, পুত্রকে লেখা পত্রে।"
+   "en": "The autobiography of Śrīla Bhaktivinoda Ṭhākura is written as a letter to a son",
+   "ru": "Автобиография Шрилы Бхактивиноды Тхакура написана как письмо сыну",
+   "hi": "श्रील भक्तिविनोद ठाकुर की आत्मकथा पुत्र को पत्र के रूप में लिखी गई",
+   "bn": "শ্রীল ভক্তিবিনোদ ঠাকুরের আত্মজীবনী পুত্রকে লেখা পত্ররূপে রচিত"
   },
   "text": {
    "en": "The first page of the manuscript, addressed to Lalitā Prasāda from Bhakti Bhavan in Calcutta.",
@@ -1003,10 +1381,10 @@
    "bn": "রচনাবলি"
   },
   "title": {
-   "en": "Books, songs, articles",
-   "ru": "Книги, бхаджаны, статьи",
-   "hi": "पुस्तकें, भजन, लेख",
-   "bn": "গ্রন্থ, গান, প্রবন্ধ"
+   "en": "The books, songs and articles of Śrīla Bhaktivinoda Ṭhākura",
+   "ru": "Книги, бхаджаны и статьи Шрилы Бхактивиноды Тхакура",
+   "hi": "श्रील भक्तिविनोद ठाकुर की पुस्तकें, भजन और लेख",
+   "bn": "শ্রীল ভক্তিবিনোদ ঠাকুরের গ্রন্থ, গান ও প্রবন্ধ"
   },
   "cite": "night",
   "own": {
@@ -1118,7 +1496,8 @@
      }
     }
    ]
-  }
+  },
+  "old": true
  },
  {
   "id": "west",
@@ -1137,10 +1516,10 @@
    "bn": "1896"
   },
   "title": {
-   "en": "The book that went to the West.",
-   "ru": "Книга, которая ушла на Запад.",
-   "hi": "पश्चिम गई पुस्तक।",
-   "bn": "যে গ্রন্থ পাশ্চাত্যে গেল।"
+   "en": "The book of 1896 on Gaurāṅga Mahāprabhu is sent to the West",
+   "ru": "Книга 1896 года о Гауранге Махапрабху отправлена на Запад",
+   "hi": "1896 की गौरांग महाप्रभु विषयक पुस्तक पश्चिम भेजी गई",
+   "bn": "1896 সালের গৌরাঙ্গ মহাপ্রভু-বিষয়ক গ্রন্থ পাশ্চাত্যে প্রেরিত"
   },
   "text": {
    "en": "Sanskrit verses with an English introduction of 63 pages, “Life and Precepts”. On the title page: M.R.A.S., member of the Royal Asiatic Society of London.",
@@ -1150,7 +1529,8 @@
   },
   "cites": [
    "montreal",
-   "ras"
+   "ras",
+   "frazer"
   ],
   "own": {
    "read": {
@@ -1163,10 +1543,10 @@
     }
    },
    "tab": {
-    "en": "The West",
-    "ru": "Запад",
-    "hi": "पश्चिम",
-    "bn": "পাশ্চাত্য"
+    "en": "The book of 1896",
+    "ru": "Книга 1896 года",
+    "hi": "1896 की पुस्तक",
+    "bn": "1896 সালের গ্রন্থ"
    }
   }
  },
@@ -1204,10 +1584,55 @@
   "cites": [
    "rost",
    "frazer"
-  ]
+  ],
+  "old": true
  },
  {
-  "id": "lands",
+  "id": "close",
+  "block": "bv-close",
+  "chapter": {
+   "en": "Disappearance",
+   "ru": "Уход",
+   "hi": "तिरोभाव",
+   "bn": "তিরোভাব"
+  },
+  "media": "samadhi",
+  "date": {
+   "en": "June 23, 1914",
+   "ru": "23 июня 1914 года",
+   "hi": "23 जून 1914",
+   "bn": "23 জুন 1914"
+  },
+  "title": {
+   "en": "The disappearance of Śrīla Bhaktivinoda Ṭhākura in the house Bhakti Bhavan in Calcutta",
+   "ru": "Уход Шрилы Бхактивиноды Тхакура в доме Бхакти Бхаван в Калькутте",
+   "hi": "कलकत्ता के भक्ति भवन में श्रील भक्तिविनोद ठाकुर का तिरोभाव",
+   "bn": "কলকাতার ভক্তিভবনে শ্রীল ভক্তিবিনোদ ঠাকুরের তিরোভাব"
+  },
+  "note": {
+   "en": "The samādhi ceremony in Godruma, December 1914",
+   "ru": "Церемония самадхи в Годруме, декабрь 1914 года",
+   "hi": "गोद्रुम में समाधि-समारोह, दिसंबर 1914",
+   "bn": "গোদ্রুমে সমাধি-অনুষ্ঠান, ডিসেম্বর 1914"
+  },
+  "cite": "poem",
+  "text": {
+   "en": "In 1908, six years earlier, the order of renunciation had been accepted.",
+   "ru": "За шесть лет до ухода, в 1908 году, принято отречение от мира.",
+   "hi": "1908 में विरक्त-आश्रम स्वीकार किया गया था।",
+   "bn": "1908 সালে বৈরাগ্য-আশ্রম গৃহীত হয়েছিল।"
+  },
+  "own": {
+   "tab": {
+    "en": "Disappearance, 1914",
+    "ru": "Уход, 1914",
+    "hi": "तिरोभाव, 1914",
+    "bn": "তিরোভাব, 1914"
+   }
+  }
+ },
+ {
+  "id": "lands-was",
   "block": "bv-lands",
   "chapter": {
    "en": "The prediction",
@@ -1298,19 +1723,245 @@
       "bn": "নিউ ইয়র্ক, 9 অক্টোবর 1966 পার্কে কীর্তন"
      }
     }
-   ],
+   ]
+  },
+  "old": true
+ },
+ {
+  "id": "lands",
+  "block": "pl-lila",
+  "two": true,
+  "chapter": {
+   "en": "Five countries",
+   "ru": "Пять стран"
+  },
+  "title": {
+   "en": "The words about five countries and the coming of the holy name to them",
+   "ru": "Слова о пяти странах и приход святого имени в эти страны"
+  },
+  "text": {
+   "en": "England, France, Russia, Prussia, America",
+   "ru": "Англия, Франция, Россия, Пруссия, Америка"
+  },
+  "cites": [
+   "lands",
+   "sb-4-22-42"
+  ],
+  "own": {
    "tab": {
-    "en": "The prediction",
-    "ru": "Предсказание",
-    "hi": "भविष्यवाणी",
-    "bn": "ভবিষ্যদ্বাণী"
+    "en": "The holy name in five countries",
+    "ru": "Святое имя в пяти странах"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "The words of Śrīla Bhaktivinoda Ṭhākura about five countries and the name of Gaurāṅga Mahāprabhu",
+      "ru": "Слова Шрилы Бхактивиноды Тхакура о пяти странах и имени Гауранги Махапрабху"
+     },
+     "where": {
+      "en": "The journal Sajjana-toṣaṇī, volume 4, issue 3",
+      "ru": "Журнал «Саджджана-тошани», том 4, выпуск 3"
+     },
+     "text": {
+      "en": "The words stand in the article “Nitya-dharma-sūryodaya” in the journal Sajjana-toṣaṇī; the author of the article is Śrīla Bhaktivinoda Ṭhākura.",
+      "ru": "Слова стоят в статье «Нитья-дхарма-сурьодая» в журнале «Саджджана-тошани»; автор статьи: Шрила Бхактивинода Тхакур."
+     },
+     "ref": {
+      "en": "Sajjana-toṣaṇī, volume 4, issue 3",
+      "ru": "«Саджджана-тошани», том 4, выпуск 3"
+     },
+     "read": "sources",
+     "cite": "lands"
+    },
+    {
+     "title": {
+      "en": "Śrīla Prabhupāda brings the holy name to the five countries named",
+      "ru": "Шрила Прабхупада приносит святое имя в пять названных стран"
+     },
+     "where": {
+      "en": "New York, Hamburg, London, Moscow, Paris, 1966–1971",
+      "ru": "Нью-Йорк, Гамбург, Лондон, Москва, Париж, 1966–1971 годы"
+     },
+     "text": {
+      "en": "America: New York, kīrtana in the park on October 9, 1966. Prussia: Hamburg, the arrival on August 25, 1969. England: London, the temple opens on December 14, 1969. Russia: Moscow, five days in June 1971. France: Paris, the first visit on June 25, 1971.",
+      "ru": "Америка: Нью-Йорк, киртан в парке 9 октября 1966 года. Пруссия: Гамбург, приезд 25 августа 1969 года. Англия: Лондон, храм открыт 14 декабря 1969 года. Россия: Москва, пять дней в июне 1971 года. Франция: Париж, первый приезд 25 июня 1971 года."
+     },
+     "ref": {
+      "en": "Śrīla Prabhupāda-līlāmṛta, volume 1, chapters 20, 30 and 34; volume 2, chapter 62",
+      "ru": "«Шрила Прабхупада-лиламрита», том 1, главы 20, 30 и 34; том 2, глава 62"
+     },
+     "read": "sources",
+     "cite": "sb-4-22-42"
+    }
+   ],
+   "versesLabel": {
+    "en": "Where it is told",
+    "ru": "Где сказано"
    }
   }
  },
  {
   "id": "will",
   "block": "verse",
-  "cite": "cc-10-160"
+  "cite": "cc-10-160",
+  "old": true
+ },
+ {
+  "id": "words",
+  "block": "pl-lila",
+  "two": true,
+  "chapter": {
+   "en": "Instructions",
+   "ru": "Наставления"
+  },
+  "title": {
+   "en": "The instructions of Śrīla Bhaktivinoda Ṭhākura",
+   "ru": "Наставления Шрилы Бхактивиноды Тхакура"
+  },
+  "text": {
+   "en": "From the speech “The Bhagavat”, Dinajpur, 1869",
+   "ru": "Из речи «The Bhagavat», Динаджпур, 1869 год"
+  },
+  "cites": [
+   "d-think",
+   "d-suns",
+   "d-gift",
+   "d-love",
+   "d-free",
+   "maha"
+  ],
+  "own": {
+   "tab": {
+    "en": "Instructions",
+    "ru": "Наставления"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "The thought of an author must grow in the reader",
+      "ru": "Мысль автора должна расти в читателе"
+     },
+     "where": {
+      "en": "Dinajpur, 1869",
+      "ru": "Динаджпур, 1869 год"
+     },
+     "text": {
+      "en": "In the speech “The Bhagavat” Śrīla Bhaktivinoda Ṭhākura speaks of how books are to be read.",
+      "ru": "В речи «The Bhagavat» Шрила Бхактивинода Тхакур говорит о том, как читать книги."
+     },
+     "ref": {
+      "en": "the speech “The Bhagavat”, 1869",
+      "ru": "речь «The Bhagavat», 1869 год"
+     },
+     "read": "sources",
+     "cite": "d-think"
+    },
+    {
+     "title": {
+      "en": "Great souls are like suns",
+      "ru": "Великие души подобны солнцам"
+     },
+     "where": {
+      "en": "Dinajpur, 1869",
+      "ru": "Динаджпур, 1869 год"
+     },
+     "text": {
+      "en": "The same speech speaks of great souls and of the generations that follow them.",
+      "ru": "В той же речи сказано о великих душах и о поколениях, которые идут за ними."
+     },
+     "ref": {
+      "en": "the speech “The Bhagavat”, 1869",
+      "ru": "речь «The Bhagavat», 1869 год"
+     },
+     "read": "sources",
+     "cite": "d-suns"
+    },
+    {
+     "title": {
+      "en": "A gift to man in whatever country and society",
+      "ru": "Дар человеку любой страны и любого общества"
+     },
+     "where": {
+      "en": "Dinajpur, 1869",
+      "ru": "Динаджпур, 1869 год"
+     },
+     "text": {
+      "en": "Words of the same speech about those for whom this gift is meant.",
+      "ru": "Слова той же речи о том, кому предназначен этот дар."
+     },
+     "ref": {
+      "en": "the speech “The Bhagavat”, 1869",
+      "ru": "речь «The Bhagavat», 1869 год"
+     },
+     "read": "sources",
+     "cite": "d-gift"
+    },
+    {
+     "title": {
+      "en": "Vaiṣṇavism is absolute love",
+      "ru": "Вайшнавизм есть абсолютная любовь"
+     },
+     "where": {
+      "en": "Dinajpur, 1869",
+      "ru": "Динаджпур, 1869 год"
+     },
+     "text": {
+      "en": "In one sentence Śrīla Bhaktivinoda Ṭhākura says what Vaiṣṇavism is.",
+      "ru": "Одной фразой Шрила Бхактивинода Тхакур говорит, что такое вайшнавизм."
+     },
+     "ref": {
+      "en": "the speech “The Bhagavat”, 1869",
+      "ru": "речь «The Bhagavat», 1869 год"
+     },
+     "read": "sources",
+     "cite": "d-love"
+    },
+    {
+     "title": {
+      "en": "The Bhāgavata is a religion of liberty",
+      "ru": "«Бхагавата» есть религия свободы"
+     },
+     "where": {
+      "en": "Dinajpur, 1869",
+      "ru": "Динаджпур, 1869 год"
+     },
+     "text": {
+      "en": "Words of the speech about the Bhāgavata itself.",
+      "ru": "Слова речи о самой «Бхагавате»."
+     },
+     "ref": {
+      "en": "the speech “The Bhagavat”, 1869",
+      "ru": "речь «The Bhagavat», 1869 год"
+     },
+     "read": "sources",
+     "cite": "d-free"
+    },
+    {
+     "title": {
+      "en": "From prema to mahābhāva",
+      "ru": "От премы к махабхаве"
+     },
+     "where": {
+      "en": "Dinajpur, 1869",
+      "ru": "Динаджпур, 1869 год"
+     },
+     "text": {
+      "en": "In the same speech Śrīla Bhaktivinoda Ṭhākura names the stage above prema.",
+      "ru": "В той же речи Шрила Бхактивинода Тхакур называет ступень выше премы."
+     },
+     "ref": {
+      "en": "the speech “The Bhagavat”, 1869",
+      "ru": "речь «The Bhagavat», 1869 год"
+     },
+     "read": "sources",
+     "cite": "maha"
+    }
+   ],
+   "versesLabel": {
+    "en": "Where it is told",
+    "ru": "Где сказано"
+   }
+  }
  },
  {
   "id": "wave",
@@ -1342,7 +1993,7 @@
       "ru": "Подготовка"
      },
      "text": {
-      "en": "In 1896 Śrīla Bhaktivinoda Ṭhākura sent to the West his book on the life and precepts of Gaurāṅga Mahāprabhu.",
+      "en": "In 1896 Śrīla Bhaktivinoda Ṭhākura sent to the West the book on the life and precepts of Gaurāṅga Mahāprabhu.",
       "ru": "В 1896 году Шрила Бхактивинода Тхакур отправил на Запад свою книгу о жизни и наставлениях Гауранги Махапрабху."
      },
      "cite": "montreal"
@@ -1354,7 +2005,7 @@
      },
      "text": {
       "en": "Śrīla Bhaktivinoda Ṭhākura prayed for a son who would preach the teachings of Gaurāṅga Mahāprabhu everywhere. That son is Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda.",
-      "ru": "Шрила Бхактивинода Тхакур молился о сыне, который будет всюду проповедовать учение Гауранги Махапрабху. Этот сын — Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада."
+      "ru": "Шрила Бхактивинода Тхакур молился о сыне, который будет всюду проповедовать учение Гауранги Махапрабху. Этот сын: Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада."
      },
      "cite": "sb-3-22-19"
     },
@@ -1375,8 +2026,8 @@
       "ru": "В Махабхава Дхаме"
      },
      "text": {
-      "en": "Śrīla Bhaktivinoda Ṭhākura spoke of mahābhāva in Dinajpur in 1869. This word stands in the name of Mahābhāva Dhāma and in the names of its Deities: Nitāi Mahābhāva Rasarāja Gaurāṅga Mahāprabhu; Mahābhāva Svarūpiṇī Gaurāṅgī Śrī Rādhā and Her beloved Rasika Śekhara Rasarāja Śyāmasundara.",
-      "ru": "О махабхаве Шрила Бхактивинода Тхакур говорил в Динаджпуре в 1869 году. Это слово стоит в имени Махабхава Дхамы и в именах её Божеств: Нитай Махабхава Расарадж Гауранга Махапрабху; Махабхава Сварупини Гауранги Шри Радха и Её возлюбленный Расика Шекхар Расарадж Шьямасундара."
+      "en": "Śrīla Bhaktivinoda Ṭhākura spoke of mahābhāva in Dinajpur in 1869. This word entered the name of Mahābhāva Dhāma and the names of its Deities: Nitāi Mahābhāva Rasarāja Gaurāṅga Mahāprabhu; Mahābhāva Svarūpiṇī Gaurāṅgī Śrī Rādhā and Her beloved Rasika Śekhara Rasarāja Śyāmasundara.",
+      "ru": "О махабхаве Шрила Бхактивинода Тхакур говорил в Динаджпуре в 1869 году. Это слово вошло в имя Махабхава Дхамы и в имена её Божеств: Нитай Махабхава Расарадж Гауранга Махапрабху; Махабхава Сварупини Гауранги Шри Радха и Её возлюбленный Расика Шекхар Расарадж Шьямасундара."
      },
      "cite": "maha"
     }
@@ -1392,13 +2043,14 @@
    "ru": "Связи"
   },
   "title": {
-   "en": "Those beside Śrīla Bhaktivinoda Ṭhākura",
-   "ru": "Те, кто рядом со Шрилой Бхактивинодой Тхакуром"
+   "en": "With whom Śrīla Bhaktivinoda Ṭhākura is connected",
+   "ru": "С кем связан Шрила Бхактивинода Тхакур"
   },
   "cites": [
    "god",
    "sb-3-22-19",
    "puri-name",
+   "jdb",
    "poem",
    "sb-4-22-42"
   ],
@@ -1410,8 +2062,8 @@
    "items": [
     {
      "kind": {
-      "en": "Of Him Śrīla Bhaktivinoda Ṭhākura wrote in his autobiography",
-      "ru": "О Нём Шрила Бхактивинода Тхакур написал в автобиографии"
+      "en": "Of Gaurāṅga Mahāprabhu Śrīla Bhaktivinoda Ṭhākura wrote in the autobiography",
+      "ru": "О Гауранге Махапрабху Шрила Бхактивинода Тхакур написал в автобиографии"
      },
      "name": {
       "en": "Gaurāṅga Mahāprabhu",
@@ -1446,8 +2098,20 @@
     },
     {
      "kind": {
-      "en": "At his samādhi in Purī Śrīla Bhaktivinoda Ṭhākura wrote stanzas in 1871",
-      "ru": "У его самадхи в Пури Шрила Бхактивинода Тхакур написал строфы в 1871 году"
+      "en": "Śrīla Bhaktivinoda Ṭhākura first met Śrīla Jagannātha dāsa Bābājī Mahārāja in Vṛndāvana in 1881",
+      "ru": "Шрила Бхактивинода Тхакур впервые встретил Шрилу Джаганнатху даса Бабаджи Махараджа во Вриндаване в 1881 году"
+     },
+     "name": {
+      "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja",
+      "ru": "Шрила Джаганнатха дас Бабаджи Махарадж"
+     },
+     "cite": "jdb",
+     "to": "jagannatha-babaji"
+    },
+    {
+     "kind": {
+      "en": "At the samādhi of Śrīla Haridāsa Ṭhākura in Purī Śrīla Bhaktivinoda Ṭhākura wrote stanzas in 1871",
+      "ru": "У самадхи Шрилы Харидаса Тхакура в Пури Шрила Бхактивинода Тхакур написал строфы в 1871 году"
      },
      "name": {
       "en": "Śrīla Haridāsa Ṭhākura",
@@ -1458,8 +2122,8 @@
     },
     {
      "kind": {
-      "en": "Writes of Śrīla Bhaktivinoda Ṭhākura and his son",
-      "ru": "Пишет о Шриле Бхактивиноде Тхакуре и его сыне"
+      "en": "Writes of Śrīla Bhaktivinoda Ṭhākura and Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+      "ru": "Пишет о Шриле Бхактивиноде Тхакуре и Шриле Бхактисиддханте Сарасвати Тхакуре Прабхупаде"
      },
      "name": {
       "en": "Śrīla Prabhupāda",
@@ -1475,10 +2139,10 @@
   "id": "voice",
   "block": "bv-voice",
   "title": {
-   "en": "Śrīla Prabhupāda speaks about him",
-   "ru": "Шрила Прабхупада говорит о нём",
-   "hi": "श्रील प्रभुपाद उनके विषय में बोलते हैं",
-   "bn": "শ্রীল প্রভুপাদ তাঁর কথা বলছেন"
+   "en": "A lecture of Śrīla Prabhupāda about Śrīla Bhaktivinoda Ṭhākura",
+   "ru": "Лекция Шрилы Прабхупады о Шриле Бхактивиноде Тхакуре",
+   "hi": "श्रील भक्तिविनोद ठाकुर पर श्रील प्रभुपाद का व्याख्यान",
+   "bn": "শ্রীল ভক্তিবিনোদ ঠাকুর সম্বন্ধে শ্রীল প্রভুপাদের প্রবচন"
   },
   "text": {
    "en": "Lecture on the appearance day of Śrīla Bhaktivinoda Ṭhākura. In English, one hour.",
@@ -1501,10 +2165,10 @@
   "id": "years",
   "block": "bv-years",
   "title": {
-   "en": "His life by years",
-   "ru": "Жизнь по годам",
-   "hi": "वर्षों में उनका जीवन",
-   "bn": "বছরে বছরে তাঁর জীবন"
+   "en": "The life of Śrīla Bhaktivinoda Ṭhākura by years",
+   "ru": "Жизнь Шрилы Бхактивиноды Тхакура по годам",
+   "hi": "वर्षों में श्रील भक्तिविनोद ठाकुर का जीवन",
+   "bn": "বছরে বছরে শ্রীল ভক্তিবিনোদ ঠাকুরের জীবন"
   },
   "play": {
    "en": "All years",
@@ -1522,10 +2186,10 @@
       "bn": "1838"
      },
      "text": {
-      "en": "September 2: he appears in Birnagar.",
-      "ru": "2 сентября явился в Бирнагаре.",
-      "hi": "2 सितंबर: वे बीरनगर में प्रकट होते हैं।",
-      "bn": "2 সেপ্টেম্বর: তিনি বীরনগরে আবির্ভূত হন।"
+      "en": "September 2: the appearance in Birnagar.",
+      "ru": "2 сентября: явление в Бирнагаре.",
+      "hi": "2 सितंबर: बीरनगर में आविर्भाव।",
+      "bn": "2 সেপ্টেম্বর: বীরনগরে আবির্ভাব।"
      }
     },
     {
@@ -1536,10 +2200,10 @@
       "bn": "1845"
      },
      "text": {
-      "en": "He enters the college in Krishnanagar.",
+      "en": "Entrance to the college in Krishnanagar.",
       "ru": "Поступил в колледж в Кришнанагаре.",
-      "hi": "वे कृष्णनगर के कॉलेज में प्रवेश लेते हैं।",
-      "bn": "তিনি কৃষ্ণনগরের কলেজে ভর্তি হন।"
+      "hi": "कृष्णनगर के कॉलेज में प्रवेश।",
+      "bn": "কৃষ্ণনগরের কলেজে ভর্তি।"
      }
     },
     {
@@ -1564,10 +2228,10 @@
       "bn": "1860"
      },
      "text": {
-      "en": "His book on the maṭhas of Orissa.",
+      "en": "The book on the maṭhas of Orissa.",
       "ru": "Книга о матхах Ориссы.",
-      "hi": "उड़ीसा के मठों पर उनकी पुस्तक।",
-      "bn": "উড়িষ্যার মঠ সম্বন্ধে তাঁর গ্রন্থ।"
+      "hi": "उड़ीसा के मठों पर पुस्तक।",
+      "bn": "উড়িষ্যার মঠ সম্বন্ধে গ্রন্থ।"
      }
     },
     {
@@ -1648,10 +2312,10 @@
       "bn": "1874"
      },
      "text": {
-      "en": "February 6: his son Bimalā Prasāda appears.",
-      "ru": "6 февраля явился его сын Бимала Прасада.",
-      "hi": "6 फ़रवरी: उनके पुत्र बिमला प्रसाद प्रकट होते हैं।",
-      "bn": "6 ফেব্রুয়ারি: তাঁর পুত্র বিমলাপ্রসাদ আবির্ভূত হন।"
+      "en": "February 6: the son Bimalā Prasāda appears.",
+      "ru": "6 февраля явился сын, Бимала Прасада.",
+      "hi": "6 फ़रवरी: पुत्र बिमला प्रसाद प्रकट होते हैं।",
+      "bn": "6 ফেব্রুয়ারি: পুত্র বিমলাপ্রসাদ আবির্ভূত হন।"
      }
     },
     {
@@ -1690,10 +2354,10 @@
       "bn": "1881"
      },
      "text": {
-      "en": "The journal Sajjana-toṣaṇī. In Vṛndāvana he meets Śrīla Jagannātha dāsa Bābājī Mahārāja.",
-      "ru": "Журнал «Саджджана-тошани». Во Вриндаване первая встреча: Шрила Джаганнатха дас Бабаджи Махарадж.",
-      "hi": "सज्जन-तोषणी पत्रिका। वृन्दावन में वे श्रील जगन्नाथ दास बाबाजी महाराज से मिलते हैं।",
-      "bn": "সজ্জনতোষণী পত্রিকা। বৃন্দাবনে তিনি শ্রীল জগন্নাথ দাস বাবাজী মহারাজের সাক্ষাৎ পান।"
+      "en": "The journal Sajjana-toṣaṇī. In Vṛndāvana, the first meeting with Śrīla Jagannātha dāsa Bābājī Mahārāja.",
+      "ru": "Журнал «Саджджана-тошани». Во Вриндаване первая встреча со Шрилой Джаганнатхой дасом Бабаджи Махараджем.",
+      "hi": "सज्जन-तोषणी पत्रिका। वृन्दावन में श्रील जगन्नाथ दास बाबाजी महाराज से पहली भेंट।",
+      "bn": "সজ্জনতোষণী পত্রিকা। বৃন্দাবনে শ্রীল জগন্নাথ দাস বাবাজী মহারাজের সঙ্গে প্রথম সাক্ষাৎ।"
      }
     },
     {
@@ -1732,7 +2396,7 @@
       "bn": "1886"
      },
      "text": {
-      "en": "The name Bhaktivinoda. Śrī Caitanya-śikṣāmṛta and a press of his own.",
+      "en": "The name Bhaktivinoda. Śrī Caitanya-śikṣāmṛta and a press of the author’s own.",
       "ru": "Имя Бхактивинода. «Шри Чайтанья-шикшамрита», своя типография.",
       "hi": "भक्तिविनोद नाम। श्री चैतन्य-शिक्षामृत और अपना मुद्रणालय।",
       "bn": "ভক্তিবিনোদ নাম। শ্রীচৈতন্যশিক্ষামৃত ও নিজের মুদ্রণালয়।"
@@ -1816,10 +2480,10 @@
       "bn": "1894"
      },
      "text": {
-      "en": "The Deities of Gaurāṅga Mahāprabhu in Māyāpur. October 4: he leaves government service.",
+      "en": "The Deities of Gaurāṅga Mahāprabhu in Māyāpur. October 4: government service is left.",
       "ru": "Мурти Гауранги Махапрабху в Маяпуре. 4 октября оставил службу.",
-      "hi": "मायापुर में गौरांग महाप्रभु के श्रीविग्रह। 4 अक्टूबर: वे सरकारी सेवा छोड़ते हैं।",
-      "bn": "মায়াপুরে গৌরাঙ্গ মহাপ্রভুর বিগ্রহ। 4 অক্টোবর: তিনি সরকারি চাকরি ছেড়ে দেন।"
+      "hi": "मायापुर में गौरांग महाप्रभु के श्रीविग्रह। 4 अक्टूबर: सरकारी सेवा का त्याग।",
+      "bn": "মায়াপুরে গৌরাঙ্গ মহাপ্রভুর বিগ্রহ। 4 অক্টোবর: সরকারি চাকরি ত্যাগ।"
      }
     },
     {
@@ -1858,10 +2522,10 @@
       "bn": "1897"
      },
      "text": {
-      "en": "On the full moon of Māgha he completes Jaiva-dharma in Godruma.",
-      "ru": "В полнолуние магха он завершает в Годруме «Джайва-дхарму».",
-      "hi": "माघी पूर्णिमा को वे गोद्रुम में जैव-धर्म पूर्ण करते हैं।",
-      "bn": "মাঘী পূর্ণিমায় তিনি গোদ্রুমে জৈবধর্ম সম্পূর্ণ করেন।"
+      "en": "On the full moon of Māgha Jaiva-dharma is completed in Godruma.",
+      "ru": "В полнолуние магха в Годруме завершена «Джайва-дхарма».",
+      "hi": "माघी पूर्णिमा को गोद्रुम में जैव-धर्म पूर्ण हुआ।",
+      "bn": "মাঘী পূর্ণিমায় গোদ্রুমে জৈবধর্ম সম্পূর্ণ হয়।"
      }
     },
     {
@@ -1900,10 +2564,10 @@
       "bn": "1908"
      },
      "text": {
-      "en": "He accepts the order of renunciation.",
+      "en": "The order of renunciation is accepted.",
       "ru": "Принял отречение от мира.",
-      "hi": "वे विरक्त-आश्रम स्वीकार करते हैं।",
-      "bn": "তিনি বৈরাগ্য-আশ্রম গ্রহণ করেন।"
+      "hi": "विरक्त-आश्रम स्वीकार।",
+      "bn": "বৈরাগ্য-আশ্রম গ্রহণ।"
      }
     },
     {
@@ -1914,57 +2578,346 @@
       "bn": "1914"
      },
      "text": {
-      "en": "June 23: he enters the eternal pastimes in Calcutta.",
+      "en": "June 23: entrance into the eternal pastimes in Calcutta.",
       "ru": "23 июня ушёл в вечные игры в Калькутте.",
-      "hi": "23 जून: कलकत्ता में वे नित्यलीला में प्रविष्ट होते हैं।",
-      "bn": "23 জুন: কলকাতায় তিনি নিত্যলীলায় প্রবেশ করেন।"
+      "hi": "23 जून: कलकत्ता में नित्यलीला में प्रवेश।",
+      "bn": "23 জুন: কলকাতায় নিত্যলীলায় প্রবেশ।"
      }
     }
-   ]
+   ],
+   "tab": {
+    "en": "Life by years",
+    "ru": "Жизнь по годам",
+    "hi": "वर्षों में जीवन",
+    "bn": "বছরে বছরে জীবন"
+   }
   }
  },
  {
-  "id": "close",
-  "block": "bv-close",
+  "id": "read-sources",
+  "block": "pl-books",
+  "two": true,
   "chapter": {
-   "en": "Departure",
-   "ru": "Уход",
-   "hi": "तिरोभाव",
-   "bn": "তিরোভাব"
-  },
-  "media": "samadhi",
-  "date": {
-   "en": "June 23, 1914",
-   "ru": "23 июня 1914 года",
-   "hi": "23 जून 1914",
-   "bn": "23 জুন 1914"
+   "en": "Sources",
+   "ru": "Источники"
   },
   "title": {
-   "en": "He entered the eternal pastimes in Calcutta, in Bhakti Bhavan, to the sound of saṅkīrtana.",
-   "ru": "Он ушёл в вечные игры в Калькутте, в доме Бхакти Бхаван, под звуки санкиртаны.",
-   "hi": "कलकत्ता के भक्ति भवन में, संकीर्तन की ध्वनि के बीच, वे नित्यलीला में प्रविष्ट हुए।",
-   "bn": "কলকাতার ভক্তিভবনে, সংকীর্তনের ধ্বনির মাঝে, তিনি নিত্যলীলায় প্রবেশ করেন।"
-  },
-  "note": {
-   "en": "The samādhi ceremony in Godruma, December 1914",
-   "ru": "Церемония самадхи в Годруме, декабрь 1914 года",
-   "hi": "गोद्रुम में समाधि-समारोह, दिसंबर 1914",
-   "bn": "গোদ্রুমে সমাধি-অনুষ্ঠান, ডিসেম্বর 1914"
-  },
-  "cite": "poem",
-  "text": {
-   "en": "In 1908 he had accepted the order of renunciation.",
-   "ru": "За шесть лет до этого, в 1908 году, он принял отречение от мира.",
-   "hi": "1908 में उन्होंने विरक्त-आश्रम स्वीकार किया था।",
-   "bn": "1908 সালে তিনি বৈরাগ্য-আশ্রম গ্রহণ করেছিলেন।"
+   "en": "Where Śrīla Bhaktivinoda Ṭhākura is spoken of",
+   "ru": "Где сказано о Шриле Бхактивиноде Тхакуре"
   },
   "own": {
    "tab": {
-    "en": "Departure",
-    "ru": "Уход",
-    "hi": "तिरोभाव",
-    "bn": "তিরোভাব"
-   }
+    "en": "Sources",
+    "ru": "Источники"
+   },
+   "items": [
+    {
+     "book": {
+      "en": "Autobiography Svalikhita-jīvanī",
+      "ru": "Автобиография «Свалкхита-дживани»"
+     },
+     "by": {
+      "en": "Śrīla Bhaktivinoda Ṭhākura",
+      "ru": "Шрила Бхактивинода Тхакур"
+     },
+     "text": {
+      "en": "The appearance and the family, the reading in Dinajpur, the daily darśana in Purī, the instruction of Śrīla Svarūpa dāsa Bābājī, the dream in Tarakeshwar.",
+      "ru": "Явление и семья, чтение в Динаджпуре, ежедневный даршан в Пури, наставление Шрилы Сварупы даса Бабаджи, сон в Таракешваре."
+     },
+     "ref": {
+      "en": "paragraphs 246, 256, 270 and 341",
+      "ru": "абзацы 246, 256, 270 и 341"
+     }
+    },
+    {
+     "book": {
+      "en": "Speech “The Bhagavat”",
+      "ru": "Речь «The Bhagavat»"
+     },
+     "by": {
+      "en": "Śrīla Bhaktivinoda Ṭhākura",
+      "ru": "Шрила Бхактивинода Тхакур"
+     },
+     "text": {
+      "en": "How a book about Gaurāṅga Mahāprabhu came to hand, and the instructions of the speech, among them the words about mahābhāva.",
+      "ru": "Как книга о Гауранге Махапрабху попала в руки, и наставления речи, среди них слова о махабхаве."
+     },
+     "ref": {
+      "en": "Dinajpur · 1869",
+      "ru": "Динаджпур · 1869 год"
+     }
+    },
+    {
+     "book": {
+      "en": "Lines at the samādhi of Śrīla Haridāsa Ṭhākura",
+      "ru": "Строфы у самадхи Шрилы Харидаса Тхакура"
+     },
+     "by": {
+      "en": "Śrīla Bhaktivinoda Ṭhākura",
+      "ru": "Шрила Бхактивинода Тхакур"
+     },
+     "text": {
+      "en": "English stanzas addressed to Śrīla Haridāsa Ṭhākura.",
+      "ru": "Английские строфы, обращённые к Шриле Харидасу Тхакуру."
+     },
+     "ref": {
+      "en": "Purī · 1871",
+      "ru": "Пури · 1871 год"
+     }
+    },
+    {
+     "book": {
+      "en": "Śrī Navadvīpa-dhāma-māhātmya",
+      "ru": "«Шри Навадвипа-дхама-махатмья»"
+     },
+     "by": {
+      "en": "Śrīla Bhaktivinoda Ṭhākura",
+      "ru": "Шрила Бхактивинода Тхакур"
+     },
+     "text": {
+      "en": "The words about a temple and the worship of Gaurāṅga Mahāprabhu.",
+      "ru": "Слова о храме и поклонении Гауранге Махапрабху."
+     },
+     "ref": {
+      "en": "Parikramā-khaṇḍa · Chapter 5",
+      "ru": "Парикрама-кханда · глава 5"
+     }
+    },
+    {
+     "book": {
+      "en": "Gītāvalī",
+      "ru": "«Гитавали»"
+     },
+     "by": {
+      "en": "Śrīla Bhaktivinoda Ṭhākura",
+      "ru": "Шрила Бхактивинода Тхакур"
+     },
+     "text": {
+      "en": "The song about the marketplace of the holy name in Godruma.",
+      "ru": "Песня о рынке святого имени в Годруме."
+     },
+     "ref": {
+      "en": "Śrī Nagara-kīrtana · Song 1",
+      "ru": "Шри Нагара-киртана · песня 1"
+     }
+    },
+    {
+     "book": {
+      "en": "Sajjana-toṣaṇī, volume 4",
+      "ru": "«Саджджана-тошани», том 4"
+     },
+     "by": {
+      "en": "Śrīla Bhaktivinoda Ṭhākura",
+      "ru": "Шрила Бхактивинода Тхакур"
+     },
+     "text": {
+      "en": "The article “Nitya-dharma-sūryodaya”: the words about England, France, Russia, Prussia and America.",
+      "ru": "Статья «Нитья-дхарма-сурьодая»: слова об Англии, Франции, России, Пруссии и Америке."
+     },
+     "ref": {
+      "en": "volume 4 · issue 3",
+      "ru": "том 4 · выпуск 3"
+     }
+    },
+    {
+     "book": {
+      "en": "Letter from London",
+      "ru": "Письмо из Лондона"
+     },
+     "by": {
+      "en": "Dr. Reinhold Rost, India Office Library",
+      "ru": "Доктор Рейнхольд Рост, библиотека Индийского ведомства"
+     },
+     "text": {
+      "en": "A response on how the character of Kṛṣṇa and the worship of Kṛṣṇa are shown.",
+      "ru": "Отзыв о том, как показаны характер Кришны и поклонение Кришне."
+     },
+     "ref": {
+      "en": "April 16, 1880",
+      "ru": "16 апреля 1880 года"
+     }
+    },
+    {
+     "book": {
+      "en": "Amrita Bazar Patrika",
+      "ru": "«Амрита Базар Патрика»"
+     },
+     "by": {
+      "en": "Newspaper",
+      "ru": "Газета"
+     },
+     "text": {
+      "en": "The report that the committee deputed Babu Kedar Nath Dutt to raise a subscription.",
+      "ru": "Сообщение о том, что комитет поручил Бабу Кедарнатху Датте собрать пожертвования."
+     },
+     "ref": {
+      "en": "December 6, 1894",
+      "ru": "6 декабря 1894 года"
+     }
+    },
+    {
+     "book": {
+      "en": "Journal of the Royal Asiatic Society",
+      "ru": "Журнал Королевского Азиатского общества"
+     },
+     "by": {
+      "en": "Journal",
+      "ru": "Журнал"
+     },
+     "text": {
+      "en": "A response to the book of 1896, given in English and Sanskrit.",
+      "ru": "Отзыв о книге 1896 года, изданной на английском и санскрите."
+     },
+     "ref": {
+      "en": "London",
+      "ru": "Лондон"
+     }
+    },
+    {
+     "book": {
+      "en": "A Literary History of India",
+      "ru": "«A Literary History of India»"
+     },
+     "by": {
+      "en": "R. W. Frazer",
+      "ru": "Р. У. Фрейзер"
+     },
+     "text": {
+      "en": "A response to the book of 1896.",
+      "ru": "Отзыв о книге 1896 года."
+     },
+     "ref": {
+      "en": "London · 1898 · pages 349–351",
+      "ru": "Лондон · 1898 год · страницы 349–351"
+     }
+    },
+    {
+     "book": {
+      "en": "Śrīmad-Bhāgavatam",
+      "ru": "«Шримад-Бхагаватам»"
+     },
+     "by": {
+      "en": "Śrīla Prabhupāda",
+      "ru": "Шрила Прабхупада"
+     },
+     "text": {
+      "en": "Purports that name Śrīla Bhaktivinoda Ṭhākura: the prayer for a son, the householder in government service, the prediction of Gaurāṅga Mahāprabhu.",
+      "ru": "Комментарии, где назван Шрила Бхактивинода Тхакур: молитва о сыне, семейный человек на государственной службе, предсказание Гауранги Махапрабху."
+     },
+     "ref": {
+      "en": "Canto 3, Chapter 22, Text 19 · Canto 4, Chapter 22, Text 42 · Canto 5, Chapter 1, Text 17",
+      "ru": "песнь 3, глава 22, текст 19 · песнь 4, глава 22, текст 42 · песнь 5, глава 1, текст 17"
+     }
+    },
+    {
+     "book": {
+      "en": "Śrī Caitanya-caritāmṛta",
+      "ru": "«Шри Чайтанья-чаритамрита»"
+     },
+     "by": {
+      "en": "Śrīla Prabhupāda",
+      "ru": "Шрила Прабхупада"
+     },
+     "text": {
+      "en": "Purports on the will of Śrīla Bhaktivinoda Ṭhākura and on the householder paramahaṁsa.",
+      "ru": "Комментарии о воле Шрилы Бхактивиноды Тхакура и о семьянине-парамахамсе."
+     },
+     "ref": {
+      "en": "Ādi-līlā, Chapter 10, Text 160 · Madhya-līlā, Chapter 7, Text 69",
+      "ru": "Ади-лила, глава 10, текст 160 · Мадхья-лила, глава 7, текст 69"
+     }
+    },
+    {
+     "book": {
+      "en": "Lecture on the appearance day of Śrīla Bhaktivinoda Ṭhākura",
+      "ru": "Лекция в день явления Шрилы Бхактивиноды Тхакура"
+     },
+     "by": {
+      "en": "Śrīla Prabhupāda",
+      "ru": "Шрила Прабхупада"
+     },
+     "text": {
+      "en": "On the place of the appearance of Gaurāṅga Mahāprabhu, on the book of 1896 and on the books left behind, about one hundred.",
+      "ru": "О месте явления Гауранги Махапрабху, о книге 1896 года и о книгах, которых осталось около ста."
+     },
+     "ref": {
+      "en": "London · September 3, 1971",
+      "ru": "Лондон · 3 сентября 1971 года"
+     }
+    },
+    {
+     "book": {
+      "en": "Address at Śrī Caitanya Maṭha",
+      "ru": "Обращение в Шри Чайтанья Матхе"
+     },
+     "by": {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"
+     },
+     "text": {
+      "en": "The words about Śrīla Jagannātha dāsa Bābājī Mahārāja.",
+      "ru": "Слова о Шриле Джаганнатхе дасе Бабаджи Махарадже."
+     },
+     "ref": {
+      "en": "December 21, 1927",
+      "ru": "21 декабря 1927 года"
+     }
+    },
+    {
+     "book": {
+      "en": "The Disappearance of Śrīla Bhaktivinoda Ṭhākura",
+      "ru": "«Уход Шрилы Бхактивиноды Тхакура»"
+     },
+     "by": {
+      "en": "Harikṛpā Dāsa",
+      "ru": "Харикрипа дас"
+     },
+     "text": {
+      "en": "The day and the place of the disappearance.",
+      "ru": "День и место ухода."
+     },
+     "ref": {
+      "en": "chapter 4 of the book about Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+      "ru": "глава 4 книги о Шриле Бхактисиддханте Сарасвати Тхакуре Прабхупаде"
+     }
+    },
+    {
+     "book": {
+      "en": "Sajjana-toṣaṇī, volume 18",
+      "ru": "«Саджджана-тошани», том 18"
+     },
+     "by": {
+      "en": "Paramānanda Dāsa Brahmacārī",
+      "ru": "Парамананда дас Брахмачари"
+     },
+     "text": {
+      "en": "The article “Samādhi Observance”: the samādhi ceremony in Godruma.",
+      "ru": "Статья «Церемония самадхи»: церемония самадхи в Годруме."
+     },
+     "ref": {
+      "en": "volume 18 · issue 1 · 1915",
+      "ru": "том 18 · выпуск 1 · 1915 год"
+     }
+    },
+    {
+     "book": {
+      "en": "Śrīla Prabhupāda-līlāmṛta",
+      "ru": "«Шрила Прабхупада-лиламрита»"
+     },
+     "by": {
+      "en": "Satsvarūpa dāsa Gosvāmī",
+      "ru": "Сатсварупа дас Госвами"
+     },
+     "text": {
+      "en": "The dates on which the holy name came to America, Prussia, England, Russia and France.",
+      "ru": "Даты, когда святое имя пришло в Америку, Пруссию, Англию, Россию и Францию."
+     },
+     "ref": {
+      "en": "volume 1, chapters 20, 30 and 34 · volume 2, chapter 62",
+      "ru": "том 1, главы 20, 30 и 34 · том 2, глава 62"
+     }
+    }
+   ]
   }
  }
 ]
