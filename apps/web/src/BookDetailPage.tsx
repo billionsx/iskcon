@@ -2534,7 +2534,7 @@ function VerseReader({ semanticHeading = false, splitReader = false, navigationF
       if (id !== "purport" && id !== "synonyms") return;
       const box = vScrollRef.current;
       const target = box?.querySelector<HTMLElement>("#" + id);
-      if (box && target) box.scrollTop += target.getBoundingClientRect().top - box.getBoundingClientRect().top - 20;   // заголовок раздела виден целиком
+      if (box && target) box.scrollTop += target.getBoundingClientRect().top - box.getBoundingClientRect().top - 28;   // заголовок раздела виден целиком
     };
     reveal();
     const unsubscribe = subscribeNav(reveal);
