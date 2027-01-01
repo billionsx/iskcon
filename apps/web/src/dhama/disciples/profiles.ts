@@ -1,3 +1,4 @@
+import { profiles1968 } from "./profiles-1968";
 import { profiles1967 } from "./profiles-1967";
 import type { Lang } from "../langs";
 
@@ -64,12 +65,12 @@ const profiles: Profile[] = [
 
 export function profilesFor(people: [string, string, string, string, ...unknown[]][], lang: Lang) {
   const cards: Record<number, { label: string; value: string; date?: string; source: string; url: string }[]> = {};
-  for (const [name, date, facts] of [...profiles, ...profiles1967()]) {
+  for (const [name, date, facts] of [...profiles, ...profiles1967(), ...profiles1968()]) {
     const matches = people.flatMap(([en, , , initiation], i) => en === name && initiation === date ? [i] : []);
     const index = matches[0];
     if (matches.length !== 1 || cards[index]) throw new Error(`disciples: проверьте имя и посвящение: ${name}, ${date}`);
     cards[index] = facts.map(([kind, ref, text, day]) => {
-      if (!text[lang]?.trim() || !ref.title[lang]?.trim() || !/^https:\/\/(vedabase\.io|iskconnews\.org)\//.test(ref.url))
+      if (!text[lang]?.trim() || !ref.title[lang]?.trim() || !/^https:\/\/(vedabase\.io|iskconnews\.org|www\.jayapatakaswami\.com)\//.test(ref.url))
         throw new Error(`disciples: нет текста или источника: ${name}, ${lang}, ${kind}`);
       if (day && new Date(day).toISOString().slice(0, 10) !== day) throw new Error(`disciples: неверная дата: ${name}, ${day}`);
       return { label: labels[kind][lang], value: text[lang], date: day, source: ref.title[lang], url: ref.url };
