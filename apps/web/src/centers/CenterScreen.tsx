@@ -16,7 +16,7 @@ import {
   type CenterCard,
   type CenterProgram,
 } from "./api";
-import { CenterHeroCard } from "./CenterHeroCard";
+import { CenterHeroCard, centerMapsHref } from "./CenterHeroCard";
 import { QrSheet } from "../QrSheet";
 import { requestNote } from "../notes";
 import { NotesAtSource } from "../NotesAtSource";
@@ -332,11 +332,7 @@ export default function CenterScreen({
   }
 
   const place = [c.city, ruCountry(c.country ?? "")].filter(Boolean).join(", ");
-  const mapsHref = c.lat != null && c.lng != null
-    ? `https://www.google.com/maps/search/?api=1&query=${c.lat},${c.lng}`
-    : c.address
-      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.address)}`
-      : null;
+  const mapsHref = centerMapsHref(c);
   const waHref = c.whatsapp ? `https://wa.me/${c.whatsapp.replace(/[^0-9]/g, "")}` : null;
   const site = c.website ? (c.website.startsWith("http") ? c.website : `https://${c.website}`) : null;
   const hasActions = !!(c.phone || waHref || site || mapsHref);
