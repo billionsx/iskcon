@@ -56,7 +56,9 @@ export function check(ps: Persona[], repo?: string): string[] {
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(h.slug)) bad.push(`${id}: адрес только из латиницы и дефисов`);
     if (lib.size) { if (lib.has(h.slug)) bad.push(`${id}: адрес /${h.slug} занят карточкой библиотеки`); h.library.forEach((x) => { if (!lib.has(x)) bad.push(`${id}: в библиотеке нет карточки «${x}»`); }); }
     [h.slug, ...h.aliases, ...h.aliasesRu].forEach((x) => claim(x, id)); Object.entries({ ...h.guests }).forEach(([g, xs]) => xs.forEach((x) => claim(x, g))); Object.entries({ ...h.guestsRu }).forEach(([g, xs]) => xs.forEach((x) => claim(x, g)));
-    words(h, id); words(p.story.filter((x) => !x.two), `${id}.story`); { const keep = ALL; ALL = ALL.filter((l) => l === "en" || l === "ru"); words(p.story.filter((x) => x.two), `${id}.story`); ALL = keep; } words(p.notes, `${id}.notes`); words(p.media, `${id}.media`); words(p.series, `${id}.series`); words(p.sources, `${id}.sources`, true);
+    words(h, id); words(p.story.filter((x) => !x.two), `${id}.story`); { const keep = ALL; ALL = ALL.filter((l) => l === "en" || l === "ru"); words(p.story.filter((x) => x.two), `${id}.story`); ALL = keep; } words(p.notes, `${id}.notes`); words(p.media, `${id}.media`); words(p.series, `${id}.series`); const twoOnly = new Set(p.story.filter((x) => x.two).flatMap(citesOf)); p.story.filter((x) => !x.two).flatMap(citesOf).forEach((c) => twoOnly.delete(c)); /* источник, на который ссылаются только сцены с пометкой two, нужен лишь на английском и русском */
+    const langsOf = (k: string) => twoOnly.has(k) ? ALL.filter((l) => l === "en" || l === "ru") : ALL;
+    Object.entries(p.sources).forEach(([k, c]) => { const keep = ALL; ALL = langsOf(k); words(c, `${id}.sources.${k}`, true); ALL = keep; });
     const seen = new Set<string>(); const pic = (m: string | undefined, at: string) => { if (!m) return; if (!p.media[m]) bad.push(`${at}: нет снимка или видео «${m}»`); else if (p.media[m].kind === "image" && !p.media[m].alt) bad.push(`${m}: снимок без описания`); };
     for (const s of p.story) {
       const at = `${id}.${s.id}`; if (seen.has(s.id)) bad.push(`${at}: два места с одним именем`); seen.add(s.id);
@@ -68,7 +70,7 @@ export function check(ps: Persona[], repo?: string): string[] {
     }
     p.series.forEach((e) => pic(e.media, `${id}.series.${e.n}`)); pic(h.share, `${id}.share`);
     if (repo) for (const l of ALL) { const f = shareOf(h, l); if (f.startsWith("/share/") && !existsSync(join(repo, "apps/web/public", f))) bad.push(`${id}: нет снимка для ссылки public${f} (1200×630)`); }
-    Object.entries(p.sources).forEach(([k, c]) => { for (const l of ALL) if (!c.key?.[l] || !c.text[l].includes(c.key[l])) bad.push(`${id}.${k}: главные слова стиха не найдены в нём самом («${l}»)`); if (!p.editions[c.edition]) bad.push(`${id}.${k}: не названо издание`); });
+    Object.entries(p.sources).forEach(([k, c]) => { for (const l of langsOf(k)) if (!c.key?.[l] || !c.text[l].includes(c.key[l])) bad.push(`${id}.${k}: главные слова стиха не найдены в нём самом («${l}»)`); if (!p.editions[c.edition]) bad.push(`${id}.${k}: не названо издание`); });
   }
   return bad;
 }

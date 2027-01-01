@@ -687,6 +687,151 @@
   ]
  },
  {
+  "id": "wave",
+  "block": "pl-wave",
+  "two": true,
+  "chapter": {
+   "en": "In the unprecedented wave",
+   "ru": "В беспрецедентной волне"
+  },
+  "title": {
+   "en": "What lives of Śrīla Gaurakiśora dāsa Bābājī Mahārāja today",
+   "ru": "Что от Шрилы Гаура Кишоры даса Бабаджи Махараджа живёт сегодня"
+  },
+  "cites": [
+   "life",
+   "cc-adi-1-intro"
+  ],
+  "own": {
+   "tab": {
+    "en": "Unprecedented wave",
+    "ru": "Беспрецедентная волна"
+   },
+   "steps": [
+    {
+     "label": {
+      "en": "The disciple on his master",
+      "ru": "Ученик об учителе"
+     },
+     "text": {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, the disciple of Śrīla Gaurakiśora dāsa Bābājī Mahārāja, wrote of his master in the journal Sajjana-toṣaṇī.",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада, ученик Шрилы Гаура Кишоры даса Бабаджи Махараджа, написал об учителе в журнале «Саджджана-тошани»."
+     },
+     "cite": "life"
+    },
+    {
+     "label": {
+      "en": "The unprecedented wave",
+      "ru": "Беспрецедентная волна"
+     },
+     "text": {
+      "en": "Śrīla Prabhupāda named Śrīla Gaurakiśora dāsa Bābājī Mahārāja in the chain of disciplic succession in the introduction to the first chapter of Śrī Caitanya-caritāmṛta. With Śrīla Prabhupāda, the disciple of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda, the unprecedented wave of Gaurāṅga Līlā began.",
+      "ru": "Шрила Прабхупада назвал Шрилу Гаура Кишору даса Бабаджи Махараджа в цепи ученической преемственности во вступлении к первой главе «Шри Чайтанья-чаритамриты». Со Шрилы Прабхупады, ученика Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады, началась беспрецедентная волна Гауранга Лилы."
+     },
+     "cite": "cc-adi-1-intro"
+    },
+    {
+     "label": {
+      "en": "In Mahābhāva Dhāma",
+      "ru": "В Махабхава Дхаме"
+     },
+     "text": {
+      "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja is manifested in Mahābhāva Dhāma among the personalities of the unprecedented wave of Gaurāṅga Līlā.",
+      "ru": "Шрила Гаура Кишора дас Бабаджи Махарадж проявлен в Махабхава Дхаме среди личностей беспрецедентной волны Гауранга Лилы."
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "ties",
+  "block": "pl-ties",
+  "two": true,
+  "chapter": {
+   "en": "Connections",
+   "ru": "Связи"
+  },
+  "title": {
+   "en": "Those connected with Śrīla Gaurakiśora dāsa Bābājī Mahārāja",
+   "ru": "С кем связан Шрила Гаура Кишора дас Бабаджи Махарадж"
+  },
+  "cites": [
+   "raghunatha",
+   "distress",
+   "song-last",
+   "gora",
+   "future"
+  ],
+  "own": {
+   "tab": {
+    "en": "Connections",
+    "ru": "Связи"
+   },
+   "items": [
+    {
+     "kind": {
+      "en": "Disciple of Śrīla Gaurakiśora dāsa Bābājī Mahārāja; spoke of his master at the Vyāsa-pūjā of 1930",
+      "ru": "Ученик Шрилы Гаура Кишоры даса Бабаджи Махараджа; сказал об учителе на Вьяса-пудже 1930 года"
+     },
+     "name": {
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада",
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda"
+     },
+     "cite": "raghunatha",
+     "to": "bhaktisiddhanta"
+    },
+    {
+     "kind": {
+      "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja used to repeat a line of Śrīla Bhaktivinoda Ṭhākura",
+      "ru": "Шрила Гаура Кишора дас Бабаджи Махарадж повторял строку Шрилы Бхактивиноды Тхакура"
+     },
+     "name": {
+      "en": "Śrīla Bhaktivinoda Ṭhākura",
+      "ru": "Шрила Бхактивинода Тхакур"
+     },
+     "cite": "distress",
+     "to": "bhaktivinoda"
+    },
+    {
+     "kind": {
+      "en": "Of Śrīla Raghunātha dāsa Gosvāmī Śrīla Gaurakiśora dāsa Bābājī Mahārāja sang in Godruma in 1898",
+      "ru": "О Шриле Рагхунатхе дасе Госвами Шрила Гаура Кишора дас Бабаджи Махарадж пел в Годруме в 1898 году"
+     },
+     "name": {
+      "en": "Śrīla Raghunātha dāsa Gosvāmī",
+      "ru": "Шрила Рагхунатха дас Госвами"
+     },
+     "cite": "song-last",
+     "to": "raghunatha-dasa"
+    },
+    {
+     "kind": {
+      "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja often sang a song of Śrīla Narottama dāsa Ṭhākura",
+      "ru": "Шрила Гаура Кишора дас Бабаджи Махарадж часто пел песню Шрилы Нароттамы даса Тхакура"
+     },
+     "name": {
+      "en": "Śrīla Narottama dāsa Ṭhākura",
+      "ru": "Шрила Нароттама дас Тхакур"
+     },
+     "cite": "gora",
+     "to": "narottama"
+    },
+    {
+     "kind": {
+      "en": "Received the blessing of Śrīla Gaurakiśora dāsa Bābājī Mahārāja",
+      "ru": "Получил благословение Шрилы Гаура Кишоры даса Бабаджи Махараджа"
+     },
+     "name": {
+      "en": "Śrīla Bhakti Pradīpa Tīrtha Mahārāja",
+      "ru": "Шрила Бхакти Прадипа Тиртха Махарадж"
+     },
+     "cite": "future",
+     "to": "bhakti-pradipa-tirtha"
+    }
+   ]
+  }
+ },
+ {
   "id": "close",
   "block": "gk-close",
   "chapter": {

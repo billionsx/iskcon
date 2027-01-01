@@ -578,6 +578,75 @@
   }
  },
  {
+  "id": "wave",
+  "block": "pl-wave",
+  "two": true,
+  "chapter": {
+   "en": "In the unprecedented wave",
+   "ru": "В беспрецедентной волне"
+  },
+  "title": {
+   "en": "The birthplace of Gaurāṅga Mahāprabhu today",
+   "ru": "Место явления Гауранги Махапрабху сегодня"
+  },
+  "cites": [
+   "temples",
+   "cc-intro",
+   "yogapitha"
+  ],
+  "own": {
+   "steps": [
+    {
+     "label": {
+      "en": "In his time",
+      "ru": "В его время"
+     },
+     "text": {
+      "en": "In 1893, at the festival of the appearance of Gaurāṅga Mahāprabhu in Māyāpur, Śrīla Jagannātha dāsa Bābājī Mahārāja said which Deities should be installed at the birthplace. Śrīla Bhaktivinoda Ṭhākura published these words in his magazine Sajjana-toṣaṇī.",
+      "ru": "В 1893 году, на празднике явления Гауранги Махапрабху в Маяпуре, Шрила Джаганнатха дас Бабаджи Махарадж сказал, какие Божества установить на месте явления. Шрила Бхактивинода Тхакур напечатал эти слова в своём журнале «Саджджана-тошани»."
+     },
+     "cite": "temples"
+    },
+    {
+     "label": {
+      "en": "Through whom",
+      "ru": "Через кого"
+     },
+     "text": {
+      "en": "In the introduction to the first chapter of the Ādi-līlā of Śrī Caitanya-caritāmṛta, Śrīla Prabhupāda names Śrīla Jagannātha dāsa Bābājī Mahārāja as the spiritual master of Śrīla Bhaktivinoda Ṭhākura.",
+      "ru": "Во введении к первой главе Ади-лилы «Шри Чайтанья-чаритамриты» Шрила Прабхупада называет Шрилу Джаганнатху даса Бабаджи Махараджа духовным учителем Шрилы Бхактивиноды Тхакура."
+     },
+     "cite": "cc-intro"
+    },
+    {
+     "label": {
+      "en": "The unprecedented wave",
+      "ru": "Беспрецедентная волна"
+     },
+     "text": {
+      "en": "On February 21, 1976, in Māyāpur, Śrīla Prabhupāda told his disciples that the present Yogapīṭha was ascertained under the direction of Śrīla Jagannātha dāsa Bābājī Mahārāja.",
+      "ru": "21 февраля 1976 года в Маяпуре Шрила Прабхупада рассказал ученикам, что нынешняя Йогапитха установлена по указанию Шрилы Джаганнатхи даса Бабаджи Махараджа."
+     },
+     "cite": "yogapitha"
+    },
+    {
+     "label": {
+      "en": "In Mahābhāva Dhāma",
+      "ru": "В Махабхава Дхаме"
+     },
+     "text": {
+      "en": "Śrīla Jagannātha dāsa Bābājī Mahārāja is manifested in Mahābhāva Dhāma.",
+      "ru": "Шрила Джаганнатха дас Бабаджи Махарадж проявлен в Махабхава Дхаме."
+     }
+    }
+   ],
+   "tab": {
+    "en": "Unprecedented wave",
+    "ru": "Беспрецедентная волна"
+   }
+  }
+ },
+ {
   "id": "close",
   "block": "jd-close",
   "chapter": {
