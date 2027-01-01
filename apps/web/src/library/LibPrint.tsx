@@ -66,10 +66,10 @@ export default function LibPrint() {
   return (
     <main className="lib-paper">
       {doc.cover && <Cover book={book} part={doc.part} />}
-      {doc.verse && <VerseBody v={doc.verse} />}
+      {doc.verse && <VerseBody v={doc.verse} work={book.work} />}
       {doc.chapters?.map(({ row, ch }, i) => (
         <div key={row.id} style={i || doc.cover ? { breakBefore: "page" } : undefined}>
-          {ch.verses ? <ChapterPrint chapter={row} verses={ch.verses} intro={ch.intro} /> : <ProseChapterPrint chapter={row} paras={[]} blocks={ch.blocks} />}
+          {ch.verses ? <ChapterPrint chapter={row} verses={ch.verses} intro={ch.intro} work={book.work} /> : <ProseChapterPrint chapter={row} paras={[]} blocks={ch.blocks} />}
         </div>
       ))}
     </main>
