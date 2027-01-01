@@ -54,7 +54,6 @@ const UI = {
 /** open: на странице есть что читать, свой текст или список частей с текстом. Страницу, где пока одно название и год, поисковику не показываем; появится текст, откроется сама. */
 export interface WorkPage { lang: Lang; id: string; text: boolean; open: boolean; title: string; description: string; /** Снимок для превью ссылки: тот же, что у страницы ачарьи. */ image: string; /** Адреса этой же страницы на открытых языках. */ at: Partial<Record<Lang, string>> }
 const PARENTS = new Set(WORKS.filter((w) => w.text && w.in).map((w) => w.in));
-/** Чья страница по адресу: одна из страниц трудов, общий список или move, если такого труда нет. */
 /** Бережём заглавие целиком. Место в сборнике различает одноимённые тексты.
  * В длинных названиях глав указываем книгу и номер, а не обрываем слово. */
 const repeated = new Map<Lang, Set<string>>();
@@ -82,6 +81,7 @@ function searchTitle(w: Work, lang: Lang, name: string, place: string, stop: str
   return name;
 }
 
+/** Чья страница по адресу: одна из страниц трудов, общий список или move, если такого труда нет. */
 export function worksAt(path: string): { page?: WorkPage; move?: string } | null {
   const [lang, bare] = langAt(path), m = /^acharya-books\/works(?:\/([a-z0-9-]*))?$/.exec(bare); if (!m || !path.startsWith("/")) return null;
   const id = m[1] ?? "", w = id ? BY_ID.get(id) : undefined, slug = ROOT.slice(1) + (id ? "/" + id : ""); if (id && !w) return { move: nearest(lang, ROOT) };
