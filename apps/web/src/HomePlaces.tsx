@@ -24,6 +24,7 @@ import { type PlaceItem } from "./placesShared";
 import { FilterChips as NavFilterChips } from "./ui/nav4";
 import { ROUTES, url } from "./routes";
 import { SearchField } from "./ui/ios";
+import { validPlaceCoordinates, placeDistanceKm } from "./ui/placeCoordinates";
 
 const GOLD = "var(--color-gold)";
 const fill: React.CSSProperties = { background: "var(--color-glass-thin)", borderRadius: 20 };
@@ -31,12 +32,6 @@ const fill: React.CSSProperties = { background: "var(--color-glass-thin)", borde
 interface Facets { total: number; continents: { id: string; n: number; countries: { id: string; ru: string; n: number }[] }[] }
 interface GeoHit { name: string; lat: number; lng: number; tz: string | null; country: string | null; admin1: string | null }
 
-function haversine(aLat: number, aLng: number, bLat: number, bLng: number): number {
-  const R = 6371, toRad = (d: number) => (d * Math.PI) / 180;
-  const dLat = toRad(bLat - aLat), dLng = toRad(bLng - aLng);
-  const s = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(aLat)) * Math.cos(toRad(bLat)) * Math.sin(dLng / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(s));
-}
 function kmLabel(km: number): string {
   return km < 1 ? "рядом" : "~" + Math.round(km).toLocaleString("ru-RU") + " км";
 }
@@ -66,9 +61,11 @@ async function loadAllPlaces(kind: string): Promise<PlaceItem[]> {
   try { return await job; } finally { delete allPlacesPending[kind]; }
 }
 
-function mapsUrl(p: PlaceItem): string {
-  if (p.lat != null && p.lng != null) return `https://maps.google.com/?q=${p.lat},${p.lng}`;
-  return `https://maps.google.com/?q=${encodeURIComponent([p.name, p.address].filter(Boolean).join(", "))}`;
+function mapsUrl(p: PlaceItem): string | null {
+  const coords = validPlaceCoordinates(p.lat, p.lng);
+  if (coords) return `https://maps.google.com/?q=${coords[0]},${coords[1]}`;
+  const address = p.address?.trim() || p.addressRu?.trim() || "";
+  return address ? `https://maps.google.com/?q=${encodeURIComponent([p.name, address].filter(Boolean).join(", "))}` : null;
 }
 
 /* мини-иконки действий (line, 1.8) */
@@ -163,6 +160,7 @@ function PlaceSheet({ p, onClose, flash }: { p: PlaceItem | null; onClose: () =>
   const { openCardMenu } = useCardActions();
   if (!p) return null;
   const site = p.website && /^https?:\/\//.test(p.website) ? p.website : p.website ? `http://${p.website}` : "";
+  const route = mapsUrl(p);
   return (
     <HomeSheet open={!!p} label={p.nameRu || p.name} onClose={onClose}>
       <div className="t-kicker2" style={{ color: GOLD }}>
@@ -180,7 +178,7 @@ function PlaceSheet({ p, onClose, flash }: { p: PlaceItem | null; onClose: () =>
       </div>
 
       <div style={{ marginTop: 16, display: "flex", flexWrap: "wrap", gap: 8 }}>
-        <ActionPill href={mapsUrl(p)} label="Маршрут" icon={I.route} />
+        {route && <ActionPill href={route} label="Маршрут" icon={I.route} />}
         {p.phone && <ActionPill href={`tel:${p.phone.split(",")[0].replace(/[^\d+]/g, "")}`} label="Позвонить" icon={I.phone} />}
         {p.email && <ActionPill href={`mailto:${p.email}`} label="Написать" icon={I.mail} />}
         {site && <ActionPill href={site} label="Сайт" icon={I.globe} />}
@@ -241,7 +239,7 @@ export function HomePlaces({ kind, stickyTop, flash, openSig }: { kind: "centre"
   const t2Ref = useRef<HTMLElement | null>(null);
   const [t2H, setT2H] = useState(44);
   const reqSeq = useRef(0);
-  const [geo, setGeo] = useState<GeoHit | null>(null);
+  const [geo, setGeo] = useState<{ name: string } | null>(null);
   const [near, setNear] = useState<{ p: PlaceItem; km?: number }[] | null>(null);
   const [nearBusy, setNearBusy] = useState(false);
   const [nearNote, setNearNote] = useState<string>("");
@@ -301,10 +299,15 @@ export function HomePlaces({ kind, stickyTop, flash, openSig }: { kind: "centre"
       try {
         let hit: GeoHit | null = null;
         try {
-          const gj = await (await fetch("/api/geocode?q=" + encodeURIComponent(t))).json();
-          hit = gj && gj.result ? gj.result : null;
+          const response = await fetch("/api/geocode?q=" + encodeURIComponent(t));
+          if (response.ok) {
+            const gj = await response.json();
+            hit = gj && gj.result ? gj.result : null;
+          }
         } catch { hit = null; }
         if (!alive) return;
+        const hitCoords = hit ? validPlaceCoordinates(hit.lat, hit.lng) : null;
+        if (!hitCoords) hit = null;
         const cur = await loadAllPlaces(kind);
         if (!alive) return;
 
@@ -312,10 +315,12 @@ export function HomePlaces({ kind, stickyTop, flash, openSig }: { kind: "centre"
         let note = "вот ближайшие:";
         let label: string | null = hit?.name ?? null;
 
-        if (hit) {
+        if (hitCoords) {
           ranked = cur
-            .filter((p) => p.lat != null && p.lng != null)
-            .map((p) => ({ p, km: haversine(hit!.lat, hit!.lng, p.lat as number, p.lng as number) }))
+            .flatMap((p) => {
+              const coords = validPlaceCoordinates(p.lat, p.lng);
+              return coords ? [{ p, km: placeDistanceKm(hitCoords, coords) }] : [];
+            })
             .sort((a, b) => (a.km as number) - (b.km as number))
             .slice(0, 8);
         }
@@ -345,7 +350,7 @@ export function HomePlaces({ kind, stickyTop, flash, openSig }: { kind: "centre"
         }
 
         if (!alive) return;
-        setGeo(label ? { name: label, lat: hit?.lat ?? 0, lng: hit?.lng ?? 0, tz: hit?.tz ?? null, country: hit?.country ?? null, admin1: hit?.admin1 ?? null } : null);
+        setGeo(label ? { name: label } : null);
         setNearNote(note);
         setNear(ranked); setNearBusy(false);
       } catch { if (alive) { setNear([]); setNearBusy(false); } }
