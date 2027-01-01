@@ -1727,7 +1727,7 @@ function ChapterPage({ darkLibrary = false, Heading = "h1", splitReader = false,
         <NavBtn ariaLabel={tx("Назад")} onClick={onBack}><BackIcon size={22} /></NavBtn>
         {darkLibrary ? (
           <div className="rd-chapter-source" style={{ color: INK }}>
-            {collapsed && <div>{renderTitle(chapter.title_ru)}</div>}
+            {collapsed && <div style={{ fontSize: "var(--text-subhead)" }}>{renderTitle(chapter.title_ru)}</div>}
             <div style={{ color: INK2 }}>
               <span style={{ fontSize: "var(--text-caption2)" }}>{chNo(chapter.number)}{divShort ? ` · ${divShort}` : ""}</span>
               <a style={{ fontSize: "var(--text-caption2)" }} href={bookPath(work)} onClick={(e) => {
