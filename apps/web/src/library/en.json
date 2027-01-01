@@ -102,6 +102,8 @@
 "ИСККОН": "ISKCON",
 "QR-код": "QR code",
 "Генерация…": "Preparing…",
+"Не удалось создать QR-код.": "Couldn’t create the QR code.",
+"Скопируйте адрес вручную.": "Copy the link manually.",
 "Скопировано": "Copied",
 "Копировать": "Copy",
 "Готово": "Done",

@@ -290,3 +290,19 @@ html:not(.lib-print) .lib [style*="Georgia"] { font-family: var(--font-scripture
 }
 /* Адрес с якорем открывает раздел вместе с его заголовком. */
 .lib [data-read-scroll] :is(#purport, #synonyms) { scroll-margin-top: 28px; }
+
+/* Окно кода в библиотеке. Поле в четыре модуля входит в само изображение. */
+.lib-qr { position: fixed; margin: auto; inset: 0; width: min(380px, 100% - 32px); max-height: calc(100dvh - 40px); overflow: auto; overscroll-behavior: contain; padding: 0; border: 0; border-radius: 24px; background: var(--color-bg-2); color: var(--color-label); }
+.lib-qr::backdrop { background: rgb(0 0 0 / 70%); }
+.lib-qr-inner { position: relative; padding: 24px; text-align: center; overflow-wrap: anywhere; }
+.lib-qr h2 { margin: 12px 0 0; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; text-wrap: balance; }
+.lib-qr :is(p, .lib-qr-address) { display: block; margin: 8px 0 0; color: var(--color-label-2); font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
+.lib-qr p:empty { margin: 0; }
+.lib-qr .lib-qr-address { padding-block: 13px; min-height: 44px; user-select: text; }
+.lib-qr-code { display: block; width: min(100%, 224px); height: auto; margin: 20px auto 0; image-rendering: pixelated; }
+.lib-qr-cover { max-width: 96px; max-height: 144px; margin-top: 16px; }
+.lib-qr blockquote { margin: 20px 0 0; text-align: start; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+.lib-qr button { cursor: pointer; border: 0; min-height: 44px; min-width: 44px; font: inherit; }
+.lib-qr-close { position: absolute; right: 8px; top: 8px; display: grid; place-items: center; background: transparent; color: var(--color-label); }
+.lib-qr-close::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--color-fill-1); }
+.lib-qr-copy { width: 100%; border-radius: 24px; color: var(--on-accent); background: var(--accent); }
