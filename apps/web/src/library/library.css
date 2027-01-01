@@ -17,6 +17,15 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 
 .lib-mask { display: block; flex: none; background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
 .lib button { font-family: var(--font-text); }
+/* При увеличении текста все действия остаются внутри нижней строки чтения. */
+@media screen {
+  :root[data-theme='dark'] .lib-pane :is(.rd-chapter, .rd-verse) > nav { flex-wrap: wrap; row-gap: var(--space-1); }
+  :root[data-theme='dark'] .lib-pane :is(.rd-chapter, .rd-verse) > nav > button:is(:nth-child(2), :last-child) { margin-inline-start: auto; }
+  :root[data-theme='dark'] .lib-pane :is(.rd-chapter, .rd-verse) > nav > button {
+    max-width: 100%; height: auto !important; white-space: normal !important; overflow-wrap: anywhere;
+  }
+}
+
 /* Общая строка сайта стоит над всем. iPhone во время чтения отдаёт весь экран книге: там своя строка главы */
 :root { --lib-bar: calc(var(--bar) + env(safe-area-inset-top, 0px)); }
 .lib-site .gn { position: fixed; z-index: 85; } .lib-site .gn-bar { box-shadow: 0 1px 0 var(--color-hairline); } .lib-site .gn.open { z-index: 2100; }
