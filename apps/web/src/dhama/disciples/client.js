@@ -52,9 +52,10 @@
   const find = text => (search ??= makeSearch(D, V))(text);
   const draw = () => { hits.innerHTML = `<p class="sum" role="status">${found.length ? `${D.w.found} ${V.num(found.length)}` : D.w.none}</p>${found.length ? `<ul>${found.slice(0, shown).map(V.hit).join("")}</ul>` : ""}${found.length > shown ? `<p class="go-on"><button type="button" class="pill" id="more">${D.w.more}</button></p>` : ""}`; };
   const ask = async () => { const v = q.value; await ready; if (v !== q.value) return; const on = !!v.trim(); body.classList.toggle("asking", on); hits.hidden = !on; $("#clear").hidden = !on; strip(); if (!on) { hits.innerHTML = ""; return; } shown = 60; found = find(v); draw(); };
-  q.addEventListener("input", ask); $("#ask").addEventListener("submit", (e) => { e.preventDefault(); q.blur(); });
+  const rememberQuery = () => { try { history.replaceState({ ...history.state, q:q.value, focus:"#q", y:scrollY }, ""); } catch{} };
+  q.addEventListener("input", () => { rememberQuery(); void ask(); }); $("#ask").addEventListener("submit", (e) => { e.preventDefault(); q.blur(); });
   q.addEventListener("focus", () => { if (innerWidth < 735) setTimeout(() => window.scrollTo({ top: q.getBoundingClientRect().top + scrollY - 76, behavior: calm.matches ? "auto" : "smooth" }), 60); });
-  $("#clear").addEventListener("click", () => { q.value = ""; ask(); q.focus(); });
+  $("#clear").addEventListener("click", () => { q.value = ""; rememberQuery(); void ask(); q.focus(); });
   hits.addEventListener("click", (e) => { if (e.target.id === "more") { shown += 120; draw(); } });
 
   /* ── карточка ── */
