@@ -188,3 +188,160 @@ Boundaries: 128 independent numeric single positions (BG2 controls included); 4 
 | `proofs/18/items/0/sign` | cc | `antya.7.12` | ? | single | closed | closed |
 | `proofs/18/items/1/sign` | cc | `antya.3.50` | purport | single | closed | closed |
 | `plot/parts/0/more/0/sign` | cc | `madhya.19.154` | ? | single | closed | admitted_manifest |
+
+## Remaining 144 presentation source pointers
+Together with the 151 above, all 295 sign/source fields have unique source pointers. These entries are **not CitationKey assignments**. Related work means bibliographic relation, never same edition or a confirmed excerpt. No reader is opened by this inventory.
+
+- 29 NDM: 27 verse-number labels, 2 explicit Pramāṇa chapter 2 without verse. 9 chapter 4/5 labels omit khaṇḍa, ambiguous between two sections; 18 chapter >5 only Parikramā candidate by known chapter count. Verify edition/segmentation.
+- 21 SPL: 12 distinct global chapters, future volume mapping only per #60 (1–36 vol1, 37–65 vol2); all closed. 12 Jaladuta: 10 dated diary references, one month-only diary, one event on board, not automatically diary.
+- 7 Bṛhad-bhāgavatāmṛta: 6 numeric labels and one generic title, not unrelated `bbd` (Beyond Birth and Death). Existing cross-edition 2.4.18/19 remains unresolved.
+- 3 `nitya-dharma-suryodaya` labels explicitly say 1885, matching local work metadata says 1892, both volume4 issue3. Bibliographic date discrepancy; do not silently rewrite either source or claim same edition.
+- 8 CB (2 explicitly BST commentary), 3 CM, 3 BR, 2 BS closed; preserve disjoint BR wave4 texts 235 and 243 as separate, not full 235–243 range. 1 NOD chapter36 has manifest admission RU/EN, 1 PQPA author-section candidate EN only; exact body/slug unavailable. 1 Mahaprabhura-siksa chapter9 related to open work but edition not established.
+- 33 dāsa statements not scripture source, 17 other lecture/letter/news/document/org pointers not direct book citations, 1 prayer metadata without validated book/edition. Status counts also include 16 closed registry, 9 closed bibliographic card, 9 section-part unresolved, 21 related chapter, 3 related work, 21 future closed SPL, 12 no exact reader. No new direct quotation link or ready change.
+
+| Source path | Source ID/category (bibliographic candidate) | Locator (not canonical until verified) | Status | Uncertainty |
+|---|---|---|---|---|
+| `scenes/2/scene/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/3/scene/source` | cb | `antya.4.126` | closed_registry | translation_edition_and_numbering_unverified |
+| `scenes/3/scene/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/5/scene/parts/0/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/7/scene/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/8/scene/parts/1/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/9/scene/parts/0/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/10/scene/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/15/scene/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/16/scene/parts/0/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/18/scene/parts/0/sign` | ndm | `?.5.3` | chapter_part_unresolved | edition_segmentation_and_excerpt_unverified |
+| `scenes/18/scene/parts/1/sign` | ndm | `?.5.4-5` | chapter_part_unresolved | edition_segmentation_and_excerpt_unverified |
+| `scenes/21/scene/parts/0/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/22/scene/parts/0/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/22/scene/parts/2/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/23/scene/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/24/scene/parts/0/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/24/scene/parts/1/sign` | ndm | `parikrama_candidate.16.52-53` | related_chapter_only | edition_segmentation_and_excerpt_unverified |
+| `scenes/24/scene/parts/2/sign` | ndm | `parikrama_candidate.16.54` | related_chapter_only | edition_segmentation_and_excerpt_unverified |
+| `scenes/24/scene/parts/3/sign` | ndm | `parikrama_candidate.16.55` | related_chapter_only | edition_segmentation_and_excerpt_unverified |
+| `scenes/24/scene/parts/4/sign` | ndm | `parikrama_candidate.16.56` | related_chapter_only | edition_segmentation_and_excerpt_unverified |
+| `scenes/24/scene/parts/5/sign` | sriman-mahaprabhura-siksa | `chapter.9` | related_chapter_only | edition_and_excerpt_unverified |
+| `scenes/25/scene/parts/0/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/25/scene/parts/9/sign` | brihad-bhagavatamrita | `2.4.18` | closed_bibliographic_card | not_bbd_not_verified_edition |
+| `scenes/25/scene/parts/9/who/sign` | brihad-bhagavatamrita | `2.4.18` | closed_bibliographic_card | not_bbd_not_verified_edition |
+| `scenes/25/scene/parts/11/sign` | brihad-bhagavatamrita | `2.6.13` | closed_bibliographic_card | not_bbd_not_verified_edition |
+| `scenes/25/scene/parts/12/sign` | brihad-bhagavatamrita | `2.5.1` | closed_bibliographic_card | not_bbd_not_verified_edition |
+| `scenes/25/scene/parts/12/who/sign` | brihad-bhagavatamrita | `2.5.1` | closed_bibliographic_card | not_bbd_not_verified_edition |
+| `scenes/25/scene/parts/13/sign` | brihad-bhagavatamrita | `2.6.14` | closed_bibliographic_card | not_bbd_not_verified_edition |
+| `scenes/25/scene/parts/13/who/sign` | bs | `5.29` | closed_registry | distinct_1932_BBT_editions_unverified |
+| `scenes/26/scene/parts/0/sign` | ndm | `?.4.81` | chapter_part_unresolved | edition_segmentation_and_excerpt_unverified |
+| `scenes/26/scene/parts/1/sign` | ndm | `?.4.83` | chapter_part_unresolved | edition_segmentation_and_excerpt_unverified |
+| `scenes/26/scene/parts/3/sign` | ndm | `?.4.84` | chapter_part_unresolved | edition_segmentation_and_excerpt_unverified |
+| `scenes/26/scene/parts/4/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/26/scene/parts/6/sign` | ndm | `pramana.2` | related_chapter_only | chapter_only_not_verse |
+| `scenes/26/scene/parts/7/sign` | ndm | `pramana.2` | related_chapter_only | chapter_only_not_verse |
+| `scenes/26/scene/parts/8/sign` | ndm | `parikrama_candidate.17.13` | related_chapter_only | edition_segmentation_and_excerpt_unverified |
+| `scenes/27/scene/parts/0/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/28/scene/parts/0/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/28/scene/parts/3/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/34/scene/parts/1/sign` | mukta-charita | `intro_candidate` | closed_bibliographic_card | no_exact_section_or_edition |
+| `scenes/34/scene/parts/3/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/34/scene/parts/5/sign` | gurvastaka | `8` | prayer_metadata_only | not_verified_book_or_edition |
+| `scenes/35/scene/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/36/scene/beats/2/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/36/scene/beats/5/sign` | br | `2.120-122` | closed_registry | edition_and_excerpt_unverified |
+| `scenes/36/scene/beats/6/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/36/scene/beats/8/sign` | br | `4.235+243` | closed_registry | discontinuous_refs_not_range |
+| `scenes/36/scene/beats/9/sign` | br | `4.256` | closed_registry | edition_and_excerpt_unverified |
+| `scenes/36/scene/beats/16/sign` | cm | `sutra.2.267` | closed_registry | edition_and_address_not_verified |
+| `scenes/36/scene/beats/17/sign` | nitya-dharma-suryodaya | `journal.4.3` | related_work_only | source_year1885_vs_registry1892_conflict |
+| `scenes/39/scene/sign` | pqpa | `about-author_candidate` | manifest_EN_only_section_unverified | do_not_invent_slug_or_translation |
+| `scenes/42/scene/rows/2/quote/sign` | spl | `@2.41` | closed_future_schema_candidate | verify_edition_and_prose_excerpt |
+| `scenes/43/scene/parts/0/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/43/scene/parts/1/sign` | spl | `@1.12` | closed_future_schema_candidate | verify_edition_and_prose_excerpt |
+| `scenes/43/scene/parts/2/sign` | spl | `@1.12` | closed_future_schema_candidate | verify_edition_and_prose_excerpt |
+| `scenes/43/scene/parts/3/sign` | jaladuta_event | `1965-09-18` | no_exact_reader | date_only_not_text_identity |
+| `scenes/44/scene/steps/0/sign` | prabhupada_statement | `-` | non_book_source | lecture_letter_or_other_source_unverified |
+| `scenes/44/scene/steps/1/sign` | prabhupada_statement | `-` | non_book_source | lecture_letter_or_other_source_unverified |
+| `scenes/44/scene/steps/2/sign` | prabhupada_statement | `-` | non_book_source | lecture_letter_or_other_source_unverified |
+| `scenes/45/scene/items/0/sign` | organizational_charter | `-` | non_book_source | exact_document_edition_unverified |
+| `scenes/45/scene/items/1/sign` | newspaper | `-` | non_book_source | article_date_title_edition_unverified |
+| `scenes/46/scene/say/sign` | prabhupada_statement | `-` | non_book_source | lecture_letter_or_other_source_unverified |
+| `scenes/46/scene/facts/0/sign` | news | `-` | non_book_source | article_identity_unverified |
+| `scenes/46/scene/facts/1/sign` | publisher | `-` | non_book_source | not_book |
+| `scenes/47/scene/parts/0/sign` | other_person_statement | `-` | non_book_source | lecture_or_source_identity_unverified |
+| `scenes/47/scene/parts/1/sign` | other_person_statement | `-` | non_book_source | lecture_or_source_identity_unverified |
+| `scenes/48/scene/say/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/50/scene/say/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/51/scene/rows/0/sign` | film | `-` | non_book_source | not_book |
+| `scenes/51/scene/rows/1/sign` | news | `-` | non_book_source | article_identity_unverified |
+| `scenes/51/scene/rows/2/sign` | organization | `-` | non_book_source | not_book |
+| `scenes/59/scene/say/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/60/scene/sign` | prabhupada_statement | `-` | non_book_source | lecture_letter_or_other_source_unverified |
+| `scenes/61/scene/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/62/scene/say/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/62/scene/rows/0/sign` | cm | `sutra` | closed_registry | edition_and_address_not_verified |
+| `scenes/62/scene/rows/1/sign` | ndm | `?.5.153` | chapter_part_unresolved | edition_segmentation_and_excerpt_unverified |
+| `scenes/62/scene/rows/1/also/0/sign` | ndm | `?.5.147` | chapter_part_unresolved | edition_segmentation_and_excerpt_unverified |
+| `scenes/62/scene/rows/2/sign` | ndm | `parikrama_candidate.6.54` | related_chapter_only | edition_segmentation_and_excerpt_unverified |
+| `scenes/62/scene/rows/2/also/0/sign` | ndm | `parikrama_candidate.6.74` | related_chapter_only | edition_segmentation_and_excerpt_unverified |
+| `scenes/62/scene/rows/2/also/1/sign` | cm | `sutra.?/600-601` | closed_registry | edition_and_address_not_verified |
+| `scenes/62/scene/rows/3/sign` | ndm | `parikrama_candidate.8.45-46` | related_chapter_only | edition_segmentation_and_excerpt_unverified |
+| `scenes/62/scene/rows/4/sign` | ndm | `parikrama_candidate.9.16` | related_chapter_only | edition_segmentation_and_excerpt_unverified |
+| `scenes/62/scene/rows/5/sign` | ndm | `parikrama_candidate.11.22` | related_chapter_only | edition_segmentation_and_excerpt_unverified |
+| `scenes/62/scene/rows/6/sign` | ndm | `parikrama_candidate.13.26-27` | related_chapter_only | edition_segmentation_and_excerpt_unverified |
+| `scenes/62/scene/rows/7/sign` | ndm | `parikrama_candidate.13.63` | related_chapter_only | edition_segmentation_and_excerpt_unverified |
+| `scenes/62/scene/rows/8/sign` | ndm | `parikrama_candidate.14.10` | related_chapter_only | edition_segmentation_and_excerpt_unverified |
+| `scenes/62/scene/rows/8/also/0/sign` | ndm | `parikrama_candidate.14.25` | related_chapter_only | edition_segmentation_and_excerpt_unverified |
+| `scenes/62/scene/rows/9/sign` | ndm | `parikrama_candidate.15.123` | related_chapter_only | edition_segmentation_and_excerpt_unverified |
+| `scenes/62/scene/rows/10/sign` | ndm | `parikrama_candidate.15.83` | related_chapter_only | edition_segmentation_and_excerpt_unverified |
+| `scenes/62/scene/rows/11/sign` | ndm | `parikrama_candidate.11.124` | related_chapter_only | edition_segmentation_and_excerpt_unverified |
+| `scenes/63/scene/steps/0/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/63/scene/steps/2/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/63/scene/steps/4/sign` | cb | `adi.2.25` | closed_registry | bst_commentary_edition_unverified |
+| `scenes/63/scene/steps/6/sign` | chaitanya-chandramrita | `118` | closed_bibliographic_card | edition_and_numbering_unverified |
+| `scenes/64/scene/rows/2/quote/sign` | prabhupada_statement | `-` | non_book_source | lecture_letter_or_other_source_unverified |
+| `scenes/65/scene/steps/0/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/65/scene/steps/2/sign` | author_statement | `-` | not_book_citation | do_not_attach_scripture_as_source |
+| `scenes/66/scene/rows/3/quote/sign` | nod | `@36` | manifest_RU_EN_prose_candidate | chapter_body_and_excerpt_unverified |
+| `scenes/67/scene/rows/0/quotes/0/sign` | prabhupada_statement | `-` | non_book_source | lecture_letter_or_other_source_unverified |
+| `scenes/67/scene/rows/1/quotes/0/sign` | brihad-bhagavatamrita | `?` | closed_bibliographic_card | not_bbd_not_verified_edition |
+| `scenes/71/scene/steps/2/quotes/0/sign` | ndm | `parikrama_candidate.15.25` | related_chapter_only | edition_segmentation_and_excerpt_unverified |
+| `scenes/71/scene/steps/2/quotes/1/sign` | bs | `5.56` | closed_registry | distinct_1932_BBT_editions_unverified |
+| `scenes/73/scene/items/0/quotes/0/sign` | ndm | `?.5.75` | chapter_part_unresolved | edition_segmentation_and_excerpt_unverified |
+| `scenes/73/scene/items/0/quotes/1/sign` | other_person_statement | `-` | non_book_source | lecture_or_source_identity_unverified |
+| `scenes/73/scene/items/1/quotes/0/sign` | cb | `madhya.27.48` | closed_registry | translation_edition_and_numbering_unverified |
+| `scenes/73/scene/items/2/quotes/0/sign` | ndm | `?.5.76` | chapter_part_unresolved | edition_segmentation_and_excerpt_unverified |
+| `scenes/73/scene/items/3/quotes/0/sign` | nitya-dharma-suryodaya | `journal.4.3` | related_work_only | source_year1885_vs_registry1892_conflict |
+| `scenes/73/scene/items/3/quotes/1/sign` | spl | `@1.18` | closed_future_schema_candidate | verify_edition_and_prose_excerpt |
+| `scenes/74/scene/first/sign` | spl | `@1.3` | closed_future_schema_candidate | verify_edition_and_prose_excerpt |
+| `scenes/74/scene/then/sign` | spl | `@1.3` | closed_future_schema_candidate | verify_edition_and_prose_excerpt |
+| `scenes/75/scene/steps/0/sign` | spl | `@1.4` | closed_future_schema_candidate | verify_edition_and_prose_excerpt |
+| `scenes/75/scene/steps/1/sign` | spl | `@1.4` | closed_future_schema_candidate | verify_edition_and_prose_excerpt |
+| `scenes/75/scene/steps/2/sign` | spl | `@1.5` | closed_future_schema_candidate | verify_edition_and_prose_excerpt |
+| `scenes/75/scene/steps/3/sign` | spl | `@1.9` | closed_future_schema_candidate | verify_edition_and_prose_excerpt |
+| `scenes/75/scene/steps/4/sign` | spl | `@1.10` | closed_future_schema_candidate | verify_edition_and_prose_excerpt |
+| `scenes/75/scene/steps/5/sign` | spl | `@1.11` | closed_future_schema_candidate | verify_edition_and_prose_excerpt |
+| `scenes/75/scene/steps/6/sign` | spl | `@1.11` | closed_future_schema_candidate | verify_edition_and_prose_excerpt |
+| `scenes/75/scene/steps/7/sign` | spl | `@1.11` | closed_future_schema_candidate | verify_edition_and_prose_excerpt |
+| `scenes/75/scene/steps/8/sign` | jaladuta_diary | `1965-08-13` | no_exact_reader | date_only_not_text_identity |
+| `scenes/76/scene/steps/0/sign` | jaladuta_diary | `1965-09` | no_exact_reader | month_only |
+| `scenes/76/scene/steps/1/sign` | spl | `@1.12` | closed_future_schema_candidate | verify_edition_and_prose_excerpt |
+| `scenes/77/scene/steps/0/sign` | jaladuta_diary | `1965-08-13` | no_exact_reader | date_only_not_text_identity |
+| `scenes/77/scene/steps/1/sign` | jaladuta_diary | `1965-08-16` | no_exact_reader | date_only_not_text_identity |
+| `scenes/77/scene/steps/2/sign` | jaladuta_diary | `1965-08-20` | no_exact_reader | date_only_not_text_identity |
+| `scenes/77/scene/steps/3/sign` | jaladuta_diary | `1965-08-22` | no_exact_reader | date_only_not_text_identity |
+| `scenes/77/scene/steps/4/sign` | jaladuta_diary | `1965-08-31` | no_exact_reader | date_only_not_text_identity |
+| `scenes/77/scene/steps/5/sign` | jaladuta_diary | `1965-09-08` | no_exact_reader | date_only_not_text_identity |
+| `scenes/77/scene/steps/6/sign` | jaladuta_diary | `1965-09-10` | no_exact_reader | date_only_not_text_identity |
+| `scenes/77/scene/steps/7/sign` | jaladuta_diary | `1965-09-13` | no_exact_reader | date_only_not_text_identity |
+| `scenes/77/scene/steps/8/sign` | jaladuta_diary | `1965-09-17` | no_exact_reader | date_only_not_text_identity |
+| `scenes/78/scene/sign` | spl | `@1.12` | closed_future_schema_candidate | verify_edition_and_prose_excerpt |
+| `scenes/79/scene/rows/0/sign` | spl | `@1.12` | closed_future_schema_candidate | verify_edition_and_prose_excerpt |
+| `scenes/79/scene/rows/1/sign` | spl | `@1.13` | closed_future_schema_candidate | verify_edition_and_prose_excerpt |
+| `scenes/79/scene/rows/2/sign` | spl | `@1.15` | closed_future_schema_candidate | verify_edition_and_prose_excerpt |
+| `scenes/79/scene/rows/3/sign` | spl | `@1.17` | closed_future_schema_candidate | verify_edition_and_prose_excerpt |
+| `scenes/79/scene/rows/4/sign` | spl | `@1.17` | closed_future_schema_candidate | verify_edition_and_prose_excerpt |
+| `proofs/2/items/0/sign` | cb | `adi.3.17` | closed_registry | translation_edition_and_numbering_unverified |
+| `proofs/2/items/2/sign` | cb | `madhya.23.513` | closed_registry | translation_edition_and_numbering_unverified |
+| `proofs/5/items/1/sign` | nitya-dharma-suryodaya | `journal.4.3` | related_work_only | source_year1885_vs_registry1892_conflict |
+| `proofs/5/items/2/sign` | cb | `madhya.28.182` | closed_registry | translation_edition_and_numbering_unverified |
+| `proofs/12/items/1/sign` | cb | `adi.15.37` | closed_registry | bst_commentary_edition_unverified |
+| `proofs/16/items/0/sign` | cb | `antya.8.70` | closed_registry | translation_edition_and_numbering_unverified |
