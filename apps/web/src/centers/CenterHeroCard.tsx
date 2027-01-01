@@ -52,7 +52,7 @@ export function centerMapsHref(c: { lat: number | null; lng: number | null; addr
 const STROKE = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 const PinIcon = ({ size = 18 }: { size?: number }) => <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden><g {...STROKE}><path d="M12 21s6-5.3 6-10a6 6 0 1 0-12 0c0 4.7 6 10 6 10Z" /><circle cx="12" cy="11" r="2.2" /></g></svg>;
 
-export function CenterHeroCard({ center, topLeft, onOpen, presentational, onMenuSelect, canManage, flash }: {
+type CenterHeroProps = {
   center: CenterCardData;
   topLeft?: ReactNode;
   onOpen?: () => void;
@@ -60,12 +60,21 @@ export function CenterHeroCard({ center, topLeft, onOpen, presentational, onMenu
   onMenuSelect: (id: string) => void;
   canManage?: boolean;
   flash?: (m: string) => void;
-}) {
+};
+
+export function CenterHeroCard(props: CenterHeroProps) {
+  // Ошибки обложек относятся только к этому набору фотографий.
+  return <CenterHero key={JSON.stringify([props.center.id, props.center.photos])} {...props} />;
+}
+
+function CenterHero({ center, topLeft, onOpen, presentational, onMenuSelect, canManage, flash }: CenterHeroProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const moreRef = useRef<HTMLSpanElement>(null);
   const accent = centerAccent(center.type);
-  const photos = center.photos ?? [];
-  const { idx, next, prev } = useCoverSlider(photos.length);
+  const [failedPhotos, setFailedPhotos] = useState<Set<string>>(() => new Set());
+  const photos = (center.photos ?? []).filter(src => !failedPhotos.has(src));
+  const { idx: sliderIdx, setIdx, next, prev } = useCoverSlider(photos.length);
+  const idx = sliderIdx < photos.length ? sliderIdx : 0;
   // 27.12.2026: «Москва · Москва · Russia» — повтор города и страна по-английски; код языка «RU» без пояснения убран ниже.
   const place = [center.city, center.region, ruCountry(center.country ?? "")].filter((x, i, all) => Boolean(x) && all.indexOf(x) === i).join(" · ");
   const mapsHref = centerMapsHref(center);
@@ -82,7 +91,18 @@ export function CenterHeroCard({ center, topLeft, onOpen, presentational, onMenu
           display: "flex", flexDirection: "column", justifyContent: "flex-end",
         }}>
         {photos.length
-          ? <CoverImages images={photos} alt={center.name} idx={idx} />
+          ? <div style={{ position: "absolute", inset: 0 }} onErrorCapture={(event) => {
+              const target = event.target;
+              if (!(target instanceof HTMLImageElement)) return;
+              const src = target.getAttribute("src");
+              if (src == null || failedPhotos.has(src)) return;
+              // Не перескакиваем с видимого кадра, если отказал скрытый кадр перед ним.
+              const before = photos.slice(0, idx).filter(photo => photo === src).length;
+              if (before && photos[idx] !== src) setIdx(idx - before);
+              setFailedPhotos(previous => previous.has(src) ? previous : new Set([...previous, src]));
+            }}>
+              <CoverImages images={photos} alt={center.name} idx={idx} />
+            </div>
           : <>
               <div aria-hidden style={{ position: "absolute", inset: 0, pointerEvents: "none", background: `radial-gradient(130% 90% at 50% -8%, ${accent}45 0%, ${accent}16 34%, transparent 60%)` }} />
               {/* 27.12.2026: у центра без фото стояло пустое чёрное поле — теперь фирменные знаки, как на карточках личностей */}
