@@ -329,3 +329,42 @@ TOTALS №122 совпали; 90/90 глав, полный порядок и ч�
 | [89](https://vedabase.io/ru/library/sb/10/89/) | 52 | 65 | 6-7, 8-9, 10-11, 14-17, 26-27, 30-31, 43-44, 48-49, 54-56, 60-61 |
 | [90](https://vedabase.io/ru/library/sb/10/90/) | 42 | 50 | 1-7, 8-9, 33-34 |
 | **Всего** | **3572** | **3936** | **265** |
+
+## Песнь 11 — 31 глав; 1244 записей, 1367 номеров, 72 группы (+123)
+
+TOTALS №122 совпали; 31/31 глав, полный порядок и числовые интервалы подтверждены.
+
+| Глава (обычное оглавление) | Записи | Номера | Группы |
+|---|---:|---:|---|
+| [1](https://vedabase.io/ru/library/sb/11/1/) | 20 | 24 | 6-7, 11-12, 13-15 |
+| [2](https://vedabase.io/ru/library/sb/11/2/) | 54 | 55 | 20-21 |
+| [3](https://vedabase.io/ru/library/sb/11/3/) | 52 | 55 | 27-28, 50-51, 52-53 |
+| [4](https://vedabase.io/ru/library/sb/11/4/) | 23 | 23 | — |
+| [5](https://vedabase.io/ru/library/sb/11/5/) | 49 | 52 | 29-30, 38-40 |
+| [6](https://vedabase.io/ru/library/sb/11/6/) | 44 | 50 | 2-4, 26-27, 37-38, 40-41, 48-49 |
+| [7](https://vedabase.io/ru/library/sb/11/7/) | 72 | 74 | 33-35 |
+| [8](https://vedabase.io/ru/library/sb/11/8/) | 43 | 44 | 25-26 |
+| [9](https://vedabase.io/ru/library/sb/11/9/) | 32 | 33 | 17-18 |
+| [10](https://vedabase.io/ru/library/sb/11/10/) | 32 | 37 | 14-16, 27-29, 36-37 |
+| [11](https://vedabase.io/ru/library/sb/11/11/) | 34 | 49 | 12-13, 23-24, 26-27, 29-32, 34-41, 43-45 |
+| [12](https://vedabase.io/ru/library/sb/11/12/) | 18 | 24 | 1-2, 3-6, 14-15, 22-23 |
+| [13](https://vedabase.io/ru/library/sb/11/13/) | 41 | 42 | 9-10 |
+| [14](https://vedabase.io/ru/library/sb/11/14/) | 37 | 46 | 5-7, 32-33, 36-42 |
+| [15](https://vedabase.io/ru/library/sb/11/15/) | 33 | 36 | 4-5, 6-7, 8-9 |
+| [16](https://vedabase.io/ru/library/sb/11/16/) | 44 | 44 | — |
+| [17](https://vedabase.io/ru/library/sb/11/17/) | 54 | 58 | 1-2, 3-4, 5-6, 34-35 |
+| [18](https://vedabase.io/ru/library/sb/11/18/) | 47 | 48 | 40-41 |
+| [19](https://vedabase.io/ru/library/sb/11/19/) | 27 | 45 | 20-24, 28-32, 33-35, 36-39, 40-45 |
+| [20](https://vedabase.io/ru/library/sb/11/20/) | 35 | 37 | 27-28, 32-33 |
+| [21](https://vedabase.io/ru/library/sb/11/21/) | 39 | 43 | 29-30, 33-34, 38-40 |
+| [22](https://vedabase.io/ru/library/sb/11/22/) | 56 | 61 | 1-3, 35-36, 54-55, 58-59 |
+| [23](https://vedabase.io/ru/library/sb/11/23/) | 59 | 61 | 18-19, 38-39 |
+| [24](https://vedabase.io/ru/library/sb/11/24/) | 24 | 29 | 22-27 |
+| [25](https://vedabase.io/ru/library/sb/11/25/) | 33 | 36 | 2-5 |
+| [26](https://vedabase.io/ru/library/sb/11/26/) | 34 | 35 | 19-20 |
+| [27](https://vedabase.io/ru/library/sb/11/27/) | 48 | 55 | 3-4, 16-17, 25-26, 30-31, 38-41 |
+| [28](https://vedabase.io/ru/library/sb/11/28/) | 43 | 44 | 6-7 |
+| [29](https://vedabase.io/ru/library/sb/11/29/) | 45 | 49 | 13-14, 41-44 |
+| [30](https://vedabase.io/ru/library/sb/11/30/) | 46 | 50 | 28-32 |
+| [31](https://vedabase.io/ru/library/sb/11/31/) | 26 | 28 | 2-3, 16-17 |
+| **Всего** | **1244** | **1367** | **72** |
