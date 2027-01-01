@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""Сверка локальной сборки ru/cc с закрытой выгрузкой БД: только счёт и ключи.
+
+    python tools/library/cc_ru_compare.py /private/cc.json.gz /private/out/cc/ru/REV --through adi
+
+Ни сети, ни записи, ни готовности книги. Отличия между изданием и БД не
+исправляются: комментарии берутся из страниц издания, БД — контрольный счёт.
+"""
+import argparse
+import gzip
+import json
+import re
+import sys
+import unicodedata
+from collections import Counter, defaultdict
+from html.parser import HTMLParser
+from pathlib import Path
+
+EXPECTED = (("adi", 17, 2253), ("madhya", 25, 5930), ("antya", 20, 3166))
+VERSE = re.compile(r"(adi|madhya|antya)\.(\d+)\.(\d+)(?:-(\d+))?")
+
+
+class Plain(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+
+    def handle_data(self, data):
+        self.parts.append(data)
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "br": self.parts.append("\n")
+
+
+def plain(value):
+    p = Plain(); p.feed(value or ""); p.close()
+    return "".join(p.parts)
+
+
+def joined(value):
+    # Сверка именно без пробелов, не исправление: знаки, буквы, акценты и
+    # регистр неизменны. NFC уравнивает только формы представления Unicode.
+    return "".join(c for c in unicodedata.normalize("NFC", value or "") if not c.isspace())
+
+
+def title(value):
+    v = json.loads(value) if isinstance(value, str) else value
+    if not isinstance(v, dict) or not isinstance(v.get("ru"), str) or not v["ru"].strip():
+        raise ValueError("title")
+    return v["ru"]
+
+
+def span(ref):
+    m = VERSE.fullmatch(ref)
+    if not m: raise ValueError("ref")
+    return int(m[4] or m[3]) - int(m[3]) + 1
+
+
+def order(ref):
+    m = VERSE.fullmatch(ref)
+    if not m: raise ValueError("ref")
+    return (list(x[0] for x in EXPECTED).index(m[1]), int(m[2]), int(m[3]))
+
+
+def fields_base(v, edition):
+    texts = [t for t in v["texts"] if t["edition_id"] == edition]
+    if len(texts) != 1: raise ValueError("edition")
+    t = texts[0]; d = v.get("devanagari") or ""
+    # В БД подтверждена одна служебная приставка. Снимаем только её в начале,
+    # оставляя всякий иной знак, чтобы различие было видно при сверке.
+    label = d.lstrip().startswith("Бенгальский")
+    if label: d = d.lstrip()[len("Бенгальский"):]
+    words = "; ".join(f"{term} — {gloss}" for term, gloss in v["tokens"])
+    return {"devanagari": d, "translit": v.get("translit") or "", "words": words,
+            "translation": t.get("translation") or "", "purport": t.get("purport") or ""}, label
+
+
+def fields_compiled(v):
+    return {"devanagari": v.get("devanagari") or "", "translit": v.get("translit") or "",
+            "words": plain(v.get("words")), "translation": v.get("translation") or "",
+            "purport": "\n".join(plain(b[1]) for b in v.get("blocks", []))}
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def compare(data, root, through="adi", edition="cc-ru", expected=EXPECTED):
+    selected = [s for s, _, _ in expected]
+    selected = selected[:selected.index(through) + 1]
+    base, built, titles, btitles = {}, {}, {}, {}
+    metrics = ("rows", "numbers", "commentaries", "without_script")
+    fields = ("devanagari", "translit", "words", "translation", "purport")
+    summary = {s: Counter({**{f"{a}_{k}": 0 for a in ("base", "compiled") for k in metrics},
+                           **{f"{a}_{k}_chars": 0 for a in ("base", "compiled") for k in fields},
+                           "base_bengali_prefix": 0, "base_uvaca": 0, "compiled_extra": 0}) for s in selected}
+    differences, structural = defaultdict(list), defaultdict(list)
+
+    for row in data["divisions"]:
+        key = row["id"].removeprefix("cc.")
+        if key.split(".")[0] not in selected: continue
+        if not re.fullmatch(r"(?:adi|madhya|antya)(?:\.\d+)?", key): continue
+        if key in titles: structural["duplicate_base_title"].append(key)
+        try: titles[key] = title(row["title"])
+        except (ValueError, TypeError): structural["base_title"].append(key)
+    for row in data["verses"]:
+        ref = row["id"].removeprefix("cc.")
+        if ref.split(".")[0] not in selected: continue
+        if not VERSE.fullmatch(ref) or span(ref) < 1: structural["base_ref"].append(ref); continue
+        if ref in base: structural["duplicate_base_verse"].append(ref); continue
+        try: fields, label = fields_base(row, edition)
+        except (ValueError, KeyError, TypeError): structural["base_fields"].append(ref); continue
+        base[ref] = fields
+        n = summary[ref.split(".")[0]]
+        n["base_rows"] += 1; n["base_numbers"] += span(ref)
+        n["base_commentaries"] += bool(joined(fields["purport"]))
+        n["base_bengali_prefix"] += label
+        n["base_without_script"] += not joined(fields["devanagari"])
+        for k, v in fields.items(): n[f"base_{k}_chars"] += len(joined(v))
+        u = joined(row.get("uvaca")); n["base_uvaca"] += bool(u)
+        if u and not joined(fields["translit"]).startswith(u): differences["uvaca_not_prefix"].append(ref)
+
+    toc = read(root / "toc.json")
+    groups = toc.get("divisions", [])
+    if [g.get("slug") for g in groups] != selected: structural["compiled_parts"].append("toc.json")
+    for g in groups:
+        k = g["id"].removeprefix("cc.")
+        if k in btitles: structural["duplicate_compiled_title"].append(k)
+        btitles[k] = g.get("title_ru") or ""
+        for ch in g.get("chapters", []):
+            k = ch["id"].removeprefix("cc.")
+            if not re.fullmatch(r"(?:adi|madhya|antya)\.\d+", k): continue  # дополнительные страницы не из БД стихов
+            if k in btitles: structural["duplicate_compiled_title"].append(k)
+            btitles[k] = ch.get("title_ru") or ""
+
+    if not (root / "v").is_dir(): structural["missing_directory"].append("v")
+    for p in sorted((root / "v").glob("*.json")):
+        ref = p.stem
+        if not VERSE.fullmatch(ref) or span(ref) < 1 or ref.split(".")[0] not in selected:
+            structural["unexpected_file"].append(ref); continue
+        row = read(p)
+        if row.get("ref") != ref or row.get("division") != "cc." + ref.rsplit(".", 1)[0]:
+            structural["compiled_key"].append(ref)
+        fields = fields_compiled(row)
+        built[ref] = (fields, row.get("prev"), row.get("next"))
+        n = summary[ref.split(".")[0]]
+        n["compiled_rows"] += 1; n["compiled_numbers"] += span(ref)
+        n["compiled_commentaries"] += bool(joined(fields["purport"]))
+        n["compiled_without_script"] += not joined(fields["devanagari"])
+        for k, v in fields.items(): n[f"compiled_{k}_chars"] += len(joined(v))
+        n["compiled_extra"] += bool(row.get("extra"))
+        if fields["devanagari"].lstrip().startswith("Бенгальский"):
+            structural["compiled_bengali_header"].append(ref)
+
+    for s, nc, nv in expected:
+        if s not in selected: continue
+        want = {f"{s}.{i}" for i in range(1, nc + 1)} | {s}
+        for name, actual in (("base", titles), ("compiled", btitles)):
+            keys = {k for k in actual if k.split(".")[0] == s}
+            structural[f"{name}_missing_title"].extend(sorted(want - keys))
+            structural[f"{name}_extra_title"].extend(sorted(keys - want))
+            if summary[s][f"{name}_rows"] != nv: structural[f"{name}_row_count"].append(s)
+
+    structural["missing_verse"].extend(sorted(set(base) - set(built), key=order))
+    structural["extra_verse"].extend(sorted(set(built) - set(base), key=order))
+    for k in sorted(set(titles) & set(btitles)):
+        if joined(titles[k]) != joined(plain(btitles[k])): differences["title"].append(k)
+    for ref in sorted(set(base) & set(built), key=order):
+        actual = built[ref][0]
+        for field, value in base[ref].items():
+            if joined(value) != joined(actual[field]): differences[field].append(ref)
+
+    refs = sorted(built, key=order)
+    chapters = defaultdict(list)
+    for i, ref in enumerate(refs):
+        if built[ref][1:] != (refs[i-1] if i else None, refs[i+1] if i+1 < len(refs) else None):
+            structural["prev_next"].append(ref)
+        chapters[ref.rsplit(".", 1)[0]].append(ref)
+    for k, verses in chapters.items():
+        for prefix in ("l", "c"):
+            p = root / prefix / (k + ".json")
+            if not p.exists() or [v.get("ref") for v in read(p).get("verses", [])] != verses:
+                structural["chapter_list"].append(prefix + "/" + k)
+    x = read(root / "x.json").get("units", [])
+    if len(x) != len(set(x)) or [r for r in x if not r.startswith("@")] != refs:
+        structural["search_units"].append("x.json")
+
+    def report(x):
+        return {k: {"count": len(v), "keys": v} for k, v in sorted(x.items()) if v}
+    return {"parts": selected, "counts": {s: dict(summary[s]) for s in selected},
+            "structural": report(structural), "differences_without_spaces": report(differences)}
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("source"); p.add_argument("compiled", type=Path)
+    p.add_argument("--through", choices=[x[0] for x in EXPECTED], default="adi")
+    p.add_argument("--edition", default="cc-ru")
+    a = p.parse_args()
+    try:
+        with gzip.open(a.source, "rt", encoding="utf-8") as f: data = json.load(f)
+        result = compare(data, a.compiled, a.through, a.edition)
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        # Никогда не печатать ошибочное значение поля или содержимое файла.
+        print(json.dumps({"error": type(e).__name__})); return 2
+    print(json.dumps(result, ensure_ascii=False, sort_keys=True))
+    # Различия не чинятся автоматически. Их разбирает приёмка по источнику.
+    return int(bool(result["structural"] or result["differences_without_spaces"]))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

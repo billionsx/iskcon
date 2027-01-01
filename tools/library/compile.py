@@ -171,7 +171,13 @@ class Page:
             if label: label.decompose()
             if name in AREA:
                 k = AREA[name]
-                for b in blocks(e):
+                bb = blocks(e)
+                # У русской ЧЧ название письма — служебный заголовок, а не стих.
+                # В обычной странице он может быть внутри дополнительной обёртки.
+                # Снимаем только первый отдельный заголовок, никогда не текст стиха.
+                if self.path.startswith("ru/cc/") and k == "d" and bb and bb[0][0] == "h" and bare(bb[0][1]).strip() == "Бенгальский":
+                    bb = bb[1:]
+                for b in bb:
                     s = b[1] if k == "w" else tidy(re.sub(r"</?i>", "", b[1])) if k in "ds" else b[1]
                     if k == "r" and re.fullmatch(r"<b>(?:(?!</?b>).)*</b>", s): s = s[3:-4]      # перевод в издании набран жирным целиком: это вид, а не выделение
                     out.append([k, s]); got.add(k)
@@ -182,6 +188,38 @@ class Page:
 
 # ── книга ────────────────────────────────────────────────────────────────────
 PARTED = {"sb", "cc"}
+CC_RU_EXPECTED = (("adi", 17, 2253), ("madhya", 25, 5930), ("antya", 20, 3166))
+
+
+def cc_ru_structure(chapters, groups, expected=CC_RU_EXPECTED):
+    """Закрытый до точного счёта префикс лил; только номера, без чтения базы."""
+    slugs = [g["id"] for g in groups]
+    errs = []
+    if not slugs or slugs != [x[0] for x in expected[:len(slugs)]]:
+        errs.append("порядок/состав лил: " + ",".join(slugs))
+    for slug, nc, nv in expected:
+        if slug not in slugs: continue
+        rows = [c for c in chapters if c["g"] == slug and str(c["n"]).isdigit()]
+        needed = [f"{slug}.{i}" for i in range(1, nc + 1)]
+        if [c["id"] for c in rows] != needed:
+            errs.append(f"{slug}: главы {len(rows)}/{nc}, состав или порядок")
+        count = sum(len(c["v"]) for c in rows)
+        if count != nv: errs.append(f"{slug}: записей {count}/{nv}")
+        for c in rows:
+            last = 0
+            for x in c["v"]:
+                m = re.fullmatch(r"(\d+)(?:-(\d+))?", x["n"])
+                if not m or int(m[1]) != last + 1 or int(m[2] or m[1]) < int(m[1]):
+                    errs.append(f"{c['id']}.{x['n']}: разрыв или повтор номера")
+                if m: last = int(m[2] or m[1])
+                if not any(b[0] == "r" and len(b) == 2 and bare(b[1]).strip() for b in x["b"]):
+                    errs.append(f"{c['id']}.{x['n']}: нет перевода")
+                if any(b[0] == "d" and len(b) == 2 and bare(b[1]).lstrip().startswith("Бенгальский") for b in x["b"]):
+                    errs.append(f"{c['id']}.{x['n']}: заголовок в письме")
+        # Стиховые записи не должны проваливаться в служебные разделы.
+        if any(c["v"] for c in chapters if c["g"] == slug and not str(c["n"]).isdigit()):
+            errs.append(f"{slug}: стихи вне нумерованных глав")
+    return errs
 
 
 def token_plain(s):
@@ -263,21 +301,15 @@ def compile_book(st, root, skip=(), kept=None):
             if int(m[1]) != last + 1: notes.append(f"{c['id']}: после {last} идёт {x['n']}")
             last = int(m[2] or m[1])
     empty = [c["id"] for c in chapters if not c["b"] and not c["v"]]
-    man = emit_book(st, root, top.title, chapters, groups, len(whole & set(skip)), layers, notes)
-    order = [(c, x) for c in chapters for x in c["v"]]
-    print("  начало глав:", [(c["id"], c["k"], c["t"][:40]) for c in chapters[:9]], "части:", [(g["id"], g["k"], g["t"][:40]) for g in groups[:14]], "подписи стихов:", [x["l"] for _, x in order[:3]] + [x["l"] for _, x in order if "-" in x["n"]][:2])
-    print(f"  лишние страницы вне оглавления: {len(raw)} {sorted(raw)[:8]}")
-    if lost: print(f"::warning::{root}: в оглавлении есть, а страницы нет: {len(lost)} {lost[:12]}")
-    if empty: print(f"::warning::{root}: пустые главы {empty[:20]}")
-    if notes: print(f"::warning::{root}: {len(notes)} замечаний: " + "; ".join(notes[:60]))
-    man["bad"] = len(lost) + len(empty) + sum("встретилась" in x or "глубина" in x for x in notes)
-    return man
-
-
-def emit_book(st, root, title, chapters, groups, soon, layers, notes):
-    """Единый формат читалки, поиска и печати для HTML и выгрузки приложения."""
-    lang, book = root.split("/")
-    work = WORK.get(book, book)
+    if root == "ru/cc":
+        # Сбор обычных страниц издателя; база нужна только для отдельной сверки.
+        # До прохождения проверки не создаём ни одного файла сборки.
+        errs = cc_ru_structure(chapters, groups)
+        errs += [f"{i}: пустая глава" for i in empty]
+        errs += [x for x in notes if "встретилась" in x or "глубина адреса" in x]
+        if errs:
+            print(f"::warning::{root}: структура не принята ({len(errs)}): " + "; ".join(errs[:60]))
+            return None
     # ── то, что берут экраны ──
     size = lambda bl: sum(len(bare(b[1]).replace("\n", "")) for b in bl); count = lambda bl: sum(len(bare(b[1]).split()) for b in bl)
     pre = lambda c, n: (c["id"] + "." if len(chapters) > 1 or groups else "") + n
@@ -287,7 +319,10 @@ def emit_book(st, root, title, chapters, groups, soon, layers, notes):
 
     def full(c, x):
         bl = x["b"]
-        return {"ref": ref[id(x)], "label": x["l"], "devanagari": join(bl, "d"), "translit": join(bl, "s"), "tokens": [], "words": next((b[1] for b in bl if b[0] == "w"), None),
+        words = next((b[1] for b in bl if b[0] == "w"), None)
+        if root == "ru/cc":  # Не теряем последующие абзацы синонимов русского издания.
+            words = "<br>".join(b[1] for b in bl if b[0] == "w" and len(b) == 2) or None
+        return {"ref": ref[id(x)], "label": x["l"], "devanagari": join(bl, "d"), "translit": join(bl, "s"), "tokens": [], "words": words,
                 "translation": join(bl, "r"), "purport": None, "blocks": [b[:2] for b in bl if len(b) > 2], "extra": [b for b in bl if len(b) == 2 and b[0] not in "dswr"] or None}
     for i, (c, x) in enumerate(order):
         f = full(c, x)
@@ -319,17 +354,23 @@ def emit_book(st, root, title, chapters, groups, soon, layers, notes):
     out["x"] = {"starts": starts, "units": units}
     out.update({f"x/{i}": s for i, s in enumerate(shards)})
     row = lambda c: {"id": f"{work}.{c['id']}", "number": c["n"], "title_ru": c["t"], "title_en": "", "source_url": "", "verses": sum(map(span, c["v"])) or max(1, round(c["w"] / 250)), "words": c["w"], **({} if c["v"] else {"prose": 1})}
-    toc = {"name": title}
+    toc = {"name": top.title}
     if groups: toc["divisions"] = [{"id": f"{work}.{g['id']}", "slug": g["id"], "number": g["id"], "kick": g["k"], "title_ru": g["t"], "chapters": [row(c) for c in chapters if c["g"] == g["id"]]} for g in groups]
     else: toc["chapters"] = [row(c) for c in chapters]
     out["toc"] = toc
     rev = hashlib.sha256(json.dumps(out, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:10]
     where = f"{book}/{lang}/{rev}/"
     with ThreadPoolExecutor(32) as ex: list(ex.map(lambda x: st.put(where + x[0] + ".json", x[1]), out.items()))
-    nv = sum(span(x) for _, x in order); man = {"id": book, "lang": lang, "rev": rev, "title": title, "words": words, "verses": nv, "chapters": sum(1 for c in chapters if str(c["n"]).isdigit()) or len(chapters), **({"parts": len(groups)} if groups else {}), **({"soon": soon} if soon else {}), **({} if nv else {"prose": 1}),
+    nv = sum(span(x) for _, x in order); man = {"id": book, "lang": lang, "rev": rev, "title": top.title, "words": words, "verses": nv, "chapters": sum(1 for c in chapters if str(c["n"]).isdigit()) or len(chapters), **({"parts": len(groups)} if groups else {}), **({"soon": len(whole & set(skip))} if skip else {}), **({} if nv else {"prose": 1}),
                             "keys": {"c": [c["id"] for c in chapters], "v": [r for r in ref.values()]}}
     kinds = Counter(b[0] for c in chapters for bl in [c["b"], *[x["b"] for x in c["v"]]] for b in bl)
     print(f"::notice::{root}: глав {len(chapters)}, частей {len(groups)}, стихов {nv}, слов {words}, указателей {len(shards)}, слои {dict(layers)}, блоки {dict(kinds)}, файлов {len(out)}, сборка {rev}")
+    print("  начало глав:", [(c["id"], c["k"], c["t"][:40]) for c in chapters[:9]], "части:", [(g["id"], g["k"], g["t"][:40]) for g in groups[:14]], "подписи стихов:", [x["l"] for _, x in order[:3]] + [x["l"] for _, x in order if "-" in x["n"]][:2])
+    print(f"  лишние страницы вне оглавления: {len(raw)} {sorted(raw)[:8]}")
+    if lost: print(f"::warning::{root}: в оглавлении есть, а страницы нет: {len(lost)} {lost[:12]}")
+    if empty: print(f"::warning::{root}: пустые главы {empty[:20]}")
+    if notes: print(f"::warning::{root}: {len(notes)} замечаний: " + "; ".join(notes[:60]))
+    man["bad"] = len(lost) + len(empty) + sum("встретилась" in x or "глубина" in x for x in notes)
     return man
 
 
@@ -363,7 +404,7 @@ def main(a):
     f = Path(out) / "ready.json" if out else READY; f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps(ready, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print("необычное в разметке:", dict(odd.most_common(40)))
-    return 1 if bad and not out else 0
+    return 1 if bad and (not out or "ru/cc" in books) else 0
 
 
 if __name__ == "__main__":
