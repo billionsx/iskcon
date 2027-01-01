@@ -64,7 +64,9 @@ interface Edition { id: string; kick: Words; title: Words; rows: [Words, Words][
 const editionSheets = (c: Ctx, s: Scene) => ((s.own?.editions ?? []) as Edition[]).map((e) => `<dialog class="pl-sheet" id="${e.id}" aria-label="${esc(e.title[c.lang])}"><form method="dialog"><button class="pl-x" aria-label="${PUI.close[two(c)]}"></button></form><p class="pl-kick">${w(c, e.kick)}</p><h3>${w(c, e.title)}</h3><dl class="pl-ed">${e.rows.map(([k, v]) => `<div><dt>${w(c, k)}</dt><dd>${w(c, v)}</dd></div>`).join("")}</dl><p class="pl-note">${w(c, e.src)}</p></dialog>`).join("");
 /** Число со словом: «3 стиха», “3 verses”. */
 const count = (c: Ctx, n: number, f: Record<string, string[]>) => { const l = two(c), k = l === "ru" ? (n % 10 === 1 && n % 100 !== 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2) : n === 1 ? 0 : 1; return `${n} ${f[l][k]}`; };
-const head = (c: Ctx, s: Scene) => `<div class="pl-head rise"><p class="pl-kick">${w(c, s.chapter)}</p><h2>${w(c, s.title)}</h2>${s.text ? `<p class="pl-lead">${named(c, w(c, s.text))}</p>` : ""}</div>`;
+/** В крупном заголовке титул отпускает имя на новую строку: иначе цепочка «от Шрилы Бхактивиноды» шире экрана iPhone. */
+const loose = (t: string) => t.replace(/(Шрил[а-яё]+|Śrīla)\u00a0/g, "$1 ");
+const head = (c: Ctx, s: Scene) => `<div class="pl-head rise"><p class="pl-kick">${w(c, s.chapter)}</p><h2>${loose(w(c, s.title))}</h2>${s.text ? `<p class="pl-lead">${named(c, w(c, s.text))}</p>` : ""}</div>`;
 const go = (c: Ctx, href: string) => (href.startsWith("#") ? href : near(c.lang, href));
 /** Подробности по нажатию: плюс раскрывает стихи целиком. */
 const more = (c: Ctx, keys: string[], label?: Words) => (keys.length ? `<details class="pl-more"><summary><span>${label ? w(c, label) : say(c, UI.more)}</span><i aria-hidden="true"></i></summary><div>${keys.map((k) => verse(c, k)).join("")}</div></details>` : "");
