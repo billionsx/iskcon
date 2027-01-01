@@ -43,6 +43,33 @@ def joined(value):
     return "".join(c for c in unicodedata.normalize("NFC", value or "") if not c.isspace())
 
 
+# This is a structural review flag, not a replacement for the source.
+# A heading is not a translation, a script, a glossary or a commentary.
+_SERVICE = {joined("Бенгальский").casefold(), joined("Деванагари").casefold(), joined("Перевод").casefold(), joined("Комментарий").casefold(), joined("Комментарии").casefold(), joined("Пословный перевод").casefold(), joined("Синонимы").casefold(), joined("Транслитерация").casefold(), joined("Текст").casefold(), joined("Санскрит").casefold(), joined("Оригинал").casefold()}
+_SCRIPT_HEADS = tuple(joined(s).casefold() for s in ("Бенгальский", "Деванагари"))
+
+
+def has_body(value):
+    v = joined(value)
+    return v.casefold() not in _SERVICE and any(c.isalpha() for c in v)
+
+
+def check_layers(fields, side, ref, errors, blocks=None):
+    # Empty original/optional commentary: not filled in by the tool.
+    # Nonempty original must contain a letter of the edition's script.
+    for field in ("translit", "words", "translation"):
+        if not has_body(fields[field]):
+            errors[side + "_empty_or_label_" + field].append(ref)
+    d = joined(fields["devanagari"])
+    if d and not any(c.isalpha() and ("\u0980" <= c <= "\u09ff" or "\u0900" <= c <= "\u097f") for c in d):
+        errors[side + "_original_without_script"].append(ref)
+    if d.casefold().startswith(_SCRIPT_HEADS):
+        errors[side + "_original_with_heading"].append(ref)
+    if joined(fields["purport"]) and (not has_body(fields["purport"]) or
+            (blocks is not None and not any(b[0] not in {"h","g"} and has_body(plain(b[1])) for b in blocks))):
+        errors[side + "_commentary_without_body"].append(ref)
+
+
 def title(value):
     v = json.loads(value) if isinstance(value, str) else value
     if not isinstance(v, dict) or not isinstance(v.get("ru"), str) or not v["ru"].strip():
@@ -89,6 +116,7 @@ def compare(data, root, through="adi", edition="cc-ru", expected=EXPECTED):
     selected = [s for s, _, _ in expected]
     selected = selected[:selected.index(through) + 1]
     base, built, titles, btitles = {}, {}, {}, {}
+    compiled_rows = {}
     metrics = ("rows", "numbers", "commentaries", "without_script")
     fields = ("devanagari", "translit", "words", "translation", "purport")
     summary = {s: Counter({**{f"{a}_{k}": 0 for a in ("base", "compiled") for k in metrics},
@@ -111,6 +139,7 @@ def compare(data, root, through="adi", edition="cc-ru", expected=EXPECTED):
         try: fields, label = fields_base(row, edition)
         except (ValueError, KeyError, TypeError): structural["base_fields"].append(ref); continue
         base[ref] = fields
+        check_layers(fields, "base", ref, structural)
         n = summary[ref.split(".")[0]]
         n["base_rows"] += 1; n["base_numbers"] += span(ref)
         n["base_commentaries"] += bool(joined(fields["purport"]))
@@ -143,6 +172,8 @@ def compare(data, root, through="adi", edition="cc-ru", expected=EXPECTED):
             structural["compiled_key"].append(ref)
         fields = fields_compiled(row)
         built[ref] = (fields, row.get("prev"), row.get("next"))
+        compiled_rows[ref] = row
+        check_layers(fields, "compiled", ref, structural, row.get("blocks", []))
         n = summary[ref.split(".")[0]]
         n["compiled_rows"] += 1; n["compiled_numbers"] += span(ref)
         n["compiled_commentaries"] += bool(joined(fields["purport"]))
@@ -179,8 +210,16 @@ def compare(data, root, through="adi", edition="cc-ru", expected=EXPECTED):
     for k, verses in chapters.items():
         for prefix in ("l", "c"):
             p = root / prefix / (k + ".json")
-            if not p.exists() or [v.get("ref") for v in read(p).get("verses", [])] != verses:
-                structural["chapter_list"].append(prefix + "/" + k)
+            if not p.exists():
+                structural["chapter_list"].append(prefix + "/" + k); continue
+            chapter = read(p).get("verses", [])
+            if [v.get("ref") for v in chapter] != verses:
+                structural["chapter_list"].append(prefix + "/" + k); continue
+            for ref, v in zip(verses, chapter):
+                row = compiled_rows[ref]
+                if v.get("translation") != row.get("translation") or (prefix == "c" and any(
+                    v.get(f) != row.get(f) for f in ("devanagari","translit","words","blocks","extra","tokens"))):
+                    structural["chapter_content"].append(prefix + "/" + ref)
     x = read(root / "x.json").get("units", [])
     if len(x) != len(set(x)) or [r for r in x if not r.startswith("@")] != refs:
         structural["search_units"].append("x.json")
@@ -210,3 +249,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
