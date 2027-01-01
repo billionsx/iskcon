@@ -14,7 +14,7 @@
  *
  * Только инлайн-SVG и токены приложения (без сторонних зависимостей).
  */
-import { tx, foreign } from "./i18n";
+import { tx, foreign, LIB } from "./i18n";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useFavorites, removeFavorite, repairFavoriteHref, type FavItem } from "./cardActions";
 import { useNotes, requestNote, requestOpenNote, type Note } from "./notes";
@@ -26,6 +26,7 @@ import { api } from "./api";
 // лила · глава · стих), а не голое «Текст 17». Строится единым модулем bookRef.
 import { scriptureRef, type ScriptureRef } from "./bookRef";
 import { SearchField } from "./ui/ios";
+import { FilterChips } from "./ui/nav4";
 
 /* ── палитра (зеркало книжного эталона) ── */
 const INK = "var(--rd-ink, #1f2024)";
@@ -416,7 +417,7 @@ export default function FavoritesScreen({ onBack, onNavigate }: { onBack: () => 
     if (!pending || favs.some((it) => it.key === pending.deleted)) return;
     pendingFocus.current = null;
     const rows = Array.from(screenRef.current?.querySelectorAll<HTMLElement>("[data-fav-row]") ?? []);
-    const target = rows.find((el) => el.dataset.favRow === pending.next) ?? rows[0] ?? searchRef.current ?? backRef.current;
+    const target = rows.find((el) => el.dataset.favRow === pending.next) ?? rows[0] ?? searchRef.current ?? backRef.current ?? (LIB ? screenRef.current : null);
     target?.focus();
   }, [favs]);
   const notesByRef = useMemo(() => {
@@ -462,21 +463,22 @@ export default function FavoritesScreen({ onBack, onNavigate }: { onBack: () => 
     background: "color-mix(in srgb, var(--color-bg) 82%, transparent)", backdropFilter: "saturate(180%) blur(20px)", WebkitBackdropFilter: "saturate(180%) blur(20px)",
     borderBottom: `0.5px solid ${LINE}` };
 
+  const sortButton = (<button type="button" aria-label={sort === "recent" ? tx("Сортировка: недавние") : tx("Сортировка: А–Я")} onClick={() => setSort((s) => (s === "recent" ? "az" : "recent"))}
+          style={{ display: "inline-flex", alignItems: "center", gap: 5, height: LIB ? 44 : 32, padding: "0 11px 0 9px", borderRadius: 999, border: `0.5px solid ${LINE}`,
+            background: "rgba(120,120,128,0.10)", color: INK, cursor: "pointer", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", fontWeight: 600, WebkitTapHighlightColor: "transparent" }}>
+          <SortIcon /> {sort === "recent" ? tx("Недавние") : tx("А–Я")}
+        </button>);
   return (
-    <div ref={screenRef} className="rd-tab" style={{ position: "fixed", top: 0, bottom: 0, left: "var(--safe-l)", right: "var(--safe-r)", margin: "0 auto", width: "100%", maxWidth: "var(--sheet-max)", zIndex: 70, display: "flex", flexDirection: "column", background: "var(--color-bg)" }}>
+    <div ref={screenRef} tabIndex={LIB ? -1 : undefined} className="rd-tab" style={{ position: "fixed", top: 0, bottom: 0, left: "var(--safe-l)", right: "var(--safe-r)", margin: "0 auto", width: "100%", maxWidth: "var(--sheet-max)", zIndex: 70, display: "flex", flexDirection: "column", background: "var(--color-bg)" }}>
       {/* навбар */}
-      <header style={navStyle}>
+      {LIB ? <h1 className="lib-hidden-heading">{tx("Избранное")}</h1> : <header style={navStyle}>
         <button ref={backRef} type="button" className="rd-tab-back" aria-label={tx("Назад")} onClick={onBack}
           style={{ display: "grid", height: 38, width: 38, placeItems: "center", borderRadius: "50%", border: "none", background: "none", color: INK, cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>
           <Back />
         </button>
         <h1 style={{ flex: 1, margin: 0, textAlign: "center", fontFamily: "var(--font-display)", fontSize: "var(--text-body)", fontWeight: 700, letterSpacing: "-0.02em", color: INK }}>{tx("Избранное")}</h1>
-        <button type="button" aria-label={sort === "recent" ? tx("Сортировка: недавние") : tx("Сортировка: А–Я")} onClick={() => setSort((s) => (s === "recent" ? "az" : "recent"))}
-          style={{ display: "inline-flex", alignItems: "center", gap: 5, height: 32, padding: "0 11px 0 9px", borderRadius: 999, border: `0.5px solid ${LINE}`,
-            background: "rgba(120,120,128,0.10)", color: INK, cursor: "pointer", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", fontWeight: 600, WebkitTapHighlightColor: "transparent" }}>
-          <SortIcon /> {sort === "recent" ? tx("Недавние") : tx("А–Я")}
-        </button>
-      </header>
+        {sortButton}
+      </header>}
 
       {favs.length === 0 ? (
         <Empty icon={<HeartOutline size={34} />} title={tx("Здесь пока пусто")} sub={tx("Отмечайте сердечком книги, стихи, киртаны, центры и документы — они соберутся здесь.")} />
@@ -488,15 +490,17 @@ export default function FavoritesScreen({ onBack, onNavigate }: { onBack: () => 
             <SearchField inputRef={(el) => { searchRef.current = el; }} value={q} onChange={setQ} placeholder={tx("Поиск в избранном")} onClear={() => setQ("")} />
           </div>
 
+          {LIB && <div className="lib-list-tools">{sortButton}</div>}
+
           {/* липкий фильтр-категории */}
           <div style={{ position: "sticky", top: 0, zIndex: 10, padding: "6px 0 10px",
             background: "color-mix(in srgb, var(--color-bg) 86%, transparent)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)" }}>
-            <div style={{ display: "flex", gap: 8, padding: "0 16px", overflowX: "auto", scrollbarWidth: "none", WebkitOverflowScrolling: "touch" }}>
+            {LIB ? <div className="lib-fav-filters" style={{ padding: "0 16px" }}><FilterChips items={[{ id: "all", label: tx("Все"), count: favs.length }, ...visibleCats.map(k => ({ id: k, label: CAT_META[k].label, count: counts[k] ?? 0 }))]} active={sel} onChange={id => setSel(id as CatKey | "all")} /></div> : <div style={{ display: "flex", gap: 8, padding: "0 16px", overflowX: "auto", scrollbarWidth: "none", WebkitOverflowScrolling: "touch" }}>
               <Pill label={tx("Все")} count={favs.length} active={sel === "all"} onClick={() => setSel("all")} />
               {visibleCats.map((k) => (
                 <Pill key={k} label={CAT_META[k].label} count={counts[k] ?? 0} accent={CAT_META[k].accent} active={sel === k} onClick={() => setSel(k)} />
               ))}
-            </div>
+            </div>}
           </div>
 
           {/* список */}

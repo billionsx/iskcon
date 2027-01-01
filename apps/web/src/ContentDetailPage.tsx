@@ -266,9 +266,11 @@ export default function ContentDetailPage({ slug, onBack, onOpenContent, onOpenB
   useEffect(() => {
     let live = true;
     setData(null); setErr(false); setT(0);
-    fetch(api(`/content/detail?slug=${encodeURIComponent(slug)}`))
-      .then((r) => r.json())
-      .then((d) => { if (live) { if (d && (Array.isArray(d.blocks) || Array.isArray(d.paragraphs))) setData(d); else setErr(true); } })
+    // Страница презентации начала загрузку данных сама, ещё до скриптов (src/seo/pre.ts → early): берём их один раз, при сбое спрашиваем заново.
+    const ask = () => fetch(api(`/content/detail?slug=${encodeURIComponent(slug)}`)).then((r) => r.json());
+    const w = window as unknown as { __detail?: { slug: string; data: Promise<unknown> } }, early = w.__detail?.slug === slug ? w.__detail.data : null; delete w.__detail;
+    (early ? early.catch(ask) : ask())
+      .then((d: any) => { if (live) { if (d && (Array.isArray(d.blocks) || Array.isArray(d.paragraphs))) setData(d); else setErr(true); } })
       .catch(() => { if (live) setErr(true); });
     return () => { live = false; };
   }, [slug]);

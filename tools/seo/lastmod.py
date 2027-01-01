@@ -1,14 +1,18 @@
 """Снимок дат контента для карты сайта. Из полного клона main: python3 tools/seo/lastmod.py.
 Сравнивает соседние версии записи, а не дату пересборки или время файла на диске.
 """
+import argparse
 import json
 import subprocess
-import sys
 from pathlib import Path
 from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[2]
-REPO = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("repo", nargs="?", type=Path, default=ROOT)
+parser.add_argument("--check", action="store_true", help="сравнить с lastmod.json без записи")
+args = parser.parse_args()
+REPO = args.repo.resolve()
 SRC = "apps/web/src/"
 LIB = SRC + "library/"
 D = SRC + "dhama/"
@@ -87,5 +91,11 @@ for slug, commit in {
 
 # Компактный указатель дат: в репозиторий не попадают тексты или снимки.
 dest = ROOT / SRC / "seo/lastmod.json"
-dest.write_text(json.dumps({"revisions":revisions,"pages":pages},ensure_ascii=False,sort_keys=True,indent=1)+"\n",encoding="utf8")
-print(len(revisions),len(pages))
+snapshot = {"revisions": revisions, "pages": pages}
+encoded = (json.dumps(snapshot, ensure_ascii=False, sort_keys=True, indent=1) + "\n").encode("utf-8")
+if args.check:
+    if not dest.exists() or dest.read_bytes() != encoded:
+        raise SystemExit("lastmod.json отсутствует или устарел. В полном клоне запустите python3 tools/seo/lastmod.py и добавьте обновлённый файл.")
+else:
+    dest.write_bytes(encoded)
+print(len(revisions), len(pages))

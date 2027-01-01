@@ -36,7 +36,8 @@ export function authorPage(l: Lang, css: string, js: string) {
   const words = (a: Record<Lang, string>) => authorWords(a[l], l);
   const places = data.nav.map(x => ({ label: x.text[l], href: "#" + x.id }));
   const menu: Menu = { l, here: "dasa", name: "dāsa", places };
-  const name = txt(data.name), desc = txt(data.lead), canonical = url(at(l, "dasa"));
+  const meta: Partial<Record<Lang, string>> = {"en": "Gaurāṅga Nāma dāsa: a timeline of his life and service, books and notes, encounters with Vaiṣṇavas, and a glimpse of Gaurāṅga Līlā in Mahābhāva Dhāma.", "ru": "Хронология Гауранга Нама дасы, его книги и заметки, встречи с вайшнавами и путь служения в Махабхава Дхаме. Попытка взглянуть на Гауранга Лилу."};
+  const name = txt(data.name), desc = esc(meta[l] ?? data.lead[l]), canonical = url(at(l, "dasa"));
   const heading = (i: number) => `<h2 class="t-title" id="${data.nav[i].id}">${words(data.nav[i].text)}</h2>`;
   const link = (href: string, label: string) => `<a class="out" href="${esc(href)}">${label}<span aria-hidden="true">↗</span></a>`;
   const history = at(l, "history");

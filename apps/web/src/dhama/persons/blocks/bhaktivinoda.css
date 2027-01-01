@@ -5,23 +5,12 @@
 .ln { --m-strip: rgb(18, 18, 18); } .ln.lit { --m-strip: rgb(255, 255, 255); }
 .ln-strip { -webkit-backdrop-filter: none; backdrop-filter: none; }
 
-.b-bv-hero, .b-bv-ages, .b-bv-birth { --plate: var(--s-2, var(--ground-2)); }
+.b-bv-ages, .b-bv-birth { --plate: var(--s-2, var(--ground-2)); }
 figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); margin-top: var(--sp-caption); text-wrap: balance; }
 [class^="b-bv"] figure { margin: 0; }
 [class^="b-bv"] figure img { width: 100%; height: auto; }
 
-/* ── имя, портрет, подпись ── */
-.bv-name { padding: var(--sp-6) var(--side) var(--sp-6); }
-.bv-face { padding: 0 var(--side); }
-.bv-face img { border-radius: var(--r); }
-.bv-sign { padding: var(--sp-10) var(--side) var(--pad); }
-.bv-sign i { display: block; width: min(78vw, 440px); background: var(--ink); -webkit-mask: var(--ink-of) 0 0 / 100% 100% no-repeat; mask: var(--ink-of) 0 0 / 100% 100% no-repeat; }
-@media (min-width: 735px) {
-  .bv-name { text-align: center; padding: var(--sp-16) var(--side) var(--sp-12); }
-  .bv-face { width: 560px; margin-inline: auto !important; padding: 0; }
-  .bv-sign { text-align: center; padding-top: var(--sp-14); } .bv-sign i { margin-inline: auto; }
-}
-@media (min-width: 1069px) { .bv-name { padding: var(--sp-14) var(--side) var(--sp-10); } .bv-name .intro { max-width: 900px; margin-inline: auto; } }
+/* первый экран: общий блок pl-hero (../landing.css) */
 
 /* ── место явления ── */
 .b-bv-birth { padding-top: var(--pad); }
@@ -241,7 +230,6 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
 
 /* ── движение ── */
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
-  .bv-sign i { animation: bv-write linear both; animation-timeline: view(); animation-range: entry 60% cover 52%; }
   .bv-open { animation: bv-open linear both; animation-timeline: view(); animation-range: entry 10% cover 46%; }
   .bv-open img { animation: bv-ease linear both; animation-timeline: view(); }
 
@@ -301,7 +289,6 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
 @keyframes bv-tag-last { 0% { opacity: 0; } 12%, 100% { opacity: 1; } }
 @keyframes bv-vast { from { opacity: 0; transform: translate3d(0, 24px, 0) scale(.72); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
 @keyframes bv-after { from { opacity: 0; transform: translate3d(0, 40px, 0); } to { opacity: 1; transform: none; } }
-@keyframes bv-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -2% 0 0); } }
 @keyframes bv-open { from { clip-path: inset(6% var(--side) 6% var(--side) round 28px); } to { clip-path: inset(0 0 0 0 round 0px); } }
 @keyframes bv-ease { from { transform: scale(1.14); } to { transform: none; } }
 @keyframes bv-light { to { background-position: 0 0; } }

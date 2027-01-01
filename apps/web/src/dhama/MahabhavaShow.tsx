@@ -9,7 +9,7 @@
  * Движение привязано к прокрутке одним слушателем: он пишет в элементы CSS-переменную
  * --p (0…1), всё остальное считает CSS (show.css). Перерисовок React на прокрутке нет.
  */
-import { clock, guardShots, liteFallback, ratioOf, setDims, sharp } from "./lite";
+import { HERO_SIZES, clock, guardShots, heroSet, liteFallback, ratioOf, setDims, sharp } from "./lite";
 import { mind, say } from "./dasa";
 import { canon as clean, hotIn, own, paras, thought, typo } from "./canon";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
@@ -589,7 +589,7 @@ const TWIN = "/media/site/1db683a9399f618d6622.jpg";
 const Hero = ({ wide, tall, side }: { wide: string; tall: string; side: boolean }) => (
   <picture className={side ? "mds-hero-side" : undefined}>
     <source media="(max-aspect-ratio: 4/5)" srcSet={sharp(tall)} />
-    <img className="mds-hero-img" src={side ? wide : sharp(wide)} alt="" fetchPriority="high" decoding="async" onError={liteFallback(wide)} />
+    <img className="mds-hero-img" sizes={side && heroSet(wide) ? HERO_SIZES : undefined} srcSet={side ? heroSet(wide) : undefined} src={side ? wide : sharp(wide)} alt="" fetchPriority="high" decoding="async" onError={liteFallback(wide)} />
   </picture>
 );
 

@@ -1,7 +1,7 @@
 [
  {
   "id": "hero",
-  "block": "bv-hero",
+  "block": "pl-hero",
   "media": "portrait",
   "pics": [
    "signature"

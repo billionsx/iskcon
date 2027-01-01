@@ -13,11 +13,7 @@
 .gk-gap { margin-top: var(--sp-10); }
 @media (min-width: 735px) { .gk-mid { text-align: center; max-width: 860px; margin-inline: auto; } .gk-mid :is(.lead, .verse p) { margin-inline: auto; } }
 
-/* ── первый экран ── */
-.gk-name { padding: var(--sp-6) var(--side) var(--sp-8); }
-.gk-face { padding: 0 var(--side); }
-.gk-face img { border-radius: var(--r); }
-@media (min-width: 735px) { .gk-name { text-align: center; padding: var(--sp-14) var(--side) var(--sp-12); } .gk-name .intro { margin-inline: auto; max-width: 30em; text-wrap: balance; } .gk-face { max-width: calc(640px + 2 * var(--side)); margin-inline: auto !important; } }
+/* первый экран: общий блок pl-hero (../landing.css) */
 
 /* ── путь ── */
 .gk-kunda { overflow: hidden; }

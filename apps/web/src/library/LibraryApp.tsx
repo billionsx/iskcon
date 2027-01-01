@@ -2,7 +2,7 @@
 import { StrictMode, useEffect, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { BASE, LANG, LIB, onBase, tx } from "../i18n";
-import { applyRoute, canGoBack, navInit, navSetIdxFromState, pushUrl, replaceUrl, setRouter } from "../nav";
+import { applyRoute, canGoBack, navInit, navSetIdxFromState, pushUrl, replaceUrl, setRouter, subscribeNav } from "../nav";
 import { BOOKS, BOOK_ABOUT, bookFullTitle, bookShareTitle } from "../books";
 import { bookPath, parseBookPath, type BookTarget } from "../bookPath";
 import { BookDetailPage } from "../BookDetailPage";
@@ -15,7 +15,7 @@ import { OPEN_NOTES_EVENT, createNote, requestNote, takePendingNotes } from "../
 import { MiniPlayer } from "../player/MiniPlayer";
 import { NowPlaying } from "../player/NowPlaying";
 import { PlayerProvider } from "../player/store";
-import { QrSheet } from "../QrSheet";
+import { LibraryQr, LibraryQrScope } from "./LibraryQr";
 import { ReportSheet } from "../ReportSheet";
 import { About, Author } from "./About";
 import LibPrint from "./LibPrint";
@@ -42,6 +42,14 @@ function read(path: string): View {
 }
 
 function Library() {
+  const [compact, setCompact] = useState(() => window.matchMedia("(max-width: 734px)").matches);
+  useEffect(() => {
+    if (!own) return;
+    const screen = window.matchMedia("(max-width: 734px)");
+    const resize = () => setCompact(screen.matches);
+    screen.addEventListener("change", resize);
+    return () => screen.removeEventListener("change", resize);
+  }, []);
   const [path, setPath] = useState(() => window.location.pathname.replace(/\/+$/, "") || "/");
   const [view, setView] = useState<View>(() => read(path));
   const [group, setGroup] = useState("all");
@@ -50,6 +58,11 @@ function Library() {
   const [report, setReport] = useState<string | null>(null);
   const [pdf, setPdf] = useState({ pct: 0, title: "" });
   const main = useRef<HTMLElement>(null);
+  const [verseBar] = useState(() => {
+    const slot = document.createElement("div");
+    slot.className = "lib-verse-bar";
+    return slot;
+  });
   const cur = useRef(view); cur.current = view;
   const kept = useRef(0);
   const cancel = useRef(false), abort = useRef<AbortController | null>(null), timer = useRef(0);
@@ -79,8 +92,21 @@ function Library() {
 
   /* Адрес внутри книги меняется и заменой записи: боковая колонка и смена языка смотрят на строку адреса. */
   useEffect(() => { const t = window.setInterval(() => { const p = window.location.pathname.replace(/\/+$/, ""); setPath((x) => (x === p ? x : p)); }, 400); return () => window.clearInterval(t); }, []);
-  const opened = useRef(window.location.pathname);   // у страницы, с которой открыли библиотеку, заголовок уже свой: с главой и стихом (src/library/seo.ts)
-  useEffect(() => { if (window.location.pathname !== opened.current || !document.title) document.title = view.book ? `${bookFullTitle(BOOKS[view.book])}. ${SITE}` : `${SHELF_NAME}. ${SITE}`; }, [view.book]);
+  // Не меняем SEO-заголовок при прямом открытии. При переходе внутри
+  // читалки адрес может измениться без смены view.book (replaceUrl).
+  const opened = useRef({ path: path, title: document.title });
+  useEffect(() => subscribeNav(p => {
+    if (p === opened.current.path && opened.current.title) { document.title = opened.current.title; return; }
+    const current = read(p);
+    if (current.book && current.target) {
+      const { div, chapter, verse } = current.target;
+      const where = [div, chapter, verse].filter(Boolean).join(".");
+      document.title = [bookFullTitle(BOOKS[current.book]) + (where ? " " + where : ""), SITE].join(". ");
+    } else {
+      const name = TABS.find(t => t.id === current.tab)?.label;
+      document.title = [current.note ? tx("Заметка") : current.tab === "books" ? SHELF_NAME : name ?? SHELF_NAME, SITE].join(". ");
+    }
+  }), []);
   useEffect(() => { if (main.current) main.current.scrollTop = view.tab === "books" && !view.book ? kept.current : 0; }, [view.tab, view.book, view.note]);
 
   /** Место внутри главы без стихов: открыть и подвести к нужному абзацу. */
@@ -102,10 +128,12 @@ function Library() {
     if (id === "report") setReport(title);
   };
 
-  const slug = view.book ? facts(view.book)?.slug ?? null : null, place = placeOf(view.tab, twin(path, slug), view.book ? bookFullTitle(BOOKS[view.book]) : undefined);
+  const slug = view.book ? facts(view.book)?.slug ?? null : null;
+  const shelfLabel = own && compact && view.tab === "books" ? tx("Книги ачарьев") : undefined;
+  const place = placeOf(view.tab, twin(path, slug), view.book ? bookFullTitle(BOOKS[view.book]) : shelfLabel);
   const about = view.book && (LANG === "en" || !["bg", "sb", "cc", "brs"].includes(view.book) && !BOOK_ABOUT[view.book]) ? <About work={view.book} /> : undefined;
   const screen: ReactNode = view.book
-    ? <><BookDetailPage key={view.book} book={BOOKS[view.book]} onBack={() => go(BASE)} onDonate={() => {}} onOpenCart={() => {}} initialTarget={view.target} about={about} author={<Author work={view.book} />} /><SiteFoot place={place} next /></>
+    ? <><BookDetailPage verseBar={verseBar} key={view.book} book={BOOKS[view.book]} onBack={() => go(BASE)} onDonate={() => {}} onOpenCart={() => {}} initialTarget={view.target} about={about} author={<Author work={view.book} />} /><SiteFoot place={place} next /></>
     : view.note ? <NoteDetail key={view.note} id={view.note} onBack={back} onNavigate={go} />
     : view.tab === "favorites" ? <FavoritesScreen onBack={() => go(BASE)} onNavigate={go} />
     : view.tab === "notes" ? <NotesScreen onBack={() => go(BASE)} onNavigate={go} />
@@ -114,18 +142,18 @@ function Library() {
 
   return (
     <PlayerProvider>
-      <SiteBar place={place} work={view.book} path={path} tabs={TABS} go={go} />
+      <SiteBar verseBar={verseBar} place={place} work={view.book} path={path} tabs={TABS} go={go} />
       <div className="app-viewport lib">
         <div className="app-shell lib-pane">
           <CardActionsProvider onDonate={() => {}}>
-            <main ref={main} className={own ? "lib-main lib-own" : "lib-main"} key={view.book ?? view.note ?? view.tab}>{screen}</main>
+            <main ref={main} className={`lib-main${own ? " lib-own" : ""}${view.tab === "notes" ? " lib-notes" : ""}`} key={view.book ?? view.note ?? view.tab}>{screen}</main>
           </CardActionsProvider>
           <MiniPlayer tabBarVisible={false} page={view.book} />
           {pdf.pct > 0 && <div className="lib-pdf" role="status"><span>{pdf.title || tx("Готовлю PDF книги")}</span><b>{pdf.pct}%</b><button type="button" onClick={() => { cancel.current = true; abort.current?.abort(); setPdf({ pct: 0, title: "" }); }}>{tx("Отменить")}</button></div>}
           {toast && <div className="lib-toast" role="status">{toast}</div>}
         </div>
         <NowPlaying onOpenPath={go} />
-        {qr && <QrSheet url={window.location.origin + bookPath(qr)} data={{ kind: "book", bookTitle: bookFullTitle(BOOKS[qr]), tagline: BOOKS[qr].tagline, cover: BOOKS[qr].covers[0] ?? BOOKS[qr].jacket }} onClose={() => setQr(null)} />}
+        {qr && <LibraryQr url={window.location.origin + bookPath(qr)} data={{ kind: "book", bookTitle: bookFullTitle(BOOKS[qr]), tagline: BOOKS[qr].tagline, cover: BOOKS[qr].covers[0] ?? BOOKS[qr].jacket }} onClose={() => setQr(null)} />}
         <ReportSheet open={!!report} onClose={() => setReport(null)} context={report ?? ""} />
       </div>
     </PlayerProvider>
@@ -139,5 +167,5 @@ export function start(el: HTMLElement): void {
   const b = parseBookPath(window.location.pathname);
   if (b && !BOOKS[b.work]) replaceUrl(BASE);
   document.documentElement.lang = LANG;
-  createRoot(el).render(<StrictMode>{print ? <LibPrint /> : <Library />}</StrictMode>);
+  createRoot(el).render(<StrictMode>{print ? <LibPrint /> : <LibraryQrScope><Library /></LibraryQrScope>}</StrictMode>);
 }

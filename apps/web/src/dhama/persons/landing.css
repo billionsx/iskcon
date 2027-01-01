@@ -39,19 +39,43 @@
 .pl-more .verse p { max-width: none; text-wrap: pretty; }
 @media (min-width: 735px) { .pl-more { margin-inline: auto; text-align: center; } }
 
-/* ── первый экран: снимок во весь экран, слова у его нижнего края ── */
-.pl-hero { position: relative; }
-.pl-hero figure { position: relative; height: min(58svh, 500px); overflow: hidden; }
-.pl-hero picture, .pl-hero img { width: 100%; height: 100%; }
-.pl-hero img { object-fit: cover; object-position: 50% 42%; animation: open 1.5s var(--soft) both; }
-.pl-hero figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0, 0, 0, .28) 0%, rgba(0, 0, 0, 0) 22%, rgba(0, 0, 0, 0) 52%, #000 100%); }
-.pl-hero-in { position: relative; margin-top: calc(-1 * (var(--sp-30) + var(--sp-3))); padding: 0 var(--side) var(--sp-6); animation: rise-in .9s .1s var(--soft) both; }
-.pl-hero h1 { font-family: var(--display); font-weight: 600; font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); text-wrap: balance; }
-.pl-hero h1 span { display: block; white-space: normal; }
-.pl-line > p:first-child { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--ink-2); margin-top: var(--sp-lead); text-wrap: balance; }
-@media (max-width: 734px) { .pl-hero h1 { font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); } }
-@media (min-width: 735px) { .pl-hero figure { height: min(78svh, 860px); } .pl-hero-in { text-align: center; margin-top: calc(-1 * (var(--sp-36) + var(--sp-6))); padding-bottom: var(--sp-12); } .pl-hero h1 span { display: inline; } }
-@media (min-width: 735px) and (max-width: 1068px) { .pl-hero figure { height: min(60svh, 680px); } }
+/* ── первый экран: один на все лендинги личностей (слово владельца 1 января 2027: «чтобы страницы открывались, и было видно, что это единый проект») ──
+   Снимок, имя с титулом, одна строка, подпись руки там, где она есть. Имя переносится по словам и стоит на левой линии страницы.
+   iPhone и iPad: снимок сверху, под ним имя и строка; вместе они занимают ровно первый экран, подпись руки открывается первой же прокруткой.
+   MacBook: слова слева на линии колонки 980, снимок справа в колонке; длинное слово имени забирает ширину у снимка, а не выходит за край.
+   Снимок не режется по лицу (точка из media.json) и не растягивается шире своей ширины × 1,5 (--w); рамка: --ar-s на iPhone и iPad, --ar на MacBook. */
+.pl-hero { display: grid; grid-template-columns: minmax(0, 1fr); padding-inline: var(--side); }
+.pl-hero-top { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(200px, 1fr) auto; row-gap: var(--sp-6); min-height: calc(100svh - var(--bar) - env(safe-area-inset-top, 0px)); padding-block: var(--sp-4) var(--sp-8); }
+.pl-hero-pic { position: relative; min-width: 0; min-height: 0; }
+.pl-hero-pic img { position: absolute; top: 0; left: 0; height: 100%; width: auto; aspect-ratio: var(--ar-s); max-width: min(100%, calc(var(--w) * 1.5px)); object-fit: cover; object-position: 50% 42%; border-radius: var(--r); }
+.pl-hero-in { min-width: 0; animation: rise-in .9s .1s var(--soft) both; }
+.pl-hero h1 { font-family: var(--display); font-weight: 600; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); text-wrap: balance; overflow-wrap: break-word; }
+.pl-hero h1 span { display: inline; white-space: normal; }
+.pl-hero-line, .pl-line > p:first-child { font-family: var(--display); font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--ink-2); margin-top: var(--sp-lead); max-width: 620px; text-wrap: pretty; }
+.pl-hero-sign { padding-bottom: var(--sp-10); }
+.pl-hero-sign i { display: block; width: min(64vw, 100%, 330px); background: var(--ink); -webkit-mask: var(--ink-of) 0 0 / 100% 100% no-repeat; mask: var(--ink-of) 0 0 / 100% 100% no-repeat; }
+@media (min-width: 735px) {
+  .pl-hero h1 { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); }
+}
+@media (min-width: 735px) and (max-width: 1068px) {
+  .pl-hero-top { grid-template-rows: minmax(280px, 1fr) auto; row-gap: var(--sp-8); padding-block: var(--sp-8) var(--sp-10); }
+  .pl-hero-sign { padding-bottom: var(--sp-14); }
+}
+@media (min-width: 1069px) {
+  .pl-hero { grid-template: "in pic" auto "sign pic" auto / minmax(0, 1fr) 400px; column-gap: var(--sp-10); align-content: center; min-height: calc(100svh - var(--bar) - var(--sp-14)); padding: var(--sp-10) var(--col-side); }
+  .pl-hero h1 { font-size: var(--t-tile); line-height: var(--l-tile); letter-spacing: var(--k-tile); }   /* рядом со снимком имя стоит кеглем плитки: самое длинное слово имени помещается в свою половину колонки, снимок у всех страниц одной ширины */
+  .pl-hero-top { display: contents; }
+  .pl-hero-in { grid-area: in; align-self: end; }
+  .pl-hero-sign { grid-area: sign; align-self: start; margin-top: var(--sp-8); padding-bottom: 0; }
+  .pl-hero-sign i { width: min(100%, 240px); }
+  .pl-hero-pic { grid-area: pic; align-self: center; justify-self: end; width: min(100%, calc(var(--w) * 1.5px), calc((100svh - var(--bar) - 2 * var(--sp-10)) * var(--ar))); aspect-ratio: var(--ar); }
+  .pl-hero-pic img { width: 100%; aspect-ratio: auto; max-width: none; }   /* рамка уже несёт ширину и пропорцию: снимок заполняет её */
+}
+/* подпись руки проступает слева направо, как была написана: там, где она открывается прокруткой */
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) and (max-width: 1068px) {
+  .pl-hero-sign i { animation: pl-write linear both; animation-timeline: view(); animation-range: entry 60% cover 52%; }
+} }
+@keyframes pl-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -2% 0 0); } }
 
 /* ── лента глав ── */
 .b-pl-tabs { position: sticky; top: calc(52px + env(safe-area-inset-top, 0px)); z-index: 40; background: #000; box-shadow: 0 1px 0 var(--line); }
@@ -299,9 +323,6 @@
 .pl-dots { padding-top: var(--sp-4); }
 
 /* ════ пятая сборка: движение от прокрутки, чтение на месте, семья деревом ════ */
-/* первый экран уходит вглубь, пока страница поднимается */
-.pl-hero[data-sp] picture { display: block; transform: scale(calc(1 + .16 * var(--p, 0))); transform-origin: 50% 40%; will-change: transform; }
-.pl-hero[data-sp] .pl-hero-in > * { opacity: calc(1 - 1.7 * var(--p, 0)); transform: translate3d(0, calc(var(--p, 0) * -48px), 0); }
 
 /* путь: карта стоит на месте, линия идёт от остановки к остановке, карточка меняется */
 .pl-map { aspect-ratio: var(--ar); }
@@ -378,6 +399,7 @@
 
 /* чтение на месте */
 .pl-read a { display: inline-flex; padding: 0; min-height: 28px; }
+.pl-read a.pl-nm { display: inline; min-height: 0; }   /* имя и место внутри стиха остаются словом строки, а не отдельной коробкой: знак и предлог не отрываются */
 .pl-read summary { position: relative; display: flex; align-items: center; gap: var(--sp-3); min-height: 64px; padding: var(--sp-4) var(--sp-14) var(--sp-4) var(--sp-5); cursor: pointer; list-style: none; }
 .pl-read summary::-webkit-details-marker { display: none; }
 .pl-read summary > span { flex: 1; min-width: 0; display: grid; gap: 2px; }
@@ -446,11 +468,11 @@ a.pl-nm { color: inherit; text-decoration: underline; text-decoration-color: cur
 
 /* места: имя места открывает окно с картами и связями */
 a.pl-place { cursor: pointer; }
-.pl-sheet { position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; margin: 0; padding: var(--sp-6) var(--side) calc(var(--sp-6) + env(safe-area-inset-bottom)); border: 0; border-radius: 28px 28px 0 0; background: var(--ground-2); color: var(--ink); text-align: left; max-height: 86svh; overflow-y: auto; }
+.pl-sheet { position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; margin: 0; padding: var(--sp-6) var(--side) calc(var(--sp-6) + env(safe-area-inset-bottom)); border: 0; border-radius: 28px 28px 0 0; background: var(--ground-2); color: var(--ink); text-align: left; max-height: 86svh; overflow-y: auto; overflow-x: hidden; }
 .pl-sheet[open] { animation: pl-sheet-in .45s var(--soft) both; }
 .pl-sheet::backdrop { background: rgba(0, 0, 0, .6); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 @keyframes pl-sheet-in { from { transform: translate3d(0, 40px, 0); opacity: 0; } to { transform: none; opacity: 1; } }
-.pl-sheet h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); margin-top: var(--sp-kicker); padding-right: var(--sp-12); text-wrap: balance; }
+.pl-sheet h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); overflow-wrap: break-word; margin-top: var(--sp-kicker); padding-right: var(--sp-12); text-wrap: balance; }
 .pl-sheet .pl-kick { padding-right: var(--sp-12); }
 .pl-sheet .pl-eye { margin-top: var(--sp-6); color: var(--ink-2); }
 .pl-x { position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, .16); }
@@ -537,6 +559,10 @@ a.pl-ed-go { display: inline-flex; align-items: center; min-height: 44px; paddin
 .pl-ed { margin-top: var(--sp-para); border-top: 1px solid var(--line); }
 .pl-ed > div { display: grid; gap: 2px; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
 .pl-sheet .pl-note { margin-top: var(--sp-para); }
+/* окно личности: те же строки, что в окне об издании; под словами своя строка источника, последняя строка ведёт на страницы */
+.pl-person .pl-ed dd > p + p:not(.pl-ref) { margin-top: var(--sp-para); }
+.pl-person .pl-ed .pl-whos { margin-top: var(--sp-kicker); }
+.pl-whos li > a.pl-place { padding-block: 0; margin-block: 0; text-decoration: underline dotted; text-decoration-thickness: 1px; text-decoration-color: currentColor; text-underline-offset: 3px; }
 
 /* картина из книги: целиком, без обрезки и без движения */
 .pl-lilas .pl-lila-pic.pl-plate > div { aspect-ratio: auto; border-radius: 12px; max-width: 820px; }
@@ -546,6 +572,13 @@ a.pl-ed-go { display: inline-flex; align-items: center; min-height: 44px; paddin
 /* два вида ссылок в тексте: на страницу ведёт тонкая сплошная линия, окно открывает тонкий пунктир */
 a.pl-nm, .pl-ref a { text-decoration-line: underline; text-decoration-style: solid; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a.pl-nm.pl-place, a[aria-haspopup="dialog"].pl-nm { text-decoration-style: dotted; text-decoration-thickness: 1px; }
+/* В21, В51, В53: строка источника — ссылка цветом текста. К стиху или книге ведёт тонкая сплошная линия, окно об издании открывает тонкий пунктир.
+   Части строки стоят блоками (.pl-ref span, .by i span), а линия ссылки в блок не переходит, поэтому она задана и самим частям. */
+a.pl-src-go, a.pl-src-go span { color: inherit; text-decoration-line: underline; text-decoration-style: solid; text-decoration-thickness: 1px; text-decoration-color: currentColor; text-underline-offset: 3px; }
+a.pl-src-go[aria-haspopup="dialog"], a.pl-src-go[aria-haspopup="dialog"] span { text-decoration-style: dotted; }
+a.pl-src-go span::after { display: inline-block; }   /* точка между частями строки остаётся без линии */
+.by a.pl-src-go { display: block; padding-block: 0; margin-block: 0; text-decoration-line: none; }
+.by cite a.pl-src-go { display: inline; text-decoration-line: underline; }
 
 /* ════ В65, В66, В57: одна цитата, одна подпись, одна строка источника на всех страницах личностей ════
    Цитата: один блок, ось своей колонки, цвет основного текста, один шрифт, без курсива и без слов, выделенных цветом.

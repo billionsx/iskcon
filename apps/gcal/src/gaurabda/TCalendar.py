@@ -739,7 +739,9 @@ class TCalendar:
             return 1
 
         nMahaType = self.IsMhd58(nIndex)
-        if (TITHI_GAURA_DVADASI == t.astrodata.nTithi and TITHI_GAURA_DVADASI == t.astrodata.nTithiSunset and nMahaType!=0):
+        # IsMhd58 returns EV_NULL (0x100), not 0: let the remaining Dvadasi checks run.
+        # https://github.com/gopa810/gaurabda-calendar/blob/92c36b5948e9bcbfe991f19f511371aff1cc0fcb/gaurabda/TCalendar.py#L742
+        if (TITHI_GAURA_DVADASI == t.astrodata.nTithi and TITHI_GAURA_DVADASI == t.astrodata.nTithiSunset and nMahaType != EV_NULL):
             t.nMhdType = nMahaType
             nMhdDay = nIndex
         elif (GCTithi.TITHI_DVADASI(t.astrodata.nTithi)):
