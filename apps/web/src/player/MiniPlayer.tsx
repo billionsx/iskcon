@@ -61,9 +61,12 @@ export function MiniPlayer({ tabBarVisible, page }: { tabBarVisible: boolean; pa
       width: "calc(100% - 24px)", maxWidth: 456, bottom, zIndex: 90, pointerEvents: "auto",
     }}>
       <div
-        role="button" tabIndex={0} aria-label={tx("Открыть плеер")}
+        role="button" tabIndex={0} aria-label={tx("Открыть плеер")} data-player-open-trigger
         onClick={() => p.open()}
-        onKeyDown={(e) => { if (e.key === "Enter") p.open(); }}
+        onKeyDown={(e) => {
+          if (e.target !== e.currentTarget) return;
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); p.open(); }
+        }}
         onPointerDown={(e) => { from.current = e.clientY; }}
         onPointerMove={(e) => { if (from.current != null) { const d = e.clientY - from.current; if (d > 0) setDrag(d); } }}
         onPointerUp={() => { const d = drag; from.current = null; setDrag(0); if (d > 60) p.dismiss(); }}
