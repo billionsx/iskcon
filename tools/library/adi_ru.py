@@ -33,9 +33,9 @@ def convert(data, store, edition="cc-ru"):
     for i, (pages, count) in enumerate(COUNTS, 1):
         key = f"cc.adi.{i}"
         d = by_id[key]
-        require(d.get("title_ru") and len(rows[key]) == pages, key)
+        require(d.get("title") and len(rows[key]) == pages, key)
         chapter = {"g":"adi", "id":f"adi.{i}", "n":str(i), "k":f"Глава {i}",
-                   "t":d["title_ru"], "b":[], "v":[]}
+                   "t":d["title"], "b":[], "v":[]}
         chapters.append(chapter)
         last = 0
         for v in rows[key]:
@@ -53,7 +53,9 @@ def convert(data, store, edition="cc-ru"):
             blocks = [["d",esc(v["devanagari"])], ["s",esc(v["translit"])],
                       ["w",words], ["r",esc(t["translation"])]]
             if v.get("uvaca"):
-                raise ValueError(v["id"] + ": отдельное поле uvaca требует сверки")
+                # Как в английской ЧЧ: строки оригинала в одном блоке до транслитерации.
+                require(isinstance(v["uvaca"], str) and v["uvaca"].strip(), v["id"])
+                blocks.insert(0, ["d", esc(v["uvaca"].strip())])
             if t.get("purport"):
                 annotated += 1
                 blocks.extend(["p",esc(p).replace("\n","<br>"),1]
