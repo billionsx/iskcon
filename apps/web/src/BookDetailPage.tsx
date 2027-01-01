@@ -1729,8 +1729,8 @@ function ChapterPage({ darkLibrary = false, Heading = "h1", splitReader = false,
           <div className="rd-chapter-source" style={{ color: INK }}>
             {collapsed && <div>{renderTitle(chapter.title_ru)}</div>}
             <div style={{ color: INK2 }}>
-              <span>{chNo(chapter.number)}{divShort ? ` · ${divShort}` : ""}</span>
-              <a href={bookPath(work)} onClick={(e) => {
+              <span style={{ fontSize: "var(--text-caption2)" }}>{chNo(chapter.number)}{divShort ? ` · ${divShort}` : ""}</span>
+              <a style={{ fontSize: "var(--text-caption2)" }} href={bookPath(work)} onClick={(e) => {
                 if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                 e.preventDefault();
                 pushUrl(e.currentTarget.pathname);
