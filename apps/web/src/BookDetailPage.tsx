@@ -209,7 +209,7 @@ function ActionsSheet({ open, onClose, onSelect }: { open: boolean; onClose: () 
 function Toast({ msg }: { msg: string | null }) {
   if (!msg) return null;
   return (
-    <div style={{ position: "fixed", left: "50%", bottom: "calc(40px + env(safe-area-inset-bottom,0px))", transform: "translateX(-50%)", zIndex: 90, maxWidth: 360, padding: "11px 18px", borderRadius: 999, background: INK, color: PAPER, fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: 500, boxShadow: "0 8px 24px rgba(0,0,0,.22)", textAlign: "center" }}>{msg}</div>
+    <div role={LIB ? "status" : undefined} style={{ position: "fixed", left: "50%", bottom: "calc(40px + env(safe-area-inset-bottom,0px))", transform: "translateX(-50%)", zIndex: 90, maxWidth: 360, padding: "11px 18px", borderRadius: 999, background: LIB ? "var(--color-bg-2)" : INK, color: LIB ? "var(--color-label)" : PAPER, fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: 500, boxShadow: "0 8px 24px rgba(0,0,0,.22)", textAlign: "center" }}>{msg}</div>
   );
 }
 
@@ -2909,9 +2909,18 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
     document.addEventListener("click", remember, true);
     return () => document.removeEventListener("click", remember, true);
   }, []);
-  const hideLibraryPdf = () => {
-    setPdfHidden(true);
-    requestAnimationFrame(() => pdfResume.current?.focus({ preventScroll: true }));
+  useLayoutEffect(() => {
+    if (!LIB || !pdfHidden) return;
+    const frame = requestAnimationFrame(() => pdfResume.current?.focus({ preventScroll: true }));
+    return () => cancelAnimationFrame(frame);
+  }, [pdfHidden]);
+  const hideLibraryPdf = () => setPdfHidden(true);
+  const updateBookPct = (pct: number) => {
+    if (LIB && pct === 0) {
+      if (pdfResume.current && document.activeElement === pdfResume.current) requestAnimationFrame(() => pdfOrigin.current?.focus({ preventScroll: true }));
+      setPdfHidden(false);
+    }
+    setBookPct(pct);
   };
   const pdfCancel = useRef(false);
   const pdfAbort = useRef<AbortController | null>(null);
@@ -3274,7 +3283,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
       setPdfHidden(false);
       const ac = new AbortController();
       pdfAbort.current = ac;
-      void downloadServerPdf(`/pdf?kind=book&work=${encodeURIComponent(book.work)}&v=${PDF_CACHE_REV}`, `${name}.pdf`, { onStatus: flash, onProgress: setBookPct, signal: ac.signal, fallback: LIB ? undefined : () => { if (bookPrintRef.current) exportToPdf(bookPrintRef.current, { title: name }); } })
+      void downloadServerPdf(`/pdf?kind=book&work=${encodeURIComponent(book.work)}&v=${PDF_CACHE_REV}`, `${name}.pdf`, { onStatus: flash, onProgress: updateBookPct, signal: ac.signal, fallback: LIB ? undefined : () => { if (bookPrintRef.current) exportToPdf(bookPrintRef.current, { title: name }); } })
         .finally(() => { pdfAbort.current = null; });
       setBookPrint(null);
     }
@@ -3306,7 +3315,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
     setPdfHidden(false);
     await downloadCcBookPdf({
       work: book.work, book, bookTitle: bookShareTitle(book),
-      onStatus: flash, onProgress: setBookPct, onTitle: setBookPctTitle,
+      onStatus: flash, onProgress: updateBookPct, onTitle: setBookPctTitle,
       cancelRef: pdfCancel, abortRef: pdfAbort,
     });
     setPdfHidden(false);
@@ -3343,7 +3352,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
       return;
     }
     if (id === "share") { void shareBook(); return; }
-    if (id === "pdf") { void downloadBookPdf({ work: book.work, book, onStatus: flash, onProgress: setBookPct, onTitle: setBookPctTitle, cancelRef: pdfCancel, abortRef: pdfAbort }); return; }
+    if (id === "pdf") { void downloadBookPdf({ work: book.work, book, onStatus: flash, onProgress: updateBookPct, onTitle: setBookPctTitle, cancelRef: pdfCancel, abortRef: pdfAbort }); return; }
     if (id === "qr") {
       openQr(url(bookPath(book.work)), {
         kind: "book",
