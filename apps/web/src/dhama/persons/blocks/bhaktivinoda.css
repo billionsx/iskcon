@@ -87,7 +87,7 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
 .bv-saint { padding: var(--pad) var(--side); display: grid; gap: 36px; }
 .bv-saint img { border-radius: var(--r); }
 .bv-saint > * { min-width: 0; }
-@media (max-width: 1068px) { .bv-saint h2 span { display: inline; white-space: normal; } }
+.bv-saint h2 span { display: inline; white-space: normal; }
 .bv-saint ol { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 26px; }
 .bv-saint b { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
 .bv-saint li p { font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); margin-top: 4px; max-width: 26em; }
