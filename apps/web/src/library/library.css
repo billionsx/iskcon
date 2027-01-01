@@ -256,3 +256,12 @@ html:not(.lib-print) .lib [style*="Georgia"] { font-family: var(--font-scripture
 @media (prefers-reduced-motion: reduce) {
   :root[data-theme='dark'] .lib-cc-cover > img { transition: none !important; }
 }
+
+/* Выбор доступного языка сохранённого места: обычная ссылка, не скрытая смена языка. */
+.lib-edition-choice { box-sizing: border-box; width: min(calc(100% - 32px), var(--sheet-max)); max-height: 90dvh; margin: auto; padding: 20px; border: 0; border-radius: var(--radius-s); background: var(--color-bg-2); color: var(--color-label); font-family: var(--font-text); }
+.lib-edition-choice::backdrop { background: rgba(0,0,0,.4); }
+.lib-edition-choice h2 { margin: 0 0 12px; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; text-wrap: balance; }
+.lib-edition-choice p { margin: 0 0 12px; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--color-label-2); }
+.lib-edition-choice a, .lib-edition-choice button { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: 8px; border: 0; border-radius: var(--radius-s); background: var(--color-fill-1); color: var(--color-label); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.lib-edition-choice a { color: var(--color-gold-deep); }
+:root[data-theme='dark'] .lib-edition-choice a { color: var(--color-gold-400); }
