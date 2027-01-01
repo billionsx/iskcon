@@ -554,3 +554,12 @@ a.pl-nm.pl-place, a[aria-haspopup="dialog"].pl-nm { text-decoration-style: dotte
 .dhs figure > figcaption { font-family: var(--text); font-style: normal; font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); margin-top: var(--sp-caption); text-wrap: pretty; }
 /* снимок внутри рассказа стоит в левой колонке: подпись на той же оси, что снимок и текст */
 .pl-lilas .pl-lila-pic figcaption { text-align: left; }
+
+/* Одна левая линия страницы (слово владельца 1 января 2027, «косяк верстки»): полка источников, кнопки в конце и подвал стоят в той же колонке, что шапка и подвал сайта (1024 − 2 × 22). Название источника набрано шрифтом текста, цветом текста, без курсива и золота: оно не спорит с заголовками страницы. */
+.pl-shelf { max-width: 980px; }
+.pl-shelf h3 { font-family: var(--display); font-style: normal; font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--ink); text-wrap: pretty; overflow-wrap: normal; }
+.pl-shelf h3 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: currentColor; }
+.pl-shelf h3 + .pl-where { margin-top: var(--sp-1); font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); }
+.pl-src summary { align-items: baseline; }
+.pl-src summary::after { font-family: var(--text); font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); }
+@media (min-width: 1069px) { .end { max-width: 980px; margin-inline: auto; padding-inline: 0; } }
