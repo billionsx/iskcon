@@ -1,14 +1,14 @@
 /** Сборка страниц. Текст живёт только в файлах соответствующей версии книги. */
 import { scriptureRefLine } from "../bookRef";
 import en from "./en.json";
-import { versePath } from "../bookPath";
+import { chapterTail, versePath } from "../bookPath";
 import { libBase, libSides } from "./server";
 
 type Language = "ru" | "en";
 export interface CitationKey {
   work: string;
   ref: string;
-  part: "verse" | "translit" | "translation" | "synonyms" | "purport";
+  part: "verse" | "translit" | "translation" | "synonyms" | "purport" | "prose" | "intro";
   from?: string;
   to?: string;
   mark?: string;
@@ -25,12 +25,38 @@ interface Verse {
   purport?: string | null;
   blocks?: [string, string][];
 }
-export type ReadVerse = (lang: Language, work: string, rev: string, ref: string) => Promise<Verse | null>;
+interface Section {
+  id: string;
+  number: number | string;
+  title: string;
+  kick?: string;
+  blocks?: [string, string][];
+  intro?: [string, string][];
+}
+export interface ReadVerse {
+  (lang: Language, work: string, rev: string, ref: string): Promise<Verse | null>;
+  section?: (lang: Language, work: string, rev: string, id: string) => Promise<Section | null>;
+}
+
+const spaces = (s: string) => s.replace(/\u00a0/g, " ");
+
+function excerpt(raw: string, key: CitationKey, error: (why: string) => Error) {
+  const source = spaces(raw);
+  const from = key.from === undefined ? undefined : spaces(key.from);
+  const to = key.to === undefined ? undefined : spaces(key.to);
+  const mark = key.mark === undefined ? undefined : spaces(key.mark);
+  const start = from === undefined ? 0 : source.indexOf(from);
+  const end = to === undefined ? source.length : source.indexOf(to, start);
+  if (start < 0 || end < 0 || end + (to?.length ?? 0) < start + (from?.length ?? 0) || from === "" || to === "") throw error("границы отрывка");
+  const text = source.slice(start, end + (to?.length ?? 0));
+  if (mark !== undefined && (!mark || !text.includes(mark))) throw error("выделение не найдено");
+  return text;
+}
 
 // Формат tools/library/compile.py: только words и blocks содержат разметку.
 function plain(html: string): string {
   return html.replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]*>/g, "")
-    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+    .replace(/&nbsp;|&#160;|&#xa0;/gi, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 }
 
 function covers(group: string, ref: string): boolean {
@@ -44,7 +70,7 @@ function covers(group: string, ref: string): boolean {
 /** Чтение из уже собранного дерева library/app. Отсутствующий файл — null;
  * ошибки доступа и разбора нельзя превращать в отсутствие цитаты. */
 export function libraryReader(load: (path: string) => Promise<unknown>): ReadVerse {
-  return async (lang, work, rev, ref) => {
+  const read: ReadVerse = async (lang, work, rev, ref) => {
     const root = "library/app/" + work + "/" + lang + "/" + rev + "/";
     const direct = await load(root + "v/" + ref + ".json");
     if (direct) return direct as Verse;
@@ -56,6 +82,9 @@ export function libraryReader(load: (path: string) => Promise<unknown>): ReadVer
     if (!group || group.ref === ref) return null;
     return await load(root + "v/" + group.ref + ".json") as Verse | null;
   };
+  read.section = async (lang, work, rev, id) =>
+    await load(`library/app/${work}/${lang}/${rev}/l/${id}.json`) as Section | null;
+  return read;
 }
 
 export async function resolveCitation(key: CitationKey, lang: Language, read: ReadVerse): Promise<Citation | null> {
@@ -67,33 +96,53 @@ export async function resolveCitation(key: CitationKey, lang: Language, read: Re
   if (!edition || (edition.in && edition.in !== lang)) return null;
   const ref = key.ref.replace(/[–—]/g, "-");
   const error = (why: string) => new Error([lang, id, ref, key.part, why].join(": "));
-  if (!/^[\w-]+(?:\.[\w-]+)*$/.test(ref)) throw error("недопустимый ключ");
+  const prose = key.part === "prose" || key.part === "intro";
+  const local = prose ? ref.slice(1) : ref;
+  if (prose !== ref.startsWith("@") || !/^[\w-]+(?:\.[\w-]+)*$/.test(local)) throw error("недопустимый ключ");
   const { parts, soon } = edition as { parts?: number; soon?: number };
-  const section = ref.split(".")[0];
+  const section = local.split(".")[0];
   if (soon && parts) {
     const index = id === "cc" ? ["adi", "madhya", "antya"].indexOf(section) + 1 : Number(section);
     if (index > parts && index <= parts + soon) return null;
   }
-  const v = await read(lang, id, edition.rev, ref);
-  if (!v) throw error("нет стиха в открытой книге");
   const work = id === "nod" ? "brs" : id;
-  if (!covers(v.ref, ref) || !v.division.startsWith(work + ".")) throw error("другая запись");
+  const root = libBase(side, lang) + "/" + book.slug;
+  if (prose) {
+    const row = await read.section?.(lang, id, edition.rev, local);
+    if (!row || row.id !== work + "." + local) throw error("нет раздела в открытой книге");
+    const blocks = key.part === "intro" ? row.intro : row.blocks;
+    const body = blocks?.map(b => plain(b[1])).join("\n");
+    if (!body?.trim() || !row.title?.trim()) throw error("нет текста или названия раздела");
+    const tail = chapterTail(work, { divisionId: row.id, number: row.number });
+    if (!tail) throw error("нет адреса раздела");
+    const line = [book.title[lang], row.kick, row.title].filter(Boolean).join(" · ");
+    return { text: excerpt(body, key, error), line, ref, rev: edition.rev, href: root + "/" + tail,
+      cut: key.from !== undefined || key.to !== undefined };
+  }
+  // Адрес слитой группы имеет приоритет. Иначе §4: ссылка на первый стих,
+  // строка источника показывает запрошенный диапазон, текст — первую запись.
+  const range = /^((?:[\w-]+\.)*)(\d+)-(\d+)$/.exec(ref);
+  if (range && +range[2] >= +range[3]) throw error("границы диапазона");
+  let target = ref;
+  let v = await read(lang, id, edition.rev, target);
+  if (!v && range) {
+    target = range[1] + range[2];
+    v = await read(lang, id, edition.rev, target);
+  }
+  if (!v) throw error("нет стиха в открытой книге");
+  if (!covers(v.ref, target) || !v.division.startsWith(work + ".")) throw error("другая запись");
   const path = versePath(work, { divisionId: v.division, number: v.division_number },
-    v.ref, libBase(side, lang) + "/" + book.slug);
+    v.ref, root);
   if (!path) throw error("нет адреса");
   const part = key.part;
   const source = part === "verse" ? v.devanagari
     : part === "synonyms" ? plain(v.words ?? "")
     : part === "purport" ? (v.blocks?.length ? v.blocks.map(b => plain(b[1])).join("\n") : v.purport)
-    : v[part];
+    : part === "translation" ? v.translation : part === "translit" ? v.translit : null;
   if (!source?.trim()) throw error("нет текста");
-  const start = key.from === undefined ? 0 : source.indexOf(key.from);
-  const end = key.to === undefined ? source.length : source.indexOf(key.to, start);
-  if (start < 0 || end < 0 || end + (key.to?.length ?? 0) < start + (key.from?.length ?? 0) || key.from === "" || key.to === "") throw error("границы отрывка");
-  const text = source.slice(start, end + (key.to?.length ?? 0));
-  if (key.mark !== undefined && (!key.mark || !text.includes(key.mark))) throw error("выделение не найдено");
+  const text = excerpt(source, key, error);
   const href = path + (part === "purport" || part === "synonyms" ? "#" + part : "");
-  const line = scriptureRefLine("verse", work, v.ref, {
+  const line = scriptureRefLine("verse", work, target === ref ? v.ref : ref, {
     title: book.title[lang],
     hierarchical: !!parts,
     words: (name, value) => {
@@ -103,5 +152,5 @@ export async function resolveCitation(key: CitationKey, lang: Language, read: Re
     },
   });
   if (!line) throw error("нет строки источника");
-  return { text, line, cut: key.from !== undefined || key.to !== undefined, rev: edition.rev, href, ref: v.ref };
+  return { text, line, cut: target !== ref || key.from !== undefined || key.to !== undefined, rev: edition.rev, href, ref: v.ref };
 }
