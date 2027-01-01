@@ -1,0 +1,28 @@
+  содержание a: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":1404,"more":true,"last":2227,"pane":890,"links":56}
+  содержание b: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":1404,"more":true,"last":1525,"pane":890,"links":56}
+  содержание c: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":1404,"more":true,"last":823,"pane":890,"links":56}
+
+══ /ru/prabhupada-books/bhagavad-gita/2/13 1440 · экранов 2.7 · находок 1 · 20 с
+  последний пункт содержания не виден целиком: 1
+    c ×1 | 823 / 890, затухание true
+  содержание a: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":1429,"more":true,"last":2252,"pane":890,"links":56}
+  содержание b: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":1429,"more":true,"last":1538,"pane":890,"links":56}
+  содержание c: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":1429,"more":true,"last":823,"pane":890,"links":56}
+
+══ /prabhupada-books/bhagavad-gita/2/13#purport 1440 · экранов 2.5 · находок 1 · 16 с
+  последний пункт содержания не виден целиком: 1
+    c ×1 | 823 / 890, затухание true
+  содержание a: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":1404,"more":true,"last":2227,"pane":890,"links":56}
+  содержание b: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":1404,"more":true,"last":1525,"pane":890,"links":56}
+  содержание c: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":1404,"more":true,"last":823,"pane":890,"links":56}
+
+══ /ru/prabhupada-books/bhagavad-gita/12 1440 · экранов 2.7 · находок 1 · 17 с
+  последний пункт содержания не виден целиком: 1
+    c ×1 | 823 / 890, затухание true
+  содержание a: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":2641,"more":true,"last":3464,"pane":890,"links":79}
+  содержание b: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":2641,"more":true,"last":2144,"pane":890,"links":79}
+  содержание c: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":2641,"more":true,"last":823,"pane":890,"links":79}
+
+══ /prabhupada-books/caitanya-caritamrta/adi/2/6 1440 · экранов 2.5 · находок 1 · 17 с
+  последний пункт содержания не виден целиком: 1
+    c ×1 | 823 / 890, затухание true
