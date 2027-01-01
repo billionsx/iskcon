@@ -1,0 +1,173 @@
+{
+  "schema": "bst16-followup-v1",
+  "base": "d51bcfa4309a078fcf2e5cd29e0e075ef515f37a",
+  "previous": "e45c222119bc11ba6bfd4869b7d10df90b318582",
+  "counts": {
+    "contextual_only": 3,
+    "not_found": 7,
+    "official_directory_named": 4,
+    "official_independent_named": 1,
+    "official_source_named": 1
+  },
+  "records": [
+    {
+      "id": "bst-yashoda",
+      "level": "contextual_only",
+      "urls": [
+        "https://gaudiya.s3.amazonaws.com/journals/__SajjanaTo%E1%B9%A3an%C4%AB/SajjanaTosani_vol22.pdf#page=124"
+      ],
+      "locator": "Vol22 text OCR lines 1881,1901; also 357–370",
+      "candidate": null,
+      "limit": "Exact historical spiritual-name variant Adhikari listed alongside BST in assembly, no initiatory relationship or 1918 date. Vol date OCR inconsistent, not converted; actor could be homonym, no candidate event."
+    },
+    {
+      "id": "bst-sharat",
+      "level": "not_found",
+      "urls": [],
+      "candidate": null,
+      "limit": "Second-pass variant search in public official archives yielded no new attributable evidence. Do not infer identity or date."
+    },
+    {
+      "id": "bst-sambala",
+      "level": "official_directory_named",
+      "urls": [
+        "https://vrindavan.org/English/Books/GM/GMII.html",
+        "https://vrindavan.org/English/Books/GMconded.html",
+        "https://vrindavan.org/English/Books/Book.html"
+      ],
+      "locator": "Part II, Twelfth Generation, lines 130–131",
+      "candidate": "sannyasa from BST, no date/place",
+      "limit": "new source R not roster G, official HTML earlier version not final Word copy; no corroboration from ceremony document"
+    },
+    {
+      "id": "bst-yachaka",
+      "level": "official_directory_named",
+      "urls": [
+        "https://vrindavan.org/English/Books/GM/GMII.html",
+        "https://vrindavan.org/English/Books/GMconded.html",
+        "https://vrindavan.org/English/Books/Book.html"
+      ],
+      "locator": "Twelfth Generation, lines 378–379",
+      "candidate": "sannyasa from BST; service in Vrindavan, no date; Vrindavan is service place not ceremony place",
+      "limit": "separate 13th-generation entry; no conflation; R supplemental to G"
+    },
+    {
+      "id": "bst-shramana",
+      "level": "official_directory_named",
+      "urls": [
+        "https://vrindavan.org/English/Books/GM/GMII.html",
+        "https://vrindavan.org/English/Books/GMconded.html",
+        "https://vrindavan.org/English/Books/Book.html"
+      ],
+      "locator": "Part II, Chaitanya Math, Next acharyas",
+      "candidate": "disciple of BST, sannyasa given by Bhakti Vilas Tirtha, no date/place",
+      "limit": "R supplemental to P. Lineage site vinodvani gives 1927 but official authorship not established; exact VNN original redirects to unrelated website. Do not add date."
+    },
+    {
+      "id": "bst-dandi",
+      "level": "not_found",
+      "urls": [],
+      "candidate": null,
+      "limit": "Second-pass variant search in public official archives yielded no new attributable evidence. Do not infer identity or date."
+    },
+    {
+      "id": "bst-gambhira",
+      "level": "official_directory_named",
+      "urls": [
+        "https://vrindavan.org/English/Books/GM/GMII.html",
+        "https://vrindavan.org/English/Books/GMconded.html",
+        "https://vrindavan.org/English/Books/Book.html"
+      ],
+      "locator": "Twelfth Generation, lines 214–215 in 683-line version",
+      "candidate": "disciple of BST, no stage/date/place",
+      "limit": "distinct adjacent entry; official author HTML, not claimed final edition"
+    },
+    {
+      "id": "bst-shaivalini",
+      "level": "not_found",
+      "urls": [],
+      "candidate": null,
+      "limit": "Second-pass variant search in public official archives yielded no new attributable evidence. Do not infer identity or date."
+    },
+    {
+      "id": "bst-aparna",
+      "level": "not_found",
+      "urls": [],
+      "candidate": null,
+      "limit": "Second-pass variant search in public official archives yielded no new attributable evidence. Do not infer identity or date."
+    },
+    {
+      "id": "bst-sushama",
+      "level": "not_found",
+      "urls": [],
+      "candidate": null,
+      "limit": "Second-pass variant search in public official archives yielded no new attributable evidence. Do not infer identity or date."
+    },
+    {
+      "id": "bst-atulananda",
+      "level": "official_independent_named",
+      "urls": [
+        "https://www.visuddhacaitanyavani.com/single-post/2017/06/29/sripada-krsna-kesava-brahmacari",
+        "https://vedabase.io/en/library/spl/1/3/",
+        "https://srilaprabhupadalila.org/read/SPT326"
+      ],
+      "locator": "V publisher p. lines95–103; SPL 1/3 lines144–157; dated archive 1932-11-21",
+      "candidate": "named BST disciple; service in Allahabad after January 1928, 1932-11-21 presented candidates there, not his own initiation",
+      "limit": "V and official SPL different accounts, but SPL and SPL-derived timeline not independent. Preserve date role/service and stage unknown."
+    },
+    {
+      "id": "bst-janananda",
+      "level": "official_source_named",
+      "urls": [
+        "https://premadharma.org/the-duty-of-a-friend/",
+        "https://gaudiyadarshan.com/posts/the-duty-of-a-friend/"
+      ],
+      "locator": "About author; original Gaudiya vol3 issue27, 21 Feb 1925; preface reprint 13 Dec1956 /11 Jan1957",
+      "candidate": "disciple of BST; death in 1925 (year only); published work 1925-02-21; math named in his honour April 1926 (not his own lifetime event)",
+      "limit": "two public archive transcriptions of same original publication, not independent primary proof for death; attribution in editorial note; no initiation date"
+    },
+    {
+      "id": "bst-atindra",
+      "level": "not_found",
+      "urls": [],
+      "candidate": null,
+      "limit": "Second-pass variant search in public official archives yielded no new attributable evidence. Do not infer identity or date."
+    },
+    {
+      "id": "bst-shyamasundara",
+      "level": "contextual_only",
+      "urls": [
+        "https://vedabase.io/en/library/transcripts/771103r5vrn/",
+        "https://vanisource.org/wiki/771103_-_Conversation_E_-_Vrndavana"
+      ],
+      "locator": "03 Nov 1977, lines62–69 and 105–126 of official transcript",
+      "candidate": null,
+      "limit": "Dr. and full brahmacari name explicitly tied in transcript; direct-disciple answer refers to another mentioned person, not this one. No proof of guru, no transfer of event."
+    },
+    {
+      "id": "bst-ananda",
+      "level": "contextual_only",
+      "urls": [
+        "https://vedabase.io/en/library/letters/letter-to-gurudasa-72/",
+        "https://www.jswami.info/hari-bol-hari-bol-gaura-nityananda-bol/"
+      ],
+      "locator": "6 May 1973 letter; witness recollection lines123–130",
+      "candidate": null,
+      "limit": "Primary letter confirms an old godbrother by exact short name; witness names a BST cook in 1975. Roster lacks additional identifiers. Date is correspondence only, location headers differ; no definite row linkage."
+    },
+    {
+      "id": "bst-pandita",
+      "level": "not_found",
+      "urls": [],
+      "candidate": null,
+      "limit": "Second-pass variant search in public official archives yielded no new attributable evidence. Do not infer identity or date."
+    }
+  ],
+  "related_warning": {
+    "id": "bst-vsagara",
+    "url": "https://vrindavan.org/English/Books/GM/GMII.html",
+    "locator": "Twelfth Generation lines284–285 vs Thirteenth Generation lines504–505",
+    "finding": "The author-hosted HTML contains both a 12th-generation entry with sannyasa from BST and a 13th-generation entry with disciple relationship to Vilas Tirtha. The latter alone is insufficient to exclude the original BST registry record or merge the entries.",
+    "limit": "No independent identity evidence resolves which catalogue entry matches the existing key; author-hosted HTML is not asserted the final edition."
+  }
+}
