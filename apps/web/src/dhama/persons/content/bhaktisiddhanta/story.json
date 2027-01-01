@@ -1153,6 +1153,145 @@
   }
  },
  {
+  "id": "wave",
+  "block": "pl-wave",
+  "two": true,
+  "chapter": {
+   "en": "In the unprecedented wave",
+   "ru": "В беспрецедентной волне"
+  },
+  "title": {
+   "en": "From a printing press in Calcutta to preaching in English",
+   "ru": "От типографии в Калькутте к проповеди на английском языке"
+  },
+  "cites": [
+   "will-books",
+   "books",
+   "letter"
+  ],
+  "own": {
+   "tab": {
+    "en": "Unprecedented wave",
+    "ru": "Беспрецедентная волна"
+   },
+   "steps": [
+    {
+     "label": {
+      "en": "His father’s instruction",
+      "ru": "Наставление отца"
+     },
+     "text": {
+      "en": "Śrīla Bhaktivinoda Ṭhākura named for his son the genuine service to Śrī Māyāpur.",
+      "ru": "Шрила Бхактивинода Тхакур назвал сыну истинное служение Шри Маяпуру."
+     },
+     "cite": "will-books"
+    },
+    {
+     "label": {
+      "en": "From 1913",
+      "ru": "С 1913 года"
+     },
+     "text": {
+      "en": "The Bhāgavata Press opened in Calcutta, and after it came journals in Bengali, English, Hindi and Oriya. The words of his spiritual master on the distribution of books Śrīla Prabhupāda recorded in a purport to Śrī Caitanya-caritāmṛta.",
+      "ru": "В Калькутте открылся Бхагавата Пресс, за ним вышли журналы на бенгали, английском, хинди и ория. Слова своего духовного учителя о распространении книг Шрила Прабхупада привёл в комментарии к «Шри Чайтанья-чаритамрите»."
+     },
+     "cite": "books"
+    },
+    {
+     "label": {
+      "en": "December 1936",
+      "ru": "Декабрь 1936 года"
+     },
+     "text": {
+      "en": "In his last letter to his disciple Abhay Charan De he wrote about preaching in English. With that disciple, Śrīla Prabhupāda, the unprecedented wave of Gaurāṅga Līlā began.",
+      "ru": "В последнем письме ученику Абхаю Чарану Де он написал о проповеди на английском языке. С этого ученика, Шрилы Прабхупады, началась беспрецедентная волна Гауранга Лилы."
+     },
+     "cite": "letter"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ties",
+  "block": "pl-kin",
+  "two": true,
+  "chapter": {
+   "en": "Connections",
+   "ru": "Связи"
+  },
+  "title": {
+   "en": "Father, spiritual master and disciple",
+   "ru": "Отец, духовный учитель и ученик"
+  },
+  "cites": [
+   "stream",
+   "will-dhama",
+   "master",
+   "sb-4-28-31"
+  ],
+  "own": {
+   "tab": {
+    "en": "Connections",
+    "ru": "Связи"
+   },
+   "tree": {
+    "father": {
+     "en": "Śrīla Bhaktivinoda Ṭhākura",
+     "ru": "Шрила Бхактивинода Тхакур"
+    },
+    "fatherKind": {
+     "en": "Father",
+     "ru": "Отец"
+    },
+    "sonsKind": {
+     "en": "Son",
+     "ru": "Сын"
+    },
+    "sons": [
+     {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"
+     }
+    ],
+    "sonIds": [
+     "bhaktisiddhanta"
+    ],
+    "eldest": {
+     "en": "received from his father the service of Śrī Māyāpur-dhāma",
+     "ru": "получил от отца служение Шри Маяпур-дхаме"
+    },
+    "cite": "stream",
+    "eldestCite": "will-dhama"
+   },
+   "items": [
+    {
+     "kind": {
+      "en": "Spiritual master: gave initiation to Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+      "ru": "Духовный учитель: дал посвящение Шриле Бхактисиддханте Сарасвати Тхакуру Прабхупаде"
+     },
+     "name": {
+      "en": "Śrīla Gaurakiśora dāsa Bābājī Mahārāja",
+      "ru": "Шрила Гаура Кишора дас Бабаджи Махарадж"
+     },
+     "cite": "master",
+     "to": "gaurakishora"
+    },
+    {
+     "kind": {
+      "en": "Disciple of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda; writes of his disciples in a purport to Śrīmad-Bhāgavatam",
+      "ru": "Ученик Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады; пишет о его учениках в комментарии к «Шримад-Бхагаватам»"
+     },
+     "name": {
+      "en": "Śrīla Prabhupāda",
+      "ru": "Шрила Прабхупада"
+     },
+     "cite": "sb-4-28-31",
+     "to": "prabhupada"
+    }
+   ]
+  }
+ },
+ {
   "id": "life",
   "block": "bs-life",
   "chapter": {

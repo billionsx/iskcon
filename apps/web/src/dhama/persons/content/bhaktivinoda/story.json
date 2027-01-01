@@ -1313,6 +1313,165 @@
   "cite": "cc-10-160"
  },
  {
+  "id": "wave",
+  "block": "pl-wave",
+  "two": true,
+  "chapter": {
+   "en": "In the unprecedented wave",
+   "ru": "В беспрецедентной волне"
+  },
+  "title": {
+   "en": "What lives of Śrīla Bhaktivinoda Ṭhākura today",
+   "ru": "Что от Шрилы Бхактивиноды Тхакура живёт сегодня"
+  },
+  "cites": [
+   "montreal",
+   "sb-3-22-19",
+   "cc-10-160",
+   "maha"
+  ],
+  "own": {
+   "tab": {
+    "en": "In our days",
+    "ru": "В наши дни"
+   },
+   "steps": [
+    {
+     "label": {
+      "en": "The preparation",
+      "ru": "Подготовка"
+     },
+     "text": {
+      "en": "In 1896 Śrīla Bhaktivinoda Ṭhākura sent to the West his book on the life and precepts of Gaurāṅga Mahāprabhu.",
+      "ru": "В 1896 году Шрила Бхактивинода Тхакур отправил на Запад свою книгу о жизни и наставлениях Гауранги Махапрабху."
+     },
+     "cite": "montreal"
+    },
+    {
+     "label": {
+      "en": "The son",
+      "ru": "Сын"
+     },
+     "text": {
+      "en": "Śrīla Bhaktivinoda Ṭhākura prayed for a son who would preach the teachings of Gaurāṅga Mahāprabhu everywhere. That son is Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda.",
+      "ru": "Шрила Бхактивинода Тхакур молился о сыне, который будет всюду проповедовать учение Гауранги Махапрабху. Этот сын — Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада."
+     },
+     "cite": "sb-3-22-19"
+    },
+    {
+     "label": {
+      "en": "The unprecedented wave",
+      "ru": "Беспрецедентная волна"
+     },
+     "text": {
+      "en": "Śrīla Prabhupāda writes that the ISKCON movement is spreading all over the world by the will of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda and Śrīla Bhaktivinoda Ṭhākura.",
+      "ru": "Шрила Прабхупада пишет, что движение ИСККОН идёт по всей Земле по воле Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады и Шрилы Бхактивиноды Тхакура."
+     },
+     "cite": "cc-10-160"
+    },
+    {
+     "label": {
+      "en": "In Mahābhāva Dhāma",
+      "ru": "В Махабхава Дхаме"
+     },
+     "text": {
+      "en": "Śrīla Bhaktivinoda Ṭhākura spoke of mahābhāva in Dinajpur in 1869. This word stands in the name of Mahābhāva Dhāma and in the names of its Deities: Nitāi Mahābhāva Rasarāja Gaurāṅga Mahāprabhu; Mahābhāva Svarūpiṇī Gaurāṅgī Śrī Rādhā and Her beloved Rasika Śekhara Rasarāja Śyāmasundara.",
+      "ru": "О махабхаве Шрила Бхактивинода Тхакур говорил в Динаджпуре в 1869 году. Это слово стоит в имени Махабхава Дхамы и в именах её Божеств: Нитай Махабхава Расарадж Гауранга Махапрабху; Махабхава Сварупини Гауранги Шри Радха и Её возлюбленный Расика Шекхар Расарадж Шьямасундара."
+     },
+     "cite": "maha"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ties",
+  "block": "pl-ties",
+  "two": true,
+  "chapter": {
+   "en": "Connections",
+   "ru": "Связи"
+  },
+  "title": {
+   "en": "Those beside Śrīla Bhaktivinoda Ṭhākura",
+   "ru": "Те, кто рядом со Шрилой Бхактивинодой Тхакуром"
+  },
+  "cites": [
+   "god",
+   "sb-3-22-19",
+   "puri-name",
+   "poem",
+   "sb-4-22-42"
+  ],
+  "own": {
+   "tab": {
+    "en": "Connections",
+    "ru": "Связи"
+   },
+   "items": [
+    {
+     "kind": {
+      "en": "Of Him Śrīla Bhaktivinoda Ṭhākura wrote in his autobiography",
+      "ru": "О Нём Шрила Бхактивинода Тхакур написал в автобиографии"
+     },
+     "name": {
+      "en": "Gaurāṅga Mahāprabhu",
+      "ru": "Гауранга Махапрабху"
+     },
+     "cite": "god",
+     "to": "gauranga"
+    },
+    {
+     "kind": {
+      "en": "The son of Śrīla Bhaktivinoda Ṭhākura",
+      "ru": "Сын Шрилы Бхактивиноды Тхакура"
+     },
+     "name": {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"
+     },
+     "cite": "sb-3-22-19",
+     "to": "bhaktisiddhanta"
+    },
+    {
+     "kind": {
+      "en": "In Purī gave Śrīla Bhaktivinoda Ṭhākura an instruction on the holy name",
+      "ru": "В Пури дал Шриле Бхактивиноде Тхакуру наставление о святом имени"
+     },
+     "name": {
+      "en": "Śrīla Svarūpa dāsa Bābājī",
+      "ru": "Шрила Сварупа дас Бабаджи"
+     },
+     "cite": "puri-name",
+     "to": "svarupa-dasa-babaji"
+    },
+    {
+     "kind": {
+      "en": "At his samādhi in Purī Śrīla Bhaktivinoda Ṭhākura wrote stanzas in 1871",
+      "ru": "У его самадхи в Пури Шрила Бхактивинода Тхакур написал строфы в 1871 году"
+     },
+     "name": {
+      "en": "Śrīla Haridāsa Ṭhākura",
+      "ru": "Шрила Харидас Тхакур"
+     },
+     "cite": "poem",
+     "to": "haridasa-thakura"
+    },
+    {
+     "kind": {
+      "en": "Writes of Śrīla Bhaktivinoda Ṭhākura and his son",
+      "ru": "Пишет о Шриле Бхактивиноде Тхакуре и его сыне"
+     },
+     "name": {
+      "en": "Śrīla Prabhupāda",
+      "ru": "Шрила Прабхупада"
+     },
+     "cite": "sb-4-22-42",
+     "to": "prabhupada"
+    }
+   ]
+  }
+ },
+ {
   "id": "voice",
   "block": "bv-voice",
   "title": {

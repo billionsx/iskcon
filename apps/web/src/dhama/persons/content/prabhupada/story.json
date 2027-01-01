@@ -1138,6 +1138,75 @@
   }
  },
  {
+  "id": "wave",
+  "block": "pl-wave",
+  "two": true,
+  "chapter": {
+   "en": "In the unprecedented wave",
+   "ru": "В беспрецедентной волне"
+  },
+  "title": {
+   "en": "What lives of Śrīla Prabhupāda today",
+   "ru": "Что от Шрилы Прабхупады живёт сегодня"
+  },
+  "cites": [
+   "letter",
+   "aim4",
+   "law"
+  ],
+  "own": {
+   "steps": [
+    {
+     "label": {
+      "en": "December 1936",
+      "ru": "Декабрь 1936 года"
+     },
+     "text": {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda wrote in his last letter to his disciple about preaching in English.",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада в последнем письме ученику написал о проповеди на английском языке."
+     },
+     "cite": "letter"
+    },
+    {
+     "label": {
+      "en": "New York, July 1966",
+      "ru": "Нью-Йорк, июль 1966 года"
+     },
+     "text": {
+      "en": "Among the seven purposes of the International Society for Krishna Consciousness stands the saṅkīrtana movement taught by Gaurāṅga Mahāprabhu.",
+      "ru": "Среди семи целей Международного общества сознания Кришны записано движение санкиртаны, которому учил Гауранга Махапрабху."
+     },
+     "cite": "aim4"
+    },
+    {
+     "label": {
+      "en": "The books of Śrīla Prabhupāda",
+      "ru": "Книги Шрилы Прабхупады"
+     },
+     "text": {
+      "en": "Bhagavad-gītā As It Is, The Nectar of Devotion, Śrī Caitanya-caritāmṛta and Śrīmad-Bhāgavatam came out from 1962 to 1977.",
+      "ru": "«Бхагавад-гита как она есть», «Нектар преданности», «Шри Чайтанья-чаритамрита» и «Шримад-Бхагаватам» вышли с 1962 по 1977 год."
+     },
+     "cite": "law"
+    },
+    {
+     "label": {
+      "en": "In Mahābhāva Dhāma",
+      "ru": "В Махабхава Дхаме"
+     },
+     "text": {
+      "en": "The Founder-Ācārya of the International Society for Krishna Consciousness is manifested in Mahābhāva Dhāma among the personalities of the unprecedented wave of Gaurāṅga Līlā.",
+      "ru": "Ачарья-основатель Международного общества сознания Кришны проявлен в Махабхава Дхаме среди личностей беспрецедентной волны Гауранга Лилы."
+     }
+    }
+   ],
+   "tab": {
+    "en": "The unprecedented wave",
+    "ru": "Беспрецедентная волна"
+   }
+  }
+ },
+ {
   "id": "next",
   "block": "sp-next",
   "chapter": {
