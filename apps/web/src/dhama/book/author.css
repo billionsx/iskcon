@@ -21,8 +21,8 @@ ul,ol { list-style: none; padding: 0; }
 /* Год стоит под шапкой, пока идут его события. */
 .journal .years li > :first-child { position: sticky; top: calc(52px + env(safe-area-inset-top, 0px)); display: flex; width: 100%; background: #000; }
 .journal .years a, .journal .out { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; width: fit-content; }
-/* Ссылка того же цвета, что и текст: её знак серый. */
-.journal :is(.years,.out,.notes) [aria-hidden] { color: var(--ink-2); }
+/* Золотые только отдельные ссылки-действия и стрелки; год, имя книги и название заметки цветом текста. */
+.journal .out, .journal :is(.years,.out,.notes) [aria-hidden] { color: var(--accent); }
 .journal .out { min-inline-size: 44px; }
 .journal .years strong { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
 .journal .years p { margin-top: 8px; }

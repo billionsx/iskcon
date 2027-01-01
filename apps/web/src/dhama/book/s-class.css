@@ -2,7 +2,7 @@
 .edition img { width:100%; height:auto; display:block; border-radius:4px; }
 .edition h1 { margin-block:16px; }
 .edition .by { margin-block:16px 28px; }
-.edition .t-card { color:var(--gold); }
+.edition .t-card { color:var(--accent); }
 .edition .open { display:inline-flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px; min-height:48px; padding:12px 22px; background:var(--ink); color:var(--ground); border-radius:32px; }
 .edition article,.edition section { max-width:42em; margin-inline:auto; }
 .edition article p,.edition section p { margin-block:20px; }
