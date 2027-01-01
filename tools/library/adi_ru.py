@@ -9,6 +9,7 @@ import json
 import re
 from pathlib import Path
 from compile import REPO, Store, emit_book
+from cc_ru_layout import LAYOUT, purport_blocks, title_ru
 
 COUNTS = [(103,110),(120,121),(113,114),(263,277),(231,235),(113,120),
           (165,171),(84,85),(53,55),(158,164),(60,61),(96,96),(122,124),
@@ -58,7 +59,7 @@ def read_part(data, edition, slug, counts, expected):
         d = by_id[key]
         require(d.get("title") and len(rows[key]) == pages, key)
         chapter = {"g":slug, "id":f"{slug}.{i}", "n":str(i), "k":f"Глава {i}",
-                   "t":d["title"], "b":[], "v":[]}
+                   "t":title_ru(d["title"], key), "b":[], "v":[]}
         chapters.append(chapter)
         last = 0
         for v in rows[key]:
@@ -79,14 +80,10 @@ def read_part(data, edition, slug, counts, expected):
                 # Как в английской ЧЧ: строки оригинала в одном блоке до транслитерации.
                 require(isinstance(v["uvaca"], str) and v["uvaca"].strip(), v["id"])
                 blocks.insert(0, ["d", esc(v["uvaca"].strip())])
-            if v["id"] == "cc.madhya.14.157":
-                # В издании комментарий заканчивается стихами, точку не дописываем.
+            if t.get("purport") or v["id"] in LAYOUT:
                 require((t.get("purport") or "").strip(), v["id"])
-            if t.get("purport"):
-                require(t["purport"].strip(), v["id"])
                 annotated += 1
-                blocks.extend(["p",esc(p).replace("\n","<br>"),1]
-                              for p in t["purport"].split("\n\n") if p.strip())
+                blocks.extend(purport_blocks(v["id"], t["purport"]))
             chapter["v"].append({"n":n, "l":("ТЕКСТЫ " if "-" in n else "ТЕКСТ ") + n, "b":blocks})
         require(last == count, key)
     require(annotated == expected, f"{slug}: комментарии {annotated}/{expected}")

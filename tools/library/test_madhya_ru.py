@@ -1,5 +1,7 @@
 """Искусственная выгрузка без текстов издания и без сетевых запросов."""
 from adi_ru import MADHYA, convert
+from unittest.mock import patch
+import hashlib
 from test_adi_ru import Capture, sample
 
 
@@ -27,7 +29,9 @@ def two_parts():
 if __name__ == "__main__":
     data = two_parts()
     target = Capture()
-    m = convert(data, target, through="madhya")
+    fixture = (hashlib.sha256(b"ABCD").hexdigest(), [("v", [1, 1]), ("v", [1, 1])])
+    with patch.dict("cc_ru_layout.LAYOUT", {"cc.madhya.14.157": fixture}, clear=True):
+        m = convert(data, target, through="madhya")
     assert (m["chapters"], m["verses"], m["parts"], m["soon"]) == (42, 8327, 2, 1)
     f = target.files
     a, b = f["toc.json"]["divisions"]
@@ -38,7 +42,7 @@ if __name__ == "__main__":
     assert f["v/adi.17.330-336.json"]["next"] == "madhya.1.1"
     assert f["v/madhya.1.1.json"]["prev"] == "adi.17.330-336"
     assert f["v/madhya.25.282-283.json"]["next"] is None
-    assert f["v/madhya.14.157.json"]["blocks"] == [["p","A<br>B"], ["p","C<br>D"]]
+    assert f["v/madhya.14.157.json"]["blocks"] == [["v","A<br>B"], ["v","C<br>D"]]
     for i, (pages, count) in enumerate(MADHYA, 1):
         assert len(f[f"c/madhya.{i}.json"]["verses"]) == pages
         assert len(f[f"l/madhya.{i}.json"]["verses"]) == pages
@@ -49,7 +53,8 @@ if __name__ == "__main__":
         data["verses"][-1][field] = value
         target = Capture()
         try:
-            convert(data, target, through="madhya")
+            with patch.dict("cc_ru_layout.LAYOUT", {"cc.madhya.14.157": fixture}, clear=True):
+                convert(data, target, through="madhya")
         except ValueError:
             assert not target.files
         else:
