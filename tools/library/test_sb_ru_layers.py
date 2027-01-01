@@ -33,13 +33,19 @@ def run(mode="normal", comparator=compare):
     if mode=="label_only":
         v["blocks"]=[["h","Комментарий"],["p","Перевод"]];t["purport"]="КомментарийПеревод"
     data={"work":"sb","divisions":[{"id":"sb."+GROUP,"title":{"ru":"Artificial group"}},{"id":"sb."+CH,"title":json.dumps({"ru":title})}],"verses":[base]}
-    row={"id":"sb."+CH,"number":"1","title_ru":title}
+    row={"id":"sb."+CH,"number":"1","title_ru":title,"verses":1}
     toc={"divisions":[{"id":"sb."+GROUP,"slug":GROUP,"title_ru":"Artificial group","chapters":[row]}]}
     cv={k:v[k] for k in ("ref","label","devanagari","translit","words","translation","blocks","tokens")}
     if mode=="chapter_kind": cv["blocks"]=[["h","Heading"],["h","Body"],["v","Closing"]]
     lv={"ref":REF,"translation":v["translation"]}
     if mode=="chapter_translation": lv["translation"]="Other"
-    files={"toc":toc,"v/"+REF:v,"c/"+CH:{"title":title,"verses":[cv]},"l/"+CH:{"title":title,"verses":[lv]},"x":{"units":[REF]}}
+    terms={"artificial","meaning","heading","body","closing"}
+    if mode=="empty_optional": terms={"artificial","meaning"}
+    elif mode=="labels": terms={"перевод","текст","heading","body","closing"}
+    elif mode=="heading": terms={"artificial","meaning","heading"}
+    elif mode=="purport_label": terms={"artificial","meaning","комментарий"}
+    elif mode=="label_only": terms={"artificial","meaning","комментарий","перевод"}
+    files={"toc":toc,"v/"+REF:v,"c/"+CH:{"title":title,"verses":[cv]},"l/"+CH:{"title":title,"verses":[lv]},"x":{"units":[REF],"starts":[min(terms)]},"x/0":{word:[0] for word in terms}}
     with tempfile.TemporaryDirectory() as d:
         p=Path(d)
         for k,x in files.items():
