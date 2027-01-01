@@ -1,0 +1,37 @@
+https://mahabhava.com/ru · webkit 1440x900 5/2/80
+{"первый экран в странице":130,"приложение встало":130,"живая страница":2377,"есть что прокручивать":2377,"меню в странице":2570,"меню видно":2576,"первый экран убран":2578,"nav":{"ttfb":113,"dcl":380,"load":388},"прокрутка работает":2389}
+запросов 44, всего 8.26 МБ
+   142 →    210 мс     79 КБ script /assets/index-1_TGFKTT.js
+   143 →    181 мс     21 КБ script /assets/styles-DrPfdRxR.js
+   143 →    209 мс     59 КБ script /assets/react-vendor-D7IcJDl8.js
+   144 →    181 мс      7 КБ stylesheet /assets/styles-CyiNjzpE.css
+   144 →    356 мс     74 КБ script /assets/pdf-DeGdhhKS.js
+   145 →    180 мс     10 КБ script /assets/menu.client-70PMYeHE.js
+   145 →    197 мс     32 КБ stylesheet /assets/ContentDetailPage-DpmLr3yX.css
+   145 →    209 мс    150 КБ script /assets/ContentDetailPage-C5m-xjkl.js
+   145 →    209 мс      6 КБ script /assets/Skt-B379gh7D.js
+   145 →    209 мс      2 КБ stylesheet /assets/standard-Cb_31GKk.css
+   145 →    300 мс      6 КБ stylesheet /assets/menu-97_0AbIW.css
+   145 →    355 мс      0 КБ script /assets/voice-APRb7VMK.js
+   145 →   1279 мс     72 КБ xhr /api/content/detail?slug=-mahabhava
+   146 →    205 мс    510 КБ image /media/chronicle/anudasa-857.jpg
+   444 →    536 мс      0 КБ fetch /api/auth/me
+   717 →   2107 мс     72 КБ fetch /api/content/detail?slug=mahabhava
+  1945 →   1986 мс      6 КБ script /assets/AcharyaScreen-CHHWqSvy.js
+  1945 →   2104 мс      5 КБ script /assets/BooksHub-CcNzEl_Z.js
+  1946 →   1972 мс      0 КБ script /assets/bookCatalog-DpaZ4Rx1.js
+  1946 →   1975 мс      3 КБ script /assets/BookHeroCard-BCzZgSe9.js
+  1946 →   1982 мс      2 КБ script /assets/reading-CJ09202p.js
+  1946 →   2395 мс      9 КБ script /assets/AccountScreen-PH8Piatm.js
+  1946 →   2395 мс      1 КБ script /assets/bookSearch-CAvZX7uw.js
+  1946 →   2404 мс      3 КБ script /assets/PracticeHub-BJXS_luM.js
+  2636 →   3041 мс    356 КБ image /assets/flora-Sb_-_6NB.webp
+  2636 →   3045 мс     63 КБ image /assets/champa-DdejLNr-.webp
+  2675 →   3042 мс    271 КБ image /media/t1280/site/454ee250cf5a8afc39a4.webp
+  3502 →   4072 мс    168 КБ fetch /media/earth/land.webp
+  3502 →   4077 мс     45 КБ fetch /media/earth/form.webp
+  3578 →   4068 мс    505 КБ fetch /assets/creeper-B4M0uv0m.webp
+  4401 →   4435 мс    505 КБ image /assets/creeper-B4M0uv0m.webp
+  4790 →   5028 мс   4463 КБ fetch /assets/creeper-B_dG9sHM.mp4
+  5028 →   5095 мс    173 КБ fetch /assets/nava-d-e83cpthG.webp
+  5028 →   5095 мс    156 КБ fetch /assets/vraja-d-wLJzZ_UA.webp
