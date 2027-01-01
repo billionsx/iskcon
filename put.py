@@ -16,15 +16,16 @@ card = Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request("http
 card.save(out / "card-744.webp", "WEBP", quality=90, method=6); card.resize((640, round(784 * 640 / 744)), Image.LANCZOS).save(out / "card-640.webp", "WEBP", quality=88, method=6)
 sv = Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request("https://mahabhava.com/who/svarupa.webp", headers={"User-Agent": "Mozilla/5.0"}), timeout=120).read())).convert("RGB"); print("::notice::svarupa", sv.size)
 sv.save(out / f"svarupa-{sv.size[0]}.webp", "WEBP", quality=90, method=6); sv.resize((640, round(sv.size[1] * 640 / sv.size[0])), Image.LANCZOS).save(out / "svarupa-640.webp", "WEBP", quality=88, method=6)
-PLACES = {"godavari-b": "https://commons.wikimedia.org/wiki/Special:FilePath/Sunset%20at%20Godavri.JPG?width=1920", "puri-temple-b": "https://commons.wikimedia.org/wiki/Special:FilePath/Lord%20Jagannath%20temple%20at%20night.jpg?width=1920", "puri-shore-b": "https://commons.wikimedia.org/wiki/Special:FilePath/Sunrise%20at%20Puri%20Sea%20Beach.jpg?width=1920", "remuna-b": "https://commons.wikimedia.org/wiki/Special:FilePath/Khirachora%20Gopinath%20Temple%2C%20Remuna%2C%20Balasore%2C%20Odisha%209.jpg?width=1920"}
+PLACES = {"godavari-c": ("https://commons.wikimedia.org/wiki/Special:FilePath/Papikondalu%20%26%20Godavari%2002.jpg?width=1920", .40, .96), "puri-temple-c": ("https://commons.wikimedia.org/wiki/Special:FilePath/A%20panoramic%20view%20of%20Jagannath%20temple%2C%20Puri.jpg?width=1920", .24, .92), "puri-shore-c": ("https://commons.wikimedia.org/wiki/Special:FilePath/Sunrise%20at%20Puri%20beach.jpg?width=1920", .10, .90)}
 import time
 def grab(url):
     for n in range(6):
         try: return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "MahabhavaSiteBuild/1.0 (https://mahabhava.com; site media build)"}), timeout=300).read()
         except Exception as e: print("::notice::retry", n, e); time.sleep(30 * (n + 1))
     raise SystemExit("no " + url)
-for name, url in PLACES.items():
-    ph = Image.open(io.BytesIO(grab(url))).convert("RGB"); print("::notice::" + name, ph.size); assert ph.size[0] == 1920, ph.size
+for name, (url, top, bot) in PLACES.items():
+    ph = Image.open(io.BytesIO(grab(url))).convert("RGB"); assert ph.size[0] == 1920, ph.size
+    ph = ph.crop((0, round(ph.size[1] * top), 1920, round(ph.size[1] * bot))); print("::notice::" + name, ph.size)
     for w in (640, 960, 1440, 1920): (ph if w == 1920 else ph.resize((w, round(ph.size[1] * w / 1920)), Image.LANCZOS)).save(out / f"{name}-{w}.webp", "WEBP", quality=86, method=6)
     time.sleep(5)
 TOK, ACC, B, P = os.environ["CLOUDFLARE_API_TOKEN"], os.environ["CLOUDFLARE_ACCOUNT_ID"], "mahabhava-media", "persona/ramananda-raya/"
