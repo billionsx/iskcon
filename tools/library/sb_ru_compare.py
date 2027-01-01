@@ -30,6 +30,33 @@ def plain(s):
 def eq(s):
     return "".join(c for c in unicodedata.normalize("NFC",s or "") if not c.isspace())
 
+# This is a structural review flag, not a replacement for the source.
+# A heading is not a translation, a script, a glossary or a commentary.
+_SERVICE = {eq("Бенгальский").casefold(), eq("Деванагари").casefold(), eq("Перевод").casefold(), eq("Комментарий").casefold(), eq("Комментарии").casefold(), eq("Пословный перевод").casefold(), eq("Синонимы").casefold(), eq("Транслитерация").casefold(), eq("Текст").casefold(), eq("Санскрит").casefold(), eq("Оригинал").casefold()}
+_SCRIPT_HEADS = tuple(eq(s).casefold() for s in ("Бенгальский", "Деванагари"))
+
+
+def has_body(value):
+    v = eq(value)
+    return v.casefold() not in _SERVICE and any(c.isalpha() for c in v)
+
+
+def check_layers(fields, side, ref, errors, blocks=None):
+    # Empty original/optional commentary: not filled in by the tool.
+    # Nonempty original must contain a letter of the edition's script.
+    for field in ("translit", "words", "translation"):
+        if not has_body(fields[field]):
+            errors[side + "_empty_or_label_" + field].append(ref)
+    d = eq(fields["devanagari"])
+    if d and not any(c.isalpha() and "\u0900" <= c <= "\u097f" for c in d):
+        errors[side + "_original_without_script"].append(ref)
+    if d.casefold().startswith(_SCRIPT_HEADS):
+        errors[side + "_original_with_heading"].append(ref)
+    if eq(fields["purport"]) and (not has_body(fields["purport"]) or
+            (blocks is not None and not any(b[0] not in {"h","g"} and has_body(plain(b[1])) for b in blocks))):
+        errors[side + "_commentary_without_body"].append(ref)
+
+
 def read(p): return json.loads(p.read_text(encoding="utf8"))
 
 def title(v):
@@ -87,7 +114,8 @@ def compare(data,root,through=2,edition="sb-ru",expected=EXPECTED,no_script=NO_S
         if not in_scope(k): continue
         if not REF.fullmatch(k) or span(k)<1 or v["division_id"]!="sb."+k.rsplit(".",1)[0]:
             errors["base_key"].append(k); continue
-        add("base",k,base(v,edition))
+        fields=base(v,edition)
+        add("base",k,fields); check_layers(fields,"base",k,errors)
     toc=read(root/"toc.json")
     groups=toc.get("divisions",[])
     if [g.get("slug") for g in groups]!=list(map(str,selected)):
@@ -105,7 +133,8 @@ def compare(data,root,through=2,edition="sb-ru",expected=EXPECTED,no_script=NO_S
         v=read(f)
         if v.get("ref")!=k or v.get("division")!="sb."+k.rsplit(".",1)[0]:
             errors["compiled_key"].append(k)
-        rows[k]=v; add("compiled",k,compiled(v))
+        rows[k]=v; fields=compiled(v)
+        add("compiled",k,fields); check_layers(fields,"compiled",k,errors,v.get("blocks",[]))
     for side,t in tables.items():
         for n in selected:
             nc,np,nn,nk=expected[n]
@@ -150,7 +179,7 @@ def compare(data,root,through=2,edition="sb-ru",expected=EXPECTED,no_script=NO_S
             if [v.get("ref") for v in vs]!=ks: errors["chapter_order"].append(prefix+"/"+ch); continue
             if eq(plain(doc.get("title")))!=eq(plain(names["compiled"].get(ch))): errors["chapter_title"].append(prefix+"/"+ch)
             for k,v in zip(ks,vs):
-                if v.get("translation")!=rows[k].get("translation") or (prefix=="c" and compiled(v)!=compiled(rows[k])):
+                if v.get("translation")!=rows[k].get("translation") or (prefix=="c" and any(v.get(f)!=rows[k].get(f) for f in ("devanagari","translit","words","blocks","extra","tokens"))):
                     errors["chapter_content"].append(prefix+"/"+k)
     units=read(root/"x.json").get("units",[])
     if len(units)!=len(set(units)) or [k for k in units if not k.startswith("@")]!=seq:
@@ -178,4 +207,5 @@ def main():
     return int(bool(r["structural"] or r["differences_without_spaces"]))
 
 if __name__=="__main__": sys.exit(main())
+
 
