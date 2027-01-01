@@ -13,8 +13,8 @@
   "w": 744,
   "h": 784,
   "alt": {
-   "en": "Śrīla Rāmānanda Rāya, his form in Mahābhāva Dhāma",
-   "ru": "Шрила Рамананда Рай, его образ в Махабхава Дхаме"
+   "en": "Śrīla Rāmānanda Rāya as he is manifested in Mahābhāva Dhāma",
+   "ru": "Шрила Рамананда Рай, проявленный в Махабхава Дхаме"
   }
  },
  "svarupa": {
@@ -22,8 +22,44 @@
   "w": 744,
   "h": 784,
   "alt": {
-   "en": "Śrīla Svarūpa Dāmodara Gosvāmī, his form in Mahābhāva Dhāma",
-   "ru": "Шрила Сварупа Дамодара Госвами, его образ в Махабхава Дхаме"
+   "en": "Śrīla Svarūpa Dāmodara Gosvāmī as he is manifested in Mahābhāva Dhāma",
+   "ru": "Шрила Сварупа Дамодара Госвами, проявленный в Махабхава Дхаме"
+  }
+ },
+ "godavari": {
+  "kind": "image",
+  "w": 1920,
+  "h": 1424,
+  "alt": {
+   "en": "The wide Godāvarī at sunset, seen from the Rajahmundry bank",
+   "ru": "Широкая Годавари на закате, вид с берега Раджамандри"
+  }
+ },
+ "puri-temple": {
+  "kind": "image",
+  "w": 1920,
+  "h": 1280,
+  "alt": {
+   "en": "The temple of Lord Jagannātha in Purī, seen from above the outer wall",
+   "ru": "Храм Господа Джаганнатхи в Пури, вид поверх внешней стены"
+  }
+ },
+ "puri-shore": {
+  "kind": "image",
+  "w": 1920,
+  "h": 1280,
+  "alt": {
+   "en": "The sea shore at Purī at dusk",
+   "ru": "Берег моря в Пури в сумерках"
+  }
+ },
+ "remuna": {
+  "kind": "image",
+  "w": 1920,
+  "h": 1442,
+  "alt": {
+   "en": "The courtyard of the temple at Remuṇā in morning light",
+   "ru": "Двор храма в Ремуне в утреннем свете"
   }
  }
 }

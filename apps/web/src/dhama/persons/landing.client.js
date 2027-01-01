@@ -20,6 +20,11 @@
     new IntersectionObserver((es) => { seen = es[0].isIntersecting; tick(); }, { threshold: .6 }).observe(row);
     show();
   });
+  /* появление: блок проявляется, когда входит в экран */
+  const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("on"); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".pl-io").forEach((x) => seen.observe(x));
+  /* в лестнице открыта одна ступень */
+  document.querySelectorAll(".pl-ladder details").forEach((d) => d.addEventListener("toggle", () => { if (d.open) document.querySelectorAll(".pl-ladder details[open]").forEach((o) => { if (o !== d) o.open = false; }); }));
   /* лента глав */
   const tabs = document.querySelector(".pl-tabs"); if (!tabs) return;
   const links = [...tabs.querySelectorAll("a")], parts = links.map((a) => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
