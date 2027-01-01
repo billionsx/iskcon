@@ -8,7 +8,7 @@ import data from "./works.json";
 import { HEADS } from "../../dhama/persons/heads";
 import { at as addressOf, indic, isOpen, langAt, langsOf, near as nearest, type Lang } from "../../dhama/langs";
 import { native } from "../../dhama/translit";
-import { aboutOf, saidOf, titleOf } from "./native";
+import { aboutOf, saidOf, titleOf, latin } from "./native";
 
 /** В самом списке трудов два языка; хинди и бенгали даёт native.ts. */
 type Pair = Record<"en" | "ru", string>;
@@ -55,6 +55,33 @@ const UI = {
 export interface WorkPage { lang: Lang; id: string; text: boolean; open: boolean; title: string; description: string; /** Снимок для превью ссылки: тот же, что у страницы ачарьи. */ image: string; /** Адреса этой же страницы на открытых языках. */ at: Partial<Record<Lang, string>> }
 const PARENTS = new Set(WORKS.filter((w) => w.text && w.in).map((w) => w.in));
 /** Чья страница по адресу: одна из страниц трудов, общий список или move, если такого труда нет. */
+/** Бережём заглавие целиком. Место в сборнике различает одноимённые тексты.
+ * В длинных названиях глав указываем книгу и номер, а не обрываем слово. */
+const repeated = new Map<Lang, Set<string>>();
+function searchTitle(w: Work, lang: Lang, name: string, place: string, stop: string) {
+  const attributed = [name, place, ACHARYAS[w.by].name[lang]].filter(Boolean).join(stop);
+  if (attributed.length <= 60) return attributed;
+  let duplicates = repeated.get(lang);
+  if (!duplicates) {
+    const seen = new Set<string>();
+    duplicates = new Set();
+    for (const item of WORKS) {
+      if (!item.text && !PARENTS.has(item.id)) continue;
+      const title = titleOf(item, lang);
+      if (seen.has(title)) duplicates.add(title);
+      seen.add(title);
+    }
+    repeated.set(lang, duplicates);
+  }
+  if (name.length > 60 && place && w.ord) return place;
+  if (duplicates.has(name) && place) {
+    const full = name + stop + place;
+    return full.length <= 60 || !w.ord ? full : name + stop + UI.chapter[lang] + " " + w.ord;
+  }
+  if (indic(lang) && latin(w)) return name + stop + KINDS.find(([id]) => id === w.kind)![1][lang];
+  return name;
+}
+
 export function worksAt(path: string): { page?: WorkPage; move?: string } | null {
   const [lang, bare] = langAt(path), m = /^acharya-books\/works(?:\/([a-z0-9-]*))?$/.exec(bare); if (!m || !path.startsWith("/")) return null;
   const id = m[1] ?? "", w = id ? BY_ID.get(id) : undefined, slug = ROOT.slice(1) + (id ? "/" + id : ""); if (id && !w) return { move: nearest(lang, ROOT) };
@@ -64,7 +91,7 @@ export function worksAt(path: string): { page?: WorkPage; move?: string } | null
   const place = up ? `${titleOf(up, lang)}${w!.ord ? `, ${isPart(w!) ? UI.chapter[lang].toLowerCase() + " " : ""}${w!.ord}` : ""}` : "";
   /* У статей одного журнала за один год без аннотаций описание различается названием. */
   const about = w && aboutOf(w, lang);
-  return { page: { lang, id, text: !!w?.text, open: !w || !!w.text || PARENTS.has(id), title: `${name}${stop}${w ? [up && place, ACHARYAS[w.by].name[lang]].filter(Boolean).join(stop) : lang === "hi" ? "महाभाव धाम" : lang === "bn" ? "মহাভাব ধাম" : "Mahābhāva Dhāma"}`, description: w ? [!about && w.kind === "article" ? name : "", about ?? KINDS.find((k) => k[0] === w.kind)![1][lang], up ? place : "", w.year].filter(Boolean).join(", ") : UI.about[lang], image: shareOf(w?.by ?? "bvt", lang), at: Object.fromEntries(langsOf(slug).map((l) => [l, addressOf(l, slug)])) } };
+  return { page: { lang, id, text: !!w?.text, open: !w || !!w.text || PARENTS.has(id), title: w ? searchTitle(w, lang, name, place, stop) : `${name}${stop}${lang === "hi" ? "महाभाव धाम" : lang === "bn" ? "মহাভাব ধাম" : "Mahābhāva Dhāma"}`, description: w ? [!about && w.kind === "article" ? name : "", about ?? KINDS.find((k) => k[0] === w.kind)![1][lang], up ? place : "", w.year].filter(Boolean).join(", ") : UI.about[lang], image: shareOf(w?.by ?? "bvt", lang), at: Object.fromEntries(langsOf(slug).map((l) => [l, addressOf(l, slug)])) } };
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
