@@ -1,6 +1,6 @@
 ключ /__shot синхронизирован с D1
 — root: /play
-  ✓ кадр 1792 КБ · где: https://iskcon-web.ceo-5cb.workers.dev/music · amx=True текста=7529 · селекторов=14
+  ✓ кадр 1637 КБ · где: https://iskcon-web.ceo-5cb.workers.dev/music · amx=True текста=7529 · селекторов=14
 — book: /play/book/bg
   ✓ кадр 13 КБ · где: https://iskcon-web.ceo-5cb.workers.dev/play/book/bg · amx=False текста=0 · селекторов=0
 — player: /play?shot=player&book=bg&ch=1
