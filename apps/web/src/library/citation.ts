@@ -1,4 +1,6 @@
 /** Сборка страниц. Текст живёт только в файлах соответствующей версии книги. */
+import { scriptureRefLine } from "../bookRef";
+import en from "./en.json";
 import { versePath } from "../bookPath";
 import { libBase, libSides } from "./server";
 
@@ -11,7 +13,7 @@ export interface CitationKey {
   to?: string;
   mark?: string;
 }
-export interface Citation { text: string; rev: string; href: string; ref: string }
+export interface Citation { line: string; cut: boolean; text: string; rev: string; href: string; ref: string }
 interface Verse {
   ref: string;
   division: string;
@@ -61,12 +63,19 @@ export async function resolveCitation(key: CitationKey, lang: Language, read: Re
   const side = libSides.find(s => s.books.some(b => b.id === id));
   const book = side?.books.find(b => b.id === id);
   const edition = side?.ready[lang]?.[id];
-  if (!book || !side || !edition || (edition.in && edition.in !== lang)) return null;
+  if (!book || !side) throw new Error("Неизвестная книга: " + id);
+  if (!edition || (edition.in && edition.in !== lang)) return null;
   const ref = key.ref.replace(/[–—]/g, "-");
   const error = (why: string) => new Error([lang, id, ref, key.part, why].join(": "));
   if (!/^[\w-]+(?:\.[\w-]+)*$/.test(ref)) throw error("недопустимый ключ");
+  const { parts, soon } = edition as { parts?: number; soon?: number };
+  const section = ref.split(".")[0];
+  if (soon && parts) {
+    const index = id === "cc" ? ["adi", "madhya", "antya"].indexOf(section) + 1 : Number(section);
+    if (index > parts && index <= parts + soon) return null;
+  }
   const v = await read(lang, id, edition.rev, ref);
-  if (!v) return null;
+  if (!v) throw error("нет стиха в открытой книге");
   const work = id === "nod" ? "brs" : id;
   if (!covers(v.ref, ref) || !v.division.startsWith(work + ".")) throw error("другая запись");
   const path = versePath(work, { divisionId: v.division, number: v.division_number },
@@ -80,9 +89,19 @@ export async function resolveCitation(key: CitationKey, lang: Language, read: Re
   if (!source?.trim()) throw error("нет текста");
   const start = key.from === undefined ? 0 : source.indexOf(key.from);
   const end = key.to === undefined ? source.length : source.indexOf(key.to, start);
-  if (start < 0 || end < 0 || key.from === "" || key.to === "") throw error("границы отрывка");
+  if (start < 0 || end < 0 || end + (key.to?.length ?? 0) < start + (key.from?.length ?? 0) || key.from === "" || key.to === "") throw error("границы отрывка");
   const text = source.slice(start, end + (key.to?.length ?? 0));
   if (key.mark !== undefined && (!key.mark || !text.includes(key.mark))) throw error("выделение не найдено");
   const href = path + (part === "purport" || part === "synonyms" ? "#" + part : "");
-  return { text, rev: edition.rev, href, ref: v.ref };
+  const line = scriptureRefLine("verse", work, v.ref, {
+    title: book.title[lang],
+    hierarchical: !!parts,
+    words: (name, value) => {
+      const word = lang === "ru" ? name : en[name as keyof typeof en];
+      if (!word) throw error("нет подписи");
+      return word.replace("{0}", value ?? "");
+    },
+  });
+  if (!line) throw error("нет строки источника");
+  return { text, line, cut: key.from !== undefined || key.to !== undefined, rev: edition.rev, href, ref: v.ref };
 }
