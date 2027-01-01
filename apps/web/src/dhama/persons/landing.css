@@ -399,6 +399,7 @@
 
 /* чтение на месте */
 .pl-read a { display: inline-flex; padding: 0; min-height: 28px; }
+.pl-read a.pl-nm { display: inline; min-height: 0; }   /* имя и место внутри стиха остаются словом строки, а не отдельной коробкой: знак и предлог не отрываются */
 .pl-read summary { position: relative; display: flex; align-items: center; gap: var(--sp-3); min-height: 64px; padding: var(--sp-4) var(--sp-14) var(--sp-4) var(--sp-5); cursor: pointer; list-style: none; }
 .pl-read summary::-webkit-details-marker { display: none; }
 .pl-read summary > span { flex: 1; min-width: 0; display: grid; gap: 2px; }
