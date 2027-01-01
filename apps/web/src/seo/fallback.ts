@@ -1,0 +1,53 @@
+/** Только для HTML, до которого дошли после файлов, API, книг и адресных страниц.
+ * ASSETS возвращает index.html даже для несуществующего адреса. */
+import { ROOTS, canonicalPath } from "../routes";
+import { bookWork } from "../books";
+import { isHome, dhamaPage, DHAMA_SLUGS } from "../dhama/pages";
+import { ALL_LANGS, langAt, at } from "../dhama/langs";
+
+const roots = new Set<string>(ROOTS);
+// Прямые входы App.applyPath, которых нет в ROOTS; это не записи в базе.
+const screens = new Set(["bogatstva", "path", "puja", "privacy", "downloader", "stories-tool",
+  "book", "read", "person", "entity", "note", "center", "centers", "place", "doc",
+  "restaurant", "post", "lichnosti-collection", "index.html"]);
+
+export function appScreen(path: string): boolean {
+  if (isHome(path) || dhamaPage(path) || path === "/mahabhava" || canonicalPath(path)) return true;
+  const [, root, child] = path.split("/");
+  if (!root) return path === "/";
+  // Языковой префикс и адрес презентации не открывают произвольные вложенные страницы.
+  if (child && (ALL_LANGS.some(l => l === root) || DHAMA_SLUGS.includes(root))) return false;
+  return roots.has(root) || screens.has(root) || !!bookWork(root);
+}
+
+/** Те же три вида адресов, что в apps/api/src/routes/content.ts, GET /resolve.
+ * Отсутствие русского имени НЕ означает отсутствие самой записи. */
+export const LOOKUP = `SELECT
+  EXISTS(SELECT 1 FROM entities WHERE id = ?1 AND status = 'published') AS entity,
+  EXISTS(SELECT 1 FROM content_items WHERE slug = ?2 AND type IN ('article','personality','center')) AS content,
+  EXISTS(SELECT 1 FROM prayers WHERE slug = ?2) AS prayer,
+  (SELECT value FROM entity_names WHERE entity_id = ?1 AND lang = 'ru' AND kind = 'canonical' LIMIT 1) AS name,
+  (SELECT summary FROM entity_profiles WHERE entity_id = ?1) AS summary`;
+
+export interface Match { entity: number; content: number; prayer: number; name: string | null; summary: string | null }
+
+export function missingPage(path: string, head: boolean, styles: unknown = null): Response {
+  const ru = langAt(path)[0] === "ru", lang = ru ? "ru" : "en";
+  const title = ru ? "Страница не найдена" : "Page not found";
+  const home = ru ? "На главную" : "Home";
+  const css = Array.isArray(styles) && styles.find(s => typeof s === "string" && /^assets\/standard-[a-zA-Z0-9_-]+\.css$/.test(s));
+  const html = `<!doctype html><html lang="${lang}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>${title} · Mahābhāva Dhāma</title>
+${css ? `<link rel="stylesheet" href="/${css}">` : ""}
+<style>html{color-scheme:dark;background:var(--ground,black);color:var(--ink,CanvasText);font-family:var(--font-text,system-ui)}
+body{margin:0;min-height:100svh;display:grid;place-items:center;text-align:center}
+main{padding:1.5rem}h1{font-family:var(--font-display,system-ui);text-wrap:balance}
+a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent,inherit);text-underline-offset:.22em}</style></head>
+<body class="dhs"><main><p class="t-body">Mahābhāva Dhāma · 404</p><h1 class="t-title">${title}</h1><a href="${at(lang)}">${home}</a></main></body></html>`;
+  return new Response(head ? null : html, { status: 404, headers: {
+    "Content-Type": "text/html; charset=utf-8", "Content-Language": lang,
+    "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow",
+    "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "default-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'",
+  } });
+}
