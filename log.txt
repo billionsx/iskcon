@@ -1,0 +1,22 @@
+  окно place-puri: 93…664 из 664
+
+══ /ru/bhaktisiddhanta 390 · экранов 62.2 · находок 1 · 72 с
+  снимок мягкий: 1
+    /media/persona/bhaktisiddhanta/child-623.webp ×1 | bs-ride > IMG 0.91
+  окно place-puri: 115…664 из 664
+
+══ /bhaktisiddhanta 390 · экранов 60.4 · находок 1 · 65 с
+  снимок мягкий: 1
+    /media/persona/bhaktisiddhanta/child-623.webp ×1 | bs-ride > IMG 0.91
+
+══ /hi/bhaktisiddhanta 390 · экранов 55.8 · находок 7 · 58 с
+  нет поля у края: 1
+    b-bs-vow > SPAN ×1 | 000
+  слово разорвано по дефису: 5
+    b-bs-will > bs-ask ×1 | शिक्षण- / सस्थान
+    wk-group > LI ×1 | दिन- / कौमदी
+    b-bs-yoga > head ×1 | आविर्भाव- / स्थल
+    b-bs-roll > lead ×1 | दीक्षा- / वर
+    b-bs-roll > P ×1 | आविर्भाव- / दिवस
+  снимок мягкий: 1
+    /media/persona/bhaktisiddhanta/child-623.webp ×1 | bs-ride > IMG 0.91
