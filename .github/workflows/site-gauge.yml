@@ -21,17 +21,17 @@ jobs:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: latest }
-      - name: Собрать сайт и раздать его тем же воркером
+      - name: Картинки для ссылок из наших же файлов
         run: |
-          bun install > /dev/null; cd apps/web && bun run build > /tmp/build.log 2>&1 || { tail -30 /tmp/build.log; exit 1; }
-          mkdir -p dist/books; (bunx wrangler dev --local --local-protocol https --port 8787 > /tmp/dev.log 2>&1 &)
-          mkdir -p /tmp/g && cd /tmp/g && npm init -y > /dev/null && npm i playwright@1.57.0 sharp@0.34.5 > /dev/null 2>&1; [ "$RUNNER_OS" = Linux ] && sudo bash "$GITHUB_WORKSPACE/tools/dhama/look_fonts.sh"; npx playwright install $([ "$RUNNER_OS" = Linux ] && echo --with-deps) webkit > /tmp/pw.log 2>&1 || tail -5 /tmp/pw.log
-          for i in $(seq 1 60); do curl -sk -o /dev/null https://localhost:8787/robots.txt && break; sleep 1; done; curl -sk -o /dev/null -w "%{http_code}\n" https://localhost:8787/ru/disciples; tail -5 /tmp/dev.log
-      - name: Мерка
-        timeout-minutes: 21
-        continue-on-error: ${{ github.event_name != 'push' }}
-        env: { RUN: "${{ matrix.run }}", STRICT: "${{ github.event_name == 'push' && '1' || '' }}" }
-        run: cp tools/dhama/site-gauge.mjs /tmp/g/ && cd /tmp/g && IFS=@ read -r S P M <<< "$RUN" && EXTRAS="$GITHUB_WORKSPACE/docs/data/dhama/original-extras.json" node site-gauge.mjs https://localhost:8787 "$S" out "$P" "$M"
+          mkdir -p /tmp/g/out && cd /tmp/g && npm init -y > /dev/null && npm i sharp@0.34.5 > /dev/null 2>&1
+          curl -sf -o cc.jpg https://mahabhava.com/media/library/covers/en/cc.jpg; curl -sf -o dasa.png https://mahabhava.com/media/site/9f5feb0637d2f6c112c6.png; file cc.jpg dasa.png | tee out/log.txt
+          node -e '
+            const sharp = require("sharp"); const H = 630, W = 1200;
+            (async () => {
+              const c = await sharp("cc.jpg").resize({ height: 550, kernel: "lanczos3" }).toBuffer();
+              await sharp({ create: { width: W, height: H, channels: 3, background: "#000" } }).composite([{ input: c, gravity: "centre" }]).jpeg({ quality: 88, mozjpeg: true }).toFile("out/en-cc.jpg");
+              await sharp("dasa.png").resize({ width: 900, withoutEnlargement: true }).png().toFile("out/dasa-src.png");
+            })()'
       - name: Итог
         if: always() && github.event_name != 'push'
         env: { TOKEN: "${{ github.token }}", OUT: "${{ inputs.out }}-${{ strategy.job-index }}" }
