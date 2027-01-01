@@ -49,6 +49,7 @@ import { getReading, noteOpen, noteProgress, notePosition, noteReadingTime, addR
 import { pushUrl, replaceUrl, canGoBack, rememberNavState } from "./nav";
 import { usePlayer } from "./player/store";
 import { BookMenuSheet } from "./BookMenuSheet";
+import { readingFetch } from "./library/readerCache";
 import { NotesAtSource } from "./NotesAtSource";
 import { requestNote } from "./notes";
 import { addToCart } from "./shop/cart";
@@ -1278,7 +1279,7 @@ function CcContents({ work, onOpenChapter, flashId, onConsumeFlash }: { work: st
   useEffect(() => {
     let live = true;
     setToc(null); setErr(false); ready.current = false;
-    fetch(api(`/books/${work}/toc`))
+    readingFetch(api(`/books/${work}/toc`))
       .then((r) => r.json())
       .then((d) => { if (live) { if (d?.divisions) { setToc(d as CcToc); setActiveDiv(d.divisions[0]?.id ?? ""); } else setErr(true); } })
       .catch(() => { if (live) setErr(true); });
@@ -1614,7 +1615,7 @@ function ChapterPage({ chapterBar, darkLibrary = false, Heading = "h1", splitRea
     const readUrl = hierarchical
       ? api(`/books/${work}/division/${chapter.id}/read`)
       : api(`/books/${work}/chapters/${chapter.number}/read`);
-    fetch(readUrl)
+    readingFetch(readUrl)
       .then((r) => r.json())
       .then((d) => { if (live) { setVerses(d.verses ?? []); setIntro(d.intro ?? null); } })
       .catch(() => { if (live) setVerses([]); });
@@ -2265,7 +2266,7 @@ function ProseChapterPage({ chapterBar, Heading = "h1", splitReader = false, cha
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
     recordRead({ work, ref: chapter.id, label: prLabel, href: prHref, kind: "prose" });
     setBlocks(null);
-    fetch(api(LIB ? `/books/${work}/division/${chapter.id}/read` : `/books/${work}/chapters/${encodeURIComponent(chapter.number)}/read`))
+    readingFetch(api(LIB ? `/books/${work}/division/${chapter.id}/read` : `/books/${work}/chapters/${encodeURIComponent(chapter.number)}/read`))
       .then((r) => r.json())
       .then((d) => {
         if (!live) return;
@@ -2460,7 +2461,7 @@ function VerseReader({ verseBar, semanticHeading = false, splitReader = false, n
   useEffect(() => {
     let live = true;
     setData(null); setError(false);
-    fetch(api(`/books/${work}/verses/${encodeURIComponent(refStr)}`))
+    readingFetch(api(`/books/${work}/verses/${encodeURIComponent(refStr)}`))
       .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
       .then((d) => {
         if (!live) return;
@@ -2980,7 +2981,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
 
   useEffect(() => {
     if (book.hierarchical) return; // иерархические книги (ЧЧ/ШБ) — оглавление через CcContents (/toc)
-    fetch(api(`/books/${book.work}/chapters`)).then((r) => r.json()).then((d) => setChapters(d.chapters ?? [])).catch(() => {});
+    readingFetch(api(`/books/${book.work}/chapters`)).then((r) => r.json()).then((d) => setChapters(d.chapters ?? [])).catch(() => {});
   }, [book.work, book.hierarchical]);
 
   // Для иерархических книг — плоский список id глав в порядке чтения (divisions.ordinal):
@@ -2993,7 +2994,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
     setHierWeights(null);
     setHierDivByCh(null);
     setFlatHierChapters(null);
-    fetch(api(`/books/${book.work}/toc`))
+    readingFetch(api(`/books/${book.work}/toc`))
       .then((r) => r.json())
       .then((d: { divisions?: { id: string; slug: string; number: string; title_ru: string; chapters?: { id: string; number?: string; title_ru?: string; verses?: number }[] }[] }) => {
         if (!live || !d?.divisions) return;
@@ -3047,7 +3048,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
       setOpenChapter(c ?? null);
       if (!c || !verse || c.prose) { settle(c ? chapterPath(book.work, at) : bookPath(book.work), null); return; }
       goal.current = "*";
-      fetch(api(`/books/${book.work}/division/${c.id}/read`)).then((r) => r.json())
+      readingFetch(api(`/books/${book.work}/division/${c.id}/read`)).then((r) => r.json())
         .then((d) => { const ref = verseIn((d.verses ?? []) as ChapterVerse[], verse); settle((ref && versePath(book.work, at, ref)) || chapterPath(book.work, at), ref); })
         .catch(() => settle(chapterPath(book.work, at), null));
       return;
@@ -3064,7 +3065,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
       const chapId = `${book.work}.${div}.${chapter}`;                 // "sb.9.8"
       setOpenChapter({ id: chapId, number: chapter ?? "", title_ru: "", title_en: "", source_url: "", verses: 0 });
       if (verse) {
-        fetch(api(`/books/${book.work}/division/${chapId}/read`))
+        readingFetch(api(`/books/${book.work}/division/${chapId}/read`))
           .then((r) => r.json())
           .then((rd) => {
             const vs = (rd.verses ?? []) as ChapterVerse[];
@@ -3073,7 +3074,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
           .catch(() => { setReaderRef(`${div}.${chapter}.${verse}`); })
           .finally(() => { navLock.current = false; });
       } else { setReaderRef(null); navLock.current = false; }
-      fetch(api(`/books/${book.work}/toc`))
+      readingFetch(api(`/books/${book.work}/toc`))
         .then((r) => r.json())
         .then((d: CcToc) => {
           const dv = (d?.divisions ?? []).find((x) => x.id.split(".").pop() === div || x.slug === div) ?? null;
@@ -3087,7 +3088,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
       ?? { id: `${book.work}.${chapter}`, number: chapter ?? "", title_ru: "", title_en: "", source_url: "", verses: 0 };
     setOpenChapter(ch);
     if (verse) {
-      fetch(api(`/books/${book.work}/chapters/${chapter}/read`))
+      readingFetch(api(`/books/${book.work}/chapters/${chapter}/read`))
         .then((r) => r.json())
         .then((d) => {
           const vs = (d.verses ?? []) as ChapterVerse[];
@@ -3306,7 +3307,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
     try {
       const entries = await Promise.all(
         chapters.map(async (c) => {
-          const r = await fetch(api(`/books/${book.work}/chapters/${c.number}/read`));
+          const r = await readingFetch(api(`/books/${book.work}/chapters/${c.number}/read`));
           const d = await r.json();
           return [c.number, (d.verses ?? []) as ChapterVerse[]] as const;
         }),
