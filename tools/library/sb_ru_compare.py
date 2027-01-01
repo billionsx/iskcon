@@ -22,6 +22,8 @@ class Plain(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True); self.parts=[]
     def handle_data(self, data): self.parts.append(data)
+    def handle_starttag(self, tag, attrs):
+        if tag == "br": self.parts.append("\n")
 
 def plain(s):
     p=Plain(); p.feed(s or ""); p.close()
@@ -67,6 +69,7 @@ def order(k): return tuple(map(int,REF.fullmatch(k).groups()[:3]))
 
 def span(k):
     m=REF.fullmatch(k)
+    if m[4] is not None and int(m[4]) <= int(m[3]): return -1
     return int(m[4] or m[3])-int(m[3])+1
 
 def compiled(v):
@@ -85,6 +88,66 @@ def base(v,edition):
             "translation":t[0].get("translation") or "",
             "purport":t[0].get("purport") or ""}
 
+def index_words(text):
+    s = text.lower().replace("ё", "е")
+    s = "".join(c for c in unicodedata.normalize("NFD", s.replace("й","\u0001")) if not unicodedata.combining(c)).replace("\u0001","й")
+    return {w for w in re.findall(r"[^\W_]+",s) if len(w)>1}
+
+
+def check_search(root, toc_order, chapters, rows, structural):
+    # Exactly the compiler's units: a group is one key, not its span of numbers.
+    # Chapter introductions/prose occupy their own @ key after that chapter.
+    units=[]; words_by_unit=[]
+    for k in toc_order:
+        for ref in chapters.get(k,[]):
+            v=rows[ref]
+            values=[v.get("translit") or "",v.get("translation") or "",plain(v.get("words"))]
+            values += [plain(b[1]) for b in [*v.get("blocks",[]),*(v.get("extra") or [])] if b[0]!="d"]
+            units.append(ref);words_by_unit.append(index_words("\n".join(values)))
+        p=root/"l"/(k+".json")
+        if not p.exists():
+            structural["search_section"].append(k); continue
+        ch=read(p)
+        bl=ch.get("intro") or ch.get("blocks") or []
+        if bl:
+            units.append("@"+k)
+            words_by_unit.append(index_words("\n".join(plain(b[1]) for b in bl if b[0]!="d")))
+    x=read(root/"x.json")
+    if x.get("units")!=units or len(units)!=len(set(units)):
+        structural["search_units"].append("x.json")
+    wanted=defaultdict(set)
+    for i,ws in enumerate(words_by_unit):
+        for w in ws: wanted[w].add(i)
+    starts=x.get("starts")
+    if not isinstance(starts,list) or any(not isinstance(w,str) for w in starts) or starts!=sorted(set(starts)):
+        structural["search_shards"].append("x.json"); return
+    if {p.stem for p in (root/"x").glob("*.json")} != {str(i) for i in range(len(starts))}:
+        structural["search_shards"].append("x/")
+    seen=set()
+    for i,start in enumerate(starts):
+        p=root/"x"/(str(i)+".json")
+        if not p.exists(): continue
+        shard=read(p)
+        if not isinstance(shard,dict) or not shard or min(shard)!=start:
+            structural["search_shards"].append("x/"+str(i)); continue
+        bad=False
+        for word,delta in shard.items():
+            if word in seen or (i+1<len(starts) and word>=starts[i+1]):
+                bad=True
+            seen.add(word)
+            if not isinstance(delta,list) or not delta or any(type(d) is not int or d<0 or (j>0 and d==0) for j,d in enumerate(delta)):
+                bad=True;continue
+            acc=0;actual=set()
+            for d in delta:
+                acc+=d
+                if acc>=len(units): bad=True
+                actual.add(acc)
+            if actual!=wanted.get(word,set()): bad=True
+        if bad: structural["search_postings"].append("x/"+str(i))
+    if seen!=set(wanted):
+        structural["search_vocabulary"].append("x.json")
+
+
 def compare(data,root,through=2,edition="sb-ru",expected=EXPECTED,no_script=NO_SCRIPT,per_chapter=BASE):
     if data["work"]!="sb": raise ValueError("work")
     selected=list(range(1,through+1))
@@ -92,6 +155,7 @@ def compare(data,root,through=2,edition="sb-ru",expected=EXPECTED,no_script=NO_S
     tables={"base":{},"compiled":{}}
     names={"base":{},"compiled":{}}
     rows={}; refs=defaultdict(list)
+    toc_order=[]; toc_counts={}
     counts={str(n):{s:Counter() for s in tables} for n in selected}
     def in_scope(k): return k.split(".")[0] in map(str,selected)
     def add(side,k,v):
@@ -123,6 +187,11 @@ def compare(data,root,through=2,edition="sb-ru",expected=EXPECTED,no_script=NO_S
     for g in groups:
         for c in [g]+g.get("chapters",[]):
             k=c["id"].removeprefix("sb.")
+            if c is not g:
+                if not re.fullmatch(r"[12]\.[a-z0-9_-]+", k) or not in_scope(k):
+                    errors["toc_key"].append("toc"); continue
+                toc_order.append(k)
+                if CH.fullmatch(k): toc_counts[k]=c.get("verses")
             if in_scope(k) and (CH.fullmatch(k) or k.isdigit()):
                 if k in names["compiled"]: errors["compiled_duplicate"].append(k)
                 names["compiled"][k]=c.get("title_ru") or ""
@@ -171,6 +240,9 @@ def compare(data,root,through=2,edition="sb-ru",expected=EXPECTED,no_script=NO_S
         if (v.get("prev"),v.get("next"))!=(seq[i-1] if i else None,seq[i+1] if i+1<len(seq) else None):
             errors["prev_next"].append(k)
         refs[k.rsplit(".",1)[0]].append(k)
+    for ch,count in toc_counts.items():
+        if type(count) is not int or not refs.get(ch) or count!=sum(span(k) for k in refs.get(ch,[])):
+            errors["toc_number_count"].append(ch)
     for ch,ks in refs.items():
         for prefix in ("l","c"):
             f=root/prefix/(ch+".json")
@@ -181,9 +253,7 @@ def compare(data,root,through=2,edition="sb-ru",expected=EXPECTED,no_script=NO_S
             for k,v in zip(ks,vs):
                 if v.get("translation")!=rows[k].get("translation") or (prefix=="c" and any(v.get(f)!=rows[k].get(f) for f in ("devanagari","translit","words","blocks","extra","tokens"))):
                     errors["chapter_content"].append(prefix+"/"+k)
-    units=read(root/"x.json").get("units",[])
-    if len(units)!=len(set(units)) or [k for k in units if not k.startswith("@")]!=seq:
-        errors["search_order"].append("x")
+    check_search(root,toc_order,refs,rows,errors)
     controls={}
     for k in sorted(CONTROL&rows.keys()):
         v=rows[k]
@@ -207,5 +277,6 @@ def main():
     return int(bool(r["structural"] or r["differences_without_spaces"]))
 
 if __name__=="__main__": sys.exit(main())
+
 
 
