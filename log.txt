@@ -1,0 +1,4 @@
+
+── /ru/lineage 1440: движок закрылся (page.evaluate: Target crashed ), меряю ещё раз
+
+══ /ru/lineage 1440 НЕ ОТКРЫЛАСЬ: page.evaluate: Target crashed 
