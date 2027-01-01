@@ -4074,7 +4074,7 @@ export default {
         /* Шрифт стихов первому экрану презентации не нужен: его ранняя загрузка (84 КБ) шла впереди стилей меню. Понадобится — браузер возьмёт его сам. */
         .on('link[rel="preload"][as="font"]', { element(el: Element) { if (top) el.remove(); } })
         /* Файл меню (4 КБ) просится первым из скриптов, раньше основного кода; остальной ранний код первому экрану не нужен и уступает стилям и снимку. */
-        .on('head script[type="module"][src]', { element(el: Element) { if (top) el.before(menuFirst(files), { html: true }); } })
+        .on('head script[type="module"][src]', { element(el: Element) { if (top) el.before(menuFirst(files, here), { html: true }); } })
         .on('head link[rel="modulepreload"]', { element(el: Element) { if (top && !el.getAttribute("fetchpriority")) el.setAttribute("fetchpriority", "low"); } })
         .on("html", { element(el: Element) { if (og.lang) el.setAttribute("lang", og.lang); if (top) el.setAttribute("class", "first"); } })
         .on("title", new TitleRewriter(og.title))
