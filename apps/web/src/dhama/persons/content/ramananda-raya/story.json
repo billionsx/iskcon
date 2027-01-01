@@ -132,7 +132,124 @@
      "cite": "m277",
      "wide": true
     }
-   ]
+   ],
+   "facts": [
+    {
+     "label": {
+      "en": "Day of appearance",
+      "ru": "День явления"
+     },
+     "text": {
+      "en": "The scriptures and the Vaiṣṇava calendar name neither the day nor the year of his appearance.",
+      "ru": "Писания и вайшнавский календарь не называют ни дня, ни года его явления."
+     }
+    },
+    {
+     "label": {
+      "en": "Place of appearance",
+      "ru": "Место явления"
+     },
+     "text": {
+      "en": "Bentapur in the district of Purī, Orissa: so says the tradition recorded by Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda.",
+      "ru": "Бентапур в округе Пури, штат Орисса: так говорит предание, которое приводит Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада."
+     },
+     "src": {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda · Rai Ramananda · Chapter 1",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада · «Рай Рамананда» · глава 1"
+     }
+    },
+    {
+     "label": {
+      "en": "Family",
+      "ru": "Семья"
+     },
+     "text": {
+      "en": "The eldest of the five sons of Śrīla Bhavānanda Rāya.",
+      "ru": "Старший из пяти сыновей Шрилы Бхавананды Рая."
+     },
+     "cite": "m10_50"
+    },
+    {
+     "label": {
+      "en": "Service",
+      "ru": "Служба"
+     },
+     "text": {
+      "en": "Governor of King Pratāparudra in Vidyānagara on the Godāvarī. He left the service and settled in Jagannātha Purī beside Gaurāṅga Mahāprabhu.",
+      "ru": "Наместник царя Пратапарудры в Видьянагаре на Годавари. Оставил службу и поселился в Джаганнатха Пури рядом с Гаурангой Махапрабху."
+     },
+     "cite": "m12_39"
+    },
+    {
+     "label": {
+      "en": "Years of life",
+      "ru": "Годы жизни"
+     },
+     "text": {
+      "en": "From the eighth decade of the fifteenth century to the fourth decade of the sixteenth, as Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda reckons. The scriptures give no exact years.",
+      "ru": "С восьмого десятилетия XV века по четвёртое десятилетие XVI века, по оценке Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады. Точных лет писания не называют."
+     },
+     "src": {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda · Rai Ramananda · Chapter 1",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада · «Рай Рамананда» · глава 1"
+     }
+    },
+    {
+     "label": {
+      "en": "Day of disappearance",
+      "ru": "День ухода"
+     },
+     "day": true,
+     "text": {
+      "en": "Kṛṣṇa Pañcamī, the fifth day of the dark fortnight.",
+      "ru": "Кришна Панчами, пятый день тёмной половины месяца."
+     },
+     "src": {
+      "en": "The Vaiṣṇava calendar of the GBC · computed for Māyāpur",
+      "ru": "Вайшнавский календарь Руководящего совета ИСККОН · расчёт для Маяпура"
+     }
+    },
+    {
+     "label": {
+      "en": "Place of disappearance, who was near",
+      "ru": "Место ухода, кто был рядом"
+     },
+     "text": {
+      "en": "The scriptures do not say where and how he left this world or who was near. After leaving the service he lived in the Jagannātha-vallabha garden in Jagannātha Purī.",
+      "ru": "Писания не говорят, где и как он ушёл и кто был рядом. Оставив службу, он жил в саду Джаганнатха-валлабха в Джаганнатха Пури."
+     },
+     "src": {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda · Rai Ramananda · Chapter 1",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада · «Рай Рамананда» · глава 1"
+     }
+    },
+    {
+     "label": {
+      "en": "Samādhi",
+      "ru": "Самадхи"
+     },
+     "text": {
+      "en": "The sources name no samādhi of Śrīla Rāmānanda Rāya.",
+      "ru": "Источники не называют самадхи Шрилы Рамананды Рая."
+     }
+    },
+    {
+     "label": {
+      "en": "Disciples and followers",
+      "ru": "Ученики и последователи"
+     },
+     "text": {
+      "en": "The scriptures name no disciples initiated by him. At the word of Gaurāṅga Mahāprabhu, Śrīla Pradyumna Miśra heard about Kṛṣṇa from him.",
+      "ru": "Писания не называют учеников, которым он дал посвящение. По слову Гауранги Махапрабху от него слушал о Кришне Шрила Прадьюмна Мишра."
+     },
+     "cite": "a5_8"
+    }
+   ],
+   "event": "Sri Ramananda Raya -- Disappearance",
+   "dayLabel": {
+    "en": "In {y}",
+    "ru": "В {y} году"
+   }
   }
  },
  {
@@ -1354,7 +1471,11 @@
       "en": "Śrīla Prabhupāda presented the conversation in Teachings of Lord Caitanya, first published in 1968, and translated Śrī Caitanya-caritāmṛta with his purports; its Madhya-līlā came out in 1975.",
       "ru": "Шрила Прабхупада изложил беседу в книге «Учение Шри Чайтаньи», впервые изданной в 1968 году, и перевёл «Шри Чайтанья-чаритамриту» со своими комментариями; её Мадхья-лила вышла в 1975 году."
      },
-     "cite": "a134st"
+     "cite": "a134st",
+     "editions": [
+      "ed-tlc",
+      "ed-cc"
+     ]
     },
     {
      "label": {
@@ -1370,7 +1491,147 @@
    "tab": {
     "en": "In our days",
     "ru": "В наши дни"
-   }
+   },
+   "edLabel": {
+    "en": "About the edition",
+    "ru": "Об издании"
+   },
+   "editions": [
+    {
+     "id": "ed-tlc",
+     "kick": {
+      "en": "First edition, 1968",
+      "ru": "Первое издание, 1968 год"
+     },
+     "title": {
+      "en": "Teachings of Lord Caitanya",
+      "ru": "«Учение Шри Чайтаньи»"
+     },
+     "rows": [
+      [
+       {
+        "en": "Title on the book",
+        "ru": "Название на книге"
+       },
+       {
+        "en": "Teachings of Lord Chaitanya",
+        "ru": "Teachings of Lord Chaitanya"
+       }
+      ],
+      [
+       {
+        "en": "Publisher",
+        "ru": "Издатель"
+       },
+       {
+        "en": "International Society for Krishna Consciousness, New York",
+        "ru": "Международное общество сознания Кришны, Нью-Йорк"
+       }
+      ],
+      [
+       {
+        "en": "Printed by",
+        "ru": "Печать"
+       },
+       {
+        "en": "Dai Nippon Printing Co., Ltd., Tokyo, Japan",
+        "ru": "Dai Nippon Printing Co., Ltd., Токио, Япония"
+       }
+      ],
+      [
+       {
+        "en": "Pages",
+        "ru": "Страниц"
+       },
+       {
+        "en": "xxxix and 292, with illustrations",
+        "ru": "xxxix и 292, с иллюстрациями"
+       }
+      ],
+      [
+       {
+        "en": "Height",
+        "ru": "Высота книги"
+       },
+       {
+        "en": "25 cm",
+        "ru": "25 см"
+       }
+      ]
+     ],
+     "src": {
+      "en": "Sources: the Library of Congress catalogue, record 68-29320; the imprint of the first edition. The print run and the binding are not stated there.",
+      "ru": "Источники: каталог Библиотеки Конгресса США, запись 68-29320; выходные данные первого издания. Тираж и переплёт там не указаны."
+     }
+    },
+    {
+     "id": "ed-cc",
+     "kick": {
+      "en": "First edition, 1975",
+      "ru": "Первое издание, 1975 год"
+     },
+     "title": {
+      "en": "Śrī Caitanya-caritāmṛta, Madhya-līlā",
+      "ru": "«Шри Чайтанья-чаритамрита», Мадхья-лила"
+     },
+     "rows": [
+      [
+       {
+        "en": "Publisher",
+        "ru": "Издатель"
+       },
+       {
+        "en": "The Bhaktivedanta Book Trust: New York, Los Angeles, London, Bombay",
+        "ru": "«Бхактиведанта Бук Траст»: Нью-Йорк, Лос-Анджелес, Лондон, Бомбей"
+       }
+      ],
+      [
+       {
+        "en": "Volumes",
+        "ru": "Томов"
+       },
+       {
+        "en": "9 volumes of Madhya-līlā; 17 in the whole book",
+        "ru": "9 томов Мадхья-лилы; во всей книге 17"
+       }
+      ],
+      [
+       {
+        "en": "The conversation",
+        "ru": "Беседа"
+       },
+       {
+        "en": "Volume Three, chapter 8",
+        "ru": "Том третий, глава 8"
+       }
+      ],
+      [
+       {
+        "en": "Print run",
+        "ru": "Тираж"
+       },
+       {
+        "en": "20,000 copies of a volume, as printed in volumes 4 to 9",
+        "ru": "20 000 экземпляров тома, как указано в томах с 4 по 9"
+       }
+      ],
+      [
+       {
+        "en": "Printed in",
+        "ru": "Отпечатано"
+       },
+       {
+        "en": "The United States of America",
+        "ru": "В Соединённых Штатах Америки"
+       }
+      ]
+     ],
+     "src": {
+      "en": "Source: the imprint pages of the first edition. The printer, the page counts and the binding are not stated there.",
+      "ru": "Источник: выходные данные первого издания. Типография, число страниц и переплёт там не указаны."
+     }
+    }
+   ]
   }
  },
  {
@@ -1539,8 +1800,8 @@
       "ru": "Шрила Рамананда Рай"
      },
      {
-      "en": "Śrīla Gopīnātha Paṭṭanāyaka",
-      "ru": "Шрила Гопинатха Паттанаяка"
+      "en": "Śrīla Paṭṭanāyaka Gopīnātha",
+      "ru": "Шрила Паттанаяка Гопинатха"
      },
      {
       "en": "Śrīla Kalānidhi",
@@ -1551,8 +1812,8 @@
       "ru": "Шрила Судханидхи"
      },
      {
-      "en": "Śrīla Vāṇīnātha Nāyaka",
-      "ru": "Шрила Ванинатха Наяка"
+      "en": "Śrīla Nāyaka Vāṇīnātha",
+      "ru": "Шрила Наяка Ванинатха"
      }
     ],
     "cite": "a132",
