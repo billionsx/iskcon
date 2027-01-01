@@ -443,7 +443,7 @@ a.pl-nm { color: inherit; text-decoration: underline; text-decoration-color: var
 .pl-shelf .pl-ref { margin-top: 10px; }
 
 /* места: имя места открывает окно с картами и связями */
-button.pl-nm { font: inherit; color: inherit; padding: 0; text-align: inherit; text-decoration: underline; text-decoration-style: dotted; text-decoration-color: var(--gold); text-underline-offset: 3px; cursor: pointer; }
+a.pl-place { text-decoration-style: dotted; cursor: pointer; }
 .pl-sheet { position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; margin: 0; padding: 28px var(--side) calc(28px + env(safe-area-inset-bottom)); border: 0; border-radius: 28px 28px 0 0; background: var(--ground-2); color: var(--ink); text-align: left; max-height: 86svh; overflow-y: auto; }
 .pl-sheet[open] { animation: pl-sheet-in .45s var(--soft) both; }
 .pl-sheet::backdrop { background: rgba(0, 0, 0, .6); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
