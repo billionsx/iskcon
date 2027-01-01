@@ -1,7 +1,7 @@
 /* Страница учеников: годы, места, поиск и карточка. Разметку списка даёт view.ts, данные приходят одним файлом. */
 (() => {
   const $ = (s) => document.querySelector(s), body = document.body, list = $("#list"), q = $("#q"), hits = $("#hits"), rail = $("#rail"), who = $("#who"), stage = $("#years"), calm = matchMedia("(prefers-reduced-motion: reduce)");
-  let D = null, V = null, keys = null, mode = "y", now = "1966", selected = 0, shown = 60, found = [];
+  let D = null, V = null, search = null, mode = "y", now = "1966", selected = 0, shown = 60, found = [];
   const ready = fetch(body.dataset.list).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => { D = d; V = makeView(D); return d; });
   ready.catch(() => { /* без связи остаётся первый год, он уже в странице */ });
 
@@ -23,7 +23,7 @@
     document.querySelectorAll("#step-filter input").forEach(x=>{x.checked=+x.value===selected;});
   };
   const show = async (m,v,go,quiet,n=selected) => { await ready;
-    const change=n!==selected; if(change){selected=n;V=makeView(D,n);keys=null;}
+    const change=n!==selected; if(change){selected=n;V=makeView(D,n);search=null;}
     if(m==="p"&&!V.byPlace.has(+v)||m==="y"&&!V.byYear.has(v)){m="y";v=V.DEFAULT;if(quiet)try{history.replaceState(history.state,"",urlOf(n,m,v));}catch(e){}}
     if(!quiet&&(change||m!==mode||v!==now))step({},urlOf(n,m,v));
     mode=m;now=v;if(change)renderControls();facet(m);list.innerHTML=m==="y"?V.year(v):V.place(+v);mark();
@@ -49,11 +49,7 @@
   new IntersectionObserver((es) => { seen.bars = es[es.length - 1].isIntersecting; strip(); }).observe($("#pick"));
 
   /* ── поиск ── */
-  const prepare = () => { if (!keys) keys = D.p.map((p,i) => { const x = p[4], a=V.data[i]; return [fold(p[0]), fold([p[0], p[5], x.s3 ? x.s3[2] + " " + x.s3[3] : ""].join(" ")), a ? fold((a.at < 0 ? "" : D.at[a.at] + " " + D.at2[a.at])) + " " + a.order.slice(0,4) : ""]; }); };
-  const EMPTY = new Set(["das", "dasa", "dasi", "devi", "dasidevi", "prabu", "prabhu", "mataji", "maharaj", "maharaja", "दास", "दासी", "देवी", "प्रभु", "महाराज", "দাস", "দাসী", "দেবী", "প্রভু", "মহারাজ"].map(fold));
-  const find = (text) => { prepare(); let t = text.trim().split(/[\s,.]+/).map(fold).filter(Boolean); const m = t.filter((x) => !EMPTY.has(x)); if (m.length) t = m; if (!t.length) return [];
-    const out = []; keys.forEach(([a, b, c], i) => { if(!V.data[i])return; let s = 0; for (const x of t) { const k = a.startsWith(x) ? 0 : (" " + b).includes(" " + x) ? 1 : b.includes(x) ? 3 : (" " + c).includes(" " + x) ? 2 : -1; if (k < 0) return; s += k; } if (a === t.join(" ")) s -= 1; out.push([s, i]); });
-    return out.sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[1]); };
+  const find = text => (search ??= makeSearch(D, V))(text);
   const draw = () => { hits.innerHTML = `<p class="sum" role="status">${found.length ? `${D.w.found} ${V.num(found.length)}` : D.w.none}</p>${found.length ? `<ul>${found.slice(0, shown).map(V.hit).join("")}</ul>` : ""}${found.length > shown ? `<p class="go-on"><button type="button" class="pill" id="more">${D.w.more}</button></p>` : ""}`; };
   const ask = async () => { const v = q.value; await ready; if (v !== q.value) return; const on = !!v.trim(); body.classList.toggle("asking", on); hits.hidden = !on; $("#clear").hidden = !on; strip(); if (!on) { hits.innerHTML = ""; return; } shown = 60; found = find(v); draw(); };
   q.addEventListener("input", ask); $("#ask").addEventListener("submit", (e) => { e.preventDefault(); q.blur(); });

@@ -112,3 +112,47 @@ export function fold(s) {
   return s.toLowerCase().normalize("NFC").replace(/[а-яё]/g, (c) => C[c]).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’'`-]/g, "")
     .replace(/dj/g, "j").replace(/sh/g, "s").replace(/ch/g, "c").replace(/w/g, "v").replace(/x/g, "ks").replace(/ee/g, "i").replace(/oo/g, "u").replace(/jn|gy|gj/g, "gi").replace(/f/g, "p").replace(/([bcdgjkpt])h/g, "$1").replace(/ri/g, "r").replace(/y/g, "i").replace(/ii+/g, "i").replace(/([a-z])\1+/g, "$1").replace(/m(?=[kgcjtdsh])/g, "n");
 }
+
+
+/** Поиск по отдельным известным именам. p[5] остаётся прежней строкой для старого JS,
+ * p[6] — граница второго варианта (0: только один). Старый JSON без границы
+ * принимается: не склеиваем два неизвестных варианта в одно новое имя.
+ * Точные совпадения идут раньше прежнего частичного поиска; разные ID не объединяем.
+ */
+export function makeSearch(D, V) {
+  const EMPTY = new Set(["das", "dasa", "dasi", "devi", "dasidevi", "prabu", "prabhu", "mataji", "maharaj", "maharaja", "दास", "दासी", "देवी", "प्रभु", "महाराज", "দাস", "দাসী", "দেবী", "প্রভু", "মহারাজ"].map(fold));
+  const dash = text => text.replace(/[\p{Pd}\u2212]/gu, "-");
+  const compact = text => fold(dash(text).replace(/[\s,.-]+/g, ""));
+  const tokens = text => { let t = text.trim().split(/[\s,.]+/).map(fold).filter(Boolean), m = t.filter(x => !EMPTY.has(x)); return m.length ? m : t; };
+  const exact = new Map(), keys = D.p.map((p, i) => {
+    const x = p[4], a = V.data[i], legacy = typeof p[5] === "string" ? p[5] : "", boundary = p[6];
+    if (a) {
+      const variants = [p[0], x.s3?.[2], x.s3?.[3]];
+      if (boundary === 0 || boundary === undefined && !/\s/.test(legacy)) variants.push(legacy);
+      else if (Number.isInteger(boundary) && boundary > 0 && boundary < legacy.length && legacy[boundary] === " ")
+        variants.push(legacy.slice(0, boundary), legacy.slice(boundary + 1));
+      for (const k of new Set(variants.filter(Boolean).map(compact).filter(Boolean)))
+        (exact.get(k) || exact.set(k, []).get(k)).push(i);
+    }
+    return [fold(p[0]), fold([p[0], legacy, x.s3 ? x.s3[2] + " " + x.s3[3] : ""].join(" ")), a ? fold((a.at < 0 ? "" : D.at[a.at] + " " + D.at2[a.at])) + " " + a.order.slice(0, 4) : ""];
+  });
+  const partial = text => {
+    const t = tokens(text); if (!t.length) return [];
+    const out = [];
+    for (const i of V.ids) {
+      const [a, b, c] = keys[i]; let s = 0, match = true;
+      for (const x of t) {
+        const k = a.startsWith(x) ? 0 : (" " + b).includes(" " + x) ? 1 : b.includes(x) ? 3 : (" " + c).includes(" " + x) ? 2 : -1;
+        if (k < 0) { match = false; break; } s += k;
+      }
+      if (match) out.push([s - (a === t.join(" ") ? 1 : 0), i]);
+    }
+    return out.sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[1]);
+  };
+  return text => {
+    const parts = text.trim().split(/[\s,.]+/), years = parts.filter(x => /^19\d{2}$/.test(x)), name = compact(parts.filter(x => !/^19\d{2}$/.test(x)).join(" "));
+    const hits = years.length <= 1 && name ? (exact.get(name) || []).filter(i => !years.length || V.data[i].order.slice(0, 4) === years[0]) : [];
+    const normalized = dash(text);
+    return [...new Set([...hits, ...partial(normalized), ...(normalized === text ? [] : partial(text))])];
+  };
+}
