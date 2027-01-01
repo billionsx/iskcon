@@ -12,7 +12,7 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 function authorWords(text: string, l: Lang): string {
   if (l !== "ru" && l !== "en") return esc(text);
   const tokens = text.match(/\S+|\s+/gu) ?? [];
-  const small = (s: string) => l === "ru" && /^[«“(\[]*(?:[А-Яа-яЁё]|на|по|из|от|до|за|не|для|при|над|под|без)$/iu.test(s);
+  const small = (s: string) => l === "ru" && /^[«“(\[]*(?:[А-Яа-яЁё]|на|по|из|от|до|за|не|для|при|над|под|без|Е\.[СМ]\.)$/iu.test(s);
   const hyphenated = (s: string) => /[\p{L}\p{M}\d][-\u2011][\p{L}\p{M}\d]/u.test(s) && s.length <= 22;
   const keep = (s: string) => `<span class="dasa-word-unit">${esc(s)}</span>`;
   let out = "";
@@ -61,7 +61,7 @@ export function authorPage(l: Lang, css: string, js: string) {
     const when = new Date(day+"T00:00:00Z").toLocaleDateString(l,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
     return `<li><a href="${channel}/${post}"><time class="t-card" datetime="${day}">${when}</time><strong class="t-sub">${words(x.text)}</strong><span aria-hidden="true">↗</span></a></li>`;
   }).join("");
-  const books = data.books.map(x => `<li id="book-${x.id}"><time class="t-card">${x.id}</time><h3 class="t-title2">${link(x.id === 2011 ? at(l,"gauranga-book") : channel + "/759", txt(x.text))}</h3>${x.id===2014 ? "<p>"+words(data.heart)+"</p>" : ""}</li>`).join("");
+  const books = data.books.map(x => `<li id="book-${x.id}"><time class="t-card">${x.id}</time><h3 class="t-title2">${link(x.id === 2011 ? at(l,"gauranga-book") : channel + "/759", l === "ru" ? `<span>${words(x.text)}</span>` : txt(x.text))}</h3>${x.id===2014 ? "<p>"+words(data.heart)+"</p>" : ""}</li>`).join("");
   return `<!doctype html><html lang="${l}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${name} · Mahābhāva Dhāma</title><meta name="description" content="${desc}"><meta name="robots" content="noindex, nofollow, noarchive">
