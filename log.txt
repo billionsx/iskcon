@@ -1,0 +1,8 @@
+  окно place-puri: 121…664 из 664
+  окно ed-tlc: 93…664 из 664
+
+══ /ramananda-ray 390 · экранов 73.8 · находок 2 · 83 с
+  знак в начале строки: 1
+    b-pl-read > P ×1 | The King and Rāmānanda Rāya returned / together to Jagannātha‑kṣetra [Purī / ], and Śrī Rāmānanda Rāya met / Ś
+  снимок мягкий: 1
+    /media/persona/ramananda-raya/hero-640.webp ×1 | pl-hero-pic > IMG 0.65
