@@ -49,6 +49,28 @@ export function lead(s: string, max = 160): string {
   const cut = x.slice(0, max), stop = Math.max(...[". ", "! ", "? ", "» "].map((y) => cut.lastIndexOf(y))); if (stop > 70) return cut.slice(0, stop + 1).trim();
   return cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:—–-]+$/, "") + "…";
 }
+/** Сниппет главы или стиха. Не применяем к карточкам книг и трудов:
+ * там другие пределы и правила выбора фрагмента. */
+function passageDescription(s: string): string {
+  const text = bare(s);
+  if (text.length <= 160) return text;
+  // Сохраняем целые слова и место для многоточия и закрывающих кавычек.
+  const stack: string[] = [];
+  const pairs: Record<string, string> = { "«": "»", "“": "”", "„": "“", '"': '"', "(": ")", "[": "]" };
+  let sentence = "", fragment = "";
+  for (let i = 0; i < 160; i++) {
+    const c = text[i];
+    if (stack.at(-1) === c) stack.pop();
+    else if (pairs[c]) stack.push(pairs[c]);
+    if (text[i + 1] !== " ") continue;
+    const prefix = text.slice(0, i + 1);
+    if (!stack.length && prefix.length >= 120 && /[.!?…][»”"]?$/.test(prefix)) sentence = prefix;
+    const cut = (!stack.length && /[.!?…]$/.test(prefix) ? prefix : prefix.replace(/[.,;:—–-]+$/, "") + "…") + [...stack].reverse().join("");
+    if (cut.length <= 160) fragment = cut;
+  }
+  return sentence || fragment;
+}
+
 const blocks = (list: Block[] | undefined) => (list ?? []).filter(([k]) => k !== "n" && k !== "g").map(([k, h]) => (k === "h" ? `<h3>${h}</h3>` : k === "v" || k === "s" ? `<blockquote><p>${h}</p></blockquote>` : k === "d" ? `<p lang="sa">${h}</p>` : `<p>${h}</p>`)).join("");
 const lines = (s: string) => esc(s).replace(/\n/g, "<br>");
 const href = (p: string) => p.split("/").map(encodeURIComponent).join("/");
@@ -124,9 +146,10 @@ export async function fillLibrary(path: string, origin: string, store: Store): P
     const body = ch.verses ? `${blocks(ch.intro)}${ch.verses.map((v) => `<h2>${link(`${here}/${seg(v.ref)}`, v.label)}</h2>${v.translation ? `<p>${esc(bare(v.translation))}</p>` : ""}`).join("")}` : blocks(ch.blocks);
     const intro = (ch.verses ? ch.intro ?? [] : ch.blocks ?? []).filter(([k]) => k === "p").map(([, h]) => h).join(" ");
     const heading = [kick || (chapter === head ? "" : chapter), head].filter(Boolean).join(": ");
-    const description = ch.verses?.length
-      ? lead([`${scope}, ${heading}`, intro || ch.verses[0]?.translation].filter(Boolean).join(". "))
-      : lead(intro) || `${title}. ${head}`;
+    // Прозаические главы могут открываться одним и тем же абзацем.
+    // Их отличают название книги, часть и место в оглавлении, как у глав со стихами.
+    const label = !ch.verses?.length && kick && chapter !== head && !kick.includes(chapter) ? chapter + ": " + heading : heading;
+    const description = passageDescription([`${scope}, ${label}`, intro || ch.verses?.[0]?.translation].filter(Boolean).join(". "));
     return { title: `${head}. ${[title, kick].filter(Boolean).join(", ")}`, description, files: [...files, `${folder}l/${encodeURIComponent(cid(c))}.json`], ld: { "@context": "https://schema.org", ...ldCh }, hint: { way: [...way, [head, same]], twins: await twins() }, html: `<h1>${esc(head)}</h1><p>${esc([title, kick].filter(Boolean).join(", "))}. ${esc(who)}</p>${body}${nav(by(list[i - 1]), by(list[i + 1]))}` };
   }
   const k = ch.verses?.findIndex((v) => seg(v.ref) === num) ?? -1, row = ch.verses?.[k]; if (!row) return { none: true };
@@ -151,7 +174,7 @@ export async function fillLibrary(path: string, origin: string, store: Store): P
     ? nav(near(ch.verses![k - 1]), near(ch.verses![k + 1]))
     : `<nav>${(await Promise.all([neighbor(-1), neighbor(1)])).join("")}<p>${link(home, title)}</p></nav>`;
   return {
-    title: `${spot}. ${head}`, description: lead(`${scope} ${chapter}.${num}: ${v.translation || head}`), files: [...files, `${folder}v/${encodeURIComponent(row.ref)}.json`],
+    title: `${spot}. ${head}`, description: passageDescription(`${scope} ${chapter}.${num}: ${v.translation || head}`), files: [...files, `${folder}v/${encodeURIComponent(row.ref)}.json`],
     ld: { "@context": "https://schema.org", "@type": "CreativeWork", name: spot, url: abs(`${here}/${num}`), inLanguage: own.in ?? l, ...(v.translation ? { abstract: bare(v.translation) } : {}), isPartOf: ldCh },
     hint: { way: [...way, [head, same], [v.label, `${same}/${num}`]], twins: await twins(num) },
     html: `<h1>${esc(spot)}</h1><p>${link(here, head)}. ${esc(who)}</p>${v.devanagari ? `<p lang="sa">${lines(v.devanagari)}</p>` : ""}${v.translit ? `<p lang="sa-Latn">${lines(v.translit)}</p>` : ""}${v.words ? `<p>${v.words}</p>` : ""}${v.translation ? `<p><strong>${esc(bare(v.translation))}</strong></p>` : ""}${blocks(v.blocks)}${navigation}`,
