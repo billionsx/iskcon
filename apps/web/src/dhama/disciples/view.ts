@@ -87,6 +87,7 @@ export function makeView(D, selected = 0) {
   };
   const line = (p, i) => { const a=data[i] || initiation(p,selected||1); return a ? [summary(a),where(a)+(a.q?", "+W.unsure:""),selected>1 && a.kind==="l"?W.byLetter:""].filter(x=>x&&!x.startsWith(",")).join(" · ") : ""; };
   const hit = i => `<li><button type="button" data-i="${i}"><b>${esc(full(D.p[i]))}</b><span>${esc(line(D.p[i],i))}</span></button></li>`;
+  const contextPerson = (s) => { const pattern = L==="ru"? /Шрил(?:а|ы|е|у|ой) Прабхупад(?:а|ы|е|у|ой)(?![-‑])/u : L==="hi"? /श्रील प्रभुपाद(?![-‑])/u : L==="bn"? /শ্রীল প্রভুপাদ(?![-‑])/u : /Śrīla Prabhupāda(?![-‑])/u; const title = {en:"Śrīla Prabhupāda",ru:"Шрила Прабхупада",hi:"श्रील प्रभुपाद",bn:"শ্রীল প্রভুপাদ"}[L];return pattern.test(s)? '<a class="context-person" href="'+(L==="en"?"":"/"+L)+'/srila-prabhupada">'+title+'</a>':"";};
   const card = i => {
     const p=D.p[i], rows=[], sources=new Map();
     const steps=[1,2,3].map(n=>{ const a=initiation(p,n); if(!a)return "";
@@ -99,7 +100,7 @@ export function makeView(D, selected = 0) {
     }).join("");
     for(const fact of D.profiles?.[i]||[]){rows.push([fact.label, fact.date?say(fact.date)+" · "+fact.value:fact.value]);sources.set(fact.url,fact.source);}
     const refs=[...sources].map(([url,title])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)}</a>`).join("");
-    return `<h2 id="who-name">${esc(p[0])}${p[1]?` <i>${END[p[1]].replace(" ",nb)}</i>`:""}</h2><section aria-labelledby="init-title"><h3 id="init-title">${esc(W.initiations)}</h3><dl class="steps">${steps}</dl></section>${rows.length?`<dl>${rows.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`:""}${refs}`;
+    return `<h2 id="who-name">${esc(p[0])}${p[1]?` <i>${END[p[1]].replace(" ",nb)}</i>`:""}</h2><section aria-labelledby="init-title"><h3 id="init-title">${esc(W.initiations)}</h3><dl class="steps">${steps}</dl></section>${rows.length?`<dl>${rows.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}${contextPerson(b)}</dd></div>`).join("")}</dl>`:""}${refs}`;
   };
   return {year,place,hit,card,num,many,full,line,YEARS,DEFAULT,ids,data,byYear,byPlace,controls,placeName};
 }
