@@ -11,9 +11,9 @@ export function profiles1973to1975(): Profile[] {
   const nir = gbc("nirajnana-swami","Nirañjana Swami","Ниранджана Свами","निरञ्जन स्वामी","নিরঞ্জন স্বামী");
   const gopi: Source = { ...news("sanskrit-scholar-gopiparanadhana-dasa-passes-away"), title: words("ISKCON News · Remembering Gopīparāṇadhana", "ISKCON News · Памяти Гопипранадханы", "इस्कॉन न्यूज़ · गोपीप्राणधन की स्मृति", "ইসকন নিউজ · গোপীপ্রাণধনের স্মরণে") };
   return [
-    ["Nirañjana", "1974-05", [["service", nir, words("He served as president of the Boston temple from 1979 to 1983 and helped develop ISKCON communities in Eastern Europe.", "В 1979–1983 годах он служил президентом бостонского храма и участвовал в развитии общин ИСККОН в Восточной Европе.", "1979 से 1983 तक उन्होंने बोस्टन मन्दिर के अध्यक्ष के रूप में सेवा की और पूर्वी यूरोप में इस्कॉन के केन्द्रों के विकास में सहयोग दिया।", "১৯৭৯ থেকে ১৯৮৩ সাল পর্যন্ত তিনি বোস্টন মন্দিরের অধ্যক্ষ হিসেবে সেবা করেন এবং পূর্ব ইউরোপে ইসকনের কেন্দ্রগুলির উন্নয়নে সাহায্য করেন।")]]],
+    ["Nirañjana", "1974-05", [["service", nir, words("He served as president of the Boston temple from 1979 to 1983 and helped develop ISKCON communities in Eastern Europe.", "В 1979–1983 годах он служил президентом бостонского храма и участвовал в развитии общин ИСККОН в Восточной Европе.", "1979 से 1983 तक उन्होंने बोस्टन मन्दिर के अध्यक्ष के रूप में सेवा की और पूर्वी यूरोप में इस्कॉन के केन्द्रों के विकास में सहयोग दिया।", "1979 থেকে 1983 সাল পর্যন্ত তিনি বোস্টন মন্দিরের অধ্যক্ষ হিসেবে সেবা করেন এবং পূর্ব ইউরোপে ইসকনের কেন্দ্রগুলির উন্নয়নে সাহায্য করেন।")]]],
     ["Gopīparāṇadhana", "1973-08", [
-      ["birth", gopi, words("1950 · New York, USA", "1950 год · Нью-Йорк, США", "1950 · न्यूयॉर्क, अमेरिका", "১৯৫০ · নিউ ইয়র্ক, যুক্তরাষ্ট্র")],
+      ["birth", gopi, words("1950 · New York, USA", "1950 год · Нью-Йорк, США", "1950 · न्यूयॉर्क, अमेरिका", "1950 · নিউ ইয়র্ক, যুক্তরাষ্ট্র")],
       ["departure", gopi, words("Govardhana, India", "Говардхан, Индия", "गोवर्धन, भारत", "গোবর্ধন, ভারত"), "2011-09-15"],
       ["service", gopi, words("He helped complete the translation and editing of Śrīmad-Bhāgavatam and trained Sanskrit translators at the Śrīmad-Bhāgavata Vidyāpīṭham.", "Он участвовал в завершении перевода и редактирования «Шримад-Бхагаватам» и обучал переводчиков с санскрита в Шримад-Бхагавата Видьяпитхаме.", "उन्होंने श्रीमद्भागवतम् का अनुवाद और सम्पादन पूरा करने में सहयोग दिया और श्रीमद्भागवत विद्यापीठ में संस्कृत अनुवादकों को प्रशिक्षण दिया।", "তিনি শ্রীমদ্ভাগবতমের অনুবাদ ও সম্পাদনা সম্পূর্ণ করতে সাহায্য করেন এবং শ্রীমদ্ভাগবত বিদ্যাপীঠে সংস্কৃত অনুবাদকদের প্রশিক্ষণ দেন।")],
     ]],
@@ -25,16 +25,16 @@ export function profiles1973to1975(): Profile[] {
     ]],
 
     ["Rādhānātha", "1973-02", [
-      ["birth", {title:words("Rādhānātha Swami: biography", "Радханатх Свами: биография", "राधानाथ स्वामी: जीवनी", "রাধানাথ স্বামী: জীবনী"),url:"https://www.radhanathswami.com/about-radhanath-swami/"},words("1950 · Chicago, USA", "1950 год · Чикаго, США", "1950 · शिकागो, अमेरिका", "১৯৫০ · শিকাগো, যুক্তরাষ্ট্র")],
+      ["birth", {title:words("Rādhānātha Swami: biography", "Радханатх Свами: биография", "राधानाथ स्वामी: जीवनी", "রাধানাথ স্বামী: জীবনী"),url:"https://www.radhanathswami.com/about-radhanath-swami/"},words("1950 · Chicago, USA", "1950 год · Чикаго, США", "1950 · शिकागो, अमेरिका", "1950 · শিকাগো, যুক্তরাষ্ট্র")],
       ["service", rad, words("He helped develop the Chowpatty temple community in Mumbai and supported projects providing meals for schoolchildren.", "Он участвовал в развитии общины храма Чоупатти в Мумбаи и поддерживал проекты питания школьников.", "उन्होंने मुम्बई के चौपाटी मन्दिर की भक्त-समाज के विकास और स्कूली बच्चों के भोजन की योजनाओं में सहयोग दिया।", "তিনি মুম্বাইয়ের চৌপাট্টি মন্দিরের ভক্তসমাজ গড়ে তোলার কাজে এবং স্কুলের শিশুদের খাবার দেওয়ার প্রকল্পে সাহায্য করেন।")],
       ["book", rad, words("The Journey Home: Autobiography of an American Swami", "The Journey Home: Autobiography of an American Swami", "The Journey Home: Autobiography of an American Swami", "The Journey Home: Autobiography of an American Swami")],
     ]],
     ["Śivarāma", "1973-09", [
-      ["birth", siv, words("1949 · Budapest, Hungary", "1949 год · Будапешт, Венгрия", "1949 · बुडापेस्ट, हंगरी", "১৯৪৯ · বুদাপেস্ট, হাঙ্গেরি")],
+      ["birth", siv, words("1949 · Budapest, Hungary", "1949 год · Будапешт, Венгрия", "1949 · बुडापेस्ट, हंगरी", "1949 · বুদাপেস্ট, হাঙ্গেরি")],
       ["service", siv, words("He helped organise the translation of Śrīla Prabhupāda’s books into Hungarian and develop ISKCON in Hungary.", "Он организовывал перевод книг Шрилы Прабхупады на венгерский язык и развитие ИСККОН в Венгрии.", "उन्होंने श्रील प्रभुपाद की पुस्तकों का हंगेरियाई अनुवाद और हंगरी में इस्कॉन के विकास की व्यवस्था की।", "তিনি শ্রীল প্রভুপাদের গ্রন্থ হাঙ্গেরীয় ভাষায় অনুবাদ ও হাঙ্গেরিতে ইসকনের উন্নয়নের কাজে নেতৃত্ব দেন।")],
     ]],
     ["Bhaktimārga", "1973-09", [
-      ["birth", marga, words("October 5, 1952", "5 октября 1952 года", "5 अक्टूबर 1952", "৫ অক্টোবর ১৯৫২")],
+      ["birth", marga, words("October 5, 1952", "5 октября 1952 года", "5 अक्टूबर 1952", "5 অক্টোবর 1952")],
       ["service", marga, words("He served as Toronto temple president, directed devotional theatre, and crossed Canada on foot four times.", "Он служил президентом храма в Торонто, ставил духовные спектакли и четырежды пересёк Канаду пешком.", "उन्होंने टोरंटो मन्दिर के अध्यक्ष के रूप में सेवा की, भक्तिमय नाटकों का निर्देशन किया और चार बार पैदल कनाडा पार किया।", "তিনি টরন্টো মন্দিরের অধ্যক্ষ হিসেবে সেবা করেন, ভক্তিমূলক নাটক পরিচালনা করেন এবং চারবার পায়ে হেঁটে কানাডা অতিক্রম করেন।")],
     ]],
   ];

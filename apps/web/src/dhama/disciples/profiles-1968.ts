@@ -17,7 +17,7 @@ export function profiles1968(): Profile[] {
     ["Śivānanda", "1968-06", [["service", sivananda, words("He opened an early ISKCON temple in Germany.", "Он открыл один из первых храмов ИСККОН в Германии.", "उन्होंने जर्मनी में इस्कॉन का एक प्रारम्भिक मन्दिर खोला।", "তিনি জার্মানিতে ইসকনের প্রথম দিকের একটি মন্দির খোলেন।")]]],
 
     ["Jayānanda", "1967", [
-      ["departure", jayananda, words("May 1, 1977", "1 мая 1977 года", "1 मई 1977", "১ মে ১৯৭৭")],
+      ["departure", jayananda, words("May 1, 1977", "1 мая 1977 года", "1 मई 1977", "1 মে 1977")],
       ["service", { ...news("bn/honoring-his-grace-jayananda-dass-life-of-service"), title: words("ISKCON News · Jayānanda’s service", "ISKCON News · Служение Джаянанды", "इस्कॉन न्यूज़ · जयानन्द की सेवा", "ইসকন নিউজ · জয়ানন্দের সেবা") }, words(
         "He helped establish Ratha-yātrā festivals in San Francisco, New York and Los Angeles.",
         "Он сыграл важную роль в организации Ратха-ятр в Сан-Франциско, Нью-Йорке и Лос-Анджелесе.",
@@ -48,6 +48,6 @@ export function profiles1968(): Profile[] {
       "He was one of the pioneers of ISKCON in Houston in 1972.",
       "В 1972 году он был одним из основателей общины ИСККОН в Хьюстоне.",
       "1972 में वे ह्यूस्टन में इस्कॉन की स्थापना करने वाले आरम्भिक भक्तों में थे।",
-      "১৯৭২ সালে হিউস্টনে ইসকন প্রতিষ্ঠার প্রথম দিকের ভক্তদের একজন ছিলেন তিনি।")]]],
+      "1972 সালে হিউস্টনে ইসকন প্রতিষ্ঠার প্রথম দিকের ভক্তদের একজন ছিলেন তিনি।")]]],
   ];
 }
