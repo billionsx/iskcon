@@ -7,7 +7,7 @@ import re
 import sys
 from collections import defaultdict
 from pathlib import Path
-from urllib.parse import urlsplit, parse_qs
+from urllib.parse import urlsplit, parse_qs, unquote
 
 ROOT = Path(__file__).resolve().parent
 FIELDS = "title|speaker|about|date|date_to|precision|place|language|kind|topic|duration|moments|author|owner|owner_evidence|url|other_urls|quality|color|sound|license|open_for_public|notes".split("|")
@@ -64,7 +64,88 @@ def topic(title):
         return f"Śrī Caitanya-caritāmṛta, {part}-līlā, chapter {m[2]}, verse {m[3]}"
     return ""
 
-def consolidate():
+# Maintainer-reviewed evidence for a specific grouped recording, not a source's
+# generic availability/licence notice. No entries are inferred from source rows.
+RIGHTS_FIELDS = {"key", "owner", "basis", "evidence_url", "date"}
+RIGHTS_BASIS = "owner-confirmed-bbt-permission"
+GENERIC_EVIDENCE = {
+    ("vanimedia.org", "/wiki/video"),
+    ("vanimedia.org", "/wiki/category:video"),
+    ("vanimedia.org", "/wiki/vanimedia:copyright"),
+    ("prabhupada.com", "/about/aabout.html"),
+}
+
+def read_rights(path):
+    def strict_object(pairs):
+        result = {}
+        for k, v in pairs:
+            if k in result:
+                raise ValueError("Duplicate rights JSON field")
+            result[k] = v
+        return result
+    raw = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=strict_object)
+    if not isinstance(raw, list):
+        raise ValueError("Rights must be a list of reviewed entries")
+    rights = {}
+    for entry in raw:
+        if not isinstance(entry, dict) or set(entry) != RIGHTS_FIELDS:
+            raise ValueError("Invalid rights fields")
+        if any(not isinstance(v, str) or not v or v != v.strip()
+               or any(c in v for c in "|\r\n") for v in entry.values()):
+            raise ValueError("Invalid rights value")
+        k = entry["key"]
+        if k in rights:
+            raise ValueError(f"Duplicate rights key: {k}")
+        if entry["owner"] != "BBT" or entry["basis"] != RIGHTS_BASIS:
+            raise ValueError(f"No accepted publication basis: {k}")
+        u = urlsplit(entry["evidence_url"])
+        host = (u.hostname or "").removeprefix("www.").lower()
+        if (u.scheme != "https" or not host or u.username is not None
+                or u.password is not None or not u.path.strip("/")
+                or any(c.isspace() for c in entry["evidence_url"])
+                or (host, unquote(u.path).lower().rstrip("/")) in GENERIC_EVIDENCE):
+            raise ValueError(f"Evidence must identify the recording: {k}")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", entry["date"]):
+            raise ValueError(f"Invalid review date: {k}")
+        dt.date.fromisoformat(entry["date"])
+        rights[k] = entry
+    return rights
+
+def direct_video_key(url):
+    # Recognize direct variants independently of the bibliography grouping.
+    u = urlsplit(url)
+    host = (u.hostname or "").removeprefix("www.").lower()
+    parts = u.path.strip("/").split("/")
+    if host in {"vimeo.com", "player.vimeo.com"}:
+        if parts[-1].isdigit():
+            return "vimeo-" + parts[-1]
+    if host in {"youtube.com", "m.youtube.com", "youtube-nocookie.com", "youtu.be"}:
+        if host == "youtu.be" and len(parts) == 1:
+            v = parts[0]
+        elif parts[0] == "watch":
+            v = parse_qs(u.query).get("v", [""])[0]
+        elif len(parts) == 2 and parts[0] in {"embed", "shorts", "live"}:
+            v = parts[1]
+        else:
+            v = ""
+        if re.fullmatch(r"[\w-]{11}", v):
+            return "youtube-" + v
+    return None
+
+
+def check_rights_binding(k, entries):
+    # A bibliography group can contain multiple variants. It must not inherit
+    # permission from one primary URL to any other recording/edition.
+    if not re.fullmatch(r"(?:vimeo-\d+|youtube-[\w-]{11})", k):
+        raise ValueError(f"Rights require an individual direct video key: {k}")
+    direct = {direct_video_key(r["url"]) for _,r in entries}
+    alternate = {direct_video_key(u) for _,r in entries for u in urls(r.get("other_urls",""))}
+    if direct != {k} or any(x is not None and x != k for x in alternate):
+        raise ValueError(f"Rights cannot cover cross-listed video variants: {k}")
+
+
+def consolidate(rights_path=None):
+    rights = read_rights(ROOT / "rights.json" if rights_path is None else rights_path)
     grouped = defaultdict(list)
     known = []
     by_url = defaultdict(set)
@@ -110,6 +191,10 @@ def consolidate():
     for k,target in links:
         assert k != target and k in grouped
         grouped[target].extend(grouped.pop(k))
+    if set(rights) - set(grouped):
+        raise ValueError("Rights contain an unknown catalogue key")
+    for k in rights:
+        check_rights_binding(k, grouped[k])
     records, proven = [], []
     for k,entries in sorted(grouped.items()):
         values=lambda field:[r.get(field,"") for _,r in entries]
@@ -124,8 +209,10 @@ def consolidate():
         if not rec["precision"]: rec["precision"]="unknown"
         rec["kind"]=agree(values("kind")) or "other"
         rec["author"]=agree(values("author"))
-        rec["owner"]="unknown"  # no per-record proof accepted yet
-        rec["owner_evidence"]=agree(values("owner_evidence"))
+        evidence=rights.get(k)
+        rec["owner"]=evidence["owner"] if evidence else "unknown"
+        rec["owner_evidence"]=(evidence["evidence_url"]+"; "+evidence["basis"]+"; "+evidence["date"]
+                               if evidence else agree(values("owner_evidence")))
         rec["url"]=entries[0][1]["url"]
         alternate=uniq([*values("url"),*(u for raw in values("other_urls") for u in urls(raw))])
         rec["other_urls"]="; ".join(u for u in alternate if u!=rec["url"])
@@ -148,6 +235,8 @@ def consolidate():
         proven.append(dict(row=len(records)+1,key=k,source_rows=[ref for ref,_ in entries],source_titles=uniq(values("title")),source_urls=uniq(values("url")),
                            author_claims=uniq(values("author")),owner_claims=uniq(values("owner")),owner_evidence_claims=uniq(values("owner_evidence")),
                            conflicts={f:uniq(values(f)) for f in conflicts},discrepancy_in_notes=discrepancy))
+        if evidence:
+            proven[-1]["reviewed_rights"] = evidence
     # Regression: all source rows represented exactly once; common box listing
     # remains 8 films, while matched Vimeo/YouTube IDs remain one record.
     actual=[x for g in proven for x in g["source_rows"]]
@@ -157,7 +246,10 @@ def consolidate():
     assert links and all(any(g["key"]==target and
         any(key(u)==k for u in g["source_urls"]) for g in proven) for k,target in links)
     assert len({g["key"] for g in proven})==len(records)
-    assert all(r["owner"]=="unknown" and r["kind"] in KINDS and r["open_for_public"] in {"yes","no","gone","unknown"} for r in records)
+    if any(r["owner"] != (rights[g["key"]]["owner"] if g["key"] in rights else "unknown")
+           for r,g in zip(records,proven)):
+        raise ValueError("Unreviewed recording owner")
+    assert all(r["kind"] in KINDS and r["open_for_public"] in {"yes","no","gone","unknown"} for r in records)
     out=io.StringIO()
     out.write("|".join(FIELDS)+"\n")
     for r in records: out.write("|".join(r[f] for f in FIELDS)+"\n")
@@ -170,4 +262,5 @@ if __name__=="__main__":
         if "--check" in sys.argv:
             assert path.read_text(encoding="utf-8")==value, f"Regenerate {filename}"
         else: path.write_text(value,encoding="utf-8")
-    print(f"{count} bibliographic groups, 23 columns; {links} explicit cross-listings merged; 8 box films separate; 0 rights cleared")
+    cleared = sum("reviewed_rights" in json.loads(line) for line in prov.splitlines())
+    print(f"{count} bibliographic groups, 23 columns; {links} explicit cross-listings merged; 8 box films separate; {cleared} rights cleared")
