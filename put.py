@@ -16,11 +16,17 @@ card = Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request("http
 card.save(out / "card-744.webp", "WEBP", quality=90, method=6); card.resize((640, round(784 * 640 / 744)), Image.LANCZOS).save(out / "card-640.webp", "WEBP", quality=88, method=6)
 sv = Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request("https://mahabhava.com/who/svarupa.webp", headers={"User-Agent": "Mozilla/5.0"}), timeout=120).read())).convert("RGB"); print("::notice::svarupa", sv.size)
 sv.save(out / f"svarupa-{sv.size[0]}.webp", "WEBP", quality=90, method=6); sv.resize((640, round(sv.size[1] * 640 / sv.size[0])), Image.LANCZOS).save(out / "svarupa-640.webp", "WEBP", quality=88, method=6)
-PLACES = {"godavari": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Sunset_view_of_Godavari_river_from_Rajahmundry.jpg", "puri-temple": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Jagannath_Temple%2C_Puri_04.jpg", "puri-shore": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Puri_Sea_Beach_in_Puri%2C_Orissa_01.jpg", "remuna": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Khirachora_Gopinath_Temple%2C_Remuna%2C_Balasore%2C_Odisha_8.jpg"}
+PLACES = {"godavari": "https://commons.wikimedia.org/wiki/Special:FilePath/Sunset%20view%20of%20Godavari%20river%20from%20Rajahmundry.jpg?width=1920", "puri-temple": "https://commons.wikimedia.org/wiki/Special:FilePath/Jagannath%20Temple%2C%20Puri%2004.jpg?width=1920", "puri-shore": "https://commons.wikimedia.org/wiki/Special:FilePath/Puri%20Sea%20Beach%20in%20Puri%2C%20Orissa%2001.jpg?width=1920", "remuna": "https://commons.wikimedia.org/wiki/Special:FilePath/Khirachora%20Gopinath%20Temple%2C%20Remuna%2C%20Balasore%2C%20Odisha%208.jpg?width=1920"}
+import time
+def grab(url):
+    for n in range(6):
+        try: return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "MahabhavaSiteBuild/1.0 (https://mahabhava.com; site media build)"}), timeout=300).read()
+        except Exception as e: print("::notice::retry", n, e); time.sleep(30 * (n + 1))
+    raise SystemExit("no " + url)
 for name, url in PLACES.items():
-    ph = Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "MahabhavaSiteBuild/1.0 (site media build)"}), timeout=300).read())).convert("RGB")
-    h1920 = round(ph.size[1] * 1920 / ph.size[0]); print("::notice::" + name, ph.size, "->", (1920, h1920))
-    for w in (640, 960, 1440, 1920): ph.resize((w, round(ph.size[1] * w / ph.size[0])), Image.LANCZOS).save(out / f"{name}-{w}.webp", "WEBP", quality=86, method=6)
+    ph = Image.open(io.BytesIO(grab(url))).convert("RGB"); print("::notice::" + name, ph.size); assert ph.size[0] == 1920, ph.size
+    for w in (640, 960, 1440, 1920): (ph if w == 1920 else ph.resize((w, round(ph.size[1] * w / 1920)), Image.LANCZOS)).save(out / f"{name}-{w}.webp", "WEBP", quality=86, method=6)
+    time.sleep(5)
 TOK, ACC, B, P = os.environ["CLOUDFLARE_API_TOKEN"], os.environ["CLOUDFLARE_ACCOUNT_ID"], "mahabhava-media", "persona/ramananda-raya/"
 me = json.load(urllib.request.urlopen(urllib.request.Request("https://api.cloudflare.com/client/v4/user/tokens/verify", headers={"Authorization": f"Bearer {TOK}"})))
 s3 = boto3.client("s3", endpoint_url=f"https://{ACC}.r2.cloudflarestorage.com", region_name="auto", aws_access_key_id=me["result"]["id"], aws_secret_access_key=hashlib.sha256(TOK.encode()).hexdigest())
