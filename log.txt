@@ -1,0 +1,26 @@
+  окно place-puri: 193…707 из 900
+
+══ /ru/srila-prabhupada 1440 · экранов 29.2 · находок 1 · 52 с
+  знак в начале строки: 1
+    b-sp-life > LI ×2 | После экзаменов Абхай Чаран Де один приехал поездом в Пури, исполнив детскую мечту, / увидел Господа Джаганнат
+  окно place-puri: 193…707 из 900
+
+══ /srila-prabhupada 1440 · экранов 29.0 · находок 1 · 49 с
+  знак в начале строки: 1
+    b-sp-life > LI ×2 | Fulfilling his childhood dream, Abhay took the train to Purī and saw Lord Jagannātha and the six‑armed / form 
+  окно place-puri: 193…707 из 900
+  окно ed-tlc: 139…761 из 900
+
+══ /ru/ramananda-ray 1440 · экранов 43.5 · находок 2 · 65 с
+  знак в начале строки: 1
+    b-pl-read > P ×1 | В течение следующих двух лет Шри Чайтанья Махапрабху пытался пойти во Вриндаван / , однако из‑за уловок Рамана
+  главных заголовков: 1
+    0 ×1 | Шрила Рамананда Рай. Махабхава Дхама
+  окно place-puri: 193…707 из 900
+  окно ed-tlc: 139…761 из 900
+
+══ /ramananda-ray 1440 · экранов 42.8 · находок 2 · 64 с
+  знак в начале строки: 1
+    b-pl-read > P ×1 | Once the Lord mistook the forest on the bank of the river Godāvarī to be Vṛndāvana / . In that place He happen
+  главных заголовков: 1
+    0 ×1 | Śrīla Rāmānanda Rāya. Mahābhāva Dhāma
