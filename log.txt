@@ -1,0 +1,14 @@
+
+══ /ru/acharya-books 1440 · экранов 6.7 · находок 9 · 12 с
+  пустота: 9
+    после « > IMG» ×1 | 349 точек, дальше «Строфы у самадхи Харидаса Тхакура» [снизу lib-shelf.lib-long:56; сверху lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:96; внутри LI=41 A=41 LI=41 A=41]
+    после «1863» ×1 | 365 точек, дальше «Шри Кришна‑самхита» [снизу lib-shelf.lib-long:56; сверху lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:96; внутри ln-more=278 LI=23 A=23 LI=23]
+    после «1871» ×1 | 365 точек, дальше «Шри Амная‑сутра» [снизу lib-shelf.lib-long:56; сверху lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:96; внутри LI=44 A=44 LI=44 A=44]
+    после «18 глав» ×1 | 365 точек, дальше «Таттва‑вивека» [снизу lib-shelf.lib-long:56; сверху lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:96; внутри DIV=42 SPAN=42 DIV=42 SPAN=42]
+    после «12 глав» ×1 | 397 точек, дальше «Шаранагати» [снизу lib-shelf.lib-long:56; сверху lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:96; внутри DIV=42 SPAN=42 DIV=42 SPAN=42]
+    после «50 бхаджанов» ×1 | 365 точек, дальше «Таттва‑сутра» [снизу lib-shelf.lib-long:56; сверху lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:96; внутри DIV=42 SPAN=42 DIV=42 SPAN=42]
+    после «12 бхаджанов» ×1 | 374 точек, дальше «Шри Навадвипа-бхава-таранга» [снизу lib-shelf.lib-long:56; сверху lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:96; внутри DIV=42 SPAN=42 DIV=42 SPAN=42]
+    после «1894» ×1 | 365 точек, дальше «Шри Бхаджана‑рахасья» [снизу lib-shelf.lib-long:56; сверху lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:96; внутри DIV=42 SPAN=42 DIV=42 SPAN=42]
+    после «16 глав» ×1 | 374 точек, дальше «Пракрита-раса-шата-душани» [снизу lib-shelf.lib-long:56; сверху lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:96; внутри DIV=42 SPAN=42 DIV=42 SPAN=42]
+
+══ /ru/prabhupada-books/notes 1440 · экранов 1.0 · находок 0 · 10 с
