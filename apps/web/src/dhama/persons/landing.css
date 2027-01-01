@@ -517,15 +517,19 @@ a.pl-place { padding-block: var(--sp-2); margin-block: calc(-1 * var(--sp-2)); }
 a.pl-nm { padding-block: var(--sp-2); margin-block: calc(-1 * var(--sp-2)); }
 
 /* основные сведения в начале страницы */
-.pl-facts { max-width: 860px; margin: var(--sp-content) auto 0; border-top: 1px solid var(--line); text-align: left; }
-.pl-facts > div { display: grid; gap: var(--sp-kicker); padding: var(--sp-row) 0; border-bottom: 1px solid var(--line); }
+/* Одна строгая сетка: метка в своей колонке постоянной ширины, значение у всех строк начинается на одной вертикали.
+   В ячейке значения два размера букв: текст (он же день по календарю) и строка источника. На iPhone метка стоит над значением на той же левой линии. */
+.pl-facts { margin: var(--sp-content) 0 0; border-top: 1px solid var(--line); text-align: left; }
+.pl-facts > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-kicker); padding: var(--sp-row) 0; border-bottom: 1px solid var(--line); }
 .pl-facts dt, .pl-ed dt { font-family: var(--text); font-weight: 600; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--gold); }
 .pl-facts dd, .pl-ed dd { margin: 0; }
-.pl-facts dd > p:not(.pl-ref):not(.pl-fday), .pl-ed dd { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
-.pl-fday { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-3); margin-bottom: var(--sp-kicker); }
-.pl-fday b { order: -1; font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
-.pl-fday .pl-eye { font-weight: 400; }
-@media (min-width: 735px) { .pl-facts > div { grid-template-columns: 240px minmax(0, 1fr); gap: var(--sp-6); } }
+.pl-facts dd { max-width: 720px; }
+.pl-facts dd > p:not(.pl-ref), .pl-fday .pl-eye, .pl-fday b, .pl-ed dd { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
+/* день по календарю сайта: одна строка размером текста под источником, одинаково в каждой строке, где он есть */
+.pl-fday { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-1); margin-top: var(--sp-para); }
+.pl-fday b { order: -1; font-weight: 600; color: var(--ink); }
+.pl-fday .pl-eye { color: var(--ink-2); }
+@media (min-width: 735px) { .pl-facts > div { grid-template-columns: 200px minmax(0, 1fr); gap: 0 var(--sp-6); align-items: baseline; } }
 .pl-facts + .pl-bento { margin-top: var(--sp-content); }
 /* окно об издании */
 .pl-eds { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-para); }
@@ -557,10 +561,24 @@ a.pl-nm.pl-place, a[aria-haspopup="dialog"].pl-nm { text-decoration-style: dotte
 /* снимок внутри рассказа стоит в левой колонке: подпись на той же оси, что снимок и текст */
 .pl-lilas .pl-lila-pic figcaption { text-align: left; }
 
-/* Одна левая линия страницы (слово владельца 1 января 2027, «косяк верстки»): полка источников, кнопки в конце и подвал стоят в той же колонке, что шапка и подвал сайта (1024 − 2 × 22). Название источника набрано шрифтом текста, цветом текста, без курсива и золота: оно не спорит с заголовками страницы. */
-@media (min-width: 1069px) {
-  .pl-facts, .pl-lilas, .pl-shelf, .pl-wave, .pl-ladder, .pl-read, .pl-readmore, .pl-acts, .pl-kin, .pl-kinnote, .pl-more { max-width: 980px; }
+/* Одна левая линия страницы (слово владельца 1 января 2027, «косяк верстки», «кривая верстка»): шапка страницы, заголовки разделов, списки, ряды карточек,
+   кнопки в конце и подвал стоят на одной вертикали. MacBook: колонка 980 по середине, та же, что у шапки и подвала сайта (1024 − 2 × 22); мера чтения 720.
+   iPad и iPhone: поле страницы. Заголовок раздела стоит по левой линии везде, где содержимое раздела набрано от левого края;
+   по середине он остаётся только там, где по середине стоит всё содержимое (pl-chapter, pl-two, карта пути, снимки мест). */
+.pl-lilas { padding-left: calc(var(--sp-6) + var(--sp-1)); }   /* один шаг отступа у списков с меткой: 28, как у .pl-wave */
+.pl-lilas > li::before { left: -28px; }
+@media (min-width: 735px) {
+  :is(.b-pl-who, .b-pl-lila, .b-pl-books, .b-pl-wave, .b-pl-ties, .b-pl-ladder, .b-pl-read, .b-pl-acts, .b-pl-kin, .b-pl-bento, .b-pl-steps) .pl-head { text-align: left; margin-inline: 0; }
+  :is(.b-pl-who, .b-pl-lila, .b-pl-books, .b-pl-wave, .b-pl-ties, .b-pl-ladder, .b-pl-read, .b-pl-acts, .b-pl-kin, .b-pl-bento, .b-pl-steps) .pl-lead { margin-inline: 0; text-wrap: pretty; }
+  .pl-facts, .pl-lilas, .pl-shelf, .pl-wave, .pl-ladder, .pl-summit, .pl-read, .pl-readmore, .pl-acts, .pl-tree, .pl-kin, .pl-kinnote, .pl-more { max-width: 980px; }
   .pl-lilas > li > p, .pl-lilas > li > h3, .pl-lilas > li > blockquote, .pl-lilas .pl-said, .pl-shelf > li > p, .pl-shelf > li > h3, .pl-wave > li > p, .pl-wave > li > blockquote, .pl-ladder > li > *, .pl-read > details > div > *, .pl-acts > li > * { max-width: 720px; }
+  .b-pl-lila > .pl-lila-pic figcaption { text-align: left; }
+}
+@media (min-width: 1069px) {
+  .dhs { --col-side: calc((100vw - 980px) / 2); }   /* поле колонки 980: ширина, а не отступ из шкалы */
+  [class*="b-pl-"] .wrap, .b-pl-lila > .pl-lila-pic figcaption { max-width: 980px; margin-inline: auto; padding-inline: 0; }
+  [class*="b-pl-"] .pl-row { scroll-padding-left: var(--col-side); }
+  [class*="b-pl-"] .pl-row > ol { padding-inline: var(--col-side); }
 }
 .pl-shelf h3 { font-family: var(--display); font-style: normal; font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--ink); text-wrap: pretty; overflow-wrap: normal; }
 .pl-shelf h3 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: currentColor; }

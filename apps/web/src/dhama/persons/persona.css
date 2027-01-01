@@ -265,6 +265,8 @@ h1 span { display: block; white-space: nowrap; }
 /* ── конец страницы ── */
 .end { padding: 0 var(--side) calc(64px + env(safe-area-inset-bottom, 0px)); }
 .end-go { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 48px; }
+/* строка страницы: имя стоит на левой линии колонки 980, той же, что у содержимого и подвала (1024 − 2 × 22) */
+@media (min-width: 1069px) { .dhs .ln-strip { padding-left: calc((100vw - 980px) / 2); } }
 .pill { display: inline-flex; align-items: center; height: 44px; padding: 0 22px; border-radius: 22px; background: var(--ink); color: #000; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-decoration: none; }
 .pill.quiet { background: rgba(255, 255, 255, .13); color: var(--ink); }
 
