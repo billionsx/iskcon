@@ -278,3 +278,12 @@ dialog button { position: fixed; top: calc(14px + env(safe-area-inset-top, 0px))
 dialog svg { width: 18px; }
 dialog[open], dialog[open]::backdrop { animation: show .3s var(--curve); } dialog[open].bye, dialog[open].bye::backdrop { animation: gone .24s var(--curve) both; } @keyframes show { from { opacity: 0; } } @keyframes gone { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ── одна левая линия страницы (В67, слово владельца 1 января 2027): на MacBook блоки этой страницы стоят в той же колонке 980, что и общие блоки (--col-side: landing.css).
+   Снимок с рассказом и съёмка с рассказом: левая колонка на линии страницы, правая на одной вертикали внутри колонки. Первый экран, ночь, карта и молитва в конце стоят по середине. ── */
+@media (min-width: 1069px) {
+  :is(.b-details, .b-clip, .b-pair, .b-episodes) > .wrap { max-width: 980px; margin-inline: auto; padding-inline: 0; }
+  .b-photo > .pair-row { padding-inline: var(--col-side); gap: var(--sp-16); }
+  .b-clip > .clip:is(.tall, .heard) { gap: var(--sp-16); }
+  .b-episodes .row { scroll-padding-left: var(--col-side); }
+  .b-episodes .row ol { padding-inline: var(--col-side); }
+}

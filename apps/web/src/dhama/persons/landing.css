@@ -579,6 +579,15 @@ a.pl-nm.pl-place, a[aria-haspopup="dialog"].pl-nm { text-decoration-style: dotte
   [class*="b-pl-"] .wrap, .b-pl-lila > .pl-lila-pic figcaption { max-width: 980px; margin-inline: auto; padding-inline: 0; }
   [class*="b-pl-"] .pl-row { scroll-padding-left: var(--col-side); }
   [class*="b-pl-"] .pl-row > ol { padding-inline: var(--col-side); }
+  /* перечень произведений (блок works, works.css) стоит в той же колонке; вторая колонка списка на одной вертикали */
+  .b-works > .wrap { max-width: 980px; margin-inline: auto; padding-inline: 0; }
+  .b-works .wk-group ol { column-gap: var(--sp-16); }
+}
+/* у перечня произведений список набран от левого края: заголовок, поиск и разделы стоят на той же левой линии */
+@media (min-width: 735px) {
+  .b-works .wk-head { text-align: left; margin-inline: 0; }
+  .b-works .wk-head .verse p, .b-works .wk-find { margin-inline: 0; }
+  .b-works .wk-tabs { justify-content: flex-start; }
 }
 .pl-shelf h3 { font-family: var(--display); font-style: normal; font-weight: 600; font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); color: var(--ink); text-wrap: pretty; overflow-wrap: normal; }
 .pl-shelf h3 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: currentColor; }

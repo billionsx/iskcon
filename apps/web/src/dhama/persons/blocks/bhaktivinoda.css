@@ -313,3 +313,20 @@ figure > figcaption, .bv-note { font-family: var(--text); font-weight: 400; font
 @keyframes bv-sheet { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -18%, 0); } }
 @keyframes bv-turn { from { transform: rotateY(-58deg); } to { transform: rotateY(-10deg); } }
 @keyframes bv-lit { from { opacity: .16; } to { opacity: 1; } }
+
+/* ── одна левая линия страницы (В67, слово владельца 1 января 2027, «косяк верстки», «кривая верстка») ──
+   MacBook: каждый блок стоит в колонке 980 (--col-side: ../landing.css). Блок в две колонки: две равные половины с одним промежутком,
+   левая на линии страницы, правая на одной вертикали внутри колонки у всех блоков. Первый экран, уход и запись голоса стоят по середине. */
+@media (min-width: 735px) { .bv-pairing { justify-content: start; } }
+@media (min-width: 1069px) {
+  .bv-pile, .bv-sheet, .bv-saint, .bv-pairing, .bv-page, .bv-west, .bv-near, .b-bv-road .bv-hold { padding-inline: var(--col-side); }
+  .bv-sheet, .bv-saint, .bv-pairing, .bv-page, .bv-west, .b-bv-road .bv-hold { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-16); }
+  .bv-pile li { grid-template-columns: 458px minmax(0, 1fr); }
+  .bv-pile li > div { padding-left: var(--sp-16); }
+  .bv-saint figure { max-width: none; justify-self: stretch; }
+  .bv-page .bv-frame { max-width: none; }
+  .b-bv-wife > .wrap, .b-bv-years > .wrap { max-width: 980px; margin-inline: auto; padding-inline: 0; }
+  .b-bv-wife .twin { gap: var(--sp-16); }
+  .bv-years dd { max-width: 720px; }
+  .bv-rite picture { width: 980px; }
+}

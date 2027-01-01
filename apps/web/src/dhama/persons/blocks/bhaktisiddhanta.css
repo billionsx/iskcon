@@ -367,3 +367,39 @@
 .bs-samadhi { padding-bottom: var(--pad); } .bs-samadhi img { aspect-ratio: 4 / 5; object-fit: cover; } .bs-samadhi figcaption { padding: 0 var(--side); }
 @media (min-width: 735px) { .bs-samadhi img { aspect-ratio: 16 / 9; max-height: 100svh; } .bs-samadhi figcaption { text-align: center; } }
 .bs-credit a::after { content: ""; position: absolute; inset: -15px 0; }   /* мелкая ссылка нажимается пальцем */
+
+/* ── одна левая линия страницы (В67, слово владельца 1 января 2027, «косяк верстки», «кривая верстка») ──
+   MacBook: каждый блок стоит в колонке 980 (--col-side: ../landing.css). Блок в две колонки: две равные половины с одним промежутком,
+   левая на линии страницы, правая на одной вертикали внутри колонки у всех блоков. Список «метка и значение»: метка 200, как у .pl-facts.
+   Заголовок над списком, набранным от левого края, стоит на той же левой линии. Асана, уход и заголовок ветвей стоят по середине. */
+@media (min-width: 735px) {
+  .b-bs-roll > .narrow, .b-bs-life > .narrow { text-align: left; max-width: none; }
+  :is(.b-bs-roll, .b-bs-life) > .narrow :is(.head, .lead, p) { margin-inline: 0; text-wrap: pretty; }
+  .bs-book > section { grid-template-columns: 200px minmax(0, 1fr); column-gap: var(--sp-6); }
+  .bs-ages dl > div { grid-template-columns: 200px minmax(0, 1fr); }
+}
+@media (min-width: 735px) and (max-width: 1068px) { .bs-steps { max-width: none; } }   /* iPad: следы стоят от поля страницы */
+@media (min-width: 1069px) {
+  .b-bs-roll > .narrow, .b-bs-life > .narrow, .b-bs-places > .wrap { max-width: 980px; margin-inline: auto; padding-inline: 0; }
+  :is(.b-bs-roll, .b-bs-life) > .narrow .head { max-width: 720px; }
+  .bs-book li details p, .bs-ages dd { max-width: 720px; }
+  /* снимок в колонке содержимого */
+  .bs-walk figure, .bs-ride-on figure, .bs-matha { max-width: 980px; }
+  .bs-matha { padding-inline: 0; }
+  .bs-stone figure { max-width: 980px; padding-inline: 0; }
+  .bs-birth { max-width: 980px; padding-inline: 0; }
+  /* две равные колонки */
+  .bs-raise { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-16); padding-inline: var(--col-side); }
+  .bs-raise figure img { height: auto !important; }
+  .bs-side { max-width: 980px; gap: var(--sp-16); }
+  .bs-sea { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--sp-16); padding-inline: var(--col-side); }
+  .bs-west-a, .bs-west-c { grid-column: 1; } .bs-west-b, .bs-west-d { grid-column: 2; }
+  .bs-lands { columns: 2; column-gap: var(--sp-16); }
+  /* следы и ветви: левая колонка на линии страницы, правая на вертикали второй колонки */
+  .bs-steps { max-width: 980px; padding-inline: 0; }
+  .bs-steps li { width: calc(50% - var(--sp-8)); } .bs-steps li:nth-child(even) { margin-left: calc(50% + var(--sp-8)); }
+  .bs-river { max-width: 980px; padding-inline: 0; }
+  .bs-river > li { width: calc(50% - var(--sp-8)); } .bs-river > li:nth-child(even) { margin-left: calc(50% + var(--sp-8)); }
+  .bs-river > li::before { right: calc(-1 * var(--sp-8)); width: 24px; border-radius: 0 0 22px 0; }
+  .bs-river > li:nth-child(even)::before { right: auto; left: calc(-1 * var(--sp-8)); border-radius: 0 0 0 22px; }
+}

@@ -334,3 +334,33 @@ body:has(.b-pl-tabs) .sp-deck { --deck-top: calc(104px + env(safe-area-inset-top
 @media(max-width:1068px){.sp-photos .sp-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }.sp-grid .sp-note { margin-top:var(--sp-3) }}
 @media(max-width:734px){.sp-photos .sp-grid,.sp-controls { grid-template-columns:minmax(0,1fr);gap:var(--sp-3) }.sp-photos .sp-grid{row-gap:var(--sp-8)}.sp-view .sp-stage { padding:var(--sp-16) 0 0 }.sp-view .sp-large { max-height:calc(100dvh - 68px - 216px) }.sp-view .sp-cap { padding-bottom:calc(var(--sp-20) + env(safe-area-inset-bottom)) }.sp-view .sp-pad { top:auto;bottom:calc(16px + env(safe-area-inset-bottom));transform:none }.sp-view .sp-prev { left:16px }.sp-view .sp-next { right:16px }}
 @media(prefers-reduced-motion:no-preference){.sp-view[open]{animation:sp-appear .3s var(--ease-ios)}@keyframes sp-appear{from{opacity:0}to{opacity:1}}}
+
+/* ── одна левая линия страницы (В67, слово владельца 1 января 2027, «косяк верстки», «кривая верстка») ──
+   MacBook: каждый блок стоит в колонке 980 (--col-side: ../landing.css): левая колонка на линии страницы, правая на одной вертикали внутри колонки.
+   Список «метка и значение»: метка 200, как у .pl-facts. Заголовок над списком, набранным от левого края, стоит на той же левой линии.
+   Фильм, страны и жизнь по дням стоят по середине: всё их содержимое набрано по середине. */
+@media (min-width: 735px) {
+  .sp-ledger .head { text-align: left; }
+  .b-sp-ages > .narrow { text-align: left; max-width: none; }
+  .b-sp-ages > .narrow .head { margin-inline: 0; }
+  .b-sp-ages .sp-go { text-align: left; }
+  .sp-road li { grid-template-columns: 200px minmax(0, 1fr); gap: var(--sp-6); }
+  .sp-age { text-align: left; padding-right: 0; }
+  .lf-main li, .lf-days > li { grid-template-columns: 200px minmax(0, 1fr); column-gap: var(--sp-6); }
+  .lf-all section { grid-template-columns: 200px minmax(0, 1fr); column-gap: var(--sp-6); }
+}
+@media (min-width: 1069px) {
+  .b-sp-hero, .b-sp-library { padding-inline: var(--col-side); }
+  .sp-ledger, .sp-road, .sp-aims, .b-sp-seven > .wrap, .b-sp-ages > .narrow, .lf { max-width: 980px; padding-inline: 0 !important; }
+  .b-sp-ages > .narrow { margin-inline: auto; }
+  .b-sp-ages > .narrow .head { max-width: 720px; }
+  .b-sp-ages .sp-go { padding-inline: var(--col-side); }
+  .sp-road div > p { max-width: 720px; }
+  .sp-ledger dl > div { gap: var(--sp-16); }
+  .sp-ledger dt { font-size: min(calc(820px / var(--n)), var(--t-figure)); }
+  .sp-aims > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--sp-16); }
+  .sp-reel { width: 980px; }
+  .sp-sing { grid-template-columns: 458px minmax(0, 1fr); padding-left: var(--col-side); }
+  .sp-rec { padding-right: var(--col-side); margin-left: var(--sp-16); }
+  .sp-photos { width: 980px; }
+}
