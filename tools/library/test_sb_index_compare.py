@@ -10,18 +10,12 @@ import sb_index_compare as new
 def load_module(name,path):
     spec=importlib.util.spec_from_file_location(name,path)
     m=importlib.util.module_from_spec(spec);sys.modules[name]=m;spec.loader.exec_module(m);return m
-def sample(canto,old):
+def sample(canto,old,expected):
     verses=[]
     for chapter,(pages,count,comments) in enumerate(old.BASE[canto],1):
         key=f"sb.{canto}.{chapter}"
         mandatory={v[len(key)+1:] for v in old.REFERENCE[canto]|old.NO_SCRIPT[canto] if v.startswith(key+".")}
-        fixed={int(s.split("-")[0]):int(s.split("-")[-1]) for s in mandatory}
-        spare=count-pages-sum(e-s for s,e in fixed.items());spans=[];j=1
-        while j<=count:
-            end=fixed.get(j,j)
-            if j not in fixed:
-                while spare and end<count and end+1 not in fixed:end+=1;spare-=1
-            spans.append(str(j) if end==j else f"{j}-{end}");j=end+1
+        spans=[r.rsplit(".",1)[-1] for r in expected[canto,chapter][2]]
         assert len(spans)==pages
         labels={key+"."+v for v in spans};marked=labels&old.REFERENCE[canto]
         selected=marked|set(sorted(labels-marked)[:comments-len(marked)])
@@ -32,13 +26,13 @@ def sample(canto,old):
 
 def run(oldpath,comparepath,mappath):
     old=new.load_audit(oldpath);prev=load_module("prior_compare",comparepath)
-    map_text=mappath.read_bytes().decode("utf8");e=new.read_map(map_text,old)
-    assert len(e)==306 and sum(x[0] for x in e.values())==11851 and sum(x[1] for x in e.values())==12889
-    assert sum(sum("-" in ref for ref in x[2]) for x in e.values())==734
+    map_text=mappath.read_bytes().decode("utf8");early=(mappath.parent/"sb-ordinary-index-1-2.md").read_bytes().decode("utf8");e=new.read_map(map_text,old,early)
+    assert len(e)==335 and sum(x[0] for x in e.values())==13000 and sum(x[1] for x in e.values())==14090
+    assert sum(sum("-" in ref for ref in x[2]) for x in e.values())==770
     assert prev.BASE==old.BASE and prev.EXPECTED=={k:(old.TOTALS[k][0],*tuple(map(sum,zip(*old.BASE[k])))) for k in (1,2)}
     assert tuple(map(sum,zip(*old.TOTALS.values())))==(335,13000,14090)
     def fixture(canto):
-        if canto<=2:return sample(canto,old)
+        if canto<=2:return sample(canto,old,e)
         verses=[]
         for (n,ch),(p,s,refs) in e.items():
             if n!=canto:continue
@@ -81,7 +75,7 @@ def run(oldpath,comparepath,mappath):
     shifted=map_text.replace("| 43 | 44 | 27-28 |","| 43 | 44 | 28-29 |",1)
     assert shifted!=map_text
     for src in [*bad,shifted]:
-        try:new.read_map(src,old)
+        try:new.read_map(src,old,early)
         except ValueError:pass
         else:raise AssertionError("unreviewed map accepted")
     # Structural guards are separately exercised on a synthetic test-only pin.
@@ -89,7 +83,7 @@ def run(oldpath,comparepath,mappath):
     try:
         for src in bad:
             new.MAP_SHA256=hashlib.sha256(src.encode("utf8")).hexdigest()
-            try:new.read_map(src,old)
+            try:new.read_map(src,old,early)
             except ValueError:pass
             else:raise AssertionError("invalid map structure accepted")
     finally:new.MAP_SHA256=pin
@@ -119,14 +113,20 @@ def run(oldpath,comparepath,mappath):
         assert "toc_chapter_order" in new.compare_compiled(root,[3],old,e,ids)
     for c in (1,2):
         r=new.check(fixture(c),c,old,e)
-        assert len(r["unverified_grouped_chapters"])+len(new.known_refs(c,old,e))==old.TOTALS[c][0]
+        assert not r["unverified_grouped_chapters"] and len(new.known_refs(c,old,e))==old.TOTALS[c][0]
         assert not r["exact_reference_errors"]
+    # Same chapter counts, same known control refs, but wrong grouping at 1.2.
+    d=fixture(1);replace(d,"sb.1.2.28-29","sb.1.2.28");replace(d,"sb.1.2.30","sb.1.2.29-30")
+    r=new.check(d,1,old,e);assert not r["legacy_errors"] and r["exact_reference_errors"]["missing_exact_ref"]
+    try:new.read_map(map_text,old,early.replace("28-29","29-30",1))
+    except ValueError:pass
+    else:raise AssertionError("unreviewed early map accepted")
     # CLI end-to-end: the valid synthetic extract remains blocked, invalid map
     # and unreviewed old script give the sanitized input-error exit2.
     with tempfile.TemporaryDirectory() as td:
         root=Path(td); data=root/"fixture.json.gz";badmap=root/"bad.md";badold=root/"bad.py"
         with gzip.open(data,"wt",encoding="utf8") as f:json.dump(fixture(3),f)
-        badmap.write_text(shifted,encoding="utf8");badold.write_text("# changed",encoding="utf8")
+        badmap.write_text(shifted,encoding="utf8");badold.write_text("# changed",encoding="utf8");(root/"sb-ordinary-index-1-2.md").write_text(early,encoding="utf8")
         cmd=[sys.executable,str(Path(new.__file__).resolve()),str(data)]
         def cli(m,o):
             r=subprocess.run([*cmd,str(m),str(o),"--canto","3"],text=True,capture_output=True)
@@ -134,7 +134,7 @@ def run(oldpath,comparepath,mappath):
         rc,out=cli(mappath,oldpath);assert rc==1 and out[0]["blocked"] and not out[0]["exact_reference_errors"]
         for m,o in [(badmap,oldpath),(mappath,badold)]:
             rc,out=cli(m,o);assert rc==2 and out=={"error":"ValueError"}
-    print("OK: compiled 4 scenarios; 1–2 partial 2 controls; 12 baseline, 4 compensated/degenerate, 5 structural negatives, 4 pin refusals, 3 structure refusals, 3 CLI; 335 chapters / 13000 synthetic refs / 14090 numbers")
+    print("OK: compiled 4 scenarios; 1–2 exact 2 controls + compensated/refusal; 12 baseline, 4 compensated/degenerate, 5 structural negatives, 4 pin refusals, 3 structure refusals, 3 CLI; 335 chapters / 13000 synthetic refs / 14090 numbers")
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
