@@ -1,8 +1,4 @@
-/* ════════════════════════════════════════════════════════════════════════════
-   КНИГИ ШРИЛЫ ПРАБХУПАДЫ на трёх экранах (29.12.2026). Размеры — из ../dhama/standard.css.
-   iPhone до 734: экраны ISKCON ONE LOVE как есть. iPad 735–1068 и MacBook от 1069: боковая колонка и поле,
-   страница книги в две колонки, на MacBook стих открывается рядом со списком главы.
-   ════════════════════════════════════════════════════════════════════════════ */
+/* Библиотека: единая колонка чтения и меню сайта. */
 :root {
   --rd-paper: var(--color-bg); --rd-ink: var(--color-label); --rd-ink2: var(--color-label-2); --rd-ink3: var(--color-label-3);
   --rd-line: var(--color-hairline); --rd-fill: var(--color-fill-1); --rd-bar: var(--color-bg);   /* шапка непрозрачна: текст под ней не просвечивает */
@@ -17,15 +13,14 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 
 .lib-mask { display: block; flex: none; background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
 .lib button { font-family: var(--font-text); }
-/* Общая строка сайта стоит над всем. iPhone во время чтения отдаёт весь экран книге: там своя строка главы */
-:root { --lib-bar: calc(var(--bar) + env(safe-area-inset-top, 0px)); }
+/* Общая строка остаётся доступна и при чтении. */
+:root { --lib-bar: calc(var(--bar) + 52px + env(safe-area-inset-top, 0px)); }
 .lib-site .gn { position: fixed; z-index: 85; } .lib-site .gn-bar { box-shadow: 0 1px 0 var(--color-hairline); } .lib-site .gn.open { z-index: 2100; }
 .app-viewport.lib { height: calc(100dvh - var(--lib-bar)); margin-top: var(--lib-bar); }
 .lib .app-shell { height: 100%; }
 .mini-player { --color-menu-glass: var(--color-card); }     /* текст под плеером не просвечивает, даже если браузер не умеет размывать */
 :root:not([data-theme="light"]) .mini-player { --color-menu-glass: var(--color-bg-3); }
 @media (max-width: 734px) {
-  :root:has(.rd-page) { --lib-bar: 0px; } :root:has(.rd-page) .lib-site { display: none; }
   .rd-tab { top: var(--lib-bar) !important; }
 }
 /* подвал сайта стоит в поле рядом с колонкой: до 1068 пять столбцов в него не помещаются, встают по три */
@@ -113,26 +108,8 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
   .bk > header > button { visibility: hidden; }     /* назад ведёт «Все книги» слева */
   .lib-today { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: start; }
 
-  /* боковая колонка */
-  .lib-side { flex: none; display: flex; flex-direction: column; width: var(--side); height: 100%; background: var(--side-bg); border-right: 1px solid var(--color-hairline); }
-  .lib-side nav { padding: 12px 10px; flex: none; }
-  .lib-row, .lib-ch, .lib-name { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 8px 10px; border: 0; border-radius: 12px; background: none; color: var(--color-label); font-size: var(--t-side); line-height: var(--l-side); letter-spacing: var(--k-side); text-align: left; cursor: pointer; }
-  .lib-ic { width: 22px; height: 22px; color: var(--color-gold-deep); }
-  :root[data-theme='dark'] .lib-ic { color: var(--color-gold-400); }
-  .lib-row[aria-current], .lib-ch[aria-current] { background: var(--color-fill-1); font-weight: 600; }
-  .lib-toc { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 10px 20px; border-top: 1px solid var(--color-hairline); scrollbar-width: thin; }
-  .lib-toc h3 { margin: 16px 10px 4px; color: var(--color-label-2); font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); font-weight: 600; }
-  .lib-up { color: var(--color-label-2); }
-  .lib-name { font-weight: 600; }
-  .lib-ch { align-items: baseline; }
-  .lib-ch i { flex: none; min-width: 20px; font-style: normal; font-variant-numeric: tabular-nums; color: var(--color-label-2); }
-  .lib-part { font-weight: 600; }
-  .lib-part i { margin-right: 6px; }
-  .lib-foot { flex: none; padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--color-hairline); }
-
   /* избранное и заметки: колонка по центру поля, стрелка «Назад» не нужна, разделы стоят слева */
   .rd-tab > div:not([class]) { width: 100%; max-width: 760px; margin-inline: auto; }
-  .rd-tab-back { visibility: hidden; }
 
   /* страница книги: карточка слева, вкладки и текст справа */
   .bk { min-height: 100%; }
@@ -147,7 +124,6 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
   .rd-page { --text-callout: var(--t-body); --lh-callout: var(--l-body); --ls-callout: var(--k-body); --text-subhead: var(--t-body); --lh-subhead: var(--l-body); --ls-subhead: var(--k-body); }
   .rd-page .rd-blocks { font-size: var(--t-read); line-height: var(--l-read); letter-spacing: 0; }
   .mini-player { max-width: 520px !important; }
-  .lib-main:has(.rd-page) ~ .mini-player { bottom: 72px !important; }     /* над строкой «Назад · К главе · Вперёд» */
 
   /* меню и листы — карточкой посреди окна */
   .bms-scrim { align-items: center !important; }
@@ -157,7 +133,6 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
   .np-sheet:not([data-open]) { transform: translateX(-50%) translateY(calc(100% + 60px)) !important; box-shadow: none; }
   .lib-toast, .lib-pdf { bottom: 32px; }
   .mini-player ~ :is(.lib-toast, .lib-pdf) { bottom: 92px; }
-  .lib-main:has(.rd-page) ~ .mini-player ~ :is(.lib-toast, .lib-pdf) { bottom: 148px; }
 }
 @media screen {
   .rd-chapter-source { flex: 1; min-width: 0; padding-left: 4px; text-align: left; white-space: nowrap; display: grid; grid-template-columns: minmax(0, max-content) minmax(44px, auto); column-gap: 8px; align-items: center; justify-content: start; }
@@ -174,7 +149,7 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 :root[data-theme='dark'] { --side-bg: #000; }
 
 /* Под тёмным листом чтения сохраняем прокрутку, но убираем перекрытые кнопки из обхода клавишей Tab.
-   От 1069 глава и стих видны рядом. Светлая тема не меняется. */
+   Под стихом глава скрыта на всех экранах. */
 @media screen {
   /* Вкладки библиотеки за полноэкранным листом не участвуют в обходе Tab. */
   :root[data-theme='dark'] .lib-main:has(> .bk[data-reader-layer]) ~ .gtab-wrap { display: none; }
@@ -186,20 +161,7 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
   :root[data-theme='dark'] .lib-pane .rd-chapter > header > button:first-child + div { padding-inline-start: 4px !important; }
   :root[data-theme='dark'] .lib-pane .rd-verse > header > button:first-child + div { padding-inline-start: 7px !important; }
 }
-@media screen and (width < 1069px) {
-  :root[data-theme='dark'] .lib-pane .bk[data-reader-layer='verse'] > .rd-chapter { visibility: hidden; }
-}
-
-/* На широком экране два листа занимают свои области. В WebKit динамический :has
-   не всегда пересчитывает ширину уже открытой главы; используем состояние самой читалки. */
-@media screen and (min-width: 1069px) {
-  :root[data-theme='dark'] .lib-pane .bk[data-reader-layer='verse'] > .rd-chapter {
-    left: 0; right: auto !important; width: 380px !important; max-width: 380px !important; margin: 0 !important;
-  }
-  :root[data-theme='dark'] .lib-pane .bk[data-reader-layer='verse'] > .rd-verse {
-    left: 380px !important; right: 0; width: auto !important; min-width: 0;
-  }
-}
+:root[data-theme='dark'] .lib-pane .bk[data-reader-layer='verse'] > .rd-chapter { visibility: hidden; }
 
 /* iPad стоя: поле уже 700, страница книги в одну колонку */
 @media (min-width: 735px) and (max-width: 1068px) {
@@ -211,8 +173,6 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
   :root { --side: 288px; }
   .bk-body { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); column-gap: 44px; }
   /* стих рядом со списком главы */
-  .lib-pane:has(.rd-verse) .rd-chapter { right: auto; margin: 0; width: 380px; border-right: 1px solid var(--color-hairline); }
-  .lib-pane:has(.rd-verse) .rd-verse { left: 380px; width: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .bms-sheet { animation: none !important; } .lib-more svg { transition: none; } }
 /* Обложка с фотографией: на ней только название, лицо остаётся открытым. */
@@ -302,4 +262,13 @@ html:not(.lib-print) .lib [style*="Georgia"] { font-family: var(--font-scripture
   .rd-source-line > span { grid-column: 1; grid-row: 2; align-self: start; overflow: hidden; text-overflow: ellipsis; }
   .rd-source-book { line-height: inherit; grid-column: 2; grid-row: 1 / 3; min-width: 44px; width: fit-content; max-width: 100%; padding-block: calc((44px - 1lh) / 2); color: inherit; text-decoration: underline solid; text-decoration-thickness: 1px; text-underline-offset: 0.22em; overflow: hidden; text-overflow: ellipsis; }
   .rd-source-book:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+}
+
+.lib-site .ln-strip { margin-top: calc(var(--bar) + env(safe-area-inset-top, 0px)); height: 52px; padding-top: 0; }
+.lib-site .ln.open { z-index: 2000; }
+.lib .rd-next { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 24px 0 calc(24px + env(safe-area-inset-bottom)); }
+.lib .rd-next button { min-height: 44px; min-width: 44px; }
+.lib-pane:has(.mini-player) .rd-next { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+@media (max-width: 734px) {
+  .lib .lib-pane { transform: translateZ(0); }
 }

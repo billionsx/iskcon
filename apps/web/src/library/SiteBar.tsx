@@ -7,6 +7,7 @@ import { footBar, globalBar, localBar, nextBar, type Menu } from "../dhama/menu/
 import { wireFoot, wireMenu } from "../dhama/menu/menu.client";
 import "../dhama/menu/menu.css";
 import { BASE, LANG } from "../i18n";
+import { useLibraryLinks } from "./useLibraryLinks";
 import { SHELF_NAME } from "./shell";
 
 /** here — адрес из ../dhama/pages.ts: полка, её поиск, избранное, заметки; у книги адрес полки и своё имя. */
@@ -23,16 +24,51 @@ function useLight(): boolean {
   return light;
 }
 
-/** other меняется с каждым переходом, поэтому ссылка языка правится на месте, а меню заново не строится. */
-export function SiteBar({ place }: { place: Place }) {
-  const box = useRef<HTMLDivElement>(null), light = useLight(), { here, other } = place, html = useMemo(() => { const m = menu(place, light); return globalBar(m) + localBar(m); }, [here, light]);   // eslint-disable-line react-hooks/exhaustive-deps
+/** Внутри книги прокручивается не окно, а активный лист. */
+export function SiteBar({ place, work, path, tabs, go }: {
+  place: Place; work?: string; path: string;
+  tabs: readonly { href: string; label: string }[]; go: (url: string) => void;
+}) {
+  const box = useRef<HTMLDivElement>(null);
+  const route = useRef(go);
+  route.current = go;
+  const { links, current } = useLibraryLinks(work, path);
+  const places = [...tabs, ...links].map(x => ({
+    ...x, ...(x.href === BASE || x.href.startsWith(BASE + "/") ? { to: x.href } : {}),
+  }));
+  const m = { ...menu(place, false), places };
+  const html = globalBar(m) + localBar(m);
+  const active = places.findIndex(x => x.href === current);
   useEffect(() => {
-    const el = box.current!; el.innerHTML = html;
-    const c = wireMenu(el, {}); c.quiet(true);      // строка страницы не всплывает: разделы полки и оглавление книги всегда на экране
-    return () => c.stop();
-  }, [html]);
-  useEffect(() => { box.current?.querySelector(`.gn-tongue[hreflang="${ELSE}"]`)?.setAttribute("href", other); }, [other, html]);
-  return <div ref={box} className="lib-site" />;
+    const el = box.current!;
+    const main = document.querySelector<HTMLElement>("main.lib-main");
+    if (!main) return;
+    el.innerHTML = html;
+    let wired: ReturnType<typeof wireMenu> | undefined;
+    let last: HTMLElement | undefined;
+    const bind = () => {
+      const scroller = main.querySelector<HTMLElement>(".rd-verse > [data-read-scroll]")
+        ?? main.querySelector<HTMLElement>(".rd-chapter > [data-read-scroll]") ?? main;
+      if (scroller === last) return;
+      wired?.stop();
+      last = scroller;
+      wired = wireMenu(el, {
+        scroller,
+        onTop: () => { scroller.scrollTop = 0; },
+        onGo: (url: string) => {
+          if (url !== BASE && !url.startsWith(BASE + "/")) return false;
+          route.current(url);
+          return true;
+        },
+      });
+      wired.place(active);
+    };
+    bind();
+    const observer = new MutationObserver(bind);
+    observer.observe(main, { childList: true, subtree: true });
+    return () => { observer.disconnect(); wired?.stop(); };
+  }, [html, active, path]);
+  return <div ref={box} className="lib-site" data-pinned-menu="" />;
 }
 
 /** Низ страницы: переход к следующей (на полке и у книги) и указатель сайта. */
