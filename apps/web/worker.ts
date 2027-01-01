@@ -44,6 +44,7 @@ import { HINT, isOpen as inSearch, pack, robots } from "./src/seo/policy";
 import { ldTag } from "./src/seo/dress";
 import { fillLibrary, lead } from "./src/library/seo";
 import { pre, first, firstAt, shareOf, early, wordsAt } from "./src/seo/pre";
+import { appScreen, LOOKUP, missingPage, type Match } from "./src/seo/fallback";
 import { sitemapAt } from "./src/seo/sitemap";
 import { fill as fillWork, firstWords, textHtml, worksAt, type Text as WorkText } from "./src/library/acharya/works";
 
@@ -582,29 +583,27 @@ const OG_SECTIONS: Record<string, [string, string]> = {
 };
 const OG_BRAND = "Mahābhāva Dhāma.";   // 26.12.2026: у сайта одно имя: имя во вкладке и в превью то же, что в шапке
 
-/** Превью страницы личности (/<id> в корне): имя и одна строка из карточки.
- *  Дёргается только для односегментного адреса, который не книга и не раздел; читает
- *  единицы строк по индексу. База недоступна или медлит дольше 500 мс — остаётся общее
- *  превью: страница не должна ждать превью. */
-async function ogForEntity(url: URL, env: Env, base: OG): Promise<OG> {
-  const segs = url.pathname.split("/").filter(Boolean);
-  if (segs.length !== 1 || base.title !== OG_BRAND || !/^[a-z0-9][a-z0-9-]{1,80}$/.test(segs[0])) return base;
+/** null означает подтверждённое отсутствие. При сбое базы разрешаем приложению
+ * повторить поиск, не превращая временный отказ в постоянное удаление адреса. */
+async function ogForEntity(url: URL, env: Env, base: OG): Promise<OG | null> {
+  const path = url.pathname.replace(/\/+$/, "") || "/";
+  if (appScreen(path)) return base;
+  let timeout: ReturnType<typeof setTimeout> | undefined;
   try {
     const row = await Promise.race([
-      env.DB.prepare(
-        `SELECT (SELECT value FROM entity_names WHERE entity_id = ?1 AND lang = 'ru' AND kind = 'canonical' LIMIT 1) AS name,
-                (SELECT summary FROM entity_profiles WHERE entity_id = ?1) AS summary`
-      ).bind(segs[0]).first<{ name: string | null; summary: string | null }>(),
-      new Promise<null>((r) => setTimeout(() => r(null), 500)),
+      env.DB.prepare(LOOKUP).bind(path.slice(1), path).first<Match>(),
+      new Promise<null>(resolve => { timeout = setTimeout(() => resolve(null), 500); }),
     ]);
-    if (!row?.name) return base;
+    if (!row) return base;
+    if (!row.entity && !row.content && !row.prayer) return null;
+    if (!row.entity || !row.name) return base;
     const sum = (row.summary || "").replace(/\s+/g, " ").trim();
     return {
       ...base,
       title: `${row.name}. ${OG_BRAND}`,
       description: sum ? (sum.length > 200 ? sum.slice(0, 197).replace(/[\s,;:—-]+\S*$/, "") + "…" : sum) : base.description,
     };
-  } catch { return base; }
+  } catch { return base; } finally { clearTimeout(timeout); }
 }
 
 /** Derive share metadata from the route. Books come straight from books.ts (single source);
@@ -4046,6 +4045,13 @@ export default {
     }
     if (ct.includes("text/html")) {
       const og = await ogForEntity(url, env, ogFor(url));
+      if (!og) {
+        const head = request.method === "HEAD";
+        const files = head ? null : await env.ASSETS.fetch(new Request(url.origin + "/seo/files.json"))
+          .then(r => r.ok && r.headers.get("Content-Type")?.includes("application/json") ? r.json<{ css?: string[] }>() : null)
+          .catch(() => null);
+        return missingPage(url.pathname, head, files?.css);
+      }
       /* Слова презентации для тех, кто скриптов не запускает: src/seo/pre.ts, собирает tools/seo/text.cjs. */
       const shown = inSearch(url.pathname) && !url.search.includes("pdf"), here = url.pathname === "/mahabhava" ? "/" : url.pathname, own = async (p: string) => { const r = await env.ASSETS.fetch(new Request(url.origin + p)).catch(() => null), t = r?.ok ? await r.text() : ""; return t.includes("<!doctype") ? "" : t; };
       const [words, files, top] = shown ? await Promise.all([own(wordsAt(here)), own("/seo/files.json"), own(firstAt(here))]) : ["", "", ""];
