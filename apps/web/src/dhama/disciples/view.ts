@@ -51,7 +51,7 @@ export function makeView(D) {
   /** Когда и где, одной строкой: для найденных имён. */
   const line = (p) => [p[2] ? say(p[2]) : W.noDate, where(p) + (p[4].q ? `, ${W.unsure}` : "")].filter((x) => x && !x.startsWith(",")).join(" · ");
   const hit = (i) => `<li><button type="button" data-i="${i}"><b>${esc(full(D.p[i]))}</b><span>${esc(line(D.p[i]))}</span></button></li>`;
-  /** Карточка одного ученика: только посвящения, даты и место. */
+  /** Карточка одного ученика: сведения с одним источником сгруппированы под общей ссылкой. */
   const card = (i) => {
     const p = D.p[i], x = p[4], letter = (d) => `${W.letter} ${say(d)}`, rows = [];
     const how = (k, d) => (k === "c" ? W.dayKnown : k === "l" ? letter(d) : "");
@@ -59,7 +59,13 @@ export function makeView(D) {
     rows.push([W.place, where(p) || W.noPlace, x.q ? W.unsure : ""]);
     if (x.s2) rows.push([W.second, x.s2[1] === "l" ? say(x.s2[0].slice(0, 7)) : say(x.s2[0]), how(x.s2[1], x.s2[0])]);
     if (x.s3) rows.push([W.sannyasa, x.s3[2], x.s3[0] ? (x.s3[1] === "b" ? `${W.before} ${ru ? x.s3[0] + nb + "год" : x.s3[0]}` : x.s3[1] === "l" ? letter(x.s3[0]) : ru ? low(say(x.s3[0])) : say(x.s3[0])) : ""]);
-    return `<h2 id="who-name">${esc(p[0])}${p[1] ? ` <i>${END[p[1]].replace(" ", nb)}</i>` : ""}</h2><dl>${rows.map(([a, b, c]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}${c ? `<small>${esc(c)}</small>` : ""}</dd></div>`).join("")}</dl>`;
+    const sources = new Map();
+    for (const fact of D.profiles?.[i] || []) {
+      rows.push([fact.label, fact.date ? say(fact.date) + " · " + fact.value : fact.value, ""]);
+      sources.set(fact.url, fact.source);
+    }
+    const refs = [...sources].map(([url, title]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)}</a>`).join("");
+    return `<h2 id="who-name">${esc(p[0])}${p[1] ? ` <i>${END[p[1]].replace(" ", nb)}</i>` : ""}</h2><dl>${rows.map(([a, b, c]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}${c ? `<small>${esc(c)}</small>` : ""}</dd></div>`).join("")}</dl>${refs}`;
   };
   return { year, place, hit, card, num, many, full, line, YEARS };
 }

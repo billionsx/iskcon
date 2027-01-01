@@ -98,6 +98,7 @@ blockquote footer { margin-top: 24px; color: var(--d-ink-2); font-size: var(--t-
 #who::backdrop { background: rgba(0, 0, 0, .56); }
 #who-in { padding: 40px max(25px, env(safe-area-inset-left, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)); }
 #who h2 { padding-right: 48px; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); }
+#who-in > a { display: flex; align-items: center; min-height: 44px; color: inherit; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); overflow-wrap: anywhere; }
 #who dl { margin-top: 24px; } #who dl div { padding: 14px 0; border-top: .5px solid var(--line); }
 #who dt { color: var(--d-ink-2); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); } #who dd { margin: 2px 0 0; } #who dd::first-letter { text-transform: uppercase; } #who small { display: block; color: var(--d-ink-2); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
 #who .x { position: absolute; z-index: 1; top: 18px; right: 18px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--d-well); } #who .x svg { width: 18px; height: 18px; } #who .x::after { content: ""; position: absolute; inset: -6px; }
