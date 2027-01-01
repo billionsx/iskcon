@@ -1,0 +1,22 @@
+  окно place-puri: 337…843 из 1180
+  окно ed-tlc: 287…893 из 1180
+
+══ /ru/ramananda-ray 820 · экранов 32.8 · находок 1 · 47 с
+  главных заголовков: 1
+    0 ×1 | Шрила Рамананда Рай. Махабхава Дхама
+  окно place-puri: 337…843 из 1180
+  окно ed-tlc: 287…893 из 1180
+
+══ /ramananda-ray 820 · экранов 32.2 · находок 1 · 42 с
+  главных заголовков: 1
+    0 ×1 | Śrīla Rāmānanda Rāya. Mahābhāva Dhāma
+  окно place-puri: 337…843 из 1180
+
+══ /ru/bhaktivinoda 820 · экранов 42.0 · находок 2 · 50 с
+  слово разорвано по дефису: 1
+    b-bv-day > bv-sung ×1 | āloka- / praveśa
+  снимок мягкий, крупнее нет: 1
+    /media/persona/bhaktivinoda/family-1022.webp ×1 | bv-near > IMG 0.88
+  окно place-puri: 337…843 из 1180
+
+══ /ru/srila-prabhupada 820 · экранов 24.5 · находок 0 · 34 с
