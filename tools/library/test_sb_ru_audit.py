@@ -1,4 +1,4 @@
-from sb_ru_audit import BASE, NO_SCRIPT, REFERENCE, check
+from sb_ru_audit import BASE, NO_SCRIPT, REFERENCE, TOTALS, check
 
 
 def sample(canto):
@@ -40,4 +40,25 @@ if __name__=="__main__":
         data=sample(canto)
         data["verses"][0]["texts"]=[]
         assert check(data,canto)["errors"]
+    assert tuple(map(sum,zip(*TOTALS.values()))) == (335,13000,14090)
+    # Тест известных сумм песней 3–12. Искусственное распределение по главам
+    # не выдаётся за настоящую ведомость: ответ обязан остаться неполным.
+    for canto in range(3,13):
+        chapters,pages,numbers=TOTALS[canto]
+        data={"work":"sb","verses":[]}
+        for ch in range(1,chapters+1):
+            key=f"sb.{canto}.{ch}"
+            rows=pages//chapters + (ch <= pages%chapters)
+            for j in range(1,rows+1):
+                extra=numbers-pages if (ch,j)==(chapters,rows) else 0
+                no=f"{j}-{j+extra}" if extra else str(j)
+                data["verses"].append({"id":key+"."+no,"division_id":key,
+                    "translit":"T","devanagari":"D","tokens":[["w","m"]],
+                    "texts":[{"edition_id":"sb-ru","translation":"T","purport":""}]})
+        result=check(data,canto)
+        assert result["total"][:2]==[pages,numbers]
+        assert result["errors"]==["no independent per-chapter/commentary counts: obtain where report"]
+        data["verses"].pop()
+        assert "canto total" in check(data,canto)["errors"]
+        print(canto,result["total"][:2],"needs where")
     print("OK")

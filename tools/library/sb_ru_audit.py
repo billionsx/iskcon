@@ -1,9 +1,9 @@
-"""Сверка песней 1 и 2 по локальной выгрузке. Никаких текстов в журнале."""
+"""Сверка 12 песней по локальной выгрузке. Никаких текстов в журнале."""
 import argparse
 import gzip
 import json
 import re
-from collections import Counter, defaultdict
+from collections import defaultdict
 
 # Страницы / номера / комментарии, ведомости №26 (8268041650, 8276182889).
 BASE = {
@@ -13,6 +13,14 @@ BASE = {
         (29,36,28),(43,45,42),(49,50,47),(39,40,36)],
     2: [(39,39,36),(37,37,35),(20,25,20),(24,25,23),(38,42,38),
         (40,46,36),(50,53,49),(29,29,26),(46,46,43),(47,51,42)],
+}
+# Главы / страницы / номера по ведомости №26 (8269668623).
+# Это контроль целой песни, не пословная сверка и не точные числа глав 3–12.
+TOTALS = {
+    1: (19,779,808), 2: (10,370,393), 3: (33,1388,1416),
+    4: (31,1387,1445), 5: (26,650,668), 6: (19,760,851),
+    7: (15,676,750), 8: (24,848,931), 9: (24,846,960),
+    10: (90,3572,3936), 11: (31,1244,1367), 12: (13,480,565),
 }
 NO_SCRIPT = {1: {"sb.1.16.25"}, 2: {"sb.2.8.8"}}
 REFERENCE = {1: {"sb.1.19.40"}, 2: {"sb.2.6.25", "sb.2.6.40-41", "sb.2.10.51"}}
@@ -26,9 +34,11 @@ def check(data, canto, edition="sb-ru"):
         if verse["division_id"].startswith(f"sb.{canto}."):
             rows[verse["division_id"]].append(verse)
     bad, count, missing, marks = [], [], set(), {}
-    if set(rows) != {f"sb.{canto}.{n}" for n in range(1,len(BASE[canto])+1)}:
+    chapters, pages, numbers = TOTALS[canto]
+    exact = canto in BASE
+    if set(rows) != {f"sb.{canto}.{n}" for n in range(1,chapters+1)}:
         bad.append("chapter set")
-    for chapter, expected in enumerate(BASE[canto],1):
+    for chapter in range(1,chapters+1):
         key = f"sb.{canto}.{chapter}"
         last, annotated = 0, 0
         for v in rows[key]:
@@ -52,26 +62,34 @@ def check(data, canto, edition="sb-ru"):
                 bad.append(ref + " missing field")
             p = t.get("purport") or ""
             annotated += bool(p.strip())
-            if ref in REFERENCE[canto]:
+            if ref in REFERENCE.get(canto, ()):
                 marks[ref] = {"chars": len(p), "line_lengths": list(map(len,p.splitlines())),
                               "joins": len(re.findall(r"[.:;!?…,](?=[^\W\d_])",p)),
                               "end_marker": p.find("КОНЕЦ")}
         result = (len(rows[key]),last,annotated)
         count.append(result)
-        if result != expected:
+        if exact and result != BASE[canto][chapter-1]:
             bad.append(key + " count")
-    if missing != NO_SCRIPT[canto]:
+    if exact and missing != NO_SCRIPT[canto]:
         bad.append("missing script set differs")
-    if set(marks) != REFERENCE[canto]:
+    if exact and set(marks) != REFERENCE[canto]:
         bad.append("control reference missing")
-    return {"canto": canto, "counts": count, "total": list(map(sum,zip(*count))),
+    total = list(map(sum,zip(*count)))
+    if total[:2] != [pages,numbers]:
+        bad.append("canto total")
+    if not exact:
+        bad.append("no independent per-chapter/commentary counts: obtain where report")
+        if missing:
+            bad.append("missing script set not yet independently checked")
+    return {"canto": canto, "counts": count, "total": total,
+            "reference_granularity": "chapter" if exact else "canto",
             "missing_script": sorted(missing), "control": marks, "errors": bad}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source")
-    parser.add_argument("--canto", type=int, choices=BASE, required=True)
+    parser.add_argument("--canto", type=int, choices=TOTALS, required=True)
     parser.add_argument("--edition", default="sb-ru")
     args = parser.parse_args()
     with gzip.open(args.source,"rt",encoding="utf8") as stream:
