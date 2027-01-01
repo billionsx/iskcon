@@ -113,8 +113,8 @@
    img.loading=big?"eager":"lazy";img.decoding="async";
    img.onerror=()=>{if(img.getAttribute("src")!==x.preview){img.src=x.preview;return}
     img.replaceWith(el("span",u[14],"sp-note"))};
-   /* Собственные копии пока малы: в просмотре снимок не растягивается больше чем вдвое, чтобы не расплываться. */
-   if(big)img.onload=()=>{img.style.width=img.naturalWidth*2+"px"};
+   /* Собственные копии пока малы: в просмотре снимок растягивается не больше чем в полтора раза, чтобы не расплываться. */
+   if(big)img.onload=()=>{img.style.width=img.naturalWidth*1.5+"px"};
    img.src=big?x.full:x.preview;return img;
   }
   function step(dir){
