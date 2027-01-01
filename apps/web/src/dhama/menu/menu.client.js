@@ -76,5 +76,21 @@ export function wireFoot(root, hooks) {
   };
   /* «Дальше» проявляется, когда до него дошли, строка за строкой, как у Apple */
   const nx = root.querySelector(".nx"), seen = nx && nx.getBoundingClientRect().top > innerHeight ? new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { nx.classList.remove("wait"); seen.disconnect(); } }, { rootMargin: "0px 0px -12% 0px" }) : null; if (seen) { nx.classList.add("wait"); seen.observe(nx); }
-  root.addEventListener("click", click); return () => { if (seen) { seen.disconnect(); nx.classList.remove("wait"); } root.removeEventListener("click", click); };
+  // Заголовок и ссылки подвала меняют вид на границе iPad/desktop; удерживаем только живую цель клавиатуры.
+  const wide = matchMedia("(min-width: 834px)"), section = (a) => a?.closest?.(".gf-map section"), shown = (a) => a?.isConnected && a.getClientRects().length && getComputedStyle(a).visibility === "visible";
+  let desktop = wide.matches, last = section(document.activeElement) && root.contains(document.activeElement) ? document.activeElement : null;
+  const remember = (e) => { last = section(e.target) && root.contains(e.target) ? e.target : null; };
+  const leave = (e) => { if (e.target === last && !e.relatedTarget && wide.matches === desktop && shown(last)) last = null; };
+  const outside = (e) => { if (!section(e.target) || !root.contains(e.target)) last = null; };
+  const flip = () => {
+    desktop = wide.matches; const a = document.activeElement, s = section(last);
+    if (!s || !last?.isConnected || !root.contains(last) || !document.hasFocus() || (a !== last && (a !== document.body && a !== document.documentElement || shown(last)))) return;
+    const b = s.querySelector("h3 button"), target = desktop && last === b ? s.querySelector("ul a") : last;
+    if (!desktop && target !== b && b && !s.classList.contains("on")) { s.classList.add("on"); b.setAttribute("aria-expanded", "true"); }
+    if (!shown(target)) return; target.focus({ preventScroll: true }); if (document.activeElement !== target) return;
+    const r = target.getBoundingClientRect(), hit = document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2);
+    if (r.top < 0 || r.bottom > innerHeight || r.left < 0 || r.right > innerWidth || !target.contains(hit)) target.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
+  };
+  document.addEventListener("focusin", remember); document.addEventListener("focusout", leave); document.addEventListener("pointerdown", outside, true); wide.addEventListener("change", flip);
+  root.addEventListener("click", click); return () => { if (seen) { seen.disconnect(); nx.classList.remove("wait"); } root.removeEventListener("click", click); document.removeEventListener("focusin", remember); document.removeEventListener("focusout", leave); document.removeEventListener("pointerdown", outside, true); wide.removeEventListener("change", flip); };
 }
