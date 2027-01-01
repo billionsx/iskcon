@@ -1723,7 +1723,7 @@ function ChapterPage({ darkLibrary = false, Heading = "h1", splitReader = false,
 
   const nextBar = (
     (onToContents || prevChapter || nextChapter) && (
-        <nav className={LIB ? "nx rd-next" : undefined} style={LIB ? undefined : { flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 10px calc(8px + env(safe-area-inset-bottom))", background: PAPER, borderTop: `0.5px solid ${LINE}` }}>
+        <nav className={LIB ? "rd-next" : undefined} style={LIB ? undefined : { flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 10px calc(8px + env(safe-area-inset-bottom))", background: PAPER, borderTop: `0.5px solid ${LINE}` }}>
           <NavAction arrow="prev" disabled={!prevChapter} onClick={() => prevChapter && onOpenChapter?.(prevChapter)}>{tx("Назад#глава")}</NavAction>
           <NavAction onClick={() => onToContents?.(chapter.id)}>{tx("К содержанию")}</NavAction>
           <NavAction arrow="next" disabled={!nextChapter} onClick={() => nextChapter && onOpenChapter?.(nextChapter)}>{tx("Вперёд#глава")}</NavAction>
@@ -2327,7 +2327,7 @@ function ProseChapterPage({ Heading = "h1", splitReader = false, chapter, chapte
   };
 
   const nextBar = (
-    <nav className={LIB ? "nx rd-next" : undefined} style={LIB ? undefined : { flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 10px calc(8px + env(safe-area-inset-bottom))", background: PAPER, borderTop: `0.5px solid ${LINE}` }}>
+    <nav className={LIB ? "rd-next" : undefined} style={LIB ? undefined : { flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 10px calc(8px + env(safe-area-inset-bottom))", background: PAPER, borderTop: `0.5px solid ${LINE}` }}>
         <NavAction arrow="prev" disabled={!prev} onClick={() => prev && onOpenChapter(prev)}>{tx("Назад#глава")}</NavAction>
         <NavAction onClick={() => onToContents(chapter.id)}>{tx("К содержанию")}</NavAction>
         <NavAction arrow="next" disabled={!next} onClick={() => next && onOpenChapter(next)}>{tx("Вперёд#глава")}</NavAction>
@@ -2537,8 +2537,10 @@ function VerseReader({ semanticHeading = false, splitReader = false, navigationF
       if (box && target) box.scrollTop += target.getBoundingClientRect().top - box.getBoundingClientRect().top;
     };
     reveal();
+    const unsubscribe = subscribeNav(reveal);
     window.addEventListener("hashchange", reveal);
     return () => {
+      unsubscribe();
       window.removeEventListener("hashchange", reveal);
     };
   }, [data]);
@@ -2558,7 +2560,7 @@ function VerseReader({ semanticHeading = false, splitReader = false, navigationF
 
   const VerseTitle = semanticHeading ? "h1" : "div";
   const nextBar = (
-    <nav className={LIB ? "nx rd-next" : undefined} style={LIB ? undefined : { flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 10px calc(8px + env(safe-area-inset-bottom))", background: PAPER, borderTop: `0.5px solid ${LINE}` }}>
+    <nav className={LIB ? "rd-next" : undefined} style={LIB ? undefined : { flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 10px calc(8px + env(safe-area-inset-bottom))", background: PAPER, borderTop: `0.5px solid ${LINE}` }}>
         <NavAction arrow="prev" disabled={!data?.prev} onClick={() => data?.prev && onNavigate(data.prev)}>{tx("Назад#глава")}</NavAction>
         <NavAction onClick={onToChapter}>{tx("К главе")}</NavAction>
         <NavAction arrow="next" disabled={!data?.next} onClick={() => data?.next && onNavigate(data.next)}>{tx("Вперёд#глава")}</NavAction>

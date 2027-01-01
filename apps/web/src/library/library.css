@@ -264,6 +264,7 @@ html:not(.lib-print) .lib [style*="Georgia"] { font-family: var(--font-scripture
   .rd-source-book:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 }
 
+.lib-site .ln.on { transition: none; }
 .lib-site .ln-strip { margin-top: calc(var(--bar) + env(safe-area-inset-top, 0px)); height: 52px; padding-top: 0; }
 .lib-site .ln.open { z-index: 2000; }
 .lib .rd-next { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 24px 0 calc(24px + env(safe-area-inset-bottom)); }
