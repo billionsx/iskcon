@@ -35,7 +35,7 @@ export function wireMenu(root, hooks) {
     /* лист, открытый клавишей, не закрывается от мыши, которая просто лежит над страницей: сравнивается место указателя */
   let spot = ""; const seat = (e) => `${e.clientX} ${e.clientY}`;
   on($(".gn-veil"), "pointermove", (e) => { if (e.pointerType === "mouse" && spot && seat(e) !== spot) panel(-1); }); on(document, "pointermove", (e) => { spot = seat(e); }, { passive: true }); on($(".gn-veil"), "click", () => shut());
-  const flip = () => { whole(false); card && spread(false); }; wide.addEventListener("change", flip); off.push(() => wide.removeEventListener("change", flip));
+  const flip = () => { const a = document.activeElement, item = items.findIndex(x => x.contains(a)), inGlobal = item >= 0 || a === burger || a === world || a === $(".gn-back"), inLocal = card && card.contains(a) && big, k = cur >= 0 ? cur : item >= 0 ? item : a === world ? last : 0; whole(false); card && spread(false, inLocal); if (inGlobal) { const target = wide.matches ? $(".gn-top", items[k]) : k === last && world ? world : burger; target?.focus({ preventScroll: true }); } }; wide.addEventListener("change", flip); off.push(() => wide.removeEventListener("change", flip));
 
   /* ── строка страницы ── */
   let big = false, shown = false, quiet = false;
