@@ -46,7 +46,7 @@ export const glanceBlock = (m?: MapData): Block => (c, s) => {
   const stops = (c.p.story.find((x) => x.own?.stops)?.own?.stops ?? []) as Stop[];
   const cards = (s.own?.cards ?? []) as Card[];
   const body = (x: Card) => {
-    if (x.kind === "photo") return `${picture(c, x.media!, "(max-width: 734px) 82vw, 372px")}<span class="pl-shade"></span><span class="pl-eye">${w(c, x.label)}</span><p class="pl-cap">${w(c, x.small)}</p>`;
+    if (x.kind === "photo") return `${picture(c, x.media!, "(max-width: 734px) 200vw, 870px")}<span class="pl-shade"></span><span class="pl-eye">${w(c, x.label)}</span><p class="pl-cap">${w(c, x.small)}</p>`;
     if (x.kind === "words") return `<span class="pl-eye">${w(c, x.label)}</span><p class="pl-gold">${(x.lines ?? []).map((l) => `<span>${w(c, l)}</span>`).join("")}</p><p class="pl-cap">${w(c, x.small)}</p>`;
     if (x.kind === "map" && m) return `<span class="pl-chart">${chart(m, stops, x.label[c.lang], 12)}</span><span class="pl-eye">${w(c, x.label)}</span><p class="pl-cap">${w(c, x.small)}</p>`;
     if (x.kind === "name" || x.kind === "date") return `<span class="pl-eye">${w(c, x.label)}</span><p class="pl-big">${w(c, x.big)}</p><p class="pl-cap">${w(c, x.small)}</p>`;
@@ -60,7 +60,7 @@ interface Step { say: string; reply: string }
 
 export const blocks: Record<string, Block> = {
   /** Первый экран: подлинный снимок во весь экран, имя и одна строка писания поверх его нижнего края. */
-  "pl-hero": (c, s) => `<div class="pl-hero"><figure>${picture(c, s.media!, "(max-width: 734px) 170vw, 100vw", { eager: true })}</figure><div class="pl-hero-in"><p class="pl-kick">${w(c, s.chapter)}</p><h1>${s.title![c.lang].split("\n").map((x) => `<span>${set(x, c.lang)}</span>`).join(" ")}</h1><blockquote class="pl-line"><p>${keyOf(c, s.cite!)}</p>${ref(c, s.cite!)}</blockquote></div></div>`,
+  "pl-hero": (c, s) => `<div class="pl-hero"><figure>${picture(c, s.media!, "(max-width: 734px) 220vw, 140vw", { eager: true })}</figure><div class="pl-hero-in"><p class="pl-kick">${w(c, s.chapter)}</p><h1>${s.title![c.lang].split("\n").map((x) => `<span>${set(x, c.lang)}</span>`).join(" ")}</h1><blockquote class="pl-line"><p>${keyOf(c, s.cite!)}</p>${ref(c, s.cite!)}</blockquote></div></div>`,
   /** Лента глав: всегда под рукой, показывает, где читатель. */
   "pl-tabs": (c) => `<nav class="pl-tabs" aria-label="${say(c, UI.tabs)}"><ol>${c.p.story.filter((x) => x.own?.tab).map((x) => `<li><a href="#${x.id}">${w(c, x.own!.tab as Words)}</a></li>`).join("")}</ol></nav>`,
   "pl-glance": glanceBlock(),
@@ -74,7 +74,7 @@ export const blocks: Record<string, Block> = {
   /** Главная сцена: что от личности живёт в беспрецедентной волне. Линия идёт от её времени к нашему, у каждого шага свой источник. */
   "pl-wave": (c, s) => `<div class="wrap">${head(c, s)}<ol class="pl-wave">${((s.own?.steps ?? []) as { label: Words; text: Words; cite?: string }[]).map((x) => `<li><p class="pl-when">${w(c, x.label)}</p><p class="pl-what">${w(c, x.text)}</p>${x.cite ? `<blockquote><p>${keyOf(c, x.cite)}</p>${ref(c, x.cite)}</blockquote>` : ""}</li>`).join("")}</ol></div>`,
   /** Связи: ряд карточек под пальцем. У каждой связи источник. */
-  "pl-ties": (c, s) => `<div class="wrap">${head(c, s)}</div><div class="pl-row pl-people" tabindex="0" role="region" aria-label="${esc(s.title![c.lang])}"><ol>${((s.own?.items ?? []) as { kind: Words; name: Words; cite: string }[]).map((x) => `<li><span class="pl-eye">${w(c, x.kind)}</span><b>${w(c, x.name)}</b><p>${keyOf(c, x.cite)}</p>${ref(c, x.cite)}</li>`).join("")}</ol></div>${s.own?.note ? `<div class="wrap pl-under"><p class="pl-note">${w(c, s.own.note as Words)}</p></div>` : ""}`,
+  "pl-ties": (c, s) => `<div class="wrap">${head(c, s)}</div><div class="pl-row pl-people" tabindex="0" role="region" aria-label="${esc(s.title![c.lang])}"><ol>${((s.own?.items ?? []) as { kind: Words; name: Words; cite: string; media?: string }[]).map((x) => `<li>${x.media ? `<figure>${picture(c, x.media, "96px")}</figure>` : ""}<span class="pl-eye">${w(c, x.kind)}</span><b>${w(c, x.name)}</b><p>${keyOf(c, x.cite)}</p>${ref(c, x.cite)}</li>`).join("")}</ol></div>${s.own?.note ? `<div class="wrap pl-under"><p class="pl-note">${w(c, s.own.note as Words)}</p></div>` : ""}`,
   /** В двух лилах: имя в Гауранга Лиле и имя в Радха Кришна Лиле сходятся; слова тех, кто говорит иначе, открываются по нажатию. */
   "pl-two": (c, s) => { const o = s.own as Record<string, Words>; return `<div class="wrap"><div class="pl-head rise"><p class="pl-kick">${w(c, s.chapter)}</p><h2 class="pl-hide">${w(c, s.title)}</h2></div><div class="pl-pair"><p class="pl-a"><span>${w(c, o.hereIn)}</span><b>${w(c, o.here)}</b></p><p class="pl-b"><span>${w(c, o.thereIn)}</span><b>${w(c, o.there)}</b></p></div><blockquote class="pl-pull rise"><p>${keyOf(c, s.cite!)}</p>${by(c, s.cite!)}</blockquote>${more(c, [s.cite!, ...(s.cites ?? [])], o.other)}</div>`; },
   /** Конец страницы плиткой: место в Махабхава Дхаме и святой день. */
