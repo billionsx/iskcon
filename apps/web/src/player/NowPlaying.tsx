@@ -378,23 +378,42 @@ function Scrubber({ current, duration, loading, onSeek }: {
   const ref = useRef<HTMLDivElement>(null);
   const [grab, setGrab] = useState(false);
   const [ghost, setGhost] = useState(0);
-  const live = grab ? ghost : current;
-  const pct = duration > 0 ? Math.min(100, Math.max(0, (live / duration) * 100)) : 0;
+  const max = Number.isFinite(duration) && duration > 0 ? duration : 0;
+  const disabled = loading || max === 0;
+  const clamp = (value: number) => Number.isFinite(value) ? Math.min(max, Math.max(0, value)) : 0;
+  const live = clamp(grab && !disabled ? ghost : current);
+  const pct = max > 0 ? live / max * 100 : 0;
+  useEffect(() => { if (disabled) setGrab(false); }, [disabled]);
 
   const at = (clientX: number) => {
     const r = ref.current?.getBoundingClientRect();
-    if (!r || duration <= 0) return 0;
-    return Math.min(duration, Math.max(0, ((clientX - r.left) / r.width) * duration));
+    if (!r || r.width <= 0) return 0;
+    return clamp(((clientX - r.left) / r.width) * max);
   };
   return (
     <div>
       <div ref={ref} role="slider" aria-label={tx("Перемотка")} aria-valuemin={0}
-        aria-valuemax={Math.round(duration)} aria-valuenow={Math.round(live)} tabIndex={0}
-        onPointerDown={(e) => { setGrab(true); setGhost(at(e.clientX)); (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId); }}
-        onPointerMove={(e) => { if (grab) setGhost(at(e.clientX)); }}
-        onPointerUp={(e) => { if (grab) { onSeek(at(e.clientX)); setGrab(false); } }}
+        aria-valuemax={max} aria-valuenow={live} aria-valuetext={fmtTime(live)}
+        aria-disabled={disabled || undefined} tabIndex={disabled ? -1 : 0}
+        onKeyDown={(e) => {
+          if (disabled || grab) return;
+          let next: number;
+          switch (e.key) {
+            case "ArrowRight": case "ArrowUp": next = live + 5; break;
+            case "ArrowLeft": case "ArrowDown": next = live - 5; break;
+            case "Home": next = 0; break;
+            case "End": next = max; break;
+            default: return;
+          }
+          e.preventDefault();
+          next = clamp(next);
+          if (next !== live) onSeek(next);
+        }}
+        onPointerDown={(e) => { if (!disabled) { setGrab(true); setGhost(at(e.clientX)); (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId); } }}
+        onPointerMove={(e) => { if (grab && !disabled) setGhost(at(e.clientX)); }}
+        onPointerUp={(e) => { if (grab && !disabled) onSeek(at(e.clientX)); setGrab(false); }}
         onPointerCancel={() => setGrab(false)}
-        style={{ height: TAP, display: "flex", alignItems: "center", cursor: "pointer", touchAction: "none" }}>
+        style={{ height: TAP, display: "flex", alignItems: "center", cursor: disabled ? "default" : "pointer", touchAction: "none" }}>
         <div style={{ position: "relative", width: "100%", height: grab ? 8 : 5, borderRadius: 4,
           background: "var(--color-fill-2)", transition: "height .18s" }}>
           <div style={{ position: "absolute", inset: 0, width: `${pct}%`, borderRadius: 4,
@@ -404,7 +423,7 @@ function Scrubber({ current, duration, loading, onSeek }: {
       <div style={{ display: "flex", justifyContent: "space-between", marginTop: -6,
         fontSize: "var(--text-caption)", color: INK3, fontVariantNumeric: "tabular-nums" }}>
         <span>{fmtTime(live)}</span>
-        <span>{duration > 0 ? `−${fmtTime(Math.max(0, duration - live))}` : tx("живой эфир")}</span>
+        <span>{max > 0 ? `−${fmtTime(max - live)}` : tx("живой эфир")}</span>
       </div>
     </div>
   );
