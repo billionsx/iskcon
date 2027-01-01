@@ -50,6 +50,11 @@ function Library() {
   const [report, setReport] = useState<string | null>(null);
   const [pdf, setPdf] = useState({ pct: 0, title: "" });
   const main = useRef<HTMLElement>(null);
+  const [verseBar] = useState(() => {
+    const slot = document.createElement("div");
+    slot.className = "lib-verse-bar";
+    return slot;
+  });
   const cur = useRef(view); cur.current = view;
   const kept = useRef(0);
   const cancel = useRef(false), abort = useRef<AbortController | null>(null), timer = useRef(0);
@@ -105,7 +110,7 @@ function Library() {
   const slug = view.book ? facts(view.book)?.slug ?? null : null, place = placeOf(view.tab, twin(path, slug), view.book ? bookFullTitle(BOOKS[view.book]) : undefined);
   const about = view.book && (LANG === "en" || !["bg", "sb", "cc", "brs"].includes(view.book) && !BOOK_ABOUT[view.book]) ? <About work={view.book} /> : undefined;
   const screen: ReactNode = view.book
-    ? <><BookDetailPage key={view.book} book={BOOKS[view.book]} onBack={() => go(BASE)} onDonate={() => {}} onOpenCart={() => {}} initialTarget={view.target} about={about} author={<Author work={view.book} />} /><SiteFoot place={place} next /></>
+    ? <><BookDetailPage verseBar={verseBar} key={view.book} book={BOOKS[view.book]} onBack={() => go(BASE)} onDonate={() => {}} onOpenCart={() => {}} initialTarget={view.target} about={about} author={<Author work={view.book} />} /><SiteFoot place={place} next /></>
     : view.note ? <NoteDetail key={view.note} id={view.note} onBack={back} onNavigate={go} />
     : view.tab === "favorites" ? <FavoritesScreen onBack={() => go(BASE)} onNavigate={go} />
     : view.tab === "notes" ? <NotesScreen onBack={() => go(BASE)} onNavigate={go} />
@@ -114,7 +119,7 @@ function Library() {
 
   return (
     <PlayerProvider>
-      <SiteBar place={place} work={view.book} path={path} tabs={TABS} go={go} />
+      <SiteBar verseBar={verseBar} place={place} work={view.book} path={path} tabs={TABS} go={go} />
       <div className="app-viewport lib">
         <div className="app-shell lib-pane">
           <CardActionsProvider onDonate={() => {}}>

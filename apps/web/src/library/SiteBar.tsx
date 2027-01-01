@@ -2,7 +2,7 @@
  * Общая верхняя строка и подвал сайта над библиотекой. Слово владельца 30.12.2026: «Все страницы должны быть связаны со всеми страницами
  * единого сайта mahabhava.com через удобную навигацию в точности apple.com». Разметка, вид и поведение — ../dhama/menu, здесь только место.
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { footBar, globalBar, localBar, nextBar, type Menu } from "../dhama/menu/menu";
 import { wireFoot, wireMenu } from "../dhama/menu/menu.client";
 import "../dhama/menu/menu.css";
@@ -25,8 +25,8 @@ function useLight(): boolean {
 }
 
 /** Внутри книги прокручивается не окно, а активный лист. */
-export function SiteBar({ place, work, path, tabs, go }: {
-  place: Place; work?: string; path: string;
+export function SiteBar({ verseBar, place, work, path, tabs, go }: {
+  verseBar: HTMLDivElement; place: Place; work?: string; path: string;
   tabs: readonly { href: string; label: string }[]; go: (url: string) => void;
 }) {
   const box = useRef<HTMLDivElement>(null);
@@ -43,11 +43,14 @@ export function SiteBar({ place, work, path, tabs, go }: {
   const contents = places.length > fixed ? localBar(m) : "";
   const control = useRef<ReturnType<typeof wireMenu> | null>(null);
   const active = places.findIndex(x => x.href === current);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = box.current!;
     const main = document.querySelector<HTMLElement>("main.lib-main");
     if (!main) return;
+    // Содержимое полосы стиха принадлежит React, даже если меню сменило адрес.
+    const focused = document.activeElement;
     el.innerHTML = html;
+    el.querySelector(".ln-strip")?.prepend(verseBar);
     let wired: ReturnType<typeof wireMenu> | undefined;
     let last: HTMLElement | undefined;
     const wasInert = main.inert;
@@ -72,11 +75,12 @@ export function SiteBar({ place, work, path, tabs, go }: {
       control.current = wired;
     };
     bind();
+    if (focused instanceof HTMLElement && verseBar.contains(focused)) focused.focus({ preventScroll: true });
     const observer = new MutationObserver(bind);
     observer.observe(main, { childList: true, subtree: true });
     observer.observe(el, { attributes: true, attributeFilter: ["class"], subtree: true });
     return () => { observer.disconnect(); wired?.stop(); control.current = null; main.inert = wasInert; };
-  }, [html, path]);
+  }, [html, path, verseBar]);
   useEffect(() => {
     const list = box.current?.querySelector<HTMLElement>(".ln-places");
     if (!list) return;
