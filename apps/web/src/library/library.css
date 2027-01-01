@@ -20,8 +20,6 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 .lib .app-shell { height: 100%; }
 .mini-player { --color-menu-glass: var(--color-card); }     /* текст под плеером не просвечивает, даже если браузер не умеет размывать */
 :root:not([data-theme="light"]) .mini-player { --color-menu-glass: var(--color-bg-3); }
-@media (max-width: 734px) {
-}
 /* подвал сайта стоит в поле рядом с колонкой: до 1068 пять столбцов в него не помещаются, встают по три */
 @media (min-width: 834px) and (max-width: 1068px) { .lib-end .gf-map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 20px; } .lib-end .gf-map > div { width: auto; max-width: none; min-width: 0; } }
 .lib-main { position: relative; height: 100%; overflow: hidden auto; overscroll-behavior: contain; }
