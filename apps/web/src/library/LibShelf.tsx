@@ -5,11 +5,12 @@ import { BookHeroCard } from "../BookHeroCard";
 import { ContinueShelf, ReadingGoalCard } from "../BooksHub";
 import { readingMinutesToday, recentReadings } from "../reading";
 import { bookPath } from "../bookPath";
-import { LANG, baseOf, tx, tie } from "../i18n";
+import { LANG, SHELF, baseOf, tx, tie } from "../i18n";
 import { HubEmpty, HubHeader, HubSearch } from "../ui/HubHeader";
 import { FilterChips } from "../ui/nav4";
 import { SHELF_NAME, own, elsewhere, facts, shelf, waiting } from "./shell";
 import { plain } from "./search";
+import { CatalogLink, CatalogShelf } from "./about/CatalogShelf";
 import { OPEN, WorkCard } from "./acharya/WorkCards";
 
 const flat = (s: string) => plain(s).replace(/[^\p{L}\p{N}]+/gu, " ");
@@ -30,7 +31,11 @@ function List({ title, items }: { title: string; items: { title: string; note?: 
   );
 }
 
-export default function LibShelf({ group, onGroup, onNavigate, onBookMenu, flash, tools, foot }: { tools?: ReactNode; foot?: ReactNode; group: string; onGroup: (g: string) => void; onNavigate: (p: string) => void; onBookMenu: (work: string, id: string) => void; flash: (m: string) => void }) {
+type ShelfProps = { tools?: ReactNode; foot?: ReactNode; group: string; onGroup: (g: string) => void; onNavigate: (p: string) => void; onBookMenu: (work: string, id: string) => void; flash: (m: string) => void };
+export default function LibShelf(props: ShelfProps) {
+  return SHELF === "about" ? <CatalogShelf tools={props.tools} foot={props.foot} /> : <ReadingShelf {...props} />;
+}
+function ReadingShelf({ group, onGroup, onNavigate, onBookMenu, flash, tools, foot }: ShelfProps) {
   const [q, setQ] = useState("");
   const groups = useMemo(shelf, []);
   const all = groups.flatMap((g) => g.works), w = flat(q).trim();
@@ -45,6 +50,7 @@ export default function LibShelf({ group, onGroup, onNavigate, onBookMenu, flash
       {tools && <div className="lib-tools">{tools}</div>}
       <HubHeader eyebrow={tx("Библиотека")} title={tie(SHELF_NAME)} />
       <HubSearch value={q} onChange={setQ} placeholder={tx("Название книги")} ariaLabel={tx("Поиск по библиотеке")} onSubmit={() => { if (list[0]) onNavigate(bookPath(list[0])); else if (works[0]) location.href = `${baseOf(LANG)}/works/${works[0].id}`; }} />
+      {!w && group === "all" && SHELF === "prabhupada" && <CatalogLink />}
       {groups.length > 1 && <FilterChips ariaLabel={tx("Разделы")} active={group} onChange={onGroup} items={[{ id: "all", label: tx("Все"), count: all.length + mine.length }, ...groups.map((g) => ({ id: g.group.id, label: g.group.name[LANG], count: g.works.length + mine.filter((x) => x.by === g.group.id).length }))]} />}
       {!w && group === "all" && <div className="lib-today">{recent.length > 0 && <ContinueShelf items={recent} onOpenPath={onNavigate} />}</div>}
       {w && !list.length && !works.length ? <HubEmpty query={q.trim()} /> : (

@@ -7,6 +7,9 @@ import catalog from "./catalog.json";
 import readyJson from "./ready.json";
 import acharyaCatalog from "./acharya/catalog.json";
 import acharyaReady from "./acharya/ready.json";
+import aboutCatalog from "./about/catalog.json";
+
+import { ABOUT_ROOT, ABOUT_READY as aboutReady } from "./about/availability";
 import { at as addressOf, isOpen as openIn, langAt, twins as twinsAt, type Lang as Tongue } from "../dhama/langs";
 
 type Lang = "en" | "ru";
@@ -18,6 +21,7 @@ const SIDES: Side[] = [
   { root: "/prabhupada-books", books: catalog.books as unknown as Side["books"], ready: readyJson as Side["ready"], name: { en: "Books by Śrīla Prabhupāda", ru: "Книги Шрилы Прабхупады" }, image: "/share/prabhupada-books.jpg" },
   { root: "/acharya-books", books: acharyaCatalog.books as unknown as Side["books"], ready: acharyaReady as Side["ready"], name: acharyaCatalog.name, image: "/media/persona/bhaktivinoda/share-en.jpg" },
 ];
+SIDES.push({ root: ABOUT_ROOT, books: aboutCatalog.books as unknown as Side["books"], ready: aboutReady as Side["ready"], name: aboutCatalog.name, image: "/share/prabhupada-books.jpg" });
 const BOOKS = SIDES.flatMap((s) => s.books.map((b) => ({ ...b, side: s })));
 const SITE: Pair = { en: "Mahābhāva Dhāma", ru: "Махабхава Дхама" };
 const LIB_OF: Record<string, string> = { brs: "nod" };
@@ -49,7 +53,7 @@ export function libraryAt(path: string): { page?: LibPage; move?: string } | nul
   const ru = path.startsWith("/ru/"), READY = side.ready, NAME = side.name;
   const lang: Lang = ru ? "ru" : "en", base = (l: Lang) => (l === "ru" ? "/ru" : "") + side.root, rest = path.slice(base(lang).length).replace(/^\/|\/$/g, "");
   const make = (open: boolean, title: string, description: string, image: string, en: string, ru: string, has: Lang[] = ["en", "ru"]): { page: LibPage } => ({ page: { open, lang, title, description, image, url: lang === "ru" ? ru : en, en, ru, twins: [...has.map((l): [string, string] => [l, l === "ru" ? ru : en]), ["x-default", has.includes("en") ? en : ru]] } });
-  const home = () => make(!rest, `${NAME[lang]}. ${SITE[lang]}`, lang === "ru" ? "Чтение, поиск, закладки, заметки и печать." : "Reading, search, bookmarks, notes and printing.", side.image, base("en"), base("ru"));
+  const home = () => make(!rest, `${NAME[lang]}. ${SITE[lang]}`, side.root === ABOUT_ROOT ? (lang === "ru" ? "Библиографический каталог. Тексты открываются после проверки издания, полноты и прав." : "Bibliographic catalogue. Reading is available after edition, completeness and rights verification.") : lang === "ru" ? "Чтение, поиск, закладки, заметки и печать." : "Reading, search, bookmarks, notes and printing.", side.image, base("en"), base("ru"));
   if (!rest || TABS.test(rest)) return home();
   const slug = rest.split("/")[0], b = side.books.find((x) => x.slug === slug), other: Lang = lang === "ru" ? "en" : "ru";
   if (!b || !READY[lang][b.id]) return { move: b && READY[other][b.id] ? `${base(other)}/${slug}` : base(lang) };

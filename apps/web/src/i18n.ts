@@ -13,11 +13,11 @@ export type Lang = "ru" | "en";
 
 const at = typeof window === "undefined" ? "" : window.location.pathname;
 /** Полки библиотеки и их корни без языка: английская стоит в корне сайта, русская под /ru. Экраны у полок одни, книги и закладки свои. */
-export const SHELVES = { prabhupada: "/prabhupada-books", acharya: "/acharya-books" } as const;
+export const SHELVES = { prabhupada: "/prabhupada-books", acharya: "/acharya-books", about: "/books-about-prabhupada" } as const;
 export type Shelf = keyof typeof SHELVES;
 const ROOTS = Object.values(SHELVES).join("|"), AT = new RegExp(`^(/ru)?(${ROOTS})(?=/|$)`);
 const m = AT.exec(at);
-export const SHELF: Shelf = m?.[2] === SHELVES.acharya ? "acharya" : "prabhupada";
+export const SHELF: Shelf = m?.[2] === SHELVES.acharya ? "acharya" : m?.[2] === SHELVES.about ? "about" : "prabhupada";
 export const BOOKS_ROOT: string = SHELVES[SHELF];
 
 /** Открыта библиотека Махабхава Дхамы, а не приложение. */

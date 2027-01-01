@@ -1,0 +1,1741 @@
+{
+ "name": {
+  "en": "Books about Śrīla Prabhupāda",
+  "ru": "Книги о Шриле Прабхупаде"
+ },
+ "authors": {
+  "sdg": {
+   "en": "Satsvarūpa dāsa Goswami",
+   "ru": "Сатсварупа дас Госвами"
+  },
+  "bcs": {
+   "en": "Bhakti Charu Swami",
+   "ru": "Бхакти Чару Свами"
+  },
+  "giriraj": {
+   "en": "Giriraj Swami",
+   "ru": "Гирирадж Свами"
+  },
+  "bgos": {
+   "en": "Bhakti Gauravani Goswami",
+   "ru": "Бхакти Гауравани Госвами"
+  },
+  "ranchor": {
+   "en": "Ranchor Prime",
+   "ru": "Ранчор Прайм"
+  },
+  "sesha": {
+   "en": "Shesha dāsa",
+   "ru": "Шеша дас"
+  },
+  "harisauri": {
+   "en": "Hari-śauri dāsa",
+   "ru": "Хари-шаури дас"
+  },
+  "syamasundara": {
+   "en": "Śyāmasundara dāsa",
+   "ru": "Шьямасундара дас"
+  },
+  "mukunda": {
+   "en": "Mukunda Goswami",
+   "ru": "Мукунда Госвами"
+  },
+  "rosen": {
+   "en": "Steven Rosen (Satyarāja dāsa)",
+   "ru": "Стивен Розен (Сатьяраджа дас)"
+  },
+  "srutakirti": {
+   "en": "Śrutakīrti dāsa",
+   "ru": "Шрутакирти дас"
+  },
+  "daughters": {
+   "en": "Disciples and daughters (anthology)",
+   "ru": "Дочери-ученицы, сборник"
+  },
+  "purnaprajna": {
+   "en": "Pūrṇaprajña dāsa",
+   "ru": "Пурнапраджна дас"
+  },
+  "tkg": {
+   "en": "Tamāla Kṛṣṇa Goswami",
+   "ru": "Тамала Кришна Госвами"
+  },
+  "hayagriva": {
+   "en": "Hayagrīva dāsa",
+   "ru": "Хаягрива дас"
+  },
+  "acyutananda": {
+   "en": "Acyutānanda dāsa",
+   "ru": "Ачьютананда дас"
+  },
+  "balimardana": {
+   "en": "Bali-mardana dāsa",
+   "ru": "Бали-мардана дас"
+  },
+  "bvs": {
+   "en": "Bhakti Vikāśa Swami",
+   "ru": "Бхакти Викаша Свами"
+  },
+  "bhurijana": {
+   "en": "Bhūrijana dāsa",
+   "ru": "Бхуриджана дас"
+  },
+  "vaiyasaki": {
+   "en": "Vaiyāsakī dāsa",
+   "ru": "Вайясаки дас"
+  },
+  "visakha": {
+   "en": "Viśākhā devī",
+   "ru": "Вишакха деви"
+  },
+  "govindadasi": {
+   "en": "Govinda dāsī",
+   "ru": "Говинда даси"
+  },
+  "gurudas": {
+   "en": "Gurudās",
+   "ru": "Гурудас"
+  },
+  "gurudasmallika": {
+   "en": "Gurudās and Malika Kronik",
+   "ru": "Гурудас, Малика Кроник"
+  },
+  "greene": {
+   "en": "Joshua Greene",
+   "ru": "Джошуа Грин"
+  },
+  "dinatarini": {
+   "en": "Dīnatāriṇī devī",
+   "ru": "Динатарини деви"
+  },
+  "lokanath": {
+   "en": "Lokanātha Swami",
+   "ru": "Локанатха Свами"
+  },
+  "mahamaya": {
+   "en": "Mahāmāyā devī",
+   "ru": "Махамая деви"
+  },
+  "mahanidhi": {
+   "en": "Mahānidhi Swami",
+   "ru": "Маханидхи Свами"
+  },
+  "mulaprakrti": {
+   "en": "Mūlaprakṛti devī",
+   "ru": "Мулапракрити деви"
+  },
+  "rajasekhara": {
+   "en": "Rājaśekhara dāsa",
+   "ru": "Раджашекхара дас"
+  },
+  "riddha": {
+   "en": "Riddha dāsa",
+   "ru": "Риддха дас"
+  },
+  "rupavilasa": {
+   "en": "Rūpa-vilāsa dāsa",
+   "ru": "Рупа-виласа дас"
+  },
+  "siddhanta": {
+   "en": "Siddhānta dāsa",
+   "ru": "Сиддханта дас"
+  },
+  "umapati": {
+   "en": "Umapati Swami",
+   "ru": "Умапати Свами"
+  },
+  "sengupta": {
+   "en": "Hindol Sengupta",
+   "ru": "Хиндол Сенгупта"
+  },
+  "kurma": {
+   "en": "Kūrma dāsa",
+   "ru": "Курма дас"
+  },
+  "jagannathapriya": {
+   "en": "Jagannātha Priya dāsa",
+   "ru": "Джаганнатха Прия дас"
+  },
+  "ravindra": {
+   "en": "Ravīndra Svarūpa dāsa",
+   "ru": "Равиндра Сварупа дас"
+  },
+  "narasingha": {
+   "en": "Narasingha Swami",
+   "ru": "Нарасингха Свами"
+  },
+  "sridhar": {
+   "en": "Bhakti Rakṣaka Śrīdhara Goswami Mahārāja",
+   "ru": "Бхакти Ракшак Шридхар Госвами Махарадж"
+  },
+  "narayana": {
+   "en": "Bhaktivedānta Nārāyaṇa Goswami Mahārāja",
+   "ru": "Бхактиведанта Нараяна Госвами Махарадж"
+  }
+ },
+ "paths": {
+  "sdg": [],
+  "bcs": [],
+  "giriraj": [],
+  "bgos": [],
+  "ranchor": [],
+  "sesha": [],
+  "harisauri": [],
+  "syamasundara": [],
+  "mukunda": [],
+  "rosen": [],
+  "srutakirti": [],
+  "daughters": [],
+  "purnaprajna": [],
+  "tkg": [],
+  "hayagriva": [],
+  "acyutananda": [],
+  "balimardana": [],
+  "bvs": [],
+  "bhurijana": [],
+  "vaiyasaki": [],
+  "visakha": [],
+  "govindadasi": [],
+  "gurudas": [],
+  "gurudasmallika": [],
+  "greene": [],
+  "dinatarini": [],
+  "lokanath": [],
+  "mahamaya": [],
+  "mahanidhi": [],
+  "mulaprakrti": [],
+  "rajasekhara": [],
+  "riddha": [],
+  "rupavilasa": [],
+  "siddhanta": [],
+  "umapati": [],
+  "sengupta": [],
+  "kurma": [],
+  "jagannathapriya": [],
+  "ravindra": [],
+  "narasingha": [],
+  "sridhar": [],
+  "narayana": []
+ },
+ "groups": [
+  {
+   "id": "bbt",
+   "name": {
+    "en": "BBT catalogue",
+    "ru": "Каталог BBT"
+   }
+  },
+  {
+   "id": "other",
+   "name": {
+    "en": "Other publications",
+    "ru": "Другие издания"
+   }
+  }
+ ],
+ "books": [
+  {
+   "id": "spl",
+   "slug": "prabhupada-lilamrita",
+   "group": "bbt",
+   "by": "sdg",
+   "title": {
+    "en": "Śrīla Prabhupāda-līlāmṛta",
+    "ru": "Шрила Прабхупада-лиламрита"
+   },
+   "originalTitle": "Śrīla Prabhupāda-līlāmṛta",
+   "titleKind": "official",
+   "edition": {
+    "en": "1980–1983; second expanded edition, 2002",
+    "ru": "1980–1983, второе расширенное издание 2002"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L9",
+   "rights": "bbt-unverified-edition",
+   "rightsNote": "Можно открыть: полный официальный текст есть на Vedabase, сайте BBT",
+   "cover": "typeset",
+   "languageNote": "русский, английский целиком",
+   "about": {
+    "en": "A biography of Śrīla Prabhupāda by Satsvarūpa dāsa Goswami, arranged in two volumes in the online edition.",
+    "ru": "Биография Шрилы Прабхупады, написанная Сатсварупой дасом Госвами. В онлайн-издании представлена в двух томах."
+   },
+   "sourceUrl": "https://vedabase.io/en/library/spl/",
+   "year": {
+    "en": "1980–1983",
+    "ru": "1980–1983"
+   },
+   "publisher": {
+    "en": "Bhaktivedanta Book Trust",
+    "ru": "Bhaktivedanta Book Trust"
+   }
+  },
+  {
+   "id": "oceanofmercy",
+   "slug": "oceanofmercy",
+   "group": "bbt",
+   "by": "bcs",
+   "title": {
+    "en": "Ocean of Mercy: A Search Fulfilled",
+    "ru": "Океан милости: поиски увенчались успехом"
+   },
+   "originalTitle": "Ocean of Mercy: A Search Fulfilled",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "2016",
+    "ru": "2016"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L10",
+   "rights": "bbt-unverified-edition",
+   "rightsNote": "BBT объявил свободный PDF 18 июля 2020. Файл ещё не открывал, выходные данные не проверены",
+   "cover": "typeset",
+   "languageNote": "английский",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "sourceUrl": "https://iskcondesiretree.com/profiles/blogs/bbt-announces-free-download-of-ocean-of-mercy",
+   "year": {
+    "en": "2016",
+    "ru": "2016"
+   }
+  },
+  {
+   "id": "everwellwisher",
+   "slug": "everwellwisher",
+   "group": "bbt",
+   "by": "sdg",
+   "title": {
+    "en": "Prabhupada: Your Ever Well-Wisher",
+    "ru": "Прабхупада — ваш вечный доброжелатель"
+   },
+   "originalTitle": "Prabhupada: Your Ever Well-Wisher",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "1983; reissued 1995",
+    "ru": "1983, переиздание 1995"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L11",
+   "rights": "bbt-unverified-edition",
+   "rightsNote": "Только продаётся. Нужен файл от BBT",
+   "cover": "typeset",
+   "languageNote": "английский, русский, немецкий и другие",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "sourceUrl": "https://bbt.org/book/your-ever-well-wisher",
+   "year": {
+    "en": "1983",
+    "ru": "1983"
+   }
+  },
+  {
+   "id": "juhustory",
+   "slug": "juhustory",
+   "group": "bbt",
+   "by": "giriraj",
+   "title": {
+    "en": "I'll Build You a Temple: The Juhu Story",
+    "ru": "Я построю Тебе храм: история Джуху"
+   },
+   "originalTitle": "I'll Build You a Temple: The Juhu Story",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "2021",
+    "ru": "2021"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L12",
+   "rights": "bbt-unverified-edition",
+   "rightsNote": "Только продаётся. Нужен файл от BBT",
+   "cover": "typeset",
+   "languageNote": "английский",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "sourceUrl": "https://iskconnews.org/bbt-to-release-giriraj-swamis-new-book-ill-build-you-a-temple-the-juhu-story/",
+   "year": {
+    "en": "2021",
+    "ru": "2021"
+   }
+  },
+  {
+   "id": "dancingelephants",
+   "slug": "dancingelephants",
+   "group": "bbt",
+   "by": "giriraj",
+   "title": {
+    "en": "Dancing White Elephants: Traveling with Srila Prabhupada",
+    "ru": "Танцующие белые слоны: путешествия со Шрилой Прабхупадой"
+   },
+   "originalTitle": "Dancing White Elephants: Traveling with Srila Prabhupada",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "2023",
+    "ru": "2023"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L13",
+   "rights": "bbt-unverified-edition",
+   "rightsNote": "Только продаётся. Нужен файл от BBT",
+   "cover": "typeset",
+   "languageNote": "английский",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "sourceUrl": "https://blservices.com/product/dancing-white-elephants/",
+   "year": {
+    "en": "2023",
+    "ru": "2023"
+   }
+  },
+  {
+   "id": "disciplesgermany",
+   "slug": "disciplesgermany",
+   "group": "bbt",
+   "by": "bgos",
+   "title": {
+    "en": "Srila Prabhupada and His Disciples in Germany",
+    "ru": "Шрила Прабхупада и его ученики в Германии"
+   },
+   "originalTitle": "Srila Prabhupada and His Disciples in Germany",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "2017",
+    "ru": "2017"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L14",
+   "rights": "bbt-unverified-edition",
+   "rightsNote": "Только продаётся. Нужен файл от BBT",
+   "cover": "typeset",
+   "languageNote": "английский",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "sourceUrl": "https://books.google.com/books/about/Srila_Prabhupada_and_His_Disciples_in_Ge.html?id=VYtXDwAAQBAJ",
+   "year": {
+    "en": "2017",
+    "ru": "2017"
+   }
+  },
+  {
+   "id": "sunshines",
+   "slug": "sunshines",
+   "group": "bbt",
+   "by": "ranchor",
+   "title": {
+    "en": "When the Sun Shines: The Dawn of Hare Krishna in Great Britain",
+    "ru": "Когда сияет солнце: зарождение движения Харе Кришна в Великобритании"
+   },
+   "originalTitle": "When the Sun Shines: The Dawn of Hare Krishna in Great Britain",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "2009",
+    "ru": "2009"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L15",
+   "rights": "needs-rightsholder",
+   "rightsNote": "Только продаётся. В каталоге BBT, в магазинах издателем назван Intermex: владельца прав подтвердить",
+   "cover": "typeset",
+   "languageNote": "английский",
+   "about": {
+    "en": "Listed in the BBT catalogue. The publisher and rights holder require confirmation.",
+    "ru": "Есть в каталоге BBT; издатель и правообладатель требуют подтверждения."
+   },
+   "sourceUrl": "https://bbt.org/book/when-sun-shines",
+   "year": {
+    "en": "2009",
+    "ru": "2009"
+   }
+  },
+  {
+   "id": "acharya",
+   "slug": "acharya",
+   "group": "bbt",
+   "by": "sesha",
+   "title": {
+    "en": "Acharya",
+    "ru": "Ачарья"
+   },
+   "originalTitle": "Acharya",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "Year not specified",
+    "ru": "год не указан"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L16",
+   "rights": "bbt-unverified-edition",
+   "rightsNote": "Только продаётся. Нужен файл от BBT",
+   "cover": "typeset",
+   "languageNote": "английский",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "sourceUrl": "https://bbt.org/book/acharya"
+  },
+  {
+   "id": "transcendentaldiary",
+   "slug": "transcendentaldiary",
+   "group": "other",
+   "by": "harisauri",
+   "title": {
+    "en": "A Transcendental Diary, Vols. 1–5",
+    "ru": "Трансцендентный дневник"
+   },
+   "originalTitle": "A Transcendental Diary, Vols. 1–5",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "1992 and later, Lotus Imprints",
+    "ru": "1992 и позже, Lotus Imprints"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L22",
+   "rights": "needs-rightsholder",
+   "rightsNote": "автор, Lotus Imprints",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "1992",
+    "ru": "1992"
+   }
+  },
+  {
+   "id": "backtovrindavana",
+   "slug": "backtovrindavana",
+   "group": "other",
+   "by": "harisauri",
+   "title": {
+    "en": "Back to Vrindavana",
+    "ru": "Возвращение во Вриндаван"
+   },
+   "originalTitle": "Back to Vrindavana",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "c. 2022, Lotus Imprints",
+    "ru": "около 2022, Lotus Imprints"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L23",
+   "rights": "needs-rightsholder",
+   "rightsNote": "автор, Lotus Imprints",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "c. 2022",
+    "ru": "около 2022"
+   }
+  },
+  {
+   "id": "chasingrhinos",
+   "slug": "chasingrhinos",
+   "group": "other",
+   "by": "syamasundara",
+   "title": {
+    "en": "Chasing Rhinos with the Swami, Vols. 1–3",
+    "ru": "В погоне за носорогами со Свами"
+   },
+   "originalTitle": "Chasing Rhinos with the Swami, Vols. 1–3",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "2016–2020s, self-published",
+    "ru": "2016–2020-е, издание автора"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L24",
+   "rights": "needs-rightsholder",
+   "rightsNote": "автор",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "2016–2020",
+    "ru": "2016–2020"
+   }
+  },
+  {
+   "id": "miraclesecond",
+   "slug": "miraclesecond",
+   "group": "other",
+   "by": "mukunda",
+   "title": {
+    "en": "Miracle on Second Avenue",
+    "ru": "Чудо на Второй авеню"
+   },
+   "originalTitle": "Miracle on Second Avenue",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "Torchlight Publishing",
+    "ru": "Torchlight Publishing"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L25",
+   "rights": "needs-rightsholder",
+   "rightsNote": "Torchlight Publishing",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   }
+  },
+  {
+   "id": "swamiji",
+   "slug": "swamiji",
+   "group": "other",
+   "by": "rosen",
+   "title": {
+    "en": "Swamiji: An Early Disciple, Brahmananda Dasa, Remembers His Guru",
+    "ru": "Свамиджи: воспоминания раннего ученика Брахмананды даса о своём гуру"
+   },
+   "originalTitle": "Swamiji: An Early Disciple, Brahmananda Dasa, Remembers His Guru",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "2014, Torchlight Publishing",
+    "ru": "2014, Torchlight Publishing"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L26",
+   "rights": "needs-rightsholder",
+   "rightsNote": "Torchlight Publishing",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "2014",
+    "ru": "2014"
+   }
+  },
+  {
+   "id": "findingspiritualmaster",
+   "slug": "findingspiritualmaster",
+   "group": "other",
+   "by": "giriraj",
+   "title": {
+    "en": "Finding My Spiritual Master",
+    "ru": "Встреча с моим духовным учителем"
+   },
+   "originalTitle": "Finding My Spiritual Master",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "Year not verified",
+    "ru": "год не проверен"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L27",
+   "rights": "needs-rightsholder",
+   "rightsNote": "автор",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   }
+  },
+  {
+   "id": "wateringseed",
+   "slug": "wateringseed",
+   "group": "other",
+   "by": "giriraj",
+   "title": {
+    "en": "Watering the Seed",
+    "ru": "Поливая семя"
+   },
+   "originalTitle": "Watering the Seed",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "Year not verified",
+    "ru": "год не проверен"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L28",
+   "rights": "needs-rightsholder",
+   "rightsNote": "автор",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   }
+  },
+  {
+   "id": "difficulty",
+   "slug": "difficulty",
+   "group": "other",
+   "by": "srutakirti",
+   "title": {
+    "en": "What Is the Difficulty?",
+    "ru": "В чём трудность?"
+   },
+   "originalTitle": "What Is the Difficulty?",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "2021, Bookwrights Press",
+    "ru": "2021, Bookwrights Press"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L29",
+   "rights": "needs-rightsholder",
+   "rightsNote": "автор, Bookwrights Press",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "2021",
+    "ru": "2021"
+   }
+  },
+  {
+   "id": "bondlove",
+   "slug": "bondlove",
+   "group": "other",
+   "by": "daughters",
+   "title": {
+    "en": "A Bond of Love: Srila Prabhupada and His Daughters",
+    "ru": "Узы любви: Шрила Прабхупада и его дочери"
+   },
+   "originalTitle": "A Bond of Love: Srila Prabhupada and His Daughters",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "2020, Bookwrights Press",
+    "ru": "2020, Bookwrights Press"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L30",
+   "rights": "needs-rightsholder",
+   "rightsNote": "Bookwrights Press",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "2020",
+    "ru": "2020"
+   }
+  },
+  {
+   "id": "gargamoney",
+   "slug": "gargamoney",
+   "group": "other",
+   "by": "purnaprajna",
+   "title": {
+    "en": "Gargamoney: Serving Srila Prabhupada 1966–1977",
+    "ru": "Гаргамани: служение Шриле Прабхупаде в 1966–1977 годах"
+   },
+   "originalTitle": "Gargamoney: Serving Srila Prabhupada 1966–1977",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "2021, Srila Prabhupada Foundation",
+    "ru": "2021, Srila Prabhupada Foundation"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L31",
+   "rights": "needs-rightsholder",
+   "rightsNote": "Srila Prabhupada Foundation",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "2021",
+    "ru": "2021"
+   }
+  },
+  {
+   "id": "tkgdiary",
+   "slug": "tkgdiary",
+   "group": "other",
+   "by": "tkg",
+   "title": {
+    "en": "TKG's Diary: Prabhupada's Final Days",
+    "ru": "Дневник Тамала Кришны Госвами: последние дни Прабхупады"
+   },
+   "originalTitle": "TKG's Diary: Prabhupada's Final Days",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "Pundits Press, 2nd ed. 1999",
+    "ru": "Pundits Press, 2-е изд. 1999"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L32",
+   "rights": "needs-rightsholder",
+   "rightsNote": "наследники автора",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "1999",
+    "ru": "1999"
+   }
+  },
+  {
+   "id": "servantservant",
+   "slug": "servantservant",
+   "group": "other",
+   "by": "tkg",
+   "title": {
+    "en": "Servant of the Servant",
+    "ru": "Слуга слуги"
+   },
+   "originalTitle": "Servant of the Servant",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "Golden Age Media reissue, 2019",
+    "ru": "переиздание Golden Age Media, 2019"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L33",
+   "rights": "needs-rightsholder",
+   "rightsNote": "наследники автора",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "2019",
+    "ru": "2019"
+   }
+  },
+  {
+   "id": "finalpastimes",
+   "slug": "finalpastimes",
+   "group": "other",
+   "by": "tkg",
+   "title": {
+    "en": "The Final Pastimes of Srila Prabhupada",
+    "ru": "Последние лилы Шрилы Прабхупады"
+   },
+   "originalTitle": "The Final Pastimes of Srila Prabhupada",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "Golden Age Media reissue, 2017",
+    "ru": "переиздание Golden Age Media, 2017"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L34",
+   "rights": "needs-rightsholder",
+   "rightsNote": "наследники автора",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "2017",
+    "ru": "2017"
+   }
+  },
+  {
+   "id": "prabhupadanectar",
+   "slug": "prabhupadanectar",
+   "group": "other",
+   "by": "sdg",
+   "title": {
+    "en": "Prabhupada Nectar",
+    "ru": "Нектар Прабхупады"
+   },
+   "originalTitle": "Prabhupada Nectar",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "1996, GN Press",
+    "ru": "1996, GN Press"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L35",
+   "rights": "needs-rightsholder",
+   "rightsNote": "GN Press",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "1996",
+    "ru": "1996"
+   }
+  },
+  {
+   "id": "earlydays",
+   "slug": "earlydays",
+   "group": "other",
+   "by": "sdg",
+   "title": {
+    "en": "With Srila Prabhupada in the Early Days 1966–1969",
+    "ru": "Со Шрилой Прабхупадой в первые годы, 1966–1969"
+   },
+   "originalTitle": "With Srila Prabhupada in the Early Days 1966–1969",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "1991, GN Press",
+    "ru": "1991, GN Press"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L36",
+   "rights": "needs-rightsholder",
+   "rightsNote": "GN Press",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "1991",
+    "ru": "1991"
+   }
+  },
+  {
+   "id": "perfectmaster",
+   "slug": "perfectmaster",
+   "group": "other",
+   "by": "sdg",
+   "title": {
+    "en": "Life with the Perfect Master",
+    "ru": "Жизнь с совершенным учителем"
+   },
+   "originalTitle": "Life with the Perfect Master",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "Golden Age Media reissue",
+    "ru": "переиздание Golden Age Media"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L37",
+   "rights": "needs-rightsholder",
+   "rightsNote": "GN Press",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   }
+  },
+  {
+   "id": "smaranam",
+   "slug": "smaranam",
+   "group": "other",
+   "by": "sdg",
+   "title": {
+    "en": "Srila Prabhupada Smaranam",
+    "ru": "Воспоминания о Шриле Прабхупаде"
+   },
+   "originalTitle": "Srila Prabhupada Smaranam",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "2013, GN Press",
+    "ru": "2013, GN Press"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L38",
+   "rights": "needs-rightsholder",
+   "rightsNote": "GN Press",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "2013",
+    "ru": "2013"
+   }
+  },
+  {
+   "id": "explosion",
+   "slug": "explosion",
+   "group": "other",
+   "by": "hayagriva",
+   "title": {
+    "en": "The Hare Krishna Explosion",
+    "ru": "Взрыв движения Харе Кришна"
+   },
+   "originalTitle": "The Hare Krishna Explosion",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "1985, Golden Age Media reissue",
+    "ru": "1985, переиздание Golden Age Media"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L39",
+   "rights": "needs-rightsholder",
+   "rightsNote": "владелец прав не установлен",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "1985",
+    "ru": "1985"
+   }
+  },
+  {
+   "id": "vrindabandays",
+   "slug": "vrindabandays",
+   "group": "other",
+   "by": "hayagriva",
+   "title": {
+    "en": "Vrindaban Days",
+    "ru": "Дни во Вриндаване"
+   },
+   "originalTitle": "Vrindaban Days",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "Year not verified",
+    "ru": "год не проверен"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L40",
+   "rights": "needs-rightsholder",
+   "rightsNote": "владелец прав не установлен",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   }
+  },
+  {
+   "id": "blazingsadhus",
+   "slug": "blazingsadhus",
+   "group": "other",
+   "by": "acyutananda",
+   "title": {
+    "en": "Blazing Sadhus",
+    "ru": "Сияющие садху"
+   },
+   "originalTitle": "Blazing Sadhus",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "2013–2016",
+    "ru": "2013–2016"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L41",
+   "rights": "needs-rightsholder",
+   "rightsNote": "автор",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "2013–2016",
+    "ru": "2013–2016"
+   }
+  },
+  {
+   "id": "pacificrim",
+   "slug": "pacificrim",
+   "group": "other",
+   "by": "balimardana",
+   "title": {
+    "en": "Journey to the Pacific Rim",
+    "ru": "Путешествие в страны Тихоокеанского региона"
+   },
+   "originalTitle": "Journey to the Pacific Rim",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "2016, Golden Age Media",
+    "ru": "2016, Golden Age Media"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L42",
+   "rights": "needs-rightsholder",
+   "rightsNote": "Golden Age Media",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "2016",
+    "ru": "2016"
+   }
+  },
+  {
+   "id": "mymemories",
+   "slug": "mymemories",
+   "group": "other",
+   "by": "bvs",
+   "title": {
+    "en": "My Memories of Srila Prabhupada and Other Writings",
+    "ru": "Мои воспоминания о Шриле Прабхупаде и другие произведения"
+   },
+   "originalTitle": "My Memories of Srila Prabhupada and Other Writings",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "2012, Bhakti Vikas Trust",
+    "ru": "2012, Bhakti Vikas Trust"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L43",
+   "rights": "needs-rightsholder",
+   "rightsNote": "Bhakti Vikas Trust",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "2012",
+    "ru": "2012"
+   }
+  },
+  {
+   "id": "gloriousmaster",
+   "slug": "gloriousmaster",
+   "group": "other",
+   "by": "bhurijana",
+   "title": {
+    "en": "My Glorious Master",
+    "ru": "Мой славный учитель"
+   },
+   "originalTitle": "My Glorious Master",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "Year not verified",
+    "ru": "год не проверен"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L44",
+   "rights": "needs-rightsholder",
+   "rightsNote": "автор",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   }
+  },
+  {
+   "id": "radhadamodara",
+   "slug": "radhadamodara",
+   "group": "other",
+   "by": "vaiyasaki",
+   "title": {
+    "en": "Radha Damodara Vilasa, 2 vols.",
+    "ru": "Радха-Дамодара-виласа"
+   },
+   "originalTitle": "Radha Damodara Vilasa, 2 vols.",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "2009, Ras Bihari Lal and Sons",
+    "ru": "2009, Ras Bihari Lal and Sons"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L45",
+   "rights": "needs-rightsholder",
+   "rightsNote": "автор, Ras Bihari Lal and Sons",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "2009",
+    "ru": "2009"
+   }
+  },
+  {
+   "id": "fiveyears",
+   "slug": "fiveyears",
+   "group": "other",
+   "by": "visakha",
+   "title": {
+    "en": "Five Years, Eleven Months and a Lifetime of Unexpected Love",
+    "ru": "Пять лет, одиннадцать месяцев и целая жизнь неожиданной любви"
+   },
+   "originalTitle": "Five Years, Eleven Months and a Lifetime of Unexpected Love",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "2017, Our Spiritual Journey Press",
+    "ru": "2017, Our Spiritual Journey Press"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L46",
+   "rights": "needs-rightsholder",
+   "rightsNote": "автор",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "2017",
+    "ru": "2017"
+   }
+  },
+  {
+   "id": "sandalwoodroses",
+   "slug": "sandalwoodroses",
+   "group": "other",
+   "by": "govindadasi",
+   "title": {
+    "en": "A Place of Sandalwood and Roses",
+    "ru": "Место сандалового дерева и роз"
+   },
+   "originalTitle": "A Place of Sandalwood and Roses",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "2023, Brenda Bonn Books",
+    "ru": "2023, Brenda Bonn Books"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L47",
+   "rights": "needs-rightsholder",
+   "rightsNote": "автор",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "2023",
+    "ru": "2023"
+   }
+  },
+  {
+   "id": "byhisexample",
+   "slug": "byhisexample",
+   "group": "other",
+   "by": "gurudas",
+   "title": {
+    "en": "By His Example",
+    "ru": "Следуя его примеру"
+   },
+   "originalTitle": "By His Example",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "2nd ed.",
+    "ru": "2-е изд."
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L48",
+   "rights": "needs-rightsholder",
+   "rightsNote": "автор",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   }
+  },
+  {
+   "id": "rockedworlds",
+   "slug": "rockedworlds",
+   "group": "other",
+   "by": "gurudasmallika",
+   "title": {
+    "en": "The Swami Who Rocked the Worlds",
+    "ru": "Свами, потрясший миры"
+   },
+   "originalTitle": "The Swami Who Rocked the Worlds",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "Year not verified",
+    "ru": "год не проверен"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L49",
+   "rights": "needs-rightsholder",
+   "rightsNote": "автор",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   }
+  },
+  {
+   "id": "strangeland",
+   "slug": "strangeland",
+   "group": "other",
+   "by": "greene",
+   "title": {
+    "en": "Swami in a Strange Land",
+    "ru": "Свами на чужой земле"
+   },
+   "originalTitle": "Swami in a Strange Land",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "2016, Mandala Publishing",
+    "ru": "2016, Mandala Publishing"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L50",
+   "rights": "needs-rightsholder",
+   "rightsNote": "Mandala Publishing",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "2016",
+    "ru": "2016"
+   }
+  },
+  {
+   "id": "yamunadevi",
+   "slug": "yamunadevi",
+   "group": "other",
+   "by": "dinatarini",
+   "title": {
+    "en": "Yamuna Devi: A Life of Unalloyed Devotion, 2 vols.",
+    "ru": "Ямуна Деви: жизнь в беспримесной преданности"
+   },
+   "originalTitle": "Yamuna Devi: A Life of Unalloyed Devotion, 2 vols.",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "Year not verified",
+    "ru": "год не проверен"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L51",
+   "rights": "needs-rightsholder",
+   "rightsNote": "автор",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   }
+  },
+  {
+   "id": "bombayoffice",
+   "slug": "bombayoffice",
+   "group": "other",
+   "by": "lokanath",
+   "title": {
+    "en": "Bombay Is My Office",
+    "ru": "Бомбей — мой офис"
+   },
+   "originalTitle": "Bombay Is My Office",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "2017, Padayatra Press",
+    "ru": "2017, Padayatra Press"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L52",
+   "rights": "needs-rightsholder",
+   "rightsNote": "Padayatra Press",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "2017",
+    "ru": "2017"
+   }
+  },
+  {
+   "id": "iscoming",
+   "slug": "iscoming",
+   "group": "other",
+   "by": "mahamaya",
+   "title": {
+    "en": "Srila Prabhupada Is Coming!",
+    "ru": "Шрила Прабхупада приезжает!"
+   },
+   "originalTitle": "Srila Prabhupada Is Coming!",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "2000",
+    "ru": "2000"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L53",
+   "rights": "needs-rightsholder",
+   "rightsNote": "автор",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "2000",
+    "ru": "2000"
+   }
+  },
+  {
+   "id": "atradhadamodara",
+   "slug": "atradhadamodara",
+   "group": "other",
+   "by": "mahanidhi",
+   "title": {
+    "en": "Prabhupada at Radha-Damodara",
+    "ru": "Прабхупада в Радха-Дамодаре"
+   },
+   "originalTitle": "Prabhupada at Radha-Damodara",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "Year not verified",
+    "ru": "год не проверен"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L54",
+   "rights": "needs-rightsholder",
+   "rightsNote": "автор",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   }
+  },
+  {
+   "id": "friendtoall",
+   "slug": "friendtoall",
+   "group": "other",
+   "by": "mulaprakrti",
+   "title": {
+    "en": "Our Srila Prabhupada: A Friend to All",
+    "ru": "Наш Шрила Прабхупада: друг всех"
+   },
+   "originalTitle": "Our Srila Prabhupada: A Friend to All",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "Year not verified",
+    "ru": "год не проверен"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L55",
+   "rights": "needs-rightsholder",
+   "rightsNote": "автор",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   }
+  },
+  {
+   "id": "southindia",
+   "slug": "southindia",
+   "group": "other",
+   "by": "rajasekhara",
+   "title": {
+    "en": "Prabhupada in South India",
+    "ru": "Прабхупада в Южной Индии"
+   },
+   "originalTitle": "Prabhupada in South India",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "2020",
+    "ru": "2020"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L56",
+   "rights": "needs-rightsholder",
+   "rightsNote": "автор",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "2020",
+    "ru": "2020"
+   }
+  },
+  {
+   "id": "destinationsouthafrica",
+   "slug": "destinationsouthafrica",
+   "group": "other",
+   "by": "riddha",
+   "title": {
+    "en": "Destination South Africa",
+    "ru": "Пункт назначения — Южная Африка"
+   },
+   "originalTitle": "Destination South Africa",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "Year not verified",
+    "ru": "год не проверен"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L57",
+   "rights": "needs-rightsholder",
+   "rightsNote": "автор",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   }
+  },
+  {
+   "id": "withoutfear",
+   "slug": "withoutfear",
+   "group": "other",
+   "by": "rupavilasa",
+   "title": {
+    "en": "Without Fear: Glimpses of Srila Prabhupada",
+    "ru": "Без страха: мгновения со Шрилой Прабхупадой"
+   },
+   "originalTitle": "Without Fear: Glimpses of Srila Prabhupada",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "Year not verified",
+    "ru": "год не проверен"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L58",
+   "rights": "needs-rightsholder",
+   "rightsNote": "автор",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   }
+  },
+  {
+   "id": "memories",
+   "slug": "memories",
+   "group": "other",
+   "by": "siddhanta",
+   "title": {
+    "en": "Memories: Anecdotes of a Modern-Day Saint, Vols. 1–6",
+    "ru": "Воспоминания: истории о современном святом"
+   },
+   "originalTitle": "Memories: Anecdotes of a Modern-Day Saint, Vols. 1–6",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "Prabhupada Memories Charitable Trust",
+    "ru": "Prabhupada Memories Charitable Trust"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L59",
+   "rights": "needs-rightsholder",
+   "rightsNote": "Prabhupada Memories Charitable Trust",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   }
+  },
+  {
+   "id": "mydays",
+   "slug": "mydays",
+   "group": "other",
+   "by": "umapati",
+   "title": {
+    "en": "My Days with Prabhupada",
+    "ru": "Мои дни со Шрилой Прабхупадой"
+   },
+   "originalTitle": "My Days with Prabhupada",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "Year not verified",
+    "ru": "год не проверен"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L60",
+   "rights": "needs-rightsholder",
+   "rightsNote": "автор",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   }
+  },
+  {
+   "id": "singdancepray",
+   "slug": "singdancepray",
+   "group": "other",
+   "by": "sengupta",
+   "title": {
+    "en": "Sing, Dance and Pray",
+    "ru": "Пой, танцуй и молись"
+   },
+   "originalTitle": "Sing, Dance and Pray",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "2022, Penguin",
+    "ru": "2022, Penguin"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L61",
+   "rights": "needs-rightsholder",
+   "rightsNote": "Penguin",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "2022",
+    "ru": "2022"
+   }
+  },
+  {
+   "id": "greatadventure",
+   "slug": "greatadventure",
+   "group": "other",
+   "by": "kurma",
+   "title": {
+    "en": "The Great Transcendental Adventure",
+    "ru": "Великое трансцендентное приключение"
+   },
+   "originalTitle": "The Great Transcendental Adventure",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "Year not verified",
+    "ru": "год не проверен"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L62",
+   "rights": "needs-rightsholder",
+   "rightsNote": "автор",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   }
+  },
+  {
+   "id": "southafrica",
+   "slug": "southafrica",
+   "group": "other",
+   "by": "jagannathapriya",
+   "title": {
+    "en": "Srila Prabhupada in South Africa",
+    "ru": "Шрила Прабхупада в Южной Африке"
+   },
+   "originalTitle": "Srila Prabhupada in South Africa",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "2025, published with BBT assistance",
+    "ru": "2025, BBT помог изданию"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L63",
+   "rights": "needs-rightsholder",
+   "rightsNote": "автор: BBT принадлежит только материал BBT внутри книги",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "2025",
+    "ru": "2025"
+   }
+  },
+  {
+   "id": "founderacharya",
+   "slug": "founderacharya",
+   "group": "other",
+   "by": "ravindra",
+   "title": {
+    "en": "Srila Prabhupada: The Founder-Acarya of ISKCON",
+    "ru": "Шрила Прабхупада: ачарья-основатель ИСККОН"
+   },
+   "originalTitle": "Srila Prabhupada: The Founder-Acarya of ISKCON",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "2014, GBC Press",
+    "ru": "2014, GBC Press"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L64",
+   "rights": "needs-rightsholder",
+   "rightsNote": "GBC Press",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "2014",
+    "ru": "2014"
+   }
+  },
+  {
+   "id": "vijaya",
+   "slug": "vijaya",
+   "group": "other",
+   "by": "narasingha",
+   "title": {
+    "en": "Prabhupada Vijaya",
+    "ru": "Прабхупада-виджая"
+   },
+   "originalTitle": "Prabhupada Vijaya",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "2022, Rupanuga Bhajan Ashram",
+    "ru": "2022, Rupanuga Bhajan Ashram"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L65",
+   "rights": "needs-rightsholder",
+   "rightsNote": "Rupanuga Bhajan Ashram",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   },
+   "year": {
+    "en": "2022",
+    "ru": "2022"
+   }
+  },
+  {
+   "id": "affectionateguardians",
+   "slug": "affectionateguardians",
+   "group": "other",
+   "by": "sridhar",
+   "title": {
+    "en": "Our Affectionate Guardians",
+    "ru": "Наши любящие покровители"
+   },
+   "originalTitle": "Our Affectionate Guardians",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "Gosai Publishers (unverified)",
+    "ru": "Gosai Publishers (не проверено)"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L66",
+   "rights": "needs-rightsholder",
+   "rightsNote": "издатель",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   }
+  },
+  {
+   "id": "siksaguru",
+   "slug": "siksaguru",
+   "group": "other",
+   "by": "narayana",
+   "title": {
+    "en": "My Siksa-guru and Priya-bandhu",
+    "ru": "Мой шикша-гуру и дорогой друг"
+   },
+   "originalTitle": "My Siksa-guru and Priya-bandhu",
+   "titleKind": "editorial",
+   "edition": {
+    "en": "Gaudiya Vedanta Publications",
+    "ru": "Gaudiya Vedanta Publications"
+   },
+   "sourceRef": "docs/chatgpt/knigi-o-prabhupade-prava.md#L67",
+   "rights": "needs-rightsholder",
+   "rightsNote": "Gaudiya Vedanta Publications",
+   "cover": "typeset",
+   "languageNote": "не установлено",
+   "about": {
+    "en": "Bibliographic record. Text access is not available until the edition and rights have been checked.",
+    "ru": "Библиографическая запись. Текст будет доступен только после проверки издания и прав."
+   }
+  }
+ ],
+ "waiting": []
+}

@@ -73,7 +73,7 @@ function graph(path: string, s: Seen, way0?: Hint["way"]): Ld {
   const { l, t, bare } = split(path), url = abs(path), name = short(s.title), list: Ld[] = [];
   const org: Ld = { "@type": "Organization", "@id": ORG, name: DHAMA_NAME, alternateName: NAMES, url: SITE_URL, logo: { "@type": "ImageObject", url: canonicalUrl(ROUTES.siteIcon()), width: 512, height: 512 }, foundingDate: "2009" };
   const site: Ld = { "@type": "WebSite", "@id": SITE, name: DHAMA_NAME, alternateName: NAMES, url: SITE_URL, inLanguage: LANG_LIST.filter((x) => openIn(x, "")).map((x) => LANGS[x].tag), publisher: { "@id": ORG } };
-  const what = subject(path, l, s), many = bare === "/disciples" || bare === "/acharya-books/works" || bare === "/prabhupada-books" || bare === "/acharya-books";
+  const what = subject(path, l, s), many = bare === "/disciples" || bare === "/acharya-books/works" || bare === "/prabhupada-books" || bare === "/acharya-books" || bare === "/books-about-prabhupada";
   const page: Ld = { "@type": many ? "CollectionPage" : "WebPage", "@id": url + "#page", url, name, description: s.about, inLanguage: t.tag, isPartOf: { "@id": SITE }, ...(s.image ? { primaryImageOfPage: { "@type": "ImageObject", url: s.image } } : {}) };
   if (bare === "/") { page.about = { "@id": ORG }; list.push(site, org, page); return { "@context": "https://schema.org", "@graph": list }; }
   const way: [string, string][] = [[DHAMA_NAME, "/"], ...(way0 ?? road(bare, l, s.title))];

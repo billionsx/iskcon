@@ -6,6 +6,9 @@
  */
 import { matchChapterVerse } from "../bookVerseRef";
 import acharya from "./acharya/catalog.json";
+import about from "./about/catalog.json";
+import { aboutCard, aboutCards, aboutLabels } from "./about/cards";
+import { ABOUT_ROOT } from "./about/availability";
 import { libBase, libSides, placeAt, siteName, type LibBook, type Place, type Side } from "./server";
 import type { Hint } from "../seo/policy";
 
@@ -23,7 +26,7 @@ const UI = {
   /* те же слова, что стоят в заголовке полки */
   author: { en: "Śrīla Prabhupāda", ru: "Шрила Прабхупада" },
 };
-const AUTHORS = (acharya as unknown as { authors: Record<string, Record<Lang, string>> }).authors;
+const AUTHORS = ({ ...acharya.authors, ...about.authors } as Record<string, Record<Lang, string>>);
 export const authorOf = (b: LibBook, l: Lang): string => (b.by ? AUTHORS[b.by] : UI.author)[l];
 
 /* Файлы хранилища вечные: в адресе стоит сборка книги. Держим последние в памяти воркера. */
@@ -99,6 +102,11 @@ export async function fillLibrary(path: string, origin: string, store: Store): P
   const { side, lang: l, book, tail } = at, site = siteName[l], root = libBase(side, l), abs = (p: string) => origin + href(p);
   const first = libSides[0], top: [string, string][] = [[UI.books[l], first.root], ...(side === first ? [] : [[side.name[l], side.root] as [string, string]])];
   const name = side.name[l], has = LANGS.filter((x) => book && side.ready[x][book.id]);
+  if (!book && side.root === ABOUT_ROOT) {
+    const cards = aboutCards.map(b => aboutCard(b, l));
+    const html = `<h1>${esc(name)}</h1><p>${esc(aboutLabels[l].intro)}</p>${l === "ru" ? `<p>${esc(aboutLabels[l].translation)}</p>` : ""}<ul>${cards.map(b=>`<li>${b.href ? link(b.href,b.title):esc(b.title)} — ${esc(b.author)}${b.original ? `<br>${esc(b.original)}` : ""}<br>${esc(b.edition)}<br>${esc(b.state)}${b.note ? `<br>${esc(b.note)}`:""}</li>`).join("")}</ul><p>${link(libBase(first,l),aboutLabels[l].back)}</p>`;
+    return {title:`${name}. ${site}`,description:aboutLabels[l].intro,hint:{way:top},files:[],html};
+  }
   if (!book) {
     const list = side.books.filter((b) => side.ready[l][b.id]), all = list.map((b) => b.title[l].replace(/^«|»$/g, ""));
     // Полные имена остаются в H1 и описании. В title полки — оба имени без повторения названия сайта.
