@@ -13,5 +13,26 @@
     "ru": "Вайшнавский календарь Руководящего совета ИСККОН · расчёт для Маяпура"
    }
   }
+ },
+ "prabhupada": {
+  "appearance": {
+   "event": "Srila Prabhupada -- Appearance",
+   "tithi": {
+    "en": "Nandotsava, the day after Janmāṣṭamī",
+    "ru": "Нандотсава, день после Джанмаштами"
+   },
+   "source": {
+    "en": "Śrīla Prabhupāda-līlāmṛta · Volume One · Chapter 1",
+    "ru": "«Шрила Прабхупада-лиламрита» · том 1 · глава 1"
+   }
+  },
+  "disappearance": {
+   "event": "Srila Prabhupada -- Disappearance",
+   "tithi": null,
+   "source": {
+    "en": "Śrīla Prabhupāda-līlāmṛta · Volume Two · Chapter 55",
+    "ru": "«Шрила Прабхупада-лиламрита» · том 2 · глава 55"
+   }
+  }
  }
 }

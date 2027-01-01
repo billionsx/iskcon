@@ -20,6 +20,143 @@
   }
  },
  {
+  "id": "who",
+  "block": "pl-who",
+  "two": true,
+  "chapter": {
+   "en": "Who he is",
+   "ru": "Кто он"
+  },
+  "title": {
+   "en": "Founder-Ācārya of the International Society for Krishna Consciousness",
+   "ru": "Основатель-ачарья Международного общества сознания Кришны"
+  },
+  "own": {
+   "dayLabel": {
+    "en": "by our calendar in {y}",
+    "ru": "по нашему календарю в {y} году"
+   },
+   "facts": [
+    {
+     "label": {
+      "en": "Appearance",
+      "ru": "Явление"
+     },
+     "day": "Srila Prabhupada -- Appearance",
+     "text": {
+      "en": "September 1, 1896, the day after Janmāṣṭamī, on Nandotsava, in Tollygunge, a suburb of Calcutta.",
+      "ru": "1 сентября 1896 года, на следующий день после Джанмаштами, в день Нандотсавы, в Толлигандже, пригороде Калькутты."
+     },
+     "src": {
+      "en": "Śrīla Prabhupāda-līlāmṛta · Volume One · Chapter 1",
+      "ru": "«Шрила Прабхупада-лиламрита» · том 1 · глава 1"
+     }
+    },
+    {
+     "label": {
+      "en": "Family",
+      "ru": "Семья"
+     },
+     "text": {
+      "en": "Father Gour Mohan De, mother Rajani. They named their son Abhay Charan.",
+      "ru": "Отец Гоур Мохан Де, мать Раджани. Сына они назвали Абхай Чаран."
+     },
+     "src": {
+      "en": "Śrīla Prabhupāda-līlāmṛta · Volume One · Chapter 1",
+      "ru": "«Шрила Прабхупада-лиламрита» · том 1 · глава 1"
+     }
+    },
+    {
+     "label": {
+      "en": "Spiritual master",
+      "ru": "Духовный учитель"
+     },
+     "text": {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda. They first met in Calcutta in 1922; initiation in Allahabad, with the name Abhay Charanaravinda.",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада. Первая встреча в Калькутте в 1922 году; посвящение в Аллахабаде, с именем Абхай Чаранаравинда."
+     },
+     "src": {
+      "en": "Śrīla Prabhupāda-līlāmṛta · Volume One · Chapter 4",
+      "ru": "«Шрила Прабхупада-лиламрита» · том 1 · глава 4"
+     }
+    },
+    {
+     "label": {
+      "en": "Sannyāsa",
+      "ru": "Санньяса"
+     },
+     "text": {
+      "en": "September 17, 1959, in Mathurā, at the Keśavajī Gaudiya Math; the name Bhaktivedanta Swami.",
+      "ru": "17 сентября 1959 года в Матхуре, в Кешаваджи Гаудия-матхе; имя Бхактиведанта Свами."
+     },
+     "src": {
+      "en": "Śrīla Prabhupāda-līlāmṛta · Volume One · Chapter 9",
+      "ru": "«Шрила Прабхупада-лиламрита» · том 1 · глава 9"
+     }
+    },
+    {
+     "label": {
+      "en": "Disappearance",
+      "ru": "Уход"
+     },
+     "day": "Srila Prabhupada -- Disappearance",
+     "text": {
+      "en": "November 14, 1977, at 7:30 in the evening, in his room at the Krishna-Balaram Mandir in Vṛndāvana.",
+      "ru": "14 ноября 1977 года в 19:30, в своей комнате в храме Кришны-Баларамы во Вриндаване."
+     },
+     "src": {
+      "en": "Śrīla Prabhupāda-līlāmṛta · Volume Two · Chapter 55",
+      "ru": "«Шрила Прабхупада-лиламрита» · том 2 · глава 55"
+     }
+    },
+    {
+     "label": {
+      "en": "Samādhi",
+      "ru": "Самадхи"
+     },
+     "text": {
+      "en": "In front of the Krishna-Balaram Mandir in Vṛndāvana.",
+      "ru": "Перед храмом Кришны-Баларамы во Вриндаване."
+     },
+     "src": {
+      "en": "Śrīla Prabhupāda-līlāmṛta · Volume Two · Chapter 54",
+      "ru": "«Шрила Прабхупада-лиламрита» · том 2 · глава 54"
+     }
+    }
+   ],
+   "tiles": [
+    {
+     "label": {
+      "en": "In Gaurāṅga Līlā",
+      "ru": "В Гауранга Лиле"
+     },
+     "value": {
+      "en": "The unprecedented wave",
+      "ru": "Беспрецедентная волна"
+     },
+     "note": {
+      "en": "It began with Śrīla Prabhupāda.",
+      "ru": "Она началась со Шрилы Прабхупады."
+     },
+     "href": "/lineage#4",
+     "wide": true
+    },
+    {
+     "label": {
+      "en": "Disciples",
+      "ru": "Ученики"
+     },
+     "value": {
+      "en": "Disciples of Śrīla Prabhupāda by name",
+      "ru": "Ученики Шрилы Прабхупады по именам"
+     },
+     "href": "/disciples",
+     "wide": true
+    }
+   ]
+  }
+ },
+ {
   "id": "bench",
   "block": "sp-bench",
   "chapter": {
