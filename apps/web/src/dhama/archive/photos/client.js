@@ -58,6 +58,7 @@ function wirePhotos() {
  }
  function show(id,push) {
   const p=photos.find(x=>x.id===id);if(!p)return;
+  const status=$("#ph-address-status");if(status.textContent)status.textContent="";
   if(!push&&dialog.open&&current?.id===p.id)return;
   const first=!dialog.open;current=p;
   if(first){
@@ -112,7 +113,17 @@ function wirePhotos() {
  });
  stage.addEventListener("touchstart",e=>start=e.changedTouches[0].clientX,{passive:true});
  stage.addEventListener("touchend",e=>{if(start!==null){const delta=e.changedTouches[0].clientX-start;if(Math.abs(delta)>50)move(delta>0?-1:1);start=null;}},{passive:true});
- function hash(){const id=location.hash.slice(1);if(photos.some(p=>p.id===id)){const i=filtered.findIndex(p=>p.id===id);if(i>=visible)append(Math.ceil((i+1)/12)*12);show(id,false);}else if(dialog.open){clearMedia();dialog.close();ownHistory=false;}}
+ function hash(){
+  const raw=location.hash.slice(1), isPhoto=/^ct14-\d{3}$/i.test(raw), id=isPhoto?raw.toLowerCase():raw;
+  const found=photos.some(p=>p.id===id), status=$("#ph-address-status");
+  const message=isPhoto&&!found?u.unknownAddress+" "+id.toUpperCase():"";
+  if(found){const i=filtered.findIndex(p=>p.id===id);if(i>=visible)append(Math.ceil((i+1)/12)*12);show(id,false);}
+  else {
+   if(dialog.open){clearMedia();dialog.close();ownHistory=false;}
+   // Update after closing the dialog so the live region is not in an inert background.
+   if(status.textContent!==message)status.textContent=message;
+  }
+ }
  window.addEventListener("popstate",hash);window.addEventListener("hashchange",hash);
  if(form.elements.q.value)apply();else {grid.querySelectorAll("img").forEach((img,i)=>img.loading=i<firstRow()?"eager":"lazy");updateTail();}hash();
 }
