@@ -1,0 +1,31 @@
+  содержание a: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":2554,"more":true,"last":3336,"pane":834,"links":56}
+  содержание b: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":2554,"more":true,"last":2059,"pane":834,"links":56}
+  содержание c: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":2554,"more":false,"last":782,"pane":834,"links":56}
+
+══ /prabhupada-books/bhagavad-gita/2/13#purport 390 · экранов 2.9 · находок 0 · 13 с
+  содержание a: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":2617,"more":true,"last":3399,"pane":834,"links":56}
+  содержание b: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":2617,"more":true,"last":2091,"pane":834,"links":56}
+  содержание c: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":2617,"more":false,"last":782,"pane":834,"links":56}
+
+══ /ru/prabhupada-books/bhagavad-gita/2 390 · экранов 15.3 · находок 0 · 23 с
+  содержание a: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":2971,"more":true,"last":3753,"pane":834,"links":64}
+  содержание b: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":2971,"more":true,"last":2268,"pane":834,"links":64}
+  содержание c: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":2971,"more":false,"last":782,"pane":834,"links":64}
+
+══ /ru/acharya-books 390 · экранов 18.7 · находок 24 · 28 с
+  пустота: 24
+    после « > IMG» ×1 | 357 точек, дальше «Виджана‑грама» [снизу lib-shelf.lib-long:32; сверху app-viewport.lib:100; внутри DIV=42 SPAN=42]
+    после «1863» ×1 | 382 точек, дальше «Санньяси» [снизу lib-shelf.lib-long:32; сверху app-viewport.lib:100; внутри DIV=42 SPAN=42]
+    после «1871» ×2 | 396 точек, дальше «Сараграхи‑вайшнав» [снизу lib-shelf.lib-long:32; сверху app-viewport.lib:100; внутри DIV=34]
+    после «1874» ×1 | 341 точек, дальше «Шри Кришна‑самхита» [снизу lib-shelf.lib-long:32; сверху app-viewport.lib:100; внутри DIV=42 SPAN=42]
+    после «14 глав» ×1 | 396 точек, дальше «Кальяна‑калпатару» [снизу lib-shelf.lib-long:32; сверху app-viewport.lib:100; внутри DIV=42 SPAN=42]
+    после «64 бхаджана» ×1 | 382 точек, дальше «Према‑прадипа» [снизу lib-shelf.lib-long:32; сверху app-viewport.lib:100; внутри DIV=42 SPAN=42]
+    после «10 глав» ×2 | 382 точек, дальше «Шри Амная‑сутра» [снизу lib-shelf.lib-long:32; сверху app-viewport.lib:100; внутри DIV=42 SPAN=42]
+    после «16 глав» ×2 | 340 точек, дальше «Шри Навадвипа-дхама-махатмья, Парикрама‑кханда» [снизу lib-shelf.lib-long:32; сверху app-viewport.lib:100; внутри DIV=42 SPAN=42]
+    после «18 глав» ×1 | 368 точек, дальше «Шри Навадвипа-дхама-махатмья, Прамана‑кханда» [снизу lib-shelf.lib-long:32; сверху app-viewport.lib:100; внутри DIV=42 SPAN=42]
+    после «5 глав» ×2 | 382 точек, дальше «Шри Харинама» [снизу lib-shelf.lib-long:32; сверху app-viewport.lib:100; внутри DIV=42 SPAN=42]
+    после «1892» ×1 | 300 точек, дальше «Шриман Махапрабхура Шикша» [снизу lib-shelf.lib-long:32; сверху app-viewport.lib:100; внутри DIV=42 SPAN=42]
+    после «12 глав» ×1 | 382 точек, дальше «Таттва‑вивека» [снизу lib-shelf.lib-long:32; сверху app-viewport.lib:100; внутри DIV=42 SPAN=42]
+    после «2 главы» ×1 | 382 точек, дальше «Шока‑шатана» [снизу lib-shelf.lib-long:32; сверху app-viewport.lib:100; внутри DIV=42 SPAN=42]
+    после «13 глав» ×1 | 382 точек, дальше «Шаранагати» [снизу lib-shelf.lib-long:32; сверху app-viewport.lib:100; внутри DIV=42 SPAN=42]
+    … ещё 10
