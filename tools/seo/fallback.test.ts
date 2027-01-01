@@ -47,3 +47,23 @@ for (const lang of ["ru", "en"]) {
   assert.equal(head.body, null);
 }
 console.log("Проверены маршруты:", known.length, "динамические адреса: 7, ответы GET/HEAD: 4");
+
+// Отсутствующий адрес и не пришедший файл — разные случаи.
+const { fillLibrary } = await import("../../apps/web/src/library/seo");
+assert(!appScreen("/japa/no-such-page"));
+const verse = { ref: "2.13", label: "13", translation: "Test" };
+const store = {
+  async get(key: string) {
+    const data = key.endsWith("/toc.json") ? { chapters: ["2", "3"].map(number => ({ id: "bg." + number, number, title_ru: "Test" })) }
+      : key.endsWith("/l/2.json") ? { title: "Test", verses: [verse, { ...verse, ref: "2.14-15" }, { ...verse, ref: "2.16" }] }
+      : key.endsWith("/v/2.13.json") ? verse : null;
+    return data ? { async json<T>() { return data as T; } } : null;
+  },
+};
+for (const prefix of ["", "/ru"]) {
+  const read = (part: string) => fillLibrary(prefix + "/prabhupada-books/bhagavad-gita/" + part, "https://example.test", store);
+  const valid = await read("2/13");
+  assert(valid && "html" in valid);
+  for (const part of ["2/999", "999/1"]) assert.deepEqual(await read(part), { none: true, absent: true });
+  for (const part of ["2/013", "2/15", "2/16", "3/1"]) assert.deepEqual(await read(part), { none: true });
+}

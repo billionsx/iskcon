@@ -15,6 +15,8 @@ export function appScreen(path: string): boolean {
   if (isHome(path) || dhamaPage(path) || path === "/mahabhava" || canonicalPath(path)) return true;
   const [, root, child] = path.split("/");
   if (!root) return path === "/";
+  // В App.applyPath эти экраны открываются только по точному адресу.
+  if (child && /^\/(japa|story|verse|promise|progress|ekadashi|path|puja|privacy|favorites|notes|cart|donate)\//.test(path)) return false;
   // Языковой префикс и адрес презентации не открывают произвольные вложенные страницы.
   if (child && (ALL_LANGS.some(l => l === root) || DHAMA_SLUGS.includes(root))) return false;
   return roots.has(root) || screens.has(root) || !!bookWork(root);

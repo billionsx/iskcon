@@ -583,6 +583,14 @@ const OG_SECTIONS: Record<string, [string, string]> = {
 };
 const OG_BRAND = "Mahābhāva Dhāma.";   // 26.12.2026: у сайта одно имя: имя во вкладке и в превью то же, что в шапке
 
+async function notFound(request: Request, env: Env, url: URL): Promise<Response> {
+  const head = request.method === "HEAD";
+  const files = head ? null : await env.ASSETS.fetch(new Request(url.origin + "/seo/files.json"))
+    .then(r => r.ok && r.headers.get("Content-Type")?.includes("application/json") ? r.json<{ css?: string[] }>() : null)
+    .catch(() => null);
+  return missingPage(url.pathname, head, files?.css);
+}
+
 /** null означает подтверждённое отсутствие. При сбое базы разрешаем приложению
  * повторить поиск, не превращая временный отказ в постоянное удаление адреса. */
 async function ogForEntity(url: URL, env: Env, base: OG): Promise<OG | null> {
@@ -3960,6 +3968,7 @@ export default {
     if (lib?.page) {
       const p = lib.page, shut = p.open ? null : { none: true as const };   // поиск, избранное, заметки, печать
       const [got, words] = await Promise.all([env.ASSETS.fetch(new Request(`${url.origin}/library`)), shut ?? (env.MEDIA ? fillLibrary(url.pathname, ORIGIN, env.MEDIA).catch(() => null) : null)]);
+      if (words && "absent" in words && words.absent) return notFound(request, env, url);
       if (got.ok) {
         const w = words && "html" in words ? words : null;
         const tags = ogTagsHtml({ title: w?.title ?? p.title, description: w?.description ?? p.description, image: url.origin + p.image, url: url.origin + p.url }) + (w ? w.files.map((f) => `<link rel="preload" as="fetch" crossorigin href="${f}">`).join("") + (w.ld ? ldTag(w.ld) : "") : "");
@@ -4045,13 +4054,7 @@ export default {
     }
     if (ct.includes("text/html")) {
       const og = await ogForEntity(url, env, ogFor(url));
-      if (!og) {
-        const head = request.method === "HEAD";
-        const files = head ? null : await env.ASSETS.fetch(new Request(url.origin + "/seo/files.json"))
-          .then(r => r.ok && r.headers.get("Content-Type")?.includes("application/json") ? r.json<{ css?: string[] }>() : null)
-          .catch(() => null);
-        return missingPage(url.pathname, head, files?.css);
-      }
+      if (!og) return notFound(request, env, url);
       /* Слова презентации для тех, кто скриптов не запускает: src/seo/pre.ts, собирает tools/seo/text.cjs. */
       const shown = inSearch(url.pathname) && !url.search.includes("pdf"), here = url.pathname === "/mahabhava" ? "/" : url.pathname, own = async (p: string) => { const r = await env.ASSETS.fetch(new Request(url.origin + p)).catch(() => null), t = r?.ok ? await r.text() : ""; return t.includes("<!doctype") ? "" : t; };
       const [words, files, top] = shown ? await Promise.all([own(wordsAt(here)), own("/seo/files.json"), own(firstAt(here))]) : ["", "", ""];
