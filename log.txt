@@ -1,0 +1,42 @@
+
+══ /ru/ramananda-ray 1440 · экранов 21.8 · находок 22 · 48 с
+  слова на словах: 20
+    b-pl-life > pl-epn ×7 | 2 + 3
+    b-pl-life > pl-actn ×6 | 3 + Встреча на берегу
+    b-pl-life > B ×3 | Господь возвращается + Встреча на берегу
+    b-pl-life > H3 ×40 | Встреча на берегу + Видьянагар · 2
+    b-pl-life > pl-ept ×149 | Гауранга Махапрабху шёл на юг и вышел к реке Г + 12
+    b-pl-life > SMALL ×1 | Джаганнатха Пури, Каттак, Ремуна · 10 + Стихи: Мадхья‑лила, глава 8
+    b-pl-life > A ×12 | Стихи: Мадхья‑лила, глава 8 + Видьянагар, на обратном пути
+    b-pl-life > pl-where ×11 | Джаганнатха Пури, жилище Харидаса Тхакура + 13
+    b-pl-ladder > H2 ×1 | Высшая цель жизни + Шрила Рамананда Рай говорит, что написал царю 
+    b-pl-ladder > pl-lead ×1 | Господь спрашивал, он отвечал. Семь ответов, к + Наместник называет себя низшим
+    b-pl-ladder > pl-stepn ×5 | 7 + Его слово о двух пьесах
+    b-pl-ladder > B ×2 | Супружеская любовь + Стихи: Мадхья‑лила, глава 11
+    b-pl-ladder > pl-eye ×1 | Слово Господа + Видьянагар, первый вечер
+    b-pl-ladder > dim ×12 | Шри Чайтанья Махапрабху подтвердил истинность  + Господь спрашивает о высшей цели жизни, и отве
+    … ещё 6
+  предлог в конце строки: 1
+    b-pl-read > H2 ×1 | Весь рассказ в / «Шри Чайтанья-чаритамрите»
+  главных заголовков: 1
+    0 ×1 | Шрила Рамананда Рай. Махабхава Дхама
+
+══ /ramananda-ray 1440 · экранов 21.5 · находок 22 · 39 с
+  слова на словах: 21
+    b-pl-life > pl-epn ×9 | 2 + 3
+    b-pl-life > pl-actn ×4 | 3 + The meeting on the bank
+    b-pl-life > B ×3 | The Lord returns + The meeting on the bank
+    b-pl-life > H3 ×43 | The meeting on the bank + Vidyānagara · 2
+    b-pl-life > pl-ept ×127 | Gaurāṅga Mahāprabhu was walking south and came + 12
+    b-pl-life > pl-where ×16 | Jagannātha Purī + The embrace on the bank
+    b-pl-life > A ×13 | Verses: Madhya‑līlā, chapter 8 + The ultimate goal of life
+    b-pl-ladder > H2 ×2 | The ultimate goal of life + Rāmānanda Rāya says he has written to the King
+    b-pl-ladder > pl-lead ×2 | The Lord asked, he answered. Seven answers, ea + A governor calls himself the lowest
+    b-pl-ladder > pl-stepn ×7 | 7 + Jagannātha Purī, the place of Haridāsa Ṭhākura
+    b-pl-ladder > B ×4 | The love of Śrīmatī Rādhārāṇī + Jagannātha Purī, the place of Haridāsa Ṭhākura
+    b-pl-ladder > dim ×13 | “Śrī Caitanya Mahāprabhu confirmed these verse + See the scene
+    b-pl-ladder > EM ×6 | This is the limit of the goal of human life. + His own song
+    b-pl-ladder > SPAN ×1 | Śrī Caitanya-caritāmṛta + Verses: Madhya‑līlā, chapter 14
+    … ещё 7
+  главных заголовков: 1
+    0 ×1 | Śrīla Rāmānanda Rāya. Mahābhāva Dhāma
