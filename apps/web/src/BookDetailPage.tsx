@@ -2524,7 +2524,7 @@ function VerseReader({ semanticHeading = false, splitReader = false, navigationF
         <NavBtn ariaLabel={tx("Закрыть")} onClick={onClose}><BackIcon size={22} /></NavBtn>
         <div style={{ flex: 1, minWidth: 0, paddingLeft: 2 }}>
           <VerseTitle style={{ margin: 0, fontSize: "var(--text-subhead)", fontWeight: 700, letterSpacing: "-0.01em", color: INK, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{data?.label ?? refStr}</VerseTitle>
-          <div style={{ fontSize: "var(--text-caption2)", color: INK2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{(() => {
+          <div className={LIB ? "rd-source-line" : undefined} style={{ fontSize: "var(--text-caption2)", color: INK2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{(() => {
             const parts: string[] = [];
             if (chapterNo) parts.push(chNo(chapterNo));
             // Песнь/лила — берём из hierDivByCh по data.division (или из ccLila для ЧЧ).
@@ -2532,6 +2532,7 @@ function VerseReader({ semanticHeading = false, splitReader = false, navigationF
             const info = hierDivByCh && div ? hierDivByCh[div] : null;
             if (work === "sb" && info) parts.push(tx("Песнь {0}", info.num));
             else if (work === "cc") { const sl = info?.slug || ccLila; if (sl) parts.push(ccLilaLabel(sl)); }
+            if (LIB) return <>{parts.length > 0 && <span>{parts.join(" · ")} · </span>}<a className="rd-source-book" href={bookPath(work)}>{bookTitle}</a></>;
             parts.push(bookTitle);
             return parts.join(" · ");
           })()}</div>
