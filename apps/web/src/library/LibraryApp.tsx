@@ -20,7 +20,6 @@ import { NowPlaying } from "../player/NowPlaying";
 import { PlayerProvider } from "../player/store";
 import { QrSheet } from "../QrSheet";
 import { ReportSheet } from "../ReportSheet";
-import { setThemePref } from "../theme";
 import { TabBar } from "../ui/TabBar";
 import { About, Author } from "./About";
 import LibPrint from "./LibPrint";
@@ -53,15 +52,6 @@ function useWide(): boolean {
   const [w, setW] = useState(m.matches);
   useEffect(() => { const f = () => setW(m.matches); m.addEventListener("change", f); return () => m.removeEventListener("change", f); }, [m]);
   return w;
-}
-
-function Theme() {
-  const [dark, setDark] = useState(() => document.documentElement.getAttribute("data-theme") === "dark");
-  return (
-    <button type="button" className="lib-theme" aria-label={dark ? tx("Светлая тема") : tx("Тёмная тема")} onClick={() => { setThemePref(dark ? "light" : "dark"); setDark(!dark); }}>
-      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{dark ? <><circle cx="12" cy="12" r="4" /><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4" /></> : <path d="M20.2 14.4A8.6 8.6 0 0 1 9.6 3.8a8.6 8.6 0 1 0 10.6 10.6Z" />}</svg>
-    </button>
-  );
 }
 
 function Library() {
@@ -134,14 +124,14 @@ function Library() {
     : view.tab === "favorites" ? <FavoritesScreen onBack={() => go(BASE)} onNavigate={go} />
     : view.tab === "notes" ? <NotesScreen onBack={() => go(BASE)} onNavigate={go} />
     : view.tab === "search" ? <><LibSearch onOpen={openHit} /><SiteFoot place={place} /></>
-    : <LibShelf group={group} onGroup={setGroup} onNavigate={go} onBookMenu={menu} flash={flash} tools={wide ? null : <Theme />} foot={<SiteFoot place={place} next />} />;
+    : <LibShelf group={group} onGroup={setGroup} onNavigate={go} onBookMenu={menu} flash={flash} tools={null} foot={<SiteFoot place={place} next />} />;
   const bar = !wide && !view.note;
 
   return (
     <PlayerProvider>
       <SiteBar place={place} />
       <div className="app-viewport lib" data-wide={wide || undefined}>
-        {wide && <LibSide tabs={TABS} tab={view.tab} work={view.book ?? null} path={path} go={go} foot={<Theme />} />}
+        {wide && <LibSide tabs={TABS} tab={view.tab} work={view.book ?? null} path={path} go={go} foot={null} />}
         <div className={"app-shell lib-pane" + (bar ? " has-overlay-tabbar" : "")}>
           <CardActionsProvider onDonate={() => {}}>
             <main ref={main} className={own ? "lib-main lib-own" : "lib-main"} key={view.book ?? view.note ?? view.tab}>{screen}</main>
