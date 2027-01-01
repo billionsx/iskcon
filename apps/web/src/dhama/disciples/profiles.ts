@@ -24,10 +24,10 @@ export type Profile = [name: string, initiation: string, facts: Fact[]];
 const profiles: Profile[] = [
   ["Hayagrīva", "1966-09-09", [["service", chapter(21), editors]]],
   ["Jagannātha", "1966-09-09", [["service", chapter(21), words(
-    "He drew Rādhā and Kṛṣṇa in pen and ink for the cover of Back to Godhead.",
-    "Для обложки журнала «Обратно к Богу» он нарисовал Радху и Кришну пером и тушью.",
-    "बैक टु गॉडहेड पत्रिका के आवरण के लिए उन्होंने कलम और स्याही से राधा-कृष्ण का चित्र बनाया।",
-    "ব্যাক টু গডহেড পত্রিকার প্রচ্ছদের জন্য তিনি কলম আর কালি দিয়ে রাধা-কৃষ্ণের ছবি এঁকেছিলেন।")]]],
+    "He drew Śrīmatī Rādhārāṇī and Kṛṣṇa in pen and ink for the cover of Back to Godhead.",
+    "Для обложки журнала «Обратно к Богу» он нарисовал Шримати Радхарани и Кришну пером и тушью.",
+    "बैक टु गॉडहेड पत्रिका के आवरण के लिए उन्होंने कलम और स्याही से श्रीमती राधारानी और कृष्ण का चित्र बनाया।",
+    "ব্যাক টু গডহেড পত্রিকার প্রচ্ছদের জন্য তিনি কলম আর কালি দিয়ে শ্রীমতী রাধারাণী ও কৃষ্ণের ছবি এঁকেছিলেন।")]]],
   ["Jānakī", "1966-09-09", [["service", mukunda, words(
     "In 1967 she helped open the temple in San Francisco’s Haight-Ashbury district.",
     "В 1967 году она помогла открыть храм в районе Хейт-Эшбери в Сан-Франциско.",
