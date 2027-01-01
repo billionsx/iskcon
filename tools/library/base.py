@@ -108,7 +108,7 @@ letters = lambda s: re.sub(r"[\W_]+", "", unicodedata.normalize("NFC", s or ""))
 
 def adi(mode):
     """Русская Ади-лила из выгрузки: dry — только счётчики, во временную папку; put — в хранилище текста."""
-    import tempfile, adi_ru
+    import tempfile, adi_ru, compile as cp
     data = load("cc"); out = Path(tempfile.mkdtemp())
     st = cp.Store(src=out, out=out) if mode != "put" else cp.Store()
     m = adi_ru.convert(data, st)
