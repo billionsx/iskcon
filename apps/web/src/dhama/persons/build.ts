@@ -9,7 +9,7 @@ import { dirname, join } from "node:path";
 import { FILES } from "./blocks";
 import { placeSheets, nameAll } from "./blocks/landing";
 /** Знак препинания после ссылки или имени не уходит на новую строку один. */
-const glue = (html: string) => html.replace(/(<\/(?:a|span)>)(?=[.,;:!?»)])/g, "$1\u2060");
+const glue = (html: string) => html.replace(/(<\/(?:a|span)>)(?=[.,;:!?»)])/g, "$1\u2060").replace(/(^|[\s>(«\u00a0])([А-Яа-яЁё]|на|по|из|от|до|за|не|для|при|над|под|без|of|in|to|by|on|at) (?=<(?:a|span) class="pl-nm)/g, "$1$2\u00a0");
 import { BLOCKS, set, widthsOf, type Cite, type Ctx, type Episode, type Media, type Persona, type Scene } from "./kit";
 import { HEADS, type Head, type Lang, type Words } from "./heads";
 import { LANGS, LANG_CODES, mediaBase, pathOf, plain } from "./address";
