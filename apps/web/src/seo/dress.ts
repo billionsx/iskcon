@@ -13,12 +13,23 @@ import { titleOf } from "../library/acharya/native";
 import { ALL_LANGS, LANGS, LANG_LIST, isOpen as openIn, say, tongueOf, type Lang } from "../dhama/langs";
 import { join, split } from "./langs";
 import { twinsOf, type Hint } from "./policy";
+import verification from "./verification.json";
 
 type Ld = Record<string, unknown>;
 interface Seen { title: string; about: string; image: string }
 const abs = (p: string) => canonicalUrl(p.split("/").map((x) => encodeURIComponent(decodeURIComponent(x))).join("/"));
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const un = (s: string) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+/** Только публичные значения content, не полная разметка и не ключи доступа. */
+const checks = ["google-site-verification", "yandex-verification", "msvalidate.01"] as const;
+export function verificationTags(path: string, values: Partial<typeof verification> = verification): string {
+  if (path !== "/") return "";
+  return checks.map(name => {
+    const value = values[name]?.trim();
+    return value ? `<meta name="${name}" content="${esc(value)}">` : "";
+  }).join("");
+}
+
 /** Имя страницы без имени сайта в конце. */
 const short = (s: string) => s.replace(/[.।] (?:Mahābhāva Dhāma|Махабхава Дхама|महाभाव धाम|মহাভাব ধাম)$/, "");
 export const ldTag = (x: unknown) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`;
@@ -76,6 +87,7 @@ export function dress(look: HTMLRewriter, path: string, hint: Hint): void {
   type Handler = Parameters<HTMLRewriter["on"]>[1];
   const seen: Seen = { title: "", about: "", image: "" }, twins = hint.twins ?? twinsOf(path), first = twins.en ?? Object.values(twins)[0], drop: Handler = { element(el) { el.remove(); } };
   const { t } = split(path), ogs = Object.keys(twins).map((x) => ALL_LANGS.map(tongueOf).find((y) => y.tag === x)!.og), take = (k: keyof Seen): Handler => ({ element(el) { seen[k] ||= un(el.getAttribute("content") ?? ""); } });
+  if (path === "/") for (const name of checks) look.on(`meta[name="${name}"]`, drop);
   look.on("head > title", { text(x: { text: string }) { seen.title += x.text; } })
     .on('meta[name="description"]', take("about")).on('meta[property="og:image"]', take("image"))
     .on('link[rel="canonical"]', drop).on("link[hreflang]", drop).on('meta[property^="og:locale"]', drop).on('meta[property^="og:image:"]', drop)
@@ -83,6 +95,7 @@ export function dress(look: HTMLRewriter, path: string, hint: Hint): void {
       seen.title = un(seen.title).trim();
       const langs = Object.entries(twins).length > 1 ? [...Object.entries(twins), ["x-default", first]] : [];
       end.before([
+        verificationTags(path),
         `<link rel="canonical" href="${esc(abs(path))}">`,
         ...langs.map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${esc(abs(p))}">`),
         `<meta property="og:locale" content="${t.og}">`, ...ogs.filter((x) => x !== t.og).map((x) => `<meta property="og:locale:alternate" content="${x}">`),
