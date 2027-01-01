@@ -1,0 +1,33 @@
+https://mahabhava.com/ru · chromium 390x844 сеть без ограничений
+{"первый экран в странице":645,"приложение встало":645,"живая страница":2342,"есть что прокручивать":2342,"меню в странице":2396,"меню видно":2397,"первый экран убран":2452,"nav":{"ttfb":634,"dcl":902,"load":946},"прокрутка работает":2451}
+запросов 50, всего 7.52 МБ
+     4 →    650 мс     12 КБ document /ru
+   646 →    705 мс     61 КБ script /assets/react-vendor-D7IcJDl8.js
+   646 →    711 мс     83 КБ script /assets/index-1_TGFKTT.js
+   646 →    719 мс     78 КБ script /assets/pdf-DeGdhhKS.js
+   646 →    897 мс     22 КБ script /assets/styles-DrPfdRxR.js
+   647 →    682 мс      7 КБ stylesheet /assets/styles-CyiNjzpE.css
+   647 →    690 мс      0 КБ script /assets/voice-APRb7VMK.js
+   647 →    705 мс     35 КБ stylesheet /assets/ContentDetailPage-DpmLr3yX.css
+   647 →    716 мс      7 КБ stylesheet /assets/menu-97_0AbIW.css
+   647 →    720 мс      2 КБ stylesheet /assets/standard-Cb_31GKk.css
+   647 →    736 мс     10 КБ script /assets/menu.client-70PMYeHE.js
+   647 →    814 мс      6 КБ script /assets/Skt-B379gh7D.js
+   647 →    814 мс    446 КБ image /media/t1280/chronicle/anudasa-857.webp
+   647 →    921 мс    155 КБ script /assets/ContentDetailPage-C5m-xjkl.js
+   647 →   1844 мс     73 КБ other /api/content/detail?slug=-mahabhava
+   920 →    951 мс      1 КБ fetch /api/auth/me
+   929 →    958 мс      2 КБ script /assets/bookSearch-CAvZX7uw.js
+   929 →    985 мс      5 КБ script /assets/BooksHub-CcNzEl_Z.js
+   929 →    987 мс      2 КБ script /assets/reading-CJ09202p.js
+   929 →    993 мс      1 КБ script /assets/bookCatalog-DpaZ4Rx1.js
+   929 →   1028 мс      4 КБ script /assets/BookHeroCard-BCzZgSe9.js
+   929 →   1037 мс      7 КБ script /assets/AcharyaScreen-CHHWqSvy.js
+   929 →   1038 мс     10 КБ script /assets/AccountScreen-PH8Piatm.js
+   929 →   1059 мс      3 КБ script /assets/PracticeHub-BJXS_luM.js
+  1215 →   2189 мс     73 КБ fetch /api/content/detail?slug=mahabhava
+  2350 →   2408 мс    178 КБ image /media/t640/guests/anudasa-926-poster.jpg
+  2445 →   2481 мс    356 КБ image /assets/flora-Sb_-_6NB.webp
+  3352 →   3390 мс    505 КБ fetch /assets/creeper-B4M0uv0m.webp
+  3539 →   3758 мс   4459 КБ fetch /assets/creeper-B_dG9sHM.mp4
+  4803 →   4929 мс    169 КБ fetch /media/earth/land.webp
