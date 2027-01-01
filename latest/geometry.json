@@ -4,7 +4,7 @@
    "href": "https://iskcon-web.ceo-5cb.workers.dev/music",
    "title": "Mahābhāva Dhāma.",
    "bodyLen": 7529,
-   "head": "Книги\nШрила Прабхупада\n1 / 7\nБхагавад-гита\nкак она есть\nBhagavad-gītā·Песнь Бога\n\nЕго Божественная Милость Абхай Чаранаравинда Бхактиведанта Свами Шрила Прабхупада, Ачарья-основатель Международного об",
+   "head": "Книги\nШрила Прабхупада\n3 / 7\nБхагавад-гита\nкак она есть\nBhagavad-gītā·Песнь Бога\n\nЕго Божественная Милость Абхай Чаранаравинда Бхактиведанта Свами Шрила Прабхупада, Ачарья-основатель Международного об",
    "amx": true,
    "scripts": 3,
    "gotoStatus": 200,
@@ -22,7 +22,7 @@
     "letterSpacing": "normal",
     "fontWeight": "400",
     "color": "rgb(255, 255, 255)",
-    "text": "Книги\nШрила Прабхупада\n2 / 7\nБхагавад-ги"
+    "text": "Книги\nШрила Прабхупада\n3 / 7\nБхагавад-ги"
    }
   ],
   ".amx-top": [
@@ -126,7 +126,7 @@
     "letterSpacing": "normal",
     "fontWeight": "400",
     "color": "rgb(255, 255, 255)",
-    "text": "2 / 7\nБхагавад-гита\nкак она есть\nBhagava"
+    "text": "3 / 7\nБхагавад-гита\nкак она есть\nBhagava"
    },
    {
     "left": 385,
@@ -138,7 +138,7 @@
     "letterSpacing": "normal",
     "fontWeight": "400",
     "color": "rgb(255, 255, 255)",
-    "text": "2 / 25\nШримад-\nБхагаватам\nЗрелый плод др"
+    "text": "3 / 25\nШримад-\nБхагаватам\nЗрелый плод др"
    },
    {
     "left": 750,
@@ -150,7 +150,7 @@
     "letterSpacing": "normal",
     "fontWeight": "400",
     "color": "rgb(255, 255, 255)",
-    "text": "2 / 20\nШри Чайтанья-\nчаритамрита\nНектар "
+    "text": "3 / 20\nШри Чайтанья-\nчаритамрита\nНектар "
    },
    {
     "left": 1115,
@@ -476,14 +476,12 @@
   "__meta": {
    "href": "https://iskcon-web.ceo-5cb.workers.dev/play/book/bg",
    "title": "Mahābhāva Dhāma.",
-   "bodyLen": 72,
-   "head": "The page didn’t load\nCheck your connection and refresh the page.\nRefresh",
+   "bodyLen": 0,
+   "head": "",
    "amx": false,
    "scripts": 3,
    "gotoStatus": 200,
-   "logs": [
-    "warn: Error while trying to use the following icon from the Manifest: https://iskcon-web.ceo-5cb.workers.dev/icon-192.png (Download error or resource isn't a valid im"
-   ],
+   "logs": [],
    "errs": [
     "Error: useAuth должен вызываться внутри <AuthProvider>",
     "Error: useAuth должен вызываться внутри <AuthProvider>",
@@ -495,15 +493,13 @@
   "__meta": {
    "href": "https://iskcon-web.ceo-5cb.workers.dev/music",
    "title": "Mahābhāva Dhāma.",
-   "bodyLen": 7612,
-   "head": "Книги\nПродолжить слушать\nБхагавад-гита как она есть\nОбзор армий на поле битвы Курукшетра\nШрила Прабхупада\n3 / 7\nБхагавад-гита\nкак она есть\nBhagavad-gītā·Песнь Бога\n\nЕго Божественная Милость Абхай Чара",
+   "bodyLen": 7529,
+   "head": "Книги\nШрила Прабхупада\n4 / 7\nБхагавад-гита\nкак она есть\nBhagavad-gītā·Песнь Бога\n\nЕго Божественная Милость Абхай Чаранаравинда Бхактиведанта Свами Шрила Прабхупада, Ачарья-основатель Международного об",
    "amx": true,
    "scripts": 3,
    "gotoStatus": 200,
    "logs": [],
-   "errs": [
-    "Error: Minified React error #310; visit https://react.dev/errors/310 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
-   ]
+   "errs": []
   },
   ".amx": [
    {
@@ -516,7 +512,7 @@
     "letterSpacing": "normal",
     "fontWeight": "400",
     "color": "rgb(255, 255, 255)",
-    "text": "Книги\nПродолжить слушать\nБхагавад-гита к"
+    "text": "Книги\nШрила Прабхупада\n4 / 7\nБхагавад-ги"
    }
   ],
   ".amx-top": [
@@ -558,23 +554,11 @@
     "letterSpacing": "-0.45px",
     "fontWeight": "700",
     "color": "rgb(255, 255, 255)",
-    "text": "Продолжить слушать"
-   },
-   {
-    "left": 0,
-    "top": 229,
-    "width": 393,
-    "height": 65,
-    "fontSize": "20px",
-    "lineHeight": "25px",
-    "letterSpacing": "-0.45px",
-    "fontWeight": "700",
-    "color": "rgb(255, 255, 255)",
     "text": "Шрила Прабхупада"
    },
    {
     "left": 0,
-    "top": 741.25,
+    "top": 580.25,
     "width": 393,
     "height": 65,
     "fontSize": "20px",
@@ -586,7 +570,7 @@
    },
    {
     "left": 0,
-    "top": 1253.5,
+    "top": 1092.5,
     "width": 393,
     "height": 65,
     "fontSize": "20px",
@@ -598,7 +582,7 @@
    },
    {
     "left": 0,
-    "top": 1765.75,
+    "top": 1604.75,
     "width": 393,
     "height": 65,
     "fontSize": "20px",
@@ -610,7 +594,7 @@
    },
    {
     "left": 0,
-    "top": 2278,
+    "top": 2117,
     "width": 393,
     "height": 65,
     "fontSize": "20px",
@@ -624,7 +608,7 @@
   ".amx-showcase-i": [
    {
     "left": 20,
-    "top": 294,
+    "top": 133,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -632,11 +616,11 @@
     "letterSpacing": "normal",
     "fontWeight": "400",
     "color": "rgb(255, 255, 255)",
-    "text": "3 / 7\nБхагавад-гита\nкак она есть\nBhagava"
+    "text": "4 / 7\nБхагавад-гита\nкак она есть\nBhagava"
    },
    {
     "left": 385,
-    "top": 294,
+    "top": 133,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -644,11 +628,11 @@
     "letterSpacing": "normal",
     "fontWeight": "400",
     "color": "rgb(255, 255, 255)",
-    "text": "3 / 25\nШримад-\nБхагаватам\nЗрелый плод др"
+    "text": "4 / 25\nШримад-\nБхагаватам\nЗрелый плод др"
    },
    {
     "left": 750,
-    "top": 294,
+    "top": 133,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -656,11 +640,11 @@
     "letterSpacing": "normal",
     "fontWeight": "400",
     "color": "rgb(255, 255, 255)",
-    "text": "3 / 20\nШри Чайтанья-\nчаритамрита\nНектар "
+    "text": "4 / 20\nШри Чайтанья-\nчаритамрита\nНектар "
    },
    {
     "left": 1115,
-    "top": 294,
+    "top": 133,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -672,7 +656,7 @@
    },
    {
     "left": 1480,
-    "top": 294,
+    "top": 133,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -684,7 +668,7 @@
    },
    {
     "left": 1845,
-    "top": 294,
+    "top": 133,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -696,7 +680,7 @@
    },
    {
     "left": 2210,
-    "top": 294,
+    "top": 133,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -708,7 +692,7 @@
    },
    {
     "left": 2575,
-    "top": 294,
+    "top": 133,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -720,7 +704,7 @@
    },
    {
     "left": 20,
-    "top": 806.25,
+    "top": 645.25,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -732,7 +716,7 @@
    },
    {
     "left": 385,
-    "top": 806.25,
+    "top": 645.25,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -744,7 +728,7 @@
    },
    {
     "left": 750,
-    "top": 806.25,
+    "top": 645.25,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -756,7 +740,7 @@
    },
    {
     "left": 1115,
-    "top": 806.25,
+    "top": 645.25,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -982,8 +966,8 @@
   "__meta": {
    "href": "https://iskcon-web.ceo-5cb.workers.dev/music",
    "title": "Mahābhāva Dhāma.",
-   "bodyLen": 7612,
-   "head": "Книги\nПродолжить слушать\nБхагавад-гита как она есть\nОбзор армий на поле битвы Курукшетра\nШрила Прабхупада\n3 / 7\nБхагавад-гита\nкак она есть\nBhagavad-gītā·Песнь Бога\n\nЕго Божественная Милость Абхай Чара",
+   "bodyLen": 7529,
+   "head": "Книги\nШрила Прабхупада\n1 / 7\nБхагавад-гита\nкак она есть\nBhagavad-gītā·Песнь Бога\n\nЕго Божественная Милость Абхай Чаранаравинда Бхактиведанта Свами Шрила Прабхупада, Ачарья-основатель Международного об",
    "amx": true,
    "scripts": 3,
    "gotoStatus": 200,
@@ -1001,7 +985,7 @@
     "letterSpacing": "normal",
     "fontWeight": "400",
     "color": "rgb(255, 255, 255)",
-    "text": "Книги\nПродолжить слушать\nБхагавад-гита к"
+    "text": "Книги\nШрила Прабхупада\n1 / 7\nБхагавад-ги"
    }
   ],
   ".amx-top": [
@@ -1043,23 +1027,11 @@
     "letterSpacing": "-0.45px",
     "fontWeight": "700",
     "color": "rgb(255, 255, 255)",
-    "text": "Продолжить слушать"
-   },
-   {
-    "left": 0,
-    "top": 229,
-    "width": 393,
-    "height": 65,
-    "fontSize": "20px",
-    "lineHeight": "25px",
-    "letterSpacing": "-0.45px",
-    "fontWeight": "700",
-    "color": "rgb(255, 255, 255)",
     "text": "Шрила Прабхупада"
    },
    {
     "left": 0,
-    "top": 741.25,
+    "top": 580.25,
     "width": 393,
     "height": 65,
     "fontSize": "20px",
@@ -1071,7 +1043,7 @@
    },
    {
     "left": 0,
-    "top": 1253.5,
+    "top": 1092.5,
     "width": 393,
     "height": 65,
     "fontSize": "20px",
@@ -1083,7 +1055,7 @@
    },
    {
     "left": 0,
-    "top": 1765.75,
+    "top": 1604.75,
     "width": 393,
     "height": 65,
     "fontSize": "20px",
@@ -1095,7 +1067,7 @@
    },
    {
     "left": 0,
-    "top": 2278,
+    "top": 2117,
     "width": 393,
     "height": 65,
     "fontSize": "20px",
@@ -1109,7 +1081,7 @@
   ".amx-showcase-i": [
    {
     "left": 20,
-    "top": 294,
+    "top": 133,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -1117,11 +1089,11 @@
     "letterSpacing": "normal",
     "fontWeight": "400",
     "color": "rgb(255, 255, 255)",
-    "text": "3 / 7\nБхагавад-гита\nкак она есть\nBhagava"
+    "text": "1 / 7\nБхагавад-гита\nкак она есть\nBhagava"
    },
    {
     "left": 385,
-    "top": 294,
+    "top": 133,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -1129,11 +1101,11 @@
     "letterSpacing": "normal",
     "fontWeight": "400",
     "color": "rgb(255, 255, 255)",
-    "text": "3 / 25\nШримад-\nБхагаватам\nЗрелый плод др"
+    "text": "1 / 25\nШримад-\nБхагаватам\nЗрелый плод др"
    },
    {
     "left": 750,
-    "top": 294,
+    "top": 133,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -1141,11 +1113,11 @@
     "letterSpacing": "normal",
     "fontWeight": "400",
     "color": "rgb(255, 255, 255)",
-    "text": "3 / 20\nШри Чайтанья-\nчаритамрита\nНектар "
+    "text": "1 / 20\nШри Чайтанья-\nчаритамрита\nНектар "
    },
    {
     "left": 1115,
-    "top": 294,
+    "top": 133,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -1157,7 +1129,7 @@
    },
    {
     "left": 1480,
-    "top": 294,
+    "top": 133,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -1169,7 +1141,7 @@
    },
    {
     "left": 1845,
-    "top": 294,
+    "top": 133,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -1181,7 +1153,7 @@
    },
    {
     "left": 2210,
-    "top": 294,
+    "top": 133,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -1193,7 +1165,7 @@
    },
    {
     "left": 2575,
-    "top": 294,
+    "top": 133,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -1205,7 +1177,7 @@
    },
    {
     "left": 20,
-    "top": 806.25,
+    "top": 645.25,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -1217,7 +1189,7 @@
    },
    {
     "left": 385,
-    "top": 806.25,
+    "top": 645.25,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -1229,7 +1201,7 @@
    },
    {
     "left": 750,
-    "top": 806.25,
+    "top": 645.25,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
@@ -1241,7 +1213,7 @@
    },
    {
     "left": 1115,
-    "top": 806.25,
+    "top": 645.25,
     "width": 353,
     "height": 441.25,
     "fontSize": "16px",
