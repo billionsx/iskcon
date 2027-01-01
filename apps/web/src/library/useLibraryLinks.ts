@@ -3,6 +3,7 @@ import { BOOKS, bookFullTitle } from "../books";
 import { bookPath, chapterPath } from "../bookPath";
 import { LANG, SHELF } from "../i18n";
 import { api } from "../api";
+import { readingFetch } from "./readerCache";
 import { shelf } from "./shell";
 import { OPEN, workHref } from "./acharya/WorkCards";
 
@@ -19,7 +20,7 @@ export function useLibraryLinks(work: string | undefined, path: string) {
   useEffect(() => {
     if (!work) return;
     const abort = new AbortController();
-    fetch(api(`/books/${work}/toc`), { signal: abort.signal })
+    readingFetch(api(`/books/${work}/toc`), { signal: abort.signal })
       .then(r => r.ok ? r.json() : null)
       .then(toc => { if (toc && !abort.signal.aborted) setLoaded({ key: work, toc }); })
       .catch(() => undefined);

@@ -23,6 +23,7 @@ import LibSearch from "./LibSearch";
 import LibShelf from "./LibShelf";
 import { SiteBar, SiteFoot, placeOf } from "./SiteBar";
 import { SHELF_NAME, facts, own, twin } from "./shell";
+import { clearReadingCache } from "./readerCache";
 
 const TABS = [
   { id: "books", label: tx("Книги"), href: BASE },
@@ -76,6 +77,7 @@ function Library() {
     navInit();
     const route = (p: string) => {
       const next = read(p), was = cur.current;
+      if (next.book !== was.book) clearReadingCache();
       setPath(p);
       if (was.tab === "books" && !was.book && main.current) kept.current = main.current.scrollTop;
       /* внутри открытой книги главу и стих ведёт сама книга: она подписана на адрес (nav.ts) */
