@@ -1408,13 +1408,15 @@ function useReadProgress(o: {
   const countScroll = o.countScroll !== false;
   const savePos = o.savePos;
   const maxDepth = useRef(0);
-  const curFrac = useRef(0);
   const lastSave = useRef(0);
   const activeMs = useRef(0);
   const lastStart = useRef(0);
   // держим живую ссылку на getScrollEl, чтобы не перезапускать эффект каждый рендер
   const getEl = useRef(o.getScrollEl);
   getEl.current = o.getScrollEl;
+  // До удаления DOM можно снять последнюю координату, даже если scroll-событие ещё не пришло.
+  const forcePosition = useRef<(() => void) | null>(null);
+  useLayoutEffect(() => () => { forcePosition.current?.(); }, [work, savePos]);
 
   useEffect(() => {
     if (typeof window === "undefined" || typeof document === "undefined") return;
@@ -1438,7 +1440,6 @@ function useReadProgress(o: {
       else if (node.scrollHeight > 240) d = 1; // помещается на экран и контент реально загружен → видно целиком
       else return; // контент ещё не загрузился — не измеряем (иначе ложное «прочитано»)
       const cl = Math.min(1, Math.max(0, d));
-      curFrac.current = cl;
       maxDepth.current = Math.max(maxDepth.current, cl);
     };
 
@@ -1456,13 +1457,24 @@ function useReadProgress(o: {
       noteProgress({ work, idx, frac, weight, total, totalWeight });
     };
 
+    const node = getEl.current();
+    let position: number | null = null;
     const persistPos = (force = false) => {
       if (!savePos || !countScroll) return;
+      // При уходе измеряем ещё раз, пока глава в DOM. Если она уже снята —
+      // используем последнюю измеренную координату, а не ноль пустого экрана.
+      if (node?.isConnected && getEl.current() === node) {
+        const depth = node.scrollHeight - node.clientHeight;
+        if (depth > 4) position = Math.min(1, Math.max(0, node.scrollTop / depth));
+      }
+      if (position === null) return;
       const now = Date.now();
       if (!force && now - lastSave.current < 800) return;
       lastSave.current = now;
-      notePosition({ work, ref: savePos, frac: curFrac.current });
+      notePosition({ work, ref: savePos, frac: position, force });
     };
+    const flushPosition = () => persistPos(true);
+    forcePosition.current = flushPosition;
 
     const onScroll = () => {
       measure();
@@ -1493,7 +1505,6 @@ function useReadProgress(o: {
       if (!lastStart.current) lastStart.current = Date.now();
     };
 
-    const node = getEl.current();
     if (node && countScroll) node.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("visibilitychange", onVis);
     window.addEventListener("blur", onBlur);
@@ -1508,6 +1519,7 @@ function useReadProgress(o: {
       window.removeEventListener("blur", onBlur);
       window.removeEventListener("focus", onFocus);
       persistPos(true); // сохранить точную позицию ухода
+      if (forcePosition.current === flushPosition) forcePosition.current = null;
       report(); // финальная фиксация прогресса
       const sessMs = dwellNow();
       if (sessMs >= 3000) addReadingMs(sessMs); // дневные минуты — любое активное чтение (главы и стихи)
@@ -1633,7 +1645,7 @@ function ChapterPage({ chapter, chapters, hierOrder, hierWeights, divisionInfo, 
     if (verses === null || restoredRef.current) return;
     if (scrollToVerse) { restoredRef.current = true; return; } // явный таргет «К главе» — не восстанавливаем сохранённую позицию
     const a = resumeAnchor.current;
-    if (!a || a.ref !== chRef || a.frac <= 0.02) { restoredRef.current = true; return; }
+    if (!a || a.ref !== chRef || !Number.isFinite(a.frac) || a.frac <= 0) { restoredRef.current = true; return; }
     let r1 = 0;
     let r2 = 0;
     r1 = requestAnimationFrame(() => {
@@ -2276,7 +2288,7 @@ function ProseChapterPage({ chapter, chapters, bookTitle, work = "brs", onBack, 
   useEffect(() => {
     if (paras === null || restoredRef.current) return;
     const a = resumeAnchor.current;
-    if (!a || a.ref !== chapter.id || a.frac <= 0.02) { restoredRef.current = true; return; }
+    if (!a || a.ref !== chapter.id || !Number.isFinite(a.frac) || a.frac <= 0) { restoredRef.current = true; return; }
     let r1 = 0;
     let r2 = 0;
     r1 = requestAnimationFrame(() => {
