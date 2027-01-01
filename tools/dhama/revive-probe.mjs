@@ -13,7 +13,22 @@ const run = async (name, path, size, { fail = 0, away = false } = {}) => {
   if (away) { await p.evaluate(() => window.dispatchEvent(new CustomEvent("iol:auth-required"))); await p.waitForTimeout(1500); res["ушли на"] = new URL(p.url()).pathname; await p.goBack(); await p.waitForTimeout(300); res["вернулись на"] = new URL(p.url()).pathname; res["снова жива, мс"] = await until(8000); res["язык"] = await p.evaluate(() => document.querySelector(".mds:not(#first)")?.lang || document.documentElement.lang); }
   if (errs.length) res["ошибки"] = errs; out.push(`${name} ${path} ${w}: ${JSON.stringify(res)}`); console.log(out.at(-1)); await p.screenshot({ path: `out/${name}-${w}-${path.replace(/\W/g, "") || "en"}.jpg`, type: "jpeg", quality: 60 }); await c.close();
 };
+// Заметка: набрали и сразу «Назад» — слова на месте; дописали старую и сразу «Назад» — тоже.
+const note = async (path, size) => {
+  const [w, h] = size, c = await b.newContext({ viewport: { width: w, height: h }, ignoreHTTPSErrors: true, serviceWorkers: "block" }), p = await c.newPage(), res = {};
+  const all = () => p.evaluate(() => Object.keys(localStorage).map((k) => localStorage.getItem(k)).join(" "));
+  try {
+    await p.goto(base + path, { waitUntil: "load" }); await p.getByRole("button", { name: /^(Новая заметка|New note)$/ }).first().click({ timeout: 15000 });
+    const ed = p.locator("[contenteditable=true]").first(); await ed.waitFor({ timeout: 8000 }); await p.keyboard.type("Слово первое"); await p.goBack(); await p.waitForTimeout(900);
+    res["новая сохранена"] = (await all()).includes("Слово первое"); res["в списке"] = await p.locator("[data-note-row]").count(); res["адрес"] = new URL(p.url()).pathname;
+    await p.locator("[data-note-row]").first().click(); await ed.waitFor({ timeout: 8000 }); await p.keyboard.type(" и второе"); await p.goBack(); await p.waitForTimeout(900);
+    res["правка сохранена"] = (await all()).includes("и второе");
+    await p.getByRole("button", { name: /^(Новая заметка|New note)$/ }).first().click(); await ed.waitFor({ timeout: 8000 }); await p.goBack(); await p.waitForTimeout(900); res["пустая не осталась, в списке"] = await p.locator("[data-note-row]").count();
+  } catch (e) { res["сорвалось"] = String(e).slice(0, 200); }
+  out.push(`заметка ${path} ${w}: ${JSON.stringify(res)}`); console.log(out.at(-1)); await p.screenshot({ path: `out/note-${w}-${path.replace(/\W/g, "")}.jpg`, type: "jpeg", quality: 60 }); await c.close();
+};
 fs.mkdirSync("out", { recursive: true });
 const P = [390, 844], T = [820, 1180], M = [1440, 900];
+for (const s of [P, T, M]) for (const l of ["/prabhupada-books/notes", "/ru/prabhupada-books/notes"]) await note(l, s);
 for (const s of [P, T, M]) for (const l of ["/", "/ru"]) { await run("возврат", l, s, { away: true }); await run("сбой", l, s, { fail: 2 }); }
 fs.writeFileSync("out/itog.txt", out.join("\n") + "\n"); await b.close();
