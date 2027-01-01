@@ -8,7 +8,7 @@ export interface Hit { work: string; unit: string; exact: boolean }
 export interface Found { path: string[]; label: string; title: string; text: string; block: number | null }
 
 /** Слово без знаков и диакритики, как в указателе: «Кṛṣṇа» и «krsna» — одно; «й» остаётся «й». */
-export const plain = (s: string): string => s.toLowerCase().replace(/ё/g, "е").replace(/й/g, "\u0001").normalize("NFD").replace(/\p{M}/gu, "").replace(/\u0001/g, "й");
+export const plain = (s: string): string => s.normalize("NFC").toLowerCase().replace(/ё/g, "е").replace(/й/g, "\u0001").normalize("NFD").replace(/\p{M}/gu, "").replace(/\u0001/g, "й");
 export const words = (q: string): string[] => [...new Set(plain(q).match(/[\p{L}\p{N}]+/gu) ?? [])].filter((w) => w.length > 1).slice(0, 6);
 
 const cache = new Map<string, Promise<unknown>>();

@@ -1,22 +1,710 @@
 {
  "gauranga": {
-  "en": "Gaurāṅga Mahāprabhu",
-  "ru": "Гауранга Махапрабху"
+  "name": {
+   "en": "Gaurāṅga Mahāprabhu",
+   "ru": "Гауранга Махапрабху"
+  },
+  "full": {
+   "en": "Gaurāṅga Mahāprabhu",
+   "ru": "Гауранга Махапрабху"
+  },
+  "rows": [
+   {
+    "k": "who",
+    "items": [
+     {
+      "text": {
+       "en": "Kṛṣṇa, manifest with the sentiment and complexion of Śrīmatī Rādhārāṇī.",
+       "ru": "Кришна, явившийся с чувствами и цветом тела Шримати Радхарани."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nĀdi-līlā · Chapter 1 · Text 5",
+       "ru": "«Шри Чайтанья-чаритамрита»\nАди-лила · глава 1 · текст 5"
+      },
+      "edition": "bbt"
+     }
+    ]
+   },
+   {
+    "k": "born",
+    "items": [
+     {
+      "text": {
+       "en": "Navadvīpa, the year 1486 (1407 of the Śaka era).",
+       "ru": "Навадвипа, 1486 год (1407 год эры Шака)."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nĀdi-līlā · Chapter 13 · Texts 8–9",
+       "ru": "«Шри Чайтанья-чаритамрита»\nАди-лила · глава 13 · тексты 8–9"
+      },
+      "edition": "bbt",
+      "at": "Śrī Caitanya-caritāmṛta\nĀdi-līlā · Chapter 13 · Text 8"
+     }
+    ]
+   },
+   {
+    "k": "left",
+    "items": [
+     {
+      "text": {
+       "en": "The year 1534 (1455 of the Śaka era).",
+       "ru": "1534 год (1455 год эры Шака)."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nĀdi-līlā · Chapter 13 · Text 9",
+       "ru": "«Шри Чайтанья-чаритамрита»\nАди-лила · глава 13 · текст 9"
+      },
+      "edition": "bbt"
+     }
+    ]
+   },
+   {
+    "k": "deed",
+    "items": [
+     {
+      "text": {
+       "en": "Gaurāṅga Mahāprabhu appeared in the Age of Kali to bestow what no incarnation had ever offered before: the mellow of conjugal love, the most sublime and radiant mellow of devotional service.",
+       "ru": "Гауранга Махапрабху явился в век Кали даровать то, чего не давало ни одно воплощение: расу супружеской любви, самую возвышенную и сияющую расу преданного служения."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nĀdi-līlā · Chapter 1 · Text 4",
+       "ru": "«Шри Чайтанья-чаритамрита»\nАди-лила · глава 1 · текст 4"
+      },
+      "edition": "bbt"
+     }
+    ]
+   }
+  ],
+  "note": [
+   {
+    "read": "source page",
+    "url": "https://vedabase.io/en/library/cc/adi/1/5/",
+    "quote": "Now these two transcendental identities have again united, in the form of Śrī Kṛṣṇa Caitanya. I bow down to Him, who has manifested Himself with the sentiment and complexion of Śrīmatī Rādhārāṇī although He is Kṛṣṇa Himself."
+   },
+   {
+    "read": "source page",
+    "url": "https://vedabase.io/en/library/cc/adi/13/8/",
+    "quote": "Lord Śrī Caitanya Mahāprabhu, adventing Himself in Navadvīpa, was visible for forty-eight years, enjoying His pastimes."
+   },
+   {
+    "read": "source page",
+    "url": "https://vedabase.io/en/library/cc/adi/13/9/",
+    "quote": "In the year 1407 of the Śaka Era (A.D. 1486), Lord Śrī Caitanya Mahāprabhu appeared, and in the year 1455 (A.D. 1534) He disappeared from this world."
+   },
+   {
+    "read": "source page",
+    "url": "https://vedabase.io/en/library/cc/adi/1/4/",
+    "quote": "Resplendent with the radiance of molten gold, He has appeared in the Age of Kali by His causeless mercy to bestow what no incarnation has ever offered before: the most sublime and radiant mellow of devotional service, the mellow of conjugal love."
+   },
+   {
+    "read": "repository",
+    "url": "apps/web/src/dhama/chrono/data.ts",
+    "quote": "gauranga … lila: [1486, 1534] … src a13.8 (Ādi-līlā 13.8–9)"
+   }
+  ]
  },
  "svarupa-damodara": {
-  "en": "Śrīla Svarūpa Dāmodara Gosvāmī",
-  "ru": "Шрила Сварупа Дамодара Госвами"
+  "name": {
+   "en": "Śrīla Svarūpa Dāmodara Gosvāmī",
+   "ru": "Шрила Сварупа Дамодара Госвами"
+  },
+  "full": {
+   "en": "Śrīla Svarūpa Dāmodara Gosvāmī",
+   "ru": "Шрила Сварупа Дамодара Госвами"
+  },
+  "rows": [
+   {
+    "k": "who",
+    "items": [
+     {
+      "text": {
+       "en": "The most intimate associate of Gaurāṅga Mahāprabhu.",
+       "ru": "Самый близкий спутник Гауранги Махапрабху."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nĀdi-līlā · Chapter 4 · Text 105",
+       "ru": "«Шри Чайтанья-чаритамрита»\nАди-лила · глава 4 · текст 105"
+      },
+      "edition": "bbt"
+     }
+    ]
+   },
+   {
+    "k": "time",
+    "items": [
+     {
+      "text": {
+       "en": "A contemporary of Gaurāṅga Mahāprabhu. Before Gaurāṅga Mahāprabhu accepted the renounced order, lived in Navadvīpa under the name Puruṣottama Bhaṭṭācārya.",
+       "ru": "Современник Гауранги Махапрабху. До того как Гауранга Махапрабху принял отречение, жил в Навадвипе и носил имя Пурушоттама Бхаттачарья."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nĀdi-līlā · Chapter 4 · Text 105 · purport",
+       "ru": "«Шри Чайтанья-чаритамрита»\nАди-лила · глава 4 · текст 105 · комментарий"
+      },
+      "edition": "bbt"
+     }
+    ]
+   },
+   {
+    "k": "krishna",
+    "items": [
+     {
+      "text": {
+       "en": "Lalitā-devī; text 160 of the Gaura-gaṇoddeśa-dīpikā describes Śrīla Svarūpa Dāmodara Gosvāmī as Viśākhā-devī.",
+       "ru": "Лалита-деви; текст 160 «Гаура-ганоддеша-дипики» называет Шрилу Сварупу Дамодару Госвами Вишакхой-деви."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nĀdi-līlā · Chapter 4 · Text 105 · purport",
+       "ru": "«Шри Чайтанья-чаритамрита»\nАди-лила · глава 4 · текст 105 · комментарий"
+      },
+      "edition": "bbt"
+     }
+    ]
+   },
+   {
+    "k": "deed",
+    "items": [
+     {
+      "text": {
+       "en": "In Jagannātha Purī became the secretary and constant companion of Gaurāṅga Mahāprabhu and sang songs that Gaurāṅga Mahāprabhu very much appreciated.",
+       "ru": "В Джаганнатха Пури стал секретарём и постоянным спутником Гауранги Махапрабху и пел песни, которые Гауранга Махапрабху очень ценил."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nĀdi-līlā · Chapter 4 · Text 105 · purport",
+       "ru": "«Шри Чайтанья-чаритамрита»\nАди-лила · глава 4 · текст 105 · комментарий"
+      },
+      "edition": "bbt"
+     },
+     {
+      "text": {
+       "en": "The meeting of Gaurāṅga Mahāprabhu with Śrīla Rāmānanda Rāya is told in accordance with the notebooks of Śrīla Svarūpa Dāmodara Gosvāmī.",
+       "ru": "Встреча Гауранги Махапрабху со Шрилой Раманандой Раем рассказана по записям Шрилы Сварупы Дамодары Госвами."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nMadhya-līlā · Chapter 8 · Text 312",
+       "ru": "«Шри Чайтанья-чаритамрита»\nМадхья-лила · глава 8 · текст 312"
+      },
+      "edition": "bbt"
+     }
+    ]
+   }
+  ],
+  "note": [
+   {
+    "read": "source page",
+    "url": "https://vedabase.io/en/library/cc/adi/4/105/",
+    "quote": "Svarūpa Gosāñi is the most intimate associate of the Lord. … Prior to the Lord’s acceptance of the renounced order, Puruṣottama Bhaṭṭācārya, a resident of Navadvīpa, desired to enter the renounced order of life. … He became Lord Caitanya’s secretary and constant companion. He used to enhance the pleasure potency of the Lord by singing appropriate songs, which were very much appreciated. … Svarūpa Dāmodara has been identified as Lalitā-devī, the second expansion of Rādhārāṇī. However, text 160 of Kavi-karṇapūra’s authoritative Gaura-gaṇoddeśa-dīpikā describes Svarūpa Dāmodara as the same Viśākhā-devī who serves the Lord in Goloka Vṛndāvana."
+   },
+   {
+    "read": "repository",
+    "url": "apps/web/src/dhama/persons/content/ramananda-raya/sources.json#m312",
+    "quote": "I have tried to preach the pastimes of Lord Śrī Caitanya Mahāprabhu’s meeting with Rāmānanda Rāya in accordance with the notebooks of Śrī Svarūpa Dāmodara."
+   }
+  ]
  },
  "sarvabhauma": {
-  "en": "Śrīla Sārvabhauma Bhaṭṭācārya",
-  "ru": "Шрила Сарвабхаума Бхаттачарья"
+  "name": {
+   "en": "Śrīla Sārvabhauma Bhaṭṭācārya",
+   "ru": "Шрила Сарвабхаума Бхаттачарья"
+  },
+  "full": {
+   "en": "Śrīla Sārvabhauma Bhaṭṭācārya",
+   "ru": "Шрила Сарвабхаума Бхаттачарья"
+  },
+  "rows": [
+   {
+    "k": "who",
+    "items": [
+     {
+      "text": {
+       "en": "One of the biggest branches of the tree of Gaurāṅga Mahāprabhu.",
+       "ru": "Одна из самых больших ветвей древа Гауранги Махапрабху."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nĀdi-līlā · Chapter 10 · Text 130",
+       "ru": "«Шри Чайтанья-чаритамрита»\nАди-лила · глава 10 · текст 130"
+      },
+      "edition": "bbt"
+     }
+    ]
+   },
+   {
+    "k": "born",
+    "items": [
+     {
+      "text": {
+       "en": "Vidyānagara. The original name was Vāsudeva Bhaṭṭācārya; the father was Maheśvara Viśārada.",
+       "ru": "Видьянагар. Первое имя: Васудева Бхаттачарья; отец: Махешвара Вишарада."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nĀdi-līlā · Chapter 10 · Text 130 · purport",
+       "ru": "«Шри Чайтанья-чаритамрита»\nАди-лила · глава 10 · текст 130 · комментарий"
+      },
+      "edition": "bbt"
+     }
+    ]
+   },
+   {
+    "k": "former",
+    "items": [
+     {
+      "text": {
+       "en": "An incarnation of Bṛhaspati, as the Gaura-gaṇoddeśa-dīpikā (119) states.",
+       "ru": "Воплощение Брихаспати: так сказано в «Гаура-ганоддеша-дипике» (119)."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nĀdi-līlā · Chapter 10 · Text 130 · purport",
+       "ru": "«Шри Чайтанья-чаритамрита»\nАди-лила · глава 10 · текст 130 · комментарий"
+      },
+      "edition": "bbt"
+     }
+    ]
+   },
+   {
+    "k": "deed",
+    "items": [
+     {
+      "text": {
+       "en": "Became a student of Gaurāṅga Mahāprabhu to understand the real meaning of Vedānta and wrote a book of one hundred verses, Caitanya-śataka, or Suśloka-śataka.",
+       "ru": "Стал учеником Гауранги Махапрабху, чтобы понять истинный смысл веданты, и написал книгу из ста стихов «Чайтанья-шатака», или «Сушлока-шатака»."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nĀdi-līlā · Chapter 10 · Text 130 · purport",
+       "ru": "«Шри Чайтанья-чаритамрита»\nАди-лила · глава 10 · текст 130 · комментарий"
+      },
+      "edition": "bbt"
+     },
+     {
+      "text": {
+       "en": "Made a great endeavor to convince Gaurāṅga Mahāprabhu to meet Śrīla Rāmānanda Rāya.",
+       "ru": "Приложил много сил, чтобы убедить Гаурангу Махапрабху встретиться со Шрилой Раманандой Раем."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nMadhya-līlā · Chapter 8 · Text 30",
+       "ru": "«Шри Чайтанья-чаритамрита»\nМадхья-лила · глава 8 · текст 30"
+      },
+      "edition": "bbt"
+     }
+    ]
+   }
+  ],
+  "note": [
+   {
+    "read": "source page",
+    "url": "https://vedabase.io/en/library/cc/adi/10/130/",
+    "quote": "There was Sārvabhauma Bhaṭṭācārya, one of the biggest branches of the tree of the Lord … The Gaura-gaṇoddeśa-dīpikā (119) states that Sārvabhauma Bhaṭṭācārya was an incarnation of Bṛhaspati … The original name of Sārvabhauma Bhaṭṭācārya was Vāsudeva Bhaṭṭācārya. His place of birth, which is known as Vidyānagara … His father was a very much celebrated man of the name Maheśvara Viśārada. … later he became a student of Lord Caitanya Mahāprabhu to understand the real meaning of Vedānta … Sārvabhauma Bhaṭṭācārya wrote a book of one hundred verses named Caitanya-śataka or Suśloka-śataka."
+   },
+   {
+    "read": "repository",
+    "url": "apps/web/src/dhama/persons/content/ramananda-raya/sources.json#m8_30",
+    "quote": "Sārvabhauma Bhaṭṭācārya spoke of your good qualities, and he made a great endeavor to convince Me to meet you."
+   }
+  ]
  },
  "rupa": {
-  "en": "Śrīla Rūpa Gosvāmī",
-  "ru": "Шрила Рупа Госвами"
+  "name": {
+   "en": "Śrīla Rūpa Gosvāmī",
+   "ru": "Шрила Рупа Госвами"
+  },
+  "full": {
+   "en": "Śrīla Rūpa Gosvāmī",
+   "ru": "Шрила Рупа Госвами"
+  },
+  "rows": [
+   {
+    "k": "who",
+    "items": [
+     {
+      "text": {
+       "en": "The brother of Śrīla Sanātana Gosvāmī and the author of Bhakti-rasāmṛta-sindhu.",
+       "ru": "Брат Шрилы Санатаны Госвами, автор «Бхакти-расамрита-синдху»."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nĀdi-līlā · Chapter 10 · Text 84 · purport",
+       "ru": "«Шри Чайтанья-чаритамрита»\nАди-лила · глава 10 · текст 84 · комментарий"
+      },
+      "edition": "bbt"
+     }
+    ]
+   },
+   {
+    "k": "born",
+    "items": [
+     {
+      "text": {
+       "en": "The end of the fifteenth century, after the appearance of Gaurāṅga Mahāprabhu.",
+       "ru": "Конец пятнадцатого века, после явления Гауранги Махапрабху."
+      },
+      "ref": {
+       "en": "Back to Godhead, “Srila Rupa Goswami Disappearance Day: August 26”\nvolume 30 · number 4 · July 1996",
+       "ru": "Журнал «Back to Godhead», статья «Srila Rupa Goswami Disappearance Day: August 26»\nтом 30 · номер 4 · июль 1996 года"
+      },
+      "edition": "btg1996"
+     }
+    ]
+   },
+   {
+    "k": "left",
+    "items": [
+     {
+      "text": {
+       "en": "The year 1564.",
+       "ru": "1564 год."
+      },
+      "ref": {
+       "en": "Back to Godhead, “Srila Rupa Goswami Disappearance Day: August 26”\nvolume 30 · number 4 · July 1996",
+       "ru": "Журнал «Back to Godhead», статья «Srila Rupa Goswami Disappearance Day: August 26»\nтом 30 · номер 4 · июль 1996 года"
+      },
+      "edition": "btg1996"
+     }
+    ]
+   },
+   {
+    "k": "krishna",
+    "items": [
+     {
+      "text": {
+       "en": "The gopī Śrī Rūpa-mañjarī, as the Gaura-gaṇoddeśa-dīpikā (180) describes.",
+       "ru": "Гопи Шри Рупа-манджари: так сказано в «Гаура-ганоддеша-дипике» (180)."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nĀdi-līlā · Chapter 10 · Text 84 · purport",
+       "ru": "«Шри Чайтанья-чаритамрита»\nАди-лила · глава 10 · текст 84 · комментарий"
+      },
+      "edition": "bbt"
+     }
+    ]
+   },
+   {
+    "k": "deed",
+    "items": [
+     {
+      "text": {
+       "en": "After meeting Gaurāṅga Mahāprabhu resigned from government service, by the direction of Gaurāṅga Mahāprabhu wrote the books Lalita-mādhava and Vidagdha-mādhava, and remained in Vṛndāvana with Śrīla Sanātana Gosvāmī to execute the orders of Gaurāṅga Mahāprabhu.",
+       "ru": "После встречи с Гаурангой Махапрабху оставил государственную службу, по указанию Гауранги Махапрабху написал книги «Лалита-мадхава» и «Видагдха-мадхава» и вместе со Шрилой Санатаной Госвами остался во Вриндаване исполнять волю Гауранги Махапрабху."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nĀdi-līlā · Chapter 10 · Text 84 · purport",
+       "ru": "«Шри Чайтанья-чаритамрита»\nАди-лила · глава 10 · текст 84 · комментарий"
+      },
+      "edition": "bbt"
+     },
+     {
+      "text": {
+       "en": "Śrīla Rāmānanda Rāya told Gaurāṅga Mahāprabhu that the truths regarding transcendental mellows, expounded through the mouth of Śrīla Rāmānanda Rāya, are all explained in the writings of Śrīla Rūpa Gosvāmī.",
+       "ru": "Шрила Рамананда Рай сказал Гауранге Махапрабху, что истины о трансцендентных расах, изложенные устами Шрилы Рамананды Рая, объяснены в произведениях Шрилы Рупы Госвами."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nAntya-līlā · Chapter 1 · Text 204",
+       "ru": "«Шри Чайтанья-чаритамрита»\nАнтья-лила · глава 1 · текст 204"
+      },
+      "edition": "bbt"
+     }
+    ]
+   }
+  ],
+  "note": [
+   {
+    "read": "source page",
+    "url": "https://vedabase.io/en/library/cc/adi/10/84/",
+    "quote": "Sanātana, Śrī Rūpa and Anupama. They were the best of all. … Later, Śrī Rūpa Gosvāmī, after meeting Śrī Caitanya Mahāprabhu, resigned from government service … by His direction he wrote two books named Lalita-mādhava and Vidagdha-mādhava. … both brothers remained in Vṛndāvana to execute the orders of Śrī Caitanya Mahāprabhu. … In the Gaura-gaṇoddeśa-dīpikā (180) Śrī Rūpa Gosvāmī is described to be the gopī named Śrī Rūpa-mañjarī. … Bhakti-rasāmṛta-sindhu (this is the most celebrated book by Śrī Rūpa Gosvāmī)"
+   },
+   {
+    "read": "source page",
+    "url": "https://www.backtogodhead.in/srila-rupa-goswami-disappearance-day-august-26/",
+    "quote": "Srila Rupa Gosvami appeared in 1489 in Karnataka, South India. … He passed away in 1564."
+   },
+   {
+    "read": "source page",
+    "url": "https://www.iskconbangalore.org/blog/srila-rupa-gosvami/",
+    "quote": "Appearance: 1493 AD. Disappearance: 1564 AD. He was 73 years old.",
+    "why": "The two pages disagree on the year of appearance (1489 and 1493), so no year of appearance is shown; both agree on 1564 and on the end of the fifteenth century."
+   },
+   {
+    "read": "repository",
+    "url": "apps/web/src/dhama/chrono/data.ts",
+    "quote": "rupa … when: { b: 1489, d: 1564, ca: \"bd\" } … src: succession (Brahma-Madhva-Gauḍīya Disciplic Succession, ISKCON Desire Tree)"
+   },
+   {
+    "read": "repository",
+    "url": "apps/web/src/dhama/persons/content/ramananda-raya/sources.json#a1_204",
+    "quote": "I see that the truths regarding transcendental mellows that You expounded through my mouth are all explained in the writings of Śrīla Rūpa Gosvāmī."
+   }
+  ]
  },
- "pratavarudra": {
-  "en": "King Pratāparudra",
-  "ru": "Царь Пратапарудра"
+ "prataparudra": {
+  "name": {
+   "en": "King Pratāparudra",
+   "ru": "Царь Пратапарудра"
+  },
+  "full": {
+   "en": "Mahārāja Pratāparudra",
+   "ru": "Махараджа Пратапарудра"
+  },
+  "rows": [
+   {
+    "k": "who",
+    "items": [
+     {
+      "text": {
+       "en": "The Emperor of Orissa, whose capital was in Kaṭaka, and a great devotee of Gaurāṅga Mahāprabhu.",
+       "ru": "Император Ориссы со столицей в Каттаке, великий преданный Гауранги Махапрабху."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nĀdi-līlā · Chapter 10 · Texts 135–136 · purport",
+       "ru": "«Шри Чайтанья-чаритамрита»\nАди-лила · глава 10 · тексты 135–136 · комментарий"
+      },
+      "edition": "bbt"
+     }
+    ]
+   },
+   {
+    "k": "former",
+    "items": [
+     {
+      "text": {
+       "en": "King Indradyumna, who established the temple of Jagannātha thousands of years ago, took birth again in the same family as Mahārāja Pratāparudra during the time of Gaurāṅga Mahāprabhu, as the Gaura-gaṇoddeśa-dīpikā (118) says.",
+       "ru": "Царь Индрадьюмна, который тысячи лет назад основал храм Джаганнатхи, родился вновь в том же роду как Махараджа Пратапарудра во времена Гауранги Махапрабху: так сказано в «Гаура-ганоддеша-дипике» (118)."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nĀdi-līlā · Chapter 10 · Texts 135–136 · purport",
+       "ru": "«Шри Чайтанья-чаритамрита»\nАди-лила · глава 10 · тексты 135–136 · комментарий"
+      },
+      "edition": "bbt"
+     }
+    ]
+   },
+   {
+    "k": "deed",
+    "items": [
+     {
+      "text": {
+       "en": "Constantly associated with Gaurāṅga Mahāprabhu while Gaurāṅga Mahāprabhu resided in Jagannātha Purī.",
+       "ru": "Постоянно общался с Гаурангой Махапрабху, пока Гауранга Махапрабху жил в Джаганнатха Пури."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nĀdi-līlā · Chapter 10 · Texts 135–136",
+       "ru": "«Шри Чайтанья-чаритамрита»\nАди-лила · глава 10 · тексты 135–136"
+      },
+      "edition": "bbt"
+     },
+     {
+      "text": {
+       "en": "Was able to serve Gaurāṅga Mahāprabhu personally by the arrangement of Śrīla Rāmānanda Rāya and Śrīla Sārvabhauma Bhaṭṭācārya.",
+       "ru": "Смог лично служить Гауранге Махапрабху благодаря Шриле Рамананде Раю и Шриле Сарвабхауме Бхаттачарье."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nĀdi-līlā · Chapter 10 · Texts 135–136 · purport",
+       "ru": "«Шри Чайтанья-чаритамрита»\nАди-лила · глава 10 · тексты 135–136 · комментарий"
+      },
+      "edition": "bbt"
+     },
+     {
+      "text": {
+       "en": "Relieved Śrīla Rāmānanda Rāya of government service when Gaurāṅga Mahāprabhu ordered Śrīla Rāmānanda Rāya to retire.",
+       "ru": "Освободил Шрилу Рамананду Рая от государственной службы, когда Гауранга Махапрабху велел Шриле Рамананде Раю оставить службу."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nMadhya-līlā · Chapter 11 · Text 18",
+       "ru": "«Шри Чайтанья-чаритамрита»\nМадхья-лила · глава 11 · текст 18"
+      },
+      "edition": "bbt"
+     }
+    ]
+   }
+  ],
+  "note": [
+   {
+    "read": "source page",
+    "url": "https://vedabase.io/en/library/cc/adi/10/135-136/",
+    "quote": "King Pratāparudra of Orissa, the Oriyā devotees Kṛṣṇānanda and Śivānanda, and Paramānanda Mahāpātra, Bhagavān Ācārya, Brahmānanda Bhāratī, Śrī Śikhi Māhiti and Murāri Māhiti constantly associated with Caitanya Mahāprabhu while He resided in Jagannātha Purī. … Pratāparudra Mahārāja, who belonged to the dynasty of the Gaṅgā kings and whose capital was in Cuttack, was the Emperor of Orissa and a great devotee of Lord Caitanya Mahāprabhu. It was by the arrangement of Rāmānanda Rāya and Sārvabhauma Bhaṭṭācārya that he was able to personally serve Lord Caitanya. In the Gaura-gaṇoddeśa-dīpikā (118) it is said that King Indradyumna, who established the temple of Jagannātha thousands of years ago, later took birth again in his own family as Mahārāja Pratāparudra during the time of Śrī Caitanya Mahāprabhu."
+   },
+   {
+    "read": "repository",
+    "url": "apps/web/src/dhama/persons/content/ramananda-raya/sources.json#m11_18",
+    "quote": "I duly informed King Pratāparudra of Your order for me to retire from service. By Your grace, the King was pleased to relieve me of these material activities."
+   }
+  ]
+ },
+ "bhavananda": {
+  "name": {
+   "en": "Śrīla Bhavānanda Rāya",
+   "ru": "Шрила Бхавананда Рай"
+  },
+  "full": {
+   "en": "Śrīla Bhavānanda Rāya",
+   "ru": "Шрила Бхавананда Рай"
+  },
+  "rows": [
+   {
+    "k": "who",
+    "items": [
+     {
+      "text": {
+       "en": "The father of Śrīla Rāmānanda Rāya.",
+       "ru": "Отец Шрилы Рамананды Рая."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nMadhya-līlā · Chapter 10 · Text 50",
+       "ru": "«Шри Чайтанья-чаритамрита»\nМадхья-лила · глава 10 · текст 50"
+      },
+      "edition": "bbt"
+     }
+    ]
+   },
+   {
+    "k": "former",
+    "items": [
+     {
+      "text": {
+       "en": "Pāṇḍu; the five sons of Śrīla Bhavānanda Rāya appeared as the five Pāṇḍavas.",
+       "ru": "Панду; пять сыновей Шрилы Бхавананды Рая были пятью Пандавами."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nĀdi-līlā · Chapter 10 · Text 132",
+       "ru": "«Шри Чайтанья-чаритамрита»\nАди-лила · глава 10 · текст 132"
+      },
+      "edition": "bbt"
+     }
+    ]
+   },
+   {
+    "k": "deed",
+    "items": [
+     {
+      "text": {
+       "en": "The five sons: Śrīla Rāmānanda Rāya, Paṭṭanāyaka Gopīnātha, Kalānidhi, Sudhānidhi and Nāyaka Vāṇīnātha.",
+       "ru": "Пять сыновей: Шрила Рамананда Рай, Паттанаяка Гопинатха, Каланидхи, Судханидхи и Наяка Ванинатха."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nĀdi-līlā · Chapter 10 · Text 133",
+       "ru": "«Шри Чайтанья-чаритамрита»\nАди-лила · глава 10 · текст 133"
+      },
+      "edition": "bbt"
+     },
+     {
+      "text": {
+       "en": "Gaurāṅga Mahāprabhu called all five sons of Śrīla Bhavānanda Rāya dear devotees.",
+       "ru": "Гауранга Махапрабху назвал всех пятерых сыновей Шрилы Бхавананды Рая дорогими преданными."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nĀdi-līlā · Chapter 10 · Text 134",
+       "ru": "«Шри Чайтанья-чаритамрита»\nАди-лила · глава 10 · текст 134"
+      },
+      "edition": "bbt"
+     },
+     {
+      "text": {
+       "en": "In Jagannātha Purī Gaurāṅga Mahāprabhu embraced Śrīla Bhavānanda Rāya.",
+       "ru": "В Джаганнатха Пури Гауранга Махапрабху обнял Шрилу Бхавананду Рая."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nMadhya-līlā · Chapter 10 · Text 51",
+       "ru": "«Шри Чайтанья-чаритамрита»\nМадхья-лила · глава 10 · текст 51"
+      },
+      "edition": "bbt"
+     }
+    ]
+   }
+  ],
+  "note": [
+   {
+    "read": "repository",
+    "url": "apps/web/src/dhama/persons/content/ramananda-raya/sources.json#m10_50",
+    "quote": "This is Bhavānanda Rāya, the father of Śrī Rāmānanda Rāya, who is his first son."
+   },
+   {
+    "read": "repository",
+    "url": "apps/web/src/dhama/persons/content/ramananda-raya/sources.json#a132",
+    "quote": "You formerly appeared as Pāṇḍu, and your five sons appeared as the five Pāṇḍavas."
+   },
+   {
+    "read": "repository",
+    "url": "apps/web/src/dhama/persons/content/ramananda-raya/sources.json#a133",
+    "quote": "The five sons of Bhavānanda Rāya were Rāmānanda Rāya, Paṭṭanāyaka Gopīnātha, Kalānidhi, Sudhānidhi and Nāyaka Vāṇīnātha."
+   },
+   {
+    "read": "repository",
+    "url": "apps/web/src/dhama/persons/content/ramananda-raya/sources.json#a134",
+    "quote": "Your five sons are all My dear devotees."
+   },
+   {
+    "read": "repository",
+    "url": "apps/web/src/dhama/persons/content/ramananda-raya/sources.json#m10_51",
+    "quote": "Śrī Caitanya Mahāprabhu embraced Bhavānanda Rāya and with great respect spoke of his son Rāmānanda Rāya."
+   }
+  ]
+ },
+ "pradyumna-mishra": {
+  "name": {
+   "en": "Śrīla Pradyumna Miśra",
+   "ru": "Шрила Прадьюмна Мишра"
+  },
+  "full": {
+   "en": "Śrīla Pradyumna Miśra",
+   "ru": "Шрила Прадьюмна Мишра"
+  },
+  "rows": [
+   {
+    "k": "who",
+    "items": [
+     {
+      "text": {
+       "en": "A brāhmaṇa who heard about Kṛṣṇa from Śrīla Rāmānanda Rāya.",
+       "ru": "Брахман, слушавший о Кришне от Шрилы Рамананды Рая."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nAntya-līlā · Chapter 5 · Text 85",
+       "ru": "«Шри Чайтанья-чаритамрита»\nАнтья-лила · глава 5 · текст 85"
+      },
+      "edition": "bbt"
+     }
+    ]
+   },
+   {
+    "k": "deed",
+    "items": [
+     {
+      "text": {
+       "en": "Gaurāṅga Mahāprabhu explained the transcendental qualities of Śrīla Rāmānanda Rāya and sent Śrīla Pradyumna Miśra to the residence of Śrīla Rāmānanda Rāya to learn kṛṣṇa-kathā.",
+       "ru": "Гауранга Махапрабху рассказал о трансцендентных качествах Шрилы Рамананды Рая и послал Шрилу Прадьюмну Мишру в дом Шрилы Рамананды Рая слушать кришна-катху."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nMadhya-līlā · Chapter 1 · Text 264",
+       "ru": "«Шри Чайтанья-чаритамрита»\nМадхья-лила · глава 1 · текст 264"
+      },
+      "edition": "bbt"
+     },
+     {
+      "text": {
+       "en": "Asked Śrīla Rāmānanda Rāya to tell the same topics Śrīla Rāmānanda Rāya had spoken about at Vidyānagara.",
+       "ru": "Попросил Шрилу Рамананду Рая рассказать то же, о чём Шрила Рамананда Рай говорил в Видьянагаре."
+      },
+      "ref": {
+       "en": "Śrī Caitanya-caritāmṛta\nAntya-līlā · Chapter 5 · Text 60",
+       "ru": "«Шри Чайтанья-чаритамрита»\nАнтья-лила · глава 5 · текст 60"
+      },
+      "edition": "bbt"
+     }
+    ]
+   }
+  ],
+  "note": [
+   {
+    "read": "repository",
+    "url": "apps/web/src/dhama/persons/content/ramananda-raya/sources.json#a5_85",
+    "quote": "Then Śrī Caitanya Mahāprabhu Himself, the exalted brāhmaṇa-sannyāsī, and Pradyumna Miśra, the purified brāhmaṇa, both became the hearers of Rāmānanda Rāya."
+   },
+   {
+    "read": "repository",
+    "url": "apps/web/src/dhama/persons/content/ramananda-raya/sources.json#m1_264",
+    "quote": "After explaining the transcendental qualities of Rāmānanda Rāya, the Lord sent Pradyumna Miśra to his residence, and Pradyumna Miśra learned kṛṣṇa-kathā from him."
+   },
+   {
+    "read": "repository",
+    "url": "apps/web/src/dhama/persons/content/ramananda-raya/sources.json#a5_60",
+    "quote": "Pradyumna Miśra replied, “Kindly tell me about the same topics you spoke about at Vidyānagara."
+   }
+  ]
  }
 }

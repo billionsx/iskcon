@@ -9,7 +9,7 @@
  * Экран сам владеет под-оверлеем редактора. App передаёт намерение (создать с
  * привязкой / открыть конкретную) через initial+nonce — раскрываем редактор.
  */
-import { tx } from "./i18n";
+import { tx, LIB } from "./i18n";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createNote, deleteNote, noteTitle, notePreview, togglePin, useNotes, type Note, type NoteAttach } from "./notes";
 import { SearchField } from "./ui/ios";
@@ -207,14 +207,14 @@ export default function NotesScreen({ onBack, onNavigate, initial }: { onBack: (
 
   return (
     <div ref={screenRef} className="rd-tab" style={{ position: "fixed", top: 0, bottom: 0, left: "var(--safe-l)", right: "var(--safe-r)", margin: "0 auto", width: "100%", maxWidth: "var(--sheet-max)", zIndex: 70, display: "flex", flexDirection: "column", background: "var(--color-bg)" }}>
-      <header style={navStyle}>
+      {LIB ? <h1 className="lib-hidden-heading">{tx("Заметки")}</h1> : <header style={navStyle}>
         <button type="button" className="rd-tab-back" aria-label={tx("Назад")} onClick={onBack}
           style={{ display: "grid", height: 38, width: 38, placeItems: "center", borderRadius: "50%", border: "none", background: "none", color: INK, cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>
           <Back />
         </button>
         <h1 style={{ flex: 1, margin: 0, textAlign: "center", fontFamily: "var(--font-display)", fontSize: "var(--text-body)", fontWeight: 700, letterSpacing: "-0.02em", color: INK }}>{tx("Заметки")}</h1>
         <div style={{ width: 38 }} />
-      </header>
+      </header>}
 
       {notes.length === 0 ? (
         <Empty onNew={openNew} />

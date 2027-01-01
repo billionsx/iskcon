@@ -243,9 +243,17 @@
 .mds-guests { max-width: var(--column); margin: 0 auto; }
 .mds-guests > .mds-headline + .mds-reveal { margin-top: clamp(14px, 2vw, 28px); }
 
-/* первый экран из самой страницы (first.ts): живой встаёт под ним и уже не въезжает; верхняя строка над ним открыта */
-#first { z-index: 71; overflow: hidden; pointer-events: none; clip-path: inset(var(--bar) 0 0 0); }
-#first.other :is(.mds-hero-slogan, .mds-hero-lead) { visibility: hidden; }
+/* страница до скриптов (first.ts, src/seo/pre.ts): меню, первый экран, слова и подвал; листается сразу. Живая встаёт под ней и уже не въезжает */
+#first { z-index: 71; }
+#first.other :is(.mds-hero-slogan, .mds-hero-lead, .gn-nav, .gn-lang) { visibility: hidden; } #first.other :is(.ln, .mds-pre, .gf) { display: none; }
+/* слова страницы под первым экраном: та же колонка чтения и та же шкала, что у живой страницы. Вступление уже стоит в первом экране и второй раз не показано */
+.mds-pre { position: relative; z-index: 1; background: rgb(0, 0, 0); }
+.mds-pre > div { max-width: var(--mds-read); margin: 0 auto; padding: var(--mds-gap) var(--mds-gutter); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); font-weight: 400; color: var(--mds-ink-2); }
+.mds-pre header { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.mds-pre :is(h2, h3) { margin: 0; padding-top: 40px; font-family: var(--font-display); font-weight: 600; color: var(--mds-ink); text-wrap: balance; }
+.mds-pre h2 { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } .mds-pre h3 { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
+.mds-pre :is(p, ul, blockquote, section) { margin: 16px 0 0; } .mds-pre blockquote { padding: 0; color: var(--mds-ink); } .mds-pre blockquote p { margin: 0; }
+.mds-pre footer { margin-top: 8px; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--mds-gold-a); } .mds-pre ul { padding: 0 0 0 20px; } .mds-pre a { color: inherit; }
 html.first .mds:not(#first) :is(.mds-hero-pin picture, .mds-hero h1, .mds-hero-slogan, .mds-hero-lead, .mds-eyebrow) { animation: none; }
 @keyframes mds-hero-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes mds-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }

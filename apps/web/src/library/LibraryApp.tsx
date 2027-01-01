@@ -2,7 +2,7 @@
 import { StrictMode, useEffect, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { BASE, LANG, LIB, onBase, tx } from "../i18n";
-import { applyRoute, canGoBack, navInit, navSetIdxFromState, pushUrl, replaceUrl, setRouter } from "../nav";
+import { applyRoute, canGoBack, navInit, navSetIdxFromState, pushUrl, replaceUrl, setRouter, subscribeNav } from "../nav";
 import { BOOKS, BOOK_ABOUT, bookFullTitle, bookShareTitle } from "../books";
 import { bookPath, parseBookPath, type BookTarget } from "../bookPath";
 import { BookDetailPage } from "../BookDetailPage";
@@ -15,7 +15,7 @@ import { OPEN_NOTES_EVENT, createNote, requestNote, takePendingNotes } from "../
 import { MiniPlayer } from "../player/MiniPlayer";
 import { NowPlaying } from "../player/NowPlaying";
 import { PlayerProvider } from "../player/store";
-import { QrSheet } from "../QrSheet";
+import { LibraryQr, LibraryQrScope } from "./LibraryQr";
 import { ReportSheet } from "../ReportSheet";
 import { About, Author } from "./About";
 import LibPrint from "./LibPrint";
@@ -92,8 +92,21 @@ function Library() {
 
   /* Адрес внутри книги меняется и заменой записи: боковая колонка и смена языка смотрят на строку адреса. */
   useEffect(() => { const t = window.setInterval(() => { const p = window.location.pathname.replace(/\/+$/, ""); setPath((x) => (x === p ? x : p)); }, 400); return () => window.clearInterval(t); }, []);
-  const opened = useRef(window.location.pathname);   // у страницы, с которой открыли библиотеку, заголовок уже свой: с главой и стихом (src/library/seo.ts)
-  useEffect(() => { if (window.location.pathname !== opened.current || !document.title) document.title = view.book ? `${bookFullTitle(BOOKS[view.book])}. ${SITE}` : `${SHELF_NAME}. ${SITE}`; }, [view.book]);
+  // Не меняем SEO-заголовок при прямом открытии. При переходе внутри
+  // читалки адрес может измениться без смены view.book (replaceUrl).
+  const opened = useRef({ path: path, title: document.title });
+  useEffect(() => subscribeNav(p => {
+    if (p === opened.current.path && opened.current.title) { document.title = opened.current.title; return; }
+    const current = read(p);
+    if (current.book && current.target) {
+      const { div, chapter, verse } = current.target;
+      const where = [div, chapter, verse].filter(Boolean).join(".");
+      document.title = [bookFullTitle(BOOKS[current.book]) + (where ? " " + where : ""), SITE].join(". ");
+    } else {
+      const name = TABS.find(t => t.id === current.tab)?.label;
+      document.title = [current.note ? tx("Заметка") : current.tab === "books" ? SHELF_NAME : name ?? SHELF_NAME, SITE].join(". ");
+    }
+  }), []);
   useEffect(() => { if (main.current) main.current.scrollTop = view.tab === "books" && !view.book ? kept.current : 0; }, [view.tab, view.book, view.note]);
 
   /** Место внутри главы без стихов: открыть и подвести к нужному абзацу. */
@@ -140,7 +153,7 @@ function Library() {
           {toast && <div className="lib-toast" role="status">{toast}</div>}
         </div>
         <NowPlaying onOpenPath={go} />
-        {qr && <QrSheet url={window.location.origin + bookPath(qr)} data={{ kind: "book", bookTitle: bookFullTitle(BOOKS[qr]), tagline: BOOKS[qr].tagline, cover: BOOKS[qr].covers[0] ?? BOOKS[qr].jacket }} onClose={() => setQr(null)} />}
+        {qr && <LibraryQr url={window.location.origin + bookPath(qr)} data={{ kind: "book", bookTitle: bookFullTitle(BOOKS[qr]), tagline: BOOKS[qr].tagline, cover: BOOKS[qr].covers[0] ?? BOOKS[qr].jacket }} onClose={() => setQr(null)} />}
         <ReportSheet open={!!report} onClose={() => setReport(null)} context={report ?? ""} />
       </div>
     </PlayerProvider>
@@ -154,5 +167,5 @@ export function start(el: HTMLElement): void {
   const b = parseBookPath(window.location.pathname);
   if (b && !BOOKS[b.work]) replaceUrl(BASE);
   document.documentElement.lang = LANG;
-  createRoot(el).render(<StrictMode>{print ? <LibPrint /> : <Library />}</StrictMode>);
+  createRoot(el).render(<StrictMode>{print ? <LibPrint /> : <LibraryQrScope><Library /></LibraryQrScope>}</StrictMode>);
 }

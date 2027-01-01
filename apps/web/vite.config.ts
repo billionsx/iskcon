@@ -97,6 +97,10 @@ function words(): Plugin {
   }, closeBundle() {
     /* куски, в которых был один css, сборка убирает в самом конце: просьба о таком файле давала 404, и сторож перезагружал страницу */
     const list = resolve(process.cwd(), "dist/seo/files.json"), all = JSON.parse(readFileSync(list, "utf8")) as { js: string[]; css: string[]; tongue: Record<string, string[]> }, here = (f: string) => existsSync(resolve(process.cwd(), "dist", f));
+    // Для 404 нужен только общий верх и подвал. Не загружаем оболочку приложения.
+    const menu = (file: string) => readFileSync(resolve(process.cwd(), "src/dhama/menu", file), "utf8");
+    writeFileSync(resolve(process.cwd(), "dist/seo/menu.css"), menu("menu.css"));
+    writeFileSync(resolve(process.cwd(), "dist/seo/menu.js"), menu("menu.client.js") + "\nwireMenu(document.body); wireFoot(document.body);\n");
     writeFileSync(list, JSON.stringify({ js: all.js.filter(here), css: all.css.filter(here), tongue: Object.fromEntries(Object.entries(all.tongue).map(([l, x]) => [l, x.filter(here)])) }));
     execFileSync(process.execPath, [resolve(process.cwd(), "../../tools/seo/text.cjs"), resolve(process.cwd(), "dist")], { stdio: "inherit" }); } };
 }
@@ -118,9 +122,13 @@ export default defineConfig({
       // library.html — «Книги Шрилы Прабхупады» (src/library): отдельная точка входа, без остальных служб приложения
       input: { index: resolve(process.cwd(), "index.html"), library: resolve(process.cwd(), "library.html") },
       output: {
+        minifyInternalExports: false, // страница до скриптов зовёт wireMenu и wireFoot из menu.client по именам (src/seo/pre.ts)
         // React/ReactDOM/scheduler редко меняются → выносим в стабильный
         // долгокэшируемый чанк, чтобы деплой кода не инвалидировал их у клиента.
         manualChunks(id: string) {
+          // Поведение меню — отдельный файл без единого импорта: страница до скриптов оживляет им меню, не дожидаясь остального кода. Без этой строки
+          // сборка клала к нему разметку меню (menu.ts) и тянула за ним общий кусок со страницами и языками, React и стили: 170 КБ вместо четырёх.
+          if (id.endsWith("/src/dhama/menu/menu.client.js")) return "menu.client";
           if (
             id.includes("node_modules/react/") ||
             id.includes("node_modules/react-dom/") ||

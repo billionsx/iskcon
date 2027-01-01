@@ -7,13 +7,15 @@
  * Редактор и QR — подложки поверх ПКП. Пустая (только что созданная) заметка
  * сразу открывает редактор.
  */
-import { LOCALE, onBase, tx, BRAND } from "./i18n";
+import { LOCALE, onBase, tx, BRAND, LIB } from "./i18n";
 import { useEffect, useRef, useState } from "react";
 import { ORIGIN } from "./routes";
 import { createPortal } from "react-dom";
 import { NoteHeroCard } from "./NoteHeroCard";
 import NoteEditor from "./NoteEditor";
 import { QrSheet } from "./QrSheet";
+import { LibraryQr } from "./library/LibraryQr";
+const ContextQr = LIB ? LibraryQr : QrSheet;
 import { exportToPdf } from "./pdf";
 import { useNotes, getNote, togglePin, deleteNote, shareNote, noteTitle, notePreview, type Note } from "./notes";
 
@@ -135,7 +137,7 @@ export default function NoteDetail({ id, onBack, onNavigate }: { id: string; onB
       </div>
 
       {editing && <NoteEditor id={note.id} onClose={() => setEditing(false)} onNavigate={onNavigate} />}
-      {qr && <QrSheet url={noteUrl} data={{ kind: "card", title: noteTitle(note), subtitle: note.srcTitle ?? tx("Заметка · {0}", BRAND) }} onClose={() => setQr(false)} />}
+      {qr && <ContextQr url={noteUrl} data={{ kind: "card", title: noteTitle(note), subtitle: note.srcTitle ?? tx("Заметка · {0}", BRAND) }} onClose={() => setQr(false)} />}
 
       {confirmDel && createPortal(
         <div onClick={() => setConfirmDel(false)} style={{ position: "fixed", inset: 0, zIndex: 2100, display: "flex", alignItems: "flex-end", justifyContent: "center", background: "rgba(0,0,0,0.32)" }}>

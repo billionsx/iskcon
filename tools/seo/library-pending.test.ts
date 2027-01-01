@@ -1,6 +1,6 @@
 /** bun tools/seo/library-pending.test.ts — только синтетические данные, без сети. */
 import assert from "node:assert/strict";
-import { libraryAt } from "../../apps/web/src/library/server";
+import { libraryAt, libSides } from "../../apps/web/src/library/server";
 import { resolveCitation } from "../../apps/web/src/library/citation";
 import { fillLibrary, textMap } from "../../apps/web/src/library/seo";
 import { robots, isOpen, HINT, pack, CLOSED } from "../../apps/web/src/seo/policy";
@@ -66,3 +66,48 @@ assert.equal(pendingPart("cc","madhya",{parts:2,soon:1}),false);
 assert.equal(pendingPart("bg","3",{}),false);
 assert.equal(pendingPart("sb","3",{parts:2,soon:10}),true);
 console.log("OK",n,"closed responses, open Madhya, RU redirect, root toc and map, five ready cases");
+
+/** Принятая №110 отличает отсутствующий стих от неготовой части и группы.
+ * Отдельная ревизия фикстуры не разделяет кэш с предыдущим сценарием. */
+const side = libSides.find(s => s.ready.en.cc)!;
+const saved = side.ready.en.cc;
+const grouped = { ref: "madhya.20.108-109", label: "Fixture grouped 108-109", translation: "Synthetic grouped verse", blocks: [] };
+const partialToc = { divisions: toc.divisions.filter(d => d.slug !== "antya") };
+const pendingReads: string[] = [];
+const incomplete = { async get(key: string) {
+  pendingReads.push(key);
+  const data = key.endsWith("/toc.json") ? partialToc : key.endsWith("/l/madhya.20.json")
+    ? { number: "20", title: "Fixture chapter", verses: [grouped] }
+    : key.endsWith("/v/madhya.20.108-109.json") ? grouped : null;
+  return data ? { async json<T>() { return data as T; } } : null;
+}};
+try {
+  side.ready.en.cc = { ...saved, rev: "00000000a1" };
+  for (const path of paths) {
+    const f = await fillLibrary(path, origin, incomplete);
+    assert.deepEqual(f, { none: true });
+    assert.equal(pendingReads.length, 0);
+  }
+  const group = await fillLibrary(root + "/madhya/20/108-109", origin, incomplete);
+  assert(group && "html" in group);
+  for (const n of [108,109]) assert.deepEqual(await fillLibrary(root + "/madhya/20/" + n, origin, incomplete), { none: true });
+  const absent = await fillLibrary(root + "/madhya/20/111", origin, incomplete);
+  assert(absent && "absent" in absent && absent.absent === true);
+  assert((await textMap("cc", incomplete))?.every(t => !t.en?.includes("/antya/")));
+  // Позднейшая действительно готовая редакция: тот же адрес снова доступен поиску.
+  side.ready.en.cc = { ...saved, parts: 3, soon: 0, rev: "00000000a2" } as typeof saved;
+  const reopened = { async get(key: string) {
+    const match = /\/l\/(adi|madhya|antya)\.20\.json$/.exec(key);
+    const data = key.endsWith("/toc.json") ? toc : match ? {
+      number: "20", title: "Fixture chapter", verses: match[1] === "antya" ? refs.map(row) : match[1] === "madhya" ? [valid] : []
+    } : key.endsWith("/v/antya.20.12.json") ? row(refs[0]) : null;
+    return data ? { async json<T>() { return data as T; } } : null;
+  }};
+  const page = await render(paths[0], reopened);
+  assert.equal(isOpen(paths[0]), true);
+  assert(page.words && "html" in page.words);
+  assert.equal(page.result.headers.get("X-Robots-Tag"), null);
+  assert(page.body.includes('rel="canonical" href="' + origin + paths[0] + '"'));
+  assert((await textMap("cc", reopened))?.some(t => t.en === paths[0]));
+} finally { side.ready.en.cc = saved; }
+console.log("OK partial toc, grouped verse, verified absent and new ready revision");

@@ -399,6 +399,7 @@
 
 /* чтение на месте */
 .pl-read a { display: inline-flex; padding: 0; min-height: 28px; }
+.pl-read a.pl-nm { display: inline; min-height: 0; }   /* имя и место внутри стиха остаются словом строки, а не отдельной коробкой: знак и предлог не отрываются */
 .pl-read summary { position: relative; display: flex; align-items: center; gap: var(--sp-3); min-height: 64px; padding: var(--sp-4) var(--sp-14) var(--sp-4) var(--sp-5); cursor: pointer; list-style: none; }
 .pl-read summary::-webkit-details-marker { display: none; }
 .pl-read summary > span { flex: 1; min-width: 0; display: grid; gap: 2px; }
@@ -467,11 +468,11 @@ a.pl-nm { color: inherit; text-decoration: underline; text-decoration-color: cur
 
 /* места: имя места открывает окно с картами и связями */
 a.pl-place { cursor: pointer; }
-.pl-sheet { position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; margin: 0; padding: var(--sp-6) var(--side) calc(var(--sp-6) + env(safe-area-inset-bottom)); border: 0; border-radius: 28px 28px 0 0; background: var(--ground-2); color: var(--ink); text-align: left; max-height: 86svh; overflow-y: auto; }
+.pl-sheet { position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; margin: 0; padding: var(--sp-6) var(--side) calc(var(--sp-6) + env(safe-area-inset-bottom)); border: 0; border-radius: 28px 28px 0 0; background: var(--ground-2); color: var(--ink); text-align: left; max-height: 86svh; overflow-y: auto; overflow-x: hidden; }
 .pl-sheet[open] { animation: pl-sheet-in .45s var(--soft) both; }
 .pl-sheet::backdrop { background: rgba(0, 0, 0, .6); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 @keyframes pl-sheet-in { from { transform: translate3d(0, 40px, 0); opacity: 0; } to { transform: none; opacity: 1; } }
-.pl-sheet h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); margin-top: var(--sp-kicker); padding-right: var(--sp-12); text-wrap: balance; }
+.pl-sheet h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); overflow-wrap: break-word; margin-top: var(--sp-kicker); padding-right: var(--sp-12); text-wrap: balance; }
 .pl-sheet .pl-kick { padding-right: var(--sp-12); }
 .pl-sheet .pl-eye { margin-top: var(--sp-6); color: var(--ink-2); }
 .pl-x { position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, .16); }
@@ -558,6 +559,10 @@ a.pl-ed-go { display: inline-flex; align-items: center; min-height: 44px; paddin
 .pl-ed { margin-top: var(--sp-para); border-top: 1px solid var(--line); }
 .pl-ed > div { display: grid; gap: 2px; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
 .pl-sheet .pl-note { margin-top: var(--sp-para); }
+/* окно личности: те же строки, что в окне об издании; под словами своя строка источника, последняя строка ведёт на страницы */
+.pl-person .pl-ed dd > p + p:not(.pl-ref) { margin-top: var(--sp-para); }
+.pl-person .pl-ed .pl-whos { margin-top: var(--sp-kicker); }
+.pl-whos li > a.pl-place { padding-block: 0; margin-block: 0; text-decoration: underline dotted; text-decoration-thickness: 1px; text-decoration-color: currentColor; text-underline-offset: 3px; }
 
 /* картина из книги: целиком, без обрезки и без движения */
 .pl-lilas .pl-lila-pic.pl-plate > div { aspect-ratio: auto; border-radius: 12px; max-width: 820px; }
@@ -567,6 +572,13 @@ a.pl-ed-go { display: inline-flex; align-items: center; min-height: 44px; paddin
 /* два вида ссылок в тексте: на страницу ведёт тонкая сплошная линия, окно открывает тонкий пунктир */
 a.pl-nm, .pl-ref a { text-decoration-line: underline; text-decoration-style: solid; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a.pl-nm.pl-place, a[aria-haspopup="dialog"].pl-nm { text-decoration-style: dotted; text-decoration-thickness: 1px; }
+/* В21, В51, В53: строка источника — ссылка цветом текста. К стиху или книге ведёт тонкая сплошная линия, окно об издании открывает тонкий пунктир.
+   Части строки стоят блоками (.pl-ref span, .by i span), а линия ссылки в блок не переходит, поэтому она задана и самим частям. */
+a.pl-src-go, a.pl-src-go span { color: inherit; text-decoration-line: underline; text-decoration-style: solid; text-decoration-thickness: 1px; text-decoration-color: currentColor; text-underline-offset: 3px; }
+a.pl-src-go[aria-haspopup="dialog"], a.pl-src-go[aria-haspopup="dialog"] span { text-decoration-style: dotted; }
+a.pl-src-go span::after { display: inline-block; }   /* точка между частями строки остаётся без линии */
+.by a.pl-src-go { display: block; padding-block: 0; margin-block: 0; text-decoration-line: none; }
+.by cite a.pl-src-go { display: inline; text-decoration-line: underline; }
 
 /* ════ В65, В66, В57: одна цитата, одна подпись, одна строка источника на всех страницах личностей ════
    Цитата: один блок, ось своей колонки, цвет основного текста, один шрифт, без курсива и без слов, выделенных цветом.

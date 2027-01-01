@@ -46,7 +46,7 @@ import { useFavorite } from "./cardActions";
 import { scriptureRef } from "./bookRef";
 import { recordRead } from "./account/track";
 import { getReading, noteOpen, noteProgress, notePosition, noteReadingTime, addReadingMs } from "./reading";
-import { pushUrl, replaceUrl, canGoBack } from "./nav";
+import { pushUrl, replaceUrl, canGoBack, rememberNavState } from "./nav";
 import { usePlayer } from "./player/store";
 import { BookMenuSheet } from "./BookMenuSheet";
 import { NotesAtSource } from "./NotesAtSource";
@@ -56,6 +56,7 @@ import { bookProduct } from "./shop/catalog";
 import { exportToPdf, downloadServerPdf } from "./pdf";
 import { Skt, renderTerms, renderTitle } from "./ui/Skt";
 import { downloadCcBookPdf, downloadBookPdf } from "./bookPdf";
+import { LibraryQr } from "./library/LibraryQr";
 import { QrSheet, type QrData } from "./QrSheet";
 import { ReportSheet } from "./ReportSheet";
 import { SectionSubTabs } from "./SectionSubTabs";
@@ -2361,7 +2362,7 @@ function ProseChapterPage({ Heading = "h1", splitReader = false, chapter, chapte
           {paras && paras.length === 0 && <div style={{ textAlign: "center", color: INK2, padding: "40px 0", fontSize: "var(--text-subhead)" }}>{tx("Текст этого раздела готовится.")}</div>}
 
           {paras && paras.length > 0 && (
-            <div style={{ marginTop: 4 }}>
+            <div className={LIB ? "rd-prose" : undefined} style={{ marginTop: 4 }}>
               {blocks ? <div style={{ color: INK }}><Blocks list={blocks} /></div> : paras.map((p, i) => (
                 <ProseBlock key={p.ref || i} text={p.translation ?? ""} fontSize={17.5} lineHeight={1.72} color={INK} top={i === 0 ? 0 : 18} />
               ))}
@@ -2411,6 +2412,16 @@ function VerseReader({ verseBar, semanticHeading = false, splitReader = false, n
   const verseContentRef = useRef<HTMLDivElement>(null);
   const vScrollRef = useRef<HTMLDivElement>(null);
   const readerPageRef = useRef<HTMLDivElement>(null);
+  // При возврате из заметки читалка создаётся заново. Позиция принадлежит
+  // записи истории стиха, а не книге в целом или следующему посещению.
+  useLayoutEffect(() => {
+    if (!semanticHeading || !data || !vScrollRef.current) return;
+    const saved = window.history.state?.libNoteOrigin;
+    if (saved?.work !== work || saved?.ref !== refStr || !Number.isFinite(saved.top)) return;
+    vScrollRef.current.scrollTop = saved.top;
+    vMoreRef.current?.querySelector("button")?.focus({ preventScroll: true });
+    rememberNavState({ libNoteOrigin: null });
+  }, [semanticHeading, data, work, refStr]);
   useLayoutEffect(() => {
     if (!semanticHeading || navigationFocus == null || !data) return;
     const page = readerPageRef.current;
@@ -2688,6 +2699,9 @@ function VerseReader({ verseBar, semanticHeading = false, splitReader = false, n
       <BookMenuSheet open={vMenu} onClose={() => setVMenu(false)} withNote onSelect={(id) => {
         setVMenu(false);
         if (id === "note") {
+          if (semanticHeading && vScrollRef.current) {
+            rememberNavState({ libNoteOrigin: { work, ref: refStr, top: vScrollRef.current.scrollTop } });
+          }
           requestNote({
             kind: "verse",
             ref: `verse:${work}/${refStr}`,
@@ -2901,6 +2915,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
   const pdfCancel = useRef(false);
   const pdfAbort = useRef<AbortController | null>(null);
   const [qr, setQr] = useState<{ url: string; data: QrData } | null>(null);
+  const ReaderQr = LIB ? LibraryQr : QrSheet;
   const openQr = (url: string, data: QrData) => setQr({ url, data });
   const [reportOpen, setReportOpen] = useState(false);
 
@@ -3399,7 +3414,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
           <BookPrint book={book} chapters={bookPrint.chapters} versesByCh={bookPrint.versesByCh} />
         </div>
       )}
-      {qr && <QrSheet url={qr.url} data={qr.data} onClose={() => setQr(null)} />}
+      {qr && <ReaderQr url={qr.url} data={qr.data} onClose={() => setQr(null)} />}
       <ReportSheet open={reportOpen} onClose={() => setReportOpen(false)} context={readerRef ? readerRef : openChapter ? tx("{0}, глава {1}", bookFullTitle(book), openChapter.number) : bookFullTitle(book)} />
     </div>
   );
