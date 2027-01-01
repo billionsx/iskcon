@@ -71,17 +71,21 @@ function wirePhotos() {
   candidate.addEventListener("load",()=>{if(typeof candidate.decode==="function")candidate.decode().then(()=>finish(true),()=>finish(false));else finish(candidate.naturalWidth>0);},{once:true});
   candidate.src=photoURL(p,"full");
  }
- function show(id,push) {
+ function show(id,push,clicked=null) {
   const p=photos.find(x=>x.id===id);if(!p)return;
   const status=$("#ph-address-status");if(status.textContent)status.textContent="";
   if(!push&&dialog.open&&current?.id===p.id)return;
   const first=!dialog.open;current=p;
   if(first){
-   const active=document.activeElement;
-   opener=push&&active instanceof HTMLElement&&active.matches("[data-photo]")?active:grid.querySelector('[data-photo="'+p.id+'"]')||form.elements.q;
-   openerY=scrollY;openerW=innerWidth;openerH=innerHeight;revealOpener=!push||opener!==active;
+   const saved=!push&&history.state?.photo===true?history.state:null;
+   const code=saved?.openerPhoto||p.id;
+   // The opening tile is distinct from the photograph selected while viewing.
+   const original=photos.some(x=>x.id===code)?grid.querySelector('[data-photo="'+code+'"]'):null;
+   opener=clicked||original||form.elements.q;
+   ownHistory=!!saved;
+   openerY=saved?.openerY??scrollY;openerW=saved?.openerW??innerWidth;openerH=saved?.openerH??innerHeight;revealOpener=!push&&!saved;
    dialog.showModal();document.documentElement.style.overflow="hidden";observer?.disconnect();$(".ph-close").focus();}
-  if(push){if(first){history.pushState({photo:true},"","#"+p.id);ownHistory=true;}else history.replaceState(history.state,"","#"+p.id);}
+  if(push){if(first){history.pushState({...history.state,photo:true,openerPhoto:opener?.dataset.photo||p.id,openerY,openerW,openerH},"","#"+p.id);ownHistory=true;}else history.replaceState(history.state,"","#"+p.id);}
   loadMedia(p);
   $(".ph-source").href=p.source;
   const original=$(".ph-original");
@@ -97,7 +101,7 @@ function wirePhotos() {
  }
  function move(n){const set=filtered.includes(current)?filtered:photos,p=set[set.indexOf(current)+n];if(p)show(p.id,true);}
  function dismiss(){clearMedia();if(ownHistory){ownHistory=false;history.back();}else{history.replaceState(history.state,"",location.pathname+location.search);dialog.close();}}
- grid.addEventListener("click",e=>{const a=e.target.closest("[data-photo]");if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();show(a.dataset.photo,true);});
+ grid.addEventListener("click",e=>{const a=e.target.closest("[data-photo]");if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();show(a.dataset.photo,true,a);});
  $(".ph-close").addEventListener("click",dismiss);$(".ph-prev").addEventListener("click",()=>move(-1));$(".ph-next").addEventListener("click",()=>move(1));
  dialog.addEventListener("cancel",e=>{e.preventDefault();dismiss()});
  dialog.addEventListener("click",e=>{
@@ -132,10 +136,17 @@ function wirePhotos() {
  stage.addEventListener("touchstart",e=>start=e.changedTouches[0].clientX,{passive:true});
  stage.addEventListener("touchend",e=>{if(start!==null){const delta=e.changedTouches[0].clientX-start;if(Math.abs(delta)>50)move(delta>0?-1:1);start=null;}},{passive:true});
  function hash(){
+  const q=new URLSearchParams(location.search).get("q")||"";
+  if(q!==form.elements.q.value){form.elements.q.value=q;visible=12;apply();}
   const raw=location.hash.slice(1), isPhoto=/^ct14-\d{3}$/i.test(raw), id=isPhoto?raw.toLowerCase():raw;
   const found=photos.some(p=>p.id===id), status=$("#ph-address-status");
   const message=isPhoto&&!found?u.unknownAddress+" "+id.toUpperCase():"";
-  if(found){const i=filtered.findIndex(p=>p.id===id);if(i>=visible)append(Math.ceil((i+1)/12)*12);show(id,false);}
+  if(found){
+   const original=history.state?.photo===true&&history.state.openerPhoto;
+   const i=Math.max(filtered.findIndex(p=>p.id===id),filtered.findIndex(p=>p.id===original));
+   if(i>=visible)append(Math.ceil((i+1)/12)*12);
+   show(id,false);
+  }
   else {
    if(dialog.open){clearMedia();dialog.close();ownHistory=false;}
    // Update after closing the dialog so the live region is not in an inert background.
