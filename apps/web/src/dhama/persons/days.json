@@ -34,5 +34,23 @@
     "ru": "«Шрила Прабхупада-лиламрита» · том 2 · глава 55"
    }
   }
+ },
+ "bhaktisiddhanta": {
+  "appearance": {
+   "event": "Srila Bhaktisiddhanta Sarasvati Thakura -- Appearance",
+   "tithi": null,
+   "source": {
+    "en": "Bhakti Vikāśa Swami · Śrī Bhaktisiddhānta Vaibhava · Volume 1 · page 1",
+    "ru": "Бхакти Викаша Свами · «Шри Бхактисиддханта Вайбхава» · том 1 · страница 1"
+   }
+  },
+  "disappearance": {
+   "event": "Srila Bhaktisiddhanta Sarasvati Thakura -- Disappearance",
+   "tithi": null,
+   "source": {
+    "en": "Śrīla Prabhupāda-līlāmṛta · Volume One · Chapter 4",
+    "ru": "«Шрила Прабхупада-лиламрита» · том 1 · глава 4"
+   }
+  }
  }
 }
