@@ -1,0 +1,28 @@
+
+══ /ru/jagannatha-das-babaji 390 · экранов 23.2 · находок 0 · 26 с
+
+══ /jagannatha-das-babaji 390 · экранов 23.3 · находок 0 · 25 с
+  окно place-puri: 93…664 из 664
+
+══ /ru/praudha-maya 390 · экранов 42.5 · находок 0 · 50 с
+  помеха: картинок без снимка 5 (/media/persona/praudha-maya/jananivasa-640.webp грузится, /media/persona/praudha-maya/devi-side-640.webp грузится, /media/persona/praudha-maya/shila-640.webp грузится, /media/persona/praudha-maya/devi-front-640.webp грузится, /media/persona/praudha-maya/madana-gopala-640.webp грузится); с сайта не пришло 0 ()
+  окно place-puri: 115…664 из 664
+
+══ /praudha-maya 390 · экранов 41.8 · находок 0 · 49 с
+  помеха: картинок без снимка 5 (/media/persona/praudha-maya/jananivasa-640.webp грузится, /media/persona/praudha-maya/devi-side-640.webp грузится, /media/persona/praudha-maya/shila-640.webp грузится, /media/persona/praudha-maya/devi-front-640.webp грузится, /media/persona/praudha-maya/madana-gopala-640.webp грузится); с сайта не пришло 0 ()
+  окно place-puri: 93…664 из 664
+  окно ed-tlc: 93…664 из 664
+
+══ /ru/ramananda-ray 390 · экранов 70.0 · находок 2 · 78 с
+  знак в начале строки: 1
+    b-pl-read > P ×1 | Увидев лес на берегу Годавари, / Господь подумал, что это Вриндаван / . Там он повстречал Рамананду Рая.
+  главных заголовков: 1
+    0 ×1 | Шрила Рамананда Рай. Махабхава Дхама
+  окно place-puri: 115…664 из 664
+  окно ed-tlc: 93…664 из 664
+
+══ /ramananda-ray 390 · экранов 67.4 · находок 2 · 74 с
+  знак в начале строки: 1
+    b-pl-read > P ×3 | In this way they both presented many / impediments, indirectly not granting / the Lord permission to go to Vṛn
+  главных заголовков: 1
+    0 ×1 | Śrīla Rāmānanda Rāya. Mahābhāva Dhāma
