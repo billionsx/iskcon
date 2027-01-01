@@ -9,7 +9,9 @@ import { HEADS } from "../dhama/persons/heads";
 import { at as addressOf, tongueOf, tonguesOf } from "../dhama/langs";
 import { textBooks, textMap } from "../library/seo";
 import { WORKS, worksAt } from "../library/acharya/works";
-import { libraryBooks } from "../library/server";
+import dates from "./lastmod.json";
+import { split } from "./langs";
+import { libraryBooks, placeAt } from "../library/server";
 import { isOpen } from "./policy";
 
 type Store = Parameters<typeof textMap>[1];
@@ -29,9 +31,27 @@ export const MAPS: Record<string, () => Twins[]> = {
 
 const xml = (body: string) => new Response(`<?xml version="1.0" encoding="UTF-8"?>\n${body}`, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
 const at = (p: string) => canonicalUrl(p === "/" ? "/" : p.split("/").map(encodeURIComponent).join("/"));
+const revisions = new Map(Object.entries(dates.revisions));
+const pages = new Map(Object.entries(dates.pages));
+
+/** Дата именно открытой версии. Неизвестный выпуск не наследует старую дату или часы сборки. */
+export function modified(path: string): string | undefined {
+  const { slug } = split(path);
+  const page = pages.get(slug);
+  if (page) return page;
+  const item = placeAt(path);
+  if (!item?.book) return;
+  const { lang, book, side } = item;
+  const edition = side.ready[lang][book.id];
+  return edition && revisions.get(`${lang}/${book.id}/${edition.rev}`);
+}
+function lastmod(p: string): string {
+  const day = modified(p);
+  return day ? `<lastmod>${day}</lastmod>` : "";
+}
 const entry = (x: Twins) => {
   const live = Object.entries(x).filter(([, p]) => isOpen(p)), links = live.length > 1 ? [...live, ["x-default", x.en && isOpen(x.en) ? x.en : live[0][1]]].map(([l, p]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${at(p)}"/>`).join("") : "";
-  return live.map(([, p]) => `<url><loc>${at(p)}</loc>${links}</url>`).join("\n");
+  return live.map(([, p]) => `<url><loc>${at(p)}</loc>${lastmod(p)}${links}</url>`).join("\n");
 };
 
 const ROBOTS = `# ${SITE_HOST}
