@@ -1,0 +1,15 @@
+  содержание a: {"H":664,"vv":664,"top":10,"bottom":654,"scroll":2797,"more":true,"last":3399,"pane":654,"links":56}
+  содержание b: {"H":664,"vv":664,"top":10,"bottom":654,"scroll":2797,"more":true,"last":2001,"pane":654,"links":56}
+  содержание c: {"H":664,"vv":664,"top":10,"bottom":654,"scroll":2797,"more":false,"last":602,"pane":654,"links":56}
+
+══ /ru/prabhupada-books/bhagavad-gita/2/13#purport 390 · экранов 4.3 · находок 0 · 15 с
+  содержание a: {"H":664,"vv":664,"top":10,"bottom":654,"scroll":2734,"more":true,"last":3336,"pane":654,"links":56}
+  содержание b: {"H":664,"vv":664,"top":10,"bottom":654,"scroll":2734,"more":true,"last":1969,"pane":654,"links":56}
+  содержание c: {"H":664,"vv":664,"top":10,"bottom":654,"scroll":2734,"more":false,"last":602,"pane":654,"links":56}
+
+══ /prabhupada-books/bhagavad-gita/2 390 · экранов 17.7 · находок 0 · 24 с
+  содержание a: {"H":664,"vv":664,"top":10,"bottom":654,"scroll":1929,"more":true,"last":2531,"pane":654,"links":43}
+  содержание b: {"H":664,"vv":664,"top":10,"bottom":654,"scroll":1929,"more":true,"last":1567,"pane":654,"links":43}
+  содержание c: {"H":664,"vv":664,"top":10,"bottom":654,"scroll":1929,"more":false,"last":602,"pane":654,"links":43}
+
+══ /ru/prabhupada-books/notes 390 · экранов 1.0 · находок 0 · 9 с
