@@ -33,7 +33,7 @@ def convert(data, store, edition="cc-ru"):
     for i, (pages, count) in enumerate(COUNTS, 1):
         key = f"cc.adi.{i}"
         d = by_id[key]
-        require(d.get("title_ru") and len(rows[key]) == pages, key)
+        d["title_ru"] = d.get("title_ru") or d.get("title"); require(d["title_ru"] and len(rows[key]) == pages, key)
         chapter = {"g":"adi", "id":f"adi.{i}", "n":str(i), "k":f"Глава {i}",
                    "t":d["title_ru"], "b":[], "v":[]}
         chapters.append(chapter)
