@@ -424,3 +424,20 @@
 .pl-lila-head h2 { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
 @media (max-width: 734px) { .pl-lilas h3 { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); } }
 @media (min-width: 735px) { .pl-lila-head h2 { font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); } }
+
+/* ════ седьмая сборка: числа в широких строках, ссылки на стих, имена и места, другие книги ════ */
+.pl-bento .num > div { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 18px; align-items: center; }
+.pl-bento .num b { grid-column: 1; grid-row: 1 / span 3; margin: 0; min-width: 2ch; }
+.pl-bento .num .pl-eye, .pl-bento .num .pl-note, .pl-bento .num .pl-ref { grid-column: 2; }
+.pl-bento .num .pl-eye { color: var(--ink); text-wrap: balance; }
+.pl-bento .num .pl-ref { margin-top: 6px; padding-top: 0; }
+.pl-ref a { color: inherit; text-decoration: underline; text-decoration-color: var(--ink-3); text-underline-offset: 3px; }
+.pl-ref a:hover { text-decoration-color: currentColor; }
+a.pl-nm { color: inherit; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.pl-verses li:target { outline: 2px solid var(--gold); outline-offset: 8px; border-radius: 8px; }
+.pl-verses li { scroll-margin-top: 180px; }
+.pl-shelf { max-width: 860px; margin: 32px auto 0; text-align: left; }
+.pl-shelf > li { padding: 24px 0; border-top: 1px solid var(--line); }
+.pl-shelf > li:last-child { border-bottom: 1px solid var(--line); }
+.pl-shelf h3 { font-family: var(--scripture); font-style: italic; font-weight: 400; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); color: var(--gold); text-wrap: balance; }
+.pl-shelf .pl-ref { margin-top: 10px; }

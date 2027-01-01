@@ -27,7 +27,7 @@
   /* в лестнице открыта одна ступень */
   document.querySelectorAll(".pl-ladder details").forEach((d) => d.addEventListener("toggle", () => { if (d.open) document.querySelectorAll(".pl-ladder details[open]").forEach((o) => { if (o !== d) o.open = false; }); }));
   /* чтение: ссылка на стихи главы раскрывает эту главу */
-  const openAt = (h) => { const d = h && h.startsWith("#read-") && document.getElementById(h.slice(1)); if (d) d.open = true; };
+  const openAt = (h) => { if (!h || !/^#(read|v)-/.test(h)) return; const e = document.getElementById(h.slice(1)), d = e && e.closest("details"); if (d) d.open = true; };
   document.querySelectorAll("a[data-open]").forEach((a) => a.addEventListener("click", () => openAt(a.getAttribute("href")))); openAt(location.hash);
   /* прокрутка ведёт сцены: у каждой своя доля пути от 0 до 1 */
   const sp = [...document.querySelectorAll("[data-sp]")], pins = calm ? [] : [...document.querySelectorAll("[data-pin]")];

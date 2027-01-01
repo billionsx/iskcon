@@ -69,14 +69,15 @@
     {
      "label": {
       "en": "Nights Gaurāṅga Mahāprabhu listened to him on the bank of the Godāvarī",
-      "ru": "Столько ночей Гауранга Махапрабху слушал его на берегу Годавари"
+      "ru": "Ночей Гауранга Махапрабху слушал его на берегу Годавари"
      },
      "value": {
       "en": "10",
       "ru": "10"
      },
      "cite": "m8_292",
-     "num": true
+     "num": true,
+     "wide": true
     },
     {
      "label": {
@@ -92,7 +93,8 @@
      "note": {
       "en": "He is one of the three; the half is the sister of Śikhi Māhiti.",
       "ru": "Он один из троих; половина — сестра Шикхи Махити."
-     }
+     },
+     "wide": true
     },
     {
      "label": {
@@ -1559,6 +1561,134 @@
     },
     "eldestCite": "m10_50"
    }
+  }
+ },
+ {
+  "id": "books",
+  "block": "pl-books",
+  "chapter": {
+   "en": "In other books",
+   "ru": "В других книгах"
+  },
+  "title": {
+   "en": "What other scriptures and ācāryas say",
+   "ru": "Что говорят другие писания и ачарьи"
+  },
+  "own": {
+   "tab": {
+    "en": "Other books",
+    "ru": "Другие книги"
+   },
+   "items": [
+    {
+     "book": {
+      "en": "Śrī Caitanya-bhāgavata",
+      "ru": "«Шри Чайтанья-бхагавата»"
+     },
+     "by": {
+      "en": "Śrīla Vṛndāvana dāsa Ṭhākura",
+      "ru": "Шрила Вриндаван дас Тхакур"
+     },
+     "ref": {
+      "en": "Antya-khaṇḍa · Chapter 5 · Text 202",
+      "ru": "Антья-кханда · глава 5 · текст 202"
+     },
+     "text": {
+      "en": "Gaurāṅga Mahāprabhu tells King Pratāparudra that He came to Jagannātha Purī because of three persons: the King, Śrīla Sārvabhauma Bhaṭṭācārya and Śrīla Rāmānanda Rāya.",
+      "ru": "Гауранга Махапрабху говорит царю Пратапарудре, что пришёл в Джаганнатха Пури ради троих: ради царя, Шрилы Сарвабхаумы Бхаттачарьи и Шрилы Рамананды Рая."
+     }
+    },
+    {
+     "book": {
+      "en": "Śrī Caitanya-bhāgavata",
+      "ru": "«Шри Чайтанья-бхагавата»"
+     },
+     "by": {
+      "en": "Commentary of Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+      "ru": "Комментарий Шрилы Бхактисиддханты Сарасвати Тхакура Прабхупады"
+     },
+     "ref": {
+      "en": "Ādi-khaṇḍa · Chapter 1 · Text 170 · commentary",
+      "ru": "Ади-кханда · глава 1 · текст 170 · комментарий"
+     },
+     "text": {
+      "en": "The verse lists the deliverance of Rāmānanda Rāya among the pastimes of the Antya-khaṇḍa. The commentary calls him the governor of Kaliṅga, the eldest of five brothers and the author of Jagannātha-vallabha-nāṭaka, and says that in all of South India no unalloyed devotee of Kṛṣṇa on the path of rāga was comparable with him.",
+      "ru": "Стих называет освобождение Рамананды Рая среди лил Антья-кханды. Комментарий называет его наместником Калинги, старшим из пяти братьев и автором «Джаганнатха-валлабха-натаки» и говорит, что во всей Южной Индии не было беспримесного преданного Кришны на пути раги, равного ему."
+     }
+    },
+    {
+     "book": {
+      "en": "Śrī Caitanya-bhāgavata",
+      "ru": "«Шри Чайтанья-бхагавата»"
+     },
+     "by": {
+      "en": "Śrīla Vṛndāvana dāsa Ṭhākura",
+      "ru": "Шрила Вриндаван дас Тхакур"
+     },
+     "ref": {
+      "en": "Antya-khaṇḍa · Chapter 8 · Texts 56–61",
+      "ru": "Антья-кханда · глава 8 · тексты 56–61"
+     },
+     "text": {
+      "en": "He is named among the devotees of Jagannātha Purī who go out with Gaurāṅga Mahāprabhu to greet the devotees arriving from Bengal.",
+      "ru": "Он назван среди преданных Джаганнатха Пури, которые вместе с Гаурангой Махапрабху выходят встречать преданных, пришедших из Бенгалии."
+     }
+    },
+    {
+     "book": {
+      "en": "Śrī Caitanya-maṅgala",
+      "ru": "«Шри Чайтанья-мангала»"
+     },
+     "by": {
+      "en": "Śrīla Locana dāsa Ṭhākura",
+      "ru": "Шрила Лочана дас Тхакур"
+     },
+     "ref": {
+      "en": "Sūtra-khaṇḍa · Song 2 · Text 29; Song 14 · Text 623",
+      "ru": "Сутра-кханда · песня 2 · текст 29; песня 14 · текст 623"
+     },
+     "text": {
+      "en": "In the opening prayers the author bows to Rāmānanda Rāya as the abode of love, and later names him among the associates who took birth on earth.",
+      "ru": "В начальных молитвах автор кланяется Рамананде Раю как обители любви, а дальше называет его среди спутников, родившихся на земле."
+     }
+    },
+    {
+     "book": {
+      "en": "Śrī Gaura-gaṇoddeśa-dīpikā",
+      "ru": "«Гаура-ганоддеша-дипика»"
+     },
+     "by": {
+      "en": "Śrīla Kavi-karṇapūra",
+      "ru": "Шрила Кави Карнапура"
+     },
+     "ref": {
+      "en": "Verses 120–124",
+      "ru": "Стихи 120–124"
+     },
+     "text": {
+      "en": "Here he is the two Arjunas together, the friend of Kṛṣṇa in Vraja and the Pāṇḍava, and also the gopī Arjunīyā; the verses add that some call him Lalitā.",
+      "ru": "Здесь он два Арджуны вместе, друг Кришны во Врадже и Пандава, а также гопи Арджуния; стихи добавляют, что некоторые называют его Лалитой."
+     }
+    },
+    {
+     "book": {
+      "en": "Śrīla Prabhupāda",
+      "ru": "Шрила Прабхупада"
+     },
+     "by": {
+      "en": "Morning walk",
+      "ru": "Утренняя прогулка"
+     },
+     "ref": {
+      "en": "March 9, 1974 · Māyāpur",
+      "ru": "9 марта 1974 года · Маяпур"
+     },
+     "text": {
+      "en": "Gaurāṅga Mahāprabhu, Himself in the renounced order, gave Rāmānanda Rāya a position even higher than that of Śrīla Rūpa Gosvāmī, though Rāmānanda Rāya was a householder, not a brāhmaṇa, and a wealthy governor.",
+      "ru": "Гауранга Махапрабху, Сам в отречении, дал Рамананде Раю положение даже выше, чем Шриле Рупе Госвами, хотя Рамананда Рай был домохозяином, не брахманом и богатым наместником."
+     }
+    }
+   ]
   }
  },
  {
