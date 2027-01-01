@@ -104,9 +104,9 @@ export default function NoteEditor({ id, onClose, onNavigate }: { id: string; on
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  function readAndSave(): void {
-    if (!ref.current || !note) return;
-    const html = sanitizeHtml(ref.current.innerHTML);
+  function readAndSave(el: HTMLElement | null = ref.current): void {
+    if (!el || !note) return;
+    const html = sanitizeHtml(el.innerHTML);
     if (html === savedHtml.current) return;
     savedHtml.current = html;
     const plain = htmlToPlain(html);
@@ -117,12 +117,14 @@ export default function NoteEditor({ id, onClose, onNavigate }: { id: string; on
 
   function scheduleSave(): void {
     if (saveTimer.current) clearTimeout(saveTimer.current);
-    saveTimer.current = setTimeout(readAndSave, 400);
+    saveTimer.current = setTimeout(() => readAndSave(), 400);
   }
 
   // финальное сохранение + удаление пустой заметки при закрытии
   useEffect(() => {
-    const flush = () => readAndSave();
+    // При «Назад» React снимает ref раньше, чем зовёт эту уборку: без своего указателя последние слова терялись, а новая заметка удалялась как пустая.
+    const el = ref.current;
+    const flush = () => readAndSave(el);
     const onVis = () => { if (document.visibilityState === "hidden") readAndSave(); };
     document.addEventListener("visibilitychange", onVis);
     window.addEventListener("pagehide", flush);
@@ -130,7 +132,7 @@ export default function NoteEditor({ id, onClose, onNavigate }: { id: string; on
       document.removeEventListener("visibilitychange", onVis);
       window.removeEventListener("pagehide", flush);
       if (saveTimer.current) clearTimeout(saveTimer.current);
-      readAndSave();
+      readAndSave(el);
       // пустую заметку удаляем (как Apple)
       const cur = note ? getNote(note.id) : null;
       if (cur && !cur.title.trim() && !cur.plain.trim() && !htmlToPlain(cur.body).trim()) deleteNote(cur.id);
@@ -276,7 +278,7 @@ export default function NoteEditor({ id, onClose, onNavigate }: { id: string; on
           suppressContentEditableWarning
           data-ph={tx("Запишите даршан, мысль из лекции, стих, что коснулся сердца…")}
           onInput={scheduleSave}
-          onBlur={readAndSave}
+          onBlur={() => readAndSave()}
           onPaste={onPaste}
           onClick={onDocClick}
           spellCheck
