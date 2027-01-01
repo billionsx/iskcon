@@ -1,0 +1,15 @@
+читалка ru 390: {"2.72 → дальше":"/ru/prabhupada-books/bhagavad-gita/3/1","заголовок":"ТЕКСТ 1\n","к главе":"/ru/prabhupada-books/bhagavad-gita/3","было":["2.17",20],"после обновления":["2.17",20],"поделиться вызвано":1,"в буфер":0,"фокус":"Ещё","окно пдф":1}
+читалка en 390: {"2.72 → дальше":"/prabhupada-books/bhagavad-gita/3/1","заголовок":"TEXT 1\n","к главе":"/prabhupada-books/bhagavad-gita/3","было":["2.19",104],"после обновления":["2.19",104],"поделиться вызвано":1,"в буфер":0,"фокус":"More","окно пдф":1}
+ученики ru 390: {"найдено":0,"ученики сорвалось":"TimeoutError: locator.click: Timeout 30000ms exceeded."}
+ученики en 390: {"найдено":0,"ученики сорвалось":"TimeoutError: locator.click: Timeout 30000ms exceeded."}
+центры 390: {"карточек":30,"адрес":"/iskcon/centers"}
+читалка ru 820: {"2.72 → дальше":"/ru/prabhupada-books/bhagavad-gita/3/1","заголовок":"ТЕКСТ 1\n","к главе":"/ru/prabhupada-books/bhagavad-gita/3","было":["2.26",57],"после обновления":["2.26",57],"поделиться вызвано":1,"в буфер":0,"фокус":"Ещё","окно пдф":0}
+читалка en 820: {"2.72 → дальше":"/prabhupada-books/bhagavad-gita/3/1","заголовок":"TEXT 1\n","к главе":"/prabhupada-books/bhagavad-gita/3","было":["2.28",56],"после обновления":["2.28",56],"поделиться вызвано":1,"в буфер":0,"фокус":"More","окно пдф":0}
+ученики ru 820: {"найдено":0,"ученики сорвалось":"TimeoutError: locator.click: Timeout 30000ms exceeded."}
+ученики en 820: {"найдено":0,"ученики сорвалось":"TimeoutError: locator.click: Timeout 30000ms exceeded."}
+центры 820: {"карточек":30,"адрес":"/iskcon/centers"}
+читалка en 1440: {"2.72 → дальше":"/prabhupada-books/bhagavad-gita/3/1","заголовок":"TEXT 1\n","к главе":"/prabhupada-books/bhagavad-gita/3","было":["2.28",52],"после обновления":["2.28",52],"поделиться вызвано":1,"в буфер":0,"фокус":"More","окно пдф":0}
+читалка ru 1440: {"2.72 → дальше":"/ru/prabhupada-books/bhagavad-gita/3/1","заголовок":"ТЕКСТ 1\n","к главе":"/ru/prabhupada-books/bhagavad-gita/3","было":["2.26",53],"после обновления":["2.26",53],"поделиться вызвано":1,"в буфер":0,"фокус":"Ещё","окно пдф":0}
+ученики en 1440: {"найдено":0,"ученики сорвалось":"TimeoutError: locator.click: Timeout 30000ms exceeded."}
+ученики ru 1440: {"найдено":0,"ученики сорвалось":"TimeoutError: locator.click: Timeout 30000ms exceeded."}
+центры 1440: {"карточек":30,"адрес":"/iskcon/centers"}
