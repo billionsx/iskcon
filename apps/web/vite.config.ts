@@ -122,6 +122,7 @@ export default defineConfig({
       // library.html — «Книги Шрилы Прабхупады» (src/library): отдельная точка входа, без остальных служб приложения
       input: { index: resolve(process.cwd(), "index.html"), library: resolve(process.cwd(), "library.html") },
       output: {
+        minifyInternalExports: false, // страница до скриптов зовёт wireMenu и wireFoot из menu.client по именам (src/seo/pre.ts)
         // React/ReactDOM/scheduler редко меняются → выносим в стабильный
         // долгокэшируемый чанк, чтобы деплой кода не инвалидировал их у клиента.
         manualChunks(id: string) {
