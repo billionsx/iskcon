@@ -73,7 +73,7 @@ function Gallery({ images }: { images: string[] }) {
   }, []);
 
   if (!shown.length) {
-    return <div style={{ height: 200, display: "grid", placeItems: "center", background: FILL2, color: L3 }}><Lotus /></div>;
+    return <div role="status" style={{ height: 200, display: "grid", placeContent: "center", justifyItems: "center", gap: 8, background: FILL2, color: L3, fontFamily: FT, fontSize: "var(--text-subhead)" }}><Lotus />Фото временно недоступны.</div>;
   }
   return (
     <div style={{ position: "relative", background: "color-mix(in srgb, var(--color-label) 6%, transparent)" }}>
@@ -136,6 +136,9 @@ function DarshanCard({ item }: { item: DarshanItem }) {
 /* ── лайтбокс для архивной карточки ── */
 function Lightbox({ item, onClose }: { item: DarshanItem; onClose: () => void }) {
   const link = srcHref(item);
+  const [dead, setDead] = useState<number[]>([]);
+  const [small, setSmall] = useState<number[]>([]);
+  const shown = item.images.map((_, i) => i).filter((i) => !dead.includes(i));
   return (
     <div role="dialog" aria-modal="true" onClick={onClose}
       style={{ position: "fixed", inset: 0, zIndex: 70, background: "rgba(0,0,0,0.92)", overflowY: "auto", animation: "darFade .2s var(--ease-ios)" }}>
@@ -144,9 +147,16 @@ function Lightbox({ item, onClose }: { item: DarshanItem; onClose: () => void })
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
       </button>
       <div onClick={(e) => e.stopPropagation()} style={{ maxWidth: 560, margin: "0 auto", padding: "64px 16px calc(40px + env(safe-area-inset-bottom,0px) + var(--player-extra, 0px))" }}>
-        {item.images.map((src, i) => (
-          <img key={i} src={px(src, 2560)} alt="Даршан" loading="lazy" style={{ width: "100%", height: "auto", display: "block", borderRadius: 14, marginBottom: 10 }} />
-        ))}
+        {shown.map((i) => {
+          const full = px(item.images[i], 2560);
+          const preview = px(item.images[i], 400);
+          const src = small.includes(i) ? preview : full;
+          return <img key={i + ":" + src} src={src} alt="Даршан" loading="lazy" onError={() => {
+            if (src !== preview) setSmall((v) => v.includes(i) ? v : [...v, i]);
+            else setDead((v) => v.includes(i) ? v : [...v, i]);
+          }} style={{ width: "100%", height: "auto", display: "block", borderRadius: 14, marginBottom: 10 }} />;
+        })}
+        {!shown.length && <p role="status" style={{ color: "#fff", textAlign: "center", padding: 24 }}>Фото временно недоступны.</p>}
         <div style={{ marginTop: 8, color: "#fff" }}>
           <div className="t-kicker2" style={{ fontFamily: FT, color: "rgba(255,255,255,0.6)" }}>{item.templeName}</div>
           {item.deities && <div style={{ marginTop: 5, fontFamily: FD, fontSize: "var(--text-title3)", fontWeight: 800, letterSpacing: "-0.02em", color: "#fff" }}>{item.deities}</div>}
@@ -163,12 +173,12 @@ function Lightbox({ item, onClose }: { item: DarshanItem; onClose: () => void })
 }
 
 function ArchiveThumb({ item, onOpen }: { item: DarshanItem; onOpen: () => void }) {
-  const [ok, setOk] = useState(true);
+  const [idx, setIdx] = useState(0);
   return (
     <button type="button" onClick={onOpen} aria-label={`Даршан · ${humanDate(item.date)}`}
       style={{ position: "relative", aspectRatio: "1 / 1", borderRadius: 14, overflow: "hidden", border: "none", padding: 0, cursor: "pointer", background: FILL2, WebkitTapHighlightColor: "transparent" }}>
-      {ok && item.images[0]
-        ? <img src={px(item.images[0], 400)} alt="" loading="lazy" onError={() => setOk(false)} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+      {item.images[idx]
+        ? <img key={idx} src={px(item.images[idx], 400)} alt="" loading="lazy" onError={() => setIdx((v) => v === idx ? v + 1 : v)} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
         : <span style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", color: L3 }}><Lotus /></span>}
       <span style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "16px 8px 6px", background: "linear-gradient(transparent, rgba(0,0,0,0.6))", color: "#fff", fontFamily: FT, fontSize: "var(--text-caption2)", fontWeight: 600, textAlign: "left" }}>
         {item.date.slice(8, 10)}.{item.date.slice(5, 7)} · {item.templeSlug === "mayapur" ? "Маяпур" : item.templeSlug === "vrindavan" ? "Вриндаван" : item.templeSlug}
