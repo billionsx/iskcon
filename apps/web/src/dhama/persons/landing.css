@@ -558,6 +558,10 @@ a.pl-ed-go { display: inline-flex; align-items: center; min-height: 44px; paddin
 .pl-ed { margin-top: var(--sp-para); border-top: 1px solid var(--line); }
 .pl-ed > div { display: grid; gap: 2px; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
 .pl-sheet .pl-note { margin-top: var(--sp-para); }
+/* окно личности: те же строки, что в окне об издании; под словами своя строка источника, последняя строка ведёт на страницы */
+.pl-person .pl-ed dd > p + p:not(.pl-ref) { margin-top: var(--sp-para); }
+.pl-person .pl-ed .pl-whos { margin-top: var(--sp-kicker); }
+.pl-whos li > a.pl-place { padding-block: 0; margin-block: 0; text-decoration: underline dotted; text-decoration-thickness: 1px; text-decoration-color: currentColor; text-underline-offset: 3px; }
 
 /* картина из книги: целиком, без обрезки и без движения */
 .pl-lilas .pl-lila-pic.pl-plate > div { aspect-ratio: auto; border-radius: 12px; max-width: 820px; }

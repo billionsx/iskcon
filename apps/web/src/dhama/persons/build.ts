@@ -7,7 +7,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { FILES } from "./blocks";
-import { placeSheets, sourceSheets, nameAll } from "./blocks/landing";
+import { placeSheets, personSheets, personPages, sourceSheets, nameAll } from "./blocks/landing";
 /** Знак препинания после ссылки или имени не уходит на новую строку один. */
 /* В заголовке и в шапке узкой карточки длинное имя с титулом переносится по словам: неразрывный пробел остаётся только после короткого слова (предлог, «дас»), иначе заголовок уходит за край экрана iPhone. */
 const heads = (html: string) => html.replace(/<h([1-4])\b[^>]*>[\s\S]*?<\/h\1>|<span class="pl-eye">(?:(?!<\/span>)[\s\S])*<\/span><b>(?:(?!<\/b>)[\s\S])*<\/b>/g, (h) => h.replace(/([A-Za-zА-Яа-яЁёĀ-ſḀ-ỿ]{5,}[»”,.:]?(?:<\/(?:a|span)>)?\u2060?)\u00a0/g, "$1 "));
@@ -115,7 +115,7 @@ function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js
 <body class="dhs" data-persona="${h.id}" data-sound="${esc(u("sound"))}" data-mute="${esc(u("mute"))}">
 ${globalBar(menu)}${localBar(menu)}
 <main id="top">
-${((body: string) => { const all = body + notes, sheets = (all.includes('data-place="place-') ? placeSheets(c) : "") + sourceSheets(c, all); return body + (sheets ? `\n<div class="b-pl-sheets">${sheets}</div>` : ""); })(heads(glue(nameAll(c, story.map((s) => `<section id="${s.id}" class="b-${s.block}"${extra(s)}>${two ? once(BLOCKS[s.block](c, s)) : BLOCKS[s.block](c, s)}</section>`).join("\n")))))}
+${((body: string) => { const all = body + notes, places = all.includes('data-place="place-') ? placeSheets(c) : "", people = personSheets(c, all + places), sheets = places + people + sourceSheets(c, all + people); return body + (sheets ? `\n<div class="b-pl-sheets">${sheets}</div>` : ""); })(heads(glue(nameAll(c, story.map((s) => `<section id="${s.id}" class="b-${s.block}"${extra(s)}>${two ? once(BLOCKS[s.block](c, s)) : BLOCKS[s.block](c, s)}</section>`).join("\n")))))}
 </main>
 <div class="end"><div class="end-go"><a class="pill" href="${home}">${t("toHome")}</a><button type="button" class="pill quiet share" data-done="${esc(u("copied"))}">${t("share")}</button></div></div>
 ${nextBar(menu)}${footBar(menu, notes)}
@@ -135,17 +135,21 @@ export function build(root: string, out: string | null, repo?: string): string[]
   const put = (f: string, s: string) => { const to = join(out, f); mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, s); return "/" + f; };
   /* мерка Apple и меню одни на весь сайт: ../standard.css и ../menu/ идут первыми */
   const named = (f: string[], ext: string) => { const s = (ext === "css" ? ["standard.css", "menu/menu.css"] : ["menu/menu.client.js"]).map((x) => readFileSync(join(root, "..", x), "utf8").replace(/^export /gm, "")).join("\n") + "\n" + f.map((x) => readFileSync(join(root, x), "utf8")).join("\n"); return put(`assets/persona-${createHash("sha256").update(s).digest("hex").slice(0, 10)}.${ext}`, s); };
-  const css = named(["persona.css", "works.css", "landing.css"], "css"), js = named(["persona.client.js", "persona.water.js", "landing.client.js"], "js"), made: string[] = [];
+  const css = named(["persona.css", "works.css", "landing.css"], "css"), js = named(["persona.client.js", "persona.water.js", "landing.client.js"], "js"), made: string[] = [], pages: [Persona, Lang, string][] = [];
   for (const p of ps) {
     /* свой вид страницы: blocks/<личность>.css грузится только на ней */
     const mine = join(root, "blocks", `${p.head.id}.css`), look = existsSync(mine) ? readFileSync(mine, "utf8") : "", own = look ? put(`assets/persona-${p.head.id}-${createHash("sha256").update(look).digest("hex").slice(0, 10)}.css`, look) : "";
     /* своё движение страницы: blocks/<личность>.client.js, и её данные: FILES в blocks/index.ts */
     const move = join(root, "blocks", `${p.head.id}.client.js`), run = existsSync(move) ? readFileSync(move, "utf8") : "", act = run ? put(`assets/persona-${p.head.id}-${createHash("sha256").update(run).digest("hex").slice(0, 10)}.js`, run) : "";
     for (const [f, x] of FILES[p.head.id]?.(root) ?? []) made.push(put(f, x));
-    for (const l of openOf(p.head)) made.push(put(`persona/${p.head.id}/${l}.html`, page(p, l, ui, css, js, own, act)));
+    for (const l of openOf(p.head)) pages.push([p, l, page(p, l, ui, css, js, own, act)]);
     // та же карточка для приложения
     made.push(put(`persona/${p.head.id}/data.json`, JSON.stringify({ version: 1, ...p.head, urls: Object.fromEntries(openOf(p.head).map((l) => [l, ORIGIN + pathOf(p.head, l)])), mediaBase: ORIGIN + mediaBase(p.head), story: p.story, sources: p.sources, notes: p.notes, media: Object.fromEntries(Object.entries(p.media).map(([k, m]) => [k, { ...m, files: m.kind === "image" ? widthsOf(m).map((x) => `${k}-${x}.webp`) : m.kind === "data" ? [`${k}.webp`] : m.kind === "video" ? [`${k}.mp4`, `${k}.webp`] : [`${k}.m4a`] }])), series: p.series })));
   }
+  /* окно личности, строка «На страницах»: страницы, в тексте которых названа личность (имя вне окон). Считается по готовым страницам, поэтому ставится вторым проходом. */
+  const said = new Map<string, Set<string>>();
+  for (const [p, l, html] of pages) said.set(`${p.head.id}/${l}`, new Set([...html.replace(/<dialog class="pl-sheet[\s\S]*?<\/dialog>/g, "").matchAll(/data-person="([^"]+)"/g)].map((m) => m[1])));
+  for (const [p, l, html] of pages) made.push(put(`persona/${p.head.id}/${l}.html`, l === "en" || l === "ru" ? personPages(html, l, p.head.slug, (id) => ps.filter((x) => said.get(`${x.head.id}/${l}`)?.has(id)).map((x) => ({ slug: x.head.slug, name: set(x.head.name[l], l) }))) : html));
   return made;
 }
 

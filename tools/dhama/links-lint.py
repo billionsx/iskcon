@@ -3,7 +3,8 @@
 
 Читает СОБРАННЫЕ русские и английские страницы всех личностей (apps/web/dist/persona/<id>/{ru,en}.html) и считает:
   a  имя личности из общего списка (apps/web/src/dhama/persons/names.json, те же выражения, что у сборки) стоит в тексте,
-     в строке автора цитаты, в подписи или в строке списка и не ведёт ни на лендинг, ни в окно личности;
+     в строке автора цитаты, в подписи или в строке списка и не ведёт ни на лендинг, ни в окно личности
+     (окно личности: запись со строками в people.json, имя несёт data-person и открывает dialog#person-<id>);
   b  строка источника (.pl-ref, footer.by, .bs-src, строки «Источники» в подвале) не ведёт ни к стиху или книге на сайте,
      ни в окно об издании;
   c  место из places.json названо в тексте или в строке «где» без кнопки окна места;
@@ -71,16 +72,17 @@ def goes(e):
         return False
     href, place = e.a.get("href") or "", e.a.get("data-place") or ""
     if place:
-        return not place.startswith("place-")
+        return not place.startswith(("place-", "person-"))   # окно места и окно личности не источник
     if "data-open" in e.a and href.startswith("#"):
         return True
     return bool(BOOKS.search(href.split("#")[0].split("?")[0]))
 
 
 class Page(HTMLParser):
-    def __init__(self, names_, places, lang, own):
+    def __init__(self, names_, places, lang, own, people=()):
         super().__init__(convert_charrefs=True)
         self.N, self.P, self.lang, self.own = names_, places, lang, own
+        self.W = set(people)                # личности с окном: запись со строками в people.json
         self.st, self.main, self.foot = [], 0, 0
         self.hits = []                      # (класс, блок, слова, пометка)
         self.side = Counter()               # внутри другой ссылки
@@ -112,7 +114,7 @@ class Page(HTMLParser):
             if e.tag == "a" and "pl-nm" in e.cls:
                 return "own", e.a.get("data-place") or e.a.get("href") or ""
             if e.a.get("data-person"):
-                return "own", e.a["data-person"]     # окно личности
+                return ("own" if e.a["data-person"] in self.W else "none"), e.a["data-person"]     # имя открывает окно личности (people.json)
             if e.tag in ("a", "button", "summary"):
                 s = "side"
             if e.tag == "span" and "pl-nm" in e.cls and e.a.get("data-to") and s == "text":
@@ -224,6 +226,8 @@ class Page(HTMLParser):
                 pg = pg if isinstance(pg, str) or pg is None else pg.get(self.lang)
                 if n["kind"] == "person" and pg == self.own:
                     continue
+                if n["kind"] == "person" and here == "окно person-" + n["id"]:
+                    continue                 # имя личности в её собственном окне: окно само себя не открывает
                 if st == "own":
                     continue
                 if st == "side":
@@ -294,6 +298,7 @@ def main(argv):
     dist = Path(argv[argv.index("--dist") + 1]) if "--dist" in argv else ROOT / "apps/web/dist"
     only = argv[argv.index("--page") + 1] if "--page" in argv else None
     N, P = names(), json.loads((SRC / "places.json").read_text("utf8"))
+    W = {k for k, v in json.loads((SRC / "people.json").read_text("utf8")).items() if v.get("rows")}
     ids = sorted(p.name for p in (SRC / "content").iterdir() if p.is_dir() and (not only or p.name == only))
     if not ids:
         print("нет такой личности"); return 2
@@ -305,7 +310,7 @@ def main(argv):
                 print(f"нет собранной страницы {f}: сначала cd apps/web && bun run build"); return 2
             html = f.read_text("utf8")
             m = re.search(r'<link rel="canonical" href="https?://[^/"]+(?:/(?:ru|hi|bn))?(/[^"]*)"', html)
-            pg = Page(N, P, lang, m.group(1) if m else "")
+            pg = Page(N, P, lang, m.group(1) if m else "", W)
             pg.feed(html); pg.close()
             while pg.st:
                 pg.shut(pg.st.pop())
