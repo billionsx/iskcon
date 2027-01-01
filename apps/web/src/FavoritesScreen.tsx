@@ -270,6 +270,11 @@ function Row({ it, first, last, onTap, reduce, notes }: { it: FavItem; first: bo
   const start = useRef(0);
   const REVEAL = 86;
   const THRESH = 132;
+  const rowRef = useRef<HTMLDivElement>(null);
+  const revealed = dx <= -REVEAL;
+  const closeAction = () => { setDx(0); rowRef.current?.focus(); };
+  const revealAction = () => { setDx(-REVEAL); };
+  const cancelSwipe = () => { drag.current = false; setDx(0); };
 
   const commit = () => { if (reduce) { removeFavorite(it.key); return; } setRemoving(true); window.setTimeout(() => removeFavorite(it.key), 240); };
   const onNote = (e: React.MouseEvent) => {
@@ -293,28 +298,22 @@ function Row({ it, first, last, onTap, reduce, notes }: { it: FavItem; first: bo
     if (-dx >= THRESH) commit();
     else setDx(-dx >= REVEAL * 0.55 ? -REVEAL : 0);
   };
-  const tap = () => { if (moved.current || dx !== 0) { setDx(0); return; } onTap(); };
+  const tap = () => { if (moved.current) { moved.current = false; return; } if (dx !== 0) { setDx(0); return; } onTap(); };
 
   const title = titleFor(it);
   const sref = srefFor(it);
 
   return (
-    <div style={{ position: "relative", maxHeight: removing ? 0 : 240, opacity: removing ? 0 : 1, overflow: "hidden",
+    <div style={{ position: "relative", background: dx < 0 ? RED : undefined, maxHeight: removing ? 0 : 240, opacity: removing ? 0 : 1, overflow: "hidden",
       transition: reduce ? "none" : "max-height .24s ease, opacity .2s ease" }}>
       {/* подложка действия */}
-      <button type="button" aria-label={tx("Убрать из избранного")} onClick={commit}
-        style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 7, paddingRight: 22,
-          background: RED, color: "#fff", border: "none", cursor: "pointer", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: 600 }}>
-        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden><path {...STROKE} stroke="#fff" d="M5 7h14M9.5 7V5.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V7M7 7l.8 12a1 1 0 0 0 1 .9h6.4a1 1 0 0 0 1-.9L18 7" /></svg>
-        {tx("Убрать")}
-      </button>
       {/* строка */}
-      <div role="button" tabIndex={0} onClick={tap}
-        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onTap(); } }}
-        onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
-        style={{ position: "relative", display: "flex", alignItems: "center", gap: 13, padding: "11px 14px", minHeight: 46,
+      <div ref={rowRef} role="button" tabIndex={0} onClick={tap} aria-expanded={revealed} aria-keyshortcuts="ArrowLeft Delete Escape"
+        onKeyDown={(e) => { if (e.target !== e.currentTarget) return; if (e.key === "ArrowLeft" || e.key === "Delete") { e.preventDefault(); revealAction(); } else if (e.key === "Escape" || e.key === "ArrowRight") { if (revealed) { e.preventDefault(); closeAction(); } } else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (revealed) closeAction(); else onTap(); } }}
+        onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={cancelSwipe}
+        style={{ position: "relative", zIndex: 1, outlineOffset: -3, display: "flex", alignItems: "center", gap: 13, padding: "11px 14px", minHeight: 46,
           background: "var(--color-bg-2)", cursor: "pointer", transform: `translateX(${dx}px)`,
-          transition: drag.current ? "none" : "transform .26s cubic-bezier(.22,.61,.36,1)", touchAction: "pan-y", WebkitTapHighlightColor: "transparent" }}>
+          transition: reduce || drag.current ? "none" : "transform .26s cubic-bezier(.22,.61,.36,1)", touchAction: "pan-y", WebkitTapHighlightColor: "transparent" }}>
         <Tile it={it} sref={sref} />
         <span style={{ minWidth: 0, flex: 1 }}>
           <span style={{ display: "block", fontFamily: "var(--font-display)", fontSize: "var(--text-body)", fontWeight: 600,
@@ -347,6 +346,13 @@ function Row({ it, first, last, onTap, reduce, notes }: { it: FavItem; first: bo
         <Chevron />
         {!last && <span aria-hidden style={{ position: "absolute", left: 73, right: 0, bottom: 0, height: 0.5, background: LINE }} />}
       </div>
+      <button type="button" aria-label={tx("Убрать из избранного")} tabIndex={revealed ? 0 : -1} aria-hidden={!revealed} disabled={!revealed}
+        onKeyDown={(e) => { if (e.key === "Escape" || e.key === "ArrowRight") { e.preventDefault(); closeAction(); } }} onClick={commit}
+        style={{ position: "absolute", zIndex: 0, top: 0, right: 0, bottom: 0, width: REVEAL, display: "flex", alignItems: "center", justifyContent: "center", gap: 4, padding: 3, visibility: dx === 0 ? "hidden" : "visible", outlineOffset: -3,
+          background: RED, color: "#fff", border: "none", cursor: "pointer", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: 600 }}>
+        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden><path {...STROKE} stroke="#fff" d="M5 7h14M9.5 7V5.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V7M7 7l.8 12a1 1 0 0 0 1 .9h6.4a1 1 0 0 0 1-.9L18 7" /></svg>
+        {tx("Убрать")}
+      </button>
     </div>
   );
 }
