@@ -34,6 +34,7 @@ import { resolveVerseRef } from "./bookVerseRef";
 // ЗКН-Н092: адрес книги/главы/стиха строит ОДИН модуль (см. bookPath.ts).
 // Ручная сборка пути здесь запрещена гейтом — она и была корнем «стих открывает книгу».
 import { bookPath, chapterPath, versePath, verseSeg as verseSegOf, isHierBook, pathReachesVerse, parseBookPath } from "./bookPath";
+import catalog from "./library/catalog.json";
 import { BOOK_MENU_ITEMS, BOOK_ABOUT, bookShareTitle, bookFullTitle, AUDIO_WORKS, BOOKS } from "./books";
 import { PDF_CACHE_REV } from "./pdfRev";
 import { api, apiFull } from "./api";
@@ -1756,6 +1757,8 @@ function ChapterPage({ chapter, chapters, hierOrder, hierWeights, divisionInfo, 
           {verses && verses.length === 0 && <div style={{ textAlign: "center", color: INK2, padding: "40px 0", fontSize: "var(--text-subhead)" }}>{tx("В этой главе пока нет стихов.")}</div>}
 
           {intro && <div className="rd-intro"><Blocks list={intro} /></div>}
+          <Attribution note={work === "sb" && /^sb\.[1-9]\d*\.[1-9]\d*$/.test(chapter.id) ? sbCommentaryNote(work, verses?.find((v) =>
+            v.ref?.startsWith(chapter.id.slice(3) + ".") && !!v.translation?.trim() && sbCommentaryNote(work, v.ref))?.ref) : undefined} />
           {verses && verses.length > 0 && (
             <ol style={{ margin: 0, padding: 0, listStyle: "none" }}>
               {verses.map((v, i) => {
@@ -1829,7 +1832,7 @@ function ChapterPage({ chapter, chapters, hierOrder, hierWeights, divisionInfo, 
       }} anchorRef={moreRef} />
       {printing && verses && (
         <div ref={printRef} aria-hidden style={{ position: "fixed", left: -10000, top: 0, width: 760 }}>
-          <ChapterPrint chapter={chapter} verses={whole ?? verses} intro={intro} />
+          <ChapterPrint chapter={chapter} verses={whole ?? verses} intro={intro} work={work} />
         </div>
       )}
     </div>
@@ -1851,6 +1854,18 @@ function LayerLabel({ children }: { children: ReactNode }) {
 }
 
 /* Метка «Комментарий» — в том же стиле, что и «Перевод» (LayerLabel). */
+// SB continuation is credited by the edition to the disciples, not inferred individuals.
+function sbCommentaryNote(work: string | undefined, ref: string | null | undefined): string | undefined {
+  if (work !== "sb" || !ref) return;
+  const m = /^([1-9]\d*)\.([1-9]\d*)\.([1-9]\d*)(?:[-–]([1-9]\d*))?$/.exec(ref);
+  if (!m || (m[4] && Number(m[4]) <= Number(m[3]))) return;
+  const canto = Number(m[1]), chapter = Number(m[2]);
+  if (!((canto === 10 && chapter >= 14 && chapter <= 90) || (canto === 11 && chapter <= 31) || (canto === 12 && chapter <= 13))) return;
+  return catalog.books.find((f) => f.id === "sb")?.note?.[LANG];
+}
+function Attribution({ note }: { note?: string }) {
+  return note ? <p data-commentary-attribution style={{ margin: "0 0 12px", fontSize: "var(--text-caption)", lineHeight: 1.5, color: INK2, breakAfter: "avoid" }}>{note}</p> : null;
+}
 function CommentaryLabel({ demo }: { demo?: boolean }) {
   return <LayerLabel>{tx("Комментарий")}{demo && <DemoBadge />}</LayerLabel>;
 }
@@ -1902,7 +1917,7 @@ function resolveVerse(v: ChapterVerse) {
   };
 }
 
-export function VerseBody({ v }: { v: ChapterVerse }) {
+export function VerseBody({ v, work }: { v: ChapterVerse; work?: string }) {
   const r = resolveVerse(v);
   const hasWW = r.tokens.length > 0 || !!v.words;
   const hasCommentary = !!r.purport || !!v.blocks?.length;
@@ -1936,6 +1951,7 @@ export function VerseBody({ v }: { v: ChapterVerse }) {
         </section>
       )}
       {v.extra && <section style={{ marginBottom: 30 }}><Blocks list={v.extra} /></section>}
+      <Attribution note={(v.translation || v.purport || v.blocks?.length) ? sbCommentaryNote(work, v.ref) : undefined} />
       <section data-pdf-block data-empty={r.translation ? undefined : ""} style={{ marginBottom: hasCommentary ? 30 : 0 }}>
         <LayerLabel>{tx("Перевод")}</LayerLabel>
         {r.translation ? (
@@ -1960,7 +1976,10 @@ export function VerseBody({ v }: { v: ChapterVerse }) {
   );
 }
 
-export function ChapterPrint({ chapter, verses, newPage, intro }: { chapter: ChapterRow; verses: ChapterVerse[]; newPage?: boolean; intro?: Block[] | null }) {
+export function ChapterPrint({ chapter, verses, newPage, intro, work }: { chapter: ChapterRow; verses: ChapterVerse[]; newPage?: boolean; intro?: Block[] | null; work?: string }) {
+  // Chapter context must agree with the verse reference; never attribute an ambiguous or unrelated chapter.
+  const creditRef = work === "sb" && /^sb\.[1-9]\d*\.[1-9]\d*$/.test(chapter.id) ? verses.find((v) =>
+    v.ref?.startsWith(chapter.id.slice(3) + ".") && (v.translation || v.purport || v.blocks?.length) && sbCommentaryNote(work, v.ref))?.ref : undefined;
   return (
     <div style={newPage ? { breakBefore: "page" } : undefined}>
       <div data-pdf-block style={{ textAlign: "center", margin: "0 0 8px" }}>
@@ -1969,6 +1988,7 @@ export function ChapterPrint({ chapter, verses, newPage, intro }: { chapter: Cha
         <div style={{ marginTop: 8, fontSize: "var(--text-footnote)", color: INK2 }}>{verses.length} {plural(verses.length, "стих", "стиха", "стихов")}</div>
         <Ornament />
       </div>
+      <Attribution note={sbCommentaryNote(work, creditRef)} />
       {!!intro?.length && <div style={{ marginBottom: 34, color: INK }}><Blocks list={intro} /></div>}
       {verses.length === 0
         ? <p style={{ textAlign: "center", color: INK2, fontSize: "var(--text-subhead)" }}>{tx("Стихи этой главы готовятся.")}</p>
@@ -2006,7 +2026,7 @@ export function BookPrint({ book, chapters, versesByCh }: { book: BookData; chap
       </div>
       {/* chapters with all verses, each from a new page */}
       {chapters.map((c) => (
-        <ChapterPrint key={c.id} chapter={c} verses={versesByCh[c.number] ?? []} newPage />
+        <ChapterPrint key={c.id} chapter={c} verses={versesByCh[c.number] ?? []} newPage work={book.work} />
       ))}
     </div>
   );
@@ -2048,7 +2068,7 @@ export function LilaPrint({ book, lilaLabel, range, chapters, versesByCh, bare }
       )}
       {/* chapters with all verses, each from a new page */}
       {chapters.map((c, i) => (
-        <ChapterPrint key={c.id} chapter={c} verses={versesByCh[c.id] ?? []} newPage={!(bare && i === 0)} />
+        <ChapterPrint key={c.id} chapter={c} verses={versesByCh[c.id] ?? []} newPage={!(bare && i === 0)} work={book.work} />
       ))}
     </div>
   );
@@ -2574,6 +2594,7 @@ function VerseReader({ refStr, bookTitle, work = "bg", chapters, hierOrder, hier
               )}
 
               {data.extra && <section style={{ marginBottom: 30 }}><Blocks list={data.extra} /></section>}
+              <Attribution note={(data.translation || data.purport || data.blocks?.length) ? sbCommentaryNote(work, data.ref) : undefined} />
               <section data-empty={evTranslation ? undefined : ""} style={{ marginBottom: hasCommentary ? 30 : 8 }}>
                 <LayerLabel>{tx("Перевод")}{translationIsDemo && <DemoBadge />}</LayerLabel>
                 {evTranslation ? (
