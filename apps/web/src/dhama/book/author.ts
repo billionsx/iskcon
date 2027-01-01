@@ -13,17 +13,17 @@ function authorWords(text: string, l: Lang): string {
   if (l !== "ru" && l !== "en") return esc(text);
   const tokens = text.match(/\S+|\s+/gu) ?? [];
   const small = (s: string) => l === "ru" && /^[«“(\[]*(?:[А-Яа-яЁё]|на|по|из|от|до|за|не|для|при|над|под|без|Е\.[СМ]\.)$/iu.test(s);
-  const hyphenated = (s: string) => /[\p{L}\p{M}\d][-\u2011][\p{L}\p{M}\d]/u.test(s) && s.length <= 22;
+  const hyphenated = (s: string) => /[\p{L}\p{M}\d][-\u2011][\p{L}\p{M}\d]/u.test(s) && s.length <= 16;
   const keep = (s: string) => `<span class="dasa-word-unit">${esc(s)}</span>`;
   let out = "";
   for (let i = 0; i < tokens.length; i++) {
     const first = tokens[i];
     if (small(first) && i + 2 < tokens.length && /^ +$/.test(tokens[i + 1])) {
       let j = i + 2, group = first + tokens[i + 1] + tokens[j];
-      while (small(tokens[j]) && j + 2 < tokens.length && /^ +$/.test(tokens[j + 1]) && group.length + tokens[j + 2].length + 1 <= 22) {
+      while (small(tokens[j]) && j + 2 < tokens.length && /^ +$/.test(tokens[j + 1]) && group.length + tokens[j + 2].length + 1 <= 16) {
         group += tokens[j + 1] + tokens[j + 2]; j += 2;
       }
-      if (group.length <= 22) { out += keep(group); i = j; continue; }
+      if (group.length <= 16) { out += keep(group); i = j; continue; }
     }
     out += hyphenated(first) ? keep(first) : esc(first);
   }
@@ -74,7 +74,7 @@ export function authorPage(l: Lang, css: string, js: string) {
 <nav aria-label="${name}">${places.map(p=>`<a class="t-card" href="${p.href}">${esc(p.label)}</a>`).join("")}</nav></header>
 <section>${heading(0)}<ol class="years">${years}</ol>${link(history, txt(data.more))}</section>
 <section>${heading(1)}<ul class="notes">${notes}</ul>${link(channel,txt(data.channel))}</section>
-<section>${heading(2)}<ul class="shelf">${books}<li id="book-2016"><time class="t-card">2016</time><h3 class="t-title2">${link(at(l,"s-class"),sClassLabel(l))}</h3></li></ul></section>
+<section>${heading(2)}<ul class="shelf">${books}<li id="book-2016"><time class="t-card">2016</time><h3 class="t-title2">${link(at(l,"s-class"),l === "ru" ? `<span>${authorWords(sClassLabel(l), l)}</span>` : sClassLabel(l))}</h3></li></ul></section>
 <section>${heading(3)}<ul class="company">${people}</ul></section>
 </main>${nextBar(menu)}${footBar(menu)}<script src="${js}" defer></script></body></html>`;
 }
