@@ -8,6 +8,7 @@ import { HubEmpty, HubHeader, HubSearch } from "../ui/HubHeader";
 import { shelf } from "./shell";
 import { beginSearch, marks, open, words, type Found, type Hit, type SearchCursor } from "./search";
 import { useSearchReturn } from "./searchReturn";
+import { parseBgReference, resolveLibraryBgReference, type ReferenceResult } from "./referenceSearch";
 
 const KEEP = "mdb:search";
 const places = (n: number) => `${n} ${LANG === "en" ? txPlural(n, "место") : plural(n, "место", "места", "мест")}`;
@@ -39,7 +40,7 @@ function Book({ work, hits, complete, q, n, more, onOpen }: { work: string; hits
 }
 
 type BookResult = { work: string; hits: Hit[]; complete: boolean };
-type Results = { q: string[]; books: BookResult[]; busy: boolean; failed: boolean };
+type Results = { q: string[]; books: BookResult[]; busy: boolean; failed: boolean; reference?: ReferenceResult };
 type Task = { work: string; cursor?: SearchCursor; result: BookResult; failed: boolean };
 
 export default function LibSearch({ onOpen }: { onOpen: (p: string, block: number | null) => void }) {
@@ -64,6 +65,25 @@ export default function LibSearch({ onOpen }: { onOpen: (p: string, block: numbe
     const ws = words(q), ac = new AbortController();
     controller.current = ac;
     retry.current = null;
+    const citation = parseBgReference(q);
+    if (citation) {
+      let running = false;
+      const run = async () => {
+        if (running || ac.signal.aborted) return;
+        running = true;
+        setGot({ q: ws, books: [], busy: true, failed: false });
+        try {
+          const reference = await resolveLibraryBgReference(citation, ac.signal);
+          if (!ac.signal.aborted) setGot({ q: ws, books: [], busy: false, failed: false, reference });
+        } catch {
+          if (!ac.signal.aborted) setGot({ q: ws, books: [], busy: false, failed: true });
+        } finally { running = false; }
+      };
+      retry.current = () => { live.current?.focus({ preventScroll: true }); void run(); };
+      setGot({ q: ws, books: [], busy: true, failed: false });
+      const timer = window.setTimeout(() => void run(), 260);
+      return () => { ac.abort(); window.clearTimeout(timer); };
+    }
     if (!ws.length) { setGot(null); return () => ac.abort(); }
     const tasks: Task[] = shelf().flatMap(g => g.works).map(work => ({ work, result: { work, hits: [], complete: false }, failed: false }));
     const shown: string[] = [];
@@ -122,8 +142,16 @@ export default function LibSearch({ onOpen }: { onOpen: (p: string, block: numbe
 
       {got && <p ref={live} tabIndex={-1} role="status" className="lib-none">{got?.busy ? tx("Поиск продолжается…") : got?.failed ? tx("Не все результаты загружены.") : got ? tx("Поиск завершён") : ""}</p>}
       {got?.failed && !got.busy && <button type="button" className="lib-hit lib-hit-more" onClick={() => retry.current?.()}>{tx("Повторить поиск")}</button>}
-      {got && !got.busy && !got.failed && !got.books.length && <HubEmpty query={q.trim()} />}
-      <div ref={results}>{got?.books.map(b => <Book key={b.work + got.q.join(" ")} work={b.work} hits={b.hits} complete={b.complete} q={got.q} n={memory.count(b.work)} more={() => memory.more(b.work)} onOpen={openHit} />)}</div>
+      {got && !got.busy && !got.failed && !got.books.length && got.reference?.kind !== "found" && (got.reference?.kind === "unavailable" ? <p className="lib-none">{tx("Текст на этой полке или на выбранном языке недоступен.")}</p> : <HubEmpty query={q.trim()} />)}
+      <div ref={results}>{got?.reference?.kind === "found" && (() => {
+        const match = got.reference;
+        return <section className="lib-hits">
+          <h2>{bookFullTitle(BOOKS[match.hit.work])}<small>{places(1)}</small></h2>
+          <div className="lib-card"><button type="button" className="lib-hit" data-search-work={match.hit.work} data-search-unit={match.hit.unit} data-search-settled="true" onClick={() => openHit(match.href, null, match.hit)}>
+            <b>{match.label}</b><span>{match.text}</span>
+          </button></div>
+        </section>;
+      })()}{got?.books.map(b => <Book key={b.work + got.q.join(" ")} work={b.work} hits={b.hits} complete={b.complete} q={got.q} n={memory.count(b.work)} more={() => memory.more(b.work)} onOpen={openHit} />)}</div>
     </div>
   );
 }
