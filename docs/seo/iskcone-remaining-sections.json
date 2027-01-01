@@ -1,0 +1,2395 @@
+{
+  "main": "a557dc7387debca666900b81086a2965a52c1205",
+  "method": "Only local prior metadata and GitHub files; no external requests, no media or text copies. Routes from code are related evidence, not claims of current live HTTP or redirects.",
+  "works_counts_by_code": {
+    "bvt": 669,
+    "bst": 317,
+    "gkdb": 1,
+    "jdb": 3
+  },
+  "prabhupada_ready_counts": {
+    "en": 22,
+    "ru": 12
+  },
+  "groups": {
+    "old-iskcon-home": 4,
+    "dhama-presentation": 3,
+    "deities-avatars": 8,
+    "catalog-index": 2,
+    "devotional-text": 27,
+    "other-independent": 5,
+    "rupa-stavamala": 11,
+    "raghunatha-works": 32,
+    "siksamrita": 3,
+    "centres": 2,
+    "prabhupada-separate-text": 2
+  },
+  "rows": [
+    {
+      "url": "https://iskcone.com/",
+      "source_language": "ru",
+      "old_tilda_id": "48888237",
+      "source_status_prior": "200",
+      "archive_body_bytes": 360698,
+      "source_pagewide_media_refs": {
+        "image_references": 120,
+        "video_references": 1,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "presentation",
+          "id": "movement",
+          "route": "/ru/movement",
+          "role": "related but different scope"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "old-iskcon-home",
+      "needs_ru": "Прежняя главная о всемирном ИСККОН, текущая главная о Дхаме; /movement — подношение преданных ИСККОН, не полный прежний портал. Сохранить отдельный тематический охват и медиа."
+    },
+    {
+      "url": "https://iskcone.com/en",
+      "source_language": "en",
+      "old_tilda_id": "48556653",
+      "source_status_prior": "200",
+      "archive_body_bytes": 323261,
+      "source_pagewide_media_refs": {
+        "image_references": 119,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "presentation",
+          "id": "movement",
+          "route": "/movement",
+          "role": "related but different scope"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "old-iskcon-home",
+      "needs_ru": "Прежняя главная о всемирном ИСККОН, текущая главная о Дхаме; /movement — подношение преданных ИСККОН, не полный прежний портал. Сохранить отдельный тематический охват и медиа."
+    },
+    {
+      "url": "https://iskcone.com/vi",
+      "source_language": "vi",
+      "old_tilda_id": "105596946",
+      "source_status_prior": "200",
+      "archive_body_bytes": 327716,
+      "source_pagewide_media_refs": {
+        "image_references": 112,
+        "video_references": 1,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "presentation",
+          "id": "movement",
+          "route": "/movement",
+          "role": "related but different scope"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "old-iskcon-home",
+      "needs_ru": "Прежняя главная о всемирном ИСККОН, текущая главная о Дхаме; /movement — подношение преданных ИСККОН, не полный прежний портал. Сохранить отдельный тематический охват и медиа. Исходный язык vi вне действующей очереди RU/EN, не заменять иным языком."
+    },
+    {
+      "url": "https://iskcone.com/km",
+      "source_language": "km",
+      "old_tilda_id": "105847626",
+      "source_status_prior": "200",
+      "archive_body_bytes": 359405,
+      "source_pagewide_media_refs": {
+        "image_references": 111,
+        "video_references": 1,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "presentation",
+          "id": "movement",
+          "route": "/movement",
+          "role": "related but different scope"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "old-iskcon-home",
+      "needs_ru": "Прежняя главная о всемирном ИСККОН, текущая главная о Дхаме; /movement — подношение преданных ИСККОН, не полный прежний портал. Сохранить отдельный тематический охват и медиа. Исходный язык km вне действующей очереди RU/EN, не заменять иным языком."
+    },
+    {
+      "url": "https://iskcone.com/ru/lila",
+      "source_language": "ru",
+      "old_tilda_id": "49138229",
+      "source_status_prior": "200",
+      "archive_body_bytes": 74136,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "presentation",
+          "id": "companions",
+          "route": "/ru/companions",
+          "role": "existing candidate checked in earlier report"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "dhama-presentation",
+      "needs_ru": "Кандидат уже установлен в предыдущем проходе; локальный код подтверждает назначение. Не доказаны полное содержание и старые медиа; сохранить отдельную поэлементную приёмку, не считать 301 разрешённым."
+    },
+    {
+      "url": "https://iskcone.com/ru/krishna",
+      "source_language": "ru",
+      "old_tilda_id": "48956255",
+      "source_status_prior": "200",
+      "archive_body_bytes": 142204,
+      "source_pagewide_media_refs": {
+        "image_references": 59,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "app_registry",
+          "id": "krishna",
+          "route": "/krishna",
+          "role": "entity route helper, not standalone public landing"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "deities-avatars",
+      "needs_ru": "Идентичность в реестре сущностей есть; маршрут генератора приложения не доказывает полноценную страницу презентации на исходном языке. Нужна поэлементная сверка текста, иллюстраций, источников, RU/EN и прав."
+    },
+    {
+      "url": "https://iskcone.com/ru/radharani",
+      "source_language": "ru",
+      "old_tilda_id": "48956281",
+      "source_status_prior": "200",
+      "archive_body_bytes": 154167,
+      "source_pagewide_media_refs": {
+        "image_references": 53,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "app_registry",
+          "id": "radharani",
+          "route": "/radharani",
+          "role": "entity route helper, not standalone public landing"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "deities-avatars",
+      "needs_ru": "Идентичность в реестре сущностей есть; маршрут генератора приложения не доказывает полноценную страницу презентации на исходном языке. Нужна поэлементная сверка текста, иллюстраций, источников, RU/EN и прав."
+    },
+    {
+      "url": "https://iskcone.com/krishna",
+      "source_language": "en",
+      "old_tilda_id": "48959741",
+      "source_status_prior": "200",
+      "archive_body_bytes": 119883,
+      "source_pagewide_media_refs": {
+        "image_references": 58,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "app_registry",
+          "id": "krishna",
+          "route": "/krishna",
+          "role": "entity route helper, not standalone public landing"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "deities-avatars",
+      "needs_ru": "Идентичность в реестре сущностей есть; маршрут генератора приложения не доказывает полноценную страницу презентации на исходном языке. Нужна поэлементная сверка текста, иллюстраций, источников, RU/EN и прав."
+    },
+    {
+      "url": "https://iskcone.com/radharani",
+      "source_language": "en",
+      "old_tilda_id": "48959837",
+      "source_status_prior": "200",
+      "archive_body_bytes": 130931,
+      "source_pagewide_media_refs": {
+        "image_references": 52,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "app_registry",
+          "id": "radharani",
+          "route": "/radharani",
+          "role": "entity route helper, not standalone public landing"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "deities-avatars",
+      "needs_ru": "Идентичность в реестре сущностей есть; маршрут генератора приложения не доказывает полноценную страницу презентации на исходном языке. Нужна поэлементная сверка текста, иллюстраций, источников, RU/EN и прав."
+    },
+    {
+      "url": "https://iskcone.com/ru/bhajans",
+      "source_language": "ru",
+      "old_tilda_id": "49092937",
+      "source_status_prior": "200",
+      "archive_body_bytes": 71760,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "app_route",
+          "id": "bhajans",
+          "route": "/bhajans",
+          "role": "app catalogue, not localized presentation index"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "catalog-index",
+      "needs_ru": "Старый указатель молитв и приложение /bhajans имеют разные типы и неизвестную полноту. Нужен полный список исходных ссылок, сверка каждой молитвы и собственная локализованная полка; 21 старый бхаджан проверен отдельно."
+    },
+    {
+      "url": "https://iskcone.com/ru/sri-narasimha-pranama",
+      "source_language": "ru",
+      "old_tilda_id": "49202837",
+      "source_status_prior": "200",
+      "archive_body_bytes": 46133,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "devotional-text",
+      "needs_ru": "Самостоятельная молитва, мантра или инструкция. Открытый равнозначный адрес в текущем публичном каталоге не установлен; нужны исходный текст целиком, атрибуция, соответствующая редакция, RU/EN, ссылки на источники и права. Не направлять на общий раздел, бхаджан по схожему названию или страницу личности."
+    },
+    {
+      "url": "https://iskcone.com/ru/srila-prabhupada-pranama-mantra",
+      "source_language": "ru",
+      "old_tilda_id": "49203471",
+      "source_status_prior": "200",
+      "archive_body_bytes": 43683,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "devotional-text",
+      "needs_ru": "Самостоятельная молитва, мантра или инструкция. Открытый равнозначный адрес в текущем публичном каталоге не установлен; нужны исходный текст целиком, атрибуция, соответствующая редакция, RU/EN, ссылки на источники и права. Не направлять на общий раздел, бхаджан по схожему названию или страницу личности."
+    },
+    {
+      "url": "https://iskcone.com/ru/pancha-tattva-maha-mantra",
+      "source_language": "ru",
+      "old_tilda_id": "49203771",
+      "source_status_prior": "200",
+      "archive_body_bytes": 42450,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "devotional-text",
+      "needs_ru": "Самостоятельная молитва, мантра или инструкция. Открытый равнозначный адрес в текущем публичном каталоге не установлен; нужны исходный текст целиком, атрибуция, соответствующая редакция, RU/EN, ссылки на источники и права. Не направлять на общий раздел, бхаджан по схожему названию или страницу личности."
+    },
+    {
+      "url": "https://iskcone.com/ru/maha-mantra",
+      "source_language": "ru",
+      "old_tilda_id": "49204255",
+      "source_status_prior": "200",
+      "archive_body_bytes": 50491,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "devotional-text",
+      "needs_ru": "Самостоятельная молитва, мантра или инструкция. Открытый равнозначный адрес в текущем публичном каталоге не установлен; нужны исходный текст целиком, атрибуция, соответствующая редакция, RU/EN, ссылки на источники и права. Не направлять на общий раздел, бхаджан по схожему названию или страницу личности."
+    },
+    {
+      "url": "https://iskcone.com/ru/jaya-radha-madhava",
+      "source_language": "ru",
+      "old_tilda_id": "49205173",
+      "source_status_prior": "200",
+      "archive_body_bytes": 42444,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "devotional-text",
+      "needs_ru": "Самостоятельная молитва, мантра или инструкция. Открытый равнозначный адрес в текущем публичном каталоге не установлен; нужны исходный текст целиком, атрибуция, соответствующая редакция, RU/EN, ссылки на источники и права. Не направлять на общий раздел, бхаджан по схожему названию или страницу личности."
+    },
+    {
+      "url": "https://iskcone.com/ru/sri-gauranga-pranama-mantra",
+      "source_language": "ru",
+      "old_tilda_id": "49229307",
+      "source_status_prior": "200",
+      "archive_body_bytes": 42369,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "devotional-text",
+      "needs_ru": "Самостоятельная молитва, мантра или инструкция. Открытый равнозначный адрес в текущем публичном каталоге не установлен; нужны исходный текст целиком, атрибуция, соответствующая редакция, RU/EN, ссылки на источники и права. Не направлять на общий раздел, бхаджан по схожему названию или страницу личности."
+    },
+    {
+      "url": "https://iskcone.com/ru/prasada-mantra",
+      "source_language": "ru",
+      "old_tilda_id": "49229555",
+      "source_status_prior": "200",
+      "archive_body_bytes": 70259,
+      "source_pagewide_media_refs": {
+        "image_references": 15,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "devotional-text",
+      "needs_ru": "Самостоятельная молитва, мантра или инструкция. Открытый равнозначный адрес в текущем публичном каталоге не установлен; нужны исходный текст целиком, атрибуция, соответствующая редакция, RU/EN, ссылки на источники и права. Не направлять на общий раздел, бхаджан по схожему названию или страницу личности."
+    },
+    {
+      "url": "https://iskcone.com/ru/sri-krishna-pranama-mantra",
+      "source_language": "ru",
+      "old_tilda_id": "49229797",
+      "source_status_prior": "200",
+      "archive_body_bytes": 42370,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "devotional-text",
+      "needs_ru": "Самостоятельная молитва, мантра или инструкция. Открытый равнозначный адрес в текущем публичном каталоге не установлен; нужны исходный текст целиком, атрибуция, соответствующая редакция, RU/EN, ссылки на источники и права. Не направлять на общий раздел, бхаджан по схожему названию или страницу личности."
+    },
+    {
+      "url": "https://iskcone.com/ru/prema-dhavani",
+      "source_language": "ru",
+      "old_tilda_id": "49510735",
+      "source_status_prior": "200",
+      "archive_body_bytes": 57445,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "devotional-text",
+      "needs_ru": "Самостоятельная молитва, мантра или инструкция. Открытый равнозначный адрес в текущем публичном каталоге не установлен; нужны исходный текст целиком, атрибуция, соответствующая редакция, RU/EN, ссылки на источники и права. Не направлять на общий раздел, бхаджан по схожему названию или страницу личности."
+    },
+    {
+      "url": "https://iskcone.com/ru/sri-sri-siksastaka",
+      "source_language": "ru",
+      "old_tilda_id": "49514071",
+      "source_status_prior": "200",
+      "archive_body_bytes": 56566,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "id": "gitavali-61",
+          "author_code": "bvt",
+          "open": true,
+          "path_code": "/acharya-books/works/gitavali-61",
+          "original_language": [
+            "bn"
+          ]
+        },
+        {
+          "id": "gitavali-62",
+          "author_code": "bvt",
+          "open": true,
+          "path_code": "/acharya-books/works/gitavali-62",
+          "original_language": [
+            "bn"
+          ]
+        },
+        {
+          "id": "gitavali-63",
+          "author_code": "bvt",
+          "open": true,
+          "path_code": "/acharya-books/works/gitavali-63",
+          "original_language": [
+            "bn"
+          ]
+        },
+        {
+          "id": "gitavali-64",
+          "author_code": "bvt",
+          "open": true,
+          "path_code": "/acharya-books/works/gitavali-64",
+          "original_language": [
+            "bn"
+          ]
+        },
+        {
+          "id": "gitavali-65",
+          "author_code": "bvt",
+          "open": true,
+          "path_code": "/acharya-books/works/gitavali-65",
+          "original_language": [
+            "bn"
+          ]
+        },
+        {
+          "id": "gitavali-66",
+          "author_code": "bvt",
+          "open": true,
+          "path_code": "/acharya-books/works/gitavali-66",
+          "original_language": [
+            "bn"
+          ]
+        },
+        {
+          "id": "gitavali-67",
+          "author_code": "bvt",
+          "open": true,
+          "path_code": "/acharya-books/works/gitavali-67",
+          "original_language": [
+            "bn"
+          ]
+        },
+        {
+          "id": "gitavali-68",
+          "author_code": "bvt",
+          "open": true,
+          "path_code": "/acharya-books/works/gitavali-68",
+          "original_language": [
+            "bn"
+          ]
+        },
+        {
+          "kind": "app_registry",
+          "id": "shikshashtaka",
+          "route": "/shikshashtaka",
+          "role": "author-of chaitanya; app card only"
+        },
+        {
+          "kind": "scripture_reference",
+          "id": "cc-antya-20",
+          "route": null,
+          "role": "source reference only; CC ready EN has only one part, RU closed"
+        },
+        {
+          "kind": "local_app_payload",
+          "slug": "/ru/bhajans/shri-chaytanya-mahaprabhu/shri-siksastaka",
+          "author_slug": "shri-chaytanya-mahaprabhu",
+          "verse_count": 8
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "devotional-text",
+      "needs_ru": "8 открытых работ Бхактивиноды в Gitavali — отдельные переработки восьми стихов, не исходная молитва Гауранги Махапрабху. ЧЧ Антья 20 — источник, но сейчас не готова: CC EN одна часть, RU отсутствует. Старый заголовок упоминает Падма-пурану: исправить атрибуцию после сверки. Не подменять другой редакцией."
+    },
+    {
+      "url": "https://iskcone.com/ru/sri-vaisnava-pranama",
+      "source_language": "ru",
+      "old_tilda_id": "49514841",
+      "source_status_prior": "200",
+      "archive_body_bytes": 42046,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "devotional-text",
+      "needs_ru": "Самостоятельная молитва, мантра или инструкция. Открытый равнозначный адрес в текущем публичном каталоге не установлен; нужны исходный текст целиком, атрибуция, соответствующая редакция, RU/EN, ссылки на источники и права. Не направлять на общий раздел, бхаджан по схожему названию или страницу личности."
+    },
+    {
+      "url": "https://iskcone.com/ru/katha-mantra",
+      "source_language": "ru",
+      "old_tilda_id": "49515111",
+      "source_status_prior": "200",
+      "archive_body_bytes": 57539,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "devotional-text",
+      "needs_ru": "Самостоятельная молитва, мантра или инструкция. Открытый равнозначный адрес в текущем публичном каталоге не установлен; нужны исходный текст целиком, атрибуция, соответствующая редакция, RU/EN, ссылки на источники и права. Не направлять на общий раздел, бхаджан по схожему названию или страницу личности."
+    },
+    {
+      "url": "https://iskcone.com/ru/srimad-bhagavatam-pranama",
+      "source_language": "ru",
+      "old_tilda_id": "49518045",
+      "source_status_prior": "200",
+      "archive_body_bytes": 44209,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "devotional-text",
+      "needs_ru": "Самостоятельная молитва, мантра или инструкция. Открытый равнозначный адрес в текущем публичном каталоге не установлен; нужны исходный текст целиком, атрибуция, соответствующая редакция, RU/EN, ссылки на источники и права. Не направлять на общий раздел, бхаджан по схожему названию или страницу личности."
+    },
+    {
+      "url": "https://iskcone.com/ru/tilaka",
+      "source_language": "ru",
+      "old_tilda_id": "49547507",
+      "source_status_prior": "200",
+      "archive_body_bytes": 57443,
+      "source_pagewide_media_refs": {
+        "image_references": 15,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "devotional-text",
+      "needs_ru": "Самостоятельная молитва, мантра или инструкция. Открытый равнозначный адрес в текущем публичном каталоге не установлен; нужны исходный текст целиком, атрибуция, соответствующая редакция, RU/EN, ссылки на источники и права. Не направлять на общий раздел, бхаджан по схожему названию или страницу личности."
+    },
+    {
+      "url": "https://iskcone.com/ru/gaura-arati",
+      "source_language": "ru",
+      "old_tilda_id": "49566341",
+      "source_status_prior": "200",
+      "archive_body_bytes": 56952,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "id": "gitavali-03",
+          "author_code": "bvt",
+          "open": true,
+          "path_code": "/acharya-books/works/gitavali-03",
+          "original_language": [
+            "bn"
+          ]
+        },
+        {
+          "id": "gitavali-04",
+          "author_code": "bvt",
+          "open": true,
+          "path_code": "/acharya-books/works/gitavali-04",
+          "original_language": [
+            "bn"
+          ]
+        },
+        {
+          "id": "gitavali-05",
+          "author_code": "bvt",
+          "open": true,
+          "path_code": "/acharya-books/works/gitavali-05",
+          "original_language": [
+            "bn"
+          ]
+        },
+        {
+          "id": "gitavali-06",
+          "author_code": "bvt",
+          "open": true,
+          "path_code": "/acharya-books/works/gitavali-06",
+          "original_language": [
+            "bn"
+          ]
+        },
+        {
+          "kind": "local_app_payload",
+          "slug": "/ru/bhajans/bhaktivinod-thakur/gaura-arati",
+          "author_slug": "bhaktivinod-thakur",
+          "verse_count": 7
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "local_text_comparison": [
+        {
+          "work": "gitavali-03",
+          "layer_metrics": {
+            "cyr": {
+              "local_count": 7,
+              "web_count": 10,
+              "normalized_in_order_matches": 0,
+              "same_full_order": false
+            },
+            "ru": {
+              "local_count": 7,
+              "web_count": 10,
+              "normalized_in_order_matches": 0,
+              "same_full_order": false
+            }
+          }
+        },
+        {
+          "work": "gitavali-04",
+          "layer_metrics": {
+            "cyr": {
+              "local_count": 7,
+              "web_count": 7,
+              "normalized_in_order_matches": 0,
+              "same_full_order": false
+            },
+            "ru": {
+              "local_count": 7,
+              "web_count": 7,
+              "normalized_in_order_matches": 0,
+              "same_full_order": false
+            }
+          }
+        },
+        {
+          "work": "gitavali-05",
+          "layer_metrics": {
+            "cyr": {
+              "local_count": 7,
+              "web_count": 6,
+              "normalized_in_order_matches": 0,
+              "same_full_order": false
+            },
+            "ru": {
+              "local_count": 7,
+              "web_count": 6,
+              "normalized_in_order_matches": 0,
+              "same_full_order": false
+            }
+          }
+        },
+        {
+          "work": "gitavali-06",
+          "layer_metrics": {
+            "cyr": {
+              "local_count": 7,
+              "web_count": 17,
+              "normalized_in_order_matches": 0,
+              "same_full_order": false
+            },
+            "ru": {
+              "local_count": 7,
+              "web_count": 17,
+              "normalized_in_order_matches": 0,
+              "same_full_order": false
+            }
+          }
+        }
+      ],
+      "group": "devotional-text",
+      "needs_ru": "Четыре открытые арати-киртаны Бхактивиноды в Gitavali сравнены по всем доступным строфам локального RU payload (7), кириллический слой и перевод; метрики в ведомости. Старого полного HTML нет: совпадение редакции, медиа и прав не доказано."
+    },
+    {
+      "url": "https://iskcone.com/ru/nama-aparadha",
+      "source_language": "ru",
+      "old_tilda_id": "49568853",
+      "source_status_prior": "200",
+      "archive_body_bytes": 43391,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "id": "sri-harinama-cintamani-04",
+          "author_code": "bvt",
+          "open": true,
+          "path_code": "/acharya-books/works/sri-harinama-cintamani-04",
+          "original_language": [
+            "bn"
+          ]
+        },
+        {
+          "id": "sri-harinama-cintamani-12",
+          "author_code": "bvt",
+          "open": true,
+          "path_code": "/acharya-books/works/sri-harinama-cintamani-12",
+          "original_language": [
+            "bn"
+          ]
+        },
+        {
+          "id": "jaiva-dharma-24",
+          "author_code": "bvt",
+          "open": true,
+          "path_code": "/acharya-books/works/jaiva-dharma-24",
+          "original_language": [
+            "sa",
+            "bn"
+          ]
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "devotional-text",
+      "needs_ru": "Открытые главы о нама-апарадхах — связанные материалы, не тождественны самостоятельному перечню десяти оскорблений. Нужна сверка полного текста и первоисточника; не перенаправлять на одну главу."
+    },
+    {
+      "url": "https://iskcone.com/ru/narayana-kavacha",
+      "source_language": "ru",
+      "old_tilda_id": "67356301",
+      "source_status_prior": "200",
+      "archive_body_bytes": 76374,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "scripture_reference",
+          "id": "sb-6-8",
+          "route": null,
+          "role": "SB absent from ready RU and EN"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "devotional-text",
+      "needs_ru": "Источник — Шримад-Бхагаватам 6.8; SB пока отсутствует в ready RU/EN. Нужны полное издание главы и проверка границ отдельно опубликованной молитвы; каталог книги без открытого текста не цель."
+    },
+    {
+      "url": "https://iskcone.com/ru/srila-bhaktisiddhanta-sarasvati-mantra",
+      "source_language": "ru",
+      "old_tilda_id": "89955856",
+      "source_status_prior": "200",
+      "archive_body_bytes": 45867,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "devotional-text",
+      "needs_ru": "Самостоятельная молитва, мантра или инструкция. Открытый равнозначный адрес в текущем публичном каталоге не установлен; нужны исходный текст целиком, атрибуция, соответствующая редакция, RU/EN, ссылки на источники и права. Не направлять на общий раздел, бхаджан по схожему названию или страницу личности."
+    },
+    {
+      "url": "https://iskcone.com/ru/gaurakisor-das-babaji-pranama",
+      "source_language": "ru",
+      "old_tilda_id": "90008586",
+      "source_status_prior": "200",
+      "archive_body_bytes": 42135,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "devotional-text",
+      "needs_ru": "Самостоятельная молитва, мантра или инструкция. Открытый равнозначный адрес в текущем публичном каталоге не установлен; нужны исходный текст целиком, атрибуция, соответствующая редакция, RU/EN, ссылки на источники и права. Не направлять на общий раздел, бхаджан по схожему названию или страницу личности."
+    },
+    {
+      "url": "https://iskcone.com/ru/bhaktivinod-thakur-pranama",
+      "source_language": "ru",
+      "old_tilda_id": "90015466",
+      "source_status_prior": "200",
+      "archive_body_bytes": 41982,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "devotional-text",
+      "needs_ru": "Самостоятельная молитва, мантра или инструкция. Открытый равнозначный адрес в текущем публичном каталоге не установлен; нужны исходный текст целиком, атрибуция, соответствующая редакция, RU/EN, ссылки на источники и права. Не направлять на общий раздел, бхаджан по схожему названию или страницу личности."
+    },
+    {
+      "url": "https://iskcone.com/ru/jagannatha-das-babaji-pranama",
+      "source_language": "ru",
+      "old_tilda_id": "90016906",
+      "source_status_prior": "200",
+      "archive_body_bytes": 42071,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "devotional-text",
+      "needs_ru": "Самостоятельная молитва, мантра или инструкция. Открытый равнозначный адрес в текущем публичном каталоге не установлен; нужны исходный текст целиком, атрибуция, соответствующая редакция, RU/EN, ссылки на источники и права. Не направлять на общий раздел, бхаджан по схожему названию или страницу личности."
+    },
+    {
+      "url": "https://iskcone.com/ru/madhvacharia-vandana",
+      "source_language": "ru",
+      "old_tilda_id": "90020876",
+      "source_status_prior": "200",
+      "archive_body_bytes": 41907,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "devotional-text",
+      "needs_ru": "Самостоятельная молитва, мантра или инструкция. Открытый равнозначный адрес в текущем публичном каталоге не установлен; нужны исходный текст целиком, атрибуция, соответствующая редакция, RU/EN, ссылки на источники и права. Не направлять на общий раздел, бхаджан по схожему названию или страницу личности."
+    },
+    {
+      "url": "https://iskcone.com/ru/madhavendra-puri-vandana",
+      "source_language": "ru",
+      "old_tilda_id": "90127436",
+      "source_status_prior": "200",
+      "archive_body_bytes": 41932,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "devotional-text",
+      "needs_ru": "Самостоятельная молитва, мантра или инструкция. Открытый равнозначный адрес в текущем публичном каталоге не установлен; нужны исходный текст целиком, атрибуция, соответствующая редакция, RU/EN, ссылки на источники и права. Не направлять на общий раздел, бхаджан по схожему названию или страницу личности."
+    },
+    {
+      "url": "https://iskcone.com/ru/shrila-sanatana-goswami-vighyapti",
+      "source_language": "ru",
+      "old_tilda_id": "90146726",
+      "source_status_prior": "200",
+      "archive_body_bytes": 42251,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "devotional-text",
+      "needs_ru": "Самостоятельная молитва, мантра или инструкция. Открытый равнозначный адрес в текущем публичном каталоге не установлен; нужны исходный текст целиком, атрибуция, соответствующая редакция, RU/EN, ссылки на источники и права. Не направлять на общий раздел, бхаджан по схожему названию или страницу личности."
+    },
+    {
+      "url": "https://iskcone.com/ru/shrila-rupa-goswami-vighyapti",
+      "source_language": "ru",
+      "old_tilda_id": "90223336",
+      "source_status_prior": "200",
+      "archive_body_bytes": 43822,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "devotional-text",
+      "needs_ru": "Самостоятельная молитва, мантра или инструкция. Открытый равнозначный адрес в текущем публичном каталоге не установлен; нужны исходный текст целиком, атрибуция, соответствующая редакция, RU/EN, ссылки на источники и права. Не направлять на общий раздел, бхаджан по схожему названию или страницу личности."
+    },
+    {
+      "url": "https://iskcone.com/ru/shri-shukadeva-goswami-pranama",
+      "source_language": "ru",
+      "old_tilda_id": "90257086",
+      "source_status_prior": "200",
+      "archive_body_bytes": 44483,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "devotional-text",
+      "needs_ru": "Самостоятельная молитва, мантра или инструкция. Открытый равнозначный адрес в текущем публичном каталоге не установлен; нужны исходный текст целиком, атрибуция, соответствующая редакция, RU/EN, ссылки на источники и права. Не направлять на общий раздел, бхаджан по схожему названию или страницу личности."
+    },
+    {
+      "url": "https://iskcone.com/ru/shrinivas-acharia/sad-goswami-ashtakam",
+      "source_language": "ru",
+      "old_tilda_id": "90285096",
+      "source_status_prior": "200",
+      "archive_body_bytes": 61777,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "local_app_payload",
+          "slug": "/ru/bhajans/shrinivas-acharya/sad-gosvami-ashtakam",
+          "author_slug": "shrinivas-acharya",
+          "verse_count": 8
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "devotional-text",
+      "needs_ru": "Самостоятельная молитва, мантра или инструкция. Открытый равнозначный адрес в текущем публичном каталоге не установлен; нужны исходный текст целиком, атрибуция, соответствующая редакция, RU/EN, ссылки на источники и права. Не направлять на общий раздел, бхаджан по схожему названию или страницу личности."
+    },
+    {
+      "url": "https://iskcone.com/ru/kavi-karnapur/shree-gaura-gannodesha-dipika",
+      "source_language": "ru",
+      "old_tilda_id": "39915814",
+      "source_status_prior": "200",
+      "archive_body_bytes": 296990,
+      "source_pagewide_media_refs": {
+        "image_references": 15,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "local_data",
+          "id": "ggd_pairs.csv",
+          "route": null,
+          "role": "derived relationship dataset, not book"
+        },
+        {
+          "kind": "app_registry",
+          "id": "ggd",
+          "route": "/ggd",
+          "role": "author-of kavi-karnapura; app card only"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "other-independent",
+      "needs_ru": "В main есть ggd_pairs.csv и ggd_relations.csv — извлечённые связи, не полное издание книги Кави Карнапуры. Нужны оригинал, полная редакция и отдельная читалка с источниками RU/EN."
+    },
+    {
+      "url": "https://iskcone.com/ru/rupa-goswami/stavamala/prathama-shree-chaitania-ashtaka",
+      "source_language": "ru",
+      "old_tilda_id": "30236905",
+      "source_status_prior": "robots-disallowed",
+      "archive_body_bytes": 53467,
+      "source_pagewide_media_refs": {
+        "image_references": 0,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "collection",
+          "id": "stavamala",
+          "route": null,
+          "role": "author rupa-goswami not included in four-author works"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "rupa-stavamala",
+      "needs_ru": "11 адресов сборника и отдельных молитв ограничены robots.txt; только архивная опись. Нужен разрешённый локальный оригинал каждого текста, редакция, RU/EN, права и отдельный адрес. В текущем works нет автора Рупы; не перенаправлять к одноимённым молитвам другого автора или на сборник."
+    },
+    {
+      "url": "https://iskcone.com/ru/rupa-goswami/stavamala/dvitiya-shree-chaitania-ashtaka",
+      "source_language": "ru",
+      "old_tilda_id": "30243185",
+      "source_status_prior": "robots-disallowed",
+      "archive_body_bytes": 54578,
+      "source_pagewide_media_refs": {
+        "image_references": 0,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "collection",
+          "id": "stavamala",
+          "route": null,
+          "role": "author rupa-goswami not included in four-author works"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "rupa-stavamala",
+      "needs_ru": "11 адресов сборника и отдельных молитв ограничены robots.txt; только архивная опись. Нужен разрешённый локальный оригинал каждого текста, редакция, RU/EN, права и отдельный адрес. В текущем works нет автора Рупы; не перенаправлять к одноимённым молитвам другого автора или на сборник."
+    },
+    {
+      "url": "https://iskcone.com/ru/rupa-goswami/stavamala/tritya-shree-chaitania-ashtaka",
+      "source_language": "ru",
+      "old_tilda_id": "30243595",
+      "source_status_prior": "robots-disallowed",
+      "archive_body_bytes": 53373,
+      "source_pagewide_media_refs": {
+        "image_references": 0,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "collection",
+          "id": "stavamala",
+          "route": null,
+          "role": "author rupa-goswami not included in four-author works"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "rupa-stavamala",
+      "needs_ru": "11 адресов сборника и отдельных молитв ограничены robots.txt; только архивная опись. Нужен разрешённый локальный оригинал каждого текста, редакция, RU/EN, права и отдельный адрес. В текущем works нет автора Рупы; не перенаправлять к одноимённым молитвам другого автора или на сборник."
+    },
+    {
+      "url": "https://iskcone.com/ru/rupa-goswami/stavamala/shree-anandakkhya-stotra",
+      "source_language": "ru",
+      "old_tilda_id": "30253219",
+      "source_status_prior": "robots-disallowed",
+      "archive_body_bytes": 48823,
+      "source_pagewide_media_refs": {
+        "image_references": 0,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "collection",
+          "id": "stavamala",
+          "route": null,
+          "role": "author rupa-goswami not included in four-author works"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "rupa-stavamala",
+      "needs_ru": "11 адресов сборника и отдельных молитв ограничены robots.txt; только архивная опись. Нужен разрешённый локальный оригинал каждого текста, редакция, RU/EN, права и отдельный адрес. В текущем works нет автора Рупы; не перенаправлять к одноимённым молитвам другого автора или на сборник."
+    },
+    {
+      "url": "https://iskcone.com/ru/rupa-goswami/stavamala/premendu-sagarakkhia-shree-krishna-namashtottara-shata",
+      "source_language": "ru",
+      "old_tilda_id": "30279262",
+      "source_status_prior": "robots-disallowed",
+      "archive_body_bytes": 159849,
+      "source_pagewide_media_refs": {
+        "image_references": 0,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "collection",
+          "id": "stavamala",
+          "route": null,
+          "role": "author rupa-goswami not included in four-author works"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "rupa-stavamala",
+      "needs_ru": "11 адресов сборника и отдельных молитв ограничены robots.txt; только архивная опись. Нужен разрешённый локальный оригинал каждого текста, редакция, RU/EN, права и отдельный адрес. В текущем works нет автора Рупы; не перенаправлять к одноимённым молитвам другого автора или на сборник."
+    },
+    {
+      "url": "https://iskcone.com/ru/rupa-goswami/stavamala/shree-keshava-ashtaka",
+      "source_language": "ru",
+      "old_tilda_id": "30385073",
+      "source_status_prior": "robots-disallowed",
+      "archive_body_bytes": 52803,
+      "source_pagewide_media_refs": {
+        "image_references": 0,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "collection",
+          "id": "stavamala",
+          "route": null,
+          "role": "author rupa-goswami not included in four-author works"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "rupa-stavamala",
+      "needs_ru": "11 адресов сборника и отдельных молитв ограничены robots.txt; только архивная опись. Нужен разрешённый локальный оригинал каждого текста, редакция, RU/EN, права и отдельный адрес. В текущем works нет автора Рупы; не перенаправлять к одноимённым молитвам другого автора или на сборник."
+    },
+    {
+      "url": "https://iskcone.com/ru/rupa-goswami/stavamala/pratkhama-shree-kundzha-vikhary-ashtaka",
+      "source_language": "ru",
+      "old_tilda_id": "30385313",
+      "source_status_prior": "robots-disallowed",
+      "archive_body_bytes": 53432,
+      "source_pagewide_media_refs": {
+        "image_references": 0,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "collection",
+          "id": "stavamala",
+          "route": null,
+          "role": "author rupa-goswami not included in four-author works"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "rupa-stavamala",
+      "needs_ru": "11 адресов сборника и отдельных молитв ограничены robots.txt; только архивная опись. Нужен разрешённый локальный оригинал каждого текста, редакция, RU/EN, права и отдельный адрес. В текущем works нет автора Рупы; не перенаправлять к одноимённым молитвам другого автора или на сборник."
+    },
+    {
+      "url": "https://iskcone.com/ru/rupa-goswami/stavamala/dvitiya-shree-kundzha-vikhary-ashtaka",
+      "source_language": "ru",
+      "old_tilda_id": "30439640",
+      "source_status_prior": "robots-disallowed",
+      "archive_body_bytes": 53532,
+      "source_pagewide_media_refs": {
+        "image_references": 0,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "collection",
+          "id": "stavamala",
+          "route": null,
+          "role": "author rupa-goswami not included in four-author works"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "rupa-stavamala",
+      "needs_ru": "11 адресов сборника и отдельных молитв ограничены robots.txt; только архивная опись. Нужен разрешённый локальный оригинал каждого текста, редакция, RU/EN, права и отдельный адрес. В текущем works нет автора Рупы; не перенаправлять к одноимённым молитвам другого автора или на сборник."
+    },
+    {
+      "url": "https://iskcone.com/ru/rupa-goswami/stavamala/shree-mukunda-ashtaka",
+      "source_language": "ru",
+      "old_tilda_id": "30534782",
+      "source_status_prior": "robots-disallowed",
+      "archive_body_bytes": 52857,
+      "source_pagewide_media_refs": {
+        "image_references": 0,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "collection",
+          "id": "stavamala",
+          "route": null,
+          "role": "author rupa-goswami not included in four-author works"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "rupa-stavamala",
+      "needs_ru": "11 адресов сборника и отдельных молитв ограничены robots.txt; только архивная опись. Нужен разрешённый локальный оригинал каждого текста, редакция, RU/EN, права и отдельный адрес. В текущем works нет автора Рупы; не перенаправлять к одноимённым молитвам другого автора или на сборник."
+    },
+    {
+      "url": "https://iskcone.com/ru/rupa-goswami/stavamala/shree-vradja-nava-yuva-radja-ashtaka",
+      "source_language": "ru",
+      "old_tilda_id": "30536407",
+      "source_status_prior": "robots-disallowed",
+      "archive_body_bytes": 53110,
+      "source_pagewide_media_refs": {
+        "image_references": 0,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "collection",
+          "id": "stavamala",
+          "route": null,
+          "role": "author rupa-goswami not included in four-author works"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "rupa-stavamala",
+      "needs_ru": "11 адресов сборника и отдельных молитв ограничены robots.txt; только архивная опись. Нужен разрешённый локальный оригинал каждого текста, редакция, RU/EN, права и отдельный адрес. В текущем works нет автора Рупы; не перенаправлять к одноимённым молитвам другого автора или на сборник."
+    },
+    {
+      "url": "https://iskcone.com/ru/rupa-goswami/stavamala",
+      "source_language": "ru",
+      "old_tilda_id": "30236860",
+      "source_status_prior": "robots-disallowed",
+      "archive_body_bytes": 45135,
+      "source_pagewide_media_refs": {
+        "image_references": 0,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "collection",
+          "id": "stavamala",
+          "route": null,
+          "role": "author rupa-goswami not included in four-author works"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "rupa-stavamala",
+      "needs_ru": "11 адресов сборника и отдельных молитв ограничены robots.txt; только архивная опись. Нужен разрешённый локальный оригинал каждого текста, редакция, RU/EN, права и отдельный адрес. В текущем works нет автора Рупы; не перенаправлять к одноимённым молитвам другого автора или на сборник."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/shastra",
+      "source_language": "ru",
+      "old_tilda_id": "30227706",
+      "source_status_prior": "200",
+      "archive_body_bytes": 43528,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali",
+      "source_language": "ru",
+      "old_tilda_id": "30227571",
+      "source_status_prior": "200",
+      "archive_body_bytes": 50893,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "app_registry",
+          "id": "stavavali",
+          "route": "/stavavali",
+          "role": "bibliographic card only; author-of relation"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву. В реестре приложения подтверждена библиографическая карточка и связь author-of; текст читалки и локализованная веб-страница не доказаны."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/shri-shri-vilapa-kusumanjali",
+      "source_language": "ru",
+      "old_tilda_id": "27202226",
+      "source_status_prior": "200",
+      "archive_body_bytes": 180098,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "app_registry",
+          "id": "vilapa-kusumanjali",
+          "route": "/vilapa-kusumanjali",
+          "role": "bibliographic card only; author-of relation"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву. В реестре приложения подтверждена библиографическая карточка и связь author-of; текст читалки и локализованная веб-страница не доказаны."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/shri-shri-mukta-charita",
+      "source_language": "ru",
+      "old_tilda_id": "27218079",
+      "source_status_prior": "200",
+      "archive_body_bytes": 223192,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "app_registry",
+          "id": "mukta-charita",
+          "route": "/mukta-charita",
+          "role": "bibliographic card only; author-of relation"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву. В реестре приложения подтверждена библиографическая карточка и связь author-of; текст читалки и локализованная веб-страница не доказаны."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/chaitanya-ashtakam",
+      "source_language": "ru",
+      "old_tilda_id": "27072670",
+      "source_status_prior": "200",
+      "archive_body_bytes": 52180,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/gauranga-stava-kalpataru",
+      "source_language": "ru",
+      "old_tilda_id": "27075392",
+      "source_status_prior": "200",
+      "archive_body_bytes": 57813,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/manah-shiksha",
+      "source_language": "ru",
+      "old_tilda_id": "27076631",
+      "source_status_prior": "200",
+      "archive_body_bytes": 62932,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "app_registry",
+          "id": "manah-shiksha",
+          "route": "/manah-shiksha",
+          "role": "bibliographic card only; author-of relation"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву. В реестре приложения подтверждена библиографическая карточка и связь author-of; текст читалки и локализованная веб-страница не доказаны."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/prarthana",
+      "source_language": "ru",
+      "old_tilda_id": "27077986",
+      "source_status_prior": "200",
+      "archive_body_bytes": 45754,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/govardhana-ashraya-dasaka",
+      "source_language": "ru",
+      "old_tilda_id": "27079041",
+      "source_status_prior": "200",
+      "archive_body_bytes": 56982,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/radha-kunda-ashtaka",
+      "source_language": "ru",
+      "old_tilda_id": "27079891",
+      "source_status_prior": "200",
+      "archive_body_bytes": 52100,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/govardhana-vasa-prarthana-dasakam",
+      "source_language": "ru",
+      "old_tilda_id": "27080478",
+      "source_status_prior": "200",
+      "archive_body_bytes": 54980,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/prema-purabhidha-stotram",
+      "source_language": "ru",
+      "old_tilda_id": "27092465",
+      "source_status_prior": "200",
+      "archive_body_bytes": 54460,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/grantha-kartuh-prarthana",
+      "source_language": "ru",
+      "old_tilda_id": "27092705",
+      "source_status_prior": "200",
+      "archive_body_bytes": 45360,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/swa-niyama-dashakam",
+      "source_language": "ru",
+      "old_tilda_id": "27092902",
+      "source_status_prior": "200",
+      "archive_body_bytes": 55477,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/vraja-vilasa-stava",
+      "source_language": "ru",
+      "old_tilda_id": "27097999",
+      "source_status_prior": "200",
+      "archive_body_bytes": 189211,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/radhikashtottara-shata-nama-stotram",
+      "source_language": "ru",
+      "old_tilda_id": "27104396",
+      "source_status_prior": "200",
+      "archive_body_bytes": 164049,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/sri-radhika-ashtakam",
+      "source_language": "ru",
+      "old_tilda_id": "27121975",
+      "source_status_prior": "200",
+      "archive_body_bytes": 51949,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/premabhoja-marandakhya-stava-rasa",
+      "source_language": "ru",
+      "old_tilda_id": "27128696",
+      "source_status_prior": "200",
+      "archive_body_bytes": 50410,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/swa-sankalpa-prakasha-stotram",
+      "source_language": "ru",
+      "old_tilda_id": "27129350",
+      "source_status_prior": "200",
+      "archive_body_bytes": 69857,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/raghunath-das-goswami/stavavali/sri-sri-radha-krishna-ujwala-kusuma-kali",
+      "source_language": "ru",
+      "old_tilda_id": "27130219",
+      "source_status_prior": "200",
+      "archive_body_bytes": 86722,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/prathanamrita",
+      "source_language": "ru",
+      "old_tilda_id": "27132653",
+      "source_status_prior": "200",
+      "archive_body_bytes": 69816,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/nava-ashtakam",
+      "source_language": "ru",
+      "old_tilda_id": "27134293",
+      "source_status_prior": "200",
+      "archive_body_bytes": 52750,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/gopala-raja-stotram",
+      "source_language": "ru",
+      "old_tilda_id": "27138739",
+      "source_status_prior": "200",
+      "archive_body_bytes": 60921,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/madana-gopala-stotram",
+      "source_language": "ru",
+      "old_tilda_id": "27156384",
+      "source_status_prior": "200",
+      "archive_body_bytes": 70769,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/visakha-anandada-stotram",
+      "source_language": "ru",
+      "old_tilda_id": "27157514",
+      "source_status_prior": "200",
+      "archive_body_bytes": 183776,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/mukunda-ashtakam",
+      "source_language": "ru",
+      "old_tilda_id": "27187677",
+      "source_status_prior": "200",
+      "archive_body_bytes": 51817,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/utkantha-dashakam",
+      "source_language": "ru",
+      "old_tilda_id": "27188935",
+      "source_status_prior": "200",
+      "archive_body_bytes": 55702,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/nava-yuva-dvandva-didriksha-ashtakam",
+      "source_language": "ru",
+      "old_tilda_id": "27190007",
+      "source_status_prior": "200",
+      "archive_body_bytes": 52774,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/abhishta-prarthana-ashtakam",
+      "source_language": "ru",
+      "old_tilda_id": "27190595",
+      "source_status_prior": "200",
+      "archive_body_bytes": 51289,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/dana-nirvartana-kunda-ashtakam",
+      "source_language": "ru",
+      "old_tilda_id": "27190859",
+      "source_status_prior": "200",
+      "archive_body_bytes": 52473,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/prarthanashraya-chatur-dashakam",
+      "source_language": "ru",
+      "old_tilda_id": "27192174",
+      "source_status_prior": "200",
+      "archive_body_bytes": 59460,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/ru/raghunath-das-goswami/stavavali/abhishta-suchanam",
+      "source_language": "ru",
+      "old_tilda_id": "27192559",
+      "source_status_prior": "200",
+      "archive_body_bytes": 58498,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "prior_work_guard": true,
+      "group": "raghunatha-works",
+      "needs_ru": "Труд Рагхунатхи дас Госвами: автор отсутствует в текущем works. Нужны первоисточник, полная проверенная редакция каждого самостоятельного текста, публикация RU/EN и права; общий список, сборник и карточка приложения не заменяют молитву."
+    },
+    {
+      "url": "https://iskcone.com/raganuga",
+      "source_language": "ru",
+      "old_tilda_id": "22213349",
+      "source_status_prior": "200",
+      "archive_body_bytes": 79012,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "other-independent",
+      "needs_ru": "Самостоятельный материал о рагануга-бхакти не равен общей странице определения махабхавы. Нужны полное архивное тело, источники и отдельная приёмка."
+    },
+    {
+      "url": "https://iskcone.com/ru/books",
+      "source_language": "ru",
+      "old_tilda_id": "49156703",
+      "source_status_prior": "200",
+      "archive_body_bytes": 48189,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "presentation",
+          "id": "acharya-books/works",
+          "route": "/ru/acharya-books/works",
+          "role": "only four current authors"
+        },
+        {
+          "kind": "presentation",
+          "id": "prabhupada-books",
+          "route": "/ru/prabhupada-books",
+          "role": "separate shelf"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "catalog-index",
+      "needs_ru": "Старая общая полка ачарьев не равна текущим полкам: works охватывает только четыре авторских кода. Нужна полная сверка списка старых книг, выходных сведений и отдельных адресов; не перенаправлять на одну из частичных полок."
+    },
+    {
+      "url": "https://iskcone.com/ru/bhakti-rasayana",
+      "source_language": "ru",
+      "old_tilda_id": "44703737",
+      "source_status_prior": "200",
+      "archive_body_bytes": 190178,
+      "source_pagewide_media_refs": {
+        "image_references": 71,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "other-independent",
+      "needs_ru": "Самостоятельное тематическое произведение или руководство; полный равнозначный маршрут в публичных полках и презентации не установлен. Нужны разрешённое архивное тело, идентификация источника, структурное сопоставление текста, медиа, язык и права."
+    },
+    {
+      "url": "https://iskcone.com/ru/prabhupada-siksamrita/jivopis",
+      "source_language": "ru",
+      "old_tilda_id": "49213161",
+      "source_status_prior": "200",
+      "archive_body_bytes": 146502,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "local_ru_source",
+          "path": "docs/sources/prabhupada-shikshamrita/Prabhupada-Shikshamrita.RU.txt",
+          "heading_line": 300,
+          "source_file_sha256": "a92d9de9a3f57784b91eb1155f43d9234ccc1af2523ce125493389ef94733343"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "siksamrita",
+      "needs_ru": "Точное название раздела найдено в локальном русском своде Шикшамриты (строка 300); книги нет в текущем каталоге prabhupada-books. Нужны границы раздела и сверка старого текста, точное издание, авторство редактора/составителя, EN и права. Не вести на общую биографию или библиотеку."
+    },
+    {
+      "url": "https://iskcone.com/ru/prabhupada-siksamrita/obshestvo-predannih",
+      "source_language": "ru",
+      "old_tilda_id": "49923321",
+      "source_status_prior": "200",
+      "archive_body_bytes": 105905,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "local_ru_source",
+          "path": "docs/sources/prabhupada-shikshamrita/Prabhupada-Shikshamrita.RU.txt",
+          "heading_line": 883,
+          "source_file_sha256": "a92d9de9a3f57784b91eb1155f43d9234ccc1af2523ce125493389ef94733343"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "siksamrita",
+      "needs_ru": "Точное название раздела найдено в локальном русском своде Шикшамриты (строка 883); книги нет в текущем каталоге prabhupada-books. Нужны границы раздела и сверка старого текста, точное издание, авторство редактора/составителя, EN и права. Не вести на общую биографию или библиотеку."
+    },
+    {
+      "url": "https://iskcone.com/ru/prabhupada-siksamrita/gbc",
+      "source_language": "ru",
+      "old_tilda_id": "50075127",
+      "source_status_prior": "200",
+      "archive_body_bytes": 400855,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "local_ru_source",
+          "path": "docs/sources/prabhupada-shikshamrita/Prabhupada-Shikshamrita.RU.txt",
+          "heading_line": 26204,
+          "source_file_sha256": "a92d9de9a3f57784b91eb1155f43d9234ccc1af2523ce125493389ef94733343"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "siksamrita",
+      "needs_ru": "Точное название раздела найдено в локальном русском своде Шикшамриты (строка 26204); книги нет в текущем каталоге prabhupada-books. Нужны границы раздела и сверка старого текста, точное издание, авторство редактора/составителя, EN и права. Не вести на общую биографию или библиотеку."
+    },
+    {
+      "url": "https://iskcone.com/ru/avatara",
+      "source_language": "ru",
+      "old_tilda_id": "49363065",
+      "source_status_prior": "200",
+      "archive_body_bytes": 58022,
+      "source_pagewide_media_refs": {
+        "image_references": 33,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "app_registry",
+          "id": "avatara",
+          "route": null,
+          "role": "entity category, not same as complete overview"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "other-independent",
+      "needs_ru": "Старая обзорная страница аватаров не равна набору карточек категории avatara. Нужны полная опись последовательности, включённых Божеств, материалов и иллюстраций."
+    },
+    {
+      "url": "https://iskcone.com/ru/narasimha",
+      "source_language": "ru",
+      "old_tilda_id": "49346973",
+      "source_status_prior": "200",
+      "archive_body_bytes": 192896,
+      "source_pagewide_media_refs": {
+        "image_references": 49,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "app_registry",
+          "id": "nrisimha",
+          "route": "/nrisimha",
+          "role": "entity route helper, not standalone public landing"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "deities-avatars",
+      "needs_ru": "Идентичность в реестре сущностей есть; маршрут генератора приложения не доказывает полноценную страницу презентации на исходном языке. Нужна поэлементная сверка текста, иллюстраций, источников, RU/EN и прав. Narasimha указан как alias nrisimha."
+    },
+    {
+      "url": "https://iskcone.com/ru/matsia",
+      "source_language": "ru",
+      "old_tilda_id": "49945249",
+      "source_status_prior": "200",
+      "archive_body_bytes": 91846,
+      "source_pagewide_media_refs": {
+        "image_references": 27,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "app_registry",
+          "id": "matsya",
+          "route": "/matsya",
+          "role": "entity route helper, not standalone public landing"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "deities-avatars",
+      "needs_ru": "Идентичность в реестре сущностей есть; маршрут генератора приложения не доказывает полноценную страницу презентации на исходном языке. Нужна поэлементная сверка текста, иллюстраций, источников, RU/EN и прав. matsia — вариант старого адреса, ID matsya."
+    },
+    {
+      "url": "https://iskcone.com/ru/kurma",
+      "source_language": "ru",
+      "old_tilda_id": "63157251",
+      "source_status_prior": "200",
+      "archive_body_bytes": 52839,
+      "source_pagewide_media_refs": {
+        "image_references": 21,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "app_registry",
+          "id": "kurma",
+          "route": "/kurma",
+          "role": "entity route helper, not standalone public landing"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "deities-avatars",
+      "needs_ru": "Идентичность в реестре сущностей есть; маршрут генератора приложения не доказывает полноценную страницу презентации на исходном языке. Нужна поэлементная сверка текста, иллюстраций, источников, RU/EN и прав."
+    },
+    {
+      "url": "https://iskcone.com/ru/varaha",
+      "source_language": "ru",
+      "old_tilda_id": "63234167",
+      "source_status_prior": "200",
+      "archive_body_bytes": 69064,
+      "source_pagewide_media_refs": {
+        "image_references": 25,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "app_registry",
+          "id": "varaha",
+          "route": "/varaha",
+          "role": "entity route helper, not standalone public landing"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "deities-avatars",
+      "needs_ru": "Идентичность в реестре сущностей есть; маршрут генератора приложения не доказывает полноценную страницу презентации на исходном языке. Нужна поэлементная сверка текста, иллюстраций, источников, RU/EN и прав."
+    },
+    {
+      "url": "https://iskcone.com/batumi",
+      "source_language": "ru",
+      "old_tilda_id": "50018347",
+      "source_status_prior": "200",
+      "archive_body_bytes": 117328,
+      "source_pagewide_media_refs": {
+        "image_references": 30,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "local_calendar",
+          "id": "batumi-ge",
+          "route": null,
+          "role": "calendar data only"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "centres",
+      "needs_ru": "Локальные календарные записи центра имеются. Нужна проверка идентичности учреждения, исторического и текущего адреса, полного текста, мероприятий, фото и прав; точный текущий ID публичной страницы центра не установлен. Не подменять одноимённым храмом."
+    },
+    {
+      "url": "https://iskcone.com/evpatoria",
+      "source_language": "ru",
+      "old_tilda_id": "66502309",
+      "source_status_prior": "200",
+      "archive_body_bytes": 111780,
+      "source_pagewide_media_refs": {
+        "image_references": 24,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "local_calendar",
+          "id": "yevpatoria-russia",
+          "route": null,
+          "role": "calendar data only"
+        },
+        {
+          "kind": "places_extra",
+          "id": "ru-yevpatoria-evpatoriya-khram-makhabkhava-dkhama-shri",
+          "route": null,
+          "role": "place identity lead; not verified same center"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "centres",
+      "needs_ru": "Локальные календарные записи центра имеются. Нужна проверка идентичности учреждения, исторического и текущего адреса, полного текста, мероприятий, фото и прав; точный текущий ID публичной страницы центра не установлен. Не подменять одноимённым храмом."
+    },
+    {
+      "url": "https://iskcone.com/mahabhava",
+      "source_language": "ru",
+      "old_tilda_id": "43557308",
+      "source_status_prior": "200",
+      "archive_body_bytes": 310611,
+      "source_pagewide_media_refs": {
+        "image_references": 243,
+        "video_references": 2,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "presentation",
+          "id": "home",
+          "route": "/ru",
+          "role": "existing candidate checked in earlier report"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "dhama-presentation",
+      "needs_ru": "Кандидат уже установлен в предыдущем проходе; локальный код подтверждает назначение. Не доказаны полное содержание и старые медиа; сохранить отдельную поэлементную приёмку, не считать 301 разрешённым."
+    },
+    {
+      "url": "https://iskcone.com/en/mahabhava",
+      "source_language": "en",
+      "old_tilda_id": "104278716",
+      "source_status_prior": "200",
+      "archive_body_bytes": 281091,
+      "source_pagewide_media_refs": {
+        "image_references": 245,
+        "video_references": 2,
+        "audio_references": 0
+      },
+      "related_records": [
+        {
+          "kind": "presentation",
+          "id": "home",
+          "route": "/",
+          "role": "existing candidate checked in earlier report"
+        }
+      ],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "dhama-presentation",
+      "needs_ru": "Кандидат уже установлен в предыдущем проходе; локальный код подтверждает назначение. Не доказаны полное содержание и старые медиа; сохранить отдельную поэлементную приёмку, не считать 301 разрешённым."
+    },
+    {
+      "url": "https://iskcone.com/ru/prabhupada/molitva-lotosnim-stopam-krishni",
+      "source_language": "ru",
+      "old_tilda_id": "108763556",
+      "source_status_prior": "200",
+      "archive_body_bytes": 63452,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "prabhupada-separate-text",
+      "needs_ru": "Самостоятельный текст Шрилы Прабхупады, не отдельная открытая книга в текущем каталоге prabhupada-books. Нужны проверенные редакции, источник оригинала, права и отдельная страница; биография не замена."
+    },
+    {
+      "url": "https://iskcone.com/ru/prabhupada/markine-bhagavat-dharma",
+      "source_language": "ru",
+      "old_tilda_id": "108813776",
+      "source_status_prior": "200",
+      "archive_body_bytes": 69995,
+      "source_pagewide_media_refs": {
+        "image_references": 13,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "prabhupada-separate-text",
+      "needs_ru": "Самостоятельный текст Шрилы Прабхупады, не отдельная открытая книга в текущем каталоге prabhupada-books. Нужны проверенные редакции, источник оригинала, права и отдельная страница; биография не замена."
+    },
+    {
+      "url": "https://iskcone.com/etiquette",
+      "source_language": "ru",
+      "old_tilda_id": "141310153",
+      "source_status_prior": "200",
+      "archive_body_bytes": 0,
+      "source_pagewide_media_refs": {
+        "image_references": 15,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "related_records": [],
+      "full_parity": false,
+      "final_exclusion": false,
+      "redirect_ready": false,
+      "group": "other-independent",
+      "needs_ru": "Руководству по этикету нужен полный перечень правил и разделов, источники и отдельный локализованный адрес; не заменять общей страницей садханы."
+    }
+  ]
+}

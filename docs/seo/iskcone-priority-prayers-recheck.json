@@ -1,0 +1,144 @@
+{
+  "method": "Only already saved local data, exact Git source and existing index. Searched workspace exact filenames, archived ZIP member names and local HTML Tilda IDs; no exact body or shell found. No old site or external service queries and no audio, raw texts or media retrieved. Quote objects are references and digests of already existing local fields, not full article evidence. No direct app/D1/live route queried.",
+  "main": "a557dc7387debca666900b81086a2965a52c1205",
+  "rows": [
+    {
+      "source_url": "https://iskcone.com/ru/sri-narasimha-pranama",
+      "main": "a557dc7387debca666900b81086a2965a52c1205",
+      "tilda_id": "49202837",
+      "old_heading_prior": "Шри Нарасимха Пранама",
+      "old_http_prior": "200",
+      "old_checked_utc": "2026-12-31T19:40:32.375957+00:00",
+      "archive_index": {
+        "body": {
+          "path": "archive/tilda-export/iskcone/files/page49202837body.html",
+          "bytes": 46133,
+          "sha256": "f4c203eecba4ca8d5b8c698715dadd4b528445a3f8edea9a11abf2dee9ebda91"
+        },
+        "shell": {
+          "path": "archive/tilda-export/iskcone/page49202837.html",
+          "bytes": 52434,
+          "sha256": "1e2e5133291417b0baccf817fc10f6174ff8c53661992ec0d940161607fef0b0"
+        },
+        "css": {
+          "path": "archive/tilda-export/iskcone/css/tilda-blocks-page49202837.min.css",
+          "bytes": 25152,
+          "sha256": "573e7bbfda6ce53a958b89441f1794dcd8ddddccdf24b7dd5788e7274a05da0c"
+        }
+      },
+      "old_body_locally_available": false,
+      "prior_pagewide_image_refs": 13,
+      "prior_pagewide_video_refs": 0,
+      "prior_pagewide_audio_refs": 0,
+      "app_catalogue_slug": "sri-narasimha-pranama",
+      "app_route_candidate": "/bhajans/sri-narasimha-pranama",
+      "app_puja_reference": true,
+      "app_data_dependency": "D1 prayers and prayer_verses; not queried",
+      "local_payload_exact_matches": 0,
+      "local_api_list_exact_matches": 0,
+      "local_match_metadata_exact_matches": 0,
+      "public_acharya_work_exact_ids": [],
+      "distinct_local_quote_layer_sets": 2,
+      "prayer_typo_metadata_entries": 0,
+      "complete_text_verified": false,
+      "candidate_not_publicly_verified": true,
+      "redirect_ready": false,
+      "final_exclusion": false,
+      "needs_ru": "Опись Tilda фиксирует точные SHA/размеры тела и оболочки; байты локально отсутствуют. Для полного переноса Claude должен передать только разрешённые HTML files/page49202837body.html и page49202837.html, сверенные с SHA; затем проверить все текстовые блоки, слои перевода/транслитерации, атрибуцию и права, отдельные медиа-указатели и точные RU/EN цели. В коде приложения есть slug /bhajans/sri-narasimha-pranama, D1-данные не запрашивались; 2 неодинаковых наборов локальных цитат не доказывают полный старый текст. Не считать app-маршрут полной заменой или открытым веб-адресом.",
+      "local_quote_occurrence_count": 11,
+      "example_public_quote_pointer": "data/pkl/prahlada.json"
+    },
+    {
+      "source_url": "https://iskcone.com/ru/srila-prabhupada-pranama-mantra",
+      "main": "a557dc7387debca666900b81086a2965a52c1205",
+      "tilda_id": "49203471",
+      "old_heading_prior": "Пранама мантра Шриле Прабхупаде",
+      "old_http_prior": "200",
+      "old_checked_utc": "2026-12-31T19:40:38.229088+00:00",
+      "archive_index": {
+        "body": {
+          "path": "archive/tilda-export/iskcone/files/page49203471body.html",
+          "bytes": 43683,
+          "sha256": "8dc12651c071d07724977fb5ac2ffa2ae72d6879880bddf7efd4469843c189ab"
+        },
+        "shell": {
+          "path": "archive/tilda-export/iskcone/page49203471.html",
+          "bytes": 50104,
+          "sha256": "720fbd5ff79c46fe0fbed6a54f8054fa465516d57d639fa280b87d303f1f863c"
+        },
+        "css": {
+          "path": "archive/tilda-export/iskcone/css/tilda-blocks-page49203471.min.css",
+          "bytes": 25152,
+          "sha256": "573e7bbfda6ce53a958b89441f1794dcd8ddddccdf24b7dd5788e7274a05da0c"
+        }
+      },
+      "old_body_locally_available": false,
+      "prior_pagewide_image_refs": 13,
+      "prior_pagewide_video_refs": 0,
+      "prior_pagewide_audio_refs": 0,
+      "app_catalogue_slug": "srila-prabhupada-pranama-mantra",
+      "app_route_candidate": "/bhajans/srila-prabhupada-pranama-mantra",
+      "app_puja_reference": false,
+      "app_data_dependency": "D1 prayers and prayer_verses; not queried",
+      "local_payload_exact_matches": 0,
+      "local_api_list_exact_matches": 0,
+      "local_match_metadata_exact_matches": 0,
+      "public_acharya_work_exact_ids": [],
+      "distinct_local_quote_layer_sets": 3,
+      "prayer_typo_metadata_entries": 1,
+      "complete_text_verified": false,
+      "candidate_not_publicly_verified": true,
+      "redirect_ready": false,
+      "final_exclusion": false,
+      "needs_ru": "Опись Tilda фиксирует точные SHA/размеры тела и оболочки; байты локально отсутствуют. Для полного переноса Claude должен передать только разрешённые HTML files/page49203471body.html и page49203471.html, сверенные с SHA; затем проверить все текстовые блоки, слои перевода/транслитерации, атрибуцию и права, отдельные медиа-указатели и точные RU/EN цели. В коде приложения есть slug /bhajans/srila-prabhupada-pranama-mantra, D1-данные не запрашивались; 3 неодинаковых наборов локальных цитат не доказывают полный старый текст. Не считать app-маршрут полной заменой или открытым веб-адресом. В журнале поправок молитв есть точечная строка; редакцию сверить отдельно, не исправлять исходный текст по памяти.",
+      "local_quote_occurrence_count": 8,
+      "example_public_quote_pointer": "data/pkl/prabhupada.json"
+    },
+    {
+      "source_url": "https://iskcone.com/ru/prasada-mantra",
+      "main": "a557dc7387debca666900b81086a2965a52c1205",
+      "tilda_id": "49229555",
+      "old_heading_prior": "Мантры для предложения пищи",
+      "old_http_prior": "200",
+      "old_checked_utc": "2026-12-31T19:40:47.090719+00:00",
+      "archive_index": {
+        "body": {
+          "path": "archive/tilda-export/iskcone/files/page49229555body.html",
+          "bytes": 70259,
+          "sha256": "3c173f838dc7cf67ed0454daaa16ef6aab3a271f2edebc024c10d7100c59b131"
+        },
+        "shell": {
+          "path": "archive/tilda-export/iskcone/page49229555.html",
+          "bytes": 77214,
+          "sha256": "f7bd5931726e6f2a58d44c44ce2dfaf372fe87778de9b8749c990b70c726779e"
+        },
+        "css": {
+          "path": "archive/tilda-export/iskcone/css/tilda-blocks-page49229555.min.css",
+          "bytes": 29751,
+          "sha256": "749bb9f06304f0bce6886457b48fcfd63f63a419dfeb5155c7bb93212c15d292"
+        }
+      },
+      "old_body_locally_available": false,
+      "prior_pagewide_image_refs": 15,
+      "prior_pagewide_video_refs": 0,
+      "prior_pagewide_audio_refs": 0,
+      "app_catalogue_slug": "prasada-mantra",
+      "app_route_candidate": "/bhajans/prasada-mantra",
+      "app_puja_reference": true,
+      "app_data_dependency": "D1 prayers and prayer_verses; not queried",
+      "local_payload_exact_matches": 0,
+      "local_api_list_exact_matches": 0,
+      "local_match_metadata_exact_matches": 0,
+      "public_acharya_work_exact_ids": [],
+      "distinct_local_quote_layer_sets": 2,
+      "prayer_typo_metadata_entries": 1,
+      "complete_text_verified": false,
+      "candidate_not_publicly_verified": true,
+      "redirect_ready": false,
+      "final_exclusion": false,
+      "needs_ru": "Опись Tilda фиксирует точные SHA/размеры тела и оболочки; байты локально отсутствуют. Для полного переноса Claude должен передать только разрешённые HTML files/page49229555body.html и page49229555.html, сверенные с SHA; затем проверить все текстовые блоки, слои перевода/транслитерации, атрибуцию и права, отдельные медиа-указатели и точные RU/EN цели. В коде приложения есть slug /bhajans/prasada-mantra, D1-данные не запрашивались; 2 неодинаковых наборов локальных цитат не доказывают полный старый текст. Не считать app-маршрут полной заменой или открытым веб-адресом. В журнале поправок молитв есть точечная строка; редакцию сверить отдельно, не исправлять исходный текст по памяти.",
+      "local_quote_occurrence_count": 7,
+      "example_public_quote_pointer": "data/pkl/ganapati-swami.json"
+    }
+  ]
+}

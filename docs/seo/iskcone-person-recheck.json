@@ -1,0 +1,928 @@
+{
+  "main": "a557dc7387debca666900b81086a2965a52c1205",
+  "method": "Local previous snapshots and GitHub source only. No old-site requests. Pagewide counters are references, not unique files. Roster profile lengths are prior index values, not proof of completeness or a live URL. Compare exact long Tilda records only for live landing with archived HTML.",
+  "rows": [
+    {
+      "source_url": "https://iskcone.com/ru/svarupa-damodara-goswami",
+      "source_tilda_id": "10726619",
+      "source_status_prior": "200",
+      "source_archive_body_bytes": 86061,
+      "source_pagewide_refs": {
+        "image_references": 21,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "roster_id": "svarupa-damodara-goswami",
+      "roster_row": "A29",
+      "roster_card": "глубокая",
+      "roster_profile_chars": 40598,
+      "entity_registry_id": "svarupa-damodara",
+      "entity_registry_public_name_ru": "Сварупа Дамодара Госвами",
+      "entity_registry_aliases": "",
+      "registry_identity_note": "Список Дхамы и CSV используют разные ID; тождество имени установлено, маршрут не доказан.",
+      "local_profile_lengths": {
+        "profiles_auto": {},
+        "profiles_curated": {
+          "summary": 58,
+          "biography": 165,
+          "contribution": 58
+        },
+        "profiles_longform": {
+          "longform": 7339
+        }
+      },
+      "murti_pointer_in_code": "/media/site/6e3406e20ca83389bfc2.jpeg",
+      "public_landing": null,
+      "full_parity": false,
+      "redirect_ready": false,
+      "source_body_snapshot": {
+        "htmlSha256": "3183af45545ee671d9f101a7666f471682ccb2b7548cf63cc6fd704f13621e83",
+        "bodyRecordCount": 29,
+        "bodyCharacterCount": 13578,
+        "original_image_refs": 4,
+        "text_records": [
+          {
+            "record": "rec182073175",
+            "characters": 24,
+            "sha256": "3f679579639463ed442c4fd31d0a67c991209c98dbfb71534e935276197d6213"
+          },
+          {
+            "record": "rec360695753",
+            "characters": 266,
+            "sha256": "9e6431a90df9014fb3115ffe8047ceb8d23c367dec6103bca8932fb313b5117b"
+          },
+          {
+            "record": "rec182096720",
+            "characters": 60,
+            "sha256": "e838abe2ecdf2648b749b5ac6e20ae3be46fd68dc12b389c6b50d03f601c95f7"
+          },
+          {
+            "record": "rec182120203",
+            "characters": 144,
+            "sha256": "63a981169cd4a056365ebea5557ab69fb7310de71f62a5aeee206810bb6c15f8"
+          },
+          {
+            "record": "rec183803692",
+            "characters": 268,
+            "sha256": "038aff2d265ed307f2d96d3364e45d112f6ecf6cbe09734467e9393a87482bf8"
+          },
+          {
+            "record": "rec184766004",
+            "characters": 520,
+            "sha256": "d773631eb13ff44a2ea97d15de2b45240dbbd3d14a445482322fad1001e5092a"
+          },
+          {
+            "record": "rec182105023",
+            "characters": 1258,
+            "sha256": "a0ecae9c3342ef850d6290f9e7e2573b17d9e866b4e26bb143c7b364efd7b375"
+          },
+          {
+            "record": "rec183351144",
+            "characters": 215,
+            "sha256": "9677a6d53acc920aabdd48936854d4830d834ff34d4ca2850389fbd77ad22ae5"
+          },
+          {
+            "record": "rec182123736",
+            "characters": 234,
+            "sha256": "20b88a580bbe8a8eeb2e91904582284ea349df396caa55743f0d61d71385207b"
+          },
+          {
+            "record": "rec182213674",
+            "characters": 697,
+            "sha256": "7c03ffd7234eeb455bbcb629b06c2085d5f7a043d414109c10edf5feb9384d5d"
+          },
+          {
+            "record": "rec182215115",
+            "characters": 130,
+            "sha256": "cc8de1c78d61dc0a3139c12d1599e35b906e10b3a9e664c95a18bc8106d2a8ff"
+          },
+          {
+            "record": "rec182216239",
+            "characters": 556,
+            "sha256": "5abe5108557f1cdc8f2baf51a845ba7f22ddc7e44b8c377d7b65dce2fa7569c5"
+          },
+          {
+            "record": "rec182218255",
+            "characters": 130,
+            "sha256": "76223cf59015a547d0668c61e478bae875f7311f4c96879fba9ba171677c6128"
+          },
+          {
+            "record": "rec182222560",
+            "characters": 1963,
+            "sha256": "e918ea3af36e5dd8273b1f2414fb0827019f011bcaa5ed46f0254192092fe4e3"
+          },
+          {
+            "record": "rec182322722",
+            "characters": 289,
+            "sha256": "74d95802a1a6ad27b319ba64a59c0a34fdcae15fdd15a22a64eb9da88cd90cf7"
+          },
+          {
+            "record": "rec184765233",
+            "characters": 355,
+            "sha256": "f5bf7e471094a73dd31bb09b17a6c48bdad6f0c2128ad4312617d80862ea5ae1"
+          },
+          {
+            "record": "rec184770435",
+            "characters": 31,
+            "sha256": "0caa5fcab2bc589574d0f8b71f53ff1fc53580f42c83475c4afbcc7628f1cf7f"
+          },
+          {
+            "record": "rec184765279",
+            "characters": 170,
+            "sha256": "01bbf50cbc7a2aab94b341228f026830ab960cbba736066e3e50141248e4c288"
+          },
+          {
+            "record": "rec182229788",
+            "characters": 1591,
+            "sha256": "f1d61f0fe7f7fe6c5af23effd5f010a672207df651f06a745bfdab2a9b239278"
+          },
+          {
+            "record": "rec184762939",
+            "characters": 216,
+            "sha256": "cf76f0a161f02c828868b75f21fc04cc09a7e7f1d05c5fed02f0f3ee3b13e4c5"
+          },
+          {
+            "record": "rec183806815",
+            "characters": 461,
+            "sha256": "90f01f27d9ca74cbdff54aafdacd4c7a3ed348d30d994ef2d2d47e3107f75d81"
+          },
+          {
+            "record": "rec183802364",
+            "characters": 138,
+            "sha256": "f7c9571c941b0c37e3044245fadd2a2d65def44ec252514b33e43a000467d8f6"
+          },
+          {
+            "record": "rec183802314",
+            "characters": 623,
+            "sha256": "d406b59d8811eaac7d1055d2e836ed84b148f52ec16511d0f90110a73aa73889"
+          },
+          {
+            "record": "rec184755638",
+            "characters": 271,
+            "sha256": "a70d7f2cb1f659db4a7c4a8f96f9a0b5889923f1cf2bcc646dcd9e120f6da1c8"
+          },
+          {
+            "record": "rec184756476",
+            "characters": 1388,
+            "sha256": "dd81f36d787586c631ede0ab35ebb57a969a388957a93ee8c3e86f33e5676828"
+          },
+          {
+            "record": "rec182260658",
+            "characters": 368,
+            "sha256": "6fe824e37287bd5b6991e08e633d43934dfea61d21a1d978afcdbce68b6d158e"
+          },
+          {
+            "record": "rec182311665",
+            "characters": 944,
+            "sha256": "b415341a409880c46393351612f79fc86654f04d068968a662d27db24ac8b811"
+          },
+          {
+            "record": "rec192410040",
+            "characters": 123,
+            "sha256": "0da06f5c3bf0082e032cf08e2061c502eccc9a4c2350f6481c649abb08472c68"
+          },
+          {
+            "record": "rec182320923",
+            "characters": 145,
+            "sha256": "ca37a113457755736a1c376313e647418cc905a89a19724346f918a6052fd0f7"
+          }
+        ]
+      },
+      "needs_ru": "Имя и запись каталога согласуются; самостоятельной live-страницы из HEADS нет. Сверить исходные 29 текстовых блоков и 4 оригинальных указателей с будущей принятой страницей. Уточнить разные идентификаторы списка Дхамы и реестра приложения."
+    },
+    {
+      "source_url": "https://iskcone.com/ru/ramananda-rai",
+      "source_tilda_id": "10738405",
+      "source_status_prior": "200",
+      "source_archive_body_bytes": 75342,
+      "source_pagewide_refs": {
+        "image_references": 19,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "roster_id": "ramananda-raya",
+      "roster_row": "A30",
+      "roster_card": "глубокая",
+      "roster_profile_chars": 83803,
+      "entity_registry_id": "ramananda-raya",
+      "entity_registry_public_name_ru": "Рамананда Рай",
+      "entity_registry_aliases": "",
+      "registry_identity_note": "Совпадает ID или установленный орфографический вариант имени.",
+      "local_profile_lengths": {
+        "profiles_auto": {},
+        "profiles_curated": {
+          "summary": 67,
+          "biography": 182,
+          "contribution": 75
+        },
+        "profiles_longform": {
+          "longform": 5688
+        }
+      },
+      "murti_pointer_in_code": "/media/site/e00272339d886fd7e3ce.jpeg",
+      "public_landing": {
+        "status": "live",
+        "canonical_ru": "/ru/ramananda-ray",
+        "canonical_en": "/ramananda-ray",
+        "old_slug_is_explicit_alias": true,
+        "story_sections": 12,
+        "sources": 34,
+        "notes": 3,
+        "media_kinds": {
+          "image": 3,
+          "video": 0,
+          "audio": 0
+        },
+        "ru_characters_in_source_strings": 13858,
+        "source_exact_comparison": {
+          "long_records": 16,
+          "exact_matches": 0,
+          "records": [
+            {
+              "record": "rec360986389",
+              "characters": 279,
+              "exact_in_current_ru_strings": false
+            },
+            {
+              "record": "rec184973386",
+              "characters": 193,
+              "exact_in_current_ru_strings": false
+            },
+            {
+              "record": "rec184973385",
+              "characters": 171,
+              "exact_in_current_ru_strings": false
+            },
+            {
+              "record": "rec185262277",
+              "characters": 282,
+              "exact_in_current_ru_strings": false
+            },
+            {
+              "record": "rec184973387",
+              "characters": 779,
+              "exact_in_current_ru_strings": false
+            },
+            {
+              "record": "rec185269800",
+              "characters": 125,
+              "exact_in_current_ru_strings": false
+            },
+            {
+              "record": "rec185265286",
+              "characters": 4012,
+              "exact_in_current_ru_strings": false
+            },
+            {
+              "record": "rec185269304",
+              "characters": 212,
+              "exact_in_current_ru_strings": false
+            },
+            {
+              "record": "rec185695034",
+              "characters": 545,
+              "exact_in_current_ru_strings": false
+            },
+            {
+              "record": "rec185696341",
+              "characters": 180,
+              "exact_in_current_ru_strings": false
+            },
+            {
+              "record": "rec185259744",
+              "characters": 1123,
+              "exact_in_current_ru_strings": false
+            },
+            {
+              "record": "rec186991159",
+              "characters": 208,
+              "exact_in_current_ru_strings": false
+            },
+            {
+              "record": "rec185270406",
+              "characters": 355,
+              "exact_in_current_ru_strings": false
+            },
+            {
+              "record": "rec185269950",
+              "characters": 148,
+              "exact_in_current_ru_strings": false
+            },
+            {
+              "record": "rec186993537",
+              "characters": 3003,
+              "exact_in_current_ru_strings": false
+            },
+            {
+              "record": "rec186994638",
+              "characters": 789,
+              "exact_in_current_ru_strings": false
+            }
+          ],
+          "original_old_image_refs_in_current_record_json": 0
+        }
+      },
+      "full_parity": false,
+      "redirect_ready": false,
+      "source_body_snapshot": {
+        "htmlSha256": "9e334d6d067ee583d1dfda40ea6227d2b7c880cd05e83108b13da04935079a25",
+        "bodyRecordCount": 17,
+        "bodyCharacterCount": 12417,
+        "original_image_refs": 3,
+        "text_records": [
+          {
+            "record": "rec182232580",
+            "characters": 13,
+            "sha256": "f78594798f5155fe29a093d2fbf526bd44bd5649cd995510ad4990c08f265540"
+          },
+          {
+            "record": "rec360986389",
+            "characters": 279,
+            "sha256": "d2973f0f51ff09182dd9e61bc1fcf2b132d61a8a9e297518e4b9ab94c5ac2d55"
+          },
+          {
+            "record": "rec184973386",
+            "characters": 193,
+            "sha256": "48d0a8a822570813ab7177510cd6f7ff01d3b1b1ed7e86752b74c8a3660bb3d4"
+          },
+          {
+            "record": "rec184973385",
+            "characters": 171,
+            "sha256": "7979f8b6e039304f547ffe74b96acecf63d5005d510b67ee7693572238c37c4a"
+          },
+          {
+            "record": "rec185262277",
+            "characters": 282,
+            "sha256": "aea50e4b81080ee219bf609e7dfb3654761e821a1e827bb6aaf81706db982760"
+          },
+          {
+            "record": "rec184973387",
+            "characters": 779,
+            "sha256": "e6567ad261342a143dbd0bfdae3ad473cd84a7db3513ed80d613a10eee5b0139"
+          },
+          {
+            "record": "rec185269800",
+            "characters": 125,
+            "sha256": "4c7528054774b098eb70a7f6a75ee283e864cea075f258b73d6ed16e3ac634f0"
+          },
+          {
+            "record": "rec185265286",
+            "characters": 4012,
+            "sha256": "961c548a2e0e196bac1e26db08a6b3be1177ebc49067be4432fcf2c0bcd03695"
+          },
+          {
+            "record": "rec185269304",
+            "characters": 212,
+            "sha256": "e9d49655dda512867068a7750c9e6dd03412db39dda1a833f3ebd54df5db48a0"
+          },
+          {
+            "record": "rec185695034",
+            "characters": 545,
+            "sha256": "2bc81b99a46cfd0ea267173d67e9da6f82072547d378b73506281ffc4b8b0a2c"
+          },
+          {
+            "record": "rec185696341",
+            "characters": 180,
+            "sha256": "d25e1972dfa90fb3715e67455b747799bb1f2027fd87bce21365ca16690e4c4f"
+          },
+          {
+            "record": "rec185259744",
+            "characters": 1123,
+            "sha256": "1b2bd833954d775d8759296923261bea5a3c71fb63f56937858be08c93714500"
+          },
+          {
+            "record": "rec186991159",
+            "characters": 208,
+            "sha256": "64fc6fff80d460651c0f7212e99cf0f0f804b695bac1a9ba47f1030c11c6b828"
+          },
+          {
+            "record": "rec185270406",
+            "characters": 355,
+            "sha256": "cf92150412dc2c583a99c964a034769fc99b4fbfd5ba2c534a7ef9970f8b8ed4"
+          },
+          {
+            "record": "rec185269950",
+            "characters": 148,
+            "sha256": "be23bdea91275d4bc6ce42249ab3684ce88421688799a50fabbebeb8cb24b2c7"
+          },
+          {
+            "record": "rec186993537",
+            "characters": 3003,
+            "sha256": "252eb748de1d53fce90324d50f74e036c5d545a4a383e14da61b7d52fc4ccc28"
+          },
+          {
+            "record": "rec186994638",
+            "characters": 789,
+            "sha256": "016f48a7f0137dfe931183c2d6c5e4b68c86a1fffd312f42fd3d1ef203dfaca3"
+          }
+        ]
+      },
+      "needs_ru": "Собственный live-адрес и явный alias подтверждены по main; эквивалентность 17 исходных блоков, цитат, редакций, трёх исходных изображений и прав не подтверждена. Нужна приёмка Claude."
+    },
+    {
+      "source_url": "https://iskcone.com/ru/madhavendra-puri",
+      "source_tilda_id": "10811748",
+      "source_status_prior": "200",
+      "source_archive_body_bytes": 74799,
+      "source_pagewide_refs": {
+        "image_references": 19,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "roster_id": "madhavendra-puri",
+      "roster_row": "A31",
+      "roster_card": "глубокая",
+      "roster_profile_chars": 8658,
+      "entity_registry_id": "madhavendra-puri",
+      "entity_registry_public_name_ru": "Мадхавендра Пури",
+      "entity_registry_aliases": "",
+      "registry_identity_note": "Совпадает ID или установленный орфографический вариант имени.",
+      "local_profile_lengths": {
+        "profiles_auto": {},
+        "profiles_curated": {
+          "summary": 118,
+          "biography": 245,
+          "contribution": 432
+        },
+        "profiles_longform": {
+          "longform": 2518
+        }
+      },
+      "murti_pointer_in_code": "/media/site/a482dce257c7ce9c5b5b.jpeg",
+      "public_landing": null,
+      "full_parity": false,
+      "redirect_ready": false,
+      "needs_ru": "Имя и запись каталога согласуются; самостоятельной live-страницы из HEADS нет. Исходный HTML тела в локальной выборке отсутствует: нужна разрешённая архивная страница, полный текст, медиа и права."
+    },
+    {
+      "source_url": "https://iskcone.com/ru/prabodhananda-saraswati-thakur",
+      "source_tilda_id": "10757147",
+      "source_status_prior": "200",
+      "source_archive_body_bytes": 85350,
+      "source_pagewide_refs": {
+        "image_references": 27,
+        "video_references": 3,
+        "audio_references": 0
+      },
+      "roster_id": "prabodhananda-saraswati-thakur",
+      "roster_row": "A65",
+      "roster_card": "базовая",
+      "roster_profile_chars": 2616,
+      "entity_registry_id": "prabodhananda-saraswati-thakur",
+      "entity_registry_public_name_ru": "Прабодхананда Сарасвати",
+      "entity_registry_aliases": "",
+      "registry_identity_note": "Совпадает ID или установленный орфографический вариант имени.",
+      "local_profile_lengths": {
+        "profiles_auto": {},
+        "profiles_curated": {
+          "summary": 108,
+          "biography": 157,
+          "contribution": 366
+        },
+        "profiles_longform": {
+          "longform": 1000
+        }
+      },
+      "murti_pointer_in_code": "/media/site/6fdb8e34451497614d9d.jpeg",
+      "public_landing": null,
+      "full_parity": false,
+      "redirect_ready": false,
+      "needs_ru": "Имя и запись каталога согласуются; самостоятельной live-страницы из HEADS нет. Исходный HTML тела в локальной выборке отсутствует: нужна разрешённая архивная страница, полный текст, медиа и права."
+    },
+    {
+      "source_url": "https://iskcone.com/ru/jahnava-thakurani",
+      "source_tilda_id": "10757204",
+      "source_status_prior": "200",
+      "source_archive_body_bytes": 108188,
+      "source_pagewide_refs": {
+        "image_references": 39,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "roster_id": "jahnavi-devi",
+      "roster_row": "A66",
+      "roster_card": "глубокая",
+      "roster_profile_chars": 4863,
+      "entity_registry_id": "jahnavi-devi",
+      "entity_registry_public_name_ru": "Джахнави-деви",
+      "entity_registry_aliases": "",
+      "registry_identity_note": "Совпадает ID или установленный орфографический вариант имени.",
+      "local_profile_lengths": {
+        "profiles_auto": {},
+        "profiles_curated": {
+          "summary": 110,
+          "biography": 169,
+          "contribution": 318
+        },
+        "profiles_longform": {
+          "longform": 811
+        }
+      },
+      "murti_pointer_in_code": "/media/site/49946a0ed07e08c37e5f.jpeg",
+      "public_landing": null,
+      "full_parity": false,
+      "redirect_ready": false,
+      "needs_ru": "Имя и запись каталога согласуются; самостоятельной live-страницы из HEADS нет. Исходный HTML тела в локальной выборке отсутствует: нужна разрешённая архивная страница, полный текст, медиа и права."
+    },
+    {
+      "source_url": "https://iskcone.com/ru/yamuna-devi-dasi",
+      "source_tilda_id": "18708239",
+      "source_status_prior": "200",
+      "source_archive_body_bytes": 204242,
+      "source_pagewide_refs": {
+        "image_references": 217,
+        "video_references": 3,
+        "audio_references": 0
+      },
+      "roster_id": "yamuna-devi",
+      "roster_row": "A87",
+      "roster_card": "базовая",
+      "roster_profile_chars": 920,
+      "entity_registry_id": null,
+      "entity_registry_public_name_ru": null,
+      "entity_registry_aliases": null,
+      "registry_identity_note": "В реестре приложения нет этой ID; не подменять Ямуначарьей.",
+      "local_profile_lengths": {
+        "profiles_auto": {},
+        "profiles_curated": {},
+        "profiles_longform": {}
+      },
+      "murti_pointer_in_code": "/media/site/d94145dd4de1a21542f4.jpeg",
+      "public_landing": null,
+      "full_parity": false,
+      "redirect_ready": false,
+      "needs_ru": "В списке Дхамы имеется одноимённая карточка, ID не найдена в entities_all.csv, отдельной live-страницы нет. 217 ссылок изображений и 3 видео страницы требуют поэлементной описи, источников и прав; не подменять Ямуначарьей."
+    },
+    {
+      "source_url": "https://iskcone.com/ru/raghunath-das-goswami",
+      "source_tilda_id": "22264235",
+      "source_status_prior": "200",
+      "source_archive_body_bytes": 188998,
+      "source_pagewide_refs": {
+        "image_references": 27,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "roster_id": "raghunatha-das-goswami",
+      "roster_row": "A59",
+      "roster_card": "глубокая",
+      "roster_profile_chars": 110804,
+      "entity_registry_id": "raghunatha-das-goswami",
+      "entity_registry_public_name_ru": "Рагхунатха дас Госвами",
+      "entity_registry_aliases": "",
+      "registry_identity_note": "Совпадает ID или установленный орфографический вариант имени.",
+      "local_profile_lengths": {
+        "profiles_auto": {},
+        "profiles_curated": {
+          "summary": 123,
+          "biography": 267,
+          "contribution": 480
+        },
+        "profiles_longform": {
+          "longform": 2772
+        }
+      },
+      "murti_pointer_in_code": "/media/site/ed05a505632343e3d060.jpeg",
+      "public_landing": null,
+      "full_parity": false,
+      "redirect_ready": false,
+      "source_body_snapshot": {
+        "htmlSha256": "d3830d864cde8ca742339f5696e3bc25317a86613f3ea0eea4ffd21f7036eef0",
+        "bodyRecordCount": 36,
+        "bodyCharacterCount": 65803,
+        "original_image_refs": 7,
+        "text_records": [
+          {
+            "record": "rec359738398",
+            "characters": 21,
+            "sha256": "310984a2283cd1ec686161b5f1ca674aa8b451e73f9c316045098e32c07c3923"
+          },
+          {
+            "record": "rec359741369",
+            "characters": 275,
+            "sha256": "3c65c73e46148150c1ebf3b65e4b26568b63a7be5c9b4f4469223c1044bb0018"
+          },
+          {
+            "record": "rec365451636",
+            "characters": 499,
+            "sha256": "3b3c123b8b1cc129d35feed3099662bcfc7898d3b6fd08192579ee36809f5f64"
+          },
+          {
+            "record": "rec360311402",
+            "characters": 1635,
+            "sha256": "6050e7f732a04cd1f7e3ac75263409d8e3c62c4cf716653dbaa6c946aa23d4e6"
+          },
+          {
+            "record": "rec367140617",
+            "characters": 76,
+            "sha256": "40800dac37b243982ba9ea1897676e52d60c47d03e1de84cad4a8e4f796599c6"
+          },
+          {
+            "record": "rec360311974",
+            "characters": 266,
+            "sha256": "dd764afb515cbd4258b6f75e4ef2315b912dc34c0c4c4935857f43f223173e60"
+          },
+          {
+            "record": "rec365246180",
+            "characters": 1672,
+            "sha256": "91f681d3d8958d0385c7931d30712fd805c296b07281b64be693bf1c4ae68009"
+          },
+          {
+            "record": "rec360313172",
+            "characters": 1953,
+            "sha256": "fbb5b6e2b2f2efb9e6ba1f65664be4b0079a9e66b1155e69583258b7568e72eb"
+          },
+          {
+            "record": "rec365398092",
+            "characters": 446,
+            "sha256": "a9543af017927b83c0beceef61bd872bc41f2d3ba54ca23e8549de2ba60d63d5"
+          },
+          {
+            "record": "rec360318215",
+            "characters": 2866,
+            "sha256": "63f9105d8aed9a2357d895054d90b180aa7ce87170fcafdc0b377473d660d400"
+          },
+          {
+            "record": "rec361249742",
+            "characters": 942,
+            "sha256": "6490e6132a0f0f116c9c99ba2d8fa68b43d4a9670c1d0bd066425f6b9b86b32f"
+          },
+          {
+            "record": "rec361352360",
+            "characters": 1053,
+            "sha256": "368dac421c961cf96df73e81783ad12632e3a273e230008eb598852ba4183f58"
+          },
+          {
+            "record": "rec367141856",
+            "characters": 6461,
+            "sha256": "06e561fff80e52a9149cf89ab4d3fcb6e0f1637dad4eafdf3f22a807da019968"
+          },
+          {
+            "record": "rec367141927",
+            "characters": 100,
+            "sha256": "f6e88c424220441048c67962bfea2724075ac7d852ab783622f1f5fcf801033b"
+          },
+          {
+            "record": "rec361426287",
+            "characters": 3119,
+            "sha256": "fda2f7c73dbb8be3f93c07af9e9187631681b9745180654d7d6842307fa308e1"
+          },
+          {
+            "record": "rec367149611",
+            "characters": 65,
+            "sha256": "73601d97b2247e954581c8fa638fa03bead63684b22823215088279082536d99"
+          },
+          {
+            "record": "rec361426765",
+            "characters": 4697,
+            "sha256": "afff5d02763ea334a14ec30cc4eaa7edc8ab445db8b3fc768f658ea52312e52c"
+          },
+          {
+            "record": "rec360318747",
+            "characters": 4422,
+            "sha256": "e146b4e6c86ada36e2c6cf6d99c4dedb77a6ed5265b03d6556a835b6f50890e8"
+          },
+          {
+            "record": "rec360318959",
+            "characters": 2085,
+            "sha256": "45ea2c66c27ec054ead55f7c62755c14c21b4a9ed73974d7491d78065bc1e5e0"
+          },
+          {
+            "record": "rec360319766",
+            "characters": 850,
+            "sha256": "4e1394b4d5f9752fc3385b3e70fe9a6817d458c7362172deabfb611ef62a1190"
+          },
+          {
+            "record": "rec360319778",
+            "characters": 3408,
+            "sha256": "f8fce8ede059777f7253d789113499550bc99dee058238e9b8e0ff4c5dd8d96c"
+          },
+          {
+            "record": "rec360321671",
+            "characters": 2216,
+            "sha256": "fa06f1585a696f302d4473fbd44db0f1f722f825c8b0b4dfb573fe037dc8bd12"
+          },
+          {
+            "record": "rec360321750",
+            "characters": 2668,
+            "sha256": "c46f8322698a9b7e4fb7fb58ba90b87df21c20332641af0ea1bda5074cbd6ae5"
+          },
+          {
+            "record": "rec363923945",
+            "characters": 984,
+            "sha256": "8820a7bf81fc10acca2a43f624a7cfea7b18b0aa6ee30cdae91cefe874f6d00a"
+          },
+          {
+            "record": "rec360322724",
+            "characters": 3475,
+            "sha256": "55f4c934f36aec361b27d1b16a2b811a917c159f490dc9934c05e2ef64235bd7"
+          },
+          {
+            "record": "rec360322779",
+            "characters": 3434,
+            "sha256": "82b8b23defee56b81140c7871c86c62048dbb32b169a48fe59c82a21d986ea78"
+          },
+          {
+            "record": "rec364348360",
+            "characters": 3392,
+            "sha256": "791333532b59ca4c769e9563c18c5b9e2a94e6899bf025746742cf42fc09e6f8"
+          },
+          {
+            "record": "rec367145521",
+            "characters": 63,
+            "sha256": "4af42da11f64b966a6e4af7ddf20ee3fb1539b91d5412a2c07dd1b660ad3d4e6"
+          },
+          {
+            "record": "rec360322908",
+            "characters": 1943,
+            "sha256": "2a57cdc2366b170f75b2460283a244c68394a67dc31b8deb8fd3995c3dbe23f0"
+          },
+          {
+            "record": "rec360323195",
+            "characters": 1027,
+            "sha256": "c4a7e030badb753d9f24103ccc022cb2ab7980876717b16a4fb9100e0ac5c04e"
+          },
+          {
+            "record": "rec360323420",
+            "characters": 1689,
+            "sha256": "633bd01b283c66a3d92f3a51b8ad777f8593c68b7af6d2b98fdc5ed6edc2ccad"
+          },
+          {
+            "record": "rec360323510",
+            "characters": 591,
+            "sha256": "d8f12d7df4eda788426359a87c86b22573a0dc2642548a9cbb6a9a86ddbff280"
+          },
+          {
+            "record": "rec360323770",
+            "characters": 1491,
+            "sha256": "57469a6ca8d1d9d4a2860844f1935b52f18bc14bad0e3e177878545f06142efd"
+          },
+          {
+            "record": "rec365398433",
+            "characters": 3223,
+            "sha256": "94e47fb6365ab1231c996d1fdf50eb97e5a9de31604c71c9d47a766d82deadd0"
+          },
+          {
+            "record": "rec365398537",
+            "characters": 2518,
+            "sha256": "6bed0958d0f2e1e4a03b6c32c97c817e37946b03a7bab9b05dd9a03b4dd9a285"
+          },
+          {
+            "record": "rec365399007",
+            "characters": 178,
+            "sha256": "1218198db9fb2c7e1eeb032a8a62032e4db444069cfdea43726fa9514867fca3"
+          }
+        ]
+      },
+      "needs_ru": "Имя и запись каталога согласуются; самостоятельной live-страницы из HEADS нет. Сверить исходные 36 текстовых блоков и 7 оригинальных указателей с будущей принятой страницей."
+    },
+    {
+      "source_url": "https://iskcone.com/ru/narahari-sarakara-thakur",
+      "source_tilda_id": "95491836",
+      "source_status_prior": "200",
+      "source_archive_body_bytes": 59828,
+      "source_pagewide_refs": {
+        "image_references": 15,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "roster_id": "narahari-sarakara-thakur",
+      "roster_row": "A68",
+      "roster_card": "глубокая",
+      "roster_profile_chars": 4814,
+      "entity_registry_id": "narahari-sarakara-thakur",
+      "entity_registry_public_name_ru": "Нарахари Саракара Тхакур",
+      "entity_registry_aliases": "",
+      "registry_identity_note": "Совпадает ID или установленный орфографический вариант имени.",
+      "local_profile_lengths": {
+        "profiles_auto": {},
+        "profiles_curated": {
+          "summary": 114,
+          "biography": 168,
+          "contribution": 304
+        },
+        "profiles_longform": {
+          "longform": 806
+        }
+      },
+      "murti_pointer_in_code": "/media/site/3a652cbfd132376d1173.jpeg",
+      "public_landing": null,
+      "full_parity": false,
+      "redirect_ready": false,
+      "needs_ru": "Имя и запись каталога согласуются; самостоятельной live-страницы из HEADS нет. Исходный HTML тела в локальной выборке отсутствует: нужна разрешённая архивная страница, полный текст, медиа и права."
+    },
+    {
+      "source_url": "https://iskcone.com/ru/baladeva-vidiabhushana",
+      "source_tilda_id": "95540056",
+      "source_status_prior": "200",
+      "source_archive_body_bytes": 93191,
+      "source_pagewide_refs": {
+        "image_references": 15,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "roster_id": "baladeva-vidyabhushana",
+      "roster_row": "A78",
+      "roster_card": "глубокая",
+      "roster_profile_chars": 6320,
+      "entity_registry_id": "baladeva-vidyabhushana",
+      "entity_registry_public_name_ru": "Баладева Видьябхушана",
+      "entity_registry_aliases": "",
+      "registry_identity_note": "Совпадает ID или установленный орфографический вариант имени.",
+      "local_profile_lengths": {
+        "profiles_auto": {},
+        "profiles_curated": {
+          "summary": 142,
+          "biography": 258,
+          "contribution": 434
+        },
+        "profiles_longform": {
+          "longform": 2139
+        }
+      },
+      "murti_pointer_in_code": "/media/site/c2bcb6730573e2d738ba.jpeg",
+      "public_landing": null,
+      "full_parity": false,
+      "redirect_ready": false,
+      "needs_ru": "Имя и запись каталога согласуются; самостоятельной live-страницы из HEADS нет. Исходный HTML тела в локальной выборке отсутствует: нужна разрешённая архивная страница, полный текст, медиа и права."
+    },
+    {
+      "source_url": "https://iskcone.com/ru/bhugarbha-goswami",
+      "source_tilda_id": "96053176",
+      "source_status_prior": "200",
+      "source_archive_body_bytes": 49938,
+      "source_pagewide_refs": {
+        "image_references": 15,
+        "video_references": 0,
+        "audio_references": 0
+      },
+      "roster_id": "bhugarbha-goswami",
+      "roster_row": "A64",
+      "roster_card": "глубокая",
+      "roster_profile_chars": 5500,
+      "entity_registry_id": "bhugarbha-goswami",
+      "entity_registry_public_name_ru": "Бхугарбха Тхакур",
+      "entity_registry_aliases": "",
+      "registry_identity_note": "Совпадает ID или установленный орфографический вариант имени.",
+      "local_profile_lengths": {
+        "profiles_auto": {},
+        "profiles_curated": {
+          "summary": 99,
+          "biography": 158,
+          "contribution": 321
+        },
+        "profiles_longform": {
+          "longform": 837
+        }
+      },
+      "murti_pointer_in_code": "/media/site/598c099999d166cee97c.jpeg",
+      "public_landing": null,
+      "full_parity": false,
+      "redirect_ready": false,
+      "source_body_snapshot": {
+        "htmlSha256": "06a4b77ef1df8f8b28d59ffc049d6b7eadef0c3f36524fc1bcc4bd564f05b4c4",
+        "bodyRecordCount": 7,
+        "bodyCharacterCount": 1611,
+        "original_image_refs": 1,
+        "text_records": [
+          {
+            "record": "rec1574702221",
+            "characters": 267,
+            "sha256": "84e0d946e565ddc0f80b25792b58657cce7cca728721d340c493536cec43208a"
+          },
+          {
+            "record": "rec1574702231",
+            "characters": 563,
+            "sha256": "8aaec89473424d90f5bf22682eab47dea41ce0b1c26bb85bdcd0e5fe101606d8"
+          },
+          {
+            "record": "rec1574702251",
+            "characters": 130,
+            "sha256": "d81765d8bf9b6c75665f156f91601e056d841924fdf1a4998c9104bd81af67a1"
+          },
+          {
+            "record": "rec1574702261",
+            "characters": 28,
+            "sha256": "93f18d22eaf30aa04275f4a62e43f9088bb19cf969e3d12eff225d8a93af491c"
+          },
+          {
+            "record": "rec1574702271",
+            "characters": 320,
+            "sha256": "0640e8dd78406787b1a230407cdfe0266979b1ab1876567de0350b512e342463"
+          },
+          {
+            "record": "rec1574702281",
+            "characters": 14,
+            "sha256": "c95bc33ec71e6c2803cdbe030d51d0ddad5c0800926082186974773cd8f1d84d"
+          },
+          {
+            "record": "rec1574702291",
+            "characters": 289,
+            "sha256": "4c044c1fc6733035c64a89eebc5bc61aa18a5a2370a9a4fe150b6fc6d0cd2d69"
+          }
+        ]
+      },
+      "needs_ru": "Имя и запись каталога согласуются; самостоятельной live-страницы из HEADS нет. Сверить исходные 7 текстовых блоков и 1 оригинальных указателей с будущей принятой страницей."
+    }
+  ]
+}
