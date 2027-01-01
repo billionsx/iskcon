@@ -2,6 +2,8 @@
 (() => {
   const $ = (s) => document.querySelector(s), body = document.body, list = $("#list"), q = $("#q"), hits = $("#hits"), rail = $("#rail"), who = $("#who"), stage = $("#years"), calm = matchMedia("(prefers-reduced-motion: reduce)");
   let D = null, V = null, search = null, mode = "y", now = "1966", selected = 0, shown = 60, found = [];
+  // A pending history scroll/focus must not override a new user action or input.
+  let userIntent = 0, queryRevision = 0; for (const type of ["pointerdown","keydown","input","wheel","touchstart"]) document.addEventListener(type, () => { userIntent++; }, { capture:true, passive:true });
 
   let ready, loading = false;
   const notice = $("#catalogue-state"), status = $("#catalogue-status"), retry = $("#catalogue-retry");
@@ -48,7 +50,7 @@
     if(change&&q.value)await ask();
     if(go){const h=(m==="y"&&v?list.querySelector('[data-year-head="'+v+'"] h2'):null)||list.querySelector("h2"); if(h){window.scrollTo({top:h.getBoundingClientRect().top+scrollY-96,behavior:"instant"});h.focus({preventScroll:true});}}
   };
-  document.addEventListener("click",async e=>{const b=e.target.closest("[data-y], [data-p]");if(b){e.preventDefault();show(b.dataset.y!==undefined?"y":"p",b.dataset.y??b.dataset.p,true);return;}const n=e.target.closest("[data-i]");if(n){if (!await ready) return;if(!V.ids.includes(+n.dataset.i))return;step({card:+n.dataset.i,cardData:catalogueVersion,q:q.value});open(+n.dataset.i);}});
+  document.addEventListener("click",async e=>{const b=e.target.closest("[data-y], [data-p]");if(b){e.preventDefault();show(b.dataset.y!==undefined?"y":"p",b.dataset.y??b.dataset.p,true);return;}const n=e.target.closest("[data-i]");if(n){if (!await ready) return;if(!V.ids.includes(+n.dataset.i))return;step({card:+n.dataset.i,cardData:catalogueVersion,q:q.value,resultPage:q.value.trim()?pageState():undefined});open(+n.dataset.i);}});
   document.querySelectorAll("#facet input").forEach(x=>x.addEventListener("change",()=>{stage.dataset.mode=rail.dataset.mode=x.value;}));
   const stepFilter=$("#step-filter");
   stepFilter.addEventListener("keydown",e=>{if(e.target.matches("input")&&["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," ","Home","End"].includes(e.key))stepFilter.dataset.keyboard="true";});
@@ -68,13 +70,26 @@
 
   /* ── поиск ── */
   const find = text => (search ??= makeSearch(D, V))(text);
+  // Expanded results belong to this query, initiation stage and exact catalogue version.
+  const pageState = () => ({ q:q.value, step:selected, version:catalogueVersion, shown });
+  const pageLimit = () => { const s=history.state?.resultPage; return s?.q===q.value&&s.step===selected&&s.version===catalogueVersion&&Number.isInteger(s.shown)&&s.shown>=60&&(s.shown-60)%120===0&&s.shown<=D.p.length+120?s.shown:60; };
+  const restoreLimit = () => { if(q.value.trim()&&!hits.hidden){const n=pageLimit();if(n!==shown){shown=n;draw();}} };
+  const revealResult = first => { first.focus({preventScroll:true}); const r=first.getBoundingClientRect(), gap=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sp-2"))||0,top=(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0)+gap,bottom=innerHeight-gap;const dy=r.bottom>bottom?r.bottom-bottom:r.top<top?r.top-top:0;if(dy)window.scrollBy({top:dy,behavior:"instant"}); };
   const draw = () => { hits.innerHTML = `<p class="sum" role="status">${found.length ? `${D.w.found} ${V.num(found.length)}` : D.w.none}</p>${found.length ? `<ul>${found.slice(0, shown).map(V.hit).join("")}</ul>` : ""}${found.length > shown ? `<p class="go-on"><button type="button" class="pill" id="more">${D.w.more}</button></p>` : ""}`; };
-  const ask = async () => { const v = q.value; if (!await ready) return; if (v !== q.value) return; const on = !!v.trim(); body.classList.toggle("asking", on); hits.hidden = !on; $("#clear").hidden = !on; strip(); if (!on) { hits.innerHTML = ""; return; } shown = 60; found = find(v); draw(); };
-  const rememberQuery = () => { try { history.replaceState({ ...history.state, q:q.value, focus:"#q", y:scrollY }, ""); } catch{} };
+  const ask = async () => { const v = q.value; if (!await ready) return; if (v !== q.value) return; const on = !!v.trim(); body.classList.toggle("asking", on); hits.hidden = !on; $("#clear").hidden = !on; strip(); if (!on) { hits.innerHTML = ""; return; } found = find(v); shown = pageLimit(); draw(); };
+  const rememberQuery = () => { queryRevision++; try { const {resultPage,...state}=history.state||{}; history.replaceState({ ...state, q:q.value, focus:"#q", y:scrollY }, ""); } catch{} };
   q.addEventListener("input", () => { rememberQuery(); void ask(); }); $("#ask").addEventListener("submit", (e) => { e.preventDefault(); q.blur(); });
   q.addEventListener("focus", () => { if (innerWidth < 735) setTimeout(() => window.scrollTo({ top: q.getBoundingClientRect().top + scrollY - 76, behavior: calm.matches ? "auto" : "smooth" }), 60); });
   $("#clear").addEventListener("click", () => { q.value = ""; rememberQuery(); void ask(); q.focus(); });
-  hits.addEventListener("click", (e) => { if (e.target.id === "more") { shown += 120; draw(); } });
+  hits.addEventListener("click", e => {
+    const more=e.target.closest("#more"), ul=hits.querySelector("ul");if(!more||!ul)return;
+    const start=shown, end=Math.min(start+120,found.length);if(end<=start)return;
+    const moveFocus=e.detail===0||document.activeElement===more;
+    ul.insertAdjacentHTML("beforeend",found.slice(start,end).map(V.hit).join(""));shown+=120;
+    const first=ul.children[start]?.querySelector("button");if(found.length<=shown)more.closest(".go-on")?.remove();
+    if(moveFocus&&first)revealResult(first);
+    try{history.replaceState({...history.state,q:q.value,resultPage:pageState(),focus:focusKey(),focusData:catalogueVersion,y:scrollY},"");}catch{}
+  });
 
   /* ── карточка ── */
   let back = null; const keepClose = () => { if (who.open && who.scrollHeight > who.clientHeight + 1) who.classList.add("long-card"); };
@@ -98,7 +113,7 @@
   const safeFocus=s=>typeof s.focus==="string"&&s.focus.startsWith("[data-i=")&&s.focusData!==catalogueVersion?(q.value?"#q":"#list h2"):s.focus;
   const restoreList = async () => {const state=safeState(), incoming=arrivingQuery(), value=incoming??state.q;if(typeof value==="string"&&q.value!==value){q.value=value;await ask();}
     if(incoming!==null){try{history.replaceState({...history.state,q:incoming},"");}catch{}return;}
-    if(state.card===undefined&&state.focus){const restore=()=>{try{const el=document.querySelector(safeFocus(state));if(el&&el.getClientRects().length)el.focus({preventScroll:true});if(typeof state.y==="number")window.scrollTo({top:state.y,behavior:"instant"});}catch{}};requestAnimationFrame(()=>requestAnimationFrame(restore));}
+    if(state.card===undefined&&state.focus){const intent=userIntent, active=document.activeElement, restore=()=>{if(intent!==userIntent||active!==document.activeElement)return;try{const el=document.querySelector(safeFocus(state));if(el&&el.getClientRects().length)el.focus({preventScroll:true});if(typeof state.y==="number")window.scrollTo({top:state.y,behavior:"instant"});}catch{}};requestAnimationFrame(()=>requestAnimationFrame(restore));}
   };
 
   const initialise = async () => {
@@ -133,17 +148,18 @@
 
   const closeForHistory = () => who.open ? new Promise(resolve => { who.addEventListener("close",resolve,{once:true});hide(); }) : Promise.resolve();
   addEventListener("popstate",async()=>{if (!await ready) return;const state=safeState(),[m,v0]=place(),n=stageAt(),v=v0??makeView(D,n).DEFAULT;
-    const changed=m!==mode||v!==now||n!==selected, closing=who.open;
+    const changed=m!==mode||v!==now||n!==selected, closing=who.open, intent=userIntent, rev=queryRevision;
     if(closing)await closeForHistory();
     if(state.card!==undefined){
       if(changed)await show(m,v,false,true,n);
+      if(rev===queryRevision){if(typeof state.q==="string"&&q.value!==state.q){q.value=state.q;await ask();}else restoreLimit();}
       if(V.data[state.card])open(state.card);return;
     }
     if(changed)await show(m,v,state.y===undefined,true,n);
-    if(q.value!==(state.q||"")){q.value=state.q||"";await ask();}
+    if(rev===queryRevision){if(q.value!==(state.q||"")){q.value=state.q||"";await ask();}else restoreLimit();}
     if(!changed&&!closing)return;
     const y=state.y;if(y===undefined){if(changed)month();return;}
-    const to=()=>window.scrollTo({top:y,behavior:"instant"});const restore=()=>{if(state.focus){try{const el=document.querySelector(safeFocus(state));if(el&&el.getClientRects().length)el.focus({preventScroll:true});}catch(e){}}};restore();to();requestAnimationFrame(()=>requestAnimationFrame(()=>{to();restore();}));
+    const to=()=>window.scrollTo({top:y,behavior:"instant"});const restore=()=>{if(state.focus){try{const el=document.querySelector(safeFocus(state));if(el&&el.getClientRects().length)el.focus({preventScroll:true});}catch(e){}}};if(intent!==userIntent||rev!==queryRevision)return;restore();to();const active=document.activeElement;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(intent===userIntent&&rev===queryRevision&&active===document.activeElement){to();restore();}}));
   });
 
   /* меню одно на весь сайт (../menu/) */
