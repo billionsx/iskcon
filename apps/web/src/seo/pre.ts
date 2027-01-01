@@ -25,8 +25,13 @@ export const SLOT = "<!--words-->";
 const MENU = /\/menu\.client-[\w-]+\.js$/;
 const menuOf = (files: string): string => { try { return (JSON.parse(files) as { js?: string[] }).js?.find((x) => MENU.test(x)) ?? ""; } catch { return ""; } };
 /** Просьба о файле меню: воркер ставит её в шапке раньше основного кода и стилей (worker.ts), чтобы меню ответило на нажатие, как только его видно. */
-/** Код меню теперь стоит в самой странице до скриптов (tools/seo/text.cjs → window.__mw): отдельной просьбы о файле в шапке нет. */
-export const menuFirst = (_files: string, _path = ""): string => "";
+/* Два пути к живому меню: код меню в самой странице (tools/seo/text.cjs → window.__mw) и ранний модуль в шапке; меню оживляет тот, что успел первым. */
+export const menuFirst = (files: string, path = ""): string => {
+  const m = menuOf(files); if (!m) return "";
+  const here = path ? split(path).slug : "";
+  /* Модуль меню стоит в шапке сразу за просьбой о файле: файл меню уходит в сеть раньше снимка и остального кода в любом браузере; страница до скриптов к этому мигу может быть ещё не разобрана, тогда модуль ждёт её. */
+  return `<link rel="modulepreload" crossorigin fetchpriority="high" href="/${m}"><script type="module" async>import{wireMenu as w,wireFoot as u}from"/${m}";function go(){var f=document.getElementById("first");if(f&&!f.__menu&&f.isConnected){var c=w(f,{scroller:f,onTop:function(){f.scrollTop=0},onGo:function(to,hash){if(to!==${JSON.stringify(here)})return false;if(hash)location.hash=hash;else f.scrollTop=0;return true}}),d=u(f);f.__menu={stop:function(){c.stop();d()}}}}(function t(){var f=document.getElementById("first");if(f&&f.nextSibling||document.readyState!=="loading")go();else setTimeout(t,40)})()</script>`;
+};
 export function first(path: string, html: string, words = "", files = ""): string {
   if (!html) return "";
   const { l } = split(path);   // файла нет — меню оживит основной код
