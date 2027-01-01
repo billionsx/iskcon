@@ -167,3 +167,35 @@ TOTALS №122 совпали; 15/15 глав, полный порядок и ч�
 | [14](https://vedabase.io/ru/library/sb/7/14/) | 34 | 42 | 3-4, 20-23, 27-28, 30-33 |
 | [15](https://vedabase.io/ru/library/sb/7/15/) | 75 | 80 | 32-33, 38-39, 43-44, 48-49, 50-51 |
 | **Всего** | **676** | **750** | **54** |
+
+## Песнь 8 — 24 глав; 848 записей, 931 номеров, 51 группы (+83)
+
+TOTALS №122 совпали; 24/24 глав, полный порядок и числовые интервалы подтверждены.
+
+| Глава (обычное оглавление) | Записи | Номера | Группы |
+|---|---:|---:|---|
+| [1](https://vedabase.io/ru/library/sb/8/1/) | 33 | 33 | — |
+| [2](https://vedabase.io/ru/library/sb/8/2/) | 22 | 33 | 2-3, 9-13, 14-19, 23-24 |
+| [3](https://vedabase.io/ru/library/sb/8/3/) | 29 | 33 | 8-9, 20-21, 22-24 |
+| [4](https://vedabase.io/ru/library/sb/8/4/) | 17 | 26 | 3-4, 11-12, 17-24 |
+| [5](https://vedabase.io/ru/library/sb/8/5/) | 46 | 50 | 11-12, 15-16, 17-18, 19-20 |
+| [6](https://vedabase.io/ru/library/sb/8/6/) | 34 | 39 | 3-7, 22-23 |
+| [7](https://vedabase.io/ru/library/sb/8/7/) | 46 | 46 | — |
+| [8](https://vedabase.io/ru/library/sb/8/8/) | 40 | 46 | 39-40, 41-46 |
+| [9](https://vedabase.io/ru/library/sb/8/9/) | 27 | 29 | 14-15, 16-17 |
+| [10](https://vedabase.io/ru/library/sb/8/10/) | 43 | 57 | 10-12, 13-15, 16-18, 19-24, 30-31, 32-34 |
+| [11](https://vedabase.io/ru/library/sb/8/11/) | 48 | 48 | — |
+| [12](https://vedabase.io/ru/library/sb/8/12/) | 45 | 47 | 1-2, 29-30 |
+| [13](https://vedabase.io/ru/library/sb/8/13/) | 34 | 36 | 2-3, 15-16 |
+| [14](https://vedabase.io/ru/library/sb/8/14/) | 11 | 11 | — |
+| [15](https://vedabase.io/ru/library/sb/8/15/) | 33 | 36 | 1-2, 8-9, 10-11 |
+| [16](https://vedabase.io/ru/library/sb/8/16/) | 60 | 62 | 44-45, 51-52 |
+| [17](https://vedabase.io/ru/library/sb/8/17/) | 27 | 28 | 2-3 |
+| [18](https://vedabase.io/ru/library/sb/8/18/) | 30 | 32 | 9-10, 24-25 |
+| [19](https://vedabase.io/ru/library/sb/8/19/) | 43 | 43 | — |
+| [20](https://vedabase.io/ru/library/sb/8/20/) | 29 | 34 | 25-29, 32-33 |
+| [21](https://vedabase.io/ru/library/sb/8/21/) | 31 | 34 | 2-3, 6-7, 16-17 |
+| [22](https://vedabase.io/ru/library/sb/8/22/) | 34 | 36 | 6-7, 29-30 |
+| [23](https://vedabase.io/ru/library/sb/8/23/) | 27 | 31 | 11-12, 20-21, 22-23, 26-27 |
+| [24](https://vedabase.io/ru/library/sb/8/24/) | 59 | 61 | 2-3, 34-35 |
+| **Всего** | **848** | **931** | **51** |
