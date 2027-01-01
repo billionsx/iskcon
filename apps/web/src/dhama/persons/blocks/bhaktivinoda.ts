@@ -3,7 +3,7 @@
  * Лицо на снимках не дорисовано и не раскрашено: подлинные отпечатки, рукопись и титульный лист, движется только рамка.
  */
 import type { Words } from "../heads";
-import { by, date, esc, filled, picture, PLAY, quoted, set, sung, verse, w, widthsOf, type Block, type Ctx } from "../kit";
+import { by, date, esc, filled, picture, PLAY, quoted, set, sung, verse, w, type Block, type Ctx } from "../kit";
 import { closed, near, opening } from "../../langs";
 
 interface Stop { at: [number, number]; year: Words; name: Words; text: Words }
@@ -12,17 +12,11 @@ interface Row { label: Words; text?: Words; cite?: string }
 const rows = (o: Record<string, unknown> | undefined, k = "rows") => (o?.[k] ?? []) as Row[];
 const title = (c: Ctx, t?: Words) => (t ? t[c.lang].split("\n").map((x) => `<span>${set(x, c.lang)}</span>`).join(" ") : "");
 const note = (c: Ctx, t?: Words) => (t ? `<figcaption>${w(c, t)}</figcaption>` : "");
-const biggest = (c: Ctx, id: string) => `${c.base}/${id}-${widthsOf(c.p.media[id]).pop()}.webp`;
 
 /** Ссылка на страницу чтения в библиотеке сайта: own.read = { href, label }. */
 const read = (c: Ctx, o?: Record<string, unknown>) => { const r = o?.read as { href: string; label: Words } | undefined; return r ? `<p class="bv-read"><a class="pill" href="${esc(near(c.lang, r.href))}">${w(c, r.label)}</a></p>` : ""; };
 
 export const blocks: Record<string, Block> = {
-  /** Имя, портрет и его собственная подпись: она проступает слева направо, как была написана. */
-  "bv-hero": (c, s) => {
-    const m = c.p.media[s.pics![0]];
-    return `<div class="bv-name"><h1>${title(c, s.title)}</h1><p class="intro">${w(c, s.text)}</p></div><figure class="bv-face">${picture(c, s.media!, "(max-width: 734px) 88vw, 620px", { eager: true })}</figure><figure class="bv-sign"><i role="img" aria-label="${esc(m.alt![c.lang])}" style="aspect-ratio:${m.w}/${m.h};--ink-of:url(${biggest(c, s.pics![0])})"></i>${note(c, s.note)}</figure>`;
-  },
   /** Место явления: снимок раскрывается от карточки до всей ширины. */
   "bv-birth": (c, s) => `<figure class="bv-open">${picture(c, s.media!, `(max-width: 734px) ${filled(c.p.media[s.media!], 100, .8)}, max(100vw, 113vh)`)}</figure><div class="bv-day"><p class="bv-when">${title(c, s.date)}</p><div><h2 class="tale">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p><p class="bv-note">${w(c, s.note)}</p></div></div>`,
   /** Три возраста: каждый следующий снимок ложится на прежний, как карточки в руках. */
