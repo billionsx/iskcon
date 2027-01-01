@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { ORIGIN } from "../../../routes";
+import { url as siteURL } from "../../../routes";
 import { at, twins } from "../../langs";
 import { globalBar, localBar, nextBar, footBar, type Menu } from "../../menu/menu";
 import { PHOTOS } from "./address";
@@ -15,7 +15,7 @@ const labels = {
 function render(l: "en" | "ru", css: string, js: string) {
   const u=labels[l], url=at(l,PHOTOS), menu:Menu={l,here:PHOTOS,name:u.title,title:u.title,places:[{label:u.title,href:"#archive"}]};
   const card=(p:Photo,i:number)=>`<article id="${p.id}"><a class="ph-tile" href="#${p.id}" data-photo="${p.id}" aria-label="${u.open} ${p.id.toUpperCase()}"><img src="/media/sp-archive/small/${p.id}.webp" width="${p.width}" height="${p.height}" loading="${i<2?"eager":"lazy"}" decoding="async" alt="${esc(u.title)}, ${u.place}, ${p.year}, ${p.id.toUpperCase()}"></a><p class="t-card">${p.id.toUpperCase()}</p></article>`;
-  return `<!doctype html><html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>${u.title} · Mahābhāva Dhāma</title><meta name="description" content="${u.description}"><meta name="theme-color" content="#000000"><meta property="og:title" content="${u.title}"><meta property="og:description" content="${u.description}"><meta property="og:url" content="${ORIGIN+url}"><meta property="og:image" content="${ORIGIN}/media/sp-archive/full/${batch[0].id}.webp"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${ORIGIN+url}">${twins(PHOTOS).map(([h,a])=>`<link rel="alternate" hreflang="${h}" href="${ORIGIN+a}">`).join("")}<link rel="stylesheet" href="${css}"></head>
+  return `<!doctype html><html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>${u.title} · Mahābhāva Dhāma</title><meta name="description" content="${u.description}"><meta name="theme-color" content="#000000"><meta property="og:title" content="${u.title}"><meta property="og:description" content="${u.description}"><meta property="og:url" content="${siteURL(url)}"><meta property="og:image" content="${siteURL(`/media/sp-archive/full/${batch[0].id}.webp`)}"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${siteURL(url)}">${twins(PHOTOS).map(([h,a])=>`<link rel="alternate" hreflang="${h}" href="${siteURL(a)}">`).join("")}<link rel="stylesheet" href="${css}"></head>
 <body class="dhs ph-page">${globalBar(menu)}${localBar(menu)}
 <main class="ph-main" id="archive"><header><h1 class="t-title">${u.title}</h1></header>
 <form class="ph-filter"><label class="ph-find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6"/><path d="M15.4 15.4L20 20"/></svg><input class="t-body" type="search" name="q" aria-label="${u.search}" placeholder="${u.search}" autocomplete="off" enterkeyhint="search"></label><button type="reset" class="t-body" hidden>${u.reset}</button></form><div id="ph-address-status" class="t-body" role="status" aria-live="polite" aria-atomic="true"></div>
