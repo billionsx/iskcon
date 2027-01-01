@@ -15,7 +15,7 @@ export interface Media { kind: "image" | "video" | "audio" | "data"; cam?: Recor
 export interface Cite { ref: Words; by?: Words; who: Words; text: Words; key?: Words; edition: string; /** Текст уже несёт свои кавычки: печатается как в издании, без вторых кавычек вокруг. */ bare?: boolean }
 export interface Step { cite?: string; text?: Words; source?: string }
 export interface Scene {
-  id: string; block: string; two?: boolean; chapter?: Words; title?: Words; text?: Words; date?: Words; quote?: Words; note?: Words; who?: Words; play?: Words;
+  id: string; block: string; two?: boolean; old?: boolean; chapter?: Words; title?: Words; text?: Words; date?: Words; quote?: Words; note?: Words; who?: Words; play?: Words;
   media?: string; side?: "left" | "right"; flip?: boolean; whole?: boolean; plain?: boolean; tall?: boolean; quiet?: boolean; sound?: boolean | string; dasa?: boolean;
   cite?: string; source?: string; episode?: number; clip?: string; clock?: string; film?: string[]; steps?: Step[]; before?: string; after?: string; labels?: Words[];
   lines?: (Partial<Words> & { sung?: string; /** Та же строка деванагари, когда запись латиницей не побуквенная. */ deva?: string })[]; items?: { title?: Words; text: Words; media?: string }[]; cites?: string[]; water?: string; levels?: number[]; map?: string; places?: Place[];

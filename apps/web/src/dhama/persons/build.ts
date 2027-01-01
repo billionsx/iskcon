@@ -9,6 +9,8 @@ import { dirname, join } from "node:path";
 import { FILES } from "./blocks";
 import { placeSheets, nameAll } from "./blocks/landing";
 /** Знак препинания после ссылки или имени не уходит на новую строку один. */
+/* В заголовке и в шапке узкой карточки длинное имя с титулом переносится по словам: неразрывный пробел остаётся только после короткого слова (предлог, «дас»), иначе заголовок уходит за край экрана iPhone. */
+const heads = (html: string) => html.replace(/<h([1-4])\b[^>]*>[\s\S]*?<\/h\1>|<span class="pl-eye">[\s\S]*?<\/span>\s*<b>[\s\S]*?<\/b>/g, (h) => h.replace(/([A-Za-zА-Яа-яЁёĀ-ſḀ-ỿ]{5,}[»”,.:]?(?:<\/(?:a|span)>)?\u2060?)\u00a0/g, "$1 "));
 const glue = (html: string) => html.replace(/(<\/(?:a|span)>)(?=[.,;:!?»)])/g, "$1\u2060").replace(/(^|[\s>(«\u00a0])([А-Яа-яЁё]|на|по|из|от|до|за|не|для|при|над|под|без|of|in|to|by|on|at) (?=<(?:a|span) class="pl-nm)/g, "$1$2\u00a0");
 import { BLOCKS, set, widthsOf, type Cite, type Ctx, type Episode, type Media, type Persona, type Scene } from "./kit";
 import { HEADS, type Head, type Lang, type Words } from "./heads";
@@ -82,7 +84,8 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js: string, own = "", act = ""): string {
   const h = p.head, u = (k: string) => ui[k][lang], c: Ctx = { p, lang, base: mediaBase(h), ui: u }, ALL = openOf(h), other = ALL.filter((l) => l !== lang), url = ORIGIN + pathOf(h, lang);
   /* сцена с пометкой two есть только на английском и русском: новые блоки стандарта лендинга личности (docs/dhama/landing-lichnosti.md) */
-  const story = p.story.filter((s) => !s.two || lang === "en" || lang === "ru");
+  /* сцена с пометкой old — прежний блок страницы: он остаётся только там, где новых блоков стандарта ещё нет (хинди, бенгали) */
+  const story = p.story.filter((s) => (lang === "en" || lang === "ru") ? !s.old : !s.two);
   const chapters = story.filter((s) => s.chapter), cites = [...new Set(story.flatMap(citesOf))], eds = [...new Set(cites.map((k) => p.sources[k].edition))];
   /* одно издание называется один раз: если короткая строка целиком стоит внутри более полной, остаётся полная */
   const all = eds.map((k) => p.editions[k]), books = all.filter((v) => !all.some((x) => x !== v && x[lang].includes(v[lang].replace(/\.$/, ""))));
@@ -108,7 +111,7 @@ function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js
 <body class="dhs" data-persona="${h.id}" data-sound="${esc(u("sound"))}" data-mute="${esc(u("mute"))}">
 ${globalBar(menu)}${localBar(menu)}
 <main id="top">
-${((body: string) => body + (body.includes('data-place="place-') ? `\n<div class="b-pl-sheets">${placeSheets(c)}</div>` : ""))(glue(nameAll(c, story.map((s) => `<section id="${s.id}" class="b-${s.block}"${extra(s)}>${BLOCKS[s.block](c, s)}</section>`).join("\n"))))}
+${((body: string) => body + (body.includes('data-place="place-') ? `\n<div class="b-pl-sheets">${placeSheets(c)}</div>` : ""))(heads(glue(nameAll(c, story.map((s) => `<section id="${s.id}" class="b-${s.block}"${extra(s)}>${BLOCKS[s.block](c, s)}</section>`).join("\n")))))}
 </main>
 <div class="end"><div class="end-go"><a class="pill" href="${home}">${t("toHome")}</a><button type="button" class="pill quiet share" data-done="${esc(u("copied"))}">${t("share")}</button></div></div>
 ${nextBar(menu)}${footBar(menu, notes)}
