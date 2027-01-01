@@ -32,6 +32,7 @@ def sample(mode="good"):
     if mode=="missing": del files["l/1.1"]
     if mode=="index": files["x"]["units"].pop()
     if mode=="tocwords": groups[0]["chapters"][0]["words"]+=1
+    if mode=="badid": groups[0]["chapters"][0]["id"]="Untrusted arbitrary sentence."
     entry={"rev":revision(files),"words":total,"chapters":65,"parts":2,"verses":0,"prose":1}
     return files,entry
 
@@ -71,6 +72,10 @@ class Test(unittest.TestCase):
         r=evaluate()
         self.assertEqual(evaluate("changed")["errors"],{}) # structural data cannot certify semantic accuracy
         self.assertEqual(evaluate("changed",r["compiledManifestSha256"])["errors"],{"compiled_manifest_mismatch":["manifest"]})
+    def test_bad_id_does_not_echo_value(self):
+        r=evaluate("badid")
+        self.assertEqual(r["errors"]["toc_key"],["invalid-id"])
+        self.assertNotIn("Untrusted arbitrary sentence",json.dumps(r))
     def test_no_text_in_report(self):
         r=evaluate()
         self.assertNotIn("Artificial payload",json.dumps(r))
