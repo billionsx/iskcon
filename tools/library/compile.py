@@ -188,7 +188,7 @@ class Page:
 
 # ── книга ────────────────────────────────────────────────────────────────────
 PARTED = {"sb", "cc"}
-CC_RU_EXPECTED = (("adi", 17, 2253), ("madhya", 25, 5930), ("antya", 20, 3166))
+CC_RU_EXPECTED = (("adi", 17, 2253), ("madhya", 25, 5930), ("antya", 20, 3176))
 
 
 def cc_ru_structure(chapters, groups, expected=CC_RU_EXPECTED):

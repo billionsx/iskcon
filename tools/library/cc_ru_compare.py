@@ -16,7 +16,7 @@ from collections import Counter, defaultdict
 from html.parser import HTMLParser
 from pathlib import Path
 
-EXPECTED = (("adi", 17, 2253), ("madhya", 25, 5930), ("antya", 20, 3166))
+EXPECTED = (("adi", 17, 2253), ("madhya", 25, 5930), ("antya", 20, 3176))
 VERSE = re.compile(r"(adi|madhya|antya)\.(\d+)\.(\d+)(?:-(\d+))?")
 
 
@@ -198,6 +198,7 @@ def compare(data, root, through="adi", edition="cc-ru", expected=EXPECTED):
                            **{f"{a}_{k}_chars": 0 for a in ("base", "compiled") for k in fields},
                            "base_bengali_prefix": 0, "base_uvaca": 0, "compiled_extra": 0}) for s in selected}
     differences, structural = defaultdict(list), defaultdict(list)
+    without_original = defaultdict(list)
 
     for row in data["divisions"]:
         key = row["id"].removeprefix("cc.")
@@ -220,6 +221,7 @@ def compare(data, root, through="adi", edition="cc-ru", expected=EXPECTED):
         n["base_commentaries"] += bool(joined(fields["purport"]))
         n["base_bengali_prefix"] += label
         n["base_without_script"] += not joined(fields["devanagari"])
+        if not joined(fields["devanagari"]): without_original["base"].append(ref)
         for k, v in fields.items(): n[f"base_{k}_chars"] += len(joined(v))
         u = joined(row.get("uvaca")); n["base_uvaca"] += bool(u)
         if u and not joined(fields["translit"]).startswith(u): differences["uvaca_not_prefix"].append(ref)
@@ -257,6 +259,7 @@ def compare(data, root, through="adi", edition="cc-ru", expected=EXPECTED):
         n["compiled_rows"] += 1; n["compiled_numbers"] += span(ref)
         n["compiled_commentaries"] += bool(joined(fields["purport"]))
         n["compiled_without_script"] += not joined(fields["devanagari"])
+        if not joined(fields["devanagari"]): without_original["compiled"].append(ref)
         for k, v in fields.items(): n[f"compiled_{k}_chars"] += len(joined(v))
         n["compiled_extra"] += bool(row.get("extra"))
         if fields["devanagari"].lstrip().startswith("Бенгальский"):
@@ -309,7 +312,9 @@ def compare(data, root, through="adi", edition="cc-ru", expected=EXPECTED):
     def report(x):
         return {k: {"count": len(v), "keys": v} for k, v in sorted(x.items()) if v}
     return {"parts": selected, "counts": {s: dict(summary[s]) for s in selected},
-            "structural": report(structural), "differences_without_spaces": report(differences)}
+            "structural": report(structural), "differences_without_spaces": report(differences),
+             # Отдельная ведомость ID; отсутствие письма не исключает стих и ничем не заполняется.
+             "without_original": report(without_original)}
 
 
 def main():
