@@ -26,6 +26,8 @@
   document.querySelectorAll(".pl-io").forEach((x) => seen.observe(x));
   /* в лестнице открыта одна ступень */
   document.querySelectorAll(".pl-ladder details").forEach((d) => d.addEventListener("toggle", () => { if (d.open) document.querySelectorAll(".pl-ladder details[open]").forEach((o) => { if (o !== d) o.open = false; }); }));
+  /* место: имя открывает его окно; нажатие мимо окна закрывает */
+  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest(".pl-place"); if (b) { const d = document.getElementById(b.dataset.place); if (d && d.showModal) { e.preventDefault(); d.showModal(); } return; } if (e.target.matches && e.target.matches("dialog.pl-sheet")) e.target.close(); });
   /* чтение: ссылка на стихи главы раскрывает эту главу */
   const openAt = (h) => { if (!h || !/^#(read|v)-/.test(h)) return; const e = document.getElementById(h.slice(1)), d = e && e.closest("details"); if (d) d.open = true; };
   document.querySelectorAll("a[data-open]").forEach((a) => a.addEventListener("click", () => openAt(a.getAttribute("href")))); openAt(location.hash);

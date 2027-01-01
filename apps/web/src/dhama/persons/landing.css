@@ -441,3 +441,22 @@ a.pl-nm { color: inherit; text-decoration: underline; text-decoration-color: var
 .pl-shelf > li:last-child { border-bottom: 1px solid var(--line); }
 .pl-shelf h3 { font-family: var(--scripture); font-style: italic; font-weight: 400; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); color: var(--gold); text-wrap: balance; }
 .pl-shelf .pl-ref { margin-top: 10px; }
+
+/* места: имя места открывает окно с картами и связями */
+button.pl-nm { font: inherit; color: inherit; padding: 0; text-align: inherit; text-decoration: underline; text-decoration-style: dotted; text-decoration-color: var(--gold); text-underline-offset: 3px; cursor: pointer; }
+.pl-sheet { position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; margin: 0; padding: 28px var(--side) calc(28px + env(safe-area-inset-bottom)); border: 0; border-radius: 28px 28px 0 0; background: var(--ground-2); color: var(--ink); text-align: left; max-height: 86svh; overflow-y: auto; }
+.pl-sheet[open] { animation: pl-sheet-in .45s var(--soft) both; }
+.pl-sheet::backdrop { background: rgba(0, 0, 0, .6); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+@keyframes pl-sheet-in { from { transform: translate3d(0, 40px, 0); opacity: 0; } to { transform: none; opacity: 1; } }
+.pl-sheet h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); margin-top: 4px; padding-right: 48px; text-wrap: balance; }
+.pl-sheet .pl-kick { padding-right: 48px; }
+.pl-sheet .pl-eye { margin-top: 22px; color: var(--ink-2); }
+.pl-x { position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, .16); }
+.pl-x::before, .pl-x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; margin: -1px 0 0 -7px; border-radius: 1px; background: var(--ink); transform: rotate(45deg); }
+.pl-x::after { transform: rotate(-45deg); }
+.pl-maps { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.pl-maps a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 980px; background: var(--ink); color: #000; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-decoration: none; }
+.pl-whos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.pl-whos li > * { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 980px; background: rgba(255, 255, 255, .08); font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink); text-decoration: none; }
+@media (min-width: 735px) { .pl-sheet { inset: 0; width: min(560px, 92vw); height: fit-content; margin: auto; border-radius: 28px; padding: 36px; } }
+@media (prefers-reduced-motion: reduce) { .pl-sheet[open] { animation: none; } }

@@ -6,7 +6,10 @@
  },
  {
   "id": "book-cc",
-  "page": "/prabhupada-books",
+  "page": {
+   "en": "/prabhupada-books/caitanya-caritamrta",
+   "ru": "/prabhupada-books"
+  },
   "ru": "«Шри[  ]Чайтанья-чаритамрит[а-я]+»",
   "en": "Śrī[  ]Caitanya-caritāmṛta"
  },
@@ -33,7 +36,7 @@
  },
  {
   "id": "prabhupada",
-  "page": "/prabhupada",
+  "page": "/srila-prabhupada",
   "ru": "(?:Шрил[а-я]+[  ])?Прабхупад[а-я]+",
   "en": "(?:Śrīla[  ])?Prabhupāda(?:’s)?"
  },
@@ -101,5 +104,10 @@
   "id": "place-kataka",
   "ru": "Каттак[а-я]*",
   "en": "Kaṭaka"
+ },
+ {
+  "id": "place-alalanatha",
+  "ru": "Алаланатх[а-я]+",
+  "en": "Ālālanātha"
  }
 ]
