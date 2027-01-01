@@ -26,6 +26,8 @@
   document.querySelectorAll(".pl-io").forEach((x) => seen.observe(x));
   /* в лестнице открыта одна ступень */
   document.querySelectorAll(".pl-ladder details").forEach((d) => d.addEventListener("toggle", () => { if (d.open) document.querySelectorAll(".pl-ladder details[open]").forEach((o) => { if (o !== d) o.open = false; }); }));
+  /* день личности: ближайшая дата календаря от сегодняшнего дня */
+  document.querySelectorAll("[data-days]").forEach((b) => { const t = new Date().toISOString().slice(0, 10), all = b.dataset.days.split(","), d = all.find((x) => x >= t) || all[all.length - 1], lab = b.previousElementSibling; b.textContent = new Intl.DateTimeFormat(b.dataset.lang, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z")); if (lab && lab.dataset.dayLabel) lab.textContent = lab.dataset.dayLabel.replace("{y}", d.slice(0, 4)); });
   /* место: имя открывает его окно; нажатие мимо окна закрывает */
   document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest(".pl-place"); if (b) { const d = document.getElementById(b.dataset.place); if (d && d.showModal) { e.preventDefault(); d.showModal(); } return; } if (e.target.matches && e.target.matches("dialog.pl-sheet")) e.target.close(); });
   /* чтение: ссылка на стихи главы раскрывает эту главу */

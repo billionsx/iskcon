@@ -2394,21 +2394,18 @@
    },
    "href": "/companions",
    "dayLabel": {
-    "en": "Day of disappearance by the calendar of 2027",
-    "ru": "День ухода по календарю 2027 года"
-   },
-   "date": {
-    "en": "May 25",
-    "ru": "25 мая"
+    "en": "Day of disappearance in {y}",
+    "ru": "День ухода в {y} году"
    },
    "tithi": {
     "en": "Kṛṣṇa Pañcamī, the fifth day of the dark fortnight",
     "ru": "Кришна Панчами, пятый день тёмной половины месяца"
    },
    "note": {
-    "en": "The date is for Māyāpur; in other places it may differ by a day. The calendars keep no day of his appearance.",
-    "ru": "Дата дана для Маяпура; в других местах она может отличаться на день. Дня явления календари не называют."
-   }
+    "en": "The date is computed for Māyāpur by the Vaiṣṇava calendar of the GBC; in other places it may differ by a day. The calendars keep no day of his appearance.",
+    "ru": "Дата вычислена для Маяпура по вайшнавскому календарю Руководящего совета ИСККОН; в других местах она может отличаться на день. Дня явления календари не называют."
+   },
+   "event": "Sri Ramananda Raya -- Disappearance"
   }
  }
 ]

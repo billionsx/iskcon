@@ -7,6 +7,7 @@
 import namesList from "../names.json";
 import placesData from "../places.json";
 import peopleData from "../people.json";
+import gcalMayapur from "../../../../public/data/gcal/mayapur-india.json";
 import type { Words } from "../heads";
 import { by, esc, picture, quoted, set, verse, w, type Block, type Ctx, type Scene } from "../kit";
 import { near } from "../../langs";
@@ -37,6 +38,15 @@ const inBook = (c: Ctx, en: string) => { const m = /(Ādi|Madhya)-līlā · Chap
 export const ref = (c: Ctx, k: string) => { const en = c.p.sources[k].ref.en, book = inBook(c, en), id = verseId(en), here = id && opened(c).has(id), inner = c.p.sources[k].ref[c.lang].split(/\n| · /).map((x) => `<span>${set(x, c.lang)}</span>`).join(""); return `<p class="pl-ref">${book ? `<a href="${book}">${inner}</a>` : here ? `<a href="#${id}" data-open>${inner}</a>` : inner}</p>`; };
 /** Слова, ради которых стих стоит на странице, в кавычках: цельная фраза, слово в слово. Сам стих целиком стоит в своей главе. */
 export const keyOf = (c: Ctx, k: string) => { const s = c.p.sources[k]; if (!s?.key) throw new Error(`нет главных слов у источника «${k}»`); const t = s.key[c.lang].replace(/[.।]$/, ""); return set(c.lang === "ru" ? `«${t}»` : `“${t.replace(/“/g, "‘").replace(/”/g, "’")}”`, c.lang); };
+/** День личности на текущий год: берётся из вайшнавского календаря сайта для Маяпура (расчёт GCAL), а не вписывается рукой.
+    На странице стоят все известные календарю даты; показана ближайшая от дня сборки, а в браузере ближайшая от сегодняшнего дня. */
+const dayOf = (c: Ctx, event: string, label: Words) => {
+  const days = (gcalMayapur as { events: { date: string; summary: string }[] }).events.filter((e) => e.summary === event).map((e) => e.date).sort();
+  if (!days.length) throw new Error(`в календаре Маяпура нет дня «${event}»`);
+  const today = new Date().toISOString().slice(0, 10), d = days.find((x) => x >= today) ?? days[days.length - 1], l = two(c) === "ru" ? "ru" : "en";
+  const say = new Intl.DateTimeFormat(l, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z"));
+  return `<span class="pl-eye" data-day-label="${esc(label[c.lang])}">${set(label[c.lang].replace("{y}", d.slice(0, 4)), c.lang)}</span><b data-days="${days.join(",")}" data-lang="${l}">${set(say, c.lang)}</b>`;
+};
 /** Число со словом: «3 стиха», “3 verses”. */
 const count = (c: Ctx, n: number, f: Record<string, string[]>) => { const l = two(c), k = l === "ru" ? (n % 10 === 1 && n % 100 !== 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2) : n === 1 ? 0 : 1; return `${n} ${f[l][k]}`; };
 const head = (c: Ctx, s: Scene) => `<div class="pl-head rise"><p class="pl-kick">${w(c, s.chapter)}</p><h2>${w(c, s.title)}</h2>${s.text ? `<p class="pl-lead">${named(c, w(c, s.text))}</p>` : ""}</div>`;
@@ -97,7 +107,7 @@ export const blocks: Record<string, Block> = {
   /** В двух лилах: имя в Гауранга Лиле и имя в Радха Кришна Лиле сходятся; слова тех, кто говорит иначе, открываются по нажатию. */
   "pl-two": (c, s) => { const o = s.own as Record<string, Words>; return `<div class="wrap"><div class="pl-head rise"><p class="pl-kick">${w(c, s.chapter)}</p><h2 class="pl-hide">${w(c, s.title)}</h2></div><div class="pl-pair"><p class="pl-a"><span>${w(c, o.hereIn)}</span><b>${w(c, o.here)}</b></p><p class="pl-b"><span>${w(c, o.thereIn)}</span><b>${w(c, o.there)}</b></p></div><blockquote class="pl-pull"><p>${keyOf(c, s.cite!)}</p>${by(c, s.cite!)}</blockquote>${more(c, [s.cite!, ...(s.cites ?? [])], o.other)}</div>`; },
   /** Конец страницы плиткой: место в Махабхава Дхаме и святой день. */
-  "pl-end": (c, s) => { const o = s.own as Record<string, Words>; return `<div class="wrap"><ul class="pl-bento pl-last"><li class="rise wide pl-in"><a href="${esc(go(c, String(s.own?.href)))}"><figure>${picture(c, s.media!, "(max-width: 734px) 40vw, 300px")}</figure><span class="pl-eye">${w(c, s.chapter)}</span><b>${w(c, s.title)}</b><p class="pl-note">${w(c, s.text)}</p><i class="pl-plus" aria-hidden="true"></i></a></li><li class="rise wide big" id="day"><div><span class="pl-eye">${w(c, o.dayLabel)}</span><b>${w(c, o.date)}</b><p class="pl-note">${w(c, o.tithi)}</p><p class="pl-note">${w(c, o.note)}</p></div></li></ul></div>`; },
+  "pl-end": (c, s) => { const o = s.own as Record<string, Words>; return `<div class="wrap"><ul class="pl-bento pl-last"><li class="rise wide pl-in"><a href="${esc(go(c, String(s.own?.href)))}"><figure>${picture(c, s.media!, "(max-width: 734px) 40vw, 300px")}</figure><span class="pl-eye">${w(c, s.chapter)}</span><b>${w(c, s.title)}</b><p class="pl-note">${w(c, s.text)}</p><i class="pl-plus" aria-hidden="true"></i></a></li><li class="rise wide big" id="day"><div>${dayOf(c, String(s.own?.event), o.dayLabel)}<p class="pl-note">${w(c, o.tithi)}</p><p class="pl-note">${w(c, o.note)}</p></div></li></ul></div>`; },
   /** «Кто он»: один абзац и плитка ответов; числа стоят цифрами. */
   "pl-who": (c, s) => `<div class="wrap">${head(c, s)}<ul class="pl-bento">${((s.own?.tiles ?? []) as (Tile & { num?: boolean })[]).map((t) => { const v = `<span class="pl-eye">${w(c, t.label)}</span><b>${t.href ? w(c, t.value) : named(c, w(c, t.value))}</b>${t.note ? `<p class="pl-note">${w(c, t.note)}</p>` : ""}${t.cite ? ref(c, t.cite) : ""}${t.href ? `<i class="pl-plus" aria-hidden="true"></i>` : ""}`; return `<li class="pl-io${t.wide ? " wide" : ""}${t.big ? " big" : ""}${t.num ? " num" : ""}">${t.href ? `<a href="${esc(go(c, t.href))}">${v}</a>` : `<div>${v}</div>`}</li>`; }).join("")}</ul></div>`,
   /** Часть жизни: открытый раздел. Сверху снимок места, если он есть; ниже все лилы части по порядку книги, у каждой место, рассказ, стих и переход к стихам главы. */
