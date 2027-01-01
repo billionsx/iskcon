@@ -268,7 +268,7 @@ body:has(.b-pl-tabs) .sp-deck { --deck-top: calc(104px + env(safe-area-inset-top
 .lf-all { margin-top: var(--sp-12); } .lf-all summary { list-style: none; cursor: pointer; width: max-content; max-width: 100%; margin-inline: auto; } .lf-all summary::-webkit-details-marker { display: none; }
 .lf-all section { padding-top: var(--sp-6); } .lf-all h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); font-variant-numeric: tabular-nums; }
 .lf-all li { padding: var(--sp-3) 0; border-bottom: .5px solid var(--line); } .lf-all li i:empty { display: none; }
-.lf-all li span { display: block; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
+.lf-all li > span { display: block; font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
 @media (min-width: 735px) {
   .lf-wave { height: 200px; }
   .lf-main li { display: grid; grid-template-columns: 180px 1fr; column-gap: var(--sp-5); align-items: baseline; padding: var(--sp-row) 0; } .lf-main span { margin: 0; }
