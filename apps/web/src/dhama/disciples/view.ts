@@ -3,7 +3,7 @@
    Файл без типов нарочно: сборка кладёт его текст в страницу, сняв слово export. */
 
 /** D.p — ученики по порядку: [имя, окончание 0…3, дата, место, подробности]; D.at — места; D.l — язык; D.w — слова страницы. */
-export function makeView(D) {
+export function makeView(D, selected = 0) {
   const W = D.w, L = D.l, ru = L === "ru", indic = L === "hi" || L === "bn", esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"), nb = "\u00a0";
   const MON = L === "hi" ? ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"] : L === "bn" ? ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"] : ru ? ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"] : ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const OF = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
@@ -15,59 +15,91 @@ export function makeView(D) {
   /** Дата словами ровно той точности, какая известна: день, месяц или год. */
   const say = (d) => { const [y, m, k] = d.split("-"); if (!m) return ru ? y + nb + "год" : y; if (!k) return MON[m - 1] + (ru ? " " + y + nb + "года" : " " + y); return ru ? +k + nb + OF[m - 1] + " " + y + nb + "года" : indic ? +k + nb + MON[m - 1] + " " + y : MON[m - 1] + nb + +k + ", " + y; };
   const dayOf = (d) => { const [, m, k] = d.split("-"); return ru ? +k + nb + OF[m - 1] : indic ? +k + nb + MON[m - 1] : MON[m - 1] + nb + +k; };
-  const full = (p) => p[0] + (p[1] ? " " + END[p[1]] : ""), where = (p) => (p[3] < 0 ? "" : D.at[p[3]]);
+  const full = (p) => p[0] + (p[1] ? " " + END[p[1]] : "");
+  // A letter is a documentary date, not the date of a performed ceremony.
+  // A terminus ante quem and an undated record remain in the undated bucket.
+  const initiation = (p, n) => {
+    const x = p[4], e = x.e?.[n], raw = n === 1 ? [p[2], x.day ? "c" : ""] : x["s" + n];
+    if (!raw) return null;
+    const [date, kind, title] = raw, at = n === 1 ? p[3] : e?.p ?? -1;
+    return { date, kind, title, at, q: n === 1 && x.q, urls: e?.u || [], letter: n === 1 ? x.l : kind === "l" ? date : "", order: kind === "b" ? "" : date };
+  };
+  const data = D.p.map(p => initiation(p, selected || 1));
+  const ids = data.map((v,i) => v ? i : -1).filter(i => i >= 0);
+  const where = (a) => a.at < 0 ? "" : D.at[a.at];
+  const label = (a) => a.kind === "b" ? W.before + " " + say(a.date) : a.letter ? W.letter + " " + say(a.letter) : a.kind === "c" ? W.dayKnown : a.date.length === 7 ? W.monthKnown : a.date ? W.yearKnown : "";
+  const summary = (a) => a.kind === "b" ? W.before + " " + say(a.date) : a.date ? say(a.date) : W.noDate;
+  const byYear = new Map(), byPlace = new Map();
+  for (const i of ids) {
+    const a = data[i], y = a.order.slice(0, 4);
+    byYear.set(y, (byYear.get(y) || 0) + 1);
+    if (a.at >= 0 || selected > 1) byPlace.set(a.at, (byPlace.get(a.at) || 0) + 1);
+  }
+  const years = [...byYear.keys()].filter(Boolean).sort(), places = [...byPlace].sort((a,b) => (a[0] < 0) - (b[0] < 0) || b[1] - a[1] || a[0] - b[0]);
+  const placeName = k => k < 0 ? W.noPlace : D.at[k];
+  const DEFAULT = selected < 2 ? "1966" : years[0] || "";
+  const yearCaption = y => y || (selected === 3 ? W.noEventYear : W.undated);
+  const railYears = [...years, ...(byYear.has("") ? [""] : [])];
+  const controls = (now = DEFAULT, mode = "y") => {
+    const on = (m,k) => m === mode && String(k) === String(now) ? ' aria-current="true"' : "";
+    const top = Math.max(1,...years.map(y => byYear.get(y)));
+    const bars = years.map(y => `<li><button type="button" data-y="${y}"${on("y",y)} aria-label="${y}: ${num(byYear.get(y))} ${many(byYear.get(y))}"><b>${y}</b><span style="--v:${(byYear.get(y)/top).toFixed(4)}">${byYear.get(y)}</span></button></li>`).join("") + (byYear.has("") ? `<li class="last"><button type="button" class="none" data-y=""${on("y","")}><b>${esc(yearCaption(""))}</b><span>${byYear.get("")}</span></button></li>` : "");
+    const at = places.map(([k,c]) => `<li><button type="button" data-p="${k}"${on("p",k)}>${esc(placeName(k))}<span>${c}</span></button></li>`).join("");
+    const ry = railYears.map(y => `<button type="button" data-y="${y}"${on("y",y)}>${esc(yearCaption(y))}</button>`).join("");
+    const rp = places.slice(0,24).map(([k]) => `<button type="button" data-p="${k}"${on("p",k)}>${esc(placeName(k))}</button>`).join("");
+    return {bars, at, ry, rp};
+  };
   const name = (i) => { const p = D.p[i]; return `<li><button type="button" data-i="${i}">${esc(p[0])}${p[1] ? ` <i>${END[p[1]].replace(" ", nb)}</i>` : ""}</button></li>`; };
   const cmp = new Intl.Collator(L, { sensitivity: "base" }).compare;
   const block = (head, side, ids, h) => `<div class="g"><div class="w">${head ? `<${h}>${esc(head)}</${h}>` : ""}${side ? `<span>${esc(side)}</span>` : ""}</div><ul>${ids.map(name).join("")}</ul></div>`;
   /** Месяцы внутри выбранных имён; внутри месяца сначала обряды по дням, за ними места по алфавиту. */
-  const months = (ids, one, level) => {
-    const by = new Map(); for (const i of ids) { const k = D.p[i][2].slice(0, 7); (by.get(k) || by.set(k, []).get(k)).push(i); }
-    return [...by].map(([k, list]) => {
-      const sets = new Map(); for (const i of list) { const p = D.p[i], x = p[4], key = (x.day ? p[2] : "9") + "|" + p[3] + "|" + (x.q ? 1 : 0); (sets.get(key) || sets.set(key, []).get(key)).push(i); }
-      const rows = [...sets].map(([key, xs]) => { const p = D.p[xs[0]]; return { day: p[4].day ? p[2] : "", at: where(p) || W.noPlace, last: p[3] < 0, q: p[4].q, xs }; });
-      rows.sort((a, b) => (a.day && b.day ? (a.day < b.day ? -1 : a.day > b.day ? 1 : cmp(a.at, b.at)) : a.day ? -1 : b.day ? 1 : a.last - b.last || cmp(a.at, b.at) || (a.q ? 1 : -1)));
-      const title = k.length === 7 ? (one ? MON[k.slice(5) - 1] : say(k)) : k ? (one ? W.noMonth : say(k)) : W.undated;
-      const lines = level === "place" ? rows.map((r) => block(r.day ? dayOf(r.day) : k ? title : "", r.q ? W.unsure : "", r.xs, "h3")) : rows.map((r) => block(r.at, r.day ? dayOf(r.day) : r.q ? W.unsure : "", r.xs, "h4"));
-      return level === "place" ? lines.join("") : `<section class="m" id="m${k}" style="--h:${Math.round(rows.reduce((n, r) => n + 60 + r.xs.length * 16, 90))}px"><h3>${esc(title)}</h3>${lines.join("")}</section>`;
+  const months = (listIds, one, level) => {
+    const by = new Map(); for (const i of listIds) { const k = data[i].order.slice(0,7); (by.get(k) || by.set(k, []).get(k)).push(i); }
+    return [...by].sort(([a],[b]) => (a||"9999").localeCompare(b||"9999")).map(([k,list]) => {
+      // Day of a letter never appears as the day of a ceremony.
+      const sets = new Map(); for (const i of list) { const a = data[i], key = (a.kind === "c" || selected>1 && a.kind==="l" && a.date.length===10 ? a.date : "9") + "|" + a.at + "|" + (a.q ? 1 : 0) + "|" + (selected > 1 && a.kind === "l" ? "l" : selected === 3 && a.kind === "b" ? "b" : ""); (sets.get(key) || sets.set(key, []).get(key)).push(i); }
+      const rows = [...sets].map(([key,xs]) => { const a=data[xs[0]]; return { day: a.kind === "c" || selected>1 && a.kind==="l" && a.date.length===10 ? a.date : "", at: where(a) || W.noPlace, last: a.at < 0, q: a.q, note: selected > 1 && a.kind === "l" ? W.byLetter : "", xs }; });
+      rows.sort((a,b) => a.day && b.day ? a.day.localeCompare(b.day) || cmp(a.at,b.at) : a.day ? -1 : b.day ? 1 : a.last-b.last || cmp(a.at,b.at) || Number(!!a.q)-Number(!!b.q));
+      const title = k.length === 7 ? (one ? MON[k.slice(5)-1] : say(k)) : k ? (one ? W.noMonth : say(k)) : yearCaption("");
+      const lines = level === "place" ? rows.map(r => block(r.day ? dayOf(r.day) : k ? title : "", r.note || (r.q ? W.unsure : ""), r.xs, "h3")) : rows.map(r => block(r.at, r.day ? [r.note,dayOf(r.day)].filter(Boolean).join(" · ") : r.note || (r.q ? W.unsure : ""), r.xs, "h4"));
+      return level === "place" ? lines.join("") : `<section class="m" id="m${k}" style="--h:${Math.round(rows.reduce((n,r)=>n+60+r.xs.length*16,90))}px"><h3>${esc(title)}</h3>${lines.join("")}</section>`;
     }).join("");
   };
-  const head = (title, n, extra) => `<header><h2 tabindex="-1">${esc(title)}</h2><p>${num(n)} ${many(n)}</p>${extra || ""}</header>`;
-  const YEARS = [...new Set(D.p.map((p) => p[2].slice(0, 4)))].filter((y) => y > "1965").sort();
-  /** Год целиком. С 1966 годом стоит и 1953: первый ученик Шрилы Прабхупады в Индии. */
-  const year = (y) => {
-    const pick = (v) => D.p.map((p, i) => i).filter((i) => D.p[i][2].slice(0, 4) === v); const ids = pick(y);
-    if (!y) return head(W.undated, ids.length) + months(ids, true).replace(/<h3>.*?<\/h3>/, "");
-    const nx = YEARS[YEARS.indexOf(y) + 1], go = `<p class="go-on"><button type="button" class="pill" data-y="${nx || ""}">${W.next} ${nx || low(W.undated)}</button></p>`;
-    if (y === "1966") { const a = pick("1953"); return `<div class="first">${a.length ? head("1953", a.length) + months(a, true).replace(/<h3>.*?<\/h3>/, "") : ""}${head(y, ids.length)}${months(ids, true)}</div>${go}`; }
-    const ms = [...new Set(ids.map((i) => D.p[i][2].slice(5, 7)))].filter(Boolean);
-    const jump = ms.length > 3 ? `<nav aria-label="${esc(y)}">${ms.map((m) => `<a href="#m${y}-${m}">${SHORT[m - 1]}</a>`).join("")}</nav>` : "";
-    return head(y, ids.length, jump) + months(ids, true) + go;
-  };
-  /** Место целиком: годы по порядку. */
-  const place = (k) => {
-    const ids = D.p.map((p, i) => i).filter((i) => D.p[i][3] === k), ys = [...new Set(ids.map((i) => D.p[i][2].slice(0, 4)))].sort((a, b) => (a || "9999") - (b || "9999"));
-    return head(D.at[k], ids.length) + ys.map((y) => `<section class="m" style="--h:300px"><h3>${y || esc(W.undated)}</h3>${months(ids.filter((i) => D.p[i][2].slice(0, 4) === y), true, "place")}</section>`).join("");
-  };
-  /** Когда и где, одной строкой: для найденных имён. */
-  const line = (p) => [p[2] ? say(p[2]) : W.noDate, where(p) + (p[4].q ? `, ${W.unsure}` : "")].filter((x) => x && !x.startsWith(",")).join(" · ");
-  const hit = (i) => `<li><button type="button" data-i="${i}"><b>${esc(full(D.p[i]))}</b><span>${esc(line(D.p[i]))}</span></button></li>`;
-  /** Карточка одного ученика: сведения с одним источником сгруппированы под общей ссылкой. */
-  const card = (i) => {
-    const p = D.p[i], x = p[4], letter = (d) => `${W.letter} ${say(d)}`, rows = [];
-    const how = (k, d) => (k === "c" ? W.dayKnown : k === "l" ? letter(d) : "");
-    rows.push([W.first, p[2] ? say(p[2]) : W.noDate, x.day ? W.dayKnown : x.l ? letter(x.l) : p[2].length === 7 ? W.monthKnown : p[2] ? W.yearKnown : ""]);
-    rows.push([W.place, where(p) || W.noPlace, x.q ? W.unsure : ""]);
-    if (x.s2) rows.push([W.second, x.s2[1] === "l" ? say(x.s2[0].slice(0, 7)) : say(x.s2[0]), how(x.s2[1], x.s2[0])]);
-    if (x.s3) rows.push([W.sannyasa, x.s3[2], x.s3[0] ? (x.s3[1] === "b" ? `${W.before} ${ru ? x.s3[0] + nb + "год" : x.s3[0]}` : x.s3[1] === "l" ? letter(x.s3[0]) : ru ? low(say(x.s3[0])) : say(x.s3[0])) : ""]);
-    const sources = new Map();
-    for (const fact of D.profiles?.[i] || []) {
-      rows.push([fact.label, fact.date ? say(fact.date) + " · " + fact.value : fact.value, ""]);
-      sources.set(fact.url, fact.source);
+  const head = (title,n,extra,y) => `<header${y ? ' data-year-head="' + y + '"' : ""}><h2 tabindex="-1">${esc(title)}</h2><p>${num(n)} ${many(n)}</p>${extra||""}</header>`;
+  const YEARS = years;
+  const year = y => {
+    const pick = v => ids.filter(i => data[i].order.slice(0,4) === v), chosen = pick(y);
+    if (!y) return head(yearCaption(""),chosen.length) + months(chosen,true).replace(/<h3>.*?<\/h3>/,"");
+    const nx = YEARS[YEARS.indexOf(y)+1], hasNext = nx || byYear.has("");
+    const go = hasNext ? `<p class="go-on"><button type="button" class="pill" data-y="${nx || ""}">${W.next} ${esc(nx || low(yearCaption("")))}</button></p>` : "";
+    // Preserve the original first screen with 1953 and 1966, but give each header its own address/focus.
+    if (selected < 2 && (y === "1966" || y === "1953")) {
+      const a=pick("1953"), b=pick("1966"), next=YEARS[YEARS.indexOf("1966")+1];
+      return `<div class="first">${a.length?head("1953",a.length,"","1953")+months(a,true).replace(/<h3>.*?<\/h3>/,""):""}${head("1966",b.length,"","1966")}${months(b,true)}</div>${next?`<p class="go-on"><button type="button" class="pill" data-y="${next}">${W.next} ${next}</button></p>`:""}`;
     }
-    const refs = [...sources].map(([url, title]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)}</a>`).join("");
-    return `<h2 id="who-name">${esc(p[0])}${p[1] ? ` <i>${END[p[1]].replace(" ", nb)}</i>` : ""}</h2><dl>${rows.map(([a, b, c]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}${c ? `<small>${esc(c)}</small>` : ""}</dd></div>`).join("")}</dl>${refs}`;
+    const ms=[...new Set(chosen.map(i=>data[i].order.slice(5,7)))].filter(Boolean).sort();
+    const jump=ms.length>3?`<nav aria-label="${esc(y)}">${ms.map(m=>`<a href="#m${y}-${m}">${SHORT[m-1]}</a>`).join("")}</nav>`:"";
+    return head(y,chosen.length,jump,y)+months(chosen,true)+go;
   };
-  return { year, place, hit, card, num, many, full, line, YEARS };
+  const place = k => {
+    const chosen=ids.filter(i=>data[i].at===k), ys=[...new Set(chosen.map(i=>data[i].order.slice(0,4)))].sort((a,b)=>(a||"9999").localeCompare(b||"9999"));
+    return head(placeName(k),chosen.length)+ys.map(y=>`<section class="m" style="--h:300px"><h3>${esc(yearCaption(y))}</h3>${months(chosen.filter(i=>data[i].order.slice(0,4)===y),true,"place")}</section>`).join("");
+  };
+  const line = (p, i) => { const a=data[i] || initiation(p,selected||1); return a ? [summary(a),where(a)+(a.q?", "+W.unsure:""),selected>1 && a.kind==="l"?W.byLetter:""].filter(x=>x&&!x.startsWith(",")).join(" · ") : ""; };
+  const hit = i => `<li><button type="button" data-i="${i}"><b>${esc(full(D.p[i]))}</b><span>${esc(line(D.p[i],i))}</span></button></li>`;
+  const card = i => {
+    const p=D.p[i], rows=[], sources=new Map();
+    const steps=[1,2,3].map(n=>{ const a=initiation(p,n); if(!a)return "";
+      const title=[W.first,W.second,W.sannyasa][n-1], date=summary(a), quality=a.kind==="b"?"":a.letter===a.date&&a.letter?W.byLetter:label(a);
+      const place=where(a), sourceName=url=>{const u=new URL(url), h=u.hostname.replace(/^www\./,""), journal=/free-write-journal-(\d+)/.exec(u.pathname);if(h==="satsvarupadasagoswami.com"&&journal)return "Free Write Journal #"+journal[1];if(u.pathname==="/en/library/transcripts/720527inla/")return "Sannyāsa Initiation Lecture";return ({"vedabase.io":"VedaBase","prabhupadabooks.com":"Prabhupada Books","iskconnews.org":"ISKCON News","bhakticharuswami.com":"Bhakti Charu Swami","bhakticharuswamiarchives.com":"Bhakti Charu Swami Archives","vanisource.org":"Vanisource"})[h]||h;};
+      const refs=a.urls.length ? a.urls.map((url,j)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(sourceName(url))}${a.urls.filter(u=>sourceName(u)===sourceName(url)).length>1?" · "+(j+1):""}</a>`).join("") : `<small>${esc(W.rosterSource)}</small>`;
+      return `<div data-initiation="${n}"><dt><span class="step-number">${n}.</span> ${esc(title)}</dt><dd>${esc(date)}${place?`<span class="step-place">${esc(place)}${a.q?", "+esc(W.unsure):""}</span>`:""}${quality?`<small>${esc(quality)}</small>`:""}${refs}${a.title?`<span class="step-name">${esc(a.title)}</span>`:""}</dd></div>`;
+    }).join("");
+    for(const fact of D.profiles?.[i]||[]){rows.push([fact.label, fact.date?say(fact.date)+" · "+fact.value:fact.value]);sources.set(fact.url,fact.source);}
+    const refs=[...sources].map(([url,title])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)}</a>`).join("");
+    return `<h2 id="who-name">${esc(p[0])}${p[1]?` <i>${END[p[1]].replace(" ",nb)}</i>`:""}</h2><section aria-labelledby="init-title"><h3 id="init-title">${esc(W.initiations)}</h3><dl class="steps">${steps}</dl></section>${rows.length?`<dl>${rows.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`:""}${refs}`;
+  };
+  return {year,place,hit,card,num,many,full,line,YEARS,DEFAULT,ids,data,byYear,byPlace,controls,placeName};
 }
 
 /**

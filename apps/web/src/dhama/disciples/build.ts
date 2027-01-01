@@ -20,7 +20,7 @@ import { profilesFor } from "./profiles";
 import { makeView } from "./view";
 
 type Words = Record<Lang, string>;
-interface More { day?: 1; q?: 1; b?: string; l?: string; s2?: [string, string]; s3?: [string, string, string, string] }
+interface More { e?: Record<string, { u: string[]; p?: number }>; day?: 1; q?: 1; b?: string; l?: string; s2?: [string, string]; s3?: [string, string, string, string] }
 /** имя латиницей, имя по-русски, окончание: m — дас, f — деви даси, d — даси; дата; место; подробности */
 type Row = [en: string, ru: string, end: string, date: string, at: number, more: More];
 interface Data { places: [string, string, string, string][]; people: Row[] }
@@ -38,7 +38,12 @@ function check(d: Data, ui: Record<string, Words>, words: Word[]): string[] {
     const say = (s: string) => bad.push(`ученик ${i + 1}, ${p[0]}: ${s}`), x = p[5];
     if (!p[0] || !p[1]) say("нет имени"); if (/[А-Яа-яЁё]/.test(p[0]) || /[A-Za-z]/.test(p[1])) say("имя не на своём языке"); if (!["m", "f", "d", ""].includes(p[2])) say("непонятное окончание");
     if (!day.test(p[3])) say(`дата «${p[3]}»`); if ((p[3].length === 10) !== !!x.day) say("день показан без обряда или обряд без дня"); if (p[4] >= d.places.length) say("нет такого места");
-    for (const k of Object.keys(x)) if (!["day", "q", "b", "l", "s2", "s3"].includes(k)) say(`лишнее поле «${k}»: о человеке здесь только посвящения`);
+    for (const k of Object.keys(x)) if (!["day", "q", "b", "l", "s2", "s3", "e"].includes(k)) say(`лишнее поле «${k}»: о человеке здесь только посвящения`);
+    for (const [step,e] of Object.entries(x.e || {})) {
+      if (!["1","2","3"].includes(step) || (step !== "1" && !x[step === "2" ? "s2" : "s3"])) say("источник неизвестной ступени");
+      if (!e.u?.length || e.u.some(u => !/^https:\/\//.test(u))) say("неверная ссылка источника");
+      if (e.p !== undefined && (!Number.isInteger(e.p) || e.p < 0 || e.p >= d.places.length || step === "1")) say("неверное место ступени");
+    }
   });
   for (const p of d.places) for (const l of ALL) if (!p[COL[l]]) bad.push(`место «${p[0]}»: нет имени на языке «${l}»`);
   if (d.people.length < 4000) bad.push(`в списке только ${d.people.length} имён`); if (d.people[0]?.[3] !== "1953") bad.push("первым стоит не Ачарья Прабхакара");
@@ -51,7 +56,7 @@ function check(d: Data, ui: Record<string, Words>, words: Word[]): string[] {
 const pack = (d: Data, l: Lang, u: (k: string) => string) => {
   const ru = l === "ru", k = ru ? 1 : 0, name = (en: string, r: string) => (ru ? r : l === "en" ? en : own(en, l)), END: Record<string, number> = { "": 0, m: 1, f: 2, d: 3 };
   const p = d.people.map(([en, rus, end, date, place, x]) => { const y: More = { ...x }; delete y.b; if (x.s3) y.s3 = [x.s3[0], x.s3[1], name(x.s3[2], x.s3[3]), x.s3[3 - k]]; return [name(en, rus), END[end], date, place, y, [ru ? en : l === "en" ? rus : en, x.b].filter(Boolean).join(" ")]; });
-  const w = Object.fromEntries(["undated", "noMonth", "noPlace", "unsure", "found", "none", "more", "first", "second", "sannyasa", "place", "dayKnown", "monthKnown", "yearKnown", "letter", "before", "noDate", "next"].map((x) => [x, u(x)]));
+  const w = Object.fromEntries(["undated", "noMonth", "noPlace", "unsure", "found", "none", "more", "first", "second", "sannyasa", "place", "dayKnown", "monthKnown", "yearKnown", "letter", "before", "noDate", "next", "initiations", "stepFilter", "stepAll", "stepFirst", "stepSecond", "stepThird", "orderAll", "orderFirst", "orderSecond", "orderThird", "byLetter", "noEventYear", "dateSource", "rosterSource", "stepExact", "allPlaces"].map((x) => [x, u(x)]));
   return { l, w, profiles: profilesFor(d.people, l), at: d.places.map((x) => x[COL[l]]), at2: d.places.map((x) => x[ru || l !== "en" ? 0 : 1]), p };
 };
 
@@ -62,8 +67,7 @@ const quote = (w: Word, l: Lang) => {
 
 function page(d: Data, l: Lang, ui: Record<string, Words>, words: Word[], css: string, js: string, list: string): string {
   const u = (k: string) => ui[k][l], t = (k: string) => set(u(k), l), a = (k: string) => esc(u(k)), url = ORIGIN + at(l), P = pack(d, l, u), V = makeView(P), n = d.people.length;
-  const by = new Map<string, number>(), at_ = new Map<number, number>(); for (const p of d.people) { const y = p[3].slice(0, 4); by.set(y, (by.get(y) ?? 0) + 1); if (p[4] >= 0) at_.set(p[4], (at_.get(p[4]) ?? 0) + 1); }
-  const years = [...by.keys()].filter(Boolean).sort(), top = Math.max(...years.map((y) => by.get(y)!)), places = [...at_].sort((x, y) => y[1] - x[1] || x[0] - y[0]);
+  const C = V.controls();
   const menu: Menu = { l, here: SLUG, name: u("title"), title: u("title"), places: [{ label: u("yearsAndPlaces"), href: "#years" }, { label: u("words"), href: "#words" }] };
   const notes = `<h2>${t("about")}</h2><p>${t("about1")}</p><p>${t("about2")}</p><p>${t("exact")}</p>`;
   return `<!doctype html>
@@ -84,15 +88,16 @@ ${globalBar(menu)}${localBar(menu)}
 <form id="ask" role="search">${LENS}<input type="search" id="q" placeholder="${a("search")}" aria-label="${a("search")}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="clear" aria-label="${a("clear")}" hidden>${CROSS}</button></form></section>
 <div id="hits" hidden></div>
 ${quote(words[0], l)}
-<section id="years" data-mode="y"><h2 class="total">${V.num(n)} ${set(u("names"), l)}</h2>
+<section id="years" data-mode="y"><h2 class="total" aria-live="polite">${V.num(n)} ${V.many(n)} ${a("orderAll")}</h2>
 <fieldset id="facet" aria-label="${a("how")}">${[["y", "years"], ["p", "places"]].map(([v, k], i) => `<label><input type="radio" name="facet" value="${v}"${i ? "" : " checked"}><span>${a(k)}</span></label>`).join("")}</fieldset>
-<div id="pick"><ul id="bars">${years.map((y) => `<li><button type="button" data-y="${y === "1953" ? "1966" : y}"${y <= "1966" ? ' aria-current="true"' : ""} aria-label="${y}: ${V.num(by.get(y)!)} ${V.many(by.get(y)!)}"><b>${y}</b><span style="--v:${(by.get(y)! / top).toFixed(4)}">${by.get(y)}</span></button></li>`).join("")}${by.get("") ? `<li class="last"><button type="button" class="none" data-y=""><b>${a("undated")}</b><span>${by.get("")}</span></button></li>` : ""}</ul>
-<div id="at"><ul>${places.map(([k, c]) => `<li><button type="button" data-p="${k}">${esc(d.places[k][COL[l]])}<span>${c}</span></button></li>`).join("")}</ul><button type="button" class="pill" id="all-places">${a("allPlaces")}</button></div></div>
-<p class="exact">${t("exact")}</p></section>
+<fieldset id="step-filter" aria-label="${a("stepFilter")}">${["stepAll","stepFirst","stepSecond","stepThird"].map((k,i)=>`<label><input type="radio" name="initiation-step" value="${i}"${i?"":" checked"}><span>${a(k)}</span></label>`).join("")}</fieldset>
+<div id="pick"><ul id="bars">${C.bars}</ul>
+<div id="at"><ul>${C.at}</ul><button type="button" class="pill" id="all-places"${V.byPlace.size<=24?" hidden":""}>${a("allPlaces")}</button></div></div>
+<p class="exact">${t("exact")}</p><p id="step-exact" class="exact" hidden>${t("stepExact")}</p></section>
 <section id="list">${V.year("1966")}</section>
 <div id="words">${words.slice(1).map((w) => quote(w, l)).join("\n")}</div>
 </main>
-<div id="rail" data-mode="y"><div class="r-y">${years.filter((y) => y > "1965").map((y) => `<button type="button" data-y="${y}"${y === "1966" ? ' aria-current="true"' : ""}>${y}</button>`).join("")}</div><div class="r-p">${places.slice(0, 24).map(([k]) => `<button type="button" data-p="${k}">${esc(d.places[k][COL[l]])}</button>`).join("")}</div></div>
+<div id="rail" data-mode="y"><div class="r-y">${C.ry}</div><div class="r-p">${C.rp}</div></div>
 <dialog id="who" tabindex="-1" autofocus aria-labelledby="who-name"><button type="button" class="x" aria-label="${a("close")}">${CROSS}</button><div id="who-in"></div></dialog>
 ${nextBar(menu)}${footBar(menu, notes)}
 <script src="${js}" defer></script>
