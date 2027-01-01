@@ -1,0 +1,113 @@
+{
+ "root": {
+  "__meta": {
+   "href": "https://iskcon-web.ceo-5cb.workers.dev/play",
+   "title": "Page not found · Mahābhāva Dhāma",
+   "bodyLen": 299,
+   "head": "Mahābhāva Dhāma · 404\n\nPage not found\nHome\nPage not found\nMahābhāva Dhāma\nParamparā\nPersonalities\nISKCON\nBooks\nInstagram\nTelegram\n\nThe International Society for Krishna Consciousness. Founder‑Ācārya H",
+   "amx": false,
+   "scripts": 1,
+   "gotoStatus": 404,
+   "logs": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "errs": []
+  }
+ },
+ "book": {
+  "__meta": {
+   "href": "https://iskcon-web.ceo-5cb.workers.dev/play/book/bg",
+   "title": "Page not found · Mahābhāva Dhāma",
+   "bodyLen": 299,
+   "head": "Mahābhāva Dhāma · 404\n\nPage not found\nHome\nPage not found\nMahābhāva Dhāma\nParamparā\nPersonalities\nISKCON\nBooks\nInstagram\nTelegram\n\nThe International Society for Krishna Consciousness. Founder‑Ācārya H",
+   "amx": false,
+   "scripts": 1,
+   "gotoStatus": 404,
+   "logs": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "errs": []
+  }
+ },
+ "player": {
+  "__meta": {
+   "href": "https://iskcon-web.ceo-5cb.workers.dev/play?shot=player&book=bg&ch=1",
+   "title": "Page not found · Mahābhāva Dhāma",
+   "bodyLen": 299,
+   "head": "Mahābhāva Dhāma · 404\n\nPage not found\nHome\nPage not found\nMahābhāva Dhāma\nParamparā\nPersonalities\nISKCON\nBooks\nInstagram\nTelegram\n\nThe International Society for Krishna Consciousness. Founder‑Ācārya H",
+   "amx": false,
+   "scripts": 1,
+   "gotoStatus": 404,
+   "logs": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "errs": []
+  }
+ },
+ "mini": {
+  "__meta": {
+   "href": "https://iskcon-web.ceo-5cb.workers.dev/play?shot=mini&book=bg&ch=1",
+   "title": "Page not found · Mahābhāva Dhāma",
+   "bodyLen": 299,
+   "head": "Mahābhāva Dhāma · 404\n\nPage not found\nHome\nPage not found\nMahābhāva Dhāma\nParamparā\nPersonalities\nISKCON\nBooks\nInstagram\nTelegram\n\nThe International Society for Krishna Consciousness. Founder‑Ācārya H",
+   "amx": false,
+   "scripts": 1,
+   "gotoStatus": 404,
+   "logs": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "errs": []
+  }
+ },
+ "lectures": {
+  "__meta": {
+   "href": "https://iskcon-web.ceo-5cb.workers.dev/play/new",
+   "title": "Page not found · Mahābhāva Dhāma",
+   "bodyLen": 299,
+   "head": "Mahābhāva Dhāma · 404\n\nPage not found\nHome\nPage not found\nMahābhāva Dhāma\nParamparā\nPersonalities\nISKCON\nBooks\nInstagram\nTelegram\n\nThe International Society for Krishna Consciousness. Founder‑Ācārya H",
+   "amx": false,
+   "scripts": 1,
+   "gotoStatus": 404,
+   "logs": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "errs": []
+  }
+ },
+ "kirtans": {
+  "__meta": {
+   "href": "https://iskcon-web.ceo-5cb.workers.dev/play/radio",
+   "title": "Page not found · Mahābhāva Dhāma",
+   "bodyLen": 299,
+   "head": "Mahābhāva Dhāma · 404\n\nPage not found\nHome\nPage not found\nMahābhāva Dhāma\nParamparā\nPersonalities\nISKCON\nBooks\nInstagram\nTelegram\n\nThe International Society for Krishna Consciousness. Founder‑Ācārya H",
+   "amx": false,
+   "scripts": 1,
+   "gotoStatus": 404,
+   "logs": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "errs": []
+  }
+ },
+ "bhajans": {
+  "__meta": {
+   "href": "https://iskcon-web.ceo-5cb.workers.dev/play/library",
+   "title": "Page not found · Mahābhāva Dhāma",
+   "bodyLen": 299,
+   "head": "Mahābhāva Dhāma · 404\n\nPage not found\nHome\nPage not found\nMahābhāva Dhāma\nParamparā\nPersonalities\nISKCON\nBooks\nInstagram\nTelegram\n\nThe International Society for Krishna Consciousness. Founder‑Ācārya H",
+   "amx": false,
+   "scripts": 1,
+   "gotoStatus": 404,
+   "logs": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "errs": []
+  }
+ }
+}
