@@ -1,0 +1,6 @@
+
+══ /ru 820 · экранов 45.5 · находок 0 · 12 с
+  помеха: картинок без снимка 125 (/media/t640/site/454ee250cf5a8afc39a4.jpg грузится, /who/s/prabodhananda.webp грузится, /who/s/indradyumna.webp грузится, /who/s/bhugarbha.webp грузится, /who/s/narahari.webp грузится); с сайта не пришло 0 ()
+
+══ /ru/lineage 820 · экранов 40.3 · находок 0 · 7 с
+  помеха: картинок без снимка 10 (/media/sp/rd-deities.webp грузится, /media/sp/rd-prabhupada.webp грузится, /media/sp/wave-amsterdam.webp грузится, /media/site/acharya/jagannatha-dasa.jpg грузится, /media/site/acharya/bhaktivinoda.jpg грузится); с сайта не пришло 0 ()
