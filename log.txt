@@ -1,0 +1,8 @@
+  окно place-puri: 194…706 из 900
+
+══ /ru/bhaktivinoda 1440 · экранов 46.9 · находок 4 · 75 с
+  левых линий на экране: 2: 4
+    230: b-pl-lila > pl-io ¦ 768: b-bv-ages > h2 ×1 | экраны 4
+    90: b-bv-facts > head ¦ 230: b-pl-lila > pl-io ×1 | экраны 16
+    230: b-pl-lila > h3, b-pl-lila > pl-io ¦ 710: b-bv-meet > head ×1 | экраны 22
+    90: b-bv-hand > head ¦ 230: b-pl-lila > pl-io ×1 | экраны 30
