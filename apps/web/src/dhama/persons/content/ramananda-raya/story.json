@@ -201,8 +201,8 @@
      },
      "day": true,
      "text": {
-      "en": "Kṛṣṇa Pañcamī, the fifth day of the dark fortnight.",
-      "ru": "Кришна Панчами, пятый день тёмной половины месяца."
+      "en": "By the lunar calendar: Kṛṣṇa Pañcamī, the fifth day of the dark fortnight, month of Trivikrama.",
+      "ru": "По лунному календарю: Кришна Панчами, пятый день тёмной половины месяца, месяц Тривикрама."
      },
      "src": {
       "en": "The Vaiṣṇava calendar of the GBC · computed for Māyāpur",
@@ -247,8 +247,8 @@
    ],
    "event": "Sri Ramananda Raya -- Disappearance",
    "dayLabel": {
-    "en": "In {y}",
-    "ru": "В {y} году"
+    "en": "by our calendar in {y}",
+    "ru": "по нашему календарю в {y} году"
    }
   }
  },

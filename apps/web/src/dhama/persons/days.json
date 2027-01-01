@@ -1,0 +1,17 @@
+{
+ "_": "Дни явления и ухода личностей: один общий список. Титхи и источник записаны здесь; дата по нашему календарю берётся из общего вайшнавского календаря сайта по ключу события. Где источники дня не называют, стоит null.",
+ "ramananda-raya": {
+  "appearance": null,
+  "disappearance": {
+   "event": "Sri Ramananda Raya -- Disappearance",
+   "tithi": {
+    "en": "Kṛṣṇa Pañcamī, the fifth day of the dark fortnight, month of Trivikrama",
+    "ru": "Кришна Панчами, пятый день тёмной половины месяца, месяц Тривикрама"
+   },
+   "source": {
+    "en": "The Vaiṣṇava calendar of the GBC · computed for Māyāpur",
+    "ru": "Вайшнавский календарь Руководящего совета ИСККОН · расчёт для Маяпура"
+   }
+  }
+ }
+}
