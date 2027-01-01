@@ -92,6 +92,11 @@ def test_structure():
     assert not C.cc_ru_structure(rows, groups)
     assert not C.cc_ru_structure([c for c in rows if c["g"] == "adi"], groups[:1])
     assert C.cc_ru_structure(rows, groups[1:])  # пропуск Ади
+    # Одиночный 1 допустим, явно вырожденный диапазон 1-1 нет.
+    rows[0]["v"][0]["n"] = "1-1"
+    assert any("разрыв" in x for x in C.cc_ru_structure(rows, groups))
+    rows[0]["v"][0]["n"] = "1"
+    assert not C.cc_ru_structure(rows, groups)
     rows[0]["v"][0]["n"] = "2"
     assert any("разрыв" in x for x in C.cc_ru_structure(rows, groups))
     rows[0]["v"][0]["n"] = "1"
@@ -111,3 +116,4 @@ def test_structure():
 if __name__ == "__main__":
     test_html_and_compare(); test_structure()
     print("ru/cc: synthetic HTML, counters, no-write rejection, comparator passed")
+
