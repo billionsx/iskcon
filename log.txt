@@ -1,0 +1,22 @@
+  окно place-puri: 115…664 из 664
+
+══ /srila-prabhupada 390 · экранов 41.5 · находок 0 · 53 с
+  окно place-puri: 93…664 из 664
+
+══ /ru/bhaktivinoda 390 · экранов 64.6 · находок 0 · 66 с
+  окно place-puri: 93…664 из 664
+
+══ /ru/bhaktisiddhanta 390 · экранов 65.7 · находок 1 · 66 с
+  снимок мягкий: 1
+    /media/persona/bhaktisiddhanta/child-623.webp ×1 | bs-ride > IMG 0.91
+  окно place-puri: 93…664 из 664
+
+══ /ru/srila-prabhupada 390 · экранов 42.4 · находок 0 · 48 с
+  окно place-puri: 115…664 из 664
+
+══ /bhaktivinoda 390 · экранов 63.8 · находок 0 · 64 с
+  окно place-puri: 115…664 из 664
+
+══ /bhaktisiddhanta 390 · экранов 63.5 · находок 1 · 65 с
+  снимок мягкий: 1
+    /media/persona/bhaktisiddhanta/child-623.webp ×1 | bs-ride > IMG 0.91
