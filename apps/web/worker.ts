@@ -43,7 +43,7 @@ import { libraryAt, libraryKey, libraryPdf, shelfAt } from "./src/library/server
 import { HINT, isOpen as inSearch, pack, robots } from "./src/seo/policy";
 import { ldTag } from "./src/seo/dress";
 import { fillLibrary } from "./src/library/seo";
-import { pre, first, firstAt, shareOf, early, wordsAt, SLOT } from "./src/seo/pre";
+import { pre, first, firstAt, shareOf, early, menuFirst, wordsAt, SLOT } from "./src/seo/pre";
 import { appScreen, LOOKUP, missingPage, type Match } from "./src/seo/fallback";
 import { sitemapAt } from "./src/seo/sitemap";
 import { fill as fillWork, workDescription, textHtml, worksAt, type Text as WorkText } from "./src/library/acharya/works";
@@ -2771,7 +2771,16 @@ export default {
       /* 28.12.2026: при повторном визите браузер спрашивает «не изменилось ли», и сборка отвечает 304. Это не
        * «ok», и вместо снимка уходило 404: на втором заходе пропадали карты планеты и форма в сцене святого имени. */
       if (built.status === 304) return built;
-      if (!built.ok || ct.startsWith("text/html")) return fromStore;
+      if (!built.ok || ct.startsWith("text/html")) {
+        /* Лёгкой копии снимка первого экрана (t2560/<ключ>.webp, делает tools/dhama/media_fast.py) в хранилище ещё нет: отдаём исходник, а не пустую рамку.
+         * Ответ живёт пять минут: копия появится — браузеры возьмут её. */
+        const light = /^t2560\/(.+)\.webp$/i.exec(mediaM[1]);
+        if (light && request.method === "GET" && !request.headers.get("range")) for (const ext of ["jpg", "jpeg", "png"]) {
+          const src = await serveMedia(request, env, `${light[1]}.${ext}`); if (src.status !== 200) continue;
+          const sh = new Headers(src.headers); sh.set("Cache-Control", "public, max-age=300"); return new Response(src.body, { status: 200, headers: sh });
+        }
+        return fromStore;
+      }
       const h = new Headers(built.headers); h.set("Cache-Control", "public, max-age=86400, stale-while-revalidate=604800"); return new Response(built.body, { status: built.status, headers: h });
     }
 
@@ -4064,6 +4073,9 @@ export default {
         .on("#root", { element(el: Element) { const whole = top.includes(SLOT); if (words && !whole) el.setInnerContent(pre(url.pathname, words), { html: true }); if (top) el.after(first(here, top, whole ? words : "", files), { html: true }); } })
         /* Шрифт стихов первому экрану презентации не нужен: его ранняя загрузка (84 КБ) шла впереди стилей меню. Понадобится — браузер возьмёт его сам. */
         .on('link[rel="preload"][as="font"]', { element(el: Element) { if (top) el.remove(); } })
+        /* Файл меню (4 КБ) просится первым из скриптов, раньше основного кода; остальной ранний код первому экрану не нужен и уступает стилям и снимку. */
+        .on('head script[type="module"][src]', { element(el: Element) { if (top) el.before(menuFirst(files), { html: true }); } })
+        .on('head link[rel="modulepreload"]', { element(el: Element) { if (top && !el.getAttribute("fetchpriority")) el.setAttribute("fetchpriority", "low"); } })
         .on("html", { element(el: Element) { if (og.lang) el.setAttribute("lang", og.lang); if (top) el.setAttribute("class", "first"); } })
         .on("title", new TitleRewriter(og.title))
         .on("head", new HeadInjector(ogTagsHtml(og) + early(here, words, files)))
