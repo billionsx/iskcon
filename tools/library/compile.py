@@ -263,6 +263,21 @@ def compile_book(st, root, skip=(), kept=None):
             if int(m[1]) != last + 1: notes.append(f"{c['id']}: после {last} идёт {x['n']}")
             last = int(m[2] or m[1])
     empty = [c["id"] for c in chapters if not c["b"] and not c["v"]]
+    man = emit_book(st, root, top.title, chapters, groups, len(whole & set(skip)), layers, notes)
+    order = [(c, x) for c in chapters for x in c["v"]]
+    print("  начало глав:", [(c["id"], c["k"], c["t"][:40]) for c in chapters[:9]], "части:", [(g["id"], g["k"], g["t"][:40]) for g in groups[:14]], "подписи стихов:", [x["l"] for _, x in order[:3]] + [x["l"] for _, x in order if "-" in x["n"]][:2])
+    print(f"  лишние страницы вне оглавления: {len(raw)} {sorted(raw)[:8]}")
+    if lost: print(f"::warning::{root}: в оглавлении есть, а страницы нет: {len(lost)} {lost[:12]}")
+    if empty: print(f"::warning::{root}: пустые главы {empty[:20]}")
+    if notes: print(f"::warning::{root}: {len(notes)} замечаний: " + "; ".join(notes[:60]))
+    man["bad"] = len(lost) + len(empty) + sum("встретилась" in x or "глубина" in x for x in notes)
+    return man
+
+
+def emit_book(st, root, title, chapters, groups, soon, layers, notes):
+    """Единый формат читалки, поиска и печати для HTML и выгрузки приложения."""
+    lang, book = root.split("/")
+    work = WORK.get(book, book)
     # ── то, что берут экраны ──
     size = lambda bl: sum(len(bare(b[1]).replace("\n", "")) for b in bl); count = lambda bl: sum(len(bare(b[1]).split()) for b in bl)
     pre = lambda c, n: (c["id"] + "." if len(chapters) > 1 or groups else "") + n
@@ -304,23 +319,17 @@ def compile_book(st, root, skip=(), kept=None):
     out["x"] = {"starts": starts, "units": units}
     out.update({f"x/{i}": s for i, s in enumerate(shards)})
     row = lambda c: {"id": f"{work}.{c['id']}", "number": c["n"], "title_ru": c["t"], "title_en": "", "source_url": "", "verses": sum(map(span, c["v"])) or max(1, round(c["w"] / 250)), "words": c["w"], **({} if c["v"] else {"prose": 1})}
-    toc = {"name": top.title}
+    toc = {"name": title}
     if groups: toc["divisions"] = [{"id": f"{work}.{g['id']}", "slug": g["id"], "number": g["id"], "kick": g["k"], "title_ru": g["t"], "chapters": [row(c) for c in chapters if c["g"] == g["id"]]} for g in groups]
     else: toc["chapters"] = [row(c) for c in chapters]
     out["toc"] = toc
     rev = hashlib.sha256(json.dumps(out, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:10]
     where = f"{book}/{lang}/{rev}/"
     with ThreadPoolExecutor(32) as ex: list(ex.map(lambda x: st.put(where + x[0] + ".json", x[1]), out.items()))
-    nv = sum(span(x) for _, x in order); man = {"id": book, "lang": lang, "rev": rev, "title": top.title, "words": words, "verses": nv, "chapters": sum(1 for c in chapters if str(c["n"]).isdigit()) or len(chapters), **({"parts": len(groups)} if groups else {}), **({"soon": len(whole & set(skip))} if skip else {}), **({} if nv else {"prose": 1}),
+    nv = sum(span(x) for _, x in order); man = {"id": book, "lang": lang, "rev": rev, "title": title, "words": words, "verses": nv, "chapters": sum(1 for c in chapters if str(c["n"]).isdigit()) or len(chapters), **({"parts": len(groups)} if groups else {}), **({"soon": soon} if soon else {}), **({} if nv else {"prose": 1}),
                             "keys": {"c": [c["id"] for c in chapters], "v": [r for r in ref.values()]}}
     kinds = Counter(b[0] for c in chapters for bl in [c["b"], *[x["b"] for x in c["v"]]] for b in bl)
     print(f"::notice::{root}: глав {len(chapters)}, частей {len(groups)}, стихов {nv}, слов {words}, указателей {len(shards)}, слои {dict(layers)}, блоки {dict(kinds)}, файлов {len(out)}, сборка {rev}")
-    print("  начало глав:", [(c["id"], c["k"], c["t"][:40]) for c in chapters[:9]], "части:", [(g["id"], g["k"], g["t"][:40]) for g in groups[:14]], "подписи стихов:", [x["l"] for _, x in order[:3]] + [x["l"] for _, x in order if "-" in x["n"]][:2])
-    print(f"  лишние страницы вне оглавления: {len(raw)} {sorted(raw)[:8]}")
-    if lost: print(f"::warning::{root}: в оглавлении есть, а страницы нет: {len(lost)} {lost[:12]}")
-    if empty: print(f"::warning::{root}: пустые главы {empty[:20]}")
-    if notes: print(f"::warning::{root}: {len(notes)} замечаний: " + "; ".join(notes[:60]))
-    man["bad"] = len(lost) + len(empty) + sum("встретилась" in x or "глубина" in x for x in notes)
     return man
 
 
