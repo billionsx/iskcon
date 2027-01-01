@@ -1,0 +1,24 @@
+да   en: строка страницы парит
+да   en: из меню к скачиванию
+да   четвёртая страница: первая глава · {"now":"The One Thing of Value","page":"Page 4 of 561","rest":"3 pages left in chapter","on":["p1","c1","c2"],"mem":{"set":{},"marks":[],"pos":{"s":"c1","b":0,"o":0},"pct":0,"name":"The One Thing of Value"}}
+страницы: Page 5 of 561 · 2 pages left in chapter
+да   после перезагрузки то же место [{"s":"c1","b":1,"o":444},{"s":"c1","b":1,"o":444}]
+да   текст не режется сверху и снизу 
+да   переход к главе 84 · Freedom from Duality
+конец: Page 522 of 561 … Page 561 of 561 · 100% · c85,after
+да   дошли до последней страницы
+да   назад с последней страницы · GAURANGA! 
+да   палец влево: следующая страница {"s":"c56","b":2,"o":240}
+да   палец вправо: обратно
+да   короткое движение: страница та же
+да   закладка стоит
+да   в содержании отмечена открытая глава
+да   поиск имени без надстрочных знаков · Found: 76
+поиск: Found: 2
+да   закладка возвращает на место [{"s":"c56","b":6,"o":0},{"s":"c56","b":6,"o":0}]
+да   крупнее буквы, место то же {"s":"c56","b":6,"o":0}
+да   прокрутка: то же место · Seeing the World Differently
+назад к страницам: {"now":"Seeing the World Differently","page":"Page 321 of 561","rest":"17 pages left in chapter","on":["c55","c56","c57"],"mem":{"set":{"theme":"black","size":2,"font":"serif","mode":"paged"},"marks":[{"s":"c56","b":6,"o":0}],"pos":{"s":"c56","b":11,"o":109},"pct":56,"name":"Seeing the World Differently"}}
+да   поворот экрана, место то же
+на странице книги: Continue reading · Seeing the World Differently · 56%
+перенос: ровный край: false, самый широкий пробел 0.32 кегля · ui-serif, New York, Georgia, Gentium Book Plus, Times New Roman, serif
