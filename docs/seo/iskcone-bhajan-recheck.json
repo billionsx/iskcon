@@ -1,0 +1,1056 @@
+[
+  {
+    "sourceUrl": "https://iskcone.com/ru/bhajans/narottam-das-thakur/je-anilo-prema-dhana",
+    "sourceTitle": "Дже анило према-дхана. Нароттам дас Тхакур. ISKCON. ИСККОН",
+    "tildaPageId": "22958943",
+    "oldAuthorSlug": "narottam-das-thakur",
+    "oldMediaRefCounts": [
+      "13",
+      "0",
+      "0"
+    ],
+    "sourceHtmlStatus": "200",
+    "redirectReady": false,
+    "acceptedTarget": null,
+    "finalExclusion": false,
+    "sourceHtmlEvidence": {
+      "checked": "2027-01-01T00:14:01.573221+00:00",
+      "canonical": [
+        "https://iskcone.com/ru/bhajans/narottam-das-thakur/je-anilo-prema-dhana"
+      ],
+      "headingCount": 1,
+      "visibleTextChars": 5018,
+      "textRecords": [
+        {
+          "recordId": "rec750498317",
+          "chars": 1328
+        },
+        {
+          "recordId": "rec438000236",
+          "chars": 185
+        },
+        {
+          "recordId": "rec438000242",
+          "chars": 189
+        },
+        {
+          "recordId": "rec438000246",
+          "chars": 221
+        },
+        {
+          "recordId": "rec438000247",
+          "chars": 173
+        },
+        {
+          "recordId": "rec438000248",
+          "chars": 170
+        }
+      ],
+      "bodyMatches": {}
+    },
+    "oldArticleTextRecords": 5,
+    "priorAppMatches": [
+      {
+        "bhajanamrita_slug": "je-anilo-prema-dhana",
+        "author": "Нароттам дас Тхакур",
+        "status": "COLLISION_FILLED",
+        "target_slug": "/ru/bhajans/narottam-das-thakur/je-anilo-prema-dhana",
+        "verses": 5
+      }
+    ],
+    "decision": "no matching open website work; app payload is evidence only, not a website destination"
+  },
+  {
+    "sourceUrl": "https://iskcone.com/ru/bhajans/damodarashtaka",
+    "sourceTitle": "Дамодараштака. Падма-пурана. ISKCON. ИСККОН",
+    "tildaPageId": "30841994",
+    "oldAuthorSlug": null,
+    "oldMediaRefCounts": [
+      "13",
+      "0",
+      "0"
+    ],
+    "sourceHtmlStatus": "200",
+    "redirectReady": false,
+    "acceptedTarget": null,
+    "finalExclusion": false,
+    "sourceHtmlEvidence": {
+      "checked": "2027-01-01T00:14:07.203353+00:00",
+      "canonical": [
+        "https://iskcone.com/ru/bhajans/damodarashtaka"
+      ],
+      "headingCount": 1,
+      "visibleTextChars": 7791,
+      "textRecords": [
+        {
+          "recordId": "rec750498317",
+          "chars": 1328
+        },
+        {
+          "recordId": "rec499239423",
+          "chars": 609
+        },
+        {
+          "recordId": "rec499239424",
+          "chars": 512
+        },
+        {
+          "recordId": "rec499239425",
+          "chars": 545
+        },
+        {
+          "recordId": "rec499239426",
+          "chars": 441
+        },
+        {
+          "recordId": "rec499242565",
+          "chars": 482
+        },
+        {
+          "recordId": "rec499242566",
+          "chars": 404
+        },
+        {
+          "recordId": "rec499242567",
+          "chars": 432
+        },
+        {
+          "recordId": "rec499242568",
+          "chars": 522
+        }
+      ],
+      "bodyMatches": {
+        "localPayload.cyr": {
+          "strict": {
+            "ordered": 0,
+            "anywhere": 0,
+            "total": 8
+          },
+          "folded": {
+            "ordered": 1,
+            "anywhere": 1,
+            "total": 8
+          },
+          "stanzaCount": 8,
+          "localSha256": "1c0c65fcbcb11a4eaf7b077a67518edba923f81f5ec3def8a1165f802287190d"
+        },
+        "localPayload.ru": {
+          "strict": {
+            "ordered": 0,
+            "anywhere": 0,
+            "total": 8
+          },
+          "folded": {
+            "ordered": 0,
+            "anywhere": 0,
+            "total": 8
+          },
+          "stanzaCount": 8,
+          "localSha256": "b67cf6a0359ce0a41d249ee76a12ec39e3cb61c1a4cde0a7fb639f7311676422"
+        }
+      }
+    },
+    "oldArticleTextRecords": 8,
+    "priorAppMatches": [],
+    "localPayload": {
+      "slug": "/ru/bhajans/satyavrata-muni/damodarashtaka",
+      "name": "Дамодараштака",
+      "author_slug": "satyavrata-muni",
+      "author_name": "Сатьяврата Муни",
+      "verseCount": 8,
+      "authorSlugExact": false
+    },
+    "localTextSha256": {
+      "cyr": "1c0c65fcbcb11a4eaf7b077a67518edba923f81f5ec3def8a1165f802287190d",
+      "ru": "b67cf6a0359ce0a41d249ee76a12ec39e3cb61c1a4cde0a7fb639f7311676422"
+    },
+    "localTextLayers": {
+      "cyr": 8,
+      "ru": 8
+    },
+    "decision": "no matching open website work; app payload is evidence only, not a website destination"
+  },
+  {
+    "sourceUrl": "https://iskcone.com/ru/bhajans/rupa-goswami/shree-radhika-stava",
+    "sourceTitle": "Шри Радхика-става. Рупа Госвами. ISKCON. ИСККОН",
+    "tildaPageId": "27540933",
+    "oldAuthorSlug": "rupa-goswami",
+    "oldMediaRefCounts": [
+      "13",
+      "3",
+      "0"
+    ],
+    "sourceHtmlStatus": "200",
+    "redirectReady": false,
+    "acceptedTarget": null,
+    "finalExclusion": false,
+    "sourceHtmlEvidence": {
+      "checked": "2027-01-01T00:14:10.775890+00:00",
+      "canonical": [
+        "https://iskcone.com/ru/bhajans/rupa-goswami/shree-radhika-stava"
+      ],
+      "headingCount": 1,
+      "visibleTextChars": 7200,
+      "textRecords": [
+        {
+          "recordId": "rec750498317",
+          "chars": 1328
+        },
+        {
+          "recordId": "rec444717280",
+          "chars": 209
+        },
+        {
+          "recordId": "rec444714239",
+          "chars": 168
+        },
+        {
+          "recordId": "rec444714240",
+          "chars": 170
+        },
+        {
+          "recordId": "rec444714241",
+          "chars": 215
+        },
+        {
+          "recordId": "rec444714242",
+          "chars": 217
+        },
+        {
+          "recordId": "rec444716268",
+          "chars": 2303
+        }
+      ],
+      "bodyMatches": {}
+    },
+    "oldArticleTextRecords": 6,
+    "priorAppMatches": [],
+    "decision": "no matching open website work; app payload is evidence only, not a website destination"
+  },
+  {
+    "sourceUrl": "https://iskcone.com/ru/bhajans/narottam-das-thakur/shree-krishna-chaytaniya-prabhu",
+    "sourceTitle": "Шри Кришна Чайтанья Прабху. Нароттам дас Тхакур. ISKCON. ИСККОН",
+    "tildaPageId": "27628827",
+    "oldAuthorSlug": "narottam-das-thakur",
+    "oldMediaRefCounts": [
+      "13",
+      "0",
+      "0"
+    ],
+    "sourceHtmlStatus": "200",
+    "redirectReady": false,
+    "acceptedTarget": null,
+    "finalExclusion": false,
+    "sourceHtmlEvidence": {
+      "checked": "2027-01-01T00:14:18.929489+00:00",
+      "canonical": [
+        "https://iskcone.com/ru/bhajans/narottam-das-thakur/shree-krishna-chaytaniya-prabhu"
+      ],
+      "headingCount": 1,
+      "visibleTextChars": 5433,
+      "textRecords": [
+        {
+          "recordId": "rec750498317",
+          "chars": 1328
+        },
+        {
+          "recordId": "rec446158843",
+          "chars": 203
+        },
+        {
+          "recordId": "rec446158844",
+          "chars": 167
+        },
+        {
+          "recordId": "rec446158845",
+          "chars": 209
+        },
+        {
+          "recordId": "rec446158846",
+          "chars": 187
+        },
+        {
+          "recordId": "rec446158847",
+          "chars": 173
+        },
+        {
+          "recordId": "rec446159102",
+          "chars": 218
+        },
+        {
+          "recordId": "rec446159108",
+          "chars": 201
+        }
+      ],
+      "bodyMatches": {
+        "localPayload.cyr": {
+          "strict": {
+            "ordered": 0,
+            "anywhere": 0,
+            "total": 6
+          },
+          "folded": {
+            "ordered": 2,
+            "anywhere": 2,
+            "total": 6
+          },
+          "stanzaCount": 6,
+          "localSha256": "6139bf6d8f1ff5737fede9b46daaa966dffb27a5ba52e900536c85cfede9aed3"
+        },
+        "localPayload.ru": {
+          "strict": {
+            "ordered": 0,
+            "anywhere": 0,
+            "total": 6
+          },
+          "folded": {
+            "ordered": 0,
+            "anywhere": 0,
+            "total": 6
+          },
+          "stanzaCount": 6,
+          "localSha256": "1f37870e0e54cbfa11fa3b02deedc4654cd5bfb8aa1da444ef76808280c702c7"
+        }
+      }
+    },
+    "oldArticleTextRecords": 7,
+    "priorAppMatches": [],
+    "localPayload": {
+      "slug": "/ru/bhajans/narottam-das-thakur/shri-krishna-chaitania-prabkhu",
+      "name": "Шри кришна чайтанья прабху",
+      "author_slug": "narottam-das-thakur",
+      "author_name": "Нароттам дас Тхакур",
+      "verseCount": 6,
+      "authorSlugExact": true
+    },
+    "localTextSha256": {
+      "cyr": "6139bf6d8f1ff5737fede9b46daaa966dffb27a5ba52e900536c85cfede9aed3",
+      "ru": "1f37870e0e54cbfa11fa3b02deedc4654cd5bfb8aa1da444ef76808280c702c7"
+    },
+    "localTextLayers": {
+      "cyr": 6,
+      "ru": 6
+    },
+    "rejectedCandidate": {
+      "id": "saranagati-01",
+      "authorKey": "bvt",
+      "reason": "Different author; old title attributes Narottam."
+    },
+    "decision": "no matching website work; rejected wrong-author candidate"
+  },
+  {
+    "sourceUrl": "https://iskcone.com/ru/bhajans/narottam-das-thakur/shree-guru-vandana",
+    "sourceTitle": "Шри Гуру Вандана. Нароттам дас Тхакур. ISKCON. ИСККОН",
+    "tildaPageId": "27628890",
+    "oldAuthorSlug": "narottam-das-thakur",
+    "oldMediaRefCounts": [
+      "13",
+      "0",
+      "0"
+    ],
+    "sourceHtmlStatus": "200",
+    "redirectReady": false,
+    "acceptedTarget": null,
+    "finalExclusion": false,
+    "sourceHtmlEvidence": {
+      "checked": "2027-01-01T00:14:23.525304+00:00",
+      "canonical": [
+        "https://iskcone.com/ru/bhajans/narottam-das-thakur/shree-guru-vandana"
+      ],
+      "headingCount": 1,
+      "visibleTextChars": 5432,
+      "textRecords": [
+        {
+          "recordId": "rec750498317",
+          "chars": 1328
+        },
+        {
+          "recordId": "rec446159865",
+          "chars": 414
+        },
+        {
+          "recordId": "rec446159866",
+          "chars": 390
+        },
+        {
+          "recordId": "rec446159867",
+          "chars": 372
+        },
+        {
+          "recordId": "rec446159868",
+          "chars": 373
+        }
+      ],
+      "bodyMatches": {
+        "localPayload.cyr": {
+          "strict": {
+            "ordered": 0,
+            "anywhere": 0,
+            "total": 4
+          },
+          "folded": {
+            "ordered": 2,
+            "anywhere": 2,
+            "total": 4
+          },
+          "stanzaCount": 4,
+          "localSha256": "b0d879b6402510afd274548fa18286738151770e4cae6c05ed7f03a35e8ae496"
+        },
+        "localPayload.ru": {
+          "strict": {
+            "ordered": 0,
+            "anywhere": 0,
+            "total": 4
+          },
+          "folded": {
+            "ordered": 0,
+            "anywhere": 0,
+            "total": 4
+          },
+          "stanzaCount": 4,
+          "localSha256": "40680dfe7f90ab242a65cd91eca43e83057d003acb5906d9f4bc7a80399d6a49"
+        }
+      }
+    },
+    "oldArticleTextRecords": 4,
+    "priorAppMatches": [],
+    "localPayload": {
+      "slug": "/ru/bhajans/narottam-das-thakur/shri-guru-vandana",
+      "name": "Шри гуру-вандана",
+      "author_slug": "narottam-das-thakur",
+      "author_name": "Нароттам дас Тхакур",
+      "verseCount": 4,
+      "authorSlugExact": true
+    },
+    "localTextSha256": {
+      "cyr": "b0d879b6402510afd274548fa18286738151770e4cae6c05ed7f03a35e8ae496",
+      "ru": "40680dfe7f90ab242a65cd91eca43e83057d003acb5906d9f4bc7a80399d6a49"
+    },
+    "localTextLayers": {
+      "cyr": 4,
+      "ru": 4
+    },
+    "decision": "no matching open website work; app payload is evidence only, not a website destination"
+  },
+  {
+    "sourceUrl": "https://iskcone.com/ru/bhajans/narottam-das-thakur/hari-hari",
+    "sourceTitle": "Хари! Хари! Нароттам дас Тхакур. ISKCON. ИСККОН",
+    "tildaPageId": "28107668",
+    "oldAuthorSlug": "narottam-das-thakur",
+    "oldMediaRefCounts": [
+      "13",
+      "2",
+      "0"
+    ],
+    "sourceHtmlStatus": "200",
+    "redirectReady": false,
+    "acceptedTarget": null,
+    "finalExclusion": false,
+    "sourceHtmlEvidence": {
+      "checked": "2027-01-01T00:14:27.532017+00:00",
+      "canonical": [
+        "https://iskcone.com/ru/bhajans/narottam-das-thakur/hari-hari"
+      ],
+      "headingCount": 1,
+      "visibleTextChars": 5171,
+      "textRecords": [
+        {
+          "recordId": "rec750498317",
+          "chars": 1328
+        },
+        {
+          "recordId": "rec454064188",
+          "chars": 259
+        },
+        {
+          "recordId": "rec454064189",
+          "chars": 354
+        },
+        {
+          "recordId": "rec454064190",
+          "chars": 324
+        },
+        {
+          "recordId": "rec454064191",
+          "chars": 317
+        }
+      ],
+      "bodyMatches": {
+        "localPayload.cyr": {
+          "strict": {
+            "ordered": 0,
+            "anywhere": 0,
+            "total": 4
+          },
+          "folded": {
+            "ordered": 2,
+            "anywhere": 2,
+            "total": 4
+          },
+          "stanzaCount": 4,
+          "localSha256": "8bf5ea5a480f341be0c45618499193f44f426ddafd2d8826c881d426b9b27c79"
+        },
+        "localPayload.ru": {
+          "strict": {
+            "ordered": 0,
+            "anywhere": 0,
+            "total": 4
+          },
+          "folded": {
+            "ordered": 0,
+            "anywhere": 0,
+            "total": 4
+          },
+          "stanzaCount": 4,
+          "localSha256": "f22b8dde5824eca5c772f7fd7d0b7fcab699e754f1d6b5fab8de29a140f4121d"
+        }
+      }
+    },
+    "oldArticleTextRecords": 4,
+    "priorAppMatches": [],
+    "localPayload": {
+      "slug": "/ru/bhajans/narottam-das-thakur/khari-khari-vipkhale",
+      "name": "Хари хари випхале",
+      "author_slug": "narottam-das-thakur",
+      "author_name": "Нароттам дас Тхакур",
+      "verseCount": 4,
+      "authorSlugExact": true
+    },
+    "localTextSha256": {
+      "cyr": "8bf5ea5a480f341be0c45618499193f44f426ddafd2d8826c881d426b9b27c79",
+      "ru": "f22b8dde5824eca5c772f7fd7d0b7fcab699e754f1d6b5fab8de29a140f4121d"
+    },
+    "localTextLayers": {
+      "cyr": 4,
+      "ru": 4
+    },
+    "decision": "no matching open website work; app payload is evidence only, not a website destination"
+  },
+  {
+    "sourceUrl": "https://iskcone.com/ru/bhajans/bhaktivinod-thakur/gurudev",
+    "sourceTitle": "Гурудев. Бхактивинод Тхакур. ISKCON. ИСККОН",
+    "tildaPageId": "30649766",
+    "oldAuthorSlug": "bhaktivinod-thakur",
+    "oldMediaRefCounts": [
+      "13",
+      "0",
+      "0"
+    ],
+    "sourceHtmlStatus": "not_retrieved_after_stop",
+    "redirectReady": false,
+    "acceptedTarget": null,
+    "finalExclusion": false,
+    "priorAppMatches": [
+      {
+        "bhajanamrita_slug": "gurudev",
+        "author": "Бхактивинод Тхакур",
+        "status": "COLLISION_FILLED",
+        "target_slug": "/ru/bhajans/bhaktivinod-thakur/gurudev",
+        "verses": 4
+      }
+    ],
+    "localPayload": {
+      "sourceRef": "tools/bhajans/recon/api_full_gurudev_slug.json",
+      "author_name": "Бхактивинода Тхакур",
+      "verseCount": 4,
+      "exampleIncompleteCount": 2,
+      "authorSlugExact": true
+    },
+    "localTextSha256": {
+      "cyr": "5b457e2dcd085fd35e21afa9d5baa199d674a2e0bc6963fb82f5151615205915",
+      "ru": "c88d615ddfa1379a378ca4fb545e2631c315a19a5caeb76a5cee25bcac087e1f"
+    },
+    "localTextLayers": {
+      "cyr": 4,
+      "ru": 4
+    },
+    "websiteCandidate": {
+      "id": "saranagati-43",
+      "hrefEN": "/acharya-books/works/saranagati-43",
+      "hrefRU": "/ru/acharya-books/works/saranagati-43",
+      "authorKey": "bvt",
+      "open": true,
+      "layers": {
+        "bn": 4,
+        "iast": 4,
+        "en": 4,
+        "cyr": 4,
+        "ru": 4
+      },
+      "sourceRef": "apps/web/src/library/acharya/texts.json#saranagati-43"
+    },
+    "localVsWebsite": {
+      "cyr": {
+        "countA": 4,
+        "countB": 4,
+        "exactStanzas": 0,
+        "foldedStanzas": 0,
+        "sameOrderExact": false,
+        "sameOrderFolded": false,
+        "shaA": "5b457e2dcd085fd35e21afa9d5baa199d674a2e0bc6963fb82f5151615205915",
+        "shaB": "164c8f9b199f8ab088127019724e9ade2fe38ac2620db3a2f172647e8469ba57"
+      },
+      "ru": {
+        "countA": 4,
+        "countB": 4,
+        "exactStanzas": 0,
+        "foldedStanzas": 0,
+        "sameOrderExact": false,
+        "sameOrderFolded": false,
+        "shaA": "c88d615ddfa1379a378ca4fb545e2631c315a19a5caeb76a5cee25bcac087e1f",
+        "shaB": "4efa2c3d0732c46937d83232c1331e971dec0d3f73f1d7f3902615902e7d40e4"
+      }
+    },
+    "decision": "possible bibliographic identity only; source webpage full parity and edition/translation not established"
+  },
+  {
+    "sourceUrl": "https://iskcone.com/ru/bhajans/narottam-das-thakur/gauranga-bolite-habe",
+    "sourceTitle": "Гауранга болите хабе. Нароттам дас Тхакур. ISKCON. ИСККОН",
+    "tildaPageId": "39597964",
+    "oldAuthorSlug": "narottam-das-thakur",
+    "oldMediaRefCounts": [
+      "13",
+      "2",
+      "0"
+    ],
+    "sourceHtmlStatus": "not_retrieved_after_stop",
+    "redirectReady": false,
+    "acceptedTarget": null,
+    "finalExclusion": false,
+    "priorAppMatches": [],
+    "localPayload": {
+      "slug": "/ru/bhajans/narottam-das-thakur/gauranga-bolite-ha-be",
+      "name": "Гауранга болите ха'бе",
+      "author_slug": "narottam-das-thakur",
+      "author_name": "Нароттам дас Тхакур",
+      "verseCount": 5,
+      "authorSlugExact": true
+    },
+    "localTextSha256": {
+      "cyr": "3ac977a8957963d9b7c6ee14edfa47a72ad3348eab77f688742d4e15ebbe287c",
+      "ru": "c6e7e450c550628e4dc51835941f8c3832879c0ddc83eae1ae26fe5259438d5c"
+    },
+    "localTextLayers": {
+      "cyr": 5,
+      "ru": 5
+    },
+    "decision": "no matching open website work; app payload is evidence only, not a website destination"
+  },
+  {
+    "sourceUrl": "https://iskcone.com/ru/bhajans/narottam-das-thakur/vaishnava-vigyapti",
+    "sourceTitle": "Вайшнава вигьяпти. Нароттам дас Тхакур. ISKCON. ИСККОН",
+    "tildaPageId": "39599100",
+    "oldAuthorSlug": "narottam-das-thakur",
+    "oldMediaRefCounts": [
+      "13",
+      "0",
+      "0"
+    ],
+    "sourceHtmlStatus": "not_retrieved_after_stop",
+    "redirectReady": false,
+    "acceptedTarget": null,
+    "finalExclusion": false,
+    "priorAppMatches": [],
+    "decision": "no matching open website work; app payload is evidence only, not a website destination"
+  },
+  {
+    "sourceUrl": "https://iskcone.com/ru/bhajans/bhaktivinod-thakur/ohe-vaishnava-thakur",
+    "sourceTitle": "Охе, Вайшнава Тхакур. Бхактивинод Тхакур. ISKCON. ИСККОН",
+    "tildaPageId": "39599739",
+    "oldAuthorSlug": "bhaktivinod-thakur",
+    "oldMediaRefCounts": [
+      "13",
+      "0",
+      "0"
+    ],
+    "sourceHtmlStatus": "not_retrieved_after_stop",
+    "redirectReady": false,
+    "acceptedTarget": null,
+    "finalExclusion": false,
+    "priorAppMatches": [],
+    "localPayload": {
+      "slug": "/ru/bhajans/bhaktivinod-thakur/ohe-vaishnava-thakura",
+      "name": "Охе вайшнава тхакура",
+      "author_slug": "bhaktivinod-thakur",
+      "author_name": "Бхактивинод Тхакур",
+      "verseCount": 4,
+      "authorSlugExact": true
+    },
+    "localTextSha256": {
+      "cyr": "4e06a643ddfbf42ca6bda55388d7518f549a2890e12b5b35e79907ee9ac543fa",
+      "ru": "046f2b9357edfa9be9872349c41af703c9d0205bed2a90dc04734bd30c5c4db0"
+    },
+    "localTextLayers": {
+      "cyr": 4,
+      "ru": 4
+    },
+    "websiteCandidate": {
+      "id": "saranagati-39",
+      "hrefEN": "/acharya-books/works/saranagati-39",
+      "hrefRU": "/ru/acharya-books/works/saranagati-39",
+      "authorKey": "bvt",
+      "open": true,
+      "layers": {
+        "bn": 4,
+        "iast": 4,
+        "en": 4,
+        "cyr": 4,
+        "ru": 4
+      },
+      "sourceRef": "apps/web/src/library/acharya/texts.json#saranagati-39"
+    },
+    "localVsWebsite": {
+      "cyr": {
+        "countA": 4,
+        "countB": 4,
+        "exactStanzas": 0,
+        "foldedStanzas": 0,
+        "sameOrderExact": false,
+        "sameOrderFolded": false,
+        "shaA": "4e06a643ddfbf42ca6bda55388d7518f549a2890e12b5b35e79907ee9ac543fa",
+        "shaB": "2bd747bec408643e357487dbdd07feac3987584b19abf829daceb7ad9a0d743f"
+      },
+      "ru": {
+        "countA": 4,
+        "countB": 4,
+        "exactStanzas": 0,
+        "foldedStanzas": 0,
+        "sameOrderExact": false,
+        "sameOrderFolded": false,
+        "shaA": "046f2b9357edfa9be9872349c41af703c9d0205bed2a90dc04734bd30c5c4db0",
+        "shaB": "3722a354b1255e087ae70c20982f42a037307c3c75d45f4ac17e1faf6e847975"
+      }
+    },
+    "decision": "possible bibliographic identity only; source webpage full parity and edition/translation not established"
+  },
+  {
+    "sourceUrl": "https://iskcone.com/ru/bhajans/narottam-das-thakur/shree-rupa-manjari-pada",
+    "sourceTitle": "Шри Рупа Манджари пада. Нароттам дас Тхакур. ISKCON. ИСККОН",
+    "tildaPageId": "40121219",
+    "oldAuthorSlug": "narottam-das-thakur",
+    "oldMediaRefCounts": [
+      "13",
+      "0",
+      "0"
+    ],
+    "sourceHtmlStatus": "not_retrieved_after_stop",
+    "redirectReady": false,
+    "acceptedTarget": null,
+    "finalExclusion": false,
+    "priorAppMatches": [],
+    "localPayload": {
+      "slug": "/ru/bhajans/narottam-das-thakur/shri-rupa-mandzhari-pada",
+      "name": "Шри рупа манджари пада",
+      "author_slug": "narottam-das-thakur",
+      "author_name": "Нароттам дас Тхакур",
+      "verseCount": 4,
+      "authorSlugExact": true
+    },
+    "localTextSha256": {
+      "cyr": "71ab52600e3b55a53fcd4a27aa744870a0b7f78ec52b93ec10fc34d49a42b3fe",
+      "ru": "ddd789396d0a4fe9368e4659910c437f6e805a4e987a1e9863d890f253e45096"
+    },
+    "localTextLayers": {
+      "cyr": 4,
+      "ru": 4
+    },
+    "decision": "no matching open website work; app payload is evidence only, not a website destination"
+  },
+  {
+    "sourceUrl": "https://iskcone.com/ru/bhajans/narottam-das-thakur/nama-sankirtana",
+    "sourceTitle": "Нама-санкиртана. Нароттам дас Тхакур. ISKCON. ИСККОН",
+    "tildaPageId": "40149457",
+    "oldAuthorSlug": "narottam-das-thakur",
+    "oldMediaRefCounts": [
+      "13",
+      "2",
+      "0"
+    ],
+    "sourceHtmlStatus": "not_retrieved_after_stop",
+    "redirectReady": false,
+    "acceptedTarget": null,
+    "finalExclusion": false,
+    "priorAppMatches": [],
+    "localPayload": {
+      "slug": "/ru/bhajans/narottam-das-thakur/shri-nama-sankirtana",
+      "name": "Шри нама санкиртана",
+      "author_slug": "narottam-das-thakur",
+      "author_name": "Нароттам дас Тхакур",
+      "verseCount": 10,
+      "authorSlugExact": true
+    },
+    "localTextSha256": {
+      "cyr": "49df5f28baf521772591fe5c0fc46a176deac7d67764ced7c9d6a17ae1251ada",
+      "ru": "d48d9447cbef3d07e9aedf6e1e986b3d151b2e5c9dab97c75ded44a63e953aed"
+    },
+    "localTextLayers": {
+      "cyr": 10,
+      "ru": 10
+    },
+    "decision": "no matching open website work; app payload is evidence only, not a website destination"
+  },
+  {
+    "sourceUrl": "https://iskcone.com/ru/bhajans/visvanatha-chakravarti-thakur/shree-shree-gurv-ashtaka",
+    "sourceTitle": "Шри Шри Гурваштака. Вишванатха Чакраварти Тхакур. ISKCON. ИСККОН",
+    "tildaPageId": "40170775",
+    "oldAuthorSlug": "visvanatha-chakravarti-thakur",
+    "oldMediaRefCounts": [
+      "13",
+      "2",
+      "0"
+    ],
+    "sourceHtmlStatus": "not_retrieved_after_stop",
+    "redirectReady": false,
+    "acceptedTarget": null,
+    "finalExclusion": false,
+    "priorAppMatches": [],
+    "localPayload": {
+      "slug": "/ru/bhajans/visvanatha-chakravarti-thakur/shri-gurvastaka",
+      "name": "Шри Гурваштака",
+      "author_slug": "visvanatha-chakravarti-thakur",
+      "author_name": "Вишванатха Чакраварти Тхакур",
+      "verseCount": 9,
+      "authorSlugExact": true
+    },
+    "localTextSha256": {
+      "cyr": "6f37cfd4dd6798a19403dc1dcb7ea0efdaaae21c9cc4b2e8c775cc66ae08cd7c",
+      "ru": "af5da661491f6f30beb7eef68f9724770e905500f383250cc5c6586b980178d2"
+    },
+    "localTextLayers": {
+      "cyr": 9,
+      "ru": 9
+    },
+    "decision": "no matching open website work; app payload is evidence only, not a website destination"
+  },
+  {
+    "sourceUrl": "https://iskcone.com/ru/bhajans/tulasi",
+    "sourceTitle": "Туласи. ISKCON. ИСККОН",
+    "tildaPageId": "40170891",
+    "oldAuthorSlug": null,
+    "oldMediaRefCounts": [
+      "13",
+      "2",
+      "0"
+    ],
+    "sourceHtmlStatus": "not_retrieved_after_stop",
+    "redirectReady": false,
+    "acceptedTarget": null,
+    "finalExclusion": false,
+    "priorAppMatches": [],
+    "localPayload": {
+      "slug": "/ru/bhajans/unknown/tulasi-kirtan",
+      "name": "Туласи-киртан",
+      "author_slug": null,
+      "author_name": "Автор неизвестен",
+      "verseCount": 5,
+      "authorSlugExact": false
+    },
+    "localTextSha256": {
+      "cyr": "dacaaf11d50cf1e5d8b9e6a96240495fa2d124c6ce940537a430e2c7c8a83e5e",
+      "ru": "969afa67a7e39685da037dc4551f7298e0905d505b88be1b9e5e8b0a0221b699"
+    },
+    "localTextLayers": {
+      "cyr": 5,
+      "ru": 5
+    },
+    "decision": "no matching open website work; app payload is evidence only, not a website destination"
+  },
+  {
+    "sourceUrl": "https://iskcone.com/ru/bhajans/govindam",
+    "sourceTitle": "Говиндам. Шри Брахма Самхита. ISKCON. ИСККОН",
+    "tildaPageId": "40171027",
+    "oldAuthorSlug": null,
+    "oldMediaRefCounts": [
+      "13",
+      "2",
+      "0"
+    ],
+    "sourceHtmlStatus": "not_retrieved_after_stop",
+    "redirectReady": false,
+    "acceptedTarget": null,
+    "finalExclusion": false,
+    "priorAppMatches": [],
+    "localPayload": {
+      "slug": "/ru/bhajans/vyasadeva/govindam-adi-purusam",
+      "name": "Говиндам ади-пурушам",
+      "author_slug": "vyasadeva",
+      "author_name": "Вьясадева",
+      "verseCount": 2,
+      "authorSlugExact": false
+    },
+    "localTextSha256": {
+      "cyr": "76bae0b1f29bed57b31530f1d0ec666fd4f9bd885f258bb663b81cc525271040",
+      "ru": "5cc0118830c25f31ebd6bf704918c4bb3351b4e24967dc37452c61a3b3b1037e"
+    },
+    "localTextLayers": {
+      "cyr": 2,
+      "ru": 2
+    },
+    "rejectedCandidate": {
+      "ids": [
+        "sri-brahma-samhita-prakasini",
+        "shree-brahma-samhita-fifth-chapter"
+      ],
+      "reason": "Catalogue records closed; whole book cannot replace song page. Source says Brahma Samhita, not exact song authorship."
+    },
+    "decision": "no proven website work"
+  },
+  {
+    "sourceUrl": "https://iskcone.com/ru/bhajans/lochan-das-thakur/parama-koruna",
+    "sourceTitle": "Парама Коруна. Лочан дас Тхакур. ISKCON. ИСККОН",
+    "tildaPageId": "42557300",
+    "oldAuthorSlug": "lochan-das-thakur",
+    "oldMediaRefCounts": [
+      "13",
+      "2",
+      "0"
+    ],
+    "sourceHtmlStatus": "not_retrieved_after_stop",
+    "redirectReady": false,
+    "acceptedTarget": null,
+    "finalExclusion": false,
+    "priorAppMatches": [],
+    "localPayload": {
+      "slug": "/ru/bhajans/lochan-das-thakur/parama-karuna",
+      "name": "Парама каруна",
+      "author_slug": "lochan-das-thakur",
+      "author_name": "Лочан дас Тхакур",
+      "verseCount": 4,
+      "authorSlugExact": true
+    },
+    "localTextSha256": {
+      "cyr": "310c49830e02e942bf4f88cdba2ae547d0a9518e79e813fa10a8096158318553",
+      "ru": "000d5737469996ee277fa5eec3fa7fdcb06b7aa7913c2d2c833e5e3fcf525538"
+    },
+    "localTextLayers": {
+      "cyr": 4,
+      "ru": 4
+    },
+    "decision": "no matching open website work; app payload is evidence only, not a website destination"
+  },
+  {
+    "sourceUrl": "https://iskcone.com/ru/bhajans/radharani-ki-jay",
+    "sourceTitle": "Радхарани ки Джай. Махарани ки Джай. ISKCON. ИСККОН",
+    "tildaPageId": "42608956",
+    "oldAuthorSlug": null,
+    "oldMediaRefCounts": [
+      "13",
+      "0",
+      "0"
+    ],
+    "sourceHtmlStatus": "not_retrieved_after_stop",
+    "redirectReady": false,
+    "acceptedTarget": null,
+    "finalExclusion": false,
+    "priorAppMatches": [],
+    "localPayload": {
+      "slug": "/ru/bhajans/unknown/radharani-ki-jaya",
+      "name": "Радхарани ки джайа",
+      "author_slug": null,
+      "author_name": "Автор неизвестен",
+      "verseCount": 4,
+      "authorSlugExact": false
+    },
+    "localTextSha256": {
+      "cyr": "f6831ff1d392f9bc6c9594fcba770e8240e9c583b5a5cc29376a10f0ec026da2",
+      "ru": "219045c797103ba04387a45c203ede69b19731cd5bde17da1175466e507dc3d7"
+    },
+    "localTextLayers": {
+      "cyr": 4,
+      "ru": 4
+    },
+    "decision": "no matching open website work; app payload is evidence only, not a website destination"
+  },
+  {
+    "sourceUrl": "https://iskcone.com/ru/bhajans/shree-radha-stotram",
+    "sourceTitle": "Шри Радха-стотрам. ISKCON. ИСККОН",
+    "tildaPageId": "42609315",
+    "oldAuthorSlug": null,
+    "oldMediaRefCounts": [
+      "13",
+      "0",
+      "0"
+    ],
+    "sourceHtmlStatus": "not_retrieved_after_stop",
+    "redirectReady": false,
+    "acceptedTarget": null,
+    "finalExclusion": false,
+    "priorAppMatches": [],
+    "decision": "no matching open website work; app payload is evidence only, not a website destination"
+  },
+  {
+    "sourceUrl": "https://iskcone.com/ru/bhajans/narottam-das-thakur/shree-radha-nishtha",
+    "sourceTitle": "Шри Радха ништха. Нароттам дас Тхакур. ISKCON. ИСККОН",
+    "tildaPageId": "42611932",
+    "oldAuthorSlug": "narottam-das-thakur",
+    "oldMediaRefCounts": [
+      "13",
+      "0",
+      "0"
+    ],
+    "sourceHtmlStatus": "not_retrieved_after_stop",
+    "redirectReady": false,
+    "acceptedTarget": null,
+    "finalExclusion": false,
+    "priorAppMatches": [],
+    "decision": "no matching open website work; app payload is evidence only, not a website destination"
+  },
+  {
+    "sourceUrl": "https://iskcone.com/ru/bhajans/vasudeva-ghosh/gauranga-tumi-more-doya-na-chariho",
+    "sourceTitle": "Гауранга туми море дойа на чхарихо. Васудева Гхош. ISKCON. ИСККОН",
+    "tildaPageId": "82172436",
+    "oldAuthorSlug": "vasudeva-ghosh",
+    "oldMediaRefCounts": [
+      "13",
+      "0",
+      "0"
+    ],
+    "sourceHtmlStatus": "not_retrieved_after_stop",
+    "redirectReady": false,
+    "acceptedTarget": null,
+    "finalExclusion": false,
+    "priorAppMatches": [],
+    "localPayload": {
+      "slug": "/ru/bhajans/vasudeva-ghosh/gauranga-tumi-more",
+      "name": "Гауранга туми море",
+      "author_slug": "vasudeva-ghosh",
+      "author_name": "Васудева Гхош",
+      "verseCount": 4,
+      "authorSlugExact": true
+    },
+    "localTextSha256": {
+      "cyr": "7dd8e2c149ec12e39b8e984c3a468279fe02a752c9c4aa88370246cb5ee68d22",
+      "ru": "d0bc80973111792baff027fd73ff4de01ff305bd9c070b309146bf55190315a6"
+    },
+    "localTextLayers": {
+      "cyr": 4,
+      "ru": 4
+    },
+    "decision": "no matching open website work; app payload is evidence only, not a website destination"
+  },
+  {
+    "sourceUrl": "https://iskcone.com/ru/bhajans/narottam-das-thakur/vrindavana-ramia-sthana",
+    "sourceTitle": "Вриндавана рамья-стхана. Нароттам дас Тхакур. ISKCON. ИСККОН",
+    "tildaPageId": "84369886",
+    "oldAuthorSlug": "narottam-das-thakur",
+    "oldMediaRefCounts": [
+      "13",
+      "0",
+      "0"
+    ],
+    "sourceHtmlStatus": "not_retrieved_after_stop",
+    "redirectReady": false,
+    "acceptedTarget": null,
+    "finalExclusion": false,
+    "priorAppMatches": [
+      {
+        "bhajanamrita_slug": "vrindavana-ramia-sthana",
+        "author": "Нароттам дас Тхакур",
+        "status": "COLLISION_FILLED",
+        "target_slug": "/ru/bhajans/narottam-das-thakur/vrindavana-ramia-sthana",
+        "verses": 3
+      }
+    ],
+    "decision": "no matching open website work; app payload is evidence only, not a website destination"
+  }
+]

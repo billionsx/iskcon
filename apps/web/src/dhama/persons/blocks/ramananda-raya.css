@@ -7,6 +7,8 @@
 .rr-reply .tale { text-wrap: pretty; }
 @media (min-width: 735px) and (max-width: 1068px) { .rr-ladder { max-width: 620px; } }
 @media (min-width: 1069px) { .rr-ladder li { grid-template-columns: 28px 1fr 1fr; gap: clamp(24px, 5vw, 72px); padding: 44px 0; } }
+/* ступени поднимаются: каждая следующая начинается правее */
+@media (min-width: 735px) { .rr-ladder li:nth-child(2) { margin-left: 6%; } .rr-ladder li:nth-child(3) { margin-left: 12%; } }
 .rr-top { margin-top: 56px; padding-top: 56px; border-top: .5px solid var(--line); max-width: 1060px; margin-inline: auto; }
 @media (max-width: 1068px) { .rr-top .big { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
 @media (min-width: 735px) { .rr-top .by { margin-inline: auto; } }
@@ -15,6 +17,8 @@
 .b-rr-form { overflow: clip; }
 .rr-one { font-family: var(--display); font-weight: 600; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); display: grid; justify-items: start; }
 .rr-one span { display: block; white-space: nowrap; }
+.rr-orig { font-family: var(--scripture); font-style: italic; font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink-2); margin-top: 16px; }
+.rr-orig span { display: inline; }
 @media (min-width: 735px) { .rr-one { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .3em; } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
   .rr-one { view-timeline: --rr-one; }

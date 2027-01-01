@@ -17,9 +17,9 @@
   "id": "glance",
   "block": "pl-glance",
   "cites": [
-   "m22",
-   "m57",
-   "m98",
+   "m23",
+   "m764",
+   "m196",
    "m282",
    "a134",
    "m23p"
@@ -31,23 +31,23 @@
       "en": "The meeting",
       "ru": "Встреча"
      },
-     "cite": "m22",
+     "cite": "m23",
      "to": "meeting"
     },
     {
      "label": {
-      "en": "The question",
-      "ru": "Вопрос"
+      "en": "Knowledge of rasa",
+      "ru": "Знание расы"
      },
-     "cite": "m57",
+     "cite": "m764",
      "to": "talk"
     },
     {
      "label": {
-      "en": "The summit",
-      "ru": "Вершина"
+      "en": "The conversation",
+      "ru": "Беседа"
      },
-     "cite": "m98",
+     "cite": "m196",
      "to": "talk"
     },
     {
@@ -68,14 +68,100 @@
     },
     {
      "label": {
-      "en": "In Kṛṣṇa’s pastimes",
-      "ru": "В Кришна-лиле"
+      "en": "In the pastimes of Rādhā and Kṛṣṇa",
+      "ru": "В Радха Кришна Лиле"
      },
      "cite": "m23p",
      "to": "vraja"
     }
    ]
   }
+ },
+ {
+  "id": "pass",
+  "block": "pl-pass",
+  "own": {
+   "rows": [
+    {
+     "label": {
+      "en": "Wave of Gaurāṅga Līlā",
+      "ru": "Волна Гауранга Лилы"
+     },
+     "value": {
+      "en": "Heroes of Gaurāṅga Līlā",
+      "ru": "Герои Гауранга Лилы"
+     },
+     "note": {
+      "en": "By the list of Mahābhāva Dhāma",
+      "ru": "По списку Махабхава Дхамы"
+     },
+     "href": "/lineage#1",
+     "go": {
+      "en": "Paramparā and the waves",
+      "ru": "Парампара и волны"
+     }
+    },
+    {
+     "label": {
+      "en": "In the pastimes of Rādhā and Kṛṣṇa",
+      "ru": "В Радха Кришна Лиле"
+     },
+     "value": {
+      "en": "Viśākhā",
+      "ru": "Вишакха"
+     },
+     "cite": "m23p",
+     "note": {
+      "en": "Other statements are given below",
+      "ru": "Другие слова приведены ниже"
+     },
+     "href": "#vraja"
+    },
+    {
+     "label": {
+      "en": "With the Lord",
+      "ru": "С Господом"
+     },
+     "value": {
+      "en": "Friendly affection",
+      "ru": "Дружеская привязанность"
+     },
+     "cite": "m278"
+    },
+    {
+     "label": {
+      "en": "Where he acted",
+      "ru": "Где он действовал"
+     },
+     "value": {
+      "en": "Vidyānagara on the Godāvarī and Jagannātha Purī",
+      "ru": "Видьянагар на Годавари и Джаганнатха Пури"
+     },
+     "cite": "m762",
+     "href": "#path"
+    },
+    {
+     "label": {
+      "en": "Day of disappearance",
+      "ru": "День ухода"
+     },
+     "value": {
+      "en": "May 25, 2027",
+      "ru": "25 мая 2027 года"
+     },
+     "note": {
+      "en": "By the Māyāpur calendar",
+      "ru": "По календарю Маяпура"
+     },
+     "href": "#day"
+    }
+   ]
+  },
+  "cites": [
+   "m23p",
+   "m278",
+   "m762"
+  ]
  },
  {
   "id": "meeting",
@@ -100,6 +186,66 @@
   ]
  },
  {
+  "id": "path",
+  "block": "rr-path",
+  "chapter": {
+   "en": "The path",
+   "ru": "Путь"
+  },
+  "title": {
+   "en": "From the Godāvarī to Jagannātha Purī",
+   "ru": "От Годавари в Джаганнатха Пури"
+  },
+  "text": {
+   "en": "He governed at Vidyānagara. After the meeting the Lord called him to Jagannātha Purī, and he came there with King Pratāparudra. The sources give the order of the journey, not its dates.",
+   "ru": "Он управлял в Видьянагаре. После встречи Господь позвал его в Джаганнатха Пури, и он пришёл туда вместе с царём Пратапарудрой. Источники называют порядок пути, но не его даты."
+  },
+  "cites": [
+   "m762",
+   "m297",
+   "m1115",
+   "m1118"
+  ],
+  "own": {
+   "river": {
+    "en": "Godāvarī",
+    "ru": "Годавари"
+   },
+   "stops": [
+    {
+     "name": {
+      "en": "Vidyānagara on the Godāvarī",
+      "ru": "Видьянагар на Годавари"
+     },
+     "at": [
+      81.7314,
+      17.0177
+     ],
+     "text": {
+      "en": "The meeting and the conversation. Today the bank at Kovvur, opposite Rājamahendrī.",
+      "ru": "Встреча и беседа. Сегодня это берег у города Коввур, напротив Раджамандри."
+     },
+     "cite": "m762"
+    },
+    {
+     "name": {
+      "en": "Jagannātha Purī",
+      "ru": "Джаганнатха Пури"
+     },
+     "at": [
+      85.8182,
+      19.8049
+     ],
+     "text": {
+      "en": "Released from the King’s service, he lived near the Lord.",
+      "ru": "Освобождённый от царской службы, он жил рядом с Господом."
+     },
+     "cite": "m1118"
+    }
+   ]
+  }
+ },
+ {
   "id": "talk",
   "block": "rr-talk",
   "chapter": {
@@ -111,8 +257,8 @@
    "ru": "Высшая цель жизни"
   },
   "text": {
-   "en": "Gaurāṅga Mahāprabhu asked, and Śrīla Rāmānanda Rāya answered. The Lord accepted each answer and asked him to go further.",
-   "ru": "Гауранга Махапрабху спрашивал, Шрила Рамананда Рай отвечал. Каждый ответ Господь принимал и просил идти дальше."
+   "en": "Gaurāṅga Mahāprabhu asked, and Śrīla Rāmānanda Rāya answered. The Lord called the first answer external and asked him to go further, step after step.",
+   "ru": "Гауранга Махапрабху спрашивал, Шрила Рамананда Рай отвечал. Первый ответ Господь назвал внешним и просил идти дальше, ступень за ступенью."
   },
   "cite": "m57",
   "cites": [
@@ -137,16 +283,232 @@
    "m283",
    "m288"
   ],
-  "note": {
-   "en": "Both words stand in the name of the Deity of Mahābhāva Dhāma: Nitāi Mahābhāva Rasarāja Gaurāṅga Mahāprabhu.",
-   "ru": "Оба слова стоят в имени Божества Махабхава Дхамы: Нитай Махабхава Расарадж Гауранга Махапрабху."
-  },
   "own": {
-   "line": [
-    "‘rasa-rāja’,",
-    "‘mahābhāva’ —",
-    "dui eka rūpa"
+   "line": {
+    "en": "‘rasa-rāja’, ‘mahābhāva’ — dui eka rūpa",
+    "ru": "‘rasa-rāja’, ‘mahābhāva’ — dui eka rūpa"
+   },
+   "a": {
+    "en": "Rasarāja",
+    "ru": "Расарадж"
+   },
+   "b": {
+    "en": "and Mahābhāva",
+    "ru": "и Махабхава"
+   },
+   "c": {
+    "en": "in one form",
+    "ru": "в одном образе"
+   }
+  }
+ },
+ {
+  "id": "wave",
+  "block": "pl-wave",
+  "chapter": {
+   "en": "In the unprecedented wave",
+   "ru": "В беспрецедентной волне"
+  },
+  "title": {
+   "en": "What lives of him today",
+   "ru": "Что от него живёт сегодня"
+  },
+  "cites": [
+   "m311",
+   "m312",
+   "a134st"
+  ],
+  "own": {
+   "steps": [
+    {
+     "label": {
+      "en": "In his time",
+      "ru": "В его время"
+     },
+     "text": {
+      "en": "The conversation on the bank of the Godāvarī.",
+      "ru": "Беседа на берегу Годавари."
+     },
+     "cite": "m311"
+    },
+    {
+     "label": {
+      "en": "Written down",
+      "ru": "Записано"
+     },
+     "text": {
+      "en": "Śrīla Kṛṣṇadāsa Kavirāja Gosvāmī told it in Śrī Caitanya-caritāmṛta from the notebooks of Śrīla Svarūpa Dāmodara Gosvāmī.",
+      "ru": "По записям Шрилы Сварупы Дамодары Госвами её рассказал Шрила Кришнадас Кавирадж Госвами: «Шри Чайтанья-чаритамрита»."
+     },
+     "cite": "m312"
+    },
+    {
+     "label": {
+      "en": "Śrīla Prabhupāda",
+      "ru": "Шрила Прабхупада"
+     },
+     "text": {
+      "en": "He presented the conversation in Teachings of Lord Caitanya, first published in 1968, and translated Śrī Caitanya-caritāmṛta with his purports; its Madhya-līlā came out in 1975.",
+      "ru": "Он изложил беседу в книге «Учение Шри Чайтаньи», впервые изданной в 1968 году, и перевёл «Шри Чайтанья-чаритамриту» со своими комментариями; её Мадхья-лила вышла в 1975 году."
+     },
+     "cite": "a134st"
+    },
+    {
+     "label": {
+      "en": "In Mahābhāva Dhāma",
+      "ru": "В Махабхава Дхаме"
+     },
+     "text": {
+      "en": "Both words of that verse stand in the name of the Deity: Nitāi Mahābhāva Rasarāja Gaurāṅga Mahāprabhu.",
+      "ru": "Оба слова того стиха стоят в имени Божества: Нитай Махабхава Расарадж Гауранга Махапрабху."
+     },
+     "cite": "m282"
+    }
    ]
+  }
+ },
+ {
+  "id": "ties",
+  "block": "pl-ties",
+  "chapter": {
+   "en": "Connections",
+   "ru": "Связи"
+  },
+  "title": {
+   "en": "Those around him",
+   "ru": "Те, кто рядом с ним"
+  },
+  "cites": [
+   "a134",
+   "m277",
+   "m764",
+   "a132",
+   "a133",
+   "a134pm",
+   "m1118"
+  ],
+  "own": {
+   "items": [
+    {
+     "kind": {
+      "en": "The Lord",
+      "ru": "Господь"
+     },
+     "name": {
+      "en": "Gaurāṅga Mahāprabhu",
+      "ru": "Гауранга Махапрабху"
+     },
+     "cite": "a134"
+    },
+    {
+     "kind": {
+      "en": "Companion",
+      "ru": "Спутник"
+     },
+     "name": {
+      "en": "Śrīla Svarūpa Dāmodara Gosvāmī",
+      "ru": "Шрила Сварупа Дамодара Госвами"
+     },
+     "cite": "m277"
+    },
+    {
+     "kind": {
+      "en": "He sent the Lord to him",
+      "ru": "Направил к нему Господа"
+     },
+     "name": {
+      "en": "Śrīla Sārvabhauma Bhaṭṭācārya",
+      "ru": "Шрила Сарвабхаума Бхаттачарья"
+     },
+     "cite": "m764"
+    },
+    {
+     "kind": {
+      "en": "Father",
+      "ru": "Отец"
+     },
+     "name": {
+      "en": "Śrīla Bhavānanda Rāya",
+      "ru": "Шрила Бхавананда Рай"
+     },
+     "cite": "a132"
+    },
+    {
+     "kind": {
+      "en": "Brothers",
+      "ru": "Братья"
+     },
+     "name": {
+      "en": "Gopīnātha Paṭṭanāyaka, Kalānidhi, Sudhānidhi, Vāṇīnātha Nāyaka",
+      "ru": "Гопинатха Паттанаяка, Каланидхи, Судханидхи, Ванинатха Наяка"
+     },
+     "cite": "a133"
+    },
+    {
+     "kind": {
+      "en": "Heard from him",
+      "ru": "Слушал от него"
+     },
+     "name": {
+      "en": "Śrīla Pradyumna Miśra",
+      "ru": "Шрила Прадьюмна Мишра"
+     },
+     "cite": "a134pm"
+    },
+    {
+     "kind": {
+      "en": "Released him from service",
+      "ru": "Отпустил его со службы"
+     },
+     "name": {
+      "en": "King Pratāparudra",
+      "ru": "Царь Пратапарудра"
+     },
+     "cite": "m1118"
+    }
+   ],
+   "note": {
+    "en": "The sources name no disciples by initiation. His conversation comes to us through the line shown above.",
+    "ru": "Учеников по посвящению источники не называют. Его беседа идёт к нам по линии, показанной выше."
+   }
+  }
+ },
+ {
+  "id": "vraja",
+  "block": "pl-two",
+  "chapter": {
+   "en": "In two pastimes",
+   "ru": "В двух лилах"
+  },
+  "title": {
+   "en": "In the pastimes of Rādhā and Kṛṣṇa",
+   "ru": "В Радха Кришна Лиле"
+  },
+  "cite": "m23p",
+  "cites": [
+   "a134ggd"
+  ],
+  "own": {
+   "here": {
+    "en": "Śrīla Rāmānanda Rāya",
+    "ru": "Шрила Рамананда Рай"
+   },
+   "hereIn": {
+    "en": "Gaurāṅga Līlā",
+    "ru": "Гауранга Лила"
+   },
+   "there": {
+    "en": "Viśākhā",
+    "ru": "Вишакха"
+   },
+   "thereIn": {
+    "en": "Pastimes of Rādhā and Kṛṣṇa",
+    "ru": "Радха Кришна Лила"
+   },
+   "other": {
+    "en": "What else is said",
+    "ru": "Что сказано ещё"
+   }
   }
  },
  {
@@ -166,16 +528,73 @@
   ]
  },
  {
-  "id": "vraja",
+  "id": "works",
   "block": "pl-chapter",
   "chapter": {
-   "en": "In Kṛṣṇa’s pastimes",
-   "ru": "В Кришна-лиле"
+   "en": "Works",
+   "ru": "Труды"
   },
   "title": {
-   "en": "The gopī Viśākhā",
-   "ru": "Гопи Вишакха"
+   "en": "Jagannātha-vallabha-nāṭaka",
+   "ru": "«Джаганнатха-валлабха-натака»"
   },
-  "cite": "m23p"
+  "text": {
+   "en": "His play. Gaurāṅga Mahāprabhu listened to passages from it day and night in the company of Śrīla Svarūpa Dāmodara Gosvāmī and Śrīla Rāmānanda Rāya himself.",
+   "ru": "Его пьеса. Отрывки из неё Гауранга Махапрабху слушал днём и ночью в обществе Шрилы Сварупы Дамодары Госвами и самого Шрилы Рамананды Рая."
+  },
+  "cite": "m277",
+  "cites": [
+   "a134nat"
+  ]
+ },
+ {
+  "id": "day",
+  "block": "pl-day",
+  "chapter": {
+   "en": "Holy day",
+   "ru": "Святой день"
+  },
+  "title": {
+   "en": "Day of disappearance",
+   "ru": "День ухода"
+  },
+  "own": {
+   "date": {
+    "en": "May 25, 2027",
+    "ru": "25 мая 2027 года"
+   },
+   "tithi": {
+    "en": "Kṛṣṇa Pañcamī, the fifth day of the dark fortnight",
+    "ru": "Кришна Панчами, пятый день тёмной половины месяца"
+   },
+   "note": {
+    "en": "The date is for Māyāpur; in other places it may differ by a day. The calendars keep no day of his appearance.",
+    "ru": "Дата дана для Маяпура; в других местах она может отличаться на день. Дня явления календари не называют."
+   }
+  }
+ },
+ {
+  "id": "dhama",
+  "block": "pl-dhama",
+  "chapter": {
+   "en": "In Mahābhāva Dhāma",
+   "ru": "В Махабхава Дхаме"
+  },
+  "title": {
+   "en": "Among the heroes of Gaurāṅga Līlā",
+   "ru": "Среди героев Гауранга Лилы"
+  },
+  "media": "card",
+  "text": {
+   "en": "In Mahābhāva Dhāma he stands among the companions of Gaurāṅga Mahāprabhu, beside Śrīla Svarūpa Dāmodara Gosvāmī.",
+   "ru": "В Махабхава Дхаме он стоит среди спутников Гауранги Махапрабху, рядом со Шрилой Сварупой Дамодарой Госвами."
+  },
+  "own": {
+   "href": "/companions",
+   "go": {
+    "en": "All personalities of Mahābhāva Dhāma",
+    "ru": "Все личности Махабхава Дхамы"
+   }
+  }
  }
 ]
