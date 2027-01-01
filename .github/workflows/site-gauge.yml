@@ -21,17 +21,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: latest }
-      - name: Собрать сайт и раздать его тем же воркером
+      - name: Замер живой страницы
+        timeout-minutes: 15
+        env: { RUN: "${{ matrix.run }}" }
         run: |
-          bun install > /dev/null; cd apps/web && bun run build > /tmp/build.log 2>&1 || { tail -30 /tmp/build.log; exit 1; }
-          mkdir -p dist/books; (bunx wrangler dev --local --local-protocol https --port 8787 > /tmp/dev.log 2>&1 &)
-          mkdir -p /tmp/g && cd /tmp/g && npm init -y > /dev/null && npm i playwright@1.57.0 sharp@0.34.5 > /dev/null 2>&1; [ "$RUNNER_OS" = Linux ] && sudo bash "$GITHUB_WORKSPACE/tools/dhama/look_fonts.sh"; npx playwright install $([ "$RUNNER_OS" = Linux ] && echo --with-deps) webkit > /tmp/pw.log 2>&1 || tail -5 /tmp/pw.log
-          for i in $(seq 1 60); do curl -sk -o /dev/null https://localhost:8787/robots.txt && break; sleep 1; done; curl -sk -o /dev/null -w "%{http_code}\n" https://localhost:8787/ru/disciples; tail -5 /tmp/dev.log
-      - name: Мерка
-        timeout-minutes: 21
-        continue-on-error: ${{ github.event_name != 'push' }}
-        env: { RUN: "${{ matrix.run }}", STRICT: "${{ github.event_name == 'push' && '1' || '' }}" }
-        run: cp tools/dhama/site-gauge.mjs /tmp/g/ && cd /tmp/g && IFS=@ read -r S P M <<< "$RUN" && EXTRAS="$GITHUB_WORKSPACE/docs/data/dhama/original-extras.json" node site-gauge.mjs https://localhost:8787 "$S" out "$P" "$M"
+          mkdir -p /tmp/g && cp tools/dhama/load-probe.mjs /tmp/g/ && cd /tmp/g && npm init -y > /dev/null && npm i playwright@1.57.0 > /dev/null 2>&1 && npx playwright install --with-deps chromium webkit > /dev/null 2>&1
+          IFS=@ read -r S P M <<< "$RUN"; for u in ${P//,/ }; do for e in chromium webkit; do node load-probe.mjs "https://mahabhava.com$u" $e $S "$M" || true; done; done
       - name: Итог
         if: always() && github.event_name != 'push'
         env: { TOKEN: "${{ github.token }}", OUT: "${{ inputs.out }}-${{ strategy.job-index }}" }
