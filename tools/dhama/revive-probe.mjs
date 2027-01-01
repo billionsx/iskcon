@@ -1,34 +1,54 @@
-// Оживает ли главная: после ухода в приложение и возврата; после сбоя данных; без лишних запросов на первом экране.
+// Читалка на настоящих книгах: сосед из другой главы, место в главе после обновления, отмена «Поделиться», окно PDF; список учеников: поиск и смена языка.
 import { webkit } from "playwright";
 import fs from "node:fs";
-const base = process.argv[2], LIVE = "https://mahabhava.com", out = []; const b = await webkit.launch();
-const run = async (name, path, size, { fail = 0, away = false } = {}) => {
-  const [w, h] = size, c = await b.newContext({ viewport: { width: w, height: h }, ignoreHTTPSErrors: true, serviceWorkers: "block" }), p = await c.newPage(), asked = []; let left = fail;
-  await c.route(/\/(media|api|content|cdn-cgi)\//, async (r) => { const u = new URL(r.request().url()); if (u.origin !== base) return r.continue(); if (/content\/detail/.test(u.pathname) && left-- > 0) return r.fulfill({ status: 503, body: "{}" }); try { const a = await fetch(LIVE + u.pathname + u.search); await r.fulfill({ status: a.status, headers: { "content-type": a.headers.get("content-type") ?? "" }, body: Buffer.from(await a.arrayBuffer()) }); } catch { await r.abort(); } });
-  p.on("request", (r) => asked.push(r.url().replace(base, ""))); const errs = []; p.on("pageerror", (e) => errs.push(String(e).slice(0, 120)));
-  const live = () => p.evaluate(() => { const s = document.querySelector(".mds:not(#first)"); return !!s && s.scrollHeight > innerHeight * 2 && (document.querySelector(".mds-main")?.children.length ?? 0) > 0; });
-  const until = async (ms) => { const t = Date.now(); while (Date.now() - t < ms) { if (await live().catch(() => false)) return Date.now() - t; await p.waitForTimeout(100); } return -1; };
-  await p.goto(base + path, { waitUntil: "commit" }); const first = await until(30000), res = { "ожила, мс": first }; await p.waitForTimeout(2500);
-  const js = asked.filter((x) => /AcharyaScreen|BooksHub|bookCatalog|BookHeroCard|PracticeHub|reading-|AccountScreen|bookSearch|auth\/me|Gentium/.test(x)); res["лишние запросы"] = js.length; res["данные запрошены раз"] = asked.filter((x) => /content\/detail/.test(x)).length;
-  if (away) { await p.evaluate(() => window.dispatchEvent(new CustomEvent("iol:auth-required"))); await p.waitForTimeout(1500); res["ушли на"] = new URL(p.url()).pathname; await p.goBack(); await p.waitForTimeout(300); res["вернулись на"] = new URL(p.url()).pathname; res["снова жива, мс"] = await until(8000); res["язык"] = await p.evaluate(() => document.querySelector(".mds:not(#first)")?.lang || document.documentElement.lang); }
-  if (errs.length) res["ошибки"] = errs; out.push(`${name} ${path} ${w}: ${JSON.stringify(res)}`); console.log(out.at(-1)); await p.screenshot({ path: `out/${name}-${w}-${path.replace(/\W/g, "") || "en"}.jpg`, type: "jpeg", quality: 60 }); await c.close();
+const base = process.argv[2], LIVE = "https://mahabhava.com", out = []; const b = await webkit.launch(); fs.mkdirSync("out", { recursive: true });
+const say = (s) => { out.push(s); console.log(s); }, path = (p) => new URL(p.url()).pathname;
+const open = async ([w, h]) => {
+  const c = await b.newContext({ viewport: { width: w, height: h }, ignoreHTTPSErrors: true, serviceWorkers: "block" }), p = await c.newPage(); p.errs = []; p.on("pageerror", (e) => p.errs.push(String(e).slice(0, 120)));
+  await c.route(/\/(media|api|content|cdn-cgi)\//, async (r) => { const u = new URL(r.request().url()); if (u.origin !== base) return r.continue(); if (/\/pdf/.test(u.pathname)) { await new Promise((k) => setTimeout(k, 6000)); return r.abort().catch(() => {}); } try { const a = await fetch(LIVE + u.pathname + u.search); await r.fulfill({ status: a.status, headers: { "content-type": a.headers.get("content-type") ?? "" }, body: Buffer.from(await a.arrayBuffer()) }); } catch { await r.abort().catch(() => {}); } });
+  return [c, p];
 };
-// Заметка: набрали и сразу «Назад» — слова на месте; дописали старую и сразу «Назад» — тоже.
-const note = async (path, size) => {
-  const [w, h] = size, c = await b.newContext({ viewport: { width: w, height: h }, ignoreHTTPSErrors: true, serviceWorkers: "block" }), p = await c.newPage(), res = {};
-  const all = () => p.evaluate(() => Object.keys(localStorage).map((k) => localStorage.getItem(k)).join(" "));
-  try {
-    await p.goto(base + path, { waitUntil: "load" }); await p.getByRole("button", { name: /^(Новая заметка|New note)$/ }).first().click({ timeout: 15000 });
-    const ed = p.locator("[contenteditable=true]").first(); await ed.waitFor({ timeout: 8000 }); await p.keyboard.type("Слово первое"); await p.goBack(); await p.waitForTimeout(900);
-    res["новая сохранена"] = (await all()).includes("Слово первое"); res["в списке"] = await p.locator("[data-note-row]").count(); res["адрес"] = new URL(p.url()).pathname;
-    await p.locator("[data-note-row]").first().click(); await p.getByRole("button", { name: /^(Редактировать|Edit)$/ }).first().click({ timeout: 8000 }); await ed.waitFor({ timeout: 8000 }); await p.keyboard.type(" и второе"); await p.goBack(); await p.waitForTimeout(900);
-    res["правка сохранена"] = (await all()).includes("и второе");
-    await p.getByRole("button", { name: /^(Новая заметка|New note)$/ }).first().click(); await ed.waitFor({ timeout: 8000 }); await p.goBack(); await p.waitForTimeout(900); res["пустая не осталась, в списке"] = await p.locator("[data-note-row]").count();
-  } catch (e) { res["сорвалось"] = String(e).slice(0, 200); }
-  out.push(`заметка ${path} ${w}: ${JSON.stringify(res)}`); console.log(out.at(-1)); await p.screenshot({ path: `out/note-${w}-${path.replace(/\W/g, "")}.jpg`, type: "jpeg", quality: 60 }); await c.close();
+const shot = (p, n) => p.screenshot({ path: `out/${n}.jpg`, type: "jpeg", quality: 65 });
+const step = async (name, res, f) => { try { await f(); } catch (e) { res[name + " сорвалось"] = String(e).split("\n")[0].slice(0, 160); } };
+const reader = async (l, size) => {
+  const L = l ? "/" + l : "", B = L + "/prabhupada-books/bhagavad-gita", tag = `${size[0]}-${l || "en"}`, res = {}, [c, p] = await open(size);
+  const next = () => p.getByRole("button", { name: /^(Вперёд|Next)$/ }).last(), up = () => p.getByRole("button", { name: /^(К главе|Chapter)$/ }).last();
+  await step("сосед", res, async () => {
+    await p.goto(base + B + "/2/72", { waitUntil: "load" }); await next().waitFor({ timeout: 20000 }); await p.waitForTimeout(1200); await next().click(); await p.waitForTimeout(2500);
+    res["2.72 → дальше"] = path(p); res["заголовок"] = await p.locator("h1").first().innerText().catch(() => "?"); await shot(p, `sosed-${tag}`);
+    await up().click(); await p.waitForTimeout(1500); res["к главе"] = path(p);
+  });
+  await step("место", res, async () => {
+    const at = () => p.evaluate(() => { const r = [...document.querySelectorAll(".rd-chapter [data-vref]")].find((x) => x.getBoundingClientRect().bottom > 130); return r ? [r.dataset.vref, Math.round(r.getBoundingClientRect().top)] : null; });
+    await p.goto(base + B + "/2", { waitUntil: "load" }); await p.locator(".rd-chapter [data-vref]").nth(30).waitFor({ timeout: 20000 }); await p.waitForTimeout(800);
+    await p.mouse.move(size[0] / 3, size[1] / 2); for (let i = 0; i < 8; i++) { await p.mouse.wheel(0, 400); await p.waitForTimeout(120); } await p.waitForTimeout(1600);
+    res["было"] = await at(); await p.reload({ waitUntil: "load" }); await p.locator(".rd-chapter [data-vref]").nth(30).waitFor({ timeout: 20000 }); await p.waitForTimeout(3000); res["после обновления"] = await at();
+  });
+  await step("поделиться", res, async () => {
+    await p.goto(base + B + "/2/13", { waitUntil: "load" }); await next().waitFor({ timeout: 20000 }); await p.waitForTimeout(1200);
+    await p.evaluate(() => { window.__w = 0; Object.defineProperty(navigator, "share", { configurable: true, value: async () => { window.__s = 1; throw new DOMException("x", "AbortError"); } }); Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async () => { window.__w++; } } }); });
+    await p.getByRole("button", { name: /^(Ещё|More)$/ }).last().click(); await p.waitForTimeout(500); await p.getByText(/^(Поделиться|Share)$/).last().click(); await p.waitForTimeout(700);
+    res["поделиться вызвано"] = await p.evaluate(() => window.__s ?? 0); res["в буфер"] = await p.evaluate(() => window.__w); res["фокус"] = await p.evaluate(() => document.activeElement?.getAttribute("aria-label") ?? document.activeElement?.tagName);
+  });
+  await step("пдф", res, async () => {
+    await p.goto(base + B, { waitUntil: "load" }); await p.waitForTimeout(3000); await p.getByRole("button", { name: /^(Ещё|More)$/ }).last().click(); await p.waitForTimeout(500); await p.getByText(/^(Скачать PDF|Download PDF)$/).last().click(); await p.waitForTimeout(1500);
+    res["окно пдф"] = await p.locator("dialog.lib-pdf-dialog").count(); await shot(p, `pdf-${tag}`);
+  });
+  if (p.errs.length) res["ошибки"] = p.errs; say(`читалка ${l || "en"} ${size[0]}: ${JSON.stringify(res)}`); await c.close();
 };
-fs.mkdirSync("out", { recursive: true });
-const P = [390, 844], T = [820, 1180], M = [1440, 900];
-for (const s of [P, T, M]) for (const l of ["/prabhupada-books/notes", "/ru/prabhupada-books/notes"]) await note(l, s);
-if (!process.env.ONLYNOTE) for (const s of [P, T, M]) for (const l of ["/", "/ru"]) { await run("возврат", l, s, { away: true }); await run("сбой", l, s, { fail: 2 }); }
+const pupils = async (l, size) => {
+  const L = l ? "/" + l : "", tag = `${size[0]}-${l || "en"}`, res = {}, [c, p] = await open(size);
+  await step("ученики", res, async () => {
+    await p.goto(base + L + "/disciples?step=2", { waitUntil: "load" }); await p.waitForTimeout(1500); await p.fill("#q", l ? "Брахмананда" : "Brahmananda"); await p.waitForTimeout(1200);
+    res["найдено"] = await p.locator("#hits [data-i], [data-i]:visible").count(); await p.locator("[data-i]:visible").first().click(); await p.waitForTimeout(900); res["окно"] = await p.locator("#who[open]").count(); res["ссылка на учителя"] = await p.locator("#who .context-person").count(); await shot(p, `uchenik-${tag}`);
+    await p.keyboard.press("Escape"); await p.waitForTimeout(600); await p.reload({ waitUntil: "load" }); await p.waitForTimeout(1500); res["после обновления"] = await p.inputValue("#q");
+    await p.locator("#clear").click(); await p.reload({ waitUntil: "load" }); await p.waitForTimeout(1200); res["после очистки"] = await p.inputValue("#q");
+  });
+  if (p.errs.length) res["ошибки"] = p.errs; say(`ученики ${l || "en"} ${size[0]}: ${JSON.stringify(res)}`); await c.close();
+};
+const centers = async (size) => {
+  const res = {}, [c, p] = await open(size); await step("центры", res, async () => { await p.goto(base + "/iskcon/centers", { waitUntil: "load" }); await p.waitForTimeout(4000); res["карточек"] = await p.locator("article").count(); res["адрес"] = path(p); await shot(p, `centry-${size[0]}`); });
+  if (p.errs.length) res["ошибки"] = p.errs; say(`центры ${size[0]}: ${JSON.stringify(res)}`); await c.close();
+};
+for (const s of [[390, 844], [820, 1180], [1440, 900]]) { await Promise.all([reader("ru", s), reader("", s), pupils("ru", s), pupils("", s)]); await centers(s); }
 fs.writeFileSync("out/itog.txt", out.join("\n") + "\n"); await b.close();
