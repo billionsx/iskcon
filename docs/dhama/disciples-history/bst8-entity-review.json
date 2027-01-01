@@ -1,0 +1,142 @@
+{
+  "schema": "bst-entity-review-index-v1",
+  "stage": "research-not-public",
+  "baseline": "d51bcfa4309a078fcf2e5cd29e0e075ef515f37a",
+  "roster_blob": "22b00586cf77c84b4e6203b58709f2e524a3a9ed",
+  "anchors_blob": "f2fda2a20f0ebef11fb4106542b089a695438981",
+  "entity_blob": "c49eddca728652c6d204a4f5d659ef610cbd7ea5",
+  "relations_blob": "fc79be7f51213f896bb1a6c6c69044332988bf28",
+  "previous_audits": {
+    "initial": "7f280bef036d48c7b29ebc20429f07ba2986f75c",
+    "followup": "c4463af6d4f6b8c5dc1df65f1b3f2bf0659d030f"
+  },
+  "note": "Identity crosswalk proposals only; not a publication approval or assertion of dates, ceremonies, places or document equivalence. No identity transfer by names alone. Existing registry and source rows are unchanged.",
+  "records": [
+    {
+      "id": "bst-prabhupada",
+      "roster_key": "prabhupada",
+      "entity_id": "prabhupada",
+      "level": "existing-identity-strong",
+      "urls": [
+        "https://iskcon.org/srila-prabhupada/",
+        "https://vedabase.io/en/library/letters/letter-to-hanuman-prasad-poddar-2/",
+        "https://srilaprabhupadalila.org/read/SPT326"
+      ],
+      "basis": "Existing accepted route and founder identity; same teacher and 1933 Allahabad, independently supported by primary letter and institutional biography.",
+      "limits": "1922 meeting distinct from initiation; no day assertion for 1933."
+    },
+    {
+      "id": "bst-sridhara",
+      "roster_key": "sridhara",
+      "entity_id": "bhakti-rakshak-sridhar",
+      "level": "identity-strong-date-conflict",
+      "urls": [
+        "https://scsmath.com/docs/sridhar_maharaj.html",
+        "https://www.scsmath.com/books/Subjective_Evolution.pdf#page=178",
+        "https://vedabase.io/en/library/spl/1/28/",
+        "https://vedabase.io/en/library/transcripts/730317tomay/"
+      ],
+      "basis": "Full title and lineage; 1941 Navadvipa institution, independent contemporary source in 1967 biography and 1973 transcript.",
+      "limits": "1926/1927 initiation conflict retained; no exact ceremony day. Exclude other namesakes."
+    },
+    {
+      "id": "bst-madhava",
+      "roster_key": "madhava",
+      "entity_id": "bhakti-dayita-madhava",
+      "level": "identity-strong",
+      "urls": [
+        "https://bbtirtha.org/EN/text/1506",
+        "https://bbtirtha.org/EN/text/1776/8",
+        "https://www.gopinathgaudiyamath.com/srila-bhakti-pramode-puri-goswami-thakur/"
+      ],
+      "basis": "Full title and teacher; 1927 institutional history and 1953 founding; independent institution confirms the same godbrother and memorial.",
+      "limits": "Institutional biographies share publisher. Independent evidence is for identity, not every date. Exclude similarly prefixed entity and namesake disciples."
+    },
+    {
+      "id": "bst-keshava",
+      "roster_key": "keshava",
+      "entity_id": "bhakti-prajnana-keshava",
+      "level": "identity-strong",
+      "urls": [
+        "https://www.purebhakti.com/resources/ebooks-magazines/bhakti-books/english/209-acarya-kesari-sri-srimad-bhakti-prajnana-kesava-gosvami-his-life-and-teachings/file",
+        "https://vedabase.io/en/library/spl/1/9/",
+        "https://vedabase.io/en/library/spl/1/28/"
+      ],
+      "basis": "Full title, teacher, stage distinction; unique role in 1959 Mathura sannyasa corroborated by another account.",
+      "limits": "1915 first and 1919 second are different stages. Exclude bst-kkeshava and other namesakes."
+    },
+    {
+      "id": "bst-saranga",
+      "roster_key": "saranga",
+      "entity_id": "bhakti-saranga-goswami",
+      "level": "identity-strong-date-unresolved",
+      "urls": [
+        "https://www.visuddhacaitanyavani.com/single-post/2017/06/27/Srila-Bhakti-Saranga-Gosvami-Maharaja",
+        "https://vedabase.io/en/library/spl/1/4/"
+      ],
+      "basis": "Public reminiscence explicitly links former title and lineage; historical railway employment and 1921 contact; independent Bombay account.",
+      "limits": "1919/1920 initiation unconfirmed, 1921 contact not initiation. Retrospective designation in 1935 narrative does not date sannyasa."
+    },
+    {
+      "id": "bst-babaji",
+      "roster_key": "babaji",
+      "entity_id": "akincana-krishnadasa-babaji",
+      "level": "identity-strong-stage-unresolved",
+      "urls": [
+        "https://www.backtogodhead.in/akincana-krsnadasa-babaji-maharaja-passes-away-by-bhaktisiddhanta-dasa/",
+        "https://vedabase.io/en/library/spl/1/9/"
+      ],
+      "basis": "Contemporary memorial identifies lineage and 1982-04-12 death; matches Nandagrama/Pavana-sarovara and independent 1959 Mathura account.",
+      "limits": "Earlier title and approximate 1921 initiation remain unconfirmed by these sources. Exclude other similar titles."
+    },
+    {
+      "id": "bst-puri",
+      "roster_key": "puri",
+      "entity_id": "bhakti-pramode-puri",
+      "level": "identity-strong-secondary-duplicate-hold",
+      "urls": [
+        "https://www.gopinathgaudiyamath.com/srila-bhakti-pramode-puri-goswami-thakur/",
+        "https://vedabase.io/en/library/letters/letter-to-bhakti-pramode-puri-maharaja/",
+        "https://shyamdasbaba.com/associates2/srila-bhakti-sarvasva-satya-govinda-goswami-maharaj/"
+      ],
+      "basis": "Public institutional biography ties prior title, lineage, 1947 Champahati sannyasa and institution; independent 1975 letter with full title.",
+      "limits": "bst-pranavananda remains unresolved duplicate candidate. Do not merge based on prior title alone."
+    },
+    {
+      "id": "bst-vana",
+      "roster_key": "vana",
+      "entity_id": "bhakti-hridaya-bon",
+      "level": "identity-strong-variant-date-conflict",
+      "urls": [
+        "https://www.visuddhacaitanyavani.com/single-post/2017/05/19/sri-srimad-bhakti-hrdaya-vana-gosvami",
+        "https://vedabase.io/en/library/letters/letter-to-bon-maharaja-5/",
+        "https://vedabase.io/en/library/transcripts/760618i2tor/",
+        "https://www.purebhakti.com/teachers/bhakti-discourses/20-discourses-2001/98-the-centennial-appearance-day-celebration-of-srila-bhakti-hrdoy-bon-maharaja"
+      ],
+      "basis": "Variant title resolved through same full spiritual title, unique Vrindavan institution in primary 1975 letter, independent 1976 transcript, official biography and eyewitness recollection.",
+      "limits": "Official recollection gives 1925-09-04 sannyasa versus unverified 1923 blog, roster decade only. Retain uncertainty. Do not equate current-year lunar observance with 1982 Gregorian date."
+    }
+  ],
+  "validation": {
+    "anchor_count": 91,
+    "initial_count": 88,
+    "initial_exact": true,
+    "initial_duplicate": 0,
+    "followup_count": 16,
+    "followup_exact_not_found": true,
+    "followup_duplicates": 0,
+    "crosswalk_count": 8,
+    "crosswalk_duplicates": 0,
+    "crosswalk_entity_duplicates": 0,
+    "crosswalk_all_anchor": true,
+    "crosswalk_all_entity": true,
+    "crosswalk_all_teacher": true,
+    "crosswalk_pilot_count": 3,
+    "crosswalk_other_all_direct_named": true,
+    "crosswalk_followup_overlap": 0,
+    "crosswalk_conflict_IDs": [],
+    "warning_id_exists": true,
+    "warning_previous_status": "conflict",
+    "all_urls_https": true
+  }
+}
