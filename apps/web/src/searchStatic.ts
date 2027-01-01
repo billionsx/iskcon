@@ -20,6 +20,7 @@
  */
 import { RECIPES, CATEGORIES, DIETS } from "./prasad/prasad";
 import { KIRTAN_ARTISTS, KIRTAN_ALBUMS } from "./kirtans";
+import { loadCalendarLocations } from "./calendarLocations";
 
 export type StaticGroup = "cities" | "recipes" | "kirtans" | "tools";
 
@@ -148,8 +149,6 @@ const TOOL_DOCS: Doc[] = TOOLS.map((t) => ({
 
 /* ───────────────────────── города календаря (async) ─────────────────────── */
 
-interface RawLoc { ru: string; key: string; lat?: number | null; lng?: number | null; tz?: string | null }
-interface RawCountry { country: string; cities: RawLoc[] }
 let cityCache: CityDoc[] | null = null;
 let cityPromise: Promise<CityDoc[]> | null = null;
 
@@ -157,11 +156,10 @@ let cityPromise: Promise<CityDoc[]> | null = null;
 export function loadCityDocs(): Promise<CityDoc[]> {
   if (cityCache) return Promise.resolve(cityCache);
   if (cityPromise) return cityPromise;
-  cityPromise = fetch("/data/vaisnava-locations.json")
-    .then((r) => r.json())
-    .then((j) => {
+  cityPromise = loadCalendarLocations()
+    .then((countries) => {
       const out: CityDoc[] = [];
-      for (const c of (j.countries || []) as RawCountry[]) {
+      for (const c of countries) {
         for (const x of c.cities || []) {
           out.push({ ru: x.ru, key: x.key, country: c.country, lat: x.lat ?? null, lng: x.lng ?? null, tz: x.tz ?? null });
         }
@@ -169,7 +167,8 @@ export function loadCityDocs(): Promise<CityDoc[]> {
       cityCache = out;
       return out;
     })
-    .catch(() => { cityCache = []; return cityCache; });
+    .catch(() => [] as CityDoc[])
+    .finally(() => { cityPromise = null; });
   return cityPromise;
 }
 
