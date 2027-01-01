@@ -1649,6 +1649,74 @@ function ChapterPage({ chapter, chapters, hierOrder, hierWeights, divisionInfo, 
     return () => { cancelAnimationFrame(r1); cancelAnimationFrame(r2); };
   }, [verses, chRef]);
 
+  // При повороте сохраняем строку открытой главы, а не прежний scrollTop:
+  // ширина меняет переносы строк, и прежняя координата уже указывает на другой стих.
+  // В хранилище этот якорь не пишем; смена главы отменяет наблюдение.
+  useLayoutEffect(() => {
+    const sc = scrollElRef.current;
+    if (!sc || !verses?.length || typeof ResizeObserver === "undefined") return;
+    // Список строк неизменен до смены verses (тогда effect переподключается).
+    const rows = Array.from(sc.querySelectorAll<HTMLElement>("[data-vref]"));
+    const byRef = new Map(rows.map((row) => [row.dataset.vref, row]));
+    let width = sc.clientWidth, pending = 0;
+    let anchor: { ref: string; top: number } | null = null;
+    const remember = () => {
+      if (sc.scrollTop <= 0) { anchor = null; return; }
+      const bounds = sc.getBoundingClientRect(), line = bounds.top + 16;
+      // Строки обычного вертикального списка: ищем по нижнему краю за logN чтений геометрии.
+      let lo = 0, hi = rows.length;
+      while (lo < hi) {
+        const mid = (lo + hi) >>> 1;
+        if (rows[mid].getBoundingClientRect().bottom <= line) lo = mid + 1;
+        else hi = mid;
+      }
+      const row = rows[lo], top = row?.getBoundingClientRect().top;
+      anchor = row?.dataset.vref && top !== undefined && top < bounds.bottom ? { ref: row.dataset.vref, top: top - bounds.top } : null;
+    };
+    const restore = () => {
+      const next = sc.clientWidth;
+      if (next <= 0 || next === width) return;
+      width = next;
+      if (pending || !anchor) return;
+      pending = requestAnimationFrame(() => {
+        pending = 0;
+        const a = anchor;
+        if (a) {
+          const row = byRef.get(a.ref);
+          if (row) {
+            const r = row.getBoundingClientRect();
+            const offset = Math.max(a.top, 1 - r.height);
+            sc.scrollTop += r.top - sc.getBoundingClientRect().top - offset;
+          }
+        }
+        remember();
+      });
+    };
+    const scroll = () => {
+      if (sc.clientWidth !== width) restore();
+      else if (!pending) remember();
+    };
+    // Настоящее действие читателя важнее ожидающего восстановления.
+    const intent = () => { if (pending) { cancelAnimationFrame(pending); pending = 0; remember(); } };
+    remember();
+    const observer = new ResizeObserver(restore);
+    observer.observe(sc);
+    sc.addEventListener("scroll", scroll, { passive: true });
+    sc.addEventListener("wheel", intent, { passive: true });
+    sc.addEventListener("touchstart", intent, { passive: true });
+    sc.addEventListener("pointerdown", intent, { passive: true });
+    sc.addEventListener("keydown", intent);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(pending);
+      sc.removeEventListener("scroll", scroll);
+      sc.removeEventListener("wheel", intent);
+      sc.removeEventListener("touchstart", intent);
+      sc.removeEventListener("pointerdown", intent);
+      sc.removeEventListener("keydown", intent);
+    };
+  }, [chapter.id, verses]);
+
   // «К главе» из стиха → проскроллить к этому стиху в списке главы и коротко подсветить.
   // Работает во всех книгах со стихами (компонент один). Контейнер главы уже
   // смонтирован под читалкой, поэтому реагируем на смену scrollToVerse/verses.
