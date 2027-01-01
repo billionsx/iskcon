@@ -285,14 +285,11 @@ html:not(.lib-print) .lib [style*="Georgia"] { font-family: var(--font-scripture
   :root[data-theme='dark'] .lib-cc-cover > img { transition: none !important; }
 }
 
-/* Ссылка на книгу не исчезает за длинным именем части. Область нажатия
-   занимает только среднюю колонку шапки, не захватывая соседние кнопки. */
 @media screen {
-  .rd-verse > header > div:has(> .rd-source-line) { position: relative; }
-  .rd-source-line { display: flex; gap: 0.25em; }
-  .rd-source-line > span { max-width: 48%; flex: none; overflow: hidden; text-overflow: ellipsis; }
-  .rd-source-book { color: inherit; text-decoration: underline; text-underline-offset: 0.12em; overflow: hidden; text-overflow: ellipsis; }
-  .rd-source-book::after { content: ""; position: absolute; inset-inline: 5px; top: 50%; height: 44px; transform: translateY(-50%); border-radius: 6px; }
-  .rd-source-book:focus-visible { outline: none; }
-  .rd-source-book:focus-visible::after { outline: 2px solid currentColor; outline-offset: -2px; }
+  .rd-verse > header > div:has(> .rd-source-line) { display: grid; grid-template-columns: minmax(0, max-content) minmax(44px, auto); column-gap: 8px; align-items: center; justify-content: start; }
+  .rd-verse > header > div:has(> .rd-source-line) > :first-child:not(:last-child) { grid-column: 1; grid-row: 1; align-self: end; }
+  .rd-source-line { display: contents; }
+  .rd-source-line > span { grid-column: 1; grid-row: 2; align-self: start; overflow: hidden; text-overflow: ellipsis; }
+  .rd-source-book { grid-column: 2; grid-row: 1 / 3; min-width: 44px; width: fit-content; max-width: 100%; line-height: 44px; color: inherit; text-decoration: underline; text-underline-offset: 0.12em; overflow: hidden; text-overflow: ellipsis; }
+  .rd-source-book:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 }
