@@ -133,7 +133,7 @@ function Library() {
       <div className="app-viewport lib">
         <div className="app-shell lib-pane">
           <CardActionsProvider onDonate={() => {}}>
-            <main ref={main} className={own ? "lib-main lib-own" : "lib-main"} key={view.book ?? view.note ?? view.tab}>{screen}</main>
+            <main ref={main} className={`lib-main${own ? " lib-own" : ""}${view.tab === "notes" ? " lib-notes" : ""}`} key={view.book ?? view.note ?? view.tab}>{screen}</main>
           </CardActionsProvider>
           <MiniPlayer tabBarVisible={false} page={view.book} />
           {pdf.pct > 0 && <div className="lib-pdf" role="status"><span>{pdf.title || tx("Готовлю PDF книги")}</span><b>{pdf.pct}%</b><button type="button" onClick={() => { cancel.current = true; abort.current?.abort(); setPdf({ pct: 0, title: "" }); }}>{tx("Отменить")}</button></div>}
