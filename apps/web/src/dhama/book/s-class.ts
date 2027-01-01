@@ -13,15 +13,17 @@ const audio = "https://www.litres.ru/audiobook/evgeniy-ivanov/v-ray-na-s-class-e
 export function sClassPage(l: AnyLang, css: string, js: string) {
   const w = words[l], t = tongueOf(l), canonical = url(at(l, slug));
   if (!w || Object.keys(words.ru).some(key => !w[key as keyof typeof w]?.trim())) throw new Error("s-class: " + l);
+  const meta: Partial<Record<AnyLang, string>> = {"en": "Oleg Kalashnikov and Evgeny Ivanov explore over fifty questions from everyday life through the perspectives of business and spiritual understanding.", "ru": "Олег Калашников и Евгений Иванов обсуждают более пятидесяти тем жизни: как зарабатывать больше, заботиться о людях и видеть духовную сторону каждого вопроса."};
+  const description = meta[l] ?? (w.question + " " + w.about);
   const menu: Menu = { l, here: slug, name: "S-Class", title: w.title, places: [{ label: w.formats, href: "#editions" }] };
   return `<!doctype html>
 <html lang="${t.tag}"${l === "ar" ? ' dir="rtl"' : ""}><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${w.title} · ${w.authors}</title><meta name="description" content="${w.question} ${w.about}">
+<title>${w.title} · ${w.authors}</title><meta name="description" content="${description}">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="canonical" href="${canonical}">${twins(slug).map(([tag,path])=>`<link rel="alternate" hreflang="${tag}" href="${url(path)}">`).join("")}
 <meta property="og:type" content="book"><meta property="og:url" content="${canonical}"><meta property="og:title" content="${w.title}">
-<meta property="og:description" content="${w.question}"><meta property="og:image" content="${url(cover)}"><meta property="og:image:alt" content="${w.cover}">
+<meta property="og:description" content="${meta[l] ?? w.question}"><meta property="og:image" content="${url(cover)}"><meta property="og:image:alt" content="${w.cover}">
 <link rel="stylesheet" href="${css}"><link rel="icon" href="/favicon.svg">
 </head>
 <body class="dhs">${globalBar(menu)}${localBar(menu)}
