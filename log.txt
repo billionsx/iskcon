@@ -1,0 +1,36 @@
+  содержание a: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":1638,"more":true,"last":2420,"pane":834,"links":43}
+  содержание b: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":1638,"more":true,"last":1601,"pane":834,"links":43}
+  содержание c: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":1638,"more":true,"last":782,"pane":834,"links":43}
+  окно place-puri: 268…844 из 844
+  окно ed-tlc: 235…844 из 844
+
+══ /ru/ramananda-ray 390 · экранов 55.8 · находок 2 · 74 с
+  главных заголовков: 1
+    0 ×1 | Шрила Рамананда Рай. Махабхава Дхама
+  последний пункт содержания не виден целиком: 1
+    c ×1 | 782 / 834, затухание true
+  содержание a: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":1600,"more":true,"last":2382,"pane":834,"links":43}
+  содержание b: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":1600,"more":true,"last":1582,"pane":834,"links":43}
+  содержание c: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":1600,"more":true,"last":782,"pane":834,"links":43}
+  окно place-puri: 295…844 из 844
+  окно ed-tlc: 235…844 из 844
+
+══ /ramananda-ray 390 · экранов 53.9 · находок 2 · 65 с
+  главных заголовков: 1
+    0 ×1 | Śrīla Rāmānanda Rāya. Mahābhāva Dhāma
+  последний пункт содержания не виден целиком: 1
+    c ×1 | 782 / 834, затухание true
+  содержание a: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":1197,"more":true,"last":1979,"pane":834,"links":32}
+  содержание b: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":1197,"more":true,"last":1381,"pane":834,"links":32}
+  содержание c: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":1197,"more":true,"last":782,"pane":834,"links":32}
+
+══ /ru/dasa 390 · экранов 17.6 · находок 1 · 23 с
+  последний пункт содержания не виден целиком: 1
+    c ×1 | 782 / 834, затухание true
+  содержание a: {"H":844,"vv":844,"top":-62,"bottom":762,"scroll":871,"more":false,"last":1581,"pane":762,"links":28}
+  содержание b: {"H":844,"vv":844,"top":-62,"bottom":762,"scroll":871,"more":false,"last":1146,"pane":762,"links":28}
+  содержание c: {"H":844,"vv":844,"top":-62,"bottom":762,"scroll":871,"more":false,"last":710,"pane":762,"links":28}
+
+══ /ru/prabhupada-books/bhagavad-gita 390 · экранов 4.5 · находок 1 · 44 с
+  список содержания режется без затухания: 1
+    a ×1 | 871
