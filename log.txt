@@ -1,0 +1,26 @@
+
+══ /ru/acharya-books 390 · экранов 19.7 · находок 24 · 32 с
+  пустота: 24
+    после « > IMG» ×1 | 357 точек, дальше «Виджана‑грама» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «1863» ×1 | 382 точек, дальше «Санньяси» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «1871» ×2 | 396 точек, дальше «Сараграхи‑вайшнав» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=34]
+    после «1874» ×1 | 341 точек, дальше «Шри Кришна‑самхита» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «14 глав» ×1 | 396 точек, дальше «Кальяна‑калпатару» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «64 бхаджана» ×1 | 382 точек, дальше «Према‑прадипа» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «10 глав» ×2 | 382 точек, дальше «Шри Амная‑сутра» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «16 глав» ×2 | 340 точек, дальше «Шри Навадвипа-дхама-махатмья, Парикрама‑кханда» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «18 глав» ×1 | 368 точек, дальше «Шри Навадвипа-дхама-махатмья, Прамана‑кханда» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «5 глав» ×2 | 382 точек, дальше «Шри Харинама» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «1892» ×1 | 300 точек, дальше «Шриман Махапрабхура Шикша» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «12 глав» ×1 | 382 точек, дальше «Таттва‑вивека» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «2 главы» ×1 | 382 точек, дальше «Шока‑шатана» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    после «13 глав» ×1 | 382 точек, дальше «Шаранагати» [снизу lib-shelf.lib-long:32 lib-main.lib-own:109; сверху app-viewport.lib:48; внутри DIV=42 SPAN=42]
+    … ещё 10
+
+══ /ru/prabhupada-books 390 · экранов 8.8 · находок 0 · 15 с
+
+══ /prabhupada-books/caitanya-caritamrta/adi/1/1 390 · экранов 5.1 · находок 0 · 10 с
+
+══ /ru/acharya-books/works/kalyana-kalpataru-10 390 · экранов 6.8 · находок 1 · 10 с
+  мала для пальца: 1
+    work > A ×1 | 156x21 Кальяна-калпатару
