@@ -9,7 +9,7 @@
  */
 import { Blocks, Rich, type Block } from "./ui/Blocks";
 import { tx, LIB, LANG, BRAND } from "./i18n";
-import { createPortal } from "react-dom";
+import { createPortal, flushSync } from "react-dom";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { SCRIPTURE_VOICE } from "./ui/voice";
 import { plural } from "./ui/primitives";
@@ -51,6 +51,7 @@ import { getReading, noteOpen, noteProgress, notePosition, noteReadingTime, addR
 import { pushUrl, replaceUrl, canGoBack, rememberNavState } from "./nav";
 import { usePlayer } from "./player/store";
 import { BookMenuSheet } from "./BookMenuSheet";
+import { LibraryPdfProgress } from "./library/LibraryPdfProgress";
 import { NotesAtSource } from "./NotesAtSource";
 import { requestNote } from "./notes";
 import { addToCart } from "./shop/cart";
@@ -211,7 +212,7 @@ function ActionsSheet({ open, onClose, onSelect }: { open: boolean; onClose: () 
 function Toast({ msg }: { msg: string | null }) {
   if (!msg) return null;
   return (
-    <div style={{ position: "fixed", left: "50%", bottom: "calc(40px + env(safe-area-inset-bottom,0px))", transform: "translateX(-50%)", zIndex: 90, maxWidth: 360, padding: "11px 18px", borderRadius: 999, background: INK, color: PAPER, fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: 500, boxShadow: "0 8px 24px rgba(0,0,0,.22)", textAlign: "center" }}>{msg}</div>
+    <div role={LIB ? "status" : undefined} style={{ position: "fixed", left: "50%", bottom: "calc(40px + env(safe-area-inset-bottom,0px))", transform: "translateX(-50%)", zIndex: 90, maxWidth: 360, padding: "11px 18px", borderRadius: 999, background: LIB ? "var(--color-bg-2)" : INK, color: LIB ? "var(--color-label)" : PAPER, fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: 500, boxShadow: "0 8px 24px rgba(0,0,0,.22)", textAlign: "center" }}>{msg}</div>
   );
 }
 
@@ -2980,6 +2981,32 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
   const [bookPct, setBookPct] = useState(0);
   const [bookPctTitle, setBookPctTitle] = useState(tx("Готовлю PDF книги"));
   const [pdfHidden, setPdfHidden] = useState(false);
+  const pdfOrigin = useRef<HTMLButtonElement | null>(null), pdfResume = useRef<HTMLButtonElement | null>(null);
+  useEffect(() => {
+    if (!LIB) return;
+    const remember = (e: MouseEvent) => {
+      const button = e.target instanceof Element ? e.target.closest("button") : null;
+      if (button?.closest(".lib, .lib-verse-bar") && button.getAttribute("aria-label") === tx("Ещё")) pdfOrigin.current = button;
+    };
+    document.addEventListener("click", remember, true);
+    return () => document.removeEventListener("click", remember, true);
+  }, []);
+  useLayoutEffect(() => {
+    if (!LIB || !pdfHidden) return;
+    const frame = requestAnimationFrame(() => pdfResume.current?.focus({ preventScroll: true }));
+    return () => cancelAnimationFrame(frame);
+  }, [pdfHidden]);
+  const hideLibraryPdf = () => {
+    flushSync(() => setPdfHidden(true));
+    pdfResume.current?.focus({ preventScroll: true });
+  };
+  const updateBookPct = (pct: number) => {
+    if (LIB && pct === 0) {
+      if (pdfResume.current && document.activeElement === pdfResume.current) requestAnimationFrame(() => pdfOrigin.current?.focus({ preventScroll: true }));
+      setPdfHidden(false);
+    }
+    setBookPct(pct);
+  };
   const pdfCancel = useRef(false);
   const pdfAbort = useRef<AbortController | null>(null);
   const [qr, setQr] = useState<{ url: string; data: QrData } | null>(null);
@@ -3347,7 +3374,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
       setPdfHidden(false);
       const ac = new AbortController();
       pdfAbort.current = ac;
-      void downloadServerPdf(`/pdf?kind=book&work=${encodeURIComponent(book.work)}&v=${PDF_CACHE_REV}`, `${name}.pdf`, { onStatus: flash, onProgress: setBookPct, signal: ac.signal, fallback: LIB ? undefined : () => { if (bookPrintRef.current) exportToPdf(bookPrintRef.current, { title: name }); } })
+      void downloadServerPdf(`/pdf?kind=book&work=${encodeURIComponent(book.work)}&v=${PDF_CACHE_REV}`, `${name}.pdf`, { onStatus: flash, onProgress: updateBookPct, signal: ac.signal, fallback: LIB ? undefined : () => { if (bookPrintRef.current) exportToPdf(bookPrintRef.current, { title: name }); } })
         .finally(() => { pdfAbort.current = null; });
       setBookPrint(null);
     }
@@ -3379,7 +3406,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
     setPdfHidden(false);
     await downloadCcBookPdf({
       work: book.work, book, bookTitle: bookShareTitle(book),
-      onStatus: flash, onProgress: setBookPct, onTitle: setBookPctTitle,
+      onStatus: flash, onProgress: updateBookPct, onTitle: setBookPctTitle,
       cancelRef: pdfCancel, abortRef: pdfAbort,
     });
     setPdfHidden(false);
@@ -3416,7 +3443,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
       return;
     }
     if (id === "share") { void shareBook(); return; }
-    if (id === "pdf") { void downloadBookPdf({ work: book.work, book, onStatus: flash, onProgress: setBookPct, onTitle: setBookPctTitle, cancelRef: pdfCancel, abortRef: pdfAbort }); return; }
+    if (id === "pdf") { void downloadBookPdf({ work: book.work, book, onStatus: flash, onProgress: updateBookPct, onTitle: setBookPctTitle, cancelRef: pdfCancel, abortRef: pdfAbort }); return; }
     if (id === "qr") {
       openQr(url(bookPath(book.work)), {
         kind: "book",
@@ -3458,7 +3485,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
       </div>
 
       <Toast msg={toast} />
-      {bookPct > 0 && !pdfHidden && (
+      {bookPct > 0 && !pdfHidden && (LIB ? <LibraryPdfProgress title={bookPctTitle} pct={bookPct} onCancel={cancelPdf} onHide={hideLibraryPdf} origin={pdfOrigin.current} /> :
         <div style={{ position: "fixed", inset: 0, zIndex: 3000, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(0,0,0,0.45)" }}>
           <div style={{ position: "relative", width: 300, maxWidth: "calc(100% - 48px)", background: "#fff", borderRadius: 20, padding: "26px 22px 20px", boxShadow: "0 20px 60px rgba(0,0,0,0.35)", fontFamily: "var(--font-text)", textAlign: "center" }}>
             <button type="button" aria-label={tx("Отменить загрузку")} onClick={cancelPdf} style={{ position: "absolute", top: 12, right: 12, width: 28, height: 28, borderRadius: "50%", border: "none", background: "rgba(0,0,0,0.06)", color: "#6e6e73", cursor: "pointer", display: "grid", placeItems: "center", fontSize: "var(--text-body)", lineHeight: 1, WebkitTapHighlightColor: "transparent" }}>×</button>
@@ -3473,7 +3500,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
         </div>
       )}
       {bookPct > 0 && pdfHidden && (
-        <button type="button" onClick={() => setPdfHidden(false)} style={{ position: "fixed", left: "50%", transform: "translateX(-50%)", bottom: "calc(84px + env(safe-area-inset-bottom))", zIndex: 3000, display: "flex", alignItems: "center", gap: 9, padding: "9px 14px", borderRadius: 999, border: "none", background: "#1d1d1f", color: "#fff", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", fontWeight: 600, boxShadow: "0 8px 24px rgba(0,0,0,0.3)", cursor: "pointer", maxWidth: "86vw", WebkitTapHighlightColor: "transparent" }}>
+        <button ref={LIB ? pdfResume : undefined} className={LIB ? "lib-pdf-resume" : undefined} type="button" onClick={() => setPdfHidden(false)} style={{ position: "fixed", left: "50%", transform: "translateX(-50%)", bottom: "calc(84px + env(safe-area-inset-bottom))", zIndex: 3000, display: "flex", alignItems: "center", gap: 9, padding: "9px 14px", borderRadius: 999, border: "none", background: "#1d1d1f", color: "#fff", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", fontWeight: 600, boxShadow: "0 8px 24px rgba(0,0,0,0.3)", cursor: "pointer", maxWidth: "86vw", WebkitTapHighlightColor: "transparent" }}>
           <span aria-hidden style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--color-gold)", flexShrink: 0 }} />
           <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{bookPctTitle} · {bookPct}%</span>
         </button>
