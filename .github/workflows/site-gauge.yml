@@ -30,7 +30,7 @@ jobs:
             (async () => {
               const c = await sharp("cc.jpg").resize({ height: 550, kernel: "lanczos3" }).toBuffer();
               await sharp({ create: { width: W, height: H, channels: 3, background: "#000" } }).composite([{ input: c, gravity: "centre" }]).jpeg({ quality: 88, mozjpeg: true }).toFile("out/en-cc.jpg");
-              await sharp("dasa.png").resize({ width: 900, withoutEnlargement: true }).png().toFile("out/dasa-src.png");
+              await sharp("dasa.png").resize({ width: W, height: H, fit: "cover", kernel: "lanczos3" }).jpeg({ quality: 84, mozjpeg: true }).toFile("out/dasa.jpg");
             })()'
       - name: Итог
         if: always() && github.event_name != 'push'
