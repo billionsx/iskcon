@@ -1,0 +1,47 @@
+  окно place-puri: 337…843 из 1180
+
+══ /ru/gaurakishora-das-babaji 820 · экранов 19.6 · находок 0 · 34 с
+  окно place-puri: 337…843 из 1180
+
+══ /gaurakishora-das-babaji 820 · экранов 19.4 · находок 0 · 29 с
+
+══ /ru/jagannatha-das-babaji 820 · экранов 13.2 · находок 1 · 19 с
+  снимок мягкий: 1
+    /media/persona/jagannatha-dasa-babaji/portrait-601.webp ×1 | jd-face > IMG 0.72
+
+══ /jagannatha-das-babaji 820 · экранов 13.1 · находок 1 · 19 с
+  снимок мягкий: 1
+    /media/persona/jagannatha-dasa-babaji/portrait-601.webp ×1 | jd-face > IMG 0.72
+  окно place-puri: 337…843 из 1180
+
+══ /ru/praudha-maya 820 · экранов 28.5 · находок 0 · 47 с
+  помеха: картинок без снимка 2 (/media/persona/praudha-maya/devi-front-640.webp грузится, /media/persona/praudha-maya/madana-gopala-640.webp грузится); с сайта не пришло 0 ()
+  окно place-puri: 337…843 из 1180
+
+══ /praudha-maya 820 · экранов 28.4 · находок 0 · 47 с
+  помеха: картинок без снимка 2 (/media/persona/praudha-maya/devi-front-640.webp грузится, /media/persona/praudha-maya/madana-gopala-640.webp грузится); с сайта не пришло 0 ()
+  окно place-puri: 337…843 из 1180
+  окно ed-tlc: 287…893 из 1180
+
+══ /ru/ramananda-ray 820 · экранов 32.9 · находок 1 · 49 с
+  главных заголовков: 1
+    0 ×1 | Шрила Рамананда Рай. Махабхава Дхама
+  окно place-puri: 337…843 из 1180
+  окно ed-tlc: 287…893 из 1180
+
+══ /ramananda-ray 820 · экранов 32.3 · находок 1 · 47 с
+  главных заголовков: 1
+    0 ×1 | Śrīla Rāmānanda Rāya. Mahābhāva Dhāma
+
+══ /hi/bhaktivinoda 820 · экранов 39.8 · находок 7 · 52 с
+  снимок мягкий, крупнее нет: 1
+    /media/persona/bhaktivinoda/family-1022.webp ×1 | bv-near > IMG 0.88
+  пустота: 6
+    после «चित्र में: उनका आविर्भाव-स्थल आज।» ×1 | 1705 точек, дальше «b-bv-ages > PICTURE» [снизу bv-day:46; сверху bv-pile:46; внутри ]
+    после «उनके भजनों में एक दिन» ×1 | 343 точек, дальше «भोर से पहले» [снизу ; сверху bv-hour:64; внутри ]
+    после «कल्याण-कल्पतरु · उच्छ्वास» ×1 | 711 точек, дальше «भोर» [снизу bv-hour:64; сверху bv-hour:64; внутри ]
+    после «गीतावली · अरुणोदय-कीर्तन · गीत 2» ×1 | 737 точек, дальше «दोपहर» [снизу bv-hour:64; сверху bv-hour:64; внутри ]
+    после «गीतावली · भोग-आरती» ×1 | 758 точек, дальше «सन्ध्या» [снизу bv-hour:64; сверху bv-hour:64; внутри ]
+    после «गीतावली · आरती-कीर्तन» ×1 | 439 точек, дальше «1896» [снизу bv-hour:64; сверху bv-west:46; внутри ]
+
+══ /bn/gaurakishora-das-babaji 820 · экранов 17.2 · находок 0 · 24 с
