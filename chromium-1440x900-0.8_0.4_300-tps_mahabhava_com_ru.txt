@@ -1,0 +1,31 @@
+https://mahabhava.com/ru · chromium 1440x900 0.8/0.4/300
+{"первый экран в странице":525,"приложение встало":525,"живая страница":12734,"есть что прокручивать":12734,"меню в странице":12775,"меню видно":12780,"первый экран убран":12797,"nav":{"ttfb":268,"dcl":7556,"load":0},"прокрутка работает":12793,"загрузок страницы":2,"с начала, мс":15819}
+запросов 29, всего 0.80 МБ
+     6 →    530 мс     12 КБ document /ru
+   452 →   7494 мс     83 КБ font /assets/GentiumBookPlus-Regular.sub-C9QD0XdK.woff2
+   468 →   7550 мс     83 КБ script /assets/index-C5DGpgaD.js
+   469 →   1967 мс      7 КБ stylesheet /assets/styles-CyiNjzpE.css
+   469 →   3423 мс     23 КБ script /assets/styles-DrPfdRxR.js
+   469 →   6290 мс     61 КБ script /assets/react-vendor-D7IcJDl8.js
+   469 →   7384 мс     79 КБ script /assets/pdf-DabD_fQg.js
+   469 →   7444 мс     73 КБ other /api/content/detail?slug=-mahabhava
+   470 →    963 мс      1 КБ script /assets/voice-APRb7VMK.js
+   470 →   1007 мс      3 КБ stylesheet /assets/standard-Cb_31GKk.css
+   470 →   1758 мс      7 КБ stylesheet /assets/menu-97_0AbIW.css
+   470 →   1834 мс      7 КБ script /assets/Skt-B379gh7D.js
+   470 →   2359 мс     10 КБ script /assets/menu.client-MOG3m-HS.js
+   470 →   4458 мс     35 КБ stylesheet /assets/ContentDetailPage-DpmLr3yX.css
+   470 →   9502 мс    156 КБ script /assets/ContentDetailPage--cJGc3st.js
+   531 →   2103 мс      8 КБ image /mahabhava-dhama-logo-2009-white.svg
+   531 →   2313 мс     10 КБ script /beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092
+  7571 →   7907 мс      0 КБ fetch /api/auth/me
+  7578 →   7968 мс      1 КБ script /assets/bookCatalog-BlMw5V5m.js
+  7578 →   8117 мс      2 КБ script /assets/bookSearch-CAvZX7uw.js
+  7578 →   8177 мс      2 КБ script /assets/reading-CJ09202p.js
+  7578 →   8253 мс      4 КБ script /assets/BookHeroCard-Bz26lEYw.js
+  7578 →   8267 мс      3 КБ script /assets/PracticeHub-vOQstTrA.js
+  7578 →   8327 мс      5 КБ script /assets/BooksHub-CI0D4yiR.js
+  7578 →   8402 мс      7 КБ script /assets/AcharyaScreen-nfpksMV3.js
+  7578 →   8508 мс     10 КБ script /assets/AccountScreen-DkZeDZnb.js
+  9508 →  12546 мс     73 КБ fetch /api/content/detail?slug=mahabhava
+ 11558 →  12167 мс     10 КБ fetch /?_u=1798833198937
