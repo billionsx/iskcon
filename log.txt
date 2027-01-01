@@ -1,0 +1,36 @@
+  содержание a: {"H":1180,"vv":1180,"top":10,"bottom":1170,"scroll":1311,"more":true,"last":2414,"pane":1170,"links":56}
+  содержание b: {"H":1180,"vv":1180,"top":10,"bottom":1170,"scroll":1311,"more":true,"last":1759,"pane":1170,"links":56}
+  содержание c: {"H":1180,"vv":1180,"top":10,"bottom":1170,"scroll":1311,"more":true,"last":1103,"pane":1170,"links":56}
+
+══ /ru/prabhupada-books/bhagavad-gita/2/13 820 · экранов 2.3 · находок 1 · 13 с
+  последний пункт содержания не виден целиком: 1
+    c ×1 | 1103 / 1170, затухание true
+  содержание a: {"H":1180,"vv":1180,"top":10,"bottom":1170,"scroll":1290,"more":true,"last":2393,"pane":1170,"links":56}
+  содержание b: {"H":1180,"vv":1180,"top":10,"bottom":1170,"scroll":1290,"more":true,"last":1748,"pane":1170,"links":56}
+  содержание c: {"H":1180,"vv":1180,"top":10,"bottom":1170,"scroll":1290,"more":true,"last":1103,"pane":1170,"links":56}
+
+══ /prabhupada-books/bhagavad-gita/2 820 · экранов 2.3 · находок 1 · 10 с
+  последний пункт содержания не виден целиком: 1
+    c ×1 | 1103 / 1170, затухание true
+  содержание a: {"H":1180,"vv":1180,"top":10,"bottom":1170,"scroll":1588,"more":true,"last":2691,"pane":1170,"links":64}
+  содержание b: {"H":1180,"vv":1180,"top":10,"bottom":1170,"scroll":1588,"more":true,"last":1897,"pane":1170,"links":64}
+  содержание c: {"H":1180,"vv":1180,"top":10,"bottom":1170,"scroll":1588,"more":true,"last":1103,"pane":1170,"links":64}
+
+══ /acharya-books 820 · экранов 8.2 · находок 15 · 18 с
+  пустота: 14
+    после « > IMG» ×1 | 434 точек, дальше «Thakur Haridas (verses on the samādhi)» [снизу lib-shelf.lib-long:56; сверху lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:100; внутри DIV=42 SPAN=42]
+    после «1863» ×1 | 482 точек, дальше «Sāragrāhī Vaiṣṇava» [снизу lib-shelf.lib-long:56; сверху lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:100; внутри DIV=42 SPAN=42]
+    после «1871» ×1 | 482 точек, дальше «Śrī Kṛṣṇa‑saṁhitā» [снизу lib-shelf.lib-long:56; сверху lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:100; внутри DIV=42 SPAN=42 DIV=42 SPAN=42]
+    после «14 chapters» ×1 | 482 точек, дальше «Prema‑pradīpa» [снизу lib-shelf.lib-long:56; сверху lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:100; внутри DIV=42 SPAN=42 DIV=42 SPAN=42]
+    после «10 chapters» ×1 | 459 точек, дальше «Śrī Navadvīpa-dhāma-māhātmya, Parikramā‑khaṇḍa» [снизу lib-shelf.lib-long:56; сверху lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:100; внутри DIV=42 SPAN=42 DIV=42 SPAN=42]
+    после «18 chapters» ×1 | 482 точек, дальше «Śrī Harināma» [снизу lib-shelf.lib-long:56; сверху lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:100; внутри DIV=42 SPAN=42 DIV=42 SPAN=42]
+    после «1892» ×1 | 459 точек, дальше «Tattva‑viveka (Śrī Saccidānandānubhūtiḥ)» [снизу lib-shelf.lib-long:56; сверху lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:100; внутри DIV=42 SPAN=42 DIV=42 SPAN=42]
+    после «2 chapters» ×1 | 482 точек, дальше «Śaraṇāgati» [снизу lib-shelf.lib-long:56; сверху lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:100; внутри DIV=42 SPAN=42 DIV=42 SPAN=42]
+    после «50 bhajans» ×1 | 482 точек, дальше «Gītamālā» [снизу lib-shelf.lib-long:56; сверху lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:100; внутри DIV=42 SPAN=42 DIV=42 SPAN=42]
+    после «39 bhajans» ×1 | 482 точек, дальше «Dālālera Gītā» [снизу lib-shelf.lib-long:56; сверху lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:100; внутри DIV=42 SPAN=42 DIV=42 SPAN=42]
+    после «1893» ×1 | 459 точек, дальше «Tattva‑muktāvalī (Māyāvāda-śata-dūṣaṇī)» [снизу lib-shelf.lib-long:56; сверху lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:100; внутри DIV=42 SPAN=42 DIV=42 SPAN=42]
+    после «1894» ×1 | 482 точек, дальше «Śrī Navadvīpa-bhāva-taraṅga» [снизу lib-shelf.lib-long:56; сверху lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:100; внутри DIV=42 SPAN=42 DIV=42 SPAN=42]
+    после «1899» ×1 | 482 точек, дальше «Baṅge Sāmājikatā» [снизу lib-shelf.lib-long:56; сверху lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:100; внутри DIV=42 SPAN=42 DIV=42 SPAN=42]
+    после « > ln.on» ×1 | 350 точек, дальше «Svaniyama-dvādaśakam» [снизу ; сверху lib-grid:24 lib-shelf.lib-long:40 app-viewport.lib:100; внутри gn-small=47 LI=47 A=47 H3=21]
+  последний пункт содержания не виден целиком: 1
+    c ×1 | 1103 / 1170, затухание true
