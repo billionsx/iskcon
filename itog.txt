@@ -1,0 +1,18 @@
+заметка /prabhupada-books/notes 390: {"новая сохранена":true,"в списке":1,"адрес":"/prabhupada-books/notes","сорвалось":"TimeoutError: locator.waitFor: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('[contenteditable=true]').first() to be visible\n"}
+заметка /ru/prabhupada-books/notes 390: {"новая сохранена":true,"в списке":1,"адрес":"/ru/prabhupada-books/notes","сорвалось":"TimeoutError: locator.waitFor: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('[contenteditable=true]').first() to be visible\n"}
+заметка /prabhupada-books/notes 820: {"новая сохранена":true,"в списке":1,"адрес":"/prabhupada-books/notes","сорвалось":"TimeoutError: locator.waitFor: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('[contenteditable=true]').first() to be visible\n"}
+заметка /ru/prabhupada-books/notes 820: {"новая сохранена":true,"в списке":1,"адрес":"/ru/prabhupada-books/notes","сорвалось":"TimeoutError: locator.waitFor: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('[contenteditable=true]').first() to be visible\n"}
+заметка /prabhupada-books/notes 1440: {"новая сохранена":true,"в списке":1,"адрес":"/prabhupada-books/notes","сорвалось":"TimeoutError: locator.waitFor: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('[contenteditable=true]').first() to be visible\n"}
+заметка /ru/prabhupada-books/notes 1440: {"новая сохранена":true,"в списке":1,"адрес":"/ru/prabhupada-books/notes","сорвалось":"TimeoutError: locator.waitFor: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('[contenteditable=true]').first() to be visible\n"}
+возврат / 390: {"ожила, мс":2036,"лишние запросы":0,"данные запрошены раз":1,"ушли на":"/id","вернулись на":"/","снова жива, мс":1076,"язык":"en"}
+сбой / 390: {"ожила, мс":6973,"лишние запросы":0,"данные запрошены раз":3}
+возврат /ru 390: {"ожила, мс":2059,"лишние запросы":1,"данные запрошены раз":1,"ушли на":"/id","вернулись на":"/ru","снова жива, мс":1287,"язык":"ru"}
+сбой /ru 390: {"ожила, мс":6542,"лишние запросы":1,"данные запрошены раз":3}
+возврат / 820: {"ожила, мс":1925,"лишние запросы":0,"данные запрошены раз":1,"ушли на":"/id","вернулись на":"/","снова жива, мс":956,"язык":"en"}
+сбой / 820: {"ожила, мс":6268,"лишние запросы":0,"данные запрошены раз":3}
+возврат /ru 820: {"ожила, мс":1785,"лишние запросы":1,"данные запрошены раз":1,"ушли на":"/id","вернулись на":"/ru","снова жива, мс":1992,"язык":"ru"}
+сбой /ru 820: {"ожила, мс":6756,"лишние запросы":1,"данные запрошены раз":3}
+возврат / 1440: {"ожила, мс":1970,"лишние запросы":1,"данные запрошены раз":1,"ушли на":"/id","вернулись на":"/","снова жива, мс":997,"язык":"en"}
+сбой / 1440: {"ожила, мс":6309,"лишние запросы":1,"данные запрошены раз":3}
+возврат /ru 1440: {"ожила, мс":1775,"лишние запросы":1,"данные запрошены раз":1,"ушли на":"/id","вернулись на":"/ru","снова жива, мс":872,"язык":"ru"}
+сбой /ru 1440: {"ожила, мс":6716,"лишние запросы":1,"данные запрошены раз":3}
