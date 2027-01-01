@@ -23,7 +23,7 @@ function authorWords(text: string, l: Lang): string {
       while (small(tokens[j]) && j + 2 < tokens.length && /^ +$/.test(tokens[j + 1]) && group.length + tokens[j + 2].length + 1 <= 16) {
         group += tokens[j + 1] + tokens[j + 2]; j += 2;
       }
-      if (group.length <= 16) { out += keep(group); i = j; continue; }
+      if (group.length <= 16 || (j === i + 2 && group.length <= 26)) { out += keep(group); i = j; continue; }   // одно короткое слово со следующим держится всегда
     }
     out += hyphenated(first) ? keep(first) : esc(first);
   }
