@@ -1,0 +1,24 @@
+  содержание a: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":2685,"more":true,"last":3467,"pane":834,"links":56}
+  содержание b: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":2685,"more":true,"last":2125,"pane":834,"links":56}
+  содержание c: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":2685,"more":false,"last":782,"pane":834,"links":56}
+  «Далее» /ru/prabhupada-books/bhagavad-gita/2/13: кнопки нет
+
+══ /ru/prabhupada-books/bhagavad-gita/2/13 390 · экранов 3.4 · находок 2 · 15 с
+  буквы вне таблицы: 2
+     > SPAN 14/13 0.077 ×1 | ближайший card/sign: Глава 2
+     > rd-source-book 14/13 0.077 ×1 | ближайший card/sign: Бхагавад-гита как она есть
+  содержание a: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":2622,"more":true,"last":3404,"pane":834,"links":56}
+  содержание b: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":2622,"more":true,"last":2093,"pane":834,"links":56}
+  содержание c: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":2622,"more":false,"last":782,"pane":834,"links":56}
+  «Далее» /prabhupada-books/bhagavad-gita/2: кнопки нет
+
+══ /prabhupada-books/bhagavad-gita/2 390 · экранов 13.9 · находок 0 · 22 с
+  содержание a: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":2685,"more":true,"last":3467,"pane":834,"links":55}
+  содержание b: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":2685,"more":true,"last":2125,"pane":834,"links":55}
+  содержание c: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":2685,"more":false,"last":782,"pane":834,"links":55}
+  «Далее» /ru/prabhupada-books/bhagavad-gita/18/78: кнопки нет
+
+══ /ru/prabhupada-books/bhagavad-gita/18/78 390 · экранов 5.3 · находок 2 · 14 с
+  буквы вне таблицы: 2
+     > SPAN 14/13 0.077 ×1 | ближайший card/sign: Глава 18
+     > rd-source-book 14/13 0.077 ×1 | ближайший card/sign: Бхагавад-гита как она есть
