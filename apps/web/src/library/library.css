@@ -253,11 +253,19 @@ html:not(.lib-print) .lib [style*="Georgia"] { font-family: var(--font-scripture
 }
 
 @media screen {
-  .rd-verse > header > div:has(> .rd-source-line) { display: grid; grid-template-columns: minmax(0, max-content) minmax(44px, auto); column-gap: 8px; align-items: center; justify-content: start; }
-  .rd-verse > header > div:has(> .rd-source-line) > :first-child:not(:last-child) { grid-column: 1; grid-row: 1; align-self: end; }
-  .rd-source-line { display: contents; }
-  .rd-source-line > span { grid-column: 1; grid-row: 2; align-self: start; overflow: hidden; text-overflow: ellipsis; }
-  .rd-source-book { line-height: inherit; grid-column: 2; grid-row: 1 / 3; min-width: 44px; width: fit-content; max-width: 100%; padding-block: calc((44px - 1lh) / 2); color: inherit; text-decoration: underline solid; text-decoration-thickness: 1px; text-underline-offset: 0.22em; overflow: hidden; text-overflow: ellipsis; }
+  .lib-verse-bar:empty, .lib-verse-bar:not(:empty) ~ .ln-name { display: none; }
+  .lib-verse-bar { flex: 1; min-width: 0; }
+  .lib-verse-bar header { display: flex; align-items: center; }
+  .lib-verse-bar button { flex: none; min-width: 44px; min-height: 44px; }
+  .lib-verse-bar h1 { margin: 0; font-size: var(--t-strip); line-height: var(--l-strip); letter-spacing: var(--k-strip); font-weight: 600; }
+  .lib-verse-bar h1 button { display: block; background: none; border: 0; padding: 0; text-align: start; color: inherit; font: inherit; letter-spacing: inherit; max-width: 100%; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; cursor: pointer; }
+  @media (max-width: 374px) {
+    .lib-site .ln-strip:has(.lib-verse-bar:not(:empty)) { padding-inline: max(8px, env(safe-area-inset-left, 0px)) max(8px, env(safe-area-inset-right, 0px)); }
+    .lib-verse-bar h1 { font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
+    .lib-verse-bar h1 button { white-space: normal; }
+  }
+  .rd-verse .rd-source-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 12px; white-space: normal !important; font-size: var(--t-sign) !important; line-height: var(--l-sign); letter-spacing: var(--k-sign); margin-bottom: 16px; }
+  .rd-source-book { order: -1; display: flex; align-items: center; min-height: 44px; min-width: 44px; text-align: center; color: var(--rd-ink); text-decoration: underline solid; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
   .rd-source-book:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 }
 
