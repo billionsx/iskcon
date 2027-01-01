@@ -17,8 +17,8 @@ export function profiles1968(): Profile[] {
     ["Śivānanda", "1968-06", [["service", sivananda, words("He opened an early ISKCON temple in Germany.", "Он открыл один из первых храмов ИСККОН в Германии.", "उन्होंने जर्मनी में इस्कॉन का एक प्रारम्भिक मन्दिर खोला।", "তিনি জার্মানিতে ইসকনের প্রথম দিকের একটি মন্দির খোলেন।")]]],
 
     ["Jayānanda", "1967", [
-      ["departure", jayananda, words("May 1, 1977", "1 мая 1977 года", "1 मई 1977", "১ মে ১৯৭৭")],
-      ["service", news("bn/honoring-his-grace-jayananda-dass-life-of-service"), words(
+      ["departure", jayananda, words("May 1, 1977", "1 мая 1977 года", "1 मई 1977", "1 মে 1977")],
+      ["service", news("honoring-his-grace-jayananda-dass-life-of-service"), words(
         "He helped establish Ratha-yātrā festivals in San Francisco, New York and Los Angeles.",
         "Он сыграл важную роль в организации Ратха-ятр в Сан-Франциско, Нью-Йорке и Лос-Анджелесе.",
         "सैन फ़्रांसिस्को, न्यूयॉर्क और लॉस एंजिलिस में रथयात्रा उत्सव आरम्भ करने में उनकी महत्वपूर्ण भूमिका थी।",
@@ -43,11 +43,11 @@ export function profiles1968(): Profile[] {
     ["Tamāla Kṛṣṇa", "1968-04", [
       ["service", tamal, words("He served as GBC secretary for India.", "Он служил секретарём Руководящего совета ИСККОН по Индии.", "उन्होंने भारत के लिए इस्कॉन की शासी परिषद के सचिव के रूप में सेवा की।", "তিনি ভারতে ইসকনের পরিচালনা পর্ষদের সচিব হিসেবে সেবা করেন।")],
     ]],
-    ["Bhūrijana", "1968-06", [["book", news("bn/the-art-of-teaching-is-available-as-e-book"), words("The Art of Teaching", "The Art of Teaching", "The Art of Teaching", "The Art of Teaching")]]],
-    ["Viṣṇujana", "1968-03-24", [["service", news("hi/grand-vedic-style-temple-to-open-in-houston-texas"), words(
+    ["Bhūrijana", "1968-06", [["book", news("the-art-of-teaching-is-available-as-e-book"), words("The Art of Teaching", "The Art of Teaching", "The Art of Teaching", "The Art of Teaching")]]],
+    ["Viṣṇujana", "1968-03-24", [["service", news("grand-vedic-style-temple-to-open-in-houston-texas"), words(
       "He was one of the pioneers of ISKCON in Houston in 1972.",
       "В 1972 году он был одним из основателей общины ИСККОН в Хьюстоне.",
       "1972 में वे ह्यूस्टन में इस्कॉन की स्थापना करने वाले आरम्भिक भक्तों में थे।",
-      "১৯৭২ সালে হিউস্টনে ইসকন প্রতিষ্ঠার প্রথম দিকের ভক্তদের একজন ছিলেন তিনি।")]]],
+      "1972 সালে হিউস্টনে ইসকন প্রতিষ্ঠার প্রথম দিকের ভক্তদের একজন ছিলেন তিনি।")]]],
   ];
 }

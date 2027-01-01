@@ -10,12 +10,12 @@ export function profiles1967(): Profile[] {
       "In August 1968 he travelled to London with five other disciples of Śrīla Prabhupāda to establish a centre there.",
       "В августе 1968 года он отправился в Лондон с пятью другими учениками Шрилы Прабхупады, чтобы открыть там центр.",
       "अगस्त 1968 में वे श्रील प्रभुपाद के पाँच अन्य शिष्यों के साथ केन्द्र खोलने के लिए लन्दन गए।",
-      "১৯৬৮ সালের আগস্টে শ্রীল প্রভুপাদের আরও পাঁচজন শিষ্যের সঙ্গে কেন্দ্র খুলতে তিনি লন্ডনে যান।")]]],
+      "1968 সালের আগস্টে শ্রীল প্রভুপাদের আরও পাঁচজন শিষ্যের সঙ্গে কেন্দ্র খুলতে তিনি লন্ডনে যান।")]]],
     ["Mālatī", "1967-02", [["service", yamuna, words(
       "She was one of the six disciples who went to London in 1968. She later served on ISKCON’s Governing Body Commission.",
       "В 1968 году она была в числе шести учеников, отправившихся в Лондон. Позже вошла в Руководящий совет ИСККОН.",
       "वे 1968 में लन्दन जाने वाले छह शिष्यों में से एक थीं। बाद में उन्होंने इस्कॉन की शासी परिषद में सेवा की।",
-      "১৯৬৮ সালে যে ছয়জন শিষ্য লন্ডন যান, তিনি তাঁদের অন্যতম। পরে তিনি ইসকনের পরিচালনা পর্ষদে সেবা করেন।")]]],
+      "1968 সালে যে ছয়জন শিষ্য লন্ডন যান, তিনি তাঁদের অন্যতম। পরে তিনি ইসকনের পরিচালনা পর্ষদে সেবা করেন।")]]],
     ["Śyāmasundara", "1967-02", [
       ["service", syamasundara, words("He served as Śrīla Prabhupāda’s personal secretary.", "Он служил личным секретарём Шрилы Прабхупады.", "उन्होंने श्रील प्रभुपाद के निजी सचिव के रूप में सेवा की।", "তিনি শ্রীল প্রভুপাদের ব্যক্তিগত সচিব হিসেবে সেবা করেন।")],
       ["book", syamasundara, words("Chasing Rhinos with the Swami", "Chasing Rhinos with the Swami", "Chasing Rhinos with the Swami", "Chasing Rhinos with the Swami")],
@@ -48,7 +48,7 @@ export function profiles1967(): Profile[] {
     }, words("He edited Sanskrit texts for Śrīla Prabhupāda’s books.", "Он редактировал санскритские тексты для книг Шрилы Прабхупады.", "उन्होंने श्रील प्रभुपाद की पुस्तकों के लिए संस्कृत पाठ का सम्पादन किया।", "তিনি শ্রীল প্রভুপাদের গ্রন্থের সংস্কৃত পাঠ সম্পাদনা করতেন।")]]],
   );
   const yamunaMemorial = news("remembering-yamuna-devi-dasi");
-  next1967.find(p => p[0] === "Yamunā")![2].unshift(["birth", yamunaMemorial, words("May 19, 1942", "19 мая 1942 года", "19 मई 1942", "১৯ মে ১৯৪২")]);
+  next1967.find(p => p[0] === "Yamunā")![2].unshift(["birth", yamunaMemorial, words("May 19, 1942", "19 мая 1942 года", "19 मई 1942", "19 মে 1942")]);
   next1967.push(
     ["Aniruddha", "1967-07", [["service", laterChapter(57), words(
       "He was among the first members of the Los Angeles temple and helped arrange Śrīla Prabhupāda’s stay there.",
@@ -58,7 +58,7 @@ export function profiles1967(): Profile[] {
     ["Uddhava", "1967-02", [["service", {
       title: words("Śrīla Prabhupāda’s letter to Uddhava", "Письмо Шрилы Прабхупады Уддхаве", "उद्धव को श्रील प्रभुपाद का पत्र", "উদ্ধবকে শ্রীল প্রভুপাদের চিঠি"),
       url: "https://vedabase.io/en/library/letters/letter-to-uddhava-4/",
-    }, words("In 1968 he took up photographic work for the printing press, as acknowledged by Śrīla Prabhupāda.", "В 1968 году он взялся за фотографические работы для типографии, о чём писал Шрила Прабхупада.", "1968 में उन्होंने छापाखाने के लिए फ़ोटोग्राफ़ी का काम सँभाला, जैसा कि श्रील प्रभुपाद ने पत्र में लिखा।", "১৯৬৮ সালে তিনি ছাপাখানার ফটোগ্রাফির কাজ হাতে নেন, শ্রীল প্রভুপাদ চিঠিতে সেই কথা উল্লেখ করেন।")]]],
+    }, words("In 1968 he took up photographic work for the printing press, as acknowledged by Śrīla Prabhupāda.", "В 1968 году он взялся за фотографические работы для типографии, о чём писал Шрила Прабхупада.", "1968 में उन्होंने छापाखाने के लिए फ़ोटोग्राफ़ी का काम सँभाला, जैसा कि श्रील प्रभुपाद ने पत्र में लिखा।", "1968 সালে তিনি ছাপাখানার ফটোগ্রাফির কাজ হাতে নেন, শ্রীল প্রভুপাদ চিঠিতে সেই কথা উল্লেখ করেন।")]]],
   );
   return next1967;
 }
