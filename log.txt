@@ -1,0 +1,9 @@
+
+══ /ru/prabhupada-books/bhagavad-gita/2/13#purport 820 · экранов 2.1 · находок 0 · 8 с
+
+══ /prabhupada-books/bhagavad-gita/2/13 820 · экранов 1.9 · находок 0 · 7 с
+
+══ /ru/prabhupada-books/notes 820 · экранов 1.0 · находок 2 · 6 с
+  пустота: 2
+    после « > rd-tab-back» ×1 | 381 точек, дальше « > [object.SVGAnimatedString]» [снизу ; сверху app-viewport.lib:100; внутри H3=21 gn-big=52 LI=52 A=52]
+    после « > BUTTON» ×1 | 339 точек, дальше « > BUTTON» [снизу DIV:64; сверху app-viewport.lib:100; внутри LI=47 A=47 H3=21 LI=47]
