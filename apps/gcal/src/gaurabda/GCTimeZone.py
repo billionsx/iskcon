@@ -4,15 +4,50 @@ import json
 import math
 from .GCGregorianDate import GCGregorianDate,GetMonthMaxDays
 from . import GCUT as GCUT
+import datetime
+try:
+    import zoneinfo
+except ImportError:
+    zoneinfo = None
 
 gzone = []
+
+# Таблица поясов GCAL застыла около 2010 года: в ней летнее время у Москвы, Сан-Паулу и Мехико,
+# старые смещения у Минска, Стамбула, Самоа. Правила города берём из базы IANA (zoneinfo),
+# таблица остаётся для поясов без имени IANA и для среды, где базы нет.
+_rules = {}
+
+def _zone(tz):
+    name = tz['name'].split(' ', 1)[-1]
+    if name not in _rules:
+        rule = None
+        if zoneinfo is not None and '/' in name:
+            try:
+                rule = zoneinfo.ZoneInfo(name)
+            except Exception:
+                rule = None
+        _rules[name] = rule
+    return _rules[name]
+
+def _minutes(rule, year, month, day):
+    # Смещение в полдень: само переключение стрелок всегда ночью.
+    return int(datetime.datetime(year, month, day, 12, tzinfo=rule).utcoffset().total_seconds() // 60)
+
+def _actualize(zones):
+    # Зимнее смещение каждого пояса по правилам этого года.
+    year = datetime.date.today().year
+    for t in zones:
+        rule = _zone(t)
+        if rule is not None:
+            t['offset'] = min(_minutes(rule, year, 1, 1), _minutes(rule, year, 7, 1))
+    return zones
 
 def LoadFile(fileName):
     global gzone
     if not os.path.exists(fileName):
         fileName = os.path.join(os.path.dirname(__file__), 'res', 'timezones.json')
     with open(fileName,'rt',encoding='utf-8') as json_file:
-        gzone = json.load(json_file)
+        gzone = _actualize(json.load(json_file))
 
 def ID2INDEX(_id):
     for i,t in enumerate(gzone):
@@ -185,6 +220,12 @@ def is_n_xday(vc, n, x):
 #
 
 def GetDaylightBias(vc,tz):
+    rule = _zone(tz)
+    if rule is not None:
+        shift = _minutes(rule, vc.year, vc.month, vc.day) - tz['offset']
+        # Полчаса (Лорд-Хау) движок в часах записать не может: для него остаётся таблица.
+        if shift % 60 == 0:
+            return shift // 60
     if tz['bias']==0 or tz['endMonth']==0 or tz['startMonth']==0:
         return 0
     bias = 1
@@ -207,7 +248,7 @@ def GetDaylightBias(vc,tz):
         else:
             # zaciatocny mesiac ma nizsie cislo nez koncovy
             # usa, europa, asia
-            if (vc.month > tz['startMonth']) or (vc.month < tz['endMonth']):
+            if (vc.month > tz['startMonth']) and (vc.month < tz['endMonth']):
                 return bias
 
         return 0

@@ -28,7 +28,7 @@ export function makeView(D, selected = 0) {
   const ids = data.map((v,i) => v ? i : -1).filter(i => i >= 0);
   const where = (a) => a.at < 0 ? "" : D.at[a.at];
   const label = (a) => a.kind === "b" ? W.before + " " + say(a.date) : a.letter ? W.letter + " " + say(a.letter) : a.kind === "c" ? W.dayKnown : a.date.length === 7 ? W.monthKnown : a.date ? W.yearKnown : "";
-  const summary = (a) => a.kind === "b" ? W.before + " " + say(a.date) : a.date ? say(a.date) : W.noDate;
+  const summary = (a) => a.kind === "b" ? W.before + " " + (ru ? a.date + nb + "года" : say(a.date)) : a.date ? say(a.date) : W.noDate;
   const byYear = new Map(), byPlace = new Map();
   for (const i of ids) {
     const a = data[i], y = a.order.slice(0, 4);
@@ -90,9 +90,11 @@ export function makeView(D, selected = 0) {
   const card = i => {
     const p=D.p[i], rows=[], sources=new Map();
     const steps=[1,2,3].map(n=>{ const a=initiation(p,n); if(!a)return "";
-      const title=[W.first,W.second,W.sannyasa][n-1], date=summary(a), quality=a.kind==="b"?"":a.letter===a.date&&a.letter?W.byLetter:label(a);
-      const place=where(a), sourceName=url=>{const u=new URL(url), h=u.hostname.replace(/^www\./,""), journal=/free-write-journal-(\d+)/.exec(u.pathname);if(h==="satsvarupadasagoswami.com"&&journal)return "Free Write Journal #"+journal[1];if(u.pathname==="/en/library/transcripts/720527inla/")return "Sannyāsa Initiation Lecture";return ({"vedabase.io":"VedaBase","prabhupadabooks.com":"Prabhupada Books","iskconnews.org":"ISKCON News","bhakticharuswami.com":"Bhakti Charu Swami","bhakticharuswamiarchives.com":"Bhakti Charu Swami Archives","vanisource.org":"Vanisource"})[h]||h;};
-      const refs=a.urls.length ? a.urls.map((url,j)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(sourceName(url))}${a.urls.filter(u=>sourceName(u)===sourceName(url)).length>1?" · "+(j+1):""}</a>`).join("") : `<small>${esc(W.rosterSource)}</small>`;
+      const title=[W.first,W.second,W.sannyasa][n-1], date=a.kind==="l"?W.byLetterOn+" "+say(a.date):summary(a), quality=a.kind==="b"||a.kind==="l"?"":label(a);
+      const place=where(a), sourceName=url=>{const u=new URL(url), h=u.hostname.replace(/^www\./,""), journal=/free-write-journal-(\d+)/.exec(u.pathname);if(h==="satsvarupadasagoswami.com"&&journal)return "Free Write Journal #"+journal[1];if(u.pathname==="/en/library/transcripts/720527inla/")return "Sannyāsa Initiation Lecture";return ({"vedabase.io":"VedaBase","prabhupadabooks.com":"Prabhupada Books","iskconnews.org":"ISKCON News","bhakticharuswami.com":"Bhakti Charu Swami","bhakticharuswamiarchives.com":"Bhakti Charu Swami Archives","vanisource.org":"Vanisource","prabhupadavani.org":"Transcendental Diary","srilaprabhupadalila.org":"Śrīla Prabhupāda-līlā","gbc.iskcon.org":"GBC · Brahma-gāyatrī SAC"})[h]||h;};
+      const letterTitle=url=>{const names={"letter-to-bahudak-2":"Bahudak","letter-to-jagadisa-48":"Jagadisa","letter-to-hasyakari":"Hasyakari","letter-to-hrdayananda-24":"Hrdayananda","letter-to-jaggadeva":"Jaggadeva","letter-to-tusta-krsna-10":"Tusta Krsna","letter-to-cyavana-16":"Cyavana"}, key=new URL(url).pathname.split("/").filter(Boolean).pop(), name=names[key];return name?W.letterTo+" "+name:sourceName(url);};
+      const moreUrls=a.urls;
+      const refs=moreUrls.length ? moreUrls.map((url,j)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(a.kind==="l"?letterTitle(url):sourceName(url))}${a.urls.filter(u=>sourceName(u)===sourceName(url)).length>1?" · "+(j+1):""}</a>`).join("") : "";
       return `<div data-initiation="${n}"><dt><span class="step-number">${n}.</span> ${esc(title)}</dt><dd>${esc(date)}${place?`<span class="step-place">${esc(place)}${a.q?", "+esc(W.unsure):""}</span>`:""}${quality?`<small>${esc(quality)}</small>`:""}${refs}${a.title?`<span class="step-name">${esc(a.title)}</span>`:""}</dd></div>`;
     }).join("");
     for(const fact of D.profiles?.[i]||[]){rows.push([fact.label, fact.date?say(fact.date)+" · "+fact.value:fact.value]);sources.set(fact.url,fact.source);}

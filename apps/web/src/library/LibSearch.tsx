@@ -45,6 +45,7 @@ export default function LibSearch({ onOpen }: { onOpen: (p: string, block: numbe
     try { sessionStorage.setItem(KEEP, q); } catch { /* нет хранилища */ }
     const ws = words(q), id = ++run.current;
     if (!ws.length) { setGot(null); return; }
+    setGot({ q: ws, books: [], busy: true, failed: false });
     const t = window.setTimeout(async () => {
       const books = shelf().flatMap((g) => g.works); let failed = false;
       const all = await Promise.all(books.map(async (work) => ({ work, hits: await find(work, ws).catch(() => { failed = true; return []; }) })));
@@ -57,7 +58,19 @@ export default function LibSearch({ onOpen }: { onOpen: (p: string, block: numbe
       <HubHeader eyebrow={tx("Библиотека")} title={tx("Поиск")} />
       <HubSearch value={q} onChange={setQ} placeholder={tx("Слово или стих в книгах")} ariaLabel={tx("Поиск по текстам книг")} />
       <div aria-live="polite">
-        {got && !got.books.length && (got.failed ? <p className="lib-none">{tx("Не удалось загрузить. Проверьте соединение.")}</p> : <HubEmpty query={q.trim()} />)}
+        {!got && <section className="lib-hits">
+          <h2>{tx("Примеры запросов")}</h2>
+          <div className="lib-card">
+            {[tx("Святое имя"), tx("Преданное служение"), tx("Духовный учитель")].map(term =>
+              <button key={term} type="button" className="lib-hit lib-suggestion" onClick={e => {
+                e.currentTarget.closest(".lib-shelf")?.querySelector("input")?.focus({ preventScroll: true });
+                setQ(term);
+              }}>{term}</button>)}
+          </div>
+        </section>}
+        {!got && q.trim() && <p className="lib-none">{tx("Введите хотя бы два символа в одном слове.")}</p>}
+        {got?.busy && <p className="lib-none">{tx("Ищем в книгах…")}</p>}
+        {got && !got.busy && !got.books.length && (got.failed ? <p className="lib-none">{tx("Не удалось загрузить. Проверьте соединение.")}</p> : <HubEmpty query={q.trim()} />)}
         {got?.books.map((b) => <Book key={b.work + got.q.join(" ")} work={b.work} hits={b.hits} q={got.q} onOpen={onOpen} />)}
       </div>
     </div>

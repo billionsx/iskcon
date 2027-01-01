@@ -9,6 +9,7 @@ import { cited, near } from "../langs";
 import { native } from "../translit";
 import { aboutOf, latin, titleOf } from "../../library/acharya/native";
 import shelf from "../../library/acharya/works.json";
+import ready from "../../library/ready.json";
 
 export interface Media { kind: "image" | "video" | "audio" | "data"; cam?: Record<string, number[]>; w?: number; h?: number; focus?: string; whole?: boolean; small?: boolean; drawn?: boolean; sound?: boolean; seconds?: number; peaks?: number[]; alt?: Words; from?: { episode?: number; at?: string; telegram?: number } }
 /** by: чьё это слово (ачарья или книга); who: кто говорит в самом стихе; key: слова, ради которых стих стоит здесь. */
@@ -41,8 +42,42 @@ export const quoted = (c: Ctx, k: string) => {
   const s = c.p.sources[k], raw = s.text[c.lang], own = !!s.bare && (c.lang === "ru" ? raw.includes("«") : raw.includes("“")), asIs = c.lang === "ru" || /^[“‘]/.test(raw) ? raw : `“${raw.replace(/“/g, "‘").replace(/”/g, "’")}”`;
   return esc(whole(typeset(own ? asIs : cited(raw, c.lang), c.lang)));
 };
-/** Источник пишется целиком: чьё слово, писание, под ним своей строкой часть, глава и стих, последней кто говорит в самом стихе. */
-export const by = (c: Ctx, k: string) => { const s = c.p.sources[k], head = (s.by ?? s.who)[c.lang], rows = s.ref[c.lang].split("\n").filter((x) => x !== head); return `<footer class="by"><cite>${set(head, c.lang)}</cite>${rows.map((x) => `<i>${x.split(" · ").map((q) => `<span>${set(q, c.lang)}</span>`).join("")}</i>`).join("")}${s.by ? `<small>${w(c, s.who)}</small>` : ""}</footer>`; };
+/** Стих «Шри Чайтанья-чаритамриты», который открыт на этой странице в разделе чтения: его адрес. */
+export const verseId = (en: string) => { const m = /(Ādi|Madhya|Antya)-līlā · Chapter (\d+) · Texts? (\d+)(?:–\d+)?$/.exec(en); return m ? `v-${m[1].toLowerCase().replace("ā", "a")}-${m[2]}-${m[3]}` : ""; };
+const open = new WeakMap<object, Set<string>>();
+export const opened = (c: Ctx) => { let s = open.get(c.p); if (!s) { s = new Set(); for (const x of c.p.story) if (x.block === "pl-read") for (const it of (x.own?.items ?? []) as { verses: string[] }[]) for (const k of it.verses) s.add(verseId(c.p.sources[k].ref.en)); open.set(c.p, s); } return s; };
+/** Стих в книге на mahabhava.com (В21, В36). Какая книга и сколько её частей открыто на языке страницы, отвечает библиотека (library/ready.json): пока книги на этом языке нет, адреса нет. en: английская строка источника, книга первой строкой. */
+const READY = ready as unknown as Record<string, Record<string, { parts?: number }>>, LILAS = ["adi", "madhya", "antya"];
+export const inBook = (c: Ctx, en: string): string => {
+  const [book, ...rest] = en.split("\n"), tail = rest.join(" · "), lib = READY[c.lang] ?? {}, root = `${c.lang === "ru" ? "/ru" : ""}/prabhupada-books`;
+  const cc = lib.cc && /Caitanya-caritāmṛta$/.test(book) && /^(Ādi|Madhya|Antya)-līlā · chapter (\d+) · (?:text|verse) (\d+)(?: · purport)?$/i.exec(tail), lila = cc ? cc[1].toLowerCase().replace("ā", "a") : "";
+  if (cc && LILAS.indexOf(lila) < (lib.cc.parts ?? 3)) return `${root}/caitanya-caritamrta/${lila}/${cc[2]}/${cc[3]}`;
+  const sb = lib.sb && /^Śrīmad-Bhāgavatam$/.test(book) && /^Canto (\d+) · chapter (\d+) · (?:text|verse) (\d+)(?: · purport)?$/i.exec(tail);
+  return sb ? `${root}/srimad-bhagavatam/${sb[1]}/${sb[2]}/${sb[3]}` : "";
+};
+/** Строка источника ведёт (В21, В30, В51, В55): к стиху в книге на сайте; иначе к стиху в разделе чтения этой страницы; иначе открывает окно об издании (content/editions.json).
+    Сплошная линия ведёт на страницу или к стиху, пунктир открывает окно. Только английский и русский: прежние блоки хинди и бенгали остаются как были (В69). */
+const go = (c: Ctx, en: string, edition: string | undefined, inner: string): string => {
+  if (c.lang !== "en" && c.lang !== "ru") return inner;
+  const book = inBook(c, en); if (book) return `<a class="pl-src-go" href="${book}">${inner}</a>`;
+  const id = verseId(en); if (id && opened(c).has(id)) return `<a class="pl-src-go" href="#${id}" data-open>${inner}</a>`;
+  return edition && c.p.editions[edition] ? `<a class="pl-src-go pl-place" href="#src-${edition}" data-place="src-${edition}" aria-haspopup="dialog">${inner}</a>` : inner;
+};
+export const sourced = (c: Ctx, k: string, inner: string): string => go(c, c.p.sources[k].ref.en, c.p.sources[k].edition, inner);
+/** Написание без знаков и регистра: так сравниваются две записи одного источника. */
+export const flat = (s: string): string => s.replace(/[\u00a0\u2060]/g, " ").replace(/\u2011/g, "-").replace(/[·,;:.«»“”"'()\n]/g, " ").toLowerCase().split(/\s+/).filter(Boolean).join(" ");
+/** То же для строки источника без своей записи в sources.json (сведения, полка книг). Стих находится по самой строке. Издание берётся у источника этой же страницы,
+    чьё название (первая строка целиком или до запятой, где за названием идёт автор) стоит в этой строке; если такого нет, то у издания этой страницы, в словах которого
+    стоит название книги целиком (title, либо вся строка). Подходит несколько изданий, ни одно, или в строке два источника через «;»: строка остаётся текстом.
+    en: английская строка, книга первой строкой, если она названа отдельно. */
+export const sourcedFree = (c: Ctx, en: string, inner: string, title = en): string => {
+  const hay = ` ${flat(en)} `, used = Object.values(c.p.sources), key = flat(title), has = (x: string) => { const t = flat(x); return t.length >= 10 && hay.includes(` ${t} `); };
+  let eds = new Set(used.filter((s) => { const line = s.ref.en.split("\n")[0]; return has(line) || has(line.split(",")[0]); }).map((s) => s.edition));
+  if (!eds.size && key.length >= 16) eds = new Set(used.map((s) => s.edition).filter((k) => c.p.editions[k] && ` ${flat(c.p.editions[k].en)} `.includes(` ${key} `)));
+  return go(c, en, eds.size === 1 && !en.includes(";") ? [...eds][0] : undefined, inner);
+};
+/** Источник пишется целиком: чьё слово, писание, под ним своей строкой часть, глава и стих, последней кто говорит в самом стихе. Строки источника ведут к стиху или открывают окно об издании. */
+export const by = (c: Ctx, k: string) => { const s = c.p.sources[k], head = (s.by ?? s.who)[c.lang], rows = s.ref[c.lang].split("\n").filter((x) => x !== head), body = rows.map((x) => `<i>${x.split(" · ").map((q) => `<span>${set(q, c.lang)}</span>`).join("")}</i>`).join(""); return `<footer class="by"><cite>${rows.length ? set(head, c.lang) : sourced(c, k, set(head, c.lang))}</cite>${rows.length ? sourced(c, k, body) : ""}${s.by ? `<small>${w(c, s.who)}</small>` : ""}</footer>`; };
 export const verse = (c: Ctx, k: string) => `<blockquote class="verse"><p>${quoted(c, k)}</p>${by(c, k)}</blockquote>`;
 /** Строка песни или санскрита рядом с переводом. На бенгали бенгальская строка уже стоит подлинником, поэтому здесь её нет; на хинди она стоит деванагари. exact: та же строка готовым письмом, когда латиница записана по слуху или слова в ней разделены. */
 export const sung = (c: Ctx, latin: string, tag = "p", cls = "", from: "bn" | "sa" = "bn", exact?: string): string => {

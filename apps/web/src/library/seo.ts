@@ -4,6 +4,7 @@
  * toc.json, l/<глава>.json, v/<стих>.json. Глава со стихами показывает переводы и ведёт к странице каждого стиха, комментарий стоит там.
  * Берут worker.ts (fillLibrary) и карта сайта (textMap).
  */
+import { matchChapterVerse } from "../bookVerseRef";
 import acharya from "./acharya/catalog.json";
 import { libBase, libSides, placeAt, siteName, type LibBook, type Place, type Side } from "./server";
 import type { Hint } from "../seo/policy";
@@ -49,6 +50,28 @@ export function lead(s: string, max = 160): string {
   const cut = x.slice(0, max), stop = Math.max(...[". ", "! ", "? ", "» "].map((y) => cut.lastIndexOf(y))); if (stop > 70) return cut.slice(0, stop + 1).trim();
   return cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:—–-]+$/, "") + "…";
 }
+/** Сниппет главы или стиха. Не применяем к карточкам книг и трудов:
+ * там другие пределы и правила выбора фрагмента. */
+function passageDescription(s: string): string {
+  const text = bare(s);
+  if (text.length <= 160) return text;
+  // Сохраняем целые слова и место для многоточия и закрывающих кавычек.
+  const stack: string[] = [];
+  const pairs: Record<string, string> = { "«": "»", "“": "”", "„": "“", '"': '"', "(": ")", "[": "]" };
+  let sentence = "", fragment = "";
+  for (let i = 0; i < 160; i++) {
+    const c = text[i];
+    if (stack[stack.length - 1] === c) stack.pop();
+    else if (pairs[c]) stack.push(pairs[c]);
+    if (text[i + 1] !== " ") continue;
+    const prefix = text.slice(0, i + 1);
+    if (!stack.length && prefix.length >= 120 && /[.!?…][»”"]?$/.test(prefix)) sentence = prefix;
+    const cut = (!stack.length && /[.!?…]$/.test(prefix) ? prefix : prefix.replace(/[.,;:—–-]+$/, "") + "…") + [...stack].reverse().join("");
+    if (cut.length <= 160) fragment = cut;
+  }
+  return sentence || fragment;
+}
+
 const blocks = (list: Block[] | undefined) => (list ?? []).filter(([k]) => k !== "n" && k !== "g").map(([k, h]) => (k === "h" ? `<h3>${h}</h3>` : k === "v" || k === "s" ? `<blockquote><p>${h}</p></blockquote>` : k === "d" ? `<p lang="sa">${h}</p>` : `<p>${h}</p>`)).join("");
 const lines = (s: string) => esc(s).replace(/\n/g, "<br>");
 const href = (p: string) => p.split("/").map(encodeURIComponent).join("/");
@@ -71,7 +94,7 @@ function verseLink(path: string, x: Verse, prefix = "") {
 export interface Fill { title: string; description: string; html: string; ld?: unknown; hint: Hint; /** Файлы, которые экран попросит первыми. */ files: string[] }
 
 /** Слова места без скриптов. none — такого места в книге нет. Чужой адрес (поиск, избранное, заметки) → null. */
-export async function fillLibrary(path: string, origin: string, store: Store): Promise<Fill | { none: true } | null> {
+export async function fillLibrary(path: string, origin: string, store: Store): Promise<Fill | { none: true; absent?: true } | null> {
   const at = placeAt(path); if (!at) return null;
   const { side, lang: l, book, tail } = at, site = siteName[l], root = libBase(side, l), abs = (p: string) => origin + href(p);
   const first = libSides[0], top: [string, string][] = [[UI.books[l], first.root], ...(side === first ? [] : [[side.name[l], side.root] as [string, string]])];
@@ -109,7 +132,12 @@ export async function fillLibrary(path: string, origin: string, store: Store): P
     const says = about.length > 110 || !heads.length ? about : lead(`${about} ${heads.join(". ")}`, 170).replace(/\. [^.]*…$/, ".");
     return { title: `${title}. ${who}`, description: says, files, ld: { "@context": "https://schema.org", ...ldBook }, hint: { way, twins: Object.fromEntries(has.map((x) => [x, `${libBase(side, x)}/${book.slug}`])) }, html: `<h1>${esc(title)}</h1><p>${esc(who)}</p><p>${esc(about)}</p>${start}<h2>${UI.contents[l]}</h2>${inside}<p>${link(root, name)}</p>` };
   }
-  const n = toc.divisions ? 2 : 1, want = tail.slice(0, n).join("/"), i = list.findIndex((c) => tailOf(toc, c) === want), c = list[i], num = tail[n]; if (!c || tail.length > n + 1) return { none: true };
+  const n = toc.divisions ? 2 : 1, want = tail.slice(0, n).join("/"), i = list.findIndex((c) => tailOf(toc, c) === want), c = list[i], num = tail[n]; if (!c || tail.length > n + 1) {
+    // Полная нумерованная глава отсутствует в непустом оглавлении. Не путать с пропавшим файлом.
+    if (list.length && tail.length >= n && /^\d+$/.test(tail[n - 1]) && !/^0/.test(tail[n - 1]))
+      return { none: true, absent: true };
+    return { none: true };
+  }
   const ch = await file<Chapter>(store, side, book, l, `l/${cid(c)}`); if (!ch) return { none: true };
   const here = `${home}/${want}`, head = bare(ch.title || c.title_ru), kick = ch.kick && !head.includes(ch.kick) ? ch.kick : "", same = `${side.root}/${book.slug}/${want}`;
   /* то же место на другом языке: глава с тем же номером, у стиха ещё и тот же номер стиха */
@@ -124,12 +152,22 @@ export async function fillLibrary(path: string, origin: string, store: Store): P
     const body = ch.verses ? `${blocks(ch.intro)}${ch.verses.map((v) => `<h2>${link(`${here}/${seg(v.ref)}`, v.label)}</h2>${v.translation ? `<p>${esc(bare(v.translation))}</p>` : ""}`).join("")}` : blocks(ch.blocks);
     const intro = (ch.verses ? ch.intro ?? [] : ch.blocks ?? []).filter(([k]) => k === "p").map(([, h]) => h).join(" ");
     const heading = [kick || (chapter === head ? "" : chapter), head].filter(Boolean).join(": ");
-    const description = ch.verses?.length
-      ? lead([`${scope}, ${heading}`, intro || ch.verses[0]?.translation].filter(Boolean).join(". "))
-      : lead(intro) || `${title}. ${head}`;
+    // Прозаические главы могут открываться одним и тем же абзацем.
+    // Их отличают название книги, часть и место в оглавлении, как у глав со стихами.
+    const label = !ch.verses?.length && kick && chapter !== head && !kick.includes(chapter) ? chapter + ": " + heading : heading;
+    const description = passageDescription([`${scope}, ${label}`, intro || ch.verses?.[0]?.translation].filter(Boolean).join(". "));
     return { title: `${head}. ${[title, kick].filter(Boolean).join(", ")}`, description, files: [...files, `${folder}l/${encodeURIComponent(cid(c))}.json`], ld: { "@context": "https://schema.org", ...ldCh }, hint: { way: [...way, [head, same]], twins: await twins() }, html: `<h1>${esc(head)}</h1><p>${esc([title, kick].filter(Boolean).join(", "))}. ${esc(who)}</p>${body}${nav(by(list[i - 1]), by(list[i + 1]))}` };
   }
-  const k = ch.verses?.findIndex((v) => seg(v.ref) === num) ?? -1, row = ch.verses?.[k]; if (!row) return { none: true };
+  const k = ch.verses?.findIndex((v) => seg(v.ref) === num) ?? -1, row = ch.verses?.[k];
+  if (!row) {
+    // Не закрываем варианты номера, которые читает приложение, и номера внутри сдвоенных стихов.
+    if (!ch.verses?.length || !/^\d+$/.test(num) || matchChapterVerse(ch.verses, num)) return { none: true };
+    for (const verse of ch.verses) {
+      const pair = /^(\d+)-(\d+)$/.exec(seg(verse.ref));
+      if (pair && +pair[1] <= +num && +num <= +pair[2]) return { none: true };
+    }
+    return { none: true, absent: true };
+  }
   const v = await file<Verse>(store, side, book, l, `v/${row.ref}`); if (!v) return { none: true };
   const spot = `${title} ${/^\d/.test(v.ref) ? v.ref : v.label}`, near = (x?: Verse): [string, string] | undefined => x && [`${here}/${seg(x.ref)}`, x.label];
   // За границей главы доверяем только точной ссылке из файла стиха, а не арифметике номеров.
@@ -151,7 +189,7 @@ export async function fillLibrary(path: string, origin: string, store: Store): P
     ? nav(near(ch.verses![k - 1]), near(ch.verses![k + 1]))
     : `<nav>${(await Promise.all([neighbor(-1), neighbor(1)])).join("")}<p>${link(home, title)}</p></nav>`;
   return {
-    title: `${spot}. ${head}`, description: lead(`${scope} ${chapter}.${num}: ${v.translation || head}`), files: [...files, `${folder}v/${encodeURIComponent(row.ref)}.json`],
+    title: `${spot}. ${head}`, description: passageDescription(`${scope} ${chapter}.${num}: ${v.translation || head}`), files: [...files, `${folder}v/${encodeURIComponent(row.ref)}.json`],
     ld: { "@context": "https://schema.org", "@type": "CreativeWork", name: spot, url: abs(`${here}/${num}`), inLanguage: own.in ?? l, ...(v.translation ? { abstract: bare(v.translation) } : {}), isPartOf: ldCh },
     hint: { way: [...way, [head, same], [v.label, `${same}/${num}`]], twins: await twins(num) },
     html: `<h1>${esc(spot)}</h1><p>${link(here, head)}. ${esc(who)}</p>${v.devanagari ? `<p lang="sa">${lines(v.devanagari)}</p>` : ""}${v.translit ? `<p lang="sa-Latn">${lines(v.translit)}</p>` : ""}${v.words ? `<p>${v.words}</p>` : ""}${v.translation ? `<p><strong>${esc(bare(v.translation))}</strong></p>` : ""}${blocks(v.blocks)}${navigation}`,
