@@ -129,6 +129,8 @@
 "Слово или стих в книгах": "A word or a verse",
 "Поиск по текстам книг": "Search the text of the books",
 "Не удалось загрузить. Проверьте соединение.": "It could not be loaded. Check your connection.",
+"Поиск выполнен не по всем книгам. Результаты могут быть неполными.": "Some books could not be searched. Results may be incomplete.",
+"Повторить поиск": "Try again",
 "Содержание": "Contents",
 "О книге": "About",
 "Автор": "Author",
