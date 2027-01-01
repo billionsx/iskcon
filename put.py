@@ -28,6 +28,21 @@ for name, (url, top, bot) in PLACES.items():
     ph = ph.crop((0, round(ph.size[1] * top), 1920, round(ph.size[1] * bot))); print("::notice::" + name, ph.size)
     for w in (640, 960, 1440, 1920): (ph if w == 1920 else ph.resize((w, round(ph.size[1] * w / 1920)), Image.LANCZOS)).save(out / f"{name}-{w}.webp", "WEBP", quality=86, method=6)
     time.sleep(5)
+# Картины из книг Шрилы Прабхупады: страницы первого издания «Шри Чайтанья-чаритамриты» (1975, «Бхактиведанта Бук Траст»).
+# Картина берётся из книги как есть, без перерисовки и увеличения: только уменьшение под ширину экрана.
+import fitz
+BOOKS = {"mad3": ("https://prabhupadabooks.com/pdf/CC1974/mad3.pdf", [1, 11, 12, 13, 21, 22, 23, 24, 29, 30, 31, 32]), "ant5": ("https://prabhupadabooks.com/pdf/CC1974/ant5.pdf", [29, 30, 31, 32])}
+for book, (url, pages) in BOOKS.items():
+    doc = fitz.open(stream=grab(url), filetype="pdf"); print("::notice::" + book, "страниц", doc.page_count)
+    for n in pages:
+        pg = doc[n - 1]; imgs = sorted(pg.get_images(full=True), key=lambda i: -(i[2] * i[3]))
+        if not imgs or imgs[0][2] < 800: print("::notice::" + book, n, "нет большой картины", [(i[2], i[3]) for i in imgs[:3]]); continue
+        pix = fitz.Pixmap(doc, imgs[0][0])
+        if pix.n - pix.alpha >= 4: pix = fitz.Pixmap(fitz.csRGB, pix)
+        ph = Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB"); print("::notice::" + f"plate-{book}-p{n}", ph.size, "картин на странице", len(imgs))
+        for w in (640, 960, 1440, 1920):
+            if w > ph.size[0] and w != 640: continue
+            (ph if w >= ph.size[0] else ph.resize((w, round(ph.size[1] * w / ph.size[0])), Image.LANCZOS)).save(out / f"plate-{book}-p{n}-{w}.webp", "WEBP", quality=88, method=6)
 TOK, ACC, B, P = os.environ["CLOUDFLARE_API_TOKEN"], os.environ["CLOUDFLARE_ACCOUNT_ID"], "mahabhava-media", "persona/ramananda-raya/"
 me = json.load(urllib.request.urlopen(urllib.request.Request("https://api.cloudflare.com/client/v4/user/tokens/verify", headers={"Authorization": f"Bearer {TOK}"})))
 s3 = boto3.client("s3", endpoint_url=f"https://{ACC}.r2.cloudflarestorage.com", region_name="auto", aws_access_key_id=me["result"]["id"], aws_secret_access_key=hashlib.sha256(TOK.encode()).hexdigest())
