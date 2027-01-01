@@ -48,8 +48,18 @@ function Row({ n, last, onOpen, reduce }: { n: Note; last: boolean; onOpen: () =
   const start = useRef(0);
   const REVEAL = 86;
   const THRESH = 132;
+  const rowRef = useRef<HTMLDivElement>(null);
+  const revealed = dx <= -REVEAL;
+  const closeAction = () => { setDx(0); rowRef.current?.focus(); };
+  const revealAction = () => { setDx(-REVEAL); };
+  const cancelSwipe = () => { drag.current = false; setDx(0); };
 
-  const commit = () => { if (reduce) { deleteNote(n.id); return; } setRemoving(true); window.setTimeout(() => deleteNote(n.id), 240); };
+  const [confirm, setConfirm] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null), cancelButton = useRef<HTMLButtonElement>(null);
+  const commit = () => { setConfirm(true); };
+  const cancelDelete = () => { dialog.current?.close(); setConfirm(false); closeAction(); };
+  const confirmDelete = () => { dialog.current?.close(); setConfirm(false); if (reduce) { deleteNote(n.id); return; } setRemoving(true); window.setTimeout(() => deleteNote(n.id), 240); };
+  useEffect(() => { if (confirm) { dialog.current?.showModal(); cancelButton.current?.focus(); } }, [confirm]);
   const onDown = (e: React.PointerEvent) => { drag.current = true; moved.current = false; start.current = e.clientX - dx; try { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); } catch { /* noop */ } };
   const onMove = (e: React.PointerEvent) => {
     if (!drag.current) return;
@@ -65,24 +75,19 @@ function Row({ n, last, onOpen, reduce }: { n: Note; last: boolean; onOpen: () =
     if (-dx >= THRESH) commit();
     else setDx(-dx >= REVEAL * 0.55 ? -REVEAL : 0);
   };
-  const tap = () => { if (moved.current || dx !== 0) { setDx(0); return; } onOpen(); };
+  const tap = () => { if (moved.current) { moved.current = false; return; } if (dx !== 0) { setDx(0); return; } onOpen(); };
 
   const title = noteTitle(n);
   const preview = notePreview(n);
   const accent = srcAccent(n.kind);
 
   return (
-    <div style={{ position: "relative", maxHeight: removing ? 0 : 260, opacity: removing ? 0 : 1, overflow: "hidden", transition: reduce ? "none" : "max-height .24s ease, opacity .2s ease" }}>
-      <button type="button" aria-label={tx("Удалить заметку")} onClick={commit}
-        style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 7, paddingRight: 22, background: RED, color: "#fff", border: "none", cursor: "pointer", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: 600 }}>
-        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden><path {...STROKE} stroke="#fff" d="M5 7h14M9.5 7V5.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V7M7 7l.8 12a1 1 0 0 0 1 .9h6.4a1 1 0 0 0 1-.9L18 7" /></svg>
-        {tx("Удалить")}
-      </button>
-      <div role="button" tabIndex={0} onClick={tap}
-        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOpen(); } }}
-        onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
-        style={{ position: "relative", display: "flex", alignItems: "flex-start", gap: 12, padding: "12px 14px", minHeight: 56, background: "var(--color-bg-2)", cursor: "pointer",
-          transform: `translateX(${dx}px)`, transition: drag.current ? "none" : "transform .26s cubic-bezier(.22,.61,.36,1)", touchAction: "pan-y", WebkitTapHighlightColor: "transparent" }}>
+    <div style={{ position: "relative", background: dx < 0 ? RED : undefined, maxHeight: removing ? 0 : 260, opacity: removing ? 0 : 1, overflow: "hidden", transition: reduce ? "none" : "max-height .24s ease, opacity .2s ease" }}>
+      <div ref={rowRef} role="button" tabIndex={0} onClick={tap} aria-expanded={revealed} aria-keyshortcuts="ArrowLeft Delete Escape"
+        onKeyDown={(e) => { if (e.target !== e.currentTarget) return; if (e.key === "ArrowLeft" || e.key === "Delete") { e.preventDefault(); revealAction(); } else if (e.key === "Escape" || e.key === "ArrowRight") { if (revealed) { e.preventDefault(); closeAction(); } } else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (revealed) closeAction(); else onOpen(); } }}
+        onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={cancelSwipe}
+        style={{ position: "relative", zIndex: 1, outlineOffset: -3, display: "flex", alignItems: "flex-start", gap: 12, padding: "12px 14px", minHeight: 56, background: "var(--color-bg-2)", cursor: "pointer",
+          transform: `translateX(${dx}px)`, transition: reduce || drag.current ? "none" : "transform .26s cubic-bezier(.22,.61,.36,1)", touchAction: "pan-y", WebkitTapHighlightColor: "transparent" }}>
         <span style={{ flexShrink: 0, width: 38, height: 38, borderRadius: 10, display: "grid", placeItems: "center", marginTop: 1, color: n.kind ? accent : GOLDT, background: n.kind ? `${accent}1c` : "linear-gradient(135deg, #fbf4d8 0%, #f1e1a4 100%)", border: n.kind ? "none" : `0.5px solid ${GOLD}55` }}>
           {n.kind
             ? <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden><path {...STROKE} d="M6 4h9l3 3v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z" /><path {...STROKE} d="M14 4v4h4" /></svg>
@@ -100,6 +105,21 @@ function Row({ n, last, onOpen, reduce }: { n: Note; last: boolean; onOpen: () =
         </span>
         {!last && <span aria-hidden style={{ position: "absolute", left: 64, right: 0, bottom: 0, height: 0.5, background: LINE }} />}
       </div>
+      <button type="button" aria-label={tx("Удалить заметку")} tabIndex={revealed ? 0 : -1} aria-hidden={!revealed} disabled={!revealed}
+        onKeyDown={(e) => { if (e.key === "Escape" || e.key === "ArrowRight") { e.preventDefault(); closeAction(); } }} onClick={commit}
+        style={{ position: "absolute", zIndex: 0, top: 0, right: 0, bottom: 0, width: REVEAL, display: "flex", alignItems: "center", justifyContent: "center", gap: 4, padding: 3, visibility: dx === 0 ? "hidden" : "visible", outlineOffset: -3, background: RED, color: "#fff", border: "none", cursor: "pointer", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", fontWeight: 600 }}>
+        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden><path {...STROKE} stroke="#fff" d="M5 7h14M9.5 7V5.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V7M7 7l.8 12a1 1 0 0 0 1 .9h6.4a1 1 0 0 0 1-.9L18 7" /></svg>
+        {tx("Удалить")}
+      </button>
+      {confirm && <dialog ref={dialog} aria-label={tx("Удалить заметку?")} onCancel={(e) => { e.preventDefault(); cancelDelete(); }}
+        style={{ position: "fixed", inset: "auto 0 max(16px, env(safe-area-inset-bottom))", margin: "auto", width: "calc(100% - 20px)", maxWidth: 420, padding: 0, border: 0, borderRadius: 16, overflow: "hidden", background: "var(--sheet-card, rgba(252,252,254,0.97))", color: INK }}>
+        <div style={{ padding: "18px 18px 14px", textAlign: "center", fontFamily: "var(--font-text)" }}>
+          <div style={{ fontSize: "var(--text-callout)", fontWeight: 700 }}>{tx("Удалить заметку?")}</div>
+          <div style={{ marginTop: 4, fontSize: "var(--text-footnote)", color: INK2 }}>{tx("Это действие необратимо.")}</div>
+        </div>
+        <button type="button" onClick={confirmDelete} style={{ width: "100%", height: 52, border: "none", borderTop: `0.5px solid ${LINE}`, background: "none", color: RED, fontFamily: "var(--font-text)", fontSize: "var(--text-body)", fontWeight: 600, cursor: "pointer", outlineOffset: -3 }}>{tx("Удалить")}</button>
+        <button ref={cancelButton} type="button" onClick={cancelDelete} style={{ width: "100%", height: 52, border: "none", borderTop: `0.5px solid ${LINE}`, background: "none", color: "#0A84FF", fontFamily: "var(--font-text)", fontSize: "var(--text-body)", fontWeight: 600, cursor: "pointer", outlineOffset: -3 }}>{tx("Отмена")}</button>
+      </dialog>}
     </div>
   );
 }
