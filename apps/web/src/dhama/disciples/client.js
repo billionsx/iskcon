@@ -72,6 +72,16 @@
   });
 
   /* меню одно на весь сайт (../menu/) */
-  const tongue = (e) => { const a = e.target.closest("a"); try { localStorage.setItem("mds-lang", a.hreflang); } catch (x) { /* память закрыта */ } }, menu = wireMenu(body, { onLang: tongue }); wireFoot(body, { onLang: tongue });
+  const tongue = (e) => {
+    const a = e.target.closest("a"); if(!a)return;
+    try { localStorage.setItem("mds-lang", a.hreflang); } catch (x) { /* память закрыта */ }
+    // Only another language of this same catalogue inherits its filter and year/place.
+    const u=new URL(a.href,location.href);
+    if(u.origin===location.origin && /^\/(?:(?:ru|hi|bn)\/)?disciples\/?$/.test(u.pathname)){
+      const n=stageAt(); if(n)u.searchParams.set("step",String(n));else u.searchParams.delete("step");
+      const h=location.hash; if(/^#(?:m?19\d{2}(?:-\d{2})?|undated|p-?\d+)$/.test(h))u.hash=h;
+      a.href=u.href;
+    }
+  }, menu = wireMenu(body, { onLang: tongue }); wireFoot(body, { onLang: tongue });
   const spots = ["years", "words"], past = (id) => document.getElementById(id).getBoundingClientRect().top < innerHeight * .5; addEventListener("scroll", () => menu.place(spots.filter(past).length - 1), { passive: true });
 })();
