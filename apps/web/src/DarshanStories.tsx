@@ -139,15 +139,15 @@ function staleDate(ymd: string): string {
 function Ring({ item, seen: seenRaw, onClick }: { item: DarshanItem; seen: boolean; onClick: () => void }) {
   const stale = staleDate(item.date);
   const seen = seenRaw || !!stale;
-  const [ok, setOk] = useState(true);
-  const cover = px(item.images[0], 220);
+  const [coverIndex, setCoverIndex] = useState(0);
+  const cover = px(item.images[coverIndex], 220);
   return (
     <button type="button" onClick={onClick} role="listitem" style={ringBtn}
       aria-label={`Даршан · ${shortTemple(item.templeSlug, item.templeName)}`}>
       <span style={{ width: 68, height: 68, borderRadius: "50%", padding: seen ? 1.5 : 2.5, background: seen ? HAIR : RING_GRAD, boxSizing: "border-box" }}>
         <span style={{ display: "block", width: "100%", height: "100%", borderRadius: "50%", padding: 2.5, background: "var(--color-bg)", boxSizing: "border-box" }}>
-          {ok && cover
-            ? <img src={cover} alt="" loading="lazy" onError={() => setOk(false)} style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%", display: "block" }} />
+          {cover
+            ? <img key={coverIndex} src={cover} alt="" loading="lazy" onError={() => setCoverIndex((v) => v === coverIndex ? v + 1 : v)} style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%", display: "block" }} />
             : <span style={{ display: "grid", placeItems: "center", width: "100%", height: "100%", borderRadius: "50%", background: FILL2, color: L3 }}><Lotus /></span>}
         </span>
       </span>
@@ -270,19 +270,49 @@ function DarshanStoryViewer({ items, start, onSeen, onClose }: {
   onSeen: (it: DarshanItem) => void;
   onClose: () => void;
 }) {
-  const [ti, setTi] = useState(start);   // индекс храма
-  const [ii, setII] = useState(0);       // индекс кадра внутри храма
+  const [at, setAt] = useState({ ti: start, ii: 0, token: 0 });
+  const { ti, ii, token } = at;          // храм, кадр и поколение перехода
   const [paused, setPaused] = useState(false);
   const [capOpen, setCapOpen] = useState(false);
   const [ready, setReady] = useState(false);   // текущий кадр загрузился? пока нет — прогресс не идёт
   const [stalled, setStalled] = useState(false); // видео буферизуется → прогресс на паузе, не перелистываем
+  const position = useRef(at);
+  const deadRef = useRef(new Set<string>());
+  const [dead, setDead] = useState<Set<string>>(() => new Set());
+  const [small, setSmall] = useState<Set<string>>(() => new Set());
+  const viewed = useRef(new Set<number>());
+  const move = useCallback((t: number, i: number) => {
+    const next = { ti: t, ii: i, token: position.current.token + 1 };
+    position.current = next;
+    setReady(false); setStalled(false); setCapOpen(false);
+    setAt(next);
+  }, []);
   const [muted, setMuted] = useState(() => !storySoundOn()); // звук видео (по умолчанию выкл, как в TG)
   const [rate, setRate] = useState(() => storyRate());        // скорость видео 1× / 1.5× / 2×
   const [toast, setToast] = useState<string | null>(null);    // мини-уведомление (избранное / ссылка)
 
   const item = items[ti];
   const imgs = item.images;
-  const total = imgs.length;
+  const frameKey = `${ti}:${ii}`;
+  const unavailable = dead.has(frameKey);
+  const full = px(imgs[ii], 2560), preview = px(imgs[ii], 220);
+  const src = small.has(frameKey) ? preview : full;
+  const current = () => position.current.token === token;
+  const loaded = () => { if (current() && !deadRef.current.has(frameKey)) { viewed.current.add(ti); setReady(true); } };
+  const failed = () => {
+    if (!current() || deadRef.current.has(frameKey)) return;
+    if (preview && src !== preview) {
+      setSmall((v) => new Set(v).add(frameKey)); return;
+    }
+    const next = new Set(deadRef.current).add(frameKey);
+    deadRef.current = next; setDead(next); setReady(false); setStalled(false);
+    const after = imgs.findIndex((_, i) => i > ii && !next.has(`${ti}:${i}`));
+    let before = ii - 1;
+    while (before >= 0 && next.has(`${ti}:${before}`)) before--;
+    if (after >= 0) move(ti, after);
+    else if (before >= 0) move(ti, before);
+    // Если не осталось ни одного кадра, сохраняем подпись и ручной выход.
+  };
   // покадровые данные: для канала @iskcone подпись/время/дату берём с текущего кадра-поста,
   // для храмов — общие по элементу.
   const fr = item.frames ? item.frames[ii] : null;
@@ -293,6 +323,7 @@ function DarshanStoryViewer({ items, start, onSeen, onClose }: {
     : item.date;
 
   const barRef = useRef<HTMLSpanElement | null>(null);
+  const barsRef = useRef<HTMLDivElement | null>(null);
   const accRef = useRef(0);
   const durRef = useRef(STORY_MS);          // длительность активного кадра (видео → его длина)
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -322,24 +353,43 @@ function DarshanStoryViewer({ items, start, onSeen, onClose }: {
   }, []);
 
   const goNext = useCallback(() => {
-    setCapOpen(false);
-    if (ii < total - 1) { setII(ii + 1); return; }
-    onSeen(item);                                   // храм досмотрен
-    if (ti < items.length - 1) { setTi(ti + 1); setII(0); return; }
-    onClose();                                      // конец всех историй
-  }, [ii, total, ti, items, item, onSeen, onClose]);
+    const at = position.current;
+    const it = items[at.ti];
+    const i = it.images.findIndex((_, j) => j > at.ii && !deadRef.current.has(`${at.ti}:${j}`));
+    if (i >= 0) { move(at.ti, i); return; }
+    if (viewed.current.has(at.ti)) onSeen(it);
+    if (at.ti < items.length - 1) {
+      const t = at.ti + 1;
+      const first = items[t].images.findIndex((_, j) => !deadRef.current.has(`${t}:${j}`));
+      move(t, Math.max(0, first)); return;
+    }
+    onClose();
+  }, [items, move, onSeen, onClose]);
 
   const goPrev = useCallback(() => {
+    const at = position.current;
+    let i = at.ii - 1;
+    while (i >= 0 && deadRef.current.has(`${at.ti}:${i}`)) i--;
+    if (i >= 0) { move(at.ti, i); return; }
+    if (at.ti > 0) {
+      const t = at.ti - 1;
+      let j = items[t].images.length - 1;
+      while (j >= 0 && deadRef.current.has(`${t}:${j}`)) j--;
+      move(t, Math.max(0, j)); return;
+    }
     setCapOpen(false);
-    if (ii > 0) { setII(ii - 1); return; }
-    if (ti > 0) { const pt = items[ti - 1]; setTi(ti - 1); setII(Math.max(0, pt.images.length - 1)); return; }
-    accRef.current = 0; if (barRef.current) barRef.current.style.width = "0%";  // рестарт первого кадра
-  }, [ii, ti, items]);
+    accRef.current = 0; if (barRef.current) barRef.current.style.width = "0%";
+  }, [items, move]);
 
   useEffect(() => { goNextRef.current = goNext; }, [goNext]);
 
   /* сброс прогресса при смене кадра/храма */
-  useEffect(() => { accRef.current = 0; durRef.current = STORY_MS; baseDurRef.current = STORY_MS; setReady(false); setStalled(false); if (barRef.current) barRef.current.style.width = "0%"; }, [ti, ii]);
+  useEffect(() => {
+    accRef.current = 0; durRef.current = STORY_MS; baseDurRef.current = STORY_MS;
+    barsRef.current?.querySelectorAll<HTMLElement>("[data-story-bar]").forEach((bar) => {
+      bar.style.width = Number(bar.dataset.storyBar) < ii ? "100%" : "0%";
+    });
+  }, [token, ii]);
 
   /* таймер кадра — двигаем ширину активного бара напрямую (без ререндера 60 fps).
      Прогресс НЕ стартует, пока фото не загрузилось — иначе кадр перелистывался
@@ -348,6 +398,7 @@ function DarshanStoryViewer({ items, start, onSeen, onClose }: {
     if (paused || !ready || stalled) return;
     let raf = 0; let last = performance.now();
     const tick = (now: number) => {
+      if (position.current.token !== token) return;
       const dt = now - last; last = now;
       accRef.current += dt;
       const frac = Math.min(1, accRef.current / durRef.current);
@@ -357,7 +408,7 @@ function DarshanStoryViewer({ items, start, onSeen, onClose }: {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [ti, ii, paused, ready, stalled]);
+  }, [token, paused, ready, stalled]);
 
   /* видео-кадр: проигрывание синхронно с паузой истории (тап-удержание ставит на паузу) */
   useEffect(() => {
@@ -411,7 +462,8 @@ function DarshanStoryViewer({ items, start, onSeen, onClose }: {
   };
 
   const longCap = !!curCap && (curCap.length > 140 || curCap.includes("\n"));
-  const nextSrc = ii < total - 1 ? imgs[ii + 1] : (ti < items.length - 1 ? items[ti + 1].images[0] : null);
+  const nextSrc = imgs.find((_, i) => i > ii && !dead.has(`${ti}:${i}`))
+    ?? items[ti + 1]?.images.find((_, i) => !dead.has(`${ti + 1}:${i}`)) ?? null;
 
   const chrome = (extra: CSSProperties = {}): CSSProperties => ({ opacity: paused ? 0 : 1, transition: "opacity .2s var(--ease-ios)", ...extra });
 
@@ -421,22 +473,24 @@ function DarshanStoryViewer({ items, start, onSeen, onClose }: {
       style={{ position: "fixed", inset: 0, zIndex: 95, background: "#000", overflow: "hidden", touchAction: "none", userSelect: "none", WebkitUserSelect: "none", animation: "storyIn .22s var(--ease-ios)" }}>
 
       {/* размытая подложка из того же кадра — заполняет поля по краям, без чёрных полос */}
-      <div aria-hidden style={{ position: "absolute", inset: 0, zIndex: 0, backgroundImage: `url("${px(imgs[ii], 96)}")`, backgroundSize: "cover", backgroundPosition: "center", filter: "blur(34px) brightness(0.5)", transform: "scale(1.18)" }} />
+      {!unavailable && <div aria-hidden style={{ position: "absolute", inset: 0, zIndex: 0, backgroundImage: `url("${px(imgs[ii], 96)}")`, backgroundSize: "cover", backgroundPosition: "center", filter: "blur(34px) brightness(0.5)", transform: "scale(1.18)" }} />}
       {/* Бокс img = строго экран (position:absolute; inset:0 → определённая высота, без грид-багов
           с процентами). Фит — object-fit: contain при любой ориентации: кадр целиком, поля
           закрывает размытая подложка. Мурти не обрезаем. */}
       <div className="dstory-stage" style={{ position: "absolute", inset: 0, zIndex: 1, overflow: "hidden" }}>
-        {fr?.video ? (
-          <video key={`${ti}:${ii}`} ref={videoRef} src={fr.video} poster={px(imgs[ii], 2560)}
+        {unavailable ? (
+          <p role="status" style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", margin: 0, padding: 24, textAlign: "center", color: "rgba(255,255,255,0.85)", fontFamily: FT, fontSize: "var(--text-body)" }}>Фото временно недоступны.</p>
+        ) : fr?.video ? (
+          <video key={token} ref={videoRef} src={fr.video} poster={px(imgs[ii], 2560)}
             autoPlay muted loop playsInline preload="auto"
-            onLoadedMetadata={(e) => { const d = e.currentTarget.duration; if (Number.isFinite(d) && d > 0) { baseDurRef.current = Math.min(Math.max(d * 1000, 2500), 60000); durRef.current = baseDurRef.current / rateRef.current; } }}
-            onLoadedData={() => setReady(true)} onCanPlay={() => { setReady(true); setStalled(false); }}
-            onPlaying={() => { setReady(true); setStalled(false); }} onWaiting={() => setStalled(true)} onStalled={() => setStalled(true)}
+            onLoadedMetadata={(e) => { if (!current()) return; const d = e.currentTarget.duration; if (Number.isFinite(d) && d > 0) { baseDurRef.current = Math.min(Math.max(d * 1000, 2500), 60000); durRef.current = baseDurRef.current / rateRef.current; } }}
+            onLoadedData={loaded} onCanPlay={() => { if (current()) { loaded(); setStalled(false); } }}
+            onPlaying={() => { if (current()) { loaded(); setStalled(false); } }} onWaiting={() => { if (current()) setStalled(true); }} onStalled={() => { if (current()) setStalled(true); }}
             style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain", objectPosition: "center", opacity: ready ? 1 : 0, transition: "opacity .25s var(--ease-ios)" }} />
         ) : (
-          <img key={`${ti}:${ii}`} src={px(imgs[ii], 2560)} alt="Даршан"
-            ref={(el) => { if (el && el.complete && el.naturalWidth > 0) setReady(true); }}
-            onLoad={() => setReady(true)}
+          <img key={token + ":" + frameKey + ":" + src} src={src} alt="Даршан"
+            ref={(el) => { if (el && el.complete && el.naturalWidth > 0) loaded(); }}
+            onLoad={loaded} onError={failed}
             style={{
               position: "absolute", inset: 0, width: "100%", height: "100%",
               imageOrientation: "from-image",
@@ -445,7 +499,7 @@ function DarshanStoryViewer({ items, start, onSeen, onClose }: {
               opacity: ready ? 1 : 0, transition: "opacity .25s var(--ease-ios)",
             }} />
         )}
-        {(!ready || stalled) && (
+        {!unavailable && (!ready || stalled) && (
           <span aria-hidden style={{ position: "absolute", top: "50%", left: "50%", width: 34, height: 34, marginTop: -17, marginLeft: -17, borderRadius: "50%", border: "2.5px solid rgba(255,255,255,0.28)", borderTopColor: "#fff", animation: "darSpin .8s linear infinite", zIndex: 2 }} />
         )}
       </div>
@@ -455,10 +509,10 @@ function DarshanStoryViewer({ items, start, onSeen, onClose }: {
       <div aria-hidden style={{ position: "absolute", top: 0, left: 0, right: 0, height: 150, background: "linear-gradient(rgba(0,0,0,0.55), transparent)", zIndex: 2, pointerEvents: "none", ...chrome() }} />
 
       {/* прогресс-бары */}
-      <div style={chrome({ position: "absolute", top: "max(10px, env(safe-area-inset-top,0px))", left: 10, right: 10, display: "flex", gap: 4, zIndex: 4 })}>
-        {imgs.map((_, i) => (
+      <div ref={barsRef} style={chrome({ position: "absolute", top: "max(10px, env(safe-area-inset-top,0px))", left: 10, right: 10, display: "flex", gap: 4, zIndex: 4 })}>
+        {imgs.map((_, i) => !dead.has(`${ti}:${i}`) && (
           <span key={i} style={{ flex: 1, height: 2.5, borderRadius: 2, background: "rgba(255,255,255,0.32)", overflow: "hidden" }}>
-            <span ref={i === ii ? barRef : null} style={{ display: "block", height: "100%", borderRadius: 2, background: "#fff", width: i < ii ? "100%" : "0%" }} />
+            <span data-story-bar={i} ref={i === ii ? barRef : null} style={{ display: "block", height: "100%", borderRadius: 2, background: "#fff", width: i < ii ? "100%" : "0%" }} />
           </span>
         ))}
       </div>
