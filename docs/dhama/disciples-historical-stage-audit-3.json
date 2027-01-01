@@ -1,0 +1,74 @@
+{
+  "schema": "editorial-review-only-v1",
+  "status": "Targeted search, not exhaustive proof of absence; no date or data changes.",
+  "registryBlob": "1ebec90f8260021a9dfde990426c91675be571e1",
+  "rows": [
+    {
+      "id": "sp-b1498e1d717b7d15e707ab5e",
+      "stage": "s1",
+      "assessment": "Teacher letter 26 Aug 1971 explicitly confirms recently received first initiation and refuses immediate second. No exact ceremony date/place; Salt Lake City correspondence not Los Angeles ceremony.",
+      "urls": [
+        "https://vedabase.io/en/library/letters/letter-to-karandhara-31/"
+      ]
+    },
+    {
+      "id": "sp-142d772ecad309488e0200eb",
+      "stage": "s1",
+      "assessment": "No named match in two Detroit initiation transcripts; other same-name row excluded; do not infer from city/month.",
+      "urls": [
+        "https://vedabase.io/en/library/transcripts/710717in-detroit/",
+        "https://vedabase.io/en/library/transcripts/710718in-detroit/"
+      ]
+    },
+    {
+      "id": "sp-26b0f0e02534ae0f4731078c",
+      "stage": "s1",
+      "assessment": "No named match in Bombay ceremony transcript in month; existing third-stage evidence already reviewed.",
+      "urls": [
+        "https://vedabase.io/en/library/transcripts/710329bg-bombay/"
+      ]
+    },
+    {
+      "id": "sp-dab04d7945e69c5972a18e52",
+      "stage": "s1",
+      "assessment": "First initiation not established by reviewed published result; two same-name records, no source proposal.",
+      "urls": []
+    },
+    {
+      "id": "sp-9d8475ab6f50676820907046",
+      "stage": "s1",
+      "assessment": "First initiation not established; same-name candidates and non-disciple correspondents not assigned.",
+      "urls": []
+    },
+    {
+      "id": "sp-7c02b13d6252f0c45d753e42",
+      "stage": "s1",
+      "assessment": "Reviewed later letters, no first ceremony proof; no source proposal.",
+      "urls": []
+    },
+    {
+      "id": "sp-786f09c81d3ad181c62675ca",
+      "stage": "s1",
+      "assessment": "Reviewed later letters, no first ceremony proof; no source proposal.",
+      "urls": []
+    },
+    {
+      "id": "sp-4ce219adfcd7db7fb37c96c4",
+      "stage": "s1",
+      "assessment": "Title also generic term for renunciate; no first ceremony proof, no source proposal.",
+      "urls": []
+    },
+    {
+      "id": "sp-1d2577d22abfadda2de4b39e",
+      "stage": "s1",
+      "assessment": "Later references to public service are not first ceremony proof; no source proposal.",
+      "urls": []
+    },
+    {
+      "id": "sp-410eca834bbf1c3d00fcafa5",
+      "stage": "s1",
+      "assessment": "Later letters are not first ceremony proof; no source proposal.",
+      "urls": []
+    }
+  ]
+}
