@@ -1,0 +1,22 @@
+  окно place-puri: 337…843 из 1180
+
+══ /ru/gaurakishora-das-babaji 820 · экранов 19.6 · находок 0 · 34 с
+  окно place-puri: 337…843 из 1180
+
+══ /gaurakishora-das-babaji 820 · экранов 19.4 · находок 0 · 29 с
+
+══ /ru/jagannatha-das-babaji 820 · экранов 13.2 · находок 1 · 19 с
+  снимок мягкий: 1
+    /media/persona/jagannatha-dasa-babaji/portrait-601.webp ×1 | jd-face > IMG 0.72
+
+══ /jagannatha-das-babaji 820 · экранов 13.1 · находок 1 · 19 с
+  снимок мягкий: 1
+    /media/persona/jagannatha-dasa-babaji/portrait-601.webp ×1 | jd-face > IMG 0.72
+  окно place-puri: 337…843 из 1180
+
+══ /ru/praudha-maya 820 · экранов 28.5 · находок 0 · 47 с
+  помеха: картинок без снимка 2 (/media/persona/praudha-maya/devi-front-640.webp грузится, /media/persona/praudha-maya/madana-gopala-640.webp грузится); с сайта не пришло 0 ()
+  окно place-puri: 337…843 из 1180
+
+══ /praudha-maya 820 · экранов 28.4 · находок 0 · 46 с
+  помеха: картинок без снимка 2 (/media/persona/praudha-maya/devi-front-640.webp грузится, /media/persona/praudha-maya/madana-gopala-640.webp грузится); с сайта не пришло 0 ()
