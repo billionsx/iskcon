@@ -26,7 +26,7 @@ export const DHAMA_PARTS: readonly DhamaPart[] = [
   { id: "home", slug: "goloka", label: "Голока", name: ["Goloka", "Голока"], title: ["Where it leads", "Куда это ведёт"], image: "/media/site/9f5feb0637d2f6c112c6.png",
     say: ["The soul’s journey home, to Goloka: Vṛndāvana and Māyāpur.", "Путь души домой, на Голоку: Вриндаван и Маяпур."] },
   { id: "everyone", slug: "everyone", label: "Сампрадаи", name: ["Sampradāyas", "Сампрадаи"], title: ["To whom we speak", "К кому мы обращаемся"], image: "/media/site/9f5feb0637d2f6c112c6.png",
-    say: ["This road is open to all: to every maṭha, every parivāra and every sampradāya.", "Эта дорога открыта всем: каждому матху, каждой париваре и каждой сампрадае."] },
+    say: ["This road is open to all: to every maṭha, every parivāra and every sampradāya.", "Эта дорога открыта всем: каждому матху, каждому паривару и каждой сампрадае."] },
 ];
 export const DHAMA_NAME = "Mahābhāva Dhāma";
 
