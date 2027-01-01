@@ -1521,6 +1521,82 @@ function useReadProgress(o: {
   }, [work, enabled, idx, total, weight, totalWeight, floor, minDwell, countScroll, savePos]);
 }
 
+// При повороте сохраняем строку открытой главы, а не прежний scrollTop:
+// ширина меняет переносы строк, и прежняя координата уже указывает на другой стих.
+// В хранилище этот якорь не пишем; смена главы отменяет наблюдение.
+function useChapterWidthAnchor(scrollRef: { current: HTMLDivElement | null }, chapterId: string, data: readonly unknown[] | null, selector: string, proportional = false): void {
+  useLayoutEffect(() => {
+    const sc = scrollRef.current;
+    if (!sc || !data?.length || typeof ResizeObserver === "undefined") return;
+    // Список строк неизменен до смены данных главы (тогда effect переподключается).
+    const rows = Array.from(sc.querySelectorAll<HTMLElement>(selector));
+    if (!rows.length) return;
+    let width = sc.clientWidth, pending = 0;
+    let anchor: { row: HTMLElement; top: number; inside: number | null } | null = null;
+    const remember = () => {
+      if (sc.scrollTop <= 0) { anchor = null; return; }
+      const bounds = sc.getBoundingClientRect(), line = bounds.top + 16;
+      // Строки обычного вертикального списка: ищем по нижнему краю за logN чтений геометрии.
+      let lo = 0, hi = rows.length;
+      while (lo < hi) {
+        const mid = (lo + hi) >>> 1;
+        if (rows[mid].getBoundingClientRect().bottom <= line) lo = mid + 1;
+        else hi = mid;
+      }
+      const row = rows[lo], rect = row?.getBoundingClientRect();
+      const top = rect ? rect.top - bounds.top : 0;
+      anchor = row && rect && rect.top < bounds.bottom ? {
+        row, top,
+        // Внутри особенно длинного абзаца сохраняем долю его высоты, а не число старых строк.
+        inside: proportional && top < 0 && rect.height > 0 ? -top / rect.height : null,
+      } : null;
+    };
+    const restore = () => {
+      const next = sc.clientWidth;
+      if (next <= 0 || next === width) return;
+      width = next;
+      if (pending || !anchor) return;
+      pending = requestAnimationFrame(() => {
+        pending = 0;
+        const a = anchor;
+        if (a) {
+          const row = a.row;
+          if (row.isConnected && sc.contains(row)) {
+            const r = row.getBoundingClientRect();
+            const offset = Math.max(a.inside === null ? a.top : -a.inside * r.height, 1 - r.height);
+            sc.scrollTop += r.top - sc.getBoundingClientRect().top - offset;
+          }
+        }
+        remember();
+      });
+    };
+    const scroll = () => {
+      if (sc.clientWidth !== width) restore();
+      else if (!pending) remember();
+    };
+    // Настоящее действие читателя важнее ожидающего восстановления.
+    const intent = () => { if (pending) { cancelAnimationFrame(pending); pending = 0; remember(); } };
+    remember();
+    const observer = new ResizeObserver(restore);
+    observer.observe(sc);
+    sc.addEventListener("scroll", scroll, { passive: true });
+    sc.addEventListener("wheel", intent, { passive: true });
+    sc.addEventListener("touchstart", intent, { passive: true });
+    sc.addEventListener("pointerdown", intent, { passive: true });
+    sc.addEventListener("keydown", intent);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(pending);
+      sc.removeEventListener("scroll", scroll);
+      sc.removeEventListener("wheel", intent);
+      sc.removeEventListener("touchstart", intent);
+      sc.removeEventListener("pointerdown", intent);
+      sc.removeEventListener("keydown", intent);
+    };
+  }, [scrollRef, chapterId, data, selector, proportional]);
+}
+
+
 /* ───────── Глава ───────── */
 /* ───────── Глава ───────── */
 function ChapterPage({ chapter, chapters, hierOrder, hierWeights, divisionInfo, bookTitle, work = "bg", hierarchical = false, onOpenVerse, onBack, onMenuAction, onQr, flash, scrollToVerse, onConsumeScroll, prevChapter, nextChapter, onOpenChapter, onToContents }: { chapter: ChapterRow; chapters?: ChapterRow[] | null; hierOrder?: string[] | null; hierWeights?: number[] | null; divisionInfo?: { num: string; title: string; slug: string } | null; bookTitle: string; work?: string; hierarchical?: boolean; onOpenVerse: (ref: string) => void; onBack: () => void; onMenuAction: (id: string) => void; onQr: (url: string, data: QrData) => void; flash: (m: string) => void; scrollToVerse?: string | null; onConsumeScroll?: () => void; prevChapter?: ChapterRow | null; nextChapter?: ChapterRow | null; onOpenChapter?: (ch: ChapterRow) => void; onToContents?: (chId: string) => void }) {
@@ -1649,73 +1725,7 @@ function ChapterPage({ chapter, chapters, hierOrder, hierWeights, divisionInfo, 
     return () => { cancelAnimationFrame(r1); cancelAnimationFrame(r2); };
   }, [verses, chRef]);
 
-  // При повороте сохраняем строку открытой главы, а не прежний scrollTop:
-  // ширина меняет переносы строк, и прежняя координата уже указывает на другой стих.
-  // В хранилище этот якорь не пишем; смена главы отменяет наблюдение.
-  useLayoutEffect(() => {
-    const sc = scrollElRef.current;
-    if (!sc || !verses?.length || typeof ResizeObserver === "undefined") return;
-    // Список строк неизменен до смены verses (тогда effect переподключается).
-    const rows = Array.from(sc.querySelectorAll<HTMLElement>("[data-vref]"));
-    const byRef = new Map(rows.map((row) => [row.dataset.vref, row]));
-    let width = sc.clientWidth, pending = 0;
-    let anchor: { ref: string; top: number } | null = null;
-    const remember = () => {
-      if (sc.scrollTop <= 0) { anchor = null; return; }
-      const bounds = sc.getBoundingClientRect(), line = bounds.top + 16;
-      // Строки обычного вертикального списка: ищем по нижнему краю за logN чтений геометрии.
-      let lo = 0, hi = rows.length;
-      while (lo < hi) {
-        const mid = (lo + hi) >>> 1;
-        if (rows[mid].getBoundingClientRect().bottom <= line) lo = mid + 1;
-        else hi = mid;
-      }
-      const row = rows[lo], top = row?.getBoundingClientRect().top;
-      anchor = row?.dataset.vref && top !== undefined && top < bounds.bottom ? { ref: row.dataset.vref, top: top - bounds.top } : null;
-    };
-    const restore = () => {
-      const next = sc.clientWidth;
-      if (next <= 0 || next === width) return;
-      width = next;
-      if (pending || !anchor) return;
-      pending = requestAnimationFrame(() => {
-        pending = 0;
-        const a = anchor;
-        if (a) {
-          const row = byRef.get(a.ref);
-          if (row) {
-            const r = row.getBoundingClientRect();
-            const offset = Math.max(a.top, 1 - r.height);
-            sc.scrollTop += r.top - sc.getBoundingClientRect().top - offset;
-          }
-        }
-        remember();
-      });
-    };
-    const scroll = () => {
-      if (sc.clientWidth !== width) restore();
-      else if (!pending) remember();
-    };
-    // Настоящее действие читателя важнее ожидающего восстановления.
-    const intent = () => { if (pending) { cancelAnimationFrame(pending); pending = 0; remember(); } };
-    remember();
-    const observer = new ResizeObserver(restore);
-    observer.observe(sc);
-    sc.addEventListener("scroll", scroll, { passive: true });
-    sc.addEventListener("wheel", intent, { passive: true });
-    sc.addEventListener("touchstart", intent, { passive: true });
-    sc.addEventListener("pointerdown", intent, { passive: true });
-    sc.addEventListener("keydown", intent);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(pending);
-      sc.removeEventListener("scroll", scroll);
-      sc.removeEventListener("wheel", intent);
-      sc.removeEventListener("touchstart", intent);
-      sc.removeEventListener("pointerdown", intent);
-      sc.removeEventListener("keydown", intent);
-    };
-  }, [chapter.id, verses]);
+  useChapterWidthAnchor(scrollElRef, chapter.id, verses, "[data-vref]");
 
   // «К главе» из стиха → проскроллить к этому стиху в списке главы и коротко подсветить.
   // Работает во всех книгах со стихами (компонент один). Контейнер главы уже
@@ -2255,13 +2265,13 @@ function splitEnumerated(text: string): { intro: string; items: string[]; outro:
 }
 
 /** Прозовый абзац: обычный текст или, если внутри нумерованный перечень, — список с висячим отступом. */
-function ProseBlock({ text, fontSize, lineHeight, color, top }: { text: string; fontSize: number; lineHeight: number; color: string; top: number }) {
+function ProseBlock({ text, fontSize, lineHeight, color, top, anchor }: { text: string; fontSize: number; lineHeight: number; color: string; top: number; anchor?: number }) {
   const en = text ? splitEnumerated(text) : null;
   if (!en) {
-    return <p style={{ margin: 0, marginTop: top, fontSize, lineHeight, color, letterSpacing: "-0.003em" }}>{renderTerms(text)}</p>;
+    return <p data-prose-row={anchor} style={{ margin: 0, marginTop: top, fontSize, lineHeight, color, letterSpacing: "-0.003em" }}>{renderTerms(text)}</p>;
   }
   return (
-    <div style={{ marginTop: top }}>
+    <div data-prose-row={anchor} style={{ marginTop: top }}>
       {en.intro && <p style={{ margin: 0, fontSize, lineHeight, color, letterSpacing: "-0.003em" }}>{renderTerms(en.intro)}</p>}
       <ol style={{ listStyle: "none", margin: en.intro ? "14px 0 0" : 0, padding: 0 }}>
         {en.items.map((it, k) => (
@@ -2360,6 +2370,8 @@ function ProseChapterPage({ chapter, chapters, bookTitle, work = "brs", onBack, 
     return () => { cancelAnimationFrame(r1); cancelAnimationFrame(r2); };
   }, [paras, chapter.id]);
 
+  useChapterWidthAnchor(scrollRef, chapter.id, paras ? blocks ?? paras : null, blocks ? ".rd-blocks > [data-b]" : "[data-prose-row]", true);
+
   const idx = chapters ? chapters.findIndex((c) => c.id === chapter.id) : -1;
   const prev = chapters && idx > 0 ? chapters[idx - 1] : null;
   const next = chapters && idx >= 0 && idx < chapters.length - 1 ? chapters[idx + 1] : null;
@@ -2404,7 +2416,7 @@ function ProseChapterPage({ chapter, chapters, bookTitle, work = "brs", onBack, 
           {paras && paras.length > 0 && (
             <div style={{ marginTop: 4 }}>
               {blocks ? <div style={{ color: INK }}><Blocks list={blocks} /></div> : paras.map((p, i) => (
-                <ProseBlock key={p.ref || i} text={p.translation ?? ""} fontSize={17.5} lineHeight={1.72} color={INK} top={i === 0 ? 0 : 18} />
+                <ProseBlock key={`${p.ref || ""}:${i}`} anchor={i} text={p.translation ?? ""} fontSize={17.5} lineHeight={1.72} color={INK} top={i === 0 ? 0 : 18} />
               ))}
             </div>
           )}
