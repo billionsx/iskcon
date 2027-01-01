@@ -104,6 +104,8 @@ jobs:
         run: node tools/dhama/site_links.cjs
       - name: Стандарт apple.com для iPhone, iPad и MacBook — ни одного размера вне таблицы (слово владельца 28.12.2026)
         run: python3 tools/dhama/standard-lint.py
+      - name: Шкала отступов лендингов личностей — ни одного своего числа в блоке (слово владельца 01.01.2027)
+        run: python3 tools/dhama/space-lint.py
       - name: Гейт чужого голоса (ЗКН-Д013)
         run: python3 tools/voice-lint.py
       - name: Гейт переменных оформления (нет var(--…) без объявления)
