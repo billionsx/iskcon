@@ -28,7 +28,24 @@ permissions:
   actions: write
 
 jobs:
+  # Свод законов останавливает выкладку (1 января 2027). До этого laws-lint шёл отдельной проверкой:
+  # она была красной с 31 декабря, а сайт выкладывался. Здесь те её шаги, что судят код и не читают базу.
+  laws:
+    name: Свод законов, код
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Установка зависимостей (нужны типы React для tsc)
+        run: npm install --no-audit --no-fund
+      - name: Гейт маркеров конфликта (ЗКН-Р016)
+        run: python3 tools/conflict-lint.py
+      - name: Линтер законов, код
+        run: python3 tools/laws-lint.py
+      - name: Мост токен ← стандарт (ЗКН-Д028)
+        run: python3 tools/ios26-tokens.py
+
   deploy:
+    needs: laws
     # Образ закреплён. 24.12.2026 ubuntu-latest переехал на 26.04: Playwright не ставит
     # туда Chromium (PDF книг не собрались вовсе), а установка шрифтов висела 21 минуту.
     # Поднимать версию только вместе с проверкой шага пре-генерации PDF.
