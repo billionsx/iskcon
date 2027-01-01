@@ -1,0 +1,19 @@
+source_url	tilda_page_id	source_language	category	catalog_key	catalog_key_status	review_dependency	historical_source_record_count	historical_original_media_pointer_count	historical_pagewide_image_refs	historical_pagewide_video_refs	existing_candidate_url	approved_target_url	parity_verified	redirect_ready	current_story_blocks	current_source_keys	current_unique_citations_resolved
+https://iskcone.com/ru/svarupa-damodara-goswami	10726619	ru	person	svarupa-damodara	confirmed-entity	historical-dossier-matches-registry-svarupa-damodara; roster-alias-review-required	29	4	21	0			false	false			
+https://iskcone.com/ru/ramananda-rai	10738405	ru	person	ramananda-raya	confirmed-entity	existing-explicit-alias-candidate-only; old-source-parity-unverified	17	3	19	0	https://mahabhava.com/ru/ramananda-ray		false	false	17	283	81
+https://iskcone.com/ru/madhavendra-puri	10811748	ru	person	madhavendra-puri	confirmed-entity	source-body-unavailable			19	0			false	false			
+https://iskcone.com/ru/prabodhananda-saraswati-thakur	10757147	ru	person	prabodhananda-saraswati-thakur	confirmed-entity	distinct-from-similar-catalog-key; source-body-unavailable			27	3			false	false			
+https://iskcone.com/ru/jahnava-thakurani	10757204	ru	person	jahnavi-devi	confirmed-entity	source-body-unavailable			39	0			false	false			
+https://iskcone.com/ru/yamuna-devi-dasi	18708239	ru	person	yamuna-devi	local-key-not-canonical	old-page-matches-local-yamuna-devi-not-yamuna; canonical-registry-review-required			217	3			false	false			
+https://iskcone.com/ru/raghunath-das-goswami	22264235	ru	person	raghunatha-das-goswami	confirmed-entity	distinct-from-other-goswami-key; source-parity-unverified	36	7	27	0			false	false			
+https://iskcone.com/ru/narahari-sarakara-thakur	95491836	ru	person	narahari-sarakara-thakur	confirmed-entity	distinct-from-similar-catalog-key; source-body-unavailable			15	0			false	false			
+https://iskcone.com/ru/baladeva-vidiabhushana	95540056	ru	person	baladeva-vidyabhushana	confirmed-entity	source-body-unavailable			15	0			false	false			
+https://iskcone.com/ru/bhugarbha-goswami	96053176	ru	person	bhugarbha-goswami	confirmed-entity	source-parity-unverified	7	1	15	0			false	false			
+https://iskcone.com/ru/krishna	48956255	ru	deity-avatar	krishna	confirmed-entity	distinct-RU-EN-source; translation-parity-unverified			59	0			false	false			
+https://iskcone.com/ru/radharani	48956281	ru	deity-avatar	radharani	confirmed-entity	distinct-RU-EN-source; translation-parity-unverified			53	0			false	false			
+https://iskcone.com/krishna	48959741	en	deity-avatar	krishna	confirmed-entity	distinct-RU-EN-source; translation-parity-unverified			58	0			false	false			
+https://iskcone.com/radharani	48959837	en	deity-avatar	radharani	confirmed-entity	distinct-RU-EN-source; translation-parity-unverified			52	0			false	false			
+https://iskcone.com/ru/narasimha	49346973	ru	deity-avatar	nrisimha	confirmed-entity	catalog-alias-only; source-parity-unverified			49	0			false	false			
+https://iskcone.com/ru/matsia	49945249	ru	deity-avatar	matsya	confirmed-entity	orthography-match-only; source-parity-unverified			27	0			false	false			
+https://iskcone.com/ru/kurma	63157251	ru	deity-avatar	kurma	confirmed-entity	deity-key-only; source-parity-unverified			21	0			false	false			
+https://iskcone.com/ru/varaha	63234167	ru	deity-avatar	varaha	confirmed-entity	deity-key-only; source-parity-unverified			25	0			false	false			
