@@ -2360,7 +2360,7 @@ function ProseChapterPage({ Heading = "h1", splitReader = false, chapter, chapte
           {paras && paras.length === 0 && <div style={{ textAlign: "center", color: INK2, padding: "40px 0", fontSize: "var(--text-subhead)" }}>{tx("Текст этого раздела готовится.")}</div>}
 
           {paras && paras.length > 0 && (
-            <div style={{ marginTop: 4 }}>
+            <div className={LIB ? "rd-prose" : undefined} style={{ marginTop: 4 }}>
               {blocks ? <div style={{ color: INK }}><Blocks list={blocks} /></div> : paras.map((p, i) => (
                 <ProseBlock key={p.ref || i} text={p.translation ?? ""} fontSize={17.5} lineHeight={1.72} color={INK} top={i === 0 ? 0 : 18} />
               ))}

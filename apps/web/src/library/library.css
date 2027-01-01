@@ -66,6 +66,10 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 .lib-hit mark, .rd-found { background: color-mix(in srgb, var(--color-gold) 30%, transparent); color: inherit; border-radius: 4px; }
 .lib-hit-more { color: var(--color-gold-deep); }
 :root[data-theme='dark'] .lib-hit-more { color: var(--color-gold-400); }
+.lib-hit.lib-suggestion { min-height: 44px; color: var(--accent); font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
+@media screen and (max-width: 734px) {
+  .rd-prose .rd-blocks, .rd-prose > p, .rd-prose > div:not(.rd-blocks) > p, .rd-prose > div:not(.rd-blocks) > ol > li > span { font-size: var(--t-body) !important; line-height: var(--l-body) !important; letter-spacing: var(--k-body) !important; }
+}
 .lib-none { color: var(--color-label-2); text-align: center; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
 
 /* «О книге» и «Автор» */
