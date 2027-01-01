@@ -1,0 +1,20 @@
+
+══ /ru/prabhupada-books/bhagavad-gita/2/13 1440 · экранов 3.9 · находок 2 · 16 с
+  буквы вне таблицы: 2
+     > SPAN 11/0 0 ×1 | ближайший ios caption2: Глава 2
+     > A 11/0 0 ×1 | ближайший ios caption2: Бхагавад-гита как она есть
+
+══ /prabhupada-books/caitanya-caritamrta/adi/1/1 1440 · экранов 3.9 · находок 2 · 15 с
+  буквы вне таблицы: 2
+     > SPAN 11/0 0 ×2 | ближайший ios caption2: Chapter 1
+     > A 11/0 0 ×1 | ближайший ios caption2: Śrī Caitanya-caritāmṛta
+
+══ /ru/prabhupada-books/bhagavad-gita/2 1440 · экранов 3.9 · находок 2 · 15 с
+  буквы вне таблицы: 2
+     > SPAN 11/0 0 ×1 | ближайший ios caption2: Глава 2
+     > A 11/0 0 ×1 | ближайший ios caption2: Бхагавад-гита как она есть
+
+══ /prabhupada-books/bhagavad-gita/2 1440 · экранов 3.9 · находок 2 · 15 с
+  буквы вне таблицы: 2
+     > SPAN 11/0 0 ×1 | ближайший ios caption2: Chapter 2
+     > A 11/0 0 ×1 | ближайший ios caption2: Bhagavad-gītā As It Is
