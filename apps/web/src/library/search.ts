@@ -41,15 +41,38 @@ export async function find(work: string, q: string[]): Promise<Hit[]> {
 }
 
 const strip = (h: string) => h.replace(/<br\s*\/?>/g, " ").replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+const TOKEN = /[\p{L}\p{N}\p{M}]+|[^\p{L}\p{N}\p{M}]+/gu;
+const WORD_TOKEN = /[\p{L}\p{N}\p{M}]/u;
+const matches = (t: string, q: string[]): boolean => { const p = plain(t); return q.some((w) => p === w || (w.length > 2 && p.startsWith(w))); };
 /** Слова запроса в строке: куски с пометкой «совпало». Сравнение идёт по словам, поэтому диакритика не мешает. */
 export function marks(text: string, q: string[]): { t: string; on: boolean }[] {
-  return (text.match(/[\p{L}\p{N}\p{M}]+|[^\p{L}\p{N}\p{M}]+/gu) ?? []).map((t) => { const p = plain(t); return { t, on: q.some((w) => p === w || (w.length > 2 && p.startsWith(w))) }; });
+  return (text.match(TOKEN) ?? []).map((t) => ({ t, on: matches(t, q) }));
 }
-function cut(text: string, q: string[]): string | null {
-  const m = marks(text, q), i = m.findIndex((x) => x.on); if (i < 0) return null;
-  let a = i, n = 0; while (a > 0 && n < 70) n += m[--a].t.length;
-  let b = i; n = 0; while (b < m.length - 1 && n < 170) n += m[++b].t.length;
-  return (a ? "… " : "") + m.slice(a, b + 1).map((x) => x.t).join("").trim() + (b < m.length - 1 ? " …" : "");
+/** Длинный комментарий не раскладываем целиком на объекты слов: достаточно 70 позиций перед
+ * первым совпадением и 170 знаков за ним. Целые слова и знаки остаются как прежде. */
+export function cut(text: string, q: string[]): string | null {
+  const tokens = text.matchAll(TOKEN), prev = new Int32Array(70);
+  const skipNonwords = q.every((w) => /^[\p{L}\p{N}]+$/u.test(w));
+  let n = 0;
+  for (const m of tokens) {
+    const t = m[0], index = m.index!;
+    if ((skipNonwords && !WORD_TOKEN.test(t)) || !matches(t, q)) {
+      prev[n++ % 70] = index;
+      continue;
+    }
+    let start = index;
+    for (let j = 1; j <= Math.min(n, 70); j++) {
+      start = prev[(n - j) % 70];
+      if (index - start >= 70) break;
+    }
+    let end = index + t.length, after = 0;
+    for (const next of tokens) {
+      end += next[0].length; after += next[0].length;
+      if (after >= 170) break;
+    }
+    return (start ? "… " : "") + text.slice(start, end).trim() + (end < text.length ? " …" : "");
+  }
+  return null;
 }
 
 /** Отрывок вокруг найденного и адрес места внутри книги. */
