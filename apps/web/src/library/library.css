@@ -311,3 +311,12 @@ html:not(.lib-print) .lib [style*="Georgia"] { font-family: var(--font-scripture
 .lib-hidden-heading { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .lib-list-tools { display: flex; justify-content: flex-end; padding: 0 16px; }
 .lib-fav-filters [aria-selected="false"], .lib-fav-filters sup { color: var(--color-label-2) !important; }
+
+/* Полоса главы в том же слоте сайта, что и полоса стиха; полное имя — в тексте. */
+.lib-verse-bar .lib-chapter-title { flex: 1; min-width: 0; }
+.lib-verse-bar .lib-chapter-title button { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; width: 100%; min-width: 0; overflow: hidden; overflow-wrap: anywhere; text-align: start; color: inherit; font-family: inherit; font-weight: 600; font-size: var(--t-strip); line-height: var(--l-strip); letter-spacing: var(--k-strip); background: none; border: 0; padding: 0; cursor: pointer; }
+@media (max-width: 374px) {
+  .lib-verse-bar .lib-chapter-title button { font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
+}
+.lib .rd-chapter-book { display: flex; justify-content: center; color: var(--rd-ink2); font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
+.lib .rd-prose .rd-h { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); font-weight: 600; }
