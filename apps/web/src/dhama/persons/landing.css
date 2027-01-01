@@ -431,9 +431,9 @@
 .pl-bento .num .pl-eye, .pl-bento .num .pl-note, .pl-bento .num .pl-ref { grid-column: 2; }
 .pl-bento .num .pl-eye { color: var(--ink); text-wrap: balance; }
 .pl-bento .num .pl-ref { margin-top: 6px; padding-top: 0; }
-.pl-ref a { color: inherit; text-decoration: underline; text-decoration-color: var(--ink-3); text-underline-offset: 3px; }
+.pl-ref a { color: inherit; text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 3px; }
 .pl-ref a:hover { text-decoration-color: currentColor; }
-a.pl-nm { color: inherit; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+a.pl-nm { color: inherit; text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 3px; } /* В53: линия ссылки цветом текста, без золота */
 .pl-verses li:target { outline: 2px solid var(--gold); outline-offset: 8px; border-radius: 8px; }
 .pl-verses li { scroll-margin-top: 180px; }
 .pl-shelf { max-width: 860px; margin: 32px auto 0; text-align: left; }
