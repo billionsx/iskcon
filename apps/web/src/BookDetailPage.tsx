@@ -1729,8 +1729,12 @@ function ChapterPage({ darkLibrary = false, Heading = "h1", splitReader = false,
           <div className="rd-chapter-source" style={{ color: INK }}>
             {collapsed && <div>{renderTitle(chapter.title_ru)}</div>}
             <div style={{ color: INK2 }}>
-              <span>{chNo(chapter.number)}{divShort ? ` · ${divShort}` : ""} · </span>
-              <a href={bookPath(work)}>{bookTitle}</a>
+              <span>{chNo(chapter.number)}{divShort ? ` · ${divShort}` : ""}</span>
+              <a href={bookPath(work)} onClick={(e) => {
+                if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                pushUrl(e.currentTarget.pathname);
+              }}>{bookTitle}</a>
             </div>
           </div>
         ) : (
@@ -3304,7 +3308,7 @@ export function BookDetailPage({ book, onBack, onDonate, onOpenCart, about, auth
     <div className="bk" data-reader-layer={darkLibrary ? (readerRef ? "verse" : openChapter ? "chapter" : undefined) : undefined} style={{ position: "relative", minHeight: "100%", background: PAPER, paddingBottom: "calc(env(safe-area-inset-bottom,0px) + 32px)" }}>
       {/* scroll-aware top bar — persistent back; all actions live in the card below */}
       <header style={{ position: "sticky", top: 0, zIndex: 30, height: 52, display: "flex", alignItems: "center", gap: 4, padding: "0 14px", transition: "background .2s, border-color .2s", background: scrolled ? "var(--rd-bar, rgba(255,255,255,0.82))" : "transparent", backdropFilter: scrolled ? "blur(40px) saturate(180%)" : "none", WebkitBackdropFilter: scrolled ? "blur(40px) saturate(180%)" : "none", borderBottom: "0.5px solid transparent" }}>
-        <button type="button" aria-label={tx("Назад")} onClick={onBack} style={{ display: "grid", height: 38, width: 38, placeItems: "center", borderRadius: "50%", border: "none", background: "var(--rd-fill, rgba(0,0,0,0.05))", color: INK, cursor: "pointer", flexShrink: 0 }}><BackIcon size={22} /></button>
+        <button type="button" aria-label={tx("Назад")} onClick={LIB ? goBack : onBack} style={{ display: "grid", height: 38, width: 38, placeItems: "center", borderRadius: "50%", border: "none", background: "var(--rd-fill, rgba(0,0,0,0.05))", color: INK, cursor: "pointer", flexShrink: 0 }}><BackIcon size={22} /></button>
         {scrolled && <div style={{ flex: 1, minWidth: 0, fontSize: "var(--text-callout)", fontWeight: 700, letterSpacing: "-0.01em", color: INK, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{bookFullTitle(book)}</div>}
       </header>
 
