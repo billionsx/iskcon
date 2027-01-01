@@ -1,0 +1,39 @@
+  окно place-puri: 337…843 из 1180
+  окно ed-tlc: 287…893 из 1180
+
+══ /ru/ramananda-ray 820 · экранов 32.8 · находок 1 · 47 с
+  главных заголовков: 1
+    0 ×1 | Шрила Рамананда Рай. Махабхава Дхама
+  окно place-puri: 337…843 из 1180
+  окно ed-tlc: 287…893 из 1180
+
+══ /ramananda-ray 820 · экранов 32.2 · находок 1 · 43 с
+  главных заголовков: 1
+    0 ×1 | Śrīla Rāmānanda Rāya. Mahābhāva Dhāma
+  окно place-puri: 337…843 из 1180
+
+══ /ru/srila-prabhupada 820 · экранов 24.5 · находок 0 · 36 с
+  окно place-puri: 337…843 из 1180
+
+══ /srila-prabhupada 820 · экранов 23.8 · находок 0 · 34 с
+  окно place-puri: 337…843 из 1180
+
+══ /ru/bhaktisiddhanta 820 · экранов 30.7 · находок 0 · 39 с
+  окно place-puri: 337…843 из 1180
+
+══ /ru/bhaktivinoda 820 · экранов 42.0 · находок 2 · 52 с
+  слово разорвано по дефису: 1
+    b-bv-day > bv-sung ×1 | āloka- / praveśa
+  снимок мягкий, крупнее нет: 1
+    /media/persona/bhaktivinoda/family-1022.webp ×1 | bv-near > IMG 0.88
+  окно place-puri: 337…843 из 1180
+
+══ /ru/gaurakishora-das-babaji 820 · экранов 19.6 · находок 0 · 27 с
+
+══ /ru/jagannatha-das-babaji 820 · экранов 13.2 · находок 1 · 17 с
+  снимок мягкий: 1
+    /media/persona/jagannatha-dasa-babaji/portrait-601.webp ×1 | jd-face > IMG 0.72
+  окно place-puri: 337…843 из 1180
+
+══ /ru/praudha-maya 820 · экранов 28.5 · находок 0 · 41 с
+  помеха: картинок без снимка 2 (/media/persona/praudha-maya/devi-front-640.webp грузится, /media/persona/praudha-maya/madana-gopala-640.webp грузится); с сайта не пришло 0 ()
