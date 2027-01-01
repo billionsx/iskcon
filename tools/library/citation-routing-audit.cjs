@@ -11,6 +11,8 @@ const original=fs.readFileSync(file,"utf8");
 function replaceOnce(source,a,b){assert.equal(source.split(a).length,2,"unexpected source shape");return source.replace(a,b)}
 let proposed=original;
 const changes=[
+ ["export async function resolveCitation(","function matchesNumberedChapter(work: string, v: Verse): boolean {\n  const pattern = work === 'cc' ? /^(adi|madhya|antya)\\.\\d+\\.\\d+(?:-\\d+)?$/ : work === 'sb' ? /^\\d+\\.\\d+\\.\\d+(?:-\\d+)?$/ : work === 'bg' ? /^\\d+\\.\\d+(?:-\\d+)?$/ : null;\n  if (!pattern?.test(v.ref)) return true;\n  const chapter = v.ref.slice(0, v.ref.lastIndexOf('.'));\n  return v.division === work + '.' + chapter && String(v.division_number) === chapter.split('.').at(-1);\n}\n\nexport async function resolveCitation("],
+ ['  const path = versePath(work, { divisionId: v.division, number: v.division_number },','  if (!matchesNumberedChapter(work, v)) throw error("несогласованный раздел стиха");\n  const path = versePath(work, { divisionId: v.division, number: v.division_number },'],
  ['  const text = source.slice(start, end + (to?.length ?? 0));','  if ((from !== undefined && source.indexOf(from, start + 1) !== -1) || (to !== undefined && source.indexOf(to, end + 1) !== -1)) throw error("неоднозначные границы отрывка");\n  const text = source.slice(start, end + (to?.length ?? 0));'],
  ["  mark?: string;\n}","  mark?: string;\n  /** Known canonical merged verse, not a semantic interval. */\n  exactGroup?: boolean;\n}"],
  ["export async function resolveCitation(","function hasBody(blocks: [string,string][] | undefined): boolean {\n  return !!blocks?.some(([kind,body]) => ['p','i','v','c','e'].includes(kind) && !!plain(body).trim());\n}\n\nexport async function resolveCitation("],
@@ -21,7 +23,7 @@ const changes=[
  ['  const part = key.part;\n  const source =','  const part = key.part;\n  if (part === "purport" && v.blocks?.length && !hasBody(v.blocks)) throw error("нет тела комментария");\n  const source =']
 ];for(const [a,b] of changes)proposed=replaceOnce(proposed,a,b);
 function loadVariant(source){const m=new Module(file,module);m.filename=file;m.paths=Module._nodeModulePaths(path.dirname(file));m._compile(ts.transpileModule(source,{compilerOptions:opt}).outputText,file);return m.exports}
-const before=loadVariant(original),after=loadVariant(proposed);
+const before=loadVariant(original),after=loadVariant(proposed+"\nexport { matchesNumberedChapter as _auditChapter };\n");
 const {versePath}=repo("./apps/web/src/bookPath.ts"),{libSides}=repo("./apps/web/src/library/server.ts");
 const edition=libSides.find(s=>s.books.some(b=>b.id==="cc")).ready.en.cc,rev=edition.rev;
 const root="/prabhupada-books/caitanya-caritamrta",prefix="library/app/cc/en/"+rev+"/";
@@ -126,7 +128,34 @@ async function audit(){
    await assert.rejects(api.resolveCitation({...key,from,to,mark:"not present"},"en",async()=>repeated),/выделение не найдено/);markMismatchDenied++;
   }
  }
- console.log(JSON.stringify({partSeparated,baselineAmbiguous,candidateAmbiguousDenied,uniqueBoundaryOK,missingBoundaryDenied,markMismatchDenied,baseline,candidate,baselineHeadingAccepted,candidateHeadingDenied,extraCandidateBodyCases:4,baselineFallback:oldFallback.href,candidateStrictDenied:2,ordinaryRangePreserved:normal.href,invalidExactFlagNoIO:3,invalidRevBefore,invalidRevAfter,invalidRevIO,baselineUndefinedPathReads:undefinedPaths.length}));
+ // Correct ref alone cannot authenticate a conflicting division/number.
+ const crossed=[
+  ["cc","madhya.8.23","cc.madhya.7",7,"madhya/7/23"],
+  ["cc","adi.10.134","cc.madhya.10",10,"madhya/10/134"],
+  ["cc","madhya.8.51-52","cc.madhya.9",9,"madhya/9/51-52"],
+  ["bg","2.40","bg.2",3,"3/40"],
+  ["bg","2.40","bg.3",3,"3/40"]
+ ];
+ let crossedBefore=0,crossedAfterDenied=0,correctChapterControls=0;
+ for(const [work,ref,division,division_number,wrong] of crossed){
+  const v={ref,division,division_number,purport:"Neutral body"},k={work,ref,part:"purport"};
+  const r=await before.resolveCitation(k,"en",async()=>v);
+  assert.ok(r.href.endsWith("/"+wrong+"#purport"));crossedBefore++;
+  await assert.rejects(after.resolveCitation(k,"en",async()=>v),/несогласованный раздел/);crossedAfterDenied++;
+  const n=ref.split(".").slice(0,-1),correct={...v,division:work+"."+n.join("."),division_number:n.at(-1)};
+  assert.equal((await after.resolveCitation(k,"en",async()=>correct)).href,(work==="cc"?root:"/prabhupada-books/bhagavad-gita")+"/"+n.join("/")+"/"+ref.split(".").at(-1)+"#purport");
+  correctChapterControls++;
+ }
+ // SB is closed in the real ready manifest: pure shape guard checks, never pretend to open it.
+ assert.equal(await after.resolveCitation({work:"sb",ref:"1.2.17",part:"purport"},"ru",async()=>assert.fail("closed SB read")),null);
+ assert.equal(after._auditChapter("sb",{ref:"1.2.17",division:"sb.1.2",division_number:"2"}),true);
+ assert.equal(after._auditChapter("sb",{ref:"1.2.17",division:"sb.1.3",division_number:3}),false);
+ assert.equal(after._auditChapter("sb",{ref:"1.2.17",division:"sb.1.2",division_number:3}),false);
+ assert.equal(after._auditChapter("cc",{ref:"madhya.8.23",division:"cc.madhya.8",division_number:9}),false);
+ // Do not impose numeric chapter equality on unrelated single-ref/prose schemas.
+ assert.equal(after._auditChapter("noi",{ref:"4",division:"noi.1",division_number:1}),true);
+ assert.equal(after._auditChapter("iso",{ref:"invocation",division:"iso.invocation",division_number:"invocation"}),true);
+ console.log(JSON.stringify({crossedBefore,crossedAfterDenied,correctChapterControls,sbShapeControls:3,ccNumberControl:1,unrelatedShapeControls:2,partSeparated,baselineAmbiguous,candidateAmbiguousDenied,uniqueBoundaryOK,missingBoundaryDenied,markMismatchDenied,baseline,candidate,baselineHeadingAccepted,candidateHeadingDenied,extraCandidateBodyCases:4,baselineFallback:oldFallback.href,candidateStrictDenied:2,ordinaryRangePreserved:normal.href,invalidExactFlagNoIO:3,invalidRevBefore,invalidRevAfter,invalidRevIO,baselineUndefinedPathReads:undefinedPaths.length}));
 }
 if(process.argv.includes("--legacy")){
   const legacy=path.join(process.cwd(),"tools/library/citation-test.cjs");
