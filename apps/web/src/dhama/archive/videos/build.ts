@@ -6,6 +6,7 @@ import { at } from "../../langs";
 import { globalBar, localBar, nextBar, footBar, type Menu } from "../../menu/menu";
 import { VIDEOS } from "./address";
 import places from "./places.json";
+import { videoYears } from "./year.js";
 const fields = "title|speaker|about|date|date_to|precision|place|language|kind|topic|duration|moments|author|owner|owner_evidence|url|other_urls|quality|color|sound|license|open_for_public|notes".split("|");
 const kinds: Record<string,[string,string]> = {lecture:["Lecture","Лекция"],compilation:["Compilation","Сборник"],other:["Other","Другое"],raw:["Archive footage","Архивная съёмка"],documentary:["Documentary","Документальный фильм"],festival:["Festival","Фестиваль"],conversation:["Conversation","Беседа"],arrival:["Arrival","Прибытие"],walk:["Walk","Прогулка"],kirtan:["Kirtan","Киртан"],tv:["Television","Телевидение"],installation:["Installation","Установление Божеств"]};
 const words={
@@ -36,7 +37,7 @@ function render(l:L,rows:Row[],css:string,js:string){
  const date=(x:Row)=>x.date+(x.dateTo?" – "+x.dateTo:"");
  const card=(x:Row)=>`<li><a class="va-record" href="#record-${x.id}" data-record="${x.id}"><span class="t-card va-muted">${esc(kinds[x.kind][lang])} · ${esc(date(x)||u.unknown)}</span><h2 class="t-sub">${esc(x.title)}</h2><span class="t-body va-muted">${esc((lang?x.ruPlace:x.place)||u.unknown)}</span><span class="t-note va-status">${u.unavailable}</span></a></li>`;
  const options=(items:string[][])=>`<option value="">${u.all}</option>`+items.map(([v,label])=>`<option value="${esc(v)}">${esc(label)}</option>`).join("");
- const years=[...new Set(rows.map(x=>x.date.slice(0,4)).filter(Boolean))].sort().reverse();
+ const years=videoYears(rows);
  const url=at(l,VIDEOS);
  return `<!doctype html><html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>${u.title} · Mahābhāva Dhāma</title><meta name="description" content="${u.intro}"><link rel="canonical" href="${ORIGIN+url}"><link rel="stylesheet" href="${css}"></head><body class="dhs va-page">${globalBar(menu)}${localBar(menu)}<main class="va-main" id="catalogue"><div class="va-listview"><header class="va-intro"><h1 class="t-hero">${u.title}</h1><p class="t-sub2">${u.intro}</p></header><section class="va-catalogue"><form class="va-form"><label class="t-body">${u.search}<input type="search" name="q" class="t-body"></label><label class="t-body">${u.placeFind}<input type="search" name="p" class="t-body"></label><div class="va-filters"><label class="t-body">${u.year}<select name="y" class="t-body">${options([...years.map(y=>[y,y]),["unknown",u.unknown]])}</select></label><label class="t-body">${u.kind}<select name="k" class="t-body">${options(Object.entries(kinds).map(([key,names])=>[key,names[lang]]))}</select></label><button type="submit" class="t-body va-action va-primary">${u.apply}</button><button type="reset" class="t-body va-action">${u.reset}</button></div></form><p class="t-title2 va-count" aria-live="polite">${u.results}: ${rows.length}</p><p class="t-note va-muted">${u.note}</p><ul class="va-grid">${rows.slice(0,10).map(card).join("")}</ul><p class="t-body va-empty" hidden>${u.empty}</p><nav class="va-pagination" aria-label="${u.results}"><button class="va-action t-body va-prev" type="button" disabled>${u.previous}</button><span class="t-body va-number">1 / ${Math.ceil(rows.length/10)}</span><button class="va-action t-body va-next" type="button">${u.next}</button></nav></section></div><section class="va-detail" hidden tabindex="-1"></section></main>${nextBar(menu)}${footBar(menu)}<script type="application/json" id="va-data">${JSON.stringify({rows,u,kinds,lang}).replace(/</g,"\\u003c")}</script><script src="${js}" defer></script></body></html>`;
 }
@@ -46,7 +47,7 @@ export function build(root:string,out:string|null) {
  const text=(f:string)=>readFileSync(join(root,f),"utf8");
  const named=(ext:string,s:string)=>put(`assets/videos-${createHash("sha256").update(s).digest("hex").slice(0,10)}.${ext}`,s);
  const css=named("css",["../../standard.css","../../menu/menu.css","videos.css"].map(text).join("\n"));
- const js=named("js",text("../../menu/menu.client.js").replace(/^export /gm,"")+"\n"+text("client.js")+"\nwireMenu(document.body);wireFoot(document.body);wireVideos();");
+ const js=named("js",text("../../menu/menu.client.js").replace(/^export /gm,"")+"\n"+text("year.js").replace(/^export /gm,"")+"\n"+text("client.js")+"\nwireMenu(document.body);wireFoot(document.body);wireVideos();");
  return (["en","ru"] as const).map(l=>put(`video-pages/${l}.html`,render(l,rows,css,js)));
 }
 if((import.meta as unknown as {main?:boolean}).main)console.log(build(import.meta.dirname,process.argv[2]??null));
