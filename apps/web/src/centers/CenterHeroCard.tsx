@@ -13,6 +13,7 @@ import { HeartIcon, MoreIcon } from "../ui/icons";
 import { useFavorite } from "../cardActions";
 import { CENTER_TYPE_LABEL, type CenterType } from "./api";
 import { useCoverSlider, CoverImages, CoverTapZones, CoverCounter } from "../CardCover";
+import { validPlaceCoordinates } from "../ui/placeCoordinates";
 
 const GRAPHITE = "radial-gradient(120% 80% at 50% 0%, #3a3a40 0%, #2a2a2f 45%, #1b1b1f 100%)";
 
@@ -44,8 +45,10 @@ export function centerAccent(type: CenterType): string {
 }
 
 export function centerMapsHref(c: { lat: number | null; lng: number | null; address: string | null }): string | null {
-  if (c.lat != null && c.lng != null) return `https://www.google.com/maps/search/?api=1&query=${c.lat},${c.lng}`;
-  if (c.address) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.address)}`;
+  const coords = validPlaceCoordinates(c.lat, c.lng);
+  if (coords) return `https://www.google.com/maps/search/?api=1&query=${coords[0]},${coords[1]}`;
+  const address = c.address?.trim();
+  if (address) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
   return null;
 }
 
@@ -119,7 +122,7 @@ export function CenterHeroCard({ center, topLeft, onOpen, presentational, onMenu
           <h3 style={{ margin: 0, fontSize: "var(--text-title1)", lineHeight: 1.1, fontWeight: 800, letterSpacing: "-0.025em", color: "#fff", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{center.name}</h3>
           {place && <p style={{ margin: "8px 0 0", display: "inline-flex", alignItems: "center", gap: 5, fontSize: "var(--text-subhead)", fontWeight: 400, letterSpacing: "-0.01em", color: "rgba(255,255,255,.85)" }}><PinIcon size={14} />{place}</p>}
           <div style={{ marginTop: 16, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}>
-            {typeof center.distance_km === "number" && (
+            {validPlaceCoordinates(center.lat, center.lng) && typeof center.distance_km === "number" && Number.isFinite(center.distance_km) && center.distance_km >= 0 && (
               <span style={{ display: "inline-flex", alignItems: "center", borderRadius: 999, background: "rgba(255,255,255,.18)", height: 26, padding: "0 12px", fontSize: "var(--text-footnote)", lineHeight: 1, fontWeight: 600, color: "#fff", fontVariantNumeric: "tabular-nums" }}>
                 {center.distance_km < 1 ? `${Math.round(center.distance_km * 1000)} м` : `${center.distance_km.toFixed(center.distance_km < 10 ? 1 : 0)} км`}
               </span>
