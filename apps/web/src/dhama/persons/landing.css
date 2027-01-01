@@ -389,3 +389,12 @@
 .pl-read .pl-links { padding: 4px 28px 20px; }
 @media (min-width: 735px) { .pl-verses { padding-inline: 32px; } }
 @media (prefers-reduced-motion: reduce) { .pl-sons li, .pl-trunk { opacity: 1; transform: none; transition: none; } .pl-ladder > li { background-size: 100% 100%; } }
+
+/* по пометкам с iPhone: счёт эпизодов стоит первым и не падает на строку один; карта подписана; под снимком нет строки автора */
+.pl-actt small em { font-style: normal; color: var(--ink); white-space: nowrap; }
+.pl-actt small em::after { content: " ·"; color: var(--ink-2); }
+.pl-geo { position: absolute; transform: translate(-50%, -50%); font-family: var(--text); font-weight: 600; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-3); text-transform: uppercase; white-space: nowrap; pointer-events: none; }
+.pl-stops .pl-now { font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink); margin-top: 8px; text-wrap: pretty; }
+.pl-scenes { gap: 28px; }
+.pl-scenes figcaption { padding-top: 14px; }
+@media (min-width: 735px) { .pl-scenes { gap: 56px; } }

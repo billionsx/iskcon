@@ -13,8 +13,8 @@
    "ru": "Шрила Рамананда Рай в Махабхава Дхаме"
   },
   "chapter": {
-   "en": "Heroes of Gaurāṅga Līlā",
-   "ru": "Герои Гауранга Лилы"
+   "en": "A hero of Gaurāṅga Līlā",
+   "ru": "Герой Гауранга Лилы"
   }
  },
  {
@@ -51,16 +51,16 @@
    "tiles": [
     {
      "label": {
-      "en": "Wave of Gaurāṅga Līlā",
-      "ru": "Волна Гауранга Лилы"
+      "en": "In Gaurāṅga Līlā",
+      "ru": "В Гауранга Лиле"
      },
      "value": {
       "en": "The first wave",
       "ru": "Первая волна"
      },
      "note": {
-      "en": "Heroes of Gaurāṅga Līlā: those who came with Gaurāṅga Mahāprabhu Himself. By the list of Mahābhāva Dhāma",
-      "ru": "Герои Гауранга Лилы: те, кто пришёл с Самим Гаурангой Махапрабху. По списку Махабхава Дхамы"
+      "en": "Those who came with Gaurāṅga Mahāprabhu Himself.",
+      "ru": "Те, кто пришёл с Самим Гаурангой Махапрабху."
      },
      "href": "/lineage#1",
      "wide": true,
@@ -68,8 +68,8 @@
     },
     {
      "label": {
-      "en": "Nights of talk",
-      "ru": "Ночей беседы"
+      "en": "Nights the Lord listened to him on the bank of the Godāvarī",
+      "ru": "Столько ночей Господь слушал его на берегу Годавари"
      },
      "value": {
       "en": "10",
@@ -80,30 +80,30 @@
     },
     {
      "label": {
-      "en": "Closest devotees of the Lord",
-      "ru": "Ближайших преданных Господа"
+      "en": "Closest devotees of the Lord in the whole world",
+      "ru": "Ближайших преданных Господа во всём мире"
      },
      "value": {
-      "en": "3½",
-      "ru": "3½"
+      "en": "3.5",
+      "ru": "3,5"
      },
      "cite": "a2_105",
      "num": true,
      "note": {
-      "en": "He is one of them",
-      "ru": "Он один из них"
+      "en": "He is one of the three; the half is the sister of Śikhi Māhiti.",
+      "ru": "Он один из троих; половина — сестра Шикхи Махити."
      }
     },
     {
      "label": {
-      "en": "With the Lord",
-      "ru": "С Господом"
+      "en": "Who he is to Gaurāṅga Mahāprabhu",
+      "ru": "Кто он Гауранге Махапрабху"
      },
      "value": {
-      "en": "Friendly affection",
-      "ru": "Дружеская привязанность"
+      "en": "A most intimate friend",
+      "ru": "Очень близкий друг"
      },
-     "cite": "m278",
+     "cite": "a6_11",
      "wide": true
     },
     {
@@ -145,8 +145,8 @@
    "ru": "Глава за главой, как рассказывает «Шри Чайтанья-чаритамрита»"
   },
   "text": {
-   "en": "The book gives no years of his life. It gives the order of events, and that order is kept here: 36 episodes.",
-   "ru": "Годов его жизни книга не называет. Она называет порядок событий, и здесь он сохранён: 36 эпизодов."
+   "en": "36 episodes.",
+   "ru": "36 эпизодов."
   },
   "cites": [
    "m7_61",
@@ -1002,6 +1002,18 @@
    "versesLabel": {
     "en": "Verses",
     "ru": "Стихи"
+   },
+   "count": {
+    "en": [
+     "episode",
+     "episodes",
+     "episodes"
+    ],
+    "ru": [
+     "эпизод",
+     "эпизода",
+     "эпизодов"
+    ]
    }
   }
  },
@@ -1160,8 +1172,8 @@
    "ru": "От Годавари до Джаганнатха Пури и дальше до Ремуны"
   },
   "text": {
-   "en": "Four places where the book sees him. The line follows the order of the story; it gives no dates.",
-   "ru": "Четыре места, где его видит книга. Линия идёт по порядку рассказа; дат он не называет."
+   "en": "Four places. The line follows the order of the story.",
+   "ru": "Четыре места. Линия идёт по порядку рассказа."
   },
   "cites": [
    "m9_318",
@@ -1185,10 +1197,14 @@
       17.0177
      ],
      "text": {
-      "en": "Ten nights of talk, and the Lord’s second visit on His way back. Today the bank at the town of Kovvur, opposite Rajahmundry.",
-      "ru": "Десять ночей беседы и второй приход Господа на обратном пути. Сегодня это берег у города Коввур, напротив Раджамандри."
+      "en": "Ten nights of talk, and the Lord’s second visit on His way back.",
+      "ru": "Десять ночей беседы и второй приход Господа на обратном пути."
      },
-     "cite": "m9_318"
+     "cite": "m9_318",
+     "now": {
+      "en": "Today: the bank of the Godāvarī at Kovvur and Rajahmundry, Andhra Pradesh, India",
+      "ru": "Сегодня: берег Годавари у городов Коввур и Раджамандри, штат Андхра-Прадеш, Индия"
+     }
     },
     {
      "name": {
@@ -1203,7 +1219,11 @@
       "en": "Released from the King’s service, he lived here beside the Lord.",
       "ru": "Освобождённый от царской службы, он жил здесь рядом с Господом."
      },
-     "cite": "m11_15"
+     "cite": "m11_15",
+     "now": {
+      "en": "Today: the city of Puri, Odisha, India",
+      "ru": "Сегодня: город Пури, штат Одиша, Индия"
+     }
     },
     {
      "name": {
@@ -1218,7 +1238,11 @@
       "en": "The King’s capital. Here he fed the Lord’s companions and brought the King before the Lord.",
       "ru": "Столица царя. Здесь он накормил спутников Господа и привёл царя к Господу."
      },
-     "cite": "m16_101"
+     "cite": "m16_101",
+     "now": {
+      "en": "Today: the city of Cuttack, Odisha, India",
+      "ru": "Сегодня: город Каттак, штат Одиша, Индия"
+     }
     },
     {
      "name": {
@@ -1233,7 +1257,29 @@
       "en": "Here the Lord bade him farewell on the way to Vṛndāvana.",
       "ru": "Здесь Господь простился с ним по дороге во Вриндаван."
      },
-     "cite": "m16_153"
+     "cite": "m16_153",
+     "now": {
+      "en": "Today: Remuna near Balasore, Odisha, India",
+      "ru": "Сегодня: Ремуна близ города Баласор, штат Одиша, Индия"
+     }
+    }
+   ],
+   "labels": [
+    {
+     "name": {
+      "en": "India",
+      "ru": "Индия"
+     },
+     "x": 22,
+     "y": 30
+    },
+    {
+     "name": {
+      "en": "Bay of Bengal",
+      "ru": "Бенгальский залив"
+     },
+     "x": 72,
+     "y": 78
     }
    ]
   }
@@ -1264,8 +1310,8 @@
       "ru": "Годавари у Раджамандри"
      },
      "text": {
-      "en": "On this river the Lord met him. Kovvur lies on the opposite bank.",
-      "ru": "На этой реке Господь встретил его. Коввур лежит на другом берегу."
+      "en": "By this river the Lord met him. Kovvur lies on the opposite bank.",
+      "ru": "У этой реки Господь встретил его. Коввур лежит на другом берегу."
      },
      "credit": {
       "en": "Photo: Pavan santhosh.s, Wikimedia Commons, CC BY-SA 4.0",
@@ -1294,8 +1340,8 @@
       "ru": "Берег моря в Пури"
      },
      "text": {
-      "en": "The town where he spent his years beside the Lord.",
-      "ru": "Город, где он прожил годы рядом с Господом."
+      "en": "The city by the sea where he lived for years.",
+      "ru": "Город у моря, где он прожил годы."
      },
      "credit": {
       "en": "Photo: Pinakpani, Wikimedia Commons, CC BY-SA 4.0",
@@ -1355,19 +1401,19 @@
       "ru": "Записано"
      },
      "text": {
-      "en": "Śrīla Kṛṣṇadāsa Kavirāja Gosvāmī told it in Śrī Caitanya-caritāmṛta from the notebooks of Śrīla Svarūpa Dāmodara Gosvāmī.",
-      "ru": "По записям Шрилы Сварупы Дамодары Госвами её рассказал Шрила Кришнадас Кавирадж Госвами: «Шри Чайтанья-чаритамрита»."
+      "en": "Śrīla Kṛṣṇadāsa Kavirāja Gosvāmī told it in Śrī Caitanya-caritāmṛta.",
+      "ru": "Её рассказал Шрила Кришнадас Кавирадж Госвами в «Шри Чайтанья-чаритамрите»."
      },
      "cite": "m312"
     },
     {
      "label": {
-      "en": "Śrīla Prabhupāda",
-      "ru": "Шрила Прабхупада"
+      "en": "The unprecedented wave",
+      "ru": "Беспрецедентная волна"
      },
      "text": {
-      "en": "He presented the conversation in Teachings of Lord Caitanya, first published in 1968, and translated Śrī Caitanya-caritāmṛta with his purports; its Madhya-līlā came out in 1975.",
-      "ru": "Он изложил беседу в книге «Учение Шри Чайтаньи», впервые изданной в 1968 году, и перевёл «Шри Чайтанья-чаритамриту» со своими комментариями; её Мадхья-лила вышла в 1975 году."
+      "en": "Śrīla Prabhupāda presented the conversation in Teachings of Lord Caitanya, first published in 1968, and translated Śrī Caitanya-caritāmṛta with his purports; its Madhya-līlā came out in 1975.",
+      "ru": "Шрила Прабхупада изложил беседу в книге «Учение Шри Чайтаньи», впервые изданной в 1968 году, и перевёл «Шри Чайтанья-чаритамриту» со своими комментариями; её Мадхья-лила вышла в 1975 году."
      },
      "cite": "a134st"
     },
@@ -1377,8 +1423,8 @@
       "ru": "В Махабхава Дхаме"
      },
      "text": {
-      "en": "Both words of that verse stand in the name of the Deity: Nitāi Mahābhāva Rasarāja Gaurāṅga Mahāprabhu.",
-      "ru": "Оба слова того стиха стоят в имени Божества: Нитай Махабхава Расарадж Гауранга Махапрабху."
+      "en": "The words Rasarāja and Mahābhāva from this conversation stand in the name of the Deity of Mahābhāva Dhāma: Nitāi Mahābhāva Rasarāja Gaurāṅga Mahāprabhu.",
+      "ru": "Слова «Расарадж» и «Махабхава» из этой беседы стоят в имени Божества Махабхава Дхамы: Нитай Махабхава Расарадж Гауранга Махапрабху."
      }
     }
    ],
@@ -2245,8 +2291,8 @@
    "ru": "Проявлен среди героев Гауранга Лилы"
   },
   "text": {
-   "en": "In Mahābhāva Dhāma Śrīla Rāmānanda Rāya is manifested among the companions of Gaurāṅga Mahāprabhu, beside Śrīla Svarūpa Dāmodara Gosvāmī.",
-   "ru": "В Махабхава Дхаме Шрила Рамананда Рай проявлен среди спутников Гауранги Махапрабху, рядом со Шрилой Сварупой Дамодарой Госвами."
+   "en": "Beside Śrīla Svarūpa Dāmodara Gosvāmī.",
+   "ru": "Рядом со Шрилой Сварупой Дамодарой Госвами."
   },
   "media": "card",
   "own": {
@@ -2256,12 +2302,12 @@
    },
    "href": "/companions",
    "dayLabel": {
-    "en": "Day of disappearance",
-    "ru": "День ухода"
+    "en": "Day of disappearance by the calendar of 2027",
+    "ru": "День ухода по календарю 2027 года"
    },
    "date": {
-    "en": "May 25, 2027",
-    "ru": "25 мая 2027 года"
+    "en": "May 25",
+    "ru": "25 мая"
    },
    "tithi": {
     "en": "Kṛṣṇa Pañcamī, the fifth day of the dark fortnight",
