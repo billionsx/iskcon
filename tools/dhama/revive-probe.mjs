@@ -21,7 +21,7 @@ const note = async (path, size) => {
     await p.goto(base + path, { waitUntil: "load" }); await p.getByRole("button", { name: /^(Новая заметка|New note)$/ }).first().click({ timeout: 15000 });
     const ed = p.locator("[contenteditable=true]").first(); await ed.waitFor({ timeout: 8000 }); await p.keyboard.type("Слово первое"); await p.goBack(); await p.waitForTimeout(900);
     res["новая сохранена"] = (await all()).includes("Слово первое"); res["в списке"] = await p.locator("[data-note-row]").count(); res["адрес"] = new URL(p.url()).pathname;
-    await p.locator("[data-note-row]").first().click(); await ed.waitFor({ timeout: 8000 }); await p.keyboard.type(" и второе"); await p.goBack(); await p.waitForTimeout(900);
+    await p.locator("[data-note-row]").first().click(); await p.getByRole("button", { name: /^(Редактировать|Edit)$/ }).first().click({ timeout: 8000 }); await ed.waitFor({ timeout: 8000 }); await p.keyboard.type(" и второе"); await p.goBack(); await p.waitForTimeout(900);
     res["правка сохранена"] = (await all()).includes("и второе");
     await p.getByRole("button", { name: /^(Новая заметка|New note)$/ }).first().click(); await ed.waitFor({ timeout: 8000 }); await p.goBack(); await p.waitForTimeout(900); res["пустая не осталась, в списке"] = await p.locator("[data-note-row]").count();
   } catch (e) { res["сорвалось"] = String(e).slice(0, 200); }
@@ -30,5 +30,5 @@ const note = async (path, size) => {
 fs.mkdirSync("out", { recursive: true });
 const P = [390, 844], T = [820, 1180], M = [1440, 900];
 for (const s of [P, T, M]) for (const l of ["/prabhupada-books/notes", "/ru/prabhupada-books/notes"]) await note(l, s);
-for (const s of [P, T, M]) for (const l of ["/", "/ru"]) { await run("возврат", l, s, { away: true }); await run("сбой", l, s, { fail: 2 }); }
+if (!process.env.ONLYNOTE) for (const s of [P, T, M]) for (const l of ["/", "/ru"]) { await run("возврат", l, s, { away: true }); await run("сбой", l, s, { fail: 2 }); }
 fs.writeFileSync("out/itog.txt", out.join("\n") + "\n"); await b.close();
