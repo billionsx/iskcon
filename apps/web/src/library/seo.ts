@@ -4,6 +4,7 @@
  * toc.json, l/<глава>.json, v/<стих>.json. Глава со стихами показывает переводы и ведёт к странице каждого стиха, комментарий стоит там.
  * Берут worker.ts (fillLibrary) и карта сайта (textMap).
  */
+import { matchChapterVerse } from "../bookVerseRef";
 import acharya from "./acharya/catalog.json";
 import { libBase, libSides, placeAt, siteName, type LibBook, type Place, type Side } from "./server";
 import type { Hint } from "../seo/policy";
@@ -93,7 +94,7 @@ function verseLink(path: string, x: Verse, prefix = "") {
 export interface Fill { title: string; description: string; html: string; ld?: unknown; hint: Hint; /** Файлы, которые экран попросит первыми. */ files: string[] }
 
 /** Слова места без скриптов. none — такого места в книге нет. Чужой адрес (поиск, избранное, заметки) → null. */
-export async function fillLibrary(path: string, origin: string, store: Store): Promise<Fill | { none: true } | null> {
+export async function fillLibrary(path: string, origin: string, store: Store): Promise<Fill | { none: true; absent?: true } | null> {
   const at = placeAt(path); if (!at) return null;
   const { side, lang: l, book, tail } = at, site = siteName[l], root = libBase(side, l), abs = (p: string) => origin + href(p);
   const first = libSides[0], top: [string, string][] = [[UI.books[l], first.root], ...(side === first ? [] : [[side.name[l], side.root] as [string, string]])];
@@ -131,7 +132,12 @@ export async function fillLibrary(path: string, origin: string, store: Store): P
     const says = about.length > 110 || !heads.length ? about : lead(`${about} ${heads.join(". ")}`, 170).replace(/\. [^.]*…$/, ".");
     return { title: `${title}. ${who}`, description: says, files, ld: { "@context": "https://schema.org", ...ldBook }, hint: { way, twins: Object.fromEntries(has.map((x) => [x, `${libBase(side, x)}/${book.slug}`])) }, html: `<h1>${esc(title)}</h1><p>${esc(who)}</p><p>${esc(about)}</p>${start}<h2>${UI.contents[l]}</h2>${inside}<p>${link(root, name)}</p>` };
   }
-  const n = toc.divisions ? 2 : 1, want = tail.slice(0, n).join("/"), i = list.findIndex((c) => tailOf(toc, c) === want), c = list[i], num = tail[n]; if (!c || tail.length > n + 1) return { none: true };
+  const n = toc.divisions ? 2 : 1, want = tail.slice(0, n).join("/"), i = list.findIndex((c) => tailOf(toc, c) === want), c = list[i], num = tail[n]; if (!c || tail.length > n + 1) {
+    // Полная нумерованная глава отсутствует в непустом оглавлении. Не путать с пропавшим файлом.
+    if (list.length && tail.length >= n && /^\d+$/.test(tail[n - 1]) && !/^0/.test(tail[n - 1]))
+      return { none: true, absent: true };
+    return { none: true };
+  }
   const ch = await file<Chapter>(store, side, book, l, `l/${cid(c)}`); if (!ch) return { none: true };
   const here = `${home}/${want}`, head = bare(ch.title || c.title_ru), kick = ch.kick && !head.includes(ch.kick) ? ch.kick : "", same = `${side.root}/${book.slug}/${want}`;
   /* то же место на другом языке: глава с тем же номером, у стиха ещё и тот же номер стиха */
@@ -152,7 +158,16 @@ export async function fillLibrary(path: string, origin: string, store: Store): P
     const description = passageDescription([`${scope}, ${label}`, intro || ch.verses?.[0]?.translation].filter(Boolean).join(". "));
     return { title: `${head}. ${[title, kick].filter(Boolean).join(", ")}`, description, files: [...files, `${folder}l/${encodeURIComponent(cid(c))}.json`], ld: { "@context": "https://schema.org", ...ldCh }, hint: { way: [...way, [head, same]], twins: await twins() }, html: `<h1>${esc(head)}</h1><p>${esc([title, kick].filter(Boolean).join(", "))}. ${esc(who)}</p>${body}${nav(by(list[i - 1]), by(list[i + 1]))}` };
   }
-  const k = ch.verses?.findIndex((v) => seg(v.ref) === num) ?? -1, row = ch.verses?.[k]; if (!row) return { none: true };
+  const k = ch.verses?.findIndex((v) => seg(v.ref) === num) ?? -1, row = ch.verses?.[k];
+  if (!row) {
+    // Не закрываем варианты номера, которые читает приложение, и номера внутри сдвоенных стихов.
+    if (!ch.verses?.length || !/^\d+$/.test(num) || matchChapterVerse(ch.verses, num)) return { none: true };
+    for (const verse of ch.verses) {
+      const pair = /^(\d+)-(\d+)$/.exec(seg(verse.ref));
+      if (pair && +pair[1] <= +num && +num <= +pair[2]) return { none: true };
+    }
+    return { none: true, absent: true };
+  }
   const v = await file<Verse>(store, side, book, l, `v/${row.ref}`); if (!v) return { none: true };
   const spot = `${title} ${/^\d/.test(v.ref) ? v.ref : v.label}`, near = (x?: Verse): [string, string] | undefined => x && [`${here}/${seg(x.ref)}`, x.label];
   // За границей главы доверяем только точной ссылке из файла стиха, а не арифметике номеров.
