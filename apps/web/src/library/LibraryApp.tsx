@@ -28,7 +28,7 @@ import LibSearch from "./LibSearch";
 import LibShelf from "./LibShelf";
 import LibSide from "./LibSide";
 import { SiteBar, SiteFoot, placeOf } from "./SiteBar";
-import { SHELF_NAME, facts, own, twin } from "./shell";
+import { SHELF_NAME, facts, own, twin, otherEdition, otherEditionReady, type OtherEdition } from "./shell";
 
 const TABS = [
   { id: "books", label: tx("Книги"), src: "/library-icons/books.svg", wide: false, href: BASE },
@@ -64,6 +64,30 @@ function Theme() {
   );
 }
 
+/** Та же явная языковая ссылка, что на полке. Язык меняется только по нажатию. */
+function EditionChoice({ edition, onClose }: { edition: OtherEdition; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null), cancel = useRef<HTMLButtonElement>(null);
+  const [state, setState] = useState<"loading" | "ready" | "absent" | "error">(edition.href ? "loading" : "absent");
+  useEffect(() => {
+    const d = dialog.current; if (d && !d.open) d.showModal(); cancel.current?.focus();
+    const controller = new AbortController();
+    if (edition.href) void otherEditionReady(edition, controller.signal).then((ok) => { if (!controller.signal.aborted) setState(ok ? "ready" : "absent"); }).catch(() => { if (!controller.signal.aborted) setState("error"); });
+    return () => controller.abort();
+  }, [edition]);
+  const close = () => { dialog.current?.close(); onClose(); };
+  const label = edition.lang === "en" ? tx("На английском языке") : tx("На русском языке");
+  return <dialog ref={dialog} className="lib-edition-choice" aria-label={edition.title} onCancel={(e) => { e.preventDefault(); close(); }}>
+    <h2>{edition.title}</h2>
+    <p>{tx("Это место пока недоступно на языке страницы.")}</p>
+    <div aria-live="polite">
+      {state === "loading" ? <p>{tx("Проверяем доступность…")}</p> :
+       state === "ready" && edition.href ? <a href={edition.href} hrefLang={edition.lang} onClick={(e) => { if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) close(); }}>{label}</a> :
+       <p>{state === "error" ? tx("Не удалось проверить доступность. Попробуйте ещё раз.") : tx("Это место пока недоступно и на другом языке.")}</p>}
+    </div>
+    <button ref={cancel} type="button" onClick={close}>{tx("Отмена")}</button>
+  </dialog>;
+}
+
 function Library() {
   const [path, setPath] = useState(() => window.location.pathname.replace(/\/+$/, "") || "/");
   const [view, setView] = useState<View>(() => read(path));
@@ -71,6 +95,8 @@ function Library() {
   const [toast, setToast] = useState<string | null>(null);
   const [qr, setQr] = useState<string | null>(null);
   const [report, setReport] = useState<string | null>(null);
+  const [edition, setEdition] = useState<OtherEdition | null>(null);
+  const editionFrom = useRef<HTMLElement | null>(null);
   const [pdf, setPdf] = useState({ pct: 0, title: "" });
   const wide = useWide();
   const main = useRef<HTMLElement>(null);
@@ -79,7 +105,18 @@ function Library() {
   const cancel = useRef(false), abort = useRef<AbortController | null>(null), timer = useRef(0);
 
   const flash = (m: string) => { setToast(m); window.clearTimeout(timer.current); timer.current = window.setTimeout(() => setToast(null), 2400); };
-  const go = (href: string) => { const to = onBase(href); if (window.location.pathname !== to) pushUrl(to); else applyRoute(to); };
+  const go = (href: string) => {
+    const to = onBase(href), unavailable = otherEdition(to);
+    if (unavailable) {
+      const active = document.activeElement;
+      editionFrom.current = active instanceof HTMLElement && main.current?.contains(active) ? active :
+        main.current?.querySelector<HTMLElement>(`button[aria-label="${tx("Ещё")}"]`) ?? null;
+      setEdition(unavailable); return;
+    }
+    if (window.location.pathname !== to) pushUrl(to); else applyRoute(to);
+  };
+  const closeEdition = () => { setEdition(null); editionFrom.current?.focus({ preventScroll: true }); };
+
   const back = () => { if (canGoBack()) window.history.back(); else { replaceUrl(BASE); applyRoute(BASE); } };
   const goRef = useRef(go); goRef.current = go;
 
@@ -94,7 +131,7 @@ function Library() {
       setView(next);
     };
     setRouter(route);
-    const pop = (e: PopStateEvent) => { navSetIdxFromState(e.state); applyRoute(window.location.pathname); };
+    const pop = (e: PopStateEvent) => { setEdition(null); navSetIdxFromState(e.state); applyRoute(window.location.pathname); };
     window.addEventListener("popstate", pop);
     const notes = () => { const p = takePendingNotes(); goRef.current(p?.create ? "/note/" + createNote(p.attach).id : p?.openId ? "/note/" + p.openId : "/notes"); };
     window.addEventListener(OPEN_NOTES_EVENT, notes);
@@ -153,6 +190,7 @@ function Library() {
         </div>
         <NowPlaying onOpenPath={go} />
         {qr && <QrSheet url={window.location.origin + bookPath(qr)} data={{ kind: "book", bookTitle: bookFullTitle(BOOKS[qr]), tagline: BOOKS[qr].tagline, cover: BOOKS[qr].covers[0] ?? BOOKS[qr].jacket }} onClose={() => setQr(null)} />}
+        {edition && <EditionChoice edition={edition} onClose={closeEdition} />}
         <ReportSheet open={!!report} onClose={() => setReport(null)} context={report ?? ""} />
       </div>
     </PlayerProvider>
