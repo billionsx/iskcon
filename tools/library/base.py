@@ -106,6 +106,28 @@ flat = lambda s: re.sub(r"\s+", " ", unicodedata.normalize("NFC", s or "").repla
 letters = lambda s: re.sub(r"[\W_]+", "", unicodedata.normalize("NFC", s or "")).lower()
 
 
+def probe(w):
+    """Устройство полей без текста: что лежит в uvaca и devanagari, как разделены абзацы комментария, где слиплось."""
+    from collections import Counter
+    data = load(w); cyr = re.compile(r"[а-яё]", re.I); lat = re.compile(r"[a-zāīūṛṝḷṁṃḥṅñṭḍṇśṣ]", re.I); ind = re.compile(r"[\u0900-\u09ff]")
+    kind = lambda t: "+".join(n for n, r in (("кир", cyr), ("лат", lat), ("инд", ind)) if r.search(t or "")) or "пусто"
+    print("probe", w, "title", dict(Counter("json" if str(d.get("title") or "").lstrip().startswith("{") else type(d.get("title")).__name__ for d in data["divisions"])), flush=True)
+    part = lambda v: ".".join(v["id"].split(".")[:2]) if w != "cc" else v["id"].split(".")[1]
+    groups = {}
+    for v in data["verses"]: groups.setdefault(part(v), []).append(v)
+    for g, vs in groups.items():
+        dev = Counter(kind(v.get("devanagari")) for v in vs); lab = [v["id"] for v in vs if re.match(r"\s*(Бенгальский|Деванагари|Санскрит)", v.get("devanagari") or "")]
+        pur = [(v["id"], t.get("purport") or "") for v in vs for t in v.get("texts", []) if t.get("purport")]
+        glue = {i: len(re.findall(r"[.:;!?»][А-ЯЁа-яё]", re.sub(r"(?<=\d)[.:](?=\d)", "", p))) for i, p in pur}; glue = {k: n for k, n in glue.items() if n}
+        nums = sum((int(x.split("-")[1]) - int(x.split("-")[0]) + 1) if "-" in x else 1 for x in (v["id"].split(".")[-1] for v in vs) if re.fullmatch(r"\d+(-\d+)?", x))
+        print("probe", g, "записей", len(vs), "номеров", nums, "комментариев", len(pur), "| devanagari", dict(dev), "с меткой", len(lab), lab[:6], "| двойной перевод строки", sum("\n\n" in p for _, p in pur), "одиночный", sum(bool(re.search(r"(?<!\n)\n(?!\n)", p)) for _, p in pur), "| склеек", sum(glue.values()), "в", len(glue), "напр.", list(glue)[:8], flush=True)
+    for v in data["verses"]:
+        u = v.get("uvaca")
+        if u:
+            f = lambda t: re.sub(r"[\W_]+", "", unicodedata.normalize("NFC", t or "")).lower(); tl = [x for x in (v.get("translit") or "").split("\n") if x.strip()]
+            print("probe uvaca", v["id"], "длина", len(u), "знаки", repr(u.strip()[:2]), kind(u), "= строке транслитерации" if any(f(u) == f(x) for x in tl) else ("внутри транслитерации" if f(u) and f(u) in f(v.get("translit")) else "нет в транслитерации"), "| devanagari начинается", repr((v.get("devanagari") or "").strip()[:2]), "метка", bool(re.match(r"\s*(Бенгальский|Деванагари|Санскрит)", v.get("devanagari") or "")), flush=True)
+
+
 def adi(mode):
     """Русская Ади-лила из выгрузки: dry — только счётчики, во временную папку; put — в хранилище текста."""
     import tempfile, adi_ru, compile as cp
@@ -155,5 +177,5 @@ def twin(w):
 
 if __name__ == "__main__":
     for w in sys.argv[2:]:
-        try: {"dump": dump, "audit": audit, "twin": twin, "where": where, "adi": adi}[sys.argv[1]](w)
+        try: {"dump": dump, "audit": audit, "twin": twin, "where": where, "adi": adi, "probe": probe}[sys.argv[1]](w)
         except Exception as e: print(f"::error::{sys.argv[1]} {w}: {type(e).__name__} {e}", flush=True)
