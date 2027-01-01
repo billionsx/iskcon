@@ -7,7 +7,7 @@ on:
       url: { description: "https://mahabhava.com или пусто", default: "" }
       limit: { description: "предел, секунд (0 — только числа)", default: "0" }
       pages: { description: "адреса через запятую", default: "/ru,/,/ru/movement" }
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
   menu:
     runs-on: macos-15
@@ -27,5 +27,7 @@ jobs:
           mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.57.0 >/dev/null 2>&1 && npx playwright install ${RUN%% *} >/dev/null 2>&1 && cp "$GITHUB_WORKSPACE"/tools/dhama/first-menu.mjs . && mkdir -p shots
           node first-menu.mjs "${URL:-https://localhost:8787}" $RUN "$KBIT" "${PAGES:-/ru,/}" "${LIMIT:-0}"
       - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: "shots-${{ strategy.job-index }}", path: /tmp/pw/shots, if-no-files-found: ignore }
+        env: { TOKEN: "${{ github.token }}", OUT: "menu-shots-${{ strategy.job-index }}" }
+        run: |
+          cd /tmp/pw/shots 2>/dev/null && ls | grep -q . || exit 0
+          git init -q && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Снимки страницы до скриптов [skip pdf]" && git push -qf "https://x-access-token:$TOKEN@github.com/${{ github.repository }}" "HEAD:refs/heads/$OUT"
