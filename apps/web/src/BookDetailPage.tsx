@@ -2504,6 +2504,23 @@ function VerseReader({ semanticHeading = false, splitReader = false, navigationF
   const hasWW = !!evTokens.length || !!data?.words;
   const hasCommentary = !!evPurport || !!data?.blocks?.length;
 
+  // У прямой ссылки раздел появляется после асинхронной загрузки стиха.
+  useLayoutEffect(() => {
+    if (!LIB || !data) return;
+    const reveal = () => {
+      const id = window.location.hash.slice(1);
+      if (id !== "purport" && id !== "synonyms") return;
+      const box = vScrollRef.current;
+      const target = box?.querySelector<HTMLElement>("#" + id);
+      if (box && target) box.scrollTop += target.getBoundingClientRect().top - box.getBoundingClientRect().top;
+    };
+    reveal();
+    window.addEventListener("hashchange", reveal);
+    return () => {
+      window.removeEventListener("hashchange", reveal);
+    };
+  }, [data]);
+
   const shareVerse = async () => {
     const label = data?.label ?? refStr;
     const url = verseUrl;
@@ -2570,7 +2587,7 @@ function VerseReader({ semanticHeading = false, splitReader = false, navigationF
               {(hasDeva || hasTranslit) && <Ornament />}
 
               {hasWW && (
-                <section style={{ marginBottom: 30 }}>
+                <section id={LIB ? "synonyms" : undefined} style={{ marginBottom: 30 }}>
                   <LayerLabel>{tx("Пословный перевод")}</LayerLabel>
                   <p className="rd-ww" style={{ margin: 0, fontSize: "var(--text-subhead)", lineHeight: 1.95, color: INK2 }}>
                     {data.words ? <Rich html={data.words} /> : evTokens.map((t, i) => (
@@ -2598,7 +2615,7 @@ function VerseReader({ semanticHeading = false, splitReader = false, navigationF
               </section>
 
               {hasCommentary && (
-                <section style={{ marginBottom: 8 }}>
+                <section id={LIB ? "purport" : undefined} style={{ marginBottom: 8 }}>
                   <CommentaryLabel demo={purportIsDemo} />
                   <div style={{ fontSize: "var(--text-body)", lineHeight: 1.8, color: INK }}>
                     {data.blocks?.length ? <Blocks list={data.blocks} /> : <PurportBody text={evPurport!} />}
