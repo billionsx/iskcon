@@ -39,3 +39,39 @@ for (const root of ["/prabhupada-books", "/ru/prabhupada-books"]) {
   }
   console.log(root, seen.size);
 }
+
+/** Одинаковый заголовок и рубрика у глав со стихами; номер в рубрике
+ * не является номером главы, но уже явно видимый номер не повторяем. */
+const numberedStore = {
+  async get(key: string) {
+    const match = key.match(/bvlife\/(en|ru)\/[^/]+\/(toc|l|v)\/?([^/]*)\.json$/);
+    assert(match, key);
+    const [, lang, kind, ref] = match, n = Number(ref.split(".")[0]), ru = lang === "ru";
+    const common = ru ? "Повторяющийся заголовок" : "Repeated heading", part = ru ? "Часть 12" : "Part 12", chapter = ru ? "Глава" : "Chapter";
+    const title = n === 3 ? chapter + " 3: " + common : n === 5 ? "5. " + common : common;
+    const kick = n === 4 ? chapter + " 4" : part;
+    const text = (ru ? "Искусственный текст " : "Synthetic text ").repeat(25);
+    const row = { ref: n + ".1", label: "1", translation: text };
+    const data = kind === "toc" ? { chapters: Array.from({ length: 5 }, (_, i) => ({ id: "bvlife." + (i+1), number: String(i+1), title_ru: common })) }
+      : kind === "v" ? row : { title, kick, verses: [row], intro: [["p", text]] };
+    return { async json<T>() { return data as T; } };
+  },
+};
+for (const root of ["/acharya-books", "/ru/acharya-books"]) {
+  const seen = new Set<string>();
+  for (let n = 1; n <= 5; n++) {
+    const path = root + "/chaitanya-mahaprabhu-his-life-and-precepts/" + n;
+    const page = await fillLibrary(path, "https://example.org", numberedStore);
+    assert(page && "html" in page, path);
+    const verse = await fillLibrary(path + "/1", "https://example.org", numberedStore);
+    assert(verse && "html" in verse, path);
+    const d = page.description;
+    assert(!seen.has(d) && !seen.has(verse.description) && d !== verse.description, path);
+    seen.add(d); seen.add(verse.description);
+    assert(d.length >= 120 && d.length <= 160 && verse.description.length <= 160, path);
+    // Слово Part 12 не должно подменять 1 или 2; отдельно стоящий номер главы один.
+    assert.equal((d.match(new RegExp(`(?:^|\\D)${n}(?=\\D|$)`, "g")) ?? []).length, 1, path);
+    assert(verse.description.includes(n + ".1"), path);
+  }
+  console.log(root, seen.size);
+}
