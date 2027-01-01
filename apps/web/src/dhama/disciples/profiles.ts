@@ -1,3 +1,5 @@
+import { profiles1969to1971 } from "./profiles-1969-1971";
+import { profiles1972 } from "./profiles-1972";
 import { profiles1968 } from "./profiles-1968";
 import { profiles1967 } from "./profiles-1967";
 import type { Lang } from "../langs";
@@ -25,9 +27,29 @@ const ARTICLES: Record<string, string> = {
   "remembering-silavati-devi-dasi": "Remembering Silavati Devi Dasi",
   "remembering-yamuna-devi-dasi": "Remembering Yamuna Devi Dasi",
   "richard-l-thompson-lecture-series-inaugural-event-2": "Richard L. Thompson Lecture Series Inaugural Event",
+  "balabhadra-das-a-lifetime-of-loving-and-protecting-cows": "Balabhadra Das: A Lifetime of Loving and Protecting Cows",
+  "hh-gopal-krishna-goswami-has-departed-this-world": "HH Gopal Krishna Goswami has Departed this World",
+  "ill-build-you-a-temple-the-juhu-story-giriraj-swamis-book-launched": "I’ll Build You a Temple: The Juhu Story – Giriraj Swami’s Book Launched",
+  "significant-milestone-reached-in-historic-prabhupada-film-restoration-project": "Significant Milestone Reached in Historic Prabhupada Film Restoration Project",
+  "new-book-shares-srila-prabhupadas-instructions-on-health": "New Book Shares Srila Prabhupada’s Instructions on Health",
+  "tribhuvanatha-das-remembrance-festival-celebrates-legendary-preacher": "Tribhuvanatha Das Remembrance Festival Celebrates Legendary Preacher",
+  "gbc-executive-committee-shares-statement-on-the-sudden-passing-of-hh-badrinarayan-swami": "GBC Executive Committee Shares Statement on the Sudden Passing of HH Badrinarayan Swami",
+  "classes-underway-at-mayapurs-deity-worship-academy": "Classes Underway at Mayapur’s Deity Worship Academy",
+  "jiva-goswamis-gopala-champu-gets-new-translation": "Jiva Goswami’s Gopala-champu Gets New Translation",
+  "pm-modi-honors-jagattarini-dasi-on-radio-broadcast": "PM Modi Honors Jagattarini Dasi on Radio Broadcast",
+  "moscow-devotees-celebrate-40th-anniversary-of-prabhupadas-visit": "Moscow Devotees Celebrate 40th Anniversary of Prabhupada’s Visit",
+  "iskcon-perth-celebrates-50th-anniversary-of-srila-prabhupadas-historic-visit": "ISKCON Perth Celebrates 50th Anniversary of Srila Prabhupada’s Historic Visit",
+  "iskcon-uk-hit-hard-by-covid-19-uk-gbc-exhorts-devotees-to-comply-with-all-government-directives": "ISKCON UK Hit Hard by COVID-19; UK GBC Exhorts Devotees to Comply with All Government Directives",
+  "new-prabhupada-biography-comes-for-iskcons-50th": "New Prabhupada Biography Comes for ISKCON’s 50th",
+  "the-legacy-of-the-bhaktivedanta-institute-toward-fulfilling-srila-prabhupadas-vision": "Fulfilling Srila Prabhupada’s Vision",
+  "prabhupada-seminars-loving-prabhupada-is-easy": "Prabhupada Seminars: “Loving Prabhupada is Easy”",
+  "dishes-with-a-difference": "Dishes With a Difference",
+  "hari-sauri-retires-bhaktivedanta-research-centre-continues": "Hari Sauri Retires, Bhaktivedanta Research Centre Continues",
+  "ananta-shanti-das-prabhupadas-first-russian-disciple-passes-away": "Ananta Shanti Das, Prabhupada’s First Russian Disciple Passes Away",
+  "book-review-krishnas-wonderful-form-a-guide-for-the-perplexed-by-krishna-kshetra-swami": "Book Review: “Krishna’s Wonderful Form – A Guide for the Perplexed” by Krishna Kshetra Swami",
 };
 export const news = (slug: string): Source => {
-  const name = ARTICLES[slug.replace(/^(?:bn|hi)\//, "")];
+  const name = ARTICLES[slug];
   if (!name) throw Error("disciples: нет названия статьи " + slug);
   return { title: words(`ISKCON News: ${name}`, `ISKCON News: ${name}`, `इस्कॉन न्यूज़: ${name}`, `ইসকন নিউজ: ${name}`), url: "https://iskconnews.org/" + slug + "/" };
 };
@@ -35,7 +57,7 @@ export const chapter = (n: number): Source => ({
   title: words("Śrīla Prabhupāda-līlāmṛta, chapter " + n, "Шрила Прабхупада-лиламрита, глава " + n, "श्रील प्रभुपाद-लीलामृत, अध्याय " + n, "শ্রীল প্রভুপাদ-লীলামৃত, অধ্যায় " + n),
   url: "https://vedabase.io/en/library/spl/1/" + n + "/",
 });
-const mukunda = news("bn/mukunda-goswamis-miracle-on-second-avenue-set-for-june-release");
+const mukunda = news("mukunda-goswamis-miracle-on-second-avenue-set-for-june-release");
 const brahmananda = news("prabhupadas-son-brahmananda-das-passes-away");
 const editors = words("Śrīla Prabhupāda chose him as one of the two editors of Back to Godhead in New York.", "В Нью-Йорке Шрила Прабхупада назначил его одним из двух редакторов журнала «Обратно к Богу».", "न्यूयॉर्क में श्रील प्रभुपाद ने उन्हें बैक टु गॉडहेड पत्रिका के दो सम्पादकों में से एक चुना।", "নিউ ইয়র্কে শ্রীল প্রভুপাদ তাঁকে ব্যাক টু গডহেড পত্রিকার দুই সম্পাদকের একজন হিসেবে মনোনীত করেন।");
 type Fact = [keyof typeof labels, Source, ReturnType<typeof words>, date?: string];
@@ -52,7 +74,7 @@ const profiles: Profile[] = [
     "In 1967 she helped open the temple in San Francisco’s Haight-Ashbury district.",
     "В 1967 году она помогла открыть храм в районе Хейт-Эшбери в Сан-Франциско.",
     "1967 में उन्होंने सैन फ़्रांसिस्को के हेट-ऐशबरी इलाके में मन्दिर खोलने में सहयोग दिया।",
-    "১৯৬৭ সালে তিনি সান ফ্রান্সিসকোর হেইট-অ্যাশবেরি এলাকায় মন্দির খুলতে সাহায্য করেন।")]]],
+    "1967 সালে তিনি সান ফ্রান্সিসকোর হেইট-অ্যাশবেরি এলাকায় মন্দির খুলতে সাহায্য করেন।")]]],
   ["Janārdana", "1966-09-09", [["service", {
     title: words("Śrīla Prabhupāda’s letter to Janārdana", "Письмо Шрилы Прабхупады Джанардане", "जनार्दन को श्रील प्रभुपाद का पत्र", "জনার্দনকে শ্রীল প্রভুপাদের চিঠি"),
     url: "https://vedabase.io/en/library/letters/letter-to-janardana-6/",
@@ -67,11 +89,11 @@ const profiles: Profile[] = [
   ["Brahmānanda", "1966-09-23", [
     ["birth", brahmananda, words("Upper Manhattan, New York", "Верхний Манхэттен, Нью-Йорк", "अपर मैनहैटन, न्यूयॉर्क", "আপার ম্যানহাটন, নিউ ইয়র্ক"), "1943-07-14"],
     ["departure", brahmananda, words("Vṛndāvana, India", "Вриндаван, Индия", "वृन्दावन, भारत", "বৃন্দাবন, ভারত"), "2015-06-07"],
-    ["service", brahmananda, words("The first president of the New York temple, he helped publish Bhagavad-gītā As It Is in 1968.", "Первый президент нью-йоркского храма. В 1968 году помог издать «Бхагавад-гиту как она есть».", "वे न्यूयॉर्क मन्दिर के पहले अध्यक्ष थे। 1968 में उन्होंने भगवद्गीता यथारूप के प्रकाशन में सहयोग दिया।", "তিনি নিউ ইয়র্ক মন্দিরের প্রথম অধ্যক্ষ ছিলেন। ১৯৬৮ সালে তিনি ভগবদ্গীতা যথাযথ প্রকাশে সাহায্য করেন।")],
+    ["service", brahmananda, words("The first president of the New York temple, he helped publish Bhagavad-gītā As It Is in 1968.", "Первый президент нью-йоркского храма. В 1968 году помог издать «Бхагавад-гиту как она есть».", "वे न्यूयॉर्क मन्दिर के पहले अध्यक्ष थे। 1968 में उन्होंने भगवद्गीता यथारूप के प्रकाशन में सहयोग दिया।", "তিনি নিউ ইয়র্ক মন্দিরের প্রথম অধ্যক্ষ ছিলেন। 1968 সালে তিনি ভগবদ্গীতা যথাযথ প্রকাশে সাহায্য করেন।")],
   ]],
   ["Satsvarūpa", "1966-09-23", [
     ["service", chapter(23), words("He served as secretary of the New York temple.", "Он служил секретарём нью-йоркского храма.", "उन्होंने न्यूयॉर्क मन्दिर के सचिव के रूप में सेवा की।", "তিনি নিউ ইয়র্ক মন্দিরের সম্পাদক হিসেবে সেবা করেন।")],
-    ["book", news("bn/abhay-charan-tv-series-premieres-in-suriname-in-february-2025"), words("Śrīla Prabhupāda-līlāmṛta", "Шрила Прабхупада-лиламрита", "श्रील प्रभुपाद-लीलामृत", "শ্রীল প্রভুপাদ-লীলামৃত")],
+    ["book", news("abhay-charan-tv-series-premieres-in-suriname-in-february-2025"), words("Śrīla Prabhupāda-līlāmṛta", "Шрила Прабхупада-лиламрита", "श्रील प्रभुपाद-लीलामृत", "শ্রীল প্রভুপাদ-লীলামৃত")],
   ]],
   ["Gargamuni", "1966-10-23", [["service", chapter(21), words(
     "He found a printing press in Queens for Back to Godhead and helped assemble the magazine.", "Он нашёл в Куинсе печатную машину для журнала «Обратно к Богу» и участвовал в сборке номеров.", "उन्होंने बैक टु गॉडहेड के लिए क्वीन्स में छपाई की मशीन ढूँढ़ी और पत्रिका की प्रतियाँ तैयार करने में हाथ बँटाया।", "তিনি ব্যাক টু গডহেডের জন্য কুইন্সে ছাপার যন্ত্র খুঁজে পান এবং পত্রিকার কপি তৈরিতে সাহায্য করেন।")]]],
@@ -85,12 +107,12 @@ const profiles: Profile[] = [
 
 export function profilesFor(people: [string, string, string, string, ...unknown[]][], lang: Lang) {
   const cards: Record<number, { label: string; value: string; date?: string; source: string; url: string }[]> = {};
-  for (const [name, date, facts] of [...profiles, ...profiles1967(), ...profiles1968()]) {
+  for (const [name, date, facts] of [...profiles, ...profiles1967(), ...profiles1968(), ...profiles1969to1971(), ...profiles1972()]) {
     const matches = people.flatMap(([en, , , initiation], i) => en === name && initiation === date ? [i] : []);
     const index = matches[0];
     if (matches.length !== 1 || cards[index]) throw new Error(`disciples: проверьте имя и посвящение: ${name}, ${date}`);
     cards[index] = facts.map(([kind, ref, text, day]) => {
-      if (!text[lang]?.trim() || !ref.title[lang]?.trim() || !/^https:\/\/(vedabase\.io|iskconnews\.org|www\.jayapatakaswami\.com)\//.test(ref.url))
+      if (!text[lang]?.trim() || !ref.title[lang]?.trim() || !/^https:\/\/(vedabase\.io|iskconnews\.org|www\.jayapatakaswami\.com|gbc\.iskcon\.org|iskconroorkee\.in)\//.test(ref.url))
         throw new Error(`disciples: нет текста или источника: ${name}, ${lang}, ${kind}`);
       if (day && new Date(day).toISOString().slice(0, 10) !== day) throw new Error(`disciples: неверная дата: ${name}, ${day}`);
       return { label: labels[kind][lang], value: text[lang], date: day, source: ref.title[lang], url: ref.url };

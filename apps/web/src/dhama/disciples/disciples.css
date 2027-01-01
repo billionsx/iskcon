@@ -41,10 +41,10 @@ h1 { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(-
 /* годы и места */
 #years { padding: var(--section) var(--side) 0; }
 .total { font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); text-wrap: balance; }
-#facet { display: inline-flex; margin: 28px 0 0; padding: 3px; border: 0; border-radius: 980px; background: var(--d-field); }
-#facet label { position: relative; cursor: pointer; } #facet input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-#facet span { display: grid; place-items: center; min-width: 104px; height: 38px; padding: 0 18px; border-radius: 19px; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); transition: background-color var(--move-fade) var(--apple-ease); }
-#facet input:checked + span { background: var(--d-well); } #facet input:focus-visible + span { outline: 2px solid var(--d-ink); outline-offset: 2px; }
+#facet, #step-filter { display: inline-flex; margin: 28px 0 0; padding: 3px; border: 0; border-radius: 980px; background: var(--d-field); }
+#facet label, #step-filter label { position: relative; cursor: pointer; } #facet input, #step-filter input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+#facet span, #step-filter span { display: grid; place-items: center; min-width: 104px; height: 38px; padding: 0 18px; border-radius: 19px; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); transition: background-color var(--move-fade) var(--apple-ease); }
+#facet input:checked + span, #step-filter input:checked + span { background: var(--d-well); } #facet input:focus-visible + span, #step-filter input:focus-visible + span, #step-filter[data-keyboard] input:focus + span { outline: 2px solid var(--d-ink); outline-offset: 2px; }
 #pick { margin-top: 32px; } #years[data-mode="y"] #at, #years[data-mode="p"] #bars { display: none; }
 .exact { margin-top: 28px; color: var(--d-ink-2); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
 /* iPhone: год строкой, полоса показывает, сколько имён */
@@ -128,3 +128,17 @@ blockquote footer { margin-top: 24px; color: var(--d-ink-2); font-size: var(--t-
   #at ul { grid-template-columns: repeat(4, 1fr); column-gap: 40px; }
   .g { grid-template-columns: 1fr 3fr; } .g ul { grid-template-columns: repeat(3, 1fr); } .first .g ul { grid-template-columns: 1fr 1fr; }
 }
+
+/* Initiation stages use the same native-looking segmented control and existing surface. */
+#step-filter { display: flex; width: fit-content; max-width: 100%; flex-wrap: wrap; }
+#step-filter label { flex: 1 1 auto; }
+#step-filter span { min-width: 44px; min-height: 44px; height: auto; padding: 0 var(--sp-3); text-align: center; }
+#who h3 { margin-top: var(--sp-6); font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); }
+#who dl.steps { margin-top: var(--sp-3); }
+#who .steps dt { color: var(--d-ink); font-weight: 600; }
+#who .step-number { color: var(--d-ink-2); font-weight: 400; }
+#who .step-place, #who .step-name { display: block; }
+#who .steps a { display: flex; align-items: center; min-height: 44px; color: inherit; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); overflow-wrap: anywhere; }
+#who .steps dd { overflow-wrap: anywhere; }
+#who { max-height: calc(100% - env(safe-area-inset-top, 0px)); overflow-y: auto; }
+.w span { flex: 0 1 auto; }
