@@ -1,0 +1,44 @@
+https://mahabhava.com/ru · chromium 1440x900 сеть без ограничений
+{"первый экран в странице":91,"приложение встало":91,"живая страница":1508,"есть что прокручивать":1508,"меню в странице":1578,"меню видно":1583,"первый экран убран":1659,"nav":{"ttfb":33,"dcl":107,"load":107},"прокрутка работает":1606,"загрузок страницы":2,"с начала, мс":4679}
+запросов 44, всего 0.09 МБ
+    50 →     72 мс     -1 КБ font /assets/GentiumBookPlus-Regular.sub-C9QD0XdK.woff2
+    50 →     90 мс     -1 КБ script /assets/styles-DrPfdRxR.js
+    50 →     90 мс     -1 КБ script /assets/react-vendor-D7IcJDl8.js
+    50 →     94 мс     -1 КБ script /assets/index-BGdwbqFR.js
+    51 →     79 мс     -1 КБ stylesheet /assets/styles-CyiNjzpE.css
+    51 →     94 мс     -1 КБ script /assets/pdf-DabD_fQg.js
+    52 →     85 мс     -1 КБ stylesheet /assets/menu-97_0AbIW.css
+    52 →     85 мс     -1 КБ stylesheet /assets/ContentDetailPage-DpmLr3yX.css
+    52 →     85 мс     -1 КБ stylesheet /assets/standard-Cb_31GKk.css
+    52 →     86 мс     -1 КБ image /media/chronicle/anudasa-857.jpg
+    52 →     94 мс     -1 КБ script /assets/voice-APRb7VMK.js
+    52 →     94 мс     -1 КБ script /assets/menu.client-MOG3m-HS.js
+    52 →     95 мс     -1 КБ script /assets/Skt-B379gh7D.js
+    52 →     95 мс      0 КБ script /beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092
+    52 →     97 мс     -1 КБ script /assets/ContentDetailPage-CwV4NH0Y.js
+    86 →   1331 мс     73 КБ fetch /api/content/detail?slug=mahabhava
+   143 →    191 мс      1 КБ fetch /api/auth/me
+   194 →    197 мс     -1 КБ script /assets/AcharyaScreen-rorCFe7U.js
+   195 →    199 мс     -1 КБ script /assets/BooksHub-CI0D4yiR.js
+   195 →    204 мс     -1 КБ script /assets/BookHeroCard-Bz26lEYw.js
+   195 →    204 мс     -1 КБ script /assets/bookSearch-CAvZX7uw.js
+   195 →    206 мс     -1 КБ script /assets/reading-CJ09202p.js
+   195 →    206 мс     -1 КБ script /assets/PracticeHub-De7F6AhZ.js
+   195 →    206 мс     -1 КБ script /assets/bookCatalog-BlMw5V5m.js
+   195 →    206 мс     -1 КБ script /assets/AccountScreen-DRQGtba1.js
+  1517 →   1518 мс     -1 КБ font /assets/GentiumBookPlus-Italic.sub-BdcGvksp.woff2
+  1517 →   1519 мс     -1 КБ image /iskcon.svg
+  1517 →   1548 мс     -1 КБ image /mahabhava-dhama-logo-2009-white.svg
+  1517 →   1548 мс     -1 КБ image /media/chronicle/anudasa-857.jpg
+  1632 →   1663 мс     -1 КБ image /assets/champa-DdejLNr-.webp
+  1632 →   1705 мс     -1 КБ image /media/t1280/site/454ee250cf5a8afc39a4.webp
+  1632 →   1705 мс     -1 КБ image /assets/flora-Sb_-_6NB.webp
+  2471 →   2611 мс     -1 КБ fetch /media/earth/form.webp
+  2471 →   2611 мс     -1 КБ fetch /media/earth/land.webp
+  2610 →   2740 мс     -1 КБ fetch /assets/creeper-B4M0uv0m.webp
+  3172 →   3425 мс     -1 КБ fetch /assets/creeper-B_dG9sHM.mp4
+  3261 →   3266 мс     -1 КБ image /assets/creeper-B4M0uv0m.webp
+  3665 →   3843 мс     -1 КБ fetch /assets/vraja-d-wLJzZ_UA.webp
+  3666 →   3843 мс     -1 КБ fetch /assets/vraja-bud-Dl3NsAK_.webp
+  3666 →   3843 мс     -1 КБ fetch /assets/nava-d-e83cpthG.webp
+  4176 →   4328 мс     -1 КБ fetch /?_u=1798834003730
