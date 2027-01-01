@@ -1523,7 +1523,7 @@ function useReadProgress(o: {
 
 /* ───────── Глава ───────── */
 /* ───────── Глава ───────── */
-function ChapterPage({ chapter, chapters, hierOrder, hierWeights, divisionInfo, bookTitle, work = "bg", hierarchical = false, onOpenVerse, onBack, onMenuAction, onQr, flash, scrollToVerse, onConsumeScroll, prevChapter, nextChapter, onOpenChapter, onToContents }: { chapter: ChapterRow; chapters?: ChapterRow[] | null; hierOrder?: string[] | null; hierWeights?: number[] | null; divisionInfo?: { num: string; title: string; slug: string } | null; bookTitle: string; work?: string; hierarchical?: boolean; onOpenVerse: (ref: string) => void; onBack: () => void; onMenuAction: (id: string) => void; onQr: (url: string, data: QrData) => void; flash: (m: string) => void; scrollToVerse?: string | null; onConsumeScroll?: () => void; prevChapter?: ChapterRow | null; nextChapter?: ChapterRow | null; onOpenChapter?: (ch: ChapterRow) => void; onToContents?: (chId: string) => void }) {
+function ChapterPage({ Heading = "h1", splitReader = false, chapter, chapters, hierOrder, hierWeights, divisionInfo, bookTitle, work = "bg", hierarchical = false, onOpenVerse, onBack, onMenuAction, onQr, flash, scrollToVerse, onConsumeScroll, prevChapter, nextChapter, onOpenChapter, onToContents }: { Heading?: "h1" | "h2"; splitReader?: boolean; chapter: ChapterRow; chapters?: ChapterRow[] | null; hierOrder?: string[] | null; hierWeights?: number[] | null; divisionInfo?: { num: string; title: string; slug: string } | null; bookTitle: string; work?: string; hierarchical?: boolean; onOpenVerse: (ref: string) => void; onBack: () => void; onMenuAction: (id: string) => void; onQr: (url: string, data: QrData) => void; flash: (m: string) => void; scrollToVerse?: string | null; onConsumeScroll?: () => void; prevChapter?: ChapterRow | null; nextChapter?: ChapterRow | null; onOpenChapter?: (ch: ChapterRow) => void; onToContents?: (chId: string) => void }) {
   const [verses, setVerses] = useState<ChapterVerse[] | null>(null);
   const [intro, setIntro] = useState<Block[] | null>(null);
   const [flashVref, setFlashVref] = useState<string | null>(null);
@@ -1722,7 +1722,7 @@ function ChapterPage({ chapter, chapters, hierOrder, hierWeights, divisionInfo, 
   };
 
   return (
-    <div className="rd-page rd-chapter" style={{ background: PAPER }}>
+    <div className="rd-page rd-chapter" style={{ background: PAPER, ...(splitReader ? { left: 0, right: "auto", width: 380, maxWidth: 380, margin: 0 } : {}) }}>
       <header style={{ flexShrink: 0, height: 56, display: "flex", alignItems: "center", gap: 4, padding: "0 6px", background: PAPER, borderBottom: `0.5px solid ${collapsed ? LINE : "transparent"}`, transition: "border-color .2s", zIndex: 2 }}>
         <NavBtn ariaLabel={tx("Назад")} onClick={onBack}><BackIcon size={22} /></NavBtn>
         <div style={{ flex: 1, minWidth: 0, textAlign: "left", paddingLeft: 4, opacity: collapsed ? 1 : 0, transform: collapsed ? "none" : "translateY(3px)", transition: "opacity .2s, transform .2s" }}>
@@ -1747,7 +1747,7 @@ function ChapterPage({ chapter, chapters, hierOrder, hierWeights, divisionInfo, 
         <div style={{ margin: "0 auto", padding: "16px 22px calc(40px + env(safe-area-inset-bottom) + var(--player-extra))" }}>
           <div style={{ textAlign: "center", marginBottom: 2 }}>
             <div className="t-kicker" style={{ color: GOLDT, marginBottom: 12 }}>{chNo(chapter.number)}{divEyebrow ? ` · ${divEyebrow}` : ""}</div>
-            <h1 style={{ margin: 0, fontSize: "var(--text-display)", lineHeight: 1.1, fontWeight: 800, letterSpacing: "-0.025em", color: INK }}>{renderTitle(chapter.title_ru)}</h1>
+            <Heading style={{ margin: 0, fontSize: "var(--text-display)", lineHeight: 1.1, fontWeight: 800, letterSpacing: "-0.025em", color: INK }}>{renderTitle(chapter.title_ru)}</Heading>
             <div style={{ marginTop: 10, fontSize: "var(--text-footnote)", color: INK2 }}>{(LIB && chapter.verses) || (verses?.length ?? chapter.verses)} {plural((LIB && chapter.verses) || (verses?.length ?? chapter.verses), "стих", "стиха", "стихов")}</div>
           </div>
           <Ornament />
@@ -2207,7 +2207,7 @@ function ProseBlock({ text, fontSize, lineHeight, color, top }: { text: string; 
     </div>
   );
 }
-function ProseChapterPage({ chapter, chapters, bookTitle, work = "brs", onBack, onMenuAction, onQr, flash, onOpenChapter, onToContents }: { chapter: ChapterRow; chapters: ChapterRow[] | null; bookTitle: string; work?: string; onBack: () => void; onMenuAction: (id: string) => void; onQr: (url: string, data: QrData) => void; flash: (m: string) => void; onOpenChapter: (ch: ChapterRow) => void; onToContents: (chId: string) => void }) {
+function ProseChapterPage({ Heading = "h1", splitReader = false, chapter, chapters, bookTitle, work = "brs", onBack, onMenuAction, onQr, flash, onOpenChapter, onToContents }: { Heading?: "h1" | "h2"; splitReader?: boolean; chapter: ChapterRow; chapters: ChapterRow[] | null; bookTitle: string; work?: string; onBack: () => void; onMenuAction: (id: string) => void; onQr: (url: string, data: QrData) => void; flash: (m: string) => void; onOpenChapter: (ch: ChapterRow) => void; onToContents: (chId: string) => void }) {
   const [paras, setParas] = useState<ProsePara[] | null>(null);
   const [blocks, setBlocks] = useState<Block[] | null>(null);
   const [collapsed, setCollapsed] = useState(false);
@@ -2309,7 +2309,7 @@ function ProseChapterPage({ chapter, chapters, bookTitle, work = "brs", onBack, 
   };
 
   return (
-    <div className="rd-page rd-chapter" style={{ background: PAPER }}>
+    <div className="rd-page rd-chapter" style={{ background: PAPER, ...(splitReader ? { left: 0, right: "auto", width: 380, maxWidth: 380, margin: 0 } : {}) }}>
       <header style={{ flexShrink: 0, height: 56, display: "flex", alignItems: "center", gap: 4, padding: "0 6px", background: PAPER, borderBottom: `0.5px solid ${collapsed ? LINE : "transparent"}`, transition: "border-color .2s", zIndex: 2 }}>
         <NavBtn ariaLabel={tx("Назад")} onClick={onBack}><BackIcon size={22} /></NavBtn>
         <div style={{ flex: 1, minWidth: 0, textAlign: "center", opacity: collapsed ? 1 : 0, transform: collapsed ? "none" : "translateY(3px)", transition: "opacity .2s, transform .2s" }}>
@@ -2326,7 +2326,7 @@ function ProseChapterPage({ chapter, chapters, bookTitle, work = "brs", onBack, 
         <div style={{ margin: "0 auto", padding: "16px 24px calc(48px + env(safe-area-inset-bottom) + var(--player-extra))" }}>
           <div style={{ textAlign: "center", marginBottom: 2 }}>
             {numbered && !isText(chapter.title_ru) && <div className="t-kicker" style={{ color: GOLDT, marginBottom: 12 }}>{chNo(chapter.number)}</div>}
-            <h1 style={{ margin: 0, fontSize: "var(--text-title1)", lineHeight: 1.14, fontWeight: 800, letterSpacing: "-0.022em", color: INK }}>{renderTitle(chapter.title_ru)}</h1>
+            <Heading style={{ margin: 0, fontSize: "var(--text-title1)", lineHeight: 1.14, fontWeight: 800, letterSpacing: "-0.022em", color: INK }}>{renderTitle(chapter.title_ru)}</Heading>
           </div>
           <Ornament />
 
@@ -2380,13 +2380,22 @@ function ProseChapterPage({ chapter, chapters, bookTitle, work = "brs", onBack, 
 }
 
 
-function VerseReader({ refStr, bookTitle, work = "bg", chapters, hierOrder, hierWeights, hierDivByCh, onNavigate, onClose, onToChapter, flash, onMenuAction, onQr }: { refStr: string; bookTitle: string; work?: string; chapters: ChapterRow[] | null; hierOrder?: string[] | null; hierWeights?: number[] | null; hierDivByCh?: Record<string, { num: string; title: string; slug: string }> | null; onNavigate: (ref: string) => void; onClose: () => void; onToChapter: () => void; flash: (m: string) => void; onMenuAction: (label: string) => void; onQr: (url: string, data: QrData) => void }) {
+function VerseReader({ semanticHeading = false, splitReader = false, navigationFocus, onConsumeNavigationFocus, refStr, bookTitle, work = "bg", chapters, hierOrder, hierWeights, hierDivByCh, onNavigate, onClose, onToChapter, flash, onMenuAction, onQr }: { semanticHeading?: boolean; splitReader?: boolean; navigationFocus?: number | null; onConsumeNavigationFocus?: () => void; refStr: string; bookTitle: string; work?: string; chapters: ChapterRow[] | null; hierOrder?: string[] | null; hierWeights?: number[] | null; hierDivByCh?: Record<string, { num: string; title: string; slug: string }> | null; onNavigate: (ref: string) => void; onClose: () => void; onToChapter: () => void; flash: (m: string) => void; onMenuAction: (label: string) => void; onQr: (url: string, data: QrData) => void }) {
   const [data, setData] = useState<VerseDetail | null>(null);
   const [error, setError] = useState(false);
   const [vMenu, setVMenu] = useState(false);
   const vMoreRef = useRef<HTMLSpanElement>(null);
   const verseContentRef = useRef<HTMLDivElement>(null);
   const vScrollRef = useRef<HTMLDivElement>(null);
+  const readerPageRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (!semanticHeading || navigationFocus == null || !data) return;
+    const page = readerPageRef.current;
+    const target = page?.querySelectorAll<HTMLButtonElement>(":scope > nav button")[navigationFocus];
+    if (target && !target.disabled) target.focus({ preventScroll: true });
+    else page?.querySelector<HTMLElement>(":scope > header button")?.focus({ preventScroll: true });
+    onConsumeNavigationFocus?.();
+  }, [data, navigationFocus, semanticHeading, onConsumeNavigationFocus]);
   const [vProg, setVProg] = useState<{ idx: number; total: number; weight: number; totalWeight: number } | null>(null);
   const player = usePlayer();
   // ЗКН-Н092: оглавление читаем через ref — адрес стиха обязан строиться из живого
@@ -2508,12 +2517,13 @@ function VerseReader({ refStr, bookTitle, work = "bg", chapters, hierOrder, hier
     catch { flash(url); }
   };
 
+  const VerseTitle = semanticHeading ? "h1" : "div";
   return (
-    <div className="rd-page rd-verse" style={{ background: PAPER }}>
+    <div ref={readerPageRef} className="rd-page rd-verse" style={{ background: PAPER, ...(splitReader ? { left: 380, right: 0, width: "auto", minWidth: 0, margin: 0 } : {}) }}>
       <header style={{ flexShrink: 0, height: 54, display: "flex", alignItems: "center", gap: 1, padding: "0 6px", background: PAPER, borderBottom: `0.5px solid ${LINE}`, zIndex: 3 }}>
         <NavBtn ariaLabel={tx("Закрыть")} onClick={onClose}><BackIcon size={22} /></NavBtn>
         <div style={{ flex: 1, minWidth: 0, paddingLeft: 2 }}>
-          <div style={{ fontSize: "var(--text-subhead)", fontWeight: 700, letterSpacing: "-0.01em", color: INK, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{data?.label ?? refStr}</div>
+          <VerseTitle style={{ margin: 0, fontSize: "var(--text-subhead)", fontWeight: 700, letterSpacing: "-0.01em", color: INK, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{data?.label ?? refStr}</VerseTitle>
           <div style={{ fontSize: "var(--text-caption2)", color: INK2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{(() => {
             const parts: string[] = [];
             if (chapterNo) parts.push(chNo(chapterNo));
@@ -2699,6 +2709,15 @@ function verseIn(list: ChapterVerse[], want: string): string | null {
 
 /* ═════════ MAIN ═════════ */
 export function BookDetailPage({ book, onBack, onDonate, onOpenCart, about, author, initialTarget }: { book: BookData; onBack: () => void; onDonate: () => void; onOpenCart: () => void; about?: ReactNode; author?: ReactNode; initialTarget?: { div?: string | null; chapter: string | null; verse: string | null } | null }) {
+  const [darkLibrary, setDarkLibrary] = useState(() => LIB && typeof document !== "undefined" && document.documentElement.getAttribute("data-theme") === "dark");
+  useEffect(() => {
+    if (!LIB) return;
+    const root = document.documentElement;
+    const update = () => setDarkLibrary(root.getAttribute("data-theme") === "dark");
+    const observer = new MutationObserver(update);
+    observer.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    update(); return () => observer.disconnect();
+  }, []);
   const [idx, setIdx] = useState(0);
   const [inCart, setInCart] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -2728,6 +2747,99 @@ export function BookDetailPage({ book, onBack, onDonate, onOpenCart, about, auth
   const [chapterScrollTo, setChapterScrollTo] = useState<string | null>(null); // стих, к которому проскроллить главу при «К главе»
   const [contentsFlashId, setContentsFlashId] = useState<string | null>(null); // глава, которую подсветить в содержании при «К содержанию»
   const bookContentRef = useRef<HTMLDivElement>(null);
+  const readerOpen = !!readerRef;
+  const chapterOpen = !!openChapter;
+  const [narrowReader, setNarrowReader] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width:1068px)").matches);
+  useEffect(() => {
+    if (!LIB) return;
+    const mq = window.matchMedia("(max-width:1068px)");
+    const update = () => setNarrowReader(mq.matches);
+    mq.addEventListener("change", update); update();
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  // Перекрытый лист не должен оставаться в дереве доступности или Tab даже при запоздалом пересчёте CSS браузером.
+  useLayoutEffect(() => {
+    if (!darkLibrary || (!chapterOpen && !readerOpen)) return;
+    const root = bookContentRef.current?.parentElement;
+    if (!root) return;
+    const hidden = [root.querySelector<HTMLElement>(":scope > header"), bookContentRef.current,
+      root.parentElement?.querySelector<HTMLElement>(":scope > .bk ~ .lib-end")];
+    if (readerOpen && narrowReader) hidden.push(root.querySelector<HTMLElement>(":scope > .rd-chapter"));
+    const previous = hidden.filter((el): el is HTMLElement => !!el).map((el) => {
+      const old = { el, inert: el.inert, aria: el.getAttribute("aria-hidden"), visibility: el.style.getPropertyValue("visibility"), priority: el.style.getPropertyPriority("visibility") };
+      el.inert = true; el.setAttribute("aria-hidden", "true"); el.style.setProperty("visibility", "hidden", "important");
+      return old;
+    });
+    return () => { for (const old of previous) {
+      old.el.inert = old.inert;
+      if (old.aria === null) old.el.removeAttribute("aria-hidden"); else old.el.setAttribute("aria-hidden", old.aria);
+      if (old.visibility) old.el.style.setProperty("visibility", old.visibility, old.priority); else old.el.style.removeProperty("visibility");
+    } };
+  }, [darkLibrary, chapterOpen, readerOpen, narrowReader]);
+  // WebKit иногда оставляет фиксированному листу прежнюю ширину после смены режима.
+  // Пересчитываем только при реальном расхождении, до отрисовки кадра, без потери места чтения.
+  useLayoutEffect(() => {
+    if (!darkLibrary || !chapterOpen) return;
+    const root = bookContentRef.current?.parentElement;
+    const chapter = root?.querySelector<HTMLElement>(":scope > .rd-chapter");
+    if (!root || !chapter) return;
+    const expected = readerOpen && !narrowReader ? 380 : root.getBoundingClientRect().width;
+    if (Math.abs(chapter.getBoundingClientRect().width - expected) <= 1) return;
+    const scroll = chapter.querySelector<HTMLElement>(":scope > div");
+    const top = scroll?.scrollTop ?? 0;
+    const display = chapter.style.getPropertyValue("display"), priority = chapter.style.getPropertyPriority("display");
+    chapter.style.setProperty("display", "none");
+    void chapter.offsetWidth;
+    if (display) chapter.style.setProperty("display", display, priority); else chapter.style.removeProperty("display");
+    void chapter.offsetWidth;
+    if (scroll) scroll.scrollTop = top;
+  }, [darkLibrary, chapterOpen, readerOpen, narrowReader]);
+  const readerWasOpen = useRef(false);
+  const readerReturnFocus = useRef<HTMLElement | null>(null);
+  const readerReturnRef = useRef<string | null>(null);
+  const readerReturnTop = useRef<number | null>(null);
+  // Привязка к строке, а не к абсолютному scrollTop: при раскрытии соседнего
+  // листа строки главы переносятся и прежний scrollTop указывает на другой стих.
+  const alignReaderRow = (row: HTMLElement, top: number) => {
+    const scroll = row.closest(".rd-chapter")?.querySelector<HTMLElement>(":scope > div");
+    if (scroll) scroll.scrollTop += row.getBoundingClientRect().top - scroll.getBoundingClientRect().top - top;
+  };
+  const readerNavigationFocus = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    const wasOpen = readerWasOpen.current;
+    readerWasOpen.current = readerOpen;
+    if (!darkLibrary || wasOpen === readerOpen) return;
+    const root = bookContentRef.current?.parentElement;
+    if (readerOpen) {
+      if (!narrowReader && readerReturnFocus.current && readerReturnTop.current !== null) {
+        alignReaderRow(readerReturnFocus.current, readerReturnTop.current);
+      }
+      root?.querySelector<HTMLElement>(".rd-verse > header button")?.focus({ preventScroll: true });
+    } else {
+      const opener = readerReturnFocus.current, ref = readerReturnRef.current, top = readerReturnTop.current;
+      readerReturnTop.current = null;
+      readerReturnFocus.current = null; readerReturnRef.current = null; readerNavigationFocus.current = null;
+      // История может пересобрать список главы после первого кадра. Возвращаемся по ключу стиха, не по старому DOM.
+      let frame = 0, raf = 0, last: HTMLElement | null = null;
+      const restore = () => {
+        const now = bookContentRef.current?.parentElement;
+        if (!now) return;
+        const active = document.activeElement;
+        if (active && active !== document.body && active !== last && active !== opener && !active.closest(".rd-verse")) return;
+        const rows = now.querySelectorAll<HTMLElement>(".rd-chapter [data-vref]");
+        const row = ref ? Array.from(rows).find((el) => el.dataset.vref === ref)?.querySelector<HTMLElement>("button") : null;
+        const target = row ?? (opener?.isConnected ? opener : (!ref || frame > 25 ? now.querySelector<HTMLElement>(".rd-chapter > header button, :scope > header button") : null));
+        if (target && getComputedStyle(target).visibility === "visible") {
+          if (active !== target) target.focus({ preventScroll: true });
+          if (row && row !== last && top !== null && !chapterScrollTo) alignReaderRow(row, top);
+          last = target;
+        }
+        if (++frame < 60) raf = requestAnimationFrame(restore);
+      };
+      raf = requestAnimationFrame(restore);
+      return () => cancelAnimationFrame(raf);
+    }
+  }, [darkLibrary, readerOpen]);
   const bookPrintRef = useRef<HTMLDivElement>(null);
   const [bookPrint, setBookPrint] = useState<{ chapters: ChapterRow[]; versesByCh: Record<string, ChapterVerse[]> } | null>(null);
   const [bookPct, setBookPct] = useState(0);
@@ -2934,6 +3046,9 @@ export function BookDetailPage({ book, onBack, onDonate, onOpenCart, about, auth
   useEffect(() => {
     if (navLock.current || typeof window === "undefined") return;
     if (book.hierarchical) {
+      // На прямом входе дождаться оглавления: иначе push книги и replace главы
+      // создают две одинаковые записи главы и «Назад» не выходит из неё.
+      if (darkLibrary && initialTarget?.chapter && !chapterOrder) return;
       const base = bookPath(book.work);
       let path = base;
       /* ЗКН-Н079 + ЗКН-Н092: адрес строит ОДИН модуль по ключу раздела (id + number).
@@ -3176,7 +3291,7 @@ export function BookDetailPage({ book, onBack, onDonate, onOpenCart, about, auth
   };
 
   return (
-    <div className="bk" style={{ position: "relative", minHeight: "100%", background: PAPER, paddingBottom: "calc(env(safe-area-inset-bottom,0px) + 32px)" }}>
+    <div className="bk" data-reader-layer={darkLibrary ? (readerRef ? "verse" : openChapter ? "chapter" : undefined) : undefined} style={{ position: "relative", minHeight: "100%", background: PAPER, paddingBottom: "calc(env(safe-area-inset-bottom,0px) + 32px)" }}>
       {/* scroll-aware top bar — persistent back; all actions live in the card below */}
       <header style={{ position: "sticky", top: 0, zIndex: 30, height: 52, display: "flex", alignItems: "center", gap: 4, padding: "0 14px", transition: "background .2s, border-color .2s", background: scrolled ? "var(--rd-bar, rgba(255,255,255,0.82))" : "transparent", backdropFilter: scrolled ? "blur(40px) saturate(180%)" : "none", WebkitBackdropFilter: scrolled ? "blur(40px) saturate(180%)" : "none", borderBottom: "0.5px solid transparent" }}>
         <button type="button" aria-label={tx("Назад")} onClick={onBack} style={{ display: "grid", height: 38, width: 38, placeItems: "center", borderRadius: "50%", border: "none", background: "var(--rd-fill, rgba(0,0,0,0.05))", color: INK, cursor: "pointer", flexShrink: 0 }}><BackIcon size={22} /></button>
@@ -3223,9 +3338,9 @@ export function BookDetailPage({ book, onBack, onDonate, onOpenCart, about, auth
         </button>
       )}
       {openChapter && (book.prose || openChapter.prose
-        ? <ProseChapterPage chapter={openChapter} chapters={chapterOrder} bookTitle={bookFullTitle(book)} work={book.work} onBack={goBack} onMenuAction={menuAction} onQr={openQr} flash={flash} onOpenChapter={setOpenChapter} onToContents={toContents} />
-        : <ChapterPage chapter={openChapter} chapters={chapters} hierOrder={hierOrder} hierWeights={hierWeights} divisionInfo={hierDivByCh && openChapter ? (hierDivByCh[openChapter.id] ?? null) : null} bookTitle={bookFullTitle(book)} work={book.work} hierarchical={!!book.hierarchical} onOpenVerse={(ref) => setReaderRef(ref)} onBack={goBack} onMenuAction={menuAction} onQr={openQr} flash={flash} scrollToVerse={chapterScrollTo} onConsumeScroll={() => setChapterScrollTo(null)} prevChapter={prevChapter} nextChapter={nextChapter} onOpenChapter={setOpenChapter} onToContents={toContents} />)}
-      {readerRef && <VerseReader key={readerRef} refStr={readerRef} bookTitle={bookFullTitle(book)} work={book.work} chapters={chapters} hierOrder={hierOrder} hierWeights={hierWeights} hierDivByCh={hierDivByCh} onNavigate={setReaderRef} onClose={goBack} onToChapter={goToChapter} flash={flash} onMenuAction={menuAction} onQr={openQr} />}
+        ? <ProseChapterPage Heading={darkLibrary && readerRef ? "h2" : "h1"} splitReader={darkLibrary && readerOpen && !narrowReader} chapter={openChapter} chapters={chapterOrder} bookTitle={bookFullTitle(book)} work={book.work} onBack={goBack} onMenuAction={menuAction} onQr={openQr} flash={flash} onOpenChapter={setOpenChapter} onToContents={toContents} />
+        : <ChapterPage Heading={darkLibrary && readerRef ? "h2" : "h1"} splitReader={darkLibrary && readerOpen && !narrowReader} chapter={openChapter} chapters={chapters} hierOrder={hierOrder} hierWeights={hierWeights} divisionInfo={hierDivByCh && openChapter ? (hierDivByCh[openChapter.id] ?? null) : null} bookTitle={bookFullTitle(book)} work={book.work} hierarchical={!!book.hierarchical} onOpenVerse={(ref) => { if (darkLibrary) { readerReturnRef.current = ref; const rows = bookContentRef.current?.parentElement?.querySelectorAll<HTMLElement>(".rd-chapter [data-vref]"); readerReturnFocus.current = rows ? Array.from(rows).find((el) => el.dataset.vref === ref)?.querySelector<HTMLElement>("button") ?? null : null; const scroll = readerReturnFocus.current?.closest(".rd-chapter")?.querySelector<HTMLElement>(":scope > div"); readerReturnTop.current = !narrowReader && scroll && readerReturnFocus.current ? readerReturnFocus.current.getBoundingClientRect().top - scroll.getBoundingClientRect().top : null; } setReaderRef(ref); }} onBack={goBack} onMenuAction={menuAction} onQr={openQr} flash={flash} scrollToVerse={chapterScrollTo} onConsumeScroll={() => setChapterScrollTo(null)} prevChapter={prevChapter} nextChapter={nextChapter} onOpenChapter={setOpenChapter} onToContents={toContents} />)}
+      {readerRef && <VerseReader key={readerRef} semanticHeading={darkLibrary} splitReader={darkLibrary && !narrowReader} navigationFocus={darkLibrary ? readerNavigationFocus.current : null} onConsumeNavigationFocus={() => { readerNavigationFocus.current = null; }} refStr={readerRef} bookTitle={bookFullTitle(book)} work={book.work} chapters={chapters} hierOrder={hierOrder} hierWeights={hierWeights} hierDivByCh={hierDivByCh} onNavigate={(ref) => { if (darkLibrary) { const buttons = bookContentRef.current?.parentElement?.querySelectorAll<HTMLButtonElement>(".rd-verse > nav button"); const i = buttons ? Array.from(buttons).findIndex((b) => b === document.activeElement) : -1; readerNavigationFocus.current = i >= 0 ? i : null; } setReaderRef(ref); }} onClose={goBack} onToChapter={goToChapter} flash={flash} onMenuAction={menuAction} onQr={openQr} />}
       {bookPrint && (
         <div ref={bookPrintRef} aria-hidden style={{ position: "fixed", left: -10000, top: 0, width: 760 }}>
           <BookPrint book={book} chapters={bookPrint.chapters} versesByCh={bookPrint.versesByCh} />
