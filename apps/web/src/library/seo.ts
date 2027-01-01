@@ -54,6 +54,20 @@ const lines = (s: string) => esc(s).replace(/\n/g, "<br>");
 const href = (p: string) => p.split("/").map(encodeURIComponent).join("/");
 const link = (to: string, words: string) => `<a href="${href(to)}">${esc(words)}</a>`;
 
+/** Короткий вход в чтение. Не грузим оглавления всей полки и не придумываем номера стихов. */
+async function opening(store: Store, side: Side, book: LibBook, l: Lang, toc: Toc, home: string) {
+  const first = rows(toc).find((r) => !r.prose && /^\d/.test(r.number));
+  if (!first) return "";
+  const ch = await file<Chapter>(store, side, book, l, `l/${cid(first)}`);
+  if (!ch?.verses?.length) return "";
+  const path = `${home}/${tailOf(toc, first)}`;
+  return `<section><h2>${link(path, bare(ch.title || first.title_ru))}</h2>${ch.verses.slice(0, 2).map((x) => verseLink(path, x)).join("")}</section>`;
+}
+
+function verseLink(path: string, x: Verse, prefix = "") {
+  return `<p>${prefix}${link(`${path}/${seg(x.ref)}`, x.label)}${x.translation ? ": " + esc(bare(x.translation)) : ""}</p>`;
+}
+
 export interface Fill { title: string; description: string; html: string; ld?: unknown; hint: Hint; /** Файлы, которые экран попросит первыми. */ files: string[] }
 
 /** Слова места без скриптов. none — такого места в книге нет. Чужой адрес (поиск, избранное, заметки) → null. */
@@ -65,7 +79,10 @@ export async function fillLibrary(path: string, origin: string, store: Store): P
   if (!book) {
     const list = side.books.filter((b) => side.ready[l][b.id]), all = list.map((b) => b.title[l].replace(/^«|»$/g, ""));
     const says = lead(`${name}: ${all.join("; ")}`, 175).replace(/; [^;]*…$/, "…");
-    return { title: `${name}. ${site}`, description: says, hint: { way: top }, files: [], html: `<h1>${esc(name)}</h1><ul>${list.map((b) => `<li>${link(`${root}/${b.slug}`, b.title[l])}${b.year ? `, ${esc(b.year[l])}` : ""}<br>${esc(b.about[l])}</li>`).join("")}</ul>${libSides.filter((s) => s !== side).map((s) => `<p>${link(libBase(s, l), s.name[l])}</p>`).join("")}` };
+    const sample = list.find((b) => b.id === "bg" && !side.ready[l][b.id].in);
+    const toc = sample && await file<Toc>(store, side, sample, l, "toc").catch(() => null);
+    const start = sample && toc ? await opening(store, side, sample, l, toc, `${root}/${sample.slug}`).catch(() => "") : "";
+    return { title: `${name}. ${site}`, description: says, hint: { way: top }, files: [], html: `<h1>${esc(name)}</h1><ul>${list.map((b) => `<li>${link(`${root}/${b.slug}`, b.title[l])}${b.year ? `, ${esc(b.year[l])}` : ""}<br>${esc(b.about[l])}${b === sample ? start : ""}</li>`).join("")}</ul>${libSides.filter((s) => s !== side).map((s) => `<p>${link(libBase(s, l), s.name[l])}</p>`).join("")}` };
   }
   const own = side.ready[l][book.id]; if (!own) return { none: true };
   const toc = await file<Toc>(store, side, book, l, "toc"); if (!toc) return tail.length ? { none: true } : null;
@@ -74,11 +91,12 @@ export async function fillLibrary(path: string, origin: string, store: Store): P
   const way: [string, string][] = [...top, [title, `${side.root}/${book.slug}`]];
   const toRow = (c: Row) => `<li>${link(`${home}/${tailOf(toc, c)}`, (/^\d/.test(c.number) && !/\d/.test(c.title_ru) ? `${c.number}. ` : "") + bare(c.title_ru))}</li>`;
   if (!tail.length) {
+    const start = await opening(store, side, book, l, toc, home).catch(() => "");
     const inside = toc.divisions ? toc.divisions.map((d) => `<h3>${esc([d.kick, bare(d.title_ru)].filter(Boolean).join(". "))}</h3><ul>${d.chapters.map(toRow).join("")}</ul>`).join("") : `<ul>${list.map(toRow).join("")}</ul>`;
     /* одной строки о книге мало: дальше идут имена её глав */
     const heads = list.filter((c) => /^\d/.test(c.number)).map((c) => bare(c.title_ru)).filter((x) => !/^(?:Текст|Text|Глава|Chapter) \d+$/i.test(x)), about = book.about[l];
     const says = about.length > 110 || !heads.length ? about : lead(`${about} ${heads.join(". ")}`, 170).replace(/\. [^.]*…$/, ".");
-    return { title: `${title}. ${who}`, description: says, files, ld: { "@context": "https://schema.org", ...ldBook }, hint: { way, twins: Object.fromEntries(has.map((x) => [x, `${libBase(side, x)}/${book.slug}`])) }, html: `<h1>${esc(title)}</h1><p>${esc(who)}</p><p>${esc(about)}</p><h2>${UI.contents[l]}</h2>${inside}<p>${link(root, name)}</p>` };
+    return { title: `${title}. ${who}`, description: says, files, ld: { "@context": "https://schema.org", ...ldBook }, hint: { way, twins: Object.fromEntries(has.map((x) => [x, `${libBase(side, x)}/${book.slug}`])) }, html: `<h1>${esc(title)}</h1><p>${esc(who)}</p><p>${esc(about)}</p>${start}<h2>${UI.contents[l]}</h2>${inside}<p>${link(root, name)}</p>` };
   }
   const n = toc.divisions ? 2 : 1, want = tail.slice(0, n).join("/"), i = list.findIndex((c) => tailOf(toc, c) === want), c = list[i], num = tail[n]; if (!c || tail.length > n + 1) return { none: true };
   const ch = await file<Chapter>(store, side, book, l, `l/${cid(c)}`); if (!ch) return { none: true };
@@ -103,11 +121,29 @@ export async function fillLibrary(path: string, origin: string, store: Store): P
   const k = ch.verses?.findIndex((v) => seg(v.ref) === num) ?? -1, row = ch.verses?.[k]; if (!row) return { none: true };
   const v = await file<Verse>(store, side, book, l, `v/${row.ref}`); if (!v) return { none: true };
   const spot = `${title} ${/^\d/.test(v.ref) ? v.ref : v.label}`, near = (x?: Verse): [string, string] | undefined => x && [`${here}/${seg(x.ref)}`, x.label];
+  // За границей главы доверяем только точной ссылке из файла стиха, а не арифметике номеров.
+  const neighbor = async (step: -1 | 1) => {
+    const prev = step < 0, ref = prev ? v.prev : v.next;
+    const label = l === "ru" ? (prev ? "Предыдущий стих" : "Следующий стих") : (prev ? "Previous verse" : "Next verse");
+    const local = ch.verses?.[k + step];
+    if (local) return verseLink(here, local, label + ": ");
+    if (!ref) return "";
+    const other = list[prev ? i - 1 : i + 1];
+    if (!other || other.prose) return "";
+    const adjacent = await file<Chapter>(store, side, book, l, `l/${cid(other)}`).catch(() => null);
+    const match = adjacent?.verses?.find((x) => x.ref === ref);
+    if (!match) return "";
+    const path = `${home}/${tailOf(toc, other)}`;
+    return verseLink(path, match, label + ": " + link(path, bare(adjacent?.title || other.title_ru)) + ", ");
+  };
+  const navigation = blocks(v.blocks)
+    ? nav(near(ch.verses![k - 1]), near(ch.verses![k + 1]))
+    : `<nav>${(await Promise.all([neighbor(-1), neighbor(1)])).join("")}<p>${link(home, title)}</p></nav>`;
   return {
     title: `${spot}. ${head}`, description: lead(`${scope} ${chapter}.${num}: ${v.translation || head}`), files: [...files, `${folder}v/${encodeURIComponent(row.ref)}.json`],
     ld: { "@context": "https://schema.org", "@type": "CreativeWork", name: spot, url: abs(`${here}/${num}`), inLanguage: own.in ?? l, ...(v.translation ? { abstract: bare(v.translation) } : {}), isPartOf: ldCh },
     hint: { way: [...way, [head, same], [v.label, `${same}/${num}`]], twins: await twins(num) },
-    html: `<h1>${esc(spot)}</h1><p>${link(here, head)}. ${esc(who)}</p>${v.devanagari ? `<p lang="sa">${lines(v.devanagari)}</p>` : ""}${v.translit ? `<p lang="sa-Latn">${lines(v.translit)}</p>` : ""}${v.words ? `<p>${v.words}</p>` : ""}${v.translation ? `<p><strong>${esc(bare(v.translation))}</strong></p>` : ""}${blocks(v.blocks)}${nav(near(ch.verses![k - 1]), near(ch.verses![k + 1]))}`,
+    html: `<h1>${esc(spot)}</h1><p>${link(here, head)}. ${esc(who)}</p>${v.devanagari ? `<p lang="sa">${lines(v.devanagari)}</p>` : ""}${v.translit ? `<p lang="sa-Latn">${lines(v.translit)}</p>` : ""}${v.words ? `<p>${v.words}</p>` : ""}${v.translation ? `<p><strong>${esc(bare(v.translation))}</strong></p>` : ""}${blocks(v.blocks)}${navigation}`,
   };
 }
 
