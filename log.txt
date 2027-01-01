@@ -1,0 +1,31 @@
+  окно place-puri: 337…843 из 1180
+
+══ /ru/bhaktivinoda 820 · экранов 40.5 · находок 2 · 49 с
+  слово разорвано по дефису: 1
+    b-bv-day > bv-sung ×1 | āloka- / praveśa
+  снимок мягкий, крупнее нет: 1
+    /media/persona/bhaktivinoda/family-1022.webp ×1 | bv-near > IMG 0.88
+  окно place-puri: 337…843 из 1180
+
+══ /bhaktivinoda 820 · экранов 40.4 · находок 2 · 47 с
+  слово разорвано по дефису: 1
+    b-bv-day > bv-sung ×1 | āloka- / praveśa
+  снимок мягкий, крупнее нет: 1
+    /media/persona/bhaktivinoda/family-1022.webp ×1 | bv-near > IMG 0.88
+  окно place-puri: 337…843 из 1180
+
+══ /ru/bhaktisiddhanta 820 · экранов 29.3 · находок 0 · 36 с
+  окно place-puri: 337…843 из 1180
+
+══ /bhaktisiddhanta 820 · экранов 28.4 · находок 0 · 35 с
+  окно place-puri: 337…843 из 1180
+
+══ /ru/gaurakishora-das-babaji 820 · экранов 18.2 · находок 0 · 25 с
+
+══ /ru/jagannatha-das-babaji 820 · экранов 12.2 · находок 1 · 16 с
+  снимок мягкий: 1
+    /media/persona/jagannatha-dasa-babaji/portrait-601.webp ×1 | jd-face > IMG 0.72
+  окно place-puri: 337…843 из 1180
+
+══ /ru/praudha-maya 820 · экранов 27.8 · находок 0 · 39 с
+  помеха: картинок без снимка 2 (/media/persona/praudha-maya/devi-front-640.webp грузится, /media/persona/praudha-maya/madana-gopala-640.webp грузится); с сайта не пришло 0 ()
