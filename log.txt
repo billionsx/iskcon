@@ -1,0 +1,16 @@
+  содержание a: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":1132,"more":true,"last":1955,"pane":890,"links":37}
+  содержание b: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":1132,"more":true,"last":1389,"pane":890,"links":37}
+  содержание c: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":1132,"more":false,"last":823,"pane":890,"links":37}
+
+══ /ru 1440 · экранов 49.9 · находок 0 · 102 с
+  содержание a: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":943,"more":true,"last":1766,"pane":890,"links":35}
+  содержание b: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":943,"more":true,"last":1295,"pane":890,"links":35}
+  содержание c: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":943,"more":false,"last":823,"pane":890,"links":35}
+
+══ /ru/lineage 1440 · экранов 44.9 · находок 0 · 81 с
+  содержание a: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":1191,"more":true,"last":2014,"pane":890,"links":43}
+  содержание b: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":1191,"more":true,"last":1419,"pane":890,"links":43}
+  содержание c: {"H":900,"vv":900,"top":10,"bottom":890,"scroll":1191,"more":false,"last":823,"pane":890,"links":43}
+  окно place-puri: 193…707 из 900
+
+══ /ru/bhaktivinoda 1440 · экранов 45.7 · находок 0 · 68 с
