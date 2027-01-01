@@ -1,3 +1,6 @@
+import { profiles1973to1975 } from "./profiles-1973-1975";
+import { profiles1976 } from "./profiles-1976";
+import { profiles1977 } from "./profiles-1977";
 import { profiles1972 } from "./profiles-1972";
 import { profiles1969to1971 } from "./profiles-1969-1971";
 import { profiles1968 } from "./profiles-1968";
@@ -24,6 +27,11 @@ type Fact = [keyof typeof labels, Source, ReturnType<typeof words>, date?: strin
 export type Profile = [name: string, initiation: string, facts: Fact[]];
 // Только опубликованное служение. Разные ученики могут носить одно имя.
 const profiles: Profile[] = [
+  ["Ācārya Prabhākara", "1953", [["service", chapter(7), words(
+    "Śrīla Prabhupāda’s first disciple, he helped organise the League of Devotees in Jhansi and served as its secretary.",
+    "Первый ученик Шрилы Прабхупады. Помогал организовать Лигу преданных в Джханси и служил её секретарём.",
+    "श्रील प्रभुपाद के पहले शिष्य। उन्होंने झाँसी में लीग ऑफ़ डिवोटीज़ की स्थापना में सहयोग दिया और उसके सचिव के रूप में सेवा की।",
+    "শ্রীল প্রভুপাদের প্রথম শিষ্য। তিনি ঝাঁসিতে লিগ অব ডিভোটিজ গড়ে তোলার কাজে সাহায্য করেন এবং তার সচিব হিসেবে সেবা করেন।")]]],
   ["Hayagrīva", "1966-09-09", [["service", chapter(21), editors]]],
   ["Jagannātha", "1966-09-09", [["service", chapter(21), words(
     "He drew Rādhā and Kṛṣṇa in pen and ink for the cover of Back to Godhead.",
@@ -57,7 +65,9 @@ const profiles: Profile[] = [
   ]],
   ["Gargamuni", "1966-10-23", [["service", chapter(21), words(
     "He found a printing press in Queens for Back to Godhead and helped assemble the magazine.", "Он нашёл в Куинсе печатную машину для журнала «Обратно к Богу» и участвовал в сборке номеров.", "उन्होंने बैक टु गॉडहेड के लिए क्वीन्स में छपाई की मशीन ढूँढ़ी और पत्रिका की प्रतियाँ तैयार करने में हाथ बँटाया।", "তিনি ব্যাক টু গডহেডের জন্য কুইন্সে ছাপার যন্ত্র খুঁজে পান এবং পত্রিকার কপি তৈরিতে সাহায্য করেন।")]]],
-  ["Rūpānuga", "1966-10", [["service", chapter(29), words(
+  ["Rūpānuga", "1966-10", [
+    ["departure", { ...news("rupanuga-dasa-early-disciple-and-iskcon-pioneer-departs"), title: words("ISKCON News · Remembering Rūpānuga", "ISKCON News · Памяти Рупануги", "इस्कॉन न्यूज़ · रूपानुग की स्मृति", "ইসকন নিউজ · রূপানুগের স্মরণে") }, words("September 3, 2026", "3 сентября 2026 года", "3 सितंबर 2026", "৩ সেপ্টেম্বর ২০২৬")],
+    ["service", chapter(29), words(
     "He taught a course in Kṛṣṇa yoga for credit at the State University of New York at Buffalo.", "В Университете штата Нью-Йорк в Буффало он вёл зачётный курс кришна-йоги.", "उन्होंने बफ़ेलो में न्यूयॉर्क राज्य विश्वविद्यालय में कृष्ण योग का पाठ्यक्रम पढ़ाया, जिसके लिए विद्यार्थियों को क्रेडिट मिलते थे।", "তিনি বাফেলোর স্টেট ইউনিভার্সিটি অব নিউ ইয়র্কে কৃষ্ণযোগের একটি কোর্স পড়াতেন। ওই কোর্সে শিক্ষার্থীরা ক্রেডিট পেতেন।")]]],
   ["Yadurāṇī", "1966-10", [["service", {
     title: words("Conversation with Yadurāṇī", "Беседа с Ядурани", "यदुराणी से वार्तालाप", "যদুরাণীর সঙ্গে কথোপকথন"),
@@ -67,12 +77,12 @@ const profiles: Profile[] = [
 
 export function profilesFor(people: [string, string, string, string, ...unknown[]][], lang: Lang) {
   const cards: Record<number, { label: string; value: string; date?: string; source: string; url: string }[]> = {};
-  for (const [name, date, facts] of [...profiles, ...profiles1967(), ...profiles1968(), ...profiles1969to1971(), ...profiles1972()]) {
+  for (const [name, date, facts] of [...profiles, ...profiles1967(), ...profiles1968(), ...profiles1969to1971(), ...profiles1972(), ...profiles1973to1975(), ...profiles1976(), ...profiles1977()]) {
     const matches = people.flatMap(([en, , , initiation], i) => en === name && initiation === date ? [i] : []);
     const index = matches[0];
     if (matches.length !== 1 || cards[index]) throw new Error(`disciples: проверьте имя и посвящение: ${name}, ${date}`);
     cards[index] = facts.map(([kind, ref, text, day]) => {
-      if (!text[lang]?.trim() || !ref.title[lang]?.trim() || !/^https:\/\/(vedabase\.io|iskconnews\.org|www\.jayapatakaswami\.com|gbc\.iskcon\.org|iskconroorkee\.in)\//.test(ref.url))
+      if (!text[lang]?.trim() || !ref.title[lang]?.trim() || !/^https:\/\/(vedabase\.io|iskconnews\.org|www\.jayapatakaswami\.com|gbc\.iskcon\.org|iskconroorkee\.in|www\.radhanathswami\.com|gopaljiu\.org|srimayapurdhama\.com)\//.test(ref.url))
         throw new Error(`disciples: нет текста или источника: ${name}, ${lang}, ${kind}`);
       if (day && new Date(day).toISOString().slice(0, 10) !== day) throw new Error(`disciples: неверная дата: ${name}, ${day}`);
       return { label: labels[kind][lang], value: text[lang], date: day, source: ref.title[lang], url: ref.url };

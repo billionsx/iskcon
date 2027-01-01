@@ -3,7 +3,7 @@ import { words, news, chapter, type Profile, type Source } from "./profiles";
 export function profiles1968(): Profile[] {
   const jayapataka: Source = { title: words("Jayapatākā Swami’s official biography", "Официальная биография Джаяпатаки Свами", "जयपताका स्वामी की आधिकारिक जीवनी", "জয়পতাকা স্বামীর প্রামাণ্য জীবনী"), url: "https://www.jayapatakaswami.com/biography/" };
   const tamal: Source = { ...chapter(38), url: "https://vedabase.io/en/library/spl/2/38/" };
-  const jayananda = news("jayananda-thakura-iskcons-first-saint");
+  const jayananda = { ...news("jayananda-thakura-iskcons-first-saint"), title: words("ISKCON News · Remembering Jayānanda", "ISKCON News · Памяти Джаянанды", "इस्कॉन न्यूज़ · जयानन्द की स्मृति", "ইসকন নিউজ · জয়ানন্দের স্মরণে") };
   const silavati = news("remembering-silavati-devi-dasi");
   const sivananda: Source = { ...chapter(62), url: "https://vedabase.io/en/library/spl/2/62/" };
   return [
@@ -18,7 +18,7 @@ export function profiles1968(): Profile[] {
 
     ["Jayānanda", "1967", [
       ["departure", jayananda, words("May 1, 1977", "1 мая 1977 года", "1 मई 1977", "১ মে ১৯৭৭")],
-      ["service", news("bn/honoring-his-grace-jayananda-dass-life-of-service"), words(
+      ["service", { ...news("bn/honoring-his-grace-jayananda-dass-life-of-service"), title: words("ISKCON News · Jayānanda’s service", "ISKCON News · Служение Джаянанды", "इस्कॉन न्यूज़ · जयानन्द की सेवा", "ইসকন নিউজ · জয়ানন্দের সেবা") }, words(
         "He helped establish Ratha-yātrā festivals in San Francisco, New York and Los Angeles.",
         "Он сыграл важную роль в организации Ратха-ятр в Сан-Франциско, Нью-Йорке и Лос-Анджелесе.",
         "सैन फ़्रांसिस्को, न्यूयॉर्क और लॉस एंजिलिस में रथयात्रा उत्सव आरम्भ करने में उनकी महत्वपूर्ण भूमिका थी।",
@@ -33,12 +33,12 @@ export function profiles1968(): Profile[] {
         "শ্রীল প্রভুপাদ তাঁকে মায়াপুরে পাঠান। সেখানে তিনি ইসকনের প্রথম দিকের ভবনগুলির নির্মাণকাজের তত্ত্বাবধান করেন।")],
     ]],
     ["Jayādvaita", "1968-04-28", [
-      ["service", news("richard-l-thompson-lecture-series-inaugural-event-2"), words(
+      ["service", { ...news("richard-l-thompson-lecture-series-inaugural-event-2"), title: words("ISKCON News · Richard Thompson lecture", "ISKCON News · Лекция о Ричарде Томпсоне", "इस्कॉन न्यूज़ · रिचर्ड थॉम्पसन व्याख्यान", "ইসকন নিউজ · রিচার্ড থম্পসন বক্তৃতা") }, words(
         "He edited nearly all the books published during Śrīla Prabhupāda’s lifetime.",
         "Он участвовал в редактуре почти всех книг, вышедших при жизни Шрилы Прабхупады.",
         "श्रील प्रभुपाद के जीवनकाल में प्रकाशित उनकी लगभग सभी पुस्तकों के सम्पादन में उन्होंने सहयोग दिया।",
         "শ্রীল প্রভুপাদের জীবদ্দশায় প্রকাশিত তাঁর প্রায় সব গ্রন্থ সম্পাদনার কাজে তিনি অংশ নিয়েছিলেন।")],
-      ["book", news("new-book-vanity-karma-explores-the-meaning-of-life"), words("Vanity Karma", "Vanity Karma", "Vanity Karma", "Vanity Karma")],
+      ["book", { ...news("new-book-vanity-karma-explores-the-meaning-of-life"), title: words("ISKCON News · Vanity Karma", "ISKCON News · Книга Vanity Karma", "इस्कॉन न्यूज़ · Vanity Karma", "ইসকন নিউজ · Vanity Karma") }, words("Vanity Karma", "Vanity Karma", "Vanity Karma", "Vanity Karma")],
     ]],
     ["Tamāla Kṛṣṇa", "1968-04", [
       ["service", tamal, words("He served as GBC secretary for India.", "Он служил секретарём Руководящего совета ИСККОН по Индии.", "उन्होंने भारत के लिए इस्कॉन की शासी परिषद के सचिव के रूप में सेवा की।", "তিনি ভারতে ইসকনের পরিচালনা পর্ষদের সচিব হিসেবে সেবা করেন।")],

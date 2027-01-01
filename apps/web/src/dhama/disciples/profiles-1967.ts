@@ -2,7 +2,7 @@ import { words, news, chapter, type Profile, type Source } from "./profiles";
 
 export function profiles1967(): Profile[] {
   // Источники проверены по опубликованным материалам ИСККОН.
-  const yamuna = news("iskcon-pioneer-and-award-winning-author-yamuna-devi-passes-away");
+  const yamuna = { ...news("iskcon-pioneer-and-award-winning-author-yamuna-devi-passes-away"), title: words("ISKCON News · Yamunā: obituary", "ISKCON News · Ямуна: сообщение об уходе", "इस्कॉन न्यूज़ · यमुना के तिरोभाव का समाचार", "ইসকন নিউজ · যমুনার তিরোভাব সংবাদ") };
   const syamasundara = news("new-book-chasing-rhinos-with-the-swami-by-shyamasundar-das");
   // Для даты ухода Ямуны дополнительная сверка года: https://iskconnews.org/yamuna-devi-bio-reveals-life-of-unalloyed-devotion/
   const next1967: Profile[] = [
@@ -47,7 +47,7 @@ export function profiles1967(): Profile[] {
       url: "https://vedabase.io/en/library/letters/letter-to-pradyumna-36/",
     }, words("He edited Sanskrit texts for Śrīla Prabhupāda’s books.", "Он редактировал санскритские тексты для книг Шрилы Прабхупады.", "उन्होंने श्रील प्रभुपाद की पुस्तकों के लिए संस्कृत पाठ का सम्पादन किया।", "তিনি শ্রীল প্রভুপাদের গ্রন্থের সংস্কৃত পাঠ সম্পাদনা করতেন।")]]],
   );
-  const yamunaMemorial = news("remembering-yamuna-devi-dasi");
+  const yamunaMemorial = { ...news("remembering-yamuna-devi-dasi"), title: words("ISKCON News · Remembering Yamunā", "ISKCON News · Памяти Ямуны", "इस्कॉन न्यूज़ · यमुना की स्मृति", "ইসকন নিউজ · যমুনার স্মরণে") };
   next1967.find(p => p[0] === "Yamunā")![2].unshift(["birth", yamunaMemorial, words("May 19, 1942", "19 мая 1942 года", "19 मई 1942", "১৯ মে ১৯৪২")]);
   next1967.push(
     ["Aniruddha", "1967-07", [["service", laterChapter(57), words(
