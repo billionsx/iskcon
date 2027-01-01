@@ -10,7 +10,7 @@
  * привязкой / открыть конкретную) через initial+nonce — раскрываем редактор.
  */
 import { tx } from "./i18n";
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createNote, deleteNote, noteTitle, notePreview, togglePin, useNotes, type Note, type NoteAttach } from "./notes";
 import { SearchField } from "./ui/ios";
 
@@ -40,7 +40,7 @@ function srcAccent(kind?: string): string {
 }
 
 /* ── строка со свайпом «Удалить» ── */
-function Row({ n, last, onOpen, reduce }: { n: Note; last: boolean; onOpen: () => void; reduce: boolean }) {
+function Row({ n, last, onOpen, onDelete, reduce }: { n: Note; last: boolean; onOpen: () => void; onDelete: () => void; reduce: boolean }) {
   const [dx, setDx] = useState(0);
   const [removing, setRemoving] = useState(false);
   const drag = useRef(false);
@@ -56,9 +56,20 @@ function Row({ n, last, onOpen, reduce }: { n: Note; last: boolean; onOpen: () =
 
   const [confirm, setConfirm] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null), cancelButton = useRef<HTMLButtonElement>(null);
-  const commit = () => { setConfirm(true); };
+  const deleting = useRef(false), backdropDown = useRef(false), backdropUp = useRef(false);
+  const outside = (e: React.MouseEvent<HTMLDialogElement> | React.PointerEvent<HTMLDialogElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    return e.target === e.currentTarget && (e.clientX < r.left || e.clientX >= r.right || e.clientY < r.top || e.clientY >= r.bottom);
+  };
+  const commit = () => { if (!deleting.current) { backdropDown.current = false; backdropUp.current = false; setConfirm(true); } };
   const cancelDelete = () => { dialog.current?.close(); setConfirm(false); closeAction(); };
-  const confirmDelete = () => { dialog.current?.close(); setConfirm(false); if (reduce) { deleteNote(n.id); return; } setRemoving(true); window.setTimeout(() => deleteNote(n.id), 240); };
+  const confirmDelete = () => {
+    if (deleting.current) return;
+    deleting.current = true;
+    dialog.current?.close(); setConfirm(false); setDx(0);
+    if (reduce) { onDelete(); return; }
+    setRemoving(true); window.setTimeout(onDelete, 240);
+  };
   useEffect(() => { if (confirm) { dialog.current?.showModal(); cancelButton.current?.focus(); } }, [confirm]);
   const onDown = (e: React.PointerEvent) => { drag.current = true; moved.current = false; start.current = e.clientX - dx; try { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); } catch { /* noop */ } };
   const onMove = (e: React.PointerEvent) => {
@@ -83,7 +94,7 @@ function Row({ n, last, onOpen, reduce }: { n: Note; last: boolean; onOpen: () =
 
   return (
     <div style={{ position: "relative", background: dx < 0 ? RED : undefined, maxHeight: removing ? 0 : 260, opacity: removing ? 0 : 1, overflow: "hidden", transition: reduce ? "none" : "max-height .24s ease, opacity .2s ease" }}>
-      <div ref={rowRef} role="button" tabIndex={0} onClick={tap} aria-expanded={revealed} aria-keyshortcuts="ArrowLeft Delete Escape"
+      <div ref={rowRef} data-note-row={n.id} role="button" tabIndex={0} onClick={tap} aria-expanded={revealed} aria-keyshortcuts="ArrowLeft Delete Escape"
         onKeyDown={(e) => { if (e.target !== e.currentTarget) return; if (e.key === "ArrowLeft" || e.key === "Delete") { e.preventDefault(); revealAction(); } else if (e.key === "Escape" || e.key === "ArrowRight") { if (revealed) { e.preventDefault(); closeAction(); } } else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (revealed) closeAction(); else onOpen(); } }}
         onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={cancelSwipe}
         style={{ position: "relative", zIndex: 1, outlineOffset: -3, display: "flex", alignItems: "flex-start", gap: 12, padding: "12px 14px", minHeight: 56, background: "var(--color-bg-2)", cursor: "pointer",
@@ -112,8 +123,15 @@ function Row({ n, last, onOpen, reduce }: { n: Note; last: boolean; onOpen: () =
         {tx("Удалить")}
       </button>
       {confirm && <dialog ref={dialog} aria-label={tx("Удалить заметку?")} onCancel={(e) => { e.preventDefault(); cancelDelete(); }}
+        onPointerDown={(e) => { backdropDown.current = outside(e); backdropUp.current = false; }}
+        onPointerUp={(e) => { backdropUp.current = outside(e); }}
+        onPointerCancel={() => { backdropDown.current = false; backdropUp.current = false; }}
+        onClick={(e) => { if (backdropDown.current && backdropUp.current && outside(e)) cancelDelete(); backdropDown.current = false; backdropUp.current = false; }}
         style={{ position: "fixed", inset: "auto 0 max(16px, env(safe-area-inset-bottom))", margin: "auto", width: "calc(100% - 20px)", maxWidth: 420, padding: 0, border: 0, borderRadius: 16, overflow: "hidden", background: "var(--sheet-card, rgba(252,252,254,0.97))", color: INK }}>
-        <div style={{ padding: "18px 18px 14px", textAlign: "center", fontFamily: "var(--font-text)" }}>
+        <div style={{ position: "relative", minHeight: 52, padding: "18px 52px 14px", textAlign: "center", fontFamily: "var(--font-text)" }}>
+          <button type="button" aria-label={tx("Закрыть")} onClick={cancelDelete} style={{ position: "absolute", top: 4, right: 4, display: "grid", placeItems: "center", width: 44, height: 44, borderRadius: "50%", border: 0, color: INK, background: "var(--color-fill-1)", cursor: "pointer", outlineOffset: -3 }}>
+            <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
+          </button>
           <div style={{ fontSize: "var(--text-callout)", fontWeight: 700 }}>{tx("Удалить заметку?")}</div>
           <div style={{ marginTop: 4, fontSize: "var(--text-footnote)", color: INK2 }}>{tx("Это действие необратимо.")}</div>
         </div>
@@ -124,7 +142,7 @@ function Row({ n, last, onOpen, reduce }: { n: Note; last: boolean; onOpen: () =
   );
 }
 
-function Section({ title, items, onOpen, reduce }: { title: string; items: Note[]; onOpen: (n: Note) => void; reduce: boolean }) {
+function Section({ title, items, onOpen, onDelete, reduce }: { title: string; items: Note[]; onOpen: (n: Note) => void; onDelete: (n: Note) => void; reduce: boolean }) {
   if (!items.length) return null;
   return (
     <div style={{ margin: "0 0 22px" }}>
@@ -133,7 +151,7 @@ function Section({ title, items, onOpen, reduce }: { title: string; items: Note[
         <span style={{ fontFamily: "var(--font-text)", fontSize: "var(--text-caption)", fontWeight: 600, color: INK3 }}>{items.length}</span>
       </div>
       <div style={{ borderRadius: 16, overflow: "hidden", border: `0.5px solid ${LINE}`, background: "var(--color-bg-2)", boxShadow: "0 1px 3px rgba(0,0,0,0.03)" }}>
-        {items.map((n, i) => <Row key={n.id} n={n} last={i === items.length - 1} onOpen={() => onOpen(n)} reduce={reduce} />)}
+        {items.map((n, i) => <Row key={n.id} n={n} last={i === items.length - 1} onOpen={() => onOpen(n)} onDelete={() => onDelete(n)} reduce={reduce} />)}
       </div>
     </div>
   );
@@ -145,6 +163,22 @@ export default function NotesScreen({ onBack, onNavigate, initial }: { onBack: (
   const notes = useNotes();
   const [q, setQ] = useState("");
   const lastNonce = useRef<number>(-1);
+  const screenRef = useRef<HTMLDivElement>(null), newRef = useRef<HTMLButtonElement>(null);
+  const pendingFocus = useRef<{ deleted: string; next: string | null } | null>(null);
+  const remove = (n: Note) => {
+    const rows = Array.from(screenRef.current?.querySelectorAll<HTMLElement>("[data-note-row]") ?? []);
+    const i = rows.findIndex((el) => el.dataset.noteRow === n.id);
+    pendingFocus.current = { deleted: n.id, next: (rows[i + 1] ?? rows[i - 1])?.dataset.noteRow ?? null };
+    deleteNote(n.id);
+  };
+  useLayoutEffect(() => {
+    const pending = pendingFocus.current;
+    if (!pending || notes.some((n) => n.id === pending.deleted)) return;
+    pendingFocus.current = null;
+    const rows = Array.from(screenRef.current?.querySelectorAll<HTMLElement>("[data-note-row]") ?? []);
+    const target = rows.find((el) => el.dataset.noteRow === pending.next) ?? rows[0] ?? newRef.current;
+    target?.focus();
+  }, [notes]);
   const reduce = useMemo(() => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches, []);
 
   // намерение из App (страховка — обычно App сам уводит на /note/:id)
@@ -169,7 +203,7 @@ export default function NotesScreen({ onBack, onNavigate, initial }: { onBack: (
   }
 
   return (
-    <div className="rd-tab" style={{ position: "fixed", top: 0, bottom: 0, left: "var(--safe-l)", right: "var(--safe-r)", margin: "0 auto", width: "100%", maxWidth: "var(--sheet-max)", zIndex: 70, display: "flex", flexDirection: "column", background: "var(--color-bg)" }}>
+    <div ref={screenRef} className="rd-tab" style={{ position: "fixed", top: 0, bottom: 0, left: "var(--safe-l)", right: "var(--safe-r)", margin: "0 auto", width: "100%", maxWidth: "var(--sheet-max)", zIndex: 70, display: "flex", flexDirection: "column", background: "var(--color-bg)" }}>
       <header style={navStyle}>
         <button type="button" className="rd-tab-back" aria-label={tx("Назад")} onClick={onBack}
           style={{ display: "grid", height: 38, width: 38, placeItems: "center", borderRadius: "50%", border: "none", background: "none", color: INK, cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>
@@ -192,14 +226,14 @@ export default function NotesScreen({ onBack, onNavigate, initial }: { onBack: (
             {filtered.length === 0 ? (
               <div style={{ textAlign: "center", padding: "48px 20px", color: INK3, fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)" }}>{tx("Ничего не найдено")}</div>
             ) : (
-              groups.map((g) => <Section key={g.title} title={g.title} items={g.items} onOpen={(n) => onNavigate("/note/" + n.id)} reduce={!!reduce} />)
+              groups.map((g) => <Section key={g.title} title={g.title} items={g.items} onOpen={(n) => onNavigate("/note/" + n.id)} onDelete={remove} reduce={!!reduce} />)
             )}
           </div>
         </div>
       )}
 
       {/* перо — новая заметка */}
-      <button type="button" aria-label={tx("Новая заметка")} onClick={openNew}
+      <button ref={newRef} type="button" aria-label={tx("Новая заметка")} onClick={openNew}
         style={{ position: "absolute", right: 18, bottom: "calc(24px + env(safe-area-inset-bottom,0px) + var(--player-extra, 0px))", display: "grid", placeItems: "center", height: 56, width: 56, borderRadius: "50%",
           border: "none", cursor: "pointer", color: "#fff", background: GOLD, boxShadow: "0 8px 26px rgba(210,170,27,0.5)", WebkitTapHighlightColor: "transparent" }}>
         <Compose size={25} />
