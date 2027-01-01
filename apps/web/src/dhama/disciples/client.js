@@ -11,8 +11,9 @@
     const c = rail.querySelector("[aria-current]"), box = c && c.closest("div"); if (box) box.scrollTo({ left: c.offsetLeft - (box.clientWidth - c.offsetWidth) / 2, behavior: calm.matches ? "auto" : "smooth" }); };
   const facet = (m) => { stage.dataset.mode = rail.dataset.mode = m; document.querySelectorAll("#facet input").forEach((x) => { x.checked = x.value === m; }); };
   /* History contains the selected stage, year/place, focus and scroll. */
+  const catalogueVersion=body.dataset.list;
   const focusKey = () => { const el=document.activeElement; if(!el)return ""; for(const k of ["y","p","i"])if(el.dataset[k]!==undefined)return '[data-'+k+'="'+el.dataset[k]+'"]'; if(el.name==="initiation-step")return '#step-filter input[value="'+el.value+'"]'; if(el.id)return '#'+el.id; return ""; };
-  const step = (state, url) => { try { history.replaceState({ ...history.state, y: scrollY, focus: focusKey(), q: q.value }, ""); history.pushState(state, "", url); } catch(e) { /* address unavailable */ } };
+  const step = (state, url) => { try { history.replaceState({ ...history.state, y: scrollY, focus: focusKey(), focusData:catalogueVersion, q: q.value }, ""); history.pushState(state, "", url); } catch(e) { /* address unavailable */ } };
   const stageAt = () => { const n=new URL(location.href).searchParams.get("step"); return ["1","2","3"].includes(n)?+n:0; };
   const urlOf = (n,m,v) => { const u=new URL(location.href); if(n)u.searchParams.set("step",String(n));else u.searchParams.delete("step"); u.hash=m==="y"?(v||"undated"):"p"+v;return u.pathname+u.search+u.hash; };
   const renderControls = () => {
@@ -30,7 +31,7 @@
     if(change&&q.value)await ask();
     if(go){const h=(m==="y"&&v?list.querySelector('[data-year-head="'+v+'"] h2'):null)||list.querySelector("h2"); if(h){window.scrollTo({top:h.getBoundingClientRect().top+scrollY-96,behavior:"instant"});h.focus({preventScroll:true});}}
   };
-  document.addEventListener("click",async e=>{const b=e.target.closest("[data-y], [data-p]");if(b){e.preventDefault();show(b.dataset.y!==undefined?"y":"p",b.dataset.y??b.dataset.p,true);return;}const n=e.target.closest("[data-i]");if(n){await ready;if(!V.ids.includes(+n.dataset.i))return;step({card:+n.dataset.i});open(+n.dataset.i);}});
+  document.addEventListener("click",async e=>{const b=e.target.closest("[data-y], [data-p]");if(b){e.preventDefault();show(b.dataset.y!==undefined?"y":"p",b.dataset.y??b.dataset.p,true);return;}const n=e.target.closest("[data-i]");if(n){await ready;if(!V.ids.includes(+n.dataset.i))return;step({card:+n.dataset.i,cardData:catalogueVersion,q:q.value});open(+n.dataset.i);}});
   document.querySelectorAll("#facet input").forEach(x=>x.addEventListener("change",()=>{stage.dataset.mode=rail.dataset.mode=x.value;}));
   const stepFilter=$("#step-filter");
   stepFilter.addEventListener("keydown",e=>{if(e.target.matches("input")&&["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," ","Home","End"].includes(e.key))stepFilter.dataset.keyboard="true";});
@@ -70,13 +71,18 @@
   const month=()=>{const h=location.hash.slice(1),e=h[0]==="m"&&document.getElementById(h);if(e)e.scrollIntoView({behavior:"instant"});};
   const langMemory = "mds-disciples-language";
   const arrivingQuery = () => { try { const item=sessionStorage.getItem(langMemory);sessionStorage.removeItem(langMemory);const saved=item&&JSON.parse(item);return saved?.to===location.pathname+location.search+location.hash&&typeof saved.q==="string"&&typeof saved.at==="number"&&Date.now()-saved.at>=0&&Date.now()-saved.at<60000?saved.q:null; }catch{return null;} };
-  const restoreList = async () => {const state=history.state||{}, incoming=arrivingQuery(), value=incoming??state.q;if(typeof value==="string"&&q.value!==value){q.value=value;await ask();}
+  // History row indices are scoped to the exact content-hashed catalogue. A legacy or different catalogue cannot prove identity.
+  const safeState=()=>{const s=history.state||{};if(s.card===undefined||s.cardData===catalogueVersion&&Number.isInteger(s.card)&&D.p[s.card])return s;
+    const {card,cardData,contextReturn,...rest}=s,q0=typeof rest.q==="string"?rest.q:contextReturn?.q;
+    const clean={...rest,q:typeof q0==="string"?q0:"",focus:q0?"#q":"#list h2",focusData:catalogueVersion};try{history.replaceState(clean,"");}catch{}return clean;};
+  const safeFocus=s=>typeof s.focus==="string"&&s.focus.startsWith("[data-i=")&&s.focusData!==catalogueVersion?(q.value?"#q":"#list h2"):s.focus;
+  const restoreList = async () => {const state=safeState(), incoming=arrivingQuery(), value=incoming??state.q;if(typeof value==="string"&&q.value!==value){q.value=value;await ask();}
     if(incoming!==null){try{history.replaceState({...history.state,q:incoming},"");}catch{}return;}
-    if(state.card===undefined&&state.focus){const restore=()=>{try{const el=document.querySelector(state.focus);if(el&&el.getClientRects().length)el.focus({preventScroll:true});if(typeof state.y==="number")window.scrollTo({top:state.y,behavior:"instant"});}catch{}};requestAnimationFrame(()=>requestAnimationFrame(restore));}
+    if(state.card===undefined&&state.focus){const restore=()=>{try{const el=document.querySelector(safeFocus(state));if(el&&el.getClientRects().length)el.focus({preventScroll:true});if(typeof state.y==="number")window.scrollTo({top:state.y,behavior:"instant"});}catch{}};requestAnimationFrame(()=>requestAnimationFrame(restore));}
   };
-  ready.then(async()=>{const [m,v]=place(), n=stageAt(); if(n||v!==null||m!=="y")await show(m,v??makeView(D,n).DEFAULT,true,true,n);month();await restoreList();if(history.state?.card!==undefined&&V.data[history.state.card])open(history.state.card);});
+  ready.then(async()=>{const [m,v]=place(), n=stageAt(); if(n||v!==null||m!=="y")await show(m,v??makeView(D,n).DEFAULT,true,true,n);month();await restoreList();const state=safeState();if(state.card!==undefined&&V.data[state.card])open(state.card);});
   const closeForHistory = () => who.open ? new Promise(resolve => { who.addEventListener("close",resolve,{once:true});hide(); }) : Promise.resolve();
-  addEventListener("popstate",async()=>{await ready;const state=history.state||{},[m,v0]=place(),n=stageAt(),v=v0??makeView(D,n).DEFAULT;
+  addEventListener("popstate",async()=>{await ready;const state=safeState(),[m,v0]=place(),n=stageAt(),v=v0??makeView(D,n).DEFAULT;
     const changed=m!==mode||v!==now||n!==selected, closing=who.open;
     if(closing)await closeForHistory();
     if(state.card!==undefined){
@@ -87,7 +93,7 @@
     if(q.value!==(state.q||"")){q.value=state.q||"";await ask();}
     if(!changed&&!closing)return;
     const y=state.y;if(y===undefined){if(changed)month();return;}
-    const to=()=>window.scrollTo({top:y,behavior:"instant"});const restore=()=>{if(state.focus){try{const el=document.querySelector(state.focus);if(el&&el.getClientRects().length)el.focus({preventScroll:true});}catch(e){}}};restore();to();requestAnimationFrame(()=>requestAnimationFrame(()=>{to();restore();}));
+    const to=()=>window.scrollTo({top:y,behavior:"instant"});const restore=()=>{if(state.focus){try{const el=document.querySelector(safeFocus(state));if(el&&el.getClientRects().length)el.focus({preventScroll:true});}catch(e){}}};restore();to();requestAnimationFrame(()=>requestAnimationFrame(()=>{to();restore();}));
   });
 
   /* меню одно на весь сайт (../menu/) */
