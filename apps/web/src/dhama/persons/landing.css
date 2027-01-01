@@ -45,7 +45,7 @@
    MacBook: слова слева на линии колонки 980, снимок справа в колонке; длинное слово имени забирает ширину у снимка, а не выходит за край.
    Снимок не режется по лицу (точка из media.json) и не растягивается шире своей ширины × 1,5 (--w); рамка: --ar-s на iPhone и iPad, --ar на MacBook. */
 .pl-hero { display: grid; grid-template-columns: minmax(0, 1fr); padding-inline: var(--side); }
-.pl-hero-top { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(240px, 1fr) auto; row-gap: var(--sp-6); min-height: calc(100svh - var(--bar) - env(safe-area-inset-top, 0px)); padding-block: var(--sp-4) var(--sp-8); }
+.pl-hero-top { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(200px, 1fr) auto; row-gap: var(--sp-6); min-height: calc(100svh - var(--bar) - env(safe-area-inset-top, 0px)); padding-block: var(--sp-4) var(--sp-8); }
 .pl-hero-pic { position: relative; min-width: 0; min-height: 0; }
 .pl-hero-pic img { position: absolute; top: 0; left: 0; height: 100%; width: auto; aspect-ratio: var(--ar-s); max-width: min(100%, calc(var(--w) * 1.5px)); object-fit: cover; object-position: 50% 42%; border-radius: var(--r); }
 .pl-hero-in { min-width: 0; animation: rise-in .9s .1s var(--soft) both; }
@@ -62,7 +62,8 @@
   .pl-hero-sign { padding-bottom: var(--sp-14); }
 }
 @media (min-width: 1069px) {
-  .pl-hero { grid-template: "in pic" auto "sign pic" auto / minmax(min-content, 1fr) minmax(0, 400px); column-gap: var(--sp-10); align-content: center; min-height: calc(100svh - var(--bar) - var(--sp-14)); padding: var(--sp-10) var(--col-side); }
+  .pl-hero { grid-template: "in pic" auto "sign pic" auto / minmax(0, 1fr) 400px; column-gap: var(--sp-10); align-content: center; min-height: calc(100svh - var(--bar) - var(--sp-14)); padding: var(--sp-10) var(--col-side); }
+  .pl-hero h1 { font-size: var(--t-tile); line-height: var(--l-tile); letter-spacing: var(--k-tile); }   /* рядом со снимком имя стоит кеглем плитки: самое длинное слово имени помещается в свою половину колонки, снимок у всех страниц одной ширины */
   .pl-hero-top { display: contents; }
   .pl-hero-in { grid-area: in; align-self: end; }
   .pl-hero-sign { grid-area: sign; align-self: start; margin-top: var(--sp-8); padding-bottom: 0; }
