@@ -88,8 +88,8 @@
    const source=meta?meta[0]:vm?"https://vanimedia.org/wiki/File:"+file:bb?"https://www.images.bbtmedia.com/node/"+bb:"https://krishna.com/srila-prabhupada/photo-archive/sp-"+code.slice(0,2).toLowerCase()+code.slice(2,4).padStart(3,"0")+"/";
    const preview=meta?"/images/sp-archive/"+code+".webp":"";
    const full=preview;
-   const name=[loc,date||u[10],code].filter(Boolean).join(" · ");
-   return {code,loc,date,year,source,preview,full,name,meta};
+   const where=[loc,date].filter(Boolean).join(" · "), name=[where,code].filter(Boolean).join(" · ");
+   return {code,loc,date,year,source,preview,full,name,where,meta};
   });
   photos.sort((a,b)=>(a.year?a.date:"9999").localeCompare(b.year?b.date:"9999")||a.code.localeCompare(b.code));
   function picker(field,label){
@@ -100,14 +100,18 @@
   const form=el("div","","sp-controls"),year=picker("year",u[2]),place=picker("loc",u[3]),query=el("input"),label=el("label"),all=el("input"),status=el("p"),grid=el("ul","","sp-grid"),more=btn(u[5],u[5]);
   query.type="search";query.placeholder=u[4];query.setAttribute("aria-label",u[4]);all.type="checkbox";label.append(all,u[11]);form.append(year,place,query);
   status.setAttribute("aria-live","polite");more.className="pill quiet";box.replaceChildren(form,label,status,grid,more);
-  const view=el("dialog","","sp-view"),close=btn("×",u[8]),prev=btn("‹",u[6]),next=btn("›",u[7]),bar=el("div","","sp-actions"),frame=el("div"),note=el("div","","sp-note"),credits=el("div");
-  bar.append(prev,next,close);view.append(bar,frame,note,credits);view.setAttribute("aria-label",u[0]);document.body.append(view);
+  const sign=d=>'<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const round=(d,label,cls)=>{const b=btn("",label);b.className=cls;b.innerHTML=sign(d);return b};
+  const view=el("dialog","","sp-view"),close=round("M5 5l10 10M15 5L5 15",u[8],"sp-x"),prev=round("M12 4l-6 6 6 6",u[6],"sp-pad sp-prev"),next=round("M8 4l6 6-6 6",u[7],"sp-pad sp-next"),frame=el("div","","sp-stage"),cap=el("div","","sp-cap"),note=el("p","","sp-where"),credits=el("p","","sp-credit"),count=el("p","","sp-count");
+  cap.append(note,credits,count);view.append(frame,cap,prev,next,close);view.setAttribute("aria-label",u[0]);document.body.append(view);
   let selected=[],pos=0,cursor=0,origin;
   function image(x,big){
    const img=el("img","",big?"sp-large":"");img.alt=x.name;img.referrerPolicy="no-referrer";
    img.loading=big?"eager":"lazy";img.decoding="async";
    img.onerror=()=>{if(img.getAttribute("src")!==x.preview){img.src=x.preview;return}
     img.replaceWith(el("span",u[14],"sp-note"))};
+   /* Собственные копии пока малы: в просмотре снимок не растягивается больше чем вдвое, чтобы не расплываться. */
+   if(big)img.onload=()=>{img.style.width=img.naturalWidth*2+"px"};
    img.src=big?x.full:x.preview;return img;
   }
   function step(dir){
@@ -116,9 +120,11 @@
   }
   function zoom(i){
    pos=i;const x=selected[i];
-   frame.replaceChildren(image(x,true));note.textContent=x.name;
-   credits.replaceChildren(link(x.source,(x.meta?x.meta[2]+" · "+x.meta[3]+" · WebP":"Vanimedia / BBT")+" ↗︎"));
-   if(x.meta&&x.meta[3].startsWith("CC BY"))credits.append(" · ",link("https://creativecommons.org/licenses/"+x.meta[3].slice(3).toLowerCase().replace(" ","/")+"/",x.meta[3]));
+   frame.replaceChildren(image(x,true));note.textContent=x.where;note.hidden=!x.where;
+   const shown=selected.filter(y=>y.preview);count.textContent=formatter.format(shown.indexOf(x)+1)+" / "+formatter.format(shown.length)+" · "+x.code;
+   credits.replaceChildren(link(x.source,(x.meta?x.meta[2]:"Vanimedia / BBT")+" ↗︎"));
+   if(x.meta)credits.append(" · ",x.meta[3].startsWith("CC BY")?link("https://creativecommons.org/licenses/"+x.meta[3].slice(3).toLowerCase().replace(" ","/")+"/",x.meta[3]):x.meta[3]);
+   for(const d of [-1,1]){const j=step(d);if(j>=0)new Image().src=selected[j].full}
    if(x.code==="W014")credits.append(" · ",link("https://vanisource.org/wiki/690512_-_Lecture_with_Allen_Ginsberg_at_Ohio_State_University_-_Columbus",u[13]+" · Allen Ginsberg ↗︎"));
    prev.disabled=step(-1)<0;next.disabled=step(1)<0;
    if(!view.open){view.showModal();close.focus()}
@@ -126,6 +132,7 @@
   const move=d=>{const i=step(d);if(i>=0)zoom(i)};
   prev.onclick=()=>move(-1);next.onclick=()=>move(1);close.onclick=()=>view.close();
   view.onclose=()=>{frame.replaceChildren();origin?.focus({preventScroll:true})};
+  view.onclick=e=>{if(e.target===view||e.target===frame)view.close()};
   view.onkeydown=e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();move(e.key==="ArrowLeft"?-1:1)}};
   let start;frame.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null};
   frame.ontouchend=e=>{if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.clientX;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(t.clientY-start.clientY)*2)move(dx<0?1:-1);start=null};
