@@ -39,7 +39,7 @@ const reader = async (l, size) => {
 const pupils = async (l, size) => {
   const L = l ? "/" + l : "", tag = `${size[0]}-${l || "en"}`, res = {}, [c, p] = await open(size);
   await step("ученики", res, async () => {
-    await p.goto(base + L + "/disciples?step=2", { waitUntil: "load" }); await p.waitForTimeout(1500); await p.fill("#q", l ? "Сатсварупа" : "Satsvarupa"); await p.waitForTimeout(1200);
+    await p.goto(base + L + "/disciples", { waitUntil: "load" }); await p.waitForTimeout(1500); await p.fill("#q", l ? "Хаягрива" : "Hayagriva"); await p.waitForTimeout(1200);
     await shot(p, `poisk-${tag}`); res["найдено"] = await p.locator("#hits [data-i], [data-i]:visible").count(); await p.locator("[data-i]:visible").first().click(); await p.waitForTimeout(900); res["окно"] = await p.locator("#who[open]").count(); res["ссылка на учителя"] = await p.locator("#who .context-person").count(); await shot(p, `uchenik-${tag}`);
     await p.keyboard.press("Escape"); await p.waitForTimeout(600); await p.reload({ waitUntil: "load" }); await p.waitForTimeout(1500); res["после обновления"] = await p.inputValue("#q"); if (!l) { }
     await p.locator("[data-i]:visible").first().click(); await p.waitForTimeout(700); if (await p.locator("#who .context-person").count()) { await p.locator("#who .context-person").first().click(); await p.waitForTimeout(2000); res["ушли"] = path(p); await p.goBack(); await p.waitForTimeout(2500); res["вернулись"] = path(p); res["поиск цел"] = await p.inputValue("#q"); res["окно снова"] = await p.locator("#who[open]").count(); await p.keyboard.press("Escape"); await p.waitForTimeout(700); } else { await p.keyboard.press("Escape"); await p.waitForTimeout(700); }
