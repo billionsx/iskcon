@@ -80,6 +80,7 @@ def title(value):
 def span(ref):
     m = VERSE.fullmatch(ref)
     if not m: raise ValueError("ref")
+    if m[4] is not None and int(m[4]) <= int(m[3]): return -1
     return int(m[4] or m[3]) - int(m[3]) + 1
 
 
@@ -112,11 +113,85 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def check_sequence(refs, side, structural):
+    by = defaultdict(list)
+    for ref in sorted(refs, key=order):
+        by[ref.rsplit(".",1)[0]].append(ref)
+    for ch, verses in by.items():
+        last = 0
+        for ref in verses:
+            m = VERSE.fullmatch(ref)
+            if int(m[3]) != last + 1:
+                structural[side + "_number_sequence"].append(ref)
+            last = int(m[4] or m[3])
+
+
+def index_words(text):
+    s = text.lower().replace("ё", "е")
+    s = "".join(c for c in unicodedata.normalize("NFD", s.replace("й","\u0001")) if not unicodedata.combining(c)).replace("\u0001","й")
+    return {w for w in re.findall(r"[^\W_]+",s) if len(w)>1}
+
+
+def check_search(root, toc_order, chapters, rows, structural):
+    # Exactly the compiler's units: a group is one key, not its span of numbers.
+    # Chapter introductions/prose occupy their own @ key after that chapter.
+    units=[]; words_by_unit=[]
+    for k in toc_order:
+        for ref in chapters.get(k,[]):
+            v=rows[ref]
+            values=[v.get("translit") or "",v.get("translation") or "",plain(v.get("words"))]
+            values += [plain(b[1]) for b in [*v.get("blocks",[]),*(v.get("extra") or [])] if b[0]!="d"]
+            units.append(ref);words_by_unit.append(index_words("\n".join(values)))
+        p=root/"l"/(k+".json")
+        if not p.exists():
+            structural["search_section"].append(k); continue
+        ch=read(p)
+        bl=ch.get("intro") or ch.get("blocks") or []
+        if bl:
+            units.append("@"+k)
+            words_by_unit.append(index_words("\n".join(plain(b[1]) for b in bl if b[0]!="d")))
+    x=read(root/"x.json")
+    if x.get("units")!=units or len(units)!=len(set(units)):
+        structural["search_units"].append("x.json")
+    wanted=defaultdict(set)
+    for i,ws in enumerate(words_by_unit):
+        for w in ws: wanted[w].add(i)
+    starts=x.get("starts")
+    if not isinstance(starts,list) or any(not isinstance(w,str) for w in starts) or starts!=sorted(set(starts)):
+        structural["search_shards"].append("x.json"); return
+    if {p.stem for p in (root/"x").glob("*.json")} != {str(i) for i in range(len(starts))}:
+        structural["search_shards"].append("x/")
+    seen=set()
+    for i,start in enumerate(starts):
+        p=root/"x"/(str(i)+".json")
+        if not p.exists(): continue
+        shard=read(p)
+        if not isinstance(shard,dict) or not shard or min(shard)!=start:
+            structural["search_shards"].append("x/"+str(i)); continue
+        bad=False
+        for word,delta in shard.items():
+            if word in seen or (i+1<len(starts) and word>=starts[i+1]):
+                bad=True
+            seen.add(word)
+            if not isinstance(delta,list) or not delta or any(type(d) is not int or d<0 or (j>0 and d==0) for j,d in enumerate(delta)):
+                bad=True;continue
+            acc=0;actual=set()
+            for d in delta:
+                acc+=d
+                if acc>=len(units): bad=True
+                actual.add(acc)
+            if actual!=wanted.get(word,set()): bad=True
+        if bad: structural["search_postings"].append("x/"+str(i))
+    if seen!=set(wanted):
+        structural["search_vocabulary"].append("x.json")
+
+
 def compare(data, root, through="adi", edition="cc-ru", expected=EXPECTED):
     selected = [s for s, _, _ in expected]
     selected = selected[:selected.index(through) + 1]
     base, built, titles, btitles = {}, {}, {}, {}
     compiled_rows = {}
+    toc_order = []; toc_counts = {}
     metrics = ("rows", "numbers", "commentaries", "without_script")
     fields = ("devanagari", "translit", "words", "translation", "purport")
     summary = {s: Counter({**{f"{a}_{k}": 0 for a in ("base", "compiled") for k in metrics},
@@ -158,7 +233,11 @@ def compare(data, root, through="adi", edition="cc-ru", expected=EXPECTED):
         btitles[k] = g.get("title_ru") or ""
         for ch in g.get("chapters", []):
             k = ch["id"].removeprefix("cc.")
+            if not re.fullmatch(r"(?:adi|madhya|antya)\.[a-z0-9_-]+", k):
+                structural["toc_key"].append("toc.json"); continue
+            toc_order.append(k)
             if not re.fullmatch(r"(?:adi|madhya|antya)\.\d+", k): continue  # дополнительные страницы не из БД стихов
+            toc_counts[k] = ch.get("verses")
             if k in btitles: structural["duplicate_compiled_title"].append(k)
             btitles[k] = ch.get("title_ru") or ""
 
@@ -201,12 +280,17 @@ def compare(data, root, through="adi", edition="cc-ru", expected=EXPECTED):
         for field, value in base[ref].items():
             if joined(value) != joined(actual[field]): differences[field].append(ref)
 
+    check_sequence(base, "base", structural)
+    check_sequence(built, "compiled", structural)
     refs = sorted(built, key=order)
     chapters = defaultdict(list)
     for i, ref in enumerate(refs):
         if built[ref][1:] != (refs[i-1] if i else None, refs[i+1] if i+1 < len(refs) else None):
             structural["prev_next"].append(ref)
         chapters[ref.rsplit(".", 1)[0]].append(ref)
+    for k, count in toc_counts.items():
+        if type(count) is not int or not chapters.get(k) or count != sum(span(ref) for ref in chapters.get(k, [])):
+            structural["toc_number_count"].append(k)
     for k, verses in chapters.items():
         for prefix in ("l", "c"):
             p = root / prefix / (k + ".json")
@@ -220,9 +304,7 @@ def compare(data, root, through="adi", edition="cc-ru", expected=EXPECTED):
                 if v.get("translation") != row.get("translation") or (prefix == "c" and any(
                     v.get(f) != row.get(f) for f in ("devanagari","translit","words","blocks","extra","tokens"))):
                     structural["chapter_content"].append(prefix + "/" + ref)
-    x = read(root / "x.json").get("units", [])
-    if len(x) != len(set(x)) or [r for r in x if not r.startswith("@")] != refs:
-        structural["search_units"].append("x.json")
+    check_search(root, toc_order, chapters, compiled_rows, structural)
 
     def report(x):
         return {k: {"count": len(v), "keys": v} for k, v in sorted(x.items()) if v}
