@@ -66,7 +66,7 @@ export function authorPage(l: Lang, css: string, js: string) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${name} · Mahābhāva Dhāma</title><meta name="description" content="${desc}"><meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="canonical" href="${canonical}">${twins("dasa").map(([tag,path])=>`<link rel="alternate" hreflang="${tag}" href="${url(path)}">`).join("")}
-<meta property="og:type" content="profile"><meta property="og:url" content="${canonical}"><meta property="og:title" content="${name}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${url("/media/site/9f5feb0637d2f6c112c6.png")}">
+<meta property="og:type" content="profile"><meta property="og:url" content="${canonical}"><meta property="og:title" content="${name}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${url("/share/dasa.jpg")}">
 <link rel="stylesheet" href="${css}"><link rel="icon" href="/favicon.svg"></head>
 <body class="dhs">${globalBar(menu)}${localBar(menu)}
 <main class="journal dasa-author">
