@@ -636,7 +636,12 @@ function ogFor(url: URL): OG {
   if (part) {
     const l = part.lang, tongues = { url: origin + at(l, part.slug), locale: LANGS[l].og, lang: LANGS[l].tag, twins: twins(part.slug).map(([k, u]): [string, string] => [k, origin + u]) };
     if (!part.slug) return { title: pageTitle(l, ""), description: say(l, HOME_CARD.say), image: origin + shareOf(""), ...tongues };
-    return { title: pageTitle(l, part.slug), description: say(l, sayOf(part.slug)), image: origin + shareOf(part.slug), ...tongues };
+    const description = part.slug === "lineage" && l === "ru"
+      ? "Как любовь к Кришне передаётся от учителя к ученику? История Парампары, жизнь её ачарьев и путь учения Шрилы Прабхупады по всему миру."
+      : part.slug === "lineage" && l === "en"
+      ? "How does love for Kṛṣṇa pass from teacher to disciple? Trace the paramparā through the lives of its teachers and Śrīla Prabhupāda’s worldwide mission."
+      : say(l, sayOf(part.slug));
+    return { title: pageTitle(l, part.slug), description, image: origin + shareOf(part.slug), ...tongues };
   }
   const sec = segs[0] ? OG_SECTIONS["/" + segs[0]] : undefined;
   return {
