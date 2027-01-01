@@ -503,3 +503,11 @@ a.pl-place { text-decoration-style: dotted; cursor: pointer; }
 .pl-verses li:target { outline: none; border-left: 2px solid var(--gold); padding-left: 14px; }
 .pl-read .pl-links { padding: var(--g-text) 0 24px; }
 @media (min-width: 735px) { .pl-verses { padding-inline: 0; } }
+
+/* снимок сцены: рамка под широкий кадр, чтобы снимок не растягивался сверх своих точек */
+.pl-lila-pic > div { aspect-ratio: 3 / 2; }
+.pl-lila-pic picture { height: 112%; margin-top: -6%; transform: translate3d(0, calc((var(--p, .5) - .5) * -8%), 0) scale(calc(1.04 - var(--p, .5) * .04)); }
+@media (min-width: 735px) { .pl-lila-pic > div { aspect-ratio: 21 / 9; } }
+.pl-shelf h3 { overflow-wrap: anywhere; }
+@media (max-width: 734px) { .pl-shelf h3 { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); } }
+a.pl-place { padding-block: 10px; margin-block: -10px; }
