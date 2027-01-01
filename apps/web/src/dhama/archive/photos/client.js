@@ -83,10 +83,13 @@ function wirePhotos() {
    dialog.showModal();document.documentElement.style.overflow="hidden";observer?.disconnect();$(".ph-close").focus();}
   if(push){if(first){history.pushState({photo:true},"","#"+p.id);ownHistory=true;}else history.replaceState(history.state,"","#"+p.id);}
   loadMedia(p);
-  $("#ph-caption").textContent=u.place+" · "+p.year+" · "+p.id.toUpperCase();
-  $(".ph-credit").textContent=u.credit+": "+p.author+" · "+u.rights;$(".ph-source").href=p.source;$(".ph-original").href="/media/sp-archive/o/"+p.id+".jpg";
+  $(".ph-source").href=p.source;
+  const original=$(".ph-original");
+  original.href="/media/sp-archive/o/"+p.id+".jpg";
+  original.textContent=p.id.toUpperCase();
+  original.setAttribute("aria-label",u.original+": "+original.textContent);
   const set=filtered.includes(p)?filtered:photos,index=set.indexOf(p);
-  $(".ph-counter").textContent=(index+1)+" "+u.of+" "+set.length;
+  $(".ph-counter span").textContent=(index+1)+" / "+set.length;
   $(".ph-prev").disabled=index<=0;$(".ph-next").disabled=index>=set.length-1;
   if(document.activeElement?.matches(".ph-prev:disabled"))($(".ph-next").disabled?$(".ph-close"):$(".ph-next")).focus();
   if(document.activeElement?.matches(".ph-next:disabled"))($(".ph-prev").disabled?$(".ph-close"):$(".ph-prev")).focus();
