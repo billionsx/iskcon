@@ -1,15 +1,16 @@
+import { profiles1967 } from "./profiles-1967";
 import type { Lang } from "../langs";
 
-const words = (en: string, ru: string, hi: string, bn: string) => ({ en, ru, hi, bn });
+export const words = (en: string, ru: string, hi: string, bn: string) => ({ en, ru, hi, bn });
 const labels = {
   birth: words("Appearance", "Явление", "आविर्भाव", "আবির্ভাব"),
   departure: words("Departure", "Уход", "तिरोभाव", "তিরোভাব"),
   service: words("Service", "Служение", "सेवा", "সেবা"),
   book: words("Book", "Книга", "पुस्तक", "গ্রন্থ"),
 };
-type Source = { title: ReturnType<typeof words>; url: string };
-const news = (slug: string): Source => ({ title: words("ISKCON News", "ISKCON News", "इस्कॉन न्यूज़", "ইসকন নিউজ"), url: "https://iskconnews.org/" + slug + "/" });
-const chapter = (n: number): Source => ({
+export type Source = { title: ReturnType<typeof words>; url: string };
+export const news = (slug: string): Source => ({ title: words("ISKCON News", "ISKCON News", "इस्कॉन न्यूज़", "ইসকন নিউজ"), url: "https://iskconnews.org/" + slug + "/" });
+export const chapter = (n: number): Source => ({
   title: words("Śrīla Prabhupāda-līlāmṛta, chapter " + n, "Шрила Прабхупада-лиламрита, глава " + n, "श्रील प्रभुपाद-लीलामृत, अध्याय " + n, "শ্রীল প্রভুপাদ-লীলামৃত, অধ্যায় " + n),
   url: "https://vedabase.io/en/library/spl/1/" + n + "/",
 });
@@ -17,7 +18,7 @@ const mukunda = news("bn/mukunda-goswamis-miracle-on-second-avenue-set-for-june-
 const brahmananda = news("prabhupadas-son-brahmananda-das-passes-away");
 const editors = words("Śrīla Prabhupāda chose him as one of the two editors of Back to Godhead in New York.", "В Нью-Йорке Шрила Прабхупада назначил его одним из двух редакторов журнала «Обратно к Богу».", "न्यूयॉर्क में श्रील प्रभुपाद ने उन्हें बैक टु गॉडहेड पत्रिका के दो सम्पादकों में से एक चुना।", "নিউ ইয়র্কে শ্রীল প্রভুপাদ তাঁকে ব্যাক টু গডহেড পত্রিকার দুই সম্পাদকের একজন হিসেবে মনোনীত করেন।");
 type Fact = [keyof typeof labels, Source, ReturnType<typeof words>, date?: string];
-type Profile = [name: string, initiation: string, facts: Fact[]];
+export type Profile = [name: string, initiation: string, facts: Fact[]];
 // Только опубликованное служение. Разные ученики могут носить одно имя.
 const profiles: Profile[] = [
   ["Hayagrīva", "1966-09-09", [["service", chapter(21), editors]]],
@@ -63,7 +64,7 @@ const profiles: Profile[] = [
 
 export function profilesFor(people: [string, string, string, string, ...unknown[]][], lang: Lang) {
   const cards: Record<number, { label: string; value: string; date?: string; source: string; url: string }[]> = {};
-  for (const [name, date, facts] of profiles) {
+  for (const [name, date, facts] of [...profiles, ...profiles1967()]) {
     const matches = people.flatMap(([en, , , initiation], i) => en === name && initiation === date ? [i] : []);
     const index = matches[0];
     if (matches.length !== 1 || cards[index]) throw new Error(`disciples: проверьте имя и посвящение: ${name}, ${date}`);
