@@ -270,3 +270,5 @@ html:not(.lib-print) .lib [style*="Georgia"] { font-family: var(--font-scripture
 @media (max-width: 734px) {
   .lib .lib-pane { transform: translateZ(0); }
 }
+/* Адрес с якорем открывает раздел вместе с его заголовком. */
+.lib [data-read-scroll] :is(#purport, #synonyms) { scroll-margin-top: 28px; }
