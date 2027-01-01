@@ -60,6 +60,11 @@ h1 { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(-
 #at ul button span { color: var(--d-ink-2); font-variant-numeric: tabular-nums; } #at [aria-current] { color: var(--gold); }
 #at:not(.whole) li:nth-child(n + 25) { display: none; } #all-places { margin-top: 24px; background: var(--d-well); color: var(--d-ink); }
 
+/* Сенсорный выбор года и места: та же высота нажатия, что у имени. */
+@media (any-pointer: coarse) { #bars button, #at ul button { min-height: 44px; } }
+/* В узкой ширине iPad 13 колонок оставляют по 44 точки; 1px запаса округления. */
+@media (any-pointer: coarse) and (min-width: 735px) and (max-width: 767px) { #years #bars { column-gap: min(8px, max(0px, calc((100% - 13 * 44px - 1px) / 12))); } }
+
 /* сам список */
 #list { padding: var(--section) var(--side) 0; }
 #list header { margin-bottom: 8px; } #list header p { margin-top: 6px; color: var(--d-ink-2); }
