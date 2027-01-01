@@ -58,7 +58,9 @@
   hits.addEventListener("click", (e) => { if (e.target.id === "more") { shown += 120; draw(); } });
 
   /* ── карточка ── */
-  let back = null; const open = async (i) => { await ready; back = document.activeElement; $("#who-in").innerHTML = V.card(i); who.showModal(); };
+  let back = null; const returnContext=()=>{const saved=history.state?.contextReturn,link=who.querySelector(".context-person");if(!saved||!link||!who.open)return;requestAnimationFrame(()=>{if(!who.open)return;link.focus({preventScroll:true});who.scrollTop=saved.scroll;});};const open = async (i) => { await ready; const saved=history.state?.contextReturn;if(saved&&q.value!==saved.q){q.value=saved.q;await ask();} back = document.activeElement; $("#who-in").innerHTML = V.card(i); who.showModal();returnContext(); };
+  who.addEventListener("click",e=>{if(e.target.closest(".context-person")&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){try{history.replaceState({...history.state,contextReturn:{q:q.value,scroll:who.scrollTop}},"");}catch{}}});
+  addEventListener("pageshow",e=>{if(e.persisted)returnContext();});
   const hide = () => { if (!who.open || who.classList.contains("bye")) return; if (calm.matches) { who.close(); return; } who.classList.add("bye"); setTimeout(() => { who.classList.remove("bye"); who.close(); }, 220); }, shut = () => { if (!who.open || who.classList.contains("bye")) return; if (history.state && history.state.card !== undefined) history.back(); else hide(); };
   who.addEventListener("cancel", (e) => { e.preventDefault(); shut(); }); who.addEventListener("click", (e) => { if (e.target === who || e.target.closest(".x")) shut(); }); who.addEventListener("close", () => { if (back) back.focus({ preventScroll: true }); });
 
