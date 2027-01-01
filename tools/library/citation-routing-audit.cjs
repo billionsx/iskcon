@@ -11,6 +11,7 @@ const original=fs.readFileSync(file,"utf8");
 function replaceOnce(source,a,b){assert.equal(source.split(a).length,2,"unexpected source shape");return source.replace(a,b)}
 let proposed=original;
 const changes=[
+ ['  const text = source.slice(start, end + (to?.length ?? 0));','  if ((from !== undefined && source.indexOf(from, start + 1) !== -1) || (to !== undefined && source.indexOf(to, end + 1) !== -1)) throw error("неоднозначные границы отрывка");\n  const text = source.slice(start, end + (to?.length ?? 0));'],
  ["  mark?: string;\n}","  mark?: string;\n  /** Known canonical merged verse, not a semantic interval. */\n  exactGroup?: boolean;\n}"],
  ["export async function resolveCitation(","function hasBody(blocks: [string,string][] | undefined): boolean {\n  return !!blocks?.some(([kind,body]) => ['p','i','v','c','e'].includes(kind) && !!plain(body).trim());\n}\n\nexport async function resolveCitation("],
  [ '  const work = id === "nod" ? "brs" : id;', '  if (typeof edition.rev !== "string" || !edition.rev.trim()) throw error("нет версии книги");\n  if (key.exactGroup && (prose || !/^(?:[\\w-]+\\.)*\\d+-\\d+$/.test(ref))) throw error("ожидается точная группа стихов");\n  const work = id === "nod" ? "brs" : id;'],
@@ -86,7 +87,46 @@ async function audit(){
  try{await assert.rejects(before.resolveCitation(key,"en",before.libraryReader(async p=>{undefinedPaths.push(p);return null})),/нет стиха/)}finally{edition.rev=originalRev}
  assert.ok(undefinedPaths.length>0&&undefinedPaths.every(p=>p.includes("/undefined/")));
  assert.equal(invalidRevIO,0);
- console.log(JSON.stringify({baseline,candidate,baselineHeadingAccepted,candidateHeadingDenied,extraCandidateBodyCases:4,baselineFallback:oldFallback.href,candidateStrictDenied:2,ordinaryRangePreserved:normal.href,invalidExactFlagNoIO:3,invalidRevBefore,invalidRevAfter,invalidRevIO,baselineUndefinedPathReads:undefinedPaths.length}));
+ // The known part collisions must never share a rendered citation solely by work/ref.
+ let partSeparated=0;
+ for(const ref of ["adi.10.134","madhya.8.23"]){
+  const v=entry(ref),k={work:"cc",ref:""+ref};
+  for(const api of [before,after]){
+   const a=await api.resolveCitation({...k,part:"translation"},"en",async()=>v);
+   const b=await api.resolveCitation({...k,part:"purport"},"en",async()=>v);
+   assert.equal(a.ref,b.ref);assert.equal(a.text,v.translation);assert.equal(b.text,v.purport);
+   assert.equal(b.href,a.href+"#purport");assert.notEqual(a.text,b.text);
+   await assert.rejects(api.resolveCitation({...k,part:"?"},"en",async()=>v),/нет текста/);
+   partSeparated++;
+  }
+ }
+ const repeated={...entry(key.ref),purport:"BEGIN alpha END. BEGIN beta END."};
+ const bounds={...key,from:"BEGIN",to:"END"};
+ let baselineAmbiguous=0,candidateAmbiguousDenied=0,uniqueBoundaryOK=0,missingBoundaryDenied=0,markMismatchDenied=0;
+ // Zero boundary matches: rejection in both paths.
+ for(const api of [before,after]){
+  await assert.rejects(api.resolveCitation({...bounds,from:"absent"},"en",async()=>repeated),/границы отрывка/);missingBoundaryDenied++;
+  await assert.rejects(api.resolveCitation({...bounds,to:"absent"},"en",async()=>repeated),/границы отрывка/);missingBoundaryDenied++;
+ }
+ // Two matching pairs: old picks first; mark from the later pair fails instead of disambiguating.
+ assert.equal((await before.resolveCitation(bounds,"en",async()=>repeated)).text,"BEGIN alpha END");baselineAmbiguous++;
+ assert.equal((await before.resolveCitation({...bounds,mark:"alpha"},"en",async()=>repeated)).text,"BEGIN alpha END");baselineAmbiguous++;
+ await assert.rejects(before.resolveCitation({...bounds,mark:"beta"},"en",async()=>repeated),/выделение не найдено/);
+ for(const mark of [undefined,"alpha","beta","absent"]){
+  await assert.rejects(after.resolveCitation({...bounds,mark},"en",async()=>repeated),/неоднозначные границы/);candidateAmbiguousDenied++;
+ }
+ // Repeated end alone, or repeated start alone, is not a unique selection.
+ for(const [body,k] of [["START x END y END",{from:"START",to:"END"}],["START x START y FINISH",{from:"START",to:"FINISH"}]]){
+  await assert.rejects(after.resolveCitation({...key,...k},"en",async()=>({...entry(key.ref),purport:body})),/неоднозначные границы/);candidateAmbiguousDenied++;
+ }
+ // Explicitly longer, unique source boundaries (not a guess based on mark).
+ for(const [from,to,mark,expected] of [["BEGIN alpha","alpha END","alpha","BEGIN alpha END"],["BEGIN beta","END","beta","BEGIN beta END"]]){
+  for(const api of [before,after]){
+   assert.equal((await api.resolveCitation({...key,from,to,mark},"en",async()=>repeated)).text,expected);uniqueBoundaryOK++;
+   await assert.rejects(api.resolveCitation({...key,from,to,mark:"not present"},"en",async()=>repeated),/выделение не найдено/);markMismatchDenied++;
+  }
+ }
+ console.log(JSON.stringify({partSeparated,baselineAmbiguous,candidateAmbiguousDenied,uniqueBoundaryOK,missingBoundaryDenied,markMismatchDenied,baseline,candidate,baselineHeadingAccepted,candidateHeadingDenied,extraCandidateBodyCases:4,baselineFallback:oldFallback.href,candidateStrictDenied:2,ordinaryRangePreserved:normal.href,invalidExactFlagNoIO:3,invalidRevBefore,invalidRevAfter,invalidRevIO,baselineUndefinedPathReads:undefinedPaths.length}));
 }
 if(process.argv.includes("--legacy")){
   const legacy=path.join(process.cwd(),"tools/library/citation-test.cjs");
