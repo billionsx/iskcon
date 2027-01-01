@@ -26,7 +26,8 @@ jobs:
         env: { RUN: "${{ matrix.run }}" }
         run: |
           mkdir -p /tmp/g && cp tools/dhama/load-probe.mjs /tmp/g/ && cd /tmp/g && npm init -y > /dev/null && npm i playwright@1.57.0 > /dev/null 2>&1 && npx playwright install --with-deps chromium webkit > /dev/null 2>&1
-          IFS=@ read -r S P M <<< "$RUN"; for u in ${P//,/ }; do for e in chromium webkit; do node load-probe.mjs "https://mahabhava.com$u" $e $S "$M" || true; done; done
+          IFS=@ read -r S P M <<< "$RUN"; for u in ${P//,/ }; do for e in chromium webkit; do node load-probe.mjs "https://mahabhava.com$u" $e $S "$M" || true; SW=1 node load-probe.mjs "https://mahabhava.com$u" $e $S "$M" || true; done; done
+          for i in 1 2 3 4 5 6; do curl -s -o /dev/null -w "api %{time_starttransfer} %{time_total} %{size_download} %{http_code}\n" "https://mahabhava.com/api/content/detail?slug=mahabhava"; done | tee out/api.txt; curl -sI "https://mahabhava.com/api/content/detail?slug=mahabhava" | grep -i "cache\|age\|cf-\|server-timing" | tee -a out/api.txt; curl -s https://mahabhava.com/sw.js | head -c 600 | tee out/sw.txt
       - name: Итог
         if: always() && github.event_name != 'push'
         env: { TOKEN: "${{ github.token }}", OUT: "${{ inputs.out }}-${{ strategy.job-index }}" }
