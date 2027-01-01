@@ -16,8 +16,9 @@ for lila, ch in CH:
         print("::group::", lila, ch, lang, "len", len(h), "verses", len(parts) // 2)
         for i in range(1, len(parts) - 1, 2):
             no, body = parts[i], parts[i + 1]
-            tr = re.findall(r'<div[^>]*class="[^"]*r-translation[^"]*"[^>]*>(.*?)</div>', body, re.S)
-            t = text(" ".join(tr)) if tr else text(body)[:1500]
-            if PAT[lang].search(text(body)): out.append({"lila": lila, "ch": ch, "no": no, "lang": lang, "has_tr": bool(tr), "t": t, "inPurportOnly": not PAT[lang].search(t)})
+            m = re.search(r'class="av-translation"(.*?)(?:class="av-purport"|$)', body, re.S)
+            t = re.sub(r"^\s*(Translation|Перевод)\s*", "", text("<" + m.group(1)).split(" <a")[0]) if m else ""
+            if PAT[lang].search(t): out.append({"lila": lila, "ch": ch, "no": no, "lang": lang, "t": t})
+            elif PAT[lang].search(text(body)): out.append({"lila": lila, "ch": ch, "no": no, "lang": lang, "purport": True})
         print("::endgroup::")
 print("RESULT_JSON " + json.dumps(out, ensure_ascii=False))
