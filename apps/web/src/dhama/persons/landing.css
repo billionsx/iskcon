@@ -244,7 +244,7 @@
 .pl-act .pl-more > div { background: #000; padding: 20px; gap: 24px; }
 .pl-act .pl-more .verse p { font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); }
 .pl-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; }
-.pl-links a { font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: rgb(41, 151, 255); text-decoration: none; min-height: 28px; display: inline-flex; align-items: center; }
+.pl-links a { font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: rgb(224, 186, 112); text-decoration: none; min-height: 28px; display: inline-flex; align-items: center; }
 .pl-links a::after { content: "›"; margin-left: .3em; }
 
 /* ── беседа лестницей ── */
