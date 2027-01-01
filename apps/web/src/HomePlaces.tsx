@@ -238,6 +238,7 @@ export function HomePlaces({ kind, stickyTop, flash, openSig }: { kind: "centre"
     replaceUrl(p ? base + "/" + encodeURIComponent(p.id) : base);
   };
   const [loadingMore, setLoadingMore] = useState(false);
+  const moreRequest = useRef<AbortController | null>(null);
   const t2Ref = useRef<HTMLElement | null>(null);
   const [t2H, setT2H] = useState(44);
   const reqSeq = useRef(0);
@@ -259,9 +260,14 @@ export function HomePlaces({ kind, stickyTop, flash, openSig }: { kind: "centre"
   useEffect(() => { setCtry("all"); }, [cont]);
 
   useEffect(() => {
-    fetch(api(`/places/facets?kind=${kind}`))
+    const controller = new AbortController();
+    setFacets(null);
+    fetch(api(`/places/facets?kind=${kind}`), { signal: controller.signal })
       .then((r) => { if (!r.ok) throw new Error(); return r.json(); })
-      .then(setFacets).catch(() => setErr(true));
+      .then((j) => { if (!controller.signal.aborted) setFacets(j); })
+      // Facets are optional navigation; failure must not mark a valid list unavailable.
+      .catch(() => { if (!controller.signal.aborted) setFacets(null); });
+    return () => controller.abort();
   }, [kind]);
 
   const buildQs = (offset: number) => {
@@ -275,14 +281,17 @@ export function HomePlaces({ kind, stickyTop, flash, openSig }: { kind: "centre"
   // серверный поиск с дебаунсом
   useEffect(() => {
     const seq = ++reqSeq.current;
-    setItems(null);
+    const controller = new AbortController();
+    moreRequest.current?.abort(); moreRequest.current = null;
+    setLoadingMore(false);
+    setErr(false); setItems(null); setTotal(0);
     const t = setTimeout(() => {
-      fetch(api(`/places?${buildQs(0)}`))
+      fetch(api(`/places?${buildQs(0)}`), { signal: controller.signal })
         .then((r) => { if (!r.ok) throw new Error(); return r.json(); })
-        .then((j) => { if (reqSeq.current !== seq) return; setItems(j.items || []); setTotal(j.total || 0); })
-        .catch(() => { if (reqSeq.current === seq) setErr(true); });
+        .then((j) => { if (reqSeq.current !== seq || controller.signal.aborted) return; setErr(false); setItems(j.items || []); setTotal(j.total || 0); })
+        .catch(() => { if (reqSeq.current === seq && !controller.signal.aborted) setErr(true); });
     }, q.trim() ? 280 : 0);
-    return () => clearTimeout(t);
+    return () => { clearTimeout(t); controller.abort(); moreRequest.current?.abort(); moreRequest.current = null; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [kind, cont, ctry, q]);
 
@@ -355,12 +364,16 @@ export function HomePlaces({ kind, stickyTop, flash, openSig }: { kind: "centre"
   }, [items, q, kind]);
 
   const loadMore = () => {
-    if (!items || loadingMore) return;
+    if (!items || loadingMore || moreRequest.current) return;
+    const seq = reqSeq.current, controller = new AbortController();
+    moreRequest.current = controller;
+    const active = () => reqSeq.current === seq && moreRequest.current === controller && !controller.signal.aborted;
     setLoadingMore(true);
-    fetch(api(`/places?${buildQs(items.length)}`))
-      .then((r) => r.json())
-      .then((j) => setItems((prev) => [...(prev || []), ...(j.items || [])]))
-      .finally(() => setLoadingMore(false));
+    fetch(api(`/places?${buildQs(items.length)}`), { signal: controller.signal })
+      .then((r) => { if (!r.ok) throw new Error(); return r.json(); })
+      .then((j) => { if (active()) setItems((prev) => [...(prev || []), ...(j.items || [])]); })
+      .catch(() => { /* Keep the current list and let the same button retry. */ })
+      .finally(() => { if (active()) { moreRequest.current = null; setLoadingMore(false); } });
   };
 
   const continents = useMemo(() => (facets?.continents || []).map((c) => c.id), [facets]);
