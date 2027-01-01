@@ -127,3 +127,6 @@ blockquote footer { margin-top: 24px; color: var(--d-ink-2); font-size: var(--t-
   #at ul { grid-template-columns: repeat(4, 1fr); column-gap: 40px; }
   .g { grid-template-columns: 1fr 3fr; } .g ul { grid-template-columns: repeat(3, 1fr); } .first .g ul { grid-template-columns: 1fr 1fr; }
 }
+
+/* На сенсорном экране палец должен попадать в отдельное имя, не в соседа. */
+@media (any-pointer: coarse) { .g li button { min-height: 44px; } }
