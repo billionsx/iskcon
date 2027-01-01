@@ -100,6 +100,7 @@ export const drawJourney: Draw = (g, w, h, p, t) => {
   }
   /* сама дорога: имена стоят спереди целиком; зажжено то, что душа уже пропела. У края кадра строка гаснет вся, раньше, чем её срежет */
   for (const k of wide ? seen : [n]) for (const u of [0, 1]) R.rows[u].forEach((row, i) => {
+    if (STOPS[k].src === light) return;   // у сияния Брахмана маха-мантры нет (слово владельца 01.01.2027)
     const y = baseline(k, u, i), sung = (k < n ? 1 : k > n ? 0 : u ? v2 : v1) * many, v = clamp(sung - i), a = wide
       ? veil(k) * smooth((y - lift - R.f * 0.5 - top) / 20) * smooth((bot - (y + B + R.f * 0.5)) / 20)
       : 1;
