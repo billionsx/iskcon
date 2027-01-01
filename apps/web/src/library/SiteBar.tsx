@@ -37,7 +37,11 @@ export function SiteBar({ place, work, path, tabs, go }: {
     ...x, ...(x.href === BASE || x.href.startsWith(BASE + "/") ? { to: x.href } : {}),
   }));
   const m = { ...menu(place, false), places };
-  const html = globalBar(m) + localBar(m);
+  // Пока грузятся главы, оставляем на месте кнопки, диалог и ссылки самой полки.
+  const fixed = work ? tabs.length + 1 : places.length;
+  const html = globalBar(m) + localBar({ ...m, places: places.slice(0, fixed) });
+  const contents = places.length > fixed ? localBar(m) : "";
+  const control = useRef<ReturnType<typeof wireMenu> | null>(null);
   const active = places.findIndex(x => x.href === current);
   useEffect(() => {
     const el = box.current!;
@@ -46,7 +50,11 @@ export function SiteBar({ place, work, path, tabs, go }: {
     el.innerHTML = html;
     let wired: ReturnType<typeof wireMenu> | undefined;
     let last: HTMLElement | undefined;
+    const wasInert = main.inert;
     const bind = () => {
+      // При позднем открытии стиха сохраняем обработчики Escape и фокус диалога.
+      main.inert = wasInert || !!el.querySelector(".ln.open, .gn.full");
+      if (wired && el.querySelector(".ln.open, .gn.open")) return;
       const scroller = main.querySelector<HTMLElement>(".rd-verse > [data-read-scroll]")
         ?? main.querySelector<HTMLElement>(".rd-chapter > [data-read-scroll]") ?? main;
       if (scroller === last) return;
@@ -61,13 +69,32 @@ export function SiteBar({ place, work, path, tabs, go }: {
           return true;
         },
       });
-      wired.place(active);
+      control.current = wired;
     };
     bind();
     const observer = new MutationObserver(bind);
     observer.observe(main, { childList: true, subtree: true });
-    return () => { observer.disconnect(); wired?.stop(); };
-  }, [html, active, path]);
+    observer.observe(el, { attributes: true, attributeFilter: ["class"], subtree: true });
+    return () => { observer.disconnect(); wired?.stop(); control.current = null; main.inert = wasInert; };
+  }, [html, path]);
+  useEffect(() => {
+    const list = box.current?.querySelector<HTMLElement>(".ln-places");
+    if (!list) return;
+    // Разметка и экранирование остаются у localBar. wireMenu делегирует клики корню.
+    if (contents) {
+      const template = document.createElement("template");
+      template.innerHTML = contents;
+      const rows = template.content.querySelector(".ln-places");
+      if (rows) {
+        list.append(...Array.from(rows.children).slice(fixed));
+        list.style.setProperty("--rows", String(Math.ceil(list.childElementCount / 2)));
+      }
+    }
+    control.current?.place(active);
+    return () => {
+      while (list.childElementCount > fixed) list.lastElementChild!.remove();
+    };
+  }, [html, path, contents, fixed, active]);
   return <div ref={box} className="lib-site" data-pinned-menu="" />;
 }
 
