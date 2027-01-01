@@ -511,3 +511,5 @@ a.pl-place { text-decoration-style: dotted; cursor: pointer; }
 .pl-shelf h3 { overflow-wrap: anywhere; }
 @media (max-width: 734px) { .pl-shelf h3 { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); } }
 a.pl-place { padding-block: 10px; margin-block: -10px; }
+.pl-sons li, .pl-sons li.me { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-height: 64px; }
+a.pl-nm { padding-block: 10px; margin-block: -10px; }
