@@ -980,6 +980,7 @@
  {
   "id": "books",
   "block": "sp-books",
+  "old": true,
   "chapter": {
    "en": "The books of Śrīla Prabhupāda",
    "ru": "Книги Шрилы Прабхупады",
@@ -1091,7 +1092,7 @@
      },
      "text": {
       "en": "Śrīmad-Bhāgavatam, the Tenth Canto. Śrīla Prabhupāda dictated it until the last days.",
-      "ru": "«Шримад-Бхагаватам», Десятая песнь. Шрила Прабхупада диктовал её до последних дней.",
+      "ru": "«Шримад-Бхагаватам», Десятая песнь. Шрила Прабхупада диктовал Десятую песнь до последних дней.",
       "hi": "श्रीमद्भागवतम्, दशम स्कन्ध। श्रील प्रभुपाद अन्तिम दिनों तक इसे बोलकर लिखवाते रहे।",
       "bn": "শ্রীমদ্ভাগবত, দশম স্কন্ধ। জীবনের শেষ দিনগুলি পর্যন্ত শ্রীল প্রভুপাদ মুখে বলে লিপিবদ্ধ করিয়েছেন।"
      }
@@ -1108,6 +1109,55 @@
     "ru": "Книги",
     "hi": "पुस्तकें",
     "bn": "গ্রন্থ"
+   }
+  }
+ },
+ {
+  "id": "all-books",
+  "block": "sp-library",
+  "two": true,
+  "chapter": {
+   "en": "The books of Śrīla Prabhupāda",
+   "ru": "Книги Шрилы Прабхупады"
+  },
+  "cites": [
+   "night",
+   "law"
+  ],
+  "own": {
+   "clock": {
+    "en": "1:00",
+    "ru": "1:00"
+   },
+   "groups": {
+    "scripture": {
+     "en": "Translations with commentary",
+     "ru": "Священные писания с комментариями"
+    },
+    "study": {
+     "en": "Summary studies",
+     "ru": "Обзорные труды"
+    },
+    "life": {
+     "en": "Published during the presence of Śrīla Prabhupāda",
+     "ru": "Вышли при Шриле Прабхупаде"
+    },
+    "later": {
+     "en": "Published after the departure of Śrīla Prabhupāda",
+     "ru": "Изданы после ухода Шрилы Прабхупады"
+    }
+   },
+   "english": {
+    "en": "in English",
+    "ru": "на английском"
+   },
+   "go": {
+    "en": "Read and listen to the books of Śrīla Prabhupāda",
+    "ru": "Читать и слушать книги Шрилы Прабхупады"
+   },
+   "tab": {
+    "en": "Books",
+    "ru": "Книги"
    }
   }
  },

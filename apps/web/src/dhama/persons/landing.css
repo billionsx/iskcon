@@ -56,6 +56,8 @@
 /* ── лента глав ── */
 .b-pl-tabs { position: sticky; top: calc(52px + env(safe-area-inset-top, 0px)); z-index: 40; background: #000; box-shadow: 0 1px 0 var(--line); }
 .pl-tabs { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+/* лента шире экрана: у обоих краёв слово гаснет, а не обрезается на полуслове; выбранный раздел встаёт за полосой гашения */
+.pl-tabs { scroll-padding-inline: var(--side); -webkit-mask-image: linear-gradient(90deg, transparent, #000 min(var(--side), var(--sp-16)), #000 calc(100% - min(var(--side), var(--sp-16))), transparent); mask-image: linear-gradient(90deg, transparent, #000 min(var(--side), var(--sp-16)), #000 calc(100% - min(var(--side), var(--sp-16))), transparent); }
 .pl-tabs::-webkit-scrollbar { display: none; }
 .pl-tabs ol { display: flex; gap: var(--sp-2); width: max-content; padding: var(--sp-2) var(--side); margin-inline: auto; }
 .pl-tabs a { display: flex; align-items: center; height: 36px; padding: 0 var(--sp-4); border-radius: 980px; text-decoration: none; white-space: nowrap; font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); transition: background-color .3s var(--curve), color .3s var(--curve); }
