@@ -1,0 +1,2 @@
+cc.jpg:   JPEG image data, progressive, precision 8, 320x508, components 3
+dasa.png: PNG image data, 2000 x 1008, 8-bit colormap, non-interlaced
