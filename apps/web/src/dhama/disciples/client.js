@@ -42,7 +42,17 @@
   /* ── карточка ── */
   let back = null; const open = async (i) => { await ready; back = document.activeElement; $("#who-in").innerHTML = V.card(i); who.showModal(); };
   const hide = () => { if (!who.open || who.classList.contains("bye")) return; if (calm.matches) { who.close(); return; } who.classList.add("bye"); setTimeout(() => { who.classList.remove("bye"); who.close(); }, 220); }, shut = () => { if (!who.open || who.classList.contains("bye")) return; if (history.state && history.state.card !== undefined) history.back(); else hide(); };
-  who.addEventListener("cancel", (e) => { e.preventDefault(); shut(); }); who.addEventListener("click", (e) => { if (e.target === who || e.target.closest(".x")) shut(); }); who.addEventListener("close", () => { if (back) back.focus({ preventScroll: true }); });
+  who.addEventListener("cancel", (e) => { e.preventDefault(); shut(); }); who.addEventListener("click", (e) => { if (e.target === who || e.target.closest(".x")) shut(); }); who.addEventListener("close", () => {
+    const a = back; if (!a?.isConnected) return; a.focus({ preventScroll: true });
+    if (document.activeElement !== a || !a.matches("button[data-i]")) return;
+    const r = a.getBoundingClientRect(); if (!r.width || !r.height) return; let top = 0, bottom = innerHeight;
+    for (const el of document.querySelectorAll(".gn .gn-bar, .ln.on .ln-strip, #rail.on > div")) {
+      const b = el.getBoundingClientRect(); if (getComputedStyle(el).visibility !== "visible" || !b.width || !b.height || b.left >= r.right || b.right <= r.left) continue;
+      if (el.closest("#rail")) bottom = Math.min(bottom, b.top); else if (b.top <= 0 && b.bottom > 0) top = Math.max(top, b.bottom);
+    }
+    if (r.top >= top && r.bottom <= bottom) return;
+    window.scrollBy({ top: r.height > bottom - top - 8 || r.top < top ? r.top - top - 8 : r.bottom - bottom + 8, behavior: "instant" });
+  });
 
   /* ── место из адреса ── */
   const place = () => { const h = decodeURIComponent(location.hash.slice(1)), m = /^m?(19(?:53|6[6-9]|7[0-7]))(?:-\d\d)?$/.exec(h); return m ? ["y", m[1]] : h === "undated" ? ["y", ""] : /^p\d+$/.test(h) ? ["p", h.slice(1)] : ["y", "1966"]; };
