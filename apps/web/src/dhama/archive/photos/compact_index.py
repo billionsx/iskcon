@@ -8,7 +8,7 @@ import re
 import sys
 from pathlib import Path
 
-CODE = re.compile(r"(CT[0-9]{2}|BN[0-9]{2})-([0-9]{3})")
+CODE = re.compile(r"(CT[0-9]{2,3}|BN[0-9]{2,3})-([0-9]{3})")
 FILE = re.compile(r"photos-([0-9]+)\.json")
 SCHEMA = 1
 SHARD_SIZE = 128
@@ -209,3 +209,4 @@ if __name__ == "__main__":
         # No arbitrary source records or private data are printed.
         print("Compact index validation failed:", type(exc).__name__, file=sys.stderr)
         sys.exit(2)
+
