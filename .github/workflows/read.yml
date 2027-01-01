@@ -1,0 +1,13 @@
+name: persona-read (поиск упоминаний личности в главах)
+on:
+  push:
+    branches: ['persona-read-ramananda-raya']
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 read.py
+        env: { PYTHONUNBUFFERED: "1" }
