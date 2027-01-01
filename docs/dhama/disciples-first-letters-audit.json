@@ -1,0 +1,119 @@
+{
+  "purpose": "Review-only source proposals for first initiation correspondence; no asserted ceremony date or new place, no data changes.",
+  "baseline": "206a79ab3140a771aaa10ac2c2b264306feb9ae4",
+  "profileBaseline": "7230830bc7390c44ffca4448f4f0a8bd9272a263",
+  "scope": "9 public profile records currently lacking individual first-stage source; exact anchor uniqueness checked against all 4794 registry rows; eight distinct letter sources",
+  "constraints": [
+    "Do not change original dates, geography, or aliases; letter date is not ritual date.",
+    "Apply only after editor acceptance and verifying current e[1].u remains absent; no overwrite.",
+    "For approval-only record do not claim completed ritual.",
+    "No inference to other persons listed in letters."
+  ],
+  "rows": [
+    {
+      "row0": 143,
+      "anchor": "sp-5469f00e216fccda6ba530e0",
+      "letterDate": "1969-02-14",
+      "source": "https://vedabase.io/en/library/letters/letter-to-prahladananda/",
+      "scope": "acceptance; Buffalo context"
+    },
+    {
+      "row0": 166,
+      "anchor": "sp-0cac0337fe66ee32bed2aca2",
+      "letterDate": "1969-05-27",
+      "source": "https://vedabase.io/en/library/letters/letter-to-gopala-krsna-8/",
+      "scope": "completed acceptance by mail; New York roster vs Montreal correspondence context; no place inference"
+    },
+    {
+      "row0": 177,
+      "anchor": "sp-3f40ba96bcaf0f807b2322d8",
+      "letterDate": "1969-07-05",
+      "source": "https://vedabase.io/en/library/letters/letter-to-giriraja/",
+      "scope": "acceptance by mail; own recollection confirms"
+    },
+    {
+      "row0": 395,
+      "anchor": "sp-e80982e240e42b509da55002",
+      "letterDate": "1971-04-28",
+      "source": "https://vanisource.org/wiki/Letter_to_Ramesvara_and_others_--_Bombay_28_April%2C_1971?hl=rigidly",
+      "scope": "accepted and beads sent to Los Angeles; not actual ritual day"
+    },
+    {
+      "row0": 654,
+      "anchor": "sp-34409de5e1b56e8adeb78412",
+      "letterDate": "1971-12-10",
+      "source": "https://vedabase.io/en/library/letters/letter-to-bhagavan-33/",
+      "scope": "acceptance, Detroit; first-person corroboration"
+    },
+    {
+      "row0": 1225,
+      "anchor": "sp-95785b64e2fb9c524d46effe",
+      "letterDate": "1973-02-11",
+      "source": "https://prabhupadabooks.com/pdf/Letters4.pdf#page=197",
+      "scope": "approval; no proof of completed ceremony"
+    },
+    {
+      "row0": 1507,
+      "anchor": "sp-e7a5412cd3748111645c203e",
+      "letterDate": "1973-09-27",
+      "source": "https://vedabase.io/en/library/letters/letter-to-jagadisa-43/",
+      "scope": "acceptance; month disagreement with bio June 1973"
+    },
+    {
+      "row0": 1511,
+      "anchor": "sp-da39e986e91326ec935affc8",
+      "letterDate": "1973-09-27",
+      "source": "https://vedabase.io/en/library/letters/letter-to-jagadisa-43/",
+      "scope": "acceptance; older bulletin year 1975 vs GBC 1973"
+    },
+    {
+      "row0": 2001,
+      "anchor": "sp-d42a916e1ff52207c2d840e4",
+      "letterDate": "1974-05-27",
+      "source": "https://vedabase.io/en/library/letters/letter-to-trai-10/",
+      "scope": "acceptance; Boston biography says early spring 1974 and subsequent second without date"
+    }
+  ],
+  "corroboration": [
+    {
+      "row0": 166,
+      "url": "https://vedabase.io/en/library/letters/letter-to-gopala-krsna-7/",
+      "scope": "Montreal correspondence context, not proven ceremony location"
+    },
+    {
+      "row0": 654,
+      "url": "https://indradyumnaswami.com/writings/books/diary/volume-15-2/chapter-7-appropriate-plan/",
+      "scope": "first-person identification and letter date"
+    },
+    {
+      "row0": 1225,
+      "url": "https://vanisource.org/wiki/730211_-_Letter_to_Kirtanananda_written_from_Melbourne",
+      "scope": "same letter index/search excerpt; direct open unavailable, edition page independently surfaced"
+    },
+    {
+      "row0": 1507,
+      "url": "https://sivaramaswami.media/biography/",
+      "scope": "June 1973 narrative differs from September letter; not established whether separate event or editorial mistake"
+    },
+    {
+      "row0": 1511,
+      "url": "https://ebooks.iskcondesiretree.com/pdf/00_-_More/ISKCON_Sannyasa_Ministry_Newsletter.pdf#page=5",
+      "scope": "older bulletin reports 1975; GBC reports 1973; do not infer second initiation"
+    },
+    {
+      "row0": 1511,
+      "url": "https://gbc.iskcon.org/bhakti-marga-swami/",
+      "scope": "year 1973 and Toronto context"
+    },
+    {
+      "row0": 2001,
+      "url": "https://iskconboston.org/node/235",
+      "scope": "early spring of 1974 and second initiation soon afterward; exact date not given"
+    },
+    {
+      "row0": 2001,
+      "url": "https://gbc.iskcon.org/nirajnana-swami/",
+      "scope": "1974 Boston; letter date does not establish actual ritual date"
+    }
+  ]
+}
