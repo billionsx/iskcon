@@ -163,9 +163,10 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
   .rd-chapter-source { flex: 1; min-width: 0; padding-left: 4px; text-align: left; white-space: nowrap; display: grid; grid-template-columns: minmax(0, max-content) minmax(44px, auto); column-gap: 8px; align-items: center; justify-content: start; }
   .rd-chapter-source > :first-child:not(:last-child) { grid-column: 1; grid-row: 1; align-self: end; font-size: var(--text-subhead); font-weight: 700; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; }
   .rd-chapter-source > div:last-child { display: contents; font-size: var(--text-caption2); }
+  .rd-chapter-source > div:last-child > :is(span, a) { font-size: var(--text-caption2); line-height: var(--lh-caption2); letter-spacing: var(--ls-caption2); }
   .rd-chapter-source > div:last-child > span { grid-column: 1; grid-row: 2; align-self: start; overflow: hidden; text-overflow: ellipsis; }
   .rd-chapter-source > div:only-child > span { grid-row: 1 / 3; align-self: center; }
-  .rd-chapter-source a { grid-column: 2; grid-row: 1 / 3; min-width: 44px; width: fit-content; max-width: 100%; line-height: inherit; padding-block: calc((44px - 1lh) / 2); color: inherit; text-decoration: underline solid; text-decoration-thickness: 1px; text-underline-offset: 0.22em; overflow: hidden; text-overflow: ellipsis; }
+  .rd-chapter-source a { grid-column: 2; grid-row: 1 / 3; min-width: 44px; width: fit-content; max-width: 100%; padding-block: calc((44px - 1lh) / 2); color: inherit; text-decoration: underline solid; text-decoration-thickness: 1px; text-underline-offset: 0.22em; overflow: hidden; text-overflow: ellipsis; }
   .rd-chapter-source a:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 }
 
@@ -300,6 +301,6 @@ html:not(.lib-print) .lib [style*="Georgia"] { font-family: var(--font-scripture
   .rd-verse > header > div:has(> .rd-source-line) > :first-child:not(:last-child) { grid-column: 1; grid-row: 1; align-self: end; }
   .rd-source-line { display: contents; }
   .rd-source-line > span { grid-column: 1; grid-row: 2; align-self: start; overflow: hidden; text-overflow: ellipsis; }
-  .rd-source-book { grid-column: 2; grid-row: 1 / 3; min-width: 44px; width: fit-content; max-width: 100%; line-height: inherit; padding-block: calc((44px - 1lh) / 2); color: inherit; text-decoration: underline solid; text-decoration-thickness: 1px; text-underline-offset: 0.22em; overflow: hidden; text-overflow: ellipsis; }
+  .rd-source-book { line-height: inherit; grid-column: 2; grid-row: 1 / 3; min-width: 44px; width: fit-content; max-width: 100%; padding-block: calc((44px - 1lh) / 2); color: inherit; text-decoration: underline solid; text-decoration-thickness: 1px; text-underline-offset: 0.22em; overflow: hidden; text-overflow: ellipsis; }
   .rd-source-book:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 }
