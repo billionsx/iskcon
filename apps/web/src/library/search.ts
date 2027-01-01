@@ -18,26 +18,121 @@ const json = <T,>(url: string): Promise<T> => {
   return p;
 };
 
-/** Места книги, где есть все слова запроса; слово от трёх букв ищется и как начало слова: у русского языка окончания. */
-export async function find(work: string, q: string[]): Promise<Hit[]> {
-  const at = store(work); if (!at || !q.length) return [];
-  const { starts, units } = await json<{ starts: string[]; units: string[] }>(at + "x.json");
-  const sets = await Promise.all(q.map(async (w) => {
+export interface SearchBatch { hits: Hit[]; complete: boolean }
+export interface SearchCursor { snapshot: () => SearchBatch; next: () => Promise<SearchBatch> }
+type Shard = Record<string, number[]>;
+// Очередь общая для всех книг и поколений запроса; отменённая очередь не запускается.
+const limit = 4;
+let active = 0;
+type Job = { signal: AbortSignal; run: () => Promise<void>; cancel: () => void };
+const queue: Job[] = [];
+function pump() {
+  while (active < limit && queue.length) {
+    const job = queue.shift()!;
+    if (job.signal.aborted) { job.cancel(); continue; }
+    active++;
+    void job.run().finally(() => { active--; pump(); });
+  }
+}
+const indexCache = new Map<string, unknown>();
+function indexJson<T>(url: string, signal: AbortSignal): Promise<T> {
+  signal.throwIfAborted();
+  if (indexCache.has(url)) return Promise.resolve(indexCache.get(url) as T);
+  return new Promise<T>((resolve, reject) => {
+    const cancel = () => { const i = queue.indexOf(job); if (i >= 0) { queue.splice(i, 1); reject(signal.reason); } };
+    const job = { signal, cancel: () => { signal.removeEventListener("abort", cancel); reject(signal.reason); },
+      run: async () => {
+        signal.removeEventListener("abort", cancel);
+        try {
+          signal.throwIfAborted();
+          const cached = indexCache.get(url);
+          if (cached !== undefined) { resolve(cached as T); return; }
+          const res = await fetch(url, { signal });
+          if (!res.ok) throw new Error(String(res.status));
+          const data = await res.json() as T;
+          signal.throwIfAborted();
+          indexCache.set(url, data);
+          if (indexCache.size > 64) indexCache.delete(indexCache.keys().next().value!);
+          resolve(data);
+        } catch (e) { reject(e); }
+      }
+    };
+    signal.addEventListener("abort", cancel, { once: true });
+    queue.push(job); pump();
+  });
+}
+
+export async function beginSearch(work: string, query: string[], signal: AbortSignal): Promise<SearchCursor> {
+  const at = store(work);
+  if (!at || !query.length) {
+    const empty = () => ({ hits: [], complete: true });
+    return { snapshot: empty, next: async () => empty() };
+  }
+  const { starts, units } = await indexJson<{ starts: string[]; units: string[] }>(at + "x.json", signal);
+  let turn = 0, busy = false;
+  const state = [...new Set(query)].map(w => {
     let lo = 0, hi = starts.length - 1;
     while (lo < hi) { const m = (lo + hi + 1) >> 1; if (starts[m] <= w) lo = m; else hi = m - 1; }
-    const parts = [lo], loose = w.length > 2;
-    if (loose) for (let i = lo + 1; i < starts.length && starts[i].startsWith(w) && parts.length < 4; i++) parts.push(i);
-    const got = new Map<number, boolean>();
-    for (const shard of await Promise.all(parts.map((i) => json<Record<string, number[]>>(`${at}x/${i}.json`)))) for (const v in shard) {
-      if (v !== w && !(loose && v.startsWith(w))) continue;
-      let u = 0; for (const d of shard[v]) { u += d; got.set(u, got.get(u) || v === w); }
-    }
-    return got;
-  }));
-  const [a, ...rest] = sets.sort((x, y) => x.size - y.size);
-  const out: Hit[] = [];
-  for (const [u, e] of [...a].sort((x, y) => x[0] - y[0])) if (rest.every((s) => s.has(u))) out.push({ work, unit: units[u], exact: e && rest.every((s) => s.get(u)) });
-  return out.sort((x, y) => Number(y.exact) - Number(x.exact));
+    let end = starts.length ? lo + 1 : 0;
+    if (w.length > 2) while (end < starts.length && starts[end].startsWith(w)) end++;
+    return { w, next: lo, end, got: new Map<number, boolean>() };
+  });
+  function snapshot(): SearchBatch {
+    const [a, ...rest] = [...state].sort((x, y) => x.got.size - y.got.size);
+    const hits = [...a.got].filter(([u]) => rest.every(s => s.got.has(u)))
+      .map(([u, e]) => ({ work, unit: units[u], u, exact: e && rest.every(s => s.got.get(u) === true) }))
+      .sort((x, y) => Number(y.exact) - Number(x.exact) || x.u - y.u)
+      .map(({ work, unit, exact }) => ({ work, unit, exact }));
+    return { hits, complete: state.every(s => s.next >= s.end) };
+  }
+  async function next(): Promise<SearchBatch> {
+    signal.throwIfAborted();
+    if (busy) throw new Error("Already loading");
+    busy = true;
+    try {
+      const tentative = state.map(s => s.next), selections: { term: number; part: number }[] = [];
+      let pick = turn;
+      for (let k = 0; k < limit; k++) {
+        if (!state.some((s, i) => tentative[i] < s.end)) break;
+        while (tentative[pick] >= state[pick].end) pick = (pick + 1) % state.length;
+        selections.push({ term: pick, part: tentative[pick]++ }); pick = (pick + 1) % state.length;
+      }
+      const unique = [...new Set(selections.map(x => x.part))];
+      const done = await Promise.allSettled(unique.map(async i => [i, await indexJson<Shard>(`${at}x/${i}.json`, signal)] as const));
+      signal.throwIfAborted();
+      const bad = done.find(x => x.status === "rejected");
+      if (bad?.status === "rejected") throw bad.reason;
+      const shards = new Map(done.flatMap(x => x.status === "fulfilled" ? [x.value] : []));
+      const changes = state.map(() => new Map<number, boolean>());
+      for (const { term, part } of selections) {
+        const w = state[term].w, got = changes[term];
+        for (const [v, deltas] of Object.entries(shards.get(part)!)) {
+          if (v !== w && !(w.length > 2 && v.startsWith(w))) continue;
+          let u = 0;
+          for (const d of deltas) {
+            u += d;
+            if (!Number.isSafeInteger(u) || u < 0 || u >= units.length) throw new Error("Bad posting");
+            got.set(u, got.get(u) === true || v === w);
+          }
+        }
+      }
+      signal.throwIfAborted();
+      // Порция применяется целиком; при сбое повторяем именно её.
+      for (let i = 0; i < state.length; i++) {
+        const s = state[i];
+        for (const [u, e] of changes[i]) s.got.set(u, s.got.get(u) === true || e);
+        s.next = tentative[i];
+      }
+      turn = pick; return snapshot();
+    } finally { busy = false; }
+  }
+  return { snapshot, next };
+}
+export async function find(work: string, q: string[]): Promise<Hit[]> {
+  const cursor = await beginSearch(work, q, new AbortController().signal);
+  let batch = cursor.snapshot();
+  while (!batch.complete) batch = await cursor.next();
+  return batch.hits;
 }
 
 const strip = (h: string) => h.replace(/<br\s*\/?>/g, " ").replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
@@ -53,15 +148,16 @@ function cut(text: string, q: string[]): string | null {
 }
 
 /** Отрывок вокруг найденного и адрес места внутри книги. */
-export async function open(h: Hit, q: string[]): Promise<Found> {
+export async function open(h: Hit, q: string[], signal?: AbortSignal): Promise<Found> {
   const at = store(h.work)!, f = (s: string) => encodeURIComponent(s);
+  const load = <T,>(url: string): Promise<T> => signal ? indexJson<T>(url, signal) : json<T>(url);
   if (h.unit[0] === "@") {
-    const id = h.unit.slice(1), d = await json<{ title: string; kick?: string; blocks?: [string, string][]; intro?: [string, string][] }>(`${at}l/${f(id)}.json`);
+    const id = h.unit.slice(1), d = await load<{ title: string; kick?: string; blocks?: [string, string][]; intro?: [string, string][] }>(`${at}l/${f(id)}.json`);
     const bl = d.blocks ?? d.intro ?? []; let text = "", block: number | null = null;
     for (let i = 0; i < bl.length; i++) { const c = cut(strip(bl[i][1]), q); if (c) { text = c; block = i; break; } }
     return { path: id.split("."), label: d.title, title: d.kick ?? "", text, block };
   }
-  const v = await json<{ ref: string; label: string; division: string; translit?: string | null; words?: string | null; translation?: string | null; blocks?: [string, string][]; extra?: [string, string][] }>(`${at}v/${f(h.unit)}.json`);
+  const v = await load<{ ref: string; label: string; division: string; translit?: string | null; words?: string | null; translation?: string | null; blocks?: [string, string][]; extra?: [string, string][] }>(`${at}v/${f(h.unit)}.json`);
   let text = "";
   for (const s of [v.translation, ...(v.blocks ?? []).map((b) => b[1]), v.words, v.translit, ...(v.extra ?? []).map((b) => b[1])]) { const c = s && cut(strip(s), q); if (c) { text = c; break; } }
   return { path: [...v.division.split(".").slice(1), v.ref.split(".").pop()!], label: v.label, title: "", text: text || strip(v.translation ?? ""), block: null };
