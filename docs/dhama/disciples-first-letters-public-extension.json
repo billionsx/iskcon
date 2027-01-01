@@ -1,0 +1,143 @@
+{
+  "purpose": "Review-only: first initiation source gap outside the 69 profile set. Public figures in GBC catalog; no new entity/roster connections. No date or geographic correction.",
+  "baseline": "206a79ab3140a771aaa10ac2c2b264306feb9ae4",
+  "scope": "15 unique exact-name candidates after removing honorifics; 15 exact roster anchors verified, no existing first-stage source; 7 source proposals, 2 holds, 6 excluded entity matches. Matching name is not sufficient. Confirmed historical record does not prove a canonical entity mapping.",
+  "constraints": [
+    "Only editor may accept source proposals; no replacement of prior evidence; exact letter date not date or place of ritual.",
+    "The two held cases remain without proposals; exclusion list is not a relationship map.",
+    "Letter assigns or accepts a name; future ceremony instruction does not prove actual ceremony; public corroboration does not establish exact ceremony.",
+    "No inference to other individuals appearing in the same letters."
+  ],
+  "rows": [
+    {
+      "row0": 1474,
+      "anchor": "sp-9e8ffe470a536d10318268e4",
+      "status": "confirmed_letter",
+      "source": "https://vedabase.io/en/library/letters/letter-to-kirtanananda-44/",
+      "scope": "Name assignment following recommendation, not explicit evidence of completed ceremony; GBC and first-person interview place public profile at New Vrindaban in 1973.",
+      "corroboration": [
+        "https://gbc.iskcon.org/candramauli-swami/",
+        "https://iskcondesiretree.com/profiles/blogs/an-interview-with-candramauli-swami"
+      ]
+    },
+    {
+      "row0": 3232,
+      "anchor": "sp-3a0c035fddd9a3304aa1cbf9",
+      "status": "confirmed_letter",
+      "source": "https://vanisource.org/wiki/Letter_to_Abhirama_--_Bombay_9_January%2C_1976?hl=I+accept+all+the+candidates+for+first+initiation+as+my+duly+initiated+disciples.+Their+spiritual+names+are",
+      "scope": "explicit first acceptance, ceremony ordered; public identity independently corroborated",
+      "corroboration": [
+        "https://iskconnews.org/drutakarma-dasa-who-academically-challenged-atheistic-science-has-departed/"
+      ]
+    },
+    {
+      "row0": 3889,
+      "anchor": "sp-4b115659976a9a6ea755dc0a",
+      "status": "confirmed_letter",
+      "source": "https://vedabase.io/en/library/letters/letter-to-%C4%81di-kesava-8/",
+      "scope": "name assignment and acceptance, ceremony ordered; public account first initiation in 1976 and activity in party, GBC earliest contact after 1974; exclude 1972 homonym",
+      "corroboration": [
+        "https://gbc.iskcon.org/giridhari-swami/",
+        "https://iskconmultimediaphilippines.wordpress.com/biography/"
+      ]
+    },
+    {
+      "row0": 2391,
+      "anchor": "sp-d566f839b7f0aac9294000ab",
+      "status": "confirmed_letter",
+      "source": "https://vedabase.io/en/library/letters/letter-to-bhakta-dasa-20/",
+      "scope": "acceptance and assignment; public biography confirms 1974 San Francisco and same letter date; no day of actual ritual",
+      "corroboration": [
+        "https://gbc.iskcon.org/hanumatpresaka-swami/",
+        "https://prabook.com/web/hanumatpresaka.swami/3802162"
+      ]
+    },
+    {
+      "row0": 2317,
+      "anchor": "sp-0927579e57b763320e7e5faf",
+      "status": "confirmed_letter_row_only",
+      "source": "https://vedabase.io/en/library/letters/letter-to-kirtanananda-51/",
+      "scope": "acceptance; independent published interview article corroborates October 1974 New Vrindaban, not Rome homonym. Current GBC entity connection remains unproven; no cross-entity link.",
+      "corroboration": [
+        "https://www.dandavats.com/?p=45044"
+      ]
+    },
+    {
+      "row0": 583,
+      "anchor": "sp-741885374dbd0b065a79c64c",
+      "status": "confirmed_letter",
+      "source": "https://vedabase.io/en/library/letters/letter-to-narayani/",
+      "scope": "acceptance and mailed beads; subsequent 30 July letter confirms Gainesville context; public newsletter confirms year and initiation instruction, July roster differs from June letter; retain both",
+      "corroboration": [
+        "https://vedabase.io/en/library/letters/letter-to-narayani-2/",
+        "https://ebooks.iskcondesiretree.com/pdf/The_Conch/2016/03_-_The_Conch_-_Newsletter_March-2016.pdf#page=4",
+        "https://gbc.iskcon.org/narayani-devi-dasi/"
+      ]
+    },
+    {
+      "row0": 615,
+      "anchor": "sp-5d6a0bc826222626ff57a82c",
+      "status": "confirmed_letter",
+      "source": "https://vedabase.io/en/library/letters/letter-to-sankarsana-stephen-bridge-parasara-ron-pulasta-chris-pinkard/",
+      "scope": "acceptance, Austin explicit context, first-person published tribute confirms precise letter date; 1967 and 1974 homonyms excluded",
+      "corroboration": [
+        "https://iskconaustin.com/wp-content/uploads/2021/09/Vyasa_Puja_SDA_2015.pdf#page=16"
+      ]
+    },
+    {
+      "row0": 1690,
+      "anchor": "sp-b2c1e77a3fc27a1797f2e2e1",
+      "status": "hold_identity",
+      "source": null,
+      "scope": "letter located, but public GBC person lacks second independent identity marker; no proposal",
+      "corroboration": [
+        "https://prabhupadabooks.com/letters/los_angeles/december/15/1973/bhutatma",
+        "https://gbc.iskcon.org/list-of-initiating-gurus-in-iskcon/"
+      ]
+    },
+    {
+      "row0": 3948,
+      "anchor": "sp-13bfccbe3b7c01c7c2d662ab",
+      "status": "hold_identity",
+      "source": null,
+      "scope": "letter located, Denver historical record; three homonyms and no public biography identifying contemporary public figure; no proposal",
+      "corroboration": [
+        "https://vedabase.io/en/library/letters/letter-to-kurusrestha-13/",
+        "https://gbc.iskcon.org/list-of-initiating-gurus-in-iskcon/"
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "entity": "adikarta-das",
+      "reason": "Public biography March 1975 England; candidate November 1975 Hawaii, different roster row. Do not equate.",
+      "source": "https://gbc.iskcon.org/adikarta-das/"
+    },
+    {
+      "entity": "atmanivedana-swami",
+      "reason": "Public biography London 1979, candidate Sweden 1976. Different persons or unproven identity.",
+      "source": "https://gbc.iskcon.org/atmanivedana-swami/"
+    },
+    {
+      "entity": "kratu-das",
+      "reason": "Public biography Toronto 1977, candidate Caracas 1974. Do not conflate.",
+      "source": "https://gbc.iskcon.org/kratu-das/"
+    },
+    {
+      "entity": "kalakantha-das",
+      "reason": "Correspondence of December 15 1973 concerns female name/suffix; public GBC profile is not that correspondent. No identity link.",
+      "source": "https://prabhupadabooks.com/letters/los_angeles/december/15/1973/bhutatma",
+      "secondary": "https://gbc.iskcon.org/kalakantha-das/"
+    },
+    {
+      "entity": "mahaprabhu-swami",
+      "reason": "Ministry identifies 1991 initiation by Sivarama Swami, not 1977 Detroit.",
+      "source": "https://iskconsannyasa.com/present-sannyasis"
+    },
+    {
+      "entity": "yamunacarya-das-goswami",
+      "reason": "Ministry identifies 1983 initiation by Hrdayananda Das Goswami, not 1969 New York.",
+      "source": "https://iskconsannyasa.com/present-sannyasis"
+    }
+  ]
+}
