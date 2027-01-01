@@ -1,0 +1,24 @@
+  окно place-puri: 93…664 из 664
+
+══ /ru/gaurakishora-das-babaji 390 · экранов 35.2 · находок 0 · 42 с
+  окно place-puri: 115…664 из 664
+
+══ /gaurakishora-das-babaji 390 · экранов 34.1 · находок 2 · 37 с
+  страница шире экрана: 1
+     ×1 | 392 при 390
+  за краем экрана: 1
+    b-pl-wave > H2 ×1 | What lives of Śrīla Gaurakiśora dāsa Bābājī Ma
+
+══ /ru/jagannatha-das-babaji 390 · экранов 25.7 · находок 0 · 27 с
+
+══ /jagannatha-das-babaji 390 · экранов 25.5 · находок 0 · 27 с
+  окно place-puri: 93…664 из 664
+
+══ /ru/praudha-maya 390 · экранов 44.1 · находок 1 · 48 с
+  предлог в конце строки: 1
+    b-pl-wave > pl-what ×1 | Нитьянанды Прабху в / «Шри Навадвипа-дхама-
+  помеха: картинок без снимка 5 (/media/persona/praudha-maya/jananivasa-640.webp грузится, /media/persona/praudha-maya/devi-side-640.webp грузится, /media/persona/praudha-maya/shila-640.webp грузится, /media/persona/praudha-maya/devi-front-640.webp грузится, /media/persona/praudha-maya/madana-gopala-640.webp грузится); с сайта не пришло 0 ()
+  окно place-puri: 115…664 из 664
+
+══ /praudha-maya 390 · экранов 43.3 · находок 0 · 48 с
+  помеха: картинок без снимка 5 (/media/persona/praudha-maya/jananivasa-640.webp грузится, /media/persona/praudha-maya/devi-side-640.webp грузится, /media/persona/praudha-maya/shila-640.webp грузится, /media/persona/praudha-maya/devi-front-640.webp грузится, /media/persona/praudha-maya/madana-gopala-640.webp грузится); с сайта не пришло 0 ()
