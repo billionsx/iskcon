@@ -20,13 +20,18 @@ export const SLOT = "<!--words-->";
  *  экран, слова страницы и подвал; она листается сразу, меню оживляет один свой файл (menu.client), не дожидаясь остального кода. Живая страница
  *  встаёт под ней на то же место и снимает её (first.ts → unveil). Открыли с якоря или вернулись «назад» на середину страницы — она не нужна.
  *  На главной у того, кто выбрал другой язык, слова ждут своего языка, снимок и знак общие. */
-/** Файл поведения меню: девять килобайт, от остального кода не зависит. Он приходит первым из скриптов и сразу оживляет меню страницы до скриптов. */
+/** Файл поведения меню: четыре килобайта, от остального кода не зависит (vite.config.ts → manualChunks). Он приходит первым из скриптов и сразу
+ *  оживляет меню страницы до скриптов. */
 const MENU = /\/menu\.client-[\w-]+\.js$/;
+const menuOf = (files: string): string => { try { return (JSON.parse(files) as { js?: string[] }).js?.find((x) => MENU.test(x)) ?? ""; } catch { return ""; } };
+/** Просьба о файле меню: воркер ставит её в шапке раньше основного кода и стилей (worker.ts), чтобы меню ответило на нажатие, как только его видно. */
+export const menuFirst = (files: string): string => { const m = menuOf(files); return m ? `<link rel="modulepreload" crossorigin fetchpriority="high" href="/${m}">` : ""; };
 export function first(path: string, html: string, words = "", files = ""): string {
   if (!html) return "";
-  const { l, slug: here } = split(path); let menu = ""; try { menu = (JSON.parse(files) as { js?: string[] }).js?.find((x) => MENU.test(x)) ?? ""; } catch { /* меню оживит основной код */ }
+  const { l, slug: here } = split(path), menu = menuOf(files);   // файла нет — меню оживит основной код
   const live = menu ? `<script type="module" async>import{wireMenu as w,wireFoot as u}from"/${menu}";var f=document.getElementById("first");if(f&&!f.__menu){var c=w(f,{scroller:f,onTop:function(){f.scrollTop=0},onGo:function(to,hash){if(to!==${JSON.stringify(here)})return false;if(hash)location.hash=hash;else f.scrollTop=0;return true}}),d=u(f);f.__menu={stop:function(){c.stop();d()}}}</script>` : "";
-  return `<div id="first" class="mds" tabindex="-1" lang="${l === "en" ? "en" : "ru"}">${html.replace(SLOT, words)}</div><script>(function(){var f=document.getElementById("first"),s=history.state,k=null;try{k=localStorage.getItem("mds-lang")}catch(e){}if(location.hash||s&&s.dhama)f.remove();else{if(location.pathname==="/"&&k&&k!=="en")f.className+=" other";f.focus({preventScroll:true})}})()</script>${live}`;
+  /* Модуль меню стоит раньше обычного скрипта: обычный скрипт ждёт всех стилей шапки и держит разбор страницы, а модулю стили не нужны. */
+  return `<div id="first" class="mds" tabindex="-1" lang="${l === "en" ? "en" : "ru"}">${html.replace(SLOT, words)}</div>${live}<script>(function(){var f=document.getElementById("first"),s=history.state,k=null;try{k=localStorage.getItem("mds-lang")}catch(e){}if(location.hash||s&&s.dhama){if(f.__menu)f.__menu.stop();f.remove()}else{if(location.pathname==="/"&&k&&k!=="en")f.className+=" other";f.focus({preventScroll:true})}})()</script>`;
 }
 export const firstAt = (path: string): string => wordsAt(path) + ".first";
 /** Файл со словами страницы презентации: его собирает tools/seo/text.cjs. */
@@ -43,7 +48,9 @@ export function early(path: string, words: string, files: string): string {
   if (!words || !files) return "";
   let f: { js: string[]; css: string[]; tongue: Record<string, string[]> }; try { f = JSON.parse(files); } catch { return ""; }
   const { t } = split(path);
-  // Данные страницы едут одновременно со скриптами и один раз: их забирает ContentDetailPage (window.__detail). Адрес тот же, что спрашивает приложение.
-  return `<script>window.__detail={slug:"mahabhava",data:fetch("/api/content/detail?slug=mahabhava").then(function(r){return r.json()})}</script>`
-    + [...f.js, ...(f.tongue[t.tag] ?? [])].sort((x, y) => Number(MENU.test(y)) - Number(MENU.test(x))).map((x) => `<link rel="modulepreload" crossorigin${MENU.test(x) ? ' fetchpriority="high"' : ""} href="/${x}">`).join("") + `<style>html.first,html.first body{background:rgb(0,0,0)}</style>` + sheets(f.css).map((x) => `<link rel="stylesheet" crossorigin href="/${x}">`).join("");
+  // Данные страницы едут один раз: их забирает ContentDetailPage (window.__detail), адрес тот же, что спрашивает приложение. Просьба уходит после первого
+  // кадра (а во вкладке, которую не видно, через полторы секунды): первым по узкой связи идут стили, файл меню и снимок первого экрана.
+  // Файл меню стоит в шапке раньше (menuFirst); остальной код страницы первому экрану не нужен и берётся с низким приоритетом.
+  return `<script>window.__detail={slug:"mahabhava",data:new Promise(function(ok){var on=0,go=function(){if(on++)return;ok(fetch("/api/content/detail?slug=mahabhava").then(function(r){return r.json()}))};requestAnimationFrame(function(){setTimeout(go,0)});setTimeout(go,1500)})}</script>`
+    + [...f.js, ...(f.tongue[t.tag] ?? [])].filter((x) => !MENU.test(x)).map((x) => `<link rel="modulepreload" crossorigin fetchpriority="low" href="/${x}">`).join("") + `<style>html.first,html.first body{background:rgb(0,0,0)}</style>` + sheets(f.css).map((x) => `<link rel="stylesheet" crossorigin href="/${x}">`).join("");
 }
