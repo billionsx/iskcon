@@ -398,3 +398,26 @@
 .pl-scenes { gap: 28px; }
 .pl-scenes figcaption { padding-top: 14px; }
 @media (min-width: 735px) { .pl-scenes { gap: 56px; } }
+
+/* ════ шестая сборка: каждая часть жизни открыта, у каждой лилы свой стих ════ */
+.pl-lila-pic { margin: 0; }
+.pl-lila-pic > div { overflow: hidden; aspect-ratio: 1 / 1; }
+.pl-lila-pic picture { display: block; height: 124%; margin-top: -12%; transform: translate3d(0, calc((var(--p, .5) - .5) * -16%), 0) scale(calc(1.08 - var(--p, .5) * .08)); will-change: transform; }
+.pl-lila-pic img { width: 100%; height: 100%; object-fit: cover; }
+.pl-lila-pic figcaption { padding: 10px var(--side) 0; font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); }
+.b-pl-lila:has(> .pl-lila-pic) { padding-top: 0; }
+.b-pl-lila > .pl-lila-pic + .wrap { padding-top: 40px; }
+.pl-lila-head h2 { font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); }
+.pl-lilas { position: relative; max-width: 860px; margin: 36px auto 0; padding-left: 26px; text-align: left; }
+.pl-lilas::before { content: ""; position: absolute; left: 4px; top: 10px; bottom: 10px; width: 2px; border-radius: 1px; background: linear-gradient(to bottom, var(--gold) calc(var(--p, 0) * 130% - 15%), var(--line) calc(var(--p, 0) * 130% - 15%)); }
+.pl-lilas > li { position: relative; padding: 0 0 44px; }
+.pl-lilas > li:last-child { padding-bottom: 0; }
+.pl-lilas > li::before { content: ""; position: absolute; left: -26px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 5px var(--ground); }
+.pl-lilas h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); margin-top: 2px; text-wrap: balance; }
+.pl-said { margin: 18px 0 0; padding: 18px 20px; border-radius: 20px; background: var(--ground-2); }
+.pl-said > p:first-child { font-family: var(--scripture); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; }
+.pl-lilas .pl-lila-pic { margin: 18px 0 0; }
+.pl-lilas .pl-lila-pic > div { border-radius: 20px; aspect-ratio: 3 / 2; }
+.pl-lilas .pl-lila-pic figcaption { padding-inline: 0; }
+.pl-stops .pl-links { margin-top: 8px; }
+@media (min-width: 735px) { .pl-lila-pic > div { aspect-ratio: 21 / 9; max-height: 620px; width: 100%; } .pl-lila-pic figcaption { text-align: center; } .pl-lilas .pl-lila-pic > div { aspect-ratio: 16 / 9; } .pl-lilas > li { padding-bottom: 56px; } }
