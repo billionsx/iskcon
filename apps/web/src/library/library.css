@@ -199,6 +199,10 @@ html:not(.lib-print) .lib [style*="font-weight: 500"] { font-weight: 400 !import
 .lib :is(.t-kicker, .t-kicker2) { text-transform: none; }
 .lib .gtab-lbl { font-weight: 600; letter-spacing: -0.1px; line-height: 12px; }   /* подпись вкладки iOS: 10/12 */
 .lib button[style*="background: var(--color-gold)"] { color: #1d1d1f !important; }   /* белое по золоту не читалось: 2,2 к 1 */
+/* Акцент сайта — только в заметках веб-библиотеки, не в приложении. */
+.lib-notes { --color-gold: var(--accent); --rd-gold: var(--accent); }
+.lib .lib-notes button[style*="background: var(--color-gold)"] { color: var(--on-accent) !important; }
+.lib-notes button[style*="background: var(--color-gold)"][style*="box-shadow"] { box-shadow: 0 8px 26px color-mix(in srgb, var(--accent) 50%, transparent) !important; }
 .lib [style*="text-transform: uppercase"] { text-transform: none !important; }
 .lib-shelf:has(> [aria-live]) { min-height: 100svh; }   /* поиск: подвал начинается под экраном, под ним не остаётся пустоты */
 /* голос писания: New York, системный шрифт Apple с засечками; где его нет — Georgia */
