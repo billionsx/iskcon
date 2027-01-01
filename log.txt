@@ -1,0 +1,47 @@
+
+══ /ru/ramananda-ray 390 · экранов 14.4 · находок 15 · 19 с
+  бледно: 11
+    b-pl-hero > SPAN rgb(110, 110, 115) 4.1 ×4 | «Шри Чайтанья-чаритамрита»
+    b-rr-glance > SPAN rgb(110, 110, 115) 3.3 ×8 | «Шри Чайтанья-чаритамрита»
+    b-pl-bento > SPAN rgb(110, 110, 115) 3.3 ×17 | «Шри Чайтанья-чаритамрита»
+    b-pl-chapter > SPAN rgb(110, 110, 115) 4.1 ×4 | «Шри Чайтанья-чаритамрита»
+    b-rr-path > SPAN rgb(110, 110, 115) 3.3 ×8 | «Шри Чайтанья-чаритамрита»
+    b-pl-steps > pl-num rgba(255, 255, 255, 0.16) 1.7 ×3 | 1
+    b-pl-steps > SPAN rgb(110, 110, 115) 3.3 ×24 | «Шри Чайтанья-чаритамрита»
+    b-rr-form > SPAN rgb(110, 110, 115) 4.1 ×4 | «Шри Чайтанья-чаритамрита»
+    b-pl-wave > SPAN rgb(110, 110, 115) 4.1 ×17 | «Шри Чайтанья-чаритамрита»
+    b-pl-two > SPAN rgb(110, 110, 115) 4.1 ×5 | «Шри Чайтанья-чаритамрита»
+    b-pl-ties > SPAN rgb(110, 110, 115) 3.3 ×25 | «Шри Чайтанья-чаритамрита»
+  обрезано: 1
+    b-pl-two > B ×1 | Шрила Рамананда Рай
+  за краем экрана: 1
+    b-pl-two > B ×1 | Шрила Рамананда Рай
+  снимок мягкий: 2
+    /media/persona/ramananda-raya/hero-960.webp ×1 | b-pl-hero > IMG 0.81
+    /media/persona/ramananda-raya/hero-640.webp ×1 | b-rr-glance > IMG 0.42
+
+══ /ramananda-ray 390 · экранов 13.8 · находок 18 · 17 с
+  страница шире экрана: 1
+     ×1 | 398 при 390
+  за краем экрана: 2
+    b-pl-hero > SPAN ×1 | Rāmānanda Rāya
+    b-pl-two > B ×1 | Śrīla Rāmānanda Rāya
+  бледно: 11
+    b-pl-hero > SPAN rgb(110, 110, 115) 4.1 ×4 | Śrī Caitanya-caritāmṛta
+    b-rr-glance > SPAN rgb(110, 110, 115) 3.3 ×8 | Śrī Caitanya-caritāmṛta
+    b-pl-bento > SPAN rgb(110, 110, 115) 3.3 ×17 | Śrī Caitanya-caritāmṛta
+    b-pl-chapter > SPAN rgb(110, 110, 115) 4.1 ×4 | Śrī Caitanya-caritāmṛta
+    b-rr-path > SPAN rgb(110, 110, 115) 3.3 ×8 | Śrī Caitanya-caritāmṛta
+    b-pl-steps > pl-num rgba(255, 255, 255, 0.16) 1.7 ×3 | 1
+    b-pl-steps > SPAN rgb(110, 110, 115) 3.3 ×24 | Śrī Caitanya-caritāmṛta
+    b-rr-form > SPAN rgb(110, 110, 115) 4.1 ×4 | Śrī Caitanya-caritāmṛta
+    b-pl-wave > SPAN rgb(110, 110, 115) 4.1 ×17 | Śrī Caitanya-caritāmṛta
+    b-pl-two > SPAN rgb(110, 110, 115) 4.1 ×5 | Śrī Caitanya-caritāmṛta
+    b-pl-ties > SPAN rgb(110, 110, 115) 3.3 ×25 | Śrī Caitanya-caritāmṛta
+  обрезано: 1
+    b-pl-two > B ×1 | Śrīla Rāmānanda Rāya
+  хвост у заголовка: 1
+    b-rr-path > H3 ×1 | Jagannātha Pur / ī
+  снимок мягкий: 2
+    /media/persona/ramananda-raya/hero-960.webp ×1 | b-pl-hero > IMG 0.81
+    /media/persona/ramananda-raya/hero-640.webp ×1 | b-rr-glance > IMG 0.42
