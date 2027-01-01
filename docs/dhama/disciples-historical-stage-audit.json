@@ -1,0 +1,112 @@
+{
+  "schema": "editorial-review-only-v1",
+  "status": "No changes to registry; no proposed date upgrades; sources not interchangeable with primary event proof.",
+  "registryBlob": "1ebec90f8260021a9dfde990426c91675be571e1",
+  "rows": [
+    {
+      "id": "sp-4b83447b236942cab69af1e0",
+      "stage": "s3",
+      "assessment": "secondary exact day supports register, primary unresolved",
+      "urls": [
+        "https://srilaprabhupadalila.org/read/8774"
+      ]
+    },
+    {
+      "id": "sp-d3a813292bb1dd864dea64a0",
+      "stage": "s3",
+      "assessment": "secondary exact day supports register, primary unresolved",
+      "urls": [
+        "https://srilaprabhupadalila.org/read/8774"
+      ]
+    },
+    {
+      "id": "sp-a43e60279b36eb9f8fa630f8",
+      "stage": "s1",
+      "assessment": "date conflict: archived letter 15 March 1969 says 11 September 1968; retrospective narrative says 14 September; letter URL omitted for data minimisation",
+      "urls": [
+        "https://srilaprabhupadalila.org/read/8729"
+      ]
+    },
+    {
+      "id": "sp-167da26c4809b20b5fef4929",
+      "stage": "s1",
+      "assessment": "September 1968 SF supported; retrospective narrative specifies 14 September, not authoritative day",
+      "urls": [
+        "https://srilaprabhupadalila.org/read/8729"
+      ]
+    },
+    {
+      "id": "sp-47ca45e89981baaf49fa3d7f",
+      "stage": "s1",
+      "assessment": "primary transcript directly confirms 29 July 1968 Montreal",
+      "urls": [
+        "https://vedabase.io/en/library/transcripts/680729in-montreal/"
+      ]
+    },
+    {
+      "id": "sp-bd0e5d0b88c373772d4d00cf",
+      "stage": "s1",
+      "assessment": "author recollects 11 May 1967 NY; retained month, no upgrade",
+      "urls": [
+        "https://hansadutta.com/hansadutta-as-it-is/2010/02/26/finding-refuge-in-prabhupada/"
+      ]
+    },
+    {
+      "id": "sp-a341e7ee70259d796acdef7b",
+      "stage": "s1",
+      "assessment": "author recollects spring 1969 Buffalo; month not established",
+      "urls": [
+        "https://www.vanipedia.org/wiki/Trivikrama_Swami_Remembers_Srila_Prabhupada"
+      ]
+    },
+    {
+      "id": "sp-78e9d0eafff64a4d092df612",
+      "stage": "s1",
+      "assessment": "named acceptance letter 30 March 1971, not ceremony/place",
+      "urls": [
+        "https://vedabase.io/en/library/letters/letter-to-gurukrpa-gregg-gottfried/"
+      ]
+    },
+    {
+      "id": "sp-f77ac79f1c229c31b1918a32",
+      "stage": "s1",
+      "assessment": "named acceptance letter 30 March 1971, recipient Pittsburgh; not ceremony/place",
+      "urls": [
+        "https://vedabase.io/en/library/letters/letter-to-satadhanya-stan-federoff/"
+      ]
+    },
+    {
+      "id": "sp-b8d95616f23330b2a0f5de6f",
+      "stage": "s1",
+      "assessment": "own recollection joint ceremony; official obituary sequence March travel, April Bombay arrival, then initiation weeks later; roster March conflict; s2 May1972 and s3 soon thereafter reported, no precise day",
+      "urls": [
+        "https://srilaprabhupadalila.org/read/9116",
+        "https://iskconnews.org/pioneer-preacher-pusta-krishna-das-passes-away/"
+      ]
+    },
+    {
+      "id": "sp-3f878d9a6ce579c0b2d8359f",
+      "stage": "s1",
+      "assessment": "joint named ceremony eyewitness, neither month nor place stated",
+      "urls": [
+        "https://srilaprabhupadalila.org/read/9116"
+      ]
+    },
+    {
+      "id": "sp-bf4e4bf5ea5b3244e04b3ec1",
+      "stage": "s1",
+      "assessment": "BTG 1982 vol17 issue6 confirms 1971 Bombay, not month",
+      "urls": [
+        "https://btg.iskcondesiretree.com/Back_To_Godhead_-_html_format/1982/177_-_BTG_Year-1982_Volume-17_Number-06.html"
+      ]
+    },
+    {
+      "id": "sp-915c452d7377ec25488bd4cf",
+      "stage": "s1",
+      "assessment": "unresolved recollection, no proposal",
+      "urls": [
+        "https://eulogies.bhaktivedantamanor.co.uk/2021/12/16/revatinandan-das/"
+      ]
+    }
+  ]
+}
