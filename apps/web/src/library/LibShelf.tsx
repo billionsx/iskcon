@@ -5,7 +5,7 @@ import { BookHeroCard } from "../BookHeroCard";
 import { ContinueShelf, ReadingGoalCard } from "../BooksHub";
 import { readingMinutesToday, recentReadings } from "../reading";
 import { bookPath } from "../bookPath";
-import { LANG, baseOf, tx, tie } from "../i18n";
+import { LANG, SHELF, baseOf, tx, tie } from "../i18n";
 import { HubEmpty, HubHeader, HubSearch } from "../ui/HubHeader";
 import { FilterChips } from "../ui/nav4";
 import { SHELF_NAME, own, elsewhere, facts, shelf, waiting } from "./shell";
@@ -16,16 +16,17 @@ const flat = (s: string) => plain(s).replace(/[^\p{L}\p{N}]+/gu, " ");
 
 function Mark() { return <span aria-label="The Bhaktivedanta Book Trust" role="img" className="lib-mask" style={{ width: 26, height: 26, WebkitMaskImage: "url(/bbt.svg)", maskImage: "url(/bbt.svg)" }} />; }
 
-function List({ title, items }: { title: string; items: { title: string; note?: string; href?: string }[] }) {
-  const [open, setOpen] = useState(false);
+function List({ title, items, defaultOpen = false, linkLanguage }: { title: string; items: { title: string; note?: string; href?: string }[]; defaultOpen?: boolean; linkLanguage?: "en" }) {
+  const [open, setOpen] = useState(defaultOpen);
+  const languageLabel = "lib-search-other-language";
   if (!items.length) return null;
   return (
     <section className="lib-more">
       <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-        <span>{title}<small>{items.length}</small></span>
+        <span>{linkLanguage ? <span id={languageLabel}>{title}</span> : title}<small>{items.length}</small></span>
         <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
-      {open && <ul>{items.map((b) => <li key={b.title}>{b.href ? <a href={b.href}>{b.title}</a> : <span>{b.title}</span>}{b.note && <small>{b.note}</small>}</li>)}</ul>}
+      {open && <ul>{items.map((b) => <li key={b.title}>{b.href ? <a href={b.href} hrefLang={linkLanguage} aria-describedby={linkLanguage ? languageLabel : undefined}>{linkLanguage ? <span lang={linkLanguage}>{b.title}</span> : b.title}</a> : <span>{b.title}</span>}{b.note && <small>{b.note}</small>}</li>)}</ul>}
     </section>
   );
 }
@@ -40,6 +41,8 @@ export default function LibShelf({ group, onGroup, onNavigate, onBookMenu, flash
   const recent = recentReadings(4).filter((r) => BOOKS[r.work]);
   const started = recent.length > 0 || readingMinutesToday() > 0;   // цель на день — после первого чтения
   const other = LANG === "ru" ? elsewhere() : [];
+  const otherMatches = LANG === "ru" && SHELF === "prabhupada" && w ? other.filter((f) => (group === "all" || f.group === group) && flat(`${f.title.en} ${f.title.ru}`).includes(w)) : [];
+  const otherItems = (items: typeof other) => items.map((f) => ({ title: f.title.en, note: f.year?.en.split(",")[0], href: `${baseOf("en")}/${f.slug}` }));
   return (<>
     <div className={own ? "lib-shelf lib-long" : "lib-shelf"}>
       {tools && <div className="lib-tools">{tools}</div>}
@@ -47,14 +50,15 @@ export default function LibShelf({ group, onGroup, onNavigate, onBookMenu, flash
       <HubSearch value={q} onChange={setQ} placeholder={tx("Название книги")} ariaLabel={tx("Поиск по библиотеке")} onSubmit={() => { if (list[0]) onNavigate(bookPath(list[0])); else if (works[0]) location.href = `${baseOf(LANG)}/works/${works[0].id}`; }} />
       {groups.length > 1 && <FilterChips ariaLabel={tx("Разделы")} active={group} onChange={onGroup} items={[{ id: "all", label: tx("Все"), count: all.length + mine.length }, ...groups.map((g) => ({ id: g.group.id, label: g.group.name[LANG], count: g.works.length + mine.filter((x) => x.by === g.group.id).length }))]} />}
       {!w && group === "all" && <div className="lib-today">{recent.length > 0 && <ContinueShelf items={recent} onOpenPath={onNavigate} />}</div>}
-      {w && !list.length && !works.length ? <HubEmpty query={q.trim()} /> : (
+      {w && !list.length && !works.length && !otherMatches.length ? <HubEmpty query={q.trim()} /> : (
         <div className="lib-grid">
           {list.map((x) => <BookHeroCard key={x} book={BOOKS[x]} topLeft={BOOKS[x].publisher === "bbt" ? <Mark /> : undefined} flash={flash} onOpen={() => onNavigate(bookPath(x))} onMenuSelect={(id) => onBookMenu(x, id)} onListen={AUDIO_WORKS[x] ? undefined : () => {}} />)}
           {works.map((x) => <WorkCard key={x.id} w={x} />)}
         </div>
       )}
+      {!!w && otherMatches.length > 0 && <List key={w} title={tx("На английском языке")} items={otherItems(otherMatches)} defaultOpen linkLanguage="en" />}
       {!w && group === "all" && <>
-        <List title={tx("На английском языке")} items={other.map((f) => ({ title: f.title.en, note: f.year?.en.split(",")[0], href: `${baseOf("en")}/${f.slug}` }))} />
+        <List title={tx("На английском языке")} items={otherItems(other)} />
         {started && <ReadingGoalCard />}
         <List title={tx("Готовятся")} items={waiting().map((b) => ({ title: b.title, note: b.year }))} />
       </>}
