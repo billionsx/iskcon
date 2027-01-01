@@ -7,12 +7,14 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { FILES } from "./blocks";
-import { placeSheets, nameAll } from "./blocks/landing";
+import { placeSheets, sourceSheets, nameAll } from "./blocks/landing";
 /** Знак препинания после ссылки или имени не уходит на новую строку один. */
 /* В заголовке и в шапке узкой карточки длинное имя с титулом переносится по словам: неразрывный пробел остаётся только после короткого слова (предлог, «дас»), иначе заголовок уходит за край экрана iPhone. */
 const heads = (html: string) => html.replace(/<h([1-4])\b[^>]*>[\s\S]*?<\/h\1>|<span class="pl-eye">(?:(?!<\/span>)[\s\S])*<\/span><b>(?:(?!<\/b>)[\s\S])*<\/b>/g, (h) => h.replace(/([A-Za-zА-Яа-яЁёĀ-ſḀ-ỿ]{5,}[»”,.:]?(?:<\/(?:a|span)>)?\u2060?)\u00a0/g, "$1 "));
+/** Две цитаты подряд из одного источника: источник стоит один раз, под второй цитатой. Слово владельца 1 января 2027: «зачем в одном блоке два раза один и тот же источник?» */
+const once = (html: string) => { for (let was = ""; was !== html;) { was = html; html = html.replace(/(<footer class="by">(?:(?!<\/footer>)[\s\S])*<\/footer>)(<\/blockquote>(?:<\/div>)?(?:<div[^>]*>)?<blockquote class="verse"><p>(?:(?!<\/p>)[\s\S])*<\/p>)\1/g, "$2$1"); } return html; };
 const glue = (html: string) => html.replace(/ (—|–) /g, "\u00a0$1 ").replace(/(<\/(?:a|span)>)(?=[.,;:!?»)])/g, "$1\u2060").replace(/(^|[\s>(«\u00a0])([А-Яа-яЁё]|на|по|из|от|до|за|не|для|при|над|под|без|of|in|to|by|on|at) (?=<(?:a|span) class="pl-nm)/g, "$1$2\u00a0");
-import { BLOCKS, set, widthsOf, type Cite, type Ctx, type Episode, type Media, type Persona, type Scene } from "./kit";
+import { BLOCKS, set, sourced, widthsOf, type Cite, type Ctx, type Episode, type Media, type Persona, type Scene } from "./kit";
 import { HEADS, type Head, type Lang, type Words } from "./heads";
 import { LANGS, LANG_CODES, mediaBase, pathOf, plain } from "./address";
 import { ORIGIN, ROOTS, ROUTES } from "../../routes";
@@ -95,8 +97,10 @@ function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js
   /* меню одно на весь сайт: ../menu/ */
   const menu: Menu = { l: lang, here: h.slug, name: h.short[lang], title: h.name[lang], places: (story.some((s) => s.own?.tab) ? story.filter((s) => s.own?.tab) : chapters).map((s) => ({ label: ((s.own?.tab as Words | undefined) ?? s.chapter!)[lang], href: `#${s.id}` })) };
   /* на лендинге с лентой глав длинный список источников открывается по нажатию, счёт виден сразу */
-  const refs = [...new Set(cites.map((k) => line(p.sources[k].ref)))], fold = story.some((x) => x.block === "pl-tabs");
-  const notes = `${fold ? `<details class="pl-src"><summary><h2>${t("sources")} · ${refs.length}</h2></summary>` : `<h2>${t("sources")}</h2>`}<ul>${refs.map((x) => `<li>${x}</li>`).join("")}</ul>${fold ? "</details>" : ""}${books.map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.notes).map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.media).some((m) => m.drawn) ? `<p>${t("drawn")}</p>` : ""}`;
+  /* строка источника в подвале ведёт туда же, куда в блоке: к стиху или в окно об издании; имена в примечаниях размечены тем же проходом, что и страница */
+  const first = new Map<string, string>(); for (const k of cites) { const x = line(p.sources[k].ref); if (!first.has(x)) first.set(x, k); }
+  const two = lang === "en" || lang === "ru", refs = [...first].map(([x, k]) => sourced(c, k, x)), fold = story.some((x) => x.block === "pl-tabs");
+  const notes = ((x: string) => (two ? glue(nameAll(c, x)) : x))(`${fold ? `<details class="pl-src"><summary><h2>${t("sources")} · ${refs.length}</h2></summary>` : `<h2>${t("sources")}</h2>`}<ul>${refs.map((x) => `<li>${x}</li>`).join("")}</ul>${fold ? "</details>" : ""}${books.map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.notes).map((v) => `<p>${line(v)}</p>`).join("")}${Object.values(p.media).some((m) => m.drawn) ? `<p>${t("drawn")}</p>` : ""}`);
   return `<!doctype html>
 <html lang="${LANGS[lang].tag}">
 <head>
@@ -111,7 +115,7 @@ function page(p: Persona, lang: Lang, ui: Record<string, Words>, css: string, js
 <body class="dhs" data-persona="${h.id}" data-sound="${esc(u("sound"))}" data-mute="${esc(u("mute"))}">
 ${globalBar(menu)}${localBar(menu)}
 <main id="top">
-${((body: string) => body + (body.includes('data-place="place-') ? `\n<div class="b-pl-sheets">${placeSheets(c)}</div>` : ""))(heads(glue(nameAll(c, story.map((s) => `<section id="${s.id}" class="b-${s.block}"${extra(s)}>${BLOCKS[s.block](c, s)}</section>`).join("\n")))))}
+${((body: string) => { const all = body + notes, sheets = (all.includes('data-place="place-') ? placeSheets(c) : "") + sourceSheets(c, all); return body + (sheets ? `\n<div class="b-pl-sheets">${sheets}</div>` : ""); })(heads(glue(nameAll(c, story.map((s) => `<section id="${s.id}" class="b-${s.block}"${extra(s)}>${two ? once(BLOCKS[s.block](c, s)) : BLOCKS[s.block](c, s)}</section>`).join("\n")))))}
 </main>
 <div class="end"><div class="end-go"><a class="pill" href="${home}">${t("toHome")}</a><button type="button" class="pill quiet share" data-done="${esc(u("copied"))}">${t("share")}</button></div></div>
 ${nextBar(menu)}${footBar(menu, notes)}
