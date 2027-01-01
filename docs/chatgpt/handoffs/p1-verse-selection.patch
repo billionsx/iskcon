@@ -1,0 +1,233 @@
+--- a/apps/web/src/BookDetailPage.tsx
++++ b/apps/web/src/BookDetailPage.tsx
+@@ -63,6 +63,7 @@
+ import { url } from "./routes";
+ import { subscribeNav } from "./nav";
+ import { shareLibraryLink } from "./library/shareLink";
++import { useReaderSelection } from "./library/verseSelection";
+ 
+ /* ───────── palette (fixed: white · graphite · gold) ───────── */
+ const PAPER = "var(--rd-paper, #ffffff)";
+@@ -2407,7 +2408,7 @@
+ }
+ 
+ 
+-function VerseReader({ verseBar, semanticHeading = false, splitReader = false, navigationFocus, onConsumeNavigationFocus, refStr, bookTitle, work = "bg", chapters, hierOrder, hierWeights, hierDivByCh, onNavigate, onClose, onToChapter, flash, onMenuAction, onQr }: { verseBar?: HTMLDivElement; semanticHeading?: boolean; splitReader?: boolean; navigationFocus?: number | null; onConsumeNavigationFocus?: () => void; refStr: string; bookTitle: string; work?: string; chapters: ChapterRow[] | null; hierOrder?: string[] | null; hierWeights?: number[] | null; hierDivByCh?: Record<string, { num: string; title: string; slug: string }> | null; onNavigate: (ref: string) => void; onClose: () => void; onToChapter: () => void; flash: (m: string) => void; onMenuAction: (label: string) => void; onQr: (url: string, data: QrData) => void }) {
++function VerseReader({ verseBar, semanticHeading = false, splitReader = false, navigationFocus, onConsumeNavigationFocus, refStr, bookTitle, work = "bg", chapters, hierOrder, hierWeights, hierDivByCh, onNavigate, onClose, onToChapter, flash, onMenuAction, onQr }: { verseBar?: HTMLDivElement; semanticHeading?: boolean; splitReader?: boolean; navigationFocus?: number | null; onConsumeNavigationFocus?: () => void; refStr: string; bookTitle: string; work?: string; chapters: ChapterRow[] | null; hierOrder?: string[] | null; hierWeights?: number[] | null; hierDivByCh?: Record<string, { num: string; title: string; slug: string }> | null; onNavigate: (ref: string) => void; onClose: () => void; onToChapter: () => void; flash: (m: string) => void; onMenuAction: (label: string) => void; onQr: (url: string, data: QrData, afterClose?: () => void) => void }) {
+   const [data, setData] = useState<VerseDetail | null>(null);
+   const [error, setError] = useState(false);
+   const [vMenu, setVMenu] = useState(false);
+@@ -2415,6 +2416,7 @@
+   const verseContentRef = useRef<HTMLDivElement>(null);
+   const vScrollRef = useRef<HTMLDivElement>(null);
+   const readerPageRef = useRef<HTMLDivElement>(null);
++  const readerSelection = useReaderSelection(verseContentRef, vScrollRef, vMoreRef);
+   // При возврате из заметки читалка создаётся заново. Позиция принадлежит
+   // записи истории стиха, а не книге в целом или следующему посещению.
+   useLayoutEffect(() => {
+@@ -2615,7 +2617,7 @@
+         if (work === "sb" && ccLila && !(await sbChapterHasAudio(ccLila, ccChapterNum))) { flash(tx("Озвучка этой главы — скоро")); return; }
+         player.playChapter(work, ccChapterNum, "plain", ccLila, data?.ref ?? null);
+       }} size={36}><HeadphonesIcon size={18} /></NavBtn>}
+-      <span ref={vMoreRef} style={{ display: "inline-flex" }}><NavBtn ariaLabel={tx("Ещё")} onClick={() => setVMenu(true)} size={36}><MoreIcon size={16} /></NavBtn></span>
++      <span ref={vMoreRef} style={{ display: "inline-flex" }}><NavBtn ariaLabel={tx("Ещё")} onClick={() => { readerSelection.open(); setVMenu(true); }} size={36}><MoreIcon size={16} /></NavBtn></span>
+     </header>
+   );
+ 
+@@ -2636,10 +2638,10 @@
+           {data && (
+             <>
+               {hasDeva && (
+-                <div style={{ fontFamily: "var(--font-deva)", fontSize: "var(--text-title3)", lineHeight: 1.6, textAlign: "center", color: INK, whiteSpace: "pre-line", marginBottom: hasTranslit ? 16 : 22 }}>{verseEnd(scriptLines(evDeva))}</div>
++                <div data-reader-select={LIB ? "devanagari" : undefined} style={{ fontFamily: "var(--font-deva)", fontSize: "var(--text-title3)", lineHeight: 1.6, textAlign: "center", color: INK, whiteSpace: "pre-line", marginBottom: hasTranslit ? 16 : 22 }}>{verseEnd(scriptLines(evDeva))}</div>
+               )}
+               {hasTranslit && (
+-                <div style={{ marginBottom: 16 }}>
++                <div data-reader-select={LIB ? "transliteration" : undefined} style={{ marginBottom: 16 }}>
+                   {evTranslit!.split("\n").map((ln, i) => (
+                     <div key={i} style={{ ...SCRIPTURE_VOICE, fontSize: "var(--text-subhead)", lineHeight: 1.45, letterSpacing: "-0.01em", textAlign: "center", textWrap: "balance", color: INK2, marginTop: i === 0 ? 0 : 7 }}>{ln}</div>
+                   ))}
+@@ -2648,7 +2650,7 @@
+               {(hasDeva || hasTranslit) && <Ornament />}
+ 
+               {hasWW && (
+-                <section id={LIB ? "synonyms" : undefined} style={{ marginBottom: 30 }}>
++                <section data-reader-select={LIB ? "synonyms" : undefined} id={LIB ? "synonyms" : undefined} style={{ marginBottom: 30 }}>
+                   <LayerLabel>{tx("Пословный перевод")}</LayerLabel>
+                   <p className="rd-ww" style={{ margin: 0, fontSize: "var(--text-subhead)", lineHeight: 1.95, color: INK2 }}>
+                     {data.words ? <Rich html={data.words} /> : evTokens.map((t, i) => (
+@@ -2661,8 +2663,8 @@
+                 </section>
+               )}
+ 
+-              {data.extra && <section style={{ marginBottom: 30 }}><Blocks list={data.extra} /></section>}
+-              <section data-empty={evTranslation ? undefined : ""} style={{ marginBottom: hasCommentary ? 30 : 8 }}>
++              {data.extra && <section data-reader-select={LIB ? "extra" : undefined} style={{ marginBottom: 30 }}><Blocks list={data.extra} /></section>}
++              <section data-reader-select={LIB ? "translation" : undefined} data-empty={evTranslation ? undefined : ""} style={{ marginBottom: hasCommentary ? 30 : 8 }}>
+                 <LayerLabel>{tx("Перевод")}{translationIsDemo && <DemoBadge />}</LayerLabel>
+                 {evTranslation ? (
+                   <div style={{ paddingLeft: 18, borderLeft: `2px solid ${GOLD}` }}>
+@@ -2676,7 +2678,7 @@
+               </section>
+ 
+               {hasCommentary && (
+-                <section id={LIB ? "purport" : undefined} style={{ marginBottom: 8 }}>
++                <section data-reader-select={LIB ? "purport" : undefined} id={LIB ? "purport" : undefined} style={{ marginBottom: 8 }}>
+                   <CommentaryLabel demo={purportIsDemo} />
+                   <div style={{ fontSize: "var(--text-body)", lineHeight: 1.8, color: INK }}>
+                     {data.blocks?.length ? <Blocks list={data.blocks} /> : <PurportBody text={evPurport!} />}
+@@ -2700,7 +2702,8 @@
+       </div>
+       {!LIB && nextBar}
+ 
+-      <BookMenuSheet open={vMenu} onClose={() => setVMenu(false)} withNote onSelect={(id) => {
++      <BookMenuSheet open={vMenu} onClose={() => { setVMenu(false); readerSelection.closed(); }} withNote onSelect={(id) => {
++        const selected = readerSelection.consume();
+         setVMenu(false);
+         if (id === "note") {
+           if (semanticHeading && vScrollRef.current) {
+@@ -2715,7 +2718,7 @@
+           });
+           return;
+         }
+-        if (id === "share") { void shareVerse(); return; }
++        if (id === "share") { void shareVerse().finally(() => readerSelection.restore(selected)); return; }
+         if (id === "pdf") {
+           const label = data?.label ?? refStr;
+           const vref = data?.ref ?? refStr;
+@@ -2742,7 +2745,7 @@
+             chapterTitle,
+             verseLabel: data?.label ?? refStr,
+             verseText: evTranslation,
+-          });
++          }, () => readerSelection.restore(selected));
+           return;
+         }
+         onMenuAction(id);
+@@ -2918,9 +2921,9 @@
+   const [pdfHidden, setPdfHidden] = useState(false);
+   const pdfCancel = useRef(false);
+   const pdfAbort = useRef<AbortController | null>(null);
+-  const [qr, setQr] = useState<{ url: string; data: QrData } | null>(null);
++  const [qr, setQr] = useState<{ url: string; data: QrData; afterClose?: () => void } | null>(null);
+   const ReaderQr = LIB ? LibraryQr : QrSheet;
+-  const openQr = (url: string, data: QrData) => setQr({ url, data });
++  const openQr = (url: string, data: QrData, afterClose?: () => void) => setQr({ url, data, afterClose });
+   const [reportOpen, setReportOpen] = useState(false);
+ 
+   // ── Синхронизация аудио → текст ──
+@@ -3422,7 +3425,7 @@
+           <BookPrint book={book} chapters={bookPrint.chapters} versesByCh={bookPrint.versesByCh} />
+         </div>
+       )}
+-      {qr && <ReaderQr url={qr.url} data={qr.data} onClose={() => setQr(null)} />}
++      {qr && <ReaderQr url={qr.url} data={qr.data} onClose={() => { const after = qr.afterClose; setQr(null); after?.(); }} />}
+       <ReportSheet open={reportOpen} onClose={() => setReportOpen(false)} context={readerRef ? readerRef : openChapter ? tx("{0}, глава {1}", bookFullTitle(book), openChapter.number) : bookFullTitle(book)} />
+     </div>
+   );
+--- /dev/null
++++ b/apps/web/src/library/verseSelection.ts
+@@ -0,0 +1,103 @@
++import { useEffect, useRef, type RefObject } from "react";
++import { LIB } from "../i18n";
++
++type Snapshot = { path: string; root: HTMLDivElement; startKey: string; endKey: string; start: number; end: number; text: string; visible: string; transient: string[]; before: string; after: string };
++type Box = RefObject<HTMLDivElement | null>;
++type Opener = RefObject<HTMLSpanElement | null>;
++const context = 24;
++
++function take(root: HTMLDivElement | null): Snapshot | null {
++  const selection = window.getSelection();
++  if (!root || !selection?.rangeCount || selection.isCollapsed) return null;
++  const range = selection.getRangeAt(0);
++  if (!root.contains(range.startContainer) || !root.contains(range.endContainer)) return null;
++  const inside = (node: Node) => (node instanceof Element ? node : node.parentElement)?.closest<HTMLElement>("[data-reader-select]") ?? null;
++  const first = inside(range.startContainer), last = inside(range.endContainer);
++  const startKey = first?.dataset.readerSelect, endKey = last?.dataset.readerSelect;
++  if (!first || !last || !startKey || !endKey || !root.contains(first) || !root.contains(last)) return null;
++  const offset = (zone: HTMLElement, node: Node, off: number) => {
++    const prefix = document.createRange(); prefix.selectNodeContents(zone); prefix.setEnd(node, off);
++    return prefix.toString().length;
++  };
++  const start = offset(first, range.startContainer, range.startOffset), end = offset(last, range.endContainer, range.endOffset);
++  const firstText = first.textContent ?? "", lastText = last.textContent ?? "", text = range.toString();
++  if (!text || (first === last && (start >= end || firstText.slice(start, end) !== text))) return null;
++  return { path: window.location.href, root, startKey, endKey, start, end, text, visible: selection.toString(), transient: [],
++    before: firstText.slice(Math.max(0, start - context), start), after: lastText.slice(end, end + context) };
++}
++
++function point(root: HTMLElement, offset: number, edge: "start" | "end"): [Text, number] | null {
++  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
++  let node: Node | null;
++  while ((node = walker.nextNode())) {
++    const text = node as Text;
++    if (text.length && (offset < text.length || (offset === text.length && edge === "end"))) return [text, offset];
++    offset -= text.length;
++  }
++  return null;
++}
++
++/** Local selection only. DOM ranges invalidate on a React rerender.
++ * Retain verified character offsets for the current static passage in memory. */
++export function useReaderSelection(content: Box, scroll: Box, more: Opener) {
++  const menu = useRef<Snapshot | null>(null), keyboard = useRef<Snapshot | null>(null);
++  useEffect(() => {
++    if (!LIB) return;
++    const isMore = (e: Event) => e.target instanceof Node && !!more.current?.contains(e.target);
++    const pointer = (e: PointerEvent) => {
++      keyboard.current = null;
++      if (isMore(e)) menu.current = take(content.current);
++    };
++    const key = (e: KeyboardEvent) => {
++      if (e.key === "Tab") { const live = take(content.current); if (live) keyboard.current = live; return; }
++      if (isMore(e) && (e.key === "Enter" || e.key === " ")) menu.current = take(content.current) ?? keyboard.current;
++      keyboard.current = null;
++    };
++    const focus = (e: FocusEvent) => {
++      if (isMore(e)) { const live = take(content.current); if (live) keyboard.current = live; }
++    };
++    document.addEventListener("pointerdown", pointer, true);
++    document.addEventListener("keydown", key, true);
++    document.addEventListener("focusin", focus, true);
++    return () => {
++      document.removeEventListener("pointerdown", pointer, true);
++      document.removeEventListener("keydown", key, true);
++      document.removeEventListener("focusin", focus, true);
++      menu.current = keyboard.current = null;
++    };
++  }, [content, more]);
++
++  const rememberTransient = (saved: Snapshot | null) => {
++    const value = window.getSelection()?.toString();
++    if (saved && value && value !== saved.visible && !saved.transient.includes(value)) saved.transient.push(value);
++  };
++  const open = () => { if (LIB && !menu.current) menu.current = take(content.current) ?? keyboard.current; if (LIB) rememberTransient(menu.current); keyboard.current = null; };
++  const consume = () => { const saved = menu.current; if (LIB) rememberTransient(saved); menu.current = keyboard.current = null; return saved; };
++  const closed = () => { const old = menu.current; requestAnimationFrame(() => { if (menu.current === old) menu.current = null; }); };
++  const restore = (saved: Snapshot | null) => {
++    if (!LIB || !saved) return;
++    requestAnimationFrame(() => {
++      const root = content.current, box = scroll.current, opener = more.current?.querySelector("button");
++      if (root !== saved.root || !box || !opener || document.activeElement !== opener || saved.path !== window.location.href) return;
++      if (document.querySelector(".bms-scrim, dialog[open]")) return;
++      const zones = Array.from(root.querySelectorAll<HTMLElement>("[data-reader-select]"));
++      const first = zones.find(zone => zone.dataset.readerSelect === saved.startKey);
++      const last = zones.find(zone => zone.dataset.readerSelect === saved.endKey);
++      if (!first || !last) return;
++      const firstText = first.textContent ?? "", lastText = last.textContent ?? "";
++      if (firstText.slice(Math.max(0, saved.start - context), saved.start) !== saved.before ||
++          lastText.slice(saved.end, saved.end + context) !== saved.after) return;
++      const a = point(first, saved.start, "start"), b = point(last, saved.end, "end");
++      if (!a || !b) return;
++      const range = document.createRange(); range.setStart(...a); range.setEnd(...b);
++      if (range.toString() !== saved.text) return;
++      const top = box.scrollTop, selection = window.getSelection();
++      const now = selection?.toString() ?? "";
++      if (selection && !selection.isCollapsed && now !== saved.visible && !saved.transient.includes(now)) return;
++      selection?.removeAllRanges(); selection?.addRange(range);
++      if (selection && selection.toString() !== saved.visible) selection.removeAllRanges();
++      if (box.scrollTop !== top) box.scrollTop = top;
++    });
++  };
++  return { open, consume, closed, restore };
++}
