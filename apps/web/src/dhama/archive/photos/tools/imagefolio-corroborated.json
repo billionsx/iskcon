@@ -1,0 +1,106 @@
+[
+  {
+    "id": "CT47-180",
+    "place": "Bombay",
+    "year": null,
+    "journal_row": 224,
+    "index": 372,
+    "status": "candidate-place-only"
+  },
+  {
+    "id": "CT47-183",
+    "place": "Bombay",
+    "year": null,
+    "journal_row": 224,
+    "index": 373,
+    "status": "candidate-place-only"
+  },
+  {
+    "id": "CT47-185",
+    "place": "Bombay",
+    "year": null,
+    "journal_row": 224,
+    "index": 374,
+    "status": "candidate-place-only"
+  },
+  {
+    "id": "CT47-192",
+    "place": "Bombay",
+    "year": null,
+    "journal_row": 224,
+    "index": 375,
+    "status": "candidate-place-only"
+  },
+  {
+    "id": "CT47-194",
+    "place": "Bombay",
+    "year": null,
+    "journal_row": 224,
+    "index": 376,
+    "status": "candidate-place-only"
+  },
+  {
+    "id": "CT47-198",
+    "place": "Bombay",
+    "year": null,
+    "journal_row": 224,
+    "index": 377,
+    "status": "candidate-place-only"
+  },
+  {
+    "id": "CT75-023",
+    "place": "Los Angeles",
+    "year": null,
+    "journal_row": 386,
+    "index": 431,
+    "status": "candidate-place-only"
+  },
+  {
+    "id": "CT75-065",
+    "place": "Los Angeles",
+    "year": "1973",
+    "journal_row": 387,
+    "index": 432,
+    "status": "candidate-place-year"
+  },
+  {
+    "id": "CT75-111",
+    "place": "Los Angeles",
+    "year": "1976",
+    "journal_row": 388,
+    "index": 433,
+    "status": "hold-missing-catalog-id"
+  },
+  {
+    "id": "CT75-123",
+    "place": "Los Angeles",
+    "year": "1974",
+    "journal_row": 389,
+    "index": 434,
+    "status": "hold-missing-catalog-id"
+  },
+  {
+    "id": "CT75-125",
+    "place": "Los Angeles",
+    "year": "1974",
+    "journal_row": 389,
+    "index": 435,
+    "status": "hold-missing-catalog-id"
+  },
+  {
+    "id": "CT75-159",
+    "place": "Los Angeles",
+    "year": "1974",
+    "journal_row": 389,
+    "index": 436,
+    "status": "hold-missing-catalog-id"
+  },
+  {
+    "id": "CT75-185",
+    "place": "Los Angeles",
+    "year": "1974",
+    "journal_row": 389,
+    "index": 437,
+    "status": "hold-missing-catalog-id"
+  }
+]
