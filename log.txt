@@ -1,0 +1,17 @@
+  содержание a: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":1460,"more":true,"last":2242,"pane":834,"links":37}
+  содержание b: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":1460,"more":true,"last":1512,"pane":834,"links":37}
+  содержание c: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":1460,"more":true,"last":782,"pane":834,"links":37}
+
+══ /ru/acharya-books/chaitanya-mahaprabhu-his-life-and-precepts/2 390 · экранов 45.8 · находок 3 · 55 с
+  буквы вне таблицы: 2
+     > rd-html.rd-p 16/0 0 ×482 | ближайший ios callout/name: Цель этой маленькой книги в том, чтобы познако
+     > I 16/0 0 ×418 | ближайший ios callout/name: брошюра
+  последний пункт содержания не виден целиком: 1
+    c ×1 | 782 / 834, затухание true
+  содержание a: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":2554,"more":true,"last":3336,"pane":834,"links":56}
+  содержание b: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":2554,"more":true,"last":2059,"pane":834,"links":56}
+  содержание c: {"H":844,"vv":844,"top":10,"bottom":834,"scroll":2554,"more":true,"last":782,"pane":834,"links":56}
+
+══ /prabhupada-books/bhagavad-gita/2/13 390 · экранов 2.9 · находок 1 · 10 с
+  последний пункт содержания не виден целиком: 1
+    c ×1 | 782 / 834, затухание true
