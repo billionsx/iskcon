@@ -1,0 +1,16 @@
+
+══ /ru/ramananda-ray 390 · экранов 13.5 · находок 2 · 23 с
+  снимок мягкий: 2
+    /media/persona/ramananda-raya/hero-960.webp ×1 | b-pl-hero > IMG 0.81
+    /media/persona/ramananda-raya/hero-640.webp ×1 | b-rr-glance > IMG 0.42
+
+══ /ramananda-ray 390 · экранов 13.4 · находок 5 · 16 с
+  страница шире экрана: 1
+     ×1 | 398 при 390
+  за краем экрана: 1
+    b-pl-hero > SPAN ×1 | Rāmānanda Rāya
+  хвост у заголовка: 1
+    b-rr-path > H3 ×1 | Jagannātha Pur / ī
+  снимок мягкий: 2
+    /media/persona/ramananda-raya/hero-960.webp ×1 | b-pl-hero > IMG 0.81
+    /media/persona/ramananda-raya/hero-640.webp ×1 | b-rr-glance > IMG 0.42
