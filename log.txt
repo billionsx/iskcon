@@ -1,0 +1,32 @@
+
+══ /ru/jagannatha-das-babaji 820 · экранов 12.2 · находок 1 · 17 с
+  снимок мягкий: 1
+    /media/persona/jagannatha-dasa-babaji/portrait-601.webp ×1 | jd-face > IMG 0.72
+
+══ /jagannatha-das-babaji 820 · экранов 12.1 · находок 1 · 16 с
+  снимок мягкий: 1
+    /media/persona/jagannatha-dasa-babaji/portrait-601.webp ×1 | jd-face > IMG 0.72
+  окно place-puri: 337…843 из 1180
+
+══ /ru/praudha-maya 820 · экранов 27.8 · находок 0 · 41 с
+  помеха: картинок без снимка 2 (/media/persona/praudha-maya/devi-front-640.webp грузится, /media/persona/praudha-maya/madana-gopala-640.webp грузится); с сайта не пришло 0 ()
+  окно place-puri: 337…843 из 1180
+
+══ /praudha-maya 820 · экранов 27.7 · находок 0 · 41 с
+  помеха: картинок без снимка 2 (/media/persona/praudha-maya/devi-front-640.webp грузится, /media/persona/praudha-maya/madana-gopala-640.webp грузится); с сайта не пришло 0 ()
+  окно place-puri: 337…843 из 1180
+  окно ed-tlc: 287…893 из 1180
+
+══ /ru/ramananda-ray 820 · экранов 32.9 · находок 2 · 44 с
+  знак в начале строки: 1
+    b-pl-read > P ×1 | В течение следующих двух лет Шри Чайтанья Махапрабху пытался пойти во Вриндаван / , однако из‑за уловок Рамана
+  главных заголовков: 1
+    0 ×1 | Шрила Рамананда Рай. Махабхава Дхама
+  окно place-puri: 337…843 из 1180
+  окно ed-tlc: 287…893 из 1180
+
+══ /ramananda-ray 820 · экранов 32.3 · находок 2 · 43 с
+  знак в начале строки: 1
+    b-pl-read > P ×2 | Once the Lord mistook the forest on the bank of the river Godāvarī to be Vṛndāvana / . In that place He happen
+  главных заголовков: 1
+    0 ×1 | Śrīla Rāmānanda Rāya. Mahābhāva Dhāma
