@@ -3,7 +3,9 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from spl_compiled_audit import ADDITIONAL,CHAPTERS,audit,plain,revision
+from spl_compiled_audit import ADDITIONAL,CHAPTERS,audit,plain,revision,tokens
+import re
+from collections import defaultdict
 
 def sample(mode="good"):
     files={}
@@ -15,7 +17,7 @@ def sample(mode="good"):
         for k in keys:
             no=k.split(".",1)[1]
             title=f"Fixture {k}"
-            blocks=[["h",title],["p",f"Artificial payload for {k}."]]
+            blocks=[["h",title],["p",f"Artificial payload for {k}. Unique{v}{no.replace(chr(45), chr(120))}."]]
             if k=="1.1":
                 if mode=="empty": blocks=[]
                 elif mode=="heading": blocks=[["h",title]]
@@ -28,7 +30,27 @@ def sample(mode="good"):
         groups.append({"id":f"spl.{v}","slug":str(v),"number":str(v),"kick":"","title_ru":f"Volume {v}","chapters":rows})
     files["toc"]={"name":"Fixture","divisions":groups}
     files["x"]={"starts":["artificial"],"units":["@"+r["id"][4:] for g in groups for r in g["chapters"]]}
-    files["x/0"]={"artificial":[0]}
+    # The compiler indexes the entire prose page, including headings.
+    postings=defaultdict(list)
+    for i,u in enumerate(files["x"]["units"]):
+        for w in {w for b in files["l/"+u[1:]]["blocks"] for w in re.findall(r"[^\W_]+",plain(b[1]).lower()) if len(w)>1}:
+            postings[w].append(i)
+    index={w:[ids[0]]+[b-a for a,b in zip(ids,ids[1:])] for w,ids in sorted(postings.items())}
+    words=sorted(index); mid=len(words)//2
+    files["x"]["starts"]=[words[0],words[mid]]
+    files["x/0"]={w:index[w] for w in words[:mid]}
+    files["x/1"]={w:index[w] for w in words[mid:]}
+    # Each additional page gets an independent term in its body; all pages share 'artificial'.
+    target=files["x"]["units"].index("@1.preface")
+    chapter=files["x"]["units"].index("@1.1")
+    shard=next(s for k,s in files.items() if k.startswith("x/") and "unique1preface" in s)
+    if mode=="missing-posting": del shard["unique1preface"]
+    elif mode=="chapter-substitution": shard["unique1preface"]=[chapter]
+    elif mode=="out-of-range": shard["unique1preface"]=[84]
+    elif mode=="duplicate-posting": shard["unique1preface"]=[target,0]
+    elif mode=="wrong-start": files["x"]["starts"][1]="zzzzzz"
+    elif mode=="wrong-shard": (files["x/1"] if shard is files["x/0"] else files["x/0"])["unique1preface"]=shard.pop("unique1preface")
+
     if mode=="missing": del files["l/1.1"]
     if mode=="index": files["x"]["units"].pop()
     if mode=="tocwords": groups[0]["chapters"][0]["words"]+=1
@@ -50,7 +72,7 @@ class Test(unittest.TestCase):
         r=evaluate()
         self.assertEqual(r["errors"],{})
         self.assertEqual(len(r["readings"]),84)
-        self.assertEqual(r["files"],87)
+        self.assertEqual(r["files"],88)
     def test_empty_even_with_matching_revision(self):
         r=evaluate("empty")
         self.assertEqual(r["errors"]["empty_or_title_only"],["1.1"])
@@ -80,6 +102,27 @@ class Test(unittest.TestCase):
         r=evaluate()
         self.assertNotIn("Artificial payload",json.dumps(r))
         self.assertNotIn("Fixture 1.1",json.dumps(r))
+
+    def test_search_additional_pages(self):
+        files,_=sample()
+        units=files["x"]["units"]
+        for key in ADDITIONAL:
+            v,no=key.split(".",1)
+            word="unique"+v+no.replace("-","x")
+            shard=next(s for k,s in files.items() if k.startswith("x/") and word in s)
+            self.assertEqual([units[i] for i in shard[word]],["@"+key])
+        self.assertEqual(len([u for u in units if u[1:] in CHAPTERS]),65)
+        shared=next(s["artificial"] for k,s in files.items() if k.startswith("x/") and "artificial" in s)
+        self.assertEqual(shared,[0]+[1]*83)
+    def test_compiler_tokenization(self):
+        self.assertEqual(tokens("<i>Élan</i><br>Ёж Йога&nbsp;Ḳṛṣṇa a"),{"elan","еж","йога","krsna"})
+    def test_bad_search_postings(self):
+        cases={"missing-posting":"index_missing_words","chapter-substitution":"index_posting_mismatch","out-of-range":"index_posting_shape","duplicate-posting":"index_posting_shape","wrong-start":"index_shard_boundary","wrong-shard":"index_shard_boundary"}
+        for mode,error in cases.items():
+            with self.subTest(mode=mode):
+                r=evaluate(mode)
+                self.assertEqual(set(r["errors"]),{error})
+                self.assertNotIn("unique1preface",json.dumps(r))
 
 if __name__=="__main__": unittest.main()
 
