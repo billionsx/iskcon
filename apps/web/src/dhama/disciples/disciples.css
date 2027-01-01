@@ -150,3 +150,8 @@ blockquote footer { margin-top: 24px; color: var(--d-ink-2); font-size: var(--t-
 #who.long-card #who-in { padding-top: 0; }
 #who.long-card h2 { padding-right: 0; }
 #who.long-card { scroll-padding-block: var(--sp-20) var(--sp-2); }
+
+/* Enlarged text may wrap words, rather than exceed the content column. */
+.hero h1 { max-width: 100%; overflow-wrap: anywhere; }
+.hero h1 .sp { white-space: normal; }
+#who-in, #who h2 { overflow-wrap: anywhere; }
