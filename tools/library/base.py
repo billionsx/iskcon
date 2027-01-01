@@ -115,6 +115,12 @@ def adi(mode):
     print("adi look", "work", data.get("work"), "keys", sorted(data.keys()), "div keys", sorted(by.get("cc.adi.1", {}).keys()), "title_ru", bool(by.get("cc.adi.1", {}).get("title_ru")), "rows", len(r1), "verse keys", sorted(r1[0].keys()) if r1 else None, "ids", [v["id"] for v in r1[:3]], "editions", sorted({t.get("edition_id") for v in r1 for t in v.get("texts", [])}), "text keys", sorted(r1[0]["texts"][0].keys()) if r1 and r1[0].get("texts") else None, "tokens type", type(r1[0].get("tokens")).__name__ if r1 else None, "token0 type", type(r1[0]["tokens"][0]).__name__ if r1 and r1[0].get("tokens") else None, "divs", len(data["divisions"]), [x["id"] for x in data["divisions"][:4]], flush=True)
     uv = [(v["id"], len(v["uvaca"]), v["uvaca"][:2].isascii()) for v in data["verses"] if v.get("uvaca")]
     print("adi uvaca", "всего", len(uv), "в ади", sum(1 for x in uv if x[0].startswith("cc.adi.")), "длины", sorted({x[1] for x in uv})[:12], "латиница", sum(1 for x in uv if x[2]), [x[0] for x in uv if x[0].startswith("cc.adi.")][:40], flush=True)
+    for v in data["verses"]:
+        if v["id"] in ("cc.adi.17.117", "cc.adi.17.335-336"):
+            for t in v.get("texts", []):
+                ps = [x for x in re.split(r"\n+|</p>", t.get("purport") or "") if re.sub(r"<[^>]*>", "", x).strip()]
+                ws = [re.sub(r"<[^>]*>", " ", x).split() for x in ps]
+                print("adi конец", v["id"], "абзацев", len(ps), "слов", [len(w) for w in ws], "последние слова", [w[-1] for w in ws if w][-4:], flush=True)
     m = adi_ru.convert(data, st)
     print("adi", mode, json.dumps({k: m.get(k) for k in ("id", "lang", "rev", "words", "verses", "chapters", "parts", "soon", "bad")}, ensure_ascii=False, sort_keys=True), flush=True)
     if mode != "put":      # строка uvaca не повторяет ли первую строку письма
