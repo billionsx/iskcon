@@ -4,7 +4,8 @@
   var KEY = "__file_retry", ru = /^\/ru(\/|$)/.test(location.pathname), done = 0;
   function root() { return document.getElementById("root"); }
   /* слова страницы для читателя без скриптов (src/seo/pre.ts) это ещё не открытая страница */
-  function empty(r) { for (var c = r.firstElementChild; c; c = c.nextElementSibling) if (c.id !== "pre" && !/^(STYLE|NOSCRIPT)$/.test(c.tagName)) return false; return true; }
+  function empty(r) { if (document.getElementById("first")) return false;   /* страница до скриптов (src/seo/pre.ts → first) уже открыта: в ней меню и слова, её не закрываем */
+    for (var c = r.firstElementChild; c; c = c.nextElementSibling) if (c.id !== "pre" && !/^(STYLE|NOSCRIPT)$/.test(c.tagName)) return false; return true; }
   function say() {
     var r = root(); if (!r) return;
     var dark = document.documentElement.getAttribute("data-theme") === "dark";

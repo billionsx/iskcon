@@ -14,9 +14,20 @@ function index(path: string): string {
   return `<nav><p><a href="${join(l, "/")}">${DHAMA_NAME}</a></p><ul>${SECTIONS.map((s) => `<li>${a(s.slug, say(l, s.name))}${pagesOf(s.id).length ? `<ul>${pagesOf(s.id).map((p) => `<li>${a(p.slug, say(l, p.name))}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ul></nav>`;
 }
 export const pre = (path: string, html: string) => `${LOOK}<div id="pre"><div>${html}${index(path)}</div></div>`;
-/** Первый экран страницы презентации, готовый к показу до скриптов (dhama/first.ts): стоит за #root, поверх пустого места под страницу. Открыли с якоря или
- *  вернулись «назад» на середину страницы — он не нужен. На главной у того, кто выбрал другой язык, слова ждут своего языка, снимок и знак общие. */
-export const first = (path: string, html: string) => (html ? `<div id="first" class="mds" lang="${split(path).l === "en" ? "en" : "ru"}">${html}</div><script>(function(){var f=document.getElementById("first"),s=history.state,k=null;try{k=localStorage.getItem("mds-lang")}catch(e){}if(location.hash||s&&s.dhama)f.remove();else if(location.pathname==="/"&&k&&k!=="en")f.className+=" other"})()</script>` : "");
+/** Место под слова страницы в файле первого экрана (tools/seo/text.cjs → SLOT): есть оно — слова стоят в самой странице до скриптов, а не в #root. */
+export const SLOT = "<!--words-->";
+/** Страница презентации до скриптов (dhama/first.ts, собирает tools/seo/text.cjs): стоит за #root поверх места под живую страницу. В ней меню, первый
+ *  экран, слова страницы и подвал; она листается сразу, меню оживляет один свой файл (menu.client), не дожидаясь остального кода. Живая страница
+ *  встаёт под ней на то же место и снимает её (first.ts → unveil). Открыли с якоря или вернулись «назад» на середину страницы — она не нужна.
+ *  На главной у того, кто выбрал другой язык, слова ждут своего языка, снимок и знак общие. */
+/** Файл поведения меню: девять килобайт, от остального кода не зависит. Он приходит первым из скриптов и сразу оживляет меню страницы до скриптов. */
+const MENU = /\/menu\.client-[\w-]+\.js$/;
+export function first(path: string, html: string, words = "", files = ""): string {
+  if (!html) return "";
+  const { l, slug: here } = split(path); let menu = ""; try { menu = (JSON.parse(files) as { js?: string[] }).js?.find((x) => MENU.test(x)) ?? ""; } catch { /* меню оживит основной код */ }
+  const live = menu ? `<script type="module" async>import{wireMenu as w,wireFoot as u}from"/${menu}";var f=document.getElementById("first");if(f&&!f.__menu){var c=w(f,{scroller:f,onTop:function(){f.scrollTop=0},onGo:function(to,hash){if(to!==${JSON.stringify(here)})return false;if(hash)location.hash=hash;else f.scrollTop=0;return true}}),d=u(f);f.__menu={stop:function(){c.stop();d()}}}</script>` : "";
+  return `<div id="first" class="mds" tabindex="-1" lang="${l === "en" ? "en" : "ru"}">${html.replace(SLOT, words)}</div><script>(function(){var f=document.getElementById("first"),s=history.state,k=null;try{k=localStorage.getItem("mds-lang")}catch(e){}if(location.hash||s&&s.dhama)f.remove();else{if(location.pathname==="/"&&k&&k!=="en")f.className+=" other";f.focus({preventScroll:true})}})()</script>${live}`;
+}
 export const firstAt = (path: string): string => wordsAt(path) + ".first";
 /** Файл со словами страницы презентации: его собирает tools/seo/text.cjs. */
 export const wordsAt = (path: string): string => { const { t, bare } = split(path); return `/seo/${t.tag}/${bare === "/" ? "home" : bare.slice(1)}`; };
@@ -34,5 +45,5 @@ export function early(path: string, words: string, files: string): string {
   const { t } = split(path);
   // Данные страницы едут одновременно со скриптами и один раз: их забирает ContentDetailPage (window.__detail). Адрес тот же, что спрашивает приложение.
   return `<script>window.__detail={slug:"mahabhava",data:fetch("/api/content/detail?slug=mahabhava").then(function(r){return r.json()})}</script>`
-    + [...f.js, ...(f.tongue[t.tag] ?? [])].map((x) => `<link rel="modulepreload" crossorigin href="/${x}">`).join("") + `<style>html.first,html.first body{background:rgb(0,0,0)}</style>` + sheets(f.css).map((x) => `<link rel="stylesheet" crossorigin href="/${x}">`).join("");
+    + [...f.js, ...(f.tongue[t.tag] ?? [])].sort((x, y) => Number(MENU.test(y)) - Number(MENU.test(x))).map((x) => `<link rel="modulepreload" crossorigin${MENU.test(x) ? ' fetchpriority="high"' : ""} href="/${x}">`).join("") + `<style>html.first,html.first body{background:rgb(0,0,0)}</style>` + sheets(f.css).map((x) => `<link rel="stylesheet" crossorigin href="/${x}">`).join("");
 }

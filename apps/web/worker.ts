@@ -43,7 +43,7 @@ import { libraryAt, libraryKey, libraryPdf, shelfAt } from "./src/library/server
 import { HINT, isOpen as inSearch, pack, robots } from "./src/seo/policy";
 import { ldTag } from "./src/seo/dress";
 import { fillLibrary } from "./src/library/seo";
-import { pre, first, firstAt, shareOf, early, wordsAt } from "./src/seo/pre";
+import { pre, first, firstAt, shareOf, early, wordsAt, SLOT } from "./src/seo/pre";
 import { appScreen, LOOKUP, missingPage, type Match } from "./src/seo/fallback";
 import { sitemapAt } from "./src/seo/sitemap";
 import { fill as fillWork, workDescription, textHtml, worksAt, type Text as WorkText } from "./src/library/acharya/works";
@@ -4060,7 +4060,10 @@ export default {
       const shown = inSearch(url.pathname) && !url.search.includes("pdf"), here = url.pathname === "/mahabhava" ? "/" : url.pathname, own = async (p: string) => { const r = await env.ASSETS.fetch(new Request(url.origin + p)).catch(() => null), t = r?.ok ? await r.text() : ""; return t.includes("<!doctype") ? "" : t; };
       const [words, files, top] = shown ? await Promise.all([own(wordsAt(here)), own("/seo/files.json"), own(firstAt(here))]) : ["", "", ""];
       const transformed = new HTMLRewriter()
-        .on("#root", { element(el: Element) { if (words) el.setInnerContent(pre(url.pathname, words), { html: true }); if (top) el.after(first(here, top), { html: true }); } })
+        /* Страница до скриптов несёт меню, первый экран, слова и подвал и листается сразу (src/seo/pre.ts → first): слова тогда стоят в ней, а не в #root. */
+        .on("#root", { element(el: Element) { const whole = top.includes(SLOT); if (words && !whole) el.setInnerContent(pre(url.pathname, words), { html: true }); if (top) el.after(first(here, top, whole ? words : "", files), { html: true }); } })
+        /* Шрифт стихов первому экрану презентации не нужен: его ранняя загрузка (84 КБ) шла впереди стилей меню. Понадобится — браузер возьмёт его сам. */
+        .on('link[rel="preload"][as="font"]', { element(el: Element) { if (top) el.remove(); } })
         .on("html", { element(el: Element) { if (og.lang) el.setAttribute("lang", og.lang); if (top) el.setAttribute("class", "first"); } })
         .on("title", new TitleRewriter(og.title))
         .on("head", new HeadInjector(ogTagsHtml(og) + early(here, words, files)))

@@ -76,24 +76,31 @@ function headings(body) {
 /** Одна страница: заголовок, вступление, сцены по порядку. */
 function page(o, blocks, slug, l) {
   const { lang, canon, show } = o, made = lang.tr(lang.inRussian(() => show.build(structuredClone(blocks), slug))), { w, go } = html(canon, l), x = made.extras ?? {};
-  if (slug === PG.LEVELS) return `<h1>${w(LS.say(l, PG.sitePage(slug).name))}</h1><p>${w(LS.say(l, PG.LEVELS_SAY))}</p>${levels(o, made)}`;
+  if (slug === PG.LEVELS) return `<header><h1>${w(LS.say(l, PG.sitePage(slug).name))}</h1><p>${w(LS.say(l, PG.LEVELS_SAY))}</p></header>${levels(o, made)}`;
   const part = PG.DHAMA_PARTS.findIndex((y) => y.slug === slug), beside = slug === "movement" ? x.plot?.beside : null, plot = part >= 0 ? x.plot?.parts?.[part] : null;
   const h1 = slug ? beside?.title ?? plot?.ch ?? (part >= 0 ? LS.say(l, PG.DHAMA_PARTS[part].title) : "") : `ISKCON ${PG.DHAMA_NAME}`, say = slug ? beside?.say ?? plot?.say : [x.eyebrow, x.slogan, made.lead].filter(Boolean).join("\n");
   const body = made.scenes.filter((s) => s.t !== "enter" && s.t !== "instagram").map((s) => (s.t === "chronicle" ? "" : go(s, "", 0)));
   if (slug === "companions" && x.visitors) body.push(go(x.visitors, "visitors", 0));
-  return `<h1>${w(h1)}</h1>${String(say ?? "").split("\n").filter(Boolean).map((s) => `<p>${w(s)}</p>`).join("")}${body.join("")}`;
+  /* вступление стоит в <header>: на первом экране эти же слова уже видны, и под ним они второй раз не показываются (show.css → .mds-pre) */
+  return `<header><h1>${w(h1)}</h1>${String(say ?? "").split("\n").filter(Boolean).map((s) => `<p>${w(s)}</p>`).join("")}</header>${body.join("")}`;
 }
-/** Первый экран, каким его рисует сама страница (MahabhavaShow.tsx → mds-hero, beyond.tsx → Opening): та же разметка и те же слова, только без скриптов. h1 на странице один, поэтому здесь класс. */
+/** Страница до скриптов, какой её рисует сама страница (MahabhavaShow.tsx → mds-hero, beyond.tsx → Opening, course.tsx → меню и подвал): та же разметка и
+ *  те же слова. Меню стоит в первом кадре и работает сразу (menu.client.js приходит отдельно от остального кода), страница листается: под первым
+ *  экраном стоят её слова (место SLOT заполняет воркер, src/seo/pre.ts) и подвал. h1 на странице один, поэтому в первом экране класс. */
+const SLOT = "<!--words-->";
 function first(o, blocks, slug, l) {
   const { lang, canon, show } = o, made = lang.tr(lang.inRussian(() => show.build(structuredClone(blocks), slug))), x = made.extras ?? {}, q = (s) => esc(canon.typo(String(s))), dims = JSON.parse(blocks.find((b) => b.kind === "extras").text).dims ?? {};
   const LITE = load(js("lite.ts"), () => ({})); LITE.setDims(dims);
+  /* то же, что знает о странице course.tsx → menuOf; свои места страницы о Шриле Прабхупаде приходят с данными, в карточке до скриптов их нет */
+  const up = slug === PG.LEVELS, m = { l, here: slug, ...(up ? { name: LS.say(l, PG.sitePage(slug).name) } : slug === "movement" ? { name: LS.say(l, ["Śrīla Prabhupāda", "Шрила Прабхупада"]), title: LS.say(l, PG.sitePage(slug).name), places: [] } : {}) };
+  const whole = (top) => `<div>${MENU.globalBar(m)}${MENU.localBar(m)}</div>${top}<div class="mds-pre"><div>${SLOT}</div></div><div>${MENU.footBar(m)}</div>`;
   if (slug) {
-    const part = PG.DHAMA_PARTS.findIndex((y) => y.slug === slug), near = slug === "movement" ? x.plot?.beside : null, plot = part >= 0 ? x.plot?.parts?.[part] : null, up = slug === PG.LEVELS;
+    const part = PG.DHAMA_PARTS.findIndex((y) => y.slug === slug), near = slug === "movement" ? x.plot?.beside : null, plot = part >= 0 ? x.plot?.parts?.[part] : null;
     const title = up ? LS.say(l, PG.sitePage(slug).name) : near?.title ?? plot?.ch, say = up ? LS.say(l, PG.LEVELS_SAY) : near?.say ?? plot?.say; if (!title) return "";
-    return `<section class="mds-open${part === 2 ? " air" : ""}" data-tone=""><div style="max-width:var(--column)"><div class="h1">${q(title).replace(/\u00a0/g, " ")}</div>${say ? `<p>${q(say)}</p>` : ""}</div></section>`;
+    return whole(`<section class="mds-open${part === 2 ? " air" : ""}" data-tone=""><div style="max-width:var(--column)"><div class="h1">${q(title).replace(/\u00a0/g, " ")}</div>${say ? `<p>${q(say)}</p>` : ""}</div></section>`);
   }
-  const tall = x.hero_tall, wide = tall ?? made.hero; if (!wide || !tall || !x.slogan) return "";
-  return `<section class="mds-hero"><div class="mds-hero-pin"><picture class="mds-hero-side"><source media="(max-aspect-ratio: 4/5)" srcset="${LITE.sharp(tall)}"><img class="mds-hero-img" src="${wide}" alt="" fetchpriority="high"></picture><div class="mds-hero-veil"></div><div class="mds-hero-copy"><div class="h1 mds-hero-logo"><img src="/mahabhava-dhama-logo-2009-white.svg" width="1091" height="1204" alt=""></div><p class="mds-hero-slogan">${esc(x.slogan)}</p>${made.lead ? `<p class="mds-hero-lead">${q(made.lead)}</p>` : ""}</div></div></section>`;
+  const tall = x.hero_tall, wide = tall ?? made.hero; if (!wide || !tall || !x.slogan) return ""; const set = LITE.heroSet(wide);
+  return whole(`<section class="mds-hero"><div class="mds-hero-pin"><picture class="mds-hero-side"><source media="(max-aspect-ratio: 4/5)" srcset="${LITE.sharp(tall)}"><img class="mds-hero-img"${set ? ` sizes="${LITE.HERO_SIZES}" srcset="${set}"` : ""} src="${wide}" alt="" fetchpriority="high"></picture><div class="mds-hero-veil"></div><div class="mds-hero-copy"><div class="h1 mds-hero-logo"><img src="/mahabhava-dhama-logo-2009-white.svg" width="1091" height="1204" alt=""></div><p class="mds-hero-slogan">${esc(x.slogan)}</p>${made.lead ? `<p class="mds-hero-lead">${q(made.lead)}</p>` : ""}</div></div></section>`);
 }
 (async () => {
   const out = process.argv[2]; if (!out) throw new Error("нужна папка"); let live;
@@ -106,7 +113,7 @@ function first(o, blocks, slug, l) {
     if (!LS.isOpen(l, slug)) continue; const at = LS.at(l, slug), tag = LS.LANGS[l].tag;   // страницы, которой на языке ещё нет, нет и здесь
     const o = await open(at), s = headings(page(o, blocks, slug, l)), f = path.join(out, "seo", tag, (slug || "home") + ".html"), n = s.replace(/<[^>]+>/g, " ").split(/\s+/).length;
     if (n < 60) throw new Error(`${at}: слов всего ${n}`); if (l !== "ru" && /[А-Яа-яЁё]/.test(s)) list.push(`::warning::${at}: русские слова не на своём языке: ${/.{0,60}[А-Яа-яЁё].{0,60}/.exec(s)[0]}`);
-    const top = first(o, blocks, slug, l); if (!top) list.push(`::warning::${at}: первого экрана нет, до скриптов страница чёрная`); else if (l !== "ru" && /[А-Яа-яЁё]/.test(top)) throw new Error(`${at}: русские слова в первом экране`);
+    const top = first(o, blocks, slug, l); if (!top) list.push(`::warning::${at}: первого экрана нет, до скриптов страница чёрная`); else if (l !== "ru" && /[А-Яа-яЁё]/.test(top.replace(/<a [^>]*\blang="[^"]+"[^>]*>[^<]*<\/a>/g, ""))) throw new Error(`${at}: русские слова в первом экране`);
     fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); fs.writeFileSync(f.replace(/\.html$/, ".first.html"), top); list.push(`${at}: слов ${n}, КБ ${Math.round(s.length / 1024)}`);
   }
   console.log(list.join("\n"));
