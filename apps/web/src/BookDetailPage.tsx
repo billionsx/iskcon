@@ -1757,6 +1757,8 @@ function ChapterPage({ chapter, chapters, hierOrder, hierWeights, divisionInfo, 
           {verses && verses.length === 0 && <div style={{ textAlign: "center", color: INK2, padding: "40px 0", fontSize: "var(--text-subhead)" }}>{tx("В этой главе пока нет стихов.")}</div>}
 
           {intro && <div className="rd-intro"><Blocks list={intro} /></div>}
+          <Attribution note={work === "sb" && /^sb\.[1-9]\d*\.[1-9]\d*$/.test(chapter.id) ? sbCommentaryNote(work, verses?.find((v) =>
+            v.ref?.startsWith(chapter.id.slice(3) + ".") && !!v.translation?.trim() && sbCommentaryNote(work, v.ref))?.ref) : undefined} />
           {verses && verses.length > 0 && (
             <ol style={{ margin: 0, padding: 0, listStyle: "none" }}>
               {verses.map((v, i) => {
