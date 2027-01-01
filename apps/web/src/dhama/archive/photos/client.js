@@ -8,12 +8,20 @@ function wirePhotos() {
  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
  const photoURL=(p,kind)=>"/media/sp-archive/"+kind+"/"+p.id+".webp";
  const firstRow=()=>matchMedia("(min-width:1069px)").matches?4:matchMedia("(min-width:735px)").matches?3:2;
- function card(p,i) { return `<article id="${p.id}"><a class="ph-tile" href="#${p.id}" data-photo="${p.id}" aria-label="${u.open} ${p.id.toUpperCase()}"><img src="${photoURL(p,"small")}" width="${p.width}" height="${p.height}" loading="${i<firstRow()?"eager":"lazy"}" decoding="async" alt="${esc(u.title)}, ${u.place}, ${p.year}, ${p.id.toUpperCase()}"></a><p class="t-card">${p.id.toUpperCase()}</p></article>`; }
+ function card(p,i) { return `<article id="${p.id}"><a class="ph-tile" style="--ph-ratio:${p.width} / ${p.height}" href="#${p.id}" data-photo="${p.id}" aria-label="${u.open} ${p.id.toUpperCase()}"><img src="${photoURL(p,"small")}" width="${p.width}" height="${p.height}" loading="${i<firstRow()?"eager":"lazy"}" decoding="async" alt="${esc(u.title)}, ${u.place}, ${p.year}, ${p.id.toUpperCase()}"></a><p class="t-card">${p.id.toUpperCase()}</p></article>`; }
+ function markPreviewFailure(img){
+  const tile=img.closest(".ph-tile");if(!tile||tile.classList.contains("ph-unavailable"))return;
+  tile.classList.add("ph-unavailable");img.hidden=true;
+  const notice=document.createElement("span");notice.className="ph-preview-status t-card";notice.textContent=u.previewError;notice.setAttribute("aria-hidden","true");tile.append(notice);
+  tile.setAttribute("aria-label",tile.getAttribute("aria-label")+" · "+u.previewError);
+ }
+ function checkPreviews(){grid.querySelectorAll("img:not([hidden])").forEach(img=>{if(img.complete&&!img.naturalWidth)markPreviewFailure(img);});}
+ grid.addEventListener("error",e=>{if(e.target instanceof HTMLImageElement)markPreviewFailure(e.target);},true);
  function updateTail() { more.hidden=visible>=filtered.length; $(".ph-tail").hidden=more.hidden; if(observer){observer.disconnect(); if(!more.hidden&&!dialog.open&&!keyboardBrowse)observer.observe(more);} }
  function append(upTo) {
   const old=grid.children.length; visible=Math.min(upTo,filtered.length);
   if(visible>old)grid.insertAdjacentHTML("beforeend",filtered.slice(old,visible).map((p,i)=>card(p,old+i)).join(""));
-  updateTail();
+  checkPreviews();updateTail();
  }
  const norm=s=>s.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/[‐‑‒–—−_-]/g," ").trim().replace(/\s+/g," ");
  function matchesPhoto(p,raw,u){
@@ -160,6 +168,5 @@ function wirePhotos() {
   }
  }
  window.addEventListener("popstate",hash);window.addEventListener("hashchange",hash);
- if(form.elements.q.value)apply();else {grid.querySelectorAll("img").forEach((img,i)=>img.loading=i<firstRow()?"eager":"lazy");updateTail();}hash();
+ if(form.elements.q.value)apply();else {grid.querySelectorAll("img").forEach((img,i)=>img.loading=i<firstRow()?"eager":"lazy");checkPreviews();updateTail();}hash();
 }
-
