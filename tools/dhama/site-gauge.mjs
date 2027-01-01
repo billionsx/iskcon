@@ -98,6 +98,7 @@ const todo = list.split(","); for (let q = 0; q < todo.length; q++) { const path
   const t0 = Date.now(), tag = path.replace(/\//g, "-").replace(/^-/, "") || "home", c = await context(), errors = {}; let p = await c.newPage(); p.on("pageerror", (e) => { errors[e.message.slice(0, 160)] = 1; });
   try {
     await p.addInitScript(`window.__S = ${S}`); await p.goto(base + path, { waitUntil: "domcontentloaded", timeout: 60000 }); await p.waitForSelector(".gn-bar, .gn, .rd-page, .rd", { timeout: 25000 }).catch(() => { errors["нет верхнего меню"] = 1; }); await p.waitForTimeout(3000);
+    if (shots && path.includes("#")) await p.screenshot({ type: "jpeg", quality: 72, path: `${out}/${w}-${tag.replace("#", "-at-")}-open.jpg` });   // место, где открылся адрес с якорем
     const tall = await p.evaluate(() => window.__S().scrollHeight), step = Math.round(h * 0.9), many = mode.includes("only") ? 1 : Math.min(Math.ceil(tall / step), +(process.env.MAX || 90)), blank = [], dark = []; let run = 0;
     for (let i = 0; i < many; i++) {
       await p.evaluate(async (y) => { const s = window.__S(), a = s.scrollTop; for (let k = 1; k <= 4; k++) { s.scrollTop = a + ((y - a) * k) / 4; await new Promise((r) => requestAnimationFrame(r)); } }, i * step); await p.waitForTimeout(650);
