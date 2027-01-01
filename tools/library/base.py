@@ -106,6 +106,16 @@ flat = lambda s: re.sub(r"\s+", " ", unicodedata.normalize("NFC", s or "").repla
 letters = lambda s: re.sub(r"[\W_]+", "", unicodedata.normalize("NFC", s or "")).lower()
 
 
+def adi(mode):
+    """Русская Ади-лила из выгрузки: dry — только счётчики, во временную папку; put — в хранилище текста."""
+    import tempfile, adi_ru
+    data = load("cc"); out = Path(tempfile.mkdtemp())
+    st = cp.Store(src=out, out=out) if mode != "put" else cp.Store()
+    m = adi_ru.convert(data, st)
+    print("adi", mode, json.dumps({k: m.get(k) for k in ("id", "lang", "rev", "words", "verses", "chapters", "parts", "soon", "bad")}, ensure_ascii=False, sort_keys=True), flush=True)
+    if mode != "put": fs = [f for f in out.rglob("*") if f.is_file()]; print("adi files", len(fs), sum(f.stat().st_size for f in fs), sorted(str(f.relative_to(out)) for f in fs)[:12], flush=True)
+
+
 def twin(w):
     """Что база сохранила из страницы издания: сравнение со страницами, которые собраны заново."""
     import compile as cp
@@ -130,5 +140,5 @@ def twin(w):
 
 if __name__ == "__main__":
     for w in sys.argv[2:]:
-        try: {"dump": dump, "audit": audit, "twin": twin, "where": where}[sys.argv[1]](w)
+        try: {"dump": dump, "audit": audit, "twin": twin, "where": where, "adi": adi}[sys.argv[1]](w)
         except Exception as e: print(f"::error::{sys.argv[1]} {w}: {type(e).__name__} {e}", flush=True)
