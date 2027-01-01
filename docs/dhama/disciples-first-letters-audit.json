@@ -2,14 +2,29 @@
   "purpose": "Review-only source proposals for first initiation correspondence; no asserted ceremony date or new place, no data changes.",
   "baseline": "206a79ab3140a771aaa10ac2c2b264306feb9ae4",
   "profileBaseline": "7230830bc7390c44ffca4448f4f0a8bd9272a263",
-  "scope": "9 public profile records currently lacking individual first-stage source; exact anchor uniqueness checked against all 4794 registry rows; eight distinct letter sources",
+  "scope": "All 15 public profile records (of 69) with first-stage letter date and without individual first-stage source; exact anchor uniqueness checked against all 4794 registry rows; 13 distinct letter sources, including two records sharing one letter each. Evidence varies: actual retrospective confirmation, acceptance or approval; not ceremony day.",
   "constraints": [
     "Do not change original dates, geography, or aliases; letter date is not ritual date.",
     "Apply only after editor acceptance and verifying current e[1].u remains absent; no overwrite.",
     "For approval-only record do not claim completed ritual.",
-    "No inference to other persons listed in letters."
+    "No inference to other persons listed in letters.",
+    "For retrospective confirmation or conflicting source, retain explicit event chronology note and do not silently attach source as support for incompatible month."
   ],
   "rows": [
+    {
+      "row0": 28,
+      "anchor": "sp-156addd738fd052b5850963e",
+      "letterDate": "1967-01-25",
+      "source": "https://vedabase.io/en/library/letters/letter-to-brahmananda/",
+      "scope": "post-event letter confirms initiation had occurred no later than Jan 25; roster Feb contradicts upper bound. Hold date, preserve source and flag."
+    },
+    {
+      "row0": 30,
+      "anchor": "sp-de67ad4e2fddb671d659adc1",
+      "letterDate": "1967-01-25",
+      "source": "https://vedabase.io/en/library/letters/letter-to-brahmananda/",
+      "scope": "post-event letter confirms initiation had occurred no later than Jan 25; roster Feb contradicts upper bound, own publication supports January. Hold date."
+    },
     {
       "row0": 143,
       "anchor": "sp-5469f00e216fccda6ba530e0",
@@ -30,6 +45,34 @@
       "letterDate": "1969-07-05",
       "source": "https://vedabase.io/en/library/letters/letter-to-giriraja/",
       "scope": "acceptance by mail; own recollection confirms"
+    },
+    {
+      "row0": 248,
+      "anchor": "sp-62c3a1c098c11d96c199aa3e",
+      "letterDate": "1970-02-08",
+      "source": "https://vedabase.io/en/library/letters/letter-to-jyotirmayi/",
+      "scope": "acceptance and beads returned; prior request Jan 28, roster January. Preserve both date fields; do not infer exact ceremony."
+    },
+    {
+      "row0": 249,
+      "anchor": "sp-d74362ca7bfca2bc1589f851",
+      "letterDate": "1970-02-08",
+      "source": "https://vedabase.io/en/library/letters/letter-to-mandakini/",
+      "scope": "acceptance and beads returned; prior request Jan 28, roster January. London recipient context, not actual ritual place."
+    },
+    {
+      "row0": 276,
+      "anchor": "sp-ab1dcb804fff373303eccf6c",
+      "letterDate": "1970-05-20",
+      "source": "https://vedabase.io/en/library/letters/letter-to-tejiyas/",
+      "scope": "acceptance and assignment of name variation; Buffalo context, not actual ritual place."
+    },
+    {
+      "row0": 289,
+      "anchor": "sp-6d53986bc1080508aeffa928",
+      "letterDate": "1970-07-18",
+      "source": "https://vedabase.io/en/library/letters/letter-to-tribhuvanatha/",
+      "scope": "acceptance and beads returned; prior request June 13, roster June. London community context, not actual ritual place."
     },
     {
       "row0": 395,
@@ -114,6 +157,11 @@
       "row0": 2001,
       "url": "https://gbc.iskcon.org/nirajnana-swami/",
       "scope": "1974 Boston; letter date does not establish actual ritual date"
+    },
+    {
+      "row0": 30,
+      "url": "https://booklife.com/profile/shyamasundar-das-sam-speerstra-30849",
+      "scope": "own public account gives January 1967, not precise day"
     }
   ]
 }
