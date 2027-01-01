@@ -5,6 +5,7 @@
  * Обвязка страницы (меню, подвал, краски) собрана заранее: works.build.ts. Здесь её середина, отсюда же её берёт воркер.
  */
 import data from "./works.json";
+import { lead } from "../seo";
 import { HEADS } from "../../dhama/persons/heads";
 import { at as addressOf, indic, isOpen, langAt, langsOf, near as nearest, type Lang } from "../../dhama/langs";
 import { native } from "../../dhama/translit";
@@ -174,6 +175,86 @@ export function firstWords(t: Text, l: Lang): string {
   const own = l === "ru" ? t.ru ?? t.proseRu ?? t.ownRu ?? t.cyr : t.to?.en?.v ?? t.to?.en?.prose ?? t.en ?? (t.lang === undefined || t.lang === "en" ? t.prose : undefined) ?? t.own ?? t.iast;
   return clean(own ?? t.iast ?? t.say ?? []);
 }
+/** Описание для поисковой выдачи, не текст самого произведения.
+ * Берём целое предложение или заканчиваем на границе слова. У оглавлений и
+ * страниц без начала на выбранном языке используем только сведения карточки. */
+const worksIntro: Words = {
+  en: "Explore the works of the ācāryas by author and type. Search books, commentaries, bhajans, articles and letters, or open a collection to browse its contents.",
+  ru: "Труды ачарьев по авторам и видам произведений. Найдите книгу, комментарий, бхаджан, статью или письмо и откройте оглавление сборника.",
+  hi: "आचार्यों के ग्रन्थ, टीकाएँ, भजन, लेख और पत्र यहाँ लेखक और रचना के प्रकार के अनुसार दिए गए हैं। नाम से खोजें या संग्रह खोलकर उसकी विषय-सूची देखें।",
+  bn: "আচার্যদের গ্রন্থ, টীকা, ভজন, প্রবন্ধ ও চিঠি এখানে লেখক ও রচনার ধরন অনুযায়ী সাজানো আছে। নাম দিয়ে খুঁজুন অথবা কোনও সংকলন খুলে তার সূচিপত্র দেখুন।",
+};
+
+function complete(s: string): boolean {
+  return s.length >= 120 && s.length <= 160 && ["«»", "“”", "()", "[]"].every(([a, b]) => s.split(a).length === s.split(b).length) && s.split('"').length % 2 === 1;
+}
+
+function snippet(s: string): string {
+  if (s.length <= 160) return s;
+  const cut = s.slice(0, 160);
+  const end = Math.max(...[". ", "! ", "? ", "। "].map(mark => cut.lastIndexOf(mark)));
+  if (end >= 119) return cut.slice(0, end + 1);
+  const words = cut.replace(/\s+\S*$/, "").replace(/[.,;:—–-]+$/, "");
+  return words.length < 160 ? words + "…" : "";
+}
+
+export function workDescription(p: WorkPage, text: Text | null): string {
+  const l = p.lang, w = BY_ID.get(p.id);
+  if (!w) return worksIntro[l];
+  const stop = indic(l) ? "।" : ".";
+  const sentence = (s: string) => /[.!?…»।]$/.test(s) ? s : s + stop;
+  const about = sentence(p.description);
+  const first = text ? firstWords(text, l) : "";
+  if (first) {
+    // Сохраняем уже подходящее описание, в том числе границы предложений.
+    const old = p.description + (/[.!?…»]$/.test(p.description) ? " " : ". ") + lead(first, Math.max(70, 165 - p.description.length));
+    if (complete(old)) return old;
+    const excerpt = snippet(about + " " + first);
+    if (complete(excerpt)) return excerpt;
+  }
+
+  const title = titleOf(w, l), author = ACHARYAS[w.by].name[l];
+  const parts = [about.includes(title) ? "" : title, about, about.includes(author) ? "" : author];
+  const language = w.lang?.map(k => LANGS[k][l]).join(", ");
+  if (w.part) parts.push(UI.part[l] + ": " + saidOf(w.part, l));
+  if (w.source) parts.push((w.kind === "saying" ? UI.known : UI.source)[l] + ": " + saidOf(w.source, l));
+  const children = kids(w.id);
+  if (children.length) {
+    const open = children.filter(x => x.text || PARENTS.has(x.id)).length;
+    const count = {
+      en: `Available to read: ${open} of ${children.length} entries in the contents.`,
+      ru: `Доступно для чтения: ${open} из ${children.length} в оглавлении.`,
+      hi: `विषय-सूची की ${children.length} प्रविष्टियों में से ${open} के पाठ उपलब्ध हैं।`,
+      bn: `সূচিপত্রে মোট ${children.length}টি রচনার মধ্যে ${open}টি এখানে পড়া যায়।`,
+    };
+    const short = { en: "Entries in the contents", ru: "Позиций в оглавлении", hi: "विषय-सूची में प्रविष्टियाँ", bn: "সূচিপত্রে রচনার সংখ্যা" }[l] + ": " + children.length;
+    parts.push([...parts, count[l]].filter(Boolean).map(sentence).join(" ").length <= 160 ? count[l] : short);
+  }
+  if (language) parts.push(UI.lang[l] + ": " + language);
+  if (text?.source && (l === "ru" || l === "en")) {
+    const source = text.source[l].match(/^«[^»]+»/)?.[0] ?? text.source[l].split(",")[0];
+    parts.push((l === "ru" ? "Источник: " : "Source: ") + source);
+  }
+  if (text?.prose) {
+    const n = text.prose.filter(x => !x.startsWith("#")).length;
+    parts.push({ ru: "Абзацев в тексте: ", en: "Paragraphs in the text: ", hi: "पाठ में अनुच्छेद: ", bn: "মূল পাঠে অনুচ্ছেদের সংখ্যা: " }[l] + n);
+  }
+  const near = w.in ? kids(w.in) : [], i = near.indexOf(w);
+  if (i >= 0 && near[i + 1]) parts.push(UI.next[l] + ": " + titleOf(near[i + 1], l));
+  if (i > 0) parts.push(UI.prev[l] + ": " + titleOf(near[i - 1], l));
+  // Для коротких карточек без вступления на хинди или бенгали в каталоге есть и другие труды автора.
+  if (l === "bn") parts.push("সূচিতে এই লেখকের অন্যান্য রচনাও দেখুন।");
+  if (l === "hi") parts.push("ग्रन्थ-सूची में लेखक की अन्य रचनाएँ भी देखें।");
+  let result = "";
+  for (const part of parts) {
+    if (!part || result.includes(part)) continue;
+    const next = result + (result ? " " : "") + sentence(part);
+    if (next.length <= 160) result = next;
+    if (complete(result)) return result;
+  }
+  return result;
+}
+
 export function fill(shell: string, p: WorkPage, origin: string, text = ""): string {
   const put: [string, string][] = [[MARK.title, esc(p.title)], [MARK.about, esc(p.description)], [MARK.url, origin + p.at[p.lang]], [MARK.image, origin + p.image], ...(Object.entries(p.at) as [Lang, string][]).flatMap(([l, to]): [string, string][] => [[twin(l), origin + to], [goTo(l), to]])];
   return put.reduce((s, [k, v]) => s.split(k).join(v), shell).replace(MARK.main, () => worksHtml(p, text));
