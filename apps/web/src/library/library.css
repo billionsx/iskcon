@@ -161,7 +161,7 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
 }
 @media screen {
   .rd-chapter-source { flex: 1; min-width: 0; padding-left: 4px; text-align: left; white-space: nowrap; display: grid; grid-template-columns: minmax(0, max-content) minmax(44px, auto); column-gap: 8px; align-items: center; justify-content: start; }
-  .rd-chapter-source > :first-child:not(:last-child) { grid-column: 1; grid-row: 1; align-self: end; font-size: var(--text-subhead); font-weight: 700; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; }
+  .rd-chapter-source > :first-child:not(:last-child) { grid-column: 1; grid-row: 1; align-self: end; font-size: var(--text-subhead); font-weight: 600; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; }
   .rd-chapter-source > div:last-child { display: contents; font-size: var(--text-caption2); }
   .rd-chapter-source > div:last-child > :is(span, a) { font-size: var(--text-caption2); line-height: var(--lh-caption2); letter-spacing: var(--ls-caption2); }
   .rd-chapter-source > div:last-child > span { grid-column: 1; grid-row: 2; align-self: start; overflow: hidden; text-overflow: ellipsis; }
