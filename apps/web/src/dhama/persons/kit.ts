@@ -57,7 +57,7 @@ export const inBook = (c: Ctx, en: string): string => {
 };
 /** Строка источника ведёт (В21, В30, В51, В55): к стиху в книге на сайте; иначе к стиху в разделе чтения этой страницы; иначе открывает окно об издании (content/editions.json).
     Сплошная линия ведёт на страницу или к стиху, пунктир открывает окно. Только английский и русский: прежние блоки хинди и бенгали остаются как были (В69). */
-const go = (c: Ctx, en: string, edition: string | undefined, inner: string): string => {
+export const go = (c: Ctx, en: string, edition: string | undefined, inner: string): string => {
   if (c.lang !== "en" && c.lang !== "ru") return inner;
   const book = inBook(c, en); if (book) return `<a class="pl-src-go" href="${book}">${inner}</a>`;
   const id = verseId(en); if (id && opened(c).has(id)) return `<a class="pl-src-go" href="#${id}" data-open>${inner}</a>`;

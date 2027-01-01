@@ -126,6 +126,9 @@ export default defineConfig({
         // React/ReactDOM/scheduler редко меняются → выносим в стабильный
         // долгокэшируемый чанк, чтобы деплой кода не инвалидировал их у клиента.
         manualChunks(id: string) {
+          // Поведение меню — отдельный файл без единого импорта: страница до скриптов оживляет им меню, не дожидаясь остального кода. Без этой строки
+          // сборка клала к нему разметку меню (menu.ts) и тянула за ним общий кусок со страницами и языками, React и стили: 170 КБ вместо четырёх.
+          if (id.endsWith("/src/dhama/menu/menu.client.js")) return "menu.client";
           if (
             id.includes("node_modules/react/") ||
             id.includes("node_modules/react-dom/") ||
