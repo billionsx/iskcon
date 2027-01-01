@@ -22,5 +22,6 @@ Use an existing Playwright/WebKit, optionally via PLAYWRIGHT_MODULE. No network 
 - A delayed shard delivering after a later frame has already resolved cannot overwrite the current caption/full placeholder. Repeated close/move while closing is guarded.
 - 40,000 synthetic rows; 390/820/1440; four focused scenarios at each width (filtered edges/keys/swipes/history, large mid-list same-size and real viewport change, out-of-filter transition to one-record boundary, pending adjacent sharded detail). The fixture explicitly verifies delayed shard delivery after the final caption. Synthetic touch dispatch is not physical iOS testing.
 
-Still separate: real per-record rights, provenance and date precision, current-generation derivative dimensions, real image decode/error/retry parity, visible attribution and original links, full production keyboard/accessibility gestures, Apple visual standard, screen reader, physical iOS, actual cache/asset availability, heap/FPS, and official release checks. Do not import this fixture or its tests into production.
+Still separate: real per-record rights, provenance and date precision, current-generation derivative dimensions, real image decode/error/retry validation (synthetic lifecycle now covered in MEDIA-LIFECYCLE-PROTOCOL.md), visible attribution and original links, full production keyboard/accessibility gestures, Apple visual standard, screen reader, physical iOS, actual cache/asset availability, heap/FPS, and official release checks. Do not import this fixture or its tests into production.
+
 
