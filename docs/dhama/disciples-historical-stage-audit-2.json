@@ -1,0 +1,110 @@
+{
+  "schema": "editorial-review-only-v1",
+  "status": "No changes to registry; no proposed date upgrades; bounds and source disagreements require editing review.",
+  "registryBlob": "1ebec90f8260021a9dfde990426c91675be571e1",
+  "rows": [
+    {
+      "id": "sp-3d8d5451ba8c8108d0fda2dd",
+      "stage": "s1",
+      "assessment": "Context only: letter 15 Sep 1969 acknowledges earlier correspondence and Montreal service; no named rite or its city. Register Aug 1969 New York not contradicted by place of subsequent correspondence.",
+      "urls": [
+        "https://vedabase.io/en/library/letters/letter-to-yasodanandana/"
+      ]
+    },
+    {
+      "id": "sp-66669b320f433fb912496a8f",
+      "stage": "s1",
+      "assessment": "Primary named rite 3 Jul 1970 Los Angeles. Exact date/place identify one row among four homonyms; do not use for others.",
+      "urls": [
+        "https://vedabase.io/en/library/transcripts/700703in-los-angeles/"
+      ]
+    },
+    {
+      "id": "sp-0d3d6a4a6200b793614bc660",
+      "stage": "s1",
+      "assessment": "Primary named rite 22 Jul 1971 New York, exact match.",
+      "urls": [
+        "https://vedabase.io/en/library/transcripts/710722in-new-york/"
+      ]
+    },
+    {
+      "id": "sp-b420209e4bcbb3841e5af8dc",
+      "stage": "s1",
+      "assessment": "Primary named first initiation 25 Dec 1973 Los Angeles; exact match.",
+      "urls": [
+        "https://vedabase.io/en/library/transcripts/731225inla/"
+      ]
+    },
+    {
+      "id": "sp-51dffddf232e35dffae4c1bf",
+      "stage": "s1",
+      "assessment": "Primary named first initiation 25 Dec 1973 Los Angeles; exact match.",
+      "urls": [
+        "https://vedabase.io/en/library/transcripts/731225inla/"
+      ]
+    },
+    {
+      "id": "sp-3fc9fd5e79b207e71558d29a",
+      "stage": "s1",
+      "assessment": "Own official account confirms Kartik 1972 Vrindavan; register Nov 1972. Do not infer Gregorian day. Two other same-name rows; separate 2 November 1972 San Francisco instructions concerning a second initiation not proof for this identity.",
+      "urls": [
+        "https://lokanathswami.com/chant-japa-with-lns/lets-chant-together-18th-september-2025/",
+        "https://vedabase.io/en/library/letters/letter-to-bhutatma-kesava/"
+      ]
+    },
+    {
+      "id": "sp-d2419196ce4a9dc8b0c06177",
+      "stage": "s1",
+      "assessment": "Conflict: own official website and ministry say initiation 1974; register 1971 India. 1970 Gaudiya Math addressee not evidence of this initiation. 23 Nov 1975 teacher letter confirms awarded sannyasa before or by letter, not exact day. Do not change dates automatically.",
+      "urls": [
+        "https://navayogendraswami.com/index",
+        "https://iskconsannyasa.com/present-sannyasis",
+        "https://vedabase.io/en/library/letters/letter-to-navayogendra/",
+        "https://vedabase.io/en/library/letters/letter-to-mr-himtsinh-j-bhatia-mrs-manjula-h-bhatia/"
+      ]
+    },
+    {
+      "id": "sp-793ae49fe3ffc0df333f4314",
+      "stage": "s1",
+      "assessment": "Conflict: own published recollection indicates initiation six years after Sep 1965 in Boston (1971), before later African service; teacher letter 26 Dec 1971 addresses named correspondent working in Nairobi, corroborating chronology but not rite. Register 1972 Boston. Do not change automatically.",
+      "urls": [
+        "https://iskcondesiretree.com/profiles/blogs/prayers-required-for-the-imminent-departure-of-cyavana-swami",
+        "https://girirajswami.com/media?id=20210927-02",
+        "https://vedabase.io/en/library/letters/letter-to-cyavana/"
+      ]
+    },
+    {
+      "id": "sp-9b9cc8d0f0de43919805d39b",
+      "stage": "s1",
+      "assessment": "Conflict: official personal biography distinguishes joining monastic practice in 1969 from formal initiation 1970; register 1969 Los Angeles. Secondary profile specifies 8 Feb 1970 Los Angeles; do not upgrade to exact date without primary proof.",
+      "urls": [
+        "https://www.hdgoswami.com/about/",
+        "https://iskconleaders.com/hridayananda-das-goswami/"
+      ]
+    },
+    {
+      "id": "sp-9d458938c032ce2ccad09d56",
+      "stage": "s1",
+      "assessment": "Primary transcript 4 Jun 1969 New Vrindaban explicitly distinguishes same name already used in Los Angeles from candidate who is renamed. Supports contextual bound, not ceremony date; do not attach New Vrindaban ceremony.",
+      "urls": [
+        "https://vanisource.org/wiki/Initiation_Lecture_and_Bhagavan_dasa%27s_Marriage_Ceremony_--_New_Vrindaban%2C_June_4%2C_1969"
+      ]
+    },
+    {
+      "id": "sp-cf5ea054635014868b950ae0",
+      "stage": "s1",
+      "assessment": "March 1971 conversation concerns acceptance proposal; source heading is retrospective. Not proof of initiation or of July ceremony.",
+      "urls": [
+        "https://vedabase.io/en/library/transcripts/710321r1-bombay/"
+      ]
+    },
+    {
+      "id": "sp-437acd7f8c6c19e44ecab255",
+      "stage": "s1",
+      "assessment": "Official biography documents meeting in spring 1972 but no first ceremony date. Not proof of Jun Los Angeles; sannyasa year already covered prior audit.",
+      "urls": [
+        "https://swamitripurari.com/2009/10/swami_tripurari/"
+      ]
+    }
+  ]
+}
