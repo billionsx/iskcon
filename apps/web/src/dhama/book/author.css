@@ -56,3 +56,5 @@ ul,ol { list-style: none; padding: 0; }
 
 /* Только /dasa: видимый набор без изменения текста и ссылок. */
 .dasa-author .dasa-word-unit { display: inline-block; max-inline-size: 100%; overflow-wrap: anywhere; }
+
+.dasa-author:lang(ru) #book-2016 .out { align-items: last baseline; }

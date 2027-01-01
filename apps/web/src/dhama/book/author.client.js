@@ -27,16 +27,16 @@
         }
       } catch { /* обычная навигация работает и при закрытой истории */ }
     });
-    addEventListener("pageshow", (e) => {
-      const nav = performance.getEntriesByType("navigation")[0];
-      if (!e.persisted && nav?.type !== "back_forward") return;
+    // При возврате без кэша defer уже видит весь список. Не показываем
+    // сначала верх страницы, ожидая двух кадров после pageshow.
+    const restore = () => {
       const a = links.find(x => x.pathname === history.state?.[key]);
       if (!a) return;
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        a.focus({ preventScroll: true });
-        a.scrollIntoView({ block: "center", behavior: "instant" });
-      }));
-    });
+      a.focus({ preventScroll: true });
+      a.scrollIntoView({ block: "center", behavior: "instant" });
+    };
+    if (performance.getEntriesByType("navigation")[0]?.type === "back_forward") restore();
+    addEventListener("pageshow", (e) => { if (e.persisted) restore(); });
   }
   const menu = wireMenu(document.body, { onLang });
   wireFoot(document.body, { onLang });
