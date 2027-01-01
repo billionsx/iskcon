@@ -49,6 +49,7 @@ import { getReading, noteOpen, noteProgress, notePosition, noteReadingTime, addR
 import { pushUrl, replaceUrl, canGoBack } from "./nav";
 import { usePlayer } from "./player/store";
 import { BookMenuSheet } from "./BookMenuSheet";
+import { LibraryPdfProgress } from "./library/LibraryPdfProgress";
 import { NotesAtSource } from "./NotesAtSource";
 import { requestNote } from "./notes";
 import { addToCart } from "./shop/cart";
@@ -2898,6 +2899,20 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
   const [bookPct, setBookPct] = useState(0);
   const [bookPctTitle, setBookPctTitle] = useState(tx("Готовлю PDF книги"));
   const [pdfHidden, setPdfHidden] = useState(false);
+  const pdfOrigin = useRef<HTMLButtonElement | null>(null), pdfResume = useRef<HTMLButtonElement | null>(null);
+  useEffect(() => {
+    if (!LIB) return;
+    const remember = (e: MouseEvent) => {
+      const button = e.target instanceof Element ? e.target.closest("button") : null;
+      if (button?.closest(".lib, .lib-verse-bar") && button.getAttribute("aria-label") === tx("Ещё")) pdfOrigin.current = button;
+    };
+    document.addEventListener("click", remember, true);
+    return () => document.removeEventListener("click", remember, true);
+  }, []);
+  const hideLibraryPdf = () => {
+    setPdfHidden(true);
+    requestAnimationFrame(() => pdfResume.current?.focus({ preventScroll: true }));
+  };
   const pdfCancel = useRef(false);
   const pdfAbort = useRef<AbortController | null>(null);
   const [qr, setQr] = useState<{ url: string; data: QrData } | null>(null);
@@ -3370,7 +3385,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
       </div>
 
       <Toast msg={toast} />
-      {bookPct > 0 && !pdfHidden && (
+      {bookPct > 0 && !pdfHidden && (LIB ? <LibraryPdfProgress title={bookPctTitle} pct={bookPct} onCancel={cancelPdf} onHide={hideLibraryPdf} origin={pdfOrigin.current} /> :
         <div style={{ position: "fixed", inset: 0, zIndex: 3000, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(0,0,0,0.45)" }}>
           <div style={{ position: "relative", width: 300, maxWidth: "calc(100% - 48px)", background: "#fff", borderRadius: 20, padding: "26px 22px 20px", boxShadow: "0 20px 60px rgba(0,0,0,0.35)", fontFamily: "var(--font-text)", textAlign: "center" }}>
             <button type="button" aria-label={tx("Отменить загрузку")} onClick={cancelPdf} style={{ position: "absolute", top: 12, right: 12, width: 28, height: 28, borderRadius: "50%", border: "none", background: "rgba(0,0,0,0.06)", color: "#6e6e73", cursor: "pointer", display: "grid", placeItems: "center", fontSize: "var(--text-body)", lineHeight: 1, WebkitTapHighlightColor: "transparent" }}>×</button>
@@ -3385,7 +3400,7 @@ export function BookDetailPage({ verseBar, book, onBack, onDonate, onOpenCart, a
         </div>
       )}
       {bookPct > 0 && pdfHidden && (
-        <button type="button" onClick={() => setPdfHidden(false)} style={{ position: "fixed", left: "50%", transform: "translateX(-50%)", bottom: "calc(84px + env(safe-area-inset-bottom))", zIndex: 3000, display: "flex", alignItems: "center", gap: 9, padding: "9px 14px", borderRadius: 999, border: "none", background: "#1d1d1f", color: "#fff", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", fontWeight: 600, boxShadow: "0 8px 24px rgba(0,0,0,0.3)", cursor: "pointer", maxWidth: "86vw", WebkitTapHighlightColor: "transparent" }}>
+        <button ref={LIB ? pdfResume : undefined} className={LIB ? "lib-pdf-resume" : undefined} type="button" onClick={() => setPdfHidden(false)} style={{ position: "fixed", left: "50%", transform: "translateX(-50%)", bottom: "calc(84px + env(safe-area-inset-bottom))", zIndex: 3000, display: "flex", alignItems: "center", gap: 9, padding: "9px 14px", borderRadius: 999, border: "none", background: "#1d1d1f", color: "#fff", fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", fontWeight: 600, boxShadow: "0 8px 24px rgba(0,0,0,0.3)", cursor: "pointer", maxWidth: "86vw", WebkitTapHighlightColor: "transparent" }}>
           <span aria-hidden style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--color-gold)", flexShrink: 0 }} />
           <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{bookPctTitle} · {bookPct}%</span>
         </button>
