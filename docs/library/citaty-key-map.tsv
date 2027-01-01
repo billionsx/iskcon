@@ -1,0 +1,413 @@
+person	id	edition	work	ref	part	key_status	ru	en	group	issue	related_id	unknown_narrowing
+bhaktisiddhanta	master	rays				related_work_only	closed	closed	unknown	rays2012_vs_closed_work_edition_not_verified	amara-prabhura-katha	exact_work_alias_closed_edition_not_verified
+bhaktisiddhanta	yours	rays				related_work_only	closed	closed	unknown	rays2012_vs_closed_work_edition_not_verified	amara-prabhura-katha	exact_work_alias_closed_edition_not_verified
+bhaktisiddhanta	books	bbt	cc	madhya.19.132	purport	explicit_part_candidate	closed	admitted_manifest	single	missing_purport_hash;verify_body_and_excerpt		not_applicable
+bhaktisiddhanta	envoi	life				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_article_or_biography_no_exact_reader
+bhaktisiddhanta	united	tirtha				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_secondary_source_primary_edition_unresolved
+bhaktisiddhanta	stream	tirtha				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_secondary_source_primary_edition_unresolved
+bhaktisiddhanta	flame	tirtha				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_secondary_source_primary_edition_unresolved
+bhaktisiddhanta	sb-4-28-31	bbt	sb	4.28.31	purport	explicit_part_candidate	closed	closed	single	verify_body_and_excerpt		not_applicable
+bhaktisiddhanta	will-books	vaibhava				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_bibliographic_edition_no_catalog_reader
+bhaktisiddhanta	will-walk	vaibhava				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_bibliographic_edition_no_catalog_reader
+bhaktisiddhanta	will-school	vaibhava				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_bibliographic_edition_no_catalog_reader
+bhaktisiddhanta	will-dhama	vaibhava				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_bibliographic_edition_no_catalog_reader
+bhaktisiddhanta	letter	lilamrta	spl	@1.4	prose	future_schema_candidate	closed	closed	prose	verify_edition_chapter_id_and_excerpt		not_applicable
+bhaktivinoda	turn-2	bio1916				related_work_only	related_not_same_edition	related_not_same_edition	prose	bio1916_vs_separate_edition_no_excerpt_resolution	bvbhagavat	not_applicable
+bhaktivinoda	turn-3	bio1916				related_work_only	related_not_same_edition	related_not_same_edition	prose	bio1916_vs_separate_edition_no_excerpt_resolution	bvbhagavat	not_applicable
+bhaktivinoda	god	auto				related_work_only	closed	closed	unknown	no_verified_same_edition	svalikhita-jivani	not_applicable
+bhaktivinoda	puri-day	auto				related_work_only	closed	closed	unknown	no_verified_same_edition	svalikhita-jivani	not_applicable
+bhaktivinoda	puri-name	auto				related_work_only	closed	closed	unknown	no_verified_same_edition	svalikhita-jivani	not_applicable
+bhaktivinoda	sb-3-22-19	bbt	sb	3.22.19	purport	explicit_part_candidate	closed	closed	single	verify_body_and_excerpt		not_applicable
+bhaktivinoda	jdb	bvi				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_journal_or_address_no_exact_article_reader
+bhaktivinoda	dream	auto				related_work_only	closed	closed	unknown	no_verified_same_edition	svalikhita-jivani	not_applicable
+bhaktivinoda	mayapur	sp71				non_book_source	unknown	unknown	unknown	do_not_replace_lecture_or_letter_with_verse		lecture_or_letter_no_verse_substitution
+bhaktivinoda	rupee	bio1916				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_secondary_source_primary_edition_unresolved
+bhaktivinoda	night	sp71				non_book_source	unknown	unknown	unknown	do_not_replace_lecture_or_letter_with_verse		lecture_or_letter_no_verse_substitution
+bhaktivinoda	montreal	sp71				non_book_source	unknown	unknown	unknown	do_not_replace_lecture_or_letter_with_verse		lecture_or_letter_no_verse_substitution
+bhaktivinoda	ras	bio1916				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_secondary_source_primary_edition_unresolved
+bhaktivinoda	lands	bvi				related_work_only	related_not_same_edition	related_not_same_edition	unknown	not_verified_quote_source	nitya-dharma-suryodaya	not_applicable
+bhaktivinoda	sb-4-22-42	bbt	sb	4.22.42	purport	explicit_part_candidate	closed	closed	single	verify_body_and_excerpt		not_applicable
+bhaktivinoda	poem	bio1916				related_work_only	related_not_same_edition	related_not_same_edition	unknown	not_verified_quote_source	thakur-haridas-verses-on-the-samadhi	not_applicable
+bhaktivinoda	any-stage	sp71				non_book_source	unknown	unknown	unknown	do_not_replace_lecture_or_letter_with_verse		lecture_or_letter_no_verse_substitution
+bhaktivinoda	maha	bio1916				related_work_only	related_not_same_edition	related_not_same_edition	prose	bio1916_vs_separate_edition_no_excerpt_resolution	bvbhagavat	not_applicable
+bhaktivinoda	d-gift	bio1916				related_work_only	related_not_same_edition	related_not_same_edition	prose	bio1916_vs_separate_edition_no_excerpt_resolution	bvbhagavat	not_applicable
+bhaktivinoda	d-love	bio1916				related_work_only	related_not_same_edition	related_not_same_edition	prose	bio1916_vs_separate_edition_no_excerpt_resolution	bvbhagavat	not_applicable
+bhaktivinoda	d-free	bio1916				related_work_only	related_not_same_edition	related_not_same_edition	prose	bio1916_vs_separate_edition_no_excerpt_resolution	bvbhagavat	not_applicable
+bhaktivinoda	d-think	bio1916				related_work_only	related_not_same_edition	related_not_same_edition	prose	bio1916_vs_separate_edition_no_excerpt_resolution	bvbhagavat	not_applicable
+bhaktivinoda	d-suns	bio1916				related_work_only	related_not_same_edition	related_not_same_edition	prose	bio1916_vs_separate_edition_no_excerpt_resolution	bvbhagavat	not_applicable
+bhaktivinoda	sb-5-1-17	bbt	sb	5.1.17	purport	explicit_part_candidate	closed	closed	single	verify_body_and_excerpt		not_applicable
+bhaktivinoda	cc-7-69	bbt	cc	madhya.7.69	purport	explicit_part_candidate	closed	admitted_manifest	single	missing_purport_hash;verify_body_and_excerpt		not_applicable
+bhaktivinoda	cc-10-160	bbt	cc	adi.10.160	purport	explicit_part_candidate	closed	admitted_manifest	single	missing_purport_hash;verify_body_and_excerpt		not_applicable
+bhaktivinoda	temple	ndm				related_work_only	related_not_same_edition	related_not_same_edition	not_verified	edition_and_verse_segmentation	sri-navadvipa-dhama-mahatmya-parikrama-khanda-05	not_applicable
+bhaktivinoda	hatta	songs				related_work_only	related_not_same_edition	related_not_same_edition	unknown	not_verified_quote_source	gitavali-13	not_applicable
+bhaktivinoda	rost	bio1916				non_book_source	unknown	unknown	unknown	do_not_replace_lecture_or_letter_with_verse		lecture_or_letter_no_verse_substitution
+bhaktivinoda	frazer	bio1916				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_secondary_source_primary_edition_unresolved
+gaurakishora-dasa-babaji	realization	sp-gk				non_book_source	unknown	unknown	unknown	do_not_replace_lecture_or_letter_with_verse		lecture_or_letter_no_verse_substitution
+gaurakishora-dasa-babaji	song-first	tirtha				related_work_only	related_not_same_edition	related_not_same_edition	unknown	edition_and_render_layer_unverified	kothaya-go-premamayi	not_applicable
+gaurakishora-dasa-babaji	song-last	tirtha				related_work_only	related_not_same_edition	related_not_same_edition	unknown	edition_and_render_layer_unverified	kothaya-go-premamayi	not_applicable
+gaurakishora-dasa-babaji	day-1	parama				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_bibliographic_edition_no_catalog_reader
+gaurakishora-dasa-babaji	day-2	parama				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_bibliographic_edition_no_catalog_reader
+gaurakishora-dasa-babaji	day-3	parama				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_bibliographic_edition_no_catalog_reader
+gaurakishora-dasa-babaji	humble	sp-gk				non_book_source	unknown	unknown	unknown	do_not_replace_lecture_or_letter_with_verse		lecture_or_letter_no_verse_substitution
+gaurakishora-dasa-babaji	who	parama				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_bibliographic_edition_no_catalog_reader
+gaurakishora-dasa-babaji	one	parama				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_bibliographic_edition_no_catalog_reader
+gaurakishora-dasa-babaji	krsna	parama				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_bibliographic_edition_no_catalog_reader
+gaurakishora-dasa-babaji	raghunatha	rays				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_secondary_source_primary_edition_unresolved
+gaurakishora-dasa-babaji	hut	parama				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_bibliographic_edition_no_catalog_reader
+gaurakishora-dasa-babaji	feast	parama				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_bibliographic_edition_no_catalog_reader
+gaurakishora-dasa-babaji	trees	parama				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_bibliographic_edition_no_catalog_reader
+gaurakishora-dasa-babaji	residents	parama				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_bibliographic_edition_no_catalog_reader
+gaurakishora-dasa-babaji	future	parama				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_bibliographic_edition_no_catalog_reader
+gaurakishora-dasa-babaji	only	rays				related_work_only	closed	closed	unknown	rays2012_vs_closed_work_edition_not_verified	amara-prabhura-katha	exact_work_alias_closed_edition_not_verified
+gaurakishora-dasa-babaji	never	rays				related_work_only	closed	closed	unknown	rays2012_vs_closed_work_edition_not_verified	amara-prabhura-katha	exact_work_alias_closed_edition_not_verified
+gaurakishora-dasa-babaji	gora	tirtha				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_secondary_source_primary_edition_unresolved
+gaurakishora-dasa-babaji	company	parama				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_bibliographic_edition_no_catalog_reader
+gaurakishora-dasa-babaji	heart	parama				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_bibliographic_edition_no_catalog_reader
+gaurakishora-dasa-babaji	hidden	parama				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_bibliographic_edition_no_catalog_reader
+gaurakishora-dasa-babaji	comes	parama				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_bibliographic_edition_no_catalog_reader
+gaurakishora-dasa-babaji	worship	parama				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_bibliographic_edition_no_catalog_reader
+gaurakishora-dasa-babaji	kunda	parama				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_bibliographic_edition_no_catalog_reader
+gaurakishora-dasa-babaji	grass	parama				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_bibliographic_edition_no_catalog_reader
+gaurakishora-dasa-babaji	distress	parama				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_bibliographic_edition_no_catalog_reader
+gaurakishora-dasa-babaji	lords	parama				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_bibliographic_edition_no_catalog_reader
+gaurakishora-dasa-babaji	free	parama				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_bibliographic_edition_no_catalog_reader
+gaurakishora-dasa-babaji	heads	parama				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_bibliographic_edition_no_catalog_reader
+gaurakishora-dasa-babaji	life	rays				related_work_only	closed	closed	unknown	rays2012_vs_closed_work_edition_not_verified	amara-prabhura-katha	exact_work_alias_closed_edition_not_verified
+gaurakishora-dasa-babaji	cc-adi-1-intro	bbt	cc	@adi.1	intro	explicit_part_candidate	closed	admitted_manifest	intro	verify_intro_body_and_excerpt		not_applicable
+jagannatha-dasa-babaji	vraja	bvi				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_journal_or_address_no_exact_article_reader
+jagannatha-dasa-babaji	lion	bvi				related_work_only	closed	closed	unknown	journal_article_not_open	amalajoda-prapannasrama-pratistha	not_applicable
+jagannatha-dasa-babaji	song-1	bvi				related_work_only	closed	closed	unknown	journal_article_not_open	amalajoda-prapannasrama-pratistha	not_applicable
+jagannatha-dasa-babaji	song-2	bvi				related_work_only	closed	closed	unknown	journal_article_not_open	amalajoda-prapannasrama-pratistha	not_applicable
+jagannatha-dasa-babaji	song-3	bvi				related_work_only	closed	closed	unknown	journal_article_not_open	amalajoda-prapannasrama-pratistha	not_applicable
+jagannatha-dasa-babaji	tears	bvi				related_work_only	closed	closed	unknown	journal_article_not_open	amalajoda-prapannasrama-pratistha	not_applicable
+jagannatha-dasa-babaji	ganga	bvi				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_journal_or_address_no_exact_article_reader
+jagannatha-dasa-babaji	lustre	bvi				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_journal_or_address_no_exact_article_reader
+jagannatha-dasa-babaji	yogapitha	sp7476				non_book_source	unknown	unknown	unknown	do_not_replace_lecture_or_letter_with_verse		lecture_or_letter_no_verse_substitution
+jagannatha-dasa-babaji	pranama	pranama				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		generic_attribution_no_exact_edition
+jagannatha-dasa-babaji	hands	bvi				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_journal_or_address_no_exact_article_reader
+jagannatha-dasa-babaji	goloka	bvi				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_journal_or_address_no_exact_article_reader
+jagannatha-dasa-babaji	cc-intro	bbt	cc	@adi.1	intro	explicit_part_candidate	closed	admitted_manifest	intro	verify_intro_body_and_excerpt		not_applicable
+jagannatha-dasa-babaji	ashram	bvi				related_work_only	closed	closed	unknown	journal_article_not_open	amalajoda-prapannasrama-pratistha	not_applicable
+jagannatha-dasa-babaji	temples	bvi				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_journal_or_address_no_exact_article_reader
+jagannatha-dasa-babaji	general	bvi				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_journal_or_address_no_exact_article_reader
+jagannatha-dasa-babaji	dancing	bvi				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_journal_or_address_no_exact_article_reader
+jagannatha-dasa-babaji	confirmed	btg1976				unresolved_source	unknown	unknown	unknown	source_edition_or_address_unresolved		identified_article_or_biography_no_exact_reader
+prabhupada	bench	spl	spl	@1.15	prose	future_schema_candidate	closed	closed	prose	verify_edition_chapter_id_and_excerpt		not_applicable
+prabhupada	letter	spl	spl	@1.4	prose	future_schema_candidate	closed	closed	prose	verify_edition_chapter_id_and_excerpt		not_applicable
+prabhupada	aim1	spl	spl	@1.18	prose	future_schema_candidate	closed	closed	prose	verify_edition_chapter_id_and_excerpt		not_applicable
+prabhupada	aim2	spl	spl	@1.18	prose	future_schema_candidate	closed	closed	prose	verify_edition_chapter_id_and_excerpt		not_applicable
+prabhupada	aim3	spl	spl	@1.18	prose	future_schema_candidate	closed	closed	prose	verify_edition_chapter_id_and_excerpt		not_applicable
+prabhupada	aim4	spl	spl	@1.18	prose	future_schema_candidate	closed	closed	prose	verify_edition_chapter_id_and_excerpt		not_applicable
+prabhupada	aim5	spl	spl	@1.18	prose	future_schema_candidate	closed	closed	prose	verify_edition_chapter_id_and_excerpt		not_applicable
+prabhupada	aim6	spl	spl	@1.18	prose	future_schema_candidate	closed	closed	prose	verify_edition_chapter_id_and_excerpt		not_applicable
+prabhupada	aim7	spl	spl	@1.18	prose	future_schema_candidate	closed	closed	prose	verify_edition_chapter_id_and_excerpt		not_applicable
+prabhupada	night	spl	spl	@1.10	prose	future_schema_candidate	closed	closed	prose	verify_edition_chapter_id_and_excerpt		not_applicable
+prabhupada	law	spl	spl	@2.50	prose	future_schema_candidate	closed	closed	prose	verify_edition_chapter_id_and_excerpt		not_applicable
+prabhupada	breath	spl	spl	@2.55	prose	future_schema_candidate	closed	closed	prose	verify_edition_chapter_id_and_excerpt		not_applicable
+prabhupada	never	spl	spl	@2.46	prose	future_schema_candidate	closed	closed	prose	verify_edition_chapter_id_and_excerpt		not_applicable
+prabhupada	general	cm				related_work_only	closed	closed	verse	edition_numbering_not_verified	cm	not_applicable
+prabhupada	wish	sp-letters				non_book_source	unknown	unknown	unknown	do_not_replace_lecture_or_letter_with_verse		lecture_or_letter_no_verse_substitution
+praudha-maya	ndm-5-69	ndm				related_work_only	related_not_same_edition	related_not_same_edition	not_verified	edition_and_verse_segmentation	sri-navadvipa-dhama-mahatmya-parikrama-khanda-05	not_applicable
+praudha-maya	ndm-5-70	ndm				related_work_only	related_not_same_edition	related_not_same_edition	not_verified	edition_and_verse_segmentation	sri-navadvipa-dhama-mahatmya-parikrama-khanda-05	not_applicable
+praudha-maya	ndm-5-temple	ndm				related_work_only	related_not_same_edition	related_not_same_edition	not_verified	edition_and_verse_segmentation	sri-navadvipa-dhama-mahatmya-parikrama-khanda-05	not_applicable
+praudha-maya	ndm-5-return	ndm				related_work_only	related_not_same_edition	related_not_same_edition	not_verified	edition_and_verse_segmentation	sri-navadvipa-dhama-mahatmya-parikrama-khanda-05	not_applicable
+praudha-maya	ndm-6-74	ndm				related_work_only	related_not_same_edition	related_not_same_edition	not_verified	edition_and_verse_segmentation	sri-navadvipa-dhama-mahatmya-parikrama-khanda-06	not_applicable
+praudha-maya	ndm-18-14	ndm				related_work_only	related_not_same_edition	related_not_same_edition	not_verified	edition_and_verse_segmentation	sri-navadvipa-dhama-mahatmya-parikrama-khanda-18	not_applicable
+praudha-maya	ndm-18-69	ndm				related_work_only	related_not_same_edition	related_not_same_edition	not_verified	edition_and_verse_segmentation	sri-navadvipa-dhama-mahatmya-parikrama-khanda-18	not_applicable
+praudha-maya	ndm-18-70	ndm				related_work_only	related_not_same_edition	related_not_same_edition	not_verified	edition_and_verse_segmentation	sri-navadvipa-dhama-mahatmya-parikrama-khanda-18	not_applicable
+praudha-maya	sp-681127	sp				non_book_source	unknown	unknown	unknown	do_not_replace_lecture_or_letter_with_verse		lecture_or_letter_no_verse_substitution
+praudha-maya	ndm-6-73	ndm				related_work_only	related_not_same_edition	related_not_same_edition	not_verified	edition_and_verse_segmentation	sri-navadvipa-dhama-mahatmya-parikrama-khanda-06	not_applicable
+praudha-maya	ndm-6-76	ndm				related_work_only	related_not_same_edition	related_not_same_edition	not_verified	edition_and_verse_segmentation	sri-navadvipa-dhama-mahatmya-parikrama-khanda-06	not_applicable
+praudha-maya	ndm-6-55	ndm				related_work_only	related_not_same_edition	related_not_same_edition	not_verified	edition_and_verse_segmentation	sri-navadvipa-dhama-mahatmya-parikrama-khanda-06	not_applicable
+praudha-maya	ndm-8-17	ndm-bs				related_work_only	related_not_same_edition	related_not_same_edition	not_verified	edition_and_verse_segmentation	sri-navadvipa-dhama-mahatmya-parikrama-khanda-08	not_applicable
+praudha-maya	np-sb-10-22-4	bbt	sb	10.22.4	purport	secondary_quote_candidate	closed	closed	single	preserve_primary_and_secondary_attribution		not_applicable
+praudha-maya	ndm-5-81	ndm				related_work_only	related_not_same_edition	related_not_same_edition	not_verified	edition_and_verse_segmentation	sri-navadvipa-dhama-mahatmya-parikrama-khanda-05	not_applicable
+praudha-maya	ndm-5-86	ndm				related_work_only	related_not_same_edition	related_not_same_edition	not_verified	edition_and_verse_segmentation	sri-navadvipa-dhama-mahatmya-parikrama-khanda-05	not_applicable
+praudha-maya	ndm-16-7	ndm				related_work_only	related_not_same_edition	related_not_same_edition	not_verified	edition_and_verse_segmentation	sri-navadvipa-dhama-mahatmya-parikrama-khanda-16	not_applicable
+praudha-maya	ndm-6-98	ndm				related_work_only	related_not_same_edition	related_not_same_edition	not_verified	edition_and_verse_segmentation	sri-navadvipa-dhama-mahatmya-parikrama-khanda-06	not_applicable
+praudha-maya	ndm-13-52	ndm				related_work_only	related_not_same_edition	related_not_same_edition	not_verified	edition_and_verse_segmentation	sri-navadvipa-dhama-mahatmya-parikrama-khanda-13	not_applicable
+praudha-maya	ndm-18-15	ndm				related_work_only	related_not_same_edition	related_not_same_edition	not_verified	edition_and_verse_segmentation	sri-navadvipa-dhama-mahatmya-parikrama-khanda-18	not_applicable
+praudha-maya	cc-2-8-90	bbt	cc	madhya.8.90	purport	explicit_part_candidate	closed	admitted_manifest	single	missing_purport_hash;verify_body_and_excerpt		not_applicable
+ramananda-raya	m10	bbt	cc	madhya.8.10	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m14	bbt	cc	madhya.8.14	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m21	bbt	cc	madhya.8.21	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m22	bbt	cc	madhya.8.22	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m57	bbt	cc	madhya.8.57	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m57r	bbt	cc	madhya.8.57	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m59	bbt	cc	madhya.8.59	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m68r	bbt	cc	madhya.8.68	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m71	bbt	cc	madhya.8.71	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m98	bbt	cc	madhya.8.98	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m101	bbt	cc	madhya.8.101	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m196	bbt	cc	madhya.8.196	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m282	bbt	cc	madhya.8.282	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m283	bbt	cc	madhya.8.283	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m288	bbt	cc	madhya.8.288	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a134	bbt	cc	adi.10.134	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	an7	bbt	cc	antya.5.7	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m23p	bbt	cc	madhya.8.23	purport	explicit_part_candidate	closed	admitted_manifest	single	missing_purport_hash;verify_body_and_excerpt		not_applicable
+ramananda-raya	m23	bbt	cc	madhya.8.23	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m762	bbt	cc	madhya.7.62	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m764	bbt	cc	madhya.7.64	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m297	bbt	cc	madhya.8.297	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m1115	bbt	cc	madhya.11.15	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m1118	bbt	cc	madhya.11.18	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m311	bbt	cc	madhya.8.311	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m312	bbt	cc	madhya.8.312	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m277	bbt	cc	madhya.2.77	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a132	bbt	cc	adi.10.132	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a133	bbt	cc	adi.10.133	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a134ggd	bbt	cc	adi.10.134	purport	explicit_part_candidate	closed	admitted_manifest	single	missing_purport_hash;verify_body_and_excerpt		not_applicable
+ramananda-raya	a134st	bbt	cc	adi.10.134	purport	explicit_part_candidate	closed	admitted_manifest	single	missing_purport_hash;verify_body_and_excerpt		not_applicable
+ramananda-raya	a134pm	bbt	cc	adi.10.134	purport	explicit_part_candidate	closed	admitted_manifest	single	missing_purport_hash;verify_body_and_excerpt		not_applicable
+ramananda-raya	a134nat	bbt	cc	adi.10.134	purport	explicit_part_candidate	closed	admitted_manifest	single	missing_purport_hash;verify_body_and_excerpt		not_applicable
+ramananda-raya	m278	bbt	cc	madhya.2.78	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m7_61	bbt	cc	madhya.7.61	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m7_62	bbt	cc	madhya.7.62	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m7_63	bbt	cc	madhya.7.63	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m7_64	bbt	cc	madhya.7.64	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m7_65	bbt	cc	madhya.7.65	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m7_66	bbt	cc	madhya.7.66	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m7_67	bbt	cc	madhya.7.67	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m7_68	bbt	cc	madhya.7.68	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_1	bbt	cc	madhya.8.1	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_24	bbt	cc	madhya.8.24	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_26	bbt	cc	madhya.8.26	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_27	bbt	cc	madhya.8.27	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_28	bbt	cc	madhya.8.28	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_30	bbt	cc	madhya.8.30	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_31	bbt	cc	madhya.8.31	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_32	bbt	cc	madhya.8.32	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_35	bbt	cc	madhya.8.35	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_41	bbt	cc	madhya.8.41	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_44	bbt	cc	madhya.8.44	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_46	bbt	cc	madhya.8.46	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_48	bbt	cc	madhya.8.48	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_50	bbt	cc	madhya.8.50	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_51-52	bbt	cc	madhya.8.51-52	?	part_unspecified	closed	admitted_manifest	exact_merged	missing_group_href;choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_54	bbt	cc	madhya.8.54	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_55	bbt	cc	madhya.8.55	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_56	bbt	cc	madhya.8.56	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_61	bbt	cc	madhya.8.61	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_64	bbt	cc	madhya.8.64	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_66	bbt	cc	madhya.8.66	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_74	bbt	cc	madhya.8.74	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_76	bbt	cc	madhya.8.76	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_79	bbt	cc	madhya.8.79	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_88	bbt	cc	madhya.8.88	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_96	bbt	cc	madhya.8.96	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_97	bbt	cc	madhya.8.97	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_117	bbt	cc	madhya.8.117	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_121	bbt	cc	madhya.8.121	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_126	bbt	cc	madhya.8.126	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_128	bbt	cc	madhya.8.128	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_132	bbt	cc	madhya.8.132	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_186	bbt	cc	madhya.8.186	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_192	bbt	cc	madhya.8.192	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_193	bbt	cc	madhya.8.193	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_194	bbt	cc	madhya.8.194	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_234	bbt	cc	madhya.8.234	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_236	bbt	cc	madhya.8.236	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_239	bbt	cc	madhya.8.239	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_240	bbt	cc	madhya.8.240	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_241	bbt	cc	madhya.8.241	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_242	bbt	cc	madhya.8.242	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_243	bbt	cc	madhya.8.243	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_244	bbt	cc	madhya.8.244	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_245	bbt	cc	madhya.8.245	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_246	bbt	cc	madhya.8.246	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_247	bbt	cc	madhya.8.247	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_248	bbt	cc	madhya.8.248	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_249	bbt	cc	madhya.8.249	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_250	bbt	cc	madhya.8.250	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_251	bbt	cc	madhya.8.251	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_252	bbt	cc	madhya.8.252	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_253	bbt	cc	madhya.8.253	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_254	bbt	cc	madhya.8.254	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_255	bbt	cc	madhya.8.255	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_256	bbt	cc	madhya.8.256	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_257	bbt	cc	madhya.8.257	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_258	bbt	cc	madhya.8.258	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_259	bbt	cc	madhya.8.259	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_260	bbt	cc	madhya.8.260	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_261	bbt	cc	madhya.8.261	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_264	bbt	cc	madhya.8.264	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_268	bbt	cc	madhya.8.268	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_269	bbt	cc	madhya.8.269	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_270	bbt	cc	madhya.8.270	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_278	bbt	cc	madhya.8.278	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_279	bbt	cc	madhya.8.279	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_284	bbt	cc	madhya.8.284	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_285	bbt	cc	madhya.8.285	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_286	bbt	cc	madhya.8.286	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_289	bbt	cc	madhya.8.289	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_290	bbt	cc	madhya.8.290	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_291	bbt	cc	madhya.8.291	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_292	bbt	cc	madhya.8.292	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_293	bbt	cc	madhya.8.293	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_296	bbt	cc	madhya.8.296	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_299	bbt	cc	madhya.8.299	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_300	bbt	cc	madhya.8.300	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m8_301	bbt	cc	madhya.8.301	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m9_318	bbt	cc	madhya.9.318	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m9_320	bbt	cc	madhya.9.320	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m9_323	bbt	cc	madhya.9.323	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m9_325	bbt	cc	madhya.9.325	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m9_329	bbt	cc	madhya.9.329	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m9_330	bbt	cc	madhya.9.330	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m9_331	bbt	cc	madhya.9.331	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m9_333	bbt	cc	madhya.9.333	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m9_334	bbt	cc	madhya.9.334	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m9_335	bbt	cc	madhya.9.335	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m11_15	bbt	cc	madhya.11.15	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m11_16	bbt	cc	madhya.11.16	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m11_18	bbt	cc	madhya.11.18	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m11_19	bbt	cc	madhya.11.19	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m11_20	bbt	cc	madhya.11.20	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m11_22	bbt	cc	madhya.11.22	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m11_23	bbt	cc	madhya.11.23	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m11_24	bbt	cc	madhya.11.24	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m11_25	bbt	cc	madhya.11.25	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m11_26	bbt	cc	madhya.11.26	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m11_27	bbt	cc	madhya.11.27	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m11_33	bbt	cc	madhya.11.33	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m11_34	bbt	cc	madhya.11.34	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m11_35	bbt	cc	madhya.11.35	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m11_36	bbt	cc	madhya.11.36	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m11_37	bbt	cc	madhya.11.37	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m11_38	bbt	cc	madhya.11.38	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m11_39	bbt	cc	madhya.11.39	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m11_40	bbt	cc	madhya.11.40	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m11_58	bbt	cc	madhya.11.58	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m11_108	bbt	cc	madhya.11.108	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m12_39	bbt	cc	madhya.12.39	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m12_40	bbt	cc	madhya.12.40	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m12_41	bbt	cc	madhya.12.41	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m12_42	bbt	cc	madhya.12.42	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m12_43	bbt	cc	madhya.12.43	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m12_44	bbt	cc	madhya.12.44	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m12_45	bbt	cc	madhya.12.45	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m12_46	bbt	cc	madhya.12.46	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m12_47	bbt	cc	madhya.12.47	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m12_49	bbt	cc	madhya.12.49	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m12_52	bbt	cc	madhya.12.52	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m12_55	bbt	cc	madhya.12.55	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m12_56	bbt	cc	madhya.12.56	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m12_57	bbt	cc	madhya.12.57	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m12_66	bbt	cc	madhya.12.66	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m16_4	bbt	cc	madhya.16.4	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m16_7	bbt	cc	madhya.16.7	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m16_8	bbt	cc	madhya.16.8	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m16_10	bbt	cc	madhya.16.10	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m16_85	bbt	cc	madhya.16.85	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m16_87	bbt	cc	madhya.16.87	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m16_93	bbt	cc	madhya.16.93	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m16_98	bbt	cc	madhya.16.98	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m16_101	bbt	cc	madhya.16.101	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m16_102	bbt	cc	madhya.16.102	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m16_107	bbt	cc	madhya.16.107	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m16_126	bbt	cc	madhya.16.126	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m16_153	bbt	cc	madhya.16.153	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m16_154	bbt	cc	madhya.16.154	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a1_103-104	bbt	cc	antya.1.103-104	?	part_unspecified	closed	closed	exact_merged	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a1_106	bbt	cc	antya.1.106	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a1_115	bbt	cc	antya.1.115	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a1_116	bbt	cc	antya.1.116	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a1_121	bbt	cc	antya.1.121	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a1_123	bbt	cc	antya.1.123	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a1_127	bbt	cc	antya.1.127	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a1_180	bbt	cc	antya.1.180	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a1_192	bbt	cc	antya.1.192	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a1_193	bbt	cc	antya.1.193	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a1_194	bbt	cc	antya.1.194	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a1_196	bbt	cc	antya.1.196	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a1_201	bbt	cc	antya.1.201	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a1_203	bbt	cc	antya.1.203	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a1_204	bbt	cc	antya.1.204	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a2_105	bbt	cc	antya.2.105	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a2_106	bbt	cc	antya.2.106	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a5_8	bbt	cc	antya.5.8	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a5_14	bbt	cc	antya.5.14	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a5_18	bbt	cc	antya.5.18	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a5_20	bbt	cc	antya.5.20	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a5_22	bbt	cc	antya.5.22	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a5_24	bbt	cc	antya.5.24	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a5_26	bbt	cc	antya.5.26	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a5_42	bbt	cc	antya.5.42	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a5_51	bbt	cc	antya.5.51	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a5_52	bbt	cc	antya.5.52	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a5_60	bbt	cc	antya.5.60	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a5_64	bbt	cc	antya.5.64	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a5_73	bbt	cc	antya.5.73	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a5_77	bbt	cc	antya.5.77	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a5_80	bbt	cc	antya.5.80	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a5_85	bbt	cc	antya.5.85	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a9_6	bbt	cc	antya.9.6	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a9_17	bbt	cc	antya.9.17	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a9_37	bbt	cc	antya.9.37	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a9_70	bbt	cc	antya.9.70	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a9_129	bbt	cc	antya.9.129	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a9_138	bbt	cc	antya.9.138	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a9_141	bbt	cc	antya.9.141	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a11_15	bbt	cc	antya.11.15	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a14_40	bbt	cc	antya.14.40	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a14_58	bbt	cc	antya.14.58	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a19_79	bbt	cc	antya.19.79	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a19_100	bbt	cc	antya.19.100	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a20_4	bbt	cc	antya.20.4	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a20_8	bbt	cc	antya.20.8	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m1_104	bbt	cc	madhya.1.104	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m1_127	bbt	cc	madhya.1.127	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m1_128	bbt	cc	madhya.1.128	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m1_129	bbt	cc	madhya.1.129	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m1_130	bbt	cc	madhya.1.130	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m1_149	bbt	cc	madhya.1.149	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m1_254	bbt	cc	madhya.1.254	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m1_264	bbt	cc	madhya.1.264	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m1_265	bbt	cc	madhya.1.265	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m10_50	bbt	cc	madhya.10.50	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m10_51	bbt	cc	madhya.10.51	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m10_52	bbt	cc	madhya.10.52	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m10_59	bbt	cc	madhya.10.59	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m14_24	bbt	cc	madhya.14.24	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m14_82	bbt	cc	madhya.14.82	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m14_83	bbt	cc	madhya.14.83	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m14_84	bbt	cc	madhya.14.84	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m25_234	bbt	cc	madhya.25.234	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	m25_249	bbt	cc	madhya.25.249	?	part_unspecified	closed	admitted_manifest	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a4_108-110	bbt	cc	antya.4.108-110	?	part_unspecified	closed	closed	exact_merged	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a6_6	bbt	cc	antya.6.6	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a6_8	bbt	cc	antya.6.8	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a6_9	bbt	cc	antya.6.9	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a6_11	bbt	cc	antya.6.11	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a7_23	bbt	cc	antya.7.23	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a7_24	bbt	cc	antya.7.24	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a7_36	bbt	cc	antya.7.36	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a7_37	bbt	cc	antya.7.37	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a12_6	bbt	cc	antya.12.6	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a14_42	bbt	cc	antya.14.42	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a14_55	bbt	cc	antya.14.55	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a14_56	bbt	cc	antya.14.56	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a14_57	bbt	cc	antya.14.57	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a15_11	bbt	cc	antya.15.11	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a15_13	bbt	cc	antya.15.13	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a15_24	bbt	cc	antya.15.24	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a15_25	bbt	cc	antya.15.25	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a15_26	bbt	cc	antya.15.26	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a15_69	bbt	cc	antya.15.69	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a15_92	bbt	cc	antya.15.92	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a15_94	bbt	cc	antya.15.94	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a16_106	bbt	cc	antya.16.106	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a16_116	bbt	cc	antya.16.116	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a16_118	bbt	cc	antya.16.118	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a16_139	bbt	cc	antya.16.139	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a16_150	bbt	cc	antya.16.150	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a17_4	bbt	cc	antya.17.4	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a17_6	bbt	cc	antya.17.6	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a17_8	bbt	cc	antya.17.8	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a19_33	bbt	cc	antya.19.33	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a19_54	bbt	cc	antya.19.54	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a19_56	bbt	cc	antya.19.56	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a20_20	bbt	cc	antya.20.20	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a20_67-68	bbt	cc	antya.20.67-68	?	part_unspecified	closed	closed	exact_merged	choose_layer_and_excerpt		not_applicable
+ramananda-raya	a20_110	bbt	cc	antya.20.110	?	part_unspecified	closed	closed	single	choose_layer_and_excerpt		not_applicable
