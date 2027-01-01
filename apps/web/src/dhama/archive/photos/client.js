@@ -2,7 +2,7 @@ function wirePhotos() {
  const {photos,u} = JSON.parse(document.getElementById("ph-data").textContent);
  const $=s=>document.querySelector(s), grid=$(".ph-grid"), form=$(".ph-filter"), dialog=$(".ph-dialog"), stage=$(".ph-image-stage"), count=$("#ph-count"), more=$(".ph-more"), reset=form.querySelector('[type=reset]');
  let image=$(".ph-large"), epoch=0, pending=null, timer=null;
- let keyboardBrowse=false,visible=12, filtered=photos, current=null, opener=null, openerY=0, openerW=0, openerH=0, revealOpener=false, start=null, ownHistory=false, observer=null, adjacent=[];
+ let keyboardBrowse=false,morePointerHadFocus=false,visible=12, filtered=photos, current=null, opener=null, openerY=0, openerW=0, openerH=0, revealOpener=false, start=null, ownHistory=false, observer=null, adjacent=[];
  const params=new URLSearchParams(location.search);
  form.elements.q.value=params.get("q")||"";
  const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
@@ -41,11 +41,12 @@ function wirePhotos() {
  form.addEventListener("submit",e=>e.preventDefault());
  form.addEventListener("input",()=>{visible=12;save();apply()});
  form.addEventListener("reset",()=>{const returnFocus=document.activeElement===reset;requestAnimationFrame(()=>{visible=12;save();apply();if(returnFocus)form.elements.q.focus();})});
- more.addEventListener("click",e=>{const firstNew=visible;if(e.detail>0)keyboardBrowse=false;append(visible+24);if(e.detail===0)grid.children[firstNew]?.querySelector("a")?.focus();});
+ more.addEventListener("click",e=>{const firstNew=visible,restoreFocus=morePointerHadFocus;morePointerHadFocus=false;if(e.detail>0)keyboardBrowse=false;append(visible+24);if(e.detail===0||restoreFocus){const tile=grid.children[firstNew]?.querySelector("a");if(tile){tile.focus({preventScroll:true});const reveal=()=>{if(document.activeElement===tile&&tile.isConnected)tile.scrollIntoView({block:"nearest",inline:"nearest",behavior:"instant"});};reveal();requestAnimationFrame(()=>requestAnimationFrame(reveal));}}});
  // Do not move a trailing action ahead of keyboard focus while tabbing through the grid.
  document.addEventListener("keydown",e=>{if(e.key==="Tab"&&!dialog.open&&!keyboardBrowse){keyboardBrowse=true;observer?.disconnect();}},true);
  function resumeAuto(){if(keyboardBrowse&&!dialog.open){keyboardBrowse=false;updateTail();}}
- document.addEventListener("pointerdown",e=>{if(!e.target.closest?.(".ph-more"))resumeAuto();},{passive:true});
+ document.addEventListener("pointerdown",e=>{const onMore=e.target.closest?.(".ph-more");morePointerHadFocus=!!onMore&&keyboardBrowse&&document.activeElement===more;if(!onMore)resumeAuto();},{capture:true,passive:true});
+ document.addEventListener("pointercancel",()=>{morePointerHadFocus=false;},{passive:true});
  document.addEventListener("wheel",resumeAuto,{passive:true});
  if("IntersectionObserver" in window)observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)&&!dialog.open&&!keyboardBrowse&&visible<filtered.length)append(visible+24);},{rootMargin:"200px"});
  function clearMedia() {
@@ -161,3 +162,4 @@ function wirePhotos() {
  window.addEventListener("popstate",hash);window.addEventListener("hashchange",hash);
  if(form.elements.q.value)apply();else {grid.querySelectorAll("img").forEach((img,i)=>img.loading=i<firstRow()?"eager":"lazy");updateTail();}hash();
 }
+
