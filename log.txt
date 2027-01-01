@@ -1,0 +1,7 @@
+
+══ /ru/ramananda-ray 820 · экранов 27.4 · находок 3 · 42 с
+  буквы вне таблицы: 2
+    b-pl-who > pl-nm.pl-place 21/29 0 ×2 | ближайший sub2/eyebrow: Годавари
+    b-pl-wave > pl-nm.pl-place 24/28 0 ×1 | ближайший sub/wide: Годавари
+  ошибка кода: 1
+    null is not an object (evaluating 'v.addEventListener') ×1 | 
