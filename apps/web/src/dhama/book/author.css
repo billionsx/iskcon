@@ -29,6 +29,7 @@ ul,ol { list-style: none; padding: 0; }
 .journal .notes a { grid-template-columns: 1fr auto; align-items: baseline; }
 .journal time { color: var(--ink-2); }
 .journal .notes time { grid-column: 1 / -1; }
+.journal .notes a > :is(time,strong) { min-inline-size: 0; overflow-wrap: anywhere; }
 .journal .notes span { color: var(--gold); }
 .journal .shelf,.journal .company { display: grid; gap: 18px; }
 .journal .shelf li { background: rgb(29,29,31); padding: 28px; border-radius: var(--radius); }
