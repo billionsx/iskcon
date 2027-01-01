@@ -1,0 +1,7 @@
+личности: 
+ru home .ab-trio 18368.890625
+ru home .ab-banner 31526.859375
+ru home синее и оранжевое: []
+en home .ab-trio 18368.890625
+en home .ab-banner 31357.859375
+en home синее и оранжевое: []
