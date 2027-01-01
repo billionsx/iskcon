@@ -1,0 +1,15 @@
+  окно place-puri: 93…664 из 664
+  окно ed-tlc: 93…664 из 664
+
+══ /ru/ramananda-ray 390 · экранов 75.2 · находок 5 · 9 с
+  обрезано: 1
+    b-rr-form > rr-a ×1 | Расарадж
+  за краем экрана: 1
+    b-rr-form > rr-a ×1 | Расарадж
+  слова на словах: 1
+    b-pl-two > pl-kick ×1 | В двух лилах + Гауранга Лила
+  предлог в конце строки: 1
+    b-rr-form > rr-one ×1 | Расарадж и М / ахабхава
+  снимок мягкий: 1
+    /media/persona/ramananda-raya/hero-640.webp ×1 | pl-hero-pic > IMG 0.74
+  помеха: картинок без снимка 8 (/media/persona/ramananda-raya/godavari-c-1440.webp грузится, /media/persona/ramananda-raya/plate-mad3-p23-640.webp грузится, /media/persona/ramananda-raya/plate-mad3-p31-640.webp грузится, /media/persona/ramananda-raya/puri-temple-c-1440.webp грузится, /media/persona/ramananda-raya/puri-shore-c-1440.webp грузится); с сайта не пришло 0 ()
