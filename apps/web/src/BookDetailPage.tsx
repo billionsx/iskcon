@@ -32,6 +32,7 @@ function PurportBody({ text }: { text: string }) {
 import type { SVGProps, ReactNode, CSSProperties } from "react";
 import type { BookData } from "./books";
 import { resolveVerseRef } from "./bookVerseRef";
+import { readingFetch } from "./library/readerCache";
 // ЗКН-Н092: адрес книги/главы/стиха строит ОДИН модуль (см. bookPath.ts).
 // Ручная сборка пути здесь запрещена гейтом — она и была корнем «стих открывает книгу».
 import { bookPath, chapterPath, versePath, verseSeg as verseSegOf, isHierBook, pathReachesVerse, parseBookPath } from "./bookPath";
@@ -49,7 +50,6 @@ import { getReading, noteOpen, noteProgress, notePosition, noteReadingTime, addR
 import { pushUrl, replaceUrl, canGoBack, rememberNavState } from "./nav";
 import { usePlayer } from "./player/store";
 import { BookMenuSheet } from "./BookMenuSheet";
-import { readingFetch } from "./library/readerCache";
 import { NotesAtSource } from "./NotesAtSource";
 import { requestNote } from "./notes";
 import { addToCart } from "./shop/cart";
