@@ -39,7 +39,7 @@ export function wireMenu(root, hooks) {
 
   /* ── строка страницы ── */
   let big = false, shown = false, quiet = false;
-  const set = () => { const can = big || (shown && !quiet); ln.classList.toggle("on", can); ln.inert = !can; };
+  const set = () => { if (!ln) return; const can = big || (shown && !quiet); ln.classList.toggle("on", can); ln.inert = !can; };
   // В листе Safari видимая область может меняться при неизменном svh.
   const pane = $(".ln-in"), viewport = window.visualViewport;
   const edge = () => {
@@ -66,9 +66,9 @@ export function wireMenu(root, hooks) {
   }
   const spread = (on1, focus) => { if (on1 === big) return; big = on1; ln.classList.toggle("open", on1); card.inert = !on1; strip.inert = on1; opener.setAttribute("aria-expanded", String(on1)); hold(on1);
     if (on1) { pane.scrollTop = 0; fit(); $(".ln-close").focus({ preventScroll: true }); } else if (focus) opener.focus({ preventScroll: true }); set(); };
-  on(opener, "click", () => spread(true)); on($(".ln-close"), "click", () => spread(false, true)); on($(".ln-veil"), "click", () => spread(false));
+  if (opener) { on(opener, "click", () => spread(true)); on($(".ln-close"), "click", () => spread(false, true)); on($(".ln-veil"), "click", () => spread(false)); }
   /* над светлым разделом строка светлеет, над тёмным темнеет: раздел под ней находит наблюдатель пересечений */
-  const under = new Set(), light = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) under.add(e.target); else under.delete(e.target); }); ln.classList.toggle("lit", under.size > 0); }, { root: scroller, rootMargin: "-4% 0px -95% 0px" });
+  const under = new Set(), light = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) under.add(e.target); else under.delete(e.target); }); ln?.classList.toggle("lit", under.size > 0); }, { root: scroller, rootMargin: "-4% 0px -95% 0px" });
   const seen = new WeakSet(), scan = () => (scroller || document).querySelectorAll("[data-light]").forEach((x) => { if (!seen.has(x)) { seen.add(x); light.observe(x); } }); scan();
   const fresh = new MutationObserver(scan); fresh.observe(scroller || document.body, { childList: true, subtree: true }); off.push(() => { light.disconnect(); fresh.disconnect(); });
   const roll = () => { const y = topOf(), want = y > innerHeight * .5; if (y > 60 && cur >= 0 && !full) panel(-1); if (want !== shown) { shown = want; set(); } };

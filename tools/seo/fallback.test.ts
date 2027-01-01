@@ -39,6 +39,9 @@ for (const lang of ["ru", "en"]) {
   assert.equal(response.headers.get("Content-Language"), lang);
   assert.match(response.headers.get("X-Robots-Tag")!, /noindex/);
   assert(body.includes(lang === "ru" ? 'href="/ru"' : 'href="/"'));
+  assert(body.includes('<header class="gn"') && body.includes('<footer class="gf"'));
+  assert(body.includes('src="/seo/menu.js"') && body.includes('href="/seo/menu.css"'));
+  assert(body.includes('<a class="t-body" href="' + (lang === "ru" ? "/ru" : "/") + '">'));
   assert.equal(body.match(/<h1 /g)?.length, 1);
   assert(body.includes('/assets/standard-test.css') && !body.includes("external.css"));
   assert(!body.includes("Священные тексты") && !body.includes("missing-example"));
