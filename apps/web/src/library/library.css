@@ -159,6 +159,18 @@ html.lib-print, html.lib-print body, html.lib-print #root { height: auto; overfl
   .mini-player ~ :is(.lib-toast, .lib-pdf) { bottom: 92px; }
   .lib-main:has(.rd-page) ~ .mini-player ~ :is(.lib-toast, .lib-pdf) { bottom: 148px; }
 }
+/* В25. Ссылка остаётся на месте и до прокрутки, когда заголовок главы ещё в тексте. */
+@media screen {
+  .rd-chapter-source { position: relative; flex: 1; min-width: 0; padding-left: 4px; text-align: left; white-space: nowrap; }
+  .rd-chapter-source > div:first-child:not(:last-child) { font-size: var(--text-subhead); font-weight: 700; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; }
+  .rd-chapter-source > div:last-child { display: flex; gap: 0.25em; font-size: var(--text-caption2); }
+  .rd-chapter-source > div:last-child > span { max-width: 48%; overflow: hidden; text-overflow: ellipsis; flex: none; }
+  .rd-chapter-source a { color: inherit; text-decoration: underline; text-underline-offset: 0.12em; overflow: hidden; text-overflow: ellipsis; }
+  .rd-chapter-source a::after { content: ""; position: absolute; inset-inline: 4px; top: 50%; height: 44px; transform: translateY(-50%); border-radius: 6px; }
+  .rd-chapter-source a:focus-visible { outline: none; }
+  .rd-chapter-source a:focus-visible::after { outline: 2px solid currentColor; outline-offset: -2px; }
+}
+
 @keyframes lib-pop { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
 :root { --side-bg: #f5f5f7; --t-side: 15px; --l-side: 20px; --k-side: -0.24px; --t-read: 19px; --l-read: 31px; }
 :root[data-theme='dark'] { --side-bg: #000; }
