@@ -79,7 +79,9 @@ export function SiteBar({ verseBar, place, work, path, tabs, go }: {
     ...x, ...(work && i === tabs.length ? { label: tx("О книге") } : {}),
     ...(x.href === BASE || x.href.startsWith(BASE + "/") ? { to: x.href } : {}),
   }));
-  const m = { ...menu(place, false), places };
+  // У внутренних вкладок своё имя, даже когда в общем указателе есть только полка.
+  const tab = place.here !== SHELF && tabs.find(({ href }) => href.endsWith("/" + place.here));
+  const m = { ...menu(place, false), places, ...(tab && !place.name ? { name: tab.label } : {}) };
   // Пока грузятся главы, оставляем на месте кнопки, диалог и ссылки самой полки.
   const fixed = work ? tabs.length + 1 : places.length;
   const html = globalBar(m) + localBar({ ...m, places: places.slice(0, fixed) });
