@@ -50,7 +50,7 @@ export function authorPage(l: Lang, css: string, js: string) {
     const ref = x.to ? "" : refs[x.id];
     const when = x.label ? txt(x.label) : x.to ? `${x.id}–${x.to}` : String(x.id);
     // Без источника на странице год стоит словом, не ссылкой.
-    const head = ref ? `<a class="t-title2" href="${ref}">${when}<span aria-hidden="true"> ›</span></a>` : `<strong class="t-title2">${when}</strong>`;
+    const head = ref ? `<a class="t-sub" href="${ref}">${when}<span aria-hidden="true"> ›</span></a>` : `<strong class="t-sub">${when}</strong>`;
     return `<li id="y${x.id}${x.to ? "-" + x.to : ""}">${head}<div>${[x.text, ...(x.also ?? [])].map(e => `<p>${words(e)}</p>`).join("")}</div></li>`;
   }).join("");
   const notes = l === "ru" ? articles.map(x => {
