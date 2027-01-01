@@ -1,6 +1,6 @@
 /**
  * Ученики Шрилы Прабхупады: одна страница на всех языках сайта. Слово владельца 30.12.2026: «Сделай страницу учеников».
- * Все данные в одном файле disciples.json: место, имя на двух языках, дата первого посвящения той точности, какая известна (год, месяц, день), второе
+ * Список в disciples.json, проверенные дополнения с источниками в profiles.ts: место, имя на двух языках, дата первого посвящения той точности, какая известна (год, месяц, день), второе
  * посвящение и санньяса. Обновился список — меняется только он. Мирских имён и всего личного в нём нет и быть не может: проверка ниже.
  * Хинди и бенгали: имя переводится письмом из латиницы само (../translit.ts); имя без диакритики сначала дополняет marks.json.
  * Слова Шрилы Прабхупады — words.json, надписи — ui.json, разметка списка — view.ts (та же в браузере), поведение — client.js.
@@ -16,6 +16,7 @@ import { hotIn, typeset } from "../type";
 import { LANGS, at as siteAt, cited, langsOf, type Lang } from "../langs";
 import { native } from "../translit";
 import marks from "./marks.json";
+import { profilesFor } from "./profiles";
 import { makeView } from "./view";
 
 type Words = Record<Lang, string>;
@@ -51,7 +52,7 @@ const pack = (d: Data, l: Lang, u: (k: string) => string) => {
   const ru = l === "ru", k = ru ? 1 : 0, name = (en: string, r: string) => (ru ? r : l === "en" ? en : own(en, l)), END: Record<string, number> = { "": 0, m: 1, f: 2, d: 3 };
   const p = d.people.map(([en, rus, end, date, place, x]) => { const y: More = { ...x }; delete y.b; if (x.s3) y.s3 = [x.s3[0], x.s3[1], name(x.s3[2], x.s3[3]), x.s3[3 - k]]; return [name(en, rus), END[end], date, place, y, [ru ? en : l === "en" ? rus : en, x.b].filter(Boolean).join(" ")]; });
   const w = Object.fromEntries(["undated", "noMonth", "noPlace", "unsure", "found", "none", "more", "first", "second", "sannyasa", "place", "dayKnown", "monthKnown", "yearKnown", "letter", "before", "noDate", "next"].map((x) => [x, u(x)]));
-  return { l, w, at: d.places.map((x) => x[COL[l]]), at2: d.places.map((x) => x[ru || l !== "en" ? 0 : 1]), p };
+  return { l, w, profiles: profilesFor(d.people, l), at: d.places.map((x) => x[COL[l]]), at2: d.places.map((x) => x[ru || l !== "en" ? 0 : 1]), p };
 };
 
 const quote = (w: Word, l: Lang) => {

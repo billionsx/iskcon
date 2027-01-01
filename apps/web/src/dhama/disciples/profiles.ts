@@ -1,0 +1,81 @@
+import { profiles1968 } from "./profiles-1968";
+import { profiles1967 } from "./profiles-1967";
+import type { Lang } from "../langs";
+
+export const words = (en: string, ru: string, hi: string, bn: string) => ({ en, ru, hi, bn });
+const labels = {
+  birth: words("Appearance", "Явление", "आविर्भाव", "আবির্ভাব"),
+  departure: words("Departure", "Уход", "तिरोभाव", "তিরোভাব"),
+  service: words("Service", "Служение", "सेवा", "সেবা"),
+  book: words("Book", "Книга", "पुस्तक", "গ্রন্থ"),
+};
+export type Source = { title: ReturnType<typeof words>; url: string };
+export const news = (slug: string): Source => ({ title: words("ISKCON News", "ISKCON News", "इस्कॉन न्यूज़", "ইসকন নিউজ"), url: "https://iskconnews.org/" + slug + "/" });
+export const chapter = (n: number): Source => ({
+  title: words("Śrīla Prabhupāda-līlāmṛta, chapter " + n, "Шрила Прабхупада-лиламрита, глава " + n, "श्रील प्रभुपाद-लीलामृत, अध्याय " + n, "শ্রীল প্রভুপাদ-লীলামৃত, অধ্যায় " + n),
+  url: "https://vedabase.io/en/library/spl/1/" + n + "/",
+});
+const mukunda = news("bn/mukunda-goswamis-miracle-on-second-avenue-set-for-june-release");
+const brahmananda = news("prabhupadas-son-brahmananda-das-passes-away");
+const editors = words("Śrīla Prabhupāda chose him as one of the two editors of Back to Godhead in New York.", "В Нью-Йорке Шрила Прабхупада назначил его одним из двух редакторов журнала «Обратно к Богу».", "न्यूयॉर्क में श्रील प्रभुपाद ने उन्हें बैक टु गॉडहेड पत्रिका के दो सम्पादकों में से एक चुना।", "নিউ ইয়র্কে শ্রীল প্রভুপাদ তাঁকে ব্যাক টু গডহেড পত্রিকার দুই সম্পাদকের একজন হিসেবে মনোনীত করেন।");
+type Fact = [keyof typeof labels, Source, ReturnType<typeof words>, date?: string];
+export type Profile = [name: string, initiation: string, facts: Fact[]];
+// Только опубликованное служение. Разные ученики могут носить одно имя.
+const profiles: Profile[] = [
+  ["Hayagrīva", "1966-09-09", [["service", chapter(21), editors]]],
+  ["Jagannātha", "1966-09-09", [["service", chapter(21), words(
+    "He drew Rādhā and Kṛṣṇa in pen and ink for the cover of Back to Godhead.",
+    "Для обложки журнала «Обратно к Богу» он нарисовал Радху и Кришну пером и тушью.",
+    "बैक टु गॉडहेड पत्रिका के आवरण के लिए उन्होंने कलम और स्याही से राधा-कृष्ण का चित्र बनाया।",
+    "ব্যাক টু গডহেড পত্রিকার প্রচ্ছদের জন্য তিনি কলম আর কালি দিয়ে রাধা-কৃষ্ণের ছবি এঁকেছিলেন।")]]],
+  ["Jānakī", "1966-09-09", [["service", mukunda, words(
+    "In 1967 she helped open the temple in San Francisco’s Haight-Ashbury district.",
+    "В 1967 году она помогла открыть храм в районе Хейт-Эшбери в Сан-Франциско.",
+    "1967 में उन्होंने सैन फ़्रांसिस्को के हेट-ऐशबरी इलाके में मन्दिर खोलने में सहयोग दिया।",
+    "১৯৬৭ সালে তিনি সান ফ্রান্সিসকোর হেইট-অ্যাশবেরি এলাকায় মন্দির খুলতে সাহায্য করেন।")]]],
+  ["Janārdana", "1966-09-09", [["service", {
+    title: words("Śrīla Prabhupāda’s letter to Janārdana", "Письмо Шрилы Прабхупады Джанардане", "जनार्दन को श्रील प्रभुपाद का पत्र", "জনার্দনকে শ্রীল প্রভুপাদের চিঠি"),
+    url: "https://vedabase.io/en/library/letters/letter-to-janardana-6/",
+  }, words("He organized the Montreal centre under Śrīla Prabhupāda’s guidance.", "Под руководством Шрилы Прабхупады он занимался организацией центра в Монреале.", "श्रील प्रभुपाद के मार्गदर्शन में उन्होंने मॉन्ट्रियल केन्द्र की व्यवस्था सँभाली।", "শ্রীল প্রভুপাদের নির্দেশে তিনি মন্ট্রিয়ল কেন্দ্র গড়ে তোলার কাজ করেন।")]]],
+  ["Mukunda", "1966-09-09", [
+    ["service", mukunda, words("He helped open the San Francisco temple and establish a centre in London.", "Он помог открыть храм в Сан-Франциско и основать центр в Лондоне.", "उन्होंने सैन फ़्रांसिस्को में मन्दिर और लन्दन में केन्द्र खोलने में सहयोग दिया।", "তিনি সান ফ্রান্সিসকোতে মন্দির ও লন্ডনে কেন্দ্র খুলতে সাহায্য করেন।")],
+    ["book", mukunda, words("Miracle on Second Avenue", "Miracle on Second Avenue", "Miracle on Second Avenue", "Miracle on Second Avenue")],
+  ]],
+  ["Rāyarāma", "1966-09-09", [["service", chapter(21), editors]]],
+  ["Acyutānanda", "1966-09-23", [["service", chapter(23), words(
+    "He took charge of the kitchen at the New York temple.", "Он отвечал за кухню нью-йоркского храма.", "उन्होंने न्यूयॉर्क मन्दिर की रसोई का दायित्व सँभाला।", "নিউ ইয়র্ক মন্দিরের রান্নাঘরের দায়িত্ব তিনি নিয়েছিলেন।")]]],
+  ["Brahmānanda", "1966-09-23", [
+    ["birth", brahmananda, words("Upper Manhattan, New York", "Верхний Манхэттен, Нью-Йорк", "अपर मैनहैटन, न्यूयॉर्क", "আপার ম্যানহাটন, নিউ ইয়র্ক"), "1943-07-14"],
+    ["departure", brahmananda, words("Vṛndāvana, India", "Вриндаван, Индия", "वृन्दावन, भारत", "বৃন্দাবন, ভারত"), "2015-06-07"],
+    ["service", brahmananda, words("The first president of the New York temple, he helped publish Bhagavad-gītā As It Is in 1968.", "Первый президент нью-йоркского храма. В 1968 году помог издать «Бхагавад-гиту как она есть».", "वे न्यूयॉर्क मन्दिर के पहले अध्यक्ष थे। 1968 में उन्होंने भगवद्गीता यथारूप के प्रकाशन में सहयोग दिया।", "তিনি নিউ ইয়র্ক মন্দিরের প্রথম অধ্যক্ষ ছিলেন। ১৯৬৮ সালে তিনি ভগবদ্গীতা যথাযথ প্রকাশে সাহায্য করেন।")],
+  ]],
+  ["Satsvarūpa", "1966-09-23", [
+    ["service", chapter(23), words("He served as secretary of the New York temple.", "Он служил секретарём нью-йоркского храма.", "उन्होंने न्यूयॉर्क मन्दिर के सचिव के रूप में सेवा की।", "তিনি নিউ ইয়র্ক মন্দিরের সম্পাদক হিসেবে সেবা করেন।")],
+    ["book", news("bn/abhay-charan-tv-series-premieres-in-suriname-in-february-2025"), words("Śrīla Prabhupāda-līlāmṛta", "Шрила Прабхупада-лиламрита", "श्रील प्रभुपाद-लीलामृत", "শ্রীল প্রভুপাদ-লীলামৃত")],
+  ]],
+  ["Gargamuni", "1966-10-23", [["service", chapter(21), words(
+    "He found a printing press in Queens for Back to Godhead and helped assemble the magazine.", "Он нашёл в Куинсе печатную машину для журнала «Обратно к Богу» и участвовал в сборке номеров.", "उन्होंने बैक टु गॉडहेड के लिए क्वीन्स में छपाई की मशीन ढूँढ़ी और पत्रिका की प्रतियाँ तैयार करने में हाथ बँटाया।", "তিনি ব্যাক টু গডহেডের জন্য কুইন্সে ছাপার যন্ত্র খুঁজে পান এবং পত্রিকার কপি তৈরিতে সাহায্য করেন।")]]],
+  ["Rūpānuga", "1966-10", [["service", chapter(29), words(
+    "He taught a course in Kṛṣṇa yoga for credit at the State University of New York at Buffalo.", "В Университете штата Нью-Йорк в Буффало он вёл зачётный курс кришна-йоги.", "उन्होंने बफ़ेलो में न्यूयॉर्क राज्य विश्वविद्यालय में कृष्ण योग का पाठ्यक्रम पढ़ाया, जिसके लिए विद्यार्थियों को क्रेडिट मिलते थे।", "তিনি বাফেলোর স্টেট ইউনিভার্সিটি অব নিউ ইয়র্কে কৃষ্ণযোগের একটি কোর্স পড়াতেন। ওই কোর্সে শিক্ষার্থীরা ক্রেডিট পেতেন।")]]],
+  ["Yadurāṇī", "1966-10", [["service", {
+    title: words("Conversation with Yadurāṇī", "Беседа с Ядурани", "यदुराणी से वार्तालाप", "যদুরাণীর সঙ্গে কথোপকথন"),
+    url: "https://vedabase.io/en/library/transcripts/720704r2ny/",
+  }, words("She consulted Śrīla Prabhupāda about how to depict Brahmā and Śiva in paintings.", "Она обсуждала со Шрилой Прабхупадой, как изображать на картинах Брахму и Шиву.", "उन्होंने श्रील प्रभुपाद से पूछा कि चित्रों में ब्रह्मा और शिव को कैसे दर्शाएँ।", "তিনি শ্রীল প্রভুপাদের কাছে জানতে চান, ছবিতে ব্রহ্মা ও শিবকে কীভাবে আঁকা উচিত।")]]],
+];
+
+export function profilesFor(people: [string, string, string, string, ...unknown[]][], lang: Lang) {
+  const cards: Record<number, { label: string; value: string; date?: string; source: string; url: string }[]> = {};
+  for (const [name, date, facts] of [...profiles, ...profiles1967(), ...profiles1968()]) {
+    const matches = people.flatMap(([en, , , initiation], i) => en === name && initiation === date ? [i] : []);
+    const index = matches[0];
+    if (matches.length !== 1 || cards[index]) throw new Error(`disciples: проверьте имя и посвящение: ${name}, ${date}`);
+    cards[index] = facts.map(([kind, ref, text, day]) => {
+      if (!text[lang]?.trim() || !ref.title[lang]?.trim() || !/^https:\/\/(vedabase\.io|iskconnews\.org|www\.jayapatakaswami\.com)\//.test(ref.url))
+        throw new Error(`disciples: нет текста или источника: ${name}, ${lang}, ${kind}`);
+      if (day && new Date(day).toISOString().slice(0, 10) !== day) throw new Error(`disciples: неверная дата: ${name}, ${day}`);
+      return { label: labels[kind][lang], value: text[lang], date: day, source: ref.title[lang], url: ref.url };
+    });
+  }
+  return cards;
+}
+
