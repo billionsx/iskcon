@@ -7,6 +7,7 @@
 import acharya from "./acharya/catalog.json";
 import { libBase, libSides, placeAt, siteName, type LibBook, type Place, type Side } from "./server";
 import type { Hint } from "../seo/policy";
+import { pendingPart } from "../seo/library-availability";
 
 type Lang = Place["lang"];
 type Store = { get(key: string): Promise<{ json<T>(): Promise<T> } | null> };
@@ -38,6 +39,13 @@ const cid = (c: Row) => c.id.split(".").slice(1).join(".");
 /** Адрес главы внутри книги: плоская книга — номер, книга с частями — часть и глава. Так же строит адрес экран (../bookPath.ts). */
 const tailOf = (toc: Toc, c: Row) => (toc.divisions ? cid(c).split(".").slice(0, 2).join("/") : String(c.number));
 const rows = (toc: Toc): Row[] => toc.chapters ?? (toc.divisions ?? []).flatMap((d) => d.chapters);
+/** Даже при лишних разделах в toc публикуем только части, разрешённые ready. */
+function readyToc(toc: Toc, book: LibBook, edition: unknown): Toc {
+  const open = (r: Row) => !pendingPart(book.id, cid(r).split(".")[0], edition);
+  if (toc.chapters) return { ...toc, chapters: toc.chapters.filter(open) };
+  if (toc.divisions) return { ...toc, divisions: toc.divisions.filter(d => !pendingPart(book.id, d.slug, edition)).map(d => ({ ...d, chapters: d.chapters.filter(open) })) };
+  return toc;
+}
 /** Номер стиха в адресе: хвост его ссылки, «2.16-17» → «16-17». */
 const seg = (ref: string) => { const r = ref.replace(/[\u2010-\u2015\u2212]/g, "-").trim(), dot = r.lastIndexOf("."); return dot >= 0 ? r.slice(dot + 1) : r.replace(/^[^\d]+/, "") || r.slice(r.lastIndexOf(" ") + 1); };
 
@@ -95,8 +103,9 @@ export async function fillLibrary(path: string, origin: string, store: Store): P
     const start = sample && toc ? await opening(store, side, sample, l, toc, `${root}/${sample.slug}`).catch(() => "") : "";
     return { title: heading, description: says, hint: { way: top }, files: [], html: `<h1>${esc(name)}</h1><ul>${list.map((b) => `<li>${link(`${root}/${b.slug}`, b.title[l])}${b.year ? `, ${esc(b.year[l])}` : ""}<br>${esc(b.about[l])}${b === sample ? start : ""}</li>`).join("")}</ul>${libSides.filter((s) => s !== side).map((s) => `<p>${link(libBase(s, l), s.name[l])}</p>`).join("")}` };
   }
-  const own = side.ready[l][book.id]; if (!own) return { none: true };
-  const toc = await file<Toc>(store, side, book, l, "toc"); if (!toc) return tail.length ? { none: true } : null;
+  const own = side.ready[l][book.id]; if (!own || pendingPart(book.id, tail[0], own)) return { none: true };
+  const rawToc = await file<Toc>(store, side, book, l, "toc"); if (!rawToc) return tail.length ? { none: true } : null;
+  const toc = readyToc(rawToc, book, own);
   const home = `${root}/${book.slug}`, who = authorOf(book, l), title = book.title[l], list = rows(toc), folder = `/media/library/app/${book.id}/${own.in ?? l}/${own.rev}/`, files = [`${folder}toc.json`];
   const ldBook = { "@type": "Book", "@id": `${abs(home)}#book`, name: title, author: { "@type": "Person", name: who }, inLanguage: own.in ?? l, url: abs(home), image: `${origin}/media/library/covers/${l}/${book.id}.jpg`, description: book.about[l], ...(/^\d{4}$/.test(book.year?.[l] ?? "") ? { datePublished: book.year![l] } : {}) };
   const way: [string, string][] = [...top, [title, `${side.root}/${book.slug}`]];
@@ -113,7 +122,7 @@ export async function fillLibrary(path: string, origin: string, store: Store): P
   const ch = await file<Chapter>(store, side, book, l, `l/${cid(c)}`); if (!ch) return { none: true };
   const here = `${home}/${want}`, head = bare(ch.title || c.title_ru), kick = ch.kick && !head.includes(ch.kick) ? ch.kick : "", same = `${side.root}/${book.slug}/${want}`;
   /* то же место на другом языке: глава с тем же номером, у стиха ещё и тот же номер стиха */
-  const twins = async (v?: string) => { const out: Record<string, string> = {}; for (const x of LANGS) { if (x === l) { out[x] = `${here}${v ? "/" + v : ""}`; continue; } if (!side.ready[x][book.id] || side.ready[x][book.id].in) continue; const t = await file<Toc>(store, side, book, x, "toc"), r = t && rows(t).find((y) => tailOf(t, y) === want); if (!r) continue; if (v) { const o = await file<Chapter>(store, side, book, x, `l/${cid(r)}`); if (!o?.verses?.some((y) => seg(y.ref) === v)) continue; } out[x] = `${libBase(side, x)}/${book.slug}/${want}${v ? "/" + v : ""}`; } return out; };
+  const twins = async (v?: string) => { const out: Record<string, string> = {}; for (const x of LANGS) { if (x === l) { out[x] = `${here}${v ? "/" + v : ""}`; continue; } if (!side.ready[x][book.id] || side.ready[x][book.id].in) continue; const t = await file<Toc>(store, side, book, x, "toc"), r = t && rows(readyToc(t, book, side.ready[x][book.id])).find((y) => tailOf(t, y) === want); if (!r) continue; if (v) { const o = await file<Chapter>(store, side, book, x, `l/${cid(r)}`); if (!o?.verses?.some((y) => seg(y.ref) === v)) continue; } out[x] = `${libBase(side, x)}/${book.slug}/${want}${v ? "/" + v : ""}`; } return out; };
   const nav = (a?: [string, string], b?: [string, string]) => `<nav>${a ? `<p>${UI.prev[l]}: ${link(...a)}</p>` : ""}${b ? `<p>${UI.next[l]}: ${link(...b)}</p>` : ""}<p>${link(home, title)}</p></nav>`, by = (x?: Row): [string, string] | undefined => x && [`${home}/${tailOf(toc, x)}`, bare(x.title_ru)];
   const ldCh = { "@type": "Chapter", "@id": `${abs(here)}#chapter`, name: head, ...(/^\d+$/.test(c.number) ? { position: +c.number } : {}), url: abs(here), inLanguage: own.in ?? l, isPartOf: { "@type": "Book", "@id": ldBook["@id"], name: title, url: ldBook.url, author: ldBook.author } };
   // Ссылка из оглавления различает части и главы даже при одинаковых переводах.
@@ -166,8 +175,8 @@ export async function textMap(id: string, store: Store): Promise<Partial<Record<
   const [side, book] = hit, all = new Map<string, Partial<Record<Lang, string>>>();
   for (const l of LANGS) {
     const r = side.ready[l][book.id]; if (!r || r.in) continue;
-    const toc = await file<Toc>(store, side, book, l, "toc"); if (!toc) continue;
-    const list = rows(toc), put = (t: string) => all.set(t, { ...all.get(t), [l]: `${libBase(side, l)}/${book.slug}/${t}` });
+    const rawToc = await file<Toc>(store, side, book, l, "toc"); if (!rawToc) continue;
+    const toc = readyToc(rawToc, book, r), list = rows(toc), put = (t: string) => all.set(t, { ...all.get(t), [l]: `${libBase(side, l)}/${book.slug}/${t}` });
     for (let i = 0; i < list.length; i += 10) for (const [c, ch] of await Promise.all(list.slice(i, i + 10).map(async (c): Promise<[Row, Chapter | null]> => [c, c.prose ? null : await file<Chapter>(store, side, book, l, `l/${cid(c)}`)]))) { put(tailOf(toc, c)); ch?.verses?.forEach((v) => put(`${tailOf(toc, c)}/${seg(v.ref)}`)); }
   }
   return [...all.values()];
