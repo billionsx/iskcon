@@ -56,7 +56,7 @@ for (const [from, html] of pages) {
     if (tongueOf(to) !== mine) { if (!elsewhere(mine, to)) bad.push(`${from}: ссылка меняет язык: ${href}`); continue; }
     out.add(to);
   }
-  const k = kind.get(from); if (k !== "чтение") for (const [cls, name] of [["gn", "верхнего меню"], ["ln", "строки страницы"], ...(k === "лист полки" ? [] : [["gf", "подвала"]]), ...(k === "главная" || k === "экран полки" || k === "лист полки" ? [] : [["nx", "перехода к следующей"]])]) if (!new RegExp(`class="${cls}[ "]`).test(html)) bad.push(`${from}: нет ${name}`);
+  const k = kind.get(from); if (k !== "чтение") for (const [cls, name] of [["gn", "верхнего меню"], ["ln", "строки страницы"], ...(k === "лист полки" ? [] : [["gf", "подвала"]])]) if (!new RegExp(`class="${cls}[ "]`).test(html)) bad.push(`${from}: нет ${name}`);
 }
 /* ── с любой страницы на любую не больше двух нажатий ── */
 const far = { 1: 0, 2: 0 }; let worst = 0;

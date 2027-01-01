@@ -146,6 +146,8 @@ const nextOf = (slug: string) => (l: Lang): Link | undefined => {
  * этого раздела, рядом следующий раздел и другие страницы. Раздел из одной страницы сразу показывает следующие. Первая ссылка — та же, что у «Далее».
  */
 export function nextBar(m: Menu): string {
+  /* слово владельца 01.01.2027: «зачем этот блок Дальше, если внизу есть подвал?» Перечень страниц живёт только в подвале, блок «Дальше» не ставится ни на одной странице. */
+  if (m) return "";
   const { l } = m, own = sectionOf(m.here); if (!own || !SITE_ORDER.some((x) => x.slug === m.here)) return ""; const S = SHOWN(l);
   const whole = (s: Section) => [{ slug: s.slug, name: s.title, spa: s.spa }, ...pagesIn(l, s.id)].filter(has(l)), k = Math.max(0, S.indexOf(own)), i = whole(own).findIndex((x) => x.slug === m.here), ahead = [...whole(own).slice(i + 1), ...whole(own).slice(0, i)];
   const ways = [...(i + 1 < whole(own).length ? [[own, ahead] as const] : []), ...[1, 2].map((d) => S[(k + d) % S.length]).map((s) => [s, whole(s)] as const)].slice(0, 2);
