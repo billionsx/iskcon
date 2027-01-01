@@ -11,7 +11,7 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Lang, Words } from "../heads";
-import { by, date, esc, cover, filled, whole, picture, PLAY, set, verse, w, widthsOf, type Block, type Ctx } from "../kit";
+import { by, date, esc, cover, filled, whole, picture, PLAY, set, verse, w, type Block, type Ctx } from "../kit";
 import { sitePage } from "../../pages";
 import { typeset } from "../../type";
 import { at, cited, closed, indic, langsOf, MONTHS, near, opening } from "../../langs";
@@ -21,8 +21,6 @@ const own = <T,>(o: Record<string, unknown> | undefined, k: string) => o?.[k] as
 /** Книга из каталога библиотеки сайта: открытая (id, slug, group) или та, что ждёт текста (life: вышла при Шриле Прабхупаде или после). */
 interface Tome { id?: string; slug?: string; group?: string; life?: boolean; title: Record<"en" | "ru", string>; year?: string | Record<"en" | "ru", string> }
 const TOMES = [...catalog.books, ...catalog.waiting] as unknown as Tome[], READY = ready as unknown as Record<"en" | "ru", Record<string, unknown>>;
-const lines = (c: Ctx, t?: Words) => (t ? t[c.lang].split("\n").map((x) => `<span>${set(x, c.lang)}</span>`).join(" ") : "");
-const biggest = (c: Ctx, id: string) => `${c.base}/${id}-${widthsOf(c.p.media[id]).pop()}.webp`;
 /** Дорога на другую страницу сайта. Пока страницы нет в общем списке, ссылка не ставится. */
 const go = (c: Ctx, slug: string, t?: Words, hash = "") => (t && (slug === "prabhupada-books" || sitePage(slug)) ? `<p class="sp-go"><a class="pill quiet" href="${near(c.lang, "/" + slug + hash)}">${w(c, t)}</a></p>` : "");
 
@@ -62,11 +60,6 @@ const count = (ds: Day[]) => ds.reduce((n, x) => n + (x.e?.length ?? 0) + (x.r?.
 const FROM = 1896, TO = 1977;
 
 export const blocks: Record<string, Block> = {
-  /** Он стоит во весь рост: на телефоне имя, снимок, полный титул и подпись друг под другом, на iPad и Маке снимок справа, слова слева. */
-  "sp-hero": (c, s) => {
-    const m = c.p.media[s.pics![0]];
-    return `<h1>${lines(c, s.title)}</h1><figure class="sp-stand">${picture(c, s.media!, "(max-width: 734px) 88vw, 46vw", { eager: true })}</figure><div class="sp-full"><p>${w(c, s.text)}</p><i role="img" aria-label="${esc(m.alt![c.lang])}" style="aspect-ratio:${m.w}/${m.h};--ink-of:url(${biggest(c, s.pics![0])})"></i></div>`;
-  },
   /** Скамейка: его слова загораются одно предложение за другим. */
   "sp-bench": (c, s) => {
     const q = c.p.sources[s.cite!], t = q.text[c.lang].split(/(?<=[.।]) /);

@@ -1,7 +1,7 @@
 [
  {
   "id": "hero",
-  "block": "sp-hero",
+  "block": "pl-hero",
   "media": "danda",
   "pics": [
    "signature"

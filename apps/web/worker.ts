@@ -42,10 +42,10 @@ import { chronoAt } from "./src/dhama/chrono/address";
 import { libraryAt, libraryKey, libraryPdf, shelfAt } from "./src/library/server";
 import { HINT, isOpen as inSearch, pack, robots } from "./src/seo/policy";
 import { ldTag } from "./src/seo/dress";
-import { fillLibrary, lead } from "./src/library/seo";
+import { fillLibrary } from "./src/library/seo";
 import { pre, first, firstAt, shareOf, early, wordsAt } from "./src/seo/pre";
 import { sitemapAt } from "./src/seo/sitemap";
-import { fill as fillWork, firstWords, textHtml, worksAt, type Text as WorkText } from "./src/library/acharya/works";
+import { fill as fillWork, workDescription, textHtml, worksAt, type Text as WorkText } from "./src/library/acharya/works";
 
 interface Env {
   ASSETS: { fetch: (req: Request) => Promise<Response> };
@@ -3937,7 +3937,8 @@ export default {
     if (work?.page) {
       const got = await env.ASSETS.fetch(new Request(`${url.origin}/works-shell/${work.page.lang}`));
       const own = work.page.text ? await env.ASSETS.fetch(new Request(`${url.origin}/works-shell/t/${work.page.id}.json`)) : null;
-      const text2 = own?.ok ? await own.json() as WorkText : null, first = text2 && firstWords(text2, work.page.lang), about = work.page.description, wp = first ? { ...work.page, description: `${about}${/[.!?…»]$/.test(about) ? "" : "."} ${lead(first, Math.max(70, 165 - about.length))}` } : work.page;
+      const text2 = own?.ok ? await own.json() as WorkText : null;
+      const wp = { ...work.page, description: workDescription(work.page, text2) };
       if (got.ok) return new Response(fillWork(await got.text(), wp, url.origin, text2 ? textHtml(text2, wp.lang) : ""), { headers: { "Content-Type": "text/html; charset=utf-8", "Content-Language": work.page.lang, "X-Robots-Tag": NOINDEX, "Cache-Control": "no-store", "Strict-Transport-Security": "max-age=31536000", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "SAMEORIGIN", "Referrer-Policy": "strict-origin-when-cross-origin" } });
     }
 

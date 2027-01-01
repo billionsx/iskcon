@@ -11,16 +11,7 @@
 [class*="b-jd-"] blockquote { margin: 0; }
 .jd-gap { margin-top: var(--sp-8); }
 
-/* ── первый экран: снимок выходит из темноты ── */
-.jd-face { max-width: 620px; margin-inline: auto !important; }
-.jd-face img { -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 76%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(transparent, #000 10%, #000 76%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-composite: intersect; }
-.jd-name { position: relative; padding: 0 var(--side) var(--sp-10); margin-top: -8vw; }
-@media (min-width: 735px) and (max-width: 1068px) { .jd-face { max-width: 520px; } .jd-name { text-align: center; margin-top: calc(-1 * (var(--sp-20) + var(--sp-2))); padding-bottom: var(--sp-20); } .b-jd-hero .intro { margin-inline: auto; } }
-@media (min-width: 1069px) {
-  .b-jd-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; min-height: calc(100svh - var(--bar) - 60px); padding: 0 var(--side) 0 0; }
-  .jd-face { width: 100%; justify-self: center; } .jd-face img { max-height: calc(100svh - 120px); object-fit: cover; }
-  .jd-name { margin: 0; padding: 0 0 0 var(--sp-6); } .b-jd-hero .intro { margin-left: 0; text-align: left; }
-}
+/* первый экран: общий блок pl-hero (../landing.css) */
 
 /* ── старый отпечаток ── */
 .jd-album { padding: var(--pad) var(--side); display: grid; gap: var(--sp-10); }

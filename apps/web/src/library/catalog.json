@@ -420,6 +420,10 @@
     "en": "Bhakti: The Art of Eternal Love",
     "ru": "Bhakti: The Art of Eternal Love"
    },
+   "year": {
+    "en": "2004",
+    "ru": "2004"
+   },
    "about": {
     "en": "Drawn from The Nectar of Devotion.",
     "ru": "Составлена по «Нектару преданности»."
@@ -479,6 +483,7 @@
     "en": "The Kṛṣṇa Consciousness Handbook",
     "ru": "The Kṛṣṇa Consciousness Handbook"
    },
+   "year": "1970",
    "life": true
   },
   {
@@ -631,6 +636,7 @@
     "en": "Consciousness: The Missing Link",
     "ru": "Сознание: недостающее звено"
    },
+   "year": "1980",
    "life": false
   },
   {
@@ -645,6 +651,7 @@
     "en": "Śrī Nāmāmṛta",
     "ru": "Шри Намамрита: нектар святого имени"
    },
+   "year": "1982",
    "life": false
   },
   {

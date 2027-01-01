@@ -78,11 +78,22 @@ export async function fillLibrary(path: string, origin: string, store: Store): P
   const name = side.name[l], has = LANGS.filter((x) => book && side.ready[x][book.id]);
   if (!book) {
     const list = side.books.filter((b) => side.ready[l][b.id]), all = list.map((b) => b.title[l].replace(/^«|»$/g, ""));
-    const says = lead(`${name}: ${all.join("; ")}`, 175).replace(/; [^;]*…$/, "…");
+    // Полные имена остаются в H1 и описании. В title полки — оба имени без повторения названия сайта.
+    const heading = side.root === "/acharya-books"
+      ? { ru: "Книги Шрилы Бхактивиноды и Шрилы Бхактисиддханты", en: "Books by Śrīla Bhaktivinoda and Śrīla Bhaktisiddhānta" }[l]
+      : `${name}. ${site}`;
+    // Берём только целые названия доступных книг, оставляя место для многоточия.
+    const intro = side === first && l === "en" ? "Read books by Śrīla Prabhupāda online" : name;
+    let says = intro + ": ";
+    for (const [i, item] of all.entries()) {
+      const next = says + (i ? "; " : "") + item;
+      if (next.length > 159) { says += "…"; break; }
+      says = next;
+    }
     const sample = list.find((b) => b.id === "bg" && !side.ready[l][b.id].in);
     const toc = sample && await file<Toc>(store, side, sample, l, "toc").catch(() => null);
     const start = sample && toc ? await opening(store, side, sample, l, toc, `${root}/${sample.slug}`).catch(() => "") : "";
-    return { title: `${name}. ${site}`, description: says, hint: { way: top }, files: [], html: `<h1>${esc(name)}</h1><ul>${list.map((b) => `<li>${link(`${root}/${b.slug}`, b.title[l])}${b.year ? `, ${esc(b.year[l])}` : ""}<br>${esc(b.about[l])}${b === sample ? start : ""}</li>`).join("")}</ul>${libSides.filter((s) => s !== side).map((s) => `<p>${link(libBase(s, l), s.name[l])}</p>`).join("")}` };
+    return { title: heading, description: says, hint: { way: top }, files: [], html: `<h1>${esc(name)}</h1><ul>${list.map((b) => `<li>${link(`${root}/${b.slug}`, b.title[l])}${b.year ? `, ${esc(b.year[l])}` : ""}<br>${esc(b.about[l])}${b === sample ? start : ""}</li>`).join("")}</ul>${libSides.filter((s) => s !== side).map((s) => `<p>${link(libBase(s, l), s.name[l])}</p>`).join("")}` };
   }
   const own = side.ready[l][book.id]; if (!own) return { none: true };
   const toc = await file<Toc>(store, side, book, l, "toc"); if (!toc) return tail.length ? { none: true } : null;
