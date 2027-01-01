@@ -3,10 +3,14 @@
 python3 scripts/gcal/check_mahadvadasi.py /path/to/ics [--history]
 Use the original file names from https://www.vaisnavacalendar.info/calendar-file-downloads/ics-ical-calendar-files-2026
 and the corresponding 2027 index. No downloads or writes to city files.
---history additionally prints every changed day, NOT an independent validation.
+--history compares changed dates with available historical VCRS exports from
+https://www.vaisnavacalendar.info/ICS/{year}/{city}-a{year}-ICS.ics
+Keep original, URL-decoded file names. City is inferred from the file name;
+date-only events do not certify a time zone or the original GCAL calculation.
 """
 
 import argparse
+from collections import Counter, defaultdict
 import json
 import re
 import shutil
@@ -31,17 +35,26 @@ CITIES = {
 FAST = re.compile(r"^Fasting for .+ Ekadasi\b", re.I)
 
 
-def reference(folder, city, year):
-    path = folder / f"{city}-a{year}-ICS.ics"
-    raw = path.read_text(encoding="utf-8-sig").replace("\n ", "").replace("\n\t", "")
-    if not raw.startswith("BEGIN:VCALENDAR\n") or not raw.rstrip().endswith("END:VCALENDAR"):
+def calendar_events(path):
+    raw = re.sub(r"\n[ \t]", "", path.read_text(encoding="utf-8-sig"))
+    if (not raw.startswith("BEGIN:VCALENDAR\n") or not raw.rstrip().endswith("END:VCALENDAR")
+            or raw.count("BEGIN:VEVENT") != raw.count("END:VEVENT")):
         raise ValueError(f"{path}: not a complete calendar")
-    days = []
+    events = defaultdict(list)
     for block in raw.split("BEGIN:VEVENT\n")[1:]:
         fields = dict(line.partition(":")[::2] for line in block.split("END:VEVENT")[0].splitlines())
-        if FAST.match(fields["SUMMARY"]):
-            day = fields["DTSTART;VALUE=DATE"]
-            days.append(date(int(day[:4]), int(day[4:6]), int(day[6:])).isoformat())
+        d = fields["DTSTART;VALUE=DATE"]
+        day = date(int(d[:4]), int(d[4:6]), int(d[6:])).isoformat()
+        events[day].append(fields["SUMMARY"])
+    if len(fasts(events)) < 20:
+        raise ValueError(f"{path}: inadequate coverage")
+    return events
+
+
+def reference(folder, city, year):
+    path = folder / f"{city}-a{year}-ICS.ics"
+    events = calendar_events(path)
+    days = [d for d in events for event in events[d] if FAST.match(event)]
     if (len(days) != {2026: 24, 2027: 25}[year] or len(set(days)) != len(days)
             or any(not d.startswith(str(year)) for d in days)):
         raise ValueError(f"{path}: incomplete or duplicate fast days")
@@ -103,10 +116,62 @@ def audit(args, engine):
     if errors:
         raise SystemExit("Modern parity failed")
     if args.history:
-        history(engine)
+        history(engine, args.folder)
 
 
-def history(engine):
+def event_key(text):
+    text = text.strip().casefold()
+    if FAST.match(text):
+        return "ekadasi fast"  # compare dates, report spelling differences separately
+    return "break fast" if text.startswith("break fast") else text
+
+
+def break_times(events):
+    return [re.findall(r"\b[0-9]{1,2}:[0-9]{2}\b", e) for e in events if event_key(e) == "break fast"]
+
+
+def historical_sources(folder, city):
+    # Some exports span two Gaura years. Use event dates, never the year on the file.
+    for year in range(2014, 2026):
+        path = folder / f"{city}-a{year}-ICS.ics"
+        if path.exists():
+            events = calendar_events(path)
+            yield year, min(events), max(events), events
+
+
+def compare_day(day, before, after, sources):
+    # Compare only *changed* events; unrelated legacy differences are not evidence.
+    left, right = (set(map(event_key, events)) for events in (before, after))
+    delta = left ^ right
+    by_year = {}
+    clocks = {}
+    names = {}
+    for year, first, last, events in sources:
+        if first <= day <= last:
+            rows = events.get(day, [])
+            by_year[year] = sorted(set(map(event_key, rows)) & delta)
+            if "ekadasi fast" in delta:
+                names[year] = [s for s in rows if FAST.match(s)]
+            if "break fast" in delta:
+                clocks[year] = break_times(rows)
+    answers = {tuple(values) for values in by_year.values()}
+    if not answers:
+        match = "unverified"
+    elif len(answers) > 1:
+        match = "conflict"
+    elif delta and set(next(iter(answers))) == right - left:
+        match = "after"
+    elif delta and set(next(iter(answers))) == left - right:
+        match = "before"
+    else:
+        match = "neither"
+    expected = [s for s in after if FAST.match(s)]
+    return {"match": match, "sources": by_year, "times": clocks, "names": names,
+            "name_mismatch": any(values != expected for values in names.values()),
+            "time_mismatch": any(times != break_times(after) for times in clocks.values())}
+
+
+def history(engine, folder):
     # Restore only the old sentinel comparison for the control in a temporary copy.
     # Import in a separate package: do not share mutable engine state across versions.
     legacy = Path(engine.__file__).parent.with_name("legacy")
@@ -117,21 +182,26 @@ def history(engine):
         raise ValueError("control comparison not uniquely identifiable")
     file.write_text(source.replace("nMahaType != EV_NULL", "nMahaType!=0"))
     import legacy as old_engine
-    changed = 0
+    results = Counter()
     for slug in CITIES:
         city = read_json(DATA / "gcal" / f"{slug}.json")
         before = calculate(old_engine, city, 2016, 3653)
         after = calculate(engine, city, 2016, 3653)
         if archive_fasts(slug) != fasts(before):
             raise ValueError(f"{slug}: old fast dates differ from local archive")
+        sources = list(historical_sources(folder, CITIES[slug]))
         for day in sorted(before):
             if before[day] != after[day]:
-                changed += 1
+                evidence = compare_day(day, before[day], after[day], sources)
+                results[evidence["match"]] += 1
+                results["overlap"] += len(evidence["sources"]) > 1
+                results["time_mismatch"] += evidence["time_mismatch"]
+                results["name_mismatch"] += evidence["name_mismatch"]
                 print(json.dumps({"city": slug, "day": day, "before": before[day],
-                                  "after": after[day], "external": "unverified"}, ensure_ascii=False))
-    print("Changed city-days:", changed)
-    if changed:
-        raise SystemExit("External historical references required; do not extend the calendar")
+                                  "after": after[day], **evidence}, ensure_ascii=False))
+    print("Changed city-days:", dict(results))
+    if any(v for k, v in results.items() if k not in ("after", "overlap")):
+        raise SystemExit("Historical discrepancies or gaps; do not extend the calendar")
 
 
 if __name__ == "__main__":
