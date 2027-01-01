@@ -1,0 +1,45 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><style>body{background:#111;color:#fff;font:16px sans-serif;margin:20px}input,button{min-height:44px;font:inherit}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{display:block;color:inherit;scroll-margin:12px}.tile img{display:block;width:100%;height:auto;aspect-ratio:3/2}@media(min-width:735px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1069px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}</style><input id=q type=search aria-label=Search><p id=status role=status></p><div class=grid id=grid></div><dialog id=viewer><button id=close>Close</button><img id=full width=300 height=200><p id=caption></p></dialog><script>
+(async()=>{
+const I=await fetch('/index.json').then(r=>r.json()),S=I.shardSize,WINDOW=24,byCode=new Map(),all=new Array(I.count);
+const add=(code,gid,ordinal)=>{if(byCode.has(code)||all[ordinal]||gid<0||gid>=I.groups.length||ordinal<0||ordinal>=I.count)throw Error('invalid index');let x={code,gid,ordinal};byCode.set(code,x);all[ordinal]=x};
+for(let [p,l,h,g,o] of I.spans)for(let n=l;n<=h;n++)add(p+'-'+String(n).padStart(3,'0'),g,o+n-l);
+for(let [c,g,o] of I.opaque)add(c,g,o);
+if(byCode.size!==I.count||all.some(x=>!x))throw Error('invalid coverage');
+const q=document.querySelector('#q'),grid=document.querySelector('#grid'),status=document.querySelector('#status'),viewer=document.querySelector('#viewer'),caption=document.querySelector('#caption'),full=document.querySelector('#full');
+let list=all,start=0,epoch=0,active=0,queue=[],cache=new Map(),pending=new Map(),selected=null,opener=null,own=false,loadEpoch=0;
+window.__audit={indexCount:byCode.size,groupCount:I.groups.length,active:0,maxActive:0,cache:0,maxCache:0,lateDiscard:0,queuedDiscard:0,verified:0,failures:0,ready:false};
+const stats=window.__audit;
+const sha=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
+function pump(){while(active<4&&queue.length){let job=queue.shift();if(!job.valid()){stats.queuedDiscard++;job.reject(Error('obsolete'));continue}active++;stats.active=active;stats.maxActive=Math.max(stats.maxActive,active);job.run().then(job.resolve,job.reject).finally(()=>{active--;stats.active=active;pump()})}}
+function cached(n){let v=cache.get(n);if(v){cache.delete(n);cache.set(n,v)}return v}
+function shard(n,valid){
+ let v=cached(n);if(v)return Promise.resolve(v);
+ if(pending.has(n)){let existing=pending.get(n);existing.valids.push(valid);return existing.promise}
+ let valids=[valid],job={valids};let promise=new Promise((resolve,reject)=>{queue.push({valid:()=>valids.some(f=>f()),resolve,reject,run:async()=>{
+ let r=await fetch('/shard/'+n);if(!r.ok)throw Error('shard unavailable');let b=await r.arrayBuffer(),p=JSON.parse(new TextDecoder().decode(b));
+ if(p.version!==I.version||p.shard!==n||await sha(b)!==I.shardDigests[n])throw Error('shard version/integrity mismatch');
+ cache.set(n,p);while(cache.size>8)cache.delete(cache.keys().next().value);stats.cache=cache.size;stats.maxCache=Math.max(stats.maxCache,cache.size);stats.verified++;return p
+ }});pump()});job.promise=promise;pending.set(n,job);promise.finally(()=>{if(pending.get(n)===job)pending.delete(n)}).catch(()=>{});return promise
+}
+async function hydrate(x,valid){let n=Math.floor(x.ordinal/S),s=await shard(n,valid),row=s.rows[x.ordinal%S],bits=row.split(' '),g=[I.places[Number(bits[1])],I.dates[Number(bits[2])],s.own[x.code]?.[2]||''];if(bits[0]!==x.code||JSON.stringify(g)!==JSON.stringify(I.groups[x.gid]))throw Error('row mismatch');return{x,group:g}}
+const norm=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toUpperCase().replace(/[‐‑‒–—−]/g,'-').trim();
+function setList(raw){let t=norm(raw);if(!t)list=all;else if(byCode.has(t))list=[byCode.get(t)];else if(/^(?:CT|BN)\d{2}-\d{3,}$|^W\d{3}$/.test(t))list=[];else if(/^(?:CT|BN)\d{2}(?:-\d{0,2})?$/.test(t))list=all.filter(x=>x.code.startsWith(t+'')&&(t.includes('-')||x.code.startsWith(t+'-')));else list=all.filter(x=>I.groups[x.gid].some(y=>norm(y)===t));start=0}
+function pos(x){let i=list.indexOf(x);if(i<0)return false;start=Math.max(0,Math.min(list.length-WINDOW,i-Math.floor(WINDOW/2)));return true}
+function url(id=''){let s=new URLSearchParams();if(q.value)s.set('q',q.value);return location.pathname+(s.size?'?'+s:'')+(id?'#'+id:'')}
+async function render(focus=null){let e=++epoch,visible=list.slice(start,start+WINDOW);grid.replaceChildren();status.textContent='Loading';grid.dataset.epoch=e;grid.dataset.count=list.length;grid.dataset.ready='false';
+ try{let data=await Promise.all(visible.map(x=>hydrate(x,()=>e===epoch)));if(e!==epoch){stats.lateDiscard++;return false}
+  grid.replaceChildren(...data.map(({x,group})=>{let a=document.createElement('a');a.className='tile';a.dataset.code=x.code;a.dataset.group=JSON.stringify(group);a.href='#'+x.code;let im=new Image();im.loading='lazy';im.src='/small/'+x.code;im.width=300;im.height=200;im.alt=x.code;a.append(im,document.createTextNode(x.code+' '+group.filter(Boolean).join(' · ')));a.onclick=ev=>{ev.preventDefault();open(x,true)};return a}));status.textContent=list.length?String(list.length):'0';grid.dataset.ready='true';
+  if(focus){let a=grid.querySelector('[data-code="'+focus+'"]');if(a){a.focus({preventScroll:true});a.scrollIntoView({block:'nearest'})}}return true
+ }catch(err){if(e!==epoch){stats.lateDiscard++;return false}stats.failures++;status.textContent='Metadata unavailable';grid.dataset.ready='error';return false}}
+async function open(x,push){let t=++loadEpoch;if(!list.includes(x)){q.value='';setList('')}pos(x);if(!await render())return false;let h;try{h=await hydrate(x,()=>t===loadEpoch)}catch{if(t===loadEpoch){stats.failures++;status.textContent='Metadata unavailable'}return false}if(t!==loadEpoch)return false;
+ selected=x;opener=x.code;own=push||history.state?.contained===true;if(push){history.replaceState({q:q.value,opener},'',url());history.pushState({q:q.value,opener,contained:true},'',url(x.code))}else history.replaceState({...history.state,q:q.value,opener,contained:own},'',url(x.code));
+ caption.textContent=x.code+' '+h.group.filter(Boolean).join(' · ');caption.dataset.group=JSON.stringify(h.group);full.src='/full/'+x.code;full.alt=x.code;if(!viewer.open)viewer.showModal();document.querySelector('#close').focus();return true}
+function finish(){loadEpoch++;if(viewer.open)viewer.close();full.removeAttribute('src');if(selected){pos(selected);render(opener)}}
+document.querySelector('#close').onclick=()=>{if(own){own=false;history.back()}else{history.replaceState(history.state,'',url());finish()}}
+viewer.addEventListener('cancel',e=>{e.preventDefault();document.querySelector('#close').click()});
+q.addEventListener('input',()=>{loadEpoch++;if(viewer.open)viewer.close();full.removeAttribute('src');setList(q.value);history.replaceState({q:q.value},'',url());render()});
+addEventListener('popstate',()=>{q.value=new URLSearchParams(location.search).get('q')||'';setList(q.value);let x=byCode.get(norm(location.hash.slice(1)));if(x)open(x,false);else finish()});
+window.__index={exact:v=>byCode.get(norm(v))?.ordinal??null,count:()=>list.length};
+q.value=new URLSearchParams(location.search).get('q')||'';setList(q.value);let id=norm(location.hash.slice(1)),x=byCode.get(id);stats.ready=true;if(x)await open(x,false);else await render();
+})().catch(e=>{document.querySelector('#status').textContent='Index error';window.__fatal=String(e)})
+</script>
