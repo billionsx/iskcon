@@ -1,0 +1,30 @@
+  окно place-puri: 169…745 из 745
+
+══ /ru/gaurakishora-das-babaji 390 · экранов 31.7 · находок 0 · 41 с
+  окно place-puri: 196…745 из 745
+
+══ /gaurakishora-das-babaji 390 · экранов 30.8 · находок 0 · 36 с
+
+══ /ru/jagannatha-das-babaji 390 · экранов 22.9 · находок 0 · 26 с
+
+══ /jagannatha-das-babaji 390 · экранов 22.8 · находок 0 · 26 с
+  окно place-puri: 169…745 из 745
+
+══ /ru/praudha-maya 390 · экранов 40.5 · находок 0 · 48 с
+  помеха: картинок без снимка 5 (/media/persona/praudha-maya/jananivasa-640.webp грузится, /media/persona/praudha-maya/devi-side-640.webp грузится, /media/persona/praudha-maya/shila-640.webp грузится, /media/persona/praudha-maya/devi-front-640.webp грузится, /media/persona/praudha-maya/madana-gopala-640.webp грузится); с сайта не пришло 0 ()
+  окно place-puri: 196…745 из 745
+
+══ /praudha-maya 390 · экранов 39.8 · находок 0 · 47 с
+  помеха: картинок без снимка 5 (/media/persona/praudha-maya/jananivasa-640.webp грузится, /media/persona/praudha-maya/devi-side-640.webp грузится, /media/persona/praudha-maya/shila-640.webp грузится, /media/persona/praudha-maya/devi-front-640.webp грузится, /media/persona/praudha-maya/madana-gopala-640.webp грузится); с сайта не пришло 0 ()
+  окно place-puri: 169…745 из 745
+  окно ed-tlc: 136…745 из 745
+
+══ /ru/ramananda-ray 390 · экранов 62.8 · находок 1 · 71 с
+  главных заголовков: 1
+    0 ×1 | Шрила Рамананда Рай. Махабхава Дхама
+  окно place-puri: 196…745 из 745
+  окно ed-tlc: 136…745 из 745
+
+══ /ramananda-ray 390 · экранов 60.5 · находок 1 · 69 с
+  главных заголовков: 1
+    0 ×1 | Śrīla Rāmānanda Rāya. Mahābhāva Dhāma
