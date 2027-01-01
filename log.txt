@@ -1,0 +1,10 @@
+
+══ /ru/lineage 820 · экранов 41.2 · находок 0 · 71 с
+
+══ /lineage 820 · экранов 41.0 · находок 0 · 69 с
+
+── /ru 820: движок закрылся (page.evaluate: Target crashed ), меряю ещё раз
+
+══ /ru 820 НЕ ОТКРЫЛАСЬ: page.evaluate: Target crashed 
+
+══ /ru/parampara-chronology 820 · экранов 7.0 · находок 0 · 12 с
