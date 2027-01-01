@@ -1,0 +1,12 @@
+
+══ /hi/bhaktisiddhanta 390 · экранов 54.2 · находок 7 · 54 с
+  нет поля у края: 1
+    b-bs-vow > SPAN ×1 | 000
+  слово разорвано по дефису: 5
+    b-bs-will > bs-ask ×1 | शिक्षण- / सस्थान
+    wk-group > LI ×1 | दिन- / कौमदी
+    b-bs-temple > head ×1 | गगा- / तट
+    b-bs-yoga > head ×1 | आविर्भाव- / स्थल
+    b-bs-roll > P ×1 | आविर्भाव- / दिवस
+  снимок мягкий: 1
+    /media/persona/bhaktisiddhanta/child-623.webp ×1 | bs-ride > IMG 0.91
