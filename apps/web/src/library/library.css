@@ -270,7 +270,7 @@ html:not(.lib-print) .lib [style*="Georgia"] { font-family: var(--font-scripture
     .lib-verse-bar h1 { font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); }
     .lib-verse-bar h1 button { white-space: normal; }
   }
-  .rd-verse .rd-source-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 12px; white-space: normal !important; font-size: var(--t-sign) !important; line-height: var(--l-sign); letter-spacing: var(--k-sign); margin-bottom: 16px; }
+  .rd-verse .rd-source-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 12px; white-space: normal !important; font-size: var(--t-sign) !important; line-height: var(--l-sign) !important; letter-spacing: var(--k-sign) !important; margin-bottom: 16px; }
   .rd-source-book { order: -1; display: flex; align-items: center; min-height: 44px; min-width: 44px; text-align: center; color: var(--rd-ink); text-decoration: underline solid; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
   .rd-source-book:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 }

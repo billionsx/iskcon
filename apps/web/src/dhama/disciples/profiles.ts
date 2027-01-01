@@ -10,7 +10,27 @@ const labels = {
   book: words("Book", "Книга", "पुस्तक", "গ্রন্থ"),
 };
 export type Source = { title: ReturnType<typeof words>; url: string };
-export const news = (slug: string): Source => ({ title: words("ISKCON News", "ISKCON News", "इस्कॉन न्यूज़", "ইসকন নিউজ"), url: "https://iskconnews.org/" + slug + "/" });
+/** Имя статьи стоит в ссылке: у одного человека источников бывает несколько, и «ISKCON News» дважды подряд ничего не говорит. */
+const ARTICLES: Record<string, string> = {
+  "abhay-charan-tv-series-premieres-in-suriname-in-february-2025": "Abhay Charan TV Series Premieres in Suriname",
+  "honoring-his-grace-jayananda-dass-life-of-service": "Honoring His Grace Jayananda Das’s Life of Service",
+  "mukunda-goswamis-miracle-on-second-avenue-set-for-june-release": "Mukunda Goswami’s “Miracle on Second Avenue”",
+  "the-art-of-teaching-is-available-as-e-book": "“The Art of Teaching” Is Available as E-Book",
+  "grand-vedic-style-temple-to-open-in-houston-texas": "Grand Vedic-Style Temple to Open in Houston, Texas",
+  "iskcon-pioneer-and-award-winning-author-yamuna-devi-passes-away": "ISKCON Pioneer and Award-Winning Author Yamuna Devi Passes Away",
+  "jayananda-thakura-iskcons-first-saint": "Jayananda Thakura: ISKCON’s First Saint",
+  "new-book-chasing-rhinos-with-the-swami-by-shyamasundar-das": "New Book “Chasing Rhinos with the Swami”",
+  "new-book-vanity-karma-explores-the-meaning-of-life": "New Book “Vanity Karma” Explores the Meaning of Life",
+  "prabhupadas-son-brahmananda-das-passes-away": "Prabhupada’s Son, Brahmananda Das, Passes Away",
+  "remembering-silavati-devi-dasi": "Remembering Silavati Devi Dasi",
+  "remembering-yamuna-devi-dasi": "Remembering Yamuna Devi Dasi",
+  "richard-l-thompson-lecture-series-inaugural-event-2": "Richard L. Thompson Lecture Series Inaugural Event",
+};
+export const news = (slug: string): Source => {
+  const name = ARTICLES[slug.replace(/^(?:bn|hi)\//, "")];
+  if (!name) throw Error("disciples: нет названия статьи " + slug);
+  return { title: words(`ISKCON News: ${name}`, `ISKCON News: ${name}`, `इस्कॉन न्यूज़: ${name}`, `ইসকন নিউজ: ${name}`), url: "https://iskconnews.org/" + slug + "/" };
+};
 export const chapter = (n: number): Source => ({
   title: words("Śrīla Prabhupāda-līlāmṛta, chapter " + n, "Шрила Прабхупада-лиламрита, глава " + n, "श्रील प्रभुपाद-लीलामृत, अध्याय " + n, "শ্রীল প্রভুপাদ-লীলামৃত, অধ্যায় " + n),
   url: "https://vedabase.io/en/library/spl/1/" + n + "/",
