@@ -253,11 +253,14 @@ export function NowPlaying({ onOpenPath, onOpenBhajan, onDonate }: {
             </div>
             <button type="button" aria-label={isFav ? tx("Убрать из отложенного") : tx("Отложить")}
               onClick={() => toggleFav(p.track)}
-              style={{ flexShrink: 0, width: 38, height: 38, marginTop: 2, borderRadius: "var(--radius-pill)",
-                border: "none", display: "grid", placeItems: "center", cursor: "pointer",
-                background: "var(--color-fill-1)", color: isFav ? HEART : INK2,
+              style={{ flexShrink: 0, width: TAP, height: TAP, margin: "-1px -3px -3px",
+                borderRadius: "var(--radius-pill)", border: "none", padding: 0, display: "grid", placeItems: "center", cursor: "pointer",
+                background: "none", color: isFav ? HEART : INK2,
                 WebkitTapHighlightColor: "transparent" }}>
-              <StarIcon size={19} filled={isFav} />
+              <span aria-hidden style={{ width: 38, height: 38, borderRadius: "var(--radius-pill)",
+                background: "var(--color-fill-1)", display: "grid", placeItems: "center", paddingBottom: 1, pointerEvents: "none" }}>
+                <StarIcon size={19} filled={isFav} />
+              </span>
             </button>
           </div>
 
