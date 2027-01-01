@@ -21,12 +21,6 @@ const biggest = (c: Ctx, id: string) => `${c.base}/${id}-${widthsOf(c.p.media[id
 const SAY = { was: { en: "Name before", ru: "Прежнее имя", hi: "पहले का नाम", bn: "আগের নাম" }, src: { en: "Source", ru: "Источник", hi: "स्रोत", bn: "সূত্র" }, founder: { en: "Founder", ru: "Основатель", hi: "संस्थापक", bn: "প্রতিষ্ঠাতা" }, founders: { en: "Founders", ru: "Основатели", hi: "संस्थापक", bn: "প্রতিষ্ঠাতা" }, after: { en: "After him", ru: "После него", hi: "उनके बाद", bn: "তাঁর পরে" }, line: { en: "Ācāryas", ru: "Ачарьи", hi: "आचार्य", bn: "আচার্য" }, photo: { en: "Photo", ru: "Фото", hi: "फ़ोटो", bn: "ছবি" }, cut: { en: "cropped", ru: "кадрировано", hi: "काटी हुई", bn: "ছাঁটা" } } satisfies Record<string, Words>;
 /** Подпись под сегодняшним снимком: что на нём, чей он и по какой лицензии открыт. */
 const credit = (c: Ctx, s: Scene) => { const p = s.own!.photo as Photo; return `<figcaption>${w(c, s.note)} <span class="bs-credit">${w(c, SAY.photo)}: <a href="${p.href}" target="_blank" rel="license noopener noreferrer">${esc(p.name)}, ${esc(p.type).replace(/ /g, "\u00a0")}</a>, ${w(c, SAY.cut)}</span></figcaption>`; };
-/** Письмо по словам: каждое загорается в свой черёд. Главные слова остаются золотыми. */
-const letter = (c: Ctx, k: string) => {
-  const q = c.p.sources[k], t = q.text[c.lang], hot = q.key![c.lang], i = t.indexOf(hot), cut = (x: string, on = false) => set(x, c.lang).split(" ").filter(Boolean).map((v) => ({ v, on }));
-  const all = [...cut(opening(c.lang) + t.slice(0, i).trim()), ...cut(hot, true), ...cut(closed(t.slice(i + hot.length).trim(), c.lang))], n = all.length;
-  return all.map((x, j) => `<span${x.on ? ' class="hot"' : ""} style="--a:${(18 + (j / n) * 42).toFixed(1)}%;--b:${(24 + (j / n) * 42).toFixed(1)}%">${x.v}</span>`).join(" ").replace(/<\/span> <span[^>]*>,/g, ",</span>");
-};
 const books = people.sources as Record<string, Words>;
 const PLUS = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 /** Строка ученика: имя, когда и где; по нажатию прежнее имя, путь и источник. */
@@ -60,8 +54,8 @@ export const blocks: Record<string, Block> = {
   "bs-feet": (c, s) => `<div class="bs-stone"><figure>${picture(c, s.media!, "(max-width: 734px) max(118vw, 128vh), 1100px")}${credit(c, s)}</figure><div class="wrap narrow"><h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p></div></div><ol class="bs-steps">${(s.own!.steps as { name: Words; when: Words; where?: Words }[]).map((x) => `<li><h3>${w(c, x.name)}</h3><p class="bs-when">${w(c, x.when)}</p>${x.where ? `<p>${w(c, x.where)}</p>` : ""}</li>`).join("")}</ol>`,
   /** Йогапитха: взгляд поднимается от входа к вершине. */
   "bs-yoga": (c, s) => `<div class="bs-birth"><figure><div class="bs-up">${picture(c, s.media!, "(max-width: 734px) max(200vw, 130vh), 1200px")}</div>${credit(c, s)}</figure><div class="bs-spire">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p></div><dl class="bs-built">${rows(s.own).map((r) => `<div><dt>${w(c, r.label)}</dt><dd>${w(c, r.text)}</dd></div>`).join("")}</dl><p class="bs-note bs-origin">${w(c, s.own!.from as Words)}</p></div>`,
-  /** Письмо: слова загораются одно за другим. */
-  "bs-letter": (c, s) => `<div class="bs-mail">${date(c, s)}<h2 class="tale">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p><blockquote><p>${letter(c, s.cite!)}</p>${by(c, s.cite!)}</blockquote><p class="lead bs-since">${w(c, s.note)}</p><p><a class="pill quiet" href="${near(c.lang, "/movement")}">${w(c, s.play)}</a></p></div>`,
+  /** Письмо: цитата одним блоком и одним цветом (В66). */
+  "bs-letter": (c, s) => `<div class="bs-mail">${date(c, s)}<h2 class="tale">${w(c, s.title)}</h2><p class="lead">${w(c, s.text)}</p>${verse(c, s.cite!)}<p class="lead bs-since">${w(c, s.note)}</p><p><a class="pill quiet" href="${near(c.lang, "/movement")}">${w(c, s.play)}</a></p></div>`,
   /** Шестьдесят четыре: число и края, под ними весь список. */
   "bs-places": (c, s) => `<div class="wrap"><div class="bs-count"><h2><b>${w(c, s.title)}</b> <span>${w(c, s.text)}</span></h2></div><details class="bs-all"><summary><span class="pill quiet">${w(c, s.play)}</span></summary><div class="bs-lands">${maths.map((x) => `<section><h3>${w(c, x.land)}</h3><ul>${x.list.map((m) => `<li><span>${w(c, m.name)}${m.where ? `<small>${w(c, m.where)}</small>` : ""}</span>${m.year ? `<i>${m.year}</i>` : ""}</li>`).join("")}</ul></section>`).join("")}</div></details></div>`,
   /** Автомобиль: взгляд подходит к нему. */

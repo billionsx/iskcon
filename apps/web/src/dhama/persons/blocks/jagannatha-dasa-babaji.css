@@ -72,7 +72,7 @@
 @media (min-width: 735px) {
   .jd-light { display: grid; grid-template-columns: 50% 1fr; align-items: start; }
   .jd-light figure { position: sticky; top: 0; } .jd-light figure img { height: 100svh !important; object-fit: cover; object-position: 50% 30%; }
-  .jd-light figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 24px 20px; color: rgba(255, 255, 255, .86); background: linear-gradient(transparent, rgba(0, 0, 0, .6)); }
+  .b-jd-lustre .jd-light figure > figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 24px 20px; color: rgba(255, 255, 255, .86); background: linear-gradient(transparent, rgba(0, 0, 0, .6)); }
   .jd-light > div { padding: 24svh var(--side) 24svh clamp(36px, 5vw, 88px); gap: 22svh; }
 }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .jd-light { view-timeline: --lustre; } .jd-light picture { animation: jd-shine linear both; animation-timeline: --lustre; animation-range: entry 20% cover 48%; } } }
@@ -80,7 +80,7 @@
 
 /* ── пранама ── */
 .jd-bow { text-align: center; }
-.jd-bow > p { font-family: var(--scripture); font-style: italic; font-weight: 400; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); color: var(--gold); margin-bottom: 36px; }
+.jd-bow > p { font-family: var(--scripture); font-weight: 400; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); color: var(--ink); margin-bottom: 36px; }
 .jd-bow > p span { display: block; }
 .jd-bow .verse p { margin-inline: auto; }
 @media (max-width: 734px) { .jd-bow > p { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
@@ -91,8 +91,8 @@
 .jd-both { padding: 28px var(--side); }
 .jd-both > p { font-family: var(--display); font-weight: 600; font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); }
 .jd-both > p span { display: block; text-wrap: balance; }
-.jd-both > p span + span { color: var(--gold); margin-top: 20px; }
-@media (min-width: 735px) { .jd-both { max-width: calc(1100px + 2 * var(--side)); margin-inline: auto !important; } .jd-both > p span + span { text-align: right; margin-top: 32px; } .jd-both .by { text-align: center; margin-top: 48px; } }
+.jd-both > p span + span { margin-top: 20px; }
+@media (min-width: 735px) { .jd-both { max-width: calc(1100px + 2 * var(--side)); margin-inline: auto !important; } .jd-both > p span + span { margin-top: 32px; } }
 @media (min-width: 735px) { .jd-both > p { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); } }
 @media (min-width: 1069px) { .jd-both > p { font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .jd-both { view-timeline: --both; } .jd-both > p span { animation: jd-left linear both; animation-timeline: --both; animation-range: entry 10% cover 42%; } .jd-both > p span + span { animation-name: jd-right; } } }
@@ -123,9 +123,4 @@
 @media (min-width: 735px) { .jd-list { max-width: calc(980px + 2 * var(--side)); margin-inline: auto; } }
 
 /* ── уход ── */
-.jd-last { padding: 44px var(--side) !important; text-align: center; }
-.jd-last > p { font-family: var(--display); font-weight: 600; font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); max-width: 22em; margin-inline: auto; }
-.jd-last > p span { display: block; text-wrap: balance; } .jd-last > p span + span { color: var(--gold); margin-top: 32px; }
-@media (max-width: 734px) { .jd-last { text-align: left; } .jd-last > p { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); } }
-@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .jd-last { view-timeline: --last; } .jd-last > p span:first-child { animation: jd-fade linear both; animation-timeline: --last; animation-range: cover 38% cover 62%; } .jd-last > p span + span { animation: jd-year linear both; animation-timeline: --last; animation-range: cover 28% cover 46%; } } }
 @keyframes jd-fade { to { opacity: .34; } }

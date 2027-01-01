@@ -285,7 +285,7 @@
 .pl-read { margin: 28px auto 0; max-width: 860px; border-radius: var(--r); background: var(--ground-2); overflow: hidden; }
 .pl-read li + li { border-top: 1px solid var(--line); }
 .pl-read a { position: relative; display: grid; gap: 2px; padding: 16px 48px 16px 20px; text-decoration: none; min-height: 64px; align-content: center; }
-.pl-read small { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--gold); }
+.pl-read small { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); }
 .pl-read b { font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: balance; }
 .pl-read .pl-go { position: absolute; right: 20px; top: 50%; width: 9px; height: 9px; margin-top: -5px; border-right: 2px solid var(--ink-2); border-top: 2px solid var(--ink-2); transform: rotate(45deg); }
 .pl-readmore { max-width: 860px; margin: 16px auto 0; }
@@ -404,7 +404,7 @@
 .pl-lila-pic > div { overflow: hidden; aspect-ratio: 1 / 1; }
 .pl-lila-pic picture { display: block; height: 124%; margin-top: -12%; transform: translate3d(0, calc((var(--p, .5) - .5) * -16%), 0) scale(calc(1.08 - var(--p, .5) * .08)); will-change: transform; }
 .pl-lila-pic img { width: 100%; height: 100%; object-fit: cover; }
-.pl-lila-pic figcaption { padding: 10px var(--side) 0; font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); }
+.pl-lila-pic figcaption { padding: 0 var(--side); font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); }
 .b-pl-lila:has(> .pl-lila-pic) { padding-top: 0; }
 .b-pl-lila > .pl-lila-pic + .wrap { padding-top: 40px; }
 .pl-lila-head h2 { font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); }
@@ -540,3 +540,17 @@ a.pl-ed-go { display: inline-flex; align-items: center; min-height: 44px; paddin
 /* два вида ссылок в тексте: на страницу ведёт тонкая сплошная линия, окно открывает тонкий пунктир */
 a.pl-nm, .pl-ref a { text-decoration-line: underline; text-decoration-style: solid; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a.pl-nm.pl-place, a[aria-haspopup="dialog"].pl-nm { text-decoration-style: dotted; text-decoration-thickness: 1px; }
+
+/* ════ В65, В66, В57: одна цитата, одна подпись, одна строка источника на всех страницах личностей ════
+   Цитата: один блок, ось своей колонки, цвет основного текста, один шрифт, без курсива и без слов, выделенных цветом.
+   Размер остаётся за блоком и берётся из таблицы standard.css. */
+.dhs blockquote > p:not(.pl-ref), .dhs q, .pl-say, .pl-ans { font-family: var(--text); font-style: normal; font-weight: 400; color: var(--ink); }
+.dhs blockquote > p:not(.pl-ref) :is(em, .dim, .hot), .dhs q :is(em, .dim) { font: inherit; color: inherit; }
+/* автор и источник под цитатой: вид строки источника .pl-ref, вторым цветом текста, на оси цитаты */
+.dhs .by { margin-top: var(--g-src, 8px); font-family: var(--text); font-style: normal; font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.dhs .by :is(cite, i, small) { display: block; margin-top: 0; font: inherit; letter-spacing: var(--k-note); color: inherit; text-wrap: pretty; }
+.dhs .by i span:not(:last-child)::after { color: inherit; }
+/* подпись к фото: вплотную под своим снимком, один вид */
+.dhs figure > figcaption { font-family: var(--text); font-style: normal; font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); margin-top: 10px; text-wrap: pretty; }
+/* снимок внутри рассказа стоит в левой колонке: подпись на той же оси, что снимок и текст */
+.pl-lilas .pl-lila-pic figcaption { text-align: left; }

@@ -11,7 +11,7 @@ import { join } from "node:path";
 import type { Lang, Words } from "../heads";
 import { by, date, esc, cover, filled, whole, picture, PLAY, set, verse, w, widthsOf, type Block, type Ctx } from "../kit";
 import { sitePage } from "../../pages";
-import { hotIn, typeset } from "../../type";
+import { typeset } from "../../type";
 import { cited, closed, indic, langsOf, MONTHS, near, opening } from "../../langs";
 
 interface Row { label?: Words; text: Words; n?: Words }
@@ -81,7 +81,7 @@ export const blocks: Record<string, Block> = {
   /** Семь целей: слева цель его словами, справа то, что по ней сделано при нём. */
   "sp-seven": (c, s) => {
     const did = own<Row[][]>(s.own, "did");
-    return `<div class="wrap narrow">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2></div><ol class="sp-aims">${s.cites!.map((k, i) => { const q = c.p.sources[k], t = whole(typeset(q.text[c.lang], c.lang)), key = hotIn(t, q.key![c.lang])!, j = t.indexOf(key); return `<li><b class="sp-n">${i + 1}</b><p class="sp-aim">${esc(t.slice(0, j))}<em>${esc(key)}</em>${esc(t.slice(j + key.length))}</p><ul>${did[i].map((r) => `<li><i>${w(c, r.label)}</i><span>${w(c, r.text)}</span></li>`).join("")}</ul></li>`; }).join("")}</ol><div class="wrap narrow sp-by">${by(c, s.cites![0])}</div>`;
+    return `<div class="wrap narrow">${date(c, s)}<h2 class="head">${w(c, s.title)}</h2></div><ol class="sp-aims">${s.cites!.map((k, i) => { const t = whole(typeset(c.p.sources[k].text[c.lang], c.lang)); return `<li><b class="sp-n">${i + 1}</b><p class="sp-aim">${esc(t)}</p><ul>${did[i].map((r) => `<li><i>${w(c, r.label)}</i><span>${w(c, r.text)}</span></li>`).join("")}</ul></li>`; }).join("")}</ol><div class="wrap narrow sp-by">${by(c, s.cites![0])}</div>`;
   },
   /** Поездки: каждый следующий снимок накрывает прежний, как карточка в руках. */
   "sp-lands": (c, s) => `<div class="sp-deck">${s.pics!.map((p, i) => { const n = own<Row[]>(s.own, "notes")[i]; return `<figure>${picture(c, p, cover(c.p.media[p]))}<figcaption><b>${w(c, n.label)}</b><span>${w(c, n.text)}</span></figcaption></figure>`; }).join("")}</div>${go(c, "movement", own<Words>(s.own, "go"))}`,

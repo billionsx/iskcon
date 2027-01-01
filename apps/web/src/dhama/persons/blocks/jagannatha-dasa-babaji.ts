@@ -5,7 +5,7 @@
 import type { Words } from "../heads";
 import { by, date, picture, quoted, set, sung, verse, w, type Block } from "../kit";
 import { closed, opening } from "../../langs";
-import { door, free, lines, loose, note, rows, sentences } from "./babajis";
+import { door, lines, loose, note, rows } from "./babajis";
 
 interface Item { id: string; label: Words; text: Words; to?: string; cite?: string }
 const PLUS = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
@@ -39,6 +39,6 @@ export const blocks: Record<string, Block> = {
   "jd-line": (c, s) => `<div class="wrap"><div class="jd-top"><h2 class="head">${w(c, s.title)}</h2></div><ul class="jd-three">${rows(s.own).map((r, i) => `<li><a href="${door(r.slug!, c.lang)}">${picture(c, s.pics![i], "(max-width: 734px) 110vw, 36vw")}<h3>${loose(w(c, r.label))}</h3><p>${w(c, r.text)}</p></a></li>`).join("")}</ul><div class="rise jd-top">${verse(c, s.cite!)}</div></div>`,
   /** Всё, что за ним записали: у каждого слова свой адрес и сказано, кто записал. */
   "jd-words": (c, s) => `<div class="wrap jd-list"><h2 class="head">${w(c, s.title)}</h2><ul>${((s.own?.items ?? []) as Item[]).map((x) => { const t = `<span><b>${w(c, x.label)}</b><i>${w(c, x.text)}</i></span>`; return `<li id="word-${x.id}">${x.to ? `<a href="#${x.to}">${t}${UP}</a>` : `<details><summary>${t}${PLUS}</summary>${verse(c, x.cite!)}</details>`}</li>`; }).join("")}</ul></div>`,
-  /** Уход: строка о танце гаснет, строка о благословении остаётся. */
-  "jd-close": (c, s) => { const [who, last] = s.cites!, [a, b] = sentences(c, last); return `<div class="wrap narrow">${date(c, s)}<div class="rise">${verse(c, who)}</div></div><blockquote class="jd-last"><p><span>${free(a)}</span> <span>${free(b)}</span></p>${by(c, last)}</blockquote><div class="wrap narrow"><p class="lead">${w(c, s.text)}</p></div>`; },
+  /** Уход: два свидетельства, каждое одним блоком (В66), под ними рассказ. */
+  "jd-close": (c, s) => { const [who, last] = s.cites!; return `<div class="wrap narrow">${date(c, s)}<div class="rise">${verse(c, who)}</div><div class="rise jd-gap">${verse(c, last)}</div><p class="lead">${w(c, s.text)}</p></div>`; },
 };

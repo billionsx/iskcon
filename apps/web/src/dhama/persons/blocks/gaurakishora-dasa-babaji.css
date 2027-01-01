@@ -8,7 +8,7 @@
 .b-gk-river { overflow: visible; }
 [class*="b-gk-"] figure { margin: 0; }
 [class*="b-gk-"] figure img { width: 100%; height: auto; }
-[class*="b-gk-"] figcaption, .gk-note { font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); margin-top: 14px; text-wrap: balance; }
+[class*="b-gk-"] figcaption, .gk-note { /* подпись: общий вид в landing.css (В65) */ font-family: var(--text); font-weight: 400; font-size: var(--t-note); line-height: var(--l-note); letter-spacing: var(--k-note); color: var(--ink-2); margin-top: 14px; text-wrap: balance; }
 [class*="b-gk-"] blockquote { margin: 0; }
 .gk-gap { margin-top: 44px; }
 @media (min-width: 735px) { .gk-mid { text-align: center; max-width: 860px; margin-inline: auto; } .gk-mid :is(.lead, .verse p) { margin-inline: auto; } }
@@ -101,9 +101,9 @@
 /* ── праздник ── */
 .gk-grand { padding-block: var(--gap); }
 .gk-grand blockquote { display: grid; gap: 40px; margin-top: 24px !important; }
-.gk-grand blockquote > p { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); color: var(--ink-2); text-wrap: balance; }
-.gk-grand blockquote > p:nth-of-type(2) { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); color: var(--ink); }
-.gk-grand blockquote > p:nth-of-type(3) { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); color: var(--gold); }
+.gk-grand blockquote > p { font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); text-wrap: balance; }
+.gk-grand blockquote > p:nth-of-type(2) { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
+.gk-grand blockquote > p:nth-of-type(3) { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(--k-hero); }
 @media (max-width: 734px) { .gk-grand blockquote > p:nth-of-type(3) { font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); } }
 @media (min-width: 735px) { .gk-grand { text-align: center; } .gk-grand blockquote { gap: 72px; } }
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .gk-grand blockquote > p { animation: gk-day linear both; animation-timeline: view(); animation-range: entry 20% cover 42%; } } }
@@ -133,7 +133,7 @@
 .gk-songs h3 { font-family: var(--display); font-weight: 600; font-size: var(--t-title2); line-height: var(--l-title2); letter-spacing: var(--k-title2); text-wrap: balance; }
 .gk-songs h3 + p { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); margin-top: 8px; text-wrap: pretty; }
 .gk-whole { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--gold); margin-top: 24px; } .gk-songs a:hover .gk-whole { text-decoration: underline; text-underline-offset: 3px; }
-.gk-bn { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--gold); margin: 24px 0 14px; } .gk-bn span { display: block; }
+.gk-bn { font-family: var(--text); font-weight: 400; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); color: var(--ink-2); margin: 24px 0 14px; } .gk-bn span { display: block; }
 .gk-cards { margin-top: 14px; }
 .gk-cards li { padding: 28px 0; border-bottom: .5px solid var(--line); scroll-margin-top: 110px; break-inside: avoid; }
 .gk-cards li:last-child { border-bottom: 0; }

@@ -4,7 +4,7 @@
  * Слова живут в content/, вид — в persona.css, движение — в persona.client.js.
  */
 import type { Head, Lang, Words } from "./heads";
-import { hotIn, typeset } from "../type";
+import { typeset } from "../type";
 import { cited, near } from "../langs";
 import { native } from "../translit";
 import { aboutOf, latin, titleOf } from "../../library/acharya/native";
@@ -36,10 +36,10 @@ export const whole = (s: string) => s.replace(/Картик (?=Чандр)/g, "�
 /** Набор по тем же правилам, что в презентации: ../type.ts. */
 export const set = (s: string, lang: Lang): string => esc(whole(typeset(s, lang)));
 export const w = (c: Ctx, v?: Words) => (v ? set(v[c.lang], c.lang) : "");
-/** Стих целиком, а слова, ради которых он стоит, светлее остальных. */
+/** Стих целиком, одним блоком и одним цветом (В66): слова внутри цитаты цветом не выделяются. */
 export const quoted = (c: Ctx, k: string) => {
-  const s = c.p.sources[k], raw = s.text[c.lang], own = !!s.bare && (c.lang === "ru" ? raw.includes("«") : raw.includes("“")), asIs = c.lang === "ru" || /^[“‘]/.test(raw) ? raw : `“${raw.replace(/“/g, "‘").replace(/”/g, "’")}”`, line = whole(typeset(own ? asIs : cited(raw, c.lang), c.lang)), hot = hotIn(line, s.key?.[c.lang]), i = hot ? line.indexOf(hot) : -1;
-  return hot && i >= 0 ? `<span class="dim">${esc(line.slice(0, i))}<em>${esc(hot)}</em>${esc(line.slice(i + hot.length))}</span>` : esc(line);
+  const s = c.p.sources[k], raw = s.text[c.lang], own = !!s.bare && (c.lang === "ru" ? raw.includes("«") : raw.includes("“")), asIs = c.lang === "ru" || /^[“‘]/.test(raw) ? raw : `“${raw.replace(/“/g, "‘").replace(/”/g, "’")}”`;
+  return esc(whole(typeset(own ? asIs : cited(raw, c.lang), c.lang)));
 };
 /** Источник пишется целиком: чьё слово, писание, под ним своей строкой часть, глава и стих, последней кто говорит в самом стихе. */
 export const by = (c: Ctx, k: string) => { const s = c.p.sources[k], head = (s.by ?? s.who)[c.lang], rows = s.ref[c.lang].split("\n").filter((x) => x !== head); return `<footer class="by"><cite>${set(head, c.lang)}</cite>${rows.map((x) => `<i>${x.split(" · ").map((q) => `<span>${set(q, c.lang)}</span>`).join("")}</i>`).join("")}${s.by ? `<small>${w(c, s.who)}</small>` : ""}</footer>`; };

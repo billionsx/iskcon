@@ -111,12 +111,11 @@ dialog video { width: min(100vw, calc(88dvh * 16 / 9)); height: auto; aspect-rat
 .sp-aims { padding: 0 var(--side) !important; max-width: calc(1180px + 2 * var(--side)); margin: 12px auto 0; }
 .sp-aims > li { position: relative; padding: 30px 0 34px; border-top: .5px solid var(--line); }
 .sp-n { display: block; font-family: var(--display); font-weight: 600; font-size: var(--t-number); line-height: var(--l-number); letter-spacing: var(--k-number); color: var(--gold); }
-.sp-aim { font-family: var(--scripture); font-style: italic; font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: rgba(235, 235, 245, .62); margin-top: 8px; text-wrap: pretty; max-width: 34em; }
-.sp-aim em { font-style: inherit; color: var(--ink); }
+.sp-aim { font-family: var(--text); font-weight: 400; font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); color: var(--ink); margin-top: 8px; text-wrap: pretty; max-width: 34em; }
 .sp-aims ul { margin-top: 20px; display: grid; gap: 14px; }
 .sp-aims ul i { display: block; font-family: var(--text); font-style: normal; font-weight: 600; font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); color: var(--ink-2); }
 .sp-aims ul span { display: block; font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; margin-top: 2px; }
-.sp-by { padding-top: 8px; }
+.b-sp-seven .sp-by { padding: 8px var(--side) 0; max-width: calc(1180px + 2 * var(--side)); margin-inline: auto; text-align: left; }   /* источник на оси списка целей (В66) */
 @media (min-width: 735px) {
   .sp-aims > li { display: grid; grid-template-columns: 72px minmax(0, 1.25fr) minmax(0, 1fr); gap: 0 clamp(20px, 4vw, 64px); padding: 44px 0; align-items: start; }
   .sp-aim { margin-top: 12px; } .sp-aims ul { margin-top: 14px; gap: 18px; }

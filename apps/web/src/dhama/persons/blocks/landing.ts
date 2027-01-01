@@ -30,7 +30,7 @@ const VOID = new Set(["img", "br", "hr", "input", "source", "meta", "link", "tra
 export const nameAll = (c: Ctx, html: string): string => { if (c.lang !== "ru" && c.lang !== "en") return html; const own = `/${c.p.head.slug}`; const out: string[] = []; const stack: boolean[] = []; let off = 0;
   for (const part of html.split(/(<[^>]+>)/)) { if (!part) continue;
     if (part[0] === "<") { out.push(part); const m = /^<\/?([a-zA-Z0-9-]+)/.exec(part); if (!m || part.startsWith("<!")) continue; const tag = m[1].toLowerCase();
-      if (part[1] === "/") { const was = stack.pop(); if (was) off--; } else if (!VOID.has(tag) && !part.endsWith("/>")) { const skip = SKIP.has(tag) || /class="[^"]*\b(pl-nm|pl-ref|pl-eye|pl-kick|gn-|ln-|b-pl-read|b-sp-life|b-bs-life|b-bv-years)/.test(part); stack.push(skip); if (skip) off++; } continue; }
+      if (part[1] === "/") { const was = stack.pop(); if (was) off--; } else if (!VOID.has(tag) && !part.endsWith("/>")) { const skip = SKIP.has(tag) || (/class="[^"]*\b(pl-nm|pl-ref|pl-eye|pl-kick|gn-|ln-|b-pl-read|b-sp-life|b-bs-life|b-bv-years)/.test(part) || /class="by"/.test(part)); stack.push(skip); if (skip) off++; } continue; }
     out.push(off ? part : named(c, part, own)); }
   return out.join(""); };
 const named2 = (c: Ctx, html: string) => named(c, html, `/${c.p.head.slug}`);
