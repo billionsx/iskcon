@@ -3977,13 +3977,16 @@ export default {
     if (lib?.move) return Response.redirect(url.origin + lib.move, 302);
     if (lib?.page) {
       const p = lib.page, shut = p.open ? null : { none: true as const };   // поиск, избранное, заметки, печать
-      const [got, words] = await Promise.all([env.ASSETS.fetch(new Request(`${url.origin}/library`)), shut ?? (env.MEDIA ? fillLibrary(url.pathname, ORIGIN, env.MEDIA).catch(() => null) : null)]);
+      const [got, filled] = await Promise.all([env.ASSETS.fetch(new Request(`${url.origin}/library`)), shut ?? (env.MEDIA ? fillLibrary(url.pathname, ORIGIN, env.MEDIA).catch(() => "down" as const) : null)]);
+      /* Хранилище не ответило: страница откроется и дочитает книгу сама, а поиску говорим «зайди позже», чтобы пустая страница не попала в указатель. */
+      const down = filled === "down", words = filled === "down" ? null : filled;
       if (words && "absent" in words && words.absent) return notFound(request, env, url);
       if (got.ok) {
         const w = words && "html" in words ? words : null;
         const tags = ogTagsHtml({ title: w?.title ?? p.title, description: w?.description ?? p.description, image: url.origin + p.image, url: url.origin + p.url }) + (w ? w.files.map((f) => `<link rel="preload" as="fetch" crossorigin href="${f}">`).join("") + (w.ld ? ldTag(w.ld) : "") : "");
         const page = new HTMLRewriter().on("html", { element(el: Element) { el.setAttribute("lang", p.lang); } }).on("title", new TitleRewriter(w?.title ?? p.title)).on("head", new HeadInjector(tags)).on("#root", { element(el: Element) { if (w) el.setInnerContent(pre(url.pathname, w.html), { html: true }); } }).transform(got);
-        const out = new Response(page.body, page);
+        const out = new Response(page.body, down ? { status: 503, headers: page.headers } : page);
+        if (down) out.headers.set("Retry-After", "120");
         out.headers.set("Content-Language", p.lang); out.headers.set("X-Robots-Tag", NOINDEX); if (w || (words && "none" in words)) out.headers.set(HINT, pack(w ? w.hint : { none: true }));
         for (const k of ["Cache-Control", "CDN-Cache-Control", "Cloudflare-CDN-Cache-Control"]) out.headers.set(k, "no-store");
         out.headers.set("Strict-Transport-Security", "max-age=31536000"); out.headers.set("X-Content-Type-Options", "nosniff"); out.headers.set("X-Frame-Options", "SAMEORIGIN"); out.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
