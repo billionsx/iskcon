@@ -421,3 +421,6 @@
 .pl-lilas .pl-lila-pic figcaption { padding-inline: 0; }
 .pl-stops .pl-links { margin-top: 8px; }
 @media (min-width: 735px) { .pl-lila-pic > div { aspect-ratio: 21 / 9; max-height: 620px; width: 100%; } .pl-lila-pic figcaption { text-align: center; } .pl-lilas .pl-lila-pic > div { aspect-ratio: 16 / 9; } .pl-lilas > li { padding-bottom: 56px; } }
+.pl-lila-head h2 { font-size: var(--t-title); line-height: var(--l-title); letter-spacing: var(--k-title); }
+@media (max-width: 734px) { .pl-lilas h3 { font-size: var(--t-sub); line-height: var(--l-sub); letter-spacing: var(--k-sub); } }
+@media (min-width: 735px) { .pl-lila-head h2 { font-size: var(--t-phrase); line-height: var(--l-phrase); letter-spacing: var(--k-phrase); } }
