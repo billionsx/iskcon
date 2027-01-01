@@ -44,7 +44,7 @@ h1 { font-size: var(--t-hero); line-height: var(--l-hero); letter-spacing: var(-
 #facet, #step-filter { display: inline-flex; margin: 28px 0 0; padding: 3px; border: 0; border-radius: 980px; background: var(--d-field); }
 #facet label, #step-filter label { position: relative; cursor: pointer; } #facet input, #step-filter input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 #facet span, #step-filter span { display: grid; place-items: center; min-width: 104px; height: 38px; padding: 0 18px; border-radius: 19px; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); transition: background-color var(--move-fade) var(--apple-ease); }
-#facet input:checked + span, #step-filter input:checked + span { background: var(--d-well); } #facet input:focus-visible + span, #step-filter input:focus-visible + span { outline: 2px solid var(--d-ink); outline-offset: 2px; }
+#facet input:checked + span, #step-filter input:checked + span { background: var(--d-well); } #facet input:focus-visible + span, #step-filter input:focus-visible + span, #step-filter[data-keyboard] input:focus + span { outline: 2px solid var(--d-ink); outline-offset: 2px; }
 #pick { margin-top: 32px; } #years[data-mode="y"] #at, #years[data-mode="p"] #bars { display: none; }
 .exact { margin-top: 28px; color: var(--d-ink-2); font-size: var(--t-card); line-height: var(--l-card); letter-spacing: var(--k-card); }
 /* iPhone: год строкой, полоса показывает, сколько имён */

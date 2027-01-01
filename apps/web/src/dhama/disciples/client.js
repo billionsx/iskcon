@@ -32,7 +32,15 @@
   };
   document.addEventListener("click",async e=>{const b=e.target.closest("[data-y], [data-p]");if(b){e.preventDefault();show(b.dataset.y!==undefined?"y":"p",b.dataset.y??b.dataset.p,true);return;}const n=e.target.closest("[data-i]");if(n){await ready;if(!V.ids.includes(+n.dataset.i))return;step({card:+n.dataset.i});open(+n.dataset.i);}});
   document.querySelectorAll("#facet input").forEach(x=>x.addEventListener("change",()=>{stage.dataset.mode=rail.dataset.mode=x.value;}));
-  document.querySelectorAll("#step-filter input").forEach(x=>x.addEventListener("change",async()=>{await ready;const n=+x.value;if(n===selected)return;const next=makeView(D,n);await show("y",next.DEFAULT,false,false,n);x.focus({preventScroll:true});}));
+  const stepFilter=$("#step-filter");
+  stepFilter.addEventListener("keydown",e=>{if(e.target.matches("input")&&["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," ","Home","End"].includes(e.key))stepFilter.dataset.keyboard="true";});
+  stepFilter.addEventListener("pointerdown",()=>{delete stepFilter.dataset.keyboard;});
+  const revealStep = x=>{if(document.activeElement!==x)return;const label=x.closest("label"),r=label.getBoundingClientRect(),gap=parseFloat(getComputedStyle(stepFilter).getPropertyValue("--sp-2"))||0,top=(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0)+gap,bottom=innerHeight-gap;const dy=r.bottom>bottom?r.bottom-bottom:r.top<top?r.top-top:0;if(dy)window.scrollBy({top:dy,behavior:"instant"});};
+  stepFilter.addEventListener("focusin",e=>{if(e.target.matches("input")&&(stepFilter.dataset.keyboard||e.target.matches(":focus-visible")))requestAnimationFrame(()=>requestAnimationFrame(()=>revealStep(e.target)));});
+  stepFilter.addEventListener("focusout",()=>{requestAnimationFrame(()=>{if(!stepFilter.contains(document.activeElement))delete stepFilter.dataset.keyboard;});});
+  document.querySelectorAll("#step-filter input").forEach(x=>x.addEventListener("change",async()=>{await ready;const n=+x.value;if(n===selected)return;const next=makeView(D,n);await show("y",next.DEFAULT,false,false,n);
+    if(stepFilter.dataset.keyboard||x.matches(":focus-visible"))revealStep(x);
+  }));
   const all=$("#all-places");if(all)all.addEventListener("click",()=>{$("#at").classList.add("whole");all.hidden=true;});
 
   /* ── полоска внизу: видна, пока человек идёт по списку ── */
