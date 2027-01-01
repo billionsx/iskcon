@@ -183,13 +183,14 @@ export function noteProgress(i: ProgressInput): void {
  * месту). Пишем тихо (без перерисовки полок) и только для главы, которая сейчас —
  * точка возобновления (ref совпадает). `at` не трогаем: это не новое событие чтения.
  */
-export function notePosition(i: { work: string; ref: string; frac: number }): void {
+export function notePosition(i: { work: string; ref: string; frac: number; force?: boolean }): void {
   if (!i.work || !i.ref) return;
   const s = loadAll();
   const prev = s[i.work];
   if (!prev || prev.ref !== i.ref) return;
   const frac = Math.min(1, Math.max(0, i.frac));
-  if (Math.abs((prev.posFrac ?? 0) - frac) < 0.005) return; // микродвижения не пишем
+  const delta = Math.abs((prev.posFrac ?? 0) - frac);
+  if (delta === 0 || (!i.force && delta < 0.005)) return; // в процессе чтения микродвижения не пишем
   s[i.work] = { ...prev, posFrac: frac };
   saveAll(s, true);
 }
