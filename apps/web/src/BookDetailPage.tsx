@@ -2534,7 +2534,7 @@ function VerseReader({ semanticHeading = false, splitReader = false, navigationF
       if (id !== "purport" && id !== "synonyms") return;
       const box = vScrollRef.current;
       const target = box?.querySelector<HTMLElement>("#" + id);
-      if (box && target) box.scrollTop += target.getBoundingClientRect().top - box.getBoundingClientRect().top;
+      if (box && target) box.scrollTop += target.getBoundingClientRect().top - box.getBoundingClientRect().top - 20;   // заголовок раздела виден целиком
     };
     reveal();
     const unsubscribe = subscribeNav(reveal);
@@ -2857,7 +2857,8 @@ export function BookDetailPage({ book, onBack, onDonate, onOpenCart, about, auth
       if (!narrowReader && readerReturnFocus.current && readerReturnTop.current !== null) {
         alignReaderRow(readerReturnFocus.current, readerReturnTop.current);
       }
-      root?.querySelector<HTMLElement>(".rd-verse > header button")?.focus({ preventScroll: true });
+      // По прямой ссылке фокус не переносится: иначе на стрелке «Назад» стоит обводка, хотя клавиатуры никто не касался.
+      if (readerReturnFocus.current) root?.querySelector<HTMLElement>(".rd-verse > header button")?.focus({ preventScroll: true });
     } else {
       const opener = readerReturnFocus.current, ref = readerReturnRef.current, top = readerReturnTop.current;
       readerReturnTop.current = null;
