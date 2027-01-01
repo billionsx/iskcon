@@ -26,40 +26,31 @@
    "ru": "Шрила Сварупа Дамодара Госвами, проявленный в Махабхава Дхаме"
   }
  },
- "godavari-b": {
+ "godavari-c": {
   "kind": "image",
   "w": 1920,
-  "h": 1285,
+  "h": 797,
   "alt": {
-   "en": "Sunset over the Godāvarī at Rajahmundry, the arch bridge and the bathing ghat",
-   "ru": "Закат над Годавари у Раджамандри, арочный мост и гхат"
+   "en": "The Godāvarī among wooded hills: still water and a long sandbank",
+   "ru": "Годавари среди лесистых холмов: тихая вода и длинная песчаная отмель"
   }
  },
- "puri-temple-b": {
+ "puri-temple-c": {
   "kind": "image",
   "w": 1920,
-  "h": 1371,
+  "h": 963,
   "alt": {
-   "en": "The temple of Lord Jagannātha in Puri at blue hour",
-   "ru": "Храм Господа Джаганнатхи в Пури в синий час"
+   "en": "The stone spire of the temple of Lord Jagannātha in Purī above the old wall, a palm beside it",
+   "ru": "Каменный шпиль храма Господа Джаганнатхи в Пури над старой стеной, рядом пальма"
   }
  },
- "puri-shore-b": {
+ "puri-shore-c": {
   "kind": "image",
   "w": 1920,
-  "h": 1234,
+  "h": 1152,
   "alt": {
-   "en": "Sunrise over the waves on the sea shore at Puri",
+   "en": "Sunrise over the waves on the sea shore at Purī",
    "ru": "Восход над волнами на берегу моря в Пури"
-  }
- },
- "remuna-b": {
-  "kind": "image",
-  "w": 1920,
-  "h": 1440,
-  "alt": {
-   "en": "The painted front of the Khirachora Gopīnātha temple at Remuna under a blue sky",
-   "ru": "Расписной фасад храма Кшира-чоры Гопинатхи в Ремуне под синим небом"
   }
  }
 }

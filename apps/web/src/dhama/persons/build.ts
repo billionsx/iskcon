@@ -36,7 +36,7 @@ export function check(ps: Persona[], repo?: string): string[] {
     if ((["en", "ru"] as Lang[]).some((l) => typeof o[l] === "string")) {
       for (const l of ALL) if (typeof o[l] !== "string" || !(o[l] as string).trim()) bad.push(`${at}: нет текста на языке «${l}»`);
       if (/[А-Яа-яЁё]/.test(String(o.en ?? ""))) bad.push(`${at}: в английском тексте русские буквы`);
-      if (!quote) for (const [re, why] of RU_BANNED) if (re.test(String(o.ru ?? "").replace(/Гауранг[а-яё]+ ?Махапрабху/g, "").replace(/Шримати Радхаран[а-яё]+/g, "").replace(/Радха Кришна Лил[а-яё]+/g, "").replace(/«Гаура-ганоддеша-дипик[а-яё]+»/g, ""))) bad.push(`${at}: ${why}`);
+      if (!quote) for (const [re, why] of RU_BANNED) if (re.test(String(o.ru ?? "").replace(/Махабхава Сварупини Гауранги Шри Радха/g, "").replace(/Гауранг[а-яё]+ ?Махапрабху/g, "").replace(/Шримати Радхаран[а-яё]+/g, "").replace(/Радха Кришна Лил[а-яё]+/g, "").replace(/«Гаура-ганоддеша-дипик[а-яё]+»/g, ""))) bad.push(`${at}: ${why}`);
       return;
     }
     for (const [k, x] of Object.entries(o)) words(x, `${at}.${k}`, quote);

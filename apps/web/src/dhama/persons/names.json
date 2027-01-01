@@ -15,7 +15,10 @@
  },
  {
   "id": "book-tlc",
-  "page": "/prabhupada-books",
+  "page": {
+   "en": "/prabhupada-books/teachings-of-lord-caitanya",
+   "ru": "/prabhupada-books"
+  },
   "ru": "«Учени[а-я]+[  ]Шри[  ]Чайтаньи»",
   "en": "Teachings[  ]of[  ]Lord[  ]Caitanya"
  },

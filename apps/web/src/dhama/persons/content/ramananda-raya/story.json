@@ -153,7 +153,7 @@
   "own": {
    "tab": {
     "en": "Before the meeting",
-    "ru": "До встречи"
+    "ru": "Перед встречей"
    },
    "items": [
     {
@@ -204,8 +204,8 @@
   },
   "own": {
    "tab": {
-    "en": "Godāvarī",
-    "ru": "Годавари"
+    "en": "Meeting on the Godāvarī",
+    "ru": "Встреча на Годавари"
    },
    "items": [
     {
@@ -422,7 +422,7 @@
     "ru": "Годавари у Раджамандри, штат Андхра-Прадеш, Индия"
    }
   },
-  "media": "godavari-b"
+  "media": "godavari-c"
  },
  {
   "id": "talk",
@@ -458,7 +458,7 @@
   ],
   "own": {
    "tab": {
-    "en": "The talk",
+    "en": "The conversation",
     "ru": "Беседа"
    },
    "steps": [
@@ -558,7 +558,7 @@
     "ru": "в одном образе"
    },
    "tab": {
-    "en": "The real form",
+    "en": "The true form",
     "ru": "Истинный образ"
    },
    "more": {
@@ -584,8 +584,8 @@
   },
   "own": {
    "tab": {
-    "en": "The return",
-    "ru": "Возвращение"
+    "en": "Second meeting",
+    "ru": "Вторая встреча"
    },
    "items": [
     {
@@ -656,8 +656,8 @@
   },
   "own": {
    "tab": {
-    "en": "Purī",
-    "ru": "Пури"
+    "en": "Coming to Purī",
+    "ru": "Приезд в Пури"
    },
    "items": [
     {
@@ -838,12 +838,7 @@
       "ru": "Мадхья-лила, глава 16"
      },
      "read": "madhya/16",
-     "cite": "m16_154",
-     "media": "remuna-b",
-     "cap": {
-      "en": "Khirachora Gopīnātha temple, Remuna, Odisha, India",
-      "ru": "Храм Кшира-чоры Гопинатхи, Ремуна, штат Одиша, Индия"
-     }
+     "cite": "m16_154"
     },
     {
      "title": {
@@ -875,11 +870,11 @@
     "ru": "К сцене"
    },
    "cap": {
-    "en": "The temple of Lord Jagannātha, Puri, Odisha, India",
-    "ru": "Храм Господа Джаганнатхи, Пури, штат Одиша, Индия"
+    "en": "The temple of Lord Jagannātha, Puri, Orissa, India",
+    "ru": "Храм Господа Джаганнатхи, Пури, штат Орисса, Индия"
    }
   },
-  "media": "puri-temple-b"
+  "media": "puri-temple-c"
  },
  {
   "id": "act5",
@@ -898,8 +893,8 @@
   },
   "own": {
    "tab": {
-    "en": "Beside Him",
-    "ru": "Рядом"
+    "en": "Years in Purī",
+    "ru": "Годы в Пури"
    },
    "items": [
     {
@@ -1172,11 +1167,11 @@
     "ru": "К сцене"
    },
    "cap": {
-    "en": "The sea shore at Puri, Odisha, India",
-    "ru": "Берег моря в Пури, штат Одиша, Индия"
+    "en": "The sea shore at Puri, Orissa, India",
+    "ru": "Берег моря в Пури, штат Орисса, Индия"
    }
   },
-  "media": "puri-shore-b"
+  "media": "puri-shore-c"
  },
  {
   "id": "path",
@@ -1201,8 +1196,8 @@
   ],
   "own": {
    "tab": {
-    "en": "Places",
-    "ru": "Места"
+    "en": "Map of the path",
+    "ru": "Карта пути"
    },
    "stops": [
     {
@@ -1240,8 +1235,8 @@
      },
      "cite": "m11_15",
      "now": {
-      "en": "Today: the city of Puri, Odisha, India",
-      "ru": "Сегодня: город Пури, штат Одиша, Индия"
+      "en": "Today: the city of Puri, Orissa, India",
+      "ru": "Сегодня: город Пури, штат Орисса, Индия"
      },
      "map": "https://www.google.com/maps/search/?api=1&query=19.8049,85.8182"
     },
@@ -1260,8 +1255,8 @@
      },
      "cite": "m16_101",
      "now": {
-      "en": "Today: the city of Cuttack, Odisha, India",
-      "ru": "Сегодня: город Каттак, штат Одиша, Индия"
+      "en": "Today: the city of Cuttack, Orissa, India",
+      "ru": "Сегодня: город Каттак, штат Орисса, Индия"
      },
      "map": "https://www.google.com/maps/search/?api=1&query=20.4625,85.883"
     },
@@ -1280,8 +1275,8 @@
      },
      "cite": "m16_153",
      "now": {
-      "en": "Today: Remuna near Balasore, Odisha, India",
-      "ru": "Сегодня: Ремуна близ города Баласор, штат Одиша, Индия"
+      "en": "Today: Remuna near Balasore, Orissa, India",
+      "ru": "Сегодня: Ремуна близ города Баласор, штат Орисса, Индия"
      },
      "map": "https://www.google.com/maps/search/?api=1&query=21.53,86.87"
     }
@@ -1367,14 +1362,14 @@
       "ru": "В Махабхава Дхаме"
      },
      "text": {
-      "en": "The words Rasarāja and Mahābhāva from this conversation stand in the name of the Deity of Mahābhāva Dhāma: Nitāi Mahābhāva Rasarāja Gaurāṅga Mahāprabhu.",
-      "ru": "Слова «Расарадж» и «Махабхава» из этой беседы стоят в имени Божества Махабхава Дхамы: Нитай Махабхава Расарадж Гауранга Махапрабху."
+      "en": "The names Rasarāja and Mahābhāva from this conversation entered the names of the Deities of Mahābhāva Dhāma: Nitāi Mahābhāva Rasarāja Gaurāṅga Mahāprabhu; Mahābhāva Svarūpiṇī Gaurāṅgī Śrī Rādhā and Her beloved Rasika Śekhara Rasarāja Śyāmasundara.",
+      "ru": "Имена «Расарадж» и «Махабхава» из этой беседы вошли в имена Божеств Махабхава Дхамы: Нитай Махабхава Расарадж Гауранга Махапрабху; Махабхава Сварупини Гауранги Шри Радха и Её возлюбленный Расика Шекхар Расарадж Шьямасундара."
      }
     }
    ],
    "tab": {
-    "en": "Today",
-    "ru": "Сегодня"
+    "en": "In our days",
+    "ru": "В наши дни"
    }
   }
  },
@@ -1415,8 +1410,8 @@
     "ru": "Что сказано ещё"
    },
    "tab": {
-    "en": "Two līlās",
-    "ru": "Две лилы"
+    "en": "In two līlās",
+    "ru": "В двух лилах"
    }
   }
  },
@@ -1445,79 +1440,85 @@
    "items": [
     {
      "kind": {
-      "en": "One with him",
-      "ru": "Одно с ним"
+      "en": "Said of Śrīla Rāmānanda Rāya: “Rāmānanda Rāya and I are one”",
+      "ru": "Сказал о Шриле Рамананде Рае: «Рамананда Рай и Я суть одно»"
      },
      "name": {
       "en": "Gaurāṅga Mahāprabhu",
       "ru": "Гауранга Махапрабху"
      },
-     "cite": "a134"
+     "cite": "a134",
+     "to": "gauranga"
     },
     {
      "kind": {
-      "en": "Companion",
-      "ru": "Спутник"
+      "en": "To him and to Śrīla Rāmānanda Rāya Gaurāṅga Mahāprabhu revealed His feelings at night",
+      "ru": "Ему и Шриле Рамананде Раю Гауранга Махапрабху по ночам открывал Свои чувства"
      },
      "name": {
       "en": "Śrīla Svarūpa Dāmodara Gosvāmī",
       "ru": "Шрила Сварупа Дамодара Госвами"
      },
      "cite": "a14_40",
-     "media": "svarupa"
+     "media": "svarupa",
+     "to": "svarupa-damodara"
     },
     {
      "kind": {
-      "en": "He sent Gaurāṅga Mahāprabhu to him",
-      "ru": "Направил к нему Гаурангу Махапрабху"
+      "en": "Asked Gaurāṅga Mahāprabhu to meet Śrīla Rāmānanda Rāya",
+      "ru": "Попросил Гаурангу Махапрабху встретиться со Шрилой Раманандой Раем"
      },
      "name": {
       "en": "Śrīla Sārvabhauma Bhaṭṭācārya",
       "ru": "Шрила Сарвабхаума Бхаттачарья"
      },
-     "cite": "m764"
+     "cite": "m764",
+     "to": "sarvabhauma"
     },
     {
      "kind": {
-      "en": "Heard from him",
-      "ru": "Слушал от него"
+      "en": "At the word of Gaurāṅga Mahāprabhu heard about Kṛṣṇa from Śrīla Rāmānanda Rāya",
+      "ru": "По слову Гауранги Махапрабху слушал о Кришне от Шрилы Рамананды Рая"
      },
      "name": {
       "en": "Śrīla Pradyumna Miśra",
       "ru": "Шрила Прадьюмна Мишра"
      },
-     "cite": "a5_8"
+     "cite": "a5_8",
+     "to": "pradyumna-mishra"
     },
     {
      "kind": {
-      "en": "Released him from service",
-      "ru": "Отпустил его со службы"
+      "en": "The king whom Śrīla Rāmānanda Rāya served and who released him from service",
+      "ru": "Царь, которому служил Шрила Рамананда Рай и который отпустил его со службы"
      },
      "name": {
       "en": "King Pratāparudra",
       "ru": "Царь Пратапарудра"
      },
-     "cite": "m11_18"
+     "cite": "m11_18",
+     "to": "pratavarudra"
     },
     {
      "kind": {
-      "en": "Examined his dramas",
-      "ru": "Оценил его пьесы"
+      "en": "Śrīla Rāmānanda Rāya heard his dramas and praised them",
+      "ru": "Шрила Рамананда Рай выслушал его пьесы и восславил их"
      },
      "name": {
       "en": "Śrīla Rūpa Gosvāmī",
       "ru": "Шрила Рупа Госвами"
      },
-     "cite": "a1_193"
+     "cite": "a1_193",
+     "to": "rupa"
     }
    ],
    "note": {
-    "en": "The sources name no disciples by initiation. His conversation comes to us through the line shown above.",
-    "ru": "Учеников по посвящению источники не называют. Его беседа идёт к нам по линии, показанной выше."
+    "en": "The scriptures name no disciples initiated by Śrīla Rāmānanda Rāya.",
+    "ru": "Писания не называют учеников, которым Шрила Рамананда Рай дал посвящение."
    },
    "tab": {
-    "en": "Ties",
-    "ru": "Связи"
+    "en": "Family and ties",
+    "ru": "Семья и связи"
    },
    "tree": {
     "father": {
@@ -1534,32 +1535,39 @@
     },
     "sons": [
      {
-      "en": "Rāmānanda Rāya",
-      "ru": "Рамананда Рай"
+      "en": "Śrīla Rāmānanda Rāya",
+      "ru": "Шрила Рамананда Рай"
      },
      {
-      "en": "Gopīnātha Paṭṭanāyaka",
-      "ru": "Гопинатха Паттанаяка"
+      "en": "Śrīla Gopīnātha Paṭṭanāyaka",
+      "ru": "Шрила Гопинатха Паттанаяка"
      },
      {
-      "en": "Kalānidhi",
-      "ru": "Каланидхи"
+      "en": "Śrīla Kalānidhi",
+      "ru": "Шрила Каланидхи"
      },
      {
-      "en": "Sudhānidhi",
-      "ru": "Судханидхи"
+      "en": "Śrīla Sudhānidhi",
+      "ru": "Шрила Судханидхи"
      },
      {
-      "en": "Vāṇīnātha Nāyaka",
-      "ru": "Ванинатха Наяка"
+      "en": "Śrīla Vāṇīnātha Nāyaka",
+      "ru": "Шрила Ванинатха Наяка"
      }
     ],
     "cite": "a132",
     "eldest": {
-     "en": "the eldest",
-     "ru": "старший"
+     "en": "the eldest son",
+     "ru": "старший сын"
     },
-    "eldestCite": "m10_50"
+    "eldestCite": "m10_50",
+    "sonIds": [
+     "ramananda-raya",
+     "gopinatha-pattanayaka",
+     "kalanidhi",
+     "sudhanidhi",
+     "vaninatha-nayaka"
+    ]
    }
   }
  },
@@ -2348,6 +2356,18 @@
    "textWord": {
     "en": "Text",
     "ru": "Текст"
+   },
+   "count": {
+    "en": [
+     "verse",
+     "verses",
+     "verses"
+    ],
+    "ru": [
+     "стих",
+     "стиха",
+     "стихов"
+    ]
    }
   }
  },
@@ -2369,8 +2389,8 @@
   "media": "card",
   "own": {
    "tab": {
-    "en": "In the Dhāma",
-    "ru": "В Дхаме"
+    "en": "In Mahābhāva Dhāma",
+    "ru": "В Махабхава Дхаме"
    },
    "href": "/companions",
    "dayLabel": {

@@ -460,3 +460,46 @@ a.pl-place { text-decoration-style: dotted; cursor: pointer; }
 .pl-whos li > * { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 980px; background: rgba(255, 255, 255, .08); font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink); text-decoration: none; }
 @media (min-width: 735px) { .pl-sheet { inset: 0; width: min(560px, 92vw); height: fit-content; margin: auto; border-radius: 28px; padding: 36px; } }
 @media (prefers-reduced-motion: reduce) { .pl-sheet[open] { animation: none; } }
+
+/* ── Шкала расстояний между строками разных видов: один набор на все блоки ──
+   подпись или надзаголовок → своё имя или заголовок; заголовок → текст; слова → источник; соседние пункты; шапка сцены → её тело */
+:where([class*="b-pl-"], [class*="b-rr-"]) { --g-cap: 6px; --g-text: 12px; --g-src: 8px; --g-item: 28px; --g-part: 40px; }
+.pl-kick, .pl-when { margin-bottom: var(--g-cap); }
+.pl-lead, .pl-ept, .pl-wave blockquote { margin-top: var(--g-text); }
+.pl-where { margin-top: var(--g-cap); }
+:where([class*="b-pl-"], [class*="b-rr-"]) .pl-ref, .pl-wave .pl-ref, .pl-tree .pl-ref { margin-top: var(--g-src); }
+.pl-pair { gap: var(--g-item); margin-top: var(--g-text); }
+.pl-pair span { margin-bottom: var(--g-cap); }
+.pl-pull, .pl-wave { margin-top: var(--g-part); }
+.pl-wave li { padding-bottom: var(--g-part); }
+.pl-more { margin-top: var(--g-item); }
+
+/* семья: отец, ствол, сыновья одинаковыми строками */
+.pl-tree { margin-top: var(--g-part); padding: 28px 20px; }
+.pl-father .pl-eye, .pl-tree > .pl-eye { color: var(--gold); }
+.pl-father b { margin-top: var(--g-cap); }
+.pl-sons { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: var(--g-text); max-width: 520px; }
+.pl-sons li, .pl-sons li.me { grid-column: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 8px 20px; text-align: left; }
+.pl-sons b, .pl-sons .me b { font-family: var(--text); font-weight: 600; font-size: var(--t-body); line-height: var(--l-body); letter-spacing: var(--k-body); text-wrap: pretty; min-width: 0; }
+.pl-sons small { flex: none; }
+.pl-tree blockquote { margin-top: var(--g-item); }
+@media (min-width: 735px) { .pl-sons { grid-template-columns: minmax(0, 1fr); } }
+
+/* связи: имя, под ним прямо сказано, кем личность приходится герою страницы */
+.pl-kin { margin-top: var(--g-text); }
+.pl-kin summary { padding-block: 16px; }
+.pl-kin summary > span { gap: var(--g-cap); }
+.pl-rel { font-family: var(--text); font-weight: 400; font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); color: var(--ink-2); text-wrap: pretty; }
+.pl-kin blockquote { padding-top: 0; }
+
+/* чтение: главы строками на чёрном, стихи открываются тут же без рамки в рамке */
+.pl-read { margin-top: var(--g-part); background: none; border-radius: 0; overflow: visible; border-block: 1px solid var(--line); }
+.pl-read summary { padding: 16px 44px 16px 0; gap: 12px; }
+.pl-read summary > span { gap: var(--g-cap); }
+.pl-read summary .pl-plus { right: 0; }
+.pl-read details[open] > summary { position: relative; top: auto; background: none; }
+.pl-verses { margin: 0; padding: 4px 0 8px; background: none; border-radius: 0; gap: var(--g-item); }
+.pl-verses li p { margin-top: var(--g-cap); }
+.pl-verses li:target { outline: none; border-left: 2px solid var(--gold); padding-left: 14px; }
+.pl-read .pl-links { padding: var(--g-text) 0 24px; }
+@media (min-width: 735px) { .pl-verses { padding-inline: 0; } }
