@@ -117,3 +117,30 @@ TOTALS №122 совпали; 26/26 глав, полный порядок и ч�
 | [25](https://vedabase.io/ru/library/sb/5/25/) | 15 | 15 | — |
 | [26](https://vedabase.io/ru/library/sb/5/26/) | 40 | 40 | — |
 | **Всего** | **650** | **668** | **16** |
+
+## Песнь 6 — 19 глав; 760 записей, 851 номеров, 64 группы (+91)
+
+TOTALS №122 совпали; 19/19 глав, полный порядок и числовые интервалы подтверждены.
+
+| Глава (обычное оглавление) | Записи | Номера | Группы |
+|---|---:|---:|---|
+| [1](https://vedabase.io/ru/library/sb/6/1/) | 60 | 68 | 4-5, 13-14, 28-29, 34-36, 56-57, 58-60 |
+| [2](https://vedabase.io/ru/library/sb/6/2/) | 44 | 49 | 5-6, 9-10, 24-25, 36-37, 47-48 |
+| [3](https://vedabase.io/ru/library/sb/6/3/) | 33 | 35 | 14-15, 20-21 |
+| [4](https://vedabase.io/ru/library/sb/6/4/) | 47 | 54 | 1-2, 27-28, 35-39, 49-50 |
+| [5](https://vedabase.io/ru/library/sb/6/5/) | 40 | 44 | 4-5, 6-8, 27-28 |
+| [6](https://vedabase.io/ru/library/sb/6/6/) | 34 | 45 | 10-11, 17-18, 21-22, 24-26, 29-31, 33-36, 38-39 |
+| [7](https://vedabase.io/ru/library/sb/6/7/) | 33 | 40 | 2-8, 29-30 |
+| [8](https://vedabase.io/ru/library/sb/6/8/) | 35 | 42 | 1-2, 4-6, 8-10, 27-28, 32-33 |
+| [9](https://vedabase.io/ru/library/sb/6/9/) | 49 | 55 | 13-17, 26-27, 29-30 |
+| [10](https://vedabase.io/ru/library/sb/6/10/) | 28 | 33 | 13-14, 17-18, 19-22 |
+| [11](https://vedabase.io/ru/library/sb/6/11/) | 26 | 27 | 2-3 |
+| [12](https://vedabase.io/ru/library/sb/6/12/) | 33 | 35 | 27-29 |
+| [13](https://vedabase.io/ru/library/sb/6/13/) | 19 | 23 | 8-9, 12-13, 19-20, 22-23 |
+| [14](https://vedabase.io/ru/library/sb/6/14/) | 60 | 61 | 50-51 |
+| [15](https://vedabase.io/ru/library/sb/6/15/) | 22 | 28 | 12-15, 18-19, 21-23 |
+| [16](https://vedabase.io/ru/library/sb/6/16/) | 62 | 65 | 18-19, 53-54, 61-62 |
+| [17](https://vedabase.io/ru/library/sb/6/17/) | 38 | 41 | 2-3, 4-5, 34-35 |
+| [18](https://vedabase.io/ru/library/sb/6/18/) | 73 | 78 | 3-4, 12-13, 27-28, 33-34, 66-67 |
+| [19](https://vedabase.io/ru/library/sb/6/19/) | 24 | 28 | 2-3, 19-20, 26-28 |
+| **Всего** | **760** | **851** | **64** |
