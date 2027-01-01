@@ -12,10 +12,10 @@ const labels = {
  en: { title:"Śrīla Prabhupāda Photo Archive", place:"New York", date:"1976", photographer:"Visakha", description:"216 archival photographs, New York, 1976.", search:"Search by archive number, year or place", reset:"Reset", more:"Show more", open:"View photograph", close:"Close", previous:"Previous photograph", next:"Next photograph", rights:"Rights: BBT", source:"Source", original:"Original scan", empty:"No photographs match. Reset your search.", result:"photographs", loading:"Loading photograph…", unknownAddress:"Photograph not found:", error:"Photograph unavailable. Try the original scan." },
  ru: { title:"Фотоархив Шрилы Прабхупады", place:"Нью‑Йорк", date:"1976 год", photographer:"Вишакха", description:"216 архивных фотографий, Нью‑Йорк, 1976 год.", search:"Поиск по номеру, году или месту", reset:"Сбросить", more:"Показать ещё", open:"Открыть фотографию", close:"Закрыть", previous:"Предыдущая фотография", next:"Следующая фотография", rights:"Правообладатель: BBT", source:"Источник", original:"Оригинал скана", empty:"Ничего не найдено. Сбросьте поиск.", result:"фото", loading:"Фотография загружается…", unknownAddress:"Фотография не найдена:", error:"Фотография недоступна. Откройте оригинал скана." }
 };
-function render(l: "en" | "ru", css: string, js: string) {
+function render(l: "en" | "ru", css: string, js: string, theme: string) {
   const u=labels[l], url=at(l,PHOTOS), menu:Menu={l,here:PHOTOS,name:u.title,title:u.title,places:[{label:u.title,href:"#archive"}]};
   const card=(p:Photo,i:number)=>`<article id="${p.id}"><a class="ph-tile" href="#${p.id}" data-photo="${p.id}" aria-label="${u.open} ${p.id.toUpperCase()}"><img src="/media/sp-archive/small/${p.id}.webp" width="${p.width}" height="${p.height}" loading="${i<2?"eager":"lazy"}" decoding="async" alt="${esc(u.title)}, ${u.place}, ${p.year}, ${p.id.toUpperCase()}"></a><p class="t-card">${p.id.toUpperCase()}</p></article>`;
-  return `<!doctype html><html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>${u.title} · Mahābhāva Dhāma</title><meta name="description" content="${u.description}"><meta name="theme-color" content="#000000"><meta property="og:title" content="${u.title}"><meta property="og:description" content="${u.description}"><meta property="og:url" content="${siteURL(url)}"><meta property="og:image" content="${siteURL(`/media/sp-archive/full/${batch[0].id}.webp`)}"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${siteURL(url)}">${twins(PHOTOS).map(([h,a])=>`<link rel="alternate" hreflang="${h}" href="${siteURL(a)}">`).join("")}<link rel="stylesheet" href="${css}"></head>
+  return `<!doctype html><html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>${u.title} · Mahābhāva Dhāma</title><meta name="description" content="${u.description}"><meta name="theme-color" content="${theme}"><meta property="og:title" content="${u.title}"><meta property="og:description" content="${u.description}"><meta property="og:url" content="${siteURL(url)}"><meta property="og:image" content="${siteURL(`/media/sp-archive/full/${batch[0].id}.webp`)}"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="${siteURL(url)}">${twins(PHOTOS).map(([h,a])=>`<link rel="alternate" hreflang="${h}" href="${siteURL(a)}">`).join("")}<link rel="stylesheet" href="${css}"></head>
 <body class="dhs ph-page">${globalBar(menu)}${localBar(menu)}
 <main class="ph-main" id="archive"><header><h1 class="t-title">${u.title}</h1></header>
 <form class="ph-filter"><label class="ph-find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6"/><path d="M15.4 15.4L20 20"/></svg><input class="t-body" type="search" name="q" aria-label="${u.search}" placeholder="${u.search}" autocomplete="off" enterkeyhint="search"></label><button type="reset" class="t-body" hidden>${u.reset}</button></form><div id="ph-address-status" class="t-body" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -33,12 +33,16 @@ function render(l: "en" | "ru", css: string, js: string) {
 }
 export function build(root:string,out:string|null) {
  if (batch.length!==216 || new Set(batch.map(x=>x.id)).size!==batch.length || batch.some(x=>!/^ct14-\d{3}$/.test(x.id)||x.width<=0||x.height<=0||x.year!=="1976"||x.place!=="New York"||x.indexLine!==48||x.author!=="Visakha")) throw Error("Invalid CT14 catalogue");
+ // HTML status bar must use the same canvas color as the CSS before any JS runs.
+ const standard=readFileSync(join(root,"../../standard.css"),"utf8");
+ const theme=standard.match(/(?:^|[;\s])--ground:\s*(#[0-9a-f]{6})\s*;/i)?.[1];
+ if(!theme)throw Error("Missing --ground color in standard.css");
  if(!out)return [];
  const put=(f:string,s:string)=>{ const to=join(out,f);mkdirSync(dirname(to),{recursive:true});writeFileSync(to,s);return "/"+f; };
  const text=(f:string)=>readFileSync(join(root,f),"utf8");
  const named=(ext:string,s:string)=>put(`assets/photos-${createHash("sha256").update(s).digest("hex").slice(0,10)}.${ext}`,s);
- const css=named("css",["../../standard.css","../../menu/menu.css","photos.css"].map(text).join("\n"));
+ const css=named("css",[standard,text("../../menu/menu.css"),text("photos.css")].join("\n"));
  const js=named("js",text("../../menu/menu.client.js").replace(/^export /gm,"")+"\n"+text("client.js")+"\nwireMenu(document.body); wireFoot(document.body); wirePhotos();");
- return (["en","ru"] as const).map(l=>put(`photo-pages/${l}.html`,render(l,css,js)));
+ return (["en","ru"] as const).map(l=>put(`photo-pages/${l}.html`,render(l,css,js,theme)));
 }
 if((import.meta as unknown as { main?: boolean }).main)console.log(build(import.meta.dirname,process.argv[2]??null));
