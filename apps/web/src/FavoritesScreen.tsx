@@ -265,6 +265,7 @@ function Tile({ it, sref }: { it: FavItem; sref: ScriptureRef | null }) {
 function Row({ it, first, last, onTap, onRemove, reduce, notes }: { it: FavItem; first: boolean; last: boolean; onTap: () => void; onRemove: () => void; reduce: boolean; notes: Note[] }) {
   const [dx, setDx] = useState(0);
   const [removing, setRemoving] = useState(false);
+  const removingOnce = useRef(false);
   const drag = useRef(false);
   const moved = useRef(false);
   const start = useRef(0);
@@ -276,7 +277,7 @@ function Row({ it, first, last, onTap, onRemove, reduce, notes }: { it: FavItem;
   const revealAction = () => { setDx(-REVEAL); };
   const cancelSwipe = () => { drag.current = false; setDx(0); };
 
-  const commit = () => { if (reduce) { onRemove(); return; } setRemoving(true); window.setTimeout(onRemove, 240); };
+  const commit = () => { if (removingOnce.current) return; removingOnce.current = true; if (reduce) { onRemove(); return; } setRemoving(true); window.setTimeout(onRemove, 240); };
   const onNote = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (dx !== 0) { setDx(0); return; }
