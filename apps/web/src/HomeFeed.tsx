@@ -95,40 +95,58 @@ function renderRich(rich: TgSeg[], clampTo: number | null): React.ReactNode[] {
 }
 
 /* ── лайтбокс: фото поста на весь экран, листание, закрытие ── */
-function PhotoLightbox({ photos, index, onIndex, onClose }: {
-  photos: string[]; index: number; onIndex: (i: number) => void; onClose: () => void;
+type PhotoFrame = { index: number; full: string; display: string };
+type PhotoView = { index: number; frames: PhotoFrame[] };
+
+function PhotoLightbox({ frames, initial, onClose }: {
+  frames: PhotoFrame[]; initial: number; onClose: () => void;
 }) {
-  const total = photos.length;
-  const go = (d: number) => onIndex((index + d + total) % total);
+  const [index, setIndex] = useState(initial);
+  const [fallback, setFallback] = useState<number[]>([]);
+  const [dead, setDead] = useState<number[]>([]);
+  const available = frames.filter((f) => !dead.includes(f.index));
+  const total = available.length;
+  const current = available.find((f) => f.index === index) ?? available.find((f) => f.index > index) ?? available[0];
+  const pos = current ? available.indexOf(current) : 0;
+  const src = current ? (fallback.includes(current.index) ? current.display : current.full) : "";
+  const go = (d: number) => { if (total > 1) setIndex(available[(pos + d + total) % total].index); };
+  const fail = (frame: PhotoFrame, attempted: string) => {
+    if (frame.display && attempted !== frame.display) setFallback((v) => v.includes(frame.index) ? v : [...v, frame.index]);
+    else setDead((v) => v.includes(frame.index) ? v : [...v, frame.index]);
+  };
   useEffect(() => {
     const prevOv = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = prevOv; };
+  }, []);
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       else if (e.key === "ArrowLeft" && total > 1) go(-1);
       else if (e.key === "ArrowRight" && total > 1) go(1);
     };
     window.addEventListener("keydown", onKey);
-    return () => { document.body.style.overflow = prevOv; window.removeEventListener("keydown", onKey); };
+    return () => window.removeEventListener("keydown", onKey);
   });
   const round: React.CSSProperties = { position: "absolute", width: 40, height: 40, borderRadius: "50%", border: "none", background: "rgba(255,255,255,0.16)", color: "#fff", display: "grid", placeItems: "center", cursor: "pointer", backdropFilter: "blur(8px)", WebkitTapHighlightColor: "transparent", zIndex: 2 };
   return (
     <div role="dialog" aria-modal="true" aria-label="Фото" onClick={onClose}
       style={{ position: "fixed", inset: 0, zIndex: 96, background: "#000", overflow: "hidden" }}>
       {/* Размытая подложка из текущего кадра — закрывает поля у вертикальных фото (как в сторис). */}
-      <div aria-hidden style={{ position: "absolute", inset: 0, backgroundImage: `url("${photos[index]}")`, backgroundSize: "cover", backgroundPosition: "center", filter: "blur(34px) brightness(0.5)", transform: "scale(1.18)" }} />
+      {src && <div aria-hidden style={{ position: "absolute", inset: 0, backgroundImage: `url("${src}")`, backgroundSize: "cover", backgroundPosition: "center", filter: "blur(34px) brightness(0.5)", transform: "scale(1.18)" }} />}
       {/* Бокс img = строго экран (position:absolute; inset:0 → ОПРЕДЕЛЁННАЯ высота, без грид-багов
           с max-height:100%: из-за них вертикальные кадры не ограничивались по высоте, тянулись на
           всю ширину и обрезались снизу). objectFit:contain показывает кадр ЦЕЛИКОМ — мурти не режем. */}
-      <img src={photos[index]} alt="" onClick={(e) => e.stopPropagation()}
+      {current && src ? <img key={current.index + ":" + src} src={src} alt="" onClick={(e) => e.stopPropagation()} onError={() => fail(current, src)}
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain", objectPosition: "center", imageOrientation: "from-image" }} />
+        : <p role="status" style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", margin: 0, padding: 24, textAlign: "center", color: "var(--color-label-2)" }}>Фото временно недоступны.</p>}
       <button type="button" aria-label="Закрыть" onClick={onClose}
         style={{ ...round, top: "calc(env(safe-area-inset-top,0px) + 14px)", right: 14 }}>
         <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
       </button>
       {total > 1 && (
         <>
-          <span style={{ position: "absolute", top: "calc(env(safe-area-inset-top,0px) + 23px)", left: 16, fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", fontWeight: 600, color: "rgba(255,255,255,0.85)", zIndex: 2 }}>{index + 1} / {total}</span>
+          <span style={{ position: "absolute", top: "calc(env(safe-area-inset-top,0px) + 23px)", left: 16, fontFamily: "var(--font-text)", fontSize: "var(--text-footnote)", fontWeight: 600, color: "rgba(255,255,255,0.85)", zIndex: 2 }}>{pos + 1} / {total}</span>
           <button type="button" aria-label="Предыдущее" onClick={(e) => { e.stopPropagation(); go(-1); }} style={{ ...round, left: 14, top: "50%", marginTop: -20 }}>
             <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
@@ -144,7 +162,7 @@ function PhotoLightbox({ photos, index, onIndex, onClose }: {
 /* ── медиа: 1 фото — натурально; 2+ — свайп-карусель с точками; видео ──
  *  Кадр показываем ЦЕЛИКОМ (contain) поверх размытой подложки — без обрезки и
  *  cover-увеличения. Счётчик «1/9» — слева сверху (справа сверху живут действия). */
-function PostMedia({ p, onOpen, onGone }: { p: TgPost; onOpen: (i: number) => void; onGone?: () => void }) {
+function PostMedia({ p, onOpen, onGone }: { p: TgPost; onOpen: (v: PhotoView) => void; onGone?: () => void }) {
   // ВНУТРИ ленты показываем display-размер (photos, ~1440 — ровно под ширину карусели
   // даже при 3× DPR). Полноразмер (photosFull, ~2560) тянуть в ленту НЕЛЬЗЯ: на телефоне
   // ~380px это ×2 лишних пикселей и мегабайты трафика на LTE (был самый медленный запрос
@@ -173,6 +191,7 @@ function PostMedia({ p, onOpen, onGone }: { p: TgPost; onOpen: (i: number) => vo
   const [again, setAgain] = useState<number[]>([]);
   const [dead, setDead] = useState<number[]>([]);
   const probed = useRef(false);
+  const decoded = useRef(new Map<number, string>());
   const failed = (i: number) => {
     if (!again.includes(i)) { setAgain((a) => [...a, i]); return; }
     if (!dead.includes(i)) setDead((d) => (d.includes(i) ? d : [...d, i]));
@@ -197,7 +216,13 @@ function PostMedia({ p, onOpen, onGone }: { p: TgPost; onOpen: (i: number) => vo
   const onDown = (e: React.PointerEvent) => { downRef.current = { x: e.clientX, y: e.clientY, t: Date.now() }; };
   const tryOpen = (i: number, e: React.MouseEvent) => {
     const d = downRef.current;
-    if (d && Math.hypot(e.clientX - d.x, e.clientY - d.y) <= 10 && Date.now() - d.t <= 600) onOpen(i);
+    if (d && Math.hypot(e.clientX - d.x, e.clientY - d.y) <= 10 && Date.now() - d.t <= 600 && decoded.current.has(i)) {
+      onOpen({ index: i, frames: order.map((k) => ({
+        index: k,
+        full: p.photosFull?.[k] || display[k],
+        display: decoded.current.get(k) || srcOf(k, fitW(display[k])),
+      })) });
+    }
   };
 
   const onScroll = () => {
@@ -214,7 +239,7 @@ function PostMedia({ p, onOpen, onGone }: { p: TgPost; onOpen: (i: number) => vo
     return (
       <div onPointerDown={onDown} onClick={(e) => tryOpen(0, e)}
         style={{ background: "var(--color-bg)", backgroundImage: preview[0] && preview[0] !== display[0] ? `url("${preview[0]}")` : undefined, backgroundSize: "cover", backgroundPosition: "center" }}>
-        <img src={srcOf(0, fitW(display[0]))} alt="" loading="lazy" decoding="async" onError={() => failed(0)}
+        <img src={srcOf(0, fitW(display[0]))} alt="" loading="lazy" decoding="async" onError={() => failed(0)} onLoad={(e) => { decoded.current.set(0, e.currentTarget.currentSrc || e.currentTarget.src); }}
           style={{ width: "100%", height: "auto", display: "block", cursor: "zoom-in", imageOrientation: "from-image" }} />
       </div>
     );
@@ -245,7 +270,7 @@ function PostMedia({ p, onOpen, onGone }: { p: TgPost; onOpen: (i: number) => vo
               {near && preview[i] && <div aria-hidden style={{ position: "absolute", inset: 0, backgroundImage: `url("${tiny(preview[i])}")`, backgroundSize: "cover", backgroundPosition: "center", filter: "blur(30px) brightness(0.55)", transform: "scale(1.15)" }} />}
               {near && (
                 <img src={srcOf(i, fitW(src))} alt="" loading="lazy" decoding="async" onClick={(e) => tryOpen(i, e)} onError={() => failed(i)}
-                  onLoad={j === 0 ? (e) => { const n = e.currentTarget; if (n.naturalWidth && n.naturalHeight) setAr(n.naturalWidth / n.naturalHeight); } : undefined}
+                  onLoad={(e) => { const n = e.currentTarget; decoded.current.set(i, n.currentSrc || n.src); if (j === 0 && n.naturalWidth && n.naturalHeight) setAr(n.naturalWidth / n.naturalHeight); }}
                   style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain", objectPosition: "center", cursor: "zoom-in", imageOrientation: "from-image" }} />
               )}
             </div>
@@ -271,6 +296,7 @@ function PostMedia({ p, onOpen, onGone }: { p: TgPost; onOpen: (i: number) => vo
  * внутри приложения, без ухода на t.me. Высоту iframe берём из resize-сообщений Telegram. */
 function VideoBox({ v, id }: { v: TgVideo; id: string }) {
   const [playing, setPlaying] = useState(false);
+  const [posterFailed, setPosterFailed] = useState(false);
   // ЗКН-Пл005: незамирроренное видео НЕ встраивается сырым Telegram-виджетом в ленту
   // («Media is too big»). Пока зеркало archive.org не готово — открываем пост в
   // Telegram новой вкладкой, а в ленте остаётся только наша опрятная превью-карточка.
@@ -280,7 +306,7 @@ function VideoBox({ v, id }: { v: TgVideo; id: string }) {
   if (playing && v.src) {
     return (
       <div style={{ background: "#000" }}>
-        <video src={v.src} poster={v.thumb || undefined} controls autoPlay playsInline preload="metadata"
+        <video src={v.src} poster={!posterFailed ? v.thumb || undefined : undefined} controls autoPlay playsInline preload="metadata"
           onError={() => setPlaying(false)}
           style={{ width: "100%", display: "block", maxHeight: "80vh", background: "#000", ...(v.round ? { aspectRatio: "1 / 1", borderRadius: "50%", objectFit: "cover", maxWidth: 320, margin: "14px auto" } : {}) }} />
       </div>
@@ -291,8 +317,8 @@ function VideoBox({ v, id }: { v: TgVideo; id: string }) {
       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } }}
       style={{ position: "relative", cursor: "pointer", background: "#000", WebkitTapHighlightColor: "transparent",
         ...(v.round ? { width: 240, height: 240, borderRadius: "50%", overflow: "hidden", margin: "14px auto" } : {}) }}>
-      {v.thumb
-        ? <img src={v.thumb} alt="" loading="lazy" style={{ width: "100%", height: v.round ? "100%" : undefined, display: "block", objectFit: "cover", ...(v.round ? {} : { aspectRatio: "16 / 9" }) }} />
+      {v.thumb && !posterFailed
+        ? <img src={v.thumb} alt="" loading="lazy" onError={() => setPosterFailed(true)} style={{ width: "100%", height: v.round ? "100%" : undefined, display: "block", objectFit: "cover", ...(v.round ? {} : { aspectRatio: "16 / 9" }) }} />
         : <img src={COVER_FALLBACK} alt="" loading="lazy" style={{ width: "100%", aspectRatio: v.round ? "1 / 1" : "16 / 9", objectFit: "cover", borderRadius: v.round ? "50%" : undefined }} />}
       {false && <div style={{ aspectRatio: v.round ? "1 / 1" : "16 / 9", background: "var(--color-glass-regular)" }} />}
       <span aria-hidden style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center" }}>
@@ -446,7 +472,7 @@ async function downloadPostPdf(p: TgPost, flash: (m: string) => void) {
 export function FeedPost({ p, open, onToggle, onDonate, flash }: {
   p: TgPost; open: boolean; onToggle: () => void; onDonate?: () => void; flash: (m: string) => void;
 }) {
-  const [view, setView] = useState<number | null>(null);
+  const [view, setView] = useState<PhotoView | null>(null);
   const [menu, setMenu] = useState(false);
   const [qr, setQr] = useState(false);
   const [report, setReport] = useState(false);
@@ -455,7 +481,7 @@ export function FeedPost({ p, open, onToggle, onDonate, flash }: {
   const favKey = `post:${p.id}`;
   const favMeta = { t: head.slice(0, 140), s: fmtDate(p.date), h: `/post/${p.id}` };
   const long = p.text.length > 220;
-  const hasMedia = p.photos.length > 0 || p.videos.length > 0;
+  const hasMedia = p.photos.length > 0 || (p.photosFull?.length ?? 0) > 0 || p.videos.length > 0;
   const [mediaGone, setMediaGone] = useState(false);
   // Даршан-посты синтезируются из D1 и в Telegram-канале их нет — share/QR/report ведут
   // на пост в приложении, пункт «Открыть в Telegram» скрыт.
@@ -473,8 +499,6 @@ export function FeedPost({ p, open, onToggle, onDonate, flash }: {
     else if (id === "report") { setReport(true); }
   };
 
-  // Синтезированный даршан (id «d…») без единого живого кадра — это пустая подпись: пост скрываем.
-  if (mediaGone && /^d\d+$/.test(p.id)) return null;
   return (
     <article style={{ overflow: "hidden", ...fill }}>
       {/* медиа с действиями оверлеем — по эталону BookHeroCard (♥ + ⋯) */}
@@ -494,6 +518,8 @@ export function FeedPost({ p, open, onToggle, onDonate, flash }: {
           </span>
         </div>
       )}
+
+      {(mediaGone || (isDar && !hasMedia)) && <p role="status" style={{ margin: "8px 14px 0", fontFamily: "var(--font-text)", fontSize: "var(--text-subhead)", color: "var(--color-label-2)" }}>Фото временно недоступны.</p>}
 
       {/* подпись + техданные (дата · просмотры) */}
       <div style={{ padding: "11px 14px 0" }}>
@@ -518,7 +544,7 @@ export function FeedPost({ p, open, onToggle, onDonate, flash }: {
       </div>
 
       {/* лайтбокс + шиты */}
-      {view !== null && (p.photosFull?.length || p.photos.length) > 0 && <PhotoLightbox photos={p.photosFull ?? p.photos} index={view} onIndex={setView} onClose={() => setView(null)} />}
+      {view && <PhotoLightbox frames={view.frames} initial={view.index} onClose={() => setView(null)} />}
       <BookMenuSheet open={menu} onClose={() => setMenu(false)} onSelect={onPick} variant="post" noTelegram={isDar} noPdf={p.audios.length > 0} />
       {qr && <QrSheet url={shareUrl} data={{ kind: "card", title: head, subtitle: fmtDate(p.date) }} onClose={() => setQr(false)} />}
       <ReportSheet open={report} onClose={() => setReport(false)} context={`Лента · пост ${shareUrl}`} />
@@ -535,7 +561,7 @@ export type FeedFilterKind = "photo" | "video" | "audio" | "file" | "link";
 /* Есть ли у поста ТГ медиа запрошенного типа — предикат линз (Фото/Видео/Аудио/…). */
 function postHasKind(p: TgPost, k: FeedFilterKind): boolean {
   switch (k) {
-    case "photo": return p.photos.length > 0;
+    case "photo": return p.photos.length > 0 || (p.photosFull?.length ?? 0) > 0;
     case "video": return p.videos.length > 0;
     case "audio": return p.audios.some((a) => a.kind === "voice" || a.kind === "audio");
     case "file": return p.audios.some((a) => a.kind === "file");
