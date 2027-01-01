@@ -1,0 +1,20 @@
+  окно place-puri: 93…664 из 664
+
+══ /ru/gaurakishora-das-babaji 390 · экранов 35.1 · находок 0 · 44 с
+  окно place-puri: 115…664 из 664
+
+══ /gaurakishora-das-babaji 390 · экранов 34.1 · находок 0 · 37 с
+
+══ /ru/jagannatha-das-babaji 390 · экранов 25.7 · находок 0 · 27 с
+
+══ /jagannatha-das-babaji 390 · экранов 25.5 · находок 0 · 27 с
+  окно place-puri: 93…664 из 664
+
+══ /ru/praudha-maya 390 · экранов 44.1 · находок 1 · 48 с
+  предлог в конце строки: 1
+    b-pl-wave > pl-what ×1 | Нитьянанды Прабху в / «Шри Навадвипа-дхама-
+  помеха: картинок без снимка 5 (/media/persona/praudha-maya/jananivasa-640.webp грузится, /media/persona/praudha-maya/devi-side-640.webp грузится, /media/persona/praudha-maya/shila-640.webp грузится, /media/persona/praudha-maya/devi-front-640.webp грузится, /media/persona/praudha-maya/madana-gopala-640.webp грузится); с сайта не пришло 0 ()
+  окно place-puri: 115…664 из 664
+
+══ /praudha-maya 390 · экранов 43.3 · находок 0 · 48 с
+  помеха: картинок без снимка 5 (/media/persona/praudha-maya/jananivasa-640.webp грузится, /media/persona/praudha-maya/devi-side-640.webp грузится, /media/persona/praudha-maya/shila-640.webp грузится, /media/persona/praudha-maya/devi-front-640.webp грузится, /media/persona/praudha-maya/madana-gopala-640.webp грузится); с сайта не пришло 0 ()
