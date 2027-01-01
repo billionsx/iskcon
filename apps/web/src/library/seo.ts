@@ -60,7 +60,7 @@ function passageDescription(s: string): string {
   let sentence = "", fragment = "";
   for (let i = 0; i < 160; i++) {
     const c = text[i];
-    if (stack.at(-1) === c) stack.pop();
+    if (stack[stack.length - 1] === c) stack.pop();
     else if (pairs[c]) stack.push(pairs[c]);
     if (text[i + 1] !== " ") continue;
     const prefix = text.slice(0, i + 1);
