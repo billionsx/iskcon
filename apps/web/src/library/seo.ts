@@ -142,7 +142,7 @@ export async function fillLibrary(path: string, origin: string, store: Store): P
     /* одной строки о книге мало: дальше идут имена её глав */
     const heads = list.filter((c) => /^\d/.test(c.number)).map((c) => bare(c.title_ru)).filter((x) => !/^(?:Текст|Text|Глава|Chapter) \d+$/i.test(x)), about = book.about[l];
     const says = about.length > 110 || !heads.length ? about : lead(`${about} ${heads.join(". ")}`, 170).replace(/\. [^.]*…$/, ".");
-    return { title: `${title}. ${who}`, description: says, files, ld: { "@context": "https://schema.org", ...ldBook }, hint: { way, twins: Object.fromEntries(has.map((x) => [x, `${libBase(side, x)}/${book.slug}`])) }, html: `<h1>${esc(title)}</h1><p>${esc(who)}</p><p>${esc(about)}</p>${start}<h2>${UI.contents[l]}</h2>${inside}${journalNav}<p>${link(root, name)}</p>` };
+    return { title: book.seoTitle?.[l] ?? `${title}. ${who}`, description: says, files, ld: { "@context": "https://schema.org", ...ldBook }, hint: { way, twins: Object.fromEntries(has.map((x) => [x, `${libBase(side, x)}/${book.slug}`])) }, html: `<h1>${esc(title)}</h1><p>${esc(who)}</p><p>${esc(about)}</p>${start}<h2>${UI.contents[l]}</h2>${inside}${journalNav}<p>${link(root, name)}</p>` };
   }
   const n = toc.divisions ? 2 : 1, want = tail.slice(0, n).join("/"), i = list.findIndex((c) => tailOf(toc, c) === want), c = list[i], num = tail[n]; if (!c || tail.length > n + 1) {
     // Полная нумерованная глава отсутствует в непустом оглавлении. Не путать с пропавшим файлом.

@@ -11,7 +11,7 @@ import { at as addressOf, isOpen as openIn, langAt, twins as twinsAt, type Lang 
 
 type Lang = "en" | "ru";
 type Pair = Record<Lang, string>;
-export interface LibBook { id: string; slug: string; title: Pair; about: Pair; year?: Pair; by?: string }
+export interface LibBook { id: string; slug: string; title: Pair; seoTitle?: Partial<Pair>; about: Pair; year?: Pair; by?: string }
 export interface Side { root: string; books: LibBook[]; ready: Record<Lang, Record<string, { rev: string; in?: string }>>; name: Pair; image: string }
 /** Полки: у каждой свой корень, каталог и счёт готовых книг. */
 const SIDES: Side[] = [
@@ -60,7 +60,7 @@ export function libraryAt(path: string): { page?: LibPage; move?: string } | nul
   const description = !lectures ? b.about[lang] : lang === "ru"
     ? `«${b.title.ru}». По лекциям Шрилы Прабхупады.`
     : `${b.title.en}. Based on lectures by Śrīla Prabhupāda.`;
-  return make(!deep || own, `${b.title[lang]}. ${SITE[lang]}`, description, `/share/books/${lang}-${b.id}.jpg`, at("en"), at("ru"), (["en", "ru"] as const).filter((l) => READY[l][b.id]));
+  return make(!deep || own, (!deep ? b.seoTitle?.[lang] : undefined) ?? `${b.title[lang]}. ${SITE[lang]}`, description, `/share/books/${lang}-${b.id}.jpg`, at("en"), at("ru"), (["en", "ru"] as const).filter((l) => READY[l][b.id]));
 }
 
 /** Полки и открытые книги: тег языка → адрес. Для карты сайта. */
