@@ -3,6 +3,7 @@
  * всего реестра приложения и место, где лежат их тексты. Этот файл исполняется раньше экранов (main.tsx грузит их после него).
  */
 import spCatalog from "./catalog.json";
+import { subjectField, type CatalogSubject, type CatalogWaiting } from "./catalog-schema";
 import spReady from "./ready.json";
 import acharyaCatalog from "./acharya/catalog.json";
 import acharyaReady from "./acharya/ready.json";
@@ -11,7 +12,7 @@ import ru from "./ru.json";
 import { LANG, SHELF, baseOf, offBase, type Lang } from "../i18n";
 import { BOOKS, WORK_TO_SLUG, SLUG_TO_WORK, AUDIO_WORKS, type BookData } from "../books";
 
-export interface Facts { id: string; slug: string; group: string; title: Record<Lang, string>; year?: Record<Lang, string>; about: Record<Lang, string>; edition?: Record<Lang, string>; note?: Record<Lang, string>; /** Чей труд: ключ AUTHORS. */ by?: string; /** Обложка: снимок во всю карточку, а не переплёт. */ photo?: number; publisher?: Record<Lang, string> }
+export interface Facts extends CatalogSubject { id: string; slug: string; group: string; title: Record<Lang, string>; year?: Record<Lang, string>; about: Record<Lang, string>; edition?: Record<Lang, string>; note?: Record<Lang, string>; /** Чей труд: ключ AUTHORS. */ by?: string; /** Обложка: снимок во всю карточку, а не переплёт. */ photo?: number; publisher?: Record<Lang, string> }
 export interface Ready { phrase?: 1; rev: string; words: number; verses: number; chapters: number; parts?: number; prose?: number; soon?: number; /** Язык самого текста, если он не язык страницы: подлинник, которому перевода нет. */ in?: Tongue }
 export type Tongue = Lang | "bn" | "sa";
 export const own = SHELF === "acharya";
@@ -31,9 +32,9 @@ export const jacketOf = (id: string, lang: Lang = LANG): string => `/media/libra
 export const shelf = (): { group: (typeof GROUPS)[number]; works: string[] }[] =>
   GROUPS.map((group) => ({ group, works: FACTS.filter((f) => f.group === group.id && READY[LANG][f.id]).map((f) => WORK[f.id] ?? f.id) })).filter((g) => g.works.length);
 /** Книги, текста которых на сайте пока нет: и те, что ещё собираются, и те, для которых нужен файл издательства. */
-export const waiting = (): { title: string; year?: string }[] => [
-  ...FACTS.filter((f) => !READY.en[f.id] && !READY.ru[f.id]).map((f) => ({ title: f.title[LANG], year: f.year?.[LANG].split(",")[0] })),
-  ...(catalog.waiting as { title: Record<Lang, string>; year?: string }[]).map((w) => ({ title: w.title[LANG], year: w.year })),
+export const waiting = (): ({ title: string; year?: string } & CatalogSubject)[] => [
+  ...FACTS.filter((f) => !READY.en[f.id] && !READY.ru[f.id]).map((f) => ({ title: f.title[LANG], year: f.year?.[LANG].split(",")[0], ...subjectField(f) })),
+  ...(catalog.waiting as CatalogWaiting[]).map((w) => ({ title: w.title[LANG], year: w.year, ...subjectField(w) })),
 ];
 /** Книги, которые пока есть только на другом языке. */
 export const elsewhere = (): Facts[] => { const to: Lang = LANG === "en" ? "ru" : "en"; return FACTS.filter((f) => !READY[LANG][f.id] && READY[to][f.id]); };
