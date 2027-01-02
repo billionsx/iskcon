@@ -1,0 +1,193 @@
+{
+ "hero": {
+  "kind": "image",
+  "w": 1080,
+  "h": 1080,
+  "real": 1080,
+  "alt": {
+   "en": "Jayapatākā Svāmī Mahārāja smiling, Māyāpur",
+   "ru": "Джаяпатака Свами Махарадж улыбается, Маяпур"
+  }
+ },
+ "nmp": {
+  "kind": "image",
+  "w": 1280,
+  "h": 1080,
+  "real": 665,
+  "alt": {
+   "en": "Jayapatākā Svāmī Mahārāja speaks to the devotees on Navadvīpa-maṇḍala-parikramā",
+   "ru": "Джаяпатака Свами Махарадж говорит с преданными на Навадвипа-мандала-парикраме"
+  }
+ },
+ "tirupati": {
+  "kind": "image",
+  "w": 1920,
+  "h": 1080,
+  "real": 1382,
+  "alt": {
+   "en": "Jayapatākā Svāmī Mahārāja under a shower of petals, Tirupati",
+   "ru": "Джаяпатака Свами Махарадж под дождём лепестков, Тирупати"
+  }
+ },
+ "tirupati-b": {
+  "kind": "image",
+  "w": 1620,
+  "h": 1080,
+  "real": 1102,
+  "alt": {
+   "en": "Jayapatākā Svāmī Mahārāja at the festival in Tirupati",
+   "ru": "Джаяпатака Свами Махарадж на празднике в Тирупати"
+  }
+ },
+ "gkg": {
+  "kind": "image",
+  "w": 1655,
+  "h": 931,
+  "real": 993,
+  "alt": {
+   "en": "Gopāla Kṛṣṇa Gosvāmī and Jayapatākā Svāmī Mahārāja in Māyāpur",
+   "ru": "Гопал Кришна Госвами и Джаяпатака Свами Махарадж в Маяпуре"
+  }
+ },
+ "nmp-wide": {
+  "kind": "image",
+  "w": 1920,
+  "h": 1080,
+  "real": 1613,
+  "alt": {
+   "en": "Jayapatākā Svāmī Mahārāja on the parikramā of Navadvīpa",
+   "ru": "Джаяпатака Свами Махарадж на парикраме Навадвипы"
+  }
+ },
+ "nmp-crowd": {
+  "kind": "image",
+  "w": 1920,
+  "h": 1080,
+  "real": 1382,
+  "alt": {
+   "en": "Devotees around Jayapatākā Svāmī Mahārāja on the parikramā",
+   "ru": "Преданные вокруг Джаяпатаки Свами Махараджа на парикраме"
+  }
+ },
+ "darshan": {
+  "kind": "image",
+  "w": 1920,
+  "h": 1080,
+  "real": 1382,
+  "alt": {
+   "en": "Darśana of Jayapatākā Svāmī Mahārāja in Māyāpur",
+   "ru": "Даршан Джаяпатаки Свами Махараджа в Маяпуре"
+  }
+ },
+ "barcelona": {
+  "kind": "image",
+  "w": 804,
+  "h": 454,
+  "real": 804,
+  "alt": {
+   "en": "Jayapatākā Svāmī Mahārāja with karatālas at harināma, Barcelona",
+   "ru": "Джаяпатака Свами Махарадж с караталами на харинаме, Барселона"
+  },
+  "small": true
+ },
+ "siliguri": {
+  "kind": "image",
+  "w": 1920,
+  "h": 1139,
+  "real": 1920,
+  "alt": {
+   "en": "The ISKCON temple in Siliguri",
+   "ru": "Храм ИСККОН в Силигури"
+  }
+ },
+ "mayapur-far": {
+  "kind": "image",
+  "w": 2560,
+  "h": 1152,
+  "real": 2560,
+  "alt": {
+   "en": "Māyāpur from the other bank of the river",
+   "ru": "Маяпур с другого берега реки"
+  }
+ },
+ "tovp-air": {
+  "kind": "image",
+  "w": 2560,
+  "h": 1420,
+  "real": 2560,
+  "alt": {
+   "en": "The Temple of the Vedic Planetarium in Māyāpur from the air",
+   "ru": "Храм Ведического Планетария в Маяпуре с воздуха"
+  }
+ },
+ "tovp-samadhi": {
+  "kind": "image",
+  "w": 2560,
+  "h": 1313,
+  "real": 2560,
+  "alt": {
+   "en": "The Temple of the Vedic Planetarium behind the samādhi of Śrīla Prabhupāda",
+   "ru": "Храм Ведического Планетария за самадхи Шрилы Прабхупады"
+  }
+ },
+ "tovp-2023": {
+  "kind": "image",
+  "w": 2560,
+  "h": 1707,
+  "real": 2560,
+  "alt": {
+   "en": "The domes of the Temple of the Vedic Planetarium",
+   "ru": "Купола Храма Ведического Планетария"
+  }
+ },
+ "tovp-front": {
+  "kind": "image",
+  "w": 2560,
+  "h": 1766,
+  "real": 2560,
+  "alt": {
+   "en": "The front of the Temple of the Vedic Planetarium",
+   "ru": "Фасад Храма Ведического Планетария"
+  }
+ },
+ "milwaukee": {
+  "kind": "image",
+  "w": 2560,
+  "h": 1706,
+  "real": 1843,
+  "alt": {
+   "en": "The shore of Lake Michigan in Milwaukee",
+   "ru": "Берег озера Мичиган в Милуоки"
+  }
+ },
+ "ganga": {
+  "kind": "image",
+  "w": 2560,
+  "h": 1626,
+  "real": 2560,
+  "alt": {
+   "en": "The Gaṅgā in Māyāpur, kāśa grass in bloom",
+   "ru": "Ганга в Маяпуре, трава каша в цвету"
+  }
+ },
+ "kolkata": {
+  "kind": "image",
+  "w": 2560,
+  "h": 1707,
+  "real": 2560,
+  "alt": {
+   "en": "The Gaṅgā and the Howrah Bridge in Calcutta",
+   "ru": "Ганга и мост Хаура в Калькутте"
+  }
+ },
+ "boat": {
+  "kind": "image",
+  "w": 2021,
+  "h": 1516,
+  "real": 1213,
+  "alt": {
+   "en": "A boat at the confluence of the Gaṅgā and the Jalaṅgī",
+   "ru": "Лодка у слияния Ганги и Джаланги"
+  }
+ }
+}
