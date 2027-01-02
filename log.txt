@@ -1,0 +1,20 @@
+  окно place-puri: 300…880 из 1180
+
+══ /jayapataka-swami-maharaja 820 · экранов 35.6 · находок 14 · 52 с
+  слова на словах: 12
+    b-jp-years > A ×7 | The first meeting with Śrīla Prabhupāda and an + April 17
+    b-pl-end > pl-eye ×1 | In Mahābhāva Dhāma + May 1, 1969
+    b-jp-years > jp-pl ×4 | New York + Jayapatākā Svāmī Mahārāja is manifested in Mah
+    b-pl-end > B ×3 | Jayapatākā Svāmī Mahārāja is manifested in Mah + Arrival in India
+    b-pl-end > pl-note ×2 | Among the disciples of Śrīla Prabhupāda. + Sannyāsa from Śrīla Prabhupāda on Rādhāṣṭamī, 
+    b-pl-books > H2 ×1 | Sources + February 29, 1972
+    b-jp-years > TIME ×4 | October 22, 1972 + Jayapatākā Swami Archives
+    b-pl-books > pl-where ×2 | The archives department of H.H. Jayapatākā Svā + Śrī Māyāpur
+    b-pl-books > pl-ept ×7 | The day‑by‑day timeline since 1949, lectures,  + The first Navadvīpa-maṇḍala-parikramā with gro
+    b-pl-books > pl-nm ×4 | Śrīla Prabhupāda. + The first Navadvīpa-maṇḍala-parikramā with gro
+    b-pl-books > H3 ×3 | The official site of H.H. Jayapatākā Svāmī Mah + Flood relief in West Bengal: food and supplies
+    b-pl-books > SPAN ×1 | tovp.org + August 23, 2010
+  снимок мягкий: 2
+    /media/persona/jayapataka-swami/mayapur-far-1920.webp ×1 | jp-wide > IMG 0.84
+    /media/persona/jayapataka-swami/tovp-air-2560.webp ×1 | jp-wide.tall > IMG 0.94
+  помеха: картинок без снимка 19 ( пусто,  пусто,  пусто,  пусто,  пусто); с сайта не пришло 0 ()
