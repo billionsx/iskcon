@@ -12,7 +12,7 @@ import { aboutOf, latin, titleOf } from "../../library/acharya/native";
 import shelf from "../../library/acharya/works.json";
 import ready from "../../library/ready.json";
 
-export interface Media { kind: "image" | "video" | "audio" | "data"; cam?: Record<string, number[]>; w?: number; h?: number; focus?: string; whole?: boolean; small?: boolean; /** номер версии файла */ v?: number; /** настоящая ширина: до неё в снимке есть подробности (tools/dhama/real_width.py, В86) */ real?: number; drawn?: boolean; sound?: boolean; seconds?: number; peaks?: number[]; alt?: Words; from?: { episode?: number; at?: string; telegram?: number } }
+export interface Media { kind: "image" | "video" | "audio" | "data"; cam?: Record<string, number[]>; w?: number; /** ширины, которых нет на сервере */ lack?: number[]; h?: number; focus?: string; whole?: boolean; small?: boolean; /** номер версии файла */ v?: number; /** настоящая ширина: до неё в снимке есть подробности (tools/dhama/real_width.py, В86) */ real?: number; drawn?: boolean; sound?: boolean; seconds?: number; peaks?: number[]; alt?: Words; from?: { episode?: number; at?: string; telegram?: number } }
 /** by: чьё это слово (ачарья или книга); who: кто говорит в самом стихе; key: слова, ради которых стих стоит здесь. */
 export interface Cite { ref: Words; by?: Words; who: Words; text: Words; key?: Words; edition: string; /** Текст уже несёт свои кавычки: печатается как в издании, без вторых кавычек вокруг. */ bare?: boolean }
 export interface Step { cite?: string; text?: Words; source?: string }
@@ -103,7 +103,7 @@ export const sharp = (m?: Media, zoom = 1): string => (m?.real ? `--sharp:${Math
 const src = (c: Ctx, id: string, size: number | string, ext: string) => `${c.base}/${fileOf(c.p, id)}-${size}.${ext}`;
 
 const WIDTHS = [640, 960, 1440, 1920];
-export const widthsOf = (m: Media): number[] => { const all = WIDTHS.filter((x) => x < (m.w ?? 0)); return [...all, m.w ?? 0]; };
+export const widthsOf = (m: Media): number[] => { const all = WIDTHS.filter((x) => x < (m.w ?? 0) && !m.lack?.includes(x)); return [...all, m.w ?? 0]; };
 /** Снимок шире своей рамки подрезан по бокам: браузеру называется его настоящая ширина, иначе он берёт мелкую копию. box — ширина рамки к высоте. */
 export const filled = (m: Media, w: number, box: number, unit = "vw"): string => `${Math.ceil(w * Math.max(1, (m.w ?? 1) / (m.h ?? 1) / box))}${unit}`;
 /** То же для рамки во весь экран высотой: снимок не уже экрана и не ниже его. */
