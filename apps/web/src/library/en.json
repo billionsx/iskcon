@@ -1,4 +1,7 @@
 {
+"Не удалось распознать адрес стиха.": "The verse address could not be recognized.",
+"Стих {0}": "Verse {0}",
+"Этот стих не найден в доступном оглавлении главы.": "This verse was not found in the available chapter contents.",
 "Не удалось загрузить главу.": "The chapter could not be loaded.",
 "Повторить загрузку": "Try again",
 "Текст на этой полке или на выбранном языке недоступен.": "The text is unavailable on this shelf or in the selected language.",
