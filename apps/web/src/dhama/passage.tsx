@@ -13,7 +13,7 @@ import { INDIA, SEA, at, bend, drawRivers, drawSheets, dropSheets, fetchSheets, 
 import { say } from "./dasa";
 import { locale, t } from "./lang";
 import { Canvas, Pin, calm, entry, glow, progress, step, type Draw } from "./stage";
-import { SCRIPTURE_VOICE } from "../ui/voice";
+import { SITE_VOICE } from "../ui/voice";
 import "./passage.css";
 
 interface Snap { src: string; small?: string; ar: [number, number]; alt: string; by: string; href: string }
@@ -28,7 +28,7 @@ export type Passage =
 export const PASSAGE = new Set<string>(["roof", "passage", "vessel", "log", "prayer", "firstyear"]);
 
 type Kit = { source: (x: string) => ReactNode; lit: (x: string, key?: string) => ReactNode };
-const VERSE = { ...SCRIPTURE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
+const VERSE = { ...SITE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
 const vars = (o: Record<string, string | number>) => o as unknown as CSSProperties;
 const wide = (w: number, h: number) => w >= 735 && w > h;
 const cl = (x: number, a = 0, b = 1) => (x < a ? a : x > b ? b : x);

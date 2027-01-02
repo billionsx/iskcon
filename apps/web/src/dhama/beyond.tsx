@@ -10,7 +10,7 @@ import { typo } from "./canon";
 import { say } from "./dasa";
 import { leave, way as go } from "./course";
 import { homePath, t } from "./lang";
-import { SCRIPTURE_VOICE } from "../ui/voice";
+import { SITE_VOICE } from "../ui/voice";
 import pillars from "./worlds/pillars-m.webp";
 import type { Shot } from "./life";
 
@@ -44,7 +44,7 @@ export function BeyondCards({ s }: { s: Beyond }) {
           {x.photo && <img src={x.photo.src} alt="" width={x.photo.ar[0]} height={x.photo.ar[1]} style={x.photo.at ? { objectPosition: x.photo.at } : undefined} {...lazy} />}
           {x.world && <img className="low" src={pillars} alt="" width={1206} height={2622} {...lazy} />}
           {x.books && <span className="mds-beyond-books">{x.books.map((b) => <img key={b.src} src={b.src} alt="" width={b.ar[0]} height={b.ar[1]} {...lazy} />)}</span>}
-          {x.quote && <blockquote style={x.by ? SCRIPTURE_VOICE : undefined}>{even(x.quote)}{x.by && <cite>{typo(x.by)}</cite>}</blockquote>}
+          {x.quote && <blockquote style={x.by ? SITE_VOICE : undefined}>{even(x.quote)}{x.by && <cite>{typo(x.by)}</cite>}</blockquote>}
           <i aria-hidden>{way("M9.5 5.5L16 12l-6.5 6.5")}</i>
         </a></li>))}</ul>
       <div className="mds-beyond-ways">{([[-1, "Назад", "M14.5 5.5L8 12l6.5 6.5"], [1, "Дальше", "M9.5 5.5L16 12l-6.5 6.5"]] as const).map(([d, name, path], j) => <button key={d} type="button" aria-label={t(name)} disabled={end[j]} onClick={() => move(d)}>{way(path)}</button>)}</div>

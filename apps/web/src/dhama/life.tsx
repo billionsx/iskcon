@@ -12,7 +12,7 @@ import { mind, say } from "./dasa";
 import { Loop, Pin, step } from "./stage";
 import { homePath, t, tongue } from "./lang";
 import { at as addressOf } from "./langs";
-import { SCRIPTURE_VOICE } from "../ui/voice";
+import { SITE_VOICE } from "../ui/voice";
 
 export interface Shot { src: string; ar: [number, number]; alt?: string; at?: string; small?: string }   // small — та же картина шириной 1280, для телефона
 interface Said { text: string; key?: string; sign?: string; own?: boolean; note?: string }
@@ -49,7 +49,7 @@ export type Life =
   | { t: "summit"; paras: string[]; quote: Said; thanks: string[]; sign: string };
 
 type Kit = { source: (x: string) => ReactNode; lit: (x: string, key?: string) => ReactNode; words: (x: string) => ReactNode };
-const VERSE = { ...SCRIPTURE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
+const VERSE = { ...SITE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
 const vars = (o: Record<string, string | number>) => o as unknown as CSSProperties;
 const lazy = { loading: "lazy", decoding: "async" } as const;
 

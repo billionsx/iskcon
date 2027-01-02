@@ -19,7 +19,7 @@ import "./show.css";
 import "./roles.css";
 import { PlayGlyph, type Guest } from "./DhamaGuests";
 import { FilmViewer, type Frame } from "./FilmViewer";
-import { SCRIPTURE_VOICE } from "../ui/voice";
+import { SITE_VOICE } from "../ui/voice";
 import { meter } from "./meter"; import { turns, type Turns } from "./turns"; import { Wave, type Turn } from "./turn"; import { Ocean, type Tide } from "./ocean"; import { Chrono } from "./chrono/Chrono"; import { TravelsScene, type Travels } from "./trip"; import { PASSAGE, PassageScene, type Passage } from "./passage"; import { Canvas, GlobeCanvas, Loop, Pin, River, calm, entry, progress, step as at } from "./stage";
 import { FeedGrid, Stream, Gallery, GuestCards, LOOK_ORDER, Pic, type LookName, useColumns } from "./galleries";
 import { Course, Foot } from "./course";
@@ -379,7 +379,7 @@ function Chevron({ dir }: { dir: "left" | "right" | "down" }) {
 }
 
 /** Голос писаний без переносов внутри слова: на узком экране «возлюблен-ными» рвало строку. */
-const VERSE = { ...SCRIPTURE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
+const VERSE = { ...SITE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
 const vars = (o: Record<string, string | number>) => o as unknown as CSSProperties;
 
 /** Текст, проявляющийся слово за словом вслед за прокруткой. */
@@ -549,12 +549,8 @@ function Sign({ text, gloss }: { text: string; gloss?: Proof["gloss"] }) {
   );
 }
 
-/** Цитата целиком, а слова, ради которых она стоит, — светлее остальных. */
-function Lit({ text, hot }: { text: string; hot?: string }) {
-  const i = hot ? text.indexOf(hot) : -1;
-  if (!hot || i < 0) return <>{text}</>;
-  return <span className="mds-dim">{text.slice(0, i)}<em>{hot}</em>{text.slice(i + hot.length)}</span>;
-}
+/** Цитата стоит одним цветом (закон лендингов 7.4). Главные слова по-прежнему нужны brief: они выбирают, какие предложения показать в узкой карточке. */
+function Lit({ text }: { text: string; hot?: string }) { return <>{text}</>; }
 
 /** Длинная цитата в ряду карточек телефона: предложения вокруг главных слов, а целиком — по нажатию. Иначе одна карточка в три экрана
  *  держит пустоту под соседними: «Конченные пустые места» (владелец, 28.12.2026). */

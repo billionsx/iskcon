@@ -18,7 +18,7 @@ import { DHAMA_PARTS, SITE_PAGES } from "../pages";
 import cards from "../persons/cards.json";
 import sayings from "./nityananda.json";
 import { calm } from "../stage";
-import { SCRIPTURE_VOICE } from "../../ui/voice";
+import { SITE_VOICE } from "../../ui/voice";
 import { zoom, type Turn } from "../turn";
 import type { Life } from "../life";
 import "./blocks.css";
@@ -30,7 +30,7 @@ export interface Head { title: string; lead: string | null; ch?: string }
 interface Said { text: string; sign?: string; key?: string }
 
 const vars = (o: Record<string, string | number>) => o as unknown as CSSProperties;
-const VERSE = { ...SCRIPTURE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
+const VERSE = { ...SITE_VOICE, hyphens: "manual" as const, WebkitHyphens: "manual" as const };
 const lazy = { loading: "lazy", decoding: "async" } as const;
 const Glyph = ({ d, s = 20 }: { d: string; s?: number }) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
 const NEXT = "M9.5 5.5L16 12l-6.5 6.5", PREV = "M14.5 5.5L8 12l6.5 6.5";

@@ -11,7 +11,7 @@ import { hotIn, typo } from "./canon";
 import { english, inIndic, locale, phrase, t } from "./lang";
 import { ROUNDS, type Shade, EARTH_FRAG } from "./shade";
 import { Canvas, Pin, calm, glow, landPoints, progress, type Draw } from "./stage";
-import { SCRIPTURE_VOICE } from "../ui/voice";
+import { SITE_VOICE } from "../ui/voice";
 import { END, drawRoad, gaze, globeAt, legAt, trip, type Leg, type Room } from "./travels";
 import { PLACES } from "./travelsData";
 import "./trip.css";
@@ -62,7 +62,7 @@ export function TravelsScene({ s, lit, source }: { s: Travels; lit: (x: string, 
       <div className="mds-trip-say" ref={box}>
         <div className="mds-trip-words">
           <div className="mds-trip-now"><h2>{typo(name)}</h2><b data-year>{first.year}</b><p data-city>{typo(place(first.to))}</p><small><span data-when>{MONTH(first.year, first.month)}</span><i>{[1, 2, 3, 4, 5].map((k) => <Sign key={k} k={k} />)}<span data-how-word>{HOW()[first.mode]}</span></i></small></div>
-          <div className="mds-trip-end"><h3>{typo(`${ROUNDS} ${t("раз")}`)}</h3><blockquote style={{ ...SCRIPTURE_VOICE, hyphens: "manual" }}>{lit(typo(s.text), hotIn(typo(s.text), s.key))}</blockquote>{source(s.sign)}</div>
+          <div className="mds-trip-end"><h3>{typo(`${ROUNDS} ${t("раз")}`)}</h3><blockquote style={{ ...SITE_VOICE, hyphens: "manual" }}>{lit(typo(s.text), hotIn(typo(s.text), s.key))}</blockquote>{source(s.sign)}</div>
         </div>
         <nav className="mds-trip-years" aria-label={t("Годы")}>{T.years.map((y) => <button key={y} type="button" data-to={y} onClick={() => go(y)}>{y}</button>)}</nav>
         <button type="button" className="mds-trip-all" onClick={() => setWhole(true)}>{t("Все переезды")}</button>
