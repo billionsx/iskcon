@@ -221,11 +221,7 @@
       "ru": "Место явления Шрилы Бхактивиноды Тхакура в Бирнагаре сегодня"
      }
     }
-   ],
-   "versesLabel": {
-    "en": "Where it is told",
-    "ru": "Где сказано"
-   }
+   ]
   }
  },
  {
@@ -661,10 +657,6 @@
      "href": "#words"
     }
    ],
-   "versesLabel": {
-    "en": "Where it is told",
-    "ru": "Где сказано"
-   },
    "toScene": {
     "en": "To the instructions from this speech",
     "ru": "К наставлениям из этой речи"
@@ -911,11 +903,7 @@
      },
      "read": "sources"
     }
-   ],
-   "versesLabel": {
-    "en": "Where it is told",
-    "ru": "Где сказано"
-   }
+   ]
   }
  },
  {
@@ -1363,11 +1351,7 @@
      "read": "sources",
      "cite": "rupee"
     }
-   ],
-   "versesLabel": {
-    "en": "Where it is told",
-    "ru": "Где сказано"
-   }
+   ]
   }
  },
  {
@@ -1812,11 +1796,7 @@
      },
      "read": "sources"
     }
-   ],
-   "versesLabel": {
-    "en": "Where it is told",
-    "ru": "Где сказано"
-   }
+   ]
   }
  },
  {
@@ -2542,8 +2522,8 @@
    "ru": "Источники"
   },
   "title": {
-   "en": "Where Śrīla Bhaktivinoda Ṭhākura is spoken of",
-   "ru": "Где сказано о Шриле Бхактивиноде Тхакуре"
+   "en": "Sources",
+   "ru": "Источники"
   },
   "own": {
    "tab": {

@@ -662,10 +662,6 @@
           "read": "sources"
         }
       ],
-      "versesLabel": {
-        "en": "Where it is told",
-        "ru": "Где сказано"
-      },
       "toScene": {
         "en": "To the instruction",
         "ru": "К наставлению"
@@ -814,10 +810,6 @@
           "cite": "tears"
         }
       ],
-      "versesLabel": {
-        "en": "Where it is told",
-        "ru": "Где сказано"
-      },
       "toScene": {
         "en": "To the instruction",
         "ru": "К наставлению"
@@ -902,10 +894,6 @@
           }
         }
       ],
-      "versesLabel": {
-        "en": "Where it is told",
-        "ru": "Где сказано"
-      },
       "toScene": {
         "en": "To the instruction",
         "ru": "К наставлению"
@@ -1058,10 +1046,6 @@
           "cite": "answer"
         }
       ],
-      "versesLabel": {
-        "en": "Where it is told",
-        "ru": "Где сказано"
-      },
       "toScene": {
         "en": "To the instruction",
         "ru": "К наставлению"
@@ -1247,10 +1231,6 @@
       "mapLabel": {
         "en": "Open in Google Maps",
         "ru": "Открыть на Google Картах"
-      },
-      "versesLabel": {
-        "en": "Where it is told",
-        "ru": "Где сказано"
       }
     }
   },
@@ -1401,8 +1381,8 @@
       "ru": "Источники"
     },
     "title": {
-      "en": "Where Śrīla Jagannātha dāsa Bābājī Mahārāja is spoken of",
-      "ru": "Где сказано о Шриле Джаганнатхе дасе Бабаджи Махарадже"
+      "en": "Sources",
+      "ru": "Источники"
     },
     "own": {
       "tab": {

@@ -297,10 +297,6 @@
      }
     }
    ],
-   "versesLabel": {
-    "en": "Where it is told",
-    "ru": "Где сказано"
-   },
    "toScene": {
     "en": "To the instruction",
     "ru": "К наставлению"
@@ -601,10 +597,6 @@
      "read": "sources"
     }
    ],
-   "versesLabel": {
-    "en": "Where it is told",
-    "ru": "Где сказано"
-   },
    "toScene": {
     "en": "To the instruction",
     "ru": "К наставлению"
@@ -868,10 +860,6 @@
      "read": "sources"
     }
    ],
-   "versesLabel": {
-    "en": "Where it is told",
-    "ru": "Где сказано"
-   },
    "toScene": {
     "en": "To the instruction",
     "ru": "К наставлению"
@@ -1079,10 +1067,6 @@
      "read": "sources"
     }
    ],
-   "versesLabel": {
-    "en": "Where it is told",
-    "ru": "Где сказано"
-   },
    "toScene": {
     "en": "To the instruction",
     "ru": "К наставлению"
@@ -1486,10 +1470,6 @@
      "read": "sources"
     }
    ],
-   "versesLabel": {
-    "en": "Where it is told",
-    "ru": "Где сказано"
-   },
    "toScene": {
     "en": "To the instruction",
     "ru": "К наставлению"
@@ -2235,10 +2215,6 @@
     "en": "Open in Google Maps",
     "ru": "Открыть на Google Картах"
    },
-   "versesLabel": {
-    "en": "Where it is told",
-    "ru": "Где сказано"
-   },
    "route": false
   }
  },
@@ -2459,8 +2435,8 @@
    "ru": "Источники"
   },
   "title": {
-   "en": "Where Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda is spoken of",
-   "ru": "Где сказано о Шриле Бхактисиддханте Сарасвати Тхакуре Прабхупаде"
+   "en": "Sources",
+   "ru": "Источники"
   },
   "own": {
    "tab": {

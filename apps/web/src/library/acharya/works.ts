@@ -192,7 +192,7 @@ function one(w: Work, l: Lang, text: string): string {
   const step = (x: Work | undefined, k: "prev" | "next") => (x ? `<a class="${k}" href="${go(l, openSteps ? x.href : page(x))}"><small>${UI[k][l]}</small>${esc(titleOf(x, l))}</a>` : "<span></span>");
   return `<article class="work"><p class="eyebrow">${kind[1][l]}</p><h1>${glue(titleOf(w, l))}</h1>${l === "ru" && w.kind !== "saying" ? `<p class="iast" lang="${secondTitleLang(w)}">${glue(w.title.en)}</p>` : ""}${aboutOf(w, l) ? `<p class="about">${glue(aboutOf(w, l)!)}</p>` : ""}<p class="by">${live(who.slug) ? `<a href="${go(l, "/" + who.slug)}">${who.name[l]}</a>` : who.name[l]}</p>`
     + (w.text || (w.open && own.length) ? "" : w.open ? `<p class="go"><a class="pill" href="${go(l, w.href)}">${UI.read[l]}</a></p>` : `<p class="soon">${glue(journalAvailability(w, l, own) || (w.note ? saidOf(w.note, l) : UI.soon[l]))}</p>`)
-    + (facts.length ? `<dl>${facts.map(([k, v]) => `<div><dt>${k[l]}</dt><dd>${v}</dd></div>`).join("")}</dl>` : "") + text
+    + (facts.length ? `<dl>${facts.map(([k, v]) => k === UI.source ? `<div class="origin"><dt>${k[l]}</dt><dd>${v}</dd></div>` : `<div><dt>${k[l]}</dt><dd>${v}</dd></div>`).join("")}</dl>` : "") + text
     + (own.length ? `<ol class="list">${own.map((x) => row(l, x, x.ord ? String(x.ord) : "")).join("")}</ol>` : "")
     + ((prev || next) ? `<nav class="near">${step(prev, "prev")}${step(next, "next")}</nav>` : "") + `<p class="all"><a href="${go(l, ROOT)}">${UI.all[l]}</a></p></article>`;
 }
@@ -298,7 +298,7 @@ export function workDescription(p: WorkPage, text: Text | null): string {
   const parts = editorial ? [about, includeTitle, about.includes(author) ? "" : author] : [includeTitle, about, about.includes(author) ? "" : author];
   const language = w.lang?.map(k => LANGS[k][l]).join(", ");
   if (w.part) parts.push(UI.part[l] + ": " + saidOf(w.part, l));
-  if (w.source) parts.push((w.kind === "saying" ? UI.known : UI.source)[l] + ": " + saidOf(w.source, l));
+  if (w.source) parts.push(w.kind === "saying" ? UI.known[l] + ": " + saidOf(w.source, l) : saidOf(w.source, l));
   const children = kids(w.id);
   if (children.length) {
     const open = readableChildren(children, l);
@@ -314,7 +314,7 @@ export function workDescription(p: WorkPage, text: Text | null): string {
   if (language) parts.push(UI.lang[l] + ": " + language);
   if (text?.source && (l === "ru" || l === "en")) {
     const source = text.source[l].match(/^«[^»]+»/)?.[0] ?? text.source[l].split(",")[0];
-    parts.push((l === "ru" ? "Источник: " : "Source: ") + source);
+    parts.push(source);
   }
   if (text?.prose) {
     const n = text.prose.filter(x => !x.startsWith("#")).length;

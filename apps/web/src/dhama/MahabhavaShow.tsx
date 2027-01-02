@@ -30,6 +30,7 @@ import { Numbers } from "./numbers";
 import { Vision, flatDraws, rehearseScenes, type VisionFx, type VisionPart } from "./visions";
 import { english, pageNow, phrase, setLang, t, tongue, tr, useLang, usePage, inRussian, type Lang, type Page } from "./lang";
 import { LANGS, say as word } from "./langs";
+import { elki } from "./elki";
 /** Каким письмом стоит подлинник на странице каждого языка. */
 const LETTERS = { en: "bn-Latn", ru: "bn-Cyrl", hi: "bn-Deva", bn: "bn" } as const;
 import { Aside as Beside, BeyondCards, Enter, Opening, type Beyond, type Card, type Door } from "./beyond";
@@ -143,6 +144,7 @@ const quoted = (s: string) => (/[\u0900-\u09FF]/.test(s) ? `“${s.replace(/[“
 
 /** Блоки страницы → сцены. Первый кадр и вводка уходят в героя. */
 function build(blocks: Block[], page: Page = "") {
+  blocks = blocks.map((b) => (b.text ? { ...b, text: elki(b.text) } : b));   // тексты базы: русские кавычки всегда «ёлочки», ключи перевода такие же
   const scenes: Scene[] = [];
   let hero: string | null = null; let lead: string | null = null; let stat = 0;
   let figCap: string | null = null;   // подпись, стоявшая абзацем перед снимком

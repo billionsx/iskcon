@@ -26,7 +26,7 @@ const books = people.sources as Record<string, Words & { edition?: string }>;
 const book = (c: Ctx, k: string) => go(c, books[k].en, books[k].edition, w(c, books[k]));
 const PLUS = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 /** Строка ученика: имя, когда и где; по нажатию прежнее имя, путь и источник. */
-const person = (c: Ctx, p: Person) => `<li><details id="d-${p.id}"><summary><span><b>${w(c, p.name)}</b>${p.when ? `<i>${w(c, p.when)}${p.where ? `. ${w(c, p.where)}` : ""}</i>` : ""}</span>${PLUS}</summary><div>${p.was ? `<p><small>${w(c, SAY.was)}</small>${w(c, p.was)}</p>` : ""}${p.path ? `<p>${w(c, p.path)}</p>` : ""}<p class="bs-src"><small>${w(c, SAY.src)}</small>${p.src.map((k) => book(c, k)).join("; ")}</p></div></details></li>`;
+const person = (c: Ctx, p: Person) => `<li><details id="d-${p.id}"><summary><span><b>${w(c, p.name)}</b>${p.when ? `<i>${w(c, p.when)}${p.where ? `. ${w(c, p.where)}` : ""}</i>` : ""}</span>${PLUS}</summary><div>${p.was ? `<p><small>${w(c, SAY.was)}</small>${w(c, p.was)}</p>` : ""}${p.path ? `<p>${w(c, p.path)}</p>` : ""}<p class="bs-src"><small class="unseen">${w(c, SAY.src)}</small>${p.src.map((k) => book(c, k)).join("; ")}</p></div></details></li>`;
 
 export const blocks: Record<string, Block> = {
   /** Колесница: снимок едет вслед за прокруткой и останавливается; тогда проступают три дня. */
