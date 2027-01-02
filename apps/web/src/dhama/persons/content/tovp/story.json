@@ -11,8 +11,8 @@
    "ru": "Храм Ведического\nПланетария"
   },
   "text": {
-   "en": "The main temple of ISKCON on the bank of the Gaṅgā. Śrīla Prabhupāda founded it in the unprecedented wave of Gaurāṅga Līlā, to bring the people of the whole world to Māyāpur.",
-   "ru": "Главный храм ИСККОН на берегу Ганги. Шрила Прабхупада основал храм в беспрецедентной волне Гауранга Лилы, чтобы в Маяпур пришли люди всего мира."
+   "en": "The main temple of ISKCON on the bank of the Gaṅgā. Śrīla Prabhupāda founded it in the unprecedented wave of Gaurāṅga Līlā for the people of the whole world.",
+   "ru": "Главный храм ИСККОН на берегу Ганги. Шрила Прабхупада основал храм в беспрецедентной волне Гауранга Лилы для людей всего мира."
   },
   "media": "hero",
   "own": {
@@ -135,8 +135,8 @@
       {
        "year": "1887",
        "text": {
-        "en": "In Navadvīpa, at ten o’clock on a dark night, Śrīla Bhaktivinoda Ṭhākura saw from a roof a light on the other bank. There Śrīla Bhaktivinoda Ṭhākura found the place where Gaurāṅga Mahāprabhu appeared, and Śrīla Jagannātha dāsa Bābājī Mahārāja confirmed it.",
-        "ru": "В Навадвипе, в десять часов тёмной ночи, Шрила Бхактивинода Тхакур увидел с крыши свет на другом берегу. Там Шрила Бхактивинода Тхакур нашёл место явления Гауранги Махапрабху, и Шрила Джаганнатха дас Бабаджи Махарадж подтвердил это."
+        "en": "In Navadvīpa, at ten o’clock on a dark night, Śrīla Bhaktivinoda Ṭhākura saw from a roof a light on the other bank. It was the place where Gaurāṅga Mahāprabhu appeared, as Śrīla Jagannātha dāsa Bābājī Mahārāja confirmed.",
+        "ru": "В Навадвипе, в десять часов тёмной ночи, Шрила Бхактивинода Тхакур увидел с крыши свет на другом берегу. Это место явления Гауранги Махапрабху, так подтвердил Шрила Джаганнатха дас Бабаджи Махарадж."
        },
        "cite": "bvt1887",
        "href": "/acharya-books/works/svalikhita-jivani"
@@ -778,8 +778,8 @@
     "ru": "Шри Шри Прахлада-Нрисимхадева"
    },
    "wingText": {
-    "en": "On 24 March 1984 thirty-five armed dacoits attacked the temple in Māyāpur, and after this the devotees proposed to begin the worship of Śrī Nṛsiṁhadeva in Māyāpur. The installation festival took place on 28–30 July 1986. In the new temple the east wing awaits Śrī Śrī Prahlāda-Nṛsiṁhadeva.",
-    "ru": "24 марта 1984 года на храм в Маяпуре напали тридцать пять вооружённых грабителей, и после этого преданные предложили начать в Маяпуре поклонение Шри Нрисимхадеве. Праздник установления прошёл 28–30 июля 1986 года. В новом храме Шри Шри Прахладу-Нрисимхадеву ждёт восточное крыло."
+    "en": "On 24 March 1984 thirty-five armed dacoits attacked the temple in Māyāpur, and after this the worship of Nṛsiṁhadeva here was proposed. The installation festival took place on 28–30 July 1986. In the new temple the east wing awaits Them.",
+    "ru": "24 марта 1984 года на храм в Маяпуре напали тридцать пять вооружённых грабителей, и после этого предложено начать здесь поклонение Нрисимхадеве. Праздник установления прошёл 28–30 июля 1986 года. В новом храме Их ждёт восточное крыло."
    },
    "wingRef": {
     "en": "Sri Mayapur Dhama · Śrī Nṛsiṁhadeva in Māyāpur",
@@ -1734,7 +1734,8 @@
      "text": {
       "en": "While construction goes on, with a guide: from 10:00 to 12:30 and from 16:00 to 17:30.",
       "ru": "Пока идёт стройка, с проводником: с 10:00 до 12:30 и с 16:00 до 17:30."
-     }
+     },
+     "url": "https://srimayapurdhama.com/iskconmayapur-tovp/tour/"
     }
    ],
    "wayRef": {
