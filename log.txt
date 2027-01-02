@@ -1,0 +1,25 @@
+  окно place-puri: 165…844 из 844
+
+══ /tovp 390 · экранов 36.6 · находок 2 · 44 с
+  обрезано снизу: 2
+    b-pl-tv-cosmos > P ×1 | On Śeṣa‑nāga
+    b-pl-tv-cosmos > H3 ×1 | Kāraṇārṇavaśāyī Viṣṇu
+  окно place-puri: 165…844 из 844
+
+══ /jayapataka-swami-maharaja 390 · экранов 57.1 · находок 11 · 72 с
+  обрезано снизу: 1
+    b-jp-years > A ×1 | Appearance in the Erdman family, on the Ekādaś
+  слова на словах: 8
+    b-jp-years > A ×19 | The first meeting with Śrīla Prabhupāda and an + In Mahābhāva Dhāma
+    b-pl-end > B ×5 | Jayapatākā Svāmī Mahārāja is manifested in Mah + Montreal
+    b-jp-years > jp-pl ×4 | New York + April 17
+    b-jp-years > TIME ×6 | September 9, 1970 + The date is computed for
+    b-pl-books > H3 ×2 | Jayapatākā Swami Archives + The foundation of the temple: Śrīla Prabhupāda
+    b-pl-books > pl-ept ×7 | The day‑by‑day timeline since 1949, lectures,  + Śrī Māyāpur
+    b-pl-books > pl-nm ×1 | Śrīla Prabhupāda + Śrī Māyāpur
+    b-pl-books > SPAN ×1 | gbc.iskcon.org + 1978
+  снимок мягкий: 1
+    /media/persona/jayapataka-swami/hero-640.webp ×1 | pl-hero-pic > IMG 0.91
+  мала для пальца: 1
+    b-pl-pranama > pl-src-go.pl-place ×1 | 341x16 Vyāsa‑pūjā book, 2025
+  помеха: картинок без снимка 19 ( пусто,  пусто,  пусто,  пусто,  пусто); с сайта не пришло 0 ()
