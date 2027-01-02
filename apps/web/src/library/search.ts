@@ -12,7 +12,7 @@ export interface Found { path: string[]; label: string; title: string; text: str
 export const plain = (s: string): string => s.normalize("NFC").toLowerCase().replace(/ё/g, "е").replace(/й/g, "\u0001").normalize("NFD").replace(/\p{M}/gu, "").replace(/\u0001/g, "й");
 export const quoted = (q: string) => parsePhrase(q, plain);
 export const phraseAvailable = (work: string) => ready(work)?.phrase === 1;
-export const words = (q: string): string[] => [...new Set(plain(q).match(/[\p{L}\p{N}]+/gu) ?? [])].filter((w) => w.length > 1).slice(0, 6);
+export const words = (q: string): string[] => [...new Set(plain(q).match(/[\p{L}\p{N}]+/gu) ?? [])].filter((w) => w.length > 1).slice(0, 10);
 
 const cache = new Map<string, Promise<unknown>>();
 const json = <T,>(url: string): Promise<T> => {
