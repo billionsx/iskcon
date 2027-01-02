@@ -399,6 +399,42 @@
    "last": {
     "en": "Six days before departing, Śrīla Prabhupāda speaks with Jayapatākā Swami Mahārāja about the construction: first open the inner temple, then raise the building higher.",
     "ru": "За шесть дней до ухода Шрила Прабхупада говорит с Джаяпатакой Свами Махараджем о строительстве: сначала открыть внутренний храм, потом поднимать здание выше."
+   },
+   "whole": {
+    "all": {
+     "en": "All the words about the temple",
+     "ru": "Все слова о храме"
+    },
+    "find": {
+     "en": "Search the words",
+     "ru": "Найти слова"
+    },
+    "none": {
+     "en": "No such words here",
+     "ru": "Таких слов здесь нет"
+    },
+    "by": [
+     {
+      "en": "Nityānanda Prabhu",
+      "ru": "Нитьянанда Прабху"
+     },
+     {
+      "en": "Śrīla Bhaktivinoda Ṭhākura",
+      "ru": "Шрила Бхактивинода Тхакур"
+     },
+     {
+      "en": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura Prabhupāda",
+      "ru": "Шрила Бхактисиддханта Сарасвати Тхакур Прабхупада"
+     },
+     {
+      "en": "Śrīla Prabhupāda",
+      "ru": "Шрила Прабхупада"
+     },
+     {
+      "en": "Devotees and journals",
+      "ru": "Преданные и журналы"
+     }
+    ]
    }
   }
  },

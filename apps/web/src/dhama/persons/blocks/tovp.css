@@ -86,7 +86,7 @@
 
 /* ── желания ачарьев ── */
 .tv-will { margin-top: var(--sp-content); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-item); } .tv-will + .tv-will { margin-top: var(--sp-16); }
-.tv-will figure a { display: block; border-radius: var(--r); overflow: hidden; aspect-ratio: 4 / 5; } .tv-will figure img { object-position: 50% 12%; }
+.tv-will figure > a { display: block; border-radius: var(--r); overflow: hidden; aspect-ratio: 4 / 5; } .tv-will figure img { object-position: 50% 12%; }
 .tv-will li { padding: var(--sp-8) 0; border-top: 1px solid var(--line); } .tv-will li:first-child { padding-top: 0; border-top: 0; } .tv-will li:last-child { padding-bottom: 0; }
 .tv-year { font-family: var(--display); font-weight: 600; font-size: var(--t-number); line-height: var(--l-number); letter-spacing: var(--k-number); color: var(--gold); font-variant-numeric: tabular-nums; }
 .tv-will .tv-tell { color: var(--ink-2); margin-top: var(--sp-2); }
@@ -200,6 +200,8 @@
 .tv-chips { display: flex; gap: var(--sp-2); overflow-x: auto; scrollbar-width: none; margin: var(--sp-4) calc(-1 * var(--side)) 0; padding-inline: var(--side); } .tv-chips::-webkit-scrollbar { display: none; }
 .tv-chips button { flex: none; height: 44px; padding: 0 var(--sp-4); border-radius: 980px; background: var(--ground-2); font-size: var(--t-sign); line-height: var(--l-sign); letter-spacing: var(--k-sign); font-variant-numeric: tabular-nums; } .tv-chips button[aria-pressed="true"] { background: var(--ink); color: #000; }
 .tv-list { margin-top: var(--sp-5); min-height: 50svh; }
+.tv-said > div { display: grid; gap: var(--sp-2); } .tv-said blockquote { display: grid; gap: var(--sp-2); } .tv-said blockquote p { font-family: var(--text); font-size: var(--t-sub2); line-height: var(--l-sub2); letter-spacing: var(--k-sub2); text-wrap: pretty; } .tv-by-who { color: var(--ink-2); }
+.tv-list .tv-said { padding: var(--sp-5) 0; } .tv-said + .tv-said { border-top: 1px solid var(--line); }
 @media (min-width: 1069px) { .tv-chips { flex-wrap: wrap; margin-inline: 0; padding-inline: 0; } }
 
 /* ── открытие ── */

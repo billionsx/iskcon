@@ -29,14 +29,24 @@ interface Shot { id: string; w: number; h: number; tone: string; date: string; r
 const SHOTS = photosData as Shot[];
 
 /** Вся хронология: файл на язык, приходит, когда человек её открыл. Строка: [дата, конец, текст, источник, адрес]. */
-let fullPath: Partial<Record<Lang, string>> = {}, fullCount = 0;
+let fullPath: Partial<Record<Lang, string>> = {}, fullCount = 0, wordsPath: Partial<Record<Lang, string>> = {}, wordsCount = 0;
+/** Летопись и все слова приходят отдельными файлами, когда их открывают. */
 export function files(root: string): [string, string][] {
-  const f = join(root, "content/tovp/chronicle.json"); fullPath = {}; fullCount = 0; if (!existsSync(f)) return [];
-  const all = JSON.parse(readFileSync(f, "utf8")) as { d: string; to?: string; ru: string; en: string; src: string; url: string }[]; fullCount = all.length;
-  return (["en", "ru"] as Lang[]).map((l) => { const s = JSON.stringify(all.map((x) => [x.d, x.to ?? "", x[l as "en" | "ru"], x.src, x.url])), name = `assets/tovp-chronicle-${l}-${createHash("sha256").update(s).digest("hex").slice(0, 10)}.json`; fullPath[l] = "/" + name; return [name, s]; });
+  const read = <T,>(n: string): T[] => { const f = join(root, `content/tovp/${n}.json`); return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) as T[] : []; };
+  const put = (n: string, l: Lang, rows: unknown[]): [string, string] => { const s = JSON.stringify(rows); return [`assets/tovp-${n}-${l}-${createHash("sha256").update(s).digest("hex").slice(0, 10)}.json`, s]; };
+  const all = read<{ d: string; to?: string; ru: string; en: string; src: string; url: string }>("chronicle"), said = read<{ who: number; d: string; ru: string; en: string; q: { ru: string; en: string }[]; url: string }>("words"), out: [string, string][] = [];
+  fullPath = {}; wordsPath = {}; fullCount = all.length; wordsCount = said.length;
+  for (const l of ["en", "ru"] as const) {
+    if (all.length) { const x = put("chronicle", l, all.map((e) => [e.d, e.to ?? "", e[l], e.src, e.url])); fullPath[l] = "/" + x[0]; out.push(x); }
+    if (said.length) { const x = put("words", l, said.map((e) => [e.who, e.d, e[l], e.q.map((v) => v[l]), e.url.startsWith("/") ? near(l, e.url) : e.url])); wordsPath[l] = "/" + x[0]; out.push(x); }
+  }
+  return out;
 }
+/** Длинное собрание внутри страницы: кнопка с числом, поиск, выбор и список. Строит tovp.client.js. */
+const whole = (c: Ctx, kind: string, src: string | undefined, n: number, o: { all: Words; find: Words; none: Words; by?: Words[] }, label: string) => src ? `<div class="tv-full" data-kind="${kind}" data-src="${src}" data-none="${esc(o.none[c.lang])}"${o.by ? ` data-by="${esc(JSON.stringify(o.by.map((x) => x[c.lang])))}"` : ""}><button type="button" class="pill quiet tv-open">${w(c, o.all)} · ${n}</button><div class="tv-full-in" hidden><label class="wk-find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.8 12.8L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input type="search" placeholder="${w(c, o.find)}" aria-label="${w(c, o.find)}" autocomplete="off" enterkeyhint="search"></label><div class="tv-chips" role="group" aria-label="${label}"></div><ol class="tv-list" aria-live="polite"></ol></div></div>` : "";
 
 const UI = {
+  who: { en: "Whose words", ru: "Чьи слова" },
   close: { en: "Close", ru: "Закрыть" }, info: { en: "About the photograph", ru: "О снимке" }, next: { en: "Next", ru: "Следующий" }, prev: { en: "Previous", ru: "Предыдущий" },
   author: { en: "Photograph", ru: "Снимок" }, rights: { en: "Rights", ru: "Права" }, source: { en: "Source", ru: "Источник" }, date: { en: "Date", ru: "Дата" }, place: { en: "Place", ru: "Место" }, maps: { en: "Open in maps", ru: "Открыть на карте" }, year: { en: "Year", ru: "Год" }, day: { en: "day|days", ru: "день|дня|дней" }, level: { en: "Level", ru: "Уровень" },
 } as const;
@@ -72,7 +82,7 @@ export const blocks: Record<string, Block> = {
   "pl-tv-name": (c, s) => `<div class="wrap tv-name"><blockquote><p>${quoted(c, s.cite!)}</p>${book(c, s.cite!)}</blockquote></div>`,
 
   /** Слова Шрилы Прабхупады по дням: ряд под пальцем; последние слова стоят отдельно. */
-  "pl-tv-say": (c, s) => `<div class="wrap tv-say-head"><div class="pl-head rise"><h2>${w(c, s.title)}</h2></div></div><div class="pl-row tv-say" tabindex="0" role="region" aria-label="${esc(s.title![c.lang])}"><ol>${(s.cites ?? []).map((k) => { const [n, x] = c.p.sources[k].ref[c.lang].split("\n"), [place, day] = x.split(" · "); return `<li><p class="tv-when">${set(day, c.lang)}</p><blockquote><p>${quoted(c, k)}</p></blockquote><p class="pl-ref">${sourced(c, k, `<span>${set(n, c.lang)}</span><span>${set(place, c.lang)}</span>`)}</p></li>`; }).join("")}</ol></div><div class="wrap tv-do"><p class="tv-tell">${w(c, own<Words>(s, "last"))}</p><blockquote class="tv-big"><p>${quoted(c, s.cite!)}</p>${book(c, s.cite!)}</blockquote></div>`,
+  "pl-tv-say": (c, s) => `<div class="wrap tv-say-head"><div class="pl-head rise"><h2>${w(c, s.title)}</h2></div></div><div class="pl-row tv-say" tabindex="0" role="region" aria-label="${esc(s.title![c.lang])}"><ol>${(s.cites ?? []).map((k) => { const [n, x] = c.p.sources[k].ref[c.lang].split("\n"), [place, day] = x.split(" · "); return `<li><p class="tv-when">${set(day, c.lang)}</p><blockquote><p>${quoted(c, k)}</p></blockquote><p class="pl-ref">${sourced(c, k, `<span>${set(n, c.lang)}</span><span>${set(place, c.lang)}</span>`)}</p></li>`; }).join("")}</ol></div><div class="wrap tv-do"><p class="tv-tell">${w(c, own<Words>(s, "last"))}</p><blockquote class="tv-big"><p>${quoted(c, s.cite!)}</p>${book(c, s.cite!)}</blockquote></div><div class="wrap">${whole(c, "words", wordsPath[c.lang], wordsCount, own(s, "whole"), ui(c, "who"))}</div>`,
 
   /** Подъём по модели вселенной: сцена стоит, уровни сменяются прокруткой, снизу вверх. */
   "pl-tv-cosmos": (c, s) => {
@@ -101,7 +111,7 @@ export const blocks: Record<string, Block> = {
   /** Хронология: вехи по эпохам; вся летопись с годами и поиском приходит по нажатию. */
   "pl-tv-eras": (c, s) => {
     const o = s.own as { eras: { years: string; name: Words; rows: { date: Words; text: Words; url: string }[] }[]; all: Words; find: Words; none: Words };
-    return `<div class="wrap">${head(c, s)}<div class="tv-eras">${o.eras.map((e, i) => `<details${i ? "" : " open"}><summary><span>${e.years}</span><b>${w(c, e.name)}</b><i class="pl-plus" aria-hidden="true"></i></summary><ol>${e.rows.map((r) => `<li><p class="tv-day"><a class="pl-src-go" href="${esc(r.url)}" target="_blank" rel="noopener">${w(c, r.date)}</a></p><p>${w(c, r.text)}</p></li>`).join("")}</ol></details>`).join("")}</div>${fullPath[c.lang] ? `<div class="tv-full" data-src="${fullPath[c.lang]}" data-none="${esc(o.none[c.lang])}"><button type="button" class="pill quiet tv-open">${w(c, o.all)} · ${fullCount}</button><div class="tv-full-in" hidden><label class="wk-find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.8 12.8L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input type="search" placeholder="${w(c, o.find)}" aria-label="${w(c, o.find)}" autocomplete="off" enterkeyhint="search"></label><div class="tv-chips" role="group" aria-label="${ui(c, "year")}"></div><ol class="tv-list" aria-live="polite"></ol></div></div>` : ""}</div>`;
+    return `<div class="wrap">${head(c, s)}<div class="tv-eras">${o.eras.map((e, i) => `<details${i ? "" : " open"}><summary><span>${e.years}</span><b>${w(c, e.name)}</b><i class="pl-plus" aria-hidden="true"></i></summary><ol>${e.rows.map((r) => `<li><p class="tv-day"><a class="pl-src-go" href="${esc(r.url)}" target="_blank" rel="noopener">${w(c, r.date)}</a></p><p>${w(c, r.text)}</p></li>`).join("")}</ol></details>`).join("")}</div>${whole(c, "years", fullPath[c.lang], fullCount, o, ui(c, "year"))}</div>`;
   },
 
   /** Открытие: день, сколько осталось, и какие сроки называли раньше. */
