@@ -1,0 +1,53 @@
+name: search-check
+# Поиск и связи (src/dhama/graph, src/dhama/find): гейты, типы, сборка, ответы воркера, снимки в движке Safari на iPhone, iPad и MacBook. Ничего не публикует и в базу не ходит.
+on:
+  workflow_dispatch:
+  push: { branches: ['claude/svyazi-**'] }
+permissions: { contents: write }
+concurrency: { group: "search-check-${{ github.ref_name }}", cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults: { run: { shell: "bash {0}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: latest }
+      - run: mkdir -p /tmp/r; bun install > /dev/null
+      - name: Гейты и типы
+        run: |
+          { for f in laws-lint dhama/standard-lint dhama/space-lint surface-lint css-vars-lint voice-lint conflict-lint tsc-gate dhama/quotes-lint; do python3 tools/$f.py > /tmp/o.txt 2>&1; c=$?; echo "== $f: $c"; [ $c = 0 ] || tail -25 /tmp/o.txt; done
+            for f in tools/dhama/site_links.cjs tools/dhama/two_langs.cjs tools/seo/text.test.cjs; do node $f > /tmp/o.txt 2>&1; c=$?; echo "== $f: $c"; tail -3 /tmp/o.txt; done
+            cd apps/web; bunx tsc --noEmit -p . 2>/dev/null | grep -E "dhama/graph|dhama/find|dhama/search|worker.ts|vite.config" | grep -v "TS2591\|ImportMeta" | head -30; } 2>&1 | tee /tmp/r/gates.txt
+      - name: Сборка и воркер
+        run: |
+          cd apps/web; { set -o pipefail; bun run build 2>&1 | tail -12 || exit 1; du -sh dist/find; mkdir -p dist/books; (bunx wrangler dev --local --local-protocol https --port 8787 > /tmp/dev.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sk -o /dev/null https://localhost:8787/robots.txt && break; sleep 1; done
+          see() { curl -sk -o /tmp/b -D /tmp/h -w "%{http_code} %{time_total} %{redirect_url} " "https://localhost:8787$1"; echo "$1 $(head -c 300 /tmp/b | tr '\n' ' ')"; }
+          for u in /search /ru/search /search/ /hi/search "/ru/search?q=x" "/api/find?l=ru&q=%D0%9A%D1%80%D0%B8%D1%88%D0%BD%D0%B0" "/api/find?l=en&q=krsna" "/api/find/card?k=place:mayapur&l=ru" "/api/find/card?k=person:net-takogo" "/api/find/day?d=01-02&l=ru" "/api/find/books?q=krishna" /api/find/zzz; do see "$u"; done; grep -i robots /tmp/h; } 2>&1 | tee /tmp/r/build.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: r-build, path: /tmp/r, retention-days: 3 }
+  look:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy: { fail-fast: false, matrix: { size: [390x664, 390x844, 820x1180, 1440x900] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: latest }
+      - run: |
+          (LIVE=1 bun tools/graph/serve.ts 8799 > /tmp/serve.log 2>&1 &); mkdir -p /tmp/g && cd /tmp/g && npm init -y > /dev/null && npm i playwright@1.57.0 > /dev/null 2>&1; sudo bash "$GITHUB_WORKSPACE/tools/dhama/look_fonts.sh" > /dev/null 2>&1; npx playwright install --with-deps webkit > /dev/null 2>&1
+          for i in $(seq 1 40); do curl -s -o /dev/null localhost:8799/search && break; sleep 1; done; cp "$GITHUB_WORKSPACE/tools/graph/look.mjs" . && node look.mjs http://localhost:8799 ${{ matrix.size }} /tmp/r; tail -5 /tmp/serve.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "r-${{ matrix.size }}", path: /tmp/r, retention-days: 3 }
+  collect:
+    needs: [build, look]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - run: cd out && git init -q -b search-look && git add -A && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Снимки поиска ${{ github.sha }} [skip ci]" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" search-look

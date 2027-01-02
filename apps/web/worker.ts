@@ -38,6 +38,9 @@ import { personaAt } from "./src/dhama/persons/address";
 import { HEADS } from "./src/dhama/persons/heads";
 import { sClassAt, bookAt, BOOK_FILE, BOOK_NAME } from "./src/dhama/book/address";
 import { disciplesAt } from "./src/dhama/disciples/address";
+import { searchAt } from "./src/dhama/find/address";
+import { findApi, Index } from "./src/dhama/graph/find";
+import { findBooks } from "./src/dhama/graph/books";
 import { photosAt } from "./src/dhama/archive/photos/address";
 import { librarySlash } from "./src/seo/library-slash";
 import { chronoAt } from "./src/dhama/chrono/address";
@@ -2531,6 +2534,15 @@ async function dispatchStories(env: Env): Promise<void> {
   });
 }
 
+let graph: Index | undefined;
+/** Ответ /api/find…: файлы указателя лежат в сборке. Сборка на неизвестный адрес отвечает страницей приложения, поэтому html здесь значит «такого файла нет». */
+async function findResponse(url: URL, env: Env): Promise<Response> {
+  graph ??= new Index(async (f) => { const r = await env.ASSETS.fetch(new Request(`${url.origin}/find/${f}`)); return r.ok && !(r.headers.get("content-type") ?? "").includes("text/html") ? r.arrayBuffer() : null; });
+  const book = url.pathname === "/api/find/books", get = async (key: string) => { const o = await env.MEDIA?.get(key); return o ? o.json() : null; }, at = (k: string) => url.searchParams.get(k) ?? "";
+  const got = book ? await findBooks(get, at("q"), at("l") === "ru" ? "ru" : "en", at("work"), Math.min(600, +at("skip") || 0)) : await findApi(url, graph), res = json(got ?? { error: "not found" }, got ? 200 : 404);
+  res.headers.set("Cache-Control", got ? "public, max-age=300" : "no-store"); return res;
+}
+
 export default {
   // Крон (см. [triggers] в wrangler.toml): ОДИН триггер "*/30 * * * *" — каждые 30 мин.
   // Каждый тик: ЗАПУСК забора сторис (дёшево, надёжно). Тяжёлый IG-даршан храмов
@@ -3345,6 +3357,8 @@ export default {
     // и лента Telegram с медиа — см. workerHome.ts
     const calRes = await calendarApi(request, url, env);
     if (calRes) return calRes;
+    /* Связи и поиск по всему сайту (src/dhama/graph): указатель вышел вместе с сборкой, база не спрашивается; тексты книг читаются из хранилища. */
+    if (request.method === "GET" && /^\/api\/find(\/|$)/.test(url.pathname)) return findResponse(url, env);
     const homeRes = await homeApi(request, env);
     if (homeRes) return homeRes;
     // Даршан дня — публичный read (сегодня живьём из храмовых каналов + архив из D1).
@@ -4018,7 +4032,8 @@ export default {
     /* УЧЕНИКИ ШРИЛЫ ПРАБХУПАДЫ (src/dhama/disciples): /disciples и /ru/disciples, готовая страница на языке адреса. */
     /* ХРОНОЛОГИЯ ПАРАМПАРЫ (src/dhama/chrono): /parampara-chronology на 14 вариантах языков, так же готовой страницей. */
     /* ФОТОАРХИВ ШРИЛЫ ПРАБХУПАДЫ (src/dhama/archive/photos): /srila-prabhupada/photos, так же готовой страницей. */
-    const dl = disciplesAt(url.pathname) ?? chronoAt(url.pathname) ?? photosAt(url.pathname);
+    /* ПОИСК ПО ВСЕМУ САЙТУ (src/dhama/find): /search и /ru/search, так же готовой страницей. Данные: /api/find…, указатель вышел вместе с сайтом. */
+    const dl = disciplesAt(url.pathname) ?? searchAt(url.pathname) ?? chronoAt(url.pathname) ?? photosAt(url.pathname);
     if (dl?.move) return Response.redirect(url.origin + dl.move + url.search, dl.temp ? 302 : 301);
     if (dl?.page) {
       const got = await env.ASSETS.fetch(new Request(url.origin + dl.page, { headers: request.headers }));
